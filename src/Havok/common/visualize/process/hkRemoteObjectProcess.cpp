@@ -329,7 +329,6 @@ void hkRemoteObjectProcess_operator_new(unsigned long long value)
 }   // namespace ns_hkRemoteObjectProcess_operator_new
 
 // @f4 0x141a8f5a0
-namespace ns_hkRemoteObjectProcess_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -343,7 +342,6 @@ void hkRemoteObjectProcess_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkRemoteObjectProcess_operator_delete
 
 // @f4 0x141a8f60c
 namespace ns_hkRemoteObjectProcess_vector_deleting_dtor {

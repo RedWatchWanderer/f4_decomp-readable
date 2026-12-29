@@ -1017,7 +1017,6 @@ void BGSSoundCategoryUtils_AddRemoveVolumeChangedSink(RegistrationEntry* entry, 
 }   // namespace ns_BGSSoundCategoryUtils_AddRemoveVolumeChangedSink
 
 // @f4 0x1404bd930
-namespace ns_BSTArray_ConstructItems_BGSSoundCategoryUtils {
 // Fills count consecutive pointer slots of an array's heap block, starting at index, with a copy of *value.
 
 void BSTArray_ConstructItems_BGSSoundCategoryUtils(BSTArrayHeapAllocator* block, uint32_t index, uint32_t count, void* const* value)
@@ -1033,7 +1032,6 @@ void BSTArray_ConstructItems_BGSSoundCategoryUtils(BSTArrayHeapAllocator* block,
         } while (--remaining != 0);
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_BGSSoundCategoryUtils
 
 // @f4 0x1404bd960
 namespace ns_Find_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_ArrayEqualFunctor {
@@ -1586,7 +1584,6 @@ void* ConcreteFormFactory_BGSSoundCategory_134_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_BGSSoundCategory_134_GetFormName
 
 // @f4 0x1404be130
-namespace ns_ConcreteObjectFormFactory_BGSSoundCategory_134_96_8_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -1595,7 +1592,6 @@ OBJECT_CATEGORY_TYPE GetBGSSoundCategoryFactoryObjectCategory(const IFormFactory
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSSoundCategory_134_96_8_GetObjectCategory
 
 // @f4 0x1404be140
 namespace ns_ConcreteObjectFormFactory_BGSSoundCategory_134_96_8_GetObjectName {
@@ -2019,11 +2015,9 @@ void init_sSoundCategoryFactory()
 }   // namespace ns_init_sSoundCategoryFactory
 
 // @f4 0x142b6bf30
-namespace ns_atexit_BGSSoundCategoryUtils_MenuVolChangedSrc {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BGSSoundCategoryUtils_MenuVolChangedSrc;
 void BSTEventSource_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_dtor(void *object);
 
 void atexit_BGSSoundCategoryUtils_MenuVolChangedSrc() { BSTEventSource_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_dtor(&BGSSoundCategoryUtils_MenuVolChangedSrc); }
-}   // namespace ns_atexit_BGSSoundCategoryUtils_MenuVolChangedSrc

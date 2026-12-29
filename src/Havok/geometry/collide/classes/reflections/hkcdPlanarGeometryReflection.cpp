@@ -8,17 +8,14 @@
 #include "shared/Geometry.h"
 
 // @f4 0x141de9720
-namespace ns_hkcdPlanarGeometry_staticClass {
 extern unsigned char hkcdPlanarGeometryClass[];
 
 void* hkcdPlanarGeometry_staticClass()
 {
     return hkcdPlanarGeometryClass;
 }
-}   // namespace ns_hkcdPlanarGeometry_staticClass
 
 // @f4 0x141de9730
-namespace ns_finishLoadedObjecthkcdPlanarGeometry {
 void hkcdPlanarGeometry_ctor_hkFinishLoadedObjectFlag(void* p);
 
 // Null-checked forward to the release/destroy helper at 0x141f06780
@@ -26,7 +23,6 @@ void finishLoadedObjecthkcdPlanarGeometry(void* p) {
     if (p)
         hkcdPlanarGeometry_ctor_hkFinishLoadedObjectFlag(p);
 }
-}   // namespace ns_finishLoadedObjecthkcdPlanarGeometry
 
 // @f4 0x141de9750
 namespace ns_cleanupLoadedObjecthkcdPlanarGeometry {
@@ -68,7 +64,6 @@ void* getVtablehkcdPlanarGeometry()
 }   // namespace ns_getVtablehkcdPlanarGeometry
 
 // @f4 0x142b01690
-namespace ns_init_hkcdPlanarGeometryClass {
 extern unsigned char hkcdPlanarGeometry_Members[];
 extern unsigned char hkcdPlanarEntityClass[];
 extern unsigned char hkcdPlanarGeometryClass[];
@@ -79,10 +74,8 @@ void init_hkcdPlanarGeometryClass()
 {
     hkClass_ctor(hkcdPlanarGeometryClass, "hkcdPlanarGeometry", hkcdPlanarEntityClass, 48, 0, 0, 0, 0, hkcdPlanarGeometry_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdPlanarGeometryClass
 
 // @f4 0x142b01700
-namespace ns_init_hkcdPlanarGeometryTypeInfo {
 extern const char* hkcdPlanarGeometryTypeInfo;
 extern const char* hkcdPlanarGeometryTypeInfo_m_scopedName;
 extern void* hkcdPlanarGeometryTypeInfo_m_finishLoadedObjectFunction;
@@ -103,4 +96,3 @@ void init_hkcdPlanarGeometryTypeInfo()
 	hkcdPlanarGeometryTypeInfo_m_vtable = pType;
 	hkcdPlanarGeometryTypeInfo_m_size = 0x30;
 }
-}   // namespace ns_init_hkcdPlanarGeometryTypeInfo

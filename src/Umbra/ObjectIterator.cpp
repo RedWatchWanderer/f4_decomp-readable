@@ -124,12 +124,10 @@ Object* Umbra_ObjectIterator_1_ctor(Object* apArg1, Object2* apArg2, bool apArg3
 }   // namespace ns_Umbra_ObjectIterator_1_ctor
 
 // @f4 0x1428a89a0
-namespace ns_Umbra_ObjectIterator_1_dtor {
 // Does nothing (an empty override or callback).
 void Umbra_ObjectIterator_1_dtor()
 {
 }
-}   // namespace ns_Umbra_ObjectIterator_1_dtor
 
 // @f4 0x1428b09d0
 namespace ns_Umbra_ObjectIterator_1_initBounds {

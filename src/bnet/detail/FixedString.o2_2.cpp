@@ -143,31 +143,23 @@ void* bnet_impl_detail_FixedString_c_str_wchar_t_100(Self* self) {
 }   // namespace ns_bnet_impl_detail_FixedString_c_str_wchar_t_100
 
 // @f4 0x1425a77c0
-namespace ns_bnet_impl_detail_FixedString_capacity_40_0 {
 int bnet_impl_detail_FixedString_capacity_char_40(void* self) { return 39; }
-}   // namespace ns_bnet_impl_detail_FixedString_capacity_40_0
 
 // @f4 0x1425a77d0
-namespace ns_bnet_impl_detail_FixedString_capacity_100_0 {
 // Returns a fixed constant.
 int bnet_impl_detail_FixedString_capacity_char_100()
 {
     return 0x63;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_capacity_100_0
 
 // @f4 0x1425a77e0
-namespace ns_bnet_impl_detail_FixedString_capacity_wchar_t_40 {
 int bnet_impl_detail_FixedString_capacity_wchar_t_40(void* self) { return 39; }
-}   // namespace ns_bnet_impl_detail_FixedString_capacity_wchar_t_40
 
 // @f4 0x1425a77f0
-namespace ns_bnet_impl_detail_FixedString_capacity_wchar_t_100 {
 int bnet_impl_detail_FixedString_capacity_wchar_t_100()
 {
     return 99;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_capacity_wchar_t_100
 
 // @f4 0x1425a7880
 namespace ns_bnet_impl_detail_FixedString_data_100_0 {
@@ -216,7 +208,6 @@ void** bnet_impl_detail_FixedString_data_wchar_t_100(OwnedBlockE* self)
 }   // namespace ns_bnet_impl_detail_FixedString_data_wchar_t_100
 
 // @f4 0x1425a7930
-namespace ns_bnet_impl_detail_FixedString_format_100_0 {
 void bnet_impl_detail_FixedString_vFormat_100_0(void* apThis, const char* apFormat, va_list aArgs);
 
 void* bnet_impl_detail_FixedString_format_100_0(void* apThis, const char* apFormat, ...)
@@ -226,10 +217,8 @@ void* bnet_impl_detail_FixedString_format_100_0(void* apThis, const char* apForm
 	bnet_impl_detail_FixedString_vFormat_100_0(apThis, apFormat, kArgs);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_format_100_0
 
 // @f4 0x1425a7960
-namespace ns_bnet_impl_detail_FixedString_format_wchar_t_100 {
 void bnet_impl_detail_FixedString_vFormat_wchar_t_100(void* apThis, const char* apFormat, va_list aArgs);
 
 void* bnet_impl_detail_FixedString_format_wchar_t_100(void* apThis, const char* apFormat, ...)
@@ -239,7 +228,6 @@ void* bnet_impl_detail_FixedString_format_wchar_t_100(void* apThis, const char* 
 	bnet_impl_detail_FixedString_vFormat_wchar_t_100(apThis, apFormat, kArgs);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_format_wchar_t_100
 
 // @f4 0x1425a7a00
 namespace ns_bnet_impl_detail_FixedString_resize_40_0 {

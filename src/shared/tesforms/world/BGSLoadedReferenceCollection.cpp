@@ -1381,7 +1381,6 @@ template unsigned int ArrayPartitionRecursive<FindObjectIterator::ObjectData, Ob
 }   // namespace ns_ArrayPartitionRecursive_FindObjectIterator
 
 // @f4 0x14037b430
-namespace ns_ArrayQuickSortRecursive_FindObjectIterator {
 uint32_t ArrayPartitionRecursive_FindObjectIterator(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
@@ -1398,7 +1397,6 @@ void ArrayQuickSortRecursive_FindObjectIterator(Sorter* sorter, void* data, uint
         } while (low < high);
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_FindObjectIterator
 
 // @f4 0x14037b4c0
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSLoadedReferenceCollection {
@@ -2660,7 +2658,6 @@ void BSTArray_FindObjectIterator_ObjectData_BSScrapArrayAllocator_Clear(EntryArr
 }   // namespace ns_BSTArray_FindObjectIterator_ObjectData_BSScrapArrayAllocator_Clear
 
 // @f4 0x14037cb90
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_BSPointerHandle_TESObjectREFR {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2676,7 +2673,6 @@ void BSTScatterTableHeapAllocator_Deallocate_uint_BSPointerHandle_TESObjectREFR(
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_BSPointerHandle_TESObjectREFR
 
 // @f4 0x14037cbf0
 namespace ns_BSTArray_DestructItems_FindObjectIterator {
@@ -3160,7 +3156,6 @@ void BSTArray_FindObjectIterator_ObjectData_BSScrapArrayAllocator_Swap(RecordArr
 }   // namespace ns_BSTArray_FindObjectIterator_ObjectData_BSScrapArrayAllocator_Swap
 
 // @f4 0x14037d320
-namespace ns_BSTArrayInternal_SwapItems_FindObjectIterator_ObjectData_32_Swap {
 struct Object;
 
 void BSTArrayInternal_SwapElements(Object* object, void* argument, void* buffer, uint32_t bufferSize);
@@ -3171,7 +3166,6 @@ void BSTArrayInternal_SwapItems_FindObjectIterator_ObjectData_32_Swap(Object* ob
     uint8_t buffer[0x20];
     BSTArrayInternal_SwapElements(object, argument, buffer, sizeof(buffer));
 }
-}   // namespace ns_BSTArrayInternal_SwapItems_FindObjectIterator_ObjectData_32_Swap
 
 // @f4 0x1429cad50
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSLoadedReferenceCollection {

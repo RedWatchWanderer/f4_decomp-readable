@@ -6714,7 +6714,6 @@ bool CombatBehaviorFunc1_operator_cast_bool_bool_CombatBehaviorChargingMovement_
 }   // namespace ns_CombatBehaviorFunc1_operator_cast_bool_bool_CombatBehaviorChargingMovement_2
 
 // @f4 0x140854d60
-namespace ns_CombatBehaviorTree_AddValueNode_int {
 void CombatBehaviorTree_AddValueNodeT_unsigned_int_int(void* apThis);
 
 void* CombatBehaviorTree_AddValueNode_int(void* apThis)
@@ -6722,7 +6721,6 @@ void* CombatBehaviorTree_AddValueNode_int(void* apThis)
 	CombatBehaviorTree_AddValueNodeT_unsigned_int_int(apThis);
 	return apThis;
 }
-}   // namespace ns_CombatBehaviorTree_AddValueNode_int
 
 // @f4 0x140854d80
 namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorMemberFunc1_CombatBehaviorContextChargingMovement {
@@ -13032,7 +13030,6 @@ void CombatObjectT_Load_CombatChargingSearchData(BGSLoadGameBuffer* apLoadGameBu
 }   // namespace ns_CombatObjectT_Load_CombatChargingSearchData
 
 // @f4 0x14085a9e0
-namespace ns_CombatObjectT_Load_CombatDisableActionController {
 CountedRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* owner);  // the owner's object
 
 // src: reasoned name (one instance of a getter-into-NiPointer template). Stores the owner's object into the
@@ -13051,7 +13048,6 @@ void CombatObjectT_Load_CombatDisableActionController(void* owner, CountedRefHol
         }
     }
 }
-}   // namespace ns_CombatObjectT_Load_CombatDisableActionController
 
 // @f4 0x14085aa20
 namespace ns_CombatObjectT_Load_CombatDisableAimController {
@@ -15928,7 +15924,6 @@ Obj* BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_ctor(Obj* se
 }   // namespace ns_BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_ctor
 
 // @f4 0x14085cd10
-namespace ns_BSTDefaultScatterTable_unsigned_int_BSTTuple_unsigned_char_bool_ctor {
 void BSTScatterTableBase_ctor_BSTTuple_uchar(void* apThis);
 
 void* BSTDefaultScatterTable_unsigned_int_BSTTuple_unsigned_char_bool_ctor(void* apThis)
@@ -15936,7 +15931,6 @@ void* BSTDefaultScatterTable_unsigned_int_BSTTuple_unsigned_char_bool_ctor(void*
 	BSTScatterTableBase_ctor_BSTTuple_uchar(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTDefaultScatterTable_unsigned_int_BSTTuple_unsigned_char_bool_ctor
 
 // @f4 0x14085ce40
 namespace ns_BSTHashMap_ctor_uchar {

@@ -369,7 +369,6 @@ void UI3DSceneManager::PopLightScheme(INTERFACE_LIGHT_SCHEME aeScheme) {
 }   // namespace ns_UI3DSceneManager_PopLightScheme
 
 // @f4 0x1412b6bc0
-namespace ns_UI3DSceneManager_RestoreCamera {
 // src: PC_PDB_2019 0x1412b6bc0 (declaration types; members are read and written at byte offsets)
 
 extern __m128 DirectX_g_XMIdentityR0;
@@ -440,7 +439,6 @@ void UI3DSceneManager_RestoreCamera(uint8_t* self)
         NiAVObject_Update((uint8_t*)t12, ((uint8_t*)l28));
     }
 }
-}   // namespace ns_UI3DSceneManager_RestoreCamera
 
 // @f4 0x1412b6d20
 namespace ns_UI3DSceneManager_SetCameraPosition {
@@ -1293,7 +1291,6 @@ void MenuLight::AttachLightsToNode(NiNode* apNode)
 }   // namespace ns_MenuLight_AttachLightsToNode
 
 // @f4 0x1412b76a0
-namespace ns_MenuLight_DeleteChildren {
 // src: PC_PDB_2019 0x1412b76a0 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1330,7 +1327,6 @@ void MenuLight_DeleteChildren(uint8_t* self)
     }
     *(uint64_t *)&((fields::MenuLight *)self)->pNext = (uint64_t)0;
 }
-}   // namespace ns_MenuLight_DeleteChildren
 
 // @f4 0x1412b7720
 namespace ns_MenuLight_SetLast {
@@ -1388,7 +1384,6 @@ int32_t Find_NiPointer_ImageSpaceModifierInstance_BSTArray(PointerArray* array, 
 }   // namespace ns_Find_NiPointer_ImageSpaceModifierInstance_BSTArray
 
 // @f4 0x1412b7870
-namespace ns_BSTArray_MenuLight_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1401,10 +1396,8 @@ void* BSTArray_MenuLight_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_MenuLight_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1412b7890
-namespace ns_BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1417,10 +1410,8 @@ void* BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_ctor(v
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1412b78b0
-namespace ns_BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1433,7 +1424,6 @@ void* BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1412b7940
 namespace ns_BSTArray_MenuLight_BSTArrayHeapAllocator_dtor {
@@ -1767,7 +1757,6 @@ void BSTArray<NiPointer<ImageSpaceModifierInstance>, BSTArrayHeapAllocator>::Rem
 }   // namespace ns_BSTArray_Remove_ImageSpaceModifierInstance
 
 // @f4 0x1412b8080
-namespace ns_BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_Remove {
 void BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1785,7 +1774,6 @@ void BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_Remove(void* storage,
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1412b80e0
 namespace ns_BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_RemoveAt {
@@ -2084,7 +2072,6 @@ void InitINISetting_fBookLightZ_Interface()
 }   // namespace ns_init_UI3DSceneManager_fBookLightZ
 
 // @f4 0x142bf57c0
-namespace ns_atexit_UI3DSceneManager_fBookLight2DiffuseColorB {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2101,10 +2088,8 @@ void DestroyINISetting_fBookLight2DiffuseColorB_Interface()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&UI3DSceneManager_fBookLight2DiffuseColorB));
 	Setting_dtor(&UI3DSceneManager_fBookLight2DiffuseColorB);
 }
-}   // namespace ns_atexit_UI3DSceneManager_fBookLight2DiffuseColorB
 
 // @f4 0x142bf5800
-namespace ns_atexit_UI3DSceneManager_fBookLight2DiffuseColorG {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2121,7 +2106,6 @@ void DestroyINISetting_fBookLight2DiffuseColorG_Interface()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&UI3DSceneManager_fBookLight2DiffuseColorG));
 	Setting_dtor(&UI3DSceneManager_fBookLight2DiffuseColorG);
 }
-}   // namespace ns_atexit_UI3DSceneManager_fBookLight2DiffuseColorG
 
 // @f4 0x142bf5840
 namespace ns_atexit_UI3DSceneManager_fBookLight2DiffuseColorR {
@@ -2152,7 +2136,6 @@ void atexit_UI3DSceneManager_fBookLight2DiffuseColorR()
 }   // namespace ns_atexit_UI3DSceneManager_fBookLight2DiffuseColorR
 
 // @f4 0x142bf5880
-namespace ns_atexit_UI3DSceneManager_fBookLight2DimmerValue {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2169,10 +2152,8 @@ void DestroyINISetting_fBookLight2DimmerValue_Interface()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&UI3DSceneManager_fBookLight2DimmerValue));
 	Setting_dtor(&UI3DSceneManager_fBookLight2DimmerValue);
 }
-}   // namespace ns_atexit_UI3DSceneManager_fBookLight2DimmerValue
 
 // @f4 0x142bf58c0
-namespace ns_atexit_UI3DSceneManager_fBookLight2Radius {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2189,10 +2170,8 @@ void DestroyINISetting_fBookLight2Radius_Interface()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&UI3DSceneManager_fBookLight2Radius));
 	Setting_dtor(&UI3DSceneManager_fBookLight2Radius);
 }
-}   // namespace ns_atexit_UI3DSceneManager_fBookLight2Radius
 
 // @f4 0x142bf5900
-namespace ns_atexit_UI3DSceneManager_fBookLight2X {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2209,10 +2188,8 @@ void DestroyINISetting_fBookLight2X_Interface()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&UI3DSceneManager_fBookLight2X));
 	Setting_dtor(&UI3DSceneManager_fBookLight2X);
 }
-}   // namespace ns_atexit_UI3DSceneManager_fBookLight2X
 
 // @f4 0x142bf5940
-namespace ns_atexit_UI3DSceneManager_fBookLight2Y {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2229,10 +2206,8 @@ void DestroyINISetting_fBookLight2Y_Interface()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&UI3DSceneManager_fBookLight2Y));
 	Setting_dtor(&UI3DSceneManager_fBookLight2Y);
 }
-}   // namespace ns_atexit_UI3DSceneManager_fBookLight2Y
 
 // @f4 0x142bf5980
-namespace ns_atexit_UI3DSceneManager_fBookLight2Z {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2249,10 +2224,8 @@ void DestroyINISetting_fBookLight2Z_Interface()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&UI3DSceneManager_fBookLight2Z));
 	Setting_dtor(&UI3DSceneManager_fBookLight2Z);
 }
-}   // namespace ns_atexit_UI3DSceneManager_fBookLight2Z
 
 // @f4 0x142bf59c0
-namespace ns_atexit_UI3DSceneManager_fBookLightDiffuseColorB {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2269,10 +2242,8 @@ void DestroyINISetting_fBookLightDiffuseColorB_Interface()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&UI3DSceneManager_fBookLightDiffuseColorB));
 	Setting_dtor(&UI3DSceneManager_fBookLightDiffuseColorB);
 }
-}   // namespace ns_atexit_UI3DSceneManager_fBookLightDiffuseColorB
 
 // @f4 0x142bf5a00
-namespace ns_atexit_UI3DSceneManager_fBookLightDiffuseColorG {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2289,10 +2260,8 @@ void DestroyINISetting_fBookLightDiffuseColorG_Interface()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&UI3DSceneManager_fBookLightDiffuseColorG));
 	Setting_dtor(&UI3DSceneManager_fBookLightDiffuseColorG);
 }
-}   // namespace ns_atexit_UI3DSceneManager_fBookLightDiffuseColorG
 
 // @f4 0x142bf5a40
-namespace ns_atexit_UI3DSceneManager_fBookLightDiffuseColorR {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2309,10 +2278,8 @@ void DestroyINISetting_fBookLightDiffuseColorR_Interface()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&UI3DSceneManager_fBookLightDiffuseColorR));
 	Setting_dtor(&UI3DSceneManager_fBookLightDiffuseColorR);
 }
-}   // namespace ns_atexit_UI3DSceneManager_fBookLightDiffuseColorR
 
 // @f4 0x142bf5a80
-namespace ns_atexit_UI3DSceneManager_fBookLightDimmerValue {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2329,10 +2296,8 @@ void DestroyINISetting_fBookLightDimmerValue_Interface()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&UI3DSceneManager_fBookLightDimmerValue));
 	Setting_dtor(&UI3DSceneManager_fBookLightDimmerValue);
 }
-}   // namespace ns_atexit_UI3DSceneManager_fBookLightDimmerValue
 
 // @f4 0x142bf5ac0
-namespace ns_atexit_UI3DSceneManager_fBookLightRadius {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2349,10 +2314,8 @@ void DestroyINISetting_fBookLightRadius_Interface()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&UI3DSceneManager_fBookLightRadius));
 	Setting_dtor(&UI3DSceneManager_fBookLightRadius);
 }
-}   // namespace ns_atexit_UI3DSceneManager_fBookLightRadius
 
 // @f4 0x142bf5b00
-namespace ns_atexit_UI3DSceneManager_fBookLightX {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2369,10 +2332,8 @@ void DestroyINISetting_fBookLightX_Interface()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&UI3DSceneManager_fBookLightX));
 	Setting_dtor(&UI3DSceneManager_fBookLightX);
 }
-}   // namespace ns_atexit_UI3DSceneManager_fBookLightX
 
 // @f4 0x142bf5b40
-namespace ns_atexit_UI3DSceneManager_fBookLightY {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2389,10 +2350,8 @@ void DestroyINISetting_fBookLightY_Interface()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&UI3DSceneManager_fBookLightY));
 	Setting_dtor(&UI3DSceneManager_fBookLightY);
 }
-}   // namespace ns_atexit_UI3DSceneManager_fBookLightY
 
 // @f4 0x142bf5b80
-namespace ns_atexit_UI3DSceneManager_fBookLightZ {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2409,4 +2368,3 @@ void DestroyINISetting_fBookLightZ_Interface()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&UI3DSceneManager_fBookLightZ));
 	Setting_dtor(&UI3DSceneManager_fBookLightZ);
 }
-}   // namespace ns_atexit_UI3DSceneManager_fBookLightZ

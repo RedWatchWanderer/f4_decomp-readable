@@ -7890,12 +7890,10 @@ void BSGraphics_RenderTargetManager_DecompressDepthStencilTarget()
 }   // namespace ns_BSGraphics_RenderTargetManager_DecompressDepthStencilTarget
 
 // @f4 0x141d328d0
-namespace ns_BSGraphics_RenderTargetManager_ResummarizeHTileDepthStencilTarget {
 // Does nothing (an empty override or callback).
 void BSGraphics_RenderTargetManager_ResummarizeHTileDepthStencilTarget()
 {
 }
-}   // namespace ns_BSGraphics_RenderTargetManager_ResummarizeHTileDepthStencilTarget
 
 // @f4 0x141d328e0
 namespace ns_BSGraphics_RenderTargetManager_SaveRenderTargetToFile {
@@ -8794,14 +8792,12 @@ void* BSGraphics_RenderTargetManager_DestroyTarget_RenderTargetProperties(void) 
 }   // namespace ns_BSGraphics_RenderTargetManager_DestroyTarget_RenderTargetProperties
 
 // @f4 0x141d33300
-namespace ns_BSGraphics_RenderTargetManager_DestroyTarget_DepthStencilTargetProperties {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_DestroyDepthStencilTarget(void*);
 
 void* BSGraphics_RenderTargetManager_DestroyTarget_DepthStencilTargetProperties(void) {
     return BSGraphics_Renderer_DestroyDepthStencilTarget(&BSGraphics_gRenderer);
 }
-}   // namespace ns_BSGraphics_RenderTargetManager_DestroyTarget_DepthStencilTargetProperties
 
 // @f4 0x141d33320
 namespace ns_BSGraphics_RenderTargetManager_DestroyTarget_CubeMapRenderTargetProperties {
@@ -10403,7 +10399,6 @@ ListNode* NodeList::BSTList_CreateNode_BSGraphics(const NodeValue& value)
 }   // namespace ns_BSTList_CreateNode_BSGraphics
 
 // @f4 0x141d34a60
-namespace ns_BSTListHeapAllocator_Deallocate_BSGraphics {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -10419,7 +10414,6 @@ void BSTListHeapAllocator_Deallocate_BSGraphics(void*, void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTListHeapAllocator_Deallocate_BSGraphics
 
 // @f4 0x141d34ab0
 namespace ns_BSTList_DestroyList_BSGraphics {
@@ -16707,12 +16701,10 @@ void BSGraphics_RendererShadowState_SetVSTextureStateDirty(Object* object, unsig
 }   // namespace ns_BSGraphics_RendererShadowState_SetVSTextureStateDirty
 
 // @f4 0x141d355b0
-namespace ns_BSGraphics_Renderer_SyncDepthTarget {
 // Does nothing (an empty override or callback).
 void BSGraphics_Renderer_SyncDepthTarget()
 {
 }
-}   // namespace ns_BSGraphics_Renderer_SyncDepthTarget
 
 // @f4 0x141d355c0
 namespace ns_BSGraphics_Renderer_SyncRenderTarget {
@@ -16885,7 +16877,6 @@ void init_CubeMapRenderTargetHandleA()
 }   // namespace ns_init_CubeMapRenderTargetHandleA
 
 // @f4 0x142af6e20
-namespace ns_init_DepthStencilTargetHandleA {
 class BSTArrayHeapAllocator;
 class BSTArrayBase;
 
@@ -16908,7 +16899,6 @@ void init_DepthStencilTargetHandleA()
     }
     atexit(atexit_DepthStencilTargetHandleA);
 }
-}   // namespace ns_init_DepthStencilTargetHandleA
 
 // @f4 0x142af6e60
 namespace ns_init_RenderTargetHandleA {

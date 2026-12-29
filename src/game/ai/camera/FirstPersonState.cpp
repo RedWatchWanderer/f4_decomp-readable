@@ -1358,7 +1358,6 @@ bool FirstPersonState_lambda_810e3d2a_operator_call(unsigned int* apValue, void*
 }   // namespace ns_FirstPersonState_lambda_810e3d2a_operator_call
 
 // @f4 0x141244f00
-namespace ns_FirstPersonState_lambda_32235baf_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -1368,7 +1367,6 @@ bool FirstPersonState_lambda_32235baf_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_FirstPersonState_lambda_32235baf_operator_call
 
 // @f4 0x141244f20
 namespace ns_FirstPersonState_lambda_32235baf_helper_func_cdecl {
@@ -1488,7 +1486,6 @@ bool FirstPersonState_lambda_99b3be92_helper_func_cdecl(void* entry)
 }   // namespace ns_FirstPersonState_lambda_99b3be92_helper_func_cdecl
 
 // @f4 0x141245140
-namespace ns_FirstPersonState_lambda_739c6263_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
@@ -1498,7 +1495,6 @@ bool FirstPersonState_lambda_739c6263_operator_call(void*, void** handle)
     BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_FirstPersonState_lambda_739c6263_operator_call
 
 // @f4 0x141245160
 namespace ns_FirstPersonState_lambda_739c6263_helper_func_cdecl {
@@ -1624,7 +1620,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FirstPersonSt
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FirstPersonState
 
 // @f4 0x142ac2c00
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FirstPersonState {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FirstPersonState();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1633,7 +1628,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FirstPersonSta
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FirstPersonState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FirstPersonState
 
 // @f4 0x142ac2c10
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_FirstPersonState {
@@ -1718,7 +1712,6 @@ void init_DEG_90_FirstPersonState()
 }   // namespace ns_init_DEG_90_FirstPersonState
 
 // @f4 0x142ac2cb0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FirstPersonState {
 extern unsigned char EmptyIdentifierSC_FirstPersonState[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1726,7 +1719,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_FirstPersonState()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_FirstPersonState, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FirstPersonState
 
 // @f4 0x142ac3200
 namespace ns_init_bhkConvert_fBS2HkScaleSC_FirstPersonState {
@@ -1848,7 +1840,6 @@ void init_bhkConvert_vBS2HkScaleSC_FirstPersonState()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_FirstPersonState
 
 // @f4 0x142ac35b0
-namespace ns_init_bhkConvert_vHk2BSScaleSC_FirstPersonState {
 extern float fHk2BSScaleSC_FirstPersonState;
 extern float vHk2BSScaleSC_FirstPersonState;
 extern float vHk2BSScaleSC_m128_f32_1_FirstPersonState;
@@ -1860,7 +1851,6 @@ void init_bhkConvert_vHk2BSScaleSC_FirstPersonState()
 	vHk2BSScaleSC_m128_f32_1_FirstPersonState = fHk2BSScaleSC_FirstPersonState;
 	vHk2BSScaleSC_m128_f32_2_FirstPersonState = fHk2BSScaleSC_FirstPersonState;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_FirstPersonState
 
 // @f4 0x142bee670
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FirstPersonState {
@@ -1939,7 +1929,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_FirstPerso
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_FirstPersonState
 
 // @f4 0x142beea70
-namespace ns_atexit_fFirstPersonSittingAngleLimit_G {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -1956,7 +1945,6 @@ void DestroyINISetting_fFirstPersonSittingAngleLimit_Camera()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fFirstPersonSittingAngleLimit_G));
 	Setting_dtor(&fFirstPersonSittingAngleLimit_G);
 }
-}   // namespace ns_atexit_fFirstPersonSittingAngleLimit_G
 
 // @f4 0x142beebb0
 namespace ns_atexit_strPitchOffset {

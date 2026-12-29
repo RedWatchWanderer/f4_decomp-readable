@@ -99,7 +99,6 @@ void NiBackToFrontAccumulator::SortObjectsByDepth(int l, int r)
 }   // namespace ns_NiBackToFrontAccumulator_SortObjectsByDepth
 
 // @f4 0x142af03f0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiBackToFrontAccumulator {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiBackToFrontAccumulator;
@@ -114,10 +113,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiBackToFrontAccumulator()
 
     ISQRT_ADDITIVE_CONSTANT_NiBackToFrontAccumulator = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiBackToFrontAccumulator
 
 // @f4 0x142af0410
-namespace ns_init_ISQRT_FACTOR_NiBackToFrontAccumulator {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -135,4 +132,3 @@ void init_ISQRT_FACTOR_NiBackToFrontAccumulator()
 
     ISQRT_FACTOR_NiBackToFrontAccumulator = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiBackToFrontAccumulator

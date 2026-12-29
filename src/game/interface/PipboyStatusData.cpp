@@ -3592,7 +3592,6 @@ void InitializeIsInAutoVanityFixedString()
 }   // namespace ns_init_PipboyStatusData_IsInAutoVanityKeySC
 
 // @f4 0x142a937b0
-namespace ns_init_PipboyStatusData_IsInVatsKeySC {
 class BSFixedString;
 
 extern BSFixedString PipboyStatusData_IsInVatsKeySC;
@@ -3606,7 +3605,6 @@ void InitializeIsInVatsFixedString()
     BSFixedString_ctor_char(&PipboyStatusData_IsInVatsKeySC, "IsInVats");
     atexit_atonexit(atexit_PipboyStatusData_IsInVatsKeySC);
 }
-}   // namespace ns_init_PipboyStatusData_IsInVatsKeySC
 
 // @f4 0x142a937e0
 namespace ns_init_PipboyStatusData_IsInVatsPlaybackKeySC {
@@ -3834,7 +3832,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboyStatusData()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboyStatusData
 
 // @f4 0x142a93aa0
-namespace ns_init_Movement_Constants_fSmallAngleS_PipboyStatusData {
 extern float DEG_1_PipboyStatusData;
 extern float fSmallAngleS_PipboyStatusData;
 
@@ -3842,7 +3839,6 @@ void init_Movement_Constants_fSmallAngleS_PipboyStatusData()
 {
     fSmallAngleS_PipboyStatusData = DEG_1_PipboyStatusData;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_PipboyStatusData
 
 // @f4 0x142a93ac0
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PipboyStatusData {
@@ -4014,14 +4010,12 @@ void atexit_PipboyStatusData_IsPlayerMovementLockedSC() { BSFixedString_dtor(&Pi
 }   // namespace ns_atexit_PipboyStatusData_IsPlayerMovementLockedSC
 
 // @f4 0x142bd44a0
-namespace ns_atexit_PipboyStatusData_IsPlayerPipboyLockedSC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PipboyStatusData_IsPlayerPipboyLockedSC;
 void BSFixedString_dtor(void *object);
 
 void atexit_PipboyStatusData_IsPlayerPipboyLockedSC() { BSFixedString_dtor(&PipboyStatusData_IsPlayerPipboyLockedSC); }
-}   // namespace ns_atexit_PipboyStatusData_IsPlayerPipboyLockedSC
 
 // @f4 0x142bd4500
 namespace ns_atexit_PipboyStatusData_MinigameFormIdArrayKeySC {

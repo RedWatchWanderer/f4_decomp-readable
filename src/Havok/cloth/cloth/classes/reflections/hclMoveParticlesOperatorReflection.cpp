@@ -362,7 +362,6 @@ void init_hclMoveParticlesOperatorTypeInfo()
 }   // namespace ns_init_hclMoveParticlesOperatorTypeInfo
 
 // @f4 0x142b0cda0
-namespace ns_init_hclMoveParticlesOperatorVertexParticlePairClass {
 extern unsigned char hclMoveParticlesOperator_VertexParticlePairClass_Members[];
 extern unsigned char hclMoveParticlesOperatorVertexParticlePairClass[];
 
@@ -372,4 +371,3 @@ void init_hclMoveParticlesOperatorVertexParticlePairClass()
 {
     hkClass_ctor(hclMoveParticlesOperatorVertexParticlePairClass, "hclMoveParticlesOperatorVertexParticlePair", 0, 4, 0, 0, 0, 0, hclMoveParticlesOperator_VertexParticlePairClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclMoveParticlesOperatorVertexParticlePairClass

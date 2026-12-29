@@ -102,7 +102,6 @@ void GameScript_mem_Cell_Reset(char* apVM, uint32_t auiStackID, char* apSelf)
 }   // namespace ns_GameScript_mem_Cell_Reset
 
 // @f4 0x1413f7c80
-namespace ns_GameScript_mem_Cell_SetFogColor {
 extern "C" void TESObjectCELL_SetDataFogNear(void* self, uint32_t color);
 extern "C" void TESObjectCELL_SetDataFogFar(void* self, uint32_t color);
 
@@ -126,7 +125,6 @@ void GameScript_mem_Cell_SetFogColor(void* apVM, uint32_t auiStackID, void* apSe
     secondColor |= ClampComponent(arg4);
     return TESObjectCELL_SetDataFogFar(apSelf, secondColor);
 }
-}   // namespace ns_GameScript_mem_Cell_SetFogColor
 
 // @f4 0x1413f7d70
 namespace ns_GameScript_BindTESObjectCELLTypeToScript {
@@ -459,14 +457,12 @@ void GameScript_BindTESObjectCELLToScript_mem_Cell_SetFogPower_Cell_SetFogPower(
 }   // namespace ns_GameScript_BindTESObjectCELLToScript_mem_Cell_SetFogPower_Cell_SetFogPower
 
 // @f4 0x1413f85f0
-namespace ns_GameScript_BindTESObjectCELLToScript_mem_Cell_SetPublic_Cell_SetPublic {
 void TESObjectCELL_SetPublic(void*, bool);
 
 void GameScript_BindTESObjectCELLToScript_mem_Cell_SetPublic_Cell_SetPublic(void*, void*, void* object, bool value)
 {
     TESObjectCELL_SetPublic(object, value);
 }
-}   // namespace ns_GameScript_BindTESObjectCELLToScript_mem_Cell_SetPublic_Cell_SetPublic
 
 // @f4 0x1413f8620
 namespace ns_BGSTESObjectCELLBindings_lambda_0e82ed1b_operator_call {
@@ -1057,7 +1053,6 @@ NativeFunction* BSScript_NativeFunction6_ctor_TESObjectCELL(NativeFunction* apTh
 }   // namespace ns_BSScript_NativeFunction6_ctor_TESObjectCELL
 
 // @f4 0x1413f95b0
-namespace ns_BSScript_NativeFunction0_TESObjectCELL_TESFaction_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1077,7 +1072,6 @@ void* BSScript_NativeFunction0_TESObjectCELL_TESFaction_scalar_deleting_dtor(voi
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction0_TESObjectCELL_TESFaction_scalar_deleting_dtor
 
 // @f4 0x1413f9610
 namespace ns_BSScript_NativeFunction0_TESObjectCELL_TESNPC_scalar_deleting_dtor {
@@ -1149,7 +1143,6 @@ void* BSScript_NativeFunction0_TESObjectCELL_bool_scalar_deleting_dtor(void* apA
 }   // namespace ns_BSScript_NativeFunction0_TESObjectCELL_bool_scalar_deleting_dtor
 
 // @f4 0x1413f9730
-namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_float_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1169,7 +1162,6 @@ void* BSScript_NativeFunction1_TESObjectCELL_void_float_scalar_deleting_dtor(voi
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_float_scalar_deleting_dtor
 
 // @f4 0x1413f9790
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_TESObjectCELL {
@@ -1270,7 +1262,6 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_TESObjectCELL(void* apArg1, 
 }   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_TESObjectCELL
 
 // @f4 0x1413f9910
-namespace ns_BSScript_NativeFunction6_scalar_deleting_dtor_TESObjectCELL {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1290,7 +1281,6 @@ void* BSScript_NativeFunction6_scalar_deleting_dtor_TESObjectCELL(void* apArg1, 
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction6_scalar_deleting_dtor_TESObjectCELL
 
 // @f4 0x1413f9ab0
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectCELL_0 {
@@ -3098,7 +3088,6 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESObjectCELLBindings()
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESObjectCELLBindings
 
 // @f4 0x142adb790
-namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESObjectCELLBindings {
 class BSFixedString;
 
 extern BSFixedString sStateVarNameC_BGSTESObjectCELLBindings;
@@ -3111,7 +3100,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESObjectCELLBindings()
     BSFixedString_ctor_char(&sStateVarNameC_BGSTESObjectCELLBindings, "::State");
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectCELLBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESObjectCELLBindings
 
 // @f4 0x142adb7c0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectCELLBindings {
@@ -3155,14 +3143,12 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESObjectCELLBindings() { BSF
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESObjectCELLBindings
 
 // @f4 0x142bfa560
-namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectCELLBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sEmptyStateNameC_BGSTESObjectCELLBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectCELLBindings() { BSFixedString_dtor(&sEmptyStateNameC_BGSTESObjectCELLBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectCELLBindings
 
 // @f4 0x142bfa570
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESObjectCELLBindings {
@@ -3195,11 +3181,9 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectCELLBind
 }   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectCELLBindings
 
 // @f4 0x142bfa5a0
-namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSTESObjectCELLBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sUserFlagConditional_BGSTESObjectCELLBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_ScriptShared_sUserFlagConditional_BGSTESObjectCELLBindings() { BSFixedString_dtor(&sUserFlagConditional_BGSTESObjectCELLBindings); }
-}   // namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSTESObjectCELLBindings

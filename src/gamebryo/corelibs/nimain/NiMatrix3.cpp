@@ -708,7 +708,6 @@ void NiMatrix3::TransformVerticesAndNormals(const NiMatrix3& kMat, const NiPoint
 }   // namespace ns_NiMatrix3_TransformVerticesAndNormals
 
 // @f4 0x141b92600
-namespace ns_NiMatrix3_TransformVectors {
 // Rotates an array of 3-component vectors by the three rows of a matrix.
 void NiMatrix3_TransformNormals(const float* rows, unsigned int count, const float* src, float* dst);
 
@@ -717,7 +716,6 @@ void NiMatrix3_TransformVectors(const float* rows, unsigned short count, const f
 {
     NiMatrix3_TransformNormals(rows, count, src, dst);
 }
-}   // namespace ns_NiMatrix3_TransformVectors
 
 // @f4 0x141b92610
 namespace ns_NiMatrix3_EigenSolveSymmetric {

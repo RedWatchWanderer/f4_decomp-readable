@@ -44,14 +44,12 @@ void cleanupLoadedObjecthkaAnimationContainer(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkaAnimationContainer
 
 // @f4 0x1418b8d50
-namespace ns_getVtablehkaAnimationContainer {
 extern unsigned char hkaAnimationContainer_vftable[];
 
 void* getVtablehkaAnimationContainer()
 {
     return hkaAnimationContainer_vftable;
 }
-}   // namespace ns_getVtablehkaAnimationContainer
 
 // @f4 0x1418b8d60
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hkaAnimation {
@@ -2048,7 +2046,6 @@ void hkArray<hkRefPtr<hkaSkeleton>, hkContainerHeapAllocator>::clearAndDeallocat
 }   // namespace ns_hkArray_hkRefPtr_hkaSkeleton_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x142ae2340
-namespace ns_init_hkaAnimationContainerClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -2072,7 +2069,6 @@ void hkClassInit_hkaAnimationContainer()
     hkClass_ctor(&hkaAnimationContainerClass, "hkaAnimationContainer", &hkReferencedObjectClass_2, 0x60, 0, 0,
                   0, 0, hkaAnimationContainerClass_Members, 5, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkaAnimationContainerClass
 
 // @f4 0x142ae23b0
 namespace ns_init_hkaAnimationContainerTypeInfo {

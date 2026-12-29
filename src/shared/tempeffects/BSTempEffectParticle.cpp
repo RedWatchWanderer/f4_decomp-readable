@@ -2266,7 +2266,6 @@ int Node::BSTBTreePolicy_IterateNode_NiAVObject(Visitor** v)
 }   // namespace ns_BSTBTreePolicy_IterateNode_NiAVObject
 
 // @f4 0x140736550
-namespace ns_BSTBTreePolicy_SetAtImpl_NiAVObject_NoOpFunctor {
 struct Arg;
 void BSTBTreePolicy_InsertEntryAtRoot_NiAVObject(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
 
@@ -2275,7 +2274,6 @@ void BSTBTreePolicy_SetAtImpl_NiAVObject_NoOpFunctor(Arg* a, Arg* b, Arg* c, Arg
 {
     BSTBTreePolicy_InsertEntryAtRoot_NiAVObject(a, b, c, d, false);
 }
-}   // namespace ns_BSTBTreePolicy_SetAtImpl_NiAVObject_NoOpFunctor
 
 // @f4 0x140736570
 namespace ns_BSTBTree_ctor_NiAVObject {
@@ -2341,7 +2339,6 @@ BlockTree* BSTHashMapBase_ctor_NiAVObject_BSTScrapSet(BlockTree* tree)
 }   // namespace ns_BSTHashMapBase_ctor_NiAVObject_BSTScrapSet
 
 // @f4 0x140736660
-namespace ns_BSTScrapSet_NiAVObject_ctor {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -2359,7 +2356,6 @@ BlockTree* BSTScrapSet_NiAVObject_ctor(BlockTree* tree)
 	tree->root = root;
 	return tree;
 }
-}   // namespace ns_BSTScrapSet_NiAVObject_ctor
 
 // @f4 0x1407366e0
 namespace ns_BGSParticleObjectCloneTask_ctor {
@@ -2509,7 +2505,6 @@ void* BSTempEffectParticle_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BSTempEffectParticle_scalar_deleting_dtor
 
 // @f4 0x140736b20
-namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_NiAVObject {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -2527,7 +2522,6 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_NiAVObject(void* apArg1, unsigned c
     }
     return apArg1;
 }
-}   // namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_NiAVObject
 
 // @f4 0x140736b90
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_NiAVObject {
@@ -2816,7 +2810,6 @@ void Object::BGSParticleObjectCloneTask_MarkAsAddedToBackgroundProcess()
 }   // namespace ns_BGSParticleObjectCloneTask_MarkAsAddedToBackgroundProcess
 
 // @f4 0x140736d50
-namespace ns_BSTBTreePolicy_MoveToNode_NiAVObject {
 // Copies a run of elements to the destination, then the matching run seven elements further on.
 void BSTBTreePolicy_MoveToNode_NiAVObject(uint64_t* destination, uint32_t destinationIndex, const uint64_t* source, uint32_t sourceIndex, uint32_t count)
 {
@@ -2828,7 +2821,6 @@ void BSTBTreePolicy_MoveToNode_NiAVObject(uint64_t* destination, uint32_t destin
         memcpy_s(&destination[to + 7], bytes, &source[from + 7], bytes);
     }
 }
-}   // namespace ns_BSTBTreePolicy_MoveToNode_NiAVObject
 
 // @f4 0x140736dd0
 namespace ns_BSTBTreePolicy_NewNode_NiAVObject {
@@ -2988,7 +2980,6 @@ bool BSTBTreePolicy_SetAtImpl_NiAVObject_BSTScrapSet(BTree* tree, const uint64_t
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_NiAVObject_BSTScrapSet
 
 // @f4 0x140737090
-namespace ns_BSTBTreePolicy_ShiftRight_NiAVObject {
 struct Slot;
 
 void BSTBTreePolicy_ShiftRight_NiAVObject(Slot** slots, uint32_t first, uint32_t last)
@@ -3003,7 +2994,6 @@ void BSTBTreePolicy_ShiftRight_NiAVObject(Slot** slots, uint32_t first, uint32_t
         memmove_s(slots + (index + 8), bytes, slots + (index + 7), bytes);
     }
 }
-}   // namespace ns_BSTBTreePolicy_ShiftRight_NiAVObject
 
 // @f4 0x142a64070
 namespace ns_init_BSTempEffectParticle_ms_RTTI {

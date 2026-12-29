@@ -268,7 +268,6 @@ void** Scaleform_Render_ImageFileWriter_Mixin_scalar_deleting_dtor(void** apThis
 }   // namespace ns_Scaleform_Render_ImageFileWriter_Mixin_scalar_deleting_dtor
 
 // @f4 0x142421460
-namespace ns_Scaleform_Render_PNG_FileReader_scalar_deleting_dtor {
 extern void* Scaleform_Render_ImageFileHandler_vftable[];
 void FreeDefaultAlignedAllocation(void* apMemory);
 
@@ -279,7 +278,6 @@ void** Scaleform_Render_PNG_FileReader_scalar_deleting_dtor(void** apThis, unsig
 		FreeDefaultAlignedAllocation(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_Render_PNG_FileReader_scalar_deleting_dtor
 
 // @f4 0x142421490
 namespace ns_Scaleform_Render_PNG_FileWriter_scalar_deleting_dtor {
@@ -638,13 +636,11 @@ int PNGReadContext::Scaleform_Render_PNG_GFxPngReadInfo()
 }   // namespace ns_Scaleform_Render_PNG_GFxPngReadInfo
 
 // @f4 0x142422080
-namespace ns_Scaleform_Render_PNG_FileReader_GetFormat {
 // Returns the fixed value 0x4; what the value means is not known yet.
 int Scaleform_Render_PNG_FileReader_GetFormat()
 {
     return 0x4;
 }
-}   // namespace ns_Scaleform_Render_PNG_FileReader_GetFormat
 
 // @f4 0x142422090
 namespace ns_Scaleform_Render_PNG_FileWriter_GetFormat {
@@ -689,12 +685,10 @@ uint32_t* CopyDword18To0And1CTo4(const uint32_t* src, uint32_t* dest) {
 }   // namespace ns_Scaleform_Render_PNG_LibPNGInput_GetSize
 
 // @f4 0x1424220d0
-namespace ns_Scaleform_Render_PNG_LibPNGInput_IsValid {
 // src: REASONED reads an unsigned field at a fixed offset.
 uint8_t ReadByteAt1A0(const uint8_t* fields) {
     return fields[416];
 }
-}   // namespace ns_Scaleform_Render_PNG_LibPNGInput_IsValid
 
 // @f4 0x1424220e0
 namespace ns_Scaleform_Render_ImageFileWriter_IsWriter {
@@ -966,7 +960,6 @@ void init_Scaleform_Render_PNG_FileReader_Instance()
 }   // namespace ns_init_Scaleform_Render_PNG_FileReader_Instance
 
 // @f4 0x142b37e30
-namespace ns_init_Scaleform_Render_PNG_FileWriter_Instance {
 void atexit_Scaleform_Render_PNG_FileWriter_Instance();
 void atexit_atonexit(void (*cleanup)());
 
@@ -975,7 +968,6 @@ void init_Scaleform_Render_PNG_FileWriter_Instance()
 {
     atexit_atonexit(atexit_Scaleform_Render_PNG_FileWriter_Instance);
 }
-}   // namespace ns_init_Scaleform_Render_PNG_FileWriter_Instance
 
 // @f4 0x142c01bb0
 namespace ns_atexit_Scaleform_Render_PNG_FileReader_Instance {

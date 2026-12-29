@@ -45,7 +45,6 @@ void NiFile_Access(void)
 }   // namespace ns_NiFile_Access
 
 // @f4 0x141b405e0
-namespace ns_NiFile_SetFileAccessFunc {
 void NiFile_DefaultFileAccessFunc(); // the default handler
 extern void (*NiFile_ms_pfnFileAccessFunc)(); // the installed handler
 
@@ -56,7 +55,6 @@ void NiFile_SetFileAccessFunc(void (*handler)())
         handler = NiFile_DefaultFileAccessFunc;
     NiFile_ms_pfnFileAccessFunc = handler;
 }
-}   // namespace ns_NiFile_SetFileAccessFunc
 
 // @f4 0x141b40600
 namespace ns_NiFile_CreateDirectoryA {
@@ -101,7 +99,6 @@ void NiFile_SetCreateDirectoryFunc(void* obj)
 }   // namespace ns_NiFile_SetCreateDirectoryFunc
 
 // @f4 0x141b40640
-namespace ns_NiFile_SetDirectoryExistsFunc {
 extern "C" {
     extern void* NiFile_ms_pfnDirExistsFunc;
     extern void NiFile_DefaultDirectoryExistsFunc();
@@ -118,7 +115,6 @@ void NiFile_SetDirectoryExistsFunc(void* obj)
 
     NiFile_ms_pfnDirExistsFunc = result;
 }
-}   // namespace ns_NiFile_SetDirectoryExistsFunc
 
 // @f4 0x141b40660
 namespace ns_NiFile_CreateDirectoryRecursive {

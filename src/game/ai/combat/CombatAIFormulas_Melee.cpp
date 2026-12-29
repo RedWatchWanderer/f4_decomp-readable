@@ -470,7 +470,6 @@ bool CombatAIFormulas_Melee_lambda_184be67c_operator_call(unsigned int* apValue,
 }   // namespace ns_CombatAIFormulas_Melee_lambda_184be67c_operator_call
 
 // @f4 0x14123e890
-namespace ns_CombatAIFormulas_Melee_lambda_e931915b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -480,7 +479,6 @@ bool CombatAIFormulas_Melee_lambda_e931915b_operator_call(unsigned int* apValue,
 		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_CombatAIFormulas_Melee_lambda_e931915b_operator_call
 
 // @f4 0x14123e920
 namespace ns_CombatAIFormulas_Melee_lambda_c82bbf1d_operator_call {
@@ -591,7 +589,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormu
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Melee
 
 // @f4 0x142ac1fd0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Melee {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Melee();
 void atexit_atonexit(void (*cleanup)());
 
@@ -600,7 +597,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormul
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Melee);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Melee
 
 // @f4 0x142ac1fe0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Melee {
@@ -683,7 +679,6 @@ void init_Movement_Constants_fSmallAngleS_CombatAIFormulas_Melee()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatAIFormulas_Melee
 
 // @f4 0x142ac20a0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatAIFormulas_Melee {
 extern float DEG_1_CombatAIFormulas_Melee;
 extern float fSmallAngleSpeedS_CombatAIFormulas_Melee;
 
@@ -691,7 +686,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatAIFormulas_Melee()
 {
     fSmallAngleSpeedS_CombatAIFormulas_Melee = DEG_1_CombatAIFormulas_Melee;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatAIFormulas_Melee
 
 // @f4 0x142ac20c0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatAIFormulas_Melee {

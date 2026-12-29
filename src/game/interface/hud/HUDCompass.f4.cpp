@@ -840,8 +840,6 @@ SettingT<INIPrefSettingCollection> bShowCompass("bShowCompass:Interface", true);
 }   // namespace ns_init_bShowCompass
 
 // @f4 0x142bc8280
-namespace ns_atexit_bShowCompass {
 // src: PC_PDB_2019 0x142a789f0: bShowCompass. One definition, two functions: its dynamic initializer 0x142a789f0 and its atexit
 // destructor 0x142bc8280.
 SettingT<INIPrefSettingCollection> bShowCompass("bShowCompass:Interface", true);
-}   // namespace ns_atexit_bShowCompass

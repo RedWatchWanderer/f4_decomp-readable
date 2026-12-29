@@ -12,14 +12,12 @@
 #include "shared/BSTArrayIterator.h"
 
 // @f4 0x141b1cfa0
-namespace ns_BSThread_ThreadProc {
 class BSThread;
 
 int BSThread_ThreadProc(const BSThread*)
 {
     return 0;
 }
-}   // namespace ns_BSThread_ThreadProc
 
 // @f4 0x141b1cfb0
 namespace ns_BSThread_CallThreadProc {
@@ -244,7 +242,6 @@ bool IsInArray(BSTEventSinkBSThreadEvent_ThreadEventPtrArray& array, BSTEventSin
 }   // namespace ns_IsInArray_BSTEventSink_BSThreadEvent_ThreadEvent
 
 // @f4 0x141b1d260
-namespace ns_BSTArray_ctor_BSThreadEvent {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -257,7 +254,6 @@ void* BSTArray_ctor_BSThreadEvent(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ctor_BSThreadEvent
 
 // @f4 0x141b1d2a0
 namespace ns_BSTEventSource_BSThreadEvent_ThreadEvent_ctor {
@@ -523,7 +519,6 @@ void BSTEventSinkBSThreadEvent_ThreadEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_Clear_BSThreadEvent
 
 // @f4 0x141b1d740
-namespace ns_BSTSingletonSDM_InitSDM_BSThreadEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSThreadEvent_Source_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSThreadEvent;
 void* BSThreadEvent_Source_ctor(void*);
@@ -535,10 +530,8 @@ void BSTSingletonSDM_InitSDM_BSThreadEvent()
         BSTSingletonSDMBase_pinstanceS_BSThreadEvent = BSThreadEvent_Source_ctor(BSTSingletonSDMOpStaticBuffer_BSThreadEvent_Source_QBuffer_cBuffer);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSThreadEvent
 
 // @f4 0x141b1d770
-namespace ns_BSTSingletonSDMBase_InitSDM_BSThreadEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSThreadEvent_Source_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSThreadEvent;
 void* BSThreadEvent_Source_ctor(void*);
@@ -550,7 +543,6 @@ void BSTSingletonSDMBase_InitSDM_BSThreadEvent()
         BSTSingletonSDMBase_pinstanceS_BSThreadEvent = BSThreadEvent_Source_ctor(BSTSingletonSDMOpStaticBuffer_BSThreadEvent_Source_QBuffer_cBuffer);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSThreadEvent
 
 // @f4 0x141b1d7a0
 namespace ns_BSTSingletonSDM_KillSDM_BSThreadEvent {
@@ -833,7 +825,6 @@ void BSTEventSource_BSThreadEvent_ThreadEvent_RegisterSink(RegistrationLists* li
 }   // namespace ns_BSTEventSource_BSThreadEvent_ThreadEvent_RegisterSink
 
 // @f4 0x141b1dd30
-namespace ns_BSTArray_RemoveFast_BSThreadEvent {
 void BSTArray_RemoveFast_BSThreadEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -847,7 +838,6 @@ void BSTArray_RemoveFast_BSThreadEvent(void* storage, uint32_t first, uint32_t c
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSThreadEvent
 
 // @f4 0x141b1dd90
 namespace ns_BSTEventSource_BSThreadEvent_ThreadEvent_UnregisterSink {

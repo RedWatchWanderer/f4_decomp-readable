@@ -53,7 +53,6 @@ bool BGSActorValueBindings_lambda_3be798f6_operator_call(unsigned int* apValue, 
 }   // namespace ns_BGSActorValueBindings_lambda_3be798f6_operator_call
 
 // @f4 0x1413a4ef0
-namespace ns_BGSActorValueBindings_lambda_c1b5c7f4_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -63,7 +62,6 @@ bool BGSActorValueBindings_lambda_c1b5c7f4_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_BGSActorValueBindings_lambda_c1b5c7f4_operator_call
 
 // @f4 0x1413a4f10
 namespace ns_BGSActorValueBindings_lambda_c1b5c7f4_helper_func_cdecl {
@@ -103,7 +101,6 @@ int init_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings
 
 // @f4 0x142ad61f0
-namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSActorValueBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSActorValueBindings[];
 void BSFixedString_ctor_char(void*, void*);
@@ -115,7 +112,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSActorValueBindings()
     BSFixedString_ctor_char(sEmptyStateNameC_BGSActorValueBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSActorValueBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSActorValueBindings
 
 // @f4 0x142ad6220
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings {
@@ -165,13 +161,11 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActorValueBindings(
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActorValueBindings
 
 // @f4 0x142bf8590
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSActorValueBindings {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSActorValueBindings()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSActorValueBindings
 
 // @f4 0x142bf85a0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings {
@@ -204,14 +198,12 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings() { BSFixedSt
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings
 
 // @f4 0x142bf85d0
-namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSActorValueBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sStateVarNameC_BGSActorValueBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sStateVarNameC_BGSActorValueBindings() { BSFixedString_dtor(&sStateVarNameC_BGSActorValueBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSActorValueBindings
 
 // @f4 0x142bf85e0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActorValueBindings {

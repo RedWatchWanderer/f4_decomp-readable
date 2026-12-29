@@ -141,7 +141,6 @@ void NiKeyBasedInterpolator::GetActiveTimeRangeImpl(float& fBeginKeyTime, float&
 }   // namespace ns_NiKeyBasedInterpolator_GetActiveTimeRangeImpl
 
 // @f4 0x142af11c0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiKeyBasedInterpolator {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiKeyBasedInterpolator;
@@ -156,10 +155,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiKeyBasedInterpolator()
 
     ISQRT_ADDITIVE_CONSTANT_NiKeyBasedInterpolator = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiKeyBasedInterpolator
 
 // @f4 0x142af11e0
-namespace ns_init_ISQRT_FACTOR_NiKeyBasedInterpolator {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -177,4 +174,3 @@ void init_ISQRT_FACTOR_NiKeyBasedInterpolator()
 
     ISQRT_FACTOR_NiKeyBasedInterpolator = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiKeyBasedInterpolator

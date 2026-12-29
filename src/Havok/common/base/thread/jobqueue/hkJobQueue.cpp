@@ -422,7 +422,6 @@ release:
 }   // namespace ns_hkJobQueue_releaseOneWaitingThread
 
 // @f4 0x1418f0580
-namespace ns_hkJobQueue_checkQueueAndReleaseOneWaitingThread {
 extern void hkSemaphore_release_hkWin32Semaphore_2(uint64_t, uint64_t);
 extern void hkJobQueue_releaseOneWaitingThread(uint64_t, uint64_t);
 
@@ -443,7 +442,6 @@ void hkJobQueue_checkQueueAndReleaseOneWaitingThread(int64_t self,int queueIndex
   hkJobQueue_releaseOneWaitingThread((uint64_t)(self), (uint64_t)(data));
   return;
 }
-}   // namespace ns_hkJobQueue_checkQueueAndReleaseOneWaitingThread
 
 // @f4 0x1418f05c0
 namespace ns_hkJobQueue_releaseWaitingThreads {
@@ -536,7 +534,6 @@ void* hkJobQueue_lockQueue(void* self) {
 }   // namespace ns_hkJobQueue_lockQueue
 
 // @f4 0x1418f06e0
-namespace ns_hkJobQueue_unlockQueue {
 extern void (*imp_LeaveCriticalSection)(void);
 
 void hkJobQueue_unlockQueue(void)
@@ -544,7 +541,6 @@ void hkJobQueue_unlockQueue(void)
     imp_LeaveCriticalSection();
     return;
 }
-}   // namespace ns_hkJobQueue_unlockQueue
 
 // @f4 0x1418f06f0
 namespace ns_defaultPopDispatchFunc {
@@ -638,13 +634,11 @@ int hkDefaultPopJobFunc()
 }   // namespace ns_hkDefaultPopJobFunc
 
 // @f4 0x1418f0740
-namespace ns_hkDefaultFinishJobFunc {
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int hkDefaultFinishJobFunc()
 {
     return 1;
 }
-}   // namespace ns_hkDefaultFinishJobFunc
 
 // @f4 0x1418f0750
 namespace ns_hkArrayUtil_construct_hkJobQueue_CustomJobTypeSetup {

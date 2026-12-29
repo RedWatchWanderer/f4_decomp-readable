@@ -215,7 +215,6 @@ bool ImageSpaceEffectSunbeams_lambda_a3af64d0_operator_call(void*, void** handle
 }   // namespace ns_ImageSpaceEffectSunbeams_lambda_a3af64d0_operator_call
 
 // @f4 0x1428714e0
-namespace ns_ImageSpaceEffectSunbeams_lambda_a3af64d0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -224,7 +223,6 @@ bool ImageSpaceEffectSunbeams_lambda_a3af64d0_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_ImageSpaceEffectSunbeams_lambda_a3af64d0_helper_func_cdecl
 
 // @f4 0x142871510
 namespace ns_ImageSpaceEffectSunbeams_scalar_deleting_dtor {

@@ -53,7 +53,6 @@ extern "C" void BSSegmentedTriShape_LoadBinary(Object* self, void* arg)
 }   // namespace ns_BSSegmentedTriShape_LoadBinary
 
 // @f4 0x141bc5100
-namespace ns_BSSegmentedTriShape_LinkObject {
 void NiTriShape_LinkObject();
 
 void BSSegmentedTriShape_LinkObject(void)
@@ -61,10 +60,8 @@ void BSSegmentedTriShape_LinkObject(void)
     NiTriShape_LinkObject();
     return;
 }
-}   // namespace ns_BSSegmentedTriShape_LinkObject
 
 // @f4 0x141bc5110
-namespace ns_BSSegmentedTriShape_RegisterStreamables {
 void NiTriShape_RegisterStreamables();
 
 void BSSegmentedTriShape_RegisterStreamables(void)
@@ -72,7 +69,6 @@ void BSSegmentedTriShape_RegisterStreamables(void)
     NiTriShape_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSSegmentedTriShape_RegisterStreamables
 
 // @f4 0x141bc5120
 namespace ns_BSSegmentedTriShape_SaveBinary {
@@ -93,7 +89,6 @@ extern "C" void BSSegmentedTriShape_SaveBinary(Cls* self, void* arg)
 }   // namespace ns_BSSegmentedTriShape_SaveBinary
 
 // @f4 0x141bc5160
-namespace ns_BSSegmentedTriShape_IsEqual {
 void NiTriShape_IsEqual();
 
 void BSSegmentedTriShape_IsEqual(void)
@@ -101,7 +96,6 @@ void BSSegmentedTriShape_IsEqual(void)
     NiTriShape_IsEqual();
     return;
 }
-}   // namespace ns_BSSegmentedTriShape_IsEqual
 
 // @f4 0x141bc5170
 namespace ns_BSSegmentedTriShape_CreateObject {
@@ -308,57 +302,46 @@ Obj* BSSegmentedTriShape_GetSegmentData(Obj* self) { return (Obj*)((char*)self +
 }   // namespace ns_BSSegmentedTriShape_GetSegmentData
 
 // @f4 0x141bc54e0
-namespace ns_NiGeometry_IsMultiIndexTriShape {
 class BSSegmentedTriShape;
 
 int NiGeometry_IsMultiIndexTriShape(const BSSegmentedTriShape*)
 {
     return 0;
 }
-}   // namespace ns_NiGeometry_IsMultiIndexTriShape
 
 // @f4 0x141bc54f0
-namespace ns_NiGeometry_IsNiGeometry {
 class BSSegmentedTriShape;
 
 BSSegmentedTriShape* NiGeometry_IsNiGeometry(BSSegmentedTriShape* self)
 {
     return self;
 }
-}   // namespace ns_NiGeometry_IsNiGeometry
 
 // @f4 0x141bc5500
-namespace ns_NiTriBasedGeom_IsNiTriBasedGeom {
 class BSSegmentedTriShape;
 
 BSSegmentedTriShape* NiTriBasedGeom_IsNiTriBasedGeom(BSSegmentedTriShape* self)
 {
     return self;
 }
-}   // namespace ns_NiTriBasedGeom_IsNiTriBasedGeom
 
 // @f4 0x141bc5510
-namespace ns_NiTriShape_IsNiTriShape {
 class BSSegmentedTriShape;
 
 BSSegmentedTriShape* NiTriShape_IsNiTriShape(BSSegmentedTriShape* self)
 {
     return self;
 }
-}   // namespace ns_NiTriShape_IsNiTriShape
 
 // @f4 0x141bc5520
-namespace ns_BSSegmentedTriShape_IsSegmentedTriShape {
 class BSSegmentedTriShape;
 
 BSSegmentedTriShape* BSSegmentedTriShape_IsSegmentedTriShape(BSSegmentedTriShape* self)
 {
     return self;
 }
-}   // namespace ns_BSSegmentedTriShape_IsSegmentedTriShape
 
 // @f4 0x142aef680
-namespace ns_init_BSSegmentedTriShape_ms_RTTI {
 struct NiRTTI;
 
 extern NiRTTI BSSegmentedTriShape_ms_RTTI;
@@ -369,4 +352,3 @@ NiRTTI* init_BSSegmentedTriShape_ms_RTTI()
 {
     return NiRTTI_ctor(&BSSegmentedTriShape_ms_RTTI, "BSSegmentedTriShape", &NiTriShape_ms_RTTI);
 }
-}   // namespace ns_init_BSSegmentedTriShape_ms_RTTI

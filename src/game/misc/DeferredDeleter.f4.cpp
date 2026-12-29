@@ -5373,8 +5373,6 @@ void Obj_140d33b70::QueueWithOverflow_Push_BSPointerHandle_2048(const uint32_t* 
 }   // namespace ns_QueueWithOverflow_Push_BSPointerHandle_2048
 
 // @f4 0x142bd9670
-namespace ns_atexit_fDDUpdateBudgetMS {
 // src: PC_PDB_2019 0x142a9f0f0: fDDUpdateBudgetMS. One definition, two functions: its dynamic initializer 0x142a9f0f0 and its atexit
 // destructor 0x142bd9670.
 SettingT<INISettingCollection> fDDUpdateBudgetMS("fUpdateBudgetMS:DeferredDeleter", 1.0f);
-}   // namespace ns_atexit_fDDUpdateBudgetMS

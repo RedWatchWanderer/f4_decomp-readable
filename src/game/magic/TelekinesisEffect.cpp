@@ -99,7 +99,6 @@ bool TelekinesisEffect_lambda_64621e2c_operator_call(unsigned int* apValue, void
 }   // namespace ns_TelekinesisEffect_lambda_64621e2c_operator_call
 
 // @f4 0x140c89270
-namespace ns_TelekinesisEffect_lambda_71b33351_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
@@ -109,7 +108,6 @@ bool TelekinesisEffect_lambda_71b33351_operator_call(unsigned int* apValue, void
 		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_TelekinesisEffect_lambda_71b33351_operator_call
 
 // @f4 0x140c89300
 namespace ns_TelekinesisEffect_lambda_8a65ab00_operator_call {
@@ -157,7 +155,6 @@ bool TelekinesisEffect_lambda_f237b3f5_operator_call(void* context, ManagedObjec
 }   // namespace ns_TelekinesisEffect_lambda_f237b3f5_operator_call
 
 // @f4 0x140c893c0
-namespace ns_TelekinesisEffect_lambda_f237b3f5_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -174,7 +171,6 @@ bool TelekinesisEffect_lambda_f237b3f5_helper_func_cdecl(ManagedObject* const& o
     }
     return true;
 }
-}   // namespace ns_TelekinesisEffect_lambda_f237b3f5_helper_func_cdecl
 
 // @f4 0x140c89420
 namespace ns_TelekinesisEffect_lambda_dee8ad7b_operator_call {
@@ -517,14 +513,12 @@ void TelekinesisEffect_Finish(void)
 }   // namespace ns_TelekinesisEffect_Finish
 
 // @f4 0x140c8a240
-namespace ns_bhkCharacterController_GetMinHurtfulMass {
 extern float bhkCharacterController_fMinHurtfulMass;
 
 float bhkCharacterController_GetMinHurtfulMass()
 {
     return bhkCharacterController_fMinHurtfulMass;
 }
-}   // namespace ns_bhkCharacterController_GetMinHurtfulMass
 
 // @f4 0x140c8a250
 namespace ns_TelekinesisEffect_GetNoRecastString {
@@ -1060,7 +1054,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TelekinesisEffect
 
 // @f4 0x142a99240
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TelekinesisEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TelekinesisEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1069,7 +1062,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TelekinesisEf
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TelekinesisEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TelekinesisEffect
 
 // @f4 0x142a99250
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TelekinesisEffect {
@@ -1108,7 +1100,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TelekinesisEffec
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TelekinesisEffect
 
 // @f4 0x142a99280
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TelekinesisEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TelekinesisEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1117,7 +1108,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TelekinesisEffect()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TelekinesisEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TelekinesisEffect
 
 // @f4 0x142a99290
 namespace ns_init_DEG_15_TelekinesisEffect {
@@ -1154,7 +1144,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TelekinesisEffect()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TelekinesisEffect
 
 // @f4 0x142a992e0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_TelekinesisEffect {
 extern float fHk2BSScaleSC_TelekinesisEffect;
 extern float fBS2HkScaleSC_TelekinesisEffect;
 
@@ -1163,7 +1152,6 @@ float init_bhkConvert_fBS2HkScaleSC_TelekinesisEffect()
     fBS2HkScaleSC_TelekinesisEffect = 1.0f / fHk2BSScaleSC_TelekinesisEffect;
     return 1.0f / fHk2BSScaleSC_TelekinesisEffect;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TelekinesisEffect
 
 // @f4 0x142a99300
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TelekinesisEffect {
@@ -1199,7 +1187,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_TelekinesisEffect()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TelekinesisEffect
 
 // @f4 0x142a99360
-namespace ns_init_telekinesisRegistrar {
 extern unsigned char telekinesisRegistrar[];
 
 void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), void (*)(), int64_t);
@@ -1210,7 +1197,6 @@ void init_telekinesisRegistrar()
 {
     ActiveEffectFactory_AutoAERegistrar_ctor(telekinesisRegistrar, 20, TelekinesisEffect_Instantiate, TelekinesisEffect_CheckCastFunction, 0);
 }
-}   // namespace ns_init_telekinesisRegistrar
 
 // @f4 0x142a993a0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TelekinesisEffect {
@@ -1265,13 +1251,11 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Tel
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TelekinesisEffect
 
 // @f4 0x142bd6430
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TelekinesisEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TelekinesisEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TelekinesisEffect
 
 // @f4 0x142bd6440
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TelekinesisEffect {
@@ -1301,10 +1285,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TelekinesisEff
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TelekinesisEffect
 
 // @f4 0x142bd6470
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TelekinesisEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TelekinesisEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TelekinesisEffect

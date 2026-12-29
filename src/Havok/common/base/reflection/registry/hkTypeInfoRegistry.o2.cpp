@@ -6,7 +6,6 @@
 #include <intrin.h>
 
 // @f4 0x142ae1ef0
-namespace ns_init_hkSingletonRegisterhkTypeInfoRegistry {
 extern "C" {
     extern void* hkSingletonInitList_2;
     extern void* hkSingletonRegisterhkTypeInfoRegistry_m_next;
@@ -18,4 +17,3 @@ void init_hkSingletonRegisterhkTypeInfoRegistry() {
     hkSingletonRegisterhkTypeInfoRegistry_m_next = temp;
     hkSingletonInitList_2 = (void*)&hkSingletonRegisterhkTypeInfoRegistry;
 }
-}   // namespace ns_init_hkSingletonRegisterhkTypeInfoRegistry

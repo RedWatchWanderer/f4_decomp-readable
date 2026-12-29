@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142b0a900
-namespace ns_init_hclOperatorClass {
 extern unsigned char hclOperatorClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hclOperatorClass[];
@@ -13,4 +12,3 @@ void init_hclOperatorClass()
 {
     hkClass_ctor(hclOperatorClass, "hclOperator", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hclOperatorClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclOperatorClass

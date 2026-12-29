@@ -26,7 +26,6 @@ uint64_t TESFileArray_GetFileArrayByIndex(uint64_t aucIndex)
 }   // namespace ns_TESFileArray_GetFileArrayByIndex
 
 // @f4 0x140150990
-namespace ns_TESFileArray_GetIndexOf {
 extern uint32_t ArrayA_iSize;
 extern void** ArrayA;
 
@@ -50,7 +49,6 @@ uint32_t TESFileArray_GetIndexOf(void* object)
     }
     return found == -1 ? 0xffu : (uint32_t)found;
 }
-}   // namespace ns_TESFileArray_GetIndexOf
 
 // @f4 0x1401509d0
 namespace ns_TESFileArray_Add {
@@ -477,7 +475,6 @@ extern "C" TESFileTempArray_ctor_Struct* TESFileTempArray_ctor(TESFileTempArray_
 }   // namespace ns_TESFileTempArray_ctor
 
 // @f4 0x140151630
-namespace ns_BSStaticArray_TESFile_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -496,7 +493,6 @@ void BSStaticArray_TESFile_dtor(void* apArg1)
         *(void**)apArg1 = nullptr;
     }
 }
-}   // namespace ns_BSStaticArray_TESFile_dtor
 
 // @f4 0x140151690
 namespace ns_BSTArray_TESFileArray_BSTArrayHeapAllocator_dtor {
@@ -665,7 +661,6 @@ void TESFileArrayPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_TESFileArray_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140151980
-namespace ns_BSStaticArray_TESFile_DeallocateElements {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -684,7 +679,6 @@ void BSStaticArray_TESFile_DeallocateElements(void* apArg1)
         *(void**)apArg1 = nullptr;
     }
 }
-}   // namespace ns_BSStaticArray_TESFile_DeallocateElements
 
 // @f4 0x1401519f0
 namespace ns_BSTArray_TESFileArray_BSTArrayHeapAllocator_DestructItems {
@@ -695,13 +689,11 @@ void BSTArray_TESFileArray_BSTArrayHeapAllocator_DestructItems()
 }   // namespace ns_BSTArray_TESFileArray_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140151a00
-namespace ns_BSStaticArray_TESFile_QBase {
 // Returns the pointer stored at the start of the object.
 void* BSStaticArray_TESFile_QBase(void** object)
 {
     return *object;
 }
-}   // namespace ns_BSStaticArray_TESFile_QBase
 
 // @f4 0x140151a10
 namespace ns_BSStaticArray_TESFile_SetSize {

@@ -525,7 +525,6 @@ hknpTriangleShape::hknpTriangleShape(float radius)
 }   // namespace ns_hknpTriangleShape_ctor_float
 
 // @f4 0x14151ec30
-namespace ns_hknpTriangleShape_dtor {
 void hknpShape_dtor();
 
 void hknpTriangleShape_dtor(void)
@@ -533,19 +532,15 @@ void hknpTriangleShape_dtor(void)
     hknpShape_dtor();
     return;
 }
-}   // namespace ns_hknpTriangleShape_dtor
 
 // @f4 0x14151ec40
-namespace ns_hknpTriangleShape_operator_new {
 // src: PC_PDB_2019 0x14151ec40  hknpTriangleShape::operator new
 void* hknpTriangleShape_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hknpTriangleShape_operator_new
 
 // @f4 0x14151ec50
-namespace ns_hknpTriangleShape_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -559,7 +554,6 @@ void hknpTriangleShape_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpTriangleShape_operator_delete
 
 // @f4 0x14151eca0
 namespace ns_hknpTriangleShape_scalar_deleting_dtor {
@@ -591,10 +585,8 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hknpTriangleShape_scalar_deleting_dtor
 
 // @f4 0x14151ed40
-namespace ns_hknpTriangleShape_getType {
 // Fixed result: always reports four.
 int hknpTriangleShape_getType()
 {
     return 4;
 }
-}   // namespace ns_hknpTriangleShape_getType

@@ -843,8 +843,6 @@ SettingT<INIPrefSettingCollection> bNVFlexEnable("bNVFlexEnable:NVFlex", false);
 }   // namespace ns_init_bNVFlexEnable
 
 // @f4 0x142b60e80
-namespace ns_atexit_bNVFlexEnable {
 // src: PC_PDB_2019 0x1429bd910: bNVFlexEnable. One definition, two functions: its dynamic initializer 0x1429bd910 and its atexit
 // destructor 0x142b60e80.
 SettingT<INIPrefSettingCollection> bNVFlexEnable("bNVFlexEnable:NVFlex", false);
-}   // namespace ns_atexit_bNVFlexEnable

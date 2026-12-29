@@ -6,14 +6,11 @@
 #include <cstdint>
 
 // @f4 0x141a97930
-namespace ns_finishLoadedObjecthkxVertexBufferVertexData {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkxVertexBufferVertexData() {
 }
-}   // namespace ns_finishLoadedObjecthkxVertexBufferVertexData
 
 // @f4 0x141a97940
-namespace ns_cleanupLoadedObjecthkxVertexBufferVertexData {
 void hkxVertexBuffer_VertexData_dtor();
 
 void cleanupLoadedObjecthkxVertexBufferVertexData(void)
@@ -21,10 +18,8 @@ void cleanupLoadedObjecthkxVertexBufferVertexData(void)
     hkxVertexBuffer_VertexData_dtor();
     return;
 }
-}   // namespace ns_cleanupLoadedObjecthkxVertexBufferVertexData
 
 // @f4 0x141a97950
-namespace ns_finishLoadedObjecthkxVertexBuffer {
 void hkxVertexBuffer_ctor(void* object);
 
 void finishLoadedObjecthkxVertexBuffer(void* object)
@@ -32,7 +27,6 @@ void finishLoadedObjecthkxVertexBuffer(void* object)
     if (object != 0)
         hkxVertexBuffer_ctor(object);
 }
-}   // namespace ns_finishLoadedObjecthkxVertexBuffer
 
 // @f4 0x141a97970
 namespace ns_cleanupLoadedObjecthkxVertexBuffer {
@@ -51,7 +45,6 @@ void cleanupLoadedObjecthkxVertexBuffer(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkxVertexBuffer
 
 // @f4 0x141a97980
-namespace ns_getVtablehkxVertexBuffer {
 void hkxVertexBuffer_ctor(void*, int);
 
 void* getVtablehkxVertexBuffer(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
@@ -61,7 +54,6 @@ void* getVtablehkxVertexBuffer(void* apArg1, void* apArg2, void* apArg3, void* a
     hkxVertexBuffer_ctor(&tmp, 0);
     return tmp;
 }
-}   // namespace ns_getVtablehkxVertexBuffer
 
 // @f4 0x141a979d0
 namespace ns_hkxVertexBuffer_VertexData_dtor {
@@ -199,7 +191,6 @@ void* target(void* self, uint32_t flags) {
 }   // namespace ns_hkxVertexBuffer_VertexData_scalar_deleting_dtor
 
 // @f4 0x142ae9be0
-namespace ns_init_hkxVertexBufferClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -221,10 +212,8 @@ void init_hkxVertexBufferClass()
     hkClass_ctor(&hkxVertexBufferClass, "hkxVertexBuffer", &hkReferencedObjectClass_2,
                   0x88, 0, 0, 0, 0, &hkxVertexBuffer_Members, 2, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkxVertexBufferClass
 
 // @f4 0x142ae9c50
-namespace ns_init_hkxVertexBufferTypeInfo {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -249,10 +238,8 @@ void init_hkxVertexBufferTypeInfo()
     hkxVertexBufferTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkxVertexBuffer;
     hkxVertexBufferTypeInfo_m_vtable = parent;
 }
-}   // namespace ns_init_hkxVertexBufferTypeInfo
 
 // @f4 0x142ae9cb0
-namespace ns_init_hkxVertexBufferVertexDataClass {
 extern unsigned char hkxVertexBuffer_VertexDataClass_Members[];
 extern unsigned char hkxVertexBufferVertexDataClass[];
 
@@ -262,4 +249,3 @@ void init_hkxVertexBufferVertexDataClass()
 {
     hkClass_ctor(hkxVertexBufferVertexDataClass, "hkxVertexBufferVertexData", 0, 104, 0, 0, 0, 0, hkxVertexBuffer_VertexDataClass_Members, 11, 0, 0, 0, 2);
 }
-}   // namespace ns_init_hkxVertexBufferVertexDataClass

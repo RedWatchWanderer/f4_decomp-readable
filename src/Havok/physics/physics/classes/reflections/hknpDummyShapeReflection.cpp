@@ -6,7 +6,6 @@
 #include <stddef.h>
 
 // @f4 0x141e06030
-namespace ns_finishLoadedObjecthknpDummyShape {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpDummyShape_ctor(void* apThis);
@@ -16,7 +15,6 @@ void finishLoadedObjecthknpDummyShape(void* apThis)
 	if (apThis)
 		hknpDummyShape_ctor(apThis);
 }
-}   // namespace ns_finishLoadedObjecthknpDummyShape
 
 // @f4 0x141e06050
 namespace ns_cleanupLoadedObjecthknpDummyShape {
@@ -36,7 +34,6 @@ void cleanupLoadedObjecthknpDummyShape(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthknpDummyShape
 
 // @f4 0x141e06060
-namespace ns_getVtablehknpDummyShape {
 void hknpDummyShape_ctor(void* pObject, int flag);
 
 void* getVtablehknpDummyShape()
@@ -45,10 +42,8 @@ void* getVtablehknpDummyShape()
     hknpDummyShape_ctor(object, 0);
     return *(void**)object;
 }
-}   // namespace ns_getVtablehknpDummyShape
 
 // @f4 0x142b10760
-namespace ns_init_hknpDummyShapeClass {
 extern unsigned char hknpDummyShape_Members[];
 extern unsigned char hknpShapeClass[];
 extern unsigned char hknpDummyShapeClass[];
@@ -59,7 +54,6 @@ void init_hknpDummyShapeClass()
 {
     hkClass_ctor(hknpDummyShapeClass, "hknpDummyShape", hknpShapeClass, 96, 0, 0, 0, 0, hknpDummyShape_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpDummyShapeClass
 
 // @f4 0x142b107d0
 namespace ns_init_hknpDummyShapeTypeInfo {

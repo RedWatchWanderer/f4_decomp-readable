@@ -124,7 +124,6 @@ BGSAction* GetActionPostJetpack()
 }   // namespace ns_JetpackUtils_GetActionPostJetpack
 
 // @f4 0x1429b2400
-namespace ns_init_ActionJetpackDO_SC {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -140,7 +139,6 @@ void init_ActionJetpackDO_SC()
     BGSDefaultObject_ctor(ActionJetpackDO_SC, "ActionJetpack_DO", 6, str_The_action_to_get_called_when_an_actor_s);
     atexit_atonexit(atexit_ActionJetpackDO_SC);
 }
-}   // namespace ns_init_ActionJetpackDO_SC
 
 // @f4 0x1429b2440
 namespace ns_init_ActionPostJetpackDO_SC {
@@ -157,7 +155,6 @@ void init_ActionPostJetpackDO_SC()
 }   // namespace ns_init_ActionPostJetpackDO_SC
 
 // @f4 0x1429b2480
-namespace ns_init_JetpackThrustSoundDO_SC {
 extern unsigned char JetpackThrustSoundDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -168,7 +165,6 @@ void init_JetpackThrustSoundDO_SC()
     BGSDefaultObject_ctor(JetpackThrustSoundDO_SC, "JetpackThrustSound_DO", 0x84, "Sound played when the power armor jetpack is being fired");
     atexit_atonexit(atexit_JetpackThrustSoundDO_SC);
 }
-}   // namespace ns_init_JetpackThrustSoundDO_SC
 
 // @f4 0x142b5aab0
 namespace ns_atexit_ActionJetpackDO_SC {
@@ -181,14 +177,12 @@ void atexit_ActionJetpackDO_SC() { BGSDefaultObject_dtor(&ActionJetpackDO_SC); }
 }   // namespace ns_atexit_ActionJetpackDO_SC
 
 // @f4 0x142b5aac0
-namespace ns_atexit_ActionPostJetpackDO_SC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char ActionPostJetpackDO_SC;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_ActionPostJetpackDO_SC() { BGSDefaultObject_dtor(&ActionPostJetpackDO_SC); }
-}   // namespace ns_atexit_ActionPostJetpackDO_SC
 
 // @f4 0x142b5aad0
 namespace ns_atexit_JetpackThrustSoundDO_SC {

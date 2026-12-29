@@ -28,7 +28,6 @@ hkbManualSelectorTransitionEffectInternalState* hkbManualSelectorTransitionEffec
 }   // namespace ns_hkbManualSelectorTransitionEffect_createInternalState
 
 // @f4 0x141fd2b30
-namespace ns_hkbManualSelectorTransitionEffect_getInternalState {
 // src: REASONED 0x141fd2b30
 //
 // Copies one byte of the source object's state out into the caller's record.
@@ -39,7 +38,6 @@ void hkbManualSelectorTransitionEffect_getInternalState(void* apSource, void* ap
 	unsigned char uValue = ((fields::hkbManualSelectorTransitionEffect *)apSource)->m_currentTransitionEffectIndex;
 	*(unsigned char*)((char*)apDest + 0x10) = uValue;
 }
-}   // namespace ns_hkbManualSelectorTransitionEffect_getInternalState
 
 // @f4 0x141fd2b50
 namespace ns_hkbManualSelectorTransitionEffect_setInternalState {

@@ -686,7 +686,6 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequest
 }   // namespace ns_CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation
 
 // @f4 0x14117ccd0
-namespace ns_CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea {
 extern uint32_t CombatPathT_local_static_guard_12;
 extern uint32_t CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea;
 extern uint32_t CombatPathDestinationLocation_GetClassType_local_static_guard;
@@ -712,7 +711,6 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequest
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea;
 }
-}   // namespace ns_CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea
 
 // @f4 0x14117cd60
 namespace ns_CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation {
@@ -1256,7 +1254,6 @@ void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestGeneric_Combat
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea
 
 // @f4 0x14117edb0
-namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation {
 void CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation();
 
 void CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation(void)
@@ -1264,7 +1261,6 @@ void CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathing
     CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation();
     return;
 }
-}   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation
 
 // @f4 0x14117edc0
 namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea {
@@ -1818,7 +1814,6 @@ uint32_t CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestGeneric_Comb
 }   // namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation
 
 // @f4 0x14117f3f0
-namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea {
 extern uint32_t CombatCoveredPath_GetClassType_local_static_guard, CombatCoveredPath_GetClassType_uiclassType;
 extern const char str_CombatCoveredPath[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -1831,7 +1826,6 @@ uint32_t CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestGeneric_Comb
     }
     return CombatCoveredPath_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea
 
 // @f4 0x14117f430
 namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation {
@@ -2416,7 +2410,6 @@ void* CombatBehaviorTreeConditionalNode_GetType_CombatState()
 }   // namespace ns_CombatBehaviorTreeConditionalNode_GetType_CombatState
 
 // @f4 0x14117f8d0
-namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatUnreachableTargetAddedEvent {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatUnreachableTargetAddedEvent;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatUnreachableTargetAddedEvent[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -2433,7 +2426,6 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatUnreachableTargetAddedEvent
     }
     return CombatBehaviorTreeNodeObjectBase_type_CombatUnreachableTargetAddedEvent;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatUnreachableTargetAddedEvent
 
 // @f4 0x14117f930
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorCheckUnreachableTarget {
@@ -6008,14 +6000,12 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFindValidLocation(v
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFindValidLocation
 
 // @f4 0x141182000
-namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFindValidLocationLargeActor {
 void CombatObjectT_Save_CombatObject(void* apA, void* apB);
 
 void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFindValidLocationLargeActor(void* apUnused, char* apThis, void* apArg)
 {
 	CombatObjectT_Save_CombatObject(apArg, *reinterpret_cast<void**>(*reinterpret_cast<char**>(apThis) + *reinterpret_cast<unsigned int*>(apThis + 0x120)));
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFindValidLocationLargeActor
 
 // @f4 0x141182020
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFindValidLocationOnNavmesh {
@@ -7831,12 +7821,10 @@ void CombatPathT_SetupRequest_CombatBehaviorMisc()
 }   // namespace ns_CombatPathT_SetupRequest_CombatBehaviorMisc
 
 // @f4 0x141183cf0
-namespace ns_CombatPathT_SetupRequest_CombatBehaviorMisc_2 {
 // Does nothing (an empty override or callback).
 void CombatPathT_SetupRequest_CombatBehaviorMisc_2()
 {
 }
-}   // namespace ns_CombatPathT_SetupRequest_CombatBehaviorMisc_2
 
 // @f4 0x141183d00
 namespace ns_CombatPathT_SetupRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation {
@@ -8676,7 +8664,6 @@ bool CombatBehaviorTreeNodeObjectBase_Validate_CombatUnreachableTargetAddedEvent
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatUnreachableTargetAddedEvent
 
 // @f4 0x1411844c0
-namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorCheckUnreachableTarget {
 class CombatBehaviorCheckUnreachableTarget;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
@@ -8690,7 +8677,6 @@ bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorCheckUnreachableTar
 {
     return CombatBehaviorAction_Validate(thread);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorCheckUnreachableTarget
 
 // @f4 0x1411844d0
 namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFindValidLocation {
@@ -9084,7 +9070,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorMisc()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorMisc
 
 // @f4 0x142abeb00
-namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorMisc {
 extern float DEG_1_CombatBehaviorMisc;
 extern float fSmallAngleS_CombatBehaviorMisc;
 
@@ -9092,7 +9077,6 @@ void init_Movement_Constants_fSmallAngleS_CombatBehaviorMisc()
 {
     fSmallAngleS_CombatBehaviorMisc = DEG_1_CombatBehaviorMisc;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorMisc
 
 // @f4 0x142abeb20
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorMisc {
@@ -9356,14 +9340,12 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindValidLocatio
 }   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindValidLocation
 
 // @f4 0x142becd00
-namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindValidLocationLargeActor {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindValidLocationLargeActor;
 void BSFixedString_dtor(void *object);
 
 void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindValidLocationLargeActor() { BSFixedString_dtor(&CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindValidLocationLargeActor); }
-}   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindValidLocationLargeActor
 
 // @f4 0x142becd10
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindValidLocationOnNavmesh {

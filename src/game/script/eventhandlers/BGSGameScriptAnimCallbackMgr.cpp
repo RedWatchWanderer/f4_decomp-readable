@@ -4864,7 +4864,6 @@ FnStruct* GameScript_AnimationEventArguments_ctor_TESObjectREFR(FnStruct* self, 
 }   // namespace ns_GameScript_AnimationEventArguments_ctor_TESObjectREFR
 
 // @f4 0x1412cf9b0
-namespace ns_GameScript_Internal_AnimationEventCallback_ctor_BSTSmartPointer {
 void BSScript_Object_IncRef(char*);
 void BSFixedString_ctor_2(char*, char*);
 
@@ -4882,7 +4881,6 @@ char* GameScript_Internal_AnimationEventCallback_ctor_BSTSmartPointer(char* self
     BSFixedString_ctor_2((self + 0x18), asEventName);
     return self;
 }
-}   // namespace ns_GameScript_Internal_AnimationEventCallback_ctor_BSTSmartPointer
 
 // @f4 0x1412cfa10
 namespace ns_GameScript_Internal_AnimationEventCallback_ctor_BGSGameScriptAnimCallbackMgr {
@@ -8099,12 +8097,10 @@ unsigned char GameScript_SaveArrayFunctor_QSuccess(const unsigned char* value)
 }   // namespace ns_GameScript_SaveArrayFunctor_QSuccess
 
 // @f4 0x1412d2e80
-namespace ns_GameScript_SaveMapFunctor_QSuccess_uint {
 unsigned char GameScript_SaveMapFunctor_QSuccess_uint(const unsigned char* value)
 {
     return *value;
 }
-}   // namespace ns_GameScript_SaveMapFunctor_QSuccess_uint
 
 // @f4 0x1412d2e90
 namespace ns_GameScript_SaveMapFunctor_QSuccess_BSScript {
@@ -9777,14 +9773,12 @@ void atexit_GameScript_sOnAnimationEventUnregisteredC() { BSFixedString_dtor(&sO
 }   // namespace ns_atexit_GameScript_sOnAnimationEventUnregisteredC
 
 // @f4 0x142bf6e50
-namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptAnimCallbackMgr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sSelfVarNameC_BGSGameScriptAnimCallbackMgr;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptAnimCallbackMgr() { BSFixedString_dtor(&sSelfVarNameC_BGSGameScriptAnimCallbackMgr); }
-}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptAnimCallbackMgr
 
 // @f4 0x142bf6e60
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptAnimCallbackMgr {

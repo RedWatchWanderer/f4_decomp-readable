@@ -10,7 +10,6 @@
 #include <vector>
 
 // @f4 0x1425de040
-namespace ns_bnet_FileChunk_ctor {
 uint64_t bnet_FileChunk_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5, uint64_t arg6)
 {
     *reinterpret_cast<uint64_t*>(arg1) = arg2;
@@ -22,7 +21,6 @@ uint64_t bnet_FileChunk_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64
     reinterpret_cast<std::atomic<uint32_t>*>(arg6 + 0x8)->fetch_add(1);
     return arg1;
 }
-}   // namespace ns_bnet_FileChunk_ctor
 
 // @f4 0x1425de070
 namespace ns_bnet_FileChunk_dtor {

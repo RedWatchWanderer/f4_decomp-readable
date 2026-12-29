@@ -10,7 +10,6 @@
 #include <stddef.h>
 
 // @f4 0x141e05020
-namespace ns_finishLoadedObjecthknpCompressedHeightFieldShape {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpCompressedHeightFieldShape_ctor(void* apThis);
@@ -20,7 +19,6 @@ void finishLoadedObjecthknpCompressedHeightFieldShape(void* apThis)
 	if (apThis)
 		hknpCompressedHeightFieldShape_ctor(apThis);
 }
-}   // namespace ns_finishLoadedObjecthknpCompressedHeightFieldShape
 
 // @f4 0x141e05040
 namespace ns_cleanupLoadedObjecthknpCompressedHeightFieldShape {
@@ -59,7 +57,6 @@ void* getVtablehknpCompressedHeightFieldShape()
 }   // namespace ns_getVtablehknpCompressedHeightFieldShape
 
 // @f4 0x142b10040
-namespace ns_init_hknpCompressedHeightFieldShapeClass {
 extern unsigned char hknpCompressedHeightFieldShapeClass_Members[];
 extern unsigned char hknpHeightFieldShapeClass[];
 extern unsigned char hknpCompressedHeightFieldShapeClass[];
@@ -70,10 +67,8 @@ void init_hknpCompressedHeightFieldShapeClass()
 {
     hkClass_ctor(hknpCompressedHeightFieldShapeClass, "hknpCompressedHeightFieldShape", hknpHeightFieldShapeClass, 288, 0, 0, 0, 0, hknpCompressedHeightFieldShapeClass_Members, 5, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpCompressedHeightFieldShapeClass
 
 // @f4 0x142b100b0
-namespace ns_init_hknpCompressedHeightFieldShapeTypeInfo {
 extern const void* hknpCompressedHeightFieldShapeTypeInfo;
 extern const void* hknpCompressedHeightFieldShapeTypeInfo_m_scopedName;
 extern void (*hknpCompressedHeightFieldShapeTypeInfo_m_finishLoadedObjectFunction)();
@@ -96,4 +91,3 @@ void init_hknpCompressedHeightFieldShapeTypeInfo()
 	hknpCompressedHeightFieldShapeTypeInfo_m_vtable = pResult;
 	hknpCompressedHeightFieldShapeTypeInfo_m_size = 0x120;
 }
-}   // namespace ns_init_hknpCompressedHeightFieldShapeTypeInfo

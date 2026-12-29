@@ -1459,7 +1459,6 @@ void* InterfaceStrings_QSleepWaitMenu()
 }   // namespace ns_InterfaceStrings_QSleepWaitMenu
 
 // @f4 0x14204c330
-namespace ns_InterfaceStrings_QSoundMenuCancel {
 extern int S73_InterfaceStrings;
 extern unsigned char SoundMenuCancelStr[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -1476,7 +1475,6 @@ void* InterfaceStrings_QSoundMenuCancel()
     }
     return SoundMenuCancelStr;
 }
-}   // namespace ns_InterfaceStrings_QSoundMenuCancel
 
 // @f4 0x14204c390
 namespace ns_InterfaceStrings_QSoundMenuOK {
@@ -2311,14 +2309,12 @@ void atexit_InterfaceStrings_QLoadingMenu_LoadingMenuStr() { BSFixedString_dtor(
 }   // namespace ns_atexit_InterfaceStrings_QLoadingMenu_LoadingMenuStr
 
 // @f4 0x142c00d80
-namespace ns_atexit_InterfaceStrings_QLockpickingMenu3D_LockpickingMenu3DStr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char LockpickingMenu3DStr;
 void BSFixedString_dtor(void *object);
 
 void atexit_InterfaceStrings_QLockpickingMenu3D_LockpickingMenu3DStr() { BSFixedString_dtor(&LockpickingMenu3DStr); }
-}   // namespace ns_atexit_InterfaceStrings_QLockpickingMenu3D_LockpickingMenu3DStr
 
 // @f4 0x142c00d90
 namespace ns_atexit_InterfaceStrings_QLockpickingMenu_LockpickingMenuStr {

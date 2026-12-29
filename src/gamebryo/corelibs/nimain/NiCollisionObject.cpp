@@ -11,7 +11,6 @@
 #include "NiObject.h"
 
 // @f4 0x142971c20
-namespace ns_NiCollisionObject_CopyMembers {
 void NiObject_CopyMembers();
 
 void NiCollisionObject_CopyMembers(void)
@@ -19,10 +18,8 @@ void NiCollisionObject_CopyMembers(void)
     NiObject_CopyMembers();
     return;
 }
-}   // namespace ns_NiCollisionObject_CopyMembers
 
 // @f4 0x142971c30
-namespace ns_NiCollisionObject_LoadBinary {
 void NiObject_LoadBinary(void*, void*);
 void NiStream_ReadLinkID(void*);
 
@@ -31,7 +28,6 @@ void NiCollisionObject_LoadBinary(void* apArg1, void* apArg2)
     NiObject_LoadBinary(apArg1, apArg2);
     NiStream_ReadLinkID(apArg2);
 }
-}   // namespace ns_NiCollisionObject_LoadBinary
 
 // @f4 0x142971c60
 namespace ns_NiCollisionObject_LinkObject {
@@ -362,7 +358,6 @@ const NiRTTI* NiCollisionObject::GetRTTI() const
 }   // namespace ns_NiCollisionObject_GetRTTI
 
 // @f4 0x142b51400
-namespace ns_init_NiCollisionObject_ms_RTTI {
 struct NiRTTI;
 
 extern NiRTTI NiObject_ms_RTTI;
@@ -374,4 +369,3 @@ void init_NiCollisionObject_ms_RTTI()
 {
     NiRTTI_ctor(&NiCollisionObject_ms_RTTI, "NiCollisionObject", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_NiCollisionObject_ms_RTTI

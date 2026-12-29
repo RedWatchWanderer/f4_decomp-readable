@@ -29,7 +29,6 @@ void std_Sort_bnet_StringCountryPair_int64_lambda_57038108_caller(Container* sel
 }   // namespace ns_std_Sort_bnet_StringCountryPair_int64_lambda_57038108_caller
 
 // @f4 0x1425a7f30
-namespace ns_bnet_impl_StringUtil_Compare_caller {
 int bnet_impl_StringUtil_Compare_char(const void* first, const void* second);
 
 // Answers whether the first held value orders before the second (bnet_impl_StringUtil_Compare_char is negative).
@@ -37,4 +36,3 @@ bool bnet_impl_StringUtil_Compare_caller(void* const* first, void* const* second
 {
     return bnet_impl_StringUtil_Compare_char(*first, *second) < 0;
 }
-}   // namespace ns_bnet_impl_StringUtil_Compare_caller

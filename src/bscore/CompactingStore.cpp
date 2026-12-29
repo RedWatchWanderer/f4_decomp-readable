@@ -3164,7 +3164,6 @@ extern "C" void BSTObjectArena_ClearFront_CompactingStore(Cls* self)
 }   // namespace ns_BSTObjectArena_ClearFront_CompactingStore
 
 // @f4 0x141b19e00
-namespace ns_BSTObjectArena_RemoveHeadPage_CompactingStore {
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -3196,7 +3195,6 @@ void BSTObjectArena_RemoveHeadPage_CompactingStore(NodeQueue* queue, bool releas
 		queue->freeList = reused;
 	}
 }
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_CompactingStore
 
 // @f4 0x141b19e80
 namespace ns_BSTObjectArena_Reserve_CompactingStore {

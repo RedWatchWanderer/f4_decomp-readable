@@ -1000,7 +1000,6 @@ int32_t _EncodeTGAHeader(const Image& image, TGA_HEADER& header, uint32_t& convF
 }   // namespace ns_DirectX_EncodeTGAHeader
 
 // @f4 0x141d3cd90
-namespace ns_DirectX_Copy24bppScanline {
 // src: DirectXTex (MIT License, Copyright (c) Microsoft Corporation), _Copy24bppScanline
 // in DirectXTexTGA.cpp: packs 32-bit BGRX pixels into a 24-bit scanline.
 
@@ -1023,10 +1022,8 @@ void DirectX_Copy24bppScanline(void* pDestination, size_t outSize, const void* p
         *(dPtr++) = uint8_t((t & 0xFF0000) >> 16); // Red
     }
 }
-}   // namespace ns_DirectX_Copy24bppScanline
 
 // @f4 0x141d3ce00
-namespace ns_DirectX_Blob_dtor {
 void DirectX_Blob_Release();
 
 void DirectX_Blob_dtor(void)
@@ -1034,4 +1031,3 @@ void DirectX_Blob_dtor(void)
     DirectX_Blob_Release();
     return;
 }
-}   // namespace ns_DirectX_Blob_dtor

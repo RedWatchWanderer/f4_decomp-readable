@@ -13358,7 +13358,6 @@ void* BSTDerivedCreator_Create_PlayerSneakStateChangeHandler(void) {
 }   // namespace ns_BSTDerivedCreator_Create_PlayerSneakStateChangeHandler
 
 // @f4 0x140f89d10
-namespace ns_BSTDerivedCreator_Create_PlayerTerminalEnterHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -13383,7 +13382,6 @@ void* BSTDerivedCreator_Create_PlayerTerminalEnterHandler(void) {
     }
     return nullptr;
 }
-}   // namespace ns_BSTDerivedCreator_Create_PlayerTerminalEnterHandler
 
 // @f4 0x140f89d70
 namespace ns_BSTDerivedCreator_Create_RagdollAndGetUpHandler {

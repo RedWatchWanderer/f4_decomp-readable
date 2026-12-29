@@ -81,7 +81,6 @@ void NiPSysData_LinkObject(void)
 }   // namespace ns_NiPSysData_LinkObject
 
 // @f4 0x141c63f50
-namespace ns_NiPSysData_RegisterStreamables {
 void NiParticlesData_RegisterStreamables();
 
 void NiPSysData_RegisterStreamables(void)
@@ -89,7 +88,6 @@ void NiPSysData_RegisterStreamables(void)
     NiParticlesData_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysData_RegisterStreamables
 
 // @f4 0x141c63f60
 namespace ns_NiPSysData_SaveBinary {
@@ -243,7 +241,6 @@ void NiPSysData_Replace(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace ns_NiPSysData_Replace
 
 // @f4 0x141c64390
-namespace ns_NiPSysData_ReplaceRotationSpeeds {
 uint64_t NiFree_NiMemoryDefines(uint64_t);
 
 uint64_t NiPSysData_ReplaceRotationSpeeds(uint64_t self, uint64_t pfRotationSpeeds)
@@ -253,7 +250,6 @@ uint64_t NiPSysData_ReplaceRotationSpeeds(uint64_t self, uint64_t pfRotationSpee
     *reinterpret_cast<uint64_t*>(self + 0x98) = pfRotationSpeeds;
     return callResult1;
 }
-}   // namespace ns_NiPSysData_ReplaceRotationSpeeds
 
 // @f4 0x141c643d0
 namespace ns_NiPSysData_RemoveParticle {
@@ -478,7 +474,6 @@ void CreateNS_NiPSysData_Create(void)
 }   // namespace ns_CreateNS_NiPSysData_Create
 
 // @f4 0x141c64640
-namespace ns_NiPSysData_scalar_deleting_dtor {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 
@@ -500,7 +495,6 @@ NiPSysData* NiPSysData_scalar_deleting_dtor(NiPSysData* self, int flags)
     }
     return self;
 }
-}   // namespace ns_NiPSysData_scalar_deleting_dtor
 
 // @f4 0x141c646a0
 namespace ns_NiPSysData_AddParticle {

@@ -10,7 +10,6 @@
 #include <algorithm>
 
 // @f4 0x1428a85b0
-namespace ns_Umbra_ShadowCullerExt_ctor {
 void Umbra_ImpShadowCuller_operator_assign(char* a, char* b);
 
 // Runs Umbra_ImpShadowCuller_operator_assign on the 16-aligned buffers.
@@ -26,7 +25,6 @@ char* Umbra_ShadowCullerExt_ctor(char* first, char* second)
     Umbra_ImpShadowCuller_operator_assign(a, b);
     return first;
 }
-}   // namespace ns_Umbra_ShadowCullerExt_ctor
 
 // @f4 0x1428a85f0
 namespace ns_Umbra_ShadowCullerExt_ctor_2 {
@@ -63,7 +61,6 @@ ShadowCullerExt::ShadowCullerExt()
 }   // namespace ns_Umbra_ShadowCullerExt_ctor_2
 
 // @f4 0x1428a9540
-namespace ns_Umbra_ShadowCullerExt_operator_assign {
 void Umbra_ImpShadowCuller_operator_assign(char* a, char* b);
 
 // Runs Umbra_ImpShadowCuller_operator_assign on the 16-aligned buffers.
@@ -79,10 +76,8 @@ char* Umbra_ShadowCullerExt_operator_assign(char* first, char* second)
     Umbra_ImpShadowCuller_operator_assign(a, b);
     return first;
 }
-}   // namespace ns_Umbra_ShadowCullerExt_operator_assign
 
 // @f4 0x1428aeb40
-namespace ns_Umbra_ShadowCullerExt_getReceiverMaskBuffer {
 void Umbra_ImpReceiverMaskBuffer_init(char* a, char* b, char* c);
 
 // Runs Umbra_ImpReceiverMaskBuffer_init on the 2-aligned second buffer and the 16-aligned first buffer (+0xf0).
@@ -98,7 +93,6 @@ int Umbra_ShadowCullerExt_getReceiverMaskBuffer(char* first, char* second)
     Umbra_ImpReceiverMaskBuffer_init(a, b + 0xf0, b);
     return 0;
 }
-}   // namespace ns_Umbra_ShadowCullerExt_getReceiverMaskBuffer
 
 // @f4 0x1428b11d0
 namespace ns_Umbra_ShadowCullerExt_isAABBActive {

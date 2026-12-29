@@ -263,7 +263,6 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiQuaternion()
 }   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiQuaternion
 
 // @f4 0x142aeeeb0
-namespace ns_init_ISQRT_FACTOR_NiQuaternion {
 // Static initializer: ISQRT_FACTOR_NiQuaternion = -0.5 / (a * sqrt(a)) * b for the constants a (real_3f758559) and b
 // (real_3f800a31).
 
@@ -276,4 +275,3 @@ void init_ISQRT_FACTOR_NiQuaternion()
 {
 	ISQRT_FACTOR_NiQuaternion = real_bf000000 / (sqrtf(real_3f758559) * real_3f758559) * real_3f800a31;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiQuaternion

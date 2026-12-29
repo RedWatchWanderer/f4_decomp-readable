@@ -102,7 +102,6 @@ extern "C" Out* std_Tree_insert_Tset_traits_basic_string(void* self, Out* out, v
 }   // namespace ns_std_Tree_insert_Tset_traits_basic_string
 
 // @f4 0x141497e10
-namespace ns_std_set_insert_char {
 extern uint8_t Nil_obj;
 uint64_t std_Tree_Insert_nohint_Tset_traits_basic_string(uint8_t *, uint8_t *, uint64_t, uint8_t *, uint8_t);
 
@@ -118,4 +117,3 @@ uint8_t * std_set_insert_char(uint8_t *self,uint8_t *a1,uint8_t *a2)
     a1[8] = v1;
     return a1;
 }
-}   // namespace ns_std_set_insert_char

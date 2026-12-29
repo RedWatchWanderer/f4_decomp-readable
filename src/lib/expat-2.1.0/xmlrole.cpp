@@ -130,7 +130,6 @@ __int64 element2(__int64 a1, int a2, __int64 a3, __int64 a4, QueryContext *a5)
 }   // namespace ns_element2
 
 // @f4 0x14244dc80
-namespace ns_externalSubset0 {
 
 int externalSubset1(void** handler, int code, void* a, void* b, Extra c);
 
@@ -144,7 +143,6 @@ int externalSubset0(void** handler, int code, void* a, void* b, Extra c)
     }
     return externalSubset1(handler, code, a, b, c);
 }
-}   // namespace ns_externalSubset0
 
 // @f4 0x14244dcc0
 namespace ns_XmlPrologStateInitExternalEntity {

@@ -319,7 +319,6 @@ void hknpRagdollMotorController_operator_new(unsigned long long value)
 }   // namespace ns_hknpRagdollMotorController_operator_new
 
 // @f4 0x1419c0f20
-namespace ns_hkbRagdollController_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -333,10 +332,8 @@ void hkbRagdollController_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbRagdollController_operator_delete
 
 // @f4 0x1419c0f70
-namespace ns_hkbnpRagdollPoweredConstraintController_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -350,7 +347,6 @@ void hkbnpRagdollPoweredConstraintController_operator_delete(GameObject* object,
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbnpRagdollPoweredConstraintController_operator_delete
 
 // @f4 0x1419c0fd0
 namespace ns_hkbRagdollController_scalar_deleting_dtor {

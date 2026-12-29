@@ -231,11 +231,9 @@ SettingT<GameSettingCollection> fOutOfBreathActionPointsRegenDelay("fOutOfBreath
 }   // namespace ns_init_fOutOfBreathActionPointsRegenDelay
 
 // @f4 0x142a302d0
-namespace ns_init_fPCBaseHealthMult {
 // src: PC_PDB_2019 0x142a302d0: fPCBaseHealthMult. One definition, two functions: its dynamic initializer 0x142a302d0 and its atexit
 // destructor 0x142ba1eb0.
 SettingT<GameSettingCollection> fPCBaseHealthMult("fPCBaseHealthMult", 2.0f);
-}   // namespace ns_init_fPCBaseHealthMult
 
 // @f4 0x142a303b0
 namespace ns_init_fPCHealthLevelBonus {
@@ -343,11 +341,9 @@ SettingT<GameSettingCollection> fPersJokeConf("fPersJokeConf", -1.0f);
 }   // namespace ns_init_fPersJokeConf
 
 // @f4 0x142a318b0
-namespace ns_init_fPersJokeStre {
 // src: PC_PDB_2019 0x142a318b0: fPersJokeStre. One definition, two functions: its dynamic initializer 0x142a318b0 and its atexit
 // destructor 0x142ba2b30.
 SettingT<GameSettingCollection> fPersJokeStre("fPersJokeStre", 1.0f);
-}   // namespace ns_init_fPersJokeStre
 
 // @f4 0x142a340c0
 namespace ns_init_fSplashSoundMedium {
@@ -455,11 +451,9 @@ SettingT<GameSettingCollection> iClassAgent("iClassAgent", 145298);
 }   // namespace ns_init_iClassAgent
 
 // @f4 0x142a35ac0
-namespace ns_init_iClassArcher {
 // src: PC_PDB_2019 0x142a35ac0: iClassArcher. One definition, two functions: its dynamic initializer 0x142a35ac0 and its atexit
 // destructor 0x142ba50f0.
 SettingT<GameSettingCollection> iClassArcher("iClassArcher", 145291);
-}   // namespace ns_init_iClassArcher
 
 // @f4 0x142a35b20
 namespace ns_init_iClassAssassin {
@@ -567,11 +561,9 @@ SettingT<GameSettingCollection> iClassScout("iClassScout", 145290);
 }   // namespace ns_init_iClassScout
 
 // @f4 0x142a360c0
-namespace ns_init_iClassSorcerer {
 // src: PC_PDB_2019 0x142a360c0: iClassSorcerer. One definition, two functions: its dynamic initializer 0x142a360c0 and its atexit
 // destructor 0x142ba54f0.
 SettingT<GameSettingCollection> iClassSorcerer("iClassSorcerer", 145324);
-}   // namespace ns_init_iClassSorcerer
 
 // @f4 0x142a36120
 namespace ns_init_iClassSpellsword {
@@ -679,11 +671,9 @@ SettingT<GameSettingCollection> iDeathDropWeaponChance("iDeathDropWeaponChance",
 }   // namespace ns_init_iDeathDropWeaponChance
 
 // @f4 0x142a366c0
-namespace ns_init_iDialogueDispositionFriendValue {
 // src: PC_PDB_2019 0x142a366c0: iDialogueDispositionFriendValue. One definition, two functions: its dynamic initializer 0x142a366c0 and its atexit
 // destructor 0x142ba58f0.
 SettingT<GameSettingCollection> iDialogueDispositionFriendValue("iDialogueDispositionFriendValue", 50);
-}   // namespace ns_init_iDialogueDispositionFriendValue
 
 // @f4 0x142a36720
 namespace ns_init_iFallLegDamageChance {
@@ -791,11 +781,9 @@ SettingT<GameSettingCollection> iPerkHeavyArmorJumpSum("iPerkHeavyArmorJumpSum",
 }   // namespace ns_init_iPerkHeavyArmorJumpSum
 
 // @f4 0x142a36cc0
-namespace ns_init_iPerkHeavyArmorSinkSum {
 // src: PC_PDB_2019 0x142a36cc0: iPerkHeavyArmorSinkSum. One definition, two functions: its dynamic initializer 0x142a36cc0 and its atexit
 // destructor 0x142ba5cf0.
 SettingT<GameSettingCollection> iPerkHeavyArmorSinkSum("iPerkHeavyArmorSinkSum", 35);
-}   // namespace ns_init_iPerkHeavyArmorSinkSum
 
 // @f4 0x142a36d20
 namespace ns_init_iPersuasionAngleMax {
@@ -903,11 +891,9 @@ SettingT<GameSettingCollection> iPersuasionPower2("iPersuasionPower2", 20);
 }   // namespace ns_init_iPersuasionPower2
 
 // @f4 0x142a372c0
-namespace ns_init_iPersuasionPower3 {
 // src: PC_PDB_2019 0x142a372c0: iPersuasionPower3. One definition, two functions: its dynamic initializer 0x142a372c0 and its atexit
 // destructor 0x142ba60f0.
 SettingT<GameSettingCollection> iPersuasionPower3("iPersuasionPower3", 40);
-}   // namespace ns_init_iPersuasionPower3
 
 // @f4 0x142a37320
 namespace ns_init_iPlayerCustomClass {
@@ -1015,11 +1001,9 @@ SettingT<GameSettingCollection> iTrainingNumAllowedPerLevel("iTrainingNumAllowed
 }   // namespace ns_init_iTrainingNumAllowedPerLevel
 
 // @f4 0x142a378c0
-namespace ns_init_iTryTalkAnimationAmount {
 // src: PC_PDB_2019 0x142a378c0: iTryTalkAnimationAmount. One definition, two functions: its dynamic initializer 0x142a378c0 and its atexit
 // destructor 0x142ba64f0.
 SettingT<GameSettingCollection> iTryTalkAnimationAmount("iTryTalkAnimationAmount", 5);
-}   // namespace ns_init_iTryTalkAnimationAmount
 
 // @f4 0x142a37920
 namespace ns_init_iXPBase {
@@ -1127,11 +1111,9 @@ SettingT<GameSettingCollection> fActorSwimBreathDamage("fActorSwimBreathDamage",
 }   // namespace ns_atexit_fActorSwimBreathDamage
 
 // @f4 0x142b9e470
-namespace ns_atexit_fActorSwimBreathTime {
 // src: PC_PDB_2019 0x142a29ca0: fActorSwimBreathTime. One definition, two functions: its dynamic initializer 0x142a29ca0 and its atexit
 // destructor 0x142b9e470.
 SettingT<GameSettingCollection> fActorSwimBreathTime("fActorSwimBreathTime", 35.0f);
-}   // namespace ns_atexit_fActorSwimBreathTime
 
 // @f4 0x142b9e4b0
 namespace ns_atexit_fActorWeaponDesirabilityDamageMult {
@@ -1239,11 +1221,9 @@ SettingT<GameSettingCollection> fCameraShakeDistFadeStart("fCameraShakeDistFadeS
 }   // namespace ns_atexit_fCameraShakeDistFadeStart
 
 // @f4 0x142b9e870
-namespace ns_atexit_fCameraShakeDistMin {
 // src: PC_PDB_2019 0x142a2a3c0: fCameraShakeDistMin. One definition, two functions: its dynamic initializer 0x142a2a3c0 and its atexit
 // destructor 0x142b9e870.
 SettingT<GameSettingCollection> fCameraShakeDistMin("fCameraShakeDistMin", 300.0f);
-}   // namespace ns_atexit_fCameraShakeDistMin
 
 // @f4 0x142b9e8b0
 namespace ns_atexit_fCameraShakeExplosionDistMult {
@@ -1351,11 +1331,9 @@ SettingT<GameSettingCollection> fConeProjectileEnvironmentDistance("fConeProject
 }   // namespace ns_atexit_fConeProjectileEnvironmentDistance
 
 // @f4 0x142b9ec70
-namespace ns_atexit_fConeProjectileEnvironmentTimer {
 // src: PC_PDB_2019 0x142a2aac0: fConeProjectileEnvironmentTimer. One definition, two functions: its dynamic initializer 0x142a2aac0 and its atexit
 // destructor 0x142b9ec70.
 SettingT<GameSettingCollection> fConeProjectileEnvironmentTimer("fConeProjectileEnvironmentTimer", 0.1f);
-}   // namespace ns_atexit_fConeProjectileEnvironmentTimer
 
 // @f4 0x142b9ecb0
 namespace ns_atexit_fConeProjectileForceBase {
@@ -1463,11 +1441,9 @@ SettingT<GameSettingCollection> fDamagedAVRegenDelay("fDamagedAVRegenDelay", 1.0
 }   // namespace ns_atexit_fDamagedAVRegenDelay
 
 // @f4 0x142b9f070
-namespace ns_atexit_fDamagedConditionRegenDelay {
 // src: PC_PDB_2019 0x142a2b1c0: fDamagedConditionRegenDelay. One definition, two functions: its dynamic initializer 0x142a2b1c0 and its atexit
 // destructor 0x142b9f070.
 SettingT<GameSettingCollection> fDamagedConditionRegenDelay("fDamagedConditionRegenDelay", 5.0f);
-}   // namespace ns_atexit_fDamagedConditionRegenDelay
 
 // @f4 0x142b9f0b0
 namespace ns_atexit_fDamagedHealthRegenDelay {
@@ -1575,11 +1551,9 @@ SettingT<GameSettingCollection> fDialogueSmartCameraCheckHeightOffset("fDialogue
 }   // namespace ns_atexit_fDialogueSmartCameraCheckHeightOffset
 
 // @f4 0x142b9f470
-namespace ns_atexit_fDiffMultEffectDuration_E {
 // src: PC_PDB_2019 0x142a2b8c0: fDiffMultEffectDuration_E. One definition, two functions: its dynamic initializer 0x142a2b8c0 and its atexit
 // destructor 0x142b9f470.
 SettingT<GameSettingCollection> fDiffMultEffectDuration_E("fDiffMultEffectDuration_E", 1.0f);
-}   // namespace ns_atexit_fDiffMultEffectDuration_E
 
 // @f4 0x142b9f4b0
 namespace ns_atexit_fDiffMultEffectDuration_H {
@@ -1687,11 +1661,9 @@ SettingT<GameSettingCollection> fDiffMultHPByPC_H("fDiffMultHPByPCH", 0.75f);
 }   // namespace ns_atexit_fDiffMultHPByPC_H
 
 // @f4 0x142b9f870
-namespace ns_atexit_fDiffMultHPByPC_N {
 // src: PC_PDB_2019 0x142a2bfc0: fDiffMultHPByPC_N. One definition, two functions: its dynamic initializer 0x142a2bfc0 and its atexit
 // destructor 0x142b9f870.
 SettingT<GameSettingCollection> fDiffMultHPByPC_N("fDiffMultHPByPCN", 1.0f);
-}   // namespace ns_atexit_fDiffMultHPByPC_N
 
 // @f4 0x142b9f8b0
 namespace ns_atexit_fDiffMultHPByPC_SV {
@@ -1799,11 +1771,9 @@ SettingT<GameSettingCollection> fDiffMultLegendaryChance_SV("fDiffMultLegendaryC
 }   // namespace ns_atexit_fDiffMultLegendaryChance_SV
 
 // @f4 0x142b9fc70
-namespace ns_atexit_fDiffMultLegendaryChance_TSV {
 // src: PC_PDB_2019 0x142a2c6c0: fDiffMultLegendaryChance_TSV. One definition, two functions: its dynamic initializer 0x142a2c6c0 and its atexit
 // destructor 0x142b9fc70.
 SettingT<GameSettingCollection> fDiffMultLegendaryChance_TSV("fDiffMultLegendaryChance_TSV", 20.0f);
-}   // namespace ns_atexit_fDiffMultLegendaryChance_TSV
 
 // @f4 0x142b9fcb0
 namespace ns_atexit_fDiffMultLegendaryChance_VE {
@@ -1911,11 +1881,9 @@ SettingT<GameSettingCollection> fDiffMultXP_VE("fDiffMultXPVE", 0.5f);
 }   // namespace ns_atexit_fDiffMultXP_VE
 
 // @f4 0x142ba0070
-namespace ns_atexit_fDiffMultXP_VH {
 // src: PC_PDB_2019 0x142a2cdc0: fDiffMultXP_VH. One definition, two functions: its dynamic initializer 0x142a2cdc0 and its atexit
 // destructor 0x142ba0070.
 SettingT<GameSettingCollection> fDiffMultXP_VH("fDiffMultXPVH", 2.0f);
-}   // namespace ns_atexit_fDiffMultXP_VH
 
 // @f4 0x142ba00b0
 namespace ns_atexit_fDifficultyDefaultValue {
@@ -2023,11 +1991,9 @@ SettingT<GameSettingCollection> fEssentialDeathTime("fEssentialDeathTime", 30.0f
 }   // namespace ns_atexit_fEssentialDeathTime
 
 // @f4 0x142ba0470
-namespace ns_atexit_fEssentialHealthPercentReGain {
 // src: PC_PDB_2019 0x142a2d4c0: fEssentialHealthPercentReGain. One definition, two functions: its dynamic initializer 0x142a2d4c0 and its atexit
 // destructor 0x142ba0470.
 SettingT<GameSettingCollection> fEssentialHealthPercentReGain("fEssentialHealthPercentReGain", 0.3f);
-}   // namespace ns_atexit_fEssentialHealthPercentReGain
 
 // @f4 0x142ba04b0
 namespace ns_atexit_fEssentialStimpakTime {
@@ -2135,11 +2101,9 @@ SettingT<GameSettingCollection> fFallLegDamageMult("fFallLegDamageMult", 0.5f);
 }   // namespace ns_atexit_fFallLegDamageMult
 
 // @f4 0x142ba0870
-namespace ns_atexit_fFastTravelSpeedMult {
 // src: PC_PDB_2019 0x142a2dbc0: fFastTravelSpeedMult. One definition, two functions: its dynamic initializer 0x142a2dbc0 and its atexit
 // destructor 0x142ba0870.
 SettingT<GameSettingCollection> fFastTravelSpeedMult("fFastTravelSpeedMult", 1.0f);
-}   // namespace ns_atexit_fFastTravelSpeedMult
 
 // @f4 0x142ba08b0
 namespace ns_atexit_fFeetUnderwaterThreshold {
@@ -2247,11 +2211,9 @@ SettingT<GameSettingCollection> fGameplayiSpeakingEmotionMinDeltaChange("fGamepl
 }   // namespace ns_atexit_fGameplayiSpeakingEmotionMinDeltaChange
 
 // @f4 0x142ba0c70
-namespace ns_atexit_fGrabMaxWeightRunning {
 // src: PC_PDB_2019 0x142a2e2c0: fGrabMaxWeightRunning. One definition, two functions: its dynamic initializer 0x142a2e2c0 and its atexit
 // destructor 0x142ba0c70.
 SettingT<GameSettingCollection> fGrabMaxWeightRunning("fGrabMaxWeightRunning", 50.0f);
-}   // namespace ns_atexit_fGrabMaxWeightRunning
 
 // @f4 0x142ba0cb0
 namespace ns_atexit_fGrabMaxWeightWalking {
@@ -2359,11 +2321,9 @@ SettingT<GameSettingCollection> fJumpFallHeightExponentNPC("fJumpFallHeightExpon
 }   // namespace ns_atexit_fJumpFallHeightExponentNPC
 
 // @f4 0x142ba1070
-namespace ns_atexit_fJumpFallHeightMin {
 // src: PC_PDB_2019 0x142a2e9c0: fJumpFallHeightMin. One definition, two functions: its dynamic initializer 0x142a2e9c0 and its atexit
 // destructor 0x142ba1070.
 SettingT<GameSettingCollection> fJumpFallHeightMin("fJumpFallHeightMin", 600.0f);
-}   // namespace ns_atexit_fJumpFallHeightMin
 
 // @f4 0x142ba10b0
 namespace ns_atexit_fJumpFallHeightMinNPC {
@@ -2471,11 +2431,9 @@ SettingT<GameSettingCollection> fLockMinChance("fLockMinChance", 0.0f);
 }   // namespace ns_atexit_fLockMinChance
 
 // @f4 0x142ba1470
-namespace ns_atexit_fLockSkillBase {
 // src: PC_PDB_2019 0x142a2f0c0: fLockSkillBase. One definition, two functions: its dynamic initializer 0x142a2f0c0 and its atexit
 // destructor 0x142ba1470.
 SettingT<GameSettingCollection> fLockSkillBase("fLockSkillBase", 0.0f);
-}   // namespace ns_atexit_fLockSkillBase
 
 // @f4 0x142ba14b0
 namespace ns_atexit_fLockSkillMult {
@@ -2583,11 +2541,9 @@ SettingT<GameSettingCollection> fLockpickXPRewardHard("fLockpickXPRewardHard", 5
 }   // namespace ns_atexit_fLockpickXPRewardHard
 
 // @f4 0x142ba1870
-namespace ns_atexit_fLockpickXPRewardVeryHard {
 // src: PC_PDB_2019 0x142a2f7c0: fLockpickXPRewardVeryHard. One definition, two functions: its dynamic initializer 0x142a2f7c0 and its atexit
 // destructor 0x142ba1870.
 SettingT<GameSettingCollection> fLockpickXPRewardVeryHard("fLockpickXPRewardVeryHard", 60.0f);
-}   // namespace ns_atexit_fLockpickXPRewardVeryHard
 
 // @f4 0x142ba18b0
 namespace ns_atexit_fLowHealthTutorialPercentage {
@@ -2695,11 +2651,9 @@ SettingT<GameSettingCollection> fMoveWeightMin("fMoveWeightMin", 0.0f);
 }   // namespace ns_atexit_fMoveWeightMin
 
 // @f4 0x142ba1c70
-namespace ns_atexit_fNPCAttributeHealthMult {
 // src: PC_PDB_2019 0x142a2fee0: fNPCAttributeHealthMult. One definition, two functions: its dynamic initializer 0x142a2fee0 and its atexit
 // destructor 0x142ba1c70.
 SettingT<GameSettingCollection> fNPCAttributeHealthMult("fNPCAttributeHealthMult", 0.5f);
-}   // namespace ns_atexit_fNPCAttributeHealthMult
 
 // @f4 0x142ba1cb0
 namespace ns_atexit_fNPCBaseMagickaMult {
@@ -2807,11 +2761,9 @@ SettingT<GameSettingCollection> fPartialPickVeryHard("fPartialPickVeryHard", 26.
 }   // namespace ns_atexit_fPartialPickVeryHard
 
 // @f4 0x142ba20b0
-namespace ns_atexit_fPerkComponentRadarCheckDistance {
 // src: PC_PDB_2019 0x142a30650: fPerkComponentRadarCheckDistance. One definition, two functions: its dynamic initializer 0x142a30650 and its atexit
 // destructor 0x142ba20b0.
 SettingT<GameSettingCollection> fPerkComponentRadarCheckDistance("fPerkComponentRadarCheckDistance", 192.0f);
-}   // namespace ns_atexit_fPerkComponentRadarCheckDistance
 
 // @f4 0x142ba20f0
 namespace ns_atexit_fPerkComponentRadarDeactivateDistance {

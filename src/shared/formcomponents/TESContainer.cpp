@@ -1266,14 +1266,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESContainer
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESContainer
 
 // @f4 0x1429abc40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESContainer {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESContainer;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESContainer(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESContainer);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESContainer
 
 // @f4 0x1429abc50
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESContainer {
@@ -1356,7 +1354,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESContainer()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESContainer
 
 // @f4 0x1429abd00
-namespace ns_init_Movement_Constants_fSmallAngleS_TESContainer {
 extern float DEG_1_TESContainer;
 extern float fSmallAngleS_TESContainer;
 
@@ -1364,7 +1361,6 @@ void init_Movement_Constants_fSmallAngleS_TESContainer()
 {
     fSmallAngleS_TESContainer = DEG_1_TESContainer;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_TESContainer
 
 // @f4 0x1429abd20
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESContainer {

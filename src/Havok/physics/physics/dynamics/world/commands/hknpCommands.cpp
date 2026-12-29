@@ -1232,7 +1232,6 @@ void hknpSetBodyMaterialCommand::printCommand(hknpWorld* world, hkOstream& out) 
 }   // namespace ns_hknpSetBodyMaterialCommand_printCommand
 
 // @f4 0x141771580
-namespace ns_hknpSetBodyMotionCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern uint64_t hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
@@ -1250,7 +1249,6 @@ void hknpSetBodyMotionCommand_printCommand(int64_t self,uint64_t world,uint64_t 
   hkOstream_operator_shl_uint((uint64_t)(value3), (uint64_t)(motionId_m_value));
   return;
 }
-}   // namespace ns_hknpSetBodyMotionCommand_printCommand
 
 // @f4 0x1417715d0
 namespace ns_hknpSetBodyMotionPropertiesCommand_printCommand {

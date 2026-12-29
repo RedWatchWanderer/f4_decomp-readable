@@ -721,7 +721,6 @@ Obj* PathingRequestHide_GetThreatLocation(Obj* self) { return (Obj*)((char*)self
 }   // namespace ns_PathingRequestHide_GetThreatLocation
 
 // @f4 0x142a66460
-namespace ns_init_autoRegisterPathingRequestHide {
 extern int icrc_PathingRequestHide;
 extern unsigned char autoRegisterPathingRequestHide[];
 void AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestHide(void*, int);
@@ -738,7 +737,6 @@ void init_autoRegisterPathingRequestHide()
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestHide(autoRegisterPathingRequestHide, icrc_PathingRequestHide);
     atexit_atonexit(atexit_autoRegisterPathingRequestHide);
 }
-}   // namespace ns_init_autoRegisterPathingRequestHide
 
 // @f4 0x142bbe590
 namespace ns_atexit_autoRegisterPathingRequestHide {

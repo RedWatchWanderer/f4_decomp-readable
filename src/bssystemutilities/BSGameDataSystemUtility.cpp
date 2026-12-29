@@ -461,7 +461,6 @@ uint64_t BSGameDataSystemUtility_GetDLCMasterFile(uint64_t aIndex)
 }   // namespace ns_BSGameDataSystemUtility_GetDLCMasterFile
 
 // @f4 0x14292bcd0
-namespace ns_BSGameDataSystemUtility_GetDLCTitleForDLCMasterFile {
 extern const char* const pDLCMasterFileNamesA[7];
 extern const char* const pDLCTitlesA[7];
 
@@ -481,7 +480,6 @@ const char* BSGameDataSystemUtility_GetDLCTitleForDLCMasterFile(const char* name
         return pDLCTitlesA[found];
     return 0;
 }
-}   // namespace ns_BSGameDataSystemUtility_GetDLCTitleForDLCMasterFile
 
 // @f4 0x14292bd50
 namespace ns_BSGameDataSystemUtility_ctor {
@@ -777,13 +775,11 @@ void BSGameDataSystemUtility_DoMessage(BSGameDataSystemUtility*)
 }   // namespace ns_BSGameDataSystemUtility_DoMessage
 
 // @f4 0x14292c0e0
-namespace ns_BSGameDataSystemUtility_EnumerateDLCPackages {
 class BSGameDataSystemUtility;
 
 void BSGameDataSystemUtility_EnumerateDLCPackages(BSGameDataSystemUtility*)
 {
 }
-}   // namespace ns_BSGameDataSystemUtility_EnumerateDLCPackages
 
 // @f4 0x14292c0f0
 namespace ns_BSGameDataSystemUtility_FindAndRegisterDLC {

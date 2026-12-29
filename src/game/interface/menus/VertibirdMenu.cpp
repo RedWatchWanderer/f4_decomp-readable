@@ -120,7 +120,6 @@ int VertibirdMenu_lambda_7f167b6a_operator_call(Target** slot)
 }   // namespace ns_VertibirdMenu_lambda_7f167b6a_operator_call
 
 // @f4 0x140be9850
-namespace ns_VertibirdMenu_lambda_817ef81d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -130,7 +129,6 @@ bool VertibirdMenu_lambda_817ef81d_operator_call(unsigned int* apValue, void** a
 		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_VertibirdMenu_lambda_817ef81d_operator_call
 
 // @f4 0x140be98d0
 namespace ns_VertibirdMenu_lambda_ab43bddc_operator_call {

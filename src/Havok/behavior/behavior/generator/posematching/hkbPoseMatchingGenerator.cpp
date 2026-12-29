@@ -23,7 +23,6 @@ __m128 hkMath_quadReciprocal_hkbPoseMatchingGenerator(const __m128* values)
 }   // namespace ns_hkMath_quadReciprocal_hkbPoseMatchingGenerator
 
 // @f4 0x1419bc130
-namespace ns_hkMath_quadReciprocalSquareRoot_hkbPoseMatchingGenerator {
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hkbPoseMatchingGenerator(const Vector4* vector)
 {
@@ -32,7 +31,6 @@ __m128 hkMath_quadReciprocalSquareRoot_hkbPoseMatchingGenerator(const Vector4* v
     const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_hkbPoseMatchingGenerator
 
 // @f4 0x1419bc160
 #pragma push_macro("HK_FORCE_INLINE")
@@ -191,7 +189,6 @@ void hkbPoseMatchingGenerator_dtor(hkbPoseMatchingGenerator* self)
 }   // namespace ns_hkbPoseMatchingGenerator_dtor
 
 // @f4 0x1419bc320
-namespace ns_hkbPoseMatchingGenerator_getClassType {
 void hkbPoseMatchingGenerator_staticClass();
 
 void hkbPoseMatchingGenerator_getClassType(void)
@@ -199,7 +196,6 @@ void hkbPoseMatchingGenerator_getClassType(void)
     hkbPoseMatchingGenerator_staticClass();
     return;
 }
-}   // namespace ns_hkbPoseMatchingGenerator_getClassType
 
 // @f4 0x1419bcab0
 namespace ns_hkbPoseMatchingGenerator_update {
@@ -214,7 +210,6 @@ void hkbPoseMatchingGenerator_update(void* self, void* arg, float value)
 }   // namespace ns_hkbPoseMatchingGenerator_update
 
 // @f4 0x1419bcaf0
-namespace ns_hkbPoseMatchingGenerator_handleEvent {
 void hkbPoseMatchingGenerator_handleEvent(int64_t self,uint64_t context,int *e)
 {
   if (*e == ((fields::hkbPoseMatchingGenerator *)self)->m_startPlayingEventId) {
@@ -227,7 +222,6 @@ void hkbPoseMatchingGenerator_handleEvent(int64_t self,uint64_t context,int *e)
   }
   return;
 }
-}   // namespace ns_hkbPoseMatchingGenerator_handleEvent
 
 // @f4 0x1419bcb30
 namespace ns_hkbPoseMatchingGenerator_deactivate {

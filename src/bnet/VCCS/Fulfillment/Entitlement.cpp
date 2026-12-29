@@ -61,7 +61,6 @@ BnetStringRecord::BnetStringRecord(const BnetStringRecord& other) : id(other.id)
 }   // namespace ns_bnet_VCCS_Fulfillment_Entitlement_ctor
 
 // @f4 0x142612150
-namespace ns_bnet_VCCS_Fulfillment_Entitlement_dtor {
 extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper_address)(uint64_t);
 
 void bnet_VCCS_Fulfillment_Entitlement_dtor(uint64_t arg1)
@@ -88,7 +87,6 @@ void bnet_VCCS_Fulfillment_Entitlement_dtor(uint64_t arg1)
         *reinterpret_cast<uint64_t*>(arg1 + 0x18) = static_cast<uint64_t>(0);
     }
 }
-}   // namespace ns_bnet_VCCS_Fulfillment_Entitlement_dtor
 
 // @f4 0x1426e1a70
 namespace ns_bnet_VCCS_Fulfillment_Entitlement_ctor_2 {

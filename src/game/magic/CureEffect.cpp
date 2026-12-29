@@ -303,7 +303,6 @@ bool CureEffect_lambda_bcc02ac3_operator_call(void* context, ManagedObject* cons
 }   // namespace ns_CureEffect_lambda_bcc02ac3_operator_call
 
 // @f4 0x140c59610
-namespace ns_CureEffect_lambda_bcc02ac3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -320,7 +319,6 @@ bool CureEffect_lambda_bcc02ac3_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_CureEffect_lambda_bcc02ac3_helper_func_cdecl
 
 // @f4 0x140c59680
 namespace ns_CureEffect_scalar_deleting_dtor {
@@ -428,7 +426,6 @@ void init_DEG_15_CureEffect()
 }   // namespace ns_init_DEG_15_CureEffect
 
 // @f4 0x142a94f20
-namespace ns_init_DEG_1_CureEffect {
 extern float DEG_TO_RAD_CureEffect;
 extern float DEG_1_CureEffect;
 
@@ -436,7 +433,6 @@ void init_DEG_1_CureEffect()
 {
     DEG_1_CureEffect = DEG_TO_RAD_CureEffect;
 }
-}   // namespace ns_init_DEG_1_CureEffect
 
 // @f4 0x142a94f40
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CureEffect {
@@ -529,7 +525,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CureEffect()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CureEffect
 
 // @f4 0x142a95050
-namespace ns_init_Movement_Constants_fSmallAngleS_CureEffect {
 extern float DEG_1_CureEffect;
 extern float fSmallAngleS_CureEffect;
 
@@ -537,7 +532,6 @@ void init_Movement_Constants_fSmallAngleS_CureEffect()
 {
     fSmallAngleS_CureEffect = DEG_1_CureEffect;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_CureEffect
 
 // @f4 0x142a95070
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CureEffect {

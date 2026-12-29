@@ -45,23 +45,19 @@ ConstraintSetObject* hclBendStiffnessConstraintSet_ctor(ConstraintSetObject* obj
 }   // namespace ns_hclBendStiffnessConstraintSet_ctor
 
 // @f4 0x141f7b1d0
-namespace ns_hclBendStiffnessConstraintSet_spuSupported {
 unsigned char* hclBendStiffnessConstraintSet_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hclBendStiffnessConstraintSet_spuSupported
 
 // @f4 0x141f7b1e0
-namespace ns_hclBendStiffnessConstraintSet_spuElfsSupported {
 class hclBendStiffnessConstraintSet;
 
 unsigned int hclBendStiffnessConstraintSet_spuElfsSupported(const hclBendStiffnessConstraintSet*)
 {
     return 0x1u;
 }
-}   // namespace ns_hclBendStiffnessConstraintSet_spuElfsSupported
 
 // @f4 0x141f7b1f0
 namespace ns_hclBendStiffnessConstraintSet_apply {

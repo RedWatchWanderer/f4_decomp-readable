@@ -124,14 +124,12 @@ Result Object::hclBonePlanesConstraintSet_spuSupported()
 }   // namespace ns_hclBonePlanesConstraintSet_spuSupported
 
 // @f4 0x141f7e9e0
-namespace ns_hclBonePlanesConstraintSet_spuElfsSupported {
 class hclBonePlanesConstraintSet;
 
 unsigned int hclBonePlanesConstraintSet_spuElfsSupported(const hclBonePlanesConstraintSet*)
 {
     return 1u;
 }
-}   // namespace ns_hclBonePlanesConstraintSet_spuElfsSupported
 
 // @f4 0x141f7e9f0
 namespace ns_hclBonePlanesConstraintSet_getTransformSetUsage {
@@ -171,7 +169,6 @@ void Obj::hclBonePlanesConstraintSet_getTransformSetUsage(hclTransformSetUsageTr
 }   // namespace ns_hclBonePlanesConstraintSet_getTransformSetUsage
 
 // @f4 0x141f7ea60
-namespace ns_hclBonePlanesConstraintSet_apply {
 // When a_amount is positive, forwards to hclBonePlanesConstraintSet_applyBonePlanes (a_alternate set) or hclBonePlanesConstraintSet_applyBonePlanes_hclConstraintSet_EmptyFunctor with the same arguments.
 
 void hclBonePlanesConstraintSet_applyBonePlanes(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, float a_amount);
@@ -186,7 +183,6 @@ void hclBonePlanesConstraintSet_apply(void* a_arg1, void* a_arg2, void* a_arg3, 
 			hclBonePlanesConstraintSet_applyBonePlanes_hclConstraintSet_EmptyFunctor(a_arg1, a_arg2, a_arg3, a_arg4, a_amount);
 	}
 }
-}   // namespace ns_hclBonePlanesConstraintSet_apply
 
 // @f4 0x141f7eab0
 namespace ns_hclBonePlanesConstraintSet_applyBonePlanes_hclConstraintSet_EmptyFunctor {

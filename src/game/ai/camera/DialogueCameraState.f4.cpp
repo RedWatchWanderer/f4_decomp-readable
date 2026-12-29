@@ -208,11 +208,9 @@ SettingT<INISettingCollection> bDialgoueCameraPlayShootCameras("bDialogueCaemraP
 }   // namespace ns_init_bDialgoueCameraPlayShootCameras
 
 // @f4 0x142a6ece0
-namespace ns_init_bDialogueCameraPlayerTooClose2ndWay {
 // src: PC_PDB_2019 0x142a6ece0: bDialogueCameraPlayerTooClose2ndWay. One definition, two functions: its dynamic initializer 0x142a6ece0 and its atexit
 // destructor 0x142bc3b30.
 SettingT<INISettingCollection> bDialogueCameraPlayerTooClose2ndWay("bDialogueCameraPlayerTooClose2ndWay:Dialogue", true);
-}   // namespace ns_init_bDialogueCameraPlayerTooClose2ndWay
 
 // @f4 0x142a6ed40
 namespace ns_init_bDialogueCameraSkipNPCtoNPCCamera {
@@ -222,11 +220,9 @@ SettingT<INISettingCollection> bDialogueCameraSkipNPCtoNPCCamera("bDialogueCamer
 }   // namespace ns_init_bDialogueCameraSkipNPCtoNPCCamera
 
 // @f4 0x142a6eda0
-namespace ns_init_bDialogueCameraSkipShortLineResetTimer {
 // src: PC_PDB_2019 0x142a6eda0: bDialogueCameraSkipShortLineResetTimer. One definition, two functions: its dynamic initializer 0x142a6eda0 and its atexit
 // destructor 0x142bc3bb0.
 SettingT<INISettingCollection> bDialogueCameraSkipShortLineResetTimer("bDialogueCameraSkipShortLineResetTimer:Dialogue", false);
-}   // namespace ns_init_bDialogueCameraSkipShortLineResetTimer
 
 // @f4 0x142a6f0c0
 namespace ns_init_fDialogueCameraPlayerControlsDelay {
@@ -236,11 +232,9 @@ SettingT<INISettingCollection> fDialogueCameraPlayerControlsDelay("fDialogueCame
 }   // namespace ns_init_fDialogueCameraPlayerControlsDelay
 
 // @f4 0x142bc3af0
-namespace ns_atexit_bDialgoueCameraPlayShootCameras {
 // src: PC_PDB_2019 0x142a6ec80: bDialgoueCameraPlayShootCameras. One definition, two functions: its dynamic initializer 0x142a6ec80 and its atexit
 // destructor 0x142bc3af0.
 SettingT<INISettingCollection> bDialgoueCameraPlayShootCameras("bDialogueCaemraPlayerShootCameras:Dialogue", false);
-}   // namespace ns_atexit_bDialgoueCameraPlayShootCameras
 
 // @f4 0x142bc3b30
 namespace ns_atexit_bDialogueCameraPlayerTooClose2ndWay {
@@ -250,11 +244,9 @@ SettingT<INISettingCollection> bDialogueCameraPlayerTooClose2ndWay("bDialogueCam
 }   // namespace ns_atexit_bDialogueCameraPlayerTooClose2ndWay
 
 // @f4 0x142bc3b70
-namespace ns_atexit_bDialogueCameraSkipNPCtoNPCCamera {
 // src: PC_PDB_2019 0x142a6ed40: bDialogueCameraSkipNPCtoNPCCamera. One definition, two functions: its dynamic initializer 0x142a6ed40 and its atexit
 // destructor 0x142bc3b70.
 SettingT<INISettingCollection> bDialogueCameraSkipNPCtoNPCCamera("bDialogueCameraSkipNPCtoNPCCamera:Dialogue", false);
-}   // namespace ns_atexit_bDialogueCameraSkipNPCtoNPCCamera
 
 // @f4 0x142bc3bb0
 namespace ns_atexit_bDialogueCameraSkipShortLineResetTimer {
@@ -264,11 +256,9 @@ SettingT<INISettingCollection> bDialogueCameraSkipShortLineResetTimer("bDialogue
 }   // namespace ns_atexit_bDialogueCameraSkipShortLineResetTimer
 
 // @f4 0x142bc3bf0
-namespace ns_atexit_fDialogueCameraCutVoiceLength {
 // src: PC_PDB_2019 0x142a6ee20: fDialogueCameraCutVoiceLength. One definition, two functions: its dynamic initializer 0x142a6ee20 and its atexit
 // destructor 0x142bc3bf0.
 SettingT<INISettingCollection> fDialogueCameraCutVoiceLength("fDialogueCameraCutVoiceLength:Dialogue", 1.2f);
-}   // namespace ns_atexit_fDialogueCameraCutVoiceLength
 
 // @f4 0x142bc3c30
 namespace ns_atexit_fDialogueCameraLeftThumbstickExit {
@@ -278,11 +268,9 @@ SettingT<INISettingCollection> fDialogueCameraLeftThumbstickExit("fDialogueCamer
 }   // namespace ns_atexit_fDialogueCameraLeftThumbstickExit
 
 // @f4 0x142bc3c70
-namespace ns_atexit_fDialogueCameraMouseMoveExit {
 // src: PC_PDB_2019 0x142a6ef00: fDialogueCameraMouseMoveExit. One definition, two functions: its dynamic initializer 0x142a6ef00 and its atexit
 // destructor 0x142bc3c70.
 SettingT<INISettingCollection> fDialogueCameraMouseMoveExit("fDialogueCameraMouseMoveExit:Dialogue", 80.0f);
-}   // namespace ns_atexit_fDialogueCameraMouseMoveExit
 
 // @f4 0x142bc3cb0
 namespace ns_atexit_fDialogueCameraNextSceneDelay {
@@ -292,11 +280,9 @@ SettingT<INISettingCollection> fDialogueCameraNextSceneDelay("fDialogueCameraNex
 }   // namespace ns_atexit_fDialogueCameraNextSceneDelay
 
 // @f4 0x142bc3cf0
-namespace ns_atexit_fDialogueCameraOffscreenBorder {
 // src: PC_PDB_2019 0x142a6efe0: fDialogueCameraOffscreenBorder. One definition, two functions: its dynamic initializer 0x142a6efe0 and its atexit
 // destructor 0x142bc3cf0.
 SettingT<INISettingCollection> fDialogueCameraOffscreenBorder("fDialogueCameraOffscreenBorder:Dialogue", 0.1f);
-}   // namespace ns_atexit_fDialogueCameraOffscreenBorder
 
 // @f4 0x142bc3d30
 namespace ns_atexit_fDialogueCameraOffscreenSpring {
@@ -306,11 +292,9 @@ SettingT<INISettingCollection> fDialogueCameraOffscreenSpring("fDialogueCameraOf
 }   // namespace ns_atexit_fDialogueCameraOffscreenSpring
 
 // @f4 0x142bc3d70
-namespace ns_atexit_fDialogueCameraPlayerControlsDelay {
 // src: PC_PDB_2019 0x142a6f0c0: fDialogueCameraPlayerControlsDelay. One definition, two functions: its dynamic initializer 0x142a6f0c0 and its atexit
 // destructor 0x142bc3d70.
 SettingT<INISettingCollection> fDialogueCameraPlayerControlsDelay("fDialogueCameraPlayerControlsDelay:Dialogue", 0.13333334f);
-}   // namespace ns_atexit_fDialogueCameraPlayerControlsDelay
 
 // @f4 0x142bc3db0
 namespace ns_atexit_fDialogueCameraPlayerControlsRightStickTimer {
@@ -320,11 +304,9 @@ SettingT<INISettingCollection> fDialogueCameraPlayerControlsRightStickTimer("fDi
 }   // namespace ns_atexit_fDialogueCameraPlayerControlsRightStickTimer
 
 // @f4 0x142bc3df0
-namespace ns_atexit_fDialogueCameraPlayerControlsTimer {
 // src: PC_PDB_2019 0x142a6f1a0: fDialogueCameraPlayerControlsTimer. One definition, two functions: its dynamic initializer 0x142a6f1a0 and its atexit
 // destructor 0x142bc3df0.
 SettingT<INISettingCollection> fDialogueCameraPlayerControlsTimer("fDialogueCameraPlayerControlsTimer:Dialogue", 0.6f);
-}   // namespace ns_atexit_fDialogueCameraPlayerControlsTimer
 
 // @f4 0x142bc3e30
 namespace ns_atexit_fDialogueCameraPlayerDesiredDist2ndWay {
@@ -334,11 +316,9 @@ SettingT<INISettingCollection> fDialogueCameraPlayerDesiredDist2ndWay("fDialogue
 }   // namespace ns_atexit_fDialogueCameraPlayerDesiredDist2ndWay
 
 // @f4 0x142bc3e70
-namespace ns_atexit_fDialogueCameraPlayerDesiredDist {
 // src: PC_PDB_2019 0x142a6f280: fDialogueCameraPlayerDesiredDist. One definition, two functions: its dynamic initializer 0x142a6f280 and its atexit
 // destructor 0x142bc3e70.
 SettingT<INISettingCollection> fDialogueCameraPlayerDesiredDist("fDialogueCameraPlayerDesiredDist:Dialogue", 80.0f);
-}   // namespace ns_atexit_fDialogueCameraPlayerDesiredDist
 
 // @f4 0x142bc3eb0
 namespace ns_atexit_fDialogueCameraPlayerForceResponseDelay {
@@ -348,11 +328,9 @@ SettingT<INISettingCollection> fDialogueCameraPlayerForceResponseDelay("fDialogu
 }   // namespace ns_atexit_fDialogueCameraPlayerForceResponseDelay
 
 // @f4 0x142bc3ef0
-namespace ns_atexit_fDialogueCameraPlayerPosDeltaExit {
 // src: PC_PDB_2019 0x142a6f360: fDialogueCameraPlayerPosDeltaExit. One definition, two functions: its dynamic initializer 0x142a6f360 and its atexit
 // destructor 0x142bc3ef0.
 SettingT<INISettingCollection> fDialogueCameraPlayerPosDeltaExit("fDialogueCameraPlayerPosDeltaExit:Dialogue", 60.0f);
-}   // namespace ns_atexit_fDialogueCameraPlayerPosDeltaExit
 
 // @f4 0x142bc3f30
 namespace ns_atexit_fDialogueCameraPlayerRotBlendOutTime {
@@ -362,11 +340,9 @@ SettingT<INISettingCollection> fDialogueCameraPlayerRotBlendOutTime("fDialogueCa
 }   // namespace ns_atexit_fDialogueCameraPlayerRotBlendOutTime
 
 // @f4 0x142bc3f70
-namespace ns_atexit_fDialogueCameraPlayerRotDeltaExit {
 // src: PC_PDB_2019 0x142a6f440: fDialogueCameraPlayerRotDeltaExit. One definition, two functions: its dynamic initializer 0x142a6f440 and its atexit
 // destructor 0x142bc3f70.
 SettingT<INISettingCollection> fDialogueCameraPlayerRotDeltaExit("fDialogueCameraPlayerRotDeltaExit:Dialogue", 8.0f);
-}   // namespace ns_atexit_fDialogueCameraPlayerRotDeltaExit
 
 // @f4 0x142bc3fb0
 namespace ns_atexit_fDialogueCameraPlayerTooCloseDist {
@@ -376,8 +352,6 @@ SettingT<INISettingCollection> fDialogueCameraPlayerTooCloseDist("fDialogueCamer
 }   // namespace ns_atexit_fDialogueCameraPlayerTooCloseDist
 
 // @f4 0x142bc3ff0
-namespace ns_atexit_fDialogueCameraSkipShortLineCameraTimer {
 // src: PC_PDB_2019 0x142a6f520: fDialogueCameraSkipShortLineCameraTimer. One definition, two functions: its dynamic initializer 0x142a6f520 and its atexit
 // destructor 0x142bc3ff0.
 SettingT<INISettingCollection> fDialogueCameraSkipShortLineCameraTimer("fDialogueCameraSkipShortLineCameraTimer:Dialogue", 7.0f);
-}   // namespace ns_atexit_fDialogueCameraSkipShortLineCameraTimer

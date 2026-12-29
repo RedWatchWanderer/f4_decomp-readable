@@ -226,7 +226,6 @@ bool StaggerEffect_lambda_07621fd4_helper_func_cdecl(EventSink* sink)
 }   // namespace ns_StaggerEffect_lambda_07621fd4_helper_func_cdecl
 
 // @f4 0x140c845f0
-namespace ns_StaggerEffect_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -249,7 +248,6 @@ void* ScalarDeletingDestructor(StaggerEffect* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_StaggerEffect_scalar_deleting_dtor
 
 // @f4 0x142a988d0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StaggerEffect {
@@ -294,7 +292,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StaggerEffect
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StaggerEffect
 
 // @f4 0x142a98920
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StaggerEffect {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StaggerEffect();
 
@@ -302,7 +299,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StaggerEffect(
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StaggerEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StaggerEffect
 
 // @f4 0x142a98930
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_StaggerEffect {
@@ -339,7 +335,6 @@ void init_DEG_1_StaggerEffect()
 }   // namespace ns_init_DEG_1_StaggerEffect
 
 // @f4 0x142a98980
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_StaggerEffect {
 extern unsigned char EmptyIdentifierSC_StaggerEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -347,7 +342,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_StaggerEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_StaggerEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_StaggerEffect
 
 // @f4 0x142a98990
 namespace ns_init_bhkConvert_fBS2HkScaleSC_StaggerEffect {
@@ -384,7 +378,6 @@ void init_Movement_Constants_fSmallAngleS_StaggerEffect()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_StaggerEffect
 
 // @f4 0x142a989f0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_StaggerEffect {
 extern float DEG_1_StaggerEffect;
 extern float fSmallAngleSpeedS_StaggerEffect;
 
@@ -392,7 +385,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_StaggerEffect()
 {
     fSmallAngleSpeedS_StaggerEffect = DEG_1_StaggerEffect;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_StaggerEffect
 
 // @f4 0x142a98a10
 namespace ns_init_staggerRegistrar {
@@ -439,7 +431,6 @@ void init_bhkConvert_vHk2BSScaleSC_StaggerEffect()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_StaggerEffect
 
 // @f4 0x142bd6110
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StaggerEffect {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -458,7 +449,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sta
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StaggerEffect
 
 // @f4 0x142bd6170
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StaggerEffect {

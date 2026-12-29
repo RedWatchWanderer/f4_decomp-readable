@@ -1055,7 +1055,6 @@ void init_DEG_15_DialoguePackage()
 }   // namespace ns_init_DEG_15_DialoguePackage
 
 // @f4 0x142ab1a60
-namespace ns_init_DEG_1_DialoguePackage {
 extern float DEG_TO_RAD_DialoguePackage;
 extern float DEG_1_DialoguePackage;
 
@@ -1063,7 +1062,6 @@ void init_DEG_1_DialoguePackage()
 {
     DEG_1_DialoguePackage = DEG_TO_RAD_DialoguePackage;
 }
-}   // namespace ns_init_DEG_1_DialoguePackage
 
 // @f4 0x142ab1a80
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DialoguePackage {
@@ -1154,7 +1152,6 @@ void init_bhkConvert_vHk2BSScaleSC_DialoguePackage()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_DialoguePackage
 
 // @f4 0x142be6670
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialoguePackage {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1169,7 +1166,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialoguePackage
 
 // @f4 0x142be66d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialoguePackage {

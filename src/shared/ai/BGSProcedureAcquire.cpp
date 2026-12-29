@@ -1214,7 +1214,6 @@ bool BGSProcedureAcquire_lambda_d34d70f1_operator_call(void* unused, Record** re
 }   // namespace ns_BGSProcedureAcquire_lambda_d34d70f1_operator_call
 
 // @f4 0x1406c3000
-namespace ns_BGSProcedureAcquire_lambda_d34d70f1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1231,7 +1230,6 @@ bool BGSProcedureAcquire_lambda_d34d70f1_helper_func_cdecl(ManagedObject* const&
     }
     return true;
 }
-}   // namespace ns_BGSProcedureAcquire_lambda_d34d70f1_helper_func_cdecl
 
 // @f4 0x1406c3080
 namespace ns_BGSProcedureAcquire_lambda_130e9b4b_operator_call {
@@ -1849,14 +1847,12 @@ void SmallPointerArray_Reserve(SmallPointerArray* self, uint32_t capacity)
 }   // namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_InitialReserve
 
 // @f4 0x1406c37e0
-namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureAcquireParamTypes {
 extern const BGSProcedureParamInfo kProcedureAcquireParamTypes_2[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureAcquireParamTypes(const void*, uint32_t index)
 {
     return kProcedureAcquireParamTypes_2[index].name;
 }
-}   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureAcquireParamTypes
 
 // @f4 0x1406c3800
 namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureAcquireParamTypes {
@@ -2026,14 +2022,12 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureAcquire
 
 // @f4 0x142a57d50
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureAcquire {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureAcquire;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureAcquire(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureAcquire);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureAcquire
 
 // @f4 0x142a57d60
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureAcquire {
@@ -2126,7 +2120,6 @@ void init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_B
 }   // namespace ns_init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSProcedureAcquire
 
 // @f4 0x142a57e10
-namespace ns_init_BGSTypedItem_TypeName_BGSProcedureAcquireExecState_BGSProcedureAcquire {
 void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
 void atexit_BGSTypedItem_TypeName_BGSProcedureAcquireExecState_BGSProcedureAcquire();
@@ -2138,7 +2131,6 @@ void init_BGSTypedItem_TypeName_BGSProcedureAcquireExecState_BGSProcedureAcquire
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureAcquireExecState);
     atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureAcquireExecState_BGSProcedureAcquire);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureAcquireExecState_BGSProcedureAcquire
 
 // @f4 0x142a57e30
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureActivateExecState_BGSProcedureAcquire {
@@ -2246,7 +2238,6 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureAc
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureAcquire
 
 // @f4 0x142a57f10
-namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureAcquire {
 void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
 void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureAcquire();
@@ -2258,7 +2249,6 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureAcquire
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous);
     atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureAcquire);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureAcquire
 
 // @f4 0x142a57f30
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureAcquire {
@@ -2352,7 +2342,6 @@ float init_bhkConvert_fBS2HkScaleSC_BGSProcedureAcquire()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureAcquire
 
 // @f4 0x142a58000
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcedureAcquire {
 extern float DEG_15_BGSProcedureAcquire;
 extern float fMaxAngleToConsiderForwardC_BGSProcedureAcquire;
 
@@ -2360,7 +2349,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcedureAcquire()
 {
     fMaxAngleToConsiderForwardC_BGSProcedureAcquire = DEG_15_BGSProcedureAcquire;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcedureAcquire
 
 // @f4 0x142a58020
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureAcquire {
@@ -2521,13 +2509,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedur
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureAcquire
 
 // @f4 0x142bb9250
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureAcquire {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureAcquire()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureAcquire
 
 // @f4 0x142bb9260
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureAcquire {
@@ -2598,14 +2584,12 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureAcquireExecState_BGSProcedureAcqui
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureAcquireExecState_BGSProcedureAcquire
 
 // @f4 0x142bb92d0
-namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureActivateExecState_BGSProcedureAcquire {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BGSTypedItem_TypeName_BGSProcedureActivateExecState;
 void BSFixedString_dtor(void *object);
 
 void atexit_BGSTypedItem_TypeName_BGSProcedureActivateExecState_BGSProcedureAcquire() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureActivateExecState); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureActivateExecState_BGSProcedureAcquire
 
 // @f4 0x142bb92e0
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureAcquire {
@@ -2678,14 +2662,12 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureAcqui
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureAcquire
 
 // @f4 0x142bb9350
-namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureAcquire {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState;
 void BSFixedString_dtor(void *object);
 
 void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureAcquire() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureAcquire
 
 // @f4 0x142bb9360
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureAcquire {

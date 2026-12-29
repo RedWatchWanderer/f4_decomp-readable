@@ -5,7 +5,6 @@
 #include "shared/ObjectSlot.h"
 
 // @f4 0x1422e7d30
-namespace ns_Scaleform_HashSetBase_Add_HashNode_AllocatorGH {
 extern uint64_t Scaleform_String_BernsteinHashFunctionCIS(uint64_t, uint64_t, uint64_t);
 extern void Scaleform_HashSetBase_add_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedNodeEntry(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -17,7 +16,6 @@ void Scaleform_HashSetBase_Add_HashNode_AllocatorGH(uint64_t self,uint64_t pmemA
   Scaleform_HashSetBase_add_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedNodeEntry((uint64_t)(self), (uint64_t)(pmemAddr), (uint64_t)(key), (uint64_t)(bernsteinHashFunctionCIS));
   return;
 }
-}   // namespace ns_Scaleform_HashSetBase_Add_HashNode_AllocatorGH
 
 // @f4 0x1422e7da0
 namespace ns_Scaleform_HashSetBase_Set_String_NoCaseHashFunctor {
@@ -704,7 +702,6 @@ HashsetCachedNodeEntry<StringStringNoCaseNode, StringStringNoCaseNode::NodeHashF
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_String_NoCaseHashFunctor
 
 // @f4 0x1422e84c0
-namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_ctor_GFx_FontLib {
 void Scaleform_GFx_Resource_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDataDef_ctor_GFx_FontLib(ObjectSlot* destination, ObjectSlot* source)
@@ -715,7 +712,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDataDef_ctor_GFx_FontLib(ObjectSlot
     destination->object = source->object;
     return destination;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_ctor_GFx_FontLib
 
 // @f4 0x1422e8500
 namespace ns_Scaleform_GFx_DefaultFontLibNameState_ctor {

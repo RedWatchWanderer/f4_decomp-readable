@@ -228,12 +228,10 @@ unsigned char hkpBallAndSocketConstraintData::getNotifiedBodyIndex() const {
 }   // namespace ns_hkpBallAndSocketConstraintData_getNotifiedBodyIndex
 
 // @f4 0x14192d560
-namespace ns_hkpBallAndSocketConstraintData_setSolvingMethod {
 // src: PC_PDB_2019 0x14192d560
 void hkpBallAndSocketConstraintData_setSolvingMethod(void* self, unsigned int n) {
     switch (n) { case 0: *(unsigned char *)&((fields::hkpBallAndSocketConstraintData *)self)->m_atoms_m_setupStabilization_m_enabled_m_bool = 1; ((fields::hkpBallAndSocketConstraintData *)self)->m_atoms_m_ballSocket_m_solvingMethod_m_storage = 0; break; case 1: *(unsigned char *)&((fields::hkpBallAndSocketConstraintData *)self)->m_atoms_m_setupStabilization_m_enabled_m_bool = 0; ((fields::hkpBallAndSocketConstraintData *)self)->m_atoms_m_ballSocket_m_solvingMethod_m_storage = 1; break; }
 }
-}   // namespace ns_hkpBallAndSocketConstraintData_setSolvingMethod
 
 // @f4 0x14192d580
 namespace ns_hkpBallAndSocketConstraintData_getInertiaStabilizationFactor {
@@ -393,7 +391,6 @@ hkpBallAndSocketConstraintData::Atoms::Atoms()
 #pragma pop_macro("HK_REAL_MAX")
 
 // @f4 0x14192d6a0
-namespace ns_hkpBallAndSocketConstraintData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -407,7 +404,6 @@ void hkpBallAndSocketConstraintData_operator_delete(GameObject* object, uint64_t
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkpBallAndSocketConstraintData_operator_delete
 
 // @f4 0x14192d6f0
 namespace ns_hkpBallAndSocketConstraintData_scalar_deleting_dtor {

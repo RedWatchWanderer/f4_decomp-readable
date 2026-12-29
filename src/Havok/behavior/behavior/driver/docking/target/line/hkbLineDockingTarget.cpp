@@ -109,7 +109,6 @@ void hkbLineDockingTarget::getDockedTransform(const hkQsTransformf &undockedTran
 #pragma pop_macro("hkSse_floatTwo")
 
 // @f4 0x141a7f310
-namespace ns_hkbDockingTarget_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -123,10 +122,8 @@ void hkbDockingTarget_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbDockingTarget_operator_delete
 
 // @f4 0x141a7f360
-namespace ns_hkbLineDockingTarget_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -140,7 +137,6 @@ void hkbLineDockingTarget_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbLineDockingTarget_operator_delete
 
 // @f4 0x141a7f3b0
 namespace ns_hkbDockingTarget_scalar_deleting_dtor {

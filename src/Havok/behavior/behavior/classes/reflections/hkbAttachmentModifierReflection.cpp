@@ -7,17 +7,14 @@
 #include "BSSpinLock.h"
 
 // @f4 0x141ddfb20
-namespace ns_hkbAttachmentModifier_staticClass {
 extern unsigned char hkbAttachmentModifierClass[];
 
 void* hkbAttachmentModifier_staticClass()
 {
     return hkbAttachmentModifierClass;
 }
-}   // namespace ns_hkbAttachmentModifier_staticClass
 
 // @f4 0x141ddfb30
-namespace ns_finishLoadedObjecthkbAttachmentModifier {
 void hkbAttachmentModifier_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbAttachmentModifier(void* object)
@@ -25,7 +22,6 @@ void finishLoadedObjecthkbAttachmentModifier(void* object)
     if (object != 0)
         hkbAttachmentModifier_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthkbAttachmentModifier
 
 // @f4 0x141ddfb50
 namespace ns_cleanupLoadedObjecthkbAttachmentModifier {
@@ -71,7 +67,6 @@ void* getVtablehkbAttachmentModifier()
 }   // namespace ns_getVtablehkbAttachmentModifier
 
 // @f4 0x142af98f0
-namespace ns_init_hkbAttachmentModifierClass {
 // dynamic initializer for 'hkbAttachmentModifierClass'  // src: PDB 1.10.155
 
 extern const char str_hkbAttachmentModifier[];        // "hkbAttachmentModifier"
@@ -108,10 +103,8 @@ void* init_hkbAttachmentModifierClass()
         0,               // flags
         1);              // version
 }
-}   // namespace ns_init_hkbAttachmentModifierClass
 
 // @f4 0x142af9960
-namespace ns_init_hkbAttachmentModifierTypeInfo {
 extern const char* hkbAttachmentModifierTypeInfo;
 extern const char* hkbAttachmentModifierTypeInfo_m_scopedName;
 extern void* hkbAttachmentModifierTypeInfo_m_finishLoadedObjectFunction;
@@ -132,4 +125,3 @@ void init_hkbAttachmentModifierTypeInfo()
 	hkbAttachmentModifierTypeInfo_m_vtable = pType;
 	hkbAttachmentModifierTypeInfo_m_size = 0xd0;
 }
-}   // namespace ns_init_hkbAttachmentModifierTypeInfo

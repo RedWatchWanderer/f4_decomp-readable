@@ -6,7 +6,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141e249b0
-namespace ns_hkMath_quadSin_hclSimpleWindAction {
 extern __m128 hkMath_hkSse_signMask;
 extern __m128 hkMath_hkSse_fourOverPi;
 extern __m128 hkMath_hkSse_DP1;
@@ -83,10 +82,8 @@ __m128 hkMath_quadSin_hclSimpleWindAction(const __m128* input)
     y = _mm_xor_ps(y, signBit);
     return y;
 }
-}   // namespace ns_hkMath_quadSin_hclSimpleWindAction
 
 // @f4 0x141e24b00
-namespace ns_hkMath_sin_hclSimpleWindAction {
 extern __m128 hkMath_hkSse_signMask;
 extern __m128 hkMath_hkSse_fourOverPi;
 extern __m128 hkMath_hkSse_DP1;
@@ -132,7 +129,6 @@ __m128 hkMath_sin_hclSimpleWindAction(float input)
     return _mm_xor_ps(result, _mm_xor_ps(_mm_castsi128_ps(flip), sign));
 }
 
-}   // namespace ns_hkMath_sin_hclSimpleWindAction
 
 // @f4 0x141e24d30
 namespace ns_hclSimpleWindAction_step {
@@ -180,14 +176,12 @@ void* hclSimpleWindAction_getCurrentAirVelocity(C* self)
 }   // namespace ns_hclSimpleWindAction_getCurrentAirVelocity
 
 // @f4 0x141e24ee0
-namespace ns_hclSimpleWindAction_getSpuDispatchId {
 class hclBSClothParameterizedWindAction;
 
 unsigned int hclSimpleWindAction_getSpuDispatchId(const hclBSClothParameterizedWindAction*)
 {
     return 0x1u;
 }
-}   // namespace ns_hclSimpleWindAction_getSpuDispatchId
 
 // @f4 0x141e24ef0
 namespace ns_hclSimpleWindAction_updateAirVelocity {

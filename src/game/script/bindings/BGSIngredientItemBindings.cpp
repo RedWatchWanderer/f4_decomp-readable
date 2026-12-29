@@ -280,7 +280,6 @@ bool BGSIngredientItemBindings_lambda_5dbea6d9_operator_call(void* context, Mana
 }   // namespace ns_BGSIngredientItemBindings_lambda_5dbea6d9_operator_call
 
 // @f4 0x1413cf240
-namespace ns_BGSIngredientItemBindings_lambda_5dbea6d9_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -297,7 +296,6 @@ bool BGSIngredientItemBindings_lambda_5dbea6d9_helper_func_cdecl(ManagedObject* 
     }
     return true;
 }
-}   // namespace ns_BGSIngredientItemBindings_lambda_5dbea6d9_helper_func_cdecl
 
 // @f4 0x1413cf2a0
 namespace ns_BSScript_NativeFunction0_IngredientItem_unsigned_int_ctor {
@@ -1244,7 +1242,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSIngredientItemBindings()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSIngredientItemBindings
 
 // @f4 0x142ad90b0
-namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSIngredientItemBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSIngredientItemBindings[];
 void BSFixedString_ctor_char(void*, void*);
@@ -1256,7 +1253,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSIngredientItemBindings()
     BSFixedString_ctor_char(sEmptyStateNameC_BGSIngredientItemBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSIngredientItemBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSIngredientItemBindings
 
 // @f4 0x142ad90e0
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSIngredientItemBindings {
@@ -1344,14 +1340,12 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSIngredientItemBindings() { BS
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSIngredientItemBindings
 
 // @f4 0x142bf9790
-namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSIngredientItemBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sSelfVarNameC_BGSIngredientItemBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sSelfVarNameC_BGSIngredientItemBindings() { BSFixedString_dtor(&sSelfVarNameC_BGSIngredientItemBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSIngredientItemBindings
 
 // @f4 0x142bf97a0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSIngredientItemBindings {

@@ -623,7 +623,6 @@ void hknpActionManagerEx::onBodyDestroyed(hknpWorld* world, hknpBodyId bodyId)
 }   // namespace ns_hknpActionManagerEx_onBodyDestroyed
 
 // @f4 0x1414d5950
-namespace ns_hknpActionManagerEx_onWorldDestroyed {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void hknpActionManagerEx_unsubscribeFromWorld();
 
@@ -632,7 +631,6 @@ void hknpActionManagerEx_onWorldDestroyed(void)
     hknpActionManagerEx_unsubscribeFromWorld();
     return;
 }
-}   // namespace ns_hknpActionManagerEx_onWorldDestroyed
 
 // @f4 0x1414d5960
 namespace ns_hknpActionManagerEx_onWorldShifted {
@@ -2339,7 +2337,6 @@ unsigned int hknpWorld_getBodyCapacity(Self* self)
 }   // namespace ns_hknpWorld_getBodyCapacity
 
 // @f4 0x1414d6ec0
-namespace ns_hkSignal1_MemberSlot_matchMethod_hknpActionManagerEx {
 int hkSignal1_MemberSlot_matchMethod_hknpActionManagerEx(void* a, void* b, int c)
 {
     if (c == 8)
@@ -2352,10 +2349,8 @@ int hkSignal1_MemberSlot_matchMethod_hknpActionManagerEx(void* a, void* b, int c
     }
     return 0;
 }
-}   // namespace ns_hkSignal1_MemberSlot_matchMethod_hknpActionManagerEx
 
 // @f4 0x1414d6ee0
-namespace ns_hkSignal2_MemberSlot_matchMethod_hknpStepInput_hknpActionManagerEx {
 int hkSignal2_MemberSlot_matchMethod_hknpStepInput_hknpActionManagerEx(void* a, void* b, int c)
 {
     if (c == 8)
@@ -2368,10 +2363,8 @@ int hkSignal2_MemberSlot_matchMethod_hknpStepInput_hknpActionManagerEx(void* a, 
     }
     return 0;
 }
-}   // namespace ns_hkSignal2_MemberSlot_matchMethod_hknpStepInput_hknpActionManagerEx
 
 // @f4 0x1414d6f00
-namespace ns_hkSignal2_MemberSlot_matchMethod_hkVector4f {
 int hkSignal2_MemberSlot_matchMethod_hkVector4f(void* a, void* b, int c)
 {
     if (c == 8)
@@ -2384,10 +2377,8 @@ int hkSignal2_MemberSlot_matchMethod_hkVector4f(void* a, void* b, int c)
     }
     return 0;
 }
-}   // namespace ns_hkSignal2_MemberSlot_matchMethod_hkVector4f
 
 // @f4 0x1414d6f20
-namespace ns_hkSignal2_MemberSlot_matchMethod_hknpBodyId_hknpActionManagerEx {
 int hkSignal2_MemberSlot_matchMethod_hknpBodyId_hknpActionManagerEx(void* a, void* b, int c)
 {
     if (c == 8)
@@ -2400,7 +2391,6 @@ int hkSignal2_MemberSlot_matchMethod_hknpBodyId_hknpActionManagerEx(void* a, voi
     }
     return 0;
 }
-}   // namespace ns_hkSignal2_MemberSlot_matchMethod_hknpBodyId_hknpActionManagerEx
 
 // @f4 0x1414d6f40
 namespace ns_hkArray_hkRefPtr_hknpAction_hkContainerHeapAllocator_pushBack {

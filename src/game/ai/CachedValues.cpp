@@ -692,7 +692,6 @@ bool CachedValues_lambda_4275883e_operator_call(void*, void* entry)
 }   // namespace ns_CachedValues_lambda_4275883e_operator_call
 
 // @f4 0x140e92720
-namespace ns_CachedValues_lambda_4275883e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -701,7 +700,6 @@ bool CachedValues_lambda_4275883e_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_CachedValues_lambda_4275883e_helper_func_cdecl
 
 // @f4 0x140e92750
 namespace ns_SaveCachedActorValues_ActorValueInfo_cdecl_unsigned_int {

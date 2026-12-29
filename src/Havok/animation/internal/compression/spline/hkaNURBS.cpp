@@ -10,7 +10,6 @@
 #include "shared/ValueBuffer.h"
 
 // @f4 0x141fc0450
-namespace ns_hkaCompression_approximateNURBSCurve {
 void hkaNURBS_ApproximateCurve();
 
 void hkaCompression_approximateNURBSCurve(void)
@@ -18,7 +17,6 @@ void hkaCompression_approximateNURBSCurve(void)
     hkaNURBS_ApproximateCurve();
     return;
 }
-}   // namespace ns_hkaCompression_approximateNURBSCurve
 
 // @f4 0x141fc0830
 namespace ns_hkaNURBS_Point_ctor {
@@ -221,31 +219,25 @@ Vec4f Vec4f::hkaNURBS_Point_operator_div(float f) const
 }   // namespace ns_hkaNURBS_Point_operator_div
 
 // @f4 0x141fc0b30
-namespace ns_hkaNURBS_Point_operator_index {
 // src: reasoned - reads a float using a signed array index.
 float GetIndexedFloat(const float* values, int index)
 {
     return values[index];
 }
-}   // namespace ns_hkaNURBS_Point_operator_index
 
 // @f4 0x141fc0b40
-namespace ns_hkaNURBS_Point_operator_index_2 {
 // src: REASONED returns the address of a 32-bit element at a signed index.
 const uint32_t* AddressOfSignedIndexDword(const uint32_t* values, int32_t index) {
     return values + index;
 }
-}   // namespace ns_hkaNURBS_Point_operator_index_2
 
 // @f4 0x141fc0b50
-namespace ns_hkaNURBS_Point_mag2 {
 void hkaNURBS_Point_Dot(void*, void*);
 
 void hkaNURBS_Point_mag2(void* apArg1)
 {
     hkaNURBS_Point_Dot(apArg1, apArg1);
 }
-}   // namespace ns_hkaNURBS_Point_mag2
 
 // @f4 0x141fc0b60
 namespace ns_hkaNURBS_Point_mag {
@@ -443,7 +435,6 @@ float hkaNURBS_Point_Dist(void* object, const void* other)
 }   // namespace ns_hkaNURBS_Point_Dist
 
 // @f4 0x141fc1080
-namespace ns_hkaNURBS_Point_Dot {
 extern "C" float hkaNURBS_Point_operator_index(const float*, int);
 
 float hkaNURBS_Point_Dot(const float* P, const float* Q)
@@ -454,7 +445,6 @@ float hkaNURBS_Point_Dot(const float* P, const float* Q)
     sum = sum + hkaNURBS_Point_operator_index(P, 3) * hkaNURBS_Point_operator_index(Q, 3);
     return (&sum)[0];
 }
-}   // namespace ns_hkaNURBS_Point_Dot
 
 // @f4 0x141fc1140
 namespace ns_hkaNURBS_Point_Cos {
@@ -883,7 +873,6 @@ int hkaNURBS::Bin(int i, int j)
 }   // namespace ns_hkaNURBS_Bin
 
 // @f4 0x141fc6650
-namespace ns_hkaNURBS_Factorial {
 uint32_t hkaNURBS_Factorial(int32_t n)
 {
     uint32_t table[12];
@@ -910,7 +899,6 @@ uint32_t hkaNURBS_Factorial(int32_t n)
         result *= i;
     return result;
 }
-}   // namespace ns_hkaNURBS_Factorial
 
 // @f4 0x141fc66f0
 namespace ns_hkaNURBS_UniqueKnot {
@@ -1084,7 +1072,6 @@ int32_t hkaNURBS_MaxIndex(FloatArrayHolder* holder, int32_t count)
 }   // namespace ns_hkaNURBS_MaxIndex
 
 // @f4 0x141fc7090
-namespace ns_operator_mul_hkaNURBS {
 void hkaNURBS_Point_operator_mul(unsigned __int64, unsigned __int64, float);
 
 unsigned __int64 operator_mul_hkaNURBS(unsigned __int64 auiArg0, float afArg1, unsigned __int64 auiArg2)
@@ -1092,10 +1079,8 @@ unsigned __int64 operator_mul_hkaNURBS(unsigned __int64 auiArg0, float afArg1, u
 	hkaNURBS_Point_operator_mul(auiArg2, auiArg0, afArg1);
 	return auiArg0;
 }
-}   // namespace ns_operator_mul_hkaNURBS
 
 // @f4 0x141fc70c0
-namespace ns_operator_div {
 void hkaNURBS_Point_operator_div(unsigned __int64, unsigned __int64, float);
 
 unsigned __int64 operator_div(unsigned __int64 auiArg0, float afArg1, unsigned __int64 auiArg2)
@@ -1103,7 +1088,6 @@ unsigned __int64 operator_div(unsigned __int64 auiArg0, float afArg1, unsigned _
 	hkaNURBS_Point_operator_div(auiArg2, auiArg0, afArg1);
 	return auiArg0;
 }
-}   // namespace ns_operator_div
 
 // @f4 0x141fc7110
 namespace ns_hkMemoryAllocator_bufAlloc_hkaNURBS_Point {
@@ -1569,7 +1553,6 @@ FloatMatrix* MatrixSolver::hkaSparseLSQMatrix_float_operator_mul(FloatMatrix* so
 }   // namespace ns_hkaSparseLSQMatrix_float_operator_mul
 
 // @f4 0x141fc78a0
-namespace ns_hkaMatrix_float_operator_sub {
 void hkaMatrix_float_ctor_hkaNURBS(void*, void*, void*);
 void hkaMatrix_float_operator_sub_assign(void*, void*);
 
@@ -1579,7 +1562,6 @@ void* hkaMatrix_float_operator_sub(void* apArg1, void* apArg2, void* apArg3)
     hkaMatrix_float_operator_sub_assign(apArg2, apArg3);
     return apArg2;
 }
-}   // namespace ns_hkaMatrix_float_operator_sub
 
 // @f4 0x141fc78e0
 namespace ns_hkaMatrix_float_operator_call_hkaNURBS {
@@ -1613,13 +1595,11 @@ float* hkaMatrix_float_operator_call_hkaNURBS_2(const Matrix* matrix, int row, i
 }   // namespace ns_hkaMatrix_float_operator_call_hkaNURBS_2
 
 // @f4 0x141fc7910
-namespace ns_hkaMatrix_float_operator_call_hkaNURBS_3 {
 // Returns float `index` of the array the object points to.
 float hkaMatrix_float_operator_call_hkaNURBS_3(float* const* array, int index)
 {
     return (*array)[index];
 }
-}   // namespace ns_hkaMatrix_float_operator_call_hkaNURBS_3
 
 // @f4 0x141fc7920
 namespace ns_hkaMatrix_float_operator_call_hkaNURBS_4 {
@@ -1657,7 +1637,6 @@ FloatMatrix& FloatMatrix::hkaMatrix_float_operator_sub_assign(FloatMatrix other)
 }   // namespace ns_hkaMatrix_float_operator_sub_assign
 
 // @f4 0x141fc7990
-namespace ns_hkaNURBS_Point_default_ctor_closure {
 void hkaNURBS_Point_ctor(void* object, float first, float second, float third, float fourth);
 
 // Calls hkaNURBS_Point_ctor with all four values 0.
@@ -1665,10 +1644,8 @@ void hkaNURBS_Point_default_ctor_closure(void* object)
 {
     hkaNURBS_Point_ctor(object, 0.0f, 0.0f, 0.0f, 0.0f);
 }
-}   // namespace ns_hkaNURBS_Point_default_ctor_closure
 
 // @f4 0x141fc79b0
-namespace ns_hkaCGSolver_float_CopyNegative {
 float* hkaMatrix_float_operator_call_hkaNURBS(void*, int);
 float hkaMatrix_float_operator_call_hkaNURBS_3(void*, int);
 int hkaMatrix_float_Size(void*);  // MultiplyDwordFieldsAt14And10 (src: f4decomp symbol map)
@@ -1693,7 +1670,6 @@ void hkaCGSolver_float_CopyNegative(void* object, void* entry)
         } while (count < value);
     }
 }
-}   // namespace ns_hkaCGSolver_float_CopyNegative
 
 // @f4 0x141fc7a40
 namespace ns_hkaMatrix_float_Height {
@@ -1772,7 +1748,6 @@ float hkaCGSolver<float>::InnerProduct(const hkaMatrix<float>& a, const hkaMatri
 }   // namespace ns_hkaCGSolver_float_InnerProduct
 
 // @f4 0x141fc7ae0
-namespace ns_hkaSparseLSQMatrix_float_Multiply {
 struct SparseMatrix;
 struct FloatMatrix;
 
@@ -1789,7 +1764,6 @@ void hkaSparseLSQMatrix_float_Multiply(const SparseMatrix* coefficients, FloatMa
     }
     return hkaSparseLSQMatrix_float_MultiplyAdd(coefficients, result, input, intermediate);
 }
-}   // namespace ns_hkaSparseLSQMatrix_float_Multiply
 
 // @f4 0x141fc7b40
 namespace ns_hkaSparseLSQMatrix_float_MultiplyAdd {
@@ -1906,7 +1880,6 @@ void FloatMatrix::hkaCGSolver_float_ScaleAdd_hkaNURBS(const float& scale, const 
 }   // namespace ns_hkaCGSolver_float_ScaleAdd_hkaNURBS
 
 // @f4 0x141fc7d90
-namespace ns_hkaCGSolver_float_ScaleAdd_hkaNURBS_2 {
 __int64 hkaMatrix_float_operator_call_hkaNURBS(__int64, int);
 float hkaMatrix_float_operator_call_hkaNURBS_3(__int64, int);
 int hkaMatrix_float_Size(__int64);
@@ -1968,7 +1941,6 @@ void hkaCGSolver_float_ScaleAdd_hkaNURBS_2(__int64 c, __int64 a, __int64 u, __in
     }
     return;
 }
-}   // namespace ns_hkaCGSolver_float_ScaleAdd_hkaNURBS_2
 
 // @f4 0x141fc7f10
 namespace ns_hkaMatrix_float_SetAll {
@@ -2000,12 +1972,10 @@ template class hkaMatrix<float>;
 }   // namespace ns_hkaMatrix_float_SetAll
 
 // @f4 0x141fc7fa0
-namespace ns_hkaMatrix_float_Size {
 // src: REASONED combines the two unsigned fields with the observed arithmetic operation.
 uint32_t MultiplyDwordFieldsAt14And10(const uint32_t* fields) {
     return fields[5] * fields[4];
 }
-}   // namespace ns_hkaMatrix_float_Size
 
 // @f4 0x141fc7fb0
 namespace ns_hkaCGSolver_float_Solve {

@@ -280,7 +280,6 @@ BSDownloadRequest::BSDownloadRequest(bnet::AsyncOperationProxy&& aAsyncProxy, Do
 #pragma pop_macro("_VARIADIC_MAX")
 
 // @f4 0x1425e6250
-namespace ns_BSPlatform_BSDownloadRequest_ctor_BSAsyncRequest {
 uint64_t BSPlatform_BSAsyncRequest_ctor_char();
 
 extern unsigned char BSPlatform_BSDownloadRequest_vftable[];
@@ -312,7 +311,6 @@ uint64_t BSPlatform_BSDownloadRequest_ctor(uint64_t self, uint64_t rhs)
     *reinterpret_cast<uint64_t*>(rhs + 0x70) = static_cast<uint64_t>(0);
     return self;
 }
-}   // namespace ns_BSPlatform_BSDownloadRequest_ctor_BSAsyncRequest
 
 // @f4 0x1425e6300
 namespace ns_BSPlatform_BSDownloadRequest_operator_assign {
@@ -761,7 +759,6 @@ extern "C" Cls* BSPlatform_BSAsyncRequestBase_operator_assign(Cls* self, Cls* ot
 }   // namespace ns_BSPlatform_BSAsyncRequestBase_operator_assign
 
 // @f4 0x1425e6970
-namespace ns_BSPlatform_BSDownloadRequest_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -781,4 +778,3 @@ void* BSPlatform_BSDownloadRequest_scalar_deleting_dtor(void* apArg1, int apArg2
     }
     return apArg1;
 }
-}   // namespace ns_BSPlatform_BSDownloadRequest_scalar_deleting_dtor

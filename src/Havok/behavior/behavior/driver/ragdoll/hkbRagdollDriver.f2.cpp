@@ -6,7 +6,6 @@
 #include "havok_base.h"
 
 // @f4 0x1416ff770
-namespace ns_hkbRagdollDriver_setPhysicsToAnimationScale {
 extern float real_3f800000;
 extern float hkbRagdollDriver_m_fPhysicsToAnimationScaleS;
 extern float hkbRagdollDriver_m_fAnimationToPhysicsScaleS;
@@ -19,7 +18,6 @@ void hkbRagdollDriver_setPhysicsToAnimationScale(float afScale)
         hkbRagdollDriver_m_fAnimationToPhysicsScaleS = (value81 / afScale);
     }
 }
-}   // namespace ns_hkbRagdollDriver_setPhysicsToAnimationScale
 
 // @f4 0x141700a30
 #pragma push_macro("g_vectorfConstants")

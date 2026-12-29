@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x141df1bb0
-namespace ns_finishLoadedObjectBSOffsetAnimationGenerator {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSOffsetAnimationGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +12,6 @@ void finishLoadedObjectBSOffsetAnimationGenerator(void* apThis)
 	if (apThis)
 		BSOffsetAnimationGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSOffsetAnimationGenerator
 
 // @f4 0x141df1bd0
 namespace ns_cleanupLoadedObjectBSOffsetAnimationGenerator {
@@ -45,7 +43,6 @@ void* getVtableBSOffsetAnimationGenerator()
 }   // namespace ns_getVtableBSOffsetAnimationGenerator
 
 // @f4 0x142b07e00
-namespace ns_init_BSOffsetAnimationGeneratorClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -66,7 +63,6 @@ void init_BSOffsetAnimationGeneratorClass()
     hkClass_ctor(&BSOffsetAnimationGeneratorClass, "BSOffsetAnimationGenerator", &hkbGeneratorClass,
                   0xf0, 0, 0, 0, 0, &BSOffsetAnimationGenerator_Members, 11, &BSOffsetAnimationGenerator_Default, 0, 0, 1);
 }
-}   // namespace ns_init_BSOffsetAnimationGeneratorClass
 
 // @f4 0x142b07e70
 namespace ns_init_BSOffsetAnimationGeneratorTypeInfo {

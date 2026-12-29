@@ -4,7 +4,6 @@
 #include <algorithm>
 
 // @f4 0x142607960
-namespace ns_bnet_EventLogType_EnvironmentEnumToString {
 extern const char str_empty[];
 extern const char str_dev[];
 
@@ -20,4 +19,3 @@ const char* bnet_EventLogType_EnvironmentEnumToString(uint32_t index)
         return str_empty;
     }
 }
-}   // namespace ns_bnet_EventLogType_EnvironmentEnumToString

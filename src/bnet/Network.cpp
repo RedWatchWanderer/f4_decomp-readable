@@ -24,13 +24,11 @@
 #include <stdio.h>
 
 // @f4 0x1425b0330
-namespace ns_bnet_Network_GetOnCompleteFonctor {
 // src: REASONED writes the address of the selected field and returns the output pointer.
 const uint8_t** WriteFieldAddressAt3B0ToOutput0(const uint8_t* fields, const uint8_t** output) {
     output[0] = fields + 944;
     return output;
 }
-}   // namespace ns_bnet_Network_GetOnCompleteFonctor
 
 // @f4 0x1425f22b0
 namespace ns_bnet_Network_dtor {
@@ -865,12 +863,10 @@ SettingValueResult* bnet_Network_GetHttpRequestTimeout(SettingValueSource* sourc
 }   // namespace ns_bnet_Network_GetHttpRequestTimeout
 
 // @f4 0x14264bd60
-namespace ns_bnet_Network_IsSslCertificateIgnored {
 uint32_t bnet_Network_IsSslCertificateIgnored(const void* self)
 {
     return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x1a6d0);
 }
-}   // namespace ns_bnet_Network_IsSslCertificateIgnored
 
 // @f4 0x14267f4d0
 namespace ns_bnet_Network_GetDelayDistribution {
@@ -879,12 +875,10 @@ Obj* bnet_Network_GetDelayDistribution(Obj* self) { return (Obj*)((char*)self + 
 }   // namespace ns_bnet_Network_GetDelayDistribution
 
 // @f4 0x14267f860
-namespace ns_bnet_Network_IsSimulatedNetworkFailuresEnabled {
 uint32_t bnet_Network_IsSimulatedNetworkFailuresEnabled(const void* self)
 {
     return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x1a7f8);
 }
-}   // namespace ns_bnet_Network_IsSimulatedNetworkFailuresEnabled
 
 // @f4 0x1426b6520
 namespace ns_bnet_Network_OnLoopTerminated {

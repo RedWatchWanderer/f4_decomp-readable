@@ -124,7 +124,6 @@ void ImageSpaceEffectFullScreenColor::ReturnTextures()
 }   // namespace ns_ImageSpaceEffectFullScreenColor_ReturnTextures
 
 // @f4 0x1428a1070
-namespace ns_ImageSpaceEffectFullScreenColor_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -144,4 +143,3 @@ void* ImageSpaceEffectFullScreenColor_scalar_deleting_dtor(void* apArg1, int apA
     }
     return apArg1;
 }
-}   // namespace ns_ImageSpaceEffectFullScreenColor_scalar_deleting_dtor

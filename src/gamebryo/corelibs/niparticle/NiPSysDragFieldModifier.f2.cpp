@@ -250,7 +250,6 @@ void NiPSysDragFieldModifier_UpdateNoAttenuationNoDir(const NiPSysDragFieldModif
 }   // namespace ns_NiPSysDragFieldModifier_UpdateNoAttenuationNoDir
 
 // @f4 0x142af31d0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysDragFieldModifier {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysDragFieldModifier;
@@ -265,10 +264,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysDragFieldModifier()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysDragFieldModifier = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysDragFieldModifier
 
 // @f4 0x142af31f0
-namespace ns_init_ISQRT_FACTOR_NiPSysDragFieldModifier {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -286,4 +283,3 @@ void init_ISQRT_FACTOR_NiPSysDragFieldModifier()
 
     ISQRT_FACTOR_NiPSysDragFieldModifier = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysDragFieldModifier

@@ -20,7 +20,6 @@ const void* BGSProcedureRangeExecState::BSBehaviorGraphSwapGenerator_staticClass
 }   // namespace ns_BSBehaviorGraphSwapGenerator_staticClass
 
 // @f4 0x141df09c0
-namespace ns_finishLoadedObjectBSBehaviorGraphSwapGenerator {
 // src: reasoned — in-place construction wrapper for the behaviour-graph swap
 // generator: it only builds the object when a destination block was supplied,
 // otherwise it does nothing. BSBehaviorGraphSwapGenerator_ctor_hkFinishLoadedObjectFlag is the constructor that fills the
@@ -32,7 +31,6 @@ void finishLoadedObjectBSBehaviorGraphSwapGenerator(void *object, int mode)
     if (object != nullptr)
         BSBehaviorGraphSwapGenerator_ctor_hkFinishLoadedObjectFlag(object, mode);
 }
-}   // namespace ns_finishLoadedObjectBSBehaviorGraphSwapGenerator
 
 // @f4 0x141df09e0
 namespace ns_cleanupLoadedObjectBSBehaviorGraphSwapGenerator {
@@ -70,7 +68,6 @@ void* getVtableBSBehaviorGraphSwapGenerator()
 }   // namespace ns_getVtableBSBehaviorGraphSwapGenerator
 
 // @f4 0x142b06220
-namespace ns_init_BSBehaviorGraphSwapGeneratorClass {
 struct HavokClass;
 
 extern HavokClass BSBehaviorGraphSwapGeneratorClass;
@@ -89,10 +86,8 @@ void init_BSBehaviorGraphSwapGeneratorClass()
     hkClass_ctor(&BSBehaviorGraphSwapGeneratorClass, "BSBehaviorGraphSwapGenerator", &hkbGeneratorClass, 0xa0, nullptr, 0, nullptr, 0,
                   &BSBehaviorGraphSwapGeneratorClass_Members, 1, &BSBehaviorGraphSwapGenerator_Default, nullptr, 0, 1);
 }
-}   // namespace ns_init_BSBehaviorGraphSwapGeneratorClass
 
 // @f4 0x142b06290
-namespace ns_init_BSBehaviorGraphSwapGeneratorTypeInfo {
 extern const void* BSBehaviorGraphSwapGeneratorTypeInfo;
 extern const void* BSBehaviorGraphSwapGeneratorTypeInfo_m_scopedName;
 extern void (*BSBehaviorGraphSwapGeneratorTypeInfo_m_finishLoadedObjectFunction)();
@@ -115,4 +110,3 @@ void init_BSBehaviorGraphSwapGeneratorTypeInfo()
 	BSBehaviorGraphSwapGeneratorTypeInfo_m_vtable = pResult;
 	BSBehaviorGraphSwapGeneratorTypeInfo_m_size = 0xa0;
 }
-}   // namespace ns_init_BSBehaviorGraphSwapGeneratorTypeInfo

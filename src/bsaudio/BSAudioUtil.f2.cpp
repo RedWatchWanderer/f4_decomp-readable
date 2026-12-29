@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141aedff0
-namespace ns_BSAudioUtil_AmplitudeRatioToDecibels {
 extern "C" float __cdecl log10f(float value);
 
 // src: reasoned; a linear gain in decibels (20 * log10), or -FLT_MAX for silence. Name unknown.
@@ -13,4 +12,3 @@ float BSAudioUtil_AmplitudeRatioToDecibels(float gain)
     }
     return -3.402823466e+38f;
 }
-}   // namespace ns_BSAudioUtil_AmplitudeRatioToDecibels

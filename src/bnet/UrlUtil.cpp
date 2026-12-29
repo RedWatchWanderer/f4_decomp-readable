@@ -167,7 +167,6 @@ const char* bnet_UrlUtil_ImplFindDomainStart_char(const TextSpan& text)
 }   // namespace ns_bnet_UrlUtil_ImplFindDomainStart_char
 
 // @f4 0x1426b5a50
-namespace ns_bnet_UrlUtil_ImplFindDomainStart_wchar_t {
 uint64_t std_search_wchar_t_wchar_t(uint64_t, uint64_t, uint64_t, uint64_t);
 
 extern uint64_t bnet_UrlUtil_FindProtocol_data;
@@ -188,7 +187,6 @@ uint64_t bnet_UrlUtil_ImplFindDomainStart_wchar_t(uint64_t arg1)
     }
     return value1;
 }
-}   // namespace ns_bnet_UrlUtil_ImplFindDomainStart_wchar_t
 
 // @f4 0x1426b5ac0
 namespace ns_bnet_UrlUtil_ImplFindEndpoint_char {

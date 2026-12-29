@@ -238,7 +238,6 @@ ActorValueStorage::ActorValueStorage() : lock(BSReadWriteLock()) {}
 }   // namespace ns_ActorValueStorage_ctor
 
 // @f4 0x140e25a70
-namespace ns_ActorValueStorage_dtor {
 extern void ActorValueStorage_ClearData(void);
 extern void BSTArrayBase_dtor(uint64_t);
 extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
@@ -261,7 +260,6 @@ void ActorValueStorage_dtor(int64_t *self)
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
-}   // namespace ns_ActorValueStorage_dtor
 
 // @f4 0x140e25af0
 namespace ns_ActorValueStorage_IsEmpty {
@@ -776,7 +774,6 @@ bool ActorValueStorage_lambda_40c5c1bc_operator_call(void*, void** handle)
 }   // namespace ns_ActorValueStorage_lambda_40c5c1bc_operator_call
 
 // @f4 0x140e26870
-namespace ns_ActorValueStorage_lambda_40c5c1bc_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -785,7 +782,6 @@ bool ActorValueStorage_lambda_40c5c1bc_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_ActorValueStorage_lambda_40c5c1bc_helper_func_cdecl
 
 // @f4 0x140e26910
 namespace ns_AllocateSufficient_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator {
@@ -1661,7 +1657,6 @@ bool BSTArray<Entry, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x142aa7cc0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorValueStorage {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorValueStorage();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1670,7 +1665,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_ActorValueStorage()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ActorValueStorage);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorValueStorage
 
 // @f4 0x142bdf3a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorValueStorage {

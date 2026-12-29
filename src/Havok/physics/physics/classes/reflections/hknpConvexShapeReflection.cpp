@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x141df15e0
-namespace ns_finishLoadedObjecthknpConvexShape {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpConvexShape_ctor(void* apThis);
@@ -13,7 +12,6 @@ void finishLoadedObjecthknpConvexShape(void* apThis)
 	if (apThis)
 		hknpConvexShape_ctor(apThis);
 }
-}   // namespace ns_finishLoadedObjecthknpConvexShape
 
 // @f4 0x141df1600
 namespace ns_cleanupLoadedObjecthknpConvexShape {
@@ -52,7 +50,6 @@ void* getVtablehknpConvexShape()
 }   // namespace ns_getVtablehknpConvexShape
 
 // @f4 0x142b074b0
-namespace ns_init_hknpConvexShapeClass {
 extern unsigned char hknpConvexShape_Members[];
 extern unsigned char hknpShapeClass[];
 extern unsigned char hknpConvexShapeClass[];
@@ -63,10 +60,8 @@ void init_hknpConvexShapeClass()
 {
     hkClass_ctor(hknpConvexShapeClass, "hknpConvexShape", hknpShapeClass, 64, 0, 0, 0, 0, hknpConvexShape_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpConvexShapeClass
 
 // @f4 0x142b07520
-namespace ns_init_hknpConvexShapeTypeInfo {
 extern const char* hknpConvexShapeTypeInfo;
 extern const char* hknpConvexShapeTypeInfo_m_scopedName;
 extern void* hknpConvexShapeTypeInfo_m_finishLoadedObjectFunction;
@@ -87,4 +82,3 @@ void init_hknpConvexShapeTypeInfo()
 	hknpConvexShapeTypeInfo_m_vtable = pType;
 	hknpConvexShapeTypeInfo_m_size = 0x40;
 }
-}   // namespace ns_init_hknpConvexShapeTypeInfo

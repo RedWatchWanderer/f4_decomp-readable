@@ -987,7 +987,6 @@ extern "C" void BSMultiStreamInstanceTriShape_InstanceGroup_dtor(void* self)
 }   // namespace ns_BSMultiStreamInstanceTriShape_InstanceGroup_dtor
 
 // @f4 0x141cc54d0
-namespace ns_BSInstanceTriShape_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, unsigned char);
@@ -1007,7 +1006,6 @@ void* BSInstanceTriShape_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSInstanceTriShape_scalar_deleting_dtor
 
 // @f4 0x141cc5530
 namespace ns_BSMultiStreamInstanceTriShape_scalar_deleting_dtor {
@@ -1311,7 +1309,6 @@ void BSTArray_RemoveFast_BSMultiStreamInstanceTriShape(void* storage, uint32_t f
 }   // namespace ns_BSTArray_RemoveFast_BSMultiStreamInstanceTriShape
 
 // @f4 0x142af4980
-namespace ns_init_BSMultiStreamInstanceTriShape_AddGroupLock {
 void atexit_BSMultiStreamInstanceTriShape_AddGroupLock();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1320,7 +1317,6 @@ void init_BSMultiStreamInstanceTriShape_AddGroupLock()
 {
     atexit_atonexit(atexit_BSMultiStreamInstanceTriShape_AddGroupLock);
 }
-}   // namespace ns_init_BSMultiStreamInstanceTriShape_AddGroupLock
 
 // @f4 0x142af4990
 namespace ns_init_BSMultiStreamInstanceTriShape_GroupAttachQueue {

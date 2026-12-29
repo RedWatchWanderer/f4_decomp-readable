@@ -4,7 +4,6 @@
 #include <cmath>
 
 // @f4 0x142aeec80
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiAVObject {
 extern float real_3f758559;
 extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_NiAVObject;
@@ -16,10 +15,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiAVObject()
     float factor = real_3f800a31;
     ISQRT_ADDITIVE_CONSTANT_NiAVObject = factor / sqrtf(divisor);
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiAVObject
 
 // @f4 0x142aeeca0
-namespace ns_init_ISQRT_FACTOR_NiAVObject {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -37,4 +34,3 @@ void init_ISQRT_FACTOR_NiAVObject()
 
     ISQRT_FACTOR_NiAVObject = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiAVObject

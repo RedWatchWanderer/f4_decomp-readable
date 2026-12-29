@@ -111,7 +111,6 @@ void* Scaleform_GFx_StaticTextCharacter_GetRectBounds(Object* apArg1, void* apAr
 }   // namespace ns_Scaleform_GFx_StaticTextCharacter_GetRectBounds
 
 // @f4 0x142301120
-namespace ns_Scaleform_GFx_StaticTextCharacter_SetFilters {
 // src: PC_PDB_2019 0x142301120 (declaration types; members are read and written at byte offsets)
 
 extern float real_3f800000;
@@ -166,7 +165,6 @@ void Scaleform_GFx_StaticTextCharacter_SetFilters(uint8_t* self, uint8_t* filter
         Scaleform_RefCountNTSImplCore_dtor(((uint8_t*)l68));
     }
 }
-}   // namespace ns_Scaleform_GFx_StaticTextCharacter_SetFilters
 
 // @f4 0x142301240
 namespace ns_Scaleform_GFx_StaticTextCharacter_SetMatrix {

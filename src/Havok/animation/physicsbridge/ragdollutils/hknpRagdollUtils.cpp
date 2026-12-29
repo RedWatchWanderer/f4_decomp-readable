@@ -115,7 +115,6 @@ namespace hknpRagdollUtils {
 }   // namespace ns_hknpRagdollUtils_matchBoneToBody
 
 // @f4 0x1419c3570
-namespace ns_hknpRagdollUtils_getNumMatchingBodies {
 extern unsigned char str_RagdollUtils_hknpRagdollUtils_cpp[];
 extern unsigned char str_Some_bodies_have_duplicated_names[];
 int hkString_strCmp(__int64, __int64);
@@ -199,7 +198,6 @@ int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
     }
     return result;
 }
-}   // namespace ns_hknpRagdollUtils_getNumMatchingBodies
 
 // @f4 0x1419c36e0
 namespace ns_hknpRagdollUtils_optimizeInertias {
@@ -535,7 +533,6 @@ hkSimdFloat32 hknpRagdollUtils_optimizeInertiaOfConstraintTreeRecursive(hknpPhys
 #pragma pop_macro("hkSse_floatTwo")
 
 // @f4 0x1419c4080
-namespace ns_hkArrayUtil_construct_hkaBone {
 // src: PC_PDB_2019 0x1419c4080
 void hkStringPtr_ctor(void*);
 
@@ -551,7 +548,6 @@ void hkArrayUtil_construct_hkaBone(char* p, int n)
         --i;
     } while (i);
 }
-}   // namespace ns_hkArrayUtil_construct_hkaBone
 
 // @f4 0x1419c4190
 namespace ns_hkAllocateChunk_hknpRagdollUtils_ConstraintTreeNode {

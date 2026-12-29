@@ -259,14 +259,12 @@ void SpecificItemCollector_Init(Object* apThis, Arg1* apArg1)
 }   // namespace ns_SpecificItemCollector_Init
 
 // @f4 0x14063b440
-namespace ns_SpecificItemCollector_lambda_44d31f6a_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* SpecificItemCollector_lambda_44d31f6a_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_SpecificItemCollector_lambda_44d31f6a_ctor
 
 // @f4 0x14063b450
 namespace ns_SpecificItemCollector_lambda_44d31f6a_operator_call {
@@ -285,7 +283,6 @@ bool SpecificItemCollector_lambda_44d31f6a_operator_call(const uint32_t& key, vo
 }   // namespace ns_SpecificItemCollector_lambda_44d31f6a_operator_call
 
 // @f4 0x14063b4d0
-namespace ns_SpecificItemCollector_lambda_8eededc2_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -296,7 +293,6 @@ bool SpecificItemCollector_lambda_8eededc2_operator_call(uint32_t* key, uint64_t
     }
     return false;
 }
-}   // namespace ns_SpecificItemCollector_lambda_8eededc2_operator_call
 
 // @f4 0x14063b560
 namespace ns_SpecificItemCollector_lambda_f164c41f_operator_call {
@@ -311,7 +307,6 @@ bool SpecificItemCollector_lambda_f164c41f_operator_call(void*, void* entry)
 }   // namespace ns_SpecificItemCollector_lambda_f164c41f_operator_call
 
 // @f4 0x14063b580
-namespace ns_SpecificItemCollector_lambda_f164c41f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -322,7 +317,6 @@ bool SpecificItemCollector_lambda_f164c41f_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_SpecificItemCollector_lambda_f164c41f_helper_func_cdecl
 
 // @f4 0x14063b5d0
 namespace ns_SpecificItemCollector_lambda_133fb9ab_operator_call {
@@ -406,7 +400,6 @@ void* SpecificItemCollector_scalar_deleting_dtor(hkBaseObject* self, unsigned in
 }   // namespace ns_SpecificItemCollector_scalar_deleting_dtor
 
 // @f4 0x1429d9a40
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SpecificItemCollector {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SpecificItemCollector();
 int atexit_atonexit(void (*callback)());
@@ -423,7 +416,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Specif
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SpecificItemCollector);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SpecificItemCollector
 
 // @f4 0x1429d9a70
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SpecificItemCollector {
@@ -436,14 +428,12 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SpecificItemCollector
 
 // @f4 0x1429d9a80
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SpecificItemCollector {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SpecificItemCollector;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SpecificItemCollector(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SpecificItemCollector);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SpecificItemCollector
 
 // @f4 0x1429d9a90
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SpecificItemCollector {
@@ -456,14 +446,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SpecificItemC
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SpecificItemCollector
 
 // @f4 0x1429d9aa0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SpecificItemCollector {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SpecificItemCollector;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SpecificItemCollector(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SpecificItemCollector);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SpecificItemCollector
 
 // @f4 0x1429d9ab0
 namespace ns_init_DEG_15_SpecificItemCollector {
@@ -478,7 +466,6 @@ void init_DEG_15_SpecificItemCollector()
 }   // namespace ns_init_DEG_15_SpecificItemCollector
 
 // @f4 0x1429d9ad0
-namespace ns_init_DEG_1_SpecificItemCollector {
 extern float DEG_TO_RAD_SpecificItemCollector;
 extern float DEG_1_SpecificItemCollector;
 
@@ -486,7 +473,6 @@ void init_DEG_1_SpecificItemCollector()
 {
     DEG_1_SpecificItemCollector = DEG_TO_RAD_SpecificItemCollector;
 }
-}   // namespace ns_init_DEG_1_SpecificItemCollector
 
 // @f4 0x1429d9af0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SpecificItemCollector {
@@ -500,7 +486,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SpecificItemCollector()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SpecificItemCollector
 
 // @f4 0x1429d9b00
-namespace ns_init_bhkConvert_fBS2HkScaleSC_SpecificItemCollector {
 extern float real_3f800000;
 extern float fHk2BSScaleSC_SpecificItemCollector;
 extern float fBS2HkScaleSC_SpecificItemCollector;
@@ -510,7 +495,6 @@ void init_bhkConvert_fBS2HkScaleSC_SpecificItemCollector()
 {
     fBS2HkScaleSC_SpecificItemCollector = real_3f800000 / fHk2BSScaleSC_SpecificItemCollector;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_SpecificItemCollector
 
 // @f4 0x1429d9b20
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SpecificItemCollector {
@@ -524,7 +508,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_SpecificItemCollector()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SpecificItemCollector
 
 // @f4 0x1429d9b40
-namespace ns_init_Movement_Constants_fSmallAngleS_SpecificItemCollector {
 extern float DEG_1_SpecificItemCollector;
 extern float fSmallAngleS_SpecificItemCollector;
 
@@ -532,7 +515,6 @@ void init_Movement_Constants_fSmallAngleS_SpecificItemCollector()
 {
     fSmallAngleS_SpecificItemCollector = DEG_1_SpecificItemCollector;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_SpecificItemCollector
 
 // @f4 0x1429d9b60
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SpecificItemCollector {
@@ -546,7 +528,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_SpecificItemCollector()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SpecificItemCollector
 
 // @f4 0x1429d9b80
-namespace ns_init_bhkConvert_vBS2HkScaleSC_SpecificItemCollector {
 extern float fBS2HkScaleSC_SpecificItemCollector;
 extern float vBS2HkScaleSC_SpecificItemCollector;
 extern float vBS2HkScaleSC_m128_f32_1_SpecificItemCollector;
@@ -558,7 +539,6 @@ void init_bhkConvert_vBS2HkScaleSC_SpecificItemCollector()
 	vBS2HkScaleSC_m128_f32_1_SpecificItemCollector = fBS2HkScaleSC_SpecificItemCollector;
 	vBS2HkScaleSC_m128_f32_2_SpecificItemCollector = fBS2HkScaleSC_SpecificItemCollector;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_SpecificItemCollector
 
 // @f4 0x1429d9bb0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_SpecificItemCollector {
@@ -576,7 +556,6 @@ void init_bhkConvert_vHk2BSScaleSC_SpecificItemCollector()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_SpecificItemCollector
 
 // @f4 0x142b70570
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SpecificItemCollector {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -591,7 +570,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SpecificItemCollector
 
 // @f4 0x142b705d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SpecificItemCollector {
@@ -603,13 +581,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SpecificIte
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SpecificItemCollector
 
 // @f4 0x142b705e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SpecificItemCollector {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SpecificItemCollector()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SpecificItemCollector
 
 // @f4 0x142b705f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SpecificItemCollector {

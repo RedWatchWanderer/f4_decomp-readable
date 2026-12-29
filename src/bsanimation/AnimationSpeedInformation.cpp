@@ -552,7 +552,6 @@ void SaveLoadBinaryHelpers_LoadFixedString(void)
 }   // namespace ns_SaveLoadBinaryHelpers_LoadFixedString
 
 // @f4 0x1416ebdf0
-namespace ns_SaveLoadBinaryHelpers_LoadStringA {
 void LoadStringHelper_BSStaticStringT_260();
 
 void SaveLoadBinaryHelpers_LoadStringA(void)
@@ -560,7 +559,6 @@ void SaveLoadBinaryHelpers_LoadStringA(void)
     LoadStringHelper_BSStaticStringT_260();
     return;
 }
-}   // namespace ns_SaveLoadBinaryHelpers_LoadStringA
 
 // @f4 0x1416ec560
 namespace ns_BSScrapArray_ctor_AnimationSpeedInformationTypes {
@@ -1692,7 +1690,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
 }   // namespace ns_BSTScatterTableKernel_SetAt_AnimationSpeedInformation
 
 // @f4 0x1416ed3e0
-namespace ns_BSTScatterTableBase_SetAtImpl_AnimationSpeedInformation {
 void BSTScatterTableBase_Rehash_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_AnimationSpeedInformation(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1707,7 +1704,6 @@ void BSTScatterTableBase_SetAtImpl_AnimationSpeedInformation(ScatterTable* table
         BSTScatterTableBase_Rehash_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_AnimationSpeedInformation
 
 // @f4 0x1416ed470
 namespace ns_BSTArray_ctor_AnimationSpeedInformation {
@@ -2512,7 +2508,6 @@ AnimationSpeedContour* BSTCreateFactoryManager_BSFixedString_AnimationSpeedConto
 }   // namespace ns_BSTCreateFactoryManager_BSFixedString_AnimationSpeedContour_32_Create
 
 // @f4 0x1416ee160
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_AnimationSpeedContour {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2528,7 +2523,6 @@ void BSTScatterTableHeapAllocator_Deallocate_AnimationSpeedContour(void*, void* 
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_AnimationSpeedContour
 
 // @f4 0x1416ee1c0
 namespace ns_BSTScatterTableKernel_DestructEntry_AnimationSpeedContour {
@@ -3138,7 +3132,6 @@ void BSTScatterTableBase_SetAtImpl_AnimationSpeedInformation_2(HashMap* map, voi
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_AnimationSpeedInformation_2
 
 // @f4 0x142ae0d00
-namespace ns_init_DEG_120_AnimationSpeedInformation {
 extern float DEG_1_AnimationSpeedInformation;
 extern float DEG_120_AnimationSpeedInformation;
 
@@ -3147,7 +3140,6 @@ void init_DEG_120_AnimationSpeedInformation()
 {
     DEG_120_AnimationSpeedInformation = DEG_1_AnimationSpeedInformation * 120.0f;
 }
-}   // namespace ns_init_DEG_120_AnimationSpeedInformation
 
 // @f4 0x142ae0d20
 namespace ns_init_DEG_15_AnimationSpeedInformation {
@@ -3185,7 +3177,6 @@ void init_DEG_90_AnimationSpeedInformation()
 }   // namespace ns_init_DEG_90_AnimationSpeedInformation
 
 // @f4 0x142ae0d80
-namespace ns_init_fMaxDirectionAngleDifferenceToConsiderForSpeedSC {
 extern float DEG_90_AnimationSpeedInformation;
 extern float fMaxDirectionAngleDifferenceToConsiderForSpeedSC;
 
@@ -3193,7 +3184,6 @@ void init_fMaxDirectionAngleDifferenceToConsiderForSpeedSC()
 {
     fMaxDirectionAngleDifferenceToConsiderForSpeedSC = DEG_90_AnimationSpeedInformation;
 }
-}   // namespace ns_init_fMaxDirectionAngleDifferenceToConsiderForSpeedSC
 
 // @f4 0x142ae0da0
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC {

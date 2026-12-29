@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14245c1a0
-namespace ns_png_read_update_info {
 void png_read_transform_info(void*, void*);
 void png_read_start_row(void*);
 
@@ -13,7 +12,6 @@ void png_read_update_info(void* object, void* object2)
         png_read_transform_info(object, object2);
     }
 }
-}   // namespace ns_png_read_update_info
 
 // @f4 0x14245c1e0
 namespace ns_png_start_read_image {

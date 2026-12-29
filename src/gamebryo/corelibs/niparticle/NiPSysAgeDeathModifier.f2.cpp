@@ -175,7 +175,6 @@ bool NiPSysAgeDeathModifier::Update(float fTime, NiPSysData* pkData, NiPoint3* a
 }   // namespace ns_NiPSysAgeDeathModifier_Update
 
 // @f4 0x142af2f30
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysAgeDeathModifier {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysAgeDeathModifier;
@@ -190,10 +189,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysAgeDeathModifier()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysAgeDeathModifier = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysAgeDeathModifier
 
 // @f4 0x142af2f50
-namespace ns_init_ISQRT_FACTOR_NiPSysAgeDeathModifier {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -211,4 +208,3 @@ void init_ISQRT_FACTOR_NiPSysAgeDeathModifier()
 
     ISQRT_FACTOR_NiPSysAgeDeathModifier = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysAgeDeathModifier

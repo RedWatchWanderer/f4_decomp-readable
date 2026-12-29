@@ -178,7 +178,6 @@ bool BSTBTreePolicy_SetAtIfNotPresentImpl_TESBoundObject_BSTScrapSet(Tree* tree,
 }   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_TESBoundObject_BSTScrapSet
 
 // @f4 0x140370b30
-namespace ns_BSTScatterTableBase_SetAtImpl_uint_NiPointer_NiNode_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_NiPointer_NiNode_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_NiPointer_NiNode(HashMap* map);
@@ -199,7 +198,6 @@ void BSTScatterTableBase_SetAtImpl_uint_NiPointer_NiNode_BSTScatterTableHeapAllo
         BSTScatterTableBase_Rehash_NiPointer_NiNode(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_NiPointer_NiNode_BSTScatterTableHeapAllocator
 
 // @f4 0x140370bc0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSGeometry_NiPointer_BSFadeNode_BSTScatterTableHeapAllocator {
@@ -1319,13 +1317,11 @@ void BSResource_Streamer_UnscheduleRequest_Data(Object* apThis, unsigned __int64
 }   // namespace ns_BSResource_Streamer_UnscheduleRequest_Data
 
 // @f4 0x1403724d0
-namespace ns_BSResource_EntryDB_BGSCombinedCellGeometryDB_DBTraits_UserFlush {
 // Reports that this object has no value to give: zero.
 int BSResource_EntryDB_BGSCombinedCellGeometryDB_DBTraits_UserFlush()
 {
     return 0;
 }
-}   // namespace ns_BSResource_EntryDB_BGSCombinedCellGeometryDB_DBTraits_UserFlush
 
 // @f4 0x1403724e0
 namespace ns_BSResource_EntryDB_BGSCombinedCellGeometryDB_ModelDB_DBTraits_UserFlush {
@@ -1384,7 +1380,6 @@ uint64_t* BSTArray_begin_BSQueuedResourceCollection(Object* object, uint64_t* re
 }   // namespace ns_BSTArray_begin_BSQueuedResourceCollection
 
 // @f4 0x140372540
-namespace ns_BSTObjectArena_begin_BGSCombinedCellGeometryDB {
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundary300(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
@@ -1410,7 +1405,6 @@ uint64_t* BuildChunkIteratorAtBoundary300(const uintptr_t* fields, uint64_t* res
     result[1] = selected[1];
     return result;
 }
-}   // namespace ns_BSTObjectArena_begin_BGSCombinedCellGeometryDB
 
 // @f4 0x1403725b0
 namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_end {
@@ -1496,13 +1490,11 @@ uintptr_t* GetCurrentChunkIteratorAtBoundary300(const uintptr_t* fields, uintptr
 }   // namespace ns_BSTObjectArena_end
 
 // @f4 0x140372660
-namespace ns_NiPointer_BSFadeNode_getPtr {
 // Returns the first field of the object it is given.
 void* NiPointer_BSFadeNode_getPtr(void* const* object)
 {
     return *object;
 }
-}   // namespace ns_NiPointer_BSFadeNode_getPtr
 
 // @f4 0x140372670
 namespace ns_NiPointer_BSTriShape_getPtr {
@@ -1549,7 +1541,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSCombinedCellGeometryDB()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSCombinedCellGeometryDB
 
 // @f4 0x1429ca840
-namespace ns_init_BGSCombinedCellGeometryDB_bWarnFinishedCombinationNoCell {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -1570,7 +1561,6 @@ void InitINISetting_bWarnFinishedCombinationNoCell_General()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_BGSCombinedCellGeometryDB_bWarnFinishedCombinationNoCell);
 }
-}   // namespace ns_init_BGSCombinedCellGeometryDB_bWarnFinishedCombinationNoCell
 
 // @f4 0x1429ca8a0
 namespace ns_init_BGSCombinedCellGeometryDB_spPreloadTaskInstance {
@@ -1633,14 +1623,12 @@ void DestroyINISetting_bWarnFinishedCombinationNoCell_General()
 }   // namespace ns_atexit_BGSCombinedCellGeometryDB_bWarnFinishedCombinationNoCell
 
 // @f4 0x142b67eb0
-namespace ns_atexit_BSTSingletonImplicit_instance_BSTextureDB {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance_instance;
 void BSTextureDB_TextureIDs_dtor(void *object);
 
 void atexit_BSTSingletonImplicit_instance_BSTextureDB() { BSTextureDB_TextureIDs_dtor(&BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance_instance); }
-}   // namespace ns_atexit_BSTSingletonImplicit_instance_BSTextureDB
 
 // @f4 0x142b67ec0
 namespace ns_atexit_BGSCombinedCellGeometryDB_spPreloadTaskInstance {

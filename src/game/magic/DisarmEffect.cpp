@@ -195,7 +195,6 @@ bool DisarmEffect_lambda_06899bda_operator_call(void* context, Entry** item)
 }   // namespace ns_DisarmEffect_lambda_06899bda_operator_call
 
 // @f4 0x140c5adf0
-namespace ns_DisarmEffect_lambda_06899bda_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -212,7 +211,6 @@ bool DisarmEffect_lambda_06899bda_helper_func_cdecl(ManagedObject* const& object
     }
     return true;
 }
-}   // namespace ns_DisarmEffect_lambda_06899bda_helper_func_cdecl
 
 // @f4 0x140c5ae50
 namespace ns_DisarmEffect_lambda_c01de567_operator_call {
@@ -546,7 +544,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DisarmEffect()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DisarmEffect
 
 // @f4 0x142a956c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DisarmEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DisarmEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -555,7 +552,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DisarmEffect()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DisarmEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DisarmEffect
 
 // @f4 0x142a956d0
 namespace ns_init_DEG_15_DisarmEffect {
@@ -640,7 +636,6 @@ void init_Movement_Constants_fSmallAngleS_DisarmEffect()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_DisarmEffect
 
 // @f4 0x142a957b0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DisarmEffect {
 extern float DEG_1_DisarmEffect;
 extern float fSmallAngleSpeedS_DisarmEffect;
 
@@ -648,7 +643,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_DisarmEffect()
 {
     fSmallAngleSpeedS_DisarmEffect = DEG_1_DisarmEffect;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DisarmEffect
 
 // @f4 0x142a957d0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_DisarmEffect {

@@ -245,13 +245,11 @@ int NiPosKey_CreateArray()
 }   // namespace ns_NiPosKey_CreateArray
 
 // @f4 0x141c2ed20
-namespace ns_NiPosKey_DeleteArray {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiPosKey_DeleteArray()
 {
 }
-}   // namespace ns_NiPosKey_DeleteArray
 
 // @f4 0x141c2ed30
 namespace ns_NiPosKey_FillDerivedVals {

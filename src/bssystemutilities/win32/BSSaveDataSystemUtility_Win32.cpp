@@ -27,11 +27,9 @@ Obj* BSSaveDataSystemUtility_QInstance()
 }   // namespace ns_BSSaveDataSystemUtility_QInstance
 
 // @f4 0x142c0bd50
-namespace ns_atexit_BSSaveDataSystemUtility_QInstance_stsaveDataSystemUtility {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char stsaveDataSystemUtility;
 void BSSaveDataSystemUtility_dtor(void *object);
 
 void atexit_BSSaveDataSystemUtility_QInstance_stsaveDataSystemUtility() { BSSaveDataSystemUtility_dtor(&stsaveDataSystemUtility); }
-}   // namespace ns_atexit_BSSaveDataSystemUtility_QInstance_stsaveDataSystemUtility

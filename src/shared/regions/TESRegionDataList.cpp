@@ -724,7 +724,6 @@ void BSSimpleList_TESRegionData_Remove(ListNode* list, void* const* item, NodeDe
 }   // namespace ns_BSSimpleList_TESRegionData_Remove
 
 // @f4 0x14028ded0
-namespace ns_BSSimpleList_TESRegionData_RemoveAll {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -760,7 +759,6 @@ void BSSimpleList_TESRegionData_RemoveAll(void** self, void (*fn)(void*, void*),
     }
     self[0] = nullptr;
 }
-}   // namespace ns_BSSimpleList_TESRegionData_RemoveAll
 
 // @f4 0x14028dfa0
 namespace ns_BSSimpleList_TESRegionData_RemoveHead {

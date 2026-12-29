@@ -608,7 +608,6 @@ void* CookingMenu::ExamineMenu_GetInitialObjectInstanceExtra()
 }   // namespace ns_ExamineMenu_GetInitialObjectInstanceExtra
 
 // @f4 0x140b1c880
-namespace ns_ExamineMenu_GetModdedInventoryItem {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* ExamineMenu_GetModdedInventoryItem(char* self)
 {
@@ -621,7 +620,6 @@ char* ExamineMenu_GetModdedInventoryItem(char* self)
     char* value5 = value4 != 0 ? (self + 0x548) : 0;
     return value5;
 }
-}   // namespace ns_ExamineMenu_GetModdedInventoryItem
 
 // @f4 0x140b1c950
 namespace ns_ExamineMenu_GetItemExtraDataList {
@@ -1487,7 +1485,6 @@ bool ExamineMenu::GetIsValidInventoryItem(const BGSInventoryItem& item, unsigned
 }   // namespace ns_ExamineMenu_GetIsValidInventoryItem
 
 // @f4 0x140b1f920
-namespace ns_ExamineMenu_GetMenuName {
 struct Arg;
 struct Result;
 Result* InterfaceStrings_QExamineMenu(Arg* arg);
@@ -1498,7 +1495,6 @@ void ExamineMenu_GetMenuName(Arg* arg)
 {
     BSFixedString_QString(InterfaceStrings_QExamineMenu(arg));
 }
-}   // namespace ns_ExamineMenu_GetMenuName
 
 // @f4 0x140b1f940
 namespace ns_ExamineMenu_OnHideMenu {
@@ -3700,7 +3696,6 @@ bool ExamineMenu_lambda_18a51ba4_operator_call(UnkOwnerRef* ref, ModSlot* slot, 
 }   // namespace ns_ExamineMenu_lambda_18a51ba4_operator_call
 
 // @f4 0x140b25160
-namespace ns_ExamineMenu_lambda_c3d4bfb4_operator_call {
 uint32_t ExtraDataList_GetModRank(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -3714,7 +3709,6 @@ uint32_t ExamineMenu_lambda_c3d4bfb4_operator_call(char* self, char* arExtra)
     bool value5 = value4 <= 0;
     return value5;
 }
-}   // namespace ns_ExamineMenu_lambda_c3d4bfb4_operator_call
 
 // @f4 0x140b25200
 namespace ns_ExamineMenu_lambda_f301e35d_operator_call {
@@ -5241,7 +5235,6 @@ bool ExamineMenu_lambda_c852bc8b_operator_call(uint32_t* key, uint64_t* value) {
 }   // namespace ns_ExamineMenu_lambda_c852bc8b_operator_call
 
 // @f4 0x140b27ce0
-namespace ns_ExamineMenu_lambda_62da5182_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -5252,7 +5245,6 @@ bool ExamineMenu_lambda_62da5182_operator_call(uint32_t* key, uint64_t* value) {
     }
     return false;
 }
-}   // namespace ns_ExamineMenu_lambda_62da5182_operator_call
 
 // @f4 0x140b27d60
 namespace ns_ExamineMenu_lambda_a8a1aecf_operator_call {
@@ -5428,7 +5420,6 @@ bool ExamineMenu_lambda_12cfeae7_helper_func_cdecl(EventSink* sink)
 }   // namespace ns_ExamineMenu_lambda_12cfeae7_helper_func_cdecl
 
 // @f4 0x140b280a0
-namespace ns_ExamineMenu_lambda_484e29d5_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
@@ -5438,7 +5429,6 @@ bool ExamineMenu_lambda_484e29d5_operator_call(void*, void** handle)
     BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_ExamineMenu_lambda_484e29d5_operator_call
 
 // @f4 0x140b280c0
 namespace ns_ExamineMenu_lambda_484e29d5_helper_func_cdecl {
@@ -7147,7 +7137,6 @@ uint32_t Find_lambda_b4b60dbe(const FormCountArray& arArray, TESForm* const* __r
 }   // namespace ns_Find_lambda_b4b60dbe
 
 // @f4 0x140b2a4e0
-namespace ns_Find_lambda_e3bc5ae5 {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 
 void Find_lambda_e3bc5ae5(uint64_t * arArray,uint64_t * __restrict arValue,unsigned int aiStartIndex)
@@ -7175,7 +7164,6 @@ void Find_lambda_e3bc5ae5(uint64_t * arArray,uint64_t * __restrict arValue,unsig
   }
   return;
 }
-}   // namespace ns_Find_lambda_e3bc5ae5
 
 // @f4 0x140b2a530
 namespace ns_Find_lambda_18a51ba4 {
@@ -14411,7 +14399,6 @@ void ModConfirmCallback_OnAccept(char* self)
 }   // namespace ns_ModConfirmCallback_OnAccept
 
 // @f4 0x140b30f00
-namespace ns_ScrapItemCallback_OnAccept {
 void ExamineMenu_ScrapCurrentItem(void*, uint32_t);
 
 // src: reasoned name (a forwarding stub: it rearranges its arguments and tail-calls ExamineMenu_ScrapCurrentItem).
@@ -14419,7 +14406,6 @@ void ScrapItemCallback_OnAccept(void* self)
 {
     ExamineMenu_ScrapCurrentItem(*reinterpret_cast<void**>(static_cast<char*>(self) + 0x8), *reinterpret_cast<uint32_t*>(static_cast<char*>(self) + 0x10));
 }
-}   // namespace ns_ScrapItemCallback_OnAccept
 
 // @f4 0x140b31090
 namespace ns_BSTEventSource_RegisterSink_ShowingFeaturedItemVaultBoyEvent {
@@ -15245,7 +15231,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ExamineMenu()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ExamineMenu
 
 // @f4 0x142a837f0
-namespace ns_init_InputRepeatHandler {
 extern float InputRepeatHandler_fRepeatRate;
 extern char atexit_InputRepeatHandler[];
 void atexit_atonexit(void*);
@@ -15255,7 +15240,6 @@ void init_InputRepeatHandler()
 	InputRepeatHandler_fRepeatRate = 0.016666f;
 	atexit_atonexit(atexit_InputRepeatHandler);
 }
-}   // namespace ns_init_InputRepeatHandler
 
 // @f4 0x142a83870
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ExamineMenu {
@@ -15354,7 +15338,6 @@ void init_bhkConvert_vHk2BSScaleSC_ExamineMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ExamineMenu
 
 // @f4 0x142bcbfb0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExamineMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -15369,7 +15352,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExamineMenu
 
 // @f4 0x142bcc070
 namespace ns_atexit_InputRepeatHandler {

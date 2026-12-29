@@ -144,7 +144,6 @@ void NiCullingProcess::DoCulling(NiAVObject* object) {
 }   // namespace ns_NiCullingProcess_DoCulling
 
 // @f4 0x142aef630
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiCullingProcess {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiCullingProcess;
@@ -159,10 +158,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiCullingProcess()
 
     ISQRT_ADDITIVE_CONSTANT_NiCullingProcess = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiCullingProcess
 
 // @f4 0x142aef650
-namespace ns_init_ISQRT_FACTOR_NiCullingProcess {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -180,4 +177,3 @@ void init_ISQRT_FACTOR_NiCullingProcess()
 
     ISQRT_FACTOR_NiCullingProcess = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiCullingProcess

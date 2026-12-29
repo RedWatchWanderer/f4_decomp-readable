@@ -842,7 +842,6 @@ bool BGSLoadGameSubBuffer_lambda_190d833f_operator_call(unsigned int* apValue, v
 }   // namespace ns_BGSLoadGameSubBuffer_lambda_190d833f_operator_call
 
 // @f4 0x140d08080
-namespace ns_BGSLoadGameSubBuffer_lambda_73db1553_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -852,7 +851,6 @@ bool BGSLoadGameSubBuffer_lambda_73db1553_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_BGSLoadGameSubBuffer_lambda_73db1553_operator_call
 
 // @f4 0x140d080a0
 namespace ns_BGSLoadGameSubBuffer_lambda_73db1553_helper_func_cdecl {
@@ -1566,7 +1564,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSLoadGameSubBuffer(ArrayAllocator*
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSLoadGameSubBuffer
 
 // @f4 0x140d08d00
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSLoadGameSubBuffer {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1582,7 +1579,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSLoadGameSubBuffer(void*, void* b
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSLoadGameSubBuffer
 
 // @f4 0x140d08d50
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSLoadGameSubBuffer {
@@ -1968,7 +1964,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSLoadGameSubBuffer
 
 // @f4 0x142a9daf0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadGameSubBuffer {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadGameSubBuffer();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1977,7 +1972,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadGameSu
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadGameSubBuffer);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadGameSubBuffer
 
 // @f4 0x142a9db00
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLoadGameSubBuffer {
@@ -2062,7 +2056,6 @@ float init_bhkConvert_fBS2HkScaleSC_BGSLoadGameSubBuffer()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSLoadGameSubBuffer
 
 // @f4 0x142a9dba0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSLoadGameSubBuffer {
 extern float DEG_15_BGSLoadGameSubBuffer;
 extern float fMaxAngleToConsiderForwardC_BGSLoadGameSubBuffer;
 
@@ -2070,7 +2063,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSLoadGameSubBuffer()
 {
     fMaxAngleToConsiderForwardC_BGSLoadGameSubBuffer = DEG_15_BGSLoadGameSubBuffer;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSLoadGameSubBuffer
 
 // @f4 0x142a9dbc0
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSLoadGameSubBuffer {
@@ -2166,13 +2158,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadGame
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadGameSubBuffer
 
 // @f4 0x142bd8ad0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLoadGameSubBuffer {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLoadGameSubBuffer()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLoadGameSubBuffer
 
 // @f4 0x142bd8ae0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSLoadGameSubBuffer {

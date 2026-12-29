@@ -10,8 +10,6 @@ SettingT<INISettingCollection> bScaleformLargeCacheModeAllowed("bScaleformLargeC
 }   // namespace ns_init_bScaleformLargeCacheModeAllowed
 
 // @f4 0x142c01790
-namespace ns_atexit_bScaleformLargeCacheModeAllowed {
 // src: PC_PDB_2019 0x142b242e0: bScaleformLargeCacheModeAllowed. One definition, two functions: its dynamic initializer 0x142b242e0 and its atexit
 // destructor 0x142c01790.
 SettingT<INISettingCollection> bScaleformLargeCacheModeAllowed("bScaleformLargeCacheModeAllowed:Interface", true);
-}   // namespace ns_atexit_bScaleformLargeCacheModeAllowed

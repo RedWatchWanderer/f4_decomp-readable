@@ -1546,12 +1546,10 @@ RefCell42a* NiPointer_NiAdditionalGeometryData_operator_assign(RefCell42a* self,
 }   // namespace ns_NiPointer_NiAdditionalGeometryData_operator_assign
 
 // @f4 0x141bb0430
-namespace ns_NiPointer_operator_cast_NiAdditionalGeometryData {
 __int64 NiPointer_operator_cast_NiAdditionalGeometryData(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_NiPointer_operator_cast_NiAdditionalGeometryData
 
 // @f4 0x141bb0440
 namespace ns_NiGeometryData_TConstPtrAccessor_NiColorA_operator_cast_NiColorA {
@@ -1562,12 +1560,10 @@ __int64 NiGeometryData_TConstPtrAccessor_NiColorA_operator_cast_NiColorA(const _
 }   // namespace ns_NiGeometryData_TConstPtrAccessor_NiColorA_operator_cast_NiColorA
 
 // @f4 0x141bb0450
-namespace ns_NiGeometryData_TConstPtrAccessor_NiPoint2_operator_cast_NiPoint2 {
 __int64 NiGeometryData_TConstPtrAccessor_NiPoint2_operator_cast_NiPoint2(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_NiGeometryData_TConstPtrAccessor_NiPoint2_operator_cast_NiPoint2
 
 // @f4 0x141bb0460
 namespace ns_NiGeometryData_TConstPtrAccessor_NiPoint3_operator_cast_NiPoint3 {
@@ -1623,12 +1619,10 @@ bool NiObject::NiGeometryData_TConstPtrAllocation_NiPoint3_operator_cast_bool()
 }   // namespace ns_NiGeometryData_TConstPtrAllocation_NiPoint3_operator_cast_bool
 
 // @f4 0x141bb04a0
-namespace ns_NiPointer_NiAdditionalGeometryData_operator_arrow {
 __int64 NiPointer_NiAdditionalGeometryData_operator_arrow(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_NiPointer_NiAdditionalGeometryData_operator_arrow
 
 // @f4 0x141bb04b0
 namespace ns_NiGeometryData_scalar_deleting_dtor {
@@ -1657,7 +1651,6 @@ void* ScalarDeletingDestructor(NiGeometryData* object, unsigned int flags)
 }   // namespace ns_NiGeometryData_scalar_deleting_dtor
 
 // @f4 0x141bb0520
-namespace ns_NiGeometryData_AllocateColors {
 void NiGeometryData_AllocateColors_bool(void*, int, int, unsigned char);
 
 void* NiGeometryData_AllocateColors(void* apArg1, void* apArg2, int apArg3)
@@ -1665,7 +1658,6 @@ void* NiGeometryData_AllocateColors(void* apArg1, void* apArg2, int apArg3)
     NiGeometryData_AllocateColors_bool(apArg2, apArg3, 4, 1);
     return apArg2;
 }
-}   // namespace ns_NiGeometryData_AllocateColors
 
 // @f4 0x141bb0550
 namespace ns_NiGeometryData_AllocateNormals {
@@ -1727,7 +1719,6 @@ extern "C" void* NiGeometryData_AllocateTextures(void* self, void** out, uint32_
 }   // namespace ns_NiGeometryData_AllocateTextures
 
 // @f4 0x141bb0610
-namespace ns_NiGeometryData_AllocateVertices {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t alignment, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -1743,7 +1734,6 @@ extern "C" void* NiGeometryData_AllocateVertices(void* self, void** out, uint32_
     *out = mem;
     return out;
 }
-}   // namespace ns_NiGeometryData_AllocateVertices
 
 // @f4 0x141bb0670
 namespace ns_NiGeometryData_GetActiveVertexCount {
@@ -2017,14 +2007,12 @@ bool Object_141bb0740::NiGeometryData_HasVertices()
 }   // namespace ns_NiGeometryData_HasVertices
 
 // @f4 0x141bb0750
-namespace ns_NiGeometryData_IsTriShapeData {
 class NiGeometryData;
 
 int NiGeometryData_IsTriShapeData(const NiGeometryData*)
 {
     return 0;
 }
-}   // namespace ns_NiGeometryData_IsTriShapeData
 
 // @f4 0x141bb0760
 namespace ns_NiGeometryData_IsTriStripsData {
@@ -2131,13 +2119,11 @@ void NiPoint3_SaveBinary_uint(int64_t stream,uint64_t pkValues,uint32_t uiNumVal
 }   // namespace ns_NiPoint3_SaveBinary_uint
 
 // @f4 0x141bb0850
-namespace ns_NiGeometryData_SetActiveVertexCount {
 class NiGeometryData;
 
 void NiGeometryData_SetActiveVertexCount(NiGeometryData*)
 {
 }
-}   // namespace ns_NiGeometryData_SetActiveVertexCount
 
 // @f4 0x141bb0860
 namespace ns_NiGeometryData_SetNormalBinormalTangentMethod {

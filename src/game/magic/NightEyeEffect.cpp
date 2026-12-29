@@ -179,7 +179,6 @@ void NightEyeEffect_Finish(char* self)
 }   // namespace ns_NightEyeEffect_Finish
 
 // @f4 0x140c76fa0
-namespace ns_NightEyeEffect_lambda_5717fb0f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -189,7 +188,6 @@ bool NightEyeEffect_lambda_5717fb0f_operator_call(unsigned int* apValue, void** 
 		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_NightEyeEffect_lambda_5717fb0f_operator_call
 
 // @f4 0x140c77020
 namespace ns_NightEyeEffect_lambda_2ecf57ab_operator_call {
@@ -265,7 +263,6 @@ bool NightEyeEffect_lambda_2b6b1e87_operator_call(void*, void** handle)
 }   // namespace ns_NightEyeEffect_lambda_2b6b1e87_operator_call
 
 // @f4 0x140c771a0
-namespace ns_NightEyeEffect_lambda_2b6b1e87_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
@@ -278,7 +275,6 @@ bool NightEyeEffect_lambda_2b6b1e87_helper_func_cdecl(EventSink* sink)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_NightEyeEffect_lambda_2b6b1e87_helper_func_cdecl
 
 // @f4 0x140c771e0
 namespace ns_NightEyeEffect_scalar_deleting_dtor {
@@ -338,7 +334,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_N
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NightEyeEffect
 
 // @f4 0x142a97370
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NightEyeEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NightEyeEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -347,7 +342,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NightEyeEffec
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NightEyeEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NightEyeEffect
 
 // @f4 0x142a97380
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NightEyeEffect {
@@ -387,7 +381,6 @@ void init_nighteyeRegistrar()
 }   // namespace ns_init_nighteyeRegistrar
 
 // @f4 0x142bd58d0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NightEyeEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -402,7 +395,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NightEyeEffect
 
 // @f4 0x142bd5930
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NightEyeEffect {

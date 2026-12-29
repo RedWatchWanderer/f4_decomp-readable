@@ -1435,7 +1435,6 @@ unsigned int* BSDFCompositeShader_lambda_6a905d2e_ctor(unsigned int* self, const
 }   // namespace ns_BSDFCompositeShader_lambda_6a905d2e_ctor
 
 // @f4 0x142878310
-namespace ns_BSDFCompositeShader_lambda_6a905d2e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
@@ -1445,7 +1444,6 @@ bool BSDFCompositeShader_lambda_6a905d2e_operator_call(unsigned int* apValue, vo
 		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_BSDFCompositeShader_lambda_6a905d2e_operator_call
 
 // @f4 0x1428783a0
 namespace ns_BSDFCompositeShader_lambda_dba88a61_operator_call {

@@ -33,55 +33,43 @@ int BGSActionData::hkbNullPhysicsInterface_createCharacterController() {
 }   // namespace ns_hkbNullPhysicsInterface_createCharacterController
 
 // @f4 0x141f518f0
-namespace ns_hkbNullPhysicsInterface_createRagdollController {
 // returns 0 (shared stub, caller unknown)
 int hkbNullPhysicsInterface_createRagdollController() {
     return 0;
 }
-}   // namespace ns_hkbNullPhysicsInterface_createRagdollController
 
 // @f4 0x141f51900
-namespace ns_hkbNullPhysicsInterface_castRay {
 unsigned char* hkbNullPhysicsInterface_castRay(const void* context, unsigned char* value)
 {
     *value = 0;
     return value;
 }
-}   // namespace ns_hkbNullPhysicsInterface_castRay
 
 // @f4 0x141f51910
-namespace ns_hkbNullPhysicsInterface_castRay_uint {
 unsigned char* hkbNullPhysicsInterface_castRay_uint(const void* context, unsigned char* value)
 {
     *value = 0;
     return value;
 }
-}   // namespace ns_hkbNullPhysicsInterface_castRay_uint
 
 // @f4 0x141f51920
-namespace ns_hkbNullPhysicsInterface_getNearbyRigidBodies {
 // Empty stub: returns immediately without touching any state.
 void hkbNullPhysicsInterface_getNearbyRigidBodies() {
 }
-}   // namespace ns_hkbNullPhysicsInterface_getNearbyRigidBodies
 
 // @f4 0x141f51930
-namespace ns_hkbNullPhysicsInterface_isRigidBodyInWorld {
 unsigned char* hkbNullPhysicsInterface_isRigidBodyInWorld(const void* context, unsigned char* value)
 {
     *value = 0;
     return value;
 }
-}   // namespace ns_hkbNullPhysicsInterface_isRigidBodyInWorld
 
 // @f4 0x141f51940
-namespace ns_hkbNullPhysicsInterface_isCollisionEnabled {
 unsigned char* hkbNullPhysicsInterface_isCollisionEnabled(const void* context, unsigned char* value)
 {
     *value = 0;
     return value;
 }
-}   // namespace ns_hkbNullPhysicsInterface_isCollisionEnabled
 
 // @f4 0x141f51950
 namespace ns_hkbNullPhysicsInterface_getGravity {
@@ -92,11 +80,9 @@ void hkbNullPhysicsInterface::getGravity(hkVector4f& gravityOut) const { gravity
 }   // namespace ns_hkbNullPhysicsInterface_getGravity
 
 // @f4 0x141f51960
-namespace ns_hkbNullPhysicsInterface_step {
 // Empty stub: returns immediately without touching any state.
 void hkbNullPhysicsInterface_step() {
 }
-}   // namespace ns_hkbNullPhysicsInterface_step
 
 // @f4 0x141f51970
 namespace ns_hkbNullPhysicsInterface_getRigidBodyCenterOfMassImpl {
@@ -124,14 +110,11 @@ void hkbNullPhysicsInterface::getRigidBodyCenterOfMassImpl(hkReferencedObject*, 
 }   // namespace ns_hkbNullPhysicsInterface_getRigidBodyCenterOfMassImpl
 
 // @f4 0x141f51980
-namespace ns_hkbNullPhysicsInterface_setRigidBodyTransformImpl {
 // Empty stub: returns immediately without touching any state.
 void hkbNullPhysicsInterface_setRigidBodyTransformImpl() {
 }
-}   // namespace ns_hkbNullPhysicsInterface_setRigidBodyTransformImpl
 
 // @f4 0x141f51990
-namespace ns_hkbNullPhysicsInterface_getRigidBodyTransformImpl {
 extern __m128 g_vectorfConstants_32_m128_f32_0;
 extern __m128 g_vectorfConstants_3_m128_f32_0;
 
@@ -141,10 +124,8 @@ void hkbNullPhysicsInterface_getRigidBodyTransformImpl(void* unused, void* unuse
     out[1] = g_vectorfConstants_32_m128_f32_0;
     out[2] = g_vectorfConstants_3_m128_f32_0;
 }
-}   // namespace ns_hkbNullPhysicsInterface_getRigidBodyTransformImpl
 
 // @f4 0x141f519c0
-namespace ns_hkbNullPhysicsInterface_getRigidBodyFutureTransformImpl {
 extern __m128 g_vectorfConstants_32_m128_f32_0;
 extern __m128 g_vectorfConstants_3_m128_f32_0;
 
@@ -154,7 +135,6 @@ void hkbNullPhysicsInterface_getRigidBodyFutureTransformImpl(void* unused1, void
     out[1] = g_vectorfConstants_32_m128_f32_0;
     out[2] = g_vectorfConstants_3_m128_f32_0;
 }
-}   // namespace ns_hkbNullPhysicsInterface_getRigidBodyFutureTransformImpl
 
 // @f4 0x141f519f0
 namespace ns_hkbNullPhysicsInterface_getRigidBodyLocalFrameImpl {
@@ -170,11 +150,9 @@ int BGSActionData::hkbNullPhysicsInterface_getRigidBodyLocalFrameImpl() {
 }   // namespace ns_hkbNullPhysicsInterface_getRigidBodyLocalFrameImpl
 
 // @f4 0x141f51a00
-namespace ns_hkbNullPhysicsInterface_setRigidBodyAngularVelocityImpl {
 // Empty stub: returns immediately without touching any state.
 void hkbNullPhysicsInterface_setRigidBodyAngularVelocityImpl() {
 }
-}   // namespace ns_hkbNullPhysicsInterface_setRigidBodyAngularVelocityImpl
 
 // @f4 0x141f51a10
 namespace ns_hkbNullPhysicsInterface_getRigidBodyAngularVelocityImpl {
@@ -207,11 +185,9 @@ void hkbNullPhysicsInterface::getRigidBodyLinearVelocityImpl(hkReferencedObject*
 }   // namespace ns_hkbNullPhysicsInterface_getRigidBodyAngularVelocityImpl
 
 // @f4 0x141f51a20
-namespace ns_hkbNullPhysicsInterface_setRigidBodyLinearVelocityImpl {
 // Empty stub: returns immediately without touching any state.
 void hkbNullPhysicsInterface_setRigidBodyLinearVelocityImpl() {
 }
-}   // namespace ns_hkbNullPhysicsInterface_setRigidBodyLinearVelocityImpl
 
 // @f4 0x141f51a30
 namespace ns_hkbNullPhysicsInterface_getRigidBodyLinearVelocityImpl {
@@ -243,19 +219,15 @@ void hkbNullPhysicsInterface::getRigidBodyLinearVelocityImpl(hkReferencedObject*
 }   // namespace ns_hkbNullPhysicsInterface_getRigidBodyLinearVelocityImpl
 
 // @f4 0x141f51a40
-namespace ns_hkbNullPhysicsInterface_getRigidBodyTypeImpl {
 int hkbNullPhysicsInterface_getRigidBodyTypeImpl()
 {
     return -1;
 }
-}   // namespace ns_hkbNullPhysicsInterface_getRigidBodyTypeImpl
 
 // @f4 0x141f51a50
-namespace ns_hkbNullPhysicsInterface_setRigidBodyTypeImpl {
 // Empty stub: returns immediately without touching any state.
 void hkbNullPhysicsInterface_setRigidBodyTypeImpl() {
 }
-}   // namespace ns_hkbNullPhysicsInterface_setRigidBodyTypeImpl
 
 // @f4 0x141f51a60
 namespace ns_hkbNullPhysicsInterface_getRigidBodyCollisionFilterInfoImpl {
@@ -271,18 +243,14 @@ int BGSActionData::hkbNullPhysicsInterface_getRigidBodyCollisionFilterInfoImpl()
 }   // namespace ns_hkbNullPhysicsInterface_getRigidBodyCollisionFilterInfoImpl
 
 // @f4 0x141f51a70
-namespace ns_hkbNullPhysicsInterface_setRigidBodyCollisionFilterInfoImpl {
 // Empty stub: returns immediately without touching any state.
 void hkbNullPhysicsInterface_setRigidBodyCollisionFilterInfoImpl() {
 }
-}   // namespace ns_hkbNullPhysicsInterface_setRigidBodyCollisionFilterInfoImpl
 
 // @f4 0x141f51a80
-namespace ns_hkbNullPhysicsInterface_disableRigidBodyCollisionImpl {
 // Empty stub: returns immediately without touching any state.
 void hkbNullPhysicsInterface_disableRigidBodyCollisionImpl() {
 }
-}   // namespace ns_hkbNullPhysicsInterface_disableRigidBodyCollisionImpl
 
 // @f4 0x141f51a90
 namespace ns_hkbNullPhysicsInterface_getRigidBodyPropertyImpl {
@@ -302,11 +270,9 @@ Object* hkbNullPhysicsInterface_getRigidBodyPropertyImpl(void* apArg1, Object* a
 }   // namespace ns_hkbNullPhysicsInterface_getRigidBodyPropertyImpl
 
 // @f4 0x141f51ab0
-namespace ns_hkbNullPhysicsInterface_setRigidBodyPropertyImpl {
 // Empty stub: returns immediately without touching any state.
 void hkbNullPhysicsInterface_setRigidBodyPropertyImpl() {
 }
-}   // namespace ns_hkbNullPhysicsInterface_setRigidBodyPropertyImpl
 
 // @f4 0x141f51ac0
 namespace ns_hkbNullPhysicsInterface_createConstraintImpl {
@@ -322,22 +288,16 @@ int BGSActionData::hkbNullPhysicsInterface_createConstraintImpl() {
 }   // namespace ns_hkbNullPhysicsInterface_createConstraintImpl
 
 // @f4 0x141f51ad0
-namespace ns_hkbNullPhysicsInterface_removeConstraintImpl {
 // Empty stub: returns immediately without touching any state.
 void hkbNullPhysicsInterface_removeConstraintImpl() {
 }
-}   // namespace ns_hkbNullPhysicsInterface_removeConstraintImpl
 
 // @f4 0x141f51ae0
-namespace ns_hkbNullPhysicsInterface_lock {
 // Empty stub: returns immediately without touching any state.
 void hkbNullPhysicsInterface_lock() {
 }
-}   // namespace ns_hkbNullPhysicsInterface_lock
 
 // @f4 0x141f51af0
-namespace ns_hkbNullPhysicsInterface_unlock {
 // Empty stub: returns immediately without touching any state.
 void hkbNullPhysicsInterface_unlock() {
 }
-}   // namespace ns_hkbNullPhysicsInterface_unlock

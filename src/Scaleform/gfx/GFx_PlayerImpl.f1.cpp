@@ -253,7 +253,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AutoTabSortFunctor_operator_call
 
 // @f4 0x1420fd8c0
-namespace ns_Scaleform_Render_Matrix3x4_float_Append_GFx_PlayerImpl {
 extern uint64_t security_cookie;
 extern void Scaleform_Render_Matrix3x4_float_MultiplyMatrix(uint64_t, uint64_t, uint64_t);
 
@@ -279,10 +278,8 @@ void Scaleform_Render_Matrix3x4_float_Append_GFx_PlayerImpl(uint32_t *self,uint6
   Scaleform_Render_Matrix3x4_float_MultiplyMatrix((uint64_t)(self), (uint64_t)(matrixA), (uint64_t)(frame48));
   return;
 }
-}   // namespace ns_Scaleform_Render_Matrix3x4_float_Append_GFx_PlayerImpl
 
 // @f4 0x1420fd950
-namespace ns_Scaleform_Render_Matrix3x4_float_Append_Matrix2x4 {
 extern uint64_t security_cookie;
 extern void Scaleform_Render_Matrix3x4_float_MultiplyMatrix_Matrix2x4_2(uint64_t, uint64_t, uint64_t);
 
@@ -308,7 +305,6 @@ void Scaleform_Render_Matrix3x4_float_Append_Matrix2x4(uint32_t *self,uint64_t m
   Scaleform_Render_Matrix3x4_float_MultiplyMatrix_Matrix2x4_2((uint64_t)(self), (uint64_t)(matrixA), (uint64_t)(frame48));
   return;
 }
-}   // namespace ns_Scaleform_Render_Matrix3x4_float_Append_Matrix2x4
 
 // @f4 0x1420fdad0
 namespace ns_Scaleform_GFx_MovieImpl_Capture {
@@ -3607,7 +3603,6 @@ void MovieImpl::MakeAreaVisible(const Render::RectF& screenRect,
 }   // namespace ns_Scaleform_GFx_MovieImpl_MakeAreaVisible
 
 // @f4 0x142104bf0
-namespace ns_Scaleform_Render_Matrix3x4_float_Prepend_GFx_PlayerImpl {
 extern uint64_t security_cookie;
 extern void Scaleform_Render_Matrix3x4_float_MultiplyMatrix(uint64_t, uint64_t, uint64_t);
 
@@ -3633,7 +3628,6 @@ void Scaleform_Render_Matrix3x4_float_Prepend_GFx_PlayerImpl(uint32_t *self,uint
   Scaleform_Render_Matrix3x4_float_MultiplyMatrix((uint64_t)(self), (uint64_t)(frame48), (uint64_t)(matrixA));
   return;
 }
-}   // namespace ns_Scaleform_Render_Matrix3x4_float_Prepend_GFx_PlayerImpl
 
 // @f4 0x14210b1b0
 namespace ns_Scaleform_GFx_MovieImpl_TranslateToScreen_Point {

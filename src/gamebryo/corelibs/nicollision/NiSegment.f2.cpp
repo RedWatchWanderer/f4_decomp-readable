@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141c076a0
-namespace ns_NiSegment_operator_eq {
 extern "C" bool NiSegment_operator_eq(const float* self, const float* other)
 {
     if (self[0] == other[0] &&
@@ -16,7 +15,6 @@ extern "C" bool NiSegment_operator_eq(const float* self, const float* other)
     }
     return false;
 }
-}   // namespace ns_NiSegment_operator_eq
 
 // @f4 0x141c076f0
 namespace ns_NiSegment_operator_ne {

@@ -227,7 +227,6 @@ void hkbClipGeneratorInternalState_operator_new(unsigned long long value)
 }   // namespace ns_hkbClipGeneratorInternalState_operator_new
 
 // @f4 0x1419ac680
-namespace ns_hkbClipGeneratorInternalState_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -241,7 +240,6 @@ void hkbClipGeneratorInternalState_operator_delete(GameObject* object, uint64_t 
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbClipGeneratorInternalState_operator_delete
 
 // @f4 0x1419ac6d0
 namespace ns_hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_operator_assign {

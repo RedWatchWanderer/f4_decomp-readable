@@ -462,13 +462,11 @@ void hkpLinearClearanceConstraintData_setMotor(Holder* self, Shared* incoming)
 }   // namespace ns_hkpLinearClearanceConstraintData_setMotor
 
 // @f4 0x141f73820
-namespace ns_hkpLinearClearanceConstraintData_getType {
 // Returns the constraint-data type identifier for this constraint.
 int hkpLinearClearanceConstraintData_getType()
 {
     return 0x19;
 }
-}   // namespace ns_hkpLinearClearanceConstraintData_getType
 
 // @f4 0x141f73830
 namespace ns_hkpLinearClearanceConstraintData_isValid {
@@ -517,14 +515,12 @@ hkBool hkpLinearClearanceConstraintData::isValid() const
 }   // namespace ns_hkpLinearClearanceConstraintData_isValid
 
 // @f4 0x141f738d0
-namespace ns_hkpLinearClearanceConstraintData_getConstraintInfo {
 void hkpConstraintData_getConstraintInfoUtil(void* dest, uint32_t size, const void* src);
 
 void hkpLinearClearanceConstraintData_getConstraintInfo(void* object, const void* src)
 {
     hkpConstraintData_getConstraintInfoUtil(static_cast<char*>(object) + 0x20, 0x118, src);
 }
-}   // namespace ns_hkpLinearClearanceConstraintData_getConstraintInfo
 
 // @f4 0x141f738f0
 namespace ns_hkpLinearClearanceConstraintData_getRuntimeInfo {
@@ -602,28 +598,22 @@ InitTarget* hkpLinearClearanceConstraintData_Atoms_ctor(InitTarget* self)
 }   // namespace ns_hkpLinearClearanceConstraintData_Atoms_ctor
 
 // @f4 0x141f73990
-namespace ns_hkpLinearClearanceConstraintData_Atoms_getAtoms {
 // Returns its argument unchanged.
 void* hkpLinearClearanceConstraintData_Atoms_getAtoms(void* object)
 {
     return object;
 }
-}   // namespace ns_hkpLinearClearanceConstraintData_Atoms_getAtoms
 
 // @f4 0x141f739a0
-namespace ns_hkpLinearClearanceConstraintData_getRuntime {
 // Returns its argument unchanged.
 void* hkpLinearClearanceConstraintData_getRuntime(void* object)
 {
     return object;
 }
-}   // namespace ns_hkpLinearClearanceConstraintData_getRuntime
 
 // @f4 0x141f739b0
-namespace ns_hkpLinearClearanceConstraintData_Atoms_getSizeOfAllAtoms {
 // src: reasoned - constant getter
 int hkpLinearClearanceConstraintData_Atoms_getSizeOfAllAtoms()
 {
     return 0x118;
 }
-}   // namespace ns_hkpLinearClearanceConstraintData_Atoms_getSizeOfAllAtoms

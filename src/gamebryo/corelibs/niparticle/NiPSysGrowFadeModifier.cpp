@@ -101,7 +101,6 @@ void NiPSysGrowFadeModifier_LoadBinary(NiPSysGrowFadeModifier* self, NiStream* s
 }   // namespace ns_NiPSysGrowFadeModifier_LoadBinary
 
 // @f4 0x141c73ae0
-namespace ns_NiPSysGrowFadeModifier_LinkObject {
 void NiPSysModifier_LinkObject();
 
 void NiPSysGrowFadeModifier_LinkObject(void)
@@ -109,10 +108,8 @@ void NiPSysGrowFadeModifier_LinkObject(void)
     NiPSysModifier_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysGrowFadeModifier_LinkObject
 
 // @f4 0x141c73af0
-namespace ns_NiPSysGrowFadeModifier_RegisterStreamables {
 void NiPSysModifier_RegisterStreamables();
 
 void NiPSysGrowFadeModifier_RegisterStreamables(void)
@@ -120,7 +117,6 @@ void NiPSysGrowFadeModifier_RegisterStreamables(void)
     NiPSysModifier_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysGrowFadeModifier_RegisterStreamables
 
 // @f4 0x141c73b00
 namespace ns_NiPSysGrowFadeModifier_SaveBinary {
@@ -262,7 +258,6 @@ Object* NiPSysGrowFadeModifier_ctor(Object* apThis)
 }   // namespace ns_NiPSysGrowFadeModifier_ctor
 
 // @f4 0x141c73eb0
-namespace ns_CreateNS_NiPSysGrowFadeModifier_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysGrowFadeModifier_CreateObject();
 
@@ -271,10 +266,8 @@ void CreateNS_NiPSysGrowFadeModifier_Create(void)
     NiPSysGrowFadeModifier_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysGrowFadeModifier_Create
 
 // @f4 0x141c73ed0
-namespace ns_NiPSysGrowFadeModifier_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -294,7 +287,6 @@ void* NiPSysGrowFadeModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysGrowFadeModifier_scalar_deleting_dtor
 
 // @f4 0x141c73f30
 namespace ns_NiPSysGrowFadeModifier_GetRTTI {
@@ -314,7 +306,6 @@ const NiRTTI* NiPSysGrowFadeModifier::GetRTTI() const
 }   // namespace ns_NiPSysGrowFadeModifier_GetRTTI
 
 // @f4 0x142af37f0
-namespace ns_init_NiPSysGrowFadeModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysGrowFadeModifier_ms_RTTI;
@@ -326,4 +317,3 @@ void init_NiPSysGrowFadeModifier_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysGrowFadeModifier_ms_RTTI, "NiPSysGrowFadeModifier", &NiPSysModifier_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysGrowFadeModifier_ms_RTTI

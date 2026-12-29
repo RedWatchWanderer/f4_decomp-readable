@@ -1008,7 +1008,6 @@ void CombatAreaStandard_LoadGame(CombatAreaStandardLoadView* area, AreaLoadBuffe
 }   // namespace ns_CombatAreaStandard_LoadGame
 
 // @f4 0x140ffc6b0
-namespace ns_CombatAreaStandard_GetObjectType {
 extern uint32_t CombatAreaStandard_GetClassType_local_static_guard;
 extern const char str_CombatAreaStandard[];
 extern uint32_t CombatAreaStandard_GetClassType_uiclassType;
@@ -1022,7 +1021,6 @@ uint32_t CombatAreaStandard_GetObjectType()
     }
     return CombatAreaStandard_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatAreaStandard_GetObjectType
 
 // @f4 0x140ffcdd0
 namespace ns_CombatAreaHoldPosition_dtor {
@@ -1743,7 +1741,6 @@ bool CombatArea_lambda_f6ebb504_helper_func_cdecl(ManagedObject* const& object)
 }   // namespace ns_CombatArea_lambda_f6ebb504_helper_func_cdecl
 
 // @f4 0x140ffe1d0
-namespace ns_CombatArea_lambda_5a5097b3_operator_call {
 void BSTScatterTableBase_SetAtImpl_PipboyMapData_4(void* apThis, void* apA, void* apB);
 
 int CombatArea_lambda_5a5097b3_operator_call(char** apThis, void* apA)
@@ -1751,7 +1748,6 @@ int CombatArea_lambda_5a5097b3_operator_call(char** apThis, void* apA)
 	BSTScatterTableBase_SetAtImpl_PipboyMapData_4(*apThis + 8, apA, apA);
 	return 1;
 }
-}   // namespace ns_CombatArea_lambda_5a5097b3_operator_call
 
 // @f4 0x140ffe290
 namespace ns_CombatMathUtilities_GenericShape_operator_assign_Box {
@@ -5823,12 +5819,10 @@ void CombatBlackboardMember_DestroyObject_BSTSet_BSPointerHandle(void* self, voi
 }   // namespace ns_CombatBlackboardMember_DestroyObject_BSTSet_BSPointerHandle
 
 // @f4 0x141000f80
-namespace ns_BSTArray_DestructItems_CombatAreaHoldPosition {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_CombatAreaHoldPosition()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_CombatAreaHoldPosition
 
 // @f4 0x141000f90
 namespace ns_CombatAreaReference_GetClassType {
@@ -6102,7 +6096,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatArea
 
 // @f4 0x142ab7870
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatArea {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatArea();
 
@@ -6110,7 +6103,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatArea()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatArea);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatArea
 
 // @f4 0x142ab7880
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatArea {
@@ -6226,7 +6218,6 @@ int init_CombatAreaInvalidatedAreaSetKey() {
 }   // namespace ns_init_CombatAreaInvalidatedAreaSetKey
 
 // @f4 0x142ab79a0
-namespace ns_init_DEG_15_CombatArea {
 extern float DEG_1_CombatArea;
 extern float DEG_15_CombatArea;
 
@@ -6235,7 +6226,6 @@ void init_DEG_15_CombatArea()
 {
     DEG_15_CombatArea = DEG_1_CombatArea * 15.0f;
 }
-}   // namespace ns_init_DEG_15_CombatArea
 
 // @f4 0x142ab79c0
 namespace ns_init_DEG_1_CombatArea {
@@ -6318,7 +6308,6 @@ void init_Movement_Constants_fSmallAngleS_CombatArea()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatArea
 
 // @f4 0x142ab7a90
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatArea {
 extern float DEG_1_CombatArea;
 extern float fSmallAngleSpeedS_CombatArea;
 
@@ -6326,7 +6315,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatArea()
 {
     fSmallAngleSpeedS_CombatArea = DEG_1_CombatArea;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatArea
 
 // @f4 0x142ab7ab0
 namespace ns_init_registerCombatAreaHoldPosition {
@@ -6434,7 +6422,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatArea()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatArea
 
 // @f4 0x142be9e80
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatArea {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -6449,7 +6436,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatArea
 
 // @f4 0x142be9ee0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatArea {
@@ -6528,7 +6514,6 @@ void atexit_registerCombatAreaShape()
 }   // namespace ns_atexit_registerCombatAreaShape
 
 // @f4 0x142be9f50
-namespace ns_atexit_registerCombatAreaStandard {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_CombatObjectBase_vftable;
@@ -6538,4 +6523,3 @@ void atexit_registerCombatAreaStandard()
 {
     registerCombatAreaStandard = &IBSTCreator_CombatObjectBase_vftable;
 }
-}   // namespace ns_atexit_registerCombatAreaStandard

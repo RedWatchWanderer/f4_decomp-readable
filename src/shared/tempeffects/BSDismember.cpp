@@ -3579,7 +3579,6 @@ int BSDismember_lambda_a2c6cc6d_operator_call(void* unused, void* object)
 }   // namespace ns_BSDismember_lambda_a2c6cc6d_operator_call
 
 // @f4 0x1402b3090
-namespace ns_BSDismember_lambda_a2c6cc6d_helper_func_cdecl {
 struct ExtraKey;
 extern ExtraKey BSDismembermentExtraData_sTag;
 
@@ -3599,7 +3598,6 @@ uint32_t BSDismember_lambda_a2c6cc6d_helper_func_cdecl(void* object) {
     }
     return 0;
 }
-}   // namespace ns_BSDismember_lambda_a2c6cc6d_helper_func_cdecl
 
 // @f4 0x1402b3120
 namespace ns_BSDismember_lambda_2c9595df_operator_call {
@@ -5472,7 +5470,6 @@ bool BSDismember_lambda_92956685_operator_call(void* context, ManagedObject* con
 }   // namespace ns_BSDismember_lambda_92956685_operator_call
 
 // @f4 0x1402b7990
-namespace ns_BSDismember_lambda_92956685_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -5489,7 +5486,6 @@ bool BSDismember_lambda_92956685_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_BSDismember_lambda_92956685_helper_func_cdecl
 
 // @f4 0x1402b7a10
 namespace ns_BSDismember_lambda_8bb543cd_operator_call {
@@ -5759,7 +5755,6 @@ void BSTBTreePolicy_ClearEachImpl_NiPointer(void* self, void* arg, bool freeNode
 }   // namespace ns_BSTBTreePolicy_ClearEachImpl_NiPointer
 
 // @f4 0x1402b7e70
-namespace ns_BSTBTreePolicy_ClearEachImpl_BSDismember {
 extern void BSTBTreePolicy_ClearNode_BSDismember(void* self, void* a2, void* arg, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
@@ -5776,7 +5771,6 @@ void BSTBTreePolicy_ClearEachImpl_BSDismember(void* self, void* arg, bool freeNo
     }
     *reinterpret_cast<uint32_t*>(base + 0x8) = 0;
 }
-}   // namespace ns_BSTBTreePolicy_ClearEachImpl_BSDismember
 
 // @f4 0x1402b7ee0
 namespace ns_BSTBTreePolicy_ClearNode_NiPointer {
@@ -9871,7 +9865,6 @@ uint8_t* CopyInputsToDwordAt0AndQwordAt8(uint8_t* fields, const uint32_t* first,
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSPointerHandle
 
 // @f4 0x1402bbc80
-namespace ns_BSTScatterTableEntry_ctor_BSPointerHandle {
 // src: REASONED initializes one value field and the fields supplied through both input pointers.
 uint8_t* InitializeThreeInputsAt0And10And8(uint8_t* fields, uintptr_t value, const uint32_t* first, const uintptr_t* second) {
     *reinterpret_cast<uint32_t*>(fields + 0) = first[0];
@@ -9880,7 +9873,6 @@ uint8_t* InitializeThreeInputsAt0And10And8(uint8_t* fields, uintptr_t value, con
     *reinterpret_cast<uint64_t*>(fields + 8) = extra;
     return fields;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_BSPointerHandle
 
 // @f4 0x1402bbca0
 namespace ns_BSTScatterTableHeapAllocator_ctor {
@@ -10083,10 +10075,8 @@ Object* BSDismember_SeveredLimbData_ctor(Object* apThis)
 }   // namespace ns_BSDismember_SeveredLimbData_ctor
 
 // @f4 0x1402bc350
-namespace ns_hkQuaternionf_ctor_BSDismember {
 // Returns the object itself.
 void* hkQuaternionf_ctor_BSDismember(void* self) { return self; }
-}   // namespace ns_hkQuaternionf_ctor_BSDismember
 
 // @f4 0x1402bc360
 namespace ns_hkTransformf_ctor {
@@ -11315,7 +11305,6 @@ ChainCursor* Advance(ChainCursor* cursor)
 }   // namespace ns_BSTObjectArena_Iterator_operator_inc_HavokBodySaveLoad_BSTObjectArenaHeapAlloc
 
 // @f4 0x1402bd560
-namespace ns_BSTObjectArena_Iterator_operator_inc_HavokBodySaveLoad_32 {
 // src: REASONED advances the iterator and follows the next chunk when the current one ends.
 uintptr_t* AdvanceChunkIteratorBy38ToBoundary700(uintptr_t* fields) {
     const uintptr_t chunk = fields[1];
@@ -11329,7 +11318,6 @@ uintptr_t* AdvanceChunkIteratorBy38ToBoundary700(uintptr_t* fields) {
     }
     return fields;
 }
-}   // namespace ns_BSTObjectArena_Iterator_operator_inc_HavokBodySaveLoad_32
 
 // @f4 0x1402bd590
 namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_FinalizeDismembermentData {
@@ -11758,7 +11746,6 @@ NiRefObject** BSDismember_SeveredLimbData_scalar_deleting_dtor(NiRefObject** obj
 #pragma pop_macro("NI_REF_OBJECT_DECLARED")
 
 // @f4 0x1402bda90
-namespace ns_VATSCommand_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -11779,7 +11766,6 @@ void* VATSCommand_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_VATSCommand_scalar_deleting_dtor
 
 // @f4 0x1402bdb00
 namespace ns_BSTArray_BSDismember_DismemberCSData_BSTArrayHeapAllocator_Add {
@@ -13261,7 +13247,6 @@ bool BSDismember::FindRootFunctor::DoFind(NiNode* apNode)
 }   // namespace ns_BSDismember_FindRootFunctor_DoFind
 
 // @f4 0x1402bf000
-namespace ns_BSDismember_FindRootFunctor_Find {
 uint64_t BSDismember_FindRootFunctor_DoFind();
 
 uint64_t BSDismember_FindRootFunctor_Find(uint64_t self, uint64_t apNode)
@@ -13274,7 +13259,6 @@ uint64_t BSDismember_FindRootFunctor_Find(uint64_t self, uint64_t apNode)
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     return value1;
 }
-}   // namespace ns_BSDismember_FindRootFunctor_Find
 
 // @f4 0x1402bf060
 namespace ns_BSTScatterTableKernel_GetAt_BSDismember_2 {
@@ -13828,11 +13812,9 @@ void* PopPointer(LockFreePointerRing* ring)
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BGSDismembermentManager
 
 // @f4 0x1402bf730
-namespace ns_BSTScatterTableKernel_NoOpFunctor_FinalizeDismembermentData {
 void BSTScatterTableKernel_NoOpFunctor_FinalizeDismembermentData()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_FinalizeDismembermentData
 
 // @f4 0x1402bf740
 namespace ns_BSTObjectArena_PageEnd_NiAVObject {
@@ -15004,7 +14986,6 @@ void* BSDismembermentLimbExtraData_Tag()
 }   // namespace ns_BSDismembermentLimbExtraData_Tag
 
 // @f4 0x1402c0840
-namespace ns_BSDismember_BSShaderDismembermentExtraData_Tag {
 // src: reasoned name
 
 extern unsigned char BSDismember_BSShaderDismembermentExtraData_sTag[];
@@ -15013,7 +14994,6 @@ void* BSDismember_BSShaderDismembermentExtraData_Tag()
 {
     return BSDismember_BSShaderDismembermentExtraData_sTag;
 }
-}   // namespace ns_BSDismember_BSShaderDismembermentExtraData_Tag
 
 // @f4 0x1402c0850
 namespace ns_BSShaderMaterialExtraData_Tag {
@@ -15117,14 +15097,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismember(v
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismember
 
 // @f4 0x1429bfb40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSDismember {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSDismember;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSDismember(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSDismember);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSDismember
 
 // @f4 0x1429bfb50
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDismember {
@@ -15238,7 +15216,6 @@ void init_BSDismembermentExtraData_sTag()
 }   // namespace ns_init_BSDismembermentExtraData_sTag
 
 // @f4 0x1429bfca0
-namespace ns_init_BSDismembermentLimbExtraData_sTag {
 extern unsigned char BSDismembermentLimbExtraData_sTag[];
 void BSFixedString_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
@@ -15249,7 +15226,6 @@ void init_BSDismembermentLimbExtraData_sTag()
     BSFixedString_ctor_char(BSDismembermentLimbExtraData_sTag, "LMB");
     atexit_atonexit(atexit_BSDismembermentLimbExtraData_sTag);
 }
-}   // namespace ns_init_BSDismembermentLimbExtraData_sTag
 
 // @f4 0x1429bfcd0
 namespace ns_init_DEG_15_BSDismember {
@@ -15345,7 +15321,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSDismember()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSDismember
 
 // @f4 0x1429bfde0
-namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BSDismember {
 extern float DEG_15_BSDismember;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_BSDismember;
 
@@ -15353,7 +15328,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 {
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_BSDismember = DEG_15_BSDismember;
 }
-}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BSDismember
 
 // @f4 0x1429bfe00
 namespace ns_init_Movement_Constants_fSmallAngleS_BSDismember {
@@ -15448,13 +15422,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSDis
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSDismember
 
 // @f4 0x142b61fc0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismember {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismember()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismember
 
 // @f4 0x142b61fd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSDismember {

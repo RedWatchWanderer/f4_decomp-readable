@@ -3,17 +3,14 @@
 #include <cstdint>
 
 // @f4 0x141de8c30
-namespace ns_hkbContext_staticClass {
 extern unsigned char hkbContextClass[];
 
 void* hkbContext_staticClass()
 {
     return hkbContextClass;
 }
-}   // namespace ns_hkbContext_staticClass
 
 // @f4 0x141de8c40
-namespace ns_cleanupLoadedObjecthkbContext {
 void hkbContext_dtor();
 
 void cleanupLoadedObjecthkbContext(void)
@@ -21,10 +18,8 @@ void cleanupLoadedObjecthkbContext(void)
     hkbContext_dtor();
     return;
 }
-}   // namespace ns_cleanupLoadedObjecthkbContext
 
 // @f4 0x142b00a30
-namespace ns_init_hkbContextClass {
 extern const char hkbContext_Members[];
 extern unsigned char hkbContextClass[];
 
@@ -34,4 +29,3 @@ void init_hkbContextClass()
 {
     hkClass_ctor(hkbContextClass, "hkbContext", 0, 96, 0, 0, 0, 0, hkbContext_Members, 12, 0, 0, 0, 2);
 }
-}   // namespace ns_init_hkbContextClass

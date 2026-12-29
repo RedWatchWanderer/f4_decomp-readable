@@ -8,7 +8,6 @@
 #include "fields/NiPSysAirFieldAirFrictionCtlr.h"
 
 // @f4 0x141c67d30
-namespace ns_NiPSysAirFieldAirFrictionCtlr_SetTargetFloatValue {
 extern float real_3f800000;
 
 // src: PC_PDB_2019 0x141c67d30
@@ -25,7 +24,6 @@ void NiPSysAirFieldAirFrictionCtlr_SetTargetFloatValue(void* self, float fValue)
     }
     *(float*)((char*)rax + 0x78) = value;
 }
-}   // namespace ns_NiPSysAirFieldAirFrictionCtlr_SetTargetFloatValue
 
 // @f4 0x141c67e10
 namespace ns_NiPSysAirFieldModifier_SetAirFriction {
@@ -51,7 +49,6 @@ void Object::NiPSysAirFieldModifier_SetAirFriction(float v)
 }   // namespace ns_NiPSysAirFieldModifier_SetAirFriction
 
 // @f4 0x142af2d70
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysAirFieldAirFrictionCtlr {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysAirFieldAirFrictionCtlr;
@@ -66,10 +63,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysAirFieldAirFrictionCtlr()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysAirFieldAirFrictionCtlr = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysAirFieldAirFrictionCtlr
 
 // @f4 0x142af2d90
-namespace ns_init_ISQRT_FACTOR_NiPSysAirFieldAirFrictionCtlr {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -87,4 +82,3 @@ void init_ISQRT_FACTOR_NiPSysAirFieldAirFrictionCtlr()
 
     ISQRT_FACTOR_NiPSysAirFieldAirFrictionCtlr = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysAirFieldAirFrictionCtlr

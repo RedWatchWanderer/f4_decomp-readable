@@ -730,14 +730,12 @@ bool BSParticleShaderRayEmitter::Generate(bool abWorldSpace, NiPoint3& arOutPosi
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
 // @f4 0x14284b470
-namespace ns_BSParticleShaderCubeEmitter_Generate {
 class BSParticleShaderCubeEmitter;
 
 bool BSParticleShaderCubeEmitter_Generate(const BSParticleShaderCubeEmitter*)
 {
     return false;
 }
-}   // namespace ns_BSParticleShaderCubeEmitter_Generate
 
 // @f4 0x14284b480
 namespace ns_BSParticleShaderEmitter_lambda_632482ae_ctor {
@@ -790,7 +788,6 @@ bool BSParticleShaderEmitter_lambda_d0450b14_operator_call(void*, void** handle)
 }   // namespace ns_BSParticleShaderEmitter_lambda_d0450b14_operator_call
 
 // @f4 0x14284b540
-namespace ns_BSParticleShaderEmitter_lambda_d0450b14_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -799,7 +796,6 @@ bool BSParticleShaderEmitter_lambda_d0450b14_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_BSParticleShaderEmitter_lambda_d0450b14_helper_func_cdecl
 
 // @f4 0x14284b570
 namespace ns_BSTArray_Add_BonePair {
@@ -1074,7 +1070,6 @@ void PointerPairOwner::BSParticleShaderGeometryEmitter_BonePair_dtor()
 }   // namespace ns_BSParticleShaderGeometryEmitter_BonePair_dtor
 
 // @f4 0x14284b9a0
-namespace ns_BSParticleShaderGeometryEmitter_BonePair_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1094,7 +1089,6 @@ void* BSParticleShaderGeometryEmitter_BonePair_scalar_deleting_dtor(void* apArg1
     }
     return apArg1;
 }
-}   // namespace ns_BSParticleShaderGeometryEmitter_BonePair_scalar_deleting_dtor
 
 // @f4 0x14284ba00
 namespace ns_BSTArray_Add_EmissionSource {
@@ -1766,13 +1760,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSParticleShaderEmitter()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSParticleShaderEmitter
 
 // @f4 0x142c09570
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSParticleShaderEmitter {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSParticleShaderEmitter()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSParticleShaderEmitter
 
 // @f4 0x142c09580
 namespace ns_atexit_NiTArray_tcmp_NiNode {

@@ -3,7 +3,6 @@
 #include <cstdint>
 
 // @f4 0x141de89c0
-namespace ns_finishLoadedObjecthkbTwistModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbTwistModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +12,6 @@ void finishLoadedObjecthkbTwistModifier(void* apThis)
 	if (apThis)
 		hkbTwistModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbTwistModifier
 
 // @f4 0x141de89e0
 namespace ns_cleanupLoadedObjecthkbTwistModifier {
@@ -61,7 +59,6 @@ void *getVtablehkbTwistModifier()
 }   // namespace ns_getVtablehkbTwistModifier
 
 // @f4 0x142b00590
-namespace ns_init_hkbTwistModifier_Members {
 extern uint64_t hkbTwistModifierSetAngleMethodEnum;
 extern uint64_t hkbTwistModifier_Members_4_m_enum;
 extern uint64_t hkbTwistModifierRotationAxisCoordinatesEnum;
@@ -72,10 +69,8 @@ void init_hkbTwistModifier_Members() {
     hkbTwistModifier_Members_4_m_enum = hkbTwistModifierSetAngleMethodEnum;
     hkbTwistModifier_Members_5_m_enum = hkbTwistModifierRotationAxisCoordinatesEnum;
 }
-}   // namespace ns_init_hkbTwistModifier_Members
 
 // @f4 0x142b005b0
-namespace ns_init_hkbTwistModifierClass {
 extern const char hkbTwistModifier_Default[];
 extern unsigned char hkbTwistModifierEnums[];
 extern unsigned char hkbTwistModifier_Members[];
@@ -88,10 +83,8 @@ void init_hkbTwistModifierClass()
 {
     hkClass_ctor(hkbTwistModifierClass, "hkbTwistModifier", hkbModifierClass, 160, 0, 0, hkbTwistModifierEnums, 2, hkbTwistModifier_Members, 9, hkbTwistModifier_Default, 0, 0, 1);
 }
-}   // namespace ns_init_hkbTwistModifierClass
 
 // @f4 0x142b00630
-namespace ns_init_hkbTwistModifierTypeInfo {
 extern const void* hkbTwistModifierTypeInfo;
 extern const void* hkbTwistModifierTypeInfo_m_scopedName;
 extern void (*hkbTwistModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -114,4 +107,3 @@ void init_hkbTwistModifierTypeInfo()
 	hkbTwistModifierTypeInfo_m_vtable = pResult;
 	hkbTwistModifierTypeInfo_m_size = 0xa0;
 }
-}   // namespace ns_init_hkbTwistModifierTypeInfo

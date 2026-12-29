@@ -131,7 +131,6 @@ int ReanimateEffect_lambda_85aee578_operator_call(Target** slot)
 }   // namespace ns_ReanimateEffect_lambda_85aee578_operator_call
 
 // @f4 0x140c7ac10
-namespace ns_ReanimateEffect_lambda_347ff46a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -141,7 +140,6 @@ bool ReanimateEffect_lambda_347ff46a_operator_call(unsigned int* apValue, void**
 		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_ReanimateEffect_lambda_347ff46a_operator_call
 
 // @f4 0x140c7ac90
 namespace ns_ReanimateEffect_lambda_8cb51f91_operator_call {
@@ -217,7 +215,6 @@ bool ReanimateEffect_lambda_d9a4ba23_helper_func_cdecl(ManagedObject* const& obj
 }   // namespace ns_ReanimateEffect_lambda_d9a4ba23_helper_func_cdecl
 
 // @f4 0x140c7ae70
-namespace ns_ReanimateEffect_lambda_3aaa7fdf_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -227,7 +224,6 @@ bool ReanimateEffect_lambda_3aaa7fdf_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_ReanimateEffect_lambda_3aaa7fdf_operator_call
 
 // @f4 0x140c7ae90
 namespace ns_ReanimateEffect_lambda_3aaa7fdf_helper_func_cdecl {
@@ -375,7 +371,6 @@ Object* ReanimateEffect_ctor(Object* apThis, void*, void*, void*, unsigned char 
 }   // namespace ns_ReanimateEffect_ctor
 
 // @f4 0x140c7b0d0
-namespace ns_ReanimateEffect_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -398,7 +393,6 @@ void* ScalarDeletingDestructor(ReanimateEffect* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_ReanimateEffect_scalar_deleting_dtor
 
 // @f4 0x140c7b130
 namespace ns_ReanimateEffect_CheckTarget {
@@ -900,7 +894,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ReanimateEffect()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ReanimateEffect
 
 // @f4 0x142a97b60
-namespace ns_init_bhkConvert_fBS2HkScaleSC_ReanimateEffect {
 extern float fHk2BSScaleSC_ReanimateEffect;
 extern float fBS2HkScaleSC_ReanimateEffect;
 
@@ -909,7 +902,6 @@ float init_bhkConvert_fBS2HkScaleSC_ReanimateEffect()
     fBS2HkScaleSC_ReanimateEffect = 1.0f / fHk2BSScaleSC_ReanimateEffect;
     return 1.0f / fHk2BSScaleSC_ReanimateEffect;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ReanimateEffect
 
 // @f4 0x142a97b80
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ReanimateEffect {
@@ -945,7 +937,6 @@ void init_Movement_Constants_fSmallAngleS_ReanimateEffect()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_ReanimateEffect
 
 // @f4 0x142a97be0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ReanimateEffect {
 extern float DEG_1_ReanimateEffect;
 extern float fSmallAngleSpeedS_ReanimateEffect;
 
@@ -953,7 +944,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_ReanimateEffect()
 {
     fSmallAngleSpeedS_ReanimateEffect = DEG_1_ReanimateEffect;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ReanimateEffect
 
 // @f4 0x142a97c00
 namespace ns_init_permanentReanimateRegistrar {
@@ -999,7 +989,6 @@ void init_bhkConvert_vBS2HkScaleSC_ReanimateEffect()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ReanimateEffect
 
 // @f4 0x142a97c90
-namespace ns_init_bhkConvert_vHk2BSScaleSC_ReanimateEffect {
 extern float fHk2BSScaleSC_ReanimateEffect;
 extern float vHk2BSScaleSC_ReanimateEffect;
 extern float vHk2BSScaleSC_m128_f32_1_ReanimateEffect;
@@ -1011,7 +1000,6 @@ void init_bhkConvert_vHk2BSScaleSC_ReanimateEffect()
 	vHk2BSScaleSC_m128_f32_1_ReanimateEffect = fHk2BSScaleSC_ReanimateEffect;
 	vHk2BSScaleSC_m128_f32_2_ReanimateEffect = fHk2BSScaleSC_ReanimateEffect;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ReanimateEffect
 
 // @f4 0x142bd5c40
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ReanimateEffect {

@@ -571,7 +571,6 @@ intptr_t VGHash::findIndexCore<VectorGlyphKey>(const VectorGlyphKey& key, size_t
 }   // namespace ns_Scaleform_HashSetBase_findIndexCore_VectorGlyphShape
 
 // @f4 0x142431380
-namespace ns_Scaleform_ArrayBase_ctor_uchar {
 extern "C" TargetStruct* Scaleform_ArrayBase_ctor_uchar(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -580,10 +579,8 @@ extern "C" TargetStruct* Scaleform_ArrayBase_ctor_uchar(TargetStruct* self)
 
     return self;
 }
-}   // namespace ns_Scaleform_ArrayBase_ctor_uchar
 
 // @f4 0x1424313a0
-namespace ns_Scaleform_ArrayBase_ctor_float {
 extern "C" TargetStruct* Scaleform_ArrayBase_ctor_float(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -592,7 +589,6 @@ extern "C" TargetStruct* Scaleform_ArrayBase_ctor_float(TargetStruct* self)
 
     return self;
 }
-}   // namespace ns_Scaleform_ArrayBase_ctor_float
 
 // @f4 0x1424313c0
 namespace ns_Scaleform_ArrayData_ctor_uchar {
@@ -617,7 +613,6 @@ PointerTriple* PointerTriple::Scaleform_ArrayData_ctor_uchar()
 }   // namespace ns_Scaleform_ArrayData_ctor_uchar
 
 // @f4 0x1424313e0
-namespace ns_Scaleform_ArrayData_ctor_float {
 extern "C" TargetStruct* Scaleform_ArrayData_ctor_float(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -626,10 +621,8 @@ extern "C" TargetStruct* Scaleform_ArrayData_ctor_float(TargetStruct* self)
 
     return self;
 }
-}   // namespace ns_Scaleform_ArrayData_ctor_float
 
 // @f4 0x142431400
-namespace ns_Scaleform_ArrayDataBase_ctor_uchar {
 extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_uchar(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -638,10 +631,8 @@ extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_uchar(TargetStruct* self)
 
     return self;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ctor_uchar
 
 // @f4 0x142431420
-namespace ns_Scaleform_ArrayDataBase_ctor_float {
 extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_float(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -650,10 +641,8 @@ extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_float(TargetStruct* self)
 
     return self;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ctor_float
 
 // @f4 0x142431440
-namespace ns_Scaleform_ArrayLH_POD_unsigned_char_75_Scaleform_ArrayDefaultPolicy_ctor {
 extern "C" TargetStruct* Scaleform_ArrayLH_POD_unsigned_char_75_Scaleform_ArrayDefaultPolicy_ctor(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -662,10 +651,8 @@ extern "C" TargetStruct* Scaleform_ArrayLH_POD_unsigned_char_75_Scaleform_ArrayD
 
     return self;
 }
-}   // namespace ns_Scaleform_ArrayLH_POD_unsigned_char_75_Scaleform_ArrayDefaultPolicy_ctor
 
 // @f4 0x142431460
-namespace ns_Scaleform_ArrayLH_POD_float_2_Scaleform_ArrayDefaultPolicy_ctor {
 extern "C" TargetStruct* Scaleform_ArrayLH_POD_float_2_Scaleform_ArrayDefaultPolicy_ctor(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -674,7 +661,6 @@ extern "C" TargetStruct* Scaleform_ArrayLH_POD_float_2_Scaleform_ArrayDefaultPol
 
     return self;
 }
-}   // namespace ns_Scaleform_ArrayLH_POD_float_2_Scaleform_ArrayDefaultPolicy_ctor
 
 // @f4 0x142431480
 namespace ns_Scaleform_ArrayPagedBase_ctor {
@@ -721,7 +707,6 @@ extern "C" TargetStruct* Scaleform_ArrayPagedLH_POD_ctor(TargetStruct* self)
 }   // namespace ns_Scaleform_ArrayPagedLH_POD_ctor
 
 // @f4 0x1424314c0
-namespace ns_Scaleform_ArrayUnsafeBase_ctor {
 extern "C" TargetStruct* Scaleform_ArrayUnsafeBase_ctor(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -730,10 +715,8 @@ extern "C" TargetStruct* Scaleform_ArrayUnsafeBase_ctor(TargetStruct* self)
 
     return self;
 }
-}   // namespace ns_Scaleform_ArrayUnsafeBase_ctor
 
 // @f4 0x1424314e0
-namespace ns_Scaleform_ArrayUnsafeLH_POD_Scaleform_Render_Texture_UpdateDesc_2_ctor {
 extern "C" TargetStruct* Scaleform_ArrayUnsafeLH_POD_Scaleform_Render_Texture_UpdateDesc_2_ctor(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -742,34 +725,27 @@ extern "C" TargetStruct* Scaleform_ArrayUnsafeLH_POD_Scaleform_Render_Texture_Up
 
     return self;
 }
-}   // namespace ns_Scaleform_ArrayUnsafeLH_POD_Scaleform_Render_Texture_UpdateDesc_2_ctor
 
 // @f4 0x142431500
-namespace ns_Scaleform_HashSet_ctor_VectorGlyphShape {
 Pointer* Scaleform_HashSet_ctor_VectorGlyphShape(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_Scaleform_HashSet_ctor_VectorGlyphShape
 
 // @f4 0x142431510
-namespace ns_Scaleform_HashSetBase_ctor_VectorGlyphShape {
 Pointer* Scaleform_HashSetBase_ctor_VectorGlyphShape(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_Scaleform_HashSetBase_ctor_VectorGlyphShape
 
 // @f4 0x142431520
-namespace ns_Scaleform_HashSetLH_ctor_Ptr {
 Pointer* Scaleform_HashSetLH_ctor_Ptr(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_Scaleform_HashSetLH_ctor_Ptr
 
 // @f4 0x142431530
 namespace ns_Scaleform_HashsetCachedEntry_ctor_Render_GlyphCache {
@@ -1641,7 +1617,6 @@ void Scaleform_Render_GlyphCache_dtor(GlyphCache* cache)
 }   // namespace ns_Scaleform_Render_GlyphCache_dtor
 
 // @f4 0x142432a00
-namespace ns_Scaleform_Render_GlyphFitter_dtor {
 extern void* Scaleform_Render_TessBase_vftable[];
 void Scaleform_Render_LinearHeap_ClearAndRelease(void* apThis);
 
@@ -1650,7 +1625,6 @@ void Scaleform_Render_GlyphFitter_dtor(void** apThis)
 	Scaleform_Render_LinearHeap_ClearAndRelease(apThis + 2);
 	*apThis = Scaleform_Render_TessBase_vftable;
 }
-}   // namespace ns_Scaleform_Render_GlyphFitter_dtor
 
 // @f4 0x142432a30
 namespace ns_Scaleform_Render_GlyphQueue_dtor {
@@ -2557,7 +2531,6 @@ UnkObject *Scaleform_Render_CacheBase_scalar_deleting_dtor(UnkObject *object, un
 }   // namespace ns_Scaleform_Render_CacheBase_scalar_deleting_dtor
 
 // @f4 0x142433400
-namespace ns_Scaleform_Render_GlyphCache_EvictNotifier_scalar_deleting_dtor {
 extern void* Scaleform_Render_GlyphEvictNotifier_vftable[];
 void FreeDefaultAlignedAllocation(void* apMemory);
 
@@ -2568,7 +2541,6 @@ void** Scaleform_Render_GlyphCache_EvictNotifier_scalar_deleting_dtor(void** apT
 		FreeDefaultAlignedAllocation(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_Render_GlyphCache_EvictNotifier_scalar_deleting_dtor
 
 // @f4 0x142433430
 namespace ns_Scaleform_Render_FontCacheHandleManager_scalar_deleting_dtor {
@@ -2634,7 +2606,6 @@ void* Scaleform_Render_GlyphCache_scalar_deleting_dtor(void* apThis, unsigned in
 }   // namespace ns_Scaleform_Render_GlyphCache_scalar_deleting_dtor
 
 // @f4 0x1424334d0
-namespace ns_Scaleform_Render_GlyphCacheConfig_scalar_deleting_dtor {
 extern void* Scaleform_Render_GlyphCacheConfig_vftable[];
 void FreeDefaultAlignedAllocation(void* apMemory);
 
@@ -2645,10 +2616,8 @@ void** Scaleform_Render_GlyphCacheConfig_scalar_deleting_dtor(void** apThis, uns
 		FreeDefaultAlignedAllocation(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_Render_GlyphCacheConfig_scalar_deleting_dtor
 
 // @f4 0x142433500
-namespace ns_Scaleform_Render_GlyphEvictNotifier_scalar_deleting_dtor {
 extern void* Scaleform_Render_GlyphEvictNotifier_vftable[];
 void FreeDefaultAlignedAllocation(void* apMemory);
 
@@ -2659,7 +2628,6 @@ void** Scaleform_Render_GlyphEvictNotifier_scalar_deleting_dtor(void** apThis, u
 		FreeDefaultAlignedAllocation(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_Render_GlyphEvictNotifier_scalar_deleting_dtor
 
 // @f4 0x142433530
 namespace ns_Scaleform_Render_GlyphRaster_scalar_deleting_dtor {
@@ -2767,7 +2735,6 @@ void* Scaleform_Render_GlyphTextureImage_scalar_deleting_dtor(void* apThis, unsi
 }   // namespace ns_Scaleform_Render_GlyphTextureImage_scalar_deleting_dtor
 
 // @f4 0x142433620
-namespace ns_Scaleform_Render_StrokeScaler_scalar_deleting_dtor {
 extern void* Scaleform_Render_TessBase_vftable[];
 void FreeDefaultAlignedAllocation(void* apMemory);
 
@@ -2778,7 +2745,6 @@ void** Scaleform_Render_StrokeScaler_scalar_deleting_dtor(void** apThis, unsigne
 		FreeDefaultAlignedAllocation(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_Render_StrokeScaler_scalar_deleting_dtor
 
 // @f4 0x142433650
 namespace ns_Scaleform_Render_VectorGlyphShape_scalar_deleting_dtor {
@@ -3147,7 +3113,6 @@ void Scaleform_HashsetCachedEntry_Clear_VectorGlyphShape(ObjectHolder* holder)
 }   // namespace ns_Scaleform_HashsetCachedEntry_Clear_VectorGlyphShape
 
 // @f4 0x142433ac0
-namespace ns_Scaleform_Ptr_Scaleform_Render_FontCacheHandleManager_Clear {
 extern "C" {
     void Scaleform_RefCountImpl_Release(void* param);
 }
@@ -3159,24 +3124,19 @@ void Scaleform_Ptr_Scaleform_Render_FontCacheHandleManager_Clear(void** param) {
     }
     *param = nullptr;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_FontCacheHandleManager_Clear
 
 // @f4 0x142433af0
-namespace ns_Scaleform_Render_StrokeScaler_Clear {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_StrokeScaler_Clear()
 {
 }
-}   // namespace ns_Scaleform_Render_StrokeScaler_Clear
 
 // @f4 0x142433b00
-namespace ns_Scaleform_Render_TextureUpdatePacker_Clear {
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFields8And10(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;
     *reinterpret_cast<uint32_t*>(fields + 16) = 0;
 }
-}   // namespace ns_Scaleform_Render_TextureUpdatePacker_Clear
 
 // @f4 0x142433b10
 namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_GlyphCache {
@@ -3273,12 +3233,10 @@ extern "C" void Scaleform_Render_GlyphCache_ClearCache(Cls* self)
 }   // namespace ns_Scaleform_Render_GlyphCache_ClearCache
 
 // @f4 0x142433c20
-namespace ns_Scaleform_Render_StrokeScaler_ClosePath {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_StrokeScaler_ClosePath()
 {
 }
-}   // namespace ns_Scaleform_Render_StrokeScaler_ClosePath
 
 // @f4 0x142433c30
 namespace ns_Scaleform_ConstructorPOD_float_Construct {
@@ -3319,20 +3277,16 @@ extern "C" void Scaleform_ConstructorPOD_Construct_Render(DataBlock7* dest, Data
 }   // namespace ns_Scaleform_ConstructorPOD_Construct_Render
 
 // @f4 0x142433c70
-namespace ns_Scaleform_ConstructorPOD_float_ConstructArray {
 // Does nothing (an empty override or callback).
 void Scaleform_ConstructorPOD_float_ConstructArray()
 {
 }
-}   // namespace ns_Scaleform_ConstructorPOD_float_ConstructArray
 
 // @f4 0x142433c80
-namespace ns_Scaleform_ConstructorPOD_ConstructArray_Render {
 // Does nothing (an empty override or callback).
 void Scaleform_ConstructorPOD_ConstructArray_Render()
 {
 }
-}   // namespace ns_Scaleform_ConstructorPOD_ConstructArray_Render
 
 // @f4 0x142433c90
 namespace ns_Scaleform_Render_ImgBlurWrapperX_CopySpanTo {
@@ -3760,27 +3714,22 @@ void GlyphCache::Destroy()
 }   // namespace ns_Scaleform_Render_GlyphCache_Destroy
 
 // @f4 0x142434ab0
-namespace ns_Scaleform_Render_GlyphCache_EvictNotifier_Evict {
 extern void Scaleform_Render_TextMeshProvider_OnEvictSlots(void* value);
 
 void Scaleform_Render_GlyphCache_EvictNotifier_Evict(void*, void* value)
 {
     Scaleform_Render_TextMeshProvider_OnEvictSlots(value);
 }
-}   // namespace ns_Scaleform_Render_GlyphCache_EvictNotifier_Evict
 
 // @f4 0x142434ac0
-namespace ns_Scaleform_Render_GlyphCache_EvictText {
 extern void Scaleform_Render_TextMeshProvider_OnEvictSlots(void* value);
 
 void Scaleform_Render_GlyphCache_EvictText(void*, void* value)
 {
     Scaleform_Render_TextMeshProvider_OnEvictSlots(value);
 }
-}   // namespace ns_Scaleform_Render_GlyphCache_EvictText
 
 // @f4 0x142434ad0
-namespace ns_Scaleform_Render_GlyphScanlineFilter_Filter {
 uint32_t Scaleform_Render_GlyphScanlineFilter_Filter(uint64_t self, uint64_t src, uint64_t dst)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(src + 0x2);
@@ -3796,15 +3745,12 @@ uint32_t Scaleform_Render_GlyphScanlineFilter_Filter(uint64_t self, uint64_t src
     *reinterpret_cast<uint8_t*>(dst + 0x4) = (*reinterpret_cast<const uint8_t*>(dst + 0x4) + static_cast<uint8_t>(static_cast<uint32_t>(value10)));
     return static_cast<uint32_t>(value10);
 }
-}   // namespace ns_Scaleform_Render_GlyphScanlineFilter_Filter
 
 // @f4 0x142434b10
-namespace ns_Scaleform_Render_StrokeScaler_FinalizePath {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_StrokeScaler_FinalizePath()
 {
 }
-}   // namespace ns_Scaleform_Render_StrokeScaler_FinalizePath
 
 // @f4 0x142434b20
 namespace ns_Scaleform_Render_GlyphCache_FindGlyph {
@@ -4126,7 +4072,6 @@ void* Scaleform_List_GetFirst_TextMeshProvider(UnkObject* self) {
 }   // namespace ns_Scaleform_List_GetFirst_TextMeshProvider
 
 // @f4 0x142434ec0
-namespace ns_Scaleform_Render_GlyphParam_GetFontSize {
 extern "C" float real_3d800000;
 
 float Scaleform_Render_GlyphParam_GetFontSize(uint8_t* obj)
@@ -4140,7 +4085,6 @@ float Scaleform_Render_GlyphParam_GetFontSize(uint8_t* obj)
     float fval = (float)target->val;
     return fval * factor;
 }
-}   // namespace ns_Scaleform_Render_GlyphParam_GetFontSize
 
 // @f4 0x142434ee0
 namespace ns_Scaleform_Render_Rasterizer_GetGamma1 {
@@ -4359,33 +4303,25 @@ int Scaleform_Render_Font_GetLowerCaseTop(CachedShortObject* object)
 }   // namespace ns_Scaleform_Render_Font_GetLowerCaseTop
 
 // @f4 0x142435010
-namespace ns_Scaleform_Render_StrokeScaler_GetMesh {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_StrokeScaler_GetMesh()
 {
 }
-}   // namespace ns_Scaleform_Render_StrokeScaler_GetMesh
 
 // @f4 0x142435020
-namespace ns_Scaleform_Render_StrokeScaler_GetMeshCount {
 // Returns zero.
 int Scaleform_Render_StrokeScaler_GetMeshCount() { return 0; }
-}   // namespace ns_Scaleform_Render_StrokeScaler_GetMeshCount
 
 // @f4 0x142435030
-namespace ns_Scaleform_Render_StrokeScaler_GetMeshTriangleCount {
 // Returns zero.
 int Scaleform_Render_StrokeScaler_GetMeshTriangleCount() { return 0; }
-}   // namespace ns_Scaleform_Render_StrokeScaler_GetMeshTriangleCount
 
 // @f4 0x142435040
-namespace ns_Scaleform_Render_StrokeScaler_GetMeshVertexCount {
 // Stub that always reports zero.
 int Scaleform_Render_StrokeScaler_GetMeshVertexCount()
 {
     return 0;
 }
-}   // namespace ns_Scaleform_Render_StrokeScaler_GetMeshVertexCount
 
 // @f4 0x142435050
 namespace ns_Scaleform_Render_Rasterizer_GetMinX {
@@ -4729,12 +4665,10 @@ unsigned int Scaleform_Render_GlyphCache_GetTextureId(void* a_unused, const Flag
 }   // namespace ns_Scaleform_Render_GlyphCache_GetTextureId
 
 // @f4 0x1424351d0
-namespace ns_Scaleform_Render_StrokeScaler_GetTrianglesI16 {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_StrokeScaler_GetTrianglesI16()
 {
 }
-}   // namespace ns_Scaleform_Render_StrokeScaler_GetTrianglesI16
 
 // @f4 0x1424351e0
 namespace ns_Scaleform_Render_GlyphFitter_GetUnitsPerPixelY {
@@ -4770,21 +4704,17 @@ int Counter_1424351f0::Scaleform_Render_Font_GetUpperCaseTop()
 }   // namespace ns_Scaleform_Render_Font_GetUpperCaseTop
 
 // @f4 0x142435250
-namespace ns_Scaleform_Render_StrokeScaler_GetVertexCount {
 // Reports that no special handling is requested.
 int Scaleform_Render_StrokeScaler_GetVertexCount()
 {
     return 0;
 }
-}   // namespace ns_Scaleform_Render_StrokeScaler_GetVertexCount
 
 // @f4 0x142435260
-namespace ns_Scaleform_Render_StrokeScaler_GetVertices {
 int Scaleform_Render_StrokeScaler_GetVertices()
 {
     return 0;
 }
-}   // namespace ns_Scaleform_Render_StrokeScaler_GetVertices
 
 // @f4 0x142435270
 namespace ns_Scaleform_Render_ImgBlurWrapperX_GetWidth {
@@ -5019,15 +4949,12 @@ bool Scaleform_Render_MeshProvider_KeySupport_IsEmpty_Object::Scaleform_Render_M
 }   // namespace ns_Scaleform_Render_MeshProvider_KeySupport_IsEmpty
 
 // @f4 0x1424353d0
-namespace ns_Scaleform_HashsetCachedEntry_IsEndOfChain_Ptr {
 bool Scaleform_HashsetCachedEntry_IsEndOfChain_Ptr(const uint64_t* self)
 {
     return *self == 0xffffffffffffffffULL;
 }
-}   // namespace ns_Scaleform_HashsetCachedEntry_IsEndOfChain_Ptr
 
 // @f4 0x1424353e0
-namespace ns_Scaleform_Render_TextMeshProvider_IsInUse {
 extern "C" {
     int32_t Scaleform_Render_TextMeshProvider_GetMeshUseStatus(void* param_rcx);
 }
@@ -5038,7 +4965,6 @@ bool Scaleform_Render_TextMeshProvider_IsInUse(void* self)
 
     return (result >= 4);
 }
-}   // namespace ns_Scaleform_Render_TextMeshProvider_IsInUse
 
 // @f4 0x142435480
 namespace ns_Scaleform_Render_GlyphCache_LogError {
@@ -5253,12 +5179,10 @@ void GlyphCache::OnBeginFrame()
 }   // namespace ns_Scaleform_Render_GlyphCache_OnBeginFrame
 
 // @f4 0x1424355c0
-namespace ns_Scaleform_Render_GlyphCache_OnEndFrame {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_GlyphCache_OnEndFrame()
 {
 }
-}   // namespace ns_Scaleform_Render_GlyphCache_OnEndFrame
 
 // @f4 0x1424355d0
 namespace ns_Scaleform_Render_GlyphCache_PrintMemStats {
@@ -7234,7 +7158,6 @@ int Scaleform_Render_PathDataDecoder_ReadSInt30(Reader* self, uint32_t pos, int*
 }   // namespace ns_Scaleform_Render_PathDataDecoder_ReadSInt30_ArrayLH_POD
 
 // @f4 0x142436bb0
-namespace ns_Scaleform_Render_PathDataDecoder_ReadUInt15_ArrayLH_POD {
 extern "C" uint32_t Scaleform_Render_PathDataDecoder_ReadUInt15(void* self, uint32_t index, uint32_t* out)
 {
     uint8_t* base = *reinterpret_cast<uint8_t**>(self);
@@ -7247,7 +7170,6 @@ extern "C" uint32_t Scaleform_Render_PathDataDecoder_ReadUInt15(void* self, uint
     *out = (static_cast<uint32_t>(data[index + 1]) << 7) | (value >> 1);
     return 2;
 }
-}   // namespace ns_Scaleform_Render_PathDataDecoder_ReadUInt15_ArrayLH_POD
 
 // @f4 0x142436bf0
 namespace ns_Scaleform_Render_GlyphCache_RegisterFont {
@@ -7831,12 +7753,10 @@ void Scaleform_Render_GlyphTextureImage_TextureLost(Object* apThis, unsigned int
 }   // namespace ns_Scaleform_Render_GlyphTextureImage_TextureLost
 
 // @f4 0x142437340
-namespace ns_Scaleform_Render_StrokeScaler_Transform {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_StrokeScaler_Transform()
 {
 }
-}   // namespace ns_Scaleform_Render_StrokeScaler_Transform
 
 // @f4 0x142437350
 namespace ns_Scaleform_Render_GlyphCache_UnlockBuffers {
@@ -8821,7 +8741,6 @@ void Scaleform::ArrayPagedBase<Scaleform::Render::GlyphCache::UpdateRect, 6, 16,
 }   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_GlyphCache
 
 // @f4 0x142437f80
-namespace ns_Scaleform_Render_GlyphCache_cacheFullWarning {
 uint64_t Scaleform_Render_GlyphCache_LogWarning(uint64_t, uint64_t);
 
 extern unsigned char str_Warning_Increase_raster_glyph_cache_capa[];
@@ -8836,7 +8755,6 @@ void Scaleform_Render_GlyphCache_cacheFullWarning(uint64_t self)
     *reinterpret_cast<uint8_t*>(self + 0x1c94) = 0;
     return;
 }
-}   // namespace ns_Scaleform_Render_GlyphCache_cacheFullWarning
 
 // @f4 0x142437fb0
 namespace ns_Scaleform_Render_GlyphCache_checkInitialization {
@@ -8874,7 +8792,6 @@ bool LazyResource::Scaleform_Render_GlyphCache_checkInitialization() {
 }   // namespace ns_Scaleform_Render_GlyphCache_checkInitialization
 
 // @f4 0x142438df0
-namespace ns_Scaleform_Render_GlyphCache_copyImageData {
 void memcpy_2(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_Render_GlyphCache_copyImageData(uint64_t self,int64_t pl,int64_t data,uint32_t pitch,uint32_t dstX,
@@ -8894,7 +8811,6 @@ void Scaleform_Render_GlyphCache_copyImageData(uint64_t self,int64_t pl,int64_t 
   }
   return;
 }
-}   // namespace ns_Scaleform_Render_GlyphCache_copyImageData
 
 // @f4 0x142438e90
 namespace ns_Scaleform_Render_GlyphCache_createShadowFromRaster {
@@ -9467,7 +9383,6 @@ GlyphNode* GlyphCache::getPrerasterizedGlyph(GlyphRunData& data, TextMeshProvide
 }   // namespace ns_Scaleform_Render_GlyphCache_getPrerasterizedGlyph
 
 // @f4 0x14243a4c0
-namespace ns_Scaleform_Render_GlyphCache_rasterTooBigWarning {
 uint64_t Scaleform_Render_GlyphCache_LogWarning(uint64_t, uint64_t);
 
 extern unsigned char str_Warning_Raster_glyph_is_too_big_increase[];
@@ -9482,7 +9397,6 @@ void Scaleform_Render_GlyphCache_rasterTooBigWarning(uint64_t self)
     *reinterpret_cast<uint8_t*>(self + 0x1c95) = 0;
     return;
 }
-}   // namespace ns_Scaleform_Render_GlyphCache_rasterTooBigWarning
 
 // @f4 0x14243a4f0
 namespace ns_Scaleform_Render_GlyphCache_recursiveBlur {
@@ -9660,7 +9574,6 @@ void GlyphCache::strengthenImage(unsigned char* img, unsigned int pitch, unsigne
 }   // namespace ns_Scaleform_Render_GlyphCache_strengthenImage
 
 // @f4 0x142b37e90
-namespace ns_init_Scaleform_Render_RasterGlyphVertex_Format {
 void atexit_Scaleform_Render_RasterGlyphVertex_Format();
 void atexit_atonexit(void (*cleanup)());
 
@@ -9669,10 +9582,8 @@ void init_Scaleform_Render_RasterGlyphVertex_Format()
 {
     atexit_atonexit(atexit_Scaleform_Render_RasterGlyphVertex_Format);
 }
-}   // namespace ns_init_Scaleform_Render_RasterGlyphVertex_Format
 
 // @f4 0x142b37ea0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_GlyphCache {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -9683,10 +9594,8 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_GlyphCache
 
 // @f4 0x142c01be0
-namespace ns_atexit_Scaleform_Render_RasterGlyphVertex_Format {
 // Same code as 0x1425b0830 (matched). Original name unknown.
 
 extern void* Scaleform_Render_RasterGlyphVertex_Format_pSysFormat_pObject;
@@ -9699,4 +9608,3 @@ void atexit_Scaleform_Render_RasterGlyphVertex_Format()
         Scaleform_RefCountImpl_Release(Scaleform_Render_RasterGlyphVertex_Format_pSysFormat_pObject);
     }
 }
-}   // namespace ns_atexit_Scaleform_Render_RasterGlyphVertex_Format

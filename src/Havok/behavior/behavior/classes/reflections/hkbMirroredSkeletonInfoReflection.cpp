@@ -42,14 +42,12 @@ void cleanupLoadedObjecthkbMirroredSkeletonInfo(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbMirroredSkeletonInfo
 
 // @f4 0x1419b5dc0
-namespace ns_getVtablehkbMirroredSkeletonInfo {
 extern unsigned char hkbMirroredSkeletonInfo_vftable[];
 
 void* getVtablehkbMirroredSkeletonInfo()
 {
     return hkbMirroredSkeletonInfo_vftable;
 }
-}   // namespace ns_getVtablehkbMirroredSkeletonInfo
 
 // @f4 0x1419b5dd0
 namespace ns_hkbMirroredSkeletonInfo_ctor {
@@ -168,7 +166,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbMirroredSkeletonInfo_scalar_deleting_dtor
 
 // @f4 0x142ae5770
-namespace ns_init_hkbMirroredSkeletonInfoClass {
 // Havok type-info registration for hkbMirroredSkeletonInfo.  src: reasoned name (the
 // binary has hkxSparselyAnimatedBool_Register; this fills the same kind of info record).
 extern void* hkbMirroredSkeletonInfoClass;
@@ -186,7 +183,6 @@ void hkbMirroredSkeletonInfo_Register()
     hkClass_ctor(&hkbMirroredSkeletonInfoClass, "hkbMirroredSkeletonInfo", &hkReferencedObjectClass_2, 0x40,
                   0, 0, 0, 0, &hkbMirroredSkeletonInfoClass_Members, 3, &hkbMirroredSkeletonInfo_Default, 0, 0, 1);
 }
-}   // namespace ns_init_hkbMirroredSkeletonInfoClass
 
 // @f4 0x142ae57e0
 namespace ns_init_hkbMirroredSkeletonInfoTypeInfo {

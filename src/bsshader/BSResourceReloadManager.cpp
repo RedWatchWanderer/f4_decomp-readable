@@ -180,7 +180,6 @@ bool BSResourceReloadManager_lambda_5eb5ad75_helper_func_cdecl(void* apArg)
 }   // namespace ns_BSResourceReloadManager_lambda_5eb5ad75_helper_func_cdecl
 
 // @f4 0x14289b220
-namespace ns_BSResourceReloadManager_lambda_f54064c8_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
@@ -190,7 +189,6 @@ bool BSResourceReloadManager_lambda_f54064c8_operator_call(void*, void** handle)
     BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_BSResourceReloadManager_lambda_f54064c8_operator_call
 
 // @f4 0x14289b240
 namespace ns_BSResourceReloadManager_lambda_f54064c8_helper_func_cdecl {
@@ -1194,7 +1192,6 @@ void BSTList_DestroyList_BSResourceReloadManager(void* apArg1)
 }   // namespace ns_BSTList_DestroyList_BSResourceReloadManager
 
 // @f4 0x14289c170
-namespace ns_BSTList_BSFixedString_BSTListHeapAllocator_DestroyList {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1210,7 +1207,6 @@ void BSTList_BSFixedString_BSTListHeapAllocator_DestroyList(void* apArg1)
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, lValue, 0);
     *(void**)apArg1 = 0;
 }
-}   // namespace ns_BSTList_BSFixedString_BSTListHeapAllocator_DestroyList
 
 // @f4 0x14289c250
 namespace ns_BSTList_NiAVObject_BSTListHeapAllocator_RemoveFirst {

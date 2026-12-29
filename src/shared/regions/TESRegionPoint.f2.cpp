@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x140296b30
-namespace ns_TESRegionPoint_GetDistance {
 extern "C" float real_bf800000;
 
 // Computes the Euclidean distance between two 2D points, or returns a default if the second point is null.
@@ -20,7 +19,6 @@ float Distance2D(float* p1, float* p2)
     float dy = p1[1] - p2[1];
     return sqrtf(dx * dx + dy * dy);
 }
-}   // namespace ns_TESRegionPoint_GetDistance
 
 // @f4 0x140296bb0
 namespace ns_TESRegionPoint_Collide {
@@ -53,7 +51,6 @@ bool Point2::TESRegionPoint_Collide(const Point2* other, uint32_t radius) const
 }   // namespace ns_TESRegionPoint_Collide
 
 // @f4 0x140296c50
-namespace ns_TESRegionPoint_LineSegmentsIntersect {
 
 // Returns whether segment p1-p2 intersects segment p3-p4 (collinear segments count as intersecting).
 bool TESRegionPoint_LineSegmentsIntersect(const NiPoint2* apP1, const NiPoint2* apP2, const NiPoint2* apR1, const NiPoint2* apR2)
@@ -128,7 +125,6 @@ bool TESRegionPoint_LineSegmentsIntersect(const NiPoint2* apP1, const NiPoint2* 
     }
     return true;
 }
-}   // namespace ns_TESRegionPoint_LineSegmentsIntersect
 
 // @f4 0x140296e20
 namespace ns_TESRegionPoint_PointLiesOnLine {

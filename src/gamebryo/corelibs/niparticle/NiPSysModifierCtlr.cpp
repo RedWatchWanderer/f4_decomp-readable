@@ -107,7 +107,6 @@ void NiPSysModifierCtlr_LoadBinary(NiPSysModifierCtlr* self, NiStream* stream)
 }   // namespace ns_NiPSysModifierCtlr_LoadBinary
 
 // @f4 0x141c64870
-namespace ns_NiPSysModifierCtlr_LinkObject {
 void NiSingleInterpController_LinkObject();
 
 void NiPSysModifierCtlr_LinkObject(void)
@@ -115,10 +114,8 @@ void NiPSysModifierCtlr_LinkObject(void)
     NiSingleInterpController_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysModifierCtlr_LinkObject
 
 // @f4 0x141c64880
-namespace ns_NiPSysModifierCtlr_RegisterStreamables {
 void NiSingleInterpController_RegisterStreamables();
 
 void NiPSysModifierCtlr_RegisterStreamables(void)
@@ -126,7 +123,6 @@ void NiPSysModifierCtlr_RegisterStreamables(void)
     NiSingleInterpController_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysModifierCtlr_RegisterStreamables
 
 // @f4 0x141c64890
 namespace ns_NiPSysModifierCtlr_SaveBinary {
@@ -342,13 +338,11 @@ void NiPSysModifierCtlr::SetTarget(NiObjectNET* pkTarget)
 }   // namespace ns_NiPSysModifierCtlr_SetTarget
 
 // @f4 0x141c64a10
-namespace ns_NiPSysModifierCtlr_HandleReset {
 class NiPSysEmitterCtlr;
 
 void NiPSysModifierCtlr_HandleReset(NiPSysEmitterCtlr*)
 {
 }
-}   // namespace ns_NiPSysModifierCtlr_HandleReset
 
 // @f4 0x141c64a20
 namespace ns_NiPSysModifierCtlr_GetCtlrID {
@@ -796,7 +790,6 @@ void NiPSysModifierCtlr_SetModifierName(Object* apArg1)
 }   // namespace ns_NiPSysModifierCtlr_SetModifierName
 
 // @f4 0x142af2b20
-namespace ns_init_NiPSysModifierCtlr_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysModifierCtlr_ms_RTTI;
@@ -808,4 +801,3 @@ void init_NiPSysModifierCtlr_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysModifierCtlr_ms_RTTI, "NiPSysModifierCtlr", &NiSingleInterpController_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysModifierCtlr_ms_RTTI

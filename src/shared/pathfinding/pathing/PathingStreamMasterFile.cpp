@@ -8,7 +8,6 @@
 #include "NiPoint3.h"
 
 // @f4 0x14077bee0
-namespace ns_PathingStreamMasterFileRead_GetType {
 extern int PathingStreamMasterFileRead_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -20,7 +19,6 @@ int PathingStreamMasterFileRead_GetType()
     }
     return PathingStreamMasterFileRead_GetClassType_icrc;
 }
-}   // namespace ns_PathingStreamMasterFileRead_GetType
 
 // @f4 0x14077bf20
 namespace ns_PathingStreamMasterFileRead_DoRead_bool {
@@ -262,17 +260,14 @@ unsigned int PathingStreamMasterFileRead_GetStaticDataVersionNumber(Object* apTh
 }   // namespace ns_PathingStreamMasterFileRead_GetStaticDataVersionNumber
 
 // @f4 0x14077c330
-namespace ns_PathingStreamMasterFileRead_GetDynamicDataVersionNumber {
 class PathingStreamMasterFileRead;
 
 int PathingStreamMasterFileRead_GetDynamicDataVersionNumber(const PathingStreamMasterFileRead*)
 {
     return 0;
 }
-}   // namespace ns_PathingStreamMasterFileRead_GetDynamicDataVersionNumber
 
 // @f4 0x14077c340
-namespace ns_MasterFilePathingStreamWriteToBuffer_GetType {
 extern int MasterFilePathingStreamWriteToBuffer_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -284,7 +279,6 @@ int MasterFilePathingStreamWriteToBuffer_GetType()
     }
     return MasterFilePathingStreamWriteToBuffer_GetClassType_icrc;
 }
-}   // namespace ns_MasterFilePathingStreamWriteToBuffer_GetType
 
 // @f4 0x14077c380
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_bool {
@@ -500,7 +494,6 @@ extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_BSFixedString(Cls* 
 }   // namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_BSFixedString
 
 // @f4 0x14077c6b0
-namespace ns_MasterFilePathingStreamGetSize_GetType {
 extern int MasterFilePathingStreamGetSize_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -512,10 +505,8 @@ int MasterFilePathingStreamGetSize_GetType()
     }
     return MasterFilePathingStreamGetSize_GetClassType_icrc;
 }
-}   // namespace ns_MasterFilePathingStreamGetSize_GetType
 
 // @f4 0x14077c7a0
-namespace ns_MasterFilePathingStreamGetSize_DoWrite {
 uint64_t BSFixedString_QLength(uint64_t);
 
 uint8_t MasterFilePathingStreamGetSize_DoWrite(uint64_t self, uint64_t arText)
@@ -525,10 +516,8 @@ uint8_t MasterFilePathingStreamGetSize_DoWrite(uint64_t self, uint64_t arText)
     *reinterpret_cast<uint32_t*>(self + 0x8) = (*reinterpret_cast<const uint32_t*>(self + 0x8) + static_cast<uint32_t>(callResult1));
     return 1;
 }
-}   // namespace ns_MasterFilePathingStreamGetSize_DoWrite
 
 // @f4 0x14077c7c0
-namespace ns_MasterFilePathingStreamGetSize_GetClassType {
 extern int MasterFilePathingStreamGetSize_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -540,10 +529,8 @@ int MasterFilePathingStreamGetSize_GetClassType()
     }
     return MasterFilePathingStreamGetSize_GetClassType_icrc;
 }
-}   // namespace ns_MasterFilePathingStreamGetSize_GetClassType
 
 // @f4 0x14077c800
-namespace ns_MasterFilePathingStreamWriteToBuffer_GetClassType {
 extern int MasterFilePathingStreamWriteToBuffer_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -555,4 +542,3 @@ int MasterFilePathingStreamWriteToBuffer_GetClassType()
     }
     return MasterFilePathingStreamWriteToBuffer_GetClassType_icrc;
 }
-}   // namespace ns_MasterFilePathingStreamWriteToBuffer_GetClassType

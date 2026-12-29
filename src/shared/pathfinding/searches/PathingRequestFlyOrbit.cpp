@@ -564,7 +564,6 @@ void BSTDerivedCreator_PathingRequestFlyOrbit_BSPathingRequest_Destroy(void*, BS
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x142a663c0
-namespace ns_init_autoRegisterPathingRequestFlyOrbit {
 extern int icrc_PathingRequestFlyOrbit;
 extern unsigned char autoRegisterPathingRequestFlyOrbit[];
 void AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyOrbit(void*, int);
@@ -581,7 +580,6 @@ void init_autoRegisterPathingRequestFlyOrbit()
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyOrbit(autoRegisterPathingRequestFlyOrbit, icrc_PathingRequestFlyOrbit);
     atexit_atonexit(atexit_autoRegisterPathingRequestFlyOrbit);
 }
-}   // namespace ns_init_autoRegisterPathingRequestFlyOrbit
 
 // @f4 0x142bbe570
 namespace ns_atexit_autoRegisterPathingRequestFlyOrbit {

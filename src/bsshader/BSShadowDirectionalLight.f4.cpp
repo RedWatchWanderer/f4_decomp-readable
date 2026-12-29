@@ -438,22 +438,16 @@ void ShadowLightState::BSShadowDirectionalLight_AccumulateFromLists(BSShaderAccu
 }   // namespace ns_BSShadowDirectionalLight_AccumulateFromLists
 
 // @f4 0x142c0b8b0
-namespace ns_atexit_fDirShadowDistance {
 // src: PC_PDB_2019 0x142b4fcc0: fDirShadowDistance. One definition, two functions: its dynamic initializer 0x142b4fcc0 and its atexit
 // destructor 0x142c0b8b0.
 SettingT<INIPrefSettingCollection> fDirShadowDistance("fDirShadowDistance:Display", 3000.0f);
-}   // namespace ns_atexit_fDirShadowDistance
 
 // @f4 0x142c0b8f0
-namespace ns_atexit_fShadowBiasScale {
 // src: PC_PDB_2019 0x142b4fd30: fShadowBiasScale. One definition, two functions: its dynamic initializer 0x142b4fd30 and its atexit
 // destructor 0x142c0b8f0.
 SettingT<INIPrefSettingCollection> fShadowBiasScale("fShadowBiasScale:Display", 1.0f);
-}   // namespace ns_atexit_fShadowBiasScale
 
 // @f4 0x142c0b970
-namespace ns_atexit_fSunShadowUpdateTime {
 // src: PC_PDB_2019 0x142b4fe10: fSunShadowUpdateTime. One definition, two functions: its dynamic initializer 0x142b4fe10 and its atexit
 // destructor 0x142c0b970.
 SettingT<INISettingCollection> fSunShadowUpdateTime("fSunShadowUpdateTime:Display", 1.0f);
-}   // namespace ns_atexit_fSunShadowUpdateTime

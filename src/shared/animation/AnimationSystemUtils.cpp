@@ -2309,7 +2309,6 @@ int AnimationSystemUtils_lambda_d21a29df_operator_call(Object* apArg1, void* apA
 }   // namespace ns_AnimationSystemUtils_lambda_d21a29df_operator_call
 
 // @f4 0x1408042c0
-namespace ns_AnimationSystemUtils_lambda_46833101_operator_call {
 class RegistryItem;
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
@@ -2326,7 +2325,6 @@ bool AnimationSystemUtils_lambda_46833101_operator_call(const RegistryKey* key, 
     }
     return false;
 }
-}   // namespace ns_AnimationSystemUtils_lambda_46833101_operator_call
 
 // @f4 0x140804340
 namespace ns_AnimationSystemUtils_lambda_d9f693eb_operator_call {
@@ -3186,7 +3184,6 @@ BlockTree* BSTScrapSet_SubgraphIdentifier_ctor(BlockTree* tree)
 }   // namespace ns_BSTScrapSet_SubgraphIdentifier_ctor
 
 // @f4 0x140805370
-namespace ns_BSTSmallArray_SubgraphHandle_2_ctor_AnimationSystemUtils {
 void BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_ctor_AnimationSystemUtils(void* apThis);
 
 void* BSTSmallArray_SubgraphHandle_2_ctor_AnimationSystemUtils(void* apThis)
@@ -3194,7 +3191,6 @@ void* BSTSmallArray_SubgraphHandle_2_ctor_AnimationSystemUtils(void* apThis)
 	BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_ctor_AnimationSystemUtils(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTSmallArray_SubgraphHandle_2_ctor_AnimationSystemUtils
 
 // @f4 0x140805390
 namespace ns_BSTSmallArray_BSFixedString_4_ctor {
@@ -4550,7 +4546,6 @@ void BSTSingletonSDM_InitSDM_BGSAnimationSubGraphDataSingleton()
 }   // namespace ns_BSTSingletonSDM_InitSDM_BGSAnimationSubGraphDataSingleton
 
 // @f4 0x140806a20
-namespace ns_BSTSingletonSDM_InitSDM_BGSGamebryoSequenceGeneratorHolderSingleton {
 struct LazyStatic;
 struct LazyResult;
 
@@ -4566,7 +4561,6 @@ void BSTSingletonSDM_InitSDM_BGSGamebryoSequenceGeneratorHolderSingleton()
         BSTSingletonSDMBase_pinstanceS_BGSGamebryoSequenceGeneratorHolderSingleton = BGSGamebryoSequenceGeneratorHolderSingleton_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BGSGamebryoSequenceGeneratorHolderSingleton);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BGSGamebryoSequenceGeneratorHolderSingleton
 
 // @f4 0x140806a50
 namespace ns_BSTSingletonSDM_InitSDM_BGSSynchronizedAnimationManager {
@@ -4702,7 +4696,6 @@ void BSTSingletonSDMBase_InitSDM_BGSGamebryoSequenceGeneratorHolderSingleton()
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BGSGamebryoSequenceGeneratorHolderSingleton
 
 // @f4 0x140806ba0
-namespace ns_BSTSingletonSDMBase_InitSDM_BGSSynchronizedAnimationManager {
 struct LazyStatic;
 struct LazyResult;
 
@@ -4718,7 +4711,6 @@ void BSTSingletonSDMBase_InitSDM_BGSSynchronizedAnimationManager()
         BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager = BGSSynchronizedAnimationManager_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BGSSynchronizedAnimationManager);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_BGSSynchronizedAnimationManager
 
 // @f4 0x140806bd0
 namespace ns_BSTSingletonSDMBase_InitSDM_BSLimbIKModifierUtility {
@@ -4910,7 +4902,6 @@ void AnimationClipDataSingletonSingleton::KillSDM()
 }   // namespace ns_BSTSingletonSDM_KillSDM_AnimationClipDataSingleton
 
 // @f4 0x140806db0
-namespace ns_BSTSingletonSDM_KillSDM_BGSAnimationSubGraphDataSingleton {
 extern void* BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton;
 void BGSAnimationSubGraphDataSingleton_dtor(void*);
 
@@ -4922,7 +4913,6 @@ void BSTSingletonSDM_KillSDM_BGSAnimationSubGraphDataSingleton()
         BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton = 0;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_BGSAnimationSubGraphDataSingleton
 
 // @f4 0x140806de0
 namespace ns_BSTSingletonSDM_KillSDM_BGSGamebryoSequenceGeneratorHolderSingleton {
@@ -5478,7 +5468,6 @@ void init_ActionDeferredKillDO_SC()
 }   // namespace ns_init_ActionDeferredKillDO_SC
 
 // @f4 0x142a6bb80
-namespace ns_init_ActionEnterDialogueCameraStateDO_SC {
 extern unsigned char ActionEnterDialogueCameraStateDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -5489,7 +5478,6 @@ void init_ActionEnterDialogueCameraStateDO_SC()
     BGSDefaultObject_ctor(ActionEnterDialogueCameraStateDO_SC, "ActionEnterDialogueCameraState_DO", 6, "The action to get called when entering the dialogue camera state.");
     atexit_atonexit(atexit_ActionEnterDialogueCameraStateDO_SC);
 }
-}   // namespace ns_init_ActionEnterDialogueCameraStateDO_SC
 
 // @f4 0x142a6bbc0
 namespace ns_init_ActionFlinchStartDO_SC {
@@ -5590,7 +5578,6 @@ void init_ActionPerkSandmanDO_SC()
 }   // namespace ns_init_ActionPerkSandmanDO_SC
 
 // @f4 0x142a6bd80
-namespace ns_init_ActionUnconsciousStateEndDO_SC {
 extern unsigned char ActionUnconsciousStateEndDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -5601,7 +5588,6 @@ void init_ActionUnconsciousStateEndDO_SC()
     BGSDefaultObject_ctor(ActionUnconsciousStateEndDO_SC, "ActionUnconsciousStateEnd_DO", 6, "he action that gets called when exiting from the unconscious state.");
     atexit_atonexit(atexit_ActionUnconsciousStateEndDO_SC);
 }
-}   // namespace ns_init_ActionUnconsciousStateEndDO_SC
 
 // @f4 0x142a6bdc0
 namespace ns_init_ActionUnconsciousStateStartDO_SC {
@@ -5694,7 +5680,6 @@ void init_IdleMaleFrontBodyMenuDO_SC()
 }   // namespace ns_init_IdleMaleFrontBodyMenuDO_SC
 
 // @f4 0x142a6bf60
-namespace ns_init_IdleMaleToFemaleSwitchDO_SC {
 extern unsigned char IdleMaleToFemaleSwitchDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -5705,7 +5690,6 @@ void init_IdleMaleToFemaleSwitchDO_SC()
     BGSDefaultObject_ctor(IdleMaleToFemaleSwitchDO_SC, "IdleMaleToFemaleSwitch_DO", 0x51, "Chargen Only: The idle to change the male to female.");
     atexit_atonexit(atexit_IdleMaleToFemaleSwitchDO_SC);
 }
-}   // namespace ns_init_IdleMaleToFemaleSwitchDO_SC
 
 // @f4 0x142a6bfa0
 namespace ns_init_IdleSurgeryMenuBodyCamEndDO_SC {
@@ -5813,7 +5797,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_AnimationSystemUtils()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_AnimationSystemUtils
 
 // @f4 0x142a6c120
-namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSystemUtils {
 extern float DEG_15_AnimationSystemUtils;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSystemUtils;
 
@@ -5821,7 +5804,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 {
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSystemUtils = DEG_15_AnimationSystemUtils;
 }
-}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSystemUtils
 
 // @f4 0x142a6c1b0
 namespace ns_init_Movement_Constants_fSmallAngleS_AnimationSystemUtils {
@@ -5906,13 +5888,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSys
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemUtils
 
 // @f4 0x142bc2430
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemUtils {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemUtils()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemUtils
 
 // @f4 0x142bc2440
 namespace ns_atexit_ActionChangeAnimArchetypeDO_SC {
@@ -5985,14 +5965,12 @@ void atexit_ActionInitializeToBaseStateDO_SC() { BGSDefaultObject_dtor(&ActionIn
 }   // namespace ns_atexit_ActionInitializeToBaseStateDO_SC
 
 // @f4 0x142bc24b0
-namespace ns_atexit_ActionInstantAttackReset_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char ActionInstantAttackReset_DO;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_ActionInstantAttackReset_DO() { BGSDefaultObject_dtor(&ActionInstantAttackReset_DO); }
-}   // namespace ns_atexit_ActionInstantAttackReset_DO
 
 // @f4 0x142bc24c0
 namespace ns_atexit_ActionInstantInitializeToBaseStateDO_SC {
@@ -6065,14 +6043,12 @@ void atexit_IdleFemaleToMaleSwitchDO_SC() { BGSDefaultObject_dtor(&IdleFemaleToM
 }   // namespace ns_atexit_IdleFemaleToMaleSwitchDO_SC
 
 // @f4 0x142bc2530
-namespace ns_atexit_IdleMaleFrontBodyMenuDO_SC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char IdleMaleFrontBodyMenuDO_SC;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_IdleMaleFrontBodyMenuDO_SC() { BGSDefaultObject_dtor(&IdleMaleFrontBodyMenuDO_SC); }
-}   // namespace ns_atexit_IdleMaleFrontBodyMenuDO_SC
 
 // @f4 0x142bc2540
 namespace ns_atexit_IdleMaleToFemaleSwitchDO_SC {

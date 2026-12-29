@@ -690,7 +690,6 @@ bool BGSKeywordForm_lambda_0cf9b78a_operator_call(void* context, ManagedObject* 
 }   // namespace ns_BGSKeywordForm_lambda_0cf9b78a_operator_call
 
 // @f4 0x140141de0
-namespace ns_BGSKeywordForm_lambda_0cf9b78a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -707,7 +706,6 @@ bool BGSKeywordForm_lambda_0cf9b78a_helper_func_cdecl(ManagedObject* const& obje
     }
     return true;
 }
-}   // namespace ns_BGSKeywordForm_lambda_0cf9b78a_helper_func_cdecl
 
 // @f4 0x140141e40
 namespace ns_BGSKeywordForm_ForEachKeyword_FindKeywordFTor {
@@ -979,7 +977,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSKeywordForm()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSKeywordForm
 
 // @f4 0x1429aad90
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSKeywordForm {
 extern float DEG_15_BGSKeywordForm;
 extern float fMaxAngleToConsiderForwardC_BGSKeywordForm;
 
@@ -987,7 +984,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSKeywordForm()
 {
     fMaxAngleToConsiderForwardC_BGSKeywordForm = DEG_15_BGSKeywordForm;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSKeywordForm
 
 // @f4 0x1429aadb0
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSKeywordForm {

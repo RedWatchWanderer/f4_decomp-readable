@@ -5,7 +5,6 @@
 #include "shared/hkbVariableBindingSet.h"
 
 // @f4 0x141f76470
-namespace ns_BSTweenerModifier_modifySyncInfo {
 class BSTweenerModifier;
 
 // src: RTTI (slot 25 of BSTweenerModifier's vtable); the function's name is not known. Takes the tween duration
@@ -22,7 +21,6 @@ void BSTweenerModifier_modifySyncInfo(BSTweenerModifier* object, void* unused, c
         *reinterpret_cast<float*>(bytes + 0x80) = duration;
     }
 }
-}   // namespace ns_BSTweenerModifier_modifySyncInfo
 
 // @f4 0x141f764b0
 namespace ns_BSTweenerModifier_modify {

@@ -49,14 +49,12 @@ void Rumble_AutoRumblePause_dtor()
 }   // namespace ns_Rumble_AutoRumblePause_dtor
 
 // @f4 0x141b25e40
-namespace ns_Rumble_InitSDM {
 extern uint32_t uiCurrentContinuous;
 
 void Rumble_InitSDM()
 {
     uiCurrentContinuous = 0;
 }
-}   // namespace ns_Rumble_InitSDM
 
 // @f4 0x141b25e60
 namespace ns_Rumble_KillSDM {
@@ -162,13 +160,11 @@ uint32_t __fastcall target(uint32_t kind, float val) {
 }   // namespace ns_Rumble_AddContinuousRumble
 
 // @f4 0x141b26490
-namespace ns_Rumble_SetRumble {
 extern unsigned char bRumble;
 void Rumble_SetRumble(unsigned char value)
 {
     bRumble = value;
 }
-}   // namespace ns_Rumble_SetRumble
 
 // @f4 0x141b268c0
 namespace ns_Rumble_PauseRumble {
@@ -288,7 +284,6 @@ void* BSTArray_Continuous_BSTArrayHeapAllocator_ctor(void* array)
 }   // namespace ns_BSTArray_Continuous_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141b26e20
-namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -301,7 +296,6 @@ void* BSTArray_Discrete_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141b26e40
 namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_ctor {
@@ -591,12 +585,10 @@ void Anonymous_namespace_PatternArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_Clear
 
 // @f4 0x141b273b0
-namespace ns_BSTArray_Continuous_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_Continuous_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_Continuous_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x141b273c0
 namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_DestructItems {
@@ -607,12 +599,10 @@ void BSTArray_Discrete_BSTArrayHeapAllocator_DestructItems()
 }   // namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x141b273d0
-namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_Pattern_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x141b273e0
 namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_GetIndex {
@@ -707,7 +697,6 @@ Iterator PointerArray::BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_BSTArr
 }   // namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x141b27510
-namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_uint {
 void BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -721,7 +710,6 @@ void BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_uint
 
 // @f4 0x141b27570
 namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
@@ -772,7 +760,6 @@ void BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint3
 }   // namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_uint
 
 // @f4 0x142aed060
-namespace ns_init_BigMotorContinuousA {
 extern unsigned char BigMotorContinuousA[];
 extern unsigned char BigMotorContinuousA_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -786,7 +773,6 @@ void init_BigMotorContinuousA()
     BSTArrayBase_ctor(BigMotorContinuousA_iSize);
     atexit_atonexit(atexit_BigMotorContinuousA);
 }
-}   // namespace ns_init_BigMotorContinuousA
 
 // @f4 0x142aed090
 namespace ns_init_BigMotorDiscreteA {
@@ -806,7 +792,6 @@ void init_BigMotorDiscreteA()
 }   // namespace ns_init_BigMotorDiscreteA
 
 // @f4 0x142aed0c0
-namespace ns_init_BigMotorPatternA {
 extern unsigned char BigMotorPatternA[];
 extern unsigned char BigMotorPatternA_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -820,7 +805,6 @@ void init_BigMotorPatternA()
     BSTArrayBase_ctor(BigMotorPatternA_iSize);
     atexit_atonexit(atexit_BigMotorPatternA);
 }
-}   // namespace ns_init_BigMotorPatternA
 
 // @f4 0x142aed0f0
 namespace ns_init_RumbleLock {
@@ -833,7 +817,6 @@ void init_RumbleLock()
 }   // namespace ns_init_RumbleLock
 
 // @f4 0x142aed100
-namespace ns_init_SmallMotorContinuousA {
 // anonymous namespace dynamic initializer for 'SmallMotorContinuousA'  // src: PDB 1.10.155
 
 extern unsigned char SmallMotorContinuousA[];
@@ -850,7 +833,6 @@ __int64 init_SmallMotorContinuousA()
     BSTArrayBase_ctor((__int64)SmallMotorContinuousA_iSize);
     return atexit_atonexit((__int64)atexit_SmallMotorContinuousA);
 }
-}   // namespace ns_init_SmallMotorContinuousA
 
 // @f4 0x142aed130
 namespace ns_init_SmallMotorDiscreteA {
@@ -870,7 +852,6 @@ void init_SmallMotorDiscreteA()
 }   // namespace ns_init_SmallMotorDiscreteA
 
 // @f4 0x142aed160
-namespace ns_init_SmallMotorPatternA {
 extern unsigned char SmallMotorPatternA[];
 extern unsigned char SmallMotorPatternA_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -884,7 +865,6 @@ void init_SmallMotorPatternA()
     BSTArrayBase_ctor(SmallMotorPatternA_iSize);
     atexit_atonexit(atexit_SmallMotorPatternA);
 }
-}   // namespace ns_init_SmallMotorPatternA
 
 // @f4 0x142bfd420
 namespace ns_atexit_BigMotorContinuousA {
@@ -1069,7 +1049,6 @@ void DestroyINISetting_fBigVibrationFactor_Controls()
 }   // namespace ns_atexit_fBigVibrationFactor
 
 // @f4 0x142bfd6a0
-namespace ns_atexit_fSmallVibrationFactor {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -1086,4 +1065,3 @@ void DestroyINISetting_fSmallVibrationFactor_Controls()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fSmallVibrationFactor));
 	Setting_dtor(&fSmallVibrationFactor);
 }
-}   // namespace ns_atexit_fSmallVibrationFactor

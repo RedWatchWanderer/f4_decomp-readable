@@ -662,11 +662,9 @@ SettingT<INISettingCollection> uPipboyConstraintTLX("uPipboyConstraintTLX:Pipboy
 }   // namespace ns_init_uPipboyConstraintTLX
 
 // @f4 0x142a91230
-namespace ns_init_uPipboyConstraintTLX_PowerArmor {
 // src: PC_PDB_2019 0x142a91230: uPipboyConstraintTLX_PowerArmor. One definition, two functions: its dynamic initializer 0x142a91230 and its atexit
 // destructor 0x142bd36f0.
 SettingT<INISettingCollection> uPipboyConstraintTLX_PowerArmor("uPipboyConstraintTLX_PowerArmor:Pipboy", 160u);
-}   // namespace ns_init_uPipboyConstraintTLX_PowerArmor
 
 // @f4 0x142a91290
 namespace ns_init_uPipboyConstraintTLY {
@@ -718,11 +716,9 @@ SettingT<INISettingCollection> fPipboy3DItemPAScreenPosX("fPipboy3DItemScreenPos
 }   // namespace ns_atexit_fPipboy3DItemPAScreenPosX
 
 // @f4 0x142bd2ce0
-namespace ns_atexit_fPipboy3DItemPAScreenPosY {
 // src: PC_PDB_2019 0x142a8fff0: fPipboy3DItemPAScreenPosY. One definition, two functions: its dynamic initializer 0x142a8fff0 and its atexit
 // destructor 0x142bd2ce0.
 SettingT<INISettingCollection> fPipboy3DItemPAScreenPosY("fPipboy3DItemScreenPosY:Interface", 0.4f);
-}   // namespace ns_atexit_fPipboy3DItemPAScreenPosY
 
 // @f4 0x142bd2d20
 namespace ns_atexit_fPipboy3DItemScale {
@@ -774,11 +770,9 @@ SettingT<INISettingCollection> fPipboyFlickerDurationMax("fPipboyFlickerDuration
 }   // namespace ns_atexit_fPipboyFlickerDurationMax
 
 // @f4 0x142bd2ee0
-namespace ns_atexit_fPipboyFlickerDurationMin {
 // src: PC_PDB_2019 0x142a90370: fPipboyFlickerDurationMin. One definition, two functions: its dynamic initializer 0x142a90370 and its atexit
 // destructor 0x142bd2ee0.
 SettingT<INISettingCollection> fPipboyFlickerDurationMin("fPipboyFlickerDurationMin:Pipboy", 0.1f);
-}   // namespace ns_atexit_fPipboyFlickerDurationMin
 
 // @f4 0x142bd2f20
 namespace ns_atexit_fPipboyFlickerFrequency {
@@ -830,11 +824,9 @@ SettingT<INISettingCollection> fPipboyPulseIntensity("fPipboyPulseIntensity:Pipb
 }   // namespace ns_atexit_fPipboyPulseIntensity
 
 // @f4 0x142bd30e0
-namespace ns_atexit_fPipboyPulseRate {
 // src: PC_PDB_2019 0x142a906f0: fPipboyPulseRate. One definition, two functions: its dynamic initializer 0x142a906f0 and its atexit
 // destructor 0x142bd30e0.
 SettingT<INISettingCollection> fPipboyPulseRate("fPipboyPulseRate:Pipboy", 0.5f);
-}   // namespace ns_atexit_fPipboyPulseRate
 
 // @f4 0x142bd3120
 namespace ns_atexit_fPipboyRotateFollowSpeed {
@@ -886,11 +878,9 @@ SettingT<INISettingCollection> fPipboyScreenEmitIntensityPA("fPipboyScreenEmitIn
 }   // namespace ns_atexit_fPipboyScreenEmitIntensityPA
 
 // @f4 0x142bd32e0
-namespace ns_atexit_fPipboyShudderDuration {
 // src: PC_PDB_2019 0x142a90a70: fPipboyShudderDuration. One definition, two functions: its dynamic initializer 0x142a90a70 and its atexit
 // destructor 0x142bd32e0.
 SettingT<INISettingCollection> fPipboyShudderDuration("fPipboyShudderDuration:Pipboy", 16.0f);
-}   // namespace ns_atexit_fPipboyShudderDuration
 
 // @f4 0x142bd3320
 namespace ns_atexit_fPipboyShudderIntensity {
@@ -942,11 +932,9 @@ SettingT<INISettingCollection> fPipboyVerticalScanDelayMin("fPipboyVerticalScanD
 }   // namespace ns_atexit_fPipboyVerticalScanDelayMin
 
 // @f4 0x142bd34e0
-namespace ns_atexit_fPipboyVerticalScanRate {
 // src: PC_PDB_2019 0x142a90df0: fPipboyVerticalScanRate. One definition, two functions: its dynamic initializer 0x142a90df0 and its atexit
 // destructor 0x142bd34e0.
 SettingT<INISettingCollection> fPipboyVerticalScanRate("fPipboyVerticalScanRate:Pipboy", 0.5f);
-}   // namespace ns_atexit_fPipboyVerticalScanRate
 
 // @f4 0x142bd3630
 namespace ns_atexit_uPipboyConstraintHeight {
@@ -998,8 +986,6 @@ SettingT<INISettingCollection> uPipboyConstraintWidth("uPipboyConstraintWidth:Pi
 }   // namespace ns_atexit_uPipboyConstraintWidth
 
 // @f4 0x142bd37f0
-namespace ns_atexit_uPipboyConstraintWidth_PowerArmor {
 // src: PC_PDB_2019 0x142a913b0: uPipboyConstraintWidth_PowerArmor. One definition, two functions: its dynamic initializer 0x142a913b0 and its atexit
 // destructor 0x142bd37f0.
 SettingT<INISettingCollection> uPipboyConstraintWidth_PowerArmor("uPipboyConstraintWidth_PowerArmor:Pipboy", 555u);
-}   // namespace ns_atexit_uPipboyConstraintWidth_PowerArmor

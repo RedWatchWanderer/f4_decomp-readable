@@ -1842,8 +1842,6 @@ SettingT<INISettingCollection> strPlayerCharacterBehavior1stPGraphName("strPlaye
 }   // namespace ns_atexit_strPlayerCharacterBehavior1stPGraphName
 
 // @f4 0x142bc2750
-namespace ns_atexit_strPlayerCharacterBehavior1stPGraphPathAddition {
 // src: PC_PDB_2019 0x142a6c260: strPlayerCharacterBehavior1stPGraphPathAddition. One definition, two functions: its dynamic initializer 0x142a6c260 and its atexit
 // destructor 0x142bc2750.
 SettingT<INISettingCollection> strPlayerCharacterBehavior1stPGraphPathAddition("strPlayerCharacterBehavior1stPGraphPathAddition:Animation", "_1stPerson\\");
-}   // namespace ns_atexit_strPlayerCharacterBehavior1stPGraphPathAddition

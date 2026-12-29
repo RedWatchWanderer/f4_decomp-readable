@@ -9,7 +9,6 @@
 #include <stdlib.h>
 
 // @f4 0x14292d730
-namespace ns_BSGameStreamUtility_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -20,17 +19,14 @@ void BSGameStreamUtility_dtor(void* self)
 {
     *(void**)self = BSGameStreamUtility_vftable;
 }
-}   // namespace ns_BSGameStreamUtility_dtor
 
 // @f4 0x14292d750
-namespace ns_BSGameStreamUtility_IsChunkInstalled {
 class BSGameStreamUtility;
 
 bool BSGameStreamUtility_IsChunkInstalled(const BSGameStreamUtility*)
 {
     return true;
 }
-}   // namespace ns_BSGameStreamUtility_IsChunkInstalled
 
 // @f4 0x14292d760
 namespace ns_BSGameStreamUtility_doInitialize {
@@ -58,23 +54,19 @@ void BSGameStreamUtility_doInitialize(Object* apThis, unsigned char auiArg1, voi
 }   // namespace ns_BSGameStreamUtility_doInitialize
 
 // @f4 0x14292d790
-namespace ns_BSGameStreamUtility_doDestroy {
 class BSGameStreamUtility;
 
 void BSGameStreamUtility_doDestroy(BSGameStreamUtility*)
 {
 }
-}   // namespace ns_BSGameStreamUtility_doDestroy
 
 // @f4 0x14292d7a0
-namespace ns_BSGameStreamUtility_doGetInstallProgress {
 extern float real_3f800000;
 
 float BSGameStreamUtility_doGetInstallProgress()
 {
     return real_3f800000;
 }
-}   // namespace ns_BSGameStreamUtility_doGetInstallProgress
 
 // @f4 0x14292d7b0
 namespace ns_BSGameStreamUtility_doGetAllGameDataAvailable {

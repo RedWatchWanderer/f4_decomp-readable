@@ -1801,7 +1801,6 @@ BSUserContent& BSUserContent::BSPlatform_BSUserContent_operator_assign(const BSU
 }   // namespace ns_BSPlatform_BSUserContent_operator_assign
 
 // @f4 0x14256e790
-namespace ns_BSPlatform_BSUserContent_ConvertDLC {
 __declspec(dllimport) int __cdecl _stricmp(const char *s1, const char *s2);
 
 extern const char str_automatron[];  // "automatron"
@@ -1833,7 +1832,6 @@ unsigned int __fastcall BSPlatform_BSUserContent_ConvertDLC(BSUserContent *restr
     }
     return result;
 }
-}   // namespace ns_BSPlatform_BSUserContent_ConvertDLC
 
 // @f4 0x14256ec00
 namespace ns_BSPlatform_BSCreation_GetDetailedImageURL {
@@ -3539,7 +3537,6 @@ extern "C" Cls* BSPlatform_BNetImage_operator_assign(Cls* self, Cls* src)
 }   // namespace ns_BSPlatform_BNetImage_operator_assign
 
 // @f4 0x1425703e0
-namespace ns_BSPlatform_BSUserContent_ReleaseNote_operator_assign {
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 
 extern unsigned char str_empty[];
@@ -3560,7 +3557,6 @@ uint64_t BSPlatform_BSUserContent_ReleaseNote_operator_assign(uint64_t arg1, uin
     *reinterpret_cast<uint32_t*>(arg1 + 0x50) = value11;
     return arg1;
 }
-}   // namespace ns_BSPlatform_BSUserContent_ReleaseNote_operator_assign
 
 // @f4 0x142570520
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -3774,12 +3770,10 @@ void BSTArray_ConstructDefaultItems_BNetPlatform()
 }   // namespace ns_BSTArray_ConstructDefaultItems_BNetPlatform
 
 // @f4 0x1425707a0
-namespace ns_BSTArray_ConstructDefaultItems_DLC {
 // Does nothing (an empty override or callback).
 void BSTArray_ConstructDefaultItems_DLC()
 {
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_DLC
 
 // @f4 0x1425707b0
 namespace ns_bnet_VCCS_Price_GetAmount {
@@ -4229,12 +4223,10 @@ uint8_t bnet_VCCS_Price_IsOnSale(const FlagByteView *object)
 }   // namespace ns_bnet_VCCS_Price_IsOnSale
 
 // @f4 0x142570ea0
-namespace ns_bnet_UgcContent_IsPublic {
 uint32_t bnet_UgcContent_IsPublic(const void* self)
 {
     return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x2326);
 }
-}   // namespace ns_bnet_UgcContent_IsPublic
 
 // @f4 0x142570eb0
 namespace ns_bnet_UgcContent_IsPublished {
@@ -4245,12 +4237,10 @@ uint32_t bnet_UgcContent_IsPublished(const void* self)
 }   // namespace ns_bnet_UgcContent_IsPublished
 
 // @f4 0x142570ec0
-namespace ns_bnet_UgcContent_IsSubscribed {
 uint32_t bnet_UgcContent_IsSubscribed(const void* self)
 {
     return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x2325);
 }
-}   // namespace ns_bnet_UgcContent_IsSubscribed
 
 // @f4 0x142570ed0
 namespace ns_bnet_impl_detail_FixedString_IsUsingDynamicBuffer_char_10 {
@@ -4617,7 +4607,6 @@ void BSTArray_Remove_BSStringT(Arr* arr, uint32_t index, uint32_t count) {
 }   // namespace ns_BSTArray_Remove_BSStringT
 
 // @f4 0x142571210
-namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_Remove {
 void BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -4635,7 +4624,6 @@ void BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_Remove(void* storage
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_Remove
 
 // @f4 0x142571270
 namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_Remove {
@@ -5332,12 +5320,10 @@ void* bnet_impl_detail_FixedString_c_str_128_1(StandInStruct* obj)
 }   // namespace ns_bnet_impl_detail_FixedString_c_str_128_1
 
 // @f4 0x142571bb0
-namespace ns_bnet_ArrayView_bnet_VCCS_Price_cbegin {
 __int64 bnet_ArrayView_bnet_VCCS_Price_cbegin(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_bnet_ArrayView_bnet_VCCS_Price_cbegin
 
 // @f4 0x142571bc0
 namespace ns_bnet_impl_FixedVector_cbegin_FixedString_16 {
@@ -5476,7 +5462,6 @@ int64_t * bnet_impl_FixedVector_cend_FixedString_16(int64_t *self)
 }   // namespace ns_bnet_impl_FixedVector_cend_FixedString_16
 
 // @f4 0x142571c60
-namespace ns_bnet_impl_FixedVector_cend_64_40 {
 int64_t * bnet_impl_FixedVector_cend_64_40(int64_t *self)
 
 {
@@ -5490,7 +5475,6 @@ int64_t * bnet_impl_FixedVector_cend_64_40(int64_t *self)
   return self + self[3] * 0xc + 4;
 
 }
-}   // namespace ns_bnet_impl_FixedVector_cend_64_40
 
 // @f4 0x142571c90
 namespace ns_bnet_impl_FixedVector_cend_128_16 {
@@ -5510,7 +5494,6 @@ int64_t * bnet_impl_FixedVector_cend_128_16(int64_t *self)
 }   // namespace ns_bnet_impl_FixedVector_cend_128_16
 
 // @f4 0x142571cc0
-namespace ns_bnet_impl_FixedVector_cend_MediaImage {
 uint64_t bnet_impl_FixedVector_cend_MediaImage(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
@@ -5521,7 +5504,6 @@ uint64_t bnet_impl_FixedVector_cend_MediaImage(uint64_t self)
     }
     return (((value1 * 0x4f0) + 0x20) + self);
 }
-}   // namespace ns_bnet_impl_FixedVector_cend_MediaImage
 
 // @f4 0x142571ce0
 namespace ns_bnet_impl_FixedVector_cend_UgcReleaseNote {
@@ -5576,12 +5558,10 @@ void* bnet_impl_FixedVector_data(StandInStruct* obj)
 }   // namespace ns_bnet_impl_FixedVector_data
 
 // @f4 0x142571d30
-namespace ns_std_vector_data_FixedString_10 {
 __int64 std_vector_data_FixedString_10(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_std_vector_data_FixedString_10
 
 // @f4 0x142571d40
 namespace ns_std_vector_data_FixedString_64 {
@@ -5606,12 +5586,10 @@ uint64_t std_vector_data_FixedString_128(const Object* object)
 }   // namespace ns_std_vector_data_FixedString_128
 
 // @f4 0x142571d60
-namespace ns_std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_data_BSUserContent {
 __int64 std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_data_BSUserContent(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_data_BSUserContent
 
 // @f4 0x142571d70
 namespace ns_std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_data {
@@ -5622,12 +5600,10 @@ __int64 std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_data(c
 }   // namespace ns_std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_data
 
 // @f4 0x142571d80
-namespace ns_std_vector_data_UgcReleaseNote {
 __int64 std_vector_data_UgcReleaseNote(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_std_vector_data_UgcReleaseNote
 
 // @f4 0x142571d90
 namespace ns_std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_data {
@@ -5934,7 +5910,6 @@ void init_DEG_10_BSUserContent()
 }   // namespace ns_init_DEG_10_BSUserContent
 
 // @f4 0x142b40fc0
-namespace ns_init_DEG_120_BSUserContent {
 extern float DEG_1_BSUserContent;
 extern float DEG_120_BSUserContent;
 
@@ -5943,7 +5918,6 @@ void init_DEG_120_BSUserContent()
 {
     DEG_120_BSUserContent = DEG_1_BSUserContent * 120.0f;
 }
-}   // namespace ns_init_DEG_120_BSUserContent
 
 // @f4 0x142b40fe0
 namespace ns_init_DEG_135_BSUserContent {
@@ -5958,7 +5932,6 @@ void init_DEG_135_BSUserContent()
 }   // namespace ns_init_DEG_135_BSUserContent
 
 // @f4 0x142b41000
-namespace ns_init_DEG_150_BSUserContent {
 extern float DEG_1_BSUserContent;
 extern float DEG_150_BSUserContent;
 
@@ -5967,7 +5940,6 @@ void init_DEG_150_BSUserContent()
 {
     DEG_150_BSUserContent = DEG_1_BSUserContent * 150.0f;
 }
-}   // namespace ns_init_DEG_150_BSUserContent
 
 // @f4 0x142b41020
 namespace ns_init_DEG_15_BSUserContent {
@@ -5982,7 +5954,6 @@ void init_DEG_15_BSUserContent()
 }   // namespace ns_init_DEG_15_BSUserContent
 
 // @f4 0x142b41040
-namespace ns_init_DEG_180_BSUserContent {
 extern float DEG_1_BSUserContent;
 extern float DEG_180_BSUserContent;
 
@@ -5991,7 +5962,6 @@ void init_DEG_180_BSUserContent()
 {
     DEG_180_BSUserContent = DEG_1_BSUserContent * 180.0f;
 }
-}   // namespace ns_init_DEG_180_BSUserContent
 
 // @f4 0x142b41060
 namespace ns_init_DEG_1_BSUserContent {
@@ -6006,7 +5976,6 @@ void init_DEG_1_BSUserContent()
 }   // namespace ns_init_DEG_1_BSUserContent
 
 // @f4 0x142b41080
-namespace ns_init_DEG_270_BSUserContent {
 extern float DEG_1_BSUserContent;
 extern float DEG_270_BSUserContent;
 
@@ -6015,7 +5984,6 @@ void init_DEG_270_BSUserContent()
 {
     DEG_270_BSUserContent = DEG_1_BSUserContent * 270.0f;
 }
-}   // namespace ns_init_DEG_270_BSUserContent
 
 // @f4 0x142b410a0
 namespace ns_init_DEG_30_BSUserContent {
@@ -6031,7 +5999,6 @@ void init_DEG_30_BSUserContent()
 }   // namespace ns_init_DEG_30_BSUserContent
 
 // @f4 0x142b410c0
-namespace ns_init_DEG_360_BSUserContent {
 extern float DEG_1_BSUserContent;
 extern float DEG_360_BSUserContent;
 
@@ -6040,7 +6007,6 @@ void init_DEG_360_BSUserContent()
 {
     DEG_360_BSUserContent = DEG_1_BSUserContent * 360.0f;
 }
-}   // namespace ns_init_DEG_360_BSUserContent
 
 // @f4 0x142b410e0
 namespace ns_init_DEG_45_BSUserContent {
@@ -6055,7 +6021,6 @@ void init_DEG_45_BSUserContent()
 }   // namespace ns_init_DEG_45_BSUserContent
 
 // @f4 0x142b41100
-namespace ns_init_DEG_5_BSUserContent {
 extern float DEG_1_BSUserContent;
 extern float DEG_5_BSUserContent;
 
@@ -6064,7 +6029,6 @@ void init_DEG_5_BSUserContent()
 {
     DEG_5_BSUserContent = DEG_1_BSUserContent * 5.0f;
 }
-}   // namespace ns_init_DEG_5_BSUserContent
 
 // @f4 0x142b41120
 namespace ns_init_DEG_60_BSUserContent {
@@ -6079,7 +6043,6 @@ void init_DEG_60_BSUserContent()
 }   // namespace ns_init_DEG_60_BSUserContent
 
 // @f4 0x142b41140
-namespace ns_init_DEG_75_BSUserContent {
 extern float DEG_1_BSUserContent;
 extern float DEG_75_BSUserContent;
 
@@ -6088,7 +6051,6 @@ void init_DEG_75_BSUserContent()
 {
     DEG_75_BSUserContent = DEG_1_BSUserContent * 75.0f;
 }
-}   // namespace ns_init_DEG_75_BSUserContent
 
 // @f4 0x142b41160
 namespace ns_init_DEG_90_BSUserContent {

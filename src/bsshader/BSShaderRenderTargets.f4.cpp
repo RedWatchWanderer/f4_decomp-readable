@@ -17,11 +17,9 @@ SettingT<INIPrefSettingCollection> uPipboyTargetHeight("uPipboyTargetHeight:Disp
 }   // namespace ns_init_uPipboyTargetHeight
 
 // @f4 0x142c0b4b0
-namespace ns_atexit_iShadowMapResolution {
 // src: PC_PDB_2019 0x142b4edc0: iShadowMapResolution. One definition, two functions: its dynamic initializer 0x142b4edc0 and its atexit
 // destructor 0x142c0b4b0.
 SettingT<INIPrefSettingCollection> iShadowMapResolution("iShadowMapResolution:Display", 2048);
-}   // namespace ns_atexit_iShadowMapResolution
 
 // @f4 0x142c0b4f0
 namespace ns_atexit_uPipboyTargetHeight {

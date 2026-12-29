@@ -9,13 +9,11 @@
 #include "shared/hknpQueryFilterData.h"
 
 // @f4 0x14176c2b0
-namespace ns_hknpSetShapeKeyACdDetector_destructCollisionCache {
 // Base implementation: the detector keeps no collision cache of its own.
 // src: PC_PDB_2019 0x14176c2b0
 extern "C" void hknpSetShapeKeyACdDetector_destructCollisionCache()
 {
 }
-}   // namespace ns_hknpSetShapeKeyACdDetector_destructCollisionCache
 
 // @f4 0x14176dbc0
 namespace ns_hkAllocateStack_hknpManifold {
@@ -178,7 +176,6 @@ void hknpGskCollisionCache::_destructCollisionCacheImpl(const hknpSimulationThre
 }   // namespace ns_hknpGskCollisionCache_destructCollisionCacheImpl
 
 // @f4 0x14176df70
-namespace ns_hkBlockStreamBase_RandomAccessConsumer_consume {
 extern void hkBlockStreamBase_RandomAccessConsumer_consumeCurrentBlock(void);
 
 void hkBlockStreamBase_RandomAccessConsumer_consume(int64_t self,int64_t block,uint32_t offset)
@@ -196,7 +193,6 @@ void hkBlockStreamBase_RandomAccessConsumer_consume(int64_t self,int64_t block,u
   *(uint32_t *)(self + 8) = offset;
   return;
 }
-}   // namespace ns_hkBlockStreamBase_RandomAccessConsumer_consume
 
 // @f4 0x14176dfd0
 namespace ns_hknpShapeTagCodec_decode {
@@ -269,7 +265,6 @@ void hknpShapeTagCodec::decodeImpl(const hknpShapeTagPathEntry* shapeTagPath, in
 }   // namespace ns_hknpShapeTagCodec_decodeImpl
 
 // @f4 0x14176e1f0
-namespace ns_hknpModifierManager_getCombinedBodyRootFlags_hknpCompositeCompositeCollisionDetector {
 uint32_t * hknpModifierManager_getCombinedBodyRootFlags_hknpCompositeCompositeCollisionDetector(int64_t argument1,uint32_t *argument2,int64_t argument3,int64_t *argument4, int64_t *argument5)
 {
   *argument2 = *(uint32_t *)(argument3 + 0xc + (uint64_t)*(uint16_t *)(*argument5 + 0x70) * 0x50) |
@@ -277,4 +272,3 @@ uint32_t * hknpModifierManager_getCombinedBodyRootFlags_hknpCompositeCompositeCo
              *(uint32_t *)(*argument5 + 0x40) | *(uint32_t *)(*argument4 + 0x40) | *(uint32_t *)(argument1 + 0x5f0);
   return argument2;
 }
-}   // namespace ns_hknpModifierManager_getCombinedBodyRootFlags_hknpCompositeCompositeCollisionDetector

@@ -22,7 +22,6 @@ bool BSSubBehaviorUtils_IDValidForSubGraphData(const Pair* pair)
 }   // namespace ns_BSSubBehaviorUtils_IDValidForSubGraphData
 
 // @f4 0x1414b0030
-namespace ns_BSSubBehaviorUtils_DoesBehaviorWrap {
 void* BSstristr_BGSModelMaterialSwap(void* object, const char* name);
 
 // src: a string in the executable ("Wrapping"); true when BSstristr_BGSModelMaterialSwap finds that name. Name unknown.
@@ -30,7 +29,6 @@ bool BSSubBehaviorUtils_DoesBehaviorWrap(void* object)
 {
     return BSstristr_BGSModelMaterialSwap(object, "Wrapping") != 0;
 }
-}   // namespace ns_BSSubBehaviorUtils_DoesBehaviorWrap
 
 // @f4 0x1414b0050
 namespace ns_BSStaticStringT_1024_ctor {
@@ -77,7 +75,6 @@ Object* BSStringT_char_1024_FixedLengthMemoryManagementPol_ctor(Object* apThis, 
 }   // namespace ns_BSStringT_char_1024_FixedLengthMemoryManagementPol_ctor
 
 // @f4 0x1414b00b0
-namespace ns_BSCRC32_GenerateCRC_BSSubBehaviorUtils {
 void* BSCRC32_GenerateCRC_char_uint64_ForceCaseMode(void* a, void* b, void* c, void* d, unsigned int e);
 
 // src: reasoned; BSCRC32_GenerateCRC_char_uint64_ForceCaseMode with a zero fifth argument. Name unknown.
@@ -85,10 +82,8 @@ void* BSCRC32_GenerateCRC_BSSubBehaviorUtils(void* a, void* b, void* c, void* d)
 {
     return BSCRC32_GenerateCRC_char_uint64_ForceCaseMode(a, b, c, d, 0);
 }
-}   // namespace ns_BSCRC32_GenerateCRC_BSSubBehaviorUtils
 
 // @f4 0x142adfc10
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSSubBehaviorUtils {
 extern unsigned char EmptyIdentifierSC_BSSubBehaviorUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -96,4 +91,3 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSSubBehaviorUtils()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSSubBehaviorUtils, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSSubBehaviorUtils

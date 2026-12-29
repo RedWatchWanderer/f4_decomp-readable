@@ -36,11 +36,9 @@ void* hkcdDynamicTree_AnisotropicMetric_staticClass()
 }   // namespace ns_hkcdDynamicTree_AnisotropicMetric_staticClass
 
 // @f4 0x141a975f0
-namespace ns_finishLoadedObjecthkcdDynamicTreeAnisotropicMetric {
 void finishLoadedObjecthkcdDynamicTreeAnisotropicMetric()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdDynamicTreeAnisotropicMetric
 
 // @f4 0x141a97600
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeAnisotropicMetric {
@@ -113,13 +111,11 @@ hkcdDynamicTree_CentroidMetric_ctor::hkcdDynamicTree_CentroidMetric_ctor()
 }   // namespace ns_hkcdDynamicTree_CentroidMetric_ctor
 
 // @f4 0x141a97670
-namespace ns_hkcdDynamicTree_AnisotropicMetric_operator_new {
 // src: PC_PDB_2019 0x141a97670  static void* hkcdDynamicTree::CentroidMetric::operator new(unsigned __int64 n, void* p)
 void* hkcdDynamicTree_AnisotropicMetric_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkcdDynamicTree_AnisotropicMetric_operator_new
 
 // @f4 0x141a97680
 namespace ns_hkcdDynamicTree_BalanceMetric_operator_new {
@@ -164,7 +160,6 @@ void hkClassInit_hkcdDynamicTreeAnisotropicMetric()
 }   // namespace ns_init_hkcdDynamicTreeAnisotropicMetricClass
 
 // @f4 0x142ae9830
-namespace ns_init_hkcdDynamicTreeBalanceMetricClass {
 // Havok reflection descriptors.
 struct hkClass;
 struct hkClassEnum;
@@ -184,7 +179,6 @@ void init_hkcdDynamicTreeBalanceMetricClass()
 {
     hkClass_ctor(&hkcdDynamicTreeBalanceMetricClass, "hkcdDynamicTreeBalanceMetric", 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdDynamicTreeBalanceMetricClass
 
 // @f4 0x142ae9890
 namespace ns_init_hkcdDynamicTreeCentroidMetricClass {

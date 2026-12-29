@@ -364,14 +364,12 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_ActivateChoiceListener()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ActivateChoiceListener
 
 // @f4 0x142a6df70
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActivateChoiceListener {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActivateChoiceListener;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActivateChoiceListener(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActivateChoiceListener);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActivateChoiceListener
 
 // @f4 0x142a6df80
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActivateChoiceListener {
@@ -406,7 +404,6 @@ void init_DEG_15_ActivateChoiceListener()
 }   // namespace ns_init_DEG_15_ActivateChoiceListener
 
 // @f4 0x142a6dfc0
-namespace ns_init_DEG_1_ActivateChoiceListener {
 extern float DEG_TO_RAD_ActivateChoiceListener;
 extern float DEG_1_ActivateChoiceListener;
 
@@ -414,7 +411,6 @@ void init_DEG_1_ActivateChoiceListener()
 {
     DEG_1_ActivateChoiceListener = DEG_TO_RAD_ActivateChoiceListener;
 }
-}   // namespace ns_init_DEG_1_ActivateChoiceListener
 
 // @f4 0x142a6dfe0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActivateChoiceListener {
@@ -451,7 +447,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ActivateChoiceListener(
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActivateChoiceListener
 
 // @f4 0x142a6e030
-namespace ns_init_Movement_Constants_fSmallAngleS_ActivateChoiceListener {
 extern float DEG_1_ActivateChoiceListener;
 extern float fSmallAngleS_ActivateChoiceListener;
 
@@ -459,7 +454,6 @@ void init_Movement_Constants_fSmallAngleS_ActivateChoiceListener()
 {
     fSmallAngleS_ActivateChoiceListener = DEG_1_ActivateChoiceListener;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_ActivateChoiceListener
 
 // @f4 0x142a6e050
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActivateChoiceListener {
@@ -505,7 +499,6 @@ void init_bhkConvert_vHk2BSScaleSC_ActivateChoiceListener()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ActivateChoiceListener
 
 // @f4 0x142bc34c0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActivateChoiceListener {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -520,7 +513,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActivateChoiceListener
 
 // @f4 0x142bc3520
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActivateChoiceListener {

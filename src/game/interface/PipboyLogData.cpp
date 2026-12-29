@@ -402,7 +402,6 @@ bool PipboyLogData_lambda_452cde9b_operator_call(unsigned int* apValue, void** a
 }   // namespace ns_PipboyLogData_lambda_452cde9b_operator_call
 
 // @f4 0x140c1e050
-namespace ns_PipboyLogData_lambda_90a71de8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -412,7 +411,6 @@ bool PipboyLogData_lambda_90a71de8_operator_call(unsigned int* apValue, void** a
 		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_PipboyLogData_lambda_90a71de8_operator_call
 
 // @f4 0x140c1e0e0
 namespace ns_PipboyLogData_lambda_91ebde67_operator_call {
@@ -628,7 +626,6 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_PipboyObject_NoOpPr
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_PipboyObject_NoOpPreviousValueFunctor
 
 // @f4 0x140c1e3e0
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_PipboyObject_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_BSFixedString_PipboyObject(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedString_PipboyObject_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -643,7 +640,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_PipboyObject_BSTScatterTableKer
         BSTScatterTableBase_Rehash_BSFixedString_PipboyObject(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_PipboyObject_BSTScatterTableKernel
 
 // @f4 0x140c1e520
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_PipboyObject_ctor {
@@ -1023,7 +1019,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_PipboyObject_BST
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_PipboyObject_BSTScatterTableHeapAllocator
 
 // @f4 0x140c1eb90
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_PipboyObject_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_PipboyObject_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSFixedString_PipboyObject(HashMap* map);
@@ -1037,7 +1032,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_PipboyObject_BSTScatterTableHea
     while (!BSTScatterTableKernel_SetAt_BSFixedString_PipboyObject_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_BSFixedString_PipboyObject(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_PipboyObject_BSTScatterTableHeapAllocator
 
 // @f4 0x142a8fb70
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyLogData {
@@ -1079,7 +1073,6 @@ void InitializeStatArrayFixedString()
 }   // namespace ns_init_PipboyLogData_StatArrayKeySC
 
 // @f4 0x142a8fbc0
-namespace ns_init_PipboyLogData_StatNameKeySC {
 struct BSFixedString;
 extern BSFixedString PipboyLogData_StatNameKeySC;
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
@@ -1092,7 +1085,6 @@ int init_PipboyLogData_StatNameKeySC()
     BSFixedString_ctor_char(&PipboyLogData_StatNameKeySC, "text");
     return atexit_atonexit(atexit_PipboyLogData_StatNameKeySC);
 }
-}   // namespace ns_init_PipboyLogData_StatNameKeySC
 
 // @f4 0x142a8fbf0
 namespace ns_init_PipboyLogData_StatShowIfZeroKeySC {
@@ -1144,7 +1136,6 @@ int init_PipboyLogData_StatValueKeySC()
 }   // namespace ns_init_PipboyLogData_StatValueKeySC
 
 // @f4 0x142a8fc80
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyLogData {
 struct SubgraphIdentifier; // src: PDB 1.10.155
 
 extern SubgraphIdentifier *SubgraphIdentifier_ctor_uint64(void *a1, int a2); // src: PDB 1.10.155
@@ -1154,7 +1145,6 @@ SubgraphIdentifier *init_SubgraphDataUtils_EmptyIdentifierSC_PipboyLogData(void)
 {
     return SubgraphIdentifier_ctor_uint64(&EmptyIdentifierSC_PipboyLogData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyLogData
 
 // @f4 0x142a8fc90
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyLogData {
@@ -1201,13 +1191,11 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyLogData()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyLogData
 
 // @f4 0x142bd2af0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyLogData {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyLogData()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyLogData
 
 // @f4 0x142bd2b00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyLogData {
@@ -1239,14 +1227,12 @@ void atexit_PipboyLogData_StatNameKeySC() { BSFixedString_dtor(&PipboyLogData_St
 }   // namespace ns_atexit_PipboyLogData_StatNameKeySC
 
 // @f4 0x142bd2b30
-namespace ns_atexit_PipboyLogData_StatShowIfZeroKeySC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PipboyLogData_StatShowIfZeroKeySC;
 void BSFixedString_dtor(void *object);
 
 void atexit_PipboyLogData_StatShowIfZeroKeySC() { BSFixedString_dtor(&PipboyLogData_StatShowIfZeroKeySC); }
-}   // namespace ns_atexit_PipboyLogData_StatShowIfZeroKeySC
 
 // @f4 0x142bd2b40
 namespace ns_atexit_PipboyLogData_StatTypeNameKeySC {

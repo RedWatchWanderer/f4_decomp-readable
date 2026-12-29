@@ -689,7 +689,6 @@ void hknpTriggerModifier::manifoldDestroyedCallback(const hknpSimulationThreadCo
 }   // namespace ns_hknpTriggerModifier_manifoldDestroyedCallback
 
 // @f4 0x14177eca0
-namespace ns_hknpTriggerModifier_postContactJacobianSetup {
 extern uint64_t hknpContactJacobianUtil_accessPointEffectiveMass(uint32_t, uint64_t, uint32_t);
 
 void hknpTriggerModifier_postContactJacobianSetup(uint64_t self,int64_t tl,uint64_t solverInfo,uint64_t cdBodyA,uint64_t cdBodyB,uint64_t cache,int * manifold,uint64_t jac)
@@ -707,7 +706,6 @@ void hknpTriggerModifier_postContactJacobianSetup(uint64_t self,int64_t tl,uint6
   }
   return;
 }
-}   // namespace ns_hknpTriggerModifier_postContactJacobianSetup
 
 // @f4 0x14177ed10
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

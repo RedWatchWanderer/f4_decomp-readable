@@ -92,7 +92,6 @@ void notImplementedShapeCast_HeightFieldCaster(hknpCollisionQueryContext* queryC
 }   // namespace ns_notImplementedShapeCast_HeightFieldCaster
 
 // @f4 0x140060f50
-namespace ns_nopShapeCast_HeightFieldCaster {
 struct hknpCollisionQueryContext;
 struct hknpShapeCastQuery;
 struct hknpShapeQueryInfo;
@@ -106,7 +105,6 @@ void nopShapeCast_HeightFieldCaster(hknpCollisionQueryContext* queryContext, con
     const hkTransformf& queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector, hknpCollisionQueryCollector* startCollector)
 {
 }
-}   // namespace ns_nopShapeCast_HeightFieldCaster
 
 // @f4 0x140060f60
 namespace ns_hknpClosestPointFuncs_convexVsConvex_HeightFieldCaster {
@@ -1811,7 +1809,6 @@ bool HeightFieldCaster_lambda_dae7bd69_helper_func_cdecl(Entry **aHandle)
 }   // namespace ns_HeightFieldCaster_lambda_dae7bd69_helper_func_cdecl
 
 // @f4 0x140063420
-namespace ns_HeightFieldCaster_lambda_9a040334_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -1822,7 +1819,6 @@ bool HeightFieldCaster_lambda_9a040334_operator_call(void* context, void* const&
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_HeightFieldCaster_lambda_9a040334_operator_call
 
 // @f4 0x140063440
 namespace ns_HeightFieldCaster_lambda_9a040334_helper_func_cdecl {
@@ -2747,7 +2743,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESObjectCELL_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor
 
 // @f4 0x140063fe0
-namespace ns_BSTBTreePolicy_SetAtImpl_TESObjectREFR_NoOpFunctor {
 class BSObjectRef;
 
 bool BSTBTreePolicy_InsertEntryAtRoot_TESObjectREFR_BSTScrapSet(void* apThis, BSObjectRef* const& arKey, BSObjectRef* const& arValue, void* apFunctor, bool abValue);
@@ -2757,7 +2752,6 @@ bool BSTBTreePolicy_SetAtImpl_TESObjectREFR_NoOpFunctor(void* apThis, BSObjectRe
 {
     return BSTBTreePolicy_InsertEntryAtRoot_TESObjectREFR_BSTScrapSet(apThis, arKey, arValue, apFunctor, false);
 }
-}   // namespace ns_BSTBTreePolicy_SetAtImpl_TESObjectREFR_NoOpFunctor
 
 // @f4 0x140064000
 namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectREFR_NiPointer_BSTScatterTableKernel {
@@ -3202,7 +3196,6 @@ int64_t BSTHashMapBase_ctor_TESObjectREFR_BSTScrapSet(int64_t self)
 }   // namespace ns_BSTHashMapBase_ctor_HeightFieldCaster
 
 // @f4 0x140064940
-namespace ns_BSTScrapSet_TESObjectREFR_ctor_HeightFieldCaster {
 extern void BSTObjectArenaScrapAllocBase_ctor(void);
 extern uint64_t BSTObjectArenaScrapAlloc_Allocate(uint64_t, uint64_t);
 
@@ -3221,7 +3214,6 @@ int64_t BSTScrapSet_TESObjectREFR_ctor_HeightFieldCaster(int64_t self)
   *(int64_t *)(self + 0x10) = allocate;
   return self;
 }
-}   // namespace ns_BSTScrapSet_TESObjectREFR_ctor_HeightFieldCaster
 
 // @f4 0x140064d40
 namespace ns_bhkAutoWorldMark_ctor_bhkWorld {
@@ -4092,7 +4084,6 @@ void BSTScatterTableHeapAllocator_Allocate_TESObjectREFR_NiPointer(uint64_t self
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESObjectREFR_NiPointer
 
 // @f4 0x1400664b0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_TESObjectCELL_BSTSetKeyValuePolicy {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -4106,7 +4097,6 @@ void BSTScatterTableHeapAllocator_Allocate_TESObjectCELL_BSTSetKeyValuePolicy(ui
   MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)((uint64_t)auiCount << 4), (uint64_t)(0), (uint64_t)(0));
   return;
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESObjectCELL_BSTSetKeyValuePolicy
 
 // @f4 0x140066540
 namespace ns_BSTBTreePolicy_ClearImpl_TESObjectREFR_BSTScrapSet {
@@ -4687,7 +4677,6 @@ template class BSTScatterTableDefaultHashPolicy<int>;
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_int_Hash
 
 // @f4 0x140066bc0
-namespace ns_BSTScatterTableDefaultHashPolicy_TESObjectREFR_Hash_HeightFieldCaster {
 // Hashes one 64-bit value and stores the result through the first pointer.
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
@@ -4698,7 +4687,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESObjectREFR_Hash_HeightFieldCaster(v
     BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
     return hash;
 }
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_TESObjectREFR_Hash_HeightFieldCaster
 
 // @f4 0x140066be0
 namespace ns_BSTScatterTableDefaultHashPolicy_TESObjectCELL_Hash_HeightFieldCaster {
@@ -4810,7 +4798,6 @@ void BSTHashMapBase_QContainsKey_BSTBTreePolicy_BSTScrapSet(void* self) { BSTBTr
 }   // namespace ns_BSTHashMapBase_QContainsKey_TESObjectREFR_BSTScrapSet_Entry
 
 // @f4 0x140066df0
-namespace ns_BSTBTreePolicy_QContainsKeyImpl_TESObjectREFR {
 // addr: 0x140066df0
 // src: reasoned PC_PDB_2019 0x140066df0
 bool BSTBTreePolicy_QContainsKeyImpl_TESObjectREFR(const uint8_t* self, const uint64_t* key)
@@ -4834,7 +4821,6 @@ bool BSTBTreePolicy_QContainsKeyImpl_TESObjectREFR(const uint8_t* self, const ui
     }
     return result;
 }
-}   // namespace ns_BSTBTreePolicy_QContainsKeyImpl_TESObjectREFR
 
 // @f4 0x140066fa0
 namespace ns_BSTScatterTableBase_Rehash_TESObjectREFR_NiPointer {
@@ -6899,7 +6885,6 @@ void hkRefPtr_hknpSphereShape_setAndDontIncrementRefCount(RefCountedObject** slo
 }   // namespace ns_hkRefPtr_hknpSphereShape_setAndDontIncrementRefCount
 
 // @f4 0x1429a2e90
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HeightFieldCaster {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HeightFieldCaster();
 int atexit_atonexit(void (*fn)());
 
@@ -6908,7 +6893,6 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HeightFieldCas
 {
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HeightFieldCaster);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HeightFieldCaster
 
 // @f4 0x1429a2ea0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HeightFieldCaster {
@@ -6947,7 +6931,6 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HeightFieldCaster
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HeightFieldCaster
 
 // @f4 0x1429a2ed0
-namespace ns_init_CellsWithHiRes {
 void atexit_CellsWithHiRes();
 int atexit_atonexit(void (*fn)());
 
@@ -6956,7 +6939,6 @@ int init_CellsWithHiRes()
 {
     return atexit_atonexit(atexit_CellsWithHiRes);
 }
-}   // namespace ns_init_CellsWithHiRes
 
 // @f4 0x1429a2ee0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HeightFieldCaster {
@@ -6994,7 +6976,6 @@ void init_fsphereRadC()
 }   // namespace ns_init_fsphereRadC
 
 // @f4 0x1429a2f30
-namespace ns_init_bhkConvert_vBS2HkScaleSC_HeightFieldCaster {
 extern "C" float fBS2HkScaleSC_HeightFieldCaster;
 extern "C" float vBS2HkScaleSC_HeightFieldCaster;
 extern "C" float vBS2HkScaleSC_m128_f32_1_HeightFieldCaster;
@@ -7008,7 +6989,6 @@ void init_bhkConvert_vBS2HkScaleSC_HeightFieldCaster()
     vBS2HkScaleSC_m128_f32_1_HeightFieldCaster = v;
     vBS2HkScaleSC_m128_f32_2_HeightFieldCaster = v;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HeightFieldCaster
 
 // @f4 0x1429a2f60
 namespace ns_init_bhkConvert_vHk2BSScaleSC_HeightFieldCaster {
@@ -7046,13 +7026,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Heigh
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HeightFieldCaster
 
 // @f4 0x142b52a30
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HeightFieldCaster {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HeightFieldCaster()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HeightFieldCaster
 
 // @f4 0x142b52a40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HeightFieldCaster {

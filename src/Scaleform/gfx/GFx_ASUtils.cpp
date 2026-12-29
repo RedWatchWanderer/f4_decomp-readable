@@ -6,7 +6,6 @@
 #include <new>
 
 // @f4 0x1421ae1e0
-namespace ns_Scaleform_GFx_ASUtils_Escape {
 extern unsigned char mask_GFx_ASUtils[];
 void Scaleform_GFx_ASUtils_EscapeWithMask(void*, void*, void*, void*);
 
@@ -14,10 +13,8 @@ void Scaleform_GFx_ASUtils_Escape(void* apArg1, void* apArg2, void* apArg3)
 {
     Scaleform_GFx_ASUtils_EscapeWithMask(apArg1, apArg2, apArg3, mask_GFx_ASUtils);
 }
-}   // namespace ns_Scaleform_GFx_ASUtils_Escape
 
 // @f4 0x1421ae1f0
-namespace ns_Scaleform_GFx_ASUtils_EscapePath {
 extern unsigned char mask_GFx_ASUtils_2[];
 void Scaleform_GFx_ASUtils_EscapeWithMask(void*, void*, void*, void*);
 
@@ -25,7 +22,6 @@ void Scaleform_GFx_ASUtils_EscapePath(void* apArg1, void* apArg2, void* apArg3)
 {
     Scaleform_GFx_ASUtils_EscapeWithMask(apArg1, apArg2, apArg3, mask_GFx_ASUtils_2);
 }
-}   // namespace ns_Scaleform_GFx_ASUtils_EscapePath
 
 // @f4 0x1421ae3c0
 namespace ns_Scaleform_GFx_ASUtils_AS3_Formatter_EscapeWithMask {
@@ -129,7 +125,6 @@ void Scaleform::GFx::ASUtils::AS3::Formatter::EscapeWithMask(const char* psrc, u
 }   // namespace ns_Scaleform_GFx_ASUtils_AS3_Formatter_EscapeWithMask
 
 // @f4 0x1421ae600
-namespace ns_Scaleform_GFx_NumberUtil_IntToString_GFx_ASUtils {
 // src: PC_PDB_2019 0x1421ae600
 char const* Scaleform_GFx_NumberUtil_IntToString(long value, char* destStr, unsigned __int64 destStrSize)
 {
@@ -154,10 +149,8 @@ char const* Scaleform_GFx_NumberUtil_IntToString(long value, char* destStr, unsi
     }
     return result;
 }
-}   // namespace ns_Scaleform_GFx_NumberUtil_IntToString_GFx_ASUtils
 
 // @f4 0x1421ae690
-namespace ns_Scaleform_GFx_NumberUtil_IntToString_int {
 // src: PC_PDB_2019 0x1421ae690
 
 extern char* Scaleform_GFx_NumberUtil_IntToString(unsigned int val, char* buf, unsigned long long size, int radix);
@@ -229,7 +222,6 @@ char* LocalFn(unsigned int val, char* buf, unsigned long long size, int radix) {
         return Scaleform_GFx_NumberUtil_IntToString(val, buf, size, radix);
     }
 }
-}   // namespace ns_Scaleform_GFx_NumberUtil_IntToString_int
 
 // @f4 0x1421ae800
 namespace ns_Scaleform_GFx_NumberUtil_IsNEGATIVE_ZERO {
@@ -285,7 +277,6 @@ namespace Scaleform { namespace GFx { namespace ASUtils
 }   // namespace ns_Scaleform_GFx_ASUtils_IsWhiteSpace
 
 // @f4 0x1421ae880
-namespace ns_Scaleform_GFx_NumberUtil_MAX_VALUE {
 extern uint64_t GFxMAX_VALUE_Bytes;
 
 double Scaleform_GFx_NumberUtil_MAX_VALUE()
@@ -294,7 +285,6 @@ double Scaleform_GFx_NumberUtil_MAX_VALUE()
     memcpy(&result, &GFxMAX_VALUE_Bytes, sizeof(result));
     return result;
 }
-}   // namespace ns_Scaleform_GFx_NumberUtil_MAX_VALUE
 
 // @f4 0x1421ae8a0
 namespace ns_Scaleform_GFx_NumberUtil_MIN_VALUE {
@@ -803,7 +793,6 @@ void Scaleform::GFx::ASUtils::AS3::Formatter::WriteHexWord(unsigned short v)
 }   // namespace ns_Scaleform_GFx_ASUtils_AS3_Formatter_WriteHexWord
 
 // @f4 0x1421af8c0
-namespace ns_Scaleform_GFx_NumberUtil_readDigit {
 int Scaleform_GFx_NumberUtil_readDigit(char c)
 {
     if ((uint8_t)(c - 0x30) <= 9)
@@ -814,4 +803,3 @@ int Scaleform_GFx_NumberUtil_readDigit(char c)
         return c - 0x37;
     return -1;
 }
-}   // namespace ns_Scaleform_GFx_NumberUtil_readDigit

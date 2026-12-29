@@ -405,7 +405,6 @@ void BSStream_Save_uint64(void)
 }   // namespace ns_BSStream_Save_uint64
 
 // @f4 0x141ce01c0
-namespace ns_BSStream_Load_NiBinaryStream {
 void NiStream_Load_NiBinaryStream();
 
 void BSStream_Load_NiBinaryStream(void)
@@ -413,7 +412,6 @@ void BSStream_Load_NiBinaryStream(void)
     NiStream_Load_NiBinaryStream();
     return;
 }
-}   // namespace ns_BSStream_Load_NiBinaryStream
 
 // @f4 0x141ce01d0
 namespace ns_BSStream_Save_NiBinaryStream {
@@ -1557,7 +1555,6 @@ RefCell42a* NiPointer_BSReference_operator_assign(RefCell42a* self, RefCounted42
 }   // namespace ns_NiPointer_BSReference_operator_assign
 
 // @f4 0x141ce1500
-namespace ns_NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1582,7 +1579,6 @@ void* NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_scalar_deleting_dtor(voi
     }
     return self;
 }
-}   // namespace ns_NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_scalar_deleting_dtor
 
 // @f4 0x141ce1570
 namespace ns_NiTPrimitiveArray_NiAVObject_scalar_deleting_dtor {
@@ -1904,7 +1900,6 @@ void* Owner::BSStream_GetObjectReference(const char* key)
 }   // namespace ns_BSStream_GetObjectReference
 
 // @f4 0x141ce19e0
-namespace ns_BSNodeReferences_GetRTTI {
 class NiRTTI;
 class BSNodeReferences;
 extern const NiRTTI BSNodeReferences_ms_RTTI;
@@ -1914,7 +1909,6 @@ const NiRTTI* BSNodeReferences_GetRTTI(const BSNodeReferences*)
 {
     return &BSNodeReferences_ms_RTTI;
 }
-}   // namespace ns_BSNodeReferences_GetRTTI
 
 // @f4 0x141ce19f0
 namespace ns_BSReference_GetRTTI {

@@ -85,7 +85,6 @@ bool BGSBGSNoteBindings_lambda_bc90249a_operator_call(void*, void** handle)
 }   // namespace ns_BGSBGSNoteBindings_lambda_bc90249a_operator_call
 
 // @f4 0x1413b1830
-namespace ns_BGSBGSNoteBindings_lambda_bc90249a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -94,7 +93,6 @@ bool BGSBGSNoteBindings_lambda_bc90249a_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_BGSBGSNoteBindings_lambda_bc90249a_helper_func_cdecl
 
 // @f4 0x142ad7600
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSNoteBindings {
@@ -144,7 +142,6 @@ void init_BSScript_Constants_sSelfVarNameC_BGSBGSNoteBindings()
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSNoteBindings
 
 // @f4 0x142ad7690
-namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSNoteBindings {
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSBGSNoteBindings;
 
@@ -157,7 +154,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSNoteBindings()
     BSFixedString_ctor_char(&sStateVarNameC_BGSBGSNoteBindings, "::State");
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSNoteBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSNoteBindings
 
 // @f4 0x142ad76c0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSNoteBindings {
@@ -195,14 +191,12 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSNoteBindings() { BSFixedSt
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSNoteBindings
 
 // @f4 0x142bf8ca0
-namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSNoteBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sSelfVarNameC_BGSBGSNoteBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSNoteBindings() { BSFixedString_dtor(&sSelfVarNameC_BGSBGSNoteBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSNoteBindings
 
 // @f4 0x142bf8cb0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSNoteBindings {

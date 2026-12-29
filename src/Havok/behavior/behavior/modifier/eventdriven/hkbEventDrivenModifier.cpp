@@ -41,7 +41,6 @@ void* hkbEventDrivenModifier_ctor(Object* apArg1)
 }   // namespace ns_hkbEventDrivenModifier_ctor
 
 // @f4 0x141ed3720
-namespace ns_hkbEventDrivenModifier_ctor_2 {
 extern uint8_t hkbEventDrivenModifier_vftable[];
 extern void hkbModifierWrapper_ctor(void);
 
@@ -56,7 +55,6 @@ uint64_t * hkbEventDrivenModifier_ctor_2(uint64_t *self,int64_t mod)
   self[6] = self[6] | 1;
   return self;
 }
-}   // namespace ns_hkbEventDrivenModifier_ctor_2
 
 // @f4 0x141ed3770
 namespace ns_hkbEventDrivenModifier_activate {
@@ -163,7 +161,6 @@ void hkbEventDrivenModifier::getChildren(int flags, ChildrenInfo& childrenInfo)
 }   // namespace ns_hkbEventDrivenModifier_getChildren
 
 // @f4 0x141ed3870
-namespace ns_hkbEventDrivenModifier_handleEvent {
 extern uint8_t hkbContextConstants_cEventChangedNodeStateFlagC;
 extern void hkbBehaviorGraph_requestUpdateActiveNodes(uint64_t, uint64_t, uint64_t, uint8_t);
 
@@ -197,7 +194,6 @@ void hkbEventDrivenModifier_handleEvent(int64_t self,int64_t *context,int *e)
   *(uint8_t *)(context + 8) = *(uint8_t *)(context + 8) | hkbContextConstants_cEventChangedNodeStateFlagC;
   return;
 }
-}   // namespace ns_hkbEventDrivenModifier_handleEvent
 
 // @f4 0x141ed38f0
 namespace ns_hkbEventDrivenModifier_cloneNode {
@@ -280,7 +276,6 @@ void hkbEventDrivenModifier::modify(const hkbContext& context, hkbGeneratorOutpu
 }   // namespace ns_hkbEventDrivenModifier_modify
 
 // @f4 0x141ed39d0
-namespace ns_hkbEventDrivenModifier_predictiveModify {
 extern void hkbModifierUtils_modify(uint64_t, uint64_t);
 
 void hkbEventDrivenModifier_predictiveModify(int64_t self,uint64_t context)
@@ -291,7 +286,6 @@ void hkbEventDrivenModifier_predictiveModify(int64_t self,uint64_t context)
   hkbModifierUtils_modify((uint64_t)(context), (uint64_t)(*(uint64_t *)&((fields::hkbEventDrivenModifier *)self)->m_modifier_m_pntr));
   return;
 }
-}   // namespace ns_hkbEventDrivenModifier_predictiveModify
 
 // @f4 0x141ed3ab0
 namespace ns_hkbEventDrivenModifier_ctor_hkFinishLoadedObjectFlag {
@@ -359,7 +353,6 @@ void hkbEventDrivenModifier_operator_new(unsigned long long value)
 }   // namespace ns_hkbEventDrivenModifier_operator_new
 
 // @f4 0x141ed3b30
-namespace ns_hkbEventDrivenModifier_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -373,7 +366,6 @@ void hkbEventDrivenModifier_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbEventDrivenModifier_operator_delete
 
 // @f4 0x141ed3b80
 namespace ns_hkbEventDrivenModifier_scalar_deleting_dtor {

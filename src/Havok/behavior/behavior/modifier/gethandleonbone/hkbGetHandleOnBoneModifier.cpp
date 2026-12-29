@@ -56,7 +56,6 @@ hkbGetHandleOnBoneModifier::hkbGetHandleOnBoneModifier()
 }   // namespace ns_hkbGetHandleOnBoneModifier_ctor
 
 // @f4 0x141edd980
-namespace ns_hkbGetHandleOnBoneModifier_ctor_2 {
 extern uint8_t hkbModifier_vftable[];
 extern uint8_t hkbGetHandleOnBoneModifier_vftable[];
 extern void hkStringPtr_ctor_2(uint64_t, uint64_t);
@@ -74,7 +73,6 @@ uint64_t * hkbGetHandleOnBoneModifier_ctor(uint64_t *self,int64_t mod)
   *(uint16_t *)&((fields::hkbGetHandleOnBoneModifier *)self)->m_animationBoneIndex = *(uint16_t *)(mod + 0x6a);
   return self;
 }
-}   // namespace ns_hkbGetHandleOnBoneModifier_ctor_2
 
 // @f4 0x141edd9f0
 namespace ns_hkbGetHandleOnBoneModifier_dtor {
@@ -381,7 +379,6 @@ void target(hkbClipTrigger* self) {
 }   // namespace ns_hkbGetHandleOnBoneModifier_deactivate
 
 // @f4 0x141eddf50
-namespace ns_hkbGetHandleOnBoneModifier_isValid {
 extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 extern uint64_t hkbVariableBindingSet_findBindingByMemberPath(uint64_t, uint64_t);
 
@@ -425,7 +422,6 @@ done:
   }
   return value5;
 }
-}   // namespace ns_hkbGetHandleOnBoneModifier_isValid
 
 // @f4 0x141ede000
 namespace ns_hkbGetHandleOnBoneModifier_cloneNode {
@@ -485,7 +481,6 @@ void* hkbGetHandleOnBoneModifier::operator new(size_t nbytes)
 }   // namespace ns_hkbGetHandleOnBoneModifier_operator_new
 
 // @f4 0x141ede0c0
-namespace ns_hkbGetHandleOnBoneModifier_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -499,7 +494,6 @@ void hkbGetHandleOnBoneModifier_operator_delete(GameObject* object, uint64_t ind
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbGetHandleOnBoneModifier_operator_delete
 
 // @f4 0x141ede110
 namespace ns_hkbGetHandleOnBoneModifier_scalar_deleting_dtor {

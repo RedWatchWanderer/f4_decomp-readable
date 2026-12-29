@@ -1940,11 +1940,9 @@ SettingT<GameSettingCollection> fDefaultMass("fDefaultMass", 1.0f);
 }   // namespace ns_atexit_fDefaultMass
 
 // @f4 0x142b6f670
-namespace ns_atexit_fDefaultStamina {
 // src: PC_PDB_2019 0x1429d7dd0: fDefaultStamina. One definition, two functions: its dynamic initializer 0x1429d7dd0 and its atexit
 // destructor 0x142b6f670.
 SettingT<GameSettingCollection> fDefaultStamina("fDefaultStamina", 50.0f);
-}   // namespace ns_atexit_fDefaultStamina
 
 // @f4 0x142b6f6b0
 namespace ns_atexit_sRaceFactory {

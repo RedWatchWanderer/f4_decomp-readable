@@ -424,7 +424,6 @@ Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_InvalidSWFError_MakeClassTraits
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_InvalidSWFError_MakeClassTraits
 
 // @f4 0x1422d0250
-namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_EOFError_ctor {
 // Base constructor of the object.
 void Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(ConstructedObject* object);
 
@@ -437,7 +436,6 @@ ConstructedObject* Scaleform_GFx_AS3_ClassTraits_fl_errors_EOFError_ctor(Constru
     object->vtable = &Scaleform_GFx_AS3_ClassTraits_fl_errors_EOFError_vftable;
     return object;
 }
-}   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_EOFError_ctor
 
 // @f4 0x1422d0280
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_IOError_ctor {

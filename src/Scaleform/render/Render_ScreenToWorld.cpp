@@ -77,12 +77,10 @@ Matrix4x4::Matrix4x4(float m00, float m01, float m02, float m03,
 }   // namespace ns_Scaleform_Render_Matrix4x4_float_ctor_Render_ScreenToWorld
 
 // @f4 0x14239c8f0
-namespace ns_Scaleform_Render_Matrix4x4_float_operator_cast_float {
 void* Scaleform_Render_Matrix4x4_float_operator_cast_float(void* value)
 {
     return value;
 }
-}   // namespace ns_Scaleform_Render_Matrix4x4_float_operator_cast_float
 
 // @f4 0x14239c900
 namespace ns_Scaleform_Render_Matrix4x4_float_GetInverse {
@@ -326,7 +324,6 @@ template void Matrix4x4<float>::SetInverse(const Matrix4x4<float>& m);
 }   // namespace ns_Scaleform_Render_Matrix4x4_float_SetInverse
 
 // @f4 0x14239d720
-namespace ns_Scaleform_Render_ScreenToWorld_VectorMult {
 void Scaleform_Render_ScreenToWorld_VectorMult(uint64_t self, uint64_t po, uint64_t pa, float x, float y, float z, float w)
 {
     const float value1 = *reinterpret_cast<const float*>(pa);
@@ -351,4 +348,3 @@ void Scaleform_Render_ScreenToWorld_VectorMult(uint64_t self, uint64_t po, uint6
     *reinterpret_cast<float*>(po + 0xc) = ((((x * value16) + (y * value17)) + (z * value18)) + (w * value19));
     return;
 }
-}   // namespace ns_Scaleform_Render_ScreenToWorld_VectorMult

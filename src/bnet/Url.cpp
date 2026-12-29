@@ -348,7 +348,6 @@ void AppendUrlPathSegment(DynFixedString* url, const char* segment)
 }   // namespace ns_bnet_Url_AppendPath
 
 // @f4 0x1426848d0
-namespace ns_bnet_Url_AppendQuery {
 void bnet_impl_StringUtil_PercentEncode_4000_0(void*, void*);
 uint8_t bnet_Url_AppendKey();
 
@@ -360,7 +359,6 @@ void bnet_Url_AppendQuery(void* object, void*, void* object2)
         }
     }
 }
-}   // namespace ns_bnet_Url_AppendQuery
 
 // @f4 0x142684910
 namespace ns_bnet_Url_AppendQuery_QueryArray {

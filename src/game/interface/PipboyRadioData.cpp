@@ -804,13 +804,11 @@ void *PointerIdentity(void *value) { return value; }
 }   // namespace ns_BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy_QKey
 
 // @f4 0x140c4c740
-namespace ns_BSTSetKeyValuePolicy_float_float_QKey {
 // Returns the object itself so callers can use the instance as the result.
 void *BSTSetKeyValuePolicy_float_float_QKey(void *object)
 {
     return object;
 }
-}   // namespace ns_BSTSetKeyValuePolicy_float_float_QKey
 
 // @f4 0x140c4c750
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_float_BSTSetKeyValuePolicy {
@@ -923,14 +921,12 @@ void atexit_PipboyRadioData_StationActiveKeySC() { BSFixedString_dtor(&PipboyRad
 }   // namespace ns_atexit_PipboyRadioData_StationActiveKeySC
 
 // @f4 0x142bd4630
-namespace ns_atexit_PipboyRadioData_StationFrequencyKeySC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PipboyRadioData_StationFrequencyKeySC;
 void BSFixedString_dtor(void *object);
 
 void atexit_PipboyRadioData_StationFrequencyKeySC() { BSFixedString_dtor(&PipboyRadioData_StationFrequencyKeySC); }
-}   // namespace ns_atexit_PipboyRadioData_StationFrequencyKeySC
 
 // @f4 0x142bd4640
 namespace ns_atexit_PipboyRadioData_StationInRangeKeySC {

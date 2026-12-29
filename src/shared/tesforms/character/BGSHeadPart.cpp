@@ -608,7 +608,6 @@ bool BGSHeadPart_GetIsValidForRace_Object::BGSHeadPart_GetIsValidForRace() const
 }   // namespace ns_BGSHeadPart_GetIsValidForRace
 
 // @f4 0x140566c20
-namespace ns_BGSHeadPart_GetMustHeadPartBeUnique {
 // True for the values 1-4, 6, 8 and 9.  src: reasoned name
 // What the values stand for is not known yet.
 bool IsSelectedValue(int value)
@@ -621,7 +620,6 @@ bool IsSelectedValue(int value)
     }
     return result;
 }
-}   // namespace ns_BGSHeadPart_GetMustHeadPartBeUnique
 
 // @f4 0x140566c50
 namespace ns_BGSHeadPart_GetUniqueHeadPartTypeAtIndex {
@@ -652,14 +650,12 @@ unsigned int BGSHeadPart_GetUniqueHeadPartTypeAtIndex(unsigned int auiIndex)
 }   // namespace ns_BGSHeadPart_GetUniqueHeadPartTypeAtIndex
 
 // @f4 0x140566ca0
-namespace ns_BGSHeadPart_QHeadPartTypeName {
 extern void* ppHeadPartTypeNamesA[];
 
 void* BGSHeadPart_QHeadPartTypeName(int32_t index)
 {
     return ppHeadPartTypeNamesA[index];
 }
-}   // namespace ns_BGSHeadPart_QHeadPartTypeName
 
 // @f4 0x140566cc0
 namespace ns_BGSHeadPart_CopyExtraPartsTo {
@@ -690,7 +686,6 @@ unsigned int* BGSHeadPart_lambda_a6354578_ctor(unsigned int* self, const unsigne
 }   // namespace ns_BGSHeadPart_lambda_a6354578_ctor
 
 // @f4 0x140566ce0
-namespace ns_BGSHeadPart_lambda_a6354578_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -703,7 +698,6 @@ bool BGSHeadPart_lambda_a6354578_operator_call(const uint32_t& key, void* const&
     }
     return false;
 }
-}   // namespace ns_BGSHeadPart_lambda_a6354578_operator_call
 
 // @f4 0x140566d60
 namespace ns_BGSHeadPart_lambda_c28c0bbe_operator_call {
@@ -720,7 +714,6 @@ bool BGSHeadPart_lambda_c28c0bbe_operator_call(uint32_t* key, uint64_t* value) {
 }   // namespace ns_BGSHeadPart_lambda_c28c0bbe_operator_call
 
 // @f4 0x140566df0
-namespace ns_BGSHeadPart_lambda_db72b0e8_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -729,7 +722,6 @@ bool BGSHeadPart_lambda_db72b0e8_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_BGSHeadPart_lambda_db72b0e8_operator_call
 
 // @f4 0x140566e10
 namespace ns_BGSHeadPart_lambda_db72b0e8_helper_func_cdecl {
@@ -774,7 +766,6 @@ bool BGSHeadPart_lambda_98e2906a_operator_call(void* unused, Record** recordSlot
 }   // namespace ns_BGSHeadPart_lambda_98e2906a_operator_call
 
 // @f4 0x140566eb0
-namespace ns_BGSHeadPart_lambda_98e2906a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -791,7 +782,6 @@ bool BGSHeadPart_lambda_98e2906a_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_BGSHeadPart_lambda_98e2906a_helper_func_cdecl
 
 // @f4 0x140566f40
 namespace ns_BSTArray_CopyTo_BGSHeadPart {
@@ -1099,7 +1089,6 @@ BGSHeadPartFormFactory* ConcreteObjectFormFactory_BGSHeadPart_ScalarDeletingDest
 }   // namespace ns_ConcreteObjectFormFactory_BGSHeadPart_15_52_5_scalar_deleting_dtor
 
 // @f4 0x1405673c0
-namespace ns_BGSHeadPart_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -1120,7 +1109,6 @@ void* BGSHeadPart_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_BGSHeadPart_scalar_deleting_dtor
 
 // @f4 0x140567420
 namespace ns_TESModelTri_scalar_deleting_dtor {
@@ -1257,7 +1245,6 @@ TESForm* BGSHeadPartFormFactory::Create()
 }   // namespace ns_ConcreteFormFactory_BGSHeadPart_15_Create
 
 // @f4 0x1405675c0
-namespace ns_BGSHeadPart_GetFormEditorID {
 extern const char *BSFixedString_QString(const void *string);
 extern const char str_empty[];
 // src: RTTI for BGSHeadPart, reasoned optional fixed-string name with an empty
@@ -1268,7 +1255,6 @@ const char *GetHeadPartName(const void *part) {
     return BSFixedString_QString(name);
   return str_empty;
 }
-}   // namespace ns_BGSHeadPart_GetFormEditorID
 
 // @f4 0x140567600
 namespace ns_BGSHeadPart_GetFormEditorIDLength {
@@ -1317,14 +1303,12 @@ void* ConcreteFormFactory_BGSHeadPart_15_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_BGSHeadPart_15_GetFormName
 
 // @f4 0x140567630
-namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_GetIndex {
 int64_t BSTArray_BGSHeadPart_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
 {
     int64_t a = *reinterpret_cast<int64_t*>(rdx);
     int64_t b = *reinterpret_cast<int64_t*>(rcx);
     return (a - b) >> 3;
 }
-}   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_GetIndex
 
 // @f4 0x140567640
 namespace ns_ConcreteObjectFormFactory_BGSHeadPart_15_52_5_GetObjectCategory {
@@ -1443,7 +1427,6 @@ void BGSHeadPartPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint3
 }   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140567790
-namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Remove {
 void BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1461,7 +1444,6 @@ void BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Remove(void* storage, uint32_t f
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1405677f0
 namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_RemoveAt {
@@ -1611,7 +1593,6 @@ void init_DEG_15_BGSHeadPart()
 }   // namespace ns_init_DEG_15_BGSHeadPart
 
 // @f4 0x1429d3b30
-namespace ns_init_DEG_1_BGSHeadPart {
 extern float DEG_TO_RAD_BGSHeadPart;
 extern float DEG_1_BGSHeadPart;
 
@@ -1619,7 +1600,6 @@ void init_DEG_1_BGSHeadPart()
 {
     DEG_1_BGSHeadPart = DEG_TO_RAD_BGSHeadPart;
 }
-}   // namespace ns_init_DEG_1_BGSHeadPart
 
 // @f4 0x1429d3b50
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSHeadPart {
@@ -1633,7 +1613,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSHeadPart()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSHeadPart
 
 // @f4 0x1429d3b60
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSHeadPart {
 extern float DEG_15_BGSHeadPart;
 extern float fMaxAngleToConsiderForwardC_BGSHeadPart;
 
@@ -1641,7 +1620,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSHeadPart()
 {
     fMaxAngleToConsiderForwardC_BGSHeadPart = DEG_15_BGSHeadPart;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSHeadPart
 
 // @f4 0x1429d3b80
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSHeadPart {
@@ -1655,7 +1633,6 @@ void init_Movement_Constants_fSmallAngleS_BGSHeadPart()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSHeadPart
 
 // @f4 0x1429d3ba0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSHeadPart {
 extern float DEG_1_BGSHeadPart;
 extern float fSmallAngleSpeedS_BGSHeadPart;
 
@@ -1663,7 +1640,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSHeadPart()
 {
     fSmallAngleSpeedS_BGSHeadPart = DEG_1_BGSHeadPart;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSHeadPart
 
 // @f4 0x1429d3bc0
 namespace ns_init_sHeadPartFactory {

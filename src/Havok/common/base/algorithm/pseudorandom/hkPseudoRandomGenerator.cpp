@@ -11,7 +11,6 @@
 #include "fields/hkPseudoRandomGenerator.h"
 
 // @f4 0x141891cc0
-namespace ns_hkPseudoRandomGenerator_getRandReal01 {
 extern float real_2f800000;
 
 float hkPseudoRandomGenerator_getRandReal01(int64_t self)
@@ -22,7 +21,6 @@ float hkPseudoRandomGenerator_getRandReal01(int64_t self)
   ((fields::hkPseudoRandomGenerator *)self)->m_current = value1;
   return (float)value1 * real_2f800000;
 }
-}   // namespace ns_hkPseudoRandomGenerator_getRandReal01
 
 // @f4 0x141891cf0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

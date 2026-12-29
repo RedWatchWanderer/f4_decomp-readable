@@ -43,14 +43,12 @@ void cleanupLoadedObjecthkbJigglerModifierInternalState(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbJigglerModifierInternalState
 
 // @f4 0x141de4a80
-namespace ns_getVtablehkbJigglerModifierInternalState {
 extern unsigned char hkbJigglerModifierInternalState_vftable[];
 
 void* getVtablehkbJigglerModifierInternalState()
 {
     return hkbJigglerModifierInternalState_vftable;
 }
-}   // namespace ns_getVtablehkbJigglerModifierInternalState
 
 // @f4 0x141de4a90
 namespace ns_hkbJigglerModifierInternalState_ctor {
@@ -169,7 +167,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbJigglerModifierInternalState_scalar_deleting_dtor
 
 // @f4 0x142afd330
-namespace ns_init_hkbJigglerModifierInternalStateClass {
 extern unsigned char hkbJigglerModifierInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbJigglerModifierInternalStateClass[];
@@ -180,7 +177,6 @@ void init_hkbJigglerModifierInternalStateClass()
 {
     hkClass_ctor(hkbJigglerModifierInternalStateClass, "hkbJigglerModifierInternalState", hkReferencedObjectClass_2, 56, 0, 0, 0, 0, hkbJigglerModifierInternalStateClass_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbJigglerModifierInternalStateClass
 
 // @f4 0x142afd3a0
 namespace ns_init_hkbJigglerModifierInternalStateTypeInfo {

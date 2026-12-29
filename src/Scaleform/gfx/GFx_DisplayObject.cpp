@@ -42,7 +42,6 @@ NodePtrStub& NodePtrStub::Scaleform_Ptr_Scaleform_Render_TreeNode_operator_assig
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_TreeNode_operator_assign_TreeContainer
 
 // @f4 0x1421e38b0
-namespace ns_Scaleform_Render_operator_mul_Matrix4x4_Matrix3x4 {
 void Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix3x4(void*);
 
 void* Scaleform_Render_operator_mul_Matrix4x4_Matrix3x4(void* apArg1)
@@ -50,10 +49,8 @@ void* Scaleform_Render_operator_mul_Matrix4x4_Matrix3x4(void* apArg1)
     Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix3x4(apArg1);
     return apArg1;
 }
-}   // namespace ns_Scaleform_Render_operator_mul_Matrix4x4_Matrix3x4
 
 // @f4 0x1421e3920
-namespace ns_Scaleform_Render_Matrix3x4_float_ctor_GFx_DisplayObject {
 void Scaleform_Render_Matrix3x4_float_MultiplyMatrix(void*);
 
 void* Scaleform_Render_Matrix3x4_float_ctor_GFx_DisplayObject(void* apArg1)
@@ -61,7 +58,6 @@ void* Scaleform_Render_Matrix3x4_float_ctor_GFx_DisplayObject(void* apArg1)
     Scaleform_Render_Matrix3x4_float_MultiplyMatrix(apArg1);
     return apArg1;
 }
-}   // namespace ns_Scaleform_Render_Matrix3x4_float_ctor_GFx_DisplayObject
 
 // @f4 0x1421e3ba0
 namespace ns_Scaleform_GFx_DisplayObject_ctor {
@@ -1340,7 +1336,6 @@ void DisplayObjectBase::Clear3D(bool bInherit)
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_Clear3D
 
 // @f4 0x1421e4890
-namespace ns_Scaleform_GFx_DisplayObjectBase_ClearProjectionMatrix3D {
 extern void Scaleform_Render_TreeNode_ClearProjectionMatrix3D(uint64_t);
 extern uint64_t Scaleform_GFx_DisplayObjectBase_GetRenderNode(void);
 
@@ -1352,10 +1347,8 @@ void Scaleform_GFx_DisplayObjectBase_ClearProjectionMatrix3D(void)
   Scaleform_Render_TreeNode_ClearProjectionMatrix3D((uint64_t)(renderNode));
   return;
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjectBase_ClearProjectionMatrix3D
 
 // @f4 0x1421e48b0
-namespace ns_Scaleform_GFx_DisplayObjectBase_ClearViewMatrix3D {
 extern void Scaleform_Render_TreeNode_ClearViewMatrix3D(uint64_t);
 extern uint64_t Scaleform_GFx_DisplayObjectBase_GetRenderNode(void);
 
@@ -1367,7 +1360,6 @@ void Scaleform_GFx_DisplayObjectBase_ClearViewMatrix3D(void)
   Scaleform_Render_TreeNode_ClearViewMatrix3D((uint64_t)(renderNode));
   return;
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjectBase_ClearViewMatrix3D
 
 // @f4 0x1421e5320
 namespace ns_Scaleform_GFx_DisplayObject_CreateNewInstanceName {
@@ -1425,7 +1417,6 @@ ASString* __fastcall DisplayObject::CreateNewInstanceName(ASString* result) cons
 }   // namespace ns_Scaleform_GFx_DisplayObject_CreateNewInstanceName
 
 // @f4 0x1421e5530
-namespace ns_Scaleform_GFx_DisplayObjectBase_DisableBatching {
 extern void Scaleform_Render_ContextImpl_Entry_destroyHelper(uint64_t);
 extern void Scaleform_Render_TreeNode_DisableBatching(uint64_t, uint64_t);
 extern uint64_t Scaleform_GFx_DisplayObjectBase_GetRenderNode(void);
@@ -1449,7 +1440,6 @@ void Scaleform_GFx_DisplayObjectBase_DisableBatching(uint64_t self,uint8_t b)
   }
   return;
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjectBase_DisableBatching
 
 // @f4 0x1421e55e0
 namespace ns_Scaleform_GFx_DisplayObjectBase_EnsureGeomDataCreated {
@@ -1771,13 +1761,11 @@ char const* DisplayObject::GetAbsolutePath(String* ppath) const
 }   // namespace ns_Scaleform_GFx_DisplayObject_GetAbsolutePath
 
 // @f4 0x1421e56f0
-namespace ns_Scaleform_GFx_DisplayObjectBase_GetAcceptAnimMoves {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_DisplayObjectBase_GetAcceptAnimMoves()
 {
     return true;
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetAcceptAnimMoves
 
 // @f4 0x1421e5700
 namespace ns_Scaleform_GFx_DisplayObjectBase_GetActiveBlendMode {
@@ -1948,7 +1936,6 @@ double DisplayObjectBase::GetAlpha() const {
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetAlpha
 
 // @f4 0x1421e57a0
-namespace ns_Scaleform_GFx_DisplayObjectBase_GetBlendMode {
 // src: PC_PDB_2019 0x1421e57a0 (declaration types; members are read and written at byte offsets)
 
 uint8_t* Scaleform_Render_TreeNode_GetState(uint8_t*, int32_t);
@@ -1969,7 +1956,6 @@ int32_t Scaleform_GFx_DisplayObjectBase_GetBlendMode(uint8_t* self)
         return (int32_t)(uint32_t)*(uint8_t*)(self + 0x6c);
     }
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetBlendMode
 
 // @f4 0x1421e5940
 namespace ns_Scaleform_GFx_DisplayObjectBase_GetCacheAsBitmap {
@@ -2034,13 +2020,11 @@ bool DisplayObjectBase::GetCacheAsBitmap() const
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetCacheAsBitmap
 
 // @f4 0x1421e5990
-namespace ns_Scaleform_GFx_DisplayObjectBase_GetContinueAnimationFlag {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_DisplayObjectBase_GetContinueAnimationFlag()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetContinueAnimationFlag
 
 // @f4 0x1421e59a0
 namespace ns_Scaleform_GFx_DisplayObjectBase_GetCxform {
@@ -2138,7 +2122,6 @@ double Scaleform_GFx_DisplayObjectBase_GetFOV(const Scaleform::GFx::DisplayObjec
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetFOV
 
 // @f4 0x1421e5a50
-namespace ns_Scaleform_GFx_DisplayObjectBase_GetFilters {
 extern "C" void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(void* object);
 extern "C" void* Scaleform_Render_TreeNode_GetState(void* object, uint32_t kind);
 extern "C" void* Scaleform_Render_FilterState_GetFilters(void* result);
@@ -2154,10 +2137,8 @@ void* Scaleform_GFx_DisplayObjectBase_GetFilters(void* object)
     }
     return 0;
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetFilters
 
 // @f4 0x1421e5aa0
-namespace ns_Scaleform_Render_TreeNode_GetFilters {
 extern uint64_t Scaleform_Render_TreeNode_GetState(uint64_t, uint64_t);
 extern void Scaleform_Render_FilterState_GetFilters(uint64_t);
 
@@ -2172,7 +2153,6 @@ void Scaleform_Render_TreeNode_GetFilters(uint64_t self)
   Scaleform_Render_FilterState_GetFilters((uint64_t)(state));
   return;
 }
-}   // namespace ns_Scaleform_Render_TreeNode_GetFilters
 
 // @f4 0x1421e5ad0
 namespace ns_Scaleform_GFx_DisplayObjectBase_GetFocalLength {
@@ -2577,7 +2557,6 @@ const Render::Matrix3x4<float>& DisplayObject::GetMatrix3D() const
 }   // namespace ns_Scaleform_GFx_DisplayObject_GetMatrix3D
 
 // @f4 0x1421e5ec0
-namespace ns_Scaleform_GFx_DisplayObjectBase_GetMatrix3D {
 extern uint8_t Scaleform_Render_Matrix3x4_float_Identity[];
 
 uint32_t * Scaleform_GFx_DisplayObjectBase_GetMatrix3D(int64_t self)
@@ -2599,7 +2578,6 @@ uint32_t * Scaleform_GFx_DisplayObjectBase_GetMatrix3D(int64_t self)
   }
   return value2;
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetMatrix3D
 
 // @f4 0x1421e5f20
 namespace ns_Scaleform_GFx_DisplayObject_GetMatrix {
@@ -2662,7 +2640,6 @@ const Render::Matrix2x4<float>& DisplayObject::GetMatrix() const
 }   // namespace ns_Scaleform_GFx_DisplayObject_GetMatrix
 
 // @f4 0x1421e5f90
-namespace ns_Scaleform_GFx_DisplayObjectBase_GetMatrix {
 extern uint8_t Scaleform_Render_Matrix2x4_float_Identity[];
 
 uint32_t * Scaleform_GFx_DisplayObjectBase_GetMatrix(int64_t self)
@@ -2684,7 +2661,6 @@ uint32_t * Scaleform_GFx_DisplayObjectBase_GetMatrix(int64_t self)
   }
   return value2;
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetMatrix
 
 // @f4 0x1421e5ff0
 namespace ns_Scaleform_GFx_DisplayObject_GetMouseX {
@@ -2813,7 +2789,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_DisplayObject_GetMouseX
 
 // @f4 0x1421e60e0
-namespace ns_Scaleform_GFx_DisplayObjectBase_GetMouseX {
 void Scaleform_GFx_NumberUtil_NaN();
 
 void Scaleform_GFx_DisplayObjectBase_GetMouseX(void)
@@ -2821,10 +2796,8 @@ void Scaleform_GFx_DisplayObjectBase_GetMouseX(void)
     Scaleform_GFx_NumberUtil_NaN();
     return;
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetMouseX
 
 // @f4 0x1421e61e0
-namespace ns_Scaleform_GFx_DisplayObjectBase_GetMouseY {
 void Scaleform_GFx_NumberUtil_NaN();
 
 void Scaleform_GFx_DisplayObjectBase_GetMouseY(void)
@@ -2832,7 +2805,6 @@ void Scaleform_GFx_DisplayObjectBase_GetMouseY(void)
     Scaleform_GFx_NumberUtil_NaN();
     return;
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetMouseY
 
 // @f4 0x1421e61f0
 namespace ns_Scaleform_GFx_DisplayObjectBase_GetMovieImpl {
@@ -3981,7 +3953,6 @@ Scaleform::Render::TreeNode* Scaleform::GFx::DisplayObjectBase::GetRenderNode() 
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetRenderNode
 
 // @f4 0x1421e64f0
-namespace ns_Scaleform_GFx_DisplayObjectBase_GetRendererString {
 extern void Scaleform_Render_ContextImpl_Entry_destroyHelper(uint64_t);
 extern uint64_t Scaleform_Render_TreeNode_GetRendererString(uint64_t);
 extern uint64_t Scaleform_GFx_DisplayObjectBase_GetRenderNode(void);
@@ -4006,7 +3977,6 @@ uint64_t Scaleform_GFx_DisplayObjectBase_GetRendererString(void)
   }
   return rendererString;
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetRendererString
 
 // @f4 0x1421e6540
 namespace ns_Scaleform_GFx_DisplayObjectBase_GetRotation {
@@ -4047,7 +4017,6 @@ double DisplayObjectBase::GetRotation() const
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetRotation
 
 // @f4 0x1421e65b0
-namespace ns_Scaleform_GFx_DisplayObjectBase_GetScale9Grid {
 extern void Scaleform_Render_TreeNode_GetScale9Grid(uint64_t, uint64_t);
 extern uint64_t Scaleform_GFx_DisplayObjectBase_GetRenderNode(void);
 
@@ -4059,7 +4028,6 @@ uint64_t Scaleform_GFx_DisplayObjectBase_GetScale9Grid(uint64_t argument1,uint64
   Scaleform_Render_TreeNode_GetScale9Grid((uint64_t)(renderNode), (uint64_t)(argument2));
   return argument2;
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetScale9Grid
 
 // @f4 0x1421e65e0
 namespace ns_Scaleform_GFx_DisplayObjectBase_GetTopMostMouseEntityDef {
@@ -6120,7 +6088,6 @@ bool Scaleform_GFx_DisplayObject_IsAVM1(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_DisplayObject_IsAVM1
 
 // @f4 0x1421e7250
-namespace ns_Scaleform_GFx_DisplayObjectBase_IsAncestor {
 bool Scaleform_GFx_DisplayObjectBase_IsAncestor(int64_t self,int64_t ch)
 {
   int64_t value1;
@@ -6135,7 +6102,6 @@ bool Scaleform_GFx_DisplayObjectBase_IsAncestor(int64_t self,int64_t ch)
   }
   return 1;
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjectBase_IsAncestor
 
 // @f4 0x1421e7280
 namespace ns_Scaleform_GFx_DisplayObjectBase_IsBatchingDisabled {
@@ -6165,13 +6131,11 @@ bool Scaleform_GFx_DisplayObjectBase_IsBatchingDisabled()
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_IsBatchingDisabled
 
 // @f4 0x1421e7300
-namespace ns_Scaleform_GFx_DisplayObjectBase_IsUsedAsMask {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_DisplayObjectBase_IsUsedAsMask()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjectBase_IsUsedAsMask
 
 // @f4 0x1421e7310
 namespace ns_Scaleform_GFx_DisplayObjectBase_IsVerboseAction {
@@ -6258,13 +6222,11 @@ bool Scaleform::GFx::MovieImpl::IsVerboseAction() const
 }   // namespace ns_Scaleform_GFx_MovieImpl_IsVerboseAction
 
 // @f4 0x1421e7360
-namespace ns_Scaleform_GFx_LogBase_IsVerboseActionErrors {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_LogBase_IsVerboseActionErrors()
 {
     return true;
 }
-}   // namespace ns_Scaleform_GFx_LogBase_IsVerboseActionErrors
 
 // @f4 0x1421e7370
 namespace ns_Scaleform_GFx_DisplayObjectBase_IsVerboseActionErrors {
@@ -6400,13 +6362,11 @@ bool Scaleform::GFx::DisplayObject::OnEvent(const EventId& id)
 }   // namespace ns_Scaleform_GFx_DisplayObject_OnEvent
 
 // @f4 0x1421e7a10
-namespace ns_Scaleform_GFx_DisplayObjectBase_OnEvent {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_DisplayObjectBase_OnEvent()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjectBase_OnEvent
 
 // @f4 0x1421e7a20
 namespace ns_Scaleform_GFx_DisplayObject_OnEventLoad {
@@ -6680,13 +6640,11 @@ void DisplayObjectBase::OnEventUnload() {
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_OnEventUnload
 
 // @f4 0x1421e7b40
-namespace ns_Scaleform_GFx_DisplayObjectBase_OnUnloading {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_DisplayObjectBase_OnUnloading()
 {
     return true;
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjectBase_OnUnloading
 
 // @f4 0x1421e7d20
 namespace ns_Scaleform_GFx_DisplayObject_ResetClipDepth {
@@ -7225,11 +7183,9 @@ void DisplayObject::SetAcceptAnimMoves(bool accept)
 }   // namespace ns_Scaleform_GFx_DisplayObject_SetAcceptAnimMoves
 
 // @f4 0x1421e81c0
-namespace ns_Scaleform_GFx_DisplayObjectBase_SetAcceptAnimMoves {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_DisplayObjectBase_SetAcceptAnimMoves() {
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjectBase_SetAcceptAnimMoves
 
 // @f4 0x1421e81d0
 namespace ns_Scaleform_GFx_DisplayObject_SetAcceptAnimMovesFlag {
@@ -7370,7 +7326,6 @@ void Scaleform::GFx::DisplayObjectBase::SetAlpha(double alpha)
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_SetAlpha
 
 // @f4 0x1421e82e0
-namespace ns_Scaleform_GFx_DisplayObjectBase_SetBlendMode {
 extern void Scaleform_Render_TreeNode_SetBlendMode(uint64_t, uint32_t);
 extern uint64_t Scaleform_GFx_DisplayObjectBase_GetRenderNode(void);
 
@@ -7388,7 +7343,6 @@ void Scaleform_GFx_DisplayObjectBase_SetBlendMode(int64_t self,int blend)
   *(uint8_t *)(self + 0x6c) = value1;
   return;
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjectBase_SetBlendMode
 
 // @f4 0x1421e8440
 namespace ns_Scaleform_GFx_DisplayObjectBase_SetCxform {
@@ -7537,11 +7491,9 @@ namespace Scaleform { namespace Render
 }   // namespace ns_Scaleform_Render_TreeNode_SetCxform
 
 // @f4 0x1421e84a0
-namespace ns_Scaleform_GFx_DisplayObjectBase_SetDirtyFlag {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_DisplayObjectBase_SetDirtyFlag() {
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjectBase_SetDirtyFlag
 
 // @f4 0x1421e84b0
 namespace ns_Scaleform_GFx_DisplayObjectBase_SetFOV {
@@ -7624,7 +7576,6 @@ void DisplayObjectBase::SetFOV(double fovdeg)
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_SetFOV
 
 // @f4 0x1421e8580
-namespace ns_Scaleform_GFx_DisplayObjectBase_SetFilters {
 void* Scaleform_Render_TreeNode_SetFilters(void*, void*);
 void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(void*);
 
@@ -7637,7 +7588,6 @@ void Scaleform_GFx_DisplayObjectBase_SetFilters(void* apArg1, void* apArg2)
         Scaleform_Render_TreeNode_SetFilters(result2, apArg2);
     }
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjectBase_SetFilters
 
 // @f4 0x1421e85c0
 namespace ns_Scaleform_GFx_DisplayObjectBase_SetFocalLength {
@@ -8164,7 +8114,6 @@ void Scaleform_GFx_DisplayObject_SetMaskOwner(Object* self, void* value)
 }   // namespace ns_Scaleform_GFx_DisplayObject_SetMaskOwner
 
 // @f4 0x1421e9470
-namespace ns_Scaleform_GFx_DisplayObjectBase_SetMatrix3D {
 extern void Scaleform_Render_ContextImpl_Entry_getWritableData(uint64_t, uint64_t);
 extern void Scaleform_Render_TreeNode_SetMatrix3D(uint64_t, uint64_t);
 extern uint64_t Scaleform_GFx_DisplayObjectBase_GetRenderNode(uint64_t);
@@ -8200,7 +8149,6 @@ void Scaleform_GFx_DisplayObjectBase_SetMatrix3D(int64_t self,uint32_t *m)
   Scaleform_GFx_DisplayObjectBase_UpdateViewAndPerspective((uint64_t)(self));
   return;
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjectBase_SetMatrix3D
 
 // @f4 0x1421e9780
 namespace ns_Scaleform_GFx_DisplayObjectBase_SetMatrix {
@@ -8756,7 +8704,6 @@ namespace Scaleform { namespace GFx
 }   // namespace ns_Scaleform_GFx_CharacterHandle_SetOriginalName
 
 // @f4 0x1421e99b0
-namespace ns_Scaleform_GFx_DisplayObject_SetOriginalName {
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(void*);
 extern uint64_t Scaleform_GFx_DisplayObject_CreateCharacterHandle(uint64_t);
 extern void Scaleform_GFx_DisplayObject_SetName(void);
@@ -8784,7 +8731,6 @@ void Scaleform_GFx_DisplayObject_SetOriginalName(int64_t self,int64_t *name)
   *(int64_t *)(value3 + 0x20) = value2;
   return;
 }
-}   // namespace ns_Scaleform_GFx_DisplayObject_SetOriginalName
 
 // @f4 0x1421e9b80
 namespace ns_Scaleform_GFx_DisplayObjectBase_SetProjectionMatrix3D {
@@ -8968,7 +8914,6 @@ void DisplayObjectBase::SetRendererFloat(float fl)
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_SetRendererFloat
 
 // @f4 0x1421e9cf0
-namespace ns_Scaleform_GFx_DisplayObjectBase_SetRendererString {
 extern void Scaleform_Render_ContextImpl_Entry_destroyHelper(uint64_t);
 extern void Scaleform_Render_TreeNode_SetRendererString(uint64_t, uint64_t);
 extern uint64_t Scaleform_GFx_DisplayObjectBase_GetRenderNode(void);
@@ -8992,10 +8937,8 @@ void Scaleform_GFx_DisplayObjectBase_SetRendererString(uint64_t self,uint64_t st
   }
   return;
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjectBase_SetRendererString
 
 // @f4 0x1421ea080
-namespace ns_Scaleform_GFx_DisplayObjectBase_SetScale9Grid {
 extern void Scaleform_Render_TreeNode_SetScale9Grid(uint64_t, uint64_t);
 extern uint64_t Scaleform_GFx_DisplayObjectBase_GetRenderNode(void);
 
@@ -9007,7 +8950,6 @@ void Scaleform_GFx_DisplayObjectBase_SetScale9Grid(uint64_t self,uint64_t gr)
   Scaleform_Render_TreeNode_SetScale9Grid((uint64_t)(renderNode), (uint64_t)(gr));
   return;
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjectBase_SetScale9Grid
 
 // @f4 0x1421ea810
 namespace ns_Scaleform_GFx_DisplayObjectBase_SetVisibleFlag {

@@ -271,7 +271,6 @@ bool OpenEffect_lambda_9ba729e1_helper_func_cdecl(ManagedObject* const& object)
 }   // namespace ns_OpenEffect_lambda_9ba729e1_helper_func_cdecl
 
 // @f4 0x140c78d40
-namespace ns_OpenEffect_lambda_502f8341_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -281,7 +280,6 @@ bool OpenEffect_lambda_502f8341_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_OpenEffect_lambda_502f8341_operator_call
 
 // @f4 0x140c78d60
 namespace ns_OpenEffect_lambda_502f8341_helper_func_cdecl {
@@ -428,7 +426,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_OpenEffect()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_OpenEffect
 
 // @f4 0x142a97660
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_OpenEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_OpenEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -437,7 +434,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_OpenEffect()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_OpenEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_OpenEffect
 
 // @f4 0x142a97670
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_OpenEffect {
@@ -520,7 +516,6 @@ void init_Movement_Constants_fSmallAngleS_OpenEffect()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_OpenEffect
 
 // @f4 0x142a97730
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_OpenEffect {
 extern float DEG_1_OpenEffect;
 extern float fSmallAngleSpeedS_OpenEffect;
 
@@ -528,7 +523,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_OpenEffect()
 {
     fSmallAngleSpeedS_OpenEffect = DEG_1_OpenEffect;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_OpenEffect
 
 // @f4 0x142a97750
 namespace ns_init_openRegistrar {
@@ -620,10 +614,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_OpenEffect()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_OpenEffect
 
 // @f4 0x142bd5b00
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_OpenEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_OpenEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_OpenEffect

@@ -262,12 +262,10 @@ bool ActionPoints_IsAttackAction(unsigned int value)
 }   // namespace ns_ActionPoints_IsAttackAction
 
 // @f4 0x140699530
-namespace ns_ActionPoints_IsMeleeAttackAction {
 bool ActionPoints_IsMeleeAttackAction(unsigned int value)
 {
     return value <= 0x2u;
 }
-}   // namespace ns_ActionPoints_IsMeleeAttackAction
 
 // @f4 0x140699540
 namespace ns_ActionPoints_lambda_2d731dcd_ctor {
@@ -308,7 +306,6 @@ bool ActionPoints_lambda_6826f20d_operator_call(uint32_t* key, uint64_t* value) 
 }   // namespace ns_ActionPoints_lambda_6826f20d_operator_call
 
 // @f4 0x140699660
-namespace ns_ActionPoints_lambda_beb25cb6_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -317,7 +314,6 @@ bool ActionPoints_lambda_beb25cb6_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_ActionPoints_lambda_beb25cb6_operator_call
 
 // @f4 0x140699680
 namespace ns_ActionPoints_lambda_beb25cb6_helper_func_cdecl {
@@ -394,7 +390,6 @@ void init_DEG_15_ActionPoints()
 }   // namespace ns_init_DEG_15_ActionPoints
 
 // @f4 0x142a54d30
-namespace ns_init_DEG_1_ActionPoints {
 extern float DEG_TO_RAD_ActionPoints;
 extern float DEG_1_ActionPoints;
 
@@ -402,7 +397,6 @@ void init_DEG_1_ActionPoints()
 {
     DEG_1_ActionPoints = DEG_TO_RAD_ActionPoints;
 }
-}   // namespace ns_init_DEG_1_ActionPoints
 
 // @f4 0x142a54d50
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActionPoints {
@@ -439,7 +433,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ActionPoints()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActionPoints
 
 // @f4 0x142a55350
-namespace ns_init_Movement_Constants_fSmallAngleS_ActionPoints {
 extern float DEG_1_ActionPoints;
 extern float fSmallAngleS_ActionPoints;
 
@@ -447,7 +440,6 @@ void init_Movement_Constants_fSmallAngleS_ActionPoints()
 {
     fSmallAngleS_ActionPoints = DEG_1_ActionPoints;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_ActionPoints
 
 // @f4 0x142a55370
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActionPoints {
@@ -491,7 +483,6 @@ void init_bhkConvert_vHk2BSScaleSC_ActionPoints()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ActionPoints
 
 // @f4 0x142bb7b10
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActionPoints {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -510,4 +501,3 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActionPoints

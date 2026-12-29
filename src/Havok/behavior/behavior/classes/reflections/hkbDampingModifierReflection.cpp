@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x141de16b0
-namespace ns_finishLoadedObjecthkbDampingModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbDampingModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +12,6 @@ void finishLoadedObjecthkbDampingModifier(void* apThis)
 	if (apThis)
 		hkbDampingModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbDampingModifier
 
 // @f4 0x141de16d0
 namespace ns_cleanupLoadedObjecthkbDampingModifier {
@@ -45,7 +43,6 @@ void* getVtablehkbDampingModifier()
 }   // namespace ns_getVtablehkbDampingModifier
 
 // @f4 0x142afafe0
-namespace ns_init_hkbDampingModifierClass {
 extern unsigned char hkbDampingModifier_Members[];
 extern const char hkbDampingModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -57,7 +54,6 @@ void init_hkbDampingModifierClass()
 {
     hkClass_ctor(hkbDampingModifierClass, "hkbDampingModifier", hkbModifierClass, 192, 0, 0, 0, 0, hkbDampingModifier_Members, 13, hkbDampingModifier_Default, 0, 0, 1);
 }
-}   // namespace ns_init_hkbDampingModifierClass
 
 // @f4 0x142afb050
 namespace ns_init_hkbDampingModifierTypeInfo {

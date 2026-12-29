@@ -94,15 +94,12 @@ void NiInitOptions_dtor(const Owner* holder)
 }   // namespace ns_NiInitOptions_dtor
 
 // @f4 0x141b3f980
-namespace ns_NiInitOptions_GetAllocator {
 __int64 NiInitOptions_GetAllocator(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_NiInitOptions_GetAllocator
 
 // @f4 0x141b3f990
-namespace ns_NiStandardAllocator_ctor {
 extern const char NiStandardAllocator_vftable[];
 
 DispatchObject* NiStandardAllocator_ctor(DispatchObject* self)
@@ -110,7 +107,6 @@ DispatchObject* NiStandardAllocator_ctor(DispatchObject* self)
     self->dispatch = NiStandardAllocator_vftable;
     return self;
 }
-}   // namespace ns_NiStandardAllocator_ctor
 
 // @f4 0x141b3f9a0
 namespace ns_NiStandardAllocator_dtor {

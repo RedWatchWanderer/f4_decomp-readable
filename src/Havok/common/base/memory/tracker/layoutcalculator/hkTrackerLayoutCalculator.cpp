@@ -92,7 +92,6 @@ void hkTrackerLayoutCalculator::addHandler(const char* name, hkTrackerLayoutHand
 }   // namespace ns_hkTrackerLayoutCalculator_addHandler
 
 // @f4 0x141abcf10
-namespace ns_hkTrackerLayoutCalculator_getLayout {
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern uint64_t hkMapBase_getWithDefault_uint64(uint64_t, uint64_t, uint64_t);
 extern void hkMapBase_insert_uint64(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -111,7 +110,6 @@ int64_t hkTrackerLayoutCalculator_getLayout(int64_t self,uint64_t type)
   }
   return value1;
 }
-}   // namespace ns_hkTrackerLayoutCalculator_getLayout
 
 // @f4 0x141abcf80
 namespace ns_hkTrackerLayoutCalculator_setLayout {
@@ -771,7 +769,6 @@ hkResult hkTrackerLayoutCalculator::calcTypeInfo(const Node* type, hkTrackerLayo
 }   // namespace ns_hkTrackerLayoutCalculator_calcTypeInfo
 
 // @f4 0x141abddb0
-namespace ns_hkTrackerLayoutCalculator_isDerived {
 extern uint64_t hkSubString_operator_eq_char(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkSubString_operator_eq(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkMemoryTracker_findClassDefinition_hkSubString(uint64_t, uint64_t);
@@ -803,7 +800,6 @@ uint8_t * hkTrackerLayoutCalculator_isDerived(uint64_t argument1,uint8_t *argume
   *argument2 = 0;
   return argument2;
 }
-}   // namespace ns_hkTrackerLayoutCalculator_isDerived
 
 // @f4 0x141abe660
 namespace ns_hkTrackerLayoutCalculator_calcBasicAlignment {
@@ -1137,7 +1133,6 @@ void hkTrackerLayoutCalculator::_calcMemberNames(const hkTrackerTypeTreeNode* ty
 }   // namespace ns_hkTrackerLayoutCalculator_calcMemberNames_hkStringBuf
 
 // @f4 0x141abedd0
-namespace ns_concatMemberName {
 extern char str_empty_2;
 extern char str_unknown_i;
 
@@ -1165,10 +1160,8 @@ void concatMemberName(void* str, int value, void* source)
         hkStringBuf_appendPrintf(source, &str_unknown_i, value);
     }
 }
-}   // namespace ns_concatMemberName
 
 // @f4 0x141abee80
-namespace ns_addName {
 // hkString's byte copy (dst, src, n) at 0x1416550a0 (the symbol map names that address memSet).
 void hkString_memCpy(void* apDst, const void* apSrc, int aiBytes);
 
@@ -1183,7 +1176,6 @@ void addName(const hkArray<char, hkContainerHeapAllocator>& arName, hkArray<char
     hkString_memCpy(pDst, arName.begin(), arName.getSize() - 1);
     arPool[arPool.getSize() - 1] = 0;
 }
-}   // namespace ns_addName
 
 // @f4 0x141abf1d0
 namespace ns_hkStorageStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_ctor {
@@ -1211,7 +1203,6 @@ template class hkStringMap<hkTrackerLayoutHandler*, hkContainerHeapAllocator>;
 }   // namespace ns_hkStorageStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_ctor
 
 // @f4 0x141abf1f0
-namespace ns_hkStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_ctor {
 
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(void* pThis, hkStringMapOperations operations);
 
@@ -1220,7 +1211,6 @@ void* hkStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_ctor(void* pTh
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(pThis, hkStringMapOperations());
     return pThis;
 }
-}   // namespace ns_hkStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_ctor
 
 // @f4 0x141abf400
 namespace ns_hkArray_hkMemoryTracker_TypeDefinition_hkContainerHeapAllocator_dtor {
@@ -1323,7 +1313,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkTrackerTypeLayout_Member_hkContainerHeapAllocator_dtor
 
 // @f4 0x141abf550
-namespace ns_hkPointerMap_dtor_hkTrackerTypeLayout {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -1333,10 +1322,8 @@ void hkPointerMap_dtor_hkTrackerTypeLayout(void* apArg1)
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_dtor_hkTrackerTypeLayout
 
 // @f4 0x141abf580
-namespace ns_hkPointerMap_dtor_hkTrackerTypeTreeNode_uint64 {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -1346,7 +1333,6 @@ void hkPointerMap_dtor_hkTrackerTypeTreeNode_uint64(void* apArg1)
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_dtor_hkTrackerTypeTreeNode_uint64
 
 // @f4 0x141abf5b0
 namespace ns_hkRefPtr_hkTrackerTypeTreeCache_dtor {
@@ -1387,7 +1373,6 @@ hkRefPtr::~hkRefPtr() {
 }   // namespace ns_hkRefPtr_hkTrackerTypeTreeCache_dtor
 
 // @f4 0x141abf610
-namespace ns_hkStorageStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_dtor {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void*);
 void hkStorageStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_clear(void*);
 
@@ -1396,7 +1381,6 @@ void hkStorageStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_dtor(voi
     hkStorageStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_clear(apArg1);
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(apArg1);
 }
-}   // namespace ns_hkStorageStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_dtor
 
 // @f4 0x141abf7a0
 namespace ns_hkTrackerArrayLayoutHandler_operator_new {
@@ -1773,7 +1757,6 @@ void hkTrackerTypeLayout_operator_new(unsigned long long value)
 }   // namespace ns_hkTrackerTypeLayout_operator_new
 
 // @f4 0x141abfa10
-namespace ns_hkTrackerArrayLayoutHandler_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1787,10 +1770,8 @@ void hkTrackerArrayLayoutHandler_operator_delete(GameObject* object, uint64_t in
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkTrackerArrayLayoutHandler_operator_delete
 
 // @f4 0x141abfa60
-namespace ns_hkTrackerEnumLayoutHandler_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1804,10 +1785,8 @@ void hkTrackerEnumLayoutHandler_operator_delete(GameObject* object, uint64_t ind
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkTrackerEnumLayoutHandler_operator_delete
 
 // @f4 0x141abfab0
-namespace ns_hkTrackerFlagsLayoutHandler_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1821,10 +1800,8 @@ void hkTrackerFlagsLayoutHandler_operator_delete(GameObject* object, uint64_t in
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkTrackerFlagsLayoutHandler_operator_delete
 
 // @f4 0x141abfb00
-namespace ns_hkTrackerJobQueueDynamicDataLayoutHandler_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1838,10 +1815,8 @@ void hkTrackerJobQueueDynamicDataLayoutHandler_operator_delete(GameObject* objec
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkTrackerJobQueueDynamicDataLayoutHandler_operator_delete
 
 // @f4 0x141abfb50
-namespace ns_hkTrackerJobQueueLayoutHandler_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1855,10 +1830,8 @@ void hkTrackerJobQueueLayoutHandler_operator_delete(GameObject* object, uint64_t
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkTrackerJobQueueLayoutHandler_operator_delete
 
 // @f4 0x141abfba0
-namespace ns_hkTrackerLayoutCalculator_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1872,10 +1845,8 @@ void hkTrackerLayoutCalculator_operator_delete(GameObject* object, uint64_t inde
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkTrackerLayoutCalculator_operator_delete
 
 // @f4 0x141abfbf0
-namespace ns_hkTrackerLayoutHandler_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1889,10 +1860,8 @@ void hkTrackerLayoutHandler_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkTrackerLayoutHandler_operator_delete
 
 // @f4 0x141abfc40
-namespace ns_hkTrackerPadSpuLayoutHandler_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1906,10 +1875,8 @@ void hkTrackerPadSpuLayoutHandler_operator_delete(GameObject* object, uint64_t i
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkTrackerPadSpuLayoutHandler_operator_delete
 
 // @f4 0x141abfc90
-namespace ns_hkTrackerPointerMapLayoutHandler_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1923,10 +1890,8 @@ void hkTrackerPointerMapLayoutHandler_operator_delete(GameObject* object, uint64
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkTrackerPointerMapLayoutHandler_operator_delete
 
 // @f4 0x141abfce0
-namespace ns_hkTrackerQueueLayoutHandler_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1940,10 +1905,8 @@ void hkTrackerQueueLayoutHandler_operator_delete(GameObject* object, uint64_t in
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkTrackerQueueLayoutHandler_operator_delete
 
 // @f4 0x141abfd30
-namespace ns_hkTrackerRefPtrLayoutHandler_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1957,10 +1920,8 @@ void hkTrackerRefPtrLayoutHandler_operator_delete(GameObject* object, uint64_t i
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkTrackerRefPtrLayoutHandler_operator_delete
 
 // @f4 0x141abfd80
-namespace ns_hkTrackerSetLayoutHandler_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1974,10 +1935,8 @@ void hkTrackerSetLayoutHandler_operator_delete(GameObject* object, uint64_t inde
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkTrackerSetLayoutHandler_operator_delete
 
 // @f4 0x141abfdd0
-namespace ns_hkTrackerStringMapLayoutHandler_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1991,10 +1950,8 @@ void hkTrackerStringMapLayoutHandler_operator_delete(GameObject* object, uint64_
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkTrackerStringMapLayoutHandler_operator_delete
 
 // @f4 0x141abfe20
-namespace ns_hkTrackerStringPtrLayoutHandler_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -2008,10 +1965,8 @@ void hkTrackerStringPtrLayoutHandler_operator_delete(GameObject* object, uint64_
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkTrackerStringPtrLayoutHandler_operator_delete
 
 // @f4 0x141abfe70
-namespace ns_hkTrackerTypeLayout_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -2025,7 +1980,6 @@ void hkTrackerTypeLayout_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkTrackerTypeLayout_operator_delete
 
 // @f4 0x141abff00
 namespace ns_hkTrackerArrayLayoutHandler_scalar_deleting_dtor {
@@ -3069,7 +3023,6 @@ const char* hkStorageStringMap_insert_hkTrackerLayoutHandler(StorageStringMap* s
 }   // namespace ns_hkStorageStringMap_insert_hkTrackerLayoutHandler
 
 // @f4 0x141ac0d70
-namespace ns_hkStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_isValid {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
 void* hkStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
@@ -3077,7 +3030,6 @@ void* hkStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_isValid(void* 
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_hkStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_isValid
 
 // @f4 0x141ac0d90
 namespace ns_hkArray_void_hkContainerHeapAllocator_pushBack_hkTrackerLayoutCalculator {

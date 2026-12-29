@@ -28,7 +28,6 @@ void* CombatPathT_StartRequest_CombatSharedPathT_CombatCoveredPath_CombatPathReq
 }   // namespace ns_CombatPathT_StartRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410f1220
-namespace ns_CombatPathT_StartRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
 // src: reasoned name
 
 void* CombatPathRequest_Start_CombatPathingGoalPolicyAvoidThreat(void*, void*);
@@ -37,7 +36,6 @@ void* CombatPathT_StartRequest_CombatSharedPathT_CombatPath_CombatPathRequestGen
 {
     return CombatPathRequest_Start_CombatPathingGoalPolicyAvoidThreat(rcx + 152, rcx);
 }
-}   // namespace ns_CombatPathT_StartRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410f1230
 namespace ns_CombatPathT_StartRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
@@ -52,7 +50,6 @@ void* CombatPathT_StartRequest_CombatCoveredPath_CombatPathRequestGeneric_Combat
 }   // namespace ns_CombatPathT_StartRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410f1240
-namespace ns_CombatPathT_StartRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
 // src: reasoned name
 
 void* CombatPathRequest_Start_CombatPathingGoalPolicyAvoidThreat(void*, void*);
@@ -61,7 +58,6 @@ void* CombatPathT_StartRequest_CombatPath_CombatPathRequestGeneric_CombatPathing
 {
     return CombatPathRequest_Start_CombatPathingGoalPolicyAvoidThreat(rcx + 64, rcx);
 }
-}   // namespace ns_CombatPathT_StartRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410f1250
 namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel {
@@ -413,10 +409,8 @@ template void CombatBehaviorWaitForEventBase<CombatBehaviorWaitForEvent<CombatNe
 }   // namespace ns_CombatBehaviorWaitForEventBase_Update_CombatNewThreatEvent
 
 // @f4 0x1410f1580
-namespace ns_CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextAvoidThreat {
 extern __declspec(thread) void* volatile CombatBehaviorController_pCurrentThread;
 void CreateContextNode_AvoidThreat_SyncThreadSlot() { CombatBehaviorController_pCurrentThread = CombatBehaviorController_pCurrentThread; }
-}   // namespace ns_CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextAvoidThreat
 
 // @f4 0x1410f15b0
 namespace ns_CombatPathT_UpdateDestination_CombatBehaviorAvoidThreat {
@@ -574,11 +568,9 @@ bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAvoidThreat
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAvoidThreat
 
 // @f4 0x1410f1680
-namespace ns_CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAvoidThreat {
 // CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAvoidThreat: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
 bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAvoidThreat(void* self, void* other) { return *(int *)&((fields::CombatBehaviorTreeNode *)other)->uiChildCount == 1; }
-}   // namespace ns_CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAvoidThreat
 
 // @f4 0x1410f1690
 namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorImmediateFallbackSelector {
@@ -600,7 +592,6 @@ bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorImmediateFallbackSe
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorImmediateFallbackSelector
 
 // @f4 0x1410f16a0
-namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatNewThreatEvent {
 class CombatNewThreatEvent;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
@@ -616,7 +607,6 @@ bool CombatBehaviorTreeNodeObjectBase_Validate_CombatNewThreatEvent(CombatBehavi
 {
     return CombatBehaviorBranch_Validate(thread);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatNewThreatEvent
 
 // @f4 0x1410f16b0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreat_Validate {
@@ -636,7 +626,6 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreat_Validate(CombatB
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreat_Validate
 
 // @f4 0x1410f16c0
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreatCover_Validate {
 class CombatBehaviorAvoidThreatCover;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
@@ -650,7 +639,6 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreatCover_Validate(Co
 {
     return CombatBehaviorAction_Validate(thread);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreatCover_Validate
 
 // @f4 0x1410f16d0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThreat_Validate {
@@ -670,7 +658,6 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThreat_Validate(CombatB
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThreat_Validate
 
 // @f4 0x1410f16e0
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorEvadeThreat_Validate {
 class CombatBehaviorEvadeThreat;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
@@ -684,7 +671,6 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorEvadeThreat_Validate(CombatB
 {
     return CombatBehaviorAction_Validate(thread);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorEvadeThreat_Validate
 
 // @f4 0x1410f16f0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorResetResource_Validate {
@@ -725,7 +711,6 @@ void* BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_begin(Source* self, 
 }   // namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_begin
 
 // @f4 0x1410f1720
-namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_end {
 extern "C" uint64_t* BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -739,7 +724,6 @@ extern "C" uint64_t* BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_end(S
 
     return dest;
 }
-}   // namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_end
 
 // @f4 0x142abca50
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorAvoidThreat {
@@ -762,7 +746,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorAvoidThreat
 
 // @f4 0x142abca80
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorAvoidThreat {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -770,7 +753,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorAvoidThreat
 
 // @f4 0x142abca90
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorAvoidThreat {
@@ -784,7 +766,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehavio
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorAvoidThreat
 
 // @f4 0x142abcaa0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorAvoidThreat {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorAvoidThreat();
 
@@ -792,7 +773,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorAvoidThreat);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorAvoidThreat
 
 // @f4 0x142abcab0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorAvoidThreat {
@@ -806,7 +786,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorAvoidThr
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorAvoidThreat
 
 // @f4 0x142abcac0
-namespace ns_init_CombatEventT_CombatNewThreatEvent_uiEventID_CombatBehaviorAvoidThreat {
 extern "C" uint32_t CombatEvent_GenerateEventID_uiEventTypeCounter;
 extern "C" uint32_t CombatEventT_CombatNewThreatEvent_uiEventID;
 
@@ -819,7 +798,6 @@ extern "C" uint32_t init_CombatEventT_CombatNewThreatEvent_uiEventID_CombatBehav
 
     return value;
 }
-}   // namespace ns_init_CombatEventT_CombatNewThreatEvent_uiEventID_CombatBehaviorAvoidThreat
 
 // @f4 0x142abcae0
 namespace ns_init_AvoidThreatTree {
@@ -861,7 +839,6 @@ void init_DEG_15_CombatBehaviorAvoidThreat()
 }   // namespace ns_init_DEG_15_CombatBehaviorAvoidThreat
 
 // @f4 0x142abcb40
-namespace ns_init_DEG_1_CombatBehaviorAvoidThreat {
 extern float DEG_TO_RAD_CombatBehaviorAvoidThreat;
 extern float DEG_1_CombatBehaviorAvoidThreat;
 
@@ -869,7 +846,6 @@ void init_DEG_1_CombatBehaviorAvoidThreat()
 {
     DEG_1_CombatBehaviorAvoidThreat = DEG_TO_RAD_CombatBehaviorAvoidThreat;
 }
-}   // namespace ns_init_DEG_1_CombatBehaviorAvoidThreat
 
 // @f4 0x142abcb60
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorAvoidThreat {
@@ -925,7 +901,6 @@ void init_autoRegisterCombatPathingGoalPolicyAvoidThreat() {
 }   // namespace ns_init_autoRegisterCombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x142abcc10
-namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorAvoidThreat {
 extern float fHk2BSScaleSC_CombatBehaviorAvoidThreat;
 extern float fBS2HkScaleSC_CombatBehaviorAvoidThreat;
 
@@ -934,7 +909,6 @@ void init_bhkConvert_fBS2HkScaleSC_CombatBehaviorAvoidThreat()
 {
     fBS2HkScaleSC_CombatBehaviorAvoidThreat = 1.0f / fHk2BSScaleSC_CombatBehaviorAvoidThreat;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorAvoidThreat
 
 // @f4 0x142abcc30
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorAvoidThreat {
@@ -948,7 +922,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorAvoidThre
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorAvoidThreat
 
 // @f4 0x142abcc50
-namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorAvoidThreat {
 extern float DEG_1_CombatBehaviorAvoidThreat;
 extern float fSmallAngleS_CombatBehaviorAvoidThreat;
 
@@ -956,7 +929,6 @@ void init_Movement_Constants_fSmallAngleS_CombatBehaviorAvoidThreat()
 {
     fSmallAngleS_CombatBehaviorAvoidThreat = DEG_1_CombatBehaviorAvoidThreat;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorAvoidThreat
 
 // @f4 0x142abcc70
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorAvoidThreat {
@@ -970,7 +942,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorAvoidThreat()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorAvoidThreat
 
 // @f4 0x142abcc90
-namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatBehaviorAvoidThreat {
 extern float fBS2HkScaleSC_CombatBehaviorAvoidThreat;
 extern float vBS2HkScaleSC_CombatBehaviorAvoidThreat;
 extern float vBS2HkScaleSC_m128_f32_1_CombatBehaviorAvoidThreat;
@@ -982,7 +953,6 @@ void init_bhkConvert_vBS2HkScaleSC_CombatBehaviorAvoidThreat()
 	vBS2HkScaleSC_m128_f32_1_CombatBehaviorAvoidThreat = fBS2HkScaleSC_CombatBehaviorAvoidThreat;
 	vBS2HkScaleSC_m128_f32_2_CombatBehaviorAvoidThreat = fBS2HkScaleSC_CombatBehaviorAvoidThreat;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatBehaviorAvoidThreat
 
 // @f4 0x142abccc0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorAvoidThreat {
@@ -1000,7 +970,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorAvoidThreat()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorAvoidThreat
 
 // @f4 0x142bebb00
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorAvoidThreat {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1015,7 +984,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorAvoidThreat
 
 // @f4 0x142bebb60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorAvoidThreat {
@@ -1027,13 +995,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorAvoidThreat
 
 // @f4 0x142bebb70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorAvoidThreat {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorAvoidThreat()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorAvoidThreat
 
 // @f4 0x142bebb80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorAvoidThreat {
@@ -1045,14 +1011,12 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorAvoidT
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorAvoidThreat
 
 // @f4 0x142bebb90
-namespace ns_atexit_AvoidThreatTree {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char AvoidThreatTree;
 void CombatBehaviorTree_dtor(void *object);
 
 void atexit_AvoidThreatTree() { CombatBehaviorTree_dtor(&AvoidThreatTree); }
-}   // namespace ns_atexit_AvoidThreatTree
 
 // @f4 0x142bebba0
 namespace ns_atexit_autoRegisterCombatPathingGoalPolicyAvoidThreat {
@@ -1108,14 +1072,12 @@ void atexit_BSTSingletonImplicit_instance_CombatBehaviorContextAvoidThreat()
 }   // namespace ns_atexit_BSTSingletonImplicit_instance_CombatBehaviorContextAvoidThreat
 
 // @f4 0x142bebc40
-namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextAvoidThreat {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextAvoidThreat;
 void BSFixedString_dtor(void *object);
 
 void atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextAvoidThreat() { BSFixedString_dtor(&CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextAvoidThreat); }
-}   // namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextAvoidThreat
 
 // @f4 0x142bebc50
 namespace ns_atexit_CombatBehaviorTreeNodeEvaluateFunction_type_CombatBehaviorContextAvoidThreat {
@@ -1128,14 +1090,12 @@ void atexit_CombatBehaviorTreeNodeEvaluateFunction_type_CombatBehaviorContextAvo
 }   // namespace ns_atexit_CombatBehaviorTreeNodeEvaluateFunction_type_CombatBehaviorContextAvoidThreat
 
 // @f4 0x142bebc60
-namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorImmediateFallbackSelector {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorImmediateFallbackSelector;
 void BSFixedString_dtor(void *object);
 
 void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorImmediateFallbackSelector() { BSFixedString_dtor(&CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorImmediateFallbackSelector); }
-}   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorImmediateFallbackSelector
 
 // @f4 0x142bebc70
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatNewThreatEvent {
@@ -1148,14 +1108,12 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatNewThreatEvent() { BSFix
 }   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatNewThreatEvent
 
 // @f4 0x142bebc80
-namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAvoidThreat {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAvoidThreat;
 void BSFixedString_dtor(void *object);
 
 void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAvoidThreat() { BSFixedString_dtor(&CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAvoidThreat); }
-}   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAvoidThreat
 
 // @f4 0x142bebc90
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAvoidThreatCover {
@@ -1168,14 +1126,12 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAvoidThreatCover
 }   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAvoidThreatCover
 
 // @f4 0x142bebca0
-namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorDodgeThreat {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorDodgeThreat;
 void BSFixedString_dtor(void *object);
 
 void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorDodgeThreat() { BSFixedString_dtor(&CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorDodgeThreat); }
-}   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorDodgeThreat
 
 // @f4 0x142bebcb0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorEvadeThreat {
@@ -1188,11 +1144,9 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorEvadeThreat() { 
 }   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorEvadeThreat
 
 // @f4 0x142bebcc0
-namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorResetResource {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorResetResource;
 void BSFixedString_dtor(void *object);
 
 void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorResetResource() { BSFixedString_dtor(&CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorResetResource); }
-}   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorResetResource

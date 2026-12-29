@@ -2392,11 +2392,9 @@ SettingT<INISettingCollection> uRadRadiationSoundFadeMS("uRadRadiationSoundFadeM
 }   // namespace ns_init_uRadRadiationSoundFadeMS
 
 // @f4 0x142a812f0
-namespace ns_init_uRadWarningDisplayTimeMS {
 // src: PC_PDB_2019 0x142a812f0: uRadWarningDisplayTimeMS. One definition, two functions: its dynamic initializer 0x142a812f0 and its atexit
 // destructor 0x142bcaf00.
 SettingT<INISettingCollection> uRadWarningDisplayTimeMS("uRadWarningDisplayTimeMS:Interface", 1000u);
-}   // namespace ns_init_uRadWarningDisplayTimeMS
 
 // @f4 0x142a81350
 namespace ns_init_uRadiationSoundDurationMS {
@@ -2420,11 +2418,9 @@ SettingT<INISettingCollection> fPowerArmorEnvironmentalRadsMultiplier("fPowerArm
 }   // namespace ns_atexit_fPowerArmorEnvironmentalRadsMultiplier
 
 // @f4 0x142bcae80
-namespace ns_atexit_uInstantRadiationDisplayDurationMS {
 // src: PC_PDB_2019 0x142a81230: uInstantRadiationDisplayDurationMS. One definition, two functions: its dynamic initializer 0x142a81230 and its atexit
 // destructor 0x142bcae80.
 SettingT<INISettingCollection> uInstantRadiationDisplayDurationMS("uInstantRadiationDisplayDurationMS:Interface", 1000u);
-}   // namespace ns_atexit_uInstantRadiationDisplayDurationMS
 
 // @f4 0x142bcaec0
 namespace ns_atexit_uRadRadiationSoundFadeMS {

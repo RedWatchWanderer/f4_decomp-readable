@@ -516,7 +516,6 @@ void TESForm_InitItemT_BGSReverbParameters_BGSAcousticSpace(void* a, void* b, vo
 }   // namespace ns_TESForm_InitItemT_BGSReverbParameters_BGSAcousticSpace
 
 // @f4 0x14049ee50
-namespace ns_TESForm_InitItemT_BGSReverbParameters_BGSAcousticSpace_2 {
 void TESForm_InitItemTT_BGSReverbParameters();
 
 void TESForm_InitItemT_BGSReverbParameters_BGSAcousticSpace_2(void)
@@ -524,7 +523,6 @@ void TESForm_InitItemT_BGSReverbParameters_BGSAcousticSpace_2(void)
     TESForm_InitItemTT_BGSReverbParameters();
     return;
 }
-}   // namespace ns_TESForm_InitItemT_BGSReverbParameters_BGSAcousticSpace_2
 
 // @f4 0x14049ee60
 namespace ns_TESForm_InitItemT_TESRegion_BGSAcousticSpace {
@@ -542,7 +540,6 @@ void TESForm_InitItemT_TESRegion_BGSAcousticSpace(void* rcx, void* rdx, void* r8
 }   // namespace ns_TESForm_InitItemT_TESRegion_BGSAcousticSpace
 
 // @f4 0x14049ee80
-namespace ns_TESForm_InitItemT_TESRegion_BGSAcousticSpace_2 {
 void TESForm_InitItemTT_TESRegion_TESForm_DefaultFormIDResolver_TESRegion();
 
 void TESForm_InitItemT_TESRegion_BGSAcousticSpace_2(void)
@@ -550,7 +547,6 @@ void TESForm_InitItemT_TESRegion_BGSAcousticSpace_2(void)
     TESForm_InitItemTT_TESRegion_TESForm_DefaultFormIDResolver_TESRegion();
     return;
 }
-}   // namespace ns_TESForm_InitItemT_TESRegion_BGSAcousticSpace_2
 
 // @f4 0x14049ee90
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -914,7 +910,6 @@ void* ConcreteFormFactory_BGSAcousticSpace_19_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_BGSAcousticSpace_19_GetFormName
 
 // @f4 0x14049f2b0
-namespace ns_ConcreteObjectFormFactory_BGSAcousticSpace_19_64_8_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -923,7 +918,6 @@ OBJECT_CATEGORY_TYPE GetBGSAcousticSpaceFactoryObjectCategory(const IFormFactory
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSAcousticSpace_19_64_8_GetObjectCategory
 
 // @f4 0x14049f2c0
 namespace ns_ConcreteObjectFormFactory_BGSAcousticSpace_19_64_8_GetObjectName {

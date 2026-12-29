@@ -313,7 +313,6 @@ int init_NVHBAO_eDepthClampMode()
 }   // namespace ns_init_NVHBAO_eDepthClampMode
 
 // @f4 0x142af65f0
-namespace ns_init_BSGraphics_gRenderer {
 extern uint64_t BSGraphics_pData;
 extern volatile uint64_t BSGraphics_pDefaultContext;
 extern uint64_t BSGraphics_gRenderer_Data_pShadowState;
@@ -372,10 +371,8 @@ void init_BSGraphics_gRenderer(void)
     BSGraphics_gRenderer_Data_pDepthStencilTargetsA_0_pTexture = 0;
     atexit_atonexit((void*)&atexit_BSGraphics_gRenderer);
 }
-}   // namespace ns_init_BSGraphics_gRenderer
 
 // @f4 0x142af66e0
-namespace ns_init_BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA {
 extern unsigned char BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA_0_TexCoordTransform_b[];
 
 void init_BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA()
@@ -389,7 +386,6 @@ void init_BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA()
         loopValue2 = loopValue2 + 0x38;
     } while (static_cast<int32_t>(loopValue1) >= 0);
 }
-}   // namespace ns_init_BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA
 
 // @f4 0x142af6710
 namespace ns_init_BSGraphics_pAlphaTestZPrePassDrawDataA {
@@ -399,7 +395,6 @@ void ClearSlotTable() { Slot48* p = BSGraphics_pAlphaTestZPrePassDrawDataA_0_pAl
 }   // namespace ns_init_BSGraphics_pAlphaTestZPrePassDrawDataA
 
 // @f4 0x142af6740
-namespace ns_init_BSGraphics_pFPAlphaTestZPrePassDrawDataA {
 extern unsigned char BSGraphics_pFPAlphaTestZPrePassDrawDataA_0_TexCoordTransform_b[];
 
 void init_BSGraphics_pFPAlphaTestZPrePassDrawDataA()
@@ -413,7 +408,6 @@ void init_BSGraphics_pFPAlphaTestZPrePassDrawDataA()
         loopValue2 = loopValue2 + 0x48;
     } while (static_cast<int32_t>(loopValue1) >= 0);
 }
-}   // namespace ns_init_BSGraphics_pFPAlphaTestZPrePassDrawDataA
 
 // @f4 0x142af6770
 namespace ns_init_BSGraphics_strShaderIDPath {
@@ -453,16 +447,13 @@ int init_BSGraphics_strShaderIDPath()
 }   // namespace ns_init_BSGraphics_strShaderIDPath
 
 // @f4 0x142bfec70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSGraphicsRenderer {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSGraphicsRenderer()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSGraphicsRenderer
 
 // @f4 0x142bfec80
-namespace ns_atexit_BSGraphics_InputLayoutLock {
 struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(_RTL_CRITICAL_SECTION*);
 extern _RTL_CRITICAL_SECTION BSGraphics_InputLayoutLock;
@@ -471,10 +462,8 @@ void atexit_BSGraphics_InputLayoutLock()
 {
     DeleteCriticalSection(&BSGraphics_InputLayoutLock);
 }
-}   // namespace ns_atexit_BSGraphics_InputLayoutLock
 
 // @f4 0x142bfec90
-namespace ns_atexit_NVHBAO_bBackgroundAOEnable {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 extern SettingT<INIPrefSettingCollection> NVHBAO_bBackgroundAOEnable;
@@ -483,10 +472,8 @@ void atexit_NVHBAO_bBackgroundAOEnable()
 {
     NVHBAO_bBackgroundAOEnable.~SettingT<INIPrefSettingCollection>();
 }
-}   // namespace ns_atexit_NVHBAO_bBackgroundAOEnable
 
 // @f4 0x142bfece0
-namespace ns_atexit_NVHBAO_bBlurEnable {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 extern SettingT<INIPrefSettingCollection> NVHBAO_bBlurEnable;
@@ -495,10 +482,8 @@ void atexit_NVHBAO_bBlurEnable()
 {
     NVHBAO_bBlurEnable.~SettingT<INIPrefSettingCollection>();
 }
-}   // namespace ns_atexit_NVHBAO_bBlurEnable
 
 // @f4 0x142bfed30
-namespace ns_atexit_NVHBAO_bBlurSharpnessProfileEnable {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 extern SettingT<INIPrefSettingCollection> NVHBAO_bBlurSharpnessProfileEnable;
@@ -507,10 +492,8 @@ void atexit_NVHBAO_bBlurSharpnessProfileEnable()
 {
     NVHBAO_bBlurSharpnessProfileEnable.~SettingT<INIPrefSettingCollection>();
 }
-}   // namespace ns_atexit_NVHBAO_bBlurSharpnessProfileEnable
 
 // @f4 0x142bfed80
-namespace ns_atexit_NVHBAO_bDepthThresholdEnable {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 extern SettingT<INIPrefSettingCollection> NVHBAO_bDepthThresholdEnable;
@@ -519,10 +502,8 @@ void atexit_NVHBAO_bDepthThresholdEnable()
 {
     NVHBAO_bDepthThresholdEnable.~SettingT<INIPrefSettingCollection>();
 }
-}   // namespace ns_atexit_NVHBAO_bDepthThresholdEnable
 
 // @f4 0x142bfedd0
-namespace ns_atexit_NVHBAO_bEnable {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 extern SettingT<INIPrefSettingCollection> NVHBAO_bEnable;
@@ -531,10 +512,8 @@ void atexit_NVHBAO_bEnable()
 {
     NVHBAO_bEnable.~SettingT<INIPrefSettingCollection>();
 }
-}   // namespace ns_atexit_NVHBAO_bEnable
 
 // @f4 0x142bfee20
-namespace ns_atexit_BSGraphics_bShaderCache {
 // src: placeholder name atexit_BSGraphics_bShaderCache (dynamic atexit destructor of an INI setting; PC_PDB_2019 0x142bfee20)
 
 extern SettingT<INISettingCollection> BSGraphics_bShaderCache;
@@ -543,10 +522,8 @@ void atexit_BSGraphics_bShaderCache()
 {
     BSGraphics_bShaderCache.~SettingT();
 }
-}   // namespace ns_atexit_BSGraphics_bShaderCache
 
 // @f4 0x142bfee70
-namespace ns_atexit_NVHBAO_eBlurRadius {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 extern SettingT<INIPrefSettingCollection> NVHBAO_eBlurRadius;
@@ -555,10 +532,8 @@ void atexit_NVHBAO_eBlurRadius()
 {
     NVHBAO_eBlurRadius.~SettingT<INIPrefSettingCollection>();
 }
-}   // namespace ns_atexit_NVHBAO_eBlurRadius
 
 // @f4 0x142bfeec0
-namespace ns_atexit_NVHBAO_eDepthClampMode {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 extern SettingT<INIPrefSettingCollection> NVHBAO_eDepthClampMode;
@@ -567,10 +542,8 @@ void atexit_NVHBAO_eDepthClampMode()
 {
     NVHBAO_eDepthClampMode.~SettingT<INIPrefSettingCollection>();
 }
-}   // namespace ns_atexit_NVHBAO_eDepthClampMode
 
 // @f4 0x142bfef10
-namespace ns_atexit_NVHBAO_fBackgroundAOViewDepth {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 extern SettingT<INIPrefSettingCollection> NVHBAO_fBackgroundAOViewDepth;
@@ -579,10 +552,8 @@ void atexit_NVHBAO_fBackgroundAOViewDepth()
 {
     NVHBAO_fBackgroundAOViewDepth.~SettingT<INIPrefSettingCollection>();
 }
-}   // namespace ns_atexit_NVHBAO_fBackgroundAOViewDepth
 
 // @f4 0x142bfef60
-namespace ns_atexit_NVHBAO_fBias {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 extern SettingT<INIPrefSettingCollection> NVHBAO_fBias;
@@ -591,10 +562,8 @@ void atexit_NVHBAO_fBias()
 {
     NVHBAO_fBias.~SettingT<INIPrefSettingCollection>();
 }
-}   // namespace ns_atexit_NVHBAO_fBias
 
 // @f4 0x142bfefb0
-namespace ns_atexit_NVHBAO_fBlurSharpness {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 extern SettingT<INIPrefSettingCollection> NVHBAO_fBlurSharpness;
@@ -603,10 +572,8 @@ void atexit_NVHBAO_fBlurSharpness()
 {
     NVHBAO_fBlurSharpness.~SettingT<INIPrefSettingCollection>();
 }
-}   // namespace ns_atexit_NVHBAO_fBlurSharpness
 
 // @f4 0x142bff000
-namespace ns_atexit_NVHBAO_fBlurSharpnessProfileBackgroundViewDepth {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 extern SettingT<INIPrefSettingCollection> NVHBAO_fBlurSharpnessProfileBackgroundViewDepth;
@@ -615,10 +582,8 @@ void atexit_NVHBAO_fBlurSharpnessProfileBackgroundViewDepth()
 {
     NVHBAO_fBlurSharpnessProfileBackgroundViewDepth.~SettingT<INIPrefSettingCollection>();
 }
-}   // namespace ns_atexit_NVHBAO_fBlurSharpnessProfileBackgroundViewDepth
 
 // @f4 0x142bff050
-namespace ns_atexit_NVHBAO_fBlurSharpnessProfileForegroundSharpnessScale {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 extern SettingT<INIPrefSettingCollection> NVHBAO_fBlurSharpnessProfileForegroundSharpnessScale;
@@ -627,10 +592,8 @@ void atexit_NVHBAO_fBlurSharpnessProfileForegroundSharpnessScale()
 {
     NVHBAO_fBlurSharpnessProfileForegroundSharpnessScale.~SettingT<INIPrefSettingCollection>();
 }
-}   // namespace ns_atexit_NVHBAO_fBlurSharpnessProfileForegroundSharpnessScale
 
 // @f4 0x142bff0a0
-namespace ns_atexit_NVHBAO_fBlurSharpnessProfileForegroundViewDepth {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 extern SettingT<INIPrefSettingCollection> NVHBAO_fBlurSharpnessProfileForegroundViewDepth;
@@ -639,10 +602,8 @@ void atexit_NVHBAO_fBlurSharpnessProfileForegroundViewDepth()
 {
     NVHBAO_fBlurSharpnessProfileForegroundViewDepth.~SettingT<INIPrefSettingCollection>();
 }
-}   // namespace ns_atexit_NVHBAO_fBlurSharpnessProfileForegroundViewDepth
 
 // @f4 0x142bff0f0
-namespace ns_atexit_NVHBAO_fCoarseAO {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 extern SettingT<INIPrefSettingCollection> NVHBAO_fCoarseAO;
@@ -651,10 +612,8 @@ void atexit_NVHBAO_fCoarseAO()
 {
     NVHBAO_fCoarseAO.~SettingT<INIPrefSettingCollection>();
 }
-}   // namespace ns_atexit_NVHBAO_fCoarseAO
 
 // @f4 0x142bff140
-namespace ns_atexit_NVHBAO_fDepthThresholdMaxViewDepth {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 extern SettingT<INIPrefSettingCollection> NVHBAO_fDepthThresholdMaxViewDepth;
@@ -663,10 +622,8 @@ void atexit_NVHBAO_fDepthThresholdMaxViewDepth()
 {
     NVHBAO_fDepthThresholdMaxViewDepth.~SettingT<INIPrefSettingCollection>();
 }
-}   // namespace ns_atexit_NVHBAO_fDepthThresholdMaxViewDepth
 
 // @f4 0x142bff190
-namespace ns_atexit_NVHBAO_fDepthThresholdSharpness {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 extern SettingT<INIPrefSettingCollection> NVHBAO_fDepthThresholdSharpness;
@@ -675,10 +632,8 @@ void atexit_NVHBAO_fDepthThresholdSharpness()
 {
     NVHBAO_fDepthThresholdSharpness.~SettingT<INIPrefSettingCollection>();
 }
-}   // namespace ns_atexit_NVHBAO_fDepthThresholdSharpness
 
 // @f4 0x142bff1e0
-namespace ns_atexit_NVHBAO_fDetailAO {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 extern SettingT<INIPrefSettingCollection> NVHBAO_fDetailAO;
@@ -687,10 +642,8 @@ void atexit_NVHBAO_fDetailAO()
 {
     NVHBAO_fDetailAO.~SettingT<INIPrefSettingCollection>();
 }
-}   // namespace ns_atexit_NVHBAO_fDetailAO
 
 // @f4 0x142bff230
-namespace ns_atexit_NVHBAO_fPowerExponent {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 extern SettingT<INIPrefSettingCollection> NVHBAO_fPowerExponent;
@@ -699,10 +652,8 @@ void atexit_NVHBAO_fPowerExponent()
 {
     NVHBAO_fPowerExponent.~SettingT<INIPrefSettingCollection>();
 }
-}   // namespace ns_atexit_NVHBAO_fPowerExponent
 
 // @f4 0x142bff280
-namespace ns_atexit_NVHBAO_fRadius {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 extern SettingT<INIPrefSettingCollection> NVHBAO_fRadius;
@@ -711,7 +662,6 @@ void atexit_NVHBAO_fRadius()
 {
     NVHBAO_fRadius.~SettingT<INIPrefSettingCollection>();
 }
-}   // namespace ns_atexit_NVHBAO_fRadius
 
 // @f4 0x142bff2d0
 namespace ns_atexit_BSGraphics_gRenderer {
@@ -726,7 +676,6 @@ void atexit_BSGraphics_gRenderer()
 }   // namespace ns_atexit_BSGraphics_gRenderer
 
 // @f4 0x142bff2e0
-namespace ns_atexit_BSGraphics_strShaderIDPath {
 // src: placeholder name atexit_BSGraphics_strShaderIDPath (dynamic atexit destructor of an INI setting; PC_PDB_2019 0x142bff2e0)
 
 extern SettingT<INISettingCollection> BSGraphics_strShaderIDPath;
@@ -735,4 +684,3 @@ void atexit_BSGraphics_strShaderIDPath()
 {
     BSGraphics_strShaderIDPath.~SettingT();
 }
-}   // namespace ns_atexit_BSGraphics_strShaderIDPath

@@ -269,7 +269,6 @@ extern "C" bool BSPathingStream_Trait_Movement_MaxSpeeds_Write(Cls* self, float*
 }   // namespace ns_BSPathingStream_Trait_Movement_MaxSpeeds_Write
 
 // @f4 0x142b401d0
-namespace ns_init_DEG_15_MovementDefines {
 extern float DEG_1_MovementDefines;
 extern float DEG_15_MovementDefines;
 
@@ -278,10 +277,8 @@ void init_DEG_15_MovementDefines()
 {
     DEG_15_MovementDefines = DEG_1_MovementDefines * 15.0f;
 }
-}   // namespace ns_init_DEG_15_MovementDefines
 
 // @f4 0x142b401f0
-namespace ns_init_DEG_1_MovementDefines {
 extern float DEG_TO_RAD_MovementDefines;
 extern float DEG_1_MovementDefines;
 
@@ -289,10 +286,8 @@ void init_DEG_1_MovementDefines()
 {
     DEG_1_MovementDefines = DEG_TO_RAD_MovementDefines;
 }
-}   // namespace ns_init_DEG_1_MovementDefines
 
 // @f4 0x142b40210
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementDefines {
 extern float DEG_15_MovementDefines;
 extern float fMaxAngleToConsiderForwardC_MovementDefines;
 
@@ -300,10 +295,8 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementDefines()
 {
     fMaxAngleToConsiderForwardC_MovementDefines = DEG_15_MovementDefines;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementDefines
 
 // @f4 0x142b40230
-namespace ns_init_Movement_Constants_fSmallAngleS_MovementDefines {
 extern float DEG_1_MovementDefines;
 extern float fSmallAngleS_MovementDefines;
 
@@ -311,10 +304,8 @@ void init_Movement_Constants_fSmallAngleS_MovementDefines()
 {
     fSmallAngleS_MovementDefines = DEG_1_MovementDefines;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementDefines
 
 // @f4 0x142b40250
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementDefines {
 extern float DEG_1_MovementDefines;
 extern float fSmallAngleSpeedS_MovementDefines;
 
@@ -322,4 +313,3 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementDefines()
 {
     fSmallAngleSpeedS_MovementDefines = DEG_1_MovementDefines;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementDefines

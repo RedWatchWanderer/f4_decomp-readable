@@ -2064,7 +2064,6 @@ extern "C" void CombatFormulas_CalcWeaponRanges(void* a, Cls* b, float* outX, fl
 }   // namespace ns_CombatFormulas_CalcWeaponRanges
 
 // @f4 0x140661be0
-namespace ns_CombatFormulas_CalcScopeSteadyActionPointDrain {
 struct ObjectReference;
 extern const float real_3f800000;
 extern float fScopeSteadyAPDrainPerSec_uValue_str;
@@ -2077,7 +2076,6 @@ float CombatFormulas_CalcScopeSteadyActionPointDrain(ObjectReference* subject, f
     BGSEntryPoint_HandleEntryPoint(0x8e, subject, &multiplier);
     return -(fScopeSteadyAPDrainPerSec_uValue_str * multiplier * magnitude);
 }
-}   // namespace ns_CombatFormulas_CalcScopeSteadyActionPointDrain
 
 // @f4 0x140661c40
 namespace ns_CombatFormulas_GetWeaponDisplayDamage {
@@ -3072,7 +3070,6 @@ void AIProcess_ForEachAimModel_lambda_db94416c(void* owner, void* value)
 }   // namespace ns_AIProcess_ForEachAimModel_lambda_db94416c
 
 // @f4 0x140662fa0
-namespace ns_AIProcess_ForEachEquippedWeapon_lambda_94251721 {
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_54d8df1c(void* process, uint8_t listId, const void** callbackSlot);
 
@@ -3082,7 +3079,6 @@ int AIProcess_ForEachEquippedWeapon_lambda_94251721(void* process, const void* c
     const void* slot = callback;
     return AIProcess_ForEachEquippedItem_lambda_54d8df1c(process, 0x2b, &slot);
 }
-}   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_94251721
 
 // @f4 0x140662fc0
 namespace ns_BGSTypedFormValuePair_ForEachPairFloat_lambda_c6672402 {
@@ -5049,7 +5045,6 @@ void init_AttackInjuredLeft()
 }   // namespace ns_init_AttackInjuredLeft
 
 // @f4 0x142a14b10
-namespace ns_init_AttackInjuredRight {
 extern unsigned char AttackInjuredRight[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -5060,7 +5055,6 @@ void init_AttackInjuredRight()
     BGSDefaultObject_ctor(AttackInjuredRight, "AttackInjuredRight", 4, "Keyword applied to indicate actor's right attack condition has been injured");
     atexit_atonexit(atexit_AttackInjuredRight);
 }
-}   // namespace ns_init_AttackInjuredRight
 
 // @f4 0x142a14b50
 namespace ns_init_CombatGunButtImageSpaceModifier_DO {
@@ -5276,7 +5270,6 @@ void init_MobilityInjuredLeft()
 }   // namespace ns_init_MobilityInjuredLeft
 
 // @f4 0x142a14ea0
-namespace ns_init_MobilityInjuredRight {
 extern unsigned char MobilityInjuredRight[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -5287,7 +5280,6 @@ void init_MobilityInjuredRight()
     BGSDefaultObject_ctor(MobilityInjuredRight, "MobilityInjuredRight", 4, "Keyword applied to indicate actor's right mobility condition has been injured");
     atexit_atonexit(atexit_MobilityInjuredRight);
 }
-}   // namespace ns_init_MobilityInjuredRight
 
 // @f4 0x142a14ee0
 namespace ns_init_OneHandBlockEquipSlot {
@@ -5486,7 +5478,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatFormulas()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatFormulas
 
 // @f4 0x142a29780
-namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatFormulas {
 extern float fBS2HkScaleSC_CombatFormulas;
 extern Point3 vBS2HkScaleSC_CombatFormulas;
 
@@ -5498,7 +5489,6 @@ void init_bhkConvert_vBS2HkScaleSC_CombatFormulas()
     vBS2HkScaleSC_CombatFormulas.y = value;
     vBS2HkScaleSC_CombatFormulas.z = value;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatFormulas
 
 // @f4 0x142a297b0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatFormulas {
@@ -5693,14 +5683,12 @@ void atexit_IgnoreExplosionKnockdownAV_DO() { BGSDefaultObject_dtor(&IgnoreExplo
 }   // namespace ns_atexit_IgnoreExplosionKnockdownAV_DO
 
 // @f4 0x142b92410
-namespace ns_atexit_IgnoreWeapAccBonusInUI {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char IgnoreWeapAccBonusInUI;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_IgnoreWeapAccBonusInUI() { BGSDefaultObject_dtor(&IgnoreWeapAccBonusInUI); }
-}   // namespace ns_atexit_IgnoreWeapAccBonusInUI
 
 // @f4 0x142b92420
 namespace ns_atexit_KeywordCanBeThrownDO_SC {
@@ -5853,14 +5841,12 @@ void atexit_StumbleStartAction() { BGSDefaultObject_dtor(&StumbleStartAction); }
 }   // namespace ns_atexit_StumbleStartAction
 
 // @f4 0x142b92510
-namespace ns_atexit_SubsegmentDefaultExplosion {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char SubsegmentDefaultExplosion;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_SubsegmentDefaultExplosion() { BGSDefaultObject_dtor(&SubsegmentDefaultExplosion); }
-}   // namespace ns_atexit_SubsegmentDefaultExplosion
 
 // @f4 0x142b92520
 namespace ns_atexit_VATSStrangerChance {

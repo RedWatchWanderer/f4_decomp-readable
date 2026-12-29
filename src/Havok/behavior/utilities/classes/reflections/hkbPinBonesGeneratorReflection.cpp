@@ -59,7 +59,6 @@ const void* getVtablehkbPinBonesGenerator() {
 }   // namespace ns_getVtablehkbPinBonesGenerator
 
 // @f4 0x142b04dd0
-namespace ns_init_hkbPinBonesGeneratorClass {
 extern unsigned char hkbPinBonesGeneratorClass_Members[];
 extern unsigned char hkbPinBonesGenerator_Default[];
 extern unsigned char hkbGeneratorClass[];
@@ -71,7 +70,6 @@ void init_hkbPinBonesGeneratorClass()
 {
     hkClass_ctor(hkbPinBonesGeneratorClass, "hkbPinBonesGenerator", hkbGeneratorClass, 168, 0, 0, 0, 0, hkbPinBonesGeneratorClass_Members, 4, hkbPinBonesGenerator_Default, 0, 0, 0);
 }
-}   // namespace ns_init_hkbPinBonesGeneratorClass
 
 // @f4 0x142b04e40
 namespace ns_init_hkbPinBonesGeneratorTypeInfo {

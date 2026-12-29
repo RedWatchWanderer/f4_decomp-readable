@@ -2810,8 +2810,6 @@ SettingT<INISettingCollection> bDebugCombat("bDebugCombat:Combat", false);
 }   // namespace ns_atexit_bDebugCombat
 
 // @f4 0x142beabd0
-namespace ns_atexit_bDebugCombatThreading {
 // src: PC_PDB_2019 0x142aba5e0: bDebugCombatThreading. One definition, two functions: its dynamic initializer 0x142aba5e0 and its atexit
 // destructor 0x142beabd0.
 SettingT<INISettingCollection> bDebugCombatThreading("bDebugCombatThreading:Combat", false);
-}   // namespace ns_atexit_bDebugCombatThreading

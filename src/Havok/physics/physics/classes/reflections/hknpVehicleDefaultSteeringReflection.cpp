@@ -144,7 +144,6 @@ void hknpVehicleDefaultSteering_operator_delete(GameObject* object, uint64_t ind
 }   // namespace ns_hknpVehicleDefaultSteering_operator_delete
 
 // @f4 0x141e08a30
-namespace ns_hknpVehicleSteering_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -158,7 +157,6 @@ void hknpVehicleSteering_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpVehicleSteering_operator_delete
 
 // @f4 0x141e08b20
 namespace ns_hknpVehicleSteering_scalar_deleting_dtor {

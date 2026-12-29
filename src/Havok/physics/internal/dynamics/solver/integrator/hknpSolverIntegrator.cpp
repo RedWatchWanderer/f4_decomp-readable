@@ -8,7 +8,6 @@
 #include "shared/hknpShapeQueryInfo.h"
 
 // @f4 0x1419996e0
-namespace ns_hknpSolverIntegrator_subIntegrate {
 void hknpSolverIntegrator_subIntegrateBatch();
 
 void hknpSolverIntegrator_subIntegrate(void)
@@ -16,7 +15,6 @@ void hknpSolverIntegrator_subIntegrate(void)
     hknpSolverIntegrator_subIntegrateBatch();
     return;
 }
-}   // namespace ns_hknpSolverIntegrator_subIntegrate
 
 // @f4 0x1419996f0
 namespace ns_hknpSolverIntegrator_subIntegrateBatch {
@@ -344,7 +342,6 @@ void hknpSolverIntegrator::subIntegrateBatch(hknpSimulationThreadContext const* 
 }   // namespace ns_hknpSolverIntegrator_subIntegrateBatch
 
 // @f4 0x141999ae0
-namespace ns_hknpSolverIntegrator_subIntegrateLastStep {
 void hknpSolverIntegrator_subIntegrateLastStepBatch(void* a, void* b, void* c, void* d, void* e, void* f, void* g, void* h,
                    void* i, void* j, void* k, int32_t l, int32_t m);
 
@@ -354,7 +351,6 @@ void hknpSolverIntegrator_subIntegrateLastStep(void* a, void* b, void* c, void* 
 {
     hknpSolverIntegrator_subIntegrateLastStepBatch(a, b, c, d, e, f, g, h, i, j, k, l, m);
 }
-}   // namespace ns_hknpSolverIntegrator_subIntegrateLastStep
 
 // @f4 0x14199ca10
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -679,13 +675,11 @@ void calcLinearVelocityLimits_forEntireFrame<4>(const hknpSolverVelocity* __rest
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1419a0160
-namespace ns_hkMxVectorf_4_scatter_128 {
 // src: PC_PDB_2019 0x1419a0160
 void hkMxVectorf_4_scatter_128(hkMxVectorf<4>* self, hkVector4f* dst, const int* idx)
 {
 	self->scatter<128>(dst, idx);
 }
-}   // namespace ns_hkMxVectorf_4_scatter_128
 
 // @f4 0x1419a1dc0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -729,7 +723,6 @@ void hknpInternalMotionUtil::_integrateMotionTransform(const hkVector4f& linVel,
 // @f4 0x1419a31e0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkMxQuaternionf_4_setMulQ {
 // src: PC_PDB_2019 0x1419a31e0
 
 extern "C" __declspec(align(16)) const int32_t hkVector4fComparison_maskToComparison_hclCapsuleShapeReflection[16 * 4];
@@ -745,6 +738,5 @@ void hkMxQuaternionf_4_setMulQ(hkMxQuaternionf<4>* pThis, const hkMxQuaternionf<
 {
 	hkMxQuaternionf_Implementation::setMulQH<4>( (hkQuaternionf*)pThis->m_vec.v, (const hkQuaternionf*)p.m_vec.v, (const hkQuaternionf*)q.m_vec.v);
 }
-}   // namespace ns_hkMxQuaternionf_4_setMulQ
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")

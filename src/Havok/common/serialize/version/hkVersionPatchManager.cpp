@@ -1250,7 +1250,6 @@ hkArray<MultiValue, hkContainerHeapAllocator>::~hkArray() {
 }   // namespace ns_hkArray_dtor_hkSerializeMultiMap_uint64_hkPointerMap_Value
 
 // @f4 0x1417f8420
-namespace ns_hkPointerMap_char_int_hkContainerHeapAllocator_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -1260,7 +1259,6 @@ void hkPointerMap_char_int_hkContainerHeapAllocator_dtor(void* apArg1)
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_char_int_hkContainerHeapAllocator_dtor
 
 // @f4 0x1417f8450
 namespace ns_hkSerializeMultiMap_dtor_hkVersionPatchManager {
@@ -1435,7 +1433,6 @@ void hkVersionPatchManager_operator_new(unsigned long long value)
 }   // namespace ns_hkVersionPatchManager_operator_new
 
 // @f4 0x1417f8610
-namespace ns_hkVersionPatchManager_ClassWrapper_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1449,7 +1446,6 @@ void hkVersionPatchManager_ClassWrapper_operator_delete(GameObject* object, uint
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkVersionPatchManager_ClassWrapper_operator_delete
 
 // @f4 0x1417f8660
 namespace ns_hkVersionPatchManager_UidFromClassVersion_operator_delete {
@@ -1470,7 +1466,6 @@ void hkVersionPatchManager_UidFromClassVersion_operator_delete(int64_t argument1
 }   // namespace ns_hkVersionPatchManager_UidFromClassVersion_operator_delete
 
 // @f4 0x1417f86a0
-namespace ns_hkDefaultClassWrapper_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1484,10 +1479,8 @@ void hkDefaultClassWrapper_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkDefaultClassWrapper_operator_delete
 
 // @f4 0x1417f86f0
-namespace ns_hkVersionPatchManager_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1501,7 +1494,6 @@ void hkVersionPatchManager_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkVersionPatchManager_operator_delete
 
 // @f4 0x1417f8810
 namespace ns_hkVersionPatchManager_ClassWrapper_scalar_deleting_dtor {
@@ -2682,14 +2674,12 @@ uint64_t* hkArray_expandOne_uint64_hkPointerMap(LocalQwordArray* array)
 }   // namespace ns_hkArray_expandOne_uint64_hkPointerMap
 
 // @f4 0x1417f9420
-namespace ns_hkSerializeMultiMap_getFirstIndex_hkPointerMap {
 void hkMapBase_getWithDefault_uint64(void* self, int64_t index, int64_t count);
 
 void hkSerializeMultiMap_getFirstIndex_hkPointerMap(void* self, int32_t index)
 {
     hkMapBase_getWithDefault_uint64(static_cast<char*>(self) + 0x10, index, -1);
 }
-}   // namespace ns_hkSerializeMultiMap_getFirstIndex_hkPointerMap
 
 // @f4 0x1417f9430
 namespace ns_hkSerializeMultiMap_getFirstIndex_char {
@@ -3408,7 +3398,6 @@ template hkBool32 hkSerializeMultiMap<unsigned __int64, int, hkPointerMap<unsign
 }   // namespace ns_hkSerializeMultiMap_insert_uint64
 
 // @f4 0x1417f9a30
-namespace ns_hkStringMap_hkDataClassImpl_hkContainerHeapAllocator_isValid {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
 void* hkStringMap_hkDataClassImpl_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
@@ -3416,7 +3405,6 @@ void* hkStringMap_hkDataClassImpl_hkContainerHeapAllocator_isValid(void* apArg1,
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_hkStringMap_hkDataClassImpl_hkContainerHeapAllocator_isValid
 
 // @f4 0x1417f9a90
 namespace ns_hkArray_pushBack_hkVersionPatchManager {
@@ -3516,7 +3504,6 @@ void hkArray_UidItem_hkContainerHeapAllocator_pushBack(Array* array, const Entry
 }   // namespace ns_hkArray_UidItem_hkContainerHeapAllocator_pushBack
 
 // @f4 0x1417f9b70
-namespace ns_hkStringMap_hkDataClassImpl_hkContainerHeapAllocator_remove {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_uint64(void*, void*);
 
 void* hkStringMap_hkDataClassImpl_hkContainerHeapAllocator_remove(void* apArg1, void* apArg2)
@@ -3524,7 +3511,6 @@ void* hkStringMap_hkDataClassImpl_hkContainerHeapAllocator_remove(void* apArg1, 
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_uint64(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_hkStringMap_hkDataClassImpl_hkContainerHeapAllocator_remove
 
 // @f4 0x1417f9c10
 namespace ns_hkArray_ClassVersion_hkContainerHeapAllocator_reserveExactly {
@@ -3687,7 +3673,6 @@ void hkArray_hkDataClass_MemberInfo_hkContainerHeapAllocator_setSize(hkArray<hkD
 }   // namespace ns_hkArray_hkDataClass_MemberInfo_hkContainerHeapAllocator_setSize
 
 // @f4 0x1417f9df0
-namespace ns_hkArray_hkVersionPatchManager_PatchInfo_hkContainerHeapAllocator_swap {
 void hkArray_hkVersionPatchManager_PatchInfo_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -3704,7 +3689,6 @@ void hkArray_hkVersionPatchManager_PatchInfo_hkContainerHeapAllocator_swap(uint6
   *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
-}   // namespace ns_hkArray_hkVersionPatchManager_PatchInfo_hkContainerHeapAllocator_swap
 
 // @f4 0x1417f9e20
 namespace ns_HeapArray_UidItem_top {
@@ -3722,7 +3706,6 @@ void* HeapArray::top() const
 }   // namespace ns_HeapArray_UidItem_top
 
 // @f4 0x142ae1e50
-namespace ns_init_hkSingletonRegisterhkVersionPatchManager {
 extern "C" {
     extern void* hkSingletonInitList_2;
     extern void* hkSingletonRegisterhkVersionPatchManager_m_next;
@@ -3734,4 +3717,3 @@ void init_hkSingletonRegisterhkVersionPatchManager() {
     hkSingletonRegisterhkVersionPatchManager_m_next = temp;
     hkSingletonInitList_2 = (void*)&hkSingletonRegisterhkVersionPatchManager;
 }
-}   // namespace ns_init_hkSingletonRegisterhkVersionPatchManager

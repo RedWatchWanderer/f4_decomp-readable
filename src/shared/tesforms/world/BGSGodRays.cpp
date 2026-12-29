@@ -639,7 +639,6 @@ void* ConcreteObjectFormFactory_BGSGodRays_157_125_6_GetObjectName(UnkObject* se
 }   // namespace ns_ConcreteObjectFormFactory_BGSGodRays_157_125_6_GetObjectName
 
 // @f4 0x140374420
-namespace ns_ConcreteObjectFormFactory_BGSGodRays_157_125_6_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -648,7 +647,6 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSGodRays_157_125_6_GetObjectT
 {
     return static_cast<OBJECT_TYPE>(125);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSGodRays_157_125_6_GetObjectType
 
 // @f4 0x1429cab10
 namespace ns_init_sGodRaysFactory {

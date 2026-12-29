@@ -138,7 +138,6 @@ BSTaskJobber::BSTaskJobber(bool abSharedSlots, unsigned int auiMaxJobs)
 }   // namespace ns_BSTaskJobber_ctor
 
 // @f4 0x141b60c30
-namespace ns_BSTaskJobber_dtor {
 extern "C" void* BSTaskJobber_vftable;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
@@ -154,7 +153,6 @@ extern "C" void BSTaskJobber_dtor(void* self)
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
 }
-}   // namespace ns_BSTaskJobber_dtor
 
 // @f4 0x141b60de0
 namespace ns_BSTaskJobber_Shutdown {
@@ -788,7 +786,6 @@ extern "C" bool BSTaskJobber_GetJobListAvailable(Cls* self)
 }   // namespace ns_BSTaskJobber_GetJobListAvailable
 
 // @f4 0x141b61690
-namespace ns_BSTaskJobber_SubmitCurrentJobListAndSwap {
 uint64_t BSJobs_JobList_Submit(uint64_t, uint32_t, uint32_t);
 
 void BSTaskJobber_SubmitCurrentJobListAndSwap(uint64_t self)
@@ -805,4 +802,3 @@ void BSTaskJobber_SubmitCurrentJobListAndSwap(uint64_t self)
     *reinterpret_cast<uint32_t*>(self + (static_cast<uint64_t>(value6) * 4) + 0x40) = 0;
     return;
 }
-}   // namespace ns_BSTaskJobber_SubmitCurrentJobListAndSwap

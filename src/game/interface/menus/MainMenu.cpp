@@ -1452,7 +1452,6 @@ void LoginFunctions_OnLoginFinished()
 }   // namespace ns_LoginFunctions_OnLoginFinished
 
 // @f4 0x1412a3040
-namespace ns_LoginFunctions_DoLinkedLogin {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern "C" void BSPlatform_BSBethesdaPlatform_Logout(void* self);
 extern "C" void LoginFunctions_ShowSpinnerText(const char* text);
@@ -1469,7 +1468,6 @@ extern "C" void LoginFunctions_DoLinkedLogin()
     void* obj2 = BSSystemUtility_QInstance();
     BSSystemUtility_AuthenticateUser(obj2);
 }
-}   // namespace ns_LoginFunctions_DoLinkedLogin
 
 // @f4 0x1412a3090
 namespace ns_LoginFunctions_LinkedLoginCallback {
@@ -2467,7 +2465,6 @@ bool MainMenu_lambda_66327069_operator_call(void*, void** handle)
 }   // namespace ns_MainMenu_lambda_66327069_operator_call
 
 // @f4 0x1412a5090
-namespace ns_MainMenu_lambda_66327069_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -2476,7 +2473,6 @@ bool MainMenu_lambda_66327069_helper_func_cdecl(void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_MainMenu_lambda_66327069_helper_func_cdecl
 
 // @f4 0x1412a50e0
 namespace ns_MainMenu_lambda_5e6c7bce_operator_call {
@@ -4626,7 +4622,6 @@ void* std_Func_impl_Target_type_lambda_a83b60c3()
 }   // namespace ns_std_Func_impl_Target_type_lambda_a83b60c3
 
 // @f4 0x1412a7620
-namespace ns_std_Func_impl_Target_type_lambda_c4414c9f {
 // src: reasoned name
 
 extern unsigned char lambda_c4414c9f_RTTI_Type_Descriptor[];
@@ -4635,7 +4630,6 @@ void* std_Func_impl_Target_type_lambda_c4414c9f()
 {
     return lambda_c4414c9f_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_c4414c9f
 
 // @f4 0x1412a7630
 namespace ns_std_Func_impl_Target_type_lambda_c917cf2a {
@@ -5099,7 +5093,6 @@ void init_MainMenu_ValidateUserFinishedFS()
 }   // namespace ns_init_MainMenu_ValidateUserFinishedFS
 
 // @f4 0x142acdc90
-namespace ns_init_DEG_15_MainMenu {
 extern float DEG_1_MainMenu;
 extern float real_41700000;
 extern float DEG_15_MainMenu;
@@ -5108,7 +5101,6 @@ void init_DEG_15_MainMenu()
 {
 	DEG_15_MainMenu = real_41700000 * DEG_1_MainMenu;
 }
-}   // namespace ns_init_DEG_15_MainMenu
 
 // @f4 0x142acdcb0
 namespace ns_init_DEG_1_MainMenu {
@@ -5303,7 +5295,6 @@ void init_LoginFunctions_strLastUsername()
 }   // namespace ns_init_LoginFunctions_strLastUsername
 
 // @f4 0x142ace220
-namespace ns_init_nsMainMenu_strMainMenuMusicFilename {
 void atexit_nsMainMenu_strMainMenuMusicFilename();
 void atexit_atonexit(void (*cleanup)());
 
@@ -5312,7 +5303,6 @@ void init_nsMainMenu_strMainMenuMusicFilename()
 {
     atexit_atonexit(atexit_nsMainMenu_strMainMenuMusicFilename);
 }
-}   // namespace ns_init_nsMainMenu_strMainMenuMusicFilename
 
 // @f4 0x142ace3b0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_MainMenu {
@@ -5599,10 +5589,8 @@ void atexit_LoginFunctions_strLastUsername()
 }   // namespace ns_atexit_LoginFunctions_strLastUsername
 
 // @f4 0x142bf4e10
-namespace ns_atexit_nsMainMenu_strMainMenuMusicFilename {
 // Same code as 0x142b43e00 (matched). Original name unknown.
 
 extern uint64_t nsMainMenu_strMainMenuMusicFilename_pString;
 
 void atexit_nsMainMenu_strMainMenuMusicFilename() { nsMainMenu_strMainMenuMusicFilename_pString = 0; }
-}   // namespace ns_atexit_nsMainMenu_strMainMenuMusicFilename

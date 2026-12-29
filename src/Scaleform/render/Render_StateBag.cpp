@@ -5,7 +5,6 @@
 #include <string.h>
 
 // @f4 0x1421cb720
-namespace ns_Scaleform_Render_StateData_Interface_ctor {
 extern uint8_t Scaleform_Render_StateData_Interface_vftable[];
 extern uint8_t StateType_Interfaces[];
 
@@ -16,10 +15,8 @@ uint64_t * Scaleform_Render_StateData_Interface_ctor(uint64_t *self,int type)
   *(uint64_t **)(StateType_Interfaces + (int64_t)type * 8) = self;
   return self;
 }
-}   // namespace ns_Scaleform_Render_StateData_Interface_ctor
 
 // @f4 0x1421cb740
-namespace ns_Scaleform_Render_Render_States_ForceLinkClass_ctor {
 void Scaleform_Render_StateData_InitDefaultStates_ForceLink(void*);
 
 void* Scaleform_Render_Render_States_ForceLinkClass_ctor(void* apArg1)
@@ -27,7 +24,6 @@ void* Scaleform_Render_Render_States_ForceLinkClass_ctor(void* apArg1)
     Scaleform_Render_StateData_InitDefaultStates_ForceLink(apArg1);
     return apArg1;
 }
-}   // namespace ns_Scaleform_Render_Render_States_ForceLinkClass_ctor
 
 // @f4 0x1421cb760
 namespace ns_Scaleform_Render_StateBag_ctor {
@@ -1070,7 +1066,6 @@ void StateData::destroyBag_NotEmpty() {
 }   // namespace ns_Scaleform_Render_StateData_destroyBag_NotEmpty
 
 // @f4 0x142b1ae40
-namespace ns_init_Scaleform_Render_Render_States_ForceLinkClassInstance {
 void Scaleform_Render_StateData_InitDefaultStates_ForceLink();
 
 void init_Scaleform_Render_Render_States_ForceLinkClassInstance(void)
@@ -1078,4 +1073,3 @@ void init_Scaleform_Render_Render_States_ForceLinkClassInstance(void)
     Scaleform_Render_StateData_InitDefaultStates_ForceLink();
     return;
 }
-}   // namespace ns_init_Scaleform_Render_Render_States_ForceLinkClassInstance

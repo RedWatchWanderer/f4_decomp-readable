@@ -158,11 +158,9 @@ template void hkArrayUtil::construct<hkResource::Import>(hkResource::Import* t, 
 }   // namespace ns_hkArrayUtil_construct_hkResource_Export
 
 // @f4 0x1418e2200
-namespace ns_hkArrayUtil_construct_hkResource_Import {
 void hkArrayUtil_construct_hkResource_Import()
 {
 }
-}   // namespace ns_hkArrayUtil_construct_hkResource_Import
 
 // @f4 0x1418e2210
 namespace ns_extractAndAdvance_int {

@@ -37,11 +37,9 @@ hknpVehicleDefaultVelocityDamper::hknpVehicleDefaultVelocityDamper()
 }   // namespace ns_hknpVehicleDefaultVelocityDamper_ctor
 
 // @f4 0x141f96f50
-namespace ns_hknpVehicleDefaultVelocityDamper_applyVelocityDamping {
 // Empty stub: returns immediately without touching any state.
 void hknpVehicleDefaultVelocityDamper_applyVelocityDamping() {
 }
-}   // namespace ns_hknpVehicleDefaultVelocityDamper_applyVelocityDamping
 
 // @f4 0x141f96f60
 namespace ns_hknpVehicleVelocityDamper_ctor_hknpVehicleDefaultVelocityDamper {

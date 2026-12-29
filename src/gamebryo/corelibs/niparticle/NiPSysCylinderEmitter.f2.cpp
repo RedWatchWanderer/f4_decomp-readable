@@ -158,7 +158,6 @@ void NiPSysCylinderEmitter::ComputeVolumeInitialPositionAndVelocity(NiTransform&
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
 // @f4 0x142af2740
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysCylinderEmitter {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysCylinderEmitter;
@@ -173,10 +172,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysCylinderEmitter()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysCylinderEmitter = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysCylinderEmitter
 
 // @f4 0x142af2760
-namespace ns_init_ISQRT_FACTOR_NiPSysCylinderEmitter {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -194,4 +191,3 @@ void init_ISQRT_FACTOR_NiPSysCylinderEmitter()
 
     ISQRT_FACTOR_NiPSysCylinderEmitter = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysCylinderEmitter

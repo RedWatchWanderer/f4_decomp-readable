@@ -853,7 +853,6 @@ fail:
 }   // namespace ns_BSFadeNode_CheckFadeRadius
 
 // @f4 0x1427d2470
-namespace ns_BSFadeNode_SetMeshLODLevel1Fade {
 extern float real_bf800000;
 extern float fMeshLODLevel1FadeDist_uValue_str;
 extern float BSFadeNode_fMeshLODLevel1Fade[];
@@ -865,10 +864,8 @@ void BSFadeNode_SetMeshLODLevel1Fade(float value, int index)
         value = fMeshLODLevel1FadeDist_uValue_str;
     *slot = value;
 }
-}   // namespace ns_BSFadeNode_SetMeshLODLevel1Fade
 
 // @f4 0x1427d24a0
-namespace ns_BSFadeNode_SetMeshLODLevel2Fade {
 extern float real_bf800000;
 extern float fMeshLODLevel2FadeDist_uValue_str;
 extern float BSFadeNode_fMeshLODLevel2Fade[];
@@ -880,10 +877,8 @@ void BSFadeNode_SetMeshLODLevel2Fade(float value, int index)
         value = fMeshLODLevel2FadeDist_uValue_str;
     *slot = value;
 }
-}   // namespace ns_BSFadeNode_SetMeshLODLevel2Fade
 
 // @f4 0x1427d2530
-namespace ns_BSFadeNode_SetMeshLODFadeTime {
 extern "C" float real_bf800000;
 extern "C" float fMeshLODFadeTimeDefault_uValue_str;
 extern "C" float BSFadeNode_fMeshLODFadeTime;
@@ -900,7 +895,6 @@ extern "C" void BSFadeNode_SetMeshLODFadeTime(float value)
         BSFadeNode_fMeshLODFadeTime = real_3a83126f;
     }
 }
-}   // namespace ns_BSFadeNode_SetMeshLODFadeTime
 
 // @f4 0x1427d2710
 namespace ns_BSFadeNode_ComputeFadeAmount {

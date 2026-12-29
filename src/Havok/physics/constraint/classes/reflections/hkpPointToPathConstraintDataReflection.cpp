@@ -180,7 +180,6 @@ hkpPointToPathConstraintData::hkpPointToPathConstraintData(hkFinishLoadedObjectF
 }   // namespace ns_hkpPointToPathConstraintData_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x142afa780
-namespace ns_init_hkpPointToPathConstraintData_Members {
 extern uint64_t hkpPointToPathConstraintDataOrientationConstraintTypeEnum;
 extern uint64_t hkpPointToPathConstraintData_Members_3_m_enum;
 
@@ -188,10 +187,8 @@ void init_hkpPointToPathConstraintData_Members()
 {
     hkpPointToPathConstraintData_Members_3_m_enum = hkpPointToPathConstraintDataOrientationConstraintTypeEnum;
 }
-}   // namespace ns_init_hkpPointToPathConstraintData_Members
 
 // @f4 0x142afa790
-namespace ns_init_hkpPointToPathConstraintDataClass {
 extern const char hkpPointToPathConstraintDataEnums[];
 extern unsigned char hkpPointToPathConstraintData_Members[];
 extern unsigned char hkpConstraintDataClass[];
@@ -203,10 +200,8 @@ void init_hkpPointToPathConstraintDataClass()
 {
     hkClass_ctor(hkpPointToPathConstraintDataClass, "hkpPointToPathConstraintData", hkpConstraintDataClass, 208, 0, 0, hkpPointToPathConstraintDataEnums, 1, hkpPointToPathConstraintData_Members, 5, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpPointToPathConstraintDataClass
 
 // @f4 0x142afa800
-namespace ns_init_hkpPointToPathConstraintDataTypeInfo {
 extern const void* hkpPointToPathConstraintDataTypeInfo;
 extern const void* hkpPointToPathConstraintDataTypeInfo_m_scopedName;
 extern void (*hkpPointToPathConstraintDataTypeInfo_m_finishLoadedObjectFunction)();
@@ -229,4 +224,3 @@ void init_hkpPointToPathConstraintDataTypeInfo()
 	hkpPointToPathConstraintDataTypeInfo_m_vtable = pResult;
 	hkpPointToPathConstraintDataTypeInfo_m_size = 0xd0;
 }
-}   // namespace ns_init_hkpPointToPathConstraintDataTypeInfo

@@ -701,7 +701,6 @@ PathingRequestFlyLand* BSTDerivedCreator<PathingRequestFlyLand, BSPathingRequest
 
 // @f4 0x140795a20
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_PathingRequestFlyLand_BSPathingRequest_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
@@ -712,7 +711,6 @@ void BSTDerivedCreator_PathingRequestFlyLand_BSPathingRequest_Destroy(void*, BSP
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_PathingRequestFlyLand_BSPathingRequest_Destroy
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x140795a40
@@ -807,7 +805,6 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathingRequestFlyLand
 
 // @f4 0x142bbe560
-namespace ns_atexit_autoRegisterPathingRequestFlyLand {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_BSPathingRequest_vftable;
@@ -817,4 +814,3 @@ void atexit_autoRegisterPathingRequestFlyLand()
 {
     autoRegisterPathingRequestFlyLand = &IBSTCreator_BSPathingRequest_vftable;
 }
-}   // namespace ns_atexit_autoRegisterPathingRequestFlyLand

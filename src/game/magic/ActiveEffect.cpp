@@ -1807,7 +1807,6 @@ void ActiveEffect_SetExplosionLocation(char* self)
 }   // namespace ns_ActiveEffect_SetExplosionLocation
 
 // @f4 0x140c50020
-namespace ns_ActiveEffect_ClearTarget {
 void ActiveEffect_StopHitEffects();
 extern char* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
@@ -1826,7 +1825,6 @@ void ActiveEffect_ClearTarget(char* self)
         }
     }
 }
-}   // namespace ns_ActiveEffect_ClearTarget
 
 // @f4 0x140c50070
 namespace ns_ActiveEffect_ClearTargetImpl {
@@ -3397,7 +3395,6 @@ unsigned int BSTArray_unsigned_short_BSScrapArrayAllocator_Add_ActiveEffect(Obje
 }   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_Add_ActiveEffect
 
 // @f4 0x140c51fd0
-namespace ns_BSSimpleList_ReferenceEffect_AddHead {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -3430,7 +3427,6 @@ void BSSimpleList_ReferenceEffect_AddHead(ValueChainNode* head, void** source, V
     head->next = node;
     head->value = *source;
 }
-}   // namespace ns_BSSimpleList_ReferenceEffect_AddHead
 
 // @f4 0x140c52070
 namespace ns_ActiveEffect_Finish {
@@ -3696,7 +3692,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActiveEffect()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActiveEffect
 
 // @f4 0x142a94360
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActiveEffect {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActiveEffect();
 
@@ -3704,7 +3699,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActiveEffect()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActiveEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActiveEffect
 
 // @f4 0x142a94370
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActiveEffect {
@@ -3786,7 +3780,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ActiveEffect()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActiveEffect
 
 // @f4 0x142a94420
-namespace ns_init_Movement_Constants_fSmallAngleS_ActiveEffect {
 extern float DEG_1_ActiveEffect;
 extern float fSmallAngleS_ActiveEffect;
 
@@ -3794,7 +3787,6 @@ void init_Movement_Constants_fSmallAngleS_ActiveEffect()
 {
     fSmallAngleS_ActiveEffect = DEG_1_ActiveEffect;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_ActiveEffect
 
 // @f4 0x142a94440
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActiveEffect {
@@ -3883,13 +3875,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActiveEffect()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActiveEffect
 
 // @f4 0x142bd4830
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActiveEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActiveEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActiveEffect
 
 // @f4 0x142bd4840
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_ActiveEffect {

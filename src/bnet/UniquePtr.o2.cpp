@@ -184,10 +184,8 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_FixedString_40(
 }   // namespace ns_bnet_UniquePtr_StaticCast_FixedString_40
 
 // @f4 0x1426dddb0
-namespace ns_bnet_UniquePtr_get_FixedString {
 // Returns the record's leading word.
 void* bnet_UniquePtr_get_FixedString(void** record)
 {
     return *record;
 }
-}   // namespace ns_bnet_UniquePtr_get_FixedString

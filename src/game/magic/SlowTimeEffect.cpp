@@ -535,7 +535,6 @@ void SlowTimeEffect::Finish()
 }   // namespace ns_SlowTimeEffect_Finish
 
 // @f4 0x140c83650
-namespace ns_SlowTimeEffect_lambda_144355c7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -545,7 +544,6 @@ bool SlowTimeEffect_lambda_144355c7_operator_call(unsigned int* apValue, void** 
 		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_SlowTimeEffect_lambda_144355c7_operator_call
 
 // @f4 0x140c836d0
 namespace ns_SlowTimeEffect_lambda_4e2609c4_operator_call {
@@ -617,7 +615,6 @@ bool SlowTimeEffect_lambda_8e8e7bec_operator_call(void* context, Entry** item)
 }   // namespace ns_SlowTimeEffect_lambda_8e8e7bec_operator_call
 
 // @f4 0x140c83820
-namespace ns_SlowTimeEffect_lambda_8e8e7bec_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -634,7 +631,6 @@ bool SlowTimeEffect_lambda_8e8e7bec_helper_func_cdecl(ManagedObject* const& obje
     }
     return true;
 }
-}   // namespace ns_SlowTimeEffect_lambda_8e8e7bec_helper_func_cdecl
 
 // @f4 0x140c83890
 namespace ns_SlowTimeEffect_scalar_deleting_dtor {
@@ -747,7 +743,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_SlowTimeEffect()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_SlowTimeEffect
 
 // @f4 0x142a98560
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SlowTimeEffect {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SlowTimeEffect();
 
@@ -755,7 +750,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SlowTimeEffec
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SlowTimeEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SlowTimeEffect
 
 // @f4 0x142a98570
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SlowTimeEffect {
@@ -792,7 +786,6 @@ void init_DEG_15_SlowTimeEffect()
 }   // namespace ns_init_DEG_15_SlowTimeEffect
 
 // @f4 0x142a985b0
-namespace ns_init_DEG_1_SlowTimeEffect {
 extern float DEG_TO_RAD_SlowTimeEffect;
 extern float DEG_1_SlowTimeEffect;
 
@@ -800,7 +793,6 @@ void init_DEG_1_SlowTimeEffect()
 {
     DEG_1_SlowTimeEffect = DEG_TO_RAD_SlowTimeEffect;
 }
-}   // namespace ns_init_DEG_1_SlowTimeEffect
 
 // @f4 0x142a985d0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SlowTimeEffect {
@@ -837,7 +829,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_SlowTimeEffect()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SlowTimeEffect
 
 // @f4 0x142a98620
-namespace ns_init_Movement_Constants_fSmallAngleS_SlowTimeEffect {
 extern float DEG_1_SlowTimeEffect;
 extern float fSmallAngleS_SlowTimeEffect;
 
@@ -845,7 +836,6 @@ void init_Movement_Constants_fSmallAngleS_SlowTimeEffect()
 {
     fSmallAngleS_SlowTimeEffect = DEG_1_SlowTimeEffect;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_SlowTimeEffect
 
 // @f4 0x142a98640
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SlowTimeEffect {
@@ -889,7 +879,6 @@ void init_bhkConvert_vBS2HkScaleSC_SlowTimeEffect()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_SlowTimeEffect
 
 // @f4 0x142a986d0
-namespace ns_init_bhkConvert_vHk2BSScaleSC_SlowTimeEffect {
 extern float fHk2BSScaleSC_SlowTimeEffect;
 extern float vHk2BSScaleSC_SlowTimeEffect;
 extern float vHk2BSScaleSC_m128_f32_1_SlowTimeEffect;
@@ -901,7 +890,6 @@ void init_bhkConvert_vHk2BSScaleSC_SlowTimeEffect()
 	vHk2BSScaleSC_m128_f32_1_SlowTimeEffect = fHk2BSScaleSC_SlowTimeEffect;
 	vHk2BSScaleSC_m128_f32_2_SlowTimeEffect = fHk2BSScaleSC_SlowTimeEffect;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_SlowTimeEffect
 
 // @f4 0x142bd5ff0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SlowTimeEffect {
@@ -940,10 +928,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SlowTimeEffe
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SlowTimeEffect
 
 // @f4 0x142bd6070
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SlowTimeEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SlowTimeEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SlowTimeEffect

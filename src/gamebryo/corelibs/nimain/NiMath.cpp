@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x141ba8930
-namespace ns_NiFastATan2 {
 extern float NI_HALF_PI_NiMath;
 
 // A polynomial arc tangent of y/x, placed in the quadrant given by the signs of x and y.
@@ -42,4 +41,3 @@ float NiFastATan2(float x, float y)
     }
     return result;
 }
-}   // namespace ns_NiFastATan2

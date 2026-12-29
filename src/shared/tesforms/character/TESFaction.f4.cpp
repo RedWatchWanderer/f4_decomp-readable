@@ -382,11 +382,9 @@ SettingT<GameSettingCollection> iDaysToRespawnVendor("iDaysToRespawnVendor", 1);
 }   // namespace ns_init_iDaysToRespawnVendor
 
 // @f4 0x142b6e310
-namespace ns_atexit_iDaysToRespawnVendor {
 // src: PC_PDB_2019 0x1429d5b00: iDaysToRespawnVendor. One definition, two functions: its dynamic initializer 0x1429d5b00 and its atexit
 // destructor 0x142b6e310.
 SettingT<GameSettingCollection> iDaysToRespawnVendor("iDaysToRespawnVendor", 1);
-}   // namespace ns_atexit_iDaysToRespawnVendor
 
 // @f4 0x142b6e350
 namespace ns_atexit_sFactionFactory {

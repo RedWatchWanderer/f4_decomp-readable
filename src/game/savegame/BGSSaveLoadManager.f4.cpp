@@ -2525,11 +2525,9 @@ SettingT<INISettingCollection> bCopySaveGameToHostOrMemStick("bCopySaveGameToHos
 }   // namespace ns_init_bCopySaveGameToHostOrMemStick
 
 // @f4 0x142a9d2e0
-namespace ns_init_bDisableAutoSave {
 // src: PC_PDB_2019 0x142a9d2e0: bDisableAutoSave. One definition, two functions: its dynamic initializer 0x142a9d2e0 and its atexit
 // destructor 0x142bd8690.
 SettingT<INISettingCollection> bDisableAutoSave("bDisableAutoSave:SaveGame", false);
-}   // namespace ns_init_bDisableAutoSave
 
 // @f4 0x142a9d340
 namespace ns_init_bDisplayMissingContentDialogue {
@@ -2581,11 +2579,9 @@ SettingT<INISettingCollection> bAllowProfileTransfer("bAllowProfileTransfer:Save
 }   // namespace ns_atexit_bAllowProfileTransfer
 
 // @f4 0x142bd8510
-namespace ns_atexit_bAllowScriptedAutosave {
 // src: PC_PDB_2019 0x142a9d0a0: bAllowScriptedAutosave. One definition, two functions: its dynamic initializer 0x142a9d0a0 and its atexit
 // destructor 0x142bd8510.
 SettingT<INISettingCollection> bAllowScriptedAutosave("bAllowScriptedAutosave:SaveGame", true);
-}   // namespace ns_atexit_bAllowScriptedAutosave
 
 // @f4 0x142bd8550
 namespace ns_atexit_bAllowScriptedForceSave {
@@ -2637,11 +2633,9 @@ SettingT<INISettingCollection> bDisplayMissingContentDialogue("bDisplayMissingCo
 }   // namespace ns_atexit_bDisplayMissingContentDialogue
 
 // @f4 0x142bd8710
-namespace ns_atexit_bDownloadOldSaves {
 // src: PC_PDB_2019 0x142a9d3a0: bDownloadOldSaves. One definition, two functions: its dynamic initializer 0x142a9d3a0 and its atexit
 // destructor 0x142bd8710.
 SettingT<INISettingCollection> bDownloadOldSaves("bDownloadOldSaves:SaveGame", true);
-}   // namespace ns_atexit_bDownloadOldSaves
 
 // @f4 0x142bd8790
 namespace ns_atexit_fAutosaveEveryXMins {

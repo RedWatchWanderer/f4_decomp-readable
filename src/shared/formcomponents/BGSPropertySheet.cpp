@@ -56,12 +56,10 @@ void BGSPropertySheet_SetPropertyValue(Object* apArg1)
 }   // namespace ns_BGSPropertySheet_SetPropertyValue
 
 // @f4 0x140054da0
-namespace ns_BGSPropertySheet_InitializeDataComponent {
 // Does nothing (an empty override or callback).
 void BGSPropertySheet_InitializeDataComponent()
 {
 }
-}   // namespace ns_BGSPropertySheet_InitializeDataComponent
 
 // @f4 0x140054db0
 namespace ns_BGSPropertySheet_ClearDataComponent {
@@ -168,7 +166,6 @@ bool BGSPropertySheet_lambda_87bab08d_operator_call(const uint32_t& key, void* c
 }   // namespace ns_BGSPropertySheet_lambda_87bab08d_operator_call
 
 // @f4 0x140054f20
-namespace ns_BGSPropertySheet_lambda_4ec7a831_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -177,7 +174,6 @@ bool BGSPropertySheet_lambda_4ec7a831_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_BGSPropertySheet_lambda_4ec7a831_operator_call
 
 // @f4 0x140054f40
 namespace ns_BGSPropertySheet_lambda_4ec7a831_helper_func_cdecl {
@@ -217,12 +213,10 @@ BGSPropertySheet* BGSPropertySheet_scalar_deleting_dtor(BGSPropertySheet* self, 
 }   // namespace ns_BGSPropertySheet_scalar_deleting_dtor
 
 // @f4 0x140054fe0
-namespace ns_BGSPropertySheet_CopyComponent {
 // Does nothing (an empty override or callback).
 void BGSPropertySheet_CopyComponent()
 {
 }
-}   // namespace ns_BGSPropertySheet_CopyComponent
 
 // @f4 0x140054ff0
 namespace ns_BGSPropertySheet_GetFormComponentType {

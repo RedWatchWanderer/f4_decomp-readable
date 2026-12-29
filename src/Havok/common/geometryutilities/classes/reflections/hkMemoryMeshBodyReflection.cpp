@@ -7,17 +7,14 @@
 #include <stdint.h>
 
 // @f4 0x141aab1e0
-namespace ns_hkMemoryMeshBody_staticClass {
 extern unsigned char hkMemoryMeshBodyClass[];
 
 void* hkMemoryMeshBody_staticClass()
 {
     return hkMemoryMeshBodyClass;
 }
-}   // namespace ns_hkMemoryMeshBody_staticClass
 
 // @f4 0x141aab1f0
-namespace ns_finishLoadedObjecthkMemoryMeshBody {
 void hkMemoryMeshBody_ctor(void* object);
 
 void finishLoadedObjecthkMemoryMeshBody(void* object)
@@ -25,7 +22,6 @@ void finishLoadedObjecthkMemoryMeshBody(void* object)
     if (object != 0)
         hkMemoryMeshBody_ctor(object);
 }
-}   // namespace ns_finishLoadedObjecthkMemoryMeshBody
 
 // @f4 0x141aab210
 namespace ns_cleanupLoadedObjecthkMemoryMeshBody {
@@ -75,7 +71,6 @@ void* getVtablehkMemoryMeshBody()
 }   // namespace ns_getVtablehkMemoryMeshBody
 
 // @f4 0x142aea440
-namespace ns_init_hkMemoryMeshBodyClass {
 extern unsigned char hkMemoryMeshBody_Members[];
 extern unsigned char hkMemoryMeshBodyClass[];
 extern unsigned char hkMeshBodyClass[];
@@ -86,10 +81,8 @@ void init_hkMemoryMeshBodyClass()
 {
     hkClass_ctor(hkMemoryMeshBodyClass, "hkMemoryMeshBody", hkMeshBodyClass, 128, 0, 0, 0, 0, hkMemoryMeshBody_Members, 5, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkMemoryMeshBodyClass
 
 // @f4 0x142aea4b0
-namespace ns_init_hkMemoryMeshBodyTypeInfo {
 extern const char* hkMemoryMeshBodyTypeInfo;
 extern const char* hkMemoryMeshBodyTypeInfo_m_scopedName;
 extern void* hkMemoryMeshBodyTypeInfo_m_finishLoadedObjectFunction;
@@ -110,4 +103,3 @@ void init_hkMemoryMeshBodyTypeInfo()
 	hkMemoryMeshBodyTypeInfo_m_vtable = pType;
 	hkMemoryMeshBodyTypeInfo_m_size = 0x80;
 }
-}   // namespace ns_init_hkMemoryMeshBodyTypeInfo

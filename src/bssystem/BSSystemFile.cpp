@@ -83,7 +83,6 @@ bool Dispatch(void* self, uint32_t first, uint32_t second)
 }   // namespace ns_BSSystemFile_InvokeErrorCallback
 
 // @f4 0x141b47030
-namespace ns_BSSystemFile_DoTruncate {
 // Moves the file pointer.  src: traced callee (SetFilePointerEx wrapper)
 extern "C" int32_t BSSystemFile_DoSeek(void* pFile, int64_t iDistance,
                                  uint32_t uMethod, int64_t* pNewPosition);
@@ -107,7 +106,6 @@ int32_t BSSystemFile_DoTruncate(void* self, int64_t iDistance)
 
     return iResult;
 }
-}   // namespace ns_BSSystemFile_DoTruncate
 
 // @f4 0x141b47070
 namespace ns_BSSystemFile_Invalidate {

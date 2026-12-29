@@ -71,11 +71,9 @@ void cleanupLoadedObjecthknpMinMaxQuadTreeMinMaxLevel(MinMaxLevelArray* p)
 }   // namespace ns_cleanupLoadedObjecthknpMinMaxQuadTreeMinMaxLevel
 
 // @f4 0x141e0a260
-namespace ns_finishLoadedObjecthknpMinMaxQuadTree {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthknpMinMaxQuadTree() {
 }
-}   // namespace ns_finishLoadedObjecthknpMinMaxQuadTree
 
 // @f4 0x141e0a270
 namespace ns_cleanupLoadedObjecthknpMinMaxQuadTree {

@@ -3,7 +3,6 @@
 #include "Setting.h"
 
 // @f4 0x142ab16e0
-namespace ns_init_fNodeDistanceThresholdSC {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -21,4 +20,3 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_fNodeDistanceThresholdSC);
 }
-}   // namespace ns_init_fNodeDistanceThresholdSC

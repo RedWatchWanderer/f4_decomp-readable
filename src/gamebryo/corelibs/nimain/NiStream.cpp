@@ -2242,12 +2242,10 @@ void NiStream_FreeLoadData(Self* self)
 }   // namespace ns_NiStream_FreeLoadData
 
 // @f4 0x141bbb8c0
-namespace ns_NiStream_SetSelectiveUpdateFlagsForOldVersions {
 // Does nothing (an empty override or callback).
 void NiStream_SetSelectiveUpdateFlagsForOldVersions()
 {
 }
-}   // namespace ns_NiStream_SetSelectiveUpdateFlagsForOldVersions
 
 // @f4 0x141bbb8d0
 namespace ns_NiStream_SetSelectiveUpdateFlagsTTTFRecursive {
@@ -3583,7 +3581,6 @@ uint64_t NiTMapBase_dtor_NiObject(uint64_t self)
 }   // namespace ns_NiTMapBase_dtor_NiObject
 
 // @f4 0x141bbd430
-namespace ns_NiTMapBase_NiTPointerAllocator_unsigned_int64_NiObject_unsigned_int_dtor {
 uint64_t NiTMapBase_RemoveAll_NiObject_uint();
 uint64_t NiFree_NiMemoryDefines(uint64_t);
 
@@ -3596,7 +3593,6 @@ uint64_t NiTMapBase_NiTPointerAllocator_unsigned_int64_NiObject_unsigned_int_dto
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     return NiFree_NiMemoryDefines(value3);
 }
-}   // namespace ns_NiTMapBase_NiTPointerAllocator_unsigned_int64_NiObject_unsigned_int_dtor
 
 // @f4 0x141bbd460
 namespace ns_NiTPointerMap_char_unsigned_short_dtor {
@@ -4761,12 +4757,10 @@ void NiTMapBase_ClearValue_char_NiObject()
 }   // namespace ns_NiTMapBase_ClearValue_char_NiObject
 
 // @f4 0x141bbe3b0
-namespace ns_NiTMapBase_ClearValue_NiObject_uint {
 // Does nothing (an empty override or callback).
 void NiTMapBase_ClearValue_NiObject_uint()
 {
 }
-}   // namespace ns_NiTMapBase_ClearValue_NiObject_uint
 
 // @f4 0x141bbe3c0
 namespace ns_NiTStringTemplateMap_ClearValue_ushort {
@@ -5258,12 +5252,10 @@ bool NiTMapBase_IsKeysEqual_char_NiObject(const void* context, const void* left,
 }   // namespace ns_NiTMapBase_IsKeysEqual_char_NiObject
 
 // @f4 0x141bbe8b0
-namespace ns_NiTMapBase_IsKeysEqual_NiObject_uint {
 bool NiTMapBase_IsKeysEqual_NiObject_uint(const void* context, const void* left, const void* right)
 {
     return left == right;
 }
-}   // namespace ns_NiTMapBase_IsKeysEqual_NiObject_uint
 
 // @f4 0x141bbe8c0
 namespace ns_NiTStringTemplateMap_IsKeysEqual_ushort {
@@ -5390,14 +5382,12 @@ void NiTPointerMap_NiObject_unsigned_int_NewItem(Object* apArg1)
 }   // namespace ns_NiTPointerMap_NiObject_unsigned_int_NewItem
 
 // @f4 0x141bbe9c0
-namespace ns_ITextureDB_QInstance {
 extern void* ITextureDB_pHandler;
 
 void* ITextureDB_QInstance()
 {
     return ITextureDB_pHandler;
 }
-}   // namespace ns_ITextureDB_QInstance
 
 // @f4 0x141bbe9d0
 namespace ns_BSTSmartPointerAutoPtr_NiBinaryStream_Release {

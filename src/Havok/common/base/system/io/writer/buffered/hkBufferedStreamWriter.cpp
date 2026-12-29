@@ -422,13 +422,11 @@ int32_t hkBufferedStreamWriter_tell(Owner* owner)
 }   // namespace ns_hkBufferedStreamWriter_tell
 
 // @f4 0x141897590
-namespace ns_hkBufferedStreamWriter_isBuffered {
 unsigned char* hkBufferedStreamWriter_isBuffered(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hkBufferedStreamWriter_isBuffered
 
 // @f4 0x1418975a0
 namespace ns_hkBufferedStreamWriter_flushBuffer {
@@ -486,7 +484,6 @@ int hkBufferedStreamWriter::flushBuffer() {
 }   // namespace ns_hkBufferedStreamWriter_flushBuffer
 
 // @f4 0x141897610
-namespace ns_hkBufferedStreamWriter_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -500,7 +497,6 @@ void hkBufferedStreamWriter_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkBufferedStreamWriter_operator_delete
 
 // @f4 0x141897660
 namespace ns_hkBufferedStreamWriter_scalar_deleting_dtor {
@@ -532,17 +528,14 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkBufferedStreamWriter_scalar_deleting_dtor
 
 // @f4 0x1418976c0
-namespace ns_hkBufferedStreamWriter_getClassType {
 extern unsigned char hkBufferedStreamWriterClass[];
 
 void* hkBufferedStreamWriter_getClassType()
 {
     return hkBufferedStreamWriterClass;
 }
-}   // namespace ns_hkBufferedStreamWriter_getClassType
 
 // @f4 0x142ae21d0
-namespace ns_init_hkBufferedStreamWriterClass {
 extern unsigned char hkBufferedStreamWriterClass[];
 
 void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, int64_t, int, int64_t, int64_t, int, int);
@@ -551,4 +544,3 @@ void init_hkBufferedStreamWriterClass()
 {
     hkClass_ctor(hkBufferedStreamWriterClass, "hkBufferedStreamWriter", 0, 48, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkBufferedStreamWriterClass

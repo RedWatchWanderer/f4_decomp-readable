@@ -7,17 +7,14 @@
 #include "havok_base.h"
 
 // @f4 0x141a89530
-namespace ns_hkpConstraintData_staticClass {
 extern unsigned char hkpConstraintDataClass[];
 
 void* hkpConstraintData_staticClass()
 {
     return hkpConstraintDataClass;
 }
-}   // namespace ns_hkpConstraintData_staticClass
 
 // @f4 0x142ae9190
-namespace ns_init_hkpConstraintDataClass {
 extern unsigned char hkpConstraintDataEnums[];
 extern unsigned char hkpConstraintDataClass_Members[];
 extern unsigned char hkpConstraintData_Default[];
@@ -30,4 +27,3 @@ void init_hkpConstraintDataClass()
 {
     hkClass_ctor(hkpConstraintDataClass, "hkpConstraintData", hkReferencedObjectClass_2, 24, 0, 0, hkpConstraintDataEnums, 1, hkpConstraintDataClass_Members, 1, hkpConstraintData_Default, 0, 0, 0);
 }
-}   // namespace ns_init_hkpConstraintDataClass

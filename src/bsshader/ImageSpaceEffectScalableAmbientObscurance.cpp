@@ -189,11 +189,9 @@ SettingT<INIPrefSettingCollection> bSAOEnable("bSAOEnable:Display", true);
 }   // namespace ns_init_bSAOEnable
 
 // @f4 0x142c0a5f0
-namespace ns_atexit_bSAOEnable {
 // src: PC_PDB_2019 0x142b4d440: bSAOEnable. One definition, two functions: its dynamic initializer 0x142b4d440 and its atexit
 // destructor 0x142c0a5f0.
 SettingT<INIPrefSettingCollection> bSAOEnable("bSAOEnable:Display", true);
-}   // namespace ns_atexit_bSAOEnable
 
 // @f4 0x142c0a630
 namespace ns_atexit_fSAOBias {
@@ -203,11 +201,9 @@ SettingT<INISettingCollection> fSAOBias("fSAOBias:Display", 0.6f);
 }   // namespace ns_atexit_fSAOBias
 
 // @f4 0x142c0a670
-namespace ns_atexit_fSAOIntensity {
 // src: PC_PDB_2019 0x142b4d510: fSAOIntensity. One definition, two functions: its dynamic initializer 0x142b4d510 and its atexit
 // destructor 0x142c0a670.
 SettingT<INISettingCollection> fSAOIntensity("fSAOIntensity:Display", 7.1f);
-}   // namespace ns_atexit_fSAOIntensity
 
 // @f4 0x142c0a6b0
 namespace ns_atexit_fSAORadius {

@@ -16,7 +16,6 @@ void cleanupLoadedObjecthkaQuantizedAnimationTrackCompressionParams() {
 }   // namespace ns_cleanupLoadedObjecthkaQuantizedAnimationTrackCompressionParams
 
 // @f4 0x141e13a00
-namespace ns_finishLoadedObjecthkaQuantizedAnimation {
 extern void* hkaQuantizedAnimation_vftable;
 
 void hkaQuantizedAnimation_handleEndian(void* object);
@@ -31,7 +30,6 @@ void finishLoadedObjecthkaQuantizedAnimation(void* object, int flags)
     if (flags != 0)
         hkaQuantizedAnimation_handleEndian(object);
 }
-}   // namespace ns_finishLoadedObjecthkaQuantizedAnimation
 
 // @f4 0x141e13a20
 namespace ns_cleanupLoadedObjecthkaQuantizedAnimation {
@@ -83,7 +81,6 @@ void* hkaQuantizedAnimation_ctor(Object* apArg1, int apArg2)
 }   // namespace ns_hkaQuantizedAnimation_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e13a80
-namespace ns_hkaQuantizedAnimation_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -97,7 +94,6 @@ void hkaQuantizedAnimation_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkaQuantizedAnimation_operator_delete
 
 // @f4 0x141e13ad0
 namespace ns_hkaQuantizedAnimation_scalar_deleting_dtor {
@@ -143,7 +139,6 @@ void init_hkaQuantizedAnimationClass()
 }   // namespace ns_init_hkaQuantizedAnimationClass
 
 // @f4 0x142b14540
-namespace ns_init_hkaQuantizedAnimationTrackCompressionParamsClass {
 extern unsigned char hkaQuantizedAnimation_TrackCompressionParamsClass_Members[];
 extern unsigned char hkaQuantizedAnimationTrackCompressionParamsClass[];
 
@@ -153,7 +148,6 @@ void init_hkaQuantizedAnimationTrackCompressionParamsClass()
 {
     hkClass_ctor(hkaQuantizedAnimationTrackCompressionParamsClass, "hkaQuantizedAnimationTrackCompressionParams", 0, 16, 0, 0, 0, 0, hkaQuantizedAnimation_TrackCompressionParamsClass_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkaQuantizedAnimationTrackCompressionParamsClass
 
 // @f4 0x142b145a0
 namespace ns_init_hkaQuantizedAnimationTypeInfo {

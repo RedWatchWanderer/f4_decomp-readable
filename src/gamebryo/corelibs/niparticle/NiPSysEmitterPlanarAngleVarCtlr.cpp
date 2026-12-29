@@ -55,7 +55,6 @@ NiObject* NiPSysEmitterPlanarAngleVarCtlr_CreateClone(NiPSysEmitterPlanarAngleVa
 }   // namespace ns_NiPSysEmitterPlanarAngleVarCtlr_CreateClone
 
 // @f4 0x141c715c0
-namespace ns_NiPSysEmitterPlanarAngleVarCtlr_LoadBinary {
 void NiPSysModifierFloatCtlr_LoadBinary();
 
 void NiPSysEmitterPlanarAngleVarCtlr_LoadBinary(void)
@@ -63,10 +62,8 @@ void NiPSysEmitterPlanarAngleVarCtlr_LoadBinary(void)
     NiPSysModifierFloatCtlr_LoadBinary();
     return;
 }
-}   // namespace ns_NiPSysEmitterPlanarAngleVarCtlr_LoadBinary
 
 // @f4 0x141c715d0
-namespace ns_NiPSysEmitterPlanarAngleVarCtlr_LinkObject {
 void NiPSysModifierFloatCtlr_LinkObject();
 
 void NiPSysEmitterPlanarAngleVarCtlr_LinkObject(void)
@@ -74,10 +71,8 @@ void NiPSysEmitterPlanarAngleVarCtlr_LinkObject(void)
     NiPSysModifierFloatCtlr_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysEmitterPlanarAngleVarCtlr_LinkObject
 
 // @f4 0x141c715e0
-namespace ns_NiPSysEmitterPlanarAngleVarCtlr_RegisterStreamables {
 void NiPSysModifierFloatCtlr_RegisterStreamables();
 
 void NiPSysEmitterPlanarAngleVarCtlr_RegisterStreamables(void)
@@ -85,10 +80,8 @@ void NiPSysEmitterPlanarAngleVarCtlr_RegisterStreamables(void)
     NiPSysModifierFloatCtlr_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysEmitterPlanarAngleVarCtlr_RegisterStreamables
 
 // @f4 0x141c715f0
-namespace ns_NiPSysEmitterPlanarAngleVarCtlr_SaveBinary {
 void NiPSysModifierFloatCtlr_SaveBinary();
 
 void NiPSysEmitterPlanarAngleVarCtlr_SaveBinary(void)
@@ -96,10 +89,8 @@ void NiPSysEmitterPlanarAngleVarCtlr_SaveBinary(void)
     NiPSysModifierFloatCtlr_SaveBinary();
     return;
 }
-}   // namespace ns_NiPSysEmitterPlanarAngleVarCtlr_SaveBinary
 
 // @f4 0x141c71600
-namespace ns_NiPSysEmitterPlanarAngleVarCtlr_IsEqual {
 void NiPSysModifierFloatCtlr_IsEqual();
 
 void NiPSysEmitterPlanarAngleVarCtlr_IsEqual(void)
@@ -107,10 +98,8 @@ void NiPSysEmitterPlanarAngleVarCtlr_IsEqual(void)
     NiPSysModifierFloatCtlr_IsEqual();
     return;
 }
-}   // namespace ns_NiPSysEmitterPlanarAngleVarCtlr_IsEqual
 
 // @f4 0x141c716c0
-namespace ns_NiPSysEmitterPlanarAngleVarCtlr_ctor_char {
 extern const char NiPSysEmitterPlanarAngleVarCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
 
@@ -120,10 +109,8 @@ DispatchObject* NiPSysEmitterPlanarAngleVarCtlr_ctor_char(DispatchObject* self)
     self->dispatch = NiPSysEmitterPlanarAngleVarCtlr_vftable;
     return self;
 }
-}   // namespace ns_NiPSysEmitterPlanarAngleVarCtlr_ctor_char
 
 // @f4 0x141c716f0
-namespace ns_NiPSysEmitterPlanarAngleVarCtlr_ctor {
 extern const char NiPSysEmitterPlanarAngleVarCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 
@@ -133,7 +120,6 @@ DispatchObject* NiPSysEmitterPlanarAngleVarCtlr_ctor(DispatchObject* self)
     self->dispatch = NiPSysEmitterPlanarAngleVarCtlr_vftable;
     return self;
 }
-}   // namespace ns_NiPSysEmitterPlanarAngleVarCtlr_ctor
 
 // @f4 0x141c71720
 namespace ns_NiPSysEmitterPlanarAngleVarCtlr_InterpTargetIsCorrectType {
@@ -279,7 +265,6 @@ NiPSysEmitterPlanarAngleVarCtlr::~NiPSysEmitterPlanarAngleVarCtlr()
 }   // namespace ns_CreateNS_NiPSysEmitterPlanarAngleVarCtlr_Create
 
 // @f4 0x141c717f0
-namespace ns_NiPSysEmitterPlanarAngleVarCtlr_dtor {
 void NiPSysModifierCtlr_dtor();
 
 void NiPSysEmitterPlanarAngleVarCtlr_dtor(void)
@@ -287,10 +272,8 @@ void NiPSysEmitterPlanarAngleVarCtlr_dtor(void)
     NiPSysModifierCtlr_dtor();
     return;
 }
-}   // namespace ns_NiPSysEmitterPlanarAngleVarCtlr_dtor
 
 // @f4 0x141c71800
-namespace ns_NiPSysEmitterPlanarAngleVarCtlr_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -310,7 +293,6 @@ void* NiPSysEmitterPlanarAngleVarCtlr_scalar_deleting_dtor(void* apArg1, int apA
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysEmitterPlanarAngleVarCtlr_scalar_deleting_dtor
 
 // @f4 0x141c71870
 namespace ns_NiPSysEmitterPlanarAngleVarCtlr_GetRTTI {
@@ -330,14 +312,12 @@ const NiRTTI* NiPSysEmitterPlanarAngleVarCtlr::GetRTTI() const
 }   // namespace ns_NiPSysEmitterPlanarAngleVarCtlr_GetRTTI
 
 // @f4 0x141c71880
-namespace ns_NiPSysEmitter_SetPlanarAngleVar {
 // movss dword ptr [rcx + 0x48], xmm1. // src: reasoned name
 
 void NiPSysEmitter_SetPlanarAngleVar(void* self, float fPlanarAngleVar)
 {
     ((fields::NiPSysEmitter *)self)->m_fPlanarAngleVar = fPlanarAngleVar;
 }
-}   // namespace ns_NiPSysEmitter_SetPlanarAngleVar
 
 // @f4 0x142af34e0
 namespace ns_init_NiPSysEmitterPlanarAngleVarCtlr_ms_RTTI {

@@ -9,7 +9,6 @@
 #include "TESForm.h"
 
 // @f4 0x140723c20
-namespace ns_TESUseItemPackageData_ctor {
 extern void* TESUseItemPackageData_vftable[];
 
 void** TESUseItemPackageData_ctor(void** apThis)
@@ -18,7 +17,6 @@ void** TESUseItemPackageData_ctor(void** apThis)
 	*apThis = TESUseItemPackageData_vftable;
 	return apThis;
 }
-}   // namespace ns_TESUseItemPackageData_ctor
 
 // @f4 0x140723c80
 namespace ns_TESUseItemPackageData_Copy {

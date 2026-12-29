@@ -415,7 +415,6 @@ void hkbGeneratorTransitionEffect::updateSync(const hkbContext &context) {
 }   // namespace ns_hkbGeneratorTransitionEffect_updateSync
 
 // @f4 0x1418d3b50
-namespace ns_hkbGeneratorTransitionEffect_isDone {
 uint8_t hkbGeneratorTransitionEffect_isDone(int64_t self)
 {
   if (((0.0 < ((fields::hkbGeneratorTransitionEffect *)self)->m_timeInTransition) &&
@@ -425,7 +424,6 @@ uint8_t hkbGeneratorTransitionEffect_isDone(int64_t self)
   }
   return 0;
 }
-}   // namespace ns_hkbGeneratorTransitionEffect_isDone
 
 // @f4 0x1418d3bb0
 namespace ns_hkbGeneratorTransitionEffect_SetTimeInTransition {

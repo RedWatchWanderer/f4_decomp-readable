@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 // @f4 0x141df0ef0
-namespace ns_finishLoadedObjecthkSkinnedRefMeshShape {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkSkinnedRefMeshShape_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -14,7 +13,6 @@ void finishLoadedObjecthkSkinnedRefMeshShape(void* apThis)
 	if (apThis)
 		hkSkinnedRefMeshShape_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkSkinnedRefMeshShape
 
 // @f4 0x141df0f10
 namespace ns_cleanupLoadedObjecthkSkinnedRefMeshShape {
@@ -53,7 +51,6 @@ void* getVtablehkSkinnedRefMeshShape()
 }   // namespace ns_getVtablehkSkinnedRefMeshShape
 
 // @f4 0x142b068f0
-namespace ns_init_hkSkinnedRefMeshShapeClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -71,10 +68,8 @@ void init_hkSkinnedRefMeshShapeClass()
     hkClass_ctor(hkSkinnedRefMeshShapeClass, "hkSkinnedRefMeshShape", hkMeshShapeClass, 64,
                   0, 0, 0, 0, hkSkinnedRefMeshShape_Members, 4, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkSkinnedRefMeshShapeClass
 
 // @f4 0x142b06960
-namespace ns_init_hkSkinnedRefMeshShapeTypeInfo {
 extern const char* hkSkinnedRefMeshShapeTypeInfo;
 extern const char* hkSkinnedRefMeshShapeTypeInfo_m_scopedName;
 extern void* hkSkinnedRefMeshShapeTypeInfo_m_finishLoadedObjectFunction;
@@ -95,4 +90,3 @@ void init_hkSkinnedRefMeshShapeTypeInfo()
 	hkSkinnedRefMeshShapeTypeInfo_m_vtable = pType;
 	hkSkinnedRefMeshShapeTypeInfo_m_size = 0x40;
 }
-}   // namespace ns_init_hkSkinnedRefMeshShapeTypeInfo

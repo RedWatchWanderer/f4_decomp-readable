@@ -446,8 +446,6 @@ void BSImagespaceShaderLensFlare_SetupLensFlareSprite(LensFlareShader *shader, c
 }   // namespace ns_BSImagespaceShaderLensFlare_SetupLensFlareSprite
 
 // @f4 0x142c090d0
-namespace ns_atexit_fLensFlareFalloffRange {
 // src: PC_PDB_2019 0x142b4b710: fLensFlareFalloffRange. One definition, two functions: its dynamic initializer 0x142b4b710 and its atexit
 // destructor 0x142c090d0.
 SettingT<INISettingCollection> fLensFlareFalloffRange("fLensFlareFalloffRange:ImageSpace", 256.0f);
-}   // namespace ns_atexit_fLensFlareFalloffRange

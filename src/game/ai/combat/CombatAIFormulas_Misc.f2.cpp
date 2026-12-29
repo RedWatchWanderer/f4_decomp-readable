@@ -9,7 +9,6 @@
 #include "shared/CombatBlackboardKey.h"
 
 // @f4 0x14123eb60
-namespace ns_CombatAIFormulas_CalcDetectionRange {
 extern float fCombatDetectionRangeOffset_uValue_str;
 extern float fCombatDetectionRangeMax_uValue_str;
 
@@ -26,7 +25,6 @@ float CombatAIFormulas_CalcDetectionRange(float minimum, float maximum)
     else
         return value;
 }
-}   // namespace ns_CombatAIFormulas_CalcDetectionRange
 
 // @f4 0x14123ed60
 namespace ns_CombatAIFormulas_CalcEffectiveDistance {

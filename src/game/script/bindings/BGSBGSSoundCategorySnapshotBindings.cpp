@@ -21,7 +21,6 @@ void GameScript_mem_SoundCategorySnapshot_Push(void* a_context, void* a_source, 
 }   // namespace ns_GameScript_mem_SoundCategorySnapshot_Push
 
 // @f4 0x1412c82f0
-namespace ns_GameScript_mem_SoundCategorySnapshot_Remove {
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void TESAudio_RemoveCategorySnapshot(void*, void*, void*);
@@ -30,7 +29,6 @@ void GameScript_mem_SoundCategorySnapshot_Remove(void* apArg1, void* apArg2, voi
 {
     TESAudio_RemoveCategorySnapshot(apArg3, apArg2, apArg3);
 }
-}   // namespace ns_GameScript_mem_SoundCategorySnapshot_Remove
 
 // @f4 0x1412c8300
 namespace ns_GameScript_BindBGSSoundCategorySnapshotTypeToScript {
@@ -402,7 +400,6 @@ void* UnpackScriptForm(const void* var) {
 }   // namespace ns_BSScript_TypeTraits_BGSSoundCategorySnapshot_ExtractFromVariable
 
 // @f4 0x1412c8950
-namespace ns_BSScript_TypeTraits_float_GetFromStackFrame {
 char* BSScript_Stack_GetStackFrameVariable(char*, char*, uint32_t, uint32_t);
 uint32_t BSScript_TypeInfo_GetRawType(char*);
 
@@ -422,7 +419,6 @@ float BSScript_TypeTraits_float_GetFromStackFrame(char* akFrame, uint32_t auiInd
     }
     return 0.0f;
 }
-}   // namespace ns_BSScript_TypeTraits_float_GetFromStackFrame
 
 // @f4 0x1412c89b0
 namespace ns_BSScript_NativeFunction0_BGSSoundCategorySnapshot_void_HasStub {
@@ -670,7 +666,6 @@ int init_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundCategorySnapshotBindings
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundCategorySnapshotBindings
 
 // @f4 0x142ad2270
-namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundCategorySnapshotBindings {
 struct FixedString;
 extern FixedString sEmptyStateNameC_BGSBGSSoundCategorySnapshotBindings;
 void BSFixedString_ctor_char(FixedString* string, const char* text);
@@ -682,7 +677,6 @@ int init_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundCategorySnapshotBindings
     BSFixedString_ctor_char(&sEmptyStateNameC_BGSBGSSoundCategorySnapshotBindings, "");
     return atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundCategorySnapshotBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundCategorySnapshotBindings
 
 // @f4 0x142ad22a0
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSSoundCategorySnapshotBindings {
@@ -701,7 +695,6 @@ int init_BSScript_Constants_sSelfVarNameC_BGSBGSSoundCategorySnapshotBindings()
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSSoundCategorySnapshotBindings
 
 // @f4 0x142ad22d0
-namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSSoundCategorySnapshotBindings {
 struct BSFixedString;
 extern BSFixedString sStateVarNameC_BGSBGSSoundCategorySnapshotBindings;
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
@@ -714,7 +707,6 @@ int init_BSScript_Constants_sStateVarNameC_BGSBGSSoundCategorySnapshotBindings()
     BSFixedString_ctor_char(&sStateVarNameC_BGSBGSSoundCategorySnapshotBindings, "::State");
     return atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSSoundCategorySnapshotBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSSoundCategorySnapshotBindings
 
 // @f4 0x142ad2300
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundCategorySnapshotBindings {
@@ -732,14 +724,12 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundCategorySna
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundCategorySnapshotBindings
 
 // @f4 0x142bf6da0
-namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundCategorySnapshotBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sBaseObjectNameC_BGSBGSSoundCategorySnapshotBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundCategorySnapshotBindings() { BSFixedString_dtor(&sBaseObjectNameC_BGSBGSSoundCategorySnapshotBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundCategorySnapshotBindings
 
 // @f4 0x142bf6db0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundCategorySnapshotBindings {
@@ -752,14 +742,12 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundCategorySnapshotBindi
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundCategorySnapshotBindings
 
 // @f4 0x142bf6dc0
-namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSSoundCategorySnapshotBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sSelfVarNameC_BGSBGSSoundCategorySnapshotBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSSoundCategorySnapshotBindings() { BSFixedString_dtor(&sSelfVarNameC_BGSBGSSoundCategorySnapshotBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSSoundCategorySnapshotBindings
 
 // @f4 0x142bf6dd0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSSoundCategorySnapshotBindings {
@@ -772,11 +760,9 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSSoundCategorySnapshotBinding
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSSoundCategorySnapshotBindings
 
 // @f4 0x142bf6de0
-namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundCategorySnapshotBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSSoundCategorySnapshotBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundCategorySnapshotBindings() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BGSBGSSoundCategorySnapshotBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundCategorySnapshotBindings

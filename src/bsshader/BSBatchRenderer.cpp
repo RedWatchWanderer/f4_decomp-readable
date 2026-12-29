@@ -3320,7 +3320,6 @@ int GroupingAlphaCompare(const void* left, const void* right)
 }   // namespace ns_GroupingAlphaCompare
 
 // @f4 0x1428822b0
-namespace ns_BSBatchRenderer_lambda_252f7754_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -3339,7 +3338,6 @@ bool BSBatchRenderer_lambda_252f7754_operator_call(HandleOwner* owner, void** ha
     }
     return false;
 }
-}   // namespace ns_BSBatchRenderer_lambda_252f7754_operator_call
 
 // @f4 0x142882340
 namespace ns_BSBatchRenderer_lambda_c45c5823_operator_call {
@@ -3520,7 +3518,6 @@ void* BSBatchRenderer_GeometryGroup_vector_deleting_dtor(RefElement* data, uint3
 }   // namespace ns_BSBatchRenderer_GeometryGroup_vector_deleting_dtor
 
 // @f4 0x1428828a0
-namespace ns_BSSimpleList_unsigned_int_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -3540,7 +3537,6 @@ void* BSSimpleList_unsigned_int_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSSimpleList_unsigned_int_scalar_deleting_dtor
 
 // @f4 0x142882900
 namespace ns_BSBatchRenderer_scalar_deleting_dtor {
@@ -3649,7 +3645,6 @@ void* BSBatchRenderer_GeometryGroup_scalar_deleting_dtor(Object* apArg1, int apA
 }   // namespace ns_BSBatchRenderer_GeometryGroup_scalar_deleting_dtor
 
 // @f4 0x142882a70
-namespace ns_BSBatchRenderer_PassGroup_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -3667,7 +3662,6 @@ void* BSBatchRenderer_PassGroup_scalar_deleting_dtor(void* apArg1, unsigned char
     }
     return apArg1;
 }
-}   // namespace ns_BSBatchRenderer_PassGroup_scalar_deleting_dtor
 
 // @f4 0x142882ac0
 namespace ns_BSTArray_Add_CommandBufferPassesDataEntry {

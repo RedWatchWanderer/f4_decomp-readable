@@ -8,7 +8,6 @@
 #include "shared/hkBlockStreamBase.h"
 
 // @f4 0x14191cca0
-namespace ns_hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateInverseDirectionH_hknpMxContactSolverSetup {
 // hkMxVectorUtil::hkMxVectorfUtil_Implementation::rotateInverseDirectionH
 // Rotates the three directions of vIn by the inverse of the rotation part
 // of the 4x3 matrix, storing the three results in vOut.
@@ -68,7 +67,6 @@ void hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateInverseDirectionH_hknpM
         vOut.setVector<2>(out);
     }
 }
-}   // namespace ns_hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateInverseDirectionH_hknpMxContactSolverSetup
 
 // @f4 0x14191cdd0
 namespace ns_hknpMxContactSolverSetup_initConstants {
@@ -240,7 +238,6 @@ void hknpMxContactSolverSetup::BuildConfig::init(hknpMotion const * motionA, hkn
 
 // @f4 0x14191f7e0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hknpCalculateCorrectedDistances_hknpMxContactSolverSetup {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ?
 // unit:   -Zi -W4 -WX -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -YuPhysics/Internal/hknpInternal.h -Gd -TP
@@ -302,11 +299,9 @@ void hknpCalculateCorrectedDistances(const hkVector4f& velocities, const hkVecto
     distanceOffset.setMin(distanceOffset, negEps);
     prevFrameRhs = dist;
 }
-}   // namespace ns_hknpCalculateCorrectedDistances_hknpMxContactSolverSetup
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x14191f8f0
-namespace ns_hknpContactSolverSetup_setRhsSubLastVelocity_4_1_hknpMxContactSolverSetup {
 // src: PC_PDB_2019 0x14191f8f0
 
 template <int M, int N>
@@ -359,7 +354,6 @@ template void hknpContactSolverSetup_setRhsSubLastVelocity<4, 1>(
     const hkVector4f& mBLastAngularVelocity,
     const hkVector4f& rhs,
     hkVector4f& updatedRhs);
-}   // namespace ns_hknpContactSolverSetup_setRhsSubLastVelocity_4_1_hknpMxContactSolverSetup
 
 // @f4 0x14191f9e0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

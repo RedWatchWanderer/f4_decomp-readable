@@ -188,7 +188,6 @@ bool MiscStatsSL_lambda_129e58cb_operator_call(void* context, ManagedObject* con
 }   // namespace ns_MiscStatsSL_lambda_129e58cb_operator_call
 
 // @f4 0x140d55b90
-namespace ns_MiscStatsSL_lambda_129e58cb_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -205,7 +204,6 @@ bool MiscStatsSL_lambda_129e58cb_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_MiscStatsSL_lambda_129e58cb_helper_func_cdecl
 
 // @f4 0x140d55c20
 namespace ns_MiscStatManager_RevertStatVisitor_Visit {
@@ -384,7 +382,6 @@ void init_DEG_15_MiscStatsSL()
 }   // namespace ns_init_DEG_15_MiscStatsSL
 
 // @f4 0x142aa37c0
-namespace ns_init_DEG_1_MiscStatsSL {
 extern float DEG_TO_RAD_MiscStatsSL;
 extern float DEG_1_MiscStatsSL;
 
@@ -392,7 +389,6 @@ void init_DEG_1_MiscStatsSL()
 {
     DEG_1_MiscStatsSL = DEG_TO_RAD_MiscStatsSL;
 }
-}   // namespace ns_init_DEG_1_MiscStatsSL
 
 // @f4 0x142aa37e0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MiscStatsSL {
@@ -481,7 +477,6 @@ void init_bhkConvert_vHk2BSScaleSC_MiscStatsSL()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MiscStatsSL
 
 // @f4 0x142bdc3d0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MiscStatsSL {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -500,7 +495,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mis
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MiscStatsSL
 
 // @f4 0x142bdc430
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MiscStatsSL {

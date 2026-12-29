@@ -5082,13 +5082,11 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMessagesModel
 
 // @f4 0x142bc9670
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMessagesModel {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMessagesModel()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMessagesModel
 
 // @f4 0x142bc9680
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMessagesModel {

@@ -87,22 +87,16 @@ ShaderDefine* BSGrassShaderMacros_Get(unsigned technique, ShaderDefine* defines)
 }   // namespace ns_BSGrassShaderMacros_Get
 
 // @f4 0x142825470
-namespace ns_BSGrassShaderMacros_GetVertexShaderID {
 int BSGrassShaderMacros_GetVertexShaderID(int value)
 {
     return value;
 }
-}   // namespace ns_BSGrassShaderMacros_GetVertexShaderID
 
 // @f4 0x142825480
-namespace ns_BSGrassShaderMacros_GetPixelShaderID {
 int BSGrassShaderMacros_GetPixelShaderID(int value)
 {
     return value;
 }
-}   // namespace ns_BSGrassShaderMacros_GetPixelShaderID
 
 // @f4 0x142825490
-namespace ns_BSGrassShaderMacros_GetShaderVersion {
 int BSGrassShaderMacros_GetShaderVersion(void* self) { return 9; }
-}   // namespace ns_BSGrassShaderMacros_GetShaderVersion

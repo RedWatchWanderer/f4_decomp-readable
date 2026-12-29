@@ -284,7 +284,6 @@ bool Clouds_lambda_4fa8d12b_helper_func_cdecl(ManagedObject* const& object)
 }   // namespace ns_Clouds_lambda_4fa8d12b_helper_func_cdecl
 
 // @f4 0x140646b30
-namespace ns_Clouds_lambda_c973a2c3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -293,7 +292,6 @@ bool Clouds_lambda_c973a2c3_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_Clouds_lambda_c973a2c3_operator_call
 
 // @f4 0x140646b50
 namespace ns_Clouds_lambda_c973a2c3_helper_func_cdecl {
@@ -407,7 +405,6 @@ void Clouds_ZeroGeo(SlotTable* table)
 }   // namespace ns_Clouds_ZeroGeo
 
 // @f4 0x1429da230
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Clouds {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Clouds();
 int atexit_atonexit(void (*callback)());
@@ -424,7 +421,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Clouds
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Clouds);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Clouds
 
 // @f4 0x1429da260
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Clouds {
@@ -457,7 +453,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Clouds(void) 
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Clouds
 
 // @f4 0x1429da290
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Clouds {
 extern unsigned char EmptyIdentifierSC_Clouds[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -465,7 +460,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Clouds()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Clouds, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Clouds
 
 // @f4 0x142b70890
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Clouds {

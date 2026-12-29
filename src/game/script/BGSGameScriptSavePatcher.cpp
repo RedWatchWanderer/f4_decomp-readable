@@ -77,7 +77,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptSavePatcher()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptSavePatcher
 
 // @f4 0x142ad4400
-namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptSavePatcher {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptSavePatcher[];
 void BSFixedString_ctor_char(void*, void*);
@@ -89,7 +88,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptSavePatcher()
     BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptSavePatcher, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptSavePatcher);
 }
-}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptSavePatcher
 
 // @f4 0x142ad4430
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptSavePatcher {
@@ -139,7 +137,6 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptSavePatch
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptSavePatcher
 
 // @f4 0x142bf79a0
-namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptSavePatcher {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSGameScriptSavePatcher;
 void BSFixedString_dtor(BSFixedString* string);
@@ -149,7 +146,6 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptSavePatcher()
 {
     BSFixedString_dtor(&sBaseObjectNameC_BGSGameScriptSavePatcher);
 }
-}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptSavePatcher
 
 // @f4 0x142bf79b0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptSavePatcher {
@@ -189,7 +185,6 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptSavePatcher()
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptSavePatcher
 
 // @f4 0x142bf79e0
-namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptSavePatcher {
 void BSFixedString_dtor(void* object);
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptSavePatcher;
 
@@ -197,4 +192,3 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptSavePat
 {
     BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BGSGameScriptSavePatcher);
 }
-}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptSavePatcher

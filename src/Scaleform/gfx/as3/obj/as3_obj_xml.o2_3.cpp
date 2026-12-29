@@ -1226,7 +1226,6 @@ void Scaleform_ArrayBase_RemoveAt_Namespace(uint8_t* self, uint64_t index)
 }   // namespace ns_Scaleform_ArrayBase_RemoveAt_Namespace
 
 // @f4 0x14219b3d0
-namespace ns_Scaleform_ArrayBase_RemoveAt_XML {
 // src: PC_PDB_2019 0x14219b3d0 (declaration types; members are read and written at byte offsets)
 
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint8_t*);
@@ -1258,7 +1257,6 @@ void Scaleform_ArrayBase_RemoveAt_XML(uint8_t* self, uint64_t index)
         return;
     }
 }
-}   // namespace ns_Scaleform_ArrayBase_RemoveAt_XML
 
 // @f4 0x14219b460
 namespace ns_Scaleform_ArrayBase_RemoveAt_XMLAttr {
@@ -5962,11 +5960,9 @@ void ArrayDataBase<Scaleform::GFx::AS3::XMLParser::Kind, AllocatorDH_POD<Scalefo
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_XMLParser
 
 // @f4 0x14219cf20
-namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_ResolveNamespaces {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_Instances_fl_XML_ResolveNamespaces() {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_ResolveNamespaces
 
 // @f4 0x14219d4b0
 namespace ns_Scaleform_GFx_AS3_Instances_FunctionBase_RetrieveResult {
@@ -6431,11 +6427,9 @@ void SparseArray::Set(uint64_t ind, const Value& v)
 }   // namespace ns_Scaleform_GFx_AS3_Impl_SparseArray_Set
 
 // @f4 0x14219dea0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_SetChildren {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_Instances_fl_XML_SetChildren() {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_SetChildren
 
 // @f4 0x14219e1d0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLAttr_SetData {
@@ -6524,11 +6518,9 @@ void Scaleform_GFx_AS3_Instances_fl_XMLElement_SetNamespace2(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLElement_SetNamespace2
 
 // @f4 0x14219e280
-namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_SetNamespace {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_Instances_fl_XML_SetNamespace() {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_SetNamespace
 
 // @f4 0x14219e290
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLAttr_SetNamespace {
@@ -6912,7 +6904,6 @@ uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Domain_SetPtr(ui
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Domain_SetPtr
 
 // @f4 0x1421a00a0
-namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_GlobalObjectScript {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
 uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_GlobalObjectScript(uint64_t* self, uint64_t p)
@@ -6935,7 +6926,6 @@ uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_GlobalObjectScript(uint64_t* self, uint6
     }
     return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_GlobalObjectScript
 
 // @f4 0x1421a0120
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_QName_SetPtr {
@@ -6964,7 +6954,6 @@ uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_QName_SetPtr(uin
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_QName_SetPtr
 
 // @f4 0x1421a01a0
-namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_RegExp_SetPtr {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
 uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_RegExp_SetPtr(uint64_t* self, uint64_t p)
@@ -6987,7 +6976,6 @@ uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_RegExp_SetPtr(ui
     }
     return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_RegExp_SetPtr
 
 // @f4 0x1421a0220
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAppDomain_SetPtr {
@@ -7016,7 +7004,6 @@ uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAppDomain_SetPtr(uint64_t* 
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAppDomain_SetPtr
 
 // @f4 0x1421a02a0
-namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XML_SetPtr {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
 uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XML_SetPtr(uint64_t* self, uint64_t p)
@@ -7039,7 +7026,6 @@ uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XML_SetPtr(uint6
     }
     return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XML_SetPtr
 
 // @f4 0x1421a0320
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XMLList_SetPtr {
@@ -7280,11 +7266,9 @@ void Scaleform_GFx_AS3_Classes_ClassClass_SetupPrototype(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_AS3_Classes_ClassClass_SetupPrototype
 
 // @f4 0x1421a05d0
-namespace ns_Scaleform_GFx_AS3_Classes_fl_Object_SetupSlotValues {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_Classes_fl_Object_SetupSlotValues() {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Classes_fl_Object_SetupSlotValues
 
 // @f4 0x1421a05e0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_UserDefined_SetupSlotValues {
@@ -9005,7 +8989,6 @@ double Scaleform_GFx_AS3_Instances_fl_Date_TimeClip(double x)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_TimeClip
 
 // @f4 0x1421a1ea0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_TimeFromYear {
 double Scaleform_GFx_AS3_Instances_fl_Date_TimeFromYear(double year)
 {
     double quarter = floor((year - 1969.0) * 0.25);
@@ -9014,7 +8997,6 @@ double Scaleform_GFx_AS3_Instances_fl_Date_TimeFromYear(double year)
     double leap = floor((year - 1601.0) / 400.0);
     return days * 86400000.0 + leap * 86400000.0;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_TimeFromYear
 
 // @f4 0x1421a1f50
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_TimeWithinDay {
@@ -9836,7 +9818,6 @@ void Scaleform::GFx::AS3::Instances::fl::XMLText::ToXMLString(Scaleform::StringB
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLText_ToXMLString
 
 // @f4 0x1421a3af0
-namespace ns_Scaleform_GFx_ASString_TruncateWhitespace {
 extern uint64_t Scaleform_GFx_ASConstString_TruncateWhitespaceNode(void);
 
 int64_t * Scaleform_GFx_ASString_TruncateWhitespace(uint64_t argument1,int64_t *argument2)
@@ -9848,7 +9829,6 @@ int64_t * Scaleform_GFx_ASString_TruncateWhitespace(uint64_t argument1,int64_t *
   *argument2 = truncateWhitespaceNode;
   return argument2;
 }
-}   // namespace ns_Scaleform_GFx_ASString_TruncateWhitespace
 
 // @f4 0x1421a3b10
 namespace ns_Scaleform_StringDataPtr_TruncateWhitespace {
@@ -9916,7 +9896,6 @@ void Date::UTC(Value& result, unsigned int argc, const Value* const argv)
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_Date_UTC
 
 // @f4 0x1421a3bb0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_WeekDay {
 extern double real_4194997000000000;
 extern double real_401c000000000000;
 extern double real_4010000000000000;
@@ -9928,7 +9907,6 @@ int Scaleform_GFx_AS3_Instances_fl_Date_WeekDay(double value)
         result += 7;
     return result;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_WeekDay
 
 // @f4 0x1421a3bf0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_YearFromTime {
@@ -10106,7 +10084,6 @@ void atan2(AS3MathObject *self, double &result, double y, double x)
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_Math_atan2
 
 // @f4 0x1421a4460
-namespace ns_Scaleform_GFx_AS3_Classes_fl_Math_atan {
 // src: REASONED (no name in the shared symbol map; stores the arc tangent of the third value)
 void Scaleform_GFx_AS3_Classes_fl_Math_atan(double a, double* pOut, double c, double d)
 {
@@ -10114,7 +10091,6 @@ void Scaleform_GFx_AS3_Classes_fl_Math_atan(double a, double* pOut, double c, do
     (void)d;
     *pOut = atan(c);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Classes_fl_Math_atan
 
 // @f4 0x1421a4480
 namespace ns_Scaleform_GFx_AS3_Classes_fl_Math_ceil {
@@ -10323,7 +10299,6 @@ void Scaleform_GFx_AS3_Classes_fl_Domain_currentDomainGet(uint8_t* self, uint8_t
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_Domain_currentDomainGet
 
 // @f4 0x1421a4600
-namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_dateGet {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void Scaleform_GFx_AS3_Instances_fl_Date_AS3getDate();
 
@@ -10332,7 +10307,6 @@ void Scaleform_GFx_AS3_Instances_fl_Date_dateGet(void)
     Scaleform_GFx_AS3_Instances_fl_Date_AS3getDate();
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_dateGet
 
 // @f4 0x1421a4610
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_dateSet {
@@ -10476,7 +10450,6 @@ void Scaleform_GFx_AS3_Instances_fl_Date_dayGet(void)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_dayGet
 
 // @f4 0x1421a46d0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_dayUTCGet {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCDay();
 
@@ -10485,7 +10458,6 @@ void Scaleform_GFx_AS3_Instances_fl_Date_dayUTCGet(void)
     Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCDay();
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_dayUTCGet
 
 // @f4 0x1421a46e0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_decodeURI {
@@ -10958,7 +10930,6 @@ void Scaleform_GFx_AS3_Instances_fl_RegExp_dotallGet(const Record* self, unsigne
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_RegExp_dotallGet
 
 // @f4 0x1421a4be0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_encodeURIComponent {
 // src: PC_PDB_2019 0x1421a4be0 (declaration types; members are read and written at byte offsets)
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
@@ -11008,7 +10979,6 @@ void Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_encodeURIComponent(uint8_t* 
         ((void (*)(uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)Scaleform_Memory_pGlobalHeap) + 0x60))(Scaleform_Memory_pGlobalHeap, (uint8_t*)(t10 & 0xfffffffffffffffcull));
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_encodeURIComponent
 
 // @f4 0x1421a4ca0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Error_errorIDGet {
@@ -11095,7 +11065,6 @@ void Scaleform_GFx_AS3_Classes_fl_Math_floor(void* pThis, double& result, double
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_Math_floor
 
 // @f4 0x1421a5260
-namespace ns_Scaleform_GFx_AS3_Classes_fl_String_fromCharCode {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void Scaleform_GFx_AS3_Classes_fl_String_AS3fromCharCode();
 
@@ -11104,7 +11073,6 @@ void Scaleform_GFx_AS3_Classes_fl_String_fromCharCode(void)
     Scaleform_GFx_AS3_Classes_fl_String_AS3fromCharCode();
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Classes_fl_String_fromCharCode
 
 // @f4 0x1421a5390
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_fullYearGet {
@@ -11119,7 +11087,6 @@ void Scaleform_GFx_AS3_Instances_fl_Date_fullYearGet(void)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_fullYearGet
 
 // @f4 0x1421a53a0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_fullYearSet {
 int Scaleform_GFx_AS3_Instances_fl_Date_GetLocalTZA(void* self);
 void Scaleform_GFx_AS3_Instances_fl_Date_applyDateArg(void* self, void* unused, double value, double converted);
 
@@ -11128,7 +11095,6 @@ void Scaleform_GFx_AS3_Instances_fl_Date_fullYearSet(void* self, double value, d
     int result = Scaleform_GFx_AS3_Instances_fl_Date_GetLocalTZA(self);
     Scaleform_GFx_AS3_Instances_fl_Date_applyDateArg(self, 0, second, (double)result);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_fullYearSet
 
 // @f4 0x1421a53e0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_fullYearUTCGet {
@@ -11728,7 +11694,6 @@ void Scaleform_GFx_AS3_Instances_fl_Date_hoursGet(void)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_hoursGet
 
 // @f4 0x1421a58b0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_hoursSet {
 int Scaleform_GFx_AS3_Instances_fl_Date_GetLocalTZA(void* self);
 void Scaleform_GFx_AS3_Instances_fl_Date_applyTimeArg(void* self, void* unused, double value, double converted);
 
@@ -11737,7 +11702,6 @@ void Scaleform_GFx_AS3_Instances_fl_Date_hoursSet(void* self, double value, doub
     int result = Scaleform_GFx_AS3_Instances_fl_Date_GetLocalTZA(self);
     Scaleform_GFx_AS3_Instances_fl_Date_applyTimeArg(self, 0, second, (double)result);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_hoursSet
 
 // @f4 0x1421a58f0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_hoursUTCGet {
@@ -12108,7 +12072,6 @@ void ThunkFunction::length(Value& result, unsigned argc, const Value* argv)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_ThunkFunction_length
 
 // @f4 0x1421a5df0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_Array_lengthGet_ulong {
 // src: PC_PDB_2019 0x1421a5df0
 // Scaleform::GFx::AS3::Instances::fl::Array::lengthGet(unsigned long& result)
 // The element count is the 32-bit value at offset 0x40 of the object.
@@ -12117,7 +12080,6 @@ void Scaleform_GFx_AS3_Instances_fl_Array_lengthGet_ulong(char* self, unsigned l
 {
     result = *reinterpret_cast<unsigned long*>(self + 0x40);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Array_lengthGet_ulong
 
 // @f4 0x1421a5e00
 namespace ns_Scaleform_GFx_AS3_Instances_FunctionBase_lengthGet {
@@ -14515,7 +14477,6 @@ void Scaleform_GFx_AS3_Instances_fl_Date_millisecondsGet(void)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_millisecondsGet
 
 // @f4 0x1421a66a0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_millisecondsSet {
 int Scaleform_GFx_AS3_Instances_fl_Date_GetLocalTZA(void* self);
 void Scaleform_GFx_AS3_Instances_fl_Date_applyTimeArg(void*,void*,double,double);
 
@@ -14524,7 +14485,6 @@ void Scaleform_GFx_AS3_Instances_fl_Date_millisecondsSet(void* self, double a, d
     int count = Scaleform_GFx_AS3_Instances_fl_Date_GetLocalTZA(self);
     Scaleform_GFx_AS3_Instances_fl_Date_applyTimeArg(self, (void*)3, b, (double)count);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_millisecondsSet
 
 // @f4 0x1421a66e0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_millisecondsUTCGet {
@@ -14624,7 +14584,6 @@ void Scaleform::GFx::AS3::Instances::fl::Date::minutesSet(const Value& result, d
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_minutesSet
 
 // @f4 0x1421a68f0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_minutesUTCGet {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCMinutes();
 
@@ -14633,7 +14592,6 @@ void Scaleform_GFx_AS3_Instances_fl_Date_minutesUTCGet(void)
     Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCMinutes();
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_minutesUTCGet
 
 // @f4 0x1421a6900
 #pragma push_macro("F4_DATE_DECL")
@@ -15276,7 +15234,6 @@ void Math_1a7040::pow(double& result, double x, double y)
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_Math_pow
 
 // @f4 0x1421a70c0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_print {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_trace();
 
@@ -15285,7 +15242,6 @@ void Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_print(void)
     Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_trace();
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_print
 
 // @f4 0x1421a70d0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_prototypeGet_AS3_Obj_All {
@@ -15586,13 +15542,11 @@ void Scaleform_GFx_AS3_Instances_fl_XML_prototypeSet()
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_prototypeSet
 
 // @f4 0x1421a7340
-namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLList_prototypeSet {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_XMLList_prototypeSet()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLList_prototypeSet
 
 // @f4 0x1421a7350
 namespace ns_Scaleform_GFx_AS3_Classes_fl_Math_random {
@@ -15725,7 +15679,6 @@ void Math::round(double& result, double x)
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_Math_round
 
 // @f4 0x1421a7460
-namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_secondsGet {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void Scaleform_GFx_AS3_Instances_fl_Date_AS3getSeconds();
 
@@ -15734,7 +15687,6 @@ void Scaleform_GFx_AS3_Instances_fl_Date_secondsGet(void)
     Scaleform_GFx_AS3_Instances_fl_Date_AS3getSeconds();
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_secondsGet
 
 // @f4 0x1421a7470
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_secondsSet {
@@ -16946,7 +16898,6 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
 }   // namespace ns_Scaleform_HashSetBase_setRawCapacity_Value_HashFunctor_AllocatorGH
 
 // @f4 0x1421a7bd0
-namespace ns_Scaleform_GFx_AS3_Classes_fl_XML_setSettings {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void Scaleform_GFx_AS3_Classes_fl_XML_AS3setSettings();
 
@@ -16955,7 +16906,6 @@ void Scaleform_GFx_AS3_Classes_fl_XML_setSettings(void)
     Scaleform_GFx_AS3_Classes_fl_XML_AS3setSettings();
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Classes_fl_XML_setSettings
 
 // @f4 0x1421a7d50
 namespace ns_Scaleform_GFx_AS3_Classes_fl_XML_settings {
@@ -17321,7 +17271,6 @@ void Date::SetTimeClip(void*, double t) {
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_timeSet
 
 // @f4 0x1421a7fa0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_timezoneOffsetGet {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void Scaleform_GFx_AS3_Instances_fl_Date_AS3getTimezoneOffset();
 
@@ -17330,7 +17279,6 @@ void Scaleform_GFx_AS3_Instances_fl_Date_timezoneOffsetGet(void)
     Scaleform_GFx_AS3_Instances_fl_Date_AS3getTimezoneOffset();
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_timezoneOffsetGet
 
 // @f4 0x1421a7fb0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_toInt {

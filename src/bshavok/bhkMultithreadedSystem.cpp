@@ -75,9 +75,7 @@ void bhkMultithreadedSystem_AcquireMTResources(Object* apThis, unsigned char aui
 }   // namespace ns_bhkMultithreadedSystem_AcquireMTResources
 
 // @f4 0x141db90a0
-namespace ns_bhkMultithreadedSystem_QMaxNumHavokJobThreads {
 int bhkMultithreadedSystem_QMaxNumHavokJobThreads(void* self) { return 6; }
-}   // namespace ns_bhkMultithreadedSystem_QMaxNumHavokJobThreads
 
 // @f4 0x141db9460
 namespace ns_hkJobQueueCinfo_ctor {
@@ -386,14 +384,12 @@ void* hkThreadPool::hkThreadPool_scalar_deleting_dtor(unsigned int auiFlags)
 }   // namespace ns_hkThreadPool_scalar_deleting_dtor
 
 // @f4 0x141db9700
-namespace ns_bhkThreadPool_ProcessJobQueueFn {
 // Same code as 0x140390920 (matched). Original name unknown.
 extern void hkJobQueue_processAllJobs(void* context, bool flag);
 void bhkThreadPool_ProcessJobQueueFn(void* context)
 {
     hkJobQueue_processAllJobs(context, true);
 }
-}   // namespace ns_bhkThreadPool_ProcessJobQueueFn
 
 // @f4 0x141db9710
 namespace ns_bhkThreadPool_ProcessTaskQueueFn {
@@ -407,34 +403,28 @@ void bhkThreadPool_ProcessTaskQueueFn(const QueueOptions* options)
 }   // namespace ns_bhkThreadPool_ProcessTaskQueueFn
 
 // @f4 0x141db9720
-namespace ns_bhkThreadPool_appendTimerData {
 class bhkThreadPool;
 
 // src: RTTI (slot 10 of bhkThreadPool's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void bhkThreadPool_appendTimerData(bhkThreadPool* object)
 {
 }
-}   // namespace ns_bhkThreadPool_appendTimerData
 
 // @f4 0x141db9730
-namespace ns_bhkThreadPool_clearTimerData {
 class bhkThreadPool;
 
 // src: RTTI (slot 11 of bhkThreadPool's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void bhkThreadPool_clearTimerData(bhkThreadPool* object)
 {
 }
-}   // namespace ns_bhkThreadPool_clearTimerData
 
 // @f4 0x141db9740
-namespace ns_bhkThreadPool_gcThreadMemoryOnNextCompletion {
 class bhkThreadPool;
 
 // src: RTTI (slot 12 of bhkThreadPool's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void bhkThreadPool_gcThreadMemoryOnNextCompletion(bhkThreadPool* object)
 {
 }
-}   // namespace ns_bhkThreadPool_gcThreadMemoryOnNextCompletion
 
 // @f4 0x141db9750
 namespace ns_bhkThreadPool_getNumThreads {
@@ -462,7 +452,6 @@ int bhkThreadPool_getNumThreads(const UnknownRecord* record)
 }   // namespace ns_bhkThreadPool_getNumThreads
 
 // @f4 0x141db9760
-namespace ns_bhkThreadPool_isProcessing {
 extern bool BSJobs_JobList_IsSubmitted(void* object);
 extern bool BSJobs_JobList_TryWait(void* object);
 
@@ -477,7 +466,6 @@ bool HasUnsatisfiedChildCondition(void* owner)
     }
     return true;
 }
-}   // namespace ns_bhkThreadPool_isProcessing
 
 // @f4 0x141db97a0
 namespace ns_bhkThreadPool_processJobQueue {
@@ -641,7 +629,6 @@ void bhkThreadPool_setNumThreads(UnknownRecord* record, int value)
 }   // namespace ns_bhkThreadPool_setNumThreads
 
 // @f4 0x141db9970
-namespace ns_bhkThreadPool_waitForCompletion {
 class bhkThreadPool;
 
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* handle, unsigned long milliseconds, int alertable);
@@ -653,4 +640,3 @@ unsigned long bhkThreadPool_waitForCompletion(bhkThreadPool* object)
     void** event = *reinterpret_cast<void***>(reinterpret_cast<char*>(object) + 0x28);
     return WaitForSingleObjectEx(*event, 0xFFFFFFFF, 0);
 }
-}   // namespace ns_bhkThreadPool_waitForCompletion

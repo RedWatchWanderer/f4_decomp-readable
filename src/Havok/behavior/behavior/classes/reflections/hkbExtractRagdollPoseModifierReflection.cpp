@@ -7,7 +7,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141de3520
-namespace ns_finishLoadedObjecthkbExtractRagdollPoseModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbExtractRagdollPoseModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -17,7 +16,6 @@ void finishLoadedObjecthkbExtractRagdollPoseModifier(void* apThis)
 	if (apThis)
 		hkbExtractRagdollPoseModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbExtractRagdollPoseModifier
 
 // @f4 0x141de3540
 namespace ns_cleanupLoadedObjecthkbExtractRagdollPoseModifier {
@@ -65,7 +63,6 @@ void* getDefaulthkbExtractRagdollPoseModifierName()
 }   // namespace ns_getVtablehkbExtractRagdollPoseModifier
 
 // @f4 0x142afc170
-namespace ns_init_hkbExtractRagdollPoseModifierClass {
 extern unsigned char hkbExtractRagdollPoseModifierClass_Members[];
 extern unsigned char hkbExtractRagdollPoseModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -77,10 +74,8 @@ void init_hkbExtractRagdollPoseModifierClass()
 {
     hkClass_ctor(hkbExtractRagdollPoseModifierClass, "hkbExtractRagdollPoseModifier", hkbModifierClass, 96, 0, 0, 0, 0, hkbExtractRagdollPoseModifierClass_Members, 4, hkbExtractRagdollPoseModifier_Default, 0, 0, 1);
 }
-}   // namespace ns_init_hkbExtractRagdollPoseModifierClass
 
 // @f4 0x142afc1e0
-namespace ns_init_hkbExtractRagdollPoseModifierTypeInfo {
 extern const char* hkbExtractRagdollPoseModifierTypeInfo;
 extern const char* hkbExtractRagdollPoseModifierTypeInfo_m_scopedName;
 extern void* hkbExtractRagdollPoseModifierTypeInfo_m_finishLoadedObjectFunction;
@@ -101,4 +96,3 @@ void init_hkbExtractRagdollPoseModifierTypeInfo()
 	hkbExtractRagdollPoseModifierTypeInfo_m_vtable = pType;
 	hkbExtractRagdollPoseModifierTypeInfo_m_size = 0x60;
 }
-}   // namespace ns_init_hkbExtractRagdollPoseModifierTypeInfo

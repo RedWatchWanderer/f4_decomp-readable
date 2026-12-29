@@ -428,7 +428,6 @@ int HUDRolloverModel_ProcessEvent_TESCommandModeExitEvent(Owner* owner)
 }   // namespace ns_HUDRolloverModel_ProcessEvent_TESCommandModeExitEvent
 
 // @f4 0x140ab8720
-namespace ns_HUDRolloverModel_lambda_6cb27cb8_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
@@ -438,7 +437,6 @@ int HUDRolloverModel_lambda_6cb27cb8_operator_call(Target** slot)
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_HUDRolloverModel_lambda_6cb27cb8_operator_call
 
 // @f4 0x140ab8750
 namespace ns_HUDRolloverModel_lambda_83030965_operator_call {
@@ -579,7 +577,6 @@ bool __fastcall HUDRolloverModel_lambda_e9b5912b_operator_call(void** self) {
 }   // namespace ns_HUDRolloverModel_lambda_e9b5912b_operator_call
 
 // @f4 0x140ab88f0
-namespace ns_HUDRolloverModel_lambda_93f6bb60_operator_call {
 class TestedGlobal;
 
 extern TestedGlobal* BSTSingletonSDMBase_pinstanceS_PipboyManager;  // the object tested
@@ -594,7 +591,6 @@ bool HUDRolloverModel_lambda_93f6bb60_operator_call()
     }
     return false;
 }
-}   // namespace ns_HUDRolloverModel_lambda_93f6bb60_operator_call
 
 // @f4 0x140ab8920
 namespace ns_HUDRolloverModel_lambda_93f6bb60_helper_func_cdecl {
@@ -1094,7 +1090,6 @@ bool HUDRolloverModel_lambda_51191e85_operator_call(Context* ctx)
 }   // namespace ns_HUDRolloverModel_lambda_51191e85_operator_call
 
 // @f4 0x140ab8ee0
-namespace ns_HUDRolloverModel_lambda_1bd0bb56_operator_call {
 class LookupKey8EE0;
 void** BSTCachedCalculation_lambda_eb92ed9c_operator_call(LookupKey8EE0* key);  // the slot for the key
 
@@ -1103,7 +1098,6 @@ bool HUDRolloverModel_lambda_1bd0bb56_operator_call(LookupKey8EE0* const* holder
 {
     return *BSTCachedCalculation_lambda_eb92ed9c_operator_call(*holder) != 0;
 }
-}   // namespace ns_HUDRolloverModel_lambda_1bd0bb56_operator_call
 
 // @f4 0x140ab8f30
 namespace ns_HUDRolloverModel_lambda_f68d4242_operator_call {
@@ -2598,7 +2592,6 @@ unsigned char HUDRolloverModel_lambda_b74c8fcc_operator_call(Object* apThis)
 }   // namespace ns_HUDRolloverModel_lambda_b74c8fcc_operator_call
 
 // @f4 0x140ab9f30
-namespace ns_HUDRolloverModel_lambda_46d9b811_operator_call {
 void BSTValueEventSink_ViewCasterUpdateEvent_CopyEventData(uint64_t, uint64_t);
 void BSTOptional_SetValue(uint64_t, uint64_t);
 
@@ -2643,7 +2636,6 @@ uint8_t HUDRolloverModel_lambda_46d9b811_operator_call(int64_t *self)
   return 0;
 
 }
-}   // namespace ns_HUDRolloverModel_lambda_46d9b811_operator_call
 
 // @f4 0x140ab9fe0
 namespace ns_HUDRolloverModel_lambda_9bcf67cd_operator_call {
@@ -4891,7 +4883,6 @@ bool Conditions::HUDRolloverModel_lambda_f36bc0b5_operator_call()
 }   // namespace ns_HUDRolloverModel_lambda_f36bc0b5_operator_call
 
 // @f4 0x140abb5d0
-namespace ns_HUDRolloverModel_lambda_f869deba_operator_call {
 uint64_t BSTCachedCalculation_lambda_074410dc_operator_call(uint64_t);
 uint64_t HUDRolloverModel_lambda_8d899252_operator_call(uint64_t);
 uint64_t HUDRolloverModel_lambda_f36bc0b5_operator_call(uint64_t);
@@ -4976,7 +4967,6 @@ uint8_t HUDRolloverModel_lambda_f869deba_operator_call(uint64_t *self)
   }
   return static_cast<uint8_t>(0);
 }
-}   // namespace ns_HUDRolloverModel_lambda_f869deba_operator_call
 
 // @f4 0x140abb8e0
 namespace ns_HUDRolloverModel_lambda_2a81b530_operator_call {
@@ -5871,7 +5861,6 @@ done:
 }   // namespace ns_HUDRolloverModel_lambda_bda0d8e5_operator_call
 
 // @f4 0x140abc730
-namespace ns_HUDRolloverModel_lambda_18519540_operator_call {
 uint64_t BSTCachedCalculation_lambda_074410dc_operator_call(uint64_t);
 uint64_t ExtraDataList_GetLegendaryMod(uint64_t);
 
@@ -5902,7 +5891,6 @@ uint8_t HUDRolloverModel_lambda_18519540_operator_call(uint64_t *self)
   return 0;
 
 }
-}   // namespace ns_HUDRolloverModel_lambda_18519540_operator_call
 
 // @f4 0x140abc7a0
 namespace ns_HUDRolloverModel_lambda_5a1c4b39_operator_call {
@@ -6869,7 +6857,6 @@ CrosshairMode lambda_8022aa1ecef21b90f81b2e7ef14cf80a::operator()() const
 }   // namespace ns_HUDRolloverModel_lambda_8022aa1e_operator_call
 
 // @f4 0x140abd110
-namespace ns_HUDRolloverModel_lambda_03c7709e_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -6880,7 +6867,6 @@ bool HUDRolloverModel_lambda_03c7709e_operator_call(uint32_t* key, uint64_t* val
     }
     return false;
 }
-}   // namespace ns_HUDRolloverModel_lambda_03c7709e_operator_call
 
 // @f4 0x140abd190
 namespace ns_HUDRolloverModel_lambda_92b90809_operator_call {
@@ -6925,7 +6911,6 @@ bool HUDRolloverModel_lambda_06bcbbef_operator_call(uint32_t* key, uint64_t* val
 }   // namespace ns_HUDRolloverModel_lambda_06bcbbef_operator_call
 
 // @f4 0x140abd310
-namespace ns_HUDRolloverModel_lambda_e89e96f0_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
 
@@ -6936,7 +6921,6 @@ bool HUDRolloverModel_lambda_e89e96f0_operator_call(uint32_t* key, uint64_t* val
     }
     return false;
 }
-}   // namespace ns_HUDRolloverModel_lambda_e89e96f0_operator_call
 
 // @f4 0x140abd3a0
 namespace ns_HUDRolloverModel_lambda_e5a74b3b_operator_call {
@@ -6992,7 +6976,6 @@ bool HUDRolloverModel_lambda_1c457169_operator_call(void*, void** handle)
 }   // namespace ns_HUDRolloverModel_lambda_1c457169_operator_call
 
 // @f4 0x140abd490
-namespace ns_HUDRolloverModel_lambda_1c457169_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
@@ -7001,7 +6984,6 @@ bool HUDRolloverModel_lambda_1c457169_helper_func_cdecl(void* object) {
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_HUDRolloverModel_lambda_1c457169_helper_func_cdecl
 
 // @f4 0x140abd4c0
 namespace ns_HUDRolloverModel_lambda_421ebae4_operator_call {
@@ -7057,7 +7039,6 @@ bool HUDRolloverModel_lambda_662011aa_operator_call(void*, void** handle)
 }   // namespace ns_HUDRolloverModel_lambda_662011aa_operator_call
 
 // @f4 0x140abd590
-namespace ns_HUDRolloverModel_lambda_662011aa_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* manager, void* object);
 
@@ -7066,7 +7047,6 @@ bool HUDRolloverModel_lambda_662011aa_helper_func_cdecl(void* object) {
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, object);
     return true;
 }
-}   // namespace ns_HUDRolloverModel_lambda_662011aa_helper_func_cdecl
 
 // @f4 0x140abd5c0
 namespace ns_HUDRolloverModel_lambda_b73f5f79_operator_call {
@@ -7642,7 +7622,6 @@ int32_t Find_BSTEventSink_PlayerCommandTypeEvent(PointerArray* array, void* cons
 }   // namespace ns_Find_BSTEventSink_PlayerCommandTypeEvent
 
 // @f4 0x140abeda0
-namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDCommmandModeEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDCommmandModeEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent;
 void* BSTGlobalEvent_EventSource_HUDCommmandModeEvent_ctor(void*, void*);
@@ -7654,7 +7633,6 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDCommmandModeEvent(void* apArg1)
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent = BSTGlobalEvent_EventSource_HUDCommmandModeEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDCommmandModeEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDCommmandModeEvent
 
 // @f4 0x140abedd0
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDReinitializedEvent {
@@ -7702,7 +7680,6 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDCommmandModeEvent(void* apA
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDCommmandModeEvent
 
 // @f4 0x140abee60
-namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDReinitializedEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDReinitializedEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent;
 void* BSTGlobalEvent_EventSource_ctor_HUDReinitializedEvent(void*, void*);
@@ -7714,7 +7691,6 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDReinitializedEvent(void* ap
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent = BSTGlobalEvent_EventSource_ctor_HUDReinitializedEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDReinitializedEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDReinitializedEvent
 
 // @f4 0x140abee90
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PickRefStateChangedEvent {
@@ -7762,7 +7738,6 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_InventoryUpdateEvent(void* apA
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_InventoryUpdateEvent
 
 // @f4 0x140abef20
-namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerCommandTypeEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCommandTypeEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent;
 void* BSTGlobalEvent_EventSource_ctor_PlayerCommandTypeEvent(void*, void*);
@@ -7774,7 +7749,6 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerCommandTypeEvent(void* a
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent = BSTGlobalEvent_EventSource_ctor_PlayerCommandTypeEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCommandTypeEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerCommandTypeEvent
 
 // @f4 0x140abef50
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_QuickContainerStateRequiresUpdate {
@@ -7822,7 +7796,6 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PipboyLightEvent(void* apArg1)
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PipboyLightEvent
 
 // @f4 0x140abefe0
-namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerCommandTypeEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCommandTypeEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent;
 void* BSTGlobalEvent_EventSource_PlayerCommandTypeEvent_ctor(void*, void*);
@@ -7834,7 +7807,6 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerCommandTypeEvent(void* apArg1)
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent = BSTGlobalEvent_EventSource_PlayerCommandTypeEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCommandTypeEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerCommandTypeEvent
 
 // @f4 0x140abf010
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_HUDCommmandModeEvent {
@@ -7882,7 +7854,6 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_AutoLoadDoorRolloverEvent(
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_AutoLoadDoorRolloverEvent
 
 // @f4 0x140abf0a0
-namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDCommmandModeEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDCommmandModeEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent;
 void* BSTGlobalEvent_EventSource_ctor_HUDCommmandModeEvent(void*, void*);
@@ -7894,7 +7865,6 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDCommmandModeEvent(void*
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent = BSTGlobalEvent_EventSource_ctor_HUDCommmandModeEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDCommmandModeEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDCommmandModeEvent
 
 // @f4 0x140abf0d0
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDReinitializedEvent {
@@ -7942,7 +7912,6 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CompanionMenuEnabled(void*
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CompanionMenuEnabled
 
 // @f4 0x140abf160
-namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_InventoryUpdateEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_InventoryUpdateEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent;
 void* BSTGlobalEvent_EventSource_ctor_InventoryUpdateEvent(void*, void*);
@@ -7954,7 +7923,6 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_InventoryUpdateEvent(void*
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent = BSTGlobalEvent_EventSource_ctor_InventoryUpdateEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_InventoryUpdateEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_InventoryUpdateEvent
 
 // @f4 0x140abf190
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerCommandTypeEvent {
@@ -8002,7 +7970,6 @@ void BSTSingletonSDMBase_InitSDM_EventSource_InventoryUpdateEvent(void* apArg1)
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_InventoryUpdateEvent
 
 // @f4 0x140abf220
-namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PipboyLightEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PipboyLightEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent;
 void* BSTGlobalEvent_EventSource_PipboyLightEvent_ctor(void*, void*);
@@ -8014,7 +7981,6 @@ void BSTSingletonSDMBase_InitSDM_EventSource_PipboyLightEvent(void* apArg1)
         BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent = BSTGlobalEvent_EventSource_PipboyLightEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PipboyLightEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PipboyLightEvent
 
 // @f4 0x140abf250
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerCommandTypeEvent {
@@ -12947,7 +12913,6 @@ void LocalEventSource::BSTGlobalEvent_EventSource_dtor_HUDReinitializedEvent()
 }   // namespace ns_BSTGlobalEvent_EventSource_dtor_HUDReinitializedEvent
 
 // @f4 0x140ac5990
-namespace ns_BSTGlobalEvent_EventSource_dtor_PickRefStateChangedEvent {
 void BSTEventSource_BSTValueRequestEvent_PickRefStateChangedEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent;
@@ -12958,7 +12923,6 @@ void BSTGlobalEvent_EventSource_dtor_PickRefStateChangedEvent(RegisteredObject* 
     self->dispatch = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent = nullptr;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_dtor_PickRefStateChangedEvent
 
 // @f4 0x140ac59c0
 namespace ns_BSTGlobalEvent_EventSource_dtor_CompanionMenuEnabled {
@@ -13056,7 +13020,6 @@ void LocalEventSource::BSTGlobalEvent_EventSource_InventoryUpdateEvent_dtor()
 }   // namespace ns_BSTGlobalEvent_EventSource_InventoryUpdateEvent_dtor
 
 // @f4 0x140ac5ab0
-namespace ns_BSTGlobalEvent_EventSource_PipboyLightEvent_dtor {
 void BSTEventSource_PipboyLightEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent;
@@ -13067,7 +13030,6 @@ void BSTGlobalEvent_EventSource_PipboyLightEvent_dtor(RegisteredObject* self)
     self->dispatch = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent = nullptr;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_PipboyLightEvent_dtor
 
 // @f4 0x140ac5ae0
 namespace ns_BSTGlobalEvent_EventSource_PlayerCommandTypeEvent_dtor {
@@ -14542,7 +14504,6 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_46d9b811_operator_call()
 }   // namespace ns_BSTCachedCalculation_lambda_46d9b811_operator_call
 
 // @f4 0x140ac71b0
-namespace ns_BSTCachedCalculation_lambda_47efb7d6_operator_call {
 uint64_t BSTCachedCalculation_lambda_074410dc_operator_call(uint64_t);
 
 uint64_t BSTCachedCalculation_lambda_47efb7d6_operator_call(uint64_t self)
@@ -14563,7 +14524,6 @@ uint64_t BSTCachedCalculation_lambda_47efb7d6_operator_call(uint64_t self)
     }
     return self;
 }
-}   // namespace ns_BSTCachedCalculation_lambda_47efb7d6_operator_call
 
 // @f4 0x140ac7200
 namespace ns_BSTCachedCalculation_lambda_4a847f2b_operator_call {

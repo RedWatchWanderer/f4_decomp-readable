@@ -277,7 +277,6 @@ int hkDisplaySemiCircle_getNumSegments(const Record* record)
 }   // namespace ns_hkDisplaySemiCircle_getNumSegments
 
 // @f4 0x141aaa5d0
-namespace ns_hkDisplaySemiCircle_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -291,7 +290,6 @@ void hkDisplaySemiCircle_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkDisplaySemiCircle_operator_delete
 
 // @f4 0x141aaa620
 namespace ns_hkDisplaySemiCircle_scalar_deleting_dtor {

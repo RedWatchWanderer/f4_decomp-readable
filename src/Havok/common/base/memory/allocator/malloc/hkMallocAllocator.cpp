@@ -140,7 +140,6 @@ hkMallocAllocator hkMallocAllocator_ctor(int align)
 }   // namespace ns_hkMallocAllocator_ctor
 
 // @f4 0x1417fb1b0
-namespace ns_hkMallocAllocator_dtor {
 void hkMemoryAllocator_dtor();
 
 void hkMallocAllocator_dtor(void)
@@ -148,10 +147,8 @@ void hkMallocAllocator_dtor(void)
     hkMemoryAllocator_dtor();
     return;
 }
-}   // namespace ns_hkMallocAllocator_dtor
 
 // @f4 0x1417fb1c0
-namespace ns_hkMallocAllocator_scalar_deleting_dtor {
 void hkMemoryAllocator_dtor(void*);
 
 void* hkMallocAllocator_scalar_deleting_dtor(void* apArg1)
@@ -159,10 +156,8 @@ void* hkMallocAllocator_scalar_deleting_dtor(void* apArg1)
     hkMemoryAllocator_dtor(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkMallocAllocator_scalar_deleting_dtor
 
 // @f4 0x142ae1ea0
-namespace ns_init_s_defaultMallocAllocator {
 void atexit_s_defaultMallocAllocator();
 void atexit_atonexit(void (*cleanup)());
 
@@ -171,14 +166,11 @@ void init_s_defaultMallocAllocator()
 {
     atexit_atonexit(atexit_s_defaultMallocAllocator);
 }
-}   // namespace ns_init_s_defaultMallocAllocator
 
 // @f4 0x142bfcab0
-namespace ns_atexit_s_defaultMallocAllocator {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char s_defaultMallocAllocator;
 void hkMemoryAllocator_dtor(void *object);
 
 void atexit_s_defaultMallocAllocator() { hkMemoryAllocator_dtor(&s_defaultMallocAllocator); }
-}   // namespace ns_atexit_s_defaultMallocAllocator

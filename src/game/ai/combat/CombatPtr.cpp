@@ -307,7 +307,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatPtr
 
 // @f4 0x142a72f50
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPtr {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPtr;
 
@@ -315,7 +314,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPtr()
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPtr);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPtr
 
 // @f4 0x142a72f60
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPtr {
@@ -352,7 +350,6 @@ void init_DEG_15_CombatPtr()
 }   // namespace ns_init_DEG_15_CombatPtr
 
 // @f4 0x142a72fa0
-namespace ns_init_DEG_1_CombatPtr {
 extern float DEG_TO_RAD_CombatPtr;
 extern float DEG_1_CombatPtr;
 
@@ -360,7 +357,6 @@ void init_DEG_1_CombatPtr()
 {
     DEG_1_CombatPtr = DEG_TO_RAD_CombatPtr;
 }
-}   // namespace ns_init_DEG_1_CombatPtr
 
 // @f4 0x142a72fc0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatPtr {
@@ -397,7 +393,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatPtr()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatPtr
 
 // @f4 0x142a73010
-namespace ns_init_Movement_Constants_fSmallAngleS_CombatPtr {
 extern float DEG_1_CombatPtr;
 extern float fSmallAngleS_CombatPtr;
 
@@ -405,7 +400,6 @@ void init_Movement_Constants_fSmallAngleS_CombatPtr()
 {
     fSmallAngleS_CombatPtr = DEG_1_CombatPtr;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatPtr
 
 // @f4 0x142a73030
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatPtr {
@@ -449,7 +443,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatPtr()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatPtr
 
 // @f4 0x142bc5ca0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPtr {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -468,7 +461,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPtr
 
 // @f4 0x142bc5d00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPtr {

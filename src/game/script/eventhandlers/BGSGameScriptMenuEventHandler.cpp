@@ -3136,7 +3136,6 @@ int BSTSetBase_ForEach_lambda_5fa9d02a(Table* table, void* context) {
 }   // namespace ns_BSTSetBase_ForEach_lambda_5fa9d02a
 
 // @f4 0x14133ab50
-namespace ns_BSTSetBase_ForEach_lambda_641fe83a {
 void BSTScatterTableBase_ForEachImpl_lambda_641fe83a(void* self, void** value);
 
 void BSTSetBase_ForEach_lambda_641fe83a(void* self, void* value)
@@ -3144,7 +3143,6 @@ void BSTSetBase_ForEach_lambda_641fe83a(void* self, void* value)
     void* saved = value;
     BSTScatterTableBase_ForEachImpl_lambda_641fe83a((uint8_t*)self + 8, &saved);
 }
-}   // namespace ns_BSTSetBase_ForEach_lambda_641fe83a
 
 // @f4 0x14133ab70
 namespace ns_BSTSetBase_ForEach_lambda_74e9058b {
@@ -7189,12 +7187,10 @@ void* std_Callable_base_lambda_3f5623e4_0_Get_BGSGameScriptMenuEventHandler(void
 }   // namespace ns_std_Callable_base_lambda_3f5623e4_0_Get_BGSGameScriptMenuEventHandler
 
 // @f4 0x14133f690
-namespace ns_std_Callable_base_lambda_3f5623e4_0_Get_BGSGameScriptMenuEventHandler_2 {
 void* std_Callable_base_lambda_3f5623e4_0_Get_BGSGameScriptMenuEventHandler_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_3f5623e4_0_Get_BGSGameScriptMenuEventHandler_2
 
 // @f4 0x14133f6a0
 namespace ns_std_Callable_base_lambda_55872eda_0_Get_BGSGameScriptMenuEventHandler {
@@ -7639,7 +7635,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptM
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptMenuEventHandler
 
 // @f4 0x142ad3ce0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptMenuEventHandler {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptMenuEventHandler();
 
@@ -7647,7 +7642,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptMenuEvent
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptMenuEventHandler);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptMenuEventHandler
 
 // @f4 0x142ad3cf0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptMenuEventHandler {
@@ -7861,12 +7855,10 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScrip
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptMenuEventHandler
 
 // @f4 0x142bf7790
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptMenuEventHandler {
 // Does nothing (an empty override or callback).
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptMenuEventHandler()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptMenuEventHandler
 
 // @f4 0x142bf77a0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptMenuEventHandler {

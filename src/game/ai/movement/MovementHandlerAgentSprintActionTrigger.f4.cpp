@@ -73,22 +73,16 @@ int InitMovementHandlerAgentSprintActionTriggerCreator() {
 }   // namespace ns_init_autoRegisterMovementHandlerAgentSprintActionTrigger
 
 // @f4 0x142be52f0
-namespace ns_atexit_fSprintAccelerationMultSC {
 // src: PC_PDB_2019 0x142aaf180: fSprintAccelerationMultSC. One definition, two functions: its dynamic initializer 0x142aaf180 and its atexit
 // destructor 0x142be52f0.
 SettingT<INISettingCollection> fSprintAccelerationMultSC("fSprintAccelerationMult:Pathfinding", 10.0f);
-}   // namespace ns_atexit_fSprintAccelerationMultSC
 
 // @f4 0x142be5330
-namespace ns_atexit_fSprintAngleToPathThresholdSC {
 // src: PC_PDB_2019 0x142aaf1f0: fSprintAngleToPathThresholdSC. One definition, two functions: its dynamic initializer 0x142aaf1f0 and its atexit
 // destructor 0x142be5330.
 SettingT<INISettingCollection> fSprintAngleToPathThresholdSC("fSprintAngleToPathThreshold:Pathfinding", 5.0f);
-}   // namespace ns_atexit_fSprintAngleToPathThresholdSC
 
 // @f4 0x142be5370
-namespace ns_atexit_fSprintDistToPathThresholdRadiusMultSC {
 // src: PC_PDB_2019 0x142aaf260: fSprintDistToPathThresholdRadiusMultSC. One definition, two functions: its dynamic initializer 0x142aaf260 and its atexit
 // destructor 0x142be5370.
 SettingT<INISettingCollection> fSprintDistToPathThresholdRadiusMultSC("fSprintDistToPathThresholdRadiusMult:Pathfinding", 0.5f);
-}   // namespace ns_atexit_fSprintDistToPathThresholdRadiusMultSC

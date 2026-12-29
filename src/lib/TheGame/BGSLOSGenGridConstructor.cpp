@@ -25,13 +25,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenGridCo
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenGridConstructor
 
 // @f4 0x142bc2300
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenGridConstructor {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenGridConstructor()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenGridConstructor
 
 // @f4 0x142bc2310
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenGridConstructor {

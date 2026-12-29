@@ -510,7 +510,6 @@ bool HUDNotificationEvents_lambda_9bccf1dd_operator_call(uint32_t* key, uint64_t
 }   // namespace ns_HUDNotificationEvents_lambda_9bccf1dd_operator_call
 
 // @f4 0x140a64a60
-namespace ns_HUDNotificationEvents_lambda_d3b5c3f1_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -521,7 +520,6 @@ bool HUDNotificationEvents_lambda_d3b5c3f1_operator_call(uint32_t* key, uint64_t
     }
     return false;
 }
-}   // namespace ns_HUDNotificationEvents_lambda_d3b5c3f1_operator_call
 
 // @f4 0x140a64af0
 namespace ns_HUDNotificationEvents_lambda_6fb94c48_operator_call {
@@ -537,7 +535,6 @@ bool HUDNotificationEvents_lambda_6fb94c48_operator_call(void*, void** handle)
 }   // namespace ns_HUDNotificationEvents_lambda_6fb94c48_operator_call
 
 // @f4 0x140a64b10
-namespace ns_HUDNotificationEvents_lambda_6fb94c48_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
@@ -546,7 +543,6 @@ bool HUDNotificationEvents_lambda_6fb94c48_helper_func_cdecl(void* object) {
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_HUDNotificationEvents_lambda_6fb94c48_helper_func_cdecl
 
 // @f4 0x140a64b80
 namespace ns_HUDNotificationEvents_lambda_0d555866_operator_call {
@@ -596,7 +592,6 @@ bool HUDNotificationEvents_lambda_0d555866_helper_func_cdecl(ManagedObject* cons
 }   // namespace ns_HUDNotificationEvents_lambda_0d555866_helper_func_cdecl
 
 // @f4 0x142a7fca0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDNotificationEvents {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDNotificationEvents();
 int atexit_atonexit(void (*callback)());
@@ -613,7 +608,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDNot
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDNotificationEvents);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDNotificationEvents
 
 // @f4 0x142a7fcd0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDNotificationEvents {
@@ -627,7 +621,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDNotificationEvents
 
 // @f4 0x142a7fce0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDNotificationEvents {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDNotificationEvents;
 
@@ -635,7 +628,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDNotificati
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDNotificationEvents);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDNotificationEvents
 
 // @f4 0x142a7fcf0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDNotificationEvents {
@@ -649,7 +641,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDNotificatio
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDNotificationEvents
 
 // @f4 0x142a7fd00
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDNotificationEvents {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDNotificationEvents;
 
@@ -657,7 +648,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDNotificationEven
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDNotificationEvents);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDNotificationEvents
 
 // @f4 0x142a7fd10
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDNotificationEvents {
@@ -671,7 +661,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDNotificationEvents()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDNotificationEvents
 
 // @f4 0x142bca270
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDNotificationEvents {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -686,7 +675,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDNotificationEvents
 
 // @f4 0x142bca2d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDNotificationEvents {
@@ -698,13 +686,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDNotifica
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDNotificationEvents
 
 // @f4 0x142bca2e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDNotificationEvents {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDNotificationEvents()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDNotificationEvents
 
 // @f4 0x142bca2f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDNotificationEvents {

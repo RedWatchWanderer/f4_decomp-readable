@@ -300,7 +300,6 @@ hkResult hkInertiaTensorComputer::computeBoxVolumeMassProperties(const hkVector4
 }   // namespace ns_hkInertiaTensorComputer_computeBoxVolumeMassProperties
 
 // @f4 0x141765400
-namespace ns_hkInertiaTensorComputer_computeBoxVolumeMassPropertiesDiagonalized {
 extern "C" {
     extern __m128 g_vectorfConstants_3_m128_f32_0;
     extern __m128 g_vectorfConstants_10_m128_f32_0;
@@ -351,7 +350,6 @@ int* hkInertiaTensorComputer_computeBoxVolumeMassPropertiesDiagonalized(int* sta
 
     return status;
 }
-}   // namespace ns_hkInertiaTensorComputer_computeBoxVolumeMassPropertiesDiagonalized
 
 // @f4 0x141765e50
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -850,7 +848,6 @@ void hkInertiaTensorComputer::convertInertiaTensorToPrincipleAxis(hkMatrix3f& in
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1417680d0
-namespace ns_hkInertiaTensorComputer_shiftInertiaFromCom {
 
 
 
@@ -863,7 +860,6 @@ void hkInertiaTensorComputer_shiftInertiaFromCom(const hkVector4f& arShift, cons
     negatedMass.m_real = _mm_sub_ps(_mm_setzero_ps(), arMass.m_real);
     hkInertiaTensorComputer_shiftInertiaToCom(arShift, negatedMass, arInertia);
 }
-}   // namespace ns_hkInertiaTensorComputer_shiftInertiaFromCom
 
 // @f4 0x141768100
 namespace ns_scaleMassProperties {
@@ -1316,15 +1312,12 @@ void hkBaseObject::firstVirtualFunction()
 }   // namespace ns_hkArrayUtil_destruct_hkSimdFloat32
 
 // @f4 0x141768d60
-namespace ns_hkSimdFloat32_div_0_0 {
 void hkSimdFloat32_div_0_0(__m128* value, const __m128* divisor)
 {
     *value = _mm_div_ps(*value, *divisor);
 }
-}   // namespace ns_hkSimdFloat32_div_0_0
 
 // @f4 0x141768d70
-namespace ns_hkSimdFloat32_getConstant_5 {
 extern __m128 g_vectorfConstants_5_m128_f32_0;
 
 __m128* hkSimdFloat32_getConstant_5(__m128* result)
@@ -1332,10 +1325,8 @@ __m128* hkSimdFloat32_getConstant_5(__m128* result)
     *result = g_vectorfConstants_5_m128_f32_0;
     return result;
 }
-}   // namespace ns_hkSimdFloat32_getConstant_5
 
 // @f4 0x141768d80
-namespace ns_hkSimdFloat32_getConstant_53 {
 extern __m128 g_vectorfConstants_53_m128_f32_0;
 
 __m128* hkSimdFloat32_getConstant_53(__m128* result)
@@ -1343,52 +1334,39 @@ __m128* hkSimdFloat32_getConstant_53(__m128* result)
     *result = g_vectorfConstants_53_m128_f32_0;
     return result;
 }
-}   // namespace ns_hkSimdFloat32_getConstant_53
 
 // @f4 0x141768d90
-namespace ns_hkAddByteOffsetConst_hkMassElement {
 // hkAddByteOffsetConst_hkMassElement: adds a byte offset to a buffer pointer.
 char* hkAddByteOffsetConst_hkMassElement(char* a, size_t b) {
     return a + b;
 }
-}   // namespace ns_hkAddByteOffsetConst_hkMassElement
 
 // @f4 0x141768de0
-namespace ns_hkSimdFloat32_setDiv_0_0 {
 void hkSimdFloat32_setDiv_0_0(__m128* result, const __m128* a, const __m128* b)
 {
     *result = _mm_div_ps(*a, *b);
 }
-}   // namespace ns_hkSimdFloat32_setDiv_0_0
 
 // @f4 0x141768df0
-namespace ns_hkVector4f_setPermutation_4097 {
 void hkVector4f_setPermutation_4097(__m128* dst, const __m128* src)
 {
     *dst = _mm_shuffle_ps(*src, *src, 0x41);
 }
-}   // namespace ns_hkVector4f_setPermutation_4097
 
 // @f4 0x141768e00
-namespace ns_hkVector4f_setPermutation_4643 {
 void hkVector4f_setPermutation_4643(__m128* dst, const __m128* src) {
     *dst = _mm_shuffle_ps(*src, *src, 0xE9);
 }
-}   // namespace ns_hkVector4f_setPermutation_4643
 
 // @f4 0x141768e10
-namespace ns_hkVector4f_setPermutation_8483 {
 void hkVector4f_setPermutation_8483(__m128* dst, const __m128* src) {
     *dst = _mm_shuffle_ps(*src, *src, 0xe6);
 }
-}   // namespace ns_hkVector4f_setPermutation_8483
 
 // @f4 0x141768e20
-namespace ns_hkVector4f_setPermutation_8721 {
 void hkVector4f_setPermutation_8721(__m128* dst, const __m128* src) {
     *dst = _mm_shuffle_ps(*src, *src, 0x5a);
 }
-}   // namespace ns_hkVector4f_setPermutation_8721
 
 // @f4 0x141768e30
 namespace ns_hkVector4f_setSelect_9 {
@@ -1438,12 +1416,10 @@ template void hkVector4f::setSelect<10>(const hkVector4f& trueValue, const hkVec
 }   // namespace ns_hkVector4f_setSelect_10
 
 // @f4 0x141768e70
-namespace ns_hkVector4f_setSelect_12 {
 void hkVector4f_setSelect_12(__m128* result, const __m128* a, const __m128* b)
 {
     *result = _mm_shuffle_ps(*b, *a, 0xe4);
 }
-}   // namespace ns_hkVector4f_setSelect_12
 
 // @f4 0x141768e80
 namespace ns_hkSimdFloat32_sqrt_0_1 {

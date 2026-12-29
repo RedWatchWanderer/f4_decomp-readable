@@ -41,14 +41,12 @@ void cleanupLoadedObjecthkbLookAtModifierInternalState(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbLookAtModifierInternalState
 
 // @f4 0x141de51f0
-namespace ns_getVtablehkbLookAtModifierInternalState {
 extern unsigned char hkbLookAtModifierInternalState_vftable[];
 
 void* getVtablehkbLookAtModifierInternalState()
 {
     return hkbLookAtModifierInternalState_vftable;
 }
-}   // namespace ns_getVtablehkbLookAtModifierInternalState
 
 // @f4 0x141de5200
 namespace ns_hkbLookAtModifierInternalState_ctor_hkFinishLoadedObjectFlag {
@@ -146,7 +144,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbLookAtModifierInternalState_scalar_deleting_dtor
 
 // @f4 0x142afd920
-namespace ns_init_hkbLookAtModifierInternalStateClass {
 extern unsigned char hkbLookAtModifierInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbLookAtModifierInternalStateClass[];
@@ -157,7 +154,6 @@ void init_hkbLookAtModifierInternalStateClass()
 {
     hkClass_ctor(hkbLookAtModifierInternalStateClass, "hkbLookAtModifierInternalState", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkbLookAtModifierInternalStateClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbLookAtModifierInternalStateClass
 
 // @f4 0x142afd990
 namespace ns_init_hkbLookAtModifierInternalStateTypeInfo {

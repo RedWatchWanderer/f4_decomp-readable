@@ -673,7 +673,6 @@ int hkcdGskBase::findClosestTriangleBackup(const hkVector4f& point, const hkVect
 }   // namespace ns_hkcdGskBase_findClosestTriangleBackup
 
 // @f4 0x14151a8f0
-namespace ns_hkcdGsk_Vector4Shape_getSupportingVertex {
 static inline void Help_1(__m128& v1019, __m128& v1018, __m128& v1020, __m128& v1021)
 {
     v1019 = (__m128)(v1018);
@@ -761,7 +760,6 @@ __int64 hkcdGsk_Vector4Shape_getSupportingVertex(__int64 self, __int64 direction
     }
     return (__int64)(v1027);
 }
-}   // namespace ns_hkcdGsk_Vector4Shape_getSupportingVertex
 
 // @f4 0x14151a980
 namespace ns_hkcdGskBase_RayCastShapeInterface_getSupportingVertices {
@@ -800,7 +798,6 @@ void RayCastTarget::hkcdGskBase_RayCastShapeInterface_getSupportingVertices(void
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkcdClosestPointSegmentSegment_hkcdGsk_2 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define hkSse_floatThree hkMath_hkSse_floatThree
@@ -850,7 +847,6 @@ void hkcdClosestPointSegmentSegment(hkVector4Parameter A, hkVector4Parameter dA,
 	uOut = u;
 	tOut = t;
 }
-}   // namespace ns_hkcdClosestPointSegmentSegment_hkcdGsk_2
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
@@ -859,7 +855,6 @@ void hkcdClosestPointSegmentSegment(hkVector4Parameter A, hkVector4Parameter dA,
 
 // @f4 0x14151b9e0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkcdIntersectPointTriangle_hkcdGsk {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // src: PC_PDB_2019 0x14151b9e0
@@ -893,7 +888,6 @@ unsigned int hkcdIntersectPointTriangle(
     tolVec.setAll(tolerance);
     return vDots.greater(tolVec).allAreSet<hkVector4ComparisonMask::MASK_XYZ>();
 }
-}   // namespace ns_hkcdIntersectPointTriangle_hkcdGsk
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x14151bc20
@@ -1037,7 +1031,6 @@ void hkcdSupportingVertexPoints2(
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x14151c870
-namespace ns_hkcdGsk_Cache_pack {
 void hkcdGsk_Cache_pack(uint8_t *self,int dimA,uint8_t dimB,uint8_t status,int64_t verticesOfAinA, int64_t verticesOfBinA)
 {
   self[dimA - 2U & 3] = *(uint8_t *)(verticesOfBinA + 0x2c);
@@ -1049,4 +1042,3 @@ void hkcdGsk_Cache_pack(uint8_t *self,int dimA,uint8_t dimB,uint8_t status,int64
   self[4] = ((((char)dimA << 4) | status) << 2) | dimB;
   return;
 }
-}   // namespace ns_hkcdGsk_Cache_pack

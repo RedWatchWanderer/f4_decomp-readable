@@ -51,14 +51,12 @@ void hkbHandIkControlsModifier_cloneNode(uint64_t self)
 }   // namespace ns_hkbHandIkControlsModifier_cloneNode
 
 // @f4 0x141edfa90
-namespace ns_hkbHandIkControlsModifier_modify {
 void hkbHandIkControlsModifierUtils_modifyInternal(void*, void*, void*);
 
 void hkbHandIkControlsModifier_modify(void* apArg1, void* apArg2, void* apArg3)
 {
     hkbHandIkControlsModifierUtils_modifyInternal(apArg1, apArg3, apArg3);
 }
-}   // namespace ns_hkbHandIkControlsModifier_modify
 
 // @f4 0x141edfaa0
 namespace ns_hkbHandIkControlsModifier_ctor_hkFinishLoadedObjectFlag {
@@ -197,7 +195,6 @@ void hkbHandIkControlsModifier_operator_new(unsigned long long value)
 }   // namespace ns_hkbHandIkControlsModifier_operator_new
 
 // @f4 0x141ee00c0
-namespace ns_hkbHandIkControlsModifier_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -211,7 +208,6 @@ void hkbHandIkControlsModifier_operator_delete(GameObject* object, uint64_t inde
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbHandIkControlsModifier_operator_delete
 
 // @f4 0x141ee0110
 namespace ns_hkArray_operator_assign_hkbHandIkControlsModifier {

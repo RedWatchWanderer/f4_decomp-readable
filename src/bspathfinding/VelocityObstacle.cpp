@@ -1205,7 +1205,6 @@ void* BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_ctor_VelocityObstacle_2(v
 }   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_ctor_VelocityObstacle_2
 
 // @f4 0x1425662e0
-namespace ns_BSTSmallArray_NiPoint3_10_ctor_VelocityObstacle {
 void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_ctor_VelocityObstacle(void* apThis);
 
 void* BSTSmallArray_NiPoint3_10_ctor_VelocityObstacle(void* apThis)
@@ -1213,7 +1212,6 @@ void* BSTSmallArray_NiPoint3_10_ctor_VelocityObstacle(void* apThis)
 	BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_ctor_VelocityObstacle(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTSmallArray_NiPoint3_10_ctor_VelocityObstacle
 
 // @f4 0x142566300
 namespace ns_BSTSmallArray_NiPoint3_10_ctor_VelocityObstacle_2 {
@@ -1983,12 +1981,10 @@ void BSTArray_DestructItems_BSScrapArray()
 }   // namespace ns_BSTArray_DestructItems_BSScrapArray
 
 // @f4 0x142567280
-namespace ns_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x142567290
 namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_DestructItems {
@@ -2447,7 +2443,6 @@ void init_DEG_1_VelocityObstacle()
 }   // namespace ns_init_DEG_1_VelocityObstacle
 
 // @f4 0x142b40590
-namespace ns_init_DEG_45_VelocityObstacle {
 extern float DEG_1_VelocityObstacle;
 extern float DEG_45_VelocityObstacle;
 
@@ -2456,7 +2451,6 @@ void init_DEG_45_VelocityObstacle()
 {
     DEG_45_VelocityObstacle = DEG_1_VelocityObstacle * 45.0f;
 }
-}   // namespace ns_init_DEG_45_VelocityObstacle
 
 // @f4 0x142b405b0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_VelocityObstacle {

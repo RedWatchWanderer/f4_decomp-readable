@@ -1076,7 +1076,6 @@ float BGSScene::GetMaxDialogueDistanceRaw() const
 }   // namespace ns_BGSScene_GetMaxDialogueDistanceRaw
 
 // @f4 0x1402c9990
-namespace ns_BSTScatterTableDefaultHashPolicy_BGSScene_Hash_BGSSceneActionStartScene {
 // Hashes one 64-bit value and stores the result through the first pointer.
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
@@ -1087,7 +1086,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_BGSScene_Hash_BGSSceneActionStartScene
     BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
     return hash;
 }
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSScene_Hash_BGSSceneActionStartScene
 
 // @f4 0x1429c0630
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionStartScene {
@@ -1173,7 +1171,6 @@ void init_DEG_1_BGSSceneActionStartScene()
 }   // namespace ns_init_DEG_1_BGSSceneActionStartScene
 
 // @f4 0x1429c06e0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionStartScene {
 extern unsigned char EmptyIdentifierSC_BGSSceneActionStartScene[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1181,7 +1178,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionStartScene()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSSceneActionStartScene, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionStartScene
 
 // @f4 0x1429c06f0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSceneActionStartScene {
@@ -1281,13 +1277,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionStartScene
 
 // @f4 0x142b623c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionStartScene {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionStartScene()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionStartScene
 
 // @f4 0x142b623d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionStartScene {

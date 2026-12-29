@@ -15,7 +15,6 @@ void Data::NiParticleMeshesData_UpdateParticles(){for(unsigned i=0;i<active;++i)
 }   // namespace ns_NiParticleMeshesData_UpdateParticles
 
 // @f4 0x142af0000
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiParticleMeshesData {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiParticleMeshesData;
@@ -30,10 +29,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiParticleMeshesData()
 
     ISQRT_ADDITIVE_CONSTANT_NiParticleMeshesData = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiParticleMeshesData
 
 // @f4 0x142af0020
-namespace ns_init_ISQRT_FACTOR_NiParticleMeshesData {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -51,4 +48,3 @@ void init_ISQRT_FACTOR_NiParticleMeshesData()
 
     ISQRT_FACTOR_NiParticleMeshesData = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiParticleMeshesData

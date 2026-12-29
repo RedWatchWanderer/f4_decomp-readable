@@ -298,11 +298,9 @@ SettingT<INISettingCollection> fQuestScriptDelayTime("fQuestScriptDelayTime:MAIN
 }   // namespace ns_init_fQuestScriptDelayTime
 
 // @f4 0x142b6c580
-namespace ns_atexit_fQuestScriptDelayTime {
 // src: PC_PDB_2019 0x1429d16a0: fQuestScriptDelayTime. One definition, two functions: its dynamic initializer 0x1429d16a0 and its atexit
 // destructor 0x142b6c580.
 SettingT<INISettingCollection> fQuestScriptDelayTime("fQuestScriptDelayTime:MAIN", 5.0f);
-}   // namespace ns_atexit_fQuestScriptDelayTime
 
 // @f4 0x142b6c5c0
 namespace ns_atexit_sScriptFactory {

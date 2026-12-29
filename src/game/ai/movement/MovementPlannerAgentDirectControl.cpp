@@ -159,12 +159,10 @@ uint8_t MovementPlannerAgentDirectControl_GetAgentSaveType()
 }   // namespace ns_MovementPlannerAgentDirectControl_GetAgentSaveType
 
 // @f4 0x140f3bfd0
-namespace ns_MovementPlannerAgentDirectControl_QClassAgentSaveType {
 unsigned char MovementPlannerAgentDirectControl_QClassAgentSaveType()
 {
     return 0x88;
 }
-}   // namespace ns_MovementPlannerAgentDirectControl_QClassAgentSaveType
 
 // @f4 0x140f3c0e0
 namespace ns_MovementPlannerAgentDirectControl_UpdateLargeDelta {
@@ -936,7 +934,6 @@ void* ScalarDeletingDestructor(MovementPlannerAgentDirectControl* object, unsign
 }   // namespace ns_MovementPlannerAgentDirectControl_scalar_deleting_dtor
 
 // @f4 0x140f3c940
-namespace ns_BSTDerivedCreator_MovementPlannerAgentDirectControl_MovementAgent_Create {
 class MemoryManager;
 class MovementPlannerAgentDirectControl;
 class MovementAgent;
@@ -972,7 +969,6 @@ MovementPlannerAgentDirectControl* BSTDerivedCreator<MovementPlannerAgentDirectC
     }
     return nullptr;
 }
-}   // namespace ns_BSTDerivedCreator_MovementPlannerAgentDirectControl_MovementAgent_Create
 
 // @f4 0x140f3c990
 namespace ns_BSTDerivedCreator_Destroy_MovementPlannerAgentDirectControl {
@@ -1066,7 +1062,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPlannerAgentDir
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPlannerAgentDirectControl
 
 // @f4 0x142aaf840
-namespace ns_init_Movement_Constants_fSmallAngleS_MovementPlannerAgentDirectControl {
 extern float DEG_1_MovementPlannerAgentDirectControl;
 extern float fSmallAngleS_MovementPlannerAgentDirectControl;
 
@@ -1074,7 +1069,6 @@ void init_Movement_Constants_fSmallAngleS_MovementPlannerAgentDirectControl()
 {
     fSmallAngleS_MovementPlannerAgentDirectControl = DEG_1_MovementPlannerAgentDirectControl;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementPlannerAgentDirectControl
 
 // @f4 0x142aaf860
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementPlannerAgentDirectControl {

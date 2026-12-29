@@ -76,7 +76,6 @@ void init_NiCollisionConvert_ms_kSphereABV()
 }   // namespace ns_init_NiCollisionConvert_ms_kSphereABV
 
 // @f4 0x142bfe1b0
-namespace ns_atexit_NiCollisionConvert_ms_kSphereABV {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char NiBoundingVolume_vftable;
@@ -86,4 +85,3 @@ void atexit_NiCollisionConvert_ms_kSphereABV()
 {
     NiCollisionConvert_ms_kSphereABV = &NiBoundingVolume_vftable;
 }
-}   // namespace ns_atexit_NiCollisionConvert_ms_kSphereABV

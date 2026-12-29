@@ -280,17 +280,14 @@ const NiRTTI* BSLines::GetRTTI() const
 }   // namespace ns_BSLines_GetRTTI
 
 // @f4 0x142976800
-namespace ns_BSLines_IsLinesGeom {
 class BSLines;
 
 BSLines* BSLines_IsLinesGeom(BSLines* self)
 {
     return self;
 }
-}   // namespace ns_BSLines_IsLinesGeom
 
 // @f4 0x142b51470
-namespace ns_init_BSLines_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSLines_ms_RTTI;
@@ -302,4 +299,3 @@ void init_BSLines_ms_RTTI()
 {
     NiRTTI_ctor(&BSLines_ms_RTTI, "BSLines", &BSGeometry_ms_RTTI);
 }
-}   // namespace ns_init_BSLines_ms_RTTI

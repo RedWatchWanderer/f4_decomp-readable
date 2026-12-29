@@ -492,7 +492,6 @@ int CombatBehaviorRangedGrenade_lambda_e926cdb3_operator_call(Target* self, void
 }   // namespace ns_CombatBehaviorRangedGrenade_lambda_e926cdb3_operator_call
 
 // @f4 0x14088d800
-namespace ns_CombatBlackboardMember_MergeObjects_CombatBlackboardMemberBase_AITimeStamp {
 // src: reasoned name (std::max on floats, written out; the first parameter is unused). Keeps the larger of the two
 // values in the first.
 void CombatBlackboardMember_MergeObjects_CombatBlackboardMemberBase_AITimeStamp(void* owner, float* value, const float* other)
@@ -500,4 +499,3 @@ void CombatBlackboardMember_MergeObjects_CombatBlackboardMemberBase_AITimeStamp(
     const float* larger = (*value < *other) ? other : value;
     *value = *larger;
 }
-}   // namespace ns_CombatBlackboardMember_MergeObjects_CombatBlackboardMemberBase_AITimeStamp

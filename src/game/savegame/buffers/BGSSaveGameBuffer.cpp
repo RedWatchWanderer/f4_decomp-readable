@@ -82,7 +82,6 @@ void BGSSaveGameBuffer_GetVersion()
 }   // namespace ns_BGSSaveGameBuffer_GetVersion
 
 // @f4 0x140d09960
-namespace ns_BGSSaveGameBuffer_Save {
 void SaveGameDataToFileFunction(char*, char*, uint32_t);
 void BGSSaveLoadFile_Write(char*, char*, uint32_t);
 extern char* pSaveLoadManager;
@@ -107,7 +106,6 @@ void BGSSaveGameBuffer_Save(char* self, char* apFile)
         }
     }
 }
-}   // namespace ns_BGSSaveGameBuffer_Save
 
 // @f4 0x140d09a20
 namespace ns_BGSSaveGameBuffer_SaveFormID {
@@ -755,14 +753,12 @@ int BGSSaveGameBuffer_GetActor(const BGSSaveGameBuffer*)
 }   // namespace ns_BGSSaveGameBuffer_GetActor
 
 // @f4 0x140d0a350
-namespace ns_BGSSaveGameBuffer_GetForm {
 class BGSSaveGameBuffer;
 
 int BGSSaveGameBuffer_GetForm(const BGSSaveGameBuffer*)
 {
     return 0;
 }
-}   // namespace ns_BGSSaveGameBuffer_GetForm
 
 // @f4 0x140d0a360
 namespace ns_BGSSaveGameBuffer_GetReference {

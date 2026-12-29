@@ -133,7 +133,6 @@ void* hkbTestIdSelector_dtor(Object* apArg1)
 }   // namespace ns_hkbTestIdSelector_dtor
 
 // @f4 0x141def5f0
-namespace ns_hkbTestIdSelector_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -147,7 +146,6 @@ void hkbTestIdSelector_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbTestIdSelector_operator_delete
 
 // @f4 0x141def6b0
 namespace ns_hkbTestIdSelector_canSelect {
@@ -203,7 +201,6 @@ int BGSActionData::hkbTestIdSelector_selectCustomId() {
 }   // namespace ns_hkbTestIdSelector_selectCustomId
 
 // @f4 0x142b05380
-namespace ns_init_hkbTestIdSelectorClass {
 extern unsigned char hkbTestIdSelectorClass_Members[];
 extern unsigned char hkbCustomIdSelectorClass[];
 extern unsigned char hkbTestIdSelectorClass[];
@@ -214,10 +211,8 @@ void init_hkbTestIdSelectorClass()
 {
     hkClass_ctor(hkbTestIdSelectorClass, "hkbTestIdSelector", hkbCustomIdSelectorClass, 32, 0, 0, 0, 0, hkbTestIdSelectorClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbTestIdSelectorClass
 
 // @f4 0x142b053f0
-namespace ns_init_hkbTestIdSelectorTypeInfo {
 extern const char* hkbTestIdSelectorTypeInfo;
 extern const char* hkbTestIdSelectorTypeInfo_m_scopedName;
 extern void* hkbTestIdSelectorTypeInfo_m_finishLoadedObjectFunction;
@@ -238,4 +233,3 @@ void init_hkbTestIdSelectorTypeInfo()
 	hkbTestIdSelectorTypeInfo_m_vtable = pType;
 	hkbTestIdSelectorTypeInfo_m_size = 0x20;
 }
-}   // namespace ns_init_hkbTestIdSelectorTypeInfo

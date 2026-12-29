@@ -115,7 +115,6 @@ void hkbInternal_hks_Method_fixLocalInfoPointer(hkbInternal_hks_Method_fixLocalI
 }   // namespace ns_hkbInternal_hks_Method_fixLocalInfoPointer
 
 // @f4 0x141a4ee10
-namespace ns_hkbInternal_hks_Method_fixUpvalInfoPointer {
 void hkbInternal_hks_Method_fixUpvalInfoPointer(int64_t d)
 {
   *(uint64_t *)(d + 0x20) =
@@ -123,7 +122,6 @@ void hkbInternal_hks_Method_fixUpvalInfoPointer(int64_t d)
                  0x12) * 4;
   return;
 }
-}   // namespace ns_hkbInternal_hks_Method_fixUpvalInfoPointer
 
 // @f4 0x141a4ee30
 namespace ns_hkbInternal_hks_MemoryManager_freeExternal {
@@ -1359,7 +1357,6 @@ template VectorType::iterator VectorType::getEndIterator();
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_getEndIterator_TypeInfo
 
 // @f4 0x141a4f8a0
-namespace ns_hkbInternal_hks_CodeGenerator_getLHS {
 extern uint64_t hkbInternal_hks_CodeGenerator_getTopFun(void);
 
 int64_t hkbInternal_hks_CodeGenerator_getLHS(void)
@@ -1369,7 +1366,6 @@ int64_t hkbInternal_hks_CodeGenerator_getLHS(void)
   topFun = hkbInternal_hks_CodeGenerator_getTopFun();
   return topFun + 0x1138;
 }
-}   // namespace ns_hkbInternal_hks_CodeGenerator_getLHS
 
 // @f4 0x141a4f8c0
 namespace ns_hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getLastLine {
@@ -1596,7 +1592,6 @@ int hkbInternal_hks_Breakpoint_getLineNumber(const hkbInternal::hks::Breakpoint*
 }   // namespace ns_hkbInternal_hks_Breakpoint_getLineNumber
 
 // @f4 0x141a4f970
-namespace ns_hkbInternal_hks_CodeGenerator_getLoopStack {
 extern uint64_t hkbInternal_hks_CodeGenerator_getTopFun(void);
 
 int64_t hkbInternal_hks_CodeGenerator_getLoopStack(void)
@@ -1606,7 +1601,6 @@ int64_t hkbInternal_hks_CodeGenerator_getLoopStack(void)
   topFun = hkbInternal_hks_CodeGenerator_getTopFun();
   return topFun + 0x1708;
 }
-}   // namespace ns_hkbInternal_hks_CodeGenerator_getLoopStack
 
 // @f4 0x141a4fa40
 namespace ns_hkbInternal_hks_getNextInstruction {
@@ -1703,7 +1697,6 @@ void hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getSourceName(void)
 }   // namespace ns_hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getSourceName
 
 // @f4 0x141a4fe60
-namespace ns_hkbInternal_hks_Debugger_getStackLevelLineNum {
 int64_t hkbInternal_hks_Debugger_getStackLevelLineNum(int64_t self,uint32_t level)
 {
   level = level & 0x8000003f;
@@ -1712,7 +1705,6 @@ int64_t hkbInternal_hks_Debugger_getStackLevelLineNum(int64_t self,uint32_t leve
   }
   return self + ((int64_t)(int)level + 8) * 4;
 }
-}   // namespace ns_hkbInternal_hks_Debugger_getStackLevelLineNum
 
 // @f4 0x141a4fe80
 namespace ns_hkbInternal_hks_ChunkList_getStart {
@@ -3660,7 +3652,6 @@ int hkbInternal::hks::Breakpoint::hitCountMatch() {
 }   // namespace ns_hkbInternal_hks_Breakpoint_hitCountMatch
 
 // @f4 0x141a50dd0
-namespace ns_hkbInternal_hksAlloc {
 extern void (*imp_aligned_malloc)(void);
 
 void hkbInternal_hksAlloc(void)
@@ -3668,7 +3659,6 @@ void hkbInternal_hksAlloc(void)
     imp_aligned_malloc();
     return;
 }
-}   // namespace ns_hkbInternal_hksAlloc
 
 // @f4 0x141a50de0
 namespace ns_hkbInternal_hksFree {
@@ -3682,7 +3672,6 @@ void hkbInternal_hksFree(void)
 }   // namespace ns_hkbInternal_hksFree
 
 // @f4 0x141a50df0
-namespace ns_hkbInternal_hks_createstruct {
 void hkbInternal_hksi_hks_createstruct();
 
 void hkbInternal_hks_createstruct(void)
@@ -3690,7 +3679,6 @@ void hkbInternal_hks_createstruct(void)
     hkbInternal_hksi_hks_createstruct();
     return;
 }
-}   // namespace ns_hkbInternal_hks_createstruct
 
 // @f4 0x141a50e00
 namespace ns_hkbInternal_hks_getCycles {
@@ -3701,7 +3689,6 @@ uint64_t hkbInternal_hks_getCycles(void)
 }   // namespace ns_hkbInternal_hks_getCycles
 
 // @f4 0x141a50e10
-namespace ns_hkbInternal_hks_getFrequencyInKilohertz {
 void hkbInternal_hks_calculateFrequency();
 
 void hkbInternal_hks_getFrequencyInKilohertz(void)
@@ -3709,7 +3696,6 @@ void hkbInternal_hks_getFrequencyInKilohertz(void)
     hkbInternal_hks_calculateFrequency();
     return;
 }
-}   // namespace ns_hkbInternal_hks_getFrequencyInKilohertz
 
 // @f4 0x141a50e20
 namespace ns_hkbInternal_hks_hks_htonll {
@@ -3900,13 +3886,11 @@ namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_obj_isnil
 
 // @f4 0x141a51000
-namespace ns_hkbInternal_hks_obj_isstring {
 int hkbInternal_hks_obj_isstring(const uint32_t* object)
 {
     uint32_t value = *object & 0xf;
     return value - 3 <= 1;
 }
-}   // namespace ns_hkbInternal_hks_obj_isstring
 
 // @f4 0x141a51020
 namespace ns_hkbInternal_hks_obj_isstruct {
@@ -10995,7 +10979,6 @@ void StructInst::insert(lua_State* s, const HksObject* key, const HksObject* val
 }   // namespace ns_hkbInternal_hks_StructInst_insert
 
 // @f4 0x141a55640
-namespace ns_hkbInternal_hks_StructInst_insertNumber {
 void* hkbInternal_hks_StructInst_ensureBackTableForNumberInsert(void* self, void* a, uint32_t b, uint32_t c, float d);
 void hkbInternal_hks_HashTable_insertNumber(void* result, void* a, float b, void* c);
 
@@ -11004,7 +10987,6 @@ void hkbInternal_hks_StructInst_insertNumber(void* self, void* a, float b, void*
     void* result = hkbInternal_hks_StructInst_ensureBackTableForNumberInsert(self, a, 0, 0, b);
     hkbInternal_hks_HashTable_insertNumber(result, a, b, c);
 }
-}   // namespace ns_hkbInternal_hks_StructInst_insertNumber
 
 // @f4 0x141a55690
 namespace ns_hkbInternal_hks_StructInst_insertString {
@@ -11421,7 +11403,6 @@ int hkbInternal_lua_checkstack(LuaState* s, int extra)
 }   // namespace ns_hkbInternal_lua_checkstack
 
 // @f4 0x141a55f80
-namespace ns_hkbInternal_lua_getfield {
 void hkbInternal_hksi_lua_getfield();
 
 void hkbInternal_lua_getfield(void)
@@ -11429,7 +11410,6 @@ void hkbInternal_lua_getfield(void)
     hkbInternal_hksi_lua_getfield();
     return;
 }
-}   // namespace ns_hkbInternal_lua_getfield
 
 // @f4 0x141a55f90
 namespace ns_hkbInternal_lua_getglobal {
@@ -11443,7 +11423,6 @@ void hkbInternal_lua_getglobal(void)
 }   // namespace ns_hkbInternal_lua_getglobal
 
 // @f4 0x141a55fa0
-namespace ns_hkbInternal_lua_getmetatable {
 void hkbInternal_hksi_lua_getmetatable();
 
 void hkbInternal_lua_getmetatable(void)
@@ -11451,7 +11430,6 @@ void hkbInternal_lua_getmetatable(void)
     hkbInternal_hksi_lua_getmetatable();
     return;
 }
-}   // namespace ns_hkbInternal_lua_getmetatable
 
 // @f4 0x141a55fb0
 namespace ns_hkbInternal_lua_gettable {
@@ -11479,7 +11457,6 @@ int64_t hkbInternal_lua_gettop(UnkObject* obj)
 }   // namespace ns_hkbInternal_lua_gettop
 
 // @f4 0x141a55fd0
-namespace ns_hkbInternal_lua_insert {
 void hkbInternal_hksi_lua_insert();
 
 void hkbInternal_lua_insert(void)
@@ -11487,7 +11464,6 @@ void hkbInternal_lua_insert(void)
     hkbInternal_hksi_lua_insert();
     return;
 }
-}   // namespace ns_hkbInternal_lua_insert
 
 // @f4 0x141a55fe0
 namespace ns_hkbInternal_lua_isboolean {
@@ -11501,7 +11477,6 @@ void hkbInternal_lua_isboolean(void)
 }   // namespace ns_hkbInternal_lua_isboolean
 
 // @f4 0x141a55ff0
-namespace ns_hkbInternal_lua_iscfunction {
 void hkbInternal_hksi_lua_iscfunction();
 
 void hkbInternal_lua_iscfunction(void)
@@ -11509,7 +11484,6 @@ void hkbInternal_lua_iscfunction(void)
     hkbInternal_hksi_lua_iscfunction();
     return;
 }
-}   // namespace ns_hkbInternal_lua_iscfunction
 
 // @f4 0x141a56000
 namespace ns_hkbInternal_lua_isfunction {
@@ -11523,7 +11497,6 @@ void hkbInternal_lua_isfunction(void)
 }   // namespace ns_hkbInternal_lua_isfunction
 
 // @f4 0x141a56010
-namespace ns_hkbInternal_lua_isifunction {
 void hkbInternal_hksi_lua_isifunction();
 
 void hkbInternal_lua_isifunction(void)
@@ -11531,7 +11504,6 @@ void hkbInternal_lua_isifunction(void)
     hkbInternal_hksi_lua_isifunction();
     return;
 }
-}   // namespace ns_hkbInternal_lua_isifunction
 
 // @f4 0x141a56020
 namespace ns_hkbInternal_lua_isnil {
@@ -11545,7 +11517,6 @@ void hkbInternal_lua_isnil(void)
 }   // namespace ns_hkbInternal_lua_isnil
 
 // @f4 0x141a56030
-namespace ns_hkbInternal_lua_isnone {
 void hkbInternal_hksi_lua_isnone();
 
 void hkbInternal_lua_isnone(void)
@@ -11553,7 +11524,6 @@ void hkbInternal_lua_isnone(void)
     hkbInternal_hksi_lua_isnone();
     return;
 }
-}   // namespace ns_hkbInternal_lua_isnone
 
 // @f4 0x141a56040
 namespace ns_hkbInternal_lua_isnumber {
@@ -11567,7 +11537,6 @@ void hkbInternal_lua_isnumber(void)
 }   // namespace ns_hkbInternal_lua_isnumber
 
 // @f4 0x141a56050
-namespace ns_hkbInternal_lua_isstring {
 void hkbInternal_hksi_lua_isstring();
 
 void hkbInternal_lua_isstring(void)
@@ -11575,7 +11544,6 @@ void hkbInternal_lua_isstring(void)
     hkbInternal_hksi_lua_isstring();
     return;
 }
-}   // namespace ns_hkbInternal_lua_isstring
 
 // @f4 0x141a56060
 namespace ns_hkbInternal_lua_istable {
@@ -11589,7 +11557,6 @@ void hkbInternal_lua_istable(void)
 }   // namespace ns_hkbInternal_lua_istable
 
 // @f4 0x141a56070
-namespace ns_hkbInternal_lua_isthread {
 void hkbInternal_hksi_lua_isthread();
 
 void hkbInternal_lua_isthread(void)
@@ -11597,7 +11564,6 @@ void hkbInternal_lua_isthread(void)
     hkbInternal_hksi_lua_isthread();
     return;
 }
-}   // namespace ns_hkbInternal_lua_isthread
 
 // @f4 0x141a56080
 namespace ns_hkbInternal_lua_isuserdata {
@@ -11611,7 +11577,6 @@ void hkbInternal_lua_isuserdata(void)
 }   // namespace ns_hkbInternal_lua_isuserdata
 
 // @f4 0x141a56090
-namespace ns_hkbInternal_lua_lessthan {
 void hkbInternal_hksi_lua_lessthan();
 
 void hkbInternal_lua_lessthan(void)
@@ -11619,7 +11584,6 @@ void hkbInternal_lua_lessthan(void)
     hkbInternal_hksi_lua_lessthan();
     return;
 }
-}   // namespace ns_hkbInternal_lua_lessthan
 
 // @f4 0x141a560a0
 namespace ns_hkbInternal_lua_next {
@@ -11633,7 +11597,6 @@ void hkbInternal_lua_next(void)
 }   // namespace ns_hkbInternal_lua_next
 
 // @f4 0x141a560b0
-namespace ns_hkbInternal_lua_objlen {
 void hkbInternal_hksi_lua_objlen();
 
 void hkbInternal_lua_objlen(void)
@@ -11641,7 +11604,6 @@ void hkbInternal_lua_objlen(void)
     hkbInternal_hksi_lua_objlen();
     return;
 }
-}   // namespace ns_hkbInternal_lua_objlen
 
 // @f4 0x141a560c0
 namespace ns_hkbInternal_lua_pop {
@@ -11779,7 +11741,6 @@ void hkbInternal_lua_pushlightuserdata(int64_t s,uint64_t p)
 }   // namespace ns_hkbInternal_lua_pushlightuserdata
 
 // @f4 0x141a56130
-namespace ns_hkbInternal_lua_pushlstring {
 void hkbInternal_hksi_lua_pushlstring();
 
 void hkbInternal_lua_pushlstring(void)
@@ -11787,7 +11748,6 @@ void hkbInternal_lua_pushlstring(void)
     hkbInternal_hksi_lua_pushlstring();
     return;
 }
-}   // namespace ns_hkbInternal_lua_pushlstring
 
 // @f4 0x141a56140
 namespace ns_hkbInternal_lua_pushlstring_forceinlined {
@@ -12140,7 +12100,6 @@ void hkbInternal_lua_pushvalue(void)
 }   // namespace ns_hkbInternal_lua_pushvalue
 
 // @f4 0x141a56470
-namespace ns_hkbInternal_lua_rawequal {
 void hkbInternal_hksi_lua_rawequal();
 
 void hkbInternal_lua_rawequal(void)
@@ -12148,7 +12107,6 @@ void hkbInternal_lua_rawequal(void)
     hkbInternal_hksi_lua_rawequal();
     return;
 }
-}   // namespace ns_hkbInternal_lua_rawequal
 
 // @f4 0x141a56480
 namespace ns_hkbInternal_lua_rawget {
@@ -12162,7 +12120,6 @@ void hkbInternal_lua_rawget(void)
 }   // namespace ns_hkbInternal_lua_rawget
 
 // @f4 0x141a56490
-namespace ns_hkbInternal_lua_rawgeti {
 void hkbInternal_hksi_lua_rawgeti();
 
 void hkbInternal_lua_rawgeti(void)
@@ -12170,7 +12127,6 @@ void hkbInternal_lua_rawgeti(void)
     hkbInternal_hksi_lua_rawgeti();
     return;
 }
-}   // namespace ns_hkbInternal_lua_rawgeti
 
 // @f4 0x141a564a0
 namespace ns_hkbInternal_lua_rawset {
@@ -12184,7 +12140,6 @@ void hkbInternal_lua_rawset(void)
 }   // namespace ns_hkbInternal_lua_rawset
 
 // @f4 0x141a564b0
-namespace ns_hkbInternal_lua_rawseti {
 void hkbInternal_hksi_lua_rawseti();
 
 void hkbInternal_lua_rawseti(void)
@@ -12192,7 +12147,6 @@ void hkbInternal_lua_rawseti(void)
     hkbInternal_hksi_lua_rawseti();
     return;
 }
-}   // namespace ns_hkbInternal_lua_rawseti
 
 // @f4 0x141a564c0
 namespace ns_hkbInternal_lua_remove {
@@ -12283,7 +12237,6 @@ void hkbInternal_lua_replace(void)
 }   // namespace ns_hkbInternal_lua_replace
 
 // @f4 0x141a56540
-namespace ns_hkbInternal_lua_setfenv {
 void hkbInternal_hksi_lua_setfenv();
 
 void hkbInternal_lua_setfenv(void)
@@ -12291,7 +12244,6 @@ void hkbInternal_lua_setfenv(void)
     hkbInternal_hksi_lua_setfenv();
     return;
 }
-}   // namespace ns_hkbInternal_lua_setfenv
 
 // @f4 0x141a56550
 namespace ns_hkbInternal_lua_setfield {
@@ -12305,7 +12257,6 @@ void hkbInternal_lua_setfield(void)
 }   // namespace ns_hkbInternal_lua_setfield
 
 // @f4 0x141a56560
-namespace ns_hkbInternal_lua_setmetatable {
 void hkbInternal_hksi_lua_setmetatable();
 
 void hkbInternal_lua_setmetatable(void)
@@ -12313,7 +12264,6 @@ void hkbInternal_lua_setmetatable(void)
     hkbInternal_hksi_lua_setmetatable();
     return;
 }
-}   // namespace ns_hkbInternal_lua_setmetatable
 
 // @f4 0x141a56570
 namespace ns_hkbInternal_lua_settable {
@@ -12369,7 +12319,6 @@ void hkbInternal_lua_settop(Container* container, int32_t count)
 }   // namespace ns_hkbInternal_lua_settop
 
 // @f4 0x141a565c0
-namespace ns_hkbInternal_lua_toboolean {
 void hkbInternal_hksi_lua_toboolean();
 
 void hkbInternal_lua_toboolean(void)
@@ -12377,7 +12326,6 @@ void hkbInternal_lua_toboolean(void)
     hkbInternal_hksi_lua_toboolean();
     return;
 }
-}   // namespace ns_hkbInternal_lua_toboolean
 
 // @f4 0x141a565d0
 namespace ns_hkbInternal_lua_tointeger {
@@ -12391,7 +12339,6 @@ void hkbInternal_lua_tointeger(void)
 }   // namespace ns_hkbInternal_lua_tointeger
 
 // @f4 0x141a565e0
-namespace ns_hkbInternal_lua_tolstring {
 void hkbInternal_hksi_lua_tolstring();
 
 void hkbInternal_lua_tolstring(void)
@@ -12399,7 +12346,6 @@ void hkbInternal_lua_tolstring(void)
     hkbInternal_hksi_lua_tolstring();
     return;
 }
-}   // namespace ns_hkbInternal_lua_tolstring
 
 // @f4 0x141a565f0
 namespace ns_hkbInternal_lua_tonumber {
@@ -12413,7 +12359,6 @@ void hkbInternal_lua_tonumber(void)
 }   // namespace ns_hkbInternal_lua_tonumber
 
 // @f4 0x141a56600
-namespace ns_hkbInternal_lua_topointer {
 void hkbInternal_hksi_lua_topointer();
 
 void hkbInternal_lua_topointer(void)
@@ -12421,7 +12366,6 @@ void hkbInternal_lua_topointer(void)
     hkbInternal_hksi_lua_topointer();
     return;
 }
-}   // namespace ns_hkbInternal_lua_topointer
 
 // @f4 0x141a56610
 namespace ns_hkbInternal_lua_tostring {
@@ -12435,7 +12379,6 @@ void hkbInternal_lua_tostring(void)
 }   // namespace ns_hkbInternal_lua_tostring
 
 // @f4 0x141a56620
-namespace ns_hkbInternal_lua_tothread {
 void hkbInternal_hksi_lua_tothread();
 
 void hkbInternal_lua_tothread(void)
@@ -12443,7 +12386,6 @@ void hkbInternal_lua_tothread(void)
     hkbInternal_hksi_lua_tothread();
     return;
 }
-}   // namespace ns_hkbInternal_lua_tothread
 
 // @f4 0x141a56630
 namespace ns_hkbInternal_lua_touserdata {
@@ -12457,7 +12399,6 @@ void hkbInternal_lua_touserdata(void)
 }   // namespace ns_hkbInternal_lua_touserdata
 
 // @f4 0x141a56640
-namespace ns_hkbInternal_lua_type {
 void hkbInternal_hksi_lua_type();
 
 void hkbInternal_lua_type(void)
@@ -12465,7 +12406,6 @@ void hkbInternal_lua_type(void)
     hkbInternal_hksi_lua_type();
     return;
 }
-}   // namespace ns_hkbInternal_lua_type
 
 // @f4 0x141a56650
 namespace ns_hkbInternal_lua_xmove {

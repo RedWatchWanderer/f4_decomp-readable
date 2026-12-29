@@ -106,7 +106,6 @@ void* hkbPlaneDockingTarget_dtor(Object* apArg1)
 }   // namespace ns_hkbPlaneDockingTarget_dtor
 
 // @f4 0x141a7f540
-namespace ns_hkbPlaneDockingTarget_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -120,7 +119,6 @@ void hkbPlaneDockingTarget_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbPlaneDockingTarget_operator_delete
 
 // @f4 0x141a7f590
 namespace ns_hkbPlaneDockingTarget_scalar_deleting_dtor {

@@ -111,7 +111,6 @@ void NiGeometry::UpdateWorldBound()
 }   // namespace ns_NiGeometry_UpdateWorldBound
 
 // @f4 0x142aefa80
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiGeometry {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiGeometry;
@@ -126,10 +125,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiGeometry()
 
     ISQRT_ADDITIVE_CONSTANT_NiGeometry = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiGeometry
 
 // @f4 0x142aefaa0
-namespace ns_init_ISQRT_FACTOR_NiGeometry {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -147,4 +144,3 @@ void init_ISQRT_FACTOR_NiGeometry()
 
     ISQRT_FACTOR_NiGeometry = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiGeometry

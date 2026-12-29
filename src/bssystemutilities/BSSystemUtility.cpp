@@ -758,7 +758,6 @@ void BSSystemUtility_RequireMinimumProcessorResources(Object* object, bool add)
 }   // namespace ns_BSSystemUtility_RequireMinimumProcessorResources
 
 // @f4 0x14292c860
-namespace ns_BSSystemUtility_ctor {
 uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 
 extern unsigned char BSSystemUtility_vftable[];
@@ -780,7 +779,6 @@ uint64_t BSSystemUtility_ctor(uint64_t self)
     memset_2((self + 8), 0, 0x80);
     return self;
 }
-}   // namespace ns_BSSystemUtility_ctor
 
 // @f4 0x14292c8f0
 namespace ns_BSSystemUtility_scalar_deleting_dtor {
@@ -843,95 +841,75 @@ Object* BSSystemUtility_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_BSSystemUtility_scalar_deleting_dtor
 
 // @f4 0x14292c9a0
-namespace ns_BSSystemUtility_DoAuthenticateUser {
 class BSSystemUtility;
 
 void BSSystemUtility_DoAuthenticateUser(BSSystemUtility*)
 {
 }
-}   // namespace ns_BSSystemUtility_DoAuthenticateUser
 
 // @f4 0x14292c9b0
-namespace ns_BSSystemUtility_DoDestroy {
 class BSSystemUtility;
 
 void BSSystemUtility_DoDestroy(BSSystemUtility*)
 {
 }
-}   // namespace ns_BSSystemUtility_DoDestroy
 
 // @f4 0x14292c9c0
-namespace ns_BSSystemUtility_DoDisplayMarketplaceDialog {
 class BSSystemUtility;
 
 void BSSystemUtility_DoDisplayMarketplaceDialog(BSSystemUtility*)
 {
 }
-}   // namespace ns_BSSystemUtility_DoDisplayMarketplaceDialog
 
 // @f4 0x14292c9d0
-namespace ns_BSSystemUtility_DoGetAdditionalContentIsAvailable {
 class BSSystemUtility;
 
 bool BSSystemUtility_DoGetAdditionalContentIsAvailable(const BSSystemUtility*)
 {
     return false;
 }
-}   // namespace ns_BSSystemUtility_DoGetAdditionalContentIsAvailable
 
 // @f4 0x14292c9e0
-namespace ns_BSSystemUtility_DoGetAdditionalContentIsDownloaded {
 class BSSystemUtility;
 
 bool BSSystemUtility_DoGetAdditionalContentIsDownloaded(const BSSystemUtility*)
 {
     return false;
 }
-}   // namespace ns_BSSystemUtility_DoGetAdditionalContentIsDownloaded
 
 // @f4 0x14292c9f0
-namespace ns_BSSystemUtility_DoGetAdditionalContentIsInstalled {
 class BSSystemUtility;
 
 bool BSSystemUtility_DoGetAdditionalContentIsInstalled(const BSSystemUtility*)
 {
     return false;
 }
-}   // namespace ns_BSSystemUtility_DoGetAdditionalContentIsInstalled
 
 // @f4 0x14292ca00
-namespace ns_BSSystemUtility_DoGetAdditionalContentIsOwned {
 class BSSystemUtility;
 
 bool BSSystemUtility_DoGetAdditionalContentIsOwned(const BSSystemUtility*)
 {
     return false;
 }
-}   // namespace ns_BSSystemUtility_DoGetAdditionalContentIsOwned
 
 // @f4 0x14292ca10
-namespace ns_BSSystemUtility_DoInitialize {
 class BSSystemUtility;
 
 void BSSystemUtility_DoInitialize(BSSystemUtility*)
 {
 }
-}   // namespace ns_BSSystemUtility_DoInitialize
 
 // @f4 0x14292ca20
-namespace ns_BSSystemUtility_DoUpdate {
 class BSSystemUtility;
 
 void BSSystemUtility_DoUpdate(BSSystemUtility*)
 {
 }
-}   // namespace ns_BSSystemUtility_DoUpdate
 
 // @f4 0x14292ca30
-namespace ns_BSSystemUtility_GetAuthenticationInfo {
 class BSSystemUtility;
 
 void BSSystemUtility_GetAuthenticationInfo(BSSystemUtility*)
 {
 }
-}   // namespace ns_BSSystemUtility_GetAuthenticationInfo

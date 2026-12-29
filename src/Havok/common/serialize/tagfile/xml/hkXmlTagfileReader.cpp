@@ -87,7 +87,6 @@ L:
 }   // namespace ns_hkXmlTagfileReader_load
 
 // @f4 0x1417ece50
-namespace ns_hkXmlTagfileReader_readHeader {
 extern void Reader_ctor_hkXmlTagfileReader(uint64_t, uint64_t, uint64_t);
 extern void Reader_dtor_hkXmlTagfileReader(uint64_t);
 extern void Reader_readHeader_hkXmlTagfile(uint64_t, uint64_t, uint64_t);
@@ -101,7 +100,6 @@ uint64_t hkXmlTagfileReader_readHeader(uint64_t argument1,uint64_t argument2,uin
   Reader_dtor_hkXmlTagfileReader((uint64_t)(buffer148));
   return argument2;
 }
-}   // namespace ns_hkXmlTagfileReader_readHeader
 
 // @f4 0x1417eceb0
 namespace ns_Reader_ctor_hkXmlTagfileReader {
@@ -635,7 +633,6 @@ hkResult Reader::_parseReal(const char* blockName, float& valueOut)
 }   // namespace ns_Reader_parseReal
 
 // @f4 0x1417eeb40
-namespace ns_Reader_parseRealVector {
 
 void Reader_pushBlock(void* object);
 void hkXmlStreamParser_advance(void* object);
@@ -674,7 +671,6 @@ int* Reader_parseRealVector(void* object, int* result, int* values, int count)
     Reader_popBlock(object, result);
     return result;
 }
-}   // namespace ns_Reader_parseRealVector
 
 // @f4 0x1417eeee0
 namespace ns_Reader_parseAndCreateObject {
@@ -1819,7 +1815,6 @@ template class hkStringMap<hkReferenceInfo *, hkContainerHeapAllocator>;
 }   // namespace ns_hkStorageStringMap_int_hkContainerHeapAllocator_ctor
 
 // @f4 0x1417efbf0
-namespace ns_hkStringMap_ReferenceInfo_hkContainerHeapAllocator_ctor {
 
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(void* pThis, hkStringMapOperations operations);
 
@@ -1828,7 +1823,6 @@ void* hkStringMap_ReferenceInfo_hkContainerHeapAllocator_ctor(void* pThis)
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(pThis, hkStringMapOperations());
     return pThis;
 }
-}   // namespace ns_hkStringMap_ReferenceInfo_hkContainerHeapAllocator_ctor
 
 // @f4 0x1417efc60
 namespace ns_hkSubString_ctor {
@@ -2029,7 +2023,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArray_float_16_hkContainerHeapAllocator_dtor
 
 // @f4 0x1417eff10
-namespace ns_hkStorageStringMap_int_hkContainerHeapAllocator_dtor {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void*);
 void hkStorageStringMap_int_hkContainerHeapAllocator_clear(void*);
 
@@ -2038,7 +2031,6 @@ void hkStorageStringMap_int_hkContainerHeapAllocator_dtor(void* apArg1)
     hkStorageStringMap_int_hkContainerHeapAllocator_clear(apArg1);
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(apArg1);
 }
-}   // namespace ns_hkStorageStringMap_int_hkContainerHeapAllocator_dtor
 
 // @f4 0x1417eff40
 namespace ns_ReferenceInfo_dtor {
@@ -2574,7 +2566,6 @@ template class hkArrayBase<hkDataClass::Cinfo::Member>;
 }   // namespace ns_hkArrayBase_hkDataClass_Cinfo_Member_expandOne
 
 // @f4 0x1417f03f0
-namespace ns_Reader_parseObjectReference_hkDataArray_Value {
 void Reader_parseObjectReferenceImpl_hkDataArray_Value(void*, void*);
 
 void* Reader_parseObjectReference_hkDataArray_Value(void* apArg1, void* apArg2)
@@ -2582,10 +2573,8 @@ void* Reader_parseObjectReference_hkDataArray_Value(void* apArg1, void* apArg2)
     Reader_parseObjectReferenceImpl_hkDataArray_Value(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_Reader_parseObjectReference_hkDataArray_Value
 
 // @f4 0x1417f0410
-namespace ns_Reader_parseObjectReference_hkDataObject_Value {
 void Reader_parseObjectReferenceImpl_hkDataObject_Value(void*, void*);
 
 void* Reader_parseObjectReference_hkDataObject_Value(void* apArg1, void* apArg2)
@@ -2593,7 +2582,6 @@ void* Reader_parseObjectReference_hkDataObject_Value(void* apArg1, void* apArg2)
     Reader_parseObjectReferenceImpl_hkDataObject_Value(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_Reader_parseObjectReference_hkDataObject_Value
 
 // @f4 0x1417f0430
 namespace ns_hkArrayBase_hkDataObject_pushBack {
@@ -2979,7 +2967,6 @@ hkDataClass::Cinfo::Member& hkArray<hkDataClass::Cinfo::Member, hkContainerHeapA
 }   // namespace ns_hkArray_hkDataClass_Cinfo_Member_hkContainerHeapAllocator_expandOne
 
 // @f4 0x1417f08f0
-namespace ns_hkStorageStringMap_int_hkContainerHeapAllocator_insert {
 extern char hkContainerHeapAllocator_s_alloc;
 
 void* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(void* context);
@@ -3009,10 +2996,8 @@ void* hkStorageStringMap_int_hkContainerHeapAllocator_insert(void* context, void
     }
     return result;
 }
-}   // namespace ns_hkStorageStringMap_int_hkContainerHeapAllocator_insert
 
 // @f4 0x1417f09a0
-namespace ns_hkStringMap_ReferenceInfo_hkContainerHeapAllocator_isValid {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
 void* hkStringMap_ReferenceInfo_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
@@ -3020,7 +3005,6 @@ void* hkStringMap_ReferenceInfo_hkContainerHeapAllocator_isValid(void* apArg1, v
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_hkStringMap_ReferenceInfo_hkContainerHeapAllocator_isValid
 
 // @f4 0x1417f09d0
 namespace ns_hkArray_hkDataObject_hkContainerHeapAllocator_pushBack {

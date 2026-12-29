@@ -1069,7 +1069,6 @@ bool ImageSpaceEffectHUDGlass_lambda_feff27c9_operator_call(void*, void** handle
 }   // namespace ns_ImageSpaceEffectHUDGlass_lambda_feff27c9_operator_call
 
 // @f4 0x1428d7870
-namespace ns_ImageSpaceEffectHUDGlass_lambda_feff27c9_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -1078,7 +1077,6 @@ bool ImageSpaceEffectHUDGlass_lambda_feff27c9_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_ImageSpaceEffectHUDGlass_lambda_feff27c9_helper_func_cdecl
 
 // @f4 0x1428d7900
 namespace ns_ImageSpaceEffectHUDGlass_scalar_deleting_dtor {
@@ -1155,7 +1153,6 @@ void init_Blur1Tex()
 }   // namespace ns_init_Blur1Tex
 
 // @f4 0x142b50070
-namespace ns_init_Blur2Tex {
 void atexit_atonexit(void (*)());
 void atexit_Blur2Tex();
 
@@ -1163,7 +1160,6 @@ void init_Blur2Tex()
 {
     atexit_atonexit(atexit_Blur2Tex);
 }
-}   // namespace ns_init_Blur2Tex
 
 // @f4 0x142b50080
 namespace ns_init_bDoHUDQuads {
@@ -1240,14 +1236,12 @@ void atexit_Blur1Tex() { ImageSpaceTexture_dtor(&Blur1Tex); }
 }   // namespace ns_atexit_Blur1Tex
 
 // @f4 0x142c0baa0
-namespace ns_atexit_Blur2Tex {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char Blur2Tex;
 void ImageSpaceTexture_dtor(void *object);
 
 void atexit_Blur2Tex() { ImageSpaceTexture_dtor(&Blur2Tex); }
-}   // namespace ns_atexit_Blur2Tex
 
 // @f4 0x142c0bab0
 namespace ns_atexit_bDoHUDQuads {

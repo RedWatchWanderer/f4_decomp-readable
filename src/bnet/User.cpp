@@ -5,14 +5,12 @@
 #include "shared/TwoPointers.h"
 
 // @f4 0x1425df270
-namespace ns_bnet_User_ctor {
 TwoPointers* bnet_User_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;
     ptr->second = nullptr;
     return ptr;
 }
-}   // namespace ns_bnet_User_ctor
 
 // @f4 0x1425df630
 namespace ns_bnet_User_dtor {
@@ -168,7 +166,6 @@ const char* bnet_User_GetLoginToken(const StringAccess::StringOwnerHandle& handl
 }   // namespace ns_bnet_User_GetLoginToken
 
 // @f4 0x1425df930
-namespace ns_bnet_User_GetMasterAccountId {
 // rewrite: subeq (insights hand-0x140cc8440)
 
 // src: PC_PDB_2019 0x1425df930 (declaration types; members are read and written at byte offsets)
@@ -181,7 +178,6 @@ uint64_t bnet_User_GetMasterAccountId(uint8_t* a0)
         return (*(uint64_t*)(a0) + (uint64_t)0x78);
     }
 }
-}   // namespace ns_bnet_User_GetMasterAccountId
 
 // @f4 0x1425df970
 namespace ns_bnet_User_GetSessionExternalAccountInfo {

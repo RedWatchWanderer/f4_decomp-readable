@@ -43,14 +43,12 @@ void cleanupLoadedObjecthkxSparselyAnimatedInt(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkxSparselyAnimatedInt
 
 // @f4 0x141ab8820
-namespace ns_getVtablehkxSparselyAnimatedInt {
 extern unsigned char hkxSparselyAnimatedInt_vftable[];
 
 void* getVtablehkxSparselyAnimatedInt()
 {
     return hkxSparselyAnimatedInt_vftable;
 }
-}   // namespace ns_getVtablehkxSparselyAnimatedInt
 
 // @f4 0x141ab8830
 namespace ns_hkxSparselyAnimatedInt_ctor {
@@ -159,7 +157,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkxSparselyAnimatedInt_scalar_deleting_dtor
 
 // @f4 0x142aea750
-namespace ns_init_hkxSparselyAnimatedIntClass {
 // Registers the Havok "hkxSparselyAnimatedInt" type descriptor (src: the type-name
 // string in the executable) by building the descriptor through the shared ctor.
 extern "C" void hkClass_ctor(void* dest, const char* name, const void* data,
@@ -177,7 +174,6 @@ void RegisterHKXSparselyAnimatedInt()
     hkClass_ctor(&hkxSparselyAnimatedIntClass, "hkxSparselyAnimatedInt", &hkReferencedObjectClass_2,
                   0x30, 0, 0, 0, 0, (uint64_t)&hkxSparselyAnimatedIntClass_Members, 2, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkxSparselyAnimatedIntClass
 
 // @f4 0x142aea7c0
 namespace ns_init_hkxSparselyAnimatedIntTypeInfo {

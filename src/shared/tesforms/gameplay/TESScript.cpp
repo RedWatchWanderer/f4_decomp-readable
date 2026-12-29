@@ -4235,14 +4235,12 @@ int ClearProfilerTimersFunctor(Object* apThis)
 }   // namespace ns_ClearProfilerTimersFunctor
 
 // @f4 0x1404e55d0
-namespace ns_TESScript_lambda_7d0d8eff_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESScript_lambda_7d0d8eff_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_TESScript_lambda_7d0d8eff_ctor
 
 // @f4 0x1404e55e0
 namespace ns_TESScript_lambda_7d0d8eff_operator_call {
@@ -5828,7 +5826,6 @@ int BSSimpleList_ScriptVariable_ItemsInList(ListEntry* entry)
 }   // namespace ns_BSSimpleList_ScriptVariable_ItemsInList
 
 // @f4 0x1404e6a30
-namespace ns_BSCriticalSection_Leave {
 extern void (*imp_LeaveCriticalSection)(void);
 
 void BSCriticalSection_Leave(void)
@@ -5836,7 +5833,6 @@ void BSCriticalSection_Leave(void)
     imp_LeaveCriticalSection();
     return;
 }
-}   // namespace ns_BSCriticalSection_Leave
 
 // @f4 0x1404e6a40
 namespace ns_Script_QParentQuest {
@@ -6521,7 +6517,6 @@ void init_DEG_1_TESScript()
 }   // namespace ns_init_DEG_1_TESScript
 
 // @f4 0x1429d1650
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESScript {
 extern unsigned char EmptyIdentifierSC_TESScript[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6529,7 +6524,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESScript()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESScript, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESScript
 
 // @f4 0x1429d1660
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESScript {
@@ -6710,14 +6704,12 @@ void atexit_Script_ReferencesToDisable() { BSSimpleList_TESObjectREFR_dtor(&Scri
 }   // namespace ns_atexit_Script_ReferencesToDisable
 
 // @f4 0x142b6c550
-namespace ns_atexit_Script_ReferencesToEnable {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char Script_ReferencesToEnable;
 void BSSimpleList_TESObjectREFR_dtor(void *object);
 
 void atexit_Script_ReferencesToEnable() { BSSimpleList_TESObjectREFR_dtor(&Script_ReferencesToEnable); }
-}   // namespace ns_atexit_Script_ReferencesToEnable
 
 // @f4 0x142b6c560
 namespace ns_atexit_Script_ReferencesToFadeDisable {

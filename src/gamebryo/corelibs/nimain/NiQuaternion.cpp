@@ -129,7 +129,6 @@ Quaternion NiQuaternion_UnitInverse(const Quaternion& value) {
 }   // namespace ns_NiQuaternion_UnitInverse
 
 // @f4 0x141ba9200
-namespace ns_NiQuaternion_Squad {
 void NiQuaternion_Slerp(void*, float, void*, void*);
 
 void NiQuaternion_Squad(void* apArg1, float apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6)
@@ -140,7 +139,6 @@ void NiQuaternion_Squad(void* apArg1, float apArg2, void* apArg3, void* apArg4, 
     NiQuaternion_Slerp(tmp2, apArg2, apArg4, apArg5);
     NiQuaternion_Slerp(apArg1, (1.0f - apArg2) * (apArg2 * 2.0f), tmp, tmp2);
 }
-}   // namespace ns_NiQuaternion_Squad
 
 // @f4 0x141ba9370
 namespace ns_NiQuaternion_FromEulerAnglesXYZ {

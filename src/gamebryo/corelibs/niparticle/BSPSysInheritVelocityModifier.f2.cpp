@@ -128,7 +128,6 @@ bool BSPSysInheritVelocityModifier::Update(float afTime, NiPSysData*, NiPoint3*,
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
 // @f4 0x142af2490
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSPSysInheritVelocityModifier {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSPSysInheritVelocityModifier;
@@ -143,10 +142,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSPSysInheritVelocityModifier()
 
     ISQRT_ADDITIVE_CONSTANT_BSPSysInheritVelocityModifier = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSPSysInheritVelocityModifier
 
 // @f4 0x142af24b0
-namespace ns_init_ISQRT_FACTOR_BSPSysInheritVelocityModifier {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -164,4 +161,3 @@ void init_ISQRT_FACTOR_BSPSysInheritVelocityModifier()
 
     ISQRT_FACTOR_BSPSysInheritVelocityModifier = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_BSPSysInheritVelocityModifier

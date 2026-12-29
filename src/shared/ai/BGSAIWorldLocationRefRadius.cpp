@@ -1323,7 +1323,6 @@ bool BGSAIWorldLocationRefRadius_lambda_d3b3fbed_operator_call(void* context, Ma
 }   // namespace ns_BGSAIWorldLocationRefRadius_lambda_d3b3fbed_operator_call
 
 // @f4 0x14000c2a0
-namespace ns_BGSAIWorldLocationRefRadius_lambda_d3b3fbed_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1340,7 +1339,6 @@ bool BGSAIWorldLocationRefRadius_lambda_d3b3fbed_helper_func_cdecl(ManagedObject
     }
     return true;
 }
-}   // namespace ns_BGSAIWorldLocationRefRadius_lambda_d3b3fbed_helper_func_cdecl
 
 // @f4 0x14000c320
 namespace ns_BGSAIWorldLocationRefRadius_lambda_14563468_operator_call {
@@ -1392,7 +1390,6 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSAIWorldLocationRefRadius(void* object
 }   // namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSAIWorldLocationRefRadius
 
 // @f4 0x14000c400
-namespace ns_BGSAIWorldLocationRefRadius_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -1413,7 +1410,6 @@ void* BGSAIWorldLocationRefRadius_scalar_deleting_dtor(void* object, uint32_t fl
     }
     return object;
 }
-}   // namespace ns_BGSAIWorldLocationRefRadius_scalar_deleting_dtor
 
 // @f4 0x14000c470
 namespace ns_BGSAIWorldLocationRefRadius_GetRadius {
@@ -1481,7 +1477,6 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSAIWorldLocationRefRadius
 
 // @f4 0x14299ffc0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationRefRadius {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationRefRadius();
 int atexit_atonexit(void (*fn)());
 
@@ -1490,7 +1485,6 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLoca
 {
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationRefRadius);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationRefRadius
 
 // @f4 0x14299ffd0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocationRefRadius {
@@ -1564,13 +1558,11 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAIWorldLocationRefRadius
 
 // @f4 0x142b51790
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationRefRadius {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationRefRadius()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationRefRadius
 
 // @f4 0x142b517a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocationRefRadius {

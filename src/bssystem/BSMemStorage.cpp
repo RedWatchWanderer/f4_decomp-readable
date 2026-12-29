@@ -3881,14 +3881,12 @@ local void fixedtables(struct inflate_state FAR *state)
 #pragma pop_macro("zmemzero")
 
 // @f4 0x141b58820
-namespace ns_inflateInit {
 void inflateInit2_2(void*, int, void*, int);
 
 void inflateInit_2(void* apArg1, void* apArg2, int apArg3)
 {
     inflateInit2_2(apArg1, 0xf, apArg2, apArg3);
 }
-}   // namespace ns_inflateInit
 
 // @f4 0x141b58830
 namespace ns_inflateMark {
@@ -3984,7 +3982,6 @@ int32_t inflatePrime_2(BitSink* sink, int32_t bitCount, uint32_t value)
 }   // namespace ns_inflatePrime
 
 // @f4 0x141b588f0
-namespace ns_inflateReset {
 int inflateResetKeep(void* owner, int zero);
 
 // src: PC_PDB_2019 0x141b588f0
@@ -4002,7 +3999,6 @@ int inflateReset_2(void* self)
     }
     return -2;
 }
-}   // namespace ns_inflateReset
 
 // @f4 0x141b58920
 #pragma push_macro("Assert")
@@ -10747,7 +10743,6 @@ int updatewindow(z_streamp strm, unsigned out)
 #pragma pop_macro("zmemzero")
 
 // @f4 0x141b58ea0
-namespace ns_BSStorage_dtor {
 extern uint8_t BSStorage_vftable[];
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -10771,7 +10766,6 @@ void BSStorage_dtor(uint64_t *self)
   MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(value1), (uint64_t)(0));
   return;
 }
-}   // namespace ns_BSStorage_dtor
 
 // @f4 0x141b58f10
 namespace ns_BSMemStorage_dtor {
@@ -11099,14 +11093,12 @@ BSStorageDefs::ErrorCode BSCounterStorage::Seek(__int64 aiOffset, BSStorageDefs:
 }   // namespace ns_BSCounterStorage_Seek
 
 // @f4 0x141b59180
-namespace ns_BSCounterStorage_Read {
 class BSCounterStorage;
 
 unsigned int BSCounterStorage_Read(const BSCounterStorage*)
 {
     return 0x2u;
 }
-}   // namespace ns_BSCounterStorage_Read
 
 // @f4 0x141b59190
 namespace ns_BSCounterStorage_Write {

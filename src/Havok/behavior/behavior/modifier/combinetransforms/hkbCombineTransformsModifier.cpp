@@ -188,7 +188,6 @@ void hkbCombineTransformsModifier_cloneNode(uint64_t self)
 }   // namespace ns_hkbCombineTransformsModifier_cloneNode
 
 // @f4 0x141ece030
-namespace ns_hkbCombineTransformsModifier_modify {
 void hkbCombineTransformsModifierUtils_modifyInternal();
 
 void hkbCombineTransformsModifier_modify(void)
@@ -196,7 +195,6 @@ void hkbCombineTransformsModifier_modify(void)
     hkbCombineTransformsModifierUtils_modifyInternal();
     return;
 }
-}   // namespace ns_hkbCombineTransformsModifier_modify
 
 // @f4 0x141ece040
 namespace ns_hkbCombineTransformsModifier_ctor_hkFinishLoadedObjectFlag {
@@ -257,7 +255,6 @@ void hkbCombineTransformsModifier_operator_new(unsigned long long value)
 }   // namespace ns_hkbCombineTransformsModifier_operator_new
 
 // @f4 0x141ece0b0
-namespace ns_hkbCombineTransformsModifier_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -271,7 +268,6 @@ void hkbCombineTransformsModifier_operator_delete(GameObject* object, uint64_t i
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbCombineTransformsModifier_operator_delete
 
 // @f4 0x141ece100
 namespace ns_hkbCombineTransformsModifier_scalar_deleting_dtor {

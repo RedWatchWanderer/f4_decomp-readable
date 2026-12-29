@@ -5303,14 +5303,12 @@ void DestroyGameSetting_iBaseDisposition()
 }   // namespace ns_atexit_TESActorBaseData_iBaseDisposition
 
 // @f4 0x142b57770
-namespace ns_atexit_FallBackLeveledActorBase {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char FallBackLeveledActorBase;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_FallBackLeveledActorBase() { BGSDefaultObject_dtor(&FallBackLeveledActorBase); }
-}   // namespace ns_atexit_FallBackLeveledActorBase
 
 // @f4 0x142b57780
 namespace ns_atexit_TESActorBaseData_HasCircularTemplateHierarchy_checkedmap {

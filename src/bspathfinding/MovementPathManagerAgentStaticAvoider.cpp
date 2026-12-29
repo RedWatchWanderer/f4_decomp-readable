@@ -211,13 +211,11 @@ unsigned char MovementPathManagerAgentStaticAvoider_GetAgentSaveType()
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_GetAgentSaveType
 
 // @f4 0x14252e420
-namespace ns_MovementPathManagerAgentStaticAvoider_QClassAgentSaveType {
 // Returns a small constant tag.
 unsigned char MovementPathManagerAgentStaticAvoider_QClassAgentSaveType()
 {
     return 0x12;
 }
-}   // namespace ns_MovementPathManagerAgentStaticAvoider_QClassAgentSaveType
 
 // @f4 0x14252e430
 namespace ns_MovementPathManagerAgentStaticAvoider_Activate {
@@ -1204,7 +1202,6 @@ void* MovementPathManagerAgentStaticAvoider_scalar_deleting_dtor(void* apArg1, i
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_scalar_deleting_dtor
 
 // @f4 0x14252f420
-namespace ns_BSTArray_AddUninitialized_BSPathingAvoidNode {
 extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable[];
 
 // src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
@@ -1214,7 +1211,6 @@ uint32_t AppendInlineEntryOfSize24(uint8_t* fields) {
     return reinterpret_cast<BSTArrayBase*>(fields + 0x30)->AddUninitialized(
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x24);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSPathingAvoidNode
 
 // @f4 0x14252f460
 namespace ns_BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_Clear {
@@ -1400,14 +1396,12 @@ bool BSPathingStream_Trait_Read_BSPathingAvoidNode(RecordReader* reader, SampleB
 }   // namespace ns_BSPathingStream_Trait_Read_BSPathingAvoidNode
 
 // @f4 0x14252f600
-namespace ns_BSPathingStream_Trait_BSPathingAvoidNode_Read {
 void BSPathingAvoidNode_Read(void *value, void *object);
 
 bool BSPathingStream_Trait_BSPathingAvoidNode_Read(void *object, void *value) {
   BSPathingAvoidNode_Read(value, object);
   return true;
 }
-}   // namespace ns_BSPathingStream_Trait_BSPathingAvoidNode_Read
 
 // @f4 0x14252f620
 namespace ns_BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_SetSize {
@@ -1566,7 +1560,6 @@ void init_IMovementSetStaticAvoider_TypeString()
 }   // namespace ns_init_IMovementSetStaticAvoider_TypeString
 
 // @f4 0x142b3bc50
-namespace ns_init_DEG_15_MovementPathManagerAgentStaticAvoider {
 extern float DEG_1_MovementPathManagerAgentStaticAvoider;
 extern float real_41700000;
 extern float DEG_15_MovementPathManagerAgentStaticAvoider;
@@ -1575,7 +1568,6 @@ void init_DEG_15_MovementPathManagerAgentStaticAvoider()
 {
 	DEG_15_MovementPathManagerAgentStaticAvoider = real_41700000 * DEG_1_MovementPathManagerAgentStaticAvoider;
 }
-}   // namespace ns_init_DEG_15_MovementPathManagerAgentStaticAvoider
 
 // @f4 0x142b3bc70
 namespace ns_init_DEG_1_MovementPathManagerAgentStaticAvoider {
@@ -1625,7 +1617,6 @@ void InitINISetting_bStaticAvoidanceTriggerMovementBlocked_Pathfinding()
 }   // namespace ns_init_bStaticAvoidanceTriggerMovementBlockedSC
 
 // @f4 0x142b3bf80
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPathManagerAgentStaticAvoider {
 extern float DEG_15_MovementPathManagerAgentStaticAvoider;
 extern float fMaxAngleToConsiderForwardC_MovementPathManagerAgentStaticAvoider;
 
@@ -1633,7 +1624,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPathManagerAgen
 {
     fMaxAngleToConsiderForwardC_MovementPathManagerAgentStaticAvoider = DEG_15_MovementPathManagerAgentStaticAvoider;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPathManagerAgentStaticAvoider
 
 // @f4 0x142b3bfa0
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementPathManagerAgentStaticAvoider {
@@ -1705,14 +1695,12 @@ void atexit_IMovementQueryStaticAvoider_TypeString() { BSFixedString_dtor(&IMove
 }   // namespace ns_atexit_IMovementQueryStaticAvoider_TypeString
 
 // @f4 0x142c02e50
-namespace ns_atexit_IMovementSetStaticAvoider_TypeString {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char IMovementSetStaticAvoider_TypeString;
 void BSFixedString_dtor(void *object);
 
 void atexit_IMovementSetStaticAvoider_TypeString() { BSFixedString_dtor(&IMovementSetStaticAvoider_TypeString); }
-}   // namespace ns_atexit_IMovementSetStaticAvoider_TypeString
 
 // @f4 0x142c02e60
 namespace ns_atexit_autoRegisterMovementPathManagerAgentStaticAvoider {
@@ -1768,7 +1756,6 @@ void DestroyINISetting_fAcceptableErrorRatio_Pathfinding()
 }   // namespace ns_atexit_fAcceptableErrorRatioC
 
 // @f4 0x142c02ef0
-namespace ns_atexit_fDefaultAvoidNodeCostC {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -1785,7 +1772,6 @@ void DestroyINISetting_fDefaultAvoidNodeCost_Pathfinding()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fDefaultAvoidNodeCostC));
 	Setting_dtor(&fDefaultAvoidNodeCostC);
 }
-}   // namespace ns_atexit_fDefaultAvoidNodeCostC
 
 // @f4 0x142c02f30
 namespace ns_atexit_fDefaultStaticAvoidNodeRadiusSC {
@@ -1848,7 +1834,6 @@ void DestroyINISetting_fTotalTimePadding_Pathfinding()
 }   // namespace ns_atexit_fTotalTimePaddingC
 
 // @f4 0x142c02ff0
-namespace ns_atexit_fTotalTimeThresholdC {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -1865,7 +1850,6 @@ void DestroyINISetting_fTotalTimeThreshold_Pathfinding()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fTotalTimeThresholdC));
 	Setting_dtor(&fTotalTimeThresholdC);
 }
-}   // namespace ns_atexit_fTotalTimeThresholdC
 
 // @f4 0x142c03030
 namespace ns_atexit_MovementPathManagerAgentStaticAvoider_QClassAgentType_typeString {

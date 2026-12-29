@@ -121,7 +121,6 @@ bool ImageSpaceEffectMap_UpdateParams(ImageSpaceEffectMapView* effect, void* par
 }   // namespace ns_ImageSpaceEffectMap_UpdateParams
 
 // @f4 0x1428d5050
-namespace ns_ImageSpaceEffectMap_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -141,7 +140,6 @@ void* ImageSpaceEffectMap_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_ImageSpaceEffectMap_scalar_deleting_dtor
 
 // @f4 0x1428d50b0
 namespace ns_ImageSpaceEffectMap_IsActive {

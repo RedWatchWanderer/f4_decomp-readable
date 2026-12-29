@@ -3,7 +3,6 @@
 #include "Setting.h"
 
 // @f4 0x142aad7a0
-namespace ns_init_fClothLODDistanceSqr {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -21,7 +20,6 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_fClothLODDistanceSqr);
 }
-}   // namespace ns_init_fClothLODDistanceSqr
 
 // @f4 0x142aad810
 namespace ns_init_fClothTimingBudget {
@@ -54,29 +52,21 @@ int init_fClothTimingBudget()
 }   // namespace ns_init_fClothTimingBudget
 
 // @f4 0x142aad8c0
-namespace ns_init_fProcessListsUpdateHighFrameRate {
 // src: PC_PDB_2019 0x142aad8c0: fProcessListsUpdateHighFrameRate. One definition, two functions: its dynamic initializer 0x142aad8c0 and its atexit
 // destructor 0x142be4a30.
 SettingT<INISettingCollection> fProcessListsUpdateHighFrameRate("fProcessListsUpdateHighFrameRate:General", 30.0f);
-}   // namespace ns_init_fProcessListsUpdateHighFrameRate
 
 // @f4 0x142aad930
-namespace ns_init_fProcessListsUpdateLowFrameRate {
 // src: PC_PDB_2019 0x142aad930: fProcessListsUpdateLowFrameRate. One definition, two functions: its dynamic initializer 0x142aad930 and its atexit
 // destructor 0x142be4a70.
 SettingT<INISettingCollection> fProcessListsUpdateLowFrameRate("fProcessListsUpdateLowFrameRate:General", 20.0f);
-}   // namespace ns_init_fProcessListsUpdateLowFrameRate
 
 // @f4 0x142aad9a0
-namespace ns_init_fProcessListsUpdateTimeMax {
 // src: PC_PDB_2019 0x142aad9a0: fProcessListsUpdateTimeMax. One definition, two functions: its dynamic initializer 0x142aad9a0 and its atexit
 // destructor 0x142be4ab0.
 SettingT<INISettingCollection> fProcessListsUpdateTimeMax("fProcessListsUpdateTimeMax:General", 2.0f);
-}   // namespace ns_init_fProcessListsUpdateTimeMax
 
 // @f4 0x142aada10
-namespace ns_init_fProcessListsUpdateTimeMin {
 // src: PC_PDB_2019 0x142aada10: fProcessListsUpdateTimeMin. One definition, two functions: its dynamic initializer 0x142aada10 and its atexit
 // destructor 0x142be4af0.
 SettingT<INISettingCollection> fProcessListsUpdateTimeMin("fProcessListsUpdateTimeMin:General", 0.5f);
-}   // namespace ns_init_fProcessListsUpdateTimeMin

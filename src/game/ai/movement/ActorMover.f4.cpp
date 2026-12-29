@@ -1152,29 +1152,21 @@ bool ActorMover::GetNextTeleportDoorOnLoadedPath(BSPointerHandle<TESObjectREFR, 
 }   // namespace ns_ActorMover_GetNextTeleportDoorOnLoadedPath
 
 // @f4 0x142be4e20
-namespace ns_atexit_fINICombatTurnSpeedScale {
 // src: PC_PDB_2019 0x142aae180: fINICombatTurnSpeedScale. One definition, two functions: its dynamic initializer 0x142aae180 and its atexit
 // destructor 0x142be4e20.
 SettingT<INISettingCollection> fINICombatTurnSpeedScale("fAICombatTurnSpeedScale:Pathfinding", 2.5f);
-}   // namespace ns_atexit_fINICombatTurnSpeedScale
 
 // @f4 0x142be4e60
-namespace ns_atexit_fINITurnSpeedScale {
 // src: PC_PDB_2019 0x142aae1f0: fINITurnSpeedScale. One definition, two functions: its dynamic initializer 0x142aae1f0 and its atexit
 // destructor 0x142be4e60.
 SettingT<INISettingCollection> fINITurnSpeedScale("fAITurnSpeedScale:Pathfinding", 1.5f);
-}   // namespace ns_atexit_fINITurnSpeedScale
 
 // @f4 0x142be4ea0
-namespace ns_atexit_fPathPointTurningSpeed {
 // src: PC_PDB_2019 0x142aae2a0: fPathPointTurningSpeed. One definition, two functions: its dynamic initializer 0x142aae2a0 and its atexit
 // destructor 0x142be4ea0.
 SettingT<GameSettingCollection> fPathPointTurningSpeed("fPathPointTurningSpeed", 10.0f);
-}   // namespace ns_atexit_fPathPointTurningSpeed
 
 // @f4 0x142be4ee0
-namespace ns_atexit_fPathPointZDistanceAllowance {
 // src: PC_PDB_2019 0x142aae310: fPathPointZDistanceAllowance. One definition, two functions: its dynamic initializer 0x142aae310 and its atexit
 // destructor 0x142be4ee0.
 SettingT<GameSettingCollection> fPathPointZDistanceAllowance("fPathPointZDistanceAllowance", 10.0f);
-}   // namespace ns_atexit_fPathPointZDistanceAllowance

@@ -384,24 +384,20 @@ void hknpContactImpulseClippedEvent::printCommand(hknpWorld* world, hkOstream& o
 }   // namespace ns_hknpContactImpulseClippedEvent_printCommand
 
 // @f4 0x1416dc3c0
-namespace ns_hknpConstraintForceEvent_printCommand {
 void hkOstream_operator_shl_char_2(void*, const char*, void*);
 
 void hknpConstraintForceEvent_printCommand(void* apArg1, void* apArg2, void* apArg3)
 {
     hkOstream_operator_shl_char_2(apArg3, "ConstraintForceEvent", apArg3);
 }
-}   // namespace ns_hknpConstraintForceEvent_printCommand
 
 // @f4 0x1416dc3e0
-namespace ns_hknpConstraintForceExceededEvent_printCommand {
 void hkOstream_operator_shl_char_2(void*, const char*, void*);
 
 void hknpConstraintForceExceededEvent_printCommand(void* apArg1, void* apArg2, void* apArg3)
 {
     hkOstream_operator_shl_char_2(apArg3, "ConstraintForceExceededEvent", apArg3);
 }
-}   // namespace ns_hknpConstraintForceExceededEvent_printCommand
 
 // @f4 0x1416dc400
 namespace ns_hknpLinearIntegrationClippedEvent_printCommand {

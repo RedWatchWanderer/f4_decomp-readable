@@ -1243,14 +1243,12 @@ void Interface3D_Renderer_Highlight_SetElement(Renderer* apThis, void* ap3D, boo
 }   // namespace ns_Interface3D_Renderer_Highlight_SetElement
 
 // @f4 0x140ae6b50
-namespace ns_Interface3D_Renderer_Offscreen_QDebugMode {
 extern void* Interface3D_spOffscreenMenuDebugModeGeom;
 
 bool Interface3D_Renderer_Offscreen_QDebugMode()
 {
     return Interface3D_spOffscreenMenuDebugModeGeom != 0;
 }
-}   // namespace ns_Interface3D_Renderer_Offscreen_QDebugMode
 
 // @f4 0x140ae6b70
 namespace ns_Interface3D_Renderer_Offscreen_SetDebugMode {
@@ -1344,13 +1342,11 @@ void Interface3D_Renderer_RenderPreAA(UnkSwitchTarget* target)
 }   // namespace ns_Interface3D_Renderer_RenderPreAA
 
 // @f4 0x140ae6c70
-namespace ns_Interface3D_Renderer_RenderPostAA {
 extern void Interface3D_Renderer_RenderAll(void* context, bool flag);
 void Interface3D_Renderer_RenderPostAA(void* context)
 {
     Interface3D_Renderer_RenderAll(context, true);
 }
-}   // namespace ns_Interface3D_Renderer_RenderPostAA
 
 // @f4 0x140ae6c80
 namespace ns_Interface3D_Renderer_SetViewport {
@@ -1752,7 +1748,6 @@ void Interface3D_Renderer_Debug_EnablePreAA(char v)
 }   // namespace ns_Interface3D_Renderer_Debug_EnablePreAA
 
 // @f4 0x140ae7570
-namespace ns_Interface3D_Renderer_Debug_EnablePostAA {
 // mov byte ptr [rip -> Interface3D_bPostAAEnabled], cl. // src: reasoned name
 
 extern "C" { extern unsigned char Interface3D_bPostAAEnabled; }
@@ -1761,7 +1756,6 @@ void Interface3D_Renderer_Debug_EnablePostAA(char v)
 {
     Interface3D_bPostAAEnabled = v;
 }
-}   // namespace ns_Interface3D_Renderer_Debug_EnablePostAA
 
 // @f4 0x140ae7580
 namespace ns_Interface3D_Renderer_Debug_QEnablePreAA {
@@ -1774,14 +1768,12 @@ uint32_t Interface3D_Renderer_Debug_QEnablePreAA()
 }   // namespace ns_Interface3D_Renderer_Debug_QEnablePreAA
 
 // @f4 0x140ae7590
-namespace ns_Interface3D_Renderer_Debug_QEnablePostAA {
 extern uint8_t Interface3D_bPostAAEnabled;
 
 uint32_t Interface3D_Renderer_Debug_QEnablePostAA()
 {
     return Interface3D_bPostAAEnabled;
 }
-}   // namespace ns_Interface3D_Renderer_Debug_QEnablePostAA
 
 // @f4 0x140ae7b70
 namespace ns_Interface3D_Renderer_dtor {
@@ -3394,7 +3386,6 @@ void Interface3DRenderer_lambda_b1e03932_operator_call(void* unused, void* objec
 }   // namespace ns_Interface3DRenderer_lambda_b1e03932_operator_call
 
 // @f4 0x140aea660
-namespace ns_Interface3DRenderer_lambda_b1e03932_helper_func_cdecl {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -3412,7 +3403,6 @@ void Interface3DRenderer_lambda_b1e03932_helper_func_cdecl(void* object)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
     }
 }
-}   // namespace ns_Interface3DRenderer_lambda_b1e03932_helper_func_cdecl
 
 // @f4 0x140aea6c0
 namespace ns_Interface3DRenderer_lambda_2487eac1_ctor {
@@ -4389,7 +4379,6 @@ void BSFadeNode_ForEachGeometry_lambda_3f04edbc(Object* object, Target* target)
 }   // namespace ns_BSFadeNode_ForEachGeometry_lambda_3f04edbc
 
 // @f4 0x140aeb300
-namespace ns_QuickSort_Interface3D_Renderer_lambda_1fde8508_BSTArrayHeapAllocator {
 uint32_t ArrayPartitionRecursive_Interface3D(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_Interface3D(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -4408,7 +4397,6 @@ void QuickSort_Interface3D_Renderer_lambda_1fde8508_BSTArrayHeapAllocator(Counte
         }
     }
 }
-}   // namespace ns_QuickSort_Interface3D_Renderer_lambda_1fde8508_BSTArrayHeapAllocator
 
 // @f4 0x140aeb380
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_4866592b {
@@ -5422,12 +5410,10 @@ void ScrapArr::BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_Clear(bool fr
 }   // namespace ns_BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140aec090
-namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140aec0a0
 namespace ns_BSTArray_DestructItems_Interface3D {
@@ -5635,7 +5621,6 @@ void ImageSpaceEffectHUDGlass_SetUIFXInfoArrays(FieldHolder_ptr_108* holder, voi
 }   // namespace ns_ImageSpaceEffectHUDGlass_SetUIFXInfoArrays
 
 // @f4 0x140aec560
-namespace ns_NiCamera_SetViewPort {
 // src: REASONED copies the observed fields in order.
 void CopyDword0To184And4To188And8To18CAndCTo190(uint32_t* dest, const uint32_t* src) {
     dest[97] = src[0];
@@ -5643,7 +5628,6 @@ void CopyDword0To184And4To188And8To18CAndCTo190(uint32_t* dest, const uint32_t* 
     dest[99] = src[2];
     dest[100] = src[3];
 }
-}   // namespace ns_NiCamera_SetViewPort
 
 // @f4 0x140aec590
 namespace ns_Scaleform_GFx_Movie_SetViewport {
@@ -5719,7 +5703,6 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Interface3DRenderer
 
 // @f4 0x142a82050
-namespace ns_init_Interface3D_Renderers {
 extern unsigned char Interface3D_Renderers[];
 extern unsigned char Interface3D_Renderer_Create_data[];
 void BSTArrayBase_ctor(void*);
@@ -5733,7 +5716,6 @@ void init_Interface3D_Renderers()
     BSTArrayBase_ctor(Interface3D_Renderer_Create_data);
     atexit_atonexit(atexit_Interface3D_Renderers);
 }
-}   // namespace ns_init_Interface3D_Renderers
 
 // @f4 0x142a82080
 namespace ns_init_Interface3D_RenderersRWLock {
@@ -5747,7 +5729,6 @@ void init_Interface3D_RenderersRWLock()
 }   // namespace ns_init_Interface3D_RenderersRWLock
 
 // @f4 0x142a822c0
-namespace ns_init_Interface3D_spOffscreenMenuDebugModeGeom {
 void atexit_atonexit(void (*)());
 void atexit_Interface3D_spOffscreenMenuDebugModeGeom();
 
@@ -5755,7 +5736,6 @@ void init_Interface3D_spOffscreenMenuDebugModeGeom()
 {
     atexit_atonexit(atexit_Interface3D_spOffscreenMenuDebugModeGeom);
 }
-}   // namespace ns_init_Interface3D_spOffscreenMenuDebugModeGeom
 
 // @f4 0x142bcb550
 namespace ns_atexit_Interface3D_Renderers {

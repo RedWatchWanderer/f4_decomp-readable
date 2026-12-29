@@ -80,7 +80,6 @@ void hkbRadialSelectorGenerator_activate(Object* apArg1)
 }   // namespace ns_hkbRadialSelectorGenerator_activate
 
 // @f4 0x141f53500
-namespace ns_hkbRadialSelectorGenerator_getMaxNumChildren {
 int hkbRadialSelectorGenerator_getMaxNumChildren(int64_t self,uint64_t flags)
 {
   int index;
@@ -107,7 +106,6 @@ int hkbRadialSelectorGenerator_getMaxNumChildren(int64_t self,uint64_t flags)
   }
   return index;
 }
-}   // namespace ns_hkbRadialSelectorGenerator_getMaxNumChildren
 
 // @f4 0x141f53550
 namespace ns_hkbRadialSelectorGenerator_getChildren {
@@ -813,7 +811,6 @@ void hkbRadialSelectorGenerator_operator_new(unsigned long long value)
 }   // namespace ns_hkbRadialSelectorGenerator_operator_new
 
 // @f4 0x141f54270
-namespace ns_hkbRadialSelectorGenerator_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -827,7 +824,6 @@ void hkbRadialSelectorGenerator_operator_delete(GameObject* object, uint64_t ind
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbRadialSelectorGenerator_operator_delete
 
 // @f4 0x141f542c0
 #pragma push_macro("s_alloc")

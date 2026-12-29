@@ -396,7 +396,6 @@ bool TESRegionObject_SetMaxSlopeDegrees(RangeNode* node, uint8_t upperLimit)
 }   // namespace ns_TESRegionObject_SetMaxSlopeDegrees
 
 // @f4 0x140294eb0
-namespace ns_TESRegionObject_SetParentRadius {
 uint64_t TESRegionObject_ConstrainData();
 
 uint8_t TESRegionObject_SetParentRadius(uint64_t self, uint64_t asParentRadius)
@@ -413,7 +412,6 @@ uint8_t TESRegionObject_SetParentRadius(uint64_t self, uint64_t asParentRadius)
     }
     return 0;
 }
-}   // namespace ns_TESRegionObject_SetParentRadius
 
 // @f4 0x140294ee0
 namespace ns_TESRegionObject_SetGenerateNearRadius {
@@ -590,14 +588,12 @@ bool TESRegionObject_GetTextForWaterState(int mode, BSStringT<char, -1, DynamicM
 }   // namespace ns_TESRegionObject_GetTextForWaterState
 
 // @f4 0x140295780
-namespace ns_TESRegionObject_lambda_336fdb56_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESRegionObject_lambda_336fdb56_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_TESRegionObject_lambda_336fdb56_ctor
 
 // @f4 0x140295790
 namespace ns_TESRegionObject_lambda_336fdb56_operator_call {
@@ -616,7 +612,6 @@ bool TESRegionObject_lambda_336fdb56_operator_call(const uint32_t& key, void* co
 }   // namespace ns_TESRegionObject_lambda_336fdb56_operator_call
 
 // @f4 0x140295820
-namespace ns_TESRegionObject_lambda_b9dde23c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -625,7 +620,6 @@ bool TESRegionObject_lambda_b9dde23c_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_TESRegionObject_lambda_b9dde23c_operator_call
 
 // @f4 0x140295840
 namespace ns_TESRegionObject_lambda_b9dde23c_helper_func_cdecl {
@@ -695,13 +689,11 @@ uint32_t TESRegionObject::GetID() const
 }   // namespace ns_TESRegionObject_GetID
 
 // @f4 0x140295950
-namespace ns_BSSimpleList_TESRegionObject_GetItem {
 // Returns the object it is given, unchanged.
 void* BSSimpleList_TESRegionObject_GetItem(void* object)
 {
     return object;
 }
-}   // namespace ns_BSSimpleList_TESRegionObject_GetItem
 
 // @f4 0x140295960
 namespace ns_TESRegionObject_GetMaxSlopeDegrees {

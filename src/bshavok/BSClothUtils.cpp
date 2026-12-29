@@ -2211,7 +2211,6 @@ int BSClothUtils_lambda_43578cf2_operator_call(void*, void* object)
 }   // namespace ns_BSClothUtils_lambda_43578cf2_operator_call
 
 // @f4 0x141db0240
-namespace ns_BSClothUtils_lambda_43578cf2_helper_func_cdecl {
 extern unsigned char CachedNameExtraDataNameSC[];
 
 void* NiObjectNET_GetExtraData(void*, void*);
@@ -2224,7 +2223,6 @@ int BSClothUtils_lambda_43578cf2_helper_func_cdecl(void* object)
     }
     return 0;
 }
-}   // namespace ns_BSClothUtils_lambda_43578cf2_helper_func_cdecl
 
 // @f4 0x141db02a0
 namespace ns_BSClothUtils_lambda_a1d1e4a7_operator_call {
@@ -5443,7 +5441,6 @@ void *hkBitFieldBase_getStartBit()
 }   // namespace ns_hkBitFieldBase_getStartBit
 
 // @f4 0x141db3e20
-namespace ns_hkMatrix4UtilImpl_float_invert {
 void hkMatrix4UtilAlgo_invert(void* apThis);
 
 void* hkMatrix4UtilImpl_float_invert(void* apThis)
@@ -5451,7 +5448,6 @@ void* hkMatrix4UtilImpl_float_invert(void* apThis)
 	hkMatrix4UtilAlgo_invert(apThis);
 	return apThis;
 }
-}   // namespace ns_hkMatrix4UtilImpl_float_invert
 
 // @f4 0x141db3e50
 namespace ns_hclBuffer_notifyActive {
@@ -6179,7 +6175,6 @@ void InitINISetting_bDrawParticleStepPositions_Cloth()
 }   // namespace ns_init_BSClothUtils_bDrawParticleStepPositions
 
 // @f4 0x142af80c0
-namespace ns_init_BSClothUtils_bEnablePrediction {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -6200,7 +6195,6 @@ void InitINISetting_bEnablePrediction_Cloth()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_BSClothUtils_bEnablePrediction);
 }
-}   // namespace ns_init_BSClothUtils_bEnablePrediction
 
 // @f4 0x142af8120
 namespace ns_init_BSClothUtils_bEnableScaling {
@@ -6328,7 +6322,6 @@ void DestroyINISetting_bDrawClothDeformedBones_Cloth()
 }   // namespace ns_atexit_BSClothUtils_bDrawClothDeformedBones
 
 // @f4 0x142c001b0
-namespace ns_atexit_BSClothUtils_bDrawParticleStepPositions {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -6345,7 +6338,6 @@ void DestroyINISetting_bDrawParticleStepPositions_Cloth()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&BSClothUtils_bDrawParticleStepPositions));
 	Setting_dtor(&BSClothUtils_bDrawParticleStepPositions);
 }
-}   // namespace ns_atexit_BSClothUtils_bDrawParticleStepPositions
 
 // @f4 0x142c001f0
 namespace ns_atexit_BSClothUtils_bEnablePrediction {

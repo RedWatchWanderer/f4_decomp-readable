@@ -5,7 +5,6 @@
 #include <new>
 
 // @f4 0x141c629b0
-namespace ns_BSStripParticleSystem_LoadBinary {
 void NiParticleSystem_LoadBinary();
 
 void BSStripParticleSystem_LoadBinary(void)
@@ -13,10 +12,8 @@ void BSStripParticleSystem_LoadBinary(void)
     NiParticleSystem_LoadBinary();
     return;
 }
-}   // namespace ns_BSStripParticleSystem_LoadBinary
 
 // @f4 0x141c629c0
-namespace ns_BSStripParticleSystem_LinkObject {
 void NiParticleSystem_LinkObject();
 
 void BSStripParticleSystem_LinkObject(void)
@@ -24,10 +21,8 @@ void BSStripParticleSystem_LinkObject(void)
     NiParticleSystem_LinkObject();
     return;
 }
-}   // namespace ns_BSStripParticleSystem_LinkObject
 
 // @f4 0x141c629d0
-namespace ns_BSStripParticleSystem_RegisterStreamables {
 void NiParticleSystem_RegisterStreamables();
 
 void BSStripParticleSystem_RegisterStreamables(void)
@@ -35,10 +30,8 @@ void BSStripParticleSystem_RegisterStreamables(void)
     NiParticleSystem_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSStripParticleSystem_RegisterStreamables
 
 // @f4 0x141c629e0
-namespace ns_BSStripParticleSystem_SaveBinary {
 void NiParticleSystem_SaveBinary();
 
 void BSStripParticleSystem_SaveBinary(void)
@@ -46,10 +39,8 @@ void BSStripParticleSystem_SaveBinary(void)
     NiParticleSystem_SaveBinary();
     return;
 }
-}   // namespace ns_BSStripParticleSystem_SaveBinary
 
 // @f4 0x141c629f0
-namespace ns_BSStripParticleSystem_IsEqual {
 void NiParticleSystem_IsEqual();
 
 void BSStripParticleSystem_IsEqual(void)
@@ -57,10 +48,8 @@ void BSStripParticleSystem_IsEqual(void)
     NiParticleSystem_IsEqual();
     return;
 }
-}   // namespace ns_BSStripParticleSystem_IsEqual
 
 // @f4 0x141c62ac0
-namespace ns_BSStripParticleSystem_ctor_ushort {
 extern "C" {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -91,10 +80,8 @@ void* BSStripParticleSystem__BSStripParticleSystem(void* aThis, unsigned short a
     *(void**)aThis = (void*)&BSStripParticleSystem_vftable;
     return aThis;
 }
-}   // namespace ns_BSStripParticleSystem_ctor_ushort
 
 // @f4 0x141c62b90
-namespace ns_BSStripParticleSystem_OnVisible {
 void BSGeometry_OnVisible();
 
 void BSStripParticleSystem_OnVisible(void)
@@ -102,7 +89,6 @@ void BSStripParticleSystem_OnVisible(void)
     BSGeometry_OnVisible();
     return;
 }
-}   // namespace ns_BSStripParticleSystem_OnVisible
 
 // @f4 0x141c62ba0
 namespace ns_BSStripParticleSystem_ctor {
@@ -125,7 +111,6 @@ Object* BSStripParticleSystem_ctor(Object* apThis)
 }   // namespace ns_BSStripParticleSystem_ctor
 
 // @f4 0x141c62bd0
-namespace ns_CreateNS_BSStripParticleSystem_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSStripParticleSystem_CreateObject();
 
@@ -134,7 +119,6 @@ void CreateNS_BSStripParticleSystem_Create(void)
     BSStripParticleSystem_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSStripParticleSystem_Create
 
 // @f4 0x141c62be0
 namespace ns_BSStripParticleSystem_dtor {
@@ -257,7 +241,6 @@ const NiRTTI* BSStripParticleSystem::GetRTTI() const
 }   // namespace ns_BSStripParticleSystem_GetRTTI
 
 // @f4 0x142af2790
-namespace ns_init_BSStripParticleSystem_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSStripParticleSystem_ms_RTTI;
@@ -269,4 +252,3 @@ void init_BSStripParticleSystem_ms_RTTI()
 {
     NiRTTI_ctor(&BSStripParticleSystem_ms_RTTI, "BSStripParticleSystem", &NiParticleSystem_ms_RTTI);
 }
-}   // namespace ns_init_BSStripParticleSystem_ms_RTTI

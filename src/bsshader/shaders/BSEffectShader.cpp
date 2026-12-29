@@ -639,7 +639,6 @@ void BSEffectShader::SetupGeometryMembrane(BSShaderProperty* apProp, DirectX::XM
 }   // namespace ns_BSEffectShader_SetupGeometryMembrane
 
 // @f4 0x1428887a0
-namespace ns_BSEffectShader_GetTechniqueName {
 void BSEffectShader_GetTechniqueName(const void* shader, unsigned int flags, char* name, unsigned int capacity)
 {
     strcpy_s(name, capacity, "BSEffect");
@@ -708,7 +707,6 @@ void BSEffectShader_GetTechniqueName(const void* shader, unsigned int flags, cha
     if (flags & (1u << 30))
         strcat_s(name, capacity, "Pma");
 }
-}   // namespace ns_BSEffectShader_GetTechniqueName
 
 // @f4 0x142888af0
 namespace ns_BSEffectShader_SetBloodParams {
@@ -723,12 +721,10 @@ void BSEffectShader_SetBloodParams(float value, float value2)
 }   // namespace ns_BSEffectShader_SetBloodParams
 
 // @f4 0x142888b10
-namespace ns_BSEffectShader_Shutdown {
 // Does nothing (an empty override or callback).
 void BSEffectShader_Shutdown()
 {
 }
-}   // namespace ns_BSEffectShader_Shutdown
 
 // @f4 0x142888b20
 namespace ns_BSEffectShader_GetBonesVertexConstant {
@@ -741,14 +737,12 @@ unsigned int BSEffectShader_GetBonesVertexConstant(const BSEffectShader*)
 }   // namespace ns_BSEffectShader_GetBonesVertexConstant
 
 // @f4 0x142888b30
-namespace ns_BSEffectShader_lambda_438ac3e3_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSEffectShader_lambda_438ac3e3_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BSEffectShader_lambda_438ac3e3_ctor
 
 // @f4 0x142888b40
 namespace ns_BSEffectShader_lambda_438ac3e3_operator_call {
@@ -764,7 +758,6 @@ bool BSEffectShader_lambda_438ac3e3_operator_call(unsigned int* apValue, void** 
 }   // namespace ns_BSEffectShader_lambda_438ac3e3_operator_call
 
 // @f4 0x142888bd0
-namespace ns_BSEffectShader_lambda_ec22a14b_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -774,7 +767,6 @@ bool BSEffectShader_lambda_ec22a14b_operator_call(void*, void** handle)
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_BSEffectShader_lambda_ec22a14b_operator_call
 
 // @f4 0x142888bf0
 namespace ns_BSEffectShader_lambda_ec22a14b_helper_func_cdecl {
@@ -871,7 +863,6 @@ void BSGraphics_Renderer_SetTexture_BSEffectShader(void* unused, uint32_t index,
 }   // namespace ns_BSGraphics_Renderer_SetTexture_BSEffectShader
 
 // @f4 0x142b4e240
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSEffectShader {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSEffectShader();
 
@@ -879,7 +870,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSEffectShader()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSEffectShader);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSEffectShader
 
 // @f4 0x142c0ae10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSEffectShader {

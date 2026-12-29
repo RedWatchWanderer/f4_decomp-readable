@@ -150,7 +150,6 @@ void Scaleform_MemoryHeapPT_AllocSysDirect()
 }   // namespace ns_Scaleform_MemoryHeapPT_AllocSysDirect
 
 // @f4 0x142120410
-namespace ns_Scaleform_MemoryHeapPT_ArenaIsEmpty {
 extern void* Scaleform_HeapPT_GlobalRoot;
 void Scaleform_HeapPT_HeapRoot_ArenaIsEmpty(void*);
 
@@ -158,7 +157,6 @@ void Scaleform_MemoryHeapPT_ArenaIsEmpty()
 {
     Scaleform_HeapPT_HeapRoot_ArenaIsEmpty(Scaleform_HeapPT_GlobalRoot);
 }
-}   // namespace ns_Scaleform_MemoryHeapPT_ArenaIsEmpty
 
 // @f4 0x142120420
 namespace ns_Scaleform_HeapPT_AllocBitSet2_CheckIntegrity {
@@ -329,7 +327,6 @@ void Scaleform_MemoryHeapPT_DestroyArena()
 }   // namespace ns_Scaleform_MemoryHeapPT_DestroyArena
 
 // @f4 0x142120770
-namespace ns_Scaleform_MemoryHeapPT_FreeSysDirect {
 extern void* Scaleform_HeapPT_GlobalRoot;
 void Scaleform_HeapPT_HeapRoot_FreeSysDirect(void*);
 
@@ -337,7 +334,6 @@ void Scaleform_MemoryHeapPT_FreeSysDirect()
 {
     Scaleform_HeapPT_HeapRoot_FreeSysDirect(Scaleform_HeapPT_GlobalRoot);
 }
-}   // namespace ns_Scaleform_MemoryHeapPT_FreeSysDirect
 
 // @f4 0x142120780
 namespace ns_Scaleform_MemoryHeapPT_GetAllocHeap {
@@ -653,7 +649,6 @@ void Owner::Scaleform_MemoryHeapPT_VisitMem(void* a, uint32_t b)
 }   // namespace ns_Scaleform_MemoryHeapPT_VisitMem
 
 // @f4 0x1421210e0
-namespace ns_Scaleform_MemoryHeapPT_VisitRootSegments {
 extern void* Scaleform_HeapPT_GlobalRoot;
 void Scaleform_HeapPT_HeapRoot_VisitSegments(void*);
 
@@ -661,7 +656,6 @@ void Scaleform_MemoryHeapPT_VisitRootSegments()
 {
     Scaleform_HeapPT_HeapRoot_VisitSegments(Scaleform_HeapPT_GlobalRoot);
 }
-}   // namespace ns_Scaleform_MemoryHeapPT_VisitRootSegments
 
 // @f4 0x1421210f0
 namespace ns_Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap {
@@ -883,8 +877,6 @@ bool Scaleform_SysAllocPaged_shutdownHeapEngine()
 }   // namespace ns_Scaleform_SysAllocPaged_shutdownHeapEngine
 
 // @f4 0x142121460
-namespace ns_Scaleform_MemoryHeapPT_ultimateCheck {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_MemoryHeapPT_ultimateCheck() {
 }
-}   // namespace ns_Scaleform_MemoryHeapPT_ultimateCheck

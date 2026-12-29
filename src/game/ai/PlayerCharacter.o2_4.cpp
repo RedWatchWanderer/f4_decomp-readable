@@ -2115,11 +2115,9 @@ void atexit_PerkUtilities_spGrenadeTrajectoryPreload()
 }   // namespace ns_atexit_PerkUtilities_spGrenadeTrajectoryPreload
 
 // @f4 0x142be3a30
-namespace ns_atexit_PlayerCharacter_UpdatePipboyRadNeedle_strRadLevelVar {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char strRadLevelVar;
 void BSFixedString_dtor(void *object);
 
 void atexit_PlayerCharacter_UpdatePipboyRadNeedle_strRadLevelVar() { BSFixedString_dtor(&strRadLevelVar); }
-}   // namespace ns_atexit_PlayerCharacter_UpdatePipboyRadNeedle_strRadLevelVar

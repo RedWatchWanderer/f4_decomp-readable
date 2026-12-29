@@ -26,7 +26,6 @@ void DefaultObjectsReadyEvent_RegisterSink(Object* object)
 }   // namespace ns_DefaultObjectsReadyEvent_RegisterSink
 
 // @f4 0x1404a8e50
-namespace ns_DefaultObjectsReadyEvent_UnregisterSink {
 struct Object;
 struct Owner;
 Owner* DefaultObjectsReadyEvent_QEventSource(Object* object);
@@ -37,7 +36,6 @@ void DefaultObjectsReadyEvent_UnregisterSink(Object* object)
 {
     BSTEventSource_DefaultObjectsReadyEvent_Event_UnregisterSink(DefaultObjectsReadyEvent_QEventSource(object), object);
 }
-}   // namespace ns_DefaultObjectsReadyEvent_UnregisterSink
 
 // @f4 0x1404a8e80
 namespace ns_BGSDefaultObjectManager_ctor {
@@ -225,7 +223,6 @@ bool BGSDefaultObjectManager::Load(TESFile* apFile)
 }   // namespace ns_BGSDefaultObjectManager_Load
 
 // @f4 0x1404a90e0
-namespace ns_BGSDefaultObjectManager_ClearAllData {
 extern "C" void* memset_2(void* dest, int value, size_t count);
 
 extern "C" void BGSDefaultObjectManager_ClearAllData(void* self)
@@ -234,7 +231,6 @@ extern "C" void BGSDefaultObjectManager_ClearAllData(void* self)
     memset_2(p + 0x20, 0, 0xC50);
     memset_2(p + 0xC70, 0, 0x18A);
 }
-}   // namespace ns_BGSDefaultObjectManager_ClearAllData
 
 // @f4 0x1404a9120
 namespace ns_BGSDefaultObjectManager_InitItemImpl {
@@ -725,12 +721,10 @@ void BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_Clear_DefaultObjectsReadyEvent
 
 // @f4 0x1404a9820
-namespace ns_BSTArray_DestructItems_DefaultObjectsReadyEvent {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_DefaultObjectsReadyEvent()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_DefaultObjectsReadyEvent
 
 // @f4 0x1404a9830
 namespace ns_BSTArray_MoveItems_DefaultObjectsReadyEvent {

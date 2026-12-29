@@ -15,7 +15,6 @@
 #include "NiObjectNET.h"
 
 // @f4 0x141c5d0f0
-namespace ns_NiPSysEmitterCtlr_LoadBinary {
 // NiPSysEmitterCtlr::LoadBinary (vtable slot 27): loads the base modifier-controller data, then reads
 // the link id of the visibility interpolator.
 
@@ -30,7 +29,6 @@ void NiPSysEmitterCtlr_LoadBinary(NiPSysEmitterCtlr* self, NiStream* stream)
 	NiPSysModifierCtlr_LoadBinary(self, stream);
 	NiStream_ReadLinkID(stream);
 }
-}   // namespace ns_NiPSysEmitterCtlr_LoadBinary
 
 // @f4 0x141c5d300
 namespace ns_NiPSysEmitterCtlr_RegisterStreamables {
@@ -466,14 +464,12 @@ void NiPSysEmitterCtlr::ResetTimeExtrema()
 }   // namespace ns_NiPSysEmitterCtlr_ResetTimeExtrema
 
 // @f4 0x141c5df80
-namespace ns_NiPSysEmitterCtlr_GetInterpolatorCount {
 class NiPSysEmitterCtlr;
 
 unsigned int NiPSysEmitterCtlr_GetInterpolatorCount(const NiPSysEmitterCtlr*)
 {
     return 0x2u;
 }
-}   // namespace ns_NiPSysEmitterCtlr_GetInterpolatorCount
 
 // @f4 0x141c5df90
 namespace ns_NiPSysEmitterCtlr_GetInterpolatorID {
@@ -506,7 +502,6 @@ const char* NiPSysEmitterCtlr::GetInterpolatorID(uint16_t index)
 }   // namespace ns_NiPSysEmitterCtlr_GetInterpolatorID
 
 // @f4 0x141c5dfc0
-namespace ns_NiPSysEmitterCtlr_GetInterpolatorIndex {
 struct NameResolver;
 
 extern const char* NiPSysEmitterCtlr_ms_pcBirthRate;
@@ -522,10 +517,8 @@ uint16_t NiPSysEmitterCtlr_GetInterpolatorIndex(NameResolver* resolver, const ch
         return 1;
     return NiInterpController_INVALID_INDEX;
 }
-}   // namespace ns_NiPSysEmitterCtlr_GetInterpolatorIndex
 
 // @f4 0x141c5e020
-namespace ns_NiPSysEmitterCtlr_GetInterpolator {
 uint64_t NiPSysEmitterCtlr_GetInterpolator(uint64_t self, uint64_t usIndex)
 {
     if (!(static_cast<uint16_t>(usIndex) != 0)) {
@@ -538,7 +531,6 @@ uint64_t NiPSysEmitterCtlr_GetInterpolator(uint64_t self, uint64_t usIndex)
     }
     return static_cast<uint64_t>(0);
 }
-}   // namespace ns_NiPSysEmitterCtlr_GetInterpolator
 
 // @f4 0x141c5e040
 namespace ns_NiPSysEmitterCtlr_SetInterpolator {
@@ -581,7 +573,6 @@ void NiPSysEmitterCtlr_SetInterpolator(Holder* self, RefCounted* value, uint16_t
 }   // namespace ns_NiPSysEmitterCtlr_SetInterpolator
 
 // @f4 0x141c5e0a0
-namespace ns_NiPSysEmitterCtlr_CreatePoseInterpolator {
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
@@ -619,19 +610,15 @@ unsigned int NiPSysEmitterCtlr_CreatePoseInterpolator(void*, unsigned short auiA
 	}
 	return 0;
 }
-}   // namespace ns_NiPSysEmitterCtlr_CreatePoseInterpolator
 
 // @f4 0x141c5e150
-namespace ns_NiPSysEmitterCtlr_SynchronizePoseInterpolator {
 class NiPSysEmitterCtlr;
 
 void NiPSysEmitterCtlr_SynchronizePoseInterpolator(NiPSysEmitterCtlr*)
 {
 }
-}   // namespace ns_NiPSysEmitterCtlr_SynchronizePoseInterpolator
 
 // @f4 0x141c5e160
-namespace ns_NiPSysEmitterCtlr_CreateBlendInterpolator {
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
@@ -669,7 +656,6 @@ unsigned int NiPSysEmitterCtlr_CreateBlendInterpolator(void*, unsigned short aui
 	}
 	return 0;
 }
-}   // namespace ns_NiPSysEmitterCtlr_CreateBlendInterpolator
 
 // @f4 0x141c5e230
 namespace ns_NiPSysEmitterCtlr_ProcessClone {
@@ -1033,16 +1019,13 @@ bool NiPSysEmitterCtlr::TargetIsRequiredType() const
 }   // namespace ns_NiPSysEmitterCtlr_TargetIsRequiredType
 
 // @f4 0x141c5e7a0
-namespace ns_NiPSysEmitterCtlr_SetTargetData {
 class NiPSysEmitterCtlr;
 
 void NiPSysEmitterCtlr_SetTargetData(NiPSysEmitterCtlr*)
 {
 }
-}   // namespace ns_NiPSysEmitterCtlr_SetTargetData
 
 // @f4 0x141c5e7b0
-namespace ns_CreateNS_NiPSysEmitterCtlr_Create {
 void NiPSysEmitterCtlr_CreateObject();
 
 void CreateNS_NiPSysEmitterCtlr_Create(void)
@@ -1050,7 +1033,6 @@ void CreateNS_NiPSysEmitterCtlr_Create(void)
     NiPSysEmitterCtlr_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysEmitterCtlr_Create
 
 // @f4 0x141c5e7c0
 namespace ns_NiPointer_NiPSysEmitterCtlrData_ctor {
@@ -1418,7 +1400,6 @@ const NiRTTI* NiPSysEmitterCtlr::GetRTTI() const
 }   // namespace ns_NiPSysEmitterCtlr_GetRTTI
 
 // @f4 0x141c5eb30
-namespace ns_NiBlendInterpolator_GetTime {
 float NiBlendInterpolator_GetTime(uint64_t self, uint64_t ucIndex)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x1a);
@@ -1436,7 +1417,6 @@ float NiBlendInterpolator_GetTime(uint64_t self, uint64_t ucIndex)
     const float value3 = *reinterpret_cast<const float*>((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(ucIndex))) << 5) + value2 + 0x18);
     return value3;
 }
-}   // namespace ns_NiBlendInterpolator_GetTime
 
 // @f4 0x141c5eb90
 namespace ns_NiParticleSystem_QEmitScale {
@@ -1637,7 +1617,6 @@ float Object::NiParticleSystem_QLODLastEmitScale()
 }   // namespace ns_NiParticleSystem_QLODLastEmitScale
 
 // @f4 0x141c5ebc0
-namespace ns_NiPSysEmitterCtlr_QLimitParticles {
 extern unsigned short NiPSysEmitterCtlr_sLimitParticlesS;
 
 // Returns the global 16-bit setting value.
@@ -1645,7 +1624,6 @@ unsigned short NiPSysEmitterCtlr_QLimitParticles()
 {
     return NiPSysEmitterCtlr_sLimitParticlesS;
 }
-}   // namespace ns_NiPSysEmitterCtlr_QLimitParticles
 
 // @f4 0x141c5ebd0
 namespace ns_NiPointer_NiPSysEmitterCtlrData_Release {
@@ -1870,7 +1848,6 @@ void NiFloatInterpolator_ReplaceKeys(Object* apArg1, void* apArg2, int apArg3, i
 }   // namespace ns_NiFloatInterpolator_ReplaceKeys
 
 // @f4 0x142af24e0
-namespace ns_init_NiPSysEmitterCtlr_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysEmitterCtlr_ms_RTTI;
@@ -1882,4 +1859,3 @@ void init_NiPSysEmitterCtlr_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysEmitterCtlr_ms_RTTI, "NiPSysEmitterCtlr", &NiPSysModifierCtlr_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysEmitterCtlr_ms_RTTI

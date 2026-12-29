@@ -64,13 +64,11 @@ void BSPCKeyboardDevice::Poll(float afPollDelta) {
 }   // namespace ns_BSPCKeyboardDevice_Poll
 
 // @f4 0x141b2f130
-namespace ns_BSPCKeyboardDevice_Shutdown {
 class BSPCKeyboardDevice;
 
 void BSPCKeyboardDevice_Shutdown(BSPCKeyboardDevice*)
 {
 }
-}   // namespace ns_BSPCKeyboardDevice_Shutdown
 
 // @f4 0x141b2f140
 namespace ns_BSPCKeyboardDevice_ClearInputState {
@@ -194,7 +192,6 @@ done:
 }   // namespace ns_BSPCKeyboardDevice_ProcessWinPCRawInput
 
 // @f4 0x141b2f360
-namespace ns_BSPCKeyboardDevice_ProcessWinPCCharInput {
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 void BSInputEventQueue_AddCharEvent(void*);
 
@@ -202,4 +199,3 @@ void BSPCKeyboardDevice_ProcessWinPCCharInput()
 {
     BSInputEventQueue_AddCharEvent(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue);
 }
-}   // namespace ns_BSPCKeyboardDevice_ProcessWinPCCharInput

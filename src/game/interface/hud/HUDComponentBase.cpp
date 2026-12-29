@@ -487,7 +487,6 @@ bool HUDComponentBase_lambda_6622243a_operator_call(void* context, ManagedObject
 }   // namespace ns_HUDComponentBase_lambda_6622243a_operator_call
 
 // @f4 0x140a23020
-namespace ns_HUDComponentBase_lambda_6622243a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -504,7 +503,6 @@ bool HUDComponentBase_lambda_6622243a_helper_func_cdecl(ManagedObject* const& ob
     }
     return true;
 }
-}   // namespace ns_HUDComponentBase_lambda_6622243a_helper_func_cdecl
 
 // @f4 0x140a23090
 namespace ns_HUDComponentBase_vector_deleting_dtor {
@@ -654,7 +652,6 @@ void init_DEG_15_HUDComponentBase()
 }   // namespace ns_init_DEG_15_HUDComponentBase
 
 // @f4 0x142a78f00
-namespace ns_init_DEG_1_HUDComponentBase {
 extern float DEG_TO_RAD_HUDComponentBase;
 extern float DEG_1_HUDComponentBase;
 
@@ -662,7 +659,6 @@ void init_DEG_1_HUDComponentBase()
 {
     DEG_1_HUDComponentBase = DEG_TO_RAD_HUDComponentBase;
 }
-}   // namespace ns_init_DEG_1_HUDComponentBase
 
 // @f4 0x142a78f20
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDComponentBase {
@@ -751,7 +747,6 @@ void init_bhkConvert_vHk2BSScaleSC_HUDComponentBase()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDComponentBase
 
 // @f4 0x142bc83d0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDComponentBase {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -766,7 +761,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDComponentBase
 
 // @f4 0x142bc8430
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDComponentBase {

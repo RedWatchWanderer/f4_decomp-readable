@@ -74,7 +74,6 @@ void BSLeafAnimNode_LinkObject(void)
 }   // namespace ns_BSLeafAnimNode_LinkObject
 
 // @f4 0x1427d3970
-namespace ns_BSLeafAnimNode_RegisterStreamables {
 unsigned char NiNode_RegisterStreamables();
 
 bool BSLeafAnimNode_RegisterStreamables()
@@ -82,7 +81,6 @@ bool BSLeafAnimNode_RegisterStreamables()
     unsigned char result = NiNode_RegisterStreamables();
     return result != 0;
 }
-}   // namespace ns_BSLeafAnimNode_RegisterStreamables
 
 // @f4 0x1427d3990
 namespace ns_BSLeafAnimNode_SaveBinary {
@@ -197,7 +195,6 @@ extern "C" BSLeafAnimNode* BSLeafAnimNode_ctor_NiNode(BSLeafAnimNode* self)
 }   // namespace ns_BSLeafAnimNode_ctor_NiNode
 
 // @f4 0x1427d3af0
-namespace ns_BSLeafAnimNode_dtor {
 extern const char BSLeafAnimNode_vftable[];
 void BSFadeNode_dtor(DispatchObject* self);
 
@@ -206,7 +203,6 @@ void BSLeafAnimNode_dtor(DispatchObject* self)
     self->dispatch = BSLeafAnimNode_vftable;
     BSFadeNode_dtor(self);
 }
-}   // namespace ns_BSLeafAnimNode_dtor
 
 // @f4 0x1427d3b10
 namespace ns_BSLeafAnimNode_OnVisible {
@@ -354,14 +350,12 @@ BSLeafAnimNode* BSLeafAnimNode_IsLeafAnimNode(BSLeafAnimNode* self)
 }   // namespace ns_BSLeafAnimNode_IsLeafAnimNode
 
 // @f4 0x1427d3cb0
-namespace ns_BSLeafAnimNode_IsLeafAnimNode_2 {
 class BSLeafAnimNode;
 
 BSLeafAnimNode* BSLeafAnimNode_IsLeafAnimNode_2(BSLeafAnimNode* self)
 {
     return self;
 }
-}   // namespace ns_BSLeafAnimNode_IsLeafAnimNode_2
 
 // @f4 0x142b4ab80
 namespace ns_init_BSLeafAnimNode_ms_RTTI {

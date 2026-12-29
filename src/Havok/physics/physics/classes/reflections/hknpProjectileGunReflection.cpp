@@ -55,7 +55,6 @@ void* getVtablehknpProjectileGun()
 }   // namespace ns_getVtablehknpProjectileGun
 
 // @f4 0x142b0f360
-namespace ns_init_hknpProjectileGunClass {
 extern unsigned char hknpProjectileGunClass_Members[];
 extern unsigned char hknpProjectileGun_Default[];
 extern unsigned char hknpFirstPersonGunClass[];
@@ -67,7 +66,6 @@ void init_hknpProjectileGunClass()
 {
     hkClass_ctor(hknpProjectileGunClass, "hknpProjectileGun", hknpFirstPersonGunClass, 104, 0, 0, 0, 0, hknpProjectileGunClass_Members, 5, hknpProjectileGun_Default, 0, 0, 0);
 }
-}   // namespace ns_init_hknpProjectileGunClass
 
 // @f4 0x142b0f3d0
 namespace ns_init_hknpProjectileGunTypeInfo {

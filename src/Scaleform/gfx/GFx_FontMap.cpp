@@ -114,7 +114,6 @@ bool StringLH_HashNode<GFx::FontMap::MapEntry, String::NoCaseHashFunctor>::opera
 }   // namespace ns_Scaleform_StringLH_HashNode_operator_eq_FontMap
 
 // @f4 0x1422e4030
-namespace ns_Scaleform_HashSetBase_Add_FontMap {
 extern uint64_t Scaleform_String_BernsteinHashFunctionCIS(uint64_t, uint64_t, uint64_t);
 extern void Scaleform_HashSetBase_add_FontMap(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -126,7 +125,6 @@ void Scaleform_HashSetBase_Add_FontMap(uint64_t self,uint64_t pmemAddr,uint64_t 
   Scaleform_HashSetBase_add_FontMap((uint64_t)(self), (uint64_t)(pmemAddr), (uint64_t)(key), (uint64_t)(bernsteinHashFunctionCIS));
   return;
 }
-}   // namespace ns_Scaleform_HashSetBase_Add_FontMap
 
 // @f4 0x1422e40c0
 namespace ns_Scaleform_HashSetBase_GetAlt_FontMap {
@@ -1461,7 +1459,6 @@ Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::Strin
 }   // namespace ns_Scaleform_StringLH_HashNode_operator_assign_GFx_FontMap
 
 // @f4 0x1422e4bf0
-namespace ns_Scaleform_StringLH_HashNode_operator_assign_GFx_FontMap_MapEntry_NodeRef {
 extern void Scaleform_String_operator_assign_SF_String(uint64_t, uint64_t);
 
 void Scaleform_StringLH_HashNode_operator_assign_FontMap(int64_t self,uint64_t *src)
@@ -1475,7 +1472,6 @@ void Scaleform_StringLH_HashNode_operator_assign_FontMap(int64_t self,uint64_t *
   *(uint32_t *)(self + 0x14) = *(uint32_t *)(value1 + 0xc);
   return;
 }
-}   // namespace ns_Scaleform_StringLH_HashNode_operator_assign_GFx_FontMap_MapEntry_NodeRef
 
 // @f4 0x1422e4c30
 namespace ns_Scaleform_GFx_FontMap_MapEntry_operator_assign {

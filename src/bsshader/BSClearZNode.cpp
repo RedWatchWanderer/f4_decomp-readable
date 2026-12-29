@@ -134,7 +134,6 @@ const NiRTTI* BSClearZNode_GetRTTI(const BSClearZNode*)
 }   // namespace ns_BSClearZNode_GetRTTI
 
 // @f4 0x142b4f4e0
-namespace ns_init_BSClearZNode_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSClearZNode_ms_RTTI;
@@ -146,4 +145,3 @@ void init_BSClearZNode_ms_RTTI()
 {
     NiRTTI_ctor(&BSClearZNode_ms_RTTI, "BSClearZNode", &NiNode_ms_RTTI);
 }
-}   // namespace ns_init_BSClearZNode_ms_RTTI

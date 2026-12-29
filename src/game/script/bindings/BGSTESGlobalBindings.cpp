@@ -692,7 +692,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESGlobalBindings()
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESGlobalBindings
 
 // @f4 0x142adaae0
-namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESGlobalBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESGlobalBindings[];
 void BSFixedString_ctor_char(void*, void*);
@@ -704,7 +703,6 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESGlobalBindings()
     BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESGlobalBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESGlobalBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESGlobalBindings
 
 // @f4 0x142bfa0e0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESGlobalBindings {

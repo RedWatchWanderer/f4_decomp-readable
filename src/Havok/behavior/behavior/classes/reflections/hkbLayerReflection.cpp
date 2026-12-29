@@ -7,7 +7,6 @@
 #include <stdint.h>
 
 // @f4 0x141de4cd0
-namespace ns_finishLoadedObjecthkbLayer {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbLayer_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -17,7 +16,6 @@ void finishLoadedObjecthkbLayer(void* apThis)
 	if (apThis)
 		hkbLayer_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbLayer
 
 // @f4 0x141de4cf0
 namespace ns_cleanupLoadedObjecthkbLayer {
@@ -65,7 +63,6 @@ void *getVtablehkbLayer()
 }   // namespace ns_getVtablehkbLayer
 
 // @f4 0x142afd540
-namespace ns_init_hkbLayerClass {
 extern unsigned char hkbLayer_Default[];
 extern unsigned char hkbLayerClass_Members[];
 extern unsigned char hkbBindableClass[];
@@ -77,10 +74,8 @@ void init_hkbLayerClass()
 {
     hkClass_ctor(hkbLayerClass, "hkbLayer", hkbBindableClass, 96, 0, 0, 0, 0, hkbLayerClass_Members, 10, hkbLayer_Default, 0, 0, 1);
 }
-}   // namespace ns_init_hkbLayerClass
 
 // @f4 0x142afd5b0
-namespace ns_init_hkbLayerTypeInfo {
 extern const char* hkbLayerTypeInfo;
 extern const char* hkbLayerTypeInfo_m_scopedName;
 extern void* hkbLayerTypeInfo_m_finishLoadedObjectFunction;
@@ -101,4 +96,3 @@ void init_hkbLayerTypeInfo()
 	hkbLayerTypeInfo_m_vtable = pType;
 	hkbLayerTypeInfo_m_size = 0x60;
 }
-}   // namespace ns_init_hkbLayerTypeInfo

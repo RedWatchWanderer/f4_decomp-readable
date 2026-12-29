@@ -10150,11 +10150,9 @@ SettingT<INISettingCollection> bProjectileDebug("bProjectileDebug:Combat", false
 }   // namespace ns_atexit_bProjectileDebug
 
 // @f4 0x142be8f10
-namespace ns_atexit_bVATSProjectileDebug {
 // src: PC_PDB_2019 0x142ab5ee0: bVATSProjectileDebug. One definition, two functions: its dynamic initializer 0x142ab5ee0 and its atexit
 // destructor 0x142be8f10.
 SettingT<INISettingCollection> bVATSProjectileDebug("bVATSProjectileDebug:Combat", false);
-}   // namespace ns_atexit_bVATSProjectileDebug
 
 // @f4 0x142be9080
 namespace ns_atexit_fProjectileDebugDuration {
@@ -10178,8 +10176,6 @@ SettingT<INISettingCollection> fProjectileMaxPenetration("fProjectileMaxPenetrat
 }   // namespace ns_atexit_fProjectileMaxPenetration
 
 // @f4 0x142be9140
-namespace ns_atexit_fProjectileNearMissDist {
 // src: PC_PDB_2019 0x142ab6150: fProjectileNearMissDist. One definition, two functions: its dynamic initializer 0x142ab6150 and its atexit
 // destructor 0x142be9140.
 SettingT<INISettingCollection> fProjectileNearMissDist("fProjectileNearMissDist:Combat", 400.0f);
-}   // namespace ns_atexit_fProjectileNearMissDist

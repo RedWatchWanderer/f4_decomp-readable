@@ -8,12 +8,10 @@
 #include "havok_base.h"
 
 // @f4 0x141df3ef0
-namespace ns_cleanupLoadedObjecthclAntiPinchConstraintSetPerParticle {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclAntiPinchConstraintSetPerParticle()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclAntiPinchConstraintSetPerParticle
 
 // @f4 0x141df3f40
 namespace ns_cleanupLoadedObjecthclAntiPinchConstraintSet {
@@ -308,7 +306,6 @@ void hkArray_clearAndDeallocate_hclAntiPinchConstraintSet(PhysicsArrayStorage* a
 }   // namespace ns_hkArray_clearAndDeallocate_hclAntiPinchConstraintSet
 
 // @f4 0x142b0a9e0
-namespace ns_init_hclAntiPinchConstraintSetClass {
 extern unsigned char hclAntiPinchConstraintSetClass_Members[];
 extern unsigned char hclConstraintSetClass[];
 extern unsigned char hclAntiPinchConstraintSetClass[];
@@ -319,10 +316,8 @@ void init_hclAntiPinchConstraintSetClass()
 {
     hkClass_ctor(hclAntiPinchConstraintSetClass, "hclAntiPinchConstraintSet", hclConstraintSetClass, 64, 0, 0, 0, 0, hclAntiPinchConstraintSetClass_Members, 5, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hclAntiPinchConstraintSetClass
 
 // @f4 0x142b0aa50
-namespace ns_init_hclAntiPinchConstraintSetPerParticleClass {
 extern unsigned char hclAntiPinchConstraintSet_PerParticleClass_Members[];
 extern unsigned char hclAntiPinchConstraintSetPerParticleClass[];
 
@@ -332,10 +327,8 @@ void init_hclAntiPinchConstraintSetPerParticleClass()
 {
     hkClass_ctor(hclAntiPinchConstraintSetPerParticleClass, "hclAntiPinchConstraintSetPerParticle", 0, 4, 0, 0, 0, 0, hclAntiPinchConstraintSet_PerParticleClass_Members, 2, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hclAntiPinchConstraintSetPerParticleClass
 
 // @f4 0x142b0aac0
-namespace ns_init_hclAntiPinchConstraintSetTypeInfo {
 extern const char* hclAntiPinchConstraintSetTypeInfo;
 extern const char* hclAntiPinchConstraintSetTypeInfo_m_scopedName;
 extern void* hclAntiPinchConstraintSetTypeInfo_m_finishLoadedObjectFunction;
@@ -356,4 +349,3 @@ void init_hclAntiPinchConstraintSetTypeInfo()
 	hclAntiPinchConstraintSetTypeInfo_m_vtable = pType;
 	hclAntiPinchConstraintSetTypeInfo_m_size = 0x40;
 }
-}   // namespace ns_init_hclAntiPinchConstraintSetTypeInfo

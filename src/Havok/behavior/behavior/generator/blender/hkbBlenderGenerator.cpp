@@ -1314,7 +1314,6 @@ void hkbBlenderGenerator_operator_delete(GameObject* object, uint64_t index)
 }   // namespace ns_hkbBlenderGenerator_operator_delete
 
 // @f4 0x1418ce270
-namespace ns_hkbBlenderGeneratorChild_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1328,7 +1327,6 @@ void hkbBlenderGeneratorChild_operator_delete(GameObject* object, uint64_t index
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbBlenderGeneratorChild_operator_delete
 
 // @f4 0x1418ce2c0
 namespace ns_hkbBoneWeightArray_operator_delete {

@@ -155,7 +155,6 @@ void Float4History::BSDecomposeVectorModifier_update()
 }   // namespace ns_BSDecomposeVectorModifier_update
 
 // @f4 0x141f650a0
-namespace ns_BSDecomposeVectorModifier_ctor_2 {
 uint64_t hkbNode_ctor();
 
 extern unsigned char hkbModifier_vftable[];
@@ -181,7 +180,6 @@ uint64_t BSDecomposeVectorModifier_ctor_2(uint64_t self, uint64_t mod)
     *reinterpret_cast<uint32_t*>(self + 0x7c) = value14;
     return self;
 }
-}   // namespace ns_BSDecomposeVectorModifier_ctor_2
 
 // @f4 0x141f65120
 namespace ns_BSDecomposeVectorModifier_operator_new {

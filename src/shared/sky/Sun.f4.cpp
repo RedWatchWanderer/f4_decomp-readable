@@ -209,8 +209,6 @@ SettingT<GameSettingCollection> fSunDirXExtreme("fSunDirXExtreme", 400.0f);
 }   // namespace ns_init_fSunDirXExtreme
 
 // @f4 0x142b71a50
-namespace ns_atexit_fSunDirXExtreme {
 // src: PC_PDB_2019 0x1429dbfe0: fSunDirXExtreme. One definition, two functions: its dynamic initializer 0x1429dbfe0 and its atexit
 // destructor 0x142b71a50.
 SettingT<GameSettingCollection> fSunDirXExtreme("fSunDirXExtreme", 400.0f);
-}   // namespace ns_atexit_fSunDirXExtreme

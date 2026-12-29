@@ -908,7 +908,6 @@ void init_BGSProcedureTyped_ProcedureTypeName_ActorPackage()
 }   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_ActorPackage
 
 // @f4 0x142aa7740
-namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_ActorPackage {
 extern unsigned char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName[];
 void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
@@ -919,7 +918,6 @@ void init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeNam
     BSFixedString_ctor(BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName);
     atexit_atonexit(atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_ActorPackage);
 }
-}   // namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_ActorPackage
 
 // @f4 0x142aa7760
 namespace ns_init_DEG_15_ActorPackage {
@@ -1001,7 +999,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_ActorPackage()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActorPackage
 
 // @f4 0x142aa7830
-namespace ns_init_bhkConvert_vBS2HkScaleSC_ActorPackage {
 extern float fBS2HkScaleSC_ActorPackage;
 extern float vBS2HkScaleSC_ActorPackage;
 extern float vBS2HkScaleSC_m128_f32_1_ActorPackage;
@@ -1013,7 +1010,6 @@ void init_bhkConvert_vBS2HkScaleSC_ActorPackage()
 	vBS2HkScaleSC_m128_f32_1_ActorPackage = fBS2HkScaleSC_ActorPackage;
 	vBS2HkScaleSC_m128_f32_2_ActorPackage = fBS2HkScaleSC_ActorPackage;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ActorPackage
 
 // @f4 0x142aa7860
 namespace ns_init_bhkConvert_vHk2BSScaleSC_ActorPackage {

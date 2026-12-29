@@ -29,11 +29,9 @@ void* BSTaskletManager_QInstance()
 }   // namespace ns_BSTaskletManager_QInstance
 
 // @f4 0x142bfdef0
-namespace ns_atexit_BSTaskletManager_QInstance_Instance {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char Instance_BSTaskletManager_Win32;
 void BSWin32TaskletManager_dtor(void *object);
 
 void atexit_BSTaskletManager_QInstance_Instance() { BSWin32TaskletManager_dtor(&Instance_BSTaskletManager_Win32); }
-}   // namespace ns_atexit_BSTaskletManager_QInstance_Instance

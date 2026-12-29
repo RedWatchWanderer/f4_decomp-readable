@@ -244,7 +244,6 @@ float Object::CombatAIFormulas_CalcSearchStartWaitTime()
 }   // namespace ns_CombatAIFormulas_CalcSearchStartWaitTime
 
 // @f4 0x14123f200
-namespace ns_CombatAIFormulas_Misc_lambda_2f5d21ae_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -254,7 +253,6 @@ bool CombatAIFormulas_Misc_lambda_2f5d21ae_operator_call(unsigned int* apValue, 
 		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_CombatAIFormulas_Misc_lambda_2f5d21ae_operator_call
 
 // @f4 0x14123f280
 namespace ns_CombatAIFormulas_Misc_lambda_df16fad0_operator_call {
@@ -366,7 +364,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatAIFormulas_Misc
 
 // @f4 0x142ac2160
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Misc {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Misc();
 void atexit_atonexit(void (*cleanup)());
 
@@ -375,7 +372,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormu
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Misc);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Misc
 
 // @f4 0x142ac2170
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Misc {
@@ -459,7 +455,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatAIFormulas_Misc()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatAIFormulas_Misc
 
 // @f4 0x142ac2220
-namespace ns_init_Movement_Constants_fSmallAngleS_CombatAIFormulas_Misc {
 extern float DEG_1_CombatAIFormulas_Misc;
 extern float fSmallAngleS_CombatAIFormulas_Misc;
 
@@ -467,7 +462,6 @@ void init_Movement_Constants_fSmallAngleS_CombatAIFormulas_Misc()
 {
     fSmallAngleS_CombatAIFormulas_Misc = DEG_1_CombatAIFormulas_Misc;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatAIFormulas_Misc
 
 // @f4 0x142ac2240
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatAIFormulas_Misc {

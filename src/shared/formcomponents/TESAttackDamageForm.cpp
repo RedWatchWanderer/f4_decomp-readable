@@ -21,12 +21,10 @@ void TESAttackDamageForm_InitializeDataComponent(Self14014d290* self)
 }   // namespace ns_TESAttackDamageForm_InitializeDataComponent
 
 // @f4 0x14014d2a0
-namespace ns_TESAttackDamageForm_ClearDataComponent {
 // Does nothing (an empty override or callback).
 void TESAttackDamageForm_ClearDataComponent()
 {
 }
-}   // namespace ns_TESAttackDamageForm_ClearDataComponent
 
 // @f4 0x14014d2b0
 namespace ns_TESAttackDamageForm_CopyComponent {

@@ -39,14 +39,12 @@ void cleanupLoadedObjecthkbComputeRotationToTargetModifierInternalState(Object* 
 }   // namespace ns_cleanupLoadedObjecthkbComputeRotationToTargetModifierInternalState
 
 // @f4 0x141de15b0
-namespace ns_getVtablehkbComputeRotationToTargetModifierInternalState {
 extern unsigned char hkbComputeRotationToTargetModifierInternalState_vftable[];
 
 void* getVtablehkbComputeRotationToTargetModifierInternalState()
 {
     return hkbComputeRotationToTargetModifierInternalState_vftable;
 }
-}   // namespace ns_getVtablehkbComputeRotationToTargetModifierInternalState
 
 // @f4 0x141de15c0
 namespace ns_hkbComputeRotationToTargetModifierInternalState_ctor_hkFinishLoadedObjectFlag {
@@ -94,7 +92,6 @@ void* hkbComputeRotationToTargetModifierInternalState_operator_new(unsigned __in
 }   // namespace ns_hkbComputeRotationToTargetModifierInternalState_operator_new
 
 // @f4 0x141de15f0
-namespace ns_hkbComputeRotationToTargetModifierInternalState_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -108,7 +105,6 @@ void hkbComputeRotationToTargetModifierInternalState_operator_delete(GameObject*
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbComputeRotationToTargetModifierInternalState_operator_delete
 
 // @f4 0x141de1640
 namespace ns_hkbComputeRotationToTargetModifierInternalState_scalar_deleting_dtor {

@@ -1568,7 +1568,6 @@ void Main::OnIdle()
 }   // namespace ns_Main_OnIdle
 
 // @f4 0x140d3c120
-namespace ns_Main_LaunchVisibilityQueries {
 // Main_LaunchVisibilityQueries: 201 bytes.
 // src: reasoned name (unknown; placeholder accepted, flagged Q9)
 
@@ -1621,7 +1620,6 @@ extern "C" void Main_LaunchVisibilityQueries() {
 
     return;
 }
-}   // namespace ns_Main_LaunchVisibilityQueries
 
 // @f4 0x140d3c1f0
 namespace ns_Main_ForceFileCacheCallback {
@@ -2014,7 +2012,6 @@ void Main::DoBeforeNewOrLoad()
 }   // namespace ns_Main_DoBeforeNewOrLoad
 
 // @f4 0x140d3c320
-namespace ns_Main_StartLoadGameData {
 void InitGameDataThread_Start();
 
 void Main_StartLoadGameData(void)
@@ -2022,7 +2019,6 @@ void Main_StartLoadGameData(void)
     InitGameDataThread_Start();
     return;
 }
-}   // namespace ns_Main_StartLoadGameData
 
 // @f4 0x140d3c330
 namespace ns_Main_GetCanLoad {
@@ -2729,12 +2725,10 @@ bool Main::IsRoomVisible(NiNode* apRoom) {
 }   // namespace ns_Main_IsRoomVisible
 
 // @f4 0x140d3cb80
-namespace ns_Main_SaveGame {
 // Does nothing (an empty override or callback).
 void Main_SaveGame()
 {
 }
-}   // namespace ns_Main_SaveGame
 
 // @f4 0x140d3cb90
 namespace ns_Main_LoadGame {
@@ -2745,12 +2739,10 @@ void Main_LoadGame()
 }   // namespace ns_Main_LoadGame
 
 // @f4 0x140d3cba0
-namespace ns_Main_Revert {
 // Does nothing (an empty override or callback).
 void Main_Revert()
 {
 }
-}   // namespace ns_Main_Revert
 
 // @f4 0x140d3cbb0
 namespace ns_Main_ProcessEvent {
@@ -2783,12 +2775,10 @@ void Main_RequestDeferredLocalMapRender(UnknownRecord* record, int value)
 }   // namespace ns_Main_RequestDeferredLocalMapRender
 
 // @f4 0x140d3cbd0
-namespace ns_Main_SendUptimeEvent {
 // Does nothing (an empty override or callback).
 void Main_SendUptimeEvent()
 {
 }
-}   // namespace ns_Main_SendUptimeEvent
 
 // @f4 0x140d3ce10
 namespace ns_Main_Init_UI_Systems {
@@ -3186,7 +3176,6 @@ void Main_InitCompanion()
 }   // namespace ns_Main_InitCompanion
 
 // @f4 0x140d3fb40
-namespace ns_Main_InitCompanionServices {
 extern void* BSTSingletonSDMBase_pinstanceS_PipboyCompanionService;
 extern void* BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
 
@@ -3202,7 +3191,6 @@ void Main_InitCompanionServices()
         PipboyCompanionService_InitSDM();
     }
 }
-}   // namespace ns_Main_InitCompanionServices
 
 // @f4 0x140d3fb80
 namespace ns_Main_ShutdownCompanionServices {
@@ -3226,7 +3214,6 @@ void Main_ShutdownCompanionServices()
 }   // namespace ns_Main_ShutdownCompanionServices
 
 // @f4 0x140d3fbc0
-namespace ns_Main_OnCompanionEnabledSettingChanged {
 extern "C" void BSCompanionAutodiscover_KillSDM();
 extern "C" void BSSocket_KillSDM();
 extern "C" void PipboyCompanionService_KillSDM();
@@ -3246,7 +3233,6 @@ extern "C" void Main_OnCompanionEnabledSettingChanged(void* self)
         PipboyCompanionService_KillSDM();
     }
 }
-}   // namespace ns_Main_OnCompanionEnabledSettingChanged
 
 // @f4 0x140d3fc00
 namespace ns_InitTESThread_ThreadProc {
@@ -3298,7 +3284,6 @@ void MessagePump::InitTESThread_WaitFinished() {
 }   // namespace ns_InitTESThread_WaitFinished
 
 // @f4 0x140d3fd10
-namespace ns_ShutdownModelLoaderAndIOManager {
 // ShutdownModelLoaderAndIOManager  // src: PDB 1.10.155
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ModelLoader; // ModelLoader singleton instance  // src: PDB 1.10.155
 extern unsigned __int64 pIOManager_2; // IOManager instance  // src: PDB 1.10.155
@@ -3326,7 +3311,6 @@ void ShutdownModelLoaderAndIOManager()
     if (ioManager != 0)
         IOManager_Shutdown(ioManager);
 }
-}   // namespace ns_ShutdownModelLoaderAndIOManager
 
 // @f4 0x140d3fd60
 namespace ns_SystemUtilityEventNotificationCallback {

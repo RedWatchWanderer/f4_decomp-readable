@@ -1206,7 +1206,6 @@ void init_BSScript_Constants_sEmptyStateNameC_TESParameters()
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_TESParameters
 
 // @f4 0x142a63ae0
-namespace ns_init_BSScript_Constants_sSelfVarNameC_TESParameters {
 struct BSFixedString;
 extern BSFixedString sSelfVarNameC_TESParameters;
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
@@ -1219,7 +1218,6 @@ int init_BSScript_Constants_sSelfVarNameC_TESParameters()
     BSFixedString_ctor_char(&sSelfVarNameC_TESParameters, "self");
     return atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_TESParameters);
 }
-}   // namespace ns_init_BSScript_Constants_sSelfVarNameC_TESParameters
 
 // @f4 0x142a63b10
 namespace ns_init_BSScript_Constants_sStateVarNameC_TESParameters {

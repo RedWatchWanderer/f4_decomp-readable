@@ -291,7 +291,6 @@ void BSGraphics_State_CacheCameraData(int64_t self,uint64_t apCamera,uint8_t aAd
 }   // namespace ns_BSGraphics_State_CacheCameraData
 
 // @f4 0x141d216c0
-namespace ns_BSGraphics_State_UpdateAllPreviousFrameCameraData {
 uint64_t BSTArray_ForEach_CameraStateData(uint64_t, uint64_t);
 
 uint64_t BSGraphics_State_UpdateAllPreviousFrameCameraData(uint64_t self)
@@ -301,7 +300,6 @@ uint64_t BSGraphics_State_UpdateAllPreviousFrameCameraData(uint64_t self)
     const uint64_t callResult1 = BSTArray_ForEach_CameraStateData((self + 0x140), reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
-}   // namespace ns_BSGraphics_State_UpdateAllPreviousFrameCameraData
 
 // @f4 0x141d218d0
 namespace ns_BSGraphics_State_SetScreenSpaceCameraData {
@@ -1438,7 +1436,6 @@ void* BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_begin(Source* se
 }   // namespace ns_BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_begin
 
 // @f4 0x141d239f0
-namespace ns_BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_end {
 uint64_t BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_end(uint64_t arg1, uint64_t arg2)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
@@ -1450,7 +1447,6 @@ uint64_t BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_end(uint64_t 
     *reinterpret_cast<uint64_t*>(arg2) = ((static_cast<uint64_t>(value1) * 0x250) + value2);
     return arg2;
 }
-}   // namespace ns_BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_end
 
 // @f4 0x142af6830
 namespace ns_init_BSGraphics_bAsyncResourceCopies {
@@ -1876,7 +1872,6 @@ int init_BSGraphics_iPresentInterval()
 }   // namespace ns_init_BSGraphics_iPresentInterval
 
 // @f4 0x142bff330
-namespace ns_atexit_BSGraphics_bAsyncResourceCopies {
 // src: PC_PDB_2019 0x142bff330
 // BSGraphics::`dynamic atexit destructor for 'bAsyncResourceCopies''
 // Exit-time destructor of the async resource copy setting: re-points the object at its own vtable and removes it
@@ -1888,7 +1883,6 @@ void atexit_BSGraphics_bAsyncResourceCopies()
 {
     BSGraphics_bAsyncResourceCopies.~SettingT();
 }
-}   // namespace ns_atexit_BSGraphics_bAsyncResourceCopies
 
 // @f4 0x142bff380
 namespace ns_atexit_BSGraphics_bBorderless {
@@ -1903,7 +1897,6 @@ void atexit_BSGraphics_bBorderless()
 }   // namespace ns_atexit_BSGraphics_bBorderless
 
 // @f4 0x142bff3d0
-namespace ns_atexit_BSGraphics_bEnableCameraCache {
 extern SettingT<INISettingCollection> BSGraphics_bEnableCameraCache;
 
 // src: PC_PDB_2019 0x142bff3d0
@@ -1911,7 +1904,6 @@ void atexit_BSGraphics_bEnableCameraCache()
 {
     BSGraphics_bEnableCameraCache.~SettingT();
 }
-}   // namespace ns_atexit_BSGraphics_bEnableCameraCache
 
 // @f4 0x142bff420
 namespace ns_atexit_BSGraphics_bFullScreen {
@@ -1926,7 +1918,6 @@ void atexit_BSGraphics_bFullScreen()
 }   // namespace ns_atexit_BSGraphics_bFullScreen
 
 // @f4 0x142bff470
-namespace ns_atexit_BSGraphics_bMaximizeWindow {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 extern SettingT<INIPrefSettingCollection> BSGraphics_bMaximizeWindow;
@@ -1935,7 +1926,6 @@ void atexit_BSGraphics_bMaximizeWindow()
 {
     BSGraphics_bMaximizeWindow.~SettingT<INIPrefSettingCollection>();
 }
-}   // namespace ns_atexit_BSGraphics_bMaximizeWindow
 
 // @f4 0x142bff4c0
 namespace ns_atexit_BSGraphics_bTopMostWindow {
@@ -1950,14 +1940,12 @@ void atexit_BSGraphics_bTopMostWindow()
 }   // namespace ns_atexit_BSGraphics_bTopMostWindow
 
 // @f4 0x142bff510
-namespace ns_atexit_BSGraphics_gState {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BSGraphics_gState;
 void BSGraphics_State_dtor(void *object);
 
 void atexit_BSGraphics_gState() { BSGraphics_State_dtor(&BSGraphics_gState); }
-}   // namespace ns_atexit_BSGraphics_gState
 
 // @f4 0x142bff520
 namespace ns_atexit_BSGraphics_iINIScreenHeight {
@@ -1972,7 +1960,6 @@ void atexit_BSGraphics_iINIScreenHeight()
 }   // namespace ns_atexit_BSGraphics_iINIScreenHeight
 
 // @f4 0x142bff570
-namespace ns_atexit_BSGraphics_iINIScreenPosX {
 // src: placeholder name atexit_BSGraphics_iINIScreenPosX (dynamic atexit destructor of an INI setting; PC_PDB_2019 0x142bff570)
 
 extern SettingT<INISettingCollection> BSGraphics_iINIScreenPosX;
@@ -1981,7 +1968,6 @@ void atexit_BSGraphics_iINIScreenPosX()
 {
     BSGraphics_iINIScreenPosX.~SettingT();
 }
-}   // namespace ns_atexit_BSGraphics_iINIScreenPosX
 
 // @f4 0x142bff5c0
 namespace ns_atexit_BSGraphics_iINIScreenPosY {
@@ -1996,7 +1982,6 @@ void atexit_BSGraphics_iINIScreenPosY()
 }   // namespace ns_atexit_BSGraphics_iINIScreenPosY
 
 // @f4 0x142bff610
-namespace ns_atexit_BSGraphics_iINIScreenWidth {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 extern SettingT<INIPrefSettingCollection> BSGraphics_iINIScreenWidth;
@@ -2005,7 +1990,6 @@ void atexit_BSGraphics_iINIScreenWidth()
 {
     BSGraphics_iINIScreenWidth.~SettingT<INIPrefSettingCollection>();
 }
-}   // namespace ns_atexit_BSGraphics_iINIScreenWidth
 
 // @f4 0x142bff660
 namespace ns_atexit_BSGraphics_iPresentInterval {

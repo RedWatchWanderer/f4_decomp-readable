@@ -491,7 +491,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESActionData()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESActionData
 
 // @f4 0x142aadec0
-namespace ns_init_DEG_15_TESActionData {
 extern float DEG_1_TESActionData;
 extern float real_41700000;
 extern float DEG_15_TESActionData;
@@ -500,7 +499,6 @@ void init_DEG_15_TESActionData()
 {
 	DEG_15_TESActionData = real_41700000 * DEG_1_TESActionData;
 }
-}   // namespace ns_init_DEG_15_TESActionData
 
 // @f4 0x142aadee0
 namespace ns_init_DEG_1_TESActionData {
@@ -585,7 +583,6 @@ void init_bhkConvert_vBS2HkScaleSC_TESActionData()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESActionData
 
 // @f4 0x142aadfc0
-namespace ns_init_bhkConvert_vHk2BSScaleSC_TESActionData {
 extern float fHk2BSScaleSC_TESActionData;
 extern float vHk2BSScaleSC_TESActionData;
 extern float vHk2BSScaleSC_m128_f32_1_TESActionData;
@@ -597,7 +594,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESActionData()
 	vHk2BSScaleSC_m128_f32_1_TESActionData = fHk2BSScaleSC_TESActionData;
 	vHk2BSScaleSC_m128_f32_2_TESActionData = fHk2BSScaleSC_TESActionData;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESActionData
 
 // @f4 0x142be4cd0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESActionData {

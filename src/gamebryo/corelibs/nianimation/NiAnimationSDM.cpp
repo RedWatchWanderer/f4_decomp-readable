@@ -176,7 +176,6 @@ void NiAnimationSDM_Init() {
 }   // namespace ns_NiAnimationSDM_Init
 
 // @f4 0x141c24250
-namespace ns_NiAnimationSDM_Shutdown {
 extern bool NiAnimationSDM_ms_bInitialized;
 extern void NiStream_UnregisterLoader(const char* typeName);
 extern void NiOldAnimationConverter_Convert();
@@ -300,4 +299,3 @@ void NiAnimationSDM_Shutdown()
     ++NiTCBPosKeyautoloaderresult;
     ++NiTCBRotKeyautoloaderresult;
 }
-}   // namespace ns_NiAnimationSDM_Shutdown

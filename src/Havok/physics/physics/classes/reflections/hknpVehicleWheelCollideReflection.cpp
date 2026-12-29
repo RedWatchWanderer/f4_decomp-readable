@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142b0ef30
-namespace ns_init_hknpVehicleWheelCollideClass {
 extern unsigned char hknpVehicleWheelCollideEnums[];
 extern unsigned char hknpVehicleWheelCollideClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -14,4 +13,3 @@ void init_hknpVehicleWheelCollideClass()
 {
     hkClass_ctor(hknpVehicleWheelCollideClass, "hknpVehicleWheelCollide", hkReferencedObjectClass_2, 24, 0, 0, hknpVehicleWheelCollideEnums, 1, hknpVehicleWheelCollideClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpVehicleWheelCollideClass

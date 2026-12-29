@@ -878,7 +878,6 @@ void* NiEulerRotKeyautoloader_ctor(void* apArg1)
 }   // namespace ns_NiEulerRotKeyautoloader_ctor
 
 // @f4 0x142af2040
-namespace ns_init_theNiEulerRotKeyautoloader {
 extern uint32_t NiEulerRotKeyautoloaderresult;
 uint32_t NiEulerRotKey_RegisterLoader();
 
@@ -886,4 +885,3 @@ void init_theNiEulerRotKeyautoloader()
 {
     NiEulerRotKeyautoloaderresult = NiEulerRotKey_RegisterLoader();
 }
-}   // namespace ns_init_theNiEulerRotKeyautoloader

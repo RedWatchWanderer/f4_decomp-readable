@@ -59,23 +59,19 @@ hclBendStiffnessConstraintSetMx* hclBendStiffnessConstraintSetMx_ctor(hclBendSti
 }   // namespace ns_hclBendStiffnessConstraintSetMx_ctor_hclBendStiffnessConstraintSetMxCpu
 
 // @f4 0x141f7b8e0
-namespace ns_hclBendStiffnessConstraintSetMx_spuSupported {
 unsigned char* hclBendStiffnessConstraintSetMx_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hclBendStiffnessConstraintSetMx_spuSupported
 
 // @f4 0x141f7b8f0
-namespace ns_hclBendStiffnessConstraintSetMx_spuElfsSupported {
 class hclBendStiffnessConstraintSetMx;
 
 unsigned int hclBendStiffnessConstraintSetMx_spuElfsSupported(const hclBendStiffnessConstraintSetMx*)
 {
     return 0x1u;
 }
-}   // namespace ns_hclBendStiffnessConstraintSetMx_spuElfsSupported
 
 // @f4 0x141f7b900
 namespace ns_hclBendStiffnessConstraintSetMx_apply {

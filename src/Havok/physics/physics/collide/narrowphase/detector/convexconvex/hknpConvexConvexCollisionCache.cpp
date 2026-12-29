@@ -515,12 +515,10 @@ void hknpContactPointSolverProperties::relocate(int offset, int numContactPoints
 }   // namespace ns_hknpContactPointSolverProperties_relocate
 
 // @f4 0x1418eb870
-namespace ns_hkAddByteOffset_hknpContactPointSolverProperties {
 // hkAddByteOffset_hknpContactPointSolverProperties: adds a byte offset to a buffer pointer.
 char* hkAddByteOffset_hknpContactPointSolverProperties(char* a, size_t b) {
     return a + b;
 }
-}   // namespace ns_hkAddByteOffset_hknpContactPointSolverProperties
 
 // @f4 0x1418eb880
 namespace ns_hknpCollisionCacheUtils_checkConsistency {

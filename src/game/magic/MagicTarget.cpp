@@ -4077,14 +4077,12 @@ void MagicTarget_EffectAdded(MagicTarget* object)
 }   // namespace ns_MagicTarget_EffectAdded
 
 // @f4 0x140c6d3d0
-namespace ns_MagicTarget_EffectRemoved {
 class MagicTarget;
 
 // src: RTTI (slot 10 of MagicTarget's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
 void MagicTarget_EffectRemoved(MagicTarget* object)
 {
 }
-}   // namespace ns_MagicTarget_EffectRemoved
 
 // @f4 0x140c6d3e0
 namespace ns_MagicTarget_EffectActiveStatusChanged {
@@ -6241,7 +6239,6 @@ unsigned int MagicTarget_lambda_7d23c849_helper_func_cdecl(Object* apThis)
 }   // namespace ns_MagicTarget_lambda_7d23c849_helper_func_cdecl
 
 // @f4 0x140c6efc0
-namespace ns_FindActiveEffectByIDFunctor_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t FindActiveEffectByIDFunctor_operator_call(char* arg0, char* arg1)
 {
@@ -6268,7 +6265,6 @@ uint32_t FindActiveEffectByIDFunctor_operator_call(char* arg0, char* arg1)
     }
     return 1;
 }
-}   // namespace ns_FindActiveEffectByIDFunctor_operator_call
 
 // @f4 0x140c6f030
 namespace ns_MagicTarget_lambda_b810f9f5_operator_call {
@@ -6531,7 +6527,6 @@ bool MagicTarget_lambda_001df3ca_operator_call(void*, void** handle)
 }   // namespace ns_MagicTarget_lambda_001df3ca_operator_call
 
 // @f4 0x140c6f500
-namespace ns_MagicTarget_lambda_001df3ca_helper_func_cdecl {
 // Singleton instance pointer for BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>.
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -6544,7 +6539,6 @@ char MagicTarget_lambda_001df3ca_helper_func_cdecl(unsigned __int64 aHandle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return 1;
 }
-}   // namespace ns_MagicTarget_lambda_001df3ca_helper_func_cdecl
 
 // @f4 0x140c6f570
 namespace ns_MagicTarget_lambda_6fa0dd5e_operator_call {
@@ -12626,14 +12620,12 @@ void RefPointerArray::BSTArray_DestructItems_ActiveEffect(uint32_t first, uint32
 }   // namespace ns_BSTArray_DestructItems_ActiveEffect
 
 // @f4 0x140c72dc0
-namespace ns_MagicTarget_GetTargetStatsObject {
 class MagicTarget;
 
 int MagicTarget_GetTargetStatsObject(const MagicTarget*)
 {
     return 0;
 }
-}   // namespace ns_MagicTarget_GetTargetStatsObject
 
 // @f4 0x140c72dd0
 namespace ns_EffectSetting_HasConditions {
@@ -13203,7 +13195,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicTarget()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicTarget
 
 // @f4 0x142a96e00
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MagicTarget {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MagicTarget();
 void atexit_atonexit(void (*cleanup)());
 
@@ -13212,7 +13203,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MagicTa
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MagicTarget);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MagicTarget
 
 // @f4 0x142a96e10
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicTarget {
@@ -13297,7 +13287,6 @@ float init_bhkConvert_fBS2HkScaleSC_MagicTarget()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MagicTarget
 
 // @f4 0x142a96eb0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MagicTarget {
 extern float DEG_15_MagicTarget;
 extern float fMaxAngleToConsiderForwardC_MagicTarget;
 
@@ -13305,7 +13294,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MagicTarget()
 {
     fMaxAngleToConsiderForwardC_MagicTarget = DEG_15_MagicTarget;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MagicTarget
 
 // @f4 0x142a96ed0
 namespace ns_init_Movement_Constants_fSmallAngleS_MagicTarget {
@@ -13396,13 +13384,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Magic
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MagicTarget
 
 // @f4 0x142bd5700
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicTarget {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicTarget()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicTarget
 
 // @f4 0x142bd5710
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MagicTarget {

@@ -48,12 +48,10 @@ void BGSBlockBashData::InitializeDataComponent()
 }   // namespace ns_BGSBlockBashData_InitializeDataComponent
 
 // @f4 0x140138e30
-namespace ns_BGSBlockBashData_ClearDataComponent {
 // Does nothing (an empty override or callback).
 void BGSBlockBashData_ClearDataComponent()
 {
 }
-}   // namespace ns_BGSBlockBashData_ClearDataComponent
 
 // @f4 0x140138e40
 namespace ns_BGSBlockBashData_InitComponent {

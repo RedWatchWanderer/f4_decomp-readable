@@ -94,7 +94,6 @@ void ProcessElements(void* self, Element20* p, uint32_t count) { for (uint32_t i
 }   // namespace ns_NiStepRotKey_SaveToStream
 
 // @f4 0x141c51d00
-namespace ns_NiStepRotKey_Copy {
 // Same code as 0x1420863b0 (matched). Original name unknown.
 
 void NiStepRotKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
@@ -106,7 +105,6 @@ void NiStepRotKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
   pkNewKey[4] = pkOrigKey[4];
   return;
 }
-}   // namespace ns_NiStepRotKey_Copy
 
 // @f4 0x141c51e00
 namespace ns_NiStepRotKey_DeleteArray {
@@ -130,7 +128,6 @@ void NiStepRotKey_DeleteArray(void* apArg1)
 }   // namespace ns_NiStepRotKey_DeleteArray
 
 // @f4 0x141c520f0
-namespace ns_NiStepRotKey_FillDerivedVals {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiRotKey_FillDerivedVals();
 
@@ -139,7 +136,6 @@ void NiStepRotKey_FillDerivedVals(void)
     NiRotKey_FillDerivedVals();
     return;
 }
-}   // namespace ns_NiStepRotKey_FillDerivedVals
 
 // @f4 0x141c52100
 namespace ns_NiStepRotKey_ctor {
@@ -184,7 +180,6 @@ void* NiStepRotKeyautoloader_ctor(void* apArg1)
 }   // namespace ns_NiStepRotKeyautoloader_ctor
 
 // @f4 0x141c52160
-namespace ns_NiStepRotKey_vector_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -214,7 +209,6 @@ void* NiStepRotKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiStepRotKey_vector_deleting_dtor
 
 // @f4 0x141c521f0
 namespace ns_NiStepRotKey_Equal {
@@ -229,7 +223,6 @@ void NiStepRotKey_Equal(void)
 }   // namespace ns_NiStepRotKey_Equal
 
 // @f4 0x142af2200
-namespace ns_init_theNiStepRotKeyautoloader {
 extern uint32_t NiStepRotKeyautoloaderresult;
 uint32_t NiStepRotKey_RegisterLoader();
 
@@ -237,4 +230,3 @@ void init_theNiStepRotKeyautoloader()
 {
     NiStepRotKeyautoloaderresult = NiStepRotKey_RegisterLoader();
 }
-}   // namespace ns_init_theNiStepRotKeyautoloader

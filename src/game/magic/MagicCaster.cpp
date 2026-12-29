@@ -1161,7 +1161,6 @@ bool MagicCaster::MagicCaster_ReleaseCast(TESBoundObject* apSource, bool abPlayR
 }   // namespace ns_MagicCaster_ReleaseCast
 
 // @f4 0x140c63910
-namespace ns_MagicCaster_InterruptCast {
 void BSSoundHandle_Stop(char*);
 void MagicCaster_FinishCast(char*);
 
@@ -1184,7 +1183,6 @@ void MagicCaster_InterruptCast(char* self)
         MagicCaster_FinishCast(self);
     }
 }
-}   // namespace ns_MagicCaster_InterruptCast
 
 // @f4 0x140c63980
 namespace ns_MagicCaster_ProcessQuickRelease {
@@ -1830,14 +1828,12 @@ void MagicCaster_SetCurrentSpell(char* self, char* apSpell)
 }   // namespace ns_MagicCaster_SetCurrentSpell
 
 // @f4 0x140c662c0
-namespace ns_MagicCaster_SetCurrentSpellImpl {
 class NonActorMagicCaster;
 
 // src: RTTI (slot 17 of NonActorMagicCaster's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
 void MagicCaster_SetCurrentSpellImpl(NonActorMagicCaster* object)
 {
 }
-}   // namespace ns_MagicCaster_SetCurrentSpellImpl
 
 // @f4 0x140c66310
 namespace ns_MagicCaster_SetDesiredTarget {
@@ -2081,14 +2077,12 @@ float MagicCaster_SetNextTargetUpdate(uint64_t self)
 }   // namespace ns_MagicCaster_SetNextTargetUpdate
 
 // @f4 0x140c664f0
-namespace ns_MagicCaster_GetCastingSource {
 class NonActorMagicCaster;
 
 int MagicCaster_GetCastingSource(const NonActorMagicCaster*)
 {
     return 0;
 }
-}   // namespace ns_MagicCaster_GetCastingSource
 
 // @f4 0x140c66500
 namespace ns_MagicCaster_SaveGame {
@@ -3335,7 +3329,6 @@ PostCreationCallback* MagicCaster_PostCreationCallback_ctor(PostCreationCallback
 }   // namespace ns_MagicCaster_PostCreationCallback_ctor
 
 // @f4 0x140c68c20
-namespace ns_CastPermanentMagicFunctor_operator_call {
 uint8_t CastPermanentMagicFunctor_ShouldCast();
 void TESObjectREFR_QuickRelease_MagicUtilities(char*, void*);
 
@@ -3373,7 +3366,6 @@ uint32_t CastPermanentMagicFunctor_operator_call(char* arg0, char* arg1)
     }
     return 1;
 }
-}   // namespace ns_CastPermanentMagicFunctor_operator_call
 
 // @f4 0x140c68ca0
 namespace ns_CastPermanentMagicFunctor_ShouldCast {
@@ -3557,7 +3549,6 @@ bool MagicCaster_lambda_817c5312_operator_call(unsigned int* apValue, void** app
 }   // namespace ns_MagicCaster_lambda_817c5312_operator_call
 
 // @f4 0x140c68f00
-namespace ns_MagicCaster_lambda_f9411829_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -3567,7 +3558,6 @@ bool MagicCaster_lambda_f9411829_operator_call(unsigned int* apValue, void** app
 		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_MagicCaster_lambda_f9411829_operator_call
 
 // @f4 0x140c68f80
 namespace ns_MagicCaster_lambda_a33d9f8c_operator_call {
@@ -3623,7 +3613,6 @@ bool MagicCaster_lambda_cddf3ba0_helper_func_cdecl(ManagedObject* const& object)
 }   // namespace ns_MagicCaster_lambda_cddf3ba0_helper_func_cdecl
 
 // @f4 0x140c690e0
-namespace ns_MagicCaster_lambda_2d22699f_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -3633,7 +3622,6 @@ bool MagicCaster_lambda_2d22699f_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_MagicCaster_lambda_2d22699f_operator_call
 
 // @f4 0x140c69100
 namespace ns_MagicCaster_lambda_2d22699f_helper_func_cdecl {
@@ -3713,7 +3701,6 @@ int MagicCaster_lambda_e2ba4da9_operator_call(TypeMatcher* matcher, Form** slot)
 }   // namespace ns_MagicCaster_lambda_e2ba4da9_operator_call
 
 // @f4 0x140c692a0
-namespace ns_MagicCaster_lambda_4e93d8f7_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
 int MagicCaster_lambda_4e93d8f7_operator_call(void* apArg1)
@@ -3722,7 +3709,6 @@ int MagicCaster_lambda_4e93d8f7_operator_call(void* apArg1)
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_MagicCaster_lambda_4e93d8f7_operator_call
 
 // @f4 0x140c692e0
 namespace ns_MagicCaster_lambda_5de3dc32_operator_call {
@@ -4240,7 +4226,6 @@ void* MagicCaster_PostCreationCallback_scalar_deleting_dtor(void* apArg1, int ap
 }   // namespace ns_MagicCaster_PostCreationCallback_scalar_deleting_dtor
 
 // @f4 0x140c69b30
-namespace ns_bhkCharacterController_GetCollisionGroup {
 char* bhkNPCollisionObject_GetCollisionFilterInfo(void*, uint64_t*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -4251,7 +4236,6 @@ uint32_t bhkCharacterController_GetCollisionGroup(void* self)
     uint16_t value2 = *reinterpret_cast<uint16_t*>((result1 + 0x2));
     return value2;
 }
-}   // namespace ns_bhkCharacterController_GetCollisionGroup
 
 // @f4 0x140c69b80
 namespace ns_BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_MagicCaster {
@@ -4699,7 +4683,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MagicCaster()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MagicCaster
 
 // @f4 0x142a96b00
-namespace ns_init_bhkConvert_fBS2HkScaleSC_MagicCaster {
 extern float fHk2BSScaleSC_MagicCaster;
 extern float fBS2HkScaleSC_MagicCaster;
 
@@ -4708,7 +4691,6 @@ float init_bhkConvert_fBS2HkScaleSC_MagicCaster()
     fBS2HkScaleSC_MagicCaster = 1.0f / fHk2BSScaleSC_MagicCaster;
     return 1.0f / fHk2BSScaleSC_MagicCaster;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MagicCaster
 
 // @f4 0x142a96c00
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MagicCaster {
@@ -4744,7 +4726,6 @@ void init_Movement_Constants_fSmallAngleS_MagicCaster()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MagicCaster
 
 // @f4 0x142a96c60
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MagicCaster {
 extern float DEG_1_MagicCaster;
 extern float fSmallAngleSpeedS_MagicCaster;
 
@@ -4752,7 +4733,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_MagicCaster()
 {
     fSmallAngleSpeedS_MagicCaster = DEG_1_MagicCaster;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MagicCaster
 
 // @f4 0x142a96c80
 namespace ns_init_bhkConvert_vBS2HkScaleSC_MagicCaster {

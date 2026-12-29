@@ -300,7 +300,6 @@ void BSOcclusionPlane::UpdateFrustum(const NiPoint3& eye)
 }   // namespace ns_BSOcclusionPlane_UpdateFrustumPlanes
 
 // @f4 0x141cca3b0
-namespace ns_BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes {
 uint64_t BSOcclusionPlane_UpdateFrustumPlanes();
 
 uint32_t BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(uint64_t self, uint64_t akViewPoint, uint64_t akPlanes)
@@ -364,7 +363,6 @@ uint32_t BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(uint64_t self, uint64
     *reinterpret_cast<uint32_t*>(akPlanes + 0x6c) = value56;
     return value56;
 }
-}   // namespace ns_BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes
 
 // @f4 0x141cca4c0
 namespace ns_BSOcclusionPlane_GetFrustumPlanes {
@@ -542,14 +540,12 @@ extern "C" uint32_t BSOcclusionPlane_GetJoinedPlaneType(BSOcclusionPlane_GetJoin
 }   // namespace ns_BSOcclusionPlane_GetJoinedPlaneType
 
 // @f4 0x141ccaf80
-namespace ns_BSOcclusionPlane_GetIsPlane {
 class BSPortal;
 
 bool BSOcclusionPlane_GetIsPlane(const BSPortal*)
 {
     return true;
 }
-}   // namespace ns_BSOcclusionPlane_GetIsPlane
 
 // @f4 0x141ccaf90
 namespace ns_BSOcclusionPlane_GetIsBox {
@@ -562,7 +558,6 @@ bool BSOcclusionPlane_GetIsBox(const BSPortal*)
 }   // namespace ns_BSOcclusionPlane_GetIsBox
 
 // @f4 0x141ccafa0
-namespace ns_BSOcclusionPlane_scalar_deleting_dtor {
 extern "C" void* NiRefObject_vftable;
 extern "C" volatile long NiRefObject_ms_uiObjects;
 extern "C" int MemoryManager_Instance_uiinitFence;
@@ -582,7 +577,6 @@ extern "C" void* BSOcclusionPlane_scalar_deleting_dtor(void* self, uint8_t flags
     }
     return self;
 }
-}   // namespace ns_BSOcclusionPlane_scalar_deleting_dtor
 
 // @f4 0x141ccb000
 namespace ns_BSOcclusionPlane_GetRTTI {
@@ -615,14 +609,12 @@ void NiMatrix3_GetRow_BSOcclusionPlane(NiMatrix3* pThis, unsigned int uiRow, flo
 }   // namespace ns_NiMatrix3_GetRow_BSOcclusionPlane
 
 // @f4 0x141ccb030
-namespace ns_BSOcclusionPlane_QHalfExtents {
 // lea rax, [rcx + 0x60]. // src: reasoned name
 
 void* BSOcclusionPlane_QHalfExtents(void* self)
 {
     return (char*)self + 0x60;
 }
-}   // namespace ns_BSOcclusionPlane_QHalfExtents
 
 // @f4 0x142af4ae0
 namespace ns_init_BSOcclusionPlane_ms_RTTI {
@@ -640,7 +632,6 @@ void init_BSOcclusionPlane_ms_RTTI()
 }   // namespace ns_init_BSOcclusionPlane_ms_RTTI
 
 // @f4 0x142af4b00
-namespace ns_init_bFadePortals {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -661,7 +652,6 @@ void InitINISetting_bFadePortals_LOD()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_bFadePortals);
 }
-}   // namespace ns_init_bFadePortals
 
 // @f4 0x142bfe620
 namespace ns_atexit_bFadePortals {
@@ -684,7 +674,6 @@ void DestroyINISetting_bFadePortals_LOD()
 }   // namespace ns_atexit_bFadePortals
 
 // @f4 0x142bfe660
-namespace ns_atexit_fPortalFadeMultiplier {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -701,4 +690,3 @@ void DestroyINISetting_fPortalFadeMultiplier_LOD()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fPortalFadeMultiplier));
 	Setting_dtor(&fPortalFadeMultiplier);
 }
-}   // namespace ns_atexit_fPortalFadeMultiplier

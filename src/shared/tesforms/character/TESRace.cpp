@@ -10512,7 +10512,6 @@ TESRace* TESForm_DefaultFormIDResolver_TESRace_operator_call(Context* context, c
 }   // namespace ns_TESForm_DefaultFormIDResolver_TESRace_operator_call
 
 // @f4 0x14060d730
-namespace ns_BSContainer_HashMapDeleter_operator_call_BONE_MODIFIER_MIN_MAX {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -10527,7 +10526,6 @@ int BSContainer_HashMapDeleter_operator_call_BONE_MODIFIER_MIN_MAX(void* apArg1,
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg3, 0);
     return 1;
 }
-}   // namespace ns_BSContainer_HashMapDeleter_operator_call_BONE_MODIFIER_MIN_MAX
 
 // @f4 0x14060d780
 namespace ns_BSContainer_HashMapDeleter_operator_call_BoneBaseScales {
@@ -13075,12 +13073,10 @@ float BGSBodyPart_GetOnCrippleGenericDebrisScale(void* object)
 }   // namespace ns_BGSBodyPart_GetOnCrippleGenericDebrisScale
 
 // @f4 0x14060f810
-namespace ns_TESRace_GetPlayable {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskDwordAt1A0By1(const uint32_t* fields) {
     return static_cast<uint32_t>(fields[104]) & 0x1;
 }
-}   // namespace ns_TESRace_GetPlayable
 
 // @f4 0x14060f820
 namespace ns_TESRace_GetTESModel {
@@ -14963,14 +14959,12 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESRace
 
 // @f4 0x1429d79a0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRace {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRace;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRace(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRace);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRace
 
 // @f4 0x1429d79b0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRace {

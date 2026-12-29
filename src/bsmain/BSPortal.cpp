@@ -450,7 +450,6 @@ Portal* Portal::BSPortal_ctor()
 }   // namespace ns_BSPortal_ctor
 
 // @f4 0x141ccb4b0
-namespace ns_BSPortalSharedNode_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, unsigned char);
@@ -470,7 +469,6 @@ void* BSPortalSharedNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSPortalSharedNode_scalar_deleting_dtor
 
 // @f4 0x141ccb510
 namespace ns_BSPortalSharedNode_GetRTTI {
@@ -534,7 +532,6 @@ extern "C" int32_t BSMultiBoundNode_QCullResult(TargetStruct* self)
 }   // namespace ns_BSMultiBoundNode_QCullResult
 
 // @f4 0x142af4bd0
-namespace ns_init_BSPortal_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSPortal_ms_RTTI;
@@ -546,10 +543,8 @@ void init_BSPortal_ms_RTTI()
 {
     NiRTTI_ctor(&BSPortal_ms_RTTI, "BSPortal", &BSOcclusionPlane_ms_RTTI);
 }
-}   // namespace ns_init_BSPortal_ms_RTTI
 
 // @f4 0x142af4bf0
-namespace ns_init_BSPortalSharedNode_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSPortalSharedNode_ms_RTTI;
@@ -561,4 +556,3 @@ void init_BSPortalSharedNode_ms_RTTI()
 {
     NiRTTI_ctor(&BSPortalSharedNode_ms_RTTI, "BSPortalSharedNode", &NiNode_ms_RTTI);
 }
-}   // namespace ns_init_BSPortalSharedNode_ms_RTTI

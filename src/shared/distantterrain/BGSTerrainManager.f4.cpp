@@ -1091,11 +1091,9 @@ SettingT<INIPrefSettingCollection> bShowLODInEditor("bShowLODInEditor:TerrainMan
 }   // namespace ns_atexit_bShowLODInEditor
 
 // @f4 0x142bbee10
-namespace ns_atexit_bUseNewTerrainSystem {
 // src: PC_PDB_2019 0x142a67620: bUseNewTerrainSystem. One definition, two functions: its dynamic initializer 0x142a67620 and its atexit
 // destructor 0x142bbee10.
 SettingT<INISettingCollection> bUseNewTerrainSystem("bUseNewTerrainSystem:TerrainManager", true);
-}   // namespace ns_atexit_bUseNewTerrainSystem
 
 // @f4 0x142bbee50
 namespace ns_atexit_fCameraAboveMaxHeightThreshold {

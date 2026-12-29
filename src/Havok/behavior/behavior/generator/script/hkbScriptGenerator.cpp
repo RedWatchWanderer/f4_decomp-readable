@@ -123,7 +123,6 @@ void Node::getChildren(int flags, ChildrenInfo& childrenInfo) {
 }   // namespace ns_hkbScriptGenerator_getChildren
 
 // @f4 0x141ef2e60
-namespace ns_hkbScriptGenerator_isValid {
 extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 
 uint8_t hkbScriptGenerator_isValid(int64_t self,uint64_t character,uint64_t errorString)
@@ -134,7 +133,6 @@ uint8_t hkbScriptGenerator_isValid(int64_t self,uint64_t character,uint64_t erro
   }
   return 1;
 }
-}   // namespace ns_hkbScriptGenerator_isValid
 
 // @f4 0x141ef2ea0
 namespace ns_hkbScriptGenerator_cloneNode {
@@ -247,13 +245,11 @@ void hkbScriptGenerator_updateSync(Object3* apArg1, Object* apArg2)
 }   // namespace ns_hkbScriptGenerator_updateSync
 
 // @f4 0x141ef2f80
-namespace ns_hkbScriptGenerator_canRecycleOutput {
 // Constant affirmative answer for the interior-cell world location query.
 bool hkbScriptGenerator_canRecycleOutput()
 {
     return true;
 }
-}   // namespace ns_hkbScriptGenerator_canRecycleOutput
 
 // @f4 0x141ef3030
 namespace ns_hkbScriptGenerator_operator_new {
@@ -286,7 +282,6 @@ void hkbScriptGenerator_operator_new(unsigned long long value)
 }   // namespace ns_hkbScriptGenerator_operator_new
 
 // @f4 0x141ef3060
-namespace ns_hkbScriptGenerator_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -300,7 +295,6 @@ void hkbScriptGenerator_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbScriptGenerator_operator_delete
 
 // @f4 0x141ef30b0
 namespace ns_hkbScriptGenerator_scalar_deleting_dtor {

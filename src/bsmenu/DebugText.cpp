@@ -1116,7 +1116,6 @@ void DebugText_sPrintDataPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Clear
 
 // @f4 0x14211c900
-namespace ns_DFALL_NiTListItem_DebugTextData_Deallocate {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1132,7 +1131,6 @@ void DFALL_NiTListItem_DebugTextData_Deallocate(void*, void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_DFALL_NiTListItem_DebugTextData_Deallocate
 
 // @f4 0x14211c940
 namespace ns_NiTPointerListBase_DeleteItem_DebugTextData {
@@ -1488,7 +1486,6 @@ extern "C" uint64_t* BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_end(Sou
 }   // namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_end
 
 // @f4 0x142b15ba0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_DebugText {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1501,7 +1498,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_DebugText
 
 // @f4 0x142b15bf0
 namespace ns_init_DebugTextExtraData_ms_RTTI {

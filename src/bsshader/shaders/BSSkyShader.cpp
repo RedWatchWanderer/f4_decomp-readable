@@ -732,10 +732,8 @@ void BSSkyShader::ResetCloudTexcoordOffsets()
 }   // namespace ns_BSSkyShader_ResetCloudTexcoordOffsets
 
 // @f4 0x14287bc60
-namespace ns_BSSkyShader_GetTechniqueID {
 // Returns argument 1 unchanged.
 int BSSkyShader_GetTechniqueID(int value) { return value; }
-}   // namespace ns_BSSkyShader_GetTechniqueID
 
 // @f4 0x14287bc70
 namespace ns_BSSkyShader_GetTechniqueCount {
@@ -743,14 +741,12 @@ int BSSkyShader_GetTechniqueCount(void* self) { return 9; }
 }   // namespace ns_BSSkyShader_GetTechniqueCount
 
 // @f4 0x14287bc80
-namespace ns_BSSkyShader_lambda_d82c530f_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSSkyShader_lambda_d82c530f_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BSSkyShader_lambda_d82c530f_ctor
 
 // @f4 0x14287bc90
 namespace ns_BSSkyShader_lambda_d82c530f_operator_call {
@@ -766,7 +762,6 @@ bool BSSkyShader_lambda_d82c530f_operator_call(unsigned int* apValue, void** app
 }   // namespace ns_BSSkyShader_lambda_d82c530f_operator_call
 
 // @f4 0x14287bd20
-namespace ns_BSSkyShader_lambda_fdbdf0e6_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -776,7 +771,6 @@ bool BSSkyShader_lambda_fdbdf0e6_operator_call(void*, void** handle)
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_BSSkyShader_lambda_fdbdf0e6_operator_call
 
 // @f4 0x14287bd40
 namespace ns_BSSkyShader_lambda_fdbdf0e6_helper_func_cdecl {

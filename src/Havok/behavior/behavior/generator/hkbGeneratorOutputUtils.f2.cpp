@@ -205,7 +205,6 @@ void hkbGeneratorOutputUtils::normalizeTracksOnFraction(float weightSum, hkbGene
 }   // namespace ns_hkbGeneratorOutputUtils_normalizeTracksOnFraction
 
 // @f4 0x14188b800
-namespace ns_hkbGeneratorOutputUtils_isOutputPoseDense {
 bool hkbGeneratorOutputUtils_isOutputPoseDense(float* output, int count)
 {
     for (int index = 0; index < count; ++index)
@@ -215,7 +214,6 @@ bool hkbGeneratorOutputUtils_isOutputPoseDense(float* output, int count)
     }
     return true;
 }
-}   // namespace ns_hkbGeneratorOutputUtils_isOutputPoseDense
 
 // @f4 0x14188b830
 #pragma push_macro("g_vectorfConstants")

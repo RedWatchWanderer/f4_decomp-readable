@@ -1794,7 +1794,6 @@ uint32_t BSCRC32_CRC_BSStaticTriShapeDB_CpuBuffer_BSPackedCombinedGeomDataExtra(
 }   // namespace ns_BSCRC32_CRC_BSStaticTriShapeDB_CpuBuffer_BSPackedCombinedGeomDataExtra
 
 // @f4 0x142847d10
-namespace ns_BSCRC32_CRC_BSStaticTriShapeDB_CpuBuffer_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
 uint32_t BSCRC32_CRC_BSStaticTriShapeDB_CpuBuffer_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
@@ -1803,7 +1802,6 @@ uint32_t BSCRC32_CRC_BSStaticTriShapeDB_CpuBuffer_BSIntToType(uint64_t* source, 
     BSCRC32_GenerateCRC_uint64(&value, *source, scale);
     return value;
 }
-}   // namespace ns_BSCRC32_CRC_BSStaticTriShapeDB_CpuBuffer_BSIntToType
 
 // @f4 0x142847d30
 namespace ns_BSCRC32_CRC_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra {
@@ -3930,7 +3928,6 @@ bool BSTScatterTableKernel_SetAt_BSGraphics_TriShape_BSTScatterTableHeapAllocato
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSGraphics_TriShape_BSTScatterTableHeapAllocator
 
 // @f4 0x14284a0b0
-namespace ns_BSTScatterTableBase_SetAtImpl_BSStaticTriShapeDB_CpuBuffer_uint_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSStaticTriShapeDB(HashMap* map);
@@ -3944,7 +3941,6 @@ void BSTScatterTableBase_SetAtImpl_BSStaticTriShapeDB_CpuBuffer_uint_BSTScatterT
     while (!BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_BSStaticTriShapeDB(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSStaticTriShapeDB_CpuBuffer_uint_BSTScatterTableHeapAllocator
 
 // @f4 0x14284a140
 namespace ns_BSTScatterTableBase_SetAtImpl_BSGraphics_TriShape_uint_BSTScatterTableHeapAllocator {

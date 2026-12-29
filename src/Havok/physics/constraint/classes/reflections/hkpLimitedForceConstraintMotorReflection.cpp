@@ -7,17 +7,14 @@
 #include <cstdint>
 
 // @f4 0x141e12670
-namespace ns_hkpLimitedForceConstraintMotor_staticClass {
 extern unsigned char hkpLimitedForceConstraintMotorClass[];
 
 void* hkpLimitedForceConstraintMotor_staticClass()
 {
     return hkpLimitedForceConstraintMotorClass;
 }
-}   // namespace ns_hkpLimitedForceConstraintMotor_staticClass
 
 // @f4 0x142b13b70
-namespace ns_init_hkpLimitedForceConstraintMotorClass {
 extern unsigned char hkpLimitedForceConstraintMotorClass_Members[];
 extern unsigned char hkpConstraintMotorClass[];
 extern unsigned char hkpLimitedForceConstraintMotorClass[];
@@ -28,4 +25,3 @@ void init_hkpLimitedForceConstraintMotorClass()
 {
     hkClass_ctor(hkpLimitedForceConstraintMotorClass, "hkpLimitedForceConstraintMotor", hkpConstraintMotorClass, 32, 0, 0, 0, 0, hkpLimitedForceConstraintMotorClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpLimitedForceConstraintMotorClass

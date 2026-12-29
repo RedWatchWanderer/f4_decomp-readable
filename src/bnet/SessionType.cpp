@@ -4,7 +4,6 @@
 #include <utility>
 
 // @f4 0x1426de660
-namespace ns_bnet_SessionType_AccountScopeStringToEnum {
 extern "C" int bnet_impl_StringUtil_AsciiCaseCompare(void* self, const char* name);
 
 extern "C" const char str_basic[];
@@ -42,4 +41,3 @@ extern "C" int bnet_SessionType_AccountScopeStringToEnum(void* self)
     int r = bnet_impl_StringUtil_AsciiCaseCompare(self, str_anonymous_account) != 0;
     return r + 7;
 }
-}   // namespace ns_bnet_SessionType_AccountScopeStringToEnum

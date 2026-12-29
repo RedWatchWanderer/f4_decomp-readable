@@ -309,7 +309,6 @@ void* getVtablehkbCustomTestGeneratorAnnotatedTypes()
 }   // namespace ns_getVtablehkbCustomTestGeneratorAnnotatedTypes
 
 // @f4 0x141dedff0
-namespace ns_finishLoadedObjecthkbCustomTestGeneratorBoneTypes {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbCustomTestGeneratorBoneTypes_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -319,7 +318,6 @@ void finishLoadedObjecthkbCustomTestGeneratorBoneTypes(void* apThis)
 	if (apThis)
 		hkbCustomTestGeneratorBoneTypes_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbCustomTestGeneratorBoneTypes
 
 // @f4 0x141dee010
 namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorBoneTypes {
@@ -393,7 +391,6 @@ void* getVtablehkbCustomTestGeneratorComplexTypes()
 }   // namespace ns_getVtablehkbCustomTestGeneratorComplexTypes
 
 // @f4 0x141dee0b0
-namespace ns_finishLoadedObjecthkbCustomTestGeneratorHiddenTypes {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbCustomTestGeneratorHiddenTypes_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -403,7 +400,6 @@ void finishLoadedObjecthkbCustomTestGeneratorHiddenTypes(void* apThis)
 	if (apThis)
 		hkbCustomTestGeneratorHiddenTypes_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbCustomTestGeneratorHiddenTypes
 
 // @f4 0x141dee0d0
 namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorHiddenTypes {
@@ -524,7 +520,6 @@ void cleanupLoadedObjecthkbCustomTestGeneratorNestedTypesBase(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorNestedTypesBase
 
 // @f4 0x141dee1a0
-namespace ns_getVtablehkbCustomTestGeneratorNestedTypesBase {
 void hkbCustomTestGeneratorNestedTypesBase_ctor_hkFinishLoadedObjectFlag(void* out, uint32_t flags);
 
 void* getVtablehkbCustomTestGeneratorNestedTypesBase()
@@ -533,7 +528,6 @@ void* getVtablehkbCustomTestGeneratorNestedTypesBase()
     hkbCustomTestGeneratorNestedTypesBase_ctor_hkFinishLoadedObjectFlag(buffer, 0);
     return *(void**)buffer;
 }
-}   // namespace ns_getVtablehkbCustomTestGeneratorNestedTypesBase
 
 // @f4 0x141dee1d0
 namespace ns_finishLoadedObjecthkbCustomTestGeneratorSimpleTypes {
@@ -604,7 +598,6 @@ void init_hkbCustomTestGeneratorAnnotatedTypesTypeInfo()
 }   // namespace ns_init_hkbCustomTestGeneratorAnnotatedTypesTypeInfo
 
 // @f4 0x142b03fb0
-namespace ns_init_hkbCustomTestGeneratorBoneTypesClass {
 extern unsigned char hkbCustomTestGeneratorBoneTypesClass_Members[];
 extern unsigned char hkbCustomTestGeneratorBoneTypesClass[];
 extern unsigned char hkbCustomTestGeneratorNestedTypesClass[];
@@ -615,7 +608,6 @@ void init_hkbCustomTestGeneratorBoneTypesClass()
 {
     hkClass_ctor(hkbCustomTestGeneratorBoneTypesClass, "hkbCustomTestGeneratorBoneTypes", hkbCustomTestGeneratorNestedTypesClass, 1472, 0, 0, 0, 0, hkbCustomTestGeneratorBoneTypesClass_Members, 14, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbCustomTestGeneratorBoneTypesClass
 
 // @f4 0x142b04020
 namespace ns_init_hkbCustomTestGeneratorBoneTypesTypeInfo {
@@ -672,7 +664,6 @@ void init_hkbCustomTestGeneratorComplexTypesClass()
 }   // namespace ns_init_hkbCustomTestGeneratorComplexTypesClass
 
 // @f4 0x142b04160
-namespace ns_init_hkbCustomTestGeneratorComplexTypesClass_Members {
 extern void* hkbCustomTestGeneratorComplexTypesCustomEnumEnum;
 extern void* hkbCustomTestGeneratorComplexTypesCustomFlagEnum;
 extern void* hkbCustomTestGeneratorComplexTypesClass_Members_4_m_enum;
@@ -728,7 +719,6 @@ void* init_hkbCustomTestGeneratorComplexTypesClass_Members()
     hkbCustomTestGeneratorComplexTypesClass_Members_27_m_enum = hkbCustomTestGeneratorComplexTypesCustomFlagEnum;
     return hkbCustomTestGeneratorComplexTypesCustomFlagEnum;
 }
-}   // namespace ns_init_hkbCustomTestGeneratorComplexTypesClass_Members
 
 // @f4 0x142b04220
 namespace ns_init_hkbCustomTestGeneratorComplexTypesTypeInfo {
@@ -797,7 +787,6 @@ void init_hkbCustomTestGeneratorHiddenTypesTypeInfo()
 }   // namespace ns_init_hkbCustomTestGeneratorHiddenTypesTypeInfo
 
 // @f4 0x142b04350
-namespace ns_init_hkbCustomTestGeneratorNestedTypesBaseClass {
 extern unsigned char hkbCustomTestGeneratorNestedTypesBaseClass_Members[];
 extern unsigned char hkbCustomTestGeneratorComplexTypesClass[];
 extern unsigned char hkbCustomTestGeneratorNestedTypesBaseClass[];
@@ -808,7 +797,6 @@ void init_hkbCustomTestGeneratorNestedTypesBaseClass()
 {
     hkClass_ctor(hkbCustomTestGeneratorNestedTypesBaseClass, "hkbCustomTestGeneratorNestedTypesBase", hkbCustomTestGeneratorComplexTypesClass, 704, 0, 0, 0, 0, hkbCustomTestGeneratorNestedTypesBaseClass_Members, 23, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbCustomTestGeneratorNestedTypesBaseClass
 
 // @f4 0x142b043c0
 namespace ns_init_hkbCustomTestGeneratorNestedTypesBaseTypeInfo {
@@ -873,7 +861,6 @@ void init_hkbCustomTestGeneratorNestedTypesTypeInfo()
 }   // namespace ns_init_hkbCustomTestGeneratorNestedTypesTypeInfo
 
 // @f4 0x142b044f0
-namespace ns_init_hkbCustomTestGeneratorSimpleTypesClass {
 extern unsigned char hkbCustomTestGeneratorSimpleTypesClass_Members[];
 extern unsigned char hkbCustomTestGeneratorSimpleTypes_Default[];
 extern unsigned char hkbCustomTestGeneratorHiddenTypesClass[];
@@ -885,7 +872,6 @@ void init_hkbCustomTestGeneratorSimpleTypesClass()
 {
     hkClass_ctor(hkbCustomTestGeneratorSimpleTypesClass, "hkbCustomTestGeneratorSimpleTypes", hkbCustomTestGeneratorHiddenTypesClass, 256, 0, 0, 0, 0, hkbCustomTestGeneratorSimpleTypesClass_Members, 29, hkbCustomTestGeneratorSimpleTypes_Default, 0, 0, 0);
 }
-}   // namespace ns_init_hkbCustomTestGeneratorSimpleTypesClass
 
 // @f4 0x142b04560
 namespace ns_init_hkbCustomTestGeneratorSimpleTypesTypeInfo {

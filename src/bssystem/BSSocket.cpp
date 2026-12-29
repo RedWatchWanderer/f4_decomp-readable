@@ -36,12 +36,10 @@ void BSSocket_KillSDM(void)
 }   // namespace ns_BSSocket_KillSDM
 
 // @f4 0x141b670f0
-namespace ns_BSSocket_QValid {
 // src: REASONED compares an unsigned field with the requested or fixed value.
 bool QwordAt8DiffersWithFFFFFFFFFFFFFFFF(const uint64_t* fields) {
     return fields[1] != 0xffffffffffffffff;
 }
-}   // namespace ns_BSSocket_QValid
 
 // @f4 0x141b67100
 namespace ns_BSSocket_Disconnect {
@@ -130,7 +128,6 @@ int* BSSocket_Receive(Connection* self, int* result, char* buffer, size_t length
 }   // namespace ns_BSSocket_Receive
 
 // @f4 0x141b67210
-namespace ns_BSSocket_Disconnect_uint64 {
 extern "C" __declspec(dllimport) int __stdcall shutdown(unsigned long long socket, int how);
 extern "C" __declspec(dllimport) int __stdcall WSAGetLastError();
 
@@ -140,7 +137,6 @@ int BSSocket_Disconnect_uint64(unsigned long long socket)
     shutdown(socket, 2);
     return WSAGetLastError();
 }
-}   // namespace ns_BSSocket_Disconnect_uint64
 
 // @f4 0x141b67230
 namespace ns_BSSocket_ctor {

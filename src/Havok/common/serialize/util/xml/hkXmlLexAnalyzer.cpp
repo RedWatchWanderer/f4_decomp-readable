@@ -568,12 +568,10 @@ hkXmlLexAnalyzer::Token hkXmlLexAnalyzer::_lexQuotedString()
 }   // namespace ns_hkXmlLexAnalyzer_lexQuotedString
 
 // @f4 0x1419ec040
-namespace ns_hkXmlLexAnalyzer_handleError {
 // _handleError reports a lexical error token to the caller.
 int hkXmlLexAnalyzer_handleError(char const* desc) {
     return 12;
 }
-}   // namespace ns_hkXmlLexAnalyzer_handleError
 
 // @f4 0x1419ec050
 namespace ns_hkXmlLexAnalyzer_lexIdentifier {
@@ -776,7 +774,6 @@ hkXmlLexAnalyzer::Token hkXmlLexAnalyzer::_lexWhiteSpace()
 }   // namespace ns_hkXmlLexAnalyzer_lexWhiteSpace
 
 // @f4 0x1419ec170
-namespace ns_hkXmlLexAnalyzer_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -790,7 +787,6 @@ void hkXmlLexAnalyzer_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkXmlLexAnalyzer_operator_delete
 
 // @f4 0x1419ec1c0
 namespace ns_hkXmlLexAnalyzer_scalar_deleting_dtor {
@@ -837,7 +833,6 @@ Object* hkXmlLexAnalyzer_scalar_deleting_dtor(Object* self, int flags)
 }   // namespace ns_hkXmlLexAnalyzer_scalar_deleting_dtor
 
 // @f4 0x1419ec240
-namespace ns_hkParserBuffer_getChar {
 extern void hkParserBuffer_read(uint64_t, uint64_t);
 
 char hkParserBuffer_getChar(int64_t self)
@@ -851,7 +846,6 @@ char hkParserBuffer_getChar(int64_t self)
   }
   return pos;
 }
-}   // namespace ns_hkParserBuffer_getChar
 
 // @f4 0x1419ec2c0
 namespace ns_hkParserBuffer_nextChar {

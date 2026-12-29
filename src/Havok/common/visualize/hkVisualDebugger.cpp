@@ -984,7 +984,6 @@ void hkServerProcessHandler_operator_new(unsigned long long value)
 }   // namespace ns_hkServerProcessHandler_operator_new
 
 // @f4 0x1419c7200
-namespace ns_hkVisualDebugger_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -998,7 +997,6 @@ void hkVisualDebugger_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkVisualDebugger_operator_delete
 
 // @f4 0x1419c72c0
 namespace ns_hkVisualDebugger_scalar_deleting_dtor {
@@ -1898,7 +1896,6 @@ hkVisualDebuggerTrackedObject& hkArray<hkVisualDebuggerTrackedObject, hkContaine
 }   // namespace ns_hkArray_hkVisualDebuggerTrackedObject_hkContainerHeapAllocator_expandOne
 
 // @f4 0x1419c7c00
-namespace ns_hkStopwatch_getElapsedSeconds {
 extern uint64_t hkStopwatch_getTickCounter(void);
 extern uint64_t hkStopwatch_getTicksPerSecond(void);
 extern void hkStopwatch_divide64(uint64_t, uint64_t);
@@ -1918,7 +1915,6 @@ void hkStopwatch_getElapsedSeconds(int64_t *self)
   hkStopwatch_divide64((uint64_t)(value3), (uint64_t)(ticksPerSecond));
   return;
 }
-}   // namespace ns_hkStopwatch_getElapsedSeconds
 
 // @f4 0x1419c7c40
 namespace ns_hkStopwatch_getElapsedTicks {
@@ -2192,7 +2188,6 @@ void hkArrayBase<hkStringPtr>::removeAtAndCopy(int index)
 }   // namespace ns_hkArrayBase_hkStringPtr_removeAtAndCopy
 
 // @f4 0x1419c8110
-namespace ns_hkStopwatch_start {
 extern uint64_t hkStopwatch_getTickCounter(void);
 
 void hkStopwatch_start(uint64_t *self)
@@ -2205,7 +2200,6 @@ void hkStopwatch_start(uint64_t *self)
   self[2] = tickCounter;
   return;
 }
-}   // namespace ns_hkStopwatch_start
 
 // @f4 0x1419c8130
 namespace ns_hkStopwatch_stop {

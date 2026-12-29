@@ -43,7 +43,6 @@ struct Ref{virtual void v0();virtual void DeleteThis();long count;Ref* NiBoolTim
 }   // namespace ns_NiPSysModifierBoolCtlr_LinkObject
 
 // @f4 0x141c80910
-namespace ns_NiPSysModifierBoolCtlr_RegisterStreamables {
 void NiPSysModifierCtlr_RegisterStreamables();
 
 void NiPSysModifierBoolCtlr_RegisterStreamables(void)
@@ -51,7 +50,6 @@ void NiPSysModifierBoolCtlr_RegisterStreamables(void)
     NiPSysModifierCtlr_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysModifierBoolCtlr_RegisterStreamables
 
 // @f4 0x141c80920
 namespace ns_NiPSysModifierBoolCtlr_SaveBinary {
@@ -65,7 +63,6 @@ void NiPSysModifierBoolCtlr_SaveBinary(void)
 }   // namespace ns_NiPSysModifierBoolCtlr_SaveBinary
 
 // @f4 0x141c80930
-namespace ns_NiPSysModifierBoolCtlr_IsEqual {
 void NiPSysModifierCtlr_IsEqual();
 
 void NiPSysModifierBoolCtlr_IsEqual(void)
@@ -73,7 +70,6 @@ void NiPSysModifierBoolCtlr_IsEqual(void)
     NiPSysModifierCtlr_IsEqual();
     return;
 }
-}   // namespace ns_NiPSysModifierBoolCtlr_IsEqual
 
 // @f4 0x141c80940
 namespace ns_NiPSysModifierBoolCtlr_Update {
@@ -321,7 +317,6 @@ void Object::NiPSysModifierBoolCtlr_InterpolatorIsCorrectType(Inner* a_object)
 }   // namespace ns_NiPSysModifierBoolCtlr_InterpolatorIsCorrectType
 
 // @f4 0x141c80bd0
-namespace ns_NiPSysModifierBoolCtlr_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -341,7 +336,6 @@ void* NiPSysModifierBoolCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysModifierBoolCtlr_scalar_deleting_dtor
 
 // @f4 0x141c80c30
 namespace ns_NiPSysModifierBoolCtlr_GetRTTI {

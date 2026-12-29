@@ -163,7 +163,6 @@ void Object::BGSMod_Property_Mod_Set(const char* string, uint32_t type)
 }   // namespace ns_BGSMod_Property_Mod_Set
 
 // @f4 0x1402fbe50
-namespace ns_BGSMod_Property_Mod_GetPairForm {
 #ifdef __clang__
 // ModValues stores the resolved TESForm pointer in an equipment pair.
 extern void* TESForm_GetFormByNumericID(unsigned int value)
@@ -178,7 +177,6 @@ unsigned int BGSMod_Property_Mod_GetPairForm(const unsigned int* value)
 {
     return TESForm_GetFormByNumericID(*value);
 }
-}   // namespace ns_BGSMod_Property_Mod_GetPairForm
 
 // @f4 0x1402fbf80
 namespace ns_BGSMod_Property_Mod_Save {

@@ -10,11 +10,9 @@
 #include <math.h>
 
 // @f4 0x1428a3cc0
-namespace ns_Umbra_ImpTome_getBase {
 void* Umbra_ImpTome_getBase(void* self) {
     return self;
 }
-}   // namespace ns_Umbra_ImpTome_getBase
 
 // @f4 0x1428a3d60
 namespace ns_Umbra_ImpTome_getCRC32 {
@@ -400,12 +398,10 @@ uint32_t Flags::Umbra_ImpTome_getObjectListCountWidth() const
 }   // namespace ns_Umbra_ImpTome_getObjectListCountWidth
 
 // @f4 0x1428a4580
-namespace ns_Umbra_ImpTome_getObjectListElemWidth {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskDwordAt54By1F(const uint32_t* fields) {
     return static_cast<uint32_t>(fields[21]) & 0x1f;
 }
-}   // namespace ns_Umbra_ImpTome_getObjectListElemWidth
 
 // @f4 0x1428a4590
 namespace ns_Umbra_ImpTome_getObjectListTotalWidth {
@@ -544,12 +540,10 @@ void* Umbra_ImpTome_getTreeMin(Self* self) {
 }   // namespace ns_Umbra_ImpTome_getTreeMin
 
 // @f4 0x1428a4dc0
-namespace ns_Umbra_ImpTome_getTreeNodeCount {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t ShiftRightDwordAt2CBy5(const uint32_t* fields) {
     return static_cast<uint32_t>(fields[11]) >> 0x5;
 }
-}   // namespace ns_Umbra_ImpTome_getTreeNodeCount
 
 // @f4 0x1428a4dd0
 namespace ns_Umbra_ImpTome_getUserIDCount {
@@ -637,20 +631,16 @@ char* Umbra_ImpTome_getUserIDs(Object* object)
 }   // namespace ns_Umbra_ImpTome_getUserIDs
 
 // @f4 0x1428a4e80
-namespace ns_Umbra_ImpTome_getVersionMagic {
 int Umbra_ImpTome_getVersionMagic(int* self)
 {
     return *self;
 }
-}   // namespace ns_Umbra_ImpTome_getVersionMagic
 
 // @f4 0x1428a4e90
-namespace ns_Umbra_ImpTome_hasObjectDepthmaps {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskDwordAt10By1(const uint32_t* fields) {
     return static_cast<uint32_t>(fields[4]) & 0x1;
 }
-}   // namespace ns_Umbra_ImpTome_hasObjectDepthmaps
 
 // @f4 0x1428e3bd0
 namespace ns_Umbra_ImpTome_computeCRC32 {
@@ -927,13 +917,11 @@ Desc Unk::Umbra_ImpTome_getTreeData() {
 }   // namespace ns_Umbra_ImpTome_getTreeData
 
 // @f4 0x1429049f0
-namespace ns_Umbra_ImpTome_getTileBase {
 // Returns the pointer it is given (identity).
 void* Umbra_ImpTome_getTileBase(void* object)
 {
     return object;
 }
-}   // namespace ns_Umbra_ImpTome_getTileBase
 
 // @f4 0x142904a00
 namespace ns_Umbra_ImpTome_getTilePaths {

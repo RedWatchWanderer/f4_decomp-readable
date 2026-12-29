@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x141df13a0
-namespace ns_finishLoadedObjectBSGetTimeStepModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSGetTimeStepModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +12,6 @@ void finishLoadedObjectBSGetTimeStepModifier(void* apThis)
 	if (apThis)
 		BSGetTimeStepModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSGetTimeStepModifier
 
 // @f4 0x141df13c0
 namespace ns_cleanupLoadedObjectBSGetTimeStepModifier {
@@ -52,7 +50,6 @@ void* getVtableBSGetTimeStepModifier()
 }   // namespace ns_getVtableBSGetTimeStepModifier
 
 // @f4 0x142b071d0
-namespace ns_init_BSGetTimeStepModifierClass {
 extern unsigned char BSGetTimeStepModifierClass_Members[];
 extern unsigned char BSGetTimeStepModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -64,10 +61,8 @@ void init_BSGetTimeStepModifierClass()
 {
     hkClass_ctor(BSGetTimeStepModifierClass, "BSGetTimeStepModifier", hkbModifierClass, 96, 0, 0, 0, 0, BSGetTimeStepModifierClass_Members, 1, BSGetTimeStepModifier_Default, 0, 0, 0);
 }
-}   // namespace ns_init_BSGetTimeStepModifierClass
 
 // @f4 0x142b07240
-namespace ns_init_BSGetTimeStepModifierTypeInfo {
 extern const char* BSGetTimeStepModifierTypeInfo;
 extern const char* BSGetTimeStepModifierTypeInfo_m_scopedName;
 extern void* BSGetTimeStepModifierTypeInfo_m_finishLoadedObjectFunction;
@@ -88,4 +83,3 @@ void init_BSGetTimeStepModifierTypeInfo()
 	BSGetTimeStepModifierTypeInfo_m_vtable = pType;
 	BSGetTimeStepModifierTypeInfo_m_size = 0x60;
 }
-}   // namespace ns_init_BSGetTimeStepModifierTypeInfo

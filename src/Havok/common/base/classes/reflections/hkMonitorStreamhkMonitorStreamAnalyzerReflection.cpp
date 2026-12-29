@@ -22,7 +22,6 @@ void finishLoadedObjecthkMonitorStreamColorTableColorPair(void* object)
 }   // namespace ns_finishLoadedObjecthkMonitorStreamColorTableColorPair
 
 // @f4 0x141aa91b0
-namespace ns_cleanupLoadedObjecthkMonitorStreamColorTableColorPair {
 void hkStringPtr_dtor();
 
 void cleanupLoadedObjecthkMonitorStreamColorTableColorPair(void)
@@ -30,7 +29,6 @@ void cleanupLoadedObjecthkMonitorStreamColorTableColorPair(void)
     hkStringPtr_dtor();
     return;
 }
-}   // namespace ns_cleanupLoadedObjecthkMonitorStreamColorTableColorPair
 
 // @f4 0x141aa91c0
 namespace ns_finishLoadedObjecthkMonitorStreamColorTable {
@@ -62,14 +60,12 @@ void cleanupLoadedObjecthkMonitorStreamColorTable(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkMonitorStreamColorTable
 
 // @f4 0x141aa91f0
-namespace ns_getVtablehkMonitorStreamColorTable {
 extern unsigned char hkMonitorStreamColorTable_vftable[];
 
 void* getVtablehkMonitorStreamColorTable()
 {
     return hkMonitorStreamColorTable_vftable;
 }
-}   // namespace ns_getVtablehkMonitorStreamColorTable
 
 // @f4 0x141aa9200
 namespace ns_finishLoadedObjecthkMonitorStreamFrameInfo {
@@ -83,7 +79,6 @@ void finishLoadedObjecthkMonitorStreamFrameInfo(void* obj) {
 }   // namespace ns_finishLoadedObjecthkMonitorStreamFrameInfo
 
 // @f4 0x141aa9220
-namespace ns_cleanupLoadedObjecthkMonitorStreamFrameInfo {
 void hkStringPtr_dtor();
 
 void cleanupLoadedObjecthkMonitorStreamFrameInfo(void)
@@ -91,7 +86,6 @@ void cleanupLoadedObjecthkMonitorStreamFrameInfo(void)
     hkStringPtr_dtor();
     return;
 }
-}   // namespace ns_cleanupLoadedObjecthkMonitorStreamFrameInfo
 
 // @f4 0x141aa9230
 namespace ns_finishLoadedObjecthkMonitorStreamStringMapStringMap {
@@ -123,7 +117,6 @@ void cleanupLoadedObjecthkMonitorStreamStringMapStringMap(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkMonitorStreamStringMapStringMap
 
 // @f4 0x141aa9260
-namespace ns_finishLoadedObjecthkMonitorStreamStringMap {
 void hkMonitorStreamStringMap_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkMonitorStreamStringMap(void* object)
@@ -131,7 +124,6 @@ void finishLoadedObjecthkMonitorStreamStringMap(void* object)
     if (object != 0)
         hkMonitorStreamStringMap_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthkMonitorStreamStringMap
 
 // @f4 0x141aa9280
 namespace ns_cleanupLoadedObjecthkMonitorStreamStringMap {
@@ -184,7 +176,6 @@ template void hkArrayUtil::destruct<hkMonitorStreamColorTable::ColorPair>(hkMoni
 }   // namespace ns_hkArrayUtil_destruct_hkMonitorStreamColorTable_ColorPair
 
 // @f4 0x141aa9300
-namespace ns_hkMonitorStreamColorTable_ColorPair_ctor_hkFinishLoadedObjectFlag {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
 void* hkMonitorStreamColorTable_ColorPair_ctor_hkFinishLoadedObjectFlag(void* apArg1)
@@ -192,7 +183,6 @@ void* hkMonitorStreamColorTable_ColorPair_ctor_hkFinishLoadedObjectFlag(void* ap
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkMonitorStreamColorTable_ColorPair_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141aa9330
 namespace ns_hkMonitorStreamFrameInfo_ctor_hkFinishLoadedObjectFlag {
@@ -236,7 +226,6 @@ void hkMonitorStreamColorTable_ColorPair_operator_delete(void* p, uint64_t __for
 }   // namespace ns_hkMonitorStreamColorTable_ColorPair_operator_delete
 
 // @f4 0x141aa9500
-namespace ns_hkMonitorStreamColorTable_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -250,7 +239,6 @@ void hkMonitorStreamColorTable_operator_delete(GameObject* object, uint64_t inde
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkMonitorStreamColorTable_operator_delete
 
 // @f4 0x141aa9550
 namespace ns_hkMonitorStreamStringMap_operator_delete {
@@ -482,7 +470,6 @@ void init_hkMonitorStreamColorTableClass()
 }   // namespace ns_init_hkMonitorStreamColorTableClass
 
 // @f4 0x142aea240
-namespace ns_init_hkMonitorStreamColorTableColorPairClass {
 extern unsigned char hkMonitorStreamColorTable_ColorPairClass_Members[];
 extern unsigned char hkMonitorStreamColorTableColorPairClass[];
 
@@ -492,7 +479,6 @@ void init_hkMonitorStreamColorTableColorPairClass()
 {
     hkClass_ctor(hkMonitorStreamColorTableColorPairClass, "hkMonitorStreamColorTableColorPair", 0, 16, 0, 0, 0, 0, hkMonitorStreamColorTable_ColorPairClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkMonitorStreamColorTableColorPairClass
 
 // @f4 0x142aea2a0
 namespace ns_init_hkMonitorStreamColorTableTypeInfo {
@@ -541,7 +527,6 @@ void init_hkMonitorStreamFrameInfoClass()
 }   // namespace ns_init_hkMonitorStreamFrameInfoClass
 
 // @f4 0x142aea370
-namespace ns_init_hkMonitorStreamFrameInfoClass_Members {
 extern uint64_t hkMonitorStreamFrameInfoAbsoluteTimeCounterEnum;
 extern uint64_t hkMonitorStreamFrameInfoClass_Members_3_m_enum;
 
@@ -549,7 +534,6 @@ void init_hkMonitorStreamFrameInfoClass_Members()
 {
     hkMonitorStreamFrameInfoClass_Members_3_m_enum = hkMonitorStreamFrameInfoAbsoluteTimeCounterEnum;
 }
-}   // namespace ns_init_hkMonitorStreamFrameInfoClass_Members
 
 // @f4 0x142aea380
 namespace ns_init_hkMonitorStreamStringMapClass {
@@ -565,7 +549,6 @@ void init_hkMonitorStreamStringMapClass()
 }   // namespace ns_init_hkMonitorStreamStringMapClass
 
 // @f4 0x142aea3e0
-namespace ns_init_hkMonitorStreamStringMapStringMapClass {
 extern unsigned char hkMonitorStreamStringMap_StringMapClass_Members[];
 extern unsigned char hkMonitorStreamStringMapStringMapClass[];
 
@@ -575,4 +558,3 @@ void init_hkMonitorStreamStringMapStringMapClass()
 {
     hkClass_ctor(hkMonitorStreamStringMapStringMapClass, "hkMonitorStreamStringMapStringMap", 0, 16, 0, 0, 0, 0, hkMonitorStreamStringMap_StringMapClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkMonitorStreamStringMapStringMapClass

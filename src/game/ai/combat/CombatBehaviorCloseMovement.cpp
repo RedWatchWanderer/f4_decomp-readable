@@ -3568,7 +3568,6 @@ void EntryStack::CombatBehaviorStack_Deallocate_CombatBehaviorFallbackToRanged()
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorFallbackToRanged
 
 // @f4 0x1410fe080
-namespace ns_Find_lambda_119978a5 {
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindWordKeyAt8Stride18FromIndex(const BSTArrayHeapAllocator* entries, const uint16_t* key, uint32_t start) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -3581,7 +3580,6 @@ uint32_t FindWordKeyAt8Stride18FromIndex(const BSTArrayHeapAllocator* entries, c
     }
     return result;
 }
-}   // namespace ns_Find_lambda_119978a5
 
 // @f4 0x1410fe0d0
 namespace ns_Find_lambda_576eb1d8 {
@@ -6701,7 +6699,6 @@ void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorC
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextCloseMovement
 
 // @f4 0x141100530
-namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorChildSelector_ConditionalChildSelector {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6726,7 +6723,6 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector
 {
     CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorChildSelector_ConditionalChildSelector
 
 // @f4 0x141100560
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircleDistant_Abort {
@@ -8172,7 +8168,6 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorFallbackToRang
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorFallbackToRanged
 
 // @f4 0x1411024d0
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_GetClassType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorMovementIdle;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorMovementIdle[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -8189,7 +8184,6 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_GetClassType()
     }
     return CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorMovementIdle;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_GetClassType
 
 // @f4 0x141102530
 namespace ns_CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyRetreat {
@@ -8620,7 +8614,6 @@ void* CombatPathT_GetPathDestination_CombatBehaviorCloseMovement(uint8_t* obj, u
 }   // namespace ns_CombatPathT_GetPathDestination_CombatBehaviorCloseMovement
 
 // @f4 0x141103850
-namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat {
 extern int CombatPathDestinationNone_GetClassType_local_static_guard;
 extern int CombatPathDestinationNone_GetClassType_uiclassType;
 int CombatObjectBase_GenerateClassType(const char*);
@@ -8640,7 +8633,6 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat
 
 // @f4 0x1411038c0
 namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat {
@@ -9106,7 +9098,6 @@ void* CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyRetreat(uint8_
 }   // namespace ns_CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyRetreat
 
 // @f4 0x141103d60
-namespace ns_CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorContextCloseMovement {
 extern int CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextCloseMovement;
 extern unsigned char CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextCloseMovement[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -9123,7 +9114,6 @@ void* CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorContextCloseMoveme
     }
     return CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextCloseMovement;
 }
-}   // namespace ns_CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorContextCloseMovement
 
 // @f4 0x141103dc0
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorChildSelector_ConditionalChildSelector {
@@ -11864,12 +11854,10 @@ void CombatPathT_SetupRequest_CombatSharedPathT_CombatPath_CombatPathRequestGene
 }   // namespace ns_CombatPathT_SetupRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat
 
 // @f4 0x1411059d0
-namespace ns_CombatPathT_SetupRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat {
 // Does nothing (an empty override or callback).
 void CombatPathT_SetupRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat()
 {
 }
-}   // namespace ns_CombatPathT_SetupRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat
 
 // @f4 0x1411059e0
 namespace ns_CombatPathT_SetupRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat {
@@ -12355,7 +12343,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorCloseMovement
 
 // @f4 0x142abcf30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorCloseMovement {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorCloseMovement();
 
@@ -12363,7 +12350,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehavio
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorCloseMovement);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorCloseMovement
 
 // @f4 0x142abcf40
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorCloseMovement {
@@ -12575,13 +12561,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorCloseMovement
 
 // @f4 0x142bebec0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorCloseMovement {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorCloseMovement()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorCloseMovement
 
 // @f4 0x142bebed0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorCloseMovement {

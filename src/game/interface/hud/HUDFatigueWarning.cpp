@@ -323,7 +323,6 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_DisplayFatigueWarningEvent(Laz
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
 // @f4 0x140a350f0
-namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_DisplayFatigueWarningEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
@@ -341,7 +340,6 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_DisplayFatigueWarningEvent(LazyArgum
         BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent = BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DisplayFatigueWarningEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_DisplayFatigueWarningEvent
 
 // @f4 0x140a35120
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_DisplayFatigueWarningEvent {
@@ -1564,7 +1562,6 @@ void BSTValueEventSink_DisplayFatigueWarningEvent_OnEventReceived(ValueEventSink
 }   // namespace ns_BSTValueEventSink_DisplayFatigueWarningEvent_OnEventReceived
 
 // @f4 0x140a36600
-namespace ns_BSTValueEventSink_DisplayFatigueWarningEvent_ProcessEvent {
 void BSTValueEventSink_DisplayFatigueWarningEvent_OnEventReceived();
 
 int BSTValueEventSink_DisplayFatigueWarningEvent_ProcessEvent()
@@ -1572,7 +1569,6 @@ int BSTValueEventSink_DisplayFatigueWarningEvent_ProcessEvent()
     BSTValueEventSink_DisplayFatigueWarningEvent_OnEventReceived();
     return 0;
 }
-}   // namespace ns_BSTValueEventSink_DisplayFatigueWarningEvent_ProcessEvent
 
 // @f4 0x140a36610
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_DisplayFatigueWarningEvent {
@@ -1922,7 +1918,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFatigueWarn
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFatigueWarning
 
 // @f4 0x142a7a3d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDFatigueWarning {
 extern unsigned char EmptyIdentifierSC_HUDFatigueWarning[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1930,7 +1925,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDFatigueWarning()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDFatigueWarning, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDFatigueWarning
 
 // @f4 0x142bc8c50
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDFatigueWarning {

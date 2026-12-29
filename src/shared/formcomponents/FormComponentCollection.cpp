@@ -8,7 +8,6 @@
 #include "shared/TESModel.h"
 
 // @f4 0x140147480
-namespace ns_FormComponentCollection_ctor {
 extern "C" {
     void memset_2(void* dest, const void* src, size_t count);
 }
@@ -17,15 +16,12 @@ void* FormComponentCollection_ctor(void* self) {
     memset(self, 0, 0x170);
     return self;
 }
-}   // namespace ns_FormComponentCollection_ctor
 
 // @f4 0x1401474b0
-namespace ns_FormComponentCollection_dtor {
 // Does nothing (an empty override or callback).
 void FormComponentCollection_dtor()
 {
 }
-}   // namespace ns_FormComponentCollection_dtor
 
 // @f4 0x1401474c0
 namespace ns_FormComponentCollection_InitFormComponentArray {

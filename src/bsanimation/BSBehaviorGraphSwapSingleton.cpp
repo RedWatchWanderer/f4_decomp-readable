@@ -2210,7 +2210,6 @@ void* hkMemoryAllocator_bufAlloc_int(Object* object, int& value)
 }   // namespace ns_hkMemoryAllocator_bufAlloc_int
 
 // @f4 0x1416f76e0
-namespace ns_BSTArray_ctor_hkbBehaviorGraph {
 void BSTArrayBase_ctor(void*);
 
 void* BSTArray_ctor_hkbBehaviorGraph(void* apArg1)
@@ -2219,7 +2218,6 @@ void* BSTArray_ctor_hkbBehaviorGraph(void* apArg1)
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x28);
     return apArg1;
 }
-}   // namespace ns_BSTArray_ctor_hkbBehaviorGraph
 
 // @f4 0x1416f7710
 namespace ns_BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_ctor {
@@ -3695,7 +3693,6 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
 }   // namespace ns_hkRefPtr_SubGraphEventSymbolMap_dtor
 
 // @f4 0x1416f8d30
-namespace ns_hkRefPtr_SubGraphVariableSymbolMap_dtor {
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_SubGraphVariableSymbolMap_dtor(SharedObject** slot)
@@ -3713,7 +3710,6 @@ void hkRefPtr_SubGraphVariableSymbolMap_dtor(SharedObject** slot)
     }
     *slot = nullptr;
 }
-}   // namespace ns_hkRefPtr_SubGraphVariableSymbolMap_dtor
 
 // @f4 0x1416f8d90
 namespace ns_hkRefPtr_hkbStateMachine_dtor {
@@ -4436,7 +4432,6 @@ void* IBehaviorGraphSwapSingleton_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_IBehaviorGraphSwapSingleton_scalar_deleting_dtor
 
 // @f4 0x1416f9ac0
-namespace ns_IBehaviorGraphSymbolSwapSingleton_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void IBehaviorGraphSymbolSwapSingleton_dtor(void*, int);
@@ -4456,7 +4451,6 @@ void* IBehaviorGraphSymbolSwapSingleton_scalar_deleting_dtor(void* apArg1, int a
     }
     return apArg1;
 }
-}   // namespace ns_IBehaviorGraphSymbolSwapSingleton_scalar_deleting_dtor
 
 // @f4 0x1416f9b20
 namespace ns_SubGraphCharacterPropertySymbolMap_scalar_deleting_dtor {
@@ -6063,12 +6057,10 @@ Node* BSTScatterTableKernel_GetOccupied_hkbAnimationBindingWithTriggers(Node* cu
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_hkbAnimationBindingWithTriggers
 
 // @f4 0x1416fafc0
-namespace ns_GetPtr_hkbAnimationBindingWithTriggers {
 __int64 GetPtr_hkbAnimationBindingWithTriggers(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_GetPtr_hkbAnimationBindingWithTriggers
 
 // @f4 0x1416fafd0
 namespace ns_BSTHashMapBase_GetValue_BSTSmartPointer {
@@ -6672,13 +6664,11 @@ int AssignHavokReference(void* context, const LocalHkRefPtr& source, LocalHkRefP
 }   // namespace ns_DoNothingProcessPolicy_GlobalTransitionDataQueuePolicy_ProcessNow
 
 // @f4 0x1416fbd00
-namespace ns_CleanupQueue_QueueSize_GlobalTransitionDataQueuePolicy {
 // src: reasoned - constant getter
 int CleanupQueue_QueueSize_GlobalTransitionDataQueuePolicy()
 {
     return 0x40;
 }
-}   // namespace ns_CleanupQueue_QueueSize_GlobalTransitionDataQueuePolicy
 
 // @f4 0x1416fbd10
 namespace ns_DoNothingProcessPolicy_GlobalTransitionDataQueuePolicy_QueueSize {
@@ -7277,7 +7267,6 @@ void hkArray_clearAndDeallocate_hkbBehaviorGraph(hkArray<Element>* array)
 }   // namespace ns_hkArray_clearAndDeallocate_StateMachineInfo
 
 // @f4 0x1416fc620
-namespace ns_hkbSymbolIdMap_getExternal {
 int hkbSymbolIdMap_getExternal(int64_t self,int internal)
 {
   if (internal < 0) {
@@ -7285,7 +7274,6 @@ int hkbSymbolIdMap_getExternal(int64_t self,int internal)
   }
   return *(int *)(*(int64_t *)&((fields::hkbSymbolIdMap *)self)->m_internalToExternalMap_m_data + (int64_t)internal * 4);
 }
-}   // namespace ns_hkbSymbolIdMap_getExternal
 
 // @f4 0x1416fc640
 namespace ns_hkbBehaviorGraph_getExternalEventId {
@@ -7639,7 +7627,6 @@ void hkPointerMap_insert_int(unsigned __int64 auiArg0, unsigned int auiArg1, uns
 }   // namespace ns_hkPointerMap_insert_int
 
 // @f4 0x1416fc830
-namespace ns_hkPointerMap_hkbStateMachine_int_hkContainerHeapAllocator_insert {
 extern char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_insert_uint64(unsigned __int64, void*, unsigned __int64, unsigned __int64);
 
@@ -7647,7 +7634,6 @@ void hkPointerMap_hkbStateMachine_int_hkContainerHeapAllocator_insert(unsigned _
 {
 	hkMapBase_insert_uint64(auiArg0, hkContainerHeapAllocator_s_alloc, auiArg1, (int)((unsigned int)auiArg2));
 }
-}   // namespace ns_hkPointerMap_hkbStateMachine_int_hkContainerHeapAllocator_insert
 
 // @f4 0x1416fc850
 namespace ns_hkbStateMachine_isInTransition {

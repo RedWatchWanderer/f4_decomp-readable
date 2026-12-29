@@ -1680,13 +1680,11 @@ bool GameScript_HandleIsInventoryID(unsigned __int64 a_value)
 }   // namespace ns_GameScript_HandleIsInventoryID
 
 // @f4 0x1412e49f0
-namespace ns_GameScript_HandleIsActiveEffectID {
 // A 64-bit value whose top 16 bits carry a kind tag: whether the tag is 2.
 bool GameScript_HandleIsActiveEffectID(unsigned __int64 a_value)
 {
 	return (unsigned int)(a_value >> 48) == 2;
 }
-}   // namespace ns_GameScript_HandleIsActiveEffectID
 
 // @f4 0x1412e4a10
 namespace ns_GameScript_HandleIsInputEnableLayerID {
@@ -3217,7 +3215,6 @@ bool HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_bool_BG
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_bool_BGSGameScriptHandlePolicy
 
 // @f4 0x1412e6400
-namespace ns_BSTScatterTableBase_KillTable_uint64_uint {
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -3254,7 +3251,6 @@ void BSTScatterTableBase_KillTable_uint64_uint(PoolOwner* owner, void (*release)
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_uint64_uint
 
 // @f4 0x1412e64c0
 namespace ns_BSTScatterTableBase_KillTable_BGSGameScriptHandlePolicy {
@@ -4640,12 +4636,10 @@ __int64 GameScript_FindBaseObjVisitor_QFoundObj(const __int64* value)
 }   // namespace ns_GameScript_FindBaseObjVisitor_QFoundObj
 
 // @f4 0x1412e7d70
-namespace ns_GameScript_FindRefrObjVisitor_QFoundObj {
 __int64 GameScript_FindRefrObjVisitor_QFoundObj(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_GameScript_FindRefrObjVisitor_QFoundObj
 
 // @f4 0x1412e7d80
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_unsigned_int_QKey {
@@ -5394,7 +5388,6 @@ void init_bhkConvert_fBS2HkScaleSC_BGSGameScriptHandlePolicy()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSGameScriptHandlePolicy
 
 // @f4 0x142ad27a0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSGameScriptHandlePolicy {
 extern float DEG_15_BGSGameScriptHandlePolicy;
 extern float fMaxAngleToConsiderForwardC_BGSGameScriptHandlePolicy;
 
@@ -5402,7 +5395,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSGameScriptHandlePoli
 {
     fMaxAngleToConsiderForwardC_BGSGameScriptHandlePolicy = DEG_15_BGSGameScriptHandlePolicy;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSGameScriptHandlePolicy
 
 // @f4 0x142ad27c0
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSGameScriptHandlePolicy {
@@ -5675,14 +5667,12 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptHandlePolicy() { BSFix
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptHandlePolicy
 
 // @f4 0x142bf70b0
-namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptHandlePolicy {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sStateVarNameC_BGSGameScriptHandlePolicy;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptHandlePolicy() { BSFixedString_dtor(&sStateVarNameC_BGSGameScriptHandlePolicy); }
-}   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptHandlePolicy
 
 // @f4 0x142bf70c0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptHandlePolicy {

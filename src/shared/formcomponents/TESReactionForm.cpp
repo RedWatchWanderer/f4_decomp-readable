@@ -866,7 +866,6 @@ void List::TESReactionForm_RemoveReactionItem(void* key)
 }   // namespace ns_TESReactionForm_RemoveReactionItem
 
 // @f4 0x1401660f0
-namespace ns_BSSimpleList_GROUP_REACTION_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -889,7 +888,6 @@ void BSSimpleList_GROUP_REACTION_dtor(ListNode* list)
     }
     list->field_0 = 0;
 }
-}   // namespace ns_BSSimpleList_GROUP_REACTION_dtor
 
 // @f4 0x140166190
 namespace ns_BSSimpleList_GROUP_REACTION_scalar_deleting_dtor {

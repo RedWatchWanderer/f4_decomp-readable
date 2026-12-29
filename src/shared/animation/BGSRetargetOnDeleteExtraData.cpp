@@ -241,14 +241,12 @@ int ReturnZero()
 }   // namespace ns_NiObject_IsBhkNiCollisionObject
 
 // @f4 0x140037580
-namespace ns_NiObject_IsBhkRigidBody {
 // BGSRetargetOnDeleteExtraData virtual slot 23: returns zero. // src: RTTI (owner in pack.json)
 
 int ReturnZero()
 {
     return 0;
 }
-}   // namespace ns_NiObject_IsBhkRigidBody
 
 // @f4 0x140037590
 namespace ns_NiObject_IsDynamicTriShape {
@@ -334,7 +332,6 @@ uint32_t NiObject_IsNiTriBasedGeom(BGSRetargetOnDeleteExtraData* extraData)
 }   // namespace ns_NiObject_IsNiTriBasedGeom
 
 // @f4 0x140037610
-namespace ns_NiObject_IsNiTriShape {
 // Extra data that re-runs a retarget operation when it is removed.  src: RTTI (class key)
 struct BGSRetargetOnDeleteExtraData;
 
@@ -344,7 +341,6 @@ uint32_t NiObject_IsNiTriShape(BGSRetargetOnDeleteExtraData* extraData)
 {
     return 0;
 }
-}   // namespace ns_NiObject_IsNiTriShape
 
 // @f4 0x140037620
 namespace ns_NiObject_IsNode_BGSRetargetOnDeleteExtraData {
@@ -410,10 +406,8 @@ int NiObject_IsSwitchNode() { return 0; }
 }   // namespace ns_NiObject_IsSwitchNode
 
 // @f4 0x140037690
-namespace ns_NiObject_IsTriShape {
 // Returns zero.
 int NiObject_IsTriShape() { return 0; }
-}   // namespace ns_NiObject_IsTriShape
 
 // @f4 0x1400376a0
 namespace ns_NiObject_IsTriStrips {
@@ -492,7 +486,6 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRetargetOnDe
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRetargetOnDeleteExtraData
 
 // @f4 0x1429a22e0
-namespace ns_init_BGSRetargetOnDeleteExtraData_RetargetExtraName {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -507,7 +500,6 @@ void init_BGSRetargetOnDeleteExtraData_RetargetExtraName()
     BSFixedString_ctor_char(BGSRetargetOnDeleteExtraData_RetargetExtraName, "BGSRetargetOnDeleteExtra");
     atexit_atonexit(atexit_BGSRetargetOnDeleteExtraData_RetargetExtraName);
 }
-}   // namespace ns_init_BGSRetargetOnDeleteExtraData_RetargetExtraName
 
 // @f4 0x1429a2310
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSRetargetOnDeleteExtraData {

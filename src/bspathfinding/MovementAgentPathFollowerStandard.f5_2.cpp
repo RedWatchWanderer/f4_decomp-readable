@@ -63,8 +63,6 @@ int init_fPathEndIdlePickLocationDistanceMultS()
 }   // namespace ns_init_fPathEndIdlePickLocationDistanceMultS
 
 // @f4 0x142b3b2b0
-namespace ns_init_fTeleportNodeAngleToleranceSC {
 // src: PC_PDB_2019 0x142b3b2b0: fTeleportNodeAngleToleranceSC. One definition, two functions: its dynamic initializer 0x142b3b2b0 and its atexit
 // destructor 0x142c02a10.
 SettingT<INISettingCollection> fTeleportNodeAngleToleranceSC("fTeleportNodeAngleTolerance:Pathfinding", 5.0f);
-}   // namespace ns_init_fTeleportNodeAngleToleranceSC

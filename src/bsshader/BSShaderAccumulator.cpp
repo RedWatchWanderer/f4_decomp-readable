@@ -763,14 +763,12 @@ uint8_t BSShaderAccumulator_RegisterObject_Interface(uint64_t apAccumulator, uin
 }   // namespace ns_BSShaderAccumulator_RegisterObject_Interface
 
 // @f4 0x14282d6e0
-namespace ns_BSShaderAccumulator_RegisterObject_Frozen {
 // Same code as 0x1418d1c10 (matched). Original name unknown.
 
 bool BSShaderAccumulator_RegisterObject_Frozen()
 {
     return true;
 }
-}   // namespace ns_BSShaderAccumulator_RegisterObject_Frozen
 
 // @f4 0x14282d6f0
 namespace ns_BSShaderAccumulator_RegisterObject_ScreenSplatter {
@@ -1411,7 +1409,6 @@ bool BSShaderAccumulator::RegisterObject_OcclusionMap(
 }   // namespace ns_BSShaderAccumulator_RegisterObject_OcclusionMap
 
 // @f4 0x14282dc20
-namespace ns_BSShaderAccumulator_FinishAccumulating_Standard {
 void BSShaderAccumulator_FinishAccumulating_Standard_PreResolveDepth(void*);
 void BSShaderAccumulator_FinishAccumulating_Standard_PostResolveDepth(void*);
 
@@ -1420,7 +1417,6 @@ void BSShaderAccumulator_FinishAccumulating_Standard(void* apArg1)
     BSShaderAccumulator_FinishAccumulating_Standard_PreResolveDepth(apArg1);
     BSShaderAccumulator_FinishAccumulating_Standard_PostResolveDepth(apArg1);
 }
-}   // namespace ns_BSShaderAccumulator_FinishAccumulating_Standard
 
 // @f4 0x14282dc50
 namespace ns_BSShaderAccumulator_FinishAccumulatingPreResolveDepth {
@@ -2115,12 +2111,10 @@ void Owner::BSShaderAccumulator_FinishAccumulating_OcclusionMap()
 }   // namespace ns_BSShaderAccumulator_FinishAccumulating_OcclusionMap
 
 // @f4 0x14282e790
-namespace ns_BSShaderAccumulator_ClearDebugStats {
 // Does nothing (an empty override or callback).
 void BSShaderAccumulator_ClearDebugStats()
 {
 }
-}   // namespace ns_BSShaderAccumulator_ClearDebugStats
 
 // @f4 0x14282e7a0
 namespace ns_BSShaderAccumulator_ClearRenderPasses {
@@ -2381,7 +2375,6 @@ bool BSShaderAccumulator_IsGroupingAlphas()
 }   // namespace ns_BSShaderAccumulator_IsGroupingAlphas
 
 // @f4 0x14282eb80
-namespace ns_BSShaderAccumulator_IsAlphaGroupZPrePass {
 extern __declspec(thread) bool BSBatchRenderer_bAlphaGroupZPrePass;  // a per-thread flag in .tls (offset 0x1560)
 
 // Returns this thread's flag at .tls offset 0x1560.
@@ -2389,7 +2382,6 @@ bool BSShaderAccumulator_IsAlphaGroupZPrePass()
 {
     return BSBatchRenderer_bAlphaGroupZPrePass;
 }
-}   // namespace ns_BSShaderAccumulator_IsAlphaGroupZPrePass
 
 // @f4 0x14282ed50
 namespace ns_BSShaderAccumulator_ResetSunOcclusion {
@@ -3290,7 +3282,6 @@ bool BSShaderAccumulator_lambda_d0967536_operator_call(unsigned int* apValue, vo
 }   // namespace ns_BSShaderAccumulator_lambda_d0967536_operator_call
 
 // @f4 0x14282f820
-namespace ns_BSShaderAccumulator_lambda_84e2b824_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* manager, void* const& item);
@@ -3301,7 +3292,6 @@ bool BSShaderAccumulator_lambda_84e2b824_operator_call(void* context, void* cons
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, item);
     return true;
 }
-}   // namespace ns_BSShaderAccumulator_lambda_84e2b824_operator_call
 
 // @f4 0x14282f840
 namespace ns_BSShaderAccumulator_lambda_84e2b824_helper_func_cdecl {
@@ -3320,7 +3310,6 @@ bool BSShaderAccumulator_lambda_84e2b824_helper_func_cdecl(ResourceEntry* const&
 }   // namespace ns_BSShaderAccumulator_lambda_84e2b824_helper_func_cdecl
 
 // @f4 0x14282f8a0
-namespace ns_BSShaderAccumulator_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -3340,7 +3329,6 @@ void* BSShaderAccumulator_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSShaderAccumulator_scalar_deleting_dtor
 
 // @f4 0x14282f920
 namespace ns_BSBatchRenderer_ClearAlphaLists {
@@ -3427,7 +3415,6 @@ bool BSBatchRenderer_IsAlphaGroupZPrePass()
 }   // namespace ns_BSBatchRenderer_IsAlphaGroupZPrePass
 
 // @f4 0x14282fa20
-namespace ns_BSBatchRenderer_IsGroupingAlphas {
 extern __declspec(thread) int32_t BSBatchRenderer_iGroupingAlphas;  // a per-thread counter in .tls (offset 0x1564)
 
 // True when this thread's counter at .tls offset 0x1564 is positive.
@@ -3435,7 +3422,6 @@ bool BSBatchRenderer_IsGroupingAlphas()
 {
     return BSBatchRenderer_iGroupingAlphas > 0;
 }
-}   // namespace ns_BSBatchRenderer_IsGroupingAlphas
 
 // @f4 0x14282fa50
 namespace ns_BSMultiIndexTriShape_QAdditionalShaderProperty {
@@ -3677,7 +3663,6 @@ void BSShaderPropertyLightData_SetLightListChanged(UnkObject* self, int value) {
 }   // namespace ns_BSShaderPropertyLightData_SetLightListChanged
 
 // @f4 0x142b4bbb0
-namespace ns_init_BSShaderAccumulator_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSShaderAccumulator_ms_RTTI;
@@ -3689,4 +3674,3 @@ void init_BSShaderAccumulator_ms_RTTI()
 {
     NiRTTI_ctor(&BSShaderAccumulator_ms_RTTI, "BSShaderAccumulator", &NiAlphaAccumulator_ms_RTTI);
 }
-}   // namespace ns_init_BSShaderAccumulator_ms_RTTI

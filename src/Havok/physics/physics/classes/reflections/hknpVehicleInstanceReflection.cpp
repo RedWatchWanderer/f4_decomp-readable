@@ -7,11 +7,9 @@
 #include "shared/hkObj.h"
 
 // @f4 0x141e098a0
-namespace ns_cleanupLoadedObjecthknpVehicleInstanceWheelInfo {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthknpVehicleInstanceWheelInfo() {
 }
-}   // namespace ns_cleanupLoadedObjecthknpVehicleInstanceWheelInfo
 
 // @f4 0x141e098b0
 namespace ns_finishLoadedObjecthknpVehicleInstance {
@@ -54,11 +52,9 @@ void* getVtablehknpVehicleInstance()
 }   // namespace ns_getVtablehknpVehicleInstance
 
 // @f4 0x141e098f0
-namespace ns_hkArrayUtil_destruct_hknpVehicleInstance_WheelInfo {
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_destruct_hknpVehicleInstance_WheelInfo() {
 }
-}   // namespace ns_hkArrayUtil_destruct_hknpVehicleInstance_WheelInfo
 
 // @f4 0x141e09900
 namespace ns_hkArray_hknpVehicleInstance_WheelInfo_hkContainerHeapAllocator_ctor {
@@ -182,7 +178,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hknpVehicleInstance_WheelInfo_hkContainerHeapAllocator_dtor
 
 // @f4 0x141e099e0
-namespace ns_hknpVehicleInstance_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -196,7 +191,6 @@ void hknpVehicleInstance_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpVehicleInstance_operator_delete
 
 // @f4 0x141e09a30
 namespace ns_hknpVehicleInstance_scalar_deleting_dtor {
@@ -294,7 +288,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpVehicleInstance
 
 // @f4 0x142b12b90
-namespace ns_init_hknpVehicleInstanceClass {
 extern unsigned char hknpVehicleInstanceClass_Members[];
 extern unsigned char hknpUnaryActionClass[];
 extern unsigned char hknpVehicleInstanceClass[];
@@ -305,7 +298,6 @@ void init_hknpVehicleInstanceClass()
 {
     hkClass_ctor(hknpVehicleInstanceClass, "hknpVehicleInstance", hknpUnaryActionClass, 288, 0, 0, 0, 0, hknpVehicleInstanceClass_Members, 27, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpVehicleInstanceClass
 
 // @f4 0x142b12c00
 namespace ns_init_hknpVehicleInstanceTypeInfo {
@@ -334,7 +326,6 @@ void init_hknpVehicleInstanceTypeInfo()
 }   // namespace ns_init_hknpVehicleInstanceTypeInfo
 
 // @f4 0x142b12c60
-namespace ns_init_hknpVehicleInstanceWheelInfoClass {
 extern unsigned char hknpVehicleInstance_WheelInfoClass_Members[];
 extern unsigned char hknpVehicleInstanceWheelInfoClass[];
 
@@ -344,4 +335,3 @@ void init_hknpVehicleInstanceWheelInfoClass()
 {
     hkClass_ctor(hknpVehicleInstanceWheelInfoClass, "hknpVehicleInstanceWheelInfo", 0, 192, 0, 0, 0, 0, hknpVehicleInstance_WheelInfoClass_Members, 18, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpVehicleInstanceWheelInfoClass

@@ -68,7 +68,6 @@ bool ActorValueOwner_lambda_eed14540_operator_call(void*, void* entry)
 }   // namespace ns_ActorValueOwner_lambda_eed14540_operator_call
 
 // @f4 0x1406a2060
-namespace ns_ActorValueOwner_lambda_eed14540_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -79,7 +78,6 @@ bool ActorValueOwner_lambda_eed14540_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_ActorValueOwner_lambda_eed14540_helper_func_cdecl
 
 // @f4 0x142a55a60
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorValueOwner {

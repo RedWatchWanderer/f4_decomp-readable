@@ -14,31 +14,25 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x141db9990
-namespace ns_hkMath_quadFabs_bhkStream {
 // Clears the top bit of each 32-bit lane of the vector (the absolute value of four floats) and returns it.
 __m128i hkMath_quadFabs_bhkStream(const __m128i* value)
 {
     return _mm_srli_epi32(_mm_slli_epi32(*value, 1), 1);
 }
-}   // namespace ns_hkMath_quadFabs_bhkStream
 
 // @f4 0x141db99b0
-namespace ns_bhkStream_SetSaveTargetLayout {
 extern unsigned int CurrentLayout;
 void bhkStream_SetSaveTargetLayout(unsigned int value)
 {
     CurrentLayout = value;
 }
-}   // namespace ns_bhkStream_SetSaveTargetLayout
 
 // @f4 0x141db99c0
-namespace ns_bhkStream_GetSaveTargetLayout {
 extern unsigned int CurrentLayout;
 unsigned int bhkStream_GetSaveTargetLayout()
 {
     return CurrentLayout;
 }
-}   // namespace ns_bhkStream_GetSaveTargetLayout
 
 // @f4 0x141db99d0
 namespace ns_bhkStream_SaveBinary_hkVector4f {

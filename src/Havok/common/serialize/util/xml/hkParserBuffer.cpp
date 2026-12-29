@@ -76,7 +76,6 @@ void* hkParserBuffer_dtor(Object* apArg1)
 }   // namespace ns_hkParserBuffer_dtor
 
 // @f4 0x141941a90
-namespace ns_hkParserBuffer_match {
 uint32_t hkString_strLen(void* arg);
 
 void hkParserBuffer_match_int(void* self, void* data, void* context, uint32_t value);
@@ -87,7 +86,6 @@ void* hkParserBuffer_match(void* self, void* data, void* context)
     hkParserBuffer_match_int(self, data, context, value);
     return data;
 }
-}   // namespace ns_hkParserBuffer_match
 
 // @f4 0x141941ae0
 namespace ns_hkParserBuffer_matchAndConsume {
@@ -293,7 +291,6 @@ void hkParserBuffer_lexemeCommit(BufferState* state)
 }   // namespace ns_hkParserBuffer_lexemeCommit
 
 // @f4 0x141941d10
-namespace ns_hkParserBuffer_bufferCommit {
 extern void hkString_memMove(uint64_t, uint64_t, uint32_t);
 
 void hkParserBuffer_bufferCommit(int64_t self)
@@ -314,10 +311,8 @@ void hkParserBuffer_bufferCommit(int64_t self)
   }
   return;
 }
-}   // namespace ns_hkParserBuffer_bufferCommit
 
 // @f4 0x141941d70
-namespace ns_hkParserBuffer_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -331,7 +326,6 @@ void hkParserBuffer_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkParserBuffer_operator_delete
 
 // @f4 0x141941dc0
 namespace ns_hkParserBuffer_scalar_deleting_dtor {

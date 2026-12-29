@@ -55,13 +55,11 @@ bool hknpDisableCollisionFilter_isCollisionEnabled_uchar()
 }   // namespace ns_hknpDisableCollisionFilter_isCollisionEnabled_uchar
 
 // @f4 0x141f928d0
-namespace ns_hknpDisableCollisionFilter_isCollisionEnabled_hknpBodyId {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool hknpDisableCollisionFilter_isCollisionEnabled_hknpBodyId()
 {
     return false;
 }
-}   // namespace ns_hknpDisableCollisionFilter_isCollisionEnabled_hknpBodyId
 
 // @f4 0x141f928e0
 namespace ns_hknpDisableCollisionFilter_isCollisionEnabled_hknpQueryFilterData {
@@ -73,13 +71,11 @@ bool hknpDisableCollisionFilter_isCollisionEnabled_hknpQueryFilterData()
 }   // namespace ns_hknpDisableCollisionFilter_isCollisionEnabled_hknpQueryFilterData
 
 // @f4 0x141f928f0
-namespace ns_hknpDisableCollisionFilter_isCollisionEnabled_bool {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool hknpDisableCollisionFilter_isCollisionEnabled_bool()
 {
     return false;
 }
-}   // namespace ns_hknpDisableCollisionFilter_isCollisionEnabled_bool
 
 // @f4 0x141f92900
 namespace ns_hknpDisableCollisionFilter_getInstancePtr {
@@ -92,7 +88,6 @@ void* hknpDisableCollisionFilter_getInstancePtr()
 }   // namespace ns_hknpDisableCollisionFilter_getInstancePtr
 
 // @f4 0x142b14e50
-namespace ns_init_hknpDisableCollisionFilter_g_instance {
 struct GlobalObject;
 extern GlobalObject hknpDisableCollisionFilter_g_instance;
 void hknpDisableCollisionFilter_ctor(GlobalObject* object);
@@ -105,7 +100,6 @@ int init_hknpDisableCollisionFilter_g_instance()
     hknpDisableCollisionFilter_ctor(&hknpDisableCollisionFilter_g_instance);
     return atexit_atonexit(atexit_hknpDisableCollisionFilter_g_instance);
 }
-}   // namespace ns_init_hknpDisableCollisionFilter_g_instance
 
 // @f4 0x142c00ab0
 namespace ns_atexit_hknpDisableCollisionFilter_g_instance {

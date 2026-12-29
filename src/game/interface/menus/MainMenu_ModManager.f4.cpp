@@ -8593,11 +8593,9 @@ SettingT<INISettingCollection> bModShowDownloadInsteadOfInstallLimit("bModShowDo
 }   // namespace ns_init_bModShowDownloadInsteadOfInstallLimit
 
 // @f4 0x142a86320
-namespace ns_init_bTESTGameDataWait {
 // src: PC_PDB_2019 0x142a86320: bTESTGameDataWait. One definition, two functions: its dynamic initializer 0x142a86320 and its atexit
 // destructor 0x142bcdf70.
 SettingT<INISettingCollection> bTESTGameDataWait("bTESTGameDataWait:Bethesda.net", true);
-}   // namespace ns_init_bTESTGameDataWait
 
 // @f4 0x142a86460
 namespace ns_init_sBNetDeveloperUsername {
@@ -8607,11 +8605,9 @@ SettingT<INISettingCollection> sBNetDeveloperUsername("sDeveloperUsername:Bethes
 }   // namespace ns_init_sBNetDeveloperUsername
 
 // @f4 0x142a864c0
-namespace ns_init_sModsDownloadDirectory {
 // src: PC_PDB_2019 0x142a864c0: sModsDownloadDirectory. One definition, two functions: its dynamic initializer 0x142a864c0 and its atexit
 // destructor 0x142bce070.
 SettingT<INISettingCollection> sModsDownloadDirectory("sModsDownloadDirectory:Bethesda.net", "Mods");
-}   // namespace ns_init_sModsDownloadDirectory
 
 // @f4 0x142a86520
 namespace ns_init_sModsInstallDirectory {
@@ -8621,11 +8617,9 @@ SettingT<INISettingCollection> sModsInstallDirectory("sModsInstallDirectory:Beth
 }   // namespace ns_init_sModsInstallDirectory
 
 // @f4 0x142a865d0
-namespace ns_init_uModLimitRefreshFrameCount {
 // src: PC_PDB_2019 0x142a865d0: uModLimitRefreshFrameCount. One definition, two functions: its dynamic initializer 0x142a865d0 and its atexit
 // destructor 0x142bce2d0.
 SettingT<INISettingCollection> uModLimitRefreshFrameCount("uModLimitRefreshFrameCount:Bethesda.net", 30u);
-}   // namespace ns_init_uModLimitRefreshFrameCount
 
 // @f4 0x142a86630
 namespace ns_init_uNumFramesBeforeImageRelease {
@@ -8635,11 +8629,9 @@ SettingT<INISettingCollection> uNumFramesBeforeImageRelease("uNumFramesBeforeIma
 }   // namespace ns_init_uNumFramesBeforeImageRelease
 
 // @f4 0x142bcdf30
-namespace ns_atexit_bModShowDownloadInsteadOfInstallLimit {
 // src: PC_PDB_2019 0x142a862c0: bModShowDownloadInsteadOfInstallLimit. One definition, two functions: its dynamic initializer 0x142a862c0 and its atexit
 // destructor 0x142bcdf30.
 SettingT<INISettingCollection> bModShowDownloadInsteadOfInstallLimit("bModShowDownloadInsteadOfInstallLimit:Bethesda.net", false);
-}   // namespace ns_atexit_bModShowDownloadInsteadOfInstallLimit
 
 // @f4 0x142bcdf70
 namespace ns_atexit_bTESTGameDataWait {
@@ -8649,11 +8641,9 @@ SettingT<INISettingCollection> bTESTGameDataWait("bTESTGameDataWait:Bethesda.net
 }   // namespace ns_atexit_bTESTGameDataWait
 
 // @f4 0x142bcdfb0
-namespace ns_atexit_fEULATimeOutSeconds {
 // src: PC_PDB_2019 0x142a86380: fEULATimeOutSeconds. One definition, two functions: its dynamic initializer 0x142a86380 and its atexit
 // destructor 0x142bcdfb0.
 SettingT<INISettingCollection> fEULATimeOutSeconds("fEULATimeOutSeconds:Bethesda.net", 30.0f);
-}   // namespace ns_atexit_fEULATimeOutSeconds
 
 // @f4 0x142bcdff0
 namespace ns_atexit_fModLimitVisibilityThreshold {
@@ -8663,11 +8653,9 @@ SettingT<INISettingCollection> fModLimitVisibilityThreshold("fModLimitVisibility
 }   // namespace ns_atexit_fModLimitVisibilityThreshold
 
 // @f4 0x142bce030
-namespace ns_atexit_sBNetDeveloperUsername {
 // src: PC_PDB_2019 0x142a86460: sBNetDeveloperUsername. One definition, two functions: its dynamic initializer 0x142a86460 and its atexit
 // destructor 0x142bce030.
 SettingT<INISettingCollection> sBNetDeveloperUsername("sDeveloperUsername:Bethesda.net", "");
-}   // namespace ns_atexit_sBNetDeveloperUsername
 
 // @f4 0x142bce070
 namespace ns_atexit_sModsDownloadDirectory {
@@ -8677,11 +8665,9 @@ SettingT<INISettingCollection> sModsDownloadDirectory("sModsDownloadDirectory:Be
 }   // namespace ns_atexit_sModsDownloadDirectory
 
 // @f4 0x142bce0b0
-namespace ns_atexit_sModsInstallDirectory {
 // src: PC_PDB_2019 0x142a86520: sModsInstallDirectory. One definition, two functions: its dynamic initializer 0x142a86520 and its atexit
 // destructor 0x142bce0b0.
 SettingT<INISettingCollection> sModsInstallDirectory("sModsInstallDirectory:Bethesda.net", "");
-}   // namespace ns_atexit_sModsInstallDirectory
 
 // @f4 0x142bce2d0
 namespace ns_atexit_uModLimitRefreshFrameCount {
@@ -8691,8 +8677,6 @@ SettingT<INISettingCollection> uModLimitRefreshFrameCount("uModLimitRefreshFrame
 }   // namespace ns_atexit_uModLimitRefreshFrameCount
 
 // @f4 0x142bce310
-namespace ns_atexit_uNumFramesBeforeImageRelease {
 // src: PC_PDB_2019 0x142a86630: uNumFramesBeforeImageRelease. One definition, two functions: its dynamic initializer 0x142a86630 and its atexit
 // destructor 0x142bce310.
 SettingT<INISettingCollection> uNumFramesBeforeImageRelease("uNumFramesBeforeImageRelease:Bethesda.net", 2u);
-}   // namespace ns_atexit_uNumFramesBeforeImageRelease

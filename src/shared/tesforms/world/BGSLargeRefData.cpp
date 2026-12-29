@@ -864,7 +864,6 @@ bool BGSLargeRefData_lambda_2cbeff40_operator_call(const uint32_t& key, void* co
 }   // namespace ns_BGSLargeRefData_lambda_2cbeff40_operator_call
 
 // @f4 0x140375c50
-namespace ns_BGSLargeRefData_lambda_f735bd7a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 void BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(void* list, void* item, uint32_t key);
@@ -877,7 +876,6 @@ bool BGSLargeRefData_lambda_f735bd7a_operator_call(const uint32_t& key, void* co
     }
     return false;
 }
-}   // namespace ns_BGSLargeRefData_lambda_f735bd7a_operator_call
 
 // @f4 0x140375cd0
 namespace ns_BGSLargeRefData_lambda_3612e03b_operator_call {
@@ -950,7 +948,6 @@ bool BGSLargeRefData_lambda_fca242d3_operator_call(void* unused, Record** record
 }   // namespace ns_BGSLargeRefData_lambda_fca242d3_operator_call
 
 // @f4 0x140375e60
-namespace ns_BGSLargeRefData_lambda_fca242d3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
@@ -967,7 +964,6 @@ bool BGSLargeRefData_lambda_fca242d3_helper_func_cdecl(ManagedObject* const& obj
     }
     return true;
 }
-}   // namespace ns_BGSLargeRefData_lambda_fca242d3_helper_func_cdecl
 
 // @f4 0x140375f00
 namespace ns_BGSLargeRefData_lambda_45edbe28_operator_call {
@@ -2883,7 +2879,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSLargeRefData(void*, void* block)
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSLargeRefData
 
 // @f4 0x140377a80
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_QueuedPromoteLargeReferencesTask {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2899,7 +2894,6 @@ void BSTScatterTableHeapAllocator_Deallocate_QueuedPromoteLargeReferencesTask(vo
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_QueuedPromoteLargeReferencesTask
 
 // @f4 0x140377b40
 namespace ns_QueuedPromoteLargeReferencesTask_Finish {
@@ -3311,12 +3305,10 @@ void BSTScatterTableKernel_NoOpFunctor_BGSLargeRefData()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSLargeRefData
 
 // @f4 0x140378070
-namespace ns_BSTScatterTableKernel_NoOpFunctor_QueuedPromoteLargeReferencesTask {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_QueuedPromoteLargeReferencesTask()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_QueuedPromoteLargeReferencesTask
 
 // @f4 0x140378080
 namespace ns_QueuedPromoteLargeReferencesTask_PostProcess {
@@ -4029,7 +4021,6 @@ bool BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_SetSize(Pointe
 }   // namespace ns_BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x1429cac00
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSLargeRefData {
 extern unsigned char EmptyIdentifierSC_BGSLargeRefData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4037,7 +4028,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSLargeRefData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSLargeRefData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSLargeRefData
 
 // @f4 0x142b68030
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLargeRefData {

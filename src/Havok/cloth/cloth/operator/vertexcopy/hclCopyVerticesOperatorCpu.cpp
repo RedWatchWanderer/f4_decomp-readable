@@ -7,7 +7,6 @@
 #include "fields/hclCopyVerticesOperator.h"
 
 // @f4 0x141e27230
-namespace ns_hclCopyVerticesOperator_ctor_hclCopyVerticesOperatorCpu {
 // src: PC_PDB_2019 0x141e27230 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t hclOperator_vftable[];
@@ -29,26 +28,21 @@ uint64_t hclCopyVerticesOperator_ctor(uint8_t* self)
     *(uint8_t *)&((fields::hclCopyVerticesOperator *)self)->m_copyNormals_m_bool = (uint8_t)0x0;
     return (uint64_t)self;
 }
-}   // namespace ns_hclCopyVerticesOperator_ctor_hclCopyVerticesOperatorCpu
 
 // @f4 0x141e272a0
-namespace ns_hclCopyVerticesOperator_spuElfsSupported {
 class hclCopyVerticesOperator;
 
 unsigned int hclCopyVerticesOperator_spuElfsSupported(const hclCopyVerticesOperator*)
 {
     return 0x1u;
 }
-}   // namespace ns_hclCopyVerticesOperator_spuElfsSupported
 
 // @f4 0x141e272b0
-namespace ns_hclCopyVerticesOperator_spuSupported {
 unsigned char* hclCopyVerticesOperator_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hclCopyVerticesOperator_spuSupported
 
 // @f4 0x141e272c0
 namespace ns_hclCopyVerticesOperator_getBufferUsage {
@@ -83,14 +77,12 @@ void hclCopyVerticesOperator_getBufferUsage(CopyVerticesOperator* self, void* de
 }   // namespace ns_hclCopyVerticesOperator_getBufferUsage
 
 // @f4 0x141e27360
-namespace ns_hclCopyVerticesOperator_getTransformSetUsage {
 class hclCopyVerticesOperator;
 
 // src: RTTI (slot 8 of hclCopyVerticesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void hclCopyVerticesOperator_getTransformSetUsage(hclCopyVerticesOperator* object)
 {
 }
-}   // namespace ns_hclCopyVerticesOperator_getTransformSetUsage
 
 // @f4 0x141e274a0
 namespace ns_hclCopyVerticesOperator_execute_simd_P {

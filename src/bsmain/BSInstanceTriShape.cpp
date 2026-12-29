@@ -5,7 +5,6 @@
 #include <stdlib.h>
 
 // @f4 0x142af57d0
-namespace ns_init_BSInstanceTriShape_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSInstanceTriShape_ms_RTTI;
@@ -17,4 +16,3 @@ void init_BSInstanceTriShape_ms_RTTI()
 {
     NiRTTI_ctor(&BSInstanceTriShape_ms_RTTI, "BSInstanceTriShape", &BSTriShape_ms_RTTI);
 }
-}   // namespace ns_init_BSInstanceTriShape_ms_RTTI

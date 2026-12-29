@@ -8803,11 +8803,9 @@ SettingT<GameSettingCollection> sInvalidTagString("sInvalidTagString", "[...]");
 }   // namespace ns_init_sInvalidTagString
 
 // @f4 0x142b6f1d0
-namespace ns_atexit_sInvalidTagString {
 // src: PC_PDB_2019 0x1429d7450: sInvalidTagString. One definition, two functions: its dynamic initializer 0x1429d7450 and its atexit
 // destructor 0x142b6f1d0.
 SettingT<GameSettingCollection> sInvalidTagString("sInvalidTagString", "[...]");
-}   // namespace ns_atexit_sInvalidTagString
 
 // @f4 0x142b6f210
 namespace ns_atexit_sQuestFactory {

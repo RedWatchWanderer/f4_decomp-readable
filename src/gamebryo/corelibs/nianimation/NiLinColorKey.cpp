@@ -56,7 +56,6 @@ int NiLinColorKey_RegisterLoader()
 }   // namespace ns_NiLinColorKey_RegisterLoader
 
 // @f4 0x141c4e410
-namespace ns_NiLinColorKey_RegisterSupportedFunctions {
 extern void* NiAnimationKey_ms_interps[];
 extern unsigned __int64 NiAnimationKey_ms_curves[];
 extern void* NiAnimationKey_ms_equals[];
@@ -78,7 +77,6 @@ void NiLinColorKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int
 	NiAnimationKey_ms_fillderived[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
 	NiAnimationKey_ms_inserts[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = (void*)NiLinColorKey_Insert;
 }
-}   // namespace ns_NiLinColorKey_RegisterSupportedFunctions
 
 // @f4 0x141c4e590
 namespace ns_NiLinColorKey_SaveToStream {
@@ -103,7 +101,6 @@ void NiLinColorKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
 }   // namespace ns_NiLinColorKey_Copy
 
 // @f4 0x141c4e6e0
-namespace ns_NiLinColorKey_DeleteArray {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -121,7 +118,6 @@ void NiLinColorKey_DeleteArray(void* apArg1)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
     }
 }
-}   // namespace ns_NiLinColorKey_DeleteArray
 
 // @f4 0x141c4e920
 namespace ns_NiLinColorKey_Interpolate {
@@ -191,7 +187,6 @@ void* NiLinColorKeyautoloader_ctor(void* apArg1)
 }   // namespace ns_NiLinColorKeyautoloader_ctor
 
 // @f4 0x141c4ea10
-namespace ns_NiLinColorKey_Equal {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiColorKey_Equal();
 
@@ -200,7 +195,6 @@ void NiLinColorKey_Equal(void)
     NiColorKey_Equal();
     return;
 }
-}   // namespace ns_NiLinColorKey_Equal
 
 // @f4 0x142af2060
 namespace ns_init_theNiLinColorKeyautoloader {

@@ -21,7 +21,6 @@ void finishLoadedObjecthkaAnnotationTrackAnnotation(void* p, int finishing) {
 }   // namespace ns_finishLoadedObjecthkaAnnotationTrackAnnotation
 
 // @f4 0x141a68d80
-namespace ns_finishLoadedObjecthkaAnnotationTrack {
 
 // Havok type-info finishLoadedObject callback
 void finishLoadedObjecthkaAnnotationTrack(void* p, int finishing) {
@@ -29,4 +28,3 @@ void finishLoadedObjecthkaAnnotationTrack(void* p, int finishing) {
     f.m_finishing = finishing;
     ::new (p) hkStringPtr(f);
 }
-}   // namespace ns_finishLoadedObjecthkaAnnotationTrack

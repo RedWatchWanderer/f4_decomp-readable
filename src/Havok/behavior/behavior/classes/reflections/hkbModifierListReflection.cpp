@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x141de57b0
-namespace ns_finishLoadedObjecthkbModifierList {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbModifierList_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -15,7 +14,6 @@ void finishLoadedObjecthkbModifierList(void* apThis)
 	if (apThis)
 		hkbModifierList_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbModifierList
 
 // @f4 0x141de57d0
 namespace ns_cleanupLoadedObjecthkbModifierList {
@@ -71,7 +69,6 @@ void* getVtablehkbModifierList()
 }   // namespace ns_getVtablehkbModifierList
 
 // @f4 0x142afdee0
-namespace ns_init_hkbModifierListClass {
 extern unsigned char hkbModifierListClass_Members[];
 extern unsigned char hkbModifierClass[];
 extern unsigned char hkbModifierListClass[];
@@ -82,10 +79,8 @@ void init_hkbModifierListClass()
 {
     hkClass_ctor(hkbModifierListClass, "hkbModifierList", hkbModifierClass, 104, 0, 0, 0, 0, hkbModifierListClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbModifierListClass
 
 // @f4 0x142afdf50
-namespace ns_init_hkbModifierListTypeInfo {
 extern const void* hkbModifierListTypeInfo;
 extern const void* hkbModifierListTypeInfo_m_scopedName;
 extern void (*hkbModifierListTypeInfo_m_finishLoadedObjectFunction)();
@@ -108,4 +103,3 @@ void init_hkbModifierListTypeInfo()
 	hkbModifierListTypeInfo_m_vtable = pResult;
 	hkbModifierListTypeInfo_m_size = 0x68;
 }
-}   // namespace ns_init_hkbModifierListTypeInfo

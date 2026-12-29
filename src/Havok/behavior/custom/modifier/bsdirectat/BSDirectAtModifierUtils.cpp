@@ -221,7 +221,6 @@ void UpdateGains(BSDirectAtModifier& arMod, hkBool aDirectAt, float aTimeStep)
 }   // namespace ns_UpdateGains
 
 // @f4 0x142008140
-namespace ns_UpdateAngles {
 void UpdateAngles(int64_t arMod,float aYawTargetOffset,float aPitchTargetOffset)
 {
   *(float *)(arMod + 0xc4) =
@@ -232,10 +231,8 @@ void UpdateAngles(int64_t arMod,float aYawTargetOffset,float aPitchTargetOffset)
        *(float *)(arMod + 200);
   return;
 }
-}   // namespace ns_UpdateAngles
 
 // @f4 0x142008190
-namespace ns_ApplyHeuristics {
 extern unsigned char real_3c23d70a[];
 
 int ApplyHeuristics(__int64 arMod, unsigned char aDirectAt, float aYawTargetOffset, float aPitchTargetOffset)
@@ -320,7 +317,6 @@ int ApplyHeuristics(__int64 arMod, unsigned char aDirectAt, float aYawTargetOffs
     }
     return (int)((int)(t1006));
 }
-}   // namespace ns_ApplyHeuristics
 
 // @f4 0x1420089a0
 namespace ns_SetOutputVariables {
@@ -357,7 +353,6 @@ void SetOutputVariables(void* a, void* b, State* state)
 }   // namespace ns_SetOutputVariables
 
 // @f4 0x142008a50
-namespace ns_DrawDebugVisuals {
 extern float real_41700000;
 
 void BSCustomUtils_DrawDebugTripod(void* arg, float value);
@@ -367,7 +362,6 @@ void DrawDebugVisuals(uint8_t* object, void* arg)
     if (object[0xb0] != 0)
         BSCustomUtils_DrawDebugTripod(arg, real_41700000);
 }
-}   // namespace ns_DrawDebugVisuals
 
 // @f4 0x142008a80
 namespace ns_PostModify {
@@ -389,7 +383,6 @@ void PostModify(BSDirectAtModifier& arMod, const __m128& aSourceDirWS)
 }   // namespace ns_PostModify
 
 // @f4 0x142b14e80
-namespace ns_init_CharacterFwd {
 extern __m128 xmm_00000000000000003f80000000000000;
 extern __m128 CharacterFwd;
 
@@ -397,4 +390,3 @@ extern __m128 CharacterFwd;
 void init_CharacterFwd() {
     CharacterFwd = xmm_00000000000000003f80000000000000;
 }
-}   // namespace ns_init_CharacterFwd

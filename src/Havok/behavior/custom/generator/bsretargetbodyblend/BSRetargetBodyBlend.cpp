@@ -122,7 +122,6 @@ RetargetBodyBlend* BSRetargetBodyBlend_ctor_hkFinishLoadedObjectFlag(RetargetBod
 }   // namespace ns_BSRetargetBodyBlend_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f72ca0
-namespace ns_BSRetargetBodyBlend_dtor {
 extern const char BSRetargetBodyBlend_vftable[];
 void hkbGenerator_dtor(DispatchObject* self);
 
@@ -131,7 +130,6 @@ void BSRetargetBodyBlend_dtor(DispatchObject* self)
     self->dispatch = BSRetargetBodyBlend_vftable;
     hkbGenerator_dtor(self);
 }
-}   // namespace ns_BSRetargetBodyBlend_dtor
 
 // @f4 0x141f72cc0
 namespace ns_BSRetargetBodyBlend_getChildren {
@@ -206,7 +204,6 @@ void* BSRetargetBodyBlend_getChildren(State* state, void* unused, Container* con
 }   // namespace ns_BSRetargetBodyBlend_getChildren
 
 // @f4 0x141f72d40
-namespace ns_BSRetargetBodyBlend_isValid {
 uint64_t hkStringPtr_getLength(uint64_t);
 uint64_t hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 
@@ -226,7 +223,6 @@ bool BSRetargetBodyBlend_isValid(uint64_t self, uint64_t arg2, uint64_t aspError
     const uint64_t callResult691 = hkStringPtr_getLength(aspErrorString);
     return static_cast<uint32_t>(callResult691) == 0;
 }
-}   // namespace ns_BSRetargetBodyBlend_isValid
 
 // @f4 0x141f72da0
 namespace ns_BSRetargetBodyBlend_cloneNode {
@@ -320,7 +316,6 @@ Object* BSRetargetBodyBlend_ctor(Object* apThis, Arg1* apArg1)
 }   // namespace ns_BSRetargetBodyBlend_ctor_2
 
 // @f4 0x141f72ec0
-namespace ns_AddChildInfo {
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
@@ -367,7 +362,6 @@ void AddChildInfo(int64_t *arChildrenInfo,int64_t apGenerator)
   return;
 
 }
-}   // namespace ns_AddChildInfo
 
 // @f4 0x141f72f40
 namespace ns_BSRetargetBodyBlend_operator_new {

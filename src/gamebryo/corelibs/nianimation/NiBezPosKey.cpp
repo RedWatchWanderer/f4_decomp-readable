@@ -231,7 +231,6 @@ void NiBezPosKey_Copy(NiAnimationKey* target, const NiAnimationKey* source)
 }   // namespace ns_NiBezPosKey_Copy
 
 // @f4 0x141c4b9d0
-namespace ns_NiBezPosKey_DeleteArray {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -249,7 +248,6 @@ void NiBezPosKey_DeleteArray(void* apArg1)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
     }
 }
-}   // namespace ns_NiBezPosKey_DeleteArray
 
 // @f4 0x141c4c140
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -444,7 +442,6 @@ void* HeapObject::NiBezPosKey_vector_deleting_dtor(unsigned int flags)
 }   // namespace ns_NiBezPosKey_vector_deleting_dtor
 
 // @f4 0x142af1f40
-namespace ns_init_theNiBezPosKeyautoloader {
 extern uint32_t NiBezPosKeyautoloaderresult;
 uint32_t NiBezPosKey_RegisterLoader();
 
@@ -452,4 +449,3 @@ void init_theNiBezPosKeyautoloader()
 {
     NiBezPosKeyautoloaderresult = NiBezPosKey_RegisterLoader();
 }
-}   // namespace ns_init_theNiBezPosKeyautoloader

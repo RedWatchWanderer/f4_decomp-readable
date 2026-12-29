@@ -546,7 +546,6 @@ EntrySmallArray::~EntrySmallArray() throw()
 }   // namespace ns_BSTArray_dtor_HUDInventoryChangeMessageEvent_96
 
 // @f4 0x140ae1830
-namespace ns_HUDInventoryChangeMessageEvent_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -566,7 +565,6 @@ void* HUDInventoryChangeMessageEvent_scalar_deleting_dtor(void* apArg1, int apAr
     }
     return apArg1;
 }
-}   // namespace ns_HUDInventoryChangeMessageEvent_scalar_deleting_dtor
 
 // @f4 0x140ae1940
 namespace ns_BSTArray_AddUninitialized_HUDInventoryChangeMessageEvent_96 {

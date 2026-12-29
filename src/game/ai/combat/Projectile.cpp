@@ -1498,14 +1498,12 @@ ArrowProjectile* Projectile_IsProjectile_2(ArrowProjectile* self)
 }   // namespace ns_Projectile_IsProjectile_2
 
 // @f4 0x140fcc120
-namespace ns_Projectile_OnAddCellPerformQueueReference {
 class ArrowProjectile;
 
 bool Projectile_OnAddCellPerformQueueReference(const ArrowProjectile*)
 {
     return false;
 }
-}   // namespace ns_Projectile_OnAddCellPerformQueueReference
 
 // @f4 0x140fcc130
 namespace ns_Projectile_GetAllowPromoteToPersistent {
@@ -4088,14 +4086,12 @@ bool Projectile_GetKillOnCollision(const FlameProjectile*)
 }   // namespace ns_Projectile_GetKillOnCollision
 
 // @f4 0x140fd0c80
-namespace ns_Projectile_ShouldBeLimited {
 class BarrierProjectile;
 
 bool Projectile_ShouldBeLimited(const BarrierProjectile*)
 {
     return false;
 }
-}   // namespace ns_Projectile_ShouldBeLimited
 
 // @f4 0x140fd0c90
 namespace ns_Projectile_TargetsWholeBody {
@@ -8953,7 +8949,6 @@ bool Projectile_lambda_123b9b57_operator_call(HandleOwner* owner, void** handle)
 }   // namespace ns_Projectile_lambda_123b9b57_operator_call
 
 // @f4 0x140fdaaa0
-namespace ns_Projectile_lambda_1960066f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -8963,7 +8958,6 @@ bool Projectile_lambda_1960066f_operator_call(unsigned int* apValue, void** appO
 		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_Projectile_lambda_1960066f_operator_call
 
 // @f4 0x140fdab20
 namespace ns_Projectile_lambda_802bcb61_operator_call {
@@ -11893,12 +11887,10 @@ void BSTArray_DestructItems_InventoryKill()
 }   // namespace ns_BSTArray_DestructItems_InventoryKill
 
 // @f4 0x140fdddf0
-namespace ns_BSTArray_DestructItems_ProjectileBeginUpdateEvent {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_ProjectileBeginUpdateEvent()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_ProjectileBeginUpdateEvent
 
 // @f4 0x140fdde00
 namespace ns_BSTArray_DestructItems_Projectile {
@@ -13436,7 +13428,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Projectile()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Projectile
 
 // @f4 0x142ab5d70
-namespace ns_init_Projectile_spAtLargeCachedShapeS {
 void atexit_atonexit(void (*)());
 void atexit_Projectile_spAtLargeCachedShapeS();
 
@@ -13444,7 +13435,6 @@ void init_Projectile_spAtLargeCachedShapeS()
 {
     atexit_atonexit(atexit_Projectile_spAtLargeCachedShapeS);
 }
-}   // namespace ns_init_Projectile_spAtLargeCachedShapeS
 
 // @f4 0x142ab5d80
 namespace ns_init_Projectile_spPreCachedShape1S {
@@ -13679,7 +13669,6 @@ void init_bhkConvert_vBS2HkScaleSC_Projectile()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_Projectile
 
 // @f4 0x142ab6230
-namespace ns_init_bhkConvert_vHk2BSScaleSC_Projectile {
 extern const float fHk2BSScaleSC_Projectile;
 extern float vHk2BSScaleSC_Projectile[3];
 
@@ -13690,7 +13679,6 @@ void init_bhkConvert_vHk2BSScaleSC_Projectile()
     vHk2BSScaleSC_Projectile[1] = fHk2BSScaleSC_Projectile;
     vHk2BSScaleSC_Projectile[2] = fHk2BSScaleSC_Projectile;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_Projectile
 
 // @f4 0x142be8bb0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Projectile {

@@ -293,7 +293,6 @@ bool BSRotAccumTransfInterpolator::Update(float afTime, NiObjectNET* apInterpTar
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
 // @f4 0x142af1df0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSRotAccumTransfInterpolator {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSRotAccumTransfInterpolator;
@@ -308,10 +307,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSRotAccumTransfInterpolator()
 
     ISQRT_ADDITIVE_CONSTANT_BSRotAccumTransfInterpolator = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSRotAccumTransfInterpolator
 
 // @f4 0x142af1e10
-namespace ns_init_ISQRT_FACTOR_BSRotAccumTransfInterpolator {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -329,4 +326,3 @@ void init_ISQRT_FACTOR_BSRotAccumTransfInterpolator()
 
     ISQRT_FACTOR_BSRotAccumTransfInterpolator = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_BSRotAccumTransfInterpolator

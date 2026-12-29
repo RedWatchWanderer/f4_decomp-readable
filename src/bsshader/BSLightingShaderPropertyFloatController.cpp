@@ -447,7 +447,6 @@ void BSLightingShaderPropertyFloatController::Update(NiUpdateData& data)
 }   // namespace ns_BSLightingShaderPropertyFloatController_Update
 
 // @f4 0x1428c4b50
-namespace ns_BSLightingShaderPropertyFloatController_InitSDM {
 // Static table of field offsets, set up at start-up then turned from byte
 // offsets into dword indices.
 extern uint32_t BSLightingShaderPropertyFloatController_uiFloatOffsetTableA[24];
@@ -482,7 +481,6 @@ void BSLightingShaderPropertyFloatController_InitSDM()
     for (size_t n = 24; n; --n)
         *p++ >>= 2;
 }
-}   // namespace ns_BSLightingShaderPropertyFloatController_InitSDM
 
 // @f4 0x1428c4c60
 namespace ns_BSLightingShaderPropertyFloatController_InterpTargetIsCorrectType {
@@ -596,7 +594,6 @@ bool BSLightingShaderPropertyFloatController_lambda_fb905be0_operator_call(unsig
 }   // namespace ns_BSLightingShaderPropertyFloatController_lambda_fb905be0_operator_call
 
 // @f4 0x1428c4d90
-namespace ns_BSLightingShaderPropertyFloatController_lambda_63340f6c_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -606,7 +603,6 @@ bool BSLightingShaderPropertyFloatController_lambda_63340f6c_operator_call(void*
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_BSLightingShaderPropertyFloatController_lambda_63340f6c_operator_call
 
 // @f4 0x1428c4db0
 namespace ns_BSLightingShaderPropertyFloatController_lambda_63340f6c_helper_func_cdecl {
@@ -847,7 +843,6 @@ void BSLightingShaderPropertyFloatController_SetType(UnkObject* self, int value)
 }   // namespace ns_BSLightingShaderPropertyFloatController_SetType
 
 // @f4 0x142b4fb60
-namespace ns_init_BSLightingShaderPropertyFloatController_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSLightingShaderPropertyFloatController_ms_RTTI;
@@ -859,4 +854,3 @@ void init_BSLightingShaderPropertyFloatController_ms_RTTI()
 {
     NiRTTI_ctor(&BSLightingShaderPropertyFloatController_ms_RTTI, "BSLightingShaderPropertyFloatController", &NiFloatInterpController_ms_RTTI);
 }
-}   // namespace ns_init_BSLightingShaderPropertyFloatController_ms_RTTI

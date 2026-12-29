@@ -495,7 +495,6 @@ Result1* ConcreteFormFactory_TESWordOfPower_122_Create()
 }   // namespace ns_ConcreteFormFactory_TESWordOfPower_122_Create
 
 // @f4 0x14055ac50
-namespace ns_ConcreteFormFactory_TESWordOfPower_122_GetFormID {
 enum class ENUM_FORM_ID : int32_t;
 template <class Form, ENUM_FORM_ID ID>
 class ConcreteFormFactory;
@@ -508,7 +507,6 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<TESWordOfPower, kWOOP>*)
 {
     return kWOOP;
 }
-}   // namespace ns_ConcreteFormFactory_TESWordOfPower_122_GetFormID
 
 // @f4 0x14055ac60
 namespace ns_ConcreteFormFactory_TESWordOfPower_122_GetFormName {
@@ -577,7 +575,6 @@ OBJECT_TYPE GetObjectType(const TESWordOfPowerObjectFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_TESWordOfPower_122_78_9_GetObjectType
 
 // @f4 0x1429d2a40
-namespace ns_init_sWordOfPowerFactory {
 extern void* sWordOfPowerFactory;
 extern void* ConcreteObjectFormFactory_TESWordOfPower_122_78_9_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -590,4 +587,3 @@ void init_sWordOfPowerFactory()
 	sWordOfPowerFactory = ConcreteObjectFormFactory_TESWordOfPower_122_78_9_vftable;
 	atexit_atonexit(atexit_sWordOfPowerFactory);
 }
-}   // namespace ns_init_sWordOfPowerFactory

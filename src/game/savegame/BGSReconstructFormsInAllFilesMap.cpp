@@ -55,7 +55,6 @@ void* BGSReconstructFormsInAllFilesMap_ctor(void* apThis)
 }   // namespace ns_BGSReconstructFormsInAllFilesMap_ctor
 
 // @f4 0x140cd7ba0
-namespace ns_BGSReconstructFormsInAllFilesMap_dtor {
 void BGSConstructFormsInAllFilesMap_dtor();
 
 void BGSReconstructFormsInAllFilesMap_dtor(void)
@@ -63,7 +62,6 @@ void BGSReconstructFormsInAllFilesMap_dtor(void)
     BGSConstructFormsInAllFilesMap_dtor();
     return;
 }
-}   // namespace ns_BGSReconstructFormsInAllFilesMap_dtor
 
 // @f4 0x140cd7bb0
 namespace ns_BGSReconstructFormsInAllFilesMap_ReconstructForms {
@@ -169,7 +167,6 @@ bool BGSReconstructFormsInAllFilesMap_lambda_124a8dfe_operator_call(void*, void*
 }   // namespace ns_BGSReconstructFormsInAllFilesMap_lambda_124a8dfe_operator_call
 
 // @f4 0x140cd7de0
-namespace ns_BGSReconstructFormsInAllFilesMap_lambda_124a8dfe_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -178,7 +175,6 @@ bool BGSReconstructFormsInAllFilesMap_lambda_124a8dfe_helper_func_cdecl(void* ap
 	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_BGSReconstructFormsInAllFilesMap_lambda_124a8dfe_helper_func_cdecl
 
 // @f4 0x140cd7e30
 namespace ns_BGSReconstructFormsInAllFilesMap_lambda_64796073_operator_call {
@@ -259,7 +255,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSReconstructFormsInAllFilesMap
 
 // @f4 0x142a9c190
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSReconstructFormsInAllFilesMap {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSReconstructFormsInAllFilesMap();
 void atexit_atonexit(void (*cleanup)());
 
@@ -268,7 +263,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSReconstruc
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSReconstructFormsInAllFilesMap);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSReconstructFormsInAllFilesMap
 
 // @f4 0x142a9c1a0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSReconstructFormsInAllFilesMap {
@@ -307,7 +301,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSReconstructFo
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSReconstructFormsInAllFilesMap
 
 // @f4 0x142a9c1d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSReconstructFormsInAllFilesMap {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSReconstructFormsInAllFilesMap();
 void atexit_atonexit(void (*cleanup)());
 
@@ -316,7 +309,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSReconstructFormsInA
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSReconstructFormsInAllFilesMap);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSReconstructFormsInAllFilesMap
 
 // @f4 0x142a9c1e0
 namespace ns_init_DEG_15_BGSReconstructFormsInAllFilesMap {
@@ -353,7 +345,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSReconstructFormsInAllFilesMap()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSReconstructFormsInAllFilesMap
 
 // @f4 0x142a9c230
-namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSReconstructFormsInAllFilesMap {
 extern float fHk2BSScaleSC_BGSReconstructFormsInAllFilesMap; // the divisor setting
 extern float fBS2HkScaleSC_BGSReconstructFormsInAllFilesMap;
 
@@ -362,7 +353,6 @@ void init_bhkConvert_fBS2HkScaleSC_BGSReconstructFormsInAllFilesMap()
 {
     fBS2HkScaleSC_BGSReconstructFormsInAllFilesMap = 1.0f / fHk2BSScaleSC_BGSReconstructFormsInAllFilesMap;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSReconstructFormsInAllFilesMap
 
 // @f4 0x142a9c250
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSReconstructFormsInAllFilesMap {
@@ -398,7 +388,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSReconstructFormsInAllFilesMap(
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSReconstructFormsInAllFilesMap
 
 // @f4 0x142a9c2b0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSReconstructFormsInAllFilesMap {
 extern float fBS2HkScaleSC_BGSReconstructFormsInAllFilesMap;
 extern float vBS2HkScaleSC_BGSReconstructFormsInAllFilesMap;
 extern float vBS2HkScaleSC_m128_f32_1_BGSReconstructFormsInAllFilesMap;
@@ -410,7 +399,6 @@ void init_bhkConvert_vBS2HkScaleSC_BGSReconstructFormsInAllFilesMap()
 	vBS2HkScaleSC_m128_f32_1_BGSReconstructFormsInAllFilesMap = fBS2HkScaleSC_BGSReconstructFormsInAllFilesMap;
 	vBS2HkScaleSC_m128_f32_2_BGSReconstructFormsInAllFilesMap = fBS2HkScaleSC_BGSReconstructFormsInAllFilesMap;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSReconstructFormsInAllFilesMap
 
 // @f4 0x142a9c2e0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSReconstructFormsInAllFilesMap {
@@ -455,13 +443,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSReconstr
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSReconstructFormsInAllFilesMap
 
 // @f4 0x142bd7e80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSReconstructFormsInAllFilesMap {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSReconstructFormsInAllFilesMap()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSReconstructFormsInAllFilesMap
 
 // @f4 0x142bd7e90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSReconstructFormsInAllFilesMap {

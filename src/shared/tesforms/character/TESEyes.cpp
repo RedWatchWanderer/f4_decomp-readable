@@ -461,7 +461,6 @@ TESEyes* TESEyes_ScalarDeletingDestructor(TESEyes* object, uint32_t flags)
 }   // namespace ns_TESEyes_scalar_deleting_dtor
 
 // @f4 0x1405a4240
-namespace ns_ConcreteFormFactory_TESEyes_16_Create {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -479,7 +478,6 @@ void ConcreteFormFactory_TESEyes_16_Create()
         TESEyes_ctor(result);
     }
 }
-}   // namespace ns_ConcreteFormFactory_TESEyes_16_Create
 
 // @f4 0x1405a4290
 namespace ns_ConcreteFormFactory_TESEyes_16_GetFormID {

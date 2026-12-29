@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141df29b0
-namespace ns_finishLoadedObjectBSRootTwistModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSRootTwistModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -12,7 +11,6 @@ void finishLoadedObjectBSRootTwistModifier(void* apThis)
 	if (apThis)
 		BSRootTwistModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSRootTwistModifier
 
 // @f4 0x141df29d0
 namespace ns_cleanupLoadedObjectBSRootTwistModifier {
@@ -59,7 +57,6 @@ void* getVtableBSRootTwistModifier()
 }   // namespace ns_getVtableBSRootTwistModifier
 
 // @f4 0x142b08b70
-namespace ns_init_BSRootTwistModifier_Members {
 extern uint64_t BSRootTwistModifierSetTwistMethodEnum;
 extern uint64_t BSRootTwistModifier_Members_1_m_enum;
 
@@ -67,10 +64,8 @@ extern uint64_t BSRootTwistModifier_Members_1_m_enum;
 void init_BSRootTwistModifier_Members() {
     BSRootTwistModifier_Members_1_m_enum = BSRootTwistModifierSetTwistMethodEnum;
 }
-}   // namespace ns_init_BSRootTwistModifier_Members
 
 // @f4 0x142b08b80
-namespace ns_init_BSRootTwistModifierClass {
 extern const char BSRootTwistModifierEnums[];
 extern unsigned char BSRootTwistModifier_Default[];
 extern unsigned char BSRootTwistModifier_Members[];
@@ -83,10 +78,8 @@ void init_BSRootTwistModifierClass()
 {
     hkClass_ctor(BSRootTwistModifierClass, "BSRootTwistModifier", hkbModifierClass, 144, 0, 0, BSRootTwistModifierEnums, 1, BSRootTwistModifier_Members, 3, BSRootTwistModifier_Default, 0, 0, 1);
 }
-}   // namespace ns_init_BSRootTwistModifierClass
 
 // @f4 0x142b08c00
-namespace ns_init_BSRootTwistModifierTypeInfo {
 extern const void* BSRootTwistModifierTypeInfo;
 extern const void* BSRootTwistModifierTypeInfo_m_scopedName;
 extern void (*BSRootTwistModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -109,4 +102,3 @@ void init_BSRootTwistModifierTypeInfo()
 	BSRootTwistModifierTypeInfo_m_vtable = pResult;
 	BSRootTwistModifierTypeInfo_m_size = 0x90;
 }
-}   // namespace ns_init_BSRootTwistModifierTypeInfo

@@ -53,7 +53,6 @@ void TransferTrackedRecord(TrackedRecord* src, TrackedRecord* dst)  // src: reas
 }   // namespace ns_BSTriShape_CopyMembers
 
 // @f4 0x141bb6340
-namespace ns_BSTriShape_LinkObject {
 void BSGeometry_LinkObject();
 
 void BSTriShape_LinkObject(void)
@@ -61,10 +60,8 @@ void BSTriShape_LinkObject(void)
     BSGeometry_LinkObject();
     return;
 }
-}   // namespace ns_BSTriShape_LinkObject
 
 // @f4 0x141bb6350
-namespace ns_BSTriShape_RegisterStreamables {
 void BSGeometry_RegisterStreamables();
 
 void BSTriShape_RegisterStreamables(void)
@@ -72,7 +69,6 @@ void BSTriShape_RegisterStreamables(void)
     BSGeometry_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSTriShape_RegisterStreamables
 
 // @f4 0x141bb6360
 namespace ns_BSTriShape_SaveBinary {
@@ -209,14 +205,12 @@ void BSTriShape::SaveBinary(NiStream& kStream)
 }   // namespace ns_BSTriShape_SaveBinary
 
 // @f4 0x141bb6510
-namespace ns_BSTriShape_IsEqual {
 class BSTriShape;
 
 bool BSTriShape_IsEqual(const BSTriShape*)
 {
     return false;
 }
-}   // namespace ns_BSTriShape_IsEqual
 
 // @f4 0x141bb65f0
 namespace ns_BSTriShape_ctor_uint64 {
@@ -528,17 +522,14 @@ const NiRTTI* BSTriShape::GetRTTI() const
 }   // namespace ns_BSTriShape_GetRTTI
 
 // @f4 0x141bb68f0
-namespace ns_BSTriShape_IsTriShape {
 class BSTriShape;
 
 BSTriShape* BSTriShape_IsTriShape(BSTriShape* self)
 {
     return self;
 }
-}   // namespace ns_BSTriShape_IsTriShape
 
 // @f4 0x142aef2c0
-namespace ns_init_BSTriShape_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSTriShape_ms_RTTI;
@@ -550,4 +541,3 @@ void init_BSTriShape_ms_RTTI()
 {
     NiRTTI_ctor(&BSTriShape_ms_RTTI, "BSTriShape", &BSGeometry_ms_RTTI);
 }
-}   // namespace ns_init_BSTriShape_ms_RTTI

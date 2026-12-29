@@ -1172,14 +1172,12 @@ int bnet_ElementNode_GetBool(void* apArg1, void* apArg2, Object* apArg3)
 }   // namespace ns_bnet_ElementNode_GetBool
 
 // @f4 0x14269fb10
-namespace ns_bnet_ElementNode_GetNode {
 void bnet_ElementNode_GetNodeReference(void*, void*, void*, int);
 
 void bnet_ElementNode_GetNode(void* apArg1, void* apArg2, void* apArg3)
 {
     bnet_ElementNode_GetNodeReference(apArg1, apArg2, apArg3, 1);
 }
-}   // namespace ns_bnet_ElementNode_GetNode
 
 // @f4 0x14269fe80
 namespace ns_bnet_ElementNode_GetNumberAsString {

@@ -222,7 +222,6 @@ hkbGravityModifier::hkbGravityModifier(hkFinishLoadedObjectFlag f)
 }   // namespace ns_hkbGravityModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f50d00
-namespace ns_hkbGravityModifier_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -236,7 +235,6 @@ void hkbGravityModifier_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbGravityModifier_operator_delete
 
 // @f4 0x141f50d50
 namespace ns_hkbGravityModifier_scalar_deleting_dtor {

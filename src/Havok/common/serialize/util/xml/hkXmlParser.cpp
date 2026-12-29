@@ -335,7 +335,6 @@ int hkXmlParser::canonicalize(char* dst, const char* src, const char* spaceChars
 }   // namespace ns_hkXmlParser_canonicalize
 
 // @f4 0x141944d50
-namespace ns_eatWhite {
 // src: PC_PDB_2019 0x141944d50
 const char* eatWhite(const char* p)
 {
@@ -343,7 +342,6 @@ const char* eatWhite(const char* p)
         ++p;
     return p;
 }
-}   // namespace ns_eatWhite
 
 // @f4 0x141945070
 namespace ns_eatComment {
@@ -406,7 +404,6 @@ void eatComment(char* buf, int bufSize, int bufCapacity, hkBufferedStreamReader*
 }   // namespace ns_eatComment
 
 // @f4 0x141945150
-namespace ns_hkArrayUtil_constructWithCopy_hkXmlParser_Attribute {
 extern void hkStringPtr_ctor_2(uint64_t, uint64_t);
 
 void hkArrayUtil_constructWithCopy_hkXmlParser_Attribute(int64_t t,uint32_t n,int64_t tcopy)
@@ -426,7 +423,6 @@ void hkArrayUtil_constructWithCopy_hkXmlParser_Attribute(int64_t t,uint32_t n,in
   }
   return;
 }
-}   // namespace ns_hkArrayUtil_constructWithCopy_hkXmlParser_Attribute
 
 // @f4 0x1419451c0
 namespace ns_hkArrayUtil_destruct_hkXmlParser_Attribute {
@@ -1003,7 +999,6 @@ void hkXmlParser::Characters::operator delete(void* p, size_t nbytes) {
 }   // namespace ns_hkXmlParser_Characters_operator_delete
 
 // @f4 0x141945970
-namespace ns_hkXmlParser_EndElement_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1017,7 +1012,6 @@ void hkXmlParser_EndElement_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkXmlParser_EndElement_operator_delete
 
 // @f4 0x1419459c0
 namespace ns_hkTree_Node_operator_delete {
@@ -1038,7 +1032,6 @@ void hkTree_Node_operator_delete(int64_t p)
 }   // namespace ns_hkTree_Node_operator_delete
 
 // @f4 0x141945a00
-namespace ns_hkXmlParser_Node_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1052,10 +1045,8 @@ void hkXmlParser_Node_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkXmlParser_Node_operator_delete
 
 // @f4 0x141945a50
-namespace ns_hkXmlParser_StartElement_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1069,10 +1060,8 @@ void hkXmlParser_StartElement_operator_delete(GameObject* object, uint64_t index
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkXmlParser_StartElement_operator_delete
 
 // @f4 0x141945aa0
-namespace ns_hkXmlParser_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1086,7 +1075,6 @@ void hkXmlParser_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkXmlParser_operator_delete
 
 // @f4 0x141945b30
 namespace ns_hkXmlParser_Attribute_scalar_deleting_dtor {
@@ -1801,7 +1789,6 @@ void hkTree::remove(Node* iter)
 }   // namespace ns_hkTree_hkRefPtr_hkXmlParser_Node_remove
 
 // @f4 0x141946520
-namespace ns_hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_swap {
 void hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -1818,7 +1805,6 @@ void hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_swap(uint64_t *self,
   *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
-}   // namespace ns_hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_swap
 
 // @f4 0x141946550
 namespace ns_hkRefPtr_hkXmlParser_Node_val {

@@ -212,7 +212,6 @@ void BSSteamSystemUtility::OnUserAuthenticated(EncryptedAppTicketResponse_t* pPa
 }   // namespace ns_BSSteamSystemUtility_OnUserAuthenticated
 
 // @f4 0x141481880
-namespace ns_BSSteamSystemUtility_GetAuthenticationInfo {
 extern char UserAuthID;
 extern unsigned int UserAuthIDSize;
 
@@ -222,7 +221,6 @@ void BSSteamSystemUtility_GetAuthenticationInfo(void* unused, void** buffer, uns
     *buffer = &UserAuthID;
     *length = UserAuthIDSize;
 }
-}   // namespace ns_BSSteamSystemUtility_GetAuthenticationInfo
 
 // @f4 0x1414818a0
 namespace ns_BSSteamSystemUtility_DoInitialize {
@@ -242,13 +240,11 @@ void BSSteamSystemUtility_DoInitialize(SteamWrapperView* wrapper)
 }   // namespace ns_BSSteamSystemUtility_DoInitialize
 
 // @f4 0x1414818d0
-namespace ns_BSSteamSystemUtility_DoDestroy {
 class BSSteamSystemUtility;
 
 void BSSteamSystemUtility_DoDestroy(BSSteamSystemUtility*)
 {
 }
-}   // namespace ns_BSSteamSystemUtility_DoDestroy
 
 // @f4 0x1414818e0
 namespace ns_BSSteamSystemUtility_DoUpdate {
@@ -529,7 +525,6 @@ bool BSSteamSystemUtility_DoGetAdditionalContentIsAvailable(BSSteamSystemUtility
 }   // namespace ns_BSSteamSystemUtility_DoGetAdditionalContentIsAvailable
 
 // @f4 0x141481cb0
-namespace ns_BSSteamSystemUtility_DoGetAdditionalContentIsDownloaded {
 struct _iobuf;
 extern "C" __declspec(dllimport) _iobuf* __cdecl fopen(const char* name, const char* mode);
 extern "C" __declspec(dllimport) int __cdecl fclose(_iobuf* file);
@@ -555,7 +550,6 @@ bool BSSteamSystemUtility_DoGetAdditionalContentIsDownloaded(BSSteamSystemUtilit
     }
     return result;
 }
-}   // namespace ns_BSSteamSystemUtility_DoGetAdditionalContentIsDownloaded
 
 // @f4 0x141481d60
 namespace ns_CCallback_BSSteamSystemUtility_DlcInstalled_t_0_ctor {
@@ -648,7 +642,6 @@ OverlayCallback* CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_ctor(Ov
 }   // namespace ns_CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_ctor
 
 // @f4 0x141481e20
-namespace ns_BSSteamSystemUtility_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSSteamSystemUtility_dtor(void*, int);
@@ -668,35 +661,28 @@ void* BSSteamSystemUtility_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSSteamSystemUtility_scalar_deleting_dtor
 
 // @f4 0x141481e80
-namespace ns_BSSystemUtility_DoDeleteAdditionalContent {
 class BSSteamSystemUtility;
 
 bool BSSystemUtility_DoDeleteAdditionalContent(const BSSteamSystemUtility*)
 {
     return false;
 }
-}   // namespace ns_BSSystemUtility_DoDeleteAdditionalContent
 
 // @f4 0x141481e90
-namespace ns_BSSystemUtility_DoDisplayNoUserWarningDialog {
 class BSSteamSystemUtility;
 
 void BSSystemUtility_DoDisplayNoUserWarningDialog(BSSteamSystemUtility*)
 {
 }
-}   // namespace ns_BSSystemUtility_DoDisplayNoUserWarningDialog
 
 // @f4 0x141481ea0
-namespace ns_BSSystemUtility_DoDisplaySelectUserDialog {
 class BSSteamSystemUtility;
 
 void BSSystemUtility_DoDisplaySelectUserDialog(BSSteamSystemUtility*)
 {
 }
-}   // namespace ns_BSSystemUtility_DoDisplaySelectUserDialog
 
 // @f4 0x141481eb0
 namespace ns_BSSystemUtility_DoDisplaySelectUserDialogAsync {
@@ -732,17 +718,14 @@ const void* BGSProcedureRangeExecState::BSSystemUtility_DoGetAdditionalContentDa
 }   // namespace ns_BSSystemUtility_DoGetAdditionalContentDataPrefix
 
 // @f4 0x141481ee0
-namespace ns_BSSystemUtility_DoGetUserIcon {
 class BSSteamSystemUtility;
 
 bool BSSystemUtility_DoGetUserIcon(const BSSteamSystemUtility*)
 {
     return false;
 }
-}   // namespace ns_BSSystemUtility_DoGetUserIcon
 
 // @f4 0x141481ef0
-namespace ns_BSSystemUtility_DoGetUserName {
 // src: reasoned; clears *result when both pointers are given. Name unknown.
 void BSSystemUtility_DoGetUserName(void* unused, bool* result, void* other)
 {
@@ -750,55 +733,44 @@ void BSSystemUtility_DoGetUserName(void* unused, bool* result, void* other)
         *result = false;
     }
 }
-}   // namespace ns_BSSystemUtility_DoGetUserName
 
 // @f4 0x141481f00
-namespace ns_BSSystemUtility_DoGetUserSignedIn {
 class BSSteamSystemUtility;
 
 bool BSSystemUtility_DoGetUserSignedIn(const BSSteamSystemUtility*)
 {
     return true;
 }
-}   // namespace ns_BSSystemUtility_DoGetUserSignedIn
 
 // @f4 0x141481f10
-namespace ns_BSSystemUtility_DoRequireMinimumProcessorResources {
 class BSSteamSystemUtility;
 
 void BSSystemUtility_DoRequireMinimumProcessorResources(BSSteamSystemUtility*)
 {
 }
-}   // namespace ns_BSSystemUtility_DoRequireMinimumProcessorResources
 
 // @f4 0x141481f20
-namespace ns_BSSystemUtility_DoResumeDeferredSignOut {
 class BSSteamSystemUtility;
 
 void BSSystemUtility_DoResumeDeferredSignOut(BSSteamSystemUtility*)
 {
 }
-}   // namespace ns_BSSystemUtility_DoResumeDeferredSignOut
 
 // @f4 0x141481f30
-namespace ns_BSSystemUtility_DoSetUserFromController {
 class BSSteamSystemUtility;
 
 bool BSSystemUtility_DoSetUserFromController(const BSSteamSystemUtility*)
 {
     return false;
 }
-}   // namespace ns_BSSystemUtility_DoSetUserFromController
 
 // @f4 0x141481f40
-namespace ns_BSSystemUtility_QHardwareDipSwitch {
 class BSSteamSystemUtility;
 
 bool BSSystemUtility_QHardwareDipSwitch(const BSSteamSystemUtility*)
 {
     return false;
 }
-}   // namespace ns_BSSystemUtility_QHardwareDipSwitch
 
 // @f4 0x141481f50
 namespace ns_CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Register {

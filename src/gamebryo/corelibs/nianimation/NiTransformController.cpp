@@ -65,7 +65,6 @@ void NiTransformController_LoadBinary(void)
 }   // namespace ns_NiTransformController_LoadBinary
 
 // @f4 0x141c26260
-namespace ns_NiTransformController_LinkObject {
 void NiSingleInterpController_LinkObject();
 
 void NiTransformController_LinkObject(void)
@@ -73,7 +72,6 @@ void NiTransformController_LinkObject(void)
     NiSingleInterpController_LinkObject();
     return;
 }
-}   // namespace ns_NiTransformController_LinkObject
 
 // @f4 0x141c26270
 namespace ns_NiTransformController_RegisterStreamables {
@@ -87,7 +85,6 @@ void NiTransformController_RegisterStreamables(void)
 }   // namespace ns_NiTransformController_RegisterStreamables
 
 // @f4 0x141c26280
-namespace ns_NiTransformController_SaveBinary {
 void NiSingleInterpController_SaveBinary();
 
 void NiTransformController_SaveBinary(void)
@@ -95,7 +92,6 @@ void NiTransformController_SaveBinary(void)
     NiSingleInterpController_SaveBinary();
     return;
 }
-}   // namespace ns_NiTransformController_SaveBinary
 
 // @f4 0x141c26290
 namespace ns_NiTransformController_IsEqual {
@@ -178,14 +174,12 @@ CombatInventoryItem* CombatInventoryItem::NiTransformController_ctor()
 }   // namespace ns_NiTransformController_ctor
 
 // @f4 0x141c26510
-namespace ns_NiTransformController_IsTransformController {
 class NiTransformController;
 
 bool NiTransformController_IsTransformController(const NiTransformController*)
 {
     return true;
 }
-}   // namespace ns_NiTransformController_IsTransformController
 
 // @f4 0x141c26650
 namespace ns_NiTransformController_SynchronizePoseInterpolator {
@@ -508,7 +502,6 @@ void Object::NiTransformController_InterpolatorIsCorrectType(Inner* a_object)
 }   // namespace ns_NiTransformController_InterpolatorIsCorrectType
 
 // @f4 0x141c26880
-namespace ns_CreateNS_NiTransformController_Create {
 void NiTransformController_CreateObject();
 
 void CreateNS_NiTransformController_Create(void)
@@ -516,7 +509,6 @@ void CreateNS_NiTransformController_Create(void)
     NiTransformController_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiTransformController_Create
 
 // @f4 0x141c26890
 namespace ns_NiBlendAccumTransformInterpolator_AccumArrayItem_ctor {
@@ -591,7 +583,6 @@ void NiTransformController_dtor(char* apThis)
 }   // namespace ns_NiTransformController_dtor
 
 // @f4 0x141c26ab0
-namespace ns_NiBlendAccumTransformInterpolator_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -611,7 +602,6 @@ void* NiBlendAccumTransformInterpolator_scalar_deleting_dtor(void* apArg1, int a
     }
     return apArg1;
 }
-}   // namespace ns_NiBlendAccumTransformInterpolator_scalar_deleting_dtor
 
 // @f4 0x141c26b10
 namespace ns_NiTransformController_scalar_deleting_dtor {
@@ -871,7 +861,6 @@ void NiTransformInterpolator_SetPoseScale(uint64_t self, float fScale)
 }   // namespace ns_NiTransformInterpolator_SetPoseScale
 
 // @f4 0x141c26cc0
-namespace ns_NiTransformInterpolator_SetPoseTranslate {
 uint64_t NiTransformData_ReplacePosAnim(uint64_t, uint32_t, uint32_t, uint32_t);
 
 uint64_t NiTransformInterpolator_SetPoseTranslate(uint64_t self, uint64_t kTranslate)
@@ -888,7 +877,6 @@ uint64_t NiTransformInterpolator_SetPoseTranslate(uint64_t self, uint64_t kTrans
     }
     return NiTransformData_ReplacePosAnim(value7, 0, 0, 0);
 }
-}   // namespace ns_NiTransformInterpolator_SetPoseTranslate
 
 // @f4 0x141c26db0
 namespace ns_NiBlendAccumTransformInterpolator_Update_NiTransformController {
@@ -902,7 +890,6 @@ void NiBlendAccumTransformInterpolator_Update_NiTransformController(void)
 }   // namespace ns_NiBlendAccumTransformInterpolator_Update_NiTransformController
 
 // @f4 0x141c26dc0
-namespace ns_NiBlendAccumTransformInterpolator_Update_NiColorA {
 void NiInterpolator_Update_NiColorA();
 
 void NiBlendAccumTransformInterpolator_Update_NiColorA(void)
@@ -910,7 +897,6 @@ void NiBlendAccumTransformInterpolator_Update_NiColorA(void)
     NiInterpolator_Update_NiColorA();
     return;
 }
-}   // namespace ns_NiBlendAccumTransformInterpolator_Update_NiColorA
 
 // @f4 0x141c26dd0
 namespace ns_NiBlendAccumTransformInterpolator_Update_NiPoint3 {
@@ -924,7 +910,6 @@ void NiBlendAccumTransformInterpolator_Update_NiPoint3(void)
 }   // namespace ns_NiBlendAccumTransformInterpolator_Update_NiPoint3
 
 // @f4 0x141c26de0
-namespace ns_NiBlendAccumTransformInterpolator_Update_NiQuaternion {
 void NiInterpolator_Update_NiQuaternion();
 
 void NiBlendAccumTransformInterpolator_Update_NiQuaternion(void)
@@ -932,7 +917,6 @@ void NiBlendAccumTransformInterpolator_Update_NiQuaternion(void)
     NiInterpolator_Update_NiQuaternion();
     return;
 }
-}   // namespace ns_NiBlendAccumTransformInterpolator_Update_NiQuaternion
 
 // @f4 0x141c26df0
 namespace ns_NiBlendAccumTransformInterpolator_Update_bool {
@@ -946,7 +930,6 @@ void NiBlendAccumTransformInterpolator_Update_bool(void)
 }   // namespace ns_NiBlendAccumTransformInterpolator_Update_bool
 
 // @f4 0x142af0cc0
-namespace ns_init_NiTransformController_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiTransformController_ms_RTTI;
@@ -958,4 +941,3 @@ void init_NiTransformController_ms_RTTI()
 {
     NiRTTI_ctor(&NiTransformController_ms_RTTI, "NiTransformController", &NiSingleInterpController_ms_RTTI);
 }
-}   // namespace ns_init_NiTransformController_ms_RTTI

@@ -10666,7 +10666,6 @@ void hkcdTreeQueries_BinaryTrampoline_Forwarder_forward_GetClosestPointsToMeshQu
 }   // namespace ns_hkcdTreeQueries_BinaryTrampoline_Forwarder_forward_GetClosestPointsToMeshQueryScaled
 
 // @f4 0x14159b630
-namespace ns_hkcdTreeQueries_BinaryTrampoline_Forwarder_forward_GetClosestPointsToMeshQueryUnscaled {
 extern void hkcdTreeQueries_binary_hkcdStaticMeshTreeBase_Section_GetClosestPointsToMeshQueryUnscaled(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hkcdTreeQueries_BinaryTrampoline_Forwarder_forward_GetClosestPointsToMeshQueryUnscaled(uint64_t self,uint64_t treeA,uint64_t treeB,uint64_t subTreeA, uint64_t subTreeB,uint64_t stack,uint64_t query)
@@ -10674,7 +10673,6 @@ void hkcdTreeQueries_BinaryTrampoline_Forwarder_forward_GetClosestPointsToMeshQu
   hkcdTreeQueries_binary_hkcdStaticMeshTreeBase_Section_GetClosestPointsToMeshQueryUnscaled((uint64_t)(self), (uint64_t)(subTreeA), (uint64_t)(subTreeB), (uint64_t)(stack), (uint64_t)(query), (uint64_t)(0), (uint64_t)(0));
   return;
 }
-}   // namespace ns_hkcdTreeQueries_BinaryTrampoline_Forwarder_forward_GetClosestPointsToMeshQueryUnscaled
 
 // @f4 0x14159b870
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpCompressedMeshShape {
@@ -21068,7 +21066,6 @@ template<> unsigned int hknpCompressedMeshShapeInternals::GetClosestPointsToConv
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1415ba4a0
-namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled0_processNode_hkcdStaticMeshTreeBase {
 extern __m128 g_vectorfConstants_2_m128_f32_0;
 uint32_t hknpHeightFieldShape_calcClosestDistanceSquaredLowerEstimateWithScale(uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint8_t *);
 void hkAabbUtil_calcAabb_hkTransformf(uint8_t *, uint8_t *, uint8_t *);
@@ -21087,7 +21084,6 @@ uint32_t hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScal
     calcClosestDistanceSquaredLowerEstimateWithScale = hknpHeightFieldShape_calcClosestDistanceSquaredLowerEstimateWithScale (*(uint8_t **)(self + 0xb0),(uint8_t *)(self + 0x1b0), (uint8_t *)(self + 0x1f0),s28,(uint8_t *)&s48,s38);
     return calcClosestDistanceSquaredLowerEstimateWithScale;
 }
-}   // namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled0_processNode_hkcdStaticMeshTreeBase
 
 // @f4 0x1415ba520
 namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled1_processNode_hkcdStaticMeshTreeBase {
@@ -52382,7 +52378,6 @@ hkLocalArrayStub::~hkLocalArrayStub()
 }   // namespace ns_hkLocalArray_dtor_DynamicStorage5
 
 // @f4 0x1415d81c0
-namespace ns_hkPointerMap_unsigned_int64_unsigned_int64_hkContainerHeapAllocator_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -52392,7 +52387,6 @@ void hkPointerMap_unsigned_int64_unsigned_int64_hkContainerHeapAllocator_dtor(vo
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_unsigned_int64_unsigned_int64_hkContainerHeapAllocator_dtor
 
 // @f4 0x1415d83a0
 namespace ns_hkcdStaticMeshTreeBase_Connectivity_dtor {
@@ -58712,7 +58706,6 @@ template void hkAabbOverlapsCollectorQuery::addLeaves(const hkUint32* leaves, in
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1415dd570
-namespace ns_hkcdStaticMeshTree_CustomGeometryConverter_appendVerticesAsConvexHull {
 extern "C" unsigned char hkGeometry_vftable[];
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
 extern "C" __int64 hkgpConvexHull_BuildConfig_ctor(__int64);
@@ -58834,7 +58827,6 @@ void hkcdStaticMeshTree_CustomGeometryConverter_appendVerticesAsConvexHull(__int
     v_w_rsp = (__int64)(v1144);
     return;
 }
-}   // namespace ns_hkcdStaticMeshTree_CustomGeometryConverter_appendVerticesAsConvexHull
 
 // @f4 0x1415ddc70
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

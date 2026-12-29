@@ -182,7 +182,6 @@ bool NiBillboardNode::RotateToCenter(const CameraPose &camera,
 }   // namespace ns_NiBillboardNode_RotateToCenter
 
 // @f4 0x142aef3d0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiBillboardNode {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiBillboardNode;
@@ -197,10 +196,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiBillboardNode()
 
     ISQRT_ADDITIVE_CONSTANT_NiBillboardNode = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiBillboardNode
 
 // @f4 0x142aef3f0
-namespace ns_init_ISQRT_FACTOR_NiBillboardNode {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -218,4 +215,3 @@ void init_ISQRT_FACTOR_NiBillboardNode()
 
     ISQRT_FACTOR_NiBillboardNode = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiBillboardNode

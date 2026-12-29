@@ -9,7 +9,6 @@
 #include "fields/BGSDirectionalAmbientLightingColors.h"
 
 // @f4 0x14018b4c0
-namespace ns_BGSDirectionalAmbientLightingColors_ctor {
 uint64_t * BGSDirectionalAmbientLightingColors_ctor(uint64_t *self)
 
 {
@@ -27,17 +26,14 @@ uint64_t * BGSDirectionalAmbientLightingColors_ctor(uint64_t *self)
   return self;
 
 }
-}   // namespace ns_BGSDirectionalAmbientLightingColors_ctor
 
 // @f4 0x14018b4f0
-namespace ns_BGSDirectionalAmbientLightingColors_Load {
 void TESFile_GetChunkData_uint(void*, void*, int);
 
 void BGSDirectionalAmbientLightingColors_Load(void* apArg1, void* apArg2)
 {
     TESFile_GetChunkData_uint(apArg2, apArg1, 0x20);
 }
-}   // namespace ns_BGSDirectionalAmbientLightingColors_Load
 
 // @f4 0x14018b510
 namespace ns_BGSDirectionalAmbientLightingColors_Copy {
@@ -60,7 +56,6 @@ void BGSDirectionalAmbientLightingColors_Copy(Record* destination, const Record*
 }   // namespace ns_BGSDirectionalAmbientLightingColors_Copy
 
 // @f4 0x14018b540
-namespace ns_BGSDirectionalAmbientLightingColors_Compare {
 extern "C" {
     int32_t memcmp_2(const void* param1, const void* param2, size_t param3);
 }
@@ -72,4 +67,3 @@ bool BGSDirectionalAmbientLightingColors_Compare(const void* self, const void* a
 
     return (result != 0);
 }
-}   // namespace ns_BGSDirectionalAmbientLightingColors_Compare

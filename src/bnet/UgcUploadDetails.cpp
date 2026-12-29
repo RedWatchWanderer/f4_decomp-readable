@@ -149,12 +149,10 @@ void* bnet_UgcUploadDetails_GetRefChecksum(UnkObject* self) {
 }   // namespace ns_bnet_UgcUploadDetails_GetRefChecksum
 
 // @f4 0x1426b0730
-namespace ns_bnet_UgcUploadDetails_GetRefContentId {
 void* bnet_UgcUploadDetails_GetRefContentId(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x200);
 }
-}   // namespace ns_bnet_UgcUploadDetails_GetRefContentId
 
 // @f4 0x1426b0820
 namespace ns_bnet_UgcUploadDetails_GetRefFilename {
@@ -202,13 +200,11 @@ void* bnet_UgcUploadDetails_GetRefStartTime(UnkObject* self) {
 }   // namespace ns_bnet_UgcUploadDetails_GetRefStartTime
 
 // @f4 0x1426b0910
-namespace ns_bnet_UgcUploadDetails_GetRefStatus {
 // Returns its argument unchanged.
 void* bnet_UgcUploadDetails_GetRefStatus(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_UgcUploadDetails_GetRefStatus
 
 // @f4 0x1426b0960
 namespace ns_bnet_UgcUploadDetails_GetRefUploadId {

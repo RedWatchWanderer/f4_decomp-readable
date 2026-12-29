@@ -49,7 +49,6 @@ void NiBox::GetPoint(NiPoint3& result, float fP0, float fP1, float fP2) const
 }   // namespace ns_NiBox_GetPoint
 
 // @f4 0x141bfb570
-namespace ns_NiBox_operator_ne {
 unsigned char NiBox_operator_eq();
 
 bool NiBox_operator_ne()
@@ -57,7 +56,6 @@ bool NiBox_operator_ne()
     unsigned char result = NiBox_operator_eq();
     return result == 0;
 }
-}   // namespace ns_NiBox_operator_ne
 
 // @f4 0x141bfbb10
 namespace ns_NiBox_LoadBinary {

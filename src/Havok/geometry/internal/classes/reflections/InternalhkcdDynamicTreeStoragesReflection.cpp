@@ -38,14 +38,12 @@ void* hkcdDynamicTree_DynamicStorage16_staticClass()
 }   // namespace ns_hkcdDynamicTree_DynamicStorage16_staticClass
 
 // @f4 0x141a82b20
-namespace ns_hkcdDynamicTree_DynamicStorageInt16_staticClass {
 extern unsigned char hkcdDynamicTreeDynamicStorageInt16Class[];
 
 void* hkcdDynamicTree_DynamicStorageInt16_staticClass()
 {
     return hkcdDynamicTreeDynamicStorageInt16Class;
 }
-}   // namespace ns_hkcdDynamicTree_DynamicStorageInt16_staticClass
 
 // @f4 0x141a82b30
 namespace ns_finishLoadedObjecthkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodec32 {
@@ -336,12 +334,10 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodecInt16
 
 // @f4 0x141a82e30
-namespace ns_finishLoadedObjecthkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodecRawUint {
 // src: PC_PDB_2019 0x141a82e30
 // Reflection finishing pass for the dynamic tree storage (anisotropic metric,
 // raw uint codec): the storage needs no end-of-load work, so the hook is empty.
 void finishLoadedObjecthkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodecRawUint(void *p, bool finishing) { }
-}   // namespace ns_finishLoadedObjecthkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodecRawUint
 
 // @f4 0x141a82e40
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodecRawUint {
@@ -564,11 +560,9 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeDynamicStorageInt16
 
 // @f4 0x141a830b0
-namespace ns_finishLoadedObjecthkcdDynamicTreeDynamicStoragePtr {
 void finishLoadedObjecthkcdDynamicTreeDynamicStoragePtr()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdDynamicTreeDynamicStoragePtr
 
 // @f4 0x141a830c0
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeDynamicStoragePtr {
@@ -1695,7 +1689,6 @@ void init_hkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodecRawUintClass()
 }   // namespace ns_init_hkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodecRawUintClass
 
 // @f4 0x142ae88f0
-namespace ns_init_hkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodecRawUlongClass {
 extern unsigned char hkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodecRawUlongClass[];
 extern unsigned char hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodecRawUlongClass[];
 
@@ -1705,7 +1698,6 @@ void init_hkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodecRawUlongClass(
 {
     hkClass_ctor(hkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodecRawUlongClass, "hkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodecRawUlong", hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodecRawUlongClass, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodecRawUlongClass
 
 // @f4 0x142ae8950
 namespace ns_init_hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodec32Class {
@@ -1790,7 +1782,6 @@ void init_hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDyna
 }   // namespace ns_init_hkcdDynamicTreeDynamicStorage0hkcdDynamicTreeAnisotropicMetrichkcdDynamicTreeCodecRawUlongClass
 
 // @f4 0x142ae8b10
-namespace ns_init_hkcdDynamicTreeDynamicStorage16Class {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -1813,7 +1804,6 @@ void hkClassInit_hkcdDynamicTreeDynamicStorage16()
     hkClass_ctor(&hkcdDynamicTreeDynamicStorage16Class, "hkcdDynamicTreeDynamicStorage16", &hkcdDynamicTreeDefaultDynamicStoragehkcdDynamicTreeCodec32Class, 0x18, 0, 0,
                   0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdDynamicTreeDynamicStorage16Class
 
 // @f4 0x142ae8b70
 namespace ns_init_hkcdDynamicTreeDynamicStorage32Class {

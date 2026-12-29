@@ -193,7 +193,6 @@ void AccumulatingValueModifierEffect_LoadGame(AccumulatingValueModifierEffectVie
 }   // namespace ns_AccumulatingValueModifierEffect_LoadGame
 
 // @f4 0x140c4d370
-namespace ns_AccumulatingValueModifierEffect_BeginHold {
 extern float fMagicAccumulatingModifierEffectHoldDuration_uValue_str;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -202,7 +201,6 @@ void AccumulatingValueModifierEffect_BeginHold(char* self)
     float value1 = fMagicAccumulatingModifierEffectHoldDuration_uValue_str;
     *reinterpret_cast<float*>((self + 0xB0)) = value1;
 }
-}   // namespace ns_AccumulatingValueModifierEffect_BeginHold
 
 // @f4 0x140c4d390
 namespace ns_AccumulatingValueModifierEffect_Start {
@@ -585,7 +583,6 @@ bool AccumulatingValueModifierEffect_lambda_9c5f314c_operator_call(unsigned int*
 }   // namespace ns_AccumulatingValueModifierEffect_lambda_9c5f314c_operator_call
 
 // @f4 0x140c4da60
-namespace ns_AccumulatingValueModifierEffect_lambda_f7e28341_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -595,7 +592,6 @@ bool AccumulatingValueModifierEffect_lambda_f7e28341_operator_call(void*, void**
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_AccumulatingValueModifierEffect_lambda_f7e28341_operator_call
 
 // @f4 0x140c4da80
 namespace ns_AccumulatingValueModifierEffect_lambda_f7e28341_helper_func_cdecl {
@@ -992,7 +988,6 @@ void MagicTarget_ForEachActiveEffect_FinishActiveEffectVisitor(Source* source, A
 }   // namespace ns_MagicTarget_ForEachActiveEffect_FinishActiveEffectVisitor
 
 // @f4 0x140c4df30
-namespace ns_FindMaxMagnitudeVisitor_operator_call {
 uint64_t ActiveEffect_QEffectSetting(uint64_t);
 uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 
@@ -1026,7 +1021,6 @@ uint32_t FindMaxMagnitudeVisitor_operator_call(uint64_t arg1, uint64_t arg2)
     }
     return 1;
 }
-}   // namespace ns_FindMaxMagnitudeVisitor_operator_call
 
 // @f4 0x140c4dfb0
 namespace ns_FinishActiveEffectVisitor_operator_call {
@@ -1128,7 +1122,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_AccumulatingValueModifierEffect
 
 // @f4 0x142a94120
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AccumulatingValueModifierEffect {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AccumulatingValueModifierEffect();
 
@@ -1136,7 +1129,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AccumulatingV
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AccumulatingValueModifierEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AccumulatingValueModifierEffect
 
 // @f4 0x142a94130
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AccumulatingValueModifierEffect {
@@ -1173,7 +1165,6 @@ void init_DEG_15_AccumulatingValueModifierEffect()
 }   // namespace ns_init_DEG_15_AccumulatingValueModifierEffect
 
 // @f4 0x142a94170
-namespace ns_init_DEG_1_AccumulatingValueModifierEffect {
 extern float DEG_TO_RAD_AccumulatingValueModifierEffect;
 extern float DEG_1_AccumulatingValueModifierEffect;
 
@@ -1181,7 +1172,6 @@ void init_DEG_1_AccumulatingValueModifierEffect()
 {
     DEG_1_AccumulatingValueModifierEffect = DEG_TO_RAD_AccumulatingValueModifierEffect;
 }
-}   // namespace ns_init_DEG_1_AccumulatingValueModifierEffect
 
 // @f4 0x142a94190
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AccumulatingValueModifierEffect {
@@ -1221,7 +1211,6 @@ float init_bhkConvert_fBS2HkScaleSC_AccumulatingValueModifierEffect()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_AccumulatingValueModifierEffect
 
 // @f4 0x142a941f0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_AccumulatingValueModifierEffect {
 extern float DEG_15_AccumulatingValueModifierEffect;
 extern float fMaxAngleToConsiderForwardC_AccumulatingValueModifierEffect;
 
@@ -1229,7 +1218,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_AccumulatingValueModifi
 {
     fMaxAngleToConsiderForwardC_AccumulatingValueModifierEffect = DEG_15_AccumulatingValueModifierEffect;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_AccumulatingValueModifierEffect
 
 // @f4 0x142a94210
 namespace ns_init_Movement_Constants_fSmallAngleS_AccumulatingValueModifierEffect {
@@ -1269,7 +1257,6 @@ void init_bhkConvert_vBS2HkScaleSC_AccumulatingValueModifierEffect()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_AccumulatingValueModifierEffect
 
 // @f4 0x142a94280
-namespace ns_init_bhkConvert_vHk2BSScaleSC_AccumulatingValueModifierEffect {
 extern float fHk2BSScaleSC_AccumulatingValueModifierEffect;
 extern float vHk2BSScaleSC_AccumulatingValueModifierEffect;
 extern float vHk2BSScaleSC_m128_f32_1_AccumulatingValueModifierEffect;
@@ -1281,7 +1268,6 @@ void init_bhkConvert_vHk2BSScaleSC_AccumulatingValueModifierEffect()
 	vHk2BSScaleSC_m128_f32_1_AccumulatingValueModifierEffect = fHk2BSScaleSC_AccumulatingValueModifierEffect;
 	vHk2BSScaleSC_m128_f32_2_AccumulatingValueModifierEffect = fHk2BSScaleSC_AccumulatingValueModifierEffect;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_AccumulatingValueModifierEffect
 
 // @f4 0x142bd4710
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AccumulatingValueModifierEffect {
@@ -1320,10 +1306,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Accumulating
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AccumulatingValueModifierEffect
 
 // @f4 0x142bd4790
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AccumulatingValueModifierEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AccumulatingValueModifierEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AccumulatingValueModifierEffect

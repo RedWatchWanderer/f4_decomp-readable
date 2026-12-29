@@ -10,8 +10,6 @@ SettingT<INISettingCollection> bHDRinCS("bHDRinCS:Display", false);
 }   // namespace ns_init_bHDRinCS
 
 // @f4 0x142c0a270
-namespace ns_atexit_bHDRinCS {
 // src: PC_PDB_2019 0x142b4cfa0: bHDRinCS. One definition, two functions: its dynamic initializer 0x142b4cfa0 and its atexit
 // destructor 0x142c0a270.
 SettingT<INISettingCollection> bHDRinCS("bHDRinCS:Display", false);
-}   // namespace ns_atexit_bHDRinCS

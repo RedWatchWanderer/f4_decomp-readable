@@ -35,12 +35,10 @@ void bhkVisualDebugger_RemoveWorld()
 }   // namespace ns_bhkVisualDebugger_RemoveWorld
 
 // @f4 0x141dc92e0
-namespace ns_bhkVisualDebugger_Step {
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_Step()
 {
 }
-}   // namespace ns_bhkVisualDebugger_Step
 
 // @f4 0x141dc92f0
 namespace ns_bhkVisualDebugger_SetObjectColor {
@@ -70,12 +68,10 @@ void bhkVisualDebugger_CaptureMovie()
 }   // namespace ns_bhkVisualDebugger_CaptureMovie
 
 // @f4 0x141dc9340
-namespace ns_bhkVisualDebugger_EndCurrentCapture {
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_EndCurrentCapture()
 {
 }
-}   // namespace ns_bhkVisualDebugger_EndCurrentCapture
 
 // @f4 0x141dc9350
 namespace ns_bhkVisualDebugger_SetPortNumber {
@@ -105,13 +101,11 @@ void bhkVisualDebugger_SetColorQuery(void* rcx)
 }   // namespace ns_bhkVisualDebugger_SetColorQuery
 
 // @f4 0x141dc9380
-namespace ns_bhkVisualDebugger_QIsActive {
 // Always false (a trivial override).
 bool bhkVisualDebugger_QIsActive()
 {
     return false;
 }
-}   // namespace ns_bhkVisualDebugger_QIsActive
 
 // @f4 0x141dc9390
 namespace ns_bhkVisualDebugger_QShowDisabledAsserts {
@@ -138,12 +132,10 @@ void bhkVisualDebugger_SetDebugDisplayNode()
 }   // namespace ns_bhkVisualDebugger_SetDebugDisplayNode
 
 // @f4 0x141dc93c0
-namespace ns_bhkVisualDebugger_UpdateDebugDisplay {
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_UpdateDebugDisplay()
 {
 }
-}   // namespace ns_bhkVisualDebugger_UpdateDebugDisplay
 
 // @f4 0x141dc93d0
 namespace ns_bhkVisualDebugger_RefreshBody {
@@ -170,12 +162,10 @@ void bhkVisualDebugger_AddThread()
 }   // namespace ns_bhkVisualDebugger_AddThread
 
 // @f4 0x141dc9400
-namespace ns_bhkVisualDebugger_RemoveThread {
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_RemoveThread()
 {
 }
-}   // namespace ns_bhkVisualDebugger_RemoveThread
 
 // @f4 0x141dc9410
 namespace ns_UpdateDebugColor {
@@ -331,14 +321,12 @@ void init_LocalProcessA()
 }   // namespace ns_init_LocalProcessA
 
 // @f4 0x142af8cb0
-namespace ns_init_WorldLock {
 extern int WorldLock_uiLockCount;
 
 void init_WorldLock()
 {
     WorldLock_uiLockCount = 0;
 }
-}   // namespace ns_init_WorldLock
 
 // @f4 0x142af8cc0
 namespace ns_init_bhavokDebugS {
@@ -413,7 +401,6 @@ void InitINISetting_bshowDisabledAsserts_HAVOK()
 }   // namespace ns_init_bshowDisabledAsserts
 
 // @f4 0x142af8de0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkVisualDebugger {
 extern float fHk2BSScaleSC_bhkVisualDebugger;
 extern float fBS2HkScaleSC_bhkVisualDebugger;
 
@@ -422,7 +409,6 @@ void init_bhkConvert_fBS2HkScaleSC_bhkVisualDebugger()
 {
     fBS2HkScaleSC_bhkVisualDebugger = 1.0f / fHk2BSScaleSC_bhkVisualDebugger;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkVisualDebugger
 
 // @f4 0x142af8e00
 namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkVisualDebugger {
@@ -505,7 +491,6 @@ void DestroyINISetting_bHavokDebug_HAVOK()
 }   // namespace ns_atexit_bhavokDebugS
 
 // @f4 0x142c00800
-namespace ns_atexit_bregisterAllVDBViewersS {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -522,7 +507,6 @@ void DestroyINISetting_bRegisterAllVDBViewers_HAVOK()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bregisterAllVDBViewersS));
 	Setting_dtor(&bregisterAllVDBViewersS);
 }
-}   // namespace ns_atexit_bregisterAllVDBViewersS
 
 // @f4 0x142c00840
 namespace ns_atexit_bshowDisabledAsserts {

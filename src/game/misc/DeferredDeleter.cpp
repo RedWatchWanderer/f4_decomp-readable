@@ -1171,7 +1171,6 @@ void DDQueueCollection_PostCleanupAllQueues(Object* object)
 }   // namespace ns_DDQueueCollection_PostCleanupAllQueues
 
 // @f4 0x140d24f80
-namespace ns_DDQueueCollection_ProcessEvent {
 void DDQueueCollection_DeleteAll();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -1183,7 +1182,6 @@ uint32_t DDQueueCollection_ProcessEvent(char* self, char* arEvent)
     }
     return 0;
 }
-}   // namespace ns_DDQueueCollection_ProcessEvent
 
 // @f4 0x140d24fb0
 namespace ns_DeferredDeleter_lambda_aa039f3f_operator_call {
@@ -2571,7 +2569,6 @@ void* BSTLocklessQueue_ObjMultiProdCons_MovieResource_4_0_ctor(void* apThis)
 }   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_MovieResource_4_0_ctor
 
 // @f4 0x140d26960
-namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BSPointerHandle_TESObjectREFR {
 void BSTLocklessQueue_ObjQueueBase_ctor_PtrMultiProdCons_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(void* apThis);
 
 void* BSTLocklessQueue_ObjMultiProdCons_ctor_BSPointerHandle_TESObjectREFR(void* apThis)
@@ -2579,7 +2576,6 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_BSPointerHandle_TESObjectREFR(void*
 	BSTLocklessQueue_ObjQueueBase_ctor_PtrMultiProdCons_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BSPointerHandle_TESObjectREFR
 
 // @f4 0x140d26980
 namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_TESObjectREFR_2048 {
@@ -4423,7 +4419,6 @@ extern "C" IDDQueueCollection* IDDQueueCollection_ctor(IDDQueueCollection* self)
 }   // namespace ns_IDDQueueCollection_ctor
 
 // @f4 0x140d28d90
-namespace ns_DeferredDeleter_QueueStatusEvent_ctor {
 void BSFixedString_ctor_2(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -4434,7 +4429,6 @@ char* DeferredDeleter_QueueStatusEvent_ctor(char* self, void* aName, uint32_t aM
     *reinterpret_cast<uint32_t*>((self + 0xC)) = aCurSize;
     return self;
 }
-}   // namespace ns_DeferredDeleter_QueueStatusEvent_ctor
 
 // @f4 0x140d28dd0
 namespace ns_BSTArray_dtor_DeferredDeleter {
@@ -7314,7 +7308,6 @@ uint32_t BSTArray_Add_DeferredDeleter(PointerArray* array, void* const& item) {
 }   // namespace ns_BSTArray_Add_DeferredDeleter
 
 // @f4 0x140d2b6f0
-namespace ns_BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_Add {
 char* BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_Reserve();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -7329,7 +7322,6 @@ uint32_t BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_Add(char* sel
     uint32_t value4 = value3 - 1;
     return value4;
 }
-}   // namespace ns_BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_Add
 
 // @f4 0x140d2b720
 namespace ns_BSTObjectArena_MuzzleFlash_BSTObjectArenaHeapAlloc_256_Add {
@@ -10831,7 +10823,6 @@ void BSTLocklessQueue_PtrMultiProdCons_Clear_BSPointerHandle_TESObjectREFR_BSUnt
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128
 
 // @f4 0x140d2e520
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSAnimationGraphManager {
 extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
 
 void BSTLocklessQueue_PtrMultiProdCons_Clear_BSAnimationGraphManager(void* apArg1)
@@ -10842,7 +10833,6 @@ void BSTLocklessQueue_PtrMultiProdCons_Clear_BSAnimationGraphManager(void* apArg
     *(int*)((uint8_t*)apArg1 + 0x480) = 0;
     *(int*)((uint8_t*)apArg1 + 0x580) = 0;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSAnimationGraphManager
 
 // @f4 0x140d2e560
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BipedAnim {
@@ -11602,7 +11592,6 @@ int MeasureRingDistance128At400And500(const int* fields) {
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_GetNumElements
 
 // @f4 0x140d2ef60
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_GetNumElements {
 // src: REASONED returns the forward distance between two masked ring indices.
 int MeasureRingDistance64At200And300(const int* fields) {
     const int to = fields[192];
@@ -11612,7 +11601,6 @@ int MeasureRingDistance64At200And300(const int* fields) {
     }
     return (to & 63) - (from & 63) + 64;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_GetNumElements
 
 // @f4 0x140d2ef80
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_GetNumElements {
@@ -11834,7 +11822,6 @@ int MeasureRingDistance128At600And700(const int* fields) {
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_BSAnimationGraphManager
 
 // @f4 0x140d2f1b0
-namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_BipedAnim {
 // src: REASONED returns the forward distance between two masked ring indices.
 int MeasureRingDistance128At600And700(const int* fields) {
     const int to = fields[448];
@@ -11844,7 +11831,6 @@ int MeasureRingDistance128At600And700(const int* fields) {
     }
     return (to & 127) - (from & 127) + 128;
 }
-}   // namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_BipedAnim
 
 // @f4 0x140d2f1d0
 namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_BSCloneReserver {
@@ -12425,7 +12411,6 @@ bool HasRingEntries4096WithPendingAt144B8(const int* fields) {
 }   // namespace ns_ProcessQueuePolicyBase_TempEffectQueuePolicy_HasItems
 
 // @f4 0x140d2f680
-namespace ns_QueueWithOverflow_TESBoundObject_64_HasItems {
 // src: REASONED reports whether either the ring or deferred storage has pending entries.
 bool HasRingEntries128WithPendingAtE38(const int* fields) {
     const int to = fields[448];
@@ -12437,7 +12422,6 @@ bool HasRingEntries128WithPendingAtE38(const int* fields) {
     }
     return present;
 }
-}   // namespace ns_QueueWithOverflow_TESBoundObject_64_HasItems
 
 // @f4 0x140d2f6c0
 namespace ns_QueueWithOverflow_MuzzleFlash_32_HasItems {
@@ -12669,7 +12653,6 @@ void BSTSingletonSDM_InitSDM_BipedAnimQueuePolicy()
 }   // namespace ns_BSTSingletonSDM_InitSDM_BipedAnimQueuePolicy
 
 // @f4 0x140d2fa40
-namespace ns_BSTSingletonSDM_InitSDM_CloneReserverQueuePolicy {
 struct Singleton;
 struct SingletonSource;
 extern Singleton* BSTSingletonSDMBase_pinstanceS_CloneReserverQueuePolicy;
@@ -12682,7 +12665,6 @@ void BSTSingletonSDM_InitSDM_CloneReserverQueuePolicy()
     if (!BSTSingletonSDMBase_pinstanceS_CloneReserverQueuePolicy)
         BSTSingletonSDMBase_pinstanceS_CloneReserverQueuePolicy = CleanupQueue_ctor_CloneReserverQueuePolicy(&BSTSingletonSDMOpStaticBuffer_cBuffer_CloneReserverQueuePolicy);
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_CloneReserverQueuePolicy
 
 // @f4 0x140d2fa70
 namespace ns_BSTSingletonSDM_InitSDM_MovieResourceQueuePolicy {
@@ -12942,7 +12924,6 @@ void BSTSingletonSDMBase_InitSDM_TempEffectQueuePolicy()
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_TempEffectQueuePolicy
 
 // @f4 0x140d2fd70
-namespace ns_BSTSingletonSDMBase_InitSDM_DDQueueCollection {
 struct Singleton;
 struct SingletonSource;
 extern Singleton* BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
@@ -12955,7 +12936,6 @@ void BSTSingletonSDMBase_InitSDM_DDQueueCollection()
     if (!BSTSingletonSDMBase_pinstanceS_DDQueueCollection)
         BSTSingletonSDMBase_pinstanceS_DDQueueCollection = DDQueueCollection_ctor(&BSTSingletonSDMOpStaticBuffer_DDQueueCollection_QBuffer_cBuffer);
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_DDQueueCollection
 
 // @f4 0x140d2fda0
 namespace ns_DDQueueCollection_IsDeletingDefferred {

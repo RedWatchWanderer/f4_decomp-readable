@@ -210,7 +210,6 @@ bool MovementAvoidBoxManager::RemoveOperation(uint32_t aiSenderID)
 }   // namespace ns_MovementAvoidBoxManager_RemoveOperation
 
 // @f4 0x142531670
-namespace ns_Find_MovementAvoidBoxOperation {
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindDwordKeyAt0Stride50FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -223,7 +222,6 @@ uint32_t FindDwordKeyAt0Stride50FromIndex(const BSTArrayHeapAllocator* entries, 
     }
     return result;
 }
-}   // namespace ns_Find_MovementAvoidBoxOperation
 
 // @f4 0x1425316c0
 namespace ns_BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_ctor {
@@ -448,7 +446,6 @@ extern "C" Obj* MovementAvoidBoxResultSignal_Result_operator_assign(Obj* self, O
 }   // namespace ns_MovementAvoidBoxResultSignal_Result_operator_assign
 
 // @f4 0x1425319a0
-namespace ns_MovementAvoidBoxOperation_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -468,7 +465,6 @@ void* MovementAvoidBoxOperation_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_MovementAvoidBoxOperation_scalar_deleting_dtor
 
 // @f4 0x142531ae0
 namespace ns_BSTArray_AddUninitialized_MovementAvoidBoxOperation {
@@ -695,7 +691,6 @@ void MovementAvoidBoxResultSignal::Set(const MovementAvoidBoxResultSignal::Resul
 }   // namespace ns_MovementAvoidBoxResultSignal_Set
 
 // @f4 0x142b3c130
-namespace ns_init_DEG_1_MovementAvoidBoxManager {
 extern float DEG_TO_RAD_MovementAvoidBoxManager;
 extern float DEG_1_MovementAvoidBoxManager;
 
@@ -703,7 +698,6 @@ void init_DEG_1_MovementAvoidBoxManager()
 {
     DEG_1_MovementAvoidBoxManager = DEG_TO_RAD_MovementAvoidBoxManager;
 }
-}   // namespace ns_init_DEG_1_MovementAvoidBoxManager
 
 // @f4 0x142b3c150
 namespace ns_init_DEG_45_MovementAvoidBoxManager {
@@ -718,7 +712,6 @@ void init_DEG_45_MovementAvoidBoxManager()
 }   // namespace ns_init_DEG_45_MovementAvoidBoxManager
 
 // @f4 0x142b3c170
-namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementAvoidBoxManager {
 extern float real_3f800000;
 extern float fHk2BSScaleSC_MovementAvoidBoxManager;
 extern float fBS2HkScaleSC_MovementAvoidBoxManager;
@@ -727,7 +720,6 @@ void init_bhkConvert_fBS2HkScaleSC_MovementAvoidBoxManager()
 {
 	fBS2HkScaleSC_MovementAvoidBoxManager = real_3f800000 / fHk2BSScaleSC_MovementAvoidBoxManager;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementAvoidBoxManager
 
 // @f4 0x142b3c190
 namespace ns_init_iMaxAvoidBoxCheckPerFrame {
@@ -754,7 +746,6 @@ void InitINISetting_iMaxAvoidBoxCheckPerFrame_Pathfinding()
 }   // namespace ns_init_iMaxAvoidBoxCheckPerFrame
 
 // @f4 0x142b3c1f0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_MovementAvoidBoxManager {
 extern float fBS2HkScaleSC_MovementAvoidBoxManager;
 extern float vBS2HkScaleSC_MovementAvoidBoxManager;
 extern float vBS2HkScaleSC_m128_f32_1_MovementAvoidBoxManager;
@@ -766,7 +757,6 @@ void init_bhkConvert_vBS2HkScaleSC_MovementAvoidBoxManager()
 	vBS2HkScaleSC_m128_f32_1_MovementAvoidBoxManager = fBS2HkScaleSC_MovementAvoidBoxManager;
 	vBS2HkScaleSC_m128_f32_2_MovementAvoidBoxManager = fBS2HkScaleSC_MovementAvoidBoxManager;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_MovementAvoidBoxManager
 
 // @f4 0x142b3c220
 namespace ns_init_bhkConvert_vHk2BSScaleSC_MovementAvoidBoxManager {
@@ -784,7 +774,6 @@ void init_bhkConvert_vHk2BSScaleSC_MovementAvoidBoxManager()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MovementAvoidBoxManager
 
 // @f4 0x142c030a0
-namespace ns_atexit_iMaxAvoidBoxCheckPerFrame {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -801,4 +790,3 @@ void DestroyINISetting_iMaxAvoidBoxCheckPerFrame_Pathfinding()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&iMaxAvoidBoxCheckPerFrame));
 	Setting_dtor(&iMaxAvoidBoxCheckPerFrame);
 }
-}   // namespace ns_atexit_iMaxAvoidBoxCheckPerFrame

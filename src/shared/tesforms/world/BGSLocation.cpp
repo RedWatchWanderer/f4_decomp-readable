@@ -4084,7 +4084,6 @@ bool BGSLocation_lambda_30beadaa_helper_func_cdecl(ManagedObject* const& object)
 }   // namespace ns_BGSLocation_lambda_30beadaa_helper_func_cdecl
 
 // @f4 0x140383620
-namespace ns_BGSLocation_lambda_927fc9ce_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -4093,7 +4092,6 @@ bool BGSLocation_lambda_927fc9ce_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_BGSLocation_lambda_927fc9ce_operator_call
 
 // @f4 0x140383640
 namespace ns_BGSLocation_lambda_927fc9ce_helper_func_cdecl {
@@ -9867,7 +9865,6 @@ extern "C" void BSTArray_UnloadedRefData_BSTArrayHeapAllocator_ConstructDefaultI
 }   // namespace ns_BSTArray_UnloadedRefData_BSTArrayHeapAllocator_ConstructDefaultItems
 
 // @f4 0x140389950
-namespace ns_BSTScatterTableKernel_ConstructEntry_BSTArray_BSTTuple {
 void BSTScatterTableKernel_ConstructEntry_BSTArray_BSTTuple(void *destination, void *value, const uint32_t *first,
                    const void *const *second) {
   if (destination) {
@@ -9878,7 +9875,6 @@ void BSTScatterTableKernel_ConstructEntry_BSTArray_BSTTuple(void *destination, v
     *reinterpret_cast<const void **>(bytes + 8) = secondValue;
   }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSTArray_BSTTuple
 
 // @f4 0x140389970
 namespace ns_BSTScatterTableKernel_ConstructEntry_EnableParentData {
@@ -11253,12 +11249,10 @@ void BSTScatterTableKernel_NoOpFunctor_BSTArray_BSTTuple()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTArray_BSTTuple
 
 // @f4 0x14038a6c0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_EnableParentData {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_EnableParentData()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_EnableParentData
 
 // @f4 0x14038a6d0
 namespace ns_BSTScatterTableKernel_NoOpFunctor_SpecialRefMetaData {
@@ -13405,7 +13399,6 @@ void init_BGSLocation_EnableParentMap()
 }   // namespace ns_init_BGSLocation_EnableParentMap
 
 // @f4 0x1429cad70
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLocation {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLocation();
 int atexit_atonexit(void (*callback)());
@@ -13422,7 +13415,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLoc
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLocation);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLocation
 
 // @f4 0x1429cada0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSLocation {
@@ -13604,7 +13596,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSLocation()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSLocation
 
 // @f4 0x1429caee0
-namespace ns_init_MetaMapLock {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -13615,7 +13606,6 @@ void init_MetaMapLock()
 {
     BSReadWriteLock_ctor(MetaMapLock);
 }
-}   // namespace ns_init_MetaMapLock
 
 // @f4 0x1429caef0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSLocation {
@@ -13825,13 +13815,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLocation()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLocation
 
 // @f4 0x142b68320
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSLocation {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSLocation()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSLocation
 
 // @f4 0x142b68330
 namespace ns_atexit_BGSLocation_MetaDataMap {

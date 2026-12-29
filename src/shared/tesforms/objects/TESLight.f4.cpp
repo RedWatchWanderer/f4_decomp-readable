@@ -922,11 +922,9 @@ SettingT<INISettingCollection> bUseConstant("bUseConstant:bLightAttenuation", fa
 }   // namespace ns_init_bUseConstant
 
 // @f4 0x1429c4790
-namespace ns_init_bUseLinear {
 // src: PC_PDB_2019 0x1429c4790: bUseLinear. One definition, two functions: its dynamic initializer 0x1429c4790 and its atexit
 // destructor 0x142b64630.
 SettingT<INISettingCollection> bUseLinear("bUseLinear:bLightAttenuation", false);
-}   // namespace ns_init_bUseLinear
 
 // @f4 0x1429c47f0
 namespace ns_init_bUseQuadratic {
@@ -936,11 +934,9 @@ SettingT<INISettingCollection> bUseQuadratic("bUseQuadratic:bLightAttenuation", 
 }   // namespace ns_init_bUseQuadratic
 
 // @f4 0x142b645f0
-namespace ns_atexit_bUseConstant {
 // src: PC_PDB_2019 0x1429c4730: bUseConstant. One definition, two functions: its dynamic initializer 0x1429c4730 and its atexit
 // destructor 0x142b645f0.
 SettingT<INISettingCollection> bUseConstant("bUseConstant:bLightAttenuation", false);
-}   // namespace ns_atexit_bUseConstant
 
 // @f4 0x142b64630
 namespace ns_atexit_bUseLinear {
@@ -950,11 +946,9 @@ SettingT<INISettingCollection> bUseLinear("bUseLinear:bLightAttenuation", false)
 }   // namespace ns_atexit_bUseLinear
 
 // @f4 0x142b64670
-namespace ns_atexit_bUseQuadratic {
 // src: PC_PDB_2019 0x1429c47f0: bUseQuadratic. One definition, two functions: its dynamic initializer 0x1429c47f0 and its atexit
 // destructor 0x142b64670.
 SettingT<INISettingCollection> bUseQuadratic("bUseQuadratic:bLightAttenuation", true);
-}   // namespace ns_atexit_bUseQuadratic
 
 // @f4 0x142b646b0
 namespace ns_atexit_sLightFactory {

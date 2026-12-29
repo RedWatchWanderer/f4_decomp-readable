@@ -749,7 +749,6 @@ BSTHashMapBase* BSTHashMapBase_ctor_IHandlerFunctor(BSTHashMapBase* aThis, const
 }   // namespace ns_BSTHashMapBase_ctor_IHandlerFunctor
 
 // @f4 0x140f65f40
-namespace ns_BSTScatterTable_ctor_IHandlerFunctor {
 void BSTScatterTableBase_ctor_IHandlerFunctor(void* apThis);
 
 void* BSTScatterTable_ctor_IHandlerFunctor(void* apThis)
@@ -757,7 +756,6 @@ void* BSTScatterTable_ctor_IHandlerFunctor(void* apThis)
 	BSTScatterTableBase_ctor_IHandlerFunctor(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTScatterTable_ctor_IHandlerFunctor
 
 // @f4 0x140f65fa0
 namespace ns_BSTScatterTableBase_ctor_IHandlerFunctor {
@@ -1303,7 +1301,6 @@ void* ScalarDeletingDestructor(DoNothingUnhandledPolicy<BSFixedString>* object, 
 }   // namespace ns_DoNothingUnhandledPolicy_BSFixedString_scalar_deleting_dtor
 
 // @f4 0x140f66870
-namespace ns_BSTScatterTableHeapAllocator_Allocate_IHandlerFunctor {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -1321,7 +1318,6 @@ void* BSTScatterTableHeapAllocator_Allocate_IHandlerFunctor(ArrayAllocator*, uin
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_IHandlerFunctor
 
 // @f4 0x140f66900
 namespace ns_BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_Actor {
@@ -1620,12 +1616,10 @@ void BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_256()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_256
 
 // @f4 0x140f66d00
-namespace ns_BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_Actor {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_Actor()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_Actor
 
 // @f4 0x140f66d10
 namespace ns_BSTSingletonImplicit_QInstance_IHandlerFunctor {
@@ -1949,14 +1943,12 @@ int init_ResponseDefinitionRootDirSC()
 }   // namespace ns_init_ResponseDefinitionRootDirSC
 
 // @f4 0x142be72e0
-namespace ns_atexit_ResponseDefinitionRootDirSC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char ResponseDefinitionRootDirSC;
 void BSFixedString_dtor(void *object);
 
 void atexit_ResponseDefinitionRootDirSC() { BSFixedString_dtor(&ResponseDefinitionRootDirSC); }
-}   // namespace ns_atexit_ResponseDefinitionRootDirSC
 
 // @f4 0x142be72f0
 namespace ns_atexit_BSTSingletonImplicit_instance_IHandlerFunctor {

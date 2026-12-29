@@ -192,13 +192,11 @@ void* MovementAgentPathFollowerVirtual_GetPipelineStageInterface(MovementAgentPa
 }   // namespace ns_MovementAgentPathFollowerVirtual_GetPipelineStageInterface
 
 // @f4 0x1425428a0
-namespace ns_MovementAgentPathFollowerVirtual_Activate {
 class MovementAgentPathFollowerVirtual;
 
 void MovementAgentPathFollowerVirtual_Activate(MovementAgentPathFollowerVirtual*)
 {
 }
-}   // namespace ns_MovementAgentPathFollowerVirtual_Activate
 
 // @f4 0x1425428b0
 namespace ns_MovementAgentPathFollowerVirtual_Init {
@@ -261,7 +259,6 @@ void MovementAgentPathFollowerVirtual_UnregisterWithController(MovementAgentPath
 }   // namespace ns_MovementAgentPathFollowerVirtual_UnregisterWithController
 
 // @f4 0x142542960
-namespace ns_MovementAgentPathFollowerVirtual_GetAgentType {
 extern int S4_MovementAgentPathFollowerVirtual;
 extern unsigned char typeString_MovementAgentPathFollowerVirtual[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -278,7 +275,6 @@ void* MovementAgentPathFollowerVirtual_GetAgentType()
     }
     return typeString_MovementAgentPathFollowerVirtual;
 }
-}   // namespace ns_MovementAgentPathFollowerVirtual_GetAgentType
 
 // @f4 0x1425429c0
 namespace ns_MovementAgentPathFollowerVirtual_QClassAgentType {
@@ -301,10 +297,8 @@ void* MovementAgentPathFollowerVirtual_QClassAgentType()
 }   // namespace ns_MovementAgentPathFollowerVirtual_QClassAgentType
 
 // @f4 0x142542a20
-namespace ns_MovementAgentPathFollowerVirtual_GetAgentSaveType {
 // Returns a fixed byte-sized constant.
 unsigned char MovementAgentPathFollowerVirtual_GetAgentSaveType() { return 14; }
-}   // namespace ns_MovementAgentPathFollowerVirtual_GetAgentSaveType
 
 // @f4 0x142542a30
 namespace ns_MovementAgentPathFollowerVirtual_QClassAgentSaveType {
@@ -345,13 +339,11 @@ void MovementAgentPathFollowerVirtual_GetPathManagerAgentType(BSTArray* self)
 }   // namespace ns_MovementAgentPathFollowerVirtual_GetPathManagerAgentType
 
 // @f4 0x142542a80
-namespace ns_MovementAgentPathFollowerVirtual_UpdateSmallDelta {
 class MovementAgentPathFollowerVirtual;
 
 void MovementAgentPathFollowerVirtual_UpdateSmallDelta(MovementAgentPathFollowerVirtual*)
 {
 }
-}   // namespace ns_MovementAgentPathFollowerVirtual_UpdateSmallDelta
 
 // @f4 0x142542a90
 namespace ns_MovementAgentPathFollowerVirtual_UpdateLargeDelta {
@@ -769,12 +761,10 @@ bool MovementAgentPathFollowerVirtual_QLastPathInterrupted(MovementAgentPathFoll
 }   // namespace ns_MovementAgentPathFollowerVirtual_QLastPathInterrupted
 
 // @f4 0x142542df0
-namespace ns_MovementAgentPathFollowerVirtual_QCurrentPathParameter {
 float MovementAgentPathFollowerVirtual_QCurrentPathParameter()
 {
     return 0.0f;
 }
-}   // namespace ns_MovementAgentPathFollowerVirtual_QCurrentPathParameter
 
 // @f4 0x142542e00
 namespace ns_MovementAgentPathFollowerVirtual_IsPathing {
@@ -942,14 +932,12 @@ bool MovementAgentPathFollowerVirtual_GetCurrentGoalAndRadius(const MovementAgen
 }   // namespace ns_MovementAgentPathFollowerVirtual_GetCurrentGoalAndRadius
 
 // @f4 0x142542f60
-namespace ns_MovementAgentPathFollowerVirtual_GetDistanceToCurrentGoal {
 class MovementAgentPathFollowerVirtual;
 
 bool MovementAgentPathFollowerVirtual_GetDistanceToCurrentGoal(const MovementAgentPathFollowerVirtual*)
 {
     return false;
 }
-}   // namespace ns_MovementAgentPathFollowerVirtual_GetDistanceToCurrentGoal
 
 // @f4 0x142543040
 namespace ns_MovementAgentPathFollowerVirtual_SaveGame {
@@ -1313,7 +1301,6 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementAgentPathFollowerVirtual_M
 }   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementAgentPathFollowerVirtual
 
 // @f4 0x142543a60
-namespace ns_MovementAgentPathFollowerVirtual_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1333,7 +1320,6 @@ void* MovementAgentPathFollowerVirtual_scalar_deleting_dtor(void* apArg1, int ap
     }
     return apArg1;
 }
-}   // namespace ns_MovementAgentPathFollowerVirtual_scalar_deleting_dtor
 
 // @f4 0x142543ac0
 namespace ns_BSTDerivedCreator_MovementAgentPathFollowerVirtual_MovementAgent_Create {
@@ -1368,7 +1354,6 @@ MovementAgent* Create(BSTDerivedCreator<MovementAgentPathFollowerVirtual, Moveme
 
 // @f4 0x142543b10
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_MovementAgentPathFollowerVirtual_MovementAgent_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
@@ -1379,7 +1364,6 @@ void BSTDerivedCreator_MovementAgentPathFollowerVirtual_MovementAgent_Destroy(vo
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_MovementAgentPathFollowerVirtual_MovementAgent_Destroy
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142543b30
@@ -1423,7 +1407,6 @@ void init_DEG_15_MovementAgentPathFollowerVirtual()
 }   // namespace ns_init_DEG_15_MovementAgentPathFollowerVirtual
 
 // @f4 0x142b3d660
-namespace ns_init_DEG_1_MovementAgentPathFollowerVirtual {
 extern float DEG_TO_RAD_MovementAgentPathFollowerVirtual;
 extern float DEG_1_MovementAgentPathFollowerVirtual;
 
@@ -1431,7 +1414,6 @@ void init_DEG_1_MovementAgentPathFollowerVirtual()
 {
     DEG_1_MovementAgentPathFollowerVirtual = DEG_TO_RAD_MovementAgentPathFollowerVirtual;
 }
-}   // namespace ns_init_DEG_1_MovementAgentPathFollowerVirtual
 
 // @f4 0x142b3d7a0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementAgentPathFollowerVirtual {
@@ -1445,7 +1427,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementAgentPathFollow
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementAgentPathFollowerVirtual
 
 // @f4 0x142b3d7c0
-namespace ns_init_Movement_Constants_fSmallAngleS_MovementAgentPathFollowerVirtual {
 extern float DEG_1_MovementAgentPathFollowerVirtual;
 extern float fSmallAngleS_MovementAgentPathFollowerVirtual;
 
@@ -1453,7 +1434,6 @@ void init_Movement_Constants_fSmallAngleS_MovementAgentPathFollowerVirtual()
 {
     fSmallAngleS_MovementAgentPathFollowerVirtual = DEG_1_MovementAgentPathFollowerVirtual;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementAgentPathFollowerVirtual
 
 // @f4 0x142b3d7e0
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementAgentPathFollowerVirtual {
@@ -1467,7 +1447,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementAgentPathFollowerVirtual(
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementAgentPathFollowerVirtual
 
 // @f4 0x142c03630
-namespace ns_atexit_autoRegisterMovementAgentPathFollowerVirtual {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_MovementAgent_vftable;
@@ -1477,7 +1456,6 @@ void atexit_autoRegisterMovementAgentPathFollowerVirtual()
 {
     autoRegisterMovementAgentPathFollowerVirtual = &IBSTCreator_MovementAgent_vftable;
 }
-}   // namespace ns_atexit_autoRegisterMovementAgentPathFollowerVirtual
 
 // @f4 0x142c03640
 namespace ns_atexit_MovementAgentPathFollowerVirtual_QClassAgentType_typeString {

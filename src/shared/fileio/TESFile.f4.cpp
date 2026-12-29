@@ -2692,11 +2692,9 @@ SettingT<INISettingCollection> bEnableFileStreamerForESM("bEnableFileStreamerFor
 }   // namespace ns_init_bEnableFileStreamerForESM
 
 // @f4 0x1429aa5d0
-namespace ns_init_fMasterFilePreLoadMB {
 // src: PC_PDB_2019 0x1429aa5d0: fMasterFilePreLoadMB. One definition, two functions: its dynamic initializer 0x1429aa5d0 and its atexit
 // destructor 0x142b57030.
 SettingT<INISettingCollection> fMasterFilePreLoadMB("fMasterFilePreLoadMB:General", 40.0f);
-}   // namespace ns_init_fMasterFilePreLoadMB
 
 // @f4 0x1429aa640
 namespace ns_init_iESMFileStreamerPriority {
@@ -2706,11 +2704,9 @@ SettingT<INISettingCollection> iESMFileStreamerPriority("iESMFileStreamerPriorit
 }   // namespace ns_init_iESMFileStreamerPriority
 
 // @f4 0x142b56ff0
-namespace ns_atexit_bEnableFileStreamerForESM {
 // src: PC_PDB_2019 0x1429aa570: bEnableFileStreamerForESM. One definition, two functions: its dynamic initializer 0x1429aa570 and its atexit
 // destructor 0x142b56ff0.
 SettingT<INISettingCollection> bEnableFileStreamerForESM("bEnableFileStreamerForESM:General", true);
-}   // namespace ns_atexit_bEnableFileStreamerForESM
 
 // @f4 0x142b57030
 namespace ns_atexit_fMasterFilePreLoadMB {
@@ -2720,8 +2716,6 @@ SettingT<INISettingCollection> fMasterFilePreLoadMB("fMasterFilePreLoadMB:Genera
 }   // namespace ns_atexit_fMasterFilePreLoadMB
 
 // @f4 0x142b57070
-namespace ns_atexit_iESMFileStreamerPriority {
 // src: PC_PDB_2019 0x1429aa640: iESMFileStreamerPriority. One definition, two functions: its dynamic initializer 0x1429aa640 and its atexit
 // destructor 0x142b57070.
 SettingT<INISettingCollection> iESMFileStreamerPriority("iESMFileStreamerPriority:General", 1);
-}   // namespace ns_atexit_iESMFileStreamerPriority

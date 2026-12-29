@@ -4057,7 +4057,6 @@ bool Sky_lambda_ffb074e8_operator_call(void* unused, Record** recordSlot) {
 }   // namespace ns_Sky_lambda_ffb074e8_operator_call
 
 // @f4 0x1406566b0
-namespace ns_Sky_lambda_ffb074e8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4074,7 +4073,6 @@ bool Sky_lambda_ffb074e8_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_Sky_lambda_ffb074e8_helper_func_cdecl
 
 // @f4 0x140656730
 namespace ns_Sky_lambda_d68f508c_operator_call {
@@ -4710,7 +4708,6 @@ RefCell42a* NiPointer_ReferenceEffect_operator_assign_Sky_2(RefCell42a* self, Re
 }   // namespace ns_NiPointer_ReferenceEffect_operator_assign_Sky_2
 
 // @f4 0x140657200
-namespace ns_SkyStaticFindFunctor_operator_call {
 uint32_t SkyStaticFindFunctor_operator_call(uint64_t arg1, uint64_t arg2)
 {
     if (!(arg2 == 0)) {
@@ -4725,7 +4722,6 @@ uint32_t SkyStaticFindFunctor_operator_call(uint64_t arg1, uint64_t arg2)
     }
     return 1;
 }
-}   // namespace ns_SkyStaticFindFunctor_operator_call
 
 // @f4 0x140657220
 namespace ns_NiColor_operator_add_assign {
@@ -5316,7 +5312,6 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_Sky_2(ScatterTable24* table, Scatter
 }   // namespace ns_BSTScatterTableKernel_GetAt_Sky_2
 
 // @f4 0x140657ff0
-namespace ns_BSTScatterTableBase_GetAtImpl_BSMultiBoundNode_BSPointerHandle {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
@@ -5346,7 +5341,6 @@ bool BSTScatterTableBase_GetAtImpl_BSMultiBoundNode_BSPointerHandle(uint8_t* sel
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSMultiBoundNode_BSPointerHandle
 
 // @f4 0x140658130
 namespace ns_BGSSaveGameBuffer_GetBuffer {
@@ -5848,7 +5842,6 @@ extern "C" void BGSSaveLoadScrapBuffer_SetBufferSize(Container* self, uint32_t c
 }   // namespace ns_BGSSaveLoadScrapBuffer_SetBufferSize
 
 // @f4 0x1429da570
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sky {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sky();
 int atexit_atonexit(void (*callback)());
@@ -5865,7 +5858,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sky() 
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sky);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sky
 
 // @f4 0x1429da5a0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Sky {
@@ -5981,14 +5973,12 @@ void InitGameSetting_fDaytimeColorExtension()
 }   // namespace ns_init_Sky_fDaytimeColorExtension
 
 // @f4 0x1429da6c0
-namespace ns_init_BSAttachTechniques_AttachTechniqueM_Sky {
 extern uint8_t atexit_BSAttachTechniques_AttachTechniqueM_Sky;
 void* atexit_atonexit(void*);
 
 void* init_BSAttachTechniques_AttachTechniqueM_Sky(void) {
     return atexit_atonexit(&atexit_BSAttachTechniques_AttachTechniqueM_Sky);
 }
-}   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_Sky
 
 // @f4 0x1429da6d0
 namespace ns_init_DEG_15_Sky {
@@ -6087,7 +6077,6 @@ float init_fFullDepthReciprocal()
 }   // namespace ns_init_fFullDepthReciprocal
 
 // @f4 0x1429dad20
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Sky {
 extern float DEG_15_Sky;
 extern float fMaxAngleToConsiderForwardC_Sky;
 
@@ -6095,7 +6084,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_Sky()
 {
     fMaxAngleToConsiderForwardC_Sky = DEG_15_Sky;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Sky
 
 // @f4 0x1429daf70
 namespace ns_init_fSecundaZOffset {
@@ -6262,13 +6250,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sky()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sky
 
 // @f4 0x142b70b40
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sky {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sky()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sky
 
 // @f4 0x142b70b50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sky {

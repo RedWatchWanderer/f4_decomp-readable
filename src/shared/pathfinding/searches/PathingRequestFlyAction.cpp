@@ -426,7 +426,6 @@ void PathingRequestFlyAction::Read(BSPathingStreamRead &arStream) {
 }   // namespace ns_PathingRequestFlyAction_Read
 
 // @f4 0x140793660
-namespace ns_PathingRequestFlyAction_lambda_2feccaa0_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -437,7 +436,6 @@ bool PathingRequestFlyAction_lambda_2feccaa0_operator_call(uint32_t* key, uint64
     }
     return false;
 }
-}   // namespace ns_PathingRequestFlyAction_lambda_2feccaa0_operator_call
 
 // @f4 0x1407936e0
 namespace ns_PathingRequestFlyAction_lambda_ec1ee69e_operator_call {
@@ -514,7 +512,6 @@ bool PathingRequestFlyAction_lambda_40a06804_operator_call(void*, void** handle)
 }   // namespace ns_PathingRequestFlyAction_lambda_40a06804_operator_call
 
 // @f4 0x140793860
-namespace ns_PathingRequestFlyAction_lambda_40a06804_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -525,7 +522,6 @@ bool PathingRequestFlyAction_lambda_40a06804_helper_func_cdecl(void* const& item
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_PathingRequestFlyAction_lambda_40a06804_helper_func_cdecl
 
 // @f4 0x140793890
 namespace ns_AutoRegisterCreator_ctor_PathingRequestFlyAction {
@@ -830,7 +826,6 @@ void* PathingRequestFlyAction_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_PathingRequestFlyAction_scalar_deleting_dtor
 
 // @f4 0x140793bf0
-namespace ns_BSTDerivedCreator_PathingRequestFlyAction_BSPathingRequest_Create {
 class MemoryManager;
 class PathingRequestFlyAction;
 class BSPathingRequest;
@@ -866,7 +861,6 @@ PathingRequestFlyAction* BSTDerivedCreator<PathingRequestFlyAction, BSPathingReq
     }
     return nullptr;
 }
-}   // namespace ns_BSTDerivedCreator_PathingRequestFlyAction_BSPathingRequest_Create
 
 // @f4 0x140793c40
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
@@ -952,7 +946,6 @@ void init_autoRegisterPathingRequestFlyAction()
 }   // namespace ns_init_autoRegisterPathingRequestFlyAction
 
 // @f4 0x142bbe440
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathingRequestFlyAction {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -967,7 +960,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathingRequestFlyAction
 
 // @f4 0x142bbe4c0
 namespace ns_atexit_autoRegisterPathingRequestFlyAction {

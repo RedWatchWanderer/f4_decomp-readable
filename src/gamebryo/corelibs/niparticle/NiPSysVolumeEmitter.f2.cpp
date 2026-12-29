@@ -3,7 +3,6 @@
 #include <cmath>
 
 // @f4 0x142af4020
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysVolumeEmitter {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysVolumeEmitter;
@@ -18,10 +17,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysVolumeEmitter()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysVolumeEmitter = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysVolumeEmitter
 
 // @f4 0x142af4040
-namespace ns_init_ISQRT_FACTOR_NiPSysVolumeEmitter {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -39,4 +36,3 @@ void init_ISQRT_FACTOR_NiPSysVolumeEmitter()
 
     ISQRT_FACTOR_NiPSysVolumeEmitter = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysVolumeEmitter

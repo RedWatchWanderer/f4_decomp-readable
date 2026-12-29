@@ -431,7 +431,6 @@ bool BGSTESNPCBindings_lambda_0ada0e8e_operator_call(unsigned int* apValue, void
 }   // namespace ns_BGSTESNPCBindings_lambda_0ada0e8e_operator_call
 
 // @f4 0x1413f4f30
-namespace ns_BGSTESNPCBindings_lambda_483c2cf1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -441,7 +440,6 @@ bool BGSTESNPCBindings_lambda_483c2cf1_operator_call(unsigned int* apValue, void
 		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_BGSTESNPCBindings_lambda_483c2cf1_operator_call
 
 // @f4 0x1413f4fc0
 namespace ns_BGSTESNPCBindings_lambda_5830d661_operator_call {
@@ -1699,7 +1697,6 @@ void* BSScript_NativeFunction0_TESNPC_Actor_scalar_deleting_dtor(void* apArg1, i
 }   // namespace ns_BSScript_NativeFunction0_TESNPC_Actor_scalar_deleting_dtor
 
 // @f4 0x1413f6550
-namespace ns_BSScript_NativeFunction0_TESNPC_BGSListForm_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1719,7 +1716,6 @@ void* BSScript_NativeFunction0_TESNPC_BGSListForm_scalar_deleting_dtor(void* apA
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction0_TESNPC_BGSListForm_scalar_deleting_dtor
 
 // @f4 0x1413f65b0
 namespace ns_BSScript_NativeFunction0_TESNPC_TESClass_scalar_deleting_dtor {
@@ -3135,7 +3131,6 @@ Cls* Cls::BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESNPCBindings_2(LocalV9* ar
 }   // namespace ns_BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESNPCBindings_2
 
 // @f4 0x1413f75c0
-namespace ns_TESActorBaseData_SetProtected {
 void TESActorBaseData_SetFlagBit(void *object, unsigned int flag, bool enabled, bool update);
 
 void TESActorBaseData_SetProtected(void *object, bool enabled)
@@ -3144,7 +3139,6 @@ void TESActorBaseData_SetProtected(void *object, bool enabled)
         TESActorBaseData_SetFlagBit(object, 2, false, true);
     TESActorBaseData_SetFlagBit(object, 0x800, enabled, true);
 }
-}   // namespace ns_TESActorBaseData_SetProtected
 
 // @f4 0x1413f7610
 namespace ns_BSScript_TypeTraits_TESNPC_TypeMatches {
@@ -3256,7 +3250,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSTESNPCBindings()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSTESNPCBindings
 
 // @f4 0x142adb280
-namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESNPCBindings {
 class BSFixedString;
 
 extern BSFixedString sBaseObjectNameC_BGSTESNPCBindings;
@@ -3269,7 +3262,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESNPCBindings()
     BSFixedString_ctor_char(&sBaseObjectNameC_BGSTESNPCBindings, "ScriptObject");
     atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSTESNPCBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESNPCBindings
 
 // @f4 0x142adb2b0
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESNPCBindings {
@@ -3380,7 +3372,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSTESNPCBindings()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSTESNPCBindings
 
 // @f4 0x142bfa340
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTESNPCBindings {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -3399,7 +3390,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTESNPCBindings
 
 // @f4 0x142bfa3d0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESNPCBindings {

@@ -21,7 +21,6 @@ bool NiBezRotKey::Equal(const float* key0, const float* key1) // src: PDB 1.10.1
 }   // namespace ns_NiBezRotKey_Equal
 
 // @f4 0x142af1f60
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiBezRotKey {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiBezRotKey;
@@ -36,10 +35,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiBezRotKey()
 
     ISQRT_ADDITIVE_CONSTANT_NiBezRotKey = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiBezRotKey
 
 // @f4 0x142af1f80
-namespace ns_init_ISQRT_FACTOR_NiBezRotKey {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -57,4 +54,3 @@ void init_ISQRT_FACTOR_NiBezRotKey()
 
     ISQRT_FACTOR_NiBezRotKey = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiBezRotKey

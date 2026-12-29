@@ -4624,7 +4624,6 @@ bool __fastcall CheckSlot(void* obj) {
 }   // namespace ns_BSScript_TypeTraits_TESQuest_TypeMatches
 
 // @f4 0x142ad8800
-namespace ns_init_DEG_15_BGSDebugBindings {
 extern float DEG_1_BGSDebugBindings;
 extern float DEG_15_BGSDebugBindings;
 
@@ -4633,7 +4632,6 @@ void init_DEG_15_BGSDebugBindings()
 {
     DEG_15_BGSDebugBindings = DEG_1_BGSDebugBindings * 15.0f;
 }
-}   // namespace ns_init_DEG_15_BGSDebugBindings
 
 // @f4 0x142ad8820
 namespace ns_init_DEG_1_BGSDebugBindings {
@@ -4832,7 +4830,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSDebugBindings() {
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSDebugBindings
 
 // @f4 0x142bf9380
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDebugBindings {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -4847,7 +4844,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDebugBindings
 
 // @f4 0x142bf9480
 namespace ns_atexit_BSTSingletonImplicit_instance_GameScript {

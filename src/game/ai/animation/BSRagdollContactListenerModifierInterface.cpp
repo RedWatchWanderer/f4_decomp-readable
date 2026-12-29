@@ -4256,12 +4256,10 @@ void* BSTBTreePolicy_NewNode_bhkPhysicsSystem(void* pool)
 }   // namespace ns_BSTBTreePolicy_NewNode_bhkPhysicsSystem
 
 // @f4 0x140f9fec0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_NiPointer_bhkPhysicsSystem {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_NiPointer_bhkPhysicsSystem()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiPointer_bhkPhysicsSystem
 
 // @f4 0x140f9fed0
 namespace ns_BSTSmallArrayHeapAllocator_1760_QAllocSize {
@@ -5254,7 +5252,6 @@ void init_QueueLock()
 }   // namespace ns_init_QueueLock
 
 // @f4 0x142ab4240
-namespace ns_init_bhkConvert_fBS2HkScaleSC_BSRagdollContactListenerModifierInterfac {
 extern float fHk2BSScaleSC_BSRagdollContactListenerModifierInterfac;
 extern float fBS2HkScaleSC_BSRagdollContactListenerModifierInterfac;
 
@@ -5263,7 +5260,6 @@ void init_bhkConvert_fBS2HkScaleSC_BSRagdollContactListenerModifierInterfac()
 {
     fBS2HkScaleSC_BSRagdollContactListenerModifierInterfac = 1.0f / fHk2BSScaleSC_BSRagdollContactListenerModifierInterfac;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSRagdollContactListenerModifierInterfac
 
 // @f4 0x142ab4260
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BSRagdollContactListenerModifierInterfac {

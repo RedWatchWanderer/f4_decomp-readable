@@ -104,7 +104,6 @@ uint64_t NiQuaternionInterpolator_LoadBinary(uint64_t self, uint64_t kStream)
 }   // namespace ns_NiQuaternionInterpolator_LoadBinary
 
 // @f4 0x141c435c0
-namespace ns_NiQuaternionInterpolator_LinkObject {
 void NiKeyBasedInterpolator_LinkObject();
 
 void NiQuaternionInterpolator_LinkObject(void)
@@ -112,7 +111,6 @@ void NiQuaternionInterpolator_LinkObject(void)
     NiKeyBasedInterpolator_LinkObject();
     return;
 }
-}   // namespace ns_NiQuaternionInterpolator_LinkObject
 
 // @f4 0x141c435d0
 namespace ns_NiQuaternionInterpolator_RegisterStreamables {
@@ -417,14 +415,12 @@ Object* NiQuaternionInterpolator_ctor_NiQuaternion(Object* apThis, Arg1* apArg1)
 }   // namespace ns_NiQuaternionInterpolator_ctor_NiQuaternion
 
 // @f4 0x141c43a10
-namespace ns_NiQuaternionInterpolator_IsQuaternionValueSupported {
 class NiQuaternionInterpolator;
 
 bool NiQuaternionInterpolator_IsQuaternionValueSupported(const NiQuaternionInterpolator*)
 {
     return true;
 }
-}   // namespace ns_NiQuaternionInterpolator_IsQuaternionValueSupported
 
 // @f4 0x141c43a20
 namespace ns_NiQuaternionInterpolator_SetPoseValue {
@@ -462,17 +458,14 @@ uint32_t NiQuaternionInterpolator_SetPoseValue(uint64_t self, uint64_t kPoseValu
 }   // namespace ns_NiQuaternionInterpolator_SetPoseValue
 
 // @f4 0x141c43a80
-namespace ns_NiQuaternionInterpolator_GetKeyChannelCount {
 class NiQuaternionInterpolator;
 
 unsigned int NiQuaternionInterpolator_GetKeyChannelCount(const NiQuaternionInterpolator*)
 {
     return 0x1u;
 }
-}   // namespace ns_NiQuaternionInterpolator_GetKeyChannelCount
 
 // @f4 0x141c43a90
-namespace ns_NiQuaternionInterpolator_GetKeyCount {
 uint64_t NiQuaternionInterpolator_GetKeyCount(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
@@ -482,10 +475,8 @@ uint64_t NiQuaternionInterpolator_GetKeyCount(uint64_t self)
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x10);
     return static_cast<uint64_t>(value2);
 }
-}   // namespace ns_NiQuaternionInterpolator_GetKeyCount
 
 // @f4 0x141c43ab0
-namespace ns_NiQuaternionInterpolator_GetKeyType {
 uint64_t NiQuaternionInterpolator_GetKeyType(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
@@ -495,20 +486,16 @@ uint64_t NiQuaternionInterpolator_GetKeyType(uint64_t self)
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
     return static_cast<uint64_t>(value2);
 }
-}   // namespace ns_NiQuaternionInterpolator_GetKeyType
 
 // @f4 0x141c43ad0
-namespace ns_NiQuaternionInterpolator_GetKeyContent {
 class NiQuaternionInterpolator;
 
 unsigned int NiQuaternionInterpolator_GetKeyContent(const NiQuaternionInterpolator*)
 {
     return 2u;
 }
-}   // namespace ns_NiQuaternionInterpolator_GetKeyContent
 
 // @f4 0x141c43ae0
-namespace ns_NiQuaternionInterpolator_GetKeyArray {
 uint64_t NiQuaternionInterpolator_GetKeyArray(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
@@ -518,10 +505,8 @@ uint64_t NiQuaternionInterpolator_GetKeyArray(uint64_t self)
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x18);
     return value2;
 }
-}   // namespace ns_NiQuaternionInterpolator_GetKeyArray
 
 // @f4 0x141c43b00
-namespace ns_NiQuaternionInterpolator_GetKeyStride {
 uint64_t NiQuaternionInterpolator_GetKeyStride(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
@@ -531,7 +516,6 @@ uint64_t NiQuaternionInterpolator_GetKeyStride(uint64_t self)
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x24);
     return static_cast<uint64_t>(static_cast<uint32_t>(value2));
 }
-}   // namespace ns_NiQuaternionInterpolator_GetKeyStride
 
 // @f4 0x141c43cd0
 namespace ns_NiQuaternionInterpolator_GuaranteeTimeRange {
@@ -551,7 +535,6 @@ void UpdateOptionalData(Record* record, float first, float second)
 }   // namespace ns_NiQuaternionInterpolator_GuaranteeTimeRange
 
 // @f4 0x141c43db0
-namespace ns_CreateNS_NiQuaternionInterpolator_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiQuaternionInterpolator_CreateObject();
 
@@ -560,7 +543,6 @@ void CreateNS_NiQuaternionInterpolator_Create(void)
     NiQuaternionInterpolator_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiQuaternionInterpolator_Create
 
 // @f4 0x141c43e00
 namespace ns_NiQuaternionInterpolator_dtor {
@@ -590,7 +572,6 @@ void NiQuaternionInterpolator_dtor(Object* apThis)
 }   // namespace ns_NiQuaternionInterpolator_dtor
 
 // @f4 0x141c43e30
-namespace ns_NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -606,7 +587,6 @@ OwnedRef** NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator(OwnedRef
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator
 
 // @f4 0x141c43e70
 namespace ns_NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator_2 {
@@ -768,7 +748,6 @@ void NiQuaternionInterpolator_SetQuaternionData(RefHolder* holder, RefObject* in
 }   // namespace ns_NiQuaternionInterpolator_SetQuaternionData
 
 // @f4 0x141c44010
-namespace ns_NiQuaternionInterpolator_Update {
 void NiInterpolator_Update();
 
 void NiQuaternionInterpolator_Update(void)
@@ -776,10 +755,8 @@ void NiQuaternionInterpolator_Update(void)
     NiInterpolator_Update();
     return;
 }
-}   // namespace ns_NiQuaternionInterpolator_Update
 
 // @f4 0x141c44020
-namespace ns_NiQuaternionInterpolator_Update_NiColorA {
 void NiInterpolator_Update_NiColorA();
 
 void NiQuaternionInterpolator_Update_NiColorA(void)
@@ -787,7 +764,6 @@ void NiQuaternionInterpolator_Update_NiColorA(void)
     NiInterpolator_Update_NiColorA();
     return;
 }
-}   // namespace ns_NiQuaternionInterpolator_Update_NiColorA
 
 // @f4 0x141c44030
 namespace ns_NiQuaternionInterpolator_Update_NiPoint3 {
@@ -821,7 +797,6 @@ bool NiQuaternionInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, 
 }   // namespace ns_NiQuaternionInterpolator_Update_NiPoint3
 
 // @f4 0x141c44040
-namespace ns_NiQuaternionInterpolator_Update_NiQuatTransform {
 void NiInterpolator_Update_NiQuatTransform();
 
 void NiQuaternionInterpolator_Update_NiQuatTransform(void)
@@ -829,10 +804,8 @@ void NiQuaternionInterpolator_Update_NiQuatTransform(void)
     NiInterpolator_Update_NiQuatTransform();
     return;
 }
-}   // namespace ns_NiQuaternionInterpolator_Update_NiQuatTransform
 
 // @f4 0x141c44050
-namespace ns_NiQuaternionInterpolator_Update_bool {
 void NiInterpolator_Update_bool();
 
 void NiQuaternionInterpolator_Update_bool(void)
@@ -840,10 +813,8 @@ void NiQuaternionInterpolator_Update_bool(void)
     NiInterpolator_Update_bool();
     return;
 }
-}   // namespace ns_NiQuaternionInterpolator_Update_bool
 
 // @f4 0x142af1b60
-namespace ns_init_NiQuaternionInterpolator_ms_RTTI {
 extern unsigned char NiQuaternionInterpolator_ms_RTTI[];  // NiKeyBasedInterpolator::ms_RTTI
 extern const char str_NiQuaternionInterpolator[];     // "NiQuaternionInterpolator"
 extern unsigned char NiKeyBasedInterpolator_ms_RTTI[];  // NiQuaternionInterpolator::ms_RTTI
@@ -854,4 +825,3 @@ void *init_NiQuaternionInterpolator_ms_RTTI(void)
 {
     return NiRTTI_ctor(NiQuaternionInterpolator_ms_RTTI, str_NiQuaternionInterpolator, NiKeyBasedInterpolator_ms_RTTI);
 }
-}   // namespace ns_init_NiQuaternionInterpolator_ms_RTTI

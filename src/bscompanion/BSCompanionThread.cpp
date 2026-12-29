@@ -6,7 +6,6 @@
 #include "BSFixedString.h"
 
 // @f4 0x141b09c40
-namespace ns_BSCompanionThread_ctor {
 extern const void* const BSCompanionThread_vftable[];
 extern uint8_t* BSThread_ctor(uint8_t*);
 
@@ -18,7 +17,6 @@ uint8_t* InitializeBSCompanionThread(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0x58) = 0;
     return fields;
 }
-}   // namespace ns_BSCompanionThread_ctor
 
 // @f4 0x141b09c80
 namespace ns_BSCompanionThread_Start {
@@ -63,7 +61,6 @@ void BSCompanionThread_Close(S* self) {
 }   // namespace ns_BSCompanionThread_Close
 
 // @f4 0x141b09cd0
-namespace ns_BSCompanionThread_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -86,7 +83,6 @@ void* ScalarDeletingDestructor(BSCompanionThread* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_BSCompanionThread_scalar_deleting_dtor
 
 // @f4 0x141b09d30
 namespace ns_BSCompanionThread_ThreadProc {

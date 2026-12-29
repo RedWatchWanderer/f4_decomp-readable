@@ -203,13 +203,11 @@ BSMaterialObject::~BSMaterialObject() throw()
 }   // namespace ns_BSMaterialObject_dtor
 
 // @f4 0x1428419b0
-namespace ns_BSMaterialObject_EnsureLoaded {
 class BSMaterialObject;
 
 void BSMaterialObject_EnsureLoaded(BSMaterialObject*)
 {
 }
-}   // namespace ns_BSMaterialObject_EnsureLoaded
 
 // @f4 0x1428419c0
 namespace ns_BSMultiIndexTriShapeUtils_VectorToHash {
@@ -264,7 +262,6 @@ bool BSMultiIndexTriShapeUtils_lambda_f81ffd9b_operator_call(HandleOwner* owner,
 }   // namespace ns_BSMultiIndexTriShapeUtils_lambda_f81ffd9b_operator_call
 
 // @f4 0x142841bf0
-namespace ns_BSMultiIndexTriShapeUtils_lambda_5b987494_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -274,7 +271,6 @@ bool BSMultiIndexTriShapeUtils_lambda_5b987494_operator_call(void*, void** handl
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_BSMultiIndexTriShapeUtils_lambda_5b987494_operator_call
 
 // @f4 0x142841c10
 namespace ns_BSMultiIndexTriShapeUtils_lambda_5b987494_helper_func_cdecl {

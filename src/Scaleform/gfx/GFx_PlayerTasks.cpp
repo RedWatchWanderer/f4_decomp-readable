@@ -952,7 +952,6 @@ bool LoadQueueEntryMT::IsPreloadingFinished() // src: PC_PDB_2019 0x142273240
 }   // namespace ns_Scaleform_GFx_LoadQueueEntryMT_IsPreloadingFinished
 
 // @f4 0x142b212d0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_PlayerTasks {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer setting a global 3x4 matrix to identity)
@@ -963,4 +962,3 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_PlayerTasks

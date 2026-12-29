@@ -106,7 +106,6 @@ void InitializeFXPickNodeFixedString()
 }   // namespace ns_init_FXPickBoneBaseName
 
 // @f4 0x142aa4f40
-namespace ns_init_FXPickBoneVariableName {
 class BSFixedString;
 
 extern BSFixedString FXPickBoneVariableName;
@@ -120,7 +119,6 @@ void InitializeFXPickNodeBlendFixedString()
     BSFixedString_ctor_char(&FXPickBoneVariableName, "FXPickNodeBlend");
     atexit_atonexit(atexit_FXPickBoneVariableName);
 }
-}   // namespace ns_init_FXPickBoneVariableName
 
 // @f4 0x142aa4f70
 namespace ns_init_FXPickBoneVariableType {
@@ -244,7 +242,6 @@ void InitINISetting_bAllowGraphDriven_Animation()
 }   // namespace ns_init_bAllowGraphDrivenS
 
 // @f4 0x142aa50e0
-namespace ns_init_bAnimInterpEnableS {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -265,7 +262,6 @@ void InitINISetting_bAnimInterpEnable_Animation()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_bAnimInterpEnableS);
 }
-}   // namespace ns_init_bAnimInterpEnableS
 
 // @f4 0x142aa5140
 namespace ns_init_bAssertOnBadMovementAngleFromGraph {
@@ -436,7 +432,6 @@ void InitINISetting_bUseNavMeshForMovement_Actor()
 }   // namespace ns_init_NavMeshMovement_bUseNavMeshForMovement
 
 // @f4 0x142aa59e0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_Actor {
 extern float fHk2BSScaleSC_Actor;
 extern float fBS2HkScaleSC_Actor;
 
@@ -445,7 +440,6 @@ float init_bhkConvert_fBS2HkScaleSC_Actor()
     fBS2HkScaleSC_Actor = 1.0f / fHk2BSScaleSC_Actor;
     return 1.0f / fHk2BSScaleSC_Actor;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Actor
 
 // @f4 0x142aa5a70
 namespace ns_init_fDirectionToAngleSC {
@@ -556,7 +550,6 @@ void InitINISetting_iMinBonesForForceMinimalBoneUpdate_Animation()
 }   // namespace ns_init_iMinBonesForForceMinimalBoneUpdateS
 
 // @f4 0x142aa6790
-namespace ns_init_iMinBonesToGenerateWhileSittingS {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -577,7 +570,6 @@ void InitINISetting_iMinBonesToGenerateWhileSitting_Animation()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_iMinBonesToGenerateWhileSittingS);
 }
-}   // namespace ns_init_iMinBonesToGenerateWhileSittingS
 
 // @f4 0x142aa6970
 namespace ns_init_bhkConvert_vBS2HkScaleSC_Actor {
@@ -668,13 +660,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Actor()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Actor
 
 // @f4 0x142bdd050
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor
 
 // @f4 0x142bdd060
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Actor {
@@ -750,14 +740,12 @@ void atexit_DefaultMovementParametersS()
 }   // namespace ns_atexit_DefaultMovementParametersS
 
 // @f4 0x142bdd0e0
-namespace ns_atexit_FXPickBoneBaseName {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char FXPickBoneBaseName;
 void BSFixedString_dtor(void *object);
 
 void atexit_FXPickBoneBaseName() { BSFixedString_dtor(&FXPickBoneBaseName); }
-}   // namespace ns_atexit_FXPickBoneBaseName
 
 // @f4 0x142bdd0f0
 namespace ns_atexit_FXPickBoneVariableName {
@@ -1293,14 +1281,12 @@ void atexit_Actor_Load3D_cam() { BSFixedString_dtor(&cam); }
 }   // namespace ns_atexit_Actor_Load3D_cam
 
 // @f4 0x142bdd7e0
-namespace ns_atexit_Actor_Load3D_cc {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char cc_Actor;
 void BSFixedString_dtor(void *object);
 
 void atexit_Actor_Load3D_cc() { BSFixedString_dtor(&cc_Actor); }
-}   // namespace ns_atexit_Actor_Load3D_cc
 
 // @f4 0x142bdd7f0
 namespace ns_atexit_Actor_Load3D_ctp {
@@ -2029,11 +2015,9 @@ void atexit_Actor_OnFreezeDirection_syncBlendDirection() { BSFixedString_dtor(&s
 }   // namespace ns_atexit_Actor_OnFreezeDirection_syncBlendDirection
 
 // @f4 0x142bde730
-namespace ns_atexit_Actor_OnFreezeDirection_syncFreezeDirection {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char syncFreezeDirection;
 void BSFixedString_dtor(void *object);
 
 void atexit_Actor_OnFreezeDirection_syncFreezeDirection() { BSFixedString_dtor(&syncFreezeDirection); }
-}   // namespace ns_atexit_Actor_OnFreezeDirection_syncFreezeDirection

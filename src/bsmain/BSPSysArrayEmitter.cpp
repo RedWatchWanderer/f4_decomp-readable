@@ -643,14 +643,12 @@ Object* BSPSysArrayEmitter_ctor(Object* apThis)
 }   // namespace ns_BSPSysArrayEmitter_ctor
 
 // @f4 0x141cc1f10
-namespace ns_BSPSysArrayEmitter_ComputeVolumeInitialPositionAndVelocity {
 void BSPSysArrayEmitter_GetAPoint(void*, void*, void*, void*);
 
 void BSPSysArrayEmitter_ComputeVolumeInitialPositionAndVelocity(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     BSPSysArrayEmitter_GetAPoint(apArg1, apArg3, apArg4, apArg4);
 }
-}   // namespace ns_BSPSysArrayEmitter_ComputeVolumeInitialPositionAndVelocity
 
 // @f4 0x141cc1f30
 namespace ns_BSPSysArrayEmitter_PostLinkObject {
@@ -1409,7 +1407,6 @@ void InitializePAPFixedString()
 }   // namespace ns_init_PArrayPoint_TagS
 
 // @f4 0x142af4920
-namespace ns_init_BSPSysArrayEmitter_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSPSysArrayEmitter_ms_RTTI;
@@ -1421,7 +1418,6 @@ void init_BSPSysArrayEmitter_ms_RTTI()
 {
     NiRTTI_ctor(&BSPSysArrayEmitter_ms_RTTI, "BSPSysArrayEmitter", &NiPSysVolumeEmitter_ms_RTTI);
 }
-}   // namespace ns_init_BSPSysArrayEmitter_ms_RTTI
 
 // @f4 0x142af4940
 namespace ns_init_PArrayPoint_ms_RTTI {

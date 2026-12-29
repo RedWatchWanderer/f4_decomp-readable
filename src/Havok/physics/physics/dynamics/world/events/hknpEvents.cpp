@@ -71,7 +71,6 @@ void hknpBodyBreachedExpandedAabbEvent::printCommand(hknpWorld* world, hkOstream
 }   // namespace ns_hknpBodyBreachedExpandedAabbEvent_printCommand
 
 // @f4 0x1418eee20
-namespace ns_hknpUnaryBodyDebugEvent_printCommand {
 extern uint8_t str_empty_29[];
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern uint64_t hkOstream_operator_shl_uint(uint64_t, uint64_t);
@@ -88,7 +87,6 @@ void hknpUnaryBodyDebugEvent_printCommand(int64_t self,uint64_t world,uint64_t o
   hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)(self + 0xc));
   return;
 }
-}   // namespace ns_hknpUnaryBodyDebugEvent_printCommand
 
 // @f4 0x1418eee90
 namespace ns_hknpBinaryBodyDebugEvent_printCommand {

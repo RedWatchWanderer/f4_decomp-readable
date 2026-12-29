@@ -245,7 +245,6 @@ void* hkbTransformVectorModifier::operator new(unsigned __int64 nbytes)
 }   // namespace ns_hkbTransformVectorModifier_operator_new
 
 // @f4 0x141ef65d0
-namespace ns_hkbTransformVectorModifier_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -259,7 +258,6 @@ void hkbTransformVectorModifier_operator_delete(GameObject* object, uint64_t ind
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbTransformVectorModifier_operator_delete
 
 // @f4 0x141ef6620
 namespace ns_hkbTransformVectorModifier_scalar_deleting_dtor {

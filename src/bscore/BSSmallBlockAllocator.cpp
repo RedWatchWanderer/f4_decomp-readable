@@ -693,14 +693,12 @@ void BSSmallBlockAllocator_AllocateAlignImpl(void* apArg1, void* apArg2, void* a
 }   // namespace ns_BSSmallBlockAllocator_AllocateAlignImpl
 
 // @f4 0x141b1c400
-namespace ns_BSSmallBlockAllocator_TryAllocateImpl {
 void BSSmallBlockAllocator_BaseAllocate(void*, void*, void*, int);
 
 void BSSmallBlockAllocator_TryAllocateImpl(void* apArg1, void* apArg2, void* apArg3)
 {
     BSSmallBlockAllocator_BaseAllocate(apArg1, apArg2, apArg3, 0);
 }
-}   // namespace ns_BSSmallBlockAllocator_TryAllocateImpl
 
 // @f4 0x141b1c410
 namespace ns_BSSmallBlockAllocator_DeallocateAlignImpl {

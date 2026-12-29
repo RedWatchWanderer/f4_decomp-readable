@@ -87,7 +87,6 @@ unsigned int getShapeKeyA(hknpContactSolverType::Enum solverType, const hknpCont
 }   // namespace ns_hknpContactJacobianUtil_getShapeKeyA
 
 // @f4 0x1418945c0
-namespace ns_hknpContactJacobianUtil_getShapeKeyB {
 extern uint64_t hknpStreamContactJacobianUtil_getJacModHdr(uint64_t);
 extern uint64_t hknpStreamContactJacobianUtil_getJacModMfoldData(uint64_t);
 
@@ -103,10 +102,8 @@ uint32_t hknpContactJacobianUtil_getShapeKeyB(int solverType,int64_t jac)
   jacModMfoldData = hknpStreamContactJacobianUtil_getJacModMfoldData((uint64_t)(jacModHdr));
   return *(uint32_t *)(jacModMfoldData + 4);
 }
-}   // namespace ns_hknpContactJacobianUtil_getShapeKeyB
 
 // @f4 0x1418945f0
-namespace ns_hknpContactJacobianUtil_getCellIndexA {
 bool hknpStreamContactJacobianUtil_getCellIndexA(void*, void*);
 
 bool hknpContactJacobianUtil_getCellIndexA(int mode, void* first, void* second) {
@@ -114,7 +111,6 @@ bool hknpContactJacobianUtil_getCellIndexA(int mode, void* first, void* second) 
         return *(bool*)((char*)second + 0x18);
     return hknpStreamContactJacobianUtil_getCellIndexA(first, second);
 }
-}   // namespace ns_hknpContactJacobianUtil_getCellIndexA
 
 // @f4 0x141894610
 namespace ns_hknpContactJacobianUtil_getCellIndexB {
@@ -226,7 +222,6 @@ int hknpContactJacobianUtil_getTotalSize(int solverType, const hknpContactJacobi
 }   // namespace ns_hknpContactJacobianUtil_getTotalSize
 
 // @f4 0x141894690
-namespace ns_hknpContactJacobianUtil_disableContacts {
 extern void hknpStreamContactJacobianUtil_disableContact(uint64_t);
 extern void hknpMxContactJacobianUtil_disableContacts(uint64_t, uint64_t);
 
@@ -239,7 +234,6 @@ void hknpContactJacobianUtil_disableContacts(int solverType,uint64_t jac)
   hknpStreamContactJacobianUtil_disableContact((uint64_t)(jac));
   return;
 }
-}   // namespace ns_hknpContactJacobianUtil_disableContacts
 
 // @f4 0x1418946b0
 namespace ns_hknpContactJacobianUtil_setMaxImpulse {
@@ -355,7 +349,6 @@ void hknpContactJacobianUtil_scaleFriction(int mode, ScaleTarget* target, float 
 }   // namespace ns_hknpContactJacobianUtil_scaleFriction
 
 // @f4 0x141894770
-namespace ns_hknpContactJacobianUtil_scaleEffectiveMass {
 extern "C" void hknpMxContactJacobianUtil_scaleEffectiveMass(void* object, int32_t mode, float* value);
 extern "C" void hknpStreamContactJacobianUtil_scaleEffectiveMass(void* object, float value);
 
@@ -373,10 +366,8 @@ void hknpContactJacobianUtil_scaleEffectiveMass(int32_t mode, void* object, floa
         hknpStreamContactJacobianUtil_scaleEffectiveMass(object, value);
     }
 }
-}   // namespace ns_hknpContactJacobianUtil_scaleEffectiveMass
 
 // @f4 0x1418947c0
-namespace ns_hknpContactJacobianUtil_scalePenetrations {
 extern "C" void hknpMxContactJacobianUtil_scalePenetrations(void* object, int32_t mode, float* value);
 extern "C" void hknpStreamContactJacobianUtil_scalePenetrations(void* object, float value);
 
@@ -394,7 +385,6 @@ void hknpContactJacobianUtil_scalePenetrations(int32_t mode, void* object, float
         hknpStreamContactJacobianUtil_scalePenetrations(object, value);
     }
 }
-}   // namespace ns_hknpContactJacobianUtil_scalePenetrations
 
 // @f4 0x141894810
 namespace ns_hknpContactJacobianUtil_scaleAngularPart {
@@ -439,7 +429,6 @@ void hknpContactJacobianUtil::scaleAngularPart(hknpContactSolverType::Enum solve
 }   // namespace ns_hknpContactJacobianUtil_scaleAngularPart
 
 // @f4 0x141894870
-namespace ns_hknpContactJacobianUtil_accessPointEffectiveMass {
 void* hknpStreamContactJacobianUtil_getPointEffMass(void* base, int index);
 
 void* hknpContactJacobianUtil_accessPointEffectiveMass(int type, void* base, int index)
@@ -449,10 +438,8 @@ void* hknpContactJacobianUtil_accessPointEffectiveMass(int type, void* base, int
 
     return hknpStreamContactJacobianUtil_getPointEffMass(base, index);
 }
-}   // namespace ns_hknpContactJacobianUtil_accessPointEffectiveMass
 
 // @f4 0x1418948a0
-namespace ns_hknpContactJacobianUtil_accessPointRhs {
 void* hknpStreamContactJacobianUtil_getPointRhs(void* base, int index);
 
 void* hknpContactJacobianUtil_accessPointRhs(int kind, void* base, int index)
@@ -462,7 +449,6 @@ void* hknpContactJacobianUtil_accessPointRhs(int kind, void* base, int index)
 
     return hknpStreamContactJacobianUtil_getPointRhs(base, index);
 }
-}   // namespace ns_hknpContactJacobianUtil_accessPointRhs
 
 // @f4 0x1418948d0
 namespace ns_hknpContactJacobianUtil_setManifoldCollisionCache {
@@ -557,7 +543,6 @@ void hknpContactJacobianUtil_setSurfaceVelocity(int jacobianType, void* jacobian
 }   // namespace ns_hknpContactJacobianUtil_setSurfaceVelocity
 
 // @f4 0x141894970
-namespace ns_hknpContactJacobianUtil_calculateContactPointsPosition {
 void hknpMxContactJacobianUtil_calculateContactPointsPosition(void* first, void* second, void* third, void* fourth, void* fifth);
 void hknpStreamContactJacobianUtil_calculateContactPointsPosition(void* first, void* second, void* third, void* fourth, void* fifth);
 
@@ -569,7 +554,6 @@ void hknpContactJacobianUtil_calculateContactPointsPosition(int mode, void* jac,
     }
     hknpStreamContactJacobianUtil_calculateContactPointsPosition(solverInfo, jac, motionA, motionB, manifoldOut);
 }
-}   // namespace ns_hknpContactJacobianUtil_calculateContactPointsPosition
 
 // @f4 0x1418949b0
 namespace ns_hknpContactJacobianUtil_getProjVelDiff {

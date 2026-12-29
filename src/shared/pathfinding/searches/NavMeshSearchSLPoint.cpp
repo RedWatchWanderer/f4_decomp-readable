@@ -30,7 +30,6 @@ uint64_t NavMeshSearchSLPoint_ctor(uint64_t self, uint64_t arRequest, uint64_t a
 }   // namespace ns_NavMeshSearchSLPoint_ctor
 
 // @f4 0x14078d460
-namespace ns_NavMeshSearchSLPoint_dtor {
 extern const char NavMeshSearchSLPoint_vftable[];
 void BSNavmeshSearch_dtor(DispatchObject* self);
 
@@ -39,7 +38,6 @@ void NavMeshSearchSLPoint_dtor(DispatchObject* self)
     self->dispatch = NavMeshSearchSLPoint_vftable;
     BSNavmeshSearch_dtor(self);
 }
-}   // namespace ns_NavMeshSearchSLPoint_dtor
 
 // @f4 0x14078d860
 namespace ns_NavMeshSearchSLPoint_BuildPathToSafeStraightLine {

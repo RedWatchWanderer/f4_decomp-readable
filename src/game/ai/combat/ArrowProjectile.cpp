@@ -1176,7 +1176,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ArrowProjectile
 
 // @f4 0x142ab45f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ArrowProjectile {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ArrowProjectile();
 
@@ -1184,7 +1183,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ArrowProjecti
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ArrowProjectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ArrowProjectile
 
 // @f4 0x142ab4600
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ArrowProjectile {
@@ -1266,7 +1264,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ArrowProjectile()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ArrowProjectile
 
 // @f4 0x142ab46b0
-namespace ns_init_Movement_Constants_fSmallAngleS_ArrowProjectile {
 extern float DEG_1_ArrowProjectile;
 extern float fSmallAngleS_ArrowProjectile;
 
@@ -1274,7 +1271,6 @@ void init_Movement_Constants_fSmallAngleS_ArrowProjectile()
 {
     fSmallAngleS_ArrowProjectile = DEG_1_ArrowProjectile;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_ArrowProjectile
 
 // @f4 0x142ab46d0
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ArrowProjectile {

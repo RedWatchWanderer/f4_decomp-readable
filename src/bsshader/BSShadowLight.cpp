@@ -520,12 +520,10 @@ uint32_t BSShadowLight_QIsGodrayEmitter(const void* self)
 }   // namespace ns_BSShadowLight_QIsGodrayEmitter
 
 // @f4 0x1428c9ab0
-namespace ns_BSShadowLight_SetGodrayIntensity {
 void BSShadowLight_SetGodrayIntensity(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x1e0) = value;
 }
-}   // namespace ns_BSShadowLight_SetGodrayIntensity
 
 // @f4 0x1428c9ac0
 namespace ns_BSShadowLight_QGodrayIntensity {
@@ -536,12 +534,10 @@ float BSShadowLight_QGodrayIntensity(const void* self)
 }   // namespace ns_BSShadowLight_QGodrayIntensity
 
 // @f4 0x1428c9ad0
-namespace ns_BSShadowLight_SetGodrayNearClipDistance {
 void BSShadowLight_SetGodrayNearClipDistance(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x1e4) = value;
 }
-}   // namespace ns_BSShadowLight_SetGodrayNearClipDistance
 
 // @f4 0x1428c9ae0
 namespace ns_BSShadowLight_QGodrayNearClipDistance {
@@ -572,14 +568,12 @@ int BSShadowLight_QGodrayGridResolution(Obj* self) { return self->m_value; }
 }   // namespace ns_BSShadowLight_QGodrayGridResolution
 
 // @f4 0x1428c9b10
-namespace ns_BSShadowLight_lambda_f62cc7fc_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSShadowLight_lambda_f62cc7fc_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BSShadowLight_lambda_f62cc7fc_ctor
 
 // @f4 0x1428c9b20
 namespace ns_BSShadowLight_lambda_f62cc7fc_operator_call {
@@ -595,7 +589,6 @@ bool BSShadowLight_lambda_f62cc7fc_operator_call(unsigned int* apValue, void** a
 }   // namespace ns_BSShadowLight_lambda_f62cc7fc_operator_call
 
 // @f4 0x1428c9bb0
-namespace ns_BSShadowLight_lambda_3e471345_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -605,7 +598,6 @@ bool BSShadowLight_lambda_3e471345_operator_call(void*, void** handle)
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_BSShadowLight_lambda_3e471345_operator_call
 
 // @f4 0x1428c9bd0
 namespace ns_BSShadowLight_lambda_3e471345_helper_func_cdecl {
@@ -775,7 +767,6 @@ void PairReleaseOwner::BSShadowLight_ShadowMapData_dtor()
 }   // namespace ns_BSShadowLight_ShadowMapData_dtor
 
 // @f4 0x1428c9d00
-namespace ns_BSShadowLight_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, unsigned char);
@@ -795,7 +786,6 @@ void* BSShadowLight_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSShadowLight_scalar_deleting_dtor
 
 // @f4 0x1428c9d60
 namespace ns_BSShadowLight_ShadowMapData_scalar_deleting_dtor {
@@ -918,14 +908,12 @@ bool BSShadowLight_GetIsDirectionalLight(const BSShadowLight*)
 }   // namespace ns_BSShadowLight_GetIsDirectionalLight
 
 // @f4 0x1428c9ff0
-namespace ns_BSShadowLight_GetIsDualParabolicLight {
 class BSShadowLight;
 
 bool BSShadowLight_GetIsDualParabolicLight(const BSShadowLight*)
 {
     return false;
 }
-}   // namespace ns_BSShadowLight_GetIsDualParabolicLight
 
 // @f4 0x1428ca000
 namespace ns_BSShadowLight_GetIsFrustumLight {
@@ -938,14 +926,12 @@ bool BSShadowLight_GetIsFrustumLight(const BSShadowLight*)
 }   // namespace ns_BSShadowLight_GetIsFrustumLight
 
 // @f4 0x1428ca010
-namespace ns_BSShadowLight_GetIsParabolicLight {
 class BSShadowLight;
 
 bool BSShadowLight_GetIsParabolicLight(const BSShadowLight*)
 {
     return false;
 }
-}   // namespace ns_BSShadowLight_GetIsParabolicLight
 
 // @f4 0x1428ca020
 namespace ns_BSShadowLight_GetIsShadowLight {
@@ -958,14 +944,12 @@ bool BSShadowLight_GetIsShadowLight(const BSShadowLight*)
 }   // namespace ns_BSShadowLight_GetIsShadowLight
 
 // @f4 0x1428ca030
-namespace ns_BSShadowLight_GetNeedsClipPlanes {
 class BSShadowLight;
 
 bool BSShadowLight_GetNeedsClipPlanes(const BSShadowLight*)
 {
     return false;
 }
-}   // namespace ns_BSShadowLight_GetNeedsClipPlanes
 
 // @f4 0x1428ca040
 namespace ns_BSShadowLight_GetPassExtraParam {

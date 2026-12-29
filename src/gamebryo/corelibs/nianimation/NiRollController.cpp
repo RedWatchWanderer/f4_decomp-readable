@@ -116,7 +116,6 @@ NiRollController* NiRollController::CreateClone(NiCloningProcess& cloning)
 }   // namespace ns_NiRollController_CreateClone
 
 // @f4 0x141c44150
-namespace ns_NiRollController_LoadBinary {
 void NiFloatController_LoadBinary();
 
 void NiRollController_LoadBinary(void)
@@ -124,10 +123,8 @@ void NiRollController_LoadBinary(void)
     NiFloatController_LoadBinary();
     return;
 }
-}   // namespace ns_NiRollController_LoadBinary
 
 // @f4 0x141c44160
-namespace ns_NiRollController_LinkObject {
 void NiFloatController_LinkObject();
 
 void NiRollController_LinkObject(void)
@@ -135,10 +132,8 @@ void NiRollController_LinkObject(void)
     NiFloatController_LinkObject();
     return;
 }
-}   // namespace ns_NiRollController_LinkObject
 
 // @f4 0x141c44170
-namespace ns_NiRollController_RegisterStreamables {
 void NiFloatController_RegisterStreamables();
 
 void NiRollController_RegisterStreamables(void)
@@ -146,10 +141,8 @@ void NiRollController_RegisterStreamables(void)
     NiFloatController_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiRollController_RegisterStreamables
 
 // @f4 0x141c44180
-namespace ns_NiRollController_SaveBinary {
 void NiFloatController_SaveBinary();
 
 void NiRollController_SaveBinary(void)
@@ -157,10 +150,8 @@ void NiRollController_SaveBinary(void)
     NiFloatController_SaveBinary();
     return;
 }
-}   // namespace ns_NiRollController_SaveBinary
 
 // @f4 0x141c44190
-namespace ns_NiRollController_IsEqual {
 void NiFloatController_IsEqual();
 
 void NiRollController_IsEqual(void)
@@ -168,7 +159,6 @@ void NiRollController_IsEqual(void)
     NiFloatController_IsEqual();
     return;
 }
-}   // namespace ns_NiRollController_IsEqual
 
 // @f4 0x141c441a0
 namespace ns_NiRollController_CreateObject {
@@ -376,7 +366,6 @@ void NiRollController::Update(NiUpdateData& UpdateData)
 }   // namespace ns_NiRollController_Update
 
 // @f4 0x141c44410
-namespace ns_CreateNS_NiRollController_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiRollController_CreateObject();
 
@@ -385,10 +374,8 @@ void CreateNS_NiRollController_Create(void)
     NiRollController_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiRollController_Create
 
 // @f4 0x141c44420
-namespace ns_NiFloatController_ctor {
 extern uint8_t NiFloatController_vftable[];
 void NiTimeController_ctor();
 
@@ -404,7 +391,6 @@ uint64_t * NiFloatController_ctor(uint64_t *self,int64_t pData)
   *(uint32_t *)(self + 9) = 0;
   return self;
 }
-}   // namespace ns_NiFloatController_ctor
 
 // @f4 0x141c44470
 namespace ns_NiRollController_ctor {
@@ -451,7 +437,6 @@ NiRollController* NiRollController_ctor(NiRollController* controller, NiFloatDat
 }   // namespace ns_NiRollController_ctor
 
 // @f4 0x141c444d0
-namespace ns_NiFloatController_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -471,10 +456,8 @@ void* NiFloatController_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiFloatController_scalar_deleting_dtor
 
 // @f4 0x141c44530
-namespace ns_NiRollController_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -494,7 +477,6 @@ void* NiRollController_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiRollController_scalar_deleting_dtor
 
 // @f4 0x141c44590
 namespace ns_NiFloatController_GetRTTI {
@@ -531,14 +513,12 @@ const NiRTTI* NiRollController::GetRTTI() const
 }   // namespace ns_NiRollController_GetRTTI
 
 // @f4 0x141c445b0
-namespace ns_NiRollController_IsTransformController {
 class NiRollController;
 
 bool NiRollController_IsTransformController(const NiRollController*)
 {
     return true;
 }
-}   // namespace ns_NiRollController_IsTransformController
 
 // @f4 0x141c445c0
 namespace ns_NiRollController_TargetIsRequiredType {
@@ -584,7 +564,6 @@ bool NiRollController_TargetIsRequiredType(Object* object)
 }   // namespace ns_NiRollController_TargetIsRequiredType
 
 // @f4 0x142af1bd0
-namespace ns_init_NiRollController_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiRollController_ms_RTTI;
@@ -596,4 +575,3 @@ void init_NiRollController_ms_RTTI()
 {
     NiRTTI_ctor(&NiRollController_ms_RTTI, "NiRollController", &NiFloatController_ms_RTTI);
 }
-}   // namespace ns_init_NiRollController_ms_RTTI

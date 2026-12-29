@@ -654,7 +654,6 @@ found:
 }   // namespace ns_updatePartitionMappingRangesAndGetIndex
 
 // @f4 0x1419a9980
-namespace ns_invalidBoneMapWarning {
 extern uint8_t str_empty_7[];
 extern uint8_t str_empty_59[];
 extern void hkError_messageWarning(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -699,10 +698,8 @@ void invalidBoneMapWarning(int argument1,uint64_t *argument2)
   hkErrStream_dtor((uint64_t)(buffer228));
   return;
 }
-}   // namespace ns_invalidBoneMapWarning
 
 // @f4 0x1419a9ae0
-namespace ns_getBoneRange {
 void getBoneRange(int argument1,int64_t argument2,int argument3,int *argument4,int *argument5)
 {
   int value1;
@@ -717,7 +714,6 @@ void getBoneRange(int argument1,int64_t argument2,int argument3,int *argument4,i
   *argument5 = *(short *)(*(int64_t *)(argument2 + 0x78) + 10 + (int64_t)argument1 * 0x10) + value1;
   return;
 }
-}   // namespace ns_getBoneRange
 
 // @f4 0x1419a9b30
 namespace ns_isBoneWithinRange {
@@ -1089,14 +1085,12 @@ template void hkArrayUtil::destruct<hkaSkeletonMapperUtils::UserChain>(hkaSkelet
 }   // namespace ns_hkArrayUtil_destruct_hkaSkeletonMapperUtils_UserChain
 
 // @f4 0x1419a9dc0
-namespace ns_hkArrayUtil_destruct_hkaSkeletonMapperUtils_UserMapping {
 // The duplicate entry of hkArrayUtil::destruct<hkaSkeletonMapperUtils::UserMapping>:
 // the real decorated name belongs to 0x1419a9da0, so this copy keeps its own name.
 // src: PC_PDB_2019 0x1419a9dc0
 extern "C" void hkArrayUtil_destruct_hkaSkeletonMapperUtils_UserMapping()
 {
 }
-}   // namespace ns_hkArrayUtil_destruct_hkaSkeletonMapperUtils_UserMapping
 
 // @f4 0x1419aa420
 namespace ns_hkArray_Match_hkContainerHeapAllocator_dtor {

@@ -384,7 +384,6 @@ void BSTDerivedCreator_PathingRequestStopMoving_BSPathingRequest_Destroy(void*, 
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x1407990a0
-namespace ns_BSPathingGoal_SetGoalRadius_GOAL_RADIUS_TYPE {
 extern float real_7f7fffff;
 
 void BSPathingGoal_SetGoalRadius_GOAL_RADIUS_TYPE(uint64_t self, float afRadius, uint64_t aeType)
@@ -404,7 +403,6 @@ void BSPathingGoal_SetGoalRadius_GOAL_RADIUS_TYPE(uint64_t self, float afRadius,
     *reinterpret_cast<float*>(self + 0x44) = value3;
     return;
 }
-}   // namespace ns_BSPathingGoal_SetGoalRadius_GOAL_RADIUS_TYPE
 
 // @f4 0x142a665f0
 namespace ns_init_autoRegisterPathingRequestStopMoving {

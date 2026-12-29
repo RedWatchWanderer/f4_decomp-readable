@@ -787,7 +787,6 @@ unsigned int GuardActorPackageData_GetPackageType(const GuardActorPackageData*)
 }   // namespace ns_GuardActorPackageData_GetPackageType
 
 // @f4 0x142ab1ef0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GuardPackage {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GuardPackage();
 int atexit_atonexit(void (*callback)());
@@ -804,7 +803,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GuardP
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GuardPackage);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GuardPackage
 
 // @f4 0x142ab1f20
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_GuardPackage {
@@ -885,7 +883,6 @@ void init_DEG_1_GuardPackage()
 }   // namespace ns_init_DEG_1_GuardPackage
 
 // @f4 0x142ab1fb0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_GuardPackage {
 extern unsigned char EmptyIdentifierSC_GuardPackage[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -893,7 +890,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_GuardPackage()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_GuardPackage, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_GuardPackage
 
 // @f4 0x142ab1fc0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_GuardPackage {
@@ -984,7 +980,6 @@ void init_bhkConvert_vHk2BSScaleSC_GuardPackage()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_GuardPackage
 
 // @f4 0x142be6860
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GuardPackage {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -999,7 +994,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GuardPackage
 
 // @f4 0x142be68c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GuardPackage {

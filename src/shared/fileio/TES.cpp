@@ -3590,7 +3590,6 @@ extern "C" void TES_ToggleCollision()
 }   // namespace ns_TES_ToggleCollision
 
 // @f4 0x1400fbfe0
-namespace ns_TES_SetCollisionState {
 extern "C" void* TESObjectCELL_GetbhkWorld(void* self);
 extern "C" void* tes_2;
 extern "C" void* BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
@@ -3608,7 +3607,6 @@ extern "C" void TES_SetCollisionState(void* self, uint8_t flag)
         *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(world) + 0x172) = (flag == 0);
     }
 }
-}   // namespace ns_TES_SetCollisionState
 
 // @f4 0x1400fc030
 namespace ns_TES_ClearPersistentRef3DInLoadedCells {
@@ -5570,7 +5568,6 @@ void TES_InitDistantTextureBlending(Owner* self)
 }   // namespace ns_TES_InitDistantTextureBlending
 
 // @f4 0x1400fec00
-namespace ns_TES_ActivateAllSubmergedReferencesIslands {
 extern "C" {
 extern uint32_t uGridsToLoad_uValue_str;
 void** GridCellArray_Get(void* grid, uint32_t row, uint32_t column);
@@ -5596,7 +5593,6 @@ void ProcessLoadedCells(void* world)
         }
     }
 }
-}   // namespace ns_TES_ActivateAllSubmergedReferencesIslands
 
 // @f4 0x1400fec90
 namespace ns_TES_IncrementPlaceableWaterCount {
@@ -7684,7 +7680,6 @@ void CellAttachDetachEventSource_UnregisterSink(Object* object)
 }   // namespace ns_CellAttachDetachEventSource_UnregisterSink
 
 // @f4 0x140100e00
-namespace ns_CellAttachDetachEventSource_NotifyCellAttachDetach {
 struct Object;
 struct Owner;
 Owner* BSTSingletonImplicit_QInstance_CellAttachDetachEventSource(Object* object);
@@ -7695,7 +7690,6 @@ void CellAttachDetachEventSource_NotifyCellAttachDetach(Object* object)
 {
     BSTEventSource_CellAttachDetachEvent_Notify(BSTSingletonImplicit_QInstance_CellAttachDetachEventSource(object), object);
 }
-}   // namespace ns_CellAttachDetachEventSource_NotifyCellAttachDetach
 
 // @f4 0x140100e40
 namespace ns_TES_lambda_8e888b0d_operator_call {
@@ -8130,7 +8124,6 @@ int TES_lambda_9f930c2e_operator_call(void* apArg1, void* apArg2)
 }   // namespace ns_TES_lambda_9f930c2e_operator_call
 
 // @f4 0x140101440
-namespace ns_TES_lambda_9f930c2e_helper_func_cdecl {
 void TESObjectCELL_QueueReferences(void*, int);
 
 int TES_lambda_9f930c2e_helper_func_cdecl(void* apArg1)
@@ -8138,7 +8131,6 @@ int TES_lambda_9f930c2e_helper_func_cdecl(void* apArg1)
     TESObjectCELL_QueueReferences(apArg1, 0);
     return 1;
 }
-}   // namespace ns_TES_lambda_9f930c2e_helper_func_cdecl
 
 // @f4 0x140101490
 namespace ns_TES_lambda_48b4e6ef_operator_call {
@@ -8261,7 +8253,6 @@ bool TES_lambda_cdfad3f4_operator_call(const uint32_t& key, void* const& item)
 }   // namespace ns_TES_lambda_cdfad3f4_operator_call
 
 // @f4 0x1401017f0
-namespace ns_TES_lambda_b6ad9bf7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* list, void* item, uint32_t key);
@@ -8274,7 +8265,6 @@ bool TES_lambda_b6ad9bf7_operator_call(const uint32_t& key, void* const& item)
     }
     return false;
 }
-}   // namespace ns_TES_lambda_b6ad9bf7_operator_call
 
 // @f4 0x140101880
 namespace ns_TES_lambda_9d02b10f_operator_call {
@@ -8405,7 +8395,6 @@ bool TES_lambda_382d49e5_operator_call(void* context, ManagedObject* const& obje
 }   // namespace ns_TES_lambda_382d49e5_operator_call
 
 // @f4 0x140101b20
-namespace ns_TES_lambda_382d49e5_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
@@ -8422,7 +8411,6 @@ bool TES_lambda_382d49e5_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_TES_lambda_382d49e5_helper_func_cdecl
 
 // @f4 0x140101be0
 namespace ns_TES_lambda_7f75bf8a_operator_call {
@@ -8533,7 +8521,6 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry
 }   // namespace ns_TES_lambda_d53b3133_operator_call
 
 // @f4 0x140101df0
-namespace ns_TES_lambda_0e8bf220_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
 int TES_lambda_0e8bf220_operator_call(void* apArg1)
@@ -8542,7 +8529,6 @@ int TES_lambda_0e8bf220_operator_call(void* apArg1)
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_TES_lambda_0e8bf220_operator_call
 
 // @f4 0x140101e30
 namespace ns_TES_lambda_df65ca84_operator_call {
@@ -10310,7 +10296,6 @@ bool IsInArray_TESObjectCELL_BSTArrayHeapAllocator_TESObjectCELL(TESObjectCELLPt
 }   // namespace ns_IsInArray_TESObjectCELL_BSTArrayHeapAllocator_TESObjectCELL
 
 // @f4 0x1401046b0
-namespace ns_BSTIntrusiveRBTree_Iterate_BSShaderData {
 uint8_t* BSTIntrusiveRBTree_Iterate_BSShaderData(uint8_t* node)
 {
     uint8_t* res = nullptr;
@@ -10339,7 +10324,6 @@ uint8_t* BSTIntrusiveRBTree_Iterate_BSShaderData(uint8_t* node)
     }
     return res;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Iterate_BSShaderData
 
 // @f4 0x140104720
 namespace ns_MemoryLevelManager_OnMemoryFree_lambda_089a2d41 {
@@ -11253,12 +11237,10 @@ bool TESObjectCELL_GetUseSkyLighting(Self* self)
 }   // namespace ns_TESObjectCELL_GetUseSkyLighting
 
 // @f4 0x14010a010
-namespace ns_NiCamera_GetViewFrustum {
 void* NiCamera_GetViewFrustum(void* object)
 {
     return static_cast<char*>(object) + 0x160;
 }
-}   // namespace ns_NiCamera_GetViewFrustum
 
 // @f4 0x14010a020
 namespace ns_TESWorldSpace_GetWaterEnvMapName {
@@ -11439,7 +11421,6 @@ void BSTSingletonSDMBase_InitSDM_BGSAutoWater()
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BGSAutoWater
 
 // @f4 0x14010a250
-namespace ns_BSTSingletonSDMBase_InitSDM_ModelLoader {
 struct Singleton;
 struct SingletonSource;
 extern Singleton* BSTSingletonSDMBase_pinstanceS_ModelLoader;
@@ -11452,7 +11433,6 @@ void BSTSingletonSDMBase_InitSDM_ModelLoader()
     if (!BSTSingletonSDMBase_pinstanceS_ModelLoader)
         BSTSingletonSDMBase_pinstanceS_ModelLoader = ModelLoader_ctor(&BSTSingletonSDMOpStaticBuffer_ModelLoader_QBuffer_cBuffer);
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_ModelLoader
 
 // @f4 0x14010a280
 namespace ns_BSTSingletonSDMBase_InitSDM_TESDataHandler {

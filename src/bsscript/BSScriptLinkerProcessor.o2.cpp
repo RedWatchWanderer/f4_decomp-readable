@@ -550,7 +550,6 @@ void InitializeArg1FixedString()
 }   // namespace ns_init_BSScript_sPropertyAutoArg1C
 
 // @f4 0x142b49700
-namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptLinkerProcessor {
 class BSFixedString;
 
 extern BSFixedString sSelfVarNameC_BSScriptLinkerProcessor;
@@ -563,7 +562,6 @@ void init_BSScript_Constants_sSelfVarNameC_BSScriptLinkerProcessor()
     BSFixedString_ctor_char(&sSelfVarNameC_BSScriptLinkerProcessor, "self");
     atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BSScriptLinkerProcessor);
 }
-}   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptLinkerProcessor
 
 // @f4 0x142b49730
 namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptLinkerProcessor {
@@ -657,14 +655,12 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptLinkerProcessor() { BSFi
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptLinkerProcessor
 
 // @f4 0x142c07d50
-namespace ns_atexit_BSScript_sFloatTypeC_BSScriptLinkerProcessor {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sFloatTypeC_BSScriptLinkerProcessor;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_sFloatTypeC_BSScriptLinkerProcessor() { BSFixedString_dtor(&sFloatTypeC_BSScriptLinkerProcessor); }
-}   // namespace ns_atexit_BSScript_sFloatTypeC_BSScriptLinkerProcessor
 
 // @f4 0x142c07d60
 namespace ns_atexit_BSScript_sIntTypeC_BSScriptLinkerProcessor {
@@ -737,11 +733,9 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptLinkerProces
 }   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptLinkerProcessor
 
 // @f4 0x142c07dd0
-namespace ns_atexit_BSScript_sVarTypeC_BSScriptLinkerProcessor {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sVarTypeC_BSScriptLinkerProcessor;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_sVarTypeC_BSScriptLinkerProcessor() { BSFixedString_dtor(&sVarTypeC_BSScriptLinkerProcessor); }
-}   // namespace ns_atexit_BSScript_sVarTypeC_BSScriptLinkerProcessor

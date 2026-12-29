@@ -97,7 +97,6 @@ void NiBound::Merge(const NiBound* pBound)
 }   // namespace ns_NiBound_Merge
 
 // @f4 0x142aef970
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiBound_Win32 {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiBound_Win32;
@@ -112,10 +111,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiBound_Win32()
 
     ISQRT_ADDITIVE_CONSTANT_NiBound_Win32 = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiBound_Win32
 
 // @f4 0x142aef990
-namespace ns_init_ISQRT_FACTOR_NiBound_Win32 {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -133,4 +130,3 @@ void init_ISQRT_FACTOR_NiBound_Win32()
 
     ISQRT_FACTOR_NiBound_Win32 = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiBound_Win32

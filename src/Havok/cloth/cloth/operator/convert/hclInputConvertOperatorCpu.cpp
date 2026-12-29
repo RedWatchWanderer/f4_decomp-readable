@@ -67,14 +67,12 @@ void hclInputConvertOperator_dtor(Object* apThis)
 }   // namespace ns_hclInputConvertOperator_dtor
 
 // @f4 0x141ec0850
-namespace ns_hclInputConvertOperator_spuElfsSupported {
 class hclInputConvertOperator;
 
 unsigned int hclInputConvertOperator_spuElfsSupported(const hclInputConvertOperator*)
 {
     return 0x1u;
 }
-}   // namespace ns_hclInputConvertOperator_spuElfsSupported
 
 // @f4 0x141ec0860
 namespace ns_hclInputConvertOperator_spuSupported {
@@ -119,24 +117,20 @@ hkBool hclInputConvertOperator::spuSupported() const {
 }   // namespace ns_hclInputConvertOperator_spuSupported
 
 // @f4 0x141ec08b0
-namespace ns_hclInputConvertOperator_getBufferUsage {
 class hclInputConvertOperator;
 
 // src: RTTI (slot 7 of hclInputConvertOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void hclInputConvertOperator_getBufferUsage(hclInputConvertOperator* object)
 {
 }
-}   // namespace ns_hclInputConvertOperator_getBufferUsage
 
 // @f4 0x141ec08c0
-namespace ns_hclInputConvertOperator_getTransformSetUsage {
 class hclInputConvertOperator;
 
 // src: RTTI (slot 8 of hclInputConvertOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void hclInputConvertOperator_getTransformSetUsage(hclInputConvertOperator* object)
 {
 }
-}   // namespace ns_hclInputConvertOperator_getTransformSetUsage
 
 // @f4 0x141ec08d0
 namespace ns_hclInputConvertOperator_executeCpu {
@@ -362,7 +356,6 @@ void convertVerts_hclConverterByte4(const uint8_t* src, uint8_t srcStride, uint8
 }   // namespace ns_convertVerts_hclConverterByte4_hclInputConvertOperatorCpu
 
 // @f4 0x141ec0d50
-namespace ns_convertVerts_hclConverterHalfFloat3_hclInputConvertOperatorCpu {
 // src: PC_PDB_2019 0x141ec0d50
 void convertVerts_hclConverterHalfFloat3_hclInputConvertOperatorCpu(uint8_t* userPointer, uint8_t userStride, uint8_t* shadowPointer, uint8_t shadowStride, uint32_t numVerts)
 {
@@ -414,7 +407,6 @@ void convertVerts_hclConverterHalfFloat3_hclInputConvertOperatorCpu(uint8_t* use
         --remaining;
     } while (remaining != 0);
 }
-}   // namespace ns_convertVerts_hclConverterHalfFloat3_hclInputConvertOperatorCpu
 
 // @f4 0x141ec0e40
 namespace ns_hclConverterByte4_read {

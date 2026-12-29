@@ -1092,7 +1092,6 @@ void BGSQueuedObjectInitialLoad_Perform(uint64_t self)
 }   // namespace ns_BGSQueuedObjectInitialLoad_Perform
 
 // @f4 0x1407c91a0
-namespace ns_BGSTerrainUpdateManager_RequestExistence {
 bool BGSTerrainUpdateManager_RequestTerrainExistence(void* a, void* b, int* c);
 bool BGSTerrainUpdateManager_RequestObjectExistence(void* a, void* b, int* c);
 
@@ -1109,7 +1108,6 @@ bool BGSTerrainUpdateManager_RequestExistence(void* a, void* b, int* c)
     }
     return false;
 }
-}   // namespace ns_BGSTerrainUpdateManager_RequestExistence
 
 // @f4 0x1407c91c0
 namespace ns_BGSTerrainUpdateManager_ProcessUpdates {
@@ -2313,7 +2311,6 @@ void* BGSQueuedObjectUpgrade_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BGSQueuedObjectUpgrade_scalar_deleting_dtor
 
 // @f4 0x1407ca4e0
-namespace ns_BGSQueuedTerrainDowngrade_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSQueuedTerrainDowngrade_dtor(void*, int);
@@ -2333,7 +2330,6 @@ void* BGSQueuedTerrainDowngrade_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BGSQueuedTerrainDowngrade_scalar_deleting_dtor
 
 // @f4 0x1407ca540
 namespace ns_BGSQueuedTerrainInitialLoad_scalar_deleting_dtor {
@@ -2429,14 +2425,12 @@ uint32_t BGSQueuedTerrainUpdatePtrArray::AddUninitialized()
 }   // namespace ns_BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x1407ca690
-namespace ns_BGSQueuedObjectInitialLoad_Cancel {
 void BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(unsigned __int64, unsigned int);
 
 void BGSQueuedObjectInitialLoad_Cancel(unsigned __int64 auiArg0)
 {
 	BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(auiArg0 + 0x18, 0);
 }
-}   // namespace ns_BGSQueuedObjectInitialLoad_Cancel
 
 // @f4 0x1407ca6a0
 namespace ns_BGSQueuedTerrainInitialLoad_Cancel {

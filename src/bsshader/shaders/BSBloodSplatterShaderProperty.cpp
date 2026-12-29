@@ -71,14 +71,12 @@ Object* BSBloodSplatterShaderProperty_ctor(Object* apThis)
 }   // namespace ns_BSBloodSplatterShaderProperty_ctor
 
 // @f4 0x142832850
-namespace ns_BSBloodSplatterShaderProperty_QShader {
 class BSBloodSplatterShaderProperty;
 
 unsigned int BSBloodSplatterShaderProperty_QShader(const BSBloodSplatterShaderProperty*)
 {
     return 9u;
 }
-}   // namespace ns_BSBloodSplatterShaderProperty_QShader
 
 // @f4 0x142832860
 namespace ns_BSBloodSplatterShaderProperty_GetRenderPasses {
@@ -172,14 +170,12 @@ int BSBloodSplatterShaderProperty::ForEachTexture(TextureVisitor* visitor)
 }   // namespace ns_BSBloodSplatterShaderProperty_ForEachTexture
 
 // @f4 0x142832970
-namespace ns_BSBloodSplatterShaderProperty_LoadTexture {
 uint64_t BSShaderManager_GetTexture(uint64_t, uint8_t, uint64_t, uint32_t, uint8_t, uint8_t);
 
 void BSBloodSplatterShaderProperty_LoadTexture(uint64_t self, uint64_t auiIndex, uint64_t apFilename)
 {
     BSShaderManager_GetTexture(apFilename, 1, (self + 0x70) + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8), 0, 0, 0);
 }
-}   // namespace ns_BSBloodSplatterShaderProperty_LoadTexture
 
 // @f4 0x1428329b0
 namespace ns_BSBloodSplatterShaderProperty_SetFadeSourceRecurse {
@@ -200,7 +196,6 @@ void BSBloodSplatterShaderProperty_SetFadeSourceRecurse(Object* object,void* val
 }   // namespace ns_BSBloodSplatterShaderProperty_SetFadeSourceRecurse
 
 // @f4 0x142832a80
-namespace ns_BSBloodSplatterShaderProperty_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -220,7 +215,6 @@ void* BSBloodSplatterShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg
     }
     return apArg1;
 }
-}   // namespace ns_BSBloodSplatterShaderProperty_scalar_deleting_dtor
 
 // @f4 0x142832ae0
 namespace ns_BSBloodSplatterShaderProperty_GetBaseTexture {
@@ -292,7 +286,6 @@ void BSBloodSplatterShaderProperty_SetAlphaSource(Obj* self, void* v) { self->m_
 }   // namespace ns_BSBloodSplatterShaderProperty_SetAlphaSource
 
 // @f4 0x142b4bca0
-namespace ns_init_BSBloodSplatterShaderProperty_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSBloodSplatterShaderProperty_ms_RTTI;
@@ -304,4 +297,3 @@ void init_BSBloodSplatterShaderProperty_ms_RTTI()
 {
     NiRTTI_ctor(&BSBloodSplatterShaderProperty_ms_RTTI, "BSBloodSplatterShaderProperty", &BSShaderProperty_ms_RTTI);
 }
-}   // namespace ns_init_BSBloodSplatterShaderProperty_ms_RTTI

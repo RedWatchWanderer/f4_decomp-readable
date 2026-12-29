@@ -697,7 +697,6 @@ bool MuzzleFlash_lambda_67f15132_operator_call(void* context, Entry** item)
 }   // namespace ns_MuzzleFlash_lambda_67f15132_operator_call
 
 // @f4 0x140fc7dc0
-namespace ns_MuzzleFlash_lambda_67f15132_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -714,7 +713,6 @@ bool MuzzleFlash_lambda_67f15132_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_MuzzleFlash_lambda_67f15132_helper_func_cdecl
 
 // @f4 0x140fc7e40
 namespace ns_MuzzleFlash_lambda_2b8df501_operator_call {
@@ -849,7 +847,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MuzzleF
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MuzzleFlash
 
 // @f4 0x142ab59f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MuzzleFlash {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MuzzleFlash();
 
@@ -857,7 +854,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MuzzleFlash()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MuzzleFlash);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MuzzleFlash
 
 // @f4 0x142ab5a00
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MuzzleFlash {
@@ -939,7 +935,6 @@ void init_bhkConvert_fBS2HkScaleSC_MuzzleFlash()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MuzzleFlash
 
 // @f4 0x142ab5aa0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MuzzleFlash {
 extern float DEG_15_MuzzleFlash;
 extern float fMaxAngleToConsiderForwardC_MuzzleFlash;
 
@@ -947,7 +942,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MuzzleFlash()
 {
     fMaxAngleToConsiderForwardC_MuzzleFlash = DEG_15_MuzzleFlash;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MuzzleFlash
 
 // @f4 0x142ab5ac0
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_MuzzleFlash {
@@ -1079,13 +1073,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Muzzl
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MuzzleFlash
 
 // @f4 0x142be8b70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MuzzleFlash {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MuzzleFlash()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MuzzleFlash
 
 // @f4 0x142be8b80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MuzzleFlash {

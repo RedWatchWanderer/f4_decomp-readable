@@ -7,7 +7,6 @@
 #include "shared/hknpDeactivationState.h"
 
 // @f4 0x141a7b0a0
-namespace ns_hkMath_quadReciprocalSquareRoot_hknpCpuSolverImpl {
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hknpCpuSolverImpl(const Vector4* vector)
 {
@@ -16,7 +15,6 @@ __m128 hkMath_quadReciprocalSquareRoot_hknpCpuSolverImpl(const Vector4* vector)
     const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_hknpCpuSolverImpl
 
 // @f4 0x141a7b480
 namespace ns_hknpSubIntegrateProcess {

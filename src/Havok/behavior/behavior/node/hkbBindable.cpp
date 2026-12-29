@@ -258,7 +258,6 @@ void hkbBindable::cacheBindables()
 }   // namespace ns_hkbBindable_cacheBindables
 
 // @f4 0x1418baf20
-namespace ns_hkbBindable_CacheBindablesCollector_collectBindable {
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
@@ -276,7 +275,6 @@ void hkbBindable_CacheBindablesCollector_collectBindable(int64_t self,int64_t bi
   }
   return;
 }
-}   // namespace ns_hkbBindable_CacheBindablesCollector_collectBindable
 
 // @f4 0x1418baff0
 namespace ns_hkbBindable_CacheBindablesCollector_operator_delete {
@@ -507,7 +505,6 @@ template void hkArrayBase<hkbBindable*>::_pushBack(hkMemoryAllocator& alloc, hkb
 }   // namespace ns_hkArrayBase_hkbBindable_pushBack
 
 // @f4 0x1418bb260
-namespace ns_hkbBindable_copyVariableToEnableInternal {
 extern void hkbVariableBindingSet_copyVariableToEnable(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hkbVariableBindingSet_initMemberOffsetsInternal(uint64_t, uint64_t, uint64_t);
 
@@ -533,7 +530,6 @@ void hkbBindable_copyVariableToEnableInternal(uint64_t bindable,uint64_t syncVar
   }
   return;
 }
-}   // namespace ns_hkbBindable_copyVariableToEnableInternal
 
 // @f4 0x1418bb2f0
 namespace ns_hkbBindable_copyVariablesToMembersInternal {
@@ -584,7 +580,6 @@ unsigned int hkbBindable::copyVariablesToMembersInternal(hkbBindable* bindable, 
 }   // namespace ns_hkbBindable_copyVariablesToMembersInternal
 
 // @f4 0x1418bb3e0
-namespace ns_hkbVariableBindingSet_initMemberOffsets {
 extern void hkbVariableBindingSet_initMemberOffsetsInternal(uint64_t, uint64_t, uint64_t);
 
 void hkbVariableBindingSet_initMemberOffsets(int64_t self,uint64_t bindable)
@@ -606,7 +601,6 @@ void hkbVariableBindingSet_initMemberOffsets(int64_t self,uint64_t bindable)
   }
   return;
 }
-}   // namespace ns_hkbVariableBindingSet_initMemberOffsets
 
 // @f4 0x1418bb450
 namespace ns_hkArray_hkbBindable_hkContainerHeapAllocator_optimizeCapacity {

@@ -36,7 +36,6 @@ bool CombatTacticalUtilities_lambda_3917b636_operator_call(const RegistryKey* ke
 }   // namespace ns_CombatTacticalUtilities_lambda_3917b636_operator_call
 
 // @f4 0x1409b4dd0
-namespace ns_CombatTacticalUtilities_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -53,7 +52,6 @@ bool CombatTacticalUtilities_lambda_4b841932_operator_call(void* context, Manage
     }
     return true;
 }
-}   // namespace ns_CombatTacticalUtilities_lambda_4b841932_operator_call
 
 // @f4 0x1409b4e20
 namespace ns_CombatSuppressiveFireBehavior_ctor {

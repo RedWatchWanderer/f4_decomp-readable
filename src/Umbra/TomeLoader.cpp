@@ -6,7 +6,6 @@
 #include <emmintrin.h>
 
 // @f4 0x1428a3c60
-namespace ns_Umbra_TomeLoader_freeTome {
 extern "C" void* imp_free;
 
 extern "C" void Umbra_TomeLoader_freeTome(void* self, void* allocator)
@@ -23,7 +22,6 @@ extern "C" void Umbra_TomeLoader_freeTome(void* self, void* allocator)
     }
     reinterpret_cast<void(*)(void*)>(imp_free)(base);
 }
-}   // namespace ns_Umbra_TomeLoader_freeTome
 
 // @f4 0x1428a5300
 namespace ns_Umbra_TomeLoader_loadFromBuffer {

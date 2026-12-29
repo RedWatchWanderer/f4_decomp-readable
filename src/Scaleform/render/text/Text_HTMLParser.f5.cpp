@@ -3,7 +3,6 @@
 #include <ctype.h>
 
 // @f4 0x1423e47e0
-namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_ParseFloat {
 // Scaleform::Render::Text::SGMLParser<wchar_t>::ParseFloat
 // src: PDB 1.10.155
 
@@ -59,4 +58,3 @@ bool Scaleform_Render_Text_SGMLParser_wchar_t_ParseFloat(float* pvalue, const wc
     *pvalue = (float)(value * sign);
     return true;
 }
-}   // namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_ParseFloat

@@ -449,7 +449,6 @@ bool BSTreeManager_lambda_b986e69e_operator_call(void* unused, Record** recordSl
 }   // namespace ns_BSTreeManager_lambda_b986e69e_operator_call
 
 // @f4 0x140697130
-namespace ns_BSTreeManager_lambda_b986e69e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -466,7 +465,6 @@ bool BSTreeManager_lambda_b986e69e_helper_func_cdecl(ManagedObject* const& objec
     }
     return true;
 }
-}   // namespace ns_BSTreeManager_lambda_b986e69e_helper_func_cdecl
 
 // @f4 0x1406971b0
 namespace ns_BSTreeManager_lambda_50590b6e_operator_call {
@@ -630,7 +628,6 @@ void ArrayQuickSortRecursive_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator(Sorted
 }   // namespace ns_ArrayQuickSortRecursive_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator
 
 // @f4 0x1406975f0
-namespace ns_ArrayQuickSortRecursive_NiAVObject_int {
 unsigned int ArrayPartitionRecursive_NiAVObject_int(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_NiAVObject_int(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -646,7 +643,6 @@ void ArrayQuickSortRecursive_NiAVObject_int(SortedRange* range, void* items, uns
         low = split + 1;
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_NiAVObject_int
 
 // @f4 0x140697750
 namespace ns_Find_NiMatrix3 {
@@ -1118,7 +1114,6 @@ void* NiPointer_BSTreeNode_scalar_deleting_dtor(void** self, uint32_t flags) {
 }   // namespace ns_NiPointer_BSTreeNode_scalar_deleting_dtor
 
 // @f4 0x1406981c0
-namespace ns_BSFadeNodeCuller_scalar_deleting_dtor {
 struct NiCullingProcess;
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1139,7 +1134,6 @@ NiCullingProcess* BSFadeNodeCuller_scalar_deleting_dtor(NiCullingProcess* proces
     }
     return process;
 }
-}   // namespace ns_BSFadeNodeCuller_scalar_deleting_dtor
 
 // @f4 0x140698230
 namespace ns_BSTArray_BSTreeNode_BSTArrayHeapAllocator_Add {
@@ -1532,14 +1526,12 @@ void ResetAndReserveHeapArrayFor40ByteEntries(uint8_t* fields, uint32_t minimum,
 }   // namespace ns_BSTArray_BoneData_BSTArrayHeapAllocator_InitialSetup
 
 // @f4 0x140698760
-namespace ns_NiCullingProcess_IsBhkBlendCollisionObject {
 class BSFadeNodeCuller;
 
 int NiCullingProcess_IsBhkBlendCollisionObject(const BSFadeNodeCuller*)
 {
     return 0;
 }
-}   // namespace ns_NiCullingProcess_IsBhkBlendCollisionObject
 
 // @f4 0x140698770
 namespace ns_NiCullingProcess_IsBhkLimitedHingeConstraint {
@@ -1572,14 +1564,12 @@ int NiCullingProcess_IsBhkRigidBody(const BSFadeNodeCuller*)
 }   // namespace ns_NiCullingProcess_IsBhkRigidBody
 
 // @f4 0x1406987a0
-namespace ns_NiCullingProcess_IsDynamicTriShape {
 class BSFadeNodeCuller;
 
 int NiCullingProcess_IsDynamicTriShape(const BSFadeNodeCuller*)
 {
     return 0;
 }
-}   // namespace ns_NiCullingProcess_IsDynamicTriShape
 
 // @f4 0x1406987b0
 namespace ns_NiCullingProcess_IsFadeNode {
@@ -1612,14 +1602,12 @@ int NiCullingProcess_IsLight(const BSFadeNodeCuller*)
 }   // namespace ns_NiCullingProcess_IsLight
 
 // @f4 0x1406987e0
-namespace ns_NiCullingProcess_IsLinesGeom {
 class BSFadeNodeCuller;
 
 int NiCullingProcess_IsLinesGeom(const BSFadeNodeCuller*)
 {
     return 0;
 }
-}   // namespace ns_NiCullingProcess_IsLinesGeom
 
 // @f4 0x1406987f0
 namespace ns_NiCullingProcess_IsMultiBoundNode {
@@ -1652,14 +1640,12 @@ int NiCullingProcess_IsNiTriBasedGeom(const BSFadeNodeCuller*)
 }   // namespace ns_NiCullingProcess_IsNiTriBasedGeom
 
 // @f4 0x140698820
-namespace ns_NiCullingProcess_IsNiTriShape {
 class BSFadeNodeCuller;
 
 int NiCullingProcess_IsNiTriShape(const BSFadeNodeCuller*)
 {
     return 0;
 }
-}   // namespace ns_NiCullingProcess_IsNiTriShape
 
 // @f4 0x140698830
 namespace ns_NiCullingProcess_IsNode_BSTreeManager {
@@ -1692,14 +1678,12 @@ int NiCullingProcess_IsParticleSystem(const BSFadeNodeCuller*)
 }   // namespace ns_NiCullingProcess_IsParticleSystem
 
 // @f4 0x140698860
-namespace ns_NiCullingProcess_IsParticlesGeom {
 class BSFadeNodeCuller;
 
 int NiCullingProcess_IsParticlesGeom(const BSFadeNodeCuller*)
 {
     return 0;
 }
-}   // namespace ns_NiCullingProcess_IsParticlesGeom
 
 // @f4 0x140698870
 namespace ns_NiCullingProcess_IsSegmentedTriShape {
@@ -1732,14 +1716,12 @@ int NiCullingProcess_IsSwitchNode(const BSFadeNodeCuller*)
 }   // namespace ns_NiCullingProcess_IsSwitchNode
 
 // @f4 0x1406988a0
-namespace ns_NiCullingProcess_IsTriShape {
 class BSFadeNodeCuller;
 
 int NiCullingProcess_IsTriShape(const BSFadeNodeCuller*)
 {
     return 0;
 }
-}   // namespace ns_NiCullingProcess_IsTriShape
 
 // @f4 0x1406988b0
 namespace ns_NiCullingProcess_IsTriStrips {
@@ -1948,14 +1930,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManage
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager
 
 // @f4 0x142a54710
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager
 
 // @f4 0x142a54720
 namespace ns_init_BSTreeManager_bEnableTreeAnimations {
@@ -2030,7 +2010,6 @@ void InitINISetting_bForceFullDetail_Trees()
 }   // namespace ns_init_BSTreeManager_bForceFullDetail
 
 // @f4 0x142a54840
-namespace ns_init_BSTreeManager_bPickSkinnedTrees {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -2051,7 +2030,6 @@ void InitINISetting_bPickSkinnedTrees_Trees()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_BSTreeManager_bPickSkinnedTrees);
 }
-}   // namespace ns_init_BSTreeManager_bPickSkinnedTrees
 
 // @f4 0x142a548a0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSTreeManager {

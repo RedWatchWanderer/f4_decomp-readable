@@ -1613,7 +1613,6 @@ unsigned int LocalCombatPathingRequestMultiGoal::GetTypeCRC() const
 }   // namespace ns_CombatPathingRequestMultiGoal_GetType
 
 // @f4 0x1411eede0
-namespace ns_CombatPathingRequestMultiGoal_SaveGame {
 __int64 BGSSaveGameBuffer_SaveVariableSizedValue(__int64, int);
 void BGSSaveGameBuffer_ExpandBuffer(__int64, int);
 void PathingStreamSaveGame_ctor(__int64, __int64);
@@ -1688,7 +1687,6 @@ void CombatPathingRequestMultiGoal_SaveGame(__int64 obj, __int64 obj2)
     *(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition = value10;
     PathingStreamSaveGame_dtor(value11);
 }
-}   // namespace ns_CombatPathingRequestMultiGoal_SaveGame
 
 // @f4 0x1411ef000
 namespace ns_CombatPathingRequestBuilder_BuildPath {
@@ -4315,7 +4313,6 @@ ConstructedObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyMultiGo
 }   // namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyMultiGoal
 
 // @f4 0x1411f2130
-namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicyMultiGoal {
 extern const char CombatPathBuilderT_vftable_CombatPathingGoalPolicyMultiGoal[];
 void CombatPathBuilderOpen_ctor(DispatchObject* self);
 
@@ -4325,7 +4322,6 @@ DispatchObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyMultiGoal(Dispatc
     self->dispatch = CombatPathBuilderT_vftable_CombatPathingGoalPolicyMultiGoal;
     return self;
 }
-}   // namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicyMultiGoal
 
 // @f4 0x1411f2180
 namespace ns_CombatPathingLocationGoal_ctor_CombatPathingRequest {
@@ -6625,7 +6621,6 @@ void BSTDerivedCreator_CombatPathingRequestMultiGoal_BSPathingRequest_Destroy(vo
 
 // @f4 0x1411f53f0
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatPathingRequestStandard_BSPathingRequest_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
@@ -6636,7 +6631,6 @@ void BSTDerivedCreator_CombatPathingRequestStandard_BSPathingRequest_Destroy(voi
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatPathingRequestStandard_BSPathingRequest_Destroy
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x1411f5410
@@ -8111,7 +8105,6 @@ extern "C" bool BSPathingStream_Trait_BSNavmeshTriLocation_Write(BSPathingStream
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshTriLocation_Write
 
 // @f4 0x142ac0720
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathingRequest {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathingRequest();
 int atexit_atonexit(void (*callback)());
@@ -8128,7 +8121,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathingRequest);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathingRequest
 
 // @f4 0x142ac0750
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatPathingRequest {
@@ -8411,7 +8403,6 @@ void init_Movement_Constants_fSmallAngleS_CombatPathingRequest()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatPathingRequest
 
 // @f4 0x142ac0a70
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatPathingRequest {
 extern float DEG_1_CombatPathingRequest;
 extern float fSmallAngleSpeedS_CombatPathingRequest;
 
@@ -8419,7 +8410,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatPathingRequest()
 {
     fSmallAngleSpeedS_CombatPathingRequest = DEG_1_CombatPathingRequest;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatPathingRequest
 
 // @f4 0x142ac0a90
 namespace ns_init_registerCombatPathingDebugData {

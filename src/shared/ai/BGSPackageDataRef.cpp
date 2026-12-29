@@ -752,7 +752,6 @@ bool BGSPackageDataRef_lambda_fc05bb69_operator_call(void*, void** handle)
 }   // namespace ns_BGSPackageDataRef_lambda_fc05bb69_operator_call
 
 // @f4 0x1406b1b40
-namespace ns_BGSPackageDataRef_lambda_fc05bb69_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -763,7 +762,6 @@ bool BGSPackageDataRef_lambda_fc05bb69_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_BGSPackageDataRef_lambda_fc05bb69_helper_func_cdecl
 
 // @f4 0x1406b1b90
 namespace ns_BGSPackageDataRef_lambda_c22820d6_operator_call {
@@ -1226,7 +1224,6 @@ void* CreateBGSPackageDataRef()
 
 // @f4 0x1406b2290
 #pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSPackageDataRef_IPackageData_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IPackageData_DESTRUCTOR_DECLARED
@@ -1237,7 +1234,6 @@ void BSTDerivedCreator_BGSPackageDataRef_IPackageData_Destroy(void*, IPackageDat
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSPackageDataRef_IPackageData_Destroy
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406b22b0
@@ -1384,7 +1380,6 @@ void init_DEG_1_BGSPackageDataRef()
 }   // namespace ns_init_DEG_1_BGSPackageDataRef
 
 // @f4 0x142a56c70
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackageDataRef {
 extern unsigned char EmptyIdentifierSC_BGSPackageDataRef[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1392,7 +1387,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackageDataRef()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSPackageDataRef, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackageDataRef
 
 // @f4 0x142a56c80
 namespace ns_init_autoRegBGSPackageDataRef {

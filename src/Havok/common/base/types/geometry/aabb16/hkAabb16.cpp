@@ -70,30 +70,24 @@ void hkAabb16::setExtentsOfCenters(const hkAabb16* aabbsIn, int numAabbsIn)
 }   // namespace ns_hkAabb16_setExtentsOfCenters
 
 // @f4 0x141915fb0
-namespace ns_hkIntVector_setPermutation_9011 {
 void hkIntVector_setPermutation_9011(__m128i* dest, const __m128i* src)
 {
     __m128i value = _mm_shuffle_epi32(*src, 0xfe);
     _mm_store_si128(dest, value);
 }
-}   // namespace ns_hkIntVector_setPermutation_9011
 
 // @f4 0x141915fc0
-namespace ns_hkIntVector_setShiftRight16_1 {
 void hkIntVector_setShiftRight16_1(__m128i* dest, const __m128i* src)
 {
     __m128i value = _mm_load_si128(src);
     value = _mm_srli_epi16(value, 1);
     _mm_store_si128(dest, value);
 }
-}   // namespace ns_hkIntVector_setShiftRight16_1
 
 // @f4 0x141915fd0
-namespace ns_hkIntVector_setAddSaturateU16 {
 void hkIntVector_setAddSaturateU16(uint16_t* dest, const uint16_t* a, const uint16_t* b)
 {
     __m128i va = _mm_load_si128((const __m128i*)a);
     __m128i vb = _mm_load_si128((const __m128i*)b);
     _mm_store_si128((__m128i*)dest, _mm_adds_epu16(va, vb));
 }
-}   // namespace ns_hkIntVector_setAddSaturateU16

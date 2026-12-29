@@ -12,12 +12,10 @@ void cleanupLoadedObjecthclStandardLinkConstraintSetMxBatch()
 }   // namespace ns_cleanupLoadedObjecthclStandardLinkConstraintSetMxBatch
 
 // @f4 0x141e02570
-namespace ns_cleanupLoadedObjecthclStandardLinkConstraintSetMxSingle {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclStandardLinkConstraintSetMxSingle()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclStandardLinkConstraintSetMxSingle
 
 // @f4 0x141e025c0
 namespace ns_cleanupLoadedObjecthclStandardLinkConstraintSetMx {
@@ -375,7 +373,6 @@ void init_hclStandardLinkConstraintSetMxBatchClass()
 }   // namespace ns_init_hclStandardLinkConstraintSetMxBatchClass
 
 // @f4 0x142b0ee00
-namespace ns_init_hclStandardLinkConstraintSetMxClass {
 extern unsigned char hclStandardLinkConstraintSetMxClass_Members[];
 extern unsigned char hclConstraintSetClass[];
 extern unsigned char hclStandardLinkConstraintSetMxClass[];
@@ -386,7 +383,6 @@ void init_hclStandardLinkConstraintSetMxClass()
 {
     hkClass_ctor(hclStandardLinkConstraintSetMxClass, "hclStandardLinkConstraintSetMx", hclConstraintSetClass, 64, 0, 0, 0, 0, hclStandardLinkConstraintSetMxClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclStandardLinkConstraintSetMxClass
 
 // @f4 0x142b0ee70
 namespace ns_init_hclStandardLinkConstraintSetMxSingleClass {
@@ -409,7 +405,6 @@ void init_hclStandardLinkConstraintSetMxSingleClass()
 }   // namespace ns_init_hclStandardLinkConstraintSetMxSingleClass
 
 // @f4 0x142b0eed0
-namespace ns_init_hclStandardLinkConstraintSetMxTypeInfo {
 extern const char* hclStandardLinkConstraintSetMxTypeInfo;
 extern const char* hclStandardLinkConstraintSetMxTypeInfo_m_scopedName;
 extern void* hclStandardLinkConstraintSetMxTypeInfo_m_finishLoadedObjectFunction;
@@ -430,4 +425,3 @@ void init_hclStandardLinkConstraintSetMxTypeInfo()
 	hclStandardLinkConstraintSetMxTypeInfo_m_vtable = pType;
 	hclStandardLinkConstraintSetMxTypeInfo_m_size = 0x40;
 }
-}   // namespace ns_init_hclStandardLinkConstraintSetMxTypeInfo

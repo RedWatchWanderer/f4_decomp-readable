@@ -40,13 +40,11 @@ float TESCombatStyle_QGroupOffensiveMult(const void* self)
 }   // namespace ns_TESCombatStyle_QGroupOffensiveMult
 
 // @f4 0x14030e950
-namespace ns_TESCombatStyle_QAvoidThreatChance {
 // Returns the float stored at offset 0x44 of the object.
 float TESCombatStyle_QAvoidThreatChance(float* self)
 {
     return self[17];
 }
-}   // namespace ns_TESCombatStyle_QAvoidThreatChance
 
 // @f4 0x14030e960
 namespace ns_TESCombatStyle_QDodgeThreatChance {
@@ -76,13 +74,11 @@ float TESCombatStyle_QMeleeScoreMult(const void* self)
 }   // namespace ns_TESCombatStyle_QMeleeScoreMult
 
 // @f4 0x14030e990
-namespace ns_TESCombatStyle_QRangedScoreMult {
 // Returns the float stored at offset 0x34 of the object.
 float TESCombatStyle_QRangedScoreMult(const void* self)
 {
     return *(const float*)((const uint8_t*)self + 0x34);
 }
-}   // namespace ns_TESCombatStyle_QRangedScoreMult
 
 // @f4 0x14030e9a0
 namespace ns_TESCombatStyle_QMagicScoreMult {
@@ -905,7 +901,6 @@ Object* CombatStyleFlightData_ctor(Object* apThis)
 }   // namespace ns_CombatStyleFlightData_ctor
 
 // @f4 0x14030efa0
-namespace ns_TESCombatStyle_GetDefaultCombatStyle {
 extern void *BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 inline bool IsRegistryInitialized(const void *object) {
   return (*reinterpret_cast<const uint32_t *>(
@@ -922,7 +917,6 @@ void *GetInitializedRegistryObject25() {
   }
   return 0;
 }
-}   // namespace ns_TESCombatStyle_GetDefaultCombatStyle
 
 // @f4 0x14030efe0
 namespace ns_TESCombatStyle_InitializeData {
@@ -1464,7 +1458,6 @@ bool TESCombatStyle_lambda_cfd9703b_operator_call(void* context, ManagedObject* 
 }   // namespace ns_TESCombatStyle_lambda_cfd9703b_operator_call
 
 // @f4 0x14030f9c0
-namespace ns_TESCombatStyle_lambda_cfd9703b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1481,7 +1474,6 @@ bool TESCombatStyle_lambda_cfd9703b_helper_func_cdecl(ManagedObject* const& obje
     }
     return true;
 }
-}   // namespace ns_TESCombatStyle_lambda_cfd9703b_helper_func_cdecl
 
 // @f4 0x14030fa40
 namespace ns_TESCombatStyle_lambda_1b02b3ce_operator_call {
@@ -1706,7 +1698,6 @@ TESCombatStyle* ConcreteFormFactory<TESCombatStyle, static_cast<ENUM_FORM_ID>(83
 }   // namespace ns_ConcreteFormFactory_TESCombatStyle_83_Create
 
 // @f4 0x14030fd60
-namespace ns_ConcreteFormFactory_TESCombatStyle_83_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -1715,7 +1706,6 @@ ENUM_FORM_ID GetTESCombatStyleFactoryFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x53);
 }
-}   // namespace ns_ConcreteFormFactory_TESCombatStyle_83_GetFormID
 
 // @f4 0x14030fd70
 namespace ns_ConcreteFormFactory_TESCombatStyle_83_GetFormName {
@@ -1904,7 +1894,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESCombatStyle()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESCombatStyle
 
 // @f4 0x1429c3330
-namespace ns_init_sCombatStyleFactory {
 extern void* sCombatStyleFactory;
 extern void* ConcreteObjectFormFactory_TESCombatStyle_83_25_4_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -1917,7 +1906,6 @@ void init_sCombatStyleFactory()
 	sCombatStyleFactory = ConcreteObjectFormFactory_TESCombatStyle_83_25_4_vftable;
 	atexit_atonexit(atexit_sCombatStyleFactory);
 }
-}   // namespace ns_init_sCombatStyleFactory
 
 // @f4 0x142b63c30
 namespace ns_atexit_sCombatStyleFactory {

@@ -96,13 +96,11 @@ void hkBaseObject::hclSphereShape_dtor()
 }   // namespace ns_hclSphereShape_dtor
 
 // @f4 0x141e018d0
-namespace ns_hclSphereShape_operator_new {
 // Returns its second argument unchanged.
 void* hclSphereShape_operator_new(void* object, void* value)
 {
     return value;
 }
-}   // namespace ns_hclSphereShape_operator_new
 
 // @f4 0x141e018e0
 namespace ns_hclSphereShape_operator_delete {
@@ -689,7 +687,6 @@ void hclSphereShape::getClosestPointVirtual(
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x142b0e9b0
-namespace ns_init_hclSphereShapeClass {
 extern unsigned char hclSphereShape_Members[];
 extern unsigned char hclSphereShapeClass[];
 extern unsigned char hclShapeClass[];
@@ -700,7 +697,6 @@ void init_hclSphereShapeClass()
 {
     hkClass_ctor(hclSphereShapeClass, "hclSphereShape", hclShapeClass, 48, 0, 0, 0, 0, hclSphereShape_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclSphereShapeClass
 
 // @f4 0x142b0ea20
 namespace ns_init_hclSphereShapeTypeInfo {

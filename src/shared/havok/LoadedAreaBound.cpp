@@ -1089,7 +1089,6 @@ bool LoadedAreaBound_lambda_84b57a48_operator_call(uint32_t* key, uint64_t* valu
 }   // namespace ns_LoadedAreaBound_lambda_84b57a48_operator_call
 
 // @f4 0x1406395a0
-namespace ns_LoadedAreaBound_lambda_726b8d50_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -1102,7 +1101,6 @@ bool LoadedAreaBound_lambda_726b8d50_operator_call(const uint32_t& key, void* co
     }
     return false;
 }
-}   // namespace ns_LoadedAreaBound_lambda_726b8d50_operator_call
 
 // @f4 0x140639670
 namespace ns_LoadedAreaBound_lambda_bd01d0ca_operator_call {
@@ -1754,7 +1752,6 @@ void* hknpScaledConvexShape_operator_new(hk_size_t nbytes)
 }   // namespace ns_hknpScaledConvexShape_operator_new
 
 // @f4 0x14063a110
-namespace ns_LoadedAreaBound_operator_delete {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1770,7 +1767,6 @@ void LoadedAreaBound_operator_delete(void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
 }
-}   // namespace ns_LoadedAreaBound_operator_delete
 
 // @f4 0x14063a150
 namespace ns_hkRefPtr_hknpConvexShape_operator_assign_LoadedAreaBound {
@@ -1897,7 +1893,6 @@ void BSTTupleHknpBodyIdHknpBodyIdArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTTuple_hknpBodyId_hknpBodyId_BSTArrayHeapAllocator_Clear
 
 // @f4 0x14063a4f0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_hknpBodyId_BSTSetKeyValuePolicy {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1913,7 +1908,6 @@ void BSTScatterTableHeapAllocator_Deallocate_hknpBodyId_BSTSetKeyValuePolicy(voi
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_hknpBodyId_BSTSetKeyValuePolicy
 
 // @f4 0x14063a540
 namespace ns_BSTArray_DestructItems_hknpBodyId {
@@ -2067,12 +2061,10 @@ unsigned int BSTScatterTableKernel_HashToIndex_hknpBodyId(unsigned int* ring, un
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_hknpBodyId
 
 // @f4 0x14063a6a0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_hknpBodyId_BSTSetKeyValuePolicy {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_hknpBodyId_BSTSetKeyValuePolicy()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_hknpBodyId_BSTSetKeyValuePolicy
 
 // @f4 0x14063a6b0
 namespace ns_BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy_QKey {
@@ -2110,7 +2102,6 @@ unsigned int BSTScatterTableBase_QSizeImpl_hknpBodyId(const Record* record)
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_hknpBodyId
 
 // @f4 0x14063a6f0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_hknpBodyId_BSTSetKeyValuePolicy {
 extern void* BSTScatterTableKernel_deadbeef_hknpBodyId_BSTSetKeyValuePolicy;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1437187b8.
@@ -2118,7 +2109,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_hknpBodyId_BSTSetKeyValuePolicy()
 {
     return &BSTScatterTableKernel_deadbeef_hknpBodyId_BSTSetKeyValuePolicy;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_hknpBodyId_BSTSetKeyValuePolicy
 
 // @f4 0x14063a700
 namespace ns_BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy_QValue {
@@ -2265,7 +2255,6 @@ bool BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTable
 }   // namespace ns_BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
 // @f4 0x14063a9d0
-namespace ns_BSTScatterTableBase_SetAtImpl_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy(HashMap* map);
@@ -2286,7 +2275,6 @@ void BSTScatterTableBase_SetAtImpl_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTab
         BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
 // @f4 0x14063aa90
 namespace ns_hkArrayBase_hknpBodyId_append {
@@ -2533,7 +2521,6 @@ void init_LoadedAreaBound_HitListS()
 }   // namespace ns_init_LoadedAreaBound_HitListS
 
 // @f4 0x1429d9820
-namespace ns_init_LoadedAreaBound_MaxExtent {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -2547,7 +2534,6 @@ void init_LoadedAreaBound_MaxExtent()
     LoadedAreaBound_MaxExtent_y = NiPoint3_ZERO_y;
     LoadedAreaBound_MaxExtent_z = NiPoint3_ZERO_z;
 }
-}   // namespace ns_init_LoadedAreaBound_MaxExtent
 
 // @f4 0x1429d9860
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LoadedAreaBound {
@@ -2580,14 +2566,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LoadedAreaBou
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LoadedAreaBound
 
 // @f4 0x1429d9890
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LoadedAreaBound {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LoadedAreaBound;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LoadedAreaBound(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LoadedAreaBound);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LoadedAreaBound
 
 // @f4 0x1429d98a0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LoadedAreaBound {
@@ -2629,7 +2613,6 @@ void init_DEG_15_LoadedAreaBound()
 }   // namespace ns_init_DEG_15_LoadedAreaBound
 
 // @f4 0x1429d9910
-namespace ns_init_DEG_1_LoadedAreaBound {
 extern float DEG_TO_RAD_LoadedAreaBound;
 extern float DEG_1_LoadedAreaBound;
 
@@ -2637,7 +2620,6 @@ void init_DEG_1_LoadedAreaBound()
 {
     DEG_1_LoadedAreaBound = DEG_TO_RAD_LoadedAreaBound;
 }
-}   // namespace ns_init_DEG_1_LoadedAreaBound
 
 // @f4 0x1429d9930
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LoadedAreaBound {
@@ -2674,7 +2656,6 @@ float init_bhkConvert_fBS2HkScaleSC_LoadedAreaBound()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_LoadedAreaBound
 
 // @f4 0x1429d9970
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_LoadedAreaBound {
 extern float DEG_15_LoadedAreaBound;
 extern float fMaxAngleToConsiderForwardC_LoadedAreaBound;
 
@@ -2682,7 +2663,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_LoadedAreaBound()
 {
     fMaxAngleToConsiderForwardC_LoadedAreaBound = DEG_15_LoadedAreaBound;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_LoadedAreaBound
 
 // @f4 0x1429d9990
 namespace ns_init_Movement_Constants_fSmallAngleS_LoadedAreaBound {
@@ -2719,7 +2699,6 @@ void init_spUnitBoxShapeS()
 }   // namespace ns_init_spUnitBoxShapeS
 
 // @f4 0x1429d99e0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_LoadedAreaBound {
 extern float fBS2HkScaleSC_LoadedAreaBound;
 extern float vBS2HkScaleSC_LoadedAreaBound;
 extern float vBS2HkScaleSC_m128_f32_1_LoadedAreaBound;
@@ -2731,7 +2710,6 @@ void init_bhkConvert_vBS2HkScaleSC_LoadedAreaBound()
 	vBS2HkScaleSC_m128_f32_1_LoadedAreaBound = fBS2HkScaleSC_LoadedAreaBound;
 	vBS2HkScaleSC_m128_f32_2_LoadedAreaBound = fBS2HkScaleSC_LoadedAreaBound;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_LoadedAreaBound
 
 // @f4 0x1429d9a10
 namespace ns_init_bhkConvert_vHk2BSScaleSC_LoadedAreaBound {
@@ -2804,13 +2782,11 @@ void atexit_LoadedAreaBound_HitListS()
 }   // namespace ns_atexit_LoadedAreaBound_HitListS
 
 // @f4 0x142b704c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LoadedAreaBound {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LoadedAreaBound()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LoadedAreaBound
 
 // @f4 0x142b704d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LoadedAreaBound {
@@ -2840,13 +2816,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LoadedAreaBoun
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LoadedAreaBound
 
 // @f4 0x142b70500
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LoadedAreaBound {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LoadedAreaBound()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LoadedAreaBound
 
 // @f4 0x142b70510
 namespace ns_atexit_spUnitBoxShapeS {

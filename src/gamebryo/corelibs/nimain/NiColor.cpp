@@ -10,7 +10,6 @@
 #include "shared/Vector3.h"
 
 // @f4 0x141ba9920
-namespace ns_NiColor_Scale {
 extern float real_3f800000;
 
 void NiColor_Scale(Vector3* vector)
@@ -28,7 +27,6 @@ void NiColor_Scale(Vector3* vector)
         vector->z *= scale;
     }
 }
-}   // namespace ns_NiColor_Scale
 
 // @f4 0x141ba9980
 namespace ns_NiColor_LoadBinary {

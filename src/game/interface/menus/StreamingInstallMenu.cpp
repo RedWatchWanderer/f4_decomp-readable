@@ -1055,14 +1055,12 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StreamingIns
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StreamingInstallMenu
 
 // @f4 0x142bd0bd0
-namespace ns_atexit_StreamingInstallMenu_MsgThreadHasFinishedPreLoadingVideo {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char StreamingInstallMenu_MsgThreadHasFinishedPreLoadingVideo;
 void BSFixedString_dtor(void *object);
 
 void atexit_StreamingInstallMenu_MsgThreadHasFinishedPreLoadingVideo() { BSFixedString_dtor(&StreamingInstallMenu_MsgThreadHasFinishedPreLoadingVideo); }
-}   // namespace ns_atexit_StreamingInstallMenu_MsgThreadHasFinishedPreLoadingVideo
 
 // @f4 0x142bd0be0
 namespace ns_atexit_StreamingInstallMenu_VideoToPlay {

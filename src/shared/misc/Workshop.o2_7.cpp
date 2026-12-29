@@ -72,7 +72,6 @@ uint32_t Workshop_GetObjectCount(Item* item)
 }   // namespace ns_Workshop_GetObjectCount
 
 // @f4 0x1401ef1d0
-namespace ns_Workshop_ToggleWorkshopMode {
 extern uint8_t Workshop_bEnabled;
 extern bool Workshop_ExitSignaled;
 extern bool Workshop_AllowReentryOnExit;
@@ -88,10 +87,8 @@ void Workshop_ToggleWorkshopMode(void*, void* object)
     Workshop_ExitSignaled = true;
     Workshop_AllowReentryOnExit = true;
 }
-}   // namespace ns_Workshop_ToggleWorkshopMode
 
 // @f4 0x1401ef200
-namespace ns_Workshop_SetWorkshopAdjustInputMode {
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern uint32_t* Workshop_spInputLayer;
 
@@ -103,20 +100,16 @@ void Workshop_SetWorkshopAdjustInputMode(uint8_t enable)
     BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *Workshop_spInputLayer, 1, disabled, 2);
     BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *Workshop_spInputLayer, 2, disabled, 2);
 }
-}   // namespace ns_Workshop_SetWorkshopAdjustInputMode
 
 // @f4 0x1401ef270
-namespace ns_Workshop_QEnabled {
 extern uint8_t Workshop_bEnabled;
 
 uint32_t Workshop_QEnabled()
 {
     return Workshop_bEnabled;
 }
-}   // namespace ns_Workshop_QEnabled
 
 // @f4 0x1401ef280
-namespace ns_Workshop_InitSDM {
 extern unsigned char kReferenceEventSink[];
 extern unsigned char kReferenceEventSink_at_8[];
 extern unsigned char kReferenceEventSink_at_10[];
@@ -138,7 +131,6 @@ void Workshop_InitSDM()
     Workshop_InitItemRecipeMaps();
     Bleedout_RegisterSink(kReferenceEventSink_at_20);
 }
-}   // namespace ns_Workshop_InitSDM
 
 // @f4 0x1401ef2d0
 namespace ns_Workshop_KillSDM {

@@ -11,7 +11,6 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x141946560
-namespace ns_hkMath_quadReciprocal_hkcdWingedEdge {
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_hkcdWingedEdge(const __m128* values)
 {
@@ -19,10 +18,8 @@ __m128 hkMath_quadReciprocal_hkcdWingedEdge(const __m128* values)
     const __m128 product = _mm_mul_ps(*values, estimate);
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
-}   // namespace ns_hkMath_quadReciprocal_hkcdWingedEdge
 
 // @f4 0x141946580
-namespace ns_hkMath_quadReciprocalSquareRoot_hkcdWingedEdge {
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hkcdWingedEdge(const Vector4* vector)
 {
@@ -31,10 +28,8 @@ __m128 hkMath_quadReciprocalSquareRoot_hkcdWingedEdge(const Vector4* vector)
     const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_hkcdWingedEdge
 
 // @f4 0x1419465b0
-namespace ns_hkMath_quadFabs_hkcdWingedEdge {
 // src: REASONED: clears the sign bit of each of the four 32-bit lanes of a vector.
 
 __m128 hkMath_quadFabs_hkcdWingedEdge(const __m128& v)
@@ -42,7 +37,6 @@ __m128 hkMath_quadFabs_hkcdWingedEdge(const __m128& v)
     const __m128i shifted = _mm_slli_epi32(_mm_castps_si128(v), 1);
     return _mm_castsi128_ps(_mm_srli_epi32(shifted, 1));
 }
-}   // namespace ns_hkMath_quadFabs_hkcdWingedEdge
 
 // @f4 0x1419465d0
 namespace ns_hkcdWingedEdge_codeBegin {

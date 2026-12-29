@@ -3,11 +3,9 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141ac5500
-namespace ns_hkTrackerStringPtrLayoutHandler_getSize {
 // Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
 // a constant accessor returning 8.
 int hkTrackerStringPtrLayoutHandler_getSize()
 {
     return 8;
 }
-}   // namespace ns_hkTrackerStringPtrLayoutHandler_getSize

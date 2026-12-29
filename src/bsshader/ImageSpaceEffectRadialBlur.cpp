@@ -125,8 +125,6 @@ SettingT<INISettingCollection> bDoRadialBlur("bDoRadialBlur:Imagespace", true);
 }   // namespace ns_atexit_bDoRadialBlur
 
 // @f4 0x142c0b5b0
-namespace ns_atexit_iRadialBlurLevel {
 // src: PC_PDB_2019 0x142b4f480: iRadialBlurLevel. One definition, two functions: its dynamic initializer 0x142b4f480 and its atexit
 // destructor 0x142c0b5b0.
 SettingT<INISettingCollection> iRadialBlurLevel("iRadialBlurLevel:Imagespace", 0);
-}   // namespace ns_atexit_iRadialBlurLevel

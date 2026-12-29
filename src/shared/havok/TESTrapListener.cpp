@@ -3745,7 +3745,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTrapListener(void)
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTrapListener
 
 // @f4 0x1429d9e10
-namespace ns_init_ActiveTriggers_ActiveTriggersA {
 extern unsigned char ActiveTriggers_ActiveTriggersA[];
 extern unsigned char ActiveTriggers_ActiveTriggersA_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -3759,7 +3758,6 @@ void init_ActiveTriggers_ActiveTriggersA()
     BSTArrayBase_ctor(ActiveTriggers_ActiveTriggersA_iSize);
     atexit_atonexit(atexit_ActiveTriggers_ActiveTriggersA);
 }
-}   // namespace ns_init_ActiveTriggers_ActiveTriggersA
 
 // @f4 0x1429d9e40
 namespace ns_init_BSAttachTechniques_AttachTechniqueM_TESTrapListener {

@@ -350,7 +350,6 @@ void hkMultiMap_operator_delete_hkMultiMapIntegralOperations(void* p, uint64_t _
 }   // namespace ns_hkMultiMap_operator_delete_hkMultiMapIntegralOperations
 
 // @f4 0x1419ea5c0
-namespace ns_hkMultiMap_clear_hkMultiMapOperations {
 void hkMultiMap_clear_hkMultiMapOperations(int64_t *self)
 {
   int value1;
@@ -370,10 +369,8 @@ void hkMultiMap_clear_hkMultiMapOperations(int64_t *self)
   *(uint32_t *)(self + 1) = *(uint32_t *)(self + 1) & 0x80000000;
   return;
 }
-}   // namespace ns_hkMultiMap_clear_hkMultiMapOperations
 
 // @f4 0x1419ea5f0
-namespace ns_hkMultiMap_clear_hkMultiMapIntegralOperations {
 void hkMultiMap_clear_hkMultiMapIntegralOperations(int64_t *self)
 {
   int value1;
@@ -393,7 +390,6 @@ void hkMultiMap_clear_hkMultiMapIntegralOperations(int64_t *self)
   *(uint32_t *)(self + 1) = *(uint32_t *)(self + 1) & 0x80000000;
   return;
 }
-}   // namespace ns_hkMultiMap_clear_hkMultiMapIntegralOperations
 
 // @f4 0x1419ea620
 namespace ns_hkMultiMapIntegralOperations_equal {
@@ -449,7 +445,6 @@ Dummy* Map::hkMultiMap_findKey_hkMultiMapOperations(unsigned __int64 key) const
 }   // namespace ns_hkMultiMap_findKey_hkMultiMapOperations
 
 // @f4 0x1419ea680
-namespace ns_hkMultiMap_findKey_hkMultiMapIntegralOperations {
 uint64_t hkMultiMap_findKey_hkMultiMapIntegralOperations(int64_t *self,int64_t key)
 {
   uint32_t value1;
@@ -469,7 +464,6 @@ uint64_t hkMultiMap_findKey_hkMultiMapIntegralOperations(int64_t *self,int64_t k
   }
   return (uint64_t)value3;
 }
-}   // namespace ns_hkMultiMap_findKey_hkMultiMapIntegralOperations
 
 // @f4 0x1419ea6d0
 namespace ns_hkMultiMap_findKeyWithValue_hkMultiMapOperations {
@@ -1763,7 +1757,6 @@ template void hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapIntegralO
 }   // namespace ns_hkMultiMap_remove_hkMultiMapIntegralOperations_Dummy
 
 // @f4 0x1419eb410
-namespace ns_hkMultiMap_removeAll_hkMultiMapOperations {
 void hkMultiMap_remove_uint64_Dummy(__int64, int, __int64);
 
 int hkMultiMap_removeAll(__int64 self, __int64 key)
@@ -1821,7 +1814,6 @@ int hkMultiMap_removeAll(__int64 self, __int64 key)
     v1039 = (unsigned int)(v1009);
     return (int)((int)(v1039));
 }
-}   // namespace ns_hkMultiMap_removeAll_hkMultiMapOperations
 
 // @f4 0x1419eb4a0
 namespace ns_hkMultiMap_removeAll_hkMultiMapIntegralOperations {

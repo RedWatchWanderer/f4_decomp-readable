@@ -179,13 +179,11 @@ void hkpHingeConstraintData::setInWorldSpace(
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x14192ec90
-namespace ns_hkpHingeConstraintData_getType {
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int hkpHingeConstraintData_getType()
 {
     return 1;
 }
-}   // namespace ns_hkpHingeConstraintData_getType
 
 // @f4 0x14192eca0
 namespace ns_hkpHingeConstraintData_isValid {
@@ -615,7 +613,6 @@ hkpHingeConstraintData::Atoms::Atoms()
 #pragma pop_macro("HK_REAL_MAX")
 
 // @f4 0x14192ef10
-namespace ns_hkpHingeConstraintData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -629,7 +626,6 @@ void hkpHingeConstraintData_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkpHingeConstraintData_operator_delete
 
 // @f4 0x14192ef60
 namespace ns_hkpHingeConstraintData_scalar_deleting_dtor {

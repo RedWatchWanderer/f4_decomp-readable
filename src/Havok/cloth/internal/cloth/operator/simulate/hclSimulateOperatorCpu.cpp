@@ -55,14 +55,12 @@ void* hclSimulateOperator_ctor(Object* apArg1)
 }   // namespace ns_hclSimulateOperator_ctor_hclSimulateOperatorCpu
 
 // @f4 0x141ebd500
-namespace ns_hclSimulateOperator_spuElfsSupported {
 class hclSimulateOperator;
 
 unsigned int hclSimulateOperator_spuElfsSupported(const hclSimulateOperator*)
 {
     return 1u;
 }
-}   // namespace ns_hclSimulateOperator_spuElfsSupported
 
 // @f4 0x141ebd510
 namespace ns_hclSimulateOperator_spuSupported {
@@ -407,24 +405,20 @@ void hclSimulateOperator_getTransformSetUsage(Selector* self, void* target)
 }   // namespace ns_hclSimulateOperator_getTransformSetUsage
 
 // @f4 0x141ebd8d0
-namespace ns_hclSimulateOperator_getStepTempMemorySize {
 class hclSimulateOperator;
 
 int hclSimulateOperator_getStepTempMemorySize(const hclSimulateOperator*)
 {
     return 0;
 }
-}   // namespace ns_hclSimulateOperator_getStepTempMemorySize
 
 // @f4 0x141ebd8e0
-namespace ns_hclSimulateOperator_prepareStepTempMemory {
 class hclSimulateOperator;
 
 int hclSimulateOperator_prepareStepTempMemory(const hclSimulateOperator*)
 {
     return 0;
 }
-}   // namespace ns_hclSimulateOperator_prepareStepTempMemory
 
 // @f4 0x141ebd8f0
 namespace ns_hclSimulateOperator_getOperatorTempMemorySize {
@@ -985,7 +979,6 @@ void _mergeActiveActions(hkArray<hclAction*>& actionsSource, hkArray<hclAction*>
 }   // namespace ns_mergeActiveActions
 
 // @f4 0x141ebfbd0
-namespace ns_hclProcessFlyingColors {
 // src: PC_PDB_2019 0x141ebfbd0
 
 extern "C" {
@@ -1142,27 +1135,21 @@ int hclProcessFlyingColors(hkBool& flyingColors) {
     flyingColors = true;
     return result;
 }
-}   // namespace ns_hclProcessFlyingColors
 
 // @f4 0x141ebffe0
-namespace ns_hclCheckKeycode {
 // Does nothing (an empty override or callback).
 void hclCheckKeycode()
 {
 }
-}   // namespace ns_hclCheckKeycode
 
 // @f4 0x141ebfff0
-namespace ns_hkMath_abs_int64 {
 // Returns the absolute value of a 64-bit integer.
 int64_t hkMath_abs_int64(int64_t value)
 {
     return value < 0 ? -value : value;
 }
-}   // namespace ns_hkMath_abs_int64
 
 // @f4 0x141ec0000
-namespace ns_hkAllocate_hclCollidable {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread's memory router
@@ -1175,7 +1162,6 @@ void* hkAllocate_hclCollidable(int count)
     char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     return hkMemoryRouter_easyAlloc(*reinterpret_cast<void**>(router + 0x58), count * 0x90);
 }
-}   // namespace ns_hkAllocate_hclCollidable
 
 // @f4 0x141ec0030
 namespace ns_hkAllocateStack_hclSimulateOperator_ParticleInterpolation {
@@ -1447,7 +1433,6 @@ hkLocalBuffer<hclSimulateOperator::ParticleInterpolation>::~hkLocalBuffer()
 }   // namespace ns_hkLocalBuffer_hclSimulateOperator_ParticleInterpolation_dtor
 
 // @f4 0x141ec0430
-namespace ns_getExpiryValueFromStr_hclSimulateOperatorCpu {
 // Parses a "YYYY-MM-DD" date string (stopping at '.' or 10 characters) into a day count since 1970-01-01.
 // src: PC_PDB_2019 0x141ec0430
 __int64 getExpiryValueFromStr(const char* s)
@@ -1473,4 +1458,3 @@ __int64 getExpiryValueFromStr(const char* s)
     int days = date[0] * 365 + date[0] / 400 - date[0] / 100 + date[0] / 4;
     return static_cast<__int64>(days) + cumulative[date[1] - 1] + (date[2] - 1);
 }
-}   // namespace ns_getExpiryValueFromStr_hclSimulateOperatorCpu

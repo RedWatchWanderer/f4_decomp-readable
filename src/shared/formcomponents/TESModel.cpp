@@ -842,7 +842,6 @@ bool TESModel_lambda_0bac997d_operator_call(const uint32_t& key, void* const& it
 }   // namespace ns_TESModel_lambda_0bac997d_operator_call
 
 // @f4 0x140160ee0
-namespace ns_TESModel_lambda_96c63bcd_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -855,7 +854,6 @@ bool TESModel_lambda_96c63bcd_operator_call(const uint32_t& key, void* const& it
     }
     return false;
 }
-}   // namespace ns_TESModel_lambda_96c63bcd_operator_call
 
 // @f4 0x140160f70
 namespace ns_TESModel_lambda_dc785359_operator_call {
@@ -1398,14 +1396,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESModel(void
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESModel
 
 // @f4 0x1429ac890
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESModel {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESModel;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESModel(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESModel);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESModel
 
 // @f4 0x1429ac8a0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESModel {

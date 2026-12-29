@@ -816,7 +816,6 @@ CallbackObject* bnet_MakeCallback_lambda_c211967a(CallbackObject* self, const vo
 }   // namespace ns_bnet_MakeCallback_lambda_c211967a
 
 // @f4 0x1425df730
-namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_bcae189c {
 extern const void* const bnet_BaseCallback_vftable[];
 void operator_delete_BGSAIWorldLocation(void* storage);
 
@@ -828,7 +827,6 @@ void* DeleteCallbackWrapper(void* object, uint32_t flags) {
     }
     return object;
 }
-}   // namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_bcae189c
 
 // @f4 0x1425df760
 namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_lambda_c211967a {
@@ -2244,7 +2242,6 @@ void* DeleteBnetCallbackBindBnetCallbackBnet_stdVoid_tBnetHttpResponseInfoBnetCh
 }   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_bnet_std_ChunkedUploadFlow
 
 // @f4 0x142616f70
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_uint64 {
 extern const void* const bnet_BaseCallback_vftable[];
 void operator_delete_BGSAIWorldLocation(void* storage);
 
@@ -2256,7 +2253,6 @@ void* DeleteBnetCallbackBindBnetCallbackUnsignedInt64BnetHttpResponseInfoBnetChu
     }
     return object;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_uint64
 
 // @f4 0x142617020
 namespace ns_bnet_ChunkedUploadFlow_scalar_deleting_dtor {
@@ -3402,7 +3398,6 @@ void* bnet_UgcCreationRequest_scalar_deleting_dtor(HttpRequestLayout* self, unsi
 }   // namespace ns_bnet_UgcCreationRequest_scalar_deleting_dtor
 
 // @f4 0x14262d300
-namespace ns_bnet_ToString_Platform {
 void bnet_PlatformEnumToString();
 
 void bnet_ToString_Platform(void)
@@ -3410,7 +3405,6 @@ void bnet_ToString_Platform(void)
     bnet_PlatformEnumToString();
     return;
 }
-}   // namespace ns_bnet_ToString_Platform
 
 // @f4 0x14262de20
 namespace ns_bnet_UgcEditRequest_scalar_deleting_dtor {
@@ -5952,7 +5946,6 @@ void* bnet_CallbackBind_scalar_deleting_dtor_SessionQuickCreateFlow(bnet::Callba
 }   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_SessionQuickCreateFlow
 
 // @f4 0x1426559c0
-namespace ns_bnet_SessionQuickCreateFlow_scalar_deleting_dtor {
 void bnet_AuthenticationFlow_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -5965,7 +5958,6 @@ void* bnet_SessionQuickCreateFlow_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_bnet_SessionQuickCreateFlow_scalar_deleting_dtor
 
 // @f4 0x142655cd0
 namespace ns_bnet_AccountDeletionRequest_scalar_deleting_dtor {
@@ -8405,7 +8397,6 @@ void *bnet_CallbackBind_scalar_deleting_dtor_SessionAuthResult(BoundCallback *se
 }   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_SessionAuthResult
 
 // @f4 0x14266b6e0
-namespace ns_bnet_GameAccountUserCredentialsAuthenticationFlow_scalar_deleting_dtor {
 void bnet_AuthenticationFlow_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -8418,7 +8409,6 @@ void* bnet_GameAccountUserCredentialsAuthenticationFlow_scalar_deleting_dtor(voi
     }
     return apArg1;
 }
-}   // namespace ns_bnet_GameAccountUserCredentialsAuthenticationFlow_scalar_deleting_dtor
 
 // @f4 0x14266bd70
 namespace ns_bnet_MakeCallback_bnet_std_GameAccountExternalAuthenticationFlow {
@@ -10117,7 +10107,6 @@ BNetError StatusCodeToGspError(int first, int second)
 }   // namespace ns_bnet_StatusCodeToGspError
 
 // @f4 0x142679c70
-namespace ns_bnet_StatusCodeToUslError {
 extern "C" uint64_t bnet_StatusCodeToGlobalBeamError(uint32_t a, uint32_t b);
 extern "C" uint64_t bnet_StatusCodeToGlobalUslError(uint32_t a, uint32_t b);
 extern "C" uint64_t bnet_StatusCodeToGlobalEntitlementError(uint32_t a, uint32_t b);
@@ -10168,7 +10157,6 @@ extern "C" uint64_t bnet_StatusCodeToUslError(uint32_t a, uint32_t b)
     }
     return bnet_CodeToHttpErrorCategory(a, b);
 }
-}   // namespace ns_bnet_StatusCodeToUslError
 
 // @f4 0x142679d60
 namespace ns_bnet_StatusCodeToVCCSError {
@@ -13950,7 +13938,6 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 }   // namespace ns_bnet_GameAccountExternalLinkRequest_scalar_deleting_dtor
 
 // @f4 0x1426cf5e0
-namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_Entitlements {
 void bnet_impl_FixedVector_dtor_Entitlements(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -13963,7 +13950,6 @@ void* bnet_impl_FixedVector_scalar_deleting_dtor_Entitlements(void* apArg1, int 
     }
     return apArg1;
 }
-}   // namespace ns_bnet_impl_FixedVector_scalar_deleting_dtor_Entitlements
 
 // @f4 0x1426da140
 namespace ns_bnet_SessionTokenRequest_scalar_deleting_dtor {

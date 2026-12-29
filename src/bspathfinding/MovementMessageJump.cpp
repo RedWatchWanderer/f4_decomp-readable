@@ -669,7 +669,6 @@ void BSTDerivedCreator_MovementMessageJump_MovementMessage_Destroy(void*, Moveme
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
 // @f4 0x142b3c750
-namespace ns_init_DEG_15_MovementMessageJump {
 extern float DEG_1_MovementMessageJump;
 extern float real_41700000;
 extern float DEG_15_MovementMessageJump;
@@ -678,7 +677,6 @@ void init_DEG_15_MovementMessageJump()
 {
 	DEG_15_MovementMessageJump = real_41700000 * DEG_1_MovementMessageJump;
 }
-}   // namespace ns_init_DEG_15_MovementMessageJump
 
 // @f4 0x142b3c770
 namespace ns_init_DEG_1_MovementMessageJump {
@@ -725,7 +723,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementMessageJump()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementMessageJump
 
 // @f4 0x142b3c880
-namespace ns_init_Movement_Constants_fSmallAngleS_MovementMessageJump {
 extern float DEG_1_MovementMessageJump;
 extern float fSmallAngleS_MovementMessageJump;
 
@@ -733,7 +730,6 @@ void init_Movement_Constants_fSmallAngleS_MovementMessageJump()
 {
     fSmallAngleS_MovementMessageJump = DEG_1_MovementMessageJump;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementMessageJump
 
 // @f4 0x142b3c8a0
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementMessageJump {

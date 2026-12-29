@@ -6901,11 +6901,9 @@ SettingT<INISettingCollection> bDisableDuplicateReferenceCheck_G("bDisableDuplic
 }   // namespace ns_init_bDisableDuplicateReferenceCheck_G
 
 // @f4 0x1429a9c20
-namespace ns_init_bFileCheckModelCollision {
 // src: PC_PDB_2019 0x1429a9c20: bFileCheckModelCollision. One definition, two functions: its dynamic initializer 0x1429a9c20 and its atexit
 // destructor 0x142b56a80.
 SettingT<INISettingCollection> bFileCheckModelCollision("bFileCheckModelCollision:TestAllCells", false);
-}   // namespace ns_init_bFileCheckModelCollision
 
 // @f4 0x1429a9c80
 namespace ns_init_bFileGoneMessage {
@@ -6915,11 +6913,9 @@ SettingT<INISettingCollection> bFileGoneMessage("bFileGoneMessage:TestAllCells",
 }   // namespace ns_init_bFileGoneMessage
 
 // @f4 0x1429a9ce0
-namespace ns_init_bFileNeededMessage {
 // src: PC_PDB_2019 0x1429a9ce0: bFileNeededMessage. One definition, two functions: its dynamic initializer 0x1429a9ce0 and its atexit
 // destructor 0x142b56b00.
 SettingT<INISettingCollection> bFileNeededMessage("bFileNeededMessage:TestAllCells", true);
-}   // namespace ns_init_bFileNeededMessage
 
 // @f4 0x1429a9d40
 namespace ns_init_bFileShowIcons {
@@ -6929,11 +6925,9 @@ SettingT<INISettingCollection> bFileShowIcons("bFileShowIcons:TestAllCells", tru
 }   // namespace ns_init_bFileShowIcons
 
 // @f4 0x1429a9da0
-namespace ns_init_bFileShowTextures {
 // src: PC_PDB_2019 0x1429a9da0: bFileShowTextures. One definition, two functions: its dynamic initializer 0x1429a9da0 and its atexit
 // destructor 0x142b56b80.
 SettingT<INISettingCollection> bFileShowTextures("bFileShowTextures:TestAllCells", true);
-}   // namespace ns_init_bFileShowTextures
 
 // @f4 0x1429a9e00
 namespace ns_init_bFileSkipIconChecks {
@@ -6943,11 +6937,9 @@ SettingT<INISettingCollection> bFileSkipIconChecks("bFileSkipIconChecks:TestAllC
 }   // namespace ns_init_bFileSkipIconChecks
 
 // @f4 0x1429a9e60
-namespace ns_init_bFileSkipModelChecks {
 // src: PC_PDB_2019 0x1429a9e60: bFileSkipModelChecks. One definition, two functions: its dynamic initializer 0x1429a9e60 and its atexit
 // destructor 0x142b56c00.
 SettingT<INISettingCollection> bFileSkipModelChecks("bFileSkipModelChecks:TestAllCells", false);
-}   // namespace ns_init_bFileSkipModelChecks
 
 // @f4 0x1429a9ec0
 namespace ns_init_bFileTestLoad {
@@ -6957,11 +6949,9 @@ SettingT<INISettingCollection> bFileTestLoad("bFileTestLoad:TestAllCells", false
 }   // namespace ns_init_bFileTestLoad
 
 // @f4 0x1429a9f20
-namespace ns_init_bFileUnusedObject {
 // src: PC_PDB_2019 0x1429a9f20: bFileUnusedObject. One definition, two functions: its dynamic initializer 0x1429a9f20 and its atexit
 // destructor 0x142b56c80.
 SettingT<INISettingCollection> bFileUnusedObject("bFileUnusedObject:TestAllCells", false);
-}   // namespace ns_init_bFileUnusedObject
 
 // @f4 0x1429a9f80
 namespace ns_init_bKeepPlugin {
@@ -6971,11 +6961,9 @@ SettingT<INISettingCollection> bKeepPlugin("bKeepPluginWhenMerging:General", fal
 }   // namespace ns_init_bKeepPlugin
 
 // @f4 0x1429a9fe0
-namespace ns_init_bLoadTheMap {
 // src: PC_PDB_2019 0x1429a9fe0: bLoadTheMap. One definition, two functions: its dynamic initializer 0x1429a9fe0 and its atexit
 // destructor 0x142b56d00.
 SettingT<INISettingCollection> bLoadTheMap("bCreate Maps Enable:General", false);
-}   // namespace ns_init_bLoadTheMap
 
 // @f4 0x1429aa140
 namespace ns_init_iUpdateESMVersion {
@@ -6985,11 +6973,9 @@ SettingT<GameSettingCollection> iUpdateESMVersion("iUpdateESMVersion", 0);
 }   // namespace ns_init_iUpdateESMVersion
 
 // @f4 0x1429aa1d0
-namespace ns_init_sDLCDefaultVoiceSuffix {
 // src: PC_PDB_2019 0x1429aa1d0: sDLCDefaultVoiceSuffix. One definition, two functions: its dynamic initializer 0x1429aa1d0 and its atexit
 // destructor 0x142b56df0.
 SettingT<INISettingCollection> sDLCDefaultVoiceSuffix("sDLCDefaultVoiceSuffix:Archive", "en");
-}   // namespace ns_init_sDLCDefaultVoiceSuffix
 
 // @f4 0x1429aa260
 namespace ns_init_sGMMismatch {
@@ -6999,11 +6985,9 @@ SettingT<INISettingCollection> sGMMismatch("sGeneralMasterMismatchWarning:Genera
 }   // namespace ns_init_sGMMismatch
 
 // @f4 0x1429aa2c0
-namespace ns_init_sLocalMasterPath {
 // src: PC_PDB_2019 0x1429aa2c0: sLocalMasterPath. One definition, two functions: its dynamic initializer 0x1429aa2c0 and its atexit
 // destructor 0x142b56e80.
 SettingT<INISettingCollection> sLocalMasterPath("sLocalMasterPath:General", "Data\\");
-}   // namespace ns_init_sLocalMasterPath
 
 // @f4 0x1429aa320
 namespace ns_init_sLocalSavePath {
@@ -7013,11 +6997,9 @@ SettingT<INISettingCollection> sLocalSavePath("sLocalSavePath:General", "Saves\\
 }   // namespace ns_init_sLocalSavePath
 
 // @f4 0x1429aa380
-namespace ns_init_sMasterMismatch {
 // src: PC_PDB_2019 0x1429aa380: sMasterMismatch. One definition, two functions: its dynamic initializer 0x1429aa380 and its atexit
 // destructor 0x142b56f00.
 SettingT<INISettingCollection> sMasterMismatch("sMasterMismatchWarning:GeneralWarnings", "One of the files that \"%s\" is dependent on has changed since the last save.");
-}   // namespace ns_init_sMasterMismatch
 
 // @f4 0x1429aa3e0
 namespace ns_init_sResourcePrefixList {
@@ -7027,11 +7009,9 @@ SettingT<INISettingCollection> sResourcePrefixList("sResourcePrefixList:Archive"
 }   // namespace ns_init_sResourcePrefixList
 
 // @f4 0x142b56a40
-namespace ns_atexit_bDisableDuplicateReferenceCheck_G {
 // src: PC_PDB_2019 0x1429a9bc0: bDisableDuplicateReferenceCheck_G. One definition, two functions: its dynamic initializer 0x1429a9bc0 and its atexit
 // destructor 0x142b56a40.
 SettingT<INISettingCollection> bDisableDuplicateReferenceCheck_G("bDisableDuplicateReferenceCheck:General", true);
-}   // namespace ns_atexit_bDisableDuplicateReferenceCheck_G
 
 // @f4 0x142b56a80
 namespace ns_atexit_bFileCheckModelCollision {
@@ -7041,11 +7021,9 @@ SettingT<INISettingCollection> bFileCheckModelCollision("bFileCheckModelCollisio
 }   // namespace ns_atexit_bFileCheckModelCollision
 
 // @f4 0x142b56ac0
-namespace ns_atexit_bFileGoneMessage {
 // src: PC_PDB_2019 0x1429a9c80: bFileGoneMessage. One definition, two functions: its dynamic initializer 0x1429a9c80 and its atexit
 // destructor 0x142b56ac0.
 SettingT<INISettingCollection> bFileGoneMessage("bFileGoneMessage:TestAllCells", true);
-}   // namespace ns_atexit_bFileGoneMessage
 
 // @f4 0x142b56b00
 namespace ns_atexit_bFileNeededMessage {
@@ -7055,11 +7033,9 @@ SettingT<INISettingCollection> bFileNeededMessage("bFileNeededMessage:TestAllCel
 }   // namespace ns_atexit_bFileNeededMessage
 
 // @f4 0x142b56b40
-namespace ns_atexit_bFileShowIcons {
 // src: PC_PDB_2019 0x1429a9d40: bFileShowIcons. One definition, two functions: its dynamic initializer 0x1429a9d40 and its atexit
 // destructor 0x142b56b40.
 SettingT<INISettingCollection> bFileShowIcons("bFileShowIcons:TestAllCells", true);
-}   // namespace ns_atexit_bFileShowIcons
 
 // @f4 0x142b56b80
 namespace ns_atexit_bFileShowTextures {
@@ -7069,11 +7045,9 @@ SettingT<INISettingCollection> bFileShowTextures("bFileShowTextures:TestAllCells
 }   // namespace ns_atexit_bFileShowTextures
 
 // @f4 0x142b56bc0
-namespace ns_atexit_bFileSkipIconChecks {
 // src: PC_PDB_2019 0x1429a9e00: bFileSkipIconChecks. One definition, two functions: its dynamic initializer 0x1429a9e00 and its atexit
 // destructor 0x142b56bc0.
 SettingT<INISettingCollection> bFileSkipIconChecks("bFileSkipIconChecks:TestAllCells", false);
-}   // namespace ns_atexit_bFileSkipIconChecks
 
 // @f4 0x142b56c00
 namespace ns_atexit_bFileSkipModelChecks {
@@ -7083,11 +7057,9 @@ SettingT<INISettingCollection> bFileSkipModelChecks("bFileSkipModelChecks:TestAl
 }   // namespace ns_atexit_bFileSkipModelChecks
 
 // @f4 0x142b56c40
-namespace ns_atexit_bFileTestLoad {
 // src: PC_PDB_2019 0x1429a9ec0: bFileTestLoad. One definition, two functions: its dynamic initializer 0x1429a9ec0 and its atexit
 // destructor 0x142b56c40.
 SettingT<INISettingCollection> bFileTestLoad("bFileTestLoad:TestAllCells", false);
-}   // namespace ns_atexit_bFileTestLoad
 
 // @f4 0x142b56c80
 namespace ns_atexit_bFileUnusedObject {
@@ -7097,11 +7069,9 @@ SettingT<INISettingCollection> bFileUnusedObject("bFileUnusedObject:TestAllCells
 }   // namespace ns_atexit_bFileUnusedObject
 
 // @f4 0x142b56cc0
-namespace ns_atexit_bKeepPlugin {
 // src: PC_PDB_2019 0x1429a9f80: bKeepPlugin. One definition, two functions: its dynamic initializer 0x1429a9f80 and its atexit
 // destructor 0x142b56cc0.
 SettingT<INISettingCollection> bKeepPlugin("bKeepPluginWhenMerging:General", false);
-}   // namespace ns_atexit_bKeepPlugin
 
 // @f4 0x142b56d00
 namespace ns_atexit_bLoadTheMap {
@@ -7111,11 +7081,9 @@ SettingT<INISettingCollection> bLoadTheMap("bCreate Maps Enable:General", false)
 }   // namespace ns_atexit_bLoadTheMap
 
 // @f4 0x142b56d80
-namespace ns_atexit_iUpdateESMVersion {
 // src: PC_PDB_2019 0x1429aa140: iUpdateESMVersion. One definition, two functions: its dynamic initializer 0x1429aa140 and its atexit
 // destructor 0x142b56d80.
 SettingT<GameSettingCollection> iUpdateESMVersion("iUpdateESMVersion", 0);
-}   // namespace ns_atexit_iUpdateESMVersion
 
 // @f4 0x142b56df0
 namespace ns_atexit_sDLCDefaultVoiceSuffix {
@@ -7125,11 +7093,9 @@ SettingT<INISettingCollection> sDLCDefaultVoiceSuffix("sDLCDefaultVoiceSuffix:Ar
 }   // namespace ns_atexit_sDLCDefaultVoiceSuffix
 
 // @f4 0x142b56e40
-namespace ns_atexit_sGMMismatch {
 // src: PC_PDB_2019 0x1429aa260: sGMMismatch. One definition, two functions: its dynamic initializer 0x1429aa260 and its atexit
 // destructor 0x142b56e40.
 SettingT<INISettingCollection> sGMMismatch("sGeneralMasterMismatchWarning:GeneralWarnings", "One or more plugins could not find the correct versions of the master files they depend on. Errors may occur during load or game play. Check the \"Warnings.txt\" file for more information.\015\n");
-}   // namespace ns_atexit_sGMMismatch
 
 // @f4 0x142b56e80
 namespace ns_atexit_sLocalMasterPath {
@@ -7139,11 +7105,9 @@ SettingT<INISettingCollection> sLocalMasterPath("sLocalMasterPath:General", "Dat
 }   // namespace ns_atexit_sLocalMasterPath
 
 // @f4 0x142b56ec0
-namespace ns_atexit_sLocalSavePath {
 // src: PC_PDB_2019 0x1429aa320: sLocalSavePath. One definition, two functions: its dynamic initializer 0x1429aa320 and its atexit
 // destructor 0x142b56ec0.
 SettingT<INISettingCollection> sLocalSavePath("sLocalSavePath:General", "Saves\\");
-}   // namespace ns_atexit_sLocalSavePath
 
 // @f4 0x142b56f00
 namespace ns_atexit_sMasterMismatch {
@@ -7153,8 +7117,6 @@ SettingT<INISettingCollection> sMasterMismatch("sMasterMismatchWarning:GeneralWa
 }   // namespace ns_atexit_sMasterMismatch
 
 // @f4 0x142b56f40
-namespace ns_atexit_sResourcePrefixList {
 // src: PC_PDB_2019 0x1429aa3e0: sResourcePrefixList. One definition, two functions: its dynamic initializer 0x1429aa3e0 and its atexit
 // destructor 0x142b56f40.
 SettingT<INISettingCollection> sResourcePrefixList("sResourcePrefixList:Archive", "TEXTURES\\, MESHES\\, FACEGEN\\, INTERFACE\\ , MUSIC\\, SOUND\\, SCRIPTS\\, MAXHEIGHTS\\, VIS\\, GRASS\\, STRINGS\\, MATERIALS\\, LODSETTINGS\\, MISC\\, SHADERSFX\\, PROGRAMS\\");
-}   // namespace ns_atexit_sResourcePrefixList

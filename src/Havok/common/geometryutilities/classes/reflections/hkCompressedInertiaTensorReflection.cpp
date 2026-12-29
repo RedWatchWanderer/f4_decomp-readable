@@ -7,14 +7,11 @@
 #include <stdint.h>
 
 // @f4 0x1417b9d20
-namespace ns_cleanupLoadedObjecthkCompressedMassProperties {
 // src: PC_PDB_2019 0x1417b9d20
 // Havok/Common/GeometryUtilities/Classes/Reflections/hkCompressedInertiaTensorReflection.cpp
 void cleanupLoadedObjecthkCompressedMassProperties(void* p) {}
-}   // namespace ns_cleanupLoadedObjecthkCompressedMassProperties
 
 // @f4 0x142ae1a80
-namespace ns_init_hkCompressedMassPropertiesClass {
 extern unsigned char hkCompressedMassPropertiesClass_Members[];
 extern unsigned char hkCompressedMassPropertiesClass[];
 
@@ -24,4 +21,3 @@ void init_hkCompressedMassPropertiesClass()
 {
     hkClass_ctor(hkCompressedMassPropertiesClass, "hkCompressedMassProperties", 0, 32, 0, 0, 0, 0, hkCompressedMassPropertiesClass_Members, 5, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkCompressedMassPropertiesClass

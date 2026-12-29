@@ -633,7 +633,6 @@ bool BGSGameScriptArgumentHelpers_lambda_11def1fa_operator_call(void* context, E
 }   // namespace ns_BGSGameScriptArgumentHelpers_lambda_11def1fa_operator_call
 
 // @f4 0x1412c6090
-namespace ns_BGSGameScriptArgumentHelpers_lambda_11def1fa_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -650,7 +649,6 @@ bool BGSGameScriptArgumentHelpers_lambda_11def1fa_helper_func_cdecl(ManagedObjec
     }
     return true;
 }
-}   // namespace ns_BGSGameScriptArgumentHelpers_lambda_11def1fa_helper_func_cdecl
 
 // @f4 0x1412c6110
 namespace ns_BGSGameScriptArgumentHelpers_lambda_f92d2823_operator_call {
@@ -982,7 +980,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScript
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptArgumentHelpers
 
 // @f4 0x142ad1aa0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptArgumentHelpers {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptArgumentHelpers();
 
@@ -990,7 +987,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptA
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptArgumentHelpers);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptArgumentHelpers
 
 // @f4 0x142ad1ab0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptArgumentHelpers {
@@ -1072,7 +1068,6 @@ void init_Movement_Constants_fSmallAngleS_BGSGameScriptArgumentHelpers()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSGameScriptArgumentHelpers
 
 // @f4 0x142ad1b70
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSGameScriptArgumentHelpers {
 extern float DEG_1_BGSGameScriptArgumentHelpers;
 extern float fSmallAngleSpeedS_BGSGameScriptArgumentHelpers;
 
@@ -1080,7 +1075,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSGameScriptArgumentHelpers()
 {
     fSmallAngleSpeedS_BGSGameScriptArgumentHelpers = DEG_1_BGSGameScriptArgumentHelpers;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSGameScriptArgumentHelpers
 
 // @f4 0x142ad1b90
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptArgumentHelpers {
@@ -1222,13 +1216,11 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptArgumentHelpers
 
 // @f4 0x142bf6b70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptArgumentHelpers {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptArgumentHelpers()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptArgumentHelpers
 
 // @f4 0x142bf6b80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptArgumentHelpers {

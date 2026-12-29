@@ -179,7 +179,6 @@ int Client::bnet_HttpResponse_GetCode()
 }   // namespace ns_bnet_HttpResponse_GetCode
 
 // @f4 0x142682760
-namespace ns_bnet_HttpResponse_GetData {
 extern "C" {
     void bnet_DataMap_Initialize(void* self);
 }
@@ -189,7 +188,6 @@ void* bnet_HttpResponse_GetData(void* self) {
     bnet_DataMap_Initialize(rbx);
     return (uint8_t*)rbx + 0x1790;
 }
-}   // namespace ns_bnet_HttpResponse_GetData
 
 // @f4 0x142682790
 namespace ns_bnet_HttpResponse_GetErrorMessage {
@@ -379,7 +377,6 @@ bool bnet_HttpResponse_HasError(Object* object)
 }   // namespace ns_bnet_HttpResponse_HasError
 
 // @f4 0x142682e60
-namespace ns_bnet_HttpResponse_IsSmaller {
 bool __cdecl bnet_BasicSubString_char_operator_lt_2(const void* value, const wchar_t* text);
 
 // src: reasoned tail-call wrapper for the wide-string match at 0x142682210
@@ -387,7 +384,6 @@ bool __cdecl CompareWithWideStringThunk(const void* value, const wchar_t* text)
 {
     return bnet_BasicSubString_char_operator_lt_2(value, text);
 }
-}   // namespace ns_bnet_HttpResponse_IsSmaller
 
 // @f4 0x142682f20
 namespace ns_bnet_HttpResponse_OnHeaderParseError {
@@ -525,7 +521,6 @@ const char* bnet_HttpResponse_ParseHttpStatusAndReason(HttpStatusLine* status, c
 }   // namespace ns_bnet_HttpResponse_ParseHttpStatusAndReason
 
 // @f4 0x142683450
-namespace ns_bnet_HttpResponse_ParseResponseString {
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
 extern void* bnet_Logger_s_logFct;
@@ -583,10 +578,8 @@ void bnet_HttpResponse_ParseResponseString(uint64_t* self, const char* apRespons
     const char* body = bnet_HttpResponse_ParseHttpStatusAndReason(self, apResponse);
     bnet_HttpResponse_ParseHeaders(self, body);
 }
-}   // namespace ns_bnet_HttpResponse_ParseResponseString
 
 // @f4 0x1426835a0
-namespace ns_bnet_HttpResponse_SetStatusCategory {
 void bnet_HttpResponse_SetStatusCategory(int* result, char code)
 {
     switch (code)
@@ -599,7 +592,6 @@ void bnet_HttpResponse_SetStatusCategory(int* result, char code)
     default:  *result = 5; break;
     }
 }
-}   // namespace ns_bnet_HttpResponse_SetStatusCategory
 
 // @f4 0x1426b6c30
 namespace ns_bnet_HttpResponse_dtor {

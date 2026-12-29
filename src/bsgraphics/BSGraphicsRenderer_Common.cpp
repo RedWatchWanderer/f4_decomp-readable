@@ -218,7 +218,6 @@ BSGraphics::TextureStreamData* BSGraphics::Renderer::CreateTextureStreamData(
 }   // namespace ns_BSGraphics_Renderer_CreateTextureStreamData
 
 // @f4 0x141d359f0
-namespace ns_BSGraphics_Renderer_DecRef_TextureStreamData {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, uint8_t flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -233,7 +232,6 @@ extern "C" void BSGraphics_Renderer_DecRef_TextureStreamData(void* self, volatil
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, const_cast<long*>(refcount), 0);
     }
 }
-}   // namespace ns_BSGraphics_Renderer_DecRef_TextureStreamData
 
 // @f4 0x141d35a40
 namespace ns_BSGraphics_Renderer_IsFormatSRGB {
@@ -271,7 +269,6 @@ uint8_t BSGraphics_Renderer_IsFormatSRGB(uint32_t auiFormat)
 }   // namespace ns_BSGraphics_Renderer_IsFormatSRGB
 
 // @f4 0x142af6f30
-namespace ns_init_BSGraphics_Timer_FrameDurationC {
 class BSFixedString;
 
 extern BSFixedString Timer_FrameDurationC;
@@ -284,7 +281,6 @@ void init_BSGraphics_Timer_FrameDurationC()
     BSFixedString_ctor_char(&Timer_FrameDurationC, "Frame Duration");
     atexit_atonexit(atexit_BSGraphics_Timer_FrameDurationC);
 }
-}   // namespace ns_init_BSGraphics_Timer_FrameDurationC
 
 // @f4 0x142af6f60
 namespace ns_init_BSGraphics_iUseDXDeviceDebug {
@@ -334,7 +330,6 @@ void atexit_BSGraphics_Timer_FrameDurationC() { BSFixedString_dtor(&Timer_FrameD
 }   // namespace ns_atexit_BSGraphics_Timer_FrameDurationC
 
 // @f4 0x142bff870
-namespace ns_atexit_BSGraphics_iUseDXDeviceDebug {
 // src: placeholder name atexit_BSGraphics_iUseDXDeviceDebug (dynamic atexit destructor of an INI setting; PC_PDB_2019 0x142bff870)
 
 extern SettingT<INISettingCollection> BSGraphics_iUseDXDeviceDebug;
@@ -343,4 +338,3 @@ void atexit_BSGraphics_iUseDXDeviceDebug()
 {
     BSGraphics_iUseDXDeviceDebug.~SettingT();
 }
-}   // namespace ns_atexit_BSGraphics_iUseDXDeviceDebug

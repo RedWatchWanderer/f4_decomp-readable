@@ -471,7 +471,6 @@ void* HUDMeter_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_HUDMeter_scalar_deleting_dtor
 
 // @f4 0x140a4ec10
-namespace ns_HUDMeterBase_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDMeterBase_dtor(void*, int);
@@ -491,7 +490,6 @@ void* HUDMeterBase_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_HUDMeterBase_scalar_deleting_dtor
 
 // @f4 0x140a4ec70
 namespace ns_BSTOptional_BSFixedStringCS_Create_HUDMeterBase {
@@ -692,13 +690,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMeterBase
 
 // @f4 0x142bc9740
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMeterBase {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMeterBase()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMeterBase
 
 // @f4 0x142bc9750
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMeterBase {

@@ -4688,7 +4688,6 @@ Handle* BSTSmartPointer_operator_assign_BSGeometrySegmentData(Handle* handle, Ha
 }   // namespace ns_BSTSmartPointer_operator_assign_BSGeometrySegmentData
 
 // @f4 0x141b9fe50
-namespace ns_BSTSmartPointer_operator_assign_BSGeometrySegmentData_2 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4718,7 +4717,6 @@ void** BSTSmartPointer_operator_assign_BSGeometrySegmentData_2(void** self, long
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BSGeometrySegmentData_2
 
 // @f4 0x141b9ff90
 namespace ns_BSTHashMapBase_CopyKV_operator_call_uint_BSFixedString {
@@ -5148,7 +5146,6 @@ have_node:
 }   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve
 
 // @f4 0x141ba0690
-namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_begin {
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
@@ -5174,7 +5171,6 @@ uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* resu
     result[1] = selected[1];
     return result;
 }
-}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_begin
 
 // @f4 0x142aeea80
 namespace ns_init_BSGeometrySegmentFlagData_SegmentBoneDefaultC {

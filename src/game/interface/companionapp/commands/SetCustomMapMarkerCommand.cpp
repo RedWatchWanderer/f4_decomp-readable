@@ -269,7 +269,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SetCus
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SetCustomMapMarkerCommand
 
 // @f4 0x142a766f0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SetCustomMapMarkerCommand {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -277,7 +276,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SetCustomMapMarkerCommand
 
 // @f4 0x142a76700
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SetCustomMapMarkerCommand {
@@ -313,7 +311,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SetCustomMapMa
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SetCustomMapMarkerCommand
 
 // @f4 0x142a76730
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SetCustomMapMarkerCommand {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SetCustomMapMarkerCommand;
 
@@ -321,7 +318,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SetCustomMapMark
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SetCustomMapMarkerCommand);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SetCustomMapMarkerCommand
 
 // @f4 0x142a76740
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SetCustomMapMarkerCommand {
@@ -358,7 +354,6 @@ void init_DEG_1_SetCustomMapMarkerCommand()
 }   // namespace ns_init_DEG_1_SetCustomMapMarkerCommand
 
 // @f4 0x142a76790
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SetCustomMapMarkerCommand {
 extern unsigned char EmptyIdentifierSC_SetCustomMapMarkerCommand[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -366,7 +361,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SetCustomMapMarkerCommand()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SetCustomMapMarkerCommand, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SetCustomMapMarkerCommand
 
 // @f4 0x142a767a0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_SetCustomMapMarkerCommand {
@@ -403,7 +397,6 @@ void init_Movement_Constants_fSmallAngleS_SetCustomMapMarkerCommand()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_SetCustomMapMarkerCommand
 
 // @f4 0x142a76800
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SetCustomMapMarkerCommand {
 extern float DEG_1_SetCustomMapMarkerCommand;
 extern float fSmallAngleSpeedS_SetCustomMapMarkerCommand;
 
@@ -411,7 +404,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_SetCustomMapMarkerCommand()
 {
     fSmallAngleSpeedS_SetCustomMapMarkerCommand = DEG_1_SetCustomMapMarkerCommand;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SetCustomMapMarkerCommand
 
 // @f4 0x142a76820
 namespace ns_init_bhkConvert_vBS2HkScaleSC_SetCustomMapMarkerCommand {
@@ -466,13 +458,11 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Set
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SetCustomMapMarkerCommand
 
 // @f4 0x142bc75f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SetCustomMapMarkerCommand {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SetCustomMapMarkerCommand()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SetCustomMapMarkerCommand
 
 // @f4 0x142bc7600
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SetCustomMapMarkerCommand {
@@ -502,10 +492,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SetCustomMapMa
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SetCustomMapMarkerCommand
 
 // @f4 0x142bc7630
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SetCustomMapMarkerCommand {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SetCustomMapMarkerCommand()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SetCustomMapMarkerCommand

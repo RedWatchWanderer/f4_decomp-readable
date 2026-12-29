@@ -4742,8 +4742,6 @@ SettingT<GameSettingCollection> iCalcLevelAdjustDown("iCalcLevelAdjustDown", 1);
 }   // namespace ns_atexit_iCalcLevelAdjustDown
 
 // @f4 0x142b6ab20
-namespace ns_atexit_iCalcLevelAdjustUp {
 // src: PC_PDB_2019 0x1429ce5b0: iCalcLevelAdjustUp. One definition, two functions: its dynamic initializer 0x1429ce5b0 and its atexit
 // destructor 0x142b6ab20.
 SettingT<GameSettingCollection> iCalcLevelAdjustUp("iCalcLevelAdjustUp", 1);
-}   // namespace ns_atexit_iCalcLevelAdjustUp

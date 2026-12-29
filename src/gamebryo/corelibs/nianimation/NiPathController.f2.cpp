@@ -445,7 +445,6 @@ float NiPathController::PathLength(int iI0, int iI1, float fTime) const
 }   // namespace ns_NiPathController_PathLength
 
 // @f4 0x142af1af0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPathController {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPathController;
@@ -460,10 +459,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPathController()
 
     ISQRT_ADDITIVE_CONSTANT_NiPathController = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPathController
 
 // @f4 0x142af1b10
-namespace ns_init_ISQRT_FACTOR_NiPathController {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -481,4 +478,3 @@ void init_ISQRT_FACTOR_NiPathController()
 
     ISQRT_FACTOR_NiPathController = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPathController

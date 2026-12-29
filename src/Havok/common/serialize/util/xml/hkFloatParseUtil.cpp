@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1419432b0
-namespace ns_hkFloatParseUtil_getFloatType_float {
 int hkFloatParseUtil_getFloatType(float value)
 {
     uint32_t bits = *(uint32_t*)&value;
@@ -22,7 +21,6 @@ int hkFloatParseUtil_getFloatType(float value)
 
     return ((~(bits >> 31)) & 1) | 2;
 }
-}   // namespace ns_hkFloatParseUtil_getFloatType_float
 
 // @f4 0x141943310
 namespace ns_hkFloatParseUtil_getFloatType_double {

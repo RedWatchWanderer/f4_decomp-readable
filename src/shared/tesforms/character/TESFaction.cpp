@@ -4493,7 +4493,6 @@ void BSTScatterTableBase_SetAtImpl_TESNPC_uint_BSTScatterTableHeapAllocator(Hash
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESNPC_uint_BSTScatterTableHeapAllocator
 
 // @f4 0x1429d5a30
-namespace ns_init_DEG_15_TESFaction {
 extern float DEG_1_TESFaction;
 extern float real_41700000;
 extern float DEG_15_TESFaction;
@@ -4502,7 +4501,6 @@ void init_DEG_15_TESFaction()
 {
 	DEG_15_TESFaction = real_41700000 * DEG_1_TESFaction;
 }
-}   // namespace ns_init_DEG_15_TESFaction
 
 // @f4 0x1429d5a50
 namespace ns_init_DEG_1_TESFaction {

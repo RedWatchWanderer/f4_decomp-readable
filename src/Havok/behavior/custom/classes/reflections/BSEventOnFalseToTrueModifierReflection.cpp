@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x141df1330
-namespace ns_finishLoadedObjectBSEventOnFalseToTrueModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSEventOnFalseToTrueModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +12,6 @@ void finishLoadedObjectBSEventOnFalseToTrueModifier(void* apThis)
 	if (apThis)
 		BSEventOnFalseToTrueModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSEventOnFalseToTrueModifier
 
 // @f4 0x141df1350
 namespace ns_cleanupLoadedObjectBSEventOnFalseToTrueModifier {
@@ -52,7 +50,6 @@ void* getVtableBSEventOnFalseToTrueModifier()
 }   // namespace ns_getVtableBSEventOnFalseToTrueModifier
 
 // @f4 0x142b07100
-namespace ns_init_BSEventOnFalseToTrueModifierClass {
 extern unsigned char BSEventOnFalseToTrueModifier_Members[];
 extern unsigned char BSEventOnFalseToTrueModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -64,10 +61,8 @@ void init_BSEventOnFalseToTrueModifierClass()
 {
     hkClass_ctor(BSEventOnFalseToTrueModifierClass, "BSEventOnFalseToTrueModifier", hkbModifierClass, 168, 0, 0, 0, 0, BSEventOnFalseToTrueModifier_Members, 12, BSEventOnFalseToTrueModifier_Default, 0, 0, 1);
 }
-}   // namespace ns_init_BSEventOnFalseToTrueModifierClass
 
 // @f4 0x142b07170
-namespace ns_init_BSEventOnFalseToTrueModifierTypeInfo {
 extern const void* BSEventOnFalseToTrueModifierTypeInfo;
 extern const void* BSEventOnFalseToTrueModifierTypeInfo_m_scopedName;
 extern void (*BSEventOnFalseToTrueModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -90,4 +85,3 @@ void init_BSEventOnFalseToTrueModifierTypeInfo()
 	BSEventOnFalseToTrueModifierTypeInfo_m_vtable = pResult;
 	BSEventOnFalseToTrueModifierTypeInfo_m_size = 0xa8;
 }
-}   // namespace ns_init_BSEventOnFalseToTrueModifierTypeInfo

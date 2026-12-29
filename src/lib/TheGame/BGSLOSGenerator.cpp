@@ -81,7 +81,6 @@ bool BGSLOSGenerator_lambda_f997f06e_operator_call(uint32_t* key, uint64_t* valu
 }   // namespace ns_BGSLOSGenerator_lambda_f997f06e_operator_call
 
 // @f4 0x1407fe2a0
-namespace ns_BGSLOSGenerator_lambda_5ee890d6_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -90,7 +89,6 @@ bool BGSLOSGenerator_lambda_5ee890d6_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_BGSLOSGenerator_lambda_5ee890d6_operator_call
 
 // @f4 0x1407fe2c0
 namespace ns_BGSLOSGenerator_lambda_5ee890d6_helper_func_cdecl {
@@ -174,14 +172,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLOS
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLOSGenerator
 
 // @f4 0x142a6b690
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSLOSGenerator {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSLOSGenerator(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSLOSGenerator
 
 // @f4 0x142a6b6a0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLOSGenerator {
@@ -214,14 +210,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLOSGenerat
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLOSGenerator
 
 // @f4 0x142a6b6d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenerator {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenerator;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenerator(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenerator);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenerator
 
 // @f4 0x142a6b6e0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSLOSGenerator {
@@ -257,7 +251,6 @@ void init_DEG_1_BGSLOSGenerator()
 }   // namespace ns_init_DEG_1_BGSLOSGenerator
 
 // @f4 0x142a6b730
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSLOSGenerator {
 extern unsigned char EmptyIdentifierSC_BGSLOSGenerator[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -265,7 +258,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSLOSGenerator()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSLOSGenerator, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSLOSGenerator
 
 // @f4 0x142a6b740
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSLOSGenerator {
@@ -302,7 +294,6 @@ void init_Movement_Constants_fSmallAngleS_BGSLOSGenerator()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSLOSGenerator
 
 // @f4 0x142a6b7a0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSLOSGenerator {
 extern float DEG_1_BGSLOSGenerator;
 extern float fSmallAngleSpeedS_BGSLOSGenerator;
 
@@ -310,7 +301,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSLOSGenerator()
 {
     fSmallAngleSpeedS_BGSLOSGenerator = DEG_1_BGSLOSGenerator;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSLOSGenerator
 
 // @f4 0x142a6b7c0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSLOSGenerator {
@@ -363,13 +353,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLOSGenerator
 
 // @f4 0x142bc22b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLOSGenerator {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLOSGenerator()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLOSGenerator
 
 // @f4 0x142bc22c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenerator {
@@ -399,10 +387,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenerato
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenerator
 
 // @f4 0x142bc22f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSLOSGenerator {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSLOSGenerator()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSLOSGenerator

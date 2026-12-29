@@ -3758,7 +3758,6 @@ extern "C" int RadioManager_lambda_11b8970e_helper_func_cdecl(void* self)
 }   // namespace ns_RadioManager_lambda_11b8970e_helper_func_cdecl
 
 // @f4 0x140cc7bb0
-namespace ns_RadioManager_lambda_a6ccea12_operator_call {
 extern unsigned char TransmitterDataCache[];
 void StaticObjectCache_TransmitterData_64_Release(void*, void*, void*);
 
@@ -3767,7 +3766,6 @@ int RadioManager_lambda_a6ccea12_operator_call(void* apArg1, void* apArg2, void*
     StaticObjectCache_TransmitterData_64_Release(TransmitterDataCache, apArg3, apArg3);
     return 1;
 }
-}   // namespace ns_RadioManager_lambda_a6ccea12_operator_call
 
 // @f4 0x140cc7be0
 namespace ns_RadioManager_lambda_a6ccea12_helper_func_cdecl {
@@ -10003,14 +10001,12 @@ DispatchObject* InitialLoadListener_ctor(DispatchObject* self)
 }   // namespace ns_InitialLoadListener_ctor
 
 // @f4 0x140cce300
-namespace ns_BSTScatterTableBase_Iterator_ctor_uint_SceneChannel {
 TwoPointers* BSTScatterTableBase_Iterator_ctor_uint_SceneChannel(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
     ptr->second = second;
     return ptr;
 }
-}   // namespace ns_BSTScatterTableBase_Iterator_ctor_uint_SceneChannel
 
 // @f4 0x140cce310
 namespace ns_BSTScatterTableBase_Iterator_ctor_BSPointerHandle {
@@ -13135,7 +13131,6 @@ void* BSTScatterTableHeapAllocator_Allocate_TransmitterData(ArrayAllocator*, uin
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TransmitterData
 
 // @f4 0x140cd0d00
-namespace ns_BSTScatterTableHeapAllocator_Allocate_Handles {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -13153,7 +13148,6 @@ void* BSTScatterTableHeapAllocator_Allocate_Handles(ArrayAllocator*, uint32_t co
     const size_t elementSize = 32;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_Handles
 
 // @f4 0x140cd0f50
 namespace ns_BSTArray_RangeInfo_BSScrapArrayAllocator_Clear {

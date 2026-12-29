@@ -3,8 +3,6 @@
 #include "Setting.h"
 
 // @f4 0x142aa9930
-namespace ns_init_fHorseControlsDampenTimeMultiplierS {
 // src: PC_PDB_2019 0x142aa9930: fHorseControlsDampenTimeMultiplierS. One definition, two functions: its dynamic initializer 0x142aa9930 and its atexit
 // destructor 0x142be01c0.
 SettingT<INISettingCollection> fHorseControlsDampenTimeMultiplierS("fHorseControlsDampenTimeMultiplier:Controls", 10.0f);
-}   // namespace ns_init_fHorseControlsDampenTimeMultiplierS

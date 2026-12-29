@@ -1035,7 +1035,6 @@ bool HolotapeMenu_lambda_9145afbe_operator_call(void*, void** handle)
 }   // namespace ns_HolotapeMenu_lambda_9145afbe_operator_call
 
 // @f4 0x140b83bd0
-namespace ns_HolotapeMenu_lambda_9145afbe_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
@@ -1048,7 +1047,6 @@ bool HolotapeMenu_lambda_9145afbe_helper_func_cdecl(EventSink* sink)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_HolotapeMenu_lambda_9145afbe_helper_func_cdecl
 
 // @f4 0x140b83c20
 namespace ns_HolotapeMenu_lambda_a70a7345_operator_call {
@@ -2316,7 +2314,6 @@ void HolotapeMenu_ProcessChatterImpl(HolotapeMenu* object)
 }   // namespace ns_HolotapeMenu_ProcessChatterImpl
 
 // @f4 0x142a86c10
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HolotapeMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HolotapeMenu();
 int atexit_atonexit(void (*callback)());
@@ -2333,7 +2330,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Holota
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HolotapeMenu);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HolotapeMenu
 
 // @f4 0x142a86c40
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HolotapeMenu {
@@ -2518,7 +2514,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HolotapeMenu()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HolotapeMenu
 
 // @f4 0x142a86de0
-namespace ns_init_Movement_Constants_fSmallAngleS_HolotapeMenu {
 extern float DEG_1_HolotapeMenu;
 extern float fSmallAngleS_HolotapeMenu;
 
@@ -2526,7 +2521,6 @@ void init_Movement_Constants_fSmallAngleS_HolotapeMenu()
 {
     fSmallAngleS_HolotapeMenu = DEG_1_HolotapeMenu;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_HolotapeMenu
 
 // @f4 0x142a86e00
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HolotapeMenu {

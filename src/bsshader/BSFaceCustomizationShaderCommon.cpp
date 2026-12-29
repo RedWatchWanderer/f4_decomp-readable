@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x1428defc0
-namespace ns_BSFaceCustomizationShaderVertexConstants_GetString {
 extern const char str_Add_your_constant_to_BSFaceCustomization[];
 
 // The name of constant index (0 "World", 1 "QuadTransform").
@@ -19,10 +18,8 @@ const char* BSFaceCustomizationShaderVertexConstants_GetString(uint32_t index)
     }
     return str_Add_your_constant_to_BSFaceCustomization;
 }
-}   // namespace ns_BSFaceCustomizationShaderVertexConstants_GetString
 
 // @f4 0x1428deff0
-namespace ns_BSFaceCustomizationShaderVertexConstants_GetSize {
 // 4 for 0, 1 for 1, 0 otherwise.
 uint32_t BSFaceCustomizationShaderVertexConstants_GetSize(uint32_t value)
 {
@@ -34,10 +31,8 @@ uint32_t BSFaceCustomizationShaderVertexConstants_GetSize(uint32_t value)
     }
     return 0;
 }
-}   // namespace ns_BSFaceCustomizationShaderVertexConstants_GetSize
 
 // @f4 0x1428df010
-namespace ns_BSFaceCustomizationShaderPixelConstants_GetString {
 extern const char str_Add_your_constant_to_BSDFLightShaderPixe[];
 
 const char* BSFaceCustomizationShaderPixelConstants_GetString(uint32_t index)
@@ -57,10 +52,8 @@ const char* BSFaceCustomizationShaderPixelConstants_GetString(uint32_t index)
         return str_Add_your_constant_to_BSDFLightShaderPixe;
     }
 }
-}   // namespace ns_BSFaceCustomizationShaderPixelConstants_GetString
 
 // @f4 0x1428df060
-namespace ns_BSFaceCustomizationShaderPixelConstants_GetSize {
 int BSFaceCustomizationShaderPixelConstants_GetSize(int type)
 {
     switch (type) {
@@ -78,10 +71,8 @@ int BSFaceCustomizationShaderPixelConstants_GetSize(int type)
         return 0;
     }
 }
-}   // namespace ns_BSFaceCustomizationShaderPixelConstants_GetSize
 
 // @f4 0x1428df080
-namespace ns_BSFaceCustomizationShaderSamplers_GetString {
 extern const char str_Add_your_constant_to_BSFaceCustomization_2[];
 
 const char* BSFaceCustomizationShaderSamplers_GetString(uint32_t index)
@@ -102,7 +93,6 @@ const char* BSFaceCustomizationShaderSamplers_GetString(uint32_t index)
         return str_Add_your_constant_to_BSFaceCustomization_2;
     }
 }
-}   // namespace ns_BSFaceCustomizationShaderSamplers_GetString
 
 // @f4 0x1428df0d0
 namespace ns_BSFaceCustomizationShaderMacros_Get {
@@ -113,29 +103,23 @@ void* BSFaceCustomizationShaderMacros_Get(Obj* self, void** dst) { dst[0] = 0; d
 }   // namespace ns_BSFaceCustomizationShaderMacros_Get
 
 // @f4 0x1428df0f0
-namespace ns_BSFaceCustomizationShaderMacros_GetVertexShaderID {
 // Returns the value it was given unchanged.
 int BSFaceCustomizationShaderMacros_GetVertexShaderID(int value)
 {
     return value;
 }
-}   // namespace ns_BSFaceCustomizationShaderMacros_GetVertexShaderID
 
 // @f4 0x1428df100
-namespace ns_BSFaceCustomizationShaderMacros_GetPixelShaderID {
 // Returns the value it was given unchanged.
 int BSFaceCustomizationShaderMacros_GetPixelShaderID(int value)
 {
     return value;
 }
-}   // namespace ns_BSFaceCustomizationShaderMacros_GetPixelShaderID
 
 // @f4 0x1428df110
-namespace ns_BSFaceCustomizationShaderMacros_GetShaderVersion {
 // Reports that no element was found.
 int BSFaceCustomizationShaderMacros_GetShaderVersion(int value)
 {
     (void)value;
     return 0;
 }
-}   // namespace ns_BSFaceCustomizationShaderMacros_GetShaderVersion

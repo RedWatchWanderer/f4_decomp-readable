@@ -66,23 +66,19 @@ void Owner::hclBoneSpaceSkinPNTBOperator_dtor(){vtable=hclBoneSpaceSkinPNTBOpera
 }   // namespace ns_hclBoneSpaceSkinPNTBOperator_dtor
 
 // @f4 0x141e749c0
-namespace ns_hclBoneSpaceSkinPNTBOperator_spuElfsSupported {
 class hclBoneSpaceSkinPNTBOperator;
 
 unsigned int hclBoneSpaceSkinPNTBOperator_spuElfsSupported(const hclBoneSpaceSkinPNTBOperator*)
 {
     return 0x1u;
 }
-}   // namespace ns_hclBoneSpaceSkinPNTBOperator_spuElfsSupported
 
 // @f4 0x141e749d0
-namespace ns_hclBoneSpaceSkinPNTBOperator_spuSupported {
 unsigned char* hclBoneSpaceSkinPNTBOperator_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hclBoneSpaceSkinPNTBOperator_spuSupported
 
 // @f4 0x141e749e0
 namespace ns_hclBoneSpaceSkinPNTBOperator_getBufferUsage {

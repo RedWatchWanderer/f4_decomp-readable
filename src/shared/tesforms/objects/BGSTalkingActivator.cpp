@@ -490,7 +490,6 @@ int BGSTalkingActivator_lambda_7e6eeaeb_operator_call(Target** slot)
 }   // namespace ns_BGSTalkingActivator_lambda_7e6eeaeb_operator_call
 
 // @f4 0x140306570
-namespace ns_BGSTalkingActivator_lambda_7f3217cc_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -503,7 +502,6 @@ bool BGSTalkingActivator_lambda_7f3217cc_operator_call(const uint32_t& key, void
     }
     return false;
 }
-}   // namespace ns_BGSTalkingActivator_lambda_7f3217cc_operator_call
 
 // @f4 0x1403065f0
 namespace ns_BGSTalkingActivator_lambda_d0f9c740_operator_call {
@@ -795,7 +793,6 @@ template ConcreteObjectFormFactory<BGSTalkingActivator, 0x1C, 0x21, 0>::Concrete
 }   // namespace ns_ConcreteObjectFormFactory_scalar_deleting_dtor_BGSTalkingActivator
 
 // @f4 0x140306ab0
-namespace ns_BGSTalkingActivator_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -816,7 +813,6 @@ void* BGSTalkingActivator_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_BGSTalkingActivator_scalar_deleting_dtor
 
 // @f4 0x140306b20
 namespace ns_ConcreteFormFactory_BGSTalkingActivator_28_Create {
@@ -984,14 +980,12 @@ bool TESObjectACTI_GetPlayable(const BGSTalkingActivator*)
 }   // namespace ns_TESObjectACTI_GetPlayable
 
 // @f4 0x140306c10
-namespace ns_BGSTalkingActivator_GetReflectedByAutoWater {
 class BGSTalkingActivator;
 
 bool BGSTalkingActivator_GetReflectedByAutoWater(const BGSTalkingActivator*)
 {
     return false;
 }
-}   // namespace ns_BGSTalkingActivator_GetReflectedByAutoWater
 
 // @f4 0x140306c20
 namespace ns_TESObjectACTI_GetWaterType {
@@ -1099,7 +1093,6 @@ void MenuTopicManager_SetReady3rdPersonCamera(Owner* p, bool value) { p->value =
 }   // namespace ns_MenuTopicManager_SetReady3rdPersonCamera
 
 // @f4 0x140306cc0
-namespace ns_PlayerCharacter_SetSayingHello {
 extern "C" void PlayerCharacter_SetSayingHello(void* rcx, uint32_t edx)
 {
     uint8_t* target = (uint8_t*)rcx + 0xe00;
@@ -1109,7 +1102,6 @@ extern "C" void PlayerCharacter_SetSayingHello(void* rcx, uint32_t edx)
 
     *target = (*target & 0xbf) | shifted_bit;
 }
-}   // namespace ns_PlayerCharacter_SetSayingHello
 
 // @f4 0x140306ce0
 namespace ns_BGSTalkingActivator_SetVoiceType {
@@ -1213,7 +1205,6 @@ void init_DEG_15_BGSTalkingActivator()
 }   // namespace ns_init_DEG_15_BGSTalkingActivator
 
 // @f4 0x1429c2980
-namespace ns_init_DEG_1_BGSTalkingActivator {
 extern float DEG_TO_RAD_BGSTalkingActivator;
 extern float DEG_1_BGSTalkingActivator;
 
@@ -1221,7 +1212,6 @@ void init_DEG_1_BGSTalkingActivator()
 {
     DEG_1_BGSTalkingActivator = DEG_TO_RAD_BGSTalkingActivator;
 }
-}   // namespace ns_init_DEG_1_BGSTalkingActivator
 
 // @f4 0x1429c29a0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTalkingActivator {
@@ -1309,7 +1299,6 @@ __int64 init_sTalkingActivatorFactory()
 }   // namespace ns_init_sTalkingActivatorFactory
 
 // @f4 0x1429c2a80
-namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSTalkingActivator {
 extern "C" float fBS2HkScaleSC_BGSTalkingActivator;
 extern "C" float vBS2HkScaleSC_BGSTalkingActivator;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSTalkingActivator;
@@ -1323,7 +1312,6 @@ void init_bhkConvert_vBS2HkScaleSC_BGSTalkingActivator()
     vBS2HkScaleSC_m128_f32_1_BGSTalkingActivator = v;
     vBS2HkScaleSC_m128_f32_2_BGSTalkingActivator = v;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSTalkingActivator
 
 // @f4 0x1429c2ab0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSTalkingActivator {

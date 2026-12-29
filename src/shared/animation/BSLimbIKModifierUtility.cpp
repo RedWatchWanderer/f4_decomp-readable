@@ -456,7 +456,6 @@ void* BSLimbIKModifierUtilityCastInfo_scalar_deleting_dtor(BSLimbIKModifierUtili
 }   // namespace ns_BSLimbIKModifierUtilityCastInfo_scalar_deleting_dtor
 
 // @f4 0x142a6c890
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSLimbIKModifierUtility {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSLimbIKModifierUtility();
 int atexit_atonexit(void (*callback)());
@@ -473,7 +472,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSLimb
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSLimbIKModifierUtility);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSLimbIKModifierUtility
 
 // @f4 0x142a6c8c0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSLimbIKModifierUtility {
@@ -506,14 +504,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSLimb
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSLimbIKModifierUtility
 
 // @f4 0x142a6c8f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSLimbIKModifierUtility {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSLimbIKModifierUtility;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSLimbIKModifierUtility(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSLimbIKModifierUtility);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSLimbIKModifierUtility
 
 // @f4 0x142a6c900
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSLimbIKModifierUtility {
@@ -548,7 +544,6 @@ void init_DEG_15_BSLimbIKModifierUtility()
 }   // namespace ns_init_DEG_15_BSLimbIKModifierUtility
 
 // @f4 0x142a6c940
-namespace ns_init_DEG_1_BSLimbIKModifierUtility {
 extern float DEG_TO_RAD_BSLimbIKModifierUtility;
 extern float DEG_1_BSLimbIKModifierUtility;
 
@@ -556,7 +551,6 @@ void init_DEG_1_BSLimbIKModifierUtility()
 {
     DEG_1_BSLimbIKModifierUtility = DEG_TO_RAD_BSLimbIKModifierUtility;
 }
-}   // namespace ns_init_DEG_1_BSLimbIKModifierUtility
 
 // @f4 0x142a6c960
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSLimbIKModifierUtility {
@@ -593,7 +587,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSLimbIKModifierUtility
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSLimbIKModifierUtility
 
 // @f4 0x142a6c9b0
-namespace ns_init_Movement_Constants_fSmallAngleS_BSLimbIKModifierUtility {
 extern float DEG_1_BSLimbIKModifierUtility;
 extern float fSmallAngleS_BSLimbIKModifierUtility;
 
@@ -601,7 +594,6 @@ void init_Movement_Constants_fSmallAngleS_BSLimbIKModifierUtility()
 {
     fSmallAngleS_BSLimbIKModifierUtility = DEG_1_BSLimbIKModifierUtility;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_BSLimbIKModifierUtility
 
 // @f4 0x142a6c9d0
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSLimbIKModifierUtility {
@@ -647,7 +639,6 @@ void init_bhkConvert_vHk2BSScaleSC_BSLimbIKModifierUtility()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BSLimbIKModifierUtility
 
 // @f4 0x142bc2a40
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSLimbIKModifierUtility {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -662,7 +653,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSLimbIKModifierUtility
 
 // @f4 0x142bc2aa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSLimbIKModifierUtility {
@@ -692,13 +682,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSLimbIKModi
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSLimbIKModifierUtility
 
 // @f4 0x142bc2ad0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSLimbIKModifierUtility {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSLimbIKModifierUtility()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSLimbIKModifierUtility
 
 // @f4 0x142bc2ae0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSLimbIKModifierUtility {

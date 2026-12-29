@@ -1166,12 +1166,10 @@ namespace BSResource {
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
 // @f4 0x14000d700
-namespace ns_BSResource_StreamerTraits_StreamRequest_dtor {
 // Does nothing (an empty override or callback).
 void BSResource_StreamerTraits_StreamRequest_dtor()
 {
 }
-}   // namespace ns_BSResource_StreamerTraits_StreamRequest_dtor
 
 // @f4 0x14000d710
 namespace ns_BSTSmartPointer_operator_assign_BSActorPathingMessageQueue_BGSDeferredPathHelper {
@@ -1988,7 +1986,6 @@ char* BSPathManager_QInstance()
 }   // namespace ns_BSPathManager_QInstance
 
 // @f4 0x14000ea20
-namespace ns_BSTSmartPointerIntrusiveRefCount_BSPathingSolution_Release {
 extern int MemoryManager_Instance_uiinitFence;
 extern void* MemoryManager_Instance_cbuffer;
 void BSPathingSolution_dtor(void*);
@@ -2003,7 +2000,6 @@ void BSTSmartPointerIntrusiveRefCount_BSPathingSolution_Release(long* rc)
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rc, 0);
     }
 }
-}   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSPathingSolution_Release
 
 // @f4 0x14000ea70
 namespace ns_BSResource_EntryDBBase_Release_BSModelDB {
@@ -2737,7 +2733,6 @@ void init_DEG_15_BGSDeferredPathHelper()
 }   // namespace ns_init_DEG_15_BGSDeferredPathHelper
 
 // @f4 0x1429a00a0
-namespace ns_init_DEG_1_BGSDeferredPathHelper {
 extern float DEG_TO_RAD_BGSDeferredPathHelper;
 extern float DEG_1_BGSDeferredPathHelper;
 
@@ -2745,7 +2740,6 @@ void init_DEG_1_BGSDeferredPathHelper()
 {
     DEG_1_BGSDeferredPathHelper = DEG_TO_RAD_BGSDeferredPathHelper;
 }
-}   // namespace ns_init_DEG_1_BGSDeferredPathHelper
 
 // @f4 0x1429a00c0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSDeferredPathHelper {
@@ -2870,13 +2864,11 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDeferredPathHelper
 
 // @f4 0x142b51820
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDeferredPathHelper {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDeferredPathHelper()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDeferredPathHelper
 
 // @f4 0x142b51830
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDeferredPathHelper {

@@ -220,7 +220,6 @@ void hknpConstraintCollisionFilter_subscribeToWorld(Object* apThis, Arg1* apArg1
 }   // namespace ns_hknpConstraintCollisionFilter_subscribeToWorld
 
 // @f4 0x14176aab0
-namespace ns_hknpConstraintCollisionFilter_unsubscribeFromWorld {
 extern "C" void hkSignal_unsubscribeAll(void* self, void* owner);
 
 extern "C" void hknpConstraintCollisionFilter_unsubscribeFromWorld(void* self)
@@ -233,7 +232,6 @@ extern "C" void hknpConstraintCollisionFilter_unsubscribeFromWorld(void* self)
         *reinterpret_cast<void**>(p + 0x30) = nullptr;
     }
 }
-}   // namespace ns_hknpConstraintCollisionFilter_unsubscribeFromWorld
 
 // @f4 0x14176ac60
 namespace ns_hkSignal2_subscribe_hknpConstraintCollisionFilter {
@@ -368,7 +366,6 @@ void hkMap_dtor_hknpPairCollisionFilter(void* apArg1)
 }   // namespace ns_hkMap_dtor_hknpPairCollisionFilter
 
 // @f4 0x14176ad70
-namespace ns_hkRefPtr_hknpCollisionFilter_dtor_hknpConstraintCollisionFilter {
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hknpCollisionFilter_dtor(SharedObject** slot)
@@ -386,7 +383,6 @@ void hkRefPtr_hknpCollisionFilter_dtor(SharedObject** slot)
     }
     *slot = nullptr;
 }
-}   // namespace ns_hkRefPtr_hknpCollisionFilter_dtor_hknpConstraintCollisionFilter
 
 // @f4 0x14176ade0
 namespace ns_hknpPairCollisionFilter_dtor {

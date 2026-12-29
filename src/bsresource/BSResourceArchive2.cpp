@@ -1121,12 +1121,10 @@ void BSResource_UnregisterArchiveStreamOpenedEventSink(uint64_t rcx, uint64_t rd
 }   // namespace ns_BSResource_UnregisterArchiveStreamOpenedEventSink
 
 // @f4 0x141b71540
-namespace ns_BSResource_NotifyExternalStreamOpened {
 // Does nothing (an empty override or callback).
 void BSResource_NotifyExternalStreamOpened()
 {
 }
-}   // namespace ns_BSResource_NotifyExternalStreamOpened
 
 // @f4 0x141b71550
 namespace ns_BSResource_RegisterClearArchiveRegistryEventSink {
@@ -5649,7 +5647,6 @@ void* BSResource_Archive2_Index_Loose_scalar_deleting_dtor(void* apArg1, int apA
 }   // namespace ns_BSResource_Archive2_Index_Loose_scalar_deleting_dtor
 
 // @f4 0x141b762c0
-namespace ns_BSResource_Archive2_Manager_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -5669,7 +5666,6 @@ void* BSResource_Archive2_Manager_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSResource_Archive2_Manager_scalar_deleting_dtor
 
 // @f4 0x141b76320
 namespace ns_BSResource_Archive2_Manager_MemoryCacheLocation_scalar_deleting_dtor {
@@ -9416,7 +9412,6 @@ void PageBasics<BSResource::ID, 4096>::MoveToNode(InteriorNode* __restrict apDes
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode
 
 // @f4 0x141b79620
-namespace ns_BSBTreeFile_BPTree_NewPage_Archive2 {
 uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t);
 
 uint64_t BSBTreeFile_BPTree_NewPage_Archive2(uint64_t self, uint64_t arResult)
@@ -9429,7 +9424,6 @@ uint64_t BSBTreeFile_BPTree_NewPage_Archive2(uint64_t self, uint64_t arResult)
     *reinterpret_cast<uint64_t*>(arResult) = value4;
     return callResult1;
 }
-}   // namespace ns_BSBTreeFile_BPTree_NewPage_Archive2
 
 // @f4 0x141b79650
 namespace ns_BSBTreeFile_BPTree_NewRoot_Archive2 {

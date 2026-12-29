@@ -114,7 +114,6 @@ void BSPathingGoal::ComputeTargetAngle(const NiPoint3& arLocation, const NiPoint
 }   // namespace ns_BSPathingGoal_ComputeTargetAngle
 
 // @f4 0x142503940
-namespace ns_BSPathingGoal_SetPointToFace {
 uint32_t BSPathingGoal_SetPointToFace(uint64_t self, uint64_t arPoint, float afTolerance)
 {
     *reinterpret_cast<uint8_t*>(self + 0x3b) = (*reinterpret_cast<const uint8_t*>(self + 0x3b) & 0xfb);
@@ -131,4 +130,3 @@ uint32_t BSPathingGoal_SetPointToFace(uint64_t self, uint64_t arPoint, float afT
     }
     return value251;
 }
-}   // namespace ns_BSPathingGoal_SetPointToFace

@@ -157,11 +157,9 @@ SettingT<INISettingCollection> bFacePathVectorSC("bFacePathVector:Pathfinding", 
 }   // namespace ns_init_bFacePathVectorSC
 
 // @f4 0x142c03300
-namespace ns_atexit_bFacePathVectorSC {
 // src: PC_PDB_2019 0x142b3cd30: bFacePathVectorSC. One definition, two functions: its dynamic initializer 0x142b3cd30 and its atexit
 // destructor 0x142c03300.
 SettingT<INISettingCollection> bFacePathVectorSC("bFacePathVector:Pathfinding", true);
-}   // namespace ns_atexit_bFacePathVectorSC
 
 // @f4 0x142c03340
 namespace ns_atexit_fMaxCollisionTimeSC {
@@ -171,11 +169,9 @@ SettingT<INISettingCollection> fMaxCollisionTimeSC("fMaxCollisionTime:Pathfindin
 }   // namespace ns_atexit_fMaxCollisionTimeSC
 
 // @f4 0x142c03380
-namespace ns_atexit_fMinCollisionTimeSC {
 // src: PC_PDB_2019 0x142b3ce20: fMinCollisionTimeSC. One definition, two functions: its dynamic initializer 0x142b3ce20 and its atexit
 // destructor 0x142c03380.
 SettingT<INISettingCollection> fMinCollisionTimeSC("fMinCollisionTime:Pathfinding", 0.25f);
-}   // namespace ns_atexit_fMinCollisionTimeSC
 
 // @f4 0x142c033c0
 namespace ns_atexit_fSlowDownMultiplierSC {

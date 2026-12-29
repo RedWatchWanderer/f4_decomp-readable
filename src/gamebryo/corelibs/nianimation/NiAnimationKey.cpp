@@ -7,12 +7,10 @@
 #include "shared/NiQuaternion.h"
 
 // @f4 0x141c2bf80
-namespace ns_NiAnimationKey_CreateFromStream {
 int NiAnimationKey_CreateFromStream()
 {
     return 0;
 }
-}   // namespace ns_NiAnimationKey_CreateFromStream
 
 // @f4 0x141c2bf90
 namespace ns_NiAnimationKey_LoadBinary {
@@ -54,12 +52,10 @@ void NiAnimationKey_SaveBinary(Object* object, void* context)
 }   // namespace ns_NiAnimationKey_SaveBinary
 
 // @f4 0x141c2c060
-namespace ns_NiAnimationKey_FillDerivedVals {
 // Does nothing (an empty override or callback).
 void NiAnimationKey_FillDerivedVals()
 {
 }
-}   // namespace ns_NiAnimationKey_FillDerivedVals
 
 // @f4 0x141c2c610
 namespace ns_NiAnimationKey_OkayToInsert {
@@ -163,7 +159,6 @@ Object* NiRotKey_ctor(Object* object)
 }   // namespace ns_NiRotKey_ctor
 
 // @f4 0x141c2c720
-namespace ns_NiEulerRotKey_vector_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -193,7 +188,6 @@ void* NiEulerRotKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiEulerRotKey_vector_deleting_dtor
 
 // @f4 0x141c2c840
 namespace ns_NiEulerRotKey_Initialize {

@@ -204,7 +204,6 @@ extern "C" void __cdecl hkInternalConstraintUtils_calcRelativeAngle(
 }   // namespace ns_hkInternalConstraintUtils_calcRelativeAngle
 
 // @f4 0x1419322e0
-namespace ns_hkInternalConstraintUtils_inlineCalcRelativeAngle {
 // src: PC_PDB_2019 0x1419322e0
 
 void hkInternalConstraintUtils_inlineCalcRelativeAngle(
@@ -248,4 +247,3 @@ void hkInternalConstraintUtils_inlineCalcRelativeAngle(
 	a.store<1>((hkReal*)&angleOut);
 	axisOut = twist_axis_ws;
 }
-}   // namespace ns_hkInternalConstraintUtils_inlineCalcRelativeAngle

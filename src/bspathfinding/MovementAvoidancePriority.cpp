@@ -51,7 +51,6 @@ void MovementAvoidancePriority_Read(uint32_t* object, Stream* stream)
 }   // namespace ns_MovementAvoidancePriority_Read
 
 // @f4 0x142b3cae0
-namespace ns_init_MovementAvoidancePriority_MaxPrioritySC {
 void atexit_MovementAvoidancePriority_MaxPrioritySC();
 void atexit_atonexit(void (*cleanup)());
 
@@ -60,10 +59,8 @@ void init_MovementAvoidancePriority_MaxPrioritySC()
 {
     atexit_atonexit(atexit_MovementAvoidancePriority_MaxPrioritySC);
 }
-}   // namespace ns_init_MovementAvoidancePriority_MaxPrioritySC
 
 // @f4 0x142b3caf0
-namespace ns_init_MovementAvoidancePriority_MinPrioritySC {
 void atexit_MovementAvoidancePriority_MinPrioritySC();
 void atexit_atonexit(void (*cleanup)());
 
@@ -72,10 +69,8 @@ void init_MovementAvoidancePriority_MinPrioritySC()
 {
     atexit_atonexit(atexit_MovementAvoidancePriority_MinPrioritySC);
 }
-}   // namespace ns_init_MovementAvoidancePriority_MinPrioritySC
 
 // @f4 0x142b3cb00
-namespace ns_init_MovementAvoidancePriority_StaticPrioritySC {
 void atexit_MovementAvoidancePriority_StaticPrioritySC();
 void atexit_atonexit(void (*cleanup)());
 
@@ -84,31 +79,24 @@ void init_MovementAvoidancePriority_StaticPrioritySC()
 {
     atexit_atonexit(atexit_MovementAvoidancePriority_StaticPrioritySC);
 }
-}   // namespace ns_init_MovementAvoidancePriority_StaticPrioritySC
 
 // @f4 0x142c03290
-namespace ns_atexit_MovementAvoidancePriority_MaxPrioritySC {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_MovementAvoidancePriority_MaxPrioritySC()
 {
 }
-}   // namespace ns_atexit_MovementAvoidancePriority_MaxPrioritySC
 
 // @f4 0x142c032a0
-namespace ns_atexit_MovementAvoidancePriority_MinPrioritySC {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_MovementAvoidancePriority_MinPrioritySC()
 {
 }
-}   // namespace ns_atexit_MovementAvoidancePriority_MinPrioritySC
 
 // @f4 0x142c032b0
-namespace ns_atexit_MovementAvoidancePriority_StaticPrioritySC {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_MovementAvoidancePriority_StaticPrioritySC()
 {
 }
-}   // namespace ns_atexit_MovementAvoidancePriority_StaticPrioritySC

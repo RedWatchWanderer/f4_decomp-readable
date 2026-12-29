@@ -36,7 +36,6 @@ void BSBoneMap_LoadBinary(void)
 }   // namespace ns_BSBoneMap_LoadBinary
 
 // @f4 0x141cdd500
-namespace ns_BSBoneMap_LinkObject {
 void NiExtraData_LinkObject();
 
 void BSBoneMap_LinkObject(void)
@@ -44,7 +43,6 @@ void BSBoneMap_LinkObject(void)
     NiExtraData_LinkObject();
     return;
 }
-}   // namespace ns_BSBoneMap_LinkObject
 
 // @f4 0x141cdd510
 namespace ns_BSBoneMap_RegisterStreamables {
@@ -58,7 +56,6 @@ void BSBoneMap_RegisterStreamables(void)
 }   // namespace ns_BSBoneMap_RegisterStreamables
 
 // @f4 0x141cdd520
-namespace ns_BSBoneMap_SaveBinary {
 void NiExtraData_SaveBinary();
 
 void BSBoneMap_SaveBinary(void)
@@ -66,7 +63,6 @@ void BSBoneMap_SaveBinary(void)
     NiExtraData_SaveBinary();
     return;
 }
-}   // namespace ns_BSBoneMap_SaveBinary
 
 // @f4 0x141cdd530
 namespace ns_BSBoneMap_IsEqual {
@@ -754,7 +750,6 @@ bool BSTScatterTableKernel_GetAt_NiAVObject_NoOpPreviousValueFunctor(HashTableHe
 }   // namespace ns_BSTScatterTableKernel_GetAt_NiAVObject_NoOpPreviousValueFunctor
 
 // @f4 0x141cddcb0
-namespace ns_BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor {
 struct TraversalVisitor;
 
 int FillBoneMapFunctor_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -781,7 +776,6 @@ int BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(TraversalNode* node, 
     }
     return result;
 }
-}   // namespace ns_BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor
 
 // @f4 0x141cdde70
 namespace ns_BoneMapCompareFunc_operator_call {
@@ -951,7 +945,6 @@ int FillBoneMapFunctor_operator_call(__int64 a0, __int64 a1)
 }   // namespace ns_FillBoneMapFunctor_operator_call
 
 // @f4 0x141cde010
-namespace ns_BSBoneMap_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -971,7 +964,6 @@ void* BSBoneMap_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSBoneMap_scalar_deleting_dtor
 
 // @f4 0x141cde0e0
 namespace ns_BSBoneMap_GetRTTI {
@@ -1129,7 +1121,6 @@ bool RemoveHashedStringKey(StringScatterTable* table, StringScatterBucket* bucke
 }   // namespace ns_BSTScatterTableKernel_Remove_BSFixedString_NiAVObject
 
 // @f4 0x141cde280
-namespace ns_BSTScatterTableBase_RemoveImpl_BSFixedString_NiAVObject {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_NiAVObject_AlwaysMatchFunctor(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -1140,7 +1131,6 @@ bool BSTScatterTableBase_RemoveImpl_BSFixedString_NiAVObject(HashMap* a_map, voi
 	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
 	return BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_NiAVObject_AlwaysMatchFunctor(a_map, a_map->entries, hash, a_key, &result);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BSFixedString_NiAVObject
 
 // @f4 0x142af4f00
 namespace ns_init_BSBoneMap_TagS {
@@ -1160,7 +1150,6 @@ void InitializeBOMFixedString()
 }   // namespace ns_init_BSBoneMap_TagS
 
 // @f4 0x142af4f30
-namespace ns_init_BSBoneMap_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSBoneMap_ms_RTTI;
@@ -1172,7 +1161,6 @@ void init_BSBoneMap_ms_RTTI()
 {
     NiRTTI_ctor(&BSBoneMap_ms_RTTI, "BSBoneMap", &NiExtraData_ms_RTTI);
 }
-}   // namespace ns_init_BSBoneMap_ms_RTTI
 
 // @f4 0x142bfe7d0
 namespace ns_atexit_BSBoneMap_TagS {

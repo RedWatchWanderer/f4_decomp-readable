@@ -3229,14 +3229,12 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_135
 
 // @f4 0x142b46770
-namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_134 {
 extern void* std_num_put_id_char;
 
 void init_std_num_put_id_char_back_insert_iterator_basic_string_133()
 {
     std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_134
 
 // @f4 0x142b46780
 namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_134 {
@@ -4691,7 +4689,6 @@ void init_std_Error_objects_int_Generic_object_10()
 }   // namespace ns_init_std_Error_objects_int_Generic_object_157
 
 // @f4 0x142b46f70
-namespace ns_init_std_Error_objects_int_Iostream_object_157 {
 void atexit_atonexit(void (*)());
 void atexit_std_Error_objects_int_Iostream_object_157();
 
@@ -4699,7 +4696,6 @@ void init_std_Error_objects_int_Iostream_object_11()
 {
     atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_157);
 }
-}   // namespace ns_init_std_Error_objects_int_Iostream_object_157
 
 // @f4 0x142b46f80
 namespace ns_init_std_Error_objects_int_System_object_161 {

@@ -1456,7 +1456,6 @@ void ScopedObject_ID3D11Texture3D_dtor(Virtual3** apObject)
 }   // namespace ns_ScopedObject_ID3D11Texture3D_dtor
 
 // @f4 0x141d48890
-namespace ns_std_unique_ptr_dtor_D3D11_SUBRESOURCE_DATA {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1474,10 +1473,8 @@ void std_unique_ptr_dtor_D3D11_SUBRESOURCE_DATA(void* const* storage)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_std_unique_ptr_dtor_D3D11_SUBRESOURCE_DATA
 
 // @f4 0x141d48960
-namespace ns_std_default_delete_D3D11_SUBRESOURCE_DATA_0_operator_call {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1493,10 +1490,8 @@ void std_default_delete_D3D11_SUBRESOURCE_DATA_0_operator_call(void*, void* bloc
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_std_default_delete_D3D11_SUBRESOURCE_DATA_0_operator_call
 
 // @f4 0x141d489a0
-namespace ns_DirectX_ComputeScanlines {
 uint64_t DirectX_ComputeScanlines(int32_t value, uint64_t fallback)
 {
     if (value >= 0x46)
@@ -1511,15 +1506,12 @@ uint64_t DirectX_ComputeScanlines(int32_t value, uint64_t fallback)
     }
     return fallback;
 }
-}   // namespace ns_DirectX_ComputeScanlines
 
 // @f4 0x141d489f0
-namespace ns_ScopedObject_ID3D11Resource_Get {
 __int64 ScopedObject_ID3D11Resource_Get(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_ScopedObject_ID3D11Resource_Get
 
 // @f4 0x141d48a00
 namespace ns_ScopedObject_ID3D11Texture1D_Get {
@@ -1536,23 +1528,18 @@ uint64_t ScopedObject_ID3D11Texture1D_Get(const Object* object)
 }   // namespace ns_ScopedObject_ID3D11Texture1D_Get
 
 // @f4 0x141d48a10
-namespace ns_ScopedObject_ID3D11Texture2D_Get {
 __int64 ScopedObject_ID3D11Texture2D_Get(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_ScopedObject_ID3D11Texture2D_Get
 
 // @f4 0x141d48a20
-namespace ns_ScopedObject_ID3D11Texture3D_Get {
 __int64 ScopedObject_ID3D11Texture3D_Get(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_ScopedObject_ID3D11Texture3D_Get
 
 // @f4 0x141d48a30
-namespace ns_std_unique_ptr_Delete_D3D11_SUBRESOURCE_DATA {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1570,4 +1557,3 @@ void std_unique_ptr_Delete_D3D11_SUBRESOURCE_DATA(void* const* storage)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_std_unique_ptr_Delete_D3D11_SUBRESOURCE_DATA

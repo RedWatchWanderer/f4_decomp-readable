@@ -43,7 +43,6 @@ OwnedFlagBlock* bnet_Gateway_ctor_Environment(OwnedFlagBlock* self, uint8_t valu
 }   // namespace ns_bnet_Gateway_ctor_Environment
 
 // @f4 0x1425ad190
-namespace ns_bnet_Gateway_GetName {
 extern uint64_t bnet_NAMES[];
 
 uint64_t bnet_Gateway_GetName(uint8_t value)
@@ -52,7 +51,6 @@ uint64_t bnet_Gateway_GetName(uint8_t value)
     uint8_t* selected = value > 8 ? &fallback : &value;
     return bnet_NAMES[*selected];
 }
-}   // namespace ns_bnet_Gateway_GetName
 
 // @f4 0x1425ad1c0
 namespace ns_bnet_Gateway_Name {
@@ -89,7 +87,6 @@ uint64_t bnet_Gateway_NotificationUrl(uint8_t* value)
 }   // namespace ns_bnet_Gateway_NotificationUrl
 
 // @f4 0x1425ad270
-namespace ns_bnet_Gateway_Url {
 extern uint64_t bnet_URLs[];
 
 uint64_t bnet_Gateway_Url(uint8_t* value)
@@ -98,4 +95,3 @@ uint64_t bnet_Gateway_Url(uint8_t* value)
     uint8_t* selected = *value <= 8 ? value : &fallback;
     return bnet_URLs[*selected];
 }
-}   // namespace ns_bnet_Gateway_Url

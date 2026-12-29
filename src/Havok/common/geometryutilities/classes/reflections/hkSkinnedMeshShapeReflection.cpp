@@ -8,64 +8,51 @@
 #include "havok_base.h"
 
 // @f4 0x141defd40
-namespace ns_hkSkinnedMeshShape_staticClass {
 extern unsigned char hkSkinnedMeshShapeClass[];
 
 void* hkSkinnedMeshShape_staticClass()
 {
     return hkSkinnedMeshShapeClass;
 }
-}   // namespace ns_hkSkinnedMeshShape_staticClass
 
 // @f4 0x141defd50
-namespace ns_hkSkinnedMeshShape_BoneSet_staticClass {
 extern unsigned char hkSkinnedMeshShapeBoneSetClass[];
 
 void* hkSkinnedMeshShape_BoneSet_staticClass()
 {
     return hkSkinnedMeshShapeBoneSetClass;
 }
-}   // namespace ns_hkSkinnedMeshShape_BoneSet_staticClass
 
 // @f4 0x141defd60
-namespace ns_hkSkinnedMeshShape_BoneSection_staticClass {
 extern unsigned char hkSkinnedMeshShapeBoneSectionClass[];
 
 void* hkSkinnedMeshShape_BoneSection_staticClass()
 {
     return hkSkinnedMeshShapeBoneSectionClass;
 }
-}   // namespace ns_hkSkinnedMeshShape_BoneSection_staticClass
 
 // @f4 0x141defd70
-namespace ns_hkSkinnedMeshShape_Part_staticClass {
 extern unsigned char hkSkinnedMeshShapePartClass[];
 
 void* hkSkinnedMeshShape_Part_staticClass()
 {
     return hkSkinnedMeshShapePartClass;
 }
-}   // namespace ns_hkSkinnedMeshShape_Part_staticClass
 
 // @f4 0x141defd80
-namespace ns_hkStorageSkinnedMeshShape_staticClass {
 extern unsigned char hkStorageSkinnedMeshShapeClass[];
 
 void* hkStorageSkinnedMeshShape_staticClass()
 {
     return hkStorageSkinnedMeshShapeClass;
 }
-}   // namespace ns_hkStorageSkinnedMeshShape_staticClass
 
 // @f4 0x141defd90
-namespace ns_cleanupLoadedObjecthkSkinnedMeshShapeBoneSet {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkSkinnedMeshShapeBoneSet() {
 }
-}   // namespace ns_cleanupLoadedObjecthkSkinnedMeshShapeBoneSet
 
 // @f4 0x141defda0
-namespace ns_finishLoadedObjecthkSkinnedMeshShapeBoneSection {
 void hkSkinnedMeshShape_BoneSection_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkSkinnedMeshShapeBoneSection(void* object)
@@ -73,7 +60,6 @@ void finishLoadedObjecthkSkinnedMeshShapeBoneSection(void* object)
     if (object != 0)
         hkSkinnedMeshShape_BoneSection_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthkSkinnedMeshShapeBoneSection
 
 // @f4 0x141defdc0
 namespace ns_cleanupLoadedObjecthkSkinnedMeshShapeBoneSection {
@@ -114,14 +100,11 @@ hkRefPtr::~hkRefPtr() {
 }   // namespace ns_cleanupLoadedObjecthkSkinnedMeshShapeBoneSection
 
 // @f4 0x141defe30
-namespace ns_cleanupLoadedObjecthkSkinnedMeshShapePart {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkSkinnedMeshShapePart() {
 }
-}   // namespace ns_cleanupLoadedObjecthkSkinnedMeshShapePart
 
 // @f4 0x141defe40
-namespace ns_finishLoadedObjecthkStorageSkinnedMeshShape {
 void hkStorageSkinnedMeshShape_ctor(void* object);
 
 void finishLoadedObjecthkStorageSkinnedMeshShape(void* object)
@@ -129,7 +112,6 @@ void finishLoadedObjecthkStorageSkinnedMeshShape(void* object)
     if (object != 0)
         hkStorageSkinnedMeshShape_ctor(object);
 }
-}   // namespace ns_finishLoadedObjecthkStorageSkinnedMeshShape
 
 // @f4 0x141defe60
 namespace ns_cleanupLoadedObjecthkStorageSkinnedMeshShape {
@@ -342,7 +324,6 @@ Object* hkSkinnedMeshShape_BoneSection_scalar_deleting_dtor(Object* apArg1, int 
 }   // namespace ns_hkSkinnedMeshShape_BoneSection_scalar_deleting_dtor
 
 // @f4 0x142b05890
-namespace ns_init_hkSkinnedMeshShapeBoneSectionClass {
 extern unsigned char hkSkinnedMeshShape_BoneSectionClass_Members[];
 extern unsigned char hkSkinnedMeshShapeBoneSectionClass[];
 
@@ -352,10 +333,8 @@ void init_hkSkinnedMeshShapeBoneSectionClass()
 {
     hkClass_ctor(hkSkinnedMeshShapeBoneSectionClass, "hkSkinnedMeshShapeBoneSection", 0, 16, 0, 0, 0, 0, hkSkinnedMeshShape_BoneSectionClass_Members, 3, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkSkinnedMeshShapeBoneSectionClass
 
 // @f4 0x142b05900
-namespace ns_init_hkSkinnedMeshShapeBoneSetClass {
 extern unsigned char hkSkinnedMeshShape_BoneSetClass_Members[];
 extern unsigned char hkSkinnedMeshShapeBoneSetClass[];
 
@@ -365,10 +344,8 @@ void init_hkSkinnedMeshShapeBoneSetClass()
 {
     hkClass_ctor(hkSkinnedMeshShapeBoneSetClass, "hkSkinnedMeshShapeBoneSet", 0, 4, 0, 0, 0, 0, hkSkinnedMeshShape_BoneSetClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkSkinnedMeshShapeBoneSetClass
 
 // @f4 0x142b05960
-namespace ns_init_hkSkinnedMeshShapeClass {
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkSkinnedMeshShapeClass[];
 
@@ -378,10 +355,8 @@ void init_hkSkinnedMeshShapeClass()
 {
     hkClass_ctor(hkSkinnedMeshShapeClass, "hkSkinnedMeshShape", hkReferencedObjectClass_2, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkSkinnedMeshShapeClass
 
 // @f4 0x142b059c0
-namespace ns_init_hkSkinnedMeshShapePartClass {
 extern unsigned char hkSkinnedMeshShape_PartClass_Members[];
 extern unsigned char hkSkinnedMeshShapePartClass[];
 
@@ -391,10 +366,8 @@ void init_hkSkinnedMeshShapePartClass()
 {
     hkClass_ctor(hkSkinnedMeshShapePartClass, "hkSkinnedMeshShapePart", 0, 48, 0, 0, 0, 0, hkSkinnedMeshShape_PartClass_Members, 7, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkSkinnedMeshShapePartClass
 
 // @f4 0x142b05a30
-namespace ns_init_hkStorageSkinnedMeshShapeClass {
 extern unsigned char hkStorageSkinnedMeshShape_Members[];
 extern unsigned char hkSkinnedMeshShapeClass[];
 extern unsigned char hkStorageSkinnedMeshShapeClass[];
@@ -405,10 +378,8 @@ void init_hkStorageSkinnedMeshShapeClass()
 {
     hkClass_ctor(hkStorageSkinnedMeshShapeClass, "hkStorageSkinnedMeshShape", hkSkinnedMeshShapeClass, 88, 0, 0, 0, 0, hkStorageSkinnedMeshShape_Members, 5, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkStorageSkinnedMeshShapeClass
 
 // @f4 0x142b05aa0
-namespace ns_init_hkStorageSkinnedMeshShapeTypeInfo {
 extern const void* hkStorageSkinnedMeshShapeTypeInfo;
 extern const void* hkStorageSkinnedMeshShapeTypeInfo_m_scopedName;
 extern void (*hkStorageSkinnedMeshShapeTypeInfo_m_finishLoadedObjectFunction)();
@@ -431,4 +402,3 @@ void init_hkStorageSkinnedMeshShapeTypeInfo()
 	hkStorageSkinnedMeshShapeTypeInfo_m_vtable = pResult;
 	hkStorageSkinnedMeshShapeTypeInfo_m_size = 0x58;
 }
-}   // namespace ns_init_hkStorageSkinnedMeshShapeTypeInfo

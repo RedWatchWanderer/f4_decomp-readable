@@ -24,7 +24,6 @@ void cleanupLoadedObjecthkaAnnotationTrackAnnotation(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkaAnnotationTrackAnnotation
 
 // @f4 0x141a68da0
-namespace ns_cleanupLoadedObjecthkaAnnotationTrack {
 void hkaAnnotationTrack_dtor();
 
 void cleanupLoadedObjecthkaAnnotationTrack(void)
@@ -32,7 +31,6 @@ void cleanupLoadedObjecthkaAnnotationTrack(void)
     hkaAnnotationTrack_dtor();
     return;
 }
-}   // namespace ns_cleanupLoadedObjecthkaAnnotationTrack
 
 // @f4 0x141a68db0
 namespace ns_hkArray_hkaAnnotationTrack_Annotation_hkContainerHeapAllocator_ctor {
@@ -80,7 +78,6 @@ void* hkaAnnotationTrack_Annotation_ctor_hkFinishLoadedObjectFlag(Object* apArg1
 }   // namespace ns_hkaAnnotationTrack_Annotation_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141a68df0
-namespace ns_hkaAnnotationTrack_ctor_hkFinishLoadedObjectFlag {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
 void* hkaAnnotationTrack_ctor_hkFinishLoadedObjectFlag(void* apArg1)
@@ -88,10 +85,8 @@ void* hkaAnnotationTrack_ctor_hkFinishLoadedObjectFlag(void* apArg1)
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkaAnnotationTrack_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x142ae7dd0
-namespace ns_init_hkaAnnotationTrackAnnotationClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -113,10 +108,8 @@ void hkClassInit_hkaAnnotationTrackAnnotation()
 {
     hkClass_ctor(&hkaAnnotationTrackAnnotationClass, "hkaAnnotationTrackAnnotation", 0, 0x10, 0, 0, 0, 0, hkaAnnotationTrack_AnnotationClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkaAnnotationTrackAnnotationClass
 
 // @f4 0x142ae7e30
-namespace ns_init_hkaAnnotationTrackClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -138,4 +131,3 @@ void hkClassInit_hkaAnnotationTrack()
 {
     hkClass_ctor(&hkaAnnotationTrackClass, "hkaAnnotationTrack", 0, 0x18, 0, 0, 0, 0, hkaAnnotationTrackClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkaAnnotationTrackClass

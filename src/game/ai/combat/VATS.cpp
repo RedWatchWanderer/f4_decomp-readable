@@ -3590,7 +3590,6 @@ void VATSEvents_RegisterForModeChange(void* arSink)
 }   // namespace ns_VATSEvents_RegisterForModeChange
 
 // @f4 0x140fe7230
-namespace ns_VATS_lambda_de806727_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* target);
 
 int32_t VATS_lambda_de806727_operator_call(void** owner)
@@ -3598,7 +3597,6 @@ int32_t VATS_lambda_de806727_operator_call(void** owner)
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*owner);
     return true;
 }
-}   // namespace ns_VATS_lambda_de806727_operator_call
 
 // @f4 0x140fe7260
 namespace ns_VATS_lambda_39b21644_operator_call {
@@ -4937,7 +4935,6 @@ bool VATS_lambda_61195e75_operator_call(void* context, ManagedObject* const& obj
 }   // namespace ns_VATS_lambda_61195e75_operator_call
 
 // @f4 0x140fe9a00
-namespace ns_VATS_lambda_61195e75_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4954,7 +4951,6 @@ bool VATS_lambda_61195e75_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_VATS_lambda_61195e75_helper_func_cdecl
 
 // @f4 0x140fe9a60
 namespace ns_VATS_lambda_e4191778_operator_call {
@@ -7253,14 +7249,12 @@ void* Projectile_GetImpacts(void* self) { return (char*)self + 0x110; }
 }   // namespace ns_Projectile_GetImpacts
 
 // @f4 0x140fec330
-namespace ns_BSTArray_GetIndex_VATSCommand {
 int64_t BSTArray_GetIndex_VATSCommand(uintptr_t rcx, uintptr_t rdx)
 {
     int64_t a = *reinterpret_cast<int64_t*>(rdx);
     int64_t b = *reinterpret_cast<int64_t*>(rcx);
     return (a - b) >> 3;
 }
-}   // namespace ns_BSTArray_GetIndex_VATSCommand
 
 // @f4 0x140fec340
 namespace ns_VATSCameraContext_GetNextCamera {
@@ -8766,7 +8760,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATS()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATS
 
 // @f4 0x142ab6300
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATS {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATS();
 
@@ -8774,7 +8767,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATS()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATS);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATS
 
 // @f4 0x142ab6310
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATS {
@@ -8940,7 +8932,6 @@ void init_DEG_15_VATS()
 }   // namespace ns_init_DEG_15_VATS
 
 // @f4 0x142ab64d0
-namespace ns_init_DEG_1_VATS {
 extern float DEG_TO_RAD_VATS;
 extern float DEG_1_VATS;
 
@@ -8948,7 +8939,6 @@ void init_DEG_1_VATS()
 {
     DEG_1_VATS = DEG_TO_RAD_VATS;
 }
-}   // namespace ns_init_DEG_1_VATS
 
 // @f4 0x142ab64f0
 namespace ns_init_VATSUtils_DeferredPathHelper {
@@ -9041,7 +9031,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_VATS
 
 // @f4 0x142ab6940
-namespace ns_init_Movement_Constants_fSmallAngleS_VATS {
 extern float DEG_1_VATS;
 extern float fSmallAngleS_VATS;
 
@@ -9049,7 +9038,6 @@ void init_Movement_Constants_fSmallAngleS_VATS()
 {
     fSmallAngleS_VATS = DEG_1_VATS;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_VATS
 
 // @f4 0x142ab6960
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_VATS {
@@ -9144,13 +9132,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATS()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATS
 
 // @f4 0x142be9210
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATS {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATS()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATS
 
 // @f4 0x142be9220
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATS {

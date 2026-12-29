@@ -7,7 +7,6 @@
 #include "shared/DispatchObject.h"
 
 // @f4 0x14171ea20
-namespace ns_BSLimbIKModifierCastInfo_ctor {
 extern const char BSLimbIKModifierCastInfo_vftable[];
 
 DispatchObject* BSLimbIKModifierCastInfo_ctor(DispatchObject* self)
@@ -15,7 +14,6 @@ DispatchObject* BSLimbIKModifierCastInfo_ctor(DispatchObject* self)
     self->dispatch = BSLimbIKModifierCastInfo_vftable;
     return self;
 }
-}   // namespace ns_BSLimbIKModifierCastInfo_ctor
 
 // @f4 0x14171ea40
 namespace ns_BSLimbIKModifierCastInfo_dtor {
@@ -33,7 +31,6 @@ void BSLimbIKModifierCastInfo_dtor(LocalC* self)
 }   // namespace ns_BSLimbIKModifierCastInfo_dtor
 
 // @f4 0x14171ea60
-namespace ns_BSILimbIKModifierSingleton_ctor {
 extern const char BSILimbIKModifierSingleton_vftable[];
 
 DispatchObject* BSILimbIKModifierSingleton_ctor(DispatchObject* self)
@@ -41,7 +38,6 @@ DispatchObject* BSILimbIKModifierSingleton_ctor(DispatchObject* self)
     self->dispatch = BSILimbIKModifierSingleton_vftable;
     return self;
 }
-}   // namespace ns_BSILimbIKModifierSingleton_ctor
 
 // @f4 0x14171ea80
 namespace ns_BSILimbIKModifierSingleton_dtor {
@@ -59,7 +55,6 @@ void BSILimbIKModifierSingleton_dtor(LocalC* self)
 }   // namespace ns_BSILimbIKModifierSingleton_dtor
 
 // @f4 0x14171ea90
-namespace ns_BSILimbIKModifierSingleton_scalar_deleting_dtor {
 void BSILimbIKModifierSingleton_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -72,10 +67,8 @@ void* BSILimbIKModifierSingleton_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSILimbIKModifierSingleton_scalar_deleting_dtor
 
 // @f4 0x14171eac0
-namespace ns_BSLimbIKModifierCastInfo_scalar_deleting_dtor {
 void BSLimbIKModifierCastInfo_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -88,4 +81,3 @@ void* BSLimbIKModifierCastInfo_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSLimbIKModifierCastInfo_scalar_deleting_dtor

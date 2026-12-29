@@ -415,7 +415,6 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ObjectivesInWayOfXP(void* apAr
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ObjectivesInWayOfXP
 
 // @f4 0x140a84f80
-namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ObjectivesInWayOfXP {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ObjectivesInWayOfXP[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ObjectivesInWayOfXP;
 void* BSTGlobalEvent_EventSource_ObjectivesInWayOfXP_ctor(void*, void*);
@@ -427,7 +426,6 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ObjectivesInWayOfXP(void* apArg1)
         BSTSingletonSDMBase_pinstanceS_EventSource_ObjectivesInWayOfXP = BSTGlobalEvent_EventSource_ObjectivesInWayOfXP_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ObjectivesInWayOfXP, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ObjectivesInWayOfXP
 
 // @f4 0x140a84fb0
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ObjectivesInWayOfXP {
@@ -1911,7 +1909,6 @@ void* BSTEventSink_scalar_deleting_dtor_CanDisplayNextHUDObjective(void** self, 
 }   // namespace ns_BSTEventSink_scalar_deleting_dtor_CanDisplayNextHUDObjective
 
 // @f4 0x140a86820
-namespace ns_BSTEventSink_scalar_deleting_dtor_ObjectivesInWayOfXP {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1934,7 +1931,6 @@ void* BSTEventSink_scalar_deleting_dtor_ObjectivesInWayOfXP(void** self, uint32_
     }
     return self;
 }
-}   // namespace ns_BSTEventSink_scalar_deleting_dtor_ObjectivesInWayOfXP
 
 // @f4 0x140a86870
 namespace ns_BSTEventSink_HUDNotificationDisplayEvent_scalar_deleting_dtor {
@@ -3779,7 +3775,6 @@ void BSTValueEventSink_ShowingExperienceEvent_OnEventReceived(ValueEventSinkFiel
 }   // namespace ns_BSTValueEventSink_ShowingExperienceEvent_OnEventReceived
 
 // @f4 0x140a887a0
-namespace ns_BSTValueEventSink_HUDNotificationDisplayEvent_ProcessEvent {
 void BSTValueEventSink_HUDNotificationDisplayEvent_OnEventReceived();
 
 int BSTValueEventSink_HUDNotificationDisplayEvent_ProcessEvent()
@@ -3787,7 +3782,6 @@ int BSTValueEventSink_HUDNotificationDisplayEvent_ProcessEvent()
     BSTValueEventSink_HUDNotificationDisplayEvent_OnEventReceived();
     return 0;
 }
-}   // namespace ns_BSTValueEventSink_HUDNotificationDisplayEvent_ProcessEvent
 
 // @f4 0x140a887b0
 namespace ns_BSTValueEventSink_HUDObjectiveDisplayEvent_ProcessEvent {
@@ -5123,7 +5117,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuestNotif
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuestNotifications
 
 // @f4 0x142a80810
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuestNotifications {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuestNotifications;
 
@@ -5131,7 +5124,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuestNotifi
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuestNotifications);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuestNotifications
 
 // @f4 0x142a80820
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDQuestNotifications {

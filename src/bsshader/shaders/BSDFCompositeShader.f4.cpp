@@ -78,11 +78,9 @@ SettingT<INISettingCollection> bSSLRMipmapGeneration("bSSLRMipmapGeneration:SSLR
 }   // namespace ns_init_bSSLRMipmapGeneration
 
 // @f4 0x142c0a880
-namespace ns_atexit_bSSLRMipmapGeneration {
 // src: PC_PDB_2019 0x142b4d890: bSSLRMipmapGeneration. One definition, two functions: its dynamic initializer 0x142b4d890 and its atexit
 // destructor 0x142c0a880.
 SettingT<INISettingCollection> bSSLRMipmapGeneration("bSSLRMipmapGeneration:SSLR", true);
-}   // namespace ns_atexit_bSSLRMipmapGeneration
 
 // @f4 0x142c0a8c0
 namespace ns_atexit_fSSLRAngleThreshold {
@@ -92,11 +90,9 @@ SettingT<INISettingCollection> fSSLRAngleThreshold("fSSLRAngleThreshold:SSLR", 0
 }   // namespace ns_atexit_fSSLRAngleThreshold
 
 // @f4 0x142c0a900
-namespace ns_atexit_fSSLRBlendingPower {
 // src: PC_PDB_2019 0x142b4d960: fSSLRBlendingPower. One definition, two functions: its dynamic initializer 0x142b4d960 and its atexit
 // destructor 0x142c0a900.
 SettingT<INISettingCollection> fSSLRBlendingPower("fSSLRBlendingPower:SSLR", 1.0f);
-}   // namespace ns_atexit_fSSLRBlendingPower
 
 // @f4 0x142c0a940
 namespace ns_atexit_fSSLREdgeFadeFactor {
@@ -106,11 +102,9 @@ SettingT<INISettingCollection> fSSLREdgeFadeFactor("fSSLREdgeFadeFactor:SSLR", 0
 }   // namespace ns_atexit_fSSLREdgeFadeFactor
 
 // @f4 0x142c0a980
-namespace ns_atexit_fSSLRIntensity {
 // src: PC_PDB_2019 0x142b4da40: fSSLRIntensity. One definition, two functions: its dynamic initializer 0x142b4da40 and its atexit
 // destructor 0x142c0a980.
 SettingT<INISettingCollection> fSSLRIntensity("fSSLRIntensity:SSLR", 1.0f);
-}   // namespace ns_atexit_fSSLRIntensity
 
 // @f4 0x142c0a9c0
 namespace ns_atexit_fSSLRRayStepScale {
@@ -120,11 +114,9 @@ SettingT<INISettingCollection> fSSLRRayStepScale("fSSLRRayStepScale:SSLR", 5.0f)
 }   // namespace ns_atexit_fSSLRRayStepScale
 
 // @f4 0x142c0aa00
-namespace ns_atexit_fSSLRVerticalAlignmentPower {
 // src: PC_PDB_2019 0x142b4db20: fSSLRVerticalAlignmentPower. One definition, two functions: its dynamic initializer 0x142b4db20 and its atexit
 // destructor 0x142c0aa00.
 SettingT<INISettingCollection> fSSLRVerticalAlignmentPower("fSSLRVerticalAlignmentPower:SSLR", 2.0f);
-}   // namespace ns_atexit_fSSLRVerticalAlignmentPower
 
 // @f4 0x142c0aa40
 namespace ns_atexit_fSSLRVerticalBlurPower {
@@ -134,11 +126,9 @@ SettingT<INISettingCollection> fSSLRVerticalBlurPower("fSSLRVerticalBlurPower:SS
 }   // namespace ns_atexit_fSSLRVerticalBlurPower
 
 // @f4 0x142c0aa80
-namespace ns_atexit_fSSLRVerticalStretchingPower {
 // src: PC_PDB_2019 0x142b4dc00: fSSLRVerticalStretchingPower. One definition, two functions: its dynamic initializer 0x142b4dc00 and its atexit
 // destructor 0x142c0aa80.
 SettingT<INISettingCollection> fSSLRVerticalStretchingPower("fSSLRVerticalStretchingPower:SSLR", 1.0f);
-}   // namespace ns_atexit_fSSLRVerticalStretchingPower
 
 // @f4 0x142c0aac0
 namespace ns_atexit_fSSSSS1stPersonDepthMultiplier {
@@ -148,11 +138,9 @@ SettingT<INISettingCollection> fSSSSS1stPersonDepthMultiplier("fSSSSS1stPersonDe
 }   // namespace ns_atexit_fSSSSS1stPersonDepthMultiplier
 
 // @f4 0x142c0ab00
-namespace ns_atexit_fSSSSSDepthCorrection {
 // src: PC_PDB_2019 0x142b4dce0: fSSSSSDepthCorrection. One definition, two functions: its dynamic initializer 0x142b4dce0 and its atexit
 // destructor 0x142c0ab00.
 SettingT<INISettingCollection> fSSSSSDepthCorrection("fSSSSSDepthCorrection:SSSSS", 2.5f);
-}   // namespace ns_atexit_fSSSSSDepthCorrection
 
 // @f4 0x142c0ab40
 namespace ns_atexit_fSSSSSPower {

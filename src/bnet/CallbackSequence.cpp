@@ -10,7 +10,6 @@
 #include <new>
 
 // @f4 0x142661930
-namespace ns_bnet_CallbackSequence_ctor {
 extern void* bnet_CallbackSequence_vftable_Job[];
 extern void* bnet_CallbackSequence_vftable_IJobCollection[];
 void bnet_BaseCallbackJob_ctor(void* apThis);
@@ -22,10 +21,8 @@ void** bnet_CallbackSequence_ctor(void** apThis)
 	apThis[3] = bnet_CallbackSequence_vftable_IJobCollection;
 	return apThis;
 }
-}   // namespace ns_bnet_CallbackSequence_ctor
 
 // @f4 0x142661d20
-namespace ns_bnet_CallbackSequence_dtor {
 void bnet_BaseCallbackJob_dtor();
 
 void bnet_CallbackSequence_dtor(void)
@@ -33,7 +30,6 @@ void bnet_CallbackSequence_dtor(void)
     bnet_BaseCallbackJob_dtor();
     return;
 }
-}   // namespace ns_bnet_CallbackSequence_dtor
 
 // @f4 0x1426624e0
 namespace ns_bnet_CallbackSequence_IsCallbackReady {

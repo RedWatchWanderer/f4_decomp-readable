@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x1428db980
-namespace ns_BSDFLightShaderCommonFeatures_ConvertFilterSettingToFeature {
 // 0 for 0, otherwise the bit 1 << (value + 18).
 uint32_t BSDFLightShaderCommonFeatures_ConvertFilterSettingToFeature(uint32_t value)
 {
@@ -12,10 +11,8 @@ uint32_t BSDFLightShaderCommonFeatures_ConvertFilterSettingToFeature(uint32_t va
     }
     return 1 << (value + 18);
 }
-}   // namespace ns_BSDFLightShaderCommonFeatures_ConvertFilterSettingToFeature
 
 // @f4 0x1428db9a0
-namespace ns_BSDFLightShaderVertexConstants_GetString {
 // BSDFLightShaderVertexConstants_GetString: returns the name of a shader constant by its index; an index without a name gets the text asking
 // for the constant to be added.
 
@@ -29,16 +26,13 @@ const char* BSDFLightShaderVertexConstants_GetString(uint32_t index)
         return "Add-your-constant-to-BSDFLightShaderVertexConstants::GetString()";
     }
 }
-}   // namespace ns_BSDFLightShaderVertexConstants_GetString
 
 // @f4 0x1428db9c0
-namespace ns_BSDFLightShaderVertexConstants_GetSize {
 // 4 for zero, 0 otherwise.
 uint32_t BSDFLightShaderVertexConstants_GetSize(int32_t value)
 {
     return value ? 0 : 4;
 }
-}   // namespace ns_BSDFLightShaderVertexConstants_GetSize
 
 // @f4 0x1428db9e0
 namespace ns_BSDFLightShaderPixelConstants_GetString {
@@ -92,7 +86,6 @@ const char* BSDFLightShaderPixelConstants::GetString(uint32_t index)
 }   // namespace ns_BSDFLightShaderPixelConstants_GetString
 
 // @f4 0x1428dbae0
-namespace ns_BSDFLightShaderPixelConstants_GetSize {
 // Maps a type code (with its flag byte) to a category: 9 depends on flag bit 1
 uint32_t BSDFLightShaderPixelConstants_GetSize(uint32_t auiType, uint8_t aucFlags) {
     if (auiType == 9)
@@ -112,7 +105,6 @@ uint32_t BSDFLightShaderPixelConstants_GetSize(uint32_t auiType, uint8_t aucFlag
         return 0;
     }
 }
-}   // namespace ns_BSDFLightShaderPixelConstants_GetSize
 
 // @f4 0x1428dbb70
 namespace ns_BSDFLightShaderSamplers_GetString {
@@ -286,15 +278,12 @@ LightKeyword* BuildLightKeywordList(unsigned int flags, LightKeyword* out)
 }   // namespace ns_BSDFLightShaderMacros_Get
 
 // @f4 0x1428dbfb0
-namespace ns_BSDFLightShaderMacros_GetVertexShaderID {
 int BSDFLightShaderMacros_GetVertexShaderID()
 {
     return 0;
 }
-}   // namespace ns_BSDFLightShaderMacros_GetVertexShaderID
 
 // @f4 0x1428dbfc0
-namespace ns_BSDFLightShaderMacros_GetPixelShaderID {
 // name: caller BSDFLightShader::SetupTechnique
 
 // src: reasoned name (clears the bits of a form's change flags that are not allowed to persist)
@@ -306,14 +295,11 @@ uint32_t BSDFLightShader_SanitizeTechniqueFlags(uint32_t flags)
         flags &= 0xfc07ff7f;
     return flags;
 }
-}   // namespace ns_BSDFLightShaderMacros_GetPixelShaderID
 
 // @f4 0x1428dbff0
-namespace ns_BSDFLightShaderMacros_GetShaderVersion {
 // Reports a zero result; the caller only reads the returned status.
 int BSDFLightShaderMacros_GetShaderVersion(int status)
 {
     (void)status;
     return 0;
 }
-}   // namespace ns_BSDFLightShaderMacros_GetShaderVersion

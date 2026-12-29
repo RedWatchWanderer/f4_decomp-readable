@@ -309,7 +309,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Darkne
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DarknessEffect
 
 // @f4 0x142a952f0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DarknessEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -317,7 +316,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DarknessEffect
 
 // @f4 0x142a95300
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DarknessEffect {
@@ -356,7 +354,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DarknessEffect()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DarknessEffect
 
 // @f4 0x142a95330
-namespace ns_init_DEG_15_DarknessEffect {
 extern float DEG_1_DarknessEffect;
 extern float real_41700000;
 extern float DEG_15_DarknessEffect;
@@ -365,7 +362,6 @@ void init_DEG_15_DarknessEffect()
 {
 	DEG_15_DarknessEffect = real_41700000 * DEG_1_DarknessEffect;
 }
-}   // namespace ns_init_DEG_15_DarknessEffect
 
 // @f4 0x142a95350
 namespace ns_init_DEG_1_DarknessEffect {
@@ -404,7 +400,6 @@ void init_darknessRegistrar()
 }   // namespace ns_init_darknessRegistrar
 
 // @f4 0x142a953b0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_DarknessEffect {
 extern float fHk2BSScaleSC_DarknessEffect;
 extern float fBS2HkScaleSC_DarknessEffect;
 
@@ -413,7 +408,6 @@ float init_bhkConvert_fBS2HkScaleSC_DarknessEffect()
     fBS2HkScaleSC_DarknessEffect = 1.0f / fHk2BSScaleSC_DarknessEffect;
     return 1.0f / fHk2BSScaleSC_DarknessEffect;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DarknessEffect
 
 // @f4 0x142a953d0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DarknessEffect {
@@ -449,7 +443,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_DarknessEffect()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DarknessEffect
 
 // @f4 0x142a95430
-namespace ns_init_bhkConvert_vBS2HkScaleSC_DarknessEffect {
 extern float fBS2HkScaleSC_DarknessEffect;
 extern float vBS2HkScaleSC_DarknessEffect;
 extern float vBS2HkScaleSC_m128_f32_1_DarknessEffect;
@@ -461,7 +454,6 @@ void init_bhkConvert_vBS2HkScaleSC_DarknessEffect()
 	vBS2HkScaleSC_m128_f32_1_DarknessEffect = fBS2HkScaleSC_DarknessEffect;
 	vBS2HkScaleSC_m128_f32_2_DarknessEffect = fBS2HkScaleSC_DarknessEffect;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_DarknessEffect
 
 // @f4 0x142a95460
 namespace ns_init_bhkConvert_vHk2BSScaleSC_DarknessEffect {
@@ -506,13 +498,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DarknessEff
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DarknessEffect
 
 // @f4 0x142bd4d90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DarknessEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DarknessEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DarknessEffect
 
 // @f4 0x142bd4da0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DarknessEffect {

@@ -1210,7 +1210,6 @@ bool BSTScatterTableKernel_SetAt_BGSLocation_bool_NoOpPreviousValueFunctor(HashT
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSLocation_bool_NoOpPreviousValueFunctor
 
 // @f4 0x1413ac060
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSLocation_bool_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_BGSLocation_bool(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BGSLocation_bool_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1225,7 +1224,6 @@ void BSTScatterTableBase_SetAtImpl_BGSLocation_bool_BSTScatterTableKernel(Scatte
         BSTScatterTableBase_Rehash_BGSLocation_bool(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSLocation_bool_BSTScatterTableKernel
 
 // @f4 0x1413ac0f0
 namespace ns_BSScript_ArrayWrapper_BGSLocation_ctor_IVirtualMachine {
@@ -1632,7 +1630,6 @@ void* BSScript_NativeFunction0_BGSLocation_bool_scalar_deleting_dtor(void* apArg
 }   // namespace ns_BSScript_NativeFunction0_BGSLocation_bool_scalar_deleting_dtor
 
 // @f4 0x1413ad080
-namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1652,7 +1649,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation(void* apArg1, in
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation
 
 // @f4 0x1413ad0e0
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation_BGSKeyword {
@@ -1730,7 +1726,6 @@ void* BSScript_NativeFunction1_BGSLocation_void_bool_scalar_deleting_dtor(void* 
 }   // namespace ns_BSScript_NativeFunction1_BGSLocation_void_bool_scalar_deleting_dtor
 
 // @f4 0x1413ad200
-namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation_bool {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1750,7 +1745,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation_bool(void* apArg
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation_bool
 
 // @f4 0x1413ad260
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation_bool_BGSLocationRefType {
@@ -1822,7 +1816,6 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSLocation_BGSKeyword_float
 }   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSLocation_BGSKeyword_float
 
 // @f4 0x1413ad380
-namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSLocation_bool_BGSKeyword {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1842,7 +1835,6 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSLocation_bool_BGSKeyword(
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSLocation_bool_BGSKeyword
 
 // @f4 0x1413ad3e0
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSLocation_bool {
@@ -2688,7 +2680,6 @@ bool Map::BSTScatterTableBase_GetAtImpl_BGSLocation_bool(const uint64_t* key, ui
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSLocation_bool
 
 // @f4 0x1413ae020
-namespace ns_BSScript_TypeTraits_BGSLocationRefType_GetFromStackFrame {
 // BSScript::Stack::GetStackFrameVariable(frame, index, pageHint): the argument's variable slot
 void* BSScript_Stack_GetStackFrameVariable(void* stack, BSScriptStackFrame* frame, uint32_t index, uint32_t pageHint);
 // unpacks one script variable into the native argument; returns the unpacked value
@@ -2702,7 +2693,6 @@ void* UnpackStackFrameArgument(BSScriptStackFrame* frame, uint32_t index, uint32
     }
     return nullptr;
 }
-}   // namespace ns_BSScript_TypeTraits_BGSLocationRefType_GetFromStackFrame
 
 // @f4 0x1413ae060
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSLocation_bool {
@@ -3769,12 +3759,10 @@ bool BSScript::NativeFunction2<BGSLocation, bool, BGSLocation*, BGSKeyword*>::Ma
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSLocation_bool_BGSKeyword
 
 // @f4 0x1413ae930
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSLocation_bool {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BGSLocation_bool()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSLocation_bool
 
 // @f4 0x1413ae940
 namespace ns_BSTScatterTableDefaultKVStorage_BGSLocation_bool_QKey {
@@ -3872,7 +3860,6 @@ uint64_t* BSScript_TypeTraits_BGSLocationRefType_QTypeInfo_BGSBGSLocationBinding
 }   // namespace ns_BSScript_TypeTraits_BGSLocationRefType_QTypeInfo_BGSBGSLocationBindings
 
 // @f4 0x1413aeae0
-namespace ns_BSScript_TypeTraits_BSScript_ArrayWrapper_BGSLocation_QTypeInfo {
 void BSScript_ArrayWrapper_BGSLocation_QTypeInfo(void* apThis);
 
 void* BSScript_TypeTraits_BSScript_ArrayWrapper_BGSLocation_QTypeInfo(void* apThis)
@@ -3880,7 +3867,6 @@ void* BSScript_TypeTraits_BSScript_ArrayWrapper_BGSLocation_QTypeInfo(void* apTh
 	BSScript_ArrayWrapper_BGSLocation_QTypeInfo(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScript_TypeTraits_BSScript_ArrayWrapper_BGSLocation_QTypeInfo
 
 // @f4 0x1413aeb20
 namespace ns_BSScript_ArrayWrapper_BGSLocation_QVariable {
@@ -4085,7 +4071,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSLocationBindings()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSLocationBindings
 
 // @f4 0x142ad6f50
-namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSLocationBindings[];
 void BSFixedString_ctor_char(void*, void*);
@@ -4097,7 +4082,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationBindings()
     BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSLocationBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationBindings
 
 // @f4 0x142ad6f80
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSLocationBindings {
@@ -4147,14 +4131,12 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationBindings
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationBindings
 
 // @f4 0x142bf8a40
-namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSLocationBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sBaseObjectNameC_BGSBGSLocationBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSLocationBindings() { BSFixedString_dtor(&sBaseObjectNameC_BGSBGSLocationBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSLocationBindings
 
 // @f4 0x142bf8a50
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationBindings {
@@ -4187,11 +4169,9 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSLocationBindings() { BSFixed
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSLocationBindings
 
 // @f4 0x142bf8a80
-namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSLocationBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationBindings() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BGSBGSLocationBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationBindings

@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x1427bc430
-namespace ns_BSShaderProperty_SetAlpha {
 extern float real_3f800000;
 
 float BSShaderProperty_SetAlpha(uint64_t self, float afAlpha)
@@ -28,7 +27,6 @@ float BSShaderProperty_SetAlpha(uint64_t self, float afAlpha)
     *reinterpret_cast<float*>(self + 0x28) = afAlpha;
     return value51;
 }
-}   // namespace ns_BSShaderProperty_SetAlpha
 
 // @f4 0x1427bc8e0
 namespace ns_BSShaderProperty_ProcessFadingLODFeature {

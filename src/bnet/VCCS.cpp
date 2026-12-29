@@ -45,7 +45,6 @@ BufferedRecord* bnet_VCCS_AssociatedMedia_scalar_deleting_dtor(BufferedRecord* r
 }   // namespace ns_bnet_VCCS_AssociatedMedia_scalar_deleting_dtor
 
 // @f4 0x142622fb0
-namespace ns_bnet_VCCS_Price_scalar_deleting_dtor {
 void bnet_VCCS_Price_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -58,4 +57,3 @@ void* bnet_VCCS_Price_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_bnet_VCCS_Price_scalar_deleting_dtor

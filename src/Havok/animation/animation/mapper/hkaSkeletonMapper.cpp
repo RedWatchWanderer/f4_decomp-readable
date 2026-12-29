@@ -231,7 +231,6 @@ void hkaSkeletonMapper_mapExtractedMotion(Object* apArg1, void* apArg2, void* ap
 }   // namespace ns_hkaSkeletonMapper_mapExtractedMotion
 
 // @f4 0x1418747c0
-namespace ns_hkaSkeletonMapper_combinedPoseFromAdditivePoseAndReferencePose {
 void hkaSkeletonMapper_combineSparsePoseWithFullPose();
 
 void hkaSkeletonMapper_combinedPoseFromAdditivePoseAndReferencePose(void)
@@ -239,7 +238,6 @@ void hkaSkeletonMapper_combinedPoseFromAdditivePoseAndReferencePose(void)
     hkaSkeletonMapper_combineSparsePoseWithFullPose();
     return;
 }
-}   // namespace ns_hkaSkeletonMapper_combinedPoseFromAdditivePoseAndReferencePose
 
 // @f4 0x1418747d0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -607,7 +605,6 @@ void hkaSkeletonMapper::setMulWithScaling(hkaSkeletonMapperData::MappingType typ
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141876ef0
-namespace ns_normalize3TwoAtOnce {
 // src: PC_PDB_2019 0x141876ef0
 // Normalizes two vectors (xyz) with one inverse square root.
 void normalize3TwoAtOnce(hkVector4f& a, hkVector4f& b)
@@ -620,10 +617,8 @@ void normalize3TwoAtOnce(hkVector4f& a, hkVector4f& b)
 	a.mul(invLen.getComponent<0>());
 	b.mul(invLen.getComponent<3>());
 }
-}   // namespace ns_normalize3TwoAtOnce
 
 // @f4 0x141876f90
-namespace ns_getBoneIndexFromPartition {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 int getBoneIndexFromPartition(bool mapToFullPose, int boneIndex, int partitionStartIndex, int offset)
@@ -632,7 +627,6 @@ int getBoneIndexFromPartition(bool mapToFullPose, int boneIndex, int partitionSt
         return boneIndex;
     return offset + boneIndex - partitionStartIndex;
 }
-}   // namespace ns_getBoneIndexFromPartition
 
 // @f4 0x141876fb0
 namespace ns_hkMath_max2_short_short {
@@ -935,7 +929,6 @@ void hkLocalArray_hkaSkeleton_Partition_dtor(LocalArray* self, int dummy)
 }   // namespace ns_hkLocalArray_hkaSkeleton_Partition_dtor
 
 // @f4 0x141877390
-namespace ns_hkaSkeletonMapper_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -949,7 +942,6 @@ void hkaSkeletonMapper_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkaSkeletonMapper_operator_delete
 
 // @f4 0x1418773e0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

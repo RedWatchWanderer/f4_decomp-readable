@@ -363,7 +363,6 @@ void BGSAnimAudioStateManager_lambda_0761635c_helper_func_cdecl(void* ahRef, voi
 }   // namespace ns_BGSAnimAudioStateManager_lambda_0761635c_helper_func_cdecl
 
 // @f4 0x14016d3e0
-namespace ns_StopAllAnimSounds {
 extern "C" void BSSpinLock_Lock(long*, int);
 extern "C" void BSTScatterTableBase_KillTable_lambda_ec90030d(uint8_t*, uint8_t*, int);
 
@@ -390,7 +389,6 @@ void StopAllAnimSounds()
         _InterlockedDecrement(&AnimSoundLock_uiLockCount);
     }
 }
-}   // namespace ns_StopAllAnimSounds
 
 // @f4 0x14016d440
 namespace ns_BGSAnimAudioStateManager_lambda_ec90030d_operator_call {
@@ -2299,12 +2297,10 @@ void BSTScatterTableKernel_dtor_RefAnimSounds()
 }   // namespace ns_BSTScatterTableKernel_dtor_RefAnimSounds
 
 // @f4 0x14016f670
-namespace ns_BSTScatterTableKernel_dtor_AnimSoundEntry {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_dtor_AnimSoundEntry()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_dtor_AnimSoundEntry
 
 // @f4 0x14016f680
 namespace ns_BSTSmartPointer_AnimSoundEntry_BSTSmartPointerIntrusiveRefCount_dtor {
@@ -3732,7 +3728,6 @@ bool BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager_4(HashTable* table, Ha
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager_4
 
 // @f4 0x140170f40
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSAnimAudioStateManager_3 {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_RefAnimSounds(HashMap* map);
@@ -3753,7 +3748,6 @@ void BSTScatterTableBase_SetAtImpl_BGSAnimAudioStateManager_3(HashMap* map, cons
         BSTScatterTableBase_Rehash_RefAnimSounds(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSAnimAudioStateManager_3
 
 // @f4 0x140170fd0
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSAnimAudioStateManager_4 {
@@ -4167,7 +4161,6 @@ int init_ReleaseAllTagC()
 }   // namespace ns_init_ReleaseAllTagC
 
 // @f4 0x1429ad270
-namespace ns_init_ReleaseTagC {
 struct BSFixedString;
 extern BSFixedString ReleaseTagC;
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
@@ -4180,7 +4173,6 @@ int init_ReleaseTagC()
     BSFixedString_ctor_char(&ReleaseTagC, "SoundRelease");
     return atexit_atonexit(atexit_ReleaseTagC);
 }
-}   // namespace ns_init_ReleaseTagC
 
 // @f4 0x1429ad2a0
 namespace ns_init_StopTagC {
@@ -4392,14 +4384,12 @@ void atexit_PlayTagC() { BSFixedString_dtor(&PlayTagC); }
 }   // namespace ns_atexit_PlayTagC
 
 // @f4 0x142b586b0
-namespace ns_atexit_ReleaseAllTagC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char ReleaseAllTagC;
 void BSFixedString_dtor(void *object);
 
 void atexit_ReleaseAllTagC() { BSFixedString_dtor(&ReleaseAllTagC); }
-}   // namespace ns_atexit_ReleaseAllTagC
 
 // @f4 0x142b586c0
 namespace ns_atexit_ReleaseTagC {

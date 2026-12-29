@@ -6,7 +6,6 @@
 #include "fields/NiNode.h"
 
 // @f4 0x1401cc790
-namespace ns_BSMagicShaderParticles_Apply_NiNode {
 extern uint8_t MSParticleRootName;
 extern uint8_t BSXFlags_TagS;
 void BSMagicShaderParticles_Update3D(uint8_t *, uint8_t *);
@@ -62,4 +61,3 @@ void BSMagicShaderParticles_Apply_NiNode(uint8_t *self,uint8_t *apNode,uint32_t 
     }
     return;
 }
-}   // namespace ns_BSMagicShaderParticles_Apply_NiNode

@@ -6,9 +6,7 @@
 #include <stdint.h>
 
 // @f4 0x142937c84
-namespace ns_setargv {
 int setargv()
 {
     return 0;
 }
-}   // namespace ns_setargv

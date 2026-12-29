@@ -4563,7 +4563,6 @@ NetResultCallback* NetResultCallback::std_Func_impl_scalar_deleting_dtor_Pmf_wra
 #pragma pop_macro("_VARIADIC_MAX")
 
 // @f4 0x142593de0
-namespace ns_std_Func_impl_scalar_deleting_dtor_BSModsManager_3 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4586,7 +4585,6 @@ void* std_Func_impl_scalar_deleting_dtor_BSModsManager_3(void** self, uint32_t f
     }
     return self;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_BSModsManager_3
 
 // @f4 0x142593e30
 namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_Bind_1_BSModsManager_4 {

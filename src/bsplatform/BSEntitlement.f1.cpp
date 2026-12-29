@@ -1248,7 +1248,6 @@ int sha256_compress(hash_state* md, unsigned char* buf) {
 #pragma pop_macro("Sigma1")
 
 // @f4 0x142641c20
-namespace ns_sha224_done {
 struct hash_state;
 
 extern "C" void crypt_argchk(const char *expr, const char *file, int line);
@@ -1267,7 +1266,6 @@ int sha224_done(hash_state *md, unsigned char *out) {
     *(unsigned int *)(out + 0x18) = *(unsigned int *)(tmp + 0x18);
     return result;
 }
-}   // namespace ns_sha224_done
 
 // @f4 0x142641cc0
 namespace ns_sha224_test {

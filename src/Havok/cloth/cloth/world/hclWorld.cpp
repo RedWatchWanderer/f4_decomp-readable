@@ -782,7 +782,6 @@ void hclWorld::stepSingleThreaded(float timestep, void* buffer)
 }   // namespace ns_hclWorld_stepSingleThreaded
 
 // @f4 0x141dcfd70
-namespace ns_hclWorld_startStepMultiThreaded {
 void hclWorld_addClothJobs();
 
 void hclWorld_startStepMultiThreaded(void)
@@ -790,10 +789,8 @@ void hclWorld_startStepMultiThreaded(void)
     hclWorld_addClothJobs();
     return;
 }
-}   // namespace ns_hclWorld_startStepMultiThreaded
 
 // @f4 0x141dcfd80
-namespace ns_hclWorld_finishStepMultiThreaded {
 void hclWorld_firePostSimulateCallback();
 
 void hclWorld_finishStepMultiThreaded(void)
@@ -801,7 +798,6 @@ void hclWorld_finishStepMultiThreaded(void)
     hclWorld_firePostSimulateCallback();
     return;
 }
-}   // namespace ns_hclWorld_finishStepMultiThreaded
 
 // @f4 0x141dcfd90
 namespace ns_hclWorld_calcStepBufferSize {
@@ -1206,13 +1202,11 @@ unsigned int hclWorld_reusingBuffers(const Record* record)
 }   // namespace ns_hclWorld_reusingBuffers
 
 // @f4 0x141dd03e0
-namespace ns_hclWorld_useLockedCache {
 // Answers whether the flag at offset 0x98 is set.
 bool hclWorld_useLockedCache(const char* object)
 {
     return object[0x98] != 0;
 }
-}   // namespace ns_hclWorld_useLockedCache
 
 // @f4 0x141dd0400
 namespace ns_hclWorld_allocateBuffers {
@@ -1630,22 +1624,17 @@ void hclWorldListener::hclWorldListener_dtor()
 }   // namespace ns_hclWorldListener_dtor
 
 // @f4 0x141dd0b40
-namespace ns_popClothJob {
 int popClothJob(void* unused1, void* unused2, const void* source, void* destination)
 {
     memcpy(destination, source, 0x100);
     return 0;
 }
-}   // namespace ns_popClothJob
 
 // @f4 0x141dd0be0
-namespace ns_finishClothJob {
 // Same code as 0x142302720 (matched). Original name unknown.
 int finishClothJob(void* self) { return 1; }
-}   // namespace ns_finishClothJob
 
 // @f4 0x141dd0d70
-namespace ns_hkAlgorithm_quickSortRecursive_hclClothInstance {
 // src: PDB 1.10.155
 
 void quickSortRecursive(
@@ -1685,7 +1674,6 @@ begin:
         goto begin;
     }
 }
-}   // namespace ns_hkAlgorithm_quickSortRecursive_hclClothInstance
 
 // @f4 0x141dd10c0
 namespace ns_hkArray_hclClothInstance_hkContainerHeapAllocator_dtor {
@@ -1798,7 +1786,6 @@ void* DeletehclWorld(void* object, uint32_t flags) {
 }   // namespace ns_hclWorld_scalar_deleting_dtor
 
 // @f4 0x141dd1370
-namespace ns_hclWorldListener_scalar_deleting_dtor {
 void hclWorldListener_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -1811,7 +1798,6 @@ void* hclWorldListener_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_hclWorldListener_scalar_deleting_dtor
 
 // @f4 0x141dd13a0
 namespace ns_hkArrayBase_hclClothInstance_clearAndDeallocate {
@@ -2199,44 +2185,36 @@ void PointerArray::hkArray_hclCollidable_hkContainerHeapAllocator_clearAndDeallo
 }   // namespace ns_hkArray_hclCollidable_hkContainerHeapAllocator_clearAndDeallocate_hclWorld
 
 // @f4 0x141dd1970
-namespace ns_hclWorldListener_clothAddedCallback {
 class hclWorldListener;
 
 // src: RTTI (slot 1 of hclWorldListener's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void hclWorldListener_clothAddedCallback(hclWorldListener* object)
 {
 }
-}   // namespace ns_hclWorldListener_clothAddedCallback
 
 // @f4 0x141dd1980
-namespace ns_hclWorldListener_clothRemovedCallback {
 class hclWorldListener;
 
 // src: RTTI (slot 2 of hclWorldListener's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void hclWorldListener_clothRemovedCallback(hclWorldListener* object)
 {
 }
-}   // namespace ns_hclWorldListener_clothRemovedCallback
 
 // @f4 0x141dd1990
-namespace ns_hclWorldListener_collidableAddedCallback {
 class hclWorldListener;
 
 // src: RTTI (slot 3 of hclWorldListener's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void hclWorldListener_collidableAddedCallback(hclWorldListener* object)
 {
 }
-}   // namespace ns_hclWorldListener_collidableAddedCallback
 
 // @f4 0x141dd19a0
-namespace ns_hclWorldListener_collidableRemovedCallback {
 class hclWorldListener;
 
 // src: RTTI (slot 4 of hclWorldListener's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void hclWorldListener_collidableRemovedCallback(hclWorldListener* object)
 {
 }
-}   // namespace ns_hclWorldListener_collidableRemovedCallback
 
 // @f4 0x141dd19b0
 namespace ns_hkArrayBase_hclClothInstance_getCapacity {
@@ -2291,12 +2269,10 @@ uint32_t hkArrayBase_hclCollidable_getCapacity(Object* obj)
 }   // namespace ns_hkArrayBase_hclCollidable_getCapacity
 
 // @f4 0x141dd19f0
-namespace ns_hclClothData_getName {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint64_t MaskQwordAt10ByFFFFFFFFFFFFFFFE(const uint64_t* fields) {
     return static_cast<uint64_t>(fields[2]) & 0xfffffffffffffffe;
 }
-}   // namespace ns_hclClothData_getName
 
 // @f4 0x141dd1a00
 namespace ns_hkArrayBase_hclCollidable_getSize_hclWorld {
@@ -2460,24 +2436,20 @@ void UnkClass::hkJobQueue_hkJobHandlerFuncs_initProcessJobFuncs(uint64_t value, 
 }   // namespace ns_hkJobQueue_hkJobHandlerFuncs_initProcessJobFuncs
 
 // @f4 0x141dd1b20
-namespace ns_hclWorldListener_postSimulationCallback {
 class hclWorldListener;
 
 // src: RTTI (slot 6 of hclWorldListener's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void hclWorldListener_postSimulationCallback(hclWorldListener* object)
 {
 }
-}   // namespace ns_hclWorldListener_postSimulationCallback
 
 // @f4 0x141dd1b30
-namespace ns_hclWorldListener_preSimulationCallback {
 class hclWorldListener;
 
 // src: RTTI (slot 5 of hclWorldListener's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void hclWorldListener_preSimulationCallback(hclWorldListener* object)
 {
 }
-}   // namespace ns_hclWorldListener_preSimulationCallback
 
 // @f4 0x141dd1b40
 namespace ns_hkArray_hclClothInstance_hkContainerHeapAllocator_pushBack {

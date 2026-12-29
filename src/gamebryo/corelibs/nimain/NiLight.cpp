@@ -159,7 +159,6 @@ void NiLight_LinkObject(void)
 }   // namespace ns_NiLight_LinkObject
 
 // @f4 0x141bb5940
-namespace ns_NiLight_RegisterStreamables {
 void NiAVObject_RegisterStreamables();
 
 void NiLight_RegisterStreamables(void)
@@ -167,7 +166,6 @@ void NiLight_RegisterStreamables(void)
     NiAVObject_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiLight_RegisterStreamables
 
 // @f4 0x141bb5950
 namespace ns_NiLight_SaveBinary {
@@ -321,14 +319,12 @@ NiPointLight* NiLight_IsLight(NiPointLight* self)
 }   // namespace ns_NiLight_IsLight
 
 // @f4 0x141bb5e40
-namespace ns_NiLight_lambda_fde51393_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* NiLight_lambda_fde51393_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_NiLight_lambda_fde51393_ctor
 
 // @f4 0x141bb5e50
 namespace ns_NiLight_lambda_fde51393_operator_call {
@@ -346,7 +342,6 @@ bool NiLight_lambda_fde51393_operator_call(uint32_t* key, void** target) {
 }   // namespace ns_NiLight_lambda_fde51393_operator_call
 
 // @f4 0x141bb5ee0
-namespace ns_NiLight_lambda_515eba8c_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -356,7 +351,6 @@ bool NiLight_lambda_515eba8c_operator_call(void*, void** handle)
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_NiLight_lambda_515eba8c_operator_call
 
 // @f4 0x141bb5f00
 namespace ns_NiLight_lambda_515eba8c_helper_func_cdecl {
@@ -423,7 +417,6 @@ const NiRTTI* NiLight::GetRTTI() const
 }   // namespace ns_NiLight_GetRTTI
 
 // @f4 0x142aef240
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiLight {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiLight();
 void atexit_atonexit(void (*cleanup)());
 
@@ -432,7 +425,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiLight()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiLight);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiLight
 
 // @f4 0x142aef250
 namespace ns_init_NiLight_ms_RTTI {
@@ -450,10 +442,8 @@ void init_NiLight_ms_RTTI()
 }   // namespace ns_init_NiLight_ms_RTTI
 
 // @f4 0x142bfe080
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiLight {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiLight()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiLight

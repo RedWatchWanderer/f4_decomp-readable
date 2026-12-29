@@ -303,19 +303,15 @@ Object* hkpCogWheelConstraintAtom_ctor(Object* apThis)
 }   // namespace ns_hkpCogWheelConstraintAtom_ctor
 
 // @f4 0x141f71610
-namespace ns_hkpCogWheelConstraintData_Atoms_getAtoms {
 // Returns its argument unchanged.
 void* hkpCogWheelConstraintData_Atoms_getAtoms(void* object)
 {
     return object;
 }
-}   // namespace ns_hkpCogWheelConstraintData_Atoms_getAtoms
 
 // @f4 0x141f71620
-namespace ns_hkpCogWheelConstraintData_Atoms_getSizeOfAllAtoms {
 // src: reasoned - constant getter
 int hkpCogWheelConstraintData_Atoms_getSizeOfAllAtoms()
 {
     return 0xa0;
 }
-}   // namespace ns_hkpCogWheelConstraintData_Atoms_getSizeOfAllAtoms

@@ -153,8 +153,6 @@ SettingT<INISettingCollection> bAllowTransitionCells("bAllowTransitionCells:Gene
 }   // namespace ns_init_bAllowTransitionCells
 
 // @f4 0x142b552e0
-namespace ns_atexit_bAllowTransitionCells {
 // src: PC_PDB_2019 0x1429a7810: bAllowTransitionCells. One definition, two functions: its dynamic initializer 0x1429a7810 and its atexit
 // destructor 0x142b552e0.
 SettingT<INISettingCollection> bAllowTransitionCells("bAllowTransitionCells:General", true);
-}   // namespace ns_atexit_bAllowTransitionCells

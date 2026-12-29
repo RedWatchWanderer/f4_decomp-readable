@@ -267,7 +267,6 @@ void NiTCBPosKey_Copy(NiAnimationKey* target, const NiAnimationKey* source)
 }   // namespace ns_NiTCBPosKey_Copy
 
 // @f4 0x141c53300
-namespace ns_NiTCBPosKey_DeleteArray {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -285,7 +284,6 @@ void NiTCBPosKey_DeleteArray(void* apArg1)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
     }
 }
-}   // namespace ns_NiTCBPosKey_DeleteArray
 
 // @f4 0x141c53780
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -531,7 +529,6 @@ void* NiTCBPosKeyautoloader_ctor(void* apArg1)
 }   // namespace ns_NiTCBPosKeyautoloader_ctor
 
 // @f4 0x141c53f30
-namespace ns_NiTCBPosKey_vector_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -561,7 +558,6 @@ void* NiTCBPosKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiTCBPosKey_vector_deleting_dtor
 
 // @f4 0x142af2240
 namespace ns_init_theNiTCBPosKeyautoloader {

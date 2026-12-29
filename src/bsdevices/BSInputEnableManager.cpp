@@ -909,7 +909,6 @@ bool Table::BSInputEnableManager_OtherEventEnabled_2(uint32_t index, uint32_t ma
 }   // namespace ns_BSInputEnableManager_OtherEventEnabled_2
 
 // @f4 0x141b21fc0
-namespace ns_BSInputEnableManager_EnableOtherEvent {
 // Thread-local scratch value used while reporting an error through the message helper.
 extern "C" __declspec(thread) int etMemContextS;
 
@@ -923,7 +922,6 @@ void BSInputEnableManager_EnableOtherEvent(void* self, int auiLayer, int auiOthe
     BSInputEnableManager_NotifyLayerChanged_lambda_b89fe127(self, args, aeSenderID);
     etMemContextS = saved;
 }
-}   // namespace ns_BSInputEnableManager_EnableOtherEvent
 
 // @f4 0x141b22040
 namespace ns_BSInputEnableManager_ResetLayer {
@@ -2199,7 +2197,6 @@ EmptyHeapArray* EmptyHeapArray::BSTArray_ctor_InputEnableLayerDestroyedEvent()
 }   // namespace ns_BSTArray_ctor_InputEnableLayerDestroyedEvent
 
 // @f4 0x141b23870
-namespace ns_BSTArray_BSTEventSink_OtherEventEnabledEvent_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -2212,7 +2209,6 @@ void* BSTArray_BSTEventSink_OtherEventEnabledEvent_BSTArrayHeapAllocator_ctor(vo
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSTEventSink_OtherEventEnabledEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141b23890
 namespace ns_BSTArray_BSTEventSink_UserEventEnabledEvent_BSTArrayHeapAllocator_ctor {
@@ -2256,7 +2252,6 @@ FilledArray* FilledArray::BSTArray_ctor_BSTSmartPointer_BSInputEnableLayer_BSTSm
 }   // namespace ns_BSTArray_ctor_BSTSmartPointer_BSInputEnableLayer_BSTSmartPointerIntrusiveRefCount_uint
 
 // @f4 0x141b23900
-namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ctor_BSInputEnableManager {
 void BSTArray_BSFixedString_BSTArrayHeapAllocator_InitialSetup(void*, int, int);
 void BSTArrayBase_ctor(void*);
 void BSTArrayHeapAllocator_ctor(void*);
@@ -2268,7 +2263,6 @@ void* BSTArray_BSFixedString_BSTArrayHeapAllocator_ctor_BSInputEnableManager(voi
     BSTArray_BSFixedString_BSTArrayHeapAllocator_InitialSetup(apArg1, apArg2, apArg3);
     return apArg1;
 }
-}   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ctor_BSInputEnableManager
 
 // @f4 0x141b23950
 namespace ns_BSTArray_BSInputEnableManager_EnableLayer_BSTArrayHeapAllocator_ctor {
@@ -2504,7 +2498,6 @@ FixedStringData& BSInputEnableManager_DebugNameFunctor_lambda_51898d9d_operator_
 }   // namespace ns_BSInputEnableManager_DebugNameFunctor_lambda_51898d9d_operator_call
 
 // @f4 0x141b23f20
-namespace ns_BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor_lambda_51898d9d {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2527,7 +2520,6 @@ void* BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor_lambda_51898d9d
     }
     return self;
 }
-}   // namespace ns_BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor_lambda_51898d9d
 
 // @f4 0x141b23f70
 namespace ns_BSTArray_Add_InputEnableLayerDestroyedEvent {
@@ -3524,7 +3516,6 @@ void BSTArray_RemoveFast_InputEnableLayerDestroyedEvent(void* storage, uint32_t 
 }   // namespace ns_BSTArray_RemoveFast_InputEnableLayerDestroyedEvent
 
 // @f4 0x141b25380
-namespace ns_BSTArray_RemoveFast_OtherEventEnabledEvent {
 void BSTArray_RemoveFast_OtherEventEnabledEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3538,7 +3529,6 @@ void BSTArray_RemoveFast_OtherEventEnabledEvent(void* storage, uint32_t first, u
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_OtherEventEnabledEvent
 
 // @f4 0x141b253e0
 namespace ns_BSTArray_RemoveFast_UserEventEnabledEvent {
@@ -3990,11 +3980,9 @@ void BSTEventSource_UserEventEnabledEvent_UnregisterSink(EventSinkLists* source,
 }   // namespace ns_BSTEventSource_UserEventEnabledEvent_UnregisterSink
 
 // @f4 0x142bfd410
-namespace ns_atexit_lambda_3abba1c1_operator_sUnknownFlagC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sUnknownFlagC_BSInputEnableManager;
 void BSFixedString_dtor(void *object);
 
 void atexit_lambda_3abba1c1_operator_sUnknownFlagC() { BSFixedString_dtor(&sUnknownFlagC_BSInputEnableManager); }
-}   // namespace ns_atexit_lambda_3abba1c1_operator_sUnknownFlagC

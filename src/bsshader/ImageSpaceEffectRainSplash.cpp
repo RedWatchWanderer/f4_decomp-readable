@@ -183,7 +183,6 @@ bool ImageSpaceEffectRainSplash_lambda_5141b553_operator_call(unsigned int* apVa
 }   // namespace ns_ImageSpaceEffectRainSplash_lambda_5141b553_operator_call
 
 // @f4 0x14287cd20
-namespace ns_ImageSpaceEffectRainSplash_lambda_3938c51d_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -193,7 +192,6 @@ bool ImageSpaceEffectRainSplash_lambda_3938c51d_operator_call(void*, void** hand
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_ImageSpaceEffectRainSplash_lambda_3938c51d_operator_call
 
 // @f4 0x14287cd40
 namespace ns_ImageSpaceEffectRainSplash_lambda_3938c51d_helper_func_cdecl {
@@ -230,7 +228,6 @@ RecordArray* BSTArray_ctor_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffec
 }   // namespace ns_BSTArray_ctor_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash
 
 // @f4 0x14287cd90
-namespace ns_BSTArray_ctor_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash_2 {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -243,7 +240,6 @@ void* BSTArray_ctor_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSp
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ctor_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash_2
 
 // @f4 0x14287cdb0
 namespace ns_BSTArray_dtor_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash {
@@ -590,7 +586,6 @@ bool BSTArray<BSTArray<ImageSpaceEffectRainSplash::SplashSize, BSTArrayHeapAlloc
 }   // namespace ns_BSTArray_SetSize_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash_2
 
 // @f4 0x142b4df20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ImageSpaceEffectRainSplash {
 // src: reasoned name (thin registration thunk: forwards the address of a
 // callback object/function to a registrar)
 void atexit_atonexit(void (*callback)());
@@ -600,7 +595,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_ImageSpaceEffectRainSplash()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ImageSpaceEffectRainSplash);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ImageSpaceEffectRainSplash
 
 // @f4 0x142c0ac20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ImageSpaceEffectRainSplash {

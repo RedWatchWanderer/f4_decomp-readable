@@ -8,7 +8,6 @@
 #include <type_traits>
 
 // @f4 0x14177eec0
-namespace ns_hknpRestitutionModifier_manifoldCreatedCallback {
 extern __m128 g_vectorfConstants_2_m128_f32_0;
 
 void* hknpManifoldCollisionCache_allocateProperty(void* allocator, uint32_t count, uint32_t size, uint32_t alignment);
@@ -24,10 +23,8 @@ void hknpRestitutionModifier_manifoldCreatedCallback(void* self, void* tl, void*
     values[0] = value;
     values[1] = value;
 }
-}   // namespace ns_hknpRestitutionModifier_manifoldCreatedCallback
 
 // @f4 0x14177f3b0
-namespace ns_hkShuffleById_unsigned_int_float {
 // Reorders values keyed by id: each output slot takes the value whose old id
 // matches the new id at that slot, or the default when the id is not found.
 // src: PC_PDB_2019 0x14177f3b0
@@ -53,4 +50,3 @@ void hkShuffleById_unsigned_int_float(int numIds, const unsigned int* oldIds, co
         }
     }
 }
-}   // namespace ns_hkShuffleById_unsigned_int_float

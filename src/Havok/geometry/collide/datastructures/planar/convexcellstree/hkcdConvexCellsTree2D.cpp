@@ -9,7 +9,6 @@
 #include "fields/hkcdPlanarGeometry.h"
 
 // @f4 0x1420372d0
-namespace ns_hkInt64Vector4Impl_vec2x64_max_hkcdConvexCellsTree2D {
 // src: PC_PDB_2019 0x1420372d0
 
 extern "C" __m128i hkInt64Vector4Impl_vec2x64_max_hkcdConvexCellsTree2D(__m128i a, __m128i b)
@@ -27,7 +26,6 @@ extern "C" __m128i hkInt64Vector4Impl_vec2x64_max_hkcdConvexCellsTree2D(__m128i 
     __m128i r1 = _mm_or_si128(t2, t1);
     return _mm_or_si128(_mm_andnot_si128(diffsign, r0), _mm_and_si128(r1, diffsign));
 }
-}   // namespace ns_hkInt64Vector4Impl_vec2x64_max_hkcdConvexCellsTree2D
 
 // @f4 0x142037ad0
 namespace ns_hkcdConvexCellsTree_ctor_hkcdPlanarGeometryPolygonCollection {
@@ -108,7 +106,6 @@ uint64_t * hkcdConvexCellsTree_ctor_hkcdPlanarGeometryPolygonCollection(uint64_t
 }   // namespace ns_hkcdConvexCellsTree_ctor_hkcdPlanarGeometryPolygonCollection
 
 // @f4 0x142037c00
-namespace ns_hkcdConvexCellsTree_operator_delete_hkcdPlanarGeometryPolygonCollection {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -122,10 +119,8 @@ void hkcdConvexCellsTree_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkcdConvexCellsTree_operator_delete_hkcdPlanarGeometryPolygonCollection
 
 // @f4 0x142037c50
-namespace ns_hkcdConvexCellsTree2D_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -139,7 +134,6 @@ void hkcdConvexCellsTree2D_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkcdConvexCellsTree2D_operator_delete
 
 // @f4 0x142037ca0
 namespace ns_hkcdConvexCellsTree_scalar_deleting_dtor_hkcdPlanarGeometryPolygonCollection {

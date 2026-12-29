@@ -321,7 +321,6 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 }   // namespace ns_hkRefPtr_hkStreamWriter_setAndDontIncrementRefCount
 
 // @f4 0x142ae0c40
-namespace ns_init_hkSingletonRegisterhkError {
 extern "C" {
     extern void* hkSingletonInitList_2;
     extern void* hkSingletonRegisterhkError_m_next;
@@ -333,4 +332,3 @@ void init_hkSingletonRegisterhkError() {
     hkSingletonRegisterhkError_m_next = temp;
     hkSingletonInitList_2 = (void*)&hkSingletonRegisterhkError;
 }
-}   // namespace ns_init_hkSingletonRegisterhkError

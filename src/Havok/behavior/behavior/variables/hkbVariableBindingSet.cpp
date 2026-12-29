@@ -324,7 +324,6 @@ void hkbVariableBindingSet::removeBindingsByType(Binding::BindingType bindingTyp
 }   // namespace ns_hkbVariableBindingSet_removeBindingsByType
 
 // @f4 0x1419b65e0
-namespace ns_hkbVariableBindingSet_findBindingByMemberPath {
 extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 
 uint64_t * hkbVariableBindingSet_findBindingByMemberPath(int64_t self,uint64_t memberPath)
@@ -349,7 +348,6 @@ uint64_t * hkbVariableBindingSet_findBindingByMemberPath(int64_t self,uint64_t m
   }
   return (uint64_t *)0x0;
 }
-}   // namespace ns_hkbVariableBindingSet_findBindingByMemberPath
 
 // @f4 0x1419b6660
 namespace ns_hkbVariableBindingSet_initMemberOffsetsInternal {
@@ -745,7 +743,6 @@ void hkbVariableBindingSet_Binding_operator_delete(void* object)
 }   // namespace ns_hkbVariableBindingSet_Binding_operator_delete
 
 // @f4 0x1419b6a10
-namespace ns_hkbVariableBindingSet_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -759,7 +756,6 @@ void hkbVariableBindingSet_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbVariableBindingSet_operator_delete
 
 // @f4 0x1419b6a70
 namespace ns_hkbVariableBindingSet_Binding_scalar_deleting_dtor {

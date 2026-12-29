@@ -54,53 +54,43 @@ void hclConstraintSet_dtor(Object* apThis)
 }   // namespace ns_hclConstraintSet_dtor
 
 // @f4 0x141f78300
-namespace ns_hclConstraintSet_createInstanceData {
 class hclConstraintSet;
 
 int hclConstraintSet_createInstanceData(const hclConstraintSet*)
 {
     return 0;
 }
-}   // namespace ns_hclConstraintSet_createInstanceData
 
 // @f4 0x141f78310
-namespace ns_hclConstraintSet_spuSupported {
 unsigned char* hclConstraintSet_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hclConstraintSet_spuSupported
 
 // @f4 0x141f78320
-namespace ns_hclConstraintSet_spuElfsSupported {
 class hclConstraintSet;
 
 int hclConstraintSet_spuElfsSupported(const hclConstraintSet*)
 {
     return 0;
 }
-}   // namespace ns_hclConstraintSet_spuElfsSupported
 
 // @f4 0x141f78330
-namespace ns_hclConstraintSet_getBufferUsage {
 class hclConstraintSet;
 
 // src: RTTI (slot 7 of hclConstraintSet's vtable, shared with 13 other vtables); the function's name is not known. It does nothing (an empty virtual function).
 void hclConstraintSet_getBufferUsage(hclConstraintSet* object)
 {
 }
-}   // namespace ns_hclConstraintSet_getBufferUsage
 
 // @f4 0x141f78340
-namespace ns_hclConstraintSet_getTransformSetUsage {
 class hclConstraintSet;
 
 // src: RTTI (slot 8 of hclConstraintSet's vtable, shared with 15 other vtables); the function's name is not known. It does nothing (an empty virtual function).
 void hclConstraintSet_getTransformSetUsage(hclConstraintSet* object)
 {
 }
-}   // namespace ns_hclConstraintSet_getTransformSetUsage
 
 // @f4 0x141f78350
 namespace ns_hkEnum_hclConstraintSetType_unsigned_int_ctor {

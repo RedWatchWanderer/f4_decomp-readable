@@ -89,7 +89,6 @@ void BGSImpactManager::ApplyActorKnockEffect(Actor* apActor, const NiPoint3& arS
 }   // namespace ns_BGSImpactManager_ApplyActorKnockEffect
 
 // @f4 0x140d1bd20
-namespace ns_ImpactSoundDistanceTest {
 // The object whose position is being tested.
 struct PositionTestTag;
 
@@ -113,4 +112,3 @@ bool ImpactSoundDistanceTest(PositionTestTag* self, float* target)
     }
     return result;
 }
-}   // namespace ns_ImpactSoundDistanceTest

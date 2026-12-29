@@ -108,7 +108,6 @@ void NiMeshParticleSystem_CopyMembers(Object* apThis, Arg1* apArg1)
 }   // namespace ns_NiMeshParticleSystem_CopyMembers
 
 // @f4 0x141c61370
-namespace ns_NiMeshParticleSystem_LoadBinary {
 void NiParticleSystem_LoadBinary();
 
 void NiMeshParticleSystem_LoadBinary(void)
@@ -116,10 +115,8 @@ void NiMeshParticleSystem_LoadBinary(void)
     NiParticleSystem_LoadBinary();
     return;
 }
-}   // namespace ns_NiMeshParticleSystem_LoadBinary
 
 // @f4 0x141c61380
-namespace ns_NiMeshParticleSystem_LinkObject {
 void NiParticleSystem_LinkObject();
 
 void NiMeshParticleSystem_LinkObject(void)
@@ -127,10 +124,8 @@ void NiMeshParticleSystem_LinkObject(void)
     NiParticleSystem_LinkObject();
     return;
 }
-}   // namespace ns_NiMeshParticleSystem_LinkObject
 
 // @f4 0x141c61390
-namespace ns_NiMeshParticleSystem_RegisterStreamables {
 void NiParticleSystem_RegisterStreamables();
 
 void NiMeshParticleSystem_RegisterStreamables(void)
@@ -138,10 +133,8 @@ void NiMeshParticleSystem_RegisterStreamables(void)
     NiParticleSystem_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiMeshParticleSystem_RegisterStreamables
 
 // @f4 0x141c613a0
-namespace ns_NiMeshParticleSystem_SaveBinary {
 void NiParticleSystem_SaveBinary();
 
 void NiMeshParticleSystem_SaveBinary(void)
@@ -149,10 +142,8 @@ void NiMeshParticleSystem_SaveBinary(void)
     NiParticleSystem_SaveBinary();
     return;
 }
-}   // namespace ns_NiMeshParticleSystem_SaveBinary
 
 // @f4 0x141c613b0
-namespace ns_NiMeshParticleSystem_IsEqual {
 void NiParticleSystem_IsEqual();
 
 void NiMeshParticleSystem_IsEqual(void)
@@ -160,7 +151,6 @@ void NiMeshParticleSystem_IsEqual(void)
     NiParticleSystem_IsEqual();
     return;
 }
-}   // namespace ns_NiMeshParticleSystem_IsEqual
 
 // @f4 0x141c61480
 namespace ns_NiMeshParticleSystem_ctor_ushort {
@@ -328,7 +318,6 @@ void NiMeshParticleSystem::UpdateDownwardPass(NiUpdateData& data, unsigned int)
 }   // namespace ns_NiMeshParticleSystem_UpdateDownwardPass
 
 // @f4 0x141c616a0
-namespace ns_NiMeshParticleSystem_UpdateSelectedDownwardPass {
 uint64_t NiParticleSystem_UpdateSelectedDownwardPass(uint64_t, uint64_t, uint64_t, uint32_t);
 
 uint32_t NiMeshParticleSystem_UpdateSelectedDownwardPass(uint64_t self, uint64_t UpdateData, uint64_t uFlags)
@@ -343,7 +332,6 @@ uint32_t NiMeshParticleSystem_UpdateSelectedDownwardPass(uint64_t self, uint64_t
     *reinterpret_cast<uint32_t*>(self + 0x1a0) = value3;
     return value3;
 }
-}   // namespace ns_NiMeshParticleSystem_UpdateSelectedDownwardPass
 
 // @f4 0x141c616f0
 namespace ns_NiMeshParticleSystem_UpdateRigidDownwardPass {
@@ -643,7 +631,6 @@ void NiMeshParticleSystem::UpdateWorldData(NiUpdateData* apData)
 }   // namespace ns_NiMeshParticleSystem_UpdateWorldData
 
 // @f4 0x141c61920
-namespace ns_NiMeshParticleSystem_UpdateWorldBound {
 uint64_t BSGeometry_UpdateWorldBound();
 
 float NiMeshParticleSystem_UpdateWorldBound(uint64_t self)
@@ -661,10 +648,8 @@ float NiMeshParticleSystem_UpdateWorldBound(uint64_t self)
     *reinterpret_cast<float*>(self + 0xbc) = value5;
     return value5;
 }
-}   // namespace ns_NiMeshParticleSystem_UpdateWorldBound
 
 // @f4 0x141c61980
-namespace ns_CreateNS_NiMeshParticleSystem_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiMeshParticleSystem_CreateObject();
 
@@ -673,7 +658,6 @@ void CreateNS_NiMeshParticleSystem_Create(void)
     NiMeshParticleSystem_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiMeshParticleSystem_Create
 
 // @f4 0x141c61990
 namespace ns_NiMeshParticleSystem_dtor {
@@ -796,7 +780,6 @@ const NiRTTI* NiMeshParticleSystem::GetRTTI() const
 }   // namespace ns_NiMeshParticleSystem_GetRTTI
 
 // @f4 0x142af2660
-namespace ns_init_NiMeshParticleSystem_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiMeshParticleSystem_ms_RTTI;
@@ -808,4 +791,3 @@ void init_NiMeshParticleSystem_ms_RTTI()
 {
     NiRTTI_ctor(&NiMeshParticleSystem_ms_RTTI, "NiMeshParticleSystem", &NiParticleSystem_ms_RTTI);
 }
-}   // namespace ns_init_NiMeshParticleSystem_ms_RTTI

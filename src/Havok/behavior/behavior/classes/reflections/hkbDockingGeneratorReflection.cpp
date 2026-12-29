@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x141de1b90
-namespace ns_finishLoadedObjecthkbDockingGenerator {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbDockingGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +12,6 @@ void finishLoadedObjecthkbDockingGenerator(void* apThis)
 	if (apThis)
 		hkbDockingGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbDockingGenerator
 
 // @f4 0x141de1bb0
 namespace ns_cleanupLoadedObjecthkbDockingGenerator {
@@ -60,7 +58,6 @@ void* getVtablehkbDockingGenerator()
 }   // namespace ns_getVtablehkbDockingGenerator
 
 // @f4 0x142afb4c0
-namespace ns_init_hkbDockingGenerator_Members {
 extern uint64_t hkbDockingGeneratorBlendTypeEnum;
 extern uint64_t hkbDockingGenerator_Members_3_m_enum;
 extern uint64_t hkbDockingGeneratorDockingFlagBitsEnum;
@@ -71,10 +68,8 @@ void init_hkbDockingGenerator_Members() {
     hkbDockingGenerator_Members_3_m_enum = hkbDockingGeneratorBlendTypeEnum;
     hkbDockingGenerator_Members_4_m_enum = hkbDockingGeneratorDockingFlagBitsEnum;
 }
-}   // namespace ns_init_hkbDockingGenerator_Members
 
 // @f4 0x142afb4e0
-namespace ns_init_hkbDockingGeneratorClass {
 extern unsigned char hkbDockingGeneratorEnums[];
 extern const char hkbDockingGenerator_Default[];
 extern unsigned char hkbDockingGenerator_Members[];
@@ -87,10 +82,8 @@ void init_hkbDockingGeneratorClass()
 {
     hkClass_ctor(hkbDockingGeneratorClass, "hkbDockingGenerator", hkbGeneratorClass, 224, 0, 0, hkbDockingGeneratorEnums, 2, hkbDockingGenerator_Members, 12, hkbDockingGenerator_Default, 0, 0, 1);
 }
-}   // namespace ns_init_hkbDockingGeneratorClass
 
 // @f4 0x142afb560
-namespace ns_init_hkbDockingGeneratorTypeInfo {
 extern const void* hkbDockingGeneratorTypeInfo;
 extern const void* hkbDockingGeneratorTypeInfo_m_scopedName;
 extern void (*hkbDockingGeneratorTypeInfo_m_finishLoadedObjectFunction)();
@@ -113,4 +106,3 @@ void init_hkbDockingGeneratorTypeInfo()
 	hkbDockingGeneratorTypeInfo_m_vtable = pResult;
 	hkbDockingGeneratorTypeInfo_m_size = 0xe0;
 }
-}   // namespace ns_init_hkbDockingGeneratorTypeInfo

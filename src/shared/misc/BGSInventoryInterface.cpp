@@ -215,7 +215,6 @@ void BGSInventoryInterface_GetItemCount(void)
 }   // namespace ns_BGSInventoryInterface_GetItemCount
 
 // @f4 0x1401a3800
-namespace ns_BGSInventoryInterface_GetItemHasExtra {
 extern "C" void* BGSInventoryInterface_RequestInventoryItem(void* self);
 extern "C" bool BGSInventoryItem_HasExtra_uint(void* self, uint32_t arg1, uint32_t arg2);
 
@@ -229,7 +228,6 @@ extern "C" bool BGSInventoryInterface_GetItemHasExtra(void* self, uint32_t arHan
     }
     return false;
 }
-}   // namespace ns_BGSInventoryInterface_GetItemHasExtra
 
 // @f4 0x1401a3850
 namespace ns_BGSInventoryInterface_GetFirstExtra {
@@ -1147,7 +1145,6 @@ int32_t BGSInventoryInterface_lambda_4d59f1ce_operator_call(void *object, void *
 }   // namespace ns_BGSInventoryInterface_lambda_4d59f1ce_operator_call
 
 // @f4 0x1401a4400
-namespace ns_BGSInventoryInterface_lambda_595e6994_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -1160,7 +1157,6 @@ bool BGSInventoryInterface_lambda_595e6994_operator_call(const uint32_t& key, vo
     }
     return false;
 }
-}   // namespace ns_BGSInventoryInterface_lambda_595e6994_operator_call
 
 // @f4 0x1401a4480
 namespace ns_BGSInventoryInterface_lambda_9b51f702_operator_call {
@@ -2057,7 +2053,6 @@ Arg1* BSTArray_BGSInventoryInterface_Agent_BSTArrayHeapAllocator_end(Object* apT
 }   // namespace ns_BSTArray_BGSInventoryInterface_Agent_BSTArrayHeapAllocator_end
 
 // @f4 0x1429aee50
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSInventoryInterface {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSInventoryInterface();
 int atexit_atonexit(void (*callback)());
@@ -2074,7 +2069,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSInv
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSInventoryInterface);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSInventoryInterface
 
 // @f4 0x1429aee80
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSInventoryInterface {
@@ -2185,13 +2179,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSInventor
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSInventoryInterface
 
 // @f4 0x142b59590
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSInventoryInterface {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSInventoryInterface()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSInventoryInterface
 
 // @f4 0x142b595a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSInventoryInterface {

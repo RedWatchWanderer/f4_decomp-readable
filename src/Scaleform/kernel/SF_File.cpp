@@ -459,7 +459,6 @@ int Scaleform_BufferedFile_GetLength(Object* object)
 }   // namespace ns_Scaleform_BufferedFile_GetLength
 
 // @f4 0x14239dcf0
-namespace ns_Scaleform_GetShortFilename {
 const char* Scaleform_GetShortFilename(const char* path)
 {
     uint64_t length = strlen(path);
@@ -472,7 +471,6 @@ const char* Scaleform_GetShortFilename(const char* path)
     }
     return path;
 }
-}   // namespace ns_Scaleform_GetShortFilename
 
 // @f4 0x14239dd30
 namespace ns_Scaleform_BufferedFile_LGetLength {

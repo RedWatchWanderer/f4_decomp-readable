@@ -4401,7 +4401,6 @@ void std_allocator_char_deallocate_GlobalFunc(void*, void* block)
 }   // namespace ns_std_allocator_char_deallocate_GlobalFunc
 
 // @f4 0x1401d2540
-namespace ns_std_allocator_Json_Value_deallocate_GlobalFunc {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4417,7 +4416,6 @@ void std_allocator_Json_Value_deallocate_GlobalFunc(void*, void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_std_allocator_Json_Value_deallocate_GlobalFunc
 
 // @f4 0x1401d2580
 namespace ns_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc {
@@ -5404,7 +5402,6 @@ void init_FixedStrings_strDismemberedLimbName()
 }   // namespace ns_init_FixedStrings_strDismemberedLimbName
 
 // @f4 0x1429b04b0
-namespace ns_init_FixedStrings_strDogNose {
 class BSFixedString;
 
 extern BSFixedString FixedStrings_strDogNose;
@@ -5417,7 +5414,6 @@ void init_FixedStrings_strDogNose()
     BSFixedString_ctor_char(&FixedStrings_strDogNose, "Dogmeat_Nose");
     atexit_atonexit(atexit_FixedStrings_strDogNose);
 }
-}   // namespace ns_init_FixedStrings_strDogNose
 
 // @f4 0x1429b04e0
 namespace ns_init_FixedStrings_strEditorMarker {
@@ -6427,7 +6423,6 @@ void init_FixedStrings_strMovementDirection()
 }   // namespace ns_init_FixedStrings_strMovementDirection
 
 // @f4 0x1429b10b0
-namespace ns_init_FixedStrings_strNifRound {
 class BSFixedString;
 
 extern BSFixedString FixedStrings_strNifRound;
@@ -6440,7 +6435,6 @@ void init_FixedStrings_strNifRound()
     BSFixedString_ctor_char(&FixedStrings_strNifRound, "##NifRound");
     atexit_atonexit(atexit_FixedStrings_strNifRound);
 }
-}   // namespace ns_init_FixedStrings_strNifRound
 
 // @f4 0x1429b10e0
 namespace ns_init_FixedStrings_strObjectActivated {
@@ -7446,7 +7440,6 @@ void init_FixedStrings_strTweenStartEvent()
 }   // namespace ns_init_FixedStrings_strTweenStartEvent
 
 // @f4 0x1429b1cb0
-namespace ns_init_FixedStrings_strUnequip {
 class BSFixedString;
 
 extern BSFixedString FixedStrings_strUnequip;
@@ -7459,7 +7452,6 @@ void init_FixedStrings_strUnequip()
     BSFixedString_ctor_char(&FixedStrings_strUnequip, "Unequip");
     atexit_atonexit(atexit_FixedStrings_strUnequip);
 }
-}   // namespace ns_init_FixedStrings_strUnequip
 
 // @f4 0x1429b1ce0
 namespace ns_init_FixedStrings_strUnpowered {
@@ -8228,14 +8220,12 @@ void atexit_FixedStrings_strBodyMorphOffset() { BSFixedString_dtor(&FixedStrings
 }   // namespace ns_atexit_FixedStrings_strBodyMorphOffset
 
 // @f4 0x142b59e80
-namespace ns_atexit_FixedStrings_strBowBone {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char FixedStrings_strBowBone;
 void BSFixedString_dtor(void *object);
 
 void atexit_FixedStrings_strBowBone() { BSFixedString_dtor(&FixedStrings_strBowBone); }
-}   // namespace ns_atexit_FixedStrings_strBowBone
 
 // @f4 0x142b59e90
 namespace ns_atexit_FixedStrings_strBowZoom {

@@ -8,14 +8,12 @@
 #include "BSSpinLock.h"
 
 // @f4 0x14238e370
-namespace ns_Scaleform_Alg_LowerBound_Hairliner {
 void Scaleform_Alg_LowerBoundSliced_Hairliner(void* apThis, int aiA, void* apB, void* apC, void* apD);
 
 void Scaleform_Alg_LowerBound_Hairliner(void** apThis, void* apA, void* apB)
 {
 	Scaleform_Alg_LowerBoundSliced_Hairliner(apThis, 0, apThis[1], apA, apB);
 }
-}   // namespace ns_Scaleform_Alg_LowerBound_Hairliner
 
 // @f4 0x14238e390
 namespace ns_Scaleform_Alg_LowerBoundSliced_Hairliner {
@@ -301,12 +299,10 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Hairliner_FanEdgeT
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_FanEdgeType_16_Render_Hairliner_2
 
 // @f4 0x14238ff70
-namespace ns_Scaleform_Render_ArrayPaged_operator_index_HorizontalEdgeType {
 // src: REASONED splits the index into a block number and the entry within that block.
 const uint32_t* GetPagedDwordEntryAt20Shift2Stride14(const uint32_t* const* const* fields, size_t index) {
     return fields[4][index >> 2] + (index & 0x3) * 5;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_HorizontalEdgeType
 
 // @f4 0x14238ff90
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_IntersectionType {
@@ -331,7 +327,6 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Hairliner_Intersec
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_IntersectionType
 
 // @f4 0x14238ffb0
-namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_MonoChainType_8_Render_Hairliner_3 {
 extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_Hairliner_MonoChainType_8_Render_Hairliner_3(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint64_t* array = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(rcx) + 0x20);
@@ -343,7 +338,6 @@ extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_Hairliner_MonoCha
 
     return base_val + (static_cast<uint64_t>(offset_bits) << 5);
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_MonoChainType_8_Render_Hairliner_3
 
 // @f4 0x14238ffd0
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_OutVertexType_16_Render_Hairliner {
@@ -383,12 +377,10 @@ Entry12* Scaleform_Render_ArrayPaged_operator_index_Hairliner_OutVertexType_16_R
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_OutVertexType_16_Render_Hairliner_2
 
 // @f4 0x142390010
-namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_PathType {
 void** Scaleform_Render_ArrayPaged_operator_index_Hairliner_PathType(char* apThis, unsigned __int64 auiIndex)
 {
 	return &(*reinterpret_cast<void****>(apThis + 0x20))[auiIndex >> 4][auiIndex & 0xf];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_PathType
 
 // @f4 0x142390030
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_SrcEdgeType {
@@ -413,20 +405,16 @@ Scaleform_Render_ArrayPaged_operator_index_SrcEdgeType_Item* Scaleform_Render_Ar
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_SrcEdgeType
 
 // @f4 0x142390050
-namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_SrcVertexType_16_Render_Hairliner {
 void** Scaleform_Render_ArrayPaged_operator_index_Hairliner_SrcVertexType_16_Render_Hairliner(char* apThis, unsigned __int64 auiIndex)
 {
 	return &(*reinterpret_cast<void****>(apThis + 0x20))[auiIndex >> 4][auiIndex & 0xf];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_SrcVertexType_16_Render_Hairliner
 
 // @f4 0x142390070
-namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_SrcVertexType_16_Render_Hairliner_2 {
 void** Scaleform_Render_ArrayPaged_operator_index_Hairliner_SrcVertexType_16_Render_Hairliner_2(char* apThis, unsigned __int64 auiIndex)
 {
 	return &(*reinterpret_cast<void****>(apThis + 0x20))[auiIndex >> 4][auiIndex & 0xf];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_SrcVertexType_16_Render_Hairliner_2
 
 // @f4 0x142390090
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_TriangleType {

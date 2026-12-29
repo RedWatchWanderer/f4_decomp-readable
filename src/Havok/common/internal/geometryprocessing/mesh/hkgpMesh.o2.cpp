@@ -4,7 +4,6 @@
 #include "BSTArray.h"
 
 // @f4 0x142bfcb20
-namespace ns_atexit_gIConvexOverlapImpl {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char hkgpMesh_IConvexOverlap_vftable;
@@ -14,4 +13,3 @@ void atexit_gIConvexOverlapImpl()
 {
     gIConvexOverlapImpl = &hkgpMesh_IConvexOverlap_vftable;
 }
-}   // namespace ns_atexit_gIConvexOverlapImpl

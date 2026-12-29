@@ -139,7 +139,6 @@ hkBool hkMatrixfNm::isIdentity(hkReal threshold) const
 }   // namespace ns_hkMatrixfNm_isIdentity
 
 // @f4 0x1418c9110
-namespace ns_hkMatrixfNm_setSize {
 extern void hkMatrixfNm_setSize_2(void);
 
 void hkMatrixfNm_setSize(int64_t self,int numRows,int numCols)
@@ -150,7 +149,6 @@ void hkMatrixfNm_setSize(int64_t self,int numRows,int numCols)
   hkMatrixfNm_setSize_2();
   return;
 }
-}   // namespace ns_hkMatrixfNm_setSize
 
 // @f4 0x1418c9230
 namespace ns_hkMatrixfNm_isSymmetric {
@@ -328,7 +326,6 @@ void hkMatrixfNm::add(const hkMatrixfNm& a)
 }   // namespace ns_hkMatrixfNm_add
 
 // @f4 0x1418c94c0
-namespace ns_hkMatrixfNm_setAdd {
 void hkMatrixfNm_add(void*, void*);
 void hkMatrixfNm_operator_assign(void*, void*, void*);
 
@@ -340,7 +337,6 @@ void hkMatrixfNm_setAdd(void* apArg1, void* apArg2, void* apArg3)
     }
     hkMatrixfNm_add(apArg1, apArg3);
 }
-}   // namespace ns_hkMatrixfNm_setAdd
 
 // @f4 0x1418c9500
 namespace ns_hkMatrixfNm_sub {
@@ -378,7 +374,6 @@ void hkMatrixfNm::sub(const hkMatrixfNm& a)
 }   // namespace ns_hkMatrixfNm_sub
 
 // @f4 0x1418c9540
-namespace ns_hkMatrixfNm_setSub {
 void hkMatrixfNm_sub(void*, void*);
 void hkMatrixfNm_operator_assign(void*, void*, void*);
 
@@ -390,7 +385,6 @@ void hkMatrixfNm_setSub(void* apArg1, void* apArg2, void* apArg3)
     }
     hkMatrixfNm_sub(apArg1, apArg3);
 }
-}   // namespace ns_hkMatrixfNm_setSub
 
 // @f4 0x1418c9640
 namespace ns_hkMatrixfNm_getColumn {

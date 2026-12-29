@@ -358,7 +358,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FootIKUtils()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FootIKUtils
 
 // @f4 0x142ab4320
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FootIKUtils {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FootIKUtils();
 
@@ -366,7 +365,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FootIKUtils()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FootIKUtils);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FootIKUtils
 
 // @f4 0x142ab4330
 namespace ns_init_DEG_15_FootIKUtils {
@@ -478,7 +476,6 @@ void InitializeMErrorOutTranslationFixedString()
 }   // namespace ns_init_FootIKUtils_errorOutTranslationNameSC
 
 // @f4 0x142ab4470
-namespace ns_init_bhkConvert_fBS2HkScaleSC_FootIKUtils {
 extern float fHk2BSScaleSC_FootIKUtils;
 extern float fBS2HkScaleSC_FootIKUtils;
 
@@ -487,7 +484,6 @@ void init_bhkConvert_fBS2HkScaleSC_FootIKUtils()
 {
     fBS2HkScaleSC_FootIKUtils = 1.0f / fHk2BSScaleSC_FootIKUtils;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_FootIKUtils
 
 // @f4 0x142ab4490
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_FootIKUtils {
@@ -589,7 +585,6 @@ void init_bhkConvert_vHk2BSScaleSC_FootIKUtils()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_FootIKUtils
 
 // @f4 0x142be8150
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FootIKUtils {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -604,7 +599,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FootIKUtils
 
 // @f4 0x142be81b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FootIKUtils {
@@ -684,14 +678,12 @@ void atexit_FootIKUtils_errorOutTranslationNameSC() { BSFixedString_dtor(&errorO
 }   // namespace ns_atexit_FootIKUtils_errorOutTranslationNameSC
 
 // @f4 0x142be8250
-namespace ns_atexit_FootIKUtils_footIKPlantedGainSC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char footIKPlantedGainSC;
 void BSFixedString_dtor(void *object);
 
 void atexit_FootIKUtils_footIKPlantedGainSC() { BSFixedString_dtor(&footIKPlantedGainSC); }
-}   // namespace ns_atexit_FootIKUtils_footIKPlantedGainSC
 
 // @f4 0x142be8260
 namespace ns_atexit_FootIKUtils_humanoidFootIKDisableNameSC {

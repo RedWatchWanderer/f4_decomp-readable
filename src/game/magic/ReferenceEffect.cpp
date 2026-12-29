@@ -1081,7 +1081,6 @@ extern "C" void ReferenceEffect_ClearController(ReferenceEffect_ClearController_
 }   // namespace ns_ReferenceEffect_ClearController
 
 // @f4 0x140c7c960
-namespace ns_ReferenceEffect_lambda_04bd39df_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -1091,7 +1090,6 @@ bool ReferenceEffect_lambda_04bd39df_operator_call(unsigned int* apValue, void**
 		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_ReferenceEffect_lambda_04bd39df_operator_call
 
 // @f4 0x140c7c9e0
 namespace ns_ReferenceEffect_lambda_e572e500_operator_call {
@@ -1371,14 +1369,12 @@ unsigned int ReferenceEffect_GetType(const ReferenceEffect*)
 }   // namespace ns_ReferenceEffect_GetType
 
 // @f4 0x140c7cde0
-namespace ns_ReferenceEffect_Init {
 class ReferenceEffect;
 
 bool ReferenceEffect_Init(const ReferenceEffect*)
 {
     return false;
 }
-}   // namespace ns_ReferenceEffect_Init
 
 // @f4 0x140c7cdf0
 namespace ns_ReferenceEffect_QOwnController {
@@ -1513,7 +1509,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ReferenceEffect(
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ReferenceEffect
 
 // @f4 0x142a97d40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1522,7 +1517,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffect()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffect
 
 // @f4 0x142a97d50
 namespace ns_init_ReferenceEffect_ms_RTTI {
@@ -1608,7 +1602,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ReferenceEffect()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ReferenceEffect
 
 // @f4 0x142a97e10
-namespace ns_init_Movement_Constants_fSmallAngleS_ReferenceEffect {
 extern float DEG_1_ReferenceEffect;
 extern float fSmallAngleS_ReferenceEffect;
 
@@ -1616,7 +1609,6 @@ void init_Movement_Constants_fSmallAngleS_ReferenceEffect()
 {
     fSmallAngleS_ReferenceEffect = DEG_1_ReferenceEffect;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_ReferenceEffect
 
 // @f4 0x142a97e30
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ReferenceEffect {
@@ -1710,13 +1702,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Refer
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ReferenceEffect
 
 // @f4 0x142bd5d60
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffect
 
 // @f4 0x142bd5d70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ReferenceEffect {

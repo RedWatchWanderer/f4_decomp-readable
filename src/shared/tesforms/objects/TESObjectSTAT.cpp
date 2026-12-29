@@ -758,7 +758,6 @@ bool TESObjectSTAT_lambda_27d86ce5_helper_func_cdecl(ManagedObject* const& objec
 }   // namespace ns_TESObjectSTAT_lambda_27d86ce5_helper_func_cdecl
 
 // @f4 0x140346bb0
-namespace ns_TESObjectSTAT_lambda_cdbfddc7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -767,7 +766,6 @@ bool TESObjectSTAT_lambda_cdbfddc7_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_TESObjectSTAT_lambda_cdbfddc7_operator_call
 
 // @f4 0x140346bd0
 namespace ns_TESObjectSTAT_lambda_cdbfddc7_helper_func_cdecl {
@@ -1042,12 +1040,10 @@ float TESObjectSTAT_QLeafFrequency(Obj* self) { return self->m_value; }
 }   // namespace ns_TESObjectSTAT_QLeafFrequency
 
 // @f4 0x140346f90
-namespace ns_BSLeafAnimNode_SetFrequency {
 void BSLeafAnimNode_SetFrequency(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x1c8) = value;
 }
-}   // namespace ns_BSLeafAnimNode_SetFrequency
 
 // @f4 0x140346fa0
 namespace ns_BSLeafAnimNode_SetReferenceAmplitude {

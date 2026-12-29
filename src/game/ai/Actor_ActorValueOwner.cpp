@@ -1014,7 +1014,6 @@ extern "C" float Actor_GetModifier(void* self, int index, void* arg)
 }   // namespace ns_Actor_GetModifier
 
 // @f4 0x140df7450
-namespace ns_Actor_GetModifiers {
 char* Actor_GetLocalModifiers();
 void ActorValueStorage_GetModifiers(char*, char*);
 
@@ -1026,7 +1025,6 @@ void Actor_GetModifiers(char* self, char* arInfo)
         ActorValueStorage_GetModifiers((self + 0x338), arInfo);
     }
 }
-}   // namespace ns_Actor_GetModifiers
 
 // @f4 0x140df7490
 namespace ns_Actor_AddModifiers {
@@ -2254,7 +2252,6 @@ float Actor::GetActorValueUncached(const ActorValueInfo& arInfo) const
 }   // namespace ns_Actor_GetActorValueUncached
 
 // @f4 0x140df9000
-namespace ns_Actor_SetCachedActorValueDirty {
 uint64_t CachedValues_SetPermanentActorValueDirty(uint64_t, uint64_t);
 uint64_t CachedValues_SetActorValueDirty(uint64_t);
 
@@ -2277,7 +2274,6 @@ void Actor_SetCachedActorValueDirty(uint64_t self, uint64_t arInfo)
         }
     }
 }
-}   // namespace ns_Actor_SetCachedActorValueDirty
 
 // @f4 0x140df9070
 namespace ns_Actor_GetUncachedPermanentActorValue {
@@ -3664,7 +3660,6 @@ uint32_t Actor_ActorValueOwner_lambda_2af2606a_operator_call(uint64_t self, uint
 }   // namespace ns_Actor_ActorValueOwner_lambda_2af2606a_operator_call
 
 // @f4 0x140dfa260
-namespace ns_Actor_ActorValueOwner_lambda_af428bcd_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -3674,7 +3669,6 @@ bool Actor_ActorValueOwner_lambda_af428bcd_operator_call(unsigned int* apValue, 
 		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_Actor_ActorValueOwner_lambda_af428bcd_operator_call
 
 // @f4 0x140dfa2e0
 namespace ns_Actor_ActorValueOwner_lambda_22a3eb46_operator_call {
@@ -3788,7 +3782,6 @@ bool Actor_ActorValueOwner_lambda_3d4dee58_operator_call(void* context, ManagedO
 }   // namespace ns_Actor_ActorValueOwner_lambda_3d4dee58_operator_call
 
 // @f4 0x140dfa580
-namespace ns_Actor_ActorValueOwner_lambda_3d4dee58_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3805,7 +3798,6 @@ bool Actor_ActorValueOwner_lambda_3d4dee58_helper_func_cdecl(ManagedObject* cons
     }
     return true;
 }
-}   // namespace ns_Actor_ActorValueOwner_lambda_3d4dee58_helper_func_cdecl
 
 // @f4 0x140dfa650
 namespace ns_Actor_ActorValueOwner_lambda_178637ea_operator_call {
@@ -6007,14 +5999,12 @@ uint64_t ReadSharedQwordSlot2C0() {
 }   // namespace ns_ActorValue_QRADS_RATE_MULT
 
 // @f4 0x140dfc3a0
-namespace ns_ActorValue_QRAD_HEALTH_MAX {
 extern const uint64_t* BSTSingletonImplicit_ActorValue_QInstance();
 
 // src: REASONED reads the requested slot from the shared object.
 uint64_t ReadSharedQwordSlot1C8() {
     return BSTSingletonImplicit_ActorValue_QInstance()[57];
 }
-}   // namespace ns_ActorValue_QRAD_HEALTH_MAX
 
 // @f4 0x140dfc3c0
 namespace ns_ActorValue_QRESTORE_FATIGUE_RATE {
@@ -6295,7 +6285,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_ActorVa
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_ActorValueOwner
 
 // @f4 0x142aa6a70
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_ActorValueOwner {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_ActorValueOwner();
 void atexit_atonexit(void (*cleanup)());
 
@@ -6304,7 +6293,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_ActorVal
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_ActorValueOwner);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_ActorValueOwner
 
 // @f4 0x142aa6a80
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor_ActorValueOwner {
@@ -6389,7 +6377,6 @@ float init_bhkConvert_fBS2HkScaleSC_Actor_ActorValueOwner()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Actor_ActorValueOwner
 
 // @f4 0x142aa6b80
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Actor_ActorValueOwner {
 extern float DEG_15_Actor_ActorValueOwner;
 extern float fMaxAngleToConsiderForwardC_Actor_ActorValueOwner;
 
@@ -6397,7 +6384,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_Actor_ActorValueOwner()
 {
     fMaxAngleToConsiderForwardC_Actor_ActorValueOwner = DEG_15_Actor_ActorValueOwner;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Actor_ActorValueOwner
 
 // @f4 0x142aa6ba0
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_Actor_ActorValueOwner {
@@ -6490,13 +6476,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_Actor
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_ActorValueOwner
 
 // @f4 0x142bde830
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_ActorValueOwner {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_ActorValueOwner()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_ActorValueOwner
 
 // @f4 0x142bde840
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor_ActorValueOwner {

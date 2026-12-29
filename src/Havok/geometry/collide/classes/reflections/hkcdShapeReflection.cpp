@@ -8,7 +8,6 @@
 #include <stdint.h>
 
 // @f4 0x141de9f80
-namespace ns_finishLoadedObjecthkcdShape {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkcdShape_ctor(void* apThis);
@@ -18,7 +17,6 @@ void finishLoadedObjecthkcdShape(void* apThis)
 	if (apThis)
 		hkcdShape_ctor(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkcdShape
 
 // @f4 0x141de9fa0
 namespace ns_cleanupLoadedObjecthkcdShape {
@@ -65,25 +63,19 @@ void* getVtablehkcdShape()
 }   // namespace ns_getVtablehkcdShape
 
 // @f4 0x141de9fd0
-namespace ns_cleanupLoadedObjecthkcdShapeDispatchType {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdShapeDispatchType() {
 }
-}   // namespace ns_cleanupLoadedObjecthkcdShapeDispatchType
 
 // @f4 0x141de9fe0
-namespace ns_cleanupLoadedObjecthkcdShapeInfoCodecType {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdShapeInfoCodecType() {
 }
-}   // namespace ns_cleanupLoadedObjecthkcdShapeInfoCodecType
 
 // @f4 0x141de9ff0
-namespace ns_cleanupLoadedObjecthkcdShapeType {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdShapeType() {
 }
-}   // namespace ns_cleanupLoadedObjecthkcdShapeType
 
 // @f4 0x141dea000
 namespace ns_hkcdShape_operator_new {
@@ -99,7 +91,6 @@ void * hkcdShape::operator new(unsigned __int64, void * arg1)
 }   // namespace ns_hkcdShape_operator_new
 
 // @f4 0x142b01c90
-namespace ns_init_hkcdShapeClass {
 extern unsigned char hkcdShapeClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkcdShapeClass[];
@@ -110,10 +101,8 @@ void init_hkcdShapeClass()
 {
     hkClass_ctor(hkcdShapeClass, "hkcdShape", hkReferencedObjectClass_2, 24, 0, 0, 0, 0, hkcdShapeClass_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdShapeClass
 
 // @f4 0x142b01d00
-namespace ns_init_hkcdShapeClass_Members {
 extern uint64_t hkcdShapeDispatchTypeShapeDispatchTypeEnumEnum;
 extern uint64_t hkcdShapeClass_Members_1_m_enum;
 extern uint64_t hkcdShapeInfoCodecTypeShapeInfoCodecTypeEnumEnum;
@@ -124,10 +113,8 @@ void init_hkcdShapeClass_Members() {
     hkcdShapeClass_Members_1_m_enum = hkcdShapeDispatchTypeShapeDispatchTypeEnumEnum;
     hkcdShapeClass_Members_3_m_enum = hkcdShapeInfoCodecTypeShapeInfoCodecTypeEnumEnum;
 }
-}   // namespace ns_init_hkcdShapeClass_Members
 
 // @f4 0x142b01d20
-namespace ns_init_hkcdShapeDispatchTypeClass {
 extern char hkcdShapeDispatchTypeEnums[];
 extern char hkcdShapeDispatchTypeClass[];
 void hkClass_ctor(void* klass, const char* name, void* parent, int size, void* interfaces, int numInterfaces, void* enums, int numEnums, void* members, int numMembers, void* defaults, void* attributes, uint32_t flags, uint32_t version);
@@ -137,10 +124,8 @@ void init_hkcdShapeDispatchTypeClass()
 {
     hkClass_ctor(hkcdShapeDispatchTypeClass, "hkcdShapeDispatchType", 0, 1, 0, 0, hkcdShapeDispatchTypeEnums, 1, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdShapeDispatchTypeClass
 
 // @f4 0x142b01d80
-namespace ns_init_hkcdShapeInfoCodecTypeClass {
 extern char hkcdShapeInfoCodecTypeEnums[];
 extern char hkcdShapeInfoCodecTypeClass[];
 void hkClass_ctor(void* klass, const char* name, void* parent, int size, void* interfaces, int numInterfaces, void* enums, int numEnums, void* members, int numMembers, void* defaults, void* attributes, uint32_t flags, uint32_t version);
@@ -150,10 +135,8 @@ void init_hkcdShapeInfoCodecTypeClass()
 {
     hkClass_ctor(hkcdShapeInfoCodecTypeClass, "hkcdShapeInfoCodecType", 0, 1, 0, 0, hkcdShapeInfoCodecTypeEnums, 1, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdShapeInfoCodecTypeClass
 
 // @f4 0x142b01de0
-namespace ns_init_hkcdShapeTypeClass {
 extern char hkcdShapeTypeEnums[];
 extern char hkcdShapeTypeClass[];
 void hkClass_ctor(void* klass, const char* name, void* parent, int size, void* interfaces, int numInterfaces, void* enums, int numEnums, void* members, int numMembers, void* defaults, void* attributes, uint32_t flags, uint32_t version);
@@ -163,10 +146,8 @@ void init_hkcdShapeTypeClass()
 {
     hkClass_ctor(hkcdShapeTypeClass, "hkcdShapeType", 0, 1, 0, 0, hkcdShapeTypeEnums, 1, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdShapeTypeClass
 
 // @f4 0x142b01e40
-namespace ns_init_hkcdShapeTypeInfo {
 extern const char* hkcdShapeTypeInfo;
 extern const char* hkcdShapeTypeInfo_m_scopedName;
 extern void* hkcdShapeTypeInfo_m_finishLoadedObjectFunction;
@@ -187,4 +168,3 @@ void init_hkcdShapeTypeInfo()
 	hkcdShapeTypeInfo_m_vtable = pType;
 	hkcdShapeTypeInfo_m_size = 0x18;
 }
-}   // namespace ns_init_hkcdShapeTypeInfo

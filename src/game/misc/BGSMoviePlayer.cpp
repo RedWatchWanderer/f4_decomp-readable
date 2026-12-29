@@ -72,7 +72,6 @@ void BGSMoviePlayer_MuteAudio()
 }   // namespace ns_BGSMoviePlayer_MuteAudio
 
 // @f4 0x140d1d4c0
-namespace ns_BGSMoviePlayer_UnmuteAudio {
 extern int uMovieFadeGameAudioMS_uValue_str;
 void TESAudio_PauseUnpauseAllAudio(int, int);
 
@@ -80,7 +79,6 @@ void BGSMoviePlayer_UnmuteAudio()
 {
     TESAudio_PauseUnpauseAllAudio(0, uMovieFadeGameAudioMS_uValue_str);
 }
-}   // namespace ns_BGSMoviePlayer_UnmuteAudio
 
 // @f4 0x140d1d4e0
 namespace ns_BGSMoviePlayer_PauseMusic {
@@ -137,14 +135,12 @@ void* BGSMoviePlayer_LockRenderer(void) {
 }   // namespace ns_BGSMoviePlayer_LockRenderer
 
 // @f4 0x140d1d580
-namespace ns_BGSMoviePlayer_UnlockRenderer {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_Unlock(void*);
 
 void* BGSMoviePlayer_UnlockRenderer(void) {
     return BSGraphics_Renderer_Unlock(&BSGraphics_gRenderer);
 }
-}   // namespace ns_BGSMoviePlayer_UnlockRenderer
 
 // @f4 0x140d1d5a0
 namespace ns_BGSMoviePlayer_GetScreenWidth {
@@ -244,7 +240,6 @@ Object* Object::MovieResource_ctor(void* pointer, uint32_t value)
 }   // namespace ns_MovieResource_ctor
 
 // @f4 0x140d1d630
-namespace ns_BGSMoviePlayer_scalar_deleting_dtor {
 void MoviePlayer_Shutdown(void* object);
 extern const void* const BGSMoviePlayer_vftable[];
 void MoviePlayer_dtor(void* object);
@@ -266,7 +261,6 @@ void* DeleteBGSMoviePlayer(void* object, uint32_t flags) {
     }
     return object;
 }
-}   // namespace ns_BGSMoviePlayer_scalar_deleting_dtor
 
 // @f4 0x140d1d6a0
 namespace ns_BGSMoviePlayer_ResumeAudioThread {
@@ -313,7 +307,6 @@ void InitINISetting_sIntroMovie_General()
 }   // namespace ns_init_BGSMoviePlayer_sIntroMovie
 
 // @f4 0x142a9e8d0
-namespace ns_init_BGSMoviePlayer_sIntroSequence {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -334,7 +327,6 @@ void InitINISetting_sIntroSequence_General()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_BGSMoviePlayer_sIntroSequence);
 }
-}   // namespace ns_init_BGSMoviePlayer_sIntroSequence
 
 // @f4 0x142bd9080
 namespace ns_atexit_BGSMoviePlayer_fChancesToPlayAlternateIntro {

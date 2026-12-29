@@ -269,12 +269,10 @@ void cleanupLoadedObjecthkpLinMotorConstraintAtom()
 }   // namespace ns_cleanupLoadedObjecthkpLinMotorConstraintAtom
 
 // @f4 0x141df3a30
-namespace ns_finishLoadedObjecthkpLinSoftConstraintAtom {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpLinSoftConstraintAtom()
 {
 }
-}   // namespace ns_finishLoadedObjecthkpLinSoftConstraintAtom
 
 // @f4 0x141df3a40
 namespace ns_cleanupLoadedObjecthkpLinSoftConstraintAtom {
@@ -541,13 +539,11 @@ void* hkpAngConstraintAtom_operator_new(void* object, void* value)
 }   // namespace ns_hkpAngConstraintAtom_operator_new
 
 // @f4 0x141df3c50
-namespace ns_hkpAngFrictionConstraintAtom_operator_new {
 // Returns its second argument unchanged.
 void* hkpAngFrictionConstraintAtom_operator_new(void* object, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpAngFrictionConstraintAtom_operator_new
 
 // @f4 0x141df3c60
 namespace ns_hkpAngLimitConstraintAtom_operator_new {
@@ -858,7 +854,6 @@ void init_hkpAngMotorConstraintAtomClass()
 }   // namespace ns_init_hkpAngMotorConstraintAtomClass
 
 // @f4 0x142b09b50
-namespace ns_init_hkpBallSocketConstraintAtomClass {
 extern unsigned char hkpBallSocketConstraintAtom_Default[];
 extern unsigned char hkpBallSocketConstraintAtom_Members[];
 extern unsigned char hkpBallSocketConstraintAtomClass[];
@@ -870,7 +865,6 @@ void init_hkpBallSocketConstraintAtomClass()
 {
     hkClass_ctor(hkpBallSocketConstraintAtomClass, "hkpBallSocketConstraintAtom", hkpConstraintAtomClass, 16, 0, 0, 0, 0, hkpBallSocketConstraintAtom_Members, 6, hkpBallSocketConstraintAtom_Default, 0, 0, 5);
 }
-}   // namespace ns_init_hkpBallSocketConstraintAtomClass
 
 // @f4 0x142b09bc0
 namespace ns_init_hkpCogWheelConstraintAtomClass {

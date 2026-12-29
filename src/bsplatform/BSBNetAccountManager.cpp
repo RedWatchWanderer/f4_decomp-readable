@@ -3876,7 +3876,6 @@ CallbackBind* CallbackBind::Clone() {
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bool_BSBNetAccountManager_2
 
 // @f4 0x1425b9bd0
-namespace ns_QuickSort_BSPlatform {
 uint32_t ArrayPartitionRecursive_BSPlatform(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_BSPlatform(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -3895,7 +3894,6 @@ void QuickSort_BSPlatform(CountedList* list, void* key) {
         }
     }
 }
-}   // namespace ns_QuickSort_BSPlatform
 
 // @f4 0x1425b9c50
 namespace ns_bnet_UniquePtr_StaticCast_bnet_std_BSBNetAccountManager {
@@ -9619,7 +9617,6 @@ template class Callback<UniquePtr<AccountResult>, AccountAuthenticationStatus>;
 }   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_AccountResult
 
 // @f4 0x1425bf0f0
-namespace ns_bnet_CallbackBind_scalar_deleting_dtor_bool {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -9642,7 +9639,6 @@ void* bnet_CallbackBind_scalar_deleting_dtor_bool(void** self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_bool
 
 // @f4 0x1425bf140
 namespace ns_std_Func_base_scalar_deleting_dtor_BSEntitlement {
@@ -11684,13 +11680,11 @@ void* bnet_Callback_GetOperationId_AccountResult(void** block)
 }   // namespace ns_bnet_Callback_GetOperationId_AccountResult
 
 // @f4 0x1425c0c70
-namespace ns_bnet_Callback_bool_bnet_HttpResponseInfo_GetOperationId {
 // Answers the block's secondary link.
 void* bnet_Callback_bool_bnet_HttpResponseInfo_GetOperationId(void** block)
 {
     return block[1];
 }
-}   // namespace ns_bnet_Callback_bool_bnet_HttpResponseInfo_GetOperationId
 
 // @f4 0x1425c0c80
 namespace ns_bnet_detail_Optional_bnet_Country_GetRefData_BSBNetAccountManager {
@@ -13647,12 +13641,10 @@ void* std_tuple_Get_rest_BSPlatform_BSBNetAccountManager_Ph_BSBNetAccountManager
 }   // namespace ns_std_tuple_Get_rest_BSPlatform_BSBNetAccountManager_Ph_BSBNetAccountManager
 
 // @f4 0x1425c1c90
-namespace ns_std_tuple_Get_rest_BSPlatform_BSBNetAccountManager_Ph_BSBNetAccountManager_2 {
 void* std_tuple_Get_rest_BSPlatform_BSBNetAccountManager_Ph_BSBNetAccountManager_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_BSPlatform_BSBNetAccountManager_Ph_BSBNetAccountManager_2
 
 // @f4 0x1425c1ca0
 namespace ns_std_tuple_Get_rest_BSPlatform_BSBNetAccountManager_Ph_BSBNetAccountManager_3 {
@@ -13779,12 +13771,10 @@ void* std_tuple_Get_rest_Ph_2_3_BSBNetAccountManager_3(void* value)
 }   // namespace ns_std_tuple_Get_rest_Ph_2_3_BSBNetAccountManager_3
 
 // @f4 0x1425c1d90
-namespace ns_std_tuple_Get_rest_Ph_2_3_BSBNetAccountManager_4 {
 void* std_tuple_Get_rest_Ph_2_3_BSBNetAccountManager_4(void* value)
 {
     return value;
 }
-}   // namespace ns_std_tuple_Get_rest_Ph_2_3_BSBNetAccountManager_4
 
 // @f4 0x1425c1da0
 namespace ns_std_tuple_Get_rest_Ph_3_BSPlatform_BSBNetAccountManager {

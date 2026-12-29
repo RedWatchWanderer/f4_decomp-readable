@@ -40,7 +40,6 @@ Object* hkVertexFormat_ctor_hkMeshVertexBuffer(Object* object)
 }   // namespace ns_hkVertexFormat_ctor_hkMeshVertexBuffer
 
 // @f4 0x141ac7a10
-namespace ns_hkVertexFormat_ctor_hkMeshVertexBuffer_2 {
 void hkVertexFormat_set(void* apThis);
 
 void* hkVertexFormat_ctor_hkMeshVertexBuffer_2(void* apThis)
@@ -48,7 +47,6 @@ void* hkVertexFormat_ctor_hkMeshVertexBuffer_2(void* apThis)
 	hkVertexFormat_set(apThis);
 	return apThis;
 }
-}   // namespace ns_hkVertexFormat_ctor_hkMeshVertexBuffer_2
 
 // @f4 0x141ac7a30
 namespace ns_hkVertexFormat_operator_eq {
@@ -99,7 +97,6 @@ bool hkVertexFormat::operator==(const hkVertexFormat& rhs) const
 }   // namespace ns_hkVertexFormat_operator_eq
 
 // @f4 0x141ac7aa0
-namespace ns_hkVertexFormat_set {
 extern "C" void hkVertexFormat_set(void* dst, void* src)
 {
     uint8_t* d = reinterpret_cast<uint8_t*>(dst);
@@ -114,10 +111,8 @@ extern "C" void hkVertexFormat_set(void* dst, void* src)
         } while (--count);
     }
 }
-}   // namespace ns_hkVertexFormat_set
 
 // @f4 0x141ac7ae0
-namespace ns_hkVertexFormat_operator_assign {
 void hkVertexFormat_set();
 
 void hkVertexFormat_operator_assign(void)
@@ -125,7 +120,6 @@ void hkVertexFormat_operator_assign(void)
     hkVertexFormat_set();
     return;
 }
-}   // namespace ns_hkVertexFormat_operator_assign
 
 // @f4 0x141ac7af0
 namespace ns_hkVertexFormat_makeCanonicalOrder {
@@ -317,7 +311,6 @@ extern "C" void hkVertexFormat_addElement(Cls* self, uint8_t* data)
 }   // namespace ns_hkVertexFormat_addElement_Element
 
 // @f4 0x141ac7cf0
-namespace ns_hkVertexFormat_calculateSharingType {
 extern "C" int32_t hkVertexFormat_calculateSharingType(uint8_t* self)
 {
     int32_t count = *reinterpret_cast<int32_t*>(self + 0x100);
@@ -339,7 +332,6 @@ extern "C" int32_t hkVertexFormat_calculateSharingType(uint8_t* self)
     }
     return result;
 }
-}   // namespace ns_hkVertexFormat_calculateSharingType
 
 // @f4 0x141ac7d30
 namespace ns_hkMeshVertexBuffer_LockedVertices_findBufferIndex {

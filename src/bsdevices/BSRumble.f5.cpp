@@ -24,7 +24,6 @@ void RegisterINISetting() {
 }   // namespace ns_init_fBigVibrationFactor
 
 // @f4 0x142aed200
-namespace ns_init_fSmallVibrationFactor {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -42,4 +41,3 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_fSmallVibrationFactor);
 }
-}   // namespace ns_init_fSmallVibrationFactor

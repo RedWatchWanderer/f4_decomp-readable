@@ -1010,7 +1010,6 @@ ConcreteFormFactory<TESLevSpell, 85>* ConcreteObjectFormFactory_TESLevSpell_85_2
 #pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
 
 // @f4 0x14031f680
-namespace ns_TESLevSpell_scalar_deleting_dtor {
 extern "C" void* TESLevSpell_vftable_TESBoundObject;
 extern "C" void* TESLevSpell_vftable_TESLeveledList;
 extern "C" void TESForm_ClearData(void* self);
@@ -1037,7 +1036,6 @@ extern "C" void* TESLevSpell_scalar_deleting_dtor(void* self, uint32_t flags)
     }
     return p;
 }
-}   // namespace ns_TESLevSpell_scalar_deleting_dtor
 
 // @f4 0x14031f710
 namespace ns_BSSimpleList_SpellItem_AddHead {
@@ -1287,7 +1285,6 @@ void init_DEG_1_TESLevSpell()
 }   // namespace ns_init_DEG_1_TESLevSpell
 
 // @f4 0x1429c4110
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESLevSpell {
 extern unsigned char EmptyIdentifierSC_TESLevSpell[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1295,7 +1292,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESLevSpell()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESLevSpell, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESLevSpell
 
 // @f4 0x1429c4120
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESLevSpell {
@@ -1393,7 +1389,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESLevSpell()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESLevSpell
 
 // @f4 0x142b64250
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLevSpell {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1408,4 +1403,3 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLevSpell

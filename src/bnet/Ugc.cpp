@@ -3335,7 +3335,6 @@ bnet::AsyncOperationProxy bnet_Ugc_UploadPreview(void* a, unsigned long long b, 
 }   // namespace ns_bnet_Ugc_UploadPreview
 
 // @f4 0x14262cb30
-namespace ns_bnet_Ugc_CreationClubAuthorData_scalar_deleting_dtor {
 void bnet_Ugc_CreationClubAuthorData_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -3348,7 +3347,6 @@ void* bnet_Ugc_CreationClubAuthorData_scalar_deleting_dtor(void* apArg1, int apA
     }
     return apArg1;
 }
-}   // namespace ns_bnet_Ugc_CreationClubAuthorData_scalar_deleting_dtor
 
 // @f4 0x142633e80
 namespace ns_bnet_Ugc_ListPlatformsRequest_scalar_deleting_dtor {

@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141df2130
-namespace ns_finishLoadedObjectBSRandomAlarmModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSRandomAlarmModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -12,7 +11,6 @@ void finishLoadedObjectBSRandomAlarmModifier(void* apThis)
 	if (apThis)
 		BSRandomAlarmModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSRandomAlarmModifier
 
 // @f4 0x141df2150
 namespace ns_cleanupLoadedObjectBSRandomAlarmModifier {
@@ -63,7 +61,6 @@ void* getVtableBSRandomAlarmModifier()
 }   // namespace ns_getVtableBSRandomAlarmModifier
 
 // @f4 0x142b08400
-namespace ns_init_BSRandomAlarmModifierClass {
 extern unsigned char BSRandomAlarmModifier_Members[];
 extern unsigned char BSRandomAlarmModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -75,10 +72,8 @@ void init_BSRandomAlarmModifierClass()
 {
     hkClass_ctor(BSRandomAlarmModifierClass, "BSRandomAlarmModifier", hkbModifierClass, 120, 0, 0, 0, 0, BSRandomAlarmModifier_Members, 5, BSRandomAlarmModifier_Default, 0, 0, 0);
 }
-}   // namespace ns_init_BSRandomAlarmModifierClass
 
 // @f4 0x142b08470
-namespace ns_init_BSRandomAlarmModifierTypeInfo {
 extern const void* BSRandomAlarmModifierTypeInfo;
 extern const void* BSRandomAlarmModifierTypeInfo_m_scopedName;
 extern void (*BSRandomAlarmModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -101,4 +96,3 @@ void init_BSRandomAlarmModifierTypeInfo()
 	BSRandomAlarmModifierTypeInfo_m_vtable = pResult;
 	BSRandomAlarmModifierTypeInfo_m_size = 0x78;
 }
-}   // namespace ns_init_BSRandomAlarmModifierTypeInfo

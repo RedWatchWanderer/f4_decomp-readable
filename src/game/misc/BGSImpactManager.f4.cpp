@@ -931,11 +931,9 @@ SettingT<INISettingCollection> iCollisionSoundTimeDelta("iCollisionSoundTimeDelt
 }   // namespace ns_init_iCollisionSoundTimeDelta
 
 // @f4 0x142bd9000
-namespace ns_atexit_fCollisionSoundHeavyThreshold {
 // src: PC_PDB_2019 0x142a9e670: fCollisionSoundHeavyThreshold. One definition, two functions: its dynamic initializer 0x142a9e670 and its atexit
 // destructor 0x142bd9000.
 SettingT<INISettingCollection> fCollisionSoundHeavyThreshold("fCollisionSoundHeavyThreshold:Audio", 200.0f);
-}   // namespace ns_atexit_fCollisionSoundHeavyThreshold
 
 // @f4 0x142bd9040
 namespace ns_atexit_iCollisionSoundTimeDelta {

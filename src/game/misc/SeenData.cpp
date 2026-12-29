@@ -417,7 +417,6 @@ void* SeenData::SeenData_scalar_deleting_dtor(unsigned int flags)
 }   // namespace ns_SeenData_scalar_deleting_dtor
 
 // @f4 0x142aa3b20
-namespace ns_init_SeenData_fPosSize {
 extern float CELL_WIDTH_FLOAT;
 extern float real_3d800000;
 extern float SeenData_fPosSize;
@@ -426,4 +425,3 @@ void init_SeenData_fPosSize()
 {
 	SeenData_fPosSize = real_3d800000 * CELL_WIDTH_FLOAT;
 }
-}   // namespace ns_init_SeenData_fPosSize

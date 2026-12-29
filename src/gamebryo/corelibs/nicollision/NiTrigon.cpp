@@ -44,7 +44,6 @@ TrianglePoint Triangle::GetNormal() const
 }   // namespace ns_NiTrigon_GetNormal
 
 // @f4 0x141bfeee0
-namespace ns_NiTrigon_LoadBinary {
 extern "C" void NiPoint3_LoadBinary(void* self, void* src);
 
 extern "C" void NiTrigon_LoadBinary(void* self, void* src)
@@ -54,10 +53,8 @@ extern "C" void NiTrigon_LoadBinary(void* self, void* src)
     NiPoint3_LoadBinary(p + 0xC, src);
     NiPoint3_LoadBinary(p + 0x18, src);
 }
-}   // namespace ns_NiTrigon_LoadBinary
 
 // @f4 0x141bfef20
-namespace ns_NiTrigon_SaveBinary {
 extern "C" void NiPoint3_SaveBinary(void* self, void* src);
 
 extern "C" void NiTrigon_SaveBinary(void* self, void* src)
@@ -67,4 +64,3 @@ extern "C" void NiTrigon_SaveBinary(void* self, void* src)
     NiPoint3_SaveBinary(p + 0xC, src);
     NiPoint3_SaveBinary(p + 0x18, src);
 }
-}   // namespace ns_NiTrigon_SaveBinary

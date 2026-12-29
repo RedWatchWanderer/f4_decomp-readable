@@ -183,11 +183,9 @@ SettingT<INISettingCollection> fPAEffectColorB("fPAEffectColorB:Pipboy", 0.41f);
 }   // namespace ns_init_fPAEffectColorB
 
 // @f4 0x142c0b320
-namespace ns_atexit_fPAEffectColorB {
 // src: PC_PDB_2019 0x142b4eb10: fPAEffectColorB. One definition, two functions: its dynamic initializer 0x142b4eb10 and its atexit
 // destructor 0x142c0b320.
 SettingT<INISettingCollection> fPAEffectColorB("fPAEffectColorB:Pipboy", 0.41f);
-}   // namespace ns_atexit_fPAEffectColorB
 
 // @f4 0x142c0b360
 namespace ns_atexit_fPAEffectColorG {
@@ -197,11 +195,9 @@ SettingT<INISettingCollection> fPAEffectColorG("fPAEffectColorG:Pipboy", 0.82f);
 }   // namespace ns_atexit_fPAEffectColorG
 
 // @f4 0x142c0b3e0
-namespace ns_atexit_fPipboyEffectColorB {
 // src: PC_PDB_2019 0x142b4ec60: fPipboyEffectColorB. One definition, two functions: its dynamic initializer 0x142b4ec60 and its atexit
 // destructor 0x142c0b3e0.
 SettingT<INIPrefSettingCollection> fPipboyEffectColorB("fPipboyEffectColorB:Pipboy", 0.09f);
-}   // namespace ns_atexit_fPipboyEffectColorB
 
 // @f4 0x142c0b420
 namespace ns_atexit_fPipboyEffectColorG {
@@ -211,8 +207,6 @@ SettingT<INIPrefSettingCollection> fPipboyEffectColorG("fPipboyEffectColorG:Pipb
 }   // namespace ns_atexit_fPipboyEffectColorG
 
 // @f4 0x142c0b460
-namespace ns_atexit_fPipboyEffectColorR {
 // src: PC_PDB_2019 0x142b4ed40: fPipboyEffectColorR. One definition, two functions: its dynamic initializer 0x142b4ed40 and its atexit
 // destructor 0x142c0b460.
 SettingT<INIPrefSettingCollection> fPipboyEffectColorR("fPipboyEffectColorR:Pipboy", 0.08f);
-}   // namespace ns_atexit_fPipboyEffectColorR

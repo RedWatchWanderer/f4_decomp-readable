@@ -16,7 +16,6 @@
 #include "shared/Vector3.h"
 
 // @f4 0x1428a6e10
-namespace ns_Umbra_CameraTransform_ctor {
 extern "C" void Umbra_ImpCameraTransform_operator_assign(void* dst, void* src);
 
 extern "C" void* Umbra_CameraTransform_ctor(void* self, void* src)
@@ -35,7 +34,6 @@ extern "C" void* Umbra_CameraTransform_ctor(void* self, void* src)
     Umbra_ImpCameraTransform_operator_assign(alignedDst, alignedSrc);
     return dst;
 }
-}   // namespace ns_Umbra_CameraTransform_ctor
 
 // @f4 0x1428a6e50
 namespace ns_Umbra_CameraTransform_ctor_Frustum {
@@ -228,7 +226,6 @@ CameraTransform::CameraTransform()
 }   // namespace ns_Umbra_CameraTransform_ctor_2
 
 // @f4 0x1428a8b10
-namespace ns_Umbra_CameraTransform_operator_assign {
 extern "C" void Umbra_ImpCameraTransform_operator_assign(void* dst, void* src);
 
 extern "C" void* Umbra_CameraTransform_operator_assign(void* self, void* src)
@@ -247,7 +244,6 @@ extern "C" void* Umbra_CameraTransform_operator_assign(void* self, void* src)
     Umbra_ImpCameraTransform_operator_assign(alignedDst, alignedSrc);
     return dst;
 }
-}   // namespace ns_Umbra_CameraTransform_operator_assign
 
 // @f4 0x1428acf20
 namespace ns_Umbra_CameraTransform_get {

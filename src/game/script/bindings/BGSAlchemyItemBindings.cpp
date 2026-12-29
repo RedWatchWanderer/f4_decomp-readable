@@ -87,7 +87,6 @@ bool BGSAlchemyItemBindings_lambda_4ded5935_operator_call(void*, void** handle)
 }   // namespace ns_BGSAlchemyItemBindings_lambda_4ded5935_operator_call
 
 // @f4 0x1413a51c0
-namespace ns_BGSAlchemyItemBindings_lambda_4ded5935_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -96,7 +95,6 @@ bool BGSAlchemyItemBindings_lambda_4ded5935_helper_func_cdecl(void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_BGSAlchemyItemBindings_lambda_4ded5935_helper_func_cdecl
 
 // @f4 0x1413a51f0
 namespace ns_BGSAlchemyItemBindings_lambda_0133b0e9_operator_call {
@@ -395,13 +393,11 @@ bool BSScript_NativeFunction0_AlchemyItem_bool_HasStub(Attached12ed* self)
 }   // namespace ns_BSScript_NativeFunction0_AlchemyItem_bool_HasStub
 
 // @f4 0x1413a5520
-namespace ns_BSScript_SelfTraits_AlchemyItem_IsValid {
 // src: reasoned - non-null pointer at 0x0
 bool BSScript_SelfTraits_AlchemyItem_IsValid(void* self)
 {
     return (*(void**)((char*)self + 0x0)) != nullptr;
 }
-}   // namespace ns_BSScript_SelfTraits_AlchemyItem_IsValid
 
 // @f4 0x1413a5530
 namespace ns_BSScript_NativeFunction0_AlchemyItem_bool_MarshallAndDispatch {
@@ -516,7 +512,6 @@ void init_BSScript_Constants_sSelfVarNameC_BGSAlchemyItemBindings()
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSAlchemyItemBindings
 
 // @f4 0x142ad6360
-namespace ns_init_BSScript_Constants_sStateVarNameC_BGSAlchemyItemBindings {
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSAlchemyItemBindings;
 
@@ -529,7 +524,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSAlchemyItemBindings()
     BSFixedString_ctor_char(&sStateVarNameC_BGSAlchemyItemBindings, "::State");
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSAlchemyItemBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSAlchemyItemBindings
 
 // @f4 0x142ad6390
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSAlchemyItemBindings {
@@ -567,14 +561,12 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSAlchemyItemBindings() { BSFix
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSAlchemyItemBindings
 
 // @f4 0x142bf8630
-namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSAlchemyItemBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sSelfVarNameC_BGSAlchemyItemBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sSelfVarNameC_BGSAlchemyItemBindings() { BSFixedString_dtor(&sSelfVarNameC_BGSAlchemyItemBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSAlchemyItemBindings
 
 // @f4 0x142bf8640
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSAlchemyItemBindings {

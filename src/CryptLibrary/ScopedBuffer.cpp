@@ -8,7 +8,6 @@
 #include "shared/TwoPointers.h"
 
 // @f4 0x1425fb910
-namespace ns_CryptLibrary_ScopedBuffer_ctor {
 // Same code as 0x140185cb0 (matched). Original name unknown.
 
 TwoPointers* CryptLibrary_ScopedBuffer_ctor(TwoPointers* ptr)
@@ -17,7 +16,6 @@ TwoPointers* CryptLibrary_ScopedBuffer_ctor(TwoPointers* ptr)
     ptr->second = nullptr;
     return ptr;
 }
-}   // namespace ns_CryptLibrary_ScopedBuffer_ctor
 
 // @f4 0x1425fb920
 namespace ns_CryptLibrary_ScopedBuffer_ctor_uint64 {
@@ -87,18 +85,14 @@ extern "C" bool CryptLibrary_ScopedBuffer_Allocate(Cls* self, void* arg)
 }   // namespace ns_CryptLibrary_ScopedBuffer_Allocate
 
 // @f4 0x1425fba00
-namespace ns_CryptLibrary_ScopedBuffer_Get {
 __int64 CryptLibrary_ScopedBuffer_Get(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_CryptLibrary_ScopedBuffer_Get
 
 // @f4 0x1425fbae0
-namespace ns_CryptLibrary_ScopedBuffer_Size {
 // Answers the block's secondary link.
 void* CryptLibrary_ScopedBuffer_Size(void** block)
 {
     return block[1];
 }
-}   // namespace ns_CryptLibrary_ScopedBuffer_Size

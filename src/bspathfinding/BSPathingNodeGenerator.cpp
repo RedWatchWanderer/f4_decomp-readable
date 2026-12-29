@@ -83,7 +83,6 @@ bool GroundPathRayValidator::ValidateZDelta(const BSPathSmootherPOV& arParentPOV
 }   // namespace ns_GroundPathRayValidator_ValidateZDelta
 
 // @f4 0x142557c10
-namespace ns_WaterPathRayValidator_ctor {
 extern const char WaterPathRayValidator_vftable[];
 
 DispatchObject* WaterPathRayValidator_ctor(DispatchObject* self)
@@ -91,27 +90,22 @@ DispatchObject* WaterPathRayValidator_ctor(DispatchObject* self)
     self->dispatch = WaterPathRayValidator_vftable;
     return self;
 }
-}   // namespace ns_WaterPathRayValidator_ctor
 
 // @f4 0x142557c30
-namespace ns_WaterPathRayValidator_ValidateZDelta {
 class WaterPathRayValidator;
 
 bool WaterPathRayValidator_ValidateZDelta(const WaterPathRayValidator*)
 {
     return true;
 }
-}   // namespace ns_WaterPathRayValidator_ValidateZDelta
 
 // @f4 0x142557c40
-namespace ns_WaterPathRayValidator_ValidateCastResult {
 class WaterPathRayValidator;
 
 bool WaterPathRayValidator_ValidateCastResult(const WaterPathRayValidator*)
 {
     return true;
 }
-}   // namespace ns_WaterPathRayValidator_ValidateCastResult
 
 // @f4 0x142557e00
 namespace ns_PathSmootherAddNodeForLargeZDeltaFunctor_GenerateLocationsAndTangents {
@@ -409,7 +403,6 @@ Object* WaterPathPathingNodeGenerator_ctor(Object* apThis, Arg1* apArg1, unsigne
 }   // namespace ns_WaterPathPathingNodeGenerator_ctor
 
 // @f4 0x142558520
-namespace ns_WaterPathPathingNodeGenerator_GenerateNodesForArc {
 uint64_t GenerateNodesForArc_WaterNodeAndTangentModifyFunctor(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void WaterPathPathingNodeGenerator_GenerateNodesForArc(uint64_t self, uint64_t arArc, uint64_t arPOV, uint64_t arEntryLocation, uint64_t arExitLocation)
@@ -433,7 +426,6 @@ void WaterPathPathingNodeGenerator_GenerateNodesForArc(uint64_t self, uint64_t a
     GenerateNodesForArc_WaterNodeAndTangentModifyFunctor(arArc, arPOV, arEntryLocation, arExitLocation, value6, reinterpret_cast<uintptr_t>(&localState2));
     return;
 }
-}   // namespace ns_WaterPathPathingNodeGenerator_GenerateNodesForArc
 
 // @f4 0x142558790
 namespace ns_FindArcMidPoint {
@@ -1786,7 +1778,6 @@ void BSTArray_BSPathingNode_BSScrapArrayAllocator_RemoveLast(Array* array)
 }   // namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_RemoveLast
 
 // @f4 0x142b3fff0
-namespace ns_init_DEG_15_BSPathingNodeGenerator {
 extern float DEG_1_BSPathingNodeGenerator;
 extern float real_41700000;
 extern float DEG_15_BSPathingNodeGenerator;
@@ -1795,10 +1786,8 @@ void init_DEG_15_BSPathingNodeGenerator()
 {
 	DEG_15_BSPathingNodeGenerator = real_41700000 * DEG_1_BSPathingNodeGenerator;
 }
-}   // namespace ns_init_DEG_15_BSPathingNodeGenerator
 
 // @f4 0x142b40010
-namespace ns_init_DEG_1_BSPathingNodeGenerator {
 extern float DEG_TO_RAD_BSPathingNodeGenerator;
 extern float DEG_1_BSPathingNodeGenerator;
 
@@ -1806,10 +1795,8 @@ void init_DEG_1_BSPathingNodeGenerator()
 {
     DEG_1_BSPathingNodeGenerator = DEG_TO_RAD_BSPathingNodeGenerator;
 }
-}   // namespace ns_init_DEG_1_BSPathingNodeGenerator
 
 // @f4 0x142b40030
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathingNodeGenerator {
 extern float DEG_15_BSPathingNodeGenerator;
 extern float fMaxAngleToConsiderForwardC_BSPathingNodeGenerator;
 
@@ -1817,10 +1804,8 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathingNodeGenerator(
 {
     fMaxAngleToConsiderForwardC_BSPathingNodeGenerator = DEG_15_BSPathingNodeGenerator;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathingNodeGenerator
 
 // @f4 0x142b400c0
-namespace ns_init_Movement_Constants_fSmallAngleS_BSPathingNodeGenerator {
 extern float DEG_1_BSPathingNodeGenerator;
 extern float fSmallAngleS_BSPathingNodeGenerator;
 
@@ -1828,10 +1813,8 @@ void init_Movement_Constants_fSmallAngleS_BSPathingNodeGenerator()
 {
     fSmallAngleS_BSPathingNodeGenerator = DEG_1_BSPathingNodeGenerator;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_BSPathingNodeGenerator
 
 // @f4 0x142b400e0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSPathingNodeGenerator {
 extern float DEG_1_BSPathingNodeGenerator;
 extern float fSmallAngleSpeedS_BSPathingNodeGenerator;
 
@@ -1839,10 +1822,8 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSPathingNodeGenerator()
 {
     fSmallAngleSpeedS_BSPathingNodeGenerator = DEG_1_BSPathingNodeGenerator;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSPathingNodeGenerator
 
 // @f4 0x142b40170
-namespace ns_init_fmaxThresholdAngleC {
 extern float DEG_TO_RAD_BSPathingNodeGenerator;
 extern float fmaxThresholdAngleC;
 
@@ -1851,10 +1832,8 @@ void init_fmaxThresholdAngleC()
 {
     fmaxThresholdAngleC = DEG_TO_RAD_BSPathingNodeGenerator * 120.0f;
 }
-}   // namespace ns_init_fmaxThresholdAngleC
 
 // @f4 0x142b40190
-namespace ns_init_fminThresholdAngleC {
 extern float DEG_TO_RAD_BSPathingNodeGenerator;
 extern float fminThresholdAngleC;
 
@@ -1863,10 +1842,8 @@ void init_fminThresholdAngleC()
 {
     fminThresholdAngleC = DEG_TO_RAD_BSPathingNodeGenerator * 20.0f;
 }
-}   // namespace ns_init_fminThresholdAngleC
 
 // @f4 0x142b401b0
-namespace ns_init_fstepAngleC {
 extern float DEG_TO_RAD_BSPathingNodeGenerator;
 extern float fstepAngleC;
 
@@ -1875,10 +1852,8 @@ void init_fstepAngleC()
 {
     fstepAngleC = DEG_TO_RAD_BSPathingNodeGenerator * 60.0f;
 }
-}   // namespace ns_init_fstepAngleC
 
 // @f4 0x142c03f00
-namespace ns_atexit_fMaxDistanceFromNavmeshMultSC {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -1895,10 +1870,8 @@ void DestroyINISetting_fMaxDistanceFromNavmeshMult_Pathfinding()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fMaxDistanceFromNavmeshMultSC));
 	Setting_dtor(&fMaxDistanceFromNavmeshMultSC);
 }
-}   // namespace ns_atexit_fMaxDistanceFromNavmeshMultSC
 
 // @f4 0x142c03f40
-namespace ns_atexit_fSmoothingStepHeight {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -1915,4 +1888,3 @@ void DestroyINISetting_fSmoothingStepHeight_Pathfinding()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fSmoothingStepHeight));
 	Setting_dtor(&fSmoothingStepHeight);
 }
-}   // namespace ns_atexit_fSmoothingStepHeight

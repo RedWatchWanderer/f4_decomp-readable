@@ -67,7 +67,6 @@ void LoadBinary(BSLookIKNoteView* object, PairStream& stream)
 }   // namespace ns_BSLookIKNote_LoadBinary
 
 // @f4 0x141c48c70
-namespace ns_BSLookIKNote_LinkObject {
 void BSAnimNote_LinkObject();
 
 void BSLookIKNote_LinkObject(void)
@@ -75,10 +74,8 @@ void BSLookIKNote_LinkObject(void)
     BSAnimNote_LinkObject();
     return;
 }
-}   // namespace ns_BSLookIKNote_LinkObject
 
 // @f4 0x141c48c80
-namespace ns_BSLookIKNote_RegisterStreamables {
 unsigned char BSAnimNote_RegisterStreamables();
 
 bool BSLookIKNote_RegisterStreamables()
@@ -86,7 +83,6 @@ bool BSLookIKNote_RegisterStreamables()
     unsigned char result = BSAnimNote_RegisterStreamables();
     return result != 0;
 }
-}   // namespace ns_BSLookIKNote_RegisterStreamables
 
 // @f4 0x141c48ca0
 namespace ns_BSLookIKNote_SaveBinary {
@@ -377,7 +373,6 @@ BSLookIKNote::BSLookIKNote() : BSAnimNote(ANT_LOOKIK), fGain(0.0f), eState(LOOKI
 }   // namespace ns_BSLookIKNote_ctor
 
 // @f4 0x141c49150
-namespace ns_CreateNS_BSLookIKNote_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSLookIKNote_CreateObject();
 
@@ -386,7 +381,6 @@ void CreateNS_BSLookIKNote_Create(void)
     BSLookIKNote_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSLookIKNote_Create
 
 // @f4 0x141c49160
 namespace ns_NiBinaryStreamLoad_BSLookIKNote_LOOKIK_STATE {
@@ -503,7 +497,6 @@ void NiStreamSaveBinary_BSLookIKNote_LOOKIK_STATE(Object* object, void* context)
 }   // namespace ns_NiStreamSaveBinary_BSLookIKNote_LOOKIK_STATE
 
 // @f4 0x141c49220
-namespace ns_BSLookIKNote_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -523,7 +516,6 @@ void* BSLookIKNote_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSLookIKNote_scalar_deleting_dtor
 
 // @f4 0x141c49280
 namespace ns_BSLookIKNote_GetRTTI {
@@ -543,7 +535,6 @@ const NiRTTI* BSLookIKNote::GetRTTI() const
 }   // namespace ns_BSLookIKNote_GetRTTI
 
 // @f4 0x142af1db0
-namespace ns_init_BSLookIKNote_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSLookIKNote_ms_RTTI;
@@ -555,4 +546,3 @@ void init_BSLookIKNote_ms_RTTI()
 {
     NiRTTI_ctor(&BSLookIKNote_ms_RTTI, "BSLookIKNote", &BSAnimNote_ms_RTTI);
 }
-}   // namespace ns_init_BSLookIKNote_ms_RTTI

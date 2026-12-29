@@ -1703,7 +1703,6 @@ void* BSScrapArray_BSNavmeshInfo_ctor_uint(void* apThis)
 }   // namespace ns_BSScrapArray_BSNavmeshInfo_ctor_NavMeshInfoMap
 
 // @f4 0x1407521a0
-namespace ns_BSScrapArray_NavMeshInfo_ctor_uint {
 void BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_uint(void* apThis);
 
 void* BSScrapArray_NavMeshInfo_ctor_uint(void* apThis)
@@ -1711,7 +1710,6 @@ void* BSScrapArray_NavMeshInfo_ctor_uint(void* apThis)
 	BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_uint(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScrapArray_NavMeshInfo_ctor_uint
 
 // @f4 0x1407521c0
 namespace ns_BSScrapArray_NavMeshInfo_ctor_NavMeshInfoMap {
@@ -2424,7 +2422,6 @@ void* NavMeshInfo_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_NavMeshInfo_scalar_deleting_dtor
 
 // @f4 0x140753070
-namespace ns_NavMeshInfoMap_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void NavMeshInfoMap_dtor(void*, int);
@@ -2444,7 +2441,6 @@ void* NavMeshInfoMap_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NavMeshInfoMap_scalar_deleting_dtor
 
 // @f4 0x1407530d0
 namespace ns_BSTArray_Add_BSNavmeshInfo_BSScrapArrayAllocator {
@@ -3329,12 +3325,10 @@ void BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array,
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140754090
-namespace ns_BSTScatterTableKernel_NoOpFunctor_NavMeshInfo {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_NavMeshInfo()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NavMeshInfo
 
 // @f4 0x1407540a0
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTArray_BSNavmeshInfo {
@@ -3534,7 +3528,6 @@ int32_t BSTScatterTableBase_QSizeImpl_BSNavmeshInfo(const CounterPair* self)
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_BSTArray_BSNavmeshInfo
 
 // @f4 0x140754180
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_NavMeshInfo {
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_NavMeshInfo[];
@@ -3543,7 +3536,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_NavMeshInfo()
 {
     return BSTScatterTableKernel_deadbeef_NavMeshInfo;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_NavMeshInfo
 
 // @f4 0x140754190
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSTArray_BSNavmeshInfo {
@@ -4339,7 +4331,6 @@ bool BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_SetSize_NavMeshInfoMap(EntryAr
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_SetSize_NavMeshInfoMap
 
 // @f4 0x142a64b90
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshInfoMap {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshInfoMap();
 int atexit_atonexit(void (*callback)());
@@ -4356,7 +4347,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMes
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshInfoMap);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshInfoMap
 
 // @f4 0x142a64bc0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NavMeshInfoMap {
@@ -4441,7 +4431,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshInfoMap()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshInfoMap
 
 // @f4 0x142a64c30
-namespace ns_init_bFixNavmeshInfosOnLoadSC {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -4462,7 +4451,6 @@ void InitINISetting_bFixNavmeshInfosOnLoad_Pathfinding()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_bFixNavmeshInfosOnLoadSC);
 }
-}   // namespace ns_init_bFixNavmeshInfosOnLoadSC
 
 // @f4 0x142a64c90
 namespace ns_init_bUseTaskletsToRecomputeBoundsSC {

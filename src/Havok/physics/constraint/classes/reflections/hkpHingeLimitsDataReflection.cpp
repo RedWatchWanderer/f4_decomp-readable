@@ -3,18 +3,14 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141df21b0
-namespace ns_finishLoadedObjecthkpHingeLimitsDataAtoms {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkpHingeLimitsDataAtoms() {
 }
-}   // namespace ns_finishLoadedObjecthkpHingeLimitsDataAtoms
 
 // @f4 0x141df21c0
-namespace ns_cleanupLoadedObjecthkpHingeLimitsDataAtoms {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpHingeLimitsDataAtoms() {
 }
-}   // namespace ns_cleanupLoadedObjecthkpHingeLimitsDataAtoms
 
 // @f4 0x141df2200
 namespace ns_cleanupLoadedObjecthkpHingeLimitsData {
@@ -88,7 +84,6 @@ void* hkpHingeLimitsData_ctor(Object* apArg1)
 }   // namespace ns_hkpHingeLimitsData_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x142b084d0
-namespace ns_init_hkpHingeLimitsDataAtomsClass {
 extern unsigned char hkpHingeLimitsDataAtomsEnums[];
 extern unsigned char hkpHingeLimitsData_AtomsClass_Members[];
 extern unsigned char hkpHingeLimitsDataAtomsClass[];
@@ -99,10 +94,8 @@ void init_hkpHingeLimitsDataAtomsClass()
 {
     hkClass_ctor(hkpHingeLimitsDataAtomsClass, "hkpHingeLimitsDataAtoms", 0, 144, 0, 0, hkpHingeLimitsDataAtomsEnums, 1, hkpHingeLimitsData_AtomsClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpHingeLimitsDataAtomsClass
 
 // @f4 0x142b08540
-namespace ns_init_hkpHingeLimitsDataClass {
 extern unsigned char hkpHingeLimitsDataClass_Members[];
 extern unsigned char hkpConstraintDataClass[];
 extern unsigned char hkpHingeLimitsDataClass[];
@@ -113,10 +106,8 @@ void init_hkpHingeLimitsDataClass()
 {
     hkClass_ctor(hkpHingeLimitsDataClass, "hkpHingeLimitsData", hkpConstraintDataClass, 176, 0, 0, 0, 0, hkpHingeLimitsDataClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpHingeLimitsDataClass
 
 // @f4 0x142b085b0
-namespace ns_init_hkpHingeLimitsDataTypeInfo {
 extern const void* hkpHingeLimitsDataTypeInfo;
 extern const void* hkpHingeLimitsDataTypeInfo_m_scopedName;
 extern void (*hkpHingeLimitsDataTypeInfo_m_finishLoadedObjectFunction)();
@@ -139,4 +130,3 @@ void init_hkpHingeLimitsDataTypeInfo()
 	hkpHingeLimitsDataTypeInfo_m_vtable = pResult;
 	hkpHingeLimitsDataTypeInfo_m_size = 0xb0;
 }
-}   // namespace ns_init_hkpHingeLimitsDataTypeInfo

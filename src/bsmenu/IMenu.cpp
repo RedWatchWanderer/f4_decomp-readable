@@ -14,7 +14,6 @@
 #include "fields/IDEvent.h"
 
 // @f4 0x14210ed80
-namespace ns_IMenu_dtor {
 // src: PC_PDB_2019 0x14210ed80 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t BSInputEventUser_vftable[];
@@ -64,7 +63,6 @@ void IMenu_dtor(uint8_t* self)
     *(uint64_t*)(self + 0x10) = (uint64_t)BSInputEventUser_vftable;
     SWFToCodeFunctionHandler_dtor(self);
 }
-}   // namespace ns_IMenu_dtor
 
 // @f4 0x14210ee50
 namespace ns_IMenu_ProcessMessage {
@@ -854,14 +852,12 @@ void IMenu_SetMenuCanBeVisible_Object::IMenu_SetMenuCanBeVisible(bool value)
 }   // namespace ns_IMenu_SetMenuCanBeVisible
 
 // @f4 0x14210f6e0
-namespace ns_IMenu_CanHandleWhenDisabled {
 class BarterMenu;
 
 bool IMenu_CanHandleWhenDisabled(const BarterMenu*)
 {
     return false;
 }
-}   // namespace ns_IMenu_CanHandleWhenDisabled
 
 // @f4 0x14210f9c0
 namespace ns_IMenu_CacheShaderFXQuadsForRenderer {
@@ -1111,71 +1107,57 @@ void *ObjectStub::IMenu_scalar_deleting_dtor(unsigned int flag)
 }   // namespace ns_IMenu_scalar_deleting_dtor
 
 // @f4 0x14210fbc0
-namespace ns_IMenu_CacheShaderFXQuadsForRenderer_Impl {
 class IMenu;
 
 bool IMenu_CacheShaderFXQuadsForRenderer_Impl(const IMenu*)
 {
     return false;
 }
-}   // namespace ns_IMenu_CacheShaderFXQuadsForRenderer_Impl
 
 // @f4 0x14210fbd0
-namespace ns_IMenu_OnMenuDisplayStateChanged {
 class IMenu;
 
 // src: RTTI (slot 10 of IMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void IMenu_OnMenuDisplayStateChanged(IMenu* object)
 {
 }
-}   // namespace ns_IMenu_OnMenuDisplayStateChanged
 
 // @f4 0x14210fbe0
-namespace ns_IDEvent_QDisabled {
 // movzx eax, byte ptr [rcx + 0x34]. // src: reasoned name
 
 unsigned char IDEvent_QDisabled(void* self, void* a2)
 {
     return *(unsigned char *)&((fields::IDEvent *)self)->bDisabled;
 }
-}   // namespace ns_IDEvent_QDisabled
 
 // @f4 0x14210fbf0
-namespace ns_IMenu_QPassesTopMenuTest {
 // movzx eax, byte ptr [rcx + 0x60]. // src: reasoned name
 
 unsigned char IMenu_QPassesTopMenuTest(void* self, void* a2)
 {
     return *(unsigned char *)&((fields::IMenu *)self)->bPassesTopMenuTest;
 }
-}   // namespace ns_IMenu_QPassesTopMenuTest
 
 // @f4 0x14210fc00
-namespace ns_IMenu_SetIsTopButtonBar {
 class IMenu;
 
 // src: RTTI (slot 8 of IMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void IMenu_SetIsTopButtonBar(IMenu* object)
 {
 }
-}   // namespace ns_IMenu_SetIsTopButtonBar
 
 // @f4 0x14210fc10
-namespace ns_IMenu_SetViewportRect {
 class IMenu;
 
 // src: RTTI (slot 18 of IMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void IMenu_SetViewportRect(IMenu* object)
 {
 }
-}   // namespace ns_IMenu_SetViewportRect
 
 // @f4 0x14210fc20
-namespace ns_IMenu_TransferCachedShaderFXQuadsForRenderer {
 class IMenu;
 
 // src: RTTI (slot 17 of IMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void IMenu_TransferCachedShaderFXQuadsForRenderer(IMenu* object)
 {
 }
-}   // namespace ns_IMenu_TransferCachedShaderFXQuadsForRenderer

@@ -1323,7 +1323,6 @@ bool TESObjectREFR::ShouldSaveAnimationOnUnloading()
 }   // namespace ns_TESObjectREFR_ShouldSaveAnimationOnUnloading
 
 // @f4 0x140431550
-namespace ns_TESObjectREFR_ShouldSaveAnimationOnSaving {
 void GetAnimationSaveDetails(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint8_t TESObjectREFR_ShouldSaveAnimationOnSaving(int64_t self)
@@ -1361,7 +1360,6 @@ uint8_t TESObjectREFR_ShouldSaveAnimationOnSaving(int64_t self)
   return static_cast<uint8_t>(1);
 
 }
-}   // namespace ns_TESObjectREFR_ShouldSaveAnimationOnSaving
 
 // @f4 0x1404315c0
 namespace ns_TESObjectREFR_ShouldPerformRevert {
@@ -2177,7 +2175,6 @@ bool TESObjectREFR_Animation_lambda_0c23e58a_operator_call(void* unused, Record*
 }   // namespace ns_TESObjectREFR_Animation_lambda_0c23e58a_operator_call
 
 // @f4 0x1404326f0
-namespace ns_TESObjectREFR_Animation_lambda_0c23e58a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2194,7 +2191,6 @@ bool TESObjectREFR_Animation_lambda_0c23e58a_helper_func_cdecl(ManagedObject* co
     }
     return true;
 }
-}   // namespace ns_TESObjectREFR_Animation_lambda_0c23e58a_helper_func_cdecl
 
 // @f4 0x140432860
 namespace ns_Find_BSActiveGraphIfInactiveEvent_ArrayEqualFunctor {
@@ -2889,7 +2885,6 @@ void* IAnimationStreamRead_scalar_deleting_dtor(PolymorphicObject* object, uint3
 }   // namespace ns_IAnimationStreamRead_scalar_deleting_dtor
 
 // @f4 0x140433440
-namespace ns_IAnimationStreamWrite_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -2915,7 +2910,6 @@ void* IAnimationStreamWrite_scalar_deleting_dtor(PolymorphicObject* object, uint
 
     return object;
 }
-}   // namespace ns_IAnimationStreamWrite_scalar_deleting_dtor
 
 // @f4 0x140433490
 namespace ns_InactiveGraphCheckVisitor_scalar_deleting_dtor {
@@ -3374,7 +3368,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR_
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR_Animation
 
 // @f4 0x1429ce0d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectREFR_Animation {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectREFR_Animation();
 void atexit_atonexit(void (*cleanup)());
 
@@ -3383,7 +3376,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectREFR_Anima
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectREFR_Animation);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectREFR_Animation
 
 // @f4 0x1429ce0e0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectREFR_Animation {
@@ -3485,13 +3477,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_Animation
 
 // @f4 0x142b6a3a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR_Animation {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR_Animation()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR_Animation
 
 // @f4 0x142b6a3b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectREFR_Animation {

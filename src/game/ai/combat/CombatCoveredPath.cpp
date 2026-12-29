@@ -12041,7 +12041,6 @@ uint8_t* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestCover
 }   // namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestCovered_CombatPathDestinationNone
 
 // @f4 0x1408bba20
-namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathDestinationNone[];
@@ -12064,7 +12063,6 @@ void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestCovered(uint8_t
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone
 
 // @f4 0x1408bba90
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestCovered {

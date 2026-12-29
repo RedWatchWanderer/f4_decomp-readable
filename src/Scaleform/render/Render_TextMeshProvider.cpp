@@ -430,7 +430,6 @@ void Scaleform_ArrayBase_dtor_TextNotifier(void *object) {
 }   // namespace ns_Scaleform_ArrayBase_dtor_TextNotifier
 
 // @f4 0x1424697e0
-namespace ns_Scaleform_ArrayBase_dtor_TextMeshEntry {
 void Scaleform_ArrayDataBase_dtor_TextMeshEntry();
 
 void Scaleform_ArrayBase_dtor_TextMeshEntry(void)
@@ -438,7 +437,6 @@ void Scaleform_ArrayBase_dtor_TextMeshEntry(void)
     Scaleform_ArrayDataBase_dtor_TextMeshEntry();
     return;
 }
-}   // namespace ns_Scaleform_ArrayBase_dtor_TextMeshEntry
 
 // @f4 0x1424697f0
 namespace ns_Scaleform_ArrayBase_dtor_TextMeshLayer {
@@ -913,7 +911,6 @@ Holder* Scaleform_Ptr_Scaleform_Render_PrimitiveFill_operator_assign_Render_Text
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_PrimitiveFill_operator_assign_Render_TextMeshProvider
 
 // @f4 0x142469cc0
-namespace ns_Scaleform_Render_TextMeshEntry_scalar_deleting_dtor {
 uint64_t operator_delete_BGSAIWorldLocation(uint64_t);
 uint64_t Scaleform_RefCountNTSImpl_Release(uint64_t);
 
@@ -928,7 +925,6 @@ uint64_t Scaleform_Render_TextMeshEntry_scalar_deleting_dtor(uint64_t arg1, uint
     }
     return arg1;
 }
-}   // namespace ns_Scaleform_Render_TextMeshEntry_scalar_deleting_dtor
 
 // @f4 0x142469d00
 namespace ns_Scaleform_Render_TextMeshLayer_scalar_deleting_dtor {
@@ -947,7 +943,6 @@ void* Scaleform_Render_TextMeshLayer_scalar_deleting_dtor(void* apArg1, int apAr
 }   // namespace ns_Scaleform_Render_TextMeshLayer_scalar_deleting_dtor
 
 // @f4 0x142469d30
-namespace ns_Scaleform_Render_TextMeshProvider_scalar_deleting_dtor {
 void Scaleform_Render_TextMeshProvider_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -960,7 +955,6 @@ void* Scaleform_Render_TextMeshProvider_scalar_deleting_dtor(void* apArg1, int a
     }
     return apArg1;
 }
-}   // namespace ns_Scaleform_Render_TextMeshProvider_scalar_deleting_dtor
 
 // @f4 0x142469d60
 namespace ns_Scaleform_Render_TextMeshProvider_AddNotifier {
@@ -1644,7 +1638,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_TextMeshEntry_DestructArray
 
 // @f4 0x14246b720
-namespace ns_Scaleform_Render_VectorGlyphShape_GetBounds {
 // src: REASONED copies the observed fields in order.
 uint32_t* CopyDword50To0And54To4And58To8And5CToC(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[20];
@@ -1653,7 +1646,6 @@ uint32_t* CopyDword50To0And54To4And58To8And5CToC(const uint32_t* src, uint32_t* 
     dest[3] = src[23];
     return dest;
 }
-}   // namespace ns_Scaleform_Render_VectorGlyphShape_GetBounds
 
 // @f4 0x14246b740
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_TextNotifier {
@@ -1952,13 +1944,11 @@ int Scaleform_Render_TextMeshProvider_GetFillCount()
 }   // namespace ns_Scaleform_Render_TextMeshProvider_GetFillCount
 
 // @f4 0x14246c1d0
-namespace ns_Scaleform_Render_VectorGlyphShape_GetFillCount {
 // Returns the fixed value 0x1; what the value means is not known yet.
 int Scaleform_Render_VectorGlyphShape_GetFillCount()
 {
     return 0x1;
 }
-}   // namespace ns_Scaleform_Render_VectorGlyphShape_GetFillCount
 
 // @f4 0x14246c1e0
 namespace ns_Scaleform_Render_TextMeshProvider_GetFillData {
@@ -2321,13 +2311,11 @@ uint32_t FieldHolder::Scaleform_Render_TextMeshProvider_GetLayerCount() const
 }   // namespace ns_Scaleform_Render_TextMeshProvider_GetLayerCount
 
 // @f4 0x14246c710
-namespace ns_Scaleform_Render_VectorGlyphShape_GetLayerCount {
 // Returns the fixed value 0x1; what the value means is not known yet.
 int Scaleform_Render_VectorGlyphShape_GetLayerCount()
 {
     return 0x1;
 }
-}   // namespace ns_Scaleform_Render_VectorGlyphShape_GetLayerCount
 
 // @f4 0x14246c720
 namespace ns_Scaleform_Render_TextMeshProvider_GetMaskClearBounds {
@@ -2367,7 +2355,6 @@ float Scaleform_Render_GlyphCache_GetMaxRasterScale(Obj* self) { return self->m_
 }   // namespace ns_Scaleform_Render_GlyphCache_GetMaxRasterScale
 
 // @f4 0x14246c760
-namespace ns_Scaleform_Render_Matrix2x4_float_GetMaxScale {
 // Largest scale of the matrix's x/y axes: the longer of its first two columns,
 // measured over the first two rows.
 // src: reasoned (FUN_ placeholder until the owning class is known)
@@ -2377,7 +2364,6 @@ float Scaleform_Render_Matrix2x4_float_GetMaxScale(const Matrix* matrix)
     float scaleY = matrix->m[0][1] * matrix->m[0][1] + matrix->m[1][1] * matrix->m[1][1];
     return sqrtf(scaleX > scaleY ? scaleX : scaleY);
 }
-}   // namespace ns_Scaleform_Render_Matrix2x4_float_GetMaxScale
 
 // @f4 0x14246c7a0
 namespace ns_Scaleform_Render_GlyphQueue_GetMaxSlotHeight {
@@ -2525,12 +2511,10 @@ uint32_t Flags::Scaleform_Render_GlyphParam_IsFauxItalic() const
 }   // namespace ns_Scaleform_Render_GlyphParam_IsFauxItalic
 
 // @f4 0x14246c950
-namespace ns_Scaleform_Render_TextMeshProvider_IsInList {
 bool Scaleform_Render_TextMeshProvider_IsInList(const void* self)
 {
     return (*reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x20) & 0x6u) != 0;
 }
-}   // namespace ns_Scaleform_Render_TextMeshProvider_IsInList
 
 // @f4 0x14246c960
 namespace ns_Scaleform_Render_TextMeshProvider_IsInPinList {
@@ -2563,13 +2547,11 @@ bool Scaleform_ConstructorMov_Scaleform_Render_TextMeshEntry_IsMovable()
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_TextMeshEntry_IsMovable
 
 // @f4 0x14246c980
-namespace ns_Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_IsMovable {
 // Always true (a trivial override).
 bool Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_IsMovable()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_IsMovable
 
 // @f4 0x14246c990
 namespace ns_Scaleform_ConstructorPOD_Scaleform_Render_TextNotifier_IsMovable {
@@ -2635,12 +2617,10 @@ bool Obj::Scaleform_Render_TextMeshProvider_NeedsUpdate(void* a, void* b, void* 
 }   // namespace ns_Scaleform_Render_TextMeshProvider_NeedsUpdate
 
 // @f4 0x14246ca20
-namespace ns_Scaleform_Render_VectorGlyphShape_OnEvict {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_VectorGlyphShape_OnEvict()
 {
 }
-}   // namespace ns_Scaleform_Render_VectorGlyphShape_OnEvict
 
 // @f4 0x14246ca30
 namespace ns_Scaleform_Render_TextMeshProvider_OnEvictSlots {
@@ -2654,14 +2634,12 @@ void Scaleform_Render_TextMeshProvider_OnEvictSlots(void)
 }   // namespace ns_Scaleform_Render_TextMeshProvider_OnEvictSlots
 
 // @f4 0x14246ca40
-namespace ns_Scaleform_Render_GlyphCache_PinSlot {
 extern void Scaleform_Render_GlyphQueue_PinSlot(void* value);
 
 void Scaleform_Render_GlyphCache_PinSlot(void*, void* value)
 {
     Scaleform_Render_GlyphQueue_PinSlot(value);
 }
-}   // namespace ns_Scaleform_Render_GlyphCache_PinSlot
 
 // @f4 0x14246ca50
 namespace ns_Scaleform_Render_TextMeshProvider_PinSlots {
@@ -3671,7 +3649,6 @@ void Scaleform_Render_GlyphParam_SetFontSize(ScaledValue* self, float amount)
 }   // namespace ns_Scaleform_Render_GlyphParam_SetFontSize
 
 // @f4 0x14246d3e0
-namespace ns_Scaleform_Render_TextMeshProvider_UnpinSlots {
 extern void Scaleform_Render_Fence_Release(uint64_t);
 extern uint64_t Scaleform_Render_TextMeshProvider_GetLatestFence(void);
 extern void Scaleform_Render_GlyphQueue_UnpinSlot(uint64_t, uint64_t);
@@ -3697,7 +3674,6 @@ void Scaleform_Render_TextMeshProvider_UnpinSlots(int64_t self)
   }
   return;
 }
-}   // namespace ns_Scaleform_Render_TextMeshProvider_UnpinSlots
 
 // @f4 0x14246d790
 namespace ns_Scaleform_Render_TextMeshProvider_addBackground {
@@ -5544,7 +5520,6 @@ void init_Scaleform_Render_ImageGlyphVertex_Format()
 }   // namespace ns_init_Scaleform_Render_ImageGlyphVertex_Format
 
 // @f4 0x142b38070
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_TextMeshProvider {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -5555,7 +5530,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_TextMeshProvider
 
 // @f4 0x142c01c00
 namespace ns_atexit_Scaleform_Render_ImageGlyphVertex_Format {

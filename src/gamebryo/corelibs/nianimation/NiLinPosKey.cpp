@@ -66,7 +66,6 @@ __int64 NiLinPosKey_RegisterLoader(void)
 }   // namespace ns_NiLinPosKey_RegisterLoader
 
 // @f4 0x141c4f0c0
-namespace ns_NiLinPosKey_RegisterSupportedFunctions {
 extern void* NiAnimationKey_ms_curves[];
 extern char NiLinPosKey_ComputeMaxCurvature_address[];
 extern void* NiAnimationKey_ms_interps[];
@@ -92,7 +91,6 @@ void NiLinPosKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int a
 	NiAnimationKey_ms_fillderived[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinPosKey_FillDerivedVals_address;
 	NiAnimationKey_ms_inserts[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = (void*)NiLinPosKey_Insert;
 }
-}   // namespace ns_NiLinPosKey_RegisterSupportedFunctions
 
 // @f4 0x141c4f250
 namespace ns_NiLinPosKey_SaveToStream {
@@ -160,13 +158,11 @@ void NiLinPosKey_DeleteArray(void* apArg1)
 }   // namespace ns_NiLinPosKey_DeleteArray
 
 // @f4 0x141c4f5a0
-namespace ns_NiLinPosKey_ComputeMaxCurvature {
 // Same code as 0x14104dbb0 (matched). Original name unknown.
 float NiLinPosKey_ComputeMaxCurvature()
 {
     return 0.0f;
 }
-}   // namespace ns_NiLinPosKey_ComputeMaxCurvature
 
 // @f4 0x141c4f5b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -264,7 +260,6 @@ void* NiLinPosKeyautoloader_ctor(void* apArg1)
 }   // namespace ns_NiLinPosKeyautoloader_ctor
 
 // @f4 0x141c4f6c0
-namespace ns_NiLinPosKey_vector_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -294,7 +289,6 @@ void* NiLinPosKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiLinPosKey_vector_deleting_dtor
 
 // @f4 0x141c4f750
 namespace ns_NiLinPosKey_Equal {
@@ -309,13 +303,11 @@ void NiLinPosKey_Equal(void)
 }   // namespace ns_NiLinPosKey_Equal
 
 // @f4 0x141c4f760
-namespace ns_NiLinPosKey_FillDerivedVals {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiLinPosKey_FillDerivedVals()
 {
 }
-}   // namespace ns_NiLinPosKey_FillDerivedVals
 
 // @f4 0x142af20a0
 namespace ns_init_theNiLinPosKeyautoloader {

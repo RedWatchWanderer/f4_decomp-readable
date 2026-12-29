@@ -142,12 +142,10 @@ hknpSphereShape hknpSphereShape_ctor(hkFinishLoadedObjectFlag flag)
 }   // namespace ns_hknpSphereShape_ctor
 
 // @f4 0x1415783a0
-namespace ns_hknpSphereShape_calcMinAngleBetweenFaces {
 float hknpSphereShape_calcMinAngleBetweenFaces()
 {
     return 3.1415927f;
 }
-}   // namespace ns_hknpSphereShape_calcMinAngleBetweenFaces
 
 // @f4 0x1415783b0
 namespace ns_hknpSphereShape_buildMassProperties {

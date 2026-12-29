@@ -65,7 +65,6 @@ void HoursPassed_RegisterSink(Object* object)
 }   // namespace ns_HoursPassed_RegisterSink
 
 // @f4 0x1412b0b70
-namespace ns_HoursPassed_UnregisterSink {
 extern void* HoursPassed_QEventSource();
 extern void BSTEventSource_HoursPassed_Event_UnregisterSink(void* manager, void* object);
 // src: reasoned name; forwards an object to a lazily initialized singleton manager.
@@ -73,7 +72,6 @@ void DispatchObjectToSingletonManager(void* object)
 {
     BSTEventSource_HoursPassed_Event_UnregisterSink(HoursPassed_QEventSource(), object);
 }
-}   // namespace ns_HoursPassed_UnregisterSink
 
 // @f4 0x1412b1380
 namespace ns_SleepWaitMenu_OnButtonEventRelease {
@@ -277,7 +275,6 @@ int SleepWaitMenu_lambda_ce429ba9_operator_call(Target** slot)
 }   // namespace ns_SleepWaitMenu_lambda_ce429ba9_operator_call
 
 // @f4 0x1412b1900
-namespace ns_SleepWaitMenu_lambda_8575f60f_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
@@ -287,7 +284,6 @@ int SleepWaitMenu_lambda_8575f60f_operator_call(Target** slot)
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_SleepWaitMenu_lambda_8575f60f_operator_call
 
 // @f4 0x1412b1920
 namespace ns_HoursPassed_QEventSource {
@@ -404,7 +400,6 @@ bool SleepWaitMenu_lambda_b5c52bef_operator_call(void* context, Entry** item)
 }   // namespace ns_SleepWaitMenu_lambda_b5c52bef_operator_call
 
 // @f4 0x1412b1b60
-namespace ns_SleepWaitMenu_lambda_b5c52bef_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -421,7 +416,6 @@ bool SleepWaitMenu_lambda_b5c52bef_helper_func_cdecl(ManagedObject* const& objec
     }
     return true;
 }
-}   // namespace ns_SleepWaitMenu_lambda_b5c52bef_helper_func_cdecl
 
 // @f4 0x1412b1be0
 namespace ns_SleepWaitMenu_lambda_9bbf6825_operator_call {
@@ -705,7 +699,6 @@ LockedLists1412B1F70::LockedLists1412B1F70() : flag(false)
 }   // namespace ns_BSTEventSource_HoursPassed_Event_ctor
 
 // @f4 0x1412b1fe0
-namespace ns_TMenuFactory_SleepWaitMenu_g_pSleepWaitMenuNameA_ctor {
 struct UI;
 struct UIPool;
 struct Menu;
@@ -726,7 +719,6 @@ Registration* TMenuFactory_SleepWaitMenu_g_pSleepWaitMenuNameA_ctor(Registration
     UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "SleepWaitMenu", TMenuFactory_SleepWaitMenu_g_pSleepWaitMenuNameA_CreateMenu, argument);
     return registration;
 }
-}   // namespace ns_TMenuFactory_SleepWaitMenu_g_pSleepWaitMenuNameA_ctor
 
 // @f4 0x1412b2060
 namespace ns_BSTArray_BSTEventSink_HoursPassed_Event_BSTArrayHeapAllocator_dtor {
@@ -1482,7 +1474,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SleepWaitMenu
 
 // @f4 0x142acecb0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_SleepWaitMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1495,7 +1486,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_SleepWaitMenu
 
 // @f4 0x142aced00
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SleepWaitMenu {
@@ -1531,7 +1521,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SleepWaitMenu()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SleepWaitMenu
 
 // @f4 0x142aced30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SleepWaitMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SleepWaitMenu();
 
@@ -1539,7 +1528,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SleepWaitMenu()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SleepWaitMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SleepWaitMenu
 
 // @f4 0x142aced40
 namespace ns_init_DEG_15_SleepWaitMenu {
@@ -1576,7 +1564,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SleepWaitMenu()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SleepWaitMenu
 
 // @f4 0x142aced90
-namespace ns_init_bhkConvert_fBS2HkScaleSC_SleepWaitMenu {
 extern const float real_3f800000;
 extern float fHk2BSScaleSC_SleepWaitMenu;
 extern float fBS2HkScaleSC_SleepWaitMenu;
@@ -1586,7 +1573,6 @@ void init_bhkConvert_fBS2HkScaleSC_SleepWaitMenu()
 {
     fBS2HkScaleSC_SleepWaitMenu = real_3f800000 / fHk2BSScaleSC_SleepWaitMenu;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_SleepWaitMenu
 
 // @f4 0x142acedb0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SleepWaitMenu {
@@ -1622,7 +1608,6 @@ void init_Movement_Constants_fSmallAngleS_SleepWaitMenu()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_SleepWaitMenu
 
 // @f4 0x142acee10
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SleepWaitMenu {
 extern float DEG_1_SleepWaitMenu;
 extern float fSmallAngleSpeedS_SleepWaitMenu;
 
@@ -1630,7 +1615,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_SleepWaitMenu()
 {
     fSmallAngleSpeedS_SleepWaitMenu = DEG_1_SleepWaitMenu;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SleepWaitMenu
 
 // @f4 0x142acee30
 namespace ns_init_g_SleepWaitMenuFactory {
@@ -1682,7 +1666,6 @@ void init_bhkConvert_vHk2BSScaleSC_SleepWaitMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_SleepWaitMenu
 
 // @f4 0x142bf5370
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SleepWaitMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1697,7 +1680,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SleepWaitMenu
 
 // @f4 0x142bf53d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SleepWaitMenu {
@@ -1727,13 +1709,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SleepWaitMenu()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SleepWaitMenu
 
 // @f4 0x142bf5400
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SleepWaitMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SleepWaitMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SleepWaitMenu
 
 // @f4 0x142bf5410
 namespace ns_atexit_HoursPassed_anonymous_namespace_QEventSource_evtSource {

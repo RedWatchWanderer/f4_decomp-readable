@@ -59,11 +59,9 @@ SettingT<GameSettingCollection> fMagicExplosionPowerMin("fMagicExplosionPowerMin
 }   // namespace ns_init_fMagicExplosionPowerMin
 
 // @f4 0x142a39720
-namespace ns_init_fMagicExplosionPowerMult {
 // src: PC_PDB_2019 0x142a39720: fMagicExplosionPowerMult. One definition, two functions: its dynamic initializer 0x142a39720 and its atexit
 // destructor 0x142ba7660.
 SettingT<GameSettingCollection> fMagicExplosionPowerMult("fMagicExplosionPowerMult", 0.4f);
-}   // namespace ns_init_fMagicExplosionPowerMult
 
 // @f4 0x142a39800
 namespace ns_init_fMagicLesserPowerCooldownTimer {
@@ -115,11 +113,9 @@ SettingT<GameSettingCollection> fMagicTelekinesisDamageBase("fMagicTelekinesisDa
 }   // namespace ns_init_fMagicTelekinesisDamageBase
 
 // @f4 0x142a3a2f0
-namespace ns_init_fMagicTelekinesisDistanceMin {
 // src: PC_PDB_2019 0x142a3a2f0: fMagicTelekinesisDistanceMin. One definition, two functions: its dynamic initializer 0x142a3a2f0 and its atexit
 // destructor 0x142ba7d20.
 SettingT<GameSettingCollection> fMagicTelekinesisDistanceMin("fMagicTelekinesisDistanceMin", 48.0f);
-}   // namespace ns_init_fMagicTelekinesisDistanceMin
 
 // @f4 0x142a3a360
 namespace ns_init_fMagicTelekinesisDualCastDamageMult {
@@ -171,11 +167,9 @@ SettingT<GameSettingCollection> fMagicWardPowerMaxBase("fMagicWardPowerMaxBase",
 }   // namespace ns_init_fMagicWardPowerMaxBase
 
 // @f4 0x142a3ad00
-namespace ns_init_fMagicWardPowerMaxMult {
 // src: PC_PDB_2019 0x142a3ad00: fMagicWardPowerMaxMult. One definition, two functions: its dynamic initializer 0x142a3ad00 and its atexit
 // destructor 0x142ba82e0.
 SettingT<GameSettingCollection> fMagicWardPowerMaxMult("fMagicWardPowerMaxMult", 0.0f);
-}   // namespace ns_init_fMagicWardPowerMaxMult
 
 // @f4 0x142a3b490
 namespace ns_init_fShockCastVOffset {
@@ -227,11 +221,9 @@ SettingT<GameSettingCollection> iMagicLightMaxCount("iMagicLightMaxCount", 4);
 }   // namespace ns_init_iMagicLightMaxCount
 
 // @f4 0x142a3c200
-namespace ns_init_iMaxPlayerRunes {
 // src: PC_PDB_2019 0x142a3c200: iMaxPlayerRunes. One definition, two functions: its dynamic initializer 0x142a3c200 and its atexit
 // destructor 0x142ba8ee0.
 SettingT<GameSettingCollection> iMaxPlayerRunes("iMaxPlayerRunes", 6);
-}   // namespace ns_init_iMaxPlayerRunes
 
 // @f4 0x142a3c260
 namespace ns_init_iMaxSummonedCreatures {
@@ -283,11 +275,9 @@ SettingT<GameSettingCollection> iShockSubSegments("iShockSubSegments", 1);
 }   // namespace ns_init_iShockSubSegments
 
 // @f4 0x142a3c500
-namespace ns_init_sMagicGuideNoMarker {
 // src: PC_PDB_2019 0x142a3c500: sMagicGuideNoMarker. One definition, two functions: its dynamic initializer 0x142a3c500 and its atexit
 // destructor 0x142ba90e0.
 SettingT<GameSettingCollection> sMagicGuideNoMarker("sMagicGuideNoMarker", "You must have an active quest or have placed a marker on the map.");
-}   // namespace ns_init_sMagicGuideNoMarker
 
 // @f4 0x142a3c560
 namespace ns_init_sMagicGuideNoPath {
@@ -339,11 +329,9 @@ SettingT<GameSettingCollection> fConcussionTimer("fConcussionTimer", 15.0f);
 }   // namespace ns_atexit_fConcussionTimer
 
 // @f4 0x142ba68a0
-namespace ns_atexit_fEnchantmentGoldMult {
 // src: PC_PDB_2019 0x142a37f10: fEnchantmentGoldMult. One definition, two functions: its dynamic initializer 0x142a37f10 and its atexit
 // destructor 0x142ba68a0.
 SettingT<GameSettingCollection> fEnchantmentGoldMult("fEnchantmentGoldMult", 1.0f);
-}   // namespace ns_atexit_fEnchantmentGoldMult
 
 // @f4 0x142ba68e0
 namespace ns_atexit_fHazardMaxWaitTime {
@@ -395,11 +383,9 @@ SettingT<GameSettingCollection> fMagicAreaBaseCostMult("fMagicAreaBaseCostMult",
 }   // namespace ns_atexit_fMagicAreaBaseCostMult
 
 // @f4 0x142ba6aa0
-namespace ns_atexit_fMagicAreaScale {
 // src: PC_PDB_2019 0x142a38290: fMagicAreaScale. One definition, two functions: its dynamic initializer 0x142a38290 and its atexit
 // destructor 0x142ba6aa0.
 SettingT<GameSettingCollection> fMagicAreaScale("fMagicAreaScale", 1.75f);
-}   // namespace ns_atexit_fMagicAreaScale
 
 // @f4 0x142ba6ae0
 namespace ns_atexit_fMagicAreaScaleMax {
@@ -451,11 +437,9 @@ SettingT<GameSettingCollection> fMagicBoltSegmentLength("fMagicBoltSegmentLength
 }   // namespace ns_atexit_fMagicBoltSegmentLength
 
 // @f4 0x142ba6ca0
-namespace ns_atexit_fMagicCEEnchantMagOffset {
 // src: PC_PDB_2019 0x142a38610: fMagicCEEnchantMagOffset. One definition, two functions: its dynamic initializer 0x142a38610 and its atexit
 // destructor 0x142ba6ca0.
 SettingT<GameSettingCollection> fMagicCEEnchantMagOffset("fMagicCEEnchantMagOffset", 5.0f);
-}   // namespace ns_atexit_fMagicCEEnchantMagOffset
 
 // @f4 0x142ba6ce0
 namespace ns_atexit_fMagicCasterPCSkillCostBase {
@@ -507,11 +491,9 @@ SettingT<GameSettingCollection> fMagicCloudDurationMin("fMagicCloudDurationMin",
 }   // namespace ns_atexit_fMagicCloudDurationMin
 
 // @f4 0x142ba6ea0
-namespace ns_atexit_fMagicCloudFindTargetTime {
 // src: PC_PDB_2019 0x142a38990: fMagicCloudFindTargetTime. One definition, two functions: its dynamic initializer 0x142a38990 and its atexit
 // destructor 0x142ba6ea0.
 SettingT<GameSettingCollection> fMagicCloudFindTargetTime("fMagicCloudFindTargetTime", 0.25f);
-}   // namespace ns_atexit_fMagicCloudFindTargetTime
 
 // @f4 0x142ba6ee0
 namespace ns_atexit_fMagicCloudLifeScale {
@@ -563,11 +545,9 @@ SettingT<GameSettingCollection> fMagicCostScale("fMagicCostScale", 1.1f);
 }   // namespace ns_atexit_fMagicCostScale
 
 // @f4 0x142ba70a0
-namespace ns_atexit_fMagicDefaultAccumulatingModifierEffectRate {
 // src: PC_PDB_2019 0x142a38d10: fMagicDefaultAccumulatingModifierEffectRate. One definition, two functions: its dynamic initializer 0x142a38d10 and its atexit
 // destructor 0x142ba70a0.
 SettingT<GameSettingCollection> fMagicDefaultAccumulatingModifierEffectRate("fMagicDefaultAccumulatingModifierEffectRate", 1.0f);
-}   // namespace ns_atexit_fMagicDefaultAccumulatingModifierEffectRate
 
 // @f4 0x142ba70e0
 namespace ns_atexit_fMagicDefaultTouchDistance {
@@ -619,11 +599,9 @@ SettingT<GameSettingCollection> fMagicDualCastingEffectivenessBase("fMagicDualCa
 }   // namespace ns_atexit_fMagicDualCastingEffectivenessBase
 
 // @f4 0x142ba72a0
-namespace ns_atexit_fMagicDualCastingEffectivenessMult {
 // src: PC_PDB_2019 0x142a39090: fMagicDualCastingEffectivenessMult. One definition, two functions: its dynamic initializer 0x142a39090 and its atexit
 // destructor 0x142ba72a0.
 SettingT<GameSettingCollection> fMagicDualCastingEffectivenessMult("fMagicDualCastingEffectivenessMult", 0.0f);
-}   // namespace ns_atexit_fMagicDualCastingEffectivenessMult
 
 // @f4 0x142ba72e0
 namespace ns_atexit_fMagicDualCastingTimeBase {
@@ -675,11 +653,9 @@ SettingT<GameSettingCollection> fMagicEnchantmentDrainMult("fMagicEnchantmentDra
 }   // namespace ns_atexit_fMagicEnchantmentDrainMult
 
 // @f4 0x142ba74a0
-namespace ns_atexit_fMagicExplosionAgilityMult {
 // src: PC_PDB_2019 0x142a39410: fMagicExplosionAgilityMult. One definition, two functions: its dynamic initializer 0x142a39410 and its atexit
 // destructor 0x142ba74a0.
 SettingT<GameSettingCollection> fMagicExplosionAgilityMult("fMagicExplosionAgilityMult", 0.0f);
-}   // namespace ns_atexit_fMagicExplosionAgilityMult
 
 // @f4 0x142ba74e0
 namespace ns_atexit_fMagicExplosionClutterMult {
@@ -731,11 +707,9 @@ SettingT<GameSettingCollection> fMagicExplosionPowerMult("fMagicExplosionPowerMu
 }   // namespace ns_atexit_fMagicExplosionPowerMult
 
 // @f4 0x142ba76a0
-namespace ns_atexit_fMagicGuideSpacing {
 // src: PC_PDB_2019 0x142a39790: fMagicGuideSpacing. One definition, two functions: its dynamic initializer 0x142a39790 and its atexit
 // destructor 0x142ba76a0.
 SettingT<GameSettingCollection> fMagicGuideSpacing("fMagicGuideSpacing", 500.0f);
-}   // namespace ns_atexit_fMagicGuideSpacing
 
 // @f4 0x142ba76e0
 namespace ns_atexit_fMagicLesserPowerCooldownTimer {
@@ -787,11 +761,9 @@ SettingT<GameSettingCollection> fMagicPCSkillCostScale("fMagicPCSkillCostScale",
 }   // namespace ns_atexit_fMagicPCSkillCostScale
 
 // @f4 0x142ba78a0
-namespace ns_atexit_fMagicPlayerMinimumInvisibility {
 // src: PC_PDB_2019 0x142a39b10: fMagicPlayerMinimumInvisibility. One definition, two functions: its dynamic initializer 0x142a39b10 and its atexit
 // destructor 0x142ba78a0.
 SettingT<GameSettingCollection> fMagicPlayerMinimumInvisibility("fMagicPlayerMinimumInvisibility", 0.1f);
-}   // namespace ns_atexit_fMagicPlayerMinimumInvisibility
 
 // @f4 0x142ba78e0
 namespace ns_atexit_fMagicPostDrawCastDelay {
@@ -843,11 +815,9 @@ SettingT<GameSettingCollection> fMagicResistTargetWillpowerMult("fMagicResistTar
 }   // namespace ns_atexit_fMagicResistTargetWillpowerMult
 
 // @f4 0x142ba7aa0
-namespace ns_atexit_fMagicSkillCostScale {
 // src: PC_PDB_2019 0x142a39e90: fMagicSkillCostScale. One definition, two functions: its dynamic initializer 0x142a39e90 and its atexit
 // destructor 0x142ba7aa0.
 SettingT<GameSettingCollection> fMagicSkillCostScale("fMagicSkillCostScale", 0.5f);
-}   // namespace ns_atexit_fMagicSkillCostScale
 
 // @f4 0x142ba7ae0
 namespace ns_atexit_fMagicSummonMaxAppearTime {
@@ -899,11 +869,9 @@ SettingT<GameSettingCollection> fMagicTelekinesisComplexSpringElasticity("fMagic
 }   // namespace ns_atexit_fMagicTelekinesisComplexSpringElasticity
 
 // @f4 0x142ba7ca0
-namespace ns_atexit_fMagicTelekinesisDamageBase {
 // src: PC_PDB_2019 0x142a3a210: fMagicTelekinesisDamageBase. One definition, two functions: its dynamic initializer 0x142a3a210 and its atexit
 // destructor 0x142ba7ca0.
 SettingT<GameSettingCollection> fMagicTelekinesisDamageBase("fMagicTelekinesisDamageBase", 5.0f);
-}   // namespace ns_atexit_fMagicTelekinesisDamageBase
 
 // @f4 0x142ba7ce0
 namespace ns_atexit_fMagicTelekinesisDamageMult {
@@ -955,11 +923,9 @@ SettingT<GameSettingCollection> fMagicTelekinesisMoveAccelerate("fMagicTelekines
 }   // namespace ns_atexit_fMagicTelekinesisMoveAccelerate
 
 // @f4 0x142ba7ea0
-namespace ns_atexit_fMagicTelekinesisMoveBase {
 // src: PC_PDB_2019 0x142a3a590: fMagicTelekinesisMoveBase. One definition, two functions: its dynamic initializer 0x142a3a590 and its atexit
 // destructor 0x142ba7ea0.
 SettingT<GameSettingCollection> fMagicTelekinesisMoveBase("fMagicTelekinesisMoveBase", 50.0f);
-}   // namespace ns_atexit_fMagicTelekinesisMoveBase
 
 // @f4 0x142ba7ee0
 namespace ns_atexit_fMagicTelekinesisMoveMax {
@@ -1011,11 +977,9 @@ SettingT<GameSettingCollection> fMagicTelekinesisThrowMax("fMagicTelekinesisThro
 }   // namespace ns_atexit_fMagicTelekinesisThrowMax
 
 // @f4 0x142ba80a0
-namespace ns_atexit_fMagicTrackingLimit {
 // src: PC_PDB_2019 0x142a3a910: fMagicTrackingLimit. One definition, two functions: its dynamic initializer 0x142a3a910 and its atexit
 // destructor 0x142ba80a0.
 SettingT<GameSettingCollection> fMagicTrackingLimit("fMagicTrackingLimit", 3.0f);
-}   // namespace ns_atexit_fMagicTrackingLimit
 
 // @f4 0x142ba80e0
 namespace ns_atexit_fMagicTrackingLimitComplex {
@@ -1067,11 +1031,9 @@ SettingT<GameSettingCollection> fMagicVACPartTargetedMult("fMagicVACPartTargeted
 }   // namespace ns_atexit_fMagicVACPartTargetedMult
 
 // @f4 0x142ba82a0
-namespace ns_atexit_fMagicWardPowerMaxBase {
 // src: PC_PDB_2019 0x142a3ac90: fMagicWardPowerMaxBase. One definition, two functions: its dynamic initializer 0x142a3ac90 and its atexit
 // destructor 0x142ba82a0.
 SettingT<GameSettingCollection> fMagicWardPowerMaxBase("fMagicWardPowerMaxBase", 0.5f);
-}   // namespace ns_atexit_fMagicWardPowerMaxBase
 
 // @f4 0x142ba82e0
 namespace ns_atexit_fMagicWardPowerMaxMult {
@@ -1123,11 +1085,9 @@ SettingT<GameSettingCollection> fShockBoltGrowWidth("fShockBoltGrowWidth", 1.0f)
 }   // namespace ns_atexit_fShockBoltGrowWidth
 
 // @f4 0x142ba84a0
-namespace ns_atexit_fShockBoltSmallWidth {
 // src: PC_PDB_2019 0x142a3b030: fShockBoltSmallWidth. One definition, two functions: its dynamic initializer 0x142a3b030 and its atexit
 // destructor 0x142ba84a0.
 SettingT<GameSettingCollection> fShockBoltSmallWidth("fShockBoltSmallWidth", 3.0f);
-}   // namespace ns_atexit_fShockBoltSmallWidth
 
 // @f4 0x142ba84e0
 namespace ns_atexit_fShockBoltsLength {
@@ -1179,11 +1139,9 @@ SettingT<GameSettingCollection> fShockBranchSegmentLength("fShockBranchSegmentLe
 }   // namespace ns_atexit_fShockBranchSegmentLength
 
 // @f4 0x142ba86a0
-namespace ns_atexit_fShockBranchSegmentVariance {
 // src: PC_PDB_2019 0x142a3b3b0: fShockBranchSegmentVariance. One definition, two functions: its dynamic initializer 0x142a3b3b0 and its atexit
 // destructor 0x142ba86a0.
 SettingT<GameSettingCollection> fShockBranchSegmentVariance("fShockBranchSegmentVariance", 20.0f);
-}   // namespace ns_atexit_fShockBranchSegmentVariance
 
 // @f4 0x142ba86e0
 namespace ns_atexit_fShockBranchSubSegmentVariance {
@@ -1235,11 +1193,9 @@ SettingT<GameSettingCollection> fShockGlowColorG("fShockGlowColorG", 0.6f);
 }   // namespace ns_atexit_fShockGlowColorG
 
 // @f4 0x142ba88a0
-namespace ns_atexit_fShockGlowColorR {
 // src: PC_PDB_2019 0x142a3b730: fShockGlowColorR. One definition, two functions: its dynamic initializer 0x142a3b730 and its atexit
 // destructor 0x142ba88a0.
 SettingT<GameSettingCollection> fShockGlowColorR("fShockGlowColorR", 0.0f);
-}   // namespace ns_atexit_fShockGlowColorR
 
 // @f4 0x142ba88e0
 namespace ns_atexit_fShockSegmentLength {
@@ -1291,11 +1247,9 @@ SettingT<GameSettingCollection> fSpellmakingGoldMult("fSpellmakingGoldMult", 1.0
 }   // namespace ns_atexit_fSpellmakingGoldMult
 
 // @f4 0x142ba8aa0
-namespace ns_atexit_fSummonDistanceCheckThreshold {
 // src: PC_PDB_2019 0x142a3baf0: fSummonDistanceCheckThreshold. One definition, two functions: its dynamic initializer 0x142a3baf0 and its atexit
 // destructor 0x142ba8aa0.
 SettingT<GameSettingCollection> fSummonDistanceCheckThreshold("fSummonDistanceCheckThreshold", 750.0f);
-}   // namespace ns_atexit_fSummonDistanceCheckThreshold
 
 // @f4 0x142ba8ae0
 namespace ns_atexit_fSummonedCreatureSearchRadius {
@@ -1347,11 +1301,9 @@ SettingT<GameSettingCollection> fWortcraftChanceIntDenom("fWortcraftChanceIntDen
 }   // namespace ns_atexit_fWortcraftChanceIntDenom
 
 // @f4 0x142ba8ca0
-namespace ns_atexit_fWortcraftChanceLuckDenom {
 // src: PC_PDB_2019 0x142a3be70: fWortcraftChanceLuckDenom. One definition, two functions: its dynamic initializer 0x142a3be70 and its atexit
 // destructor 0x142ba8ca0.
 SettingT<GameSettingCollection> fWortcraftChanceLuckDenom("fWortcraftChanceLuckDenom", 10.0f);
-}   // namespace ns_atexit_fWortcraftChanceLuckDenom
 
 // @f4 0x142ba8ce0
 namespace ns_atexit_fWortcraftStrChanceDenom {
@@ -1403,11 +1355,9 @@ SettingT<GameSettingCollection> iMagicGuideWaypoints("iMagicGuideWaypoints", 10)
 }   // namespace ns_atexit_iMagicGuideWaypoints
 
 // @f4 0x142ba8ea0
-namespace ns_atexit_iMagicLightMaxCount {
 // src: PC_PDB_2019 0x142a3c1a0: iMagicLightMaxCount. One definition, two functions: its dynamic initializer 0x142a3c1a0 and its atexit
 // destructor 0x142ba8ea0.
 SettingT<GameSettingCollection> iMagicLightMaxCount("iMagicLightMaxCount", 4);
-}   // namespace ns_atexit_iMagicLightMaxCount
 
 // @f4 0x142ba8ee0
 namespace ns_atexit_iMaxPlayerRunes {
@@ -1459,11 +1409,9 @@ SettingT<GameSettingCollection> iShockSegmentsPerBolt("iShockSegmentsPerBolt", 2
 }   // namespace ns_atexit_iShockSegmentsPerBolt
 
 // @f4 0x142ba90a0
-namespace ns_atexit_iShockSubSegments {
 // src: PC_PDB_2019 0x142a3c4a0: iShockSubSegments. One definition, two functions: its dynamic initializer 0x142a3c4a0 and its atexit
 // destructor 0x142ba90a0.
 SettingT<GameSettingCollection> iShockSubSegments("iShockSubSegments", 1);
-}   // namespace ns_atexit_iShockSubSegments
 
 // @f4 0x142ba90e0
 namespace ns_atexit_sMagicGuideNoMarker {

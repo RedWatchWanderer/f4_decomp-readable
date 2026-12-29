@@ -600,7 +600,6 @@ void BGSBtrDB_OutputCache(__int64 apStream, int auiMinReferences)
 }   // namespace ns_BGSBtrDB_OutputCache
 
 // @f4 0x1407b8d20
-namespace ns_BGSBtrDB_InitSDM {
 extern "C" void BSResource_GetLocationRoot(void* self, int32_t value);
 extern "C" void* BSResource_EntryDB_BGSBtrDB_DBTraits_ctor(void* self);
 extern "C" void BSResource_RegisterDBForExtension(uint32_t value, void* ptr);
@@ -621,7 +620,6 @@ extern "C" void BGSBtrDB_InitSDM()
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(ptr) + 0x100) = local;
     BSResource_RegisterDBForExtension(BtrID_uiExt, BSTSingletonSDMBase_pinstanceS_BGSBtrDB);
 }
-}   // namespace ns_BGSBtrDB_InitSDM
 
 // @f4 0x1407b8d80
 namespace ns_BGSBtrDB_KillSDM {
@@ -2287,7 +2285,6 @@ bool BGSTerrainChunk_lambda_6b1579d7_helper_func_cdecl(void* const& item)
 }   // namespace ns_BGSTerrainChunk_lambda_6b1579d7_helper_func_cdecl
 
 // @f4 0x1407ba5c0
-namespace ns_BGSTerrainChunk_lambda_b7836572_operator_call {
 void BSResource_RHandleType_operator_assign_BGSTerrainChunk(void* apA, void* apB);
 void BGSBtrDB_UpdateMultiBoundVisibilityFunctor_operator_call(void* apA, void* apB, void* apC);
 
@@ -2296,7 +2293,6 @@ void BGSTerrainChunk_lambda_b7836572_operator_call(void** apThis, void* apA, voi
 	BSResource_RHandleType_operator_assign_BGSTerrainChunk(apThis[1], apB);
 	BGSBtrDB_UpdateMultiBoundVisibilityFunctor_operator_call(apThis[0], apA, apThis[1]);
 }
-}   // namespace ns_BGSTerrainChunk_lambda_b7836572_operator_call
 
 // @f4 0x1407ba620
 namespace ns_BGSTerrainChunk_lambda_2c828c22_operator_call {
@@ -4094,7 +4090,6 @@ void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
 }   // namespace ns_BSTIntrusiveRBTree_Rotate_BGSTerrainChunk_BGSBtrDB_512_LeftRight
 
 // @f4 0x1407bc050
-namespace ns_BSTIntrusiveRBTree_Rotate_BGSTerrainChunk_BGSBtrDB_512_RightLeft {
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
 void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
     uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[2]);
@@ -4120,7 +4115,6 @@ void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
     }
     pivot[5] = (pivot[5] & 1) | oldParent;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Rotate_BGSTerrainChunk_BGSBtrDB_512_RightLeft
 
 // @f4 0x1407bc0c0
 namespace ns_BSResource_StreamRequestGetStreamKey_BGSTerrainChunk {
@@ -6269,10 +6263,8 @@ int BSResource_EntryDBBase_DemandEntry_BGSBtrDB(void* first, const char* name, C
 }   // namespace ns_BSResource_EntryDBBase_DemandEntry_BGSBtrDB
 
 // @f4 0x1407be220
-namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_DoLoadIfSameOrBetter {
 extern "C" void BSResource_EntryDBBase_PopIfSameOrBetter_BGSBtrDB(char*, int, unsigned char);
 void BSResource_EntryDB_BGSBtrDB_DBTraits_DoLoadIfSameOrBetter(char* self, int a) { BSResource_EntryDBBase_PopIfSameOrBetter_BGSBtrDB(self + 0x100, a, 1); }
-}   // namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_DoLoadIfSameOrBetter
 
 // @f4 0x1407be230
 namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_DoMergeLoadsFromTo {
@@ -8663,7 +8655,6 @@ void init_DetailNormalTextureHandle()
 }   // namespace ns_init_DetailNormalTextureHandle
 
 // @f4 0x142a67330
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTerrainChunk {
 extern unsigned char EmptyIdentifierSC_BGSTerrainChunk[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -8671,7 +8662,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSTerrainChunk()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSTerrainChunk, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTerrainChunk
 
 // @f4 0x142a67340
 namespace ns_init_NoiseTextureHandle {

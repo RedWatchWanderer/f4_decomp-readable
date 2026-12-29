@@ -163,7 +163,6 @@ Object* bnet_UserProvider_ctor_InternalUser(Object* apThis, unsigned __int64 aui
 }   // namespace ns_bnet_UserProvider_ctor_InternalUser
 
 // @f4 0x14264c010
-namespace ns_bnet_UserProvider_ctor_User {
 void bnet_GetWeakUser(void* apThis);
 
 void* bnet_UserProvider_ctor_User(void* apThis)
@@ -171,10 +170,8 @@ void* bnet_UserProvider_ctor_User(void* apThis)
 	bnet_GetWeakUser(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_UserProvider_ctor_User
 
 // @f4 0x14264c040
-namespace ns_bnet_UserProvider_GetUser {
 void std_weak_ptr_bnet_InternalUser_lock(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
 
 unsigned __int64 bnet_UserProvider_GetUser(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
@@ -182,4 +179,3 @@ unsigned __int64 bnet_UserProvider_GetUser(unsigned __int64 auiArg0, unsigned __
 	std_weak_ptr_bnet_InternalUser_lock(auiArg0, auiArg1, auiArg2, auiArg3, 0);
 	return auiArg1;
 }
-}   // namespace ns_bnet_UserProvider_GetUser

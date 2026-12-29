@@ -3073,7 +3073,6 @@ void hkbStateMachine::removeState(int stateId)
 }   // namespace ns_hkbStateMachine_removeState
 
 // @f4 0x14189b920
-namespace ns_hkbStateMachine_getUnusedStateId {
 int hkbStateMachine_getStateIndex(void* collection, int index);
 
 int hkbStateMachine_getUnusedStateId(void* collection)
@@ -3083,7 +3082,6 @@ int hkbStateMachine_getUnusedStateId(void* collection)
         ++index;
     return index;
 }
-}   // namespace ns_hkbStateMachine_getUnusedStateId
 
 // @f4 0x14189b970
 namespace ns_hkbStateMachine_changeStateId {
@@ -4333,7 +4331,6 @@ void hkbStateMachine::endTransition(int transitionIndex, const hkbContext& conte
 }   // namespace ns_hkbStateMachine_endTransition
 
 // @f4 0x14189ed00
-namespace ns_hkbStateMachine_processEvent {
 void hkbStateMachine_updateTransitions(void*, void*, int, int);
 void hkbStateMachine_updateTransitionIntervalsForEvent(void*, int, int);
 
@@ -4345,7 +4342,6 @@ void hkbStateMachine_processEvent(void* apArg1, void* apArg2, int apArg3)
     }
     hkbStateMachine_updateTransitions(apArg1, apArg2, apArg3, 0);
 }
-}   // namespace ns_hkbStateMachine_processEvent
 
 // @f4 0x14189ed50
 namespace ns_hkbStateMachine_updateTransitions {
@@ -5203,7 +5199,6 @@ const hkbBehaviorGraph::StateMachineInfo* hkbStateMachine::getNestedStateMachine
 }   // namespace ns_hkbStateMachine_getNestedStateMachineInfo
 
 // @f4 0x14189fdf0
-namespace ns_hkbStateMachine_getCurrentActiveChild {
 // src: PC_PDB_2019 0x14189fdf0 (declaration types; members are read and written at byte offsets)
 
 uint8_t* hkbStateMachine_getCurrentActiveChild(uint8_t* self)
@@ -5214,7 +5209,6 @@ uint8_t* hkbStateMachine_getCurrentActiveChild(uint8_t* self)
         return (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::hkbStateMachine *)self)->m_states_m_data + ((uint64_t)(uint32_t)((fields::hkbStateMachine *)self)->m_sCurrentStateIndexAndEntered >> (uint8_t)0x1) * 8)) + 0x58);
     }
 }
-}   // namespace ns_hkbStateMachine_getCurrentActiveChild
 
 // @f4 0x1418a04f0
 namespace ns_hkbStateMachine_getRandomState {
@@ -5533,7 +5527,6 @@ void hkbStateMachine_sendCurrentStateOnExit(EntryOwner* owner, void* arg)
 }   // namespace ns_hkbStateMachine_sendCurrentStateOnExit
 
 // @f4 0x1418a0a00
-namespace ns_hkbStateMachine_setCurrentStateID {
 extern uint64_t hkbStateMachine_getStateIndex(void);
 
 void hkbStateMachine_setCurrentStateID(int64_t self,uint32_t aiStateIDToSet)
@@ -5545,7 +5538,6 @@ void hkbStateMachine_setCurrentStateID(int64_t self,uint32_t aiStateIDToSet)
   *(short *)&((fields::hkbStateMachine *)self)->m_sCurrentStateIndexAndEntered = stateIndex * 2;
   return;
 }
-}   // namespace ns_hkbStateMachine_setCurrentStateID
 
 // @f4 0x1418a0b30
 namespace ns_hkMemoryAllocator_bufAlloc_hkbStateListener {
@@ -6225,7 +6217,6 @@ Map::~hkLocalPointerMap() {
 }   // namespace ns_hkLocalPointerMap_dtor_hkbStateMachine
 
 // @f4 0x1418a1a30
-namespace ns_hkPointerMap_dtor_TransitionInfo {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -6235,7 +6226,6 @@ void hkPointerMap_dtor_TransitionInfo(void* apArg1)
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_dtor_TransitionInfo
 
 // @f4 0x1418a1a60
 namespace ns_hkRefPtr_hkbStateMachine_EventPropertyArray_dtor {
@@ -6550,7 +6540,6 @@ void hkbStateMachine_operator_new(unsigned long long value)
 }   // namespace ns_hkbStateMachine_operator_new
 
 // @f4 0x1418a1d80
-namespace ns_hkbStateMachine_EventPropertyArray_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -6564,10 +6553,8 @@ void hkbStateMachine_EventPropertyArray_operator_delete(GameObject* object, uint
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbStateMachine_EventPropertyArray_operator_delete
 
 // @f4 0x1418a1dd0
-namespace ns_hkbStateMachine_StateInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -6581,10 +6568,8 @@ void hkbStateMachine_StateInfo_operator_delete(GameObject* object, uint64_t inde
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbStateMachine_StateInfo_operator_delete
 
 // @f4 0x1418a1e20
-namespace ns_hkbStateMachine_TransitionInfoArray_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -6598,7 +6583,6 @@ void hkbStateMachine_TransitionInfoArray_operator_delete(GameObject* object, uin
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbStateMachine_TransitionInfoArray_operator_delete
 
 // @f4 0x1418a1e70
 namespace ns_hkbBindable_operator_delete {
@@ -6655,7 +6639,6 @@ void hkbEventProperty_operator_delete(void* p, uint64_t __formal)
 }   // namespace ns_hkbEventProperty_operator_delete
 
 // @f4 0x1418a1f00
-namespace ns_hkbStateMachine_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -6669,7 +6652,6 @@ void hkbStateMachine_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbStateMachine_operator_delete
 
 // @f4 0x1418a1f50
 namespace ns_hkArray_hkbStateListener_hkContainerHeapAllocator_operator_assign {
@@ -8487,7 +8469,6 @@ Element6* hkArray6::hkArray_expandOne_TransitionInfoReference()
 }   // namespace ns_hkArray_expandOne_TransitionInfoReference
 
 // @f4 0x1418a38a0
-namespace ns_hkbBehaviorGraph_getBehaviorTemplateFromStateMachineTemplate {
 uint64_t hkMapBase_getWithDefault_uint64(uint64_t, uint64_t, uint64_t);
 
 uint64_t hkbBehaviorGraph_getBehaviorTemplateFromStateMachineTemplate(int64_t self,uint64_t stateMachineTemplate)
@@ -8499,7 +8480,6 @@ uint64_t hkbBehaviorGraph_getBehaviorTemplateFromStateMachineTemplate(int64_t se
   return *(uint64_t *)
           (*(int64_t *)(*(int64_t *)&((fields::hkbBehaviorGraph *)self)->m_globalTransitionData_m_pntr + 0x10) + 8 + (int64_t)uint * 0x30);
 }
-}   // namespace ns_hkbBehaviorGraph_getBehaviorTemplateFromStateMachineTemplate
 
 // @f4 0x1418a3c10
 namespace ns_hkArray_hkbStateMachine_StateInfo_hkContainerHeapAllocator_pushBack {

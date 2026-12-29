@@ -24,7 +24,6 @@ Object* Object::Scaleform_Render_RenderQueue_Iterator_ctor(void* pointer, uint32
 }   // namespace ns_Scaleform_Render_RenderQueue_Iterator_ctor
 
 // @f4 0x14232f780
-namespace ns_Scaleform_Render_RQCacheInterface_ctor {
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields10And0And8(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 16) = 0;
@@ -32,10 +31,8 @@ uint8_t* InitializeFields10And0And8(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;
     return fields;
 }
-}   // namespace ns_Scaleform_Render_RQCacheInterface_ctor
 
 // @f4 0x14232f790
-namespace ns_Scaleform_Render_RenderQueue_ctor {
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And10And18(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 0) = 0;
@@ -44,7 +41,6 @@ uint8_t* InitializeFields0And8And10And18(uint8_t* fields) {
     fields[24] = 0;
     return fields;
 }
-}   // namespace ns_Scaleform_Render_RenderQueue_ctor
 
 // @f4 0x14232f7b0
 namespace ns_Scaleform_Render_RenderQueueProcessor_ctor {
@@ -122,12 +118,10 @@ void Scaleform_Render_RenderQueue_dtor(ObjectHolder* holder)
 }   // namespace ns_Scaleform_Render_RenderQueue_dtor
 
 // @f4 0x14232f820
-namespace ns_Scaleform_Render_RenderQueueProcessor_dtor {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_RenderQueueProcessor_dtor()
 {
 }
-}   // namespace ns_Scaleform_Render_RenderQueueProcessor_dtor
 
 // @f4 0x14232f830
 namespace ns_Scaleform_Render_RenderQueue_Iterator_operator_assign {

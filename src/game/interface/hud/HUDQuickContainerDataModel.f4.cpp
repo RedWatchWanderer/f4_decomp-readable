@@ -3847,8 +3847,6 @@ SettingT<INISettingCollection> uQCInventorySortThreshold("uQCInventorySortThresh
 }   // namespace ns_init_uQCInventorySortThreshold
 
 // @f4 0x142bcabf0
-namespace ns_atexit_uQCInventorySortThreshold {
 // src: PC_PDB_2019 0x142a80d30: uQCInventorySortThreshold. One definition, two functions: its dynamic initializer 0x142a80d30 and its atexit
 // destructor 0x142bcabf0.
 SettingT<INISettingCollection> uQCInventorySortThreshold("uQCInventorySortThreshold:Interface", 15u);
-}   // namespace ns_atexit_uQCInventorySortThreshold

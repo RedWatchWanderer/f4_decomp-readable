@@ -1189,13 +1189,11 @@ extern "C" bool Scaleform_Render_BevelFilter_CanCacheAcrossTransform(void* self,
 }   // namespace ns_Scaleform_Render_BevelFilter_CanCacheAcrossTransform
 
 // @f4 0x142328350
-namespace ns_Scaleform_Render_BlurFilterImpl_CanCacheAcrossTransform {
 // Returns true when the low byte of the fourth argument is zero.
 bool Scaleform_Render_BlurFilterImpl_CanCacheAcrossTransform(int self, int deltaTrans, int deltaRot, unsigned char deltaScale)
 {
     return deltaScale == 0;
 }
-}   // namespace ns_Scaleform_Render_BlurFilterImpl_CanCacheAcrossTransform
 
 // @f4 0x142328360
 namespace ns_Scaleform_Render_CacheAsBitmapFilter_CanCacheAcrossTransform {
@@ -1206,12 +1204,10 @@ bool Scaleform_Render_CacheAsBitmapFilter_CanCacheAcrossTransform(const void*, c
 }   // namespace ns_Scaleform_Render_CacheAsBitmapFilter_CanCacheAcrossTransform
 
 // @f4 0x142328370
-namespace ns_Scaleform_Render_ColorMatrixFilter_CanCacheAcrossTransform {
 bool Scaleform_Render_ColorMatrixFilter_CanCacheAcrossTransform(const void*, const void*, const void*, unsigned char value)
 {
     return value == 0;
 }
-}   // namespace ns_Scaleform_Render_ColorMatrixFilter_CanCacheAcrossTransform
 
 // @f4 0x142328380
 namespace ns_Scaleform_Render_DisplacementMapFilter_CanCacheAcrossTransform {
@@ -1251,7 +1247,6 @@ bool Scaleform_Render_FilterSet_CanCacheAcrossTransform(ChildList14232* list, bo
 }   // namespace ns_Scaleform_Render_FilterSet_CanCacheAcrossTransform
 
 // @f4 0x142328420
-namespace ns_Scaleform_Render_ShadowFilter_CanCacheAcrossTransform {
 extern "C" bool Scaleform_Render_ShadowFilter_CanCacheAcrossTransform(void* self, void* deltaTrans, uint8_t deltaRot, uint8_t deltaScale)
 {
     if (deltaRot != 0 || deltaScale != 0)
@@ -1260,7 +1255,6 @@ extern "C" bool Scaleform_Render_ShadowFilter_CanCacheAcrossTransform(void* self
     }
     return true;
 }
-}   // namespace ns_Scaleform_Render_ShadowFilter_CanCacheAcrossTransform
 
 // @f4 0x142328430
 namespace ns_Scaleform_ArrayBase_Clear_Ptr {
@@ -1443,7 +1437,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_ShadowFilter_Clone
 
 // @f4 0x142328a10
-namespace ns_Scaleform_ConstructorMov_Scaleform_Ptr_Scaleform_Render_Filter_Construct {
 extern "C" void Scaleform_RefCountImpl_AddRef(void* ptr);
 
 extern "C" void Scaleform_ConstructorMov_Scaleform_Ptr_Scaleform_Render_Filter_Construct(void** self, void** src)
@@ -1457,7 +1450,6 @@ extern "C" void Scaleform_ConstructorMov_Scaleform_Ptr_Scaleform_Render_Filter_C
     }
     *self = *src;
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_Ptr_Scaleform_Render_Filter_Construct
 
 // @f4 0x142328aa0
 namespace ns_Scaleform_ConstructorMov_DestructArray_Filter {
@@ -1716,13 +1708,11 @@ unsigned char Scaleform_Render_BlurFilter_IsContributing(Object* apThis)
 }   // namespace ns_Scaleform_Render_BlurFilter_IsContributing
 
 // @f4 0x142328d60
-namespace ns_Scaleform_Render_CacheAsBitmapFilter_IsContributing {
 // Always true (a trivial override).
 bool Scaleform_Render_CacheAsBitmapFilter_IsContributing()
 {
     return true;
 }
-}   // namespace ns_Scaleform_Render_CacheAsBitmapFilter_IsContributing
 
 // @f4 0x142328d70
 namespace ns_Scaleform_Render_ColorMatrixFilter_IsContributing {
@@ -1738,13 +1728,11 @@ bool Scaleform_Render_ColorMatrixFilter_IsContributing(uint64_t self, uint64_t a
 }   // namespace ns_Scaleform_Render_ColorMatrixFilter_IsContributing
 
 // @f4 0x142328da0
-namespace ns_Scaleform_Render_DisplacementMapFilter_IsContributing {
 // Always true (a trivial override).
 bool Scaleform_Render_DisplacementMapFilter_IsContributing()
 {
     return true;
 }
-}   // namespace ns_Scaleform_Render_DisplacementMapFilter_IsContributing
 
 // @f4 0x142328db0
 namespace ns_Scaleform_Render_FilterSet_IsContributing {
@@ -2188,7 +2176,6 @@ void Scaleform_Render_FilterSet_SetCacheAsBitmap(Handler* self, bool enable) {
 }   // namespace ns_Scaleform_Render_FilterSet_SetCacheAsBitmap
 
 // @f4 0x1423294d0
-namespace ns_Scaleform_Render_FilterSet_SetFilter {
 extern "C" void Scaleform_RefCountImpl_AddRef(void* self);
 extern "C" void Scaleform_RefCountImpl_Release(void* self);
 
@@ -2206,4 +2193,3 @@ extern "C" void Scaleform_Render_FilterSet_SetFilter(void* self, uint64_t index,
     }
     *slot = value;
 }
-}   // namespace ns_Scaleform_Render_FilterSet_SetFilter

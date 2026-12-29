@@ -4146,7 +4146,6 @@ void* Scaleform_GFx_AS3_Value_operator_assign_IMECandidateListStyle(void* apThis
 }   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_IMECandidateListStyle
 
 // @f4 0x14240b6c0
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_IMEEventEx {
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
 void* Scaleform_GFx_AS3_Value_operator_assign_IMEEventEx(void* apThis)
@@ -4154,7 +4153,6 @@ void* Scaleform_GFx_AS3_Value_operator_assign_IMEEventEx(void* apThis)
 	Scaleform_GFx_AS3_Value_Pick_Object(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_IMEEventEx
 
 // @f4 0x14240b6e0
 namespace ns_Scaleform_GFx_AS3_Value_operator_assign_KeyboardEventEx {
@@ -4190,7 +4188,6 @@ void* Scaleform_GFx_AS3_Value_operator_assign_MouseEventEx(void* apThis)
 }   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_MouseEventEx
 
 // @f4 0x14240b740
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_TextEventEx {
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
 void* Scaleform_GFx_AS3_Value_operator_assign_TextEventEx(void* apThis)
@@ -4198,7 +4195,6 @@ void* Scaleform_GFx_AS3_Value_operator_assign_TextEventEx(void* apThis)
 	Scaleform_GFx_AS3_Value_Pick_Object(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_TextEventEx
 
 // @f4 0x14240b780
 namespace ns_Scaleform_GFx_AS3_Convert_DisplayObjectContainer {
@@ -11221,7 +11217,6 @@ void Scaleform_GFx_AS3_ClassTraits_fl_gfx_FocusEventEx_dtor(TaggedOwner* owner)
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_gfx_FocusEventEx_dtor
 
 // @f4 0x142410950
-namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_FocusEventEx_dtor {
 uint64_t Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(uint64_t);
 uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
@@ -11243,7 +11238,6 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_gfx_FocusEventEx_dtor(uint64_t self)
     }
     return Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(self);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_FocusEventEx_dtor
 
 // @f4 0x1424109a0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_gfx_FocusManager_dtor {
@@ -13848,7 +13842,6 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_Clone(uint64_t ar
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_Clone
 
 // @f4 0x1424126c0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_KeyboardEventEx_Clone {
 uint64_t Scaleform_GFx_AS3_Instances_fl_events_Event_Clone();
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_gfx_KeyboardEventEx_Clone(uint64_t arg1, uint64_t arg2)
@@ -13877,7 +13870,6 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_gfx_KeyboardEventEx_Clone(uint64_t arg1,
     *reinterpret_cast<uint32_t*>(value3 + 0x78) = value21;
     return arg2;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_KeyboardEventEx_Clone
 
 // @f4 0x142412740
 namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_MouseEventEx_Clone {
@@ -14542,7 +14534,6 @@ N** Scaleform_GFx_AS3_InstanceTraits_fl_gfx_IMEEventEx_MakeInstance(N** __restri
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_gfx_IMEEventEx_MakeInstance
 
 // @f4 0x142413170
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_gfx_KeyboardEventEx_MakeInstance {
 uint64_t Scaleform_GFx_AS3_Traits_Alloc(uint64_t);
 uint64_t Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_ctor(uint64_t, uint64_t);
 
@@ -14561,7 +14552,6 @@ uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_gfx_KeyboardEventEx_MakeInstance(ui
     *reinterpret_cast<uint64_t*>(arg1) = 0;
     return arg1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_gfx_KeyboardEventEx_MakeInstance
 
 // @f4 0x1424131f0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_gfx_MouseCursorEvent_MakeInstance {
@@ -17195,7 +17185,6 @@ void Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_getControllerFocusGroup(Objec
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_getControllerFocusGroup
 
 // @f4 0x142414880
-namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_getControllerMaskByFocusGroup {
 uint64_t Scaleform_GFx_MovieImpl_GetControllerMaskByFocusGroup(uint64_t, uint32_t);
 
 uint64_t Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_getControllerMaskByFocusGroup(uint64_t self, uint64_t result, uint64_t focusGroupIdx)
@@ -17213,7 +17202,6 @@ uint64_t Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_getControllerMaskByFocusG
     *reinterpret_cast<uint32_t*>(result) = 0;
     return value2;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_getControllerMaskByFocusGroup
 
 // @f4 0x1424148d0
 namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_Extensions_getEdgeAAMode {

@@ -239,7 +239,6 @@ Object* bnet_AccessToken_ctor(Object* apThis, Arg1* apArg1)
 }   // namespace ns_bnet_AccessToken_ctor
 
 // @f4 0x142650f20
-namespace ns_bnet_AccessToken_GetTokenTypeFromStatusCode {
 int32_t bnet_AccessToken_GetTokenTypeFromStatusCode(uint32_t messageCode)
 {
     switch (messageCode)
@@ -250,15 +249,12 @@ int32_t bnet_AccessToken_GetTokenTypeFromStatusCode(uint32_t messageCode)
     default: return 0;
     }
 }
-}   // namespace ns_bnet_AccessToken_GetTokenTypeFromStatusCode
 
 // @f4 0x14267f850
-namespace ns_bnet_AccessToken_IsSet {
 bool bnet_AccessToken_IsSet(const void* self)
 {
     return *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(self) + 0x470) != 0x6u;
 }
-}   // namespace ns_bnet_AccessToken_IsSet
 
 // @f4 0x1426bf2a0
 namespace ns_bnet_AccessToken_operator_assign {

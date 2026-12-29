@@ -1817,7 +1817,6 @@ bool BGSAnimationSubGraphDataSingleton_lambda_b2f1c61a_operator_call(void*, void
 }   // namespace ns_BGSAnimationSubGraphDataSingleton_lambda_b2f1c61a_operator_call
 
 // @f4 0x140032b70
-namespace ns_BGSAnimationSubGraphDataSingleton_lambda_b2f1c61a_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -1827,7 +1826,6 @@ bool BGSAnimationSubGraphDataSingleton_lambda_b2f1c61a_helper_func_cdecl(void** 
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_BGSAnimationSubGraphDataSingleton_lambda_b2f1c61a_helper_func_cdecl
 
 // @f4 0x140032ba0
 namespace ns_BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ctor_BSScrapArrayAllocator {
@@ -3551,7 +3549,6 @@ void BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(EntryTable* tabl
 }   // namespace ns_BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton
 
 // @f4 0x140035100
-namespace ns_BSTSmallArray_unsigned_int_2_dtor {
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void*);
 extern "C" void BSTArrayBase_dtor(void*);
 
@@ -3565,7 +3562,6 @@ void BSTSmallArray_unsigned_int_2_dtor(void* self)
     }
     BSTArrayBase_dtor((char*)self + 0x10);
 }
-}   // namespace ns_BSTSmallArray_unsigned_int_2_dtor
 
 // @f4 0x140035140
 namespace ns_BSTSmallArray_BGSKeyword_1_dtor {
@@ -3827,14 +3823,12 @@ void*** BSTArrayIterator_BGSKeyword_operator_inc(void*** cursor)
 }   // namespace ns_BSTArrayIterator_BGSKeyword_operator_inc
 
 // @f4 0x140035480
-namespace ns_BSTArrayIterator_SubGraphData_operator_inc {
 // Second instance of the record-stride bump for its own block type.
 unsigned long long* BSTArrayIterator_SubGraphData_operator_inc(unsigned long long* self)
 {
     *self += 0x70;
     return self;
 }
-}   // namespace ns_BSTArrayIterator_SubGraphData_operator_inc
 
 // @f4 0x140035490
 namespace ns_BSTArrayIterator_RaceSubGraphData_operator_inc {
@@ -4443,13 +4437,11 @@ void __stdcall BSTArray_unsigned_int_BSTArrayHeapAllocator_DestructItems() {}
 }   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140035cc0
-namespace ns_BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_DestructItems {
 // Empty function: does nothing and returns. No vtable or name is known for it.
 // Real name unknown: no vtable or string refers to it.
 void BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_DestructItems
 
 // @f4 0x140035cd0
 namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_DestructItems {
@@ -4809,13 +4801,11 @@ uint64_t BSScrapArrayAllocator_QBuffer(const Object* object)
 }   // namespace ns_BSScrapArrayAllocator_QBuffer
 
 // @f4 0x140036320
-namespace ns_RaceSubGraphData_QInUse {
 bool RaceSubGraphData_QInUse(uint64_t self)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x1f8);
     return value1 > static_cast<uint8_t>(0);
 }
-}   // namespace ns_RaceSubGraphData_QInUse
 
 // @f4 0x140036330
 namespace ns_BSTSingletonSDMBase_QInstancePtr_BGSAnimationSubGraphDataSingleton {
@@ -5140,7 +5130,6 @@ void BSTHashMapBase_RemoveAt_uint_BSTDefaultScatterTable(char* self, uint32_t* p
 }   // namespace ns_BSTHashMapBase_RemoveAt_uint_BSTDefaultScatterTable
 
 // @f4 0x140036770
-namespace ns_BSTScatterTableKernel_RemoveAt_BSTScatterTableHeapAllocator_8 {
 void BSTScatterTableKernel_ConditionalRemoveAt_BSTScatterTableDefaultKVStorage(void* object, void* source, void* count, void* context, void*& value);
 
 void BSTScatterTableKernel_RemoveAt_BSTScatterTableHeapAllocator_8(void* object, void* source, void* count, void* context, void* value)
@@ -5148,7 +5137,6 @@ void BSTScatterTableKernel_RemoveAt_BSTScatterTableHeapAllocator_8(void* object,
     void* copy = value;
     BSTScatterTableKernel_ConditionalRemoveAt_BSTScatterTableDefaultKVStorage(object, source, count, context, copy);
 }
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_BSTScatterTableHeapAllocator_8
 
 // @f4 0x1400367a0
 namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_BSTScatterTableHeapAllocator {
@@ -5536,7 +5524,6 @@ void BSTArrayInternal_SwapItems_SubGraphData_112_Swap(void* a, void* b)
 }   // namespace ns_BSTArrayInternal_SwapItems_SubGraphData_112_Swap
 
 // @f4 0x140036fa0
-namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_begin {
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -5564,7 +5551,6 @@ Cursor* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_begin(Container
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_begin
 
 // @f4 0x1429a2260
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimationSubGraphDataSingleton {

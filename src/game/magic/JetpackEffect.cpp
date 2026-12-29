@@ -709,7 +709,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_JetpackEffect()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_JetpackEffect
 
 // @f4 0x142a965d0
-namespace ns_init_DEG_15_JetpackEffect {
 extern float DEG_1_JetpackEffect;
 extern float real_41700000;
 extern float DEG_15_JetpackEffect;
@@ -718,7 +717,6 @@ void init_DEG_15_JetpackEffect()
 {
 	DEG_15_JetpackEffect = real_41700000 * DEG_1_JetpackEffect;
 }
-}   // namespace ns_init_DEG_15_JetpackEffect
 
 // @f4 0x142a965f0
 namespace ns_init_DEG_1_JetpackEffect {
@@ -802,7 +800,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_JetpackEffect()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_JetpackEffect
 
 // @f4 0x142a966d0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_JetpackEffect {
 extern float fBS2HkScaleSC_JetpackEffect;
 extern float vBS2HkScaleSC_JetpackEffect;
 extern float vBS2HkScaleSC_m128_f32_1_JetpackEffect;
@@ -814,7 +811,6 @@ void init_bhkConvert_vBS2HkScaleSC_JetpackEffect()
 	vBS2HkScaleSC_m128_f32_1_JetpackEffect = fBS2HkScaleSC_JetpackEffect;
 	vBS2HkScaleSC_m128_f32_2_JetpackEffect = fBS2HkScaleSC_JetpackEffect;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_JetpackEffect
 
 // @f4 0x142a96700
 namespace ns_init_bhkConvert_vHk2BSScaleSC_JetpackEffect {

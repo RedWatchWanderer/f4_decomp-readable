@@ -138,7 +138,6 @@ void InitializeHdtObjectiveCompletedFixedString()
 }   // namespace ns_init_HUDCRC32_HDT_OBJECTIVE_COMPLETED
 
 // @f4 0x142a791f0
-namespace ns_init_HUDCRC32_HDT_OBJECTIVE_FAILED {
 class BSFixedString;
 
 extern BSFixedString HUDCRC32_HDT_OBJECTIVE_FAILED;
@@ -152,7 +151,6 @@ void InitializeHdtObjectiveFailedFixedString()
     BSFixedString_ctor_char(&HUDCRC32_HDT_OBJECTIVE_FAILED, "HDT_OBJECTIVE_FAILED");
     atexit_atonexit(atexit_HUDCRC32_HDT_OBJECTIVE_FAILED);
 }
-}   // namespace ns_init_HUDCRC32_HDT_OBJECTIVE_FAILED
 
 // @f4 0x142a79220
 namespace ns_init_HUDCRC32_HDT_QUEST_ADDED {
@@ -272,7 +270,6 @@ void InitializeHdtShowHitMarkerFixedString()
 }   // namespace ns_init_HUDCRC32_HDT_SHOW_HIT_MARKER
 
 // @f4 0x142a79370
-namespace ns_init_HUDCRC32_HDT_SHOW_LOCATION {
 class BSFixedString;
 
 extern BSFixedString HUDCRC32_HDT_SHOW_LOCATION;
@@ -286,7 +283,6 @@ void InitializeHdtShowLocationFixedString()
     BSFixedString_ctor_char(&HUDCRC32_HDT_SHOW_LOCATION, "HDT_SHOW_LOCATION");
     atexit_atonexit(atexit_HUDCRC32_HDT_SHOW_LOCATION);
 }
-}   // namespace ns_init_HUDCRC32_HDT_SHOW_LOCATION
 
 // @f4 0x142a793a0
 namespace ns_init_HUDCRC32_HDT_SHOW_STEALTH_METER {
@@ -380,14 +376,12 @@ void atexit_HUDCRC32_HDT_HIDE_SUBTITLE() { BSFixedString_dtor(&HUDCRC32_HDT_HIDE
 }   // namespace ns_atexit_HUDCRC32_HDT_HIDE_SUBTITLE
 
 // @f4 0x142bc84e0
-namespace ns_atexit_HUDCRC32_HDT_INVALID {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char HUDCRC32_HDT_INVALID;
 void BSFixedString_dtor(void *object);
 
 void atexit_HUDCRC32_HDT_INVALID() { BSFixedString_dtor(&HUDCRC32_HDT_INVALID); }
-}   // namespace ns_atexit_HUDCRC32_HDT_INVALID
 
 // @f4 0x142bc84f0
 namespace ns_atexit_HUDCRC32_HDT_LOCATION_DISCOVERED {
@@ -460,14 +454,12 @@ void atexit_HUDCRC32_HDT_QUEST_FAILED() { BSFixedString_dtor(&HUDCRC32_HDT_QUEST
 }   // namespace ns_atexit_HUDCRC32_HDT_QUEST_FAILED
 
 // @f4 0x142bc8560
-namespace ns_atexit_HUDCRC32_HDT_REFRESH_METERS {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char HUDCRC32_HDT_REFRESH_METERS;
 void BSFixedString_dtor(void *object);
 
 void atexit_HUDCRC32_HDT_REFRESH_METERS() { BSFixedString_dtor(&HUDCRC32_HDT_REFRESH_METERS); }
-}   // namespace ns_atexit_HUDCRC32_HDT_REFRESH_METERS
 
 // @f4 0x142bc8570
 namespace ns_atexit_HUDCRC32_HDT_SET_FORCE_SHOW_METER {

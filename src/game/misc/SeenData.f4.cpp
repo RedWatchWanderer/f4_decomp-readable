@@ -10,8 +10,6 @@ SettingT<INISettingCollection> iNumBitsForFullySeen("iNumBitsForFullySeen:Genera
 }   // namespace ns_init_iNumBitsForFullySeen
 
 // @f4 0x142bdc620
-namespace ns_atexit_iNumBitsForFullySeen {
 // src: PC_PDB_2019 0x142aa3b40: iNumBitsForFullySeen. One definition, two functions: its dynamic initializer 0x142aa3b40 and its atexit
 // destructor 0x142bdc620.
 SettingT<INISettingCollection> iNumBitsForFullySeen("iNumBitsForFullySeen:General", 248);
-}   // namespace ns_atexit_iNumBitsForFullySeen

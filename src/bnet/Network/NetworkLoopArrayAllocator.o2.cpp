@@ -11,7 +11,6 @@
 #include <xutility>
 
 // @f4 0x1425f24b0
-namespace ns_bnet_Network_NetworkLoopArrayAllocator_dtor {
 void bnet_ConnectionInfo_Server_dtor();
 void eh_vector_destructor_iterator(void*, int, int, void (*)());
 
@@ -19,7 +18,6 @@ void bnet_Network_NetworkLoopArrayAllocator_dtor(void* apArg1)
 {
     eh_vector_destructor_iterator(apArg1, 0xa68, 0x14, bnet_ConnectionInfo_Server_dtor);
 }
-}   // namespace ns_bnet_Network_NetworkLoopArrayAllocator_dtor
 
 // @f4 0x1425f3e70
 namespace ns_bnet_Network_NetworkLoopArrayAllocator_DeleteArray {

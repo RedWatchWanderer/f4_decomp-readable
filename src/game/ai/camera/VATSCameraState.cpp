@@ -177,14 +177,12 @@ void VATSCameraState_End(Object* apThis)
 }   // namespace ns_VATSCameraState_End
 
 // @f4 0x1412571b0
-namespace ns_VATSCameraState_GetTranslation {
 // src: REASONED copies the observed fields in order.
 void CopyDword3CTo0And40To4And44To8(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[15];
     dest[1] = src[16];
     dest[2] = src[17];
 }
-}   // namespace ns_VATSCameraState_GetTranslation
 
 // @f4 0x1412571d0
 namespace ns_VATSCameraState_SetCameraRotation {
@@ -231,7 +229,6 @@ int VATSCameraState_lambda_41e5d599_operator_call(Target** slot)
 }   // namespace ns_VATSCameraState_lambda_41e5d599_operator_call
 
 // @f4 0x141257250
-namespace ns_VATSCameraState_lambda_5e67d8cb_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
@@ -241,7 +238,6 @@ int VATSCameraState_lambda_5e67d8cb_operator_call(Target** slot)
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_VATSCameraState_lambda_5e67d8cb_operator_call
 
 // @f4 0x141257280
 namespace ns_VATSCameraState_lambda_13c7e1dc_operator_call {
@@ -283,7 +279,6 @@ bool VATSCameraState_lambda_1b6b3bf3_operator_call(void*, void** handle)
 }   // namespace ns_VATSCameraState_lambda_1b6b3bf3_operator_call
 
 // @f4 0x1412573d0
-namespace ns_VATSCameraState_lambda_1b6b3bf3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -292,7 +287,6 @@ bool VATSCameraState_lambda_1b6b3bf3_helper_func_cdecl(void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_VATSCameraState_lambda_1b6b3bf3_helper_func_cdecl
 
 // @f4 0x141257420
 namespace ns_VATSCameraState_lambda_222f37c0_operator_call {
@@ -437,7 +431,6 @@ Object* VATSCameraState_scalar_deleting_dtor(Object* apThis, unsigned int auiFla
 }   // namespace ns_VATSCameraState_scalar_deleting_dtor
 
 // @f4 0x142ac6250
-namespace ns_init_DEG_15_VATSCameraState {
 extern float DEG_1_VATSCameraState;
 extern float real_41700000;
 extern float DEG_15_VATSCameraState;
@@ -446,7 +439,6 @@ void init_DEG_15_VATSCameraState()
 {
 	DEG_15_VATSCameraState = real_41700000 * DEG_1_VATSCameraState;
 }
-}   // namespace ns_init_DEG_15_VATSCameraState
 
 // @f4 0x142ac6270
 namespace ns_init_DEG_1_VATSCameraState {
@@ -483,7 +475,6 @@ float init_bhkConvert_fBS2HkScaleSC_VATSCameraState()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_VATSCameraState
 
 // @f4 0x142ac6330
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_VATSCameraState {
 extern float DEG_15_VATSCameraState;
 extern float fMaxAngleToConsiderForwardC_VATSCameraState;
 
@@ -491,7 +482,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_VATSCameraState()
 {
     fMaxAngleToConsiderForwardC_VATSCameraState = DEG_15_VATSCameraState;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_VATSCameraState
 
 // @f4 0x142ac6350
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_VATSCameraState {
@@ -527,7 +517,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_VATSCameraState()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_VATSCameraState
 
 // @f4 0x142ac6420
-namespace ns_init_bhkConvert_vBS2HkScaleSC_VATSCameraState {
 extern float fBS2HkScaleSC_VATSCameraState;
 extern float vBS2HkScaleSC_VATSCameraState;
 extern float vBS2HkScaleSC_m128_f32_1_VATSCameraState;
@@ -539,7 +528,6 @@ void init_bhkConvert_vBS2HkScaleSC_VATSCameraState()
 	vBS2HkScaleSC_m128_f32_1_VATSCameraState = fBS2HkScaleSC_VATSCameraState;
 	vBS2HkScaleSC_m128_f32_2_VATSCameraState = fBS2HkScaleSC_VATSCameraState;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_VATSCameraState
 
 // @f4 0x142ac6450
 namespace ns_init_bhkConvert_vHk2BSScaleSC_VATSCameraState {

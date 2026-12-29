@@ -9,7 +9,6 @@
 #include "havok_base.h"
 
 // @f4 0x141720fd0
-namespace ns_hknpCharacterStateManager_ctor {
 extern unsigned char hknpCharacterStateManager_vftable[];
 
 uint64_t hknpCharacterStateManager_ctor(uint64_t self)
@@ -19,7 +18,6 @@ uint64_t hknpCharacterStateManager_ctor(uint64_t self)
     __stosq(reinterpret_cast<unsigned __int64*>(self + 0x10), static_cast<unsigned __int64>(static_cast<uint64_t>(0)), static_cast<uint64_t>(11));
     return self;
 }
-}   // namespace ns_hknpCharacterStateManager_ctor
 
 // @f4 0x1417210c0
 namespace ns_hknpCharacterStateManager_registerState {
@@ -57,12 +55,10 @@ void SetHavokReferenceSlot(HavokReferenceSlots* owner, hkReferencedObject& objec
 }   // namespace ns_hknpCharacterStateManager_registerState
 
 // @f4 0x141721160
-namespace ns_hknpCharacterStateManager_getState {
 unsigned __int64 hknpCharacterStateManager_getState(const unsigned __int64* values, int index)
 {
     return values[static_cast<__int64>(index) + 2];
 }
-}   // namespace ns_hknpCharacterStateManager_getState
 
 // @f4 0x141721170
 namespace ns_hknpCharacterStateManager_operator_delete {

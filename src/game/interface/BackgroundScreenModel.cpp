@@ -156,7 +156,6 @@ BackgroundScreenModel::~BackgroundScreenModel()
 }   // namespace ns_BackgroundScreenModel_dtor
 
 // @f4 0x1409e5b00
-namespace ns_BackgroundScreenModel_GetRenderer {
 // BackgroundScreenModel_GetRenderer: passes its argument to InterfaceStrings_QBackgroundScreenModel and that result on to Interface3D_Renderer_GetByName.
 // src: reasoned (name unknown)
 void* InterfaceStrings_QBackgroundScreenModel(void* a_value);
@@ -166,7 +165,6 @@ void BackgroundScreenModel_GetRenderer(void* a_value)
 {
     Interface3D_Renderer_GetByName(InterfaceStrings_QBackgroundScreenModel(a_value));
 }
-}   // namespace ns_BackgroundScreenModel_GetRenderer
 
 // @f4 0x1409e5b20
 namespace ns_BackgroundScreenModel_Show {
@@ -368,7 +366,6 @@ void BackgroundScreenModel_SetAttachedArtObject(Owner* owner, Refd* arg)
 }   // namespace ns_BackgroundScreenModel_SetAttachedArtObject
 
 // @f4 0x142a75500
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BackgroundScreenModel {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -381,4 +378,3 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BackgroundScreenModel

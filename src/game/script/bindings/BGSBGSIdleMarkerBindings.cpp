@@ -64,7 +64,6 @@ int init_BSScript_Constants_sSelfVarNameC_BGSBGSIdleMarkerBindings()
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSIdleMarkerBindings
 
 // @f4 0x142ad20f0
-namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSIdleMarkerBindings {
 struct BSFixedString;
 extern BSFixedString sStateVarNameC_BGSBGSIdleMarkerBindings;
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
@@ -77,7 +76,6 @@ int init_BSScript_Constants_sStateVarNameC_BGSBGSIdleMarkerBindings()
     BSFixedString_ctor_char(&sStateVarNameC_BGSBGSIdleMarkerBindings, "::State");
     return atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSIdleMarkerBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSIdleMarkerBindings
 
 // @f4 0x142ad2120
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSIdleMarkerBindings {
@@ -115,14 +113,12 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSIdleMarkerBindings() { BSF
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSIdleMarkerBindings
 
 // @f4 0x142bf6d20
-namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSIdleMarkerBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sSelfVarNameC_BGSBGSIdleMarkerBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSIdleMarkerBindings() { BSFixedString_dtor(&sSelfVarNameC_BGSBGSIdleMarkerBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSIdleMarkerBindings
 
 // @f4 0x142bf6d30
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSIdleMarkerBindings {

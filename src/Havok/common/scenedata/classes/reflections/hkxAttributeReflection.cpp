@@ -7,17 +7,14 @@
 #include "shared/HkReferencedObject.h"
 
 // @f4 0x141ab9b90
-namespace ns_hkxAttribute_staticClass {
 extern unsigned char hkxAttributeClass[];
 
 void* hkxAttribute_staticClass()
 {
     return hkxAttributeClass;
 }
-}   // namespace ns_hkxAttribute_staticClass
 
 // @f4 0x141ab9ba0
-namespace ns_finishLoadedObjecthkxAttribute {
 void hkxAttribute_ctor_hkFinishLoadedObjectFlag(void* pThis, int flag);
 
 void finishLoadedObjecthkxAttribute(void* p, int flag)
@@ -25,7 +22,6 @@ void finishLoadedObjecthkxAttribute(void* p, int flag)
     if (p)
         hkxAttribute_ctor_hkFinishLoadedObjectFlag(p, flag);
 }
-}   // namespace ns_finishLoadedObjecthkxAttribute
 
 // @f4 0x141ab9bc0
 namespace ns_cleanupLoadedObjecthkxAttribute {
@@ -70,7 +66,6 @@ void cleanupLoadedObjecthkxAttribute(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkxAttribute
 
 // @f4 0x142aeae60
-namespace ns_init_hkxAttributeClass {
 extern unsigned char hkxAttributeEnums[];
 extern unsigned char hkxAttributeClass_Members[];
 extern unsigned char hkxAttributeClass[];
@@ -81,4 +76,3 @@ void init_hkxAttributeClass()
 {
     hkClass_ctor(hkxAttributeClass, "hkxAttribute", 0, 16, 0, 0, hkxAttributeEnums, 1, hkxAttributeClass_Members, 2, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkxAttributeClass

@@ -3,8 +3,6 @@
 #include <new>
 
 // @f4 0x14212f980
-namespace ns_GFx_ValidateEvaluation {
 // Empty stub: returns immediately without touching any state.
 void GFx_ValidateEvaluation() {
 }
-}   // namespace ns_GFx_ValidateEvaluation

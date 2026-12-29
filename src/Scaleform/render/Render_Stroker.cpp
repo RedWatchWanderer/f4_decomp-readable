@@ -432,7 +432,6 @@ Entry12* Scaleform_Render_ArrayPaged_operator_index_StrokeVertex_16_Render_Strok
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokeVertex_16_Render_Stroker_2
 
 // @f4 0x142385e20
-namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokeSorter_VertexType {
 extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_StrokeSorter_VertexType(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint64_t* array = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(rcx) + 0x20);
@@ -443,7 +442,6 @@ extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_StrokeSorter_Vert
 
     return base_val + (static_cast<uint64_t>(offset_bits) << 4);
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokeSorter_VertexType
 
 // @f4 0x142385e40
 namespace ns_Scaleform_Render_ArrayUnsafe_operator_index_StrokeSorter_SortedPathType_Render_Stroker {
@@ -510,7 +508,6 @@ UnkObject *Scaleform_Render_StrokeSorter_scalar_deleting_dtor(UnkObject *object,
 }   // namespace ns_Scaleform_Render_StrokeSorter_scalar_deleting_dtor
 
 // @f4 0x142385e90
-namespace ns_Scaleform_Render_Stroker_scalar_deleting_dtor {
 extern void* Scaleform_Render_TessBase_vftable[];
 void FreeDefaultAlignedAllocation(void* apMemory);
 
@@ -521,7 +518,6 @@ void** Scaleform_Render_Stroker_scalar_deleting_dtor(void** apThis, unsigned int
 		FreeDefaultAlignedAllocation(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_Render_Stroker_scalar_deleting_dtor
 
 // @f4 0x142385ec0
 namespace ns_Scaleform_Render_StrokeSorter_AddCubic {
@@ -680,7 +676,6 @@ void StrokeSorter::AddOffset(CoordType offsetX, CoordType offsetY)
 }   // namespace ns_Scaleform_Render_StrokeSorter_AddOffset
 
 // @f4 0x142386150
-namespace ns_Scaleform_Render_StrokeSorter_AddQuad {
 struct PathBuilder;
 void Scaleform_Render_StrokeSorter_AddVertexNV(PathBuilder* path, float x, float y, uint32_t command);
 
@@ -690,7 +685,6 @@ void Scaleform_Render_StrokeSorter_AddQuad(PathBuilder* path, float startX, floa
     Scaleform_Render_StrokeSorter_AddVertexNV(path, startX, startY, lineCommand);
     return Scaleform_Render_StrokeSorter_AddVertexNV(path, endX, endY, lineCommand);
 }
-}   // namespace ns_Scaleform_Render_StrokeSorter_AddQuad
 
 // @f4 0x142386190
 namespace ns_Scaleform_Render_StrokePath_AddVertex {
@@ -1227,12 +1221,10 @@ void Stroker::CalcEquidistant(TessBase* tess, EquidistantDir dir)
 }   // namespace ns_Scaleform_Render_Stroker_CalcEquidistant
 
 // @f4 0x1423867b0
-namespace ns_Scaleform_Render_StrokePath_Clear {
 void Scaleform_Render_StrokePath_Clear(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
-}   // namespace ns_Scaleform_Render_StrokePath_Clear
 
 // @f4 0x1423867c0
 namespace ns_Scaleform_Render_StrokeSorter_Clear {
@@ -1482,12 +1474,10 @@ bool StrokePath::ClosePath()
 }   // namespace ns_Scaleform_Render_StrokePath_ClosePath
 
 // @f4 0x1423869a0
-namespace ns_Scaleform_Render_StrokeSorter_ClosePath {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_StrokeSorter_ClosePath()
 {
 }
-}   // namespace ns_Scaleform_Render_StrokeSorter_ClosePath
 
 // @f4 0x1423869b0
 namespace ns_Scaleform_Render_Stroker_ClosePath {
@@ -1639,12 +1629,10 @@ void StrokeSorter::FinalizePath(unsigned closeFlag, unsigned, bool, bool)
 }   // namespace ns_Scaleform_Render_StrokeSorter_FinalizePath
 
 // @f4 0x142386ac0
-namespace ns_Scaleform_Render_Stroker_FinalizePath {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_Stroker_FinalizePath()
 {
 }
-}   // namespace ns_Scaleform_Render_Stroker_FinalizePath
 
 // @f4 0x142387240
 namespace ns_Scaleform_Render_Stroker_GenerateStroke {
@@ -1951,56 +1939,40 @@ float Scaleform_Render_Stroker_GetLastY_Deque::Scaleform_Render_Stroker_GetLastY
 }   // namespace ns_Scaleform_Render_Stroker_GetLastY
 
 // @f4 0x142387820
-namespace ns_Scaleform_Render_StrokeSorter_GetMesh {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_StrokeSorter_GetMesh()
 {
 }
-}   // namespace ns_Scaleform_Render_StrokeSorter_GetMesh
 
 // @f4 0x142387830
-namespace ns_Scaleform_Render_Stroker_GetMesh {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_Stroker_GetMesh()
 {
 }
-}   // namespace ns_Scaleform_Render_Stroker_GetMesh
 
 // @f4 0x142387840
-namespace ns_Scaleform_Render_StrokeSorter_GetMeshCount {
 // Returns zero.
 int Scaleform_Render_StrokeSorter_GetMeshCount() { return 0; }
-}   // namespace ns_Scaleform_Render_StrokeSorter_GetMeshCount
 
 // @f4 0x142387850
-namespace ns_Scaleform_Render_Stroker_GetMeshCount {
 // Returns zero.
 int Scaleform_Render_Stroker_GetMeshCount() { return 0; }
-}   // namespace ns_Scaleform_Render_Stroker_GetMeshCount
 
 // @f4 0x142387860
-namespace ns_Scaleform_Render_StrokeSorter_GetMeshTriangleCount {
 // Returns zero.
 int Scaleform_Render_StrokeSorter_GetMeshTriangleCount() { return 0; }
-}   // namespace ns_Scaleform_Render_StrokeSorter_GetMeshTriangleCount
 
 // @f4 0x142387870
-namespace ns_Scaleform_Render_Stroker_GetMeshTriangleCount {
 // Returns zero.
 int Scaleform_Render_Stroker_GetMeshTriangleCount() { return 0; }
-}   // namespace ns_Scaleform_Render_Stroker_GetMeshTriangleCount
 
 // @f4 0x142387880
-namespace ns_Scaleform_Render_StrokeSorter_GetMeshVertexCount {
 // Returns zero.
 int Scaleform_Render_StrokeSorter_GetMeshVertexCount() { return 0; }
-}   // namespace ns_Scaleform_Render_StrokeSorter_GetMeshVertexCount
 
 // @f4 0x142387890
-namespace ns_Scaleform_Render_Stroker_GetMeshVertexCount {
 // Returns zero.
 int Scaleform_Render_Stroker_GetMeshVertexCount() { return 0; }
-}   // namespace ns_Scaleform_Render_Stroker_GetMeshVertexCount
 
 // @f4 0x1423878a0
 namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_GetSize {
@@ -2039,20 +2011,16 @@ void* Scaleform_Render_ArrayUnsafe_GetSize_StrokeSorter(UnkObject* self) {
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_GetSize_StrokeSorter
 
 // @f4 0x1423878d0
-namespace ns_Scaleform_Render_StrokeSorter_GetTrianglesI16 {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_StrokeSorter_GetTrianglesI16()
 {
 }
-}   // namespace ns_Scaleform_Render_StrokeSorter_GetTrianglesI16
 
 // @f4 0x1423878e0
-namespace ns_Scaleform_Render_Stroker_GetTrianglesI16 {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_Stroker_GetTrianglesI16()
 {
 }
-}   // namespace ns_Scaleform_Render_Stroker_GetTrianglesI16
 
 // @f4 0x1423878f0
 namespace ns_Scaleform_Render_DashGenerator_GetVertex {
@@ -2208,16 +2176,12 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_DashGenerator_GetVertex
 
 // @f4 0x142387ad0
-namespace ns_Scaleform_Render_StrokeSorter_GetVertexCount_Render_Stroker {
 // Returns zero.
 int Scaleform_Render_StrokeSorter_GetVertexCount_Render_Stroker() { return 0; }
-}   // namespace ns_Scaleform_Render_StrokeSorter_GetVertexCount_Render_Stroker
 
 // @f4 0x142387ae0
-namespace ns_Scaleform_Render_Stroker_GetVertexCount {
 // Returns zero.
 int Scaleform_Render_Stroker_GetVertexCount() { return 0; }
-}   // namespace ns_Scaleform_Render_Stroker_GetVertexCount
 
 // @f4 0x142387af0
 namespace ns_Scaleform_Render_StrokePath_GetVertexNext {
@@ -2277,19 +2241,14 @@ Entry* Object::Scaleform_Render_StrokePath_GetVertexPrev(uint64_t index)
 }   // namespace ns_Scaleform_Render_StrokePath_GetVertexPrev
 
 // @f4 0x142387b50
-namespace ns_Scaleform_Render_StrokeSorter_GetVertices {
 // Returns zero.
 int Scaleform_Render_StrokeSorter_GetVertices() { return 0; }
-}   // namespace ns_Scaleform_Render_StrokeSorter_GetVertices
 
 // @f4 0x142387b60
-namespace ns_Scaleform_Render_Stroker_GetVertices {
 // Returns zero.
 int Scaleform_Render_Stroker_GetVertices() { return 0; }
-}   // namespace ns_Scaleform_Render_Stroker_GetVertices
 
 // @f4 0x142387b70
-namespace ns_Scaleform_Render_StrokeSorter_IsClosed {
 uint32_t Scaleform_Render_StrokeSorter_IsClosed(uint64_t self, uint64_t pathIdx)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xc0);
@@ -2297,7 +2256,6 @@ uint32_t Scaleform_Render_StrokeSorter_IsClosed(uint64_t self, uint64_t pathIdx)
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + (static_cast<uint64_t>((static_cast<uint32_t>(pathIdx) & 15)) * 8) + 0x4);
     return ((value3 >> 0x1d) & 1);
 }
-}   // namespace ns_Scaleform_Render_StrokeSorter_IsClosed
 
 // @f4 0x142387ba0
 namespace ns_Scaleform_Render_ArrayPaged_PopBack {
@@ -2466,13 +2424,11 @@ extern "C" void Scaleform_Render_ArrayUnsafe_Resize_StrokeSorter(Cls* self, uint
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_Resize_StrokeSorter
 
 // @f4 0x142387db0
-namespace ns_Scaleform_Render_Stroker_SetToleranceParam {
 // src: REASONED copies the observed fields in order.
 void CopyDword4To4CAndCTo50(uint32_t* dest, const uint32_t* src) {
     dest[19] = src[1];
     dest[20] = src[3];
 }
-}   // namespace ns_Scaleform_Render_Stroker_SetToleranceParam
 
 // @f4 0x142387dc0
 namespace ns_Scaleform_Render_StrokeSorter_Snap {
@@ -2843,20 +2799,16 @@ void Container::Scaleform_Render_StrokeSorter_Transform_TransformerBase(Callback
 }   // namespace ns_Scaleform_Render_StrokeSorter_Transform_TransformerBase
 
 // @f4 0x1423885d0
-namespace ns_Scaleform_Render_StrokeSorter_Transform_Matrix2x4 {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_StrokeSorter_Transform_Matrix2x4()
 {
 }
-}   // namespace ns_Scaleform_Render_StrokeSorter_Transform_Matrix2x4
 
 // @f4 0x1423885e0
-namespace ns_Scaleform_Render_Stroker_Transform {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_Stroker_Transform()
 {
 }
-}   // namespace ns_Scaleform_Render_Stroker_Transform
 
 // @f4 0x1423885f0
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_PathType {
@@ -2901,7 +2853,6 @@ void* Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_PathType(ElemVector* se
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_PathType
 
 // @f4 0x142388690
-namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_allocPage {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
@@ -2921,7 +2872,6 @@ void InsertArenaPointerTableBlockOfSizeC0(uintptr_t* fields, size_t index) {
     reinterpret_cast<void**>(fields[4])[index] = entry;
     ++fields[2];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_allocPage
 
 // @f4 0x142388730
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_VertexType {

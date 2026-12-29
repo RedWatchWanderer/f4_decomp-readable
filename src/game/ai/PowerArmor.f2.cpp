@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x1409cbf70
-namespace ns_PowerArmor_HandleActionPointsModified {
 extern void* TESObjectREFR_pPlayerRefr;   // the object this applies to
 extern float fPowerArmorPowerDrainPerActionPoint_uValue_str;   // the push scale
 
@@ -17,7 +16,6 @@ void PowerArmor_HandleActionPointsModified(void* object, float forward, float ch
         PowerArmor_DrainPlayerBattery(-(fPowerArmorPowerDrainPerActionPoint_uValue_str * change));
     }
 }
-}   // namespace ns_PowerArmor_HandleActionPointsModified
 
 // @f4 0x1409d06a0
 namespace ns_CalculateLimbArmorDamage {

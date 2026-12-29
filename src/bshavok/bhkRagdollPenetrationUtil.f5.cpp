@@ -44,7 +44,6 @@ void RegisterINISetting() {
 }   // namespace ns_init_bhkRagdollPenetrationUtil_fDetectionUpdateTimeSec
 
 // @f4 0x142af8520
-namespace ns_init_bhkRagdollPenetrationUtil_fImpulseLimit {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -62,4 +61,3 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_bhkRagdollPenetrationUtil_fImpulseLimit);
 }
-}   // namespace ns_init_bhkRagdollPenetrationUtil_fImpulseLimit

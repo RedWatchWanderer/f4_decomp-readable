@@ -9312,7 +9312,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtil
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_9
 
 // @f4 0x14162e580
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_bool_BSTScatterTableScrapAllocator_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_BSFixedString_bool_BSTScatterTableScrapAllocator(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_bool_BShkbAnimationGraph(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -9327,7 +9326,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_bool_BSTScatterTableScrapAlloca
         BSTScatterTableBase_Rehash_BSFixedString_bool_BSTScatterTableScrapAllocator(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_bool_BSTScatterTableScrapAllocator_BSTScatterTableKernel
 
 // @f4 0x14162e610
 namespace ns_BShkbAnimationGraph_SetQuadVariableImplHelper_hkQuaternionf {
@@ -11586,7 +11584,6 @@ void* BSTHashMapBase_ctor_BSFixedString_float(void* apArg1)
 }   // namespace ns_BSTHashMapBase_ctor_BSFixedString_float
 
 // @f4 0x1416302c0
-namespace ns_BSTHashMapBase_ctor_ClipGeneratorSaveData {
 void BSTScatterTableBase_ctor_ClipGeneratorSaveData(void*);
 
 void* BSTHashMapBase_ctor_ClipGeneratorSaveData(void* apArg1)
@@ -11595,7 +11592,6 @@ void* BSTHashMapBase_ctor_ClipGeneratorSaveData(void* apArg1)
     BSTScatterTableBase_ctor_ClipGeneratorSaveData(ptr);
     return apArg1;
 }
-}   // namespace ns_BSTHashMapBase_ctor_ClipGeneratorSaveData
 
 // @f4 0x1416302e0
 namespace ns_BSTHashMapBase_ctor_SavedDirectAtModifierData {
@@ -14486,7 +14482,6 @@ void* BSTScrapHashMap_BSFixedString_BShkbUtils_SavedStateMachineData_ctor(void* 
 }   // namespace ns_BSTScrapHashMap_BSFixedString_BShkbUtils_SavedStateMachineData_ctor
 
 // @f4 0x1416326d0
-namespace ns_BSTScrapHashMap_BSFixedString_BShkbUtils_SavedSyncClipGenData_ctor {
 void BSTScatterTableBase_ctor_SavedSyncClipGenData(void*);
 
 void* BSTScrapHashMap_BSFixedString_BShkbUtils_SavedSyncClipGenData_ctor(void* apArg1)
@@ -14495,7 +14490,6 @@ void* BSTScrapHashMap_BSFixedString_BShkbUtils_SavedSyncClipGenData_ctor(void* a
     BSTScatterTableBase_ctor_SavedSyncClipGenData(ptr);
     return apArg1;
 }
-}   // namespace ns_BSTScrapHashMap_BSFixedString_BShkbUtils_SavedSyncClipGenData_ctor
 
 // @f4 0x1416326f0
 namespace ns_BSTScrapHashMap_BSFixedString_BShkbUtils_SavedTweenerModifierData_ctor {

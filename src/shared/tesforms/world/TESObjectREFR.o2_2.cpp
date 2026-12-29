@@ -6623,14 +6623,12 @@ int ExtraDismemberedLimbs_GetCauseofDeath(Owner* p) { return p->value; }
 }   // namespace ns_ExtraDismemberedLimbs_GetCauseofDeath
 
 // @f4 0x14042b090
-namespace ns_NiControllerManager_GetCumulativeAnimations {
 // movzx eax, byte ptr [rcx + 0xa8]. // src: reasoned name
 
 unsigned char NiControllerManager_GetCumulativeAnimations(void* self, void* a2)
 {
     return *(unsigned char *)&((fields::NiControllerManager *)self)->m_bCumulative;
 }
-}   // namespace ns_NiControllerManager_GetCumulativeAnimations
 
 // @f4 0x14042b0a0
 namespace ns_TESObjectREFR_GetCurrent3D {
@@ -9249,7 +9247,6 @@ void* ActorValue_QCARRY_WEIGHT()
 }   // namespace ns_ActorValue_QCARRY_WEIGHT
 
 // @f4 0x14042ce50
-namespace ns_TESObjectREFR_QCanUpdateSync {
 class TESObjectREFR;
 
 // src: RTTI and CommonLibF4, TESObjectREFR::QCanUpdateSync, slot 0x58.
@@ -9257,7 +9254,6 @@ extern "C" bool TESObjectREFR_QCanUpdateSync(const TESObjectREFR*)
 {
     return true;
 }
-}   // namespace ns_TESObjectREFR_QCanUpdateSync
 
 // @f4 0x14042ce60
 namespace ns_MenuTopicManager_QCenterPoint {
@@ -12163,7 +12159,6 @@ uint64_t** Object::BSTArray_BSTEventSource_BSAnimationGraphEvent_BSScrapArrayAll
 }   // namespace ns_BSTArray_BSTEventSource_BSAnimationGraphEvent_BSScrapArrayAllocator_end
 
 // @f4 0x14042fa80
-namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_end {
 extern "C" uint64_t* BSTArray_BGSHeadPart_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12177,7 +12172,6 @@ extern "C" uint64_t* BSTArray_BGSHeadPart_BSTArrayHeapAllocator_end(SourceStruct
 
     return dest;
 }
-}   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_end
 
 // @f4 0x14042fab0
 namespace ns_BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_end {

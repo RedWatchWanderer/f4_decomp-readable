@@ -887,7 +887,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESLevItem_BGSLocalizedString_NoOpPreviousValueFunctor
 
 // @f4 0x14031d2f0
-namespace ns_BSTScatterTableBase_SetAtImpl_TESLevItem_BGSLocalizedString_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_TESLevItem_BGSLocalizedString(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TESLevItem_BGSLocalizedString_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -902,7 +901,6 @@ void BSTScatterTableBase_SetAtImpl_TESLevItem_BGSLocalizedString_BSTScatterTable
         BSTScatterTableBase_Rehash_TESLevItem_BGSLocalizedString(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESLevItem_BGSLocalizedString_BSTScatterTableKernel
 
 // @f4 0x14031d430
 namespace ns_BSTScatterTableDefaultKVStorage_TESLevItem_BGSLocalizedString_ctor {
@@ -1484,11 +1482,9 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESLevItem_Hash(Context* context, Key*
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_TESLevItem_Hash
 
 // @f4 0x14031dcc0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_TESLevItem_BGSLocalizedString {
 void BSTScatterTableKernel_NoOpFunctor_TESLevItem_BGSLocalizedString()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESLevItem_BGSLocalizedString
 
 // @f4 0x14031dcd0
 namespace ns_BSTScatterTableDefaultKVStorage_TESLevItem_BGSLocalizedString_QKey {
@@ -1849,11 +1845,9 @@ void SettingDestructor_iLevItemLevelDifferenceMax()
 }   // namespace ns_atexit_TESLevItem_iLevItemLevelDifferenceMax
 
 // @f4 0x142b64210
-namespace ns_atexit_AllOverrideNamesMap {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char AllOverrideNamesMap_at_8;
 void BSTScatterTableBase_dtor_TESLevItem_BGSLocalizedString(void *object);
 
 void atexit_AllOverrideNamesMap() { BSTScatterTableBase_dtor_TESLevItem_BGSLocalizedString(&AllOverrideNamesMap_at_8); }
-}   // namespace ns_atexit_AllOverrideNamesMap

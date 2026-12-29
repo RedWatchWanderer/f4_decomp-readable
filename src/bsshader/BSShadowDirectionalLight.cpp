@@ -194,13 +194,11 @@ void BSShadowDirectionalLight_Render(BSShadowDirectionalLightView* light, uint32
 }   // namespace ns_BSShadowDirectionalLight_Render
 
 // @f4 0x1428ca780
-namespace ns_BSShadowDirectionalLight_GetPassExtraParam {
 int BSShadowDirectionalLight_GetPassExtraParam(int handle, int value)
 {
     (void)handle;
     return value;
 }
-}   // namespace ns_BSShadowDirectionalLight_GetPassExtraParam
 
 // @f4 0x1428ca790
 namespace ns_BSShadowDirectionalLight_ResetShadowMapScale {
@@ -239,7 +237,6 @@ bool BSShadowDirectionalLight_lambda_4c3908ae_operator_call(unsigned int* apValu
 }   // namespace ns_BSShadowDirectionalLight_lambda_4c3908ae_operator_call
 
 // @f4 0x1428cd120
-namespace ns_BSShadowDirectionalLight_lambda_1a5743d2_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -249,7 +246,6 @@ bool BSShadowDirectionalLight_lambda_1a5743d2_operator_call(void*, void** handle
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_BSShadowDirectionalLight_lambda_1a5743d2_operator_call
 
 // @f4 0x1428cd140
 namespace ns_BSShadowDirectionalLight_lambda_1a5743d2_helper_func_cdecl {
@@ -264,7 +260,6 @@ bool BSShadowDirectionalLight_lambda_1a5743d2_helper_func_cdecl(void* apArg)
 }   // namespace ns_BSShadowDirectionalLight_lambda_1a5743d2_helper_func_cdecl
 
 // @f4 0x1428cd190
-namespace ns_BSShadowDirectionalLight_operator_delete {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -280,7 +275,6 @@ void BSShadowDirectionalLight_operator_delete(void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
 }
-}   // namespace ns_BSShadowDirectionalLight_operator_delete
 
 // @f4 0x1428cd1d0
 namespace ns_BSShadowDirectionalLight_scalar_deleting_dtor {
@@ -306,14 +300,12 @@ void* BSShadowDirectionalLight_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BSShadowDirectionalLight_scalar_deleting_dtor
 
 // @f4 0x1428cd230
-namespace ns_BSShadowDirectionalLight_GetIsDirectionalLight {
 class BSShadowDirectionalLight;
 
 bool BSShadowDirectionalLight_GetIsDirectionalLight(const BSShadowDirectionalLight*)
 {
     return true;
 }
-}   // namespace ns_BSShadowDirectionalLight_GetIsDirectionalLight
 
 // @f4 0x1428cd240
 namespace ns_BSShadowDirectionalLight_GetNeedsClipPlanes {
@@ -577,7 +569,6 @@ XMMATRIX XMMatrixTransformation(FXMVECTOR ScalingOrigin,
 }   // namespace ns_DirectX_XMMatrixTransformation
 
 // @f4 0x142c0b930
-namespace ns_atexit_fShadowDistance {
 
 
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
@@ -594,7 +585,6 @@ void DestroyINIPrefSetting_fShadowDistance_Display()
 	SettingT_INIPrefSettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fShadowDistance));
 	Setting_dtor(&fShadowDistance);
 }
-}   // namespace ns_atexit_fShadowDistance
 
 // @f4 0x142c0b9b0
 namespace ns_atexit_fSunUpdateThreshold {

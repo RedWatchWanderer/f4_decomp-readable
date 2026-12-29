@@ -197,12 +197,10 @@ extern "C" void bnet_WinHttpTransport_DoAbort(Cls* self)
 }   // namespace ns_bnet_WinHttpTransport_DoAbort
 
 // @f4 0x1426b7580
-namespace ns_bnet_WinHttpTransport_DoIsCompleted {
 uint32_t bnet_WinHttpTransport_DoIsCompleted(const void* self)
 {
     return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x84);
 }
-}   // namespace ns_bnet_WinHttpTransport_DoIsCompleted
 
 // @f4 0x1426b7900
 namespace ns_bnet_WinHttpTransport_DoStart {

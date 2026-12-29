@@ -308,7 +308,6 @@ bool BGSAutoWater_lambda_be002b9e_helper_func_cdecl(RefTarget** targetRef)
 }   // namespace ns_BGSAutoWater_lambda_be002b9e_helper_func_cdecl
 
 // @f4 0x1407d1fc0
-namespace ns_BGSAutoWater_lambda_dc76ac0c_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -318,7 +317,6 @@ bool BGSAutoWater_lambda_dc76ac0c_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_BGSAutoWater_lambda_dc76ac0c_operator_call
 
 // @f4 0x1407d1fe0
 namespace ns_BGSAutoWater_lambda_dc76ac0c_helper_func_cdecl {
@@ -1015,7 +1013,6 @@ void Anonymous_namespace_SubBoundArray::MoveItems(uint32_t destIndex, uint32_t s
 }   // namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x1407d2f70
-namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_Remove {
 void BSTArray_SubBound_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1033,7 +1030,6 @@ void BSTArray_SubBound_BSTArrayHeapAllocator_Remove(void* storage, uint32_t firs
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1407d2fd0
 namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_RemoveAt {
@@ -1125,14 +1121,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAutoWater(
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAutoWater
 
 // @f4 0x142a67e70
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAutoWater {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAutoWater;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAutoWater(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAutoWater);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAutoWater
 
 // @f4 0x142a67e80
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAutoWater {
@@ -1170,13 +1164,11 @@ void init_fVertSpanC()
 }   // namespace ns_init_fVertSpanC
 
 // @f4 0x142bbf2a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAutoWater {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAutoWater()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAutoWater
 
 // @f4 0x142bbf2b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAutoWater {

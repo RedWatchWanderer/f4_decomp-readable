@@ -7,12 +7,10 @@
 #include "havok_base.h"
 
 // @f4 0x141df4d10
-namespace ns_cleanupLoadedObjecthclBendStiffnessConstraintSetLink {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclBendStiffnessConstraintSetLink()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclBendStiffnessConstraintSetLink
 
 // @f4 0x141df4d60
 namespace ns_cleanupLoadedObjecthclBendStiffnessConstraintSet {
@@ -270,7 +268,6 @@ void hkArray_clearAndDeallocate_hclBendStiffnessConstraintSet(PhysicsArrayStorag
 }   // namespace ns_hkArray_clearAndDeallocate_hclBendStiffnessConstraintSet
 
 // @f4 0x142b0aeb0
-namespace ns_init_hclBendStiffnessConstraintSetClass {
 extern unsigned char hclBendStiffnessConstraintSetClass_Members[];
 extern unsigned char hclConstraintSetClass[];
 extern unsigned char hclBendStiffnessConstraintSetClass[];
@@ -281,10 +278,8 @@ void init_hclBendStiffnessConstraintSetClass()
 {
     hkClass_ctor(hclBendStiffnessConstraintSetClass, "hclBendStiffnessConstraintSet", hclConstraintSetClass, 56, 0, 0, 0, 0, hclBendStiffnessConstraintSetClass_Members, 2, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hclBendStiffnessConstraintSetClass
 
 // @f4 0x142b0af20
-namespace ns_init_hclBendStiffnessConstraintSetLinkClass {
 struct HavokClass;
 struct HavokMember;
 
@@ -301,10 +296,8 @@ void init_hclBendStiffnessConstraintSetLinkClass()
     hkClass_ctor(&hclBendStiffnessConstraintSetLinkClass, "hclBendStiffnessConstraintSetLink",
         0, 32, 0, 0, 0, 0, hclBendStiffnessConstraintSet_LinkClass_Members, 10, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hclBendStiffnessConstraintSetLinkClass
 
 // @f4 0x142b0af90
-namespace ns_init_hclBendStiffnessConstraintSetTypeInfo {
 extern const void* hclBendStiffnessConstraintSetTypeInfo;
 extern const void* hclBendStiffnessConstraintSetTypeInfo_m_scopedName;
 extern void (*hclBendStiffnessConstraintSetTypeInfo_m_finishLoadedObjectFunction)();
@@ -327,4 +320,3 @@ void init_hclBendStiffnessConstraintSetTypeInfo()
 	hclBendStiffnessConstraintSetTypeInfo_m_vtable = pResult;
 	hclBendStiffnessConstraintSetTypeInfo_m_size = 0x38;
 }
-}   // namespace ns_init_hclBendStiffnessConstraintSetTypeInfo

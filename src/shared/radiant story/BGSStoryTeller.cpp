@@ -1398,7 +1398,6 @@ void LoadQuestArrayHelper(BGSLoadGameBuffer* apLoadGameBuffer, Unknown_Array& ar
 }   // namespace ns_LoadQuestArrayHelper
 
 // @f4 0x1407fb7f0
-namespace ns_BGSStoryTeller_lambda_dd829772_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1409,7 +1408,6 @@ bool BGSStoryTeller_lambda_dd829772_operator_call(uint32_t* key, uint64_t* value
     }
     return false;
 }
-}   // namespace ns_BGSStoryTeller_lambda_dd829772_operator_call
 
 // @f4 0x1407fb870
 namespace ns_BGSStoryTeller_lambda_e99c2b63_operator_call {
@@ -1485,7 +1483,6 @@ bool BGSStoryTeller_lambda_e09f45ef_operator_call(void*, void* entry)
 }   // namespace ns_BGSStoryTeller_lambda_e09f45ef_operator_call
 
 // @f4 0x1407fb9f0
-namespace ns_BGSStoryTeller_lambda_e09f45ef_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -1496,7 +1493,6 @@ bool BGSStoryTeller_lambda_e09f45ef_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_BGSStoryTeller_lambda_e09f45ef_helper_func_cdecl
 
 // @f4 0x1407fba40
 namespace ns_AddUnique_TESQuest_BSTArrayHeapAllocator {
@@ -2702,7 +2698,6 @@ void* BGSStoryTeller_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_BGSStoryTeller_scalar_deleting_dtor
 
 // @f4 0x1407fce80
-namespace ns_BeginStartUpQuest {
 void TESQuest_SetEnabled(void*, int);
 uint8_t TESQuest_FillAliases(void*, int, int, int);
 void BGSStoryTeller_BeginStartUpQuest(void*, void*);
@@ -2715,7 +2710,6 @@ void BeginStartUpQuest_bool_BGSStoryTeller(void*, void* object, void* object2)
     }
     BGSStoryTeller_BeginStartUpQuest(object, object2);
 }
-}   // namespace ns_BeginStartUpQuest
 
 // @f4 0x1407fced0
 namespace ns_BSTArray_TESTopicInfo_BSTArrayHeapAllocator_Clear {
@@ -2997,7 +2991,6 @@ void Array::BSTArray_TESQuest_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
 }   // namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_SetAllocSize
 
 // @f4 0x142a6b4a0
-namespace ns_init_DEG_15_BGSStoryTeller {
 extern float DEG_1_BGSStoryTeller;
 extern float DEG_15_BGSStoryTeller;
 
@@ -3006,7 +2999,6 @@ void init_DEG_15_BGSStoryTeller()
 {
     DEG_15_BGSStoryTeller = DEG_1_BGSStoryTeller * 15.0f;
 }
-}   // namespace ns_init_DEG_15_BGSStoryTeller
 
 // @f4 0x142a6b4c0
 namespace ns_init_DEG_1_BGSStoryTeller {
@@ -3041,14 +3033,12 @@ void init_FindQuestLock()
 }   // namespace ns_init_FindQuestLock
 
 // @f4 0x142a6b500
-namespace ns_init_QuestArrayLock {
 extern uint32_t QuestArrayLock_uiLockCount;
 
 void init_QuestArrayLock()
 {
     QuestArrayLock_uiLockCount = 0;
 }
-}   // namespace ns_init_QuestArrayLock
 
 // @f4 0x142a6b510
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSStoryTeller {
@@ -3085,7 +3075,6 @@ void init_Movement_Constants_fSmallAngleS_BGSStoryTeller()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSStoryTeller
 
 // @f4 0x142a6b570
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSStoryTeller {
 extern float DEG_1_BGSStoryTeller;
 extern float fSmallAngleSpeedS_BGSStoryTeller;
 
@@ -3093,7 +3082,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSStoryTeller()
 {
     fSmallAngleSpeedS_BGSStoryTeller = DEG_1_BGSStoryTeller;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSStoryTeller
 
 // @f4 0x142a6b600
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSStoryTeller {

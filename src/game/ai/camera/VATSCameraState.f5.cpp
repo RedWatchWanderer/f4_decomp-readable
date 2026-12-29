@@ -3,7 +3,6 @@
 #include "Setting.h"
 
 // @f4 0x142ac62c0
-namespace ns_init_fCameraCasterMinTargetHeight_G {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -21,11 +20,8 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_fCameraCasterMinTargetHeight_G);
 }
-}   // namespace ns_init_fCameraCasterMinTargetHeight_G
 
 // @f4 0x142ac63b0
-namespace ns_init_fVATSCameraCasterSpringStrength_G {
 // src: PC_PDB_2019 0x142ac63b0: fVATSCameraCasterSpringStrength_G. One definition, two functions: its dynamic initializer 0x142ac63b0 and its atexit
 // destructor 0x142bf0340.
 SettingT<GameSettingCollection> fVATSCameraCasterSpringStrength_G("fVATSCameraCasterSpringStrength", 10.0f);
-}   // namespace ns_init_fVATSCameraCasterSpringStrength_G

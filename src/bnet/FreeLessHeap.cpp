@@ -68,7 +68,6 @@ FreeLessHeap::~FreeLessHeap()
 }   // namespace ns_bnet_FreeLessHeap_dtor
 
 // @f4 0x142643860
-namespace ns_bnet_FreeLessHeap_Allocate {
 extern uint64_t (*bnet_impl_Memory_s_allocator)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t bnet_FreeLessHeap_Allocate(uint64_t arg1, uint64_t arg2)
@@ -82,10 +81,8 @@ uint64_t bnet_FreeLessHeap_Allocate(uint64_t arg1, uint64_t arg2)
     *reinterpret_cast<uint64_t*>(arg1 + 0x18) = value1 + arg2;
     return value1;
 }
-}   // namespace ns_bnet_FreeLessHeap_Allocate
 
 // @f4 0x1426438a0
-namespace ns_bnet_FreeLessHeap_Deallocate {
 extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper)(uint64_t, uint64_t, uint64_t);
 
 void bnet_FreeLessHeap_Deallocate(uint64_t arg1, uint64_t arg2)
@@ -102,4 +99,3 @@ void bnet_FreeLessHeap_Deallocate(uint64_t arg1, uint64_t arg2)
     bnet_impl_detail_ToValue_ctor_helper(arg2, arg2, value1);
     return;
 }
-}   // namespace ns_bnet_FreeLessHeap_Deallocate

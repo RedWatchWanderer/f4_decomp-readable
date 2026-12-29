@@ -38,7 +38,6 @@ void BSSkinnedDecalCompute_InitSDM(unsigned __int64 auiArg0)
 }   // namespace ns_BSSkinnedDecalCompute_InitSDM
 
 // @f4 0x142860520
-namespace ns_BSSkinnedDecalCompute_ReloadShaders {
 extern void* BSSkinnedDecalCompute_pSkinnedDecalCS;
 void BSComputeShader_FreeComputeShaders(void*);
 
@@ -46,10 +45,8 @@ void BSSkinnedDecalCompute_ReloadShaders()
 {
     BSComputeShader_FreeComputeShaders(BSSkinnedDecalCompute_pSkinnedDecalCS);
 }
-}   // namespace ns_BSSkinnedDecalCompute_ReloadShaders
 
 // @f4 0x142860540
-namespace ns_BSSkinnedDecalCompute_KillSDM {
 extern void* BSSkinnedDecalCompute_pSkinnedDecalCS;
 void BSComputeShader_FreeComputeShaders(void*);
 
@@ -57,12 +54,9 @@ void BSSkinnedDecalCompute_KillSDM()
 {
     BSComputeShader_FreeComputeShaders(BSSkinnedDecalCompute_pSkinnedDecalCS);
 }
-}   // namespace ns_BSSkinnedDecalCompute_KillSDM
 
 // @f4 0x142860560
-namespace ns_BSSkinnedDecalCompute_CompileShaders {
 // Does nothing (an empty override or callback).
 void BSSkinnedDecalCompute_CompileShaders()
 {
 }
-}   // namespace ns_BSSkinnedDecalCompute_CompileShaders

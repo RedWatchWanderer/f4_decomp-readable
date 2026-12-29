@@ -6291,7 +6291,6 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_20df7b2a_ctor(void** apTh
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_20df7b2a_ctor
 
 // @f4 0x142780800
-namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_231cc2d7_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_231cc2d7_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
 void BSFixedString_ctor(void* apMember);
@@ -6304,7 +6303,6 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_231cc2d7_ctor(void** apTh
 	BSFixedString_ctor(apThis + 2);
 	return apThis;
 }
-}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_231cc2d7_ctor
 
 // @f4 0x142780840
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2694ca28_ctor {
@@ -6579,7 +6577,6 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_713d9943_ctor(void** apTh
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_713d9943_ctor
 
 // @f4 0x142780c40
-namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_71627b81_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_71627b81_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
 void BSFixedString_ctor(void* apMember);
@@ -6592,7 +6589,6 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_71627b81_ctor(void** apTh
 	BSFixedString_ctor(apThis + 2);
 	return apThis;
 }
-}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_71627b81_ctor
 
 // @f4 0x142780c80
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_732bf4c6_ctor {
@@ -6835,7 +6831,6 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_b223b0b0_ctor(void** apTh
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b223b0b0_ctor
 
 // @f4 0x142781040
-namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b27aa35e_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_b27aa35e_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
 void BSFixedString_ctor(void* apMember);
@@ -6848,7 +6843,6 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_b27aa35e_ctor(void** apTh
 	BSFixedString_ctor(apThis + 2);
 	return apThis;
 }
-}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b27aa35e_ctor
 
 // @f4 0x142781080
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b32fc1ec_ctor {
@@ -7121,7 +7115,6 @@ CachedErrorMessage* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e6f311dd_ctor
 
 // @f4 0x142781480
-namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e70861b1_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_e70861b1_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
 void BSFixedString_ctor(void* apMember);
@@ -7134,7 +7127,6 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_e70861b1_ctor(void** apTh
 	BSFixedString_ctor(apThis + 2);
 	return apThis;
 }
-}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e70861b1_ctor
 
 // @f4 0x1427814c0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ea75c84e_ctor {
@@ -12730,7 +12722,6 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_c295031e(void** self, uint32_t f
 }   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_c295031e
 
 // @f4 0x1427845a0
-namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_d2f89bfd {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -12753,7 +12744,6 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_d2f89bfd(void** self, uint32_t f
     }
     return self;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_d2f89bfd
 
 // @f4 0x1427845f0
 namespace ns_BSScript_Internal_CodeTasklet_scalar_deleting_dtor {

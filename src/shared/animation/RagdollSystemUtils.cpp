@@ -716,7 +716,6 @@ bool RagdollSystemUtils_lambda_17628846_operator_call(void* context, Entry** ite
 }   // namespace ns_RagdollSystemUtils_lambda_17628846_operator_call
 
 // @f4 0x140821560
-namespace ns_RagdollSystemUtils_lambda_17628846_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -733,7 +732,6 @@ bool RagdollSystemUtils_lambda_17628846_helper_func_cdecl(ManagedObject* const& 
     }
     return true;
 }
-}   // namespace ns_RagdollSystemUtils_lambda_17628846_helper_func_cdecl
 
 // @f4 0x142a6ca80
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_RagdollSystemUtils {
@@ -746,7 +744,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_RagdollSystemUtils(void) {
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_RagdollSystemUtils
 
 // @f4 0x142a6ca90
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_RagdollSystemUtils {
 extern unsigned char EmptyIdentifierSC_RagdollSystemUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -754,7 +751,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_RagdollSystemUtils()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_RagdollSystemUtils, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_RagdollSystemUtils
 
 // @f4 0x142bc2b10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_RagdollSystemUtils {

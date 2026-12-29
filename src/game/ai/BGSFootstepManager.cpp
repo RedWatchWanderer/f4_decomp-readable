@@ -76,7 +76,6 @@ uint32_t BGSFootstepManager_lambda_c1bcd173_operator_call(uint64_t self, uint64_
 }   // namespace ns_BGSFootstepManager_lambda_c1bcd173_operator_call
 
 // @f4 0x140e8f9b0
-namespace ns_BGSFootstepManager_lambda_c1bcd173_helper_func_cdecl {
 uint64_t BSFixedString_QLength(uint64_t);
 uint64_t BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(uint64_t, uint64_t, uint64_t);
 
@@ -93,7 +92,6 @@ uint32_t BGSFootstepManager_lambda_c1bcd173_helper_func_cdecl(uint64_t apForm)
     }
     return 1;
 }
-}   // namespace ns_BGSFootstepManager_lambda_c1bcd173_helper_func_cdecl
 
 // @f4 0x140e8fa30
 namespace ns_BGSFootstepManager_lambda_53c48bf4_operator_call {
@@ -323,7 +321,6 @@ void BSTEventSource_BGSFootstepEvent_dtor(Object* object) {
 }   // namespace ns_BSTEventSource_BGSFootstepEvent_dtor
 
 // @f4 0x140e8fdb0
-namespace ns_BGSFootstepManager_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -346,7 +343,6 @@ void* ScalarDeletingDestructor(BGSFootstepManager* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_BGSFootstepManager_scalar_deleting_dtor
 
 // @f4 0x142aa9200
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSFootstepManager {
@@ -384,7 +380,6 @@ void init_ValidFootstepTags()
 }   // namespace ns_init_ValidFootstepTags
 
 // @f4 0x142aa9230
-namespace ns_init_ValidMidairTags {
 void atexit_ValidMidairTags();
 void atexit_atonexit(void (*cleanup)());
 
@@ -393,7 +388,6 @@ void init_ValidMidairTags()
 {
     atexit_atonexit(atexit_ValidMidairTags);
 }
-}   // namespace ns_init_ValidMidairTags
 
 // @f4 0x142bdfeb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFootstepManager {

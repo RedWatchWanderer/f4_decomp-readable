@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142af1910
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiLightDimmerController {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiLightDimmerController;
@@ -19,10 +18,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiLightDimmerController()
 
     ISQRT_ADDITIVE_CONSTANT_NiLightDimmerController = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiLightDimmerController
 
 // @f4 0x142af1930
-namespace ns_init_ISQRT_FACTOR_NiLightDimmerController {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -40,4 +37,3 @@ void init_ISQRT_FACTOR_NiLightDimmerController()
 
     ISQRT_FACTOR_NiLightDimmerController = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiLightDimmerController

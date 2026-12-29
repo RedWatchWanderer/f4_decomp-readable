@@ -1710,7 +1710,6 @@ bool ScatterTable::BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharRigidBodyCon
 }   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharRigidBodyController
 
 // @f4 0x141dd5a30
-namespace ns_BSTScatterTableBase_SetAtImpl_bhkCharRigidBodyController_uint_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_bhkCharRigidBodyController(HashMap* map);
@@ -1724,7 +1723,6 @@ void BSTScatterTableBase_SetAtImpl_bhkCharRigidBodyController_uint_BSTScatterTab
     while (!BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_bhkCharRigidBodyController(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_bhkCharRigidBodyController_uint_BSTScatterTableHeapAllocator
 
 // @f4 0x141dd5ac0
 namespace ns_BSTArray_SetSize_bhkCharRigidBodyManager {

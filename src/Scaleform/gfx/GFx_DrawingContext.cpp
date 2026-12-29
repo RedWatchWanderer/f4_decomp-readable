@@ -8,7 +8,6 @@
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 
 // @f4 0x1422651d0
-namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageCreator_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ImageCreator_ctor(ObjectSlot* slot, void* replacement)
@@ -18,7 +17,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ImageCreator_ctor(ObjectSlot* slot, void
     slot->object = replacement;
     return slot;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageCreator_ctor
 
 // @f4 0x1422652f0
 namespace ns_Scaleform_GFx_DrawingContext_ctor {
@@ -647,7 +645,6 @@ bool Scaleform_GFx_DrawingContext_AcquirePath(MainObject* object, bool flag)
 }   // namespace ns_Scaleform_GFx_DrawingContext_AcquirePath
 
 // @f4 0x1422659d0
-namespace ns_Scaleform_Render_ShapeDataPacked_AddStrokeStyle {
 extern void Scaleform_Render_StrokeStyleType_ctor(uint64_t, uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType(uint64_t, uint64_t, uint64_t);
 
@@ -662,7 +659,6 @@ uint32_t Scaleform_Render_ShapeDataPacked_AddStrokeStyle(int64_t self,uint64_t s
   }
   return *(uint32_t *)(self + 0x50);
 }
-}   // namespace ns_Scaleform_Render_ShapeDataPacked_AddStrokeStyle
 
 // @f4 0x142265dd0
 namespace ns_Scaleform_GFx_DrawingContext_BeginFill {
@@ -1907,12 +1903,10 @@ void Scaleform_GFx_DrawingContext_FinishPath(Object* object)
 }   // namespace ns_Scaleform_GFx_DrawingContext_FinishPath
 
 // @f4 0x142266b80
-namespace ns_Scaleform_ArrayDataBase_GetCapacity_uchar {
 uint64_t Scaleform_ArrayDataBase_GetCapacity_uchar(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_uchar
 
 // @f4 0x142266b90
 namespace ns_Scaleform_Render_ShapeDataPacked_GetFillStyle_ArrayDH {
@@ -2634,7 +2628,6 @@ bool Scaleform_GFx_DrawingContext_NoLine(Outer* outer)
 }   // namespace ns_Scaleform_GFx_DrawingContext_NoLine
 
 // @f4 0x1422670d0
-namespace ns_Scaleform_ArrayBase_PushBack_StrokeStyleType {
 extern void Scaleform_Render_StrokeStyleType_ctor(uint64_t, uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType(uint64_t, uint64_t, uint64_t);
 
@@ -2649,10 +2642,8 @@ void Scaleform_ArrayBase_PushBack_StrokeStyleType(int64_t *self,uint64_t val)
   }
   return;
 }
-}   // namespace ns_Scaleform_ArrayBase_PushBack_StrokeStyleType
 
 // @f4 0x142267130
-namespace ns_Scaleform_ArrayData_PushBack_StrokeStyleType {
 extern void Scaleform_Render_StrokeStyleType_ctor(uint64_t, uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType(uint64_t, uint64_t, uint64_t);
 
@@ -2667,7 +2658,6 @@ void Scaleform_ArrayData_PushBack_StrokeStyleType(int64_t *self,uint64_t val)
   }
   return;
 }
-}   // namespace ns_Scaleform_ArrayData_PushBack_StrokeStyleType
 
 // @f4 0x142267180
 namespace ns_Scaleform_ArrayDataDH_PushBack_uchar {
@@ -3400,7 +3390,6 @@ template unsigned Scaleform::Render::PathDataDecoder<Scaleform::ArrayDH<unsigned
 }   // namespace ns_Scaleform_Render_PathDataDecoder_ReadUInt30
 
 // @f4 0x142267f50
-namespace ns_Scaleform_ListNode_Scaleform_GFx_DrawingContext_RemoveNode {
 void Scaleform_ListNode_Scaleform_GFx_DrawingContext_RemoveNode(int64_t *self)
 {
   *(int64_t *)(*self + 0x18) = self[1];
@@ -3409,7 +3398,6 @@ void Scaleform_ListNode_Scaleform_GFx_DrawingContext_RemoveNode(int64_t *self)
   self[1] = -1;
   return;
 }
-}   // namespace ns_Scaleform_ListNode_Scaleform_GFx_DrawingContext_RemoveNode
 
 // @f4 0x142267f80
 namespace ns_Scaleform_ArrayDataBase_Reserve_uchar_AllocatorDH {
@@ -3513,7 +3501,6 @@ void ArrayDataBase<unsigned char, AllocatorDH<unsigned char, 2>, ArrayDefaultPol
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_uchar_AllocatorDH
 
 // @f4 0x142268020
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorDH {
 extern "C" void Scaleform_ArrayDataBase_Reserve_uchar_AllocatorDH(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -3526,7 +3513,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
     }
     self->size = newSize;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorDH
 
 // @f4 0x142268250
 namespace ns_Scaleform_GFx_DrawingContext_SetNewFill {

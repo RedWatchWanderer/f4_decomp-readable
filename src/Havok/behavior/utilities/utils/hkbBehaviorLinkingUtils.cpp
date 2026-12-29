@@ -1010,7 +1010,6 @@ void hkbBehaviorLinkingUtils::buildClipNameDataToBundleNameData(const hkbCharact
 }   // namespace ns_hkbBehaviorLinkingUtils_buildClipNameDataToBundleNameData
 
 // @f4 0x1418b5550
-namespace ns_BSConvertStringData {
 char* hkString_strRchr(char* string, int ch);
 int hkString_strLen(char* string);
 int hkString_toLower(int ch);
@@ -1025,7 +1024,6 @@ char* BSConvertStringData(char* string)
         found[i] = (char)hkString_toLower((unsigned char)found[i]);
     return found;
 }
-}   // namespace ns_BSConvertStringData
 
 // @f4 0x1418b55d0
 namespace ns_reactivateClip {
@@ -1125,7 +1123,6 @@ uint32_t hkbVariableValueSet_addWord_int(IntArrayOwner* owner, int32_t value)
 }   // namespace ns_hkbVariableValueSet_addWord_int
 
 // @f4 0x1418b57d0
-namespace ns_hkArrayUtil_construct_hkbBehaviorLinkingUtils_BundleBindingInfo {
 
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(uint64_t, hkStringMapOperations);
 
@@ -1145,7 +1142,6 @@ void hkArrayUtil_construct_hkbBehaviorLinkingUtils_BundleBindingInfo(int64_t t,u
   }
   return;
 }
-}   // namespace ns_hkArrayUtil_construct_hkbBehaviorLinkingUtils_BundleBindingInfo
 
 // @f4 0x1418b5930
 namespace ns_hkArrayUtil_destruct_hkbBehaviorLinkingUtils_BundleBindingInfo {
@@ -1550,7 +1546,6 @@ void HavokArray::hkArray_hkbUtils_NodeBehaviorPair_hkContainerHeapAllocator_dtor
 }   // namespace ns_hkArray_hkbUtils_NodeBehaviorPair_hkContainerHeapAllocator_dtor
 
 // @f4 0x1418b5f30
-namespace ns_hkPointerMap_hkbBehaviorGraph_int_hkContainerHeapAllocator_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -1560,7 +1555,6 @@ void hkPointerMap_hkbBehaviorGraph_int_hkContainerHeapAllocator_dtor(void* apArg
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_hkbBehaviorGraph_int_hkContainerHeapAllocator_dtor
 
 // @f4 0x1418b6140
 namespace ns_hkbBehaviorGraphData_operator_new_hkbBehaviorLinkingUtils {
@@ -1697,7 +1691,6 @@ void* hkbBehaviorGraphStringData_operator_delete(RoutedHandle* handle, uint64_t 
 }   // namespace ns_hkbBehaviorGraphStringData_operator_delete
 
 // @f4 0x1418b6230
-namespace ns_hkRefPtr_hkbAssetBundle_operator_assign {
 void hkRefPtr_hkbAssetBundle_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -1721,7 +1714,6 @@ void hkRefPtr_hkbAssetBundle_operator_assign(SharedObject** slot, SharedObject* 
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hkbAssetBundle_operator_assign
 
 // @f4 0x1418b6340
 namespace ns_hkbBehaviorLinkingUtils_BundleBindingInfo_scalar_deleting_dtor {

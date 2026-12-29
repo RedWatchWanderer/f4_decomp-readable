@@ -156,7 +156,6 @@ void BSPSysSimpleColorModifier_LinkObject(void)
 }   // namespace ns_BSPSysSimpleColorModifier_LinkObject
 
 // @f4 0x1428c6dd0
-namespace ns_BSPSysSimpleColorModifier_RegisterStreamables {
 void NiPSysModifier_RegisterStreamables();
 
 void BSPSysSimpleColorModifier_RegisterStreamables(void)
@@ -164,7 +163,6 @@ void BSPSysSimpleColorModifier_RegisterStreamables(void)
     NiPSysModifier_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSPSysSimpleColorModifier_RegisterStreamables
 
 // @f4 0x1428c6de0
 namespace ns_BSPSysSimpleColorModifier_SaveBinary {
@@ -797,7 +795,6 @@ uint32_t CreateUniqueMaterialFunctor_operator_call(void* unused, Source* source)
 }   // namespace ns_CreateUniqueMaterialFunctor_operator_call
 
 // @f4 0x1428c7a80
-namespace ns_BSPSysSimpleColorModifier_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -817,7 +814,6 @@ void* BSPSysSimpleColorModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSPSysSimpleColorModifier_scalar_deleting_dtor
 
 // @f4 0x1428c7b00
 namespace ns_BSPSysSimpleColorModifier_GetRTTI {
@@ -833,7 +829,6 @@ const NiRTTI* BSPSysSimpleColorModifier_GetRTTI(const BSPSysSimpleColorModifier*
 }   // namespace ns_BSPSysSimpleColorModifier_GetRTTI
 
 // @f4 0x142b4fc40
-namespace ns_init_BSPSysSimpleColorModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSPSysSimpleColorModifier_ms_RTTI;
@@ -845,4 +840,3 @@ void init_BSPSysSimpleColorModifier_ms_RTTI()
 {
     NiRTTI_ctor(&BSPSysSimpleColorModifier_ms_RTTI, "BSPSysSimpleColorModifier", &NiPSysModifier_ms_RTTI);
 }
-}   // namespace ns_init_BSPSysSimpleColorModifier_ms_RTTI

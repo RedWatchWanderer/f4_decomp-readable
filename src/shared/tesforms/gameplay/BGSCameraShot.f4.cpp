@@ -742,11 +742,9 @@ SettingT<GameSettingCollection> bCameraShotAllowDeadzone("bCameraShotAllowDeadzo
 }   // namespace ns_init_bCameraShotAllowDeadzone
 
 // @f4 0x1429cf820
-namespace ns_init_fCameraShotActorRadiusStrength {
 // src: PC_PDB_2019 0x1429cf820: fCameraShotActorRadiusStrength. One definition, two functions: its dynamic initializer 0x1429cf820 and its atexit
 // destructor 0x142b6b680.
 SettingT<GameSettingCollection> fCameraShotActorRadiusStrength("fCameraShotActorRadiusStrength", 0.8f);
-}   // namespace ns_init_fCameraShotActorRadiusStrength
 
 // @f4 0x1429cf890
 namespace ns_init_fCameraShotBaseActorRadiusSpring {
@@ -756,11 +754,9 @@ SettingT<GameSettingCollection> fCameraShotBaseActorRadiusSpring("fCameraShotBas
 }   // namespace ns_init_fCameraShotBaseActorRadiusSpring
 
 // @f4 0x1429cf900
-namespace ns_init_fCameraShotPitchAdjustDist {
 // src: PC_PDB_2019 0x1429cf900: fCameraShotPitchAdjustDist. One definition, two functions: its dynamic initializer 0x1429cf900 and its atexit
 // destructor 0x142b6b700.
 SettingT<GameSettingCollection> fCameraShotPitchAdjustDist("fCameraShotPitchAdjustDist", 300.0f);
-}   // namespace ns_init_fCameraShotPitchAdjustDist
 
 // @f4 0x1429cf970
 namespace ns_init_fCameraShotPitchAdjustSpring {
@@ -770,11 +766,9 @@ SettingT<GameSettingCollection> fCameraShotPitchAdjustSpring("fCameraShotPitchAd
 }   // namespace ns_init_fCameraShotPitchAdjustSpring
 
 // @f4 0x1429cf9e0
-namespace ns_init_fCameraShotRotationOffsetSpring {
 // src: PC_PDB_2019 0x1429cf9e0: fCameraShotRotationOffsetSpring. One definition, two functions: its dynamic initializer 0x1429cf9e0 and its atexit
 // destructor 0x142b6b780.
 SettingT<GameSettingCollection> fCameraShotRotationOffsetSpring("fCameraShotRotationOffsetSpring", 10.0f);
-}   // namespace ns_init_fCameraShotRotationOffsetSpring
 
 // @f4 0x1429cfa50
 namespace ns_init_fCameraShotTargetReferencePosSpring {
@@ -784,11 +778,9 @@ SettingT<GameSettingCollection> fCameraShotTargetReferencePosSpring("fCameraShot
 }   // namespace ns_init_fCameraShotTargetReferencePosSpring
 
 // @f4 0x142b6b640
-namespace ns_atexit_bCameraShotAllowDeadzone {
 // src: PC_PDB_2019 0x1429cf7a0: bCameraShotAllowDeadzone. One definition, two functions: its dynamic initializer 0x1429cf7a0 and its atexit
 // destructor 0x142b6b640.
 SettingT<GameSettingCollection> bCameraShotAllowDeadzone("bCameraShotAllowDeadzone", true);
-}   // namespace ns_atexit_bCameraShotAllowDeadzone
 
 // @f4 0x142b6b680
 namespace ns_atexit_fCameraShotActorRadiusStrength {
@@ -798,11 +790,9 @@ SettingT<GameSettingCollection> fCameraShotActorRadiusStrength("fCameraShotActor
 }   // namespace ns_atexit_fCameraShotActorRadiusStrength
 
 // @f4 0x142b6b6c0
-namespace ns_atexit_fCameraShotBaseActorRadiusSpring {
 // src: PC_PDB_2019 0x1429cf890: fCameraShotBaseActorRadiusSpring. One definition, two functions: its dynamic initializer 0x1429cf890 and its atexit
 // destructor 0x142b6b6c0.
 SettingT<GameSettingCollection> fCameraShotBaseActorRadiusSpring("fCameraShotBaseActorRadiusSpring", 1.0f);
-}   // namespace ns_atexit_fCameraShotBaseActorRadiusSpring
 
 // @f4 0x142b6b700
 namespace ns_atexit_fCameraShotPitchAdjustDist {
@@ -812,11 +802,9 @@ SettingT<GameSettingCollection> fCameraShotPitchAdjustDist("fCameraShotPitchAdju
 }   // namespace ns_atexit_fCameraShotPitchAdjustDist
 
 // @f4 0x142b6b740
-namespace ns_atexit_fCameraShotPitchAdjustSpring {
 // src: PC_PDB_2019 0x1429cf970: fCameraShotPitchAdjustSpring. One definition, two functions: its dynamic initializer 0x1429cf970 and its atexit
 // destructor 0x142b6b740.
 SettingT<GameSettingCollection> fCameraShotPitchAdjustSpring("fCameraShotPitchAdjustSpring", 1.0f);
-}   // namespace ns_atexit_fCameraShotPitchAdjustSpring
 
 // @f4 0x142b6b780
 namespace ns_atexit_fCameraShotRotationOffsetSpring {
@@ -826,11 +814,9 @@ SettingT<GameSettingCollection> fCameraShotRotationOffsetSpring("fCameraShotRota
 }   // namespace ns_atexit_fCameraShotRotationOffsetSpring
 
 // @f4 0x142b6b7c0
-namespace ns_atexit_fCameraShotTargetReferencePosSpring {
 // src: PC_PDB_2019 0x1429cfa50: fCameraShotTargetReferencePosSpring. One definition, two functions: its dynamic initializer 0x1429cfa50 and its atexit
 // destructor 0x142b6b7c0.
 SettingT<GameSettingCollection> fCameraShotTargetReferencePosSpring("fCameraShotTargetReferencePosSpring", 10.0f);
-}   // namespace ns_atexit_fCameraShotTargetReferencePosSpring
 
 // @f4 0x142b6b800
 namespace ns_atexit_sCameraShotFactory {

@@ -19,7 +19,6 @@ void* hkaAngularReferenceFrame_staticClass()
 }   // namespace ns_hkaAngularReferenceFrame_staticClass
 
 // @f4 0x141e126a0
-namespace ns_finishLoadedObjecthkaAngularReferenceFrame {
 void hkaAngularReferenceFrame_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkaAngularReferenceFrame(void* object)
@@ -27,7 +26,6 @@ void finishLoadedObjecthkaAngularReferenceFrame(void* object)
     if (object != 0)
         hkaAngularReferenceFrame_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthkaAngularReferenceFrame
 
 // @f4 0x141e126c0
 namespace ns_cleanupLoadedObjecthkaAngularReferenceFrame {
@@ -87,7 +85,6 @@ void init_hkaAngularReferenceFrameClass()
 }   // namespace ns_init_hkaAngularReferenceFrameClass
 
 // @f4 0x142b13cb0
-namespace ns_init_hkaAngularReferenceFrameTypeInfo {
 extern hkTypeInfo hkaAngularReferenceFrameTypeInfo;
 const void* getVtablehkaAngularReferenceFrame();
 void finishLoadedObjecthkaAngularReferenceFrame(void* object, int finishing);
@@ -104,4 +101,3 @@ void InitTypeInfo_hkaAngularReferenceFrame()
     hkaAngularReferenceFrameTypeInfo.vtable = vtable;
     hkaAngularReferenceFrameTypeInfo.size = 0x70;
 }
-}   // namespace ns_init_hkaAngularReferenceFrameTypeInfo

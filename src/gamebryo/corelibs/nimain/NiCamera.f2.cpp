@@ -281,7 +281,6 @@ void NiCamera_ScreenSpaceBoundBound(const CameraProjection& camera, const Camera
 }   // namespace ns_NiCamera_ScreenSpaceBoundBound
 
 // @f4 0x142aef060
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiCamera {
 extern float real_3f758559;
 extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_NiCamera;
@@ -293,10 +292,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiCamera()
     float factor = real_3f800a31;
     ISQRT_ADDITIVE_CONSTANT_NiCamera = factor / sqrtf(divisor);
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiCamera
 
 // @f4 0x142aef080
-namespace ns_init_ISQRT_FACTOR_NiCamera {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -314,4 +311,3 @@ void init_ISQRT_FACTOR_NiCamera()
 
     ISQRT_FACTOR_NiCamera = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiCamera

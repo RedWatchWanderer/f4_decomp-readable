@@ -578,7 +578,6 @@ void NiPSysPlanarCollider::SetResolveConstants() {
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x142af3ab0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysPlanarCollider {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysPlanarCollider;
@@ -593,10 +592,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysPlanarCollider()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysPlanarCollider = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysPlanarCollider
 
 // @f4 0x142af3ad0
-namespace ns_init_ISQRT_FACTOR_NiPSysPlanarCollider {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -614,4 +611,3 @@ void init_ISQRT_FACTOR_NiPSysPlanarCollider()
 
     ISQRT_FACTOR_NiPSysPlanarCollider = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysPlanarCollider

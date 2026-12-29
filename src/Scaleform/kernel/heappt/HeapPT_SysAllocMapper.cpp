@@ -64,7 +64,6 @@ void* Scaleform_SysAllocMapper_scalar_deleting_dtor(Object* apArg1, unsigned cha
 }   // namespace ns_Scaleform_SysAllocMapper_scalar_deleting_dtor
 
 // @f4 0x1422ef070
-namespace ns_Scaleform_SysAllocMapper_Alloc {
 extern uint64_t Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper_2(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_SysAllocMapper_reserveSegment(uint64_t, uint64_t);
 
@@ -88,7 +87,6 @@ int64_t Scaleform_SysAllocMapper_Alloc(int64_t self,int64_t size,uint64_t alignm
   }
   return sysAllocMapper;
 }
-}   // namespace ns_Scaleform_SysAllocMapper_Alloc
 
 // @f4 0x1422ef100
 namespace ns_Scaleform_HeapPT_BitSet1_FindFreeSize {

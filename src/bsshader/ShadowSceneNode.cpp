@@ -3332,7 +3332,6 @@ unsigned int BSTArray_Add_BSPortalSharedNode(RefArray* array, RefCounted* item)
 }   // namespace ns_BSTArray_Add_BSPortalSharedNode
 
 // @f4 0x142814520
-namespace ns_AddFadeNodeHelper_1 {
 void BSLight_AddFadeNodeLocked(void*, void*);
 uint8_t BSDynamicObjectQueryManager_QEnabled();
 uint8_t BSDynamicObjectQueryManager_QActive();
@@ -3348,7 +3347,6 @@ void AddFadeNodeHelper_1(void* object, void* object2)
     }
     BSLight_AddFadeNodeLocked(object, object2);
 }
-}   // namespace ns_AddFadeNodeHelper_1
 
 // @f4 0x142814570
 namespace ns_AddFadeNodeHelper_0 {
@@ -4306,7 +4304,6 @@ void* NiPointer_BSLight_scalar_deleting_dtor(void** self, uint32_t flags) {
 }   // namespace ns_NiPointer_BSLight_scalar_deleting_dtor
 
 // @f4 0x142817040
-namespace ns_BSDeferredDecal_BSDFDecal_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, unsigned char);
@@ -4326,7 +4323,6 @@ void* BSDeferredDecal_BSDFDecal_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSDeferredDecal_BSDFDecal_scalar_deleting_dtor
 
 // @f4 0x1428170a0
 namespace ns_ShadowSceneNode_scalar_deleting_dtor {
@@ -5356,7 +5352,6 @@ void init_ShadowSceneNode_OMNI_FOV_RAD()
 }   // namespace ns_init_ShadowSceneNode_OMNI_FOV_RAD
 
 // @f4 0x142b4b5a0
-namespace ns_init_ShadowSceneNode_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration ShadowSceneNode_ms_RTTI;
@@ -5368,7 +5363,6 @@ void init_ShadowSceneNode_ms_RTTI()
 {
     NiRTTI_ctor(&ShadowSceneNode_ms_RTTI, "ShadowSceneNode", &NiNode_ms_RTTI);
 }
-}   // namespace ns_init_ShadowSceneNode_ms_RTTI
 
 // @f4 0x142b4b620
 namespace ns_init_kTempFrustum {

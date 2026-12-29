@@ -50,26 +50,21 @@ void BSReference_LoadBinary_Node::BSReference_LoadBinary(BSReference_LoadBinary_
 }   // namespace ns_BSReference_LoadBinary
 
 // @f4 0x141cfb720
-namespace ns_BSReference_LinkObject {
 class BSReference;
 
 void BSReference_LinkObject(BSReference*)
 {
 }
-}   // namespace ns_BSReference_LinkObject
 
 // @f4 0x141cfb730
-namespace ns_BSReference_RegisterStreamables {
 class BSReference;
 
 bool BSReference_RegisterStreamables(const BSReference*)
 {
     return true;
 }
-}   // namespace ns_BSReference_RegisterStreamables
 
 // @f4 0x141cfb740
-namespace ns_BSReference_SaveBinary {
 extern "C" {
     void NiObject_SaveBinary(void* param);
     void NiStream_SaveCString(void* param1, void* param2);
@@ -80,10 +75,8 @@ void BSReference_SaveBinary(void* self, void* arStream) {
     void* arg_rdx = *(void* *)&((fields::BSReference *)self)->pName;
     NiStream_SaveCString(arStream, arg_rdx);
 }
-}   // namespace ns_BSReference_SaveBinary
 
 // @f4 0x141cfb780
-namespace ns_BSReference_IsEqual {
 uint64_t NiObject_IsEqual();
 
 bool BSReference_IsEqual(uint64_t self, uint64_t apObject)
@@ -103,7 +96,6 @@ bool BSReference_IsEqual(uint64_t self, uint64_t apObject)
     }
     return static_cast<bool>(0);
 }
-}   // namespace ns_BSReference_IsEqual
 
 // @f4 0x141cfb7e0
 namespace ns_BSReference_CreateObject {
@@ -182,7 +174,6 @@ void NamedBlock::BSReference_SetName(const char* text) {
 }   // namespace ns_BSReference_SetName
 
 // @f4 0x141cfb920
-namespace ns_BSNodeReferences_LoadBinary {
 void NiObject_LoadBinary(void*, void*);
 void NiStream_ReadMultipleLinkIDs(void*);
 
@@ -191,7 +182,6 @@ void BSNodeReferences_LoadBinary(void* apArg1, void* apArg2)
     NiObject_LoadBinary(apArg1, apArg2);
     NiStream_ReadMultipleLinkIDs(apArg2);
 }
-}   // namespace ns_BSNodeReferences_LoadBinary
 
 // @f4 0x141cfb950
 namespace ns_BSNodeReferences_LinkObject {
@@ -251,7 +241,6 @@ void NodeReferences::BSNodeReferences_LinkObject(ObjectStream* stream)
 }   // namespace ns_BSNodeReferences_LinkObject
 
 // @f4 0x141cfb9e0
-namespace ns_BSNodeReferences_RegisterStreamables {
 void NiObject_RegisterStreamables();
 
 void BSNodeReferences_RegisterStreamables(void)
@@ -259,7 +248,6 @@ void BSNodeReferences_RegisterStreamables(void)
     NiObject_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSNodeReferences_RegisterStreamables
 
 // @f4 0x141cfb9f0
 namespace ns_BSNodeReferences_SaveBinary {
@@ -326,14 +314,12 @@ void BSNodeReferences::SaveBinary(NiStream& arStream)
 }   // namespace ns_BSNodeReferences_SaveBinary
 
 // @f4 0x141cfba90
-namespace ns_BSNodeReferences_IsEqual {
 class BSNodeReferences;
 
 bool BSNodeReferences_IsEqual(const BSNodeReferences*)
 {
     return false;
 }
-}   // namespace ns_BSNodeReferences_IsEqual
 
 // @f4 0x141cfbaa0
 namespace ns_BSNodeReferences_CreateObject {
@@ -488,7 +474,6 @@ bool BSNodeReferences::AddParentRef(BSStream& stream, NiObject* object) {
 }   // namespace ns_BSNodeReferences_AddParentRef
 
 // @f4 0x141cfbc30
-namespace ns_CreateNS_BSReference_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSReference_CreateObject();
 
@@ -497,10 +482,8 @@ void CreateNS_BSReference_Create(void)
     BSReference_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSReference_Create
 
 // @f4 0x141cfbc40
-namespace ns_CreateNS_BSNodeReferences_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSNodeReferences_CreateObject();
 
@@ -509,7 +492,6 @@ void CreateNS_BSNodeReferences_Create(void)
     BSNodeReferences_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSNodeReferences_Create
 
 // @f4 0x141cfbc50
 namespace ns_BSReference_ctor {
@@ -667,7 +649,6 @@ void NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetSize(PointerArray* arr
 }   // namespace ns_NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetSize
 
 // @f4 0x142af5860
-namespace ns_init_BSNodeReferences_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSNodeReferences_ms_RTTI;
@@ -679,10 +660,8 @@ void init_BSNodeReferences_ms_RTTI()
 {
     NiRTTI_ctor(&BSNodeReferences_ms_RTTI, "BSNodeReferences", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_BSNodeReferences_ms_RTTI
 
 // @f4 0x142af5880
-namespace ns_init_BSReference_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSReference_ms_RTTI;
@@ -694,4 +673,3 @@ void init_BSReference_ms_RTTI()
 {
     NiRTTI_ctor(&BSReference_ms_RTTI, "BSReference", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_BSReference_ms_RTTI

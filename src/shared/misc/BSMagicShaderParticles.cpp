@@ -1447,7 +1447,6 @@ bool BSMagicShaderParticles_lambda_d5971bbc_helper_func_cdecl(void* const& item)
 }   // namespace ns_BSMagicShaderParticles_lambda_d5971bbc_helper_func_cdecl
 
 // @f4 0x1401cd380
-namespace ns_BSMagicShaderParticles_lambda_13df97d2_operator_call {
 class MemoryManager;
 class BSXFlags;
 
@@ -1472,7 +1471,6 @@ BSXFlags* BSMagicShaderParticles_lambda_13df97d2_operator_call()
     }
     return nullptr;
 }
-}   // namespace ns_BSMagicShaderParticles_lambda_13df97d2_operator_call
 
 // @f4 0x1401cd3e0
 namespace ns_BSMagicShaderParticles_lambda_13df97d2_helper_func_cdecl {
@@ -2083,7 +2081,6 @@ void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_DestructItems(RefCount
 }   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1401ce0a0
-namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_InitialReserve {
 extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -2092,7 +2089,6 @@ void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_InitialReserve(void* s
     DispatchView view = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, self };
     BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, index, 8);
 }
-}   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_InitialReserve
 
 // @f4 0x1401ce150
 namespace ns_NiTArray_RemoveAll_BSTriShape {

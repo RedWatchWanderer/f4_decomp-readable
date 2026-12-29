@@ -41,14 +41,12 @@ void cleanupLoadedObjecthkxAnimatedFloat(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkxAnimatedFloat
 
 // @f4 0x141ab9370
-namespace ns_getVtablehkxAnimatedFloat {
 extern unsigned char hkxAnimatedFloat_vftable[];
 
 void* getVtablehkxAnimatedFloat()
 {
     return hkxAnimatedFloat_vftable;
 }
-}   // namespace ns_getVtablehkxAnimatedFloat
 
 // @f4 0x141ab9380
 namespace ns_hkEnum_hkxAttribute_Hint_unsigned_char_ctor {
@@ -211,14 +209,12 @@ Object* hkxAnimatedFloat_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_hkxAnimatedFloat_scalar_deleting_dtor
 
 // @f4 0x141ab9500
-namespace ns_hkxAnimatedFloat_getClassType {
 extern unsigned char hkxAnimatedFloatClass[];
 
 void* hkxAnimatedFloat_getClassType()
 {
     return hkxAnimatedFloatClass;
 }
-}   // namespace ns_hkxAnimatedFloat_getClassType
 
 // @f4 0x142aeaaf0
 namespace ns_init_hkxAnimatedFloatClass {
@@ -235,7 +231,6 @@ void init_hkxAnimatedFloatClass()
 }   // namespace ns_init_hkxAnimatedFloatClass
 
 // @f4 0x142aeab60
-namespace ns_init_hkxAnimatedFloatClass_Members {
 extern uint64_t hkxAttributeHintEnum;
 extern uint64_t hkxAnimatedFloatClass_Members_1_m_enum;
 
@@ -243,7 +238,6 @@ void init_hkxAnimatedFloatClass_Members()
 {
     hkxAnimatedFloatClass_Members_1_m_enum = hkxAttributeHintEnum;
 }
-}   // namespace ns_init_hkxAnimatedFloatClass_Members
 
 // @f4 0x142aeab70
 namespace ns_init_hkxAnimatedFloatTypeInfo {

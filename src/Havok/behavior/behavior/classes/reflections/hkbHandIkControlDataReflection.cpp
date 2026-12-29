@@ -7,18 +7,14 @@
 #include <cstdint>
 
 // @f4 0x141de9240
-namespace ns_finishLoadedObjecthkbHandIkControlData {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbHandIkControlData() {
 }
-}   // namespace ns_finishLoadedObjecthkbHandIkControlData
 
 // @f4 0x141de9250
-namespace ns_cleanupLoadedObjecthkbHandIkControlData {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbHandIkControlData() {
 }
-}   // namespace ns_cleanupLoadedObjecthkbHandIkControlData
 
 // @f4 0x141de9260
 namespace ns_hkbHandIkControlData_operator_new {
@@ -34,7 +30,6 @@ void * hkbHandIkControlData::operator new(unsigned __int64, void * arg1)
 }   // namespace ns_hkbHandIkControlData_operator_new
 
 // @f4 0x142b01260
-namespace ns_init_hkbHandIkControlDataClass {
 extern const char hkbHandIkControlData_Default[];
 extern unsigned char hkbHandIkControlDataEnums[];
 extern unsigned char hkbHandIkControlDataClass_Members[];
@@ -46,10 +41,8 @@ void init_hkbHandIkControlDataClass()
 {
     hkClass_ctor(hkbHandIkControlDataClass, "hkbHandIkControlData", 0, 96, 0, 0, hkbHandIkControlDataEnums, 1, hkbHandIkControlDataClass_Members, 12, hkbHandIkControlData_Default, 0, 0, 2);
 }
-}   // namespace ns_init_hkbHandIkControlDataClass
 
 // @f4 0x142b012e0
-namespace ns_init_hkbHandIkControlDataClass_Members {
 extern void* hkbHandIkControlDataHandleChangeModeEnum;
 extern void* hkbHandIkControlDataClass_Members_10_m_enum;
 
@@ -58,4 +51,3 @@ void* init_hkbHandIkControlDataClass_Members()
     hkbHandIkControlDataClass_Members_10_m_enum = hkbHandIkControlDataHandleChangeModeEnum;
     return hkbHandIkControlDataHandleChangeModeEnum;
 }
-}   // namespace ns_init_hkbHandIkControlDataClass_Members

@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142b0e2d0
-namespace ns_init_hknpHeightFieldShapeClass {
 extern unsigned char hknpHeightFieldShapeClass_Members[];
 extern unsigned char hknpCompositeShapeClass[];
 extern unsigned char hknpHeightFieldShapeClass[];
@@ -13,4 +12,3 @@ void init_hknpHeightFieldShapeClass()
 {
     hkClass_ctor(hknpHeightFieldShapeClass, "hknpHeightFieldShape", hknpCompositeShapeClass, 240, 0, 0, 0, 0, hknpHeightFieldShapeClass_Members, 10, 0, 0, 0, 2);
 }
-}   // namespace ns_init_hknpHeightFieldShapeClass

@@ -418,7 +418,6 @@ bool BSPassByTargetTriggerModifierInterface_lambda_b2a7e7ab_operator_call(void*,
 }   // namespace ns_BSPassByTargetTriggerModifierInterface_lambda_b2a7e7ab_operator_call
 
 // @f4 0x140f9bae0
-namespace ns_BSPassByTargetTriggerModifierInterface_lambda_b2a7e7ab_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -427,7 +426,6 @@ bool BSPassByTargetTriggerModifierInterface_lambda_b2a7e7ab_helper_func_cdecl(vo
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_BSPassByTargetTriggerModifierInterface_lambda_b2a7e7ab_helper_func_cdecl
 
 // @f4 0x140f9bbb0
 namespace ns_BSPassByTargetTriggerModifierInterface_scalar_deleting_dtor {
@@ -531,7 +529,6 @@ void init_DEG_15_BSPassByTargetTriggerModifierInterface()
 }   // namespace ns_init_DEG_15_BSPassByTargetTriggerModifierInterface
 
 // @f4 0x142ab40d0
-namespace ns_init_DEG_1_BSPassByTargetTriggerModifierInterface {
 extern float DEG_TO_RAD_BSPassByTargetTriggerModifierInterface;
 extern float DEG_1_BSPassByTargetTriggerModifierInterface;
 
@@ -539,7 +536,6 @@ void init_DEG_1_BSPassByTargetTriggerModifierInterface()
 {
     DEG_1_BSPassByTargetTriggerModifierInterface = DEG_TO_RAD_BSPassByTargetTriggerModifierInterface;
 }
-}   // namespace ns_init_DEG_1_BSPassByTargetTriggerModifierInterface
 
 // @f4 0x142ab40f0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSPassByTargetTriggerModifierInterface {
@@ -675,13 +671,11 @@ void ReleaseAllReferenceHandles()
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSPassByTargetTriggerModifierInterface
 
 // @f4 0x142be8070
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSPassByTargetTriggerModifierInterface {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSPassByTargetTriggerModifierInterface()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSPassByTargetTriggerModifierInterface
 
 // @f4 0x142be8080
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSPassByTargetTriggerModifierInterface {

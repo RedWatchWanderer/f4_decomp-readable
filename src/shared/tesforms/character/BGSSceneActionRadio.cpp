@@ -1033,14 +1033,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActi
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionRadio
 
 // @f4 0x1429c04b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionRadio {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionRadio;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionRadio(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionRadio);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionRadio
 
 // @f4 0x1429c04c0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionRadio {
@@ -1120,7 +1118,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSceneActionRadio()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSceneActionRadio
 
 // @f4 0x1429c0570
-namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSSceneActionRadio {
 extern float DEG_15_BGSSceneActionRadio;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSSceneActionRadio;
 
@@ -1128,7 +1125,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 {
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSSceneActionRadio = DEG_15_BGSSceneActionRadio;
 }
-}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSSceneActionRadio
 
 // @f4 0x1429c0590
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSSceneActionRadio {
@@ -1223,13 +1219,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActi
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionRadio
 
 // @f4 0x142b62340
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionRadio {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionRadio()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionRadio
 
 // @f4 0x142b62350
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionRadio {

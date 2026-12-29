@@ -321,7 +321,6 @@ bool BSBloodSplatterShader_lambda_fcd1d6f3_operator_call(unsigned int* apValue, 
 }   // namespace ns_BSBloodSplatterShader_lambda_fcd1d6f3_operator_call
 
 // @f4 0x142833850
-namespace ns_BSBloodSplatterShader_lambda_9af8c162_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -331,7 +330,6 @@ bool BSBloodSplatterShader_lambda_9af8c162_operator_call(void*, void** handle)
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_BSBloodSplatterShader_lambda_9af8c162_operator_call
 
 // @f4 0x142833870
 namespace ns_BSBloodSplatterShader_lambda_9af8c162_helper_func_cdecl {
@@ -460,7 +458,6 @@ int Signed::ImageSpaceTexture_QIsRenderTarget()
 }   // namespace ns_ImageSpaceTexture_QIsRenderTarget
 
 // @f4 0x142833a20
-namespace ns_BSShaderUtil_SetW {
 // Replaces the w component of a with the x component of b.
 __m128 BSShaderUtil_SetW(const __m128* a, const __m128* b)
 {
@@ -468,7 +465,6 @@ __m128 BSShaderUtil_SetW(const __m128* a, const __m128* b)
     r = _mm_move_ss(r, *b);
     return _mm_shuffle_ps(r, r, 0x27);
 }
-}   // namespace ns_BSShaderUtil_SetW
 
 // @f4 0x142b4bcc0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSBloodSplatterShader {
@@ -482,7 +478,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSBloodSplatterShader()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSBloodSplatterShader
 
 // @f4 0x142b4bcd0
-namespace ns_init_BSBloodSplatterShader_spDefaultFlareTexture {
 void atexit_atonexit(void (*)());
 void atexit_BSBloodSplatterShader_spDefaultFlareTexture();
 
@@ -490,7 +485,6 @@ void init_BSBloodSplatterShader_spDefaultFlareTexture()
 {
     atexit_atonexit(atexit_BSBloodSplatterShader_spDefaultFlareTexture);
 }
-}   // namespace ns_init_BSBloodSplatterShader_spDefaultFlareTexture
 
 // @f4 0x142c093f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSBloodSplatterShader {

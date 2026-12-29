@@ -6,7 +6,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1414813f0
-namespace ns_BSSystemUtility_QInstance {
 extern int S1_BSSystemUtility_Steam;
 extern unsigned char stutility[];
 void BSSteamSystemUtility_ctor(void*);
@@ -23,7 +22,6 @@ void* BSSystemUtility_QInstance()
     }
     return stutility;
 }
-}   // namespace ns_BSSystemUtility_QInstance
 
 // @f4 0x141481440
 namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_dtor {
@@ -166,31 +164,25 @@ void CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Cancel(CallRe
 }   // namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Cancel
 
 // @f4 0x141481570
-namespace ns_CCallResult_GetCallbackSizeBytes {
 // Returns the fixed value 0x4; what the value means is not known yet.
 int CCallResult_GetCallbackSizeBytes()
 {
     return 0x4;
 }
-}   // namespace ns_CCallResult_GetCallbackSizeBytes
 
 // @f4 0x141481580
-namespace ns_CCallback_BSSteamSystemUtility_DlcInstalled_t_0_GetCallbackSizeBytes {
 // Returns the fixed value 0x4; what the value means is not known yet.
 int CCallback_BSSteamSystemUtility_DlcInstalled_t_0_GetCallbackSizeBytes()
 {
     return 0x4;
 }
-}   // namespace ns_CCallback_BSSteamSystemUtility_DlcInstalled_t_0_GetCallbackSizeBytes
 
 // @f4 0x141481590
-namespace ns_CCallback_GetCallbackSizeBytes {
 // Returns the fixed value 0x1; what the value means is not known yet.
 int CCallback_GetCallbackSizeBytes()
 {
     return 0x1;
 }
-}   // namespace ns_CCallback_GetCallbackSizeBytes
 
 // @f4 0x1414815a0
 namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_BSSystemUtility_Steam {
@@ -317,7 +309,6 @@ void Object::CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Run_bool()
 }   // namespace ns_CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Run_bool
 
 // @f4 0x141481620
-namespace ns_CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Unregister {
 extern void (*imp_SteamAPI_UnregisterCallback)(void);
 
 void CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Unregister(void)
@@ -325,10 +316,8 @@ void CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Unregister(void)
     imp_SteamAPI_UnregisterCallback();
     return;
 }
-}   // namespace ns_CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Unregister
 
 // @f4 0x141481630
-namespace ns_CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Unregister {
 extern "C" __declspec(dllimport) void SteamAPI_UnregisterCallback(void* callback); // src: steam_api import
 
 // Reasoned: the Steam callback's unregister call.
@@ -336,10 +325,8 @@ void CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Unregister(void* ca
 {
     SteamAPI_UnregisterCallback(callback);
 }
-}   // namespace ns_CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Unregister
 
 // @f4 0x142bfbde0
-namespace ns_atexit_BSSystemUtility_QInstance_stutility {
 extern unsigned char CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_vftable[];
 extern unsigned char CCallback_BSSteamSystemUtility_DlcInstalled_t_0_vftable[];
 extern unsigned char CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_vftable[];
@@ -374,4 +361,3 @@ void atexit_BSSystemUtility_QInstance_stutility()
     }
     BSSystemUtility_dtor(stutility);
 }
-}   // namespace ns_atexit_BSSystemUtility_QInstance_stutility

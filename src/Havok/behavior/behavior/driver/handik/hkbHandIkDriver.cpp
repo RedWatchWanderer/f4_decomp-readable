@@ -104,7 +104,6 @@ __m128 quadCos(const __m128& inX) {
 }   // namespace ns_hkMath_quadCos_hkbHandIkDriver
 
 // @f4 0x14187a1c0
-namespace ns_hkMath_quadAsin_hkbHandIkDriver {
 // src: hkMath_quadAsin_hkbHandIkDriver (248 B, weak-key family 6068755f4a10a7ec, 5 open members; members differ only in the
 // six polynomial constants, which sit in one 96-byte table per function).
 //
@@ -159,7 +158,6 @@ extern "C" __m128 hkMath_quadAsin_hkbHandIkDriver(const __m128* apIn)
 
     return _mm_xor_ps(vResult, vSign);
 }
-}   // namespace ns_hkMath_quadAsin_hkbHandIkDriver
 
 // @f4 0x14187a2c0
 namespace ns_hkMath_quadAcos_hkbHandIkDriver {
@@ -1037,7 +1035,6 @@ void hkbHandIkDriver_InternalHandData_operator_delete(void* object)
 }   // namespace ns_hkbHandIkDriver_InternalHandData_operator_delete
 
 // @f4 0x14187cec0
-namespace ns_hkbHandIkDriver_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1051,10 +1048,8 @@ void hkbHandIkDriver_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbHandIkDriver_operator_delete
 
 // @f4 0x14187cf10
-namespace ns_hkbHandle_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1068,7 +1063,6 @@ void hkbHandle_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbHandle_operator_delete
 
 // @f4 0x14187cf60
 namespace ns_hkRefPtr_hkReferencedObject_operator_assign_hkbHandIkDriver {
@@ -1550,7 +1544,6 @@ template void hkArray<hkbHandIkDriver::InternalHandData, hkContainerHeapAllocato
 // @f4 0x14187d5d0
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hkVector4f_normalize3IfNotZero {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
@@ -1561,7 +1554,6 @@ hkResult& normalize3IfNotZeroResult(hkVector4f& vector, hkResult& result)
     result = vector.normalize3IfNotZero();
     return result;
 }
-}   // namespace ns_hkVector4f_normalize3IfNotZero
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 

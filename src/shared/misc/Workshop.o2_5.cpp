@@ -93,7 +93,6 @@ __m128 hkMath_quadAsin_Workshop(const __m128* input) {
 }   // namespace ns_hkMath_quadAsin_Workshop
 
 // @f4 0x1401eddb0
-namespace ns_hkMath_quadAcos_Workshop {
 extern const __m128 hkMath_hkSse_floatOne;
 extern const __m128 hkMath_hkSse_signMask;
 extern const __m128 coeff4_Workshop;
@@ -126,7 +125,6 @@ __m128 hkMath_quadAcos_Workshop(__m128 value)
     __m128 selected = _mm_or_ps(_mm_andnot_ps(isSmall, folded), _mm_and_ps(isSmall, magnitude));
     return _mm_sub_ps(hkMath_hkSse_piOver2, _mm_xor_ps(selected, sign));
 }
-}   // namespace ns_hkMath_quadAcos_Workshop
 
 // @f4 0x1401eded0
 namespace ns_hkMath_acos_Workshop {
@@ -186,7 +184,6 @@ float hkMath_acos_Workshop(float value)
 }   // namespace ns_hkMath_acos_Workshop
 
 // @f4 0x1401f4010
-namespace ns_Workshop_RegisterForPowerOff {
 struct Object;
 struct Owner;
 Owner* Workshop_QSource_Workshop_PowerOffEvent(Object* object);
@@ -197,7 +194,6 @@ void Workshop_RegisterForPowerOff(Object* object)
 {
     BSTEventSource_Workshop_PowerOffEvent_RegisterSink(Workshop_QSource_Workshop_PowerOffEvent(object), object);
 }
-}   // namespace ns_Workshop_RegisterForPowerOff
 
 // @f4 0x1401f4040
 namespace ns_Workshop_UnregisterForPowerOff {
@@ -214,7 +210,6 @@ void Workshop_UnregisterForPowerOff(Object* object)
 }   // namespace ns_Workshop_UnregisterForPowerOff
 
 // @f4 0x1401f4070
-namespace ns_Workshop_RegisterForBuildableAreaEvent {
 struct Object;
 struct Owner;
 Owner* Workshop_QSource_Workshop_BuildableAreaEvent(Object* object);
@@ -225,7 +220,6 @@ void Workshop_RegisterForBuildableAreaEvent(Object* object)
 {
     BSTEventSource_Workshop_BuildableAreaEvent_RegisterSink(Workshop_QSource_Workshop_BuildableAreaEvent(object), object);
 }
-}   // namespace ns_Workshop_RegisterForBuildableAreaEvent
 
 // @f4 0x1401f40a0
 namespace ns_Workshop_UnregisterForBuildableAreaEvent {
@@ -242,7 +236,6 @@ void Workshop_UnregisterForBuildableAreaEvent(Object* object)
 }   // namespace ns_Workshop_UnregisterForBuildableAreaEvent
 
 // @f4 0x1401f40d0
-namespace ns_Workshop_RegisterForPickRefChangeEvent {
 struct Object;
 struct Owner;
 Owner* Workshop_QSource_PickRefUpdateEvent(Object* object);
@@ -253,7 +246,6 @@ void Workshop_RegisterForPickRefChangeEvent(Object* object)
 {
     BSTEventSource_PickRefUpdateEvent_RegisterSink(Workshop_QSource_PickRefUpdateEvent(object), object);
 }
-}   // namespace ns_Workshop_RegisterForPickRefChangeEvent
 
 // @f4 0x1401f4100
 namespace ns_Workshop_UnregisterForPickRefChangeEvent {
@@ -270,7 +262,6 @@ void Workshop_UnregisterForPickRefChangeEvent(Object* object)
 }   // namespace ns_Workshop_UnregisterForPickRefChangeEvent
 
 // @f4 0x1401f4130
-namespace ns_Workshop_RegisterForItemScrappedEvent {
 struct Object;
 struct Owner;
 Owner* Workshop_QSource_Workshop_ItemScrappedEvent(Object* object);
@@ -281,7 +272,6 @@ void Workshop_RegisterForItemScrappedEvent(Object* object)
 {
     BSTEventSource_Workshop_ItemScrappedEvent_RegisterSink(Workshop_QSource_Workshop_ItemScrappedEvent(object), object);
 }
-}   // namespace ns_Workshop_RegisterForItemScrappedEvent
 
 // @f4 0x1401f4160
 namespace ns_Workshop_UnregisterForItemScrappedEvent {
@@ -298,7 +288,6 @@ void Workshop_UnregisterForItemScrappedEvent(Object* object)
 }   // namespace ns_Workshop_UnregisterForItemScrappedEvent
 
 // @f4 0x1401f4190
-namespace ns_Workshop_RegisterForWorkshopModeEvent {
 struct Object;
 struct Owner;
 Owner* Workshop_QSource_Workshop_WorkshopModeEvent(Object* object);
@@ -309,7 +298,6 @@ void Workshop_RegisterForWorkshopModeEvent(Object* object)
 {
     BSTEventSource_Workshop_WorkshopModeEvent_RegisterSink(Workshop_QSource_Workshop_WorkshopModeEvent(object), object);
 }
-}   // namespace ns_Workshop_RegisterForWorkshopModeEvent
 
 // @f4 0x1401f41c0
 namespace ns_Workshop_UnregisterForWorkshopModeEvent {
@@ -326,7 +314,6 @@ void Workshop_UnregisterForWorkshopModeEvent(Object* object)
 }   // namespace ns_Workshop_UnregisterForWorkshopModeEvent
 
 // @f4 0x1401f41f0
-namespace ns_Workshop_RegisterForPlacementStatusEvent {
 struct Object;
 struct Owner;
 Owner* Workshop_QSource_Workshop_PlacementStatusEvent(Object* object);
@@ -337,7 +324,6 @@ void Workshop_RegisterForPlacementStatusEvent(Object* object)
 {
     BSTEventSource_Workshop_PlacementStatusEvent_RegisterSink(Workshop_QSource_Workshop_PlacementStatusEvent(object), object);
 }
-}   // namespace ns_Workshop_RegisterForPlacementStatusEvent
 
 // @f4 0x1401f4220
 namespace ns_Workshop_UnregisterForPlacementStatusEvent {
@@ -716,7 +702,6 @@ void HandleReferenceDestructionEvent(TESObjectREFR& arWorkshop, TESObjectREFR& a
 }   // namespace ns_Workshop_HandleReferenceDestructionEvent
 
 // @f4 0x1401f4750
-namespace ns_Workshop_AutoItemRecipeMaps_ctor {
 void Workshop_InitItemRecipeMaps(void* apThis);
 
 void* Workshop_AutoItemRecipeMaps_ctor(void* apThis)
@@ -724,7 +709,6 @@ void* Workshop_AutoItemRecipeMaps_ctor(void* apThis)
 	Workshop_InitItemRecipeMaps(apThis);
 	return apThis;
 }
-}   // namespace ns_Workshop_AutoItemRecipeMaps_ctor
 
 // @f4 0x1401f4780
 namespace ns_Workshop_HasRecipe {
@@ -1424,7 +1408,6 @@ void QueryStaticCompoundShapeInstances(hknpCollisionQueryContext* context, const
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_Workshop
 
 // @f4 0x1401fa3c0
-namespace ns_hknpClosestPointFuncs_compoundVsCompound_Workshop {
 void hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_Workshop(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -1435,7 +1418,6 @@ void hknpClosestPointFuncs_compoundVsCompound_Workshop(void* object, DispatchSou
     else
         hknpClosestPointFuncs_compoundVsShape_Workshop(object, source, count, context, value, index, flags, mode, data);
 }
-}   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_Workshop
 
 // @f4 0x1401fb040
 namespace ns_Workshop_IsTurret_2 {
@@ -2952,7 +2934,6 @@ uint32_t Collector::Workshop_lambda_1ffa9604_operator_call(Item* item)
 }   // namespace ns_Workshop_lambda_1ffa9604_operator_call
 
 // @f4 0x140212dc0
-namespace ns_Workshop_lambda_d67039b4_operator_call {
 void TESObjectCELL_ForEachReference_lambda_1ffa9604(void*, void*);
 
 int Workshop_lambda_d67039b4_operator_call(void* apArg1, void* apArg2)
@@ -2960,7 +2941,6 @@ int Workshop_lambda_d67039b4_operator_call(void* apArg1, void* apArg2)
     TESObjectCELL_ForEachReference_lambda_1ffa9604(apArg2, *(void**)apArg1);
     return 1;
 }
-}   // namespace ns_Workshop_lambda_d67039b4_operator_call
 
 // @f4 0x140212e10
 namespace ns_Workshop_lambda_3f2169cc_operator_call {
@@ -3337,7 +3317,6 @@ int Visitor::Workshop_lambda_df449300_operator_call(void* object)
 }   // namespace ns_Workshop_lambda_df449300_operator_call
 
 // @f4 0x140219b60
-namespace ns_Workshop_lambda_df449300_helper_func_cdecl {
 // The global lower and upper bounds.  src: reasoned name
 extern "C" __m128 Workshop_EditItemAABB;
 extern "C" __m128 Workshop_EditItemAABB_m_max_m_quad_m128_f32_0;
@@ -3359,7 +3338,6 @@ uint32_t Workshop_lambda_df449300_helper_func_cdecl(void* self)
     Workshop_EditItemAABB_m_max_m_quad_m128_f32_0 = hi;
     return 0;
 }
-}   // namespace ns_Workshop_lambda_df449300_helper_func_cdecl
 
 // @f4 0x140219bc0
 namespace ns_Workshop_lambda_fa8d5452_operator_call {
@@ -3399,7 +3377,6 @@ uint32_t Workshop_lambda_fa8d5452_helper_func_cdecl(uint64_t arChild)
 }   // namespace ns_Workshop_lambda_fa8d5452_helper_func_cdecl
 
 // @f4 0x140219c40
-namespace ns_Workshop_lambda_81d1e7e1_operator_call {
 uint64_t BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(uint64_t);
 
 uint32_t Workshop_lambda_81d1e7e1_operator_call(uint64_t self, uint64_t arChild)
@@ -3416,7 +3393,6 @@ uint32_t Workshop_lambda_81d1e7e1_operator_call(uint64_t self, uint64_t arChild)
     *reinterpret_cast<uint64_t*>(callResult1) = arChild;
     return 1;
 }
-}   // namespace ns_Workshop_lambda_81d1e7e1_operator_call
 
 // @f4 0x140219c80
 namespace ns_Workshop_lambda_77b646b0_operator_call {
@@ -3461,11 +3437,9 @@ uint32_t Workshop_lambda_77b646b0_helper_func_cdecl(uint64_t arChild)
 }   // namespace ns_Workshop_lambda_77b646b0_helper_func_cdecl
 
 // @f4 0x140219cf0
-namespace ns_Workshop_ExpandActiveEdit {
 extern unsigned char Workshop_ExpandActiveEditRequested;
 
 void Workshop_ExpandActiveEdit()
 {
     Workshop_ExpandActiveEditRequested = 1;
 }
-}   // namespace ns_Workshop_ExpandActiveEdit

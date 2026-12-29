@@ -691,7 +691,6 @@ bool BGSAIWorldLocationPointRadius_lambda_36fae11d_operator_call(void* context, 
 }   // namespace ns_BGSAIWorldLocationPointRadius_lambda_36fae11d_operator_call
 
 // @f4 0x1400085a0
-namespace ns_BGSAIWorldLocationPointRadius_lambda_36fae11d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -708,7 +707,6 @@ bool BGSAIWorldLocationPointRadius_lambda_36fae11d_helper_func_cdecl(ManagedObje
     }
     return true;
 }
-}   // namespace ns_BGSAIWorldLocationPointRadius_lambda_36fae11d_helper_func_cdecl
 
 // @f4 0x140008620
 namespace ns_BGSAIWorldLocationPointRadius_lambda_dbda1aec_operator_call {
@@ -921,7 +919,6 @@ void BGSSaveGameBuffer_SaveData_BGSAIWorldLocationPointRadius(ByteBuffer* buffer
 }   // namespace ns_BGSSaveGameBuffer_SaveData_BGSAIWorldLocationPointRadius
 
 // @f4 0x14299fe60
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationPointRadius {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationPointRadius();
 int atexit_atonexit(void (*fn)());
 
@@ -930,7 +927,6 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLoca
 {
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationPointRadius);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationPointRadius
 
 // @f4 0x14299fe70
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIWorldLocationPointRadius {
@@ -1011,12 +1007,10 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAI
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIWorldLocationPointRadius
 
 // @f4 0x142b51650
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocationPointRadius {
 // Does nothing (an empty override or callback).
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocationPointRadius()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocationPointRadius
 
 // @f4 0x142b51660
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocationPointRadius {

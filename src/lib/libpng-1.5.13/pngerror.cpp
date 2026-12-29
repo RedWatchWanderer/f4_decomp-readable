@@ -58,7 +58,6 @@ extern "C" TargetStruct* png_set_longjmp_fn(TargetStruct* self, void* val, uint6
 }   // namespace ns_png_set_longjmp_fn
 
 // @f4 0x14245f870
-namespace ns_png_default_warning {
 extern "C" void* iob_func();
 extern "C" int fprintf_2(void* stream, const char* format, ...);
 extern "C" char str_empty_12;
@@ -70,10 +69,8 @@ extern "C" int png_default_warning(const char* msg)
     void* stream2 = iob_func();
     return fprintf_2(static_cast<char*>(stream2) + 0x60, &str_empty_12);
 }
-}   // namespace ns_png_default_warning
 
 // @f4 0x14245f8b0
-namespace ns_png_set_error_fn {
 void png_set_error_fn(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     if (!(arg1 == 0)) {
@@ -82,7 +79,6 @@ void png_set_error_fn(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4
         *reinterpret_cast<uint64_t*>(arg1 + 0x110) = arg4;
     }
 }
-}   // namespace ns_png_set_error_fn
 
 // @f4 0x14245f8d0
 namespace ns_png_get_error_ptr {

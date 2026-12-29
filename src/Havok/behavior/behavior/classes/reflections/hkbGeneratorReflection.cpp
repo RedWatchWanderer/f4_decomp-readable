@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x142ae2a00
-namespace ns_init_hkbGeneratorClass {
 extern unsigned char hkbGenerator_Members[];
 extern unsigned char hkbGeneratorClass[];
 extern unsigned char hkbNodeClass[];
@@ -14,4 +13,3 @@ void init_hkbGeneratorClass()
 {
     hkClass_ctor(hkbGeneratorClass, "hkbGenerator", hkbNodeClass, 136, 0, 0, 0, 0, hkbGenerator_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbGeneratorClass

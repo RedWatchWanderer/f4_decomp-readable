@@ -68,7 +68,6 @@ void* getVtablehkaSkeletonMapper()
 }   // namespace ns_getVtablehkaSkeletonMapper
 
 // @f4 0x142ae2410
-namespace ns_init_hkaSkeletonMapperClass {
 struct HkClass;
 struct HkClassInterface;
 struct HkClassEnum;
@@ -92,7 +91,6 @@ void init_hkaSkeletonMapperClass()
     hkClass_ctor(&hkaSkeletonMapperClass, "hkaSkeletonMapper", &hkReferencedObjectClass_2, 0xc0,
                   0, 0, &hkaSkeletonMapperEnums, 1, &hkaSkeletonMapperClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkaSkeletonMapperClass
 
 // @f4 0x142ae2480
 namespace ns_init_hkaSkeletonMapperTypeInfo {

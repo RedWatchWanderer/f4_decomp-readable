@@ -266,7 +266,6 @@ void ButtonHintData_SetButtonText(Object* apThis)
 }   // namespace ns_ButtonHintData_SetButtonText
 
 // @f4 0x140b050d0
-namespace ns_ButtonHintData_SetButtonDisabled {
 void BSGFxObject_SetMemberBool(char*, const char*, uint8_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -275,7 +274,6 @@ void ButtonHintData_SetButtonDisabled(char* self, uint8_t abDisabled)
     *reinterpret_cast<uint8_t*>((self + 0x91)) = abDisabled;
     BSGFxObject_SetMemberBool(self, "ButtonDisabled", abDisabled);
 }
-}   // namespace ns_ButtonHintData_SetButtonDisabled
 
 // @f4 0x140b050f0
 namespace ns_ButtonHintData_SetSecondaryButtonDisabled {
@@ -740,7 +738,6 @@ ButtonBarMenu::ButtonBarMenu()
 }   // namespace ns_ButtonBarMenu_ctor
 
 // @f4 0x140b05de0
-namespace ns_ButtonBarMenu_SetButtonHintData {
 uint64_t BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(uint64_t, uint32_t, float);
 uint64_t ButtonHintDataVector_SetSourceButtons(uint64_t, uint64_t);
 uint64_t BSGFxObject_Invoke_uint(uint64_t, uint64_t, uint32_t, uint64_t, uint32_t);
@@ -801,7 +798,6 @@ void ButtonBarMenu_SetButtonHintData(uint64_t self, uint64_t arSourceButtonBar)
     Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value13, reinterpret_cast<uintptr_t>(&localState1), value33);
     return;
 }
-}   // namespace ns_ButtonBarMenu_SetButtonHintData
 
 // @f4 0x140b05ed0
 namespace ns_ButtonBarMenu_HideButtons {
@@ -1092,7 +1088,6 @@ bool ButtonBarMenu_lambda_73d131a8_helper_func_cdecl(ManagedObject* const& objec
 }   // namespace ns_ButtonBarMenu_lambda_73d131a8_helper_func_cdecl
 
 // @f4 0x140b06500
-namespace ns_ButtonBarMenu_lambda_9399ab74_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -1102,7 +1097,6 @@ bool ButtonBarMenu_lambda_9399ab74_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_ButtonBarMenu_lambda_9399ab74_operator_call
 
 // @f4 0x140b06520
 namespace ns_ButtonBarMenu_lambda_9399ab74_helper_func_cdecl {

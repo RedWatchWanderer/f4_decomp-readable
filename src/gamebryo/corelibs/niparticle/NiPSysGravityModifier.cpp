@@ -284,7 +284,6 @@ void NiPSysGravityModifier::LinkObject(NiStream& stream)
 }   // namespace ns_NiPSysGravityModifier_LinkObject
 
 // @f4 0x141c5f160
-namespace ns_NiPSysGravityModifier_RegisterStreamables {
 void NiPSysModifier_RegisterStreamables();
 
 void NiPSysGravityModifier_RegisterStreamables(void)
@@ -292,7 +291,6 @@ void NiPSysGravityModifier_RegisterStreamables(void)
     NiPSysModifier_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysGravityModifier_RegisterStreamables
 
 // @f4 0x141c5f170
 namespace ns_NiPSysGravityModifier_SaveBinary {
@@ -552,7 +550,6 @@ NiPSysGravityModifier::NiPSysGravityModifier()
 }   // namespace ns_NiPSysGravityModifier_ctor
 
 // @f4 0x141c60350
-namespace ns_CreateNS_NiPSysGravityModifier_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysGravityModifier_CreateObject();
 
@@ -561,7 +558,6 @@ void CreateNS_NiPSysGravityModifier_Create(void)
     NiPSysGravityModifier_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysGravityModifier_Create
 
 // @f4 0x141c60360
 namespace ns_NiBinaryStreamLoadEnum_NiPSysGravityModifier_ForceType {
@@ -638,7 +634,6 @@ void NiStreamSaveEnum_NiPSysGravityModifier_ForceType(Object* object, void* cont
 }   // namespace ns_NiStreamSaveEnum_NiPSysGravityModifier_ForceType
 
 // @f4 0x141c60410
-namespace ns_NiPSysGravityModifier_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -658,7 +653,6 @@ void* NiPSysGravityModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysGravityModifier_scalar_deleting_dtor
 
 // @f4 0x141c60470
 namespace ns_NiPSysGravityModifier_GetRTTI {
@@ -691,7 +685,6 @@ unsigned char NiPSysGravityModifier_GetWorldAligned(C* self)
 }   // namespace ns_NiPSysGravityModifier_GetWorldAligned
 
 // @f4 0x141c60490
-namespace ns_NiExp {
 void expf_2();
 
 void NiExp(void)
@@ -699,7 +692,6 @@ void NiExp(void)
     expf_2();
     return;
 }
-}   // namespace ns_NiExp
 
 // @f4 0x141c604a0
 namespace ns_NiParticleInfo_QLastUpdate {
@@ -720,7 +712,6 @@ float NiParticleInfo_QLastUpdate(C* self)
 }   // namespace ns_NiParticleInfo_QLastUpdate
 
 // @f4 0x142af2550
-namespace ns_init_NiPSysGravityModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysGravityModifier_ms_RTTI;
@@ -732,4 +723,3 @@ void init_NiPSysGravityModifier_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysGravityModifier_ms_RTTI, "NiPSysGravityModifier", &NiPSysModifier_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysGravityModifier_ms_RTTI

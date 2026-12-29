@@ -30,7 +30,6 @@ char *hknpShapeMassProperties_staticClass() { return &hknpShapeMassPropertiesCla
 }   // namespace ns_hknpShapeMassProperties_staticClass
 
 // @f4 0x1414d8440
-namespace ns_finishLoadedObjecthknpShape {
 void hknpShape_ctor(void* apThis);
 
 void finishLoadedObjecthknpShape(void* apThis)
@@ -38,7 +37,6 @@ void finishLoadedObjecthknpShape(void* apThis)
 	if (apThis)
 		hknpShape_ctor(apThis);
 }
-}   // namespace ns_finishLoadedObjecthknpShape
 
 // @f4 0x1414d8460
 namespace ns_cleanupLoadedObjecthknpShape {
@@ -126,7 +124,6 @@ void* getVtablehknpShapeMassProperties()
 }   // namespace ns_getVtablehknpShapeMassProperties
 
 // @f4 0x142adfca0
-namespace ns_init_hknpShape_Members {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -140,7 +137,6 @@ void init_hknpShape_Members()
     hknpShape_Members_0_m_enum = hknpShapeFlagsEnumEnum;
     hknpShape_Members_2_m_enum = hknpCollisionDispatchTypeEnumEnum;
 }
-}   // namespace ns_init_hknpShape_Members
 
 // @f4 0x142adfcc0
 namespace ns_init_hknpShapeClass {
@@ -158,7 +154,6 @@ void init_hknpShapeClass()
 }   // namespace ns_init_hknpShapeClass
 
 // @f4 0x142adfd30
-namespace ns_init_hknpShapeMassPropertiesClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -176,7 +171,6 @@ void init_hknpShapeMassPropertiesClass()
     hkClass_ctor(hknpShapeMassPropertiesClass, "hknpShapeMassProperties", hkReferencedObjectClass_2, 48,
                   0, 0, 0, 0, hknpShapeMassPropertiesClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpShapeMassPropertiesClass
 
 // @f4 0x142adfda0
 namespace ns_init_hknpShapeMassPropertiesTypeInfo {

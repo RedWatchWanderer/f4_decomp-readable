@@ -321,11 +321,9 @@ namespace Umbra
 }   // namespace ns_Umbra_ReceiverMaskCuller_computeLightSpaceAABB_SIMD
 
 // @f4 0x1428af060
-namespace ns_Umbra_ReceiverMaskCuller_getWorldToLightClip {
 void* Umbra_ReceiverMaskCuller_getWorldToLightClip(void* self) {
     return self;
 }
-}   // namespace ns_Umbra_ReceiverMaskCuller_getWorldToLightClip
 
 // @f4 0x1428b2480
 namespace ns_Umbra_ReceiverMaskCuller_isAABBVisible_SIMD {

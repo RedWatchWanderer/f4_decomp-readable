@@ -33,12 +33,10 @@ void BGSPreviewTransform_InitializeDataComponent(void* rcx)
 }   // namespace ns_BGSPreviewTransform_InitializeDataComponent
 
 // @f4 0x140054a10
-namespace ns_BGSPreviewTransform_ClearDataComponent {
 // Does nothing (an empty override or callback).
 void BGSPreviewTransform_ClearDataComponent()
 {
 }
-}   // namespace ns_BGSPreviewTransform_ClearDataComponent
 
 // @f4 0x140054a20
 namespace ns_BGSPreviewTransform_Load {
@@ -55,7 +53,6 @@ void BGSPreviewTransform_Load(char* self, void* p)
 }   // namespace ns_BGSPreviewTransform_Load
 
 // @f4 0x140054a60
-namespace ns_BGSPreviewTransform_InitComponent {
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
 uint64_t TESForm_GetFormByNumericID(uint32_t);
@@ -83,7 +80,6 @@ void BGSPreviewTransform_InitComponent(uint64_t self, uint64_t apForm)
         }
     }
 }
-}   // namespace ns_BGSPreviewTransform_InitComponent
 
 // @f4 0x140054ae0
 namespace ns_BGSPreviewTransform_CopyComponent_TESForm {
@@ -252,12 +248,10 @@ BaseFormComponent* BGSPreviewTransform_scalar_deleting_dtor(BaseFormComponent* o
 #pragma pop_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 
 // @f4 0x140054d00
-namespace ns_BGSPreviewTransform_CopyComponent {
 // Does nothing (an empty override or callback).
 void BGSPreviewTransform_CopyComponent()
 {
 }
-}   // namespace ns_BGSPreviewTransform_CopyComponent
 
 // @f4 0x140054d10
 namespace ns_BGSPreviewTransform_GetFormComponentType {
@@ -285,7 +279,6 @@ uint64_t BGSPreviewTransform_QTransform(const Object* object)
 }   // namespace ns_BGSPreviewTransform_QTransform
 
 // @f4 0x1429a2a00
-namespace ns_init_DefaultPreviewTransform {
 extern unsigned char DefaultPreviewTransform[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -296,7 +289,6 @@ void init_DefaultPreviewTransform()
     BGSDefaultObject_ctor(DefaultPreviewTransform, "DefaultPreviewTransform_DO", 7, "This transform is the one used for preview on all forms which do not have a hand tagged transform.");
     atexit_atonexit(atexit_DefaultPreviewTransform);
 }
-}   // namespace ns_init_DefaultPreviewTransform
 
 // @f4 0x142b52960
 namespace ns_atexit_DefaultPreviewTransform {

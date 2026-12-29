@@ -6,7 +6,6 @@
 #include <stdint.h>
 
 // @f4 0x1425a8070
-namespace ns_bnet_impl_AlgorithmUtil_LowerBound {
 extern "C" void std_Lower_bound_StringCountryPair(void* self, void* end, void* r8, uint32_t r9d, uint64_t zero);
 
 extern "C" void bnet_impl_AlgorithmUtil_LowerBound(void* self, void* rdx, uint32_t* r8)
@@ -17,7 +16,6 @@ extern "C" void bnet_impl_AlgorithmUtil_LowerBound(void* self, void* rdx, uint32
     void* start = reinterpret_cast<uint8_t*>(self) + 8;
     std_Lower_bound_StringCountryPair(start, end, rdx, value, 0);
 }
-}   // namespace ns_bnet_impl_AlgorithmUtil_LowerBound
 
 // @f4 0x1425a80e0
 namespace ns_bnet_impl_AlgorithmUtil_Sort {

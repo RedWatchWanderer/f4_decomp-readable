@@ -212,7 +212,6 @@ void* SelectSubObject(void* self)
 }   // namespace ns_BGSBipedObjectForm_GetFormAsBipedObject
 
 // @f4 0x140138b20
-namespace ns_BGSBipedObjectForm_GetFormAsBipedObject_2 {
 // Returns a pointer to a sub-object selected by the type byte. // src: reasoned name
 
 void* BGSBipedObjectForm_GetFormAsBipedObject_2(void* self)
@@ -231,7 +230,6 @@ void* BGSBipedObjectForm_GetFormAsBipedObject_2(void* self)
     }
     return result;
 }
-}   // namespace ns_BGSBipedObjectForm_GetFormAsBipedObject_2
 
 // @f4 0x140138b50
 namespace ns_BGSBipedObjectForm_lambda_feeadc0a_ctor {
@@ -371,7 +369,6 @@ BaseFormComponent* BGSBipedObjectForm_scalar_deleting_dtor(BaseFormComponent* ob
 #pragma pop_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 
 // @f4 0x1429aa7c0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSBipedObjectForm {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSBipedObjectForm();
 int atexit_atonexit(void (*callback)());
@@ -388,7 +385,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSBip
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSBipedObjectForm);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSBipedObjectForm
 
 // @f4 0x1429aa7f0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSBipedObjectForm {
@@ -465,7 +461,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSBipedObjectForm()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBipedObjectForm
 
 // @f4 0x1429aa880
-namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSBipedObjectForm {
 extern float fHk2BSScaleSC_BGSBipedObjectForm;
 extern float fBS2HkScaleSC_BGSBipedObjectForm;
 
@@ -474,7 +469,6 @@ void init_bhkConvert_fBS2HkScaleSC_BGSBipedObjectForm()
 {
     fBS2HkScaleSC_BGSBipedObjectForm = 1.0f / fHk2BSScaleSC_BGSBipedObjectForm;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSBipedObjectForm
 
 // @f4 0x1429aa8a0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSBipedObjectForm {
@@ -596,10 +590,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSBipedObje
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSBipedObjectForm
 
 // @f4 0x142b57190
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSBipedObjectForm {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSBipedObjectForm()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSBipedObjectForm

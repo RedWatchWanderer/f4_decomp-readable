@@ -1179,7 +1179,6 @@ bool BGSMod_Template_lambda_3917b636_operator_call(const uint32_t& key, void* co
 }   // namespace ns_BGSMod_Template_lambda_3917b636_operator_call
 
 // @f4 0x140051c30
-namespace ns_BGSMod_Template_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1196,7 +1195,6 @@ bool BGSMod_Template_lambda_4b841932_operator_call(void* context, ManagedObject*
     }
     return true;
 }
-}   // namespace ns_BGSMod_Template_lambda_4b841932_operator_call
 
 // @f4 0x140051cb0
 namespace ns_BGSMod_Template_lambda_d914c5b5_operator_call {
@@ -1356,7 +1354,6 @@ bool BGSMod_Template_lambda_cbf8e69c_operator_call(void* context, ManagedObject*
 }   // namespace ns_BGSMod_Template_lambda_cbf8e69c_operator_call
 
 // @f4 0x140051fe0
-namespace ns_BGSMod_Template_lambda_cbf8e69c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1373,7 +1370,6 @@ bool BGSMod_Template_lambda_cbf8e69c_helper_func_cdecl(ManagedObject* const& obj
     }
     return true;
 }
-}   // namespace ns_BGSMod_Template_lambda_cbf8e69c_helper_func_cdecl
 
 // @f4 0x140052060
 namespace ns_BGSMod_Template_lambda_875ebd44_operator_call {
@@ -2124,12 +2120,10 @@ void BGSMod_Template_ItemPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1400528d0
-namespace ns_BGSMod_Template_Items_CopyComponent {
 // Does nothing (an empty override or callback).
 void BGSMod_Template_Items_CopyComponent()
 {
 }
-}   // namespace ns_BGSMod_Template_Items_CopyComponent
 
 // @f4 0x1400528e0
 namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_DestructItems {
@@ -2344,13 +2338,11 @@ bool BGSMod_Template_Item_QDefault(Self* self)
 }   // namespace ns_BGSMod_Template_Item_QDefault
 
 // @f4 0x140052a60
-namespace ns_BSStreamer_ScrapAllocator_QMaxSize {
 // src: reasoned; reads the 32-bit field at 8.
 uint32_t BSStreamer_ScrapAllocator_QMaxSize(uint32_t const* self)
 {
     return self[2];
 }
-}   // namespace ns_BSStreamer_ScrapAllocator_QMaxSize
 
 // @f4 0x140052a70
 namespace ns_BGSMod_Template_Item_QParent {

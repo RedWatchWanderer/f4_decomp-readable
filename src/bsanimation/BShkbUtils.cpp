@@ -6037,7 +6037,6 @@ bool CompileExpressionFunctor_operator_call_hkbStateMachine(void* unused, Contex
 }   // namespace ns_CompileExpressionFunctor_operator_call_hkbStateMachine
 
 // @f4 0x14170cee0
-namespace ns_BSTTuple_BSFixedString_int_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -6057,7 +6056,6 @@ void* BSTTuple_BSFixedString_int_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSTTuple_BSFixedString_int_scalar_deleting_dtor
 
 // @f4 0x14170cf40
 namespace ns_hkRefPtr_hkbBehaviorGraph_scalar_deleting_dtor {

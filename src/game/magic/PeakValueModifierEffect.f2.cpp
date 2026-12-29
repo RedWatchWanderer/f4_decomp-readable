@@ -160,7 +160,6 @@ void PeakValueModifierEffect::FindListPosition() {
 }   // namespace ns_PeakValueModifierEffect_FindListPosition
 
 // @f4 0x140c7a1f0
-namespace ns_PeakValueModifierEffect_lambda_6dce7675_operator_call {
 void* ActiveEffect_QEffectSetting(void*);
 float ActiveEffect_GetMagnitude(void*);
 uint32_t PeakValueModifierEffect_IsPeakValueMatch(uint64_t a1,int64_t a2);
@@ -240,4 +239,3 @@ uint64_t PeakValueModifierEffect_lambda_6dce7675_operator_call(int64_t * self,in
     return 1;
   }
 }
-}   // namespace ns_PeakValueModifierEffect_lambda_6dce7675_operator_call

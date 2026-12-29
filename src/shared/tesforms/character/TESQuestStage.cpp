@@ -2287,7 +2287,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESQuestStage()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESQuestStage
 
 // @f4 0x1429d76c0
-namespace ns_init_sQuestStageCallbackFactory {
 const char* BSFixedString_QString(void* name);
 void REFREventCallbacks_IEventCallbackFactory_RegisterFactory(void* factory);
 int atexit_atonexit(void (*handler)());
@@ -2309,7 +2308,6 @@ void init_sQuestStageCallbackFactory()
     REFREventCallbacks_IEventCallbackFactory_RegisterFactory(&sQuestStageCallbackFactory);
     atexit_atonexit(atexit_sQuestStageCallbackFactory);
 }
-}   // namespace ns_init_sQuestStageCallbackFactory
 
 // @f4 0x1429d7720
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESQuestStage {

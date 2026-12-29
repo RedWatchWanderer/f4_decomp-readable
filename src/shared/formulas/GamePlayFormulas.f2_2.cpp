@@ -7,7 +7,6 @@
 #include "Actor.h"
 
 // @f4 0x1406650e0
-namespace ns_GamePlayFormulas_CalculateItemHealthDamageBonus {
 extern "C" void* ExtraHealth_HealthPrefixData;
 extern "C" void* ExtraHealth_HealthPrefixData_5_pHealthGS;
 extern "C" float real_3f800000;
@@ -38,7 +37,6 @@ extern "C" float GamePlayFormulas_CalculateItemHealthDamageBonus(float xmm0)
     }
     return xmm3;
 }
-}   // namespace ns_GamePlayFormulas_CalculateItemHealthDamageBonus
 
 // @f4 0x140665150
 namespace ns_GamePlayFormulas_CalculateItemHealthArmorBonus {

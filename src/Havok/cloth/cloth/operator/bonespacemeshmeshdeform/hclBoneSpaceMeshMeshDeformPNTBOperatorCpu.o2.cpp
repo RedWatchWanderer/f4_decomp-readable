@@ -126,17 +126,14 @@ hclBoneSpaceMeshMeshDeformPNTBOperator::~hclBoneSpaceMeshMeshDeformPNTBOperator(
 }   // namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_dtor
 
 // @f4 0x141eb6ab0
-namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_spuElfsSupported {
 class hclBoneSpaceMeshMeshDeformPNTBOperator;
 
 unsigned int hclBoneSpaceMeshMeshDeformPNTBOperator_spuElfsSupported(const hclBoneSpaceMeshMeshDeformPNTBOperator*)
 {
     return 1u;
 }
-}   // namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_spuElfsSupported
 
 // @f4 0x141eb6ac0
-namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_spuSupported {
 void hclBoneSpaceMeshMeshDeformOperator_spuSupported(void*, void*);
 
 void* hclBoneSpaceMeshMeshDeformPNTBOperator_spuSupported(void* apArg1, void* apArg2)
@@ -144,7 +141,6 @@ void* hclBoneSpaceMeshMeshDeformPNTBOperator_spuSupported(void* apArg1, void* ap
     hclBoneSpaceMeshMeshDeformOperator_spuSupported(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_spuSupported
 
 // @f4 0x141eb6ae0
 namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_getBufferUsage {

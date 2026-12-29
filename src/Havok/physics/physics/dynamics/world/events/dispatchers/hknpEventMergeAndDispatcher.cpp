@@ -354,7 +354,6 @@ void hknpEventMergeAndDispatcher_dtor(ValueBufferOwner* buffer)
 }   // namespace ns_hknpEventMergeAndDispatcher_dtor
 
 // @f4 0x141774c30
-namespace ns_hknpEventMergeAndDispatcher_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -368,7 +367,6 @@ void hknpEventMergeAndDispatcher_operator_delete(GameObject* object, uint64_t in
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpEventMergeAndDispatcher_operator_delete
 
 // @f4 0x141774d40
 namespace ns_hkArrayBase_clearAndDeallocate_hknpEventMergeAndDispatcher {

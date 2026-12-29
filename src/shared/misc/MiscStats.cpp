@@ -967,7 +967,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MiscStats(voi
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MiscStats
 
 // @f4 0x1429b2e20
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MiscStats {
 extern unsigned char EmptyIdentifierSC_MiscStats[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -975,7 +974,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MiscStats()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MiscStats, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MiscStats
 
 // @f4 0x1429b2e30
 namespace ns_init_MiscStatsA {

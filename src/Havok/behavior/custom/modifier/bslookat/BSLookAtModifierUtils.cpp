@@ -8,7 +8,6 @@
 #include "havok_base.h"
 
 // @f4 0x142008fe0
-namespace ns_hkMath_quadAsin_BSLookAtModifierUtils {
 // src: hkMath_quadAsin_BSLookAtModifierUtils (248 B, weak-key family 6068755f4a10a7ec, 5 open members; members differ only in the
 // six polynomial constants, which sit in one 96-byte table per function).
 //
@@ -63,7 +62,6 @@ extern "C" __m128 hkMath_quadAsin_BSLookAtModifierUtils(const __m128* apIn)
 
     return _mm_xor_ps(vResult, vSign);
 }
-}   // namespace ns_hkMath_quadAsin_BSLookAtModifierUtils
 
 // @f4 0x1420090e0
 namespace ns_hkMath_quadAcos_BSLookAtModifierUtils {
@@ -178,7 +176,6 @@ __m128 acos(float r)
 }   // namespace ns_hkMath_acos_BSLookAtModifierUtils
 
 // @f4 0x14200b020
-namespace ns_BSLookAtModifierUtils_DrawDebugTargetLocation {
 extern void* hkSingleton_hkDebugDisplay_s_instance;
 extern int hkDebugDisplayProcess_m_tag;
 extern const float real_41200000;
@@ -189,7 +186,6 @@ void BSLookAtModifierUtils_DrawDebugTargetLocation(void* arg)
 {
     hkDebugDisplay_displayStar(hkSingleton_hkDebugDisplay_s_instance, arg, real_41200000, 0xff4982b8, 0, hkDebugDisplayProcess_m_tag);
 }
-}   // namespace ns_BSLookAtModifierUtils_DrawDebugTargetLocation
 
 // @f4 0x14200b060
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -444,7 +440,6 @@ float GetVerticalPlaneAngleToTarget(const hkVector4f& arBoneUpMSC, const hkVecto
 }   // namespace ns_GetVerticalPlaneAngleToTarget
 
 // @f4 0x14200b890
-namespace ns_GetBoneParent {
 int64_t GetBoneParent(int64_t arModifierC,short *arBoneC)
 {
   int value1;
@@ -469,7 +464,6 @@ int64_t GetBoneParent(int64_t arModifierC,short *arBoneC)
   }
   return (int64_t)(value1 + -1) * 0x210 + *(int64_t *)(arModifierC + 0x270);
 }
-}   // namespace ns_GetBoneParent
 
 // @f4 0x14200be10
 namespace ns_GetBoneLimits {

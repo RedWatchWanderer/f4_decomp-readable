@@ -82,7 +82,6 @@ void BSNavmeshGrid::Clear()
 }   // namespace ns_BSNavmeshGrid_Clear
 
 // @f4 0x14250c510
-namespace ns_BSNavmeshGrid_GetTriangleDataForAABB_BSTArray {
 void BSNavmeshGrid_DoGetTriangleDataForAABB_BSTArrayHeapAllocator();
 
 void BSNavmeshGrid_GetTriangleDataForAABB_BSTArray(void)
@@ -90,7 +89,6 @@ void BSNavmeshGrid_GetTriangleDataForAABB_BSTArray(void)
     BSNavmeshGrid_DoGetTriangleDataForAABB_BSTArrayHeapAllocator();
     return;
 }
-}   // namespace ns_BSNavmeshGrid_GetTriangleDataForAABB_BSTArray
 
 // @f4 0x14250c520
 namespace ns_BSNavmeshGrid_GetTriangleDataForAABB_BSScrapArray {
@@ -547,7 +545,6 @@ void HeapSort_unsigned_short_BSTArrayHeapAllocator(BSTArray<uint16_t, BSTArrayHe
 }   // namespace ns_HeapSort_unsigned_short_BSTArrayHeapAllocator
 
 // @f4 0x14250dda0
-namespace ns_IsInArray_ushort_ArrayEqualFunctor {
 // src: REASONED reports whether an entry has a matching key.
 bool ContainsWordKeyAt0Stride2(const BSTArrayHeapAllocator* entries, const uint16_t* key) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -560,7 +557,6 @@ bool ContainsWordKeyAt0Stride2(const BSTArrayHeapAllocator* entries, const uint1
     }
     return result != UINT32_MAX;
 }
-}   // namespace ns_IsInArray_ushort_ArrayEqualFunctor
 
 // @f4 0x14250de00
 namespace ns_IsInArray_unsigned_short_BSTArrayHeapAllocator_unsigned_short {
@@ -775,12 +771,10 @@ uint32_t BSTArrayUshortBSTArrayHeapAllocatorPtrArray::AddUninitialized()
 }   // namespace ns_BSTArray_AddUninitialized_ushort
 
 // @f4 0x14250e140
-namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_MoveItems {
 // src: REASONED moves the requested elements in the array’s allocated storage.
 void MoveHeapArrayItemsOfSize2(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
     reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), dest, source, count, 0x2);
 }
-}   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_MoveItems
 
 // @f4 0x14250e170
 namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_RemoveFast {

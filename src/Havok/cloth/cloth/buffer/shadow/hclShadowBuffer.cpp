@@ -188,7 +188,6 @@ int32_t hclShadowBuffer_getRuntimeBufferSize(Owner* self)
 }   // namespace ns_hclShadowBuffer_getRuntimeBufferSize
 
 // @f4 0x141fae170
-namespace ns_hclShadowBuffer_prepareRuntimeBuffers {
 int64_t hclShadowBuffer_prepareRuntimeBuffers(int64_t self,int64_t buffer)
 
 {
@@ -236,7 +235,6 @@ int64_t hclShadowBuffer_prepareRuntimeBuffers(int64_t self,int64_t buffer)
   return buffer;
 
 }
-}   // namespace ns_hclShadowBuffer_prepareRuntimeBuffers
 
 // @f4 0x141fae1d0
 namespace ns_hclShadowBuffer_operator_delete {

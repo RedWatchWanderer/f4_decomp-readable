@@ -23,7 +23,6 @@ void** MovementHandlerAgentSpeedPassThrough_ctor(void** apThis)
 }   // namespace ns_MovementHandlerAgentSpeedPassThrough_ctor
 
 // @f4 0x142547a70
-namespace ns_MovementHandlerAgentSpeedPassThrough_GetAgentType {
 extern int S4_MovementHandlerAgentSpeedPassThrough;
 extern unsigned char typeString_MovementHandlerAgentSpeedPassThrough[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -40,7 +39,6 @@ void* MovementHandlerAgentSpeedPassThrough_GetAgentType()
     }
     return typeString_MovementHandlerAgentSpeedPassThrough;
 }
-}   // namespace ns_MovementHandlerAgentSpeedPassThrough_GetAgentType
 
 // @f4 0x142547ad0
 namespace ns_MovementHandlerAgentSpeedPassThrough_QClassAgentType {
@@ -63,10 +61,8 @@ void* MovementHandlerAgentSpeedPassThrough_QClassAgentType()
 }   // namespace ns_MovementHandlerAgentSpeedPassThrough_QClassAgentType
 
 // @f4 0x142547b30
-namespace ns_MovementHandlerAgentSpeedPassThrough_GetAgentSaveType {
 // Returns a fixed byte-sized constant.
 unsigned char MovementHandlerAgentSpeedPassThrough_GetAgentSaveType() { return 7; }
-}   // namespace ns_MovementHandlerAgentSpeedPassThrough_GetAgentSaveType
 
 // @f4 0x142547b40
 namespace ns_MovementHandlerAgentSpeedPassThrough_QClassAgentSaveType {
@@ -75,7 +71,6 @@ unsigned char MovementHandlerAgentSpeedPassThrough_QClassAgentSaveType() { retur
 }   // namespace ns_MovementHandlerAgentSpeedPassThrough_QClassAgentSaveType
 
 // @f4 0x142547b50
-namespace ns_MovementHandlerAgentSpeedPassThrough_UpdateSmallDelta {
 class MovementHandlerAgentSpeedPassThrough;
 
 // src: RTTI (slot 2 of MovementHandlerAgentSpeedPassThrough's vtable); the function's name is not known. Copies the
@@ -84,7 +79,6 @@ void MovementHandlerAgentSpeedPassThrough_UpdateSmallDelta(MovementHandlerAgentS
 {
     *reinterpret_cast<unsigned int*>(context[1] + 0x20) = *reinterpret_cast<unsigned int*>(context[0] + 0x90);
 }
-}   // namespace ns_MovementHandlerAgentSpeedPassThrough_UpdateSmallDelta
 
 // @f4 0x142547b70
 namespace ns_MovementHandlerAgentSpeedPassThrough_UpdateLargeDelta {
@@ -182,7 +176,6 @@ AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentSpeedPassThrough, Move
 }   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentSpeedPassThrough
 
 // @f4 0x142547c20
-namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentSpeedPassThrough {
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementHandlerAgentSpeedPassThrough;
 extern void* AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentSpeedPassThrough;
@@ -203,7 +196,6 @@ CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentSpeedPa
     MovementAgent_RegisterSaveType(flag, manager);
     return object;
 }
-}   // namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentSpeedPassThrough
 
 // @f4 0x142547d00
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerAgentSpeedPassThrough {
@@ -394,7 +386,6 @@ MovementHandlerAgentSpeedPassThrough* CreateMovementHandlerAgentSpeedPassThrough
 
 // @f4 0x142547f10
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentSpeedPassThrough {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
@@ -405,7 +396,6 @@ void BSTDerivedCreator_Destroy_MovementHandlerAgentSpeedPassThrough(void*, Movem
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentSpeedPassThrough
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142b3e1c0
@@ -421,7 +411,6 @@ void init_DEG_15_MovementHandlerAgentSpeedPassThrough()
 }   // namespace ns_init_DEG_15_MovementHandlerAgentSpeedPassThrough
 
 // @f4 0x142b3e1e0
-namespace ns_init_DEG_1_MovementHandlerAgentSpeedPassThrough {
 extern float DEG_TO_RAD_MovementHandlerAgentSpeedPassThrough;
 extern float DEG_1_MovementHandlerAgentSpeedPassThrough;
 
@@ -429,7 +418,6 @@ void init_DEG_1_MovementHandlerAgentSpeedPassThrough()
 {
     DEG_1_MovementHandlerAgentSpeedPassThrough = DEG_TO_RAD_MovementHandlerAgentSpeedPassThrough;
 }
-}   // namespace ns_init_DEG_1_MovementHandlerAgentSpeedPassThrough
 
 // @f4 0x142b3e320
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentSpeedPassThrough {
@@ -443,7 +431,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentSpe
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentSpeedPassThrough
 
 // @f4 0x142b3e340
-namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentSpeedPassThrough {
 extern float DEG_1_MovementHandlerAgentSpeedPassThrough;
 extern float fSmallAngleS_MovementHandlerAgentSpeedPassThrough;
 
@@ -451,7 +438,6 @@ void init_Movement_Constants_fSmallAngleS_MovementHandlerAgentSpeedPassThrough()
 {
     fSmallAngleS_MovementHandlerAgentSpeedPassThrough = DEG_1_MovementHandlerAgentSpeedPassThrough;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentSpeedPassThrough
 
 // @f4 0x142b3e360
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentSpeedPassThrough {
@@ -465,7 +451,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentSpeedPassThro
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentSpeedPassThrough
 
 // @f4 0x142c039e0
-namespace ns_atexit_autoRegisterMovementHandlerAgentSpeedPassThrough {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_MovementAgent_vftable;
@@ -475,7 +460,6 @@ void atexit_autoRegisterMovementHandlerAgentSpeedPassThrough()
 {
     autoRegisterMovementHandlerAgentSpeedPassThrough = &IBSTCreator_MovementAgent_vftable;
 }
-}   // namespace ns_atexit_autoRegisterMovementHandlerAgentSpeedPassThrough
 
 // @f4 0x142c039f0
 namespace ns_atexit_MovementHandlerAgentSpeedPassThrough_QClassAgentType_typeString {

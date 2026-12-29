@@ -1891,13 +1891,11 @@ int32_t Playback::BSXAudio2GameSound_StartXAudio2Voice(int32_t base)
 }   // namespace ns_BSXAudio2GameSound_StartXAudio2Voice
 
 // @f4 0x141afdb30
-namespace ns_BSXAudio2GameSound_OnVoiceProcessingPassStart {
 class BSXAudio2GameSound;
 
 void BSXAudio2GameSound_OnVoiceProcessingPassStart(BSXAudio2GameSound*)
 {
 }
-}   // namespace ns_BSXAudio2GameSound_OnVoiceProcessingPassStart
 
 // @f4 0x141afdb40
 namespace ns_BSXAudio2GameSound_OnVoiceProcessingPassEnd {
@@ -1964,13 +1962,11 @@ void BSXAudio2GameSound_OnBufferEnd_Inner::BSXAudio2GameSound_OnBufferEnd(BSXAud
 }   // namespace ns_BSXAudio2GameSound_OnBufferEnd
 
 // @f4 0x141afdb90
-namespace ns_BSXAudio2GameSound_OnLoopEnd {
 class BSXAudio2GameSound;
 
 void BSXAudio2GameSound_OnLoopEnd(BSXAudio2GameSound*)
 {
 }
-}   // namespace ns_BSXAudio2GameSound_OnLoopEnd
 
 // @f4 0x141afdba0
 namespace ns_BSXAudio2GameSound_OnVoiceError {
@@ -2002,7 +1998,6 @@ void CopyDword0To0And8To4And4To8(const uint32_t* src, uint32_t* dest) {
 }   // namespace ns_X3DVectorToNiPoint3
 
 // @f4 0x141afdc10
-namespace ns_HandleCenterOnlyInput {
 void HandleCenterOnlyInput(const float (&arLevelA)[8], float *apOutLevels)
 {
     float center = arLevelA[2];
@@ -2019,7 +2014,6 @@ void HandleCenterOnlyInput(const float (&arLevelA)[8], float *apOutLevels)
     apOutLevels[0] = left;
     apOutLevels[1] = right;
 }
-}   // namespace ns_HandleCenterOnlyInput
 
 // @f4 0x141afef00
 namespace ns_BSXAudio2GameSound_lambda_f37815d3_operator_call {
@@ -2275,7 +2269,6 @@ void* BSTDefaultScrapScatterTable_unsigned_int_float_ctor(void* apThis)
 }   // namespace ns_BSTDefaultScrapScatterTable_unsigned_int_float_ctor
 
 // @f4 0x141aff410
-namespace ns_BSTHashMapBase_ctor_float_BSTDefaultScrapScatterTable {
 void BSTScatterTableBase_ctor_float_BSTScatterTableScrapAllocator(void*);
 
 void* BSTHashMapBase_ctor_float_BSTDefaultScrapScatterTable(void* apArg1)
@@ -2284,7 +2277,6 @@ void* BSTHashMapBase_ctor_float_BSTDefaultScrapScatterTable(void* apArg1)
     BSTScatterTableBase_ctor_float_BSTScatterTableScrapAllocator(ptr);
     return apArg1;
 }
-}   // namespace ns_BSTHashMapBase_ctor_float_BSTDefaultScrapScatterTable
 
 // @f4 0x141aff430
 namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_ctor {
@@ -2733,7 +2725,6 @@ Ptr_BSTSmartPointer_operator_assign_BSXAudio2GameSound_2* Ptr_BSTSmartPointer_op
 }   // namespace ns_BSTSmartPointer_operator_assign_BSXAudio2GameSound_2
 
 // @f4 0x141affc70
-namespace ns_BSIAudioEffectVisitor_operator_call {
 uint64_t BSXAudio2GameSound_lambda_f37815d3_operator_call(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t BSIAudioEffectVisitor_operator_call(uint64_t self, uint64_t apParams, uint64_t arg3, uint64_t arg4)
@@ -2742,7 +2733,6 @@ uint64_t BSIAudioEffectVisitor_operator_call(uint64_t self, uint64_t apParams, u
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
     return BSXAudio2GameSound_lambda_f37815d3_operator_call(value2, apParams, arg3, arg4);
 }
-}   // namespace ns_BSIAudioEffectVisitor_operator_call
 
 // @f4 0x141affc7c
 namespace ns_BSXAudio2GameSound_vector_deleting_dtor {
@@ -2855,7 +2845,6 @@ void* BSXAudio2StreamState_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BSXAudio2StreamState_scalar_deleting_dtor
 
 // @f4 0x141affdb0
-namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Add {
 void** BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
@@ -2866,7 +2855,6 @@ uint32_t BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Add(PointerBl
         *slot = *value;
     return pool->count - 1;
 }
-}   // namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Add
 
 // @f4 0x141affe00
 namespace ns_BSCXAPOWrapper_ApplyParams {
@@ -3234,7 +3222,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSXAudio2GameSound(void* r
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSXAudio2GameSound
 
 // @f4 0x141b002e0
-namespace ns_BSTScatterTableKernel_HashToEntry_BSXAudio2GameSound_2 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSXAudio2GameSound_2(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
@@ -3245,7 +3232,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSXAudio2GameSound_2(void*
 
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSXAudio2GameSound_2
 
 // @f4 0x141b00300
 namespace ns_BSTScatterTableKernel_HashToIndex_float_BSTScatterTableScrapAllocator {
@@ -3341,12 +3327,10 @@ void* BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_PageEnd(void* rc
 }   // namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_PageEnd
 
 // @f4 0x141b00390
-namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_PageEndT {
 void* BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_PageEndT(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x100);
 }
-}   // namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_PageEndT
 
 // @f4 0x141b003a0
 namespace ns_BSXAudio2DataSrc_StreamPacket_QContainsByte {
@@ -3763,7 +3747,6 @@ void BSTSmartPointerIntrusiveRefCount_BSXAudio2StreamState_Release(SharedResourc
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSXAudio2StreamState_Release
 
 // @f4 0x141b00620
-namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -3795,7 +3778,6 @@ void BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(No
 		queue->freeList = reused;
 	}
 }
-}   // namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_RemoveHeadPage
 
 // @f4 0x141b006a0
 namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Reserve {
@@ -3951,7 +3933,6 @@ BlockIterator BlockQueue::BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc
 }   // namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_begin
 
 // @f4 0x141b00b70
-namespace ns_BSTObjectArena_begin_BSISoundOutputModel {
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -3979,7 +3960,6 @@ Cursor* BSTObjectArena_begin_BSISoundOutputModel(Container* container, Cursor* r
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_begin_BSISoundOutputModel
 
 // @f4 0x142aec1c0
 namespace ns_init_bShowMissingAudioWarnings {

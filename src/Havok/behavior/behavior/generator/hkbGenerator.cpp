@@ -7,7 +7,6 @@
 #include "havok_base.h"
 
 // @f4 0x1418a4df0
-namespace ns_hkbGenerator_dtor {
 extern void* hkbGenerator_vftable[];
 void hkbGenerator_discardSyncInfo(void* apThis);
 void hkbNode_dtor(void* apThis);
@@ -18,7 +17,6 @@ void hkbGenerator_dtor(void** apThis)
 	hkbGenerator_discardSyncInfo(apThis);
 	hkbNode_dtor(apThis);
 }
-}   // namespace ns_hkbGenerator_dtor
 
 // @f4 0x1418a4e20
 namespace ns_hkbGenerator_canRecycleOutput {

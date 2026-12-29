@@ -5,24 +5,19 @@
 #include <stdint.h>
 
 // @f4 0x141e07150
-namespace ns_hclBufferUsage_staticClass {
 extern unsigned char hclBufferUsageClass[];
 
 void* hclBufferUsage_staticClass()
 {
     return hclBufferUsageClass;
 }
-}   // namespace ns_hclBufferUsage_staticClass
 
 // @f4 0x141e07160
-namespace ns_cleanupLoadedObjecthclBufferUsage {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthclBufferUsage() {
 }
-}   // namespace ns_cleanupLoadedObjecthclBufferUsage
 
 // @f4 0x142b11af0
-namespace ns_init_hclBufferUsageClass {
 extern unsigned char hclBufferUsageEnums[];
 extern unsigned char hclBufferUsageClass_Members[];
 extern unsigned char hclBufferUsageClass[];
@@ -33,4 +28,3 @@ void init_hclBufferUsageClass()
 {
     hkClass_ctor(hclBufferUsageClass, "hclBufferUsage", 0, 5, 0, 0, hclBufferUsageEnums, 2, hclBufferUsageClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclBufferUsageClass

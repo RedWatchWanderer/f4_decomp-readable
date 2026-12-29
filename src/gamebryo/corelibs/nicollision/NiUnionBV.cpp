@@ -820,14 +820,12 @@ void NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize(Point
 }   // namespace ns_NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize
 
 // @f4 0x141bf3290
-namespace ns_NiUnionBV_Type {
 class NiUnionBV;
 
 unsigned int NiUnionBV_Type(const NiUnionBV*)
 {
     return 4u;
 }
-}   // namespace ns_NiUnionBV_Type
 
 // @f4 0x141bf32a0
 namespace ns_NiUnionBV_WhichObjectIntersect {

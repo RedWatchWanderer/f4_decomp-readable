@@ -526,7 +526,6 @@ bool DetectionManager::CanRunDetection(Actor& arActor, Actor& arTarget) const
 }   // namespace ns_DetectionManager_CanRunDetection
 
 // @f4 0x140f60a40
-namespace ns_DetectionManager_lambda_9910d7d4_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* target);
 
 int32_t DetectionManager_lambda_9910d7d4_operator_call(void** owner)
@@ -534,7 +533,6 @@ int32_t DetectionManager_lambda_9910d7d4_operator_call(void** owner)
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*owner);
     return true;
 }
-}   // namespace ns_DetectionManager_lambda_9910d7d4_operator_call
 
 // @f4 0x140f60a70
 namespace ns_DetectionManager_lambda_2f9be478_operator_call {
@@ -583,7 +581,6 @@ bool DetectionManager_lambda_dcf31e28_operator_call(unsigned int* apValue, void*
 }   // namespace ns_DetectionManager_lambda_dcf31e28_operator_call
 
 // @f4 0x140f60bd0
-namespace ns_DetectionManager_lambda_32f0e184_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -593,7 +590,6 @@ bool DetectionManager_lambda_32f0e184_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_DetectionManager_lambda_32f0e184_operator_call
 
 // @f4 0x140f60bf0
 namespace ns_DetectionManager_lambda_32f0e184_helper_func_cdecl {
@@ -962,7 +958,6 @@ void DetectionManager_dtor(Object* apThis)
 }   // namespace ns_DetectionManager_dtor
 
 // @f4 0x140f612e0
-namespace ns_NiPointer_ActorKnowledge_operator_assign_DetectionManager {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_ActorKnowledge_operator_assign_DetectionManager(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -978,7 +973,6 @@ OwnedRef** NiPointer_ActorKnowledge_operator_assign_DetectionManager(OwnedRef** 
     }
     return destination;
 }
-}   // namespace ns_NiPointer_ActorKnowledge_operator_assign_DetectionManager
 
 // @f4 0x140f61320
 namespace ns_NiPointer_DetectionState_operator_assign_DetectionManager {
@@ -2089,7 +2083,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DetectionManager
 
 // @f4 0x142ab2900
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectionManager {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectionManager();
 
@@ -2097,7 +2090,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectionMana
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectionManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectionManager
 
 // @f4 0x142ab2910
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DetectionManager {
@@ -2133,7 +2125,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DetectionManager()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DetectionManager
 
 // @f4 0x142ab2940
-namespace ns_init_DEG_15_DetectionManager {
 extern float DEG_1_DetectionManager;
 extern float DEG_15_DetectionManager;
 
@@ -2142,7 +2133,6 @@ void init_DEG_15_DetectionManager()
 {
     DEG_15_DetectionManager = DEG_1_DetectionManager * 15.0f;
 }
-}   // namespace ns_init_DEG_15_DetectionManager
 
 // @f4 0x142ab2960
 namespace ns_init_DEG_1_DetectionManager {
@@ -2179,7 +2169,6 @@ void init_bhkConvert_fBS2HkScaleSC_DetectionManager()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DetectionManager
 
 // @f4 0x142ab29b0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DetectionManager {
 extern float DEG_15_DetectionManager;
 extern float fMaxAngleToConsiderForwardC_DetectionManager;
 
@@ -2187,7 +2176,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_DetectionManager()
 {
     fMaxAngleToConsiderForwardC_DetectionManager = DEG_15_DetectionManager;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DetectionManager
 
 // @f4 0x142ab29d0
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_DetectionManager {
@@ -2223,7 +2211,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_DetectionManager()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DetectionManager
 
 // @f4 0x142ab2a30
-namespace ns_init_bhkConvert_vBS2HkScaleSC_DetectionManager {
 extern float fBS2HkScaleSC_DetectionManager;
 extern float vBS2HkScaleSC_DetectionManager;
 extern float vBS2HkScaleSC_m128_f32_1_DetectionManager;
@@ -2236,7 +2223,6 @@ void init_bhkConvert_vBS2HkScaleSC_DetectionManager()
     vBS2HkScaleSC_m128_f32_1_DetectionManager = fBS2HkScaleSC_DetectionManager;
     vBS2HkScaleSC_m128_f32_2_DetectionManager = fBS2HkScaleSC_DetectionManager;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_DetectionManager
 
 // @f4 0x142ab2a60
 namespace ns_init_bhkConvert_vHk2BSScaleSC_DetectionManager {
@@ -2282,13 +2268,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectionMa
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectionManager
 
 // @f4 0x142be6e10
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DetectionManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DetectionManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DetectionManager
 
 // @f4 0x142be6e20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DetectionManager {

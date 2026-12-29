@@ -36,7 +36,6 @@ void InitializeDynPosDataFixedString()
 }   // namespace ns_init_BSDynPosData_TagS
 
 // @f4 0x142aefa40
-namespace ns_init_BSDynPosData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSDynPosData_ms_RTTI;
@@ -48,7 +47,6 @@ void init_BSDynPosData_ms_RTTI()
 {
     NiRTTI_ctor(&BSDynPosData_ms_RTTI, "BSDynPosData", &NiExtraData_ms_RTTI);
 }
-}   // namespace ns_init_BSDynPosData_ms_RTTI
 
 // @f4 0x142bfe0d0
 namespace ns_atexit_BSDynPosData_TagS {

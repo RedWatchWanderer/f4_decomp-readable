@@ -6981,7 +6981,6 @@ bool Package_lambda_ad61be8c_operator_call(void* context, ManagedObject* const& 
 }   // namespace ns_Package_lambda_ad61be8c_operator_call
 
 // @f4 0x14071eee0
-namespace ns_Package_lambda_ad61be8c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -6998,7 +6997,6 @@ bool Package_lambda_ad61be8c_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_Package_lambda_ad61be8c_helper_func_cdecl
 
 // @f4 0x14071efa0
 namespace ns_Package_lambda_a6d31c02_operator_call {
@@ -8525,7 +8523,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Package()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Package
 
 // @f4 0x142a62750
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Package {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Package();
 void atexit_atonexit(void (*cleanup)());
 
@@ -8534,7 +8531,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Package()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Package);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Package
 
 // @f4 0x142a62760
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Package {
@@ -8769,7 +8765,6 @@ void init_DEG_15_Package()
 }   // namespace ns_init_DEG_15_Package
 
 // @f4 0x142a62930
-namespace ns_init_DEG_1_Package {
 extern float DEG_TO_RAD_Package;
 extern float DEG_1_Package;
 
@@ -8777,7 +8772,6 @@ void init_DEG_1_Package()
 {
     DEG_1_Package = DEG_TO_RAD_Package;
 }
-}   // namespace ns_init_DEG_1_Package
 
 // @f4 0x142a62950
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Package {
@@ -8956,13 +8950,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Package()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Package
 
 // @f4 0x142bbc860
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Package {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Package()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Package
 
 // @f4 0x142bbc870
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package {

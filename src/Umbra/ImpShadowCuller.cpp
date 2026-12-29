@@ -213,7 +213,6 @@ bool Umbra_ImpShadowCuller_initCascades(S* self, unsigned long long* items, int 
 }   // namespace ns_Umbra_ImpShadowCuller_initCascades
 
 // @f4 0x1428b0bd0
-namespace ns_Umbra_ImpShadowCuller_initReceiverMask {
 void Umbra_ReceiverMaskCuller_init(void* self, void* a2, void* a3, void* a4, void* a5, void* a6, float a7);
 
 // Forwards the arguments and marks the object as built.  src: reasoned name
@@ -222,7 +221,6 @@ void Umbra_ImpShadowCuller_initReceiverMask(void* self, void* a2, void* a3, void
     Umbra_ReceiverMaskCuller_init(self, a2, a3, a4, a5, a6, a7);
     *(uint8_t*)((char*)self + 0x86b8) = 1;
 }
-}   // namespace ns_Umbra_ImpShadowCuller_initReceiverMask
 
 // @f4 0x1428b0c20
 namespace ns_Umbra_ImpShadowCuller_isAABBActive {
@@ -581,14 +579,12 @@ bool ImpShadowCuller::isAABBActivePlanes(__m128 lowArg, __m128 highArg, ActivePl
 }   // namespace ns_Umbra_ImpShadowCuller_isAABBActivePlanes
 
 // @f4 0x1428b8660
-namespace ns_Umbra_ImpShadowCuller_setLightDir {
 // src: REASONED copies the observed fields in order.
 void CopyDword0To86ACAnd4To86B0And8To86B4(uint32_t* dest, const uint32_t* src) {
     dest[8619] = src[0];
     dest[8620] = src[1];
     dest[8621] = src[2];
 }
-}   // namespace ns_Umbra_ImpShadowCuller_setLightDir
 
 // @f4 0x1428b8a20
 namespace ns_Umbra_ImpShadowCuller_setVisibleStaticObjs {

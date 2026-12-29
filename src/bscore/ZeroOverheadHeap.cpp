@@ -125,13 +125,11 @@ void* ZeroOverheadHeap_Allocate(Heap_141b1ab10* heap, unsigned long long size)
 }   // namespace ns_ZeroOverheadHeap_Allocate
 
 // @f4 0x141b1ab30
-namespace ns_ZeroOverheadHeap_Deallocate {
 class ZeroOverheadHeap;
 
 void ZeroOverheadHeap_Deallocate(ZeroOverheadHeap*)
 {
 }
-}   // namespace ns_ZeroOverheadHeap_Deallocate
 
 // @f4 0x141b1ab40
 namespace ns_ZeroOverheadHeap_PointerInHeap {
@@ -151,7 +149,6 @@ bool ZeroOverheadHeap_PointerInHeap(const Block_141b1ab40* block, const char* ad
 }   // namespace ns_ZeroOverheadHeap_PointerInHeap
 
 // @f4 0x141b1ab70
-namespace ns_ZeroOverheadHeap_Size {
 // src: RTTI — vtable slot 1 of ZeroOverheadHeap. Returns the size of a live
 // block: the 64-bit value in the header just before the block is the end of
 // the block, so the size is that value minus the block pointer. The first
@@ -160,7 +157,6 @@ int64_t ZeroOverheadHeap_Size(void*, int64_t* p)
 {
     return *(p - 1) - (int64_t)p;
 }
-}   // namespace ns_ZeroOverheadHeap_Size
 
 // @f4 0x141b1ab80
 namespace ns_ZeroOverheadHeap_TotalSize {
@@ -178,14 +174,12 @@ char* ZeroOverheadHeap_TotalSize(Object_141b1ab80* object)
 }   // namespace ns_ZeroOverheadHeap_TotalSize
 
 // @f4 0x141b1aba0
-namespace ns_ZeroOverheadHeap_GetPageSize {
 class ZeroOverheadHeap;
 
 int ZeroOverheadHeap_GetPageSize(const ZeroOverheadHeap*)
 {
     return 0;
 }
-}   // namespace ns_ZeroOverheadHeap_GetPageSize
 
 // @f4 0x141b1abb0
 namespace ns_ZeroOverheadHeap_GetHeapStats {
@@ -279,14 +273,12 @@ uint32_t ZeroOverheadHeap_GetMemoryStats(uint64_t self, uint64_t apStats)
 }   // namespace ns_ZeroOverheadHeap_GetMemoryStats
 
 // @f4 0x141b1aca0
-namespace ns_ZeroOverheadHeap_ShouldTrySmallBlockPools {
 class ZeroOverheadHeap;
 
 bool ZeroOverheadHeap_ShouldTrySmallBlockPools(const ZeroOverheadHeap*)
 {
     return false;
 }
-}   // namespace ns_ZeroOverheadHeap_ShouldTrySmallBlockPools
 
 // @f4 0x141b1acb0
 namespace ns_ZeroOverheadHeap_AllocateAlignImpl {
@@ -405,7 +397,6 @@ extern "C" void UnitTestZeroOverheadHeap_dtor(void* self)
 }   // namespace ns_UnitTestZeroOverheadHeap_dtor
 
 // @f4 0x141b1ae30
-namespace ns_IMemoryHeap_ctor {
 // Base constructor of the object.
 void IMemoryStore_ctor(ConstructedObject* object);
 
@@ -418,10 +409,8 @@ ConstructedObject* IMemoryHeap_ctor(ConstructedObject* object)
     object->vtable = &IMemoryHeap_vftable;
     return object;
 }
-}   // namespace ns_IMemoryHeap_ctor
 
 // @f4 0x141b1ae60
-namespace ns_IMemoryHeap_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -444,7 +433,6 @@ void* ScalarDeletingDestructor(IMemoryHeap* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_IMemoryHeap_scalar_deleting_dtor
 
 // @f4 0x141b1aec0
 namespace ns_UnitTestZeroOverheadHeap_scalar_deleting_dtor {

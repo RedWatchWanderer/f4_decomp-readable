@@ -446,7 +446,6 @@ bool DoorLock::CanActorUnlockDoorLock(const ActorLockData &arActorLockData, TESO
 }   // namespace ns_DoorLock_CanActorUnlockDoorLock_ActorLockData
 
 // @f4 0x14030acc0
-namespace ns_ActorLockData_ctor_DoorLock {
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And10And18And20(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -456,7 +455,6 @@ uint8_t* InitializeFields0And8And10And18And20(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 32) = 0;
     return fields;
 }
-}   // namespace ns_ActorLockData_ctor_DoorLock
 
 // @f4 0x14030afc0
 namespace ns_ActorLockData_dtor {
@@ -611,7 +609,6 @@ bool DoorLock_lambda_05e82cbb_operator_call(void* context, ManagedObject* const&
 }   // namespace ns_DoorLock_lambda_05e82cbb_operator_call
 
 // @f4 0x14030b320
-namespace ns_DoorLock_lambda_05e82cbb_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -628,7 +625,6 @@ bool DoorLock_lambda_05e82cbb_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_DoorLock_lambda_05e82cbb_helper_func_cdecl
 
 // @f4 0x14030b3a0
 namespace ns_DoorLock_lambda_12bbc860_operator_call {
@@ -1282,7 +1278,6 @@ bool ScrapPointerArray::BSTArray_TESKey_BSScrapArrayAllocator_InitialReserve(uin
 }   // namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_InitialReserve
 
 // @f4 0x1429c2fb0
-namespace ns_init_DEG_15_DoorLock {
 extern float DEG_1_DoorLock;
 extern float real_41700000;
 extern float DEG_15_DoorLock;
@@ -1291,7 +1286,6 @@ void init_DEG_15_DoorLock()
 {
 	DEG_15_DoorLock = real_41700000 * DEG_1_DoorLock;
 }
-}   // namespace ns_init_DEG_15_DoorLock
 
 // @f4 0x1429c2fd0
 namespace ns_init_DEG_1_DoorLock {
@@ -1328,7 +1322,6 @@ float init_bhkConvert_fBS2HkScaleSC_DoorLock()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DoorLock
 
 // @f4 0x1429c3020
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DoorLock {
 extern float DEG_15_DoorLock;
 extern float fMaxAngleToConsiderForwardC_DoorLock;
 
@@ -1336,7 +1329,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_DoorLock()
 {
     fMaxAngleToConsiderForwardC_DoorLock = DEG_15_DoorLock;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DoorLock
 
 // @f4 0x1429c3040
 namespace ns_init_Movement_Constants_fSmallAngleS_DoorLock {
@@ -1378,7 +1370,6 @@ void init_bhkConvert_vBS2HkScaleSC_DoorLock()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_DoorLock
 
 // @f4 0x1429c30b0
-namespace ns_init_bhkConvert_vHk2BSScaleSC_DoorLock {
 extern "C" float fHk2BSScaleSC_DoorLock;
 extern "C" float vHk2BSScaleSC_DoorLock;
 extern "C" float vHk2BSScaleSC_m128_f32_1_DoorLock;
@@ -1392,7 +1383,6 @@ void init_bhkConvert_vHk2BSScaleSC_DoorLock()
     vHk2BSScaleSC_m128_f32_1_DoorLock = v;
     vHk2BSScaleSC_m128_f32_2_DoorLock = v;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_DoorLock
 
 // @f4 0x142b63a00
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DoorLock {

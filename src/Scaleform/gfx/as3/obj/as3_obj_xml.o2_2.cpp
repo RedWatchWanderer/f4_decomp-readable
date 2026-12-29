@@ -18342,13 +18342,11 @@ CheckResult XMLElement::InsertChildBefore(const Value& child1, const Value& chil
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLElement_InsertChildBefore
 
 // @f4 0x1421964f0
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_GlobalObject_IsGlobal {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_AS3_InstanceTraits_fl_GlobalObject_IsGlobal()
 {
     return true;
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_GlobalObject_IsGlobal
 
 // @f4 0x142196500
 namespace ns_Scaleform_GFx_AS3_Instances_fl_GlobalObjectScript_IsInitialized {
@@ -22353,11 +22351,9 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_int_MakeObject() {
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_int_MakeObject
 
 // @f4 0x142198880
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_uint_MakeObject {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_InstanceTraits_fl_uint_MakeObject() {
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_uint_MakeObject
 
 // @f4 0x142198890
 namespace ns_Scaleform_GFx_AS3_Classes_fl_Array_MakePrototype {

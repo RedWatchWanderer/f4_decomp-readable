@@ -193,7 +193,6 @@ void bnet_ServerInfo_SetServer(void* a, void* b, void* c, uint16_t d)
 }   // namespace ns_bnet_ServerInfo_SetServer
 
 // @f4 0x1425ad870
-namespace ns_bnet_ServerInfo_SetServer_Protocol {
 uint64_t bnet_ServerInfo_SetServer_Optional(uint64_t, uint64_t, uint64_t, uint64_t, uint16_t, uint64_t, uint8_t);
 
 extern unsigned char str_empty[];
@@ -210,4 +209,3 @@ uint64_t bnet_ServerInfo_SetServer_Protocol(uint64_t arg1, uint64_t arg2, uint64
     const uint64_t callResult1 = bnet_ServerInfo_SetServer_Optional(arg1, arg2, arg3, reinterpret_cast<uintptr_t>(str_empty), static_cast<uint16_t>(arg4), reinterpret_cast<uintptr_t>(&localState1), 1);
     return callResult1;
 }
-}   // namespace ns_bnet_ServerInfo_SetServer_Protocol

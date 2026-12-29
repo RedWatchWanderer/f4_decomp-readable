@@ -1572,7 +1572,6 @@ void BGSAttachParentArray_CopyComponent()
 }   // namespace ns_BGSAttachParentArray_CopyComponent
 
 // @f4 0x140048cc0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSAttachParentArray {
 struct MemoryManager;
 struct ContainerAllocator;
 
@@ -1588,7 +1587,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSAttachParentArray(ContainerAlloc
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSAttachParentArray
 
 // @f4 0x140048d40
 namespace ns_BSTScatterTableKernel_GetAt_BGSAttachParentArray_2 {
@@ -2247,7 +2245,6 @@ bool ScatterTable::BSTScatterTableBase_RemoveImpl_BGSAttachParentArray(const uin
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSAttachParentArray
 
 // @f4 0x1400496d0
-namespace ns_BSTScatterTableKernel_SetAt_BGSAttachParentArray_2 {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSAttachParentArray_BGSKeyword(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -2282,7 +2279,6 @@ bool BSTScatterTableKernel_SetAt_BGSAttachParentArray_2(HashTable* table, HashEn
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSAttachParentArray_2
 
 // @f4 0x140049820
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSAttachParentArray_2 {

@@ -60,7 +60,6 @@ void PackageEventAction_dtor(Object* apThis)
 }   // namespace ns_PackageEventAction_dtor
 
 // @f4 0x140725180
-namespace ns_PackageEventAction_GetTopicInfo {
 extern "C" void BGSTopicSubtypeUnion_GetTopicInfo(void* param_rcx, void* param_rdx, uint32_t param_r8, void* param_r9);
 
 void PackageEventAction_GetTopicInfo(void* self, void* apSpeaker)
@@ -68,7 +67,6 @@ void PackageEventAction_GetTopicInfo(void* self, void* apSpeaker)
     void* stack_buffer_r9;
     BGSTopicSubtypeUnion_GetTopicInfo((uint8_t*)self + 0xC, apSpeaker, 0, &stack_buffer_r9);
 }
-}   // namespace ns_PackageEventAction_GetTopicInfo
 
 // @f4 0x1407251b0
 namespace ns_PackageEventAction_Load {
@@ -165,7 +163,6 @@ uint64_t PackageEventAction_InitItem(uint64_t self, uint64_t apOwner)
 }   // namespace ns_PackageEventAction_InitItem
 
 // @f4 0x140725310
-namespace ns_PackageEventAction_Compare {
 uint64_t BGSTopicSubtypeUnion_Compare(uint64_t, uint64_t);
 
 bool PackageEventAction_Compare(uint64_t self, uint64_t apCompare)
@@ -178,7 +175,6 @@ bool PackageEventAction_Compare(uint64_t self, uint64_t apCompare)
     const uint64_t callResult1 = BGSTopicSubtypeUnion_Compare((self + 12), (apCompare + 12));
     return static_cast<uint8_t>(callResult1) != 0;
 }
-}   // namespace ns_PackageEventAction_Compare
 
 // @f4 0x140725340
 namespace ns_PackageEventAction_Copy {

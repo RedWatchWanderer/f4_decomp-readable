@@ -2868,7 +2868,6 @@ void ModBlockBashImpactData(void)
 }   // namespace ns_ModBlockBashImpactData
 
 // @f4 0x1403330f0
-namespace ns_ModBlockBashMaterial {
 void BGSBlockBashData_ModBlockBashMaterial();
 
 void ModBlockBashMaterial(void)
@@ -2876,7 +2875,6 @@ void ModBlockBashMaterial(void)
     BGSBlockBashData_ModBlockBashMaterial();
     return;
 }
-}   // namespace ns_ModBlockBashMaterial
 
 // @f4 0x140333100
 namespace ns_ModfWeight {
@@ -3680,7 +3678,6 @@ bool TESObjectARMO_lambda_174d3e14_operator_call(void* context, ManagedObject* c
 }   // namespace ns_TESObjectARMO_lambda_174d3e14_operator_call
 
 // @f4 0x140333880
-namespace ns_TESObjectARMO_lambda_174d3e14_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3697,7 +3694,6 @@ bool TESObjectARMO_lambda_174d3e14_helper_func_cdecl(ManagedObject* const& objec
     }
     return true;
 }
-}   // namespace ns_TESObjectARMO_lambda_174d3e14_helper_func_cdecl
 
 // @f4 0x140333910
 namespace ns_TESObjectARMO_lambda_f58185c5_operator_call {
@@ -4997,7 +4993,6 @@ ConcreteFormFactory<TESObjectARMO, 29>* ConcreteFormFactory_TESObjectARMO_29_sca
 #pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
 
 // @f4 0x1403350d0
-namespace ns_ConcreteObjectFormFactory_TESObjectARMO_29_1_1_scalar_deleting_dtor {
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_TESObjectARMO_29_vftable[];
 void IFormFactory_dtor(void* object);
@@ -5019,7 +5014,6 @@ void* DeleteConcreteObjectFormFactoryOfTESObjectARMO(void* object, uint32_t flag
     }
     return object;
 }
-}   // namespace ns_ConcreteObjectFormFactory_TESObjectARMO_29_1_1_scalar_deleting_dtor
 
 // @f4 0x140335140
 namespace ns_TESObjectARMO_InstanceData_scalar_deleting_dtor {
@@ -5665,7 +5659,6 @@ uint8_t BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyHigherIsBad
 }   // namespace ns_BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyHigherIsBad
 
 // @f4 0x1403356f0
-namespace ns_BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyIndex {
 extern uint8_t BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA_0_pName[];
 
 uint32_t BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyIndex(uint64_t self,int64_t apProperty)
@@ -5705,7 +5698,6 @@ uint32_t BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyIndex(uint
   return 0xffffffff;
 
 }
-}   // namespace ns_BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyIndex
 
 // @f4 0x140335760
 namespace ns_BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyName {
@@ -5996,14 +5988,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO(void
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO
 
 // @f4 0x1429c5190
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO
 
 // @f4 0x1429c51a0
 namespace ns_init_ARMOregister {
@@ -6112,7 +6102,6 @@ int InitializeArmorFormFactory() {
 }   // namespace ns_init_sArmorFactory
 
 // @f4 0x142b64a80
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectARMO {
 extern ResourceSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectARMO()
@@ -6126,7 +6115,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
             resource->DeleteThis();
     } while (--remaining >= 0);
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectARMO
 
 // @f4 0x142b64ae0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO {

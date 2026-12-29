@@ -64,7 +64,6 @@ unsigned int* Atmosphere_lambda_3917b636_ctor(unsigned int* self, const unsigned
 }   // namespace ns_Atmosphere_lambda_3917b636_ctor
 
 // @f4 0x1406447c0
-namespace ns_Atmosphere_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -75,7 +74,6 @@ bool Atmosphere_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     }
     return false;
 }
-}   // namespace ns_Atmosphere_lambda_3917b636_operator_call
 
 // @f4 0x140644810
 namespace ns_Atmosphere_lambda_4b841932_operator_call {
@@ -373,7 +371,6 @@ bool Atmosphere_lambda_82f55324_operator_call(uint32_t* key, uint64_t* value) {
 }   // namespace ns_Atmosphere_lambda_82f55324_operator_call
 
 // @f4 0x140645210
-namespace ns_Atmosphere_lambda_3035fe77_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -386,7 +383,6 @@ bool Atmosphere_lambda_3035fe77_operator_call(const uint32_t& key, void* const& 
     }
     return false;
 }
-}   // namespace ns_Atmosphere_lambda_3035fe77_operator_call
 
 // @f4 0x1406452a0
 namespace ns_Atmosphere_lambda_e6a5b772_operator_call {
@@ -437,7 +433,6 @@ bool Atmosphere_lambda_e6a5b772_helper_func_cdecl(ManagedObject* const& object)
 }   // namespace ns_Atmosphere_lambda_e6a5b772_helper_func_cdecl
 
 // @f4 0x140645370
-namespace ns_Atmosphere_lambda_e1dd500f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -446,7 +441,6 @@ bool Atmosphere_lambda_e1dd500f_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_Atmosphere_lambda_e1dd500f_operator_call
 
 // @f4 0x140645390
 namespace ns_Atmosphere_lambda_e1dd500f_helper_func_cdecl {
@@ -500,7 +494,6 @@ RefCell42a* NiPointer_BSFogProperty_operator_assign(RefCell42a* self, RefCounted
 }   // namespace ns_NiPointer_BSFogProperty_operator_assign
 
 // @f4 0x140645570
-namespace ns_Atmosphere_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -521,7 +514,6 @@ void* Atmosphere_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_Atmosphere_scalar_deleting_dtor
 
 // @f4 0x1429da070
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Atmosphere {
@@ -564,14 +556,12 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Atmosphere
 
 // @f4 0x1429da0b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Atmosphere {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Atmosphere;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Atmosphere(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Atmosphere);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Atmosphere
 
 // @f4 0x1429da0c0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Atmosphere {
@@ -584,14 +574,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Atmosp
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Atmosphere
 
 // @f4 0x1429da0d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Atmosphere {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Atmosphere;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Atmosphere(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Atmosphere);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Atmosphere
 
 // @f4 0x1429da0e0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Atmosphere {
@@ -604,14 +592,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Atmosphere(void
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Atmosphere
 
 // @f4 0x1429da0f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Atmosphere {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Atmosphere;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Atmosphere(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Atmosphere);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Atmosphere
 
 // @f4 0x1429da100
 namespace ns_init_DEG_15_Atmosphere {
@@ -626,7 +612,6 @@ void init_DEG_15_Atmosphere()
 }   // namespace ns_init_DEG_15_Atmosphere
 
 // @f4 0x1429da120
-namespace ns_init_DEG_1_Atmosphere {
 extern float DEG_TO_RAD_Atmosphere;
 extern float DEG_1_Atmosphere;
 
@@ -634,7 +619,6 @@ void init_DEG_1_Atmosphere()
 {
     DEG_1_Atmosphere = DEG_TO_RAD_Atmosphere;
 }
-}   // namespace ns_init_DEG_1_Atmosphere
 
 // @f4 0x1429da140
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Atmosphere {
@@ -648,7 +632,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Atmosphere()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Atmosphere
 
 // @f4 0x1429da150
-namespace ns_init_bhkConvert_fBS2HkScaleSC_Atmosphere {
 extern float fHk2BSScaleSC_Atmosphere;
 extern float fBS2HkScaleSC_Atmosphere;
 
@@ -656,7 +639,6 @@ void init_bhkConvert_fBS2HkScaleSC_Atmosphere()
 {
     fBS2HkScaleSC_Atmosphere = 1.0f / fHk2BSScaleSC_Atmosphere;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Atmosphere
 
 // @f4 0x1429da170
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Atmosphere {
@@ -670,7 +652,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_Atmosphere()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Atmosphere
 
 // @f4 0x1429da190
-namespace ns_init_Movement_Constants_fSmallAngleS_Atmosphere {
 extern float DEG_1_Atmosphere;
 extern float fSmallAngleS_Atmosphere;
 
@@ -678,7 +659,6 @@ void init_Movement_Constants_fSmallAngleS_Atmosphere()
 {
     fSmallAngleS_Atmosphere = DEG_1_Atmosphere;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_Atmosphere
 
 // @f4 0x1429da1b0
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Atmosphere {
@@ -692,7 +672,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_Atmosphere()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Atmosphere
 
 // @f4 0x1429da1d0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_Atmosphere {
 extern float fBS2HkScaleSC_Atmosphere;
 extern float vBS2HkScaleSC_Atmosphere;
 extern float vBS2HkScaleSC_m128_f32_1_Atmosphere;
@@ -704,7 +683,6 @@ void init_bhkConvert_vBS2HkScaleSC_Atmosphere()
 	vBS2HkScaleSC_m128_f32_1_Atmosphere = fBS2HkScaleSC_Atmosphere;
 	vBS2HkScaleSC_m128_f32_2_Atmosphere = fBS2HkScaleSC_Atmosphere;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_Atmosphere
 
 // @f4 0x1429da200
 namespace ns_init_bhkConvert_vHk2BSScaleSC_Atmosphere {
@@ -722,7 +700,6 @@ void init_bhkConvert_vHk2BSScaleSC_Atmosphere()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_Atmosphere
 
 // @f4 0x142b707e0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Atmosphere {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -737,7 +714,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Atmosphere
 
 // @f4 0x142b70840
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Atmosphere {
@@ -749,13 +725,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Atmosphere(
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Atmosphere
 
 // @f4 0x142b70850
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Atmosphere {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Atmosphere()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Atmosphere
 
 // @f4 0x142b70860
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Atmosphere {
@@ -767,13 +741,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Atmosphere()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Atmosphere
 
 // @f4 0x142b70870
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Atmosphere {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Atmosphere()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Atmosphere
 
 // @f4 0x142b70880
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Atmosphere {

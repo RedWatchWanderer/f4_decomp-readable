@@ -325,14 +325,12 @@ void BGSPrimitiveLine::SetRadii(const NiPoint3& aRadii)
 }   // namespace ns_BGSPrimitiveLine_SetRadii
 
 // @f4 0x1401bcb70
-namespace ns_BGSPrimitiveSphere_SetRadius {
 // src: reasoned — stores an absolute radius into all three primitive extents.
 void SetUniformPrimitiveRadius(void *primitive, float radius) {
   float *extents =
       reinterpret_cast<float *>(static_cast<uint8_t *>(primitive) + 0xC);
   extents[0] = extents[1] = extents[2] = fabsf(radius);
 }
-}   // namespace ns_BGSPrimitiveSphere_SetRadius
 
 // @f4 0x1401bcce0
 namespace ns_BGSPrimitiveEllipsoid_SetRadii {
@@ -379,7 +377,6 @@ void BGSPrimitiveEllipsoid::SetRadii(const NiPoint3& aRadii)
 }   // namespace ns_BGSPrimitiveEllipsoid_SetRadii
 
 // @f4 0x1401bd480
-namespace ns_BGSPrimitiveSphere_SetRadii {
 // src: RTTI for BGSPrimitiveSphere, reasoned uniform extents from the first
 // coordinate.
 void SetSphereExtents(void *sphere, const float *extents) {
@@ -387,4 +384,3 @@ void SetSphereExtents(void *sphere, const float *extents) {
       reinterpret_cast<float *>(static_cast<uint8_t *>(sphere) + 0xC);
   dimensions[0] = dimensions[1] = dimensions[2] = fabsf(extents[0]);
 }
-}   // namespace ns_BGSPrimitiveSphere_SetRadii

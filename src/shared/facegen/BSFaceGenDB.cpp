@@ -1911,7 +1911,6 @@ bool BSFaceGenDB_lambda_587e5655_operator_call(void* unused, Record** recordSlot
 }   // namespace ns_BSFaceGenDB_lambda_587e5655_operator_call
 
 // @f4 0x14066cb10
-namespace ns_BSFaceGenDB_lambda_587e5655_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, ManagedObject* object);
@@ -1928,7 +1927,6 @@ bool BSFaceGenDB_lambda_587e5655_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_BSFaceGenDB_lambda_587e5655_helper_func_cdecl
 
 // @f4 0x14066cc10
 namespace ns_BSFaceGenDB_lambda_15d0be18_operator_call {
@@ -3736,12 +3734,10 @@ void std_Destroy_range_std_Wrap_alloc_std_allocator_unsigned_char_BSFaceGenDB()
 }   // namespace ns_std_Destroy_range_std_Wrap_alloc_std_allocator_unsigned_char_BSFaceGenDB
 
 // @f4 0x14066ea00
-namespace ns_std_Destroy_range_std_Wrap_alloc_std_allocator_unsigned_char_Scalar_ptr_iterator_tag {
 // Does nothing (an empty override or callback).
 void std_Destroy_range_std_Wrap_alloc_std_allocator_unsigned_char_Scalar_ptr_iterator_tag()
 {
 }
-}   // namespace ns_std_Destroy_range_std_Wrap_alloc_std_allocator_unsigned_char_Scalar_ptr_iterator_tag
 
 // @f4 0x14066ea10
 namespace ns_std_Destroy_range_std_Wrap_alloc_std_allocator_float_BSFaceGenDB {
@@ -4709,7 +4705,6 @@ FlaggedHolder* BSResource_EntryDBTraits_CArgs_ctor_BSFaceGenDB_FG_BSFaceGenDB(Fl
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSFaceGenDB_FG_BSFaceGenDB
 
 // @f4 0x14066fac0
-namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSFaceGenDB_FG_BSFaceGenDB_2 {
 extern "C" {
     void BSFixedString_ctor(void* param);
 }
@@ -4719,7 +4714,6 @@ void* BSResource_EntryDBTraits_CArgs_ctor_BSFaceGenDB_FG_BSFaceGenDB_2(void* sel
     BSFixedString_ctor((uint8_t*)self + 8);
     return self;
 }
-}   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSFaceGenDB_FG_BSFaceGenDB_2
 
 // @f4 0x14066fae0
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSFaceGenDB_TRI_ArgsType {
@@ -6471,7 +6465,6 @@ void* BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_scalar_deleting_dtor(void* obj
 }   // namespace ns_BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_scalar_deleting_dtor
 
 // @f4 0x1406714d0
-namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSFaceGenDB_FG {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -6491,7 +6484,6 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSFaceGenDB_FG(void* a
     }
     return apArg1;
 }
-}   // namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSFaceGenDB_FG
 
 // @f4 0x140671530
 namespace ns_FanFgResidualS_scalar_deleting_dtor {

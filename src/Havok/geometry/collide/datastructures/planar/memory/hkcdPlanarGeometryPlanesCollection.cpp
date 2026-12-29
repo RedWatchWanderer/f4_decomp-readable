@@ -765,16 +765,13 @@ void hkInt64Vector4::setShiftRight<1>(const hkInt64Vector4& v, int shift)
 }   // namespace ns_hkInt64Vector4_setShiftRight_1
 
 // @f4 0x141f282a0
-namespace ns_hkInt64Vector4_setShiftRight_0 {
 
 void hkInt64Vector4_setShiftRight_0(hkInt64Vector4* pThis, const hkInt64Vector4* pValue)
 {
     pThis->setShiftRight<0>(*pValue);
 }
-}   // namespace ns_hkInt64Vector4_setShiftRight_0
 
 // @f4 0x141f282c0
-namespace ns_hkSimdInt_128_setShiftRight_25_1 {
 void hkSimdInt_128_setShiftRight_25_1(__m128i* result, const __m128i* source)
 {
     __m128i shifted = _mm_srli_si128(_mm_load_si128(source), 3);
@@ -783,10 +780,8 @@ void hkSimdInt_128_setShiftRight_25_1(__m128i* result, const __m128i* source)
     high = _mm_castps_si128(_mm_shuffle_ps(_mm_castsi128_ps(high), _mm_castsi128_ps(_mm_setzero_si128()), 0x4e));
     _mm_store_si128(result, _mm_or_si128(high, low));
 }
-}   // namespace ns_hkSimdInt_128_setShiftRight_25_1
 
 // @f4 0x141f282f0
-namespace ns_hkSimdInt_128_setShiftRight_25 {
 void hkSimdInt_128_setShiftRight_25(__m128i* result, const __m128i* source)
 {
     __m128i shifted = _mm_srli_si128(_mm_load_si128(source), 3);
@@ -795,7 +790,6 @@ void hkSimdInt_128_setShiftRight_25(__m128i* result, const __m128i* source)
     high = _mm_castps_si128(_mm_shuffle_ps(_mm_castsi128_ps(high), _mm_castsi128_ps(_mm_setzero_si128()), 0x4e));
     _mm_store_si128(result, _mm_or_si128(high, low));
 }
-}   // namespace ns_hkSimdInt_128_setShiftRight_25
 
 // @f4 0x141f28320
 namespace ns_hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_ctor_hkFinishLoadedObjectFlag {
@@ -952,7 +946,6 @@ void hkcdPlanarGeometryPredicates_OrientationCacheBase_12_operator_delete(void* 
 }   // namespace ns_hkcdPlanarGeometryPredicates_OrientationCacheBase_12_operator_delete
 
 // @f4 0x141f28490
-namespace ns_hkcdPlanarGeometryPlanesCollection_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -966,7 +959,6 @@ void hkcdPlanarGeometryPlanesCollection_operator_delete(GameObject* object, uint
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkcdPlanarGeometryPlanesCollection_operator_delete
 
 // @f4 0x141f284f0
 namespace ns_hkcdPlanarGeometryPredicates_OrientationCacheBase_scalar_deleting_dtor {
@@ -1717,7 +1709,6 @@ void hkInt64Vector4::setUnsignedDiv(const hkInt64Vector4& a, const hkInt64Vector
 }   // namespace ns_hkInt64Vector4_setUnsignedDiv
 
 // @f4 0x141f2a7b0
-namespace ns_hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_swap {
 void hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -1734,4 +1725,3 @@ void hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_swap(ui
   *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
-}   // namespace ns_hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_swap

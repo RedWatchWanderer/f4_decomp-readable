@@ -1166,7 +1166,6 @@ bool BGSBodyPart_lambda_e5216d89_operator_call(uint32_t* key, uint64_t* value) {
 }   // namespace ns_BGSBodyPart_lambda_e5216d89_operator_call
 
 // @f4 0x14055da60
-namespace ns_BGSBodyPart_lambda_f1331f31_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1177,7 +1176,6 @@ bool BGSBodyPart_lambda_f1331f31_operator_call(uint32_t* key, uint64_t* value) {
     }
     return false;
 }
-}   // namespace ns_BGSBodyPart_lambda_f1331f31_operator_call
 
 // @f4 0x14055daf0
 namespace ns_BGSBodyPart_lambda_b1354c4f_operator_call {
@@ -2008,7 +2006,6 @@ BSTListNode* BSTList_ModelReferenceEffect_BSTListScrapAllocator_CreateNode(BSTLi
 }   // namespace ns_BSTList_ModelReferenceEffect_BSTListScrapAllocator_CreateNode
 
 // @f4 0x14055e8d0
-namespace ns_BSTListScrapAllocator_ModelReferenceEffect_Deallocate {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2029,7 +2026,6 @@ void BSTListScrapAllocator_ModelReferenceEffect_Deallocate(ScrapAllocator*, void
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     ScrapHeap_Deallocate(heap, block);
 }
-}   // namespace ns_BSTListScrapAllocator_ModelReferenceEffect_Deallocate
 
 // @f4 0x14055e920
 namespace ns_BSTList_ModelReferenceEffect_BSTListScrapAllocator_DestroyList {
@@ -2221,7 +2217,6 @@ void init_Movement_Constants_fSmallAngleS_BGSBodyPart()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSBodyPart
 
 // @f4 0x1429d2c00
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSBodyPart {
 extern float DEG_1_BGSBodyPart;
 extern float fSmallAngleSpeedS_BGSBodyPart;
 
@@ -2229,7 +2224,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSBodyPart()
 {
     fSmallAngleSpeedS_BGSBodyPart = DEG_1_BGSBodyPart;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSBodyPart
 
 // @f4 0x1429d2c20
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSBodyPart {

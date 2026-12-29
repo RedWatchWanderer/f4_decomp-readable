@@ -125,14 +125,12 @@ DistTriggerModifier* DistTriggerModifier::BSDistTriggerModifier_ctor_hkFinishLoa
 }   // namespace ns_BSDistTriggerModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f66530
-namespace ns_BSDistTriggerModifier_isValid {
 class BSDistTriggerModifier;
 
 bool BSDistTriggerModifier_isValid(const BSDistTriggerModifier*)
 {
     return true;
 }
-}   // namespace ns_BSDistTriggerModifier_isValid
 
 // @f4 0x141f66540
 namespace ns_BSDistTriggerModifier_cloneNode {

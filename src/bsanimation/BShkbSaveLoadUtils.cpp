@@ -1515,7 +1515,6 @@ bool BShkbSaveLoadUtils_lambda_b2285848_operator_call(void* context, ManagedObje
 }   // namespace ns_BShkbSaveLoadUtils_lambda_b2285848_operator_call
 
 // @f4 0x141730c70
-namespace ns_BShkbSaveLoadUtils_lambda_b2285848_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1532,7 +1531,6 @@ bool BShkbSaveLoadUtils_lambda_b2285848_helper_func_cdecl(ManagedObject* const& 
     }
     return true;
 }
-}   // namespace ns_BShkbSaveLoadUtils_lambda_b2285848_helper_func_cdecl
 
 // @f4 0x141730cd0
 namespace ns_BSTObjectArena_Add_SavedLayerGeneratorData {
@@ -2110,7 +2108,6 @@ void* BSTTuple_BSFixedString_BShkbUtils_SavedLayerGeneratorData_ctor(void* apArg
 }   // namespace ns_BSTTuple_BSFixedString_BShkbUtils_SavedLayerGeneratorData_ctor
 
 // @f4 0x141731380
-namespace ns_BSTTuple_BSFixedString_BShkbUtils_SavedLookAtModifierData_ctor_BShkbSaveLoadUtils {
 uint64_t BSFixedString_ctor_2();
 uint64_t BSTArray_ctor_BShkbAnimationGraph(uint64_t, uint64_t);
 
@@ -2131,7 +2128,6 @@ uint64_t BSTTuple_BSFixedString_BShkbUtils_SavedLookAtModifierData_ctor_BShkbSav
     BSTArray_ctor_BShkbAnimationGraph(self + 0x38, arOtherPair + 0x38);
     return self;
 }
-}   // namespace ns_BSTTuple_BSFixedString_BShkbUtils_SavedLookAtModifierData_ctor_BShkbSaveLoadUtils
 
 // @f4 0x1417313e0
 namespace ns_BSTTuple_BSFixedString_BShkbUtils_SavedLookAtModifierData_ctor_BShkbSaveLoadUtils_2 {
@@ -2813,7 +2809,6 @@ BShkbUtils::SavedManualSelectorGeneratorData::SavedManualSelectorGeneratorData(B
 }   // namespace ns_BShkbUtils_SavedManualSelectorGeneratorData_ctor_BSFixedString
 
 // @f4 0x141731ec0
-namespace ns_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_dtor_BShkbSaveLoadUtils {
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_dtor(SharedObject** slot)
@@ -2831,7 +2826,6 @@ void hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_dtor(SharedObject** slot)
     }
     *slot = nullptr;
 }
-}   // namespace ns_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_dtor_BShkbSaveLoadUtils
 
 // @f4 0x141731f40
 namespace ns_hkbStateMachine_ActiveTransitionInfo_operator_delete {
@@ -3030,7 +3024,6 @@ int BSTObjectArena_Add_SavedTweenerModifierData(int64_t self,uint64_t arElem)
 }   // namespace ns_BSTObjectArena_Add_SavedTweenerModifierData
 
 // @f4 0x141733b00
-namespace ns_BSTObjectArena_Add_SavedActiveTransitionInfo {
 extern void BShkbUtils_SavedActiveTransitionInfo_ctor(uint64_t, uint64_t);
 extern uint64_t BSTObjectArena_Reserve_SavedActiveTransitionInfo(void);
 
@@ -3044,7 +3037,6 @@ int BSTObjectArena_Add_SavedActiveTransitionInfo(int64_t self,uint64_t arElem)
   }
   return *(int *)(self + 0x38) + -1;
 }
-}   // namespace ns_BSTObjectArena_Add_SavedActiveTransitionInfo
 
 // @f4 0x141733b40
 namespace ns_BSTObjectArena_Add_SavedIntervalTransitionInfo {
@@ -4422,7 +4414,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BShkbSaveLoadUtils()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BShkbSaveLoadUtils
 
 // @f4 0x142ae13c0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BShkbSaveLoadUtils {
 extern unsigned char EmptyIdentifierSC_BShkbSaveLoadUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4430,7 +4421,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BShkbSaveLoadUtils()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BShkbSaveLoadUtils, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BShkbSaveLoadUtils
 
 // @f4 0x142bfca30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BShkbSaveLoadUtils {

@@ -980,7 +980,6 @@ bool BGSEncounterZone_lambda_a3d59ce8_operator_call(void* unused, Record** recor
 }   // namespace ns_BGSEncounterZone_lambda_a3d59ce8_operator_call
 
 // @f4 0x140373340
-namespace ns_BGSEncounterZone_lambda_a3d59ce8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -997,7 +996,6 @@ bool BGSEncounterZone_lambda_a3d59ce8_helper_func_cdecl(ManagedObject* const& ob
     }
     return true;
 }
-}   // namespace ns_BGSEncounterZone_lambda_a3d59ce8_helper_func_cdecl
 
 // @f4 0x140373520
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -1532,7 +1530,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSEnco
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSEncounterZone
 
 // @f4 0x1429ca910
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEncounterZone {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEncounterZone();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1541,7 +1538,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEncounterZo
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEncounterZone);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEncounterZone
 
 // @f4 0x1429ca920
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSEncounterZone {
@@ -1626,7 +1622,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSEncounterZone()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSEncounterZone
 
 // @f4 0x1429caa40
-namespace ns_init_Movement_Constants_fSmallAngleS_BGSEncounterZone {
 extern float DEG_1_BGSEncounterZone;
 extern float fSmallAngleS_BGSEncounterZone;
 
@@ -1634,7 +1629,6 @@ void init_Movement_Constants_fSmallAngleS_BGSEncounterZone()
 {
     fSmallAngleS_BGSEncounterZone = DEG_1_BGSEncounterZone;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSEncounterZone
 
 // @f4 0x1429caa60
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSEncounterZone {
@@ -1766,13 +1760,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEncounter
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEncounterZone
 
 // @f4 0x142b67f70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSEncounterZone {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSEncounterZone()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSEncounterZone
 
 // @f4 0x142b67f80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEncounterZone {

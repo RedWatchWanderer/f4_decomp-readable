@@ -117,7 +117,6 @@ void NiPSysSpawnModifier_LoadBinary(NiPSysSpawnModifier* self, NiStream* stream)
 }   // namespace ns_NiPSysSpawnModifier_LoadBinary
 
 // @f4 0x141c78f70
-namespace ns_NiPSysSpawnModifier_LinkObject {
 void NiPSysModifier_LinkObject();
 
 void NiPSysSpawnModifier_LinkObject(void)
@@ -125,10 +124,8 @@ void NiPSysSpawnModifier_LinkObject(void)
     NiPSysModifier_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysSpawnModifier_LinkObject
 
 // @f4 0x141c78f80
-namespace ns_NiPSysSpawnModifier_RegisterStreamables {
 void NiPSysModifier_RegisterStreamables();
 
 void NiPSysSpawnModifier_RegisterStreamables(void)
@@ -136,7 +133,6 @@ void NiPSysSpawnModifier_RegisterStreamables(void)
     NiPSysModifier_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysSpawnModifier_RegisterStreamables
 
 // @f4 0x141c78f90
 namespace ns_NiPSysSpawnModifier_SaveBinary {
@@ -366,14 +362,12 @@ NiPSysSpawnModifier::NiPSysSpawnModifier(const char* pcName, unsigned short usNu
 }   // namespace ns_NiPSysSpawnModifier_ctor_char
 
 // @f4 0x141c792c0
-namespace ns_NiPSysSpawnModifier_Update {
 class NiPSysSpawnModifier;
 
 bool NiPSysSpawnModifier_Update(const NiPSysSpawnModifier*)
 {
     return true;
 }
-}   // namespace ns_NiPSysSpawnModifier_Update
 
 // @f4 0x141c79330
 namespace ns_NiPSysSpawnModifier_ctor {
@@ -411,7 +405,6 @@ extern "C" NiPSysSpawnModifier* NiPSysSpawnModifier_ctor(NiPSysSpawnModifier* se
 }   // namespace ns_NiPSysSpawnModifier_ctor
 
 // @f4 0x141c79380
-namespace ns_CreateNS_NiPSysSpawnModifier_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysSpawnModifier_CreateObject();
 
@@ -420,10 +413,8 @@ void CreateNS_NiPSysSpawnModifier_Create(void)
     NiPSysSpawnModifier_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysSpawnModifier_Create
 
 // @f4 0x141c793a0
-namespace ns_NiPSysSpawnModifier_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -443,7 +434,6 @@ void* NiPSysSpawnModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysSpawnModifier_scalar_deleting_dtor
 
 // @f4 0x141c79400
 namespace ns_NiPSysSpawnModifier_GetRTTI {
@@ -463,7 +453,6 @@ const NiRTTI* NiPSysSpawnModifier::GetRTTI() const
 }   // namespace ns_NiPSysSpawnModifier_GetRTTI
 
 // @f4 0x142af3cc0
-namespace ns_init_NiPSysSpawnModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysSpawnModifier_ms_RTTI;
@@ -475,4 +464,3 @@ void init_NiPSysSpawnModifier_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysSpawnModifier_ms_RTTI, "NiPSysSpawnModifier", &NiPSysModifier_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysSpawnModifier_ms_RTTI

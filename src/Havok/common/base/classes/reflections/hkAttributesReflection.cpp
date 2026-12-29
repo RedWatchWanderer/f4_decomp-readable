@@ -31,11 +31,9 @@ void cleanupLoadedObjecthkDescriptionAttribute()
 }   // namespace ns_cleanupLoadedObjecthkDescriptionAttribute
 
 // @f4 0x141994da0
-namespace ns_cleanupLoadedObjecthkDocumentationAttribute {
 void cleanupLoadedObjecthkDocumentationAttribute()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkDocumentationAttribute
 
 // @f4 0x141994db0
 namespace ns_cleanupLoadedObjecthkGizmoAttribute {
@@ -65,13 +63,11 @@ void cleanupLoadedObjecthkRangeInt32Attribute()
 }   // namespace ns_cleanupLoadedObjecthkModelerNodeTypeAttribute
 
 // @f4 0x141994de0
-namespace ns_cleanupLoadedObjecthkPostFinishAttribute {
 // Nothing to unload for a post-finish attribute.
 // src: PC_PDB_2019 0x141994de0
 void cleanupLoadedObjecthkPostFinishAttribute()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkPostFinishAttribute
 
 // @f4 0x141994df0
 namespace ns_cleanupLoadedObjecthkRangeInt32Attribute {
@@ -103,11 +99,9 @@ void hkBaseObject::cleanupLoadedObjecthkSemanticsAttribute() {}
 }   // namespace ns_cleanupLoadedObjecthkSemanticsAttribute
 
 // @f4 0x141994e30
-namespace ns_cleanupLoadedObjecthkUiAttribute {
 void cleanupLoadedObjecthkUiAttribute()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkUiAttribute
 
 // @f4 0x142ae3e80
 namespace ns_init_hkArrayTypeAttributeClass {
@@ -166,7 +160,6 @@ void InitHkDataObjectTypeAttributeClass()
 }   // namespace ns_init_hkDataObjectTypeAttributeClass
 
 // @f4 0x142ae3f60
-namespace ns_init_hkDescriptionAttributeClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -188,7 +181,6 @@ void hkClassInit_hkDescriptionAttribute()
 {
     hkClass_ctor(&hkDescriptionAttributeClass, "hkDescriptionAttribute", 0, 8, 0, 0, 0, 0, hkDescriptionAttributeClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkDescriptionAttributeClass
 
 // @f4 0x142ae3fc0
 namespace ns_init_hkDocumentationAttributeClass {
@@ -241,7 +233,6 @@ void init_hkGizmoAttributeClass_Members()
 }   // namespace ns_init_hkGizmoAttributeClass_Members
 
 // @f4 0x142ae40a0
-namespace ns_init_hkLinkAttributeClass {
 extern unsigned char hkLinkAttributeEnums[];
 extern unsigned char hkLinkAttributeClass_Members[];
 extern unsigned char hkLinkAttributeClass[];
@@ -252,7 +243,6 @@ void init_hkLinkAttributeClass()
 {
     hkClass_ctor(hkLinkAttributeClass, "hkLinkAttribute", 0, 1, 0, 0, hkLinkAttributeEnums, 1, hkLinkAttributeClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkLinkAttributeClass
 
 // @f4 0x142ae4110
 namespace ns_init_hkLinkAttributeClass_Members {
@@ -291,7 +281,6 @@ void init_hkModelerNodeTypeAttributeClass_Members()
 }   // namespace ns_init_hkModelerNodeTypeAttributeClass_Members
 
 // @f4 0x142ae41a0
-namespace ns_init_hkPostFinishAttributeClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -313,7 +302,6 @@ void hkClassInit_hkPostFinishAttribute()
 {
     hkClass_ctor(&hkPostFinishAttributeClass, "hkPostFinishAttribute", 0, 8, 0, 0, 0, 0, hkPostFinishAttributeClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkPostFinishAttributeClass
 
 // @f4 0x142ae4200
 namespace ns_init_hkRangeInt32AttributeClass {
@@ -372,7 +360,6 @@ void init_hkScriptableAttributeClass()
 }   // namespace ns_init_hkScriptableAttributeClass
 
 // @f4 0x142ae4320
-namespace ns_init_hkSemanticsAttributeClass {
 extern unsigned char hkSemanticsAttributeEnums[];
 extern unsigned char hkSemanticsAttributeClass_Members[];
 extern unsigned char hkSemanticsAttributeClass[];
@@ -383,7 +370,6 @@ void init_hkSemanticsAttributeClass()
 {
     hkClass_ctor(hkSemanticsAttributeClass, "hkSemanticsAttribute", 0, 1, 0, 0, hkSemanticsAttributeEnums, 1, hkSemanticsAttributeClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkSemanticsAttributeClass
 
 // @f4 0x142ae4390
 namespace ns_init_hkSemanticsAttributeClass_Members {

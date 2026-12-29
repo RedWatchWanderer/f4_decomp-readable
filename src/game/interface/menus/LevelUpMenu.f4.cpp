@@ -1174,11 +1174,9 @@ SettingT<INISettingCollection> bTEMPGridRowsByLevel("bTEMPGridRowsByLevel:Pipboy
 }   // namespace ns_init_bTEMPGridRowsByLevel
 
 // @f4 0x142a84990
-namespace ns_init_fPipboyGridZoomSpeed {
 // src: PC_PDB_2019 0x142a84990: fPipboyGridZoomSpeed. One definition, two functions: its dynamic initializer 0x142a84990 and its atexit
 // destructor 0x142bcc8a0.
 SettingT<INISettingCollection> fPipboyGridZoomSpeed("fPipboyGridZoomSpeed:Pipboy", 2.0f);
-}   // namespace ns_init_fPipboyGridZoomSpeed
 
 // @f4 0x142bcc810
 namespace ns_atexit_bTEMPGridRowsByLevel {
@@ -1188,11 +1186,9 @@ SettingT<INISettingCollection> bTEMPGridRowsByLevel("bTEMPGridRowsByLevel:Pipboy
 }   // namespace ns_atexit_bTEMPGridRowsByLevel
 
 // @f4 0x142bcc860
-namespace ns_atexit_fPipboyGridMoveSpeed {
 // src: PC_PDB_2019 0x142a84920: fPipboyGridMoveSpeed. One definition, two functions: its dynamic initializer 0x142a84920 and its atexit
 // destructor 0x142bcc860.
 SettingT<INISettingCollection> fPipboyGridMoveSpeed("fPipboyGridMoveSpeed:Pipboy", 600.0f);
-}   // namespace ns_atexit_fPipboyGridMoveSpeed
 
 // @f4 0x142bcc8a0
 namespace ns_atexit_fPipboyGridZoomSpeed {
@@ -1202,8 +1198,6 @@ SettingT<INISettingCollection> fPipboyGridZoomSpeed("fPipboyGridZoomSpeed:Pipboy
 }   // namespace ns_atexit_fPipboyGridZoomSpeed
 
 // @f4 0x142bcc8e0
-namespace ns_atexit_fPipboyGridZoomWheelSpeed {
 // src: PC_PDB_2019 0x142a84a00: fPipboyGridZoomWheelSpeed. One definition, two functions: its dynamic initializer 0x142a84a00 and its atexit
 // destructor 0x142bcc8e0.
 SettingT<INISettingCollection> fPipboyGridZoomWheelSpeed("fPipboyGridZoomWheelSpeed:Pipboy", 2.0f);
-}   // namespace ns_atexit_fPipboyGridZoomWheelSpeed

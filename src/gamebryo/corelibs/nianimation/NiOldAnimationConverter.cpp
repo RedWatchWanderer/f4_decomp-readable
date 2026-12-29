@@ -6,13 +6,11 @@
 #include "NiRefObject.h"
 
 // @f4 0x141c30190
-namespace ns_NiOldAnimationConverter_Convert {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiOldAnimationConverter_Convert()
 {
 }
-}   // namespace ns_NiOldAnimationConverter_Convert
 
 // @f4 0x141c301a0
 namespace ns_NiOldAnimationConverter_RecurseScene {

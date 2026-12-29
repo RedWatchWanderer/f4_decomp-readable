@@ -2455,12 +2455,10 @@ void BSXAudio2Graph::UpdateReverb() {
 }   // namespace ns_BSXAudio2Graph_OnProcessingPassEnd
 
 // @f4 0x141af3ec0
-namespace ns_BSXAudio2Graph_OnProcessingPassStart {
 // Does nothing (an empty override or callback).
 void BSXAudio2Graph_OnProcessingPassStart()
 {
 }
-}   // namespace ns_BSXAudio2Graph_OnProcessingPassStart
 
 // @f4 0x141af3ed0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -3249,7 +3247,6 @@ void init_spProtectedGraph()
 }   // namespace ns_init_spProtectedGraph
 
 // @f4 0x142bfce00
-namespace ns_atexit_ActiveMonitorsA {
 extern uint32_t ActiveMonitorsA;
 extern uint64_t ActiveMonitorsA_ExtendedBuffer_Core_Buffer_InternalA_0;
 extern uint32_t ActiveMonitorsA_iSize;
@@ -3268,7 +3265,6 @@ void atexit_ActiveMonitorsA()
     }
     BSTArrayBase_dtor(&ActiveMonitorsA_iSize);
 }
-}   // namespace ns_atexit_ActiveMonitorsA
 
 // @f4 0x142bfce60
 namespace ns_atexit_InactiveMonitorsA {

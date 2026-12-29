@@ -926,7 +926,6 @@ void BSUtilityShader_RestoreGeometry(const RenderProperty* property, const Rende
 }   // namespace ns_BSUtilityShader_RestoreGeometry
 
 // @f4 0x1428bc8d0
-namespace ns_BSUtilityShader_GetTechniqueName {
 extern int BSsprintf_char_uint64(char* name, size_t capacity, const char* format, ...);
 
 void BSUtilityShader_GetTechniqueName(const void* shader, unsigned flags, char* name, unsigned capacity)
@@ -981,7 +980,6 @@ void BSUtilityShader_GetTechniqueName(const void* shader, unsigned flags, char* 
     if (flags & (1u << 31))
         strcat_s(name, capacity, "Tess");
 }
-}   // namespace ns_BSUtilityShader_GetTechniqueName
 
 // @f4 0x1428bcba0
 namespace ns_BSUtilityShader_GetBonesVertexConstant {
@@ -994,14 +992,12 @@ unsigned int BSUtilityShader_GetBonesVertexConstant(const BSUtilityShader*)
 }   // namespace ns_BSUtilityShader_GetBonesVertexConstant
 
 // @f4 0x1428bcbb0
-namespace ns_BSUtilityShader_lambda_5147d0be_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSUtilityShader_lambda_5147d0be_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BSUtilityShader_lambda_5147d0be_ctor
 
 // @f4 0x1428bcbc0
 namespace ns_BSUtilityShader_lambda_5147d0be_operator_call {
@@ -1017,7 +1013,6 @@ bool BSUtilityShader_lambda_5147d0be_operator_call(unsigned int* apValue, void**
 }   // namespace ns_BSUtilityShader_lambda_5147d0be_operator_call
 
 // @f4 0x1428bcc50
-namespace ns_BSUtilityShader_lambda_25792863_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -1027,7 +1022,6 @@ bool BSUtilityShader_lambda_25792863_operator_call(void*, void** handle)
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_BSUtilityShader_lambda_25792863_operator_call
 
 // @f4 0x1428bcc70
 namespace ns_BSUtilityShader_lambda_25792863_helper_func_cdecl {
@@ -1079,7 +1073,6 @@ BSUtilityShader* BSUtilityShader_ScalarDeletingDestructor(BSUtilityShader* objec
 }   // namespace ns_BSUtilityShader_scalar_deleting_dtor
 
 // @f4 0x142b4f940
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSUtilityShader {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSUtilityShader;
 
@@ -1087,7 +1080,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSUtilityShader()
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSUtilityShader);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSUtilityShader
 
 // @f4 0x142c0b720
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSUtilityShader {

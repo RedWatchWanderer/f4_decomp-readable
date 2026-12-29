@@ -2288,7 +2288,6 @@ extern "C" void Pathing_MakePathingDoor_uint(void* self, uint32_t flags)
 }   // namespace ns_Pathing_MakePathingDoor_uint
 
 // @f4 0x14076c940
-namespace ns_Pathing_GetFormByNumericID {
 struct Form;
 
 Form* TESForm_GetFormByNumericID(uint32_t formID);
@@ -2298,7 +2297,6 @@ Form* Pathing_GetFormByNumericID(void* owner, uint32_t formID)
 {
     return TESForm_GetFormByNumericID(formID);
 }
-}   // namespace ns_Pathing_GetFormByNumericID
 
 // @f4 0x14076c950
 namespace ns_Pathing_GetPathingDoorFromCollision {
@@ -5959,7 +5957,6 @@ Arr* __fastcall Arr::InitCap(uint32_t a, uint32_t b) {
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_Pathfind
 
 // @f4 0x140772590
-namespace ns_BSTDefaultScatterTable_ctor_PathingCellInfo {
 void BSTScatterTableBase_ctor_PathingCellInfo(void* apThis);
 
 void* BSTDefaultScatterTable_ctor_PathingCellInfo(void* apThis)
@@ -5967,7 +5964,6 @@ void* BSTDefaultScatterTable_ctor_PathingCellInfo(void* apThis)
 	BSTScatterTableBase_ctor_PathingCellInfo(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTDefaultScatterTable_ctor_PathingCellInfo
 
 // @f4 0x1407725c0
 namespace ns_BSTHashMap_ctor_PathingCellInfo {
@@ -8384,13 +8380,11 @@ void BSTTupleUInt64BSTSmartPointerPathingCellBSTSmartPointerIntrusiveRefCountArr
 }   // namespace ns_BSTArray_MoveItems_PathingCell
 
 // @f4 0x140775420
-namespace ns_BSTScatterTableKernel_NoOpFunctor_PathingCellInfo {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void BSTScatterTableKernel_NoOpFunctor_PathingCellInfo()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_PathingCellInfo
 
 // @f4 0x1407755b0
 namespace ns_BSTScatterTableBase_Rehash_BSNavmesh {
@@ -8974,7 +8968,6 @@ void init_DEG_15_Pathfind()
 }   // namespace ns_init_DEG_15_Pathfind
 
 // @f4 0x142a65380
-namespace ns_init_DEG_1_Pathfind {
 extern float DEG_TO_RAD_Pathfind;
 extern float DEG_1_Pathfind;
 
@@ -8982,7 +8975,6 @@ void init_DEG_1_Pathfind()
 {
     DEG_1_Pathfind = DEG_TO_RAD_Pathfind;
 }
-}   // namespace ns_init_DEG_1_Pathfind
 
 // @f4 0x142a653a0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Pathfind {

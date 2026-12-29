@@ -1066,7 +1066,6 @@ void Scaleform_Ptr_Scaleform_Render_MeshKey_Clear(Object* apArg1)
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_MeshKey_Clear
 
 // @f4 0x1421e0f40
-namespace ns_Scaleform_Render_TreeCacheShapeLayer_GetMeshProvider {
 uint64_t Scaleform_Render_TreeCacheShapeLayer_GetMeshProvider(int64_t self)
 {
   uint64_t value1;
@@ -1081,7 +1080,6 @@ uint64_t Scaleform_Render_TreeCacheShapeLayer_GetMeshProvider(int64_t self)
              ((int64_t)((value1 - (value1 & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU) * 8)
            & 0xfffffffffffffffe) + 0x90);
 }
-}   // namespace ns_Scaleform_Render_TreeCacheShapeLayer_GetMeshProvider
 
 // @f4 0x1421e0fa0
 namespace ns_Scaleform_Render_TreeCacheShape_GetMorphRatio {
@@ -1336,7 +1334,6 @@ void * Object20::Scaleform_Render_TreeCacheShape_GetNode()
 }   // namespace ns_Scaleform_Render_TreeCacheShape_GetNode
 
 // @f4 0x1421e1090
-namespace ns_Scaleform_Render_TreeCacheNode_GetNodeData {
 uint64_t Scaleform_Render_TreeCacheNode_GetNodeData(int64_t self)
 {
   uint64_t value1;
@@ -1347,10 +1344,8 @@ uint64_t Scaleform_Render_TreeCacheNode_GetNodeData(int64_t self)
           ((int64_t)((*(uint64_t *)(self + 0x20) - value1) + -0x38) / 0x38 & 0xffffffffU) * 8) &
          0xfffffffffffffffe;
 }
-}   // namespace ns_Scaleform_Render_TreeCacheNode_GetNodeData
 
 // @f4 0x1421e10d0
-namespace ns_Scaleform_Render_TreeCacheRoot_GetNodeData {
 uint64_t Scaleform_Render_TreeCacheRoot_GetNodeData(int64_t self)
 {
   uint64_t value1;
@@ -1361,10 +1356,8 @@ uint64_t Scaleform_Render_TreeCacheRoot_GetNodeData(int64_t self)
           ((int64_t)((*(uint64_t *)(self + 0x20) - value1) + -0x38) / 0x38 & 0xffffffffU) * 8) &
          0xfffffffffffffffe;
 }
-}   // namespace ns_Scaleform_Render_TreeCacheRoot_GetNodeData
 
 // @f4 0x1421e1110
-namespace ns_Scaleform_Render_TreeCacheShape_GetNodeData {
 uint64_t Scaleform_Render_TreeCacheShape_GetNodeData(int64_t self)
 {
   uint64_t value1;
@@ -1375,7 +1368,6 @@ uint64_t Scaleform_Render_TreeCacheShape_GetNodeData(int64_t self)
           ((int64_t)((*(uint64_t *)(self + 0x20) - value1) + -0x38) / 0x38 & 0xffffffffU) * 8) &
          0xfffffffffffffffe;
 }
-}   // namespace ns_Scaleform_Render_TreeCacheShape_GetNodeData
 
 // @f4 0x1421e1150
 namespace ns_Scaleform_Render_TreeCacheNode_GetParent {
@@ -1452,7 +1444,6 @@ void* Obj::Scaleform_Ptr_Scaleform_Render_PrimitiveFill_GetPtr()
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_PrimitiveFill_GetPtr
 
 // @f4 0x1421e11a0
-namespace ns_Scaleform_Render_TreeCacheShapeLayer_GetShapeNodeData {
 uint64_t Scaleform_Render_TreeCacheShapeLayer_GetShapeNodeData(int64_t self)
 {
   uint64_t value1;
@@ -1466,10 +1457,8 @@ uint64_t Scaleform_Render_TreeCacheShapeLayer_GetShapeNodeData(int64_t self)
           ((int64_t)((value1 - (value1 & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU) * 8) &
          0xfffffffffffffffe;
 }
-}   // namespace ns_Scaleform_Render_TreeCacheShapeLayer_GetShapeNodeData
 
 // @f4 0x1421e11f0
-namespace ns_Scaleform_Render_SortKey_GetType {
 // src: PC_PDB_2019 0x1421e11f0
 // SortKey::GetType: read the interface pointer stored at offset 0 of the key,
 // then return the 32-bit SortKeyType value kept at offset 8 of that interface.
@@ -1478,17 +1467,14 @@ extern "C" int Scaleform_Render_SortKey_GetType(void* pThis)
     void* pImpl = *(void**)pThis;
     return *(const int*)((const char*)pImpl + 8);
 }
-}   // namespace ns_Scaleform_Render_SortKey_GetType
 
 // @f4 0x1421e1200
-namespace ns_Scaleform_Render_OrigScale9ParentState_GetType_Static {
 // Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
 // a constant accessor returning 8.
 int Scaleform_Render_OrigScale9ParentState_GetType_Static()
 {
     return 8;
 }
-}   // namespace ns_Scaleform_Render_OrigScale9ParentState_GetType_Static
 
 // @f4 0x1421e1400
 namespace ns_Scaleform_Render_TreeCacheShape_HandleChanges {
@@ -1825,13 +1811,11 @@ void Scaleform_Render_TreeCacheMeshBase_HandleRemoveNode(Object* apArg1)
 }   // namespace ns_Scaleform_Render_TreeCacheMeshBase_HandleRemoveNode
 
 // @f4 0x1421e1690
-namespace ns_Scaleform_Render_TreeCacheNode_IsPatternChainValid {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_Render_TreeCacheNode_IsPatternChainValid()
 {
     return true;
 }
-}   // namespace ns_Scaleform_Render_TreeCacheNode_IsPatternChainValid
 
 // @f4 0x1421e16a0
 namespace ns_Scaleform_Render_NF_MaskNode_MapTo_PartOfMask {
@@ -2262,7 +2246,6 @@ int Scaleform_Render_BundleEntry_clearBundlePtr(Object* apArg1)
 }   // namespace ns_Scaleform_Render_BundleEntry_clearBundlePtr
 
 // @f4 0x1421e2a20
-namespace ns_Scaleform_Render_TreeCacheShapeLayer_propagate3DFlag {
 void Scaleform_Render_TreeCacheShapeLayer_updateSortKey();
 
 void Scaleform_Render_TreeCacheShapeLayer_propagate3DFlag(void)
@@ -2270,7 +2253,6 @@ void Scaleform_Render_TreeCacheShapeLayer_propagate3DFlag(void)
     Scaleform_Render_TreeCacheShapeLayer_updateSortKey();
     return;
 }
-}   // namespace ns_Scaleform_Render_TreeCacheShapeLayer_propagate3DFlag
 
 // @f4 0x1421e2a30
 namespace ns_Scaleform_Render_TreeCacheShapeLayer_propagateEdgeAA {
@@ -2807,7 +2789,6 @@ void TreeCacheShapeLayer::propagateScale9Flag(unsigned int partOfScale9)
 }   // namespace ns_Scaleform_Render_TreeCacheShapeLayer_propagateScale9Flag
 
 // @f4 0x1421e3230
-namespace ns_Scaleform_Render_TreeCacheShapeLayer_updateSortKeyGradientMorph {
 extern void Scaleform_Render_TreeCacheShapeLayer_updateSortKey(uint64_t);
 
 void Scaleform_Render_TreeCacheShapeLayer_updateSortKeyGradientMorph(int64_t self)
@@ -2828,7 +2809,6 @@ void Scaleform_Render_TreeCacheShapeLayer_updateSortKeyGradientMorph(int64_t sel
   Scaleform_Render_TreeCacheShapeLayer_updateSortKey((uint64_t)(self));
   return;
 }
-}   // namespace ns_Scaleform_Render_TreeCacheShapeLayer_updateSortKeyGradientMorph
 
 // @f4 0x142b1aed0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_TreeShape {

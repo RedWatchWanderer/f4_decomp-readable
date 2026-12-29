@@ -485,7 +485,6 @@ uint32_t BGSTESObjectREFRBindings_lambda_535f721e_operator_call(char* self, char
 }   // namespace ns_BGSTESObjectREFRBindings_lambda_535f721e_operator_call
 
 // @f4 0x1413fbf90
-namespace ns_BGSTESObjectREFRBindings_lambda_b3309bff_operator_call {
 struct BGSTESObjectREFRBindings_lambda_b3309bff_operator_call_A;
 struct BGSTESObjectREFRBindings_lambda_b3309bff_operator_call_B;
 bool ActorUtils_ShouldRedressForObject(BGSTESObjectREFRBindings_lambda_b3309bff_operator_call_A* a, BGSTESObjectREFRBindings_lambda_b3309bff_operator_call_B* b);
@@ -495,7 +494,6 @@ int32_t BGSTESObjectREFRBindings_lambda_b3309bff_operator_call(BGSTESObjectREFRB
 {
     return !ActorUtils_ShouldRedressForObject(**a, *b);
 }
-}   // namespace ns_BGSTESObjectREFRBindings_lambda_b3309bff_operator_call
 
 // @f4 0x1413fc6c0
 namespace ns_GameScript_AddItemFunctor_SaveImpl {
@@ -4811,14 +4809,12 @@ void GameScript_mem_ObjectReference_ApplyConveyorBelt(IVirtualMachine* apVM, uns
 }   // namespace ns_GameScript_mem_ObjectReference_ApplyConveyorBelt
 
 // @f4 0x1414036a0
-namespace ns_GameScript_mem_ObjectReference_ConveyorBeltOn {
 void BGSConveyorBelt_SetOn(void*, bool);
 
 void GameScript_mem_ObjectReference_ConveyorBeltOn(void*, void*, void* object, bool value)
 {
     BGSConveyorBelt_SetOn(object, value);
 }
-}   // namespace ns_GameScript_mem_ObjectReference_ConveyorBeltOn
 
 // @f4 0x1414036c0
 namespace ns_GameScript_mem_ObjectReference_IsConveyorBeltOn {
@@ -5390,7 +5386,6 @@ bool GameScript_latentMem_ObjectReference_ClearDestruction(VirtualMachine* machi
 }   // namespace ns_GameScript_latentMem_ObjectReference_ClearDestruction
 
 // @f4 0x141404090
-namespace ns_GameScript_mem_ObjectReference_ClearFromOldLocations {
 extern const char str_was_not_created_in_game_and_thus_cannot[];
 
 bool TESForm_IsCreated(void* object) throw();
@@ -5405,7 +5400,6 @@ void GameScript_mem_ObjectReference_ClearFromOldLocations(void* self, uint32_t i
         GameScript_LogFormError_TESForm(object, str_was_not_created_in_game_and_thus_cannot, self, id, 2);
     }
 }
-}   // namespace ns_GameScript_mem_ObjectReference_ClearFromOldLocations
 
 // @f4 0x141404100
 namespace ns_GameScript_mem_ObjectReference_CountActorsLinkedToMe {
@@ -6150,7 +6144,6 @@ namespace GameScript
 }   // namespace ns_GameScript_mem_ObjectReference_EnableLinkChain
 
 // @f4 0x141405740
-namespace ns_GameScript_mem_ObjectReference_EnableNoWait {
 void GameScript_EnableImpl(void*, uint8_t, uint32_t, void*, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -6158,7 +6151,6 @@ void GameScript_mem_ObjectReference_EnableNoWait(void* apVM, uint32_t auiStackID
 {
     GameScript_EnableImpl(apSelf, arg1, 0, apVM, auiStackID);
 }
-}   // namespace ns_GameScript_mem_ObjectReference_EnableNoWait
 
 // @f4 0x141405ab0
 namespace ns_BGSTESObjectREFRBindings_lambda_f0f57a00_operator_call {
@@ -7031,7 +7023,6 @@ void* GameScript_mem_ObjectReference_GetFactionOwner(void* unusedA, void* unused
 }   // namespace ns_GameScript_mem_ObjectReference_GetFactionOwner
 
 // @f4 0x141406a30
-namespace ns_BGSTESObjectREFRBindings_lambda_6569a06e_operator_call {
 char* ExtraDataList_GetOwner(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -7046,7 +7037,6 @@ void BGSTESObjectREFRBindings_lambda_6569a06e_operator_call(char* self, char* aE
         }
     }
 }
-}   // namespace ns_BGSTESObjectREFRBindings_lambda_6569a06e_operator_call
 
 // @f4 0x141406bb0
 namespace ns_GameScript_mem_ObjectReference_GetHeight {
@@ -7511,7 +7501,6 @@ ObjectReference* GameScript_mem_ObjectReference_GetNthLinkedRef(VirtualMachine* 
 }   // namespace ns_GameScript_mem_ObjectReference_GetNthLinkedRef
 
 // @f4 0x1414072f0
-namespace ns_GameScript_mem_ObjectReference_GetOpenState {
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void BGSOpenCloseForm_GetOpenState(void*, void*, void*);
@@ -7520,7 +7509,6 @@ void GameScript_mem_ObjectReference_GetOpenState(void* apArg1, void* apArg2, voi
 {
     BGSOpenCloseForm_GetOpenState(apArg3, apArg2, apArg3);
 }
-}   // namespace ns_GameScript_mem_ObjectReference_GetOpenState
 
 // @f4 0x141407300
 namespace ns_GameScript_mem_ObjectReference_GetPositionX {
@@ -8539,7 +8527,6 @@ void GameScript_mem_ObjectReference_IgnoreFriendlyHits(void* apVM, void* auiStac
 }   // namespace ns_GameScript_mem_ObjectReference_IgnoreFriendlyHits
 
 // @f4 0x141408b90
-namespace ns_GameScript_mem_ObjectReference_Is3DLoaded {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool GameScript_mem_ObjectReference_Is3DLoaded(char* apVM, char* auiStackID, char* apSelf)
 {
@@ -8552,7 +8539,6 @@ bool GameScript_mem_ObjectReference_Is3DLoaded(char* apVM, char* auiStackID, cha
     }
     return false;
 }
-}   // namespace ns_GameScript_mem_ObjectReference_Is3DLoaded
 
 // @f4 0x141408bc0
 namespace ns_GameScript_mem_ObjectReference_IsActivateChild {
@@ -8996,7 +8982,6 @@ bool GameScript_mem_ObjectReference_IsRefInTransitionCell(VirtualMachine* virtua
 }   // namespace ns_GameScript_mem_ObjectReference_IsRefInTransitionCell
 
 // @f4 0x141409330
-namespace ns_BGSTESObjectREFRBindings_lambda_c1995f41_operator_call {
 uint8_t TES_IsCellLoaded(char*, char*, uint32_t);
 uint8_t ModelLoader_IsFileQueuedForCell(char*, char*, uint32_t);
 uint8_t TESObjectCELL_HasLoadedCombinedObjects(char*);
@@ -9042,7 +9027,6 @@ uint32_t BGSTESObjectREFRBindings_lambda_c1995f41_operator_call(char* self, char
     *reinterpret_cast<uint8_t*>(value13) = 0;
     return 1;
 }
-}   // namespace ns_BGSTESObjectREFRBindings_lambda_c1995f41_operator_call
 
 // @f4 0x1414093e0
 namespace ns_GameScript_mem_ObjectReference_IsWithinBuildableArea {
@@ -11516,7 +11500,6 @@ void GameScript_mem_ObjectReference_SetHarvested(char* apVM, uint32_t auiStackID
 }   // namespace ns_GameScript_mem_ObjectReference_SetHarvested
 
 // @f4 0x14140f200
-namespace ns_GameScript_mem_ObjectReference_SetLockLevel {
 extern "C" void* TESObjectREFR_GetLock(void* self);
 extern "C" void* TESObjectREFR_AddLock(void* self);
 extern "C" void REFR_LOCK_SetLocked(void* self, int value);
@@ -11543,7 +11526,6 @@ extern "C" void GameScript_mem_ObjectReference_SetLockLevel(void* self, void* au
     void** vtbl = *reinterpret_cast<void***>(rbx);
     reinterpret_cast<void(*)(void*, uint8_t)>(vtbl[0x29])(rbx, 1);
 }
-}   // namespace ns_GameScript_mem_ObjectReference_SetLockLevel
 
 // @f4 0x14140f280
 namespace ns_GameScript_mem_ObjectReference_SetLocRefType {
@@ -12663,7 +12645,6 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetEditorLocation_
 }   // namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetEditorLocation_ObjectReference_GetEditorLocation
 
 // @f4 0x1414162a0
-namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetEncounterZone_ObjectReference_GetEncounterZone {
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void TESObjectREFR_GetEncounterZone(void*, void*, void*);
@@ -12672,7 +12653,6 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetEncounterZone_O
 {
     TESObjectREFR_GetEncounterZone(apArg3, apArg2, apArg3);
 }
-}   // namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetEncounterZone_ObjectReference_GetEncounterZone
 
 // @f4 0x1414162b0
 namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetInventoryValue_ObjectReference_GetInventoryValue {
@@ -12792,7 +12772,6 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_HasEffectKeyword_O
 }   // namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_HasEffectKeyword_ObjectReference_HasEffectKeyword
 
 // @f4 0x141416360
-namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_IsCreated_ObjectReference_IsCreated {
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void TESForm_IsCreated(void*, void*, void*);
@@ -12801,7 +12780,6 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_IsCreated_ObjectRe
 {
     TESForm_IsCreated(apArg3, apArg2, apArg3);
 }
-}   // namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_IsCreated_ObjectReference_IsCreated
 
 // @f4 0x141416370
 namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_IsDeleted_ObjectReference_IsDeleted {
@@ -13403,7 +13381,6 @@ bool BGSTESObjectREFRBindings_lambda_270e5ef0_operator_call(void*, void** handle
 }   // namespace ns_BGSTESObjectREFRBindings_lambda_270e5ef0_operator_call
 
 // @f4 0x141416e00
-namespace ns_BGSTESObjectREFRBindings_lambda_270e5ef0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -13412,7 +13389,6 @@ bool BGSTESObjectREFRBindings_lambda_270e5ef0_helper_func_cdecl(void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_BGSTESObjectREFRBindings_lambda_270e5ef0_helper_func_cdecl
 
 // @f4 0x141416e70
 namespace ns_BGSTESObjectREFRBindings_lambda_b62b0ff5_operator_call {
@@ -15802,7 +15778,6 @@ int BGSTESObjectREFRBindings_lambda_14b10196_operator_call(TESObjectREFRBindingC
 }   // namespace ns_BGSTESObjectREFRBindings_lambda_14b10196_operator_call
 
 // @f4 0x141419fb0
-namespace ns_BGSTESObjectREFRBindings_lambda_5dee284a_operator_call {
 void ExtraDataList_GetUniqueID(__int64, __int64, __int64);
 __int64 ExtraDataList_GetOwnerAsRef(__int64);
 
@@ -15829,7 +15804,6 @@ int BGSTESObjectREFRBindings_lambda_5dee284a_operator_call(__int64 self, __int64
     }
     return (int)result;
 }
-}   // namespace ns_BGSTESObjectREFRBindings_lambda_5dee284a_operator_call
 
 // @f4 0x14141a060
 namespace ns_BGSTESObjectREFRBindings_lambda_0ec14f25_operator_call {
@@ -20215,7 +20189,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_9b68ddba(ScriptMachine* m
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_9b68ddba
 
 // @f4 0x14141f240
-namespace ns_BSStorage_Read_float {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSStorage_Read_float(char* self, char* arkValue)
 {
@@ -20227,7 +20200,6 @@ void BSStorage_Read_float(char* self, char* arkValue)
         *reinterpret_cast<float*>(arkValue) = value3;
     }
 }
-}   // namespace ns_BSStorage_Read_float
 
 // @f4 0x14141f270
 namespace ns_GameScript_ReadExtraData_lambda_77ed0261 {
@@ -21552,7 +21524,6 @@ template BSScript::ArrayWrapper<BGSLocationRefType*>::ArrayWrapper(BSScript::IVi
 }   // namespace ns_BSScript_ArrayWrapper_BGSLocationRefType_ctor_IVirtualMachine
 
 // @f4 0x1414217b0
-namespace ns_BSScript_ArrayWrapper_BGSLocationRefType_ctor_BGSTESObjectREFRBindings {
 void BSScript_Variable_Assign(void*);
 
 void* BSScript_ArrayWrapper_BGSLocationRefType_ctor(void* apArg1)
@@ -21563,7 +21534,6 @@ void* BSScript_ArrayWrapper_BGSLocationRefType_ctor(void* apArg1)
     BSScript_Variable_Assign(apArg1);
     return apArg1;
 }
-}   // namespace ns_BSScript_ArrayWrapper_BGSLocationRefType_ctor_BGSTESObjectREFRBindings
 
 // @f4 0x1414217e0
 namespace ns_BSScript_ArrayWrapper_TESObjectREFR_ctor_IVirtualMachine {

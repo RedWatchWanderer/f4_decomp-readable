@@ -15776,11 +15776,9 @@ SettingT<INISettingCollection> bAnimateClothOnDead("bAnimateClothOnDead:Cloth", 
 }   // namespace ns_init_bAnimateClothOnDead
 
 // @f4 0x142aad480
-namespace ns_init_bAnimateClothOnDown {
 // src: PC_PDB_2019 0x142aad480: bAnimateClothOnDown. One definition, two functions: its dynamic initializer 0x142aad480 and its atexit
 // destructor 0x142be47b0.
 SettingT<INISettingCollection> bAnimateClothOnDown("bAnimateClothOnDown:Cloth", true);
-}   // namespace ns_init_bAnimateClothOnDown
 
 // @f4 0x142aad4e0
 namespace ns_init_bAnimateClothOnSitSleep {
@@ -15790,11 +15788,9 @@ SettingT<INISettingCollection> bAnimateClothOnSitSleep("bAnimateClothOnSitSleep:
 }   // namespace ns_init_bAnimateClothOnSitSleep
 
 // @f4 0x142aad540
-namespace ns_init_bAnimateClothOnSwim {
 // src: PC_PDB_2019 0x142aad540: bAnimateClothOnSwim. One definition, two functions: its dynamic initializer 0x142aad540 and its atexit
 // destructor 0x142be4830.
 SettingT<INISettingCollection> bAnimateClothOnSwim("bAnimateClothOnSwim:Cloth", true);
-}   // namespace ns_init_bAnimateClothOnSwim
 
 // @f4 0x142aad5a0
 namespace ns_init_bConstantlySwitchClothLOD {
@@ -15804,11 +15800,9 @@ SettingT<INISettingCollection> bConstantlySwitchClothLOD("bConstantlySwitchCloth
 }   // namespace ns_init_bConstantlySwitchClothLOD
 
 // @f4 0x142aad600
-namespace ns_init_bParallelAnimUpdateS {
 // src: PC_PDB_2019 0x142aad600: bParallelAnimUpdateS. One definition, two functions: its dynamic initializer 0x142aad600 and its atexit
 // destructor 0x142be48b0.
 SettingT<INISettingCollection> bParallelAnimUpdateS("bParallelAnimUpdate:General", false);
-}   // namespace ns_init_bParallelAnimUpdateS
 
 // @f4 0x142aad660
 namespace ns_init_bRunMiddleLowLevelProcess {
@@ -15818,11 +15812,9 @@ SettingT<INISettingCollection> bRunMiddleLowLevelProcess("bRunMiddleLowLevelProc
 }   // namespace ns_init_bRunMiddleLowLevelProcess
 
 // @f4 0x142aad6c0
-namespace ns_init_bSimulateClothDisable {
 // src: PC_PDB_2019 0x142aad6c0: bSimulateClothDisable. One definition, two functions: its dynamic initializer 0x142aad6c0 and its atexit
 // destructor 0x142be4930.
 SettingT<INISettingCollection> bSimulateClothDisable("bSimulateClothDisable:Cloth", false);
-}   // namespace ns_init_bSimulateClothDisable
 
 // @f4 0x142aadac0
 namespace ns_init_iLowProcessingMilliseconds {
@@ -15832,11 +15824,9 @@ SettingT<INISettingCollection> iLowProcessingMilliseconds("iLowProcessingMillise
 }   // namespace ns_init_iLowProcessingMilliseconds
 
 // @f4 0x142be4770
-namespace ns_atexit_bAnimateClothOnDead {
 // src: PC_PDB_2019 0x142aad420: bAnimateClothOnDead. One definition, two functions: its dynamic initializer 0x142aad420 and its atexit
 // destructor 0x142be4770.
 SettingT<INISettingCollection> bAnimateClothOnDead("bAnimateClothOnDead:Cloth", false);
-}   // namespace ns_atexit_bAnimateClothOnDead
 
 // @f4 0x142be47b0
 namespace ns_atexit_bAnimateClothOnDown {
@@ -15846,11 +15836,9 @@ SettingT<INISettingCollection> bAnimateClothOnDown("bAnimateClothOnDown:Cloth", 
 }   // namespace ns_atexit_bAnimateClothOnDown
 
 // @f4 0x142be47f0
-namespace ns_atexit_bAnimateClothOnSitSleep {
 // src: PC_PDB_2019 0x142aad4e0: bAnimateClothOnSitSleep. One definition, two functions: its dynamic initializer 0x142aad4e0 and its atexit
 // destructor 0x142be47f0.
 SettingT<INISettingCollection> bAnimateClothOnSitSleep("bAnimateClothOnSitSleep:Cloth", true);
-}   // namespace ns_atexit_bAnimateClothOnSitSleep
 
 // @f4 0x142be4830
 namespace ns_atexit_bAnimateClothOnSwim {
@@ -15860,11 +15848,9 @@ SettingT<INISettingCollection> bAnimateClothOnSwim("bAnimateClothOnSwim:Cloth", 
 }   // namespace ns_atexit_bAnimateClothOnSwim
 
 // @f4 0x142be4870
-namespace ns_atexit_bConstantlySwitchClothLOD {
 // src: PC_PDB_2019 0x142aad5a0: bConstantlySwitchClothLOD. One definition, two functions: its dynamic initializer 0x142aad5a0 and its atexit
 // destructor 0x142be4870.
 SettingT<INISettingCollection> bConstantlySwitchClothLOD("bConstantlySwitchClothLOD:Cloth", false);
-}   // namespace ns_atexit_bConstantlySwitchClothLOD
 
 // @f4 0x142be48b0
 namespace ns_atexit_bParallelAnimUpdateS {
@@ -15874,11 +15860,9 @@ SettingT<INISettingCollection> bParallelAnimUpdateS("bParallelAnimUpdate:General
 }   // namespace ns_atexit_bParallelAnimUpdateS
 
 // @f4 0x142be48f0
-namespace ns_atexit_bRunMiddleLowLevelProcess {
 // src: PC_PDB_2019 0x142aad660: bRunMiddleLowLevelProcess. One definition, two functions: its dynamic initializer 0x142aad660 and its atexit
 // destructor 0x142be48f0.
 SettingT<INISettingCollection> bRunMiddleLowLevelProcess("bRunMiddleLowLevelProcess:General", true);
-}   // namespace ns_atexit_bRunMiddleLowLevelProcess
 
 // @f4 0x142be4930
 namespace ns_atexit_bSimulateClothDisable {
@@ -15888,11 +15872,9 @@ SettingT<INISettingCollection> bSimulateClothDisable("bSimulateClothDisable:Clot
 }   // namespace ns_atexit_bSimulateClothDisable
 
 // @f4 0x142be4a30
-namespace ns_atexit_fProcessListsUpdateHighFrameRate {
 // src: PC_PDB_2019 0x142aad8c0: fProcessListsUpdateHighFrameRate. One definition, two functions: its dynamic initializer 0x142aad8c0 and its atexit
 // destructor 0x142be4a30.
 SettingT<INISettingCollection> fProcessListsUpdateHighFrameRate("fProcessListsUpdateHighFrameRate:General", 30.0f);
-}   // namespace ns_atexit_fProcessListsUpdateHighFrameRate
 
 // @f4 0x142be4a70
 namespace ns_atexit_fProcessListsUpdateLowFrameRate {
@@ -15902,11 +15884,9 @@ SettingT<INISettingCollection> fProcessListsUpdateLowFrameRate("fProcessListsUpd
 }   // namespace ns_atexit_fProcessListsUpdateLowFrameRate
 
 // @f4 0x142be4ab0
-namespace ns_atexit_fProcessListsUpdateTimeMax {
 // src: PC_PDB_2019 0x142aad9a0: fProcessListsUpdateTimeMax. One definition, two functions: its dynamic initializer 0x142aad9a0 and its atexit
 // destructor 0x142be4ab0.
 SettingT<INISettingCollection> fProcessListsUpdateTimeMax("fProcessListsUpdateTimeMax:General", 2.0f);
-}   // namespace ns_atexit_fProcessListsUpdateTimeMax
 
 // @f4 0x142be4af0
 namespace ns_atexit_fProcessListsUpdateTimeMin {
@@ -15916,8 +15896,6 @@ SettingT<INISettingCollection> fProcessListsUpdateTimeMin("fProcessListsUpdateTi
 }   // namespace ns_atexit_fProcessListsUpdateTimeMin
 
 // @f4 0x142be4b30
-namespace ns_atexit_iLowProcessingMilliseconds {
 // src: PC_PDB_2019 0x142aadac0: iLowProcessingMilliseconds. One definition, two functions: its dynamic initializer 0x142aadac0 and its atexit
 // destructor 0x142be4b30.
 SettingT<INISettingCollection> iLowProcessingMilliseconds("iLowProcessingMilliseconds:General", 2);
-}   // namespace ns_atexit_iLowProcessingMilliseconds

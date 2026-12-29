@@ -58,7 +58,6 @@ NiObject* NiPSysFieldMagnitudeCtlr_CreateClone(NiPSysFieldMagnitudeCtlr* self, N
 }   // namespace ns_NiPSysFieldMagnitudeCtlr_CreateClone
 
 // @f4 0x141c720d0
-namespace ns_NiPSysFieldMagnitudeCtlr_LoadBinary {
 void NiPSysModifierFloatCtlr_LoadBinary();
 
 void NiPSysFieldMagnitudeCtlr_LoadBinary(void)
@@ -66,10 +65,8 @@ void NiPSysFieldMagnitudeCtlr_LoadBinary(void)
     NiPSysModifierFloatCtlr_LoadBinary();
     return;
 }
-}   // namespace ns_NiPSysFieldMagnitudeCtlr_LoadBinary
 
 // @f4 0x141c720e0
-namespace ns_NiPSysFieldMagnitudeCtlr_LinkObject {
 void NiPSysModifierFloatCtlr_LinkObject();
 
 void NiPSysFieldMagnitudeCtlr_LinkObject(void)
@@ -77,10 +74,8 @@ void NiPSysFieldMagnitudeCtlr_LinkObject(void)
     NiPSysModifierFloatCtlr_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysFieldMagnitudeCtlr_LinkObject
 
 // @f4 0x141c720f0
-namespace ns_NiPSysFieldMagnitudeCtlr_RegisterStreamables {
 void NiPSysModifierFloatCtlr_RegisterStreamables();
 
 void NiPSysFieldMagnitudeCtlr_RegisterStreamables(void)
@@ -88,10 +83,8 @@ void NiPSysFieldMagnitudeCtlr_RegisterStreamables(void)
     NiPSysModifierFloatCtlr_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysFieldMagnitudeCtlr_RegisterStreamables
 
 // @f4 0x141c72100
-namespace ns_NiPSysFieldMagnitudeCtlr_SaveBinary {
 void NiPSysModifierFloatCtlr_SaveBinary();
 
 void NiPSysFieldMagnitudeCtlr_SaveBinary(void)
@@ -99,10 +92,8 @@ void NiPSysFieldMagnitudeCtlr_SaveBinary(void)
     NiPSysModifierFloatCtlr_SaveBinary();
     return;
 }
-}   // namespace ns_NiPSysFieldMagnitudeCtlr_SaveBinary
 
 // @f4 0x141c72110
-namespace ns_NiPSysFieldMagnitudeCtlr_IsEqual {
 void NiPSysModifierFloatCtlr_IsEqual();
 
 void NiPSysFieldMagnitudeCtlr_IsEqual(void)
@@ -110,7 +101,6 @@ void NiPSysFieldMagnitudeCtlr_IsEqual(void)
     NiPSysModifierFloatCtlr_IsEqual();
     return;
 }
-}   // namespace ns_NiPSysFieldMagnitudeCtlr_IsEqual
 
 // @f4 0x141c721d0
 namespace ns_NiPSysFieldMagnitudeCtlr_ctor_char {
@@ -135,7 +125,6 @@ CombatInventoryItem* CombatInventoryItem::NiPSysFieldMagnitudeCtlr_ctor_char()
 }   // namespace ns_NiPSysFieldMagnitudeCtlr_ctor_char
 
 // @f4 0x141c72200
-namespace ns_NiPSysFieldMagnitudeCtlr_ctor {
 extern const char NiPSysFieldMagnitudeCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 
@@ -145,7 +134,6 @@ DispatchObject* NiPSysFieldMagnitudeCtlr_ctor(DispatchObject* self)
     self->dispatch = NiPSysFieldMagnitudeCtlr_vftable;
     return self;
 }
-}   // namespace ns_NiPSysFieldMagnitudeCtlr_ctor
 
 // @f4 0x141c72230
 namespace ns_NiPSysFieldMagnitudeCtlr_InterpTargetIsCorrectType {
@@ -265,7 +253,6 @@ void Object::NiPSysFieldMagnitudeCtlr_SetTargetFloatValue(float a_value)
 }   // namespace ns_NiPSysFieldMagnitudeCtlr_SetTargetFloatValue
 
 // @f4 0x141c722f0
-namespace ns_CreateNS_NiPSysFieldMagnitudeCtlr_Create {
 void NiPSysFieldMagnitudeCtlr_CreateObject();
 
 void CreateNS_NiPSysFieldMagnitudeCtlr_Create(void)
@@ -273,10 +260,8 @@ void CreateNS_NiPSysFieldMagnitudeCtlr_Create(void)
     NiPSysFieldMagnitudeCtlr_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysFieldMagnitudeCtlr_Create
 
 // @f4 0x141c72300
-namespace ns_NiPSysFieldMagnitudeCtlr_dtor {
 void NiPSysModifierCtlr_dtor();
 
 void NiPSysFieldMagnitudeCtlr_dtor(void)
@@ -284,10 +269,8 @@ void NiPSysFieldMagnitudeCtlr_dtor(void)
     NiPSysModifierCtlr_dtor();
     return;
 }
-}   // namespace ns_NiPSysFieldMagnitudeCtlr_dtor
 
 // @f4 0x141c72310
-namespace ns_NiPSysFieldMagnitudeCtlr_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -307,7 +290,6 @@ void* NiPSysFieldMagnitudeCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysFieldMagnitudeCtlr_scalar_deleting_dtor
 
 // @f4 0x141c72380
 namespace ns_NiPSysFieldMagnitudeCtlr_GetRTTI {
@@ -345,7 +327,6 @@ void NiPSysFieldModifier_SetMagnitude(ObjectWithFloat38 *object, float value) {
 }   // namespace ns_NiPSysFieldModifier_SetMagnitude
 
 // @f4 0x142af3630
-namespace ns_init_NiPSysFieldMagnitudeCtlr_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysFieldMagnitudeCtlr_ms_RTTI;
@@ -357,4 +338,3 @@ void init_NiPSysFieldMagnitudeCtlr_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysFieldMagnitudeCtlr_ms_RTTI, "NiPSysFieldMagnitudeCtlr", &NiPSysModifierFloatCtlr_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysFieldMagnitudeCtlr_ms_RTTI

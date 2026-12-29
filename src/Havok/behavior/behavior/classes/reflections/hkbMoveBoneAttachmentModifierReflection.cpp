@@ -6,7 +6,6 @@
 #include "shared/hkTypeInfo.h"
 
 // @f4 0x141de5a00
-namespace ns_finishLoadedObjecthkbMoveBoneAttachmentModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbMoveBoneAttachmentModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -16,7 +15,6 @@ void finishLoadedObjecthkbMoveBoneAttachmentModifier(void* apThis)
 	if (apThis)
 		hkbMoveBoneAttachmentModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbMoveBoneAttachmentModifier
 
 // @f4 0x141de5a20
 namespace ns_cleanupLoadedObjecthkbMoveBoneAttachmentModifier {
@@ -63,7 +61,6 @@ void* getVtablehkbMoveBoneAttachmentModifier()
 }   // namespace ns_getVtablehkbMoveBoneAttachmentModifier
 
 // @f4 0x142afe080
-namespace ns_init_hkbMoveBoneAttachmentModifierClass {
 extern unsigned char hkbMoveBoneAttachmentModifierClass_Members[];
 extern unsigned char hkbMoveBoneAttachmentModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -75,10 +72,8 @@ void init_hkbMoveBoneAttachmentModifierClass()
 {
     hkClass_ctor(hkbMoveBoneAttachmentModifierClass, "hkbMoveBoneAttachmentModifier", hkbModifierClass, 112, 0, 0, 0, 0, hkbMoveBoneAttachmentModifierClass_Members, 3, hkbMoveBoneAttachmentModifier_Default, 0, 0, 0);
 }
-}   // namespace ns_init_hkbMoveBoneAttachmentModifierClass
 
 // @f4 0x142afe0f0
-namespace ns_init_hkbMoveBoneAttachmentModifierTypeInfo {
 extern hkTypeInfo hkbMoveBoneAttachmentModifierTypeInfo;
 const void* getVtablehkbMoveBoneAttachmentModifier();
 void finishLoadedObjecthkbMoveBoneAttachmentModifier(void* object, int finishing);
@@ -95,4 +90,3 @@ void InitTypeInfo_hkbMoveBoneAttachmentModifier()
     hkbMoveBoneAttachmentModifierTypeInfo.vtable = vtable;
     hkbMoveBoneAttachmentModifierTypeInfo.size = 0x70;
 }
-}   // namespace ns_init_hkbMoveBoneAttachmentModifierTypeInfo

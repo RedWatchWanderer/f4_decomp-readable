@@ -268,13 +268,11 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_BSPointerHand
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_BSPointerHandle_Actor
 
 // @f4 0x14103ba30
-namespace ns_CombatBlackboardMember_GetObjectSize_Actor {
 // Returns the fixed value 0x30; what the value means is not known yet.
 int CombatBlackboardMember_GetObjectSize_Actor()
 {
     return 0x30;
 }
-}   // namespace ns_CombatBlackboardMember_GetObjectSize_Actor
 
 // @f4 0x14103ba40
 namespace ns_BSTScatterTableKernel_GetOccupied_BSPointerHandle_Actor {
@@ -564,12 +562,10 @@ void* BSTObjectArena_PageEnd_BSTTuple3(void* self) { return (char*)self + 0x600;
 }   // namespace ns_BSTObjectArena_PageEnd_BSTTuple3
 
 // @f4 0x14103bd10
-namespace ns_BSTObjectArena_PageEnd_Actor {
 void* BSTObjectArena_PageEnd_Actor(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x200);
 }
-}   // namespace ns_BSTObjectArena_PageEnd_Actor
 
 // @f4 0x14103bd20
 namespace ns_BSTObjectArena_PageEndT_BSTTuple3 {
@@ -1642,7 +1638,6 @@ CursorPair CursorRange::BSTObjectArena_begin_Actor() {
 }   // namespace ns_BSTObjectArena_begin_CombatMember
 
 // @f4 0x142ab8d00
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatGroup {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatGroup();
 int atexit_atonexit(void (*callback)());
@@ -1659,7 +1654,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatGroup);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatGroup
 
 // @f4 0x142ab8d30
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatGroup {
@@ -1745,7 +1739,6 @@ extern "C" uint32_t init_CombatEventT_CombatGroupMergedEvent_uiEventID()
 }   // namespace ns_init_CombatEventT_CombatGroupMergedEvent_uiEventID
 
 // @f4 0x142ab8dc0
-namespace ns_init_CombatGroupMemberKilledSetKey {
 extern char str_CombatGroupMemberKilledSet;
 
 extern KeyObject CombatGroupMemberKilledSetKey;
@@ -1769,7 +1762,6 @@ int init_CombatGroupMemberKilledSetKey() {
     etMemContextS = saved;
     return atexit_atonexit(atexit_CombatGroupMemberKilledSetKey);
 }
-}   // namespace ns_init_CombatGroupMemberKilledSetKey
 
 // @f4 0x142ab8e40
 namespace ns_init_DEG_15_CombatGroup {
@@ -1853,7 +1845,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatGroup()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatGroup
 
 // @f4 0x142ab8f10
-namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatGroup {
 extern float DEG_15_CombatGroup;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatGroup;
 
@@ -1861,7 +1852,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 {
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatGroup = DEG_15_CombatGroup;
 }
-}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatGroup
 
 // @f4 0x142ab8f30
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatGroup {
@@ -1962,13 +1952,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatGroup
 
 // @f4 0x142bea4b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatGroup {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatGroup()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatGroup
 
 // @f4 0x142bea4c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatGroup {

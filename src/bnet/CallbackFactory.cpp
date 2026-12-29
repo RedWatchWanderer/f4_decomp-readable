@@ -1985,7 +1985,6 @@ CallbackPtr bnet_CallbackFactory_Create_CallbackBind_Callback_uint64(const Uploa
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_uint64
 
 // @f4 0x1426155a0
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_uint64_2 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_uint64_2(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_uint64_ChunkedUploadFlow(void* self, void* value);
 
@@ -1995,7 +1994,6 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_uint64_2(void* self, voi
     bnet_impl_UniquePtrFactory_Create_uint64_ChunkedUploadFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_uint64_2
 
 // @f4 0x142618e20
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_3 {
@@ -2079,7 +2077,6 @@ CallbackHandle bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_3(cons
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_3
 
 // @f4 0x142618ee0
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_4 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_4(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_bnet_std_DownloadFlow(void* self, void* value);
 
@@ -2089,10 +2086,8 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_4(void* self, v
     bnet_impl_UniquePtrFactory_Create_bnet_std_DownloadFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_4
 
 // @f4 0x142618f40
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_CdpFileInfoResult(void* self, void* value);
 
@@ -2102,10 +2097,8 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr(void* self, vo
     bnet_impl_UniquePtrFactory_Create_CdpFileInfoResult(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr
 
 // @f4 0x142618f70
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_2 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_2(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_CdpFileInfoResult(void* self, void* value);
 
@@ -2115,10 +2108,8 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_2(void* self, 
     bnet_impl_UniquePtrFactory_Create_CdpFileInfoResult(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_2
 
 // @f4 0x142618fd0
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_3 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_3(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_CdpKeyResult(void* self, void* value);
 
@@ -2128,10 +2119,8 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_3(void* self, 
     bnet_impl_UniquePtrFactory_Create_CdpKeyResult(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_3
 
 // @f4 0x142619000
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_4 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_4(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_CdpKeyResult(void* self, void* value);
 
@@ -2141,10 +2130,8 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_4(void* self, 
     bnet_impl_UniquePtrFactory_Create_CdpKeyResult(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_4
 
 // @f4 0x142619060
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_5 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_5(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_FileChunk_DownloadFlow(void* self, void* value);
 
@@ -2154,10 +2141,8 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_5(void* self, 
     bnet_impl_UniquePtrFactory_Create_FileChunk_DownloadFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_5
 
 // @f4 0x142619090
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_6 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_6(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_FileChunk_DownloadFlow(void* self, void* value);
 
@@ -2167,7 +2152,6 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_6(void* self, 
     bnet_impl_UniquePtrFactory_Create_FileChunk_DownloadFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_6
 
 // @f4 0x142649be0
 namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_SessionAuthResult_3 {
@@ -2362,7 +2346,6 @@ CallbackHandle bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_5(cons
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_5
 
 // @f4 0x14264d110
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_6 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_6(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_bnet_std_ListLegalDocumentsFlow(void* self, void* value);
 
@@ -2372,10 +2355,8 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_6(void* self, v
     bnet_impl_UniquePtrFactory_Create_bnet_std_ListLegalDocumentsFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_6
 
 // @f4 0x14264d170
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_7 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_7(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_LegalDocument_ListLegalDocumentsFlow(void* self, void* value);
 
@@ -2385,10 +2366,8 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_7(void* self, 
     bnet_impl_UniquePtrFactory_Create_LegalDocument_ListLegalDocumentsFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_7
 
 // @f4 0x14264d1a0
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_8 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_8(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_LegalDocument_ListLegalDocumentsFlow(void* self, void* value);
 
@@ -2398,10 +2377,8 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_8(void* self, 
     bnet_impl_UniquePtrFactory_Create_LegalDocument_ListLegalDocumentsFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_8
 
 // @f4 0x1426512d0
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_9 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_9(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_LegalDocument_AccountQuickCreateFlow(void* self, void* value);
 
@@ -2411,10 +2388,8 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_9(void* self, 
     bnet_impl_UniquePtrFactory_Create_LegalDocument_AccountQuickCreateFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_9
 
 // @f4 0x142651300
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_10 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_10(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_LegalDocument_AccountQuickCreateFlow(void* self, void* value);
 
@@ -2424,10 +2399,8 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_10(void* self,
     bnet_impl_UniquePtrFactory_Create_LegalDocument_AccountQuickCreateFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_10
 
 // @f4 0x142651360
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_11 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_11(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_BeamUserData(void* self, void* value);
 
@@ -2437,10 +2410,8 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_11(void* self,
     bnet_impl_UniquePtrFactory_Create_BeamUserData(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_11
 
 // @f4 0x142651390
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_12 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_12(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_BeamUserData(void* self, void* value);
 
@@ -2450,7 +2421,6 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_12(void* self,
     bnet_impl_UniquePtrFactory_Create_BeamUserData(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_12
 
 // @f4 0x142653c60
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult {
@@ -2703,7 +2673,6 @@ SharedPtr Create(const BindT& src)
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_6
 
 // @f4 0x142656540
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_13 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_13(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_BeamAuthResult_UserCredentialsAuthenticationFlow(void* self, void* value);
 
@@ -2713,10 +2682,8 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_13(void* self,
     bnet_impl_UniquePtrFactory_Create_BeamAuthResult_UserCredentialsAuthenticationFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_13
 
 // @f4 0x142656570
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_14 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_14(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_BeamAuthResult_UserCredentialsAuthenticationFlow(void* self, void* value);
 
@@ -2726,7 +2693,6 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_14(void* self,
     bnet_impl_UniquePtrFactory_Create_BeamAuthResult_UserCredentialsAuthenticationFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_14
 
 // @f4 0x1426565d0
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_7 {
@@ -2897,7 +2863,6 @@ CallbackHandle bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_7(cons
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_7
 
 // @f4 0x142657f70
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_8 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_8(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_bnet_std_ExternalAuthenticationFlow(void* self, void* value);
 
@@ -2907,10 +2872,8 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_8(void* self, v
     bnet_impl_UniquePtrFactory_Create_bnet_std_ExternalAuthenticationFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_8
 
 // @f4 0x142657fd0
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_15 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_15(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_BeamAuthResult_ExternalAuthenticationFlow(void* self, void* value);
 
@@ -2920,10 +2883,8 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_15(void* self,
     bnet_impl_UniquePtrFactory_Create_BeamAuthResult_ExternalAuthenticationFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_15
 
 // @f4 0x142658000
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_16 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_16(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_BeamAuthResult_ExternalAuthenticationFlow(void* self, void* value);
 
@@ -2933,7 +2894,6 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_16(void* self,
     bnet_impl_UniquePtrFactory_Create_BeamAuthResult_ExternalAuthenticationFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_16
 
 // @f4 0x142658060
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_9 {
@@ -3213,7 +3173,6 @@ namespace bnet
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_9
 
 // @f4 0x14265ad60
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_10 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_10(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_bnet_std_UnlinkAccountFlow(void* self, void* value);
 
@@ -3223,10 +3182,8 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_10(void* self, 
     bnet_impl_UniquePtrFactory_Create_bnet_std_UnlinkAccountFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_10
 
 // @f4 0x14265adc0
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_17 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_17(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_UpgradeTokenResult(void* self, void* value);
 
@@ -3236,10 +3193,8 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_17(void* self,
     bnet_impl_UniquePtrFactory_Create_UpgradeTokenResult(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_17
 
 // @f4 0x14265adf0
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_18 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_18(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_UpgradeTokenResult(void* self, void* value);
 
@@ -3249,7 +3204,6 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_18(void* self,
     bnet_impl_UniquePtrFactory_Create_UpgradeTokenResult(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_18
 
 // @f4 0x142661040
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_19 {
@@ -3272,7 +3226,6 @@ Value::Value(void* first, void* second, void* third)
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_19
 
 // @f4 0x142661070
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_20 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_20(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_ExternalAccountInfo(void* self, void* value);
 
@@ -3282,7 +3235,6 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_20(void* self,
     bnet_impl_UniquePtrFactory_Create_ExternalAccountInfo(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_20
 
 // @f4 0x1426686d0
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_13 {
@@ -3533,7 +3485,6 @@ SharedPtr Create(const BindT& src)
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_18
 
 // @f4 0x14266a680
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_21 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_21(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow(void* self, void* value);
 
@@ -3543,10 +3494,8 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_21(void* self,
     bnet_impl_UniquePtrFactory_Create_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_21
 
 // @f4 0x14266a6b0
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_22 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_22(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow(void* self, void* value);
 
@@ -3556,7 +3505,6 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_22(void* self,
     bnet_impl_UniquePtrFactory_Create_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_22
 
 // @f4 0x14266a710
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_19 {
@@ -3727,7 +3675,6 @@ CallbackHandle bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_11(con
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_11
 
 // @f4 0x14266bb20
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_12 {
 struct HttpResponseCallback;
 struct CallbackHandle;
 struct CallbackStorage;
@@ -3746,10 +3693,8 @@ CallbackHandle* bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_12(Ca
     bnet_impl_UniquePtrFactory_Create_bnet_std_GameAccountExternalAuthenticationFlow(handle, callback);
     return handle;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_12
 
 // @f4 0x14266bb80
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_21 {
 // src: Reasoned allocator interface forwarding the caller's allocation context.
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t size, const void* source, void* allocationContext, void* allocationTag, unsigned flags);
 extern void* bnet_CallbackBind_ctor_GameAccountExternalAuthenticationFlow(void* storage, const void* source);
@@ -3765,7 +3710,6 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_21(voi
     bnet_impl_UniquePtrFactory_Create_SessionAuthResult_GameAccountExternalAuthenticationFlow(destination, value);
     return destination;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_21
 
 // @f4 0x14266bbe0
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_22 {
@@ -4143,7 +4087,6 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_13(void* self, 
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_13
 
 // @f4 0x14266f0a0
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_14 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_14(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_NewGameSessionFlow(void* self, void* value);
 
@@ -4153,7 +4096,6 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_14(void* self, 
     bnet_impl_UniquePtrFactory_Create_NewGameSessionFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_14
 
 // @f4 0x142686b00
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_15 {
@@ -4237,7 +4179,6 @@ CallbackHandle bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_15(con
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_15
 
 // @f4 0x142686bc0
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_16 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_16(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_bnet_std_UgcMtxPurchaseFlow(void* self, void* value);
 
@@ -4247,10 +4188,8 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_16(void* self, 
     bnet_impl_UniquePtrFactory_Create_bnet_std_UgcMtxPurchaseFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_16
 
 // @f4 0x142686c20
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_23 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_23(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_PurchaseResult_UgcMtxPurchaseFlow(void* self, void* value);
 
@@ -4260,10 +4199,8 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_23(void* self,
     bnet_impl_UniquePtrFactory_Create_PurchaseResult_UgcMtxPurchaseFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_23
 
 // @f4 0x142686c50
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_24 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_24(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_PurchaseResult_UgcMtxPurchaseFlow(void* self, void* value);
 
@@ -4273,7 +4210,6 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_24(void* self,
     bnet_impl_UniquePtrFactory_Create_PurchaseResult_UgcMtxPurchaseFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_24
 
 // @f4 0x1426ba590
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_25 {
@@ -4362,7 +4298,6 @@ bnet::UniquePtr<CallbackType> bnet_CallbackFactory_Create_CallbackBind_Callback_
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_25
 
 // @f4 0x1426ba650
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_26 {
 void* bnet_impl_Memory_New_FileChunk_LegalDocument(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_FileChunk_LegalDocument(void* self, void* value);
 
@@ -4372,10 +4307,8 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_26(void* self,
     bnet_impl_UniquePtrFactory_Create_FileChunk_LegalDocument(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_26
 
 // @f4 0x1426bca20
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_FixedString {
 void* bnet_impl_Memory_New_40_AuthenticationFlow(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_40_AuthenticationFlow(void* self, void* value);
 
@@ -4385,7 +4318,6 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_FixedString(void* self, 
     bnet_impl_UniquePtrFactory_Create_40_AuthenticationFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_FixedString
 
 // @f4 0x1426bca50
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_FixedString_2 {
@@ -4442,7 +4374,6 @@ SharedPtr Create(const BindT& src)
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_FixedString_2
 
 // @f4 0x1426bcb30
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_27 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_25(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_LegalDocument_AuthenticationFlow(void* self, void* value);
 
@@ -4452,10 +4383,8 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_27(void* self,
     bnet_impl_UniquePtrFactory_Create_LegalDocument_AuthenticationFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_27
 
 // @f4 0x1426bcb60
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_28 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_26(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_LegalDocument_AuthenticationFlow(void* self, void* value);
 
@@ -4465,10 +4394,8 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_28(void* self,
     bnet_impl_UniquePtrFactory_Create_LegalDocument_AuthenticationFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_28
 
 // @f4 0x1426bcbc0
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_29 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_27(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_CdpAuthenticationResult(void* self, void* value);
 
@@ -4478,10 +4405,8 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_29(void* self,
     bnet_impl_UniquePtrFactory_Create_CdpAuthenticationResult(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_29
 
 // @f4 0x1426bcbf0
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_30 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_28(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_CdpAuthenticationResult(void* self, void* value);
 
@@ -4491,7 +4416,6 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_30(void* self,
     bnet_impl_UniquePtrFactory_Create_CdpAuthenticationResult(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_30
 
 // @f4 0x1426bcc50
 namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_23 {

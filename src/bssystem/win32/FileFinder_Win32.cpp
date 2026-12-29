@@ -18,13 +18,11 @@ bool FileFinder_SearchCWD(void* unused, unsigned int flags)
 }   // namespace ns_FileFinder_SearchCWD
 
 // @f4 0x141b67ca0
-namespace ns_FileFinder_SearchAlternateSubdirectories {
 // src: reasoned; true when bit 2 of the flags is clear. Name unknown.
 bool FileFinder_SearchAlternateSubdirectories(void* unused, unsigned int flags)
 {
     return !((flags >> 2) & 1);
 }
-}   // namespace ns_FileFinder_SearchAlternateSubdirectories
 
 // @f4 0x141b67ea0
 namespace ns_FileFinder_PlatformFindSingleFile {
@@ -81,7 +79,6 @@ bool FileFinder_PlatformGetFileTime(const char* path, FileTime* lastWriteTime)
 }   // namespace ns_FileFinder_PlatformGetFileTime
 
 // @f4 0x141b67f40
-namespace ns_adler32 {
 /* adler32.c -- compute the Adler-32 checksum of a data stream
  * Copyright (C) 1995-2011, 2016 Mark Adler
  * For conditions of distribution and use, see copyright notice in zlib.h.
@@ -184,7 +181,6 @@ unsigned long adler32_2(unsigned long adler, const unsigned char* buf, unsigned 
     /* return recombined sums */
     return adler | (sum2 << 16);
 }
-}   // namespace ns_adler32
 
 // @f4 0x141b68220
 namespace ns_adler32_combine {
@@ -3763,7 +3759,6 @@ local uLong crc32_combine_(uLong crc1, uLong crc2, z_off64_t len2)
 #pragma pop_macro("zmemzero")
 
 // @f4 0x141b686b0
-namespace ns_crc32_combine {
 void crc32_combine_3(void* a, void* b, int64_t value);
 
 // Forwards with the value widened.
@@ -3771,7 +3766,6 @@ void crc32_combine_2(void* a, void* b, int32_t value)
 {
     crc32_combine_3(a, b, value);
 }
-}   // namespace ns_crc32_combine
 
 // @f4 0x141b686d0
 #pragma push_macro("Assert")

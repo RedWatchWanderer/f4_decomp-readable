@@ -899,7 +899,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreat
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack
 
 // @f4 0x140010530
-namespace ns_AutoRegisterCreator_ctor_BGSProcedureHeadtrack {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureHeadtrack, IProcedure>,
 // BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureHeadtrack;
@@ -922,7 +921,6 @@ const void** AutoRegisterCreator_BGSProcedureHeadtrack(const void** creator, con
     *creator = &AutoRegisterCreator_vftable_BGSProcedureHeadtrack;
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureHeadtrack
 
 // @f4 0x140010580
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureHeadtrack {
@@ -2264,13 +2262,11 @@ void BGSProcedureBase_ParameterArray_ParameterArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_Clear_BGSProcedureBase
 
 // @f4 0x140011780
-namespace ns_IProcedure_Compare {
 // Always true (a trivial override).
 bool IProcedure_Compare()
 {
     return true;
 }
-}   // namespace ns_IProcedure_Compare
 
 // @f4 0x140011790
 namespace ns_BSTScatterTableKernel_ConstructEntry_IProcedure {
@@ -3102,12 +3098,10 @@ void IProcedure_InitExecState()
 }   // namespace ns_IProcedure_InitExecState
 
 // @f4 0x140011e60
-namespace ns_IProcedureTreeExecState_InitLoadGame {
 // Does nothing (an empty override or callback).
 void IProcedureTreeExecState_InitLoadGame()
 {
 }
-}   // namespace ns_IProcedureTreeExecState_InitLoadGame
 
 // @f4 0x140011e70
 namespace ns_BSTScatterTableKernel_InitializeTable_IProcedure {
@@ -3587,7 +3581,6 @@ void* BGSPackageDataBool_QTypeS()
 }   // namespace ns_BGSPackageDataBool_QTypeS
 
 // @f4 0x140012330
-namespace ns_IAITarget_QTypeS {
 extern int IAITarget_QTypeS_local_static_guard;
 extern unsigned char IAITarget_QTypeS_str[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -3604,7 +3597,6 @@ void* IAITarget_QTypeS()
     }
     return IAITarget_QTypeS_str;
 }
-}   // namespace ns_IAITarget_QTypeS
 
 // @f4 0x1400123d0
 namespace ns_BSTArrayAllocatorFunctor_BSScrapArrayAllocator_Reallocate {
@@ -4144,7 +4136,6 @@ void init_BGSProcedureTyped_ProcedureTypeName_kProcedureHeadtrackParamTypes_BGSP
 }   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureHeadtrackParamTypes_BGSProcedureHeadtrack
 
 // @f4 0x1429a0270
-namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureHeadtrack {
 void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
 void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureHeadtrack();
@@ -4156,7 +4147,6 @@ void init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeNam
     BSFixedString_ctor(&BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName);
     atexit_atonexit(atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureHeadtrack);
 }
-}   // namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureHeadtrack
 
 // @f4 0x1429a0290
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureHeadtrackExecState_BGSProcedureHeadtrack {
@@ -4366,7 +4356,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcedureHeadtrack()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcedureHeadtrack
 
 // @f4 0x1429a0460
-namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureHeadtrack {
 extern float DEG_15_BGSProcedureHeadtrack;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureHeadtrack;
 
@@ -4374,7 +4363,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 {
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureHeadtrack = DEG_15_BGSProcedureHeadtrack;
 }
-}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureHeadtrack
 
 // @f4 0x1429a0480
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSProcedureHeadtrack {
@@ -4645,14 +4633,12 @@ void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_
 }   // namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureHeadtrack
 
 // @f4 0x142b51960
-namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureHeadtrack {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState;
 void BSFixedString_dtor(void *object);
 
 void atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureHeadtrack() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureHeadtrack
 
 // @f4 0x142b51970
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureHeadtrack {

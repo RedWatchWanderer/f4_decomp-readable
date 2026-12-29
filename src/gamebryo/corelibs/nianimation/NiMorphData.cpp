@@ -12,7 +12,6 @@
 #include "NiObject.h"
 
 // @f4 0x141c3f800
-namespace ns_NiMorphData_LinkObject {
 void NiObject_LinkObject();
 
 void NiMorphData_LinkObject(void)
@@ -20,7 +19,6 @@ void NiMorphData_LinkObject(void)
     NiObject_LinkObject();
     return;
 }
-}   // namespace ns_NiMorphData_LinkObject
 
 // @f4 0x141c3f810
 namespace ns_NiMorphData_RegisterStreamables {
@@ -389,7 +387,6 @@ void NiMorphData_MorphTarget_dtor(MorphTarget* self) // src: PDB 1.10.155 NiMorp
 }   // namespace ns_NiMorphData_MorphTarget_dtor
 
 // @f4 0x141c3fc50
-namespace ns_NiMorphData_MorphTarget_ReplaceTargetVerts {
 // The engine's allocator state and its manager singleton state.  src: reasoned name
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" int32_t MemoryManager_Instance_uiinitFence;
@@ -412,7 +409,6 @@ void AssignPointer(void** slot, void* value)
 
     *slot = value;
 }
-}   // namespace ns_NiMorphData_MorphTarget_ReplaceTargetVerts
 
 // @f4 0x141c3fcd0
 namespace ns_NiMorphData_MorphTarget_LoadBinary {
@@ -560,7 +556,6 @@ extern "C" void NiMorphData_ReplaceTargets(Cls* self, void* ptr, uint32_t a, uin
 }   // namespace ns_NiMorphData_ReplaceTargets
 
 // @f4 0x141c40060
-namespace ns_CreateNS_NiMorphData_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiMorphData_CreateObject();
 
@@ -569,7 +564,6 @@ void CreateNS_NiMorphData_Create(void)
     NiMorphData_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiMorphData_Create
 
 // @f4 0x141c40070
 namespace ns_NiMorphData_MorphTarget_vector_deleting_dtor {
@@ -796,12 +790,10 @@ Triple_141c40250* NiMorphData_MorphTarget_GetTargetVert(TripleArray_141c40250* a
 }   // namespace ns_NiMorphData_MorphTarget_GetTargetVert
 
 // @f4 0x141c40280
-namespace ns_NiMorphData_MorphTarget_GetTargetVerts {
 __int64 NiMorphData_MorphTarget_GetTargetVerts(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_NiMorphData_MorphTarget_GetTargetVerts
 
 // @f4 0x141c40290
 namespace ns_NiMorphData_SetRelativeTargets {
@@ -824,7 +816,6 @@ void NiMorphData_SetRelativeTargets(UnknownRecord* record, unsigned char value)
 }   // namespace ns_NiMorphData_SetRelativeTargets
 
 // @f4 0x142af1ab0
-namespace ns_init_NiMorphData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiMorphData_ms_RTTI;
@@ -836,4 +827,3 @@ void init_NiMorphData_ms_RTTI()
 {
     NiRTTI_ctor(&NiMorphData_ms_RTTI, "NiMorphData", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_NiMorphData_ms_RTTI

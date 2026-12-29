@@ -1344,7 +1344,6 @@ bool TESAmmo_lambda_85fcba63_operator_call(void* context, ManagedObject* const& 
 }   // namespace ns_TESAmmo_lambda_85fcba63_operator_call
 
 // @f4 0x14030d580
-namespace ns_TESAmmo_lambda_85fcba63_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1361,7 +1360,6 @@ bool TESAmmo_lambda_85fcba63_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_TESAmmo_lambda_85fcba63_helper_func_cdecl
 
 // @f4 0x14030d600
 namespace ns_TESAmmo_lambda_15b03ed2_operator_call {
@@ -2680,7 +2678,6 @@ void BSTArray_DestructItems_bhkUtilFunctions(ElementContainer* self, uint32_t in
 }   // namespace ns_BSTArray_DestructItems_bhkUtilFunctions
 
 // @f4 0x14030e7b0
-namespace ns_ConcreteFormFactory_TESAmmo_44_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -2689,7 +2686,6 @@ ENUM_FORM_ID GetTESAmmoFactoryFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x2c);
 }
-}   // namespace ns_ConcreteFormFactory_TESAmmo_44_GetFormID
 
 // @f4 0x14030e7c0
 namespace ns_ConcreteFormFactory_TESAmmo_44_GetFormName {
@@ -2958,14 +2954,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo(void)
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo
 
 // @f4 0x1429c3150
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo
 
 // @f4 0x1429c3160
 namespace ns_init_AmmoJunkJet_DO {
@@ -3069,13 +3063,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmmo
 
 // @f4 0x142b63b30
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo
 
 // @f4 0x142b63b40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo {

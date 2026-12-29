@@ -71,7 +71,6 @@ void NiPosData_LoadBinary(Value* self, Stream* stream)
 }   // namespace ns_NiPosData_LoadBinary
 
 // @f4 0x141c2fc70
-namespace ns_NiPosData_LinkObject {
 void NiObject_LinkObject();
 
 void NiPosData_LinkObject(void)
@@ -79,10 +78,8 @@ void NiPosData_LinkObject(void)
     NiObject_LinkObject();
     return;
 }
-}   // namespace ns_NiPosData_LinkObject
 
 // @f4 0x141c2fc80
-namespace ns_NiPosData_RegisterStreamables {
 void NiObject_RegisterStreamables();
 
 void NiPosData_RegisterStreamables(void)
@@ -90,7 +87,6 @@ void NiPosData_RegisterStreamables(void)
     NiObject_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPosData_RegisterStreamables
 
 // @f4 0x141c2fc90
 namespace ns_NiPosData_SaveBinary {
@@ -367,7 +363,6 @@ void NiPosData::SetAnim(void* pkKeys, unsigned int uiNumKeys, int eType)
 }   // namespace ns_NiPosData_SetAnim
 
 // @f4 0x141c2ffc0
-namespace ns_NiPosData_GuaranteeKeysAtStartAndEnd {
 uint64_t NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t, uint32_t, uint64_t, uint64_t, float, float);
 
 void NiPosData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, float fEndTime)
@@ -385,7 +380,6 @@ void NiPosData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, float
     *reinterpret_cast<uint64_t*>(self + 0x18) = value6;
     return;
 }
-}   // namespace ns_NiPosData_GuaranteeKeysAtStartAndEnd
 
 // @f4 0x141c30010
 namespace ns_NiPosData_GetSequenceData {
@@ -494,7 +488,6 @@ void NiPosData_GetSequenceData(Object2* apArg1, float apArg2, float apArg3, Obje
 }   // namespace ns_NiPosData_GetSequenceData
 
 // @f4 0x141c30140
-namespace ns_CreateNS_NiPosData_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPosData_CreateObject();
 
@@ -503,10 +496,8 @@ void CreateNS_NiPosData_Create(void)
     NiPosData_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPosData_Create
 
 // @f4 0x141c30150
-namespace ns_NiPointer_NiPosData_operator_assign {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiPosData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -522,10 +513,8 @@ OwnedRef** NiPointer_NiPosData_operator_assign(OwnedRef** destination, OwnedRef*
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiPosData_operator_assign
 
 // @f4 0x142af1430
-namespace ns_init_NiPosData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPosData_ms_RTTI;
@@ -537,4 +526,3 @@ void init_NiPosData_ms_RTTI()
 {
     NiRTTI_ctor(&NiPosData_ms_RTTI, "NiPosData", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_NiPosData_ms_RTTI

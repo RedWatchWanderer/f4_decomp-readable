@@ -29,13 +29,11 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x1418aa030
-namespace ns_hkbClipTrigger_ctor_hkFinishLoadedObjectFlag {
 // Same code as 0x1400d9fc0 (matched). Original name unknown.
 void* hkbClipTrigger_ctor_hkFinishLoadedObjectFlag(void* value)
 {
     return value;
 }
-}   // namespace ns_hkbClipTrigger_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x1418ab260
 namespace ns_hkbClipGenerator_deactivate {
@@ -3457,7 +3455,6 @@ void hkaAnimationSampleOnlyJob_AnimationData_operator_delete(void* object)
 }   // namespace ns_hkaAnimationSampleOnlyJob_AnimationData_operator_delete
 
 // @f4 0x1418af5f0
-namespace ns_hkaAnimationBinding_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -3471,10 +3468,8 @@ void hkaAnimationBinding_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkaAnimationBinding_operator_delete
 
 // @f4 0x1418af640
-namespace ns_hkbClipGenerator_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -3488,7 +3483,6 @@ void hkbClipGenerator_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbClipGenerator_operator_delete
 
 // @f4 0x1418af690
 namespace ns_hkbClipTrigger_operator_delete {
@@ -3509,7 +3503,6 @@ void hkbClipTrigger_operator_delete(int64_t argument1)
 }   // namespace ns_hkbClipTrigger_operator_delete
 
 // @f4 0x1418af6d0
-namespace ns_hkbClipTriggerArray_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -3523,7 +3516,6 @@ void hkbClipTriggerArray_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbClipTriggerArray_operator_delete
 
 // @f4 0x1418af930
 namespace ns_hkRefPtr_hkaDefaultAnimationControl_operator_assign {

@@ -611,7 +611,6 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingDialogueSpeechChallenge
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x140a7b9e0
-namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingVATSCritAnim {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingVATSCritAnim[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim;
 void* BSTGlobalEvent_EventSource_BSTValueRequestEvent_ShowingVATSCritAnim_ctor(void*, void*);
@@ -623,7 +622,6 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingVATSCritAnim(void* apAr
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim = BSTGlobalEvent_EventSource_BSTValueRequestEvent_ShowingVATSCritAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingVATSCritAnim, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingVATSCritAnim
 
 // @f4 0x140a7ba10
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingDialogueSpeechChallengeAnim {
@@ -2315,7 +2313,6 @@ void DestroyBSTValueEventSink_ShowingVATSCritAnim(BSTValueEventSink_ShowingVATSC
 }   // namespace ns_BSTValueEventSink_ShowingVATSCritAnim_dtor
 
 // @f4 0x140a7d890
-namespace ns_BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_dtor {
 extern const void* BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
 extern void BSTEventSource_HUDPerkVaultBoyData_dtor(void* state);
@@ -2327,7 +2324,6 @@ void DestroySingletonShutdownSinkState(void* object)
     *static_cast<const void**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData = 0;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_dtor
 
 // @f4 0x140a7d8c0
 namespace ns_BSTGlobalEvent_EventSource_dtor_ShowingDialogueSpeechChallengeAnim {
@@ -2918,7 +2914,6 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_ShowingVATSCritAn
 }   // namespace ns_BSTGlobalEvent_EventSource_ShowingVATSCritAnim_scalar_deleting_dtor
 
 // @f4 0x140a7e150
-namespace ns_HUDPerkVaultBoyModel_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDPerkVaultBoyModel_dtor(void*, int);
@@ -2938,7 +2933,6 @@ void* HUDPerkVaultBoyModel_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_HUDPerkVaultBoyModel_scalar_deleting_dtor
 
 // @f4 0x140a7e1b0
 namespace ns_BSTArray_BSTEventSink_HUDPerkVaultBoyData_BSTArrayHeapAllocator_Add {
@@ -6427,13 +6421,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDPerkVaultBoyModel
 
 // @f4 0x142bca860
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDPerkVaultBoyModel {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDPerkVaultBoyModel()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDPerkVaultBoyModel
 
 // @f4 0x142bca870
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDPerkVaultBoyModel {

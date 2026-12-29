@@ -1049,7 +1049,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_FurnitureCameraState()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_FurnitureCameraState
 
 // @f4 0x142ac3ae0
-namespace ns_init_Movement_Constants_fSmallAngleS_FurnitureCameraState {
 extern float DEG_1_FurnitureCameraState;
 extern float fSmallAngleS_FurnitureCameraState;
 
@@ -1057,7 +1056,6 @@ void init_Movement_Constants_fSmallAngleS_FurnitureCameraState()
 {
     fSmallAngleS_FurnitureCameraState = DEG_1_FurnitureCameraState;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_FurnitureCameraState
 
 // @f4 0x142ac3b00
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_FurnitureCameraState {

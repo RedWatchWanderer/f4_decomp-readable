@@ -373,14 +373,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Camera
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CameraShake
 
 // @f4 0x142a6d090
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CameraShake {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CameraShake(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CameraShake
 
 // @f4 0x142a6d0a0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CameraShake {
@@ -460,10 +458,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CameraShake(
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CameraShake
 
 // @f4 0x142bc2e60
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CameraShake {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CameraShake()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CameraShake

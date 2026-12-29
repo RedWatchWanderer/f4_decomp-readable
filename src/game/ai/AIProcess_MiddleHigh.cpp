@@ -4616,7 +4616,6 @@ extern "C" void* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(ContainerStr
 }   // namespace ns_AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2
 
 // @f4 0x140e72bd0
-namespace ns_AIProcess_SetRunOncePackage {
 uint64_t TESPackage_ComputeInitialTarget(uint64_t, uint64_t);
 uint64_t ActorPackage_InitFromPackage(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t AIProcess_ClearMovementStopped(uint64_t);
@@ -4641,7 +4640,6 @@ void AIProcess_SetRunOncePackage(uint64_t self, uint64_t apPack, uint64_t apActo
     }
     return;
 }
-}   // namespace ns_AIProcess_SetRunOncePackage
 
 // @f4 0x140e72c50
 namespace ns_AIProcess_ClearRunOncePackage {
@@ -5733,7 +5731,6 @@ void Object::AIProcess_SetHeadingRotationSpeed(float a_value)
 }   // namespace ns_AIProcess_SetHeadingRotationSpeed
 
 // @f4 0x140e73b10
-namespace ns_AIProcess_GetPitchRotationSpeed {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt8OffsetC4(const float* const* pointers) {
     const float* values = pointers[1];
@@ -5742,7 +5739,6 @@ float ReadOptionalFloatAt8OffsetC4(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_AIProcess_GetPitchRotationSpeed
 
 // @f4 0x140e73b30
 namespace ns_AIProcess_SetPitchRotationSpeed {
@@ -6880,7 +6876,6 @@ void AIProcess_SetFurnitureEntryPosition(uint64_t self, uint64_t arPoint)
 }   // namespace ns_AIProcess_SetFurnitureEntryPosition
 
 // @f4 0x140e75670
-namespace ns_AIProcess_GetFurnitureEntryAngle {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt8Offset418(const float* const* pointers) {
     const float* values = pointers[1];
@@ -6889,7 +6884,6 @@ float ReadOptionalFloatAt8Offset418(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_AIProcess_GetFurnitureEntryAngle
 
 // @f4 0x140e75690
 namespace ns_AIProcess_SetFurnitureEntryAngle {
@@ -9446,7 +9440,6 @@ void Object::AIProcess_SetAlphaMult(float a_value)
 }   // namespace ns_AIProcess_SetAlphaMult
 
 // @f4 0x140e77ff0
-namespace ns_AIProcess_GetScriptRefractionPower {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt8Offset44C(const float* const* pointers) {
     const float* values = pointers[1];
@@ -9455,7 +9448,6 @@ float ReadOptionalFloatAt8Offset44C(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_AIProcess_GetScriptRefractionPower
 
 // @f4 0x140e78010
 namespace ns_AIProcess_SetScriptRefractionPower {
@@ -10843,7 +10835,6 @@ void ReleaseHavokReference()
 }   // namespace ns_AIProcess_ReleaseDefaultPoseBoundShape
 
 // @f4 0x140e79140
-namespace ns_AIProcess_ClearClothExtraDataCache {
 uint64_t AIProcess_AccessClothExtraDataCache();
 uint64_t BSTArrayHeapAllocator_Deallocate(uint64_t);
 
@@ -10861,7 +10852,6 @@ void AIProcess_ClearClothExtraDataCache()
     *reinterpret_cast<uint32_t*>(callResult1 + 0x10) = 0;
     return;
 }
-}   // namespace ns_AIProcess_ClearClothExtraDataCache
 
 // @f4 0x140e79180
 namespace ns_AIProcess_GetClothExtraDataCache {
@@ -11743,7 +11733,6 @@ void AIProcess::SetBleedoutAttacker(BSPointerHandle<Actor> handle)
 }   // namespace ns_AIProcess_SetBleedoutAttacker
 
 // @f4 0x140e79520
-namespace ns_AIProcess_GetBleedoutAttacker {
 // name: ref handle with null-handle default
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -11761,7 +11750,6 @@ uint32_t* AIProcess_GetMiddleHighRefHandle(void* self, uint32_t* out)
     *out = *value;
     return out;
 }
-}   // namespace ns_AIProcess_GetBleedoutAttacker
 
 // @f4 0x140e79550
 namespace ns_AIProcess_GetDyingFromBleedout {
@@ -13110,7 +13098,6 @@ void AIProcess::LoadCharController(BGSLoadFormBuffer* apLoadGameBuffer)
 }   // namespace ns_AIProcess_LoadCharController
 
 // @f4 0x140e7a7b0
-namespace ns_AIProcess_GetCurrentEquipmentArray {
 void MiddleHighUtil_AddActorWeaponsToTargetKeywords(void* object, void* argument);
 
 void AIProcess_GetCurrentEquipmentArray(void* unused, void* object, void* argument)
@@ -13120,7 +13107,6 @@ void AIProcess_GetCurrentEquipmentArray(void* unused, void* object, void* argume
         MiddleHighUtil_AddActorWeaponsToTargetKeywords(object, argument);
     }
 }
-}   // namespace ns_AIProcess_GetCurrentEquipmentArray
 
 // @f4 0x140e7a7d0
 namespace ns_AIProcess_SetWeaponBonesCulled {
@@ -15923,7 +15909,6 @@ extern "C" void* AIProcess_AccessClothExtraDataCache(Cls* self, void* arg)
 }   // namespace ns_AIProcess_AccessClothExtraDataCache
 
 // @f4 0x140e83f60
-namespace ns_AIProcess_MiddleHigh_lambda_18ba0da5_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
@@ -15933,7 +15918,6 @@ int AIProcess_MiddleHigh_lambda_18ba0da5_operator_call(Target** slot)
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_AIProcess_MiddleHigh_lambda_18ba0da5_operator_call
 
 // @f4 0x140e83f90
 namespace ns_AIProcess_MiddleHigh_lambda_a9325546_operator_call {
@@ -18159,7 +18143,6 @@ BSVisitControl lambda_6edc271223f5d7331bb7f2dac675c051::operator()(NiAVObject* a
 }   // namespace ns_AIProcess_MiddleHigh_lambda_6edc2712_operator_call
 
 // @f4 0x140e87bb0
-namespace ns_AIProcess_MiddleHigh_lambda_254947d6_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -18178,7 +18161,6 @@ bool AIProcess_MiddleHigh_lambda_254947d6_operator_call(HandleOwner* owner, void
     }
     return false;
 }
-}   // namespace ns_AIProcess_MiddleHigh_lambda_254947d6_operator_call
 
 // @f4 0x140e87c30
 namespace ns_AIProcess_MiddleHigh_lambda_a63e5e22_operator_call {
@@ -18292,7 +18274,6 @@ bool AIProcess_MiddleHigh_lambda_bef645e3_operator_call(void* context, ManagedOb
 }   // namespace ns_AIProcess_MiddleHigh_lambda_bef645e3_operator_call
 
 // @f4 0x140e87ed0
-namespace ns_AIProcess_MiddleHigh_lambda_bef645e3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -18309,7 +18290,6 @@ bool AIProcess_MiddleHigh_lambda_bef645e3_helper_func_cdecl(ManagedObject* const
     }
     return true;
 }
-}   // namespace ns_AIProcess_MiddleHigh_lambda_bef645e3_helper_func_cdecl
 
 // @f4 0x140e87f90
 namespace ns_AIProcess_MiddleHigh_lambda_75c03154_operator_call {
@@ -21123,7 +21103,6 @@ int AIProcess_ForEachEquippedWeapon_lambda_72b2000f(void* process, const void* c
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_72b2000f
 
 // @f4 0x140e8abb0
-namespace ns_AIProcess_ForEachEquippedWeapon_lambda_c5ad06f0 {
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_88b1d2a3(void* process, uint8_t listId, const void** callbackSlot);
 
@@ -21133,7 +21112,6 @@ int AIProcess_ForEachEquippedWeapon_lambda_c5ad06f0(void* process, const void* c
     const void* slot = callback;
     return AIProcess_ForEachEquippedItem_lambda_88b1d2a3(process, 0x2b, &slot);
 }
-}   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_c5ad06f0
 
 // @f4 0x140e8abd0
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_de09f20b {

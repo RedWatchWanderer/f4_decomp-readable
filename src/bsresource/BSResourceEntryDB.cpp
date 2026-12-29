@@ -196,7 +196,6 @@ void BSResource_IEntryDB_PostFlushNotify_Aborted(Notify* notify)
 }   // namespace ns_BSResource_IEntryDB_PostFlushNotify_Aborted
 
 // @f4 0x141b6d0f0
-namespace ns_BSResource_IEntryDB_ctor {
 extern uint8_t BSResource_IEntryDB_vftable[];
 
 uint64_t * BSResource_IEntryDB_ctor(uint64_t *self)
@@ -229,7 +228,6 @@ uint64_t * BSResource_IEntryDB_ctor(uint64_t *self)
   *(uint32_t *)(self + 0x19) = 0;
   return self;
 }
-}   // namespace ns_BSResource_IEntryDB_ctor
 
 // @f4 0x141b6d1a0
 namespace ns_BSResource_IEntryDB_dtor {
@@ -593,7 +591,6 @@ namespace BSResource
 }   // namespace ns_BSResource_IEntryDB_LoadIfSameOrBetter
 
 // @f4 0x141b6d670
-namespace ns_BSResource_IEntryDB_SetRequestQueuedCB {
 extern void* BSResource_IEntryDB_QRequestQueuedCB_instance;
 
 // src: reasoned; replaces the global pointer and returns the previous one. Name unknown.
@@ -603,10 +600,8 @@ void* BSResource_IEntryDB_SetRequestQueuedCB(void* value)
     BSResource_IEntryDB_QRequestQueuedCB_instance = value;
     return previous;
 }
-}   // namespace ns_BSResource_IEntryDB_SetRequestQueuedCB
 
 // @f4 0x141b6d690
-namespace ns_BSResource_IEntryDB_SetThreadOnWaitHandleCB {
 extern __declspec(thread) void* IEntryDBThreadData_pOnWaitHandleCB;
 
 // src: reasoned; replaces the thread-local pointer and returns the previous one. Name unknown.
@@ -616,10 +611,8 @@ void* BSResource_IEntryDB_SetThreadOnWaitHandleCB(void* value)
     IEntryDBThreadData_pOnWaitHandleCB = value;
     return previous;
 }
-}   // namespace ns_BSResource_IEntryDB_SetThreadOnWaitHandleCB
 
 // @f4 0x141b6d6c0
-namespace ns_BSResource_IEntryDB_QIsPrimaryLoadingThread {
 extern uint32_t BSResource_IEntryDB_PrimaryLoadingThreadID;
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
@@ -628,10 +621,8 @@ bool BSResource_IEntryDB_QIsPrimaryLoadingThread()
 {
     return GetCurrentThreadId() == BSResource_IEntryDB_PrimaryLoadingThreadID;
 }
-}   // namespace ns_BSResource_IEntryDB_QIsPrimaryLoadingThread
 
 // @f4 0x141b6d6e0
-namespace ns_BSResource_IEntryDB_SetPrimaryLoadingThreadID {
 extern uint32_t BSResource_IEntryDB_PrimaryLoadingThreadID;
 
 // Sets the global value.
@@ -639,10 +630,8 @@ void BSResource_IEntryDB_SetPrimaryLoadingThreadID(uint32_t value)
 {
     BSResource_IEntryDB_PrimaryLoadingThreadID = value;
 }
-}   // namespace ns_BSResource_IEntryDB_SetPrimaryLoadingThreadID
 
 // @f4 0x141b6d6f0
-namespace ns_BSResource_IEntryDB_QCanRequestWait {
 extern uint32_t BSResource_IEntryDB_PrimaryLoadingThreadID;
 extern uint8_t BSResource_IEntryDB_bPrimaryLoadingThreadActive;
 
@@ -657,7 +646,6 @@ bool BSResource_IEntryDB_QCanRequestWait()
     }
     return false;
 }
-}   // namespace ns_BSResource_IEntryDB_QCanRequestWait
 
 // @f4 0x141b6da10
 namespace ns_BSResource_EntryDBBaseUtil_DemandEntryAction {
@@ -1261,7 +1249,6 @@ ErrorCode EntryDBBaseUtil::RequestUserCreateAction(EntryBase* apEntry)
 }   // namespace ns_BSResource_EntryDBBaseUtil_RequestUserCreateAction_BSResourceEntryDB
 
 // @f4 0x141b6e240
-namespace ns_BSResource_EntryDBBaseUtil_RequestUserCreateAction_BSTSmartPointer {
 extern "C" int BSResource_EntryDBBaseUtil_RequestUserCreateAction_BSResourceEntryDB(void* self);
 extern "C" void BSTSmartPointer_operator_assign_BSResource_TESDataHandler(void* self, void* arg);
 
@@ -1273,7 +1260,6 @@ extern "C" int BSResource_EntryDBBaseUtil_RequestUserCreateAction_BSTSmartPointe
     }
     return result;
 }
-}   // namespace ns_BSResource_EntryDBBaseUtil_RequestUserCreateAction_BSTSmartPointer
 
 // @f4 0x141b6e290
 namespace ns_BSResource_EntryDBBaseUtil_DemandUserCreateAction {
@@ -1662,13 +1648,11 @@ namespace BSResource
 }   // namespace ns_BSResource_EntryDBBaseUtil_WaitForEntry
 
 // @f4 0x141b6e780
-namespace ns_IEntryDBThreadData_DefaultWaitHandleCB {
 // Always false (a trivial override).
 bool IEntryDBThreadData_DefaultWaitHandleCB()
 {
     return false;
 }
-}   // namespace ns_IEntryDBThreadData_DefaultWaitHandleCB
 
 // @f4 0x141b6e790
 namespace ns_BSResourceEntryDB_lambda_11bd7638_ctor {

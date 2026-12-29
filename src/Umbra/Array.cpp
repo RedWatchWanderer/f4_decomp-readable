@@ -11,7 +11,6 @@
 #include "shared/BufferAllocator.h"
 
 // @f4 0x1428e4cb0
-namespace ns_Umbra_Array_int_ctor {
 void* Umbra_getAllocator();
 
 void* Umbra_Array_int_ctor(void* apArg1, void* apArg2)
@@ -25,7 +24,6 @@ void* Umbra_Array_int_ctor(void* apArg1, void* apArg2)
     *(void**)((uint8_t*)apArg1 + 0x10) = nullptr;
     return apArg1;
 }
-}   // namespace ns_Umbra_Array_int_ctor
 
 // @f4 0x1428e4ce0
 namespace ns_Umbra_Array_unsigned_int_ctor {
@@ -52,7 +50,6 @@ Object* Umbra_Array_unsigned_int_ctor(Object* object, uint32_t size, void* alloc
 }   // namespace ns_Umbra_Array_unsigned_int_ctor
 
 // @f4 0x1428e4d30
-namespace ns_Umbra_Array_unsigned_int_ctor_2 {
 void* Umbra_getAllocator();
 
 void* Umbra_Array_unsigned_int_ctor_2(void* apArg1, void* apArg2)
@@ -66,10 +63,8 @@ void* Umbra_Array_unsigned_int_ctor_2(void* apArg1, void* apArg2)
     *(void**)((uint8_t*)apArg1 + 0x10) = nullptr;
     return apArg1;
 }
-}   // namespace ns_Umbra_Array_unsigned_int_ctor_2
 
 // @f4 0x1428e4d60
-namespace ns_Umbra_Array_int_ctor_2 {
 void* Umbra_getAllocator();
 
 void* Umbra_Array_int_ctor_2(void* apArg1, void* apArg2)
@@ -83,10 +78,8 @@ void* Umbra_Array_int_ctor_2(void* apArg1, void* apArg2)
     *(void**)((uint8_t*)apArg1 + 0x10) = nullptr;
     return apArg1;
 }
-}   // namespace ns_Umbra_Array_int_ctor_2
 
 // @f4 0x1428e4d90
-namespace ns_Umbra_Array_Umbra_RuntimeTomeGenerator_EmptyTile_ctor {
 void* Umbra_getAllocator();
 
 void* Umbra_Array_Umbra_RuntimeTomeGenerator_EmptyTile_ctor(void* apArg1, void* apArg2)
@@ -100,10 +93,8 @@ void* Umbra_Array_Umbra_RuntimeTomeGenerator_EmptyTile_ctor(void* apArg1, void* 
     *(void**)((uint8_t*)apArg1 + 0x10) = nullptr;
     return apArg1;
 }
-}   // namespace ns_Umbra_Array_Umbra_RuntimeTomeGenerator_EmptyTile_ctor
 
 // @f4 0x1428e4dc0
-namespace ns_Umbra_Array_Umbra_RuntimeTomeGenerator_ExternalPortal_ctor {
 void* Umbra_getAllocator();
 
 void* Umbra_Array_Umbra_RuntimeTomeGenerator_ExternalPortal_ctor(void* apArg1, void* apArg2)
@@ -117,10 +108,8 @@ void* Umbra_Array_Umbra_RuntimeTomeGenerator_ExternalPortal_ctor(void* apArg1, v
     *(void**)((uint8_t*)apArg1 + 0x10) = nullptr;
     return apArg1;
 }
-}   // namespace ns_Umbra_Array_Umbra_RuntimeTomeGenerator_ExternalPortal_ctor
 
 // @f4 0x1428e4df0
-namespace ns_Umbra_Array_Umbra_RuntimeTomeGenerator_GeneratorTile_ctor {
 void* Umbra_getAllocator();
 
 void* Umbra_Array_Umbra_RuntimeTomeGenerator_GeneratorTile_ctor(void* apArg1, void* apArg2)
@@ -134,10 +123,8 @@ void* Umbra_Array_Umbra_RuntimeTomeGenerator_GeneratorTile_ctor(void* apArg1, vo
     *(void**)((uint8_t*)apArg1 + 0x10) = nullptr;
     return apArg1;
 }
-}   // namespace ns_Umbra_Array_Umbra_RuntimeTomeGenerator_GeneratorTile_ctor
 
 // @f4 0x1428e4e20
-namespace ns_Umbra_Array_Umbra_RuntimeStructBuilder_HeapBlock_ctor {
 void* Umbra_getAllocator();
 
 void* Umbra_Array_Umbra_RuntimeStructBuilder_HeapBlock_ctor(void* apArg1, void* apArg2)
@@ -151,10 +138,8 @@ void* Umbra_Array_Umbra_RuntimeStructBuilder_HeapBlock_ctor(void* apArg1, void* 
     *(void**)((uint8_t*)apArg1 + 0x10) = nullptr;
     return apArg1;
 }
-}   // namespace ns_Umbra_Array_Umbra_RuntimeStructBuilder_HeapBlock_ctor
 
 // @f4 0x1428e4e50
-namespace ns_Umbra_Array_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_KDSplit_ctor {
 void* Umbra_getAllocator();
 
 void* Umbra_Array_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_KDSplit_ctor(void* apArg1, void* apArg2)
@@ -168,10 +153,8 @@ void* Umbra_Array_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_KDSplit_ctor(v
     *(void**)((uint8_t*)apArg1 + 0x10) = nullptr;
     return apArg1;
 }
-}   // namespace ns_Umbra_Array_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_KDSplit_ctor
 
 // @f4 0x1428e4e80
-namespace ns_Umbra_Array_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_Node_ctor {
 void* Umbra_getAllocator();
 
 void* Umbra_Array_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_Node_ctor(void* apArg1, void* apArg2)
@@ -185,10 +168,8 @@ void* Umbra_Array_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_Node_ctor(void
     *(void**)((uint8_t*)apArg1 + 0x10) = nullptr;
     return apArg1;
 }
-}   // namespace ns_Umbra_Array_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_Node_ctor
 
 // @f4 0x1428e4eb0
-namespace ns_Umbra_Array_Umbra_DataPtr_ctor {
 void* Umbra_getAllocator();
 
 void* Umbra_Array_Umbra_DataPtr_ctor(void* apArg1, void* apArg2)
@@ -202,7 +183,6 @@ void* Umbra_Array_Umbra_DataPtr_ctor(void* apArg1, void* apArg2)
     *(void**)((uint8_t*)apArg1 + 0x10) = nullptr;
     return apArg1;
 }
-}   // namespace ns_Umbra_Array_Umbra_DataPtr_ctor
 
 // @f4 0x1428e4ee0
 namespace ns_Umbra_Array_Umbra_Portal_ctor {
@@ -571,24 +551,18 @@ void Umbra_Array_Umbra_RuntimeStructBuilder_HeapBlock_copyElements(Element* dest
 }   // namespace ns_Umbra_Array_Umbra_RuntimeStructBuilder_HeapBlock_copyElements
 
 // @f4 0x1428e92a0
-namespace ns_Umbra_Array_copyElements_KDSplit {
 void Umbra_Array_copyElements_KDSplit(void* destination,const void* source,int count) { const unsigned __int64* s=static_cast<const unsigned __int64*>(source); unsigned __int64* d=static_cast<unsigned __int64*>(destination); for(int i=0;i<count;++i) d[i]=s[i]; }
-}   // namespace ns_Umbra_Array_copyElements_KDSplit
 
 // @f4 0x1428e92d0
-namespace ns_Umbra_Array_copyElements_Node {
 void Umbra_Array_copyElements_Node(void* destination,const void* source,int count) { const unsigned __int64* s=static_cast<const unsigned __int64*>(source); unsigned __int64* d=static_cast<unsigned __int64*>(destination); for(int i=0;i<count;++i) d[i]=s[i]; }
-}   // namespace ns_Umbra_Array_copyElements_Node
 
 // @f4 0x1428e9300
-namespace ns_Umbra_Array_Umbra_DataPtr_copyElements {
 // Reasoned: copies count 32-bit values.
 void Umbra_Array_Umbra_DataPtr_copyElements(uint32_t* dst, const uint32_t* src, int32_t count)
 {
     for (int32_t i = 0; i < count; ++i)
         dst[i] = src[i];
 }
-}   // namespace ns_Umbra_Array_Umbra_DataPtr_copyElements
 
 // @f4 0x1428e9330
 namespace ns_Umbra_Array_Umbra_Portal_copyElements {

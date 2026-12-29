@@ -113,7 +113,6 @@ void* DeletehclOutputConvertOperator(void* object, uint32_t flags) {
 }   // namespace ns_hclOutputConvertOperator_scalar_deleting_dtor
 
 // @f4 0x142b0d670
-namespace ns_init_hclOutputConvertOperatorClass {
 extern unsigned char hclOutputConvertOperatorClass_Members[];
 extern unsigned char hclOperatorClass[];
 extern unsigned char hclOutputConvertOperatorClass[];
@@ -124,10 +123,8 @@ void init_hclOutputConvertOperatorClass()
 {
     hkClass_ctor(hclOutputConvertOperatorClass, "hclOutputConvertOperator", hclOperatorClass, 88, 0, 0, 0, 0, hclOutputConvertOperatorClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclOutputConvertOperatorClass
 
 // @f4 0x142b0d6e0
-namespace ns_init_hclOutputConvertOperatorTypeInfo {
 extern const void* hclOutputConvertOperatorTypeInfo;
 extern const void* hclOutputConvertOperatorTypeInfo_m_scopedName;
 extern void (*hclOutputConvertOperatorTypeInfo_m_finishLoadedObjectFunction)();
@@ -150,4 +147,3 @@ void init_hclOutputConvertOperatorTypeInfo()
 	hclOutputConvertOperatorTypeInfo_m_vtable = pResult;
 	hclOutputConvertOperatorTypeInfo_m_size = 0x58;
 }
-}   // namespace ns_init_hclOutputConvertOperatorTypeInfo

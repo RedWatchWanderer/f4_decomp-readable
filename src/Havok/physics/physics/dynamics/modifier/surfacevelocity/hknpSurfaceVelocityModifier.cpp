@@ -26,7 +26,6 @@ Object* hknpSurfaceVelocityModifier_ctor(Object* apArg1)
 }   // namespace ns_hknpSurfaceVelocityModifier_ctor
 
 // @f4 0x14177f8f0
-namespace ns_hknpSurfaceVelocityModifier_postContactJacobianSetup {
 extern void computeSurfaceVelocity(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hknpContactJacobianUtil_setSurfaceVelocity(uint32_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -39,10 +38,8 @@ void hknpSurfaceVelocityModifier_postContactJacobianSetup(uint64_t self,int64_t 
   hknpContactJacobianUtil_setSurfaceVelocity((uint32_t)(*(uint32_t *)(tl + 0x40)), (uint64_t)(jac), (uint64_t)(solverInfo), (uint64_t)(buffer18), (uint64_t)(buffer28));
   return;
 }
-}   // namespace ns_hknpSurfaceVelocityModifier_postContactJacobianSetup
 
 // @f4 0x14177f970
-namespace ns_hknpSurfaceVelocityModifier_postContactJacobianReused {
 extern void hknpStreamContactJacobianUtil_setSurfaceVelocity(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hknpStreamContactJacobianUtil_calculateContactPointsPosition(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void computeSurfaceVelocity(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
@@ -58,7 +55,6 @@ void hknpSurfaceVelocityModifier_postContactJacobianReused(uint64_t self,uint64_
   hknpStreamContactJacobianUtil_setSurfaceVelocity((uint64_t)(solverInfo), (uint64_t)(jac), (uint64_t)(buffer128), (uint64_t)(buffer118));
   return;
 }
-}   // namespace ns_hknpSurfaceVelocityModifier_postContactJacobianReused
 
 // @f4 0x14177fa30
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

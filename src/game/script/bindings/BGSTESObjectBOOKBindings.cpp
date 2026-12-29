@@ -38,7 +38,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectBOOKBindings()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectBOOKBindings
 
 // @f4 0x142adb610
-namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectBOOKBindings {
 extern unsigned char sEmptyStateNameC_BGSTESObjectBOOKBindings;
 extern void BSFixedString_ctor_char(void* string, const char* text);
 extern void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectBOOKBindings();
@@ -50,7 +49,6 @@ int InitializeStaticEmptyString()
     BSFixedString_ctor_char(&sEmptyStateNameC_BGSTESObjectBOOKBindings, "");
     return atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectBOOKBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectBOOKBindings
 
 // @f4 0x142adb640
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESObjectBOOKBindings {
@@ -69,7 +67,6 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESObjectBOOKBindings()
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESObjectBOOKBindings
 
 // @f4 0x142adb670
-namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESObjectBOOKBindings {
 class BSFixedString;
 
 extern BSFixedString sStateVarNameC_BGSTESObjectBOOKBindings;
@@ -82,7 +79,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESObjectBOOKBindings()
     BSFixedString_ctor_char(&sStateVarNameC_BGSTESObjectBOOKBindings, "::State");
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectBOOKBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESObjectBOOKBindings
 
 // @f4 0x142adb6a0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectBOOKBindings {
@@ -100,14 +96,12 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectBOOKBindin
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectBOOKBindings
 
 // @f4 0x142bfa4d0
-namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESObjectBOOKBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sBaseObjectNameC_BGSTESObjectBOOKBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESObjectBOOKBindings() { BSFixedString_dtor(&sBaseObjectNameC_BGSTESObjectBOOKBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESObjectBOOKBindings
 
 // @f4 0x142bfa4e0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectBOOKBindings {
@@ -120,14 +114,12 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectBOOKBindings() { BSF
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectBOOKBindings
 
 // @f4 0x142bfa4f0
-namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESObjectBOOKBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sSelfVarNameC_BGSTESObjectBOOKBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sSelfVarNameC_BGSTESObjectBOOKBindings() { BSFixedString_dtor(&sSelfVarNameC_BGSTESObjectBOOKBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESObjectBOOKBindings
 
 // @f4 0x142bfa500
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectBOOKBindings {
@@ -140,11 +132,9 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectBOOKBindings() { BSFix
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectBOOKBindings
 
 // @f4 0x142bfa510
-namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectBOOKBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sUngroupedPropertyGroupNameC_BGSTESObjectBOOKBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectBOOKBindings() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BGSTESObjectBOOKBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectBOOKBindings

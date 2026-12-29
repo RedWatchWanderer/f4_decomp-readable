@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x141de1370
-namespace ns_finishLoadedObjecthkbComputeRotationFromAxisAngleModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbComputeRotationFromAxisAngleModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +12,6 @@ void finishLoadedObjecthkbComputeRotationFromAxisAngleModifier(void* apThis)
 	if (apThis)
 		hkbComputeRotationFromAxisAngleModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbComputeRotationFromAxisAngleModifier
 
 // @f4 0x141de1390
 namespace ns_cleanupLoadedObjecthkbComputeRotationFromAxisAngleModifier {
@@ -64,7 +62,6 @@ void* getVtablehkbComputeRotationFromAxisAngleModifier()
 }   // namespace ns_getVtablehkbComputeRotationFromAxisAngleModifier
 
 // @f4 0x142afaca0
-namespace ns_init_hkbComputeRotationFromAxisAngleModifierClass {
 extern unsigned char hkbComputeRotationFromAxisAngleModifierClass_Members[];
 extern unsigned char hkbComputeRotationFromAxisAngleModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -76,10 +73,8 @@ void init_hkbComputeRotationFromAxisAngleModifierClass()
 {
     hkClass_ctor(hkbComputeRotationFromAxisAngleModifierClass, "hkbComputeRotationFromAxisAngleModifier", hkbModifierClass, 144, 0, 0, 0, 0, hkbComputeRotationFromAxisAngleModifierClass_Members, 3, hkbComputeRotationFromAxisAngleModifier_Default, 0, 0, 0);
 }
-}   // namespace ns_init_hkbComputeRotationFromAxisAngleModifierClass
 
 // @f4 0x142afad10
-namespace ns_init_hkbComputeRotationFromAxisAngleModifierTypeInfo {
 extern const void* hkbComputeRotationFromAxisAngleModifierTypeInfo;
 extern const void* hkbComputeRotationFromAxisAngleModifierTypeInfo_m_scopedName;
 extern void (*hkbComputeRotationFromAxisAngleModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -102,4 +97,3 @@ void init_hkbComputeRotationFromAxisAngleModifierTypeInfo()
 	hkbComputeRotationFromAxisAngleModifierTypeInfo_m_vtable = pResult;
 	hkbComputeRotationFromAxisAngleModifierTypeInfo_m_size = 0x90;
 }
-}   // namespace ns_init_hkbComputeRotationFromAxisAngleModifierTypeInfo

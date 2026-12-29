@@ -10,7 +10,6 @@
 #include <stddef.h>
 
 // @f4 0x141e05a60
-namespace ns_finishLoadedObjecthknpDecoratorShape {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpDecoratorShape_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -20,7 +19,6 @@ void finishLoadedObjecthknpDecoratorShape(void* apThis)
 	if (apThis)
 		hknpDecoratorShape_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthknpDecoratorShape
 
 // @f4 0x141e05a80
 namespace ns_cleanupLoadedObjecthknpDecoratorShape {
@@ -59,7 +57,6 @@ void* getVtablehknpDecoratorShape()
 }   // namespace ns_getVtablehknpDecoratorShape
 
 // @f4 0x142b10430
-namespace ns_init_hknpDecoratorShapeClass {
 // Globals used to register the decorator shape type with the Havok type registry.
 extern char hknpDecoratorShapeClass_Members;
 extern char hknpShapeClass;
@@ -83,7 +80,6 @@ void init_hknpDecoratorShapeClass()
                   &hknpDecoratorShapeClass_Members, 2,
                   0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpDecoratorShapeClass
 
 // @f4 0x142b104a0
 namespace ns_init_hknpDecoratorShapeTypeInfo {

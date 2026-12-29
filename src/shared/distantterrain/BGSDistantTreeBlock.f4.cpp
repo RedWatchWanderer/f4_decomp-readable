@@ -2470,8 +2470,6 @@ SettingT<INISettingCollection> uDistantTreeBlockCacheSizePerCell("uDistantTreeBl
 }   // namespace ns_init_uDistantTreeBlockCacheSizePerCell
 
 // @f4 0x142bbe9c0
-namespace ns_atexit_uDistantTreeBlockCacheSizePerCell {
 // src: PC_PDB_2019 0x142a67220: uDistantTreeBlockCacheSizePerCell. One definition, two functions: its dynamic initializer 0x142a67220 and its atexit
 // destructor 0x142bbe9c0.
 SettingT<INISettingCollection> uDistantTreeBlockCacheSizePerCell("uDistantTreeBlockCacheSizePerCell:TerrainManager", 1u);
-}   // namespace ns_atexit_uDistantTreeBlockCacheSizePerCell

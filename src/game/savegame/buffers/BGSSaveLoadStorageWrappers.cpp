@@ -132,14 +132,12 @@ unsigned int SaveStorageWrapper_Seek(const SaveStorageWrapper*)
 }   // namespace ns_SaveStorageWrapper_Seek
 
 // @f4 0x140d0a570
-namespace ns_SaveStorageWrapper_Read {
 class SaveStorageWrapper;
 
 unsigned int SaveStorageWrapper_Read(const SaveStorageWrapper*)
 {
     return 0x2u;
 }
-}   // namespace ns_SaveStorageWrapper_Read
 
 // @f4 0x140d0a580
 namespace ns_SaveStorageWrapper_Write {
@@ -277,7 +275,6 @@ unsigned int LoadStorageWrapper_Seek(const LoadStorageWrapper*)
 }   // namespace ns_LoadStorageWrapper_Seek
 
 // @f4 0x140d0a6b0
-namespace ns_LoadStorageWrapper_Read {
 char* BGSSaveLoadFile_Read(char*, char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -288,7 +285,6 @@ uint32_t LoadStorageWrapper_Read(char* self, char* auiNumBytes, char* aucBytes)
     bool value3 = result2 != auiNumBytes;
     return value3;
 }
-}   // namespace ns_LoadStorageWrapper_Read
 
 // @f4 0x140d0a6f0
 namespace ns_LoadStorageWrapper_Write {
@@ -301,12 +297,10 @@ unsigned int LoadStorageWrapper_Write(const LoadStorageWrapper*)
 }   // namespace ns_LoadStorageWrapper_Write
 
 // @f4 0x140d0a700
-namespace ns_std_forward_std_default_delete_BSStorageDefs_StreamBuffer {
 void* std_forward_std_default_delete_BSStorageDefs_StreamBuffer(void* value)
 {
     return value;
 }
-}   // namespace ns_std_forward_std_default_delete_BSStorageDefs_StreamBuffer
 
 // @f4 0x140d0a710
 namespace ns_std_move_unique_ptr {
@@ -317,9 +311,7 @@ void* std_move_unique_ptr(void* value)
 }   // namespace ns_std_move_unique_ptr
 
 // @f4 0x140d0a720
-namespace ns_std_unique_ptr_ctor {
 void* std_unique_ptr_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_std_unique_ptr_ctor
 
 // @f4 0x140d0a730
 namespace ns_BSStorageDefs_StreamBuffer_ctor {
@@ -338,7 +330,6 @@ char* BSStorageDefs_StreamBuffer_ctor(char* self, char* aCapacity)
 }   // namespace ns_BSStorageDefs_StreamBuffer_ctor
 
 // @f4 0x140d0a770
-namespace ns_std_unique_ptr_operator_assign_BSStorageDefs {
 void std_unique_ptr_reset_BSStorageDefs(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -351,7 +342,6 @@ char* std_unique_ptr_operator_assign_BSStorageDefs(char* self, char* _Right)
     }
     return self;
 }
-}   // namespace ns_std_unique_ptr_operator_assign_BSStorageDefs
 
 // @f4 0x140d0a7a0
 namespace ns_LoadStorageWrapper_scalar_deleting_dtor {
@@ -435,7 +425,6 @@ uint64_t SaveStorageWrapper_scalar_deleting_dtor(uint8_t* a0, uint32_t a1)
 }   // namespace ns_SaveStorageWrapper_scalar_deleting_dtor
 
 // @f4 0x140d0a8c0
-namespace ns_std_unique_ptr_reset_BSStorageDefs {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -459,4 +448,3 @@ void std_unique_ptr_reset_BSStorageDefs(char* self, char* _Ptr)
         *reinterpret_cast<char**>(self) = _Ptr;
     }
 }
-}   // namespace ns_std_unique_ptr_reset_BSStorageDefs

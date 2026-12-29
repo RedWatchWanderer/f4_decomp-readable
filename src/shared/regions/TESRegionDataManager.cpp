@@ -529,7 +529,6 @@ bool TESRegionDataManager::LoadData(TESFile* file, TESRegion* region)
 }   // namespace ns_TESRegionDataManager_LoadRegionData
 
 // @f4 0x14028e5f0
-namespace ns_TESRegionDataManager_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -555,7 +554,6 @@ void* TESRegionDataManager_scalar_deleting_dtor(PolymorphicObject* object, uint3
 
     return object;
 }
-}   // namespace ns_TESRegionDataManager_scalar_deleting_dtor
 
 // @f4 0x14028e640
 namespace ns_TESRegionDataManager_GetLastLoadedRegion {

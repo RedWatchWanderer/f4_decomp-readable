@@ -183,7 +183,6 @@ bool BSiStateTaggingListenerSingleton_lambda_de6effba_operator_call(void* contex
 }   // namespace ns_BSiStateTaggingListenerSingleton_lambda_de6effba_operator_call
 
 // @f4 0x1416fd6f0
-namespace ns_BSiStateTaggingListenerSingleton_lambda_de6effba_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -200,7 +199,6 @@ bool BSiStateTaggingListenerSingleton_lambda_de6effba_helper_func_cdecl(ManagedO
     }
     return true;
 }
-}   // namespace ns_BSiStateTaggingListenerSingleton_lambda_de6effba_helper_func_cdecl
 
 // @f4 0x1416fd800
 namespace ns_BSiStateTaggingListenerSingleton_scalar_deleting_dtor {
@@ -298,10 +296,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSiStateTaggingListenerSingleton()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSiStateTaggingListenerSingleton
 
 // @f4 0x142bfc890
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSiStateTaggingListenerSingleton {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSiStateTaggingListenerSingleton()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSiStateTaggingListenerSingleton

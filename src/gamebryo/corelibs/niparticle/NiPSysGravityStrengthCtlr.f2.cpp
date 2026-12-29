@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142af37a0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysGravityStrengthCtlr {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysGravityStrengthCtlr;
@@ -19,10 +18,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysGravityStrengthCtlr()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysGravityStrengthCtlr = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysGravityStrengthCtlr
 
 // @f4 0x142af37c0
-namespace ns_init_ISQRT_FACTOR_NiPSysGravityStrengthCtlr {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -40,4 +37,3 @@ void init_ISQRT_FACTOR_NiPSysGravityStrengthCtlr()
 
     ISQRT_FACTOR_NiPSysGravityStrengthCtlr = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysGravityStrengthCtlr

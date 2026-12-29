@@ -650,11 +650,9 @@ SettingT<INISettingCollection> bAvoidBoxTriggersFailure("bAvoidBoxTriggersFailur
 }   // namespace ns_atexit_bAvoidBoxTriggersFailure
 
 // @f4 0x142c03b50
-namespace ns_atexit_bUseActorAvoidBox {
 // src: PC_PDB_2019 0x142b3ed00: bUseActorAvoidBox. One definition, two functions: its dynamic initializer 0x142b3ed00 and its atexit
 // destructor 0x142c03b50.
 SettingT<INISettingCollection> bUseActorAvoidBox("bUseActorAvoidBox:Pathfinding", true);
-}   // namespace ns_atexit_bUseActorAvoidBox
 
 // @f4 0x142c03b90
 namespace ns_atexit_fDefaultAvoidBoxAvoidNodeRadiusSC {

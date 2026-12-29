@@ -62,7 +62,6 @@ TweenMenuCameraState::TweenMenuCameraState(TESCamera* camera, uint32_t id)
 }   // namespace ns_TweenMenuCameraState_ctor
 
 // @f4 0x141255d60
-namespace ns_TweenMenuCameraState_Begin {
 float PlayerCamera_GetDefaultFOV(char*);
 extern char* NiPoint2_ZERO;
 extern float fTweenCamZoomFOVMod_uValue_str;
@@ -83,7 +82,6 @@ float TweenMenuCameraState_Begin(char* self)
     *reinterpret_cast<char**>((self + 0x44)) = value5;
     return result2;
 }
-}   // namespace ns_TweenMenuCameraState_Begin
 
 // @f4 0x141255dc0
 namespace ns_TweenMenuCameraState_End {
@@ -175,7 +173,6 @@ void LocalTweenMenuCameraState::TweenMenuCameraState_GetRotation(Quat* out)
 }   // namespace ns_TweenMenuCameraState_GetRotation
 
 // @f4 0x1412560f0
-namespace ns_TweenMenuCameraState_ZoomInAndCloseCamera {
 extern char* NiPoint2_ZERO;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -189,7 +186,6 @@ void TweenMenuCameraState_ZoomInAndCloseCamera(char* self)
         *reinterpret_cast<char**>((self + 0x44)) = value2;
     }
 }
-}   // namespace ns_TweenMenuCameraState_ZoomInAndCloseCamera
 
 // @f4 0x141256290
 namespace ns_TweenMenuCameraState_scalar_deleting_dtor {
@@ -221,7 +217,6 @@ void* BSInputEventUser::TweenMenuCameraState_scalar_deleting_dtor(unsigned int f
 }   // namespace ns_TweenMenuCameraState_scalar_deleting_dtor
 
 // @f4 0x142ac5f60
-namespace ns_init_DEG_1_TweenMenuCameraState {
 extern float DEG_TO_RAD_TweenMenuCameraState;
 extern float DEG_1_TweenMenuCameraState;
 
@@ -229,10 +224,8 @@ void init_DEG_1_TweenMenuCameraState()
 {
     DEG_1_TweenMenuCameraState = DEG_TO_RAD_TweenMenuCameraState;
 }
-}   // namespace ns_init_DEG_1_TweenMenuCameraState
 
 // @f4 0x142ac5f80
-namespace ns_init_DEG_45_TweenMenuCameraState {
 extern float DEG_1_TweenMenuCameraState;
 extern float real_42340000;
 extern float DEG_45_TweenMenuCameraState;
@@ -241,4 +234,3 @@ void init_DEG_45_TweenMenuCameraState()
 {
 	DEG_45_TweenMenuCameraState = real_42340000 * DEG_1_TweenMenuCameraState;
 }
-}   // namespace ns_init_DEG_45_TweenMenuCameraState

@@ -230,7 +230,6 @@ void SkyObject::Update()
 }   // namespace ns_SkyObject_Update
 
 // @f4 0x140658ce0
-namespace ns_SkyObject_SetDisplayObject {
 extern "C" void SkyObject_SetDisplayObject(void* rcx, uint8_t r8)
 {
     struct InnerStruct {
@@ -255,7 +254,6 @@ extern "C" void SkyObject_SetDisplayObject(void* rcx, uint8_t r8)
         inner->value &= 0xffffffffffffffdf;
     }
 }
-}   // namespace ns_SkyObject_SetDisplayObject
 
 // @f4 0x140658d00
 namespace ns_SkyObject_scalar_deleting_dtor {

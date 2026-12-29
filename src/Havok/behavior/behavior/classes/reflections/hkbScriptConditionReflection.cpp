@@ -132,7 +132,6 @@ void* hkbScriptCondition_dtor(Object* apArg1)
 }   // namespace ns_hkbScriptCondition_dtor
 
 // @f4 0x141de6420
-namespace ns_hkbScriptCondition_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -146,7 +145,6 @@ void hkbScriptCondition_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbScriptCondition_operator_delete
 
 // @f4 0x141de64e0
 namespace ns_hkbScriptCondition_requiresLua {
@@ -158,7 +156,6 @@ bool hkbScriptCondition_requiresLua()
 }   // namespace ns_hkbScriptCondition_requiresLua
 
 // @f4 0x142afecc0
-namespace ns_init_hkbScriptConditionClass {
 extern unsigned char hkbScriptConditionClass_Members[];
 extern unsigned char hkbConditionClass[];
 extern unsigned char hkbScriptConditionClass[];
@@ -169,7 +166,6 @@ void init_hkbScriptConditionClass()
 {
     hkClass_ctor(hkbScriptConditionClass, "hkbScriptCondition", hkbConditionClass, 24, 0, 0, 0, 0, hkbScriptConditionClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbScriptConditionClass
 
 // @f4 0x142afed30
 namespace ns_init_hkbScriptConditionTypeInfo {

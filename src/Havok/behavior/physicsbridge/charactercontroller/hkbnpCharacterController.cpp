@@ -9,7 +9,6 @@
 #include "shared/hkObj.h"
 
 // @f4 0x141a6b740
-namespace ns_hkMath_quadReciprocal_hkbnpCharacterController {
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_hkbnpCharacterController(const __m128* values)
 {
@@ -17,10 +16,8 @@ __m128 hkMath_quadReciprocal_hkbnpCharacterController(const __m128* values)
     const __m128 product = _mm_mul_ps(*values, estimate);
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
-}   // namespace ns_hkMath_quadReciprocal_hkbnpCharacterController
 
 // @f4 0x141a6b760
-namespace ns_hkMath_quadReciprocalSquareRoot_hkbnpCharacterController {
 extern __m128 hkMath_hkSse_floatThree;
 extern __m128 hkMath_hkSse_floatHalf;
 
@@ -33,10 +30,8 @@ __m128 hkMath_quadReciprocalSquareRoot_hkbnpCharacterController(const __m128& r)
     __m128 scaledE = _mm_mul_ps(hkMath_hkSse_floatHalf, e);
     return _mm_mul_ps(ree, scaledE);
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_hkbnpCharacterController
 
 // @f4 0x141a6b790
-namespace ns_hkMath_quadFabs_hkbnpCharacterController {
 // src: REASONED: clears the sign bit of each of the four 32-bit lanes of a vector.
 
 __m128 hkMath_quadFabs_hkbnpCharacterController(const __m128& v)
@@ -44,10 +39,8 @@ __m128 hkMath_quadFabs_hkbnpCharacterController(const __m128& v)
     const __m128i shifted = _mm_slli_epi32(_mm_castps_si128(v), 1);
     return _mm_castsi128_ps(_mm_srli_epi32(shifted, 1));
 }
-}   // namespace ns_hkMath_quadFabs_hkbnpCharacterController
 
 // @f4 0x141a6b7b0
-namespace ns_hkMath_isFinite {
 bool hkMath_isFinite(float value)
 {
     unsigned int bits;
@@ -55,7 +48,6 @@ bool hkMath_isFinite(float value)
     bits = *p;
     return (bits & 0x7f800000) != 0x7f800000;
 }
-}   // namespace ns_hkMath_isFinite
 
 // @f4 0x141a6b7d0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -154,7 +146,6 @@ void hkbnpCharacterController_setCollisionFilterInfo(int64_t *self,uint32_t filt
 }   // namespace ns_hkbnpCharacterController_setCollisionFilterInfo
 
 // @f4 0x141a6be90
-namespace ns_hkbCharacterController_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -168,10 +159,8 @@ void hkbCharacterController_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbCharacterController_operator_delete
 
 // @f4 0x141a6bee0
-namespace ns_hkbnpCharacterController_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -185,7 +174,6 @@ void hkbnpCharacterController_operator_delete(GameObject* object, uint64_t index
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbnpCharacterController_operator_delete
 
 // @f4 0x141a6bf60
 namespace ns_hkbCharacterController_scalar_deleting_dtor {

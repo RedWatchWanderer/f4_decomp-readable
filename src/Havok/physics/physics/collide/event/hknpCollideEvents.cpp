@@ -21,44 +21,36 @@
 #include "shared/hknpSimulation.h"
 
 // @f4 0x141739a00
-namespace ns_hknpReserved0Event_printCommand {
 void hkOstream_operator_shl_char_2(void*, const char*, void*);
 
 void hknpReserved0Event_printCommand(void* apArg1, void* apArg2, void* apArg3)
 {
     hkOstream_operator_shl_char_2(apArg3, "Reserved", apArg3);
 }
-}   // namespace ns_hknpReserved0Event_printCommand
 
 // @f4 0x141739a20
-namespace ns_hknpReserved1Event_printCommand {
 void hkOstream_operator_shl_char_2(void*, const char*, void*);
 
 void hknpReserved1Event_printCommand(void* apArg1, void* apArg2, void* apArg3)
 {
     hkOstream_operator_shl_char_2(apArg3, "Reserved", apArg3);
 }
-}   // namespace ns_hknpReserved1Event_printCommand
 
 // @f4 0x141739a40
-namespace ns_hknpReserved2Event_printCommand {
 void hkOstream_operator_shl_char_2(void*, const char*, void*);
 
 void hknpReserved2Event_printCommand(void* apArg1, void* apArg2, void* apArg3)
 {
     hkOstream_operator_shl_char_2(apArg3, "Reserved", apArg3);
 }
-}   // namespace ns_hknpReserved2Event_printCommand
 
 // @f4 0x141739a60
-namespace ns_hknpReserved3Event_printCommand {
 void hkOstream_operator_shl_char_2(void*, const char*, void*);
 
 void hknpReserved3Event_printCommand(void* apArg1, void* apArg2, void* apArg3)
 {
     hkOstream_operator_shl_char_2(apArg3, "Reserved", apArg3);
 }
-}   // namespace ns_hknpReserved3Event_printCommand
 
 // @f4 0x141739a80
 namespace ns_hknpManifoldStatusEvent_getStatusAsString {

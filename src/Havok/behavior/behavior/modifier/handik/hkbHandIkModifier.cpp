@@ -99,7 +99,6 @@ __m128 quadCos(const __m128& inX) {
 }   // namespace ns_hkMath_quadCos_hkbHandIkModifier
 
 // @f4 0x141ee17e0
-namespace ns_hkMath_quadAsin_hkbHandIkModifier {
 extern const __m128 hkMath_hkSse_floatOne;  // 1.0 splat
 extern const __m128 hkMath_hkSse_floatHalf;  // 0.5 splat
 extern const __m128 hkMath_hkSse_signMask;  // sign mask
@@ -137,7 +136,6 @@ __m128 hkMath_quadAsin_hkbHandIkModifier(const __m128& xx)
 	const __m128 result = Select(isLarge, _mm_sub_ps(hkMath_hkSse_piOver2, _mm_add_ps(r, r)), r);
 	return _mm_xor_ps(_mm_or_ps(_mm_andnot_ps(isLinear, result), _mm_and_ps(isLinear, x)), sign);
 }
-}   // namespace ns_hkMath_quadAsin_hkbHandIkModifier
 
 // @f4 0x141ee18e0
 namespace ns_hkMath_quadAcos_hkbHandIkModifier {
@@ -939,7 +937,6 @@ void hkArrayUtil_destruct_hkbHandIkModifier_Hand(Table* table, int count)
 }   // namespace ns_hkArrayUtil_destruct_hkbHandIkModifier_Hand
 
 // @f4 0x141ee42f0
-namespace ns_hkbHandIkModifier_Hand_ctor {
 // src: PC_PDB_2019 0x141ee42f0 (declaration types; members are read and written at byte offsets)
 
 void hkStringPtr_ctor_2(uint8_t*, uint8_t*);
@@ -962,7 +959,6 @@ uint64_t hkbHandIkModifier_Hand_ctor(uint8_t* self, uint8_t* a1)
     hkStringPtr_ctor_2((self + 0x58), (a1 + 0x58));
     return (uint64_t)self;
 }
-}   // namespace ns_hkbHandIkModifier_Hand_ctor
 
 // @f4 0x141ee4390
 namespace ns_hkArray_hkbHandIkModifier_Hand_hkContainerHeapAllocator_dtor {
@@ -1116,7 +1112,6 @@ void hkbHandIkModifier_InternalHandData_operator_delete(int64_t argument1)
 }   // namespace ns_hkbHandIkModifier_InternalHandData_operator_delete
 
 // @f4 0x141ee4760
-namespace ns_hkbHandIkModifier_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1130,10 +1125,8 @@ void hkbHandIkModifier_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbHandIkModifier_operator_delete
 
 // @f4 0x141ee49e0
-namespace ns_hkbHandIkModifier_Hand_operator_assign {
 // src: PC_PDB_2019 0x141ee49e0 (declaration types; members are read and written at byte offsets)
 
 uint8_t* hkStringPtr_operator_assign(uint8_t*, uint8_t*);
@@ -1156,7 +1149,6 @@ uint8_t* hkbHandIkModifier_Hand_operator_assign(uint8_t* self, uint8_t* a1)
     hkStringPtr_operator_assign((uint8_t*)((uint64_t)self + (uint64_t)0x58), (uint8_t*)((uint64_t)a1 + (uint64_t)0x58));
     return self;
 }
-}   // namespace ns_hkbHandIkModifier_Hand_operator_assign
 
 // @f4 0x141ee4a90
 namespace ns_hkbHandIkModifier_InternalHandData_scalar_deleting_dtor {

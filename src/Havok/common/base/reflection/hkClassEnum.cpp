@@ -202,7 +202,6 @@ uint32_t hkClassEnum_getSignature(void* data)
 }   // namespace ns_hkClassEnum_getSignature
 
 // @f4 0x1417c5490
-namespace ns_hkClassEnum_writeSignature {
 extern uint64_t hkString_strLen(uint64_t);
 extern void hkOArchive_ctor_hkStreamWriter(uint64_t, uint64_t, uint64_t);
 extern void hkOArchive_dtor(uint64_t);
@@ -241,7 +240,6 @@ void hkClassEnum_writeSignature(uint64_t *self,uint64_t w)
   hkOArchive_dtor((uint64_t)(buffer38));
   return;
 }
-}   // namespace ns_hkClassEnum_writeSignature
 
 // @f4 0x1417c55a0
 namespace ns_hkArray_char_hkContainerHeapAllocator_pushBack_hkClassEnum {

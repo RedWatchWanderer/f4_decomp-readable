@@ -1834,7 +1834,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureEat()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureEat
 
 // @f4 0x142a59330
-namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureEat {
 extern float fHk2BSScaleSC_BGSProcedureEat;
 extern float fBS2HkScaleSC_BGSProcedureEat;
 
@@ -1843,7 +1842,6 @@ float init_bhkConvert_fBS2HkScaleSC_BGSProcedureEat()
     fBS2HkScaleSC_BGSProcedureEat = 1.0f / fHk2BSScaleSC_BGSProcedureEat;
     return 1.0f / fHk2BSScaleSC_BGSProcedureEat;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureEat
 
 // @f4 0x142a59350
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcedureEat {

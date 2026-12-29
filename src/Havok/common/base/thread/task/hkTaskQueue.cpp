@@ -1588,7 +1588,6 @@ hkTaskScheduler::~hkTaskScheduler()
 }   // namespace ns_hkTaskScheduler_dtor
 
 // @f4 0x1417638b0
-namespace ns_hkTaskQueue_EmptyTask_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1602,7 +1601,6 @@ void hkTaskQueue_EmptyTask_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkTaskQueue_EmptyTask_operator_delete
 
 // @f4 0x141763900
 namespace ns_hkTaskQueue_GraphInfo_operator_delete {
@@ -1623,7 +1621,6 @@ void hkTaskQueue_GraphInfo_operator_delete(int64_t argument1)
 }   // namespace ns_hkTaskQueue_GraphInfo_operator_delete
 
 // @f4 0x141763940
-namespace ns_hkTaskQueue_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1637,7 +1634,6 @@ void hkTaskQueue_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkTaskQueue_operator_delete
 
 // @f4 0x141763a70
 namespace ns_hkTaskQueue_EmptyTask_scalar_deleting_dtor {
@@ -1915,12 +1911,10 @@ int MinHeap::hkMinHeap_getSmallerChild(int i) const
 }   // namespace ns_hkMinHeap_getSmallerChild
 
 // @f4 0x141763d90
-namespace ns_hkFreeListArray_isAllocated {
 bool hkFreeListArray_isAllocated(int64_t *self,uint8_t index)
 {
   return *(char *)((uint64_t)index * 0x58 + 0x4c + *self) == '\0';
 }
-}   // namespace ns_hkFreeListArray_isAllocated
 
 // @f4 0x141763db0
 namespace ns_hkArrayBase_hkTaskQueue_PrioritizedTask_pushBack {

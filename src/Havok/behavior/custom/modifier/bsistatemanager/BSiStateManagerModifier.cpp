@@ -211,12 +211,10 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BSIStateManagerModifier_cloneNode
 
 // @f4 0x141f67fe0
-namespace ns_BSIStateManagerModifier_BSIStateManagerStateListener_clone {
 void* BSIStateManagerModifier_BSIStateManagerStateListener_clone(void* value)
 {
     return value;
 }
-}   // namespace ns_BSIStateManagerModifier_BSIStateManagerStateListener_clone
 
 // @f4 0x141f67ff0
 namespace ns_BSIStateManagerModifier_BSIStateManagerStateListener_onEnterImplementation {

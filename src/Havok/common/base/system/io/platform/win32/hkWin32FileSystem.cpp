@@ -246,34 +246,27 @@ void* hkWin32FileSystem_createIterator(void* owner, Win32Impl** out, const void*
 }   // namespace ns_hkWin32FileSystem_createIterator
 
 // @f4 0x1416dd5d0
-namespace ns_s_convertFileNameToNative {
 void hkStringBuf_replace(void*, unsigned char, unsigned char, int);
 
 void s_convertFileNameToNative(void* apArg1)
 {
     hkStringBuf_replace(apArg1, 0x2f, 0x5c, 1);
 }
-}   // namespace ns_s_convertFileNameToNative
 
 // @f4 0x1416dd5f0
-namespace ns_s_combineHiLoDwords {
 uint64_t s_combineHiLoDwords(uint32_t high, uint32_t low)
 {
     return ((uint64_t)high << 32) + low;
 }
-}   // namespace ns_s_combineHiLoDwords
 
 // @f4 0x1416dd610
-namespace ns_s_convertWindowsFiletimeToUnixTime {
 uint64_t s_convertWindowsFiletimeToUnixTime(uint32_t high, uint32_t low)
 {
     uint64_t value = ((uint64_t)high << 32) + 0xfe624e212ac18000ull + low;
     return value * 100;
 }
-}   // namespace ns_s_convertWindowsFiletimeToUnixTime
 
 // @f4 0x1416dd800
-namespace ns_Win32Impl_ctor {
 extern uint8_t Win32Impl_vftable[];
 extern void hkStringPtr_ctor_char(uint64_t, uint64_t);
 
@@ -287,7 +280,6 @@ uint64_t * Win32Impl_ctor(uint64_t *self,uint64_t fs,uint64_t top,uint64_t wildc
   self[5] = 0;
   return self;
 }
-}   // namespace ns_Win32Impl_ctor
 
 // @f4 0x1416dd860
 namespace ns_hkArray_wchar_t_hkContainerTempAllocator_dtor {
@@ -484,7 +476,6 @@ void hkFileSystem_Iterator_Impl_operator_new(unsigned long long value)
 }   // namespace ns_hkFileSystem_Iterator_Impl_operator_new
 
 // @f4 0x1416dda20
-namespace ns_hkFileSystem_Iterator_Impl_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -498,7 +489,6 @@ void hkFileSystem_Iterator_Impl_operator_delete(GameObject* object, uint64_t ind
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkFileSystem_Iterator_Impl_operator_delete
 
 // @f4 0x1416ddaa0
 namespace ns_hkFileSystem_Iterator_Impl_scalar_deleting_dtor {

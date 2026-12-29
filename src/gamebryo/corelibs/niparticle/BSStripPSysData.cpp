@@ -237,7 +237,6 @@ void BSStripPSysData::LoadBinary(NiStream& kStream)
 }   // namespace ns_BSStripPSysData_LoadBinary
 
 // @f4 0x141c7d3d0
-namespace ns_BSStripPSysData_LinkObject {
 void NiPSysData_LinkObject();
 
 void BSStripPSysData_LinkObject(void)
@@ -245,10 +244,8 @@ void BSStripPSysData_LinkObject(void)
     NiPSysData_LinkObject();
     return;
 }
-}   // namespace ns_BSStripPSysData_LinkObject
 
 // @f4 0x141c7d3e0
-namespace ns_BSStripPSysData_RegisterStreamables {
 void NiPSysData_RegisterStreamables();
 
 void BSStripPSysData_RegisterStreamables(void)
@@ -256,7 +253,6 @@ void BSStripPSysData_RegisterStreamables(void)
     NiPSysData_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSStripPSysData_RegisterStreamables
 
 // @f4 0x141c7d3f0
 namespace ns_BSStripPSysData_SaveBinary {
@@ -624,7 +620,6 @@ unsigned __int64 BSStripPSysData_GetPointVelocity(Object* apThis, unsigned short
 }   // namespace ns_BSStripPSysData_GetPointVelocity
 
 // @f4 0x141c7dfc0
-namespace ns_BSStripPSysData_GetPointColor {
 extern "C" void* NiColorA_WHITE;
 
 extern "C" void* BSStripPSysData_GetPointColor(void* self, uint16_t a, uint16_t b)
@@ -638,7 +633,6 @@ extern "C" void* BSStripPSysData_GetPointColor(void* self, uint16_t a, uint16_t 
     }
     return &NiColorA_WHITE;
 }
-}   // namespace ns_BSStripPSysData_GetPointColor
 
 // @f4 0x141c7e000
 namespace ns_BSStripPSysData_GetPointSize {
@@ -761,7 +755,6 @@ extern "C" BSStripPSysData_141c7e0c0* BSStripPSysData_ctor(BSStripPSysData_141c7
 }   // namespace ns_BSStripPSysData_ctor
 
 // @f4 0x141c7e110
-namespace ns_CreateNS_BSStripPSysData_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSStripPSysData_CreateObject();
 
@@ -770,10 +763,8 @@ void CreateNS_BSStripPSysData_Create(void)
     BSStripPSysData_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSStripPSysData_Create
 
 // @f4 0x141c7e8e0
-namespace ns_BSStripPSysData_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -793,7 +784,6 @@ void* BSStripPSysData_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSStripPSysData_scalar_deleting_dtor
 
 // @f4 0x141c7e940
 namespace ns_BSStripPSysData_CreatePointData {
@@ -910,7 +900,6 @@ int BSStripPSysData_StripData_PrevIndex(const Ring_141c7ea90* ring, int index)
 }   // namespace ns_BSStripPSysData_StripData_PrevIndex
 
 // @f4 0x142af3ef0
-namespace ns_init_BSStripPSysData_ms_RTTI {
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t BSStripPSysData_ms_RTTI;
@@ -922,4 +911,3 @@ void RegisterType_BSStripPSysData()
 {
     NiRTTI_ctor(&BSStripPSysData_ms_RTTI, "BSStripPSysData", &NiPSysData_ms_RTTI);
 }
-}   // namespace ns_init_BSStripPSysData_ms_RTTI

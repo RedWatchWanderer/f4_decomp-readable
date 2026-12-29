@@ -566,7 +566,6 @@ template void hkArrayBase<hkDataClass_MemberInfo>::_setSize(hkMemoryAllocator& a
 }   // namespace ns_hkArrayBase_hkDataClass_MemberInfo_setSize
 
 // @f4 0x1417f2980
-namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_clear {
 void hkMapBase_hkDataObject_Handle_int_HandleOps_clear(int64_t *self)
 {
   int value1;
@@ -586,7 +585,6 @@ void hkMapBase_hkDataObject_Handle_int_HandleOps_clear(int64_t *self)
   *(uint32_t *)(self + 1) = *(uint32_t *)(self + 1) & 0x80000000;
   return;
 }
-}   // namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_clear
 
 // @f4 0x1417f29b0
 namespace ns_hkArray_hkDataClass_hkContainerHeapAllocator_clearAndDeallocate {

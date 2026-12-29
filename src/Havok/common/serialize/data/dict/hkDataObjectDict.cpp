@@ -103,7 +103,6 @@ void hkDataWorldDict_dtor(uint64_t *self)
 }   // namespace ns_hkDataWorldDict_dtor
 
 // @f4 0x1417ca760
-namespace ns_hkDataWorldDict_getContents {
 int64_t * hkDataWorldDict_getContents(int64_t argument1,int64_t *argument2)
 {
   int64_t value1;
@@ -116,7 +115,6 @@ int64_t * hkDataWorldDict_getContents(int64_t argument1,int64_t *argument2)
   }
   return argument2;
 }
-}   // namespace ns_hkDataWorldDict_getContents
 
 // @f4 0x1417caa00
 namespace ns_hkDataWorldDict_newObject {
@@ -990,7 +988,6 @@ void* hkDataWorldDict_setClassMemberDefault(Object2* apArg1, Object* apArg2, voi
 }   // namespace ns_hkDataWorldDict_setClassMemberDefault
 
 // @f4 0x1417cbab0
-namespace ns_hkDataWorldDict_findObject {
 int64_t * hkDataWorldDict_findObject(uint64_t argument1,int64_t *argument2,int64_t *argument3)
 {
   int64_t value1;
@@ -1003,7 +1000,6 @@ int64_t * hkDataWorldDict_findObject(uint64_t argument1,int64_t *argument2,int64
   }
   return argument2;
 }
-}   // namespace ns_hkDataWorldDict_findObject
 
 // @f4 0x1417cbad0
 namespace ns_hkDataWorldDict_castObject {
@@ -1325,7 +1321,6 @@ hkDataArrayImpl* hkDataArrayDict_create(hkDataWorldDict* world, const DataType* 
 }   // namespace ns_hkDataArrayDict_create
 
 // @f4 0x1417cbf70
-namespace ns_hkRealArrayImplementation_getReals {
 uint64_t hkRealArrayImplementation_getReals(uint64_t arrayIn, uint64_t numReals)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arrayIn + 0x18);
@@ -1335,7 +1330,6 @@ uint64_t hkRealArrayImplementation_getReals(uint64_t arrayIn, uint64_t numReals)
     }
     return static_cast<uint64_t>(0);
 }
-}   // namespace ns_hkRealArrayImplementation_getReals
 
 // @f4 0x1417cc7f0
 namespace ns_hkMemoryAllocator_bufAlloc_hkDataClass_MemberInfo {
@@ -1877,7 +1871,6 @@ Object* hkDataClass_Cinfo_ctor(Object* apThis)
 }   // namespace ns_hkDataClass_Cinfo_ctor
 
 // @f4 0x1417cd570
-namespace ns_CstringArrayImplementation_ctor {
 extern uint8_t CstringArrayImplementation_vftable[];
 
 uint64_t * CstringArrayImplementation_ctor(uint64_t *self,uint64_t world,uint64_t type)
@@ -1892,21 +1885,16 @@ uint64_t * CstringArrayImplementation_ctor(uint64_t *self,uint64_t world,uint64_
   self[5] = type;
   return self;
 }
-}   // namespace ns_CstringArrayImplementation_ctor
 
 // @f4 0x1417cd5a0
-namespace ns_InternedString_ctor_char {
 void* InternedString_ctor_char(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_InternedString_ctor_char
 
 // @f4 0x1417cd5b0
-namespace ns_InternedString_ctor_hkDataObjectDict {
 Pointer* InternedString_ctor_hkDataObjectDict(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_InternedString_ctor_hkDataObjectDict
 
 // @f4 0x1417cd5c0
 namespace ns_InternedStringHandle_ctor_hkDataObjectDict {
@@ -2518,7 +2506,6 @@ void hkArray_hkDataClass_MemberInfo_hkContainerTempAllocator_dtor(PhysicsArraySt
 }   // namespace ns_hkArray_hkDataClass_MemberInfo_hkContainerTempAllocator_dtor
 
 // @f4 0x1417ce2d0
-namespace ns_hkPointerMap_hkDataArrayImpl_int_hkContainerHeapAllocator_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -2528,10 +2515,8 @@ void hkPointerMap_hkDataArrayImpl_int_hkContainerHeapAllocator_dtor(void* apArg1
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_hkDataArrayImpl_int_hkContainerHeapAllocator_dtor
 
 // @f4 0x1417ce300
-namespace ns_hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -2541,10 +2526,8 @@ void hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_dtor(void* apArg1
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_dtor
 
 // @f4 0x1417ce330
-namespace ns_hkPointerMap_dtor_hkDataClassDict {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -2554,7 +2537,6 @@ void hkPointerMap_dtor_hkDataClassDict(void* apArg1)
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_dtor_hkDataClassDict
 
 // @f4 0x1417ce360
 namespace ns_hkRefPtr_hkDataClassDict_dtor_hkDataObjectDict {
@@ -2583,7 +2565,6 @@ void hkRefPtr_hkDataClassDict_dtor_hkDataObjectDict(ObjectHolder* holder)
 }   // namespace ns_hkRefPtr_hkDataClassDict_dtor_hkDataObjectDict
 
 // @f4 0x1417ce390
-namespace ns_hkRefPtr_InternedStringRefCounted_dtor {
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_InternedStringRefCounted_dtor(SharedObject** slot)
@@ -2601,7 +2582,6 @@ void hkRefPtr_InternedStringRefCounted_dtor(SharedObject** slot)
     }
     *slot = nullptr;
 }
-}   // namespace ns_hkRefPtr_InternedStringRefCounted_dtor
 
 // @f4 0x1417ce3f0
 namespace ns_hkRefPtr_hkDataClassDict_dtor_hkDataObjectDict_2 {
@@ -2975,7 +2955,6 @@ void CstringArrayImplementation_dtor(CStringArray* array)
 }   // namespace ns_CstringArrayImplementation_dtor
 
 // @f4 0x1417ce7e0
-namespace ns_InternedStringHandle_dtor {
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void InternedStringHandle_dtor(SharedObject** slot)
@@ -2993,7 +2972,6 @@ void InternedStringHandle_dtor(SharedObject** slot)
     }
     *slot = nullptr;
 }
-}   // namespace ns_InternedStringHandle_dtor
 
 // @f4 0x1417ce860
 namespace ns_PointerArrayImplementation_dtor {
@@ -3805,7 +3783,6 @@ void hkDataWorldDict_operator_delete(void* p, hk_size_t nbytes)
 }   // namespace ns_hkDataWorldDict_operator_delete
 
 // @f4 0x1417cefc0
-namespace ns_hkRefPtr_InternedStringRefCounted_operator_assign {
 void hkRefPtr_InternedStringRefCounted_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -3829,7 +3806,6 @@ void hkRefPtr_InternedStringRefCounted_operator_assign(SharedObject** slot, Shar
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_InternedStringRefCounted_operator_assign
 
 // @f4 0x1417cf050
 namespace ns_hkRefPtr_hkDataClassDict_operator_assign {
@@ -6997,7 +6973,6 @@ fail:
 }   // namespace ns_StructArrayImplementation_Object_accessByName
 
 // @f4 0x1417d1a40
-namespace ns_hkDataObjectDict_accessByName {
 __int64 hkString_strDup(__int64);
 __int64 hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(__int64, __int64, int, __int64);
 __int64 hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(__int64, __int64, __int64);
@@ -7064,7 +7039,6 @@ __int64 hkDataObjectDict_accessByName(__int64 obj, __int64 obj2, __int64 value)
     *(__int64*)obj2 = obj;
     return obj2;
 }
-}   // namespace ns_hkDataObjectDict_accessByName
 
 // @f4 0x1417d1b40
 namespace ns_StructArrayImplementation_addMember_hkDataObject_MemberHandle {
@@ -7575,14 +7549,12 @@ hkHalf* hkDataArrayImpl::asHalf(hkHalf* dst)
 }   // namespace ns_hkDataArrayImpl_asHalf
 
 // @f4 0x1417d1e90
-namespace ns_ByteArrayImplementation_asInt64 {
 uint32_t ByteArrayImplementation_asInt64(uint64_t self, uint64_t i)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(i)))));
     return static_cast<uint32_t>(value2);
 }
-}   // namespace ns_ByteArrayImplementation_asInt64
 
 // @f4 0x1417d1ed0
 namespace ns_ArrayOfTuplesImplementation_View_asInt64 {
@@ -7647,14 +7619,12 @@ __int64 hkDataArrayImpl::asInt64(int index) const
 }   // namespace ns_hkDataArrayImpl_asInt64
 
 // @f4 0x1417d1f00
-namespace ns_ByteArrayImplementation_asInt {
 uint32_t ByteArrayImplementation_asInt(uint64_t self, uint64_t i)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(i)))));
     return static_cast<uint32_t>(value2);
 }
-}   // namespace ns_ByteArrayImplementation_asInt
 
 // @f4 0x1417d1f10
 namespace ns_StructArrayImplementation_Object_asInt {
@@ -9907,12 +9877,10 @@ void BasicArrayImplementation_hkDataObjectImpl_clear(Obj* self) { self->m_value 
 }   // namespace ns_BasicArrayImplementation_hkDataObjectImpl_clear
 
 // @f4 0x1417d2de0
-namespace ns_hkArrayBase_hkDataClassDict_Enum_clear {
 // src: REASONED sets the field to the observed constant.
 void hkArrayBase_hkDataClassDict_Enum_clear(uint32_t* fields) {
     fields[2] = 0x0;
 }
-}   // namespace ns_hkArrayBase_hkDataClassDict_Enum_clear
 
 // @f4 0x1417d2df0
 namespace ns_hkArrayBase_hkDataArrayImpl_clear {
@@ -9932,12 +9900,10 @@ void Object::hkArrayBase_hkDataArrayImpl_clear()
 }   // namespace ns_hkArrayBase_hkDataArrayImpl_clear
 
 // @f4 0x1417d2e00
-namespace ns_hkArrayBase_hkDataClassDict_clear {
 // src: REASONED sets the field to the observed constant.
 void SetDwordAt8To0(uint32_t* fields) {
     fields[2] = 0x0;
 }
-}   // namespace ns_hkArrayBase_hkDataClassDict_clear
 
 // @f4 0x1417d2e10
 namespace ns_hkArrayBase_hkDataObjectDict_clear {
@@ -10127,7 +10093,6 @@ void Object::hkArrayBase_int64_clear()
 }   // namespace ns_hkArrayBase_int64_clear
 
 // @f4 0x1417d2ec0
-namespace ns_hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_clear {
 void hkMapBase_clear_uint64();
 
 void hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_clear(void)
@@ -10135,7 +10100,6 @@ void hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_clear(void)
     hkMapBase_clear_uint64();
     return;
 }
-}   // namespace ns_hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_clear
 
 // @f4 0x1417d2ed0
 namespace ns_hkSerializeMultiMap_clear_hkDataClassDict {
@@ -10298,13 +10262,11 @@ void InternedStringHandle_clear(RefHolder* self)
 }   // namespace ns_InternedStringHandle_clear
 
 // @f4 0x1417d3010
-namespace ns_RealArrayView_clear {
 class RealArrayView;
 
 void RealArrayView_clear(RealArrayView*)
 {
 }
-}   // namespace ns_RealArrayView_clear
 
 // @f4 0x1417d3020
 namespace ns_StructArrayImplementation_clear {
@@ -10985,12 +10947,10 @@ void Union::clearArray(hkTypeManager::Type* typeIn, Union* u, int n, unsigned in
 }   // namespace ns_Union_clearArray
 
 // @f4 0x1417d35e0
-namespace ns_StructArrayImplementation_Object_createdDuringPatching {
 int StructArrayImplementation_Object_createdDuringPatching()
 {
     return 0;
 }
-}   // namespace ns_StructArrayImplementation_Object_createdDuringPatching
 
 // @f4 0x1417d35f0
 namespace ns_hkDataObjectDict_createdDuringPatching {
@@ -11009,12 +10969,10 @@ int hkDataObjectDict_createdDuringPatching::get() const
 }   // namespace ns_hkDataObjectDict_createdDuringPatching
 
 // @f4 0x1417d3600
-namespace ns_StructArrayImplementation_Object_destroy {
 // Does nothing (an empty override or callback).
 void StructArrayImplementation_Object_destroy()
 {
 }
-}   // namespace ns_StructArrayImplementation_Object_destroy
 
 // @f4 0x1417d3610
 namespace ns_hkDataObjectDict_destroy {
@@ -11343,12 +11301,10 @@ void hkDataObjectDict::destroy()
 }   // namespace ns_hkDataObjectDict_destroy
 
 // @f4 0x1417d3700
-namespace ns_StructArrayImplementation_Object_destroyMember {
 // Does nothing (an empty override or callback).
 void StructArrayImplementation_Object_destroyMember()
 {
 }
-}   // namespace ns_StructArrayImplementation_Object_destroyMember
 
 // @f4 0x1417d3710
 namespace ns_hkDataObjectDict_destroyMember {
@@ -11520,7 +11476,6 @@ Elem16* hkArray_expandOne_hkDataObjectDict(hkArray16* self) {
 }   // namespace ns_hkArray_expandOne_hkDataObjectDict
 
 // @f4 0x1417d38f0
-namespace ns_hkDataWorldDict_ObjectTracker_findTrackedClasses {
 extern unsigned char hkContainerTempAllocator_s_alloc[];
 void hkArrayUtil_reserve(__int64, __int64, __int64, int, int);
 __int64 hkCachedHashMap_getIterator_hkContainerHeapAllocator(__int64);
@@ -11556,7 +11511,6 @@ void hkDataWorldDict_ObjectTracker_findTrackedClasses(__int64 self, __int64 clas
     }
     return;
 }
-}   // namespace ns_hkDataWorldDict_ObjectTracker_findTrackedClasses
 
 // @f4 0x1417d39b0
 namespace ns_hkDataWorldDict_ObjectTracker_findTrackedObjectsByBase {
@@ -11955,7 +11909,6 @@ void hkDataWorldDict::ObjectTracker::findTrackedObjectsByBase(const char* classN
 }   // namespace ns_hkDataWorldDict_ObjectTracker_findTrackedObjectsByBase
 
 // @f4 0x1417d3c30
-namespace ns_StructArrayImplementation_Object_getAllMemberHandles {
 void StructArrayImplementation_Object_getAllMemberHandles(int64_t self,int64_t *handles)
 
 {
@@ -12003,10 +11956,8 @@ void StructArrayImplementation_Object_getAllMemberHandles(int64_t self,int64_t *
   return;
 
 }
-}   // namespace ns_StructArrayImplementation_Object_getAllMemberHandles
 
 // @f4 0x1417d3c90
-namespace ns_hkDataObjectDict_getAllMemberHandles {
 void hkDataObjectDict_getAllMemberHandles(int64_t self,int64_t *handles)
 {
   int64_t value1;
@@ -12031,7 +11982,6 @@ void hkDataObjectDict_getAllMemberHandles(int64_t self,int64_t *handles)
   }
   return;
 }
-}   // namespace ns_hkDataObjectDict_getAllMemberHandles
 
 // @f4 0x1417d3cf0
 namespace ns_hkDataClassDict_getAllMemberInfo {
@@ -12085,14 +12035,12 @@ void hkDataClassDict_getAllMemberInfo(Node* head, Context* context)
 }   // namespace ns_hkDataClassDict_getAllMemberInfo
 
 // @f4 0x1417d3d80
-namespace ns_BasicArrayImplementation_unsigned_char_getAllocator {
 // src: reasoned - chained pointer 0x20 -> 0x18
 void* BasicArrayImplementation_unsigned_char_getAllocator(void* self)
 {
     void* inner = *(void**)((char*)self + 0x20);
     return *(void**)((char*)inner + 0x18);
 }
-}   // namespace ns_BasicArrayImplementation_unsigned_char_getAllocator
 
 // @f4 0x1417d3d90
 namespace ns_BasicArrayImplementation_float_getAllocator {
@@ -12276,14 +12224,12 @@ void* Object::hkDataClassDict_getAllocator()
 }   // namespace ns_hkDataClassDict_getAllocator
 
 // @f4 0x1417d3e00
-namespace ns_hkDataObjectDict_getAllocator {
 // src: REASONED follows the stored pointers and returns the final field.
 uint64_t ReadNestedQwordAt10And10And18(const void* const* fields) {
     const void* const* level1 = static_cast<const void* const*>(fields[2]);
     const uint64_t* level2 = static_cast<const uint64_t*>(level1[2]);
     return level2[3];
 }
-}   // namespace ns_hkDataObjectDict_getAllocator
 
 // @f4 0x1417d3e10
 namespace ns_hkArrayBase_hkDataClassDict_Enum_getCapacity {
@@ -12468,54 +12414,44 @@ uint32_t hkArrayBase_int64_getCapacity(Object* obj)
 }   // namespace ns_hkArrayBase_int64_getCapacity
 
 // @f4 0x1417d3ef0
-namespace ns_BasicArrayImplementation_unsigned_char_getClass {
 class ByteArrayImplementation;
 
 int BasicArrayImplementation_unsigned_char_getClass(const ByteArrayImplementation*)
 {
     return 0;
 }
-}   // namespace ns_BasicArrayImplementation_unsigned_char_getClass
 
 // @f4 0x1417d3f00
-namespace ns_BasicArrayImplementation_float_getClass {
 class RealArrayImplementation;
 
 int BasicArrayImplementation_float_getClass(const RealArrayImplementation*)
 {
     return 0;
 }
-}   // namespace ns_BasicArrayImplementation_float_getClass
 
 // @f4 0x1417d3f10
-namespace ns_BasicArrayImplementation_char_getClass {
 class CstringArrayImplementation;
 
 int BasicArrayImplementation_char_getClass(const CstringArrayImplementation*)
 {
     return 0;
 }
-}   // namespace ns_BasicArrayImplementation_char_getClass
 
 // @f4 0x1417d3f20
-namespace ns_BasicArrayImplementation_hkDataArrayImpl_getClass {
 class ArrayArrayImplementation;
 
 int BasicArrayImplementation_hkDataArrayImpl_getClass(const ArrayArrayImplementation*)
 {
     return 0;
 }
-}   // namespace ns_BasicArrayImplementation_hkDataArrayImpl_getClass
 
 // @f4 0x1417d3f30
-namespace ns_BasicArrayImplementation_hkDataObjectImpl_getClass {
 class PointerArrayImplementation;
 
 int BasicArrayImplementation_hkDataObjectImpl_getClass(const PointerArrayImplementation*)
 {
     return 0;
 }
-}   // namespace ns_BasicArrayImplementation_hkDataObjectImpl_getClass
 
 // @f4 0x1417d3f40
 namespace ns_ArrayOfTuplesImplementation_getClass {
@@ -12604,14 +12540,12 @@ void Object::StructArrayImplementation_Object_getClass()
 }   // namespace ns_StructArrayImplementation_Object_getClass
 
 // @f4 0x1417d3fa0
-namespace ns_RealArrayView_getClass {
 class RealArrayView;
 
 int RealArrayView_getClass(const RealArrayView*)
 {
     return 0;
 }
-}   // namespace ns_RealArrayView_getClass
 
 // @f4 0x1417d3fb0
 namespace ns_StructArrayImplementation_getClass {
@@ -12629,24 +12563,20 @@ void* StructArrayImplementation_getClass(UnkObject* self) {
 }   // namespace ns_StructArrayImplementation_getClass
 
 // @f4 0x1417d3fc0
-namespace ns_VariableIntArrayImplementation_getClass {
 class VariableIntArrayImplementation;
 
 int VariableIntArrayImplementation_getClass(const VariableIntArrayImplementation*)
 {
     return 0;
 }
-}   // namespace ns_VariableIntArrayImplementation_getClass
 
 // @f4 0x1417d3fd0
-namespace ns_VecArrayImplementation_getClass {
 class VecArrayImplementation;
 
 int VecArrayImplementation_getClass(const VecArrayImplementation*)
 {
     return 0;
 }
-}   // namespace ns_VecArrayImplementation_getClass
 
 // @f4 0x1417d3fe0
 namespace ns_ArrayOfTuplesImplementation_View_getClass {
@@ -12675,12 +12605,10 @@ uint64_t ArrayOfTuplesImplementation_View_getClass(int64_t *self)
 }   // namespace ns_ArrayOfTuplesImplementation_View_getClass
 
 // @f4 0x1417d4030
-namespace ns_hkDataObjectDict_getClass {
 uint64_t hkDataObjectDict_getClass(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_hkDataObjectDict_getClass
 
 // @f4 0x1417d4040
 namespace ns_hkDataClassDict_getDeclaredMemberIndexByName {
@@ -12950,7 +12878,6 @@ int hkDataClassDict::getDeclaredMemberIndexByName(const char* nameIn) const
 }   // namespace ns_hkDataClassDict_getDeclaredMemberIndexByName
 
 // @f4 0x1417d4100
-namespace ns_hkDataClassDict_getDeclaredMemberInfo {
 void hkDataClassDict_getDeclaredMemberInfo(int64_t self,int i,uint64_t *info)
 {
   uint64_t value1;
@@ -12964,7 +12891,6 @@ void hkDataClassDict_getDeclaredMemberInfo(int64_t self,int i,uint64_t *info)
   info[3] = memberInfo_m_data[3];
   return;
 }
-}   // namespace ns_hkDataClassDict_getDeclaredMemberInfo
 
 // @f4 0x1417d4130
 namespace ns_hkDataRefCounted_getExternalReferenceCount {
@@ -13121,20 +13047,16 @@ Object* hkDataObjectDict_getHandle(void* apArg1, Object* apArg2)
 }   // namespace ns_hkDataObjectDict_getHandle
 
 // @f4 0x1417d4260
-namespace ns_hkDataArray_getImplementation {
 __int64 hkDataArray_getImplementation(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_hkDataArray_getImplementation
 
 // @f4 0x1417d4270
-namespace ns_hkDataClass_getImplementation_hkDataObjectDict {
 __int64 hkDataClass_getImplementation_hkDataObjectDict(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_hkDataClass_getImplementation_hkDataObjectDict
 
 // @f4 0x1417d4280
 namespace ns_hkDataClass_getImplementation_hkDataObjectDict_2 {
@@ -13151,12 +13073,10 @@ uint64_t hkDataClass_getImplementation_hkDataObjectDict_2(const Object* object)
 }   // namespace ns_hkDataClass_getImplementation_hkDataObjectDict_2
 
 // @f4 0x1417d4290
-namespace ns_hkDataObject_getImplementation {
 __int64 hkDataObject_getImplementation(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_hkDataObject_getImplementation
 
 // @f4 0x1417d42a0
 namespace ns_hkDataObjectDict_getInnerWorld {
@@ -13272,7 +13192,6 @@ int64_t hkPointerMap_getIterator(Container* object)
 }   // namespace ns_hkPointerMap_getIterator
 
 // @f4 0x1417d4320
-namespace ns_hkStringMap_char_hkContainerHeapAllocator_getIterator {
 void hkCachedHashMap_getIterator_hkContainerHeapAllocator();
 
 void hkStringMap_char_hkContainerHeapAllocator_getIterator(void)
@@ -13280,10 +13199,8 @@ void hkStringMap_char_hkContainerHeapAllocator_getIterator(void)
     hkCachedHashMap_getIterator_hkContainerHeapAllocator();
     return;
 }
-}   // namespace ns_hkStringMap_char_hkContainerHeapAllocator_getIterator
 
 // @f4 0x1417d4330
-namespace ns_hkStringMap_getIterator_InternedStringRefCounted {
 void hkCachedHashMap_getIterator_hkContainerHeapAllocator();
 
 void hkStringMap_getIterator_InternedStringRefCounted(void)
@@ -13291,10 +13208,8 @@ void hkStringMap_getIterator_InternedStringRefCounted(void)
     hkCachedHashMap_getIterator_hkContainerHeapAllocator();
     return;
 }
-}   // namespace ns_hkStringMap_getIterator_InternedStringRefCounted
 
 // @f4 0x1417d4340
-namespace ns_hkStringMap_hkDataClassDict_hkContainerHeapAllocator_getIterator {
 void hkCachedHashMap_getIterator_hkContainerHeapAllocator();
 
 void hkStringMap_hkDataClassDict_hkContainerHeapAllocator_getIterator(void)
@@ -13302,7 +13217,6 @@ void hkStringMap_hkDataClassDict_hkContainerHeapAllocator_getIterator(void)
     hkCachedHashMap_getIterator_hkContainerHeapAllocator();
     return;
 }
-}   // namespace ns_hkStringMap_hkDataClassDict_hkContainerHeapAllocator_getIterator
 
 // @f4 0x1417d4350
 namespace ns_hkPointerMap_hkDataArrayImpl_int_hkContainerHeapAllocator_getKey {
@@ -13529,7 +13443,6 @@ void hkDataClassDict_getMemberInfo(const hkDataClassDict* self, int memberIndex,
 }   // namespace ns_hkDataClassDict_getMemberInfo
 
 // @f4 0x1417d44e0
-namespace ns_hkDataObjectDict_getMemberInfo {
 void hkDataObjectDict_getMemberInfo(uint64_t self,uint64_t *handle,uint64_t *infoOut)
 {
   uint64_t value1;
@@ -13541,15 +13454,12 @@ void hkDataObjectDict_getMemberInfo(uint64_t self,uint64_t *handle,uint64_t *inf
   infoOut[3] = handle[3];
   return;
 }
-}   // namespace ns_hkDataObjectDict_getMemberInfo
 
 // @f4 0x1417d45b0
-namespace ns_StructArrayImplementation_Object_getMemberIterator {
 int StructArrayImplementation_Object_getMemberIterator()
 {
     return 0;
 }
-}   // namespace ns_StructArrayImplementation_Object_getMemberIterator
 
 // @f4 0x1417d45c0
 namespace ns_hkDataObjectDict_getMemberIterator {
@@ -13782,7 +13692,6 @@ int64_t hkPointerMap_getNext(Container* object, int32_t startIndex)
 }   // namespace ns_hkPointerMap_getNext
 
 // @f4 0x1417d46d0
-namespace ns_hkStringMap_char_hkContainerHeapAllocator_getNext {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext();
 
 void hkStringMap_char_hkContainerHeapAllocator_getNext(void)
@@ -13790,10 +13699,8 @@ void hkStringMap_char_hkContainerHeapAllocator_getNext(void)
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext();
     return;
 }
-}   // namespace ns_hkStringMap_char_hkContainerHeapAllocator_getNext
 
 // @f4 0x1417d46e0
-namespace ns_hkStringMap_InternedStringRefCounted_hkContainerHeapAllocator_getNext {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext();
 
 void hkStringMap_InternedStringRefCounted_hkContainerHeapAllocator_getNext(void)
@@ -13801,10 +13708,8 @@ void hkStringMap_InternedStringRefCounted_hkContainerHeapAllocator_getNext(void)
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext();
     return;
 }
-}   // namespace ns_hkStringMap_InternedStringRefCounted_hkContainerHeapAllocator_getNext
 
 // @f4 0x1417d46f0
-namespace ns_hkStringMap_hkDataClassDict_hkContainerHeapAllocator_getNext {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext();
 
 void hkStringMap_hkDataClassDict_hkContainerHeapAllocator_getNext(void)
@@ -13812,7 +13717,6 @@ void hkStringMap_hkDataClassDict_hkContainerHeapAllocator_getNext(void)
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext();
     return;
 }
-}   // namespace ns_hkStringMap_hkDataClassDict_hkContainerHeapAllocator_getNext
 
 // @f4 0x1417d4700
 namespace ns_hkSerializeMultiMap_getNextIndex_hkDataObjectDict_2 {
@@ -13855,12 +13759,10 @@ unsigned int hkSerializeMultiMap_getNextIndex_hkDataObjectDict(const Array* arra
 }   // namespace ns_hkSerializeMultiMap_getNextIndex_hkDataObjectDict
 
 // @f4 0x1417d4720
-namespace ns_StructArrayImplementation_Object_getNextMember {
 unsigned int StructArrayImplementation_Object_getNextMember(const void* context, unsigned int value)
 {
     return value + 1;
 }
-}   // namespace ns_StructArrayImplementation_Object_getNextMember
 
 // @f4 0x1417d4730
 namespace ns_hkDataObjectDict_getNextMember {

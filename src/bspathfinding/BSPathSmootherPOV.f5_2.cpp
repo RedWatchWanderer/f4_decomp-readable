@@ -3,8 +3,6 @@
 #include "Setting.h"
 
 // @f4 0x142b392c0
-namespace ns_init_fPOVSmootherAvoidNodeCost {
 // src: PC_PDB_2019 0x142b392c0: fPOVSmootherAvoidNodeCost. One definition, two functions: its dynamic initializer 0x142b392c0 and its atexit
 // destructor 0x142c021e0.
 SettingT<INISettingCollection> fPOVSmootherAvoidNodeCost("fPOVSmootherAvoidNodeCost:Pathfinding", 7.0f);
-}   // namespace ns_init_fPOVSmootherAvoidNodeCost

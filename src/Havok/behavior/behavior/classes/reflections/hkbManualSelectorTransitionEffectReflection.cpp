@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x141de5530
-namespace ns_finishLoadedObjecthkbManualSelectorTransitionEffect {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbManualSelectorTransitionEffect_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -15,7 +14,6 @@ void finishLoadedObjecthkbManualSelectorTransitionEffect(void* apThis)
 	if (apThis)
 		hkbManualSelectorTransitionEffect_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbManualSelectorTransitionEffect
 
 // @f4 0x141de5550
 namespace ns_cleanupLoadedObjecthkbManualSelectorTransitionEffect {
@@ -35,7 +33,6 @@ void cleanupLoadedObjecthkbManualSelectorTransitionEffect(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbManualSelectorTransitionEffect
 
 // @f4 0x141de5560
-namespace ns_getVtablehkbManualSelectorTransitionEffect {
 void hkbManualSelectorTransitionEffect_ctor_hkFinishLoadedObjectFlag(void* buffer, uint32_t flags);
 
 void* getVtablehkbManualSelectorTransitionEffect()
@@ -44,10 +41,8 @@ void* getVtablehkbManualSelectorTransitionEffect()
     hkbManualSelectorTransitionEffect_ctor_hkFinishLoadedObjectFlag(buffer, 0);
     return *(void**)buffer;
 }
-}   // namespace ns_getVtablehkbManualSelectorTransitionEffect
 
 // @f4 0x142afdb90
-namespace ns_init_hkbManualSelectorTransitionEffectClass {
 extern unsigned char hkbManualSelectorTransitionEffect_Members[];
 extern unsigned char hkbManualSelectorTransitionEffect_Attributes[];
 extern unsigned char hkbManualSelectorTransitionEffect_Default[];
@@ -60,7 +55,6 @@ void init_hkbManualSelectorTransitionEffectClass()
 {
     hkClass_ctor(hkbManualSelectorTransitionEffectClass, "hkbManualSelectorTransitionEffect", hkbTransitionEffectClass, 232, 0, 0, 0, 0, hkbManualSelectorTransitionEffect_Members, 7, hkbManualSelectorTransitionEffect_Default, hkbManualSelectorTransitionEffect_Attributes, 0, 0);
 }
-}   // namespace ns_init_hkbManualSelectorTransitionEffectClass
 
 // @f4 0x142afdc10
 namespace ns_init_hkbManualSelectorTransitionEffectTypeInfo {

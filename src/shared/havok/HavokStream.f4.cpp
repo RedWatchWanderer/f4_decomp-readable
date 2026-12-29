@@ -256,8 +256,6 @@ SettingT<INISettingCollection> bDisableHavokAsserts("bDisableHavokAsserts:HAVOK"
 }   // namespace ns_init_bDisableHavokAsserts
 
 // @f4 0x142b70310
-namespace ns_atexit_bDisableHavokAsserts {
 // src: PC_PDB_2019 0x1429d94e0: bDisableHavokAsserts. One definition, two functions: its dynamic initializer 0x1429d94e0 and its atexit
 // destructor 0x142b70310.
 SettingT<INISettingCollection> bDisableHavokAsserts("bDisableHavokAsserts:HAVOK", false);
-}   // namespace ns_atexit_bDisableHavokAsserts

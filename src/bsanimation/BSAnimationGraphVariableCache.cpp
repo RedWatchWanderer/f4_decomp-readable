@@ -217,7 +217,6 @@ void BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_int(int64_t se
 }   // namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_int
 
 // @f4 0x141721750
-namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_float {
 extern void GetGraphVariableFromCacheHelper_float(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_float(int64_t self,uint64_t arVariable,uint64_t arfOut)
@@ -225,7 +224,6 @@ void BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_float(int64_t 
   GetGraphVariableFromCacheHelper_float((uint64_t)(arVariable), (uint64_t)(arfOut), (uint64_t)(self), (uint64_t)(self + 0x38), (uint64_t)(*(uint64_t *)&((fields::BSAnimationGraphVariableCache *)self)->rLock));
   return;
 }
-}   // namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_float
 
 // @f4 0x141721780
 namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_uint_bool {
@@ -404,7 +402,6 @@ bool BSAnimationGraphVariableCache_lambda_4fdb9952_helper_func_cdecl(ManagedObje
 }   // namespace ns_BSAnimationGraphVariableCache_lambda_4fdb9952_helper_func_cdecl
 
 // @f4 0x141721990
-namespace ns_BSTArray_Add_AnimVariableCacheInfo {
 extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable;
 extern uint8_t BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 uint32_t BSTArrayBase_AddUninitialized(uint8_t *, uint8_t *, uint32_t, uint32_t);
@@ -426,7 +423,6 @@ uint32_t BSTArray_Add_AnimVariableCacheInfo(uint8_t *self,uint8_t *aP0, uint8_t 
     }
     return addUninitialized;
 }
-}   // namespace ns_BSTArray_Add_AnimVariableCacheInfo
 
 // @f4 0x141721a30
 namespace ns_BSTArray_ConstructItems_AnimVariableCacheInfo {
@@ -803,14 +799,12 @@ uint32_t BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_AddUninitialized(B
 }   // namespace ns_BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x141722320
-namespace ns_AnimVariableCacheInfoFindFunctor {
 void* BSFixedString_QString(void*, void*);
 
 bool AnimVariableCacheInfoFindFunctor(void* apArg1, void* apArg2)
 {
     return (apArg2 == BSFixedString_QString(apArg1, apArg2));
 }
-}   // namespace ns_AnimVariableCacheInfoFindFunctor
 
 // @f4 0x141722340
 namespace ns_BSTArray_hkbVariableValue_BSTArrayHeapAllocator_Clear {
@@ -1001,7 +995,6 @@ void InitINISetting_bUseVariableCache_Animation()
 }   // namespace ns_init_bUseVariableCacheS
 
 // @f4 0x142bfc9e0
-namespace ns_atexit_bUseVariableCacheS {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -1018,4 +1011,3 @@ void DestroyINISetting_bUseVariableCache_Animation()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bUseVariableCacheS));
 	Setting_dtor(&bUseVariableCacheS);
 }
-}   // namespace ns_atexit_bUseVariableCacheS

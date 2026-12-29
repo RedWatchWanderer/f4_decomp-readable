@@ -243,7 +243,6 @@ void Scaleform_GFx_MovieImpl_SetASMovieRoot(Object* apThis, unsigned __int64 aui
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetASMovieRoot
 
 // @f4 0x142109000
-namespace ns_Scaleform_GFx_MovieImpl_SetActionErrorsSuppress {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt2F80Mask40(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -252,7 +251,6 @@ void SetDwordBitAt2F80Mask40(uint32_t* fields, bool enabled) {
         fields[3040] &= ~0x40;
     }
 }
-}   // namespace ns_Scaleform_GFx_MovieImpl_SetActionErrorsSuppress
 
 // @f4 0x142109020
 namespace ns_Scaleform_Render_Color_SetAlpha {
@@ -411,13 +409,11 @@ void Scaleform_GFx_MovieImpl_SetCaptureThread(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetCaptureThread
 
 // @f4 0x142109140
-namespace ns_Scaleform_Render_Color_SetColor_GFx_PlayerImpl {
 // Copies one 32-bit value from the source word to the destination word.
 void Scaleform_Render_Color_SetColor_GFx_PlayerImpl(int* dst, const int* src)
 {
     *dst = *src;
 }
-}   // namespace ns_Scaleform_Render_Color_SetColor_GFx_PlayerImpl
 
 // @f4 0x142109150
 namespace ns_Scaleform_Render_Color_SetColor_uchar {
@@ -441,13 +437,11 @@ void Scaleform_Render_Color_SetColor_uchar(Object* apThis, unsigned char auiArg1
 }   // namespace ns_Scaleform_Render_Color_SetColor_uchar
 
 // @f4 0x142109170
-namespace ns_Scaleform_Render_Color_SetColor_ulong {
 // Stores a value through the given pointer.
 void Scaleform_Render_Color_SetColor_ulong(int *target, int value)
 {
     *target = value;
 }
-}   // namespace ns_Scaleform_Render_Color_SetColor_ulong
 
 // @f4 0x142109180
 namespace ns_Scaleform_GFx_MovieImpl_SetControllerCount {
@@ -467,7 +461,6 @@ void Scaleform_GFx_MovieImpl_SetControllerCount_Object::Scaleform_GFx_MovieImpl_
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetControllerCount
 
 // @f4 0x1421091a0
-namespace ns_Scaleform_GFx_MovieImpl_SetControllerFocusGroup {
 uint8_t Scaleform_GFx_MovieImpl_SetControllerFocusGroup(uint64_t self, uint64_t controllerIdx, uint64_t focusGroupIndex)
 {
     if (!(static_cast<uint32_t>(controllerIdx) >= 16)) {
@@ -484,7 +477,6 @@ uint8_t Scaleform_GFx_MovieImpl_SetControllerFocusGroup(uint64_t self, uint64_t 
     }
     return 0;
 }
-}   // namespace ns_Scaleform_GFx_MovieImpl_SetControllerFocusGroup
 
 // @f4 0x1421091d0
 namespace ns_Scaleform_GFx_MouseState_SetCursorType {
@@ -1435,7 +1427,6 @@ void Scaleform_GFx_MovieImpl_SetSafeRect(void* apThis, const Scaleform__GFx__Mov
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetSafeRect
 
 // @f4 0x142109fd0
-namespace ns_Scaleform_GFx_MovieImpl_SetStageAutoOrients {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt2F80Mask4000(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -1444,7 +1435,6 @@ void SetDwordBitAt2F80Mask4000(uint32_t* fields, bool enabled) {
         fields[3040] &= ~0x4000;
     }
 }
-}   // namespace ns_Scaleform_GFx_MovieImpl_SetStageAutoOrients
 
 // @f4 0x14210a100
 namespace ns_Scaleform_GFx_MouseState_SetTopmostEntity {
@@ -1761,7 +1751,6 @@ void Scaleform_GFx_Movie_SetVariableArraySize(Obj* self) { self->m_obj->target()
 }   // namespace ns_Scaleform_GFx_Movie_SetVariableArraySize
 
 // @f4 0x14210a210
-namespace ns_Scaleform_GFx_MovieImpl_SetVerboseAction {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt2F80Mask4(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -1770,7 +1759,6 @@ void SetDwordBitAt2F80Mask4(uint32_t* fields, bool enabled) {
         fields[3040] &= ~0x4;
     }
 }
-}   // namespace ns_Scaleform_GFx_MovieImpl_SetVerboseAction
 
 // @f4 0x14210a230
 namespace ns_Scaleform_Render_ScreenToWorld_SetView {
@@ -2351,7 +2339,6 @@ void Owner_14210a750::Scaleform_GFx_MovieImpl_ShutdownTimersForMovieDef(void* ar
 }   // namespace ns_Scaleform_GFx_MovieImpl_ShutdownTimersForMovieDef
 
 // @f4 0x14210a800
-namespace ns_Scaleform_GFx_MovieImpl_StopDrag {
 uint32_t Scaleform_GFx_MovieImpl_StopDrag(uint64_t self, uint64_t mouseIndex)
 {
     *reinterpret_cast<uint64_t*>(self + ((static_cast<uint64_t>(static_cast<uint32_t>(mouseIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(mouseIndex)) * 2) + static_cast<uint64_t>(static_cast<uint32_t>(mouseIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(mouseIndex)) * 2)) * 8) + 0x28c8) = static_cast<uint64_t>(0);
@@ -2359,10 +2346,8 @@ uint32_t Scaleform_GFx_MovieImpl_StopDrag(uint64_t self, uint64_t mouseIndex)
     *reinterpret_cast<uint32_t*>(self + ((static_cast<uint64_t>(static_cast<uint32_t>(mouseIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(mouseIndex)) * 2) + static_cast<uint64_t>(static_cast<uint32_t>(mouseIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(mouseIndex)) * 2)) * 8) + 0x28f4) = 0xffffffffu;
     return 0;
 }
-}   // namespace ns_Scaleform_GFx_MovieImpl_StopDrag
 
 // @f4 0x14210a830
-namespace ns_Scaleform_GFx_MovieImpl_StopDragCharacter {
 void Scaleform_GFx_MovieImpl_StopDragCharacter(uint64_t self, uint64_t ch)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28c8);
@@ -2372,7 +2357,6 @@ void Scaleform_GFx_MovieImpl_StopDragCharacter(uint64_t self, uint64_t ch)
         *reinterpret_cast<uint64_t*>(self + 0x28d0) = static_cast<uint64_t>(0);
     }
 }
-}   // namespace ns_Scaleform_GFx_MovieImpl_StopDragCharacter
 
 // @f4 0x14210a860
 namespace ns_Scaleform_GFx_MovieImpl_SuspendGC {
@@ -2410,12 +2394,10 @@ void Object_14210a860::Scaleform_GFx_MovieImpl_SuspendGC()
 }   // namespace ns_Scaleform_GFx_MovieImpl_SuspendGC
 
 // @f4 0x14210a870
-namespace ns_Scaleform_Alg_ByteUtil_SwapOrder_ushort {
 // Swap the two bytes of a 16-bit value (endian conversion).
 uint32_t Scaleform_Alg_ByteUtil_SwapOrder_ushort(uint16_t value) {
     return (uint16_t)((value << 8) | (value >> 8));
 }
-}   // namespace ns_Scaleform_Alg_ByteUtil_SwapOrder_ushort
 
 // @f4 0x14210ab00
 namespace ns_Scaleform_GFx_Value_ToStringW {
@@ -3074,7 +3056,6 @@ template void Matrix3x4<float>::View(const Point3<float>& eyePt, const Point3<fl
 }   // namespace ns_Scaleform_Render_Matrix3x4_float_View
 
 // @f4 0x14210cad0
-namespace ns_Scaleform_Render_Matrix3x4_float_ViewLH {
 float sqrtf_2(float, float, float);
 uint64_t Scaleform_Render_Matrix3x4_float_View(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -3099,10 +3080,8 @@ uint64_t Scaleform_Render_Matrix3x4_float_ViewLH(uint64_t self, uint64_t eyePt, 
     const uint64_t callResult1541 = Scaleform_Render_Matrix3x4_float_View(self, eyePt, reinterpret_cast<uintptr_t>(&localState1), upVec);
     return callResult1541;
 }
-}   // namespace ns_Scaleform_Render_Matrix3x4_float_ViewLH
 
 // @f4 0x14210cb90
-namespace ns_Scaleform_Render_Matrix3x4_float_ViewRH {
 float sqrtf_2(float, float, float);
 uint64_t Scaleform_Render_Matrix3x4_float_View(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -3127,7 +3106,6 @@ uint64_t Scaleform_Render_Matrix3x4_float_ViewRH(uint64_t self, uint64_t eyePt, 
     const uint64_t callResult1541 = Scaleform_Render_Matrix3x4_float_View(self, eyePt, reinterpret_cast<uintptr_t>(&localState1), upVec);
     return callResult1541;
 }
-}   // namespace ns_Scaleform_Render_Matrix3x4_float_ViewRH
 
 // @f4 0x142b152c0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_PlayerImpl {

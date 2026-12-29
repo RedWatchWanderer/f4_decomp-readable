@@ -63,7 +63,6 @@ void bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_dtor(Object* 
 }   // namespace ns_bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_dtor
 
 // @f4 0x14260acd0
-namespace ns_bnet_impl_FixedWString_48_1_1_bnet_impl_StdAllocator_wchar_t_ctor {
 void bnet_impl_detail_FixedString_ctor_wchar_t_48(void* apThis);
 
 void* bnet_impl_FixedWString_48_1_1_bnet_impl_StdAllocator_wchar_t_ctor(void* apThis)
@@ -71,7 +70,6 @@ void* bnet_impl_FixedWString_48_1_1_bnet_impl_StdAllocator_wchar_t_ctor(void* ap
 	bnet_impl_detail_FixedString_ctor_wchar_t_48(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedWString_48_1_1_bnet_impl_StdAllocator_wchar_t_ctor
 
 // @f4 0x14260acf0
 namespace ns_bnet_impl_FixedWString_48_1_1_bnet_impl_StdAllocator_wchar_t_ctor_2 {
@@ -139,7 +137,6 @@ WideString::WideString(const char* apText)
 }   // namespace ns_bnet_impl_FixedWString_150_1_1_bnet_impl_StdAllocator_wchar_t_ctor
 
 // @f4 0x14260ade0
-namespace ns_bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_ctor {
 void bnet_impl_detail_FixedString_ctor_wchar_t_4048(void* apThis);
 
 void* bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_ctor(void* apThis)
@@ -147,7 +144,6 @@ void* bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_ctor(void* 
 	bnet_impl_detail_FixedString_ctor_wchar_t_4048(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_ctor
 
 // @f4 0x14260bc20
 namespace ns_bnet_impl_FixedWString_48_1_1_bnet_impl_StdAllocator_wchar_t_dtor {
@@ -242,7 +238,6 @@ void bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_dtor(Object*
 }   // namespace ns_bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_dtor
 
 // @f4 0x14260c430
-namespace ns_bnet_impl_FixedWString_operator_assign_48_1 {
 void bnet_impl_detail_FixedString_operator_assign_wchar_t_48_1(void* apThis);
 
 void* bnet_impl_FixedWString_operator_assign_48_1(void* apThis)
@@ -250,10 +245,8 @@ void* bnet_impl_FixedWString_operator_assign_48_1(void* apThis)
 	bnet_impl_detail_FixedString_operator_assign_wchar_t_48_1(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedWString_operator_assign_48_1
 
 // @f4 0x14260c450
-namespace ns_bnet_impl_FixedWString_operator_assign_2000_char {
 __int64 bnet_impl_StringUtil_CodePointLength_char(const void* apString);
 void bnet_impl_FixedWString_2000_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(void* apThis, const void* apString, __int64 aiLength);
 
@@ -262,10 +255,8 @@ void* bnet_impl_FixedWString_operator_assign_2000_char(void* apThis, const void*
 	bnet_impl_FixedWString_2000_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(apThis, apString, bnet_impl_StringUtil_CodePointLength_char(apString) + 1);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedWString_operator_assign_2000_char
 
 // @f4 0x14260c490
-namespace ns_bnet_impl_FixedWString_operator_assign_150_char {
 __int64 bnet_impl_StringUtil_CodePointLength_char(const void* apString);
 void bnet_impl_FixedWString_150_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(void* apThis, const void* apString, __int64 aiLength);
 
@@ -274,10 +265,8 @@ void* bnet_impl_FixedWString_operator_assign_150_char(void* apThis, const void* 
 	bnet_impl_FixedWString_150_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(apThis, apString, bnet_impl_StringUtil_CodePointLength_char(apString) + 1);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedWString_operator_assign_150_char
 
 // @f4 0x14260c4d0
-namespace ns_bnet_impl_FixedWString_operator_assign_4048_1 {
 void bnet_impl_detail_FixedString_operator_assign_wchar_t_4048_1(void* apThis);
 
 void* bnet_impl_FixedWString_operator_assign_4048_1(void* apThis)
@@ -285,10 +274,8 @@ void* bnet_impl_FixedWString_operator_assign_4048_1(void* apThis)
 	bnet_impl_detail_FixedString_operator_assign_wchar_t_4048_1(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedWString_operator_assign_4048_1
 
 // @f4 0x14260ed80
-namespace ns_bnet_impl_FixedWString_2000_1_1_bnet_impl_StdAllocator_wchar_t_Set {
 uint64_t bnet_impl_StringUtil_CodePointLength_char(void* source);
 uint64_t bnet_impl_FixedWString_2000_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(void* object, void* source, uint64_t count);
 
@@ -297,10 +284,8 @@ uint64_t bnet_impl_FixedWString_2000_1_1_bnet_impl_StdAllocator_wchar_t_Set(void
     uint64_t count = bnet_impl_StringUtil_CodePointLength_char(source);
     return bnet_impl_FixedWString_2000_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(object, source, count + 1);
 }
-}   // namespace ns_bnet_impl_FixedWString_2000_1_1_bnet_impl_StdAllocator_wchar_t_Set
 
 // @f4 0x14260ef60
-namespace ns_bnet_impl_FixedWString_150_1_1_bnet_impl_StdAllocator_wchar_t_Set {
 uint64_t bnet_impl_StringUtil_CodePointLength_char(void* source);
 uint64_t bnet_impl_FixedWString_150_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(void* object, void* source, uint64_t count);
 
@@ -309,7 +294,6 @@ uint64_t bnet_impl_FixedWString_150_1_1_bnet_impl_StdAllocator_wchar_t_Set(void*
     uint64_t count = bnet_impl_StringUtil_CodePointLength_char(source);
     return bnet_impl_FixedWString_150_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(object, source, count + 1);
 }
-}   // namespace ns_bnet_impl_FixedWString_150_1_1_bnet_impl_StdAllocator_wchar_t_Set
 
 // @f4 0x14261f1f0
 namespace ns_bnet_impl_FixedWString_256_1_1_bnet_impl_StdAllocator_wchar_t_ctor_uint64 {
@@ -358,7 +342,6 @@ void bnet_impl_FixedWString_256_1_1_bnet_impl_StdAllocator_wchar_t_dtor(Object* 
 }   // namespace ns_bnet_impl_FixedWString_256_1_1_bnet_impl_StdAllocator_wchar_t_dtor
 
 // @f4 0x1426280d0
-namespace ns_bnet_impl_FixedWString_operator_assign_48_1_2 {
 void bnet_impl_detail_FixedString_Append_wchar_t_48_1(void*);
 
 void* bnet_impl_FixedWString_operator_assign_48_1_2(void* apArg1)
@@ -370,10 +353,8 @@ void* bnet_impl_FixedWString_operator_assign_48_1_2(void* apArg1)
     bnet_impl_detail_FixedString_Append_wchar_t_48_1(apArg1);
     return apArg1;
 }
-}   // namespace ns_bnet_impl_FixedWString_operator_assign_48_1_2
 
 // @f4 0x142628100
-namespace ns_bnet_impl_FixedWString_operator_assign_4048_char {
 __int64 bnet_impl_StringUtil_CodePointLength_char(const void* apString);
 void bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(void* apThis, const void* apString, __int64 aiLength);
 
@@ -382,10 +363,8 @@ void* bnet_impl_FixedWString_operator_assign_4048_char(void* apThis, const void*
 	bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(apThis, apString, bnet_impl_StringUtil_CodePointLength_char(apString) + 1);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedWString_operator_assign_4048_char
 
 // @f4 0x1426287a0
-namespace ns_bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set {
 uint64_t bnet_impl_StringUtil_CodePointLength_char(void* source);
 uint64_t bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(void* object, void* source, uint64_t count);
 
@@ -394,10 +373,8 @@ uint64_t bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set(void
     uint64_t count = bnet_impl_StringUtil_CodePointLength_char(source);
     return bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(object, source, count + 1);
 }
-}   // namespace ns_bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set
 
 // @f4 0x142643b90
-namespace ns_bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_ctor {
 void bnet_impl_detail_FixedString_ctor_wchar_t_128(void* apThis);
 
 void* bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_ctor(void* apThis)
@@ -405,7 +382,6 @@ void* bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_ctor(void* a
 	bnet_impl_detail_FixedString_ctor_wchar_t_128(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_ctor
 
 // @f4 0x142643bb0
 namespace ns_bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_ctor_2 {
@@ -441,7 +417,6 @@ LocalFixedWString::LocalFixedWString(const LocalFixedWString& rhs) :
 }   // namespace ns_bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_ctor_2
 
 // @f4 0x1426444b0
-namespace ns_bnet_impl_FixedWString_operator_assign_128_1 {
 void bnet_impl_detail_FixedString_operator_assign_wchar_t_128_1(void* apThis);
 
 void* bnet_impl_FixedWString_operator_assign_128_1(void* apThis)
@@ -449,7 +424,6 @@ void* bnet_impl_FixedWString_operator_assign_128_1(void* apThis)
 	bnet_impl_detail_FixedString_operator_assign_wchar_t_128_1(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedWString_operator_assign_128_1
 
 // @f4 0x1426444d0
 namespace ns_bnet_impl_FixedWString_operator_assign_128_1_2 {
@@ -490,7 +464,6 @@ TextWriter& TextWriter::bnet_impl_FixedWString_operator_assign_128_1_2(const Wid
 }   // namespace ns_bnet_impl_FixedWString_operator_assign_128_1_2
 
 // @f4 0x142644520
-namespace ns_bnet_impl_FixedWString_operator_assign_128_char {
 struct ByteString;
 
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* text);
@@ -502,10 +475,8 @@ ByteString* bnet_impl_FixedWString_operator_assign_128_char(ByteString* string, 
     bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(string, text, bnet_impl_StringUtil_CodePointLength_char(text) + 1);
     return string;
 }
-}   // namespace ns_bnet_impl_FixedWString_operator_assign_128_char
 
 // @f4 0x1426455f0
-namespace ns_bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set {
 uint64_t bnet_impl_StringUtil_CodePointLength_char(void* source);
 uint64_t bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(void* object, void* source, uint64_t count);
 
@@ -514,7 +485,6 @@ uint64_t bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set(void*
     uint64_t count = bnet_impl_StringUtil_CodePointLength_char(source);
     return bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(object, source, count + 1);
 }
-}   // namespace ns_bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set
 
 // @f4 0x1426480b0
 namespace ns_bnet_impl_FixedWString_256_1_1_bnet_impl_StdAllocator_wchar_t_ctor {
@@ -612,7 +582,6 @@ TextWriter& TextWriter::bnet_impl_FixedWString_operator_assign_49_1(const WideTe
 }   // namespace ns_bnet_impl_FixedWString_operator_assign_49_1
 
 // @f4 0x142648470
-namespace ns_bnet_impl_FixedWString_operator_assign_49_char {
 __int64 bnet_impl_StringUtil_CodePointLength_char(const void* apString);
 void bnet_impl_FixedWString_49_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(void* apThis, const void* apString, __int64 aiLength);
 
@@ -621,10 +590,8 @@ void* bnet_impl_FixedWString_operator_assign_49_char(void* apThis, const void* a
 	bnet_impl_FixedWString_49_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(apThis, apString, bnet_impl_StringUtil_CodePointLength_char(apString) + 1);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedWString_operator_assign_49_char
 
 // @f4 0x142648b20
-namespace ns_bnet_impl_FixedWString_49_1_1_bnet_impl_StdAllocator_wchar_t_Set {
 uint64_t bnet_impl_StringUtil_CodePointLength_char(void* source);
 uint64_t bnet_impl_FixedWString_49_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(void* object, void* source, uint64_t count);
 
@@ -633,10 +600,8 @@ uint64_t bnet_impl_FixedWString_49_1_1_bnet_impl_StdAllocator_wchar_t_Set(void* 
     uint64_t count = bnet_impl_StringUtil_CodePointLength_char(source);
     return bnet_impl_FixedWString_49_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(object, source, count + 1);
 }
-}   // namespace ns_bnet_impl_FixedWString_49_1_1_bnet_impl_StdAllocator_wchar_t_Set
 
 // @f4 0x14267dd10
-namespace ns_bnet_impl_FixedWString_2000_1_1_bnet_impl_StdAllocator_wchar_t_ctor {
 void bnet_impl_detail_FixedString_ctor_wchar_t_2000_1(void* apThis);
 
 void* bnet_impl_FixedWString_2000_1_1_bnet_impl_StdAllocator_wchar_t_ctor(void* apThis)
@@ -644,7 +609,6 @@ void* bnet_impl_FixedWString_2000_1_1_bnet_impl_StdAllocator_wchar_t_ctor(void* 
 	bnet_impl_detail_FixedString_ctor_wchar_t_2000_1(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedWString_2000_1_1_bnet_impl_StdAllocator_wchar_t_ctor
 
 // @f4 0x14267dd30
 namespace ns_bnet_impl_FixedWString_2000_1_1_bnet_impl_StdAllocator_wchar_t_ctor_char {
@@ -772,7 +736,6 @@ WideString::WideString(const wchar_t* text)
 }   // namespace ns_bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_ctor_char
 
 // @f4 0x14267e520
-namespace ns_bnet_impl_FixedWString_operator_assign_4048_1_2 {
 void bnet_impl_detail_FixedString_Append_wchar_t_4048_1(void*);
 
 void* bnet_impl_FixedWString_operator_assign_4048_1_2(void* apArg1)
@@ -784,7 +747,6 @@ void* bnet_impl_FixedWString_operator_assign_4048_1_2(void* apArg1)
     bnet_impl_detail_FixedString_Append_wchar_t_4048_1(apArg1);
     return apArg1;
 }
-}   // namespace ns_bnet_impl_FixedWString_operator_assign_4048_1_2
 
 // @f4 0x14269a4a0
 namespace ns_bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_ctor_char {
@@ -869,7 +831,6 @@ WideString::WideString(const wchar_t* text)
 }   // namespace ns_bnet_impl_FixedWString_256_1_1_bnet_impl_StdAllocator_wchar_t_ctor_char
 
 // @f4 0x14269e7d0
-namespace ns_bnet_impl_FixedWString_operator_assign_256_char {
 __int64 bnet_impl_StringUtil_CodePointLength_char(const void* apString);
 void bnet_impl_FixedWString_256_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(void* apThis, const void* apString, __int64 aiLength);
 
@@ -878,10 +839,8 @@ void* bnet_impl_FixedWString_operator_assign_256_char(void* apThis, const void* 
 	bnet_impl_FixedWString_256_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(apThis, apString, bnet_impl_StringUtil_CodePointLength_char(apString) + 1);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedWString_operator_assign_256_char
 
 // @f4 0x14269ea50
-namespace ns_bnet_impl_FixedWString_256_1_1_bnet_impl_StdAllocator_wchar_t_Set {
 uint64_t bnet_impl_StringUtil_CodePointLength_char(void* source);
 uint64_t bnet_impl_FixedWString_256_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(void* object, void* source, uint64_t count);
 
@@ -890,7 +849,6 @@ uint64_t bnet_impl_FixedWString_256_1_1_bnet_impl_StdAllocator_wchar_t_Set(void*
     uint64_t count = bnet_impl_StringUtil_CodePointLength_char(source);
     return bnet_impl_FixedWString_256_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(object, source, count + 1);
 }
-}   // namespace ns_bnet_impl_FixedWString_256_1_1_bnet_impl_StdAllocator_wchar_t_Set
 
 // @f4 0x1426b68b0
 namespace ns_bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_ctor_uint64 {

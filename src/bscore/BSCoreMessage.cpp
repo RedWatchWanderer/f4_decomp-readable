@@ -46,11 +46,9 @@ void BSCoreMessage_DoWarning()
 }   // namespace ns_BSCoreMessage_DoWarning
 
 // @f4 0x141b15d80
-namespace ns_BSCoreMessage_Warning {
 void BSCoreMessage_Warning(const char* apFormat, ...)
 {
 }
-}   // namespace ns_BSCoreMessage_Warning
 
 // @f4 0x141b15da0
 namespace ns_BSCoreMessage_Warning_WARNING_TYPES {
@@ -75,12 +73,10 @@ void BSCoreMessage_Assert_uint(int a, int b, int c, ...)
 }   // namespace ns_BSCoreMessage_Assert_uint
 
 // @f4 0x141b15df0
-namespace ns_BSCoreMessage_DoAssert {
 // Does nothing (an empty override or callback).
 void BSCoreMessage_DoAssert()
 {
 }
-}   // namespace ns_BSCoreMessage_DoAssert
 
 // @f4 0x141b15e00
 namespace ns_BSCoreMessage_Error {
@@ -104,11 +100,9 @@ void BSCoreMessage_ProgramFlow(const char* apFormat, ...)
 }   // namespace ns_BSCoreMessage_ProgramFlow
 
 // @f4 0x141b15e60
-namespace ns_BSCoreMessage_InitializationFlow {
 void BSCoreMessage_InitializationFlow(const char* apFormat, ...)
 {
 }
-}   // namespace ns_BSCoreMessage_InitializationFlow
 
 // @f4 0x141b15e80
 namespace ns_BSCoreMessage_CrashTrace {
@@ -133,12 +127,10 @@ void BSCoreMessage_Message(void* context, const char* format, ...)
 }   // namespace ns_BSCoreMessage_Message
 
 // @f4 0x141b15ee0
-namespace ns_BSCoreMessage_Command {
 // Does nothing (an empty override or callback).
 void BSCoreMessage_Command()
 {
 }
-}   // namespace ns_BSCoreMessage_Command
 
 // @f4 0x141b15ef0
 namespace ns_BSCoreMessage_SetWarningDisabled {
@@ -176,7 +168,6 @@ void BSCoreMessage_SetConvertNewlineMessages(uint8_t value)
 }   // namespace ns_BSCoreMessage_SetConvertNewlineMessages
 
 // @f4 0x141b15f40
-namespace ns_BSCoreMessage_SetWarningContext {
 extern __declspec(thread) unsigned int BSCoreMessage_sCurrentWarningContext;
 
 // src: reasoned; stores the thread-local value. Name unknown.
@@ -184,7 +175,6 @@ void BSCoreMessage_SetWarningContext(unsigned int value)
 {
     BSCoreMessage_sCurrentWarningContext = value;
 }
-}   // namespace ns_BSCoreMessage_SetWarningContext
 
 // @f4 0x141b15f70
 namespace ns_BSCoreMessage_QWarningContext {
@@ -614,7 +604,6 @@ void BSTEventSinkBSCoreMessage_EventPtrArray::MoveItems(uint32_t destIndex, uint
 }   // namespace ns_BSTArray_MoveItems_BSCoreMessage
 
 // @f4 0x141b16520
-namespace ns_BSTSingletonImplicit_BSCoreMessage_MessageSource_QInstance {
 extern "C" {
 extern uint32_t BSTSingletonImplicit_BSCoreMessage_MessageSource_QInstance_initBarrier;
 extern uint32_t BSTSingletonImplicit_local_static_guard_BSCoreMessage;
@@ -659,7 +648,6 @@ char* BSTSingletonImplicit_BSCoreMessage_MessageSource_QInstance()
     }
     return BSTSingletonImplicit_BSCoreMessage_MessageSource_QInstance_instance;
 }
-}   // namespace ns_BSTSingletonImplicit_BSCoreMessage_MessageSource_QInstance
 
 // @f4 0x141b165d0
 namespace ns_BSTEventSource_BSCoreMessage_Event_RegisterSink {

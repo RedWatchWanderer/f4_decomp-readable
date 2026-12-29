@@ -263,7 +263,6 @@ void hkResourceContainer_tryToResolveLinks(void* source, void* arg)
 }   // namespace ns_hkResourceContainer_tryToResolveLinks
 
 // @f4 0x141ef7c30
-namespace ns_hkMemoryResourceHandle_ctor_hkResourceHandle {
 extern uint8_t hkMemoryResourceHandle_vftable[];
 extern void hkStringPtr_ctor(uint64_t);
 
@@ -278,7 +277,6 @@ uint64_t * hkMemoryResourceHandle_ctor_hkResourceHandle(uint64_t *self)
   *(uint32_t *)&((fields::hkMemoryResourceHandle *)self)->m_references_m_capacityAndFlags = 0x80000000;
   return self;
 }
-}   // namespace ns_hkMemoryResourceHandle_ctor_hkResourceHandle
 
 // @f4 0x141ef7da0
 namespace ns_hkMemoryResourceHandle_getName {
@@ -322,12 +320,10 @@ void hkMemoryResourceHandle_setName(Object* apArg1)
 }   // namespace ns_hkMemoryResourceHandle_setName
 
 // @f4 0x141ef7dd0
-namespace ns_hkMemoryResourceHandle_getObject {
 uint64_t hkMemoryResourceHandle_getObject(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_hkMemoryResourceHandle_getObject
 
 // @f4 0x141ef7de0
 namespace ns_hkMemoryResourceHandle_getClass {
@@ -418,7 +414,6 @@ void hkMemoryResourceHandle_addExternalLink(Owner* owner, const void* first, con
 }   // namespace ns_hkMemoryResourceHandle_addExternalLink
 
 // @f4 0x141ef82b0
-namespace ns_hkMemoryResourceContainer_ctor_char {
 extern uint8_t hkMemoryResourceContainer_vftable[];
 extern void hkStringPtr_ctor_char(uint64_t);
 
@@ -436,7 +431,6 @@ uint64_t * hkMemoryResourceContainer_ctor_char(uint64_t *self)
   *(uint32_t *)&((fields::hkMemoryResourceContainer *)self)->m_children_m_capacityAndFlags = 0x80000000;
   return self;
 }
-}   // namespace ns_hkMemoryResourceContainer_ctor_char
 
 // @f4 0x141ef84f0
 namespace ns_hkMemoryResourceContainer_getName {
@@ -632,7 +626,6 @@ void* hkContainerResourceMap_findObjectByName(Source* source, void* arg, void** 
 }   // namespace ns_hkContainerResourceMap_findObjectByName
 
 // @f4 0x141ef9290
-namespace ns_hkArrayUtil_construct_hkMemoryResourceHandle_ExternalLink {
 extern void hkStringPtr_ctor(uint64_t);
 
 void hkArrayUtil_construct_hkMemoryResourceHandle_ExternalLink(int64_t t,uint32_t n)
@@ -652,7 +645,6 @@ void hkArrayUtil_construct_hkMemoryResourceHandle_ExternalLink(int64_t t,uint32_
   }
   return;
 }
-}   // namespace ns_hkArrayUtil_construct_hkMemoryResourceHandle_ExternalLink
 
 // @f4 0x141ef9470
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hkMemoryResourceContainer {
@@ -1086,7 +1078,6 @@ hkRefPtr<hkMemoryResourceHandle>::~hkRefPtr()
 }   // namespace ns_hkRefPtr_hkMemoryResourceHandle_dtor
 
 // @f4 0x141ef9d60
-namespace ns_hkContainerResourceMap_dtor {
 extern uint8_t hkResourceMap_vftable[];
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(uint64_t);
 
@@ -1096,7 +1087,6 @@ void hkContainerResourceMap_dtor(uint64_t *self)
   *self = reinterpret_cast<uint64_t>(hkResourceMap_vftable);
   return;
 }
-}   // namespace ns_hkContainerResourceMap_dtor
 
 // @f4 0x141ef9dd0
 namespace ns_hkMemoryResourceContainer_operator_new {
@@ -1177,7 +1167,6 @@ void hkContainerResourceMap_operator_delete(int64_t argument1)
 }   // namespace ns_hkContainerResourceMap_operator_delete
 
 // @f4 0x141ef9e90
-namespace ns_hkMemoryResourceContainer_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1191,10 +1180,8 @@ void hkMemoryResourceContainer_operator_delete(GameObject* object, uint64_t inde
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkMemoryResourceContainer_operator_delete
 
 // @f4 0x141ef9ee0
-namespace ns_hkMemoryResourceHandle_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1208,10 +1195,8 @@ void hkMemoryResourceHandle_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkMemoryResourceHandle_operator_delete
 
 // @f4 0x141ef9f30
-namespace ns_hkResourceBase_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1225,10 +1210,8 @@ void hkResourceBase_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkResourceBase_operator_delete
 
 // @f4 0x141ef9f80
-namespace ns_hkResourceContainer_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1242,10 +1225,8 @@ void hkResourceContainer_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkResourceContainer_operator_delete
 
 // @f4 0x141ef9fd0
-namespace ns_hkResourceHandle_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1259,7 +1240,6 @@ void hkResourceHandle_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkResourceHandle_operator_delete
 
 // @f4 0x141efa020
 namespace ns_hkResourceMap_operator_delete {
@@ -2679,7 +2659,6 @@ int BGSActionData::hkResourceHandle_getType() {
 }   // namespace ns_hkResourceHandle_getType
 
 // @f4 0x141efb010
-namespace ns_hkStringMap_hkResourceHandle_hkContainerHeapAllocator_getWithDefault {
 void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator();
 
 void hkStringMap_hkResourceHandle_hkContainerHeapAllocator_getWithDefault(void)
@@ -2687,7 +2666,6 @@ void hkStringMap_hkResourceHandle_hkContainerHeapAllocator_getWithDefault(void)
     hkCachedHashMap_getWithDefault_hkContainerHeapAllocator();
     return;
 }
-}   // namespace ns_hkStringMap_hkResourceHandle_hkContainerHeapAllocator_getWithDefault
 
 // @f4 0x141efb020
 namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceContainer_indexOf {
@@ -2754,7 +2732,6 @@ int hkArrayBase_hkRefPtr_hkMemoryResourceHandle_indexOf(const hkArrayBase<hkRemo
 }   // namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceHandle_indexOf
 
 // @f4 0x141efb0a0
-namespace ns_hkStringMap_hkResourceHandle_hkContainerHeapAllocator_insert {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert();
 
 void hkStringMap_hkResourceHandle_hkContainerHeapAllocator_insert(void)
@@ -2762,7 +2739,6 @@ void hkStringMap_hkResourceHandle_hkContainerHeapAllocator_insert(void)
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert();
     return;
 }
-}   // namespace ns_hkStringMap_hkResourceHandle_hkContainerHeapAllocator_insert
 
 // @f4 0x141efb0b0
 namespace ns_hkArrayBase_hkResourceHandle_Link_popBack {

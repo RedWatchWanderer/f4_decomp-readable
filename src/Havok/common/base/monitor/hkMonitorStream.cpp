@@ -338,7 +338,6 @@ void init_hkMonitorStream_m_instance()
 }   // namespace ns_init_hkMonitorStream_m_instance
 
 // @f4 0x142bfc4a0
-namespace ns_atexit_hkMonitorStream_m_instance {
 class hkMonitorStream;
 extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
 
@@ -346,4 +345,3 @@ void atexit_hkMonitorStream_m_instance()
 {
     hkMonitorStream__m_instance.~hkThreadLocalData();
 }
-}   // namespace ns_atexit_hkMonitorStream_m_instance

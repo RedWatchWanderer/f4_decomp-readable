@@ -1138,7 +1138,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSTempEffectWeaponBlood(void** s
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTempEffectWeaponBlood
 
 // @f4 0x140739fc0
-namespace ns_BSTempEffectWeaponBlood_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTempEffectWeaponBlood_dtor(void*, int);
@@ -1158,7 +1157,6 @@ void* BSTempEffectWeaponBlood_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSTempEffectWeaponBlood_scalar_deleting_dtor
 
 // @f4 0x14073a030
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSTempEffectWeaponBlood {
@@ -1367,12 +1365,10 @@ void BSTScatterTableKernel_NoOpFunctor_BSTempEffectWeaponBlood()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTempEffectWeaponBlood
 
 // @f4 0x14073a3f0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_NiAVObject {
 // Returns the object pointer it is given.
 void* BSTScatterTableDefaultKVStorage_QKey_NiAVObject(void* object) {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_NiAVObject
 
 // @f4 0x14073a400
 namespace ns_BSTScatterTableEntry_QKey_BSTempEffectWeaponBlood {
@@ -1555,7 +1551,6 @@ uintptr_t BSTScatterTableKernel_Remove_BSTempEffectWeaponBlood(void* self, void*
 }   // namespace ns_BSTScatterTableKernel_Remove_BSTempEffectWeaponBlood
 
 // @f4 0x14073a5e0
-namespace ns_BSTScatterTableBase_RemoveImpl_BSTempEffectWeaponBlood {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectWeaponBlood(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -1566,7 +1561,6 @@ bool BSTScatterTableBase_RemoveImpl_BSTempEffectWeaponBlood(HashMap* a_map, void
 	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
 	return BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectWeaponBlood(a_map, a_map->entries, hash, a_key, &result);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BSTempEffectWeaponBlood
 
 // @f4 0x14073a640
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiAVObject {

@@ -2202,8 +2202,6 @@ SettingT<INISettingCollection> bDebugCombatTargetLocations("bDebugCombatTargetLo
 }   // namespace ns_init_bDebugCombatTargetLocations
 
 // @f4 0x142bead80
-namespace ns_atexit_bDebugCombatTargetLocations {
 // src: PC_PDB_2019 0x142abab80: bDebugCombatTargetLocations. One definition, two functions: its dynamic initializer 0x142abab80 and its atexit
 // destructor 0x142bead80.
 SettingT<INISettingCollection> bDebugCombatTargetLocations("bDebugCombatTargetLocations:Combat", false);
-}   // namespace ns_atexit_bDebugCombatTargetLocations

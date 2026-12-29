@@ -60,7 +60,6 @@ const BSFixedString& MovementHandlerAgentStrafing::GetAgentType()
 }   // namespace ns_MovementHandlerAgentStrafing_GetAgentType
 
 // @f4 0x142548b70
-namespace ns_MovementHandlerAgentStrafing_QClassAgentType {
 extern int S4_MovementHandlerAgentStrafing;
 extern unsigned char typeString_MovementHandlerAgentStrafing[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -77,7 +76,6 @@ void* MovementHandlerAgentStrafing_QClassAgentType()
     }
     return typeString_MovementHandlerAgentStrafing;
 }
-}   // namespace ns_MovementHandlerAgentStrafing_QClassAgentType
 
 // @f4 0x142548bd0
 namespace ns_MovementHandlerAgentStrafing_GetAgentSaveType {
@@ -86,10 +84,8 @@ unsigned char MovementHandlerAgentStrafing_GetAgentSaveType() { return 8; }
 }   // namespace ns_MovementHandlerAgentStrafing_GetAgentSaveType
 
 // @f4 0x142548be0
-namespace ns_MovementHandlerAgentStrafing_QClassAgentSaveType {
 // Returns a fixed byte-sized constant.
 unsigned char MovementHandlerAgentStrafing_QClassAgentSaveType() { return 8; }
-}   // namespace ns_MovementHandlerAgentStrafing_QClassAgentSaveType
 
 // @f4 0x142548bf0
 namespace ns_MovementHandlerAgentStrafing_UpdateSmallDelta {
@@ -101,13 +97,11 @@ void MovementHandlerAgentStrafing_UpdateSmallDelta(MovementHandlerAgentStrafing*
 }   // namespace ns_MovementHandlerAgentStrafing_UpdateSmallDelta
 
 // @f4 0x142548c00
-namespace ns_MovementHandlerAgentStrafing_UpdateLargeDelta {
 class MovementHandlerAgentStrafing;
 
 void MovementHandlerAgentStrafing_UpdateLargeDelta(MovementHandlerAgentStrafing*)
 {
 }
-}   // namespace ns_MovementHandlerAgentStrafing_UpdateLargeDelta
 
 // @f4 0x142548c10
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentStrafing {
@@ -386,7 +380,6 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementHandlerAgentStrafing_Scala
 }   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentStrafing
 
 // @f4 0x142548ed0
-namespace ns_MovementHandlerAgentStrafing_scalar_deleting_dtor {
 // Scalar deleting destructor: runs the destructor, then releases the object's storage.
 // src: RTTI (virtual function slot 0 of MovementHandlerAgentStrafing)
 void MovementHandlerAgent_dtor(void* object);
@@ -406,7 +399,6 @@ void* MovementHandlerAgentStrafing_scalar_deleting_dtor(void* object, uint32_t f
     }
     return object;
 }
-}   // namespace ns_MovementHandlerAgentStrafing_scalar_deleting_dtor
 
 // @f4 0x142548f30
 namespace ns_BSTDerivedCreator_MovementHandlerAgentStrafing_MovementAgent_Create {
@@ -464,7 +456,6 @@ void BSTDerivedCreator_MovementHandlerAgentStrafing_MovementAgent_Destroy(void*,
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142c03a40
-namespace ns_atexit_autoRegisterMovementHandlerAgentStrafing {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_MovementAgent_vftable;
@@ -474,7 +465,6 @@ void atexit_autoRegisterMovementHandlerAgentStrafing()
 {
     autoRegisterMovementHandlerAgentStrafing = &IBSTCreator_MovementAgent_vftable;
 }
-}   // namespace ns_atexit_autoRegisterMovementHandlerAgentStrafing
 
 // @f4 0x142c03a50
 namespace ns_atexit_MovementHandlerAgentStrafing_QClassAgentType_typeString {

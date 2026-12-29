@@ -7,7 +7,6 @@
 #include "havok_base.h"
 
 // @f4 0x141f71630
-namespace ns_hkMath_quadReciprocalSquareRoot_BSPassByTargetTriggerModifier {
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_BSPassByTargetTriggerModifier(const Vector4* vector)
 {
@@ -16,7 +15,6 @@ __m128 hkMath_quadReciprocalSquareRoot_BSPassByTargetTriggerModifier(const Vecto
     const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_BSPassByTargetTriggerModifier
 
 // @f4 0x141f71660
 namespace ns_BSPassByTargetTriggerModifier_ctor {
@@ -98,14 +96,12 @@ Self* BSPassByTargetTriggerModifier_ctor_hkFinishLoadedObjectFlag(Self* self, In
 }   // namespace ns_BSPassByTargetTriggerModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f71700
-namespace ns_BSPassByTargetTriggerModifier_isValid {
 class BSPassByTargetTriggerModifier;
 
 bool BSPassByTargetTriggerModifier_isValid(const BSPassByTargetTriggerModifier*)
 {
     return true;
 }
-}   // namespace ns_BSPassByTargetTriggerModifier_isValid
 
 // @f4 0x141f71710
 namespace ns_BSPassByTargetTriggerModifier_cloneNode {
@@ -128,12 +124,10 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BSPassByTargetTriggerModifier_cloneNode
 
 // @f4 0x141f71760
-namespace ns_BSPassByTargetTriggerModifier_activate {
 // src: REASONED sets the field to the observed constant.
 void SetByteAtA0To1(uint8_t* fields) {
     fields[160] = 0x1;
 }
-}   // namespace ns_BSPassByTargetTriggerModifier_activate
 
 // @f4 0x141f71a20
 namespace ns_BSPassByTargetTriggerModifier_ctor_2 {

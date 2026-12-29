@@ -42,14 +42,12 @@ void cleanupLoadedObjecthkbEventsFromRangeModifierInternalState(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbEventsFromRangeModifierInternalState
 
 // @f4 0x141de3260
-namespace ns_getVtablehkbEventsFromRangeModifierInternalState {
 extern unsigned char hkbEventsFromRangeModifierInternalState_vftable[];
 
 void* getVtablehkbEventsFromRangeModifierInternalState()
 {
     return hkbEventsFromRangeModifierInternalState_vftable;
 }
-}   // namespace ns_getVtablehkbEventsFromRangeModifierInternalState
 
 // @f4 0x141de3270
 namespace ns_hkbEventsFromRangeModifierInternalState_ctor {
@@ -127,7 +125,6 @@ void hkbEventsFromRangeModifierInternalState_operator_delete(GameObject* object,
 }   // namespace ns_hkbEventsFromRangeModifierInternalState_operator_delete
 
 // @f4 0x142afbf60
-namespace ns_init_hkbEventsFromRangeModifierInternalStateClass {
 extern unsigned char hkbEventsFromRangeModifierInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbEventsFromRangeModifierInternalStateClass[];
@@ -138,7 +135,6 @@ void init_hkbEventsFromRangeModifierInternalStateClass()
 {
     hkClass_ctor(hkbEventsFromRangeModifierInternalStateClass, "hkbEventsFromRangeModifierInternalState", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkbEventsFromRangeModifierInternalStateClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbEventsFromRangeModifierInternalStateClass
 
 // @f4 0x142afbfd0
 namespace ns_init_hkbEventsFromRangeModifierInternalStateTypeInfo {

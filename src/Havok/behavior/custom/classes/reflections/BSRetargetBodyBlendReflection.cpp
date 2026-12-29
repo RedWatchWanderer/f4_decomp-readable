@@ -3,7 +3,6 @@
 #include "shared/hkTypeInfo.h"
 
 // @f4 0x141df22b0
-namespace ns_finishLoadedObjectBSRetargetBodyBlend {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSRetargetBodyBlend_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +12,6 @@ void finishLoadedObjectBSRetargetBodyBlend(void* apThis)
 	if (apThis)
 		BSRetargetBodyBlend_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSRetargetBodyBlend
 
 // @f4 0x141df22d0
 namespace ns_cleanupLoadedObjectBSRetargetBodyBlend {
@@ -60,7 +58,6 @@ void* getVtableBSRetargetBodyBlend()
 }   // namespace ns_getVtableBSRetargetBodyBlend
 
 // @f4 0x142b08610
-namespace ns_init_BSRetargetBodyBlendClass {
 extern unsigned char BSRetargetBodyBlendClass_Members[];
 extern unsigned char hkbGeneratorClass[];
 extern unsigned char BSRetargetBodyBlendClass[];
@@ -71,10 +68,8 @@ void init_BSRetargetBodyBlendClass()
 {
     hkClass_ctor(BSRetargetBodyBlendClass, "BSRetargetBodyBlend", hkbGeneratorClass, 176, 0, 0, 0, 0, BSRetargetBodyBlendClass_Members, 2, 0, 0, 0, 1);
 }
-}   // namespace ns_init_BSRetargetBodyBlendClass
 
 // @f4 0x142b08680
-namespace ns_init_BSRetargetBodyBlendTypeInfo {
 extern hkTypeInfo BSRetargetBodyBlendTypeInfo;
 const void* getVtableBSRetargetBodyBlend();
 void finishLoadedObjectBSRetargetBodyBlend(void* object, int finishing);
@@ -91,4 +86,3 @@ void InitTypeInfo_BSRetargetBodyBlend()
     BSRetargetBodyBlendTypeInfo.vtable = vtable;
     BSRetargetBodyBlendTypeInfo.size = 0xb0;
 }
-}   // namespace ns_init_BSRetargetBodyBlendTypeInfo

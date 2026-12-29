@@ -678,7 +678,6 @@ bool Console_lambda_e1b042e3_operator_call(void* self, const Name* name, const c
 }   // namespace ns_Console_lambda_e1b042e3_operator_call
 
 // @f4 0x14125db60
-namespace ns_Console_lambda_e1b042e3_helper_func_cdecl {
 extern char str_empty[];
 extern void* imp_stricmp;
 
@@ -691,7 +690,6 @@ bool Console_lambda_e1b042e3_helper_func_cdecl(char* arHotkey)
     bool value4 = result3 == 0;
     return value4;
 }
-}   // namespace ns_Console_lambda_e1b042e3_helper_func_cdecl
 
 // @f4 0x14125e010
 namespace ns_ReadConsoleFile_2 {
@@ -2553,7 +2551,6 @@ void QuickSort_ConsoleHotkey_lambda_18d7ce68_BSTArrayHeapAllocator(CountedList* 
 }   // namespace ns_QuickSort_ConsoleHotkey_lambda_18d7ce68_BSTArrayHeapAllocator
 
 // @f4 0x141260a90
-namespace ns_QuickSort_ConsoleHotkey_lambda_56de112c_BSTArrayHeapAllocator {
 uint32_t ArrayPartitionRecursive_lambda_56de112c(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_56de112c(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -2572,7 +2569,6 @@ void QuickSort_ConsoleHotkey_lambda_56de112c_BSTArrayHeapAllocator(CountedList* 
         }
     }
 }
-}   // namespace ns_QuickSort_ConsoleHotkey_lambda_56de112c_BSTArrayHeapAllocator
 
 // @f4 0x141260b10
 namespace ns_QuickSort_ConsoleMacro_lambda_d8c81905_BSTArrayHeapAllocator {
@@ -3751,7 +3747,6 @@ void BSPathingLocationArray::BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Destruc
 }   // namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x141262510
-namespace ns_ConsoleLogPrinter_Forward {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 void ConsoleLog_PrintLine(void*, const char*, void*);
 
@@ -3759,7 +3754,6 @@ void ConsoleLogPrinter_Forward(void* apArg1, void* apArg2)
 {
     ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "> %s", apArg2);
 }
-}   // namespace ns_ConsoleLogPrinter_Forward
 
 // @f4 0x141262530
 namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_GetAt {
@@ -4249,7 +4243,6 @@ void init_DEG_1_Console()
 }   // namespace ns_init_DEG_1_Console
 
 // @f4 0x142ac7180
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Console {
 extern unsigned char EmptyIdentifierSC_Console[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4257,7 +4250,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Console()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Console, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Console
 
 // @f4 0x142ac7190
 namespace ns_init_bUseConsoleHotkeys {
@@ -4602,7 +4594,6 @@ void init_bhkConvert_vBS2HkScaleSC_Console()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_Console
 
 // @f4 0x142ac7660
-namespace ns_init_bhkConvert_vHk2BSScaleSC_Console {
 extern float fHk2BSScaleSC_Console;
 extern float vHk2BSScaleSC_Console;
 extern float vHk2BSScaleSC_m128_f32_1_Console;
@@ -4614,7 +4605,6 @@ void init_bhkConvert_vHk2BSScaleSC_Console()
 	vHk2BSScaleSC_m128_f32_1_Console = fHk2BSScaleSC_Console;
 	vHk2BSScaleSC_m128_f32_2_Console = fHk2BSScaleSC_Console;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_Console
 
 // @f4 0x142bf0950
 namespace ns_atexit_Console_ConsolePickRefs {

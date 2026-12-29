@@ -94,7 +94,6 @@ void PathingNumericIDVisitor::FixupNumericID(unsigned int& arInOutID)
 }   // namespace ns_PathingNumericIDVisitor_FixupNumericID
 
 // @f4 0x14077b4d0
-namespace ns_BSPathingNumericIDVisitor_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -120,10 +119,8 @@ void* BSPathingNumericIDVisitor_scalar_deleting_dtor(PolymorphicObject* object, 
 
     return object;
 }
-}   // namespace ns_BSPathingNumericIDVisitor_scalar_deleting_dtor
 
 // @f4 0x14077b520
-namespace ns_PathingNumericIDVisitor_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -149,4 +146,3 @@ void* PathingNumericIDVisitor_scalar_deleting_dtor(PolymorphicObject* object, ui
 
     return object;
 }
-}   // namespace ns_PathingNumericIDVisitor_scalar_deleting_dtor

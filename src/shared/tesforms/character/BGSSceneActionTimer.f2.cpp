@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x14059d200
-namespace ns_BGSSceneActionTimer_StartAction {
 float CombatFormulas_GetRandomBetween(float, float);
 
 float BGSSceneActionTimer_StartAction(uint64_t self)
@@ -20,7 +19,6 @@ float BGSSceneActionTimer_StartAction(uint64_t self)
         return callResult331;
     }
 }
-}   // namespace ns_BGSSceneActionTimer_StartAction
 
 // @f4 0x14059d380
 namespace ns_BGSSceneActionTimer_UpdateAction {

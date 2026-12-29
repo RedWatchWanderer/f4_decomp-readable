@@ -2237,7 +2237,6 @@ WICBitmapDitherType DirectX_GetWICDither(uint32_t flags)
 }   // namespace ns_DirectX_GetWICDither
 
 // @f4 0x141d3ed60
-namespace ns_DirectX_GetWICInterp {
 uint32_t DirectX_GetWICInterp(uint32_t value)
 {
     if ((value & 0xf00000) != 0x100000) {
@@ -2248,4 +2247,3 @@ uint32_t DirectX_GetWICInterp(uint32_t value)
     }
     return 0;
 }
-}   // namespace ns_DirectX_GetWICInterp

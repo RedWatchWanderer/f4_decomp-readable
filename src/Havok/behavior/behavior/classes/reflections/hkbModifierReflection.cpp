@@ -73,7 +73,6 @@ const void* getVtablehkbModifier()
 }   // namespace ns_getVtablehkbModifier
 
 // @f4 0x142ae67e0
-namespace ns_init_hkbModifierClass {
 extern unsigned char hkbModifier_Members[];
 extern unsigned char hkbModifier_Default[];
 extern unsigned char hkbNodeClass[];
@@ -85,7 +84,6 @@ void init_hkbModifierClass()
 {
     hkClass_ctor(hkbModifierClass, "hkbModifier", hkbNodeClass, 88, 0, 0, 0, 0, hkbModifier_Members, 2, hkbModifier_Default, 0, 0, 0);
 }
-}   // namespace ns_init_hkbModifierClass
 
 // @f4 0x142ae6850
 namespace ns_init_hkbModifierTypeInfo {

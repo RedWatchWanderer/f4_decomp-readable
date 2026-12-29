@@ -418,7 +418,6 @@ void init_Main_spWorldRoot()
 }   // namespace ns_init_Main_spWorldRoot
 
 // @f4 0x142a9f5f0
-namespace ns_init_BSAttachTechniques_AttachTechniqueM_Main {
 void atexit_BSAttachTechniques_AttachTechniqueM_Main();
 void atexit_atonexit(void (*cleanup)());
 
@@ -427,7 +426,6 @@ void init_BSAttachTechniques_AttachTechniqueM_Main()
 {
     atexit_atonexit(atexit_BSAttachTechniques_AttachTechniqueM_Main);
 }
-}   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_Main
 
 // @f4 0x142a9f600
 namespace ns_init_ComplexWatchRefsA {
@@ -1089,7 +1087,6 @@ int RegisterExitDestructor_PlayerSleepWaitMovementControllerAdapter()
 }   // namespace ns_init_MainSinks_sleepWaitMovementAdapter
 
 // @f4 0x142aa30e0
-namespace ns_init_spcameraPath {
 void atexit_spcameraPath();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1098,7 +1095,6 @@ void init_spcameraPath()
 {
     atexit_atonexit(atexit_spcameraPath);
 }
-}   // namespace ns_init_spcameraPath
 
 // @f4 0x142aa3330
 namespace ns_init_bhkConvert_vBS2HkScaleSC_Main {
@@ -1414,14 +1410,12 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_Main() {
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_Main
 
 // @f4 0x142bd98d0
-namespace ns_atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_Main {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
 
 void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_Main() { BSFixedString_dtor(&BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName); }
-}   // namespace ns_atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_Main
 
 // @f4 0x142bd98e0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_Main {

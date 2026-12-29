@@ -75,7 +75,6 @@ void Record::NiLightColorController_LoadBinary(File* file)
 }   // namespace ns_NiLightColorController_LoadBinary
 
 // @f4 0x141c3c280
-namespace ns_NiLightColorController_LinkObject {
 void NiPoint3InterpController_LinkObject();
 
 void NiLightColorController_LinkObject(void)
@@ -83,10 +82,8 @@ void NiLightColorController_LinkObject(void)
     NiPoint3InterpController_LinkObject();
     return;
 }
-}   // namespace ns_NiLightColorController_LinkObject
 
 // @f4 0x141c3c290
-namespace ns_NiLightColorController_RegisterStreamables {
 unsigned char NiPoint3InterpController_RegisterStreamables();
 
 bool NiLightColorController_RegisterStreamables()
@@ -94,7 +91,6 @@ bool NiLightColorController_RegisterStreamables()
     unsigned char result = NiPoint3InterpController_RegisterStreamables();
     return result != 0;
 }
-}   // namespace ns_NiLightColorController_RegisterStreamables
 
 // @f4 0x141c3c2b0
 namespace ns_NiLightColorController_SaveBinary {
@@ -333,7 +329,6 @@ void NiLightColorController_dtor(Object* apThis)
 }   // namespace ns_NiLightColorController_dtor
 
 // @f4 0x141c3c610
-namespace ns_NiLightColorController_GetCtlrID {
 extern unsigned char str_Ambient[];
 extern unsigned char str_Diffuse[];
 
@@ -345,7 +340,6 @@ uint64_t NiLightColorController_GetCtlrID(uint64_t self)
     }
     return reinterpret_cast<uintptr_t>(str_Diffuse);
 }
-}   // namespace ns_NiLightColorController_GetCtlrID
 
 // @f4 0x141c3c630
 namespace ns_NiLightColorController_InterpTargetIsCorrectType {
@@ -412,7 +406,6 @@ void NiLightColorController::GetTargetPoint3Value(NiPoint3& kValue)
 }   // namespace ns_NiLightColorController_GetTargetPoint3Value
 
 // @f4 0x141c3c6f0
-namespace ns_CreateNS_NiLightColorController_Create {
 void NiLightColorController_CreateObject();
 
 void CreateNS_NiLightColorController_Create(void)
@@ -420,7 +413,6 @@ void CreateNS_NiLightColorController_Create(void)
     NiLightColorController_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiLightColorController_Create
 
 // @f4 0x141c3c700
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLightColorController {
@@ -691,7 +683,6 @@ void Flags::NiLightColorController_SetAmbient(bool on)
 }   // namespace ns_NiLightColorController_SetAmbient
 
 // @f4 0x141c3c8e0
-namespace ns_NiTFlags_unsigned_short_NiLightColorController_SetBit {
 // src: REASONED sets or clears the bits selected by the caller.
 void UpdateWordBitsAt0(uint16_t* fields, bool enabled, uint16_t mask) {
     if (enabled) {
@@ -700,7 +691,6 @@ void UpdateWordBitsAt0(uint16_t* fields, bool enabled, uint16_t mask) {
         fields[0] &= ~mask;
     }
 }
-}   // namespace ns_NiTFlags_unsigned_short_NiLightColorController_SetBit
 
 // @f4 0x141c3c900
 namespace ns_NiLightColorController_SetBit {
@@ -721,7 +711,6 @@ void FlaggedObject_SetBits(FlaggedObject* self, bool aSet, uint16_t aBits)
 }   // namespace ns_NiLightColorController_SetBit
 
 // @f4 0x142af1880
-namespace ns_init_NiLightColorController_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiLightColorController_ms_RTTI;
@@ -733,4 +722,3 @@ void init_NiLightColorController_ms_RTTI()
 {
     NiRTTI_ctor(&NiLightColorController_ms_RTTI, "NiLightColorController", &NiPoint3InterpController_ms_RTTI);
 }
-}   // namespace ns_init_NiLightColorController_ms_RTTI

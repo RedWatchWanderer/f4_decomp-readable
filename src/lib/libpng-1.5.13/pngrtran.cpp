@@ -144,7 +144,6 @@ void png_set_background(void* apArg1, void* apArg2, int apArg3, int apArg4, doub
 }   // namespace ns_png_set_background
 
 // @f4 0x14245ff90
-namespace ns_png_set_scale_16 {
 // src: REASONED sets bit 26 in the optional object's flag word.
 void SetOptionalObjectFlag26(void* object) {
     if (object) {
@@ -153,7 +152,6 @@ void SetOptionalObjectFlag26(void* object) {
         *flags |= 0x04000000;
     }
 }
-}   // namespace ns_png_set_scale_16
 
 // @f4 0x14245ffb0
 namespace ns_png_set_strip_16 {
@@ -188,7 +186,6 @@ void png_set_strip_alpha(png_set_strip_alpha_Object* object)
 }   // namespace ns_png_set_strip_alpha
 
 // @f4 0x14245fff0
-namespace ns_translate_gamma_flags {
 extern "C" uint32_t translate_gamma_flags(void* self, uint32_t value, uint32_t flag)
 {
     if (value == 0xFFFFFFFF || value == 0xFFFE7960) {
@@ -200,7 +197,6 @@ extern "C" uint32_t translate_gamma_flags(void* self, uint32_t value, uint32_t f
     }
     return value;
 }
-}   // namespace ns_translate_gamma_flags
 
 // @f4 0x142460c20
 namespace ns_png_set_gamma_fixed {
@@ -315,7 +311,6 @@ void png_set_tRNS_to_alpha(Object* apThis)
 }   // namespace ns_png_set_tRNS_to_alpha
 
 // @f4 0x142460e30
-namespace ns_png_set_expand_16 {
 void png_set_expand_16(uint64_t arg1)
 {
     if (!(arg1 == 0)) {
@@ -324,7 +319,6 @@ void png_set_expand_16(uint64_t arg1)
         *reinterpret_cast<uint32_t*>(arg1 + 0x158) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x158) | 0x4000);
     }
 }
-}   // namespace ns_png_set_expand_16
 
 // @f4 0x142460e60
 namespace ns_png_set_gray_to_rgb {
@@ -347,7 +341,6 @@ void png_set_gray_to_rgb(FlaggedObject* object)
 }   // namespace ns_png_set_gray_to_rgb
 
 // @f4 0x142461020
-namespace ns_png_gamma_threshold {
 int png_muldiv(uint32_t* handle, uint32_t first, uint32_t second, uint32_t timeout);
 int png_gamma_significant(uint32_t handle);
 
@@ -359,7 +352,6 @@ int png_gamma_threshold(uint32_t first, uint32_t second)
         return 0;
     return 1;
 }
-}   // namespace ns_png_gamma_threshold
 
 // @f4 0x142464d60
 namespace ns_png_do_expand_16 {

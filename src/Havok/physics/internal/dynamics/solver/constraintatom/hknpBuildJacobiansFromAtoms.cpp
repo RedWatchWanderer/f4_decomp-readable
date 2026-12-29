@@ -154,13 +154,11 @@ __m128 __cdecl quadAtan2(const __m128& y, const __m128& x)
 }   // namespace ns_hkMath_quadAtan2_hknpBuildJacobiansFromAtoms
 
 // @f4 0x1419d7a30
-namespace ns_hknpBeginConstraints {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void hknpBeginConstraints()
 {
 }
-}   // namespace ns_hknpBeginConstraints
 
 // @f4 0x1419d7ba0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -2232,7 +2230,6 @@ namespace hkJacobianBuilder
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1419de580
-namespace ns_hkInternalConstraintUtils_computeInertiaScaleFactors {
 // src: PC_PDB_2019 0x1419de580
 void hkInternalConstraintUtils_computeInertiaScaleFactors(const hkVector4f& invInertiaA, const hkVector4f& invInertiaB,
                                                          const hkSimdFloat32& armLenA, const hkSimdFloat32& armLenB,
@@ -2259,7 +2256,6 @@ void hkInternalConstraintUtils_computeInertiaScaleFactors(const hkVector4f& invI
     fOutA = armLenA * fA;
     fOutB = armLenB * fB;
 }
-}   // namespace ns_hkInternalConstraintUtils_computeInertiaScaleFactors
 
 // @f4 0x1419de9e0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

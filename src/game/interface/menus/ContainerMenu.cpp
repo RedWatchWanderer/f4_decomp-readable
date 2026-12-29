@@ -2795,7 +2795,6 @@ uint32_t nsContainerMenu_CanPickPocketAliasChecker_operator_call_Object::nsConta
 }   // namespace ns_nsContainerMenu_CanPickPocketAliasChecker_operator_call
 
 // @f4 0x141269270
-namespace ns_nsContainerMenu_ConfirmTakeAllTheThingsCallback_operator_call {
 char* InterfaceStrings_QContainerMenu();
 void BSUIMessageData_SendUIStringMessage(char*, uint32_t, char*);
 void ContainerMenuBase_SetMessageBoxMode(char*, uint32_t);
@@ -2811,7 +2810,6 @@ void nsContainerMenu_ConfirmTakeAllTheThingsCallback_operator_call(char* arg0, u
     char* value3 = *reinterpret_cast<char**>((arg0 + 0x10));
     ContainerMenuBase_SetMessageBoxMode(value3, 0);
 }
-}   // namespace ns_nsContainerMenu_ConfirmTakeAllTheThingsCallback_operator_call
 
 // @f4 0x141269790
 namespace ns_nsContainerMenu_CanPickPocketAliasChecker_scalar_deleting_dtor {
@@ -3443,7 +3441,6 @@ void init_bhkConvert_vHk2BSScaleSC_ContainerMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ContainerMenu
 
 // @f4 0x142bf0f10
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ContainerMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -3458,7 +3455,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ContainerMenu
 
 // @f4 0x142bf0fd0
 namespace ns_atexit_fPackratRatio {

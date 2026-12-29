@@ -45,7 +45,6 @@ void RegisterINISetting() {
 }   // namespace ns_init_fGoodPosCastCheckDepthS
 
 // @f4 0x142af7d40
-namespace ns_init_fGoodPosCheckDepthS {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -63,7 +62,6 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_fGoodPosCheckDepthS);
 }
-}   // namespace ns_init_fGoodPosCheckDepthS
 
 // @f4 0x142af7db0
 namespace ns_init_fStepHeightModifier {

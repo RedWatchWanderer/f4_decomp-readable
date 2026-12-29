@@ -60,9 +60,7 @@ ImpReceiverMaskBuffer& ImpReceiverMaskBuffer::operator=(const ImpReceiverMaskBuf
 }   // namespace ns_Umbra_ImpReceiverMaskBuffer_operator_assign
 
 // @f4 0x1428aefa0
-namespace ns_Umbra_ImpReceiverMaskBuffer_getWidth {
 int Umbra_ImpReceiverMaskBuffer_getWidth(void* self) { return 128; }
-}   // namespace ns_Umbra_ImpReceiverMaskBuffer_getWidth
 
 // @f4 0x1428af2b0
 namespace ns_Umbra_ImpReceiverMaskBuffer_init {

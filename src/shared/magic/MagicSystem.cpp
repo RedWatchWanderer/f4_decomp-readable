@@ -115,11 +115,9 @@ SettingT<GameSettingCollection> iWortcraftMaxEffectsMaster("iWortcraftMaxEffects
 }   // namespace ns_init_iWortcraftMaxEffectsMaster
 
 // @f4 0x1429a4c30
-namespace ns_init_iWortcraftMaxEffectsNovice {
 // src: PC_PDB_2019 0x1429a4c30: iWortcraftMaxEffectsNovice. One definition, two functions: its dynamic initializer 0x1429a4c30 and its atexit
 // destructor 0x142b537e0.
 SettingT<GameSettingCollection> iWortcraftMaxEffectsNovice("iWortcraftMaxEffectsNovice", 1);
-}   // namespace ns_init_iWortcraftMaxEffectsNovice
 
 // @f4 0x1429a4c90
 namespace ns_init_sMagicCastCastWhileShouting {
@@ -227,11 +225,9 @@ SettingT<GameSettingCollection> sMagicDeliveryTouch("sMagicDeliveryTouch", "Cont
 }   // namespace ns_init_sMagicDeliveryTouch
 
 // @f4 0x1429a5230
-namespace ns_init_sMagicFireAndForget {
 // src: PC_PDB_2019 0x1429a5230: sMagicFireAndForget. One definition, two functions: its dynamic initializer 0x1429a5230 and its atexit
 // destructor 0x142b53be0.
 SettingT<GameSettingCollection> sMagicFireAndForget("sMagicFireAndForget", "Fire and Forget");
-}   // namespace ns_init_sMagicFireAndForget
 
 // @f4 0x1429a5290
 namespace ns_init_sMagicProjectileTypeBall {
@@ -339,11 +335,9 @@ SettingT<GameSettingCollection> sMagicTypeLevelled("sMagicTypeLevelled", "Levell
 }   // namespace ns_init_sMagicTypeLevelled
 
 // @f4 0x1429a5830
-namespace ns_init_sMagicTypePoison {
 // src: PC_PDB_2019 0x1429a5830: sMagicTypePoison. One definition, two functions: its dynamic initializer 0x1429a5830 and its atexit
 // destructor 0x142b53fe0.
 SettingT<GameSettingCollection> sMagicTypePoison("sMagicTypePoison", "Poison");
-}   // namespace ns_init_sMagicTypePoison
 
 // @f4 0x1429a5890
 namespace ns_init_sMagicTypePotion {
@@ -451,11 +445,9 @@ SettingT<GameSettingCollection> fMagicDefaultCEBarterFactor("fMagicDefaultCEBart
 }   // namespace ns_atexit_fMagicDefaultCEBarterFactor
 
 // @f4 0x142b535e0
-namespace ns_atexit_fMagicFogMaximumDistance {
 // src: PC_PDB_2019 0x1429a4890: fMagicFogMaximumDistance. One definition, two functions: its dynamic initializer 0x1429a4890 and its atexit
 // destructor 0x142b535e0.
 SettingT<GameSettingCollection> fMagicFogMaximumDistance("fMagicFogMaximumDistance", 500.0f);
-}   // namespace ns_atexit_fMagicFogMaximumDistance
 
 // @f4 0x142b53620
 namespace ns_atexit_fMagicFogOptimalDistance {
@@ -563,11 +555,9 @@ SettingT<GameSettingCollection> sMagicCastRangedUnderwater("sMagicCastRangedUnde
 }   // namespace ns_atexit_sMagicCastRangedUnderwater
 
 // @f4 0x142b539e0
-namespace ns_atexit_sMagicCastShoutWhileCasting {
 // src: PC_PDB_2019 0x1429a4f30: sMagicCastShoutWhileCasting. One definition, two functions: its dynamic initializer 0x1429a4f30 and its atexit
 // destructor 0x142b539e0.
 SettingT<GameSettingCollection> sMagicCastShoutWhileCasting("sMagicCastShoutWhileCasting", "You cannot shout while casting a spell");
-}   // namespace ns_atexit_sMagicCastShoutWhileCasting
 
 // @f4 0x142b53a20
 namespace ns_atexit_sMagicConcentration {
@@ -675,11 +665,9 @@ SettingT<GameSettingCollection> sMagicSchoolDestruction("sMagicSchoolDestruction
 }   // namespace ns_atexit_sMagicSchoolDestruction
 
 // @f4 0x142b53de0
-namespace ns_atexit_sMagicSchoolIllusion {
 // src: PC_PDB_2019 0x1429a5530: sMagicSchoolIllusion. One definition, two functions: its dynamic initializer 0x1429a5530 and its atexit
 // destructor 0x142b53de0.
 SettingT<GameSettingCollection> sMagicSchoolIllusion("sMagicSchoolIllusion", "Illusion");
-}   // namespace ns_atexit_sMagicSchoolIllusion
 
 // @f4 0x142b53e20
 namespace ns_atexit_sMagicSchoolRestoration {

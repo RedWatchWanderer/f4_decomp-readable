@@ -13,12 +13,10 @@ void finishLoadedObjecthkpBallAndSocketConstraintDataAtoms()
 }   // namespace ns_finishLoadedObjecthkpBallAndSocketConstraintDataAtoms
 
 // @f4 0x141df1910
-namespace ns_cleanupLoadedObjecthkpBallAndSocketConstraintDataAtoms {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpBallAndSocketConstraintDataAtoms()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpBallAndSocketConstraintDataAtoms
 
 // @f4 0x141df1920
 namespace ns_finishLoadedObjecthkpBallAndSocketConstraintData {
@@ -73,7 +71,6 @@ void* getVtablehkpBallAndSocketConstraintData()
 }   // namespace ns_getVtablehkpBallAndSocketConstraintData
 
 // @f4 0x141df19a0
-namespace ns_hkpBallAndSocketConstraintData_ctor_hkFinishLoadedObjectFlag {
 // Base constructor of the object.
 void hkpConstraintData_ctor(ConstructedObject* object);
 
@@ -86,7 +83,6 @@ ConstructedObject* hkpBallAndSocketConstraintData_ctor_hkFinishLoadedObjectFlag(
     object->vtable = &hkpBallAndSocketConstraintData_vftable;
     return object;
 }
-}   // namespace ns_hkpBallAndSocketConstraintData_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x142b07b00
 namespace ns_init_hkpBallAndSocketConstraintDataAtomsClass {
@@ -102,7 +98,6 @@ void init_hkpBallAndSocketConstraintDataAtomsClass()
 }   // namespace ns_init_hkpBallAndSocketConstraintDataAtomsClass
 
 // @f4 0x142b07b70
-namespace ns_init_hkpBallAndSocketConstraintDataClass {
 extern unsigned char hkpBallAndSocketConstraintDataClass_Members[];
 extern unsigned char hkpConstraintDataClass[];
 extern unsigned char hkpBallAndSocketConstraintDataClass[];
@@ -113,7 +108,6 @@ void init_hkpBallAndSocketConstraintDataClass()
 {
     hkClass_ctor(hkpBallAndSocketConstraintDataClass, "hkpBallAndSocketConstraintData", hkpConstraintDataClass, 112, 0, 0, 0, 0, hkpBallAndSocketConstraintDataClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpBallAndSocketConstraintDataClass
 
 // @f4 0x142b07be0
 namespace ns_init_hkpBallAndSocketConstraintDataTypeInfo {

@@ -58,12 +58,10 @@ uint32_t MaskDwordAt0By3FFFFFF(const uint32_t* fields) {
 }   // namespace ns_Umbra_Portal_getTargetCluster
 
 // @f4 0x1428aedd0
-namespace ns_Umbra_Portal_getTargetTileIdx {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskDwordAt0By3FFFFFF(const uint32_t* fields) {
     return static_cast<uint32_t>(fields[0]) & 0x3ffffff;
 }
-}   // namespace ns_Umbra_Portal_getTargetTileIdx
 
 // @f4 0x1428aef30
 namespace ns_Umbra_Portal_getUserObjCount {
@@ -74,12 +72,10 @@ uint32_t MaskDwordAt8ByFFF(const uint32_t* fields) {
 }   // namespace ns_Umbra_Portal_getUserObjCount
 
 // @f4 0x1428aef40
-namespace ns_Umbra_Portal_getUserObjOfs {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t ShiftRightDwordAt8ByC(const uint32_t* fields) {
     return static_cast<uint32_t>(fields[2]) >> 0xc;
 }
-}   // namespace ns_Umbra_Portal_getUserObjOfs
 
 // @f4 0x1428aef50
 namespace ns_Umbra_Portal_getVertexCount {

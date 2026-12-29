@@ -111,7 +111,6 @@ void Controller::NiLightColorController_Update(UpdateData& data){
 }   // namespace ns_NiLightColorController_Update
 
 // @f4 0x142af18a0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiLightColorController {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiLightColorController;
@@ -126,10 +125,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiLightColorController()
 
     ISQRT_ADDITIVE_CONSTANT_NiLightColorController = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiLightColorController
 
 // @f4 0x142af18c0
-namespace ns_init_ISQRT_FACTOR_NiLightColorController {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -147,4 +144,3 @@ void init_ISQRT_FACTOR_NiLightColorController()
 
     ISQRT_FACTOR_NiLightColorController = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiLightColorController

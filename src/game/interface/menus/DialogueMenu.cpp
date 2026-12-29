@@ -1201,11 +1201,9 @@ SettingT<INISettingCollection> iDialogueSC_Easy_GlowB("iDialogueSC_Easy_GlowB:In
 }   // namespace ns_init_iDialogueSC_Easy_GlowB
 
 // @f4 0x142ac81a0
-namespace ns_init_iDialogueSC_Easy_GlowG {
 // src: PC_PDB_2019 0x142ac81a0: iDialogueSC_Easy_GlowG. One definition, two functions: its dynamic initializer 0x142ac81a0 and its atexit
 // destructor 0x142bf1350.
 SettingT<INISettingCollection> iDialogueSC_Easy_GlowG("iDialogueSC_Easy_GlowG:Interface", 73);
-}   // namespace ns_init_iDialogueSC_Easy_GlowG
 
 // @f4 0x142ac8200
 namespace ns_init_iDialogueSC_Easy_GlowR {
@@ -1229,11 +1227,9 @@ SettingT<INISettingCollection> iDialogueSC_Easy_TintG("iDialogueSC_Easy_TintG:In
 }   // namespace ns_init_iDialogueSC_Easy_TintG
 
 // @f4 0x142ac8320
-namespace ns_init_iDialogueSC_Easy_TintR {
 // src: PC_PDB_2019 0x142ac8320: iDialogueSC_Easy_TintR. One definition, two functions: its dynamic initializer 0x142ac8320 and its atexit
 // destructor 0x142bf1450.
 SettingT<INISettingCollection> iDialogueSC_Easy_TintR("iDialogueSC_Easy_TintR:Interface", 240);
-}   // namespace ns_init_iDialogueSC_Easy_TintR
 
 // @f4 0x142ac8380
 namespace ns_init_iDialogueSC_Hard_GlowB {
@@ -1257,11 +1253,9 @@ SettingT<INISettingCollection> iDialogueSC_Hard_GlowR("iDialogueSC_Hard_GlowR:In
 }   // namespace ns_init_iDialogueSC_Hard_GlowR
 
 // @f4 0x142ac84a0
-namespace ns_init_iDialogueSC_Hard_TintB {
 // src: PC_PDB_2019 0x142ac84a0: iDialogueSC_Hard_TintB. One definition, two functions: its dynamic initializer 0x142ac84a0 and its atexit
 // destructor 0x142bf1550.
 SettingT<INISettingCollection> iDialogueSC_Hard_TintB("iDialogueSC_Hard_TintB:Interface", 55);
-}   // namespace ns_init_iDialogueSC_Hard_TintB
 
 // @f4 0x142ac8500
 namespace ns_init_iDialogueSC_Hard_TintG {
@@ -1285,11 +1279,9 @@ SettingT<INISettingCollection> iDialogueSC_Med_GlowB("iDialogueSC_Med_GlowB:Inte
 }   // namespace ns_init_iDialogueSC_Med_GlowB
 
 // @f4 0x142ac8620
-namespace ns_init_iDialogueSC_Med_GlowG {
 // src: PC_PDB_2019 0x142ac8620: iDialogueSC_Med_GlowG. One definition, two functions: its dynamic initializer 0x142ac8620 and its atexit
 // destructor 0x142bf1650.
 SettingT<INISettingCollection> iDialogueSC_Med_GlowG("iDialogueSC_Med_GlowG:Interface", 58);
-}   // namespace ns_init_iDialogueSC_Med_GlowG
 
 // @f4 0x142ac8680
 namespace ns_init_iDialogueSC_Med_GlowR {
@@ -1313,11 +1305,9 @@ SettingT<INISettingCollection> iDialogueSC_Med_TintG("iDialogueSC_Med_TintG:Inte
 }   // namespace ns_init_iDialogueSC_Med_TintG
 
 // @f4 0x142ac87a0
-namespace ns_init_iDialogueSC_Med_TintR {
 // src: PC_PDB_2019 0x142ac87a0: iDialogueSC_Med_TintR. One definition, two functions: its dynamic initializer 0x142ac87a0 and its atexit
 // destructor 0x142bf1750.
 SettingT<INISettingCollection> iDialogueSC_Med_TintR("iDialogueSC_Med_TintR:Interface", 240);
-}   // namespace ns_init_iDialogueSC_Med_TintR
 
 // @f4 0x142bf1210
 namespace ns_atexit_bUseDialogueCursor {
@@ -1341,11 +1331,9 @@ SettingT<INISettingCollection> fDialogueScreenBottomDivider("fDialogueScreenBott
 }   // namespace ns_atexit_fDialogueScreenBottomDivider
 
 // @f4 0x142bf12d0
-namespace ns_atexit_fDialogueScreenDivider {
 // src: PC_PDB_2019 0x142ac8030: fDialogueScreenDivider. One definition, two functions: its dynamic initializer 0x142ac8030 and its atexit
 // destructor 0x142bf12d0.
 SettingT<INISettingCollection> fDialogueScreenDivider("fDialogueScreenDivider:Dialogue", 0.2f);
-}   // namespace ns_atexit_fDialogueScreenDivider
 
 // @f4 0x142bf1310
 namespace ns_atexit_iDialogueSC_Easy_GlowB {
@@ -1369,11 +1357,9 @@ SettingT<INISettingCollection> iDialogueSC_Easy_GlowR("iDialogueSC_Easy_GlowR:In
 }   // namespace ns_atexit_iDialogueSC_Easy_GlowR
 
 // @f4 0x142bf13d0
-namespace ns_atexit_iDialogueSC_Easy_TintB {
 // src: PC_PDB_2019 0x142ac8260: iDialogueSC_Easy_TintB. One definition, two functions: its dynamic initializer 0x142ac8260 and its atexit
 // destructor 0x142bf13d0.
 SettingT<INISettingCollection> iDialogueSC_Easy_TintB("iDialogueSC_Easy_TintB:Interface", 57);
-}   // namespace ns_atexit_iDialogueSC_Easy_TintB
 
 // @f4 0x142bf1410
 namespace ns_atexit_iDialogueSC_Easy_TintG {
@@ -1397,11 +1383,9 @@ SettingT<INISettingCollection> iDialogueSC_Hard_GlowB("iDialogueSC_Hard_GlowB:In
 }   // namespace ns_atexit_iDialogueSC_Hard_GlowB
 
 // @f4 0x142bf14d0
-namespace ns_atexit_iDialogueSC_Hard_GlowG {
 // src: PC_PDB_2019 0x142ac83e0: iDialogueSC_Hard_GlowG. One definition, two functions: its dynamic initializer 0x142ac83e0 and its atexit
 // destructor 0x142bf14d0.
 SettingT<INISettingCollection> iDialogueSC_Hard_GlowG("iDialogueSC_Hard_GlowG:Interface", 12);
-}   // namespace ns_atexit_iDialogueSC_Hard_GlowG
 
 // @f4 0x142bf1510
 namespace ns_atexit_iDialogueSC_Hard_GlowR {
@@ -1425,11 +1409,9 @@ SettingT<INISettingCollection> iDialogueSC_Hard_TintG("iDialogueSC_Hard_TintG:In
 }   // namespace ns_atexit_iDialogueSC_Hard_TintG
 
 // @f4 0x142bf15d0
-namespace ns_atexit_iDialogueSC_Hard_TintR {
 // src: PC_PDB_2019 0x142ac8560: iDialogueSC_Hard_TintR. One definition, two functions: its dynamic initializer 0x142ac8560 and its atexit
 // destructor 0x142bf15d0.
 SettingT<INISettingCollection> iDialogueSC_Hard_TintR("iDialogueSC_Hard_TintR:Interface", 238);
-}   // namespace ns_atexit_iDialogueSC_Hard_TintR
 
 // @f4 0x142bf1610
 namespace ns_atexit_iDialogueSC_Med_GlowB {
@@ -1453,11 +1435,9 @@ SettingT<INISettingCollection> iDialogueSC_Med_GlowR("iDialogueSC_Med_GlowR:Inte
 }   // namespace ns_atexit_iDialogueSC_Med_GlowR
 
 // @f4 0x142bf16d0
-namespace ns_atexit_iDialogueSC_Med_TintB {
 // src: PC_PDB_2019 0x142ac86e0: iDialogueSC_Med_TintB. One definition, two functions: its dynamic initializer 0x142ac86e0 and its atexit
 // destructor 0x142bf16d0.
 SettingT<INISettingCollection> iDialogueSC_Med_TintB("iDialogueSC_Med_TintB:Interface", 22);
-}   // namespace ns_atexit_iDialogueSC_Med_TintB
 
 // @f4 0x142bf1710
 namespace ns_atexit_iDialogueSC_Med_TintG {

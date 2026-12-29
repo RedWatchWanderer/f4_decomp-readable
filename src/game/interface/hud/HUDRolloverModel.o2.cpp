@@ -12272,7 +12272,6 @@ void BSTEventSource_RolloverSuppressedEvent_RegisterSink(BSTEventSource* this_, 
 }   // namespace ns_BSTEventSource_RolloverSuppressedEvent_RegisterSink
 
 // @f4 0x140ad29d0
-namespace ns_BSTArray_RemoveFast_BSTEventSink_HUDCommmandModeEvent {
 void BSTArray_RemoveFast_BSTEventSink_HUDCommmandModeEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -12286,7 +12285,6 @@ void BSTArray_RemoveFast_BSTEventSink_HUDCommmandModeEvent(void* storage, uint32
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_HUDCommmandModeEvent
 
 // @f4 0x140ad2a30
 namespace ns_BSTArray_RemoveFast_BSTEventSink_HUDReinitializedEvent {
@@ -14520,13 +14518,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDRollover
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDRolloverModel
 
 // @f4 0x142bcb070
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDRolloverModel {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDRolloverModel()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDRolloverModel
 
 // @f4 0x142bcb080
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_HUDRolloverModel {

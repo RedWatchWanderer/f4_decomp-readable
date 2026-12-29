@@ -8,7 +8,6 @@
 #include "AITimeStamp.h"
 
 // @f4 0x142abd3b0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorFindAttackLocation {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorFindAttackLocation[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -16,7 +15,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorFindAttackLocation()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorFindAttackLocation, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorFindAttackLocation
 
 // @f4 0x142abd3c0
 namespace ns_init_FindAttackLocationFailedTimeStampKey {
@@ -123,7 +121,6 @@ void init_autoRegisterCombatPathingRequestFindAttackLocation() {
 }   // namespace ns_init_autoRegisterCombatPathingRequestFindAttackLocation
 
 // @f4 0x142abd520
-namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorFindAttackLocation {
 extern float fHk2BSScaleSC_CombatBehaviorFindAttackLocation;
 extern float fBS2HkScaleSC_CombatBehaviorFindAttackLocation;
 
@@ -132,10 +129,8 @@ void init_bhkConvert_fBS2HkScaleSC_CombatBehaviorFindAttackLocation()
 {
     fBS2HkScaleSC_CombatBehaviorFindAttackLocation = 1.0f / fHk2BSScaleSC_CombatBehaviorFindAttackLocation;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorFindAttackLocation
 
 // @f4 0x142abd540
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorFindAttackLocation {
 extern float DEG_15_CombatBehaviorFindAttackLocation;
 extern float fMaxAngleToConsiderForwardC_CombatBehaviorFindAttackLocation;
 
@@ -143,10 +138,8 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorFindAttac
 {
     fMaxAngleToConsiderForwardC_CombatBehaviorFindAttackLocation = DEG_15_CombatBehaviorFindAttackLocation;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorFindAttackLocation
 
 // @f4 0x142abd560
-namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorFindAttackLocation {
 extern float DEG_1_CombatBehaviorFindAttackLocation;
 extern float fSmallAngleS_CombatBehaviorFindAttackLocation;
 
@@ -154,10 +147,8 @@ void init_Movement_Constants_fSmallAngleS_CombatBehaviorFindAttackLocation()
 {
     fSmallAngleS_CombatBehaviorFindAttackLocation = DEG_1_CombatBehaviorFindAttackLocation;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorFindAttackLocation
 
 // @f4 0x142abd580
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorFindAttackLocation {
 extern float DEG_1_CombatBehaviorFindAttackLocation;
 extern float fSmallAngleSpeedS_CombatBehaviorFindAttackLocation;
 
@@ -165,10 +156,8 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorFindAttackLocation(
 {
     fSmallAngleSpeedS_CombatBehaviorFindAttackLocation = DEG_1_CombatBehaviorFindAttackLocation;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorFindAttackLocation
 
 // @f4 0x142abd5a0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatBehaviorFindAttackLocation {
 extern float fBS2HkScaleSC_CombatBehaviorFindAttackLocation;
 extern float vBS2HkScaleSC_CombatBehaviorFindAttackLocation;
 extern float vBS2HkScaleSC_m128_f32_1_CombatBehaviorFindAttackLocation;
@@ -180,10 +169,8 @@ void init_bhkConvert_vBS2HkScaleSC_CombatBehaviorFindAttackLocation()
 	vBS2HkScaleSC_m128_f32_1_CombatBehaviorFindAttackLocation = fBS2HkScaleSC_CombatBehaviorFindAttackLocation;
 	vBS2HkScaleSC_m128_f32_2_CombatBehaviorFindAttackLocation = fBS2HkScaleSC_CombatBehaviorFindAttackLocation;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatBehaviorFindAttackLocation
 
 // @f4 0x142abd5d0
-namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorFindAttackLocation {
 extern float fHk2BSScaleSC_CombatBehaviorFindAttackLocation;
 extern float vHk2BSScaleSC_CombatBehaviorFindAttackLocation;
 extern float vHk2BSScaleSC_m128_f32_1_CombatBehaviorFindAttackLocation;
@@ -195,10 +182,8 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorFindAttackLocation()
 	vHk2BSScaleSC_m128_f32_1_CombatBehaviorFindAttackLocation = fHk2BSScaleSC_CombatBehaviorFindAttackLocation;
 	vHk2BSScaleSC_m128_f32_2_CombatBehaviorFindAttackLocation = fHk2BSScaleSC_CombatBehaviorFindAttackLocation;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorFindAttackLocation
 
 // @f4 0x142bec000
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFindAttackLocation {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -213,57 +198,45 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFindAttackLocation
 
 // @f4 0x142bec060
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFindAttackLocation {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFindAttackLocation()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFindAttackLocation
 
 // @f4 0x142bec070
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFindAttackLocation {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFindAttackLocation()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFindAttackLocation
 
 // @f4 0x142bec080
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFindAttackLocation {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFindAttackLocation()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFindAttackLocation
 
 // @f4 0x142bec090
-namespace ns_atexit_FindAttackLocationFailedTimeStampKey {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char FindAttackLocationFailedTimeStampKey;
 void CombatBlackboardMemberBase_dtor(void *object);
 
 void atexit_FindAttackLocationFailedTimeStampKey() { CombatBlackboardMemberBase_dtor(&FindAttackLocationFailedTimeStampKey); }
-}   // namespace ns_atexit_FindAttackLocationFailedTimeStampKey
 
 // @f4 0x142bec0a0
-namespace ns_atexit_FindAttackLocationTree {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char FindAttackLocationTree;
 void CombatBehaviorTree_dtor(void *object);
 
 void atexit_FindAttackLocationTree() { CombatBehaviorTree_dtor(&FindAttackLocationTree); }
-}   // namespace ns_atexit_FindAttackLocationTree
 
 // @f4 0x142bec0b0
-namespace ns_atexit_autoRegisterCombatPathingRequestFindAttackLocation {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
 extern unsigned char IPathBuilderFactoryBase_vftable[];
@@ -286,7 +259,6 @@ void* atexit_autoRegisterCombatPathingRequestFindAttackLocation()
     autoRegisterCombatPathingRequestFindAttackLocation = IBSTCreator_BSPathingRequest_vftable;
     return IBSTCreator_BSPathingRequest_vftable;
 }
-}   // namespace ns_atexit_autoRegisterCombatPathingRequestFindAttackLocation
 
 // @f4 0x142bec0f0
 namespace ns_atexit_BSTSingletonImplicit_instance_CombatBehaviorContextFindAttackLocation {
@@ -316,51 +288,41 @@ void atexit_BSTSingletonImplicit_instance_CombatBehaviorContextFindAttackLocatio
 }   // namespace ns_atexit_BSTSingletonImplicit_instance_CombatBehaviorContextFindAttackLocation
 
 // @f4 0x142bec150
-namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindAllyAttackLocation {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindAllyAttackLocation;
 void BSFixedString_dtor(void *object);
 
 void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindAllyAttackLocation() { BSFixedString_dtor(&CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindAllyAttackLocation); }
-}   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindAllyAttackLocation
 
 // @f4 0x142bec160
-namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindAttackLocation {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindAttackLocation;
 void BSFixedString_dtor(void *object);
 
 void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindAttackLocation() { BSFixedString_dtor(&CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindAttackLocation); }
-}   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindAttackLocation
 
 // @f4 0x142bec170
-namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindHoldPositionAttackLocation {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindHoldPositionAttackLocation;
 void BSFixedString_dtor(void *object);
 
 void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindHoldPositionAttackLocation() { BSFixedString_dtor(&CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindHoldPositionAttackLocation); }
-}   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindHoldPositionAttackLocation
 
 // @f4 0x142bec180
-namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindLateralAttackLocation {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindLateralAttackLocation;
 void BSFixedString_dtor(void *object);
 
 void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindLateralAttackLocation() { BSFixedString_dtor(&CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindLateralAttackLocation); }
-}   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFindLateralAttackLocation
 
 // @f4 0x142bec190
-namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorSetBlackboardData {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorSetBlackboardData;
 void BSFixedString_dtor(void *object);
 
 void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorSetBlackboardData() { BSFixedString_dtor(&CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorSetBlackboardData); }
-}   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorSetBlackboardData

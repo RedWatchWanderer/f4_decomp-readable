@@ -29,11 +29,9 @@ void* BSCacheDriveSystemUtility_QInstance()
 }   // namespace ns_BSCacheDriveSystemUtility_QInstance
 
 // @f4 0x142c0be20
-namespace ns_atexit_BSCacheDriveSystemUtility_QInstance_stCacheDriveSystemUtility {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char stCacheDriveSystemUtility;
 void BSCacheDriveSystemUtility_dtor(void *object);
 
 void atexit_BSCacheDriveSystemUtility_QInstance_stCacheDriveSystemUtility() { BSCacheDriveSystemUtility_dtor(&stCacheDriveSystemUtility); }
-}   // namespace ns_atexit_BSCacheDriveSystemUtility_QInstance_stCacheDriveSystemUtility

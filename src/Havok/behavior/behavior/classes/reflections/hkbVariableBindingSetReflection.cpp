@@ -15,7 +15,6 @@ void finishLoadedObjecthkbVariableBindingSetBinding(void* object)
 }   // namespace ns_finishLoadedObjecthkbVariableBindingSetBinding
 
 // @f4 0x141a95d60
-namespace ns_cleanupLoadedObjecthkbVariableBindingSetBinding {
 void hkStringPtr_dtor();
 
 void cleanupLoadedObjecthkbVariableBindingSetBinding(void)
@@ -23,7 +22,6 @@ void cleanupLoadedObjecthkbVariableBindingSetBinding(void)
     hkStringPtr_dtor();
     return;
 }
-}   // namespace ns_cleanupLoadedObjecthkbVariableBindingSetBinding
 
 // @f4 0x141a95d70
 namespace ns_finishLoadedObjecthkbVariableBindingSet {
@@ -55,14 +53,12 @@ void cleanupLoadedObjecthkbVariableBindingSet(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbVariableBindingSet
 
 // @f4 0x141a95da0
-namespace ns_getVtablehkbVariableBindingSet {
 extern unsigned char hkbVariableBindingSet_vftable[];
 
 void* getVtablehkbVariableBindingSet()
 {
     return hkbVariableBindingSet_vftable;
 }
-}   // namespace ns_getVtablehkbVariableBindingSet
 
 // @f4 0x141a95db0
 namespace ns_hkArray_hkbVariableBindingSet_Binding_hkContainerHeapAllocator_ctor_hkFinishLoadedObjectFlag {
@@ -141,7 +137,6 @@ void* hkbVariableBindingSet_Binding_ctor_hkFinishLoadedObjectFlag(void* apArg1)
 }   // namespace ns_hkbVariableBindingSet_Binding_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x142ae9370
-namespace ns_init_hkbVariableBindingSet_Binding_Members {
 extern uint64_t hkbVariableBindingSetBindingBindingTypeEnum;
 extern uint64_t hkbVariableBindingSet_Binding_Members_7_m_enum;
 
@@ -149,7 +144,6 @@ void init_hkbVariableBindingSet_Binding_Members()
 {
     hkbVariableBindingSet_Binding_Members_7_m_enum = hkbVariableBindingSetBindingBindingTypeEnum;
 }
-}   // namespace ns_init_hkbVariableBindingSet_Binding_Members
 
 // @f4 0x142ae9380
 namespace ns_init_hkbVariableBindingSetBindingClass {
@@ -167,7 +161,6 @@ void init_hkbVariableBindingSetBindingClass()
 }   // namespace ns_init_hkbVariableBindingSetBindingClass
 
 // @f4 0x142ae9400
-namespace ns_init_hkbVariableBindingSetClass {
 extern unsigned char hkbVariableBindingSet_Default[];
 extern unsigned char hkbVariableBindingSet_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -179,7 +172,6 @@ void init_hkbVariableBindingSetClass()
 {
     hkClass_ctor(hkbVariableBindingSetClass, "hkbVariableBindingSet", hkReferencedObjectClass_2, 40, 0, 0, 0, 0, hkbVariableBindingSet_Members, 4, hkbVariableBindingSet_Default, 0, 0, 2);
 }
-}   // namespace ns_init_hkbVariableBindingSetClass
 
 // @f4 0x142ae9470
 namespace ns_init_hkbVariableBindingSetTypeInfo {

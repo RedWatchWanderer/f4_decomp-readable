@@ -88,11 +88,9 @@ SettingT<GameSettingCollection> fDefaultFootstepParticleMaxDist("fDefaultFootste
 }   // namespace ns_init_fDefaultFootstepParticleMaxDist
 
 // @f4 0x142b6ba30
-namespace ns_atexit_fDefaultFootstepParticleMaxDist {
 // src: PC_PDB_2019 0x1429cfd00: fDefaultFootstepParticleMaxDist. One definition, two functions: its dynamic initializer 0x1429cfd00 and its atexit
 // destructor 0x142b6ba30.
 SettingT<GameSettingCollection> fDefaultFootstepParticleMaxDist("fDefaultFootstepParticleMaxDist", 800.0f);
-}   // namespace ns_atexit_fDefaultFootstepParticleMaxDist
 
 // @f4 0x142b6ba70
 namespace ns_atexit_sImpactDataFactory {

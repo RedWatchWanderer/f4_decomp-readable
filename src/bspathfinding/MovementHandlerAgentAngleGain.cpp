@@ -89,10 +89,8 @@ unsigned char MovementHandlerAgentAngleGain_GetAgentSaveType()
 }   // namespace ns_MovementHandlerAgentAngleGain_GetAgentSaveType
 
 // @f4 0x142547080
-namespace ns_MovementHandlerAgentAngleGain_QClassAgentSaveType {
 // Returns a fixed byte-sized constant.
 unsigned char MovementHandlerAgentAngleGain_QClassAgentSaveType() { return 3; }
-}   // namespace ns_MovementHandlerAgentAngleGain_QClassAgentSaveType
 
 // @f4 0x1425473b0
 namespace ns_MovementHandlerAgentAngleGain_UpdateLargeDelta {
@@ -441,7 +439,6 @@ MovementHandlerAgentAngleGain* CreateMovementHandlerAgentAngleGain()
 
 // @f4 0x142547a10
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_MovementHandlerAgentAngleGain_MovementAgent_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
@@ -452,7 +449,6 @@ void BSTDerivedCreator_MovementHandlerAgentAngleGain_MovementAgent_Destroy(void*
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_MovementHandlerAgentAngleGain_MovementAgent_Destroy
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142b3dec0
@@ -491,7 +487,6 @@ void init_DEG_1_MovementHandlerAgentAngleGain()
 }   // namespace ns_init_DEG_1_MovementHandlerAgentAngleGain
 
 // @f4 0x142b3df20
-namespace ns_init_DEG_360_MovementHandlerAgentAngleGain {
 extern float DEG_1_MovementHandlerAgentAngleGain;
 extern float real_43b40000;
 extern float DEG_360_MovementHandlerAgentAngleGain;
@@ -500,7 +495,6 @@ void init_DEG_360_MovementHandlerAgentAngleGain()
 {
 	DEG_360_MovementHandlerAgentAngleGain = real_43b40000 * DEG_1_MovementHandlerAgentAngleGain;
 }
-}   // namespace ns_init_DEG_360_MovementHandlerAgentAngleGain
 
 // @f4 0x142b3df40
 namespace ns_init_DEG_90_MovementHandlerAgentAngleGain {
@@ -579,7 +573,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentAng
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentAngleGain
 
 // @f4 0x142b3e180
-namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentAngleGain {
 extern float DEG_1_MovementHandlerAgentAngleGain;
 extern float fSmallAngleS_MovementHandlerAgentAngleGain;
 
@@ -587,7 +580,6 @@ void init_Movement_Constants_fSmallAngleS_MovementHandlerAgentAngleGain()
 {
     fSmallAngleS_MovementHandlerAgentAngleGain = DEG_1_MovementHandlerAgentAngleGain;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentAngleGain
 
 // @f4 0x142b3e1a0
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentAngleGain {

@@ -240,7 +240,6 @@ void hkArray_clearAndDeallocate_hclTransitionConstraintSet(PhysicsArrayStorage* 
 }   // namespace ns_hkArray_clearAndDeallocate_hclTransitionConstraintSet
 
 // @f4 0x142b0f9d0
-namespace ns_init_hclTransitionConstraintSetClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -258,7 +257,6 @@ void init_hclTransitionConstraintSetClass()
     hkClass_ctor(hclTransitionConstraintSetClass, "hclTransitionConstraintSet", hclConstraintSetClass, 0x48,
                   0, 0, 0, 0, hclTransitionConstraintSetClass_Members, 6, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hclTransitionConstraintSetClass
 
 // @f4 0x142b0fa40
 namespace ns_init_hclTransitionConstraintSetPerParticleClass {
@@ -274,7 +272,6 @@ void init_hclTransitionConstraintSetPerParticleClass()
 }   // namespace ns_init_hclTransitionConstraintSetPerParticleClass
 
 // @f4 0x142b0fab0
-namespace ns_init_hclTransitionConstraintSetTypeInfo {
 extern const void* hclTransitionConstraintSetTypeInfo;
 extern const void* hclTransitionConstraintSetTypeInfo_m_scopedName;
 extern void (*hclTransitionConstraintSetTypeInfo_m_finishLoadedObjectFunction)();
@@ -297,4 +294,3 @@ void init_hclTransitionConstraintSetTypeInfo()
 	hclTransitionConstraintSetTypeInfo_m_vtable = pResult;
 	hclTransitionConstraintSetTypeInfo_m_size = 0x48;
 }
-}   // namespace ns_init_hclTransitionConstraintSetTypeInfo

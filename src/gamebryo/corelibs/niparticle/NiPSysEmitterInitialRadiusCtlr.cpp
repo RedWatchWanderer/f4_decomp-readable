@@ -56,7 +56,6 @@ NiObject* NiPSysEmitterInitialRadiusCtlr_CreateClone(NiPSysEmitterInitialRadiusC
 }   // namespace ns_NiPSysEmitterInitialRadiusCtlr_CreateClone
 
 // @f4 0x141c70ac0
-namespace ns_NiPSysEmitterInitialRadiusCtlr_LoadBinary {
 void NiPSysModifierFloatCtlr_LoadBinary();
 
 void NiPSysEmitterInitialRadiusCtlr_LoadBinary(void)
@@ -64,10 +63,8 @@ void NiPSysEmitterInitialRadiusCtlr_LoadBinary(void)
     NiPSysModifierFloatCtlr_LoadBinary();
     return;
 }
-}   // namespace ns_NiPSysEmitterInitialRadiusCtlr_LoadBinary
 
 // @f4 0x141c70ad0
-namespace ns_NiPSysEmitterInitialRadiusCtlr_LinkObject {
 void NiPSysModifierFloatCtlr_LinkObject();
 
 void NiPSysEmitterInitialRadiusCtlr_LinkObject(void)
@@ -75,10 +72,8 @@ void NiPSysEmitterInitialRadiusCtlr_LinkObject(void)
     NiPSysModifierFloatCtlr_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysEmitterInitialRadiusCtlr_LinkObject
 
 // @f4 0x141c70ae0
-namespace ns_NiPSysEmitterInitialRadiusCtlr_RegisterStreamables {
 void NiPSysModifierFloatCtlr_RegisterStreamables();
 
 void NiPSysEmitterInitialRadiusCtlr_RegisterStreamables(void)
@@ -86,10 +81,8 @@ void NiPSysEmitterInitialRadiusCtlr_RegisterStreamables(void)
     NiPSysModifierFloatCtlr_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysEmitterInitialRadiusCtlr_RegisterStreamables
 
 // @f4 0x141c70af0
-namespace ns_NiPSysEmitterInitialRadiusCtlr_SaveBinary {
 void NiPSysModifierFloatCtlr_SaveBinary();
 
 void NiPSysEmitterInitialRadiusCtlr_SaveBinary(void)
@@ -97,10 +90,8 @@ void NiPSysEmitterInitialRadiusCtlr_SaveBinary(void)
     NiPSysModifierFloatCtlr_SaveBinary();
     return;
 }
-}   // namespace ns_NiPSysEmitterInitialRadiusCtlr_SaveBinary
 
 // @f4 0x141c70b00
-namespace ns_NiPSysEmitterInitialRadiusCtlr_IsEqual {
 void NiPSysModifierFloatCtlr_IsEqual();
 
 void NiPSysEmitterInitialRadiusCtlr_IsEqual(void)
@@ -108,10 +99,8 @@ void NiPSysEmitterInitialRadiusCtlr_IsEqual(void)
     NiPSysModifierFloatCtlr_IsEqual();
     return;
 }
-}   // namespace ns_NiPSysEmitterInitialRadiusCtlr_IsEqual
 
 // @f4 0x141c70bc0
-namespace ns_NiPSysEmitterInitialRadiusCtlr_ctor_char {
 extern const char NiPSysEmitterInitialRadiusCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
 
@@ -121,10 +110,8 @@ DispatchObject* NiPSysEmitterInitialRadiusCtlr_ctor_char(DispatchObject* self)
     self->dispatch = NiPSysEmitterInitialRadiusCtlr_vftable;
     return self;
 }
-}   // namespace ns_NiPSysEmitterInitialRadiusCtlr_ctor_char
 
 // @f4 0x141c70bf0
-namespace ns_NiPSysEmitterInitialRadiusCtlr_ctor {
 extern const char NiPSysEmitterInitialRadiusCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 
@@ -134,7 +121,6 @@ DispatchObject* NiPSysEmitterInitialRadiusCtlr_ctor(DispatchObject* self)
     self->dispatch = NiPSysEmitterInitialRadiusCtlr_vftable;
     return self;
 }
-}   // namespace ns_NiPSysEmitterInitialRadiusCtlr_ctor
 
 // @f4 0x141c70c20
 namespace ns_NiPSysEmitterInitialRadiusCtlr_InterpTargetIsCorrectType {
@@ -259,7 +245,6 @@ void Object::NiPSysEmitterInitialRadiusCtlr_SetTargetFloatValue(float a_value)
 }   // namespace ns_NiPSysEmitterInitialRadiusCtlr_SetTargetFloatValue
 
 // @f4 0x141c70ce0
-namespace ns_CreateNS_NiPSysEmitterInitialRadiusCtlr_Create {
 void NiPSysEmitterInitialRadiusCtlr_CreateObject();
 
 void CreateNS_NiPSysEmitterInitialRadiusCtlr_Create(void)
@@ -267,10 +252,8 @@ void CreateNS_NiPSysEmitterInitialRadiusCtlr_Create(void)
     NiPSysEmitterInitialRadiusCtlr_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysEmitterInitialRadiusCtlr_Create
 
 // @f4 0x141c70cf0
-namespace ns_NiPSysEmitterInitialRadiusCtlr_dtor {
 void NiPSysModifierCtlr_dtor();
 
 void NiPSysEmitterInitialRadiusCtlr_dtor(void)
@@ -278,10 +261,8 @@ void NiPSysEmitterInitialRadiusCtlr_dtor(void)
     NiPSysModifierCtlr_dtor();
     return;
 }
-}   // namespace ns_NiPSysEmitterInitialRadiusCtlr_dtor
 
 // @f4 0x141c70d00
-namespace ns_NiPSysEmitterInitialRadiusCtlr_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -301,7 +282,6 @@ void* NiPSysEmitterInitialRadiusCtlr_scalar_deleting_dtor(void* apArg1, int apAr
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysEmitterInitialRadiusCtlr_scalar_deleting_dtor
 
 // @f4 0x141c70d70
 namespace ns_NiPSysEmitterInitialRadiusCtlr_GetRTTI {
@@ -321,17 +301,14 @@ const NiRTTI* NiPSysEmitterInitialRadiusCtlr::GetRTTI() const
 }   // namespace ns_NiPSysEmitterInitialRadiusCtlr_GetRTTI
 
 // @f4 0x141c70d80
-namespace ns_NiPSysEmitter_SetInitialRadius {
 // movss dword ptr [rcx + 0x5c], xmm1. // src: reasoned name
 
 void NiPSysEmitter_SetInitialRadius(void* self, float fInitialRadius)
 {
     ((fields::NiPSysEmitter *)self)->m_fInitialRadius = fInitialRadius;
 }
-}   // namespace ns_NiPSysEmitter_SetInitialRadius
 
 // @f4 0x142af3390
-namespace ns_init_NiPSysEmitterInitialRadiusCtlr_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysEmitterInitialRadiusCtlr_ms_RTTI;
@@ -343,4 +320,3 @@ void init_NiPSysEmitterInitialRadiusCtlr_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysEmitterInitialRadiusCtlr_ms_RTTI, "NiPSysEmitterInitialRadiusCtlr", &NiPSysModifierFloatCtlr_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysEmitterInitialRadiusCtlr_ms_RTTI

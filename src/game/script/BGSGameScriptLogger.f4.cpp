@@ -59,8 +59,6 @@ SettingT<INISettingCollection> bVMEnableLogging("bEnableLogging:Papyrus", false)
 }   // namespace ns_init_bVMEnableLogging
 
 // @f4 0x142bf7430
-namespace ns_atexit_bVMEnableLogging {
 // src: PC_PDB_2019 0x142ad3380: bVMEnableLogging. One definition, two functions: its dynamic initializer 0x142ad3380 and its atexit
 // destructor 0x142bf7430.
 SettingT<INISettingCollection> bVMEnableLogging("bEnableLogging:Papyrus", false);
-}   // namespace ns_atexit_bVMEnableLogging

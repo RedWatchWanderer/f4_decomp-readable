@@ -51,7 +51,6 @@ void hkbTimerModifier_getInternalState(TimerModifier* self, OutputEvent* out) {
 }   // namespace ns_hkbTimerModifier_getInternalState
 
 // @f4 0x141fd4430
-namespace ns_hkbTimerModifier_setInternalState {
 // hkbTimerModifier::setInternalState(hkReferencedObject const& internalStateIn)
 // Copies the elapsed-time field from the internal state object into the modifier.
 // src: PC_PDB_2019 0x141fd4430
@@ -59,7 +58,6 @@ void hkbTimerModifier_setInternalState(void* this_ptr, const void* internalState
 {
     *(int32_t *)&((fields::hkbTimerModifier *)this_ptr)->m_secondsElapsed = *(const int32_t*)((const char*)internalStateIn + 0x10);
 }
-}   // namespace ns_hkbTimerModifier_setInternalState
 
 // @f4 0x141fd4440
 namespace ns_hkbTimerModifierInternalState_ctor {

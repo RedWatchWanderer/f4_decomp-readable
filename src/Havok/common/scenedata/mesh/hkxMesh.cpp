@@ -409,7 +409,6 @@ hkRefPtr::~hkRefPtr() {
 }   // namespace ns_hkRefPtr_hkxMeshSection_dtor
 
 // @f4 0x141a889e0
-namespace ns_hkxMesh_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -423,7 +422,6 @@ void hkxMesh_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkxMesh_operator_delete
 
 // @f4 0x141a88a80
 namespace ns_hkRefPtr_hkxMesh_UserChannelInfo_scalar_deleting_dtor {
@@ -1158,7 +1156,6 @@ void hkArray::hkArray_clearAndDeallocate_hkxMeshSection()
 }   // namespace ns_hkArray_clearAndDeallocate_hkxMeshSection
 
 // @f4 0x141a89350
-namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_insertAt {
 // src: PC_PDB_2019 0x141a89350
 
 // The heap allocator singleton the array helpers are handed.
@@ -1170,7 +1167,6 @@ void hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_insertAt(void* array, 
 {
     hkArrayBase_hkGeometry_Triangle_insertAt(array, &hkContainerHeapAllocator_s_alloc, i, elements, numElems);
 }
-}   // namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_insertAt
 
 // @f4 0x141a89370
 namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_insertAt {

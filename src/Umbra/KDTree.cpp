@@ -9,7 +9,6 @@
 #include <float.h>
 
 // @f4 0x1428a4040
-namespace ns_Umbra_KDTree_getDataDwords {
 int32_t Umbra_KDTree_getLUTSize(int32_t value);
 
 // Words needed for the value: Umbra_KDTree_getLUTSize's count / 4 plus the bit words for value*2 bits.
@@ -17,16 +16,13 @@ int32_t Umbra_KDTree_getDataDwords(int32_t value)
 {
     return (Umbra_KDTree_getLUTSize(value) >> 2) + ((value * 2 + 31) >> 5);
 }
-}   // namespace ns_Umbra_KDTree_getDataDwords
 
 // @f4 0x1428a42c0
-namespace ns_Umbra_KDTree_getNodeArraySize {
 // Number of 32-bit words needed for value*2 bits, rounded up.
 int32_t Umbra_KDTree_getNodeArraySize(int32_t value)
 {
     return (value * 2 + 31) >> 5;
 }
-}   // namespace ns_Umbra_KDTree_getNodeArraySize
 
 // @f4 0x1428e20b0
 namespace ns_Umbra_KDTree_buildLut {
@@ -202,7 +198,6 @@ uint32_t Umbra_KDTree_rank(Descriptor* descriptor, int32_t arg)
 }   // namespace ns_Umbra_KDTree_rank
 
 // @f4 0x1428ecb10
-namespace ns_Umbra_KDTree_getLeafIdx {
 int32_t Umbra_KDTree_rank(void* object);
 
 // value minus what Umbra_KDTree_rank returns for the object.
@@ -210,4 +205,3 @@ int32_t Umbra_KDTree_getLeafIdx(void* object, int32_t value)
 {
     return value - Umbra_KDTree_rank(object);
 }
-}   // namespace ns_Umbra_KDTree_getLeafIdx

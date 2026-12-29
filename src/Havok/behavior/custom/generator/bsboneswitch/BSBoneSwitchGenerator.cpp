@@ -214,7 +214,6 @@ void BSBoneSwitchGenerator_activate(Object* apThis, Arg1* apArg1)
 }   // namespace ns_BSBoneSwitchGenerator_activate
 
 // @f4 0x141f5e930
-namespace ns_BSBoneSwitchGenerator_getMaxNumChildren {
 class BSBoneSwitchGenerator;
 
 // src: RTTI (slot 11 of BSBoneSwitchGenerator's vtable); the function's name is not known. Returns the child count at
@@ -224,7 +223,6 @@ int BSBoneSwitchGenerator_getMaxNumChildren(BSBoneSwitchGenerator* object)
     const char* bytes = reinterpret_cast<const char*>(object);
     return (*reinterpret_cast<void* const*>(bytes + 0x90) != 0) + *reinterpret_cast<const int*>(bytes + 0xA0);
 }
-}   // namespace ns_BSBoneSwitchGenerator_getMaxNumChildren
 
 // @f4 0x141f5e950
 namespace ns_BSBoneSwitchGenerator_getChildren {
@@ -352,14 +350,12 @@ void BSBoneSwitchGenerator_generate(unsigned __int64 auiArg0, void*, Arg2* apArg
 }   // namespace ns_BSBoneSwitchGenerator_generate
 
 // @f4 0x141f5edb0
-namespace ns_BSBoneSwitchGenerator_canRecycleOutput {
 class BSBoneSwitchGenerator;
 
 bool BSBoneSwitchGenerator_canRecycleOutput(const BSBoneSwitchGenerator*)
 {
     return false;
 }
-}   // namespace ns_BSBoneSwitchGenerator_canRecycleOutput
 
 // @f4 0x141f5edc0
 namespace ns_BSBoneSwitchGenerator_updateSync {

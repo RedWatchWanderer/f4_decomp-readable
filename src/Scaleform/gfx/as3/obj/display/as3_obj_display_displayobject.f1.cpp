@@ -6,7 +6,6 @@
 #include <string.h>
 
 // @f4 0x142250a80
-namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Loader_ExecuteErrorEvent {
 extern uint64_t security_cookie;
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 extern void Scaleform_SFsprintf(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -38,7 +37,6 @@ void Scaleform_GFx_AS3_Instances_fl_display_Loader_ExecuteErrorEvent(int64_t sel
   }
   return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Loader_ExecuteErrorEvent
 
 // @f4 0x142256ee0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_applyFilter {

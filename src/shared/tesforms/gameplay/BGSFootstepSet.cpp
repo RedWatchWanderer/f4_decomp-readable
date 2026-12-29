@@ -817,7 +817,6 @@ OBJECT_TYPE GetBGSFootstepSetFactoryObjectType(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSFootstepSet_115_74_6_GetObjectType
 
 // @f4 0x1404ab6a0
-namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_InitialReserve {
 extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -826,7 +825,6 @@ void BSTArray_BGSFootstep_BSTArrayHeapAllocator_InitialReserve(void* self, uint3
     DispatchView view = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, self };
     BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, index, 8);
 }
-}   // namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_InitialReserve
 
 // @f4 0x1404ab6f0
 namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_SetAllocSize {

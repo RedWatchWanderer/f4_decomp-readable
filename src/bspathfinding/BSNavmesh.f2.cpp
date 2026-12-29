@@ -1542,7 +1542,6 @@ void Grid::BSNavmeshGrid_GetGridRowAndColumn(const float* p, int* outY, int* out
 }   // namespace ns_BSNavmeshGrid_GetGridRowAndColumn
 
 // @f4 0x1424c0050
-namespace ns_BSNavmeshGrid_IsValid {
 extern const float real_7f7fffff;  // a float constant
 
 // Answers true unless the 32-bit mode in the first field is 0 and the float at +0xC equals real_7f7fffff.
@@ -1553,4 +1552,3 @@ bool BSNavmeshGrid_IsValid(const char* object)
     }
     return true;
 }
-}   // namespace ns_BSNavmeshGrid_IsValid

@@ -715,12 +715,10 @@ extern "C" void Umbra_TileTraverseTree_dtor(StackAlloc* self)
 }   // namespace ns_Umbra_TileTraverseTree_dtor
 
 // @f4 0x142911c50
-namespace ns_Umbra_TileTraverseTree_checkTileHandle {
 // Does nothing (an empty override or callback).
 void Umbra_TileTraverseTree_checkTileHandle()
 {
 }
-}   // namespace ns_Umbra_TileTraverseTree_checkTileHandle
 
 // @f4 0x1429122c0
 namespace ns_Umbra_TileTraverseTree_expandNode {

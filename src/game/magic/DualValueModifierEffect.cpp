@@ -610,7 +610,6 @@ bool DualValueModifierEffect_lambda_84b7e148_operator_call(void* context, Entry*
 }   // namespace ns_DualValueModifierEffect_lambda_84b7e148_operator_call
 
 // @f4 0x140c5d2f0
-namespace ns_DualValueModifierEffect_lambda_84b7e148_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -627,7 +626,6 @@ bool DualValueModifierEffect_lambda_84b7e148_helper_func_cdecl(ManagedObject* co
     }
     return true;
 }
-}   // namespace ns_DualValueModifierEffect_lambda_84b7e148_helper_func_cdecl
 
 // @f4 0x140c5d360
 namespace ns_DualValueModifierEffect_scalar_deleting_dtor {
@@ -735,7 +733,6 @@ void init_DEG_15_DualValueModifierEffect()
 }   // namespace ns_init_DEG_15_DualValueModifierEffect
 
 // @f4 0x142a95c60
-namespace ns_init_DEG_1_DualValueModifierEffect {
 extern float DEG_TO_RAD_DualValueModifierEffect;
 extern float DEG_1_DualValueModifierEffect;
 
@@ -743,7 +740,6 @@ void init_DEG_1_DualValueModifierEffect()
 {
     DEG_1_DualValueModifierEffect = DEG_TO_RAD_DualValueModifierEffect;
 }
-}   // namespace ns_init_DEG_1_DualValueModifierEffect
 
 // @f4 0x142a95c80
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DualValueModifierEffect {
@@ -831,7 +827,6 @@ void init_bhkConvert_vBS2HkScaleSC_DualValueModifierEffect()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_DualValueModifierEffect
 
 // @f4 0x142a95d70
-namespace ns_init_bhkConvert_vHk2BSScaleSC_DualValueModifierEffect {
 extern float fHk2BSScaleSC_DualValueModifierEffect;
 extern float vHk2BSScaleSC_DualValueModifierEffect;
 extern float vHk2BSScaleSC_m128_f32_1_DualValueModifierEffect;
@@ -843,7 +838,6 @@ void init_bhkConvert_vHk2BSScaleSC_DualValueModifierEffect()
 	vHk2BSScaleSC_m128_f32_1_DualValueModifierEffect = fHk2BSScaleSC_DualValueModifierEffect;
 	vHk2BSScaleSC_m128_f32_2_DualValueModifierEffect = fHk2BSScaleSC_DualValueModifierEffect;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_DualValueModifierEffect
 
 // @f4 0x142bd4ff0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DualValueModifierEffect {

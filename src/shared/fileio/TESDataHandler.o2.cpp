@@ -1175,7 +1175,6 @@ Entry18* BSTScatterTableKernel_HashToEntry_TESDataHandler_2(char* apThis, Entry1
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_TESDataHandler_2
 
 // @f4 0x140129270
-namespace ns_BSTScatterTableKernel_HashToEntry_TESDataHandler_3 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_TESDataHandler_3(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
@@ -1186,7 +1185,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_TESDataHandler_3(void* rcx
 
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_TESDataHandler_3
 
 // @f4 0x140129290
 namespace ns_BSTScatterTableKernel_HashToEntry_TESDataHandler_4 {
@@ -1368,7 +1366,6 @@ void TESForm_InitItemImpl()
 }   // namespace ns_TESForm_InitItemImpl
 
 // @f4 0x140129520
-namespace ns_BSTSingletonSDM_Calendar_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
 extern Singleton* BSTSingletonSDMBase_pinstanceS_Calendar;
@@ -1381,7 +1378,6 @@ void BSTSingletonSDM_Calendar_BSTSingletonSDMOpStaticBuffer_InitSDM()
     if (!BSTSingletonSDMBase_pinstanceS_Calendar)
         BSTSingletonSDMBase_pinstanceS_Calendar = Calendar_ctor(&BSTSingletonSDMOpStaticBuffer_Calendar_QBuffer_cBuffer);
 }
-}   // namespace ns_BSTSingletonSDM_Calendar_BSTSingletonSDMOpStaticBuffer_InitSDM
 
 // @f4 0x140129550
 namespace ns_BSTSingletonSDMBase_InitSDM_Calendar {
@@ -1699,14 +1695,12 @@ void PlayerRegionStateSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_PlayerRegionState
 
 // @f4 0x140129a10
-namespace ns_TESForm_Load {
 class BGSStoryManagerTreeForm;
 
 bool TESForm_Load(const BGSStoryManagerTreeForm*)
 {
     return true;
 }
-}   // namespace ns_TESForm_Load
 
 // @f4 0x140129ae0
 namespace ns_BSTArray_MoveItems_BGSHotloadCompletedEvent {
@@ -2966,14 +2960,12 @@ bool TESQuest::QRunning() const
 }   // namespace ns_TESQuest_QRunning
 
 // @f4 0x14012b120
-namespace ns_BSSystemDir_QSeparator {
 extern uint8_t BSSystemDir_cSep;
 
 uint32_t BSSystemDir_QSeparator()
 {
     return BSSystemDir_cSep;
 }
-}   // namespace ns_BSSystemDir_QSeparator
 
 // @f4 0x14012b130
 namespace ns_TESFileCollection_QSmallFileCount {
@@ -3113,12 +3105,10 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_TESForm_QValue(UnkObject* se
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_TESForm_QValue
 
 // @f4 0x14012b210
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_Stream {
 char* BSTScatterTableDefaultKVStorage_QValue_Stream(char* block)
 {
     return block + 8;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_Stream
 
 // @f4 0x14012b220
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_BGSRelationship_QValue {
@@ -4136,7 +4126,6 @@ void BSSimpleList_TESFile_RemoveHead(ItemList* list, NodeCallback callback, void
 }   // namespace ns_BSSimpleList_TESFile_RemoveHead
 
 // @f4 0x14012c0b0
-namespace ns_BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_BSResource_TESDataHandler {
 extern "C" {
     void BSFixedString_operator_assign(void* param);
     void BSTSmartPointer_operator_assign_BSResource_TESDataHandler(void* param1, void* param2);
@@ -4146,7 +4135,6 @@ void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_BSResourc
     BSFixedString_operator_assign(param);
     BSTSmartPointer_operator_assign_BSResource_TESDataHandler((uint8_t*)param + 8, (uint8_t*)aRhs + 8);
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_BSResource_TESDataHandler
 
 // @f4 0x14012c0e0
 namespace ns_BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_BSResource_TESDataHandler_2 {
@@ -4773,7 +4761,6 @@ void NiTArray_TESObjectCELL_NiTMallocInterface_TESObjectCELL_SetSize(PointerArra
 }   // namespace ns_NiTArray_TESObjectCELL_NiTMallocInterface_TESObjectCELL_SetSize
 
 // @f4 0x14012cf40
-namespace ns_BSImagespaceShaderLensFlare_SetSolarLensFlareDO {
 extern void* BSImagespaceShaderLensFlare_pSolarLensFlare_DO;
 
 void BSLensFlareRenderData_ClearTextures(void*);
@@ -4791,7 +4778,6 @@ void BSImagespaceShaderLensFlare_SetSolarLensFlareDO(void* object)
         }
     }
 }
-}   // namespace ns_BSImagespaceShaderLensFlare_SetSolarLensFlareDO
 
 // @f4 0x14012d140
 namespace ns_std_unique_ptr_InitJL_std_default_delete_InitJL_Delete {
@@ -4946,14 +4932,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESDataHandler(voi
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESDataHandler
 
 // @f4 0x1429a9940
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESDataHandler {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESDataHandler;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESDataHandler(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESDataHandler);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESDataHandler
 
 // @f4 0x1429a9950
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESDataHandler {
@@ -5045,7 +5029,6 @@ void init_DEG_15_TESDataHandler()
 }   // namespace ns_init_DEG_15_TESDataHandler
 
 // @f4 0x1429a9a30
-namespace ns_init_DEG_1_TESDataHandler {
 extern float DEG_TO_RAD_TESDataHandler;
 extern float DEG_1_TESDataHandler;
 
@@ -5053,7 +5036,6 @@ void init_DEG_1_TESDataHandler()
 {
     DEG_1_TESDataHandler = DEG_TO_RAD_TESDataHandler;
 }
-}   // namespace ns_init_DEG_1_TESDataHandler
 
 // @f4 0x1429a9a50
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESDataHandler {
@@ -5202,7 +5184,6 @@ void init_VendorKeywordLinkedRefFormList()
 }   // namespace ns_init_VendorKeywordLinkedRefFormList
 
 // @f4 0x1429aa040
-namespace ns_init_bSkipAnimationTextExport {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -5223,7 +5204,6 @@ void InitINISetting_bSkipAnimationTextExport_Animation()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_bSkipAnimationTextExport);
 }
-}   // namespace ns_init_bSkipAnimationTextExport
 
 // @f4 0x1429aa0a0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESDataHandler {
@@ -5313,7 +5293,6 @@ void init_BSScript_Constants_sEmptyStateNameC_TESDataHandler()
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_TESDataHandler
 
 // @f4 0x1429aa440
-namespace ns_init_BSScript_Constants_sSelfVarNameC_TESDataHandler {
 struct BSFixedString;
 extern BSFixedString sSelfVarNameC_TESDataHandler;
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
@@ -5326,7 +5305,6 @@ int init_BSScript_Constants_sSelfVarNameC_TESDataHandler()
     BSFixedString_ctor_char(&sSelfVarNameC_TESDataHandler, "self");
     return atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_TESDataHandler);
 }
-}   // namespace ns_init_BSScript_Constants_sSelfVarNameC_TESDataHandler
 
 // @f4 0x1429aa470
 namespace ns_init_BSScript_Constants_sStateVarNameC_TESDataHandler {
@@ -5454,13 +5432,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESDataHandl
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESDataHandler
 
 // @f4 0x142b568c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESDataHandler {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESDataHandler()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESDataHandler
 
 // @f4 0x142b568d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESDataHandler {
@@ -5565,14 +5541,12 @@ void atexit_CookingMenuCraftingLoopSound_DO() { BGSDefaultObject_dtor(&CookingMe
 }   // namespace ns_atexit_CookingMenuCraftingLoopSound_DO
 
 // @f4 0x142b569c0
-namespace ns_atexit_ExamineMenuCraftingLoopSound_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char ExamineMenuCraftingLoopSound_DO;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_ExamineMenuCraftingLoopSound_DO() { BGSDefaultObject_dtor(&ExamineMenuCraftingLoopSound_DO); }
-}   // namespace ns_atexit_ExamineMenuCraftingLoopSound_DO
 
 // @f4 0x142b569d0
 namespace ns_atexit_RegisteredPluginArchiveLock {
@@ -5699,14 +5673,12 @@ void atexit_BSTSingletonImplicit_instance_NavMeshObstacleCoverManager() { NavMes
 }   // namespace ns_atexit_BSTSingletonImplicit_instance_NavMeshObstacleCoverManager
 
 // @f4 0x142b56de0
-namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_TESDataHandler {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sBaseObjectNameC_TESDataHandler;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sBaseObjectNameC_TESDataHandler() { BSFixedString_dtor(&sBaseObjectNameC_TESDataHandler); }
-}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_TESDataHandler
 
 // @f4 0x142b56e30
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_TESDataHandler {

@@ -321,7 +321,6 @@ void bnet_HttpTransport_DoStart(int64_t *argument1)
 }   // namespace ns_bnet_HttpTransport_DoStart
 
 // @f4 0x1426d8cc0
-namespace ns_bnet_HttpTransport_GetDataMapHeap {
 extern char* bnet_g_bnet;
 
 // Address of the member at +0x1a670 of the object the global at 0x1466a3978 points to.
@@ -329,7 +328,6 @@ void* bnet_HttpTransport_GetDataMapHeap()
 {
     return bnet_g_bnet + 0x1A670;
 }
-}   // namespace ns_bnet_HttpTransport_GetDataMapHeap
 
 // @f4 0x1426d8cd0
 namespace ns_bnet_HttpTransport_GetProgress {

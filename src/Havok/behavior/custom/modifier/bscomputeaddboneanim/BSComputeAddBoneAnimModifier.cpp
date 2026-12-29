@@ -99,7 +99,6 @@ ComputeAddBoneAnimModifier* ComputeAddBoneAnimModifier::BSComputeAddBoneAnimModi
 }   // namespace ns_BSComputeAddBoneAnimModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f62af0
-namespace ns_BSComputeAddBoneAnimModifier_isValid {
 class BSComputeAddBoneAnimModifier;
 
 void hkStringPtr_printf(void* report, const char* message);
@@ -114,7 +113,6 @@ bool BSComputeAddBoneAnimModifier_isValid(BSComputeAddBoneAnimModifier* object, 
     }
     return true;
 }
-}   // namespace ns_BSComputeAddBoneAnimModifier_isValid
 
 // @f4 0x141f62b20
 namespace ns_BSComputeAddBoneAnimModifier_cloneNode {

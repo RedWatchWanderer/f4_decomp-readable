@@ -27,7 +27,6 @@ uint64_t BGSAction_ctor(uint64_t self)
 }   // namespace ns_BGSAction_ctor
 
 // @f4 0x14055acf0
-namespace ns_BGSAction_dtor {
 extern void* BGSAction_vftable[];
 void BGSKeyword_ClearData(void* apThis);
 void BGSKeyword_dtor(void* apThis);
@@ -38,7 +37,6 @@ void BGSAction_dtor(void** apThis)
 	BGSKeyword_ClearData(apThis);
 	BGSKeyword_dtor(apThis);
 }
-}   // namespace ns_BGSAction_dtor
 
 // @f4 0x14055ad20
 namespace ns_ConcreteFormFactory_BGSAction_6_ctor {
@@ -244,12 +242,10 @@ void* ConcreteFormFactory_BGSAction_6_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_BGSAction_6_GetFormName
 
 // @f4 0x14055afe0
-namespace ns_ConcreteObjectFormFactory_BGSAction_6_76_0_GetObjectCategory {
 int ConcreteObjectFormFactory_BGSAction_6_76_0_GetObjectCategory(void* self)
 {
     return 0;
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSAction_6_76_0_GetObjectCategory
 
 // @f4 0x14055aff0
 namespace ns_ConcreteObjectFormFactory_BGSAction_6_76_0_GetObjectName {

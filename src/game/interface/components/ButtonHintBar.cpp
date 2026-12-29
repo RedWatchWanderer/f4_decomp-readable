@@ -188,7 +188,6 @@ bool ButtonHintBar_lambda_288d2e18_helper_func_cdecl(ManagedObject* const& objec
 }   // namespace ns_ButtonHintBar_lambda_288d2e18_helper_func_cdecl
 
 // @f4 0x140a01770
-namespace ns_ButtonHintBar_lambda_14eecfb3_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -198,7 +197,6 @@ bool ButtonHintBar_lambda_14eecfb3_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_ButtonHintBar_lambda_14eecfb3_operator_call
 
 // @f4 0x140a01790
 namespace ns_ButtonHintBar_lambda_14eecfb3_helper_func_cdecl {
@@ -646,7 +644,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Button
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ButtonHintBar
 
 // @f4 0x142a777c0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ButtonHintBar {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -654,7 +651,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ButtonHintBar
 
 // @f4 0x142a777d0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ButtonHintBar {
@@ -695,7 +691,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ButtonHintBar(
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ButtonHintBar
 
 // @f4 0x142a77840
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ButtonHintBar {
 extern unsigned char EmptyIdentifierSC_ButtonHintBar[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -703,7 +698,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ButtonHintBar()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ButtonHintBar, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ButtonHintBar
 
 // @f4 0x142bc7af0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ButtonHintBar {

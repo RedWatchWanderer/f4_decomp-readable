@@ -1929,7 +1929,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BookMenu()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BookMenu
 
 // @f4 0x142ac6590
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BookMenu {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BookMenu();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1938,7 +1937,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BookMenu()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BookMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BookMenu
 
 // @f4 0x142ac65a0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BookMenu {
@@ -2360,14 +2358,12 @@ void atexit_UserEvents_QNextPage_NextPageStr() { BSFixedString_dtor(&UserEvents_
 }   // namespace ns_atexit_UserEvents_QNextPage_NextPageStr
 
 // @f4 0x142bf04e0
-namespace ns_atexit_UserEvents_QPrevPage_PrevPageStr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char UserEvents_QPrevPage_PrevPageStr;
 void BSFixedString_dtor(void *object);
 
 void atexit_UserEvents_QPrevPage_PrevPageStr() { BSFixedString_dtor(&UserEvents_QPrevPage_PrevPageStr); }
-}   // namespace ns_atexit_UserEvents_QPrevPage_PrevPageStr
 
 // @f4 0x142bf08f0
 namespace ns_atexit_BSTSingletonImplicit_instance_BSResource {

@@ -908,7 +908,6 @@ uint64_t NiRTTI_GetBaseRTTI(const Object* object)
 }   // namespace ns_NiRTTI_GetBaseRTTI
 
 // @f4 0x140054080
-namespace ns_BSShaderProperty_GetFlag {
 struct RuntimeBitMaskOwner;
 
 // src: reasoned name; tests the selected bit of the runtime mask.
@@ -918,7 +917,6 @@ bool HasSelectedRuntimeMaskBit(const RuntimeBitMaskOwner* object, uint32_t index
         reinterpret_cast<const uint8_t*>(object) + 0x30);
     return (*mask & (uint64_t(1) << index)) > 0;
 }
-}   // namespace ns_BSShaderProperty_GetFlag
 
 // @f4 0x1400540a0
 namespace ns_TESModel_GetModel_BGSModelMaterialSwap {
@@ -1323,7 +1321,6 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSModelMateri
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSModelMaterialSwap
 
 // @f4 0x1429a2900
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSModelMaterialSwap {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSModelMaterialSwap();
 int atexit_atonexit(void (*fn)());
 
@@ -1332,7 +1329,6 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSModelMateria
 {
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSModelMaterialSwap);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSModelMaterialSwap
 
 // @f4 0x1429a2910
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSModelMaterialSwap {

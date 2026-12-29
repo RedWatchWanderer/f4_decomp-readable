@@ -335,7 +335,6 @@ bool PackParticleStripUtil_GetVerts(const SectionFrame *frame, const NiPoint3 &c
 }   // namespace ns_PackParticleStripUtil_GetVerts
 
 // @f4 0x142af3f10
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSStripPSysData {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSStripPSysData;
@@ -350,10 +349,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSStripPSysData()
 
     ISQRT_ADDITIVE_CONSTANT_BSStripPSysData = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSStripPSysData
 
 // @f4 0x142af3f30
-namespace ns_init_ISQRT_FACTOR_BSStripPSysData {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -371,4 +368,3 @@ void init_ISQRT_FACTOR_BSStripPSysData()
 
     ISQRT_FACTOR_BSStripPSysData = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_BSStripPSysData

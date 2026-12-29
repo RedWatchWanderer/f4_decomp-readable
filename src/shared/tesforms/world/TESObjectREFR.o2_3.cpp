@@ -159,7 +159,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR(
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR
 
 // @f4 0x1429cce90
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESObjectREFR {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESObjectREFR();
 void atexit_atonexit(void (*cleanup)());
 
@@ -168,7 +167,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESObjectREFR()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESObjectREFR);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESObjectREFR
 
 // @f4 0x1429ccea0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectREFR {
@@ -273,7 +271,6 @@ void init_ActivationBlockedKeywordObject()
 }   // namespace ns_init_ActivationBlockedKeywordObject
 
 // @f4 0x1429ccfb0
-namespace ns_init_BobbleheadKeyword_DO {
 extern unsigned char BobbleheadKeyword_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -284,7 +281,6 @@ void init_BobbleheadKeyword_DO()
     BGSDefaultObject_ctor(BobbleheadKeyword_DO, "BobbleheadKeyword_DO", 4, "Keyword designating a bobblehead");
     atexit_atonexit(atexit_BobbleheadKeyword_DO);
 }
-}   // namespace ns_init_BobbleheadKeyword_DO
 
 // @f4 0x1429ccff0
 namespace ns_init_DEG_15_TESObjectREFR {
@@ -375,7 +371,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectREFR()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectREFR
 
 // @f4 0x1429cd120
-namespace ns_init_FeaturedItem_DO {
 extern unsigned char FeaturedItem_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -386,7 +381,6 @@ void init_FeaturedItem_DO()
     BGSDefaultObject_ctor(FeaturedItem_DO, "FeaturedItem_DO", 4, "Keyword to indicate a reference is a featured item, triggering the inspect menu the first time the player activates it.");
     atexit_atonexit(atexit_FeaturedItem_DO);
 }
-}   // namespace ns_init_FeaturedItem_DO
 
 // @f4 0x1429cd160
 namespace ns_init_FlightAvoidAreaObjDO {
@@ -487,14 +481,12 @@ void init_PersistAllLocation()
 }   // namespace ns_init_PersistAllLocation
 
 // @f4 0x1429cd320
-namespace ns_init_RefActivateLock {
 extern int RefActivateLock_uiLockCount;
 
 void init_RefActivateLock()
 {
     RefActivateLock_uiLockCount = 0;
 }
-}   // namespace ns_init_RefActivateLock
 
 // @f4 0x1429cd330
 namespace ns_init_RefrAudioUtils_RefrLoopLock {
@@ -589,7 +581,6 @@ void init_WorkShopObject_DO()
 }   // namespace ns_init_WorkShopObject_DO
 
 // @f4 0x1429cd490
-namespace ns_init_WorkshopAssignCaravan_DO {
 extern unsigned char WorkshopAssignCaravan_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -600,7 +591,6 @@ void init_WorkshopAssignCaravan_DO()
     BGSDefaultObject_ctor(WorkshopAssignCaravan_DO, "WorkshopAssignCaravan_DO", 4, "Keyword passed to script to signify that we want to assign a caravan to a location.");
     atexit_atonexit(atexit_WorkshopAssignCaravan_DO);
 }
-}   // namespace ns_init_WorkshopAssignCaravan_DO
 
 // @f4 0x1429cd4d0
 namespace ns_init_WorkshopAssignHome_DO {
@@ -755,7 +745,6 @@ void init_Movement_Constants_fSmallAngleS_TESObjectREFR()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESObjectREFR
 
 // @f4 0x1429cdef0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESObjectREFR {
 extern float DEG_1_TESObjectREFR;
 extern float fSmallAngleSpeedS_TESObjectREFR;
 
@@ -763,7 +752,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESObjectREFR()
 {
     fSmallAngleSpeedS_TESObjectREFR = DEG_1_TESObjectREFR;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESObjectREFR
 
 // @f4 0x1429cdf10
 namespace ns_init_sReferenceFactory {
@@ -911,13 +899,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESOb
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectREFR
 
 // @f4 0x142b69950
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR
 
 // @f4 0x142b69960
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESObjectREFR {
@@ -1033,7 +1019,6 @@ void atexit_ActivationBlockedKeywordObject() { BGSDefaultObject_dtor(&Activation
 }   // namespace ns_atexit_ActivationBlockedKeywordObject
 
 // @f4 0x142b69a10
-namespace ns_atexit_anonymous_namespace_SAttach_QAttachMap_AttachMap {
 extern "C" void* NiTMap_vftable;
 extern "C" void* NiTMapBase_vftable_DFALL;
 extern "C" void* anonymous_namespace_SAttach_QAttachMap_AttachMap;
@@ -1049,7 +1034,6 @@ extern "C" void atexit_anonymous_namespace_SAttach_QAttachMap_AttachMap()
     NiTMapBase_RemoveAll_TESObjectREFR(&anonymous_namespace_SAttach_QAttachMap_AttachMap);
     NiFree_NiMemoryDefines(AttachMap_m_ppkHashTable);
 }
-}   // namespace ns_atexit_anonymous_namespace_SAttach_QAttachMap_AttachMap
 
 // @f4 0x142b69a60
 namespace ns_atexit_BobbleheadKeyword_DO {
@@ -1122,14 +1106,12 @@ void atexit_TESObjectREFR_Load3D_GOBO() { BSFixedString_dtor(&GOBO); }
 }   // namespace ns_atexit_TESObjectREFR_Load3D_GOBO
 
 // @f4 0x142b69ad0
-namespace ns_atexit_IsAshPile_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char IsAshPile_DO;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_IsAshPile_DO() { BGSDefaultObject_dtor(&IsAshPile_DO); }
-}   // namespace ns_atexit_IsAshPile_DO
 
 // @f4 0x142b69ae0
 namespace ns_atexit_LODLinkDO {
@@ -1206,14 +1188,12 @@ void atexit_VirtualLocation() { BGSDefaultObject_dtor(&VirtualLocation); }
 }   // namespace ns_atexit_VirtualLocation
 
 // @f4 0x142b69b70
-namespace ns_atexit_WNPC_Caravan_KW {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char WNPC_Caravan_KW;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_WNPC_Caravan_KW() { BGSDefaultObject_dtor(&WNPC_Caravan_KW); }
-}   // namespace ns_atexit_WNPC_Caravan_KW
 
 // @f4 0x142b69b80
 namespace ns_atexit_WNPC_Command_KW {
@@ -1397,7 +1377,6 @@ void DestroyINISetting_fDefaultWaterfallCurrentVelocity_HAVOK()
 }   // namespace ns_atexit_fDefaultWaterfallCurrentVelocity
 
 // @f4 0x142b6a220
-namespace ns_atexit_sReferenceFactory {
 extern const unsigned char TESObjectREFRFactory_vftable[];
 extern unsigned __int64 sReferenceFactory;
 
@@ -1411,7 +1390,6 @@ void __cdecl atexit_sReferenceFactory(void)
 	IFormFactory_UnregisterFormFactory(0x40);
 	IFormFactory_dtor(&sReferenceFactory);
 }
-}   // namespace ns_atexit_sReferenceFactory
 
 // @f4 0x142b6a250
 namespace ns_atexit_TESObjectREFR_GetBiped_spanim {

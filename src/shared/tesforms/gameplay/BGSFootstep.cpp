@@ -474,7 +474,6 @@ void* ConcreteObjectFormFactory_BGSFootstep_114_73_6_GetObjectName(UnkObject* se
 }   // namespace ns_ConcreteObjectFormFactory_BGSFootstep_114_73_6_GetObjectName
 
 // @f4 0x1404aa6a0
-namespace ns_ConcreteObjectFormFactory_BGSFootstep_114_73_6_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -483,7 +482,6 @@ OBJECT_TYPE GetBGSFootstepFactoryObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x49);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSFootstep_114_73_6_GetObjectType
 
 // @f4 0x1404aa6b0
 namespace ns_BGSFootstep_SetImpactSet {

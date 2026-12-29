@@ -9,7 +9,6 @@
 #include <emmintrin.h>
 
 // @f4 0x141ec30e0
-namespace ns_hclContactPointSet_ctor {
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And28(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -17,7 +16,6 @@ uint8_t* InitializeFields0And8And28(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 40) = 0;
     return fields;
 }
-}   // namespace ns_hclContactPointSet_ctor
 
 // @f4 0x141ec3100
 namespace ns_hclContactPointSet_apply {

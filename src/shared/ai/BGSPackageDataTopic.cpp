@@ -207,7 +207,6 @@ void BGSPackageDataTopic_InitItem(Object* apArg1)
 }   // namespace ns_BGSPackageDataTopic_InitItem
 
 // @f4 0x1406b2510
-namespace ns_BGSPackageDataTopic_Load {
 uint64_t BGSNamedPackageData_IPackageData_Load();
 uint64_t TESFile_GetTESChunk(uint64_t);
 uint64_t BGSTopicSubtypeUnion_Load(uint64_t, uint64_t);
@@ -235,7 +234,6 @@ uint64_t BGSPackageDataTopic_Load(uint64_t self, uint64_t apFile)
     }
     return callResult2;
 }
-}   // namespace ns_BGSPackageDataTopic_Load
 
 // @f4 0x1406b25a0
 namespace ns_BGSPackageDataTopic_GetDescription {
@@ -424,7 +422,6 @@ bool BGSPackageDataTopic_lambda_36f35599_operator_call(void* unused, Record** re
 }   // namespace ns_BGSPackageDataTopic_lambda_36f35599_operator_call
 
 // @f4 0x1406b2920
-namespace ns_BGSPackageDataTopic_lambda_36f35599_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -441,7 +438,6 @@ bool BGSPackageDataTopic_lambda_36f35599_helper_func_cdecl(ManagedObject* const&
     }
     return true;
 }
-}   // namespace ns_BGSPackageDataTopic_lambda_36f35599_helper_func_cdecl
 
 // @f4 0x1406b29a0
 namespace ns_BGSPackageDataTopic_lambda_3193af7c_operator_call {
@@ -457,7 +453,6 @@ bool BGSPackageDataTopic_lambda_3193af7c_operator_call(void*, void** handle)
 }   // namespace ns_BGSPackageDataTopic_lambda_3193af7c_operator_call
 
 // @f4 0x1406b29c0
-namespace ns_BGSPackageDataTopic_lambda_3193af7c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -468,7 +463,6 @@ bool BGSPackageDataTopic_lambda_3193af7c_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_BGSPackageDataTopic_lambda_3193af7c_helper_func_cdecl
 
 // @f4 0x1406b29f0
 namespace ns_AutoRegisterCreator_ctor_BGSPackageDataTopic {
@@ -496,7 +490,6 @@ const void** AutoRegisterCreator_BGSPackageDataTopic(const void** creator, const
 }   // namespace ns_AutoRegisterCreator_ctor_BGSPackageDataTopic
 
 // @f4 0x1406b2a40
-namespace ns_AutoRegisterFactory_ctor_BGSPackageDataTopic {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataTopic, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 extern const void* const AutoRegisterFactory_vftable_BGSPackageDataTopic;
 
@@ -514,7 +507,6 @@ const void** AutoRegisterFactory_BGSPackageDataTopic(const void** creator, const
     BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, key, &self);
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_BGSPackageDataTopic
 
 // @f4 0x1406b2aa0
 namespace ns_BGSPackageDataTopic_ctor {
@@ -811,7 +803,6 @@ const BSFixedString& BGSPackageDataTopic::GetTypeName() const
 }   // namespace ns_BGSPackageDataTopic_QType
 
 // @f4 0x1406b2d90
-namespace ns_BGSPackageDataTopic_QTypeS {
 extern void* BGSPackageDataTopic_Type;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x145a03030.
@@ -819,7 +810,6 @@ void* BGSPackageDataTopic_QTypeS()
 {
     return &BGSPackageDataTopic_Type;
 }
-}   // namespace ns_BGSPackageDataTopic_QTypeS
 
 // @f4 0x142a56dc0
 namespace ns_init_BGSPackageDataTopic_Type {
@@ -837,7 +827,6 @@ void init_BGSPackageDataTopic_Type() {
 }   // namespace ns_init_BGSPackageDataTopic_Type
 
 // @f4 0x142a56de0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackageDataTopic {
 extern unsigned char EmptyIdentifierSC_BGSPackageDataTopic[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -845,7 +834,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackageDataTopic()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSPackageDataTopic, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackageDataTopic
 
 // @f4 0x142bb87d0
 namespace ns_atexit_BGSPackageDataTopic_Type {
@@ -858,7 +846,6 @@ void atexit_BGSPackageDataTopic_Type() { BSFixedString_dtor(&BGSPackageDataTopic
 }   // namespace ns_atexit_BGSPackageDataTopic_Type
 
 // @f4 0x142bb87e0
-namespace ns_atexit_BGSPackageDataTopic_InitSDM_autoRegBGSPackageDataTopic {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_IPackageData_vftable;
@@ -868,4 +855,3 @@ void atexit_BGSPackageDataTopic_InitSDM_autoRegBGSPackageDataTopic()
 {
     autoRegBGSPackageDataTopic = &IBSTCreator_IPackageData_vftable;
 }
-}   // namespace ns_atexit_BGSPackageDataTopic_InitSDM_autoRegBGSPackageDataTopic

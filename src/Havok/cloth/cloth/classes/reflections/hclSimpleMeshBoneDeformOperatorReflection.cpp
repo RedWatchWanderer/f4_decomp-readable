@@ -10,12 +10,10 @@
 #include "havok_base.h"
 
 // @f4 0x141e00d30
-namespace ns_cleanupLoadedObjecthclSimpleMeshBoneDeformOperatorTriangleBonePair {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclSimpleMeshBoneDeformOperatorTriangleBonePair()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclSimpleMeshBoneDeformOperatorTriangleBonePair
 
 // @f4 0x141e00d80
 namespace ns_cleanupLoadedObjecthclSimpleMeshBoneDeformOperator {
@@ -206,7 +204,6 @@ void hkArray_clearAndDeallocate_hclSimpleMeshBoneDeformOperator(PhysicsArrayStor
 }   // namespace ns_hkArray_clearAndDeallocate_hclSimpleMeshBoneDeformOperator
 
 // @f4 0x142b0e340
-namespace ns_init_hclSimpleMeshBoneDeformOperatorClass {
 extern unsigned char hclSimpleMeshBoneDeformOperatorClass_Members[];
 extern unsigned char hclOperatorClass[];
 extern unsigned char hclSimpleMeshBoneDeformOperatorClass[];
@@ -217,10 +214,8 @@ void init_hclSimpleMeshBoneDeformOperatorClass()
 {
     hkClass_ctor(hclSimpleMeshBoneDeformOperatorClass, "hclSimpleMeshBoneDeformOperator", hclOperatorClass, 72, 0, 0, 0, 0, hclSimpleMeshBoneDeformOperatorClass_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclSimpleMeshBoneDeformOperatorClass
 
 // @f4 0x142b0e3b0
-namespace ns_init_hclSimpleMeshBoneDeformOperatorTriangleBonePairClass {
 extern unsigned char hclSimpleMeshBoneDeformOperator_TriangleBonePairClass_Members[];
 extern unsigned char hclSimpleMeshBoneDeformOperatorTriangleBonePairClass[];
 
@@ -230,10 +225,8 @@ void init_hclSimpleMeshBoneDeformOperatorTriangleBonePairClass()
 {
     hkClass_ctor(hclSimpleMeshBoneDeformOperatorTriangleBonePairClass, "hclSimpleMeshBoneDeformOperatorTriangleBonePair", 0, 4, 0, 0, 0, 0, hclSimpleMeshBoneDeformOperator_TriangleBonePairClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclSimpleMeshBoneDeformOperatorTriangleBonePairClass
 
 // @f4 0x142b0e410
-namespace ns_init_hclSimpleMeshBoneDeformOperatorTypeInfo {
 extern const void* hclSimpleMeshBoneDeformOperatorTypeInfo;
 extern const void* hclSimpleMeshBoneDeformOperatorTypeInfo_m_scopedName;
 extern void (*hclSimpleMeshBoneDeformOperatorTypeInfo_m_finishLoadedObjectFunction)();
@@ -256,4 +249,3 @@ void init_hclSimpleMeshBoneDeformOperatorTypeInfo()
 	hclSimpleMeshBoneDeformOperatorTypeInfo_m_vtable = pResult;
 	hclSimpleMeshBoneDeformOperatorTypeInfo_m_size = 0x48;
 }
-}   // namespace ns_init_hclSimpleMeshBoneDeformOperatorTypeInfo

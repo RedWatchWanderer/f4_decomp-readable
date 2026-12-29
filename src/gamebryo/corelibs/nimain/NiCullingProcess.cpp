@@ -70,13 +70,11 @@ NiCullingProcess::NiCullingProcess(NiVisibleArray* pkVisibleSet)
 }   // namespace ns_NiCullingProcess_ctor
 
 // @f4 0x141bc4b60
-namespace ns_NiCullingProcess_Process_NiCamera {
 class NiCullingProcess;
 
 void NiCullingProcess_Process_NiCamera(NiCullingProcess*)
 {
 }
-}   // namespace ns_NiCullingProcess_Process_NiCamera
 
 // @f4 0x141bc4b70
 namespace ns_NiCullingProcess_SetFrustum {
@@ -359,12 +357,10 @@ void NiFrustumPlanes_DisablePlane(NiFrustumPlanes* this_, int ePlane)
 }   // namespace ns_NiFrustumPlanes_DisablePlane
 
 // @f4 0x141bc4ed0
-namespace ns_NiFrustumPlanes_EnableAllPlanes {
 // src: REASONED sets the field to the observed constant.
 void SetDwordAt60To3F(uint32_t* fields) {
     fields[24] = 0x3f;
 }
-}   // namespace ns_NiFrustumPlanes_EnableAllPlanes
 
 // @f4 0x141bc4ee0
 namespace ns_NiCullingProcess_GetRTTI {
@@ -449,7 +445,6 @@ uint32_t Flags::NiAVObject_QPreProcessedNode() const
 }   // namespace ns_NiAVObject_QPreProcessedNode
 
 // @f4 0x141bc4f20
-namespace ns_NiAVObject_SetAccumulated {
 uint64_t NiAVObject_SetAccumulated(uint64_t self, uint64_t abAccumulated)
 {
     if (!(static_cast<uint8_t>(abAccumulated) == 0)) {
@@ -459,7 +454,6 @@ uint64_t NiAVObject_SetAccumulated(uint64_t self, uint64_t abAccumulated)
     *reinterpret_cast<uint64_t*>(self + 0x108) = (*reinterpret_cast<const uint64_t*>(self + 0x108) & 0xfffffbffffffffffULL);
     return 0xfffffbffffffffffULL;
 }
-}   // namespace ns_NiAVObject_SetAccumulated
 
 // @f4 0x141bc4f50
 namespace ns_NiCullingProcess_SetAccumulated {
@@ -488,7 +482,6 @@ void NiCullingProcess_SetAccumulated(FlagSource* source, FlagTarget* target, boo
 }   // namespace ns_NiCullingProcess_SetAccumulated
 
 // @f4 0x142aef610
-namespace ns_init_NiCullingProcess_ms_RTTI {
 extern unsigned char NiCullingProcess_ms_RTTI;
 extern void NiRTTI_ctor(void* type, const char* name, void* parent);
 
@@ -497,4 +490,3 @@ void RegisterNiCullingProcessType()
 {
     NiRTTI_ctor(&NiCullingProcess_ms_RTTI, "NiCullingProcess", 0);
 }
-}   // namespace ns_init_NiCullingProcess_ms_RTTI

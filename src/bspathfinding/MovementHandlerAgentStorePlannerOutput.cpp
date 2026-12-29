@@ -327,13 +327,11 @@ void MovementHandlerAgentStorePlannerOutput::UpdateSmallDelta(MovementHandlerAge
 }   // namespace ns_MovementHandlerAgentStorePlannerOutput_UpdateSmallDelta
 
 // @f4 0x142550c60
-namespace ns_MovementHandlerAgentStorePlannerOutput_UpdateLargeDelta {
 class MovementHandlerAgentStorePlannerOutput;
 
 void MovementHandlerAgentStorePlannerOutput_UpdateLargeDelta(MovementHandlerAgentStorePlannerOutput*)
 {
 }
-}   // namespace ns_MovementHandlerAgentStorePlannerOutput_UpdateLargeDelta
 
 // @f4 0x142550c70
 namespace ns_MovementHandlerAgentStorePlannerOutput_GetDesiredMovementSpeed {
@@ -867,7 +865,6 @@ void BSTDerivedCreator_Destroy_MovementHandlerAgentStorePlannerOutput(void*, Mov
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142b3f480
-namespace ns_init_DEG_15_MovementHandlerAgentStorePlannerOutput {
 extern float DEG_1_MovementHandlerAgentStorePlannerOutput;
 extern float real_41700000;
 extern float DEG_15_MovementHandlerAgentStorePlannerOutput;
@@ -876,7 +873,6 @@ void init_DEG_15_MovementHandlerAgentStorePlannerOutput()
 {
 	DEG_15_MovementHandlerAgentStorePlannerOutput = real_41700000 * DEG_1_MovementHandlerAgentStorePlannerOutput;
 }
-}   // namespace ns_init_DEG_15_MovementHandlerAgentStorePlannerOutput
 
 // @f4 0x142b3f4a0
 namespace ns_init_DEG_1_MovementHandlerAgentStorePlannerOutput {
@@ -912,7 +908,6 @@ void init_Movement_Constants_fSmallAngleS_MovementHandlerAgentStorePlannerOutput
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentStorePlannerOutput
 
 // @f4 0x142b3f620
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentStorePlannerOutput {
 extern float DEG_1_MovementHandlerAgentStorePlannerOutput;
 extern float fSmallAngleSpeedS_MovementHandlerAgentStorePlannerOutput;
 
@@ -920,7 +915,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentStorePlannerO
 {
     fSmallAngleSpeedS_MovementHandlerAgentStorePlannerOutput = DEG_1_MovementHandlerAgentStorePlannerOutput;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentStorePlannerOutput
 
 // @f4 0x142c03cc0
 namespace ns_atexit_autoRegisterMovementHandlerAgentStorePlannerOutput {

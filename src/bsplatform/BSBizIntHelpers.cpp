@@ -775,7 +775,6 @@ void ClearPersistentUuid()
 }   // namespace ns_ClearPersistentUuid
 
 // @f4 0x1425b1510
-namespace ns_GetPersistentUuid {
 extern char str_empty[];
 extern "C" {
 extern uint8_t uPersistentUuidData0;
@@ -824,7 +823,6 @@ void GetPersistentUuid(void* obj)
     uint32_t part4 = (uint16_t)uPersistentUuidData1_at_a;
     return BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(obj, &str_08x_04hx_04hx_04hx_04hx_08x, formattedId, part4, part5, part6, part7, part8);
 }
-}   // namespace ns_GetPersistentUuid
 
 // @f4 0x1425b1600
 namespace ns_LogClientEventToBNet {
@@ -1314,7 +1312,6 @@ void atexit_caller()
 }   // namespace ns_atexit_caller
 
 // @f4 0x142b41df0
-namespace ns_init_std_Error_objects_int_Iostream_object_BSBizIntHelpers {
 void atexit_std_Error_objects_int_Iostream_object_BSBizIntHelpers();
 int atexit_atonexit(void (*fn)());
 
@@ -1324,7 +1321,6 @@ int RegisterExitDestructor_std_Iostream_error_category()
 {
     return atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_BSBizIntHelpers);
 }
-}   // namespace ns_init_std_Error_objects_int_Iostream_object_BSBizIntHelpers
 
 // @f4 0x142b41e00
 namespace ns_init_DEG_10_BSBizIntHelpers {
@@ -1655,7 +1651,6 @@ int init_uPersistentUuidData3()
 }   // namespace ns_init_uPersistentUuidData3
 
 // @f4 0x142c04560
-namespace ns_atexit_std_Error_objects_int_Generic_object_3 {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char std_error_category_vftable;
@@ -1665,7 +1660,6 @@ void atexit_std_Error_objects_int_Generic_object_3()
 {
     std_Error_objects_int_Generic_object = &std_error_category_vftable;
 }
-}   // namespace ns_atexit_std_Error_objects_int_Generic_object_3
 
 // @f4 0x142c04570
 namespace ns_atexit_std_Error_objects_int_Iostream_object_3 {

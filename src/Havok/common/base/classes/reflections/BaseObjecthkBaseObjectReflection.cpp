@@ -6,7 +6,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x142ae30e0
-namespace ns_init_hkBaseObjectClass {
 extern unsigned char hkBaseObjectClass_2[];
 
 void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, uint32_t, int64_t, int, int64_t, int, int64_t, int64_t, int, int);
@@ -15,4 +14,3 @@ void init_hkBaseObjectClass()
 {
     hkClass_ctor(hkBaseObjectClass_2, "hkBaseObject", 0, 8, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkBaseObjectClass

@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x142af9750
-namespace ns_init_hkbProceduralBlenderGeneratorClass {
 extern unsigned char hkbProceduralBlenderGenerator_Members[];
 extern unsigned char hkbGeneratorClass[];
 extern unsigned char hkbProceduralBlenderGeneratorClass[];
@@ -16,4 +15,3 @@ void init_hkbProceduralBlenderGeneratorClass()
 {
     hkClass_ctor(hkbProceduralBlenderGeneratorClass, "hkbProceduralBlenderGenerator", hkbGeneratorClass, 144, 0, 0, 0, 0, hkbProceduralBlenderGenerator_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbProceduralBlenderGeneratorClass

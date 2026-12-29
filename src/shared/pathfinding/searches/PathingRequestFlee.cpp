@@ -519,7 +519,6 @@ void BSTDerivedCreator_PathingRequestFlee_BSPathingRequest_Destroy(void*, BSPath
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x142a660e0
-namespace ns_init_autoRegisterPathingRequestFlee {
 extern int icrc_PathingRequestFlee;
 extern unsigned char autoRegisterPathingRequestFlee[];
 void AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlee(void*, int);
@@ -536,7 +535,6 @@ void init_autoRegisterPathingRequestFlee()
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlee(autoRegisterPathingRequestFlee, icrc_PathingRequestFlee);
     atexit_atonexit(atexit_autoRegisterPathingRequestFlee);
 }
-}   // namespace ns_init_autoRegisterPathingRequestFlee
 
 // @f4 0x142bbe3a0
 namespace ns_atexit_autoRegisterPathingRequestFlee {

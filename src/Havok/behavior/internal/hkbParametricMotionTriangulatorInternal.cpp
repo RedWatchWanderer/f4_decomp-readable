@@ -323,7 +323,6 @@ hkLocalArray<hkVector2f>::~hkLocalArray()
 }   // namespace ns_hkLocalArray_hkVector2f_dtor
 
 // @f4 0x141a68250
-namespace ns_hkPointerMap_dtor_hkgpTriangulatorType {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -333,7 +332,6 @@ void hkPointerMap_dtor_hkgpTriangulatorType(void* apArg1)
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_dtor_hkgpTriangulatorType
 
 // @f4 0x141a682a0
 namespace ns_hkArrayBase_hkVector2f_clearAndDeallocate {

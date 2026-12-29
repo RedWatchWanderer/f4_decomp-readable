@@ -470,7 +470,6 @@ void init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeNam
 }   // namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureRange
 
 // @f4 0x1429a0ba0
-namespace ns_init_BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_TypeName {
 void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
 void atexit_BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_TypeName();
@@ -482,7 +481,6 @@ void init_BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_TypeNa
     BSFixedString_ctor(&BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_TypeName);
     atexit_atonexit(atexit_BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_TypeName);
 }
-}   // namespace ns_init_BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_TypeName
 
 // @f4 0x1429a0bc0
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureRange {
@@ -702,7 +700,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcedureRange()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcedureRange
 
 // @f4 0x1429a0e30
-namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureRange {
 extern float DEG_15_BGSProcedureRange;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureRange;
 
@@ -710,7 +707,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 {
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureRange = DEG_15_BGSProcedureRange;
 }
-}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureRange
 
 // @f4 0x1429a0ec0
 namespace ns_init_fMinDistToRunC {
@@ -1666,14 +1662,12 @@ void atexit_BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_Type
 }   // namespace ns_atexit_BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_TypeName
 
 // @f4 0x142b51cd0
-namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureRange {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeProcedure;
 void BSFixedString_dtor(void *object);
 
 void atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureRange() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeProcedure); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureRange
 
 // @f4 0x142b51ce0
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureRange {

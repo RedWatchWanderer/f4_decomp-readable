@@ -249,14 +249,12 @@ UByte* PathAllocator::AllocPath(unsigned edgesDataSize, unsigned pathSize, unsig
 }   // namespace ns_Scaleform_GFx_PathAllocator_AllocPath
 
 // @f4 0x1421e35a0
-namespace ns_Scaleform_GFx_PathAllocator_AllocRawPath {
 void Scaleform_GFx_PathAllocator_AllocMemoryBlock(void*, int, int);
 
 void Scaleform_GFx_PathAllocator_AllocRawPath(void* apArg1, int apArg2)
 {
     Scaleform_GFx_PathAllocator_AllocMemoryBlock(apArg1, apArg2, apArg2);
 }
-}   // namespace ns_Scaleform_GFx_PathAllocator_AllocRawPath
 
 // @f4 0x1421e35b0
 namespace ns_Scaleform_GFx_PathAllocator_Clear {

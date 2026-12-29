@@ -8,7 +8,6 @@
 #include <float.h>
 
 // @f4 0x142562510
-namespace ns_MovementActorAvoidanceParameters_ctor {
 void BSTArrayBase_ctor(void* array);  // the array base's constructor
 
 // Sets the first field to 0x80000000, constructs the array at +0x10 and sets the 32-bit value at +0x18 to 12.
@@ -19,7 +18,6 @@ char* MovementActorAvoidanceParameters_ctor(char* object)
     *reinterpret_cast<uint32_t*>(object + 0x18) = 0xC;
     return object;
 }
-}   // namespace ns_MovementActorAvoidanceParameters_ctor
 
 // @f4 0x142562540
 namespace ns_MovementActorAvoidanceParameters_dtor {
@@ -269,7 +267,6 @@ bool MovementActorAvoidanceParameters::ShouldAvoidActor(unsigned int aiThisActor
 }   // namespace ns_MovementActorAvoidanceParameters_ShouldAvoidActor_MovementAvoidancePriority
 
 // @f4 0x1425627e0
-namespace ns_MovementActorAvoidanceParameters_SetActorAvoidanceType {
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* self);
 
 extern "C" void MovementActorAvoidanceParameters_SetActorAvoidanceType(void* self, uint32_t mode)
@@ -291,7 +288,6 @@ extern "C" void MovementActorAvoidanceParameters_SetActorAvoidanceType(void* sel
     *reinterpret_cast<uint32_t*>(p + 0x18) &= 0xFFFFFFFCU;
     *reinterpret_cast<uint32_t*>(p + 0x18) |= mode;
 }
-}   // namespace ns_MovementActorAvoidanceParameters_SetActorAvoidanceType
 
 // @f4 0x142562830
 namespace ns_MovementActorAvoidanceParameters_AddActor {
@@ -464,7 +460,6 @@ void MovementActorAvoidanceParameters_CopyTo(TargetObject* self, SourceObject* s
 }   // namespace ns_MovementActorAvoidanceParameters_CopyTo
 
 // @f4 0x142562be0
-namespace ns_Find_BSTSmallArrayHeapAllocator_4 {
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindDwordKeyAt0Stride4InlineOrHeapFromIndex(const uint32_t* fields, const uint32_t* key, uint32_t start) {
     uint32_t result = UINT32_MAX;
@@ -476,7 +471,6 @@ uint32_t FindDwordKeyAt0Stride4InlineOrHeapFromIndex(const uint32_t* fields, con
     }
     return result;
 }
-}   // namespace ns_Find_BSTSmallArrayHeapAllocator_4
 
 // @f4 0x142562c40
 namespace ns_Find_unsigned_int_BSTSmallArrayHeapAllocator_4_unsigned_int {
@@ -604,7 +598,6 @@ bool BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4(Write
 }   // namespace ns_BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4
 
 // @f4 0x142562db0
-namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_ctor {
 void BSTArrayBase_ctor(void*);
 
 void* BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_ctor(void* apArg1)
@@ -613,10 +606,8 @@ void* BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_ctor(void* apArg1)
     BSTArrayBase_ctor((char*)apArg1 + 0x10);
     return apArg1;
 }
-}   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_ctor
 
 // @f4 0x142562de0
-namespace ns_BSTSmallArray_unsigned_int_1_ctor {
 void BSTArrayBase_ctor(void*);
 
 void* BSTSmallArray_unsigned_int_1_ctor(void* apArg1)
@@ -625,7 +616,6 @@ void* BSTSmallArray_unsigned_int_1_ctor(void* apArg1)
     BSTArrayBase_ctor((char*)apArg1 + 0x10);
     return apArg1;
 }
-}   // namespace ns_BSTSmallArray_unsigned_int_1_ctor
 
 // @f4 0x142562e10
 namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_dtor {
@@ -727,7 +717,6 @@ uint32_t SmallArray::BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_Add(cons
 }   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_Add
 
 // @f4 0x142562f70
-namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_AddUninitialized {
 extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable[];
 
 // src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
@@ -737,7 +726,6 @@ uint32_t AppendInlineEntryOfSize4(uint8_t* fields) {
     return reinterpret_cast<BSTArrayBase*>(fields + 0x10)->AddUninitialized(
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x4);
 }
-}   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_AddUninitialized
 
 // @f4 0x142562fb0
 namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_Clear {
@@ -799,7 +787,6 @@ extern "C" void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_MoveItems(Arr
 }   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_MoveItems
 
 // @f4 0x142563060
-namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_RemoveFast {
 // src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
 void EraseInlineRangeByMovingTailOfItemSize4_142563060(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
@@ -812,7 +799,6 @@ void EraseInlineRangeByMovingTailOfItemSize4_142563060(uint8_t* fields, uint32_t
     entries->MoveItems(items, first, from, moved, 0x4);
     entries->size -= count;
 }
-}   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_RemoveFast
 
 // @f4 0x1425630c0
 namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_SetAllocSize {

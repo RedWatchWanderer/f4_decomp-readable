@@ -8,12 +8,10 @@
 #include "havok_base.h"
 
 // @f4 0x141dfbfd0
-namespace ns_cleanupLoadedObjecthclLocalRangeConstraintSetLocalConstraint {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclLocalRangeConstraintSetLocalConstraint()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclLocalRangeConstraintSetLocalConstraint
 
 // @f4 0x141dfbfe0
 namespace ns_finishLoadedObjecthclLocalRangeConstraintSet {
@@ -287,7 +285,6 @@ void HavokArray::hkArray_clearAndDeallocate_hclLocalRangeConstraintSet()
 }   // namespace ns_hkArray_clearAndDeallocate_hclLocalRangeConstraintSet
 
 // @f4 0x142b0c900
-namespace ns_init_hclLocalRangeConstraintSetClass {
 extern unsigned char hclLocalRangeConstraintSetEnums[];
 extern unsigned char hclLocalRangeConstraintSetClass_Members[];
 extern unsigned char hclConstraintSetClass[];
@@ -299,10 +296,8 @@ void init_hclLocalRangeConstraintSetClass()
 {
     hkClass_ctor(hclLocalRangeConstraintSetClass, "hclLocalRangeConstraintSet", hclConstraintSetClass, 64, 0, 0, hclLocalRangeConstraintSetEnums, 2, hclLocalRangeConstraintSetClass_Members, 5, 0, 0, 0, 3);
 }
-}   // namespace ns_init_hclLocalRangeConstraintSetClass
 
 // @f4 0x142b0c970
-namespace ns_init_hclLocalRangeConstraintSetClass_Members {
 extern uint64_t hclLocalRangeConstraintSetShapeTypeEnum;
 extern uint64_t hclLocalRangeConstraintSetClass_Members_3_m_enum;
 
@@ -310,10 +305,8 @@ extern uint64_t hclLocalRangeConstraintSetClass_Members_3_m_enum;
 void init_hclLocalRangeConstraintSetClass_Members() {
     hclLocalRangeConstraintSetClass_Members_3_m_enum = hclLocalRangeConstraintSetShapeTypeEnum;
 }
-}   // namespace ns_init_hclLocalRangeConstraintSetClass_Members
 
 // @f4 0x142b0c980
-namespace ns_init_hclLocalRangeConstraintSetLocalConstraintClass {
 extern unsigned char hclLocalRangeConstraintSet_LocalConstraintClass_Members[];
 extern unsigned char hclLocalRangeConstraintSetLocalConstraintClass[];
 
@@ -323,7 +316,6 @@ void init_hclLocalRangeConstraintSetLocalConstraintClass()
 {
     hkClass_ctor(hclLocalRangeConstraintSetLocalConstraintClass, "hclLocalRangeConstraintSetLocalConstraint", 0, 16, 0, 0, 0, 0, hclLocalRangeConstraintSet_LocalConstraintClass_Members, 5, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclLocalRangeConstraintSetLocalConstraintClass
 
 // @f4 0x142b0c9e0
 namespace ns_init_hclLocalRangeConstraintSetTypeInfo {

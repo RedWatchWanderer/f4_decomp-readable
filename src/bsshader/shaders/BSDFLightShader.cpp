@@ -1205,7 +1205,6 @@ bool BSDFLightShader_lambda_f3711cc4_operator_call(void*, void** handle)
 }   // namespace ns_BSDFLightShader_lambda_f3711cc4_operator_call
 
 // @f4 0x1428c4500
-namespace ns_BSDFLightShader_lambda_f3711cc4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -1214,7 +1213,6 @@ bool BSDFLightShader_lambda_f3711cc4_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_BSDFLightShader_lambda_f3711cc4_helper_func_cdecl
 
 // @f4 0x1428c4590
 namespace ns_DirectX_XMMATRIX_operator_mul_assign {

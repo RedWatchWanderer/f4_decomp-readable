@@ -1266,7 +1266,6 @@ void hknpCastShapeFuncs_castShapeConvex_InternalhknpStaticCompoundShapeInternals
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141e102b0
-namespace ns_finishLoadedObjecthknpStaticCompoundShapeInternals {
 extern uint8_t hknpStaticCompoundShapeInternals_vftable[];
 extern void hknpStaticCompoundShape_ctor_hkFinishLoadedObjectFlag(void);
 
@@ -1278,7 +1277,6 @@ void finishLoadedObjecthknpStaticCompoundShapeInternals(uint64_t *p)
   }
   return;
 }
-}   // namespace ns_finishLoadedObjecthknpStaticCompoundShapeInternals
 
 // @f4 0x141e102e0
 namespace ns_cleanupLoadedObjecthknpStaticCompoundShapeInternals {
@@ -1546,7 +1544,6 @@ ConstructedObject* hknpStaticCompoundShapeInternals_ctor(ConstructedObject* obje
 }   // namespace ns_hknpStaticCompoundShapeInternals_ctor
 
 // @f4 0x141e10550
-namespace ns_hknpStaticCompoundShapeInternals_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1560,7 +1557,6 @@ void hknpStaticCompoundShapeInternals_operator_delete(GameObject* object, uint64
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpStaticCompoundShapeInternals_operator_delete
 
 // @f4 0x141e105a0
 namespace ns_hknpStaticCompoundShapeInternals_scalar_deleting_dtor {
@@ -1623,7 +1619,6 @@ void init_hknpStaticCompoundShapeInternalsClass()
 }   // namespace ns_init_hknpStaticCompoundShapeInternalsClass
 
 // @f4 0x142b137e0
-namespace ns_init_hknpStaticCompoundShapeInternalsTypeInfo {
 extern const void* hknpStaticCompoundShapeInternalsTypeInfo;
 extern const void* hknpStaticCompoundShapeInternalsTypeInfo_m_scopedName;
 extern void (*hknpStaticCompoundShapeInternalsTypeInfo_m_finishLoadedObjectFunction)();
@@ -1646,7 +1641,6 @@ void init_hknpStaticCompoundShapeInternalsTypeInfo()
 	hknpStaticCompoundShapeInternalsTypeInfo_m_vtable = pResult;
 	hknpStaticCompoundShapeInternalsTypeInfo_m_size = 0xd0;
 }
-}   // namespace ns_init_hknpStaticCompoundShapeInternalsTypeInfo
 
 // @f4 0x142b13840
 namespace ns_init_hknpStaticCompoundShapeKeyMaskClass {

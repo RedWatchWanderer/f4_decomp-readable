@@ -44,14 +44,12 @@ void cleanupLoadedObjecthkbBehaviorGraphInternalState(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbBehaviorGraphInternalState
 
 // @f4 0x141ddfdb0
-namespace ns_getVtablehkbBehaviorGraphInternalState {
 extern unsigned char hkbBehaviorGraphInternalState_vftable[];
 
 void* getVtablehkbBehaviorGraphInternalState()
 {
     return hkbBehaviorGraphInternalState_vftable;
 }
-}   // namespace ns_getVtablehkbBehaviorGraphInternalState
 
 // @f4 0x141ddfdf0
 namespace ns_cleanupLoadedObjecthkbNodeInternalStateInfo {
@@ -589,7 +587,6 @@ void init_hkbBehaviorGraphInternalStateTypeInfo()
 }   // namespace ns_init_hkbBehaviorGraphInternalStateTypeInfo
 
 // @f4 0x142af9cc0
-namespace ns_init_hkbNodeInternalStateInfoClass {
 extern unsigned char hkbNodeInternalStateInfoClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbNodeInternalStateInfoClass[];
@@ -600,7 +597,6 @@ void init_hkbNodeInternalStateInfoClass()
 {
     hkClass_ctor(hkbNodeInternalStateInfoClass, "hkbNodeInternalStateInfo", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkbNodeInternalStateInfoClass_Members, 6, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbNodeInternalStateInfoClass
 
 // @f4 0x142af9d30
 namespace ns_init_hkbNodeInternalStateInfoTypeInfo {

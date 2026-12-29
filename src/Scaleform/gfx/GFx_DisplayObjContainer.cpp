@@ -6,7 +6,6 @@
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 
 // @f4 0x142208720
-namespace ns_Scaleform_Ptr_Scaleform_AmpMovieObjectDesc_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_AmpMovieObjectDesc_ctor(ObjectSlot* destination, ObjectSlot* source)
@@ -17,7 +16,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_AmpMovieObjectDesc_ctor(ObjectSlot* destinat
     destination->object = source->object;
     return destination;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_AmpMovieObjectDesc_ctor
 
 // @f4 0x142208760
 namespace ns_Scaleform_GFx_DisplayObjContainer_ctor {
@@ -1085,15 +1083,12 @@ Scaleform::GFx::AvmDisplayObjContainerBase* Scaleform::GFx::DisplayObjContainer:
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_GetAvmDispContainer
 
 // @f4 0x1422090a0
-namespace ns_Scaleform_ArrayDataBase_GetCapacity_AmpMovieObjectDesc {
 uint64_t Scaleform_ArrayDataBase_GetCapacity_AmpMovieObjectDesc(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_AmpMovieObjectDesc
 
 // @f4 0x1422090b0
-namespace ns_Scaleform_GFx_DisplayObjContainer_GetCharacterAtDepth {
 extern uint64_t Scaleform_GFx_DisplayList_GetDisplayIndex(uint64_t);
 
 uint64_t Scaleform_GFx_DisplayObjContainer_GetCharacterAtDepth(int64_t self)
@@ -1106,7 +1101,6 @@ uint64_t Scaleform_GFx_DisplayObjContainer_GetCharacterAtDepth(int64_t self)
   }
   return *(uint64_t *)(*(int64_t *)(self + 0xd8) + displayIndex * 0x10);
 }
-}   // namespace ns_Scaleform_GFx_DisplayObjContainer_GetCharacterAtDepth
 
 // @f4 0x1422090f0
 namespace ns_Scaleform_GFx_DisplayObjContainer_GetChildAt {

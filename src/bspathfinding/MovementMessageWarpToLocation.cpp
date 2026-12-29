@@ -128,7 +128,6 @@ uint32_t MovementMessageWarpToLocation_GetType()
 }   // namespace ns_MovementMessageWarpToLocation_GetType
 
 // @f4 0x142535840
-namespace ns_MovementMessageWarpToLocation_GetClassType {
 extern int icrc_MovementMessageWarpToLocation;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -140,7 +139,6 @@ int MovementMessageWarpToLocation_GetClassType()
     }
     return icrc_MovementMessageWarpToLocation;
 }
-}   // namespace ns_MovementMessageWarpToLocation_GetClassType
 
 // @f4 0x142535880
 namespace ns_MovementMessageWarpToLocation_Write {
@@ -502,7 +500,6 @@ void* IBSTCreator<MovementMessage>::BSTDerivedCreator_scalar_deleting_dtor_Movem
 }   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessageWarpToLocation
 
 // @f4 0x142535c40
-namespace ns_MovementMessageWarpToLocation_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -529,7 +526,6 @@ void* MovementMessageWarpToLocation_scalar_deleting_dtor(void** self, uint32_t f
     }
     return self;
 }
-}   // namespace ns_MovementMessageWarpToLocation_scalar_deleting_dtor
 
 // @f4 0x142535cb0
 namespace ns_BSTDerivedCreator_MovementMessageWarpToLocation_MovementMessage_Create {
@@ -591,7 +587,6 @@ void BSTDerivedCreator_MovementMessageWarpToLocation_MovementMessage_Destroy(voi
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
 // @f4 0x142b3c4b0
-namespace ns_init_autoRegisterMovementMessageWarpToLocation {
 extern int icrc_MovementMessageWarpToLocation;
 extern unsigned char autoRegisterMovementMessageWarpToLocation[];
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -608,7 +603,6 @@ void init_autoRegisterMovementMessageWarpToLocation()
     AutoRegisterPathing_ctor_MovementMessageWarpToLocation(autoRegisterMovementMessageWarpToLocation, icrc_MovementMessageWarpToLocation);
     atexit_atonexit(atexit_autoRegisterMovementMessageWarpToLocation);
 }
-}   // namespace ns_init_autoRegisterMovementMessageWarpToLocation
 
 // @f4 0x142c03170
 namespace ns_atexit_autoRegisterMovementMessageWarpToLocation {

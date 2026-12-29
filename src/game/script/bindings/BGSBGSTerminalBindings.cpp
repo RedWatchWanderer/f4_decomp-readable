@@ -172,7 +172,6 @@ bool BGSBGSTerminalBindings_lambda_6255d550_helper_func_cdecl(ManagedObject* con
 }   // namespace ns_BGSBGSTerminalBindings_lambda_6255d550_helper_func_cdecl
 
 // @f4 0x1413b89a0
-namespace ns_BGSBGSTerminalBindings_lambda_dd4e0f8a_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -182,7 +181,6 @@ bool BGSBGSTerminalBindings_lambda_dd4e0f8a_operator_call(void*, void** handle)
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_BGSBGSTerminalBindings_lambda_dd4e0f8a_operator_call
 
 // @f4 0x1413b89c0
 namespace ns_BGSBGSTerminalBindings_lambda_dd4e0f8a_helper_func_cdecl {
@@ -342,7 +340,6 @@ NativeFunction* BSScript_NativeFunction0_BGSTerminal_void_ctor(NativeFunction* a
 }   // namespace ns_BSScript_NativeFunction0_BGSTerminal_void_ctor
 
 // @f4 0x1413b8c30
-namespace ns_BSScript_NativeFunction0_BGSTerminal_void_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -362,7 +359,6 @@ void* BSScript_NativeFunction0_BGSTerminal_void_scalar_deleting_dtor(void* apArg
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction0_BGSTerminal_void_scalar_deleting_dtor
 
 // @f4 0x1413b8c90
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTerminal {
@@ -683,7 +679,6 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSTerminalBindings
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSTerminalBindings
 
 // @f4 0x142bf91d0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSBGSTerminalBindings {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -698,7 +693,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSBGSTerminalBindings
 
 // @f4 0x142bf9290
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSTerminalBindings {

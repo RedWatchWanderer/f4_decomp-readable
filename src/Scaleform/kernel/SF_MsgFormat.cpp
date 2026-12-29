@@ -944,7 +944,6 @@ Object* Scaleform_HashSetBase_ctor_StringDataPtr(Object* apArg1)
 }   // namespace ns_Scaleform_HashSetBase_ctor_StringDataPtr
 
 // @f4 0x1421b52a0
-namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_int_StringDataPtr_FixedSizeHash_int64 {
 uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_int_StringDataPtr_int64(uint64_t *self,uint32_t *key,uint64_t next)
 {
   *self = next;
@@ -953,7 +952,6 @@ uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_int_StringDataPtr_int64(uint64_
   self[4] = *(uint64_t *)(key + 4);
   return self;
 }
-}   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_int_StringDataPtr_FixedSizeHash_int64
 
 // @f4 0x1421b52c0
 namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_int_StringDataPtr_NodeRef {
@@ -2688,7 +2686,6 @@ Result* Scaleform_ResourceFormatter_ctor(Result* result, Owner* owner, Source* s
 }   // namespace ns_Scaleform_ResourceFormatter_ctor
 
 // @f4 0x1421b5cb0
-namespace ns_Scaleform_StrFormatter_ctor_MsgFormat_String {
 extern uint8_t Scaleform_StrFormatter_vftable[];
 
 uint64_t * Scaleform_StrFormatter_ctor_MsgFormat_String(uint64_t *self,uint64_t f,uint64_t *v)
@@ -2700,7 +2697,6 @@ uint64_t * Scaleform_StrFormatter_ctor_MsgFormat_String(uint64_t *self,uint64_t 
   self[4] = *(uint64_t *)(*v & 0xfffffffffffffffc) & 0x7fffffffffffffff;
   return self;
 }
-}   // namespace ns_Scaleform_StrFormatter_ctor_MsgFormat_String
 
 // @f4 0x1421b5cf0
 namespace ns_Scaleform_StrFormatter_ctor_MsgFormat_StringDataPtr {
@@ -2771,7 +2767,6 @@ String* Scaleform_StrFormatter_ctor_MsgFormat_char(String* self, void* arg, cons
 }   // namespace ns_Scaleform_StrFormatter_ctor_MsgFormat_char
 
 // @f4 0x1421b5d60
-namespace ns_Scaleform_StrFormatter_ctor_String {
 extern uint8_t Scaleform_StrFormatter_vftable[];
 
 uint64_t * Scaleform_StrFormatter_ctor_String(uint64_t *self,uint64_t *v)
@@ -2783,7 +2778,6 @@ uint64_t * Scaleform_StrFormatter_ctor_String(uint64_t *self,uint64_t *v)
   self[4] = *(uint64_t *)(*v & 0xfffffffffffffffc) & 0x7fffffffffffffff;
   return self;
 }
-}   // namespace ns_Scaleform_StrFormatter_ctor_String
 
 // @f4 0x1421b5db0
 namespace ns_Scaleform_StrFormatter_ctor_StringDataPtr {
@@ -3650,7 +3644,6 @@ void* Scaleform_LongFormatter_scalar_deleting_dtor(Object* apArg1, unsigned char
 }   // namespace ns_Scaleform_LongFormatter_scalar_deleting_dtor
 
 // @f4 0x1421b64d0
-namespace ns_Scaleform_MsgFormat_scalar_deleting_dtor {
 void operator_delete_BGSAIWorldLocation(void*);
 void Scaleform_MsgFormat_dtor(void*, int);
 
@@ -3663,7 +3656,6 @@ void* Scaleform_MsgFormat_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_Scaleform_MsgFormat_scalar_deleting_dtor
 
 // @f4 0x1421b6500
 namespace ns_Scaleform_ResourceFormatter_scalar_deleting_dtor {
@@ -3712,7 +3704,6 @@ void* Scaleform_StrFormatter_scalar_deleting_dtor(Object* apArg1, unsigned char 
 }   // namespace ns_Scaleform_StrFormatter_scalar_deleting_dtor
 
 // @f4 0x1421b6560
-namespace ns_Scaleform_SwitchFormatter_scalar_deleting_dtor {
 void operator_delete_BGSAIWorldLocation(void*);
 void Scaleform_SwitchFormatter_dtor(void*, int);
 
@@ -3725,7 +3716,6 @@ void* Scaleform_SwitchFormatter_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_Scaleform_SwitchFormatter_scalar_deleting_dtor
 
 // @f4 0x1421b6590
 namespace ns_Scaleform_Hash_Add_StringDataPtr {
@@ -4191,7 +4181,6 @@ void MsgFormat::AddStringRecord(const StringDataPtr& str)
 }   // namespace ns_Scaleform_MsgFormat_AddStringRecord
 
 // @f4 0x1421b67b0
-namespace ns_Scaleform_AppendCharLeft {
 int Scaleform_UTF8Util_GetEncodeCharSize(uint32_t codepoint);
 void Scaleform_UTF8Util_EncodeChar(char* dest, uint64_t* outLength, uint32_t codepoint);
 
@@ -4211,7 +4200,6 @@ char* Scaleform_AppendCharLeft(char* buffer, char* end, uint32_t codepoint)
 
     return end;
 }
-}   // namespace ns_Scaleform_AppendCharLeft
 
 // @f4 0x1421b6820
 namespace ns_Scaleform_DoubleFormatter_AppendSignCharLeft {
@@ -4858,7 +4846,6 @@ void Obj::Scaleform_StrFormatter_Convert() { f = true; }
 }   // namespace ns_Scaleform_StrFormatter_Convert
 
 // @f4 0x1421b7150
-namespace ns_Scaleform_SwitchFormatter_Convert {
 __int64 Scaleform_HashSetBase_findIndexAlt_StringDataPtr(__int64, __int64);
 
 void Scaleform_SwitchFormatter_Convert(__int64 obj)
@@ -4889,7 +4876,6 @@ void Scaleform_SwitchFormatter_Convert(__int64 obj)
         *(unsigned char*)((char*)obj + 0x10) = 1;
     }
 }
-}   // namespace ns_Scaleform_SwitchFormatter_Convert
 
 // @f4 0x1421b7220
 namespace ns_Scaleform_MsgFormat_Evaluate {
@@ -5480,13 +5466,11 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_Formatter_GetParent()
 }   // namespace ns_Scaleform_Formatter_GetParent
 
 // @f4 0x1421b85b0
-namespace ns_Scaleform_Formatter_GetParentPos {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Formatter_GetParentPos()
 {
     return false;
 }
-}   // namespace ns_Scaleform_Formatter_GetParentPos
 
 // @f4 0x1421b85c0
 namespace ns_Scaleform_Formatter_GetParentRef {
@@ -5537,21 +5521,17 @@ Object* Scaleform_Formatter_GetPrevStr(void* apArg1, Object* apArg2)
 }   // namespace ns_Scaleform_Formatter_GetPrevStr
 
 // @f4 0x1421b85f0
-namespace ns_Scaleform_Formatter_GetRequirements {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Formatter_GetRequirements()
 {
     return false;
 }
-}   // namespace ns_Scaleform_Formatter_GetRequirements
 
 // @f4 0x1421b8600
-namespace ns_Scaleform_ResourceFormatter_ValueType_GetResouceProvider {
 uint64_t Scaleform_ResourceFormatter_ValueType_GetResouceProvider(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_Scaleform_ResourceFormatter_ValueType_GetResouceProvider
 
 // @f4 0x1421b8610
 namespace ns_Scaleform_BoolFormatter_GetResult {
@@ -5886,24 +5866,20 @@ unsigned __int64 ScaleformLongFormatter::Scaleform_LongFormatter_GetSizeInternal
 }   // namespace ns_Scaleform_LongFormatter_GetSizeInternal
 
 // @f4 0x1421b8770
-namespace ns_Scaleform_MsgFormat_fmt_record_GetType {
 // Scaleform_MsgFormat_fmt_record_GetType: reads a 32-bit value at the object's first field and
 // returns it.
 int Scaleform_MsgFormat_fmt_record_GetType(int* self)
 {
     return *self;
 }
-}   // namespace ns_Scaleform_MsgFormat_fmt_record_GetType
 
 // @f4 0x1421b8780
-namespace ns_Scaleform_SwitchFormatter_ValueType_GetValue {
 // Scaleform_SwitchFormatter_ValueType_GetValue: reads a 32-bit value at the object's first field and
 // returns it.
 int Scaleform_SwitchFormatter_ValueType_GetValue(int* self)
 {
     return *self;
 }
-}   // namespace ns_Scaleform_SwitchFormatter_ValueType_GetValue
 
 // @f4 0x1421b8790
 namespace ns_Scaleform_MsgFormat_fmt_record_GetValue {
@@ -5961,14 +5937,12 @@ void LongFormatter::InitString(char* pbuffer, unsigned __int64 size) const
 }   // namespace ns_Scaleform_DoubleFormatter_InitString
 
 // @f4 0x1421b87d0
-namespace ns_Scaleform_LongFormatter_InitString {
 // src: PC_PDB_2019 0x1421b87d0
 void Scaleform_LongFormatter_InitString(const void* self, char* pbuffer, unsigned __int64 size)
 {
     if (*(const unsigned char*)((const char*)self - 8))
         memcpy(pbuffer, *(const void* const*)((const char*)self + 0x10), size);
 }
-}   // namespace ns_Scaleform_LongFormatter_InitString
 
 // @f4 0x1421b87f0
 namespace ns_Scaleform_MsgFormat_InitString {
@@ -6807,11 +6781,9 @@ ResourceFormatter::ValueType::ValueType(int rc)
 }   // namespace ns_Scaleform_BoolFormatter_Parse
 
 // @f4 0x1421b91a0
-namespace ns_Scaleform_Formatter_Parse {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Formatter_Parse() {
 }
-}   // namespace ns_Scaleform_Formatter_Parse
 
 // @f4 0x1421b9580
 namespace ns_Scaleform_MsgFormat_Parse {
@@ -8057,32 +8029,24 @@ void ArrayDataBase<Scaleform::MsgFormat::fmt_record, AllocatorGH_POD<Scaleform::
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_MsgFormat
 
 // @f4 0x1421ba3e0
-namespace ns_Scaleform_Formatter_SetNextStr {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Formatter_SetNextStr() {
 }
-}   // namespace ns_Scaleform_Formatter_SetNextStr
 
 // @f4 0x1421ba3f0
-namespace ns_Scaleform_Formatter_SetParent {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Formatter_SetParent() {
 }
-}   // namespace ns_Scaleform_Formatter_SetParent
 
 // @f4 0x1421ba400
-namespace ns_Scaleform_Formatter_SetParentPos {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Formatter_SetParentPos() {
 }
-}   // namespace ns_Scaleform_Formatter_SetParentPos
 
 // @f4 0x1421ba410
-namespace ns_Scaleform_Formatter_SetParentRef {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Formatter_SetParentRef() {
 }
-}   // namespace ns_Scaleform_Formatter_SetParentRef
 
 // @f4 0x1421ba420
 namespace ns_Scaleform_NumericBase_SetPrefixChar {
@@ -8100,11 +8064,9 @@ void Scaleform_NumericBase_SetPrefixChar(FlagsObject* object, uint8_t value)
 }   // namespace ns_Scaleform_NumericBase_SetPrefixChar
 
 // @f4 0x1421ba430
-namespace ns_Scaleform_Formatter_SetPrevStr {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Formatter_SetPrevStr() {
 }
-}   // namespace ns_Scaleform_Formatter_SetPrevStr
 
 // @f4 0x1421ba440
 namespace ns_Scaleform_DoubleFormatter_SetSeparatorChar {

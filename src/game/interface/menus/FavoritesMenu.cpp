@@ -6367,7 +6367,6 @@ void init_spInputLayer_FavoritesMenu()
 }   // namespace ns_init_spInputLayer_FavoritesMenu
 
 // @f4 0x142ac8bd0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_FavoritesMenu {
 extern float fBS2HkScaleSC_FavoritesMenu;
 extern float vBS2HkScaleSC_FavoritesMenu;
 extern float vBS2HkScaleSC_m128_f32_1_FavoritesMenu;
@@ -6379,7 +6378,6 @@ void init_bhkConvert_vBS2HkScaleSC_FavoritesMenu()
 	vBS2HkScaleSC_m128_f32_1_FavoritesMenu = fBS2HkScaleSC_FavoritesMenu;
 	vBS2HkScaleSC_m128_f32_2_FavoritesMenu = fBS2HkScaleSC_FavoritesMenu;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_FavoritesMenu
 
 // @f4 0x142ac8c00
 namespace ns_init_bhkConvert_vHk2BSScaleSC_FavoritesMenu {

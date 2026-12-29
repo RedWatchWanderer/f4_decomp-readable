@@ -2332,7 +2332,6 @@ template bool AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::Sea
 }   // namespace ns_AStarSearch_Search_BSPathSmootherPOVNode
 
 // @f4 0x1424d2f90
-namespace ns_BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOV {
 void* BSTBTreePolicy_InsertEntryAtRoot_BSPathSmootherPOVNode(void* object, void* first, void* second, void* third, bool flag);
 
 // Calls BSTBTreePolicy_InsertEntryAtRoot_BSPathSmootherPOVNode with every argument passed through and the flag cleared.
@@ -2340,7 +2339,6 @@ void* BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmoo
 {
     return BSTBTreePolicy_InsertEntryAtRoot_BSPathSmootherPOVNode(object, first, second, third, false);
 }
-}   // namespace ns_BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOV
 
 // @f4 0x1424d3000
 namespace ns_AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_ctor {
@@ -3573,7 +3571,6 @@ void* BSPathSmootherPOV_operator_new(size_t bytes)
 }   // namespace ns_BSPathSmootherPOV_operator_new
 
 // @f4 0x1424d4190
-namespace ns_BSPathSmootherPOV_operator_delete {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3593,7 +3590,6 @@ void BSPathSmootherPOV_operator_delete(void* block)
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     ScrapHeap_Deallocate(heap, block);
 }
-}   // namespace ns_BSPathSmootherPOV_operator_delete
 
 // @f4 0x1424d43a0
 namespace ns_BSContainer_ArrayElementDeleter_BSPathSmootherPOV_operator_call {
@@ -4381,7 +4377,6 @@ void ChunkQueue::Clear(bool freeChunks) {
 }   // namespace ns_BSTObjectArena_Clear_BSPathSmootherPOVNode
 
 // @f4 0x1424d50f0
-namespace ns_BSTObjectArena_ClearFront_BSPathSmootherPOVNode {
 void BSTObjectArena_RemoveHeadPage_BSPathSmootherPOVNode(void* allocator);
 
 // Steps the allocator's cursor (+0x28) by one 0x98-byte item; past the end of the 0x13000-byte block (+0x0) moves on
@@ -4396,7 +4391,6 @@ void BSTObjectArena_ClearFront_BSPathSmootherPOVNode(char** allocator)
     }
     --*reinterpret_cast<uint32_t*>(allocator + 6);
 }
-}   // namespace ns_BSTObjectArena_ClearFront_BSPathSmootherPOVNode
 
 // @f4 0x1424d5130
 namespace ns_BSTBTreePolicy_ClearImpl_BSPathSmootherPOVNode {
@@ -4965,12 +4959,10 @@ bool BSPathSmootherPOV_QGoalAvoidHelper(const unsigned int* value)
 }   // namespace ns_BSPathSmootherPOV_QGoalAvoidHelper
 
 // @f4 0x1424d5a80
-namespace ns_BSPathSmootherPOV_QGoalEdgeHelper {
 bool BSPathSmootherPOV_QGoalEdgeHelper(const unsigned int* value)
 {
     return *value == 0x7u;
 }
-}   // namespace ns_BSPathSmootherPOV_QGoalEdgeHelper
 
 // @f4 0x1424d5a90
 namespace ns_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QHeuristic {
@@ -5113,12 +5105,10 @@ bool BSPathSmootherPOV_QStartAvoidHelper(const unsigned int* value)
 }   // namespace ns_BSPathSmootherPOV_QStartAvoidHelper
 
 // @f4 0x1424d5b70
-namespace ns_BSPathSmootherPOV_QStartEdgeHelper {
 bool BSPathSmootherPOV_QStartEdgeHelper(const unsigned int* value)
 {
     return *value == 0x6u;
 }
-}   // namespace ns_BSPathSmootherPOV_QStartEdgeHelper
 
 // @f4 0x1424d5b80
 namespace ns_AStarSearch_MapEntry_QValue {
@@ -5549,7 +5539,6 @@ void init_Movement_Constants_fSmallAngleS_BSPathSmootherPOV()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BSPathSmootherPOV
 
 // @f4 0x142b39350
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSPathSmootherPOV {
 extern float DEG_1_BSPathSmootherPOV;
 extern float fSmallAngleSpeedS_BSPathSmootherPOV;
 
@@ -5557,4 +5546,3 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSPathSmootherPOV()
 {
     fSmallAngleSpeedS_BSPathSmootherPOV = DEG_1_BSPathSmootherPOV;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSPathSmootherPOV

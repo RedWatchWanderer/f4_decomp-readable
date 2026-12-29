@@ -234,8 +234,6 @@ SettingT<INISettingCollection> iPreloadSizeLimit("iPreloadSizeLimit:General", 41
 }   // namespace ns_atexit_iPreloadSizeLimit
 
 // @f4 0x142c01d00
-namespace ns_atexit_iPreloadSizeLimitDefault {
 // src: PC_PDB_2019 0x142b38230: iPreloadSizeLimitDefault. One definition, two functions: its dynamic initializer 0x142b38230 and its atexit
 // destructor 0x142c01d00.
 SettingT<INISettingCollection> iPreloadSizeLimitDefault("iPreloadSizeLimitDefault:General", 26214400);
-}   // namespace ns_atexit_iPreloadSizeLimitDefault

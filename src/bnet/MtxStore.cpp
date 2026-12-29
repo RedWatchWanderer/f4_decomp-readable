@@ -3,7 +3,6 @@
 #include <algorithm>
 
 // @f4 0x1425acbd0
-namespace ns_bnet_MtxStore_LanguageStringToEnum {
 // src: PC_PDB_2019 0x1425acbd0 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t str_zh_cn[];
@@ -113,4 +112,3 @@ uint32_t bnet_MtxStore_LanguageStringToEnum(uint64_t a0)
         }
     }
 }
-}   // namespace ns_bnet_MtxStore_LanguageStringToEnum

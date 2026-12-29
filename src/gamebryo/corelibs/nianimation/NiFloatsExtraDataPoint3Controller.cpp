@@ -69,7 +69,6 @@ void Record::NiFloatsExtraDataPoint3Controller_LoadBinary(File* file)
 }   // namespace ns_NiFloatsExtraDataPoint3Controller_LoadBinary
 
 // @f4 0x141c3ab40
-namespace ns_NiFloatsExtraDataPoint3Controller_LinkObject {
 void NiExtraDataController_LinkObject();
 
 void NiFloatsExtraDataPoint3Controller_LinkObject(void)
@@ -77,10 +76,8 @@ void NiFloatsExtraDataPoint3Controller_LinkObject(void)
     NiExtraDataController_LinkObject();
     return;
 }
-}   // namespace ns_NiFloatsExtraDataPoint3Controller_LinkObject
 
 // @f4 0x141c3ab50
-namespace ns_NiFloatsExtraDataPoint3Controller_RegisterStreamables {
 void NiExtraDataController_RegisterStreamables();
 
 void NiFloatsExtraDataPoint3Controller_RegisterStreamables(void)
@@ -88,7 +85,6 @@ void NiFloatsExtraDataPoint3Controller_RegisterStreamables(void)
     NiExtraDataController_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiFloatsExtraDataPoint3Controller_RegisterStreamables
 
 // @f4 0x141c3ab60
 namespace ns_NiFloatsExtraDataPoint3Controller_SaveBinary {
@@ -256,7 +252,6 @@ Object* NiFloatsExtraDataPoint3Controller_ctor_BSFixedString(Object* apThis, voi
 }   // namespace ns_NiFloatsExtraDataPoint3Controller_ctor_BSFixedString
 
 // @f4 0x141c3acf0
-namespace ns_NiFloatsExtraDataPoint3Controller_dtor {
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t NiExtraDataController_dtor(uint64_t);
 
@@ -268,7 +263,6 @@ uint64_t NiFloatsExtraDataPoint3Controller_dtor(uint64_t self)
     BSFixedString_dtor((self + 0x68));
     return NiExtraDataController_dtor(self);
 }
-}   // namespace ns_NiFloatsExtraDataPoint3Controller_dtor
 
 // @f4 0x141c3ad20
 namespace ns_NiFloatsExtraDataPoint3Controller_Update {
@@ -659,7 +653,6 @@ void Object::NiFloatsExtraDataPoint3Controller_InterpolatorIsCorrectType(Inner* 
 }   // namespace ns_NiFloatsExtraDataPoint3Controller_InterpolatorIsCorrectType
 
 // @f4 0x141c3b160
-namespace ns_CreateNS_NiFloatsExtraDataPoint3Controller_Create {
 void NiFloatsExtraDataPoint3Controller_CreateObject();
 
 void CreateNS_NiFloatsExtraDataPoint3Controller_Create(void)
@@ -667,10 +660,8 @@ void CreateNS_NiFloatsExtraDataPoint3Controller_Create(void)
     NiFloatsExtraDataPoint3Controller_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiFloatsExtraDataPoint3Controller_Create
 
 // @f4 0x141c3b170
-namespace ns_NiFloatsExtraDataPoint3Controller_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -697,7 +688,6 @@ void* NiFloatsExtraDataPoint3Controller_scalar_deleting_dtor(void** self, uint32
     }
     return self;
 }
-}   // namespace ns_NiFloatsExtraDataPoint3Controller_scalar_deleting_dtor
 
 // @f4 0x141c3b1e0
 namespace ns_NiFloatsExtraDataPoint3Controller_GetRTTI {
@@ -717,7 +707,6 @@ const NiRTTI* NiFloatsExtraDataPoint3Controller::GetRTTI() const
 }   // namespace ns_NiFloatsExtraDataPoint3Controller_GetRTTI
 
 // @f4 0x142af17f0
-namespace ns_init_NiFloatsExtraDataPoint3Controller_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiFloatsExtraDataPoint3Controller_ms_RTTI;
@@ -729,4 +718,3 @@ void init_NiFloatsExtraDataPoint3Controller_ms_RTTI()
 {
     NiRTTI_ctor(&NiFloatsExtraDataPoint3Controller_ms_RTTI, "NiFloatsExtraDataPoint3Controller", &NiExtraDataController_ms_RTTI);
 }
-}   // namespace ns_init_NiFloatsExtraDataPoint3Controller_ms_RTTI

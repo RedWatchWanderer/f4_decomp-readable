@@ -71,7 +71,6 @@ bool PendingEntryCollector::HUDMarkerUtils_lambda_4b841932_operator_call(QueuedE
 }   // namespace ns_HUDMarkerUtils_lambda_4b841932_operator_call
 
 // @f4 0x140a3bd70
-namespace ns_HUDMarkerUtils_GetLocationMaxDistance {
 class ModeSource;
 
 extern ModeSource* pPlayer_2;  // the object asked
@@ -88,7 +87,6 @@ float HUDMarkerUtils_GetLocationMaxDistance()
     }
     return fHUDCompassLocationMaxDist_uValue_str;
 }
-}   // namespace ns_HUDMarkerUtils_GetLocationMaxDistance
 
 // @f4 0x140a3bdb0
 namespace ns_HUDMarkerUtils_GetHostileEnemyMaxDistance {
@@ -522,7 +520,6 @@ bool HUDMarkerUtils_lambda_5b45d9f5_operator_call(uint32_t* key, uint64_t* value
 }   // namespace ns_HUDMarkerUtils_lambda_5b45d9f5_operator_call
 
 // @f4 0x140a3ce50
-namespace ns_HUDMarkerUtils_lambda_5c9cb2ab_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -533,7 +530,6 @@ bool HUDMarkerUtils_lambda_5c9cb2ab_operator_call(uint32_t* key, uint64_t* value
     }
     return false;
 }
-}   // namespace ns_HUDMarkerUtils_lambda_5c9cb2ab_operator_call
 
 // @f4 0x140a3cee0
 namespace ns_HUDMarkerUtils_lambda_82d2024c_operator_call {
@@ -549,7 +545,6 @@ bool HUDMarkerUtils_lambda_82d2024c_operator_call(void*, void** handle)
 }   // namespace ns_HUDMarkerUtils_lambda_82d2024c_operator_call
 
 // @f4 0x140a3cf00
-namespace ns_HUDMarkerUtils_lambda_82d2024c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
@@ -558,7 +553,6 @@ bool HUDMarkerUtils_lambda_82d2024c_helper_func_cdecl(void* object) {
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_HUDMarkerUtils_lambda_82d2024c_helper_func_cdecl
 
 // @f4 0x140a3cf50
 namespace ns_HUDMarkerUtils_lambda_ad717e75_operator_call {
@@ -861,7 +855,6 @@ void PlayerCharacter_ForEachActorToDisplayOnTheHUD_lambda_67e68ebd(LockedWorkOwn
 }   // namespace ns_PlayerCharacter_ForEachActorToDisplayOnTheHUD_lambda_67e68ebd
 
 // @f4 0x140a3d470
-namespace ns_QuickSort_unsigned_int_CompassLocationComparator_BSTArrayHeapAllocator {
 uint32_t ArrayPartitionRecursive_CompassLocationComparator(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_CompassLocationComparator(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -880,7 +873,6 @@ void QuickSort_unsigned_int_CompassLocationComparator_BSTArrayHeapAllocator(Coun
         }
     }
 }
-}   // namespace ns_QuickSort_unsigned_int_CompassLocationComparator_BSTArrayHeapAllocator
 
 // @f4 0x140a3d540
 namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_dtor {
@@ -1258,7 +1250,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMar
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMarkerUtils
 
 // @f4 0x142a7a920
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDMarkerUtils {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -1266,7 +1257,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDMarkerUtils
 
 // @f4 0x142a7a930
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDMarkerUtils {
@@ -1285,7 +1275,6 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDMarkerUtils
 
 // @f4 0x142a7a980
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerUtils {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerUtils;
 
@@ -1293,7 +1282,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerUtil
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerUtils);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerUtils
 
 // @f4 0x142a7a990
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerUtils {
@@ -1307,7 +1295,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerUtils
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerUtils
 
 // @f4 0x142a7a9a0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerUtils {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerUtils;
 
@@ -1315,7 +1302,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerUtils()
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerUtils);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerUtils
 
 // @f4 0x142a7a9b0
 namespace ns_init_DEG_15_HUDMarkerUtils {
@@ -1330,7 +1316,6 @@ void init_DEG_15_HUDMarkerUtils()
 }   // namespace ns_init_DEG_15_HUDMarkerUtils
 
 // @f4 0x142a7a9d0
-namespace ns_init_DEG_1_HUDMarkerUtils {
 extern float DEG_TO_RAD_HUDMarkerUtils;
 extern float DEG_1_HUDMarkerUtils;
 
@@ -1338,7 +1323,6 @@ void init_DEG_1_HUDMarkerUtils()
 {
     DEG_1_HUDMarkerUtils = DEG_TO_RAD_HUDMarkerUtils;
 }
-}   // namespace ns_init_DEG_1_HUDMarkerUtils
 
 // @f4 0x142a7a9f0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDMarkerUtils {
@@ -1352,7 +1336,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDMarkerUtils()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDMarkerUtils
 
 // @f4 0x142a7aa00
-namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDMarkerUtils {
 extern float fHk2BSScaleSC_HUDMarkerUtils;
 extern float fBS2HkScaleSC_HUDMarkerUtils;
 
@@ -1361,7 +1344,6 @@ float init_bhkConvert_fBS2HkScaleSC_HUDMarkerUtils()
     fBS2HkScaleSC_HUDMarkerUtils = 1.0f / fHk2BSScaleSC_HUDMarkerUtils;
     return 1.0f / fHk2BSScaleSC_HUDMarkerUtils;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDMarkerUtils
 
 // @f4 0x142a7aa20
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDMarkerUtils {
@@ -1375,7 +1357,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDMarkerUtils()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDMarkerUtils
 
 // @f4 0x142a7aa40
-namespace ns_init_Movement_Constants_fSmallAngleS_HUDMarkerUtils {
 extern float DEG_1_HUDMarkerUtils;
 extern float fSmallAngleS_HUDMarkerUtils;
 
@@ -1383,7 +1364,6 @@ void init_Movement_Constants_fSmallAngleS_HUDMarkerUtils()
 {
     fSmallAngleS_HUDMarkerUtils = DEG_1_HUDMarkerUtils;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_HUDMarkerUtils
 
 // @f4 0x142a7aa60
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDMarkerUtils {
@@ -1397,7 +1377,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_HUDMarkerUtils()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDMarkerUtils
 
 // @f4 0x142a7aa80
-namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDMarkerUtils {
 extern float fBS2HkScaleSC_HUDMarkerUtils;
 extern float vBS2HkScaleSC_HUDMarkerUtils;
 extern float vBS2HkScaleSC_m128_f32_1_HUDMarkerUtils;
@@ -1409,7 +1388,6 @@ void init_bhkConvert_vBS2HkScaleSC_HUDMarkerUtils()
 	vBS2HkScaleSC_m128_f32_1_HUDMarkerUtils = fBS2HkScaleSC_HUDMarkerUtils;
 	vBS2HkScaleSC_m128_f32_2_HUDMarkerUtils = fBS2HkScaleSC_HUDMarkerUtils;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDMarkerUtils
 
 // @f4 0x142a7aab0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDMarkerUtils {
@@ -1427,7 +1405,6 @@ void init_bhkConvert_vHk2BSScaleSC_HUDMarkerUtils()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDMarkerUtils
 
 // @f4 0x142bc9500
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMarkerUtils {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1442,7 +1419,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMarkerUtils
 
 // @f4 0x142bc9560
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerUtils {
@@ -1454,13 +1430,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerUt
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerUtils
 
 // @f4 0x142bc9570
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerUtils {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerUtils()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerUtils
 
 // @f4 0x142bc9580
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerUtils {

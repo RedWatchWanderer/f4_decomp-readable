@@ -16,7 +16,6 @@ void* hknpLinearSurfaceVelocity_staticClass()
 }   // namespace ns_hknpLinearSurfaceVelocity_staticClass
 
 // @f4 0x141e063c0
-namespace ns_finishLoadedObjecthknpLinearSurfaceVelocity {
 extern uint8_t hknpLinearSurfaceVelocity_vftable;
 
 void finishLoadedObjecthknpLinearSurfaceVelocity(void* p)
@@ -26,7 +25,6 @@ void finishLoadedObjecthknpLinearSurfaceVelocity(void* p)
         *(void**)p = &hknpLinearSurfaceVelocity_vftable;
     }
 }
-}   // namespace ns_finishLoadedObjecthknpLinearSurfaceVelocity
 
 // @f4 0x141e063e0
 namespace ns_cleanupLoadedObjecthknpLinearSurfaceVelocity {
@@ -87,7 +85,6 @@ void * hknpLinearSurfaceVelocity::operator new(unsigned __int64, void * arg1)
 }   // namespace ns_hknpLinearSurfaceVelocity_operator_new_hknpLinearSurfaceVelocityReflection
 
 // @f4 0x142b10ed0
-namespace ns_init_hknpLinearSurfaceVelocityClass {
 extern unsigned char hknpLinearSurfaceVelocityEnums[];
 extern unsigned char hknpLinearSurfaceVelocityClass_Members[];
 extern unsigned char hknpSurfaceVelocityClass[];
@@ -99,7 +96,6 @@ void init_hknpLinearSurfaceVelocityClass()
 {
     hkClass_ctor(hknpLinearSurfaceVelocityClass, "hknpLinearSurfaceVelocity", hknpSurfaceVelocityClass, 64, 0, 0, hknpLinearSurfaceVelocityEnums, 1, hknpLinearSurfaceVelocityClass_Members, 5, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpLinearSurfaceVelocityClass
 
 // @f4 0x142b10f40
 namespace ns_init_hknpLinearSurfaceVelocityClass_Members {

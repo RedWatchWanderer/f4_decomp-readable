@@ -517,7 +517,6 @@ NamedValue::NamedValue(const BSFixedString& a_name, void* a_value)
 }   // namespace ns_BTar_ArchiveInfo_FileInfo_ctor_BSFixedString
 
 // @f4 0x141b62700
-namespace ns_std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_0_dtor {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -535,7 +534,6 @@ void std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_0_dtor(void
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_0_dtor
 
 // @f4 0x141b62780
 namespace ns_std_default_delete_unsigned_char_0_operator_call {

@@ -370,7 +370,6 @@ bool ImageSpaceEffectHDRCS::UpdateParams(ImageSpaceEffectParam*)
 }   // namespace ns_ImageSpaceEffectHDRCS_UpdateParams
 
 // @f4 0x1428d4d70
-namespace ns_ImageSpaceEffectHDRCS_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -390,7 +389,6 @@ void* ImageSpaceEffectHDRCS_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_ImageSpaceEffectHDRCS_scalar_deleting_dtor
 
 // @f4 0x1428d4dd0
 namespace ns_ImageSpaceEffectHDRCS_Shutdown {
@@ -410,7 +408,6 @@ void ImageSpaceEffectHDRCS_Shutdown()
 }   // namespace ns_ImageSpaceEffectHDRCS_Shutdown
 
 // @f4 0x142b50040
-namespace ns_init_ImageSpaceEffectHDRCS_spAdaptedLight {
 void atexit_atonexit(void (*)());
 void atexit_ImageSpaceEffectHDRCS_spAdaptedLight();
 
@@ -418,7 +415,6 @@ void init_ImageSpaceEffectHDRCS_spAdaptedLight()
 {
     atexit_atonexit(atexit_ImageSpaceEffectHDRCS_spAdaptedLight);
 }
-}   // namespace ns_init_ImageSpaceEffectHDRCS_spAdaptedLight
 
 // @f4 0x142c0ba70
 namespace ns_atexit_ImageSpaceEffectHDRCS_spAdaptedLight {

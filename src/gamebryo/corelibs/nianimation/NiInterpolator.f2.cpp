@@ -86,7 +86,6 @@ void NiInterpolator_GetActiveTimeRange(RangeOwner* owner, float* minValue, float
 }   // namespace ns_NiInterpolator_GetActiveTimeRange
 
 // @f4 0x142af1100
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiInterpolator {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiInterpolator;
@@ -101,10 +100,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiInterpolator()
 
     ISQRT_ADDITIVE_CONSTANT_NiInterpolator = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiInterpolator
 
 // @f4 0x142af1120
-namespace ns_init_ISQRT_FACTOR_NiInterpolator {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -122,4 +119,3 @@ void init_ISQRT_FACTOR_NiInterpolator()
 
     ISQRT_FACTOR_NiInterpolator = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiInterpolator

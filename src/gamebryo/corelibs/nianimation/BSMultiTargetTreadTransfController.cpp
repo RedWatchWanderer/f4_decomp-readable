@@ -10,7 +10,6 @@
 #include "shared/FixedString.h"
 
 // @f4 0x141c1a730
-namespace ns_BSMultiTargetTreadTransfController_LoadBinary {
 void NiInterpController_LoadBinary();
 
 void BSMultiTargetTreadTransfController_LoadBinary(void)
@@ -18,10 +17,8 @@ void BSMultiTargetTreadTransfController_LoadBinary(void)
     NiInterpController_LoadBinary();
     return;
 }
-}   // namespace ns_BSMultiTargetTreadTransfController_LoadBinary
 
 // @f4 0x141c1a740
-namespace ns_BSMultiTargetTreadTransfController_LinkObject {
 void NiInterpController_LinkObject();
 
 void BSMultiTargetTreadTransfController_LinkObject(void)
@@ -29,10 +26,8 @@ void BSMultiTargetTreadTransfController_LinkObject(void)
     NiInterpController_LinkObject();
     return;
 }
-}   // namespace ns_BSMultiTargetTreadTransfController_LinkObject
 
 // @f4 0x141c1a750
-namespace ns_BSMultiTargetTreadTransfController_RegisterStreamables {
 void NiInterpController_RegisterStreamables();
 
 void BSMultiTargetTreadTransfController_RegisterStreamables(void)
@@ -40,10 +35,8 @@ void BSMultiTargetTreadTransfController_RegisterStreamables(void)
     NiInterpController_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSMultiTargetTreadTransfController_RegisterStreamables
 
 // @f4 0x141c1a760
-namespace ns_BSMultiTargetTreadTransfController_SaveBinary {
 void NiInterpController_SaveBinary();
 
 void BSMultiTargetTreadTransfController_SaveBinary(void)
@@ -51,10 +44,8 @@ void BSMultiTargetTreadTransfController_SaveBinary(void)
     NiInterpController_SaveBinary();
     return;
 }
-}   // namespace ns_BSMultiTargetTreadTransfController_SaveBinary
 
 // @f4 0x141c1a770
-namespace ns_BSMultiTargetTreadTransfController_IsEqual {
 void NiInterpController_IsEqual();
 
 void BSMultiTargetTreadTransfController_IsEqual(void)
@@ -62,7 +53,6 @@ void BSMultiTargetTreadTransfController_IsEqual(void)
     NiInterpController_IsEqual();
     return;
 }
-}   // namespace ns_BSMultiTargetTreadTransfController_IsEqual
 
 // @f4 0x141c1a840
 namespace ns_BSMultiTargetTreadTransfController_CreateClone {
@@ -279,7 +269,6 @@ Entry* BSMultiTargetTreadTransfController_GetBlendInterpolator(const EntryTable*
 }   // namespace ns_BSMultiTargetTreadTransfController_GetBlendInterpolator
 
 // @f4 0x141c1aae0
-namespace ns_BSMultiTargetTreadTransfController_GetInterpolatorTarget {
 uint64_t BSMultiTargetTreadTransfController_GetInterpolatorTarget(uint64_t self, uint64_t ausIndex)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
@@ -287,7 +276,6 @@ uint64_t BSMultiTargetTreadTransfController_GetInterpolatorTarget(uint64_t self,
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
     return value3;
 }
-}   // namespace ns_BSMultiTargetTreadTransfController_GetInterpolatorTarget
 
 // @f4 0x141c1ab00
 namespace ns_BSMultiTargetTreadTransfController_SetInterpolatorTarget_BSTreadTransfInterpolator {
@@ -324,7 +312,6 @@ void BSMultiTargetTreadTransfController_SetInterpolatorTarget_BSTreadTransfInter
 }   // namespace ns_BSMultiTargetTreadTransfController_SetInterpolatorTarget_BSTreadTransfInterpolator
 
 // @f4 0x141c1ab50
-namespace ns_BSMultiTargetTreadTransfController_SetInterpolatorTarget {
 void BSMultiTargetTreadTransfController_SetInterpolatorTarget(uint64_t self, uint64_t ausIndex, uint64_t apTarget)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
@@ -336,7 +323,6 @@ void BSMultiTargetTreadTransfController_SetInterpolatorTarget(uint64_t self, uin
     *reinterpret_cast<uint64_t*>(apTarget + 0x108) = (*reinterpret_cast<const uint64_t*>(apTarget + 0x108) | 0x80);
     return;
 }
-}   // namespace ns_BSMultiTargetTreadTransfController_SetInterpolatorTarget
 
 // @f4 0x141c1ab80
 namespace ns_BSMultiTargetTreadTransfController_GetInterpolatorTargetIndex {
@@ -542,7 +528,6 @@ unsigned int BSMultiTargetTreadTransfController_GetInterpolatorCount(BSMultiTarg
 }   // namespace ns_BSMultiTargetTreadTransfController_GetInterpolatorCount
 
 // @f4 0x141c1af40
-namespace ns_BSMultiTargetTreadTransfController_GetInterpolatorID {
 uint64_t BSFixedString_QString(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t BSMultiTargetTreadTransfController_GetInterpolatorID(uint64_t self, uint64_t ausIndex, uint64_t arg3, uint64_t arg4)
@@ -552,7 +537,6 @@ uint64_t BSMultiTargetTreadTransfController_GetInterpolatorID(uint64_t self, uin
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
     return BSFixedString_QString((value3 + 16), ausIndex, arg3, arg4);
 }
-}   // namespace ns_BSMultiTargetTreadTransfController_GetInterpolatorID
 
 // @f4 0x141c1af60
 namespace ns_BSMultiTargetTreadTransfController_GetInterpolatorIndex {
@@ -677,12 +661,10 @@ Entry* BSMultiTargetTreadTransfController_GetInterpolator(const EntryTable* tabl
 }   // namespace ns_BSMultiTargetTreadTransfController_GetInterpolator
 
 // @f4 0x141c1b0a0
-namespace ns_BSMultiTargetTreadTransfController_SetInterpolator {
 // Does nothing (an empty override or callback).
 void BSMultiTargetTreadTransfController_SetInterpolator()
 {
 }
-}   // namespace ns_BSMultiTargetTreadTransfController_SetInterpolator
 
 // @f4 0x141c1b0b0
 namespace ns_BSMultiTargetTreadTransfController_GuaranteeTimeRange {
@@ -812,22 +794,18 @@ Entry* BSMultiTargetTreadTransfController_CreateBlendInterpolator(const EntryTab
 }   // namespace ns_BSMultiTargetTreadTransfController_CreateBlendInterpolator
 
 // @f4 0x141c1b150
-namespace ns_BSMultiTargetTreadTransfController_SynchronizePoseInterpolator {
 // Does nothing (an empty override or callback).
 void BSMultiTargetTreadTransfController_SynchronizePoseInterpolator()
 {
 }
-}   // namespace ns_BSMultiTargetTreadTransfController_SynchronizePoseInterpolator
 
 // @f4 0x141c1b160
-namespace ns_BSMultiTargetTreadTransfController_CreatePoseInterpolator {
 // Virtual slot 58 of BSMultiTargetTreadTransfController: a stub that always
 // reports zero. It reads no state and takes no effective argument.
 int BSMultiTargetTreadTransfController_CreatePoseInterpolator()
 {
     return 0;
 }
-}   // namespace ns_BSMultiTargetTreadTransfController_CreatePoseInterpolator
 
 // @f4 0x141c1b170
 namespace ns_BSMultiTargetTreadTransfController_ReAllocateStorage {
@@ -995,7 +973,6 @@ void Object::BSMultiTargetTreadTransfController_InterpolatorIsCorrectType(Inner*
 }   // namespace ns_BSMultiTargetTreadTransfController_InterpolatorIsCorrectType
 
 // @f4 0x141c1b450
-namespace ns_CreateNS_BSMultiTargetTreadTransfController_Create {
 void BSMultiTargetTreadTransfController_CreateObject();
 
 void CreateNS_BSMultiTargetTreadTransfController_Create(void)
@@ -1003,7 +980,6 @@ void CreateNS_BSMultiTargetTreadTransfController_Create(void)
     BSMultiTargetTreadTransfController_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSMultiTargetTreadTransfController_Create
 
 // @f4 0x141c1b460
 namespace ns_BSMultiTargetTreadTransfController_LinkAVObj_ctor {
@@ -1069,7 +1045,6 @@ void * BSBlendTreadTransfInterpolator_vector_deleting_dtor(void *a1,uint32_t a2)
 }   // namespace ns_BSBlendTreadTransfInterpolator_vector_deleting_dtor
 
 // @f4 0x141c1b570
-namespace ns_BSMultiTargetTreadTransfController_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1089,7 +1064,6 @@ void* BSMultiTargetTreadTransfController_scalar_deleting_dtor(void* apArg1, int 
     }
     return apArg1;
 }
-}   // namespace ns_BSMultiTargetTreadTransfController_scalar_deleting_dtor
 
 // @f4 0x141c1b5d0
 namespace ns_BSMultiTargetTreadTransfController_GetRTTI {
@@ -1123,7 +1097,6 @@ float BSBlendTreadTransfInterpolator_QCurrLerp(Self* self)
 }   // namespace ns_BSBlendTreadTransfInterpolator_QCurrLerp
 
 // @f4 0x142af0850
-namespace ns_init_BSMultiTargetTreadTransfController_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSMultiTargetTreadTransfController_ms_RTTI;
@@ -1135,4 +1108,3 @@ void init_BSMultiTargetTreadTransfController_ms_RTTI()
 {
     NiRTTI_ctor(&BSMultiTargetTreadTransfController_ms_RTTI, "BSMultiTargetTreadTransfController", &NiInterpController_ms_RTTI);
 }
-}   // namespace ns_init_BSMultiTargetTreadTransfController_ms_RTTI

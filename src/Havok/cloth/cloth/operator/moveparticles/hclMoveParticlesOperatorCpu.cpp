@@ -43,14 +43,12 @@ void* hclMoveParticlesOperator_ctor(Object* apArg1)
 }   // namespace ns_hclMoveParticlesOperator_ctor_hclMoveParticlesOperatorCpu
 
 // @f4 0x141eb1b50
-namespace ns_hclMoveParticlesOperator_spuElfsSupported {
 class hclMoveParticlesOperator;
 
 unsigned int hclMoveParticlesOperator_spuElfsSupported(const hclMoveParticlesOperator*)
 {
     return 1u;
 }
-}   // namespace ns_hclMoveParticlesOperator_spuElfsSupported
 
 // @f4 0x141eb1b60
 namespace ns_hclMoveParticlesOperator_spuSupported {
@@ -117,17 +115,14 @@ void hclMoveParticlesOperator::getBufferUsage(ClothBufferUsage* usage)
 }   // namespace ns_hclMoveParticlesOperator_getBufferUsage
 
 // @f4 0x141eb1c00
-namespace ns_hclMoveParticlesOperator_getTransformSetUsage {
 class hclMoveParticlesOperator;
 
 // src: RTTI (slot 8 of hclMoveParticlesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void hclMoveParticlesOperator_getTransformSetUsage(hclMoveParticlesOperator* object)
 {
 }
-}   // namespace ns_hclMoveParticlesOperator_getTransformSetUsage
 
 // @f4 0x141eb1c10
-namespace ns_hclMoveParticlesOperator_executeCpu {
 void hclMoveParticlesOperator_execute_simd(void* first, void* second, const char* record);
 void hclMoveParticlesOperator_execute_float(void* first, void* second, const char* record);
 
@@ -140,7 +135,6 @@ void hclMoveParticlesOperator_executeCpu(void* first, void* second, const char* 
         hclMoveParticlesOperator_execute_float(first, second, record);
     }
 }
-}   // namespace ns_hclMoveParticlesOperator_executeCpu
 
 // @f4 0x141eb1e10
 namespace ns_hclMoveParticlesOperator_execute_float {

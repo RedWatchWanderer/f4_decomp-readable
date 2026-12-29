@@ -1042,12 +1042,10 @@ void BSTArray_BGSRefAliasInstanceData_BSTArrayHeapAllocator_DestructItems()
 }   // namespace ns_BSTArray_BGSRefAliasInstanceData_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1400d95d0
-namespace ns_BSTArray_DestructItems_ExtraLinkedRef {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_ExtraLinkedRef()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_ExtraLinkedRef
 
 // @f4 0x1400d95e0
 namespace ns_BSTArray_MarkerUsedData_BSTArrayHeapAllocator_DestructItems {
@@ -1821,13 +1819,11 @@ unsigned int ActorState_GetLifeState(const Flags* apThis)
 }   // namespace ns_ActorState_GetLifeState
 
 // @f4 0x1400d9fe0
-namespace ns_MagicCaster_GetMagicNode {
 // Returns zero.
 int MagicCaster_GetMagicNode()
 {
     return 0;
 }
-}   // namespace ns_MagicCaster_GetMagicNode
 
 // @f4 0x1400d9ff0
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSMagicShaderParticles {
@@ -2704,12 +2700,10 @@ void BSTScatterTableKernel_NoOpFunctor_BGSActionData()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSActionData
 
 // @f4 0x1400daba0
-namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_PageEnd {
 void* BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_PageEnd(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x100);
 }
-}   // namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_PageEnd
 
 // @f4 0x1400dabb0
 namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_PageEndT {
@@ -3288,7 +3282,6 @@ void ReleaseHandle(EntryNode* apEntry) {
 }   // namespace ns_BSResource_RHandleType_Release_LipSynchAnim
 
 // @f4 0x1400db6a0
-namespace ns_BSTArray_BSTTuple_BGSKeyword_bool_BSTArrayHeapAllocator_Remove {
 void BSTArray_BSTTuple_BGSKeyword_bool_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3306,7 +3299,6 @@ void BSTArray_BSTTuple_BGSKeyword_bool_BSTArrayHeapAllocator_Remove(void* storag
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BSTTuple_BGSKeyword_bool_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1400db7e0
 namespace ns_BSTArray_BreakableFXManager_ActiveFX_BSTArrayHeapAllocator_Remove {
@@ -4517,7 +4509,6 @@ bool BSTScatterTableKernel_SetAt_ExtraDataObjects_3(HashTable* table, HashEntry*
 }   // namespace ns_BSTScatterTableKernel_SetAt_ExtraDataObjects_3
 
 // @f4 0x1400dca90
-namespace ns_BSTScatterTableKernel_SetAt_ExtraDataObjects_4 {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_ExtraAnimSounds(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -4552,7 +4543,6 @@ bool BSTScatterTableKernel_SetAt_ExtraDataObjects_4(HashTable* table, HashEntry*
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_ExtraDataObjects_4
 
 // @f4 0x1400dcbe0
 namespace ns_BSTScatterTableBase_SetAtImpl_ExtraDataObjects_3 {
@@ -5741,14 +5731,12 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ExtraDataObjects
 
 // @f4 0x1429a6170
-namespace ns_init_ExtraLargeRefOwnerCells_Lock {
 extern uint32_t ExtraLargeRefOwnerCells_Lock_uiLockCount;
 
 void init_ExtraLargeRefOwnerCells_Lock()
 {
     ExtraLargeRefOwnerCells_Lock_uiLockCount = 0;
 }
-}   // namespace ns_init_ExtraLargeRefOwnerCells_Lock
 
 // @f4 0x1429a6180
 namespace ns_init_ExtraPromotedRef_Lock {
@@ -5833,7 +5821,6 @@ int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExtraDataObjects()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExtraDataObjects
 
 // @f4 0x1429a61f0
-namespace ns_init_BreakableFXManager_ActiveBreakableFXA {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -5850,7 +5837,6 @@ void init_BreakableFXManager_ActiveBreakableFXA()
     BSTArrayBase_ctor(BreakableFXManager_ActiveBreakableFXA_iSize);
     atexit_atonexit(atexit_BreakableFXManager_ActiveBreakableFXA);
 }
-}   // namespace ns_init_BreakableFXManager_ActiveBreakableFXA
 
 // @f4 0x1429a6220
 namespace ns_init_BreakableFXManager_ActiveFXLock {
@@ -6044,7 +6030,6 @@ void InitGameSetting_fAttachedArrowAgeMax()
 }   // namespace ns_init_fAttachedArrowAgeMax
 
 // @f4 0x1429a6410
-namespace ns_init_bhkConvert_fBS2HkScaleSC_ExtraDataObjects {
 extern float fHk2BSScaleSC_ExtraDataObjects;
 extern float fBS2HkScaleSC_ExtraDataObjects;
 
@@ -6053,7 +6038,6 @@ void init_bhkConvert_fBS2HkScaleSC_ExtraDataObjects()
 {
     fBS2HkScaleSC_ExtraDataObjects = 1.0f / fHk2BSScaleSC_ExtraDataObjects;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ExtraDataObjects
 
 // @f4 0x1429a6430
 namespace ns_init_BreakableFXManager_fBreakableFXExpireTimeSec {
@@ -6250,13 +6234,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataOb
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataObjects
 
 // @f4 0x142b54510
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExtraDataObjects {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExtraDataObjects()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExtraDataObjects
 
 // @f4 0x142b54520
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraDataObjects {
@@ -6339,14 +6321,12 @@ void atexit_ExtraObjectBreakableNS_DestructionNodeNameSC() { BSFixedString_dtor(
 }   // namespace ns_atexit_ExtraObjectBreakableNS_DestructionNodeNameSC
 
 // @f4 0x142b545e0
-namespace ns_atexit_BreakableFXManager_LoadedBreakableFXMap {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BreakableFXManager_LoadedBreakableFXMap_at_8;
 void BSTScatterTableBase_dtor_BSMagicShaderParticles(void *object);
 
 void atexit_BreakableFXManager_LoadedBreakableFXMap() { BSTScatterTableBase_dtor_BSMagicShaderParticles(&BreakableFXManager_LoadedBreakableFXMap_at_8); }
-}   // namespace ns_atexit_BreakableFXManager_LoadedBreakableFXMap
 
 // @f4 0x142b545f0
 namespace ns_atexit_anonymous_namespace_TextPairParserFunc_operator_TokenTag {

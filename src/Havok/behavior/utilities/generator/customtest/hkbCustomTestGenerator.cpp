@@ -20,7 +20,6 @@
 #include "fields/hkbCustomTestGeneratorSimpleTypes.h"
 
 // @f4 0x141f49910
-namespace ns_hkbCustomTestGeneratorHiddenTypes_ctor {
 // Base constructor of the object.
 void hkbReferencePoseGenerator_ctor_2(ConstructedObject* object);
 
@@ -33,7 +32,6 @@ ConstructedObject* hkbCustomTestGeneratorHiddenTypes_ctor(ConstructedObject* obj
     object->vtable = &hkbCustomTestGeneratorHiddenTypes_vftable;
     return object;
 }
-}   // namespace ns_hkbCustomTestGeneratorHiddenTypes_ctor
 
 // @f4 0x141f49940
 namespace ns_hkbCustomTestGeneratorHiddenTypes_ctor_hkFinishLoadedObjectFlag {
@@ -211,7 +209,6 @@ void* hkbCustomTestGeneratorBoneTypes_ctor_hkFinishLoadedObjectFlag(Object* apAr
 }   // namespace ns_hkbCustomTestGeneratorBoneTypes_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f4b2b0
-namespace ns_hkbCustomTestGeneratorAnnotatedTypes_ctor {
 extern uint8_t hkbCustomTestGeneratorAnnotatedTypes_vftable[];
 extern void hkStringPtr_ctor(uint64_t);
 extern void hkStringPtr_ctor_2(uint64_t, uint64_t);
@@ -240,7 +237,6 @@ uint64_t * hkbCustomTestGeneratorAnnotatedTypes_ctor(uint64_t *self,int64_t gen)
   hkStringPtr_operator_assign((uint64_t)(self + 0xcc), (uint64_t)(gen + 0x660));
   return self;
 }
-}   // namespace ns_hkbCustomTestGeneratorAnnotatedTypes_ctor
 
 // @f4 0x141f4b480
 namespace ns_hkbCustomTestGenerator_ctor {
@@ -409,7 +405,6 @@ signed char* hkMemoryAllocator_bufAlloc_bool(hkMemoryAllocator* object, int& siz
 }   // namespace ns_hkMemoryAllocator_bufAlloc_bool
 
 // @f4 0x141f4b680
-namespace ns_hkArrayUtil_constructWithArray_hkbCustomTestGeneratorNestedTypesBase {
 void hkbCustomTestGeneratorNestedTypesBase_ctor(unsigned __int64, unsigned __int64);
 
 void hkArrayUtil_constructWithArray_hkbCustomTestGeneratorNestedTypesBase(unsigned __int64 apArg1, int apArg2, unsigned __int64 apArg3)
@@ -429,7 +424,6 @@ void hkArrayUtil_constructWithArray_hkbCustomTestGeneratorNestedTypesBase(unsign
         } while ((cur2) != 0);
     }
 }
-}   // namespace ns_hkArrayUtil_constructWithArray_hkbCustomTestGeneratorNestedTypesBase
 
 // @f4 0x141f4b6d0
 namespace ns_hkArrayUtil_constructWithArray_hkRefPtr_hkbCustomIdSelector {
@@ -961,7 +955,6 @@ hkbCustomTestGeneratorNestedTypesBase::hkbCustomTestGeneratorNestedTypesBase()
 }   // namespace ns_hkbCustomTestGeneratorNestedTypesBase_ctor_2
 
 // @f4 0x141f4bf80
-namespace ns_hkbCustomTestGeneratorSimpleTypes_ctor_2 {
 extern uint8_t hkbCustomTestGeneratorSimpleTypes_vftable[];
 extern void hkStringPtr_ctor(uint64_t);
 extern void hkbReferencePoseGenerator_ctor(void);
@@ -989,7 +982,6 @@ uint64_t * hkbCustomTestGeneratorSimpleTypes_ctor_2(uint64_t *self)
   *(uint64_t *)((int64_t)self + 0xf4) = 0;
   return self;
 }
-}   // namespace ns_hkbCustomTestGeneratorSimpleTypes_ctor_2
 
 // @f4 0x141f4c030
 namespace ns_hkArray_hkbCustomIdSelector_hkContainerHeapAllocator_dtor {
@@ -1444,7 +1436,6 @@ void hkbCustomTestGenerator_operator_new(unsigned long long value)
 }   // namespace ns_hkbCustomTestGenerator_operator_new
 
 // @f4 0x141f4cd70
-namespace ns_hkbCustomTestGenerator_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1458,10 +1449,8 @@ void hkbCustomTestGenerator_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbCustomTestGenerator_operator_delete
 
 // @f4 0x141f4cdc0
-namespace ns_hkbCustomTestGeneratorAnnotatedTypes_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1475,10 +1464,8 @@ void hkbCustomTestGeneratorAnnotatedTypes_operator_delete(GameObject* object, ui
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbCustomTestGeneratorAnnotatedTypes_operator_delete
 
 // @f4 0x141f4ce10
-namespace ns_hkbCustomTestGeneratorBoneTypes_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1492,10 +1479,8 @@ void hkbCustomTestGeneratorBoneTypes_operator_delete(GameObject* object, uint64_
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbCustomTestGeneratorBoneTypes_operator_delete
 
 // @f4 0x141f4ce60
-namespace ns_hkbCustomTestGeneratorComplexTypes_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1509,10 +1494,8 @@ void hkbCustomTestGeneratorComplexTypes_operator_delete(GameObject* object, uint
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbCustomTestGeneratorComplexTypes_operator_delete
 
 // @f4 0x141f4ceb0
-namespace ns_hkbCustomTestGeneratorHiddenTypes_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1526,10 +1509,8 @@ void hkbCustomTestGeneratorHiddenTypes_operator_delete(GameObject* object, uint6
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbCustomTestGeneratorHiddenTypes_operator_delete
 
 // @f4 0x141f4cf00
-namespace ns_hkbCustomTestGeneratorNestedTypes_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1543,10 +1524,8 @@ void hkbCustomTestGeneratorNestedTypes_operator_delete(GameObject* object, uint6
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbCustomTestGeneratorNestedTypes_operator_delete
 
 // @f4 0x141f4cf50
-namespace ns_hkbCustomTestGeneratorNestedTypesBase_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1560,10 +1539,8 @@ void hkbCustomTestGeneratorNestedTypesBase_operator_delete(GameObject* object, u
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbCustomTestGeneratorNestedTypesBase_operator_delete
 
 // @f4 0x141f4cfa0
-namespace ns_hkbCustomTestGeneratorSimpleTypes_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1577,7 +1554,6 @@ void hkbCustomTestGeneratorSimpleTypes_operator_delete(GameObject* object, uint6
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbCustomTestGeneratorSimpleTypes_operator_delete
 
 // @f4 0x141f4cff0
 namespace ns_hkArray_signed_char_hkContainerHeapAllocator_operator_assign {
@@ -2369,7 +2345,6 @@ void* hkbCustomTestGeneratorHiddenTypes_operator_assign(Object2* apArg1, Object*
 }   // namespace ns_hkbCustomTestGeneratorHiddenTypes_operator_assign
 
 // @f4 0x141f4ef30
-namespace ns_hkbCustomTestGeneratorSimpleTypes_operator_assign {
 extern void hkStringPtr_operator_assign(uint64_t, uint64_t);
 extern void hkbGenerator_operator_assign(void);
 
@@ -2411,10 +2386,8 @@ int64_t hkbCustomTestGeneratorSimpleTypes_operator_assign(int64_t argument1,int6
   *(uint8_t *)(argument1 + 0xfc) = *(uint8_t *)(argument2 + 0xfc);
   return argument1;
 }
-}   // namespace ns_hkbCustomTestGeneratorSimpleTypes_operator_assign
 
 // @f4 0x141f4f110
-namespace ns_hkbGenerator_operator_assign {
 extern void hkStringPtr_operator_assign(uint64_t, uint64_t);
 extern void hkbBindable_operator_assign(void);
 
@@ -2444,7 +2417,6 @@ int64_t hkbGenerator_operator_assign(int64_t argument1,int64_t argument2)
   *(uint8_t *)(argument1 + 0x83) = *(uint8_t *)(argument2 + 0x83);
   return argument1;
 }
-}   // namespace ns_hkbGenerator_operator_assign
 
 // @f4 0x141f4f1e0
 namespace ns_hkbNode_operator_assign {
@@ -3491,7 +3463,6 @@ void hkArray<hkRefPtr<hkbModifier>, hkContainerHeapAllocator>::clearAndDeallocat
 }   // namespace ns_hkArray_hkRefPtr_hkbModifier_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x141f4ffd0
-namespace ns_hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_copy {
 void hkbCustomTestGeneratorNestedTypesBase_operator_assign(unsigned __int64, unsigned __int64);
 
 void hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_copy(unsigned __int64 apArg1, unsigned __int64 apArg2, int apArg3)
@@ -3508,7 +3479,6 @@ void hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_copy(unsigned __int64 apA
         } while ((cur2) != 0);
     }
 }
-}   // namespace ns_hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_copy
 
 // @f4 0x141f50020
 namespace ns_hkArrayBase_hkRefPtr_hkbCustomIdSelector_copy {

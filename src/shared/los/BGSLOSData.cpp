@@ -234,7 +234,6 @@ void __fastcall BGSLOSData_SetQuadGridOffsetArray(void *a_this, unsigned short *
 }   // namespace ns_BGSLOSData_SetQuadGridOffsetArray
 
 // @f4 0x1407fd9a0
-namespace ns_BGSLOSData_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -255,7 +254,6 @@ void* BGSLOSData_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_BGSLOSData_scalar_deleting_dtor
 
 // @f4 0x1407fda50
 namespace ns_BitReader_ReadGolombCode {

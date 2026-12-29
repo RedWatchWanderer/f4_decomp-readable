@@ -55,7 +55,6 @@ void* CreateGuardedProperty(void* self, void* arg) {
 }   // namespace ns_NiLightDimmerController_CreateClone
 
 // @f4 0x141c3ca00
-namespace ns_NiLightDimmerController_LoadBinary {
 void NiFloatInterpController_LoadBinary();
 
 void NiLightDimmerController_LoadBinary(void)
@@ -63,10 +62,8 @@ void NiLightDimmerController_LoadBinary(void)
     NiFloatInterpController_LoadBinary();
     return;
 }
-}   // namespace ns_NiLightDimmerController_LoadBinary
 
 // @f4 0x141c3ca10
-namespace ns_NiLightDimmerController_LinkObject {
 void NiFloatInterpController_LinkObject();
 
 void NiLightDimmerController_LinkObject(void)
@@ -74,10 +71,8 @@ void NiLightDimmerController_LinkObject(void)
     NiFloatInterpController_LinkObject();
     return;
 }
-}   // namespace ns_NiLightDimmerController_LinkObject
 
 // @f4 0x141c3ca20
-namespace ns_NiLightDimmerController_RegisterStreamables {
 unsigned char NiFloatInterpController_RegisterStreamables();
 
 bool NiLightDimmerController_RegisterStreamables()
@@ -85,10 +80,8 @@ bool NiLightDimmerController_RegisterStreamables()
     unsigned char result = NiFloatInterpController_RegisterStreamables();
     return result != 0;
 }
-}   // namespace ns_NiLightDimmerController_RegisterStreamables
 
 // @f4 0x141c3ca40
-namespace ns_NiLightDimmerController_SaveBinary {
 void NiFloatInterpController_SaveBinary();
 
 void NiLightDimmerController_SaveBinary(void)
@@ -96,10 +89,8 @@ void NiLightDimmerController_SaveBinary(void)
     NiFloatInterpController_SaveBinary();
     return;
 }
-}   // namespace ns_NiLightDimmerController_SaveBinary
 
 // @f4 0x141c3ca50
-namespace ns_NiLightDimmerController_IsEqual {
 unsigned char NiFloatInterpController_IsEqual();
 
 bool NiLightDimmerController_IsEqual()
@@ -107,7 +98,6 @@ bool NiLightDimmerController_IsEqual()
     unsigned char result = NiFloatInterpController_IsEqual();
     return result != 0;
 }
-}   // namespace ns_NiLightDimmerController_IsEqual
 
 // @f4 0x141c3ca70
 namespace ns_NiLightDimmerController_CreateObject {
@@ -285,7 +275,6 @@ void NiLightDimmerController::GetTargetFloatValue(float& value) const
 }   // namespace ns_NiLightDimmerController_GetTargetFloatValue
 
 // @f4 0x141c3cca0
-namespace ns_CreateNS_NiLightDimmerController_Create {
 void NiLightDimmerController_CreateObject();
 
 void CreateNS_NiLightDimmerController_Create(void)
@@ -293,7 +282,6 @@ void CreateNS_NiLightDimmerController_Create(void)
     NiLightDimmerController_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiLightDimmerController_Create
 
 // @f4 0x141c3ccb0
 namespace ns_NiFloatInterpController_dtor {
@@ -398,7 +386,6 @@ const NiRTTI* NiLightDimmerController::GetRTTI() const
 }   // namespace ns_NiLightDimmerController_GetRTTI
 
 // @f4 0x142af18f0
-namespace ns_init_NiLightDimmerController_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiLightDimmerController_ms_RTTI;
@@ -410,4 +397,3 @@ void init_NiLightDimmerController_ms_RTTI()
 {
     NiRTTI_ctor(&NiLightDimmerController_ms_RTTI, "NiLightDimmerController", &NiFloatInterpController_ms_RTTI);
 }
-}   // namespace ns_init_NiLightDimmerController_ms_RTTI

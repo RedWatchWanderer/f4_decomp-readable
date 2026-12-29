@@ -109,7 +109,6 @@ void* getVtablehkbSenseHandleModifier()
 }   // namespace ns_getVtablehkbSenseHandleModifier
 
 // @f4 0x141de6f00
-namespace ns_hkbSenseHandleModifier_Range_dtor {
 // src: PC_PDB_2019 0x141de6f00
 
 void target(hkbClipTrigger* self) {
@@ -118,7 +117,6 @@ void target(hkbClipTrigger* self) {
     }
     self->m_pntr = nullptr;
 }
-}   // namespace ns_hkbSenseHandleModifier_Range_dtor
 
 // @f4 0x141de6f90
 namespace ns_hkbSenseHandleModifier_Range_operator_delete {
@@ -299,7 +297,6 @@ void init_hkbSenseHandleModifierRangeClass()
 }   // namespace ns_init_hkbSenseHandleModifierRangeClass
 
 // @f4 0x142aff1a0
-namespace ns_init_hkbSenseHandleModifierTypeInfo {
 extern const void* hkbSenseHandleModifierTypeInfo;
 extern const void* hkbSenseHandleModifierTypeInfo_m_scopedName;
 extern void (*hkbSenseHandleModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -322,4 +319,3 @@ void init_hkbSenseHandleModifierTypeInfo()
 	hkbSenseHandleModifierTypeInfo_m_vtable = pResult;
 	hkbSenseHandleModifierTypeInfo_m_size = 0xf0;
 }
-}   // namespace ns_init_hkbSenseHandleModifierTypeInfo

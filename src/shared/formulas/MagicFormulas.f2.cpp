@@ -23,7 +23,6 @@ int MagicFormulas::CalcWortcraftMagnitude(float magnitude, int skill)
 }   // namespace ns_MagicFormulas_CalcWortcraftMagnitude
 
 // @f4 0x140665f80
-namespace ns_MagicFormulas_CalcConstantEffectMagnitude {
 extern float fMagicCEEnchantMagOffset_uValue_str;
 extern float real_3f000000;
 extern float real_3f800000;
@@ -40,4 +39,3 @@ float MagicFormulas_CalcConstantEffectMagnitude(float a, float b)
         result = result - real_3f800000;
     return result;
 }
-}   // namespace ns_MagicFormulas_CalcConstantEffectMagnitude

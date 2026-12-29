@@ -944,7 +944,6 @@ bool CookingMenu_lambda_394636be_operator_call(uint32_t* key, uint64_t* value) {
 }   // namespace ns_CookingMenu_lambda_394636be_operator_call
 
 // @f4 0x140b12980
-namespace ns_CookingMenu_lambda_11b999de_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -955,7 +954,6 @@ bool CookingMenu_lambda_11b999de_operator_call(uint32_t* key, uint64_t* value) {
     }
     return false;
 }
-}   // namespace ns_CookingMenu_lambda_11b999de_operator_call
 
 // @f4 0x140b12a10
 namespace ns_CookingMenu_lambda_86aa905d_operator_call {
@@ -1990,7 +1988,6 @@ Registration* TMenuFactory_CookingMenu_g_pCookingMenuNameA_ctor(Registration* re
 }   // namespace ns_TMenuFactory_CookingMenu_g_pCookingMenuNameA_ctor
 
 // @f4 0x140b13c90
-namespace ns_TutorialEvent_ctor {
 void BSFixedString_ctor_2(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -2000,7 +1997,6 @@ char* TutorialEvent_ctor(char* self, void* arName, char* apAssocMsg)
     *reinterpret_cast<char**>((self + 0x8)) = apAssocMsg;
     return self;
 }
-}   // namespace ns_TutorialEvent_ctor
 
 // @f4 0x140b13cc0
 namespace ns_BSTArray_BGSConstructibleObject_BSTArrayHeapAllocator_dtor {
@@ -2824,7 +2820,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_CookingMenu(
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_CookingMenu
 
 // @f4 0x142a83440
-namespace ns_init_DEG_15_CookingMenu {
 extern float DEG_1_CookingMenu;
 extern float DEG_15_CookingMenu;
 
@@ -2833,7 +2828,6 @@ void init_DEG_15_CookingMenu()
 {
     DEG_15_CookingMenu = DEG_1_CookingMenu * 15.0f;
 }
-}   // namespace ns_init_DEG_15_CookingMenu
 
 // @f4 0x142a83460
 namespace ns_init_DEG_1_CookingMenu {

@@ -277,11 +277,9 @@ SettingT<INIPrefSettingCollection> bGamepadEnable_G("bGamepadEnable:General", tr
 }   // namespace ns_init_bGamepadEnable_G
 
 // @f4 0x142aed340
-namespace ns_init_bUseDebugGamepad {
 // src: PC_PDB_2019 0x142aed340: bUseDebugGamepad. One definition, two functions: its dynamic initializer 0x142aed340 and its atexit
 // destructor 0x142bfd770.
 SettingT<INISettingCollection> bUseDebugGamepad("bUseDebugGamepad:General", false);
-}   // namespace ns_init_bUseDebugGamepad
 
 // @f4 0x142aed3a0
 namespace ns_init_iGamepadLight_PipboyLightB {
@@ -291,11 +289,9 @@ SettingT<INISettingCollection> iGamepadLight_PipboyLightB("uiPipboyLightB:Gamepa
 }   // namespace ns_init_iGamepadLight_PipboyLightB
 
 // @f4 0x142aed400
-namespace ns_init_iGamepadLight_PipboyLightG {
 // src: PC_PDB_2019 0x142aed400: iGamepadLight_PipboyLightG. One definition, two functions: its dynamic initializer 0x142aed400 and its atexit
 // destructor 0x142bfd7f0.
 SettingT<INISettingCollection> iGamepadLight_PipboyLightG("uiPipboyLightG:GamepadLight", 255u);
-}   // namespace ns_init_iGamepadLight_PipboyLightG
 
 // @f4 0x142aed460
 namespace ns_init_iGamepadLight_PipboyLightR {
@@ -305,11 +301,9 @@ SettingT<INISettingCollection> iGamepadLight_PipboyLightR("uiPipboyLightR:Gamepa
 }   // namespace ns_init_iGamepadLight_PipboyLightR
 
 // @f4 0x142aed4c0
-namespace ns_init_iGamepadLight_PowerArmorB {
 // src: PC_PDB_2019 0x142aed4c0: iGamepadLight_PowerArmorB. One definition, two functions: its dynamic initializer 0x142aed4c0 and its atexit
 // destructor 0x142bfd870.
 SettingT<INISettingCollection> iGamepadLight_PowerArmorB("uiPowerArmorB:GamepadLight", 0u);
-}   // namespace ns_init_iGamepadLight_PowerArmorB
 
 // @f4 0x142aed520
 namespace ns_init_iGamepadLight_PowerArmorG {
@@ -319,11 +313,9 @@ SettingT<INISettingCollection> iGamepadLight_PowerArmorG("uiPowerArmorG:GamepadL
 }   // namespace ns_init_iGamepadLight_PowerArmorG
 
 // @f4 0x142aed580
-namespace ns_init_iGamepadLight_PowerArmorLightB {
 // src: PC_PDB_2019 0x142aed580: iGamepadLight_PowerArmorLightB. One definition, two functions: its dynamic initializer 0x142aed580 and its atexit
 // destructor 0x142bfd8f0.
 SettingT<INISettingCollection> iGamepadLight_PowerArmorLightB("uiPowerArmorLightB:GamepadLight", 255u);
-}   // namespace ns_init_iGamepadLight_PowerArmorLightB
 
 // @f4 0x142aed5e0
 namespace ns_init_iGamepadLight_PowerArmorLightG {
@@ -333,11 +325,9 @@ SettingT<INISettingCollection> iGamepadLight_PowerArmorLightG("uiPowerArmorLight
 }   // namespace ns_init_iGamepadLight_PowerArmorLightG
 
 // @f4 0x142aed640
-namespace ns_init_iGamepadLight_PowerArmorLightR {
 // src: PC_PDB_2019 0x142aed640: iGamepadLight_PowerArmorLightR. One definition, two functions: its dynamic initializer 0x142aed640 and its atexit
 // destructor 0x142bfd970.
 SettingT<INISettingCollection> iGamepadLight_PowerArmorLightR("uiPowerArmorLightR:GamepadLight", 255u);
-}   // namespace ns_init_iGamepadLight_PowerArmorLightR
 
 // @f4 0x142aed6a0
 namespace ns_init_iGamepadLight_PowerArmorR {
@@ -347,11 +337,9 @@ SettingT<INISettingCollection> iGamepadLight_PowerArmorR("uiPowerArmorR:GamepadL
 }   // namespace ns_init_iGamepadLight_PowerArmorR
 
 // @f4 0x142bfd730
-namespace ns_atexit_bGamepadEnable_G {
 // src: PC_PDB_2019 0x142aed2e0: bGamepadEnable_G. One definition, two functions: its dynamic initializer 0x142aed2e0 and its atexit
 // destructor 0x142bfd730.
 SettingT<INIPrefSettingCollection> bGamepadEnable_G("bGamepadEnable:General", true);
-}   // namespace ns_atexit_bGamepadEnable_G
 
 // @f4 0x142bfd770
 namespace ns_atexit_bUseDebugGamepad {
@@ -361,11 +349,9 @@ SettingT<INISettingCollection> bUseDebugGamepad("bUseDebugGamepad:General", fals
 }   // namespace ns_atexit_bUseDebugGamepad
 
 // @f4 0x142bfd7b0
-namespace ns_atexit_iGamepadLight_PipboyLightB {
 // src: PC_PDB_2019 0x142aed3a0: iGamepadLight_PipboyLightB. One definition, two functions: its dynamic initializer 0x142aed3a0 and its atexit
 // destructor 0x142bfd7b0.
 SettingT<INISettingCollection> iGamepadLight_PipboyLightB("uiPipboyLightB:GamepadLight", 0u);
-}   // namespace ns_atexit_iGamepadLight_PipboyLightB
 
 // @f4 0x142bfd7f0
 namespace ns_atexit_iGamepadLight_PipboyLightG {
@@ -375,11 +361,9 @@ SettingT<INISettingCollection> iGamepadLight_PipboyLightG("uiPipboyLightG:Gamepa
 }   // namespace ns_atexit_iGamepadLight_PipboyLightG
 
 // @f4 0x142bfd830
-namespace ns_atexit_iGamepadLight_PipboyLightR {
 // src: PC_PDB_2019 0x142aed460: iGamepadLight_PipboyLightR. One definition, two functions: its dynamic initializer 0x142aed460 and its atexit
 // destructor 0x142bfd830.
 SettingT<INISettingCollection> iGamepadLight_PipboyLightR("uiPipboyLightR:GamepadLight", 0u);
-}   // namespace ns_atexit_iGamepadLight_PipboyLightR
 
 // @f4 0x142bfd870
 namespace ns_atexit_iGamepadLight_PowerArmorB {
@@ -389,11 +373,9 @@ SettingT<INISettingCollection> iGamepadLight_PowerArmorB("uiPowerArmorB:GamepadL
 }   // namespace ns_atexit_iGamepadLight_PowerArmorB
 
 // @f4 0x142bfd8b0
-namespace ns_atexit_iGamepadLight_PowerArmorG {
 // src: PC_PDB_2019 0x142aed520: iGamepadLight_PowerArmorG. One definition, two functions: its dynamic initializer 0x142aed520 and its atexit
 // destructor 0x142bfd8b0.
 SettingT<INISettingCollection> iGamepadLight_PowerArmorG("uiPowerArmorG:GamepadLight", 173u);
-}   // namespace ns_atexit_iGamepadLight_PowerArmorG
 
 // @f4 0x142bfd8f0
 namespace ns_atexit_iGamepadLight_PowerArmorLightB {
@@ -403,11 +385,9 @@ SettingT<INISettingCollection> iGamepadLight_PowerArmorLightB("uiPowerArmorLight
 }   // namespace ns_atexit_iGamepadLight_PowerArmorLightB
 
 // @f4 0x142bfd930
-namespace ns_atexit_iGamepadLight_PowerArmorLightG {
 // src: PC_PDB_2019 0x142aed5e0: iGamepadLight_PowerArmorLightG. One definition, two functions: its dynamic initializer 0x142aed5e0 and its atexit
 // destructor 0x142bfd930.
 SettingT<INISettingCollection> iGamepadLight_PowerArmorLightG("uiPowerArmorLightG:GamepadLight", 255u);
-}   // namespace ns_atexit_iGamepadLight_PowerArmorLightG
 
 // @f4 0x142bfd970
 namespace ns_atexit_iGamepadLight_PowerArmorLightR {
@@ -417,8 +397,6 @@ SettingT<INISettingCollection> iGamepadLight_PowerArmorLightR("uiPowerArmorLight
 }   // namespace ns_atexit_iGamepadLight_PowerArmorLightR
 
 // @f4 0x142bfd9b0
-namespace ns_atexit_iGamepadLight_PowerArmorR {
 // src: PC_PDB_2019 0x142aed6a0: iGamepadLight_PowerArmorR. One definition, two functions: its dynamic initializer 0x142aed6a0 and its atexit
 // destructor 0x142bfd9b0.
 SettingT<INISettingCollection> iGamepadLight_PowerArmorR("uiPowerArmorR:GamepadLight", 255u);
-}   // namespace ns_atexit_iGamepadLight_PowerArmorR

@@ -73,8 +73,6 @@ int InitMovementHandlerAgentStairsHelperCreator() {
 }   // namespace ns_init_autoRegisterMovementHandlerAgentStairsHelper
 
 // @f4 0x142be5460
-namespace ns_atexit_fMinStairSpeedSC {
 // src: PC_PDB_2019 0x142aaf550: fMinStairSpeedSC. One definition, two functions: its dynamic initializer 0x142aaf550 and its atexit
 // destructor 0x142be5460.
 SettingT<INISettingCollection> fMinStairSpeedSC("fMinStairSpeed:Pathfinding", 80.0f);
-}   // namespace ns_atexit_fMinStairSpeedSC

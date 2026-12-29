@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x142937244
-namespace ns_eh_vector_constructor_iterator {
 void __stdcall __ArrayUnwind(void* ptr, size_t size, int count, void (__stdcall* pDtor)(void*));
 
 // src: reasoned name unknown; kept as the placeholder (the CRT's eh vector constructor iterator, __ehvec_ctor)
@@ -28,4 +27,3 @@ void __stdcall eh_vector_constructor_iterator(void* ptr, size_t size, int count,
             __ArrayUnwind(ptr, size, i, pDtor);
     }
 }
-}   // namespace ns_eh_vector_constructor_iterator

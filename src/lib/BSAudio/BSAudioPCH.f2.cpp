@@ -4,7 +4,6 @@
 #include <cmath>
 
 // @f4 0x142aebd40
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSAudioPCH {
 extern float real_3f758559;
 extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_BSAudioPCH;
@@ -16,10 +15,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSAudioPCH()
     float factor = real_3f800a31;
     ISQRT_ADDITIVE_CONSTANT_BSAudioPCH = factor / sqrtf(divisor);
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSAudioPCH
 
 // @f4 0x142aebd60
-namespace ns_init_ISQRT_FACTOR_BSAudioPCH {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -37,4 +34,3 @@ void init_ISQRT_FACTOR_BSAudioPCH()
 
     ISQRT_FACTOR_BSAudioPCH = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_BSAudioPCH

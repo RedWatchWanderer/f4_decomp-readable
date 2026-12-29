@@ -484,7 +484,6 @@ void hkbTransitionEffect::applySelfTransitionMode(const hkbContext& context, hkb
 }   // namespace ns_hkbTransitionEffect_applySelfTransitionMode
 
 // @f4 0x1419be0a0
-namespace ns_hkbTransitionEffect_getEventMode {
 int hkbTransitionEffect_getEventMode(int64_t self)
 {
   if (*(char *)&((fields::hkbTransitionEffect *)self)->m_eventMode_m_storage == '\0') {
@@ -492,7 +491,6 @@ int hkbTransitionEffect_getEventMode(int64_t self)
   }
   return (int)*(char *)&((fields::hkbTransitionEffect *)self)->m_eventMode_m_storage;
 }
-}   // namespace ns_hkbTransitionEffect_getEventMode
 
 // @f4 0x1419be4c0
 namespace ns_BindingInfo_prepare {

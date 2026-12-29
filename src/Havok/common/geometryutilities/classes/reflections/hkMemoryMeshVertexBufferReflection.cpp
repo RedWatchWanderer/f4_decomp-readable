@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 // @f4 0x141df0a30
-namespace ns_finishLoadedObjecthkMemoryMeshVertexBuffer {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkMemoryMeshVertexBuffer_ctor(void* apThis);
@@ -14,7 +13,6 @@ void finishLoadedObjecthkMemoryMeshVertexBuffer(void* apThis)
 	if (apThis)
 		hkMemoryMeshVertexBuffer_ctor(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkMemoryMeshVertexBuffer
 
 // @f4 0x141df0a50
 namespace ns_cleanupLoadedObjecthkMemoryMeshVertexBuffer {
@@ -53,7 +51,6 @@ void* getVtablehkMemoryMeshVertexBuffer()
 }   // namespace ns_getVtablehkMemoryMeshVertexBuffer
 
 // @f4 0x142b062f0
-namespace ns_init_hkMemoryMeshVertexBufferClass {
 extern unsigned char hkMemoryMeshVertexBuffer_Members[];
 extern unsigned char hkMeshVertexBufferClass[];
 extern unsigned char hkMemoryMeshVertexBufferClass[];
@@ -64,10 +61,8 @@ void init_hkMemoryMeshVertexBufferClass()
 {
     hkClass_ctor(hkMemoryMeshVertexBufferClass, "hkMemoryMeshVertexBuffer", hkMeshVertexBufferClass, 440, 0, 0, 0, 0, hkMemoryMeshVertexBuffer_Members, 8, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkMemoryMeshVertexBufferClass
 
 // @f4 0x142b06360
-namespace ns_init_hkMemoryMeshVertexBufferTypeInfo {
 extern const char* hkMemoryMeshVertexBufferTypeInfo;
 extern const char* hkMemoryMeshVertexBufferTypeInfo_m_scopedName;
 extern void* hkMemoryMeshVertexBufferTypeInfo_m_finishLoadedObjectFunction;
@@ -88,4 +83,3 @@ void init_hkMemoryMeshVertexBufferTypeInfo()
 	hkMemoryMeshVertexBufferTypeInfo_m_vtable = pType;
 	hkMemoryMeshVertexBufferTypeInfo_m_size = 0x1b8;
 }
-}   // namespace ns_init_hkMemoryMeshVertexBufferTypeInfo

@@ -11,7 +11,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x142612380
-namespace ns_bnet_VCCS_Fulfillment_Entitlement_scalar_deleting_dtor {
 void bnet_VCCS_Fulfillment_Entitlement_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -24,7 +23,6 @@ void* bnet_VCCS_Fulfillment_Entitlement_scalar_deleting_dtor(void* apArg1, int a
     }
     return apArg1;
 }
-}   // namespace ns_bnet_VCCS_Fulfillment_Entitlement_scalar_deleting_dtor
 
 // @f4 0x142612800
 namespace ns_bnet_VCCS_Fulfillment_StatusStringToEnum {

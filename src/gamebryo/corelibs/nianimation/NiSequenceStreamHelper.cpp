@@ -7,7 +7,6 @@
 #include "shared/ConstructedObject.h"
 
 // @f4 0x141c46230
-namespace ns_NiSequenceStreamHelper_LoadBinary {
 void NiObjectNET_LoadBinary();
 
 void NiSequenceStreamHelper_LoadBinary(void)
@@ -15,10 +14,8 @@ void NiSequenceStreamHelper_LoadBinary(void)
     NiObjectNET_LoadBinary();
     return;
 }
-}   // namespace ns_NiSequenceStreamHelper_LoadBinary
 
 // @f4 0x141c46240
-namespace ns_NiSequenceStreamHelper_LinkObject {
 void NiObjectNET_LinkObject();
 
 void NiSequenceStreamHelper_LinkObject(void)
@@ -26,10 +23,8 @@ void NiSequenceStreamHelper_LinkObject(void)
     NiObjectNET_LinkObject();
     return;
 }
-}   // namespace ns_NiSequenceStreamHelper_LinkObject
 
 // @f4 0x141c46250
-namespace ns_NiSequenceStreamHelper_RegisterStreamables {
 void NiObjectNET_RegisterStreamables();
 
 void NiSequenceStreamHelper_RegisterStreamables(void)
@@ -37,10 +32,8 @@ void NiSequenceStreamHelper_RegisterStreamables(void)
     NiObjectNET_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiSequenceStreamHelper_RegisterStreamables
 
 // @f4 0x141c46260
-namespace ns_NiSequenceStreamHelper_SaveBinary {
 void NiObjectNET_SaveBinary();
 
 void NiSequenceStreamHelper_SaveBinary(void)
@@ -48,10 +41,8 @@ void NiSequenceStreamHelper_SaveBinary(void)
     NiObjectNET_SaveBinary();
     return;
 }
-}   // namespace ns_NiSequenceStreamHelper_SaveBinary
 
 // @f4 0x141c46270
-namespace ns_NiSequenceStreamHelper_IsEqual {
 void NiObjectNET_IsEqual();
 
 void NiSequenceStreamHelper_IsEqual(void)
@@ -59,7 +50,6 @@ void NiSequenceStreamHelper_IsEqual(void)
     NiObjectNET_IsEqual();
     return;
 }
-}   // namespace ns_NiSequenceStreamHelper_IsEqual
 
 // @f4 0x141c46280
 namespace ns_NiSequenceStreamHelper_CreateObject {
@@ -109,7 +99,6 @@ void* Create_NiSequenceStreamHelper()
 }   // namespace ns_NiSequenceStreamHelper_CreateObject
 
 // @f4 0x141c46330
-namespace ns_CreateNS_NiSequenceStreamHelper_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiSequenceStreamHelper_CreateObject();
 
@@ -118,10 +107,8 @@ void CreateNS_NiSequenceStreamHelper_Create(void)
     NiSequenceStreamHelper_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiSequenceStreamHelper_Create
 
 // @f4 0x141c46340
-namespace ns_NiSequenceStreamHelper_ctor {
 // Base constructor of the object.
 void NiObjectNET_ctor(ConstructedObject* object);
 
@@ -134,10 +121,8 @@ ConstructedObject* NiSequenceStreamHelper_ctor(ConstructedObject* object)
     object->vtable = &NiSequenceStreamHelper_vftable;
     return object;
 }
-}   // namespace ns_NiSequenceStreamHelper_ctor
 
 // @f4 0x141c46380
-namespace ns_NiSequenceStreamHelper_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -157,7 +142,6 @@ void* NiSequenceStreamHelper_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiSequenceStreamHelper_scalar_deleting_dtor
 
 // @f4 0x141c463e0
 namespace ns_NiSequenceStreamHelper_GetRTTI {
@@ -177,7 +161,6 @@ const NiRTTI* NiSequenceStreamHelper::GetRTTI() const
 }   // namespace ns_NiSequenceStreamHelper_GetRTTI
 
 // @f4 0x142af1cd0
-namespace ns_init_NiSequenceStreamHelper_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiSequenceStreamHelper_ms_RTTI;
@@ -189,4 +172,3 @@ void init_NiSequenceStreamHelper_ms_RTTI()
 {
     NiRTTI_ctor(&NiSequenceStreamHelper_ms_RTTI, "NiSequenceStreamHelper", &NiObjectNET_ms_RTTI);
 }
-}   // namespace ns_init_NiSequenceStreamHelper_ms_RTTI

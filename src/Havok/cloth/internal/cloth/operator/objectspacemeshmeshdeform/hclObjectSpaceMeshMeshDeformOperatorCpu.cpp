@@ -221,14 +221,12 @@ hkBool hclObjectSpaceMeshMeshDeformOperator::spuSupported(const ItemTable& table
 }   // namespace ns_hclObjectSpaceMeshMeshDeformOperator_spuSupported
 
 // @f4 0x141f88540
-namespace ns_hclObjectSpaceMeshMeshDeformOperator_getTransformSetUsage {
 class hclObjectSpaceMeshMeshDeformOperator;
 
 // src: RTTI (slot 8 of hclObjectSpaceMeshMeshDeformOperator's vtable, shared with 4 other vtables); the function's name is not known. It does nothing (an empty virtual function).
 void hclObjectSpaceMeshMeshDeformOperator_getTransformSetUsage(hclObjectSpaceMeshMeshDeformOperator* object)
 {
 }
-}   // namespace ns_hclObjectSpaceMeshMeshDeformOperator_getTransformSetUsage
 
 // @f4 0x141f88550
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -411,7 +409,6 @@ void hclObjectSpaceMeshMeshDeformOperator::_calculateTriangleTransform(const hkV
 
 // @f4 0x141f88920
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_calculateTriangleTransform_MethodIGNORE_hclObjectSpaceMeshMeshDeformOperatorCpu {
 // twin propagate: copied from matched 0x141f7f4f0 (byte-identical normalised body), references renamed positionally
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -441,7 +438,6 @@ void calculateTriangleTransform_MethodIGNORE_hclObjectSpaceMeshMeshDeformOperato
 
     matrixOut.set(t);
 }
-}   // namespace ns_calculateTriangleTransform_MethodIGNORE_hclObjectSpaceMeshMeshDeformOperatorCpu
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141f88a10

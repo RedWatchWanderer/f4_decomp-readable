@@ -659,7 +659,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_UsageMap
 
 // @f4 0x142ae9f00
-namespace ns_init_hkxVertexAnimationClass {
 extern unsigned char hkxVertexAnimationClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkxVertexAnimationClass[];
@@ -670,7 +669,6 @@ void init_hkxVertexAnimationClass()
 {
     hkClass_ctor(hkxVertexAnimationClass, "hkxVertexAnimation", hkReferencedObjectClass_2, 192, 0, 0, 0, 0, hkxVertexAnimationClass_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkxVertexAnimationClass
 
 // @f4 0x142ae9f70
 namespace ns_init_hkxVertexAnimationTypeInfo {

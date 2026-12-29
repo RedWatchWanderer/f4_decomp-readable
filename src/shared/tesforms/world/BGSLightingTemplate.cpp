@@ -183,12 +183,10 @@ void BGSLightingTemplate_SetDataDirectionalXY_Object::BGSLightingTemplate_SetDat
 }   // namespace ns_BGSLightingTemplate_SetDataDirectionalXY
 
 // @f4 0x140378d70
-namespace ns_BGSLightingTemplate_GetDataDirectionalZ {
 uint32_t BGSLightingTemplate_GetDataDirectionalZ(const unsigned char* object)
 {
     return *reinterpret_cast<const uint32_t*>(object + 0x38);
 }
-}   // namespace ns_BGSLightingTemplate_GetDataDirectionalZ
 
 // @f4 0x140378d80
 namespace ns_BGSLightingTemplate_SetDataDirectionalZ {
@@ -474,12 +472,10 @@ void BGSLightingTemplate_SetDataFogHighFar(Obj* self, int v) { self->m_value = v
 }   // namespace ns_BGSLightingTemplate_SetDataFogHighFar
 
 // @f4 0x140378fc0
-namespace ns_BGSLightingTemplate_GetDataFogNearColorScale {
 float BGSLightingTemplate_GetDataFogNearColorScale(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   return *reinterpret_cast<const float *>(bytes + 0x90);
 }
-}   // namespace ns_BGSLightingTemplate_GetDataFogNearColorScale
 
 // @f4 0x140378fd0
 namespace ns_BGSLightingTemplate_GetDataFogFarColorScale {
@@ -490,12 +486,10 @@ float BGSLightingTemplate_GetDataFogFarColorScale(const void* self)
 }   // namespace ns_BGSLightingTemplate_GetDataFogFarColorScale
 
 // @f4 0x140378fe0
-namespace ns_BGSLightingTemplate_GetDataFogHighNearColorScale {
 float BGSLightingTemplate_GetDataFogHighNearColorScale(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x98);
 }
-}   // namespace ns_BGSLightingTemplate_GetDataFogHighNearColorScale
 
 // @f4 0x140378ff0
 namespace ns_BGSLightingTemplate_GetDataFogHighFarColorScale {
@@ -507,12 +501,10 @@ float BGSLightingTemplate_GetDataFogHighFarColorScale(const void* record)
 }   // namespace ns_BGSLightingTemplate_GetDataFogHighFarColorScale
 
 // @f4 0x140379000
-namespace ns_BGSLightingTemplate_SetDataFogNearColorScale {
 void BGSLightingTemplate_SetDataFogNearColorScale(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x90) = value;
 }
-}   // namespace ns_BGSLightingTemplate_SetDataFogNearColorScale
 
 // @f4 0x140379010
 namespace ns_BGSLightingTemplate_SetDataFogFarColorScale {
@@ -523,12 +515,10 @@ void BGSLightingTemplate_SetDataFogFarColorScale(void* self, float value)
 }   // namespace ns_BGSLightingTemplate_SetDataFogFarColorScale
 
 // @f4 0x140379020
-namespace ns_BGSLightingTemplate_SetDataFogHighNearColorScale {
 void BGSLightingTemplate_SetDataFogHighNearColorScale(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x98) = value;
 }
-}   // namespace ns_BGSLightingTemplate_SetDataFogHighNearColorScale
 
 // @f4 0x140379030
 namespace ns_BGSLightingTemplate_SetDataFogHighFarColorScale {
@@ -666,12 +656,10 @@ void BGSLightingTemplate_SetDataFogHeightMid(Self* self, float value)
 }   // namespace ns_BGSLightingTemplate_SetDataFogHeightMid
 
 // @f4 0x1403790a0
-namespace ns_BGSLightingTemplate_GetDataFogHeightRange {
 float BGSLightingTemplate_GetDataFogHeightRange(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x80);
 }
-}   // namespace ns_BGSLightingTemplate_GetDataFogHeightRange
 
 // @f4 0x1403790b0
 namespace ns_BGSLightingTemplate_SetDataFogHeightRange {
@@ -682,12 +670,10 @@ void BGSLightingTemplate_SetDataFogHeightRange(void* self, float value)
 }   // namespace ns_BGSLightingTemplate_SetDataFogHeightRange
 
 // @f4 0x1403790c0
-namespace ns_BGSLightingTemplate_GetDataFogFarHeightMid {
 float BGSLightingTemplate_GetDataFogFarHeightMid(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xa0);
 }
-}   // namespace ns_BGSLightingTemplate_GetDataFogFarHeightMid
 
 // @f4 0x1403790d0
 namespace ns_BGSLightingTemplate_SetDataFogFarHeightMid {
@@ -698,12 +684,10 @@ void BGSLightingTemplate_SetDataFogFarHeightMid(void* self, float value)
 }   // namespace ns_BGSLightingTemplate_SetDataFogFarHeightMid
 
 // @f4 0x1403790e0
-namespace ns_BGSLightingTemplate_GetDataFogFarHeightRange {
 float BGSLightingTemplate_GetDataFogFarHeightRange(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xa4);
 }
-}   // namespace ns_BGSLightingTemplate_GetDataFogFarHeightRange
 
 // @f4 0x1403790f0
 namespace ns_BGSLightingTemplate_SetDataFogFarHeightRange {
@@ -782,14 +766,12 @@ void BGSLightingTemplate_SetDataFogClamp(Self* self, float value)
 }   // namespace ns_BGSLightingTemplate_SetDataFogClamp
 
 // @f4 0x140379140
-namespace ns_BGSLightingTemplate_GetDataFogHighDensityScale {
 float BGSLightingTemplate_GetDataFogHighDensityScale(const void* lightingTemplate)
 {
     const char* data = static_cast<const char*>(lightingTemplate);
     const float* fogHighDensityScale = reinterpret_cast<const float*>(data + 0x8C);
     return *fogHighDensityScale;
 }
-}   // namespace ns_BGSLightingTemplate_GetDataFogHighDensityScale
 
 // @f4 0x140379150
 namespace ns_BGSLightingTemplate_SetDataFogHighDensityScale {
@@ -901,12 +883,10 @@ uint32_t Object::BGSLightingTemplate_GetDataDirectionalAmbientColor(int32_t inde
 }   // namespace ns_BGSLightingTemplate_GetDataDirectionalAmbientColor
 
 // @f4 0x1403791e0
-namespace ns_BGSLightingTemplate_GetDataAmbientFresnel {
 float BGSLightingTemplate_GetDataAmbientFresnel(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xd4);
 }
-}   // namespace ns_BGSLightingTemplate_GetDataAmbientFresnel
 
 // @f4 0x1403794c0
 namespace ns_BGSLightingTemplate_InitItemImpl {
@@ -1256,7 +1236,6 @@ void* ConcreteFormFactory_BGSLightingTemplate_112_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_BGSLightingTemplate_112_GetFormName
 
 // @f4 0x1403798f0
-namespace ns_ConcreteObjectFormFactory_BGSLightingTemplate_112_87_7_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -1265,7 +1244,6 @@ OBJECT_CATEGORY_TYPE GetBGSLightingTemplateFactoryObjectCategory(const IFormFact
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x7);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSLightingTemplate_112_87_7_GetObjectCategory
 
 // @f4 0x140379900
 namespace ns_ConcreteObjectFormFactory_BGSLightingTemplate_112_87_7_GetObjectName {
@@ -1318,7 +1296,6 @@ float BGSDirectionalAmbientLightingColors_QFresnel(Self* self)
 }   // namespace ns_BGSDirectionalAmbientLightingColors_QFresnel
 
 // @f4 0x1429caca0
-namespace ns_init_sLightingTemplateFactory {
 extern void* sLightingTemplateFactory;
 extern void* ConcreteObjectFormFactory_BGSLightingTemplate_112_87_7_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -1331,4 +1308,3 @@ void init_sLightingTemplateFactory()
 	sLightingTemplateFactory = ConcreteObjectFormFactory_BGSLightingTemplate_112_87_7_vftable;
 	atexit_atonexit(atexit_sLightingTemplateFactory);
 }
-}   // namespace ns_init_sLightingTemplateFactory

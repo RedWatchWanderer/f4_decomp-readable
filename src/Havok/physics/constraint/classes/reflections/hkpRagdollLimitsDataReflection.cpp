@@ -2,21 +2,16 @@
 #include "f4_common.h"
 
 // @f4 0x141df2f90
-namespace ns_finishLoadedObjecthkpRagdollLimitsDataAtoms {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkpRagdollLimitsDataAtoms() {
 }
-}   // namespace ns_finishLoadedObjecthkpRagdollLimitsDataAtoms
 
 // @f4 0x141df2fa0
-namespace ns_cleanupLoadedObjecthkpRagdollLimitsDataAtoms {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpRagdollLimitsDataAtoms() {
 }
-}   // namespace ns_cleanupLoadedObjecthkpRagdollLimitsDataAtoms
 
 // @f4 0x141df2fb0
-namespace ns_finishLoadedObjecthkpRagdollLimitsData {
 extern uint8_t hkpRagdollLimitsData_vftable[];
 extern void hkpRagdollLimitsData_setConeLimitStabilization(uint64_t, uint8_t);
 extern void hkpConstraintData_ctor(void);
@@ -32,7 +27,6 @@ void finishLoadedObjecthkpRagdollLimitsData(uint64_t *p,int finishing)
   }
   return;
 }
-}   // namespace ns_finishLoadedObjecthkpRagdollLimitsData
 
 // @f4 0x141df3000
 namespace ns_cleanupLoadedObjecthkpRagdollLimitsData {
@@ -84,7 +78,6 @@ void* getVtablehkpRagdollLimitsData()
 }   // namespace ns_getVtablehkpRagdollLimitsData
 
 // @f4 0x142b09260
-namespace ns_init_hkpRagdollLimitsDataAtomsClass {
 extern char hkpRagdollLimitsDataAtomsClass[];
 extern char str_hkpRagdollLimitsDataAtoms[];
 extern char hkpRagdollLimitsDataAtomsEnums[];
@@ -95,10 +88,8 @@ void init_hkpRagdollLimitsDataAtomsClass()
 {
 	hkClass_ctor(hkpRagdollLimitsDataAtomsClass, str_hkpRagdollLimitsDataAtoms, 0, 0xd0, 0, 0, hkpRagdollLimitsDataAtomsEnums, 1, hkpRagdollLimitsData_AtomsClass_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpRagdollLimitsDataAtomsClass
 
 // @f4 0x142b092d0
-namespace ns_init_hkpRagdollLimitsDataClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -119,7 +110,6 @@ void init_hkpRagdollLimitsDataClass()
     hkClass_ctor(&hkpRagdollLimitsDataClass, "hkpRagdollLimitsData", &hkpConstraintDataClass,
                   0xf0, 0, 0, 0, 0, &hkpRagdollLimitsDataClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpRagdollLimitsDataClass
 
 // @f4 0x142b09340
 namespace ns_init_hkpRagdollLimitsDataTypeInfo {

@@ -29,15 +29,12 @@ extern "C" void Scaleform_GFx_TimelineDef_Frame_DestroyTags(Cls* self)
 }   // namespace ns_Scaleform_GFx_TimelineDef_Frame_DestroyTags
 
 // @f4 0x14239d890
-namespace ns_Scaleform_GFx_CharacterDef_Display {
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_CharacterDef_Display()
 {
 }
-}   // namespace ns_Scaleform_GFx_CharacterDef_Display
 
 // @f4 0x142b31a40
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_CharacterDef {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -48,4 +45,3 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_CharacterDef

@@ -3,7 +3,6 @@
 #include <cstdint>
 
 // @f4 0x141de86e0
-namespace ns_finishLoadedObjecthkbTransformVectorModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbTransformVectorModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +12,6 @@ void finishLoadedObjecthkbTransformVectorModifier(void* apThis)
 	if (apThis)
 		hkbTransformVectorModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbTransformVectorModifier
 
 // @f4 0x141de8700
 namespace ns_cleanupLoadedObjecthkbTransformVectorModifier {
@@ -65,7 +63,6 @@ void* getVtablehkbTransformVectorModifier()
 }   // namespace ns_getVtablehkbTransformVectorModifier
 
 // @f4 0x142b002b0
-namespace ns_init_hkbTransformVectorModifierClass {
 extern const char hkbTransformVectorModifier_Default[];
 extern unsigned char hkbTransformVectorModifierClass_Members[];
 extern unsigned char hkbModifierClass[];
@@ -77,10 +74,8 @@ void init_hkbTransformVectorModifierClass()
 {
     hkClass_ctor(hkbTransformVectorModifierClass, "hkbTransformVectorModifier", hkbModifierClass, 176, 0, 0, 0, 0, hkbTransformVectorModifierClass_Members, 8, hkbTransformVectorModifier_Default, 0, 0, 0);
 }
-}   // namespace ns_init_hkbTransformVectorModifierClass
 
 // @f4 0x142b00320
-namespace ns_init_hkbTransformVectorModifierTypeInfo {
 extern const void* hkbTransformVectorModifierTypeInfo;
 extern const void* hkbTransformVectorModifierTypeInfo_m_scopedName;
 extern void (*hkbTransformVectorModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -103,4 +98,3 @@ void init_hkbTransformVectorModifierTypeInfo()
 	hkbTransformVectorModifierTypeInfo_m_vtable = pResult;
 	hkbTransformVectorModifierTypeInfo_m_size = 0xb0;
 }
-}   // namespace ns_init_hkbTransformVectorModifierTypeInfo

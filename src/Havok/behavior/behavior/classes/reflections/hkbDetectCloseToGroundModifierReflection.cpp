@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x141de19f0
-namespace ns_finishLoadedObjecthkbDetectCloseToGroundModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbDetectCloseToGroundModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +12,6 @@ void finishLoadedObjecthkbDetectCloseToGroundModifier(void* apThis)
 	if (apThis)
 		hkbDetectCloseToGroundModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbDetectCloseToGroundModifier
 
 // @f4 0x141de1a10
 namespace ns_cleanupLoadedObjecthkbDetectCloseToGroundModifier {
@@ -61,7 +59,6 @@ void* getDefaulthkbDetectCloseToGroundModifierName()
 }   // namespace ns_getVtablehkbDetectCloseToGroundModifier
 
 // @f4 0x142afb320
-namespace ns_init_hkbDetectCloseToGroundModifierClass {
 extern unsigned char hkbDetectCloseToGroundModifier_Members[];
 extern unsigned char hkbDetectCloseToGroundModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -73,10 +70,8 @@ void init_hkbDetectCloseToGroundModifierClass()
 {
     hkClass_ctor(hkbDetectCloseToGroundModifierClass, "hkbDetectCloseToGroundModifier", hkbModifierClass, 128, 0, 0, 0, 0, hkbDetectCloseToGroundModifier_Members, 7, hkbDetectCloseToGroundModifier_Default, 0, 0, 2);
 }
-}   // namespace ns_init_hkbDetectCloseToGroundModifierClass
 
 // @f4 0x142afb390
-namespace ns_init_hkbDetectCloseToGroundModifierTypeInfo {
 extern const void* hkbDetectCloseToGroundModifierTypeInfo;
 extern const void* hkbDetectCloseToGroundModifierTypeInfo_m_scopedName;
 extern void (*hkbDetectCloseToGroundModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -99,4 +94,3 @@ void init_hkbDetectCloseToGroundModifierTypeInfo()
 	hkbDetectCloseToGroundModifierTypeInfo_m_vtable = pResult;
 	hkbDetectCloseToGroundModifierTypeInfo_m_size = 0x80;
 }
-}   // namespace ns_init_hkbDetectCloseToGroundModifierTypeInfo

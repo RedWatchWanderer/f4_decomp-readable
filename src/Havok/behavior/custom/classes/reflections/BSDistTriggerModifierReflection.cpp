@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x141df1170
-namespace ns_finishLoadedObjectBSDistTriggerModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSDistTriggerModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +12,6 @@ void finishLoadedObjectBSDistTriggerModifier(void* apThis)
 	if (apThis)
 		BSDistTriggerModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSDistTriggerModifier
 
 // @f4 0x141df1190
 namespace ns_cleanupLoadedObjectBSDistTriggerModifier {
@@ -52,7 +50,6 @@ void* getVtableBSDistTriggerModifier()
 }   // namespace ns_getVtableBSDistTriggerModifier
 
 // @f4 0x142b06dc0
-namespace ns_init_BSDistTriggerModifierClass {
 extern unsigned char BSDistTriggerModifierClass_Members[];
 extern unsigned char BSDistTriggerModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -64,10 +61,8 @@ void init_BSDistTriggerModifierClass()
 {
     hkClass_ctor(BSDistTriggerModifierClass, "BSDistTriggerModifier", hkbModifierClass, 144, 0, 0, 0, 0, BSDistTriggerModifierClass_Members, 4, BSDistTriggerModifier_Default, 0, 0, 1);
 }
-}   // namespace ns_init_BSDistTriggerModifierClass
 
 // @f4 0x142b06e30
-namespace ns_init_BSDistTriggerModifierTypeInfo {
 extern const void* BSDistTriggerModifierTypeInfo;
 extern const void* BSDistTriggerModifierTypeInfo_m_scopedName;
 extern void (*BSDistTriggerModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -90,4 +85,3 @@ void init_BSDistTriggerModifierTypeInfo()
 	BSDistTriggerModifierTypeInfo_m_vtable = pResult;
 	BSDistTriggerModifierTypeInfo_m_size = 0x90;
 }
-}   // namespace ns_init_BSDistTriggerModifierTypeInfo

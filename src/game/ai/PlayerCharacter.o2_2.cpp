@@ -2670,12 +2670,10 @@ void BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_DestructItems()
 }   // namespace ns_BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140ee24b0
-namespace ns_BSTArray_DestructItems_FirstThirdPersonSwitch {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_FirstThirdPersonSwitch()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_FirstThirdPersonSwitch
 
 // @f4 0x140ee24c0
 namespace ns_BSTArray_DestructItems_FusionCoreConsumed {
@@ -2926,12 +2924,10 @@ void BSTArray_DestructItems_ImageSpaceModifierInstanceForm()
 }   // namespace ns_BSTArray_DestructItems_ImageSpaceModifierInstanceForm
 
 // @f4 0x140ee26b0
-namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_DestructItems
 
 // @f4 0x140ee26c0
 namespace ns_BSTArray_TESImageSpaceModifier_BSTArrayHeapAllocator_DestructItems {
@@ -12782,14 +12778,12 @@ void* PlayerControls_QMoveInputVec(UnkObject* self) {
 }   // namespace ns_PlayerControls_QMoveInputVec
 
 // @f4 0x140eed9f0
-namespace ns_BSAnimationGraphManager_QNumGraphs {
 // Reads the 32-bit value held at offset 0x50 of the object.
 int BSAnimationGraphManager_QNumGraphs(void* object)
 {
     char* bytes = static_cast<char*>(object);
     return *reinterpret_cast<int*>(bytes + 0x50);
 }
-}   // namespace ns_BSAnimationGraphManager_QNumGraphs
 
 // @f4 0x140eeda00
 namespace ns_OtherEventEnabledEvent_QOldOtherEventFlag {

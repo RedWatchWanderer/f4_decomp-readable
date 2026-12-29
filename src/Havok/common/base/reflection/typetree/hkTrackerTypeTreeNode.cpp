@@ -155,7 +155,6 @@ Object* hkTrackerTypeTreeNode_ctor(Object* apArg1, int apArg2)
 }   // namespace ns_hkTrackerTypeTreeNode_ctor
 
 // @f4 0x141ab9ff0
-namespace ns_hkTrackerTypeTreeNode_dumpType_2 {
 extern void hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkTrackerTypeTreeNode_dumpType(void);
 
@@ -168,7 +167,6 @@ void hkTrackerTypeTreeNode_dumpType_2(int64_t node,uint64_t stream)
   hkTrackerTypeTreeNode_dumpType();
   return;
 }
-}   // namespace ns_hkTrackerTypeTreeNode_dumpType_2
 
 // @f4 0x141aba010
 namespace ns_hkSubString_empty {

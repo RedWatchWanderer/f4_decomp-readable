@@ -85,12 +85,10 @@ extern "C" void NavMeshInfo_SetNavMesh(TargetStruct* self, DataStruct* data)
 }   // namespace ns_NavMeshInfo_SetNavMesh
 
 // @f4 0x14074cd70
-namespace ns_NavMeshInfo_SetAltered {
 // Does nothing (an empty override or callback).
 void NavMeshInfo_SetAltered()
 {
 }
-}   // namespace ns_NavMeshInfo_SetAltered
 
 // @f4 0x14074d070
 namespace ns_NavMeshInfo_lambda_019986e9_operator_call {
@@ -107,7 +105,6 @@ bool NavMeshInfo_lambda_019986e9_operator_call(uint32_t* key, uint64_t* value) {
 }   // namespace ns_NavMeshInfo_lambda_019986e9_operator_call
 
 // @f4 0x14074d0f0
-namespace ns_NavMeshInfo_lambda_050480f9_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -118,7 +115,6 @@ bool NavMeshInfo_lambda_050480f9_operator_call(uint32_t* key, uint64_t* value) {
     }
     return false;
 }
-}   // namespace ns_NavMeshInfo_lambda_050480f9_operator_call
 
 // @f4 0x14074d180
 namespace ns_NavMeshInfo_lambda_862a1e8d_operator_call {
@@ -134,7 +130,6 @@ bool NavMeshInfo_lambda_862a1e8d_operator_call(void*, void** handle)
 }   // namespace ns_NavMeshInfo_lambda_862a1e8d_operator_call
 
 // @f4 0x14074d1a0
-namespace ns_NavMeshInfo_lambda_862a1e8d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -145,7 +140,6 @@ bool NavMeshInfo_lambda_862a1e8d_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_NavMeshInfo_lambda_862a1e8d_helper_func_cdecl
 
 // @f4 0x14074d230
 namespace ns_NavMeshInfo_lambda_af45bc5b_operator_call {
@@ -223,7 +217,6 @@ int Array::AddUnique_BSPathingDoor(void** item)
 }   // namespace ns_AddUnique_BSPathingDoor
 
 // @f4 0x14074d3f0
-namespace ns_Find_BSTSmartPointer_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor {
 int32_t Find_BSTSmartPointer_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -237,7 +230,6 @@ int32_t Find_BSTSmartPointer_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_Arra
     }
     return idx;
 }
-}   // namespace ns_Find_BSTSmartPointer_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor
 
 // @f4 0x14074d440
 namespace ns_Find_BSTSmartPointer_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
@@ -464,7 +456,6 @@ bool BSTArray_unsigned_int_BSScrapArrayAllocator_Insert(ScrapArray* array, uint3
 }   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_Insert_NavMeshInfo
 
 // @f4 0x14074d8d0
-namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_InsertUninitialized {
 uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
 
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -483,7 +474,6 @@ uint64_t BSTArray_unsigned_int_BSScrapArrayAllocator_InsertUninitialized(uint64_
     const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 0x18), reinterpret_cast<uintptr_t>(&localState1), value2, value1, static_cast<uint32_t>(aiIndex), 4);
     return callResult1;
 }
-}   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_InsertUninitialized
 
 // @f4 0x142a64af0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshInfo {
@@ -506,7 +496,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMes
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshInfo
 
 // @f4 0x142a64b20
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NavMeshInfo {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -514,7 +503,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_N
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NavMeshInfo
 
 // @f4 0x142a64b30
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshInfo {
@@ -529,7 +517,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshInfo()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshInfo
 
 // @f4 0x142a64b40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshInfo {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshInfo();
 void atexit_atonexit(void (*cleanup)());
 
@@ -538,7 +525,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMesh
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshInfo);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshInfo
 
 // @f4 0x142a64b50
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshInfo {
@@ -553,7 +539,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshInfo()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshInfo
 
 // @f4 0x142a64b60
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshInfo {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshInfo();
 void atexit_atonexit(void (*cleanup)());
 
@@ -562,7 +547,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshInfo()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshInfo);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshInfo
 
 // @f4 0x142a64b70
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshInfo {
@@ -577,7 +561,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshInfo()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshInfo
 
 // @f4 0x142a64b80
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshInfo {
 extern unsigned char EmptyIdentifierSC_NavMeshInfo[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -585,7 +568,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshInfo()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_NavMeshInfo, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshInfo
 
 // @f4 0x142bbdab0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshInfo {
@@ -606,13 +588,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshInfo
 
 // @f4 0x142bbdb10
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshInfo {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshInfo()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshInfo
 
 // @f4 0x142bbdb20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshInfo {
@@ -624,13 +604,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMe
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshInfo
 
 // @f4 0x142bbdb30
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshInfo {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshInfo()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshInfo
 
 // @f4 0x142bbdb40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshInfo {
@@ -642,10 +620,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshInfo()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshInfo
 
 // @f4 0x142bbdb50
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshInfo {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshInfo()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshInfo

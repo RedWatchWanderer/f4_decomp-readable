@@ -177,7 +177,6 @@ void NiPSysAgeDeathModifier_LinkObject(AgeDeathModifier* modifier, ObjectStream*
 }   // namespace ns_NiPSysAgeDeathModifier_LinkObject
 
 // @f4 0x141c6a0a0
-namespace ns_NiPSysAgeDeathModifier_RegisterStreamables {
 void NiPSysModifier_RegisterStreamables();
 
 void NiPSysAgeDeathModifier_RegisterStreamables(void)
@@ -185,7 +184,6 @@ void NiPSysAgeDeathModifier_RegisterStreamables(void)
     NiPSysModifier_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysAgeDeathModifier_RegisterStreamables
 
 // @f4 0x141c6a0b0
 namespace ns_NiPSysAgeDeathModifier_SaveBinary {
@@ -330,7 +328,6 @@ NiPSysAgeDeathModifier* NiPSysAgeDeathModifier_CreateObject()
 }   // namespace ns_NiPSysAgeDeathModifier_CreateObject
 
 // @f4 0x141c6a260
-namespace ns_NiPSysAgeDeathModifier_ctor_char {
 extern uint8_t NiPSysAgeDeathModifier_vftable[];
 uint64_t BSFixedString_ctor_char(uint64_t);
 void NiPSysModifier_ctor_BSFixedString(uint64_t, uint64_t, uint64_t);
@@ -351,7 +348,6 @@ NiPSysAgeDeathModifier_ctor_char(uint64_t *self,uint64_t pcName,uint8_t bSpawnOn
   self[7] = pkSpawnModifier;
   return self;
 }
-}   // namespace ns_NiPSysAgeDeathModifier_ctor_char
 
 // @f4 0x141c6a460
 namespace ns_NiPSysAgeDeathModifier_ProcessClone {
@@ -449,7 +445,6 @@ Object* NiPSysAgeDeathModifier_ctor(Object* apThis)
 }   // namespace ns_NiPSysAgeDeathModifier_ctor
 
 // @f4 0x141c6a5b0
-namespace ns_CreateNS_NiPSysAgeDeathModifier_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysAgeDeathModifier_CreateObject();
 
@@ -458,10 +453,8 @@ void CreateNS_NiPSysAgeDeathModifier_Create(void)
     NiPSysAgeDeathModifier_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysAgeDeathModifier_Create
 
 // @f4 0x141c6a5d0
-namespace ns_NiPSysAgeDeathModifier_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -481,7 +474,6 @@ void* NiPSysAgeDeathModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysAgeDeathModifier_scalar_deleting_dtor
 
 // @f4 0x141c6a640
 namespace ns_NiPSysAgeDeathModifier_GetRTTI {
@@ -515,7 +507,6 @@ float NiParticleInfo_QLifeSpan(Self* self)
 }   // namespace ns_NiParticleInfo_QLifeSpan
 
 // @f4 0x142af2f10
-namespace ns_init_NiPSysAgeDeathModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysAgeDeathModifier_ms_RTTI;
@@ -527,4 +518,3 @@ void init_NiPSysAgeDeathModifier_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysAgeDeathModifier_ms_RTTI, "NiPSysAgeDeathModifier", &NiPSysModifier_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysAgeDeathModifier_ms_RTTI

@@ -62,7 +62,6 @@ void LoadBinary(NiColorDataView* data, ColorDataStream& stream)
 }   // namespace ns_NiColorData_LoadBinary
 
 // @f4 0x141c1e5e0
-namespace ns_NiColorData_LinkObject {
 void NiObject_LinkObject();
 
 void NiColorData_LinkObject(void)
@@ -70,10 +69,8 @@ void NiColorData_LinkObject(void)
     NiObject_LinkObject();
     return;
 }
-}   // namespace ns_NiColorData_LinkObject
 
 // @f4 0x141c1e5f0
-namespace ns_NiColorData_RegisterStreamables {
 void NiObject_RegisterStreamables();
 
 void NiColorData_RegisterStreamables(void)
@@ -81,7 +78,6 @@ void NiColorData_RegisterStreamables(void)
     NiObject_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiColorData_RegisterStreamables
 
 // @f4 0x141c1e600
 namespace ns_NiColorData_SaveBinary {
@@ -241,7 +237,6 @@ void NiColorData::ReplaceAnim(NiColorKey * pkKeys, unsigned int uiNumKeys, NiAni
 }   // namespace ns_NiColorData_ReplaceAnim
 
 // @f4 0x141c1e930
-namespace ns_NiColorData_GuaranteeKeysAtStartAndEnd {
 uint64_t NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t, uint32_t, uint64_t, uint64_t, float, float);
 
 void NiColorData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, float fEndTime)
@@ -259,7 +254,6 @@ void NiColorData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, flo
     *reinterpret_cast<uint64_t*>(self + 0x18) = value6;
     return;
 }
-}   // namespace ns_NiColorData_GuaranteeKeysAtStartAndEnd
 
 // @f4 0x141c1e980
 namespace ns_NiColorData_GetSequenceData {
@@ -368,7 +362,6 @@ void NiColorData_GetSequenceData(Object2* apArg1, float apArg2, float apArg3, Ob
 }   // namespace ns_NiColorData_GetSequenceData
 
 // @f4 0x141c1eab0
-namespace ns_CreateNS_NiColorData_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiColorData_CreateObject();
 
@@ -377,10 +370,8 @@ void CreateNS_NiColorData_Create(void)
     NiColorData_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiColorData_Create
 
 // @f4 0x141c1eb00
-namespace ns_NiPointer_NiColorData_operator_assign {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiColorData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -396,10 +387,8 @@ OwnedRef** NiPointer_NiColorData_operator_assign(OwnedRef** destination, OwnedRe
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiColorData_operator_assign
 
 // @f4 0x142af0a60
-namespace ns_init_NiColorData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiColorData_ms_RTTI;
@@ -411,4 +400,3 @@ void init_NiColorData_ms_RTTI()
 {
     NiRTTI_ctor(&NiColorData_ms_RTTI, "NiColorData", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_NiColorData_ms_RTTI

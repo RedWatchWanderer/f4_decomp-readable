@@ -591,7 +591,6 @@ bool PathingRequestCover_lambda_044198ba_operator_call(uint32_t* key, uint64_t* 
 }   // namespace ns_PathingRequestCover_lambda_044198ba_operator_call
 
 // @f4 0x140791830
-namespace ns_PathingRequestCover_lambda_e8e31d15_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -602,7 +601,6 @@ bool PathingRequestCover_lambda_e8e31d15_operator_call(uint32_t* key, uint64_t* 
     }
     return false;
 }
-}   // namespace ns_PathingRequestCover_lambda_e8e31d15_operator_call
 
 // @f4 0x1407918c0
 namespace ns_PathingRequestCover_lambda_3a803e76_operator_call {
@@ -930,7 +928,6 @@ void* PathingRequestCover_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_PathingRequestCover_scalar_deleting_dtor
 
 // @f4 0x140791d60
-namespace ns_BSTDerivedCreator_PathingRequestCover_BSPathingRequest_Create {
 class MemoryManager;
 class PathingRequestCover;
 class BSPathingRequest;
@@ -966,7 +963,6 @@ PathingRequestCover* BSTDerivedCreator<PathingRequestCover, BSPathingRequest>::C
     }
     return nullptr;
 }
-}   // namespace ns_BSTDerivedCreator_PathingRequestCover_BSPathingRequest_Create
 
 // @f4 0x140791db0
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
@@ -1077,12 +1073,10 @@ void PathingRequestCover_SetHideCover(Obj* self, unsigned char v) { self->m_valu
 }   // namespace ns_PathingRequestCover_SetHideCover
 
 // @f4 0x140791e60
-namespace ns_PathingRequestCover_SetMaxCoverDistance {
 void PathingRequestCover_SetMaxCoverDistance(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x14c) = value;
 }
-}   // namespace ns_PathingRequestCover_SetMaxCoverDistance
 
 // @f4 0x140791e70
 namespace ns_PathingRequestCover_SetMaxHeightChange {
@@ -1168,7 +1162,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathingReques
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathingRequestCover
 
 // @f4 0x142a65ff0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathingRequestCover {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathingRequestCover();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1177,7 +1170,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathingRequest
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathingRequestCover);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathingRequestCover
 
 // @f4 0x142a66000
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PathingRequestCover {
@@ -1223,7 +1215,6 @@ void init_bhkConvert_fBS2HkScaleSC_PathingRequestCover()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PathingRequestCover
 
 // @f4 0x142a66080
-namespace ns_init_bhkConvert_vBS2HkScaleSC_PathingRequestCover {
 extern float fBS2HkScaleSC_PathingRequestCover;
 extern float vBS2HkScaleSC_PathingRequestCover;
 extern float vBS2HkScaleSC_m128_f32_1_PathingRequestCover;
@@ -1236,7 +1227,6 @@ void init_bhkConvert_vBS2HkScaleSC_PathingRequestCover()
     vBS2HkScaleSC_m128_f32_1_PathingRequestCover = fBS2HkScaleSC_PathingRequestCover;
     vBS2HkScaleSC_m128_f32_2_PathingRequestCover = fBS2HkScaleSC_PathingRequestCover;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_PathingRequestCover
 
 // @f4 0x142a660b0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_PathingRequestCover {
@@ -1273,7 +1263,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathingReque
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathingRequestCover
 
 // @f4 0x142bbe390
-namespace ns_atexit_autoRegisterPathingRequestCover {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_BSPathingRequest_vftable;
@@ -1283,4 +1272,3 @@ void atexit_autoRegisterPathingRequestCover()
 {
     autoRegisterPathingRequestCover = &IBSTCreator_BSPathingRequest_vftable;
 }
-}   // namespace ns_atexit_autoRegisterPathingRequestCover

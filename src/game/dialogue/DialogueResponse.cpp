@@ -392,7 +392,6 @@ bool DialogueResponse_lambda_5256f215_operator_call(void*, void** handle)
 }   // namespace ns_DialogueResponse_lambda_5256f215_operator_call
 
 // @f4 0x140ca2330
-namespace ns_DialogueResponse_lambda_5256f215_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -401,7 +400,6 @@ bool DialogueResponse_lambda_5256f215_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_DialogueResponse_lambda_5256f215_helper_func_cdecl
 
 // @f4 0x140ca2380
 namespace ns_DialogueResponse_lambda_0b94f968_operator_call {
@@ -482,7 +480,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DialogueResponse
 
 // @f4 0x142a9a8d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueResponse {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueResponse();
 void atexit_atonexit(void (*cleanup)());
 
@@ -491,7 +488,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueRespo
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueResponse);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueResponse
 
 // @f4 0x142a9a8e0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueResponse {
@@ -530,7 +526,6 @@ void init_DEG_15_DialogueResponse()
 }   // namespace ns_init_DEG_15_DialogueResponse
 
 // @f4 0x142a9a920
-namespace ns_init_DEG_1_DialogueResponse {
 extern float DEG_TO_RAD_DialogueResponse;
 extern float DEG_1_DialogueResponse;
 
@@ -538,7 +533,6 @@ void init_DEG_1_DialogueResponse()
 {
     DEG_1_DialogueResponse = DEG_TO_RAD_DialogueResponse;
 }
-}   // namespace ns_init_DEG_1_DialogueResponse
 
 // @f4 0x142a9a940
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DialogueResponse {
@@ -575,7 +569,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_DialogueResponse()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DialogueResponse
 
 // @f4 0x142a9a990
-namespace ns_init_Movement_Constants_fSmallAngleS_DialogueResponse {
 extern float DEG_1_DialogueResponse;
 extern float fSmallAngleS_DialogueResponse;
 
@@ -583,7 +576,6 @@ void init_Movement_Constants_fSmallAngleS_DialogueResponse()
 {
     fSmallAngleS_DialogueResponse = DEG_1_DialogueResponse;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_DialogueResponse
 
 // @f4 0x142a9a9b0
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DialogueResponse {
@@ -627,7 +619,6 @@ void init_bhkConvert_vHk2BSScaleSC_DialogueResponse()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_DialogueResponse
 
 // @f4 0x142bd7210
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueResponse {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -642,7 +633,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueResponse
 
 // @f4 0x142bd7270
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueResponse {

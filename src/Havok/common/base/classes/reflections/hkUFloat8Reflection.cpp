@@ -5,14 +5,11 @@
 #include <stdint.h>
 
 // @f4 0x141a82ad0
-namespace ns_cleanupLoadedObjecthkUFloat8 {
 void cleanupLoadedObjecthkUFloat8()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkUFloat8
 
 // @f4 0x142ae8710
-namespace ns_init_hkUFloat8Class {
 extern unsigned char hkUFloat8Class_Members[];
 extern unsigned char hkUFloat8Class_2[];
 
@@ -22,4 +19,3 @@ void init_hkUFloat8Class()
 {
     hkClass_ctor(hkUFloat8Class_2, "hkUFloat8", 0, 1, 0, 0, 0, 0, hkUFloat8Class_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkUFloat8Class

@@ -139,7 +139,6 @@ NiPSysCollider* NiPSysSphericalCollider::Resolve(float fInitialTime, float& fCol
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x142af3dc0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysSphericalCollider {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysSphericalCollider;
@@ -154,10 +153,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysSphericalCollider()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysSphericalCollider = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysSphericalCollider
 
 // @f4 0x142af3de0
-namespace ns_init_ISQRT_FACTOR_NiPSysSphericalCollider {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -175,4 +172,3 @@ void init_ISQRT_FACTOR_NiPSysSphericalCollider()
 
     ISQRT_FACTOR_NiPSysSphericalCollider = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysSphericalCollider

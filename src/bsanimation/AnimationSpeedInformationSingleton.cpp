@@ -94,7 +94,6 @@ const void* BGSProcedureRangeExecState::AnimationSpeedInformationSingleton_Anima
 }   // namespace ns_AnimationSpeedInformationSingleton_AnimationSpeedInformationDBDataType
 
 // @f4 0x14164af10
-namespace ns_AnimationSpeedInformationSingleton_GetSpeedInformationForSubgraph {
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton;
 void* AnimationSpeedInformationHelperSingleton_GetSpeedInformationForSubgraph(void* manager, void* argument);
 
@@ -107,7 +106,6 @@ void* AnimationSpeedInformationSingleton_GetSpeedInformationForSubgraph(void* ar
     }
     return NULL;
 }
-}   // namespace ns_AnimationSpeedInformationSingleton_GetSpeedInformationForSubgraph
 
 // @f4 0x14164af30
 namespace ns_AnimationSpeedInformationSingleton_QueueSpeedInformationForSubgraph {
@@ -210,7 +208,6 @@ bool AnimationSpeedInformationSingleton_lambda_319ea9fa_helper_func_cdecl(Manage
 }   // namespace ns_AnimationSpeedInformationSingleton_lambda_319ea9fa_helper_func_cdecl
 
 // @f4 0x14164b130
-namespace ns_BSTScatterTableKernel_GetAt_AnimationSpeedInformationSingleton {
 bool BSTScatterTableKernel_GetAt_AnimationSpeedInformationSingleton(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -236,7 +233,6 @@ bool BSTScatterTableKernel_GetAt_AnimationSpeedInformationSingleton(HashMapCtl* 
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_AnimationSpeedInformationSingleton
 
 // @f4 0x14164b1a0
 namespace ns_BSTScatterTableKernel_GetAt_SubgraphIdentifier_AnimationSpeedInformation_NoOpPreviousValueFunctor {
@@ -1352,7 +1348,6 @@ uint64_t AnimationSpeedInformationHelperSingleton_GetSpeedInformationForSubgraph
 }   // namespace ns_AnimationSpeedInformationHelperSingleton_GetSpeedInformationForSubgraph
 
 // @f4 0x14164c2e0
-namespace ns_BSTSingletonSDM_InitSDM_AnimationSpeedInformationHelperSingleton {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationSpeedInformationHelperSingleton[];
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton;
 void* AnimationSpeedInformationHelperSingleton_ctor(void*);
@@ -1364,7 +1359,6 @@ void BSTSingletonSDM_InitSDM_AnimationSpeedInformationHelperSingleton()
         BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton = AnimationSpeedInformationHelperSingleton_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationSpeedInformationHelperSingleton);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_AnimationSpeedInformationHelperSingleton
 
 // @f4 0x14164c310
 namespace ns_BSTSingletonSDMBase_InitSDM_AnimationSpeedInformationHelperSingleton {
@@ -1610,7 +1604,6 @@ void BSTScatterTableBase_Rehash_AnimationSpeedInformation(ScatterTable* table)
 }   // namespace ns_BSTScatterTableBase_Rehash_AnimationSpeedInformation
 
 // @f4 0x14164c890
-namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphIdentifier_AnimationSpeedInformation {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_AnimationSpeedInformation(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -1645,7 +1638,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphIdentifier_Animat
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphIdentifier_AnimationSpeedInformation
 
 // @f4 0x14164c9e0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_SubgraphIdentifier_AnimationSpeedInformation {
@@ -1729,7 +1721,6 @@ void init_DEG_15_AnimationSpeedInformationSingleton()
 }   // namespace ns_init_DEG_15_AnimationSpeedInformationSingleton
 
 // @f4 0x142ae0820
-namespace ns_init_DEG_1_AnimationSpeedInformationSingleton {
 extern float DEG_TO_RAD_AnimationSpeedInformationSingleton;
 extern float DEG_1_AnimationSpeedInformationSingleton;
 
@@ -1737,7 +1728,6 @@ void init_DEG_1_AnimationSpeedInformationSingleton()
 {
     DEG_1_AnimationSpeedInformationSingleton = DEG_TO_RAD_AnimationSpeedInformationSingleton;
 }
-}   // namespace ns_init_DEG_1_AnimationSpeedInformationSingleton
 
 // @f4 0x142ae0840
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationSpeedInformationSingleton {
@@ -1838,13 +1828,11 @@ void init_registerAnimationSpeedInformationDBData(void)
 }   // namespace ns_init_registerAnimationSpeedInformationDBData
 
 // @f4 0x142bfc470
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationSpeedInformationSingleton {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationSpeedInformationSingleton()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationSpeedInformationSingleton
 
 // @f4 0x142bfc480
 namespace ns_atexit_AnimationSpeedInformationDBDataNameSC {

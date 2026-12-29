@@ -78,7 +78,6 @@ bool BSBlastNode::RegisterStreamables(NiStream& stream)
 }   // namespace ns_BSBlastNode_RegisterStreamables
 
 // @f4 0x141cc0420
-namespace ns_BSBlastNode_SaveBinary {
 void BSRangeNode_SaveBinary();
 
 void BSBlastNode_SaveBinary(void)
@@ -86,7 +85,6 @@ void BSBlastNode_SaveBinary(void)
     BSRangeNode_SaveBinary();
     return;
 }
-}   // namespace ns_BSBlastNode_SaveBinary
 
 // @f4 0x141cc0430
 namespace ns_BSBlastNode_IsEqual {
@@ -132,7 +130,6 @@ Result1* BSBlastNode_CreateObject()
 }   // namespace ns_BSBlastNode_CreateObject
 
 // @f4 0x141cc04b0
-namespace ns_CreateNS_BSBlastNode_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSBlastNode_CreateObject();
 
@@ -141,7 +138,6 @@ void CreateNS_BSBlastNode_Create(void)
     BSBlastNode_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSBlastNode_Create
 
 // @f4 0x141cc04c0
 namespace ns_BSBlastNode_ctor {
@@ -206,7 +202,6 @@ const NiRTTI* BSBlastNode::GetRTTI() const
 }   // namespace ns_BSBlastNode_GetRTTI
 
 // @f4 0x142af4880
-namespace ns_init_BSBlastNode_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSBlastNode_ms_RTTI;
@@ -218,4 +213,3 @@ void init_BSBlastNode_ms_RTTI()
 {
     NiRTTI_ctor(&BSBlastNode_ms_RTTI, "BSBlastNode", &BSRangeNode_ms_RTTI);
 }
-}   // namespace ns_init_BSBlastNode_ms_RTTI

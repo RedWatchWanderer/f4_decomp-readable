@@ -3,17 +3,14 @@
 #include <stdint.h>
 
 // @f4 0x141de10b0
-namespace ns_hkbComputeDirectionModifier_staticClass {
 extern unsigned char hkbComputeDirectionModifierClass[];
 
 void* hkbComputeDirectionModifier_staticClass()
 {
     return hkbComputeDirectionModifierClass;
 }
-}   // namespace ns_hkbComputeDirectionModifier_staticClass
 
 // @f4 0x141de10c0
-namespace ns_finishLoadedObjecthkbComputeDirectionModifier {
 void hkbComputeDirectionModifier_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbComputeDirectionModifier(void* object)
@@ -21,7 +18,6 @@ void finishLoadedObjecthkbComputeDirectionModifier(void* object)
     if (object != 0)
         hkbComputeDirectionModifier_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthkbComputeDirectionModifier
 
 // @f4 0x141de10e0
 namespace ns_cleanupLoadedObjecthkbComputeDirectionModifier {
@@ -68,7 +64,6 @@ void* getDefaulthkbComputeDirectionModifierName()
 }   // namespace ns_getVtablehkbComputeDirectionModifier
 
 // @f4 0x142afa9c0
-namespace ns_init_hkbComputeDirectionModifierClass {
 extern unsigned char hkbComputeDirectionModifier_Members[];
 extern unsigned char hkbModifierClass[];
 extern unsigned char hkbComputeDirectionModifierClass[];
@@ -79,10 +74,8 @@ void init_hkbComputeDirectionModifierClass()
 {
     hkClass_ctor(hkbComputeDirectionModifierClass, "hkbComputeDirectionModifier", hkbModifierClass, 160, 0, 0, 0, 0, hkbComputeDirectionModifier_Members, 11, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbComputeDirectionModifierClass
 
 // @f4 0x142afaa30
-namespace ns_init_hkbComputeDirectionModifierTypeInfo {
 extern const void* hkbComputeDirectionModifierTypeInfo;
 extern const void* hkbComputeDirectionModifierTypeInfo_m_scopedName;
 extern void (*hkbComputeDirectionModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -105,4 +98,3 @@ void init_hkbComputeDirectionModifierTypeInfo()
 	hkbComputeDirectionModifierTypeInfo_m_vtable = pResult;
 	hkbComputeDirectionModifierTypeInfo_m_size = 0xa0;
 }
-}   // namespace ns_init_hkbComputeDirectionModifierTypeInfo

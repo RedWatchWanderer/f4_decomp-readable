@@ -58,7 +58,6 @@ void MovementMessageFreezeDirection_dtor(DispatchObject* self)
 }   // namespace ns_MovementMessageFreezeDirection_dtor
 
 // @f4 0x1424f5f80
-namespace ns_MovementMessageFreezeDirection_GetType {
 extern int icrc_MovementMessageAnimationGraphControl;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -70,7 +69,6 @@ int MovementMessageFreezeDirection_GetType()
     }
     return icrc_MovementMessageAnimationGraphControl;
 }
-}   // namespace ns_MovementMessageFreezeDirection_GetType
 
 // @f4 0x1424f5fc0
 namespace ns_MovementMessageFreezeDirection_GetClassType {
@@ -524,7 +522,6 @@ MovementMessage* BSTDerivedCreator<MovementMessageFreezeDirection, MovementMessa
 
 // @f4 0x1424f6450
 #pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_MovementMessageFreezeDirection_MovementMessage_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementMessage_DESTRUCTOR_DECLARED
@@ -535,7 +532,6 @@ void BSTDerivedCreator_MovementMessageFreezeDirection_MovementMessage_Destroy(vo
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_MovementMessageFreezeDirection_MovementMessage_Destroy
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
 // @f4 0x142b3a010
@@ -564,7 +560,6 @@ void init_autoRegisterMovementMessageFreezeDirection()
 }   // namespace ns_init_autoRegisterMovementMessageFreezeDirection
 
 // @f4 0x142c025a0
-namespace ns_atexit_autoRegisterMovementMessageFreezeDirection {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_MovementMessage_vftable;
@@ -574,4 +569,3 @@ void atexit_autoRegisterMovementMessageFreezeDirection()
 {
     autoRegisterMovementMessageFreezeDirection = &IBSTCreator_MovementMessage_vftable;
 }
-}   // namespace ns_atexit_autoRegisterMovementMessageFreezeDirection

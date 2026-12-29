@@ -3574,7 +3574,6 @@ bool TESFile_GetAltered(const Flags* apThis)
 }   // namespace ns_TESFile_GetAltered
 
 // @f4 0x1401320a0
-namespace ns_TESFile_SetActive {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt334Mask8(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -3583,7 +3582,6 @@ void SetDwordBitAt334Mask8(uint32_t* fields, bool enabled) {
         fields[205] &= ~0x8;
     }
 }
-}   // namespace ns_TESFile_SetActive
 
 // @f4 0x1401320c0
 namespace ns_TESFile_GetActive {
@@ -5803,7 +5801,6 @@ void SimpleListNode::BSSimpleList_ULARGE_INTEGER_dtor()
 }   // namespace ns_BSSimpleList_ULARGE_INTEGER_dtor
 
 // @f4 0x140134780
-namespace ns_BSSimpleList_FORM_GROUP_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -5826,7 +5823,6 @@ void BSSimpleList_FORM_GROUP_dtor(ListNode* list)
     }
     list->field_0 = 0;
 }
-}   // namespace ns_BSSimpleList_FORM_GROUP_dtor
 
 // @f4 0x140134820
 namespace ns_BSTArray_TESFile_InteriorCellOffsetDataStruct_BSTArrayHeapAllocator_dtor {
@@ -7250,10 +7246,8 @@ void* BSTSingletonExplicit_TESPageCache_QInstance()
 }   // namespace ns_BSTSingletonExplicit_TESPageCache_QInstance
 
 // @f4 0x140135de0
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_TESFile_QKey {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_unsigned_int_TESFile_QKey(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_TESFile_QKey
 
 // @f4 0x140135df0
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_ENUM_FORM_ID_QKey {
@@ -8625,13 +8619,11 @@ void* init_TESFile_TransientFormTypeMap(void) {
 }   // namespace ns_init_TESFile_TransientFormTypeMap
 
 // @f4 0x142b56fb0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFile
 
 // @f4 0x142b56fc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFile {

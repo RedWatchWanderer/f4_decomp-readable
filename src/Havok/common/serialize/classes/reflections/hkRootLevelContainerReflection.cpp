@@ -21,14 +21,12 @@ void* hkRootLevelContainer_staticClass()
 }   // namespace ns_hkRootLevelContainer_staticClass
 
 // @f4 0x14174c650
-namespace ns_hkRootLevelContainer_NamedVariant_staticClass {
 extern unsigned char hkRootLevelContainerNamedVariantClass[];
 
 void* hkRootLevelContainer_NamedVariant_staticClass()
 {
     return hkRootLevelContainerNamedVariantClass;
 }
-}   // namespace ns_hkRootLevelContainer_NamedVariant_staticClass
 
 // @f4 0x14174c660
 namespace ns_finishLoadedObjecthkRootLevelContainerNamedVariant {
@@ -89,7 +87,6 @@ void cleanupLoadedObjecthkRootLevelContainerNamedVariant(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkRootLevelContainerNamedVariant
 
 // @f4 0x14174c6f0
-namespace ns_finishLoadedObjecthkRootLevelContainer {
 void hkRootLevelContainer_ctor(void* param);
 
 void finishLoadedObjecthkRootLevelContainer(void* param)
@@ -99,7 +96,6 @@ void finishLoadedObjecthkRootLevelContainer(void* param)
         hkRootLevelContainer_ctor(param);
     }
 }
-}   // namespace ns_finishLoadedObjecthkRootLevelContainer
 
 // @f4 0x14174c710
 namespace ns_cleanupLoadedObjecthkRootLevelContainer {
@@ -145,7 +141,6 @@ void hkRootLevelContainer_operator_delete(void* p, uint64_t __formal)
 }   // namespace ns_hkRootLevelContainer_operator_delete
 
 // @f4 0x142ae18f0
-namespace ns_init_hkRootLevelContainerClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -162,7 +157,6 @@ void init_hkRootLevelContainerClass()
     hkClass_ctor(hkRootLevelContainerClass, "hkRootLevelContainer", 0, 16,
                   0, 0, 0, 0, hkRootLevelContainerClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkRootLevelContainerClass
 
 // @f4 0x142ae1950
 namespace ns_init_hkRootLevelContainerNamedVariantClass {

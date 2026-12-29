@@ -4214,7 +4214,6 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateMouseCursor
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateMouseCursorEventObject
 
 // @f4 0x14221fe30
-namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateNetStatusEvent {
 extern uint64_t Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All(uint64_t);
 extern void Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateNetStatusEvent(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -4226,7 +4225,6 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateNetStatusEv
   Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateNetStatusEvent((uint64_t)(all), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(argument4));
   return argument2;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateNetStatusEvent
 
 // @f4 0x14221ff60
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateProgressEventObject {
@@ -5817,12 +5815,10 @@ const char* Scaleform_GFx_AS3_Instances_fl_events_Event_GetEventName()
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_Event_GetEventName
 
 // @f4 0x142222030
-namespace ns_Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_GetEventName {
 const char* Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_GetEventName()
 {
     return "NetStatusEvent";
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_GetEventName
 
 // @f4 0x142222040
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TimerEvent_GetEventName {
@@ -6484,12 +6480,10 @@ __int64 Scaleform_GFx_AS3_SPtr_GetPtr_KeyboardEvent(const __int64* value)
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_GetPtr_KeyboardEvent
 
 // @f4 0x142222220
-namespace ns_Scaleform_GFx_AS3_SPtr_GetPtr_MouseEvent {
 __int64 Scaleform_GFx_AS3_SPtr_GetPtr_MouseEvent(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_Scaleform_GFx_AS3_SPtr_GetPtr_MouseEvent
 
 // @f4 0x142222230
 namespace ns_Scaleform_GFx_AS3_SPtr_GetPtr_StatusEvent {
@@ -6641,12 +6635,10 @@ void* Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject_GetTypeInfo()
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject_GetTypeInfo
 
 // @f4 0x1422222b0
-namespace ns_Scaleform_GFx_AS3_UnboxArgV0_GetVM_fl_events {
 __int64 Scaleform_GFx_AS3_UnboxArgV0_GetVM_fl_events(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV0_GetVM_fl_events
 
 // @f4 0x1422222c0
 namespace ns_Scaleform_GFx_AS3_UnboxArgV0_GetVM_fl_display {
@@ -7752,7 +7744,6 @@ Pickable<Instances::fl_events::IOErrorEvent> IOErrorEvent::MakeInstance(IOErrorE
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_IOErrorEvent_MakeInstance
 
 // @f4 0x142223790
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_KeyboardEvent_MakeInstance {
 void *Scaleform_GFx_AS3_Traits_Alloc(void *key);
 void *Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_ctor(void *parent, void *key);
 
@@ -7765,7 +7756,6 @@ void **Scaleform_GFx_AS3_InstanceTraits_fl_events_KeyboardEvent_MakeInstance(voi
         *slot = 0;
     return slot;
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_KeyboardEvent_MakeInstance
 
 // @f4 0x1422237e0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_MouseEvent_MakeInstance {
@@ -7919,7 +7909,6 @@ void **Scaleform_GFx_AS3_InstanceTraits_fl_events_ProgressEvent_MakeInstance(voi
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_ProgressEvent_MakeInstance
 
 // @f4 0x142223960
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_StageOrientationEvent_MakeInstance {
 void *Scaleform_GFx_AS3_Traits_Alloc(void *key);
 void *Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_ctor(void *parent, void *key);
 
@@ -7932,7 +7921,6 @@ void **Scaleform_GFx_AS3_InstanceTraits_fl_events_StageOrientationEvent_MakeInst
         *slot = 0;
     return slot;
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_StageOrientationEvent_MakeInstance
 
 // @f4 0x1422239b0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_StatusEvent_MakeInstance {
@@ -8129,7 +8117,6 @@ void **Scaleform_GFx_AS3_InstanceTraits_fl_events_TouchEvent_MakeInstance(void *
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_TouchEvent_MakeInstance
 
 // @f4 0x142223b50
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_TransformGestureEvent_MakeInstance {
 void *Scaleform_GFx_AS3_Traits_Alloc(void *key);
 void *Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_ctor(void *parent, void *key);
 
@@ -8142,7 +8129,6 @@ void **Scaleform_GFx_AS3_InstanceTraits_fl_events_TransformGestureEvent_MakeInst
         *slot = 0;
     return slot;
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_TransformGestureEvent_MakeInstance
 
 // @f4 0x142223ba0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_AccelerometerEvent_MakeObject {
@@ -8534,7 +8520,6 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_events_GeolocationEvent_MakeObject(void
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_GeolocationEvent_MakeObject
 
 // @f4 0x142223f30
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_GestureEvent_MakeObject {
 void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
@@ -8546,7 +8531,6 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_events_GestureEvent_MakeObject(void* o
         found = Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_ctor(found, source);
     return Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_GestureEvent_MakeObject
 
 // @f4 0x142223f70
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_IMEEvent_MakeObject {
@@ -8626,7 +8610,6 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_events_KeyboardEvent_MakeObject(void* 
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_KeyboardEvent_MakeObject
 
 // @f4 0x142224090
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_MouseEvent_MakeObject {
 void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
@@ -8638,7 +8621,6 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_events_MouseEvent_MakeObject(void* obj
         found = Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_ctor(found, source);
     return Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_MouseEvent_MakeObject
 
 // @f4 0x1422240d0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_NetStatusEvent_MakeObject {
@@ -8700,7 +8682,6 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_events_ProgressEvent_MakeObject(void* 
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_ProgressEvent_MakeObject
 
 // @f4 0x1422241d0
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_StageOrientationEvent_MakeObject {
 void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
@@ -8712,7 +8693,6 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_events_StageOrientationEvent_MakeObjec
         found = Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_ctor(found, source);
     return Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_StageOrientationEvent_MakeObject
 
 // @f4 0x142224210
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_StatusEvent_MakeObject {
@@ -10712,7 +10692,6 @@ RCntPtr** target(RCntPtr** self, RCntPtr** other) {
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_events_Event_Set
 
 // @f4 0x1422250c0
-namespace ns_Scaleform_GFx_AS3_SPtr_Set_InteractiveObject {
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
 RCntPtr** target(RCntPtr** self, RCntPtr** other) {
@@ -10734,7 +10713,6 @@ RCntPtr** target(RCntPtr** self, RCntPtr** other) {
     }
     return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_SPtr_Set_InteractiveObject
 
 // @f4 0x142225150
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_StatusEvent_SetCode_AS3_Obj_Events_All {
@@ -12803,13 +12781,11 @@ __int64 Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_clone_SPtr(__int6
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_clone_SPtr
 
 // @f4 0x1422264e0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_events_IMEEvent_clone {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_events_IMEEvent_clone()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_IMEEvent_clone
 
 // @f4 0x142226a20
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_StatusEvent_clone_SPtr {
@@ -16927,10 +16903,8 @@ void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_timestampSet(Target*
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_timestampSet
 
 // @f4 0x14222a810
-namespace ns_Scaleform_GFx_AS3_Instances_fl_events_IMEEvent_toString {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_events_IMEEvent_toString()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_IMEEvent_toString

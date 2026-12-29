@@ -440,7 +440,6 @@ bool BGSObjectInstance_lambda_296779eb_operator_call(void* context, ManagedObjec
 }   // namespace ns_BGSObjectInstance_lambda_296779eb_operator_call
 
 // @f4 0x1402f82b0
-namespace ns_BGSObjectInstance_lambda_296779eb_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -457,7 +456,6 @@ bool BGSObjectInstance_lambda_296779eb_helper_func_cdecl(ManagedObject* const& o
     }
     return true;
 }
-}   // namespace ns_BGSObjectInstance_lambda_296779eb_helper_func_cdecl
 
 // @f4 0x1402f8330
 namespace ns_BGSObjectInstance_lambda_56461a60_operator_call {
@@ -496,7 +494,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSObjectInstance()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSObjectInstance
 
 // @f4 0x142b632e0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSObjectInstance {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -511,4 +508,3 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSObjectInstance

@@ -243,7 +243,6 @@ int BSDistantTreeShader_GetTechniqueID(int value) { return value; }
 }   // namespace ns_BSDistantTreeShader_GetTechniqueID
 
 // @f4 0x142889c10
-namespace ns_BSDistantTreeShader_Shutdown {
 void BSShader_DeleteShaders();
 
 void BSDistantTreeShader_Shutdown(void)
@@ -251,7 +250,6 @@ void BSDistantTreeShader_Shutdown(void)
     BSShader_DeleteShaders();
     return;
 }
-}   // namespace ns_BSDistantTreeShader_Shutdown
 
 // @f4 0x142889c20
 namespace ns_BSDistantTreeShader_lambda_3060215c_ctor {
@@ -290,7 +288,6 @@ bool BSDistantTreeShader_lambda_3a27b8b2_operator_call(void*, void** handle)
 }   // namespace ns_BSDistantTreeShader_lambda_3a27b8b2_operator_call
 
 // @f4 0x142889ce0
-namespace ns_BSDistantTreeShader_lambda_3a27b8b2_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -299,7 +296,6 @@ bool BSDistantTreeShader_lambda_3a27b8b2_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_BSDistantTreeShader_lambda_3a27b8b2_helper_func_cdecl
 
 // @f4 0x142889d10
 namespace ns_BSDistantTreeShader_scalar_deleting_dtor {

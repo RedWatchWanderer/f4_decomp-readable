@@ -16,7 +16,6 @@
 #include "fields/hknpCsContactJacWriter.h"
 
 // @f4 0x1416b2a20
-namespace ns_hknpStreamContactJacobianUtil_getJacModHdr {
 extern int StreamContactSolver_sizeoOfJacFriction_frictionDataSize[];
 
 void *hknpStreamContactJacobianUtil_getJacModHdr(void *object) {
@@ -26,7 +25,6 @@ void *hknpStreamContactJacobianUtil_getJacModHdr(void *object) {
   int offset = StreamContactSolver_sizeoOfJacFriction_frictionDataSize[third] + ((second + 2) << 5);
   return static_cast<char *>(object) + offset;
 }
-}   // namespace ns_hknpStreamContactJacobianUtil_getJacModHdr
 
 // @f4 0x1416b2a50
 namespace ns_hknpStreamContactJacobianUtil_getJacModSurfaceVel {
@@ -97,31 +95,25 @@ hknpStreamContactSolverTypes::JacModMfoldData* hknpStreamContactJacobianUtil::ge
 }   // namespace ns_hknpStreamContactJacobianUtil_getJacModMfoldData
 
 // @f4 0x1416b2b50
-namespace ns_hknpStreamContactJacobianUtil_getPointEffMass {
 // src: reasoned; the address of the +0xc part of 32-byte record i + 2. Name unknown.
 void* hknpStreamContactJacobianUtil_getPointEffMass(char* object, int index)
 {
     return object + 0xc + ((index + 2) << 5);
 }
-}   // namespace ns_hknpStreamContactJacobianUtil_getPointEffMass
 
 // @f4 0x1416b2b70
-namespace ns_hknpStreamContactJacobianUtil_getPointEffMassStride {
 // src: reasoned - constant getter
 int hknpStreamContactJacobianUtil_getPointEffMassStride()
 {
     return 0x20;
 }
-}   // namespace ns_hknpStreamContactJacobianUtil_getPointEffMassStride
 
 // @f4 0x1416b2b80
-namespace ns_hknpStreamContactJacobianUtil_getPointRhs {
 // src: reasoned; the address of the +0x1c part of 32-byte record i + 2. Name unknown.
 void* hknpStreamContactJacobianUtil_getPointRhs(char* object, int index)
 {
     return object + 0x1c + ((index + 2) << 5);
 }
-}   // namespace ns_hknpStreamContactJacobianUtil_getPointRhs
 
 // @f4 0x1416b2ba0
 namespace ns_hknpStreamContactJacobianUtil_scaleFriction {
@@ -633,7 +625,6 @@ void hknpStreamContactJacobianUtil::setSurfaceVelocity(const hknpSolverInfo& sol
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x1416b3140
-namespace ns_hknpStreamContactJacobianUtil_enableSticky {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetByteBitAt1Mask4(uint8_t* fields, bool enabled) {
     if (enabled) {
@@ -642,7 +633,6 @@ void SetByteBitAt1Mask4(uint8_t* fields, bool enabled) {
         fields[1] &= ~0x4;
     }
 }
-}   // namespace ns_hknpStreamContactJacobianUtil_enableSticky
 
 // @f4 0x1416b34a0
 namespace ns_hknpStreamContactJacobianUtil_calcDistances {
@@ -748,7 +738,6 @@ void hknpStreamContactJacobianUtil::setDistances(const hknpSolverInfo& si, const
 }   // namespace ns_hknpStreamContactJacobianUtil_setDistances
 
 // @f4 0x1416b35e0
-namespace ns_hknpStreamContactJacobianUtil_getCellIndexA {
 uint32_t hknpStreamContactJacobianUtil_getCellIndexA(uint64_t world, uint64_t jh)
 {
     const int32_t value1 = *reinterpret_cast<const int32_t*>(jh + 0x8);
@@ -758,10 +747,8 @@ uint32_t hknpStreamContactJacobianUtil_getCellIndexA(uint64_t world, uint64_t jh
     const uint8_t value5 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(value3)) << 7) + value4 + 0x3e);
     return static_cast<uint32_t>(value5);
 }
-}   // namespace ns_hknpStreamContactJacobianUtil_getCellIndexA
 
 // @f4 0x1416b3610
-namespace ns_hknpStreamContactJacobianUtil_getCellIndexB {
 uint32_t hknpStreamContactJacobianUtil_getCellIndexB(uint64_t world, uint64_t jh)
 {
     const int32_t value1 = *reinterpret_cast<const int32_t*>(jh + 0xc);
@@ -771,7 +758,6 @@ uint32_t hknpStreamContactJacobianUtil_getCellIndexB(uint64_t world, uint64_t jh
     const uint8_t value5 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(value3)) << 7) + value4 + 0x3e);
     return static_cast<uint32_t>(value5);
 }
-}   // namespace ns_hknpStreamContactJacobianUtil_getCellIndexB
 
 // @f4 0x1416b3640
 namespace ns_hknpStreamContactJacobianUtil_getTotalSize {
@@ -1128,7 +1114,6 @@ void hknpStreamContactSolver_buildJacobian(void* object, Source* source, void* c
 }   // namespace ns_hknpStreamContactSolver_buildJacobian
 
 // @f4 0x1416b6870
-namespace ns_hknpStreamContactSolver_buildJacobianV {
 extern void hknpStreamContactSolver_buildJacobian(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hknpStreamContactSolver_buildJacobianV(uint64_t self,uint64_t solverInfo,uint64_t manifold,uint64_t buildCfg, uint64_t constraintState,uint64_t cdBodyA,uint64_t cdBodyB,uint64_t writer)
@@ -1139,7 +1124,6 @@ void hknpStreamContactSolver_buildJacobianV(uint64_t self,uint64_t solverInfo,ui
   hknpStreamContactSolver_buildJacobian((uint64_t)(solverInfo), (uint64_t)(manifold), (uint64_t)(buildCfg), (uint64_t)(buffer48), (uint64_t)(constraintState), (uint64_t)(cdBodyA), (uint64_t)(cdBodyB), (uint64_t)(writer));
   return;
 }
-}   // namespace ns_hknpStreamContactSolver_buildJacobianV
 
 // @f4 0x1416b68e0
 namespace ns_hknpStreamContactSolver_cloneJacobianIntoStream {
@@ -1537,12 +1521,10 @@ void hknpStreamContactSolver::initInjector(hknpCsContactJacInjector* injector, c
 }   // namespace ns_hknpStreamContactSolver_initInjector
 
 // @f4 0x1416b88e0
-namespace ns_hknpStreamContactSolver_setMergeFriction {
 // The virtual setter has no observable effect in this build; its body is empty.
 void hknpStreamContactSolver_setMergeFriction()
 {
 }
-}   // namespace ns_hknpStreamContactSolver_setMergeFriction
 
 // @f4 0x1416b88f0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -13054,12 +13036,10 @@ hkBlockStreamBase::Reader::~Reader()
 }   // namespace ns_hkBlockStreamBase_Reader_dtor
 
 // @f4 0x1416d16f0
-namespace ns_hknpCsUint8Reader_dtor {
 // No-op stub: the function performs no work and returns without a value.
 void hknpCsUint8Reader_dtor()
 {
 }
-}   // namespace ns_hknpCsUint8Reader_dtor
 
 // @f4 0x1416d1700
 namespace ns_hkEnum_hknpContactSolverType_Enum_unsigned_char_operator_assign {
@@ -13275,7 +13255,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::hkBlockStreamBase_Reader_access(
 }   // namespace ns_hkBlockStreamBase_Reader_access
 
 // @f4 0x1416d1840
-namespace ns_hknpCsContactJacWriter_SolveStateInfo_add {
 void hknpCsContactJacWriter_SolveStateInfo_add(int* object, int count, int maximum)
 {
     *object += count;
@@ -13283,7 +13262,6 @@ void hknpCsContactJacWriter_SolveStateInfo_add(int* object, int count, int maxim
         maximum = object[1];
     object[1] = maximum;
 }
-}   // namespace ns_hknpCsContactJacWriter_SolveStateInfo_add
 
 // @f4 0x1416d1850
 namespace ns_hkSimdFloat32_addMul {
@@ -13462,7 +13440,6 @@ void StreamContactSolver::allocateTemps(hknpCsContactJacRange* jacRange, hknpCsU
 }   // namespace ns_StreamContactSolver_allocateTemps
 
 // @f4 0x1416d1ae0
-namespace ns_StreamContactSolver_WriterHelperContig_begin {
 extern void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock();
 
 void StreamContactSolver_WriterHelperContig_begin(void* apArg1, int apArg2, void*& apArg3)
@@ -13480,7 +13457,6 @@ void StreamContactSolver_WriterHelperContig_begin(void* apArg1, int apArg2, void
         apArg3 = hkBlockStreamBase_Writer_allocateAndAccessNewBlock();
     }
 }
-}   // namespace ns_StreamContactSolver_WriterHelperContig_begin
 
 // @f4 0x1416d4980
 namespace ns_StreamContactSolver_firePostBuildModifiers {

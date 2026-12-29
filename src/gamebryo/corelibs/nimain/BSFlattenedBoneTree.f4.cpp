@@ -1109,8 +1109,6 @@ SettingT<INISettingCollection> bUseFlattenedBoneTree("bUseFlattenedBoneTree:Debu
 }   // namespace ns_init_bUseFlattenedBoneTree
 
 // @f4 0x142bfdff0
-namespace ns_atexit_bUseFlattenedBoneTree {
 // src: PC_PDB_2019 0x142aeebc0: bUseFlattenedBoneTree. One definition, two functions: its dynamic initializer 0x142aeebc0 and its atexit
 // destructor 0x142bfdff0.
 SettingT<INISettingCollection> bUseFlattenedBoneTree("bUseFlattenedBoneTree:Debug", true);
-}   // namespace ns_atexit_bUseFlattenedBoneTree

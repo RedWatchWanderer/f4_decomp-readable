@@ -6,7 +6,6 @@
 #include <intrin.h>
 
 // @f4 0x142ae1ff0
-namespace ns_init_hknpCompoundShapeClass {
 extern unsigned char hknpCompoundShape_Members[];
 extern unsigned char hknpCompositeShapeClass[];
 extern unsigned char hknpCompoundShapeClass[];
@@ -17,10 +16,8 @@ void init_hknpCompoundShapeClass()
 {
     hkClass_ctor(hknpCompoundShapeClass, "hknpCompoundShape", hknpCompositeShapeClass, 192, 0, 0, 0, 0, hknpCompoundShape_Members, 4, 0, 0, 0, 2);
 }
-}   // namespace ns_init_hknpCompoundShapeClass
 
 // @f4 0x142ae2060
-namespace ns_init_hknpCompoundShapeKeyMaskClass {
 extern unsigned char hknpCompoundShapeKeyMaskClass[];
 extern unsigned char hknpShapeKeyMaskClass[];
 
@@ -30,4 +27,3 @@ void init_hknpCompoundShapeKeyMaskClass()
 {
     hkClass_ctor(hknpCompoundShapeKeyMaskClass, "hknpCompoundShapeKeyMask", hknpShapeKeyMaskClass, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpCompoundShapeKeyMaskClass

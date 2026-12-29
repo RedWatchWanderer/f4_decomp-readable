@@ -45,7 +45,6 @@ void hkBlockStreamBase_Stream_initBlockStream(Object2* apArg1, Object* apArg2, u
 }   // namespace ns_hkBlockStreamBase_Stream_initBlockStream
 
 // @f4 0x14175dae0
-namespace ns_hkBlockStreamBase_Stream_reset {
 extern void hkBlockStreamBase_Stream_clear(void);
 extern void hkBlockStreamBase_Stream_blockAlloc(uint64_t, uint64_t);
 
@@ -61,7 +60,6 @@ void hkBlockStreamBase_Stream_reset(int64_t self,uint64_t tlAllocator)
   hkBlockStreamBase_Stream_blockAlloc((uint64_t)(self), (uint64_t)(tlAllocator));
   return;
 }
-}   // namespace ns_hkBlockStreamBase_Stream_reset
 
 // @f4 0x14175db30
 namespace ns_hkBlockStreamBase_Stream_clear {
@@ -181,7 +179,6 @@ void Stream::append(void* __restrict tlAllocator, Stream* inStream)
 }   // namespace ns_hkBlockStreamBase_Stream_append
 
 // @f4 0x14175dca0
-namespace ns_hkBlockStreamBase_Stream_fixupConsumedBlocks {
 __declspec(noalias) void hkBlockStreamBase_Stream_blockAlloc(__int64, __int64, __int64, __int64);
 
 void hkBlockStreamBase_Stream_fixupConsumedBlocks(__int64 self, __int64 tlAllocator)
@@ -246,7 +243,6 @@ void hkBlockStreamBase_Stream_fixupConsumedBlocks(__int64 self, __int64 tlAlloca
     }
     return;
 }
-}   // namespace ns_hkBlockStreamBase_Stream_fixupConsumedBlocks
 
 // @f4 0x14175dd50
 namespace ns_hkBlockStreamBase_Stream_freeAllBlocksBeforeRange {
@@ -355,7 +351,6 @@ hkBlockStreamBase::Block* hkBlockStreamBase::Stream::blockAlloc(hkThreadLocalBlo
 }   // namespace ns_hkBlockStreamBase_Stream_blockAlloc
 
 // @f4 0x14175e040
-namespace ns_hkBlockStreamBase_Stream_popBack {
 extern void hkThreadLocalBlockStreamAllocator_blockFree(uint64_t, uint64_t);
 
 int64_t hkBlockStreamBase_Stream_popBack(int64_t self,uint64_t tlAllocator)
@@ -371,10 +366,8 @@ int64_t hkBlockStreamBase_Stream_popBack(int64_t self,uint64_t tlAllocator)
   *(int *)(self + 0x28) = *(int *)(self + 0x28) + -1;
   return value1;
 }
-}   // namespace ns_hkBlockStreamBase_Stream_popBack
 
 // @f4 0x14175e090
-namespace ns_hkBlockStreamBase_Stream_freeBlockWithIndex {
 extern void hkThreadLocalBlockStreamAllocator_blockFree(uint64_t, uint64_t);
 
 void hkBlockStreamBase_Stream_freeBlockWithIndex(int64_t self,uint64_t tlAllocator,uint64_t blockPpu,int index)
@@ -384,7 +377,6 @@ void hkBlockStreamBase_Stream_freeBlockWithIndex(int64_t self,uint64_t tlAllocat
   hkThreadLocalBlockStreamAllocator_blockFree((uint64_t)(tlAllocator), (uint64_t)(blockPpu));
   return;
 }
-}   // namespace ns_hkBlockStreamBase_Stream_freeBlockWithIndex
 
 // @f4 0x14175e0c0
 namespace ns_hkArrayUtil_construct_hkBlockStreamBase_Block {
@@ -413,7 +405,6 @@ template void hkArrayUtil::construct<hkBlockStreamBase::Block*>(hkBlockStreamBas
 }   // namespace ns_hkArrayUtil_construct_hkBlockStreamBase_Block
 
 // @f4 0x14175e0d0
-namespace ns_hkArrayUtil_constructWithArray_hkBlockStreamBase_Block {
 void hkArrayUtil_constructWithArray_hkBlockStreamBase_Block(uint64_t *t,int n,int64_t tcopy)
 {
   uint64_t *value1;
@@ -430,7 +421,6 @@ void hkArrayUtil_constructWithArray_hkBlockStreamBase_Block(uint64_t *t,int n,in
   }
   return;
 }
-}   // namespace ns_hkArrayUtil_constructWithArray_hkBlockStreamBase_Block
 
 // @f4 0x14175e100
 namespace ns_hkArrayUtil_constructWithCopy_hkBlockStreamBase_Block {

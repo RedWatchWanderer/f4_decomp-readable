@@ -614,7 +614,6 @@ bool BSTempEffectDebris_lambda_2a5ef3b9_operator_call(void* context, ManagedObje
 }   // namespace ns_BSTempEffectDebris_lambda_2a5ef3b9_operator_call
 
 // @f4 0x14072fdc0
-namespace ns_BSTempEffectDebris_lambda_2a5ef3b9_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -631,7 +630,6 @@ bool BSTempEffectDebris_lambda_2a5ef3b9_helper_func_cdecl(ManagedObject* const& 
     }
     return true;
 }
-}   // namespace ns_BSTempEffectDebris_lambda_2a5ef3b9_helper_func_cdecl
 
 // @f4 0x14072fec0
 namespace ns_BSList_BSTempEffectDebris_dtor {
@@ -1219,7 +1217,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectD
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectDebris
 
 // @f4 0x142a63d80
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempEffectDebris {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempEffectDebris();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1228,7 +1225,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempE
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempEffectDebris);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempEffectDebris
 
 // @f4 0x142a63d90
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectDebris {
@@ -1316,7 +1312,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSTempEffectDebris()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSTempEffectDebris
 
 // @f4 0x142a63e30
-namespace ns_init_bhkConvert_fBS2HkScaleSC_BSTempEffectDebris {
 extern float fHk2BSScaleSC_BSTempEffectDebris;
 extern float fBS2HkScaleSC_BSTempEffectDebris;
 
@@ -1325,7 +1320,6 @@ void init_bhkConvert_fBS2HkScaleSC_BSTempEffectDebris()
 {
     fBS2HkScaleSC_BSTempEffectDebris = 1.0f / fHk2BSScaleSC_BSTempEffectDebris;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSTempEffectDebris
 
 // @f4 0x142a63e50
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSTempEffectDebris {
@@ -1459,13 +1453,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffec
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectDebris
 
 // @f4 0x142bbd3a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempEffectDebris {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempEffectDebris()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempEffectDebris
 
 // @f4 0x142bbd3b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectDebris {

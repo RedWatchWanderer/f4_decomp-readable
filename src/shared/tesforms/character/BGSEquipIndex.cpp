@@ -28,7 +28,6 @@ extern "C" void BGSEquipIndex_SaveGame(uint32_t* value, Buffer* buffer)
 }   // namespace ns_BGSEquipIndex_SaveGame
 
 // @f4 0x1402abb70
-namespace ns_BGSEquipIndex_LoadGame {
 class BGSLoadGameBuffer;
 void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buffer, void* destination, uint32_t byteCount, uint32_t elementSize);
 
@@ -37,4 +36,3 @@ void LoadFourByteField(uint32_t& field, BGSLoadGameBuffer* buffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(buffer, &field, sizeof(field), sizeof(field));
 }
-}   // namespace ns_BGSEquipIndex_LoadGame

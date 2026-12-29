@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1413f7d20
-namespace ns_GameScript_mem_Cell_SetFogPlanes {
 // The lower-bound setter.  src: traced callee
 extern "C" void TESObjectCELL_SetDataFogNearPlane(void* a3, float f);
 
@@ -18,4 +17,3 @@ void GameScript_mem_Cell_SetFogPlanes(void* apVM, float auiStackID, void* apSelf
     TESObjectCELL_SetDataFogNearPlane(apSelf, lo);
     TESObjectCELL_SetDataFogFarPlane(apSelf, hi);
 }
-}   // namespace ns_GameScript_mem_Cell_SetFogPlanes

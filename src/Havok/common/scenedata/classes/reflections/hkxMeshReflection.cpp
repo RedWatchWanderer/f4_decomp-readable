@@ -95,7 +95,6 @@ void* getVtablehkxMeshUserChannelInfo()
 }   // namespace ns_getVtablehkxMeshUserChannelInfo
 
 // @f4 0x141a68f00
-namespace ns_finishLoadedObjecthkxMesh {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkxMesh_ctor(void* apThis);
@@ -105,7 +104,6 @@ void finishLoadedObjecthkxMesh(void* apThis)
 	if (apThis)
 		hkxMesh_ctor(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkxMesh
 
 // @f4 0x141a68f20
 namespace ns_cleanupLoadedObjecthkxMesh {
@@ -246,7 +244,6 @@ void hkxMesh_UserChannelInfo_dtor(Object* apArg1)
 }   // namespace ns_hkxMesh_UserChannelInfo_dtor
 
 // @f4 0x141a693b0
-namespace ns_hkxMesh_UserChannelInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -260,7 +257,6 @@ void hkxMesh_UserChannelInfo_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkxMesh_UserChannelInfo_operator_delete
 
 // @f4 0x141a69400
 namespace ns_hkxAttribute_operator_delete {
@@ -320,7 +316,6 @@ void hkxAttributeGroup_operator_delete(void* p)
 }   // namespace ns_hkxAttributeGroup_operator_delete
 
 // @f4 0x141a69480
-namespace ns_hkxAttributeHolder_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -334,7 +329,6 @@ void hkxAttributeHolder_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkxAttributeHolder_operator_delete
 
 // @f4 0x141a694d0
 namespace ns_hkxMesh_UserChannelInfo_scalar_deleting_dtor {
@@ -821,7 +815,6 @@ void hkArray<hkxAttributeGroup, hkContainerHeapAllocator>::clearAndDeallocate()
 }   // namespace ns_hkArray_hkxAttributeGroup_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x142ae7f00
-namespace ns_init_hkxMeshClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -839,7 +832,6 @@ void init_hkxMeshClass()
     hkClass_ctor(hkxMeshClass, "hkxMesh", hkReferencedObjectClass_2, 48,
                   0, 0, 0, 0, hkxMeshClass_Members, 2, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkxMeshClass
 
 // @f4 0x142ae7f70
 namespace ns_init_hkxMeshTypeInfo {
@@ -874,7 +866,6 @@ void init_hkxMeshTypeInfo()
 }   // namespace ns_init_hkxMeshTypeInfo
 
 // @f4 0x142ae7fd0
-namespace ns_init_hkxMeshUserChannelInfoClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -898,10 +889,8 @@ void hkClassInit_hkxMeshUserChannelInfo()
     hkClass_ctor(&hkxMeshUserChannelInfoClass, "hkxMeshUserChannelInfo", &hkxAttributeHolderClass, 0x30, 0, 0,
                   0, 0, hkxMesh_UserChannelInfoClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkxMeshUserChannelInfoClass
 
 // @f4 0x142ae8040
-namespace ns_init_hkxMeshUserChannelInfoTypeInfo {
 extern const char* hkxMeshUserChannelInfoTypeInfo;
 extern const char* hkxMeshUserChannelInfoTypeInfo_m_scopedName;
 extern void* hkxMeshUserChannelInfoTypeInfo_m_finishLoadedObjectFunction;
@@ -922,4 +911,3 @@ void init_hkxMeshUserChannelInfoTypeInfo()
 	hkxMeshUserChannelInfoTypeInfo_m_vtable = pType;
 	hkxMeshUserChannelInfoTypeInfo_m_size = 0x30;
 }
-}   // namespace ns_init_hkxMeshUserChannelInfoTypeInfo

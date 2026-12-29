@@ -352,7 +352,6 @@ void TrespassPackage_LoadGame(TrespassPackageLoadView* package, TrespassPackageL
 }   // namespace ns_TrespassPackage_LoadGame
 
 // @f4 0x140f5c050
-namespace ns_TrespassPackage_lambda_54218c50_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
@@ -362,7 +361,6 @@ int TrespassPackage_lambda_54218c50_operator_call(Target** slot)
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_TrespassPackage_lambda_54218c50_operator_call
 
 // @f4 0x140f5c080
 namespace ns_TrespassPackage_lambda_a233c70f_operator_call {
@@ -533,7 +531,6 @@ int TrespassPackage_lambda_d5a5ca68_operator_call(TypeMatcher* matcher, Form** s
 }   // namespace ns_TrespassPackage_lambda_d5a5ca68_operator_call
 
 // @f4 0x140f5c400
-namespace ns_TrespassPackage_lambda_610e710a_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
 int TrespassPackage_lambda_610e710a_operator_call(void* apArg1)
@@ -542,7 +539,6 @@ int TrespassPackage_lambda_610e710a_operator_call(void* apArg1)
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_TrespassPackage_lambda_610e710a_operator_call
 
 // @f4 0x140f5c440
 namespace ns_TrespassPackage_lambda_81c0d4cd_operator_call {
@@ -1329,7 +1325,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TrespassPackag
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TrespassPackage
 
 // @f4 0x142ab2510
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TrespassPackage {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TrespassPackage();
 
@@ -1337,7 +1332,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TrespassPackage()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TrespassPackage);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TrespassPackage
 
 // @f4 0x142ab2520
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TrespassPackage {
@@ -1416,7 +1410,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_TrespassPackage
 
 // @f4 0x142ab25e0
-namespace ns_init_Movement_Constants_fSmallAngleS_TrespassPackage {
 extern float DEG_1_TrespassPackage;
 extern float fSmallAngleS_TrespassPackage;
 
@@ -1424,7 +1417,6 @@ void init_Movement_Constants_fSmallAngleS_TrespassPackage()
 {
     fSmallAngleS_TrespassPackage = DEG_1_TrespassPackage;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_TrespassPackage
 
 // @f4 0x142ab2600
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TrespassPackage {
@@ -1515,13 +1507,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TrespassPackage()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TrespassPackage
 
 // @f4 0x142be6b20
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TrespassPackage {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TrespassPackage()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TrespassPackage
 
 // @f4 0x142be6b30
 namespace ns_atexit_Trespass_anonymous_namespace_QEventSource_evtSource {

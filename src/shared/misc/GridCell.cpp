@@ -1556,7 +1556,6 @@ void GridCellArray_QueuedDetachArray::BSTArray_GridCellArray_QueuedDetach_BSTArr
 }   // namespace ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_dtor
 
 // @f4 0x1401d47a0
-namespace ns_GridCellArray_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -1577,7 +1576,6 @@ void* GridCellArray_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_GridCellArray_scalar_deleting_dtor
 
 // @f4 0x1401d4800
 namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Add {
@@ -1818,14 +1816,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GridCe
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GridCell
 
 // @f4 0x1429b2150
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GridCell {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GridCell;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GridCell(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GridCell);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GridCell
 
 // @f4 0x1429b2160
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GridCell {
@@ -1890,7 +1886,6 @@ void init_bQueueCellAttachDetach()
 }   // namespace ns_init_bQueueCellAttachDetach
 
 // @f4 0x1429b22b0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_GridCell {
 extern float fHk2BSScaleSC_GridCell;
 extern float fBS2HkScaleSC_GridCell;
 
@@ -1899,7 +1894,6 @@ float init_bhkConvert_fBS2HkScaleSC_GridCell()
     fBS2HkScaleSC_GridCell = 1.0f / fHk2BSScaleSC_GridCell;
     return 1.0f / fHk2BSScaleSC_GridCell;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_GridCell
 
 // @f4 0x1429b2330
 namespace ns_init_bhkConvert_vBS2HkScaleSC_GridCell {
@@ -1945,13 +1939,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GridCell()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GridCell
 
 // @f4 0x142b5a900
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GridCell {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GridCell()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GridCell
 
 // @f4 0x142b5a910
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GridCell {

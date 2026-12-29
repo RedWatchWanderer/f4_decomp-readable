@@ -9,7 +9,6 @@
 #include "shared/RefCounted.h"
 
 // @f4 0x141c348d0
-namespace ns_NiBoolTimelineInterpolator_LoadBinary {
 void NiBoolInterpolator_LoadBinary();
 
 void NiBoolTimelineInterpolator_LoadBinary(void)
@@ -17,10 +16,8 @@ void NiBoolTimelineInterpolator_LoadBinary(void)
     NiBoolInterpolator_LoadBinary();
     return;
 }
-}   // namespace ns_NiBoolTimelineInterpolator_LoadBinary
 
 // @f4 0x141c348e0
-namespace ns_NiBoolTimelineInterpolator_LinkObject {
 void NiBoolInterpolator_LinkObject();
 
 void NiBoolTimelineInterpolator_LinkObject(void)
@@ -28,10 +25,8 @@ void NiBoolTimelineInterpolator_LinkObject(void)
     NiBoolInterpolator_LinkObject();
     return;
 }
-}   // namespace ns_NiBoolTimelineInterpolator_LinkObject
 
 // @f4 0x141c348f0
-namespace ns_NiBoolTimelineInterpolator_RegisterStreamables {
 void NiBoolInterpolator_RegisterStreamables();
 
 void NiBoolTimelineInterpolator_RegisterStreamables(void)
@@ -39,10 +34,8 @@ void NiBoolTimelineInterpolator_RegisterStreamables(void)
     NiBoolInterpolator_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiBoolTimelineInterpolator_RegisterStreamables
 
 // @f4 0x141c34900
-namespace ns_NiBoolTimelineInterpolator_SaveBinary {
 void NiBoolInterpolator_SaveBinary();
 
 void NiBoolTimelineInterpolator_SaveBinary(void)
@@ -50,10 +43,8 @@ void NiBoolTimelineInterpolator_SaveBinary(void)
     NiBoolInterpolator_SaveBinary();
     return;
 }
-}   // namespace ns_NiBoolTimelineInterpolator_SaveBinary
 
 // @f4 0x141c34910
-namespace ns_NiBoolTimelineInterpolator_IsEqual {
 void NiBoolInterpolator_IsEqual();
 
 void NiBoolTimelineInterpolator_IsEqual(void)
@@ -61,7 +52,6 @@ void NiBoolTimelineInterpolator_IsEqual(void)
     NiBoolInterpolator_IsEqual();
     return;
 }
-}   // namespace ns_NiBoolTimelineInterpolator_IsEqual
 
 // @f4 0x141c34920
 namespace ns_NiBoolTimelineInterpolator_CreateObject {
@@ -162,7 +152,6 @@ Object* NiBoolTimelineInterpolator_ctor_bool(Object* apThis)
 }   // namespace ns_NiBoolTimelineInterpolator_ctor_bool
 
 // @f4 0x141c34c20
-namespace ns_CreateNS_NiBoolTimelineInterpolator_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiBoolTimelineInterpolator_CreateObject();
 
@@ -171,7 +160,6 @@ void CreateNS_NiBoolTimelineInterpolator_Create(void)
     NiBoolTimelineInterpolator_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiBoolTimelineInterpolator_Create
 
 // @f4 0x141c34c30
 namespace ns_NiBoolTimelineInterpolator_dtor {
@@ -254,7 +242,6 @@ const NiRTTI* NiBoolTimelineInterpolator::GetRTTI() const
 }   // namespace ns_NiBoolTimelineInterpolator_GetRTTI
 
 // @f4 0x141c34ce0
-namespace ns_NiBoolTimelineInterpolator_Update {
 void NiInterpolator_Update();
 
 void NiBoolTimelineInterpolator_Update(void)
@@ -262,10 +249,8 @@ void NiBoolTimelineInterpolator_Update(void)
     NiInterpolator_Update();
     return;
 }
-}   // namespace ns_NiBoolTimelineInterpolator_Update
 
 // @f4 0x141c34cf0
-namespace ns_NiBoolTimelineInterpolator_Update_NiColorA {
 void NiInterpolator_Update_NiColorA();
 
 void NiBoolTimelineInterpolator_Update_NiColorA(void)
@@ -273,10 +258,8 @@ void NiBoolTimelineInterpolator_Update_NiColorA(void)
     NiInterpolator_Update_NiColorA();
     return;
 }
-}   // namespace ns_NiBoolTimelineInterpolator_Update_NiColorA
 
 // @f4 0x141c34d00
-namespace ns_NiBoolTimelineInterpolator_Update_NiPoint3 {
 void NiInterpolator_Update_NiPoint3();
 
 void NiBoolTimelineInterpolator_Update_NiPoint3(void)
@@ -284,10 +267,8 @@ void NiBoolTimelineInterpolator_Update_NiPoint3(void)
     NiInterpolator_Update_NiPoint3();
     return;
 }
-}   // namespace ns_NiBoolTimelineInterpolator_Update_NiPoint3
 
 // @f4 0x141c34d10
-namespace ns_NiBoolTimelineInterpolator_Update_NiQuatTransform {
 void NiInterpolator_Update_NiQuatTransform();
 
 void NiBoolTimelineInterpolator_Update_NiQuatTransform(void)
@@ -295,10 +276,8 @@ void NiBoolTimelineInterpolator_Update_NiQuatTransform(void)
     NiInterpolator_Update_NiQuatTransform();
     return;
 }
-}   // namespace ns_NiBoolTimelineInterpolator_Update_NiQuatTransform
 
 // @f4 0x141c34d20
-namespace ns_NiBoolTimelineInterpolator_Update_NiQuaternion {
 void NiInterpolator_Update_NiQuaternion();
 
 void NiBoolTimelineInterpolator_Update_NiQuaternion(void)
@@ -306,10 +285,8 @@ void NiBoolTimelineInterpolator_Update_NiQuaternion(void)
     NiInterpolator_Update_NiQuaternion();
     return;
 }
-}   // namespace ns_NiBoolTimelineInterpolator_Update_NiQuaternion
 
 // @f4 0x142af15b0
-namespace ns_init_NiBoolTimelineInterpolator_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBoolTimelineInterpolator_ms_RTTI;
@@ -321,4 +298,3 @@ void init_NiBoolTimelineInterpolator_ms_RTTI()
 {
     NiRTTI_ctor(&NiBoolTimelineInterpolator_ms_RTTI, "NiBoolTimelineInterpolator", &NiBoolInterpolator_ms_RTTI);
 }
-}   // namespace ns_init_NiBoolTimelineInterpolator_ms_RTTI

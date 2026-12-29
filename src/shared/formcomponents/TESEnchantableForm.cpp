@@ -226,7 +226,6 @@ bool TESEnchantableForm_lambda_4ec82376_operator_call(const uint32_t& key, void*
 }   // namespace ns_TESEnchantableForm_lambda_4ec82376_operator_call
 
 // @f4 0x140150710
-namespace ns_TESEnchantableForm_lambda_2421dda6_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
@@ -239,7 +238,6 @@ bool TESEnchantableForm_lambda_2421dda6_operator_call(const uint32_t& key, void*
     }
     return false;
 }
-}   // namespace ns_TESEnchantableForm_lambda_2421dda6_operator_call
 
 // @f4 0x1401507a0
 namespace ns_TESEnchantableForm_lambda_c20a0e6e_operator_call {
@@ -290,7 +288,6 @@ bool TESEnchantableForm_lambda_6e8c59af_operator_call(void* context, ManagedObje
 }   // namespace ns_TESEnchantableForm_lambda_6e8c59af_operator_call
 
 // @f4 0x140150840
-namespace ns_TESEnchantableForm_lambda_6e8c59af_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -307,7 +304,6 @@ bool TESEnchantableForm_lambda_6e8c59af_helper_func_cdecl(ManagedObject* const& 
     }
     return true;
 }
-}   // namespace ns_TESEnchantableForm_lambda_6e8c59af_helper_func_cdecl
 
 // @f4 0x1401508b0
 namespace ns_TESEnchantableForm_scalar_deleting_dtor {
@@ -437,13 +433,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESEnchantableForm(vo
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESEnchantableForm
 
 // @f4 0x142b57b90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESEnchantableForm {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESEnchantableForm()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESEnchantableForm
 
 // @f4 0x142b57ba0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESEnchantableForm {

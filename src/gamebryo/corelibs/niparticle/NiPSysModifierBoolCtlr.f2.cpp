@@ -3,7 +3,6 @@
 #include <cmath>
 
 // @f4 0x142af4170
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysModifierBoolCtlr {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysModifierBoolCtlr;
@@ -18,10 +17,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysModifierBoolCtlr()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysModifierBoolCtlr = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysModifierBoolCtlr
 
 // @f4 0x142af4190
-namespace ns_init_ISQRT_FACTOR_NiPSysModifierBoolCtlr {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -39,4 +36,3 @@ void init_ISQRT_FACTOR_NiPSysModifierBoolCtlr()
 
     ISQRT_FACTOR_NiPSysModifierBoolCtlr = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysModifierBoolCtlr

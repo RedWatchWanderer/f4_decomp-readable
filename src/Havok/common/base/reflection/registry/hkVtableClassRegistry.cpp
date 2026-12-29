@@ -115,7 +115,6 @@ hkVtableClassRegistry* hkVtableClassRegistrycreate() {
 }   // namespace ns_hkVtableClassRegistrycreate
 
 // @f4 0x142ae1eb0
-namespace ns_init_hkSingletonRegisterhkVtableClassRegistry {
 extern "C" {
     extern void* hkSingletonInitList_2;
     extern void* hkSingletonRegisterhkVtableClassRegistry_m_next;
@@ -127,4 +126,3 @@ void init_hkSingletonRegisterhkVtableClassRegistry() {
     hkSingletonRegisterhkVtableClassRegistry_m_next = temp;
     hkSingletonInitList_2 = (void*)&hkSingletonRegisterhkVtableClassRegistry;
 }
-}   // namespace ns_init_hkSingletonRegisterhkVtableClassRegistry

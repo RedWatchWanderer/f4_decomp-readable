@@ -14,54 +14,43 @@
 #include "BSTArray_inst.h"
 
 // @f4 0x141caaa20
-namespace ns_BSMultiBoundRoom_CreateClone {
 class BSMultiBoundRoom;
 
 int BSMultiBoundRoom_CreateClone(const BSMultiBoundRoom*)
 {
     return 0;
 }
-}   // namespace ns_BSMultiBoundRoom_CreateClone
 
 // @f4 0x141caaa30
-namespace ns_BSMultiBoundRoom_LoadBinary {
 class BSMultiBoundRoom;
 
 void BSMultiBoundRoom_LoadBinary(BSMultiBoundRoom*)
 {
 }
-}   // namespace ns_BSMultiBoundRoom_LoadBinary
 
 // @f4 0x141caaa40
-namespace ns_BSMultiBoundRoom_LinkObject {
 class BSMultiBoundRoom;
 
 void BSMultiBoundRoom_LinkObject(BSMultiBoundRoom*)
 {
 }
-}   // namespace ns_BSMultiBoundRoom_LinkObject
 
 // @f4 0x141caaa50
-namespace ns_BSMultiBoundRoom_RegisterStreamables {
 class BSMultiBoundRoom;
 
 bool BSMultiBoundRoom_RegisterStreamables(const BSMultiBoundRoom*)
 {
     return true;
 }
-}   // namespace ns_BSMultiBoundRoom_RegisterStreamables
 
 // @f4 0x141caaa60
-namespace ns_BSMultiBoundRoom_SaveBinary {
 class BSMultiBoundRoom;
 
 void BSMultiBoundRoom_SaveBinary(BSMultiBoundRoom*)
 {
 }
-}   // namespace ns_BSMultiBoundRoom_SaveBinary
 
 // @f4 0x141caaa70
-namespace ns_BSMultiBoundRoom_IsEqual {
 void NiObject_IsEqual();
 
 void BSMultiBoundRoom_IsEqual(void)
@@ -69,7 +58,6 @@ void BSMultiBoundRoom_IsEqual(void)
     NiObject_IsEqual();
     return;
 }
-}   // namespace ns_BSMultiBoundRoom_IsEqual
 
 // @f4 0x141caaa80
 namespace ns_BSMultiBoundRoom_ctor {
@@ -320,17 +308,14 @@ void BSMultiBoundRoom_OnVisible(Object* apThis, Arg1* apArg1)
 }   // namespace ns_BSMultiBoundRoom_OnVisible
 
 // @f4 0x141caae00
-namespace ns_BSMultiBoundRoom_GetMultiBoundRoom {
 class BSMultiBoundRoom;
 
 BSMultiBoundRoom* BSMultiBoundRoom_GetMultiBoundRoom(BSMultiBoundRoom* self)
 {
     return self;
 }
-}   // namespace ns_BSMultiBoundRoom_GetMultiBoundRoom
 
 // @f4 0x141caae10
-namespace ns_BSMultiBoundRoom_AddOccluder {
 uint64_t BSPointerAllocator_Allocate(uint64_t);
 
 void BSMultiBoundRoom_AddOccluder(uint64_t self, uint64_t apOccluder)
@@ -351,7 +336,6 @@ void BSMultiBoundRoom_AddOccluder(uint64_t self, uint64_t apOccluder)
         *reinterpret_cast<uint64_t*>(self + 0x170) = callResult331;
     }
 }
-}   // namespace ns_BSMultiBoundRoom_AddOccluder
 
 // @f4 0x141caae90
 namespace ns_BSMultiBoundRoom_RemoveOccluder {
@@ -927,7 +911,6 @@ void BSMultiBoundRoom::UpdateWorldBound()
 }   // namespace ns_BSMultiBoundRoom_UpdateWorldBound
 
 // @f4 0x141cab220
-namespace ns_BSMultiBoundRoom_UpdateDownwardPass {
 void NiNode_UpdateDownwardPass();
 
 void BSMultiBoundRoom_UpdateDownwardPass(void)
@@ -935,10 +918,8 @@ void BSMultiBoundRoom_UpdateDownwardPass(void)
     NiNode_UpdateDownwardPass();
     return;
 }
-}   // namespace ns_BSMultiBoundRoom_UpdateDownwardPass
 
 // @f4 0x141cab230
-namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -951,7 +932,6 @@ void* BSTArray_BSLight_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141cab2e0
 namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_dtor {
@@ -1133,7 +1113,6 @@ void NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSPortal_dtor(NodeLis
 }   // namespace ns_NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSPortal_dtor
 
 // @f4 0x141cab4f0
-namespace ns_BSMultiBoundRoom_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, unsigned char);
@@ -1153,7 +1132,6 @@ void* BSMultiBoundRoom_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSMultiBoundRoom_scalar_deleting_dtor
 
 // @f4 0x141cab580
 namespace ns_NiTPointerListBase_AddTail_BSOcclusionShape {
@@ -1638,7 +1616,6 @@ void* NiTPointerListBase_RemoveTail_BSOcclusionShape(List* list)
 }   // namespace ns_NiTPointerListBase_RemoveTail_BSOcclusionShape
 
 // @f4 0x142af4600
-namespace ns_init_BSMultiBoundRoom_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSMultiBoundRoom_ms_RTTI;
@@ -1650,4 +1627,3 @@ void init_BSMultiBoundRoom_ms_RTTI()
 {
     NiRTTI_ctor(&BSMultiBoundRoom_ms_RTTI, "BSMultiBoundRoom", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_BSMultiBoundRoom_ms_RTTI

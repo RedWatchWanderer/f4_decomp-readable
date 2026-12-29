@@ -45,8 +45,6 @@ SettingT<INISettingCollection> bUseSaveGameHistory("bUseSaveGameHistory:SaveGame
 }   // namespace ns_init_bUseSaveGameHistory
 
 // @f4 0x142bd82e0
-namespace ns_atexit_bUseSaveGameHistory {
 // src: PC_PDB_2019 0x142a9cc40: bUseSaveGameHistory. One definition, two functions: its dynamic initializer 0x142a9cc40 and its atexit
 // destructor 0x142bd82e0.
 SettingT<INISettingCollection> bUseSaveGameHistory("bUseSaveGameHistory:SaveGame", false);
-}   // namespace ns_atexit_bUseSaveGameHistory

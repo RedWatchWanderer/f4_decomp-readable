@@ -1435,7 +1435,6 @@ big2_predefinedEntityName(const ENCODING *enc, const char *ptr,
 }   // namespace f4m_14244ae40
 
 // @f4 0x14244b360
-namespace ns_IsWhitespaceCharacter {
 // Returns 1 for tab, line feed, carriage return and space, and 0 otherwise.  src: reasoned name
 int IsWhitespaceCharacter(int c)
 {
@@ -1449,7 +1448,6 @@ int IsWhitespaceCharacter(int c)
     }
     return 0;
 }
-}   // namespace ns_IsWhitespaceCharacter
 
 // @f4 0x14244c230
 namespace ns_XmlGetUtf8InternalEncoding {
@@ -1607,7 +1605,6 @@ extern "C" int32_t XmlInitEncodingNS(Target* self, void* param_rdx, void* param_
 }   // namespace ns_XmlInitEncodingNS
 
 // @f4 0x14244c620
-namespace ns_XmlParseXmlDeclNS {
 void findEncodingNS(unsigned int first, void* second, void* third, void* fourth, void* fifth, void* sixth, void* seventh, void* eighth, void* ninth, void* tenth);
 
 void doParseXmlDecl(void* object, unsigned int first, void* second, void* third, void* fourth, void* fifth, void* sixth, void* seventh, void* eighth, void* ninth, void* tenth);
@@ -1616,18 +1613,14 @@ void XmlParseXmlDeclNS(unsigned int first, void* second, void* third, void* four
 {
     doParseXmlDecl(&findEncodingNS, first, second, third, fourth, fifth, sixth, seventh, eighth, ninth, tenth);
 }
-}   // namespace ns_XmlParseXmlDeclNS
 
 // @f4 0x14244c9d0
-namespace ns_xmlrole_error {
 int xmlrole_error()
 {
     return 0;
 }
-}   // namespace ns_xmlrole_error
 
 // @f4 0x14244c9e0
-namespace ns_xmlrole_common {
 extern unsigned char xmlrole_error_address[];
 
 uint32_t xmlrole_common(uint64_t arg1, uint64_t arg2)
@@ -1643,7 +1636,6 @@ uint32_t xmlrole_common(uint64_t arg1, uint64_t arg2)
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(xmlrole_error_address);
     return (static_cast<uint32_t>(reinterpret_cast<uintptr_t>(xmlrole_error_address)) | 0xffffffffu);
 }
-}   // namespace ns_xmlrole_common
 
 // @f4 0x14244df70
 namespace ns_create_node {
@@ -1862,7 +1854,6 @@ Object* Scaleform_Render_MaskEffect_ctor(Object* apArg1, void* apArg2, int apArg
 }   // namespace ns_Scaleform_Render_MaskEffect_ctor
 
 // @f4 0x14244ec50
-namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_ctor {
 extern uint8_t* Scaleform_Render_ProjectionMatrix3DEffect_vftable;
 uint64_t Scaleform_Render_SortKey_ctor_Matrix4x4Ref(uint8_t *, uint32_t, uint8_t *);
 
@@ -1904,7 +1895,6 @@ uint8_t * Scaleform_Render_ProjectionMatrix3DEffect_ctor(uint8_t *self,uint8_t *
     (*(void (**)(int64_t *, uint64_t))(*m_s18.f0 + 0x10))(m_s18.f0,m_s18.f1);
     return self;
 }
-}   // namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_ctor
 
 // @f4 0x14244ed30
 namespace ns_Scaleform_Render_UserDataEffect_ctor {
@@ -2085,7 +2075,6 @@ void* Scaleform_Render_BlendModeEffect_scalar_deleting_dtor(void* apThis, unsign
 }   // namespace ns_Scaleform_Render_BlendModeEffect_scalar_deleting_dtor
 
 // @f4 0x14244f500
-namespace ns_Scaleform_Render_CacheEffect_scalar_deleting_dtor {
 extern "C" void* Scaleform_Render_CacheEffect_vftable;
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
@@ -2099,7 +2088,6 @@ extern "C" void* Scaleform_Render_CacheEffect_scalar_deleting_dtor(void* self, u
     }
     return self;
 }
-}   // namespace ns_Scaleform_Render_CacheEffect_scalar_deleting_dtor
 
 // @f4 0x14244f540
 namespace ns_Scaleform_Render_FilterEffect_scalar_deleting_dtor {
@@ -2433,7 +2421,6 @@ void FilterEffect::ChainNext(BundleEntryRange* chain, BundleEntryRange*)
 }   // namespace ns_Scaleform_Render_FilterEffect_ChainNext
 
 // @f4 0x14244f780
-namespace ns_Scaleform_Render_MaskEffect_ChainNext {
 void Scaleform_Render_MaskEffect_ChainNext(int64_t self,int64_t *chain,uint64_t *maskChain)
 
 {
@@ -2497,7 +2484,6 @@ void Scaleform_Render_MaskEffect_ChainNext(int64_t self,int64_t *chain,uint64_t 
   return;
 
 }
-}   // namespace ns_Scaleform_Render_MaskEffect_ChainNext
 
 // @f4 0x14244f850
 namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_ChainNext {
@@ -2699,12 +2685,10 @@ void* Scaleform_Render_SortKey_GetData(UnkObject* self) {
 }   // namespace ns_Scaleform_Render_SortKey_GetData
 
 // @f4 0x14244f990
-namespace ns_Scaleform_Render_BundleEntry_GetNextPattern {
 __int64 Scaleform_Render_BundleEntry_GetNextPattern(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_Scaleform_Render_BundleEntry_GetNextPattern
 
 // @f4 0x14244f9a0
 namespace ns_Scaleform_Render_BlendModeEffect_GetRange {
@@ -2747,7 +2731,6 @@ void Scaleform_Render_BlendModeEffect_GetRange(Object* apThis, Arg1* apArg1)
 }   // namespace ns_Scaleform_Render_BlendModeEffect_GetRange
 
 // @f4 0x14244f9c0
-namespace ns_Scaleform_Render_FilterEffect_GetRange {
 uint64_t Scaleform_Render_FilterEffect_GetRange(uint64_t self, uint64_t result)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x18);
@@ -2766,7 +2749,6 @@ uint64_t Scaleform_Render_FilterEffect_GetRange(uint64_t self, uint64_t result)
     *reinterpret_cast<uint32_t*>(result + 0x10) = value3;
     return value4;
 }
-}   // namespace ns_Scaleform_Render_FilterEffect_GetRange
 
 // @f4 0x14244fa00
 namespace ns_Scaleform_Render_MaskEffect_GetRange {
@@ -3093,58 +3075,46 @@ void* Scaleform_Render_ViewMatrix3DEffect_GetSourceNode(UnkObject* self) {
 }   // namespace ns_Scaleform_Render_ViewMatrix3DEffect_GetSourceNode
 
 // @f4 0x14244fb00
-namespace ns_Scaleform_Render_BlendModeEffect_GetType {
 // Returns the fixed value 0x1; what the value means is not known yet.
 int Scaleform_Render_BlendModeEffect_GetType()
 {
     return 0x1;
 }
-}   // namespace ns_Scaleform_Render_BlendModeEffect_GetType
 
 // @f4 0x14244fb10
-namespace ns_Scaleform_Render_FilterEffect_GetType {
 // Returns the fixed value 0x3; what the value means is not known yet.
 int Scaleform_Render_FilterEffect_GetType()
 {
     return 0x3;
 }
-}   // namespace ns_Scaleform_Render_FilterEffect_GetType
 
 // @f4 0x14244fb20
-namespace ns_Scaleform_Render_MaskEffect_GetType {
 // Returns the fixed value 0x4; what the value means is not known yet.
 int Scaleform_Render_MaskEffect_GetType()
 {
     return 0x4;
 }
-}   // namespace ns_Scaleform_Render_MaskEffect_GetType
 
 // @f4 0x14244fb30
-namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_GetType {
 // Returns the fixed value 0x6; what the value means is not known yet.
 int Scaleform_Render_ProjectionMatrix3DEffect_GetType()
 {
     return 0x6;
 }
-}   // namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_GetType
 
 // @f4 0x14244fb40
-namespace ns_Scaleform_Render_UserDataEffect_GetType {
 // Returns the fixed value 0x7; what the value means is not known yet.
 int Scaleform_Render_UserDataEffect_GetType()
 {
     return 0x7;
 }
-}   // namespace ns_Scaleform_Render_UserDataEffect_GetType
 
 // @f4 0x14244fb50
-namespace ns_Scaleform_Render_ViewMatrix3DEffect_GetType {
 // Returns the fixed value 0x5; what the value means is not known yet.
 int Scaleform_Render_ViewMatrix3DEffect_GetType()
 {
     return 0x5;
 }
-}   // namespace ns_Scaleform_Render_ViewMatrix3DEffect_GetType
 
 // @f4 0x14244fb60
 namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_GetUserDataFloat {
@@ -3233,7 +3203,6 @@ void Scaleform_Render_BundleEntry_SetNextPattern(Object* object, uint64_t value)
 }   // namespace ns_Scaleform_Render_BundleEntry_SetNextPattern
 
 // @f4 0x14244fbd0
-namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_SetUserDataFloat {
 void Scaleform_Render_MatrixPoolImpl_HMatrix_SetUserData(void* a, void* b, uint64_t bytes);
 
 // Reasoned: Scaleform_Render_MatrixPoolImpl_HMatrix_SetUserData for a count of 32-bit items.
@@ -3241,7 +3210,6 @@ void Scaleform_Render_MatrixPoolImpl_HMatrix_SetUserDataFloat(void* a, void* b, 
 {
     Scaleform_Render_MatrixPoolImpl_HMatrix_SetUserData(a, b, count * 4);
 }
-}   // namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_SetUserDataFloat
 
 // @f4 0x142450310
 namespace ns_Scaleform_Render_BlendModeEffect_UpdateCxform {
@@ -3524,7 +3492,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_CacheEffectChain_UpdateEffects
 
 // @f4 0x1424504c0
-namespace ns_Scaleform_Render_BlendModeEffect_UpdateMatrix {
 extern "C" void Scaleform_Render_MatrixPoolImpl_HMatrix_SetMatrix2D(void* param_rcx);
 
 bool Scaleform_Render_BlendModeEffect_UpdateMatrix(void* self)
@@ -3532,7 +3499,6 @@ bool Scaleform_Render_BlendModeEffect_UpdateMatrix(void* self)
     Scaleform_Render_MatrixPoolImpl_HMatrix_SetMatrix2D((uint8_t*)self + 0x98);
     return true;
 }
-}   // namespace ns_Scaleform_Render_BlendModeEffect_UpdateMatrix
 
 // @f4 0x142450ae0
 namespace ns_Scaleform_Render_MaskEffect_UpdateMatrix {
@@ -3633,7 +3599,6 @@ void Scaleform_Render_CacheEffectChain_updateBundleChain(void* visitor, ChainNod
 }   // namespace ns_Scaleform_Render_CacheEffectChain_updateBundleChain
 
 // @f4 0x142b37fa0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_CacheEffect {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -3644,4 +3609,3 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_CacheEffect

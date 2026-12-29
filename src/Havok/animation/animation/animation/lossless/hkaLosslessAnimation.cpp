@@ -432,14 +432,12 @@ void hkaLosslessCompressedAnimation::sampleIndividualFloatTracks(float time, con
 #pragma pop_macro("hkSse_floatTwo")
 
 // @f4 0x141fa3480
-namespace ns_hkaLosslessCompressedAnimation_getSizeInBytes {
 // src: PC_PDB_2019 0x141fa3480 (declaration types; members are read and written at byte offsets)
 
 int32_t hkaLosslessCompressedAnimation_getSizeInBytes(uint8_t* self)
 {
     return (int32_t)(((uint64_t)*(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_rotationTypeAndOffsets_m_size + (((uint64_t)((((*(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_floats_m_size + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_staticScales_m_size) + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_dynamicScales_m_size) + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_staticTranslations_m_size) + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_dynamicTranslations_m_size) + (((uint64_t)(*(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_scaleTypeAndOffsets_m_size + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_translationTypeAndOffsets_m_size) + (((uint64_t)(*(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_staticRotations_m_size + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_dynamicRotations_m_size) + (uint64_t)0xe) * (uint64_t)2)) * (uint64_t)2)) * (uint64_t)2)) + ((uint64_t)*(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_rotationTypeAndOffsets_m_size + (((uint64_t)((((*(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_floats_m_size + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_staticScales_m_size) + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_dynamicScales_m_size) + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_staticTranslations_m_size) + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_dynamicTranslations_m_size) + (((uint64_t)(*(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_scaleTypeAndOffsets_m_size + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_translationTypeAndOffsets_m_size) + (((uint64_t)(*(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_staticRotations_m_size + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_dynamicRotations_m_size) + (uint64_t)0xe) * (uint64_t)2)) * (uint64_t)2)) * (uint64_t)2)));
 }
-}   // namespace ns_hkaLosslessCompressedAnimation_getSizeInBytes
 
 // @f4 0x141fa34d0
 namespace ns_hkaLosslessCompressedAnimation_getNumOriginalFrames {

@@ -2078,11 +2078,9 @@ SettingT<INISettingCollection> sSurfaceTexture("sSurfaceTexture:Water", "water")
 }   // namespace ns_init_sSurfaceTexture
 
 // @f4 0x142bc0040
-namespace ns_atexit_fRefractionWaterPlaneBias {
 // src: PC_PDB_2019 0x142a694b0: fRefractionWaterPlaneBias. One definition, two functions: its dynamic initializer 0x142a694b0 and its atexit
 // destructor 0x142bc0040.
 SettingT<INISettingCollection> fRefractionWaterPlaneBias("fRefractionWaterPlaneBias:Water", 3.0f);
-}   // namespace ns_atexit_fRefractionWaterPlaneBias
 
 // @f4 0x142bc0080
 namespace ns_atexit_sSurfaceTexture {

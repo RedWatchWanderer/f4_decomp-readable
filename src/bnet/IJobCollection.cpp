@@ -6,7 +6,6 @@
 #include <intrin.h>
 
 // @f4 0x1425ec410
-namespace ns_bnet_IJobCollection_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -17,4 +16,3 @@ void bnet_IJobCollection_dtor(void* self)
 {
     *(void**)self = bnet_IJobCollection_vftable;
 }
-}   // namespace ns_bnet_IJobCollection_dtor

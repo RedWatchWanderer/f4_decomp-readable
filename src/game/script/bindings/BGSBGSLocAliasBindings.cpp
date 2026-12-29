@@ -799,7 +799,6 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* object, void
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSLocAlias
 
 // @f4 0x1413aa300
-namespace ns_BSScript_TypeTraits_BGSLocation_CreateVarFromValue_BGSBGSLocAliasBindings {
 void BSScript_Internal_CreateVarFromValue_BGSLocation_BGSBGSLocAliasBindings(void* apThis);
 
 void* BSScript_TypeTraits_BGSLocation_CreateVarFromValue_BGSBGSLocAliasBindings(void* apThis)
@@ -807,7 +806,6 @@ void* BSScript_TypeTraits_BGSLocation_CreateVarFromValue_BGSBGSLocAliasBindings(
 	BSScript_Internal_CreateVarFromValue_BGSLocation_BGSBGSLocAliasBindings(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScript_TypeTraits_BGSLocation_CreateVarFromValue_BGSBGSLocAliasBindings
 
 // @f4 0x1413aa320
 namespace ns_BSScript_TypeTraits_BGSLocAlias_ExtractFromVariable {
@@ -1173,7 +1171,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSBGSLocAliasBindings()
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSLocAliasBindings
 
 // @f4 0x142ad6e60
-namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSLocAliasBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSBGSLocAliasBindings;
 
@@ -1186,7 +1183,6 @@ void init_BSScript_Constants_sSelfVarNameC_BGSBGSLocAliasBindings()
     BSFixedString_ctor_char(&sSelfVarNameC_BGSBGSLocAliasBindings, "self");
     atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSBGSLocAliasBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSLocAliasBindings
 
 // @f4 0x142ad6e90
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSLocAliasBindings {
@@ -1236,14 +1232,12 @@ void init_ScriptShared_sUserFlagConditional_BGSBGSLocAliasBindings()
 }   // namespace ns_init_ScriptShared_sUserFlagConditional_BGSBGSLocAliasBindings
 
 // @f4 0x142bf89e0
-namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSLocAliasBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sBaseObjectNameC_BGSBGSLocAliasBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSLocAliasBindings() { BSFixedString_dtor(&sBaseObjectNameC_BGSBGSLocAliasBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSLocAliasBindings
 
 // @f4 0x142bf89f0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSLocAliasBindings {
@@ -1276,14 +1270,12 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSLocAliasBindings() { BSFixed
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSLocAliasBindings
 
 // @f4 0x142bf8a20
-namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocAliasBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSLocAliasBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocAliasBindings() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BGSBGSLocAliasBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocAliasBindings
 
 // @f4 0x142bf8a30
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSBGSLocAliasBindings {

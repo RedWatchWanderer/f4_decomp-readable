@@ -1206,7 +1206,6 @@ uint32_t GameVM_ProcessEvent_InputEnableLayerDestroyedEvent(char* self, char* ar
 }   // namespace ns_GameVM_ProcessEvent_InputEnableLayerDestroyedEvent
 
 // @f4 0x1413736d0
-namespace ns_GameVM_ProcessEvent_TESFormDeleteEvent {
 uint64_t GameScript_HandlePolicy_GetHandleForFormID(uint32_t);
 uint64_t GameVM_ForceReleaseObject(uint64_t, uint64_t);
 
@@ -1220,7 +1219,6 @@ uint32_t GameVM_ProcessEvent_TESFormDeleteEvent(uint64_t self, uint64_t arEvt)
     GameVM_ForceReleaseObject(self - 0x28, callResult1);
     return 0;
 }
-}   // namespace ns_GameVM_ProcessEvent_TESFormDeleteEvent
 
 // @f4 0x141373700
 namespace ns_GameVM_ProcessEvent_TESFormIDRemapEvent {
@@ -5504,7 +5502,6 @@ void FormatLabel(void*** a, void* dst) {
 }   // namespace ns_BGSGameVM_lambda_c44894a3_operator_call
 
 // @f4 0x141379090
-namespace ns_BGSGameVM_lambda_be5b9ff7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -5514,7 +5511,6 @@ bool BGSGameVM_lambda_be5b9ff7_operator_call(unsigned int* apValue, void** appOb
 		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_BGSGameVM_lambda_be5b9ff7_operator_call
 
 // @f4 0x141379110
 namespace ns_BGSGameVM_lambda_aef38fe0_operator_call {
@@ -6779,7 +6775,6 @@ void BSTSingletonSDM_InitSDM_BasicEventHandler(void* apArg1)
 }   // namespace ns_BSTSingletonSDM_InitSDM_BasicEventHandler
 
 // @f4 0x14137a420
-namespace ns_BSTSingletonSDM_InitSDM_FragmentEventHandler {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_FragmentEventHandler[];
 extern void* BSTSingletonSDMBase_pinstanceS_FragmentEventHandler;
 void* GameScript_FragmentEventHandler_ctor(void*, void*);
@@ -6791,7 +6786,6 @@ void BSTSingletonSDM_InitSDM_FragmentEventHandler(void* apArg1)
         BSTSingletonSDMBase_pinstanceS_FragmentEventHandler = GameScript_FragmentEventHandler_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_FragmentEventHandler, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_FragmentEventHandler
 
 // @f4 0x14137a450
 namespace ns_BSTSingletonSDM_InitSDM_InventoryEventHandler {
@@ -8606,7 +8600,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_BSScript_ErrorLogger_BSTScatter
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSScript_ErrorLogger_BSTScatterTableKernel
 
 // @f4 0x14137c200
-namespace ns_std_Callable_obj_ApplyX_Object {
 char* BSTObjectArena_Reserve_Object(char*);
 void BSScript_Object_IncRef(char*);
 
@@ -8624,7 +8617,6 @@ uint32_t std_Callable_obj_ApplyX_Object(char* self, char* _V0)
     }
     return 1;
 }
-}   // namespace ns_std_Callable_obj_ApplyX_Object
 
 // @f4 0x14137c3f0
 namespace ns_BSMemStorageAllocated_BSMemStorageHeapAllocator_ctor {
@@ -9525,7 +9517,6 @@ GameScript::HandlePolicy::HandlePolicy()
 }   // namespace ns_GameScript_HandlePolicy_ctor
 
 // @f4 0x14137d9e0
-namespace ns_BSScript_IClientVM_ctor {
 extern const char BSScript_IClientVM_vftable[];
 
 DispatchObject* BSScript_IClientVM_ctor(DispatchObject* self)
@@ -9533,7 +9524,6 @@ DispatchObject* BSScript_IClientVM_ctor(DispatchObject* self)
     self->dispatch = BSScript_IClientVM_vftable;
     return self;
 }
-}   // namespace ns_BSScript_IClientVM_ctor
 
 // @f4 0x14137d9f0
 namespace ns_BSScript_IObjectHandlePolicy_ctor {
@@ -10962,7 +10952,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_f4e053b2_dtor()
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f4e053b2_dtor
 
 // @f4 0x14137ed20
-namespace ns_std_unique_ptr_dtor_ReadableStringTable {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 
@@ -10983,7 +10972,6 @@ void std_unique_ptr_dtor_ReadableStringTable(void* apArg1)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, arg1, 0);
     }
 }
-}   // namespace ns_std_unique_ptr_dtor_ReadableStringTable
 
 // @f4 0x14137edb0
 namespace ns_BaseCallbackAdapter_dtor {
@@ -12473,7 +12461,6 @@ void* BSTObjectArena_scalar_deleting_dtor_BSScript(void* apArg1, int apArg2)
 }   // namespace ns_BSTObjectArena_scalar_deleting_dtor_BSScript
 
 // @f4 0x14137ffb0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSScript_ErrorLogger {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -12494,7 +12481,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ErrorLogger(void* apArg1, int ap
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSScript_ErrorLogger
 
 // @f4 0x141380010
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTSmallSharedArray_BoundScript {
@@ -13442,7 +13428,6 @@ void* BSScript_ISavePatcherInterface_scalar_deleting_dtor(void* apArg1, int apAr
 }   // namespace ns_BSScript_ISavePatcherInterface_scalar_deleting_dtor
 
 // @f4 0x141380ae0
-namespace ns_BSScript_IStackCallbackFunctor_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -13462,7 +13447,6 @@ void* BSScript_IStackCallbackFunctor_scalar_deleting_dtor(void* apArg1, int apAr
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_IStackCallbackFunctor_scalar_deleting_dtor
 
 // @f4 0x141380b40
 namespace ns_BSScript_IStackCallbackSaveInterface_scalar_deleting_dtor {
@@ -14156,7 +14140,6 @@ void BSTObjectArena_ClearFront_Object(char* self, uint8_t abFreeMemory)
 }   // namespace ns_BSTObjectArena_ClearFront_Object
 
 // @f4 0x141381480
-namespace ns_BSTObjectArena_ClearFront_ReadableStringTable {
 // src: PC_PDB_2019 0x141381480 (declaration types; members are read and written at byte offsets)
 
 void BSTObjectArenaScrapAlloc_Deallocate(uint8_t*, uint8_t*);
@@ -14187,7 +14170,6 @@ void BSTObjectArena_ClearFront_ReadableStringTable(uint8_t* self, bool abFreeMem
     }
     *(uint32_t*)(self + 0x38) = (*(uint32_t*)(self + 0x38) - 1);
 }
-}   // namespace ns_BSTObjectArena_ClearFront_ReadableStringTable
 
 // @f4 0x141381510
 namespace ns_BSTScatterTableKernel_ConstructEntry_ErrorLogger {
@@ -14588,7 +14570,6 @@ extern "C" void* BSTScatterTableBase_EndImpl_ErrorLogger(TargetObject* this_ptr,
 }   // namespace ns_BSTScatterTableBase_EndImpl_ErrorLogger
 
 // @f4 0x141381b40
-namespace ns_BaseCallbackAdapter_EndMultiDispatch {
 void BaseCallbackAdapter_DecrementWaitingAndCall();
 
 void BaseCallbackAdapter_EndMultiDispatch(void)
@@ -14596,7 +14577,6 @@ void BaseCallbackAdapter_EndMultiDispatch(void)
     BaseCallbackAdapter_DecrementWaitingAndCall();
     return;
 }
-}   // namespace ns_BaseCallbackAdapter_EndMultiDispatch
 
 // @f4 0x141381b50
 namespace ns_BSTHashMapBase_GetAt_ErrorLogger {
@@ -15060,12 +15040,10 @@ void CachedErrorMessageImpl_GetErrorMessage(CachedErrorMessage* self, void** out
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f4e053b2_GetErrorMsg
 
 // @f4 0x1413821c0
-namespace ns_GameScript_ObjectBindPolicy_GetExtraInfoSize {
 int GameScript_ObjectBindPolicy_GetExtraInfoSize()
 {
     return 0;
 }
-}   // namespace ns_GameScript_ObjectBindPolicy_GetExtraInfoSize
 
 // @f4 0x1413821d0
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSScript_ErrorLogger {
@@ -15345,7 +15323,6 @@ void BSTSingletonSDM_InitSDM_DistanceEventHandler()
 }   // namespace ns_BSTSingletonSDM_InitSDM_DistanceEventHandler
 
 // @f4 0x141382420
-namespace ns_BSTSingletonSDM_InitSDM_LOSEventHandler {
 struct Singleton;
 struct SingletonSource;
 extern Singleton* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
@@ -15358,7 +15335,6 @@ void BSTSingletonSDM_InitSDM_LOSEventHandler()
     if (!BSTSingletonSDMBase_pinstanceS_LOSEventHandler)
         BSTSingletonSDMBase_pinstanceS_LOSEventHandler = GameScript_LOSEventHandler_ctor(&BSTSingletonSDMOpStaticBuffer_GameScript_LOSEventHandler_QBuffer_cBuffer);
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_LOSEventHandler
 
 // @f4 0x141382450
 namespace ns_BSTSingletonSDM_InitSDM_MenuEventHandler {
@@ -15473,7 +15449,6 @@ void BSTSingletonSDMBase_InitSDM_CombatEventHandler()
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_CombatEventHandler
 
 // @f4 0x1413825a0
-namespace ns_BSTSingletonSDMBase_InitSDM_CustomEventHandler {
 struct Singleton;
 struct SingletonSource;
 extern Singleton* BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
@@ -15486,7 +15461,6 @@ void BSTSingletonSDMBase_InitSDM_CustomEventHandler()
     if (!BSTSingletonSDMBase_pinstanceS_CustomEventHandler)
         BSTSingletonSDMBase_pinstanceS_CustomEventHandler = GameScript_CustomEventHandler_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_CustomEventHandler);
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_CustomEventHandler
 
 // @f4 0x1413825d0
 namespace ns_BSTSingletonSDMBase_InitSDM_DistanceEventHandler {
@@ -15601,7 +15575,6 @@ void BSTSingletonSDMBase_InitSDM_TrackedStatsEventHandler()
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_TrackedStatsEventHandler
 
 // @f4 0x141382720
-namespace ns_BSTSingletonSDMBase_InitSDM_WaitEventHandler {
 struct Singleton;
 struct SingletonSource;
 extern Singleton* BSTSingletonSDMBase_pinstanceS_WaitEventHandler;
@@ -15614,7 +15587,6 @@ void BSTSingletonSDMBase_InitSDM_WaitEventHandler()
     if (!BSTSingletonSDMBase_pinstanceS_WaitEventHandler)
         BSTSingletonSDMBase_pinstanceS_WaitEventHandler = GameScript_WaitEventHandler_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_WaitEventHandler);
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_WaitEventHandler
 
 // @f4 0x141382770
 namespace ns_BSTSingletonSDM_KillSDM_BasicEventHandler {
@@ -16353,12 +16325,10 @@ void BSTScatterTableKernel_NoOpFunctor_BSScript_ErrorLogger()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSScript_ErrorLogger
 
 // @f4 0x141382cf0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_ObjectBindPolicy {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_ObjectBindPolicy()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ObjectBindPolicy
 
 // @f4 0x141382d00
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTSmallSharedArray_BoundScript {

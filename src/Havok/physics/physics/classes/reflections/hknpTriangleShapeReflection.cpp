@@ -7,7 +7,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141dee2b0
-namespace ns_finishLoadedObjecthknpTriangleShape {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpTriangleShape_ctor(void* apThis);
@@ -17,7 +16,6 @@ void finishLoadedObjecthknpTriangleShape(void* apThis)
 	if (apThis)
 		hknpTriangleShape_ctor(apThis);
 }
-}   // namespace ns_finishLoadedObjecthknpTriangleShape
 
 // @f4 0x141dee2d0
 namespace ns_cleanupLoadedObjecthknpTriangleShape {
@@ -61,7 +59,6 @@ void* getVtablehknpTriangleShape()
 }   // namespace ns_getVtablehknpTriangleShape
 
 // @f4 0x142b04620
-namespace ns_init_hknpTriangleShapeClass {
 extern unsigned char hknpConvexPolytopeShapeClass[];
 extern unsigned char hknpTriangleShapeClass[];
 
@@ -71,10 +68,8 @@ void init_hknpTriangleShapeClass()
 {
     hkClass_ctor(hknpTriangleShapeClass, "hknpTriangleShape", hknpConvexPolytopeShapeClass, 80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hknpTriangleShapeClass
 
 // @f4 0x142b04680
-namespace ns_init_hknpTriangleShapeTypeInfo {
 extern const void* hknpTriangleShapeTypeInfo;
 extern const void* hknpTriangleShapeTypeInfo_m_scopedName;
 extern void (*hknpTriangleShapeTypeInfo_m_finishLoadedObjectFunction)();
@@ -97,4 +92,3 @@ void init_hknpTriangleShapeTypeInfo()
 	hknpTriangleShapeTypeInfo_m_vtable = pResult;
 	hknpTriangleShapeTypeInfo_m_size = 0x50;
 }
-}   // namespace ns_init_hknpTriangleShapeTypeInfo

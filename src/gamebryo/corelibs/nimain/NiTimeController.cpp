@@ -862,13 +862,11 @@ uint32_t Node::NiTimeController_ItemsInList()
 }   // namespace ns_NiTimeController_ItemsInList
 
 // @f4 0x141ba6f60
-namespace ns_NiTimeController_OnPreDisplay {
 class BSAttachRefController;
 
 void NiTimeController_OnPreDisplay(BSAttachRefController*)
 {
 }
-}   // namespace ns_NiTimeController_OnPreDisplay
 
 // @f4 0x141ba6f70
 namespace ns_NiTimeController_ProcessClone {
@@ -1140,7 +1138,6 @@ const NiRTTI* NiTimeController::GetRTTI() const
 }   // namespace ns_NiTimeController_GetRTTI
 
 // @f4 0x141ba7170
-namespace ns_NiFmod {
 void fmodf_2();
 
 void NiFmod(void)
@@ -1148,7 +1145,6 @@ void NiFmod(void)
     fmodf_2();
     return;
 }
-}   // namespace ns_NiFmod
 
 // @f4 0x141ba7180
 namespace ns_NiTimeController_SetCycleType {
@@ -1209,7 +1205,6 @@ void Flags::NiTimeController_SetPlayBackwards(bool on)
 }   // namespace ns_NiTimeController_SetPlayBackwards
 
 // @f4 0x142aeed40
-namespace ns_init_NiTimeController_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiTimeController_ms_RTTI;
@@ -1221,4 +1216,3 @@ void init_NiTimeController_ms_RTTI()
 {
     NiRTTI_ctor(&NiTimeController_ms_RTTI, "NiTimeController", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_NiTimeController_ms_RTTI

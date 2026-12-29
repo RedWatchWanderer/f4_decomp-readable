@@ -66,7 +66,6 @@ void* getVtablehknpMaskedShapeMaskWrapper()
 }   // namespace ns_getVtablehknpMaskedShapeMaskWrapper
 
 // @f4 0x141e065e0
-namespace ns_finishLoadedObjecthknpMaskedShape {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpMaskedShape_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -76,7 +75,6 @@ void finishLoadedObjecthknpMaskedShape(void* apThis)
 	if (apThis)
 		hknpMaskedShape_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthknpMaskedShape
 
 // @f4 0x141e06600
 namespace ns_cleanupLoadedObjecthknpMaskedShape {
@@ -142,7 +140,6 @@ void init_hknpMaskedShapeClass()
 }   // namespace ns_init_hknpMaskedShapeClass
 
 // @f4 0x142b112a0
-namespace ns_init_hknpMaskedShapeMaskWrapperClass {
 extern unsigned char hknpMaskedShape_MaskWrapperClass_Members[];
 extern unsigned char hknpMaskedShapeMaskWrapperClass[];
 extern unsigned char hknpShapeKeyMaskClass[];
@@ -153,7 +150,6 @@ void init_hknpMaskedShapeMaskWrapperClass()
 {
     hkClass_ctor(hknpMaskedShapeMaskWrapperClass, "hknpMaskedShapeMaskWrapper", hknpShapeKeyMaskClass, 16, 0, 0, 0, 0, hknpMaskedShape_MaskWrapperClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpMaskedShapeMaskWrapperClass
 
 // @f4 0x142b11310
 namespace ns_init_hknpMaskedShapeMaskWrapperTypeInfo {
@@ -182,7 +178,6 @@ void init_hknpMaskedShapeMaskWrapperTypeInfo()
 }   // namespace ns_init_hknpMaskedShapeMaskWrapperTypeInfo
 
 // @f4 0x142b11370
-namespace ns_init_hknpMaskedShapeTypeInfo {
 extern hkTypeInfo hknpMaskedShapeTypeInfo;
 const void* getVtablehknpMaskedShape();
 void finishLoadedObjecthknpMaskedShape(void* object, int finishing);
@@ -199,4 +194,3 @@ void InitTypeInfo_hknpMaskedShape()
     hknpMaskedShapeTypeInfo.vtable = vtable;
     hknpMaskedShapeTypeInfo.size = 0x70;
 }
-}   // namespace ns_init_hknpMaskedShapeTypeInfo

@@ -39,14 +39,12 @@ void cleanupLoadedObjecthkbDockingGeneratorInternalState(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbDockingGeneratorInternalState
 
 // @f4 0x141de1c30
-namespace ns_getVtablehkbDockingGeneratorInternalState {
 extern unsigned char hkbDockingGeneratorInternalState_vftable[];
 
 void* getVtablehkbDockingGeneratorInternalState()
 {
     return hkbDockingGeneratorInternalState_vftable;
 }
-}   // namespace ns_getVtablehkbDockingGeneratorInternalState
 
 // @f4 0x141de1c40
 namespace ns_hkbDockingGeneratorInternalState_ctor_hkFinishLoadedObjectFlag {
@@ -144,7 +142,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbDockingGeneratorInternalState_scalar_deleting_dtor
 
 // @f4 0x142afb5c0
-namespace ns_init_hkbDockingGeneratorInternalStateClass {
 extern "C" {
 extern char hkbDockingGeneratorInternalStateClass_Members;
 extern char hkReferencedObjectClass_2;
@@ -164,7 +161,6 @@ void registerHkbDockingGeneratorInternalState()
     hkClass_ctor(&hkbDockingGeneratorInternalStateClass, "hkbDockingGeneratorInternalState", &hkReferencedObjectClass_2, 0x20,
                   nullptr, 0, nullptr, 0, &hkbDockingGeneratorInternalStateClass_Members, 4, nullptr, nullptr, 0, 0);
 }
-}   // namespace ns_init_hkbDockingGeneratorInternalStateClass
 
 // @f4 0x142afb630
 namespace ns_init_hkbDockingGeneratorInternalStateTypeInfo {

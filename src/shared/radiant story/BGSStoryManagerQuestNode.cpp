@@ -2579,7 +2579,6 @@ TESForm* BGSStoryManagerQuestNodeFormFactory::Create()
 }   // namespace ns_ConcreteFormFactory_BGSStoryManagerQuestNode_117_Create
 
 // @f4 0x1407f7950
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESQuest_uint {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2595,7 +2594,6 @@ void BSTScatterTableHeapAllocator_Deallocate_TESQuest_uint(void*, void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESQuest_uint
 
 // @f4 0x1407f7990
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESQuest_float {
@@ -2985,13 +2983,11 @@ void* BSTScatterTableEntry_QKey_TESQuest_uint(void* object)
 }   // namespace ns_BSTScatterTableEntry_QKey_TESQuest_uint
 
 // @f4 0x1407f7f30
-namespace ns_BSTScatterTableEntry_TESQuest_float_BSTScatterTableDefaultKVStorage_QKey {
 // Returns the object it is given, unchanged.
 void* BSTScatterTableEntry_TESQuest_float_BSTScatterTableDefaultKVStorage_QKey(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_TESQuest_float_BSTScatterTableDefaultKVStorage_QKey
 
 // @f4 0x1407f7f40
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESQuest_uint {

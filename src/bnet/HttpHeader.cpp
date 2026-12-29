@@ -49,7 +49,6 @@ CopyPair::CopyPair(const CopyPair& arOther) : CopyBase(arOther), kMember(arOther
 }   // namespace ns_bnet_HttpHeader_bnet_NetString_48_1_1_bnet_NetString_4048_1_1_ctor
 
 // @f4 0x14260bce0
-namespace ns_bnet_HttpHeader_bnet_NetString_48_1_1_bnet_NetString_4048_1_1_dtor {
 extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper_address)(uint64_t);
 
 void bnet_HttpHeader_bnet_NetString_48_1_1_bnet_NetString_4048_1_1_dtor(uint64_t arg1)
@@ -69,10 +68,8 @@ void bnet_HttpHeader_bnet_NetString_48_1_1_bnet_NetString_4048_1_1_dtor(uint64_t
         *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
     }
 }
-}   // namespace ns_bnet_HttpHeader_bnet_NetString_48_1_1_bnet_NetString_4048_1_1_dtor
 
 // @f4 0x142682290
-namespace ns_bnet_HttpHeader_operator_lt {
 int32_t bnet_BasicSubString_char_Compare(void* a, void* b, void* c, void* d);
 
 // True when bnet_BasicSubString_char_Compare returns a negative value.
@@ -80,4 +77,3 @@ bool bnet_HttpHeader_operator_lt(void* a, void* b, void* c, void* d)
 {
     return bnet_BasicSubString_char_Compare(a, b, c, d) < 0;
 }
-}   // namespace ns_bnet_HttpHeader_operator_lt

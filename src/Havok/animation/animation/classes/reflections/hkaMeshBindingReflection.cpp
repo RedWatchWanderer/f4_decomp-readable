@@ -6,11 +6,9 @@
 #include "havok_base.h"
 
 // @f4 0x1419b39a0
-namespace ns_finishLoadedObjecthkaMeshBindingMapping {
 void finishLoadedObjecthkaMeshBindingMapping()
 {
 }
-}   // namespace ns_finishLoadedObjecthkaMeshBindingMapping
 
 // @f4 0x1419b39b0
 namespace ns_cleanupLoadedObjecthkaMeshBindingMapping {
@@ -75,7 +73,6 @@ template void hkArray<Unnamed, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_cleanupLoadedObjecthkaMeshBindingMapping
 
 // @f4 0x1419b3a20
-namespace ns_finishLoadedObjecthkaMeshBinding {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkaMeshBinding_ctor(void* apThis);
@@ -85,7 +82,6 @@ void finishLoadedObjecthkaMeshBinding(void* apThis)
 	if (apThis)
 		hkaMeshBinding_ctor(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkaMeshBinding
 
 // @f4 0x1419b3a40
 namespace ns_cleanupLoadedObjecthkaMeshBinding {
@@ -105,7 +101,6 @@ void cleanupLoadedObjecthkaMeshBinding(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkaMeshBinding
 
 // @f4 0x1419b3a50
-namespace ns_getVtablehkaMeshBinding {
 extern "C" void* hkaMeshBinding_ctor(void* object, int flags);  // src: PC_PDB_2019 0x141a69cc0
 
 void* getVtablehkaMeshBinding()  // src: PC_PDB_2019 0x1419b3a50
@@ -120,7 +115,6 @@ void* getVtablehkaMeshBinding()  // src: PC_PDB_2019 0x1419b3a50
     hkaMeshBinding_ctor(&instance, 0);
     return instance.vtablePtr;
 }
-}   // namespace ns_getVtablehkaMeshBinding
 
 // @f4 0x1419b3a80
 namespace ns_hkaMeshBinding_Mapping_dtor {
@@ -273,7 +267,6 @@ void* Mapping::hkaMeshBinding_Mapping_scalar_deleting_dtor(uint32_t flags)
 }   // namespace ns_hkaMeshBinding_Mapping_scalar_deleting_dtor
 
 // @f4 0x142ae4ab0
-namespace ns_init_hkaMeshBindingClass {
 extern unsigned char hkaMeshBindingClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkaMeshBindingClass[];
@@ -284,10 +277,8 @@ void init_hkaMeshBindingClass()
 {
     hkClass_ctor(hkaMeshBindingClass, "hkaMeshBinding", hkReferencedObjectClass_2, 80, 0, 0, 0, 0, hkaMeshBindingClass_Members, 6, 0, 0, 0, 3);
 }
-}   // namespace ns_init_hkaMeshBindingClass
 
 // @f4 0x142ae4b20
-namespace ns_init_hkaMeshBindingMappingClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -309,7 +300,6 @@ void hkClassInit_hkaMeshBindingMapping()
 {
     hkClass_ctor(&hkaMeshBindingMappingClass, "hkaMeshBindingMapping", 0, 0x10, 0, 0, 0, 0, hkaMeshBinding_MappingClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkaMeshBindingMappingClass
 
 // @f4 0x142ae4b80
 namespace ns_init_hkaMeshBindingTypeInfo {

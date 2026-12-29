@@ -121,7 +121,6 @@ Umbra::ImpTomeCollection* Umbra_ImpTomeCollection_scalar_deleting_dtor(Umbra::Im
 }   // namespace ns_Umbra_ImpTomeCollection_scalar_deleting_dtor
 
 // @f4 0x1428a3340
-namespace ns_Umbra_InputStream_scalar_deleting_dtor {
 extern void* Umbra_InputStream_vftable[];
 void FreeDefaultAlignedAllocation(void* apMemory);
 
@@ -132,10 +131,8 @@ void** Umbra_InputStream_scalar_deleting_dtor(void** apThis, unsigned int auiFla
 		FreeDefaultAlignedAllocation(apThis);
 	return apThis;
 }
-}   // namespace ns_Umbra_InputStream_scalar_deleting_dtor
 
 // @f4 0x1428a3370
-namespace ns_Umbra_MemInputStream_scalar_deleting_dtor {
 extern void* Umbra_InputStream_vftable[];
 void FreeDefaultAlignedAllocation(void* apMemory);
 
@@ -146,10 +143,8 @@ void** Umbra_MemInputStream_scalar_deleting_dtor(void** apThis, unsigned int aui
 		FreeDefaultAlignedAllocation(apThis);
 	return apThis;
 }
-}   // namespace ns_Umbra_MemInputStream_scalar_deleting_dtor
 
 // @f4 0x1428a33a0
-namespace ns_Umbra_SingleBlockAllocator_scalar_deleting_dtor {
 extern void* Umbra_Allocator_vftable[];
 void FreeDefaultAlignedAllocation(void* apMemory);
 
@@ -160,10 +155,8 @@ void** Umbra_SingleBlockAllocator_scalar_deleting_dtor(void** apThis, unsigned i
 		FreeDefaultAlignedAllocation(apThis);
 	return apThis;
 }
-}   // namespace ns_Umbra_SingleBlockAllocator_scalar_deleting_dtor
 
 // @f4 0x1428a33d0
-namespace ns_Umbra_UserCallbackAllocator_scalar_deleting_dtor {
 extern void* Umbra_Allocator_vftable[];
 void FreeDefaultAlignedAllocation(void* apMemory);
 
@@ -174,7 +167,6 @@ void** Umbra_UserCallbackAllocator_scalar_deleting_dtor(void** apThis, unsigned 
 		FreeDefaultAlignedAllocation(apThis);
 	return apThis;
 }
-}   // namespace ns_Umbra_UserCallbackAllocator_scalar_deleting_dtor
 
 // @f4 0x1428a3430
 namespace ns_Umbra_allocTome {
@@ -206,7 +198,6 @@ void* Umbra_allocTome(size_t size, Allocator* alloc)
 }   // namespace ns_Umbra_allocTome
 
 // @f4 0x1428a3670
-namespace ns_Umbra_checkStatus {
 uint32_t Umbra_ImpTome_computeCRC32();
 
 int Umbra_checkStatus(const uint32_t* header, uint8_t checkHash)
@@ -237,10 +228,8 @@ int Umbra_checkStatus(const uint32_t* header, uint8_t checkHash)
     }
     return 0;
 }
-}   // namespace ns_Umbra_checkStatus
 
 // @f4 0x1428a5a50
-namespace ns_Umbra_allocThrowAligned_Umbra_StackAlloc {
 struct LinearAllocator;
 
 void* Umbra_StackAlloc_allocate(LinearAllocator* allocator, size_t size, void* context);
@@ -258,7 +247,6 @@ void* Umbra_allocThrowAligned_Umbra_StackAlloc(LinearAllocator* allocator, size_
     *header = static_cast<uint32_t>(aligned - start);
     return reinterpret_cast<void*>(aligned);
 }
-}   // namespace ns_Umbra_allocThrowAligned_Umbra_StackAlloc
 
 // @f4 0x1428a5ac0
 namespace ns_Umbra_callDestructor_Umbra_DepthFirstRegionFinder {
@@ -347,7 +335,6 @@ LineSegmentFinder::~LineSegmentFinder()
 }   // namespace ns_Umbra_callDestructor_Umbra_LineSegmentFinder
 
 // @f4 0x1428a9af0
-namespace ns_Umbra_ArrayMapper_scalar_deleting_dtor {
 void Umbra_ArrayMapper_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -360,7 +347,6 @@ void* Umbra_ArrayMapper_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_Umbra_ArrayMapper_scalar_deleting_dtor
 
 // @f4 0x1428a9b20
 namespace ns_Umbra_DepthFirstRegionFinder_scalar_deleting_dtor {
@@ -495,7 +481,6 @@ template void callDestructorLSF<LineSegmentFinder>(LineSegmentFinder* object);
 }   // namespace ns_Umbra_LineSegmentFinder_scalar_deleting_dtor
 
 // @f4 0x1428a9c10
-namespace ns_Umbra_PathFinder_scalar_deleting_dtor {
 void Umbra_PathFinder_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -508,10 +493,8 @@ void* Umbra_PathFinder_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_Umbra_PathFinder_scalar_deleting_dtor
 
 // @f4 0x1428a9c40
-namespace ns_Umbra_PortalCuller_scalar_deleting_dtor {
 void Umbra_PortalCuller_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -524,10 +507,8 @@ void* Umbra_PortalCuller_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_Umbra_PortalCuller_scalar_deleting_dtor
 
 // @f4 0x1428a9c70
-namespace ns_Umbra_PortalRayTracer_scalar_deleting_dtor {
 void Umbra_PortalRayTracer_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -540,10 +521,8 @@ void* Umbra_PortalRayTracer_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_Umbra_PortalRayTracer_scalar_deleting_dtor
 
 // @f4 0x1428a9ca0
-namespace ns_Umbra_RegionFinder_scalar_deleting_dtor {
 void Umbra_RegionFinder_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -556,10 +535,8 @@ void* Umbra_RegionFinder_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_Umbra_RegionFinder_scalar_deleting_dtor
 
 // @f4 0x1428a9ce0
-namespace ns_Umbra_SIMDClamp32 {
 extern __m128i xmm_0000000000000000ffffffffffffffff;
 
 // src: reasoned interpretation of the signed extrema and selection mask.
@@ -578,10 +555,8 @@ __m128i Umbra_SIMDClamp32(const __m128i& left, const __m128i& right)
     const __m128 maximaSelected = _mm_and_ps(_mm_castsi128_ps(maxima), _mm_castsi128_ps(maximumMask));
     return _mm_castps_si128(_mm_or_ps(maximaSelected, minimaSelected));
 }
-}   // namespace ns_Umbra_SIMDClamp32
 
 // @f4 0x1428a9da0
-namespace ns_Umbra_SIMDLoad {
 // Packs four 32-bit values into a vector.
 __m128 Umbra_SIMDLoad(uint32_t x, uint32_t y, uint32_t z, uint32_t w)
 {
@@ -592,7 +567,6 @@ __m128 Umbra_SIMDLoad(uint32_t x, uint32_t y, uint32_t z, uint32_t w)
     values[3] = w;
     return *reinterpret_cast<__m128*>(values);
 }
-}   // namespace ns_Umbra_SIMDLoad
 
 // @f4 0x1428a9e10
 namespace ns_Umbra_SIMDLoadW1 {
@@ -808,7 +782,6 @@ const void* Umbra_getAllocator()
 }   // namespace ns_Umbra_getAllocator
 
 // @f4 0x1428e3be0
-namespace ns_Umbra_fixedLerp {
 extern float real_3f800000;
 extern float real_37800080;
 
@@ -819,7 +792,6 @@ float Umbra_fixedLerp(int value, float scale, float factor)
     result = (result - converted) * scale + converted * factor;
     return result;
 }
-}   // namespace ns_Umbra_fixedLerp
 
 // @f4 0x1428e46a0
 namespace ns_Umbra_allocThrow_Umbra_Allocator {
@@ -847,7 +819,6 @@ void* Umbra_allocThrow_Umbra_Allocator(Allocator* allocator)
 }   // namespace ns_Umbra_allocThrow_Umbra_Allocator
 
 // @f4 0x1428e46e0
-namespace ns_Umbra_allocThrowAligned_Umbra_Allocator {
 extern "C" void* Umbra_allocThrowAligned_Umbra_Allocator(void* self, uint64_t offset, uint32_t align, void* arg)
 {
     void** vtable = *reinterpret_cast<void***>(self);
@@ -859,10 +830,8 @@ extern "C" void* Umbra_allocThrowAligned_Umbra_Allocator(void* self, uint64_t of
     *reinterpret_cast<uint32_t*>(aligned - 4) = static_cast<uint32_t>(aligned - reinterpret_cast<uint64_t>(result));
     return reinterpret_cast<void*>(aligned);
 }
-}   // namespace ns_Umbra_allocThrowAligned_Umbra_Allocator
 
 // @f4 0x1428f6040
-namespace ns_Umbra_allocThrowAligned_Umbra_UserCallbackAllocator {
 extern "C" void* Umbra_allocThrowAligned_Umbra_UserCallbackAllocator(void* self, uint64_t offset, uint32_t align, void* arg)
 {
     void** vtable = *reinterpret_cast<void***>(self);
@@ -874,10 +843,8 @@ extern "C" void* Umbra_allocThrowAligned_Umbra_UserCallbackAllocator(void* self,
     *reinterpret_cast<uint32_t*>(aligned - 4) = static_cast<uint32_t>(aligned - reinterpret_cast<uint64_t>(result));
     return reinterpret_cast<void*>(aligned);
 }
-}   // namespace ns_Umbra_allocThrowAligned_Umbra_UserCallbackAllocator
 
 // @f4 0x1428f61c0
-namespace ns_Umbra_RuntimeTomeGenerator_scalar_deleting_dtor {
 void Umbra_RuntimeTomeGenerator_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -890,7 +857,6 @@ void* Umbra_RuntimeTomeGenerator_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_Umbra_RuntimeTomeGenerator_scalar_deleting_dtor
 
 // @f4 0x1428f6c90
 namespace ns_Umbra_MemOutputStream_scalar_deleting_dtor {
@@ -1194,7 +1160,6 @@ Object2 Umbra_operator_mul_Matrix4x3(Object* apArg1, void* apArg2)
 }   // namespace ns_Umbra_operator_mul_Matrix4x3
 
 // @f4 0x1428f79f0
-namespace ns_Umbra_operator_mul_Matrix4x3_Matrix4x4 {
 uint64_t Umbra_Matrix4x4_operator_mul_assign(uint64_t, uint64_t);
 
 uint64_t Umbra_operator_mul_Matrix4x3_Matrix4x4(uint64_t arg1, uint64_t arg2, uint64_t arg3)
@@ -1229,7 +1194,6 @@ uint64_t Umbra_operator_mul_Matrix4x3_Matrix4x4(uint64_t arg1, uint64_t arg2, ui
     Umbra_Matrix4x4_operator_mul_assign(arg1, arg3);
     return arg1;
 }
-}   // namespace ns_Umbra_operator_mul_Matrix4x3_Matrix4x4
 
 // @f4 0x1428f7aa0
 namespace ns_Umbra_operator_mul_Vector3_Matrix3x3 {
@@ -1375,12 +1339,10 @@ uint8_t* Umbra_mapArray(void* object, const Table* table, int32_t index)
 }   // namespace ns_Umbra_mapArray
 
 // @f4 0x1429058e0
-namespace ns_Umbra_unmapArray {
 // Does nothing (an empty override or callback).
 void Umbra_unmapArray()
 {
 }
-}   // namespace ns_Umbra_unmapArray
 
 // @f4 0x142907a00
 namespace ns_Umbra_getBounds {
@@ -1419,7 +1381,6 @@ void Umbra_getBounds(const UmbraVector3& from, const UmbraVector3& to, UmbraPort
 }   // namespace ns_Umbra_getBounds
 
 // @f4 0x142911980
-namespace ns_Umbra_SIMDStore {
 // Umbra (occlusion middleware) helper: stores an SSE vector into a 3-float vector. Name unknown (no PDB record).
 
 void Umbra_SIMDStore(const __m128& src, float* dst)
@@ -1430,7 +1391,6 @@ void Umbra_SIMDStore(const __m128& src, float* dst)
     dst[1] = raw[1];
     dst[2] = raw[2];
 }
-}   // namespace ns_Umbra_SIMDStore
 
 // @f4 0x14291b080
 namespace ns_Umbra_normalize_Vector4 {
@@ -1442,7 +1402,6 @@ Quaternion& Quaternion::Umbra_normalize(const Quaternion& other){Quaternion valu
 }   // namespace ns_Umbra_normalize_Vector4
 
 // @f4 0x14291bdf0
-namespace ns_Umbra_callDestructor_Umbra_ImpCriticalSection {
 extern void (*imp_DeleteCriticalSection)(void);
 
 void Umbra_callDestructor_Umbra_ImpCriticalSection(void)
@@ -1450,17 +1409,14 @@ void Umbra_callDestructor_Umbra_ImpCriticalSection(void)
     imp_DeleteCriticalSection();
     return;
 }
-}   // namespace ns_Umbra_callDestructor_Umbra_ImpCriticalSection
 
 // @f4 0x14291be00
-namespace ns_Umbra_callDestructor_Umbra_ImpMutex {
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* apHandle);
 
 int Umbra_callDestructor_Umbra_ImpMutex(void** apThis)
 {
 	return CloseHandle(*apThis);
 }
-}   // namespace ns_Umbra_callDestructor_Umbra_ImpMutex
 
 // @f4 0x14291be10
 namespace ns_Umbra_callDestructor_Umbra_ImpThread {
@@ -1527,7 +1483,6 @@ extern "C" void Umbra_callDestructor_Umbra_Thread(Cls* self)
 }   // namespace ns_Umbra_callDestructor_Umbra_Thread
 
 // @f4 0x14291c410
-namespace ns_Umbra_ImpCriticalSection_scalar_deleting_dtor {
 void operator_delete_BGSAIWorldLocation(void* memory);
 
 // Destroys the critical section, freeing it when flags bit 0 is set.
@@ -1539,7 +1494,6 @@ CRITICAL_SECTION* Umbra_ImpCriticalSection_scalar_deleting_dtor(CRITICAL_SECTION
     }
     return section;
 }
-}   // namespace ns_Umbra_ImpCriticalSection_scalar_deleting_dtor
 
 // @f4 0x14291c440
 namespace ns_Umbra_ImpMutex_scalar_deleting_dtor {
@@ -1679,7 +1633,6 @@ uint64_t Umbra_Thread_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
 }   // namespace ns_Umbra_Thread_scalar_deleting_dtor
 
 // @f4 0x14291ce00
-namespace ns_Umbra_crc32Hash_uchar {
 extern const uint32_t Umbra_crc32Hash_data[256];
 
 // CRC-32 of the buffer.
@@ -1691,7 +1644,6 @@ uint32_t Umbra_crc32Hash_uchar(const void* buffer, size_t length) {
     }
     return ~crc;
 }
-}   // namespace ns_Umbra_crc32Hash_uchar
 
 // @f4 0x14291ce50
 namespace ns_Umbra_crc32Hash_uint {
@@ -1882,7 +1834,6 @@ bool Umbra_intersect_Sphere_Triangle(const Sphere3& sphere, const Triangle3& tri
 }   // namespace ns_Umbra_intersect_Sphere_Triangle
 
 // @f4 0x14291e940
-namespace ns_Umbra_intersect_AABB {
 // src: reasoned name (Umbra visibility library): true when two axis-aligned boxes,
 // each stored as {min.x, min.y, min.z, max.x, max.y, max.z}, overlap or touch.
 bool UmbraAABBOverlaps(const float* boxA, const float* boxB)
@@ -1893,7 +1844,6 @@ bool UmbraAABBOverlaps(const float* boxA, const float* boxB)
     }
     return false;
 }
-}   // namespace ns_Umbra_intersect_AABB
 
 // @f4 0x14291e990
 namespace ns_Umbra_intersect_AABB_LineSegment {

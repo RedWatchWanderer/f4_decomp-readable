@@ -76,7 +76,6 @@ void Record::NiBSplineCompColorInterpolator_LoadBinary(File* file)
 }   // namespace ns_NiBSplineCompColorInterpolator_LoadBinary
 
 // @f4 0x141c36c30
-namespace ns_NiBSplineCompColorInterpolator_LinkObject {
 void NiBSplineColorInterpolator_LinkObject();
 
 void NiBSplineCompColorInterpolator_LinkObject(void)
@@ -84,10 +83,8 @@ void NiBSplineCompColorInterpolator_LinkObject(void)
     NiBSplineColorInterpolator_LinkObject();
     return;
 }
-}   // namespace ns_NiBSplineCompColorInterpolator_LinkObject
 
 // @f4 0x141c36c40
-namespace ns_NiBSplineCompColorInterpolator_RegisterStreamables {
 unsigned char NiBSplineColorInterpolator_RegisterStreamables();
 
 bool NiBSplineCompColorInterpolator_RegisterStreamables()
@@ -95,7 +92,6 @@ bool NiBSplineCompColorInterpolator_RegisterStreamables()
     unsigned char result = NiBSplineColorInterpolator_RegisterStreamables();
     return result != 0;
 }
-}   // namespace ns_NiBSplineCompColorInterpolator_RegisterStreamables
 
 // @f4 0x141c36c60
 namespace ns_NiBSplineCompColorInterpolator_SaveBinary {
@@ -264,7 +260,6 @@ Object* NiBSplineCompColorInterpolator_ctor_NiBSplineData(Object* apThis)
 }   // namespace ns_NiBSplineCompColorInterpolator_ctor_NiBSplineData
 
 // @f4 0x141c36e10
-namespace ns_NiBSplineCompColorInterpolator_ctor_NiColorA {
 uint64_t NiBSplineColorInterpolator_ctor_NiColorA();
 
 extern unsigned char NiBSplineCompColorInterpolator_vftable[];
@@ -276,20 +271,16 @@ uint64_t NiBSplineCompColorInterpolator_ctor_NiColorA(uint64_t self)
     *reinterpret_cast<uint64_t*>(self + 0x48) = 0x7f7fffff7f7fffffULL;
     return self;
 }
-}   // namespace ns_NiBSplineCompColorInterpolator_ctor_NiColorA
 
 // @f4 0x141c36fe0
-namespace ns_NiBSplineCompColorInterpolator_UsesCompressedControlPoints {
 class NiBSplineCompColorInterpolator;
 
 bool NiBSplineCompColorInterpolator_UsesCompressedControlPoints(const NiBSplineCompColorInterpolator*)
 {
     return true;
 }
-}   // namespace ns_NiBSplineCompColorInterpolator_UsesCompressedControlPoints
 
 // @f4 0x141c36ff0
-namespace ns_CreateNS_NiBSplineCompColorInterpolator_Create {
 void NiBSplineCompColorInterpolator_CreateObject();
 
 void CreateNS_NiBSplineCompColorInterpolator_Create(void)
@@ -297,10 +288,8 @@ void CreateNS_NiBSplineCompColorInterpolator_Create(void)
     NiBSplineCompColorInterpolator_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiBSplineCompColorInterpolator_Create
 
 // @f4 0x141c37000
-namespace ns_NiBSplineCompColorInterpolator_dtor {
 void NiBSplineInterpolator_dtor();
 
 void NiBSplineCompColorInterpolator_dtor(void)
@@ -308,10 +297,8 @@ void NiBSplineCompColorInterpolator_dtor(void)
     NiBSplineInterpolator_dtor();
     return;
 }
-}   // namespace ns_NiBSplineCompColorInterpolator_dtor
 
 // @f4 0x141c37010
-namespace ns_NiBSplineCompColorInterpolator_scalar_deleting_dtor {
 struct MemoryManager;
 struct Object;
 
@@ -336,7 +323,6 @@ Object* NiBSplineCompColorInterpolator_scalar_deleting_dtor(Object* object, uint
         FreeObject(object);
     return object;
 }
-}   // namespace ns_NiBSplineCompColorInterpolator_scalar_deleting_dtor
 
 // @f4 0x141c37070
 namespace ns_NiBSplineCompColorInterpolator_GetRTTI {
@@ -356,7 +342,6 @@ const NiRTTI* NiBSplineCompColorInterpolator::GetRTTI() const
 }   // namespace ns_NiBSplineCompColorInterpolator_GetRTTI
 
 // @f4 0x141c37080
-namespace ns_NiBSplineCompColorInterpolator_Update {
 void NiInterpolator_Update();
 
 void NiBSplineCompColorInterpolator_Update(void)
@@ -364,10 +349,8 @@ void NiBSplineCompColorInterpolator_Update(void)
     NiInterpolator_Update();
     return;
 }
-}   // namespace ns_NiBSplineCompColorInterpolator_Update
 
 // @f4 0x141c37090
-namespace ns_NiBSplineCompColorInterpolator_Update_NiPoint3 {
 void NiInterpolator_Update_NiPoint3();
 
 void NiBSplineCompColorInterpolator_Update_NiPoint3(void)
@@ -375,10 +358,8 @@ void NiBSplineCompColorInterpolator_Update_NiPoint3(void)
     NiInterpolator_Update_NiPoint3();
     return;
 }
-}   // namespace ns_NiBSplineCompColorInterpolator_Update_NiPoint3
 
 // @f4 0x141c370a0
-namespace ns_NiBSplineCompColorInterpolator_Update_NiQuatTransform {
 void NiInterpolator_Update_NiQuatTransform();
 
 void NiBSplineCompColorInterpolator_Update_NiQuatTransform(void)
@@ -386,10 +367,8 @@ void NiBSplineCompColorInterpolator_Update_NiQuatTransform(void)
     NiInterpolator_Update_NiQuatTransform();
     return;
 }
-}   // namespace ns_NiBSplineCompColorInterpolator_Update_NiQuatTransform
 
 // @f4 0x141c370b0
-namespace ns_NiBSplineCompColorInterpolator_Update_NiQuaternion {
 void NiInterpolator_Update_NiQuaternion();
 
 void NiBSplineCompColorInterpolator_Update_NiQuaternion(void)
@@ -397,10 +376,8 @@ void NiBSplineCompColorInterpolator_Update_NiQuaternion(void)
     NiInterpolator_Update_NiQuaternion();
     return;
 }
-}   // namespace ns_NiBSplineCompColorInterpolator_Update_NiQuaternion
 
 // @f4 0x141c370c0
-namespace ns_NiBSplineCompColorInterpolator_Update_bool {
 void NiInterpolator_Update_bool();
 
 void NiBSplineCompColorInterpolator_Update_bool(void)
@@ -408,10 +385,8 @@ void NiBSplineCompColorInterpolator_Update_bool(void)
     NiInterpolator_Update_bool();
     return;
 }
-}   // namespace ns_NiBSplineCompColorInterpolator_Update_bool
 
 // @f4 0x142af1630
-namespace ns_init_NiBSplineCompColorInterpolator_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBSplineCompColorInterpolator_ms_RTTI;
@@ -423,4 +398,3 @@ void init_NiBSplineCompColorInterpolator_ms_RTTI()
 {
     NiRTTI_ctor(&NiBSplineCompColorInterpolator_ms_RTTI, "NiBSplineCompColorInterpolator", &NiBSplineColorInterpolator_ms_RTTI);
 }
-}   // namespace ns_init_NiBSplineCompColorInterpolator_ms_RTTI

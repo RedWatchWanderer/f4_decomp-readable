@@ -17,7 +17,6 @@ void* hkReferencedObject_staticClass()
 }   // namespace ns_hkReferencedObject_staticClass
 
 // @f4 0x1417b9d40
-namespace ns_finishLoadedObjecthkReferencedObject {
 extern uint8_t hkReferencedObject_vftable;
 
 void finishLoadedObjecthkReferencedObject(void* p)
@@ -27,7 +26,6 @@ void finishLoadedObjecthkReferencedObject(void* p)
         *(void**)p = &hkReferencedObject_vftable;
     }
 }
-}   // namespace ns_finishLoadedObjecthkReferencedObject
 
 // @f4 0x1417b9d60
 namespace ns_cleanupLoadedObjecthkReferencedObject {
@@ -56,13 +54,11 @@ void* getVtablehkReferencedObject()
 }   // namespace ns_getVtablehkReferencedObject
 
 // @f4 0x1417b9d80
-namespace ns_hkReferencedObject_operator_new_BaseObjecthkReferencedObjectReflection {
 // src: PC_PDB_2019 0x1417b9d80  static void* hkReferencedObject::operator new(unsigned __int64, void* p)
 void* hkReferencedObject_operator_new_BaseObjecthkReferencedObjectReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkReferencedObject_operator_new_BaseObjecthkReferencedObjectReflection
 
 // @f4 0x142ae1ae0
 namespace ns_init_hkReferencedObjectClass {
@@ -79,7 +75,6 @@ void init_hkReferencedObjectClass()
 }   // namespace ns_init_hkReferencedObjectClass
 
 // @f4 0x142ae1b50
-namespace ns_init_hkReferencedObjectTypeInfo {
 extern const char* hkReferencedObjectTypeInfo;
 extern const char* hkReferencedObjectTypeInfo_m_scopedName;
 extern void* hkReferencedObjectTypeInfo_m_finishLoadedObjectFunction;
@@ -100,4 +95,3 @@ void init_hkReferencedObjectTypeInfo()
 	hkReferencedObjectTypeInfo_m_vtable = pType;
 	hkReferencedObjectTypeInfo_m_size = 0x10;
 }
-}   // namespace ns_init_hkReferencedObjectTypeInfo

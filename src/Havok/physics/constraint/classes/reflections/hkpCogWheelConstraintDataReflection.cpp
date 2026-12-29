@@ -8,21 +8,16 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141df1c30
-namespace ns_finishLoadedObjecthkpCogWheelConstraintDataAtoms {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkpCogWheelConstraintDataAtoms() {
 }
-}   // namespace ns_finishLoadedObjecthkpCogWheelConstraintDataAtoms
 
 // @f4 0x141df1c40
-namespace ns_cleanupLoadedObjecthkpCogWheelConstraintDataAtoms {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpCogWheelConstraintDataAtoms() {
 }
-}   // namespace ns_cleanupLoadedObjecthkpCogWheelConstraintDataAtoms
 
 // @f4 0x141df1c50
-namespace ns_finishLoadedObjecthkpCogWheelConstraintData {
 extern uint8_t hkpCogWheelConstraintData_vftable[];
 extern void hkpConstraintData_ctor(void);
 
@@ -34,7 +29,6 @@ void finishLoadedObjecthkpCogWheelConstraintData(uint64_t *p)
   }
   return;
 }
-}   // namespace ns_finishLoadedObjecthkpCogWheelConstraintData
 
 // @f4 0x141df1c80
 namespace ns_cleanupLoadedObjecthkpCogWheelConstraintData {
@@ -108,7 +102,6 @@ void* hkpCogWheelConstraintData_ctor(Object* apArg1)
 }   // namespace ns_hkpCogWheelConstraintData_ctor
 
 // @f4 0x141df1d40
-namespace ns_hkpCogWheelConstraintData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -122,7 +115,6 @@ void hkpCogWheelConstraintData_operator_delete(GameObject* object, uint64_t inde
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkpCogWheelConstraintData_operator_delete
 
 // @f4 0x141df1d90
 namespace ns_hkpCogWheelConstraintData_scalar_deleting_dtor {
@@ -154,7 +146,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkpCogWheelConstraintData_scalar_deleting_dtor
 
 // @f4 0x142b07ed0
-namespace ns_init_hkpCogWheelConstraintDataAtomsClass {
 extern unsigned char hkpCogWheelConstraintData_AtomsClass_Members[];
 extern unsigned char hkpCogWheelConstraintDataAtomsClass[];
 
@@ -164,10 +155,8 @@ void init_hkpCogWheelConstraintDataAtomsClass()
 {
     hkClass_ctor(hkpCogWheelConstraintDataAtomsClass, "hkpCogWheelConstraintDataAtoms", 0, 160, 0, 0, 0, 0, hkpCogWheelConstraintData_AtomsClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpCogWheelConstraintDataAtomsClass
 
 // @f4 0x142b07f30
-namespace ns_init_hkpCogWheelConstraintDataClass {
 extern unsigned char hkpCogWheelConstraintDataClass_Members[];
 extern unsigned char hkpConstraintDataClass[];
 extern unsigned char hkpCogWheelConstraintDataClass[];
@@ -178,10 +167,8 @@ void init_hkpCogWheelConstraintDataClass()
 {
     hkClass_ctor(hkpCogWheelConstraintDataClass, "hkpCogWheelConstraintData", hkpConstraintDataClass, 192, 0, 0, 0, 0, hkpCogWheelConstraintDataClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpCogWheelConstraintDataClass
 
 // @f4 0x142b07fa0
-namespace ns_init_hkpCogWheelConstraintDataTypeInfo {
 extern const void* hkpCogWheelConstraintDataTypeInfo;
 extern const void* hkpCogWheelConstraintDataTypeInfo_m_scopedName;
 extern void (*hkpCogWheelConstraintDataTypeInfo_m_finishLoadedObjectFunction)();
@@ -204,4 +191,3 @@ void init_hkpCogWheelConstraintDataTypeInfo()
 	hkpCogWheelConstraintDataTypeInfo_m_vtable = pResult;
 	hkpCogWheelConstraintDataTypeInfo_m_size = 0xc0;
 }
-}   // namespace ns_init_hkpCogWheelConstraintDataTypeInfo

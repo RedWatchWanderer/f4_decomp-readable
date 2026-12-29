@@ -1463,7 +1463,6 @@ bool CombatBehaviorMovementRequest_lambda_435c43ed_operator_call(void* context, 
 }   // namespace ns_CombatBehaviorMovementRequest_lambda_435c43ed_operator_call
 
 // @f4 0x1408837d0
-namespace ns_CombatBehaviorMovementRequest_lambda_435c43ed_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1480,7 +1479,6 @@ bool CombatBehaviorMovementRequest_lambda_435c43ed_helper_func_cdecl(ManagedObje
     }
     return true;
 }
-}   // namespace ns_CombatBehaviorMovementRequest_lambda_435c43ed_helper_func_cdecl
 
 // @f4 0x140883870
 namespace ns_CombatBehaviorExpression_operator_cast_bool_bool_CombatBlackboard {
@@ -3238,7 +3236,6 @@ void CombatMovementRequestFollowActor_dtor(RefHolder18* holder)
 }   // namespace ns_CombatMovementRequestFollowActor_dtor
 
 // @f4 0x140884e80
-namespace ns_NiPointer_CombatMovementRequest_operator_assign_CombatBehaviorMovementRequest {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatMovementRequest_operator_assign_CombatBehaviorMovementRequest(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -3254,7 +3251,6 @@ OwnedRef** NiPointer_CombatMovementRequest_operator_assign_CombatBehaviorMovemen
     }
     return destination;
 }
-}   // namespace ns_NiPointer_CombatMovementRequest_operator_assign_CombatBehaviorMovementRequest
 
 // @f4 0x140884ef0
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMovementRequestFollowActor {
@@ -3521,7 +3517,6 @@ void* CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorWaitForMov
 }   // namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorWaitForMovementRequest
 
 // @f4 0x140885280
-namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorAcquireResource {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBehaviorTreeNode_dtor(void*, int);
@@ -3541,7 +3536,6 @@ void* CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorAcquir
     }
     return apArg1;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorAcquireResource
 
 // @f4 0x1408852e0
 namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorMovementRequest {
@@ -3820,7 +3814,6 @@ CountedRefMemberHolder18* CombatMovementRequestFollowActor_scalar_deleting_dtor(
 }   // namespace ns_CombatMovementRequestFollowActor_scalar_deleting_dtor
 
 // @f4 0x1408856b0
-namespace ns_CombatSharedObject_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatObjectBase_dtor(void*, int);
@@ -3840,7 +3833,6 @@ void* CombatSharedObject_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_CombatSharedObject_scalar_deleting_dtor
 
 // @f4 0x140885710
 namespace ns_CombatBehaviorContext_CombatBehaviorContextMovementRequest_Abort {
@@ -4876,7 +4868,6 @@ void* CombatBehaviorTreeNodeEvaluateFunction_GetClassType_CombatBehaviorContextM
 }   // namespace ns_CombatBehaviorTreeNodeEvaluateFunction_GetClassType_CombatBehaviorContextMovementRequest
 
 // @f4 0x140886070
-namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorAcquireResource {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAcquireResource;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireResource[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -4893,7 +4884,6 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorAcquireResourc
     }
     return CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireResource;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorAcquireResource
 
 // @f4 0x1408860d0
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorMovementRequest {
@@ -5116,7 +5106,6 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_GetType()
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_GetType
 
 // @f4 0x140886480
-namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorWaitForMovementRequest {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWaitForMovementRequest;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWaitForMovementRequest[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -5133,7 +5122,6 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorWaitForMovementRequ
     }
     return CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWaitForMovementRequest;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorWaitForMovementRequest
 
 // @f4 0x1408865f0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_LoadGame {
@@ -5815,14 +5803,12 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_Validate(voi
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_Validate
 
 // @f4 0x140886e10
-namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorWaitForMovementRequest {
 extern void CombatBehaviorBranch_Validate(void* value);
 
 void CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorWaitForMovementRequest(void*, void* value)
 {
     CombatBehaviorBranch_Validate(value);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorWaitForMovementRequest
 
 // @f4 0x142a71360
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMovementRequest {
@@ -5919,7 +5905,6 @@ void init_CombatBlackboardDisableMovementRequestFlag()
 }   // namespace ns_init_CombatBlackboardDisableMovementRequestFlag
 
 // @f4 0x142a71420
-namespace ns_init_DEG_15_CombatBehaviorMovementRequest {
 extern float DEG_1_CombatBehaviorMovementRequest;
 extern float real_41700000;
 extern float DEG_15_CombatBehaviorMovementRequest;
@@ -5928,7 +5913,6 @@ void init_DEG_15_CombatBehaviorMovementRequest()
 {
 	DEG_15_CombatBehaviorMovementRequest = real_41700000 * DEG_1_CombatBehaviorMovementRequest;
 }
-}   // namespace ns_init_DEG_15_CombatBehaviorMovementRequest
 
 // @f4 0x142a71440
 namespace ns_init_DEG_1_CombatBehaviorMovementRequest {
@@ -6039,7 +6023,6 @@ void init_registerCombatMovementRequestFollowActor()
 }   // namespace ns_init_registerCombatMovementRequestFollowActor
 
 // @f4 0x142a71550
-namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatBehaviorMovementRequest {
 extern float fBS2HkScaleSC_CombatBehaviorMovementRequest;
 extern float vBS2HkScaleSC_CombatBehaviorMovementRequest;
 extern float vBS2HkScaleSC_m128_f32_1_CombatBehaviorMovementRequest;
@@ -6051,7 +6034,6 @@ void init_bhkConvert_vBS2HkScaleSC_CombatBehaviorMovementRequest()
 	vBS2HkScaleSC_m128_f32_1_CombatBehaviorMovementRequest = fBS2HkScaleSC_CombatBehaviorMovementRequest;
 	vBS2HkScaleSC_m128_f32_2_CombatBehaviorMovementRequest = fBS2HkScaleSC_CombatBehaviorMovementRequest;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatBehaviorMovementRequest
 
 // @f4 0x142a71580
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorMovementRequest {
@@ -6161,7 +6143,6 @@ void atexit_BSTSingletonImplicit_instance_CombatBehaviorContextMovementRequest()
 }   // namespace ns_atexit_BSTSingletonImplicit_instance_CombatBehaviorContextMovementRequest
 
 // @f4 0x142bc51e0
-namespace ns_atexit_registerCombatMovementRequestFollowActor {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_CombatObjectBase_vftable;
@@ -6171,7 +6152,6 @@ void atexit_registerCombatMovementRequestFollowActor()
 {
     registerCombatMovementRequestFollowActor = &IBSTCreator_CombatObjectBase_vftable;
 }
-}   // namespace ns_atexit_registerCombatMovementRequestFollowActor
 
 // @f4 0x142bc51f0
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBlackboard {

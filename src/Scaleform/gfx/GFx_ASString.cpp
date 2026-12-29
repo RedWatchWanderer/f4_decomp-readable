@@ -611,7 +611,6 @@ void HashSetType::add<KeyType>(void* pmemAddr, const KeyType& key, Scaleform::UP
 }   // namespace ns_Scaleform_HashSetBase_add_ASStringNodeHashFunc_HashsetEntry
 
 // @f4 0x1421ab070
-namespace ns_Scaleform_HashSetBase_findIndexCore_ASStringKey {
 __int64 strncmp_2(__int64, __int64, __int64, __int64);
 
 __int64 Scaleform_HashSetBase_findIndexCore_ASStringKey(__int64 obj, __int64 obj2, __int64 value)
@@ -654,7 +653,6 @@ __int64 Scaleform_HashSetBase_findIndexCore_ASStringKey(__int64 obj, __int64 obj
     result = ptr3 | -1;
     return result;
 }
-}   // namespace ns_Scaleform_HashSetBase_findIndexCore_ASStringKey
 
 // @f4 0x1421ab2e0
 namespace ns_Scaleform_HashSet_dtor_ASStringNode_324 {
@@ -1702,7 +1700,6 @@ void ASString::Clear()
 }   // namespace ns_Scaleform_GFx_ASString_Clear
 
 // @f4 0x1421abe30
-namespace ns_Scaleform_GFx_ASStringManager_CreateConstString_uint64 {
 extern uint64_t Scaleform_GFx_ASStringManager_CreateConstStringNode(uint64_t, uint64_t, uint64_t, uint64_t);
 
 int64_t * Scaleform_GFx_ASStringManager_CreateConstString(uint64_t argument1,int64_t *argument2,uint64_t argument3,uint64_t argument4, uint32_t argument5)
@@ -1714,7 +1711,6 @@ int64_t * Scaleform_GFx_ASStringManager_CreateConstString(uint64_t argument1,int
   *(int *)(createConstStringNode + 0x18) = *(int *)(createConstStringNode + 0x18) + 1;
   return argument2;
 }
-}   // namespace ns_Scaleform_GFx_ASStringManager_CreateConstString_uint64
 
 // @f4 0x1421abe60
 namespace ns_Scaleform_GFx_ASStringManager_CreateConstStringNode {
@@ -3142,7 +3138,6 @@ unsigned long ASConstString::GetFirstCharAt(uint64_t index, const char** offset)
 }   // namespace ns_Scaleform_GFx_ASConstString_GetFirstCharAt
 
 // @f4 0x1421ac6b0
-namespace ns_Scaleform_GFx_ASConstString_GetLength {
 extern uint64_t Scaleform_UTF8Util_GetLength(uint64_t, uint64_t);
 
 uint64_t Scaleform_GFx_ASConstString_GetLength(int64_t *self)
@@ -3162,7 +3157,6 @@ uint64_t Scaleform_GFx_ASConstString_GetLength(int64_t *self)
   }
   return length;
 }
-}   // namespace ns_Scaleform_GFx_ASConstString_GetLength
 
 // @f4 0x1421ac700
 namespace ns_Scaleform_GFx_ASConstString_GetNextChar {
@@ -3210,7 +3204,6 @@ unsigned long GFx::ASConstString::GetNextChar(char const ** chars) const
 }   // namespace ns_Scaleform_GFx_ASConstString_GetNextChar
 
 // @f4 0x1421ac750
-namespace ns_Scaleform_GFx_ASConstString_HashFunction {
 // addr: 0x1421ac750
 // src: public symbol map name at this address
 
@@ -3220,7 +3213,6 @@ unsigned __int64 Scaleform_GFx_ASConstString_HashFunction(char const* data, unsi
 {
     return Scaleform_String_BernsteinHashFunctionCIS(data, length, 0x1505u) & 0xFFFFFFu;
 }
-}   // namespace ns_Scaleform_GFx_ASConstString_HashFunction
 
 // @f4 0x1421ac770
 namespace ns_Scaleform_GFx_ASStringManager_InitBuiltinArray {

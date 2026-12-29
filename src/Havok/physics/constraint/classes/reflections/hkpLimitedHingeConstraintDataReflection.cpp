@@ -13,11 +13,9 @@ void finishLoadedObjecthkpLimitedHingeConstraintDataAtoms(void* object)
 }   // namespace ns_finishLoadedObjecthkpLimitedHingeConstraintDataAtoms
 
 // @f4 0x141df2350
-namespace ns_cleanupLoadedObjecthkpLimitedHingeConstraintDataAtoms {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpLimitedHingeConstraintDataAtoms() {
 }
-}   // namespace ns_cleanupLoadedObjecthkpLimitedHingeConstraintDataAtoms
 
 // @f4 0x141df2360
 namespace ns_finishLoadedObjecthkpLimitedHingeConstraintData {
@@ -54,7 +52,6 @@ void cleanupLoadedObjecthkpLimitedHingeConstraintData(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkpLimitedHingeConstraintData
 
 // @f4 0x141df23b0
-namespace ns_getVtablehkpLimitedHingeConstraintData {
 extern unsigned char hkpLimitedHingeConstraintData_vftable[];
 void hkpLimitedHingeConstraintData_Atoms_ctor(void*, int);
 void hkpConstraintData_ctor(void*, int);
@@ -68,7 +65,6 @@ void* getVtablehkpLimitedHingeConstraintData(void* apArg1, void* apArg2, void* a
     hkpLimitedHingeConstraintData_Atoms_ctor(&tmp2[0x10], 0);
     return tmp;
 }
-}   // namespace ns_getVtablehkpLimitedHingeConstraintData
 
 // @f4 0x141df23f0
 namespace ns_hkpLimitedHingeConstraintData_ctor_hkFinishLoadedObjectFlag {
@@ -112,7 +108,6 @@ void init_hkpLimitedHingeConstraintDataAtomsClass()
 }   // namespace ns_init_hkpLimitedHingeConstraintDataAtomsClass
 
 // @f4 0x142b08750
-namespace ns_init_hkpLimitedHingeConstraintDataClass {
 extern unsigned char hkpLimitedHingeConstraintDataClass_Members[];
 extern unsigned char hkpConstraintDataClass[];
 extern unsigned char hkpLimitedHingeConstraintDataClass[];
@@ -123,7 +118,6 @@ void init_hkpLimitedHingeConstraintDataClass()
 {
     hkClass_ctor(hkpLimitedHingeConstraintDataClass, "hkpLimitedHingeConstraintData", hkpConstraintDataClass, 304, 0, 0, 0, 0, hkpLimitedHingeConstraintDataClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpLimitedHingeConstraintDataClass
 
 // @f4 0x142b087c0
 namespace ns_init_hkpLimitedHingeConstraintDataTypeInfo {

@@ -1172,7 +1172,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSValueNode()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSValueNode
 
 // @f4 0x142af46c0
-namespace ns_init_BSValueNode_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSValueNode_ms_RTTI;
@@ -1184,7 +1183,6 @@ void init_BSValueNode_ms_RTTI()
 {
     NiRTTI_ctor(&BSValueNode_ms_RTTI, "BSValueNode", &BSNiNode_ms_RTTI);
 }
-}   // namespace ns_init_BSValueNode_ms_RTTI
 
 // @f4 0x142bfe4f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSValueNode {

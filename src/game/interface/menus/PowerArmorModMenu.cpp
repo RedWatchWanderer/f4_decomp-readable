@@ -4904,7 +4904,6 @@ InitObject* BSTScrapHashMap_BGSKeyword_unsigned_int_ctor(InitObject* self)
 }   // namespace ns_BSTScrapHashMap_BGSKeyword_unsigned_int_ctor
 
 // @f4 0x140ba7a80
-namespace ns_TMenuFactory_PowerArmorModMenu_g_pPowerArmorModMenuNameA_ctor {
 struct UI;
 struct UIPool;
 struct Menu;
@@ -4925,7 +4924,6 @@ Registration* TMenuFactory_PowerArmorModMenu_g_pPowerArmorModMenuNameA_ctor(Regi
     UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "PowerArmorModMenu", TMenuFactory_PowerArmorModMenu_g_pPowerArmorModMenuNameA_CreateMenu, argument);
     return registration;
 }
-}   // namespace ns_TMenuFactory_PowerArmorModMenu_g_pPowerArmorModMenuNameA_ctor
 
 // @f4 0x140ba7b00
 namespace ns_BSScrapArray_BGSMod_Attachment_Mod_dtor_PowerArmorModMenu {
@@ -5880,7 +5878,6 @@ void init_Movement_Constants_fSmallAngleS_PowerArmorModMenu()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_PowerArmorModMenu
 
 // @f4 0x142a8a000
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PowerArmorModMenu {
 extern float DEG_1_PowerArmorModMenu;
 extern float fSmallAngleSpeedS_PowerArmorModMenu;
 
@@ -5888,7 +5885,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_PowerArmorModMenu()
 {
     fSmallAngleSpeedS_PowerArmorModMenu = DEG_1_PowerArmorModMenu;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PowerArmorModMenu
 
 // @f4 0x142a8a020
 namespace ns_init_g_PowerArmorModMenuFactory {

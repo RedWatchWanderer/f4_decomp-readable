@@ -595,7 +595,6 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }   // namespace ns_hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_setSize
 
 // @f4 0x142aeaed0
-namespace ns_init_s_malloc {
 void atexit_s_malloc();
 void atexit_atonexit(void (*cleanup)());
 
@@ -604,7 +603,6 @@ void init_s_malloc()
 {
     atexit_atonexit(atexit_s_malloc);
 }
-}   // namespace ns_init_s_malloc
 
 // @f4 0x142bfcb30
 namespace ns_atexit_s_malloc {

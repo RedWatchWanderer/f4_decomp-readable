@@ -10,7 +10,6 @@
 #include <stddef.h>
 
 // @f4 0x141e059f0
-namespace ns_finishLoadedObjecthknpConstraintCollisionFilter {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpConstraintCollisionFilter_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -20,7 +19,6 @@ void finishLoadedObjecthknpConstraintCollisionFilter(void* apThis)
 	if (apThis)
 		hknpConstraintCollisionFilter_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthknpConstraintCollisionFilter
 
 // @f4 0x141e05a10
 namespace ns_cleanupLoadedObjecthknpConstraintCollisionFilter {
@@ -59,7 +57,6 @@ void* getVtablehknpConstraintCollisionFilter()
 }   // namespace ns_getVtablehknpConstraintCollisionFilter
 
 // @f4 0x142b10360
-namespace ns_init_hknpConstraintCollisionFilterClass {
 extern unsigned char hknpConstraintCollisionFilter_Members[];
 extern unsigned char hknpPairCollisionFilterClass[];
 extern unsigned char hknpConstraintCollisionFilterClass[];
@@ -70,10 +67,8 @@ void init_hknpConstraintCollisionFilterClass()
 {
     hkClass_ctor(hknpConstraintCollisionFilterClass, "hknpConstraintCollisionFilter", hknpPairCollisionFilterClass, 56, 0, 0, 0, 0, hknpConstraintCollisionFilter_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpConstraintCollisionFilterClass
 
 // @f4 0x142b103d0
-namespace ns_init_hknpConstraintCollisionFilterTypeInfo {
 extern const void* hknpConstraintCollisionFilterTypeInfo;
 extern const void* hknpConstraintCollisionFilterTypeInfo_m_scopedName;
 extern void (*hknpConstraintCollisionFilterTypeInfo_m_finishLoadedObjectFunction)();
@@ -96,4 +91,3 @@ void init_hknpConstraintCollisionFilterTypeInfo()
 	hknpConstraintCollisionFilterTypeInfo_m_vtable = pResult;
 	hknpConstraintCollisionFilterTypeInfo_m_size = 0x38;
 }
-}   // namespace ns_init_hknpConstraintCollisionFilterTypeInfo

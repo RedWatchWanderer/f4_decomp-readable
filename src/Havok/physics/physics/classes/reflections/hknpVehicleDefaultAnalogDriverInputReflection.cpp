@@ -42,14 +42,12 @@ void cleanupLoadedObjecthknpVehicleDefaultAnalogDriverInput(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthknpVehicleDefaultAnalogDriverInput
 
 // @f4 0x141e07f20
-namespace ns_getVtablehknpVehicleDefaultAnalogDriverInput {
 extern unsigned char hknpVehicleDefaultAnalogDriverInput_vftable[];
 
 void* getVtablehknpVehicleDefaultAnalogDriverInput()
 {
     return hknpVehicleDefaultAnalogDriverInput_vftable;
 }
-}   // namespace ns_getVtablehknpVehicleDefaultAnalogDriverInput
 
 // @f4 0x141e07f30
 namespace ns_finishLoadedObjecthknpVehicleDriverInputAnalogStatus {
@@ -81,14 +79,12 @@ void cleanupLoadedObjecthknpVehicleDriverInputAnalogStatus(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthknpVehicleDriverInputAnalogStatus
 
 // @f4 0x141e07f60
-namespace ns_getVtablehknpVehicleDriverInputAnalogStatus {
 extern unsigned char hknpVehicleDriverInputAnalogStatus_vftable[];
 
 void* getVtablehknpVehicleDriverInputAnalogStatus()
 {
     return hknpVehicleDriverInputAnalogStatus_vftable;
 }
-}   // namespace ns_getVtablehknpVehicleDriverInputAnalogStatus
 
 // @f4 0x141e07f70
 namespace ns_hknpVehicleDefaultAnalogDriverInput_ctor {
@@ -257,7 +253,6 @@ void* hknpVehicleDriverInputAnalogStatus_operator_new_hknpVehicleDefaultAnalogDr
 }   // namespace ns_hknpVehicleDriverInputAnalogStatus_operator_new_hknpVehicleDefaultAnalogDriverInputRefle
 
 // @f4 0x141e08010
-namespace ns_hknpVehicleDefaultAnalogDriverInput_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -271,7 +266,6 @@ void hknpVehicleDefaultAnalogDriverInput_operator_delete(GameObject* object, uin
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpVehicleDefaultAnalogDriverInput_operator_delete
 
 // @f4 0x141e08060
 namespace ns_hknpVehicleDriverInput_operator_delete {
@@ -291,7 +285,6 @@ void hknpVehicleDriverInput_operator_delete(GameObject* object, uint64_t index)
 }   // namespace ns_hknpVehicleDriverInput_operator_delete
 
 // @f4 0x141e080b0
-namespace ns_hknpVehicleDriverInputAnalogStatus_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -305,7 +298,6 @@ void hknpVehicleDriverInputAnalogStatus_operator_delete(GameObject* object, uint
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpVehicleDriverInputAnalogStatus_operator_delete
 
 // @f4 0x141e08100
 namespace ns_hknpVehicleDriverInputStatus_operator_delete {
@@ -441,7 +433,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hknpVehicleDriverInputStatus_scalar_deleting_dtor
 
 // @f4 0x142b11f60
-namespace ns_init_hknpVehicleDefaultAnalogDriverInputClass {
 extern unsigned char hknpVehicleDefaultAnalogDriverInputClass_Members[];
 extern unsigned char hknpVehicleDriverInputClass[];
 extern unsigned char hknpVehicleDefaultAnalogDriverInputClass[];
@@ -452,7 +443,6 @@ void init_hknpVehicleDefaultAnalogDriverInputClass()
 {
     hkClass_ctor(hknpVehicleDefaultAnalogDriverInputClass, "hknpVehicleDefaultAnalogDriverInput", hknpVehicleDriverInputClass, 32, 0, 0, 0, 0, hknpVehicleDefaultAnalogDriverInputClass_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpVehicleDefaultAnalogDriverInputClass
 
 // @f4 0x142b11fd0
 namespace ns_init_hknpVehicleDefaultAnalogDriverInputTypeInfo {
@@ -479,7 +469,6 @@ void init_hknpVehicleDefaultAnalogDriverInputTypeInfo()
 }   // namespace ns_init_hknpVehicleDefaultAnalogDriverInputTypeInfo
 
 // @f4 0x142b12030
-namespace ns_init_hknpVehicleDriverInputAnalogStatusClass {
 extern unsigned char hknpVehicleDriverInputAnalogStatusClass_Members[];
 extern unsigned char hknpVehicleDriverInputStatusClass[];
 extern unsigned char hknpVehicleDriverInputAnalogStatusClass[];
@@ -490,7 +479,6 @@ void init_hknpVehicleDriverInputAnalogStatusClass()
 {
     hkClass_ctor(hknpVehicleDriverInputAnalogStatusClass, "hknpVehicleDriverInputAnalogStatus", hknpVehicleDriverInputStatusClass, 32, 0, 0, 0, 0, hknpVehicleDriverInputAnalogStatusClass_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpVehicleDriverInputAnalogStatusClass
 
 // @f4 0x142b120a0
 namespace ns_init_hknpVehicleDriverInputAnalogStatusTypeInfo {

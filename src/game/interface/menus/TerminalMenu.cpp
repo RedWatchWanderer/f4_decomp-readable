@@ -3013,7 +3013,6 @@ bool TerminalMenu_lambda_46893360_operator_call(void* context, ManagedObject* co
 }   // namespace ns_TerminalMenu_lambda_46893360_operator_call
 
 // @f4 0x140bcedb0
-namespace ns_TerminalMenu_lambda_46893360_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3030,7 +3029,6 @@ bool TerminalMenu_lambda_46893360_helper_func_cdecl(ManagedObject* const& object
     }
     return true;
 }
-}   // namespace ns_TerminalMenu_lambda_46893360_helper_func_cdecl
 
 // @f4 0x140bcee10
 namespace ns_TerminalMenu_lambda_8f876edf_operator_call {
@@ -6290,7 +6288,6 @@ void BSTArray_BSFixedStringCS_BSTArrayHeapAllocator_Clear(Arr* arr, bool freeMem
 }   // namespace ns_BSTArray_BSFixedStringCS_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140bd2280
-namespace ns_BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Clear {
 void BSFixedStringCS_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
@@ -6335,7 +6332,6 @@ void BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Clear(int64_t *self,c
   }
   return;
 }
-}   // namespace ns_BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140bd2340
 namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Clear {

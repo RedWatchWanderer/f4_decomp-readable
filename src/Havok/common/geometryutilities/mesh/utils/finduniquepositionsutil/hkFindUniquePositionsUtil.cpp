@@ -187,7 +187,6 @@ int hkFindUniquePositionsUtil::addPosition(const hkVector4f& position)
 }   // namespace ns_hkFindUniquePositionsUtil_addPosition
 
 // @f4 0x141ffc720
-namespace ns_hkFindUniquePositionsUtil_addPositions {
 extern void hkFindUniquePositionsUtil_addPosition(uint64_t, uint64_t);
 
 void hkFindUniquePositionsUtil_addPositions(uint64_t self,int64_t pos,int numPos)
@@ -200,7 +199,6 @@ void hkFindUniquePositionsUtil_addPositions(uint64_t self,int64_t pos,int numPos
   }
   return;
 }
-}   // namespace ns_hkFindUniquePositionsUtil_addPositions
 
 // @f4 0x141ffc770
 namespace ns_hkFindUniquePositionsUtil_findPosition {
@@ -283,7 +281,6 @@ int hkFindUniquePositionsUtil::findPosition(const hkVector4f& pos) const
 }   // namespace ns_hkFindUniquePositionsUtil_findPosition
 
 // @f4 0x141ffc860
-namespace ns_hkFindUniquePositionsUtil_getSizeInBytesFor {
 uint32_t hkMapBase_getSizeInBytesFor();
 
 size_t hkFindUniquePositionsUtil_getSizeInBytesFor(int count)
@@ -294,10 +291,8 @@ size_t hkFindUniquePositionsUtil_getSizeInBytesFor(int count)
     size_t alignedBase = (base + 0xf) & 0xfffffffffffffff0;
     return alignedBase + alignedIndex + index * 16;
 }
-}   // namespace ns_hkFindUniquePositionsUtil_getSizeInBytesFor
 
 // @f4 0x141ffc990
-namespace ns_hkPointerMap_unsigned_int_int_hkContainerHeapAllocator_ctor {
 void hkMapBase_ctor_uint64(void*);
 
 void* hkPointerMap_unsigned_int_int_hkContainerHeapAllocator_ctor(void* apArg1)
@@ -305,7 +300,6 @@ void* hkPointerMap_unsigned_int_int_hkContainerHeapAllocator_ctor(void* apArg1)
     hkMapBase_ctor_uint64(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkPointerMap_unsigned_int_int_hkContainerHeapAllocator_ctor
 
 // @f4 0x141ffc9e0
 namespace ns_hkArrayBase_hkFindUniquePositionsUtil_Entry_expandOne {

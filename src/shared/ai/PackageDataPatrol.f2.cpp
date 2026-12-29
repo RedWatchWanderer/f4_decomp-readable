@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x140723b50
-namespace ns_PatrolRefData_Compare {
 extern "C" bool PackageEventAction_Compare(void* self, void* other);
 
 extern "C" bool PatrolRefData_Compare(void* self, void* other)
@@ -19,4 +18,3 @@ extern "C" bool PatrolRefData_Compare(void* self, void* other)
     }
     return false;
 }
-}   // namespace ns_PatrolRefData_Compare

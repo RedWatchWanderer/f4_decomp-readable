@@ -278,7 +278,6 @@ void BSLagBoneController_SetTarget(void* apArg1)
 }   // namespace ns_BSLagBoneController_SetTarget
 
 // @f4 0x141cff440
-namespace ns_CreateNS_BSLagBoneController_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSLagBoneController_CreateObject();
 
@@ -287,7 +286,6 @@ void CreateNS_BSLagBoneController_Create(void)
     BSLagBoneController_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSLagBoneController_Create
 
 // @f4 0x141cff460
 namespace ns_BSLagBoneController_scalar_deleting_dtor {
@@ -336,14 +334,12 @@ float BSLagBoneController_QLinVelocity(void* self, void* a2)
 }   // namespace ns_BSLagBoneController_QLinVelocity
 
 // @f4 0x141cff4f0
-namespace ns_BSLagBoneController_QLocalPosition {
 // lea rax, [rcx + 0x58]. // src: reasoned name
 
 void* BSLagBoneController_QLocalPosition(void* self)
 {
     return (char*)self + 0x58;
 }
-}   // namespace ns_BSLagBoneController_QLocalPosition
 
 // @f4 0x141cff500
 namespace ns_BSLagBoneController_QLocalRotation {
@@ -376,14 +372,12 @@ float BSLagBoneController_QRotVelocity(void* self, void* a2)
 }   // namespace ns_BSLagBoneController_QRotVelocity
 
 // @f4 0x141cff530
-namespace ns_BSLagBoneController_SetLinVelocity {
 // movss dword ptr [rcx + 0x64], xmm1. // src: reasoned name
 
 void BSLagBoneController_SetLinVelocity(void* self, float afVelocity)
 {
     ((fields::BSLagBoneController *)self)->fLinVelocity = afVelocity;
 }
-}   // namespace ns_BSLagBoneController_SetLinVelocity
 
 // @f4 0x141cff540
 namespace ns_BSLagBoneController_SetLocalPosition {
@@ -417,7 +411,6 @@ void BSLagBoneController_SetMaxDistance(void* self, float afMax)
 }   // namespace ns_BSLagBoneController_SetMaxDistance
 
 // @f4 0x142af59e0
-namespace ns_init_BSLagBoneController_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSLagBoneController_ms_RTTI;
@@ -429,4 +422,3 @@ void init_BSLagBoneController_ms_RTTI()
 {
     NiRTTI_ctor(&BSLagBoneController_ms_RTTI, "BSLagBoneController", &NiTimeController_ms_RTTI);
 }
-}   // namespace ns_init_BSLagBoneController_ms_RTTI

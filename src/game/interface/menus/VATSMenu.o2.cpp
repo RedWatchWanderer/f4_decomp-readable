@@ -58,7 +58,6 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_VATSMenu
 
 // @f4 0x142a8c640
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSMenu();
 
@@ -66,7 +65,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSMenu()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSMenu
 
 // @f4 0x142a8c650
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATSMenu {
@@ -102,7 +100,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_VATSMenu()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_VATSMenu
 
 // @f4 0x142a8c680
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSMenu();
 
@@ -110,7 +107,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSMenu()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSMenu
 
 // @f4 0x142a8c690
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATSMenu {
@@ -146,7 +142,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_VATSMenu()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_VATSMenu
 
 // @f4 0x142a8c6c0
-namespace ns_init_BSAttachTechniques_AttachTechniqueM_VATSMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSAttachTechniques_AttachTechniqueM_VATSMenu();
 
@@ -154,7 +149,6 @@ void init_BSAttachTechniques_AttachTechniqueM_VATSMenu()
 {
     atexit_atonexit(atexit_BSAttachTechniques_AttachTechniqueM_VATSMenu);
 }
-}   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_VATSMenu
 
 // @f4 0x142a8c6d0
 namespace ns_init_DEG_15_VATSMenu {
@@ -191,7 +185,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_VATSMenu()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_VATSMenu
 
 // @f4 0x142a8c720
-namespace ns_init_VATSMenuPrivate_PotentialTargets {
 extern unsigned char VATSMenuPrivate_PotentialTargets[];
 extern unsigned char VATSMenuPrivate_PotentialTargets_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -205,7 +198,6 @@ void init_VATSMenuPrivate_PotentialTargets()
     BSTArrayBase_ctor(VATSMenuPrivate_PotentialTargets_iSize);
     atexit_atonexit(atexit_VATSMenuPrivate_PotentialTargets);
 }
-}   // namespace ns_init_VATSMenuPrivate_PotentialTargets
 
 // @f4 0x142a8c750
 namespace ns_init_VATSMenuPrivate_VATSMenuFactory {
@@ -264,7 +256,6 @@ void init_bhkConvert_fBS2HkScaleSC_VATSMenu()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_VATSMenu
 
 // @f4 0x142a8c820
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_VATSMenu {
 extern float DEG_15_VATSMenu;
 extern float fMaxAngleToConsiderForwardC_VATSMenu;
 
@@ -272,7 +263,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_VATSMenu()
 {
     fMaxAngleToConsiderForwardC_VATSMenu = DEG_15_VATSMenu;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_VATSMenu
 
 // @f4 0x142a8c840
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_VATSMenu {
@@ -308,7 +298,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_VATSMenu()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_VATSMenu
 
 // @f4 0x142a8d3c0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_VATSMenu {
 extern float fBS2HkScaleSC_VATSMenu;
 extern float vBS2HkScaleSC_VATSMenu;
 extern float vBS2HkScaleSC_m128_f32_1_VATSMenu;
@@ -321,7 +310,6 @@ void init_bhkConvert_vBS2HkScaleSC_VATSMenu()
     vBS2HkScaleSC_m128_f32_1_VATSMenu = fBS2HkScaleSC_VATSMenu;
     vBS2HkScaleSC_m128_f32_2_VATSMenu = fBS2HkScaleSC_VATSMenu;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_VATSMenu
 
 // @f4 0x142a8d3f0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_VATSMenu {
@@ -367,13 +355,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSMenu()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSMenu
 
 // @f4 0x142bd1230
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATSMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATSMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATSMenu
 
 // @f4 0x142bd1240
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATSMenu {
@@ -403,13 +389,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSMenu()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSMenu
 
 // @f4 0x142bd1270
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATSMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATSMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATSMenu
 
 // @f4 0x142bd1280
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_VATSMenu {
@@ -440,14 +424,12 @@ void atexit_UserEvents_QApplyCritical_ApplyCriticalStr() { BSFixedString_dtor(&U
 }   // namespace ns_atexit_UserEvents_QApplyCritical_ApplyCriticalStr
 
 // @f4 0x142bd12b0
-namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_VATSMenu {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char AttachTechniqueM_at_8_VATSMenu;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
 
 void atexit_BSAttachTechniques_AttachTechniqueM_VATSMenu() { BSTScatterTableBase_dtor_BSAttachTechniques(&AttachTechniqueM_at_8_VATSMenu); }
-}   // namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_VATSMenu
 
 // @f4 0x142bd12c0
 namespace ns_atexit_UserEvents_QChangePart_ChangePartStr {
@@ -480,14 +462,12 @@ void atexit_UserEvents_QCursor_CursorStr() { BSFixedString_dtor(&UserEvents_QCur
 }   // namespace ns_atexit_UserEvents_QCursor_CursorStr
 
 // @f4 0x142bd12f0
-namespace ns_atexit_UserEvents_QNextPart_NextPartStr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char UserEvents_QNextPart_NextPartStr;
 void BSFixedString_dtor(void *object);
 
 void atexit_UserEvents_QNextPart_NextPartStr() { BSFixedString_dtor(&UserEvents_QNextPart_NextPartStr); }
-}   // namespace ns_atexit_UserEvents_QNextPart_NextPartStr
 
 // @f4 0x142bd1300
 namespace ns_atexit_UserEvents_QNextTarget_NextTargetStr {
@@ -597,14 +577,12 @@ void atexit_UserEvents_QPrevPart_PrevPartStr() { BSFixedString_dtor(&UserEvents_
 }   // namespace ns_atexit_UserEvents_QPrevPart_PrevPartStr
 
 // @f4 0x142bd13f0
-namespace ns_atexit_UserEvents_QPrevTarget_PrevTargetStr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char UserEvents_QPrevTarget_PrevTargetStr;
 void BSFixedString_dtor(void *object);
 
 void atexit_UserEvents_QPrevTarget_PrevTargetStr() { BSFixedString_dtor(&UserEvents_QPrevTarget_PrevTargetStr); }
-}   // namespace ns_atexit_UserEvents_QPrevTarget_PrevTargetStr
 
 // @f4 0x142bd1400
 namespace ns_atexit_bVATSMovementEvents {

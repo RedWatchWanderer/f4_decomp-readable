@@ -22,7 +22,6 @@ TargetObject* bnet_impl_ScopedSharedMutex_bnet_impl_WinSRWMutex_ctor(TargetObjec
 }   // namespace ns_bnet_impl_ScopedSharedMutex_bnet_impl_WinSRWMutex_ctor
 
 // @f4 0x1425f9cf0
-namespace ns_bnet_impl_ScopedSharedMutex_bnet_impl_WinSRWMutex_dtor {
 void bnet_impl_WinSRWMutex_unlock_shared(void* apObject);
 
 void bnet_impl_ScopedSharedMutex_bnet_impl_WinSRWMutex_dtor(void** apThis)
@@ -30,4 +29,3 @@ void bnet_impl_ScopedSharedMutex_bnet_impl_WinSRWMutex_dtor(void** apThis)
 	if (*apThis)
 		bnet_impl_WinSRWMutex_unlock_shared(*apThis);
 }
-}   // namespace ns_bnet_impl_ScopedSharedMutex_bnet_impl_WinSRWMutex_dtor

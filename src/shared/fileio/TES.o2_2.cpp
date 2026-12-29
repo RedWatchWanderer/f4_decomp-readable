@@ -657,7 +657,6 @@ void BSResource_REntryCache_Destroy_BGSDistantObjectBlock(void* unused, void* ob
 }   // namespace ns_BSResource_REntryCache_Destroy_BGSDistantObjectBlock
 
 // @f4 0x1401099a0
-namespace ns_BSResource_REntryCache_Destroy_BGSDistantTreeBlock {
 // Allocator instance used for the block and the lock word that guards it.
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -679,7 +678,6 @@ void BSResource_REntryCache_Destroy_BGSDistantTreeBlock(void* unused, void* obje
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
 }
-}   // namespace ns_BSResource_REntryCache_Destroy_BGSDistantTreeBlock
 
 // @f4 0x1401099f0
 namespace ns_BSResource_REntryCache_Destroy_BGSTerrainChunk {
@@ -708,12 +706,10 @@ void BSResource_REntryCache_Destroy_BGSTerrainChunk(void*, Resource* resource)
 }   // namespace ns_BSResource_REntryCache_Destroy_BGSTerrainChunk
 
 // @f4 0x140109a50
-namespace ns_BSTArray_DestructItems_LoadingStatusChanged {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_LoadingStatusChanged()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_LoadingStatusChanged
 
 // @f4 0x140109a60
 namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_DestructItems {
@@ -724,12 +720,10 @@ void BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_DestructItems()
 }   // namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140109a70
-namespace ns_BSTArray_TESObjectCELL_BSScrapArrayAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_TESObjectCELL_BSScrapArrayAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_TESObjectCELL_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x140109a80
 namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_DestructItems {
@@ -740,12 +734,10 @@ void BSTArray_TESObjectCELL_BSTArrayHeapAllocator_DestructItems()
 }   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140109a90
-namespace ns_BSTArray_TESObjectREFR_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_TESObjectREFR_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_TESObjectREFR_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140109aa0
 namespace ns_BSTArray_DestructItems_TESActorBase {
@@ -787,12 +779,10 @@ void Container::BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_DestructI
 }   // namespace ns_BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x140109b20
-namespace ns_AddCellGrassTask_Finish {
 // Does nothing (an empty override or callback).
 void AddCellGrassTask_Finish()
 {
 }
-}   // namespace ns_AddCellGrassTask_Finish
 
 // @f4 0x140109b30
 namespace ns_FloatToInt {
@@ -803,12 +793,10 @@ int FloatToIntTruncate(float value)
 }   // namespace ns_FloatToInt
 
 // @f4 0x140109b40
-namespace ns_FloatToIntTruncate {
 int32_t FloatToIntTruncate(float value)
 {
     return (int32_t)value;
 }
-}   // namespace ns_FloatToIntTruncate
 
 // @f4 0x140109b50
 namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_Force {
@@ -869,7 +857,6 @@ void RemoveRegisteredEntry(uint8_t* owner, const void* key)
 }   // namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BSMaterialDB
 
 // @f4 0x140109d10
-namespace ns_TESObjectCELL_GetChildNode {
 extern "C" const uint8_t* TESObjectCELL_Get3D(void* owner);
 
 // src: reasoned name
@@ -881,7 +868,6 @@ void* GetEntryAtIndex(void* owner, uint32_t index)
 
     return nullptr;
 }
-}   // namespace ns_TESObjectCELL_GetChildNode
 
 // @f4 0x140109f40
 namespace ns_BSShaderManager_GetShadowSceneNode {
@@ -942,11 +928,9 @@ void* TES_GetSky(Obj* self) { return self->m_value; }
 }   // namespace ns_TES_GetSky
 
 // @f4 0x140109f80
-namespace ns_BSTIntrusiveRBTree_GetSuccessor_BSShaderData {
 extern "C" void* BSTIntrusiveRBTree_Iterate_BSShaderData(void* self);
 // src: PC_PDB_2019 0x140109f80
 void* BSTIntrusiveRBTree_GetSuccessor_BSShaderData(void* self) { return BSTIntrusiveRBTree_Iterate_BSShaderData(self); }
-}   // namespace ns_BSTIntrusiveRBTree_GetSuccessor_BSShaderData
 
 // @f4 0x140109f90
 namespace ns_Sky_GetSun {

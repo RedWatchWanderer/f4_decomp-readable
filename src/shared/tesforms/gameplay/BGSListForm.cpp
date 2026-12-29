@@ -1355,7 +1355,6 @@ void* ConcreteObjectFormFactory_BGSListForm_94_38_4_GetObjectName(UnkObject* sel
 }   // namespace ns_ConcreteObjectFormFactory_BGSListForm_94_38_4_GetObjectName
 
 // @f4 0x1404b1690
-namespace ns_ConcreteObjectFormFactory_BGSListForm_94_38_4_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -1364,7 +1363,6 @@ OBJECT_TYPE GetBGSListFormFactoryObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x26);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSListForm_94_38_4_GetObjectType
 
 // @f4 0x1429cfe10
 namespace ns_init_sFormListFactory {

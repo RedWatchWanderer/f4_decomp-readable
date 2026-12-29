@@ -414,7 +414,6 @@ bool DebrisRenderer_lambda_ce260b4f_operator_call(void*, void* entry)
 }   // namespace ns_DebrisRenderer_lambda_ce260b4f_operator_call
 
 // @f4 0x140266a80
-namespace ns_DebrisRenderer_lambda_ce260b4f_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -424,7 +423,6 @@ bool DebrisRenderer_lambda_ce260b4f_helper_func_cdecl(void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_DebrisRenderer_lambda_ce260b4f_helper_func_cdecl
 
 // @f4 0x140266af0
 namespace ns_BSCRC32_CRC_TESObjectCELL_DebrisRenderer {
@@ -1280,7 +1278,6 @@ TESObjectCELLNiPointerNVFlex_DebrisNodeEntry* TESObjectCELLNiPointerNVFlex_Debri
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_DebrisNode
 
 // @f4 0x1402677d0
-namespace ns_BSTScatterTableDefaultHashPolicy_TESObjectCELL_Hash_DebrisRenderer {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 uint32_t BSTScatterTableDefaultHashPolicy_TESObjectCELL_Hash_DebrisRenderer(void* unused, const uint64_t* value)
@@ -1289,7 +1286,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESObjectCELL_Hash_DebrisRenderer(void
     BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
     return hash;
 }
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_TESObjectCELL_Hash_DebrisRenderer
 
 // @f4 0x140267860
 namespace ns_BSTScatterTableKernel_NoOpFunctor_DebrisNode {
@@ -1477,14 +1473,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRender
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRenderer
 
 // @f4 0x1429bd5e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisRenderer {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisRenderer;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisRenderer(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisRenderer);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisRenderer
 
 // @f4 0x1429bd5f0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer {
@@ -1566,7 +1560,6 @@ void init_NVFlex_default_radius_DebrisRenderer()
 }   // namespace ns_init_NVFlex_default_radius_DebrisRenderer
 
 // @f4 0x1429bd760
-namespace ns_init_NVFlex_default_sleepThreshold_DebrisRenderer {
 extern float default_radius_DebrisRenderer;
 extern float real_3e99999a;
 extern float default_sleepThreshold_DebrisRenderer;
@@ -1575,7 +1568,6 @@ void init_NVFlex_default_sleepThreshold_DebrisRenderer()
 {
 	default_sleepThreshold_DebrisRenderer = real_3e99999a * default_radius_DebrisRenderer;
 }
-}   // namespace ns_init_NVFlex_default_sleepThreshold_DebrisRenderer
 
 // @f4 0x1429bd780
 namespace ns_init_NVFlex_default_solidRestDistance_DebrisRenderer {
@@ -1662,10 +1654,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRender
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer
 
 // @f4 0x142b60d20
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRenderer {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRenderer()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRenderer

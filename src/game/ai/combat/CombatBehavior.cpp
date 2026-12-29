@@ -281,7 +281,6 @@ bool CombatBehavior_lambda_adf0a914_operator_call(unsigned int* apValue, void** 
 }   // namespace ns_CombatBehavior_lambda_adf0a914_operator_call
 
 // @f4 0x1410bf2c0
-namespace ns_CombatBehavior_lambda_64543b26_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -291,7 +290,6 @@ bool CombatBehavior_lambda_64543b26_operator_call(unsigned int* apValue, void** 
 		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_CombatBehavior_lambda_64543b26_operator_call
 
 // @f4 0x1410bf350
 namespace ns_CombatBehavior_lambda_7fa4746f_operator_call {
@@ -401,7 +399,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehavio
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehavior
 
 // @f4 0x142abb860
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior();
 
@@ -409,7 +406,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior
 
 // @f4 0x142abb870
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehavior {
@@ -491,7 +487,6 @@ void init_Movement_Constants_fSmallAngleS_CombatBehavior()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehavior
 
 // @f4 0x142abb930
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehavior {
 extern float DEG_1_CombatBehavior;
 extern float fSmallAngleSpeedS_CombatBehavior;
 
@@ -499,7 +494,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatBehavior()
 {
     fSmallAngleSpeedS_CombatBehavior = DEG_1_CombatBehavior;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehavior
 
 // @f4 0x142abb950
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatBehavior {

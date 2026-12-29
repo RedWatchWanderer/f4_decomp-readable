@@ -244,7 +244,6 @@ int8_t AnimationStreamLoadGame_ReadImpl_hkVector4f(void* self, void* arVector, v
 }   // namespace ns_AnimationStreamLoadGame_ReadImpl_hkVector4f
 
 // @f4 0x140f8fbc0
-namespace ns_AnimationStreamLoadGame_ReadImpl_hkQuaternionf {
 extern "C" {
     void BGSLoadGameBuffer_LoadDataEndian(void* param_rcx, void* param_rdx, uint32_t param_r8, uint32_t param_r9);
 }
@@ -258,7 +257,6 @@ int8_t AnimationStreamLoadGame_ReadImpl_hkQuaternionf(void* self, void* arQuater
 
     return 1;
 }
-}   // namespace ns_AnimationStreamLoadGame_ReadImpl_hkQuaternionf
 
 // @f4 0x140f8fbf0
 namespace ns_AnimationStreamLoadGame_ReadImpl_hkQsTransformf {

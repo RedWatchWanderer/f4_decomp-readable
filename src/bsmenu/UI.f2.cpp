@@ -3,7 +3,6 @@
 #include <cmath>
 
 // @f4 0x142b14ef0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_UI {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_UI;
@@ -18,10 +17,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_UI()
 
     ISQRT_ADDITIVE_CONSTANT_UI = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_UI
 
 // @f4 0x142b14f10
-namespace ns_init_ISQRT_FACTOR_UI {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -39,4 +36,3 @@ void init_ISQRT_FACTOR_UI()
 
     ISQRT_FACTOR_UI = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_UI

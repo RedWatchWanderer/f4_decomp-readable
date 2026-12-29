@@ -50,7 +50,6 @@ void BSDFTiledLighting_AddLight(int mode, const Vec3* a, float value, const Vec3
 }   // namespace ns_BSDFTiledLighting_AddLight
 
 // @f4 0x14286dea0
-namespace ns_BSDFTiledLighting_ReloadShaders {
 extern void* BSDFTiledLighting_pDFTLCS;
 void BSComputeShader_FreeComputeShaders(void*);
 
@@ -58,10 +57,8 @@ void BSDFTiledLighting_ReloadShaders()
 {
     BSComputeShader_FreeComputeShaders(BSDFTiledLighting_pDFTLCS);
 }
-}   // namespace ns_BSDFTiledLighting_ReloadShaders
 
 // @f4 0x14286dec0
-namespace ns_BSDFTiledLighting_Free {
 extern void* BSDFTiledLighting_pDFTLCS;
 extern void* BSDFTiledLighting_pSBLightData;
 extern void* BSDFTiledLighting_pSBLightData_1;
@@ -82,4 +79,3 @@ void BSDFTiledLighting_Free()
     BSGraphics_Renderer_DecRef_StructuredBuffer(&BSGraphics_gRenderer, BSDFTiledLighting_pSBDepthBound);
     BSDFTiledLighting_pDFTLCS = 0;
 }
-}   // namespace ns_BSDFTiledLighting_Free

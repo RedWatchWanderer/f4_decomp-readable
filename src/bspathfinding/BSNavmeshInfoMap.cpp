@@ -476,7 +476,6 @@ void BSTListScrapAllocator_BSNavmeshInfo_Deallocate(ScrapAllocator*, void* block
 }   // namespace ns_BSTListScrapAllocator_BSNavmeshInfo_Deallocate
 
 // @f4 0x142514e50
-namespace ns_BSTList_BSNavmeshInfo_BSTListScrapAllocator_DestroyList {
 extern "C" void MemoryManager_UpdateInitState(void* lock, void* name);
 extern "C" void* MemoryManager_GetThreadScrapHeap(void* memoryManager);
 extern "C" void ScrapHeap_Deallocate(void* scrapHeap, void* ptr);
@@ -494,7 +493,6 @@ extern "C" void BSTList_BSNavmeshInfo_BSTListScrapAllocator_DestroyList(void** s
     ScrapHeap_Deallocate(scrapHeap, ptr);
     *self = nullptr;
 }
-}   // namespace ns_BSTList_BSNavmeshInfo_BSTListScrapAllocator_DestroyList
 
 // @f4 0x142514f10
 namespace ns_BSTList_BSNavmeshInfo_BSTListScrapAllocator_RemoveFirst {

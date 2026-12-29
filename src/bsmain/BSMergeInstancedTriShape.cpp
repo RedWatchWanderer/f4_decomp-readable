@@ -46,13 +46,11 @@ uint64_t BSMergeInstancedTriShape_CopyMembers(uint64_t self, uint64_t pkDest)
 }   // namespace ns_BSMergeInstancedTriShape_CopyMembers
 
 // @f4 0x141cd7ce0
-namespace ns_BSMergeInstancedTriShape_LoadBinary {
 class BSMergeInstancedTriShape;
 
 void BSMergeInstancedTriShape_LoadBinary(BSMergeInstancedTriShape*)
 {
 }
-}   // namespace ns_BSMergeInstancedTriShape_LoadBinary
 
 // @f4 0x141cd7cf0
 namespace ns_BSMergeInstancedTriShape_LinkObject {
@@ -66,7 +64,6 @@ void BSMergeInstancedTriShape_LinkObject(void)
 }   // namespace ns_BSMergeInstancedTriShape_LinkObject
 
 // @f4 0x141cd7d00
-namespace ns_BSMergeInstancedTriShape_RegisterStreamables {
 void BSTriShape_RegisterStreamables();
 
 void BSMergeInstancedTriShape_RegisterStreamables(void)
@@ -74,7 +71,6 @@ void BSMergeInstancedTriShape_RegisterStreamables(void)
     BSTriShape_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSMergeInstancedTriShape_RegisterStreamables
 
 // @f4 0x141cd7d10
 namespace ns_BSMergeInstancedTriShape_SaveBinary {
@@ -86,14 +82,12 @@ void BSMergeInstancedTriShape_SaveBinary(BSMergeInstancedTriShape*)
 }   // namespace ns_BSMergeInstancedTriShape_SaveBinary
 
 // @f4 0x141cd7d20
-namespace ns_BSMergeInstancedTriShape_IsEqual {
 class BSMergeInstancedTriShape;
 
 bool BSMergeInstancedTriShape_IsEqual(const BSMergeInstancedTriShape*)
 {
     return false;
 }
-}   // namespace ns_BSMergeInstancedTriShape_IsEqual
 
 // @f4 0x141cd7e00
 namespace ns_BSMergeInstancedTriShape_ctor {
@@ -450,7 +444,6 @@ bool BSMergeInstancedTriShape::GetRenderable(unsigned int auiLODMode, unsigned i
 }   // namespace ns_BSMergeInstancedTriShape_GetRenderable
 
 // @f4 0x141cd8370
-namespace ns_BSMergeInstancedTriShape_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, unsigned char);
@@ -470,7 +463,6 @@ void* BSMergeInstancedTriShape_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSMergeInstancedTriShape_scalar_deleting_dtor
 
 // @f4 0x141cd83d0
 namespace ns_BSMergeInstancedTriShape_GetRTTI {
@@ -486,7 +478,6 @@ const NiRTTI* BSMergeInstancedTriShape_GetRTTI(const BSMergeInstancedTriShape*)
 }   // namespace ns_BSMergeInstancedTriShape_GetRTTI
 
 // @f4 0x141cd83e0
-namespace ns_BSMergeInstancedTriShape_GetRenderableTris {
 void BSMergeInstancedTriShape_GetNumPrimitivesAtLodMode();
 
 void BSMergeInstancedTriShape_GetRenderableTris(void)
@@ -494,7 +485,6 @@ void BSMergeInstancedTriShape_GetRenderableTris(void)
     BSMergeInstancedTriShape_GetNumPrimitivesAtLodMode();
     return;
 }
-}   // namespace ns_BSMergeInstancedTriShape_GetRenderableTris
 
 // @f4 0x141cd83f0
 namespace ns_BSMergeInstancedTriShape_IsBSMergeInstancedTriShape {
@@ -507,12 +497,10 @@ BSMergeInstancedTriShape* BSMergeInstancedTriShape_IsBSMergeInstancedTriShape(BS
 }   // namespace ns_BSMergeInstancedTriShape_IsBSMergeInstancedTriShape
 
 // @f4 0x141cd8400
-namespace ns_BSFadeNode_IsMeshLODFading {
 bool BSFadeNode_IsMeshLODFading(const void* self)
 {
     return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x11d) != 0x2u;
 }
-}   // namespace ns_BSFadeNode_IsMeshLODFading
 
 // @f4 0x141cd8410
 namespace ns_BSFadeNode_QCurrentMeshLODFadingLevel {
@@ -542,7 +530,6 @@ unsigned char BSFadeNode_QCurrentMeshLODLevel(void* self, void* a2)
 }   // namespace ns_BSFadeNode_QCurrentMeshLODLevel
 
 // @f4 0x142af4dd0
-namespace ns_init_BSMergeInstancedTriShape_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSMergeInstancedTriShape_ms_RTTI;
@@ -554,4 +541,3 @@ void init_BSMergeInstancedTriShape_ms_RTTI()
 {
     NiRTTI_ctor(&BSMergeInstancedTriShape_ms_RTTI, "BSMergeInstancedTriShape", &BSTriShape_ms_RTTI);
 }
-}   // namespace ns_init_BSMergeInstancedTriShape_ms_RTTI

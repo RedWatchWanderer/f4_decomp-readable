@@ -122,12 +122,10 @@ void ContainerItemExtra_Copy(SEAC0* dst, SEAC0* src)
 }   // namespace ns_ContainerItemExtra_Copy
 
 // @f4 0x14007eb30
-namespace ns_ContainerItemExtra_GetOwnerForm {
 void* ContainerItemExtra_GetOwnerForm(void** slot)
 {
     return *slot;
 }
-}   // namespace ns_ContainerItemExtra_GetOwnerForm
 
 // @f4 0x14007eb40
 namespace ns_ContainerItemExtra_GetOwnerNPC {
@@ -358,14 +356,12 @@ bool ContainerItemExtra_CanFormHaveHealthData(void* object)
 }   // namespace ns_ContainerItemExtra_CanFormHaveHealthData
 
 // @f4 0x14007ee10
-namespace ns_ContainerItemExtra_lambda_4f3eb622_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* ContainerItemExtra_lambda_4f3eb622_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_ContainerItemExtra_lambda_4f3eb622_ctor
 
 // @f4 0x14007ee20
 namespace ns_ContainerItemExtra_lambda_4f3eb622_operator_call {
@@ -384,7 +380,6 @@ bool ContainerItemExtra_lambda_4f3eb622_operator_call(const uint32_t& key, void*
 }   // namespace ns_ContainerItemExtra_lambda_4f3eb622_operator_call
 
 // @f4 0x14007eeb0
-namespace ns_ContainerItemExtra_lambda_67506569_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -393,7 +388,6 @@ bool ContainerItemExtra_lambda_67506569_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_ContainerItemExtra_lambda_67506569_operator_call
 
 // @f4 0x14007eed0
 namespace ns_ContainerItemExtra_lambda_67506569_helper_func_cdecl {
@@ -430,7 +424,6 @@ void BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCount_dtor_Contain
 }   // namespace ns_BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCount_dtor_ContainerItemExtra
 
 // @f4 0x14007ef90
-namespace ns_ExtraDataList_scalar_deleting_dtor {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
@@ -448,7 +441,6 @@ void* ExtraDataList_scalar_deleting_dtor(void* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_ExtraDataList_scalar_deleting_dtor
 
 // @f4 0x14007f020
 namespace ns_BSTSmartPointerIntrusiveRefCount_ExtraDataList_Release_ContainerItemExtra {
@@ -491,10 +483,8 @@ int init_BSResource_StreamerTraits_MaxKeyValue_ContainerItemExtra()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ContainerItemExtra
 
 // @f4 0x142b54310
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ContainerItemExtra {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_ContainerItemExtra()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ContainerItemExtra

@@ -2124,7 +2124,6 @@ int hkIArchive_read32(hkIArchive* archive)
 }   // namespace ns_hkIArchive_read32
 
 // @f4 0x1417e5c60
-namespace ns_hkIArchive_read8u {
 void hkIArchive_readArrayGeneric(void*, void*, int, int);
 
 int hkIArchive_read8u(void* apArg1)
@@ -2133,7 +2132,6 @@ int hkIArchive_read8u(void* apArg1)
     hkIArchive_readArrayGeneric(apArg1, &tmp, 1, 1);
     return tmp;
 }
-}   // namespace ns_hkIArchive_read8u
 
 // @f4 0x1417e63b0
 namespace ns_Reader_readBitfield {

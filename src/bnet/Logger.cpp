@@ -24,7 +24,6 @@
 #include <atomic>
 
 // @f4 0x14259b4e0
-namespace ns_bnet_Logger_Log_bnet_BdkAssertLogT {
 // Whether the channel's messages are written.  src: reasoned name
 extern bool bnet_BdkAssertLogT_s_isEnabled;
 // The channel's id.  src: reasoned name
@@ -42,10 +41,8 @@ void bnet_Logger_Log_bnet_BdkAssertLogT(int32_t level, const char* format, ...)
         bnet_Logger_Log(level, bnet_BdkAssertLogT_s_channel, "BDK Assert", format, args);
     }
 }
-}   // namespace ns_bnet_Logger_Log_bnet_BdkAssertLogT
 
 // @f4 0x1425ee650
-namespace ns_bnet_Logger_Log_bnet_BdkNetworkLogT_char {
 // Whether the channel's messages are written.  src: reasoned name
 extern bool bnet_BdkNetworkLogT_s_isEnabled;
 // The channel's id.  src: reasoned name
@@ -63,10 +60,8 @@ void bnet_Logger_Log_bnet_BdkNetworkLogT_char(int32_t level, const char* format,
         bnet_Logger_Log(level, bnet_BdkNetworkLogT_s_channel, "BDK Network", format, args);
     }
 }
-}   // namespace ns_bnet_Logger_Log_bnet_BdkNetworkLogT_char
 
 // @f4 0x1426087a0
-namespace ns_bnet_Logger_Log_bnet_EventLoggingLogT {
 extern unsigned char bnet_EventLoggingLogT_s_isEnabled;
 extern int bnet_EventLoggingLogT_s_channel;
 
@@ -82,10 +77,8 @@ void bnet_Logger_Log_bnet_EventLoggingLogT(int severity, const char* fmt, ...)
         va_end(ap);
     }
 }
-}   // namespace ns_bnet_Logger_Log_bnet_EventLoggingLogT
 
 // @f4 0x1426194a0
-namespace ns_bnet_Logger_Log_bnet_BdkTestLogT {
 extern bool bnet_BdkTestLogT_s_isEnabled;
 extern uint32_t bnet_BdkTestLogT_s_channel;
 
@@ -100,10 +93,8 @@ void bnet_Logger_Log_bnet_BdkTestLogT(void* context, const char* format, ...)
         bnet_Logger_Log(context, bnet_BdkTestLogT_s_channel, "BDK Test", format, args);
     }
 }
-}   // namespace ns_bnet_Logger_Log_bnet_BdkTestLogT
 
 // @f4 0x14261f040
-namespace ns_bnet_Logger_Log_bnet_BdkNetworkLogT_wchar_t {
 // Whether the channel's messages are written.  src: reasoned name
 extern bool bnet_BdkNetworkLogT_s_isEnabled;
 // The channel's id.  src: reasoned name
@@ -121,10 +112,8 @@ void bnet_Logger_Log_bnet_BdkNetworkLogT_wchar_t(int32_t level, const char* form
         bnet_Logger_Log_wchar_t(level, bnet_BdkNetworkLogT_s_channel, "BDK Network", format, args);
     }
 }
-}   // namespace ns_bnet_Logger_Log_bnet_BdkNetworkLogT_wchar_t
 
 // @f4 0x14262b780
-namespace ns_bnet_Logger_Log_bnet_UgcLogT {
 // Whether the channel's messages are written.  src: reasoned name
 extern bool bnet_UgcLogT_s_isEnabled;
 // The channel's id.  src: reasoned name
@@ -142,4 +131,3 @@ void bnet_Logger_Log_bnet_UgcLogT(int32_t level, const char* format, ...)
         bnet_Logger_Log(level, bnet_UgcLogT_s_channel, "UGC", format, args);
     }
 }
-}   // namespace ns_bnet_Logger_Log_bnet_UgcLogT

@@ -218,7 +218,6 @@ bool GetSuffixForLanguage(int apArg1, void* apArg2)
 }   // namespace ns_GetSuffixForLanguage
 
 // @f4 0x140ba1980
-namespace ns_nsPlayBinkMenu_GetInitDataFromMessage {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* nsPlayBinkMenu_GetInitDataFromMessage(char* arMessage)
 {
@@ -226,7 +225,6 @@ char* nsPlayBinkMenu_GetInitDataFromMessage(char* arMessage)
     char* result2 = (*reinterpret_cast<char* (***)(char*)>(arMessage))[1](arMessage);
     return (result2 + 0x18);
 }
-}   // namespace ns_nsPlayBinkMenu_GetInitDataFromMessage
 
 // @f4 0x140ba19b0
 namespace ns_PlayBinkMenu_lambda_fb5c2ee6_operator_call {
@@ -275,7 +273,6 @@ bool PlayBinkMenu_lambda_23a33e4c_operator_call(void* context, ManagedObject* co
 }   // namespace ns_PlayBinkMenu_lambda_23a33e4c_operator_call
 
 // @f4 0x140ba1b10
-namespace ns_PlayBinkMenu_lambda_23a33e4c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -292,7 +289,6 @@ bool PlayBinkMenu_lambda_23a33e4c_helper_func_cdecl(ManagedObject* const& object
     }
     return true;
 }
-}   // namespace ns_PlayBinkMenu_lambda_23a33e4c_helper_func_cdecl
 
 // @f4 0x140ba1b90
 namespace ns_PlayBinkMenu_lambda_c3dba1ed_operator_call {
@@ -377,7 +373,6 @@ void BSTSingletonSDM_InitSDM_BinkMovieStoppedPlayingEvent(void* apArg1)
 }   // namespace ns_BSTSingletonSDM_InitSDM_BinkMovieStoppedPlayingEvent
 
 // @f4 0x140ba1e30
-namespace ns_BSTSingletonSDMBase_InitSDM_BinkMovieStoppedPlayingEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BinkMovieStoppedPlayingEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent;
 void* BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(void*, void*);
@@ -389,7 +384,6 @@ void BSTSingletonSDMBase_InitSDM_BinkMovieStoppedPlayingEvent(void* apArg1)
         BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent = BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BinkMovieStoppedPlayingEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_BinkMovieStoppedPlayingEvent
 
 // @f4 0x140ba1e60
 namespace ns_IsInArray_BinkMovieStoppedPlayingEvent_ArrayEqualFunctor {
@@ -770,7 +764,6 @@ void* ScalarDeletingDestructor(BSTEventSink<BinkMovieStoppedPlayingEvent>* objec
 }   // namespace ns_BSTEventSink_BinkMovieStoppedPlayingEvent_scalar_deleting_dtor
 
 // @f4 0x140ba24e0
-namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BinkMovieStoppedPlayingEvent {
 extern void* BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BinkMovieStoppedPlayingEvent_dtor(void* object);
@@ -792,7 +785,6 @@ void* DeleteEventSourceOfBinkMovieStoppedPlayingEvent(void* object, uint32_t fla
     }
     return object;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BinkMovieStoppedPlayingEvent
 
 // @f4 0x140ba2550
 namespace ns_nsPlayBinkMenu_InitDataMessage_scalar_deleting_dtor {
@@ -1325,7 +1317,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PlayBinkMenu
 
 // @f4 0x142a89d50
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PlayBinkMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1338,7 +1329,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PlayBinkMenu
 
 // @f4 0x142a89da0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayBinkMenu {
@@ -1378,7 +1368,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PlayBinkMenu()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PlayBinkMenu
 
 // @f4 0x142a89dd0
-namespace ns_init_g_PlayBinkMenuFactory {
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);
@@ -1394,7 +1383,6 @@ uint64_t init_g_PlayBinkMenuFactory()
 
     return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "PlayBinkMenu", (void*)&TMenuFactory_PlayBinkMenu_g_pPlayBinkMenuNameA_CreateMenu, 0);
 }
-}   // namespace ns_init_g_PlayBinkMenuFactory
 
 // @f4 0x142bcfa50
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayBinkMenu {

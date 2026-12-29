@@ -4,13 +4,11 @@
 #include <xmmintrin.h>
 
 // @f4 0x141a7ea00
-namespace ns_hkMemorySystem_FrameInfo_ctor {
 unsigned int* hkMemorySystem_FrameInfo_ctor(unsigned int* destination, unsigned int value)
 {
     *destination = value;
     return destination;
 }
-}   // namespace ns_hkMemorySystem_FrameInfo_ctor
 
 // @f4 0x141a7ea10
 namespace ns_hkMemorySystem_dtor {
@@ -48,21 +46,17 @@ Object* hkMemorySystem_setHeapSoftLimit(void* apArg1, Object* apArg2)
 }   // namespace ns_hkMemorySystem_setHeapSoftLimit
 
 // @f4 0x141a7ea40
-namespace ns_hkMemorySystem_getHeapSoftLimit {
 // src: PC_PDB_2019 0x141a7ea40  virtual int hkMemorySystem::getHeapSoftLimit() const
 int hkMemorySystem_getHeapSoftLimit()
 {
     return -1;
 }
-}   // namespace ns_hkMemorySystem_getHeapSoftLimit
 
 // @f4 0x141a7ea50
-namespace ns_hkMemorySystem_solverCanAllocSingleBlock {
 bool hkMemorySystem_solverCanAllocSingleBlock()
 {
     return true;
 }
-}   // namespace ns_hkMemorySystem_solverCanAllocSingleBlock
 
 // @f4 0x141a7ea60
 namespace ns_hkMemorySystem_heapCanAllocTotal {
@@ -139,34 +133,28 @@ void hkMemorySystem_garbageCollect(DispatchObject* self)
 }   // namespace ns_hkMemorySystem_garbageCollect
 
 // @f4 0x141a7ead0
-namespace ns_hkMemorySystem_replaceInstance {
 extern void* hkMemorySystem_s_instance;
 
 void hkMemorySystem_replaceInstance(void* apArg1)
 {
     hkMemorySystem_s_instance = apArg1;
 }
-}   // namespace ns_hkMemorySystem_replaceInstance
 
 // @f4 0x141a7eae0
-namespace ns_hkMemorySystem_getInstance {
 extern void* hkMemorySystem_s_instance;
 
 void* hkMemorySystem_getInstance()
 {
     return hkMemorySystem_s_instance;
 }
-}   // namespace ns_hkMemorySystem_getInstance
 
 // @f4 0x141a7eaf0
-namespace ns_hkMemorySystem_getInstancePtr {
 extern void* hkMemorySystem_s_instance;
 
 void* hkMemorySystem_getInstancePtr()
 {
     return hkMemorySystem_s_instance;
 }
-}   // namespace ns_hkMemorySystem_getInstancePtr
 
 // @f4 0x141a7eb00
 namespace ns_hkMemorySystem_operator_delete {
@@ -181,7 +169,6 @@ void Obj::hkMemorySystem_operator_delete()
 }   // namespace ns_hkMemorySystem_operator_delete
 
 // @f4 0x141a7eb10
-namespace ns_hkMemorySystem_scalar_deleting_dtor {
 void hkMemorySystem_dtor(void*);
 
 void* hkMemorySystem_scalar_deleting_dtor(void* apArg1)
@@ -189,14 +176,11 @@ void* hkMemorySystem_scalar_deleting_dtor(void* apArg1)
     hkMemorySystem_dtor(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkMemorySystem_scalar_deleting_dtor
 
 // @f4 0x141a7eb30
-namespace ns_hkMemorySystem_advanceFrame {
 void hkMemorySystem_advanceFrame()
 {
 }
-}   // namespace ns_hkMemorySystem_advanceFrame
 
 // @f4 0x141a7eb40
 namespace ns_hkMemorySystem_getAllocationCallStack {
@@ -216,13 +200,11 @@ Object* hkMemorySystem_getAllocationCallStack(void* apArg1, Object* apArg2)
 }   // namespace ns_hkMemorySystem_getAllocationCallStack
 
 // @f4 0x141a7eb50
-namespace ns_hkMemorySystem_getDebugInterface {
 // hkMemorySystem virtual function 16.
 int hkMemorySystem_getDebugInterface()
 {
     return 0;
 }
-}   // namespace ns_hkMemorySystem_getDebugInterface
 
 // @f4 0x141a7eb60
 namespace ns_hkMemorySystem_getMemorySnapshot {
@@ -242,13 +224,11 @@ Object* hkMemorySystem_getMemorySnapshot(void* apArg1, Object* apArg2)
 }   // namespace ns_hkMemorySystem_getMemorySnapshot
 
 // @f4 0x141a7eb70
-namespace ns_hkMemorySystem_isOk {
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int hkMemorySystem_isOk()
 {
     return 1;
 }
-}   // namespace ns_hkMemorySystem_isOk
 
 // @f4 0x141a7eb80
 namespace ns_hkMemorySystem_setHeapScrubValues {

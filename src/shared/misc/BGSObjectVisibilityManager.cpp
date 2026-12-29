@@ -1628,12 +1628,10 @@ void BSTScatterTableKernel_NoOpPreviousValueFunctor_operator_assign_BGSObjectVis
 }   // namespace ns_BSTScatterTableKernel_NoOpPreviousValueFunctor_operator_assign_BGSObjectVisibilityManager
 
 // @f4 0x1401baa50
-namespace ns_BSTScatterTableKernel_NoOpPreviousValueFunctor_operator_assign_TESObjectREFR {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpPreviousValueFunctor_operator_assign_TESObjectREFR()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpPreviousValueFunctor_operator_assign_TESObjectREFR
 
 // @f4 0x1401baa60
 namespace ns_BGSObjectVisibilityManager_ObjectVisibilityData_operator_assign {
@@ -2289,13 +2287,11 @@ unsigned int BSTScatterTableKernel_HashToIndex_BGSObjectVisibilityManager(unsign
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_BGSObjectVisibilityManager
 
 // @f4 0x1401bb1c0
-namespace ns_BSTScatterTableKernel_HashToIndex_CombatMathUtilities {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_CombatMathUtilities(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_CombatMathUtilities
 
 // @f4 0x1401bb1d0
 namespace ns_BSTScatterTableKernel_InitializeTable_BGSObjectVisibilityManager {
@@ -2740,7 +2736,6 @@ bool BSTHashMapBase_Remove_CombatMathUtilities(UnkOwner* a_this, const uint32_t*
 }   // namespace ns_BSTHashMapBase_Remove_CombatMathUtilities
 
 // @f4 0x1401bb590
-namespace ns_BSTScatterTableKernel_Remove_CombatMathUtilities {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_CombatMathUtilities(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_CombatMathUtilities(void* self, void* a, void* b, void* c)
@@ -2748,7 +2743,6 @@ uintptr_t BSTScatterTableKernel_Remove_CombatMathUtilities(void* self, void* a, 
     uintptr_t scratch[1];
     return BSTScatterTableKernel_ConditionalRemoveAt_CombatMathUtilities(self, a, b, c, scratch);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_CombatMathUtilities
 
 // @f4 0x1401bb5b0
 namespace ns_BSTScatterTableBase_RemoveImpl_CombatMathUtilities {

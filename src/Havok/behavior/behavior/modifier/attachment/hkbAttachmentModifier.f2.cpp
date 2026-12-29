@@ -3,7 +3,6 @@
 #include "fields/hkbAttachmentModifier.h"
 
 // @f4 0x141ecb140
-namespace ns_hkbAttachmentModifier_isValid {
 extern uint64_t hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 
 uint8_t hkbAttachmentModifier_isValid(int64_t self,uint64_t character,uint64_t errorString)
@@ -23,4 +22,3 @@ uint8_t hkbAttachmentModifier_isValid(int64_t self,uint64_t character,uint64_t e
   }
   return (1);
 }
-}   // namespace ns_hkbAttachmentModifier_isValid

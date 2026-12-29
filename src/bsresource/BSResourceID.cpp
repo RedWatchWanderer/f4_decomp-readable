@@ -9,7 +9,6 @@
 #include "BSTSingletonImplicit.h"
 
 // @f4 0x141b6ef50
-namespace ns_BSResource_RemapTable_ctor {
 // Builds the path-normalising table: lower case, '/' to '\\'.
 char* BSResource_RemapTable_ctor(char* table) {
     char* entry = table;
@@ -26,7 +25,6 @@ char* BSResource_RemapTable_ctor(char* table) {
     }
     return table;
 }
-}   // namespace ns_BSResource_RemapTable_ctor
 
 // @f4 0x141b6efb0
 namespace ns_BSResource_FileID_ctor_uint {
@@ -291,7 +289,6 @@ void BSResource_ID_GenerateFromPath(ID& aResult, const char* __restrict apPath)
 }   // namespace ns_BSResource_ID_GenerateFromPath
 
 // @f4 0x141b6f360
-namespace ns_BSCRC32_GenerateCRC_BSResourceID {
 void* BSCRC32_GenerateCRC_char_uint64(void* a, void* b, void* c, void* d, unsigned int e);
 
 // src: reasoned; BSCRC32_GenerateCRC_char_uint64 with a zero fifth argument. Name unknown.
@@ -299,4 +296,3 @@ void* BSCRC32_GenerateCRC_BSResourceID(void* a, void* b, void* c, void* d)
 {
     return BSCRC32_GenerateCRC_char_uint64(a, b, c, d, 0);
 }
-}   // namespace ns_BSCRC32_GenerateCRC_BSResourceID

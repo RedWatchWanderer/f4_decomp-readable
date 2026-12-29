@@ -80,22 +80,18 @@ void* hclPlaneShape_ctor_hkFinishLoadedObjectFlag(void* p) {
 }   // namespace ns_hclPlaneShape_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141dff460
-namespace ns_hclPlaneShape_dtor {
 extern void* hkBaseObject_vftable[];
 
 void hclPlaneShape_dtor(void** apObject)
 {
 	*apObject = hkBaseObject_vftable;
 }
-}   // namespace ns_hclPlaneShape_dtor
 
 // @f4 0x141dff470
-namespace ns_hclPlaneShape_operator_new {
 void* hclPlaneShape_operator_new(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_hclPlaneShape_operator_new
 
 // @f4 0x141dff480
 namespace ns_hclPlaneShape_operator_delete {
@@ -195,7 +191,6 @@ void hclPlaneShape_getClosestPointVirtual(Object* object, const __m128* point, v
 }   // namespace ns_hclPlaneShape_getClosestPointVirtual
 
 // @f4 0x142b0d740
-namespace ns_init_hclPlaneShapeClass {
 extern unsigned char hclPlaneShape_Members[];
 extern unsigned char hclPlaneShapeClass[];
 extern unsigned char hclShapeClass[];
@@ -206,7 +201,6 @@ void init_hclPlaneShapeClass()
 {
     hkClass_ctor(hclPlaneShapeClass, "hclPlaneShape", hclShapeClass, 48, 0, 0, 0, 0, hclPlaneShape_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclPlaneShapeClass
 
 // @f4 0x142b0d7b0
 namespace ns_init_hclPlaneShapeTypeInfo {

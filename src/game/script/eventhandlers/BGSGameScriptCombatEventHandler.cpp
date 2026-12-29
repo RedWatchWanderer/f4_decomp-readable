@@ -9613,7 +9613,6 @@ void BSTSetBase_ForEach_lambda_469a9070(void* self, void* value)
 }   // namespace ns_BSTSetBase_ForEach_lambda_469a9070
 
 // @f4 0x1412f7050
-namespace ns_BSTSetBase_ForEach_lambda_60f920ac {
 void BSTScatterTableBase_ForEachImpl_lambda_60f920ac(void* self, void** value);
 
 void BSTSetBase_ForEach_lambda_60f920ac(void* self, void* value)
@@ -9621,7 +9620,6 @@ void BSTSetBase_ForEach_lambda_60f920ac(void* self, void* value)
     void* saved = value;
     BSTScatterTableBase_ForEachImpl_lambda_60f920ac((uint8_t*)self + 8, &saved);
 }
-}   // namespace ns_BSTSetBase_ForEach_lambda_60f920ac
 
 // @f4 0x1412f70e0
 namespace ns_BSTArray_ForEach_MagicEffectApplyFilter {
@@ -18305,7 +18303,6 @@ void* std_Func_impl_scalar_deleting_dtor_MagicEffectApplyRegistrationList(void**
 }   // namespace ns_std_Func_impl_scalar_deleting_dtor_MagicEffectApplyRegistrationList
 
 // @f4 0x141301210
-namespace ns_std_Func_impl_scalar_deleting_dtor_HitRegistrationList {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -18328,7 +18325,6 @@ void* std_Func_impl_scalar_deleting_dtor_HitRegistrationList(void** self, uint32
     }
     return self;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_HitRegistrationList
 
 // @f4 0x141301260
 namespace ns_std_Func_impl_scalar_deleting_dtor_RadiationDamageRegistrationList {
@@ -20253,12 +20249,10 @@ void* BSTScatterTableDefaultKVStorage_QKey_HitFilterSet(void* value)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_HitFilterSet
 
 // @f4 0x141303490
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_MagicEffectApplyFilterSet {
 void* BSTScatterTableDefaultKVStorage_QKey_MagicEffectApplyFilterSet(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_MagicEffectApplyFilterSet
 
 // @f4 0x1413034a0
 namespace ns_BSTScatterTableDefaultKVStorage_QKey_HitRegistrationList {

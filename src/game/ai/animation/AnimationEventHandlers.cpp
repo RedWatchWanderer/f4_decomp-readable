@@ -3691,7 +3691,6 @@ bool ExecuteHandler(HeadTrackingRotationOffHandler* handler, Actor& actor, const
 }   // namespace ns_HeadTrackingRotationOffHandler_executeHandler
 
 // @f4 0x140f6c4a0
-namespace ns_FlightTakeOffHandler_executeHandler {
 uint64_t TaskQueueInterface_QueueActorSetFlyState(uint64_t, uint64_t, uint32_t);
 
 extern uint64_t TaskQueueInterface_pInstance;
@@ -3702,7 +3701,6 @@ uint8_t FlightTakeOffHandler_executeHandler(uint64_t self, uint64_t arActor)
     TaskQueueInterface_QueueActorSetFlyState(value1, arActor, 1);
     return 1;
 }
-}   // namespace ns_FlightTakeOffHandler_executeHandler
 
 // @f4 0x140f6c4d0
 namespace ns_FlightCruisingHandler_executeHandler {
@@ -5319,7 +5317,6 @@ bool RemoveRagdollHandler::executeHandler(Reference* ref)
 }   // namespace ns_RemoveRagdollHandler_executeHandler
 
 // @f4 0x140f6dce0
-namespace ns_GetUpStartHandler_executeHandler {
 class Actor;
 
 class BSFixedString;
@@ -5334,7 +5331,6 @@ bool ExecuteHandler(GetUpStartHandler* handler, Actor& actor, const BSFixedStrin
 {
     return GetUpStartImpl(&actor);
 }
-}   // namespace ns_GetUpStartHandler_executeHandler
 
 // @f4 0x140f6dcf0
 namespace ns_GetUpEndHandler_executeHandler {
@@ -6111,7 +6107,6 @@ bool PitchOverrideStartHandler_executeHandler()
 }   // namespace ns_PitchOverrideStartHandler_executeHandler
 
 // @f4 0x140f6e310
-namespace ns_PitchOverrideEndHandler_executeHandler {
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 void PlayerCamera_Set1stPersonCameraPitchOverride(void*, int);
@@ -6124,7 +6119,6 @@ bool PitchOverrideEndHandler_executeHandler()
     }
     return true;
 }
-}   // namespace ns_PitchOverrideEndHandler_executeHandler
 
 // @f4 0x140f6e350
 namespace ns_ZeroPitchHandler_executeHandler {
@@ -7098,7 +7092,6 @@ bool AttackStateChangeHandler4_executeHandler(void* a, void* b, void* c)
 }   // namespace ns_AttackStateChangeHandler4_executeHandler
 
 // @f4 0x140f6e890
-namespace ns_RelaxedStateChangeHandler_executeHandler {
 void** BSAnimationGraphEventUtils_QStateEnterPayload(void* object);
 void** BSAnimationGraphEventUtils_QStateExitPayload(void* object);
 void Actor_SetGunState(void* target, int mode, bool flag);
@@ -7117,7 +7110,6 @@ bool RelaxedStateChangeHandler_executeHandler(void* object, void* target, void**
     }
     return true;
 }
-}   // namespace ns_RelaxedStateChangeHandler_executeHandler
 
 // @f4 0x140f6e8f0
 namespace ns_AlertStateChangeHandler_executeHandler {
@@ -10460,7 +10452,6 @@ bool AnimationEventHandlers_lambda_bf6f3ed7_operator_call(unsigned int* apValue,
 }   // namespace ns_AnimationEventHandlers_lambda_bf6f3ed7_operator_call
 
 // @f4 0x140f70f70
-namespace ns_AnimationEventHandlers_lambda_0d46dc28_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
@@ -10470,7 +10461,6 @@ bool AnimationEventHandlers_lambda_0d46dc28_operator_call(unsigned int* apValue,
 		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_AnimationEventHandlers_lambda_0d46dc28_operator_call
 
 // @f4 0x140f70ff0
 namespace ns_AnimationEventHandlers_lambda_37bc8f00_operator_call {
@@ -10591,7 +10581,6 @@ bool AnimationEventHandlers_lambda_b9970e79_helper_func_cdecl(ManagedObject* con
 }   // namespace ns_AnimationEventHandlers_lambda_b9970e79_helper_func_cdecl
 
 // @f4 0x140f712b0
-namespace ns_AnimationEventHandlers_lambda_78f95ca7_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -10601,7 +10590,6 @@ bool AnimationEventHandlers_lambda_78f95ca7_operator_call(void*, void** handle)
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_AnimationEventHandlers_lambda_78f95ca7_operator_call
 
 // @f4 0x140f712d0
 namespace ns_AnimationEventHandlers_lambda_78f95ca7_helper_func_cdecl {
@@ -11361,7 +11349,6 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_fd800ed5(void* object, FlagValue f
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_fd800ed5
 
 // @f4 0x140f71ff0
-namespace ns_AIProcess_ForEachEquippedWeapon_lambda_3913d00b {
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_75e11f0a(void* process, uint8_t listId, const void** callbackSlot);
 
@@ -11371,7 +11358,6 @@ int AIProcess_ForEachEquippedWeapon_lambda_3913d00b(void* process, const void* c
     const void* slot = callback;
     return AIProcess_ForEachEquippedItem_lambda_75e11f0a(process, 0x2b, &slot);
 }
-}   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_3913d00b
 
 // @f4 0x140f72010
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_4ba64de5 {

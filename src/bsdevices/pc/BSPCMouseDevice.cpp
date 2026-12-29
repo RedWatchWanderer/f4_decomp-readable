@@ -90,13 +90,11 @@ void BSPCMouseDevice::Poll(float dt) {
 }   // namespace ns_BSPCMouseDevice_Poll
 
 // @f4 0x141b2f4d0
-namespace ns_BSPCMouseDevice_Shutdown {
 class BSPCMouseDevice;
 
 void BSPCMouseDevice_Shutdown(BSPCMouseDevice*)
 {
 }
-}   // namespace ns_BSPCMouseDevice_Shutdown
 
 // @f4 0x141b2f4e0
 namespace ns_BSPCMouseDevice_ClearInputState {

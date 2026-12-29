@@ -92,7 +92,6 @@ bool Interpolator::NiBSplineCompTransformInterpolator_Update_NiQuatTransform(flo
 }   // namespace ns_NiBSplineCompTransformInterpolator_Update_NiQuatTransform
 
 // @f4 0x142af16b0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiBSplineCompTransformInterpolator {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiBSplineCompTransformInterpolator;
@@ -107,10 +106,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiBSplineCompTransformInterpolator()
 
     ISQRT_ADDITIVE_CONSTANT_NiBSplineCompTransformInterpolator = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiBSplineCompTransformInterpolator
 
 // @f4 0x142af16d0
-namespace ns_init_ISQRT_FACTOR_NiBSplineCompTransformInterpolator {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -128,4 +125,3 @@ void init_ISQRT_FACTOR_NiBSplineCompTransformInterpolator()
 
     ISQRT_FACTOR_NiBSplineCompTransformInterpolator = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiBSplineCompTransformInterpolator

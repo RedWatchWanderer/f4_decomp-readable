@@ -46,13 +46,11 @@ float ComputeRotationFromDelta(float afCurrentAngle, float afTargetAngle, float 
 }   // namespace ns_MovementUtils_ComputeRotationFromDelta
 
 // @f4 0x1424e9fc0
-namespace ns_MovementUtils_ComputePitchFromVector {
 // Returns the elevation angle of a direction: atan2 of its z against the length of its x/y part.
 float MovementUtils_ComputePitchFromVector(const float* direction)
 {
     return atan2f(direction[2], sqrtf(direction[0] * direction[0] + direction[1] * direction[1]));
 }
-}   // namespace ns_MovementUtils_ComputePitchFromVector
 
 // @f4 0x1424e9ff0
 namespace ns_MovementUtils_ComputeHeadingOffsetBetweenVectors {
@@ -398,7 +396,6 @@ bool EstimateTransitionDistance(float afCurrentSpeed, float afTargetSpeed, float
 }   // namespace ns_MovementUtils_EstimateTransitionDistance
 
 // @f4 0x1424eaae0
-namespace ns_MovementUtils_ComputeSpeedForSlowDownDistance {
 // Solves a constant-acceleration move for its duration and final speed:
 //   distance = initialSpeed * t + acceleration * t^2 / 2
 // so t = (sqrt(initialSpeed^2 + 2 * acceleration * distance) - initialSpeed)
@@ -422,7 +419,6 @@ bool SolveAcceleratedMove(float acceleration, float distance, float initialSpeed
     }
     return solved;
 }
-}   // namespace ns_MovementUtils_ComputeSpeedForSlowDownDistance
 
 // @f4 0x1424eab50
 namespace ns_MovementUtils_ComputeSpeedForDistanceAndTargetSpeed {
@@ -1136,7 +1132,6 @@ float ComputeSpeedToReachMaxSpeedOnCurveAtDistance(float aCurrentRotationSpeedC,
 }   // namespace ns_MovementUtils_ComputeSpeedToReachMaxSpeedOnCurveAtDistance
 
 // @f4 0x1424ebff0
-namespace ns_MovementUtils_QuadraticSmoothing {
 float MovementUtils_QuadraticSmoothing(float position, float velocity, float targetPosition,
                     float targetVelocity, float dt, float acceleration,
                     float maxSpeed, float positionTolerance, float velocityTolerance)
@@ -1194,4 +1189,3 @@ float MovementUtils_QuadraticSmoothing(float position, float velocity, float tar
         newVelocity = minSpeed;
     return newVelocity * dt + position;
 }
-}   // namespace ns_MovementUtils_QuadraticSmoothing

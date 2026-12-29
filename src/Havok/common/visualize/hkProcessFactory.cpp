@@ -231,7 +231,6 @@ void hkArrayUtil_destruct_hkProcessFactory_ProcessIdPair(Table* table, int count
 }   // namespace ns_hkArrayUtil_destruct_hkProcessFactory_ProcessIdPair
 
 // @f4 0x1419d1310
-namespace ns_hkProcessFactory_ProcessIdPair_ctor {
 void hkStringPtr_ctor(void*);
 
 void* hkProcessFactory_ProcessIdPair_ctor(void* apArg1)
@@ -239,7 +238,6 @@ void* hkProcessFactory_ProcessIdPair_ctor(void* apArg1)
     hkStringPtr_ctor(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkProcessFactory_ProcessIdPair_ctor
 
 // @f4 0x1419d1330
 namespace ns_hkArray_hkProcessFactory_ProcessIdPair_hkContainerHeapAllocator_dtor {
@@ -632,7 +630,6 @@ void Array::hkArray_clearAndDeallocate_hkProcessFactory()
 }   // namespace ns_hkArray_clearAndDeallocate_hkProcessFactory
 
 // @f4 0x142ae68b0
-namespace ns_init_hkSingletonRegisterhkProcessFactory {
 extern "C" {
     extern void* hkSingletonInitList_2;
     extern void* hkSingletonRegisterhkProcessFactory_m_next;
@@ -644,4 +641,3 @@ void init_hkSingletonRegisterhkProcessFactory() {
     hkSingletonRegisterhkProcessFactory_m_next = temp;
     hkSingletonInitList_2 = (void*)&hkSingletonRegisterhkProcessFactory;
 }
-}   // namespace ns_init_hkSingletonRegisterhkProcessFactory

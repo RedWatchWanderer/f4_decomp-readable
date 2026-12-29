@@ -37,14 +37,12 @@ void cleanupLoadedObjecthknpCharacterProxyCinfo(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthknpCharacterProxyCinfo
 
 // @f4 0x1419c81a0
-namespace ns_getVtablehknpCharacterProxyCinfo {
 extern unsigned char hknpCharacterProxyCinfo_vftable[];
 
 void* getVtablehknpCharacterProxyCinfo()
 {
     return hknpCharacterProxyCinfo_vftable;
 }
-}   // namespace ns_getVtablehknpCharacterProxyCinfo
 
 // @f4 0x1419c81b0
 namespace ns_hkRangeInt32Attribute_ctor {
@@ -96,7 +94,6 @@ void* hknpCharacterProxyCinfo_operator_new(unsigned __int64 size, void* p)
 }   // namespace ns_hknpCharacterProxyCinfo_operator_new
 
 // @f4 0x142ae5da0
-namespace ns_init_hknpCharacterProxyCinfoClass {
 extern unsigned char hknpCharacterProxyCinfoClass_Members[];
 extern unsigned char hknpCharacterProxyCinfo_Default[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -108,7 +105,6 @@ void init_hknpCharacterProxyCinfoClass()
 {
     hkClass_ctor(hknpCharacterProxyCinfoClass, "hknpCharacterProxyCinfo", hkReferencedObjectClass_2, 176, 0, 0, 0, 0, hknpCharacterProxyCinfoClass_Members, 22, hknpCharacterProxyCinfo_Default, 0, 0, 1);
 }
-}   // namespace ns_init_hknpCharacterProxyCinfoClass
 
 // @f4 0x142ae5e10
 namespace ns_init_hknpCharacterProxyCinfoTypeInfo {

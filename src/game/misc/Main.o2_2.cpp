@@ -565,7 +565,6 @@ void Main::OnIdle_TreeUpdate()
 }   // namespace ns_Main_OnIdle_TreeUpdate
 
 // @f4 0x140d39910
-namespace ns_Main_OnIdle_AI {
 char* TES_GetSkyCell(char*);
 void TESObjectCELL_CheckSkyCellActorsProcessLevel(char*);
 void ProcessLists_ChangeProcessLevelTempList(char*);
@@ -608,7 +607,6 @@ void Main_OnIdle_AI(char* self)
         return;
     }
 }
-}   // namespace ns_Main_OnIdle_AI
 
 // @f4 0x140d399c0
 namespace ns_Main_OnIdle_UpdatePathingAndNavMesh {
@@ -1261,7 +1259,6 @@ void Object::Main_RequestQuitGame()
 }   // namespace ns_Main_RequestQuitGame
 
 // @f4 0x140d3b6f0
-namespace ns_Main_OnSettingsLoaded {
 extern "C" {
 void TESAudio_ApplyAllCategoryPrefSettings();
 uint8_t BSAudioManager_QInitialized();
@@ -1292,7 +1289,6 @@ extern "C" void Main_OnSettingsLoaded()
         }
     }
 }
-}   // namespace ns_Main_OnSettingsLoaded
 
 // @f4 0x140d3b790
 namespace ns_Main_OnGameSettingsLoaded {
@@ -1941,7 +1937,6 @@ void Main_EndScaleformRender()
 }   // namespace ns_Main_EndScaleformRender
 
 // @f4 0x140d3e500
-namespace ns_Main_RenderUIFunc {
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern unsigned char BSGraphics_gRenderer[];
 
@@ -1962,7 +1957,6 @@ void Main_RenderUIFunc()
     UI_BeginRender(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
     DrawWorld_Render_UI();
 }
-}   // namespace ns_Main_RenderUIFunc
 
 // @f4 0x140d3e560
 namespace ns_MainStatus_RegisterForStageEvents {
@@ -2332,7 +2326,6 @@ void Main_InstallNewDLC()
 }   // namespace ns_Main_InstallNewDLC
 
 // @f4 0x140d3eee0
-namespace ns_Main_InitArchive {
 // src: reasoned name
 
 void Main_RegisterResourceArchives();
@@ -2343,7 +2336,6 @@ void* Main_InitArchive()
     Main_RegisterResourceArchives();
     return BSTextureStreamer_RefreshFromSources();
 }
-}   // namespace ns_Main_InitArchive
 
 // @f4 0x140d3ef60
 namespace ns_Main_InitStartUpArchive {
@@ -3197,7 +3189,6 @@ uint32_t Main_lambda_cacd573c_operator_call(void*, void* object)
 }   // namespace ns_Main_lambda_cacd573c_operator_call
 
 // @f4 0x140d42060
-namespace ns_Main_lambda_cacd573c_helper_func_cdecl {
 void TESDataHandler_RegisterBaseArchivesForFile(void*);
 void* BSFixedString_QString();
 
@@ -3206,7 +3197,6 @@ uint32_t Main_lambda_cacd573c_helper_func_cdecl()
     TESDataHandler_RegisterBaseArchivesForFile(BSFixedString_QString());
     return 1;
 }
-}   // namespace ns_Main_lambda_cacd573c_helper_func_cdecl
 
 // @f4 0x140d420a0
 namespace ns_AdjustWorldTrans {
@@ -3635,7 +3625,6 @@ bool Main_lambda_27bec282_operator_call(unsigned int* apValue, void** appObject)
 }   // namespace ns_Main_lambda_27bec282_operator_call
 
 // @f4 0x140d426d0
-namespace ns_Main_lambda_c2a5c3a4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_TRI;
 void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* apList, void* apObject, unsigned int auiValue);
 
@@ -3645,7 +3634,6 @@ bool Main_lambda_c2a5c3a4_operator_call(unsigned int* apValue, void** appObject)
 		BSResource_Streamer_RescheduleEntry_BSTSmartPointer(BSTSingletonSDMBase_pinstanceS_TRI + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_Main_lambda_c2a5c3a4_operator_call
 
 // @f4 0x140d42750
 namespace ns_Main_lambda_f1fa02b4_operator_call {
@@ -3753,7 +3741,6 @@ bool Main_lambda_39a1ae92_operator_call(void*, void** handle)
 }   // namespace ns_Main_lambda_39a1ae92_operator_call
 
 // @f4 0x140d42a50
-namespace ns_Main_lambda_39a1ae92_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -3762,7 +3749,6 @@ bool Main_lambda_39a1ae92_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_Main_lambda_39a1ae92_helper_func_cdecl
 
 // @f4 0x140d42b60
 namespace ns_Main_lambda_80c0d8a5_operator_call {
@@ -3937,7 +3923,6 @@ bool Main_lambda_4dd27954_operator_call(void*, void** handle)
 }   // namespace ns_Main_lambda_4dd27954_operator_call
 
 // @f4 0x140d42e40
-namespace ns_Main_lambda_4dd27954_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -3946,7 +3931,6 @@ bool Main_lambda_4dd27954_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, apArg);
 	return true;
 }
-}   // namespace ns_Main_lambda_4dd27954_helper_func_cdecl
 
 // @f4 0x140d42e90
 namespace ns_Main_lambda_108ae921_operator_call {
@@ -5717,7 +5701,6 @@ EventSource::EventSource()
 }   // namespace ns_BSTValueEventSource_HUDSubtitleDisplayEvent_ctor
 
 // @f4 0x140d45040
-namespace ns_SettingT_INISettingCollection_ctor_uchar {
 void SettingT_INISettingCollection_InitCollection();
 extern __declspec(thread) uint32_t etMemContextS;
 extern char SettingT_INISettingCollection_vftable[];
@@ -5739,7 +5722,6 @@ char* SettingT_INISettingCollection_ctor_uchar(char* self, char* apID, uint8_t a
     etMemContextS = value1;
     return self;
 }
-}   // namespace ns_SettingT_INISettingCollection_ctor_uchar
 
 // @f4 0x140d450c0
 namespace ns_SettingT_RegSettingCollection_ctor {
@@ -8256,7 +8238,6 @@ void ActiveSetForAnimationDrivenAllowDirectControlRotationActorDescription_dtor(
 }   // namespace ns_ActiveSetForAnimationDrivenAllowDirectControlRotationActorDescription_dtor
 
 // @f4 0x140d479e0
-namespace ns_ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription_dtor {
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription;
 
 void BSTArray_dtor_MovementControllerActiveSetDescription_Description(void*);
@@ -8269,7 +8250,6 @@ void ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription_dtor(void* 
     BSTArray_dtor_MovementControllerActiveSetDescription_1024(adjustedPtr);
     BSTArray_dtor_MovementControllerActiveSetDescription_Description(apArg1);
 }
-}   // namespace ns_ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription_dtor
 
 // @f4 0x140d47a10
 namespace ns_ActiveSetForDirectControlActorDescription_dtor {
@@ -8405,7 +8385,6 @@ void ActiveSetForGraphDrivenAnimationDrivenUpdateToFaceTargetDescription_dtor(Ru
 }   // namespace ns_ActiveSetForGraphDrivenAnimationDrivenUpdateToFaceTargetDescription_dtor
 
 // @f4 0x140d47b90
-namespace ns_ActiveSetForMotionDrivenActorDescription_dtor {
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenActorDescription;
 
 void BSTArray_dtor_MovementControllerActiveSetDescription_Description(void*);
@@ -8418,7 +8397,6 @@ void ActiveSetForMotionDrivenActorDescription_dtor(void* apArg1)
     BSTArray_dtor_MovementControllerActiveSetDescription_1024(adjustedPtr);
     BSTArray_dtor_MovementControllerActiveSetDescription_Description(apArg1);
 }
-}   // namespace ns_ActiveSetForMotionDrivenActorDescription_dtor
 
 // @f4 0x140d47bc0
 namespace ns_ActiveSetForMotionDrivenControlsActorDescription_dtor {
@@ -8574,7 +8552,6 @@ void ActiveSetForStaticPathDescription_dtor(void* apArg1)
 }   // namespace ns_ActiveSetForStaticPathDescription_dtor
 
 // @f4 0x140d47d40
-namespace ns_ActorEquipManager_dtor {
 extern "C" void BSTEventSource_ActorEquipManagerEvent_Event_dtor(void* arg1);
 
 extern "C" {
@@ -8587,7 +8564,6 @@ extern "C" void ActorEquipManager_dtor(void* self)
     BSTEventSource_ActorEquipManagerEvent_Event_dtor((uint8_t*)self + 8);
     BSTSingletonSDMBase_pinstanceS_ActorEquipManager = 0;
 }
-}   // namespace ns_ActorEquipManager_dtor
 
 // @f4 0x140d47d80
 namespace ns_BGSImpactManager_dtor {
@@ -9088,7 +9064,6 @@ void LoadedSetForHighActorWithFlightDescription_dtor(void* param) {
 }   // namespace ns_LoadedSetForHighActorWithFlightDescription_dtor
 
 // @f4 0x140d482e0
-namespace ns_LoadedSetForLowActorDescription_dtor {
 extern "C" {
     void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_dtor(void* param);
     void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_dtor(void* param);
@@ -9101,7 +9076,6 @@ void LoadedSetForLowActorDescription_dtor(void* param) {
     BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_dtor((uint8_t*)param + 0x50);
     BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_dtor(param);
 }
-}   // namespace ns_LoadedSetForLowActorDescription_dtor
 
 // @f4 0x140d48310
 namespace ns_LoadedSetForLowActorWithFlightDescription_dtor {
@@ -9819,7 +9793,6 @@ void Scaleform_GFx_GamePadAnalogEvent_default_ctor_closure(InitObject* self)
 }   // namespace ns_Scaleform_GFx_GamePadAnalogEvent_default_ctor_closure
 
 // @f4 0x140d48f30
-namespace ns_Scaleform_GFx_KeyEvent_default_ctor_closure {
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFields4And0And8AndCAnd10And14(uint8_t* fields) {
     fields[4] = 0x0;
@@ -9829,7 +9802,6 @@ void InitializeFields4And0And8AndCAnd10And14(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 16) = 0;
     fields[20] = 0;
 }
-}   // namespace ns_Scaleform_GFx_KeyEvent_default_ctor_closure
 
 // @f4 0x140d48f50
 namespace ns_BSScrapHeapQueueElem_BSPackedTask_scalar_deleting_dtor {
@@ -10382,7 +10354,6 @@ void* AttractionObjectLOSManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_AttractionObjectLOSManager_scalar_deleting_dtor
 
 // @f4 0x140d495d0
-namespace ns_BGSAIOperationsMeter_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
@@ -10402,7 +10373,6 @@ void* BGSAIOperationsMeter_scalar_deleting_dtor(void* apArg1, unsigned char apAr
     }
     return apArg1;
 }
-}   // namespace ns_BGSAIOperationsMeter_scalar_deleting_dtor
 
 // @f4 0x140d49620
 namespace ns_BGSDecalManager_scalar_deleting_dtor {
@@ -10615,7 +10585,6 @@ void* BSFaceGenManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BSFaceGenManager_scalar_deleting_dtor
 
 // @f4 0x140d49960
-namespace ns_BSGFxEventBuffer_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer;
@@ -10635,7 +10604,6 @@ void* BSGFxEventBuffer_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSGFxEventBuffer_scalar_deleting_dtor
 
 // @f4 0x140d499b0
 namespace ns_BSInputDeviceManager_scalar_deleting_dtor {
@@ -10862,7 +10830,6 @@ void* BSTEventSink<PositionPlayerEvent>::CharacterCollisionMessagePlayerAdapter_
 }   // namespace ns_CharacterCollisionMessagePlayerAdapter_scalar_deleting_dtor
 
 // @f4 0x140d49d00
-namespace ns_CombatManager_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatManager_dtor(void*, int);
@@ -10882,7 +10849,6 @@ void* CombatManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_CombatManager_scalar_deleting_dtor
 
 // @f4 0x140d49d60
 namespace ns_ConsoleLog_scalar_deleting_dtor {
@@ -11221,7 +11187,6 @@ extern "C" void* LooksMenuEventHelper_scalar_deleting_dtor(void* self, uint32_t 
 }   // namespace ns_LooksMenuEventHelper_scalar_deleting_dtor
 
 // @f4 0x140d4a210
-namespace ns_Main_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void Main_dtor(void*, int);
@@ -11241,7 +11206,6 @@ void* Main_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_Main_scalar_deleting_dtor
 
 // @f4 0x140d4a270
 namespace ns_MainCullingCamera_scalar_deleting_dtor {
@@ -11567,7 +11531,6 @@ void *MovementControllerSetDescriptions_scalar_deleting_dtor(void *thisPtr, int 
 }   // namespace ns_MovementControllerSetDescriptions_scalar_deleting_dtor
 
 // @f4 0x140d4a6d0
-namespace ns_MovementNavmeshBoundsManager_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -11587,7 +11550,6 @@ void* MovementNavmeshBoundsManager_scalar_deleting_dtor(void* apArg1, int apArg2
     }
     return apArg1;
 }
-}   // namespace ns_MovementNavmeshBoundsManager_scalar_deleting_dtor
 
 // @f4 0x140d4a730
 namespace ns_NavMeshObstacleManager_scalar_deleting_dtor {
@@ -12197,7 +12159,6 @@ int BSTObjectArena_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_Main(void* a
 }   // namespace ns_BSTObjectArena_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_Main
 
 // @f4 0x140d4ae40
-namespace ns_BSTObjectArena_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_Main_2 {
 void* BSTObjectArena_Reserve_BSPointerHandle_Actor(void*, void*);
 
 int BSTObjectArena_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_Main_2(void* apArg1, void* apArg2)
@@ -12211,7 +12172,6 @@ int BSTObjectArena_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_Main_2(void*
     value--;
     return value;
 }
-}   // namespace ns_BSTObjectArena_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_Main_2
 
 // @f4 0x140d4ae90
 namespace ns_BSTArray_AddUninitialized_BGSFootstepEvent {

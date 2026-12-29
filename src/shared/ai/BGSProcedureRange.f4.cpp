@@ -2505,8 +2505,6 @@ SettingT<INISettingCollection> bUseNavmeshRaycastRange("bUseNavmeshRaycastRange:
 }   // namespace ns_init_bUseNavmeshRaycastRange
 
 // @f4 0x142b51dc0
-namespace ns_atexit_bUseNavmeshRaycastRange {
 // src: PC_PDB_2019 0x1429a0d90: bUseNavmeshRaycastRange. One definition, two functions: its dynamic initializer 0x1429a0d90 and its atexit
 // destructor 0x142b51dc0.
 SettingT<INISettingCollection> bUseNavmeshRaycastRange("bUseNavmeshRaycastRange:Pathfinding", true);
-}   // namespace ns_atexit_bUseNavmeshRaycastRange

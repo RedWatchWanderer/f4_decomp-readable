@@ -2800,7 +2800,6 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerAmmoCountEvent(LazyArgument* a
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerAmmoCountEvent
 
 // @f4 0x140a10a10
-namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerCrosshairModeEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
@@ -2818,7 +2817,6 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerCrosshairModeEvent(LazyArgumen
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent = BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCrosshairModeEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerCrosshairModeEvent
 
 // @f4 0x140a10a40
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerSetWeaponStateEvent {
@@ -5152,7 +5150,6 @@ void LocalEventSource::BSTGlobalEvent_EventSource_dtor_PlayerCrosshairModeEvent(
 }   // namespace ns_BSTGlobalEvent_EventSource_dtor_PlayerCrosshairModeEvent
 
 // @f4 0x140a13cf0
-namespace ns_BSTGlobalEvent_EventSource_dtor_PlayerSetWeaponStateEvent {
 void BSTEventSource_BSTValueRequestEvent_PlayerSetWeaponStateEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent;
@@ -5163,7 +5160,6 @@ void BSTGlobalEvent_EventSource_dtor_PlayerSetWeaponStateEvent(RegisteredObject*
     self->dispatch = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent = nullptr;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_dtor_PlayerSetWeaponStateEvent
 
 // @f4 0x140a13d20
 namespace ns_BSTGlobalEvent_EventSource_dtor_PlayerWeaponReloadEvent {
@@ -10289,7 +10285,6 @@ void BSTArray_RemoveFast_HUDExplosiveAmmoCounterData(void* storage, uint32_t fir
 }   // namespace ns_BSTArray_RemoveFast_HUDExplosiveAmmoCounterData
 
 // @f4 0x140a18960
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_PlayerAmmoCountEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerAmmoCountEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -10303,7 +10298,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerAmmoCountEvent(void* storage
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_PlayerAmmoCountEvent
 
 // @f4 0x140a189c0
 namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_PlayerCrosshairModeEvent {
@@ -11159,13 +11153,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDAmmoCounter
 
 // @f4 0x142bc8090
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDAmmoCounter {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDAmmoCounter()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDAmmoCounter
 
 // @f4 0x142bc80a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDAmmoCounter {

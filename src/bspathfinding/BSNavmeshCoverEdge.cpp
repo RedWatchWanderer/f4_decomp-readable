@@ -816,13 +816,11 @@ Entry* GetVertex(char* object, uint16_t index)
 }   // namespace ns_GetVertex
 
 // @f4 0x1424fada0
-namespace ns_BSMIN {
 // The smaller of a 32-bit unsigned value and an 8-bit one.
 unsigned int BSMIN(unsigned int a_value, unsigned char a_limit)
 {
 	return a_value < a_limit ? a_value : a_limit;
 }
-}   // namespace ns_BSMIN
 
 // @f4 0x1424fadb0
 namespace ns_BSNavmeshCoverEdge_QConnected {
@@ -893,7 +891,6 @@ void init_BSNavmeshCoverEdgeBase_CONNECTED_HEIGHT_MAX()
 }   // namespace ns_init_BSNavmeshCoverEdgeBase_CONNECTED_HEIGHT_MAX
 
 // @f4 0x142b3a590
-namespace ns_init_BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY {
 extern uint32_t BSNavmeshCoverEdgeBase_HEIGHT_MASK_uiGranularity; // a bit index
 extern uint32_t BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY;
 
@@ -902,7 +899,6 @@ void init_BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY()
 {
     BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY = 1 << BSNavmeshCoverEdgeBase_HEIGHT_MASK_uiGranularity;
 }
-}   // namespace ns_init_BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY
 
 // @f4 0x142b3a5b0
 namespace ns_init_BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY_INVERSE {

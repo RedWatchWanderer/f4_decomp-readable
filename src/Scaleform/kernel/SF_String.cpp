@@ -556,7 +556,6 @@ Target* Scaleform_StringBuffer_ctor_SF_String(Target* target, SourceDesc* source
 }   // namespace ns_Scaleform_StringBuffer_ctor_SF_String
 
 // @f4 0x142122f40
-namespace ns_Scaleform_StringBuffer_ctor_String {
 extern void Scaleform_StringBuffer_AppendString_char(uint64_t, uint64_t, uint64_t);
 
 uint64_t * Scaleform_StringBuffer_ctor_String(uint64_t *self,uint64_t *src,uint64_t pheap)
@@ -570,7 +569,6 @@ uint64_t * Scaleform_StringBuffer_ctor_String(uint64_t *self,uint64_t *src,uint6
   Scaleform_StringBuffer_AppendString_char((uint64_t)(self), (uint64_t)((int64_t)(*src & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*src & 0xfffffffffffffffc) & 0x7fffffffffffffff));
   return self;
 }
-}   // namespace ns_Scaleform_StringBuffer_ctor_String
 
 // @f4 0x142122f90
 namespace ns_Scaleform_StringBuffer_ctor_SF_String_2 {
@@ -669,7 +667,6 @@ void* Scaleform_StringBuffer_ctor_char(Object* apArg1, void* apArg2, void* apArg
 }   // namespace ns_Scaleform_StringBuffer_ctor_char_uint64
 
 // @f4 0x142123070
-namespace ns_Scaleform_StringBuffer_ctor_wchar_t {
 extern uint8_t str_empty_69[];
 extern void Scaleform_UTF8Util_EncodeString(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_UTF8Util_GetEncodeStringSize(uint64_t, uint64_t);
@@ -695,7 +692,6 @@ uint64_t * Scaleform_StringBuffer_ctor_wchar_t(uint64_t *self,uint8_t *data,uint
   Scaleform_UTF8Util_EncodeString((uint64_t)(*self), (uint64_t)(value2), (uint64_t)(0xffffffffffffffff));
   return self;
 }
-}   // namespace ns_Scaleform_StringBuffer_ctor_wchar_t
 
 // @f4 0x1421230e0
 namespace ns_Scaleform_StringBuffer_ctor_uint64 {
@@ -1928,7 +1924,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_String_operator_assign_wchar_t
 
 // @f4 0x142123ab0
-namespace ns_Scaleform_StringBuffer_operator_assign_SF_String {
 extern uint8_t str_empty[];
 extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
 
@@ -1947,10 +1942,8 @@ void Scaleform_StringBuffer_operator_assign_SF_String(uint64_t *argument1,uint64
   *(uint8_t *)(argument1 + 4) = *(uint8_t *)(argument2 + 4);
   return;
 }
-}   // namespace ns_Scaleform_StringBuffer_operator_assign_SF_String
 
 // @f4 0x142123b10
-namespace ns_Scaleform_StringBuffer_operator_assign_String {
 extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
 
 void Scaleform_StringBuffer_operator_assign_String(uint64_t *argument1,uint64_t *argument2)
@@ -1959,7 +1952,6 @@ void Scaleform_StringBuffer_operator_assign_String(uint64_t *argument1,uint64_t 
   memcpy((void *)(*argument1), (const void *)((int64_t)(*argument2 & 0xfffffffffffffffc) + 0xc), (size_t)(*(uint64_t *)(*argument2 & 0xfffffffffffffffc) & 0x7fffffffffffffff));
   return;
 }
-}   // namespace ns_Scaleform_StringBuffer_operator_assign_String
 
 // @f4 0x142123b70
 namespace ns_Scaleform_StringBuffer_operator_assign_char {
@@ -1982,7 +1974,6 @@ void Scaleform_StringBuffer_operator_assign_char(StringBuilder* self, const char
 }   // namespace ns_Scaleform_StringBuffer_operator_assign_char
 
 // @f4 0x142123bd0
-namespace ns_Scaleform_StringBuffer_operator_assign_wchar_t {
 extern uint8_t str_empty_69[];
 extern void Scaleform_UTF8Util_EncodeString(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_UTF8Util_GetEncodeStringSize(uint64_t, uint64_t);
@@ -2002,10 +1993,8 @@ void Scaleform_StringBuffer_operator_assign_wchar_t(uint64_t *argument1,uint8_t 
   Scaleform_UTF8Util_EncodeString((uint64_t)(*argument1), (uint64_t)(value2), (uint64_t)(0xffffffffffffffff));
   return;
 }
-}   // namespace ns_Scaleform_StringBuffer_operator_assign_wchar_t
 
 // @f4 0x142123c50
-namespace ns_Scaleform_String_operator_add_SF_String {
 void Scaleform_String_ctor_SF_String(void*, void*, void*);
 void Scaleform_String_operator_add_assign(void*, void*);
 
@@ -2015,10 +2004,8 @@ void* Scaleform_String_operator_add_SF_String(void* apArg1, void* apArg2, void* 
     Scaleform_String_operator_add_assign(apArg2, apArg3);
     return apArg2;
 }
-}   // namespace ns_Scaleform_String_operator_add_SF_String
 
 // @f4 0x142123c90
-namespace ns_Scaleform_String_operator_add_char {
 extern uint8_t str_empty[];
 extern void Scaleform_String_ctor_SF_String(uint64_t, uint64_t);
 extern void Scaleform_String_AppendString_char(uint64_t, uint64_t, uint64_t);
@@ -2035,7 +2022,6 @@ uint64_t Scaleform_String_operator_add_char(uint64_t argument1,uint64_t argument
   Scaleform_String_AppendString_char((uint64_t)(argument2), (uint64_t)(value1), (uint64_t)(0xffffffffffffffff));
   return argument2;
 }
-}   // namespace ns_Scaleform_String_operator_add_char
 
 // @f4 0x142123ce0
 namespace ns_Scaleform_String_operator_add_assign {
@@ -2764,7 +2750,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_String_AppendString_wchar_t
 
 // @f4 0x142124340
-namespace ns_Scaleform_StringBuffer_AppendString_char {
 extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
 
 void Scaleform_StringBuffer_AppendString_char(int64_t *self,int64_t putf8str,int64_t utf8StrSz)
@@ -2784,10 +2769,8 @@ void Scaleform_StringBuffer_AppendString_char(int64_t *self,int64_t putf8str,int
   }
   return;
 }
-}   // namespace ns_Scaleform_StringBuffer_AppendString_char
 
 // @f4 0x1421243b0
-namespace ns_Scaleform_StringBuffer_AppendString_wchar_t {
 extern void Scaleform_UTF8Util_EncodeString(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_UTF8Util_GetEncodeStringSize(uint64_t, uint64_t);
 extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
@@ -2805,7 +2788,6 @@ void Scaleform_StringBuffer_AppendString_wchar_t(int64_t *self,int64_t pstr,uint
   }
   return;
 }
-}   // namespace ns_Scaleform_StringBuffer_AppendString_wchar_t
 
 // @f4 0x142124420
 namespace ns_Scaleform_String_AssignString_InitStruct {
@@ -3244,7 +3226,6 @@ void Scaleform_StringBuffer_Clear(Scaleform::StringBuffer* pThis)
 }   // namespace ns_Scaleform_StringBuffer_Clear
 
 // @f4 0x1421246d0
-namespace ns_Scaleform_String_CompareNoCase_SF_String {
 void Scaleform_SFstricmp();
 
 void Scaleform_String_CompareNoCase_SF_String(void)
@@ -3252,7 +3233,6 @@ void Scaleform_String_CompareNoCase_SF_String(void)
     Scaleform_SFstricmp();
     return;
 }
-}   // namespace ns_Scaleform_String_CompareNoCase_SF_String
 
 // @f4 0x1421246e0
 namespace ns_Scaleform_String_CompareNoCase_int64 {
@@ -3717,7 +3697,6 @@ unsigned long String::GetFirstCharAt(unsigned __int64 index, const char** offset
 }   // namespace ns_Scaleform_String_GetFirstCharAt
 
 // @f4 0x142124f30
-namespace ns_Scaleform_String_GetLength {
 extern uint64_t Scaleform_UTF8Util_GetLength(uint64_t, uint64_t);
 
 uint64_t Scaleform_String_GetLength(uint64_t *self)
@@ -3737,10 +3716,8 @@ uint64_t Scaleform_String_GetLength(uint64_t *self)
   }
   return length;
 }
-}   // namespace ns_Scaleform_String_GetLength
 
 // @f4 0x142124fa0
-namespace ns_Scaleform_StringBuffer_GetLength {
 extern uint64_t Scaleform_UTF8Util_GetLength(uint64_t, uint64_t);
 
 int64_t Scaleform_StringBuffer_GetLength(uint64_t *self)
@@ -3756,10 +3733,8 @@ int64_t Scaleform_StringBuffer_GetLength(uint64_t *self)
   }
   return length;
 }
-}   // namespace ns_Scaleform_StringBuffer_GetLength
 
 // @f4 0x142125000
-namespace ns_Scaleform_String_GetNextChar {
 extern uint64_t Scaleform_UTF8Util_DecodeNextChar_Advance0(uint64_t);
 
 void Scaleform_String_GetNextChar(uint64_t self,int64_t *offset)
@@ -3772,7 +3747,6 @@ void Scaleform_String_GetNextChar(uint64_t self,int64_t *offset)
   }
   return;
 }
-}   // namespace ns_Scaleform_String_GetNextChar
 
 // @f4 0x142125020
 namespace ns_Scaleform_StringDataPtr_GetNextToken {

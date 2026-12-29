@@ -203,7 +203,6 @@ void ImageSpaceBaseData_Blend(ImageSpaceBaseData &result, const ImageSpaceBaseDa
 }   // namespace ns_ImageSpaceBaseData_Blend
 
 // @f4 0x14284cb20
-namespace ns_ImageSpaceData_ClearModData {
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFieldsACAnd58And60And68And70And8CAndA4And98(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 172) = 0;
@@ -215,7 +214,6 @@ void InitializeFieldsACAnd58And60And68And70And8CAndA4And98(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 164) = 0;
     *reinterpret_cast<uint64_t*>(fields + 152) = 0;
 }
-}   // namespace ns_ImageSpaceData_ClearModData
 
 // @f4 0x14284cb60
 namespace ns_ImageSpaceData_SetBaseData {

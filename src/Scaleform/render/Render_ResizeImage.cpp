@@ -527,7 +527,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_PixelFilterBilinearRGBA32
 
 // @f4 0x14242f010
-namespace ns_Scaleform_Render_PixelFilterBilinearRGBtoRGBA32 {
 // Bilinear blend of four colours of four bytes with 8-bit fractions a_fx and a_fy (0 to 256), rounded; alpha opaque.
 // Written in the order of an accumulating bilinear span filter: start at half, add each corner times its weight.
 void Scaleform_Render_PixelFilterBilinearRGBtoRGBA32(uint8_t* a_out, const uint8_t* a_c00, const uint8_t* a_c10, const uint8_t* a_c01, const uint8_t* a_c11, int a_fx, int a_fy)
@@ -560,18 +559,14 @@ void Scaleform_Render_PixelFilterBilinearRGBtoRGBA32(uint8_t* a_out, const uint8
 	a_out[2] = (uint8_t)(fg[2] >> 16);
 	a_out[3] = 0xff;
 }
-}   // namespace ns_Scaleform_Render_PixelFilterBilinearRGBtoRGBA32
 
 // @f4 0x14242f120
-namespace ns_Scaleform_Render_PixelFilterBoxGray8 {
 void Scaleform_Render_PixelFilterBoxGray8(unsigned char* dest, const unsigned char* source)
 {
     *dest = *source;
 }
-}   // namespace ns_Scaleform_Render_PixelFilterBoxGray8
 
 // @f4 0x14242f130
-namespace ns_Scaleform_Render_PixelFilterBoxRGB24 {
 // src: reasoned name (copies a pixel of three bytes; passed to the image scaling loop)
 void CopyPixel24(uint8_t* destination, const uint8_t* source)
 {
@@ -579,10 +574,8 @@ void CopyPixel24(uint8_t* destination, const uint8_t* source)
     destination[1] = source[1];
     destination[2] = source[2];
 }
-}   // namespace ns_Scaleform_Render_PixelFilterBoxRGB24
 
 // @f4 0x14242f150
-namespace ns_Scaleform_Render_PixelFilterBoxRGBA32 {
 // src: reasoned name (copies a pixel of four bytes; passed to the image scaling loop)
 void CopyPixel32(uint8_t* destination, const uint8_t* source)
 {
@@ -591,10 +584,8 @@ void CopyPixel32(uint8_t* destination, const uint8_t* source)
     destination[2] = source[2];
     destination[3] = source[3];
 }
-}   // namespace ns_Scaleform_Render_PixelFilterBoxRGBA32
 
 // @f4 0x14242f170
-namespace ns_Scaleform_Render_PixelFilterBoxRGBtoRGBA32 {
 // src: reasoned name (copies a pixel of three bytes and makes it opaque; passed to the image scaling loop)
 void CopyPixel24To32(uint8_t* destination, const uint8_t* source)
 {
@@ -603,7 +594,6 @@ void CopyPixel24To32(uint8_t* destination, const uint8_t* source)
     destination[2] = source[2];
     destination[3] = 0xFF;
 }
-}   // namespace ns_Scaleform_Render_PixelFilterBoxRGBtoRGBA32
 
 // @f4 0x14242f190
 namespace ns_Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH {

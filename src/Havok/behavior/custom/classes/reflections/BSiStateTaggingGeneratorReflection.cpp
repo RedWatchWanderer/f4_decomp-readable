@@ -16,14 +16,12 @@ void* BSiStateTaggingGenerator_staticClass()
 }   // namespace ns_BSiStateTaggingGenerator_staticClass
 
 // @f4 0x1418bc710
-namespace ns_BSiStateTaggingStateListener_staticClass {
 extern unsigned char BSiStateTaggingStateListenerClass[];
 
 void* BSiStateTaggingStateListener_staticClass()
 {
     return BSiStateTaggingStateListenerClass;
 }
-}   // namespace ns_BSiStateTaggingStateListener_staticClass
 
 // @f4 0x1418bc720
 namespace ns_finishLoadedObjectBSiStateTaggingGenerator {
@@ -70,7 +68,6 @@ void* getVtableBSiStateTaggingGenerator()
 }   // namespace ns_getVtableBSiStateTaggingGenerator
 
 // @f4 0x1418bc780
-namespace ns_finishLoadedObjectBSiStateTaggingStateListener {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSiStateTaggingStateListener_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -80,7 +77,6 @@ void finishLoadedObjectBSiStateTaggingStateListener(void* apThis)
 	if (apThis)
 		BSiStateTaggingStateListener_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSiStateTaggingStateListener
 
 // @f4 0x1418bc7a0
 namespace ns_cleanupLoadedObjectBSiStateTaggingStateListener {
@@ -145,7 +141,6 @@ void init_BSiStateTaggingGeneratorClass()
 }   // namespace ns_init_BSiStateTaggingGeneratorClass
 
 // @f4 0x142ae27e0
-namespace ns_init_BSiStateTaggingGeneratorTypeInfo {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -170,7 +165,6 @@ void init_BSiStateTaggingGeneratorTypeInfo()
     BSiStateTaggingGeneratorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSiStateTaggingGenerator;
     BSiStateTaggingGeneratorTypeInfo_m_vtable = parent;
 }
-}   // namespace ns_init_BSiStateTaggingGeneratorTypeInfo
 
 // @f4 0x142ae2840
 namespace ns_init_BSiStateTaggingStateListenerClass {
@@ -187,7 +181,6 @@ void init_BSiStateTaggingStateListenerClass()
 }   // namespace ns_init_BSiStateTaggingStateListenerClass
 
 // @f4 0x142ae28b0
-namespace ns_init_BSiStateTaggingStateListenerTypeInfo {
 extern const char* BSiStateTaggingStateListenerTypeInfo;
 extern const char* BSiStateTaggingStateListenerTypeInfo_m_scopedName;
 extern void* BSiStateTaggingStateListenerTypeInfo_m_finishLoadedObjectFunction;
@@ -208,4 +201,3 @@ void init_BSiStateTaggingStateListenerTypeInfo()
 	BSiStateTaggingStateListenerTypeInfo_m_vtable = pType;
 	BSiStateTaggingStateListenerTypeInfo_m_size = 0x18;
 }
-}   // namespace ns_init_BSiStateTaggingStateListenerTypeInfo

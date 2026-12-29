@@ -102,7 +102,6 @@ void std_Facet_Register(void* value)
 }   // namespace ns_std_Facet_Register
 
 // @f4 0x142b511bc
-namespace ns_init_std_Fac_tidy_reg {
 void atexit_std_Fac_tidy_reg();
 void atexit_atonexit(void (*cleanup)());
 
@@ -111,4 +110,3 @@ void init_std_Fac_tidy_reg()
 {
     atexit_atonexit(atexit_std_Fac_tidy_reg);
 }
-}   // namespace ns_init_std_Fac_tidy_reg

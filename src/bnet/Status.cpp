@@ -155,7 +155,6 @@ void* bnet_Status_StatusEntryValueStringToEnum(void* self, const char* ref)
 }   // namespace ns_bnet_Status_StatusEntryValueStringToEnum
 
 // @f4 0x142695b90
-namespace ns_bnet_Status_ExtServerStatusResult_scalar_deleting_dtor {
 void bnet_impl_FixedVector_dtor_Status(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -168,7 +167,6 @@ void* bnet_Status_ExtServerStatusResult_scalar_deleting_dtor(void* apArg1, int a
     }
     return apArg1;
 }
-}   // namespace ns_bnet_Status_ExtServerStatusResult_scalar_deleting_dtor
 
 // @f4 0x142695bc0
 namespace ns_bnet_Status_GetExtServerStatusRequest_scalar_deleting_dtor {

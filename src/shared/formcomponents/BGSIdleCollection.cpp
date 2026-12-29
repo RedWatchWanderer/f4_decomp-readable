@@ -441,7 +441,6 @@ bool BGSIdleCollection_lambda_b04e91e7_operator_call(void* context, ManagedObjec
 }   // namespace ns_BGSIdleCollection_lambda_b04e91e7_operator_call
 
 // @f4 0x140140d40
-namespace ns_BGSIdleCollection_lambda_b04e91e7_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -458,7 +457,6 @@ bool BGSIdleCollection_lambda_b04e91e7_helper_func_cdecl(ManagedObject* const& o
     }
     return true;
 }
-}   // namespace ns_BGSIdleCollection_lambda_b04e91e7_helper_func_cdecl
 
 // @f4 0x140140dd0
 namespace ns_BGSIdleCollection_scalar_deleting_dtor {
@@ -627,7 +625,6 @@ void init_DEG_1_BGSIdleCollection()
 }   // namespace ns_init_DEG_1_BGSIdleCollection
 
 // @f4 0x1429aac20
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSIdleCollection {
 extern unsigned char EmptyIdentifierSC_BGSIdleCollection[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -635,7 +632,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSIdleCollection()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSIdleCollection, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSIdleCollection
 
 // @f4 0x1429aac30
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSIdleCollection {
@@ -759,13 +755,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSIdleColl
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSIdleCollection
 
 // @f4 0x142b57340
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSIdleCollection {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSIdleCollection()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSIdleCollection
 
 // @f4 0x142b57350
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSIdleCollection {

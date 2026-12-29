@@ -6,7 +6,6 @@
 #include "hkMultiMap.h"
 
 // @f4 0x141a77360
-namespace ns_hkProcessRegisterUtil_registerAllCommonProcesses {
 extern void hkDebugDisplayProcess_registerProcess(void);
 extern void hkInspectProcess_registerProcess(void);
 extern void hkMemorySnapshotProcess_registerProcess(void);
@@ -22,4 +21,3 @@ void hkProcessRegisterUtil_registerAllCommonProcesses(void)
   hkMemorySnapshotProcess_registerProcess();
   return;
 }
-}   // namespace ns_hkProcessRegisterUtil_registerAllCommonProcesses

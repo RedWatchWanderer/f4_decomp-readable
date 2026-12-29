@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 // @f4 0x1402c98e0
-namespace ns_BGSScene_GetMaxDialogueDistance {
 float BGSScene_GetMaxDialogueDistanceRaw(uint64_t);
 
 extern float fAIInDialogueModeWithPlayerDistance_uValue_str;
@@ -20,4 +19,3 @@ float BGSScene_GetMaxDialogueDistance(uint64_t self)
         return value311;
     }
 }
-}   // namespace ns_BGSScene_GetMaxDialogueDistance

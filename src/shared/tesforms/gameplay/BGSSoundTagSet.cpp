@@ -1214,7 +1214,6 @@ void* BSTDefaultScatterTable_BSFixedString_BGSSoundDescriptorForm_ctor(void* apT
 }   // namespace ns_BSTDefaultScatterTable_BSFixedString_BGSSoundDescriptorForm_ctor
 
 // @f4 0x1402df940
-namespace ns_BSTHashMap_ctor_BSFixedString_BGSSoundDescriptorForm {
 void BSTScatterTableBase_ctor_BSFixedString_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(void*);
 
 void* BSTHashMap_ctor_BSFixedString_BGSSoundDescriptorForm(void* apArg1)
@@ -1223,7 +1222,6 @@ void* BSTHashMap_ctor_BSFixedString_BGSSoundDescriptorForm(void* apArg1)
     BSTScatterTableBase_ctor_BSFixedString_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(ptr);
     return apArg1;
 }
-}   // namespace ns_BSTHashMap_ctor_BSFixedString_BGSSoundDescriptorForm
 
 // @f4 0x1402df980
 namespace ns_BSTHashMapBase_ctor_BSFixedString_BGSSoundDescriptorForm_BSTDefaultScatterTable {
@@ -1489,7 +1487,6 @@ ConcreteFormFactory<BGSSoundTagSet, 153>::~ConcreteFormFactory()
 }   // namespace ns_ConcreteFormFactory_BGSSoundTagSet_153_dtor
 
 // @f4 0x1402dfea0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BGSSoundDescriptorForm {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1510,7 +1507,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BGSSoundDescriptor
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BGSSoundDescriptorForm
 
 // @f4 0x1402dff00
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
@@ -1922,7 +1918,6 @@ BSFixedStringBGSSoundDescriptorFormEntry* BSFixedStringBGSSoundDescriptorFormEnt
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_BGSSoundDescriptorForm
 
 // @f4 0x1402e03f0
-namespace ns_ConcreteObjectFormFactory_BGSSoundTagSet_153_122_8_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -1931,7 +1926,6 @@ OBJECT_CATEGORY_TYPE GetBGSSoundTagSetFactoryObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSSoundTagSet_153_122_8_GetObjectCategory
 
 // @f4 0x1402e0400
 namespace ns_ConcreteObjectFormFactory_BGSSoundTagSet_153_122_8_GetObjectName {
@@ -2007,13 +2001,11 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundTagSet_2(void* rcx
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSSoundTagSet_2
 
 // @f4 0x1402e0480
-namespace ns_BSTScatterTableKernel_HashToIndex_BSFixedString_BGSSoundDescriptorForm {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BSFixedString_BGSSoundDescriptorForm(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BSFixedString_BGSSoundDescriptorForm
 
 // @f4 0x1402e0490
 namespace ns_BSTScatterTableKernel_InitializeTable_BGSSoundDescriptorForm {
@@ -2078,13 +2070,11 @@ void* BSTScatterTableEntry_QKey_BSFixedString_BGSSoundDescriptorForm(void* objec
 }   // namespace ns_BSTScatterTableEntry_QKey_BSFixedString_BGSSoundDescriptorForm
 
 // @f4 0x1402e04f0
-namespace ns_BSTHashMapBase_QSize_BSFixedString_BGSSoundDescriptorForm {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTHashMapBase_QSize_BSFixedString_BGSSoundDescriptorForm(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTHashMapBase_QSize_BSFixedString_BGSSoundDescriptorForm
 
 // @f4 0x1402e0500
 namespace ns_BSTScatterTableBase_QSizeImpl_BSFixedString_BGSSoundDescriptorForm {
@@ -2298,7 +2288,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSSoundDescriptorForm_BSTScatt
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator
 
 // @f4 0x1429c0e00
-namespace ns_init_sSoundTagSetFactory {
 extern void* sSoundTagSetFactory;
 extern void* ConcreteObjectFormFactory_BGSSoundTagSet_153_122_8_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -2311,4 +2300,3 @@ void init_sSoundTagSetFactory()
 	sSoundTagSetFactory = ConcreteObjectFormFactory_BGSSoundTagSet_153_122_8_vftable;
 	atexit_atonexit(atexit_sSoundTagSetFactory);
 }
-}   // namespace ns_init_sSoundTagSetFactory

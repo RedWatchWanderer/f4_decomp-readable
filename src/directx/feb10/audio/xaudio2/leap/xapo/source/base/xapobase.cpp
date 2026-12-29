@@ -844,7 +844,6 @@ uint64_t CXAPOBase_ctor(uint8_t* self, uint64_t pRegistrationProperties)
 }   // namespace ns_CXAPOBase_ctor
 
 // @f4 0x141b016ec
-namespace ns_SetMixFromAngles {
 extern "C" __declspec(dllimport) void* __stdcall GetProcessHeap();
 extern "C" __declspec(dllimport) void* __stdcall HeapAlloc(void* heap, unsigned long flags, size_t bytes);
 extern "C" __declspec(dllimport) int __stdcall HeapFree(void* heap, unsigned long flags, void* block);
@@ -994,7 +993,6 @@ lerror:
     HeapFree(GetProcessHeap(), 0, pDstSum);
     return hr;
 }
-}   // namespace ns_SetMixFromAngles
 
 // @f4 0x141b01c24
 namespace ns_XAPOBaseWaveHlpNameSpace_GuidFromWaveFormat {

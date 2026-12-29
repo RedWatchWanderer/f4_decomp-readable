@@ -113,7 +113,6 @@ void VDescTable::RemoveTable()
 }   // namespace ns_BSScript_Internal_VDescTable_RemoveTable
 
 // @f4 0x142794390
-namespace ns_BSScript_Internal_StackIndexMap_dtor {
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -132,7 +131,6 @@ void BSScript_Internal_StackIndexMap_dtor(void** holder)
         ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), *holder);
     }
 }
-}   // namespace ns_BSScript_Internal_StackIndexMap_dtor
 
 // @f4 0x1427943f0
 namespace ns_BSScript_Internal_StackIndexMap_GetIndex {
@@ -393,7 +391,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptInternalVDescTable()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptInternalVDescTable
 
 // @f4 0x142b49310
-namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalVDescTable {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptInternalVDescTable[];
 void BSFixedString_ctor_char(void*, void*);
@@ -405,7 +402,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalVDescTable()
     BSFixedString_ctor_char(sEmptyStateNameC_BSScriptInternalVDescTable, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalVDescTable);
 }
-}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalVDescTable
 
 // @f4 0x142b49340
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptInternalVDescTable {
@@ -455,14 +451,12 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalVDescT
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalVDescTable
 
 // @f4 0x142c07c30
-namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptInternalVDescTable {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sBaseObjectNameC_BSScriptInternalVDescTable;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptInternalVDescTable() { BSFixedString_dtor(&sBaseObjectNameC_BSScriptInternalVDescTable); }
-}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptInternalVDescTable
 
 // @f4 0x142c07c40
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalVDescTable {
@@ -495,11 +489,9 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptInternalVDescTable() { BSF
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptInternalVDescTable
 
 // @f4 0x142c07c70
-namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalVDescTable {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sUngroupedPropertyGroupNameC_BSScriptInternalVDescTable;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalVDescTable() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BSScriptInternalVDescTable); }
-}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalVDescTable

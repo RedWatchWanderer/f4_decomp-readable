@@ -249,7 +249,6 @@ void* hkIndexedTransformSet::operator new(size_t nbytes) {
 }   // namespace ns_hkIndexedTransformSet_operator_new
 
 // @f4 0x141ac2ab0
-namespace ns_hkMemoryMeshBody_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -263,7 +262,6 @@ void hkMemoryMeshBody_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkMemoryMeshBody_operator_delete
 
 // @f4 0x141ac2b00
 namespace ns_hkMeshBody_operator_delete {
@@ -665,11 +663,9 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkMeshVertexBuffer_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x141ac2f60
-namespace ns_hkMemoryMeshBody_completeUpdate_hkMatrix4f {
 // Empty stub: returns immediately without touching any state.
 void hkMemoryMeshBody_completeUpdate_hkMatrix4f() {
 }
-}   // namespace ns_hkMemoryMeshBody_completeUpdate_hkMatrix4f
 
 // @f4 0x141ac2f70
 namespace ns_hkMemoryMeshBody_completeUpdate {
@@ -1204,11 +1200,9 @@ void hkMemoryMeshBody_setName(Object* apArg1)
 }   // namespace ns_hkMemoryMeshBody_setName
 
 // @f4 0x141ac3180
-namespace ns_hkMeshBody_setName {
 // Empty stub: returns immediately without touching any state.
 void hkMeshBody_setName() {
 }
-}   // namespace ns_hkMeshBody_setName
 
 // @f4 0x141ac3190
 namespace ns_hkMemoryMeshBody_setPickingData {

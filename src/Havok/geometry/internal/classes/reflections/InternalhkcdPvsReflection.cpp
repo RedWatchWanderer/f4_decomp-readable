@@ -8,21 +8,16 @@
 #include "havok_base.h"
 
 // @f4 0x141def090
-namespace ns_cleanupLoadedObjecthkcdStaticPvsBlockHeader {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdStaticPvsBlockHeader() {
 }
-}   // namespace ns_cleanupLoadedObjecthkcdStaticPvsBlockHeader
 
 // @f4 0x141def0a0
-namespace ns_finishLoadedObjecthkcdStaticPvs {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkcdStaticPvs() {
 }
-}   // namespace ns_finishLoadedObjecthkcdStaticPvs
 
 // @f4 0x141def0b0
-namespace ns_cleanupLoadedObjecthkcdStaticPvs {
 void hkcdStaticPvs_dtor();
 
 void cleanupLoadedObjecthkcdStaticPvs(void)
@@ -30,14 +25,11 @@ void cleanupLoadedObjecthkcdStaticPvs(void)
     hkcdStaticPvs_dtor();
     return;
 }
-}   // namespace ns_cleanupLoadedObjecthkcdStaticPvs
 
 // @f4 0x141def0c0
-namespace ns_hkArrayUtil_destruct_hkcdStaticPvs_BlockHeader {
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_destruct_hkcdStaticPvs_BlockHeader() {
 }
-}   // namespace ns_hkArrayUtil_destruct_hkcdStaticPvs_BlockHeader
 
 // @f4 0x141def0d0
 namespace ns_hkArray_hkcdStaticPvs_BlockHeader_hkContainerHeapAllocator_ctor {
@@ -224,7 +216,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkcdStaticPvs
 
 // @f4 0x142b05040
-namespace ns_init_hkcdStaticPvsBlockHeaderClass {
 extern const char hkcdStaticPvs_BlockHeaderClass_Members[];
 extern unsigned char hkcdStaticPvsBlockHeaderClass[];
 
@@ -234,10 +225,8 @@ void init_hkcdStaticPvsBlockHeaderClass()
 {
     hkClass_ctor(hkcdStaticPvsBlockHeaderClass, "hkcdStaticPvsBlockHeader", 0, 8, 0, 0, 0, 0, hkcdStaticPvs_BlockHeaderClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdStaticPvsBlockHeaderClass
 
 // @f4 0x142b050a0
-namespace ns_init_hkcdStaticPvsClass {
 extern unsigned char hkcdStaticPvsClass_Members[];
 extern unsigned char hkcdStaticPvsClass[];
 
@@ -247,4 +236,3 @@ void init_hkcdStaticPvsClass()
 {
     hkClass_ctor(hkcdStaticPvsClass, "hkcdStaticPvs", 0, 112, 0, 0, 0, 0, hkcdStaticPvsClass_Members, 6, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdStaticPvsClass

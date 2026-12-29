@@ -38,7 +38,6 @@ void init_bhkNPCollisionObjectBase_ms_RTTI()
 }   // namespace ns_init_bhkNPCollisionObjectBase_ms_RTTI
 
 // @f4 0x142af7950
-namespace ns_init_bhkNPCollisionObjectUnlinked_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration bhkNPCollisionObjectUnlinked_ms_RTTI;
@@ -50,7 +49,6 @@ void init_bhkNPCollisionObjectUnlinked_ms_RTTI()
 {
     NiRTTI_ctor(&bhkNPCollisionObjectUnlinked_ms_RTTI, "bhkNPCollisionObjectUnlinked", &bhkNPCollisionObject_ms_RTTI);
 }
-}   // namespace ns_init_bhkNPCollisionObjectUnlinked_ms_RTTI
 
 // @f4 0x142af7970
 namespace ns_init_bhkNPCollisionProxyObject_ms_RTTI {
@@ -68,7 +66,6 @@ void init_bhkNPCollisionProxyObject_ms_RTTI()
 }   // namespace ns_init_bhkNPCollisionProxyObject_ms_RTTI
 
 // @f4 0x142af7990
-namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkNPCollisionObject {
 extern float fHk2BSScaleSC_bhkNPCollisionObject;
 extern float fBS2HkScaleSC_bhkNPCollisionObject;
 
@@ -76,7 +73,6 @@ void init_bhkConvert_fBS2HkScaleSC_bhkNPCollisionObject()
 {
     fBS2HkScaleSC_bhkNPCollisionObject = 1.0f / fHk2BSScaleSC_bhkNPCollisionObject;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkNPCollisionObject
 
 // @f4 0x142af79b0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkNPCollisionObject {
@@ -94,7 +90,6 @@ void init_bhkConvert_vBS2HkScaleSC_bhkNPCollisionObject()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkNPCollisionObject
 
 // @f4 0x142af79e0
-namespace ns_init_bhkConvert_vHk2BSScaleSC_bhkNPCollisionObject {
 extern float fHk2BSScaleSC_bhkNPCollisionObject;
 extern float vHk2BSScaleSC_bhkNPCollisionObject;
 extern float vHk2BSScaleSC_m128_f32_1_bhkNPCollisionObject;
@@ -106,4 +101,3 @@ void init_bhkConvert_vHk2BSScaleSC_bhkNPCollisionObject()
 	vHk2BSScaleSC_m128_f32_1_bhkNPCollisionObject = fHk2BSScaleSC_bhkNPCollisionObject;
 	vHk2BSScaleSC_m128_f32_2_bhkNPCollisionObject = fHk2BSScaleSC_bhkNPCollisionObject;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_bhkNPCollisionObject

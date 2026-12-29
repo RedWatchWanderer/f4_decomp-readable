@@ -1941,11 +1941,9 @@ SettingT<INISettingCollection> f3rdPersonAimDist("f3rdPersonAimDist:Camera", 30.
 }   // namespace ns_atexit_f3rdPersonAimDist
 
 // @f4 0x142bef9a0
-namespace ns_atexit_f3rdPersonAimDollySpeed {
 // src: PC_PDB_2019 0x142ac5140: f3rdPersonAimDollySpeed. One definition, two functions: its dynamic initializer 0x142ac5140 and its atexit
 // destructor 0x142bef9a0.
 SettingT<INISettingCollection> f3rdPersonAimDollySpeed("f3rdPersonAimDollySpeed:Camera", 6.0f);
-}   // namespace ns_atexit_f3rdPersonAimDollySpeed
 
 // @f4 0x142bef9e0
 namespace ns_atexit_f3rdPersonAimFOV {
@@ -1997,11 +1995,9 @@ SettingT<INISettingCollection> fCollisionRecoverySpeed_G("fCollisionRecoverySpee
 }   // namespace ns_atexit_fCollisionRecoverySpeed_G
 
 // @f4 0x142befba0
-namespace ns_atexit_fFreeRotationDialogueSpeed_G {
 // src: PC_PDB_2019 0x142ac54e0: fFreeRotationDialogueSpeed_G. One definition, two functions: its dynamic initializer 0x142ac54e0 and its atexit
 // destructor 0x142befba0.
 SettingT<INISettingCollection> fFreeRotationDialogueSpeed_G("fFreeRotationDialogueSpeed:Camera", 0.1f);
-}   // namespace ns_atexit_fFreeRotationDialogueSpeed_G
 
 // @f4 0x142befbe0
 namespace ns_atexit_fFreeRotationSpeed_G {
@@ -2053,11 +2049,9 @@ SettingT<INISettingCollection> fOverShoulderCombatPosX_G("fOverShoulderCombatPos
 }   // namespace ns_atexit_fOverShoulderCombatPosX_G
 
 // @f4 0x142befda0
-namespace ns_atexit_fOverShoulderCombatPosZ_G {
 // src: PC_PDB_2019 0x142ac58a0: fOverShoulderCombatPosZ_G. One definition, two functions: its dynamic initializer 0x142ac58a0 and its atexit
 // destructor 0x142befda0.
 SettingT<INISettingCollection> fOverShoulderCombatPosZ_G("fOverShoulderCombatPosZ:Camera", 0.0f);
-}   // namespace ns_atexit_fOverShoulderCombatPosZ_G
 
 // @f4 0x142befde0
 namespace ns_atexit_fOverShoulderMeleeCombatAddY_G {
@@ -2109,11 +2103,9 @@ SettingT<INISettingCollection> fPitchZoomOutMaxDist_G("fPitchZoomOutMaxDist:Came
 }   // namespace ns_atexit_fPitchZoomOutMaxDist_G
 
 // @f4 0x142beffa0
-namespace ns_atexit_fShoulderDollySpeed_G {
 // src: PC_PDB_2019 0x142ac5c20: fShoulderDollySpeed_G. One definition, two functions: its dynamic initializer 0x142ac5c20 and its atexit
 // destructor 0x142beffa0.
 SettingT<INISettingCollection> fShoulderDollySpeed_G("fShoulderDollySpeed:Camera", 3.0f);
-}   // namespace ns_atexit_fShoulderDollySpeed_G
 
 // @f4 0x142beffe0
 namespace ns_atexit_fThumbstickZoomSpeed_G {

@@ -32,7 +32,6 @@ int init_fVertibirdAvoidNodeSizeS()
 }   // namespace ns_init_fVertibirdAvoidNodeSizeS
 
 // @f4 0x142a9af70
-namespace ns_init_fVertibirdAvoidNodeSpacingS {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -50,4 +49,3 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_fVertibirdAvoidNodeSpacingS);
 }
-}   // namespace ns_init_fVertibirdAvoidNodeSpacingS

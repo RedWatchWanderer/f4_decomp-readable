@@ -894,7 +894,6 @@ hkSimdDouble64 hkQuaterniond::getAngleSr() const
 // @f4 0x141aaf4e0
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hkQuaterniond_setFlippedRotation {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
@@ -907,7 +906,6 @@ void setQuaterniondFlippedRotation(hkQuaterniond& rotation, hkVector4dParameter 
     perpendicular.setXYZ_0(perpendicular);
     rotation.m_vec = perpendicular;
 }
-}   // namespace ns_hkQuaterniond_setFlippedRotation
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 

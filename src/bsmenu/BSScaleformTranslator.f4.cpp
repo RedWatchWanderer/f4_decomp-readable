@@ -142,8 +142,6 @@ SettingT<INISettingCollection> bWriteTranslationFile("bWriteTranslationFile:Inte
 }   // namespace ns_init_bWriteTranslationFile
 
 // @f4 0x142c017d0
-namespace ns_atexit_bWriteTranslationFile {
 // src: PC_PDB_2019 0x142b24340: bWriteTranslationFile. One definition, two functions: its dynamic initializer 0x142b24340 and its atexit
 // destructor 0x142c017d0.
 SettingT<INISettingCollection> bWriteTranslationFile("bWriteTranslationFile:Interface", false);
-}   // namespace ns_atexit_bWriteTranslationFile

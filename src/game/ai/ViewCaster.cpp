@@ -2450,7 +2450,6 @@ void BSTGlobalEvent_Notify_ViewCasterUpdateEvent(void* self) {
 }   // namespace ns_BSTGlobalEvent_Notify_ViewCasterUpdateEvent
 
 // @f4 0x1409e2cd0
-namespace ns_BSTGlobalEvent_RegisterSink_BSTValueRequestEvent_ViewCasterUpdateEvent {
 // BSTGlobalEvent_RegisterSink_BSTValueRequestEvent_ViewCasterUpdateEvent: lazy singleton accessor; stand-ins bind data by DAT_ symbols (L1/L10).
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;
 extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ViewCasterUpdateEvent;
@@ -2466,7 +2465,6 @@ void BSTGlobalEvent_RegisterSink_BSTValueRequestEvent_ViewCasterUpdateEvent(void
     }
     BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_RegisterSink((char*)p + 0x10, self);
 }
-}   // namespace ns_BSTGlobalEvent_RegisterSink_BSTValueRequestEvent_ViewCasterUpdateEvent
 
 // @f4 0x1409e2d40
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_ViewCaster {
@@ -4169,7 +4167,6 @@ void Optional::BSTOptional_ViewCasterUpdateData_SetValue(const Data& value)
 }   // namespace ns_BSTOptional_ViewCasterUpdateData_SetValue
 
 // @f4 0x1409e4d80
-namespace ns_BSTOptional_NiPoint3_SetValue {
 void BSTOptional_NiPoint3_SetValue(char* self, const float* val) {
     float* dst = (float*)self;
     if (self[0xC]) {
@@ -4183,7 +4180,6 @@ void BSTOptional_NiPoint3_SetValue(char* self, const float* val) {
         self[0xC] = 1;
     }
 }
-}   // namespace ns_BSTOptional_NiPoint3_SetValue
 
 // @f4 0x1409e4da0
 namespace ns_BSTOptional_ACTOR_LIFE_STATE_SetValue_ViewCaster {
@@ -4570,7 +4566,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ViewCaster()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ViewCaster
 
 // @f4 0x142a74ba0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ViewCaster {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ViewCaster;
 
@@ -4578,7 +4573,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ViewCaster()
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ViewCaster);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ViewCaster
 
 // @f4 0x142a74bb0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ViewCaster {
@@ -4692,7 +4686,6 @@ void init_fMaxActivateHeadingDiff_G()
 }   // namespace ns_init_fMaxActivateHeadingDiff_G
 
 // @f4 0x142a74fe0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ViewCaster {
 extern float DEG_15_ViewCaster;
 extern float fMaxAngleToConsiderForwardC_ViewCaster;
 
@@ -4700,7 +4693,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ViewCaster()
 {
     fMaxAngleToConsiderForwardC_ViewCaster = DEG_15_ViewCaster;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ViewCaster
 
 // @f4 0x142a75000
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ViewCaster {
@@ -4829,13 +4821,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ViewCaster(
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ViewCaster
 
 // @f4 0x142bc68a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ViewCaster {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ViewCaster()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ViewCaster
 
 // @f4 0x142bc68b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ViewCaster {

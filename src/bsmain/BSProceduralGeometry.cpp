@@ -897,7 +897,6 @@ bool BSProceduralGeometry_lambda_05a7882d_operator_call(const uint32_t* id, Item
 }   // namespace ns_BSProceduralGeometry_lambda_05a7882d_operator_call
 
 // @f4 0x141cdcb00
-namespace ns_BSProceduralGeometry_lambda_7afe24af_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -907,7 +906,6 @@ bool BSProceduralGeometry_lambda_7afe24af_operator_call(void*, void** handle)
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_BSProceduralGeometry_lambda_7afe24af_operator_call
 
 // @f4 0x141cdcb20
 namespace ns_BSProceduralGeometry_lambda_7afe24af_helper_func_cdecl {
@@ -1097,12 +1095,10 @@ void BSProceduralGeometry_Lightning_Instance_BranchInfoArray::Clear(bool freeMem
 }   // namespace ns_BSTArray_Clear_BSProceduralGeometry
 
 // @f4 0x141cdd0b0
-namespace ns_BSTArray_DestructItems_BSProceduralGeometry {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSProceduralGeometry()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_BSProceduralGeometry
 
 // @f4 0x141cdd0c0
 namespace ns_BSTArray_QAllocSize_BSProceduralGeometry {
@@ -1129,14 +1125,12 @@ void* BSProceduralGeometry_Geometry_QBound(void* self)
 }   // namespace ns_BSProceduralGeometry_Geometry_QBound
 
 // @f4 0x141cdd0e0
-namespace ns_BSProceduralGeometry_Lightning_Instance_QBranches {
 // lea rax, [rcx + 0x50]. // src: reasoned name
 
 void* BSProceduralGeometry_Lightning_Instance_QBranches(void* self)
 {
     return (char*)self + 0x50;
 }
-}   // namespace ns_BSProceduralGeometry_Lightning_Instance_QBranches
 
 // @f4 0x141cdd0f0
 namespace ns_BSProceduralGeometry_Lightning_Instance_QGeometry {
@@ -1187,12 +1181,10 @@ unsigned short BSProceduralGeometry_Geometry_QNumTris(C* self)
 }   // namespace ns_BSProceduralGeometry_Geometry_QNumTris
 
 // @f4 0x141cdd120
-namespace ns_BSProceduralGeometry_Geometry_QNumVerts {
 unsigned short BSProceduralGeometry_Geometry_QNumVerts(const unsigned short* value)
 {
     return *value;
 }
-}   // namespace ns_BSProceduralGeometry_Geometry_QNumVerts
 
 // @f4 0x141cdd130
 namespace ns_BSProceduralGeometry_Geometry_QTangentSpace {
@@ -1226,14 +1218,12 @@ void* BSProceduralGeometry_Geometry_QTexCoords(void* self)
 }   // namespace ns_BSProceduralGeometry_Geometry_QTexCoords
 
 // @f4 0x141cdd150
-namespace ns_BSProceduralGeometry_Geometry_QTriIndices {
 // mov rax, qword ptr [rcx + 0x18]. // src: reasoned name
 
 void* BSProceduralGeometry_Geometry_QTriIndices(void* self, void* a2)
 {
     return *(void**)((char*)self + 0x18);
 }
-}   // namespace ns_BSProceduralGeometry_Geometry_QTriIndices
 
 // @f4 0x141cdd160
 namespace ns_BSProceduralGeometry_Geometry_QVertColors {
@@ -1246,14 +1236,12 @@ void* BSProceduralGeometry_Geometry_QVertColors(void* self)
 }   // namespace ns_BSProceduralGeometry_Geometry_QVertColors
 
 // @f4 0x141cdd170
-namespace ns_BSProceduralGeometry_Geometry_QVerts {
 // lea rax, [rcx + 8]. // src: reasoned name
 
 void* BSProceduralGeometry_Geometry_QVerts(void* self)
 {
     return (char*)self + 8;
 }
-}   // namespace ns_BSProceduralGeometry_Geometry_QVerts
 
 // @f4 0x141cdd180
 namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_SetAllocSize {
@@ -1405,13 +1393,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSProceduralGeometry()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSProceduralGeometry
 
 // @f4 0x142bfe740
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSProceduralGeometry {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSProceduralGeometry()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSProceduralGeometry
 
 // @f4 0x142bfe750
 namespace ns_atexit_fBendableSplineSagPct {
@@ -1434,7 +1420,6 @@ void DestroyINISetting_fBendableSplineSagPct_General()
 }   // namespace ns_atexit_fBendableSplineSagPct
 
 // @f4 0x142bfe790
-namespace ns_atexit_BSProceduralGeometry_BendableSpline_fBendableSplineSegmentLengthPct {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -1451,4 +1436,3 @@ void DestroyINISetting_fBendableSplineSegmentLengthPct_General()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&BSProceduralGeometry_BendableSpline_fBendableSplineSegmentLengthPct));
 	Setting_dtor(&BSProceduralGeometry_BendableSpline_fBendableSplineSegmentLengthPct);
 }
-}   // namespace ns_atexit_BSProceduralGeometry_BendableSpline_fBendableSplineSegmentLengthPct

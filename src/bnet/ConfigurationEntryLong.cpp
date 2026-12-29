@@ -45,7 +45,6 @@ ConfigurationEntryLong::ConfigurationEntryLong(uint64_t a, uint64_t b, uint64_t 
 }   // namespace ns_bnet_ConfigurationEntryLong_ctor
 
 // @f4 0x1425e96a0
-namespace ns_bnet_ConfigurationEntryLong_dtor {
 extern const char bnet_ConfigurationEntry_vftable[];
 void bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_dtor(DispatchObject* self);
 
@@ -54,7 +53,6 @@ void bnet_ConfigurationEntryLong_dtor(DispatchObject* self)
     self->dispatch = bnet_ConfigurationEntry_vftable;
     bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_dtor(self);
 }
-}   // namespace ns_bnet_ConfigurationEntryLong_dtor
 
 // @f4 0x1425ea480
 namespace ns_bnet_ConfigurationEntryLong_GetFloatValue {

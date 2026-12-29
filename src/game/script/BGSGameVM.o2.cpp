@@ -1216,7 +1216,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSGameVM()
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameVM
 
 // @f4 0x142ad5960
-namespace ns_init_sQuestScriptC {
 class BSFixedString;
 extern BSFixedString sQuestScriptC;
 
@@ -1229,7 +1228,6 @@ void init_sQuestScriptC()
     BSFixedString_ctor_char(&sQuestScriptC, "Quest");
     atexit_atonexit(atexit_sQuestScriptC);
 }
-}   // namespace ns_init_sQuestScriptC
 
 // @f4 0x142ad5990
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameVM {

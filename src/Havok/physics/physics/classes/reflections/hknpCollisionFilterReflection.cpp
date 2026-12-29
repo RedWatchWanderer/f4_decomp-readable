@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142b0dd00
-namespace ns_init_hknpCollisionFilterClass {
 extern unsigned char hknpCollisionFilterEnums[];
 extern unsigned char hknpCollisionFilterClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -14,10 +13,8 @@ void init_hknpCollisionFilterClass()
 {
     hkClass_ctor(hknpCollisionFilterClass, "hknpCollisionFilter", hkReferencedObjectClass_2, 24, 0, 0, hknpCollisionFilterEnums, 1, hknpCollisionFilterClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpCollisionFilterClass
 
 // @f4 0x142b0dd70
-namespace ns_init_hknpCollisionFilterClass_Members {
 extern uint64_t hknpCollisionFilterTypeEnum;
 extern uint64_t hknpCollisionFilterClass_Members_0_m_enum;
 
@@ -25,4 +22,3 @@ extern uint64_t hknpCollisionFilterClass_Members_0_m_enum;
 void init_hknpCollisionFilterClass_Members() {
     hknpCollisionFilterClass_Members_0_m_enum = hknpCollisionFilterTypeEnum;
 }
-}   // namespace ns_init_hknpCollisionFilterClass_Members

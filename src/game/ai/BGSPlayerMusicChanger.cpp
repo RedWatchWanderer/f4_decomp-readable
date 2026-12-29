@@ -648,7 +648,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPlayerMusic
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPlayerMusicChanger
 
 // @f4 0x142aa92b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPlayerMusicChanger {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPlayerMusicChanger();
 void atexit_atonexit(void (*cleanup)());
 
@@ -657,7 +656,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPlayerMusicCh
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPlayerMusicChanger);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPlayerMusicChanger
 
 // @f4 0x142aa92c0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPlayerMusicChanger {
@@ -740,7 +738,6 @@ void init_Movement_Constants_fSmallAngleS_BGSPlayerMusicChanger()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSPlayerMusicChanger
 
 // @f4 0x142aa9380
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSPlayerMusicChanger {
 extern float DEG_1_BGSPlayerMusicChanger;
 extern float fSmallAngleSpeedS_BGSPlayerMusicChanger;
 
@@ -748,7 +745,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSPlayerMusicChanger()
 {
     fSmallAngleSpeedS_BGSPlayerMusicChanger = DEG_1_BGSPlayerMusicChanger;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSPlayerMusicChanger
 
 // @f4 0x142aa93a0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSPlayerMusicChanger {

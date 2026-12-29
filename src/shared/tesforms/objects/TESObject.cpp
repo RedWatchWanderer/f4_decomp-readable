@@ -746,12 +746,10 @@ int TBO_InstanceData_GetMaterialSwapArray(const TBO_InstanceData*)
 }   // namespace ns_TBO_InstanceData_GetMaterialSwapArray
 
 // @f4 0x140324220
-namespace ns_TBO_InstanceData_DeleteMaterialSwapArray {
 // Does nothing (an empty override or callback).
 void TBO_InstanceData_DeleteMaterialSwapArray()
 {
 }
-}   // namespace ns_TBO_InstanceData_DeleteMaterialSwapArray
 
 // @f4 0x140324230
 namespace ns_TBO_InstanceData_CreateMaterialSwapArray {
@@ -2058,7 +2056,6 @@ bool TESObject_lambda_3917b636_operator_call(const uint32_t& key, void* const& i
 }   // namespace ns_TESObject_lambda_3917b636_operator_call
 
 // @f4 0x140326d80
-namespace ns_TESObject_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2075,7 +2072,6 @@ bool TESObject_lambda_4b841932_operator_call(void* context, ManagedObject* const
     }
     return true;
 }
-}   // namespace ns_TESObject_lambda_4b841932_operator_call
 
 // @f4 0x140326e10
 namespace ns_TESObject_lambda_dd34fcf3_operator_call {
@@ -2561,14 +2557,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObject(vo
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObject
 
 // @f4 0x1429c49b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObject {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObject;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObject(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObject);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObject
 
 // @f4 0x1429c49c0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObject {
@@ -2753,13 +2747,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObject
 
 // @f4 0x142b64740
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObject {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObject()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObject
 
 // @f4 0x142b64750
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObject {

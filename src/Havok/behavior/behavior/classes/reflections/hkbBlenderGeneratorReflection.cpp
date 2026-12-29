@@ -7,21 +7,16 @@
 #include <stdint.h>
 
 // @f4 0x1419bda70
-namespace ns_finishLoadedObjecthkbBlenderGeneratorChildInternalState {
 void finishLoadedObjecthkbBlenderGeneratorChildInternalState()
 {
 }
-}   // namespace ns_finishLoadedObjecthkbBlenderGeneratorChildInternalState
 
 // @f4 0x1419bda80
-namespace ns_cleanupLoadedObjecthkbBlenderGeneratorChildInternalState {
 void cleanupLoadedObjecthkbBlenderGeneratorChildInternalState()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkbBlenderGeneratorChildInternalState
 
 // @f4 0x1419bda90
-namespace ns_finishLoadedObjecthkbBlenderGenerator {
 void hkbBlenderGenerator_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbBlenderGenerator(void* object)
@@ -29,7 +24,6 @@ void finishLoadedObjecthkbBlenderGenerator(void* object)
     if (object != 0)
         hkbBlenderGenerator_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthkbBlenderGenerator
 
 // @f4 0x1419bdab0
 namespace ns_cleanupLoadedObjecthkbBlenderGenerator {
@@ -75,7 +69,6 @@ void* getVtablehkbBlenderGenerator()
 }   // namespace ns_getVtablehkbBlenderGenerator
 
 // @f4 0x142ae5a60
-namespace ns_init_hkbBlenderGeneratorChildInternalStateClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -98,10 +91,8 @@ void hkClassInit_hkbBlenderGeneratorChildInternalState()
     hkClass_ctor(&hkbBlenderGeneratorChildInternalStateClass, "hkbBlenderGeneratorChildInternalState", 0, 2, 0, 0,
                   0, 0, hkbBlenderGenerator_ChildInternalStateClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbBlenderGeneratorChildInternalStateClass
 
 // @f4 0x142ae5ac0
-namespace ns_init_hkbBlenderGeneratorClass {
 extern unsigned char hkbBlenderGenerator_Members[];
 extern unsigned char hkbBlenderGeneratorEnums[];
 extern unsigned char hkbBlenderGenerator_Default[];
@@ -114,10 +105,8 @@ void init_hkbBlenderGeneratorClass()
 {
     hkClass_ctor(hkbBlenderGeneratorClass, "hkbBlenderGenerator", hkbGeneratorClass, 224, 0, 0, hkbBlenderGeneratorEnums, 1, hkbBlenderGenerator_Members, 16, hkbBlenderGenerator_Default, 0, 0, 1);
 }
-}   // namespace ns_init_hkbBlenderGeneratorClass
 
 // @f4 0x142ae5b40
-namespace ns_init_hkbBlenderGeneratorTypeInfo {
 extern const char* hkbBlenderGeneratorTypeInfo;
 extern const char* hkbBlenderGeneratorTypeInfo_m_scopedName;
 extern void* hkbBlenderGeneratorTypeInfo_m_finishLoadedObjectFunction;
@@ -138,4 +127,3 @@ void init_hkbBlenderGeneratorTypeInfo()
 	hkbBlenderGeneratorTypeInfo_m_vtable = pType;
 	hkbBlenderGeneratorTypeInfo_m_size = 0xe0;
 }
-}   // namespace ns_init_hkbBlenderGeneratorTypeInfo

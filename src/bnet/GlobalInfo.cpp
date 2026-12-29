@@ -19,7 +19,6 @@ unsigned __int64 bnet_GlobalInfo_GetBNETKey()
 }   // namespace ns_bnet_GlobalInfo_GetBNETKey
 
 // @f4 0x14264bab0
-namespace ns_bnet_GlobalInfo_GetBeamKey {
 // rewrite: subeq (insights hand-0x140cc8440)
 
 // src: PC_PDB_2019 0x14264bab0 (declaration types; members are read and written at byte offsets)
@@ -34,7 +33,6 @@ uint64_t bnet_GlobalInfo_GetBeamKey()
         return (bnet_g_bnet + (uint64_t)0x1b170);
     }
 }
-}   // namespace ns_bnet_GlobalInfo_GetBeamKey
 
 // @f4 0x14264bb10
 namespace ns_bnet_GlobalInfo_GetConnectionProvider {
@@ -104,7 +102,6 @@ const char* bnet_GlobalInfo_GetDefaultLegalDocumentFormat()
 }   // namespace ns_bnet_GlobalInfo_GetDefaultLegalDocumentFormat
 
 // @f4 0x14264bba0
-namespace ns_bnet_GlobalInfo_GetFingerprint {
 extern unsigned __int64 bnet_g_bnet;
 void bnet_Fingerprint_c_str(unsigned __int64);
 
@@ -112,7 +109,6 @@ void bnet_GlobalInfo_GetFingerprint()
 {
 	bnet_Fingerprint_c_str(bnet_g_bnet + 0x1b1b8);
 }
-}   // namespace ns_bnet_GlobalInfo_GetFingerprint
 
 // @f4 0x14264bbd0
 namespace ns_bnet_GlobalInfo_GetLanguage {
@@ -165,7 +161,6 @@ unsigned __int64 bnet_GlobalInfo_GetPlatformOptions()
 }   // namespace ns_bnet_GlobalInfo_GetPlatformOptions
 
 // @f4 0x14264bc40
-namespace ns_bnet_GlobalInfo_GetProduct {
 extern unsigned __int64 bnet_g_bnet;
 
 unsigned __int64 bnet_GlobalInfo_GetProduct()
@@ -173,7 +168,6 @@ unsigned __int64 bnet_GlobalInfo_GetProduct()
 
 	return bnet_g_bnet + 0x1aae8;
 }
-}   // namespace ns_bnet_GlobalInfo_GetProduct
 
 // @f4 0x14264bc50
 namespace ns_bnet_GlobalInfo_GetServerToken {

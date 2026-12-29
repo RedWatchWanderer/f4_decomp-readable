@@ -6,17 +6,14 @@
 #include <stdint.h>
 
 // @f4 0x1418e1e30
-namespace ns_hkbSequence_staticClass {
 extern unsigned char hkbSequenceClass[];
 
 void* hkbSequence_staticClass()
 {
     return hkbSequenceClass;
 }
-}   // namespace ns_hkbSequence_staticClass
 
 // @f4 0x1418e1e40
-namespace ns_finishLoadedObjecthkbSequence {
 void hkbSequence_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbSequence(void* object)
@@ -24,7 +21,6 @@ void finishLoadedObjecthkbSequence(void* object)
     if (object != 0)
         hkbSequence_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthkbSequence
 
 // @f4 0x1418e1e60
 namespace ns_cleanupLoadedObjecthkbSequence {
@@ -55,7 +51,6 @@ void* getVtablehkbSequence()
 }   // namespace ns_getVtablehkbSequence
 
 // @f4 0x142ae2dd0
-namespace ns_init_hkbSequenceClass {
 extern unsigned char hkbSequence_Members[];
 extern unsigned char hkbSequence_Default[];
 extern unsigned char hkbSequenceClass[];
@@ -67,7 +62,6 @@ void init_hkbSequenceClass()
 {
     hkClass_ctor(hkbSequenceClass, "hkbSequence", hkbModifierClass, 256, 0, 0, 0, 0, hkbSequence_Members, 15, hkbSequence_Default, 0, 0, 0);
 }
-}   // namespace ns_init_hkbSequenceClass
 
 // @f4 0x142ae2e40
 namespace ns_init_hkbSequenceTypeInfo {

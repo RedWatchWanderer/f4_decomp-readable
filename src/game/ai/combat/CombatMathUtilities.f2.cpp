@@ -172,7 +172,6 @@ bool CombatMathUtilities_CheckIntersection_LineSegment_AABB(const Ray* ray, cons
 }   // namespace ns_CombatMathUtilities_CheckIntersection_LineSegment_AABB
 
 // @f4 0x1408c5870
-namespace ns_CombatMathUtilities_CalculateDistance_LineSegment {
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). The distance from the segment to the sphere's surface, or 0 when they touch.
@@ -185,10 +184,8 @@ float CombatMathUtilities_CalculateDistance_LineSegment(const float* segment, Sp
     }
     return sqrtf(distanceSquared) - radius;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_LineSegment
 
 // @f4 0x1408c5970
-namespace ns_CombatMathUtilities_CalculateDistance_Capsule_Point {
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-distance template). The distance from the point to the capsule's
@@ -202,10 +199,8 @@ float CombatMathUtilities_CalculateDistance_Capsule_Point(CapsuleShape* capsule,
     }
     return sqrtf(distanceSquared) - radius;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_Point
 
 // @f4 0x1408c59c0
-namespace ns_CombatMathUtilities_CalculateDistance_Capsule_Sphere {
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). The gap between the capsule and the sphere, or 0 when they overlap.
@@ -218,10 +213,8 @@ float CombatMathUtilities_CalculateDistance_Capsule_Sphere(CapsuleShape* capsule
     }
     return sqrtf(distanceSquared) - radius;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_Sphere
 
 // @f4 0x1408c5a20
-namespace ns_CombatMathUtilities_CalculateDistance_Capsule {
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment(const float* first, const float* second);  // squared distance between the two segments
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -234,7 +227,6 @@ float CombatMathUtilities_CalculateDistance_Capsule(CapsuleShape* capsuleFirst, 
     }
     return sqrtf(distanceSquared) - radius;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule
 
 // @f4 0x1408c5a80
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule {
@@ -305,7 +297,6 @@ float CombatMathUtilities::CalculateDistance(const SweptShape<Capsule>& arSweptC
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule
 
 // @f4 0x1408c5b40
-namespace ns_CombatMathUtilities_CalculateDistance_Cone_Point {
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -314,10 +305,8 @@ float CombatMathUtilities_CalculateDistance_Cone_Point(const void* shape, PointS
     float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(shape, other->point);
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_Point
 
 // @f4 0x1408c5b70
-namespace ns_CombatMathUtilities_CalculateDistance_Cone_Sphere {
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -330,10 +319,8 @@ float CombatMathUtilities_CalculateDistance_Cone_Sphere(const void* shape, Spher
     }
     return sqrtf(distanceSquared) - radius;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_Sphere
 
 // @f4 0x1408c5bb0
-namespace ns_CombatMathUtilities_CalculateDistance_AABB_Point {
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -342,10 +329,8 @@ float CombatMathUtilities_CalculateDistance_AABB_Point(const void* shape, PointS
     float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(shape, other->point);
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_Point
 
 // @f4 0x1408c5be0
-namespace ns_CombatMathUtilities_CalculateDistance_AABB_Sphere {
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -358,10 +343,8 @@ float CombatMathUtilities_CalculateDistance_AABB_Sphere(const void* shape, Spher
     }
     return sqrtf(distanceSquared) - radius;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_Sphere
 
 // @f4 0x1408c5c20
-namespace ns_CombatMathUtilities_CalculateDistance_AABB {
 float CombatMathUtilities_CalculateDistanceSquared_AABB(const void* first, const void* second);  // squared distance between the two shapes
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -370,10 +353,8 @@ float CombatMathUtilities_CalculateDistance_AABB(const void* shapeA, const void*
     float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB(shapeA, shapeB);
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_AABB
 
 // @f4 0x1408c5c50
-namespace ns_CombatMathUtilities_CalculateDistance_Box_Point {
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -382,10 +363,8 @@ float CombatMathUtilities_CalculateDistance_Box_Point(const void* shape, PointSh
     float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(shape, other->point);
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_Box_Point
 
 // @f4 0x1408c5c80
-namespace ns_CombatMathUtilities_CalculateDistance_Box_Sphere {
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -398,7 +377,6 @@ float CombatMathUtilities_CalculateDistance_Box_Sphere(const void* shape, Sphere
     }
     return sqrtf(distanceSquared) - radius;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistance_Box_Sphere
 
 // @f4 0x1408c5f50
 namespace ns_CombatMathUtilities_CalculateDistanceSquared_LineSegment {

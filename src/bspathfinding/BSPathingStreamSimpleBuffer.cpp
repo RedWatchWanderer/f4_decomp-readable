@@ -3,67 +3,54 @@
 #include "MemoryManager.h"
 
 // @f4 0x1424f9300
-namespace ns_BSPathingStreamRead_DoReadPathingRequest {
 class BSPathingStreamRead;
 
 bool BSPathingStreamRead_DoReadPathingRequest(const BSPathingStreamRead*)
 {
     return false;
 }
-}   // namespace ns_BSPathingStreamRead_DoReadPathingRequest
 
 // @f4 0x1424f9310
-namespace ns_BSPathingStreamRead_DoReadPathingSolution {
 class BSPathingStreamRead;
 
 bool BSPathingStreamRead_DoReadPathingSolution(const BSPathingStreamRead*)
 {
     return false;
 }
-}   // namespace ns_BSPathingStreamRead_DoReadPathingSolution
 
 // @f4 0x1424f9320
-namespace ns_BSPathingStreamRead_DoReadPlayIdleResult {
 class BSPathingStreamRead;
 
 bool BSPathingStreamRead_DoReadPlayIdleResult(const BSPathingStreamRead*)
 {
     return false;
 }
-}   // namespace ns_BSPathingStreamRead_DoReadPlayIdleResult
 
 // @f4 0x1424f9330
-namespace ns_BSPathingStreamWrite_DoWritePathingRequest {
 class BSPathingStreamWrite;
 
 bool BSPathingStreamWrite_DoWritePathingRequest(const BSPathingStreamWrite*)
 {
     return false;
 }
-}   // namespace ns_BSPathingStreamWrite_DoWritePathingRequest
 
 // @f4 0x1424f9340
-namespace ns_BSPathingStreamWrite_DoWritePathingSolution {
 class BSPathingStreamWrite;
 
 bool BSPathingStreamWrite_DoWritePathingSolution(const BSPathingStreamWrite*)
 {
     return false;
 }
-}   // namespace ns_BSPathingStreamWrite_DoWritePathingSolution
 
 // @f4 0x1424f9350
-namespace ns_BSPathingStreamWrite_DoWritePlayIdleResult {
 class BSPathingStreamWrite;
 
 bool BSPathingStreamWrite_DoWritePlayIdleResult(const BSPathingStreamWrite*)
 {
     return false;
 }
-}   // namespace ns_BSPathingStreamWrite_DoWritePlayIdleResult
 
 // @f4 0x1424f9360
-namespace ns_BSPathingStreamSimpleBufferRead_GetType {
 extern int BSPathingStreamSimpleBufferRead_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -75,7 +62,6 @@ int BSPathingStreamSimpleBufferRead_GetType()
     }
     return BSPathingStreamSimpleBufferRead_GetClassType_icrc;
 }
-}   // namespace ns_BSPathingStreamSimpleBufferRead_GetType
 
 // @f4 0x1424f93a0
 namespace ns_BSPathingStreamSimpleBufferRead_DoRead_bool {
@@ -457,27 +443,22 @@ bool BSPathingStreamSimpleBufferRead_DoRead_BSFixedString(PathingStreamSimpleBuf
 }   // namespace ns_BSPathingStreamSimpleBufferRead_DoRead_BSFixedString
 
 // @f4 0x1424f9670
-namespace ns_BSPathingStreamSimpleBufferRead_GetStaticDataVersionNumber {
 class BSPathingStreamSimpleBufferRead;
 
 int BSPathingStreamSimpleBufferRead_GetStaticDataVersionNumber(const BSPathingStreamSimpleBufferRead*)
 {
     return 0;
 }
-}   // namespace ns_BSPathingStreamSimpleBufferRead_GetStaticDataVersionNumber
 
 // @f4 0x1424f9680
-namespace ns_BSPathingStreamSimpleBufferRead_GetDynamicDataVersionNumber {
 class BSPathingStreamSimpleBufferRead;
 
 int BSPathingStreamSimpleBufferRead_GetDynamicDataVersionNumber(const BSPathingStreamSimpleBufferRead*)
 {
     return 0;
 }
-}   // namespace ns_BSPathingStreamSimpleBufferRead_GetDynamicDataVersionNumber
 
 // @f4 0x1424f9690
-namespace ns_BSPathingStreamSimpleBufferWrite_GetType {
 extern int BSPathingStreamSimpleBufferWrite_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -489,7 +470,6 @@ int BSPathingStreamSimpleBufferWrite_GetType()
     }
     return BSPathingStreamSimpleBufferWrite_GetClassType_icrc;
 }
-}   // namespace ns_BSPathingStreamSimpleBufferWrite_GetType
 
 // @f4 0x1424f96d0
 namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_bool {
@@ -830,7 +810,6 @@ extern "C" bool BSPathingStreamSimpleBufferWrite_DoWrite_BSFixedString(Cls* self
 }   // namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_BSFixedString
 
 // @f4 0x1424f9cb0
-namespace ns_BSPathingStreamSimpleBufferRead_GetClassType {
 extern int BSPathingStreamSimpleBufferRead_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -842,10 +821,8 @@ int BSPathingStreamSimpleBufferRead_GetClassType()
     }
     return BSPathingStreamSimpleBufferRead_GetClassType_icrc;
 }
-}   // namespace ns_BSPathingStreamSimpleBufferRead_GetClassType
 
 // @f4 0x1424f9cf0
-namespace ns_BSPathingStreamSimpleBufferWrite_GetClassType {
 extern int BSPathingStreamSimpleBufferWrite_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -857,4 +834,3 @@ int BSPathingStreamSimpleBufferWrite_GetClassType()
     }
     return BSPathingStreamSimpleBufferWrite_GetClassType_icrc;
 }
-}   // namespace ns_BSPathingStreamSimpleBufferWrite_GetClassType

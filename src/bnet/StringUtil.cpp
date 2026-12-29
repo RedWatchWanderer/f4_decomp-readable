@@ -63,7 +63,6 @@ size_t Convert(wchar_t* dst, size_t size, const char* src, size_t count)
 }   // namespace ns_bnet_impl_StringUtil_CharToWChar
 
 // @f4 0x14259b740
-namespace ns_bnet_impl_StringUtil_CodePointLength_char {
 // Returns the length of the null-terminated string (0 for an empty one).
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* text)
 {
@@ -72,7 +71,6 @@ size_t bnet_impl_StringUtil_CodePointLength_char(const char* text)
     }
     return strlen(text);
 }
-}   // namespace ns_bnet_impl_StringUtil_CodePointLength_char
 
 // @f4 0x14259b760
 namespace ns_bnet_impl_StringUtil_CodePointLength_wchar_t {
@@ -109,7 +107,6 @@ int bnet_impl_StringUtil_Compare_char_uint64(const void* first, const void* seco
 }   // namespace ns_bnet_impl_StringUtil_Compare_char_uint64
 
 // @f4 0x14259b7a0
-namespace ns_bnet_impl_StringUtil_Compare_wchar_t {
 int __cdecl bnet_impl_implCompare_wchar_t(const wchar_t* left, const wchar_t* right);
 
 // src: reasoned tail-call wrapper for the wide-string comparison at 0x14259b5f0
@@ -117,7 +114,6 @@ int __cdecl CompareWideStringsThunk(const wchar_t* left, const wchar_t* right)
 {
     return bnet_impl_implCompare_wchar_t(left, right);
 }
-}   // namespace ns_bnet_impl_StringUtil_Compare_wchar_t
 
 // @f4 0x14259b7b0
 namespace ns_bnet_impl_StringUtil_Compare_wchar_t_uint64 {
@@ -185,13 +181,11 @@ uint64_t bnet_impl_StringUtil_Count(const uint8_t* str, uint8_t ch)
 }   // namespace ns_bnet_impl_StringUtil_Count
 
 // @f4 0x14259b860
-namespace ns_bnet_impl_StringUtil_FindChar_char {
 // src: reasoned - finds a signed-byte character in a null-terminated string.
 const char* FindSignedCharacter(const char* text, signed char character)
 {
     return strchr(text, character);
 }
-}   // namespace ns_bnet_impl_StringUtil_FindChar_char
 
 // @f4 0x14259b870
 namespace ns_bnet_impl_StringUtil_FindChar_wchar_t {
@@ -225,7 +219,6 @@ void bnet_impl_StringUtil_FindChar_wchar_t_2(void)
 }   // namespace ns_bnet_impl_StringUtil_FindChar_wchar_t_2
 
 // @f4 0x14259b8a0
-namespace ns_bnet_impl_StringUtil_FindString {
 extern void (*imp_strstr)(void);
 
 void bnet_impl_StringUtil_FindString(void)
@@ -233,7 +226,6 @@ void bnet_impl_StringUtil_FindString(void)
     imp_strstr();
     return;
 }
-}   // namespace ns_bnet_impl_StringUtil_FindString
 
 // @f4 0x14259b8b0
 namespace ns_bnet_impl_StringUtil_FindString_2 {
@@ -265,7 +257,6 @@ bool IsUrlUnreservedCharacter(char c)
 }   // namespace ns_bnet_impl_StringUtil_IsURLCompatible
 
 // @f4 0x14259b920
-namespace ns_bnet_impl_StringUtil_SafeCopy_char {
 void bnet_impl_StringUtil_SafeCopy_char(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     if (!(arg2 == 0)) {
@@ -281,7 +272,6 @@ void bnet_impl_StringUtil_SafeCopy_char(uint64_t arg1, uint64_t arg2, uint64_t a
     }
     return;
 }
-}   // namespace ns_bnet_impl_StringUtil_SafeCopy_char
 
 // @f4 0x14259b950
 namespace ns_bnet_impl_StringUtil_SafeCopy_wchar_t {
@@ -327,7 +317,6 @@ void bnet_impl_StringUtil_ToLower(char* text)
 }   // namespace ns_bnet_impl_StringUtil_ToLower_2
 
 // @f4 0x14259b9f0
-namespace ns_bnet_impl_StringUtil_ToLower_uint64 {
 extern "C" __declspec(dllimport) int __cdecl tolower(int c);
 
 extern "C" void bnet_impl_StringUtil_ToLower_uint64(char* str, uint64_t count)
@@ -344,7 +333,6 @@ extern "C" void bnet_impl_StringUtil_ToLower_uint64(char* str, uint64_t count)
         ++str;
     } while (--count);
 }
-}   // namespace ns_bnet_impl_StringUtil_ToLower_uint64
 
 // @f4 0x14259ba40
 namespace ns_bnet_impl_StringUtil_ToUpper {
@@ -397,7 +385,6 @@ size_t bnet_impl_StringUtil_WCharToChar(char* buffer, size_t bufferSize, const w
 }   // namespace ns_bnet_impl_StringUtil_WCharToChar
 
 // @f4 0x14259bb30
-namespace ns_bnet_impl_StringUtil_vsnprintf {
 extern "C" __declspec(dllimport) int __cdecl _vsnprintf(char* a_buffer, size_t a_count, const char* a_format, va_list a_args);
 
 // Formats into a fixed buffer and always terminates it (_vsnprintf leaves it unterminated when the text fills it).
@@ -407,7 +394,6 @@ void bnet_impl_StringUtil_vsnprintf(char* a_buffer, size_t a_size, const char* a
 	if (a_size && a_buffer)
 		a_buffer[a_size - 1] = 0;
 }
-}   // namespace ns_bnet_impl_StringUtil_vsnprintf
 
 // @f4 0x14259bb60
 namespace ns_bnet_impl_StringUtil_vsnwprintf {
@@ -525,7 +511,6 @@ extern "C" size_t bnet_impl_StringUtil_UTF16toUTF8_10_1(const char* const pSrc, 
 }   // namespace ns_bnet_impl_StringUtil_UTF16toUTF8_10_1
 
 // @f4 0x142631430
-namespace ns_bnet_impl_StringUtil_UTF16toUTF8_32_1 {
 // bnet::_impl::StringUtil::UTF16toUTF8<bnet::_impl::FixedString<128,1,1,StdAllocator<char> > >
 // src: PDB 1.10.155 0x142631430
 
@@ -574,7 +559,6 @@ extern "C" size_t bnet_impl_StringUtil_UTF16toUTF8_32_1(const char* const pSrc, 
 
     return (size_t)(pEnd - pSrc);
 }
-}   // namespace ns_bnet_impl_StringUtil_UTF16toUTF8_32_1
 
 // @f4 0x142634f90
 namespace ns_bnet_impl_StringUtil_UTF16toUTF8_128_1 {
@@ -733,7 +717,6 @@ extern "C" size_t bnet_impl_StringUtil_UTF16toUTF8_1100_1(const char* const pSrc
 }   // namespace ns_bnet_impl_StringUtil_UTF16toUTF8_1100_1
 
 // @f4 0x142663010
-namespace ns_bnet_impl_StringUtil_UTF16toUTF8_40_1 {
 // bnet::_impl::StringUtil::UTF16toUTF8<bnet::_impl::FixedString<128,1,1,StdAllocator<char> > >
 // src: PDB 1.10.155 0x142663010
 
@@ -782,7 +765,6 @@ extern "C" size_t bnet_impl_StringUtil_UTF16toUTF8_40_1(const char* const pSrc, 
 
     return (size_t)(pEnd - pSrc);
 }
-}   // namespace ns_bnet_impl_StringUtil_UTF16toUTF8_40_1
 
 // @f4 0x142663190
 namespace ns_bnet_impl_StringUtil_UTF16toUTF8_64_0 {
@@ -938,7 +920,6 @@ void bnet_impl_StringUtil_PercentEncode_4000_0(const char* str, DynFixedString* 
 }   // namespace ns_bnet_impl_StringUtil_PercentEncode_4000_0
 
 // @f4 0x142699bf0
-namespace ns_bnet_impl_StringUtil_UTF16toUTF8_96_1 {
 // bnet::_impl::StringUtil::UTF16toUTF8<bnet::_impl::FixedString<128,1,1,StdAllocator<char> > >
 // src: PDB 1.10.155 0x142699bf0
 
@@ -987,7 +968,6 @@ extern "C" size_t bnet_impl_StringUtil_UTF16toUTF8_96_1(const char* const pSrc, 
 
     return (size_t)(pEnd - pSrc);
 }
-}   // namespace ns_bnet_impl_StringUtil_UTF16toUTF8_96_1
 
 // @f4 0x1426a1ef0
 namespace ns_bnet_impl_StringUtil_UTF16toUTF8_256_1 {
@@ -1146,7 +1126,6 @@ extern "C" size_t bnet_impl_StringUtil_UTF16toUTF8_512_1_0(const char* const pSr
 }   // namespace ns_bnet_impl_StringUtil_UTF16toUTF8_512_1_0
 
 // @f4 0x1426a2370
-namespace ns_bnet_impl_StringUtil_UTF16toUTF8_33_1 {
 // bnet::_impl::StringUtil::UTF16toUTF8<bnet::_impl::FixedString<128,1,1,StdAllocator<char> > >
 // src: PDB 1.10.155 0x1426a2370
 
@@ -1195,7 +1174,6 @@ extern "C" size_t bnet_impl_StringUtil_UTF16toUTF8_33_1(const char* const pSrc, 
 
     return (size_t)(pEnd - pSrc);
 }
-}   // namespace ns_bnet_impl_StringUtil_UTF16toUTF8_33_1
 
 // @f4 0x1426a24f0
 namespace ns_bnet_impl_StringUtil_UTF16toUTF8_50_1 {
@@ -1354,7 +1332,6 @@ extern "C" size_t bnet_impl_StringUtil_UTF16toUTF8_14_1(const char* const pSrc, 
 }   // namespace ns_bnet_impl_StringUtil_UTF16toUTF8_14_1
 
 // @f4 0x1426b5400
-namespace ns_bnet_impl_StringUtil_HexEncode_500 {
 extern const char* bnet_impl_StringUtil_HEX_DIGITS; // "0123456789ABCDEF"
 
 void bnet_impl_detail_FixedString_Append_500_uint64(void* stream, const char* text, uint32_t length);
@@ -1365,7 +1342,6 @@ void bnet_impl_StringUtil_HexEncode_500(char value, void* stream)
     bnet_impl_detail_FixedString_Append_500_uint64(stream, bnet_impl_StringUtil_HEX_DIGITS + ((uint8_t)value >> 4), 1);
     bnet_impl_detail_FixedString_Append_500_uint64(stream, bnet_impl_StringUtil_HEX_DIGITS + (value & 0xF), 1);
 }
-}   // namespace ns_bnet_impl_StringUtil_HexEncode_500
 
 // @f4 0x1426b5460
 namespace ns_bnet_impl_StringUtil_PercentEncode_500 {
@@ -1505,7 +1481,6 @@ extern "C" size_t bnet_impl_StringUtil_UTF16toUTF8_80_1(const char* const pSrc, 
 }   // namespace ns_bnet_impl_StringUtil_UTF16toUTF8_80_1
 
 // @f4 0x1426ca8b0
-namespace ns_bnet_impl_StringUtil_UTF16toUTF8_200_1 {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
 // bnet::_impl::StringUtil::UTF16toUTF8<bnet::_impl::FixedString<128,1,1,StdAllocator<char> > >
@@ -1556,7 +1531,6 @@ extern "C" size_t bnet_impl_StringUtil_UTF16toUTF8_200_1(const char* const pSrc,
 
     return (size_t)(pEnd - pSrc);
 }
-}   // namespace ns_bnet_impl_StringUtil_UTF16toUTF8_200_1
 
 // @f4 0x1426ce670
 namespace ns_bnet_impl_StringUtil_UTF16toUTF8_37_1 {
@@ -1715,7 +1689,6 @@ extern "C" size_t bnet_impl_StringUtil_UTF16toUTF8_500_1(const char* const pSrc,
 }   // namespace ns_bnet_impl_StringUtil_UTF16toUTF8_500_1
 
 // @f4 0x1426d7f00
-namespace ns_bnet_impl_StringUtil_UTF16toUTF8_16_0 {
 // bnet::_impl::StringUtil::UTF16toUTF8<bnet::_impl::FixedString<128,1,1,StdAllocator<char> > >
 // src: PDB 1.10.155 0x1426d7f00
 
@@ -1764,7 +1737,6 @@ extern "C" size_t bnet_impl_StringUtil_UTF16toUTF8_16_0(const char* const pSrc, 
 
     return (size_t)(pEnd - pSrc);
 }
-}   // namespace ns_bnet_impl_StringUtil_UTF16toUTF8_16_0
 
 // @f4 0x1426d8080
 namespace ns_bnet_impl_StringUtil_UTF16toUTF8_1000_0 {

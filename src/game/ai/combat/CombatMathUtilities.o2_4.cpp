@@ -1685,7 +1685,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_6
 
 // @f4 0x1409ad430
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Capsule_6 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_6();
 
@@ -1694,7 +1693,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
     CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_6();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Capsule_6
 
 // @f4 0x1409ad440
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Cone_6 {
@@ -1733,7 +1731,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Point_6
 
 // @f4 0x1409ad470
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Sphere_6 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Box_Sphere_2();
 
@@ -1742,7 +1739,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
     CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Box_Sphere_2();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Box_Sphere_6
 
 // @f4 0x1409ad480
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_4 {
@@ -3307,7 +3303,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_6
 
 // @f4 0x1409ae2c0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Cone_6 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_6();
 
@@ -3316,7 +3311,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
     CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_6();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Cone_6
 
 // @f4 0x1409ae2d0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_HalfSpace_6 {
@@ -4732,7 +4726,6 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere_5
 
 // @f4 0x1409af030
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_AABB_6 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_6();
 
@@ -4741,7 +4734,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
     CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_6();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_AABB_6
 
 // @f4 0x1409af040
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Box_6 {
@@ -4780,7 +4772,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_6
 
 // @f4 0x1409af070
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_HalfSpace_6 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_6();
 
@@ -4789,7 +4780,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
     CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_6();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_HalfSpace_6
 
 // @f4 0x1409af080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Point_6 {
@@ -6132,7 +6122,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_AABB_6
 
 // @f4 0x1409afcf0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Box_6 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_6();
 
@@ -6141,7 +6130,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
     CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_6();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Box_6
 
 // @f4 0x1409afd00
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Capsule_6 {
@@ -6180,7 +6168,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_6
 
 // @f4 0x1409afd30
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Point_6 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_6();
 
@@ -6189,7 +6176,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
     CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_6();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Point_6
 
 // @f4 0x1409afd40
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Sphere_6 {
@@ -7432,7 +7418,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Box_6
 
 // @f4 0x1409b07e0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Capsule_6 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_6();
 
@@ -7441,7 +7426,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
     CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_6();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Capsule_6
 
 // @f4 0x1409b07f0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Cone_6 {
@@ -7480,7 +7464,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_6
 
 // @f4 0x1409b0820
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Sphere_6 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Point_Sphere_2();
 
@@ -7489,7 +7472,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
     CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Point_Sphere_2();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Sphere_6
 
 // @f4 0x1409b0830
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_4 {
@@ -9725,7 +9707,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Capsule_6
 
 // @f4 0x1409b1600
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Cone_6 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Cone_3();
 
@@ -9734,7 +9715,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
     CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Cone_3();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_Cone_6
 
 // @f4 0x1409b1610
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Sphere_HalfSpace_6 {
@@ -9816,7 +9796,6 @@ bool CheckIntersectionDispatcher<AABB, AABB>::CheckIntersection(const Shape& sha
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB
 
 // @f4 0x1409b1690
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_AABB_SweptShape();
 
@@ -9825,7 +9804,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Swep
     CombatMathUtilities_CheckIntersection_AABB_SweptShape();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape
 
 // @f4 0x1409b16a0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape_Box {
@@ -9864,7 +9842,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Swep
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape_Cone
 
 // @f4 0x1409b16d0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape_HalfSpace {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_AABB_SweptShape_HalfSpace();
 
@@ -9873,7 +9850,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Swep
     CombatMathUtilities_CheckIntersection_AABB_SweptShape_HalfSpace();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape_HalfSpace
 
 // @f4 0x1409b16e0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape_Point {
@@ -9912,7 +9888,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Swep
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape_2
 
 // @f4 0x1409b1710
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape_Box_2 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_AABB_SweptShape_Box_2();
 
@@ -9921,7 +9896,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Swep
     CombatMathUtilities_CheckIntersection_AABB_SweptShape_Box_2();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape_Box_2
 
 // @f4 0x1409b1720
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape_Capsule_2 {
@@ -9960,7 +9934,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Swep
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape_HalfSpace_2
 
 // @f4 0x1409b1750
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape_Point_2 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_AABB_SweptShape_Point_2();
 
@@ -9969,7 +9942,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Swep
     CombatMathUtilities_CheckIntersection_AABB_SweptShape_Point_2();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape_Point_2
 
 // @f4 0x1409b1760
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_SweptShape_Sphere_2 {
@@ -10008,7 +9980,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Caps
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Capsule
 
 // @f4 0x1409b1790
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Cone {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_AABB_Cone();
 
@@ -10017,7 +9988,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Cone
     CombatMathUtilities_CheckIntersection_AABB_Cone();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Cone
 
 // @f4 0x1409b17a0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_HalfSpace {
@@ -10056,7 +10026,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box(void)
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box
 
 // @f4 0x1409b1830
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape_AABB {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_Box_SweptShape_AABB();
 
@@ -10065,7 +10034,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Swept
     CombatMathUtilities_CheckIntersection_Box_SweptShape_AABB();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape_AABB
 
 // @f4 0x1409b1840
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape {
@@ -10104,7 +10072,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Swept
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape_Cone
 
 // @f4 0x1409b1870
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape_HalfSpace {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_Box_SweptShape_HalfSpace();
 
@@ -10113,7 +10080,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Swept
     CombatMathUtilities_CheckIntersection_Box_SweptShape_HalfSpace();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape_HalfSpace
 
 // @f4 0x1409b1880
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape_Point {
@@ -10152,7 +10118,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Swept
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape_AABB_2
 
 // @f4 0x1409b18b0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape_2 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_Box_SweptShape_2();
 
@@ -10161,7 +10126,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Swept
     CombatMathUtilities_CheckIntersection_Box_SweptShape_2();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape_2
 
 // @f4 0x1409b18c0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape_Capsule_2 {
@@ -10200,7 +10164,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Swept
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape_HalfSpace_2
 
 // @f4 0x1409b18f0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape_Point_2 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_Box_SweptShape_Point_2();
 
@@ -10209,7 +10172,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Swept
     CombatMathUtilities_CheckIntersection_Box_SweptShape_Point_2();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape_Point_2
 
 // @f4 0x1409b1900
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_SweptShape_Sphere_2 {
@@ -10248,7 +10210,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Capsu
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Capsule
 
 // @f4 0x1409b1930
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Cone {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_Box_Cone();
 
@@ -10257,7 +10218,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Cone(
     CombatMathUtilities_CheckIntersection_Box_Cone();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Cone
 
 // @f4 0x1409b1940
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_HalfSpace {
@@ -10296,7 +10256,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Spher
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Box_Sphere
 
 // @f4 0x1409b1990
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule {
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment(const float* first, const float* second);  // squared distance between the two segments
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
@@ -10305,7 +10264,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule(C
     float radius = capsuleFirst->radius + capsuleSecond->radius;
     return CombatMathUtilities_CalculateDistanceSquared_LineSegment(capsuleFirst->segment, capsuleSecond->segment) <= radius * radius;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule
 
 // @f4 0x1409b19d0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape_AABB {
@@ -10344,7 +10302,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_S
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape
 
 // @f4 0x1409b1a00
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape_Cone {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Cone();
 
@@ -10353,7 +10310,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_S
     CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Cone();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape_Cone
 
 // @f4 0x1409b1a10
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape_HalfSpace {
@@ -10392,7 +10348,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_S
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape_Sphere
 
 // @f4 0x1409b1a40
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape_AABB_2 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_AABB_2();
 
@@ -10401,7 +10356,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_S
     CombatMathUtilities_CheckIntersection_Capsule_SweptShape_AABB_2();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape_AABB_2
 
 // @f4 0x1409b1a50
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape_Box_2 {
@@ -10440,7 +10394,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_S
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape_Cone_2
 
 // @f4 0x1409b1a80
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape_HalfSpace_2 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_HalfSpace_2();
 
@@ -10449,7 +10402,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_S
     CombatMathUtilities_CheckIntersection_Capsule_SweptShape_HalfSpace_2();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape_HalfSpace_2
 
 // @f4 0x1409b1a90
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_SweptShape_Point_2 {
@@ -10488,7 +10440,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_A
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_AABB
 
 // @f4 0x1409b1ac0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_Box {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_Capsule_Box();
 
@@ -10497,7 +10448,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_B
     CombatMathUtilities_CheckIntersection_Capsule_Box();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_Box
 
 // @f4 0x1409b1ad0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_Cone {
@@ -10537,7 +10487,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_P
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_Point
 
 // @f4 0x1409b1b20
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_Sphere {
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). True when the capsule and the sphere overlap.
@@ -10546,7 +10495,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_S
     float radius = capsule->radius + sphere->radius;
     return CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(capsule->segment, sphere->center) <= radius * radius;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Capsule_Sphere
 
 // @f4 0x1409b1b60
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone {
@@ -10585,7 +10533,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Swep
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_SweptShape_Box
 
 // @f4 0x1409b1b90
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_SweptShape_Capsule {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_Cone_SweptShape_Capsule();
 
@@ -10594,7 +10541,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Swep
     CombatMathUtilities_CheckIntersection_Cone_SweptShape_Capsule();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_SweptShape_Capsule
 
 // @f4 0x1409b1ba0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_SweptShape {
@@ -10633,7 +10579,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Swep
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_SweptShape_Point
 
 // @f4 0x1409b1bd0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_SweptShape_Sphere {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_Cone_SweptShape_Sphere();
 
@@ -10642,7 +10587,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Swep
     CombatMathUtilities_CheckIntersection_Cone_SweptShape_Sphere();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_SweptShape_Sphere
 
 // @f4 0x1409b1be0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_SweptShape_AABB_2 {
@@ -10681,7 +10625,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Swep
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_SweptShape_Capsule_2
 
 // @f4 0x1409b1c10
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_SweptShape_2 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_Cone_SweptShape_2();
 
@@ -10690,7 +10633,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Swep
     CombatMathUtilities_CheckIntersection_Cone_SweptShape_2();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_SweptShape_2
 
 // @f4 0x1409b1c20
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_SweptShape_HalfSpace_2 {
@@ -10729,7 +10671,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Swep
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_SweptShape_Sphere_2
 
 // @f4 0x1409b1c50
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_AABB {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_Cone_AABB();
 
@@ -10738,7 +10679,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_AABB
     CombatMathUtilities_CheckIntersection_Cone_AABB();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_AABB
 
 // @f4 0x1409b1c60
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Box {
@@ -10777,7 +10717,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Half
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_HalfSpace
 
 // @f4 0x1409b1c90
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Point {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_Cone_Point();
 
@@ -10786,7 +10725,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Poin
     CombatMathUtilities_CheckIntersection_Cone_Point();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Point
 
 // @f4 0x1409b1ca0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Cone_Sphere {
@@ -10825,7 +10763,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape_AABB
 
 // @f4 0x1409b1cf0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape_Box {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Box();
 
@@ -10834,7 +10771,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
     CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Box();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape_Box
 
 // @f4 0x1409b1d00
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape_Capsule {
@@ -10873,7 +10809,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape
 
 // @f4 0x1409b1d30
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape_Point {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Point();
 
@@ -10882,7 +10817,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
     CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Point();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape_Point
 
 // @f4 0x1409b1d40
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape_Sphere {
@@ -10921,7 +10855,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape_Box_2
 
 // @f4 0x1409b1d70
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape_Capsule_2 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Capsule_2();
 
@@ -10930,7 +10863,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
     CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Capsule_2();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape_Capsule_2
 
 // @f4 0x1409b1d80
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape_Cone_2 {
@@ -10969,7 +10901,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape_Point_2
 
 // @f4 0x1409b1db0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape_Sphere_2 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_HalfSpace_SweptShape();
 
@@ -10978,7 +10909,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
     CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_HalfSpace_SweptShape();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_SweptShape_Sphere_2
 
 // @f4 0x1409b1dc0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_AABB {
@@ -11017,7 +10947,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_Capsule
 
 // @f4 0x1409b1df0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_Cone {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_HalfSpace_Cone();
 
@@ -11026,7 +10955,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
     CombatMathUtilities_CheckIntersection_HalfSpace_Cone();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_Cone
 
 // @f4 0x1409b1e70
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point {
@@ -11065,7 +10993,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Swe
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_SweptShape_Box
 
 // @f4 0x1409b1ea0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_SweptShape_Capsule {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_Point_SweptShape_Capsule();
 
@@ -11074,7 +11001,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Swe
     CombatMathUtilities_CheckIntersection_Point_SweptShape_Capsule();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_SweptShape_Capsule
 
 // @f4 0x1409b1eb0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_SweptShape_Cone {
@@ -11113,7 +11039,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Swe
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_SweptShape
 
 // @f4 0x1409b1ee0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_SweptShape_Sphere {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_Point_SweptShape_Sphere();
 
@@ -11122,7 +11047,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Swe
     CombatMathUtilities_CheckIntersection_Point_SweptShape_Sphere();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_SweptShape_Sphere
 
 // @f4 0x1409b1ef0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_SweptShape_AABB_2 {
@@ -11161,7 +11085,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Swe
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_SweptShape_Capsule_2
 
 // @f4 0x1409b1f20
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_SweptShape_Cone_2 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersection_Point_SweptShape_Cone_2();
 
@@ -11170,7 +11093,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Swe
     CombatMathUtilities_CheckIntersection_Point_SweptShape_Cone_2();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_SweptShape_Cone_2
 
 // @f4 0x1409b1f30
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_SweptShape_HalfSpace_2 {
@@ -11209,7 +11131,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Swe
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_SweptShape_Sphere_2
 
 // @f4 0x1409b1fa0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Box {
 // Same code as 0x141654f60 (matched). Original name unknown.
 
 void CombatMathUtilities_CheckIntersection_Box_Point(void*, void*);
@@ -11218,7 +11139,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Box
 {
     CombatMathUtilities_CheckIntersection_Box_Point(apArg2, apArg1);
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Box
 
 // @f4 0x1409b1fb0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_Capsule {
@@ -11351,7 +11271,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_Sw
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape_AABB
 
 // @f4 0x1409b20e0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape_Box {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Box();
 
@@ -11360,7 +11279,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_Sw
     CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Box();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape_Box
 
 // @f4 0x1409b20f0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape_Capsule {
@@ -11399,7 +11317,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_Sw
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape_HalfSpace
 
 // @f4 0x1409b2120
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape_Point {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Point();
 
@@ -11408,7 +11325,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_Sw
     CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Point();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape_Point
 
 // @f4 0x1409b2130
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape {
@@ -11447,7 +11363,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_Sw
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape_Box_2
 
 // @f4 0x1409b2160
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape_Capsule_2 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Capsule_2();
 
@@ -11456,7 +11371,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_Sw
     CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_Capsule_2();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape_Capsule_2
 
 // @f4 0x1409b2170
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape_Cone_2 {
@@ -11495,7 +11409,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_Sw
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape_Point_2
 
 // @f4 0x1409b21a0
-namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape_2 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_2();
 
@@ -11504,7 +11417,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_Sw
     CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_2();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_SweptShape_2
 
 // @f4 0x1409b21b0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_AABB {
@@ -11629,7 +11541,6 @@ bool CombatMathUtilities_CheckIntersection_Point_Capsule(PointShape* other, Caps
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Point_Capsule
 
 // @f4 0x1409b2470
-namespace ns_CombatMathUtilities_CheckIntersection_Sphere_AABB {
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
@@ -11638,7 +11549,6 @@ bool CombatMathUtilities_CheckIntersection_Sphere_AABB(SphereShape* sphere, cons
     float radius = sphere->radius;
     return CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(shape, sphere->center) <= radius * radius;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_Sphere_AABB
 
 // @f4 0x1409b24b0
 namespace ns_CombatMathUtilities_CheckIntersection_Sphere_Box {
@@ -11975,7 +11885,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatMathUtilities
 
 // @f4 0x142a72ae0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatMathUtilities {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -11983,7 +11892,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatMathUtilities
 
 // @f4 0x142a72af0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatMathUtilities {
@@ -12019,7 +11927,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatMathUtilities()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatMathUtilities
 
 // @f4 0x142a72b20
-namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_AABB {
 extern uint32_t uiShapeTypeCounter;
 extern uint32_t CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
 
@@ -12029,7 +11936,6 @@ void init_CombatMathUtilities_ShapeT_uiShapeType_AABB()
     CombatMathUtilities_ShapeT_uiShapeType_AABB_2 = value;
     uiShapeTypeCounter = value + 1;
 }
-}   // namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_AABB
 
 // @f4 0x142a72b40
 namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_Box {
@@ -12072,7 +11978,6 @@ int32_t init_CombatMathUtilities_ShapeT_uiShapeType_Cone()
 }   // namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_Cone
 
 // @f4 0x142a72ba0
-namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_HalfSpace {
 extern uint32_t uiShapeTypeCounter;
 extern uint32_t CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2;
 
@@ -12082,7 +11987,6 @@ void init_CombatMathUtilities_ShapeT_uiShapeType_HalfSpace()
     CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2 = value;
     uiShapeTypeCounter = value + 1;
 }
-}   // namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_HalfSpace
 
 // @f4 0x142a72bc0
 namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_Point {
@@ -12125,7 +12029,6 @@ void init_CombatMathUtilities_ShapeT_uiShapeType_AABB_2()
 }   // namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_AABB_2
 
 // @f4 0x142a72c20
-namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_Box_2 {
 extern uint32_t uiShapeTypeCounter;
 extern uint32_t CombatMathUtilities_ShapeT_uiShapeType_Box_2;
 
@@ -12135,7 +12038,6 @@ void init_CombatMathUtilities_ShapeT_uiShapeType_Box_2()
     CombatMathUtilities_ShapeT_uiShapeType_Box_2 = value;
     uiShapeTypeCounter = value + 1;
 }
-}   // namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_Box_2
 
 // @f4 0x142a72c40
 namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_Capsule_2 {
@@ -12177,7 +12079,6 @@ void init_CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2()
 }   // namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2
 
 // @f4 0x142a72ca0
-namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_Point_2 {
 extern uint32_t uiShapeTypeCounter;
 extern uint32_t CombatMathUtilities_ShapeT_uiShapeType_Point;
 
@@ -12187,7 +12088,6 @@ void init_CombatMathUtilities_ShapeT_uiShapeType_Point_2()
     CombatMathUtilities_ShapeT_uiShapeType_Point = value;
     uiShapeTypeCounter = value + 1;
 }
-}   // namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_Point_2
 
 // @f4 0x142a72cc0
 namespace ns_init_CombatMathUtilities_ShapeT_uiShapeType_Sphere_2 {
@@ -12229,7 +12129,6 @@ void init_CombatMathUtilities_ShapeT_CombatMathUtilities_Box_uiShapeType()
 }   // namespace ns_init_CombatMathUtilities_ShapeT_CombatMathUtilities_Box_uiShapeType
 
 // @f4 0x142a72d20
-namespace ns_init_CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType {
 extern uint32_t uiShapeTypeCounter;
 extern uint32_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 
@@ -12239,7 +12138,6 @@ void init_CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType()
     CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType = value;
     uiShapeTypeCounter = value + 1;
 }
-}   // namespace ns_init_CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType
 
 // @f4 0x142a72d40
 namespace ns_init_CombatMathUtilities_ShapeT_CombatMathUtilities_Cone_uiShapeType {
@@ -12281,7 +12179,6 @@ void init_CombatMathUtilities_ShapeT_CombatMathUtilities_Point_uiShapeType()
 }   // namespace ns_init_CombatMathUtilities_ShapeT_CombatMathUtilities_Point_uiShapeType
 
 // @f4 0x142a72da0
-namespace ns_init_CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType {
 extern uint32_t uiShapeTypeCounter;
 extern uint32_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 
@@ -12291,7 +12188,6 @@ void init_CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType()
     CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType = value;
     uiShapeTypeCounter = value + 1;
 }
-}   // namespace ns_init_CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType
 
 // @f4 0x142a72dc0
 namespace ns_init_DEG_15_CombatMathUtilities {
@@ -12329,7 +12225,6 @@ void init_DEG_360_CombatMathUtilities()
 }   // namespace ns_init_DEG_360_CombatMathUtilities
 
 // @f4 0x142a72e20
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatMathUtilities {
 extern unsigned char EmptyIdentifierSC_CombatMathUtilities[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -12337,7 +12232,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatMathUtilities()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatMathUtilities, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatMathUtilities
 
 // @f4 0x142a72e30
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatMathUtilities {
@@ -12374,7 +12268,6 @@ void init_Movement_Constants_fSmallAngleS_CombatMathUtilities()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatMathUtilities
 
 // @f4 0x142a72e90
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatMathUtilities {
 extern float DEG_1_CombatMathUtilities;
 extern float fSmallAngleSpeedS_CombatMathUtilities;
 
@@ -12382,7 +12275,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatMathUtilities()
 {
     fSmallAngleSpeedS_CombatMathUtilities = DEG_1_CombatMathUtilities;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatMathUtilities
 
 // @f4 0x142a72eb0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatMathUtilities {
@@ -12465,13 +12357,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatMathU
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatMathUtilities
 
 // @f4 0x142bc5c80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatMathUtilities {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatMathUtilities()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatMathUtilities
 
 // @f4 0x142bc5c90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatMathUtilities {

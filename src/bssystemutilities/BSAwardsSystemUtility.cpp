@@ -24,7 +24,6 @@ void BSAwardsSystemUtility_dtor(void* self)
 }   // namespace ns_BSAwardsSystemUtility_dtor
 
 // @f4 0x14292d200
-namespace ns_BSAwardsSystemUtility_ctor {
 extern const char BSAwardsSystemUtility_vftable[];
 
 DispatchObject* BSAwardsSystemUtility_ctor(DispatchObject* self)
@@ -32,7 +31,6 @@ DispatchObject* BSAwardsSystemUtility_ctor(DispatchObject* self)
     self->dispatch = BSAwardsSystemUtility_vftable;
     return self;
 }
-}   // namespace ns_BSAwardsSystemUtility_ctor
 
 // @f4 0x14292d220
 namespace ns_BSAwardsSystemUtility_DoInitialize {

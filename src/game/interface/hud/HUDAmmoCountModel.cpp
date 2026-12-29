@@ -94,7 +94,6 @@ uint32_t HUDAmmoCountModel_lambda_8b77dad9_operator_call(VisitedItem* const& ite
 }   // namespace ns_HUDAmmoCountModel_lambda_8b77dad9_operator_call
 
 // @f4 0x140a19f10
-namespace ns_HUDAmmoCountModel_lambda_ad5103b6_operator_call {
 class VisitedItem;
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // handles one item
@@ -105,7 +104,6 @@ uint32_t HUDAmmoCountModel_lambda_ad5103b6_operator_call(VisitedItem* const& ite
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(item);
     return 1;
 }
-}   // namespace ns_HUDAmmoCountModel_lambda_ad5103b6_operator_call
 
 // @f4 0x140a19fe0
 namespace ns_HUDAmmoCountModel_lambda_5630a0e0_operator_call {
@@ -316,7 +314,6 @@ bool HUDAmmoCountModel_lambda_0e1b2de9_operator_call(void* context, ManagedObjec
 }   // namespace ns_HUDAmmoCountModel_lambda_0e1b2de9_operator_call
 
 // @f4 0x140a1a240
-namespace ns_HUDAmmoCountModel_lambda_0e1b2de9_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -333,7 +330,6 @@ bool HUDAmmoCountModel_lambda_0e1b2de9_helper_func_cdecl(ManagedObject* const& o
     }
     return true;
 }
-}   // namespace ns_HUDAmmoCountModel_lambda_0e1b2de9_helper_func_cdecl
 
 // @f4 0x140a1a2c0
 namespace ns_HUDAmmoCountModel_lambda_c2ccc60a_operator_call {
@@ -650,7 +646,6 @@ bool ConditionalClearValue_BSTValueEventSource_PlayerAmmoCountEvent(LockedReadyO
 }   // namespace ns_ConditionalClearValue_BSTValueEventSource_PlayerAmmoCountEvent
 
 // @f4 0x140a1a610
-namespace ns_ConditionalSetValue_BSTValueEventSource_PlayerAmmoCountEvent {
 void BSTValueEventSource_PlayerAmmoCountEvent_SetValue(void* first, void* second, uint32_t mode);  // the mode-0 step
 bool BSTValueEventSource_PlayerAmmoCountEvent_SetValueIfDifferent(void* first, void* second, uint32_t mode);  // every other mode
 
@@ -663,7 +658,6 @@ bool ConditionalSetValue_BSTValueEventSource_PlayerAmmoCountEvent(void* first, v
     }
     return BSTValueEventSource_PlayerAmmoCountEvent_SetValueIfDifferent(first, second, mode);
 }
-}   // namespace ns_ConditionalSetValue_BSTValueEventSource_PlayerAmmoCountEvent
 
 // @f4 0x140a1a630
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_2c0bdafe {
@@ -1518,7 +1512,6 @@ void init_DEG_1_HUDAmmoCountModel()
 }   // namespace ns_init_DEG_1_HUDAmmoCountModel
 
 // @f4 0x142a786d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDAmmoCountModel {
 extern unsigned char EmptyIdentifierSC_HUDAmmoCountModel[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1526,7 +1519,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDAmmoCountModel()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDAmmoCountModel, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDAmmoCountModel
 
 // @f4 0x142a786e0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDAmmoCountModel {
@@ -1563,7 +1555,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_HUDAmmoCountModel
 
 // @f4 0x142a78740
-namespace ns_init_Movement_Constants_fSmallAngleS_HUDAmmoCountModel {
 extern float DEG_1_HUDAmmoCountModel;
 extern float fSmallAngleS_HUDAmmoCountModel;
 
@@ -1571,7 +1562,6 @@ void init_Movement_Constants_fSmallAngleS_HUDAmmoCountModel()
 {
     fSmallAngleS_HUDAmmoCountModel = DEG_1_HUDAmmoCountModel;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_HUDAmmoCountModel
 
 // @f4 0x142a78760
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDAmmoCountModel {
@@ -1615,7 +1605,6 @@ void init_bhkConvert_vHk2BSScaleSC_HUDAmmoCountModel()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDAmmoCountModel
 
 // @f4 0x142bc80f0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDAmmoCountModel {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1630,4 +1619,3 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDAmmoCountModel

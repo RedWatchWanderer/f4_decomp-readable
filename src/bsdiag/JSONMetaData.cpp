@@ -484,7 +484,6 @@ void* BGSJSONUtil_Deprecate(void* pTable)
 }   // namespace ns_BGSJSONUtil_Deprecate
 
 // @f4 0x14296f4e0
-namespace ns_BGSJSONUtil_DisplayOnly {
 extern "C" void* Json_Value_ctor_bool(void* self, uint8_t flag);
 extern "C" void* Json_Value_operator_index_char_jsoncpp(void* self, void* arg);
 extern "C" void* Json_Value_operator_assign(void* self, void* arg);
@@ -498,7 +497,6 @@ extern "C" void* BGSJSONUtil_DisplayOnly(void* self)
     Json_Value_operator_assign(a, tmp);
     return self;
 }
-}   // namespace ns_BGSJSONUtil_DisplayOnly
 
 // @f4 0x14296f530
 namespace ns_BGSJSONUtil_DisplayInHex {
@@ -819,7 +817,6 @@ void* BGSJSONUtil_AddSpinnerData(void* apArg1, float apArg2, float apArg3, float
 }   // namespace ns_BGSJSONUtil_AddSpinnerData
 
 // @f4 0x14296fcf0
-namespace ns_BGSJSONUtil_CreateEnumeratedType {
 extern uint64_t BGSJSONUtil_TYPE_JSON_NAME;
 extern uint64_t BGSJSONUtil_ENUMERATION_JSON_NAME;
 extern uint64_t BGSJSONUtil_TYPE_ENUMERATION_JSON_VALUE;
@@ -862,7 +859,6 @@ uint64_t BGSJSONUtil_CreateEnumeratedType(uint64_t arParent,uint64_t *appValues,
   Json_Value_dtor((uint64_t)(value4));
   return arParent;
 }
-}   // namespace ns_BGSJSONUtil_CreateEnumeratedType
 
 // @f4 0x14296fe00
 namespace ns_BGSJSONUtil_GetGroupName {
@@ -1777,7 +1773,6 @@ bool BSTBTreePolicy_Search_Json(BTreeSearchNode const * apNode, TESObjectREFR * 
 }   // namespace ns_BSTBTreePolicy_Search_Json
 
 // @f4 0x142970f50
-namespace ns_BSTBTreePolicy_SetAtImpl_Json_Value_NoOpFunctor {
 struct Arg;
 void BSTBTreePolicy_InsertEntryAtRoot_Json(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
 
@@ -1786,7 +1781,6 @@ void BSTBTreePolicy_SetAtImpl_Json_Value_NoOpFunctor(Arg* a, Arg* b, Arg* c, Arg
 {
     BSTBTreePolicy_InsertEntryAtRoot_Json(a, b, c, d, false);
 }
-}   // namespace ns_BSTBTreePolicy_SetAtImpl_Json_Value_NoOpFunctor
 
 // @f4 0x142970f70
 namespace ns_BSTBTree_ctor_Json {
@@ -2044,7 +2038,6 @@ void BSTBTreePolicy_MoveToNode_Json(uint64_t* dest, uint32_t destIndex, const ui
 }   // namespace ns_BSTBTreePolicy_MoveToNode_Json
 
 // @f4 0x142971450
-namespace ns_BSTBTreePolicy_NewNode_Json {
 extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
 void* BSTBTreePolicy_NewNode_Json(void* pool)
@@ -2061,7 +2054,6 @@ void* BSTBTreePolicy_NewNode_Json(void* pool)
     *reinterpret_cast<uint32_t*>(node + 0x68) = 0;
     return node;
 }
-}   // namespace ns_BSTBTreePolicy_NewNode_Json
 
 // @f4 0x1429714b0
 namespace ns_BSTBTreePolicy_QContainsKeyImpl_Json {

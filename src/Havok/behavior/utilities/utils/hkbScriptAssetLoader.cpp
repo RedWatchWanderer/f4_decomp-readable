@@ -225,7 +225,6 @@ template class hkStringMap<hkbScriptAssetLoader::ScriptEntry *, hkContainerHeapA
 }   // namespace ns_hkStringMap_ctor_hkbScriptAssetLoader
 
 // @f4 0x141a5e020
-namespace ns_hkStorageStringMap_dtor_hkbScriptAssetLoader {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void*);
 void hkStorageStringMap_clear_hkbScriptAssetLoader(void*);
 
@@ -234,7 +233,6 @@ void hkStorageStringMap_dtor_hkbScriptAssetLoader(void* apArg1)
     hkStorageStringMap_clear_hkbScriptAssetLoader(apArg1);
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(apArg1);
 }
-}   // namespace ns_hkStorageStringMap_dtor_hkbScriptAssetLoader
 
 // @f4 0x141a5e050
 namespace ns_hkbScriptAssetLoader_ScriptEntry_dtor {
@@ -312,7 +310,6 @@ void hkbScriptAssetLoader_ScriptEntry_operator_delete(int64_t argument1)
 }   // namespace ns_hkbScriptAssetLoader_ScriptEntry_operator_delete
 
 // @f4 0x141a5e120
-namespace ns_hkbScriptAssetLoader_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -326,7 +323,6 @@ void hkbScriptAssetLoader_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbScriptAssetLoader_operator_delete
 
 // @f4 0x141a5e170
 namespace ns_hkbScriptAssetLoader_ScriptEntry_scalar_deleting_dtor {
@@ -596,7 +592,6 @@ const char* hkStorageStringMap_insert_hkbScriptAssetLoader(StorageStringMap* sel
 }   // namespace ns_hkStorageStringMap_insert_hkbScriptAssetLoader
 
 // @f4 0x141a5e420
-namespace ns_hkStringMap_isValid_hkbScriptAssetLoader {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
 void* hkStringMap_isValid_hkbScriptAssetLoader(void* apArg1, void* apArg2)
@@ -604,4 +599,3 @@ void* hkStringMap_isValid_hkbScriptAssetLoader(void* apArg1, void* apArg2)
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_hkStringMap_isValid_hkbScriptAssetLoader

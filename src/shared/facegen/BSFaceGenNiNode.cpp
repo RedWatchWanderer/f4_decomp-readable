@@ -1196,7 +1196,6 @@ BSContainer::ForEachResult BoneLambda::BSFaceGenNiNode_lambda_2e2ed5c7_operator_
 }   // namespace ns_BSFaceGenNiNode_lambda_2e2ed5c7_operator_call
 
 // @f4 0x140686480
-namespace ns_BSFaceGenNiNode_lambda_1d0133c6_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_TRI;
 void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* queue, uint64_t value, uint32_t key);
 
@@ -1207,7 +1206,6 @@ bool BSFaceGenNiNode_lambda_1d0133c6_operator_call(uint32_t* key, uint64_t* valu
     }
     return false;
 }
-}   // namespace ns_BSFaceGenNiNode_lambda_1d0133c6_operator_call
 
 // @f4 0x140686510
 namespace ns_BSFaceGenNiNode_lambda_3d331878_operator_call {
@@ -1674,7 +1672,6 @@ template BSVisitControl TraverseScenegraphGeometries<DoClearMorphingData>(NiAVOb
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_DoClearMorphingData
 
 // @f4 0x140686a90
-namespace ns_BSTDefaultScrapScatterTable_BSFixedString_NiAVObject_ctor {
 void BSTScatterTableBase_ctor_BSFixedString_NiAVObject(void* apThis);
 
 void* BSTDefaultScrapScatterTable_BSFixedString_NiAVObject_ctor(void* apThis)
@@ -1682,7 +1679,6 @@ void* BSTDefaultScrapScatterTable_BSFixedString_NiAVObject_ctor(void* apThis)
 	BSTScatterTableBase_ctor_BSFixedString_NiAVObject(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTDefaultScrapScatterTable_BSFixedString_NiAVObject_ctor
 
 // @f4 0x140686ab0
 namespace ns_BSTHashMapBase_ctor_BSFixedString_NiAVObject {
@@ -1776,7 +1772,6 @@ ScrapTable::ScrapTable(uint32_t initialSize)
 }   // namespace ns_BSTScatterTableBase_ctor_BSFixedString_NiAVObject
 
 // @f4 0x140686bc0
-namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_NiAVObject_ctor {
 void BSFixedString_ctor_2(void*, void*, void*);
 
 void* BSTScatterTableDefaultKVStorage_BSFixedString_NiAVObject_ctor(void* apArg1, void* apArg2, void* apArg3)
@@ -1785,7 +1780,6 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_NiAVObject_ctor(void* apArg1
     *(void**)((uint8_t*)apArg1 + 8) = *(void**)(apArg3);
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_NiAVObject_ctor
 
 // @f4 0x140686bf0
 namespace ns_BSTScatterTableEntry_ctor_NiAVObject {
@@ -1829,7 +1823,6 @@ void* BSTScatterTableScrapAllocator_ctor_BSFixedString_NiAVObject(void* apArg1)
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_BSFixedString_NiAVObject
 
 // @f4 0x140686cc0
-namespace ns_BSTScrapHashMap_BSFixedString_NiAVObject_ctor {
 void BSTScatterTableBase_ctor_BSFixedString_NiAVObject(void*);
 
 void* BSTScrapHashMap_BSFixedString_NiAVObject_ctor(void* apArg1)
@@ -1838,7 +1831,6 @@ void* BSTScrapHashMap_BSFixedString_NiAVObject_ctor(void* apArg1)
     BSTScatterTableBase_ctor_BSFixedString_NiAVObject(ptr);
     return apArg1;
 }
-}   // namespace ns_BSTScrapHashMap_BSFixedString_NiAVObject_ctor
 
 // @f4 0x140686d70
 namespace ns_BSTScatterTableBase_dtor_NiAVObject_BSTScatterTableScrapAllocator {
@@ -1985,7 +1977,6 @@ int DoClearMorphingData_operator_call(void* apArg1, void* apArg2)
 }   // namespace ns_DoClearMorphingData_operator_call
 
 // @f4 0x140686f50
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_NiAVObject {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -2006,7 +1997,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_NiAVObject(void* a
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_NiAVObject
 
 // @f4 0x140686fb0
 namespace ns_BSFaceGenNiNode_scalar_deleting_dtor {
@@ -2032,7 +2022,6 @@ void* BSFaceGenNiNode_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BSFaceGenNiNode_scalar_deleting_dtor
 
 // @f4 0x140687040
-namespace ns_BSTScatterTableKernel_ConstructEntry_NiAVObject_BSTScatterTableScrapAllocator {
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
@@ -2044,7 +2033,6 @@ void BSTScatterTableKernel_ConstructEntry_NiAVObject_BSTScatterTableScrapAllocat
     target->unk08 = *link;
     target->unk10 = payload;
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_NiAVObject_BSTScatterTableScrapAllocator
 
 // @f4 0x1406870c0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2 {
@@ -2271,7 +2259,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFi
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode
 
 // @f4 0x140687310
-namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -2282,7 +2269,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFi
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2
 
 // @f4 0x140687330
 namespace ns_BSTScatterTableKernel_HashToIndex_NiAVObject_BSTScatterTableScrapAllocator {
@@ -2319,12 +2305,10 @@ void BSTScatterTableKernel_InitializeTable_NiAVObject_BSTScatterTableScrapAlloca
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_NiAVObject_BSTScatterTableScrapAllocator
 
 // @f4 0x140687360
-namespace ns_BSTScatterTableKernel_NoOpFunctor_NiAVObject_BSTScatterTableScrapAllocator {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_NiAVObject_BSTScatterTableScrapAllocator()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiAVObject_BSTScatterTableScrapAllocator
 
 // @f4 0x140687370
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_NiAVObject_QKey {
@@ -2333,10 +2317,8 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_NiAVObject_QKey(void* self) 
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_NiAVObject_QKey
 
 // @f4 0x140687380
-namespace ns_BSTScatterTableEntry_QKey_BSFixedString_NiAVObject {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BSFixedString_NiAVObject(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_BSFixedString_NiAVObject
 
 // @f4 0x140687390
 namespace ns_BSFaceGenManager_QLodDistance {
@@ -2349,14 +2331,12 @@ float BSFaceGenManager_QLodDistance()
 }   // namespace ns_BSFaceGenManager_QLodDistance
 
 // @f4 0x1406873a0
-namespace ns_BSFaceGenManager_QTalkingLodDistance {
 extern float BSFaceGenManager_fTalkingDistance_uValue_str;
 
 float BSFaceGenManager_QTalkingLodDistance()
 {
     return BSFaceGenManager_fTalkingDistance_uValue_str;
 }
-}   // namespace ns_BSFaceGenManager_QTalkingLodDistance
 
 // @f4 0x1406873b0
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_NiAVObject_BSTScatterTableScrapAllocator {
@@ -2457,7 +2437,6 @@ void Cls::BSTScatterTableBase_Rehash_NiAVObject_BSTScatterTableScrapAllocator()
 }   // namespace ns_BSTScatterTableBase_Rehash_NiAVObject_BSTScatterTableScrapAllocator
 
 // @f4 0x140687510
-namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2 {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTScatterTableScrapAllocator(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -2492,7 +2471,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2
 
 // @f4 0x140687660
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2 {
@@ -2512,7 +2490,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiAVObjec
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode_2
 
 // @f4 0x142a541e0
-namespace ns_init_BSFaceGenNiNode_ms_RTTI {
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t BSFaceGenNiNode_ms_RTTI;
@@ -2524,4 +2501,3 @@ void RegisterType_BSFaceGenNiNode()
 {
     NiRTTI_ctor(&BSFaceGenNiNode_ms_RTTI, "BSFaceGenNiNode", &NiNode_ms_RTTI);
 }
-}   // namespace ns_init_BSFaceGenNiNode_ms_RTTI

@@ -4,17 +4,14 @@
 #include <stdint.h>
 
 // @f4 0x141de7680
-namespace ns_hkpParametricCurve_staticClass {
 extern unsigned char hkpParametricCurveClass[];
 
 void* hkpParametricCurve_staticClass()
 {
     return hkpParametricCurveClass;
 }
-}   // namespace ns_hkpParametricCurve_staticClass
 
 // @f4 0x142affc20
-namespace ns_init_hkpParametricCurveClass {
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkpParametricCurveClass[];
 
@@ -24,4 +21,3 @@ void init_hkpParametricCurveClass()
 {
     hkClass_ctor(hkpParametricCurveClass, "hkpParametricCurve", hkReferencedObjectClass_2, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpParametricCurveClass

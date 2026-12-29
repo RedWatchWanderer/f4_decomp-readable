@@ -64,7 +64,6 @@ bool DefaultWriteSetting()
 }   // namespace ns_DefaultWriteSetting
 
 // @f4 0x140254d60
-namespace ns_DefaultReadSetting {
 // src: PC_PDB_2019 0x140254d60
 extern "C" bool TESFile_NextChunk(void* file);            // TESFile::NextChunk
 extern "C" int  TESFile_GetTESChunk(void* file);            // TESFile::GetTESChunk
@@ -114,7 +113,6 @@ bool DefaultReadSetting(TESFile* apFile, Setting& arSetting)
     }
     return result;
 }
-}   // namespace ns_DefaultReadSetting
 
 // @f4 0x140254ea0
 namespace ns_XGameSetting_lambda_d778b045_operator_call {
@@ -133,7 +131,6 @@ bool XGameSetting_lambda_d778b045_operator_call(const uint32_t& key, void* const
 }   // namespace ns_XGameSetting_lambda_d778b045_operator_call
 
 // @f4 0x140254f30
-namespace ns_XGameSetting_lambda_4a016c36_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -142,7 +139,6 @@ bool XGameSetting_lambda_4a016c36_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_XGameSetting_lambda_4a016c36_operator_call
 
 // @f4 0x140254f50
 namespace ns_XGameSetting_lambda_4a016c36_helper_func_cdecl {
@@ -207,14 +203,12 @@ unsigned char SettingCollectionMap_Setting_Get(Object* apThis, unsigned __int64 
 }   // namespace ns_SettingCollectionMap_Setting_Get
 
 // @f4 0x1429bd150
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_XGameSetting {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_XGameSetting;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_XGameSetting(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_XGameSetting);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_XGameSetting
 
 // @f4 0x142b60b80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_XGameSetting {

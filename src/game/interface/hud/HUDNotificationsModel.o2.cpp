@@ -3854,7 +3854,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDNotificationsModel()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDNotificationsModel
 
 // @f4 0x142bca300
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDNotificationsModel {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -3869,7 +3868,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDNotificationsModel
 
 // @f4 0x142bca360
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDNotificationsModel {

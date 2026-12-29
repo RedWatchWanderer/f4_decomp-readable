@@ -708,7 +708,6 @@ void hknpClosestPointFuncs_compoundVsShape_InternalhknpExternMeshShapeInternalsR
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_InternalhknpExternMeshShapeInternalsRefl
 
 // @f4 0x141e0d730
-namespace ns_hknpClosestPointFuncs_compoundVsCompound_InternalhknpExternMeshShapeInternalsRefl {
 void hknpClosestPointFuncs_getClosestPointsFlipped_InternalhknpExternMeshShapeInternalsRefl(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_InternalhknpExternMeshShapeInternalsRefl(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -719,7 +718,6 @@ void hknpClosestPointFuncs_compoundVsCompound_InternalhknpExternMeshShapeInterna
     else
         hknpClosestPointFuncs_compoundVsShape_InternalhknpExternMeshShapeInternalsRefl(object, source, count, context, value, index, flags, mode, data);
 }
-}   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_InternalhknpExternMeshShapeInternalsRefl
 
 // @f4 0x141e0d7a0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -1519,7 +1517,6 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_InternalhknpExternMeshShapeIn
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_InternalhknpExternMeshShapeInternalsRefl
 
 // @f4 0x142b136b0
-namespace ns_init_hknpExternMeshShapeDataClass {
 extern unsigned char hknpExternMeshShapeDataClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpExternMeshShapeDataClass[];
@@ -1530,10 +1527,8 @@ void init_hknpExternMeshShapeDataClass()
 {
     hkClass_ctor(hknpExternMeshShapeDataClass, "hknpExternMeshShapeData", hkReferencedObjectClass_2, 96, 0, 0, 0, 0, hknpExternMeshShapeDataClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpExternMeshShapeDataClass
 
 // @f4 0x142b13720
-namespace ns_init_hknpExternMeshShapeDataTypeInfo {
 extern const char* hknpExternMeshShapeDataTypeInfo;
 extern const char* hknpExternMeshShapeDataTypeInfo_m_scopedName;
 extern void* hknpExternMeshShapeDataTypeInfo_m_finishLoadedObjectFunction;
@@ -1554,4 +1549,3 @@ void init_hknpExternMeshShapeDataTypeInfo()
 	hknpExternMeshShapeDataTypeInfo_m_vtable = pType;
 	hknpExternMeshShapeDataTypeInfo_m_size = 0x60;
 }
-}   // namespace ns_init_hknpExternMeshShapeDataTypeInfo

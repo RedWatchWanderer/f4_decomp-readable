@@ -1110,7 +1110,6 @@ uint32_t BSTextureArray_lambda_8b65be40_operator_call(Params* params, Slot* valu
 }   // namespace ns_BSTextureArray_lambda_8b65be40_operator_call
 
 // @f4 0x141ce71b0
-namespace ns_BSTextureArray_lambda_aeb65394_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -1129,7 +1128,6 @@ bool BSTextureArray_lambda_aeb65394_operator_call(HandleOwner* owner, void** han
     }
     return false;
 }
-}   // namespace ns_BSTextureArray_lambda_aeb65394_operator_call
 
 // @f4 0x141ce7240
 namespace ns_BSTextureArray_lambda_68aa4901_operator_call {
@@ -1502,7 +1500,6 @@ unsigned int ArrayPartitionRecursive(BSTArray<unsigned int, BSTArrayHeapAllocato
 }   // namespace ns_ArrayPartitionRecursive_lambda_b179ea54
 
 // @f4 0x141ce7770
-namespace ns_ArrayQuickSortRecursive_lambda_b179ea54 {
 unsigned int ArrayPartitionRecursive_lambda_b179ea54(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_lambda_b179ea54(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -1518,7 +1515,6 @@ void ArrayQuickSortRecursive_lambda_b179ea54(SortedRange* range, void* items, un
         low = split + 1;
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_lambda_b179ea54
 
 // @f4 0x141ce7860
 namespace ns_QuickSort_unsigned_int_lambda_b179ea54_BSTArrayHeapAllocator {
@@ -1815,7 +1811,6 @@ BSTextureArray::MasterTexture::MasterTexture(const Info &arInfo,
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x141ce83a0
-namespace ns_BSTextureArray_PagerType_ctor {
 void BSBTreeFile_MemoryPager_ctor(void*, int, int);
 
 void* BSTextureArray_PagerType_ctor(void* apArg1)
@@ -1823,7 +1818,6 @@ void* BSTextureArray_PagerType_ctor(void* apArg1)
     BSBTreeFile_MemoryPager_ctor(apArg1, 0, 0x800);
     return apArg1;
 }
-}   // namespace ns_BSTextureArray_PagerType_ctor
 
 // @f4 0x141ce8440
 namespace ns_BSScrapArray_BSTextureArray_MasterTexture_dtor {
@@ -2200,7 +2194,6 @@ void* BSTextureArray_MasterTexture_scalar_deleting_dtor(void* apArg1, int apArg2
 }   // namespace ns_BSTextureArray_MasterTexture_scalar_deleting_dtor
 
 // @f4 0x141ce8c90
-namespace ns_BSTextureArray_MasterTextureDB_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -2220,7 +2213,6 @@ void* BSTextureArray_MasterTextureDB_scalar_deleting_dtor(void* apArg1, int apAr
     }
     return apArg1;
 }
-}   // namespace ns_BSTextureArray_MasterTextureDB_scalar_deleting_dtor
 
 // @f4 0x141ce8cf0
 namespace ns_BSTextureArray_StaticTexture_scalar_deleting_dtor {
@@ -5986,7 +5978,6 @@ uint32_t BSTextureArray::MasterTexture::GetVirtualIndex(const BSResource::ID& ar
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x141cec5d0
-namespace ns_BSTSingletonSDM_InitSDM_BSTextureArray {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTextureArray[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureArray;
 void* BSTextureArray_MasterTextureDB_ctor(void*);
@@ -5998,7 +5989,6 @@ void BSTSingletonSDM_InitSDM_BSTextureArray()
         BSTSingletonSDMBase_pinstanceS_BSTextureArray = BSTextureArray_MasterTextureDB_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTextureArray);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSTextureArray
 
 // @f4 0x141cec600
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTextureArray {
@@ -6734,7 +6724,6 @@ void SlotTable::BSBTreeFile_PageBasics_BSResource_ID_2048_MoveLeft(uint32_t to, 
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_2048_MoveLeft
 
 // @f4 0x141ced060
-namespace ns_BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveLeft {
 // Moves a run of 16-byte entries and their parallel 8-byte values.  src: reasoned name
 void BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveLeft(void* self, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
 {
@@ -6751,7 +6740,6 @@ void BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveLeft(void* self, uint32
     memmove_s((char*)self + 0x548 + (size_t)destIndex * 8, size8,
               (char*)self + 0x548 + (size_t)srcIndex * 8, size8);
 }
-}   // namespace ns_BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveLeft
 
 // @f4 0x141ced180
 namespace ns_BSBTreeFile_PageBasics_BSResource_ID_2048_MoveRight {
@@ -9358,7 +9346,6 @@ bool BSBTreeFile_PageBasics_BSTextureArray_Info_2048_TryOverflowRight(TreePage *
 }   // namespace ns_BSBTreeFile_PageBasics_BSTextureArray_Info_2048_TryOverflowRight
 
 // @f4 0x141cef390
-namespace ns_BSBTreeFile_PGFSEDL_TryRemoveAt_MasterTextureDB {
 bool BSBTreeFile_PGFSEDL_TryRemoveAt(uint8_t *apNode,uint8_t *arPrev,uint32_t auiPos,uint32_t *aruiUnderflow)
 {
     uint32_t v1;
@@ -9385,7 +9372,6 @@ bool BSBTreeFile_PGFSEDL_TryRemoveAt(uint8_t *apNode,uint8_t *arPrev,uint32_t au
     }
     return false;
 }
-}   // namespace ns_BSBTreeFile_PGFSEDL_TryRemoveAt_MasterTextureDB
 
 // @f4 0x141cef440
 namespace ns_BSBTreeFile_PGFSEDL_TryRemoveAt_MasterTexture {

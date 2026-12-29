@@ -3322,7 +3322,6 @@ template bool CompareArrays(const Links&, const Links&);
 }   // namespace ns_CompareArrays_ExtraLinkedRef_LinkedRef_BSTSmallArrayHeapAllocator
 
 // @f4 0x1400cbfa0
-namespace ns_CompareArrays_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor {
 // src: reasoned name
 bool AreUInt32ArraysEqual(const BSTArrayHeapAllocator* left,
                           const BSTArrayHeapAllocator* right)
@@ -3341,7 +3340,6 @@ bool AreUInt32ArraysEqual(const BSTArrayHeapAllocator* left,
     }
     return false;
 }
-}   // namespace ns_CompareArrays_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor
 
 // @f4 0x1400cc000
 namespace ns_CompareArrays_ExtraDataObjects {

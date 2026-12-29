@@ -11,7 +11,6 @@
 #include "shared/StaticDispatchReceiver_Target.h"
 
 // @f4 0x14222c460
-namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TimerEvent_toString {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void Scaleform_GFx_AS3_Instances_fl_events_Event_toString();
 
@@ -20,7 +19,6 @@ void Scaleform_GFx_AS3_Instances_fl_events_TimerEvent_toString(void)
     Scaleform_GFx_AS3_Instances_fl_events_Event_toString();
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TimerEvent_toString
 
 // @f4 0x14222d090
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_touchPointIDGet {

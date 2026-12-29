@@ -86,10 +86,8 @@ void RegisterHandlerSlot(int a, int b) {
 }   // namespace ns_NiLinFloatKey_RegisterSupportedFunctions
 
 // @f4 0x141c4ec60
-namespace ns_NiLinFloatKey_SaveToStream {
 void NiFloatKey_SaveBinary(void* self, void** e);
 void ProcessElements(void* self, void** p, uint32_t count) { for (uint32_t i = 0; i < count; i++) NiFloatKey_SaveBinary(self, p + i); }
-}   // namespace ns_NiLinFloatKey_SaveToStream
 
 // @f4 0x141c4ecc0
 namespace ns_NiLinFloatKey_Copy {
@@ -101,7 +99,6 @@ void NiLinFloatKey_Copy(unsigned* dest, const unsigned* source)
 }   // namespace ns_NiLinFloatKey_Copy
 
 // @f4 0x141c4ed80
-namespace ns_NiLinFloatKey_DeleteArray {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -119,7 +116,6 @@ void NiLinFloatKey_DeleteArray(void* apArg1)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
     }
 }
-}   // namespace ns_NiLinFloatKey_DeleteArray
 
 // @f4 0x141c4ef80
 namespace ns_NiLinFloatKey_Interpolate {
@@ -136,7 +132,6 @@ float NiLinFloatKey_Interpolate(uint64_t fTime, uint64_t pKey0, uint64_t pKey1, 
 }   // namespace ns_NiLinFloatKey_Interpolate
 
 // @f4 0x141c4efb0
-namespace ns_NiLinFloatKey_Equal {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiFloatKey_Equal();
 
@@ -145,7 +140,6 @@ void NiLinFloatKey_Equal(void)
     NiFloatKey_Equal();
     return;
 }
-}   // namespace ns_NiLinFloatKey_Equal
 
 // @f4 0x141c4efc0
 namespace ns_NiLinFloatKey_FillDerivedVals {
@@ -157,7 +151,6 @@ void NiLinFloatKey_FillDerivedVals()
 }   // namespace ns_NiLinFloatKey_FillDerivedVals
 
 // @f4 0x141c4efd0
-namespace ns_NiLinFloatKeyautoloader_ctor {
 extern int NiLinFloatKeyautoloaderresult;
 int NiLinFloatKey_RegisterLoader(void*);
 
@@ -166,7 +159,6 @@ void* NiLinFloatKeyautoloader_ctor(void* apArg1)
     NiLinFloatKeyautoloaderresult = NiLinFloatKey_RegisterLoader(apArg1);
     return apArg1;
 }
-}   // namespace ns_NiLinFloatKeyautoloader_ctor
 
 // @f4 0x142af2080
 namespace ns_init_theNiLinFloatKeyautoloader {

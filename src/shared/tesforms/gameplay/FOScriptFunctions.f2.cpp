@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x1404c6c00
-namespace ns_CombatUtilities_CalculateMeleeRange {
 float CombatUtilities_CalculateMeleeDistanceSquared(void* aA);
 float CombatUtilities_GetAttackerTargetExtents_Actor(void* aA, void* aB);
 
@@ -19,4 +18,3 @@ float CombatUtilities_CalculateMeleeRange(void* aA, void* aB)
         result = root;
     return result;
 }
-}   // namespace ns_CombatUtilities_CalculateMeleeRange

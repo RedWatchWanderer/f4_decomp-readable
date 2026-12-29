@@ -684,7 +684,6 @@ void hkVariableTweakingHelper::updateVariables() {
 }   // namespace ns_hkVariableTweakingHelper_updateVariables
 
 // @f4 0x141f55940
-namespace ns_hkVariableTweakingHelper_getBoolVariableIndex {
 extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 
 int hkVariableTweakingHelper_getBoolVariableIndex(int64_t *self,int64_t name)
@@ -706,10 +705,8 @@ int hkVariableTweakingHelper_getBoolVariableIndex(int64_t *self,int64_t name)
   }
   return -1;
 }
-}   // namespace ns_hkVariableTweakingHelper_getBoolVariableIndex
 
 // @f4 0x141f559c0
-namespace ns_hkVariableTweakingHelper_getIntVariableIndex {
 extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 
 int hkVariableTweakingHelper_getIntVariableIndex(int64_t self,int64_t name)
@@ -732,10 +729,8 @@ int hkVariableTweakingHelper_getIntVariableIndex(int64_t self,int64_t name)
   }
   return -1;
 }
-}   // namespace ns_hkVariableTweakingHelper_getIntVariableIndex
 
 // @f4 0x141f55a40
-namespace ns_hkVariableTweakingHelper_getRealVariableIndex {
 extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 
 int hkVariableTweakingHelper_getRealVariableIndex(int64_t self,int64_t name)
@@ -758,10 +753,8 @@ int hkVariableTweakingHelper_getRealVariableIndex(int64_t self,int64_t name)
   }
   return -1;
 }
-}   // namespace ns_hkVariableTweakingHelper_getRealVariableIndex
 
 // @f4 0x141f55ac0
-namespace ns_hkVariableTweakingHelper_getVector4VariableIndex {
 extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 
 int hkVariableTweakingHelper_getVector4VariableIndex(int64_t self,int64_t name)
@@ -784,10 +777,8 @@ int hkVariableTweakingHelper_getVector4VariableIndex(int64_t self,int64_t name)
   }
   return -1;
 }
-}   // namespace ns_hkVariableTweakingHelper_getVector4VariableIndex
 
 // @f4 0x141f55b40
-namespace ns_hkVariableTweakingHelper_setTweakOn {
 extern uint64_t hkVariableTweakingHelper_getBoolVariableIndex(void);
 extern uint64_t hkVariableTweakingHelper_getIntVariableIndex(uint64_t, uint64_t);
 extern uint64_t hkVariableTweakingHelper_getRealVariableIndex(uint64_t, uint64_t);
@@ -816,7 +807,6 @@ void hkVariableTweakingHelper_setTweakOn(int64_t *self,uint64_t variableName,uin
   }
   return;
 }
-}   // namespace ns_hkVariableTweakingHelper_setTweakOn
 
 // @f4 0x141f55d80
 namespace ns_hkArrayUtil_destruct_hkVariableTweakingHelper_BoolVariableInfo {
@@ -1002,7 +992,6 @@ void* hkVariableTweakingHelper_BoolVariableInfo_ctor(Object2* apArg1, Object* ap
 }   // namespace ns_hkVariableTweakingHelper_BoolVariableInfo_ctor
 
 // @f4 0x141f56080
-namespace ns_hkVariableTweakingHelper_BoolVariableInfo_ctor_2 {
 void hkStringPtr_ctor(void*);
 
 void* hkVariableTweakingHelper_BoolVariableInfo_ctor_2(void* apArg1)
@@ -1010,7 +999,6 @@ void* hkVariableTweakingHelper_BoolVariableInfo_ctor_2(void* apArg1)
     hkStringPtr_ctor(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkVariableTweakingHelper_BoolVariableInfo_ctor_2
 
 // @f4 0x141f560a0
 namespace ns_hkVariableTweakingHelper_IntVariableInfo_ctor {
@@ -1043,7 +1031,6 @@ void* hkVariableTweakingHelper_IntVariableInfo_ctor(Object2* apArg1, Object* apA
 }   // namespace ns_hkVariableTweakingHelper_IntVariableInfo_ctor
 
 // @f4 0x141f560d0
-namespace ns_hkVariableTweakingHelper_IntVariableInfo_ctor_2 {
 void hkStringPtr_ctor(void*);
 
 void* hkVariableTweakingHelper_IntVariableInfo_ctor_2(void* apArg1)
@@ -1051,7 +1038,6 @@ void* hkVariableTweakingHelper_IntVariableInfo_ctor_2(void* apArg1)
     hkStringPtr_ctor(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkVariableTweakingHelper_IntVariableInfo_ctor_2
 
 // @f4 0x141f560f0
 namespace ns_hkVariableTweakingHelper_RealVariableInfo_ctor {
@@ -1084,7 +1070,6 @@ void* hkVariableTweakingHelper_RealVariableInfo_ctor(Object2* apArg1, Object* ap
 }   // namespace ns_hkVariableTweakingHelper_RealVariableInfo_ctor
 
 // @f4 0x141f56120
-namespace ns_hkVariableTweakingHelper_RealVariableInfo_ctor_2 {
 void hkStringPtr_ctor(void*);
 
 void* hkVariableTweakingHelper_RealVariableInfo_ctor_2(void* apArg1)
@@ -1092,7 +1077,6 @@ void* hkVariableTweakingHelper_RealVariableInfo_ctor_2(void* apArg1)
     hkStringPtr_ctor(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkVariableTweakingHelper_RealVariableInfo_ctor_2
 
 // @f4 0x141f56140
 namespace ns_hkVariableTweakingHelper_Vector4VariableInfo_ctor {
@@ -1134,7 +1118,6 @@ void* hkVariableTweakingHelper_Vector4VariableInfo_ctor(Object2* apArg1, Object*
 }   // namespace ns_hkVariableTweakingHelper_Vector4VariableInfo_ctor
 
 // @f4 0x141f56190
-namespace ns_hkVariableTweakingHelper_Vector4VariableInfo_ctor_2 {
 void hkStringPtr_ctor(void*);
 
 void* hkVariableTweakingHelper_Vector4VariableInfo_ctor_2(void* apArg1)
@@ -1142,7 +1125,6 @@ void* hkVariableTweakingHelper_Vector4VariableInfo_ctor_2(void* apArg1)
     hkStringPtr_ctor(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkVariableTweakingHelper_Vector4VariableInfo_ctor_2
 
 // @f4 0x141f56330
 namespace ns_hkArray_dtor_Vector4VariableInfo {

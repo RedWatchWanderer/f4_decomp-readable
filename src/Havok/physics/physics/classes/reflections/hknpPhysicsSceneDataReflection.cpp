@@ -11,7 +11,6 @@
 #include "shared/ThreadData.h"
 
 // @f4 0x141e06e70
-namespace ns_finishLoadedObjecthknpPhysicsSceneData {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpPhysicsSceneData_ctor(void* apThis);
@@ -21,7 +20,6 @@ void finishLoadedObjecthknpPhysicsSceneData(void* apThis)
 	if (apThis)
 		hknpPhysicsSceneData_ctor(apThis);
 }
-}   // namespace ns_finishLoadedObjecthknpPhysicsSceneData
 
 // @f4 0x141e06e90
 namespace ns_cleanupLoadedObjecthknpPhysicsSceneData {
@@ -64,7 +62,6 @@ void* getVtablehknpPhysicsSceneData()
 }   // namespace ns_getVtablehknpPhysicsSceneData
 
 // @f4 0x141e06ec0
-namespace ns_finishLoadedObjecthknpRefWorldCinfo {
 // Same code as 0x141df8ec0 (matched). Original name unknown.
 
 uint64_t hknpWorldCinfo_ctor_hkFinishLoadedObjectFlag(uint64_t);
@@ -78,7 +75,6 @@ void finishLoadedObjecthknpRefWorldCinfo(uint64_t p)
         hknpWorldCinfo_ctor_hkFinishLoadedObjectFlag((p + 16));
     }
 }
-}   // namespace ns_finishLoadedObjecthknpRefWorldCinfo
 
 // @f4 0x141e06ef0
 namespace ns_cleanupLoadedObjecthknpRefWorldCinfo {
@@ -149,7 +145,6 @@ void* hknpRefWorldCinfo_dtor(Object* apArg1)
 }   // namespace ns_hknpRefWorldCinfo_dtor
 
 // @f4 0x141e06fb0
-namespace ns_hknpRefWorldCinfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -163,7 +158,6 @@ void hknpRefWorldCinfo_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpRefWorldCinfo_operator_delete
 
 // @f4 0x141e07000
 namespace ns_hknpRefWorldCinfo_scalar_deleting_dtor {
@@ -214,7 +208,6 @@ Object* hknpRefWorldCinfo_scalar_deleting_dtor(Object* self, int flags)
 }   // namespace ns_hknpRefWorldCinfo_scalar_deleting_dtor
 
 // @f4 0x142b117f0
-namespace ns_init_hknpPhysicsSceneDataClass {
 extern unsigned char hknpPhysicsSceneData_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpPhysicsSceneDataClass[];
@@ -225,10 +218,8 @@ void init_hknpPhysicsSceneDataClass()
 {
     hkClass_ctor(hknpPhysicsSceneDataClass, "hknpPhysicsSceneData", hkReferencedObjectClass_2, 40, 0, 0, 0, 0, hknpPhysicsSceneData_Members, 2, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hknpPhysicsSceneDataClass
 
 // @f4 0x142b11860
-namespace ns_init_hknpPhysicsSceneDataTypeInfo {
 extern uint64_t hknpPhysicsSceneDataTypeInfo_m_size;
 extern const char* hknpPhysicsSceneDataTypeInfo;
 extern void* hknpPhysicsSceneDataTypeInfo_m_vtable;
@@ -251,10 +242,8 @@ void init_hknpPhysicsSceneDataTypeInfo()
     hknpPhysicsSceneDataTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpPhysicsSceneData;
     hknpPhysicsSceneDataTypeInfo_m_vtable = parent;
 }
-}   // namespace ns_init_hknpPhysicsSceneDataTypeInfo
 
 // @f4 0x142b118c0
-namespace ns_init_hknpRefWorldCinfoClass {
 extern unsigned char hknpRefWorldCinfoClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpRefWorldCinfoClass[];
@@ -265,7 +254,6 @@ void init_hknpRefWorldCinfoClass()
 {
     hkClass_ctor(hknpRefWorldCinfoClass, "hknpRefWorldCinfo", hkReferencedObjectClass_2, 272, 0, 0, 0, 0, hknpRefWorldCinfoClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpRefWorldCinfoClass
 
 // @f4 0x142b11930
 namespace ns_init_hknpRefWorldCinfoTypeInfo {

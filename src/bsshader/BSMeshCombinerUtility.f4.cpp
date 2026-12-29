@@ -11,8 +11,6 @@ SettingT<INISettingCollection> bDisableComputeShaderOnCombinations("bDisableComp
 }   // namespace ns_init_bDisableComputeShaderOnCombinations
 
 // @f4 0x142c09d50
-namespace ns_atexit_bDisableComputeShaderOnCombinations {
 // src: PC_PDB_2019 0x142b4ca20: bDisableComputeShaderOnCombinations. One definition, two functions: its dynamic initializer 0x142b4ca20 and its atexit
 // destructor 0x142c09d50.
 SettingT<INISettingCollection> bDisableComputeShaderOnCombinations("bDisableComputeShaderOnCombinations:General", false);
-}   // namespace ns_atexit_bDisableComputeShaderOnCombinations

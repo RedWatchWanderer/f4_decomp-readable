@@ -243,7 +243,6 @@ void hkbCharacterSetup::setMirroredSkeleton(hkaMirroredSkeleton* mirroredSkeleto
 }   // namespace ns_hkbCharacterSetup_setMirroredSkeleton
 
 // @f4 0x141879540
-namespace ns_hkbCharacterSetup_getRetargetingSkeletonMapper {
 extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 
 int64_t hkbCharacterSetup_getRetargetingSkeletonMapper(int64_t self,uint64_t sourceSkeletonName)
@@ -268,7 +267,6 @@ int64_t hkbCharacterSetup_getRetargetingSkeletonMapper(int64_t self,uint64_t sou
   }
   return 0;
 }
-}   // namespace ns_hkbCharacterSetup_getRetargetingSkeletonMapper
 
 // @f4 0x1418795d0
 namespace ns_hkbCharacterSetup_getCharacterPropertyIdMap {
@@ -652,7 +650,6 @@ void hkaMirroredSkeleton_operator_new(unsigned long long value)
 }   // namespace ns_hkaMirroredSkeleton_operator_new
 
 // @f4 0x141879a40
-namespace ns_hkbCharacterSetup_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -666,7 +663,6 @@ void hkbCharacterSetup_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbCharacterSetup_operator_delete
 
 // @f4 0x141879a90
 namespace ns_hkRefPtr_hkaMirroredSkeleton_operator_assign {

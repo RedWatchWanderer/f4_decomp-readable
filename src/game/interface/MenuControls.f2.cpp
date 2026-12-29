@@ -518,7 +518,6 @@ void PipboyHandler::HandleEvent(const ButtonEvent *apEvent) {
 }   // namespace ns_PipboyHandler_HandleEvent
 
 // @f4 0x1412ab6f0
-namespace ns_QuickSaveLoadHandler_HandleEvent {
 // src: PC_PDB_2019 0x1412ab6f0 (declaration types; members are read and written at byte offsets)
 
 extern uint64_t pSaveLoadManager;
@@ -636,7 +635,6 @@ void QuickSaveLoadHandler_HandleEvent(uint8_t* self, uint8_t* apEvent)
         return;
     }
 }
-}   // namespace ns_QuickSaveLoadHandler_HandleEvent
 
 // @f4 0x1412ace70
 namespace ns_CameraZoomHandler_UpdateTimer {

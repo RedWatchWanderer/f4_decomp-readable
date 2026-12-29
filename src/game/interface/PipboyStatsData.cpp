@@ -2949,7 +2949,6 @@ template void InstantiateVtable<PipboyStatsData>();
 }   // namespace ns_PipboyStatsData_vector_deleting_dtor_6
 
 // @f4 0x140c43300
-namespace ns_PipboyStatsData_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2972,7 +2971,6 @@ void* ScalarDeletingDestructor(PipboyStatsData* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_PipboyStatsData_scalar_deleting_dtor
 
 // @f4 0x140c43360
 namespace ns_BSTScatterTableHeapAllocator_Allocate_MagicItem_PipboyObject {
@@ -4096,7 +4094,6 @@ void InitializeBodyFlagsFixedString()
 }   // namespace ns_init_PipboyStatsData_BodyFlagKeySC
 
 // @f4 0x142a932c0
-namespace ns_init_PipboyStatsData_DefaultConditionKeySC {
 extern unsigned char str_empty[];
 extern unsigned char PipboyStatsData_DefaultConditionKeySC[];
 void BSFixedString_ctor_char(void*, void*);
@@ -4108,7 +4105,6 @@ void init_PipboyStatsData_DefaultConditionKeySC()
     BSFixedString_ctor_char(PipboyStatsData_DefaultConditionKeySC, str_empty);
     atexit_atonexit(atexit_PipboyStatsData_DefaultConditionKeySC);
 }
-}   // namespace ns_init_PipboyStatsData_DefaultConditionKeySC
 
 // @f4 0x142a93330
 namespace ns_init_PipboyStatsData_HeadConditionKeySC {
@@ -4332,7 +4328,6 @@ void init_Movement_Constants_fSmallAngleS_PipboyStatsData()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_PipboyStatsData
 
 // @f4 0x142a93610
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PipboyStatsData {
 extern float DEG_1_PipboyStatsData;
 extern float fSmallAngleSpeedS_PipboyStatsData;
 
@@ -4340,7 +4335,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_PipboyStatsData()
 {
     fSmallAngleSpeedS_PipboyStatsData = DEG_1_PipboyStatsData;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PipboyStatsData
 
 // @f4 0x142a93630
 namespace ns_init_bhkConvert_vBS2HkScaleSC_PipboyStatsData {
@@ -4541,14 +4535,12 @@ void atexit_PipboyStatsData_HeadConditionKeySC() { BSFixedString_dtor(&PipboySta
 }   // namespace ns_atexit_PipboyStatsData_HeadConditionKeySC
 
 // @f4 0x142bd42e0
-namespace ns_atexit_PipboyStatsData_HeadFlagKeySC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PipboyStatsData_HeadFlagKeySC;
 void BSFixedString_dtor(void *object);
 
 void atexit_PipboyStatsData_HeadFlagKeySC() { BSFixedString_dtor(&PipboyStatsData_HeadFlagKeySC); }
-}   // namespace ns_atexit_PipboyStatsData_HeadFlagKeySC
 
 // @f4 0x142bd42f0
 namespace ns_atexit_PipboyStatsData_LArmConditionKeySC {

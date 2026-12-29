@@ -1300,7 +1300,6 @@ PoolOwner* BSTHashMapBase_ctor_BSFastNavmeshTriLocation_3(PoolOwner* self)
 }   // namespace ns_BSTHashMapBase_ctor_BSFastNavmeshTriLocation_3
 
 // @f4 0x1407874a0
-namespace ns_BSTSmallArray_AStarNode_BSFastNavmeshTriLocation_void_3_ctor {
 void BSTArrayBase_ctor(void*);
 
 void* BSTSmallArray_AStarNode_BSFastNavmeshTriLocation_void_3_ctor(void* apArg1)
@@ -1309,7 +1308,6 @@ void* BSTSmallArray_AStarNode_BSFastNavmeshTriLocation_void_3_ctor(void* apArg1)
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x20);
     return apArg1;
 }
-}   // namespace ns_BSTSmallArray_AStarNode_BSFastNavmeshTriLocation_void_3_ctor
 
 // @f4 0x1407875d0
 namespace ns_AStarSearch_BSFastNavmeshTriLocation_void_3_dtor {
@@ -1669,7 +1667,6 @@ void* AStarNode_BSFastNavmeshTriLocation_void_scalar_deleting_dtor(void* apArg1,
 }   // namespace ns_AStarNode_BSFastNavmeshTriLocation_void_scalar_deleting_dtor
 
 // @f4 0x140787a90
-namespace ns_AStarSearch_BSFastNavmeshTriLocation_void_3_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void AStarSearch_BSFastNavmeshTriLocation_void_3_dtor(void*, int);
@@ -1689,7 +1686,6 @@ void* AStarSearch_BSFastNavmeshTriLocation_void_3_scalar_deleting_dtor(void* apA
     }
     return apArg1;
 }
-}   // namespace ns_AStarSearch_BSFastNavmeshTriLocation_void_3_scalar_deleting_dtor
 
 // @f4 0x140787af0
 namespace ns_NavMeshSearchFitSphere_scalar_deleting_dtor {
@@ -2686,7 +2682,6 @@ void BSTObjectArena<AStarNodeBSFastNavmeshTriLocationVoidItem, BSTObjectArenaHea
 }   // namespace ns_BSTObjectArena_ClearFront_AStarNode_BSFastNavmeshTriLocation
 
 // @f4 0x1407886f0
-namespace ns_BSTBTreePolicy_ClearImpl_BSFastNavmeshTriLocation_3 {
 extern void BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_3(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaHeapAlloc_Deallocate(void* self, void* node);
 
@@ -2704,7 +2699,6 @@ void BSTBTreePolicy_ClearImpl_BSFastNavmeshTriLocation_3(void* self, bool freeNo
     }
     *reinterpret_cast<uint32_t*>(base + 0x0) = 0;
 }
-}   // namespace ns_BSTBTreePolicy_ClearImpl_BSFastNavmeshTriLocation_3
 
 // @f4 0x1407887c0
 namespace ns_DefaultConstructNodeHelper_BSFastNavmeshTriLocation_void_Create {
@@ -3158,7 +3152,6 @@ bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshS
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchFitSphere_2
 
 // @f4 0x140789080
-namespace ns_BSTBTreePolicy_ShiftRight_BSFastNavmeshTriLocation_3 {
 // Opens a gap at index first in two parallel arrays by shifting [first, last) up one slot.
 
 void BSTBTreePolicy_ShiftRight_BSFastNavmeshTriLocation_3(void* owner, unsigned int first, unsigned int last)
@@ -3182,7 +3175,6 @@ void BSTBTreePolicy_ShiftRight_BSFastNavmeshTriLocation_3(void* owner, unsigned 
         memmove_s(table->refs + first + 1, count * sizeof(void*), table->refs + first, count * sizeof(void*));
     }
 }
-}   // namespace ns_BSTBTreePolicy_ShiftRight_BSFastNavmeshTriLocation_3
 
 // @f4 0x140789120
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Swap {
@@ -3199,7 +3191,6 @@ extern "C" void BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Swap(voi
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Swap
 
 // @f4 0x140789170
-namespace ns_TraversalFlagsAreCompatible {
 // src: reasoned name; flag predicate over two one-byte flag sets.
 bool TraversalFlagsAreCompatible(uint8_t c, uint8_t d)
 {
@@ -3212,4 +3203,3 @@ bool TraversalFlagsAreCompatible(uint8_t c, uint8_t d)
 
     return (!d4 || c3) && (!d0 || notC4) && (!d2 || c1 || c3);
 }
-}   // namespace ns_TraversalFlagsAreCompatible

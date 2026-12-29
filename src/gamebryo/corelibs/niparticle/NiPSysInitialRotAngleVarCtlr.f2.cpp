@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142af38f0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysInitialRotAngleVarCtlr {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysInitialRotAngleVarCtlr;
@@ -19,10 +18,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysInitialRotAngleVarCtlr()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysInitialRotAngleVarCtlr = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysInitialRotAngleVarCtlr
 
 // @f4 0x142af3910
-namespace ns_init_ISQRT_FACTOR_NiPSysInitialRotAngleVarCtlr {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -40,4 +37,3 @@ void init_ISQRT_FACTOR_NiPSysInitialRotAngleVarCtlr()
 
     ISQRT_FACTOR_NiPSysInitialRotAngleVarCtlr = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysInitialRotAngleVarCtlr

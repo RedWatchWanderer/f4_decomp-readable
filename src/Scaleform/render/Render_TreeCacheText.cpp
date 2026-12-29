@@ -108,13 +108,11 @@ extern "C" Cls* Scaleform_Render_TreeCacheText_scalar_deleting_dtor(Cls* self, u
 }   // namespace ns_Scaleform_Render_TreeCacheText_scalar_deleting_dtor
 
 // @f4 0x142457820
-namespace ns_Scaleform_Render_TreeCacheText_GetMesh {
 // Returns a null value for this interface slot.
 int Scaleform_Render_TreeCacheText_GetMesh()
 {
     return 0;
 }
-}   // namespace ns_Scaleform_Render_TreeCacheText_GetMesh
 
 // @f4 0x142457830
 namespace ns_Scaleform_Render_TreeCacheText_GetMeshProvider {
@@ -153,7 +151,6 @@ void* Scaleform_Render_TreeCacheText_GetNode(UnkObject* self) {
 }   // namespace ns_Scaleform_Render_TreeCacheText_GetNode
 
 // @f4 0x142457860
-namespace ns_Scaleform_Render_TreeCacheText_GetNodeData {
 // src: REASONED finds the entry in its owning page and returns its untagged handle.
 uintptr_t ReadPageEntryHandleAt20(const uintptr_t* fields) {
     const uintptr_t entry = fields[4];
@@ -162,7 +159,6 @@ uintptr_t ReadPageEntryHandleAt20(const uintptr_t* fields) {
     const unsigned index = static_cast<unsigned>((static_cast<intptr_t>(entry - page) - 0x38) / 56);
     return table[static_cast<size_t>(index) + 5] & ~uintptr_t(1);
 }
-}   // namespace ns_Scaleform_Render_TreeCacheText_GetNodeData
 
 // @f4 0x1424578a0
 namespace ns_Scaleform_Render_TextLayout_GetParam {
@@ -228,12 +224,10 @@ void Scaleform_Render_TreeCacheText_HandleChanges(__int64 obj, int value)
 }   // namespace ns_Scaleform_Render_TreeCacheText_HandleChanges
 
 // @f4 0x1424579b0
-namespace ns_Scaleform_Render_TreeCacheText_RemoveMesh {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_TreeCacheText_RemoveMesh()
 {
 }
-}   // namespace ns_Scaleform_Render_TreeCacheText_RemoveMesh
 
 // @f4 0x1424579c0
 namespace ns_Scaleform_Render_TreeCacheText_UpdateCache {
@@ -890,7 +884,6 @@ extern "C" void Scaleform_Render_TreeCacheText_propagateMaskFlag(Scaleform_Rende
 }   // namespace ns_Scaleform_Render_TreeCacheText_propagateMaskFlag
 
 // @f4 0x142b37fe0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_TreeCacheText {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -901,4 +894,3 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_TreeCacheText

@@ -123,7 +123,6 @@ ClothBuffers* hclSimClothInstance_createCurrentPositionsPlug(ClothSource* src)
 }   // namespace ns_hclSimClothInstance_createCurrentPositionsPlug
 
 // @f4 0x141dda970
-namespace ns_hclSimClothInstance_createPreviousPositionsPlug {
 char* hclSimClothInstance_createCurrentPositionsPlug(void* object);
 
 // Creates the object's entry with hclSimClothInstance_createCurrentPositionsPlug and initialises it: the owner pointer (from +0x28) and cleared state;
@@ -137,7 +136,6 @@ char* hclSimClothInstance_createPreviousPositionsPlug(char* object)
     entry[0x44] = 0;
     return entry;
 }
-}   // namespace ns_hclSimClothInstance_createPreviousPositionsPlug
 
 // @f4 0x141dda9a0
 namespace ns_hclSimClothInstance_addAction {
@@ -284,7 +282,6 @@ void hclSimClothInstance::updateParticlesAabb()
 }   // namespace ns_hclSimClothInstance_updateParticlesAabb
 
 // @f4 0x141ddaf30
-namespace ns_hclSimClothInstance_getSimulationInfo {
 // Returns the object's override at +0x1D8, or else the part at +0x10 of the object its +0x10 points to.
 char* hclSimClothInstance_getSimulationInfo(const char* object)
 {
@@ -294,7 +291,6 @@ char* hclSimClothInstance_getSimulationInfo(const char* object)
     }
     return found;
 }
-}   // namespace ns_hclSimClothInstance_getSimulationInfo
 
 // @f4 0x141ddb040
 namespace ns_hclSimClothInstance_enableCollisionAabbsUpdate {

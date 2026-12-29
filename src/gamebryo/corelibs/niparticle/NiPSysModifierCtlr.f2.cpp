@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142af2b40
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysModifierCtlr {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysModifierCtlr;
@@ -19,10 +18,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysModifierCtlr()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysModifierCtlr = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysModifierCtlr
 
 // @f4 0x142af2b60
-namespace ns_init_ISQRT_FACTOR_NiPSysModifierCtlr {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -40,4 +37,3 @@ void init_ISQRT_FACTOR_NiPSysModifierCtlr()
 
     ISQRT_FACTOR_NiPSysModifierCtlr = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysModifierCtlr

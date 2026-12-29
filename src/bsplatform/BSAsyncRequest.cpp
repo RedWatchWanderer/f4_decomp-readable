@@ -1997,7 +1997,6 @@ unsigned int *std_Copy_impl_int_int(unsigned int *source, unsigned int *end, uns
 }   // namespace ns_std_Copy_impl_int_int
 
 // @f4 0x1425eee50
-namespace ns_std_Copy_impl_int_int_Scalar_ptr_iterator_tag {
 // src: reasoned name - moves a range of 4-byte elements onto another buffer and returns the position after them.
 unsigned int *MoveRange(unsigned int *source, unsigned int *end, unsigned int *target)
 {
@@ -2005,7 +2004,6 @@ unsigned int *MoveRange(unsigned int *source, unsigned int *end, unsigned int *t
     memmove(target, source, count * sizeof(unsigned int));
     return target + count;
 }
-}   // namespace ns_std_Copy_impl_int_int_Scalar_ptr_iterator_tag
 
 // @f4 0x1425eee90
 namespace ns_std_Copy_impl_unsigned_int64_unsigned_int64 {
@@ -2665,14 +2663,12 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_11
 
 // @f4 0x142b43340
-namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_11 {
 extern void* std_num_put_id_char;
 
 void init_std_num_put_id_char_back_insert_iterator_basic_string_11()
 {
     std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_11
 
 // @f4 0x142b43350
 namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_11 {
@@ -2852,7 +2848,6 @@ void init_DEG_270_BSAsyncRequest()
 }   // namespace ns_init_DEG_270_BSAsyncRequest
 
 // @f4 0x142b434c0
-namespace ns_init_DEG_30_BSAsyncRequest {
 extern float DEG_1_BSAsyncRequest;
 extern float real_41f00000;
 extern float DEG_30_BSAsyncRequest;
@@ -2861,7 +2856,6 @@ void init_DEG_30_BSAsyncRequest()
 {
 	DEG_30_BSAsyncRequest = real_41f00000 * DEG_1_BSAsyncRequest;
 }
-}   // namespace ns_init_DEG_30_BSAsyncRequest
 
 // @f4 0x142b434e0
 namespace ns_init_DEG_360_BSAsyncRequest {
@@ -3042,14 +3036,12 @@ void init_std_num_put_id_char_back_insert_iterator_basic_string_14()
 }   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_14
 
 // @f4 0x142b43630
-namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_14 {
 extern void* std_num_put_id_wchar_t;
 
 void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_14()
 {
     std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_14
 
 // @f4 0x142b43640
 namespace ns_init_std_Error_objects_int_Generic_object_12 {
@@ -3227,7 +3219,6 @@ void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_17()
 }   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_17
 
 // @f4 0x142b43730
-namespace ns_init_std_Error_objects_int_Generic_object_15 {
 void atexit_std_Error_objects_int_Generic_object_15();
 int atexit_atonexit(void (*fn)());
 
@@ -3237,7 +3228,6 @@ int RegisterExitDestructor_std_Generic_error_category()
 {
     return atexit_atonexit(atexit_std_Error_objects_int_Generic_object_15);
 }
-}   // namespace ns_init_std_Error_objects_int_Generic_object_15
 
 // @f4 0x142b43740
 namespace ns_init_std_Error_objects_int_Iostream_object_15 {
@@ -3429,7 +3419,6 @@ void atexit_std_Error_objects_int_Iostream_object_10()
 }   // namespace ns_atexit_std_Error_objects_int_Iostream_object_10
 
 // @f4 0x142c04d40
-namespace ns_atexit_std_Error_objects_int_System_object_13 {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char std_error_category_vftable;
@@ -3439,7 +3428,6 @@ void atexit_std_Error_objects_int_System_object_13()
 {
     std_Error_objects_int_System_object = &std_error_category_vftable;
 }
-}   // namespace ns_atexit_std_Error_objects_int_System_object_13
 
 // @f4 0x142c04d50
 namespace ns_atexit_std_Error_objects_int_Iostream_object_BSAsyncRequest {
@@ -3637,7 +3625,6 @@ void atexit_std_Error_objects_int_Iostream_object_14()
 }   // namespace ns_atexit_std_Error_objects_int_Iostream_object_14
 
 // @f4 0x142c04e40
-namespace ns_atexit_std_Error_objects_int_System_object_18 {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char std_error_category_vftable;
@@ -3647,7 +3634,6 @@ void atexit_std_Error_objects_int_System_object_18()
 {
     std_Error_objects_int_System_object = &std_error_category_vftable;
 }
-}   // namespace ns_atexit_std_Error_objects_int_System_object_18
 
 // @f4 0x142c04e50
 namespace ns_atexit_std_Error_objects_int_Generic_object_15 {
@@ -3845,7 +3831,6 @@ void atexit_std_Error_objects_int_System_object_23()
 }   // namespace ns_atexit_std_Error_objects_int_System_object_23
 
 // @f4 0x142c04f40
-namespace ns_atexit_std_Error_objects_int_Generic_object_20 {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char std_error_category_vftable;
@@ -3855,7 +3840,6 @@ void atexit_std_Error_objects_int_Generic_object_20()
 {
     std_Error_objects_int_Generic_object = &std_error_category_vftable;
 }
-}   // namespace ns_atexit_std_Error_objects_int_Generic_object_20
 
 // @f4 0x142c04f50
 namespace ns_atexit_std_Error_objects_int_Iostream_object_20 {
@@ -4053,7 +4037,6 @@ void atexit_std_Error_objects_int_Generic_object_24()
 }   // namespace ns_atexit_std_Error_objects_int_Generic_object_24
 
 // @f4 0x142c05040
-namespace ns_atexit_std_Error_objects_int_Iostream_object_24 {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char std_error_category_vftable;
@@ -4063,7 +4046,6 @@ void atexit_std_Error_objects_int_Iostream_object_24()
 {
     std_Error_objects_int_Iostream_object = &std_error_category_vftable;
 }
-}   // namespace ns_atexit_std_Error_objects_int_Iostream_object_24
 
 // @f4 0x142c05050
 namespace ns_atexit_std_Error_objects_int_System_object_29 {
@@ -4261,7 +4243,6 @@ void atexit_std_Error_objects_int_Iostream_object_29()
 }   // namespace ns_atexit_std_Error_objects_int_Iostream_object_29
 
 // @f4 0x142c05140
-namespace ns_atexit_std_Error_objects_int_System_object_34 {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char std_error_category_vftable;
@@ -4271,7 +4252,6 @@ void atexit_std_Error_objects_int_System_object_34()
 {
     std_Error_objects_int_System_object = &std_error_category_vftable;
 }
-}   // namespace ns_atexit_std_Error_objects_int_System_object_34
 
 // @f4 0x142c05150
 namespace ns_atexit_std_Error_objects_int_Generic_object_30 {
@@ -4469,7 +4449,6 @@ void atexit_std_Error_objects_int_System_object_39()
 }   // namespace ns_atexit_std_Error_objects_int_System_object_39
 
 // @f4 0x142c05240
-namespace ns_atexit_std_Error_objects_int_Generic_object_35 {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char std_error_category_vftable;
@@ -4479,7 +4458,6 @@ void atexit_std_Error_objects_int_Generic_object_35()
 {
     std_Error_objects_int_Generic_object = &std_error_category_vftable;
 }
-}   // namespace ns_atexit_std_Error_objects_int_Generic_object_35
 
 // @f4 0x142c05250
 namespace ns_atexit_std_Error_objects_int_Iostream_object_35 {
@@ -4677,7 +4655,6 @@ void atexit_std_Error_objects_int_Generic_object_40()
 }   // namespace ns_atexit_std_Error_objects_int_Generic_object_40
 
 // @f4 0x142c05340
-namespace ns_atexit_std_Error_objects_int_Iostream_object_40 {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char std_error_category_vftable;
@@ -4687,7 +4664,6 @@ void atexit_std_Error_objects_int_Iostream_object_40()
 {
     std_Error_objects_int_Iostream_object = &std_error_category_vftable;
 }
-}   // namespace ns_atexit_std_Error_objects_int_Iostream_object_40
 
 // @f4 0x142c05350
 namespace ns_atexit_std_Error_objects_int_System_object_45 {
@@ -4885,7 +4861,6 @@ void atexit_std_Error_objects_int_Iostream_object_45()
 }   // namespace ns_atexit_std_Error_objects_int_Iostream_object_45
 
 // @f4 0x142c05440
-namespace ns_atexit_std_Error_objects_int_System_object_50 {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char std_error_category_vftable;
@@ -4895,7 +4870,6 @@ void atexit_std_Error_objects_int_System_object_50()
 {
     std_Error_objects_int_System_object = &std_error_category_vftable;
 }
-}   // namespace ns_atexit_std_Error_objects_int_System_object_50
 
 // @f4 0x142c05450
 namespace ns_atexit_std_Error_objects_int_Generic_object_46 {
@@ -5093,7 +5067,6 @@ void atexit_std_Error_objects_int_System_object_55()
 }   // namespace ns_atexit_std_Error_objects_int_System_object_55
 
 // @f4 0x142c05540
-namespace ns_atexit_std_Error_objects_int_Generic_object_51 {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char std_error_category_vftable;
@@ -5103,7 +5076,6 @@ void atexit_std_Error_objects_int_Generic_object_51()
 {
     std_Error_objects_int_Generic_object = &std_error_category_vftable;
 }
-}   // namespace ns_atexit_std_Error_objects_int_Generic_object_51
 
 // @f4 0x142c05550
 namespace ns_atexit_std_Error_objects_int_Iostream_object_51 {
@@ -5301,7 +5273,6 @@ void atexit_std_Error_objects_int_Generic_object_56()
 }   // namespace ns_atexit_std_Error_objects_int_Generic_object_56
 
 // @f4 0x142c05640
-namespace ns_atexit_std_Error_objects_int_Iostream_object_56 {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char std_error_category_vftable;
@@ -5311,7 +5282,6 @@ void atexit_std_Error_objects_int_Iostream_object_56()
 {
     std_Error_objects_int_Iostream_object = &std_error_category_vftable;
 }
-}   // namespace ns_atexit_std_Error_objects_int_Iostream_object_56
 
 // @f4 0x142c05650
 namespace ns_atexit_std_Error_objects_int_System_object_61 {

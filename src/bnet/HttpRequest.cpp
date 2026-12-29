@@ -196,12 +196,10 @@ uint64_t bnet_HttpRequest_GetBody_bnet_std(Object* object)
 }   // namespace ns_bnet_HttpRequest_GetBody_bnet_std
 
 // @f4 0x14260e830
-namespace ns_bnet_HttpRequest_GetBodySize_bnet_std {
 void* bnet_HttpRequest_GetBodySize_bnet_std(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_bnet_std
 
 // @f4 0x14260e8c0
 namespace ns_bnet_HttpRequest_GetOperationId_bnet_std {
@@ -533,12 +531,10 @@ void* bnet_HttpRequest_GetBody_UgcPagedContentListResult(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_UgcPagedContentListResult
 
 // @f4 0x1426239f0
-namespace ns_bnet_HttpRequest_GetBodySize_UgcPagedContentListResult {
 void* bnet_HttpRequest_GetBodySize_UgcPagedContentListResult(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_UgcPagedContentListResult
 
 // @f4 0x142623a00
 namespace ns_bnet_HttpRequest_GetOperationId_UgcPagedContentListResult {
@@ -651,12 +647,10 @@ void bnet_HttpRequest_SetOperationId_UgcPagedContentListResult(Object* obj, void
 }   // namespace ns_bnet_HttpRequest_SetOperationId_UgcPagedContentListResult
 
 // @f4 0x142623cd0
-namespace ns_bnet_HttpRequest_SetSetupError_UgcPagedContentListResult {
 void bnet_HttpRequest_SetSetupError_UgcPagedContentListResult(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_UgcPagedContentListResult
 
 // @f4 0x142625850
 namespace ns_bnet_HttpRequest_ctor_Count {
@@ -835,12 +829,10 @@ void* bnet_HttpRequest_GetBody_Count(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_Count
 
 // @f4 0x1426266a0
-namespace ns_bnet_HttpRequest_GetBodySize_Count {
 void *bnet_HttpRequest_GetBodySize_Count(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   return *reinterpret_cast<void *const *>(bytes + 0x215f0);
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_Count
 
 // @f4 0x1426266d0
 namespace ns_bnet_HttpRequest_GetOperationId_Count {
@@ -887,7 +879,6 @@ void bnet_HttpRequest_IsSslCertificateIgnored_Count(Object* apArg1)
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_Count
 
 // @f4 0x142626790
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_Count {
 void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
 void bnet_HttpRequest_SetAdditionalInfo_Count(void* apArg1)
@@ -901,7 +892,6 @@ void bnet_HttpRequest_SetAdditionalInfo_Count(void* apArg1)
     *((char*)apArg1 + 0x10) = 0;
     bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_Count
 
 // @f4 0x1426267e0
 namespace ns_bnet_HttpRequest_SetError_Count {
@@ -935,12 +925,10 @@ void bnet_HttpRequest_SetOperationId_Count(Object* obj, void* value)
 }   // namespace ns_bnet_HttpRequest_SetOperationId_Count
 
 // @f4 0x142626980
-namespace ns_bnet_HttpRequest_SetSetupError_Count {
 void bnet_HttpRequest_SetSetupError_Count(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_Count
 
 // @f4 0x142627c20
 namespace ns_bnet_HttpRequest_ctor_UgcType {
@@ -1118,12 +1106,10 @@ void* bnet_HttpRequest_GetBody_UgcType(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_UgcType
 
 // @f4 0x1426286f0
-namespace ns_bnet_HttpRequest_GetBodySize_UgcType {
 void* bnet_HttpRequest_GetBodySize_UgcType(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_UgcType
 
 // @f4 0x142628720
 namespace ns_bnet_HttpRequest_GetOperationId_UgcType {
@@ -1241,12 +1227,10 @@ void bnet_HttpRequest_SetOperationId_UgcType(Object* obj, void* value)
 }   // namespace ns_bnet_HttpRequest_SetOperationId_UgcType
 
 // @f4 0x142628b60
-namespace ns_bnet_HttpRequest_SetSetupError_UgcType {
 void bnet_HttpRequest_SetSetupError_UgcType(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_UgcType
 
 // @f4 0x1426293e0
 namespace ns_bnet_HttpRequest_ctor_UniquePtr_UgcContent {
@@ -1425,12 +1409,10 @@ void* bnet_HttpRequest_GetBody_UniquePtr_UgcContent(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_UniquePtr_UgcContent
 
 // @f4 0x14262a000
-namespace ns_bnet_HttpRequest_GetBodySize_UniquePtr_UgcContent {
 void* bnet_HttpRequest_GetBodySize_UniquePtr_UgcContent(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_UniquePtr_UgcContent
 
 // @f4 0x14262a010
 namespace ns_bnet_HttpRequest_GetOperationId_UniquePtr_UgcContent {
@@ -1480,7 +1462,6 @@ void bnet_HttpRequest_IsSslCertificateIgnored_UniquePtr_UgcContent(Object* apArg
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_UniquePtr_UgcContent
 
 // @f4 0x14262a0d0
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_UniquePtr_UgcContent {
 void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
 void bnet_HttpRequest_SetAdditionalInfo_UniquePtr_UgcContent(void* apArg1)
@@ -1494,7 +1475,6 @@ void bnet_HttpRequest_SetAdditionalInfo_UniquePtr_UgcContent(void* apArg1)
     *((char*)apArg1 + 0x10) = 0;
     bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_UniquePtr_UgcContent
 
 // @f4 0x14262a110
 namespace ns_bnet_HttpRequest_SetError_UniquePtr_UgcContent {
@@ -1528,12 +1508,10 @@ void bnet_HttpRequest_SetOperationId_UniquePtr_UgcContent(Object* obj, void* val
 }   // namespace ns_bnet_HttpRequest_SetOperationId_UniquePtr_UgcContent
 
 // @f4 0x14262a2b0
-namespace ns_bnet_HttpRequest_SetSetupError_UniquePtr_UgcContent {
 void bnet_HttpRequest_SetSetupError_UniquePtr_UgcContent(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_UniquePtr_UgcContent
 
 // @f4 0x14262a4b0
 namespace ns_bnet_HttpRequest_ctor_UgcUploadDetails {
@@ -1712,12 +1690,10 @@ void* bnet_HttpRequest_GetBody_UgcUploadDetails(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_UgcUploadDetails
 
 // @f4 0x14262ae20
-namespace ns_bnet_HttpRequest_GetBodySize_UgcUploadDetails {
 void* bnet_HttpRequest_GetBodySize_UgcUploadDetails(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_UgcUploadDetails
 
 // @f4 0x14262ae40
 namespace ns_bnet_HttpRequest_GetOperationId_UgcUploadDetails {
@@ -1764,7 +1740,6 @@ void bnet_HttpRequest_IsSslCertificateIgnored_UgcUploadDetails(Object* apArg1)
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_UgcUploadDetails
 
 // @f4 0x14262afa0
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_UgcUploadDetails {
 void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
 void bnet_HttpRequest_SetAdditionalInfo_UgcUploadDetails(void* apArg1)
@@ -1778,7 +1753,6 @@ void bnet_HttpRequest_SetAdditionalInfo_UgcUploadDetails(void* apArg1)
     *((char*)apArg1 + 0x10) = 0;
     bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_UgcUploadDetails
 
 // @f4 0x14262afe0
 namespace ns_bnet_HttpRequest_SetError_UgcUploadDetails {
@@ -1812,12 +1786,10 @@ void bnet_HttpRequest_SetOperationId_UgcUploadDetails(Object* obj, void* value)
 }   // namespace ns_bnet_HttpRequest_SetOperationId_UgcUploadDetails
 
 // @f4 0x14262b180
-namespace ns_bnet_HttpRequest_SetSetupError_UgcUploadDetails {
 void bnet_HttpRequest_SetSetupError_UgcUploadDetails(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_UgcUploadDetails
 
 // @f4 0x14262bcb0
 namespace ns_bnet_HttpRequest_ctor_UgcCreationResult {
@@ -1996,12 +1968,10 @@ void* bnet_HttpRequest_GetBody_UgcCreationResult(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_UgcCreationResult
 
 // @f4 0x14262d060
-namespace ns_bnet_HttpRequest_GetBodySize_UgcCreationResult {
 void* bnet_HttpRequest_GetBodySize_UgcCreationResult(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_UgcCreationResult
 
 // @f4 0x14262d090
 namespace ns_bnet_HttpRequest_GetOperationId_UgcCreationResult {
@@ -2048,7 +2018,6 @@ void bnet_HttpRequest_IsSslCertificateIgnored_UgcCreationResult(Object* apArg1)
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_UgcCreationResult
 
 // @f4 0x14262d0f0
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_UgcCreationResult {
 void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
 void bnet_HttpRequest_SetAdditionalInfo_UgcCreationResult(void* apArg1)
@@ -2062,7 +2031,6 @@ void bnet_HttpRequest_SetAdditionalInfo_UgcCreationResult(void* apArg1)
     *((char*)apArg1 + 0x10) = 0;
     bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_UgcCreationResult
 
 // @f4 0x14262d130
 namespace ns_bnet_HttpRequest_SetError_UgcCreationResult {
@@ -2096,12 +2064,10 @@ void bnet_HttpRequest_SetOperationId_UgcCreationResult(Object* obj, void* value)
 }   // namespace ns_bnet_HttpRequest_SetOperationId_UgcCreationResult
 
 // @f4 0x14262d2d0
-namespace ns_bnet_HttpRequest_SetSetupError_UgcCreationResult {
 void bnet_HttpRequest_SetSetupError_UgcCreationResult(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_UgcCreationResult
 
 // @f4 0x14262e470
 namespace ns_bnet_HttpRequest_ctor_UgcContent_25 {
@@ -2280,12 +2246,10 @@ void* bnet_HttpRequest_GetBody_UgcContent_25(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_UgcContent_25
 
 // @f4 0x14262eb00
-namespace ns_bnet_HttpRequest_GetBodySize_UgcContent_25 {
 void* bnet_HttpRequest_GetBodySize_UgcContent_25(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_UgcContent_25
 
 // @f4 0x14262eb10
 namespace ns_bnet_HttpRequest_GetOperationId_UgcContent_25 {
@@ -2332,7 +2296,6 @@ void bnet_HttpRequest_IsSslCertificateIgnored_UgcContent_25(Object* apArg1)
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_UgcContent_25
 
 // @f4 0x14262eb40
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_UgcContent_25 {
 void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
 void bnet_HttpRequest_SetAdditionalInfo_UgcContent_25(void* apArg1)
@@ -2346,7 +2309,6 @@ void bnet_HttpRequest_SetAdditionalInfo_UgcContent_25(void* apArg1)
     *((char*)apArg1 + 0x10) = 0;
     bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_UgcContent_25
 
 // @f4 0x14262eb80
 namespace ns_bnet_HttpRequest_SetError_UgcContent_25 {
@@ -2380,12 +2342,10 @@ void bnet_HttpRequest_SetOperationId_UgcContent_25(Object* obj, void* value)
 }   // namespace ns_bnet_HttpRequest_SetOperationId_UgcContent_25
 
 // @f4 0x14262ed20
-namespace ns_bnet_HttpRequest_SetSetupError_UgcContent_25 {
 void bnet_HttpRequest_SetSetupError_UgcContent_25(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_UgcContent_25
 
 // @f4 0x14262f680
 namespace ns_bnet_HttpRequest_ctor_UgcListCategoriesResult {
@@ -2564,12 +2524,10 @@ void* bnet_HttpRequest_GetBody_UgcListCategoriesResult(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_UgcListCategoriesResult
 
 // @f4 0x142630300
-namespace ns_bnet_HttpRequest_GetBodySize_UgcListCategoriesResult {
 void* bnet_HttpRequest_GetBodySize_UgcListCategoriesResult(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_UgcListCategoriesResult
 
 // @f4 0x142630310
 namespace ns_bnet_HttpRequest_GetOperationId_UgcListCategoriesResult {
@@ -2616,7 +2574,6 @@ void bnet_HttpRequest_IsSslCertificateIgnored_UgcListCategoriesResult(Object* ap
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_UgcListCategoriesResult
 
 // @f4 0x1426303b0
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_UgcListCategoriesResult {
 void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
 void bnet_HttpRequest_SetAdditionalInfo_UgcListCategoriesResult(void* apArg1)
@@ -2630,7 +2587,6 @@ void bnet_HttpRequest_SetAdditionalInfo_UgcListCategoriesResult(void* apArg1)
     *((char*)apArg1 + 0x10) = 0;
     bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_UgcListCategoriesResult
 
 // @f4 0x1426303f0
 namespace ns_bnet_HttpRequest_SetError_UgcListCategoriesResult {
@@ -2664,12 +2620,10 @@ void bnet_HttpRequest_SetOperationId_UgcListCategoriesResult(Object* obj, void* 
 }   // namespace ns_bnet_HttpRequest_SetOperationId_UgcListCategoriesResult
 
 // @f4 0x142630590
-namespace ns_bnet_HttpRequest_SetSetupError_UgcListCategoriesResult {
 void bnet_HttpRequest_SetSetupError_UgcListCategoriesResult(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_UgcListCategoriesResult
 
 // @f4 0x142631970
 namespace ns_bnet_HttpRequest_ctor_32_16 {
@@ -2848,12 +2802,10 @@ void* bnet_HttpRequest_GetBody_32_16(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_32_16
 
 // @f4 0x142632640
-namespace ns_bnet_HttpRequest_GetBodySize_32_16 {
 void* bnet_HttpRequest_GetBodySize_32_16(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_32_16
 
 // @f4 0x142632660
 namespace ns_bnet_HttpRequest_GetOperationId_32_16 {
@@ -2900,7 +2852,6 @@ void bnet_HttpRequest_IsSslCertificateIgnored_32_16(Object* apArg1)
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_32_16
 
 // @f4 0x1426326f0
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_32_16 {
 void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
 void bnet_HttpRequest_SetAdditionalInfo_32_16(void* apArg1)
@@ -2914,7 +2865,6 @@ void bnet_HttpRequest_SetAdditionalInfo_32_16(void* apArg1)
     *((char*)apArg1 + 0x10) = 0;
     bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_32_16
 
 // @f4 0x142632730
 namespace ns_bnet_HttpRequest_SetError_32_16 {
@@ -2948,12 +2898,10 @@ void bnet_HttpRequest_SetOperationId_32_16(Object* obj, void* value)
 }   // namespace ns_bnet_HttpRequest_SetOperationId_32_16
 
 // @f4 0x1426328d0
-namespace ns_bnet_HttpRequest_SetSetupError_32_16 {
 void bnet_HttpRequest_SetSetupError_32_16(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_32_16
 
 // @f4 0x142633960
 namespace ns_bnet_HttpRequest_ctor_Platform {
@@ -3132,12 +3080,10 @@ void* bnet_HttpRequest_GetBody_Platform(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_Platform
 
 // @f4 0x1426343a0
-namespace ns_bnet_HttpRequest_GetBodySize_Platform {
 void* bnet_HttpRequest_GetBodySize_Platform(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_Platform
 
 // @f4 0x1426343c0
 namespace ns_bnet_HttpRequest_GetOperationId_Platform {
@@ -3184,7 +3130,6 @@ void bnet_HttpRequest_IsSslCertificateIgnored_Platform(Object* apArg1)
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_Platform
 
 // @f4 0x1426345c0
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_Platform {
 void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
 void bnet_HttpRequest_SetAdditionalInfo_Platform(void* apArg1)
@@ -3198,7 +3143,6 @@ void bnet_HttpRequest_SetAdditionalInfo_Platform(void* apArg1)
     *((char*)apArg1 + 0x10) = 0;
     bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_Platform
 
 // @f4 0x142634600
 namespace ns_bnet_HttpRequest_SetError_Platform {
@@ -3232,12 +3176,10 @@ void bnet_HttpRequest_SetOperationId_Platform(Object* obj, void* value)
 }   // namespace ns_bnet_HttpRequest_SetOperationId_Platform
 
 // @f4 0x1426347a0
-namespace ns_bnet_HttpRequest_SetSetupError_Platform {
 void bnet_HttpRequest_SetSetupError_Platform(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_Platform
 
 // @f4 0x142635770
 namespace ns_bnet_HttpRequest_ctor_128_8 {
@@ -3416,12 +3358,10 @@ void* bnet_HttpRequest_GetBody_128_8(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_128_8
 
 // @f4 0x1426362f0
-namespace ns_bnet_HttpRequest_GetBodySize_128_8 {
 void* bnet_HttpRequest_GetBodySize_128_8(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_128_8
 
 // @f4 0x142636310
 namespace ns_bnet_HttpRequest_GetOperationId_128_8 {
@@ -3468,7 +3408,6 @@ void bnet_HttpRequest_IsSslCertificateIgnored_128_8(Object* apArg1)
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_128_8
 
 // @f4 0x142636390
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_128_8 {
 void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
 void bnet_HttpRequest_SetAdditionalInfo_128_8(void* apArg1)
@@ -3482,7 +3421,6 @@ void bnet_HttpRequest_SetAdditionalInfo_128_8(void* apArg1)
     *((char*)apArg1 + 0x10) = 0;
     bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_128_8
 
 // @f4 0x1426363d0
 namespace ns_bnet_HttpRequest_SetError_128_8 {
@@ -3516,12 +3454,10 @@ void bnet_HttpRequest_SetOperationId_128_8(Object* obj, void* value)
 }   // namespace ns_bnet_HttpRequest_SetOperationId_128_8
 
 // @f4 0x142636570
-namespace ns_bnet_HttpRequest_SetSetupError_128_8 {
 void bnet_HttpRequest_SetSetupError_128_8(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_128_8
 
 // @f4 0x142637320
 namespace ns_bnet_HttpRequest_ctor_UgcAuthor {
@@ -3700,12 +3636,10 @@ void* bnet_HttpRequest_GetBody_UgcAuthor(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_UgcAuthor
 
 // @f4 0x142637ca0
-namespace ns_bnet_HttpRequest_GetBodySize_UgcAuthor {
 void* bnet_HttpRequest_GetBodySize_UgcAuthor(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_UgcAuthor
 
 // @f4 0x142637cc0
 namespace ns_bnet_HttpRequest_GetOperationId_UgcAuthor {
@@ -3752,7 +3686,6 @@ void bnet_HttpRequest_IsSslCertificateIgnored_UgcAuthor(Object* apArg1)
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_UgcAuthor
 
 // @f4 0x142637d30
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_UgcAuthor {
 void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
 void bnet_HttpRequest_SetAdditionalInfo_UgcAuthor(void* apArg1)
@@ -3766,7 +3699,6 @@ void bnet_HttpRequest_SetAdditionalInfo_UgcAuthor(void* apArg1)
     *((char*)apArg1 + 0x10) = 0;
     bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_UgcAuthor
 
 // @f4 0x142637d70
 namespace ns_bnet_HttpRequest_SetError_UgcAuthor {
@@ -3800,12 +3732,10 @@ void bnet_HttpRequest_SetOperationId_UgcAuthor(Object* obj, void* value)
 }   // namespace ns_bnet_HttpRequest_SetOperationId_UgcAuthor
 
 // @f4 0x142637f10
-namespace ns_bnet_HttpRequest_SetSetupError_UgcAuthor {
 void bnet_HttpRequest_SetSetupError_UgcAuthor(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_UgcAuthor
 
 // @f4 0x142638520
 namespace ns_bnet_HttpRequest_ctor_UgcNotification {
@@ -4047,7 +3977,6 @@ void bnet_HttpRequest_IsSslCertificateIgnored_UgcNotification(Object* apArg1)
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_UgcNotification
 
 // @f4 0x142639270
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_UgcNotification {
 void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
 void bnet_HttpRequest_SetAdditionalInfo_UgcNotification(void* apArg1)
@@ -4061,7 +3990,6 @@ void bnet_HttpRequest_SetAdditionalInfo_UgcNotification(void* apArg1)
     *((char*)apArg1 + 0x10) = 0;
     bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_UgcNotification
 
 // @f4 0x1426392b0
 namespace ns_bnet_HttpRequest_SetError_UgcNotification {
@@ -4095,12 +4023,10 @@ void bnet_HttpRequest_SetOperationId_UgcNotification(Object* obj, void* value)
 }   // namespace ns_bnet_HttpRequest_SetOperationId_UgcNotification
 
 // @f4 0x142639450
-namespace ns_bnet_HttpRequest_SetSetupError_UgcNotification {
 void bnet_HttpRequest_SetSetupError_UgcNotification(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_UgcNotification
 
 // @f4 0x14263b280
 namespace ns_bnet_HttpRequest_ctor_10_16 {
@@ -4279,12 +4205,10 @@ void* bnet_HttpRequest_GetBody_10_16(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_10_16
 
 // @f4 0x14263be50
-namespace ns_bnet_HttpRequest_GetBodySize_10_16 {
 void* bnet_HttpRequest_GetBodySize_10_16(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_10_16
 
 // @f4 0x14263be60
 namespace ns_bnet_HttpRequest_GetOperationId_10_16 {
@@ -4331,7 +4255,6 @@ void bnet_HttpRequest_IsSslCertificateIgnored_10_16(Object* apArg1)
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_10_16
 
 // @f4 0x14263bea0
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_10_16 {
 void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
 void bnet_HttpRequest_SetAdditionalInfo_10_16(void* apArg1)
@@ -4345,7 +4268,6 @@ void bnet_HttpRequest_SetAdditionalInfo_10_16(void* apArg1)
     *((char*)apArg1 + 0x10) = 0;
     bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_10_16
 
 // @f4 0x14263bee0
 namespace ns_bnet_HttpRequest_SetError_10_16 {
@@ -4379,12 +4301,10 @@ void bnet_HttpRequest_SetOperationId_10_16(Object* obj, void* value)
 }   // namespace ns_bnet_HttpRequest_SetOperationId_10_16
 
 // @f4 0x14263c080
-namespace ns_bnet_HttpRequest_SetSetupError_10_16 {
 void bnet_HttpRequest_SetSetupError_10_16(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_10_16
 
 // @f4 0x14263e390
 namespace ns_bnet_HttpRequest_ctor_UgcReleaseNote {
@@ -4567,12 +4487,10 @@ void* bnet_HttpRequest_GetBody_UgcReleaseNote(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_UgcReleaseNote
 
 // @f4 0x14263f280
-namespace ns_bnet_HttpRequest_GetBodySize_UgcReleaseNote {
 void* bnet_HttpRequest_GetBodySize_UgcReleaseNote(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_UgcReleaseNote
 
 // @f4 0x14263f2a0
 namespace ns_bnet_HttpRequest_GetOperationId_UgcReleaseNote {
@@ -4619,7 +4537,6 @@ void bnet_HttpRequest_IsSslCertificateIgnored_UgcReleaseNote(Object* apArg1)
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_UgcReleaseNote
 
 // @f4 0x14263f2e0
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_UgcReleaseNote {
 void bnet_impl_detail_FixedString_Append_char_512(void* request);
 
 // Resets the request slot embedded in the inner object and forwards it when no request is active.
@@ -4633,10 +4550,8 @@ void bnet_HttpRequest_SetAdditionalInfo_UgcReleaseNote(void* self)
         return bnet_impl_detail_FixedString_Append_char_512(slot);
     }
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_UgcReleaseNote
 
 // @f4 0x14263f320
-namespace ns_bnet_HttpRequest_SetError_UgcReleaseNote {
 uint64_t bnet_impl_UniquePtrFactory_StaticCast_UgcReleaseNote(uint64_t, uint64_t, uint64_t, uint64_t, uint32_t);
 
 uint64_t bnet_HttpRequest_SetError_UgcReleaseNote(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
@@ -4646,7 +4561,6 @@ uint64_t bnet_HttpRequest_SetError_UgcReleaseNote(uint64_t arg1, uint64_t arg2, 
     bnet_impl_UniquePtrFactory_StaticCast_UgcReleaseNote(arg2, arg1 + 0x22648, arg3, arg4, 0);
     return arg2;
 }
-}   // namespace ns_bnet_HttpRequest_SetError_UgcReleaseNote
 
 // @f4 0x14263f370
 namespace ns_bnet_HttpRequest_SetOperationId_UgcReleaseNote {
@@ -4663,12 +4577,10 @@ void bnet_HttpRequest_SetOperationId_UgcReleaseNote(Object* obj, void* value)
 }   // namespace ns_bnet_HttpRequest_SetOperationId_UgcReleaseNote
 
 // @f4 0x14263f4d0
-namespace ns_bnet_HttpRequest_SetSetupError_UgcReleaseNote {
 void bnet_HttpRequest_SetSetupError_UgcReleaseNote(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_UgcReleaseNote
 
 // @f4 0x14264c750
 namespace ns_bnet_HttpRequest_bnet_Callback_bool_bnet_HttpResponseInfo_ctor {
@@ -4865,12 +4777,10 @@ void* bnet_HttpRequest_bnet_Callback_bool_bnet_HttpResponseInfo_GetBody(StandInS
 }   // namespace ns_bnet_HttpRequest_bnet_Callback_bool_bnet_HttpResponseInfo_GetBody
 
 // @f4 0x14264cda0
-namespace ns_bnet_HttpRequest_bnet_Callback_bool_bnet_HttpResponseInfo_GetBodySize {
 void* bnet_HttpRequest_bnet_Callback_bool_bnet_HttpResponseInfo_GetBodySize(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_bnet_Callback_bool_bnet_HttpResponseInfo_GetBodySize
 
 // @f4 0x14264cdb0
 namespace ns_bnet_HttpRequest_bnet_Callback_bool_bnet_HttpResponseInfo_GetOperationId {
@@ -4988,12 +4898,10 @@ void bnet_HttpRequest_bnet_Callback_bool_bnet_HttpResponseInfo_SetOperationId(Ob
 }   // namespace ns_bnet_HttpRequest_bnet_Callback_bool_bnet_HttpResponseInfo_SetOperationId
 
 // @f4 0x14264cfc0
-namespace ns_bnet_HttpRequest_bnet_Callback_bool_bnet_HttpResponseInfo_SetSetupError {
 void bnet_HttpRequest_bnet_Callback_bool_bnet_HttpResponseInfo_SetSetupError(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_bnet_Callback_bool_bnet_HttpResponseInfo_SetSetupError
 
 // @f4 0x142650240
 namespace ns_bnet_HttpRequest_ctor_AccountLinkingResult {
@@ -5172,12 +5080,10 @@ void* bnet_HttpRequest_GetBody_AccountLinkingResult(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_AccountLinkingResult
 
 // @f4 0x142650ee0
-namespace ns_bnet_HttpRequest_GetBodySize_AccountLinkingResult {
 void* bnet_HttpRequest_GetBodySize_AccountLinkingResult(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_AccountLinkingResult
 
 // @f4 0x142650ef0
 namespace ns_bnet_HttpRequest_GetOperationId_AccountLinkingResult {
@@ -5224,7 +5130,6 @@ void bnet_HttpRequest_IsSslCertificateIgnored_AccountLinkingResult(Object* apArg
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_AccountLinkingResult
 
 // @f4 0x142650f60
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_AccountLinkingResult {
 void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
 void bnet_HttpRequest_SetAdditionalInfo_AccountLinkingResult(void* apArg1)
@@ -5238,7 +5143,6 @@ void bnet_HttpRequest_SetAdditionalInfo_AccountLinkingResult(void* apArg1)
     *((char*)apArg1 + 0x10) = 0;
     bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_AccountLinkingResult
 
 // @f4 0x142651000
 namespace ns_bnet_HttpRequest_SetError_AccountLinkingResult {
@@ -5272,12 +5176,10 @@ void bnet_HttpRequest_SetOperationId_AccountLinkingResult(Object* obj, void* val
 }   // namespace ns_bnet_HttpRequest_SetOperationId_AccountLinkingResult
 
 // @f4 0x1426511a0
-namespace ns_bnet_HttpRequest_SetSetupError_AccountLinkingResult {
 void bnet_HttpRequest_SetSetupError_AccountLinkingResult(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_AccountLinkingResult
 
 // @f4 0x14265d9c0
 namespace ns_bnet_HttpRequest_ctor_TwitchAccountInfoResult {
@@ -5456,12 +5358,10 @@ void* bnet_HttpRequest_GetBody_TwitchAccountInfoResult(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_TwitchAccountInfoResult
 
 // @f4 0x14265e3a0
-namespace ns_bnet_HttpRequest_GetBodySize_TwitchAccountInfoResult {
 void* bnet_HttpRequest_GetBodySize_TwitchAccountInfoResult(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_TwitchAccountInfoResult
 
 // @f4 0x14265e3c0
 namespace ns_bnet_HttpRequest_GetOperationId_TwitchAccountInfoResult {
@@ -5508,7 +5408,6 @@ void bnet_HttpRequest_IsSslCertificateIgnored_TwitchAccountInfoResult(Object* ap
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_TwitchAccountInfoResult
 
 // @f4 0x14265e450
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_TwitchAccountInfoResult {
 void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
 void bnet_HttpRequest_SetAdditionalInfo_TwitchAccountInfoResult(void* apArg1)
@@ -5522,7 +5421,6 @@ void bnet_HttpRequest_SetAdditionalInfo_TwitchAccountInfoResult(void* apArg1)
     *((char*)apArg1 + 0x10) = 0;
     bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_TwitchAccountInfoResult
 
 // @f4 0x14265e490
 namespace ns_bnet_HttpRequest_SetError_TwitchAccountInfoResult {
@@ -5556,12 +5454,10 @@ void bnet_HttpRequest_SetOperationId_TwitchAccountInfoResult(Object* obj, void* 
 }   // namespace ns_bnet_HttpRequest_SetOperationId_TwitchAccountInfoResult
 
 // @f4 0x14265e630
-namespace ns_bnet_HttpRequest_SetSetupError_TwitchAccountInfoResult {
 void bnet_HttpRequest_SetSetupError_TwitchAccountInfoResult(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_TwitchAccountInfoResult
 
 // @f4 0x14265f410
 namespace ns_bnet_HttpRequest_ctor_SessionValidateResult {
@@ -5740,12 +5636,10 @@ void* bnet_HttpRequest_GetBody_SessionValidateResult(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_SessionValidateResult
 
 // @f4 0x14265fe60
-namespace ns_bnet_HttpRequest_GetBodySize_SessionValidateResult {
 void* bnet_HttpRequest_GetBodySize_SessionValidateResult(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_SessionValidateResult
 
 // @f4 0x14265fe80
 namespace ns_bnet_HttpRequest_GetOperationId_SessionValidateResult {
@@ -5792,7 +5686,6 @@ void bnet_HttpRequest_IsSslCertificateIgnored_SessionValidateResult(Object* apAr
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_SessionValidateResult
 
 // @f4 0x14265fec0
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_SessionValidateResult {
 void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
 void bnet_HttpRequest_SetAdditionalInfo_SessionValidateResult(void* apArg1)
@@ -5806,7 +5699,6 @@ void bnet_HttpRequest_SetAdditionalInfo_SessionValidateResult(void* apArg1)
     *((char*)apArg1 + 0x10) = 0;
     bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_SessionValidateResult
 
 // @f4 0x14265ff00
 namespace ns_bnet_HttpRequest_SetError_SessionValidateResult {
@@ -5840,12 +5732,10 @@ void bnet_HttpRequest_SetOperationId_SessionValidateResult(Object* obj, void* va
 }   // namespace ns_bnet_HttpRequest_SetOperationId_SessionValidateResult
 
 // @f4 0x1426600a0
-namespace ns_bnet_HttpRequest_SetSetupError_SessionValidateResult {
 void bnet_HttpRequest_SetSetupError_SessionValidateResult(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_SessionValidateResult
 
 // @f4 0x1426603d0
 namespace ns_bnet_HttpRequest_ctor_AccountInfoResult {
@@ -6038,12 +5928,10 @@ void* BigBuffer_GetData(BigBuffer* self)
 }   // namespace ns_bnet_HttpRequest_GetBody_AccountInfoResult
 
 // @f4 0x142660ca0
-namespace ns_bnet_HttpRequest_GetBodySize_AccountInfoResult {
 void* bnet_HttpRequest_GetBodySize_AccountInfoResult(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_AccountInfoResult
 
 // @f4 0x142660cc0
 namespace ns_bnet_HttpRequest_GetOperationId_AccountInfoResult {
@@ -6090,7 +5978,6 @@ void bnet_HttpRequest_IsSslCertificateIgnored_AccountInfoResult(Object* apArg1)
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_AccountInfoResult
 
 // @f4 0x142660d00
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_AccountInfoResult {
 void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
 void bnet_HttpRequest_SetAdditionalInfo_AccountInfoResult(void* apArg1)
@@ -6104,7 +5991,6 @@ void bnet_HttpRequest_SetAdditionalInfo_AccountInfoResult(void* apArg1)
     *((char*)apArg1 + 0x10) = 0;
     bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_AccountInfoResult
 
 // @f4 0x142660d40
 namespace ns_bnet_HttpRequest_SetError_AccountInfoResult {
@@ -6138,12 +6024,10 @@ void bnet_HttpRequest_SetOperationId_AccountInfoResult(Object* obj, void* value)
 }   // namespace ns_bnet_HttpRequest_SetOperationId_AccountInfoResult
 
 // @f4 0x142660ee0
-namespace ns_bnet_HttpRequest_SetSetupError_AccountInfoResult {
 void bnet_HttpRequest_SetSetupError_AccountInfoResult(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_AccountInfoResult
 
 // @f4 0x142664e80
 namespace ns_bnet_HttpRequest_ctor_ExternalIdAccountInfo {
@@ -6364,12 +6248,10 @@ void* bnet_HttpRequest_GetBody_ExternalIdAccountInfo(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_ExternalIdAccountInfo
 
 // @f4 0x142666460
-namespace ns_bnet_HttpRequest_GetBodySize_ExternalIdAccountInfo {
 void* bnet_HttpRequest_GetBodySize_ExternalIdAccountInfo(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_ExternalIdAccountInfo
 
 // @f4 0x142666490
 namespace ns_bnet_HttpRequest_GetOperationId_ExternalIdAccountInfo {
@@ -6416,7 +6298,6 @@ void bnet_HttpRequest_IsSslCertificateIgnored_ExternalIdAccountInfo(Object* apAr
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_ExternalIdAccountInfo
 
 // @f4 0x142666580
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_ExternalIdAccountInfo {
 void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
 void bnet_HttpRequest_SetAdditionalInfo_ExternalIdAccountInfo(void* apArg1)
@@ -6430,7 +6311,6 @@ void bnet_HttpRequest_SetAdditionalInfo_ExternalIdAccountInfo(void* apArg1)
     *((char*)apArg1 + 0x10) = 0;
     bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_ExternalIdAccountInfo
 
 // @f4 0x1426665c0
 namespace ns_bnet_HttpRequest_SetError_ExternalIdAccountInfo {
@@ -6464,12 +6344,10 @@ void bnet_HttpRequest_SetOperationId_ExternalIdAccountInfo(Object* obj, void* va
 }   // namespace ns_bnet_HttpRequest_SetOperationId_ExternalIdAccountInfo
 
 // @f4 0x142666760
-namespace ns_bnet_HttpRequest_SetSetupError_ExternalIdAccountInfo {
 void bnet_HttpRequest_SetSetupError_ExternalIdAccountInfo(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_ExternalIdAccountInfo
 
 // @f4 0x142667a20
 namespace ns_bnet_HttpRequest_ctor_FixedString_2000 {
@@ -6657,12 +6535,10 @@ void* bnet_HttpRequest_GetBody_FixedString_2000(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_FixedString_2000
 
 // @f4 0x142668340
-namespace ns_bnet_HttpRequest_GetBodySize_FixedString_2000 {
 void* bnet_HttpRequest_GetBodySize_FixedString_2000(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_FixedString_2000
 
 // @f4 0x142668360
 namespace ns_bnet_HttpRequest_GetOperationId_FixedString_2000 {
@@ -6731,7 +6607,6 @@ extern "C" void bnet_HttpRequest_SetAdditionalInfo_FixedString_2000(Cls* self)
 }   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_FixedString_2000
 
 // @f4 0x1426683e0
-namespace ns_bnet_HttpRequest_SetError_FixedString_2000 {
 uint64_t bnet_impl_UniquePtrFactory_StaticCast_FixedString_2000(uint64_t, uint64_t, uint64_t, uint64_t, uint32_t);
 
 uint64_t bnet_HttpRequest_SetError_FixedString_2000(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
@@ -6741,7 +6616,6 @@ uint64_t bnet_HttpRequest_SetError_FixedString_2000(uint64_t arg1, uint64_t arg2
     bnet_impl_UniquePtrFactory_StaticCast_FixedString_2000(arg2, arg1 + 0x22648, arg3, arg4, 0);
     return arg2;
 }
-}   // namespace ns_bnet_HttpRequest_SetError_FixedString_2000
 
 // @f4 0x142668430
 namespace ns_bnet_HttpRequest_SetOperationId_FixedString_2000 {
@@ -6758,12 +6632,10 @@ void bnet_HttpRequest_SetOperationId_FixedString_2000(Object* obj, void* value)
 }   // namespace ns_bnet_HttpRequest_SetOperationId_FixedString_2000
 
 // @f4 0x142668590
-namespace ns_bnet_HttpRequest_SetSetupError_FixedString_2000 {
 void bnet_HttpRequest_SetSetupError_FixedString_2000(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_FixedString_2000
 
 // @f4 0x142670610
 namespace ns_bnet_HttpRequest_ctor_Vector {
@@ -6942,12 +6814,10 @@ void* bnet_HttpRequest_GetBody_Vector(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_Vector
 
 // @f4 0x142671bc0
-namespace ns_bnet_HttpRequest_GetBodySize_Vector {
 void* bnet_HttpRequest_GetBodySize_Vector(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_Vector
 
 // @f4 0x142671bd0
 namespace ns_bnet_HttpRequest_GetOperationId_Vector {
@@ -6994,7 +6864,6 @@ void bnet_HttpRequest_IsSslCertificateIgnored_Vector(Object* apArg1)
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_Vector
 
 // @f4 0x142671c80
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_Vector {
 void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
 void bnet_HttpRequest_SetAdditionalInfo_Vector(void* apArg1)
@@ -7008,7 +6877,6 @@ void bnet_HttpRequest_SetAdditionalInfo_Vector(void* apArg1)
     *((char*)apArg1 + 0x10) = 0;
     bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_Vector
 
 // @f4 0x142671cc0
 namespace ns_bnet_HttpRequest_SetError_Vector {
@@ -7042,12 +6910,10 @@ void bnet_HttpRequest_SetOperationId_Vector(Object* obj, void* value)
 }   // namespace ns_bnet_HttpRequest_SetOperationId_Vector
 
 // @f4 0x142671e60
-namespace ns_bnet_HttpRequest_SetSetupError_Vector {
 void bnet_HttpRequest_SetSetupError_Vector(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_Vector
 
 // @f4 0x142672640
 namespace ns_bnet_HttpRequest_ctor_ConsumeResponse {
@@ -7230,12 +7096,10 @@ void* bnet_HttpRequest_GetBody_ConsumeResponse(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_ConsumeResponse
 
 // @f4 0x1426741d0
-namespace ns_bnet_HttpRequest_GetBodySize_ConsumeResponse {
 void* bnet_HttpRequest_GetBodySize_ConsumeResponse(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_ConsumeResponse
 
 // @f4 0x1426741f0
 namespace ns_bnet_HttpRequest_GetOperationId_ConsumeResponse {
@@ -7282,7 +7146,6 @@ void bnet_HttpRequest_IsSslCertificateIgnored_ConsumeResponse(Object* apArg1)
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_ConsumeResponse
 
 // @f4 0x142674260
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_ConsumeResponse {
 // name: vtable bnet::Entitlements::ConsumeRequest slot 6
 
 void bnet_impl_detail_FixedString_Append_char_512(void* sub);
@@ -7298,10 +7161,8 @@ void ConsumeRequest_ResetResponse(void* self)
     *(uint8_t*)(sub + 0x10) = 0;
     bnet_impl_detail_FixedString_Append_char_512(sub);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_ConsumeResponse
 
 // @f4 0x1426742a0
-namespace ns_bnet_HttpRequest_SetError_ConsumeResponse {
 uint64_t bnet_impl_UniquePtrFactory_StaticCast_ConsumeResponse(uint64_t, uint64_t, uint64_t, uint64_t, uint32_t);
 
 uint64_t bnet_HttpRequest_SetError_ConsumeResponse(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
@@ -7311,7 +7172,6 @@ uint64_t bnet_HttpRequest_SetError_ConsumeResponse(uint64_t arg1, uint64_t arg2,
     bnet_impl_UniquePtrFactory_StaticCast_ConsumeResponse(arg2, arg1 + 0x22648, arg3, arg4, 0);
     return arg2;
 }
-}   // namespace ns_bnet_HttpRequest_SetError_ConsumeResponse
 
 // @f4 0x1426742f0
 namespace ns_bnet_HttpRequest_SetOperationId_ConsumeResponse {
@@ -7328,12 +7188,10 @@ void bnet_HttpRequest_SetOperationId_ConsumeResponse(Object* obj, void* value)
 }   // namespace ns_bnet_HttpRequest_SetOperationId_ConsumeResponse
 
 // @f4 0x142674450
-namespace ns_bnet_HttpRequest_SetSetupError_ConsumeResponse {
 void bnet_HttpRequest_SetSetupError_ConsumeResponse(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_ConsumeResponse
 
 // @f4 0x142684db0
 namespace ns_bnet_HttpRequest_ctor_Balance {
@@ -7516,12 +7374,10 @@ void* bnet_HttpRequest_GetBody_Balance(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_Balance
 
 // @f4 0x1426857b0
-namespace ns_bnet_HttpRequest_GetBodySize_Balance {
 void* bnet_HttpRequest_GetBodySize_Balance(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_Balance
 
 // @f4 0x1426857c0
 namespace ns_bnet_HttpRequest_GetOperationId_Balance {
@@ -7568,7 +7424,6 @@ void bnet_HttpRequest_IsSslCertificateIgnored_Balance(Object* apArg1)
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_Balance
 
 // @f4 0x1426857f0
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_Balance {
 void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
 void bnet_HttpRequest_SetAdditionalInfo_Balance(void* apArg1)
@@ -7582,7 +7437,6 @@ void bnet_HttpRequest_SetAdditionalInfo_Balance(void* apArg1)
     *((char*)apArg1 + 0x10) = 0;
     bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_Balance
 
 // @f4 0x142685830
 namespace ns_bnet_HttpRequest_SetError_Balance {
@@ -7616,12 +7470,10 @@ void bnet_HttpRequest_SetOperationId_Balance(Object* obj, void* value)
 }   // namespace ns_bnet_HttpRequest_SetOperationId_Balance
 
 // @f4 0x1426859d0
-namespace ns_bnet_HttpRequest_SetSetupError_Balance {
 void bnet_HttpRequest_SetSetupError_Balance(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_Balance
 
 // @f4 0x142685de0
 namespace ns_bnet_HttpRequest_ctor_PurchaseResult {
@@ -7861,12 +7713,10 @@ void* bnet_HttpRequest_GetBody_PurchaseResult(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_PurchaseResult
 
 // @f4 0x1426867b0
-namespace ns_bnet_HttpRequest_GetBodySize_PurchaseResult {
 void* bnet_HttpRequest_GetBodySize_PurchaseResult(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_PurchaseResult
 
 // @f4 0x1426867c0
 namespace ns_bnet_HttpRequest_GetOperationId_PurchaseResult {
@@ -7913,7 +7763,6 @@ void bnet_HttpRequest_IsSslCertificateIgnored_PurchaseResult(Object* apArg1)
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_PurchaseResult
 
 // @f4 0x142686810
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_PurchaseResult {
 void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
 void bnet_HttpRequest_SetAdditionalInfo_PurchaseResult(void* apArg1)
@@ -7927,7 +7776,6 @@ void bnet_HttpRequest_SetAdditionalInfo_PurchaseResult(void* apArg1)
     *((char*)apArg1 + 0x10) = 0;
     bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_PurchaseResult
 
 // @f4 0x142686850
 namespace ns_bnet_HttpRequest_SetError_PurchaseResult {
@@ -7961,12 +7809,10 @@ void bnet_HttpRequest_SetOperationId_PurchaseResult(Object* obj, void* value)
 }   // namespace ns_bnet_HttpRequest_SetOperationId_PurchaseResult
 
 // @f4 0x1426869f0
-namespace ns_bnet_HttpRequest_SetSetupError_PurchaseResult {
 void bnet_HttpRequest_SetSetupError_PurchaseResult(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_PurchaseResult
 
 // @f4 0x14268b3b0
 namespace ns_bnet_HttpRequest_ctor_Catalog_Item {
@@ -8150,12 +7996,10 @@ void* bnet_HttpRequest_GetBody_Catalog_Item(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_Catalog_Item
 
 // @f4 0x14268ca50
-namespace ns_bnet_HttpRequest_GetBodySize_Catalog_Item {
 void* bnet_HttpRequest_GetBodySize_Catalog_Item(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_Catalog_Item
 
 // @f4 0x14268ca70
 namespace ns_bnet_HttpRequest_GetOperationId_Catalog_Item {
@@ -8202,7 +8046,6 @@ void bnet_HttpRequest_IsSslCertificateIgnored_Catalog_Item(Object* apArg1)
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_Catalog_Item
 
 // @f4 0x14268cb60
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_Catalog_Item {
 void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
 void bnet_HttpRequest_SetAdditionalInfo_Catalog(void* apArg1)
@@ -8216,7 +8059,6 @@ void bnet_HttpRequest_SetAdditionalInfo_Catalog(void* apArg1)
     *((char*)apArg1 + 0x10) = 0;
     bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_Catalog_Item
 
 // @f4 0x14268cba0
 namespace ns_bnet_HttpRequest_SetError_Catalog_Item {
@@ -8250,12 +8092,10 @@ void bnet_HttpRequest_SetOperationId_Catalog_Item(Object* obj, void* value)
 }   // namespace ns_bnet_HttpRequest_SetOperationId_Catalog_Item
 
 // @f4 0x14268cd40
-namespace ns_bnet_HttpRequest_SetSetupError_Catalog_Item {
 void bnet_HttpRequest_SetSetupError_Catalog_Item(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_Catalog_Item
 
 // @f4 0x14268e910
 namespace ns_bnet_HttpRequest_ctor_ListItemsResult {
@@ -8443,21 +8283,17 @@ void* bnet_HttpRequest_GetBody_ListItemsResult(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_ListItemsResult
 
 // @f4 0x142691700
-namespace ns_bnet_HttpRequest_GetBodySize_ListItemsResult {
 void* bnet_HttpRequest_GetBodySize_ListItemsResult(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_ListItemsResult
 
 // @f4 0x142691740
-namespace ns_bnet_HttpRequest_GetOperationId_ListItemsResult {
 void *bnet_HttpRequest_GetOperationId_ListItemsResult(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   void *nested = *reinterpret_cast<void *const *>(bytes + 0x22648);
   return *reinterpret_cast<void *const *>(static_cast<char *>(nested) + 8);
 }
-}   // namespace ns_bnet_HttpRequest_GetOperationId_ListItemsResult
 
 // @f4 0x142691760
 namespace ns_bnet_HttpRequest_GetSetupError_ListItemsResult {
@@ -8491,7 +8327,6 @@ void bnet_HttpRequest_IsSslCertificateIgnored_ListItemsResult(Object* apArg1)
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_ListItemsResult
 
 // @f4 0x1426917d0
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_ListItemsResult {
 // name: vtable bnet::VCCS::Catalog::ListItemsRequest slot 6
 
 void bnet_impl_detail_FixedString_Append_char_512(void* list);
@@ -8507,10 +8342,8 @@ void ListItemsRequest_ResetResponse(void* manager)
     *(uint8_t*)(list + 0x10) = 0;
     bnet_impl_detail_FixedString_Append_char_512(list);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_ListItemsResult
 
 // @f4 0x142691810
-namespace ns_bnet_HttpRequest_SetError_ListItemsResult {
 uint64_t bnet_impl_UniquePtrFactory_StaticCast_ListItemsResult(uint64_t, uint64_t, uint64_t, uint64_t, uint32_t);
 
 uint64_t bnet_HttpRequest_SetError_ListItemsResult(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
@@ -8520,7 +8353,6 @@ uint64_t bnet_HttpRequest_SetError_ListItemsResult(uint64_t arg1, uint64_t arg2,
     bnet_impl_UniquePtrFactory_StaticCast_ListItemsResult(arg2, arg1 + 0x22648, arg3, arg4, 0);
     return arg2;
 }
-}   // namespace ns_bnet_HttpRequest_SetError_ListItemsResult
 
 // @f4 0x142691850
 namespace ns_bnet_HttpRequest_SetOperationId_ListItemsResult {
@@ -8537,12 +8369,10 @@ void bnet_HttpRequest_SetOperationId_ListItemsResult(Object* obj, void* value)
 }   // namespace ns_bnet_HttpRequest_SetOperationId_ListItemsResult
 
 // @f4 0x1426919b0
-namespace ns_bnet_HttpRequest_SetSetupError_ListItemsResult {
 void bnet_HttpRequest_SetSetupError_ListItemsResult(void *object, void *value) {
   char *bytes = static_cast<char *>(object);
   *reinterpret_cast<void **>(bytes + 0x22660) = value;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_ListItemsResult
 
 // @f4 0x142693070
 namespace ns_bnet_HttpRequest_ctor_CMS {
@@ -8732,12 +8562,10 @@ void* bnet_HttpRequest_GetBody_CMS(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_CMS
 
 // @f4 0x1426941e0
-namespace ns_bnet_HttpRequest_GetBodySize_CMS {
 void* bnet_HttpRequest_GetBodySize_CMS(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_CMS
 
 // @f4 0x142694200
 namespace ns_bnet_HttpRequest_GetOperationId_CMS {
@@ -8784,7 +8612,6 @@ void bnet_HttpRequest_IsSslCertificateIgnored_CMS(Object* apArg1)
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_CMS
 
 // @f4 0x142694280
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_CMS {
 void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
 void bnet_HttpRequest_SetAdditionalInfo_CMS(void* apArg1)
@@ -8798,7 +8625,6 @@ void bnet_HttpRequest_SetAdditionalInfo_CMS(void* apArg1)
     *((char*)apArg1 + 0x10) = 0;
     bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_CMS
 
 // @f4 0x1426942c0
 namespace ns_bnet_HttpRequest_SetError_CMS {
@@ -8832,12 +8658,10 @@ void bnet_HttpRequest_SetOperationId_CMS(Object* obj, void* value)
 }   // namespace ns_bnet_HttpRequest_SetOperationId_CMS
 
 // @f4 0x142694460
-namespace ns_bnet_HttpRequest_SetSetupError_CMS {
 void bnet_HttpRequest_SetSetupError_CMS(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_CMS
 
 // @f4 0x142695620
 namespace ns_bnet_HttpRequest_ctor_Status {
@@ -9027,12 +8851,10 @@ void* bnet_HttpRequest_GetBody_Status(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_Status
 
 // @f4 0x142696570
-namespace ns_bnet_HttpRequest_GetBodySize_Status {
 void* bnet_HttpRequest_GetBodySize_Status(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_Status
 
 // @f4 0x142696590
 namespace ns_bnet_HttpRequest_GetOperationId_Status {
@@ -9089,7 +8911,6 @@ void bnet_HttpRequest_IsSslCertificateIgnored_Status(Object* apArg1)
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_Status
 
 // @f4 0x142696650
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_Status {
 void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
 void bnet_HttpRequest_SetAdditionalInfo_Status(void* apArg1)
@@ -9103,7 +8924,6 @@ void bnet_HttpRequest_SetAdditionalInfo_Status(void* apArg1)
     *((char*)apArg1 + 0x10) = 0;
     bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_Status
 
 // @f4 0x142696690
 namespace ns_bnet_HttpRequest_SetError_Status {
@@ -9137,12 +8957,10 @@ void bnet_HttpRequest_SetOperationId_Status(Object* obj, void* value)
 }   // namespace ns_bnet_HttpRequest_SetOperationId_Status
 
 // @f4 0x142696830
-namespace ns_bnet_HttpRequest_SetSetupError_Status {
 void bnet_HttpRequest_SetSetupError_Status(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_Status
 
 // @f4 0x142697a10
 namespace ns_bnet_HttpRequest_bnet_Callback_unsigned_int64_bnet_HttpResponseInfo_ctor {
@@ -9325,12 +9143,10 @@ void* bnet_HttpRequest_GetBody_uint64(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_uint64
 
 // @f4 0x142698060
-namespace ns_bnet_HttpRequest_GetBodySize_uint64 {
 void* bnet_HttpRequest_GetBodySize_uint64(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_uint64
 
 // @f4 0x142698080
 namespace ns_bnet_HttpRequest_GetOperationId_uint64 {
@@ -9407,7 +9223,6 @@ void bnet_HttpRequest_SetAdditionalInfo_uint64(Object* object)
 }   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_uint64
 
 // @f4 0x1426980f0
-namespace ns_bnet_HttpRequest_SetError_uint64 {
 uint64_t bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint32_t);
 
 uint64_t bnet_HttpRequest_SetError_uint64(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
@@ -9417,7 +9232,6 @@ uint64_t bnet_HttpRequest_SetError_uint64(uint64_t arg1, uint64_t arg2, uint64_t
     bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_uint64(arg2, arg1 + 0x22648, arg3, arg4, 0);
     return arg2;
 }
-}   // namespace ns_bnet_HttpRequest_SetError_uint64
 
 // @f4 0x142698130
 namespace ns_bnet_HttpRequest_SetOperationId {
@@ -9434,12 +9248,10 @@ void bnet_HttpRequest_SetOperationId(Object* obj, void* value)
 }   // namespace ns_bnet_HttpRequest_SetOperationId
 
 // @f4 0x142698290
-namespace ns_bnet_HttpRequest_SetSetupError_uint64 {
 void bnet_HttpRequest_SetSetupError_uint64(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_uint64
 
 // @f4 0x14269a500
 namespace ns_bnet_HttpRequest_ctor_CdpFileInfoResult {
@@ -9618,12 +9430,10 @@ void* bnet_HttpRequest_GetBody_CdpFileInfoResult(StandInStruct* obj)
 }   // namespace ns_bnet_HttpRequest_GetBody_CdpFileInfoResult
 
 // @f4 0x14269ba70
-namespace ns_bnet_HttpRequest_GetBodySize_CdpFileInfoResult {
 void* bnet_HttpRequest_GetBodySize_CdpFileInfoResult(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_CdpFileInfoResult
 
 // @f4 0x14269bb80
 namespace ns_bnet_HttpRequest_GetOperationId_CdpFileInfoResult {
@@ -9670,7 +9480,6 @@ void bnet_HttpRequest_IsSslCertificateIgnored_CdpFileInfoResult(Object* apArg1)
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_CdpFileInfoResult
 
 // @f4 0x14269bc10
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_CdpFileInfoResult {
 void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
 void bnet_HttpRequest_SetAdditionalInfo_CdpFileInfoResult(void* apArg1)
@@ -9684,7 +9493,6 @@ void bnet_HttpRequest_SetAdditionalInfo_CdpFileInfoResult(void* apArg1)
     *((char*)apArg1 + 0x10) = 0;
     bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_CdpFileInfoResult
 
 // @f4 0x14269bc50
 namespace ns_bnet_HttpRequest_SetError_CdpFileInfoResult {
@@ -9718,12 +9526,10 @@ void bnet_HttpRequest_SetOperationId_CdpFileInfoResult(Object* obj, void* value)
 }   // namespace ns_bnet_HttpRequest_SetOperationId_CdpFileInfoResult
 
 // @f4 0x14269bdf0
-namespace ns_bnet_HttpRequest_SetSetupError_CdpFileInfoResult {
 void bnet_HttpRequest_SetSetupError_CdpFileInfoResult(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_CdpFileInfoResult
 
 // @f4 0x14269cf00
 namespace ns_bnet_HttpRequest_ctor_CdpKeyResult {

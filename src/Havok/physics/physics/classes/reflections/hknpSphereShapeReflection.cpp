@@ -7,17 +7,14 @@
 #include <cstdint>
 
 // @f4 0x141de9270
-namespace ns_hknpSphereShape_staticClass {
 extern unsigned char hknpSphereShapeClass[];
 
 void* hknpSphereShape_staticClass()
 {
     return hknpSphereShapeClass;
 }
-}   // namespace ns_hknpSphereShape_staticClass
 
 // @f4 0x141de9280
-namespace ns_finishLoadedObjecthknpSphereShape {
 void hknpSphereShape_ctor(void* object);
 
 void finishLoadedObjecthknpSphereShape(void* object)
@@ -25,7 +22,6 @@ void finishLoadedObjecthknpSphereShape(void* object)
     if (object != 0)
         hknpSphereShape_ctor(object);
 }
-}   // namespace ns_finishLoadedObjecthknpSphereShape
 
 // @f4 0x141de92a0
 namespace ns_cleanupLoadedObjecthknpSphereShape {
@@ -78,7 +74,6 @@ void* getVtablehknpSphereShape()
 }   // namespace ns_getVtablehknpSphereShape
 
 // @f4 0x142b012f0
-namespace ns_init_hknpSphereShapeClass {
 extern unsigned char hknpSphereShapeClass[];
 extern unsigned char hknpConvexShapeClass[];
 
@@ -88,10 +83,8 @@ void init_hknpSphereShapeClass()
 {
     hkClass_ctor(hknpSphereShapeClass, "hknpSphereShape", hknpConvexShapeClass, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpSphereShapeClass
 
 // @f4 0x142b01350
-namespace ns_init_hknpSphereShapeTypeInfo {
 extern const char* hknpSphereShapeTypeInfo;
 extern const char* hknpSphereShapeTypeInfo_m_scopedName;
 extern void* hknpSphereShapeTypeInfo_m_finishLoadedObjectFunction;
@@ -112,4 +105,3 @@ void init_hknpSphereShapeTypeInfo()
 	hknpSphereShapeTypeInfo_m_vtable = pType;
 	hknpSphereShapeTypeInfo_m_size = 0x40;
 }
-}   // namespace ns_init_hknpSphereShapeTypeInfo

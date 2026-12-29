@@ -1534,7 +1534,6 @@ void CachedErrorMessageImpl::GetErrorMsg(BSFixedString* arMessage) const {
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b9860220_GetErrorMsg
 
 // @f4 0x1412ea180
-namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -1558,7 +1557,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_GetErrorMsg(Messa
     }
     return BSFixedString_operator_assign(destination, &object->name);
 }
-}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_GetErrorMsg
 
 // @f4 0x1412ea200
 namespace ns_BSTArray_MoveItems_BSScript_Object {
@@ -1681,14 +1679,12 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptBroadcastEventMgr()
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptBroadcastEventMgr
 
 // @f4 0x142bf70f0
-namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBroadcastEventMgr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sEmptyStateNameC_BGSGameScriptBroadcastEventMgr;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBroadcastEventMgr() { BSFixedString_dtor(&sEmptyStateNameC_BGSGameScriptBroadcastEventMgr); }
-}   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBroadcastEventMgr
 
 // @f4 0x142bf7100
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptBroadcastEventMgr {

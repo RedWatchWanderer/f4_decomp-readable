@@ -3031,7 +3031,6 @@ void init_TESTrackedEvents_strComputersHacked()
 }   // namespace ns_init_TESTrackedEvents_strComputersHacked
 
 // @f4 0x1429b7b00
-namespace ns_init_TESTrackedEvents_strCoresEjected {
 class BSFixedString;
 
 extern BSFixedString TESTrackedEvents_strCoresEjected;
@@ -3044,7 +3043,6 @@ void init_TESTrackedEvents_strCoresEjected()
     BSFixedString_ctor_char(&TESTrackedEvents_strCoresEjected, "Cores Ejected");
     atexit_atonexit(atexit_TESTrackedEvents_strCoresEjected);
 }
-}   // namespace ns_init_TESTrackedEvents_strCoresEjected
 
 // @f4 0x1429b7b30
 namespace ns_init_TESTrackedEvents_strCorpsesEaten {
@@ -3292,7 +3290,6 @@ void init_TESTrackedEvents_strFoodCooked()
 }   // namespace ns_init_TESTrackedEvents_strFoodCooked
 
 // @f4 0x1429b7e00
-namespace ns_init_TESTrackedEvents_strFoodEaten {
 class BSFixedString;
 
 extern BSFixedString TESTrackedEvents_strFoodEaten;
@@ -3305,7 +3302,6 @@ void init_TESTrackedEvents_strFoodEaten()
     BSFixedString_ctor_char(&TESTrackedEvents_strFoodEaten, "Food Eaten");
     atexit_atonexit(atexit_TESTrackedEvents_strFoodEaten);
 }
-}   // namespace ns_init_TESTrackedEvents_strFoodEaten
 
 // @f4 0x1429b7e30
 namespace ns_init_TESTrackedEvents_strFourLeafClovers {
@@ -3546,7 +3542,6 @@ void init_TESTrackedEvents_strItemsStolen()
 }   // namespace ns_init_TESTrackedEvents_strItemsStolen
 
 // @f4 0x1429b8100
-namespace ns_init_TESTrackedEvents_strJunkCollected {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strJunkCollected;
 
@@ -3559,7 +3554,6 @@ void init_TESTrackedEvents_strJunkCollected()
     BSFixedString_ctor_char(&TESTrackedEvents_strJunkCollected, "Junk Collected");
     atexit_atonexit(atexit_TESTrackedEvents_strJunkCollected);
 }
-}   // namespace ns_init_TESTrackedEvents_strJunkCollected
 
 // @f4 0x1429b8130
 namespace ns_init_TESTrackedEvents_strLegendaryEnemiesKilled {
@@ -3799,7 +3793,6 @@ void init_TESTrackedEvents_strMinigameZetaInvaders()
 }   // namespace ns_init_TESTrackedEvents_strMinigameZetaInvaders
 
 // @f4 0x1429b8400
-namespace ns_init_TESTrackedEvents_strMiscObjectivesCompleted {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strMiscObjectivesCompleted;
 
@@ -3812,7 +3805,6 @@ void init_TESTrackedEvents_strMiscObjectivesCompleted()
     BSFixedString_ctor_char(&TESTrackedEvents_strMiscObjectivesCompleted, "Misc Objectives Completed");
     atexit_atonexit(atexit_TESTrackedEvents_strMiscObjectivesCompleted);
 }
-}   // namespace ns_init_TESTrackedEvents_strMiscObjectivesCompleted
 
 // @f4 0x1429b8430
 namespace ns_init_TESTrackedEvents_strMoneyShots {
@@ -4052,7 +4044,6 @@ void init_TESTrackedEvents_strQuest()
 }   // namespace ns_init_TESTrackedEvents_strQuest
 
 // @f4 0x1429b8700
-namespace ns_init_TESTrackedEvents_strQuestsCompleted {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strQuestsCompleted;
 
@@ -4065,7 +4056,6 @@ void init_TESTrackedEvents_strQuestsCompleted()
     BSFixedString_ctor_char(&TESTrackedEvents_strQuestsCompleted, "Quests Completed");
     atexit_atonexit(atexit_TESTrackedEvents_strQuestsCompleted);
 }
-}   // namespace ns_init_TESTrackedEvents_strQuestsCompleted
 
 // @f4 0x1429b8730
 namespace ns_init_TESTrackedEvents_strRRQuestsCompleted {
@@ -4306,7 +4296,6 @@ void init_TESTrackedEvents_strSupplyLinesCreated()
 }   // namespace ns_init_TESTrackedEvents_strSupplyLinesCreated
 
 // @f4 0x1429b8a00
-namespace ns_init_TESTrackedEvents_strSurvivalDenied {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strSurvivalDenied;
 
@@ -4319,7 +4308,6 @@ void init_TESTrackedEvents_strSurvivalDenied()
     BSFixedString_ctor_char(&TESTrackedEvents_strSurvivalDenied, "Survival Denied");
     atexit_atonexit(atexit_TESTrackedEvents_strSurvivalDenied);
 }
-}   // namespace ns_init_TESTrackedEvents_strSurvivalDenied
 
 // @f4 0x1429b8a30
 namespace ns_init_TESTrackedEvents_strSurvivalLevelUps {
@@ -7275,14 +7263,12 @@ void atexit_TESTrackedEvents_strBackstabs() { BSFixedString_dtor(&TESTrackedEven
 }   // namespace ns_atexit_TESTrackedEvents_strBackstabs
 
 // @f4 0x142b5dc70
-namespace ns_atexit_TESTrackedEvents_strBoSQuestsCompleted {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char TESTrackedEvents_strBoSQuestsCompleted;
 void BSFixedString_dtor(void *object);
 
 void atexit_TESTrackedEvents_strBoSQuestsCompleted() { BSFixedString_dtor(&TESTrackedEvents_strBoSQuestsCompleted); }
-}   // namespace ns_atexit_TESTrackedEvents_strBoSQuestsCompleted
 
 // @f4 0x142b5dc80
 namespace ns_atexit_TESTrackedEvents_strBobbleheadsCollected {
@@ -7435,14 +7421,12 @@ void atexit_TESTrackedEvents_strCreaturesKilledNukaWorld() { BSFixedString_dtor(
 }   // namespace ns_atexit_TESTrackedEvents_strCreaturesKilledNukaWorld
 
 // @f4 0x142b5dd70
-namespace ns_atexit_TESTrackedEvents_strCrime {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char strCrime;
 void BSFixedStringCS_dtor(void *object);
 
 void atexit_TESTrackedEvents_strCrime() { BSFixedStringCS_dtor(&strCrime); }
-}   // namespace ns_atexit_TESTrackedEvents_strCrime
 
 // @f4 0x142b5dd80
 namespace ns_atexit_TESTrackedEvents_strCriticalStrikes {
@@ -7595,14 +7579,12 @@ void atexit_TESTrackedEvents_strGrandSlams() { BSFixedString_dtor(&TESTrackedEve
 }   // namespace ns_atexit_TESTrackedEvents_strGrandSlams
 
 // @f4 0x142b5de70
-namespace ns_atexit_TESTrackedEvents_strGrimReaperSprints {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char TESTrackedEvents_strGrimReaperSprints;
 void BSFixedString_dtor(void *object);
 
 void atexit_TESTrackedEvents_strGrimReaperSprints() { BSFixedString_dtor(&TESTrackedEvents_strGrimReaperSprints); }
-}   // namespace ns_atexit_TESTrackedEvents_strGrimReaperSprints
 
 // @f4 0x142b5de80
 namespace ns_atexit_TESTrackedEvents_strHappiness {
@@ -7792,7 +7774,6 @@ void atexit_TESTrackedEvents_strLog()
 }   // namespace ns_atexit_TESTrackedEvents_strLog
 
 // @f4 0x142b5df70
-namespace ns_atexit_TESTrackedEvents_strMMQuestsCompleted {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strMMQuestsCompleted;
 void BSFixedString_dtor(BSFixedString* string);
@@ -7802,7 +7783,6 @@ void DestroyMinutemenQuestsCompletedString()
 {
     BSFixedString_dtor(&TESTrackedEvents_strMMQuestsCompleted);
 }
-}   // namespace ns_atexit_TESTrackedEvents_strMMQuestsCompleted
 
 // @f4 0x142b5df80
 namespace ns_atexit_TESTrackedEvents_strMainQuestsCompleted {
@@ -8000,7 +7980,6 @@ void DestroyNukaColaFlavorsCreatedString()
 }   // namespace ns_atexit_TESTrackedEvents_strNukaColaFlavorsCreated
 
 // @f4 0x142b5e070
-namespace ns_atexit_TESTrackedEvents_strObjectsBuilt {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strObjectsBuilt;
 void BSFixedString_dtor(BSFixedString* string);
@@ -8010,7 +7989,6 @@ void DestroyObjectsBuiltString()
 {
     BSFixedString_dtor(&TESTrackedEvents_strObjectsBuilt);
 }
-}   // namespace ns_atexit_TESTrackedEvents_strObjectsBuilt
 
 // @f4 0x142b5e080
 namespace ns_atexit_TESTrackedEvents_strPantsExploded {
@@ -8206,7 +8184,6 @@ void DestroyRobotsDisabledString()
 }   // namespace ns_atexit_TESTrackedEvents_strRobotsDisabled
 
 // @f4 0x142b5e170
-namespace ns_atexit_TESTrackedEvents_strRobotsImproved {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strRobotsImproved;
 void BSFixedString_dtor(BSFixedString* string);
@@ -8216,7 +8193,6 @@ void DestroyRobotsImprovedString()
 {
     BSFixedString_dtor(&TESTrackedEvents_strRobotsImproved);
 }
-}   // namespace ns_atexit_TESTrackedEvents_strRobotsImproved
 
 // @f4 0x142b5e180
 namespace ns_atexit_TESTrackedEvents_strRobotsKilled {
@@ -8412,7 +8388,6 @@ void DestroyTurretsKilledString()
 }   // namespace ns_atexit_TESTrackedEvents_strTurretsKilled
 
 // @f4 0x142b5e270
-namespace ns_atexit_TESTrackedEvents_strWastelandWhispers {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strWastelandWhispers;
 void BSFixedString_dtor(BSFixedString* string);
@@ -8422,7 +8397,6 @@ void DestroyWastelandWhispersString()
 {
     BSFixedString_dtor(&TESTrackedEvents_strWastelandWhispers);
 }
-}   // namespace ns_atexit_TESTrackedEvents_strWastelandWhispers
 
 // @f4 0x142b5e280
 namespace ns_atexit_TESTrackedEvents_strWater {

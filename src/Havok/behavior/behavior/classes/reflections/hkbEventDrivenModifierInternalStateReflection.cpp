@@ -42,14 +42,12 @@ void cleanupLoadedObjecthkbEventDrivenModifierInternalState(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbEventDrivenModifierInternalState
 
 // @f4 0x141de2780
-namespace ns_getVtablehkbEventDrivenModifierInternalState {
 extern unsigned char hkbEventDrivenModifierInternalState_vftable[];
 
 void* getVtablehkbEventDrivenModifierInternalState()
 {
     return hkbEventDrivenModifierInternalState_vftable;
 }
-}   // namespace ns_getVtablehkbEventDrivenModifierInternalState
 
 // @f4 0x141de2790
 namespace ns_hkbEventDrivenModifierInternalState_ctor_hkFinishLoadedObjectFlag {
@@ -147,7 +145,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbEventDrivenModifierInternalState_scalar_deleting_dtor
 
 // @f4 0x142afbba0
-namespace ns_init_hkbEventDrivenModifierInternalStateClass {
 extern unsigned char hkbEventDrivenModifierInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbEventDrivenModifierInternalStateClass[];
@@ -158,7 +155,6 @@ void init_hkbEventDrivenModifierInternalStateClass()
 {
     hkClass_ctor(hkbEventDrivenModifierInternalStateClass, "hkbEventDrivenModifierInternalState", hkReferencedObjectClass_2, 24, 0, 0, 0, 0, hkbEventDrivenModifierInternalStateClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbEventDrivenModifierInternalStateClass
 
 // @f4 0x142afbc10
 namespace ns_init_hkbEventDrivenModifierInternalStateTypeInfo {

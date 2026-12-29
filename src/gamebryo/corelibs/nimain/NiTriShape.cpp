@@ -74,7 +74,6 @@ void NiTriShape_CopyMembers(void)
 }   // namespace ns_NiTriShape_CopyMembers
 
 // @f4 0x141bc9d80
-namespace ns_NiTriShape_LoadBinary {
 void NiTriBasedGeom_LoadBinary();
 
 void NiTriShape_LoadBinary(void)
@@ -82,7 +81,6 @@ void NiTriShape_LoadBinary(void)
     NiTriBasedGeom_LoadBinary();
     return;
 }
-}   // namespace ns_NiTriShape_LoadBinary
 
 // @f4 0x141bc9d90
 namespace ns_NiTriShape_LinkObject {
@@ -96,7 +94,6 @@ void NiTriShape_LinkObject(void)
 }   // namespace ns_NiTriShape_LinkObject
 
 // @f4 0x141bc9da0
-namespace ns_NiTriShape_RegisterStreamables {
 void NiTriBasedGeom_RegisterStreamables();
 
 void NiTriShape_RegisterStreamables(void)
@@ -104,7 +101,6 @@ void NiTriShape_RegisterStreamables(void)
     NiTriBasedGeom_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiTriShape_RegisterStreamables
 
 // @f4 0x141bc9db0
 namespace ns_NiTriShape_SaveBinary {
@@ -118,7 +114,6 @@ void NiTriShape_SaveBinary(void)
 }   // namespace ns_NiTriShape_SaveBinary
 
 // @f4 0x141bc9dc0
-namespace ns_NiTriShape_IsEqual {
 void NiTriBasedGeom_IsEqual();
 
 void NiTriShape_IsEqual(void)
@@ -126,7 +121,6 @@ void NiTriShape_IsEqual(void)
     NiTriBasedGeom_IsEqual();
     return;
 }
-}   // namespace ns_NiTriShape_IsEqual
 
 // @f4 0x141bc9dd0
 namespace ns_NiTriShape_CreateObject {
@@ -414,7 +408,6 @@ void NiTriShape_dtor(DispatchObject* self)
 }   // namespace ns_NiTriShape_dtor
 
 // @f4 0x141bca490
-namespace ns_NiTriShape_CopyTo {
 void NiTriBasedGeom_CopyMembers();
 
 void NiTriShape_CopyTo(void)
@@ -422,7 +415,6 @@ void NiTriShape_CopyTo(void)
     NiTriBasedGeom_CopyMembers();
     return;
 }
-}   // namespace ns_NiTriShape_CopyTo
 
 // @f4 0x141bca4a0
 namespace ns_NiTriShape_ctor {
@@ -487,7 +479,6 @@ const NiRTTI* NiTriShape::GetRTTI() const
 }   // namespace ns_NiTriShape_GetRTTI
 
 // @f4 0x142aefb60
-namespace ns_init_NiTriShape_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiTriShape_ms_RTTI;
@@ -499,4 +490,3 @@ void init_NiTriShape_ms_RTTI()
 {
     NiRTTI_ctor(&NiTriShape_ms_RTTI, "NiTriShape", &NiTriBasedGeom_ms_RTTI);
 }
-}   // namespace ns_init_NiTriShape_ms_RTTI

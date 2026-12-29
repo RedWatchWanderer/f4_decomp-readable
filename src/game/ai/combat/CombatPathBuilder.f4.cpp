@@ -806,8 +806,6 @@ SettingT<INISettingCollection> bCombatPathSmoothing("bCombatPathSmoothing:Combat
 }   // namespace ns_init_bCombatPathSmoothing
 
 // @f4 0x142bed8d0
-namespace ns_atexit_bCombatPathSmoothing {
 // src: PC_PDB_2019 0x142ac0440: bCombatPathSmoothing. One definition, two functions: its dynamic initializer 0x142ac0440 and its atexit
 // destructor 0x142bed8d0.
 SettingT<INISettingCollection> bCombatPathSmoothing("bCombatPathSmoothing:Combat", true);
-}   // namespace ns_atexit_bCombatPathSmoothing

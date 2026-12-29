@@ -1228,7 +1228,6 @@ void bnet_impl_StdAllocator_allocate(void* context, size_t count)
 }   // namespace ns_bnet_impl_StdAllocator_allocate
 
 // @f4 0x1426dd480
-namespace ns_bnet_impl_StdAllocator_deallocate {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* argument);  // a function pointer set at run time
 
 // Calls the hook at 0x1465a34c0 with the second argument.
@@ -1236,7 +1235,6 @@ void bnet_impl_StdAllocator_deallocate(void* context, void* argument)
 {
     bnet_impl_detail_ToValue_ctor_helper(argument);
 }
-}   // namespace ns_bnet_impl_StdAllocator_deallocate
 
 // @f4 0x1426dd490
 namespace ns_bnet_impl_StdAllocator_destroy_Ref_count_obj_alloc {

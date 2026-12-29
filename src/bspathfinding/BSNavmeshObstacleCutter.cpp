@@ -3275,7 +3275,6 @@ void PortalEdgeSwapArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_PortalEdgeSwap_BSTArrayHeapAllocator_Clear
 
 // @f4 0x142561660
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSNavmeshEdgeHandle {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3291,7 +3290,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BSNavmeshEdgeHandle(void*, void* bl
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSNavmeshEdgeHandle
 
 // @f4 0x142561700
 namespace ns_BSTScatterTableKernel_GetAt_BSNavmeshEdgeHandle_ushort_BSTScatterTableHeapAllocator {
@@ -3988,7 +3986,6 @@ void init_DEG_45_BSNavmeshObstacleCutter()
 }   // namespace ns_init_DEG_45_BSNavmeshObstacleCutter
 
 // @f4 0x142b402b0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_BSNavmeshObstacleCutter {
 extern float fHk2BSScaleSC_BSNavmeshObstacleCutter;
 extern float fBS2HkScaleSC_BSNavmeshObstacleCutter;
 
@@ -3997,7 +3994,6 @@ void init_bhkConvert_fBS2HkScaleSC_BSNavmeshObstacleCutter()
 {
     fBS2HkScaleSC_BSNavmeshObstacleCutter = 1.0f / fHk2BSScaleSC_BSNavmeshObstacleCutter;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSNavmeshObstacleCutter
 
 // @f4 0x142b403b0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BSNavmeshObstacleCutter {

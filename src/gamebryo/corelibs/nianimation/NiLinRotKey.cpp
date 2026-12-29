@@ -56,7 +56,6 @@ uint32_t NiLinRotKey_RegisterLoader()
 }   // namespace ns_NiLinRotKey_RegisterLoader
 
 // @f4 0x141c4f830
-namespace ns_NiLinRotKey_RegisterSupportedFunctions {
 extern "C" {
 void NiLinRotKey_Interpolate(void);
 void NiLinRotKey_Equal(void);
@@ -83,7 +82,6 @@ void RegisterHandlerSlot(int a, int b) {
     NiAnimationKey_ms_interpd2s[idx] = 0;
     NiAnimationKey_ms_inserts[idx] = (void*)&NiLinRotKey_Insert;
 }
-}   // namespace ns_NiLinRotKey_RegisterSupportedFunctions
 
 // @f4 0x141c4f9c0
 namespace ns_NiLinRotKey_SaveToStream {
@@ -108,7 +106,6 @@ void NiLinRotKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
 }   // namespace ns_NiLinRotKey_Copy
 
 // @f4 0x141c4fb20
-namespace ns_NiLinRotKey_DeleteArray {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -126,7 +123,6 @@ void NiLinRotKey_DeleteArray(void* apArg1)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
     }
 }
-}   // namespace ns_NiLinRotKey_DeleteArray
 
 // @f4 0x141c4fdc0
 namespace ns_NiLinRotKey_Interpolate {
@@ -170,7 +166,6 @@ Object* NiLinRotKey_ctor(Object* object)
 }   // namespace ns_NiLinRotKey_ctor
 
 // @f4 0x141c4fe20
-namespace ns_NiLinRotKeyautoloader_ctor {
 extern int NiLinRotKeyautoloaderresult;
 int NiLinRotKey_RegisterLoader(void*);
 
@@ -179,7 +174,6 @@ void* NiLinRotKeyautoloader_ctor(void* apArg1)
     NiLinRotKeyautoloaderresult = NiLinRotKey_RegisterLoader(apArg1);
     return apArg1;
 }
-}   // namespace ns_NiLinRotKeyautoloader_ctor
 
 // @f4 0x141c4fe50
 namespace ns_NiLinRotKey_vector_deleting_dtor {

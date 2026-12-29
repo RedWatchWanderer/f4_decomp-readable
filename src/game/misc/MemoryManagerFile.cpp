@@ -9,7 +9,6 @@
 #include "BSTArray.h"
 
 // @f4 0x140d551c0
-namespace ns_MemoryManagerFile_ctor {
 void BSSystemFile_ctor_char(char*, char*, uint32_t, uint32_t, uint8_t, uint64_t, uint8_t);
 extern char MemoryManagerFile_vftable[];
 
@@ -21,7 +20,6 @@ char* MemoryManagerFile_ctor(char* self, char* apFileName)
     BSSystemFile_ctor_char((self + 0x8), apFileName, value1, 2, 0x0, 0x0, 0x0);
     return self;
 }
-}   // namespace ns_MemoryManagerFile_ctor
 
 // @f4 0x140d55210
 namespace ns_MemoryManagerFile_dtor {
@@ -48,7 +46,6 @@ void MemoryManagerFile_dtor(Object* apThis)
 }   // namespace ns_MemoryManagerFile_dtor
 
 // @f4 0x140d55240
-namespace ns_MemoryManagerFile_Read {
 uint32_t BSSystemFile_DoRead(char*, char*, char*, uint32_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -61,10 +58,8 @@ uint32_t MemoryManagerFile_Read(char* self, char* apData, char* aSize)
     uint32_t value2 = out1;
     return value2;
 }
-}   // namespace ns_MemoryManagerFile_Read
 
 // @f4 0x140d55270
-namespace ns_MemoryManagerFile_Write {
 uint32_t BSSystemFile_DoWrite(char*, char*, char*, uint32_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -77,10 +72,8 @@ uint32_t MemoryManagerFile_Write(char* self, char* apData, char* aSize)
     uint32_t value2 = out1;
     return value2;
 }
-}   // namespace ns_MemoryManagerFile_Write
 
 // @f4 0x140d552a0
-namespace ns_MemoryManagerFile_Size {
 uint32_t BSSystemFile_DoGetSize(char*, uint32_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -93,7 +86,6 @@ uint32_t MemoryManagerFile_Size(char* self)
     uint32_t value2 = out1;
     return value2;
 }
-}   // namespace ns_MemoryManagerFile_Size
 
 // @f4 0x140d552d0
 namespace ns_MemoryManagerFile_Seek {
@@ -116,7 +108,6 @@ void MemoryManagerFile_Seek(Self* self, int32_t offset)
 }   // namespace ns_MemoryManagerFile_Seek
 
 // @f4 0x140d553e0
-namespace ns_IMemoryManagerFile_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -136,10 +127,8 @@ void* IMemoryManagerFile_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_IMemoryManagerFile_scalar_deleting_dtor
 
 // @f4 0x140d55440
-namespace ns_IMemoryManagerFileFactory_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -159,7 +148,6 @@ void* IMemoryManagerFileFactory_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_IMemoryManagerFileFactory_scalar_deleting_dtor
 
 // @f4 0x140d554a0
 namespace ns_MemoryManagerFile_scalar_deleting_dtor {
@@ -308,7 +296,6 @@ bool MemoryManagerFileFactory::OpenSingletonFile(const char* path, MemoryManager
 }   // namespace ns_MemoryManagerFileFactory_OpenSingletonFile
 
 // @f4 0x142aa3710
-namespace ns_init_theFactory {
 extern unsigned char theFactory[];
 extern void* BSTSingletonExplicit_IMemoryManagerFileFactory_QinstancePtr_pInstanceS;
 void atexit_atonexit(void (*)());
@@ -319,7 +306,6 @@ void init_theFactory()
     BSTSingletonExplicit_IMemoryManagerFileFactory_QinstancePtr_pInstanceS = theFactory;
     atexit_atonexit(atexit_theFactory);
 }
-}   // namespace ns_init_theFactory
 
 // @f4 0x142bdc3b0
 namespace ns_atexit_theFactory {

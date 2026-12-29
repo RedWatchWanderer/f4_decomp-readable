@@ -31,18 +31,14 @@ int init_f3PArrowTiltUpAngle() {
 }   // namespace ns_init_f3PArrowTiltUpAngle
 
 // @f4 0x1429c6c80
-namespace ns_init_fCombatSneak2HSwordMult {
 // src: PC_PDB_2019 0x1429c6c80: fCombatSneak2HSwordMult. One definition, two functions: its dynamic initializer 0x1429c6c80 and its atexit
 // destructor 0x142b659d0.
 SettingT<GameSettingCollection> fCombatSneak2HSwordMult("fCombatSneak2HSwordMult", 1.0f);
-}   // namespace ns_init_fCombatSneak2HSwordMult
 
 // @f4 0x1429c6cf0
-namespace ns_init_fCombatSneakBowMult {
 // src: PC_PDB_2019 0x1429c6cf0: fCombatSneakBowMult. One definition, two functions: its dynamic initializer 0x1429c6cf0 and its atexit
 // destructor 0x142b65a10.
 SettingT<GameSettingCollection> fCombatSneakBowMult("fCombatSneakBowMult", 2.0f);
-}   // namespace ns_init_fCombatSneakBowMult
 
 // @f4 0x1429c6fd0
 namespace ns_init_WeaponProperties_fPropModScaleWeapcAccuracyBonus {

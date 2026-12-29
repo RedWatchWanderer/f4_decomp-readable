@@ -185,7 +185,6 @@ struct Callback{virtual void v0();virtual void v1();virtual void Notify(void*,un
 }   // namespace ns_hclShadowBufferDefinition_scalar_deleting_dtor
 
 // @f4 0x142b0daa0
-namespace ns_init_hclShadowBufferDefinitionClass {
 extern unsigned char hclShadowBufferDefinitionClass_Members[];
 extern unsigned char hclBufferDefinitionClass[];
 extern unsigned char hclShadowBufferDefinitionClass[];
@@ -196,7 +195,6 @@ void init_hclShadowBufferDefinitionClass()
 {
     hkClass_ctor(hclShadowBufferDefinitionClass, "hclShadowBufferDefinition", hclBufferDefinitionClass, 96, 0, 0, 0, 0, hclShadowBufferDefinitionClass_Members, 5, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclShadowBufferDefinitionClass
 
 // @f4 0x142b0db10
 namespace ns_init_hclShadowBufferDefinitionTypeInfo {

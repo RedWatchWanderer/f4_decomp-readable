@@ -307,7 +307,6 @@ bool NiPSysBombModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *apVer
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x142af2fa0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysBombModifier {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysBombModifier;
@@ -322,10 +321,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysBombModifier()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysBombModifier = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysBombModifier
 
 // @f4 0x142af2fc0
-namespace ns_init_ISQRT_FACTOR_NiPSysBombModifier {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -343,4 +340,3 @@ void init_ISQRT_FACTOR_NiPSysBombModifier()
 
     ISQRT_FACTOR_NiPSysBombModifier = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysBombModifier

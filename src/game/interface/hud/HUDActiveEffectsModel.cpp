@@ -3767,7 +3767,6 @@ void init_bhkConvert_vBS2HkScaleSC_HUDActiveEffectsModel()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDActiveEffectsModel
 
 // @f4 0x142a78280
-namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDActiveEffectsModel {
 extern float fHk2BSScaleSC_HUDActiveEffectsModel;
 extern float vHk2BSScaleSC_HUDActiveEffectsModel;
 extern float vHk2BSScaleSC_m128_f32_1_HUDActiveEffectsModel;
@@ -3779,7 +3778,6 @@ void init_bhkConvert_vHk2BSScaleSC_HUDActiveEffectsModel()
 	vHk2BSScaleSC_m128_f32_1_HUDActiveEffectsModel = fHk2BSScaleSC_HUDActiveEffectsModel;
 	vHk2BSScaleSC_m128_f32_2_HUDActiveEffectsModel = fHk2BSScaleSC_HUDActiveEffectsModel;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDActiveEffectsModel
 
 // @f4 0x142bc7ed0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActiveEffectsModel {

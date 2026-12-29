@@ -1562,7 +1562,6 @@ bool BGSProcedureUseIdleMarker_lambda_fdd39f85_operator_call(void* context, Entr
 }   // namespace ns_BGSProcedureUseIdleMarker_lambda_fdd39f85_operator_call
 
 // @f4 0x14070ad30
-namespace ns_BGSProcedureUseIdleMarker_lambda_fdd39f85_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1579,7 +1578,6 @@ bool BGSProcedureUseIdleMarker_lambda_fdd39f85_helper_func_cdecl(ManagedObject* 
     }
     return true;
 }
-}   // namespace ns_BGSProcedureUseIdleMarker_lambda_fdd39f85_helper_func_cdecl
 
 // @f4 0x14070adb0
 namespace ns_BGSProcedureUseIdleMarker_lambda_8f6aa29f_operator_call {
@@ -2112,7 +2110,6 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseIdleMarkerExecState(Polym
 }   // namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseIdleMarkerExecState
 
 // @f4 0x14070b370
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureUseIdleMarker {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -2138,7 +2135,6 @@ void* BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureUseIdleMarker(Polymorph
 
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureUseIdleMarker
 
 // @f4 0x14070b3c0
 namespace ns_BGSProcedureUseIdleMarker_scalar_deleting_dtor {
@@ -2465,7 +2461,6 @@ const BSFixedString& BGSProcedureTyped<BGSProcedureBase, kProcedureUseIdleMarker
 }   // namespace ns_BGSProcedureTyped_QType_kProcedureUseIdleMarkerParamTypes
 
 // @f4 0x14070b810
-namespace ns_BGSTypedItem_QType_BGSProcedureUseIdleMarkerExecState {
 class BSFixedString;
 extern BSFixedString BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState;
 
@@ -2485,7 +2480,6 @@ const BSFixedString& BGSTypedItem<BGSProcedureUseIdleMarkerExecState, IProcedure
 {
     return BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState;
 }
-}   // namespace ns_BGSTypedItem_QType_BGSProcedureUseIdleMarkerExecState
 
 // @f4 0x142a60750
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureUseIdleMarker {
@@ -2583,7 +2577,6 @@ int init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedu
 }   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseIdleMarker
 
 // @f4 0x142a607f0
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes_BGSProcedureUseIdleMarker {
 struct GlobalObject;
 extern GlobalObject BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes;
 void BSFixedString_ctor(GlobalObject* object);
@@ -2596,7 +2589,6 @@ int init_BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes_B
     BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes);
     return atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes_BGSProcedureUseIdleMarker);
 }
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes_BGSProcedureUseIdleMarker
 
 // @f4 0x142a60810
 namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureUseIdleMarker {
@@ -2711,7 +2703,6 @@ int init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureUseIdleM
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureUseIdleMarker
 
 // @f4 0x142a608f0
-namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureUseIdleMarker {
 struct GlobalObject;
 extern GlobalObject BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState;
 void BSFixedString_ctor(GlobalObject* object);
@@ -2724,7 +2715,6 @@ int init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedur
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState);
     return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureUseIdleMarker);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureUseIdleMarker
 
 // @f4 0x142a60910
 namespace ns_init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureUseIdleMarker {
@@ -2821,7 +2811,6 @@ void init_bhkConvert_fBS2HkScaleSC_BGSProcedureUseIdleMarker()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureUseIdleMarker
 
 // @f4 0x142a609e0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcedureUseIdleMarker {
 extern float DEG_15_BGSProcedureUseIdleMarker;
 extern float fMaxAngleToConsiderForwardC_BGSProcedureUseIdleMarker;
 
@@ -2829,7 +2818,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcedureUseIdleMark
 {
     fMaxAngleToConsiderForwardC_BGSProcedureUseIdleMarker = DEG_15_BGSProcedureUseIdleMarker;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcedureUseIdleMarker
 
 // @f4 0x142a60a00
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureUseIdleMarker {
@@ -2963,13 +2951,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedur
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureUseIdleMarker
 
 // @f4 0x142bbbf50
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureUseIdleMarker {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureUseIdleMarker()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureUseIdleMarker
 
 // @f4 0x142bbbf60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureUseIdleMarker {
@@ -3040,14 +3026,12 @@ void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_
 }   // namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureUseIdleMarker
 
 // @f4 0x142bbbfd0
-namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureUseIdleMarker {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState;
 void BSFixedString_dtor(void *object);
 
 void atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureUseIdleMarker() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureUseIdleMarker
 
 // @f4 0x142bbbfe0
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureUseIdleMarker {
@@ -3120,7 +3104,6 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState_BGSProcedur
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState_BGSProcedureUseIdleMarker
 
 // @f4 0x142bbc050
-namespace ns_atexit_BGSProcedureUseIdleMarker_InitSDM_autoRegBGSProcedureUseIdleMarker {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_IProcedure_vftable;
@@ -3130,4 +3113,3 @@ void atexit_BGSProcedureUseIdleMarker_InitSDM_autoRegBGSProcedureUseIdleMarker()
 {
     autoRegBGSProcedureUseIdleMarker = &IBSTCreator_IProcedure_vftable;
 }
-}   // namespace ns_atexit_BGSProcedureUseIdleMarker_InitSDM_autoRegBGSProcedureUseIdleMarker

@@ -268,8 +268,6 @@ SettingT<INISettingCollection> sCreditsFile("sCreditsFile:Interface", "Interface
 }   // namespace ns_init_sCreditsFile
 
 // @f4 0x142bf1100
-namespace ns_atexit_sCreditsFile {
 // src: PC_PDB_2019 0x142ac7cd0: sCreditsFile. One definition, two functions: its dynamic initializer 0x142ac7cd0 and its atexit
 // destructor 0x142bf1100.
 SettingT<INISettingCollection> sCreditsFile("sCreditsFile:Interface", "Interface/Credits.txt");
-}   // namespace ns_atexit_sCreditsFile

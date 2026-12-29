@@ -183,7 +183,6 @@ bool TESDescription_lambda_8b1b16eb_operator_call(const uint32_t& key, void* con
 }   // namespace ns_TESDescription_lambda_8b1b16eb_operator_call
 
 // @f4 0x14014fef0
-namespace ns_TESDescription_lambda_3e6a09c2_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -194,7 +193,6 @@ bool TESDescription_lambda_3e6a09c2_operator_call(void* context, void* const& it
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_TESDescription_lambda_3e6a09c2_operator_call
 
 // @f4 0x14014ff10
 namespace ns_TESDescription_lambda_3e6a09c2_helper_func_cdecl {
@@ -421,10 +419,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_TESDescription(void) {
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESDescription
 
 // @f4 0x142b57b80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESDescription {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_TESDescription()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESDescription

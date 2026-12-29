@@ -2135,7 +2135,6 @@ void init_Movement_Constants_fSmallAngleS_QuestPathingRequest()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_QuestPathingRequest
 
 // @f4 0x1429bf5d0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_QuestPathingRequest {
 extern float DEG_1_QuestPathingRequest;
 extern float fSmallAngleSpeedS_QuestPathingRequest;
 
@@ -2143,7 +2142,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_QuestPathingRequest()
 {
     fSmallAngleSpeedS_QuestPathingRequest = DEG_1_QuestPathingRequest;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_QuestPathingRequest
 
 // @f4 0x142b61c00
 namespace ns_atexit_autoRegisterQuestPathBuilder {

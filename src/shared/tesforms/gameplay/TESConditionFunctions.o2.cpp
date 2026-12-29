@@ -526,7 +526,6 @@ bool TESConditionFunctions_lambda_705c8d2c_operator_call(void*, void** handle)
 }   // namespace ns_TESConditionFunctions_lambda_705c8d2c_operator_call
 
 // @f4 0x1404db770
-namespace ns_TESConditionFunctions_lambda_705c8d2c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* manager, void* object);
 
@@ -535,7 +534,6 @@ bool TESConditionFunctions_lambda_705c8d2c_helper_func_cdecl(void* object) {
     BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, object);
     return true;
 }
-}   // namespace ns_TESConditionFunctions_lambda_705c8d2c_helper_func_cdecl
 
 // @f4 0x1404db810
 namespace ns_TESConditionFunctions_lambda_a3bf751a_operator_call {
@@ -3207,7 +3205,6 @@ extern "C" uint64_t PlayerCharacter_GetTotalPlayingTime(Cls* self)
 }   // namespace ns_PlayerCharacter_GetTotalPlayingTime
 
 // @f4 0x1404de2c0
-namespace ns_PlayerCamera_GetVATSReturnsTo1stPerson {
 unsigned char PlayerCamera_QCameraEquals(void*, int);
 void* PlayerCamera_QCameraState(void*, int);
 
@@ -3248,7 +3245,6 @@ unsigned char PlayerCamera_GetVATSReturnsTo1stPerson(void* self)
     exit_p2:
     return ret_p2;
 }
-}   // namespace ns_PlayerCamera_GetVATSReturnsTo1stPerson
 
 // @f4 0x1404de4b0
 namespace ns_TESObjectREFR_IsInWater {
@@ -5016,7 +5012,6 @@ void* ActorValue_QWORKSHOP_PLAYER_OWNED()
 }   // namespace ns_ActorValue_QWORKSHOP_PLAYER_OWNED
 
 // @f4 0x1404deb70
-namespace ns_BSTSmartPointerIntrusiveRefCount_BSScript_Object_Release {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -5037,7 +5032,6 @@ void BSTSmartPointerIntrusiveRefCount_BSScript_Object_Release(void* object)
         }
     }
 }
-}   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSScript_Object_Release
 
 // @f4 0x1404debf0
 namespace ns_PlayerCharacter_ResetLastPlayingTimeUpdate {
@@ -5499,7 +5493,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESConditionFunctio
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESConditionFunctions
 
 // @f4 0x1429d0eb0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESConditionFunctions {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -5510,7 +5503,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESConditionFunc
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESConditionFunctions);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESConditionFunctions
 
 // @f4 0x1429d0ec0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESConditionFunctions {
@@ -5695,7 +5687,6 @@ void init_Movement_Constants_fSmallAngleS_TESConditionFunctions()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESConditionFunctions
 
 // @f4 0x1429d10c0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESConditionFunctions {
 extern float DEG_1_TESConditionFunctions;
 extern float fSmallAngleSpeedS_TESConditionFunctions;
 
@@ -5703,7 +5694,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESConditionFunctions()
 {
     fSmallAngleSpeedS_TESConditionFunctions = DEG_1_TESConditionFunctions;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESConditionFunctions
 
 // @f4 0x1429d10e0
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_TESConditionFunctions {
@@ -5910,13 +5900,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESConditionFu
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESConditionFunctions
 
 // @f4 0x142b6c280
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESConditionFunctions {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESConditionFunctions()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESConditionFunctions
 
 // @f4 0x142b6c290
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESConditionFunctions {

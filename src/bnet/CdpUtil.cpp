@@ -6,7 +6,6 @@
 #include <memory>
 
 // @f4 0x1426d6060
-namespace ns_bnet_CdpUtil_AddCommonHeaders {
 void bnet_BaseHttpRequest_AddContentType(void*, const char*);
 void bnet_BaseHttpRequest_AddFingerprint(void*);
 void bnet_BaseHttpRequest_AddHeader_wchar_t_10_wchar_t_8(void*, const char*, const char*);
@@ -22,4 +21,3 @@ void bnet_CdpUtil_AddCommonHeaders(void* apArg1)
     bnet_BaseHttpRequest_AddContentType(apArg1, "application/json");
     bnet_BaseHttpRequest_AddHeader_wchar_t_15_wchar_t_7(apArg1, "x", "W");
 }
-}   // namespace ns_bnet_CdpUtil_AddCommonHeaders

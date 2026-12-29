@@ -5,33 +5,27 @@
 #include <intrin.h>
 
 // @f4 0x1421ad600
-namespace ns_Scaleform_SIMD_SSE_InstructionSet_Constant_0_0_0_4294967295 {
 extern __declspec(align(16)) __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_0_0_0_4294967295_v;
 
 __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_0_0_0_4294967295()
 {
 	return Scaleform_SIMD_SSE_InstructionSet_Constant_0_0_0_4294967295_v;
 }
-}   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_Constant_0_0_0_4294967295
 
 // @f4 0x1421ad610
-namespace ns_Scaleform_SIMD_SSE_InstructionSet_Constant_4294967295_0 {
 extern __declspec(align(16)) __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_v_4294967295_0;
 
 __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_4294967295_0()
 {
 	return Scaleform_SIMD_SSE_InstructionSet_Constant_v_4294967295_0;
 }
-}   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_Constant_4294967295_0
 
 // @f4 0x1421ad620
-namespace ns_Scaleform_SIMD_SSE_InstructionSet_Shuffle_1_1_1_1 {
 // Takes lane 1 of a twice and lane 1 of b twice: { a.y, a.y, b.y, b.y }.
 __m128 Scaleform_SIMD_SSE_InstructionSet_Shuffle_1_1_1_1(__m128 a, __m128 b)
 {
     return _mm_shuffle_ps(a, b, _MM_SHUFFLE(1, 1, 1, 1));
 }
-}   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_Shuffle_1_1_1_1
 
 // @f4 0x1421ad630
 namespace ns_Scaleform_SIMD_SSE_InstructionSet_Shuffle_1_0_3_2 {
@@ -114,13 +108,11 @@ __m128 InstructionSet::Shuffle(__m128 r0, __m128 r1)
 }   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_Shuffle_0_0_0_0
 
 // @f4 0x1421ad670
-namespace ns_Scaleform_SIMD_SSE_InstructionSet_Add {
 // src: PC_PDB_2019 0x1421ad670
 __m128 Scaleform_SIMD_SSE_InstructionSet_Add(const __m128 *r0, const __m128 *r1)
 {
     return _mm_add_ps(*r0, *r1);
 }
-}   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_Add
 
 // @f4 0x1421ad680
 namespace ns_Scaleform_SIMD_SSE_InstructionSet_And {
@@ -276,14 +268,12 @@ __m128 InstructionSet::LoadAligned(float const* p)
 }   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_LoadAligned
 
 // @f4 0x1421ad790
-namespace ns_Scaleform_SIMD_SSE_InstructionSet_Max {
 // src: PC_PDB_2019 0x1421ad790
 __m128 Scaleform_SIMD_SSE_InstructionSet_Max(const __m128* a, const __m128* b)
 {
     return _mm_max_ps(_mm_load_ps(reinterpret_cast<const float*>(a)),
                       _mm_load_ps(reinterpret_cast<const float*>(b)));
 }
-}   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_Max
 
 // @f4 0x1421ad7a0
 namespace ns_Scaleform_SIMD_SSE_InstructionSet_Min {
@@ -304,13 +294,11 @@ __m128 Scaleform::SIMD::SSE::InstructionSet::Min(__m128 r0, __m128 r1)
 }   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_Min
 
 // @f4 0x1421ad7b0
-namespace ns_Scaleform_SIMD_SSE_InstructionSet_Multiply {
 // Multiplies two four-component vectors held in memory.
 __m128 Scaleform_SIMD_SSE_InstructionSet_Multiply(const __m128* a, const __m128* b)
 {
     return _mm_mul_ps(*a, *b);
 }
-}   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_Multiply
 
 // @f4 0x1421ad7c0
 namespace ns_Scaleform_SIMD_SSE_InstructionSet_MultiplyAdd {

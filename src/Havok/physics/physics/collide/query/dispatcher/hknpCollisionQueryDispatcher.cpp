@@ -1149,7 +1149,6 @@ void hknpClosestPointFuncs_compoundVsShape_hknpCollisionQueryDispatcher(hknpColl
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_hknpCollisionQueryDispatcher
 
 // @f4 0x141579bb0
-namespace ns_hknpClosestPointFuncs_compoundVsCompound_hknpCollisionQueryDispatcher {
 void hknpClosestPointFuncs_getClosestPointsFlipped_hknpCollisionQueryDispatcher(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_hknpCollisionQueryDispatcher(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -1160,7 +1159,6 @@ void hknpClosestPointFuncs_compoundVsCompound_hknpCollisionQueryDispatcher(void*
     else
         hknpClosestPointFuncs_compoundVsShape_hknpCollisionQueryDispatcher(object, source, count, context, value, index, flags, mode, data);
 }
-}   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_hknpCollisionQueryDispatcher
 
 // @f4 0x141579c20
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -2276,7 +2274,6 @@ void _dispatchClosestPointsQuery(const hknpCollisionQueryDispatcherBase::Dispatc
 }   // namespace ns_dispatchClosestPointsQuery_hknpCollisionQueryDispatcher
 
 // @f4 0x14157acc0
-namespace ns_dispatchShapeCastQuery_hknpCollisionQueryDispatcher {
 void dispatchShapeCastQuery_hknpCollisionQueryDispatcher(int64_t a1,int64_t *a2,int64_t *a3,uint64_t *a4, int64_t *a5,uint16_t *a6,uint64_t *a7,uint64_t a8, char a9,uint64_t a10,uint64_t a11)
 {
     int v1;
@@ -2316,4 +2313,3 @@ void dispatchShapeCastQuery_hknpCollisionQueryDispatcher(int64_t a1,int64_t *a2,
     (*(void (**)(int64_t *, int64_t *, uint64_t *, int64_t *, uint16_t *, uint64_t *, uint64_t, char, uint64_t, uint64_t))(a1 + ((int64_t)*(int *)(*a2 + (int64_t)v4 * 4) + (int64_t)v1 * 0xb) * 8))(a2,a3,a4,a5,a6,a7,a8,a9,a10,a11);
     return;
 }
-}   // namespace ns_dispatchShapeCastQuery_hknpCollisionQueryDispatcher

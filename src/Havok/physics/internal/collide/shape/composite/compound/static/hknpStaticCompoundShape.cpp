@@ -1371,7 +1371,6 @@ void hknpClosestPointFuncs_compoundVsCompound_hknpStaticCompoundShape(void* obje
 }   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_hknpStaticCompoundShape
 
 // @f4 0x141545b20
-namespace ns_hkMemoryAllocator_bufAlloc_hkAabb {
 extern "C" void* hkMemoryAllocator_bufAlloc_hkAabb(void* self, uint32_t* value)
 {
     uint32_t arg = *value << 5;
@@ -1380,7 +1379,6 @@ extern "C" void* hkMemoryAllocator_bufAlloc_hkAabb(void* self, uint32_t* value)
     *value = static_cast<uint32_t>(static_cast<int32_t>(arg) / 32);
     return result;
 }
-}   // namespace ns_hkMemoryAllocator_bufAlloc_hkAabb
 
 // @f4 0x141545b60
 namespace ns_hkMemoryAllocator_bufAlloc_unsigned_int64 {
@@ -35700,7 +35698,6 @@ uint32_t hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processNode_hknpStaticC
 }   // namespace ns_hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processNode_hknpStaticCompoundShape_3
 
 // @f4 0x141563870
-namespace ns_hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processNode_hknpStaticCompoundShape_4 {
 // src: reasoned (segment clip against a four-vector bound pair)
 //
 // Two inclusive range tests build the two masks, then each of the two stored
@@ -35739,7 +35736,6 @@ uint32_t hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processNode_hknpStaticC
 
     return (7 & _mm_movemask_ps(_mm_and_ps(maskLow, maskHigh))) == 7;
 }
-}   // namespace ns_hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processNode_hknpStaticCompoundShape_4
 
 // @f4 0x141564520
 namespace ns_hkcdTreeQueries_rayCastExternal_hknpStaticCompoundShapeTree_1 {
@@ -54382,13 +54378,11 @@ void* hkcdDynamicTree_CodecRaw_unsigned_int64_getParent(UnkObject* self) {
 }   // namespace ns_hkcdDynamicTree_CodecRaw_unsigned_int64_getParent
 
 // @f4 0x1415730c0
-namespace ns_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_getRoot {
 // src: reasoned; a stub that reports no value.
 int hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_getRoot()
 {
     return 0;
 }
-}   // namespace ns_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_getRoot
 
 // @f4 0x1415730d0
 namespace ns_hkcdTreeQueriesStacks_Dynamic_getSize {
@@ -55046,7 +55040,6 @@ void hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::ClosestPoints
 }   // namespace ns_hknpCompoundShapeInternals_ClosestPointsToConvexQuery_1_initialize
 
 // @f4 0x141573400
-namespace ns_hknpCompoundShapeInternals_RayCast_1_initialize {
 void hknpCompoundShapeInternals_RayCast_1_initialize(uint64_t *self,int64_t queryContext,uint64_t query,uint64_t targetShape,
 
                   int64_t targetShapeInfo,uint64_t targetShapeFilterData,uint64_t collector)
@@ -55076,7 +55069,6 @@ void hknpCompoundShapeInternals_RayCast_1_initialize(uint64_t *self,int64_t quer
   return;
 
 }
-}   // namespace ns_hknpCompoundShapeInternals_RayCast_1_initialize
 
 // @f4 0x141573440
 namespace ns_hknpCompoundShapeInternals_RayCast_0_initialize_hknpStaticCompoundShapeInternals {
@@ -55264,7 +55256,6 @@ int hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_internalIndex(const T
 }   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_internalIndex
 
 // @f4 0x141573a30
-namespace ns_hknpCompoundShapeInternalsKeyMask_isInstanceEnabled {
 // src: PC_PDB_2019 0x141573a30
 
 unsigned int hknpCompoundShapeInternalsKeyMask_isInstanceEnabled(void const* pThis, int aInstanceId)
@@ -55282,7 +55273,6 @@ unsigned int hknpCompoundShapeInternalsKeyMask_isInstanceEnabled(void const* pTh
     int const iBit = iValue % 32;
     return (pMask[iWord] >> iBit) & 1;
 }
-}   // namespace ns_hknpCompoundShapeInternalsKeyMask_isInstanceEnabled
 
 // @f4 0x141573a80
 namespace ns_hkcdDynamicTree_CodecRaw_unsigned_int64_isInternal {
@@ -57000,7 +56990,6 @@ void Object::hknpCompoundShapeInternals_ScaleAndTransformCollector_reset_hknpSta
 }   // namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_reset_hknpStaticCompoundShapeInternals
 
 // @f4 0x141577b30
-namespace ns_hkcdStaticTree_Filtering_1_set {
 void hkcdStaticTree_Filtering_1_set(uint32_t* bits, int index, uint32_t value)
 {
     int wordIndex = index / 32;
@@ -57008,7 +56997,6 @@ void hkcdStaticTree_Filtering_1_set(uint32_t* bits, int index, uint32_t value)
     uint32_t mask = 1u << bitIndex;
     bits[wordIndex] = (bits[wordIndex] & ~mask) | (value << bitIndex);
 }
-}   // namespace ns_hkcdStaticTree_Filtering_1_set
 
 // @f4 0x141577b70
 namespace ns_hkcdDynamicTree_CodecRaw_unsigned_int64_setAabb {
@@ -57021,13 +57009,11 @@ void hkcdDynamicTree_CodecRaw_unsigned_int64_setAabb(__m128 *destination, const 
 }   // namespace ns_hkcdDynamicTree_CodecRaw_unsigned_int64_setAabb
 
 // @f4 0x141577b80
-namespace ns_hkIntVector_setAnd {
 // src: reasoned; bitwise AND of two 128-bit values into *result. Name unknown.
 void hkIntVector_setAnd(__m128i* result, const __m128i* a, const __m128i* b)
 {
     *result = _mm_and_si128(*a, *b);
 }
-}   // namespace ns_hkIntVector_setAnd
 
 // @f4 0x141577b90
 namespace ns_hkcdDynamicTree_CodecRaw_unsigned_int64_setChild {
@@ -57566,7 +57552,6 @@ void hkArray_hkcdDynamicTree_CodecRawUlong_hkContainerHeapAllocator_swap(ArrBase
 }   // namespace ns_hkArray_hkcdDynamicTree_CodecRawUlong_hkContainerHeapAllocator_swap
 
 // @f4 0x141577f80
-namespace ns_hkArray_unsigned_int64_hkContainerHeapAllocator_swap {
 void hkArray_unsigned_int64_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -57583,7 +57568,6 @@ void hkArray_unsigned_int64_hkContainerHeapAllocator_swap(uint64_t *self,uint64_
   *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
-}   // namespace ns_hkArray_unsigned_int64_hkContainerHeapAllocator_swap
 
 // @f4 0x141577fb0
 namespace ns_hkcdDynamicTree_DynamicStorage_tryAllocateNode_CodecRawUlong {

@@ -142,7 +142,6 @@ __int64 NiPlane::WhichSide(const NiPoint3* point)
 }   // namespace ns_NiPlane_WhichSide
 
 // @f4 0x142aefe90
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiBSPNode {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiBSPNode;
@@ -157,10 +156,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiBSPNode()
 
     ISQRT_ADDITIVE_CONSTANT_NiBSPNode = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiBSPNode
 
 // @f4 0x142aefeb0
-namespace ns_init_ISQRT_FACTOR_NiBSPNode {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -178,4 +175,3 @@ void init_ISQRT_FACTOR_NiBSPNode()
 
     ISQRT_FACTOR_NiBSPNode = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiBSPNode

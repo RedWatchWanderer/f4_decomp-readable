@@ -9,14 +9,12 @@
 #include "shared/TargetStruct.h"
 
 // @f4 0x1423e8f50
-namespace ns_Scaleform_Alg_LowerBound_LineBuffer_Line {
 void Scaleform_Alg_LowerBoundSliced_LineBuffer_Line(void* apThis, int aiA, void* apB, void* apC, void* apD);
 
 void Scaleform_Alg_LowerBound_LineBuffer_Line(void** apThis, void* apA, void* apB)
 {
 	Scaleform_Alg_LowerBoundSliced_LineBuffer_Line(apThis, 0, apThis[1], apA, apB);
 }
-}   // namespace ns_Scaleform_Alg_LowerBound_LineBuffer_Line
 
 // @f4 0x1423e8f70
 namespace ns_Scaleform_Alg_LowerBound_float {
@@ -106,7 +104,6 @@ template UPInt LowerBoundSliced<ArrayLH<Render::Text::LineBuffer::Line*, 2, Arra
 }   // namespace ns_Scaleform_Alg_LowerBoundSliced_LineBuffer_Line
 
 // @f4 0x1423e9030
-namespace ns_Scaleform_Alg_LowerBoundSliced_float {
 extern "C" void* Scaleform_Alg_LowerBoundSliced_float(void* self, int64_t lo, int64_t hi, float* key, int (*cmp)(void*, float));
 
 extern "C" void* Scaleform_Alg_LowerBoundSliced_float(void* self, int64_t lo, int64_t hi, float* key, int (*cmp)(void*, float))
@@ -129,10 +126,8 @@ extern "C" void* Scaleform_Alg_LowerBoundSliced_float(void* self, int64_t lo, in
     }
     return reinterpret_cast<void*>(pos);
 }
-}   // namespace ns_Scaleform_Alg_LowerBoundSliced_float
 
 // @f4 0x1423e9190
-namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_ctor_Highlighter {
 // src: PC_PDB_2019 0x1423e9190 (declaration types; members are read and written at byte offsets)
 
 uint64_t Scaleform_Render_Text_Highlighter_GetPosIterator(uint64_t, uint8_t*, uint64_t, uint64_t);
@@ -177,7 +172,6 @@ uint64_t Scaleform_Render_Text_LineBuffer_GlyphIterator_ctor_Highlighter(uint8_t
     Scaleform_Render_Text_LineBuffer_GlyphIterator_UpdateDesc(self);
     return (uint64_t)self;
 }
-}   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_ctor_Highlighter
 
 // @f4 0x1423e92e0
 namespace ns_Scaleform_Render_Text_LineBuffer_ctor {
@@ -258,7 +252,6 @@ LineBuffer::LineBuffer()
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_ctor
 
 // @f4 0x1423e9320
-namespace ns_Scaleform_Render_Text_LineBufferGeometry_ctor {
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And10And18And20And24(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 0) = 0;
@@ -268,7 +261,6 @@ uint8_t* InitializeFields0And10And18And20And24(uint8_t* fields) {
     fields[36] = 0;
     return fields;
 }
-}   // namespace ns_Scaleform_Render_Text_LineBufferGeometry_ctor
 
 // @f4 0x1423e9340
 namespace ns_Scaleform_ArrayBase_dtor_LineBuffer {
@@ -682,14 +674,12 @@ LineBuffer::GlyphIterator LineBuffer::Line::Begin(const Highlighter* phighlighte
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_Line_Begin_Highlighter
 
 // @f4 0x1423e97d0
-namespace ns_Scaleform_Render_Text_LineBuffer_CalcLineSize {
 // Byte offset of the index's slot past a header.
 uint64_t Scaleform_Render_Text_LineBuffer_CalcLineSize(uint32_t count, uint32_t index, int wide)
 {
     uint32_t size = count * 8 + 0xb + (wide == 0 ? 0x1a : 0x26);
     return ((uint64_t)size & ~7u) + (uint64_t)index * 8;
 }
-}   // namespace ns_Scaleform_Render_Text_LineBuffer_CalcLineSize
 
 // @f4 0x1423e9800
 namespace ns_Scaleform_ArrayBase_Clear_LineBuffer {
@@ -1527,7 +1517,6 @@ extern "C" uint64_t Scaleform_Render_Text_LineBuffer_GetLine(TargetStruct* self,
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GetLine
 
 // @f4 0x1423ead10
-namespace ns_Scaleform_Render_Text_LineBuffer_GetLine_2 {
 
 extern "C" uint64_t Scaleform_Render_Text_LineBuffer_GetLine_2(TargetStruct* self, uint32_t index)
 {
@@ -1539,7 +1528,6 @@ extern "C" uint64_t Scaleform_Render_Text_LineBuffer_GetLine_2(TargetStruct* sel
     uint64_t* array = (uint64_t*)self->unk00;
     return array[index];
 }
-}   // namespace ns_Scaleform_Render_Text_LineBuffer_GetLine_2
 
 // @f4 0x1423ead30
 namespace ns_Scaleform_Render_Text_LineBuffer_GetMinLineHeight {
@@ -1913,13 +1901,11 @@ bool LineBuffer::Line::HasNewLine() const
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_Line_HasNewLine
 
 // @f4 0x1423eaec0
-namespace ns_Scaleform_Render_Text_LineBuffer_LineData8_Init {
 void Scaleform_Render_Text_LineBuffer_LineData8_Init(void* ptr)
 {
     *(int32_t*)((uint8_t*)ptr + 0x16) = 0;
     memset((uint8_t*)ptr + 4, 0, 16);
 }
-}   // namespace ns_Scaleform_Render_Text_LineBuffer_LineData8_Init
 
 // @f4 0x1423eaee0
 namespace ns_Scaleform_Render_Text_LineBuffer_Line_InitLine8 {
@@ -2192,13 +2178,11 @@ int LineBuffer::IsLineVisible(uint32_t index, float offset) const
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_IsLineVisible_float
 
 // @f4 0x1423eb180
-namespace ns_Scaleform_ConstructorMov_Scaleform_Render_Text_LineBuffer_Line_IsMovable {
 // Always true (a trivial override).
 bool Scaleform_ConstructorMov_Scaleform_Render_Text_LineBuffer_Line_IsMovable()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_Text_LineBuffer_Line_IsMovable
 
 // @f4 0x1423eb190
 namespace ns_Scaleform_Render_Text_LineBuffer_GlyphEntry_IsNextFormat {
@@ -3009,7 +2993,6 @@ void SmallBuffer::Scaleform_Render_Text_LineBuffer_Line_Release()
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_Line_Release
 
 // @f4 0x1423eb560
-namespace ns_Scaleform_Render_Text_LineBuffer_ReleasePartOfLine {
 uint64_t Scaleform_RefCountNTSImpl_Release(uint64_t);
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
@@ -3049,7 +3032,6 @@ void Scaleform_Render_Text_LineBuffer_ReleasePartOfLine(uint64_t pglyphs, uint64
         }
     }
 }
-}   // namespace ns_Scaleform_Render_Text_LineBuffer_ReleasePartOfLine
 
 // @f4 0x1423eb5f0
 namespace ns_Scaleform_Render_Text_LineBuffer_RemoveLines {

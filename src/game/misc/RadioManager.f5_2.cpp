@@ -83,7 +83,6 @@ int init_fRadioPathSearchInterval()
 }   // namespace ns_init_fRadioPathSearchInterval
 
 // @f4 0x142a9bf40
-namespace ns_init_fRadioRadiusCheckInterval {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -101,7 +100,6 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_fRadioRadiusCheckInterval);
 }
-}   // namespace ns_init_fRadioRadiusCheckInterval
 
 // @f4 0x142a9bfb0
 namespace ns_init_fRadioStaleLocInterval {

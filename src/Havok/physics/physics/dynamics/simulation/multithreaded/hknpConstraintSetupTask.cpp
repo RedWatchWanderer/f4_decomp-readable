@@ -228,14 +228,12 @@ void hknpPrepareConstraintsTask::process()
 }   // namespace ns_hknpPrepareConstraintsTask_process
 
 // @f4 0x1418fd680
-namespace ns_hknpPrepareConstraintsTask_getName {
 void hkStringBuf_operator_assign_char(void*, const char*);
 
 void hknpPrepareConstraintsTask_getName(void* apArg1, void* apArg2)
 {
     hkStringBuf_operator_assign_char(apArg2, "Prepare Constraints");
 }
-}   // namespace ns_hknpPrepareConstraintsTask_getName
 
 // @f4 0x1418fd6a0
 namespace ns_hknpBuildConstraintJacobiansTask_ctor {
@@ -530,7 +528,6 @@ void* hknpPrepareConstraintsTask_dtor(Object* apArg1)
 }   // namespace ns_hknpPrepareConstraintsTask_dtor
 
 // @f4 0x1418fda90
-namespace ns_hknpBuildConstraintJacobiansTask_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -544,10 +541,8 @@ void hknpBuildConstraintJacobiansTask_operator_delete(GameObject* object, uint64
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpBuildConstraintJacobiansTask_operator_delete
 
 // @f4 0x1418fdae0
-namespace ns_hknpPrepareConstraintsTask_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -561,7 +556,6 @@ void hknpPrepareConstraintsTask_operator_delete(GameObject* object, uint64_t ind
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpPrepareConstraintsTask_operator_delete
 
 // @f4 0x1418fdb50
 namespace ns_hknpBuildConstraintJacobiansTask_scalar_deleting_dtor {

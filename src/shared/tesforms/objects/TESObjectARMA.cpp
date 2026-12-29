@@ -1595,7 +1595,6 @@ bool TESObjectARMA_lambda_3145ecc9_operator_call(const uint32_t& key, void* cons
 }   // namespace ns_TESObjectARMA_lambda_3145ecc9_operator_call
 
 // @f4 0x14032fb30
-namespace ns_TESObjectARMA_lambda_23f25ee9_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -1604,7 +1603,6 @@ bool TESObjectARMA_lambda_23f25ee9_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_TESObjectARMA_lambda_23f25ee9_operator_call
 
 // @f4 0x14032fb50
 namespace ns_TESObjectARMA_lambda_23f25ee9_helper_func_cdecl {
@@ -1999,7 +1997,6 @@ uint32_t TESRacePtrArray::AddUninitialized()
 }   // namespace ns_BSTArray_TESRace_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x140330470
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedString_NiPoint3 {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
@@ -2012,7 +2009,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BSFixedString_NiPoint3(void*, uint32
     }
     return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, static_cast<uint64_t>(count) * 32, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedString_NiPoint3
 
 // @f4 0x1403304c0
 namespace ns_BSTArray_TESRace_BSTArrayHeapAllocator_Clear {
@@ -2390,7 +2386,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_NiPoint3_BSTScatterTableHeapAll
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiPoint3_BSTScatterTableHeapAllocator
 
 // @f4 0x1429c4f00
-namespace ns_init_DEG_15_TESObjectARMA {
 extern float DEG_1_TESObjectARMA;
 extern float real_41700000;
 extern float DEG_15_TESObjectARMA;
@@ -2399,7 +2394,6 @@ void init_DEG_15_TESObjectARMA()
 {
 	DEG_15_TESObjectARMA = real_41700000 * DEG_1_TESObjectARMA;
 }
-}   // namespace ns_init_DEG_15_TESObjectARMA
 
 // @f4 0x1429c4f20
 namespace ns_init_DEG_1_TESObjectARMA {
@@ -2485,7 +2479,6 @@ void init_sArmorAddOnFactory()
 }   // namespace ns_init_sArmorAddOnFactory
 
 // @f4 0x1429c50c0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_TESObjectARMA {
 extern "C" float fBS2HkScaleSC_TESObjectARMA;
 extern "C" float vBS2HkScaleSC_TESObjectARMA;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESObjectARMA;
@@ -2499,7 +2492,6 @@ void init_bhkConvert_vBS2HkScaleSC_TESObjectARMA()
     vBS2HkScaleSC_m128_f32_1_TESObjectARMA = v;
     vBS2HkScaleSC_m128_f32_2_TESObjectARMA = v;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESObjectARMA
 
 // @f4 0x1429c50f0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TESObjectARMA {

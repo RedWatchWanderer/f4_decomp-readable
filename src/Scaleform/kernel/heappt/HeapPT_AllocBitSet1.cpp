@@ -420,7 +420,6 @@ void Scaleform_HeapPT_AllocBitSet1_ReleaseSegment(Owner* self, Block* block)
 }   // namespace ns_Scaleform_HeapPT_AllocBitSet1_ReleaseSegment
 
 // @f4 0x142458930
-namespace ns_Scaleform_HeapPT_AllocBitSet1_clrBit {
 // name: solver name, address-suffixed
 
 // src: reasoned name (clears one bit of a bit array indexed by a bit number)
@@ -428,20 +427,16 @@ void ClearBit(uint32_t* bits, uint64_t bit)
 {
     bits[bit >> 5] &= ~(1u << (bit & 0x1f));
 }
-}   // namespace ns_Scaleform_HeapPT_AllocBitSet1_clrBit
 
 // @f4 0x142458950
-namespace ns_Scaleform_HeapPT_AllocBitSet1_isZero {
 bool Scaleform_HeapPT_AllocBitSet1_isZero(uint32_t* __restrict bits, uint64_t index)
 {
     uint8_t low = (unsigned int)index;
     uint64_t bit = 0x1f & low;
     return ((bits[index >> 5]) & (1u << bit)) == 0;
 }
-}   // namespace ns_Scaleform_HeapPT_AllocBitSet1_isZero
 
 // @f4 0x142458970
-namespace ns_Scaleform_HeapPT_AllocBitSet1_markBusy {
 // Scaleform::HeapPT::AllocBitSet1::markBusy  // src: PDB 1.10.155
 // Marks bits [start, start + size) busy in the allocation bit set.
 void Scaleform_HeapPT_AllocBitSet1_markBusy(unsigned int* bitSet, unsigned __int64 start, unsigned __int64 size)
@@ -450,7 +445,6 @@ void Scaleform_HeapPT_AllocBitSet1_markBusy(unsigned int* bitSet, unsigned __int
     unsigned __int64 last = size - 1 + start;
     bitSet[last >> 5] |= 1u << (last & 0x1F);
 }
-}   // namespace ns_Scaleform_HeapPT_AllocBitSet1_markBusy
 
 // @f4 0x1424589b0
 namespace ns_Scaleform_HeapPT_AllocBitSet1_markFree {
@@ -467,7 +461,6 @@ void Scaleform_HeapPT_AllocBitSet1_markFree(uint32_t* bits, uint64_t start, uint
 }   // namespace ns_Scaleform_HeapPT_AllocBitSet1_markFree
 
 // @f4 0x14245b130
-namespace ns_png_create_info_struct {
 extern "C" void* png_create_struct_2(uint32_t type, void* a, void* b);
 extern "C" void* memset_2(void* dst, int value, size_t size);
 
@@ -484,27 +477,22 @@ extern "C" void* png_create_info_struct(uint8_t* self)
     }
     return result;
 }
-}   // namespace ns_png_create_info_struct
 
 // @f4 0x14245cfc0
-namespace ns_png_create_read_struct {
 void png_create_read_struct_2(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
 void png_create_read_struct(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
 	png_create_read_struct_2(auiArg0, auiArg1, auiArg2, auiArg3, 0, 0, 0);
 }
-}   // namespace ns_png_create_read_struct
 
 // @f4 0x14245f320
-namespace ns_png_create_write_struct {
 void png_create_write_struct_2(void* a, void* b, void* c, void* d, void* e, void* f, void* g);
 
 void png_create_write_struct(void* a, void* b, void* c, void* d)
 {
     png_create_write_struct_2(a, b, c, d, 0, 0, 0);
 }
-}   // namespace ns_png_create_write_struct
 
 // @f4 0x14245f850
 namespace ns_png_longjmp {
@@ -566,7 +554,6 @@ void png_error(PngContext* context, const char* message)
 }   // namespace ns_png_error
 
 // @f4 0x14245fcf0
-namespace ns_png_chunk_error {
 __declspec(noreturn) void png_error(void* png_ptr, const char* message); // png_error
 void png_format_buffer(void* png_ptr, char* buffer, const char* message);          // png_format_buffer
 
@@ -584,4 +571,3 @@ __declspec(noreturn) void png_chunk_error(void* png_ptr, const char* error_messa
         png_error(png_ptr, msg);
     }
 }
-}   // namespace ns_png_chunk_error

@@ -169,7 +169,6 @@ void hknpDefaultCompressedMeshShapeCinfo::getVertex(int vi, hkVector4f& vertexOu
 }   // namespace ns_hknpDefaultCompressedMeshShapeCinfo_getVertex
 
 // @f4 0x141e13c50
-namespace ns_hknpDefaultCompressedMeshShapeCinfo_getIndices {
 void hknpDefaultCompressedMeshShapeCinfo_getIndices(int64_t self,int ti,uint32_t *indices)
 {
   uint32_t *value1;
@@ -181,7 +180,6 @@ void hknpDefaultCompressedMeshShapeCinfo_getIndices(int64_t self,int ti,uint32_t
   indices[2] = value1[2];
   return;
 }
-}   // namespace ns_hknpDefaultCompressedMeshShapeCinfo_getIndices
 
 // @f4 0x141e13c80
 namespace ns_hknpDefaultCompressedMeshShapeCinfo_getTriangleShapeTag {

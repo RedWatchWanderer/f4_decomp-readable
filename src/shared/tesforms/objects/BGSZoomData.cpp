@@ -626,7 +626,6 @@ ConcreteFormFactory<BGSZoomData, 146>* ConcreteObjectFormFactory_BGSZoomData_146
 #pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
 
 // @f4 0x14030a0a0
-namespace ns_BGSZoomData_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -647,7 +646,6 @@ void* BGSZoomData_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_BGSZoomData_scalar_deleting_dtor
 
 // @f4 0x14030a100
 namespace ns_BGSZoomData_Data_scalar_deleting_dtor {
@@ -780,7 +778,6 @@ void* ConcreteObjectFormFactory_BGSZoomData_146_113_4_GetObjectName(UnkObject* s
 }   // namespace ns_ConcreteObjectFormFactory_BGSZoomData_146_113_4_GetObjectName
 
 // @f4 0x14030a210
-namespace ns_ConcreteObjectFormFactory_BGSZoomData_146_113_4_GetObjectType {
 class BGSZoomData;
 
 template <class Form, unsigned FormType, unsigned ObjectType, unsigned ObjectCategory>
@@ -796,7 +793,6 @@ unsigned ConcreteObjectFormFactory<BGSZoomData, 146, 113, 4>::ConcreteObjectForm
 {
     return 113;
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSZoomData_146_113_4_GetObjectType
 
 // @f4 0x1429c2ee0
 namespace ns_init_sZoomDataFactory {

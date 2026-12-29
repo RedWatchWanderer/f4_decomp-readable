@@ -2311,8 +2311,6 @@ bool GatherOpenEdges_BSNavmesh(BSNavmesh* apNavmesh, unsigned short ausTri, int 
 }   // namespace ns_GatherOpenEdges_BSNavmesh
 
 // @f4 0x142c01fd0
-namespace ns_atexit_fTangentMagnitudeForPathEndpoints {
 // src: PC_PDB_2019 0x142b38b10: fTangentMagnitudeForPathEndpoints. One definition, two functions: its dynamic initializer 0x142b38b10 and its atexit
 // destructor 0x142c01fd0.
 SettingT<INISettingCollection> fTangentMagnitudeForPathEndpoints("fTangentMagnitudeForPathEndpoints:Pathfinding", 1.0f);
-}   // namespace ns_atexit_fTangentMagnitudeForPathEndpoints

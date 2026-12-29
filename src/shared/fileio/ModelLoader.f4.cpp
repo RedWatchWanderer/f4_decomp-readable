@@ -8193,8 +8193,6 @@ SettingT<INISettingCollection> fLODBoundRadiusMult("fLODBoundRadiusMult:LOD", 10
 }   // namespace ns_atexit_fLODBoundRadiusMult
 
 // @f4 0x142b55470
-namespace ns_atexit_fLODFadeOutPercent {
 // src: PC_PDB_2019 0x1429a7a90: fLODFadeOutPercent. One definition, two functions: its dynamic initializer 0x1429a7a90 and its atexit
 // destructor 0x142b55470.
 SettingT<INISettingCollection> fLODFadeOutPercent("fLODFadeOutPercent:LOD", 0.6f);
-}   // namespace ns_atexit_fLODFadeOutPercent

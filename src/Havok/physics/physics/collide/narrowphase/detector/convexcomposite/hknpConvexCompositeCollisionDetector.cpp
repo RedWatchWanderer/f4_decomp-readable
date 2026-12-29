@@ -1172,7 +1172,6 @@ void Manager::hknpModifierManager_fireWeldingModifier(void* tl, void* sharedData
 }   // namespace ns_hknpModifierManager_fireWeldingModifier
 
 // @f4 0x141786610
-namespace ns_hknpModifierManager_getCombinedBodyRootFlags_hknpMotionProperties {
 uint32_t * hknpModifierManager_getCombinedBodyRootFlags_hknpMotionProperties(int64_t argument1,uint32_t *argument2,int64_t argument3,int64_t *argument4, int64_t *argument5,int64_t argument6)
 {
   *argument2 = *(uint32_t *)((uint64_t)*(uint16_t *)(argument4[2] + 0x38) * 0x40 + 4 + argument6) |
@@ -1182,7 +1181,6 @@ uint32_t * hknpModifierManager_getCombinedBodyRootFlags_hknpMotionProperties(int
              *(uint32_t *)(*argument5 + 0x40) | *(uint32_t *)(*argument4 + 0x40) | *(uint32_t *)(argument1 + 0x5f0);
   return argument2;
 }
-}   // namespace ns_hknpModifierManager_getCombinedBodyRootFlags_hknpMotionProperties
 
 // @f4 0x1417866b0
 namespace ns_hknpCompositeShape_getEdgeWeldingInfo {

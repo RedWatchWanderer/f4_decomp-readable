@@ -9,7 +9,6 @@
 // @f4 0x141910ba0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hknpCollision2DFastProcessUtil_store4PointsAndDistances {
 // src: PC_PDB_2019 0x141910ba0
 
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
@@ -75,7 +74,6 @@ void hknpCollision2DFastProcessUtil_store4PointsAndDistances(
     manifoldOut->m_normal = normalInWs;
     distances2.store<4>(manifoldOut->m_distances);
 }
-}   // namespace ns_hknpCollision2DFastProcessUtil_store4PointsAndDistances
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 

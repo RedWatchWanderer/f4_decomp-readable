@@ -208,7 +208,6 @@ void hkbEvaluateExpressionModifierInternalState_dtor(HalfBuffer* buffer)
 }   // namespace ns_hkbEvaluateExpressionModifierInternalState_dtor
 
 // @f4 0x141de2490
-namespace ns_hkbEvaluateExpressionModifierInternalState_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -222,7 +221,6 @@ void hkbEvaluateExpressionModifierInternalState_operator_delete(GameObject* obje
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbEvaluateExpressionModifierInternalState_operator_delete
 
 // @f4 0x141de2580
 namespace ns_hkArrayBase_clearAndDeallocate_hkbEvaluateExpressionModifier {

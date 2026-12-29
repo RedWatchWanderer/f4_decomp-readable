@@ -277,14 +277,12 @@ bhkCharacterPointCollector::bhkCharacterPointCollector(hknpBodyId aCharBodyId, b
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141e1b0d0
-namespace ns_bhkCharacterPointCollector_addHit {
 void bhkCharacterPointCollector_addHit_bool(void*, void*, unsigned char);
 
 void bhkCharacterPointCollector_addHit(void* apArg1, void* apArg2)
 {
     bhkCharacterPointCollector_addHit_bool(apArg1, apArg2, 1);
 }
-}   // namespace ns_bhkCharacterPointCollector_addHit
 
 // @f4 0x141e1b900
 namespace ns_bhkCharacterPointCollector_reset {
@@ -1034,7 +1032,6 @@ void* bhkCharacterPointCollector_scalar_deleting_dtor(void* p, uint32_t flags) {
 }   // namespace ns_bhkCharacterPointCollector_scalar_deleting_dtor
 
 // @f4 0x141e1c780
-namespace ns_BSTArray_Add_bhkCharacterPointCollector {
 extern void BSTArray_ConstructItems_bhkCharacterPointCollector(uint8_t*, uint32_t, uint32_t, const void*);
 extern const void* const BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 
@@ -1049,7 +1046,6 @@ uint32_t InsertAlignedArrayValueOfSize80(uint8_t* fields, const void* value) {
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_bhkCharacterPointCollector
 
 // @f4 0x141e1c7f0
 namespace ns_BSTArray_AddUninitialized_bhkCharacterPointCollector {
@@ -1491,7 +1487,6 @@ void* hkArray_hknpCollisionResult_hkContainerHeapAllocator_expandOne(Object* apA
 }   // namespace ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_expandOne
 
 // @f4 0x142b14b50
-namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharacterPointCollector {
 extern float fHk2BSScaleSC_bhkCharacterPointCollector;
 extern float fBS2HkScaleSC_bhkCharacterPointCollector;
 
@@ -1500,7 +1495,6 @@ void init_bhkConvert_fBS2HkScaleSC_bhkCharacterPointCollector()
 {
     fBS2HkScaleSC_bhkCharacterPointCollector = 1.0f / fHk2BSScaleSC_bhkCharacterPointCollector;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharacterPointCollector
 
 // @f4 0x142b14b70
 namespace ns_init_fCosAngleToleranceG {
@@ -1578,7 +1572,6 @@ void init_fCosAngleToleranceG()
 }   // namespace ns_init_fCosAngleToleranceG
 
 // @f4 0x142b14cb0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkCharacterPointCollector {
 extern float fBS2HkScaleSC_bhkCharacterPointCollector;
 extern float vBS2HkScaleSC_bhkCharacterPointCollector;
 extern float vBS2HkScaleSC_m128_f32_1_bhkCharacterPointCollector;
@@ -1590,4 +1583,3 @@ void init_bhkConvert_vBS2HkScaleSC_bhkCharacterPointCollector()
 	vBS2HkScaleSC_m128_f32_1_bhkCharacterPointCollector = fBS2HkScaleSC_bhkCharacterPointCollector;
 	vBS2HkScaleSC_m128_f32_2_bhkCharacterPointCollector = fBS2HkScaleSC_bhkCharacterPointCollector;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkCharacterPointCollector

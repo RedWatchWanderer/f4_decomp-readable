@@ -151,7 +151,6 @@ uint32_t BGSAudioMonitors_QAudioRumbleEnabled()
 }   // namespace ns_BGSAudioMonitors_QAudioRumbleEnabled
 
 // @f4 0x140832480
-namespace ns_BGSAudioMonitors_QSmallRumbleMonitor {
 extern uint32_t uiSmallRumbleMonitorID;  // a 32-bit setting or counter
 
 // src: reasoned name (one instance of a value getter). Returns the value.
@@ -159,7 +158,6 @@ uint32_t BGSAudioMonitors_QSmallRumbleMonitor()
 {
     return uiSmallRumbleMonitorID;
 }
-}   // namespace ns_BGSAudioMonitors_QSmallRumbleMonitor
 
 // @f4 0x140832490
 namespace ns_BGSAudioMonitors_QBigRumbleMonitor {
@@ -255,7 +253,6 @@ void init_SidechainMR()
 }   // namespace ns_init_SidechainMR
 
 // @f4 0x142a6dc30
-namespace ns_init_bAudioRumbleEnabled {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -276,7 +273,6 @@ void InitINISetting_bAudioRumbleEnabled_Audio()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_bAudioRumbleEnabled);
 }
-}   // namespace ns_init_bAudioRumbleEnabled
 
 // @f4 0x142a6dc90
 namespace ns_init_bigAmp {

@@ -41,14 +41,12 @@ void cleanupLoadedObjecthkaLosslessCompressedAnimation(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkaLosslessCompressedAnimation
 
 // @f4 0x141e133a0
-namespace ns_getVtablehkaLosslessCompressedAnimation {
 extern unsigned char hkaLosslessCompressedAnimation_vftable[];
 
 void* getVtablehkaLosslessCompressedAnimation()
 {
     return hkaLosslessCompressedAnimation_vftable;
 }
-}   // namespace ns_getVtablehkaLosslessCompressedAnimation
 
 // @f4 0x141e133b0
 namespace ns_hkArray_hkQuaternionf_hkContainerHeapAllocator_ctor {
@@ -143,7 +141,6 @@ void* hkaLosslessCompressedAnimation::hkaLosslessCompressedAnimation_scalar_dele
 }   // namespace ns_hkaLosslessCompressedAnimation_scalar_deleting_dtor
 
 // @f4 0x142b141f0
-namespace ns_init_hkaLosslessCompressedAnimationClass {
 extern unsigned char hkaLosslessCompressedAnimationEnums[];
 extern unsigned char hkaLosslessCompressedAnimationClass_Members[];
 extern unsigned char hkaAnimationClass[];
@@ -155,7 +152,6 @@ void init_hkaLosslessCompressedAnimationClass()
 {
     hkClass_ctor(hkaLosslessCompressedAnimationClass, "hkaLosslessCompressedAnimation", hkaAnimationClass, 224, 0, 0, hkaLosslessCompressedAnimationEnums, 1, hkaLosslessCompressedAnimationClass_Members, 11, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkaLosslessCompressedAnimationClass
 
 // @f4 0x142b14260
 namespace ns_init_hkaLosslessCompressedAnimationTypeInfo {

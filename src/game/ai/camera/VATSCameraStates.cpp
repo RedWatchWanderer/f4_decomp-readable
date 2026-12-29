@@ -1328,7 +1328,6 @@ int VATSCameraStates_lambda_0a09fba7_operator_call(CallbackSource* source, Invok
 }   // namespace ns_VATSCameraStates_lambda_0a09fba7_operator_call
 
 // @f4 0x14083fd50
-namespace ns_VATSCameraStates_lambda_d4a0b0e0_operator_call {
 class RegistryItem;
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
@@ -1345,7 +1344,6 @@ bool VATSCameraStates_lambda_d4a0b0e0_operator_call(const RegistryKey* key, Regi
     }
     return false;
 }
-}   // namespace ns_VATSCameraStates_lambda_d4a0b0e0_operator_call
 
 // @f4 0x14083fdd0
 namespace ns_VATSCameraStates_lambda_6dbd5aa8_operator_call {
@@ -2075,7 +2073,6 @@ void Array::BSTArray_VATSCamera_ModifierBase_BSTArrayHeapAllocator_SetAllocSize(
 }   // namespace ns_BSTArray_VATSCamera_ModifierBase_BSTArrayHeapAllocator_SetAllocSize
 
 // @f4 0x142a6f720
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSCameraStates {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSCameraStates();
 int atexit_atonexit(void (*callback)());
@@ -2092,7 +2089,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSCa
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSCameraStates);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSCameraStates
 
 // @f4 0x142a6f750
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_VATSCameraStates {
@@ -2177,7 +2173,6 @@ void init_DEG_1_VATSCameraStates()
 }   // namespace ns_init_DEG_1_VATSCameraStates
 
 // @f4 0x142a6f7e0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_VATSCameraStates {
 extern unsigned char EmptyIdentifierSC_VATSCameraStates[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2185,7 +2180,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_VATSCameraStates()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_VATSCameraStates, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_VATSCameraStates
 
 // @f4 0x142a6f7f0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_VATSCameraStates {
@@ -2277,7 +2271,6 @@ void init_bhkConvert_vHk2BSScaleSC_VATSCameraStates()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_VATSCameraStates
 
 // @f4 0x142bc4090
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSCameraStates {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2292,7 +2285,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSCameraStates
 
 // @f4 0x142bc40f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSCameraStates {

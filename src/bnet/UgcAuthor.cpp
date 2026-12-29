@@ -31,7 +31,6 @@ void bnet_UgcAuthor_dtor(Object* apArg1)
 }   // namespace ns_bnet_UgcAuthor_dtor
 
 // @f4 0x1426a9a10
-namespace ns_bnet_UgcAuthor_ctor {
 void bnet_impl_detail_FixedString_ctor_char_40(void* apThis);
 
 void* bnet_UgcAuthor_ctor(void* apThis)
@@ -39,13 +38,10 @@ void* bnet_UgcAuthor_ctor(void* apThis)
 	bnet_impl_detail_FixedString_ctor_char_40(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_UgcAuthor_ctor
 
 // @f4 0x1426b0830
-namespace ns_bnet_UgcAuthor_GetRefId {
 // Returns its argument unchanged.
 void* bnet_UgcAuthor_GetRefId(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_UgcAuthor_GetRefId

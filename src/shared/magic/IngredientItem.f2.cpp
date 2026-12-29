@@ -71,7 +71,6 @@ bool Obj::IngredientItem_GetSkillUsageData(OutInfo* out) {
 }   // namespace ns_IngredientItem_GetSkillUsageData
 
 // @f4 0x140075c40
-namespace ns_IngredientItem_GetSkillUseModifier {
 extern float IngredientItem_fSkillUseModifier;
 extern float fDefaultIngredientSkillUseModifier_uValue_str;
 
@@ -83,4 +82,3 @@ float GetIngredientSkillUseModifier()
         modifier = fDefaultIngredientSkillUseModifier_uValue_str;
     return modifier;
 }
-}   // namespace ns_IngredientItem_GetSkillUseModifier

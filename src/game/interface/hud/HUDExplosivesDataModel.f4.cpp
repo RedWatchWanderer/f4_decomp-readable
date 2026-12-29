@@ -1280,11 +1280,9 @@ SettingT<GameSettingCollection> fExplosiveIndicatorEvalRange("fExplosiveIndicato
 }   // namespace ns_init_fExplosiveIndicatorEvalRange
 
 // @f4 0x142bc8b50
-namespace ns_atexit_fExplosiveIndicatorEvalRange {
 // src: PC_PDB_2019 0x142a7a0a0: fExplosiveIndicatorEvalRange. One definition, two functions: its dynamic initializer 0x142a7a0a0 and its atexit
 // destructor 0x142bc8b50.
 SettingT<GameSettingCollection> fExplosiveIndicatorEvalRange("fExplosiveIndicatorEvalRange", 1024.0f);
-}   // namespace ns_atexit_fExplosiveIndicatorEvalRange
 
 // @f4 0x142bc8b90
 namespace ns_atexit_fExplosiveIndicatorMinDamage {
@@ -1294,11 +1292,9 @@ SettingT<GameSettingCollection> fExplosiveIndicatorMinDamage("fExplosiveIndicato
 }   // namespace ns_atexit_fExplosiveIndicatorMinDamage
 
 // @f4 0x142bc8bd0
-namespace ns_atexit_fExplosiveIndicatorMinTime {
 // src: PC_PDB_2019 0x142a7a180: fExplosiveIndicatorMinTime. One definition, two functions: its dynamic initializer 0x142a7a180 and its atexit
 // destructor 0x142bc8bd0.
 SettingT<GameSettingCollection> fExplosiveIndicatorMinTime("fExplosiveIndicatorMinTime", 3.0f);
-}   // namespace ns_atexit_fExplosiveIndicatorMinTime
 
 // @f4 0x142bc8c10
 namespace ns_atexit_fExplosiveIndicatorRadiusBuffer {

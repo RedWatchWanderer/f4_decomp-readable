@@ -49,7 +49,6 @@ NavmeshInfoSearch* NavmeshInfoSearch_Init(NavmeshInfoSearch* self)
 }   // namespace ns_BSNavmeshInfoSearch_ctor
 
 // @f4 0x1424fbae0
-namespace ns_BSNavmeshInfoSearch_dtor {
 extern const char BSNavmeshInfoSearch_vftable[];
 void AStarSearch_dtor(DispatchObject* self);
 
@@ -58,10 +57,8 @@ void BSNavmeshInfoSearch_dtor(DispatchObject* self)
     self->dispatch = BSNavmeshInfoSearch_vftable;
     AStarSearch_dtor(self);
 }
-}   // namespace ns_BSNavmeshInfoSearch_dtor
 
 // @f4 0x1424fc460
-namespace ns_BSNavmeshInfoSearch_IsGoalNode {
 class BSNavmeshInfoSearch;
 
 // src: RTTI (slot 2 of BSNavmeshInfoSearch's vtable); the function's name is not known. Answers whether the entry's
@@ -70,7 +67,6 @@ bool BSNavmeshInfoSearch_IsGoalNode(BSNavmeshInfoSearch* object, void** entry)
 {
     return entry[1] == *reinterpret_cast<void**>(reinterpret_cast<char*>(object) + 0x228);
 }
-}   // namespace ns_BSNavmeshInfoSearch_IsGoalNode
 
 // @f4 0x1424fc640
 namespace ns_BSPrecomputedNavmeshInfoSearch_ctor {
@@ -124,7 +120,6 @@ BSPrecomputedNavmeshInfoSearch* BSPrecomputedNavmeshInfoSearch_ctor(BSPrecompute
 }   // namespace ns_BSPrecomputedNavmeshInfoSearch_ctor
 
 // @f4 0x1424fc690
-namespace ns_BSPrecomputedNavmeshInfoSearch_dtor {
 extern const char BSNavmeshInfoSearch_vftable[];
 void AStarSearch_dtor(DispatchObject* self);
 
@@ -133,10 +128,8 @@ void BSPrecomputedNavmeshInfoSearch_dtor(DispatchObject* self)
     self->dispatch = BSNavmeshInfoSearch_vftable;
     AStarSearch_dtor(self);
 }
-}   // namespace ns_BSPrecomputedNavmeshInfoSearch_dtor
 
 // @f4 0x1424fc6b0
-namespace ns_BSPrecomputedNavmeshInfoSearch_IsGoalNode {
 class BSPrecomputedNavmeshInfoSearch;
 
 // src: RTTI (slot 2 of BSPrecomputedNavmeshInfoSearch's vtable); the function's name is not known. Accepts an entry
@@ -149,7 +142,6 @@ bool BSPrecomputedNavmeshInfoSearch_IsGoalNode(BSPrecomputedNavmeshInfoSearch* o
     }
     return false;
 }
-}   // namespace ns_BSPrecomputedNavmeshInfoSearch_IsGoalNode
 
 // @f4 0x1424fc6d0
 namespace ns_BSTObjectArena_Allocate_AStarNode_BSNavmeshInfo_BSTSmartPointer_BSNavmeshInfoSearch {
@@ -942,7 +934,6 @@ common:
 }   // namespace ns_AStarSearch_Search_BSNavmeshInfo
 
 // @f4 0x1424fd390
-namespace ns_BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch {
 struct RequestQueue;
 struct RequestKey;
 struct RequestData;
@@ -956,10 +947,8 @@ bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch
 {
     return BSTBTreePolicy_InsertEntryAtRoot_BSNavmeshInfo(queue, key, data, completion, false);
 }
-}   // namespace ns_BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch
 
 // @f4 0x1424fd420
-namespace ns_AStarQueue_ctor {
 extern "C" {
     void memset_2(void* dest, void* src, size_t count);
 }
@@ -996,7 +985,6 @@ void* AStarQueue_ctor(void* self) {
 
     return self;
 }
-}   // namespace ns_AStarQueue_ctor
 
 // @f4 0x1424fd450
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1779,7 +1767,6 @@ extern "C" Cls* AStarNode_scalar_deleting_dtor_BSNavmeshInfo(Cls* self, uint32_t
 }   // namespace ns_AStarNode_scalar_deleting_dtor_BSNavmeshInfo
 
 // @f4 0x1424fdbc0
-namespace ns_AStarSearch_scalar_deleting_dtor_BSNavmeshInfo {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1799,7 +1786,6 @@ void* AStarSearch_scalar_deleting_dtor_BSNavmeshInfo(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_AStarSearch_scalar_deleting_dtor_BSNavmeshInfo
 
 // @f4 0x1424fdc20
 namespace ns_BSNavmeshInfoSearch_scalar_deleting_dtor {
@@ -1989,7 +1975,6 @@ AStarNode<const BSNavmeshInfo*, DoorPtr>* AStarSearch<const BSNavmeshInfo*, Door
 }   // namespace ns_AStarSearch_AddNode
 
 // @f4 0x1424fde60
-namespace ns_AStarSearch_AddStartNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch {
 void AStarSearch_AddStartNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch_2(void* object, void* first, void* second, float start, float value);
 
 // Calls AStarSearch_AddStartNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch_2 with a start of 0 and the value it is given, the other arguments unchanged.
@@ -1997,7 +1982,6 @@ void AStarSearch_AddStartNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavm
 {
     AStarSearch_AddStartNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch_2(object, first, second, 0.0f, value);
 }
-}   // namespace ns_AStarSearch_AddStartNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch
 
 // @f4 0x1424fde80
 namespace ns_AStarSearch_AddStartNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch_2 {
@@ -2588,7 +2572,6 @@ bool BSTBTreePolicy_GetAtImpl_BSNavmeshInfo(const BTreeMap* map, const uint64_t&
 }   // namespace ns_BSTBTreePolicy_GetAtImpl_BSNavmeshInfo
 
 // @f4 0x1424fe6f0
-namespace ns_AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch_3 {
 void AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch_2(void* object, void* first, void* second, void** member, void* third);
 
 // Calls AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch_2 with the address of a local holding the object's member at +0x10.
@@ -2597,7 +2580,6 @@ void AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoo
     void* member = object + 0x10;
     AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch_2(object, first, second, &member, third);
 }
-}   // namespace ns_AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch_3
 
 // @f4 0x1424fe720
 namespace ns_AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch_4 {
@@ -2797,7 +2779,6 @@ void BSTObjectArena_RemoveHeadPage_BSNavmeshInfo(Queue* q, bool freeBlk) {
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BSNavmeshInfo
 
 // @f4 0x1424fea80
-namespace ns_BSTObjectArena_Reserve_BSNavmeshInfo {
 extern "C" uint8_t* BSTObjectArenaHeapAlloc_Allocate(void* alloc, uint32_t sz);
 
 void* BSTObjectArena_Reserve_BSNavmeshInfo(uint8_t* pool)
@@ -2826,7 +2807,6 @@ void* BSTObjectArena_Reserve_BSNavmeshInfo(uint8_t* pool)
     *reinterpret_cast<uint8_t**>(pool + 0x20) = static_cast<uint8_t*>(res) + 56;
     return res;
 }
-}   // namespace ns_BSTObjectArena_Reserve_BSNavmeshInfo
 
 // @f4 0x1424feb40
 namespace ns_BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch_2 {
@@ -2934,7 +2914,6 @@ void ParallelTables::BSTBTreePolicy_ShiftRight_BSNavmeshInfo(uint32_t first, uin
 }   // namespace ns_BSTBTreePolicy_ShiftRight_BSNavmeshInfo
 
 // @f4 0x142b3a6b0
-namespace ns_init_DEG_15_BSNavmeshInfoSearch {
 extern float DEG_1_BSNavmeshInfoSearch;
 extern float real_41700000;
 extern float DEG_15_BSNavmeshInfoSearch;
@@ -2943,10 +2922,8 @@ void init_DEG_15_BSNavmeshInfoSearch()
 {
 	DEG_15_BSNavmeshInfoSearch = real_41700000 * DEG_1_BSNavmeshInfoSearch;
 }
-}   // namespace ns_init_DEG_15_BSNavmeshInfoSearch
 
 // @f4 0x142b3a6d0
-namespace ns_init_DEG_1_BSNavmeshInfoSearch {
 extern float DEG_TO_RAD_BSNavmeshInfoSearch;
 extern float DEG_1_BSNavmeshInfoSearch;
 
@@ -2954,10 +2931,8 @@ void init_DEG_1_BSNavmeshInfoSearch()
 {
     DEG_1_BSNavmeshInfoSearch = DEG_TO_RAD_BSNavmeshInfoSearch;
 }
-}   // namespace ns_init_DEG_1_BSNavmeshInfoSearch
 
 // @f4 0x142b3a750
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSNavmeshInfoSearch {
 extern float DEG_15_BSNavmeshInfoSearch;
 extern float fMaxAngleToConsiderForwardC_BSNavmeshInfoSearch;
 
@@ -2965,10 +2940,8 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSNavmeshInfoSearch()
 {
     fMaxAngleToConsiderForwardC_BSNavmeshInfoSearch = DEG_15_BSNavmeshInfoSearch;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSNavmeshInfoSearch
 
 // @f4 0x142b3a7e0
-namespace ns_init_Movement_Constants_fSmallAngleS_BSNavmeshInfoSearch {
 extern float DEG_1_BSNavmeshInfoSearch;
 extern float fSmallAngleS_BSNavmeshInfoSearch;
 
@@ -2976,10 +2949,8 @@ void init_Movement_Constants_fSmallAngleS_BSNavmeshInfoSearch()
 {
     fSmallAngleS_BSNavmeshInfoSearch = DEG_1_BSNavmeshInfoSearch;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_BSNavmeshInfoSearch
 
 // @f4 0x142b3a800
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSNavmeshInfoSearch {
 extern float DEG_1_BSNavmeshInfoSearch;
 extern float fSmallAngleSpeedS_BSNavmeshInfoSearch;
 
@@ -2987,4 +2958,3 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSNavmeshInfoSearch()
 {
     fSmallAngleSpeedS_BSNavmeshInfoSearch = DEG_1_BSNavmeshInfoSearch;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSNavmeshInfoSearch

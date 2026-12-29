@@ -1929,7 +1929,6 @@ void FUN_ADDRESS(const Payload* self, WriteBuffer* buffer)
 }   // namespace ns_RangeFollowerInfo_SaveGame
 
 // @f4 0x140019760
-namespace ns_RangeFollowerInfo_LoadGame {
 void AITimeStamp_LoadGame(void*, void*);
 void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
@@ -1941,7 +1940,6 @@ void RangeFollowerInfo_LoadGame(int* self, void* apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 3, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 4, 4, 4);
 }
-}   // namespace ns_RangeFollowerInfo_LoadGame
 
 // @f4 0x140019a00
 namespace ns_RangeLeaderInfo_LoadGame {
@@ -2583,7 +2581,6 @@ bool BGSProcedureRange_lambda_4ff0e854_helper_func_cdecl(const EntryHandle* aHan
 }   // namespace ns_BGSProcedureRange_lambda_4ff0e854_helper_func_cdecl
 
 // @f4 0x14001be00
-namespace ns_BGSProcedureRange_lambda_7036b973_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -2594,7 +2591,6 @@ bool BGSProcedureRange_lambda_7036b973_operator_call(void* context, void* const&
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_BGSProcedureRange_lambda_7036b973_operator_call
 
 // @f4 0x14001be20
 namespace ns_BGSProcedureRange_lambda_7036b973_helper_func_cdecl {
@@ -3936,7 +3932,6 @@ void EntryArray::QuickSort_lambda_544a6126(const SortOrder& order)
 }   // namespace ns_QuickSort_lambda_544a6126
 
 // @f4 0x14001dfa0
-namespace ns_BSPathingStreamRead_Read_BSPathingLocation {
 void BSPathingLocation_Read(void* object, void* source);
 
 bool BSPathingStreamRead_Read_BSPathingLocation(void* first, void* second)
@@ -3944,7 +3939,6 @@ bool BSPathingStreamRead_Read_BSPathingLocation(void* first, void* second)
     BSPathingLocation_Read(second, first);
     return true;
 }
-}   // namespace ns_BSPathingStreamRead_Read_BSPathingLocation
 
 // @f4 0x14001dfc0
 namespace ns_BSTBTreePolicy_RemoveEntry_BSFixedString_Setting_SettingCollectionMap_BSTObjectArenaHeapAlloc {
@@ -4912,11 +4906,9 @@ void* hknpCollisionResult_BodyInfo_ctor(void* object)
 }   // namespace ns_hknpCollisionResult_BodyInfo_ctor
 
 // @f4 0x14001f3b0
-namespace ns_CFilter_ctor {
 // CFilter_ctor: set dword field to value, return self (fluent setter).
 // src: reasoned â€” store then return-this shape.
 int* CFilter_ctor(int* self, int v) { *self = v; return self; }
-}   // namespace ns_CFilter_ctor
 
 // @f4 0x14001f3c0
 namespace ns_BSTScatterTableBase_ConstIterator_ctor_RangeFollowerInfo {
@@ -5583,11 +5575,9 @@ void ConstructIPackageDataTypeCheck(IPackageDataTypeCheck* object)
 }   // namespace ns_BGSPackageDataTypeCheck_BGSPackageDataInt_BGSPackageDataInt_dtor
 
 // @f4 0x14001fb20
-namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureRangeParamTypes_dtor {
 extern "C" void BGSProcedureBase_dtor(void* self);
 // src: PC_PDB_2019 0x14001fb20
 void BGSProcedureTyped_BGSProcedureBase_kProcedureRangeParamTypes_dtor(void* self) { BGSProcedureBase_dtor(self); }
-}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureRangeParamTypes_dtor
 
 // @f4 0x14001fb30
 namespace ns_BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_dtor {
@@ -5803,12 +5793,10 @@ void BSTArrayConstIterator_BGSProcedureRangeExecState_WaypointRecord_dtor()
 }   // namespace ns_BSTArrayConstIterator_BGSProcedureRangeExecState_WaypointRecord_dtor
 
 // @f4 0x14001fd20
-namespace ns_BSTArrayConstIterator_dtor {
 // Does nothing (an empty override or callback).
 void BSTArrayConstIterator_dtor()
 {
 }
-}   // namespace ns_BSTArrayConstIterator_dtor
 
 // @f4 0x14001fd30
 namespace ns_BSTArrayIterator_BSNavmeshWaypoint_dtor {
@@ -6189,11 +6177,9 @@ void SettingCollectionMap_Entry_dtor(void* self) { BSFixedString_dtor(self); }
 }   // namespace ns_SettingCollectionMap_Entry_dtor
 
 // @f4 0x140020310
-namespace ns_BSTBTreePolicy_EntryAccum_dtor_BSFixedString {
 extern "C" void BSFixedString_dtor(void* self);
 // src: PC_PDB_2019 0x140020310
 void BSTBTreePolicy_EntryAccum_dtor_BSFixedString(void* self) { BSFixedString_dtor(self); }
-}   // namespace ns_BSTBTreePolicy_EntryAccum_dtor_BSFixedString
 
 // @f4 0x140020320
 namespace ns_FindTriangleForLocationTraversableFilter_dtor {
@@ -7199,7 +7185,6 @@ void* BGSProcedureRangeExecState::BGSProcedureRangeExecState_scalar_deleting_dto
 }   // namespace ns_BGSProcedureRangeExecState_scalar_deleting_dtor
 
 // @f4 0x140021870
-namespace ns_SettingCollectionMap_Entry_scalar_deleting_dtor {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
@@ -7217,7 +7202,6 @@ void* SettingCollectionMap_Entry_scalar_deleting_dtor(void* object, unsigned int
     }
     return object;
 }
-}   // namespace ns_SettingCollectionMap_Entry_scalar_deleting_dtor
 
 // @f4 0x1400218d0
 namespace ns_GameSettingCollection_scalar_deleting_dtor {
@@ -7940,7 +7924,6 @@ void BSTScatterTableKernel_ConstructEntry_RangeFollowerInfo(void* apArg1, void* 
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_RangeFollowerInfo
 
 // @f4 0x140022900
-namespace ns_BSTScatterTableKernel_ConstructEntry_RangeLeaderInfo {
 void BSTScatterTableKernel_ConstructEntry_RangeLeaderInfo(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     if (apArg1 != nullptr)
@@ -7953,7 +7936,6 @@ void BSTScatterTableKernel_ConstructEntry_RangeLeaderInfo(void* apArg1, void* ap
         *(void**)((uint8_t*)apArg1 + 0x10) = apArg2;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_RangeLeaderInfo
 
 // @f4 0x1400229c0
 namespace ns_BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle {
@@ -8463,13 +8445,11 @@ float MovementParameters_GetAcceleration(Self* self) { return self->value; }
 }   // namespace ns_MovementParameters_GetAcceleration
 
 // @f4 0x140022f20
-namespace ns_BGSProcedureRange_GetAllowPreferredSpeed {
 // Always false (a trivial override).
 bool BGSProcedureRange_GetAllowPreferredSpeed()
 {
     return false;
 }
-}   // namespace ns_BGSProcedureRange_GetAllowPreferredSpeed
 
 // @f4 0x140022f30
 namespace ns_MovementParameters_GetAngleAcceleration {
@@ -9541,7 +9521,6 @@ int* BSNavmesh_GetVertex(TriplesOwner* self, unsigned short index)
 }   // namespace ns_BSNavmesh_GetVertex
 
 // @f4 0x140023aa0
-namespace ns_Main_GetWorldSceneGraph {
 // Global pointer this accessor returns.
 extern void* Main_spWorldRoot;
 
@@ -9550,7 +9529,6 @@ void* Main_GetWorldSceneGraph()
 {
     return Main_spWorldRoot;
 }
-}   // namespace ns_Main_GetWorldSceneGraph
 
 // @f4 0x140023ab0
 namespace ns_BSTBTreePolicy_HandleUnderflow_Setting {
@@ -10111,7 +10089,6 @@ void* BSTArrayHeapAllocator_QBuffer_BGSProcedureRange(SlotObject* self)
 }   // namespace ns_BSTArrayHeapAllocator_QBuffer_BGSProcedureRange
 
 // @f4 0x140024900
-namespace ns_SettingT_GameSettingCollection_QCollection {
 extern void* SettingT_GameSettingCollection_pCollection;
 void SettingT_GameSettingCollection_InitCollection();
 
@@ -10120,7 +10097,6 @@ void* SettingT_GameSettingCollection_QCollection()
     SettingT_GameSettingCollection_InitCollection();
     return SettingT_GameSettingCollection_pCollection;
 }
-}   // namespace ns_SettingT_GameSettingCollection_QCollection
 
 // @f4 0x140024920
 namespace ns_SettingT_INISettingCollection_QCollection {
@@ -10261,7 +10237,6 @@ void* BSTSingletonSDM_PlayerCamera_BSTSingletonSDMOpStaticBuffer_QInstance()
 }   // namespace ns_BSTSingletonSDM_PlayerCamera_BSTSingletonSDMOpStaticBuffer_QInstance
 
 // @f4 0x140024a60
-namespace ns_BSTSingletonSDMBase_QInstance_BGSRangeFormationsSingleton {
 extern void* BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
 
 // Returns the pointer stored in the global BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton.
@@ -10269,7 +10244,6 @@ void* BSTSingletonSDMBase_QInstance_BGSRangeFormationsSingleton()
 {
     return BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstance_BGSRangeFormationsSingleton
 
 // @f4 0x140024a70
 namespace ns_BSTSingletonSDMBase_QInstance_MenuTopicManager {
@@ -10405,7 +10379,6 @@ void** BGSPackageDataBasicTemplate_QTypeS_int()
 }   // namespace ns_BGSPackageDataBasicTemplate_QTypeS_int
 
 // @f4 0x140024d10
-namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureRangeParamTypes_QTypeS {
 extern void* BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes;
 
 // Returns the address of the global slot BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes.
@@ -10413,7 +10386,6 @@ void** BGSProcedureTyped_BGSProcedureBase_kProcedureRangeParamTypes_QTypeS()
 {
     return &BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes;
 }
-}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureRangeParamTypes_QTypeS
 
 // @f4 0x140024d20
 namespace ns_HandleDetail_AsKeyStorage_QValue_RangeFollowerInfo {
@@ -11557,7 +11529,6 @@ void BGSSaveGameBuffer_SaveData_int(Arr* self, void* apData, uint32_t type, uint
 }   // namespace ns_BGSSaveGameBuffer_SaveData_int
 
 // @f4 0x140025e20
-namespace ns_SettingCollectionMap_Entry_Set {
 extern "C" void BSFixedString_operator_assign(void* a, void* b);
 
 void SettingCollectionMap_Entry_Set(void* self, void* a, void* b)
@@ -11565,7 +11536,6 @@ void SettingCollectionMap_Entry_Set(void* self, void* a, void* b)
     BSFixedString_operator_assign(self, a);
     *(void**)((char*)self + 8) = b;
 }
-}   // namespace ns_SettingCollectionMap_Entry_Set
 
 // @f4 0x140025ec0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_3 {
@@ -12034,7 +12004,6 @@ void BSSpinLock_Unlock(BSSpinLock* lock)
 }   // namespace ns_BSSpinLock_Unlock
 
 // @f4 0x140026c80
-namespace ns_BSPathingStream_Trait_BSPathingLocation_Write {
 bool BSPathingLocation_Write(void*, void*);
 
 bool BSPathingStream_Trait_BSPathingLocation_Write(void* a, void* b)
@@ -12042,7 +12011,6 @@ bool BSPathingStream_Trait_BSPathingLocation_Write(void* a, void* b)
     BSPathingLocation_Write(b, a);
     return true;
 }
-}   // namespace ns_BSPathingStream_Trait_BSPathingLocation_Write
 
 // @f4 0x140026ca0
 namespace ns_MovementParameters_Write {

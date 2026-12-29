@@ -19,7 +19,6 @@ void* hkbCharacterControllerModifierInternalState_staticClass()
 }   // namespace ns_hkbCharacterControllerModifierInternalState_staticClass
 
 // @f4 0x141de0ab0
-namespace ns_finishLoadedObjecthkbCharacterControllerModifierInternalState {
 extern uint8_t hkbCharacterControllerModifierInternalState_vftable;
 
 void finishLoadedObjecthkbCharacterControllerModifierInternalState(void* p)
@@ -29,7 +28,6 @@ void finishLoadedObjecthkbCharacterControllerModifierInternalState(void* p)
         *(void**)p = &hkbCharacterControllerModifierInternalState_vftable;
     }
 }
-}   // namespace ns_finishLoadedObjecthkbCharacterControllerModifierInternalState
 
 // @f4 0x141de0ad0
 namespace ns_cleanupLoadedObjecthkbCharacterControllerModifierInternalState {
@@ -94,13 +92,11 @@ void* hkbCharacterControllerModifierInternalState_dtor(Object* apArg1)
 }   // namespace ns_hkbCharacterControllerModifierInternalState_dtor
 
 // @f4 0x141de0b10
-namespace ns_hkbCharacterControllerModifierInternalState_operator_new {
 // src: PC_PDB_2019 0x141de0b10  static void* hkbCharacterControllerModifierInternalState::operator new(unsigned __int64, void* p)
 void* hkbCharacterControllerModifierInternalState_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbCharacterControllerModifierInternalState_operator_new
 
 // @f4 0x141de0b20
 namespace ns_hkbCharacterControllerModifierInternalState_operator_delete {
@@ -174,7 +170,6 @@ void init_hkbCharacterControllerModifierInternalStateClass()
 }   // namespace ns_init_hkbCharacterControllerModifierInternalStateClass
 
 // @f4 0x142afa3e0
-namespace ns_init_hkbCharacterControllerModifierInternalStateTypeInfo {
 extern const char* hkbCharacterControllerModifierInternalStateTypeInfo;
 extern const char* hkbCharacterControllerModifierInternalStateTypeInfo_m_scopedName;
 extern void* hkbCharacterControllerModifierInternalStateTypeInfo_m_finishLoadedObjectFunction;
@@ -195,4 +190,3 @@ void init_hkbCharacterControllerModifierInternalStateTypeInfo()
 	hkbCharacterControllerModifierInternalStateTypeInfo_m_vtable = pType;
 	hkbCharacterControllerModifierInternalStateTypeInfo_m_size = 0x30;
 }
-}   // namespace ns_init_hkbCharacterControllerModifierInternalStateTypeInfo

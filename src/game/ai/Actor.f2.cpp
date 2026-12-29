@@ -114,7 +114,6 @@ void ActorSounds::FadeAwakeSound(Actor& arActor,float afVolume,unsigned short au
 }   // namespace ns_ActorSounds_FadeAwakeSound
 
 // @f4 0x140d704e0
-namespace ns_Actor_GetLocationOnActor {
 uint64_t ActorState_DoGetMoveModeBits(uint64_t, uint32_t);
 float TESObjectREFR_GetRelevantWaterHeight(uint64_t);
 uint64_t AIProcess_GetLocationOffsetByWaterLevel(uint64_t, uint64_t);
@@ -141,7 +140,6 @@ uint64_t Actor_GetLocationOnActor(uint64_t self)
         return self + 0xd0;
     }
 }
-}   // namespace ns_Actor_GetLocationOnActor
 
 // @f4 0x140d70870
 namespace ns_Actor_InitLightingPropertyPtr {
@@ -1024,7 +1022,6 @@ float Actor::GetHealthPercentage(float afValue) const
 }   // namespace ns_Actor_GetHealthPercentage_float
 
 // @f4 0x140d7a4e0
-namespace ns_Actor_GetPercentVoiceDone {
 extern "C" float real_42c80000;
 
 extern "C" float Actor_GetPercentVoiceDone(void* self)
@@ -1040,7 +1037,6 @@ extern "C" float Actor_GetPercentVoiceDone(void* self)
     }
     return zero;
 }
-}   // namespace ns_Actor_GetPercentVoiceDone
 
 // @f4 0x140d7a5d0
 namespace ns_Actor_GetSpeedMult {
@@ -7136,7 +7132,6 @@ void Actor::UpdateSprinting() {
 }   // namespace ns_Actor_UpdateSprinting
 
 // @f4 0x140dc30e0
-namespace ns_Actor_DoGetEulerAngles {
 extern float real_7f7fffff;
 
 uint32_t Actor_DoGetEulerAngles(uint64_t self, uint64_t arRetAngles)
@@ -7154,7 +7149,6 @@ uint32_t Actor_DoGetEulerAngles(uint64_t self, uint64_t arRetAngles)
     }
     return value221;
 }
-}   // namespace ns_Actor_DoGetEulerAngles
 
 // @f4 0x140dc31d0
 namespace ns_Actor_DoGetCurrentSpeed {
@@ -8429,7 +8423,6 @@ int Actor_lambda_efdc1428_operator_call(FindProjectile *self, const NiPointer<Pr
 #pragma pop_macro("V5")
 
 // @f4 0x140dccfe0
-namespace ns_CalcFallingDamage {
 extern unsigned char fShouldersUnderwaterThreshold_uValue_str[];
 extern unsigned char fJumpFallHeightMin_uValue_str[];
 extern unsigned char fJumpFallHeightExponent_uValue_str[];
@@ -8505,7 +8498,6 @@ float CalcFallingDamage(__int64 arActor, float afFallDistance, float afMinFallHe
     v1005 = (float)(v_lh1);
     return (float)(v1005);
 }
-}   // namespace ns_CalcFallingDamage
 
 // @f4 0x140dcd290
 namespace ns_ValidateVendorFaction {

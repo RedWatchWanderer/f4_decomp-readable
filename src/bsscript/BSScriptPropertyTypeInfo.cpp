@@ -290,14 +290,12 @@ const void* BGSProcedureRangeExecState::BSScript_Internal_AutoPropGetFunction_Ge
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_GetSourceFilename
 
 // @f4 0x14276da40
-namespace ns_BSScript_Internal_AutoPropGetFunction_TranslateIPToLineNumber {
 // Clears the result and returns false.
 bool BSScript_Internal_AutoPropGetFunction_TranslateIPToLineNumber(void* unk1, void* unk2, float* result)
 {
     *result = 0.0f;
     return false;
 }
-}   // namespace ns_BSScript_Internal_AutoPropGetFunction_TranslateIPToLineNumber
 
 // @f4 0x14276da50
 namespace ns_BSScript_Internal_AutoPropGetFunction_GetVarNameForStackIndex {
@@ -394,14 +392,12 @@ const void* BGSProcedureRangeExecState::BSScript_Internal_AutoPropSetFunction_Ge
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_GetStateName
 
 // @f4 0x14276db00
-namespace ns_BSScript_Internal_AutoPropSetFunction_GetReturnType {
 // src: REASONED clears the selected fields in the output object.
 uint8_t* ClearOutputFieldsAt0And0(const void*, uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
     *reinterpret_cast<uint32_t*>(fields + 0) = 0;
     return fields;
 }
-}   // namespace ns_BSScript_Internal_AutoPropSetFunction_GetReturnType
 
 // @f4 0x14276db20
 namespace ns_BSScript_Internal_AutoPropSetFunction_GetParamCount {
@@ -603,14 +599,12 @@ const void* BGSProcedureRangeExecState::BSScript_Internal_AutoPropSetFunction_Ge
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_GetSourceFilename
 
 // @f4 0x14276dea0
-namespace ns_BSScript_Internal_AutoPropSetFunction_TranslateIPToLineNumber {
 // Clears the result and returns false.
 bool BSScript_Internal_AutoPropSetFunction_TranslateIPToLineNumber(void* unk1, void* unk2, float* result)
 {
     *result = 0.0f;
     return false;
 }
-}   // namespace ns_BSScript_Internal_AutoPropSetFunction_TranslateIPToLineNumber
 
 // @f4 0x14276deb0
 namespace ns_BSScript_Internal_AutoPropSetFunction_GetVarNameForStackIndex {
@@ -918,7 +912,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptPropertyTypeInfo()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptPropertyTypeInfo
 
 // @f4 0x142b48ed0
-namespace ns_init_BSScript_sDefaultAutoSetParamNameC {
 class BSFixedString;
 
 extern BSFixedString sDefaultAutoSetParamNameC;
@@ -931,7 +924,6 @@ void init_BSScript_sDefaultAutoSetParamNameC()
     BSFixedString_ctor_char(&sDefaultAutoSetParamNameC, "value");
     atexit_atonexit(atexit_BSScript_sDefaultAutoSetParamNameC);
 }
-}   // namespace ns_init_BSScript_sDefaultAutoSetParamNameC
 
 // @f4 0x142b48f00
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptPropertyTypeInfo {
@@ -949,7 +941,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BSScriptPropertyTypeInfo()
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptPropertyTypeInfo
 
 // @f4 0x142b48f30
-namespace ns_init_BSScript_sNativeC {
 class BSFixedString;
 
 extern BSFixedString sNativeC;
@@ -962,7 +953,6 @@ void init_BSScript_sNativeC()
     BSFixedString_ctor_char(&sNativeC, "native");
     atexit_atonexit(atexit_BSScript_sNativeC);
 }
-}   // namespace ns_init_BSScript_sNativeC
 
 // @f4 0x142b48f60
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptPropertyTypeInfo {
@@ -981,7 +971,6 @@ void init_BSScript_Constants_sSelfVarNameC_BSScriptPropertyTypeInfo()
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptPropertyTypeInfo
 
 // @f4 0x142b48f90
-namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptPropertyTypeInfo {
 class BSFixedString;
 
 extern BSFixedString sStateVarNameC_BSScriptPropertyTypeInfo;
@@ -994,7 +983,6 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptPropertyTypeInfo()
     BSFixedString_ctor_char(&sStateVarNameC_BSScriptPropertyTypeInfo, "::State");
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BSScriptPropertyTypeInfo);
 }
-}   // namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptPropertyTypeInfo
 
 // @f4 0x142b48fc0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptPropertyTypeInfo {
@@ -1012,14 +1000,12 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptPropertyTypeIn
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptPropertyTypeInfo
 
 // @f4 0x142c07aa0
-namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptPropertyTypeInfo {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sBaseObjectNameC_BSScriptPropertyTypeInfo;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptPropertyTypeInfo() { BSFixedString_dtor(&sBaseObjectNameC_BSScriptPropertyTypeInfo); }
-}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptPropertyTypeInfo
 
 // @f4 0x142c07ab0
 namespace ns_atexit_BSScript_sDefaultAutoSetParamNameC {
@@ -1032,14 +1018,12 @@ void atexit_BSScript_sDefaultAutoSetParamNameC() { BSFixedString_dtor(&sDefaultA
 }   // namespace ns_atexit_BSScript_sDefaultAutoSetParamNameC
 
 // @f4 0x142c07ac0
-namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptPropertyTypeInfo {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sEmptyStateNameC_BSScriptPropertyTypeInfo;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptPropertyTypeInfo() { BSFixedString_dtor(&sEmptyStateNameC_BSScriptPropertyTypeInfo); }
-}   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptPropertyTypeInfo
 
 // @f4 0x142c07ad0
 namespace ns_atexit_BSScript_sNativeC {
@@ -1052,14 +1036,12 @@ void atexit_BSScript_sNativeC() { BSFixedString_dtor(&sNativeC); }
 }   // namespace ns_atexit_BSScript_sNativeC
 
 // @f4 0x142c07ae0
-namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptPropertyTypeInfo {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sSelfVarNameC_BSScriptPropertyTypeInfo;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sSelfVarNameC_BSScriptPropertyTypeInfo() { BSFixedString_dtor(&sSelfVarNameC_BSScriptPropertyTypeInfo); }
-}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptPropertyTypeInfo
 
 // @f4 0x142c07af0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptPropertyTypeInfo {
@@ -1072,11 +1054,9 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptPropertyTypeInfo() { BSFix
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptPropertyTypeInfo
 
 // @f4 0x142c07b00
-namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptPropertyTypeInfo {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sUngroupedPropertyGroupNameC_BSScriptPropertyTypeInfo;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptPropertyTypeInfo() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BSScriptPropertyTypeInfo); }
-}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptPropertyTypeInfo

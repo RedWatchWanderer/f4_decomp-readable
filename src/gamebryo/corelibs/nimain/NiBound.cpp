@@ -345,7 +345,6 @@ bool FindMovingSphereContact(float maxTime, const NiBound& first, const NiPoint3
 }   // namespace ns_NiBound_FindIntersect
 
 // @f4 0x142aef140
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiBound {
 extern float real_3f758559;
 extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_NiBound;
@@ -357,10 +356,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiBound()
     float factor = real_3f800a31;
     ISQRT_ADDITIVE_CONSTANT_NiBound = factor / sqrtf(divisor);
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiBound
 
 // @f4 0x142aef160
-namespace ns_init_ISQRT_FACTOR_NiBound {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -378,4 +375,3 @@ void init_ISQRT_FACTOR_NiBound()
 
     ISQRT_FACTOR_NiBound = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiBound

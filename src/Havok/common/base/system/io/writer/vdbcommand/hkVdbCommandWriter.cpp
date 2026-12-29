@@ -170,7 +170,6 @@ void hkArray_char_hkContainerDebugAllocator_dtor(ByteBuffer* buffer)
 }   // namespace ns_hkArray_char_hkContainerDebugAllocator_dtor
 
 // @f4 0x141a9e2d0
-namespace ns_hkVdbCommandWriter_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -184,7 +183,6 @@ void hkVdbCommandWriter_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkVdbCommandWriter_operator_delete
 
 // @f4 0x141a9e320
 namespace ns_hkVdbCommandWriter_scalar_deleting_dtor {

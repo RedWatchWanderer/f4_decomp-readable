@@ -2208,7 +2208,6 @@ BSContainer::ForEachResult Lambda::BarterMenu_lambda_14de808a_operator_call(void
 }   // namespace ns_BarterMenu_lambda_14de808a_operator_call
 
 // @f4 0x140afd7b0
-namespace ns_ContainerExcludeOriginalRefQualifier {
 // Filter for ExtraDataList::CompareList: false for the extra data types 0x20, 0x24 and 0x49, true for all others.
 bool ContainerExcludeOriginalRefQualifier(const BSExtraData* extraData)
 {
@@ -2221,7 +2220,6 @@ bool ContainerExcludeOriginalRefQualifier(const BSExtraData* extraData)
     }
     return true;
 }
-}   // namespace ns_ContainerExcludeOriginalRefQualifier
 
 // @f4 0x140afdb80
 namespace ns_BarterMenu_lambda_36ca881a_operator_call {
@@ -2862,7 +2860,6 @@ bool BarterMenu_lambda_c6a3e0ec_operator_call(void*, void** handle)
 }   // namespace ns_BarterMenu_lambda_c6a3e0ec_operator_call
 
 // @f4 0x140aff0d0
-namespace ns_BarterMenu_lambda_c6a3e0ec_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
@@ -2871,7 +2868,6 @@ bool BarterMenu_lambda_c6a3e0ec_helper_func_cdecl(void* object) {
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_BarterMenu_lambda_c6a3e0ec_helper_func_cdecl
 
 // @f4 0x140aff120
 namespace ns_BarterMenu_lambda_aaee641b_operator_call {
@@ -2992,7 +2988,6 @@ bool BarterMenu_lambda_d1f34817_operator_call(void*, void** handle)
 }   // namespace ns_BarterMenu_lambda_d1f34817_operator_call
 
 // @f4 0x140aff2f0
-namespace ns_BarterMenu_lambda_d1f34817_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
@@ -3005,7 +3000,6 @@ bool BarterMenu_lambda_d1f34817_helper_func_cdecl(EventSink* sink)
     BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, sink);
     return true;
 }
-}   // namespace ns_BarterMenu_lambda_d1f34817_helper_func_cdecl
 
 // @f4 0x140aff360
 namespace ns_BarterMenu_lambda_020d4074_operator_call {
@@ -6512,7 +6506,6 @@ char* BSTScatterTableEntry_ctor_InventoryInterface(char* self, char* apNext, voi
 }   // namespace ns_BSTScatterTableEntry_ctor_InventoryInterface
 
 // @f4 0x140b02480
-namespace ns_TMenuFactory_BarterMenu_g_pBarterMenuNameA_ctor {
 struct MenuManager;
 
 extern MenuManager* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -6533,7 +6526,6 @@ void* TMenuFactory_BarterMenu_g_pBarterMenuNameA_ctor(void* object, void* contex
     UI_RegisterMenu(manager, "BarterMenu", TMenuFactory_BarterMenu_g_pBarterMenuNameA_CreateMenu, context);
     return object;
 }
-}   // namespace ns_TMenuFactory_BarterMenu_g_pBarterMenuNameA_ctor
 
 // @f4 0x140b02550
 namespace ns_BarterMenuTentativeInventoryUIInterface_ctor {
@@ -6939,7 +6931,6 @@ bool ValidFunc::operator()(const BGSInventoryItem &arItem, unsigned int aStackID
 }   // namespace ns_nsBarterMenu_ValidFunc_operator_call
 
 // @f4 0x140b02f70
-namespace ns_nsBarterMenu_VendorCapsTooLowCallback_operator_call {
 void BarterMenu_CompleteTrade(char*);
 void ContainerMenuBase_SetMessageBoxMode(char*, uint32_t);
 
@@ -6955,7 +6946,6 @@ void nsBarterMenu_VendorCapsTooLowCallback_operator_call(char* arg0, uint8_t arg
     char* value5 = *reinterpret_cast<char**>((arg0 + 0x10));
     *reinterpret_cast<uint8_t*>((value5 + 0x578)) = 0;
 }
-}   // namespace ns_nsBarterMenu_VendorCapsTooLowCallback_operator_call
 
 // @f4 0x140b02fd0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_InventoryInterface {
@@ -7488,7 +7478,6 @@ bool BSTScatterTableBase_GetAtImpl_InventoryInterface(const HashMap* a_map, cons
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_InventoryInterface
 
 // @f4 0x140b03880
-namespace ns_BSTScatterTableBase_GetAtImpl_uint_int {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 bool BSTScatterTableBase_GetAtImpl_uint_int(const void* table, const uint32_t* key, uint32_t* outValue)
@@ -7520,7 +7509,6 @@ bool BSTScatterTableBase_GetAtImpl_uint_int(const void* table, const uint32_t* k
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_uint_int
 
 // @f4 0x140b03920
 namespace ns_BarterMenu_ItemBarterData_GetBarterQuantity {
@@ -7974,12 +7962,10 @@ void BSTScatterTableKernel_NoOpFunctor_InventoryInterface()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_InventoryInterface
 
 // @f4 0x140b03d90
-namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_int {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_uint_int()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_int
 
 // @f4 0x140b03da0
 namespace ns_IMenu_PostDisplay {
@@ -8285,7 +8271,6 @@ void BSTScatterTableBase_Rehash_uint_int(Table_BSTScatterTableBase_Rehash_uint_i
 }   // namespace ns_BSTScatterTableBase_Rehash_uint_int
 
 // @f4 0x140b04360
-namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Remove {
 // src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
 void EraseOrderedInlineRangeOfItemSize2(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
@@ -8304,7 +8289,6 @@ void EraseOrderedInlineRangeOfItemSize2(uint8_t* fields, uint32_t first, uint32_
     entries->MoveItems(items, first, first + count, remaining, 0x2);
     entries->size -= count;
 }
-}   // namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Remove
 
 // @f4 0x140b043e0
 namespace ns_BSTHashMapBase_RemoveAt_InventoryInterface {
@@ -8804,7 +8788,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BarterMenu()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BarterMenu
 
 // @f4 0x142a82960
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BarterMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BarterMenu();
 
@@ -8812,7 +8795,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BarterMenu()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BarterMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BarterMenu
 
 // @f4 0x142a82970
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BarterMenu {
@@ -8893,7 +8875,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BarterMenu()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BarterMenu
 
 // @f4 0x142a82a00
-namespace ns_init_bhkConvert_fBS2HkScaleSC_BarterMenu {
 extern float fHk2BSScaleSC_BarterMenu;
 extern float fBS2HkScaleSC_BarterMenu;
 
@@ -8902,7 +8883,6 @@ void init_bhkConvert_fBS2HkScaleSC_BarterMenu()
 {
     fBS2HkScaleSC_BarterMenu = 1.0f / fHk2BSScaleSC_BarterMenu;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BarterMenu
 
 // @f4 0x142a82a20
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BarterMenu {
@@ -9026,13 +9006,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarterMenu
 
 // @f4 0x142bcb980
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BarterMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BarterMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BarterMenu
 
 // @f4 0x142bcb990
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BarterMenu {
@@ -9100,14 +9078,12 @@ void atexit_UserEvents_QL3_L3Str() { BSFixedString_dtor(&UserEvents_QL3_L3Str); 
 }   // namespace ns_atexit_UserEvents_QL3_L3Str
 
 // @f4 0x142bcba00
-namespace ns_atexit_UserEvents_QR3_R3Str {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char UserEvents_QR3_R3Str;
 void BSFixedString_dtor(void *object);
 
 void atexit_UserEvents_QR3_R3Str() { BSFixedString_dtor(&UserEvents_QR3_R3Str); }
-}   // namespace ns_atexit_UserEvents_QR3_R3Str
 
 // @f4 0x142bcba10
 namespace ns_atexit_UserEvents_QRShoulder_RShoulderStr {

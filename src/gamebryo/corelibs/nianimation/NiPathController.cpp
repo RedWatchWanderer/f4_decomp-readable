@@ -1624,7 +1624,6 @@ void NiPathController_SetConstantVelocityData(Self* self)
 }   // namespace ns_NiPathController_SetConstantVelocityData
 
 // @f4 0x141c42410
-namespace ns_CreateNS_NiPathController_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPathController_CreateObject();
 
@@ -1633,7 +1632,6 @@ void CreateNS_NiPathController_Create(void)
     NiPathController_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPathController_Create
 
 // @f4 0x141c42420
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiPathController {
@@ -1833,7 +1831,6 @@ void NiStreamSaveEnum_NiPathController_BankDir(Object* object, void* context)
 }   // namespace ns_NiStreamSaveEnum_NiPathController_BankDir
 
 // @f4 0x141c42580
-namespace ns_NiPathController_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1853,7 +1850,6 @@ void* NiPathController_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiPathController_scalar_deleting_dtor
 
 // @f4 0x141c42670
 namespace ns_NiPathController_GetRTTI {
@@ -1873,14 +1869,12 @@ const NiRTTI* NiPathController::GetRTTI() const
 }   // namespace ns_NiPathController_GetRTTI
 
 // @f4 0x141c42680
-namespace ns_NiPathController_IsTransformController {
 class NiPathController;
 
 bool NiPathController_IsTransformController(const NiPathController*)
 {
     return true;
 }
-}   // namespace ns_NiPathController_IsTransformController
 
 // @f4 0x141c42690
 namespace ns_NiPathController_SetAllowFlip {
@@ -1951,7 +1945,6 @@ void NiPathController_SetBankDir(Obj* self, int v) { self->m_value = v; }
 }   // namespace ns_NiPathController_SetBankDir
 
 // @f4 0x141c426e0
-namespace ns_NiTFlags_unsigned_short_NiPathController_SetBit {
 // Sets or clears the given bits of a 16-bit flag word.
 void NiTFlags_unsigned_short_NiPathController_SetBit(uint16_t* flags, bool set, uint16_t mask)
 {
@@ -1960,7 +1953,6 @@ void NiTFlags_unsigned_short_NiPathController_SetBit(uint16_t* flags, bool set, 
     else
         *flags &= ~mask;
 }
-}   // namespace ns_NiTFlags_unsigned_short_NiPathController_SetBit
 
 // @f4 0x141c42700
 namespace ns_NiPathController_SetBit {
@@ -2075,7 +2067,6 @@ bool NiPathController_TargetIsRequiredType(Object* object)
 }   // namespace ns_NiPathController_TargetIsRequiredType
 
 // @f4 0x142af1ad0
-namespace ns_init_NiPathController_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPathController_ms_RTTI;
@@ -2087,4 +2078,3 @@ void init_NiPathController_ms_RTTI()
 {
     NiRTTI_ctor(&NiPathController_ms_RTTI, "NiPathController", &NiTimeController_ms_RTTI);
 }
-}   // namespace ns_init_NiPathController_ms_RTTI

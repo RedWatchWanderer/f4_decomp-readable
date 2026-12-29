@@ -86,7 +86,6 @@ void DestroyImageSpaceEffectUpsampleDynamicResolution(ImageSpaceEffectUpsampleDy
 }   // namespace ns_ImageSpaceEffectUpsampleDynamicResolution_dtor
 
 // @f4 0x1428d8fa0
-namespace ns_ImageSpaceEffectUpsampleDynamicResolution_UpdateParams {
 // src: PC_PDB_2019 0x1428d8fa0 (declaration types; members are read and written at byte offsets)
 
 extern float BSGraphics_gRenderTargetManager_fDynamicWidthRatio;
@@ -100,20 +99,16 @@ bool ImageSpaceEffectUpsampleDynamicResolution_UpdateParams(uint8_t* self, uint8
     ImageSpaceShaderParam_SetPixelConstant_2((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectUpsampleDynamicResolution *)self)->pEffectParamList_m_pBase), 0, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, ((float)(int64_t)((uint32_t)(int64_t)((float)(int64_t)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth * BSGraphics_gRenderTargetManager_fDynamicWidthRatio) - 1) / (float)(int64_t)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth), ((float)(int64_t)((uint32_t)(int64_t)((float)(int64_t)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight * BSGraphics_gRenderTargetManager_fDynamicHeightRatio) - 1) / (float)(int64_t)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight));
     return true;
 }
-}   // namespace ns_ImageSpaceEffectUpsampleDynamicResolution_UpdateParams
 
 // @f4 0x1428d9030
-namespace ns_ImageSpaceEffectUpsampleDynamicResolution_IsActive {
 class ImageSpaceEffectUpsampleDynamicResolution;
 
 bool ImageSpaceEffectUpsampleDynamicResolution_IsActive(const ImageSpaceEffectUpsampleDynamicResolution*)
 {
     return false;
 }
-}   // namespace ns_ImageSpaceEffectUpsampleDynamicResolution_IsActive
 
 // @f4 0x1428d9110
-namespace ns_ImageSpaceEffectUpsampleDynamicResolution_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -133,4 +128,3 @@ void* ImageSpaceEffectUpsampleDynamicResolution_scalar_deleting_dtor(void* apArg
     }
     return apArg1;
 }
-}   // namespace ns_ImageSpaceEffectUpsampleDynamicResolution_scalar_deleting_dtor

@@ -164,7 +164,6 @@ int hkStorageSkinnedMeshShape::getNumBoneSections() const
 }   // namespace ns_hkStorageSkinnedMeshShape_getNumBoneSections
 
 // @f4 0x141f57e90
-namespace ns_hkStorageSkinnedMeshShape_getBoneSection {
 extern void hkSkinnedMeshShape_BoneSection_operator_assign(uint64_t, uint64_t);
 
 void hkStorageSkinnedMeshShape_getBoneSection(int64_t self,int boneSectionIndex,uint64_t boneSectionOut)
@@ -172,7 +171,6 @@ void hkStorageSkinnedMeshShape_getBoneSection(int64_t self,int boneSectionIndex,
   hkSkinnedMeshShape_BoneSection_operator_assign((uint64_t)(boneSectionOut), (uint64_t)((int64_t)boneSectionIndex * 0x10 + *(int64_t *)&((fields::hkStorageSkinnedMeshShape *)self)->m_boneSections_m_data));
   return;
 }
-}   // namespace ns_hkStorageSkinnedMeshShape_getBoneSection
 
 // @f4 0x141f57eb0
 namespace ns_hkStorageSkinnedMeshShape_getBoneSet {
@@ -560,14 +558,12 @@ void hkStorageSkinnedMeshShape_addPart(Owner* owner, const Object* entry)
 }   // namespace ns_hkStorageSkinnedMeshShape_addPart
 
 // @f4 0x141f58170
-namespace ns_hkStorageSkinnedMeshShape_getClassType {
 extern unsigned char hkStorageSkinnedMeshShapeClass[];
 
 void* hkStorageSkinnedMeshShape_getClassType()
 {
     return hkStorageSkinnedMeshShapeClass;
 }
-}   // namespace ns_hkStorageSkinnedMeshShape_getClassType
 
 // @f4 0x141f58180
 namespace ns_hkStorageSkinnedMeshShape_getName {
@@ -1018,7 +1014,6 @@ void hkStorageSkinnedMeshShape_dtor(StorageMeshShape* shape) // src: PC_PDB_2019
 }   // namespace ns_hkStorageSkinnedMeshShape_dtor
 
 // @f4 0x141f58c40
-namespace ns_hkSkinnedMeshShape_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1032,10 +1027,8 @@ void hkSkinnedMeshShape_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkSkinnedMeshShape_operator_delete
 
 // @f4 0x141f58c90
-namespace ns_hkStorageSkinnedMeshShape_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1049,7 +1042,6 @@ void hkStorageSkinnedMeshShape_operator_delete(GameObject* object, uint64_t inde
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkStorageSkinnedMeshShape_operator_delete
 
 // @f4 0x141f58cf0
 namespace ns_hkRefPtr_hkMeshShape_operator_assign_hkSkinnedMeshShape {
@@ -1549,27 +1541,21 @@ void hkArrayBase<hkMeshShape const*>::_setSize(hkMemoryAllocator& alloc, int n)
 }   // namespace ns_hkArrayBase_hkMeshShape_setSize
 
 // @f4 0x141f59400
-namespace ns_hkSkinnedMeshShape_addBoneSection {
 // Empty stub: returns immediately without touching any state.
 void hkSkinnedMeshShape_addBoneSection() {
 }
-}   // namespace ns_hkSkinnedMeshShape_addBoneSection
 
 // @f4 0x141f59410
-namespace ns_hkSkinnedMeshShape_addBoneSet {
 uint16_t& hkSkinnedMeshShape_addBoneSet(void* location, uint16_t& value)
 {
     value = 0xffff;
     return value;
 }
-}   // namespace ns_hkSkinnedMeshShape_addBoneSet
 
 // @f4 0x141f59420
-namespace ns_hkSkinnedMeshShape_addPart {
 // Empty stub: returns immediately without touching any state.
 void hkSkinnedMeshShape_addPart() {
 }
-}   // namespace ns_hkSkinnedMeshShape_addPart
 
 // @f4 0x141f59430
 namespace ns_hkArrayBase_hkSkinnedMeshShape_Part_begin {
@@ -1962,11 +1948,9 @@ void hkArray<hkSkinnedMeshShape::Part, hkContainerHeapAllocator>::pushBack(const
 }   // namespace ns_hkArray_hkSkinnedMeshShape_Part_hkContainerHeapAllocator_pushBack
 
 // @f4 0x141f598d0
-namespace ns_hkSkinnedMeshShape_setName {
 // Empty stub: returns immediately without touching any state.
 void hkSkinnedMeshShape_setName() {
 }
-}   // namespace ns_hkSkinnedMeshShape_setName
 
 // @f4 0x141f598e0
 namespace ns_hkArray_hkMeshShape_hkContainerHeapAllocator_setSize {
@@ -2001,11 +1985,9 @@ void hkArray<Elem, LocalAlloc>::setSize(int n) {
 }   // namespace ns_hkArray_hkMeshShape_hkContainerHeapAllocator_setSize
 
 // @f4 0x141f59940
-namespace ns_hkSkinnedMeshShape_sortParts {
 // Empty stub: returns immediately without touching any state.
 void hkSkinnedMeshShape_sortParts() {
 }
-}   // namespace ns_hkSkinnedMeshShape_sortParts
 
 // @f4 0x141f59950
 namespace ns_hkRefPtr_hkMeshShape_val_hkSkinnedMeshShape {

@@ -7,7 +7,6 @@
 #include "fields/HUDScreenModel.h"
 
 // @f4 0x140a02f50
-namespace ns_HUDScreenModel_dtor {
 extern "C" void* HUDScreenModel_vftable;
 extern "C" void* BSTEventSink_UIAdvanceMenusFunctionCompleteEvent_vftable;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent;
@@ -50,7 +49,6 @@ void HUDScreenModel_dtor(void* self)
     *(void**)self = &BSTEventSink_UIAdvanceMenusFunctionCompleteEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_HUDScreenModel = 0;
 }
-}   // namespace ns_HUDScreenModel_dtor
 
 // @f4 0x140a03020
 namespace ns_HUDScreenModel_ProcessEvent {
@@ -207,7 +205,6 @@ void HUDScreenModel_InitModel(HUDScreenModel* apThis)
 }   // namespace ns_HUDScreenModel_InitModel
 
 // @f4 0x140a03250
-namespace ns_HUDScreenModel_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDScreenModel_dtor(void*, int);
@@ -227,4 +224,3 @@ void* HUDScreenModel_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_HUDScreenModel_scalar_deleting_dtor

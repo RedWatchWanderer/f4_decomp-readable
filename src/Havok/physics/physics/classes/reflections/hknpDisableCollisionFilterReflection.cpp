@@ -46,14 +46,12 @@ void cleanupLoadedObjecthknpDisableCollisionFilter(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthknpDisableCollisionFilter
 
 // @f4 0x141e05f30
-namespace ns_getVtablehknpDisableCollisionFilter {
 extern unsigned char hknpDisableCollisionFilter_vftable[];
 
 void* getVtablehknpDisableCollisionFilter()
 {
     return hknpDisableCollisionFilter_vftable;
 }
-}   // namespace ns_getVtablehknpDisableCollisionFilter
 
 // @f4 0x141e05f40
 namespace ns_hknpDisableCollisionFilter_ctor_hkFinishLoadedObjectFlag {
@@ -152,7 +150,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hknpDisableCollisionFilter_scalar_deleting_dtor
 
 // @f4 0x142b106a0
-namespace ns_init_hknpDisableCollisionFilterClass {
 extern unsigned char hknpDisableCollisionFilterClass[];
 extern unsigned char hknpCollisionFilterClass[];
 
@@ -162,7 +159,6 @@ void init_hknpDisableCollisionFilterClass()
 {
     hkClass_ctor(hknpDisableCollisionFilterClass, "hknpDisableCollisionFilter", hknpCollisionFilterClass, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpDisableCollisionFilterClass
 
 // @f4 0x142b10700
 namespace ns_init_hknpDisableCollisionFilterTypeInfo {

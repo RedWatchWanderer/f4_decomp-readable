@@ -22,14 +22,12 @@ Object* bhkCharacterStateJumping_ctor(Object* apThis)
 }   // namespace ns_bhkCharacterStateJumping_ctor
 
 // @f4 0x141e155a0
-namespace ns_bhkCharacterStateJumping_getType {
 class bhkCharacterStateJumping;
 
 unsigned int bhkCharacterStateJumping_getType(const bhkCharacterStateJumping*)
 {
     return 0x1u;
 }
-}   // namespace ns_bhkCharacterStateJumping_getType
 
 // @f4 0x141e157b0
 namespace ns_bhkCharacterStateJumping_scalar_deleting_dtor {
@@ -54,7 +52,6 @@ void* DeletebhkCharacterStateJumping(void* object, uint32_t flags) {
 }   // namespace ns_bhkCharacterStateJumping_scalar_deleting_dtor
 
 // @f4 0x142b147b0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharacterStateJumping {
 extern float fHk2BSScaleSC_bhkCharacterStateJumping;
 extern float fBS2HkScaleSC_bhkCharacterStateJumping;
 
@@ -63,10 +60,8 @@ void init_bhkConvert_fBS2HkScaleSC_bhkCharacterStateJumping()
 {
     fBS2HkScaleSC_bhkCharacterStateJumping = 1.0f / fHk2BSScaleSC_bhkCharacterStateJumping;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharacterStateJumping
 
 // @f4 0x142b147d0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkCharacterStateJumping {
 extern float fBS2HkScaleSC_bhkCharacterStateJumping;
 extern float vBS2HkScaleSC_bhkCharacterStateJumping;
 extern float vBS2HkScaleSC_m128_f32_1_bhkCharacterStateJumping;
@@ -78,4 +73,3 @@ void init_bhkConvert_vBS2HkScaleSC_bhkCharacterStateJumping()
 	vBS2HkScaleSC_m128_f32_1_bhkCharacterStateJumping = fBS2HkScaleSC_bhkCharacterStateJumping;
 	vBS2HkScaleSC_m128_f32_2_bhkCharacterStateJumping = fBS2HkScaleSC_bhkCharacterStateJumping;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkCharacterStateJumping

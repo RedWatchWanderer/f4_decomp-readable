@@ -254,7 +254,6 @@ AsyncOperationProxy bnet_Entitlements_Search(const void* apArg1, const void* apA
 }   // namespace ns_bnet_Entitlements_Search
 
 // @f4 0x142671460
-namespace ns_bnet_Entitlements_Item_scalar_deleting_dtor {
 void bnet_Entitlements_Item_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -267,7 +266,6 @@ void* bnet_Entitlements_Item_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_bnet_Entitlements_Item_scalar_deleting_dtor
 
 // @f4 0x142671490
 namespace ns_bnet_Entitlements_ListRequest_scalar_deleting_dtor {
@@ -414,7 +412,6 @@ void bnet_Entitlements_ConvertPlatformId(void* a, void* b, void** out, void* d)
 }   // namespace ns_bnet_Entitlements_ConvertPlatformId
 
 // @f4 0x1426cc240
-namespace ns_bnet_Entitlements_ItemStatusStringToEnum {
 void bnet_EntitlementsType_StatusStringToEnum(void* result, void* a, void* b, void* c, uint32_t d);
 
 // Calls bnet_EntitlementsType_StatusStringToEnum with a zero last argument and returns the result.
@@ -423,10 +420,8 @@ void* bnet_Entitlements_ItemStatusStringToEnum(void* result, void* a, void* b, v
     bnet_EntitlementsType_StatusStringToEnum(result, a, b, c, 0);
     return result;
 }
-}   // namespace ns_bnet_Entitlements_ItemStatusStringToEnum
 
 // @f4 0x1426cf610
-namespace ns_bnet_Entitlements_Mapping_scalar_deleting_dtor {
 void bnet_EntitlementsType_BaseMapping_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -439,4 +434,3 @@ void* bnet_Entitlements_Mapping_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_bnet_Entitlements_Mapping_scalar_deleting_dtor

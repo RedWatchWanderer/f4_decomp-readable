@@ -1243,13 +1243,11 @@ bool hknpBSCustomCollisionFilter_isCollisionEnabled_uchar()
 }   // namespace ns_hknpBSCustomCollisionFilter_isCollisionEnabled_uchar
 
 // @f4 0x141d8b850
-namespace ns_hknpBSCustomCollisionFilter_isCollisionEnabled_hknpBodyId {
 // Constant affirmative answer for the interior-cell world location query.
 bool hknpBSCustomCollisionFilter_isCollisionEnabled_hknpBodyId()
 {
     return true;
 }
-}   // namespace ns_hknpBSCustomCollisionFilter_isCollisionEnabled_hknpBodyId
 
 // @f4 0x141d8b860
 namespace ns_hknpBSCustomCollisionFilter_isCollisionEnabled_hknpQueryFilterData {
@@ -1504,14 +1502,12 @@ void BSTSingletonSDM_bhkCollisionFilter_BSTSingletonSDMOpStaticBuffer_dtor()
 }   // namespace ns_BSTSingletonSDM_bhkCollisionFilter_BSTSingletonSDMOpStaticBuffer_dtor
 
 // @f4 0x141d8ba40
-namespace ns_BSTSingletonSDMBase_dtor_bhkCollisionFilter {
 extern void* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
 
 void BSTSingletonSDMBase_dtor_bhkCollisionFilter()
 {
     BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter = 0;
 }
-}   // namespace ns_BSTSingletonSDMBase_dtor_bhkCollisionFilter
 
 // @f4 0x141d8ba50
 namespace ns_BSTSingletonSDMOpStaticBuffer_bhkCollisionFilter_dtor {

@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142451280
-namespace ns_Scaleform_Render_RectPacker_ctor {
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And4And20And28And30And38And48And50And58And60And70And78And80And88And98AndA0AndA8AndB0AndC0AndC8AndD0AndD8(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 0) = 0x400;
@@ -29,7 +28,6 @@ uint8_t* InitializeFields0And4And20And28And30And38And48And50And58And60And70And78
     *reinterpret_cast<uint64_t*>(fields + 216) = 0;
     return fields;
 }
-}   // namespace ns_Scaleform_Render_RectPacker_ctor
 
 // @f4 0x142451310
 namespace ns_Scaleform_ArrayPagedBase_operator_index_NodeType {
@@ -103,20 +101,16 @@ extern "C" void Scaleform_ConstructorPOD_Scaleform_Render_RectPacker_NodeType_Co
 }   // namespace ns_Scaleform_ConstructorPOD_Scaleform_Render_RectPacker_NodeType_Construct
 
 // @f4 0x142451380
-namespace ns_Scaleform_ConstructorPOD_Scaleform_Render_RectPacker_PackType_Construct {
 void Scaleform_ConstructorPOD_Scaleform_Render_RectPacker_PackType_Construct(unsigned __int64* destination, const unsigned __int64* source)
 {
     *destination = *source;
 }
-}   // namespace ns_Scaleform_ConstructorPOD_Scaleform_Render_RectPacker_PackType_Construct
 
 // @f4 0x142451390
-namespace ns_Scaleform_ArrayPagedBase_GetCapacity_uint {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint64_t ShiftLeftQwordAt10By6(const uint64_t* fields) {
     return static_cast<uint64_t>(fields[2]) << 0x6;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_GetCapacity_uint
 
 // @f4 0x1424513a0
 namespace ns_Scaleform_ArrayPagedBase_GetCapacity_NodeType {
@@ -137,12 +131,10 @@ uint64_t ShiftedValueOwner::Scaleform_ArrayPagedBase_GetCapacity_NodeType() cons
 }   // namespace ns_Scaleform_ArrayPagedBase_GetCapacity_NodeType
 
 // @f4 0x1424513b0
-namespace ns_Scaleform_ArrayPagedBase_GetCapacity_PackType {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint64_t ShiftLeftQwordAt10By4(const uint64_t* fields) {
     return static_cast<uint64_t>(fields[2]) << 0x4;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_GetCapacity_PackType
 
 // @f4 0x1424513c0
 namespace ns_Scaleform_ArrayPagedBase_GetCapacity_RectType {

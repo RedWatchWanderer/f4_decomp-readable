@@ -443,14 +443,12 @@ extern "C" Cls* NiSmallObjectAllocator_ctor(Cls* self)
 }   // namespace ns_NiSmallObjectAllocator_ctor
 
 // @f4 0x141b41980
-namespace ns_NiSmallObjectAllocator_Allocate {
 void NiFixedAllocator_Allocate(unsigned __int64, unsigned __int64);
 
 void NiSmallObjectAllocator_Allocate(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 {
 	NiFixedAllocator_Allocate((auiArg0 + 0xffffffffffffff98) + (auiArg1 * 0x68), auiArg1 * 0x68);
 }
-}   // namespace ns_NiSmallObjectAllocator_Allocate
 
 // @f4 0x141b419a0
 namespace ns_NiSmallObjectAllocator_Deallocate {

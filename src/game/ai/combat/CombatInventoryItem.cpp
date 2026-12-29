@@ -2133,7 +2133,6 @@ void CombatInventoryItemRanged_LoadGame(Object* apThis, unsigned __int64 auiArg1
 }   // namespace ns_CombatInventoryItemRanged_LoadGame
 
 // @f4 0x14104ed30
-namespace ns_CombatInventoryItemRanged_GetObjectType {
 extern uint32_t CombatInventoryItemRanged_GetClassType_local_static_guard, CombatInventoryItemRanged_GetClassType_uiclassType;
 extern const char str_CombatInventoryItemRanged[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -2146,7 +2145,6 @@ uint32_t CombatInventoryItemRanged_GetObjectType() {
     }
     return CombatInventoryItemRanged_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatInventoryItemRanged_GetObjectType
 
 // @f4 0x14104ed70
 namespace ns_CombatInventoryItemRanged_GetType {
@@ -3611,14 +3609,12 @@ unsigned int CombatInventoryItemTorch_GetCategory(const CombatInventoryItemTorch
 }   // namespace ns_CombatInventoryItemTorch_GetCategory
 
 // @f4 0x141050090
-namespace ns_CombatInventoryItemMagic_CheckShouldEquip {
 class CombatInventoryItemMagic;
 
 bool CombatInventoryItemMagic_CheckShouldEquip(const CombatInventoryItemMagic*)
 {
     return true;
 }
-}   // namespace ns_CombatInventoryItemMagic_CheckShouldEquip
 
 // @f4 0x1410501c0
 namespace ns_CombatInventoryItemMagic_GetMinRange {
@@ -4896,7 +4892,6 @@ uint32_t CombatInventoryItem_lambda_3b7719f9_operator_call(const FormTypeFilter*
 }   // namespace ns_CombatInventoryItem_lambda_3b7719f9_operator_call
 
 // @f4 0x141050dd0
-namespace ns_CombatInventoryItem_lambda_574c384f_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
 int CombatInventoryItem_lambda_574c384f_operator_call(void* apArg1)
@@ -4905,7 +4900,6 @@ int CombatInventoryItem_lambda_574c384f_operator_call(void* apArg1)
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_CombatInventoryItem_lambda_574c384f_operator_call
 
 // @f4 0x141050e60
 namespace ns_CombatInventoryItem_lambda_e60a71fa_operator_call {
@@ -9233,7 +9227,6 @@ void* CombatInventoryItemThrown_scalar_deleting_dtor(FunctorObject* object, unsi
 }   // namespace ns_CombatInventoryItemThrown_scalar_deleting_dtor
 
 // @f4 0x141053420
-namespace ns_CombatInventoryItemTorch_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
@@ -9264,7 +9257,6 @@ void* CombatInventoryItemTorch_scalar_deleting_dtor(FunctorObject* object, unsig
 
     return object;
 }
-}   // namespace ns_CombatInventoryItemTorch_scalar_deleting_dtor
 
 // @f4 0x1410534c0
 namespace ns_BSTDerivedCreator_CombatInventoryItemGrenade_CombatObjectBase_Create {
@@ -9763,7 +9755,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatInventoryItem
 
 // @f4 0x142ab9210
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatInventoryItem {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -9771,7 +9762,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatInventoryItem
 
 // @f4 0x142ab9220
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatInventoryItem {
@@ -9951,7 +9941,6 @@ int init_registerCombatInventoryItemMelee()
 }   // namespace ns_init_registerCombatInventoryItemMelee
 
 // @f4 0x142ab93a0
-namespace ns_init_registerCombatInventoryItemOneHandedBlock {
 struct GlobalObject;
 extern GlobalObject registerCombatInventoryItemOneHandedBlock;
 void AutoRegisterCombatObject_CombatInventoryItemOneHandedBlock_ctor(GlobalObject* object);
@@ -9964,7 +9953,6 @@ int init_registerCombatInventoryItemOneHandedBlock()
     AutoRegisterCombatObject_CombatInventoryItemOneHandedBlock_ctor(&registerCombatInventoryItemOneHandedBlock);
     return atexit_atonexit(atexit_registerCombatInventoryItemOneHandedBlock);
 }
-}   // namespace ns_init_registerCombatInventoryItemOneHandedBlock
 
 // @f4 0x142ab93c0
 namespace ns_init_registerCombatInventoryItemRanged {
@@ -10164,7 +10152,6 @@ void atexit_registerCombatInventoryItemOneHandedBlock()
 }   // namespace ns_atexit_registerCombatInventoryItemOneHandedBlock
 
 // @f4 0x142bea690
-namespace ns_atexit_registerCombatInventoryItemRanged {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_CombatObjectBase_vftable;
@@ -10174,7 +10161,6 @@ void atexit_registerCombatInventoryItemRanged()
 {
     registerCombatInventoryItemRanged = &IBSTCreator_CombatObjectBase_vftable;
 }
-}   // namespace ns_atexit_registerCombatInventoryItemRanged
 
 // @f4 0x142bea6a0
 namespace ns_atexit_registerCombatInventoryItemShield {

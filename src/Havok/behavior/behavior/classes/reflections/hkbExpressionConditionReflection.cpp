@@ -5,7 +5,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1419b3380
-namespace ns_finishLoadedObjecthkbExpressionCondition {
 // Same code as 0x141df8ec0 (matched). Original name unknown.
 
 uint64_t hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
@@ -19,7 +18,6 @@ void finishLoadedObjecthkbExpressionCondition(uint64_t p)
         hkStringPtr_ctor_hkFinishLoadedObjectFlag((p + 16));
     }
 }
-}   // namespace ns_finishLoadedObjecthkbExpressionCondition
 
 // @f4 0x1419b33b0
 namespace ns_cleanupLoadedObjecthkbExpressionCondition {
@@ -65,7 +63,6 @@ void* getVtablehkbExpressionCondition()
 }   // namespace ns_getVtablehkbExpressionCondition
 
 // @f4 0x142ae4750
-namespace ns_init_hkbExpressionConditionClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -89,7 +86,6 @@ void hkClassInit_hkbExpressionCondition()
     hkClass_ctor(&hkbExpressionConditionClass, "hkbExpressionCondition", &hkbConditionClass, 0x20, 0, 0,
                   0, 0, hkbExpressionCondition_Members, 2, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkbExpressionConditionClass
 
 // @f4 0x142ae47c0
 namespace ns_init_hkbExpressionConditionTypeInfo {

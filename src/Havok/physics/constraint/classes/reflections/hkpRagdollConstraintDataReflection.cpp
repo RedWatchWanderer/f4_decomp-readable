@@ -15,11 +15,9 @@ void finishLoadedObjecthkpRagdollConstraintDataAtoms(void* object)
 }   // namespace ns_finishLoadedObjecthkpRagdollConstraintDataAtoms
 
 // @f4 0x141df0080
-namespace ns_cleanupLoadedObjecthkpRagdollConstraintDataAtoms {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpRagdollConstraintDataAtoms() {
 }
-}   // namespace ns_cleanupLoadedObjecthkpRagdollConstraintDataAtoms
 
 // @f4 0x141df0090
 namespace ns_finishLoadedObjecthkpRagdollConstraintData {
@@ -60,7 +58,6 @@ void cleanupLoadedObjecthkpRagdollConstraintData(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkpRagdollConstraintData
 
 // @f4 0x141df0100
-namespace ns_getVtablehkpRagdollConstraintData {
 extern unsigned char hkpRagdollConstraintData_vftable[];
 void hkpRagdollConstraintData_Atoms_ctor(void*, int);
 void hkpConstraintData_ctor(void*, int);
@@ -74,7 +71,6 @@ void* getVtablehkpRagdollConstraintData(void* apArg1, void* apArg2, void* apArg3
     hkpRagdollConstraintData_Atoms_ctor(&tmp2[0x10], 0);
     return tmp;
 }
-}   // namespace ns_getVtablehkpRagdollConstraintData
 
 // @f4 0x142b05b00
 namespace ns_init_hkpRagdollConstraintDataAtomsClass {
@@ -91,7 +87,6 @@ void init_hkpRagdollConstraintDataAtomsClass()
 }   // namespace ns_init_hkpRagdollConstraintDataAtomsClass
 
 // @f4 0x142b05b70
-namespace ns_init_hkpRagdollConstraintDataClass {
 extern unsigned char hkpRagdollConstraintDataEnums[];
 extern unsigned char hkpRagdollConstraintDataClass_Members[];
 extern unsigned char hkpConstraintDataClass[];
@@ -103,7 +98,6 @@ void init_hkpRagdollConstraintDataClass()
 {
     hkClass_ctor(hkpRagdollConstraintDataClass, "hkpRagdollConstraintData", hkpConstraintDataClass, 416, 0, 0, hkpRagdollConstraintDataEnums, 1, hkpRagdollConstraintDataClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpRagdollConstraintDataClass
 
 // @f4 0x142b05be0
 namespace ns_init_hkpRagdollConstraintDataTypeInfo {

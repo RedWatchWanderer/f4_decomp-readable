@@ -213,24 +213,20 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BSRagdollContactListenerModifier_cloneNode
 
 // @f4 0x141f71f40
-namespace ns_BSRagdollContactListenerModifier_activate {
 void BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment(void*, void*, unsigned char);
 
 void BSRagdollContactListenerModifier_activate(void* apArg1, void* apArg2)
 {
     BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment(apArg2, apArg1, 1);
 }
-}   // namespace ns_BSRagdollContactListenerModifier_activate
 
 // @f4 0x141f71f60
-namespace ns_BSRagdollContactListenerModifier_deactivate {
 void BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment(void*, void*, int);
 
 void BSRagdollContactListenerModifier_deactivate(void* apArg1, void* apArg2)
 {
     BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment(apArg2, apArg1, 0);
 }
-}   // namespace ns_BSRagdollContactListenerModifier_deactivate
 
 // @f4 0x141f72310
 namespace ns_BSRagdollContactListenerModifier_update {

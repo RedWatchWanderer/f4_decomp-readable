@@ -4591,11 +4591,9 @@ SettingT<INISettingCollection> bPreemptivelyUnloadCells("bPreemptivelyUnloadCell
 }   // namespace ns_init_bPreemptivelyUnloadCells
 
 // @f4 0x1429a8140
-namespace ns_init_bQueueWarnings {
 // src: PC_PDB_2019 0x1429a8140: bQueueWarnings. One definition, two functions: its dynamic initializer 0x1429a8140 and its atexit
 // destructor 0x142b55930.
 SettingT<INISettingCollection> bQueueWarnings("bQueueWarnings:General", false);
-}   // namespace ns_init_bQueueWarnings
 
 // @f4 0x1429a81a0
 namespace ns_init_bShowLoadingAreaMessage {
@@ -4647,11 +4645,9 @@ SettingT<GameSettingCollection> fCharacterControllerMultipleStepSpeed("fCharacte
 }   // namespace ns_init_fCharacterControllerMultipleStepSpeed
 
 // @f4 0x1429a84e0
-namespace ns_init_fDebrisMaxVelocity {
 // src: PC_PDB_2019 0x1429a84e0: fDebrisMaxVelocity. One definition, two functions: its dynamic initializer 0x1429a84e0 and its atexit
 // destructor 0x142b55b70.
 SettingT<GameSettingCollection> fDebrisMaxVelocity("fDebrisMaxVelocity", 25.0f);
-}   // namespace ns_init_fDebrisMaxVelocity
 
 // @f4 0x1429a8550
 namespace ns_init_fDebrisMinExtent {
@@ -4703,11 +4699,9 @@ SettingT<INISettingCollection> fFadeToBlackFadeSeconds("fFadeToBlackFadeSeconds:
 }   // namespace ns_init_fFadeToBlackFadeSeconds
 
 // @f4 0x1429a88d0
-namespace ns_init_fHavokMoveLimitMass {
 // src: PC_PDB_2019 0x1429a88d0: fHavokMoveLimitMass. One definition, two functions: its dynamic initializer 0x1429a88d0 and its atexit
 // destructor 0x142b55db0.
 SettingT<INISettingCollection> fHavokMoveLimitMass("fMoveLimitMass:HAVOK", 95.0f);
-}   // namespace ns_init_fHavokMoveLimitMass
 
 // @f4 0x1429a8940
 namespace ns_init_fLODFadeOutMultActors {
@@ -4759,11 +4753,9 @@ SettingT<INISettingCollection> fMaxPickTimeDebugVATS("fMaxPickTimeDebugVATS:HAVO
 }   // namespace ns_init_fMaxPickTimeDebugVATS
 
 // @f4 0x1429a8c90
-namespace ns_init_fMaxPickTimeVATS {
 // src: PC_PDB_2019 0x1429a8c90: fMaxPickTimeVATS. One definition, two functions: its dynamic initializer 0x1429a8c90 and its atexit
 // destructor 0x142b55fb0.
 SettingT<INISettingCollection> fMaxPickTimeVATS("fMaxPickTimeVATS:HAVOK", 0.03f);
-}   // namespace ns_init_fMaxPickTimeVATS
 
 // @f4 0x1429a8d00
 namespace ns_init_fMinSecondsForLoadFadeIn {
@@ -4815,11 +4807,9 @@ SettingT<INISettingCollection> sEnvReduceColor("sEnvReduceColor:Weather", "255,2
 }   // namespace ns_init_sEnvReduceColor
 
 // @f4 0x1429a9070
-namespace ns_init_sFailureMessage {
 // src: PC_PDB_2019 0x1429a9070: sFailureMessage. One definition, two functions: its dynamic initializer 0x1429a9070 and its atexit
 // destructor 0x142b56200.
 SettingT<INISettingCollection> sFailureMessage("sFailureMessage:LANGUAGE", "Something is broken");
-}   // namespace ns_init_sFailureMessage
 
 // @f4 0x1429a90d0
 namespace ns_init_sLanguage {
@@ -4871,11 +4861,9 @@ SettingT<INISettingCollection> sSysUtil_AwardsReinstalling("sSysUtil_AwardsReins
 }   // namespace ns_init_sSysUtil_AwardsReinstalling
 
 // @f4 0x1429a9370
-namespace ns_init_sSysUtil_AwardsUpdating {
 // src: PC_PDB_2019 0x1429a9370: sSysUtil_AwardsUpdating. One definition, two functions: its dynamic initializer 0x1429a9370 and its atexit
 // destructor 0x142b56400.
 SettingT<INISettingCollection> sSysUtil_AwardsUpdating("sSysUtil_AwardsUpdating:LANGUAGE", "No Default string.  Must be loaded from INIFile");
-}   // namespace ns_init_sSysUtil_AwardsUpdating
 
 // @f4 0x1429a93d0
 namespace ns_init_sSysUtil_DirtyDisc {
@@ -4927,11 +4915,9 @@ SettingT<INISettingCollection> sSysUtil_Retry("sSysUtil_Retry:LANGUAGE", "No Def
 }   // namespace ns_init_sSysUtil_Retry
 
 // @f4 0x1429a9670
-namespace ns_init_sSysUtil_SaveDataCreateNew {
 // src: PC_PDB_2019 0x1429a9670: sSysUtil_SaveDataCreateNew. One definition, two functions: its dynamic initializer 0x1429a9670 and its atexit
 // destructor 0x142b56600.
 SettingT<INISettingCollection> sSysUtil_SaveDataCreateNew("sSysUtil_SaveDataCreateNew:LANGUAGE", "No Default string.  Must be loaded from INIFile");
-}   // namespace ns_init_sSysUtil_SaveDataCreateNew
 
 // @f4 0x1429a96d0
 namespace ns_init_sSysUtil_SaveDataInsufficientSpace {
@@ -4983,11 +4969,9 @@ SettingT<INISettingCollection> bCheckPurgedTextureList("bCheckPurgedTextureList:
 }   // namespace ns_atexit_bCheckPurgedTextureList
 
 // @f4 0x142b55830
-namespace ns_atexit_bCommitTexturesOnMenuLoad {
 // src: PC_PDB_2019 0x1429a7fc0: bCommitTexturesOnMenuLoad. One definition, two functions: its dynamic initializer 0x1429a7fc0 and its atexit
 // destructor 0x142b55830.
 SettingT<INISettingCollection> bCommitTexturesOnMenuLoad("bCommitTexturesOnMenuLoad:General", false);
-}   // namespace ns_atexit_bCommitTexturesOnMenuLoad
 
 // @f4 0x142b55870
 namespace ns_atexit_bMinimizeCachedExteriors {
@@ -5039,11 +5023,9 @@ SettingT<INISettingCollection> bUseMenuLoadCellPreload("bUseMenuLoadCellPreload:
 }   // namespace ns_atexit_bUseMenuLoadCellPreload
 
 // @f4 0x142b55a30
-namespace ns_atexit_bUseMenuLoadThreadPrefs {
 // src: PC_PDB_2019 0x1429a82c0: bUseMenuLoadThreadPrefs. One definition, two functions: its dynamic initializer 0x1429a82c0 and its atexit
 // destructor 0x142b55a30.
 SettingT<INISettingCollection> bUseMenuLoadThreadPrefs("bUseMenuLoadThreadPrefs:General", true);
-}   // namespace ns_atexit_bUseMenuLoadThreadPrefs
 
 // @f4 0x142b55a70
 namespace ns_atexit_bUseMultiThreadedTrees {
@@ -5095,11 +5077,9 @@ SettingT<INISettingCollection> fFadeInThreshold("fFadeInThreshold:LOD", 0.7f);
 }   // namespace ns_atexit_fFadeInThreshold
 
 // @f4 0x142b55c70
-namespace ns_atexit_fFadeInTime {
 // src: PC_PDB_2019 0x1429a86a0: fFadeInTime. One definition, two functions: its dynamic initializer 0x1429a86a0 and its atexit
 // destructor 0x142b55c70.
 SettingT<INISettingCollection> fFadeInTime("fFadeInTime:LOD", 1.2f);
-}   // namespace ns_atexit_fFadeInTime
 
 // @f4 0x142b55cb0
 namespace ns_atexit_fFadeOutThreshold {
@@ -5151,11 +5131,9 @@ SettingT<INIPrefSettingCollection> fLODFadeOutMultObjects("fLODFadeOutMultObject
 }   // namespace ns_atexit_fLODFadeOutMultObjects
 
 // @f4 0x142b55eb0
-namespace ns_atexit_fLODFadeOutMultSkyCell {
 // src: PC_PDB_2019 0x1429a8a90: fLODFadeOutMultSkyCell. One definition, two functions: its dynamic initializer 0x1429a8a90 and its atexit
 // destructor 0x142b55eb0.
 SettingT<INIPrefSettingCollection> fLODFadeOutMultSkyCell("fLODFadeOutMultSkyCell:LOD", 1.0f);
-}   // namespace ns_atexit_fLODFadeOutMultSkyCell
 
 // @f4 0x142b55ef0
 namespace ns_atexit_fMaxPickTime {
@@ -5207,11 +5185,9 @@ SettingT<INISettingCollection> iInteriorBufferSize("uInterior Cell Buffer:Genera
 }   // namespace ns_atexit_iInteriorBufferSize
 
 // @f4 0x142b560f0
-namespace ns_atexit_iLargeIntRefCount {
 // src: PC_PDB_2019 0x1429a8ef0: iLargeIntRefCount. One definition, two functions: its dynamic initializer 0x1429a8ef0 and its atexit
 // destructor 0x142b560f0.
 SettingT<INISettingCollection> iLargeIntRefCount("iLargeIntRefCount:General", 1000);
-}   // namespace ns_atexit_iLargeIntRefCount
 
 // @f4 0x142b56130
 namespace ns_atexit_iNumHWThreads {
@@ -5263,11 +5239,9 @@ SettingT<INISettingCollection> sSysUtil_AutoSaveWarning("sSysUtil_AutoSaveWarnin
 }   // namespace ns_atexit_sSysUtil_AutoSaveWarning
 
 // @f4 0x142b56300
-namespace ns_atexit_sSysUtil_AwardsConfiguring {
 // src: PC_PDB_2019 0x1429a91f0: sSysUtil_AwardsConfiguring. One definition, two functions: its dynamic initializer 0x1429a91f0 and its atexit
 // destructor 0x142b56300.
 SettingT<INISettingCollection> sSysUtil_AwardsConfiguring("sSysUtil_AwardsConfiguring:LANGUAGE", "No Default string.  Must be loaded from INIFile");
-}   // namespace ns_atexit_sSysUtil_AwardsConfiguring
 
 // @f4 0x142b56340
 namespace ns_atexit_sSysUtil_AwardsInstalling {
@@ -5319,11 +5293,9 @@ SettingT<INISettingCollection> sSysUtil_GameContentInstalling("sSysUtil_GameCont
 }   // namespace ns_atexit_sSysUtil_GameContentInstalling
 
 // @f4 0x142b56500
-namespace ns_atexit_sSysUtil_GameDataCorrupt {
 // src: PC_PDB_2019 0x1429a94f0: sSysUtil_GameDataCorrupt. One definition, two functions: its dynamic initializer 0x1429a94f0 and its atexit
 // destructor 0x142b56500.
 SettingT<INISettingCollection> sSysUtil_GameDataCorrupt("sSysUtil_GameDataCorrupt:LANGUAGE", "No Default string.  Must be loaded from INIFile");
-}   // namespace ns_atexit_sSysUtil_GameDataCorrupt
 
 // @f4 0x142b56540
 namespace ns_atexit_sSysUtil_GameDataInsufficientSpace {
@@ -5375,8 +5347,6 @@ SettingT<INISettingCollection> uiCellFrameCaptureMinTime("uiCellFrameCaptureMinT
 }   // namespace ns_atexit_uiCellFrameCaptureMinTime
 
 // @f4 0x142b567f0
-namespace ns_atexit_uiWaitCellReadyTime {
 // src: PC_PDB_2019 0x1429a97f0: uiWaitCellReadyTime. One definition, two functions: its dynamic initializer 0x1429a97f0 and its atexit
 // destructor 0x142b567f0.
 SettingT<INISettingCollection> uiWaitCellReadyTime("uiWaitCellReadyTime:General", 5000u);
-}   // namespace ns_atexit_uiWaitCellReadyTime

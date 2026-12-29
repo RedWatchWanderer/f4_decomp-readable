@@ -354,7 +354,6 @@ BSBoneLODExtraData::~BSBoneLODExtraData()
 }   // namespace ns_BSBoneLODExtraData_dtor
 
 // @f4 0x141cf9230
-namespace ns_CreateNS_BSBoneLODExtraData_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSBoneLODExtraData_CreateObject();
 
@@ -363,7 +362,6 @@ void CreateNS_BSBoneLODExtraData_Create(void)
     BSBoneLODExtraData_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSBoneLODExtraData_Create
 
 // @f4 0x141cf9240
 namespace ns_BSTArray_ConstructItems_BSBoneLODTuple {
@@ -727,7 +725,6 @@ void NamedEntryArray::BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_dtor() {
 }   // namespace ns_BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_dtor
 
 // @f4 0x141cf95f0
-namespace ns_BSBoneLODTuple_operator_assign {
 void BSFixedString_operator_assign(void* apThis, void* apOther);
 
 char* BSBoneLODTuple_operator_assign(char* apThis, char* apOther)
@@ -736,7 +733,6 @@ char* BSBoneLODTuple_operator_assign(char* apThis, char* apOther)
 	BSFixedString_operator_assign(apThis + 8, apOther + 8);
 	return apThis;
 }
-}   // namespace ns_BSBoneLODTuple_operator_assign
 
 // @f4 0x141cf9690
 namespace ns_BSBoneLODExtraData_scalar_deleting_dtor {
@@ -1066,7 +1062,6 @@ bool KeyedStringArray::BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_SetSize(uin
 }   // namespace ns_BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x142af5500
-namespace ns_init_BSBoneLODExtraData_TagS {
 class BSFixedString;
 
 extern BSFixedString BSBoneLODExtraData_TagS;
@@ -1080,7 +1075,6 @@ void InitializeBSBoneLODFixedString()
     BSFixedString_ctor_char(&BSBoneLODExtraData_TagS, "BSBoneLOD");
     atexit_atonexit(atexit_BSBoneLODExtraData_TagS);
 }
-}   // namespace ns_init_BSBoneLODExtraData_TagS
 
 // @f4 0x142af5530
 namespace ns_init_BSBoneLODExtraData_ms_RTTI {

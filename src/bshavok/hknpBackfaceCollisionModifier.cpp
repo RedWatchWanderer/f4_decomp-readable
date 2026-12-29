@@ -11,7 +11,6 @@
 #include "fields/hknpManifold.h"
 
 // @f4 0x141dd7130
-namespace ns_hkMath_quadReciprocalSquareRoot_hknpBackfaceCollisionModifier {
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hknpBackfaceCollisionModifier(const Vector4* vector)
 {
@@ -20,19 +19,15 @@ __m128 hkMath_quadReciprocalSquareRoot_hknpBackfaceCollisionModifier(const Vecto
     const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_hknpBackfaceCollisionModifier
 
 // @f4 0x141dd7160
-namespace ns_hkMath_quadFabs_hknpBackfaceCollisionModifier {
 // Clears the sign bit of each of the four lanes (absolute value of four floats held as integers).
 __m128i hkMath_quadFabs_hknpBackfaceCollisionModifier(__m128i a_value)
 {
 	return _mm_srli_epi32(_mm_slli_epi32(a_value, 1), 1);
 }
-}   // namespace ns_hkMath_quadFabs_hknpBackfaceCollisionModifier
 
 // @f4 0x141dd7180
-namespace ns_hknpBackfaceCollisionModifier_GetDotProductAgainstShape {
 extern "C" void hkVector4f_setRotatedDir_hkMatrix3f(void* out, void* a, void* b);
 
 extern "C" void* hknpBackfaceCollisionModifier_GetDotProductAgainstShape(void* out, void* a, void* b, void* c)
@@ -50,7 +45,6 @@ extern "C" void* hknpBackfaceCollisionModifier_GetDotProductAgainstShape(void* o
     *reinterpret_cast<__m128*>(out) = r;
     return out;
 }
-}   // namespace ns_hknpBackfaceCollisionModifier_GetDotProductAgainstShape
 
 // @f4 0x141dd71f0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -293,7 +287,6 @@ int hknpBackfaceCollisionModifier::getEnabledFunctions()
 }   // namespace ns_hknpBackfaceCollisionModifier_getEnabledFunctions
 
 // @f4 0x141dd7600
-namespace ns_hknpBackfaceCollisionModifier_manifoldProcessCallback {
 extern __m128 xmm_477fff00477fff00477fff00477fff00;
 uint32_t hknpBackfaceCollisionModifier_CheckBackface(uint8_t *, uint8_t *, bool);
 
@@ -329,4 +322,3 @@ void hknpBackfaceCollisionModifier_manifoldProcessCallback(uint8_t *self,uint8_t
     }
     return;
 }
-}   // namespace ns_hknpBackfaceCollisionModifier_manifoldProcessCallback

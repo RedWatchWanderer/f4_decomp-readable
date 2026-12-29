@@ -90,7 +90,6 @@ void NiExtraDataController::LoadBinary(NiStream& stream)
 }   // namespace ns_NiExtraDataController_LoadBinary
 
 // @f4 0x141c54f80
-namespace ns_NiExtraDataController_LinkObject {
 void NiSingleInterpController_LinkObject();
 
 void NiExtraDataController_LinkObject(void)
@@ -98,7 +97,6 @@ void NiExtraDataController_LinkObject(void)
     NiSingleInterpController_LinkObject();
     return;
 }
-}   // namespace ns_NiExtraDataController_LinkObject
 
 // @f4 0x141c54f90
 namespace ns_NiExtraDataController_RegisterStreamables {
@@ -885,7 +883,6 @@ void NiExtraDataController_SetExtraDataName(Object* apArg1)
 }   // namespace ns_NiExtraDataController_SetExtraDataName
 
 // @f4 0x142af22d0
-namespace ns_init_NiExtraDataController_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiExtraDataController_ms_RTTI;
@@ -897,4 +894,3 @@ void init_NiExtraDataController_ms_RTTI()
 {
     NiRTTI_ctor(&NiExtraDataController_ms_RTTI, "NiExtraDataController", &NiSingleInterpController_ms_RTTI);
 }
-}   // namespace ns_init_NiExtraDataController_ms_RTTI

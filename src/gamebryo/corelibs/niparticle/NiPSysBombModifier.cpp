@@ -135,7 +135,6 @@ void NiPSysBombModifier_LinkObject(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace ns_NiPSysBombModifier_LinkObject
 
 // @f4 0x141c6a8e0
-namespace ns_NiPSysBombModifier_RegisterStreamables {
 void NiPSysModifier_RegisterStreamables();
 
 void NiPSysBombModifier_RegisterStreamables(void)
@@ -143,7 +142,6 @@ void NiPSysBombModifier_RegisterStreamables(void)
     NiPSysModifier_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysBombModifier_RegisterStreamables
 
 // @f4 0x141c6a8f0
 namespace ns_NiPSysBombModifier_SaveBinary {
@@ -405,7 +403,6 @@ NiPSysBombModifier* BuildBombModifier(NiPSysBombModifier* self)
 }   // namespace ns_NiPSysBombModifier_ctor
 
 // @f4 0x141c6b380
-namespace ns_CreateNS_NiPSysBombModifier_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysBombModifier_CreateObject();
 
@@ -414,7 +411,6 @@ void CreateNS_NiPSysBombModifier_Create(void)
     NiPSysBombModifier_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysBombModifier_Create
 
 // @f4 0x141c6b390
 namespace ns_NiBinaryStreamLoadEnum_NiPSysBombModifier_DecayType {
@@ -579,7 +575,6 @@ void NiStreamSaveEnum_NiPSysBombModifier_SymmType(Object* object, void* context)
 }   // namespace ns_NiStreamSaveEnum_NiPSysBombModifier_SymmType
 
 // @f4 0x141c6b4e0
-namespace ns_NiPSysBombModifier_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -599,7 +594,6 @@ void* NiPSysBombModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysBombModifier_scalar_deleting_dtor
 
 // @f4 0x141c6b540
 namespace ns_NiPSysBombModifier_GetRTTI {
@@ -619,7 +613,6 @@ const NiRTTI* NiPSysBombModifier::GetRTTI() const
 }   // namespace ns_NiPSysBombModifier_GetRTTI
 
 // @f4 0x142af2f80
-namespace ns_init_NiPSysBombModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysBombModifier_ms_RTTI;
@@ -631,4 +624,3 @@ void init_NiPSysBombModifier_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysBombModifier_ms_RTTI, "NiPSysBombModifier", &NiPSysModifier_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysBombModifier_ms_RTTI

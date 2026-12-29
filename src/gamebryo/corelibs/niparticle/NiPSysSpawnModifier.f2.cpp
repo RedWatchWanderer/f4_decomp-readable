@@ -91,7 +91,6 @@ void NiPSysSpawnModifier::SpawnParticles(float fCurrentTime, float fSpawnTime, u
 }   // namespace ns_NiPSysSpawnModifier_SpawnParticles
 
 // @f4 0x142af3ce0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysSpawnModifier {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysSpawnModifier;
@@ -106,10 +105,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysSpawnModifier()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysSpawnModifier = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysSpawnModifier
 
 // @f4 0x142af3d00
-namespace ns_init_ISQRT_FACTOR_NiPSysSpawnModifier {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -127,4 +124,3 @@ void init_ISQRT_FACTOR_NiPSysSpawnModifier()
 
     ISQRT_FACTOR_NiPSysSpawnModifier = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysSpawnModifier

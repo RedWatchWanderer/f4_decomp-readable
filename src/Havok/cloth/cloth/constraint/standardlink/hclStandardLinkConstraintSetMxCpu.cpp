@@ -55,23 +55,19 @@ ConstraintSet* ConstraintSet::hclStandardLinkConstraintSetMx_ctor()
 }   // namespace ns_hclStandardLinkConstraintSetMx_ctor_hclStandardLinkConstraintSetMxCpu
 
 // @f4 0x141f8a190
-namespace ns_hclStandardLinkConstraintSetMx_spuSupported {
 unsigned char* hclStandardLinkConstraintSetMx_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hclStandardLinkConstraintSetMx_spuSupported
 
 // @f4 0x141f8a1a0
-namespace ns_hclStandardLinkConstraintSetMx_spuElfsSupported {
 class hclStandardLinkConstraintSetMx;
 
 unsigned int hclStandardLinkConstraintSetMx_spuElfsSupported(const hclStandardLinkConstraintSetMx*)
 {
     return 0x1u;
 }
-}   // namespace ns_hclStandardLinkConstraintSetMx_spuElfsSupported
 
 // @f4 0x141f8a1b0
 namespace ns_hclStandardLinkConstraintSetMx_apply {

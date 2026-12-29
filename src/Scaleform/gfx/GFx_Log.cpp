@@ -92,7 +92,6 @@ void MsgFormat::FormatD1(const float& v) {
 }   // namespace ns_Scaleform_MsgFormat_FormatD1_float
 
 // @f4 0x142129b60
-namespace ns_Scaleform_Ptr_Scaleform_Log_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Log_ctor(ObjectSlot* slot, void* replacement)
@@ -102,7 +101,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Log_ctor(ObjectSlot* slot, void* replacement
     slot->object = replacement;
     return slot;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Log_ctor
 
 // @f4 0x142129bb0
 namespace ns_Scaleform_GFx_LogState_ctor {
@@ -366,13 +364,11 @@ void* Scaleform_GFx_StateBag_GetLogState(Object* apArg1, Object2* apArg2)
 }   // namespace ns_Scaleform_GFx_StateBag_GetLogState
 
 // @f4 0x14212a040
-namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_LogState_IsVerboseActionErrors {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_LogBase_Scaleform_GFx_LogState_IsVerboseActionErrors()
 {
     return true;
 }
-}   // namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_LogState_IsVerboseActionErrors
 
 // @f4 0x14212a050
 namespace ns_Scaleform_GFx_LogState_LogMessageByType {

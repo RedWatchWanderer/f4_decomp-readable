@@ -525,7 +525,6 @@ bool BGSBGSRefAliasBindings_lambda_233f3182_operator_call(void*, void** handle)
 }   // namespace ns_BGSBGSRefAliasBindings_lambda_233f3182_operator_call
 
 // @f4 0x1413b2280
-namespace ns_BGSBGSRefAliasBindings_lambda_233f3182_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -534,7 +533,6 @@ bool BGSBGSRefAliasBindings_lambda_233f3182_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_BGSBGSRefAliasBindings_lambda_233f3182_helper_func_cdecl
 
 // @f4 0x1413b22b0
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSBGSRefAliasBindings {
@@ -1413,7 +1411,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSRefAliasBindings()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSRefAliasBindings
 
 // @f4 0x142ad7a50
-namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSRefAliasBindings {
 // Dynamic initializer: builds a global fixed string from "" and schedules its release at exit.
 // src: reasoned name unknown; kept as the placeholder.
 
@@ -1428,7 +1425,6 @@ int init_BSScript_Constants_sEmptyStateNameC_BGSBGSRefAliasBindings()
     BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSRefAliasBindings, "");
     return atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSRefAliasBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSRefAliasBindings
 
 // @f4 0x142ad7a80
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSRefAliasBindings {
@@ -1555,14 +1551,12 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSRefAliasBindings() { BSFixedS
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSRefAliasBindings
 
 // @f4 0x142bf8e70
-namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSRefAliasBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sStateVarNameC_BGSBGSRefAliasBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sStateVarNameC_BGSBGSRefAliasBindings() { BSFixedString_dtor(&sStateVarNameC_BGSBGSRefAliasBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSRefAliasBindings
 
 // @f4 0x142bf8e80
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSRefAliasBindings {

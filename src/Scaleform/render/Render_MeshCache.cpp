@@ -831,7 +831,6 @@ void** Scaleform_Render_ComplexMeshVertexOutput_scalar_deleting_dtor(void** apTh
 }   // namespace ns_Scaleform_Render_ComplexMeshVertexOutput_scalar_deleting_dtor
 
 // @f4 0x14243c480
-namespace ns_Scaleform_Render_MeshCache_scalar_deleting_dtor {
 void Scaleform_Render_MeshCache_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -844,7 +843,6 @@ void* Scaleform_Render_MeshCache_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_Scaleform_Render_MeshCache_scalar_deleting_dtor
 
 // @f4 0x14243c4b0
 namespace ns_Scaleform_Render_MeshCacheConfig_scalar_deleting_dtor {
@@ -1121,13 +1119,11 @@ extern "C" bool Scaleform_Render_MeshStagingBuffer_AllocateMesh(Cls* self, Node*
 }   // namespace ns_Scaleform_Render_MeshStagingBuffer_AllocateMesh
 
 // @f4 0x14243c7c0
-namespace ns_Scaleform_Render_MeshCache_AreBuffersLocked {
 // Always false (a trivial override).
 bool Scaleform_Render_MeshCache_AreBuffersLocked()
 {
     return false;
 }
-}   // namespace ns_Scaleform_Render_MeshCache_AreBuffersLocked
 
 // @f4 0x14243c7d0
 namespace ns_Scaleform_Render_MeshCache_BeginFrame {
@@ -2680,13 +2676,11 @@ int Scaleform_Render_MeshCacheItem_GetListType(const Record* record)
 }   // namespace ns_Scaleform_Render_MeshCacheItem_GetListType
 
 // @f4 0x14243d7e0
-namespace ns_Scaleform_Render_MeshCache_GetQueueMode {
 // Reports that no special handling is requested.
 int Scaleform_Render_MeshCache_GetQueueMode()
 {
     return 0;
 }
-}   // namespace ns_Scaleform_Render_MeshCache_GetQueueMode
 
 // @f4 0x14243d7f0
 namespace ns_Scaleform_Render_ComplexMeshVertexOutput_GetResult {
@@ -3450,7 +3444,6 @@ uint8_t Scaleform_Render_MeshCache_SetLargeMeshIndices(uint64_t self, uint64_t p
 }   // namespace ns_Scaleform_Render_MeshCache_SetLargeMeshIndices
 
 // @f4 0x14243dec0
-namespace ns_Scaleform_Render_MeshCache_SetLargeMeshVertices {
 uint64_t Scaleform_Render_ConvertVertices_Buffered_Render_Vertex(uint64_t, uint64_t, uint64_t, uint64_t, uint32_t, uint64_t);
 
 uint8_t Scaleform_Render_MeshCache_SetLargeMeshVertices(uint64_t self, uint64_t pcacheItem, uint64_t pSourceFormat, uint64_t vertexOffset, uint64_t pvertices, uint64_t vertexCount, uint64_t pDestFormat, uint64_t pdestStart)
@@ -3459,7 +3452,6 @@ uint8_t Scaleform_Render_MeshCache_SetLargeMeshVertices(uint64_t self, uint64_t 
     Scaleform_Render_ConvertVertices_Buffered_Render_Vertex(pSourceFormat, pvertices, pDestFormat, ((vertexOffset * static_cast<uint64_t>(value1)) + pdestStart), static_cast<uint32_t>(vertexCount), 0);
     return 1;
 }
-}   // namespace ns_Scaleform_Render_MeshCache_SetLargeMeshVertices
 
 // @f4 0x14243df00
 namespace ns_Scaleform_Render_MeshCacheItemUseNode_SetMeshItem {

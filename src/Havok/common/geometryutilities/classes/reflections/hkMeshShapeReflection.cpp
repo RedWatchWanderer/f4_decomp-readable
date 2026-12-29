@@ -17,11 +17,9 @@ void cleanupLoadedObjecthkMeshSection() {
 }   // namespace ns_cleanupLoadedObjecthkMeshSection
 
 // @f4 0x141ac18f0
-namespace ns_finishLoadedObjecthkMeshSectionCinfo {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkMeshSectionCinfo() {
 }
-}   // namespace ns_finishLoadedObjecthkMeshSectionCinfo
 
 // @f4 0x141ac1900
 namespace ns_cleanupLoadedObjecthkMeshSectionCinfo {
@@ -191,7 +189,6 @@ void init_hkMeshMaterialClass()
 }   // namespace ns_init_hkMeshMaterialClass
 
 // @f4 0x142aeafa0
-namespace ns_init_hkMeshSectionCinfoClass {
 extern unsigned char hkMeshSectionCinfoClass_Members[];
 extern unsigned char hkMeshSectionCinfoClass[];
 
@@ -201,7 +198,6 @@ void init_hkMeshSectionCinfoClass()
 {
     hkClass_ctor(hkMeshSectionCinfoClass, "hkMeshSectionCinfo", 0, 64, 0, 0, 0, 0, hkMeshSectionCinfoClass_Members, 9, 0, 0, 0, 2);
 }
-}   // namespace ns_init_hkMeshSectionCinfoClass
 
 // @f4 0x142aeb010
 namespace ns_init_hkMeshSectionCinfoClass_Members {
@@ -218,7 +214,6 @@ void init_hkMeshSectionCinfoClass_Members() {
 }   // namespace ns_init_hkMeshSectionCinfoClass_Members
 
 // @f4 0x142aeb030
-namespace ns_init_hkMeshSectionClass {
 extern unsigned char hkMeshSectionEnums[];
 extern unsigned char hkMeshSectionClass_Members[];
 extern unsigned char hkMeshSectionClass[];
@@ -229,7 +224,6 @@ void init_hkMeshSectionClass()
 {
     hkClass_ctor(hkMeshSectionClass, "hkMeshSection", 0, 64, 0, 0, hkMeshSectionEnums, 2, hkMeshSectionClass_Members, 11, 0, 0, 0, 2);
 }
-}   // namespace ns_init_hkMeshSectionClass
 
 // @f4 0x142aeb0a0
 namespace ns_init_hkMeshSectionClass_Members {
@@ -246,7 +240,6 @@ void init_hkMeshSectionClass_Members() {
 }   // namespace ns_init_hkMeshSectionClass_Members
 
 // @f4 0x142aeb0c0
-namespace ns_init_hkMeshShapeClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -269,4 +262,3 @@ void hkClassInit_hkMeshShape()
 {
     hkClass_ctor(&hkMeshShapeClass, "hkMeshShape", &hkReferencedObjectClass_2, 0x10, 0, 0, hkMeshShapeEnums, 1, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkMeshShapeClass

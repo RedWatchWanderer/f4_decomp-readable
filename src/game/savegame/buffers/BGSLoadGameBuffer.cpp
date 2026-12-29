@@ -32,7 +32,6 @@ Object* BGSLoadGameBuffer_ctor(Object* apThis)
 }   // namespace ns_BGSLoadGameBuffer_ctor
 
 // @f4 0x140d069d0
-namespace ns_BGSLoadGameBuffer_dtor {
 extern uint8_t BGSLoadGameBuffer_vftable[];
 void ScrapHeap_Deallocate(uint64_t, uint64_t);
 
@@ -46,10 +45,8 @@ void BGSLoadGameBuffer_dtor(uint64_t *self)
   *(uint32_t *)(self + 3) = 0;
   return;
 }
-}   // namespace ns_BGSLoadGameBuffer_dtor
 
 // @f4 0x140d06a10
-namespace ns_BGSLoadGameBuffer_Load {
 extern "C" void LoadGameDataFromFileFunction(void* self, void* src, uint32_t size);
 extern "C" void BGSLoadGameBuffer_Load_uint(void* self, void* dst, uint32_t size);
 
@@ -60,7 +57,6 @@ extern "C" void BGSLoadGameBuffer_Load(void* self, void* dst)
     uint32_t size = *reinterpret_cast<uint32_t*>(p + 0x20);
     BGSLoadGameBuffer_Load_uint(self, dst, size);
 }
-}   // namespace ns_BGSLoadGameBuffer_Load
 
 // @f4 0x140d06a60
 namespace ns_BGSLoadGameBuffer_Load_uint {
@@ -97,7 +93,6 @@ void Obj::BGSLoadGameBuffer_Load_uint(void* dst, uint32_t n)
 }   // namespace ns_BGSLoadGameBuffer_Load_uint
 
 // @f4 0x140d06af0
-namespace ns_BGSLoadGameBuffer_SetBuffer {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void BGSLoadGameBuffer_SetBuffer(char* self, char* arBuffer, uint32_t aiSize, uint32_t aiPosition)
 {
@@ -110,7 +105,6 @@ void BGSLoadGameBuffer_SetBuffer(char* self, char* arBuffer, uint32_t aiSize, ui
     *reinterpret_cast<char**>((self + 0x18)) = value3;
     *reinterpret_cast<uint32_t*>((self + 0x24)) = aiPosition;
 }
-}   // namespace ns_BGSLoadGameBuffer_SetBuffer
 
 // @f4 0x140d06b20
 namespace ns_BGSLoadGameBuffer_SetBufferSize {
@@ -160,7 +154,6 @@ void BGSLoadGameBuffer::SetBufferSize(unsigned int auiSize)
 }   // namespace ns_BGSLoadGameBuffer_SetBufferSize
 
 // @f4 0x140d06ba0
-namespace ns_BGSLoadGameBuffer_GetVersion {
 extern void* pSaveLoadGame;
 void BGSSaveLoadGame_GetCurrentMinorVersion(void*);
 
@@ -168,7 +161,6 @@ void BGSLoadGameBuffer_GetVersion()
 {
     BGSSaveLoadGame_GetCurrentMinorVersion(pSaveLoadGame);
 }
-}   // namespace ns_BGSLoadGameBuffer_GetVersion
 
 // @f4 0x140d06bc0
 namespace ns_BGSLoadGameBuffer_LoadFormID {

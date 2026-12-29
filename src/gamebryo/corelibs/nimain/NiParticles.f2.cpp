@@ -49,7 +49,6 @@ float NiParticles::ComputeParticleDistanceFadeSettings(const NiPoint3& aCameraPo
 }   // namespace ns_NiParticles_ComputeParticleDistanceFadeSettings
 
 // @f4 0x142aef350
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiParticles {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiParticles;
@@ -64,10 +63,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiParticles()
 
     ISQRT_ADDITIVE_CONSTANT_NiParticles = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiParticles
 
 // @f4 0x142aef370
-namespace ns_init_ISQRT_FACTOR_NiParticles {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -85,4 +82,3 @@ void init_ISQRT_FACTOR_NiParticles()
 
     ISQRT_FACTOR_NiParticles = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiParticles

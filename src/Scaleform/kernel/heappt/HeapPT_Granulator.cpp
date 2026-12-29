@@ -46,13 +46,11 @@ Cls* Cls::Scaleform_List_Scaleform_HeapPT_HdrPage_Scaleform_HeapPT_HdrPage_ctor(
 }   // namespace ns_Scaleform_List_Scaleform_HeapPT_HdrPage_Scaleform_HeapPT_HdrPage_ctor
 
 // @f4 0x14241d5b0
-namespace ns_Scaleform_RadixTree_ctor_TreeSeg {
 Pointer* Scaleform_RadixTree_ctor_TreeSeg(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_Scaleform_RadixTree_ctor_TreeSeg
 
 // @f4 0x14241d6e0
 namespace ns_Scaleform_HeapPT_Granulator_Alloc {
@@ -545,14 +543,12 @@ void Tree::Scaleform_RadixTree_Remove_TreeSeg(TreeNode* node)
 }   // namespace ns_Scaleform_RadixTree_Remove_TreeSeg
 
 // @f4 0x14241dee0
-namespace ns_Scaleform_HeapPT_Granulator_VisitMem {
 void Scaleform_HeapPT_AllocLite_VisitMem(unsigned __int64, unsigned __int64, unsigned int);
 
 void Scaleform_HeapPT_Granulator_VisitMem(unsigned __int64 auiArg0, unsigned __int64 auiArg1, void*, unsigned int auiArg3)
 {
 	Scaleform_HeapPT_AllocLite_VisitMem(auiArg0 + 0x98, auiArg1, (unsigned int)auiArg3);
 }
-}   // namespace ns_Scaleform_HeapPT_Granulator_VisitMem
 
 // @f4 0x14241def0
 namespace ns_Scaleform_HeapPT_Granulator_VisitSegments {

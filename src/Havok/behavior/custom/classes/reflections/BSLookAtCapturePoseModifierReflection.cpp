@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x141df1800
-namespace ns_finishLoadedObjectBSLookAtCapturePoseModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSLookAtCapturePoseModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +12,6 @@ void finishLoadedObjectBSLookAtCapturePoseModifier(void* apThis)
 	if (apThis)
 		BSLookAtCapturePoseModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSLookAtCapturePoseModifier
 
 // @f4 0x141df1820
 namespace ns_cleanupLoadedObjectBSLookAtCapturePoseModifier {
@@ -52,7 +50,6 @@ void* getVtableBSLookAtCapturePoseModifier()
 }   // namespace ns_getVtableBSLookAtCapturePoseModifier
 
 // @f4 0x142b078c0
-namespace ns_init_BSLookAtCapturePoseModifierClass {
 class hkClass;
 class hkClassMember;
 
@@ -72,10 +69,8 @@ void InitBSLookAtCapturePoseModifierClass()
     hkClass_ctor(&BSLookAtCapturePoseModifierClass, "BSLookAtCapturePoseModifier", &hkbModifierClass, 0x60, nullptr, 0, nullptr, 0,
                   BSLookAtCapturePoseModifier_Members, 3, BSLookAtCapturePoseModifier_Default, nullptr, 0, 0);
 }
-}   // namespace ns_init_BSLookAtCapturePoseModifierClass
 
 // @f4 0x142b07930
-namespace ns_init_BSLookAtCapturePoseModifierTypeInfo {
 extern const char* BSLookAtCapturePoseModifierTypeInfo;
 extern const char* BSLookAtCapturePoseModifierTypeInfo_m_scopedName;
 extern void* BSLookAtCapturePoseModifierTypeInfo_m_finishLoadedObjectFunction;
@@ -96,4 +91,3 @@ void init_BSLookAtCapturePoseModifierTypeInfo()
 	BSLookAtCapturePoseModifierTypeInfo_m_vtable = pType;
 	BSLookAtCapturePoseModifierTypeInfo_m_size = 0x60;
 }
-}   // namespace ns_init_BSLookAtCapturePoseModifierTypeInfo

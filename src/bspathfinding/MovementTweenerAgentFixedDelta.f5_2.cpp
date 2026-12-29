@@ -3,8 +3,6 @@
 #include "Setting.h"
 
 // @f4 0x142b3a500
-namespace ns_init_fTweenerAnimDurationOffsetS {
 // src: PC_PDB_2019 0x142b3a500: fTweenerAnimDurationOffsetS. One definition, two functions: its dynamic initializer 0x142b3a500 and its atexit
 // destructor 0x142c02670.
 SettingT<INISettingCollection> fTweenerAnimDurationOffsetS("fTweenerAnimDurationOffset:Pathfinding", 0.1f);
-}   // namespace ns_init_fTweenerAnimDurationOffsetS

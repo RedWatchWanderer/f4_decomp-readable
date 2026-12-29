@@ -682,8 +682,6 @@ void atexit_sActivatorFactory()
 }   // namespace ns_atexit_sActivatorFactory
 
 // @f4 0x142b648c0
-namespace ns_atexit_sWaterName {
 // src: PC_PDB_2019 0x1429c4d90: sWaterName. One definition, two functions: its dynamic initializer 0x1429c4d90 and its atexit
 // destructor 0x142b648c0.
 SettingT<GameSettingCollection> sWaterName("sWaterName", "Water");
-}   // namespace ns_atexit_sWaterName

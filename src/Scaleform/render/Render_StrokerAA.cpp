@@ -2048,13 +2048,11 @@ void Scaleform_Render_ArrayPaged_PushBack_StrokerAA_VertexType(Container* contai
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_StrokerAA_VertexType
 
 // @f4 0x14238ab90
-namespace ns_Scaleform_Render_StrokerAA_SetToleranceParam {
 // src: REASONED copies the observed fields in order.
 void CopyDword4To30AndCTo34(uint32_t* dest, const uint32_t* src) {
     dest[12] = src[1];
     dest[13] = src[3];
 }
-}   // namespace ns_Scaleform_Render_StrokerAA_SetToleranceParam
 
 // @f4 0x14238aba0
 namespace ns_Scaleform_Render_StrokerAA_StretchTo {
@@ -2455,7 +2453,6 @@ void InsertArenaPointerTableBlockOfSizeC0(uintptr_t* fields, size_t index) {
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_StrokerAA_TriangleType
 
 // @f4 0x14238b160
-namespace ns_Scaleform_Render_ArrayPaged_allocPage_StrokerAA_VertexType {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
@@ -2475,7 +2472,6 @@ void InsertArenaPointerTableBlockOfSizeC0(uintptr_t* fields, size_t index) {
     reinterpret_cast<void**>(fields[4])[index] = entry;
     ++fields[2];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_StrokerAA_VertexType
 
 // @f4 0x14238b200
 namespace ns_Scaleform_Render_StrokerAA_calcBevelJoin {

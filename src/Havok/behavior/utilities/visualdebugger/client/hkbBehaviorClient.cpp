@@ -941,7 +941,6 @@ void hkbBehaviorClient_selectCharacter(hkbBehaviorClient* object, uint64_t chara
 }   // namespace ns_hkbBehaviorClient_selectCharacter
 
 // @f4 0x141f44e20
-namespace ns_hkbBehaviorClient_rebuildScriptsAll {
 extern uint64_t hkbBehaviorClient_getCharacterStateByIndex(uint64_t, uint32_t);
 extern void hkbBehaviorClient_rebuildScripts(uint64_t, uint64_t);
 
@@ -960,7 +959,6 @@ void hkbBehaviorClient_rebuildScriptsAll(int64_t self)
   }
   return;
 }
-}   // namespace ns_hkbBehaviorClient_rebuildScriptsAll
 
 // @f4 0x141f44e70
 namespace ns_hkbBehaviorClient_rebuildScripts {
@@ -1237,7 +1235,6 @@ void hkbBehaviorClient::aiControlCancelPath(unsigned long long id)
 }   // namespace ns_hkbBehaviorClient_aiControlCancelPath
 
 // @f4 0x141f45280
-namespace ns_hkbBehaviorClient_receiveObjectCallback {
 extern uint8_t hkbBehaviorEventsInfoClass[];
 extern uint8_t hkbBehaviorGraphInternalStateInfoClass[];
 extern uint8_t hkbBehaviorInfoClass[];
@@ -1322,7 +1319,6 @@ void hkbBehaviorClient_receiveObjectCallback(int64_t self,uint64_t object,uint64
   }
   return;
 }
-}   // namespace ns_hkbBehaviorClient_receiveObjectCallback
 
 // @f4 0x141f45c10
 namespace ns_hkbBehaviorClient_handleCharacterSteppedInfo {
@@ -1862,7 +1858,6 @@ hkArray<hkRefPtr<hkbClientCharacterState>, hkContainerHeapAllocator>::~hkArray()
 }   // namespace ns_hkArray_hkRefPtr_hkbClientCharacterState_hkContainerHeapAllocator_dtor
 
 // @f4 0x141f47af0
-namespace ns_hkPointerMap_dtor_ushort_hkReferencedObject {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -1872,7 +1867,6 @@ void hkPointerMap_dtor_ushort_hkReferencedObject(void* apArg1)
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_dtor_ushort_hkReferencedObject
 
 // @f4 0x141f47b20
 namespace ns_hkRefPtr_hkbLinkedSymbolInfo_dtor {
@@ -2065,7 +2059,6 @@ void hkRemoteObjectClientSideListener_operator_delete(void* p, uint64_t __formal
 }   // namespace ns_hkRemoteObjectClientSideListener_operator_delete
 
 // @f4 0x141f47ce0
-namespace ns_hkbBehaviorClient_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -2079,7 +2072,6 @@ void hkbBehaviorClient_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbBehaviorClient_operator_delete
 
 // @f4 0x141f47d30
 namespace ns_hkbClientCharacterState_operator_delete {

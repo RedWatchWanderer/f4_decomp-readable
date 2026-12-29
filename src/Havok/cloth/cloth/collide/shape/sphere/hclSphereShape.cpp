@@ -9,7 +9,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x141f89dd0
-namespace ns_hkMath_quadReciprocalSquareRoot_hclSphereShape {
 extern "C" {
     extern __m128 hkMath_hkSse_floatThree;
     extern __m128 hkMath_hkSse_floatHalf;
@@ -35,10 +34,8 @@ __m128 hkMath_quadReciprocalSquareRoot_hclSphereShape(__m128 input)
 
     return result;
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_hclSphereShape
 
 // @f4 0x141f89e00
-namespace ns_hclSphereShape_ctor_hkSphere {
 extern unsigned char hclSphereShape_vftable[];
 
 uint64_t hclSphereShape_ctor_hkSphere(uint64_t self, uint64_t sp)
@@ -50,4 +47,3 @@ uint64_t hclSphereShape_ctor_hkSphere(uint64_t self, uint64_t sp)
     _mm_storeu_ps(reinterpret_cast<float*>(self + 0x20), value4);
     return self;
 }
-}   // namespace ns_hclSphereShape_ctor_hkSphere

@@ -145,7 +145,6 @@ void LoadBinary(NiSpotLightStreamView* object, PairStream& stream)
 }   // namespace ns_NiSpotLight_LoadBinary
 
 // @f4 0x141bd4810
-namespace ns_NiSpotLight_LinkObject {
 void NiPointLight_LinkObject();
 
 void NiSpotLight_LinkObject(void)
@@ -153,10 +152,8 @@ void NiSpotLight_LinkObject(void)
     NiPointLight_LinkObject();
     return;
 }
-}   // namespace ns_NiSpotLight_LinkObject
 
 // @f4 0x141bd4820
-namespace ns_NiSpotLight_RegisterStreamables {
 void NiPointLight_RegisterStreamables();
 
 void NiSpotLight_RegisterStreamables(void)
@@ -164,7 +161,6 @@ void NiSpotLight_RegisterStreamables(void)
     NiPointLight_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiSpotLight_RegisterStreamables
 
 // @f4 0x141bd4830
 namespace ns_NiSpotLight_SaveBinary {
@@ -386,7 +382,6 @@ void NiSpotLight_UpdateWorldData(Object* apThis)
 }   // namespace ns_NiSpotLight_UpdateWorldData
 
 // @f4 0x141bd4aa0
-namespace ns_NiSpotLight_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, unsigned char);
@@ -406,7 +401,6 @@ void* NiSpotLight_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiSpotLight_scalar_deleting_dtor
 
 // @f4 0x141bd4b00
 namespace ns_NiSpotLight_GetRTTI {
@@ -426,7 +420,6 @@ const NiRTTI* NiSpotLight::GetRTTI() const
 }   // namespace ns_NiSpotLight_GetRTTI
 
 // @f4 0x142af00c0
-namespace ns_init_NiSpotLight_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiSpotLight_ms_RTTI;
@@ -438,4 +431,3 @@ void init_NiSpotLight_ms_RTTI()
 {
     NiRTTI_ctor(&NiSpotLight_ms_RTTI, "NiSpotLight", &NiPointLight_ms_RTTI);
 }
-}   // namespace ns_init_NiSpotLight_ms_RTTI

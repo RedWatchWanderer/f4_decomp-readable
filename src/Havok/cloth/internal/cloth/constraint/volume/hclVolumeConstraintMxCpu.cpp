@@ -124,14 +124,12 @@ Result Object::hclVolumeConstraintMx_spuSupported()
 }   // namespace ns_hclVolumeConstraintMx_spuSupported
 
 // @f4 0x141f91420
-namespace ns_hclVolumeConstraintMx_spuElfsSupported {
 class hclVolumeConstraintMx;
 
 unsigned int hclVolumeConstraintMx_spuElfsSupported(const hclVolumeConstraintMx*)
 {
     return 0x1u;
 }
-}   // namespace ns_hclVolumeConstraintMx_spuElfsSupported
 
 // @f4 0x141f91430
 namespace ns_hclVolumeConstraintMx_apply {

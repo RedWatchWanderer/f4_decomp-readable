@@ -1338,14 +1338,12 @@ void BGSPerk_dtor(BGSPerk* perk)
 }   // namespace ns_BGSPerk_dtor
 
 // @f4 0x140570580
-namespace ns_BGSPerk_Init {
 extern uint8_t theMainStatusHandler;
 void* MainStatus_RegisterForStageEvents(void*);
 
 void* BGSPerk_Init(void) {
     return MainStatus_RegisterForStageEvents(&theMainStatusHandler);
 }
-}   // namespace ns_BGSPerk_Init
 
 // @f4 0x1405705a0
 namespace ns_BGSPerk_Kill {
@@ -2828,7 +2826,6 @@ bool BGSPerk_lambda_1d3acd34_helper_func_cdecl(ManagedObject* const& object)
 }   // namespace ns_BGSPerk_lambda_1d3acd34_helper_func_cdecl
 
 // @f4 0x140571c40
-namespace ns_BGSPerk_lambda_41a1a380_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -2837,7 +2834,6 @@ bool BGSPerk_lambda_41a1a380_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_BGSPerk_lambda_41a1a380_operator_call
 
 // @f4 0x140571c60
 namespace ns_BGSPerk_lambda_41a1a380_helper_func_cdecl {
@@ -4747,7 +4743,6 @@ void* BGSQuestPerkEntry_scalar_deleting_dtor(PolymorphicObject* object, uint32_t
 }   // namespace ns_BGSQuestPerkEntry_scalar_deleting_dtor
 
 // @f4 0x140573330
-namespace ns_MainStatusHandler_scalar_deleting_dtor_BGSPerk {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -4773,7 +4768,6 @@ void* MainStatusHandler_scalar_deleting_dtor_BGSPerk(PolymorphicObject* object, 
 
     return object;
 }
-}   // namespace ns_MainStatusHandler_scalar_deleting_dtor_BGSPerk
 
 // @f4 0x140573380
 namespace ns_BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_Add {
@@ -5174,14 +5168,12 @@ void* BGSEntryPointPerkEntry_GetFunctionData(UnkObject* self) {
 }   // namespace ns_BGSEntryPointPerkEntry_GetFunctionData
 
 // @f4 0x140573780
-namespace ns_BGSPerkEntry_GetFunctionData {
 class BGSPerkEntry;
 
 int BGSPerkEntry_GetFunctionData(const BGSPerkEntry*)
 {
     return 0;
 }
-}   // namespace ns_BGSPerkEntry_GetFunctionData
 
 // @f4 0x140573790
 namespace ns_BGSPerk_GetLevel {
@@ -5884,12 +5876,10 @@ void BSTArray_RemoveFast_PerkEntryUpdatedEvent(void* storage, uint32_t first, ui
 }   // namespace ns_BSTArray_RemoveFast_PerkEntryUpdatedEvent
 
 // @f4 0x1405742b0
-namespace ns_BGSPerkEntry_SetConditionParams {
 // Does nothing (an empty override or callback).
 void BGSPerkEntry_SetConditionParams()
 {
 }
-}   // namespace ns_BGSPerkEntry_SetConditionParams
 
 // @f4 0x1405742c0
 namespace ns_BGSPerk_SetNextPerk {
@@ -6157,7 +6147,6 @@ void init_ConditionLock()
 }   // namespace ns_init_ConditionLock
 
 // @f4 0x1429d4080
-namespace ns_init_DEG_15_BGSPerk {
 extern float DEG_1_BGSPerk;
 extern float real_41700000;
 extern float DEG_15_BGSPerk;
@@ -6166,7 +6155,6 @@ void init_DEG_15_BGSPerk()
 {
 	DEG_15_BGSPerk = real_41700000 * DEG_1_BGSPerk;
 }
-}   // namespace ns_init_DEG_15_BGSPerk
 
 // @f4 0x1429d40a0
 namespace ns_init_DEG_1_BGSPerk {
@@ -6252,14 +6240,12 @@ void init_sPerkFactory()
 }   // namespace ns_init_sPerkFactory
 
 // @f4 0x1429d4180
-namespace ns_init_spTempConditionsRefG {
 extern uint8_t atexit_spTempConditionsRefG;
 void* atexit_atonexit(void*);
 
 void* init_spTempConditionsRefG(void) {
     return atexit_atonexit(&atexit_spTempConditionsRefG);
 }
-}   // namespace ns_init_spTempConditionsRefG
 
 // @f4 0x1429d4190
 namespace ns_init_theMainStatusHandler {
@@ -6350,13 +6336,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPerk()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPerk
 
 // @f4 0x142b6d620
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPerk {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPerk()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPerk
 
 // @f4 0x142b6d630
 namespace ns_atexit_PerkAdded_anonymous_namespace_QEventSource_evtSource {

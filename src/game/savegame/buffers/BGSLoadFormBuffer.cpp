@@ -356,7 +356,6 @@ bool BGSLoadFormBuffer_lambda_7fb19e66_operator_call(unsigned int* apValue, void
 }   // namespace ns_BGSLoadFormBuffer_lambda_7fb19e66_operator_call
 
 // @f4 0x140d06760
-namespace ns_BGSLoadFormBuffer_lambda_d9dae072_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -366,7 +365,6 @@ bool BGSLoadFormBuffer_lambda_d9dae072_operator_call(unsigned int* apValue, void
 		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_BGSLoadFormBuffer_lambda_d9dae072_operator_call
 
 // @f4 0x140d067f0
 namespace ns_BGSLoadFormBuffer_lambda_3a6d578b_operator_call {
@@ -416,7 +414,6 @@ bool BGSLoadFormBuffer_lambda_3a6d578b_helper_func_cdecl(ManagedObject* const& o
 }   // namespace ns_BGSLoadFormBuffer_lambda_3a6d578b_helper_func_cdecl
 
 // @f4 0x140d068c0
-namespace ns_BGSLoadFormBuffer_lambda_2055e5fd_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -426,7 +423,6 @@ bool BGSLoadFormBuffer_lambda_2055e5fd_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_BGSLoadFormBuffer_lambda_2055e5fd_operator_call
 
 // @f4 0x140d068e0
 namespace ns_BGSLoadFormBuffer_lambda_2055e5fd_helper_func_cdecl {
@@ -441,7 +437,6 @@ bool BGSLoadFormBuffer_lambda_2055e5fd_helper_func_cdecl(void* apArg)
 }   // namespace ns_BGSLoadFormBuffer_lambda_2055e5fd_helper_func_cdecl
 
 // @f4 0x142a9da80
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadFormBuffer {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadFormBuffer();
 void atexit_atonexit(void (*cleanup)());
 
@@ -450,7 +445,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadFormBu
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadFormBuffer);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadFormBuffer
 
 // @f4 0x142a9da90
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLoadFormBuffer {
@@ -465,7 +459,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLoadFormBuf
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLoadFormBuffer
 
 // @f4 0x142a9daa0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSLoadFormBuffer {
 extern unsigned char EmptyIdentifierSC_BGSLoadFormBuffer[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -473,7 +466,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSLoadFormBuffer()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSLoadFormBuffer, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSLoadFormBuffer
 
 // @f4 0x142bd8a40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadFormBuffer {
@@ -485,10 +477,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadForm
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadFormBuffer
 
 // @f4 0x142bd8a50
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLoadFormBuffer {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLoadFormBuffer()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLoadFormBuffer

@@ -23,7 +23,6 @@ void RegisterINISetting() {
 }   // namespace ns_init_fBendableSplineSagPct
 
 // @f4 0x142af4e90
-namespace ns_init_BSProceduralGeometry_BendableSpline_fBendableSplineSegmentLengthPct {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -41,4 +40,3 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_BSProceduralGeometry_BendableSpline_fBendableSplineSegmentLengthPct);
 }
-}   // namespace ns_init_BSProceduralGeometry_BendableSpline_fBendableSplineSegmentLengthPct

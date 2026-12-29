@@ -132,14 +132,12 @@ void TESRegionDataWeather_LoadRegionDataWeather(Object* apArg1)
 }   // namespace ns_TESRegionDataWeather_LoadRegionDataWeather
 
 // @f4 0x140290a20
-namespace ns_TESRegionDataWeather_GetID {
 class TESRegionDataWeather;
 
 unsigned int TESRegionDataWeather_GetID(const TESRegionDataWeather*)
 {
     return 0x3u;
 }
-}   // namespace ns_TESRegionDataWeather_GetID
 
 // @f4 0x140290a30
 namespace ns_TESRegionDataWeather_Copy {
@@ -237,7 +235,6 @@ bool TESRegionDataWeather_Validate(S* self)
 }   // namespace ns_TESRegionDataWeather_Validate
 
 // @f4 0x140290c90
-namespace ns_TESRegionDataWeather_dtor {
 extern "C" {
     void TESWeatherList_dtor(void* param);
     void TESRegionData_dtor(void* param);
@@ -252,7 +249,6 @@ void TESRegionDataWeather_dtor(void* param) {
     TESWeatherList_dtor((uint8_t*)param + 0x10);
     TESRegionData_dtor(param);
 }
-}   // namespace ns_TESRegionDataWeather_dtor
 
 // @f4 0x140290cc0
 namespace ns_TESRegionDataWeather_scalar_deleting_dtor {

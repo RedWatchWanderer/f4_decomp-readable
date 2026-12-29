@@ -54,7 +54,6 @@ void* hkpWrappedConstraintData_ctor_hkpConstraintData(Object* apArg1, void* apAr
 }   // namespace ns_hkpWrappedConstraintData_ctor_hkpConstraintData
 
 // @f4 0x1419c8ab0
-namespace ns_hkpWrappedConstraintData_ctor_hkFinishLoadedObjectFlag {
 // Base constructor of the object.
 void hkpConstraintData_ctor(ConstructedObject* object);
 
@@ -67,7 +66,6 @@ ConstructedObject* hkpWrappedConstraintData_ctor_hkFinishLoadedObjectFlag(Constr
     object->vtable = &hkpWrappedConstraintData_vftable;
     return object;
 }
-}   // namespace ns_hkpWrappedConstraintData_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x1419c8ae0
 namespace ns_hkpWrappedConstraintData_getWrappedConstraintData {
@@ -338,7 +336,6 @@ void hkpWrappedConstraintData::SetWrappedConstraintData(void* apData)
 }   // namespace ns_hkpWrappedConstraintData_SetWrappedConstraintData
 
 // @f4 0x1419c8ca0
-namespace ns_hkpWrappedConstraintData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -352,7 +349,6 @@ void hkpWrappedConstraintData_operator_delete(GameObject* object, uint64_t index
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkpWrappedConstraintData_operator_delete
 
 // @f4 0x1419c8cf0
 namespace ns_hkpWrappedConstraintData_scalar_deleting_dtor {

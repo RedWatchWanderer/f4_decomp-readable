@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142af1ff0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiEulerRotKey {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiEulerRotKey;
@@ -19,10 +18,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiEulerRotKey()
 
     ISQRT_ADDITIVE_CONSTANT_NiEulerRotKey = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiEulerRotKey
 
 // @f4 0x142af2010
-namespace ns_init_ISQRT_FACTOR_NiEulerRotKey {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -40,4 +37,3 @@ void init_ISQRT_FACTOR_NiEulerRotKey()
 
     ISQRT_FACTOR_NiEulerRotKey = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiEulerRotKey

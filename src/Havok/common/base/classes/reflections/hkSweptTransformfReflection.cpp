@@ -13,14 +13,11 @@ void* hkSweptTransformf_staticClass()
 }   // namespace ns_hkSweptTransformf_staticClass
 
 // @f4 0x141de8d50
-namespace ns_cleanupLoadedObjecthkSweptTransformf {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkSweptTransformf() {
 }
-}   // namespace ns_cleanupLoadedObjecthkSweptTransformf
 
 // @f4 0x142b00c40
-namespace ns_init_hkSweptTransformfClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -42,4 +39,3 @@ void init_hkSweptTransformfClass()
     hkClass_ctor(&hkSweptTransformfClass, "hkSweptTransformf", nullptr, 0x50,
                   nullptr, 0, nullptr, 0, hkSweptTransformfClass_Members, 5, nullptr, nullptr, 0, 0);
 }
-}   // namespace ns_init_hkSweptTransformfClass

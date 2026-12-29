@@ -324,7 +324,6 @@ bool BGSActionData_lambda_fb49100f_helper_func_cdecl(void** handle)
 }   // namespace ns_BGSActionData_lambda_fb49100f_helper_func_cdecl
 
 // @f4 0x14016acd0
-namespace ns_ActionInput_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -345,7 +344,6 @@ void* ActionInput_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_ActionInput_scalar_deleting_dtor
 
 // @f4 0x1429ad090
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActionData {
@@ -379,13 +377,11 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSActionData()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSActionData
 
 // @f4 0x142b58580
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActionData {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActionData()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActionData
 
 // @f4 0x142b58590
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActionData {

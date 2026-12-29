@@ -511,7 +511,6 @@ bool BGSProcedureWait_lambda_13f3f90c_operator_call(uint32_t* key, uint64_t* val
 }   // namespace ns_BGSProcedureWait_lambda_13f3f90c_operator_call
 
 // @f4 0x1407144b0
-namespace ns_BGSProcedureWait_lambda_b426eaae_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -522,7 +521,6 @@ bool BGSProcedureWait_lambda_b426eaae_operator_call(uint32_t* key, uint64_t* val
     }
     return false;
 }
-}   // namespace ns_BGSProcedureWait_lambda_b426eaae_operator_call
 
 // @f4 0x140714560
 namespace ns_BGSProcedureWait_lambda_0689f71b_operator_call {
@@ -944,7 +942,6 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureWait(PolymorphicObjec
 }   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureWait
 
 // @f4 0x140714990
-namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureWaitParamTypes {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSProcedureBase_dtor(void*, int);
@@ -964,7 +961,6 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureWaitParamTypes(void* apAr
     }
     return apArg1;
 }
-}   // namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureWaitParamTypes
 
 // @f4 0x1407149f0
 namespace ns_BSTDerivedCreator_BGSProcedureWait_IProcedure_scalar_deleting_dtor {
@@ -1150,7 +1146,6 @@ void* BGSProcedureTyped_BGSProcedureBase_kProcedureWaitParamTypes_QTypeS()
 }   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureWaitParamTypes_QTypeS
 
 // @f4 0x142a61bb0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureWait {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureWait();
 int atexit_atonexit(void (*callback)());
@@ -1167,7 +1162,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureWait);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureWait
 
 // @f4 0x142a61be0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureWait {
@@ -1261,7 +1255,6 @@ int init_BGSProcedureTyped_ProcedureTypeName_kProcedureWaitParamTypes_BGSProcedu
 }   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureWaitParamTypes_BGSProcedureWait
 
 // @f4 0x142a61c70
-namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureWait {
 struct GlobalObject;
 extern GlobalObject BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName;
 void BSFixedString_ctor(GlobalObject* object);
@@ -1274,7 +1267,6 @@ int init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName
     BSFixedString_ctor(&BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName);
     return atexit_atonexit(atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureWait);
 }
-}   // namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureWait
 
 // @f4 0x142a61c90
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureWait {
@@ -1389,7 +1381,6 @@ int init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedur
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureWait
 
 // @f4 0x142a61d70
-namespace ns_init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureWait {
 struct GlobalObject;
 extern GlobalObject BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_ctor(GlobalObject* object);
@@ -1402,7 +1393,6 @@ int init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BG
     BSFixedString_ctor(&BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName);
     return atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureWait);
 }
-}   // namespace ns_init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureWait
 
 // @f4 0x142a61d90
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureWait {
@@ -1494,7 +1484,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcedureWait()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcedureWait
 
 // @f4 0x142a61e60
-namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureWait {
 extern float DEG_15_BGSProcedureWait;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureWait;
 
@@ -1502,7 +1491,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 {
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureWait = DEG_15_BGSProcedureWait;
 }
-}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureWait
 
 // @f4 0x142a61e80
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSProcedureWait {
@@ -1626,13 +1614,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedur
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureWait
 
 // @f4 0x142bbc420
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureWait {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureWait()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureWait
 
 // @f4 0x142bbc430
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureWait {
@@ -1703,14 +1689,12 @@ void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_
 }   // namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureWait
 
 // @f4 0x142bbc4a0
-namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureWait {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState;
 void BSFixedString_dtor(void *object);
 
 void atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureWait() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureWait
 
 // @f4 0x142bbc4b0
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureWait {
@@ -1783,7 +1767,6 @@ void atexit_BGSTypedItem_BGSProcedureWaitExecState_IProcedureTreeExecState_TypeN
 }   // namespace ns_atexit_BGSTypedItem_BGSProcedureWaitExecState_IProcedureTreeExecState_TypeName
 
 // @f4 0x142bbc520
-namespace ns_atexit_BGSProcedureWait_InitSDM_autoRegBGSProcedureWait {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_IProcedure_vftable;
@@ -1793,4 +1776,3 @@ void atexit_BGSProcedureWait_InitSDM_autoRegBGSProcedureWait()
 {
     autoRegBGSProcedureWait = &IBSTCreator_IProcedure_vftable;
 }
-}   // namespace ns_atexit_BGSProcedureWait_InitSDM_autoRegBGSProcedureWait

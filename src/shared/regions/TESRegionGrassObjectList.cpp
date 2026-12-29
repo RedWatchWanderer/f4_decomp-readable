@@ -38,7 +38,6 @@ void TESRegionGrassObjectList_dtor(void* this_) {
 }   // namespace ns_TESRegionGrassObjectList_dtor
 
 // @f4 0x1402915b0
-namespace ns_TESRegionGrassObjectList_Add {
 void TESRegionGrassObjectList_AddTailSimple();
 
 uint8_t TESRegionGrassObjectList_Add(int64_t self,int64_t apObject)
@@ -72,7 +71,6 @@ uint8_t TESRegionGrassObjectList_Add(int64_t self,int64_t apObject)
   return static_cast<uint8_t>(0);
 
 }
-}   // namespace ns_TESRegionGrassObjectList_Add
 
 // @f4 0x1402915f0
 namespace ns_TESRegionGrassObjectList_AddTailSimple {
@@ -443,7 +441,6 @@ void SampleSet::TESRegionGrassObjectList_MergeLists(float lower, SampleSources* 
 }   // namespace ns_TESRegionGrassObjectList_MergeLists
 
 // @f4 0x140291c50
-namespace ns_BSSimpleList_TESRegionGrassObject_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -466,7 +463,6 @@ void BSSimpleList_TESRegionGrassObject_dtor(ListNode* list)
     }
     list->field_0 = 0;
 }
-}   // namespace ns_BSSimpleList_TESRegionGrassObject_dtor
 
 // @f4 0x140291cf0
 namespace ns_BSSimpleList_TESRegionGrassObject_scalar_deleting_dtor {

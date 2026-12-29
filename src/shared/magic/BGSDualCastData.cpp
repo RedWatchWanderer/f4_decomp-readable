@@ -918,7 +918,6 @@ ConcreteFormFactory<BGSDualCastData, 133>* ConcreteFormFactory_BGSDualCastData_1
 #pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
 
 // @f4 0x14006c1a0
-namespace ns_ConcreteObjectFormFactory_BGSDualCastData_133_95_2_scalar_deleting_dtor {
 extern void IFormFactory_UnregisterFormFactory(unsigned char formType);  // IFormFactory::UnregisterFormFactory
 extern void IFormFactory_dtor(void *thisPtr);  // IFormFactory::~IFormFactory
 extern void MemoryManager_UpdateInitState(void *cbuffer, void *initFence);  // MemoryManager::UpdateInitState
@@ -949,7 +948,6 @@ void *ConcreteObjectFormFactory_BGSDualCastData_133_95_2_scalar_deleting_dtor(vo
 
     return thisPtr;
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSDualCastData_133_95_2_scalar_deleting_dtor
 
 // @f4 0x14006c210
 namespace ns_BGSDualCastData_scalar_deleting_dtor {
@@ -1003,7 +1001,6 @@ uint64_t ConcreteFormFactory_BGSDualCastData_133_GetFormName(const Object* objec
 }   // namespace ns_ConcreteFormFactory_BGSDualCastData_133_GetFormName
 
 // @f4 0x14006c330
-namespace ns_ConcreteObjectFormFactory_BGSDualCastData_133_95_2_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -1012,7 +1009,6 @@ OBJECT_CATEGORY_TYPE GetBGSDualCastDataFactoryObjectCategory(const IFormFactory*
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x2);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSDualCastData_133_95_2_GetObjectCategory
 
 // @f4 0x14006c340
 namespace ns_ConcreteObjectFormFactory_BGSDualCastData_133_95_2_GetObjectName {
@@ -1042,13 +1038,11 @@ OBJECT_TYPE GetBGSDualCastDataFactoryObjectType(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSDualCastData_133_95_2_GetObjectType
 
 // @f4 0x14006c360
-namespace ns_TESObject_IsAutoCalc {
 // Always false (a trivial override).
 bool TESObject_IsAutoCalc()
 {
     return false;
 }
-}   // namespace ns_TESObject_IsAutoCalc
 
 // @f4 0x14006c370
 namespace ns_TESForm_IsMagicItem {
@@ -1060,7 +1054,6 @@ bool TESForm_IsMagicItem()
 }   // namespace ns_TESForm_IsMagicItem
 
 // @f4 0x1429a3010
-namespace ns_init_sDualCastDataFactory {
 extern void* sDualCastDataFactory;
 extern void* ConcreteObjectFormFactory_BGSDualCastData_133_95_2_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -1073,7 +1066,6 @@ void init_sDualCastDataFactory()
 	sDualCastDataFactory = ConcreteObjectFormFactory_BGSDualCastData_133_95_2_vftable;
 	atexit_atonexit(atexit_sDualCastDataFactory);
 }
-}   // namespace ns_init_sDualCastDataFactory
 
 // @f4 0x142b52ae0
 namespace ns_atexit_sDualCastDataFactory {

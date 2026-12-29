@@ -131,7 +131,6 @@ void MovementHandlerAgentStandard::MovementHandlerAgentStandard_dtor()
 }   // namespace ns_MovementHandlerAgentStandard_dtor
 
 // @f4 0x1425513d0
-namespace ns_MovementHandlerAgentStandard_GetPipelineStageInterface {
 class MovementHandlerAgentStandard;
 
 extern void* IMovementHandlerAgent_StageString;  // an interface id
@@ -150,10 +149,8 @@ void* MovementHandlerAgentStandard_GetPipelineStageInterface(MovementHandlerAgen
     }
     return 0;
 }
-}   // namespace ns_MovementHandlerAgentStandard_GetPipelineStageInterface
 
 // @f4 0x142551410
-namespace ns_MovementHandlerAgentStandard_GetAgentType {
 extern int S7_MovementHandlerAgentStandard;
 extern unsigned char typeString_MovementHandlerAgentStandard[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -170,10 +167,8 @@ void* MovementHandlerAgentStandard_GetAgentType()
     }
     return typeString_MovementHandlerAgentStandard;
 }
-}   // namespace ns_MovementHandlerAgentStandard_GetAgentType
 
 // @f4 0x142551470
-namespace ns_MovementHandlerAgentStandard_QClassAgentType {
 extern int S7_MovementHandlerAgentStandard;
 extern unsigned char typeString_MovementHandlerAgentStandard[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -190,19 +185,14 @@ void* MovementHandlerAgentStandard_QClassAgentType()
     }
     return typeString_MovementHandlerAgentStandard;
 }
-}   // namespace ns_MovementHandlerAgentStandard_QClassAgentType
 
 // @f4 0x1425514d0
-namespace ns_MovementHandlerAgentStandard_GetAgentSaveType {
 // Returns a fixed byte-sized constant.
 unsigned char MovementHandlerAgentStandard_GetAgentSaveType() { return 22; }
-}   // namespace ns_MovementHandlerAgentStandard_GetAgentSaveType
 
 // @f4 0x1425514e0
-namespace ns_MovementHandlerAgentStandard_QClassAgentSaveType {
 // Returns a fixed byte-sized constant.
 unsigned char MovementHandlerAgentStandard_QClassAgentSaveType() { return 22; }
-}   // namespace ns_MovementHandlerAgentStandard_QClassAgentSaveType
 
 // @f4 0x1425514f0
 namespace ns_MovementHandlerAgentStandard_GetHandlerAgentType {
@@ -399,17 +389,14 @@ void MovementHandlerAgentStandard::Init(MovementUpdateSource* source)
 }   // namespace ns_MovementHandlerAgentStandard_Init
 
 // @f4 0x1425526b0
-namespace ns_MovementHandlerAgentStandard_UpdateLargeDelta {
 class MovementHandlerAgentStandard;
 
 // src: RTTI (slot 3 of MovementHandlerAgentStandard's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void MovementHandlerAgentStandard_UpdateLargeDelta(MovementHandlerAgentStandard* object)
 {
 }
-}   // namespace ns_MovementHandlerAgentStandard_UpdateLargeDelta
 
 // @f4 0x1425526c0
-namespace ns_MovementHandlerAgentStandard_Update {
 class MovementHandlerAgentStandard;
 
 extern const float NiPoint3_ZERO[3];  // the zero point
@@ -427,7 +414,6 @@ void MovementHandlerAgentStandard_Update(MovementHandlerAgentStandard* object, v
     out[1] = NiPoint3_ZERO[1];
     out[2] = NiPoint3_ZERO[2];
 }
-}   // namespace ns_MovementHandlerAgentStandard_Update
 
 // @f4 0x142552710
 namespace ns_MovementHandlerAgentStandard_SaveGame {

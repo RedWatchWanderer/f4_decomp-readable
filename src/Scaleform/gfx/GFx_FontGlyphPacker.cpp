@@ -39,7 +39,6 @@ InterfacePointer& InterfacePointer::Scaleform_Ptr_Scaleform_Render_Image_operato
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Image_operator_assign_RawImage
 
 // @f4 0x14239e350
-namespace ns_Scaleform_HashNode_operator_eq_FontGlyphPacker {
 extern "C" {
     bool Scaleform_GFx_IsEqualGeometry(void* param_rcx, void* param_rdx);
 }
@@ -62,7 +61,6 @@ bool Scaleform_HashNode_operator_eq_FontGlyphPacker(void* self, void** src)
 
     return false;
 }
-}   // namespace ns_Scaleform_HashNode_operator_eq_FontGlyphPacker
 
 // @f4 0x14239e470
 namespace ns_Scaleform_HashSetBase_GetAlt_FontGlyphPacker {
@@ -1125,7 +1123,6 @@ void Scaleform_Render_RectPacker_dtor(Object* apThis)
 }   // namespace ns_Scaleform_Render_RectPacker_dtor
 
 // @f4 0x14239f0e0
-namespace ns_Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey_operator_eq {
 extern "C" {
     bool Scaleform_GFx_IsEqualGeometry(void* param_rcx, void* param_rdx);
 }
@@ -1148,7 +1145,6 @@ bool Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey_operator_eq(void* param_rcx,
 
     return false;
 }
-}   // namespace ns_Scaleform_GFx_FontGlyphPacker_GlyphGeometryKey_operator_eq
 
 // @f4 0x14239f1a0
 namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_FontGlyphPacker {
@@ -1346,36 +1342,28 @@ void Scaleform_HashSetBase_CheckExpand_FontGlyphPacker(Container* object, void* 
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_FontGlyphPacker
 
 // @f4 0x14239f380
-namespace ns_Scaleform_ArrayPagedBase_Clear_uint {
 void Scaleform_ArrayPagedBase_Clear_uint(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_Clear_uint
 
 // @f4 0x14239f390
-namespace ns_Scaleform_ArrayPagedBase_Clear_NodeType {
 void Scaleform_ArrayPagedBase_Clear_NodeType(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_Clear_NodeType
 
 // @f4 0x14239f3a0
-namespace ns_Scaleform_ArrayPagedBase_Clear_PackType {
 void Scaleform_ArrayPagedBase_Clear_PackType(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_Clear_PackType
 
 // @f4 0x14239f3b0
-namespace ns_Scaleform_ArrayPagedBase_Clear_RectType {
 void Scaleform_ArrayPagedBase_Clear_RectType(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_Clear_RectType
 
 // @f4 0x14239f3c0
 namespace ns_Scaleform_Hash_Clear_GFx {
@@ -2195,7 +2183,6 @@ void Scaleform_ArrayPagedBase_PushBack_uint(Object* object, const uint32_t* valu
 }   // namespace ns_Scaleform_ArrayPagedBase_PushBack_uint
 
 // @f4 0x1423a0210
-namespace ns_Scaleform_ArrayPagedBase_PushBack_RectType {
 extern void Scaleform_ArrayPagedBase_allocatePage_RectType(uint64_t, uint64_t);
 
 void Scaleform_ArrayPagedBase_PushBack_RectType(int64_t self,uint32_t *val)
@@ -2216,7 +2203,6 @@ void Scaleform_ArrayPagedBase_PushBack_RectType(int64_t self,uint32_t *val)
   *(int64_t *)(self + 8) = *(int64_t *)(self + 8) + 1;
   return;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_PushBack_RectType
 
 // @f4 0x1423a02b0
 namespace ns_Scaleform_ArrayDataBase_Reserve_FontGlyphPacker {
@@ -3347,7 +3333,6 @@ void SelfSet::setRawCapacity(void* pheapAddr, size_t newSize) {
 }   // namespace ns_Scaleform_HashSetBase_setRawCapacity_FontGlyphPacker
 
 // @f4 0x142b31a80
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_FontGlyphPacker {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -3358,4 +3343,3 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_FontGlyphPacker

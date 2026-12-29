@@ -3053,7 +3053,6 @@ void HUDPerkVaultBoy::HUDFlashLightWidget_UpdateDisplayObject()
 }   // namespace ns_HUDFlashLightWidget_UpdateDisplayObject
 
 // @f4 0x14127ce70
-namespace ns_HUDMenu_lambda_f600a51a_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
@@ -3063,7 +3062,6 @@ int HUDMenu_lambda_f600a51a_operator_call(Target** slot)
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_HUDMenu_lambda_f600a51a_operator_call
 
 // @f4 0x14127cea0
 namespace ns_HUDMenu_lambda_e804d537_operator_call {
@@ -3359,7 +3357,6 @@ void* QfHUD_RadsCounterTens()
 }   // namespace ns_QfHUD_RadsCounterTens
 
 // @f4 0x14127d400
-namespace ns_QfHUD_RadsCounterOnes {
 extern int S34_HUDMenu;
 extern unsigned char fHUD_RadsCounterOnesStr[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -3376,7 +3373,6 @@ void* QfHUD_RadsCounterOnes()
     }
     return fHUD_RadsCounterOnesStr;
 }
-}   // namespace ns_QfHUD_RadsCounterOnes
 
 // @f4 0x14127d460
 namespace ns_QfHUD_cArmLColor {
@@ -3880,7 +3876,6 @@ EventSource* ExitPowerArmor_QEventSource()
 }   // namespace ns_ExitPowerArmor_QEventSource
 
 // @f4 0x14127dda0
-namespace ns_HUDMenu_lambda_a7986579_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -3890,7 +3885,6 @@ bool HUDMenu_lambda_a7986579_operator_call(unsigned int* apValue, void** appObje
 		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_HUDMenu_lambda_a7986579_operator_call
 
 // @f4 0x14127de20
 namespace ns_HUDMenu_lambda_38394bd2_operator_call {
@@ -7809,7 +7803,6 @@ void* BSTArray_BSTEventSink_PowerArmorLightData_BSTArrayHeapAllocator_ctor(void*
 }   // namespace ns_BSTArray_BSTEventSink_PowerArmorLightData_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141281c90
-namespace ns_BSTArray_BSTEventSink_RequestHUDModesEvent_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -7822,7 +7815,6 @@ void* BSTArray_BSTEventSink_RequestHUDModesEvent_BSTArrayHeapAllocator_ctor(void
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSTEventSink_RequestHUDModesEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141281cb0
 namespace ns_BSTArray_ctor_PipboyLightEvent {
@@ -10975,7 +10967,6 @@ void BSTArray_DestructItems_HUDComponentBase(ElementStorage* storage, uint32_t f
 }   // namespace ns_BSTArray_DestructItems_HUDComponentBase
 
 // @f4 0x141285230
-namespace ns_BSTSingletonSDM_PowerArmorGeometry_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
 extern Singleton* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
@@ -10988,7 +10979,6 @@ void BSTSingletonSDM_PowerArmorGeometry_BSTSingletonSDMOpStaticBuffer_InitSDM()
     if (!BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry)
         BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry = PowerArmorGeometry_ctor(&BSTSingletonSDMOpStaticBuffer_PowerArmorGeometry_QBuffer_cBuffer);
 }
-}   // namespace ns_BSTSingletonSDM_PowerArmorGeometry_BSTSingletonSDMOpStaticBuffer_InitSDM
 
 // @f4 0x141285260
 namespace ns_BSTSingletonSDMBase_InitSDM_PowerArmorGeometry {
@@ -14827,7 +14817,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMenu()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMenu
 
 // @f4 0x142ac8d20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMenu {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMenu();
 void atexit_atonexit(void (*cleanup)());
 
@@ -14836,7 +14825,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMenu()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMenu
 
 // @f4 0x142ac8d30
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDMenu {
@@ -15041,7 +15029,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_HUDMenu
 
 // @f4 0x142ac90f0
-namespace ns_init_Movement_Constants_fSmallAngleS_HUDMenu {
 extern float DEG_1_HUDMenu;
 extern float fSmallAngleS_HUDMenu;
 
@@ -15049,7 +15036,6 @@ void init_Movement_Constants_fSmallAngleS_HUDMenu()
 {
     fSmallAngleS_HUDMenu = DEG_1_HUDMenu;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_HUDMenu
 
 // @f4 0x142ac9110
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDMenu {
@@ -15599,14 +15585,12 @@ void atexit_HealthMeterFunc() { BSFixedString_dtor(&HealthMeterFunc); }
 }   // namespace ns_atexit_HealthMeterFunc
 
 // @f4 0x142bf1b20
-namespace ns_atexit_MagickaFlashFunc {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char MagickaFlashFunc;
 void BSFixedString_dtor(void *object);
 
 void atexit_MagickaFlashFunc() { BSFixedString_dtor(&MagickaFlashFunc); }
-}   // namespace ns_atexit_MagickaFlashFunc
 
 // @f4 0x142bf1b30
 namespace ns_atexit_MagickaMeterFunc {
@@ -15872,14 +15856,12 @@ void atexit_anonymous_namespace_QfHUD_MaxPowerDial_fHUD_MaxPowerDialStr() { BSFi
 }   // namespace ns_atexit_anonymous_namespace_QfHUD_MaxPowerDial_fHUD_MaxPowerDialStr
 
 // @f4 0x142bf1e80
-namespace ns_atexit_anonymous_namespace_QfHUD_PowerDial_fHUD_PowerDialStr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char fHUD_PowerDialStr;
 void BSFixedString_dtor(void *object);
 
 void atexit_anonymous_namespace_QfHUD_PowerDial_fHUD_PowerDialStr() { BSFixedString_dtor(&fHUD_PowerDialStr); }
-}   // namespace ns_atexit_anonymous_namespace_QfHUD_PowerDial_fHUD_PowerDialStr
 
 // @f4 0x142bf1e90
 namespace ns_atexit_anonymous_namespace_QfHUD_RadioDial_fHUD_RadioDialStr {

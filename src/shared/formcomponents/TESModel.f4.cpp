@@ -743,8 +743,6 @@ SettingT<INISettingCollection> bUseOptimizedTextureLoading("bUseOptimizedTexture
 }   // namespace ns_atexit_bUseOptimizedTextureLoading
 
 // @f4 0x142b581b0
-namespace ns_atexit_bWarnOnMissingFileEntry {
 // src: PC_PDB_2019 0x1429ac910: bWarnOnMissingFileEntry. One definition, two functions: its dynamic initializer 0x1429ac910 and its atexit
 // destructor 0x142b581b0.
 SettingT<INISettingCollection> bWarnOnMissingFileEntry("bWarnOnMissingFileEntry:General", false);
-}   // namespace ns_atexit_bWarnOnMissingFileEntry

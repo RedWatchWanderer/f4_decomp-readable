@@ -5332,7 +5332,6 @@ LockedLists140ED7A30::LockedLists140ED7A30() : flag(false)
 }   // namespace ns_BSTEventSource_PositionPlayerEvent_ctor
 
 // @f4 0x140ed7c20
-namespace ns_BSTHashMapBase_ctor_VatsEffectTarget {
 void BSTScatterTableBase_ctor_VatsEffectTarget(void*);
 
 void* BSTHashMapBase_ctor_VatsEffectTarget(void* apArg1)
@@ -5341,7 +5340,6 @@ void* BSTHashMapBase_ctor_VatsEffectTarget(void* apArg1)
     BSTScatterTableBase_ctor_VatsEffectTarget(ptr);
     return apArg1;
 }
-}   // namespace ns_BSTHashMapBase_ctor_VatsEffectTarget
 
 // @f4 0x140ed7de0
 namespace ns_BSTScatterTableBase_ctor_VatsEffectTarget {
@@ -10774,7 +10772,6 @@ uint32_t SetIsFirstPersonActiveVarFunctor_operator_call(uint64_t arg1, uint64_t 
 }   // namespace ns_SetIsFirstPersonActiveVarFunctor_operator_call
 
 // @f4 0x140ede250
-namespace ns_Show1stPersonMagicCasterVisitor_operator_call {
 void ActorMagicCaster_SwitchCastingNode(void*);
 
 bool Show1stPersonMagicCasterVisitor_operator_call(void*, void* object)
@@ -10784,7 +10781,6 @@ bool Show1stPersonMagicCasterVisitor_operator_call(void*, void* object)
     }
     return true;
 }
-}   // namespace ns_Show1stPersonMagicCasterVisitor_operator_call
 
 // @f4 0x140ede270
 namespace ns_StatInventoryVisitor_operator_call {
@@ -11752,7 +11748,6 @@ void* TeleportPath_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_TeleportPath_scalar_deleting_dtor
 
 // @f4 0x140edf030
-namespace ns_ViewCaster_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void ViewCaster_dtor(void*, int);
@@ -11772,7 +11767,6 @@ void* ViewCaster_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_ViewCaster_scalar_deleting_dtor
 
 // @f4 0x140edf130
 namespace ns_BSTArray_Add_BobbleheadCollected {

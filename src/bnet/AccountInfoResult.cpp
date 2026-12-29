@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x142660710
-namespace ns_bnet_AccountInfoResult_dtor {
 extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper)(uint64_t);
 
 void bnet_AccountInfoResult_dtor(uint64_t arg1)
@@ -32,4 +31,3 @@ void bnet_AccountInfoResult_dtor(uint64_t arg1)
         *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
     }
 }
-}   // namespace ns_bnet_AccountInfoResult_dtor

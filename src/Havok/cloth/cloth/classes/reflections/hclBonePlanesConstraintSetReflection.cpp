@@ -4,12 +4,10 @@
 #include "havok_base.h"
 
 // @f4 0x141df5b20
-namespace ns_cleanupLoadedObjecthclBonePlanesConstraintSetBonePlane {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclBonePlanesConstraintSetBonePlane()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclBonePlanesConstraintSetBonePlane
 
 // @f4 0x141df5b70
 namespace ns_cleanupLoadedObjecthclBonePlanesConstraintSet {
@@ -218,7 +216,6 @@ void hkArray_clearAndDeallocate_hclBonePlanesConstraintSet(PhysicsArrayStorage* 
 }   // namespace ns_hkArray_clearAndDeallocate_hclBonePlanesConstraintSet
 
 // @f4 0x142b0b2b0
-namespace ns_init_hclBonePlanesConstraintSetBonePlaneClass {
 extern unsigned char hclBonePlanesConstraintSet_BonePlaneClass_Members[];
 extern unsigned char hclBonePlanesConstraintSetBonePlaneClass[];
 
@@ -228,10 +225,8 @@ void init_hclBonePlanesConstraintSetBonePlaneClass()
 {
     hkClass_ctor(hclBonePlanesConstraintSetBonePlaneClass, "hclBonePlanesConstraintSetBonePlane", 0, 32, 0, 0, 0, 0, hclBonePlanesConstraintSet_BonePlaneClass_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclBonePlanesConstraintSetBonePlaneClass
 
 // @f4 0x142b0b310
-namespace ns_init_hclBonePlanesConstraintSetClass {
 extern unsigned char hclBonePlanesConstraintSetClass_Members[];
 extern unsigned char hclConstraintSetClass[];
 extern unsigned char hclBonePlanesConstraintSetClass[];
@@ -242,10 +237,8 @@ void init_hclBonePlanesConstraintSetClass()
 {
     hkClass_ctor(hclBonePlanesConstraintSetClass, "hclBonePlanesConstraintSet", hclConstraintSetClass, 56, 0, 0, 0, 0, hclBonePlanesConstraintSetClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclBonePlanesConstraintSetClass
 
 // @f4 0x142b0b380
-namespace ns_init_hclBonePlanesConstraintSetTypeInfo {
 extern const void* hclBonePlanesConstraintSetTypeInfo;
 extern const void* hclBonePlanesConstraintSetTypeInfo_m_scopedName;
 extern void (*hclBonePlanesConstraintSetTypeInfo_m_finishLoadedObjectFunction)();
@@ -268,4 +261,3 @@ void init_hclBonePlanesConstraintSetTypeInfo()
 	hclBonePlanesConstraintSetTypeInfo_m_vtable = pResult;
 	hclBonePlanesConstraintSetTypeInfo_m_size = 0x38;
 }
-}   // namespace ns_init_hclBonePlanesConstraintSetTypeInfo

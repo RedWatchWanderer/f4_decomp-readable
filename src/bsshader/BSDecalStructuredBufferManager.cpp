@@ -142,7 +142,6 @@ uint64_t * BSDecalStructuredBufferManager_ctor(uint64_t *self)
 }   // namespace ns_BSDecalStructuredBufferManager_ctor
 
 // @f4 0x1428dd950
-namespace ns_BSDecalStructuredBufferManager_dtor {
 void BSDecalStructuredBufferManager_InvalidateBuffers();
 
 void BSDecalStructuredBufferManager_dtor(void)
@@ -150,7 +149,6 @@ void BSDecalStructuredBufferManager_dtor(void)
     BSDecalStructuredBufferManager_InvalidateBuffers();
     return;
 }
-}   // namespace ns_BSDecalStructuredBufferManager_dtor
 
 // @f4 0x1428dd960
 namespace ns_BSDecalStructuredBufferManager_UpdateInputBuffer {
@@ -223,7 +221,6 @@ bool BSDecalStructuredBufferManager_lambda_fce800ae_operator_call(unsigned int* 
 }   // namespace ns_BSDecalStructuredBufferManager_lambda_fce800ae_operator_call
 
 // @f4 0x1428ddac0
-namespace ns_BSDecalStructuredBufferManager_lambda_8e37d6c1_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -233,7 +230,6 @@ bool BSDecalStructuredBufferManager_lambda_8e37d6c1_operator_call(void*, void** 
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_BSDecalStructuredBufferManager_lambda_8e37d6c1_operator_call
 
 // @f4 0x1428ddae0
 namespace ns_BSDecalStructuredBufferManager_lambda_8e37d6c1_helper_func_cdecl {
@@ -248,7 +244,6 @@ bool BSDecalStructuredBufferManager_lambda_8e37d6c1_helper_func_cdecl(void* apAr
 }   // namespace ns_BSDecalStructuredBufferManager_lambda_8e37d6c1_helper_func_cdecl
 
 // @f4 0x142b502f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSDecalStructuredBufferManager {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSDecalStructuredBufferManager;
 
@@ -256,7 +251,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSDecalStructuredBufferManager()
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSDecalStructuredBufferManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSDecalStructuredBufferManager
 
 // @f4 0x142c0bc20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSDecalStructuredBufferManager {

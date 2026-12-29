@@ -599,12 +599,10 @@ int BSResource_LooseFileLocation_DoGetMinimumAsyncPacketSize(const UnknownRecord
 }   // namespace ns_BSResource_LooseFileLocation_DoGetMinimumAsyncPacketSize
 
 // @f4 0x141b84920
-namespace ns_UnitTestBSResourceLooseFiles {
 // Does nothing (an empty override or callback).
 void UnitTestBSResourceLooseFiles()
 {
 }
-}   // namespace ns_UnitTestBSResourceLooseFiles
 
 // @f4 0x141b84930
 namespace ns_BSResource_BuildLooseFilePath {
@@ -1772,7 +1770,6 @@ uint64_t BSResource_TranslatedPath_ctor_BSResourceLooseFiles(uint64_t self, uint
 }   // namespace ns_BSResource_TranslatedPath_ctor_BSResourceLooseFiles
 
 // @f4 0x141b85680
-namespace ns_BSResource_StreamBuffer_BSResource_LooseFileSBTraits_dtor {
 void BSSystemFileStreamer_ID_dtor(void*);
 void BSResource_StreamBuffer_BSResource_LooseFileSBTraits_Flush(void*);
 
@@ -1781,7 +1778,6 @@ void BSResource_StreamBuffer_BSResource_LooseFileSBTraits_dtor(void* apArg1)
     BSResource_StreamBuffer_BSResource_LooseFileSBTraits_Flush(apArg1);
     BSSystemFileStreamer_ID_dtor(apArg1);
 }
-}   // namespace ns_BSResource_StreamBuffer_BSResource_LooseFileSBTraits_dtor
 
 // @f4 0x141b856b0
 namespace ns_BSResource_LooseFileAsyncBase_dtor {
@@ -2145,7 +2141,6 @@ void* DeleteBSResourceLooseFileAsyncBaseFunctorType(void* object, uint32_t flags
 }   // namespace ns_BSResource_LooseFileAsyncBase_FunctorType_scalar_deleting_dtor
 
 // @f4 0x141b85a30
-namespace ns_BSResource_LooseFileAsyncChild_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -2165,7 +2160,6 @@ void* BSResource_LooseFileAsyncChild_scalar_deleting_dtor(void* apArg1, int apAr
     }
     return apArg1;
 }
-}   // namespace ns_BSResource_LooseFileAsyncChild_scalar_deleting_dtor
 
 // @f4 0x141b85a90
 namespace ns_BSResource_LooseFileAsyncStream_scalar_deleting_dtor {
@@ -2459,7 +2453,6 @@ extern "C" void BSResource_LooseFileStream_DoClose(void* self)
 }   // namespace ns_BSResource_LooseFileStream_DoClose
 
 // @f4 0x141b85f80
-namespace ns_BSResource_LooseFileStream_DoCreateAsync {
 __int64 BSFixedString_QString(__int64);
 __int64 BSResource_LooseFileLocation_CreateAsyncStreamFromNames(__int64, __int64, __int64, __int64, __int64, unsigned char);
 
@@ -2474,7 +2467,6 @@ __int64 BSResource_LooseFileStream_DoCreateAsync(__int64 obj, __int64 value)
     __int64 value7 = *(__int64*)((char*)obj + 0x48);
     return BSResource_LooseFileLocation_CreateAsyncStreamFromNames(value7, string2, string, value, value5, flag);
 }
-}   // namespace ns_BSResource_LooseFileStream_DoCreateAsync
 
 // @f4 0x141b85ff0
 namespace ns_BSResource_LooseFileAsyncStream_DoGetInfo {
@@ -4419,7 +4411,6 @@ int32_t Owner::BSResource_LooseFileAsyncBase_StartWrite(void* a, void* b, void* 
 }   // namespace ns_BSResource_LooseFileAsyncBase_StartWrite
 
 // @f4 0x141b87af0
-namespace ns_BSResource_TranslatedPath_TranslatePath {
 extern "C" char BSResource_QPathSeparator();
 
 void BSResource_TranslatedPath_TranslatePath(const char* src, char* dst, const char** outStart, const char** outEnd)
@@ -4441,7 +4432,6 @@ void BSResource_TranslatedPath_TranslatePath(const char* src, char* dst, const c
     *outStart = start;
     *outEnd = cur;
 }
-}   // namespace ns_BSResource_TranslatedPath_TranslatePath
 
 // @f4 0x141b87b70
 namespace ns_BSSystemFile_Truncate {

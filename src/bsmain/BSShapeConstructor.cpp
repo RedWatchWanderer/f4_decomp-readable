@@ -256,7 +256,6 @@ bool BSBoxConstructor::CreateWireData(ShapePoints &points, void *, ShapeEdges &e
 }   // namespace ns_BSBoxConstructor_CreateWireData
 
 // @f4 0x141d05150
-namespace ns_BSSphereConstructor_CreateTriangleData {
 extern unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern "C" int BSTArrayBase_AddUninitialized(__int64, __int64, int, int);
@@ -317,7 +316,6 @@ unsigned char BSSphereConstructor_CreateTriangleData(__int64 self, __int64 arVer
     v1064 = (unsigned char)((unsigned char)1);
     return (unsigned char)(v1064);
 }
-}   // namespace ns_BSSphereConstructor_CreateTriangleData
 
 // @f4 0x141d07bc0
 namespace ns_BSFlatArrowConstructor_CreateTriangleData {
@@ -735,7 +733,6 @@ bool NiPoint3ArrayScrap::SetSize(uint32_t newSize)
 }   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_SetSize
 
 // @f4 0x142af5aa0
-namespace ns_init_DEG_1_BSShapeConstructor {
 extern float DEG_TO_RAD_BSShapeConstructor;
 extern float DEG_1_BSShapeConstructor;
 
@@ -743,7 +740,6 @@ void init_DEG_1_BSShapeConstructor()
 {
     DEG_1_BSShapeConstructor = DEG_TO_RAD_BSShapeConstructor;
 }
-}   // namespace ns_init_DEG_1_BSShapeConstructor
 
 // @f4 0x142af5ac0
 namespace ns_init_DEG_360_BSShapeConstructor {
@@ -757,7 +753,6 @@ void init_DEG_360_BSShapeConstructor()
 }   // namespace ns_init_DEG_360_BSShapeConstructor
 
 // @f4 0x142af5ae0
-namespace ns_init_DEG_90_BSShapeConstructor {
 extern float DEG_1_BSShapeConstructor;
 extern float DEG_90_BSShapeConstructor;
 
@@ -765,4 +760,3 @@ void init_DEG_90_BSShapeConstructor()
 {
     DEG_90_BSShapeConstructor = DEG_1_BSShapeConstructor * 9e+01f;
 }
-}   // namespace ns_init_DEG_90_BSShapeConstructor

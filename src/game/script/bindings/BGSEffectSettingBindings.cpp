@@ -65,7 +65,6 @@ bool BGSEffectSettingBindings_lambda_30637fa6_operator_call(void*, void** handle
 }   // namespace ns_BGSEffectSettingBindings_lambda_30637fa6_operator_call
 
 // @f4 0x1413bf010
-namespace ns_BGSEffectSettingBindings_lambda_30637fa6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -74,7 +73,6 @@ bool BGSEffectSettingBindings_lambda_30637fa6_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_BGSEffectSettingBindings_lambda_30637fa6_helper_func_cdecl
 
 // @f4 0x1413bf040
 namespace ns_BGSEffectSettingBindings_lambda_f82799ea_operator_call {
@@ -246,7 +244,6 @@ void* BSScript_NativeFunction0_EffectSetting_bool_scalar_deleting_dtor(void* apA
 }   // namespace ns_BSScript_NativeFunction0_EffectSetting_bool_scalar_deleting_dtor
 
 // @f4 0x1413bf240
-namespace ns_BSScript_NativeLatentFunction0_scalar_deleting_dtor_EffectSetting {
 extern unsigned char MemoryManager_Instance_cbuffer[]; // MemoryManager cbuffer
 extern unsigned MemoryManager_Instance_uiinitFence;        // MemoryManager initFence
 
@@ -268,7 +265,6 @@ void *BSScript_NativeLatentFunction0_scalar_deleting_dtor_EffectSetting(void *th
 
     return thisPtr;
 }
-}   // namespace ns_BSScript_NativeLatentFunction0_scalar_deleting_dtor_EffectSetting
 
 // @f4 0x1413bf2a0
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_EffectSetting_bool {
@@ -503,7 +499,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSEffectSettingBindings()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSEffectSettingBindings
 
 // @f4 0x142ad8b00
-namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSEffectSettingBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSEffectSettingBindings[];
 void BSFixedString_ctor_char(void*, void*);
@@ -515,7 +510,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSEffectSettingBindings()
     BSFixedString_ctor_char(sEmptyStateNameC_BGSEffectSettingBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSEffectSettingBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSEffectSettingBindings
 
 // @f4 0x142ad8b30
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSEffectSettingBindings {
@@ -565,13 +559,11 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSEffectSettingBindin
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSEffectSettingBindings
 
 // @f4 0x142bf9520
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEffectSettingBindings {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEffectSettingBindings()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEffectSettingBindings
 
 // @f4 0x142bf9530
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEffectSettingBindings {
@@ -603,14 +595,12 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSEffectSettingBindings() { BSF
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSEffectSettingBindings
 
 // @f4 0x142bf9560
-namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSEffectSettingBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sSelfVarNameC_BGSEffectSettingBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sSelfVarNameC_BGSEffectSettingBindings() { BSFixedString_dtor(&sSelfVarNameC_BGSEffectSettingBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSEffectSettingBindings
 
 // @f4 0x142bf9570
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSEffectSettingBindings {

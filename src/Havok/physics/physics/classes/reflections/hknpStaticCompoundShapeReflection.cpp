@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x141df12c0
-namespace ns_finishLoadedObjecthknpStaticCompoundShape {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpStaticCompoundShape_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +12,6 @@ void finishLoadedObjecthknpStaticCompoundShape(void* apThis)
 	if (apThis)
 		hknpStaticCompoundShape_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthknpStaticCompoundShape
 
 // @f4 0x141df12e0
 namespace ns_cleanupLoadedObjecthknpStaticCompoundShape {
@@ -52,7 +50,6 @@ void* getVtablehknpStaticCompoundShape()
 }   // namespace ns_getVtablehknpStaticCompoundShape
 
 // @f4 0x142b07030
-namespace ns_init_hknpStaticCompoundShapeClass {
 extern char hknpStaticCompoundShapeClass[];
 extern char str_hknpStaticCompoundShape[];
 extern char hknpCompoundShapeClass[];
@@ -64,10 +61,8 @@ void init_hknpStaticCompoundShapeClass()
 {
 	hkClass_ctor(hknpStaticCompoundShapeClass, str_hknpStaticCompoundShape, hknpCompoundShapeClass, 0xd0, 0, 0, 0, 0, hknpStaticCompoundShape_Members, 1, 0, hknpStaticCompoundShape_Attributes, 0, 1);
 }
-}   // namespace ns_init_hknpStaticCompoundShapeClass
 
 // @f4 0x142b070a0
-namespace ns_init_hknpStaticCompoundShapeTypeInfo {
 extern const void* hknpStaticCompoundShapeTypeInfo;
 extern const void* hknpStaticCompoundShapeTypeInfo_m_scopedName;
 extern void (*hknpStaticCompoundShapeTypeInfo_m_finishLoadedObjectFunction)();
@@ -90,4 +85,3 @@ void init_hknpStaticCompoundShapeTypeInfo()
 	hknpStaticCompoundShapeTypeInfo_m_vtable = pResult;
 	hknpStaticCompoundShapeTypeInfo_m_size = 0xd0;
 }
-}   // namespace ns_init_hknpStaticCompoundShapeTypeInfo

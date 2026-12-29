@@ -42531,11 +42531,9 @@ SettingT<INISettingCollection> bDisableAllGore("bDisableAllGore:General", false)
 }   // namespace ns_init_bDisableAllGore
 
 // @f4 0x142aa52c0
-namespace ns_init_bDisableHeadTracking {
 // src: PC_PDB_2019 0x142aa52c0: bDisableHeadTracking. One definition, two functions: its dynamic initializer 0x142aa52c0 and its atexit
 // destructor 0x142bdd2f0.
 SettingT<INISettingCollection> bDisableHeadTracking("bDisableHeadTracking:HeadTracking", false);
-}   // namespace ns_init_bDisableHeadTracking
 
 // @f4 0x142aa5320
 namespace ns_init_bDisableNPCAttacks {
@@ -42559,11 +42557,9 @@ SettingT<INISettingCollection> bPlayHitLocationIdles("bPlayHitLocationIdles:Comb
 }   // namespace ns_init_bPlayHitLocationIdles
 
 // @f4 0x142aa55c0
-namespace ns_init_bPlayStaggers {
 // src: PC_PDB_2019 0x142aa55c0: bPlayStaggers. One definition, two functions: its dynamic initializer 0x142aa55c0 and its atexit
 // destructor 0x142bdd4f0.
 SettingT<INISettingCollection> bPlayStaggers("bPlayStaggers:Combat", true);
-}   // namespace ns_init_bPlayStaggers
 
 // @f4 0x142aa5620
 namespace ns_init_bShowMissingLipWarnings {
@@ -42587,11 +42583,9 @@ SettingT<INISettingCollection> bUseCustomCCShapes("bUseCustomCCShapes:Havok", tr
 }   // namespace ns_init_bUseCustomCCShapes
 
 // @f4 0x142aa57a0
-namespace ns_init_bUseHitLocationAnim {
 // src: PC_PDB_2019 0x142aa57a0: bUseHitLocationAnim. One definition, two functions: its dynamic initializer 0x142aa57a0 and its atexit
 // destructor 0x142bdd630.
 SettingT<INISettingCollection> bUseHitLocationAnim("bUseHitLocationAnim:Combat", true);
-}   // namespace ns_init_bUseHitLocationAnim
 
 // @f4 0x142aa5800
 namespace ns_init_bUseMovementBlockedPackage {
@@ -42615,11 +42609,9 @@ SettingT<INISettingCollection> bUseVelocityObstaclesSC("bUseVelocityObstacles:Pa
 }   // namespace ns_init_bUseVelocityObstaclesSC
 
 // @f4 0x142aa5980
-namespace ns_init_bVATSSmartCameraCheckDebug {
 // src: PC_PDB_2019 0x142aa5980: bVATSSmartCameraCheckDebug. One definition, two functions: its dynamic initializer 0x142aa5980 and its atexit
 // destructor 0x142bdd770.
 SettingT<INISettingCollection> bVATSSmartCameraCheckDebug("bVATSSmartCameraCheckDebug:VATS", false);
-}   // namespace ns_init_bVATSSmartCameraCheckDebug
 
 // @f4 0x142aa6610
 namespace ns_init_iDetectionHighNumPicks {
@@ -42643,11 +42635,9 @@ SettingT<INISettingCollection> iShowHitVector("iShowHitVector:Combat", 0);
 }   // namespace ns_init_iShowHitVector
 
 // @f4 0x142aa6850
-namespace ns_init_iUpdateActorsPerFrame {
 // src: PC_PDB_2019 0x142aa6850: iUpdateActorsPerFrame. One definition, two functions: its dynamic initializer 0x142aa6850 and its atexit
 // destructor 0x142bde6b0.
 SettingT<INISettingCollection> iUpdateActorsPerFrame("iUpdateActorsPerFrame:HeadTracking", 10);
-}   // namespace ns_init_iUpdateActorsPerFrame
 
 // @f4 0x142aa68b0
 namespace ns_init_uAwakeSoundTransitionTimeMS {
@@ -42671,11 +42661,9 @@ SettingT<INISettingCollection> bBackgroundLoadLipFiles("bBackgroundLoadLipFiles:
 }   // namespace ns_atexit_bBackgroundLoadLipFiles
 
 // @f4 0x142bdd270
-namespace ns_atexit_bDialogueDelayMenuExit {
 // src: PC_PDB_2019 0x142aa5200: bDialogueDelayMenuExit. One definition, two functions: its dynamic initializer 0x142aa5200 and its atexit
 // destructor 0x142bdd270.
 SettingT<INISettingCollection> bDialogueDelayMenuExit("bDialogueDelayMenuExit:Dialogue", true);
-}   // namespace ns_atexit_bDialogueDelayMenuExit
 
 // @f4 0x142bdd2b0
 namespace ns_atexit_bDisableAllGore {
@@ -42699,11 +42687,9 @@ SettingT<INISettingCollection> bDisableNPCAttacks("bDisableNPCAttacks:Combat", f
 }   // namespace ns_atexit_bDisableNPCAttacks
 
 // @f4 0x142bdd370
-namespace ns_atexit_bDismemberOneLimb {
 // src: PC_PDB_2019 0x142aa5380: bDismemberOneLimb. One definition, two functions: its dynamic initializer 0x142aa5380 and its atexit
 // destructor 0x142bdd370.
 SettingT<INISettingCollection> bDismemberOneLimb("bDismemberOneLimb:Combat", true);
-}   // namespace ns_atexit_bDismemberOneLimb
 
 // @f4 0x142bdd4b0
 namespace ns_atexit_bPlayHitLocationIdles {
@@ -42727,11 +42713,9 @@ SettingT<INISettingCollection> bShowMissingLipWarnings("bShowMissingLipWarnings:
 }   // namespace ns_atexit_bShowMissingLipWarnings
 
 // @f4 0x142bdd570
-namespace ns_atexit_bTrackAllDeaths {
 // src: PC_PDB_2019 0x142aa5680: bTrackAllDeaths. One definition, two functions: its dynamic initializer 0x142aa5680 and its atexit
 // destructor 0x142bdd570.
 SettingT<INISettingCollection> bTrackAllDeaths("bTrackAllDeaths:General", false);
-}   // namespace ns_atexit_bTrackAllDeaths
 
 // @f4 0x142bdd5f0
 namespace ns_atexit_bUseCustomCCShapes {
@@ -42755,11 +42739,9 @@ SettingT<INISettingCollection> bUseMovementBlockedPackage("bUseMovementBlockedPa
 }   // namespace ns_atexit_bUseMovementBlockedPackage
 
 // @f4 0x142bdd6f0
-namespace ns_atexit_bUseScreenSpaceControlsSC {
 // src: PC_PDB_2019 0x142aa58c0: bUseScreenSpaceControlsSC. One definition, two functions: its dynamic initializer 0x142aa58c0 and its atexit
 // destructor 0x142bdd6f0.
 SettingT<INISettingCollection> bUseScreenSpaceControlsSC("bUseScreenSpaceMovement:Controls", true);
-}   // namespace ns_atexit_bUseScreenSpaceControlsSC
 
 // @f4 0x142bdd730
 namespace ns_atexit_bUseVelocityObstaclesSC {
@@ -42783,11 +42765,9 @@ SettingT<INISettingCollection> fElevatorFadeStartTime("fElevatorFadeStartTime:Ge
 }   // namespace ns_atexit_fElevatorFadeStartTime
 
 // @f4 0x142bddf90
-namespace ns_atexit_fFootIKDistance {
 // src: PC_PDB_2019 0x142aa5bf0: fFootIKDistance. One definition, two functions: its dynamic initializer 0x142aa5bf0 and its atexit
 // destructor 0x142bddf90.
 SettingT<INISettingCollection> fFootIKDistance("fFootIKDistance:GamePlay", 1024.0f);
-}   // namespace ns_atexit_fFootIKDistance
 
 // @f4 0x142bddfd0
 namespace ns_atexit_fHardLandingDamageThreshold {
@@ -42811,11 +42791,9 @@ SettingT<INISettingCollection> fHitEffectThresholdSevere("fHitEffectThresholdSev
 }   // namespace ns_atexit_fHitEffectThresholdSevere
 
 // @f4 0x142bde090
-namespace ns_atexit_fHitVectorDelay {
 // src: PC_PDB_2019 0x142aa5db0: fHitVectorDelay. One definition, two functions: its dynamic initializer 0x142aa5db0 and its atexit
 // destructor 0x142bde090.
 SettingT<INISettingCollection> fHitVectorDelay("fHitVectorDelay:Combat", 0.4f);
-}   // namespace ns_atexit_fHitVectorDelay
 
 // @f4 0x142bde0d0
 namespace ns_atexit_fJumpAnimDelay {
@@ -42839,11 +42817,9 @@ SettingT<INISettingCollection> fMaxFrameCounterDifferenceToConsiderVisibleS("fMa
 }   // namespace ns_atexit_fMaxFrameCounterDifferenceToConsiderVisibleS
 
 // @f4 0x142bde190
-namespace ns_atexit_fMaxPathLookAtPointDistSC {
 // src: PC_PDB_2019 0x142aa5fb0: fMaxPathLookAtPointDistSC. One definition, two functions: its dynamic initializer 0x142aa5fb0 and its atexit
 // destructor 0x142bde190.
 SettingT<INISettingCollection> fMaxPathLookAtPointDistSC("fMaxPathLookAtPointDist:HeadTracking", 512.0f);
-}   // namespace ns_atexit_fMaxPathLookAtPointDistSC
 
 // @f4 0x142bde1d0
 namespace ns_atexit_fMaxSpeedPercentageDifferenceToAttemptFootSyncS {
@@ -42867,11 +42843,9 @@ SettingT<INISettingCollection> fMinPathLookAtPointDistSC("fMinPathLookAtPointDis
 }   // namespace ns_atexit_fMinPathLookAtPointDistSC
 
 // @f4 0x142bde2d0
-namespace ns_atexit_fPathLookAtPointTimeSC {
 // src: PC_PDB_2019 0x142aa61e0: fPathLookAtPointTimeSC. One definition, two functions: its dynamic initializer 0x142aa61e0 and its atexit
 // destructor 0x142bde2d0.
 SettingT<INISettingCollection> fPathLookAtPointTimeSC("fPathLookAtPointTime:HeadTracking", 2.0f);
-}   // namespace ns_atexit_fPathLookAtPointTimeSC
 
 // @f4 0x142bde310
 namespace ns_atexit_fPlayerFlyingMountBaseTargetSpeed {
@@ -42895,11 +42869,9 @@ SettingT<INISettingCollection> fPlayerMaxLookUp("fPlayerMaxLookUp:Controls", 80.
 }   // namespace ns_atexit_fPlayerMaxLookUp
 
 // @f4 0x142bde3d0
-namespace ns_atexit_fQuadrupedPitchMult {
 // src: PC_PDB_2019 0x142aa63a0: fQuadrupedPitchMult. One definition, two functions: its dynamic initializer 0x142aa63a0 and its atexit
 // destructor 0x142bde3d0.
 SettingT<INISettingCollection> fQuadrupedPitchMult("fQuadrupedPitchMult:HAVOK", 5.7f);
-}   // namespace ns_atexit_fQuadrupedPitchMult
 
 // @f4 0x142bde410
 namespace ns_atexit_fRotSpeedCondScaleMinSC {
@@ -42923,11 +42895,9 @@ SettingT<INISettingCollection> iDetectionHighNumPicks("iDetectionHighNumPicks", 
 }   // namespace ns_atexit_iDetectionHighNumPicks
 
 // @f4 0x142bde570
-namespace ns_atexit_iDetectionPicks {
 // src: PC_PDB_2019 0x142aa6670: iDetectionPicks. One definition, two functions: its dynamic initializer 0x142aa6670 and its atexit
 // destructor 0x142bde570.
 SettingT<INISettingCollection> iDetectionPicks("iDetectionPicks:GamePlay", 21);
-}   // namespace ns_atexit_iDetectionPicks
 
 // @f4 0x142bde670
 namespace ns_atexit_iShowHitVector {
@@ -42951,8 +42921,6 @@ SettingT<INISettingCollection> uAwakeSoundTransitionTimeMS("uAwakeSoundTransitio
 }   // namespace ns_atexit_uAwakeSoundTransitionTimeMS
 
 // @f4 0x142bde780
-namespace ns_atexit_uiAnimationVariableCacheSizeS {
 // src: PC_PDB_2019 0x142aa6910: uiAnimationVariableCacheSizeS. One definition, two functions: its dynamic initializer 0x142aa6910 and its atexit
 // destructor 0x142bde780.
 SettingT<INISettingCollection> uiAnimationVariableCacheSizeS("uVariableCacheSize:Animation", 64u);
-}   // namespace ns_atexit_uiAnimationVariableCacheSizeS

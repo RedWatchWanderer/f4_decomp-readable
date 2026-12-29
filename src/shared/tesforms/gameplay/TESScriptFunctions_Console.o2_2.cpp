@@ -4086,7 +4086,6 @@ void* MobIterOperator_scalar_deleting_dtor(PolymorphicObject* object, uint32_t f
 }   // namespace ns_MobIterOperator_scalar_deleting_dtor
 
 // @f4 0x14054d640
-namespace ns_OutputInfoStream_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -4107,7 +4106,6 @@ void* OutputInfoStream_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_OutputInfoStream_scalar_deleting_dtor
 
 // @f4 0x14054d6a0
 namespace ns_PrintPapyrusObjectsOnAliasToConsole_scalar_deleting_dtor {
@@ -5887,14 +5885,12 @@ void* BSSimpleList_TESQuestStageItem_GetItem(void* self) { return self; }
 }   // namespace ns_BSSimpleList_TESQuestStageItem_GetItem
 
 // @f4 0x14054f030
-namespace ns_BGSTerrainManager_GetLODLandRoot {
 extern uint64_t BGSTerrainManager_spLODLandRoot;
 
 uint64_t BGSTerrainManager_GetLODLandRoot()
 {
     return BGSTerrainManager_spLODLandRoot;
 }
-}   // namespace ns_BGSTerrainManager_GetLODLandRoot
 
 // @f4 0x14054f040
 namespace ns_BSTArray_GetLast_BSPointerHandle {
@@ -6598,14 +6594,12 @@ bool BSResource_EntryQueue_Pop_NiTexture(LockedQueue* queue, QueueNode** out)
 }   // namespace ns_BSResource_EntryQueue_Pop_NiTexture
 
 // @f4 0x14054f930
-namespace ns_IUIMessageData_QData_TESScriptFunctions_Console {
 class IUIMessageData;
 
 IUIMessageData* IUIMessageData_QData_TESScriptFunctions_Console(IUIMessageData* self)
 {
     return self;
 }
-}   // namespace ns_IUIMessageData_QData_TESScriptFunctions_Console
 
 // @f4 0x14054f940
 namespace ns_IUIMessageData_QData_TESScriptFunctions_Console_2 {
@@ -6903,7 +6897,6 @@ void* BSTSingletonSDM_ControlMap_BSTSingletonSDMOpStaticBuffer_QInstance()
 }   // namespace ns_BSTSingletonSDM_ControlMap_BSTSingletonSDMOpStaticBuffer_QInstance
 
 // @f4 0x14054fb30
-namespace ns_BSTSingletonSDM_QInstance_DistanceEventHandler {
 extern void* BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the pointer stored in global 0x1459da220.
@@ -6911,7 +6904,6 @@ void* BSTSingletonSDM_QInstance_DistanceEventHandler()
 {
     return BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
 }
-}   // namespace ns_BSTSingletonSDM_QInstance_DistanceEventHandler
 
 // @f4 0x14054fb40
 namespace ns_BSTSingletonSDM_QInstance_LOSEventHandler {
@@ -7079,7 +7071,6 @@ void* BSTSingletonSDMBase_QInstancePtr_BGSLOSGenerator()
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_BGSLOSGenerator
 
 // @f4 0x14054fc30
-namespace ns_BSTSingletonSDMBase_QInstancePtr_CombatDebugManager {
 extern void* BSTSingletonSDMBase_pinstanceS_CombatDebugManager;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1459da200.
@@ -7087,7 +7078,6 @@ void* BSTSingletonSDMBase_QInstancePtr_CombatDebugManager()
 {
     return &BSTSingletonSDMBase_pinstanceS_CombatDebugManager;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_CombatDebugManager
 
 // @f4 0x14054fc40
 namespace ns_BSTSingletonSDMBase_QInstancePtr_ControlMap {
@@ -7232,10 +7222,8 @@ void* BSTScatterTableEntry_QKey_BSFaceGenModelMap(void* self) { return self; }
 }   // namespace ns_BSTScatterTableEntry_QKey_BSFaceGenModelMap
 
 // @f4 0x14054fd40
-namespace ns_BSTScatterTableEntry_QKey_uint64_BSFixedString {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_uint64_BSFixedString(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_uint64_BSFixedString
 
 // @f4 0x14054fd50
 namespace ns_BSTSetKeyValuePolicy_BSFixedString_BSFixedString_QKey {
@@ -7496,7 +7484,6 @@ uint8_t ProcessLists_QRunSchedules(void* object)
 }   // namespace ns_ProcessLists_QRunSchedules
 
 // @f4 0x14054ff90
-namespace ns_Console_QScopeQuest {
 extern void* Console_pScopeQuest;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the pointer stored in global 0x145adb408.
@@ -7504,7 +7491,6 @@ void* Console_QScopeQuest()
 {
     return Console_pScopeQuest;
 }
-}   // namespace ns_Console_QScopeQuest
 
 // @f4 0x14054ffa0
 namespace ns_Script_QScopeRef {
@@ -8620,7 +8606,6 @@ void BSTObjectArena_RemoveHeadPage_BSInputEnableManager(Object* object, bool rem
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BSInputEnableManager
 
 // @f4 0x140550a70
-namespace ns_ForceReloadLoadingTask_ReportTaskFinished {
 void IAnimationGraphManagerLoadingTask_SetDefaultTargets();
 
 void ForceReloadLoadingTask_ReportTaskFinished(void)
@@ -8628,7 +8613,6 @@ void ForceReloadLoadingTask_ReportTaskFinished(void)
     IAnimationGraphManagerLoadingTask_SetDefaultTargets();
     return;
 }
-}   // namespace ns_ForceReloadLoadingTask_ReportTaskFinished
 
 // @f4 0x140550a80
 namespace ns_BSInputEnableLayer_Reset {

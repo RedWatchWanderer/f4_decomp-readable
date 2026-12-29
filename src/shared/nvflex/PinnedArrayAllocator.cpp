@@ -238,14 +238,12 @@ bool PinnedArrayAllocator_lambda_3ee16899_helper_func_cdecl(void** handle)
 }   // namespace ns_PinnedArrayAllocator_lambda_3ee16899_helper_func_cdecl
 
 // @f4 0x1429bdcd0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PinnedArrayAllocator {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PinnedArrayAllocator;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PinnedArrayAllocator(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PinnedArrayAllocator);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PinnedArrayAllocator
 
 // @f4 0x1429bdce0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PinnedArrayAllocator {
@@ -278,10 +276,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PinnedArray
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PinnedArrayAllocator
 
 // @f4 0x142b61080
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PinnedArrayAllocator {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PinnedArrayAllocator()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PinnedArrayAllocator

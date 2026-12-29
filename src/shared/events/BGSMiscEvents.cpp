@@ -1597,7 +1597,6 @@ Registrar* Registrar::BGSStoryEventAutoRegister_BGSCastMagicEvent_ctor(void* fir
 }   // namespace ns_BGSStoryEventAutoRegister_BGSCastMagicEvent_ctor
 
 // @f4 0x1407e85c0
-namespace ns_BGSStoryEventAutoRegister_BGSChangeLocationEvent_ctor {
 extern __declspec(thread) int etMemContextS;
 extern int BGSChangeLocationEvent_uiIndex;
 extern char BGSChangeLocationEvent_MemberArray;
@@ -1616,7 +1615,6 @@ void* BGSStoryEventAutoRegister_BGSChangeLocationEvent_ctor(void* result, void* 
     etMemContextS = previous;
     return result;
 }
-}   // namespace ns_BGSStoryEventAutoRegister_BGSChangeLocationEvent_ctor
 
 // @f4 0x1407e8660
 namespace ns_BGSStoryEventAutoRegister_BGSClearLocationEvent_ctor {
@@ -1773,7 +1771,6 @@ void* BGSStoryEventAutoRegister_BGSEscapeJailEvent_ctor(void* result, void* firs
 }   // namespace ns_BGSStoryEventAutoRegister_BGSEscapeJailEvent_ctor
 
 // @f4 0x1407e8ac0
-namespace ns_BGSStoryEventAutoRegister_BGSFavorEvent_ctor {
 extern __declspec(thread) int etMemContextS;
 extern int BGSFavorEvent_uiIndex;
 extern char BGSFavorEvent_MemberArray;
@@ -1792,7 +1789,6 @@ void* BGSStoryEventAutoRegister_BGSFavorEvent_ctor(void* result, void* first, vo
     etMemContextS = previous;
     return result;
 }
-}   // namespace ns_BGSStoryEventAutoRegister_BGSFavorEvent_ctor
 
 // @f4 0x1407e8b60
 namespace ns_BGSStoryEventAutoRegister_BGSFlatterNPCEvent_ctor {
@@ -1954,7 +1950,6 @@ void* BGSStoryEventAutoRegister_BGSIronSights_ctor(void* result, void* first, vo
 }   // namespace ns_BGSStoryEventAutoRegister_BGSIronSights_ctor
 
 // @f4 0x1407e8fc0
-namespace ns_BGSStoryEventAutoRegister_BGSJailEvent_ctor {
 
 extern __declspec(thread) int etMemContextS;
 extern int BGSJailEvent_uiIndex;
@@ -1974,7 +1969,6 @@ void* BGSStoryEventAutoRegister_BGSJailEvent_ctor(void* result, void* first, voi
     etMemContextS = previous;
     return result;
 }
-}   // namespace ns_BGSStoryEventAutoRegister_BGSJailEvent_ctor
 
 // @f4 0x1407e9060
 namespace ns_BGSStoryEventAutoRegister_BGSLocationLoadedStoryEvent_ctor {
@@ -2131,7 +2125,6 @@ void* BGSStoryEventAutoRegister_BGSPlayerGetsFavorEvent_ctor(void* result, void*
 }   // namespace ns_BGSStoryEventAutoRegister_BGSPlayerGetsFavorEvent_ctor
 
 // @f4 0x1407e94c0
-namespace ns_BGSStoryEventAutoRegister_BGSRelationshipChangeRankEvent_ctor {
 extern __declspec(thread) int etMemContextS;
 extern int BGSRelationshipChangeRankEvent_uiIndex;
 extern char BGSRelationshipChangeRankEvent_MemberArray;
@@ -2150,7 +2143,6 @@ void* BGSStoryEventAutoRegister_BGSRelationshipChangeRankEvent_ctor(void* result
     etMemContextS = previous;
     return result;
 }
-}   // namespace ns_BGSStoryEventAutoRegister_BGSRelationshipChangeRankEvent_ctor
 
 // @f4 0x1407e9560
 namespace ns_BGSStoryEventAutoRegister_BGSRemoveFromPlayerEvent_ctor {
@@ -3694,7 +3686,6 @@ void init_BGSArrestEvent_MemberArray()
 }   // namespace ns_init_BGSArrestEvent_MemberArray
 
 // @f4 0x142a69930
-namespace ns_init_BGSAttractionObject_MemberArray {
 extern unsigned char BGSAttractionObject_MemberArray[];
 extern unsigned char BGSAttractionObject_MemberArray_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -3708,7 +3699,6 @@ void init_BGSAttractionObject_MemberArray()
     BSTArrayBase_ctor(BGSAttractionObject_MemberArray_iSize);
     atexit_atonexit(atexit_BGSAttractionObject_MemberArray);
 }
-}   // namespace ns_init_BGSAttractionObject_MemberArray
 
 // @f4 0x142a69960
 namespace ns_init_BGSBribeNPCEvent_MemberArray {
@@ -3830,7 +3820,6 @@ void init_BGSCureEvent_MemberArray()
 }   // namespace ns_init_BGSCureEvent_MemberArray
 
 // @f4 0x142a69ab0
-namespace ns_init_BGSDialogueEvent_MemberArray {
 extern unsigned char BGSDialogueEvent_MemberArray[];
 extern unsigned char BGSDialogueEvent_MemberArray_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -3844,7 +3833,6 @@ void init_BGSDialogueEvent_MemberArray()
     BSTArrayBase_ctor(BGSDialogueEvent_MemberArray_iSize);
     atexit_atonexit(atexit_BGSDialogueEvent_MemberArray);
 }
-}   // namespace ns_init_BGSDialogueEvent_MemberArray
 
 // @f4 0x142a69ae0
 namespace ns_init_BGSDiscoverDeadBodyEvent_MemberArray {
@@ -3966,7 +3954,6 @@ void init_BGSIncreaseLevelEvent_MemberArray()
 }   // namespace ns_init_BGSIncreaseLevelEvent_MemberArray
 
 // @f4 0x142a69c30
-namespace ns_init_BGSInfectionEvent_MemberArray {
 extern unsigned char BGSInfectionEvent_MemberArray[];
 extern unsigned char BGSInfectionEvent_MemberArray_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -3980,7 +3967,6 @@ void init_BGSInfectionEvent_MemberArray()
     BSTArrayBase_ctor(BGSInfectionEvent_MemberArray_iSize);
     atexit_atonexit(atexit_BGSInfectionEvent_MemberArray);
 }
-}   // namespace ns_init_BGSInfectionEvent_MemberArray
 
 // @f4 0x142a69c60
 namespace ns_init_BGSIntimidateNPCEvent_MemberArray {
@@ -4102,7 +4088,6 @@ void init_BGSPayFine_MemberArray()
 }   // namespace ns_init_BGSPayFine_MemberArray
 
 // @f4 0x142a69db0
-namespace ns_init_BGSPickLockEvent_MemberArray {
 extern unsigned char BGSPickLockEvent_MemberArray[];
 extern unsigned char BGSPickLockEvent_MemberArray_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -4116,7 +4101,6 @@ void init_BGSPickLockEvent_MemberArray()
     BSTArrayBase_ctor(BGSPickLockEvent_MemberArray_iSize);
     atexit_atonexit(atexit_BGSPickLockEvent_MemberArray);
 }
-}   // namespace ns_init_BGSPickLockEvent_MemberArray
 
 // @f4 0x142a69de0
 namespace ns_init_BGSPickPocket_MemberArray {
@@ -4238,7 +4222,6 @@ void init_BGSStartQuestEvent_MemberArray()
 }   // namespace ns_init_BGSStartQuestEvent_MemberArray
 
 // @f4 0x142a69f30
-namespace ns_init_BGSTrespassEvent_MemberArray {
 extern unsigned char BGSTrespassEvent_MemberArray[];
 extern unsigned char BGSTrespassEvent_MemberArray_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -4252,7 +4235,6 @@ void init_BGSTrespassEvent_MemberArray()
     BSTArrayBase_ctor(BGSTrespassEvent_MemberArray_iSize);
     atexit_atonexit(atexit_BGSTrespassEvent_MemberArray);
 }
-}   // namespace ns_init_BGSTrespassEvent_MemberArray
 
 // @f4 0x142a69f60
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSMiscEvents {

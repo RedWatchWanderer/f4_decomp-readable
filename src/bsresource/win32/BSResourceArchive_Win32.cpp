@@ -5,21 +5,17 @@
 #include "BSSpinLock.h"
 
 // @f4 0x141b8ce70
-namespace ns_BSResource_Archive2_ReaderStream_CreatePlatformContext {
 uint32_t BSResource_Archive2_ReaderStream_CreatePlatformContext()
 {
     return 8;
 }
-}   // namespace ns_BSResource_Archive2_ReaderStream_CreatePlatformContext
 
 // @f4 0x141b8ce80
-namespace ns_BSResource_Archive2_ReaderStream_PlatformRead {
 // src: REASONED clears the output field and returns the constant result.
 uint32_t ClearQwordOutputAt0AndReturn8(const void*, const void*, const void*, uint64_t* output) {
     output[0] = 0;
     return 0x8;
 }
-}   // namespace ns_BSResource_Archive2_ReaderStream_PlatformRead
 
 // @f4 0x141b8cea0
 namespace ns_BSResource_Archive2_ReaderStream_PlatformSeek {
@@ -38,9 +34,7 @@ unsigned int BSResource_Archive2_ReaderStream_PlatformSeek(void*, void*, Arg2* a
 }   // namespace ns_BSResource_Archive2_ReaderStream_PlatformSeek
 
 // @f4 0x141b8cec0
-namespace ns_BSResource_Archive2_ReaderStream_DestroyPlatformContext {
 // Does nothing (an empty override or callback).
 void BSResource_Archive2_ReaderStream_DestroyPlatformContext()
 {
 }
-}   // namespace ns_BSResource_Archive2_ReaderStream_DestroyPlatformContext

@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x142616e60
-namespace ns_bnet_IUgcUploader_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -15,4 +14,3 @@ void bnet_IUgcUploader_dtor(void* self)
 {
     *(void**)self = bnet_IUgcUploader_vftable;
 }
-}   // namespace ns_bnet_IUgcUploader_dtor

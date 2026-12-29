@@ -38,7 +38,6 @@ void BSDFDecals_Compute_InitSDM(unsigned __int64 auiArg0)
 }   // namespace ns_BSDFDecals_Compute_InitSDM
 
 // @f4 0x142860370
-namespace ns_BSDFDecals_Compute_ReloadShaders {
 extern void* BSDFDecals_Compute_pDFDecalCS;
 void BSComputeShader_FreeComputeShaders(void*);
 
@@ -46,7 +45,6 @@ void BSDFDecals_Compute_ReloadShaders()
 {
     BSComputeShader_FreeComputeShaders(BSDFDecals_Compute_pDFDecalCS);
 }
-}   // namespace ns_BSDFDecals_Compute_ReloadShaders
 
 // @f4 0x142860390
 namespace ns_BSDFDecals_Compute_KillSDM {
@@ -60,12 +58,10 @@ void BSDFDecals_Compute_KillSDM()
 }   // namespace ns_BSDFDecals_Compute_KillSDM
 
 // @f4 0x1428603b0
-namespace ns_BSDFDecals_Compute_CompileShaders {
 // Does nothing (an empty override or callback).
 void BSDFDecals_Compute_CompileShaders()
 {
 }
-}   // namespace ns_BSDFDecals_Compute_CompileShaders
 
 // @f4 0x1428603c0
 namespace ns_BSDFDecals_Compute_lambda_83ea7b8e_ctor {
@@ -109,7 +105,6 @@ bool BSDFDecals_Compute_lambda_83ea7b8e_operator_call(const WorkSubmission* subm
 }   // namespace ns_BSDFDecals_Compute_lambda_83ea7b8e_operator_call
 
 // @f4 0x142860460
-namespace ns_BSDFDecals_Compute_lambda_1d13599e_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -119,7 +114,6 @@ bool BSDFDecals_Compute_lambda_1d13599e_operator_call(void*, void** handle)
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_BSDFDecals_Compute_lambda_1d13599e_operator_call
 
 // @f4 0x142860480
 namespace ns_BSDFDecals_Compute_lambda_1d13599e_helper_func_cdecl {

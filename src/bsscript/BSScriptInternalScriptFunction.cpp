@@ -713,7 +713,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalScriptFunction()
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalScriptFunction
 
 // @f4 0x142b49850
-namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptInternalScriptFunction {
 class BSFixedString;
 
 extern BSFixedString sSelfVarNameC_BSScriptInternalScriptFunction;
@@ -726,7 +725,6 @@ void init_BSScript_Constants_sSelfVarNameC_BSScriptInternalScriptFunction()
     BSFixedString_ctor_char(&sSelfVarNameC_BSScriptInternalScriptFunction, "self");
     atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BSScriptInternalScriptFunction);
 }
-}   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptInternalScriptFunction
 
 // @f4 0x142b49880
 namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptInternalScriptFunction {
@@ -776,14 +774,12 @@ void init_sUnknownC()
 }   // namespace ns_init_sUnknownC
 
 // @f4 0x142c07de0
-namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptInternalScriptFunction {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sBaseObjectNameC_BSScriptInternalScriptFunction;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptInternalScriptFunction() { BSFixedString_dtor(&sBaseObjectNameC_BSScriptInternalScriptFunction); }
-}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptInternalScriptFunction
 
 // @f4 0x142c07df0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalScriptFunction {
@@ -816,14 +812,12 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptInternalScriptFunction() {
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptInternalScriptFunction
 
 // @f4 0x142c07e20
-namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalScriptFunction {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sUngroupedPropertyGroupNameC_BSScriptInternalScriptFunction;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalScriptFunction() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BSScriptInternalScriptFunction); }
-}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalScriptFunction
 
 // @f4 0x142c07e30
 namespace ns_atexit_sUnknownC {

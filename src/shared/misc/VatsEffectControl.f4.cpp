@@ -1334,11 +1334,9 @@ SettingT<INISettingCollection> fVatsEffectBurstFadeRate("fVatsEffectBurstFadeRat
 }   // namespace ns_init_fVatsEffectBurstFadeRate
 
 // @f4 0x1429b8dd0
-namespace ns_init_fVatsEffectFlickerBrightness {
 // src: PC_PDB_2019 0x1429b8dd0: fVatsEffectFlickerBrightness. One definition, two functions: its dynamic initializer 0x1429b8dd0 and its atexit
 // destructor 0x142b5e600.
 SettingT<INISettingCollection> fVatsEffectFlickerBrightness("fVatsEffectFlickerBrightness:VATS", -0.1f);
-}   // namespace ns_init_fVatsEffectFlickerBrightness
 
 // @f4 0x1429b8e40
 namespace ns_init_fVatsEffectFlickerDelayMax {
@@ -1348,11 +1346,9 @@ SettingT<INISettingCollection> fVatsEffectFlickerDelayMax("fVatsEffectFlickerDel
 }   // namespace ns_init_fVatsEffectFlickerDelayMax
 
 // @f4 0x1429b8eb0
-namespace ns_init_fVatsEffectFlickerDelayMin {
 // src: PC_PDB_2019 0x1429b8eb0: fVatsEffectFlickerDelayMin. One definition, two functions: its dynamic initializer 0x1429b8eb0 and its atexit
 // destructor 0x142b5e680.
 SettingT<INISettingCollection> fVatsEffectFlickerDelayMin("fVatsEffectFlickerDelayMin:VATS", 5.0f);
-}   // namespace ns_init_fVatsEffectFlickerDelayMin
 
 // @f4 0x1429b8f20
 namespace ns_init_fVatsEffectFlickerDurationMax {
@@ -1362,11 +1358,9 @@ SettingT<INISettingCollection> fVatsEffectFlickerDurationMax("fVatsEffectFlicker
 }   // namespace ns_init_fVatsEffectFlickerDurationMax
 
 // @f4 0x1429b8f90
-namespace ns_init_fVatsEffectFlickerDurationMin {
 // src: PC_PDB_2019 0x1429b8f90: fVatsEffectFlickerDurationMin. One definition, two functions: its dynamic initializer 0x1429b8f90 and its atexit
 // destructor 0x142b5e700.
 SettingT<INISettingCollection> fVatsEffectFlickerDurationMin("fVatsEffectFlickerDurationMin:VATS", 0.1f);
-}   // namespace ns_init_fVatsEffectFlickerDurationMin
 
 // @f4 0x1429b9000
 namespace ns_init_fVatsEffectFlickerFrequency {
@@ -1376,11 +1370,9 @@ SettingT<INISettingCollection> fVatsEffectFlickerFrequency("fVatsEffectFlickerFr
 }   // namespace ns_init_fVatsEffectFlickerFrequency
 
 // @f4 0x1429b9070
-namespace ns_init_fVatsEffectPulseIntensity {
 // src: PC_PDB_2019 0x1429b9070: fVatsEffectPulseIntensity. One definition, two functions: its dynamic initializer 0x1429b9070 and its atexit
 // destructor 0x142b5e780.
 SettingT<INISettingCollection> fVatsEffectPulseIntensity("fVatsEffectPulseIntensity:VATS", 0.5f);
-}   // namespace ns_init_fVatsEffectPulseIntensity
 
 // @f4 0x1429b90e0
 namespace ns_init_fVatsEffectPulseRate {
@@ -1390,11 +1382,9 @@ SettingT<INISettingCollection> fVatsEffectPulseRate("fVatsEffectPulseRate:VATS",
 }   // namespace ns_init_fVatsEffectPulseRate
 
 // @f4 0x1429b9150
-namespace ns_init_fVatsEffectVerticalScanDelayMax {
 // src: PC_PDB_2019 0x1429b9150: fVatsEffectVerticalScanDelayMax. One definition, two functions: its dynamic initializer 0x1429b9150 and its atexit
 // destructor 0x142b5e800.
 SettingT<INISettingCollection> fVatsEffectVerticalScanDelayMax("fVatsEffectVerticalScanDelayMax:VATS", 5.0f);
-}   // namespace ns_init_fVatsEffectVerticalScanDelayMax
 
 // @f4 0x1429b91c0
 namespace ns_init_fVatsEffectVerticalScanDelayMin {
@@ -1404,11 +1394,9 @@ SettingT<INISettingCollection> fVatsEffectVerticalScanDelayMin("fVatsEffectVerti
 }   // namespace ns_init_fVatsEffectVerticalScanDelayMin
 
 // @f4 0x1429b9230
-namespace ns_init_fVatsEffectVerticalScanRate {
 // src: PC_PDB_2019 0x1429b9230: fVatsEffectVerticalScanRate. One definition, two functions: its dynamic initializer 0x1429b9230 and its atexit
 // destructor 0x142b5e880.
 SettingT<INISettingCollection> fVatsEffectVerticalScanRate("fVatsEffectVerticalScanRate:VATS", 0.5f);
-}   // namespace ns_init_fVatsEffectVerticalScanRate
 
 // @f4 0x142b5e580
 namespace ns_atexit_fVatsEffectBurstFadeRate {
@@ -1418,11 +1406,9 @@ SettingT<INISettingCollection> fVatsEffectBurstFadeRate("fVatsEffectBurstFadeRat
 }   // namespace ns_atexit_fVatsEffectBurstFadeRate
 
 // @f4 0x142b5e5c0
-namespace ns_atexit_fVatsEffectBurstIntensity {
 // src: PC_PDB_2019 0x1429b8d60: fVatsEffectBurstIntensity. One definition, two functions: its dynamic initializer 0x1429b8d60 and its atexit
 // destructor 0x142b5e5c0.
 SettingT<INISettingCollection> fVatsEffectBurstIntensity("fVatsEffectBurstIntensity:VATS", 1.5f);
-}   // namespace ns_atexit_fVatsEffectBurstIntensity
 
 // @f4 0x142b5e600
 namespace ns_atexit_fVatsEffectFlickerBrightness {
@@ -1432,11 +1418,9 @@ SettingT<INISettingCollection> fVatsEffectFlickerBrightness("fVatsEffectFlickerB
 }   // namespace ns_atexit_fVatsEffectFlickerBrightness
 
 // @f4 0x142b5e640
-namespace ns_atexit_fVatsEffectFlickerDelayMax {
 // src: PC_PDB_2019 0x1429b8e40: fVatsEffectFlickerDelayMax. One definition, two functions: its dynamic initializer 0x1429b8e40 and its atexit
 // destructor 0x142b5e640.
 SettingT<INISettingCollection> fVatsEffectFlickerDelayMax("fVatsEffectFlickerDelayMax:VATS", 15.0f);
-}   // namespace ns_atexit_fVatsEffectFlickerDelayMax
 
 // @f4 0x142b5e680
 namespace ns_atexit_fVatsEffectFlickerDelayMin {
@@ -1446,11 +1430,9 @@ SettingT<INISettingCollection> fVatsEffectFlickerDelayMin("fVatsEffectFlickerDel
 }   // namespace ns_atexit_fVatsEffectFlickerDelayMin
 
 // @f4 0x142b5e6c0
-namespace ns_atexit_fVatsEffectFlickerDurationMax {
 // src: PC_PDB_2019 0x1429b8f20: fVatsEffectFlickerDurationMax. One definition, two functions: its dynamic initializer 0x1429b8f20 and its atexit
 // destructor 0x142b5e6c0.
 SettingT<INISettingCollection> fVatsEffectFlickerDurationMax("fVatsEffectFlickerDurationMax:VATS", 0.6f);
-}   // namespace ns_atexit_fVatsEffectFlickerDurationMax
 
 // @f4 0x142b5e700
 namespace ns_atexit_fVatsEffectFlickerDurationMin {
@@ -1460,11 +1442,9 @@ SettingT<INISettingCollection> fVatsEffectFlickerDurationMin("fVatsEffectFlicker
 }   // namespace ns_atexit_fVatsEffectFlickerDurationMin
 
 // @f4 0x142b5e740
-namespace ns_atexit_fVatsEffectFlickerFrequency {
 // src: PC_PDB_2019 0x1429b9000: fVatsEffectFlickerFrequency. One definition, two functions: its dynamic initializer 0x1429b9000 and its atexit
 // destructor 0x142b5e740.
 SettingT<INISettingCollection> fVatsEffectFlickerFrequency("fVatsEffectFlickerFrequency:VATS", 22.0f);
-}   // namespace ns_atexit_fVatsEffectFlickerFrequency
 
 // @f4 0x142b5e780
 namespace ns_atexit_fVatsEffectPulseIntensity {
@@ -1474,11 +1454,9 @@ SettingT<INISettingCollection> fVatsEffectPulseIntensity("fVatsEffectPulseIntens
 }   // namespace ns_atexit_fVatsEffectPulseIntensity
 
 // @f4 0x142b5e7c0
-namespace ns_atexit_fVatsEffectPulseRate {
 // src: PC_PDB_2019 0x1429b90e0: fVatsEffectPulseRate. One definition, two functions: its dynamic initializer 0x1429b90e0 and its atexit
 // destructor 0x142b5e7c0.
 SettingT<INISettingCollection> fVatsEffectPulseRate("fVatsEffectPulseRate:VATS", 0.5f);
-}   // namespace ns_atexit_fVatsEffectPulseRate
 
 // @f4 0x142b5e800
 namespace ns_atexit_fVatsEffectVerticalScanDelayMax {
@@ -1488,11 +1466,9 @@ SettingT<INISettingCollection> fVatsEffectVerticalScanDelayMax("fVatsEffectVerti
 }   // namespace ns_atexit_fVatsEffectVerticalScanDelayMax
 
 // @f4 0x142b5e840
-namespace ns_atexit_fVatsEffectVerticalScanDelayMin {
 // src: PC_PDB_2019 0x1429b91c0: fVatsEffectVerticalScanDelayMin. One definition, two functions: its dynamic initializer 0x1429b91c0 and its atexit
 // destructor 0x142b5e840.
 SettingT<INISettingCollection> fVatsEffectVerticalScanDelayMin("fVatsEffectVerticalScanDelayMin:VATS", 1.0f);
-}   // namespace ns_atexit_fVatsEffectVerticalScanDelayMin
 
 // @f4 0x142b5e880
 namespace ns_atexit_fVatsEffectVerticalScanRate {

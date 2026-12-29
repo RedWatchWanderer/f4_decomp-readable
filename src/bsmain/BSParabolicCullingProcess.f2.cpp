@@ -126,7 +126,6 @@ unsigned int BSParabolicCullingProcess::TestParabolicCulling(NiBound const& arBo
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x142977af0
-namespace ns_NiPlane_WhichSideDistance {
 // Classifies a value: 0 for zero, 1 for positive, 2 for negative.
 int NiPlane_WhichSideDistance(float value)
 {
@@ -134,4 +133,3 @@ int NiPlane_WhichSideDistance(float value)
         return 2;
     return value > 0.0f ? 1 : 0;
 }
-}   // namespace ns_NiPlane_WhichSideDistance

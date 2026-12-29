@@ -55,7 +55,6 @@ NiObject* NiPSysGravityStrengthCtlr_CreateClone(NiPSysGravityStrengthCtlr* self,
 }   // namespace ns_NiPSysGravityStrengthCtlr_CreateClone
 
 // @f4 0x141c735f0
-namespace ns_NiPSysGravityStrengthCtlr_LoadBinary {
 void NiPSysModifierFloatCtlr_LoadBinary();
 
 void NiPSysGravityStrengthCtlr_LoadBinary(void)
@@ -63,10 +62,8 @@ void NiPSysGravityStrengthCtlr_LoadBinary(void)
     NiPSysModifierFloatCtlr_LoadBinary();
     return;
 }
-}   // namespace ns_NiPSysGravityStrengthCtlr_LoadBinary
 
 // @f4 0x141c73600
-namespace ns_NiPSysGravityStrengthCtlr_LinkObject {
 void NiPSysModifierFloatCtlr_LinkObject();
 
 void NiPSysGravityStrengthCtlr_LinkObject(void)
@@ -74,10 +71,8 @@ void NiPSysGravityStrengthCtlr_LinkObject(void)
     NiPSysModifierFloatCtlr_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysGravityStrengthCtlr_LinkObject
 
 // @f4 0x141c73610
-namespace ns_NiPSysGravityStrengthCtlr_RegisterStreamables {
 void NiPSysModifierFloatCtlr_RegisterStreamables();
 
 void NiPSysGravityStrengthCtlr_RegisterStreamables(void)
@@ -85,10 +80,8 @@ void NiPSysGravityStrengthCtlr_RegisterStreamables(void)
     NiPSysModifierFloatCtlr_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysGravityStrengthCtlr_RegisterStreamables
 
 // @f4 0x141c73620
-namespace ns_NiPSysGravityStrengthCtlr_SaveBinary {
 void NiPSysModifierFloatCtlr_SaveBinary();
 
 void NiPSysGravityStrengthCtlr_SaveBinary(void)
@@ -96,10 +89,8 @@ void NiPSysGravityStrengthCtlr_SaveBinary(void)
     NiPSysModifierFloatCtlr_SaveBinary();
     return;
 }
-}   // namespace ns_NiPSysGravityStrengthCtlr_SaveBinary
 
 // @f4 0x141c73630
-namespace ns_NiPSysGravityStrengthCtlr_IsEqual {
 void NiPSysModifierFloatCtlr_IsEqual();
 
 void NiPSysGravityStrengthCtlr_IsEqual(void)
@@ -107,10 +98,8 @@ void NiPSysGravityStrengthCtlr_IsEqual(void)
     NiPSysModifierFloatCtlr_IsEqual();
     return;
 }
-}   // namespace ns_NiPSysGravityStrengthCtlr_IsEqual
 
 // @f4 0x141c736f0
-namespace ns_NiPSysGravityStrengthCtlr_ctor_char {
 extern const char NiPSysGravityStrengthCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
 
@@ -120,7 +109,6 @@ DispatchObject* NiPSysGravityStrengthCtlr_ctor_char(DispatchObject* self)
     self->dispatch = NiPSysGravityStrengthCtlr_vftable;
     return self;
 }
-}   // namespace ns_NiPSysGravityStrengthCtlr_ctor_char
 
 // @f4 0x141c73720
 namespace ns_NiPSysGravityStrengthCtlr_ctor {
@@ -224,16 +212,13 @@ void Object::NiPSysGravityStrengthCtlr_GetTargetFloatValue(uint32_t* value) cons
 }   // namespace ns_NiPSysGravityStrengthCtlr_GetTargetFloatValue
 
 // @f4 0x141c73800
-namespace ns_NiPSysGravityStrengthCtlr_SetTargetFloatValue {
 void NiPSysGravityStrengthCtlr_SetTargetFloatValue(void *object, float value) {
   char *bytes = static_cast<char *>(object);
   void *nested = *reinterpret_cast<void **>(bytes + 0x58);
   *reinterpret_cast<float *>(static_cast<char *>(nested) + 0x48) = value;
 }
-}   // namespace ns_NiPSysGravityStrengthCtlr_SetTargetFloatValue
 
 // @f4 0x141c73810
-namespace ns_CreateNS_NiPSysGravityStrengthCtlr_Create {
 void NiPSysGravityStrengthCtlr_CreateObject();
 
 void CreateNS_NiPSysGravityStrengthCtlr_Create(void)
@@ -241,10 +226,8 @@ void CreateNS_NiPSysGravityStrengthCtlr_Create(void)
     NiPSysGravityStrengthCtlr_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysGravityStrengthCtlr_Create
 
 // @f4 0x141c73820
-namespace ns_NiPSysGravityStrengthCtlr_dtor {
 void NiPSysModifierCtlr_dtor();
 
 void NiPSysGravityStrengthCtlr_dtor(void)
@@ -252,10 +235,8 @@ void NiPSysGravityStrengthCtlr_dtor(void)
     NiPSysModifierCtlr_dtor();
     return;
 }
-}   // namespace ns_NiPSysGravityStrengthCtlr_dtor
 
 // @f4 0x141c73830
-namespace ns_NiPSysGravityStrengthCtlr_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -275,7 +256,6 @@ void* NiPSysGravityStrengthCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysGravityStrengthCtlr_scalar_deleting_dtor
 
 // @f4 0x141c73890
 namespace ns_NiPSysGravityStrengthCtlr_GetRTTI {
@@ -323,7 +303,6 @@ void NiPSysGravityModifier_SetStrength(Self* self, float value)
 }   // namespace ns_NiPSysGravityModifier_SetStrength
 
 // @f4 0x142af3780
-namespace ns_init_NiPSysGravityStrengthCtlr_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysGravityStrengthCtlr_ms_RTTI;
@@ -335,4 +314,3 @@ void init_NiPSysGravityStrengthCtlr_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysGravityStrengthCtlr_ms_RTTI, "NiPSysGravityStrengthCtlr", &NiPSysModifierFloatCtlr_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysGravityStrengthCtlr_ms_RTTI

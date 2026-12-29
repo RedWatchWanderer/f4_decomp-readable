@@ -42,7 +42,6 @@ int hknpCompressedMeshShape::calcSize() const { return 160; }
 }   // namespace ns_hknpCompressedMeshShape_calcSize
 
 // @f4 0x141e13f60
-namespace ns_hknpCompressedMeshShape_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -56,7 +55,6 @@ void hknpCompressedMeshShape_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpCompressedMeshShape_operator_delete
 
 // @f4 0x141e13fb0
 namespace ns_hknpCompressedMeshShape_scalar_deleting_dtor {

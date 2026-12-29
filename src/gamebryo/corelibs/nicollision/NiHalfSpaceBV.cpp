@@ -525,7 +525,6 @@ void* NiBoundingVolume::NiHalfSpaceBV_scalar_deleting_dtor(unsigned int flags)
 }   // namespace ns_NiHalfSpaceBV_scalar_deleting_dtor
 
 // @f4 0x141bf06d0
-namespace ns_NiHalfSpaceBV_Create {
 extern unsigned char NiPoint3_UNIT_Y[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -545,14 +544,11 @@ void NiHalfSpaceBV_Create()
         NiHalfSpaceBV_ctor_NiPoint3(result, NiPoint3_ZERO, NiPoint3_UNIT_Y);
     }
 }
-}   // namespace ns_NiHalfSpaceBV_Create
 
 // @f4 0x141bf0760
-namespace ns_NiHalfSpaceBV_Type {
 class NiHalfSpaceBV;
 
 unsigned int NiHalfSpaceBV_Type(const NiHalfSpaceBV*)
 {
     return 5u;
 }
-}   // namespace ns_NiHalfSpaceBV_Type

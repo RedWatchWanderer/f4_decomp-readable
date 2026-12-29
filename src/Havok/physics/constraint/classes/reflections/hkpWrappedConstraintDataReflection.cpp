@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142b07a90
-namespace ns_init_hkpWrappedConstraintDataClass {
 extern unsigned char hkpWrappedConstraintData_Members[];
 extern unsigned char hkpConstraintDataClass[];
 extern unsigned char hkpWrappedConstraintDataClass[];
@@ -13,4 +12,3 @@ void init_hkpWrappedConstraintDataClass()
 {
     hkClass_ctor(hkpWrappedConstraintDataClass, "hkpWrappedConstraintData", hkpConstraintDataClass, 32, 0, 0, 0, 0, hkpWrappedConstraintData_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpWrappedConstraintDataClass

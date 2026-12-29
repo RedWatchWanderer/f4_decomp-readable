@@ -857,7 +857,6 @@ void* std_Func_impl_Target_type_lambda_7f4e4e03()
 }   // namespace ns_std_Func_impl_Target_type_lambda_7f4e4e03
 
 // @f4 0x14271d1a0
-namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_7f4e4e03 {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -879,7 +878,6 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_7f4e4e03(ScrapAllocator*, size_
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     return ScrapHeap_Allocate(heap, bytes, 8);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_7f4e4e03
 
 // @f4 0x14271d1f0
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_7f4e4e03 {
@@ -996,14 +994,12 @@ void init_BSScript_uiTerminatorLenC()
 }   // namespace ns_init_BSScript_uiTerminatorLenC
 
 // @f4 0x142c078e0
-namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptStruct {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sBaseObjectNameC_BSScriptStruct;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptStruct() { BSFixedString_dtor(&sBaseObjectNameC_BSScriptStruct); }
-}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptStruct
 
 // @f4 0x142c078f0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptStruct {

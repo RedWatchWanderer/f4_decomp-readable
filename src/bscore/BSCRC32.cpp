@@ -192,7 +192,6 @@ void BSCRC32::GenerateCRC(unsigned int& aiCRC, const void* apData, unsigned int 
 }   // namespace ns_BSCRC32_GenerateCRC
 
 // @f4 0x141b107a0
-namespace ns_BSCRC32_GenerateCRC_2 {
 // src: PC_PDB_2019 0x141b107a0
 
 extern "C" extern const uint32_t uiCRCTable[];
@@ -205,7 +204,6 @@ void BSCRC32_GenerateCRC_2(uint32_t& out, uint32_t val, uint32_t seed) {
     }
     out = c;
 }
-}   // namespace ns_BSCRC32_GenerateCRC_2
 
 // @f4 0x141b10830
 namespace ns_BSCRC32_GenerateCRC_uint64 {

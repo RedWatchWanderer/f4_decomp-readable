@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142a754b0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_DeferredDeleterOverlay {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -15,4 +14,3 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_DeferredDeleterOverlay

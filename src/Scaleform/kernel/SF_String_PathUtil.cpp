@@ -480,14 +480,12 @@ bool Scaleform::String::HasExtension(const char* path)
 }   // namespace ns_Scaleform_String_HasExtension
 
 // @f4 0x1421262f0
-namespace ns_Scaleform_String_HasProtocol {
 void* Scaleform_ScanPathProtocol();
 
 bool Scaleform_String_HasProtocol()
 {
     return (Scaleform_ScanPathProtocol() != 0);
 }
-}   // namespace ns_Scaleform_String_HasProtocol
 
 // @f4 0x142126310
 namespace ns_Scaleform_ScanFilePath {

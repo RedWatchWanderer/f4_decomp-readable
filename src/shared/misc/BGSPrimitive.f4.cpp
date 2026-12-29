@@ -325,8 +325,6 @@ SettingT<INISettingCollection> fLinePrimitiveWidth("fLinePrimitiveWidth:Display"
 }   // namespace ns_init_fLinePrimitiveWidth
 
 // @f4 0x142b59950
-namespace ns_atexit_fLinePrimitiveWidth {
 // src: PC_PDB_2019 0x1429af490: fLinePrimitiveWidth. One definition, two functions: its dynamic initializer 0x1429af490 and its atexit
 // destructor 0x142b59950.
 SettingT<INISettingCollection> fLinePrimitiveWidth("fLinePrimitiveWidth:Display", 8.0f);
-}   // namespace ns_atexit_fLinePrimitiveWidth

@@ -215,7 +215,6 @@ void hclSimClothData::enableLandscapeCollision(
 }   // namespace ns_hclSimClothData_enableLandscapeCollision_hkArray
 
 // @f4 0x141ec2b70
-namespace ns_hclSimClothData_ParticleData_setMass {
 extern const float real_3f800000;  // 1
 
 // Stores the value and its reciprocal (0 for a value of 0) into the pair.
@@ -224,4 +223,3 @@ void hclSimClothData_ParticleData_setMass(float* pair, float value)
     pair[0] = value;
     pair[1] = value == 0.0f ? 0.0f : real_3f800000 / value;
 }
-}   // namespace ns_hclSimClothData_ParticleData_setMass

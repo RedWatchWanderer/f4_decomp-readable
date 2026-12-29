@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14245a380
-namespace ns_png_reciprocal {
 extern const double real_4202a05f20000000;  // 1.0e10
 extern const double real_3fe0000000000000;  // 0.5
 extern const double real_41dfffffffc00000;  // 2147483647.0
@@ -21,4 +20,3 @@ int png_reciprocal(int val)
 
     return (int)recip;
 }
-}   // namespace ns_png_reciprocal

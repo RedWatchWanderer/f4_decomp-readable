@@ -153,7 +153,6 @@ VertexArray& hkArray_operator_assign_hkgpConvexHullImpl(VertexArray& self, const
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1419815f0
-namespace ns_hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_Triangle_hkgpConvexHullInternals {
 // src: PC_PDB_2019 0x1419815f0 (declaration types; members are read and written at byte offsets)
 
 uint8_t* hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Triangle(uint8_t*);
@@ -204,10 +203,8 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_Triangle_h
         return 0;
     }
 }
-}   // namespace ns_hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_Triangle_hkgpConvexHullInternals
 
 // @f4 0x141981670
-namespace ns_hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_hkgpConvexHull_hkgpConvexHullInternals {
 int64_t hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Vertex(void);
 
 void Help_1(int64_t * pl1, int64_t * a1)
@@ -248,7 +245,6 @@ int64_t * hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_hkgpConve
     exit_p2:
     return ret_p2;
 }
-}   // namespace ns_hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_hkgpConvexHull_hkgpConvexHullInternals
 
 // @f4 0x1419816f0
 namespace ns_hkGeometryProcessing_PoolAllocator_allocate_hkgpConvexHullImpl_Triangle_hkgpConvexHullInternals {
@@ -1215,7 +1211,6 @@ void hkgpConvexHullImpl::removeTriangle(hkgpConvexHullImpl::Triangle * t)
 }   // namespace ns_hkgpConvexHullImpl_removeTriangle
 
 // @f4 0x141984230
-namespace ns_hkArray_hkgpConvexHullImpl_Vertex_hkContainerHeapAllocator_swap {
 void hkArray_hkgpConvexHullImpl_Vertex_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -1232,7 +1227,6 @@ void hkArray_hkgpConvexHullImpl_Vertex_hkContainerHeapAllocator_swap(uint64_t *s
   *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
-}   // namespace ns_hkArray_hkgpConvexHullImpl_Vertex_hkContainerHeapAllocator_swap
 
 // @f4 0x141984260
 namespace ns_hkgpTopology_Edge_unbind {

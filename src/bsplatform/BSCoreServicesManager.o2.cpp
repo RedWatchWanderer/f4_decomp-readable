@@ -751,7 +751,6 @@ UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCoreServ
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCoreServicesManager
 
 // @f4 0x1425db020
-namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCoreServicesManager_2 {
 void* bnet_impl_Memory_New_CMS_Message_BSCoreServicesManager(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_CMS_Message_BSCoreServicesManager(void* self, void* value);
 
@@ -761,7 +760,6 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCoreServices
     bnet_impl_UniquePtrFactory_Create_CMS_Message_BSCoreServicesManager(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCoreServicesManager_2
 
 // @f4 0x1425db050
 namespace ns_bnet_impl_UniquePtrFactory_Create_Status {
@@ -1633,7 +1631,6 @@ template UniquePtr<ExtServerStatusCallback> UniquePtr<ExtServerStatusCallbackBin
 }   // namespace ns_bnet_UniquePtr_StaticCast_Status_ExtServerStatusResult_BSCoreServicesManager
 
 // @f4 0x1425db6f0
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_Status_ExtServerStatusResult_BSCoreServicesManager {
 extern const char bnet_impl_Memory_Deleter_UniquePtr_Status_ExtServerStatusResult_address[];
 void bnet_UniquePtr_StaticCast_Status_ExtServerStatusResult_BSCoreServicesManager(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -1642,7 +1639,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_Status_ExtServerStatusResult_BSCoreS
     bnet_UniquePtr_StaticCast_Status_ExtServerStatusResult_BSCoreServicesManager(self, input, bnet_impl_Memory_Deleter_UniquePtr_Status_ExtServerStatusResult_address, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_Status_ExtServerStatusResult_BSCoreServicesManager
 
 // @f4 0x1425db720
 namespace ns_std_Allocate_lambda_b868380e {
@@ -1715,7 +1711,6 @@ void std_Func_class_Do_alloc_lambda_b868380e(CallbackOwner* owner, const Callbac
 }   // namespace ns_std_Func_class_Do_alloc_lambda_b868380e
 
 // @f4 0x1425db8d0
-namespace ns_std_Func_class_Do_alloc_BSExternalServerStatusInfo {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1738,7 +1733,6 @@ void std_Func_class_Do_alloc_BSExternalServerStatusInfo(CallbackOwner* owner, co
     impl->field_10 = capture->field_08;
     owner->impl = impl;
 }
-}   // namespace ns_std_Func_class_Do_alloc_BSExternalServerStatusInfo
 
 // @f4 0x1425db950
 namespace ns_std_Func_class_Reset_lambda_b868380e {

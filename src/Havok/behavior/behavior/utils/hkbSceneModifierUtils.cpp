@@ -982,7 +982,6 @@ void hkbSceneModifierUtils::applySceneModifiers(hkbSceneCharacters& sceneCharact
 }   // namespace ns_hkbSceneModifierUtils_applySceneModifiers
 
 // @f4 0x1419b8810
-namespace ns_hkbAttachmentFixupSceneModifier_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -996,10 +995,8 @@ void hkbAttachmentFixupSceneModifier_operator_delete(GameObject* object, uint64_
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbAttachmentFixupSceneModifier_operator_delete
 
 // @f4 0x1419b8860
-namespace ns_hkbAttachmentSceneModifier_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1013,10 +1010,8 @@ void hkbAttachmentSceneModifier_operator_delete(GameObject* object, uint64_t ind
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbAttachmentSceneModifier_operator_delete
 
 // @f4 0x1419b88b0
-namespace ns_hkbCharacterControllerSceneModifier_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1030,10 +1025,8 @@ void hkbCharacterControllerSceneModifier_operator_delete(GameObject* object, uin
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbCharacterControllerSceneModifier_operator_delete
 
 // @f4 0x1419b8900
-namespace ns_hkbRagdollSceneModifier_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1047,7 +1040,6 @@ void hkbRagdollSceneModifier_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbRagdollSceneModifier_operator_delete
 
 // @f4 0x1419b8950
 namespace ns_hkbAttachmentFixupSceneModifier_scalar_deleting_dtor {

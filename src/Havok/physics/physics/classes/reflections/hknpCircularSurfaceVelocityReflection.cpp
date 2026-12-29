@@ -61,7 +61,6 @@ DispatchObject* hknpCircularSurfaceVelocity_ctor(DispatchObject* self)
 }   // namespace ns_hknpCircularSurfaceVelocity_ctor
 
 // @f4 0x141e04450
-namespace ns_hknpSurfaceVelocity_ctor {
 extern const char hknpSurfaceVelocity_vftable[];
 
 DispatchObject* hknpSurfaceVelocity_ctor(DispatchObject* self)
@@ -69,7 +68,6 @@ DispatchObject* hknpSurfaceVelocity_ctor(DispatchObject* self)
     self->dispatch = hknpSurfaceVelocity_vftable;
     return self;
 }
-}   // namespace ns_hknpSurfaceVelocity_ctor
 
 // @f4 0x141e04460
 namespace ns_hknpCircularSurfaceVelocity_dtor {
@@ -86,13 +84,11 @@ void hknpCircularSurfaceVelocity_dtor(void* self)
 }   // namespace ns_hknpCircularSurfaceVelocity_dtor
 
 // @f4 0x141e04470
-namespace ns_hknpCircularSurfaceVelocity_operator_new {
 // Returns its second argument unchanged.
 void* hknpCircularSurfaceVelocity_operator_new(void* object, void* value)
 {
     return value;
 }
-}   // namespace ns_hknpCircularSurfaceVelocity_operator_new
 
 // @f4 0x141e04480
 namespace ns_hknpCircularSurfaceVelocity_operator_delete {

@@ -125,7 +125,6 @@ SafeZoneMenu* SafeZoneMenu_ScalarDeletingDestructor(SafeZoneMenu* menu, uint32_t
 }   // namespace ns_SafeZoneMenu_scalar_deleting_dtor
 
 // @f4 0x142ace9d0
-namespace ns_init_g_SafeZoneMenuFactory {
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);
@@ -141,4 +140,3 @@ uint64_t init_g_SafeZoneMenuFactory()
 
     return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "SafeZoneMenu", (void*)&TMenuFactory_SafeZoneMenu_g_pSafeZoneMenuNameA_CreateMenu, 0);
 }
-}   // namespace ns_init_g_SafeZoneMenuFactory

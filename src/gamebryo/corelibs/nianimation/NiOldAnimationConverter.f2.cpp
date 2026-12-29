@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142af1450
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiOldAnimationConverter {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiOldAnimationConverter;
@@ -19,10 +18,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiOldAnimationConverter()
 
     ISQRT_ADDITIVE_CONSTANT_NiOldAnimationConverter = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiOldAnimationConverter
 
 // @f4 0x142af1470
-namespace ns_init_ISQRT_FACTOR_NiOldAnimationConverter {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -40,4 +37,3 @@ void init_ISQRT_FACTOR_NiOldAnimationConverter()
 
     ISQRT_FACTOR_NiOldAnimationConverter = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiOldAnimationConverter

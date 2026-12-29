@@ -33,7 +33,6 @@ hkbDockingGeneratorInternalState* hkbDockingGenerator_createInternalState()
 }   // namespace ns_hkbDockingGenerator_createInternalState
 
 // @f4 0x141fcb480
-namespace ns_hkbDockingGenerator_getInternalState {
 void hkbDockingGenerator_getInternalState(int64_t self,int64_t internalStateOut)
 {
   *(uint32_t *)(internalStateOut + 0x10) = *(uint32_t *)&((fields::hkbDockingGenerator *)self)->m_localTime;
@@ -42,10 +41,8 @@ void hkbDockingGenerator_getInternalState(int64_t self,int64_t internalStateOut)
   *(uint32_t *)(internalStateOut + 0x1c) = *(uint32_t *)&((fields::hkbDockingGenerator *)self)->m_intervalEndLocalTime;
   return;
 }
-}   // namespace ns_hkbDockingGenerator_getInternalState
 
 // @f4 0x141fcb4b0
-namespace ns_hkbDockingGenerator_setInternalState {
 void hkbDockingGenerator_setInternalState(int64_t self,int64_t internalStateIn)
 {
   *(uint32_t *)&((fields::hkbDockingGenerator *)self)->m_localTime = *(uint32_t *)(internalStateIn + 0x10);
@@ -54,7 +51,6 @@ void hkbDockingGenerator_setInternalState(int64_t self,int64_t internalStateIn)
   *(uint32_t *)&((fields::hkbDockingGenerator *)self)->m_intervalEndLocalTime = *(uint32_t *)(internalStateIn + 0x1c);
   return;
 }
-}   // namespace ns_hkbDockingGenerator_setInternalState
 
 // @f4 0x141fcb4e0
 namespace ns_hkbDockingGeneratorInternalState_ctor {

@@ -590,7 +590,6 @@ void ImageSpaceEffectFullScreenBlur::CheckCamera(NiCamera* apCam)
 }   // namespace ns_ImageSpaceEffectFullScreenBlur_CheckCamera
 
 // @f4 0x1428994e0
-namespace ns_ImageSpaceEffectBlur_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -610,10 +609,8 @@ void* ImageSpaceEffectBlur_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_ImageSpaceEffectBlur_scalar_deleting_dtor
 
 // @f4 0x142899540
-namespace ns_ImageSpaceEffectFullScreenBlur_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -633,7 +630,6 @@ void* ImageSpaceEffectFullScreenBlur_scalar_deleting_dtor(void* apArg1, int apAr
     }
     return apArg1;
 }
-}   // namespace ns_ImageSpaceEffectFullScreenBlur_scalar_deleting_dtor
 
 // @f4 0x1428995b0
 namespace ns_ImageSpaceEffectBlur_SetBrightPass {

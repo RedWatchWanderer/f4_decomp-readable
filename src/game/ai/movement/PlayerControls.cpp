@@ -1763,7 +1763,6 @@ bool PlayerControls_lambda_97775867_operator_call(unsigned int* apValue, void** 
 }   // namespace ns_PlayerControls_lambda_97775867_operator_call
 
 // @f4 0x140f46580
-namespace ns_PlayerControls_lambda_aa92a9eb_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -1773,7 +1772,6 @@ bool PlayerControls_lambda_aa92a9eb_operator_call(unsigned int* apValue, void** 
 		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_PlayerControls_lambda_aa92a9eb_operator_call
 
 // @f4 0x140f46600
 namespace ns_PlayerControls_lambda_1880f90e_operator_call {
@@ -4577,7 +4575,6 @@ void BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_DestructItems()
 }   // namespace ns_BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140f48ca0
-namespace ns_ActivateHandler_DisableInput {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern "C" void BSInputEnableManager_AllocateNewLayer(void* a, void* b, const char* name);
 extern "C" void BSInputEnableManager_EnableUserEvent(void* a, uint32_t id, uint32_t flags, uint32_t zero, int mode);
@@ -4595,7 +4592,6 @@ extern "C" void ActivateHandler_DisableInput(void* self)
         }
     }
 }
-}   // namespace ns_ActivateHandler_DisableInput
 
 // @f4 0x140f49050
 namespace ns_ActivateHandler_HandleEvent {
@@ -7028,7 +7024,6 @@ float MovementUtils_WrapEulerAngleVector(ObservedLayout1* typed1)
 }   // namespace ns_MovementUtils_WrapEulerAngleVector
 
 // @f4 0x142ab0180
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerControls {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerControls();
 int atexit_atonexit(void (*callback)());
@@ -7045,7 +7040,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Player
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerControls);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerControls
 
 // @f4 0x142ab01b0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PlayerControls {
@@ -7221,7 +7215,6 @@ void init_nsPlayerControls_HandlerArrayLock()
 }   // namespace ns_init_nsPlayerControls_HandlerArrayLock
 
 // @f4 0x142ab0390
-namespace ns_init_nsPlayerControls_HeldStateHandlerArrayLock {
 extern unsigned char nsPlayerControls_HeldStateHandlerArrayLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -7229,7 +7222,6 @@ void init_nsPlayerControls_HeldStateHandlerArrayLock()
 {
     BSReadWriteLock_ctor(nsPlayerControls_HeldStateHandlerArrayLock);
 }
-}   // namespace ns_init_nsPlayerControls_HeldStateHandlerArrayLock
 
 // @f4 0x142ab0410
 namespace ns_init_bAlwaysRunByDefault_G {
@@ -7447,14 +7439,12 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PlayerCont
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PlayerControls
 
 // @f4 0x142be58b0
-namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_PlayerControls {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char AttachTechniqueM_at_8_PlayerControls;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
 
 void atexit_BSAttachTechniques_AttachTechniqueM_PlayerControls() { BSTScatterTableBase_dtor_BSAttachTechniques(&AttachTechniqueM_at_8_PlayerControls); }
-}   // namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_PlayerControls
 
 // @f4 0x142be58c0
 namespace ns_atexit_UserEvents_QAutoMove_AutoMoveStr {
@@ -7681,11 +7671,9 @@ void atexit_AttackBlockHandler_CheckForDualAttackInput_strFirstButtonEvent() { B
 }   // namespace ns_atexit_AttackBlockHandler_CheckForDualAttackInput_strFirstButtonEvent
 
 // @f4 0x142be64e0
-namespace ns_atexit_PlayerControls_HandleMovementInput_strReverseDirAnim {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char strReverseDirAnim;
 void BSFixedString_dtor(void *object);
 
 void atexit_PlayerControls_HandleMovementInput_strReverseDirAnim() { BSFixedString_dtor(&strReverseDirAnim); }
-}   // namespace ns_atexit_PlayerControls_HandleMovementInput_strReverseDirAnim

@@ -281,14 +281,12 @@ float CombatAIFormulas_CalcCoverChangeStanceChance()
 }   // namespace ns_CombatAIFormulas_CalcCoverChangeStanceChance
 
 // @f4 0x14123cf40
-namespace ns_CombatAIFormulas_CalcCoverChangePositionChance {
 extern float fCombatCoverChangePositionChance_uValue_str;
 
 float CombatAIFormulas_CalcCoverChangePositionChance()
 {
     return fCombatCoverChangePositionChance_uValue_str;
 }
-}   // namespace ns_CombatAIFormulas_CalcCoverChangePositionChance
 
 // @f4 0x14123cf50
 namespace ns_CombatAIFormulas_CalcCoverAdvanceChance {
@@ -385,7 +383,6 @@ bool CombatAIFormulas_Cover_lambda_4b3ea0d1_operator_call(void*, void** handle)
 }   // namespace ns_CombatAIFormulas_Cover_lambda_4b3ea0d1_operator_call
 
 // @f4 0x14123d130
-namespace ns_CombatAIFormulas_Cover_lambda_4b3ea0d1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -394,7 +391,6 @@ bool CombatAIFormulas_Cover_lambda_4b3ea0d1_helper_func_cdecl(void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_CombatAIFormulas_Cover_lambda_4b3ea0d1_helper_func_cdecl
 
 // @f4 0x14123d180
 namespace ns_CombatAIFormulas_Cover_lambda_a3476d1b_operator_call {
@@ -543,7 +539,6 @@ void init_DEG_1_CombatAIFormulas_Cover()
 }   // namespace ns_init_DEG_1_CombatAIFormulas_Cover
 
 // @f4 0x142ac1b50
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_Cover {
 extern unsigned char EmptyIdentifierSC_CombatAIFormulas_Cover[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -551,7 +546,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_Cover()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatAIFormulas_Cover, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_Cover
 
 // @f4 0x142ac1b60
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_Cover {
@@ -651,13 +645,11 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Cover
 
 // @f4 0x142bee0b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Cover {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Cover()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Cover
 
 // @f4 0x142bee0c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Cover {

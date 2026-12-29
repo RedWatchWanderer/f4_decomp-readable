@@ -1359,7 +1359,6 @@ bool LooksMenu_lambda_3e5461be_operator_call(void*, void** handle)
 }   // namespace ns_LooksMenu_lambda_3e5461be_operator_call
 
 // @f4 0x140b431d0
-namespace ns_LooksMenu_lambda_3e5461be_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
@@ -1372,7 +1371,6 @@ bool LooksMenu_lambda_3e5461be_helper_func_cdecl(EventSink* sink)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_LooksMenu_lambda_3e5461be_helper_func_cdecl
 
 // @f4 0x140b43260
 namespace ns_LooksMenu_lambda_8f9db9e7_operator_call {
@@ -3123,12 +3121,10 @@ void BSTEventSinkLooksMenuEventPtrArray::MoveItems(uint32_t destIndex, uint32_t 
 }   // namespace ns_BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140b44eb0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_HeadPartType {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_HeadPartType()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_HeadPartType
 
 // @f4 0x140b44ec0
 namespace ns_BSTEventSource_LooksMenuEvent_Notify {
@@ -3931,7 +3927,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LooksM
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LooksMenu
 
 // @f4 0x142a84b80
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_LooksMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -3939,7 +3934,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_L
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_LooksMenu
 
 // @f4 0x142a84b90
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_LooksMenu {
@@ -4157,7 +4151,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_LooksMenu()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_LooksMenu
 
 // @f4 0x142a85580
-namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_LooksMenu {
 extern float DEG_15_LooksMenu;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_LooksMenu;
 
@@ -4165,7 +4158,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 {
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_LooksMenu = DEG_15_LooksMenu;
 }
-}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_LooksMenu
 
 // @f4 0x142a855a0
 namespace ns_init_Movement_Constants_fSmallAngleS_LooksMenu {
@@ -4399,13 +4391,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LooksMenu()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LooksMenu
 
 // @f4 0x142bcca00
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LooksMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LooksMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LooksMenu
 
 // @f4 0x142bcca10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LooksMenu {
@@ -4592,14 +4582,12 @@ void atexit_BSScript_Constants_sStateVarNameC_LooksMenu() { BSFixedString_dtor(&
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_LooksMenu
 
 // @f4 0x142bcd070
-namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_LooksMenu {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sUngroupedPropertyGroupNameC_LooksMenu;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_LooksMenu() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_LooksMenu); }
-}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_LooksMenu
 
 // @f4 0x142bcd080
 namespace ns_atexit_strLookAtGainC {

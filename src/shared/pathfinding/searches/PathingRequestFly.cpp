@@ -310,7 +310,6 @@ bool PathingRequestFly_lambda_09081b3f_operator_call(uint32_t* key, uint64_t* va
 }   // namespace ns_PathingRequestFly_lambda_09081b3f_operator_call
 
 // @f4 0x1407929d0
-namespace ns_PathingRequestFly_lambda_f72932e6_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -321,7 +320,6 @@ bool PathingRequestFly_lambda_f72932e6_operator_call(uint32_t* key, uint64_t* va
     }
     return false;
 }
-}   // namespace ns_PathingRequestFly_lambda_f72932e6_operator_call
 
 // @f4 0x140792a60
 namespace ns_PathingRequestFly_lambda_68625a15_operator_call {
@@ -823,7 +821,6 @@ void Object::BSPathingRequest_SetProcessSynchronously(bool a_set)
 }   // namespace ns_BSPathingRequest_SetProcessSynchronously
 
 // @f4 0x142a66190
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PathingRequestFly {
 extern unsigned char EmptyIdentifierSC_PathingRequestFly[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -831,7 +828,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PathingRequestFly()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PathingRequestFly, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PathingRequestFly
 
 // @f4 0x142a661a0
 namespace ns_init_autoRegisterPathingRequestFly {

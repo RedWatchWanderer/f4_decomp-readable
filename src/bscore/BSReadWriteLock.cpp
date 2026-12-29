@@ -197,7 +197,6 @@ void BSReadWriteLock_StartWriteLock(BSReadWriteLock* lock)
 }   // namespace ns_BSReadWriteLock_StartWriteLock
 
 // @f4 0x141b10b30
-namespace ns_BSReadWriteLock_TryLockForRead {
 bool BSReadWriteLock_TryLockForRead(BSSpinLock* lock)
 {
     if (lock->owningThread == GetCurrentThreadId())
@@ -217,7 +216,6 @@ bool BSReadWriteLock_TryLockForRead(BSSpinLock* lock)
 
     return (uint8_t)((observed >> 31) == 0);
 }
-}   // namespace ns_BSReadWriteLock_TryLockForRead
 
 // @f4 0x141b10ba0
 namespace ns_BSReadWriteLock_TryLockForWrite {

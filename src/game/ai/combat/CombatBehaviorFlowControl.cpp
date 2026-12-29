@@ -510,7 +510,6 @@ unsigned int ConditionalChildSelector::SelectChild(CombatBehaviorTreeNode const*
 }   // namespace ns_ConditionalChildSelector_SelectChild
 
 // @f4 0x1410c3fb0
-namespace ns_ConditionalChildSelector_Validate {
 struct BehaviorNodeGroup;
 struct FixedString;
 
@@ -521,7 +520,6 @@ bool ConditionalChildSelector_Validate(const BehaviorNodeGroup* group)
 {
     return ChildSelectorBase_ValidateChildren(group, CombatBehaviorTreeValueNode_unsigned_int_GetClassType());
 }
-}   // namespace ns_ConditionalChildSelector_Validate
 
 // @f4 0x1410c3fe0
 namespace ns_IndexChildSelector_SelectChild {
@@ -1784,7 +1782,6 @@ bool CombatBehaviorFlowControl_lambda_dc8d0307_operator_call(unsigned int* apVal
 }   // namespace ns_CombatBehaviorFlowControl_lambda_dc8d0307_operator_call
 
 // @f4 0x1410c51b0
-namespace ns_CombatBehaviorFlowControl_lambda_a9202580_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -1794,7 +1791,6 @@ bool CombatBehaviorFlowControl_lambda_a9202580_operator_call(unsigned int* apVal
 		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_CombatBehaviorFlowControl_lambda_a9202580_operator_call
 
 // @f4 0x1410c5240
 namespace ns_CombatBehaviorFlowControl_lambda_1833a05d_operator_call {
@@ -2068,7 +2064,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehavio
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlowControl
 
 // @f4 0x142abbba0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlowControl {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlowControl();
 
@@ -2076,7 +2071,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlowControl);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlowControl
 
 // @f4 0x142abbbb0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlowControl {
@@ -2158,7 +2152,6 @@ void init_Movement_Constants_fSmallAngleS_CombatBehaviorFlowControl()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorFlowControl
 
 // @f4 0x142abbc70
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorFlowControl {
 extern float DEG_1_CombatBehaviorFlowControl;
 extern float fSmallAngleSpeedS_CombatBehaviorFlowControl;
 
@@ -2168,7 +2161,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorFlowControl()
 {
     fSmallAngleSpeedS_CombatBehaviorFlowControl = DEG_1_CombatBehaviorFlowControl;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorFlowControl
 
 // @f4 0x142abbc90
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatBehaviorFlowControl {

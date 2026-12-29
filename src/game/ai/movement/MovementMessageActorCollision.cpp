@@ -96,14 +96,12 @@ uint32_t MovementMessageActorCollision_GetClassType()
 }   // namespace ns_MovementMessageActorCollision_GetClassType
 
 // @f4 0x140f3b240
-namespace ns_MovementMessageActorCollision_Write {
 class MovementMessageActorCollision;
 
 // src: RTTI (slot 3 of MovementMessageActorCollision's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void MovementMessageActorCollision_Write(MovementMessageActorCollision* object)
 {
 }
-}   // namespace ns_MovementMessageActorCollision_Write
 
 // @f4 0x140f3b250
 namespace ns_MovementMessageActorCollision_Read {
@@ -862,7 +860,6 @@ bool Holder::BSTFactoryManager_RegisterFactory_MovementMessage(Arg* first, Arg* 
 }   // namespace ns_BSTFactoryManager_RegisterFactory_MovementMessage
 
 // @f4 0x140f3ba80
-namespace ns_BSTScatterTableBase_Rehash_MovementMessage {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision_2(void* table, void* entries, uint32_t hash, void* entry);
 
@@ -899,7 +896,6 @@ void BSTScatterTableBase_Rehash_MovementMessage(void* self)
         } while (n != 0);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_MovementMessage
 
 // @f4 0x140f3bb40
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision_2 {

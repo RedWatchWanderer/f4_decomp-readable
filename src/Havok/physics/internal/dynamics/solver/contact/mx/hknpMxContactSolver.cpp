@@ -21,7 +21,6 @@
 #include "shared/hknpDeactivationState.h"
 
 // @f4 0x1417a9120
-namespace ns_hkMath_quadReciprocal_hknpMxContactSolver {
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_hknpMxContactSolver(const __m128* values)
 {
@@ -29,10 +28,8 @@ __m128 hkMath_quadReciprocal_hknpMxContactSolver(const __m128* values)
     const __m128 product = _mm_mul_ps(*values, estimate);
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
-}   // namespace ns_hkMath_quadReciprocal_hknpMxContactSolver
 
 // @f4 0x1417a9140
-namespace ns_hkMath_quadReciprocalSquareRoot_hknpMxContactSolver {
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hknpMxContactSolver(const Vector4* vector)
 {
@@ -41,7 +38,6 @@ __m128 hkMath_quadReciprocalSquareRoot_hknpMxContactSolver(const Vector4* vector
     const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_hknpMxContactSolver
 
 // @f4 0x1417a9170
 namespace ns_hkMath_prefetch128_hknpMxContactSolver {
@@ -59,7 +55,6 @@ namespace hkMath
 }   // namespace ns_hkMath_prefetch128_hknpMxContactSolver
 
 // @f4 0x1417a9180
-namespace ns_hkMath_quadFabs_hknpMxContactSolver {
 // src: PC_PDB_2019 0x1417a9180
 
 __m128 hkMath_quadFabs_hknpMxContactSolver(void* self)
@@ -68,7 +63,6 @@ __m128 hkMath_quadFabs_hknpMxContactSolver(void* self)
     v = _mm_srli_epi32(_mm_slli_epi32(v, 1), 1);
     return _mm_castsi128_ps(v);
 }
-}   // namespace ns_hkMath_quadFabs_hknpMxContactSolver
 
 // @f4 0x1417a91a0
 namespace ns_hkHalf8Util_unpackSecond {
@@ -94,7 +88,6 @@ void hkHalf8Util::unpackSecond(const hkHalf16* packedHalf8, hkVector4f& v1) {
 }   // namespace ns_hkHalf8Util_unpackSecond
 
 // @f4 0x1417a91c0
-namespace ns_hkHalf8Util_unpackInterleaved_hknpMxContactSolver {
 
 // addr: 0x141997c40
 // src: reasoned from instruction sequence matching
@@ -105,10 +98,8 @@ void hkHalf8Util_unpackInterleaved_hknpMxContactSolver(const hkIntVector& v, hkV
     lo.m_quad = _mm_castsi128_ps(t0);
     hi.m_quad = _mm_castsi128_ps(t1);
 }
-}   // namespace ns_hkHalf8Util_unpackInterleaved_hknpMxContactSolver
 
 // @f4 0x1417a91f0
-namespace ns_hkHalf8Util_unpackFirstInterleaved_hknpMxContactSolver {
 void hkHalf8Util_unpackFirstInterleaved_hknpMxContactSolver(const __m128i* src, __m128i* dst)
 {
     __m128i value = _mm_load_si128(src);
@@ -116,7 +107,6 @@ void hkHalf8Util_unpackFirstInterleaved_hknpMxContactSolver(const __m128i* src, 
     value = _mm_slli_epi32(value, 16);
     _mm_store_ps((float*)dst, _mm_castsi128_ps(value));
 }
-}   // namespace ns_hkHalf8Util_unpackFirstInterleaved_hknpMxContactSolver
 
 // @f4 0x1417a9210
 namespace ns_hkHalf8Util_unpackSecondInterleaved_hknpMxContactSolver {
@@ -135,7 +125,6 @@ namespace hkHalf8Util
 }   // namespace ns_hkHalf8Util_unpackSecondInterleaved_hknpMxContactSolver
 
 // @f4 0x1417a9230
-namespace ns_hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateInverseDirectionH_hknpMxContactSolver {
 // hkMxVectorUtil::hkMxVectorfUtil_Implementation::rotateInverseDirectionH
 // Rotates the three directions of vIn by the inverse of the rotation part
 // of the 4x3 matrix, storing the three results in vOut.
@@ -195,7 +184,6 @@ void hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateInverseDirectionH_hknpM
         vOut.setVector<2>(out);
     }
 }
-}   // namespace ns_hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateInverseDirectionH_hknpMxContactSolver
 
 // @f4 0x1417aad20
 namespace ns_hknpMxContactSolver_createInjectors {
@@ -260,7 +248,6 @@ void hknpMxContactSolver_destroyInjectors(void* context, LocalObject* buffer, in
 }   // namespace ns_hknpMxContactSolver_destroyInjectors
 
 // @f4 0x1417aade0
-namespace ns_hknpMxContactSolver_bindInjectors {
 void hknpMxContactSolver_bindInjectors(uint64_t self,int64_t injectors,uint64_t *writers,int numInjectors)
 {
   int64_t value1;
@@ -281,7 +268,6 @@ void hknpMxContactSolver_bindInjectors(uint64_t self,int64_t injectors,uint64_t 
   }
   return;
 }
-}   // namespace ns_hknpMxContactSolver_bindInjectors
 
 // @f4 0x1417aae20
 namespace ns_hknpMxContactSolver_flushInjectors {
@@ -1218,7 +1204,6 @@ void hknpMxContactSolver_allocateTemps_Impl_allocateTemps(LocalC* apThis, Writer
 
 // @f4 0x1417b0170
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hknpCalculateCorrectedDistances_hknpMxContactSolver {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ?
 // unit:   -Zi -W4 -WX -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -YuPhysics/Internal/hknpInternal.h -Gd -TP
@@ -1279,11 +1264,9 @@ void hknpCalculateCorrectedDistances(const hkVector4f& velocities, const hkVecto
     distanceOffset.setMin(distanceOffset, negEps);
     prevFrameRhs = dist;
 }
-}   // namespace ns_hknpCalculateCorrectedDistances_hknpMxContactSolver
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1417b02f0
-namespace ns_hknpContactSolverSetup_setRhsSubLastVelocity_4_1_hknpMxContactSolver {
 // src: PC_PDB_2019 0x1417b02f0
 
 // Q14: hknpContactSolverSetup_setRhsSubLastVelocity<4,1>; that name belongs to its twin 0x14191f8f0 (one name, one address).
@@ -1325,7 +1308,6 @@ void hknpContactSolverSetup_setRhsSubLastVelocity_4_1(
     c.horizontalAdd<3>(sc);
     updatedRhs.setAdd(sc, rhs);
 }
-}   // namespace ns_hknpContactSolverSetup_setRhsSubLastVelocity_4_1_hknpMxContactSolver
 
 // @f4 0x1417b0da0
 namespace ns_hknpContactSolverFunctions_calcFrictionImpulse3_hknpMxContactSolver {

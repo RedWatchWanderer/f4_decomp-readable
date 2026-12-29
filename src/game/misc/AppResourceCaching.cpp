@@ -2233,12 +2233,10 @@ void BSTScatterTableKernel_NoOpFunctor_AppResourceCaching_HPol()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_AppResourceCaching_HPol
 
 // @f4 0x140d0fa80
-namespace ns_BSTScatterTableKernel_NoOpFunctor_ID_AppResourceCaching {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_ID_AppResourceCaching()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ID_AppResourceCaching
 
 // @f4 0x140d0fa90
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSResource_ID {

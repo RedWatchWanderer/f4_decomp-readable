@@ -4164,11 +4164,9 @@ SettingT<INISettingCollection> bBackgroundPathing("bBackgroundPathing:Pathfindin
 }   // namespace ns_init_bBackgroundPathing
 
 // @f4 0x142b38de0
-namespace ns_init_bDisableUnloadedPathsSC {
 // src: PC_PDB_2019 0x142b38de0: bDisableUnloadedPathsSC. One definition, two functions: its dynamic initializer 0x142b38de0 and its atexit
 // destructor 0x142c020e0.
 SettingT<INISettingCollection> bDisableUnloadedPathsSC("bDisableUnloadedPaths:Pathfinding", false);
-}   // namespace ns_init_bDisableUnloadedPathsSC
 
 // @f4 0x142b38f10
 namespace ns_init_iMaxQueuedPathingRequests {
@@ -4178,11 +4176,9 @@ SettingT<INISettingCollection> iMaxQueuedPathingRequests("iMaxQueuedPathingReque
 }   // namespace ns_init_iMaxQueuedPathingRequests
 
 // @f4 0x142c020a0
-namespace ns_atexit_bBackgroundPathing {
 // src: PC_PDB_2019 0x142b38d80: bBackgroundPathing. One definition, two functions: its dynamic initializer 0x142b38d80 and its atexit
 // destructor 0x142c020a0.
 SettingT<INISettingCollection> bBackgroundPathing("bBackgroundPathing:Pathfinding", true);
-}   // namespace ns_atexit_bBackgroundPathing
 
 // @f4 0x142c020e0
 namespace ns_atexit_bDisableUnloadedPathsSC {
@@ -4192,11 +4188,9 @@ SettingT<INISettingCollection> bDisableUnloadedPathsSC("bDisableUnloadedPaths:Pa
 }   // namespace ns_atexit_bDisableUnloadedPathsSC
 
 // @f4 0x142c02120
-namespace ns_atexit_fPathManagerDebugInfoWindowSC {
 // src: PC_PDB_2019 0x142b38e60: fPathManagerDebugInfoWindowSC. One definition, two functions: its dynamic initializer 0x142b38e60 and its atexit
 // destructor 0x142c02120.
 SettingT<INISettingCollection> fPathManagerDebugInfoWindowSC("fPathManagerDebugInfoWindow:Pathfinding", 1.0f);
-}   // namespace ns_atexit_fPathManagerDebugInfoWindowSC
 
 // @f4 0x142c02160
 namespace ns_atexit_iMaxQueuedPathingRequests {

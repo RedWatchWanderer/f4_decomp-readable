@@ -13,17 +13,14 @@
 #include "shared/ValueBuffer.h"
 
 // @f4 0x141e19e00
-namespace ns_hkaNpRagdollPenetrationDetector_Setup_ctor {
 TwoPointers* hkaNpRagdollPenetrationDetector_Setup_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;
     ptr->second = nullptr;
     return ptr;
 }
-}   // namespace ns_hkaNpRagdollPenetrationDetector_Setup_ctor
 
 // @f4 0x141e19e20
-namespace ns_hkaNpRagdollPenetrationDetector_BonePenetration_ctor {
 // Initialises the record: the 32-bit header to 0x10000 and the two vectors at +0x10 and +0x20 to zero; returns it.
 char* hkaNpRagdollPenetrationDetector_BonePenetration_ctor(char* record)
 {
@@ -33,15 +30,12 @@ char* hkaNpRagdollPenetrationDetector_BonePenetration_ctor(char* record)
     *reinterpret_cast<__m128*>(record + 0x20) = zero;
     return record;
 }
-}   // namespace ns_hkaNpRagdollPenetrationDetector_BonePenetration_ctor
 
 // @f4 0x141e19e40
-namespace ns_hkaNpRagdollPenetrationDetector_BonePenetration_dtor {
 // Does nothing (an empty override or callback).
 void hkaNpRagdollPenetrationDetector_BonePenetration_dtor()
 {
 }
-}   // namespace ns_hkaNpRagdollPenetrationDetector_BonePenetration_dtor
 
 // @f4 0x141e1a200
 namespace ns_hkaNpRagdollPenetrationDetector_resetBoneStates {
@@ -91,7 +85,6 @@ void hkArrayUtil_constructWithCopy_BonePenetration(Rotation* slot, int count, co
 }   // namespace ns_hkArrayUtil_constructWithCopy_BonePenetration
 
 // @f4 0x141e1a270
-namespace ns_hkArrayUtil_constructWithCopy_BonePenetrationStatus {
 // Copies one source value into a run of destination slots.  src: reasoned name
 void hkArrayUtil_constructWithCopy_BonePenetrationStatus(uint32_t* puiDst, int32_t iCount, const uint32_t* puiSrc)
 {
@@ -106,31 +99,24 @@ void hkArrayUtil_constructWithCopy_BonePenetrationStatus(uint32_t* puiDst, int32
         } while (--iLeft != 0);
     }
 }
-}   // namespace ns_hkArrayUtil_constructWithCopy_BonePenetrationStatus
 
 // @f4 0x141e1a290
-namespace ns_hkArrayUtil_destruct_hkaNpRagdollPenetrationDetector {
 // Does nothing (an empty override or callback).
 void hkArrayUtil_destruct_hkaNpRagdollPenetrationDetector()
 {
 }
-}   // namespace ns_hkArrayUtil_destruct_hkaNpRagdollPenetrationDetector
 
 // @f4 0x141e1a2a0
-namespace ns_hkAddByteOffsetConst_hkaNpRagdollPenetrationDetector_BonePenetration {
 void* hkAddByteOffsetConst_hkaNpRagdollPenetrationDetector_BonePenetration(void* self, long long off)
 {
     return (char*)self + off;
 }
-}   // namespace ns_hkAddByteOffsetConst_hkaNpRagdollPenetrationDetector_BonePenetration
 
 // @f4 0x141e1a2b0
-namespace ns_hkAddByteOffsetConst {
 void* hkAddByteOffsetConst_hkaNpRagdollPenetrationDetector_BonePenetrationStatus(void* self, long long off)
 {
     return (char*)self + off;
 }
-}   // namespace ns_hkAddByteOffsetConst
 
 // @f4 0x141e1a2c0
 namespace ns_hkArray_ctor_hkaNpRagdollPenetrationDetector {

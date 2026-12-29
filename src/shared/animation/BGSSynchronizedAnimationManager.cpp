@@ -6245,7 +6245,6 @@ void* ClipTimeVisitor_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_ClipTimeVisitor_scalar_deleting_dtor
 
 // @f4 0x140818610
-namespace ns_ISynchronizedAnimationSingleton_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -6271,7 +6270,6 @@ void* ISynchronizedAnimationSingleton_scalar_deleting_dtor(PolymorphicObject* ob
 
     return object;
 }
-}   // namespace ns_ISynchronizedAnimationSingleton_scalar_deleting_dtor
 
 // @f4 0x140818660
 namespace ns_SyncData_scalar_deleting_dtor {
@@ -10341,7 +10339,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSynchronizedAnimatio
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSynchronizedAnimationManager
 
 // @f4 0x142a6c760
-namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSSynchronizedAnimationManager {
 extern float DEG_15_BGSSynchronizedAnimationManager;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSSynchronizedAnimationManager;
 
@@ -10349,7 +10346,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 {
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSSynchronizedAnimationManager = DEG_15_BGSSynchronizedAnimationManager;
 }
-}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSSynchronizedAnimationManager
 
 // @f4 0x142a6c7f0
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSSynchronizedAnimationManager {

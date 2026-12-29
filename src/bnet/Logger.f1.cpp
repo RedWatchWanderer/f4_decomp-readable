@@ -89,7 +89,6 @@ void bnet_Logger_Log_wchar_t(int level, int severity, char const* text, void* ar
 }   // namespace ns_bnet_Logger_Log_wchar_t
 
 // @f4 0x1425a7ad0
-namespace ns_bnet_Logger_sLog {
 // bnet_Logger_sLog: 101 bytes.
 // src: reasoned
 
@@ -105,10 +104,8 @@ void bnet_Logger_sLog(int a1, int a2, const wchar_t* a3)
     bnet_impl_StringUtil_WCharToChar(buffer, 2048, a3, 2048);
     bnet_Logger_s_logFct(a1, a2, buffer);
 }
-}   // namespace ns_bnet_Logger_sLog
 
 // @f4 0x1425a7c70
-namespace ns_bnet_Logger_vLog {
 // src: REASONED
 
 // The two helpers below build a line of text: the first sizes/fills the leading part of the buffer, the
@@ -135,7 +132,6 @@ void bnet_Logger_vLog(int first, int second, const void* source, size_t used, co
 
     bnet_Logger_s_logFct(first, second, buffer);
 }
-}   // namespace ns_bnet_Logger_vLog
 
 // @f4 0x1425a7d40
 namespace ns_bnet_Logger_vLog_wchar_t {

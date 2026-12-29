@@ -35,7 +35,6 @@ HandleSlot* Scaleform_ConstructAlt_Ptr(HandleSlot* destination, HandleSlot* sour
 }   // namespace ns_Scaleform_ConstructAlt_Ptr
 
 // @f4 0x142477960
-namespace ns_Scaleform_DestructArray_Ptr {
 void Scaleform_RefCountImpl_Release(void* object);
 
 void Scaleform_DestructArray(void** items, uint64_t count)
@@ -51,10 +50,8 @@ void Scaleform_DestructArray(void** items, uint64_t count)
         --count;
     } while (count != 0);
 }
-}   // namespace ns_Scaleform_DestructArray_Ptr
 
 // @f4 0x1424779b0
-namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_ctor_Render_TextPrimitiveBundle {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_ctor_Render_TextPrimitiveBundle(ObjectSlot* destination, ObjectSlot* source)
@@ -65,7 +62,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_ctor_Render_TextPr
     destination->object = source->object;
     return destination;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_ctor_Render_TextPrimitiveBundle
 
 // @f4 0x1424779f0
 namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_ctor_Render_TextPrimitiveBundle_2 {
@@ -411,7 +407,6 @@ void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_67_operator_new(uint6
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_67_operator_new
 
 // @f4 0x142477d00
-namespace ns_Scaleform_Ptr_Scaleform_Render_MaskPrimitive_operator_assign_Render_TextPrimitiveBundle {
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
 uint64_t Scaleform_Ptr_Scaleform_Render_MaskPrimitive_operator_assign_Render_TextPrimitiveBundle(uint64_t self, uint64_t src)
@@ -425,10 +420,8 @@ uint64_t Scaleform_Ptr_Scaleform_Render_MaskPrimitive_operator_assign_Render_Tex
     *reinterpret_cast<uint64_t*>(self) = src;
     return self;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_MaskPrimitive_operator_assign_Render_TextPrimitiveBundle
 
 // @f4 0x142477dc0
-namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_scalar_deleting_dtor {
 uint64_t operator_delete_BGSAIWorldLocation(uint64_t);
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
@@ -443,7 +436,6 @@ uint64_t Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_scalar_deleting_dtor(
     }
     return arg1;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_scalar_deleting_dtor
 
 // @f4 0x142477e00
 namespace ns_Scaleform_Render_SKI_TextPrimitive_scalar_deleting_dtor {
@@ -466,7 +458,6 @@ UnkObject *Scaleform_Render_SKI_TextPrimitive_scalar_deleting_dtor(UnkObject *ob
 }   // namespace ns_Scaleform_Render_SKI_TextPrimitive_scalar_deleting_dtor
 
 // @f4 0x142477e30
-namespace ns_Scaleform_Render_TextLayerPrimitive_scalar_deleting_dtor {
 extern void* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Render_Primitive_dtor(void* pPrimitive);
@@ -483,7 +474,6 @@ void* Scaleform_Render_TextLayerPrimitive_scalar_deleting_dtor(void* pTextLayerP
     }
     return pTextLayerPrimitive;
 }
-}   // namespace ns_Scaleform_Render_TextLayerPrimitive_scalar_deleting_dtor
 
 // @f4 0x142477e80
 namespace ns_Scaleform_Render_TextPrimitiveBundle_scalar_deleting_dtor {
@@ -696,7 +686,6 @@ void Scaleform_Render_ArrayReserveLH_Mov_Clear(InlineRefHandle* container)
 }   // namespace ns_Scaleform_Render_ArrayReserveLH_Mov_Clear
 
 // @f4 0x142477fe0
-namespace ns_Scaleform_Ptr_Scaleform_Render_MaskPrimitive_Clear {
 void Scaleform_RefCountImpl_Release(void* object);
 
 void Scaleform_Ptr_Scaleform_Render_MaskPrimitive_Clear(ObjectSlot* slot)
@@ -706,7 +695,6 @@ void Scaleform_Ptr_Scaleform_Render_MaskPrimitive_Clear(ObjectSlot* slot)
         Scaleform_RefCountImpl_Release(object);
     slot->object = 0;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_MaskPrimitive_Clear
 
 // @f4 0x142478010
 namespace ns_Scaleform_Render_TextPrimitiveBundle_Draw {
@@ -985,15 +973,12 @@ void Scaleform_Render_TextEmitBuffer_EndEmitting(Obj* self) { self->m_value = 0;
 }   // namespace ns_Scaleform_Render_TextEmitBuffer_EndEmitting
 
 // @f4 0x142478220
-namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetAllocSize {
 void* Scaleform_Render_ArrayReserveLH_Mov_GetAllocSize(void* p)
 {
     return (void*)(((size_t)p + 3) & ~((size_t)3));
 }
-}   // namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetAllocSize
 
 // @f4 0x142478230
-namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_Ptr {
 uint64_t Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_Ptr(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
@@ -1003,7 +988,6 @@ uint64_t Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_Ptr(uint64_t self)
     }
     return self + 0x8;
 }
-}   // namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_Ptr
 
 // @f4 0x142478240
 namespace ns_Scaleform_Render_TextMeshProvider_GetBundle {
@@ -1033,12 +1017,10 @@ void* PointerHolder::Scaleform_Render_RQEmitBuffer_GetItem() const
 }   // namespace ns_Scaleform_Render_RQEmitBuffer_GetItem
 
 // @f4 0x142478260
-namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetSize_Ptr {
 __int64 Scaleform_Render_ArrayReserveLH_Mov_GetSize_Ptr(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetSize_Ptr
 
 // @f4 0x142478270
 namespace ns_Scaleform_Render_ArrayReserveLH_Mov_InsertAt {
@@ -1061,7 +1043,6 @@ bool Scaleform_Render_ArrayReserveLH_Mov_InsertAt(void* a, void* b, void** value
 }   // namespace ns_Scaleform_Render_ArrayReserveLH_Mov_InsertAt
 
 // @f4 0x1424782c0
-namespace ns_Scaleform_Render_TextPrimitiveBundle_InsertEntry {
 void Scaleform_Render_Bundle_InsertEntry();
 
 void Scaleform_Render_TextPrimitiveBundle_InsertEntry(void)
@@ -1069,7 +1050,6 @@ void Scaleform_Render_TextPrimitiveBundle_InsertEntry(void)
     Scaleform_Render_Bundle_InsertEntry();
     return;
 }
-}   // namespace ns_Scaleform_Render_TextPrimitiveBundle_InsertEntry
 
 // @f4 0x1424782d0
 namespace ns_Scaleform_Render_TextMeshProvider_Pin {
@@ -1189,7 +1169,6 @@ void TextLayerPrimitive::PinEntryBatches()
 }   // namespace ns_Scaleform_Render_TextLayerPrimitive_PinEntryBatches
 
 // @f4 0x142478330
-namespace ns_Scaleform_Render_TextPrimitiveBundle_Prepare {
 extern uint64_t Scaleform_Render_TextPrepareBuffer_ProcessPrimitive(uint64_t, uint64_t);
 extern void Scaleform_Render_TextPrimitiveBundle_startPrimitive(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -1206,7 +1185,6 @@ uint64_t Scaleform_Render_TextPrimitiveBundle_Prepare(int64_t self,int64_t item,
   processPrimitive = Scaleform_Render_TextPrepareBuffer_ProcessPrimitive((uint64_t)(qp + 0x48), (uint64_t)(waitForCache));
   return processPrimitive;
 }
-}   // namespace ns_Scaleform_Render_TextPrimitiveBundle_Prepare
 
 // @f4 0x142478380
 namespace ns_Scaleform_Render_TextPrepareBuffer_ProcessPrimitive {
@@ -2543,7 +2521,6 @@ void* png_malloc_warn(Object* apArg1, void* apArg2)
 }   // namespace ns_png_malloc_warn
 
 // @f4 0x142b380b0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_TextPrimitiveBundle {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -2554,10 +2531,8 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_TextPrimitiveBundle
 
 // @f4 0x142b380f0
-namespace ns_init_Scaleform_Render_SKI_TextPrimitive_Instance3D {
 void atexit_Scaleform_Render_SKI_TextPrimitive_Instance3D();
 void atexit_atonexit(void (*cleanup)());
 
@@ -2566,10 +2541,8 @@ void init_Scaleform_Render_SKI_TextPrimitive_Instance3D()
 {
     atexit_atonexit(atexit_Scaleform_Render_SKI_TextPrimitive_Instance3D);
 }
-}   // namespace ns_init_Scaleform_Render_SKI_TextPrimitive_Instance3D
 
 // @f4 0x142b38100
-namespace ns_init_Scaleform_Render_SKI_TextPrimitive_Instance {
 void atexit_Scaleform_Render_SKI_TextPrimitive_Instance();
 void atexit_atonexit(void (*cleanup)());
 
@@ -2578,10 +2551,8 @@ void init_Scaleform_Render_SKI_TextPrimitive_Instance()
 {
     atexit_atonexit(atexit_Scaleform_Render_SKI_TextPrimitive_Instance);
 }
-}   // namespace ns_init_Scaleform_Render_SKI_TextPrimitive_Instance
 
 // @f4 0x142c01c20
-namespace ns_atexit_Scaleform_Render_SKI_TextPrimitive_Instance3D {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
@@ -2591,10 +2562,8 @@ void atexit_Scaleform_Render_SKI_TextPrimitive_Instance3D()
 {
     Scaleform_Render_SKI_TextPrimitive_Instance3D = &Scaleform_Render_SortKeyInterface_vftable;
 }
-}   // namespace ns_atexit_Scaleform_Render_SKI_TextPrimitive_Instance3D
 
 // @f4 0x142c01c30
-namespace ns_atexit_Scaleform_Render_SKI_TextPrimitive_Instance {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
@@ -2604,4 +2573,3 @@ void atexit_Scaleform_Render_SKI_TextPrimitive_Instance()
 {
     Scaleform_Render_SKI_TextPrimitive_Instance = &Scaleform_Render_SortKeyInterface_vftable;
 }
-}   // namespace ns_atexit_Scaleform_Render_SKI_TextPrimitive_Instance

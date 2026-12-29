@@ -3,45 +3,35 @@
 #include <cstdint>
 
 // @f4 0x141de8ca0
-namespace ns_hkSimplePropertyValue_staticClass {
 extern unsigned char hkSimplePropertyValueClass[];
 
 void* hkSimplePropertyValue_staticClass()
 {
     return hkSimplePropertyValueClass;
 }
-}   // namespace ns_hkSimplePropertyValue_staticClass
 
 // @f4 0x141de8cb0
-namespace ns_hkSimpleProperty_staticClass {
 extern unsigned char hkSimplePropertyClass[];
 
 void* hkSimpleProperty_staticClass()
 {
     return hkSimplePropertyClass;
 }
-}   // namespace ns_hkSimpleProperty_staticClass
 
 // @f4 0x141de8cc0
-namespace ns_finishLoadedObjecthkSimpleProperty {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkSimpleProperty() {
 }
-}   // namespace ns_finishLoadedObjecthkSimpleProperty
 
 // @f4 0x141de8cd0
-namespace ns_cleanupLoadedObjecthkSimpleProperty {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkSimpleProperty() {
 }
-}   // namespace ns_cleanupLoadedObjecthkSimpleProperty
 
 // @f4 0x141de8ce0
-namespace ns_cleanupLoadedObjecthkSimplePropertyValue {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkSimplePropertyValue() {
 }
-}   // namespace ns_cleanupLoadedObjecthkSimplePropertyValue
 
 // @f4 0x141de8cf0
 namespace ns_hkSimpleProperty_ctor {
@@ -83,7 +73,6 @@ void * hkSimpleProperty::operator new(unsigned __int64, void * arg1)
 }   // namespace ns_hkSimpleProperty_operator_new
 
 // @f4 0x142b00b00
-namespace ns_init_hkSimplePropertyClass {
 extern unsigned char hkSimplePropertyClass_Members[];
 extern unsigned char hkSimplePropertyClass[];
 
@@ -93,10 +82,8 @@ void init_hkSimplePropertyClass()
 {
     hkClass_ctor(hkSimplePropertyClass, "hkSimpleProperty", 0, 16, 0, 0, 0, 0, hkSimplePropertyClass_Members, 3, 0, 0, 0, 2);
 }
-}   // namespace ns_init_hkSimplePropertyClass
 
 // @f4 0x142b00b70
-namespace ns_init_hkSimplePropertyValueClass {
 extern unsigned char hkSimplePropertyValueClass_Members[];
 extern unsigned char hkSimplePropertyValueClass[];
 
@@ -106,4 +93,3 @@ void init_hkSimplePropertyValueClass()
 {
     hkClass_ctor(hkSimplePropertyValueClass, "hkSimplePropertyValue", 0, 8, 0, 0, 0, 0, hkSimplePropertyValueClass_Members, 1, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkSimplePropertyValueClass

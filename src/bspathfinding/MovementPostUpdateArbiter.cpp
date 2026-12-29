@@ -721,7 +721,6 @@ void MovementPostUpdateArbiter::GetPredictedLocation(NiPoint3 &arRetLocation) co
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
 // @f4 0x142539c30
-namespace ns_MovementPostUpdateArbiter_StoreLastRequestedDelta {
 // src: REASONED copies three fields and sets the accompanying marker.
 void CopyThreeDwordsAndSetMarkerAt7C(uint8_t* fields, const uint32_t* source) {
     *reinterpret_cast<uint32_t*>(fields + 112) = source[0];
@@ -729,7 +728,6 @@ void CopyThreeDwordsAndSetMarkerAt7C(uint8_t* fields, const uint32_t* source) {
     *reinterpret_cast<uint32_t*>(fields + 120) = source[2];
     fields[124] = 1;
 }
-}   // namespace ns_MovementPostUpdateArbiter_StoreLastRequestedDelta
 
 // @f4 0x142539c50
 namespace ns_AutoRegisterCreator_ctor_MovementPostUpdateArbiter {
@@ -1273,7 +1271,6 @@ void BSTDerivedCreator_MovementPostUpdateArbiter_MovementArbiter_Destroy(void*, 
 #pragma pop_macro("MovementArbiter_DESTRUCTOR_DECLARED")
 
 // @f4 0x142b3c8c0
-namespace ns_init_IMovementDeltaStore_TypeString {
 class BSFixedString;
 
 extern BSFixedString IMovementDeltaStore_TypeString;
@@ -1287,7 +1284,6 @@ void InitializeIMovementDeltaStoreFixedString()
     BSFixedString_ctor_char(&IMovementDeltaStore_TypeString, "IMovementDeltaStore");
     atexit_atonexit(atexit_IMovementDeltaStore_TypeString);
 }
-}   // namespace ns_init_IMovementDeltaStore_TypeString
 
 // @f4 0x142b3c8f0
 namespace ns_init_IMovementQueryDeltas_TypeString {
@@ -1372,14 +1368,12 @@ void atexit_IMovementDeltaStore_TypeString() { BSFixedString_dtor(&IMovementDelt
 }   // namespace ns_atexit_IMovementDeltaStore_TypeString
 
 // @f4 0x142c03260
-namespace ns_atexit_IMovementQueryDeltas_TypeString {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char IMovementQueryDeltas_TypeString;
 void BSFixedString_dtor(void *object);
 
 void atexit_IMovementQueryDeltas_TypeString() { BSFixedString_dtor(&IMovementQueryDeltas_TypeString); }
-}   // namespace ns_atexit_IMovementQueryDeltas_TypeString
 
 // @f4 0x142c03270
 namespace ns_atexit_autoRegisterMovementPostUpdateArbiter {

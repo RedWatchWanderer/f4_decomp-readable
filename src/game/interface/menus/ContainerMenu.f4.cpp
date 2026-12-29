@@ -5260,8 +5260,6 @@ SettingT<INISettingCollection> uConfirmContainerTakeAllMinimumItems("uConfirmCon
 }   // namespace ns_init_uConfirmContainerTakeAllMinimumItems
 
 // @f4 0x142bf1040
-namespace ns_atexit_uConfirmContainerTakeAllMinimumItems {
 // src: PC_PDB_2019 0x142ac7b10: uConfirmContainerTakeAllMinimumItems. One definition, two functions: its dynamic initializer 0x142ac7b10 and its atexit
 // destructor 0x142bf1040.
 SettingT<INISettingCollection> uConfirmContainerTakeAllMinimumItems("uConfirmContainerTakeAllMinimumItems:Interface", 11u);
-}   // namespace ns_atexit_uConfirmContainerTakeAllMinimumItems

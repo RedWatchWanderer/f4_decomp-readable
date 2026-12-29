@@ -11,7 +11,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x142355a60
-namespace ns_generate_hash_secret_salt {
 extern "C" int64_t _time64(int64_t* timer);
 extern "C" void srand(uint32_t seed);
 extern "C" int rand();
@@ -24,10 +23,8 @@ int generate_hash_secret_salt()
     srand(seed);
     return rand();
 }
-}   // namespace ns_generate_hash_secret_salt
 
 // @f4 0x142355ad0
-namespace ns_destroyBindings {
 // Frees each element of an XML parser node list through the owner's callbacks.
 // Nodes are 0x28 bytes: next pointer at +0x08, payload pointer at +0x20.
 // The owner holds the release callback at +0x28.
@@ -49,7 +46,6 @@ void FreeXmlNodeList(__int64* a1, __int64* a2)  // src: reasoned
         node = link;
     } while (link != nullptr);
 }
-}   // namespace ns_destroyBindings
 
 // @f4 0x142355b70
 namespace ns_XML_SetUserData {
@@ -234,14 +230,12 @@ void XML_SetCdataSectionHandler(Object* apThis, unsigned __int64 auiArg1, unsign
 }   // namespace ns_XML_SetCdataSectionHandler
 
 // @f4 0x142355c30
-namespace ns_XML_SetStartCdataSectionHandler {
 // mov qword ptr [rcx + 0x90], rdx. // src: reasoned name
 
 void XML_SetStartCdataSectionHandler(void* self, void* a2, void* a3, void* a4)
 {
     *(void**)((char*)self + 0x90) = a2;
 }
-}   // namespace ns_XML_SetStartCdataSectionHandler
 
 // @f4 0x142355c40
 namespace ns_XML_SetEndCdataSectionHandler {
@@ -535,7 +529,6 @@ void XML_SetXmlDeclHandler(Obj* self, void* v) { self->m_value = v; }
 }   // namespace ns_XML_SetXmlDeclHandler
 
 // @f4 0x142355d90
-namespace ns_XML_SetParamEntityParsing {
 uint32_t XML_SetParamEntityParsing(uint64_t arg1, uint64_t arg2)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x380);
@@ -548,10 +541,8 @@ uint32_t XML_SetParamEntityParsing(uint64_t arg1, uint64_t arg2)
     }
     return 0;
 }
-}   // namespace ns_XML_SetParamEntityParsing
 
 // @f4 0x142355db0
-namespace ns_XML_SetHashSalt {
 uint32_t XML_SetHashSalt(uint64_t arg1, uint64_t arg2)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x380);
@@ -564,7 +555,6 @@ uint32_t XML_SetHashSalt(uint64_t arg1, uint64_t arg2)
     }
     return 0;
 }
-}   // namespace ns_XML_SetHashSalt
 
 // @f4 0x142355f70
 namespace ns_XML_StopParser {
@@ -690,7 +680,6 @@ extern "C" int64_t XML_GetCurrentByteCount(TargetStruct* self)
 }   // namespace ns_XML_GetCurrentByteCount
 
 // @f4 0x142356040
-namespace ns_XML_GetInputContext {
 uint64_t XML_GetInputContext(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x228);
@@ -710,10 +699,8 @@ uint64_t XML_GetInputContext(uint64_t arg1, uint64_t arg2, uint64_t arg3)
     }
     return static_cast<uint64_t>(0);
 }
-}   // namespace ns_XML_GetInputContext
 
 // @f4 0x1423562b0
-namespace ns_externalEntityContentProcessor {
 char storeRawNames(int64_t);
 int doContent(int64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, bool);
 
@@ -728,7 +715,6 @@ int externalEntityContentProcessor(int64_t a1,uint64_t a2,uint64_t a3,uint64_t a
     }
     return w_v2.v;
 }
-}   // namespace ns_externalEntityContentProcessor
 
 // @f4 0x1423568a0
 namespace ns_errorProcessor {
@@ -742,7 +728,6 @@ int errorProcessor(Obj* self) { return self->m_value; }
 }   // namespace ns_errorProcessor
 
 // @f4 0x1423568b0
-namespace ns_normalizeLines {
 // normalizeLines: normalizes CRLF and lone CR line endings to LF in place.
 void normalizeLines(char* text)
 {
@@ -768,10 +753,8 @@ void normalizeLines(char* text)
     } while (*read);
     *write = '\0';
 }
-}   // namespace ns_normalizeLines
 
 // @f4 0x142356b80
-namespace ns_keyeq {
 bool keyeq(const char* left, const char* right)
 {
     while (*left == *right)
@@ -783,7 +766,6 @@ bool keyeq(const char* left, const char* right)
     }
     return false;
 }
-}   // namespace ns_keyeq
 
 // @f4 0x142356f30
 namespace ns_hashTableDestroy {
@@ -1071,7 +1053,6 @@ void *poolAppend(WalkOwner *owner, Walker *walker, void *cursor, void *wanted)
 }   // namespace ns_poolAppend
 
 // @f4 0x1423583c0
-namespace ns_poolCopyString {
 uint64_t poolGrow(uint64_t);
 
 uint64_t poolCopyString(int64_t argument1,char *argument2)
@@ -1096,7 +1077,6 @@ uint64_t poolCopyString(int64_t argument1,char *argument2)
   *(uint64_t *)(argument1 + 0x20) = *(uint64_t *)(argument1 + 0x18);
   return value1;
 }
-}   // namespace ns_poolCopyString
 
 // @f4 0x142358430
 namespace ns_poolCopyStringN {
@@ -1301,7 +1281,6 @@ extern "C" int XML_SetBase(Cls* self, void* arg)
 }   // namespace ns_XML_SetBase
 
 // @f4 0x142359d30
-namespace ns_startParsing {
 extern "C" int generate_hash_secret_salt(void* self);
 extern "C" bool setContext(void* self, const char* name);
 
@@ -1316,7 +1295,6 @@ extern "C" bool startParsing(void* self)
     }
     return true;
 }
-}   // namespace ns_startParsing
 
 // @f4 0x14235a8e0
 namespace ns_externalEntityInitProcessor2 {
@@ -1397,7 +1375,6 @@ extern "C" void externalEntityInitProcessor(Cls* self, void* a, void* b, void* c
 }   // namespace ns_externalEntityInitProcessor
 
 // @f4 0x14235c0c0
-namespace ns_contentProcessor {
 char storeRawNames(int64_t);
 int doContent(int64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, bool);
 
@@ -1412,7 +1389,6 @@ int contentProcessor(int64_t a1,uint64_t a2,uint64_t a3,uint64_t a4)
     }
     return w_v2.v;
 }
-}   // namespace ns_contentProcessor
 
 // @f4 0x14235da10
 namespace ns_prologProcessor {
@@ -2381,24 +2357,20 @@ void externalParEntInitProcessor(Object* object, void* arg2, void* arg3, void* a
 }   // namespace ns_externalParEntInitProcessor
 
 // @f4 0x14235e750
-namespace ns_XML_ParserCreate_MM {
 void parserCreate(void*, void*, void*, int);
 
 void XML_ParserCreate_MM(void* apArg1, void* apArg2, void* apArg3)
 {
     parserCreate(apArg1, apArg2, apArg3, 0);
 }
-}   // namespace ns_XML_ParserCreate_MM
 
 // @f4 0x14235e760
-namespace ns_XML_ParserCreate {
 void XML_ParserCreate_MM(void*, int, int);
 
 void XML_ParserCreate(void* apArg1)
 {
     XML_ParserCreate_MM(apArg1, 0, 0);
 }
-}   // namespace ns_XML_ParserCreate
 
 // @f4 0x14235e770
 namespace ns_XML_ParserCreateNS {

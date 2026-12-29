@@ -980,7 +980,6 @@ bool BSTempEffectGeometryDecal_lambda_b932c568_operator_call(void*, void** handl
 }   // namespace ns_BSTempEffectGeometryDecal_lambda_b932c568_operator_call
 
 // @f4 0x140733850
-namespace ns_BSTempEffectGeometryDecal_lambda_b932c568_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -991,7 +990,6 @@ bool BSTempEffectGeometryDecal_lambda_b932c568_helper_func_cdecl(void* const& it
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_BSTempEffectGeometryDecal_lambda_b932c568_helper_func_cdecl
 
 // @f4 0x1407338c0
 namespace ns_BSLoadGameAVObject_BSTriShape_BSTempEffectGeometryDecal {
@@ -1410,7 +1408,6 @@ void* ConcreteTempEffectFactory_scalar_deleting_dtor_BSTempEffectGeometryDecal(O
 }   // namespace ns_ConcreteTempEffectFactory_scalar_deleting_dtor_BSTempEffectGeometryDecal
 
 // @f4 0x140733e80
-namespace ns_BSTempEffectGeometryDecal_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTempEffectGeometryDecal_dtor(void*, int);
@@ -1430,7 +1427,6 @@ void* BSTempEffectGeometryDecal_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSTempEffectGeometryDecal_scalar_deleting_dtor
 
 // @f4 0x140733ee0
 namespace ns_ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_Create {
@@ -1657,7 +1653,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectGeom
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectGeometryDecal
 
 // @f4 0x142a63f50
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectGeometryDecal {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectGeometryDecal();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1666,7 +1661,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectGeometryDe
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectGeometryDecal);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectGeometryDecal
 
 // @f4 0x142a63f60
 namespace ns_init_BSTempEffectGeometryDecal_ms_RTTI {
@@ -1745,13 +1739,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectGe
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectGeometryDecal
 
 // @f4 0x142bbd420
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectGeometryDecal {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectGeometryDecal()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectGeometryDecal
 
 // @f4 0x142bbd470
 namespace ns_atexit_sSkinnedDecalTempEffectFactory {

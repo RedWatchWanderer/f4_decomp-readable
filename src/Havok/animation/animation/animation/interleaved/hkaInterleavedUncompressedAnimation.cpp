@@ -479,26 +479,21 @@ void hkaInterleavedUncompressedAnimation::transformTrack(int track, const hkQsTr
 #pragma pop_macro("g_vectorfConstants")
 
 // @f4 0x141fa1c70
-namespace ns_hkaInterleavedUncompressedAnimation_getSizeInBytes {
 int64_t hkaInterleavedUncompressedAnimation_getSizeInBytes(int64_t self)
 {
   return ((uint64_t)*(uint32_t *)&((fields::hkaInterleavedUncompressedAnimation *)self)->m_floats_m_size + (uint64_t)*(uint32_t *)&((fields::hkaInterleavedUncompressedAnimation *)self)->m_transforms_m_size * 0xc) * 4 +
          0x58;
 }
-}   // namespace ns_hkaInterleavedUncompressedAnimation_getSizeInBytes
 
 // @f4 0x141fa1c90
-namespace ns_hkaInterleavedUncompressedAnimation_getNumOriginalFrames {
 // src: PC_PDB_2019 0x141fa1c90
 int hkaInterleavedUncompressedAnimation_getNumOriginalFrames(void* self) {
     int divisor = ((fields::hkaInterleavedUncompressedAnimation *)self)->m_numberOfTransformTracks;
     if (divisor) return ((fields::hkaInterleavedUncompressedAnimation *)self)->m_transforms_m_size / divisor;
     return ((fields::hkaInterleavedUncompressedAnimation *)self)->m_floats_m_size / ((fields::hkaInterleavedUncompressedAnimation *)self)->m_numberOfFloatTracks;
 }
-}   // namespace ns_hkaInterleavedUncompressedAnimation_getNumOriginalFrames
 
 // @f4 0x141fa1cb0
-namespace ns_hkaInterleavedUncompressedAnimation_getNumDataChunks {
 int hkaInterleavedUncompressedAnimation_getNumDataChunks(int64_t self)
 {
   int index;
@@ -512,7 +507,6 @@ int hkaInterleavedUncompressedAnimation_getNumDataChunks(int64_t self)
   }
   return index;
 }
-}   // namespace ns_hkaInterleavedUncompressedAnimation_getNumDataChunks
 
 // @f4 0x141fa1ce0
 namespace ns_hkaInterleavedUncompressedAnimation_getDataChunks {
@@ -578,10 +572,8 @@ void hkaInterleavedUncompressedAnimation::getDataChunks(unsigned int frame, floa
 }   // namespace ns_hkaInterleavedUncompressedAnimation_getDataChunks
 
 // @f4 0x141fa1d60
-namespace ns_hkaInterleavedUncompressedAnimation_getMaxSizeOfCombinedDataChunks {
 int hkaInterleavedUncompressedAnimation_getMaxSizeOfCombinedDataChunks(int64_t self)
 {
   return (((fields::hkaInterleavedUncompressedAnimation *)self)->m_numberOfFloatTracks * 8 + 0x1fU & 0xfffffff0) + (((fields::hkaInterleavedUncompressedAnimation *)self)->m_numberOfTransformTracks + 1) * 0x60
   ;
 }
-}   // namespace ns_hkaInterleavedUncompressedAnimation_getMaxSizeOfCombinedDataChunks

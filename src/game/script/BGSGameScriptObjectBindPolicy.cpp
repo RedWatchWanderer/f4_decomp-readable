@@ -5920,7 +5920,6 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_d261d8e3_dtor(void* object)
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d261d8e3_dtor
 
 // @f4 0x141323d90
-namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_9ca7a24b_dtor {
 void BSFixedString_dtor(void* object);
 void BSScript_ICachedErrorMessage_dtor(void* object);
 
@@ -5929,7 +5928,6 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_9ca7a24b_dtor(void* object)
     BSFixedString_dtor(static_cast<unsigned char*>(object) + 0x10);
     BSScript_ICachedErrorMessage_dtor(object);
 }
-}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_9ca7a24b_dtor
 
 // @f4 0x141323db0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_033381a3_dtor {
@@ -8313,12 +8311,10 @@ void* BSScript_BoundScript_QType(UnkObject* self) {
 }   // namespace ns_BSScript_BoundScript_QType
 
 // @f4 0x141325ce0
-namespace ns_BSScript_BoundScript_SimpleValue_QType {
 unsigned short BSScript_BoundScript_SimpleValue_QType(const unsigned short* value)
 {
     return *value;
 }
-}   // namespace ns_BSScript_BoundScript_SimpleValue_QType
 
 // @f4 0x141325cf0
 namespace ns_BSScript_TypeTraits_QTypeInfo_Struct {

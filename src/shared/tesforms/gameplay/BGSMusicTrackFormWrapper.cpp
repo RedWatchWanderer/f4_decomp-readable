@@ -48,7 +48,6 @@ BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper() : TESForm(), BSIMusicTrack(
 }   // namespace ns_BGSMusicTrackFormWrapper_ctor
 
 // @f4 0x1404ba6e0
-namespace ns_BGSMusicTrackFormWrapper_dtor {
 extern "C" void* BGSMusicTrackFormWrapper_vftable_TESForm;
 extern "C" void* BGSMusicTrackFormWrapper_vftable_BSIMusicTrack;
 extern "C" void* BSIMusicTrack_vftable;
@@ -64,7 +63,6 @@ extern "C" void BGSMusicTrackFormWrapper_dtor(void* self)
     *reinterpret_cast<void**>(p + 0x20) = &BSIMusicTrack_vftable;
     TESForm_dtor(self);
 }
-}   // namespace ns_BGSMusicTrackFormWrapper_dtor
 
 // @f4 0x1404ba730
 namespace ns_BGSMusicTrackFormWrapper_Load {
@@ -1029,7 +1027,6 @@ extern "C" void* BGSMusicTrackFormWrapper_scalar_deleting_dtor(BGSMusicTrackForm
 }   // namespace ns_BGSMusicTrackFormWrapper_scalar_deleting_dtor
 
 // @f4 0x1404baef0
-namespace ns_BSTCreateFactoryManager_unsigned_int_BSIMusicTrack_8_Create {
 class BSFixedString;
 class FactoryManager;
 
@@ -1045,7 +1042,6 @@ void* CreateByName(const BSFixedString& name)
         result = creator->Create();
     return result;
 }
-}   // namespace ns_BSTCreateFactoryManager_unsigned_int_BSIMusicTrack_8_Create
 
 // @f4 0x1404bafb0
 namespace ns_BSTCreateFactoryManager_unsigned_int_BSIMusicTrack_8_Destroy {
@@ -1243,7 +1239,6 @@ void* ScatterTableFindValue(Owner* table, const uint32_t& key)
 }   // namespace ns_BSTFactoryManager_GetFactory_BSIMusicTrack
 
 // @f4 0x1404bb1a0
-namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -1252,7 +1247,6 @@ ENUM_FORM_ID GetBGSMusicTrackFormWrapperFactoryFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x78);
 }
-}   // namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_GetFormID
 
 // @f4 0x1404bb1b0
 namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_GetFormName {
@@ -1267,7 +1261,6 @@ void* ConcreteFormFactory_BGSMusicTrackFormWrapper_120_GetFormName(UnkObject* se
 }   // namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_GetFormName
 
 // @f4 0x1404bb1c0
-namespace ns_ConcreteObjectFormFactory_GetObjectCategory_BGSMusicTrackFormWrapper {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -1276,7 +1269,6 @@ OBJECT_CATEGORY_TYPE GetBGSMusicTrackFormWrapperFactoryObjectCategory(const IFor
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
 }
-}   // namespace ns_ConcreteObjectFormFactory_GetObjectCategory_BGSMusicTrackFormWrapper
 
 // @f4 0x1404bb1d0
 namespace ns_ConcreteObjectFormFactory_GetObjectName_BGSMusicTrackFormWrapper {
@@ -1291,7 +1283,6 @@ void* ConcreteObjectFormFactory_GetObjectName_BGSMusicTrackFormWrapper(UnkObject
 }   // namespace ns_ConcreteObjectFormFactory_GetObjectName_BGSMusicTrackFormWrapper
 
 // @f4 0x1404bb1e0
-namespace ns_ConcreteObjectFormFactory_GetObjectType_BGSMusicTrackFormWrapper {
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -1300,7 +1291,6 @@ OBJECT_TYPE GetBGSMusicTrackFormWrapperFactoryObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x4d);
 }
-}   // namespace ns_ConcreteObjectFormFactory_GetObjectType_BGSMusicTrackFormWrapper
 
 // @f4 0x1404bb1f0
 namespace ns_BSIMusicTrack_GetTrackType {
@@ -1324,7 +1314,6 @@ void BSIMusicTrack_GetTrackType(__int64 self)
 }   // namespace ns_BSIMusicTrack_GetTrackType
 
 // @f4 0x1404bb200
-namespace ns_BSTScatterTableKernel_HashToEntry_BSIMusicTrack {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSIMusicTrack(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -1335,10 +1324,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSIMusicTrack(void* rcx, u
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSIMusicTrack
 
 // @f4 0x1429d0630
-namespace ns_init_sMusicTrackFactory {
 // Form-factory registration for BGSMusicTrackFormWrapper (form id 0x78).
 // src: RTTI (ConcreteObjectFormFactory<BGSMusicTrackFormWrapper,...> vtable in the image).
 
@@ -1356,7 +1343,6 @@ void init_sMusicTrackFactory()
     sMusicTrackFactory = (void*)&ConcreteObjectFormFactory_BGSMusicTrackFormWrapper_120_77_8_vftable;
     return atexit_atonexit((void*)&atexit_sMusicTrackFactory);
 }
-}   // namespace ns_init_sMusicTrackFactory
 
 // @f4 0x142b6be20
 namespace ns_atexit_sMusicTrackFactory {

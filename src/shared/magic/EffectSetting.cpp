@@ -3636,7 +3636,6 @@ float FUN_140071B80(SB80* self)
 }   // namespace ns_EffectSetting_GetTaperWeight
 
 // @f4 0x140071ba0
-namespace ns_BGSExplosion_GetType {
 class EffectSetting;
 
 uint32_t BGSExplosion_GetType(const EffectSetting* setting)
@@ -3644,7 +3643,6 @@ uint32_t BGSExplosion_GetType(const EffectSetting* setting)
     uint32_t flags = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x134);
     return (flags >> 7) & 1;
 }
-}   // namespace ns_BGSExplosion_GetType
 
 // @f4 0x140071bb0
 namespace ns_EffectSetting_IsAssociatedActorValueUsed {
@@ -3889,10 +3887,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetti
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetting
 
 // @f4 0x142b53090
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSetting {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSetting()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSetting

@@ -68,7 +68,6 @@ void PathingRequestFlyTakeOff_CopyTo(void)
 }   // namespace ns_PathingRequestFlyTakeOff_CopyTo
 
 // @f4 0x140796140
-namespace ns_PathingRequestFlyTakeOff_GetType {
 extern int icrc_PathingRequestFlyTakeOff;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -80,7 +79,6 @@ int PathingRequestFlyTakeOff_GetType()
     }
     return icrc_PathingRequestFlyTakeOff;
 }
-}   // namespace ns_PathingRequestFlyTakeOff_GetType
 
 // @f4 0x140796180
 namespace ns_PathingRequestFlyTakeOff_GetClassType {
@@ -494,7 +492,6 @@ void BSTDerivedCreator_PathingRequestFlyTakeOff_BSPathingRequest_Destroy(void*, 
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x142a66410
-namespace ns_init_autoRegisterPathingRequestFlyTakeOff {
 extern int icrc_PathingRequestFlyTakeOff;
 extern unsigned char autoRegisterPathingRequestFlyTakeOff[];
 void AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyTakeOff(void*, int);
@@ -511,7 +508,6 @@ void init_autoRegisterPathingRequestFlyTakeOff()
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyTakeOff(autoRegisterPathingRequestFlyTakeOff, icrc_PathingRequestFlyTakeOff);
     atexit_atonexit(atexit_autoRegisterPathingRequestFlyTakeOff);
 }
-}   // namespace ns_init_autoRegisterPathingRequestFlyTakeOff
 
 // @f4 0x142bbe580
 namespace ns_atexit_autoRegisterPathingRequestFlyTakeOff {

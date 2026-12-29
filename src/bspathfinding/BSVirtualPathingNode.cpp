@@ -9,7 +9,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x1424fb4c0
-namespace ns_BSVirtualPathingNode_ctor {
 void BSPathingLocation_ctor(void* object);
 
 // Runs BSPathingLocation_ctor on the object, then clears its pointer at +0x30 and its flags byte at +0x2B; returns the object.
@@ -20,7 +19,6 @@ char* BSVirtualPathingNode_ctor(char* object)
     object[0x2B] = 0;
     return object;
 }
-}   // namespace ns_BSVirtualPathingNode_ctor
 
 // @f4 0x1424fb4f0
 namespace ns_BSVirtualPathingNode_dtor {
@@ -68,7 +66,6 @@ char* BSVirtualPathingNode_ctor_2(char* object, const char* source)
 }   // namespace ns_BSVirtualPathingNode_ctor_2
 
 // @f4 0x1424fb570
-namespace ns_BSVirtualPathingNode_ctor_BSPathingLocation {
 extern "C" void BSPathingLocation_ctor_2(void* self);
 extern "C" bool BSPathingLocation_ResolveNavMeshInfo(void* self);
 
@@ -85,7 +82,6 @@ extern "C" void* BSVirtualPathingNode_ctor_BSPathingLocation(void* self)
     p[0x2b] = value;
     return self;
 }
-}   // namespace ns_BSVirtualPathingNode_ctor_BSPathingLocation
 
 // @f4 0x1424fb5c0
 namespace ns_BSVirtualPathingNode_ctor_BSNavmeshInfo {
@@ -291,7 +287,6 @@ Entry* BSVirtualPathingNode_ctor_NiPoint3_BSNavmeshInfo(Entry* self, const Vec3*
 }   // namespace ns_BSVirtualPathingNode_ctor_NiPoint3_BSNavmeshInfo
 
 // @f4 0x1424fb800
-namespace ns_BSVirtualPathingNode_ctor_uchar {
 void BSPathingLocation_ctor_2(void* object, const void* source);
 
 // Copies the common part from the source with BSPathingLocation_ctor_2, clears the pointer at +0x30 and stores the flags byte at
@@ -303,10 +298,8 @@ char* BSVirtualPathingNode_ctor_uchar(char* object, const void* source, char fla
     object[0x2B] = flags;
     return object;
 }
-}   // namespace ns_BSVirtualPathingNode_ctor_uchar
 
 // @f4 0x1424fb840
-namespace ns_BSVirtualPathingNode_Read {
 void BSPathingLocation_Read(void* object, void* target);
 void BSTPathingFactoryManager_Read_MovementMessage(void* target, void* member);
 
@@ -316,7 +309,6 @@ void BSVirtualPathingNode_Read(char* object, void* target)
     BSPathingLocation_Read(object, target);
     BSTPathingFactoryManager_Read_MovementMessage(target, object + 0x30);
 }
-}   // namespace ns_BSVirtualPathingNode_Read
 
 // @f4 0x1424fb880
 namespace ns_BSVirtualPathingNode_Write {
@@ -429,7 +421,6 @@ Object2* BSVirtualPathingNode_Copy(Object* apArg1)
 }   // namespace ns_BSVirtualPathingNode_Copy
 
 // @f4 0x1424fb990
-namespace ns_BSVirtualPathingNode_SetLocation {
 void BSPathingLocation_operator_assign(void* object);
 bool BSPathingLocation_ResolveNavMeshInfo(void* object);
 
@@ -444,10 +435,8 @@ void BSVirtualPathingNode_SetLocation(char* object)
     }
     object[0x2B] = flags;
 }
-}   // namespace ns_BSVirtualPathingNode_SetLocation
 
 // @f4 0x1424fb9d0
-namespace ns_BSVirtualPathingNode_UpdateNode {
 bool BSPathingLocation_ResolveNavMeshInfo(void* object);
 
 // Sets bit 0 of the byte at +0x2B once BSPathingLocation_ResolveNavMeshInfo answers true for the object; skips the test when it is set.
@@ -457,7 +446,6 @@ void BSVirtualPathingNode_UpdateNode(char* object)
         object[0x2B] |= 1;
     }
 }
-}   // namespace ns_BSVirtualPathingNode_UpdateNode
 
 // @f4 0x1424fba00
 namespace ns_BSVirtualPathingNode_IsVirtualTeleportDoorNode {

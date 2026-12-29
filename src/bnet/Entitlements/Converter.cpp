@@ -483,14 +483,12 @@ void bnet_Entitlements_Converter_ConvertEntitlement(const JsonNode* json, Entitl
 }   // namespace ns_bnet_Entitlements_Converter_ConvertEntitlement
 
 // @f4 0x1426cb8f0
-namespace ns_bnet_Entitlements_Converter_ConvertFranchise {
 void bnet_Entitlements_Converter_ConvertData(void* object, void* data, const char* fieldName, void* source, void* context);
 
 void bnet_Entitlements_Converter_ConvertFranchise(void* object, void* data, void* source, void* context)
 {
     bnet_Entitlements_Converter_ConvertData(object, data, "franchiseID", source, context);
 }
-}   // namespace ns_bnet_Entitlements_Converter_ConvertFranchise
 
 // @f4 0x1426cbdd0
 namespace ns_bnet_Entitlements_Converter_ConvertMapping {
@@ -523,7 +521,6 @@ uint64_t bnet_Entitlements_Converter_ConvertMapping(uint64_t arg1, uint64_t arg2
 }   // namespace ns_bnet_Entitlements_Converter_ConvertMapping
 
 // @f4 0x1426cbe70
-namespace ns_bnet_Entitlements_Converter_ConvertProduct {
 extern char str_productID[];
 void bnet_Entitlements_Converter_ConvertData(unsigned __int64, unsigned __int64, void*, unsigned __int64, unsigned __int64);
 
@@ -531,7 +528,6 @@ void bnet_Entitlements_Converter_ConvertProduct(unsigned __int64 auiArg0, unsign
 {
 	bnet_Entitlements_Converter_ConvertData(auiArg0, auiArg1, str_productID, auiArg2, auiArg3);
 }
-}   // namespace ns_bnet_Entitlements_Converter_ConvertProduct
 
 // @f4 0x1426cbe90
 namespace ns_bnet_Entitlements_Converter_ConvertPublisher {

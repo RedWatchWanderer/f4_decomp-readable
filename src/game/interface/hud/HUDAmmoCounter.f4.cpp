@@ -1551,8 +1551,6 @@ SettingT<INISettingCollection> uAmmoCounterFadeTimeMS("uAmmoCounterFadeTimeMS:In
 }   // namespace ns_init_uAmmoCounterFadeTimeMS
 
 // @f4 0x142bc80b0
-namespace ns_atexit_uAmmoCounterFadeTimeMS {
 // src: PC_PDB_2019 0x142a78560: uAmmoCounterFadeTimeMS. One definition, two functions: its dynamic initializer 0x142a78560 and its atexit
 // destructor 0x142bc80b0.
 SettingT<INISettingCollection> uAmmoCounterFadeTimeMS("uAmmoCounterFadeTimeMS:Interface", 10000u);
-}   // namespace ns_atexit_uAmmoCounterFadeTimeMS

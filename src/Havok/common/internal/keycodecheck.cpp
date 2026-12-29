@@ -177,14 +177,12 @@ extern "C" void hknpCheckKeycode()
 }   // namespace ns_hknpCheckKeycode
 
 // @f4 0x1417c2b00
-namespace ns_findChar_hknpInternal {
 const char* findChar_hknpInternal(const char* text, char value)
 {
     while (text != NULL && *text != 0 && *text != value)
         ++text;
     return text;
 }
-}   // namespace ns_findChar_hknpInternal
 
 // @f4 0x1417c2b20
 namespace ns_getExpiryValueFromStr_hknpInternal {
@@ -218,7 +216,6 @@ __int64 getExpiryValueFromStr(const char* s)
 }   // namespace ns_getExpiryValueFromStr_hknpInternal
 
 // @f4 0x142034e10
-namespace ns_hkaProcessFlyingColors {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-2 (kylechoidev)
 
 // src: PC_PDB_2019 0x142034e10
@@ -377,7 +374,6 @@ extern "C" int hkaProcessFlyingColors(hkBool& flyingColors) {
     flyingColors = true;
     return result;
 }
-}   // namespace ns_hkaProcessFlyingColors
 
 // @f4 0x142035240
 namespace ns_hkaCheckKeycode {
@@ -387,12 +383,10 @@ void hkaCheckKeycode_hkaProcessFlyingColors() {
 }   // namespace ns_hkaCheckKeycode
 
 // @f4 0x142035250
-namespace ns_findChar_hkaProcessFlyingColors {
 char* findChar_hkaProcessFlyingColors(char* text, char stop) {
     while (text && *text && *text != stop) ++text;
     return text;
 }
-}   // namespace ns_findChar_hkaProcessFlyingColors
 
 // @f4 0x142035270
 namespace ns_getExpiryValueFromStr_hkaProcessFlyingColors {

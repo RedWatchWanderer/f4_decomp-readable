@@ -72,7 +72,6 @@ void endianSwap(Object* x, void* size)
 }   // namespace ns_hkbInternal_hks_endianSwap
 
 // @f4 0x141a1e0e0
-namespace ns_hkbInternal_hks_endianSwap_int {
 extern void hkbInternal_hks_endianSwap(uint64_t, uint64_t);
 
 uint32_t hkbInternal_hks_endianSwap_int(uint32_t x)
@@ -81,10 +80,8 @@ uint32_t hkbInternal_hks_endianSwap_int(uint32_t x)
   hkbInternal_hks_endianSwap((uint64_t)(&x), (uint64_t)(4));
   return x;
 }
-}   // namespace ns_hkbInternal_hks_endianSwap_int
 
 // @f4 0x141a1e110
-namespace ns_hkbInternal_hks_endianSwap_unsigned_int64 {
 extern void hkbInternal_hks_endianSwap(uint64_t, uint64_t);
 
 uint64_t hkbInternal_hks_endianSwap_unsigned_int64(uint64_t x)
@@ -93,10 +90,8 @@ uint64_t hkbInternal_hks_endianSwap_unsigned_int64(uint64_t x)
   hkbInternal_hks_endianSwap((uint64_t)(&x), (uint64_t)(8));
   return x;
 }
-}   // namespace ns_hkbInternal_hks_endianSwap_unsigned_int64
 
 // @f4 0x141a1e140
-namespace ns_hkbInternal_hks_endianSwap_float {
 void hkbInternal_hks_endianSwap(void* out, int type);
 
 float hkbInternal_hks_endianSwap_float(float value)
@@ -104,10 +99,8 @@ float hkbInternal_hks_endianSwap_float(float value)
     hkbInternal_hks_endianSwap(&value, 4);
     return value;
 }
-}   // namespace ns_hkbInternal_hks_endianSwap_float
 
 // @f4 0x141a1e170
-namespace ns_hkbInternal_hks_HeapAssertions_run {
 // src: PC_PDB_2019 0x141a1e170 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t hkbInternal_hks_Visitor_vftable[];
@@ -143,7 +136,6 @@ void hkbInternal_hks_HeapAssertions_run(uint8_t* self)
         v0 = (uint64_t)0;
     }
 }
-}   // namespace ns_hkbInternal_hks_HeapAssertions_run
 
 // @f4 0x141a1e200
 namespace ns_hkbInternal_hks_HeapAssertions_ctor {
@@ -1343,7 +1335,6 @@ fail:
 }   // namespace ns_hkbInternal_hks_TrivialHash_getToken
 
 // @f4 0x141a1eac0
-namespace ns_hkbInternal_hks_TrivialHash_hashString {
 uint32_t hkbInternal_hks_TrivialHash_hashString(const uint8_t* data, uint64_t length)
 {
     uint32_t eax = 0x3be7d3e7;
@@ -1371,7 +1362,6 @@ uint32_t hkbInternal_hks_TrivialHash_hashString(const uint8_t* data, uint64_t le
     uint32_t result = (uint32_t)(dividend - product);
     return result;
 }
-}   // namespace ns_hkbInternal_hks_TrivialHash_hashString
 
 // @f4 0x141a1eb40
 namespace ns_hkbInternal_hks_TrivialHash_tokenHashmapInit {

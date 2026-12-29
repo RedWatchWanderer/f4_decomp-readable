@@ -47,7 +47,6 @@ void Record::NiBSplineBasisData_LoadBinary(File* file)
 }   // namespace ns_NiBSplineBasisData_LoadBinary
 
 // @f4 0x141c34d80
-namespace ns_NiBSplineBasisData_LinkObject {
 void NiObject_LinkObject();
 
 void NiBSplineBasisData_LinkObject(void)
@@ -55,10 +54,8 @@ void NiBSplineBasisData_LinkObject(void)
     NiObject_LinkObject();
     return;
 }
-}   // namespace ns_NiBSplineBasisData_LinkObject
 
 // @f4 0x141c34d90
-namespace ns_NiBSplineBasisData_RegisterStreamables {
 void NiObject_RegisterStreamables();
 
 void NiBSplineBasisData_RegisterStreamables(void)
@@ -66,7 +63,6 @@ void NiBSplineBasisData_RegisterStreamables(void)
     NiObject_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiBSplineBasisData_RegisterStreamables
 
 // @f4 0x141c34da0
 namespace ns_NiBSplineBasisData_SaveBinary {
@@ -364,17 +360,14 @@ Object* NiBSplineBasisData_ctor(Object* apThis)
 }   // namespace ns_NiBSplineBasisData_ctor
 
 // @f4 0x141c35110
-namespace ns_NiBSplineBasisData_GetDegree3Basis {
 // lea rax, [rcx + 0x10]. // src: reasoned name
 
 void* NiBSplineBasisData_GetDegree3Basis(void* self)
 {
     return (char*)self + 0x10;
 }
-}   // namespace ns_NiBSplineBasisData_GetDegree3Basis
 
 // @f4 0x141c35120
-namespace ns_CreateNS_NiBSplineBasisData_Create {
 void NiBSplineBasisData_CreateObject();
 
 void CreateNS_NiBSplineBasisData_Create(void)
@@ -382,10 +375,8 @@ void CreateNS_NiBSplineBasisData_Create(void)
     NiBSplineBasisData_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiBSplineBasisData_Create
 
 // @f4 0x141c35130
-namespace ns_NiBSplineBasis_float_3_ctor {
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields14And1CAnd0And18(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 20) = 0xbf800000;
@@ -394,18 +385,14 @@ uint8_t* InitializeFields14And1CAnd0And18(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 24) = 0;
     return fields;
 }
-}   // namespace ns_NiBSplineBasis_float_3_ctor
 
 // @f4 0x141c35150
-namespace ns_NiBSplineBasis_float_3_dtor {
 // Does nothing (an empty override or callback).
 void NiBSplineBasis_float_3_dtor()
 {
 }
-}   // namespace ns_NiBSplineBasis_float_3_dtor
 
 // @f4 0x141c35160
-namespace ns_NiBSplineBasisData_scalar_deleting_dtor {
 extern volatile long NiRefObject_ms_uiObjects;
 extern const void* const NiRefObject_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -425,7 +412,6 @@ void* DeleteNiBSplineBasisData(void* object, uint32_t flags) {
     }
     return object;
 }
-}   // namespace ns_NiBSplineBasisData_scalar_deleting_dtor
 
 // @f4 0x141c351c0
 namespace ns_NiBSplineBasisData_GetRTTI {
@@ -445,12 +431,10 @@ const NiRTTI* NiBSplineBasisData::GetRTTI() const
 }   // namespace ns_NiBSplineBasisData_GetRTTI
 
 // @f4 0x141c351d0
-namespace ns_NiBSplineBasis_float_3_IsEqual {
 // src: REASONED compares the two referenced 32-bit values.
 bool MatchReferencedDwords(const uint32_t* left, const uint32_t* right) {
     return *left == *right;
 }
-}   // namespace ns_NiBSplineBasis_float_3_IsEqual
 
 // @f4 0x141c351e0
 namespace ns_NiBSplineBasis_float_3_LoadBinary {

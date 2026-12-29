@@ -2154,7 +2154,6 @@ void LightingProperty::BSSkin_Instance_AllocBoneData() {
 }   // namespace ns_BSSkin_Instance_AllocBoneData
 
 // @f4 0x141bb3e50
-namespace ns_BSSkin_RegisterLoaders {
 void BSSkin_BoneData_CreateObject();
 void BSSkin_Instance_CreateObject();
 void NiStream_RegisterLoader(const char*, void (*)());
@@ -2164,7 +2163,6 @@ void BSSkin_RegisterLoaders()
     NiStream_RegisterLoader("BSSkin::BoneData", BSSkin_BoneData_CreateObject);
     NiStream_RegisterLoader("BSSkin::Instance", BSSkin_Instance_CreateObject);
 }
-}   // namespace ns_BSSkin_RegisterLoaders
 
 // @f4 0x141bb3e90
 namespace ns_BSSkin_UnregisterLoaders {
@@ -3001,7 +2999,6 @@ void BSSkin_Instance_operator_delete(void* block)
 }   // namespace ns_BSSkin_Instance_operator_delete
 
 // @f4 0x141bb4c10
-namespace ns_NiPointer_BSSkin_BoneData_operator_assign_BSSkinInstance {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSSkin_BoneData_operator_assign_BSSkinInstance(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -3017,7 +3014,6 @@ OwnedRef** NiPointer_BSSkin_BoneData_operator_assign_BSSkinInstance(OwnedRef** d
     }
     return destination;
 }
-}   // namespace ns_NiPointer_BSSkin_BoneData_operator_assign_BSSkinInstance
 
 // @f4 0x141bb4c50
 namespace ns_NiPointer_BSSkin_BoneData_operator_assign_BSSkinInstance_2 {
@@ -3570,7 +3566,6 @@ extern "C" bool BSTArray_SetSize_BSSkin(bst_ss_141bb5230::Arr* self, uint32_t ne
 }   // namespace ns_BSTArray_SetSize_BSSkin
 
 // @f4 0x142aef190
-namespace ns_init_BSSkin_BoneData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSSkin_BoneData_ms_RTTI;
@@ -3582,7 +3577,6 @@ void init_BSSkin_BoneData_ms_RTTI()
 {
     NiRTTI_ctor(&BSSkin_BoneData_ms_RTTI, "BSSkin::BoneData", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_BSSkin_BoneData_ms_RTTI
 
 // @f4 0x142aef1b0
 namespace ns_init_BSSkin_Instance_ms_RTTI {

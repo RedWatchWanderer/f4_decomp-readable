@@ -6,7 +6,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x141dedbd0
-namespace ns_finishLoadedObjecthkbAlignBoneModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbAlignBoneModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -16,7 +15,6 @@ void finishLoadedObjecthkbAlignBoneModifier(void* apThis)
 	if (apThis)
 		hkbAlignBoneModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbAlignBoneModifier
 
 // @f4 0x141dedbf0
 namespace ns_cleanupLoadedObjecthkbAlignBoneModifier {
@@ -63,7 +61,6 @@ void* getVtablehkbAlignBoneModifier()
 }   // namespace ns_getVtablehkbAlignBoneModifier
 
 // @f4 0x142b03ab0
-namespace ns_init_hkbAlignBoneModifier_Members {
 extern uint64_t hkbAlignBoneModifierAlignModeABAMEnum;
 extern uint64_t hkbAlignBoneModifier_Members_0_m_enum;
 extern uint64_t hkbAlignBoneModifierAlignTargetModeEnum;
@@ -74,10 +71,8 @@ void init_hkbAlignBoneModifier_Members() {
     hkbAlignBoneModifier_Members_0_m_enum = hkbAlignBoneModifierAlignModeABAMEnum;
     hkbAlignBoneModifier_Members_1_m_enum = hkbAlignBoneModifierAlignTargetModeEnum;
 }
-}   // namespace ns_init_hkbAlignBoneModifier_Members
 
 // @f4 0x142b03ad0
-namespace ns_init_hkbAlignBoneModifierClass {
 extern unsigned char hkbAlignBoneModifierEnums[];
 extern unsigned char hkbAlignBoneModifier_Members[];
 extern unsigned char hkbModifierClass[];
@@ -89,10 +84,8 @@ void init_hkbAlignBoneModifierClass()
 {
     hkClass_ctor(hkbAlignBoneModifierClass, "hkbAlignBoneModifier", hkbModifierClass, 176, 0, 0, hkbAlignBoneModifierEnums, 2, hkbAlignBoneModifier_Members, 11, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbAlignBoneModifierClass
 
 // @f4 0x142b03b40
-namespace ns_init_hkbAlignBoneModifierTypeInfo {
 extern const void* hkbAlignBoneModifierTypeInfo;
 extern const void* hkbAlignBoneModifierTypeInfo_m_scopedName;
 extern void (*hkbAlignBoneModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -115,4 +108,3 @@ void init_hkbAlignBoneModifierTypeInfo()
 	hkbAlignBoneModifierTypeInfo_m_vtable = pResult;
 	hkbAlignBoneModifierTypeInfo_m_size = 0xb0;
 }
-}   // namespace ns_init_hkbAlignBoneModifierTypeInfo

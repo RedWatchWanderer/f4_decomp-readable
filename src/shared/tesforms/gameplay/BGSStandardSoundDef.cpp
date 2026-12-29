@@ -116,7 +116,6 @@ void BGSStandardSoundDef_dtor(Object* apArg1)
 }   // namespace ns_BGSStandardSoundDef_dtor
 
 // @f4 0x1404c1b70
-namespace ns_BGSStandardSoundDef_InitItem {
 extern uint8_t TESForm_RTTI_Type_Descriptor[];
 extern uint8_t BGSSoundOutput_RTTI_Type_Descriptor[];
 extern uint64_t TESForm_GetFormByNumericID(uint32_t);
@@ -145,7 +144,6 @@ void BGSStandardSoundDef_InitItem(int64_t self,int64_t apOwner)
   }
   return;
 }
-}   // namespace ns_BGSStandardSoundDef_InitItem
 
 // @f4 0x1404c1f00
 namespace ns_BGSStandardSoundDef_GetTypeS {
@@ -287,7 +285,6 @@ bool BGSStandardSoundDef_DoGetIsLoop(const ObjectState* state) {
 }   // namespace ns_BGSStandardSoundDef_DoGetIsLoop
 
 // @f4 0x1404c1fe0
-namespace ns_BGSStandardSoundDef_DoGetType {
 extern int uiStandardSoundDefKey;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -299,7 +296,6 @@ int BGSStandardSoundDef_DoGetType()
     }
     return uiStandardSoundDefKey;
 }
-}   // namespace ns_BGSStandardSoundDef_DoGetType
 
 // @f4 0x1404c2020
 namespace ns_BGSStandardSoundDef_DoAudibilityTest {
@@ -387,7 +383,6 @@ bool BGSStandardSoundDef_DoGetMultiResolves(const BGSStandardSoundDef*)
 }   // namespace ns_BGSStandardSoundDef_DoGetMultiResolves
 
 // @f4 0x1404c2450
-namespace ns_TestConditions {
 extern unsigned __int64 pPlayer_2;
 unsigned char TESCondition_IsTrue_TESObjectREFR(unsigned __int64, unsigned __int64, unsigned __int64);
 
@@ -403,7 +398,6 @@ unsigned char TestConditions(unsigned __int64 auiArg0)
 	}
 	return 1;
 }
-}   // namespace ns_TestConditions
 
 // @f4 0x1404c2500
 namespace ns_BGSStandardSoundDef_lambda_3489ad1b_operator_call {
@@ -422,7 +416,6 @@ bool BGSStandardSoundDef_lambda_3489ad1b_operator_call(const uint32_t& key, void
 }   // namespace ns_BGSStandardSoundDef_lambda_3489ad1b_operator_call
 
 // @f4 0x1404c2580
-namespace ns_BGSStandardSoundDef_lambda_a2b94432_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -435,7 +428,6 @@ bool BGSStandardSoundDef_lambda_a2b94432_operator_call(const uint32_t& key, void
     }
     return false;
 }
-}   // namespace ns_BGSStandardSoundDef_lambda_a2b94432_operator_call
 
 // @f4 0x1404c2610
 namespace ns_BGSStandardSoundDef_lambda_1d9efc76_operator_call {
@@ -450,7 +442,6 @@ bool BGSStandardSoundDef_lambda_1d9efc76_operator_call(void*, void* entry)
 }   // namespace ns_BGSStandardSoundDef_lambda_1d9efc76_operator_call
 
 // @f4 0x1404c2630
-namespace ns_BGSStandardSoundDef_lambda_1d9efc76_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -461,7 +452,6 @@ bool BGSStandardSoundDef_lambda_1d9efc76_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_BGSStandardSoundDef_lambda_1d9efc76_helper_func_cdecl
 
 // @f4 0x1404c2680
 namespace ns_BGSStandardSoundDef_lambda_38ec23ed_operator_call {
@@ -548,7 +538,6 @@ SoundCreator* AutoRegisterCreator_ctor_BGSStandardSoundDef(SoundCreator* creator
 }   // namespace ns_AutoRegisterCreator_ctor_BGSStandardSoundDef
 
 // @f4 0x1404c27b0
-namespace ns_AutoRegisterFactory_ctor_BGSStandardSoundDef {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSStandardSoundDef, BGSSoundDescriptor>, BSTCreateFactoryManager<unsigned int, BGSSoundDescriptor, 8>>
 extern const void* const AutoRegisterFactory_vftable_BGSStandardSoundDef;
 
@@ -564,7 +553,6 @@ const void** AutoRegisterFactory_BGSStandardSoundDef(const void** creator, const
     BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSAutoWeaponSoundDef_2(static_cast<char*>(BSTSingletonImplicit_QInstance_BGSSoundDescriptor()) + 8, key, &self);
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_BGSStandardSoundDef
 
 // @f4 0x1404c28e0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSStandardSoundDef {
@@ -735,7 +723,6 @@ void* BSISoundDescriptor_BSIPlaybackCharacteristics_scalar_deleting_dtor(Polymor
 }   // namespace ns_BSISoundDescriptor_BSIPlaybackCharacteristics_scalar_deleting_dtor
 
 // @f4 0x1404c2a80
-namespace ns_BGSStandardSoundDef_SoundPlaybackCharacteristics_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -761,7 +748,6 @@ void* BGSStandardSoundDef_SoundPlaybackCharacteristics_scalar_deleting_dtor(Poly
 
     return object;
 }
-}   // namespace ns_BGSStandardSoundDef_SoundPlaybackCharacteristics_scalar_deleting_dtor
 
 // @f4 0x1404c2ad0
 namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_Add_BGSStandardSoundDef {
@@ -1082,7 +1068,6 @@ unsigned int BGSStandardSoundDef_QSmallRumbleSend(const Record* record)
 }   // namespace ns_BGSStandardSoundDef_QSmallRumbleSend
 
 // @f4 0x1429d0940
-namespace ns_init_DEG_15_BGSStandardSoundDef {
 extern float DEG_1_BGSStandardSoundDef;
 extern float real_41700000;
 extern float DEG_15_BGSStandardSoundDef;
@@ -1091,7 +1076,6 @@ void init_DEG_15_BGSStandardSoundDef()
 {
 	DEG_15_BGSStandardSoundDef = real_41700000 * DEG_1_BGSStandardSoundDef;
 }
-}   // namespace ns_init_DEG_15_BGSStandardSoundDef
 
 // @f4 0x1429d0960
 namespace ns_init_DEG_1_BGSStandardSoundDef {
@@ -1105,7 +1089,6 @@ void init_DEG_1_BGSStandardSoundDef()
 }   // namespace ns_init_DEG_1_BGSStandardSoundDef
 
 // @f4 0x1429d0980
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSStandardSoundDef {
 extern unsigned char EmptyIdentifierSC_BGSStandardSoundDef[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1113,7 +1096,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSStandardSoundDef()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSStandardSoundDef, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSStandardSoundDef
 
 // @f4 0x1429d0990
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSStandardSoundDef {
@@ -1128,7 +1110,6 @@ float init_bhkConvert_fBS2HkScaleSC_BGSStandardSoundDef()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSStandardSoundDef
 
 // @f4 0x1429d09b0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSStandardSoundDef {
 extern float DEG_15_BGSStandardSoundDef;
 extern float fMaxAngleToConsiderForwardC_BGSStandardSoundDef;
 
@@ -1136,7 +1117,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSStandardSoundDef()
 {
     fMaxAngleToConsiderForwardC_BGSStandardSoundDef = DEG_15_BGSStandardSoundDef;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSStandardSoundDef
 
 // @f4 0x1429d09d0
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSStandardSoundDef {
@@ -1150,7 +1130,6 @@ void init_Movement_Constants_fSmallAngleS_BGSStandardSoundDef()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSStandardSoundDef
 
 // @f4 0x1429d09f0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSStandardSoundDef {
 extern float DEG_1_BGSStandardSoundDef;
 extern float fSmallAngleSpeedS_BGSStandardSoundDef;
 
@@ -1158,7 +1137,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSStandardSoundDef()
 {
     fSmallAngleSpeedS_BGSStandardSoundDef = DEG_1_BGSStandardSoundDef;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSStandardSoundDef
 
 // @f4 0x1429d0a10
 namespace ns_init_registerBGSSoundDescriptorStandard {
@@ -1221,7 +1199,6 @@ void init_bhkConvert_vBS2HkScaleSC_BGSStandardSoundDef()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSStandardSoundDef
 
 // @f4 0x1429d0b40
-namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSStandardSoundDef {
 extern "C" float fHk2BSScaleSC_BGSStandardSoundDef;
 extern "C" float vHk2BSScaleSC_BGSStandardSoundDef;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSStandardSoundDef;
@@ -1235,7 +1212,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSStandardSoundDef()
     vHk2BSScaleSC_m128_f32_1_BGSStandardSoundDef = v;
     vHk2BSScaleSC_m128_f32_2_BGSStandardSoundDef = v;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSStandardSoundDef
 
 // @f4 0x142b6bff0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStandardSoundDef {
@@ -1256,7 +1232,6 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStandardSoundDef
 
 // @f4 0x142b6c080
-namespace ns_atexit_registerBGSSoundDescriptorStandard {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_BGSSoundDescriptor_vftable;
@@ -1266,4 +1241,3 @@ void atexit_registerBGSSoundDescriptorStandard()
 {
     registerBGSSoundDescriptorStandard = &IBSTCreator_BGSSoundDescriptor_vftable;
 }
-}   // namespace ns_atexit_registerBGSSoundDescriptorStandard

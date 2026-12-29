@@ -23,7 +23,6 @@ const void* BGSProcedureRangeExecState::hclScratchBufferDefinition_staticClass()
 }   // namespace ns_hclScratchBufferDefinition_staticClass
 
 // @f4 0x141dffb40
-namespace ns_finishLoadedObjecthclScratchBufferDefinition {
 extern "C" void* hclBufferDefinition_vftable;
 extern "C" void* hclScratchBufferDefinition_vftable;
 extern "C" void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* self);
@@ -38,7 +37,6 @@ extern "C" void finishLoadedObjecthclScratchBufferDefinition(void* self)
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(p + 0x10);
     *reinterpret_cast<void**>(p) = &hclScratchBufferDefinition_vftable;
 }
-}   // namespace ns_finishLoadedObjecthclScratchBufferDefinition
 
 // @f4 0x141dffb80
 namespace ns_cleanupLoadedObjecthclScratchBufferDefinition {
@@ -216,7 +214,6 @@ Owner* Owner::hclScratchBufferDefinition_scalar_deleting_dtor(unsigned flags){ar
 }   // namespace ns_hclScratchBufferDefinition_scalar_deleting_dtor
 
 // @f4 0x142b0d9d0
-namespace ns_init_hclScratchBufferDefinitionClass {
 extern unsigned char hclScratchBufferDefinitionClass_Members[];
 extern unsigned char hclScratchBufferDefinition_Default[];
 extern unsigned char hclBufferDefinitionClass[];
@@ -228,10 +225,8 @@ void init_hclScratchBufferDefinitionClass()
 {
     hkClass_ctor(hclScratchBufferDefinitionClass, "hclScratchBufferDefinition", hclBufferDefinitionClass, 96, 0, 0, 0, 0, hclScratchBufferDefinitionClass_Members, 3, hclScratchBufferDefinition_Default, 0, 0, 0);
 }
-}   // namespace ns_init_hclScratchBufferDefinitionClass
 
 // @f4 0x142b0da40
-namespace ns_init_hclScratchBufferDefinitionTypeInfo {
 extern const char* hclScratchBufferDefinitionTypeInfo;
 extern const char* hclScratchBufferDefinitionTypeInfo_m_scopedName;
 extern void* hclScratchBufferDefinitionTypeInfo_m_finishLoadedObjectFunction;
@@ -252,4 +247,3 @@ void init_hclScratchBufferDefinitionTypeInfo()
 	hclScratchBufferDefinitionTypeInfo_m_vtable = pType;
 	hclScratchBufferDefinitionTypeInfo_m_size = 0x60;
 }
-}   // namespace ns_init_hclScratchBufferDefinitionTypeInfo

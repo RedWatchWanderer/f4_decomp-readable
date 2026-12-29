@@ -16,7 +16,6 @@
 #include <vector>
 
 // @f4 0x14149e270
-namespace ns_Json_OurReader_recoverFromError {
 uint64_t Json_OurReader_readToken(uint64_t, uint64_t);
 uint64_t std_deque_resize_OurReader(uint64_t, uint64_t);
 
@@ -38,10 +37,8 @@ uint8_t Json_OurReader_recoverFromError(int64_t self,int skipUntilToken)
   ourReader = std_deque_resize_OurReader((uint64_t)(self + 0x28),(uint64_t)((int64_t)value1));
   return static_cast<uint8_t>(ourReader & 0xffffffffffffff00);
 }
-}   // namespace ns_Json_OurReader_recoverFromError
 
 // @f4 0x14149e2e0
-namespace ns_Json_Reader_recoverFromError {
 uint64_t Json_Reader_readToken(uint64_t, uint64_t);
 uint64_t std_deque_resize_Reader(uint64_t, uint64_t);
 
@@ -63,10 +60,8 @@ uint8_t Json_Reader_recoverFromError(int64_t self,int skipUntilToken)
   reader = std_deque_resize_Reader((uint64_t)(self + 0x28),(uint64_t)((int64_t)value1));
   return static_cast<uint8_t>(reader & 0xffffffffffffff00);
 }
-}   // namespace ns_Json_Reader_recoverFromError
 
 // @f4 0x14149e520
-namespace ns_Json_Value_removeMember_basic_string {
 uint64_t Json_Value_removeMember_jsoncpp(uint64_t, uint64_t, uint64_t, uint64_t, uint32_t);
 
 uint64_t Json_Value_removeMember_basic_string(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
@@ -80,7 +75,6 @@ uint64_t Json_Value_removeMember_basic_string(uint64_t arg1, uint64_t arg2, uint
     const uint64_t callResult1 = Json_Value_removeMember_jsoncpp(arg1, arg2, value2, arg4, 0);
     return arg2;
 }
-}   // namespace ns_Json_Value_removeMember_basic_string
 
 // @f4 0x14149e550
 namespace ns_Json_Value_removeMember_jsoncpp {

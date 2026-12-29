@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14124d290
-namespace ns_PlayerCamera_SetFOVAdjust {
 // Retarget a value and estimate how long the change will take: no work if the
 // target is unchanged; otherwise divide the distance from the current base by
 // the rate, or snap to the target when the rate is not positive.
@@ -26,4 +25,3 @@ void PlayerCamera_SetFOVAdjust(void* selfRaw, float target, float rate)
         *timeLeft = (target - *base) / rate;
     }
 }
-}   // namespace ns_PlayerCamera_SetFOVAdjust

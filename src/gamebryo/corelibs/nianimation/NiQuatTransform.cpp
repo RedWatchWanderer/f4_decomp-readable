@@ -355,7 +355,6 @@ NiQuatTransform::HierApply(const NiQuatTransform &other) const {
 }   // namespace ns_NiQuatTransform_HierApply
 
 // @f4 0x142af0960
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiQuatTransform {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiQuatTransform;
@@ -370,10 +369,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiQuatTransform()
 
     ISQRT_ADDITIVE_CONSTANT_NiQuatTransform = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiQuatTransform
 
 // @f4 0x142af0980
-namespace ns_init_ISQRT_FACTOR_NiQuatTransform {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -391,4 +388,3 @@ void init_ISQRT_FACTOR_NiQuatTransform()
 
     ISQRT_FACTOR_NiQuatTransform = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiQuatTransform

@@ -189,7 +189,6 @@ void NiPSysDragFieldModifier::LinkObject(NiStream& kStream)
 }   // namespace ns_NiPSysDragFieldModifier_LinkObject
 
 // @f4 0x141c6e270
-namespace ns_NiPSysDragFieldModifier_RegisterStreamables {
 void NiPSysFieldModifier_RegisterStreamables();
 
 void NiPSysDragFieldModifier_RegisterStreamables(void)
@@ -197,7 +196,6 @@ void NiPSysDragFieldModifier_RegisterStreamables(void)
     NiPSysFieldModifier_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysDragFieldModifier_RegisterStreamables
 
 // @f4 0x141c6e280
 namespace ns_NiPSysDragFieldModifier_SaveBinary {
@@ -285,7 +283,6 @@ Object* NiPSysDragFieldModifier_CreateObject()
 }   // namespace ns_NiPSysDragFieldModifier_CreateObject
 
 // @f4 0x141c6e430
-namespace ns_NiPSysDragFieldModifier_ctor_char {
 uint64_t NiPSysFieldModifier_ctor_char(float, uint64_t, uint64_t, uint64_t, float, uint8_t, float);
 
 extern unsigned char NiPSysDragFieldModifier_vftable[];
@@ -303,7 +300,6 @@ uint64_t NiPSysDragFieldModifier_ctor_char(uint64_t self, uint64_t pcName, uint6
     *reinterpret_cast<uint32_t*>(self + 0x5c) = value8;
     return self;
 }
-}   // namespace ns_NiPSysDragFieldModifier_ctor_char
 
 // @f4 0x141c6e960
 namespace ns_NiPSysDragFieldModifier_ProcessClone {
@@ -507,7 +503,6 @@ void Effect_FadeParticles(Effect* self, float value, ParticleArray* array)
 }   // namespace ns_NiPSysDragFieldModifier_UpdateNoAttenuationNoDirNoDist
 
 // @f4 0x141c6eec0
-namespace ns_CreateNS_NiPSysDragFieldModifier_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysDragFieldModifier_CreateObject();
 
@@ -516,10 +511,8 @@ void CreateNS_NiPSysDragFieldModifier_Create(void)
     NiPSysDragFieldModifier_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysDragFieldModifier_Create
 
 // @f4 0x141c6eee0
-namespace ns_NiPSysDragFieldModifier_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -539,7 +532,6 @@ void* NiPSysDragFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysDragFieldModifier_scalar_deleting_dtor
 
 // @f4 0x141c6ef40
 namespace ns_NiPSysDragFieldModifier_GetRTTI {
@@ -559,7 +551,6 @@ const NiRTTI* NiPSysDragFieldModifier::GetRTTI() const
 }   // namespace ns_NiPSysDragFieldModifier_GetRTTI
 
 // @f4 0x142af31b0
-namespace ns_init_NiPSysDragFieldModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysDragFieldModifier_ms_RTTI;
@@ -571,4 +562,3 @@ void init_NiPSysDragFieldModifier_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysDragFieldModifier_ms_RTTI, "NiPSysDragFieldModifier", &NiPSysFieldModifier_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysDragFieldModifier_ms_RTTI

@@ -1600,7 +1600,6 @@ bool CombatBehaviorMagic_lambda_3ff29791_operator_call(void*, void** handle)
 }   // namespace ns_CombatBehaviorMagic_lambda_3ff29791_operator_call
 
 // @f4 0x1411613e0
-namespace ns_CombatBehaviorMagic_lambda_3ff29791_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -1609,7 +1608,6 @@ bool CombatBehaviorMagic_lambda_3ff29791_helper_func_cdecl(void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_CombatBehaviorMagic_lambda_3ff29791_helper_func_cdecl
 
 // @f4 0x141161430
 namespace ns_CombatBehaviorMagic_lambda_bb457d99_operator_call {
@@ -2980,7 +2978,6 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorContextMagic(Header* object)
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextMagic
 
 // @f4 0x141162340
-namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_e857d47e {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_5aee167e_lambda_a905c00a(void* element, void* first, void* second);
 
@@ -2994,7 +2991,6 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_e857d47e(PointerL
     }
     return result;
 }
-}   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_e857d47e
 
 // @f4 0x1411623c0
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_5aee167e_lambda_a905c00a {
@@ -4116,7 +4112,6 @@ void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_CombatBehaviorContext
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_Abort
 
 // @f4 0x1411633c0
-namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorCastConcentrationSpell {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4139,7 +4134,6 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastConcentra
 {
     CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorCastConcentrationSpell
 
 // @f4 0x1411633f0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCastImmediateSpell_Abort {
@@ -5147,7 +5141,6 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorCastImmediateS
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorCastImmediateSpell
 
 // @f4 0x141163cb0
-namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorPrepareDualCast {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPrepareDualCast;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPrepareDualCast[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -5164,7 +5157,6 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorPrepareDualCas
     }
     return CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPrepareDualCast;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorPrepareDualCast
 
 // @f4 0x141163e00
 namespace ns_CombatBehaviorStaticBlackboardBase_GetMemberSize_CombatBehaviorContextMagic {
@@ -5754,12 +5746,10 @@ uint64_t CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCastImmediateSp
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCastImmediateSpell
 
 // @f4 0x141164540
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPrepareDualCast_SaveGame {
 // Does nothing (an empty override or callback).
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorPrepareDualCast_SaveGame()
 {
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPrepareDualCast_SaveGame
 
 // @f4 0x141164550
 namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorContextMagic {
@@ -6015,7 +6005,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehavio
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorMagic
 
 // @f4 0x142abe290
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorMagic {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorMagic();
 
@@ -6023,7 +6012,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorMagic);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorMagic
 
 // @f4 0x142abe2a0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorMagic {
@@ -6132,7 +6120,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorMagic()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorMagic
 
 // @f4 0x142abe390
-namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorMagic {
 extern float DEG_1_CombatBehaviorMagic;
 extern float fSmallAngleS_CombatBehaviorMagic;
 
@@ -6140,7 +6127,6 @@ void init_Movement_Constants_fSmallAngleS_CombatBehaviorMagic()
 {
     fSmallAngleS_CombatBehaviorMagic = DEG_1_CombatBehaviorMagic;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorMagic
 
 // @f4 0x142abe3b0
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorMagic {
@@ -6253,14 +6239,12 @@ void atexit_BSAttachTechniques_AttachTechniqueM_CombatBehaviorMagic() { BSTScatt
 }   // namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_CombatBehaviorMagic
 
 // @f4 0x142bec9b0
-namespace ns_atexit_MagicTree {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char MagicTree;
 void CombatBehaviorTree_dtor(void *object);
 
 void atexit_MagicTree() { CombatBehaviorTree_dtor(&MagicTree); }
-}   // namespace ns_atexit_MagicTree
 
 // @f4 0x142bec9c0
 namespace ns_atexit_BSTSingletonImplicit_instance_CombatBehaviorContextMagic {

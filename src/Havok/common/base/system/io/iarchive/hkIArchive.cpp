@@ -311,12 +311,10 @@ void* hkIArchive_isOk(Object* apArg1, Object4* apArg2)
 }   // namespace ns_hkIArchive_isOk
 
 // @f4 0x141941560
-namespace ns_hkIArchive_getStreamReader {
 uint64_t hkIArchive_getStreamReader(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_hkIArchive_getStreamReader
 
 // @f4 0x141941570
 namespace ns_hkIArchive_setStreamReader {

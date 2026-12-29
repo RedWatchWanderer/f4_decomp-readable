@@ -1004,7 +1004,6 @@ unsigned int ActorCause_lambda_f3fb1d81_operator_call(void*, Arg1* apArg1, Arg2*
 }   // namespace ns_ActorCause_lambda_f3fb1d81_operator_call
 
 // @f4 0x14069a510
-namespace ns_ActorCause_lambda_24b066c4_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1015,7 +1014,6 @@ bool ActorCause_lambda_24b066c4_operator_call(uint32_t* key, uint64_t* value) {
     }
     return false;
 }
-}   // namespace ns_ActorCause_lambda_24b066c4_operator_call
 
 // @f4 0x14069a590
 namespace ns_ActorCause_lambda_d476b42e_operator_call {
@@ -1086,7 +1084,6 @@ bool ActorCause_lambda_e748ae03_operator_call(void* unused, Record** recordSlot)
 }   // namespace ns_ActorCause_lambda_e748ae03_operator_call
 
 // @f4 0x14069a6e0
-namespace ns_ActorCause_lambda_e748ae03_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1103,7 +1100,6 @@ bool ActorCause_lambda_e748ae03_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_ActorCause_lambda_e748ae03_helper_func_cdecl
 
 // @f4 0x14069a740
 namespace ns_BSTArray_ConditionalRemove_ActorCause {
@@ -1408,7 +1404,6 @@ void ActorCausePtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32
 }   // namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x14069ac90
-namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_Remove {
 void BSTArray_ActorCause_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1426,7 +1421,6 @@ void BSTArray_ActorCause_BSTArrayHeapAllocator_Remove(void* storage, uint32_t fi
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_Remove
 
 // @f4 0x14069acf0
 namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_RemoveAt {
@@ -1560,14 +1554,12 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorCause
 
 // @f4 0x142a55430
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorCause {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorCause;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorCause(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorCause);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorCause
 
 // @f4 0x142a55440
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorCause {
@@ -1602,7 +1594,6 @@ void init_DEG_15_ActorCause()
 }   // namespace ns_init_DEG_15_ActorCause
 
 // @f4 0x142a55480
-namespace ns_init_DEG_1_ActorCause {
 extern float DEG_TO_RAD_ActorCause;
 extern float DEG_1_ActorCause;
 
@@ -1610,7 +1601,6 @@ void init_DEG_1_ActorCause()
 {
     DEG_1_ActorCause = DEG_TO_RAD_ActorCause;
 }
-}   // namespace ns_init_DEG_1_ActorCause
 
 // @f4 0x142a554a0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorCause {
@@ -1647,7 +1637,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorCause()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorCause
 
 // @f4 0x142a554f0
-namespace ns_init_Movement_Constants_fSmallAngleS_ActorCause {
 extern float DEG_1_ActorCause;
 extern float fSmallAngleS_ActorCause;
 
@@ -1655,7 +1644,6 @@ void init_Movement_Constants_fSmallAngleS_ActorCause()
 {
     fSmallAngleS_ActorCause = DEG_1_ActorCause;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_ActorCause
 
 // @f4 0x142a55510
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActorCause {
@@ -1696,7 +1684,6 @@ void* init_kCauseLock(void) {
 }   // namespace ns_init_kCauseLock
 
 // @f4 0x142a55570
-namespace ns_init_bhkConvert_vBS2HkScaleSC_ActorCause {
 extern float fBS2HkScaleSC_ActorCause;
 extern float vBS2HkScaleSC_ActorCause;
 extern float vBS2HkScaleSC_m128_f32_1_ActorCause;
@@ -1708,7 +1695,6 @@ void init_bhkConvert_vBS2HkScaleSC_ActorCause()
 	vBS2HkScaleSC_m128_f32_1_ActorCause = fBS2HkScaleSC_ActorCause;
 	vBS2HkScaleSC_m128_f32_2_ActorCause = fBS2HkScaleSC_ActorCause;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ActorCause
 
 // @f4 0x142a555a0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_ActorCause {
@@ -1753,13 +1739,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorCause(
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorCause
 
 // @f4 0x142bb7f50
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorCause {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorCause()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorCause
 
 // @f4 0x142bb7f60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorCause {

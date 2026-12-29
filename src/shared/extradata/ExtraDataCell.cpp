@@ -514,9 +514,7 @@ RefObject** NiPointer_CellHfCollision_ctor_ExtraDataCell(RefObject** slot, RefOb
 }   // namespace ns_NiPointer_CellHfCollision_ctor_ExtraDataCell
 
 // @f4 0x14007f520
-namespace ns_NiPointer_CellHfCollision_ctor_ExtraDataCell_2 {
 void* NiPointer_CellHfCollision_ctor_ExtraDataCell_2(void** self) { *self = NULL; return self; }
-}   // namespace ns_NiPointer_CellHfCollision_ctor_ExtraDataCell_2
 
 // @f4 0x14007f530
 namespace ns_NiPointer_bhkWorld_ctor_ExtraDataCell {
@@ -539,9 +537,7 @@ RefPtr* NiPointer_bhkWorld_ctor_ExtraDataCell(RefPtr* self, RefObj* p)
 }   // namespace ns_NiPointer_bhkWorld_ctor_ExtraDataCell
 
 // @f4 0x14007f550
-namespace ns_NiPointer_bhkWorld_ctor_ExtraDataCell_2 {
 void* NiPointer_bhkWorld_ctor_ExtraDataCell_2(void** self) { *self = NULL; return self; }
-}   // namespace ns_NiPointer_bhkWorld_ctor_ExtraDataCell_2
 
 // @f4 0x14007f560
 namespace ns_NiPointer_CellHfCollision_dtor {
@@ -1210,7 +1206,6 @@ Obj* ExtraSeenData_scalar_deleting_dtor(Obj* self, uint32_t b)
 }   // namespace ns_ExtraSeenData_scalar_deleting_dtor
 
 // @f4 0x1429a5e40
-namespace ns_init_bhkConvert_fBS2HkScaleSC_ExtraDataCell {
 extern float fHk2BSScaleSC_ExtraDataCell;
 extern float fBS2HkScaleSC_ExtraDataCell;
 
@@ -1219,10 +1214,8 @@ void init_bhkConvert_fBS2HkScaleSC_ExtraDataCell()
 {
     fBS2HkScaleSC_ExtraDataCell = 1.0f / fHk2BSScaleSC_ExtraDataCell;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ExtraDataCell
 
 // @f4 0x1429a5e60
-namespace ns_init_bhkConvert_vBS2HkScaleSC_ExtraDataCell {
 extern "C" float fBS2HkScaleSC_ExtraDataCell;
 extern "C" float vBS2HkScaleSC_ExtraDataCell;
 extern "C" float vBS2HkScaleSC_m128_f32_1_ExtraDataCell;
@@ -1236,10 +1229,8 @@ void init_bhkConvert_vBS2HkScaleSC_ExtraDataCell()
     vBS2HkScaleSC_m128_f32_1_ExtraDataCell = v;
     vBS2HkScaleSC_m128_f32_2_ExtraDataCell = v;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ExtraDataCell
 
 // @f4 0x1429a5e90
-namespace ns_init_bhkConvert_vHk2BSScaleSC_ExtraDataCell {
 extern "C" float fHk2BSScaleSC_ExtraDataCell;
 extern "C" float vHk2BSScaleSC_ExtraDataCell;
 extern "C" float vHk2BSScaleSC_m128_f32_1_ExtraDataCell;
@@ -1253,4 +1244,3 @@ void init_bhkConvert_vHk2BSScaleSC_ExtraDataCell()
     vHk2BSScaleSC_m128_f32_1_ExtraDataCell = v;
     vHk2BSScaleSC_m128_f32_2_ExtraDataCell = v;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ExtraDataCell

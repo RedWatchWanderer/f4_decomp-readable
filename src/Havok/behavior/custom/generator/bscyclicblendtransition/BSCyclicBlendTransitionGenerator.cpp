@@ -194,12 +194,10 @@ void BSCyclicBlendTransitionGenerator::activate(const hkbContext& context) {
 }   // namespace ns_BSCyclicBlendTransitionGenerator_activate
 
 // @f4 0x141f63e50
-namespace ns_BSCyclicBlendTransitionGenerator_deactivate {
 // src: REASONED sets the field to the observed constant.
 void SetByteAt110ToFF(uint8_t* fields) {
     fields[272] = 0xff;
 }
-}   // namespace ns_BSCyclicBlendTransitionGenerator_deactivate
 
 // @f4 0x141f64310
 namespace ns_BSCyclicBlendTransitionGenerator_handleEvent {
@@ -279,7 +277,6 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BSCyclicBlendTransitionGenerator_cloneNode
 
 // @f4 0x141f64400
-namespace ns_BSCyclicBlendTransitionGenerator_getMaxNumChildren {
 void BSCyclicBlendTransitionGenerator_GetCurrentNumberOfChildren();
 
 void BSCyclicBlendTransitionGenerator_getMaxNumChildren(void)
@@ -287,7 +284,6 @@ void BSCyclicBlendTransitionGenerator_getMaxNumChildren(void)
     BSCyclicBlendTransitionGenerator_GetCurrentNumberOfChildren();
     return;
 }
-}   // namespace ns_BSCyclicBlendTransitionGenerator_getMaxNumChildren
 
 // @f4 0x141f64410
 namespace ns_BSCyclicBlendTransitionGenerator_getChildren {
@@ -496,7 +492,6 @@ void BSCyclicBlendTransitionGenerator::getActiveEvents(EventIdMap* usedEvents) c
 }   // namespace ns_BSCyclicBlendTransitionGenerator_getActiveEvents
 
 // @f4 0x141f646a0
-namespace ns_BSCyclicBlendTransitionGenerator_generate {
 class BSCyclicBlendTransitionGenerator;
 
 void hkbGeneratorOutputUtils_copyGeneratorOutput(void* node, void* other);
@@ -510,17 +505,14 @@ void BSCyclicBlendTransitionGenerator_generate(BSCyclicBlendTransitionGenerator*
         hkbGeneratorOutputUtils_copyGeneratorOutput(node, other);
     }
 }
-}   // namespace ns_BSCyclicBlendTransitionGenerator_generate
 
 // @f4 0x141f646c0
-namespace ns_BSCyclicBlendTransitionGenerator_canRecycleOutput {
 class BSCyclicBlendTransitionGenerator;
 
 bool BSCyclicBlendTransitionGenerator_canRecycleOutput(const BSCyclicBlendTransitionGenerator*)
 {
     return true;
 }
-}   // namespace ns_BSCyclicBlendTransitionGenerator_canRecycleOutput
 
 // @f4 0x141f646d0
 namespace ns_BSCyclicBlendTransitionGenerator_updateSync {

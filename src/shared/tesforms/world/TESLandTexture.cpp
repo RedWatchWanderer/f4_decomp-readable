@@ -883,7 +883,6 @@ bool TESLandTexture_lambda_f9728c43_operator_call(void* unused, Record** recordS
 }   // namespace ns_TESLandTexture_lambda_f9728c43_operator_call
 
 // @f4 0x1403ab820
-namespace ns_TESLandTexture_lambda_f9728c43_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -900,7 +899,6 @@ bool TESLandTexture_lambda_f9728c43_helper_func_cdecl(ManagedObject* const& obje
     }
     return true;
 }
-}   // namespace ns_TESLandTexture_lambda_f9728c43_helper_func_cdecl
 
 // @f4 0x1403ab8b0
 namespace ns_ConcreteFormFactory_TESLandTexture_23_ctor {
@@ -1353,7 +1351,6 @@ void* ConcreteObjectFormFactory_TESLandTexture_23_24_4_GetObjectName(UnkObject* 
 }   // namespace ns_ConcreteObjectFormFactory_TESLandTexture_23_24_4_GetObjectName
 
 // @f4 0x1403abe20
-namespace ns_ConcreteObjectFormFactory_TESLandTexture_23_24_4_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -1362,7 +1359,6 @@ OBJECT_TYPE GetTESLandTextureFactoryObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x18);
 }
-}   // namespace ns_ConcreteObjectFormFactory_TESLandTexture_23_24_4_GetObjectType
 
 // @f4 0x1403abe30
 namespace ns_BSSimpleList_TESGrass_IsInList {
@@ -1569,7 +1565,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLandTexture()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLandTexture
 
 // @f4 0x1429cbed0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESLandTexture {
 extern unsigned char EmptyIdentifierSC_TESLandTexture[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1577,7 +1572,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESLandTexture()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESLandTexture, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESLandTexture
 
 // @f4 0x1429cbee0
 namespace ns_init_sLandTextureFactory {

@@ -538,7 +538,6 @@ bool PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection(Movement
 }   // namespace ns_PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection_BSPathingSolution
 
 // @f4 0x142568cd0
-namespace ns_PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_PathFollowerStateFollowToParameter {
 void PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool(void* object, bool* result, void* argument);
 
 // Calls PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool with a result flag that starts false; the flag is not used afterwards.
@@ -547,7 +546,6 @@ void PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_Path
     bool result = false;
     PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool(object, &result, argument);
 }
-}   // namespace ns_PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_PathFollowerStateFollowToParameter
 
 // @f4 0x142568d00
 namespace ns_PathFollowerStateFollowPathToParameter_ComputePotentialMovementDirection {
@@ -724,7 +722,6 @@ PathFollowerStateFollowPathToParameter::PathFollowerStateFollowPathToParameter_s
 }   // namespace ns_PathFollowerStateFollowPathToParameter_scalar_deleting_dtor
 
 // @f4 0x142b40750
-namespace ns_init_DEG_15_PathFollowerStateFollowToParameter {
 extern float DEG_1_PathFollowerStateFollowToParameter;
 extern float DEG_15_PathFollowerStateFollowToParameter;
 
@@ -733,7 +730,6 @@ void init_DEG_15_PathFollowerStateFollowToParameter()
 {
     DEG_15_PathFollowerStateFollowToParameter = DEG_1_PathFollowerStateFollowToParameter * 15.0f;
 }
-}   // namespace ns_init_DEG_15_PathFollowerStateFollowToParameter
 
 // @f4 0x142b40770
 namespace ns_init_DEG_1_PathFollowerStateFollowToParameter {
@@ -747,7 +743,6 @@ void init_DEG_1_PathFollowerStateFollowToParameter()
 }   // namespace ns_init_DEG_1_PathFollowerStateFollowToParameter
 
 // @f4 0x142b40790
-namespace ns_init_MaxAngleDifferenceBetweenMomentumAndPathTangentToTweenOutSC {
 extern float DEG_15_PathFollowerStateFollowToParameter;
 extern float MaxAngleDifferenceBetweenMomentumAndPathTangentToTweenOutSC;
 
@@ -755,7 +750,6 @@ void init_MaxAngleDifferenceBetweenMomentumAndPathTangentToTweenOutSC()
 {
     MaxAngleDifferenceBetweenMomentumAndPathTangentToTweenOutSC = DEG_15_PathFollowerStateFollowToParameter;
 }
-}   // namespace ns_init_MaxAngleDifferenceBetweenMomentumAndPathTangentToTweenOutSC
 
 // @f4 0x142b407b0
 namespace ns_init_bPathFollowerTweenBackToPathCenter {
@@ -782,7 +776,6 @@ void InitINISetting_bPathFollowerTweenBackToPathCenter_Pathfinding()
 }   // namespace ns_init_bPathFollowerTweenBackToPathCenter
 
 // @f4 0x142b40880
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathFollowerStateFollowToParameter {
 extern float DEG_15_PathFollowerStateFollowToParameter;
 extern float fMaxAngleToConsiderForwardC_PathFollowerStateFollowToParameter;
 
@@ -790,7 +783,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PathFollowerStateFollow
 {
     fMaxAngleToConsiderForwardC_PathFollowerStateFollowToParameter = DEG_15_PathFollowerStateFollowToParameter;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathFollowerStateFollowToParameter
 
 // @f4 0x142b408a0
 namespace ns_init_Movement_Constants_fSmallAngleS_PathFollowerStateFollowToParameter {
@@ -804,7 +796,6 @@ void init_Movement_Constants_fSmallAngleS_PathFollowerStateFollowToParameter()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_PathFollowerStateFollowToParameter
 
 // @f4 0x142b408c0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathFollowerStateFollowToParameter {
 extern float DEG_1_PathFollowerStateFollowToParameter;
 extern float fSmallAngleSpeedS_PathFollowerStateFollowToParameter;
 
@@ -812,7 +803,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathFollowerStateFollowToParamete
 {
     fSmallAngleSpeedS_PathFollowerStateFollowToParameter = DEG_1_PathFollowerStateFollowToParameter;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathFollowerStateFollowToParameter
 
 // @f4 0x142c040c0
 namespace ns_atexit_bPathFollowerTweenBackToPathCenter {
@@ -835,7 +825,6 @@ void DestroyINISetting_bPathFollowerTweenBackToPathCenter_Pathfinding()
 }   // namespace ns_atexit_bPathFollowerTweenBackToPathCenter
 
 // @f4 0x142c04100
-namespace ns_atexit_fDistFromPathForFollowingRadiusMultSC {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -852,4 +841,3 @@ void DestroyINISetting_fDistFromPathForFollowingRadiusMult_Pathfinding()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fDistFromPathForFollowingRadiusMultSC));
 	Setting_dtor(&fDistFromPathForFollowingRadiusMultSC);
 }
-}   // namespace ns_atexit_fDistFromPathForFollowingRadiusMultSC

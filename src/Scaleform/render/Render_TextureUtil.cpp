@@ -802,7 +802,6 @@ extern "C" void* Scaleform_Render_GetImageConvertFunc(uint32_t a, uint32_t b)
 }   // namespace ns_Scaleform_Render_GetImageConvertFunc
 
 // @f4 0x142322d10
-namespace ns_Scaleform_Render_GetImageFormatRescaleType {
 // Scaleform_Render_GetImageFormatRescaleType: maps a value onto a small category number.  src: reasoned name (placeholder kept)
 int Scaleform_Render_GetImageFormatRescaleType(int value)
 {
@@ -820,7 +819,6 @@ int Scaleform_Render_GetImageFormatRescaleType(int value)
     }
     return 0;
 }
-}   // namespace ns_Scaleform_Render_GetImageFormatRescaleType
 
 // @f4 0x142322d40
 namespace ns_Scaleform_Render_Image_CopyScanline24_Extend_RGB_ABGR {
@@ -855,7 +853,6 @@ void Image_CopyScanline24_Extend_RGB_ABGR(unsigned char* pd, const unsigned char
 }   // namespace ns_Scaleform_Render_Image_CopyScanline24_Extend_RGB_ABGR
 
 // @f4 0x142322da0
-namespace ns_Scaleform_Render_Image_CopyScanline24_Extend_RGB_ARGB {
 void Scaleform_Render_Image_CopyScanline24_Extend_RGB_ARGB(uint8_t* dst, const uint8_t* src, size_t count)
 {
     if (count == 0) return;
@@ -871,10 +868,8 @@ void Scaleform_Render_Image_CopyScanline24_Extend_RGB_ARGB(uint8_t* dst, const u
         s += 3;
     } while (--n);
 }
-}   // namespace ns_Scaleform_Render_Image_CopyScanline24_Extend_RGB_ARGB
 
 // @f4 0x142322e00
-namespace ns_Scaleform_Render_Image_CopyScanline32_RGBA_ARGB {
 void Scaleform_Render_Image_CopyScanline32_RGBA_ARGB(unsigned char* dst, const unsigned char* src, size_t n)
 {
     for (size_t i = 0; i < n; i += 4)
@@ -887,10 +882,8 @@ void Scaleform_Render_Image_CopyScanline32_RGBA_ARGB(unsigned char* dst, const u
         src += 4;
     }
 }
-}   // namespace ns_Scaleform_Render_Image_CopyScanline32_RGBA_ARGB
 
 // @f4 0x142322e50
-namespace ns_Scaleform_Render_Image_CopyScanline32_Retract_ARGB_RGB {
 void Scaleform_Render_Image_CopyScanline32_Retract_ARGB_RGB(uint8_t* dest, const uint8_t* src, uint64_t count)
 {
     if (count == 0)
@@ -909,10 +902,8 @@ void Scaleform_Render_Image_CopyScanline32_Retract_ARGB_RGB(uint8_t* dest, const
         s += 4;
     } while (--groups != 0);
 }
-}   // namespace ns_Scaleform_Render_Image_CopyScanline32_Retract_ARGB_RGB
 
 // @f4 0x142322eb0
-namespace ns_Scaleform_Render_Image_CopyScanline32_Retract_BGRA_RGB {
 // Scaleform_Render_Image_CopyScanline32_Retract_BGRA_RGB: converts BGRA pixels to RGB: a_byteCount output bytes (3 per pixel) are
 // produced from 4-byte source pixels with the colour order reversed.
 
@@ -926,10 +917,8 @@ void Scaleform_Render_Image_CopyScanline32_Retract_BGRA_RGB(unsigned char* a_out
         a_in += 4;
     }
 }
-}   // namespace ns_Scaleform_Render_Image_CopyScanline32_Retract_BGRA_RGB
 
 // @f4 0x142322f10
-namespace ns_Scaleform_Render_Image_CopyScanline32_Retract_RGBA_RGB {
 void Scaleform_Render_Image_CopyScanline32_Retract_RGBA_RGB(uint8_t* dest, const uint8_t* src, uint64_t count)
 {
     if (count == 0)
@@ -948,7 +937,6 @@ void Scaleform_Render_Image_CopyScanline32_Retract_RGBA_RGB(uint8_t* dest, const
         in += 4;
     } while (--groups != 0);
 }
-}   // namespace ns_Scaleform_Render_Image_CopyScanline32_Retract_RGBA_RGB
 
 // @f4 0x142322f70
 namespace ns_Scaleform_Render_RescaleImageData {

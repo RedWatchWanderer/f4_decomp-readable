@@ -527,7 +527,6 @@ void Umbra_QueryContext_addQueryDebugSphere(SphereDisplay *display, const Sphere
 }   // namespace ns_Umbra_QueryContext_addQueryDebugSphere
 
 // @f4 0x142903470
-namespace ns_Umbra_QueryContext_allocWorkMem {
 uint64_t memset_2(uint64_t, uint32_t, uint64_t, uint64_t);
 
 uint64_t Umbra_QueryContext_allocWorkMem(uint64_t arg1, uint64_t arg2, uint64_t arg3)
@@ -548,7 +547,6 @@ uint64_t Umbra_QueryContext_allocWorkMem(uint64_t arg1, uint64_t arg2, uint64_t 
     }
     return result;
 }
-}   // namespace ns_Umbra_QueryContext_allocWorkMem
 
 // @f4 0x142903990
 namespace ns_Umbra_QueryContext_findCell {
@@ -1722,20 +1720,16 @@ namespace Umbra
 }   // namespace ns_Umbra_QueryContext_mapTile_MappedTile
 
 // @f4 0x1429058f0
-namespace ns_Umbra_QueryContext_unmapTile_ImpTile {
 // Does nothing (an empty override or callback).
 void Umbra_QueryContext_unmapTile_ImpTile()
 {
 }
-}   // namespace ns_Umbra_QueryContext_unmapTile_ImpTile
 
 // @f4 0x142905900
-namespace ns_Umbra_QueryContext_unmapTile_MappedTile {
 // Does nothing (an empty override or callback).
 void Umbra_QueryContext_unmapTile_MappedTile()
 {
 }
-}   // namespace ns_Umbra_QueryContext_unmapTile_MappedTile
 
 // @f4 0x1429154e0
 namespace ns_Umbra_QueryContext_getPortalExpand {

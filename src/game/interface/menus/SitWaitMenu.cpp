@@ -260,7 +260,6 @@ void SitWaitMenu::Call(const WaitMenuEvent& event)
 }   // namespace ns_SitWaitMenu_Call
 
 // @f4 0x1412b02c0
-namespace ns_SitWaitMenu_OnExitFurniture {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern uint32_t SitWaitMenu_hFurnitureRef;
@@ -277,7 +276,6 @@ uint32_t SitWaitMenu_OnExitFurniture()
     }
     return BSUntypedPointerHandle_21_5_hNull;
 }
-}   // namespace ns_SitWaitMenu_OnExitFurniture
 
 // @f4 0x1412b0310
 namespace ns_SitWaitMenu_UpdateSitWaitVisibility {
@@ -427,7 +425,6 @@ bool SitWaitMenu_lambda_2f416492_operator_call(unsigned int* apValue, void** app
 }   // namespace ns_SitWaitMenu_lambda_2f416492_operator_call
 
 // @f4 0x1412b0580
-namespace ns_SitWaitMenu_lambda_d9ff2aa7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
@@ -437,7 +434,6 @@ bool SitWaitMenu_lambda_d9ff2aa7_operator_call(unsigned int* apValue, void** app
 		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_SitWaitMenu_lambda_d9ff2aa7_operator_call
 
 // @f4 0x1412b0600
 namespace ns_SitWaitMenu_lambda_3720a9e0_operator_call {
@@ -505,7 +501,6 @@ bool SitWaitMenu_lambda_943e8778_operator_call(void* context, Entry** item)
 }   // namespace ns_SitWaitMenu_lambda_943e8778_operator_call
 
 // @f4 0x1412b0750
-namespace ns_SitWaitMenu_lambda_943e8778_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -522,7 +517,6 @@ bool SitWaitMenu_lambda_943e8778_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_SitWaitMenu_lambda_943e8778_helper_func_cdecl
 
 // @f4 0x1412b07b0
 namespace ns_SitWaitMenu_lambda_b71f9a50_operator_call {
@@ -595,7 +589,6 @@ bool SitWaitMenu_lambda_b50bfb76_helper_func_cdecl(void* entry)
 }   // namespace ns_SitWaitMenu_lambda_b50bfb76_helper_func_cdecl
 
 // @f4 0x1412b08b0
-namespace ns_SitWaitMenu_lambda_b0b87be1_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
@@ -605,7 +598,6 @@ bool SitWaitMenu_lambda_b0b87be1_operator_call(void*, void** handle)
     BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_SitWaitMenu_lambda_b0b87be1_operator_call
 
 // @f4 0x1412b08d0
 namespace ns_SitWaitMenu_lambda_b0b87be1_helper_func_cdecl {
@@ -734,7 +726,6 @@ void init_SitWaitMenu_hFurnitureRef()
 }   // namespace ns_init_SitWaitMenu_hFurnitureRef
 
 // @f4 0x142aceb00
-namespace ns_init_DEG_15_SitWaitMenu {
 extern float DEG_1_SitWaitMenu;
 extern float real_41700000;
 extern float DEG_15_SitWaitMenu;
@@ -743,7 +734,6 @@ void init_DEG_15_SitWaitMenu()
 {
 	DEG_15_SitWaitMenu = real_41700000 * DEG_1_SitWaitMenu;
 }
-}   // namespace ns_init_DEG_15_SitWaitMenu
 
 // @f4 0x142aceb20
 namespace ns_init_DEG_1_SitWaitMenu {
@@ -780,7 +770,6 @@ float init_bhkConvert_fBS2HkScaleSC_SitWaitMenu()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_SitWaitMenu
 
 // @f4 0x142aceb70
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SitWaitMenu {
 extern float DEG_15_SitWaitMenu;
 extern float fMaxAngleToConsiderForwardC_SitWaitMenu;
 
@@ -788,7 +777,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_SitWaitMenu()
 {
     fMaxAngleToConsiderForwardC_SitWaitMenu = DEG_15_SitWaitMenu;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SitWaitMenu
 
 // @f4 0x142aceb90
 namespace ns_init_Movement_Constants_fSmallAngleS_SitWaitMenu {
@@ -832,7 +820,6 @@ uint64_t init_g_SitWaitMenuFactory()
 }   // namespace ns_init_g_SitWaitMenuFactory
 
 // @f4 0x142acec10
-namespace ns_init_bhkConvert_vBS2HkScaleSC_SitWaitMenu {
 extern float fBS2HkScaleSC_SitWaitMenu;
 extern float vBS2HkScaleSC_SitWaitMenu;
 extern float vBS2HkScaleSC_m128_f32_1_SitWaitMenu;
@@ -844,7 +831,6 @@ void init_bhkConvert_vBS2HkScaleSC_SitWaitMenu()
 	vBS2HkScaleSC_m128_f32_1_SitWaitMenu = fBS2HkScaleSC_SitWaitMenu;
 	vBS2HkScaleSC_m128_f32_2_SitWaitMenu = fBS2HkScaleSC_SitWaitMenu;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_SitWaitMenu
 
 // @f4 0x142acec40
 namespace ns_init_bhkConvert_vHk2BSScaleSC_SitWaitMenu {

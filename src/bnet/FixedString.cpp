@@ -398,7 +398,6 @@ FixedVectorImpl2::FixedVectorImpl2()
 }   // namespace ns_bnet_impl_FixedString_4_1_1_bnet_impl_StdAllocator_char_ctor
 
 // @f4 0x1425f93d0
-namespace ns_bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char_ctor {
 void bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(void*, void*, void*);
 
 void* bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char_ctor(void* apArg1, void* apArg2)
@@ -410,7 +409,6 @@ void* bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char_ctor(void* apArg
     bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(apArg1, rdx, r8);
     return apArg1;
 }
-}   // namespace ns_bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char_ctor
 
 // @f4 0x1425f9400
 namespace ns_bnet_impl_FixedString_33_0_1_bnet_impl_StdAllocator_char_ctor {
@@ -435,7 +433,6 @@ InlineString* bnet_impl_FixedString_33_0_1_bnet_impl_StdAllocator_char_ctor(Inli
 }   // namespace ns_bnet_impl_FixedString_33_0_1_bnet_impl_StdAllocator_char_ctor
 
 // @f4 0x1425f9430
-namespace ns_bnet_impl_FixedString_37_0_1_bnet_impl_StdAllocator_char_ctor {
 void bnet_impl_detail_FixedString_Append_37_0(void*, void*, void*);
 
 void* bnet_impl_FixedString_37_0_1_bnet_impl_StdAllocator_char_ctor(void* apArg1, void* apArg2)
@@ -447,7 +444,6 @@ void* bnet_impl_FixedString_37_0_1_bnet_impl_StdAllocator_char_ctor(void* apArg1
     bnet_impl_detail_FixedString_Append_37_0(apArg1, rdx, r8);
     return apArg1;
 }
-}   // namespace ns_bnet_impl_FixedString_37_0_1_bnet_impl_StdAllocator_char_ctor
 
 // @f4 0x1425f9460
 namespace ns_bnet_impl_FixedString_65_1_1_bnet_impl_StdAllocator_char_ctor {
@@ -521,7 +517,6 @@ bnet_impl_FixedString_operator_assign_257_0::bnet_impl_FixedString_operator_assi
 }   // namespace ns_bnet_impl_FixedString_operator_assign_257_0
 
 // @f4 0x1425f9db0
-namespace ns_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_operator_assign {
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
 void bnet_impl_detail_FixedString_Append_40_uint64(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
 
@@ -541,7 +536,6 @@ SmallBufferArray* bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_opera
     a_other->current = a_other->begin;
     return a_this;
 }
-}   // namespace ns_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_operator_assign
 
 // @f4 0x1425f9e20
 namespace ns_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_operator_assign_2 {
@@ -701,7 +695,6 @@ BnetBuffer& BnetBuffer::Assign(const BnetBuffer& o) { Clear(); size_t n = o.size
 }   // namespace ns_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char_operator_assign
 
 // @f4 0x1425ff160
-namespace ns_bnet_impl_FixedString_operator_assign_512_0_2 {
 void bnet_impl_detail_FixedString_Append_char_512_0_uint64(void*, void*, void*);
 
 void* bnet_impl_FixedString_operator_assign_512_0(void* apArg1, void* apArg2)
@@ -713,7 +706,6 @@ void* bnet_impl_FixedString_operator_assign_512_0(void* apArg1, void* apArg2)
     bnet_impl_detail_FixedString_Append_char_512_0_uint64(apArg1, rdx, r8);
     return apArg1;
 }
-}   // namespace ns_bnet_impl_FixedString_operator_assign_512_0_2
 
 // @f4 0x1425ff190
 namespace ns_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_operator_assign_3 {
@@ -894,7 +886,6 @@ MoveObj* MoveObj::MoveConstruct(MoveObj* rhs) {
 }   // namespace ns_bnet_impl_FixedString_512_0_0_bnet_impl_StdAllocator_char_ctor
 
 // @f4 0x14260a890
-namespace ns_bnet_impl_FixedString_1500_1_1_bnet_impl_StdAllocator_char_ctor {
 void bnet_impl_detail_FixedString_ctor_char_1500(void* apThis);
 
 void* bnet_impl_FixedString_1500_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis)
@@ -902,7 +893,6 @@ void* bnet_impl_FixedString_1500_1_1_bnet_impl_StdAllocator_char_ctor(void* apTh
 	bnet_impl_detail_FixedString_ctor_char_1500(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedString_1500_1_1_bnet_impl_StdAllocator_char_ctor
 
 // @f4 0x14260a8d0
 namespace ns_bnet_impl_FixedString_2000_1_1_bnet_impl_StdAllocator_char_ctor_uint64 {
@@ -1175,7 +1165,6 @@ template FixedString<10, 1, 1, StdAllocator<char>>::FixedString(const FixedStrin
 }   // namespace ns_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_ctor_2
 
 // @f4 0x14261add0
-namespace ns_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char_ctor_2 {
 void bnet_impl_detail_FixedString_ctor_char_32(void* apThis);
 
 void* bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis)
@@ -1183,7 +1172,6 @@ void* bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis
 	bnet_impl_detail_FixedString_ctor_char_32(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char_ctor_2
 
 // @f4 0x14261f140
 namespace ns_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_ctor_wchar_t {
@@ -1216,7 +1204,6 @@ Buffer::Buffer(const char* string)
 }   // namespace ns_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_ctor_wchar_t
 
 // @f4 0x14261f4f0
-namespace ns_bnet_impl_FixedString_operator_assign_256_wchar_t {
 __int64 bnet_impl_StringUtil_CodePointLength_wchar_t(const void* apString);
 void bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_Set_uint64(void* apThis, const void* apString, __int64 aiLength);
 
@@ -1225,10 +1212,8 @@ void* bnet_impl_FixedString_operator_assign_256_wchar_t(void* apThis, const void
 	bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_Set_uint64(apThis, apString, bnet_impl_StringUtil_CodePointLength_wchar_t(apString) + 1);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedString_operator_assign_256_wchar_t
 
 // @f4 0x1426206e0
-namespace ns_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_Set {
 struct Buffer;
 
 size_t bnet_impl_StringUtil_CodePointLength_wchar_t(const char* string);
@@ -1238,7 +1223,6 @@ void bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_Set(Buffer* buffe
 {
     bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_Set_uint64(buffer, string, bnet_impl_StringUtil_CodePointLength_wchar_t(string) + 1);
 }
-}   // namespace ns_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_Set
 
 // @f4 0x142621ee0
 namespace ns_bnet_impl_FixedString_300_1_1_bnet_impl_StdAllocator_char_dtor {
@@ -1402,7 +1386,6 @@ void bnet_impl_FixedString_4048_1_1_bnet_impl_StdAllocator_char_dtor(Object* apA
 }   // namespace ns_bnet_impl_FixedString_4048_1_1_bnet_impl_StdAllocator_char_dtor
 
 // @f4 0x14262bc00
-namespace ns_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_ctor_3 {
 void bnet_impl_detail_FixedString_ctor_char_10(void* apThis);
 
 void* bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis)
@@ -1410,10 +1393,8 @@ void* bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis
 	bnet_impl_detail_FixedString_ctor_char_10(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_ctor_3
 
 // @f4 0x14262fac0
-namespace ns_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_operator_assign_2 {
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
 void bnet_impl_detail_FixedString_Append_64_uint64(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
 
@@ -1433,10 +1414,8 @@ SmallBufferArray* bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_opera
     a_other->current = a_other->begin;
     return a_this;
 }
-}   // namespace ns_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_operator_assign_2
 
 // @f4 0x142631d00
-namespace ns_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char_operator_assign_2 {
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
 void bnet_impl_detail_FixedString_Append_32_uint64(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
 
@@ -1456,7 +1435,6 @@ SmallBufferArray* bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char_opera
     a_other->current = a_other->begin;
     return a_this;
 }
-}   // namespace ns_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char_operator_assign_2
 
 // @f4 0x1426338c0
 namespace ns_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_ctor_uint64 {
@@ -1481,7 +1459,6 @@ FixedVectorImpl2::FixedVectorImpl2()
 }   // namespace ns_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_ctor_uint64
 
 // @f4 0x1426356a0
-namespace ns_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_ctor {
 void bnet_impl_detail_FixedString_ctor_char_128(void* apThis);
 
 void* bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis)
@@ -1489,7 +1466,6 @@ void* bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_ctor(void* apThi
 	bnet_impl_detail_FixedString_ctor_char_128(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_ctor
 
 // @f4 0x142635a90
 namespace ns_bnet_impl_FixedString_operator_assign_128 {
@@ -1590,7 +1566,6 @@ BnetBuffer& BnetBuffer::Reset() { Clear(); bnet_impl_detail_FixedString_Append_c
 }   // namespace ns_bnet_impl_FixedString_operator_assign_1024_1
 
 // @f4 0x14263b570
-namespace ns_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_operator_assign {
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
 void bnet_impl_detail_FixedString_Append_10_uint64(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
 
@@ -1610,7 +1585,6 @@ SmallBufferArray* bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_opera
     a_other->current = a_other->begin;
     return a_this;
 }
-}   // namespace ns_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_operator_assign
 
 // @f4 0x14263cf80
 namespace ns_bnet_impl_FixedString_500_1_1_bnet_impl_StdAllocator_char_ctor {
@@ -1747,7 +1721,6 @@ InlineStringValue2048::InlineStringValue2048(const InlineStringValue2048& other)
 }   // namespace ns_bnet_impl_FixedString_2048_1_1_bnet_impl_StdAllocator_char_ctor
 
 // @f4 0x142644210
-namespace ns_bnet_impl_FixedString_operator_assign_2048_1 {
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
 void bnet_impl_detail_FixedString_Append_2048_uint64(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
 
@@ -1767,7 +1740,6 @@ SmallBufferArray* bnet_impl_FixedString_operator_assign_2048_1(SmallBufferArray*
     a_other->current = a_other->begin;
     return a_this;
 }
-}   // namespace ns_bnet_impl_FixedString_operator_assign_2048_1
 
 // @f4 0x142644280
 namespace ns_bnet_impl_FixedString_operator_assign_2048_1_2 {
@@ -1889,7 +1861,6 @@ void bnet_impl_FixedString_49_1_1_bnet_impl_StdAllocator_char_dtor(OwnedBlock* b
 }   // namespace ns_bnet_impl_FixedString_49_1_1_bnet_impl_StdAllocator_char_dtor
 
 // @f4 0x142650190
-namespace ns_bnet_impl_FixedString_1100_1_1_bnet_impl_StdAllocator_char_ctor {
 void bnet_impl_detail_FixedString_ctor_char_1100(void* apThis);
 
 void* bnet_impl_FixedString_1100_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis)
@@ -1897,7 +1868,6 @@ void* bnet_impl_FixedString_1100_1_1_bnet_impl_StdAllocator_char_ctor(void* apTh
 	bnet_impl_detail_FixedString_ctor_char_1100(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedString_1100_1_1_bnet_impl_StdAllocator_char_ctor
 
 // @f4 0x142652230
 namespace ns_bnet_impl_FixedString_512_0_0_bnet_impl_StdAllocator_char_ctor_2 {
@@ -2005,7 +1975,6 @@ TextBuffer* TextBuffer::bnet_impl_FixedString_64_1_0_bnet_impl_StdAllocator_char
 }   // namespace ns_bnet_impl_FixedString_64_1_0_bnet_impl_StdAllocator_char_operator_assign
 
 // @f4 0x142667970
-namespace ns_bnet_impl_FixedString_2000_1_1_bnet_impl_StdAllocator_char_ctor_2 {
 void bnet_impl_detail_FixedString_ctor_char_2000(void* apThis);
 
 void* bnet_impl_FixedString_2000_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis)
@@ -2013,10 +1982,8 @@ void* bnet_impl_FixedString_2000_1_1_bnet_impl_StdAllocator_char_ctor(void* apTh
 	bnet_impl_detail_FixedString_ctor_char_2000(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedString_2000_1_1_bnet_impl_StdAllocator_char_ctor_2
 
 // @f4 0x142667ed0
-namespace ns_bnet_impl_FixedString_operator_assign_2000_1_2 {
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
 void bnet_impl_detail_FixedString_Append_2000_uint64(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
 
@@ -2036,7 +2003,6 @@ SmallBufferArray* bnet_impl_FixedString_operator_assign_2000_1_2(SmallBufferArra
     a_other->current = a_other->begin;
     return a_this;
 }
-}   // namespace ns_bnet_impl_FixedString_operator_assign_2000_1_2
 
 // @f4 0x142670310
 namespace ns_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char_ctor {
@@ -2111,7 +2077,6 @@ void bnet_impl_FixedString_50_1_0_bnet_impl_StdAllocator_char_dtor(OwnedBlock* b
 }   // namespace ns_bnet_impl_FixedString_50_1_0_bnet_impl_StdAllocator_char_dtor
 
 // @f4 0x1426731a0
-namespace ns_bnet_impl_FixedString_operator_assign_256_0_1 {
 void bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(void*, void*, void*);
 
 void* bnet_impl_FixedString_operator_assign_256_0_1(void* apArg1, void* apArg2)
@@ -2123,7 +2088,6 @@ void* bnet_impl_FixedString_operator_assign_256_0_1(void* apArg1, void* apArg2)
     bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(apArg1, rdx, r8);
     return apArg1;
 }
-}   // namespace ns_bnet_impl_FixedString_operator_assign_256_0_1
 
 // @f4 0x1426731d0
 namespace ns_bnet_impl_FixedString_50_1_0_bnet_impl_StdAllocator_char_operator_assign {
@@ -2274,7 +2238,6 @@ BnetBuffer& BnetBuffer::Reset() { Clear(); bnet_impl_detail_FixedString_Append_c
 }   // namespace ns_bnet_impl_FixedString_operator_assign_1800_1_0_2
 
 // @f4 0x142681790
-namespace ns_bnet_impl_FixedString_4_0_1_bnet_impl_StdAllocator_char_ctor {
 void bnet_impl_detail_FixedString_Append_4_0(void*, void*, void*);
 
 void* bnet_impl_FixedString_4_0_1_bnet_impl_StdAllocator_char_ctor(void* apArg1, void* apArg2)
@@ -2286,7 +2249,6 @@ void* bnet_impl_FixedString_4_0_1_bnet_impl_StdAllocator_char_ctor(void* apArg1,
     bnet_impl_detail_FixedString_Append_4_0(apArg1, rdx, r8);
     return apArg1;
 }
-}   // namespace ns_bnet_impl_FixedString_4_0_1_bnet_impl_StdAllocator_char_ctor
 
 // @f4 0x1426817c0
 namespace ns_bnet_impl_FixedString_4_0_1_bnet_impl_StdAllocator_char_ctor_uint64 {
@@ -2435,14 +2397,12 @@ bnet_impl_FixedString_operator_assign_512_0_2::bnet_impl_FixedString_operator_as
 }   // namespace ns_bnet_impl_FixedString_operator_assign_512_0_3
 
 // @f4 0x142683f80
-namespace ns_bnet_impl_FixedString_4000_1_0_bnet_impl_StdAllocator_char_ctor {
 void bnet_impl_detail_FixedString_ctor_4000_0();
 
 void *bnet_impl_FixedString_4000_1_0_bnet_impl_StdAllocator_char_ctor(void *object) {
   bnet_impl_detail_FixedString_ctor_4000_0();
   return object;
 }
-}   // namespace ns_bnet_impl_FixedString_4000_1_0_bnet_impl_StdAllocator_char_ctor
 
 // @f4 0x142683fa0
 namespace ns_bnet_impl_FixedString_4000_1_0_bnet_impl_StdAllocator_char_ctor_2 {
@@ -2587,7 +2547,6 @@ void bnet_impl_FixedString_37_1_1_bnet_impl_StdAllocator_char_dtor(Object* apArg
 }   // namespace ns_bnet_impl_FixedString_37_1_1_bnet_impl_StdAllocator_char_dtor
 
 // @f4 0x142688590
-namespace ns_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char_ctor {
 void bnet_impl_detail_FixedString_ctor_32_0(void* apThis);
 
 void* bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char_ctor(void* apThis)
@@ -2595,7 +2554,6 @@ void* bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char_ctor(void* apThis
 	bnet_impl_detail_FixedString_ctor_32_0(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char_ctor
 
 // @f4 0x1426885b0
 namespace ns_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char_ctor_2 {
@@ -2643,7 +2601,6 @@ void bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char_dtor(Object* apArg
 }   // namespace ns_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char_dtor
 
 // @f4 0x142688f40
-namespace ns_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char_operator_assign {
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
 void bnet_impl_detail_FixedString_Append_32_0_uint64(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
 
@@ -2663,7 +2620,6 @@ SmallBufferArray* bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char_opera
     a_other->current = a_other->begin;
     return a_this;
 }
-}   // namespace ns_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char_operator_assign
 
 // @f4 0x14268e690
 namespace ns_bnet_impl_FixedString_300_1_1_bnet_impl_StdAllocator_char_ctor {
@@ -2850,7 +2806,6 @@ void bnet_impl_FixedString_16_1_1_bnet_impl_StdAllocator_char_dtor(OwnedBlock* b
 }   // namespace ns_bnet_impl_FixedString_16_1_1_bnet_impl_StdAllocator_char_dtor
 
 // @f4 0x142696610
-namespace ns_bnet_impl_FixedString_50_1_1_bnet_impl_StdAllocator_char_Set {
 extern "C" void bnet_impl_detail_FixedString_Append_50_uint64(void* rcx);
 
 void bnet_impl_FixedString_50_1_1_bnet_impl_StdAllocator_char_Set(void* rcx) {
@@ -2866,10 +2821,8 @@ void bnet_impl_FixedString_50_1_1_bnet_impl_StdAllocator_char_Set(void* rcx) {
 
     bnet_impl_detail_FixedString_Append_50_uint64(rcx);
 }
-}   // namespace ns_bnet_impl_FixedString_50_1_1_bnet_impl_StdAllocator_char_Set
 
 // @f4 0x142696630
-namespace ns_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_Set {
 extern "C" void bnet_impl_detail_FixedString_Append_64_uint64(void* rcx);
 
 void bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_Set(void* rcx) {
@@ -2885,10 +2838,8 @@ void bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_Set(void* rcx) {
 
     bnet_impl_detail_FixedString_Append_64_uint64(rcx);
 }
-}   // namespace ns_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_Set
 
 // @f4 0x14269a330
-namespace ns_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_ctor {
 void bnet_impl_detail_FixedString_ctor_char_256(void* apThis);
 
 void* bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis)
@@ -2896,7 +2847,6 @@ void* bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_ctor(void* apThi
 	bnet_impl_detail_FixedString_ctor_char_256(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_ctor
 
 // @f4 0x14269a350
 namespace ns_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_ctor_2 {
@@ -2965,7 +2915,6 @@ FixedVectorImpl2::FixedVectorImpl2()
 }   // namespace ns_bnet_impl_FixedString_16_1_1_bnet_impl_StdAllocator_char_ctor
 
 // @f4 0x1426a8c60
-namespace ns_bnet_impl_FixedString_300_1_1_bnet_impl_StdAllocator_char_ctor_2 {
 void bnet_impl_detail_FixedString_ctor_char_300(void* apThis);
 
 void* bnet_impl_FixedString_300_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis)
@@ -2973,10 +2922,8 @@ void* bnet_impl_FixedString_300_1_1_bnet_impl_StdAllocator_char_ctor(void* apThi
 	bnet_impl_detail_FixedString_ctor_char_300(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedString_300_1_1_bnet_impl_StdAllocator_char_ctor_2
 
 // @f4 0x1426a8c80
-namespace ns_bnet_impl_FixedString_20_1_1_bnet_impl_StdAllocator_char_ctor {
 void bnet_impl_detail_FixedString_ctor_char_20(void* apThis);
 
 void* bnet_impl_FixedString_20_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis)
@@ -2984,10 +2931,8 @@ void* bnet_impl_FixedString_20_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis
 	bnet_impl_detail_FixedString_ctor_char_20(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedString_20_1_1_bnet_impl_StdAllocator_char_ctor
 
 // @f4 0x1426a8ca0
-namespace ns_bnet_impl_FixedString_512_1_0_bnet_impl_StdAllocator_char_ctor {
 void bnet_impl_detail_FixedString_ctor_char_512_1_0(void* apThis);
 
 void* bnet_impl_FixedString_512_1_0_bnet_impl_StdAllocator_char_ctor(void* apThis)
@@ -2995,7 +2940,6 @@ void* bnet_impl_FixedString_512_1_0_bnet_impl_StdAllocator_char_ctor(void* apThi
 	bnet_impl_detail_FixedString_ctor_char_512_1_0(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedString_512_1_0_bnet_impl_StdAllocator_char_ctor
 
 // @f4 0x1426a8cc0
 namespace ns_bnet_impl_FixedString_512_1_0_bnet_impl_StdAllocator_char_ctor_2 {
@@ -3032,7 +2976,6 @@ template FixedString<512, 1, 0, StdAllocator<char>>::FixedString(const FixedStri
 }   // namespace ns_bnet_impl_FixedString_512_1_0_bnet_impl_StdAllocator_char_ctor_2
 
 // @f4 0x1426a8d20
-namespace ns_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char_ctor_2 {
 void bnet_impl_detail_FixedString_ctor_char_33(void* apThis);
 
 void* bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis)
@@ -3040,10 +2983,8 @@ void* bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis
 	bnet_impl_detail_FixedString_ctor_char_33(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char_ctor_2
 
 // @f4 0x1426a8d40
-namespace ns_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_ctor_3 {
 void bnet_impl_detail_FixedString_ctor_char_40(void* apThis);
 
 void* bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_ctor_2(void* apThis)
@@ -3051,10 +2992,8 @@ void* bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_ctor_2(void* apTh
 	bnet_impl_detail_FixedString_ctor_char_40(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_ctor_3
 
 // @f4 0x1426a8d60
-namespace ns_bnet_impl_FixedString_70_1_1_bnet_impl_StdAllocator_char_ctor {
 void bnet_impl_detail_FixedString_ctor_char_70(void* apThis);
 
 void* bnet_impl_FixedString_70_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis)
@@ -3062,10 +3001,8 @@ void* bnet_impl_FixedString_70_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis
 	bnet_impl_detail_FixedString_ctor_char_70(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedString_70_1_1_bnet_impl_StdAllocator_char_ctor
 
 // @f4 0x1426a8d80
-namespace ns_bnet_impl_FixedString_14_1_1_bnet_impl_StdAllocator_char_ctor {
 void bnet_impl_detail_FixedString_ctor_char_14(void* apThis);
 
 void* bnet_impl_FixedString_14_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis)
@@ -3073,10 +3010,8 @@ void* bnet_impl_FixedString_14_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis
 	bnet_impl_detail_FixedString_ctor_char_14(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedString_14_1_1_bnet_impl_StdAllocator_char_ctor
 
 // @f4 0x1426aa670
-namespace ns_bnet_impl_FixedString_operator_assign_300_1_2 {
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
 void bnet_impl_detail_FixedString_Append_300_uint64(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
 
@@ -3096,10 +3031,8 @@ SmallBufferArray* bnet_impl_FixedString_operator_assign_300_1_2(SmallBufferArray
     a_other->current = a_other->begin;
     return a_this;
 }
-}   // namespace ns_bnet_impl_FixedString_operator_assign_300_1_2
 
 // @f4 0x1426aa6e0
-namespace ns_bnet_impl_FixedString_70_1_1_bnet_impl_StdAllocator_char_operator_assign {
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
 void bnet_impl_detail_FixedString_Append_70_uint64(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
 
@@ -3119,7 +3052,6 @@ SmallBufferArray* bnet_impl_FixedString_70_1_1_bnet_impl_StdAllocator_char_opera
     a_other->current = a_other->begin;
     return a_this;
 }
-}   // namespace ns_bnet_impl_FixedString_70_1_1_bnet_impl_StdAllocator_char_operator_assign
 
 // @f4 0x1426b6760
 namespace ns_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_ctor_wchar_t {
@@ -3175,7 +3107,6 @@ void bnet_impl_FixedString_160_1_1_bnet_impl_StdAllocator_char_dtor(Object* apAr
 }   // namespace ns_bnet_impl_FixedString_160_1_1_bnet_impl_StdAllocator_char_dtor
 
 // @f4 0x1426b6e60
-namespace ns_bnet_impl_FixedString_operator_assign_128_wchar_t {
 __int64 bnet_impl_StringUtil_CodePointLength_wchar_t(const void* apString);
 void bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set_uint64(void* apThis, const void* apString, __int64 aiLength);
 
@@ -3184,10 +3115,8 @@ void* bnet_impl_FixedString_operator_assign_128_wchar_t(void* apThis, const void
 	bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set_uint64(apThis, apString, bnet_impl_StringUtil_CodePointLength_wchar_t(apString) + 1);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedString_operator_assign_128_wchar_t
 
 // @f4 0x1426b8400
-namespace ns_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set {
 uint64_t bnet_impl_StringUtil_CodePointLength_wchar_t(void* source);
 uint64_t bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set_uint64(void* object, void* source, uint64_t count);
 
@@ -3196,7 +3125,6 @@ uint64_t bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set(void* obj
     uint64_t count = bnet_impl_StringUtil_CodePointLength_wchar_t(source);
     return bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set_uint64(object, source, count + 1);
 }
-}   // namespace ns_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set
 
 // @f4 0x1426be7d0
 namespace ns_bnet_impl_FixedString_1800_1_1_bnet_impl_StdAllocator_char_ctor {
@@ -3230,7 +3158,6 @@ InlineString1800::InlineString1800(const InlineString1800& other) : length(0) {
 }   // namespace ns_bnet_impl_FixedString_1800_1_1_bnet_impl_StdAllocator_char_ctor
 
 // @f4 0x1426bf070
-namespace ns_bnet_impl_FixedString_operator_assign_1100_1 {
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
 void bnet_impl_detail_FixedString_Append_1100_uint64(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
 
@@ -3250,10 +3177,8 @@ SmallBufferArray* bnet_impl_FixedString_operator_assign_1100_1(SmallBufferArray*
     a_other->current = a_other->begin;
     return a_this;
 }
-}   // namespace ns_bnet_impl_FixedString_operator_assign_1100_1
 
 // @f4 0x1426bf0e0
-namespace ns_bnet_impl_FixedString_operator_assign_1800_1 {
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
 void bnet_impl_detail_FixedString_Append_1800_uint64(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
 
@@ -3273,7 +3198,6 @@ SmallBufferArray* bnet_impl_FixedString_operator_assign_1800_1(SmallBufferArray*
     a_other->current = a_other->begin;
     return a_this;
 }
-}   // namespace ns_bnet_impl_FixedString_operator_assign_1800_1
 
 // @f4 0x1426cd970
 namespace ns_bnet_impl_FixedString_6000_1_0_bnet_impl_StdAllocator_char_ctor {
@@ -3348,7 +3272,6 @@ FixedVectorImpl2::FixedVectorImpl2()
 }   // namespace ns_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_ctor_uint64
 
 // @f4 0x1426dc1b0
-namespace ns_bnet_impl_FixedString_1800_1_1_bnet_impl_StdAllocator_char_ctor_2 {
 void bnet_impl_detail_FixedString_ctor_char_1800(void* apThis);
 
 void* bnet_impl_FixedString_1800_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis)
@@ -3356,4 +3279,3 @@ void* bnet_impl_FixedString_1800_1_1_bnet_impl_StdAllocator_char_ctor(void* apTh
 	bnet_impl_detail_FixedString_ctor_char_1800(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_impl_FixedString_1800_1_1_bnet_impl_StdAllocator_char_ctor_2

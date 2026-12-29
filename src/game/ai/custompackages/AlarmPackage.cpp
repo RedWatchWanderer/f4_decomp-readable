@@ -1469,7 +1469,6 @@ int AlarmPackage_lambda_cff21b62_operator_call(Target** slot)
 }   // namespace ns_AlarmPackage_lambda_cff21b62_operator_call
 
 // @f4 0x140f51750
-namespace ns_AlarmPackage_lambda_5bd19d54_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -1488,7 +1487,6 @@ bool AlarmPackage_lambda_5bd19d54_operator_call(HandleOwner* owner, void** handl
     }
     return false;
 }
-}   // namespace ns_AlarmPackage_lambda_5bd19d54_operator_call
 
 // @f4 0x140f517d0
 namespace ns_AlarmPackage_lambda_f73ad0f8_operator_call {
@@ -1817,7 +1815,6 @@ void* ScalarDeletingDestructor(AlarmPackage* object, unsigned int flags)
 }   // namespace ns_AlarmPackage_scalar_deleting_dtor
 
 // @f4 0x142ab17d0
-namespace ns_init_DEG_15_AlarmPackage {
 extern float DEG_1_AlarmPackage;
 extern float DEG_15_AlarmPackage;
 
@@ -1826,7 +1823,6 @@ void init_DEG_15_AlarmPackage()
 {
     DEG_15_AlarmPackage = DEG_1_AlarmPackage * 15.0f;
 }
-}   // namespace ns_init_DEG_15_AlarmPackage
 
 // @f4 0x142ab17f0
 namespace ns_init_DEG_1_AlarmPackage {
@@ -1907,7 +1903,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_AlarmPackage()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_AlarmPackage
 
 // @f4 0x142ab18c0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_AlarmPackage {
 extern float fBS2HkScaleSC_AlarmPackage;
 extern float vBS2HkScaleSC_AlarmPackage;
 extern float vBS2HkScaleSC_m128_f32_1_AlarmPackage;
@@ -1920,7 +1915,6 @@ void init_bhkConvert_vBS2HkScaleSC_AlarmPackage()
     vBS2HkScaleSC_m128_f32_1_AlarmPackage = fBS2HkScaleSC_AlarmPackage;
     vBS2HkScaleSC_m128_f32_2_AlarmPackage = fBS2HkScaleSC_AlarmPackage;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_AlarmPackage
 
 // @f4 0x142ab18f0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_AlarmPackage {

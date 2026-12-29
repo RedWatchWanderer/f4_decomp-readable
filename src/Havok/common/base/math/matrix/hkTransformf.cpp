@@ -8,13 +8,11 @@
 #include <intrin.h>
 
 // @f4 0x141507880
-namespace ns_hkMath_quadFabs_hkTransformf {
 __m128i hkMath_quadFabs_hkTransformf(const __m128i& value)
 {
     __m128i result = _mm_slli_epi32(value, 1);
     return _mm_srli_epi32(result, 1);
 }
-}   // namespace ns_hkMath_quadFabs_hkTransformf
 
 // @f4 0x1415078a0
 namespace ns_hkTransformf_isApproximatelyEqual {
@@ -189,7 +187,6 @@ void hkTransformf::get4x4ColumnMajor(double* d) const
 
 // @f4 0x141507e80
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hkTransformf_set4x4ColumnMajor_double {
 #define g_vectorfConstants g_vectorfConstants_2
 
 // src: PC_PDB_2019 0x141507e80
@@ -207,7 +204,6 @@ void setTransformFromDoubleColumns(hkTransformf* __restrict transform, const dou
     transform->getRotation().setCols(col0, col1, col2);
     transform->setTranslation(col3);
 }
-}   // namespace ns_hkTransformf_set4x4ColumnMajor_double
 #pragma pop_macro("g_vectorfConstants")
 
 // @f4 0x141507fe0
@@ -238,7 +234,6 @@ bool hkTransformf_isOk(void* object)
 }   // namespace ns_hkTransformf_isOk
 
 // @f4 0x141508060
-namespace ns_hkMatrix3UtilImpl_float_computeMulInverse {
 template <typename T>
 class hkMatrix3UtilImpl;
 
@@ -268,7 +263,6 @@ void hkMatrix3UtilImpl<float>::_computeMulInverse(const hkMatrix3f& mtxA, const 
     }
     mtxOut = ret;
 }
-}   // namespace ns_hkMatrix3UtilImpl_float_computeMulInverse
 
 // @f4 0x141508110
 namespace ns_hkTransformUtilImpl_float_computeMulInverse {

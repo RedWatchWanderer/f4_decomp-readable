@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 // @f4 0x141df01c0
-namespace ns_finishLoadedObjectBGSGamebryoSequenceGenerator {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BGSGamebryoSequenceGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -14,7 +13,6 @@ void finishLoadedObjectBGSGamebryoSequenceGenerator(void* apThis)
 	if (apThis)
 		BGSGamebryoSequenceGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBGSGamebryoSequenceGenerator
 
 // @f4 0x141df01e0
 namespace ns_cleanupLoadedObjectBGSGamebryoSequenceGenerator {
@@ -46,7 +44,6 @@ void* getVtableBGSGamebryoSequenceGenerator()
 }   // namespace ns_getVtableBGSGamebryoSequenceGenerator
 
 // @f4 0x142b05c40
-namespace ns_init_BGSGamebryoSequenceGenerator_Members {
 extern uint64_t BGSGamebryoSequenceGeneratorBlendModeFunctionEnum;
 extern uint64_t BGSGamebryoSequenceGenerator_Members_1_m_enum;
 extern uint64_t BGSGamebryoSequenceGeneratorUseTimeVariableEnum;
@@ -57,10 +54,8 @@ void init_BGSGamebryoSequenceGenerator_Members() {
     BGSGamebryoSequenceGenerator_Members_1_m_enum = BGSGamebryoSequenceGeneratorBlendModeFunctionEnum;
     BGSGamebryoSequenceGenerator_Members_3_m_enum = BGSGamebryoSequenceGeneratorUseTimeVariableEnum;
 }
-}   // namespace ns_init_BGSGamebryoSequenceGenerator_Members
 
 // @f4 0x142b05c60
-namespace ns_init_BGSGamebryoSequenceGeneratorClass {
 extern unsigned char BGSGamebryoSequenceGeneratorEnums[];
 extern unsigned char BGSGamebryoSequenceGenerator_Default[];
 extern unsigned char BGSGamebryoSequenceGenerator_Members[];
@@ -73,7 +68,6 @@ void init_BGSGamebryoSequenceGeneratorClass()
 {
     hkClass_ctor(BGSGamebryoSequenceGeneratorClass, "BGSGamebryoSequenceGenerator", hkbGeneratorClass, 184, 0, 0, BGSGamebryoSequenceGeneratorEnums, 2, BGSGamebryoSequenceGenerator_Members, 9, BGSGamebryoSequenceGenerator_Default, 0, 0, 2);
 }
-}   // namespace ns_init_BGSGamebryoSequenceGeneratorClass
 
 // @f4 0x142b05ce0
 namespace ns_init_BGSGamebryoSequenceGeneratorTypeInfo {

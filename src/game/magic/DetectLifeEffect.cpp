@@ -113,7 +113,6 @@ bool DetectLifeEffect_lambda_6684f2bd_operator_call(void* context, ManagedObject
 }   // namespace ns_DetectLifeEffect_lambda_6684f2bd_operator_call
 
 // @f4 0x140c5a850
-namespace ns_DetectLifeEffect_lambda_6684f2bd_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -130,7 +129,6 @@ bool DetectLifeEffect_lambda_6684f2bd_helper_func_cdecl(ManagedObject* const& ob
     }
     return true;
 }
-}   // namespace ns_DetectLifeEffect_lambda_6684f2bd_helper_func_cdecl
 
 // @f4 0x140c5a8b0
 namespace ns_DetectLifeEffect_ctor {
@@ -337,7 +335,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DetectLifeEffe
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DetectLifeEffect
 
 // @f4 0x142a954f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DetectLifeEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DetectLifeEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -346,7 +343,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DetectLifeEffect()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DetectLifeEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DetectLifeEffect
 
 // @f4 0x142a95500
 namespace ns_init_DetectLifeEffect_Registrar {
@@ -431,7 +427,6 @@ void init_Movement_Constants_fSmallAngleS_DetectLifeEffect()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_DetectLifeEffect
 
 // @f4 0x142a955e0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DetectLifeEffect {
 extern float DEG_1_DetectLifeEffect;
 extern float fSmallAngleSpeedS_DetectLifeEffect;
 
@@ -439,7 +434,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_DetectLifeEffect()
 {
     fSmallAngleSpeedS_DetectLifeEffect = DEG_1_DetectLifeEffect;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DetectLifeEffect
 
 // @f4 0x142a95600
 namespace ns_init_bhkConvert_vBS2HkScaleSC_DetectLifeEffect {

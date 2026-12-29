@@ -6,7 +6,6 @@
 #include <new>
 
 // @f4 0x1426c8f70
-namespace ns_bnet_ConversionUtil_ConvertEnumT_operator_call_EntitlementsType {
 struct Arg;
 void bnet_ConversionUtil_ConvertEnumT_operator_call_EntitlementsType_Status_bool(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
 
@@ -15,10 +14,8 @@ void bnet_ConversionUtil_ConvertEnumT_operator_call_EntitlementsType(Arg* a, Arg
 {
     bnet_ConversionUtil_ConvertEnumT_operator_call_EntitlementsType_Status_bool(a, b, c, d, false);
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertEnumT_operator_call_EntitlementsType
 
 // @f4 0x1426e15f0
-namespace ns_bnet_ConversionUtil_ConvertEnumT_operator_call_VCCS {
 struct Arg;
 void bnet_ConversionUtil_ConvertEnumT_operator_call_VCCS_Fulfillment_DetailsType_bool(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
 
@@ -27,4 +24,3 @@ void bnet_ConversionUtil_ConvertEnumT_operator_call_VCCS(Arg* a, Arg* b, Arg* c,
 {
     bnet_ConversionUtil_ConvertEnumT_operator_call_VCCS_Fulfillment_DetailsType_bool(a, b, c, d, false);
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertEnumT_operator_call_VCCS

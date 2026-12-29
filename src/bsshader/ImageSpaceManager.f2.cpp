@@ -8,7 +8,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x1427dac90
-namespace ns_ImageSpaceManager_RestoreEOFData {
 extern char PushedData[];
 
 // Copies the shared settings at 0x146722150 into the object, flagging it when the value at +0x10c is positive.
@@ -19,7 +18,6 @@ void ImageSpaceManager_RestoreEOFData(char* object)
         object[0x1b6] = 1;
     }
 }
-}   // namespace ns_ImageSpaceManager_RestoreEOFData
 
 // @f4 0x1427dace0
 namespace ns_ImageSpaceManager_ApplyModifier {

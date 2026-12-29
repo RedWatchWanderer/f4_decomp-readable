@@ -295,7 +295,6 @@ void hknpCollisionDispatcher::dispatchBodyPairs(
 }   // namespace ns_hknpCollisionDispatcher_dispatchBodyPairs
 
 // @f4 0x14176a480
-namespace ns_unregisteredCacheCreator {
 void hkErrStream_ctor(void* buffer, void* message, int size);
 void hkOstream_operator_shl_char_2(void* message, const char* text);
 int hkError_messageError(uint32_t id, void* message, const char* file, int line);
@@ -317,16 +316,13 @@ void unregisteredCacheCreator()
 
     hkErrStream_dtor(message);
 }
-}   // namespace ns_unregisteredCacheCreator
 
 // @f4 0x14176a4f0
-namespace ns_nullCacheCreator {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void nullCacheCreator()
 {
 }
-}   // namespace ns_nullCacheCreator
 
 // @f4 0x14176a560
 namespace ns_hkArrayBase_hknpCollisionCacheRange_reserveExactly {

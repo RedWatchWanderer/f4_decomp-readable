@@ -138,11 +138,9 @@ SettingT<GameSettingCollection> fHazardMinimumSpawnInterval("fHazardMinimumSpawn
 }   // namespace ns_init_fHazardMinimumSpawnInterval
 
 // @f4 0x142b62c60
-namespace ns_atexit_fHazardDefaultTargetInterval {
 // src: PC_PDB_2019 0x1429c16a0: fHazardDefaultTargetInterval. One definition, two functions: its dynamic initializer 0x1429c16a0 and its atexit
 // destructor 0x142b62c60.
 SettingT<GameSettingCollection> fHazardDefaultTargetInterval("fHazardDefaultTargetInterval", 0.25f);
-}   // namespace ns_atexit_fHazardDefaultTargetInterval
 
 // @f4 0x142b62ca0
 namespace ns_atexit_fHazardMinimumSpawnInterval {

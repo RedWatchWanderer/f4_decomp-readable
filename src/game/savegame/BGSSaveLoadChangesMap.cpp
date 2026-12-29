@@ -597,7 +597,6 @@ bool BGSSaveLoadChangesMap_lambda_77f284c4_operator_call(void*, void** handle)
 }   // namespace ns_BGSSaveLoadChangesMap_lambda_77f284c4_operator_call
 
 // @f4 0x140cd8b80
-namespace ns_BGSSaveLoadChangesMap_lambda_77f284c4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -606,7 +605,6 @@ bool BGSSaveLoadChangesMap_lambda_77f284c4_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_BGSSaveLoadChangesMap_lambda_77f284c4_helper_func_cdecl
 
 // @f4 0x140cd8bd0
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchExtractValueFunctor {
@@ -928,7 +926,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSFormChanges(ArrayAllocator*, uint
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSFormChanges
 
 // @f4 0x140cd9580
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSFormChanges {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -944,7 +941,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSFormChanges(void*, void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSFormChanges
 
 // @f4 0x140cd95c0
 namespace ns_BGSUnloadedFormBuffer_DeleteBuffer {
@@ -1488,7 +1484,6 @@ bool BSTScatterTableKernel_SetAt_BGSFormChanges_BSTScatterTableHeapAllocator(Set
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSFormChanges_BSTScatterTableHeapAllocator
 
 // @f4 0x140cd9cc0
-namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSFormChanges_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSFormChanges_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_uint_BGSFormChanges(HashMap* map);
@@ -1509,7 +1504,6 @@ void BSTScatterTableBase_SetAtImpl_uint_BGSFormChanges_BSTScatterTableHeapAlloca
         BSTScatterTableBase_Rehash_uint_BGSFormChanges(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSFormChanges_BSTScatterTableHeapAllocator
 
 // @f4 0x142a9c310
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadChangesMap {

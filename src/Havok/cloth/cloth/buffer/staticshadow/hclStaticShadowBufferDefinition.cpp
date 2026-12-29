@@ -57,7 +57,6 @@ Object* hclStaticShadowBufferDefinition_ctor(Object* apThis)
 }   // namespace ns_hclStaticShadowBufferDefinition_ctor
 
 // @f4 0x141f8b930
-namespace ns_hclStaticShadowBufferDefinition_checkBufferValidity {
 void hclBufferDefinition_checkBufferValidity(void*, void*);
 
 void* hclStaticShadowBufferDefinition_checkBufferValidity(void* apArg1, void* apArg2)
@@ -65,4 +64,3 @@ void* hclStaticShadowBufferDefinition_checkBufferValidity(void* apArg1, void* ap
     hclBufferDefinition_checkBufferValidity(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_hclStaticShadowBufferDefinition_checkBufferValidity

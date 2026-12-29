@@ -30,7 +30,6 @@ void NiStepRotKey::Interpolate(float fraction, const NiAnimationKey* startKey, c
 }   // namespace ns_NiStepRotKey_Interpolate
 
 // @f4 0x142af21b0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiStepRotKey {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiStepRotKey;
@@ -45,10 +44,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiStepRotKey()
 
     ISQRT_ADDITIVE_CONSTANT_NiStepRotKey = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiStepRotKey
 
 // @f4 0x142af21d0
-namespace ns_init_ISQRT_FACTOR_NiStepRotKey {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -66,4 +63,3 @@ void init_ISQRT_FACTOR_NiStepRotKey()
 
     ISQRT_FACTOR_NiStepRotKey = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiStepRotKey

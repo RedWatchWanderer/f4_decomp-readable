@@ -155,7 +155,6 @@ void StatusEntryVector::std_vector_Reallocate_JsonBuilder(unsigned __int64 _Coun
 }   // namespace ns_std_vector_Reallocate_JsonBuilder
 
 // @f4 0x142676530
-namespace ns_std_vector_Reserve_JsonBuilder {
 // Pointer vector: make room for count more elements (std::vector::_Reserve pattern), growing by half.
 
 void std_vector_Reallocate_JsonBuilder(std::vector<void*>* vec, unsigned __int64 newCapacity);
@@ -174,7 +173,6 @@ void std_vector_Reserve_JsonBuilder(std::vector<void*>* vec, unsigned __int64 co
         std_vector_Reallocate_JsonBuilder(vec, cap);
     }
 }
-}   // namespace ns_std_vector_Reserve_JsonBuilder
 
 // @f4 0x1426765d0
 namespace ns_std_vector_Xlen_JsonBuilder {
@@ -267,7 +265,6 @@ double std_uniform_real_double_operator_call(RandomRange* self)
 }   // namespace ns_std_uniform_real_double_operator_call
 
 // @f4 0x14267d990
-namespace ns_std_Copy_impl_wchar_t_wchar_t {
 extern void* (*imp_memmove)(void* destination, const void* source, uint64_t count);
 
 uint64_t* std_Copy_impl_wchar_t_wchar_t(uint64_t* sourceBegin, uint64_t* sourceEnd, uint64_t* destination)
@@ -276,7 +273,6 @@ uint64_t* std_Copy_impl_wchar_t_wchar_t(uint64_t* sourceBegin, uint64_t* sourceE
     imp_memmove(destination, sourceBegin, count * sizeof(uint64_t));
     return destination + count;
 }
-}   // namespace ns_std_Copy_impl_wchar_t_wchar_t
 
 // @f4 0x14267d9d0
 namespace ns_std_Copy_impl_wchar_t_wchar_t_Scalar_ptr_iterator_tag {
@@ -315,7 +311,6 @@ int std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Ucopy_wchar_t(void* a_cont
 }   // namespace ns_std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Ucopy_wchar_t
 
 // @f4 0x14267dae0
-namespace ns_std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_Nonscalar_ptr_iterator_tag {
 // addr: 0x1425e85f0
 // src: Fallout copy helper
 
@@ -336,7 +331,6 @@ void* std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_Nonscalar_p
     }
     return output;
 }
-}   // namespace ns_std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_Nonscalar_ptr_iterator_tag
 
 // @f4 0x14267db20
 namespace ns_std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_Scalar_ptr_iterator_tag {
@@ -664,7 +658,6 @@ extern "C" void std_Pop_heap_HttpHeader(void* self, uint8_t* ptr)
 }   // namespace ns_std_Pop_heap_HttpHeader
 
 // @f4 0x142680ad0
-namespace ns_std_Pop_heap_0_HttpHeader {
 extern "C" void std_Adjust_heap_HttpHeader(void* self, void* a, void* b, void* c);
 
 extern "C" void std_Pop_heap_0_HttpHeader(void* self, uint8_t* ptr)
@@ -682,7 +675,6 @@ extern "C" void std_Pop_heap_0_HttpHeader(void* self, uint8_t* ptr)
     int64_t count = (diff - 0x20) >> 5;
     std_Adjust_heap_HttpHeader(self, nullptr, reinterpret_cast<void*>(count), tmp);
 }
-}   // namespace ns_std_Pop_heap_0_HttpHeader
 
 // @f4 0x142680c80
 namespace ns_std_Sort_HttpHeader {
@@ -840,12 +832,10 @@ void std_vector_dtor_HttpHeader_BasicSubString(Object* apArg1)
 }   // namespace ns_std_vector_dtor_HttpHeader_BasicSubString
 
 // @f4 0x142683650
-namespace ns_std_vector_Destroy_BasicSubString {
 // Does nothing (an empty override or callback).
 void std_vector_Destroy_BasicSubString()
 {
 }
-}   // namespace ns_std_vector_Destroy_BasicSubString
 
 // @f4 0x142683660
 namespace ns_std_Vector_alloc_Getal_HttpHeader {
@@ -889,12 +879,10 @@ bool std_vector_Inside_BasicSubString(Obj* self, unsigned __int64 v) { bool a = 
 }   // namespace ns_std_vector_Inside_BasicSubString
 
 // @f4 0x1426836d0
-namespace ns_std_vector_Orphan_range_BasicSubString {
 // Does nothing (an empty override or callback).
 void std_vector_Orphan_range_BasicSubString()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_BasicSubString
 
 // @f4 0x1426836e0
 namespace ns_std_vector_Reallocate_HttpHeader_BasicSubString {
@@ -1541,14 +1529,12 @@ String* std_Move_32_0(String* first, String* last, String* destination)
 }   // namespace ns_std_Move_32_0
 
 // @f4 0x142687870
-namespace ns_std_Rotate_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char {
 void std_Rotate_32_0(void* apA, void* apB, void* apC, int aiD, void* apE);
 
 void std_Rotate_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char(void* apA, void* apB, void* apC)
 {
 	std_Rotate_32_0(apA, apB, apC, 0, 0);
 }
-}   // namespace ns_std_Rotate_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char
 
 // @f4 0x142687890
 namespace ns_std_Rotate_32_0 {
@@ -1730,7 +1716,6 @@ DynFixedString* std_Uninit_copy_32_0(const char* const* first, const char* const
 }   // namespace ns_std_Uninit_copy_32_0
 
 // @f4 0x142687af0
-namespace ns_std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char_Nonscalar_ptr_iterator_tag {
 // addr: 0x1425e85f0
 // src: Fallout copy helper
 
@@ -1751,7 +1736,6 @@ void* std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char(const uint64_t*
     }
     return output;
 }
-}   // namespace ns_std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char_Nonscalar_ptr_iterator_tag
 
 // @f4 0x142687b30
 namespace ns_std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char_Scalar_ptr_iterator_tag {
@@ -1818,7 +1802,6 @@ void std_Uninitialized_copy_32_0(void* apA, void* apB, void* apC, void* apD)
 }   // namespace ns_std_Uninitialized_copy_32_0
 
 // @f4 0x142687bd0
-namespace ns_std_Uninitialized_move_char {
 void* std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
 
 // src: reasoned name (std::_Uninitialized_copy: forwards to the range copy with its iterator-category arguments)
@@ -1826,7 +1809,6 @@ void* UninitializedCopy(void* first, void* last, void* dest, void* allocator)
 {
     return std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char(first, last, dest, allocator, 0, NonscalarPtrIteratorTag());
 }
-}   // namespace ns_std_Uninitialized_move_char
 
 // @f4 0x142687bf0
 namespace ns_std_Uninitialized_move_32_0 {
@@ -2307,7 +2289,6 @@ extern "C" void std_vector_Tidy_32_0(Cls* self)
 }   // namespace ns_std_vector_Tidy_32_0
 
 // @f4 0x14268a020
-namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Xlen {
 // std_vector_char_bnet_impl_StdAllocator_char_Xlen: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -2315,7 +2296,6 @@ void std_vector_char_bnet_impl_StdAllocator_char_Xlen()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Xlen
 
 // @f4 0x14268a040
 namespace ns_std_vector_Xlen_32_0 {
@@ -2835,7 +2815,6 @@ void std_allocator_traits_destroy_Fulfillment(void* unused, Element* object, uin
 }   // namespace ns_std_allocator_traits_destroy_Fulfillment
 
 // @f4 0x14268bf00
-namespace ns_std_vector_dtor_LocalizationData {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* apMemory);
 void std_vector_Destroy_LocalizationData(void* apThis, void* apFirst, void* apLast);
 
@@ -2850,7 +2829,6 @@ void std_vector_dtor_LocalizationData(void** apThis)
 		apThis[2] = 0;
 	}
 }
-}   // namespace ns_std_vector_dtor_LocalizationData
 
 // @f4 0x14268bf40
 namespace ns_std_vector_dtor_Fulfillment {
@@ -3055,7 +3033,6 @@ void std_vector_Destroy_Fulfillment(Allocator* a_alloc, Item* first, Item* last)
 }   // namespace ns_std_vector_Destroy_Fulfillment
 
 // @f4 0x14268cec0
-namespace ns_std_vector_Tidy_LocalizationData {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* apMemory);
 void std_vector_Destroy_LocalizationData(void* apThis, void* apFirst, void* apLast);
 
@@ -3070,7 +3047,6 @@ void std_vector_Tidy_LocalizationData(void** apThis)
 		apThis[2] = 0;
 	}
 }
-}   // namespace ns_std_vector_Tidy_LocalizationData
 
 // @f4 0x14268cf00
 namespace ns_std_vector_Tidy_Fulfillment {
@@ -3760,7 +3736,6 @@ CopiedRecord *UninitializedRangeCopier::std_vector_Ucopy_VCCS(
 }   // namespace ns_std_vector_Ucopy_VCCS
 
 // @f4 0x14268e0b0
-namespace ns_std_vector_Umove_Catalog_Item {
 void std_Uninit_move_Catalog_Item(uintptr_t a, uintptr_t b, uintptr_t c, uint8_t* d, uint64_t e, uint8_t f);
 
 void std_vector_Umove_Catalog_Item(uintptr_t a, uintptr_t b, uintptr_t c, uintptr_t d)
@@ -3769,7 +3744,6 @@ void std_vector_Umove_Catalog_Item(uintptr_t a, uintptr_t b, uintptr_t c, uintpt
     uint8_t* p = reinterpret_cast<uint8_t*>(&holder);
     std_Uninit_move_Catalog_Item(b, c, d, p, 0, *p);
 }
-}   // namespace ns_std_vector_Umove_Catalog_Item
 
 // @f4 0x14268e0f0
 namespace ns_std_Uninit_copy_AssociatedMedia {
@@ -4864,12 +4838,10 @@ bool std_vector_Inside_Catalog_Item(Obj* self, unsigned __int64 v) { bool a = v 
 }   // namespace ns_std_vector_Inside_Catalog_Item
 
 // @f4 0x142691cf0
-namespace ns_std_vector_Orphan_range_Catalog_Item {
 // Does nothing (an empty override or callback).
 void std_vector_Orphan_range_Catalog_Item()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_Catalog_Item
 
 // @f4 0x142691d00
 namespace ns_std_vector_Reallocate_Catalog_Item {
@@ -4998,7 +4970,6 @@ void std_vector_Xlen_AssociatedMedia()
 }   // namespace ns_std_vector_Xlen_AssociatedMedia
 
 // @f4 0x142691f50
-namespace ns_std_vector_Xlen_LocalizationData {
 // std_vector_Xlen_LocalizationData: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -5006,7 +4977,6 @@ void std_vector_Xlen_LocalizationData()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_LocalizationData
 
 // @f4 0x142691f70
 namespace ns_std_vector_Xlen_Catalog_Item {
@@ -5020,7 +4990,6 @@ void std_vector_Xlen_Catalog_Item()
 }   // namespace ns_std_vector_Xlen_Catalog_Item
 
 // @f4 0x142691f90
-namespace ns_std_vector_Xlen_Fulfillment {
 // std_vector_Xlen_Fulfillment: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -5028,7 +4997,6 @@ void std_vector_Xlen_Fulfillment()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_Fulfillment
 
 // @f4 0x142691fb0
 namespace ns_std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_Xlen {
@@ -5376,12 +5344,10 @@ bool std_vector_Inside_CMS(Obj* self, unsigned __int64 v) { bool a = v < self->m
 }   // namespace ns_std_vector_Inside_CMS
 
 // @f4 0x142694570
-namespace ns_std_vector_Orphan_range_CMS {
 // Does nothing (an empty override or callback).
 void std_vector_Orphan_range_CMS()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_CMS
 
 // @f4 0x142694580
 namespace ns_std_vector_Reallocate_CMS {
@@ -6110,7 +6076,6 @@ void FreePair(void* unused, Pair* p) {
 }   // namespace ns_std_allocator_traits_destroy_Status
 
 // @f4 0x142695a30
-namespace ns_std_vector_dtor_Status {
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void* apMemory);
 void std_vector_Destroy_Status(void* apThis, void* apFirst, void* apLast);
 
@@ -6125,7 +6090,6 @@ void std_vector_dtor_Status(void** apThis)
 		apThis[2] = 0;
 	}
 }
-}   // namespace ns_std_vector_dtor_Status
 
 // @f4 0x142696860
 namespace ns_std_vector_Destroy_Status {
@@ -6199,12 +6163,10 @@ bool std_vector_Inside_Status(Obj* self, unsigned __int64 v) { bool a = v < self
 }   // namespace ns_std_vector_Inside_Status
 
 // @f4 0x142696980
-namespace ns_std_vector_Orphan_range_Status {
 // Does nothing (an empty override or callback).
 void std_vector_Orphan_range_Status()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_Status
 
 // @f4 0x142696990
 namespace ns_std_vector_Reallocate_Status {
@@ -6332,7 +6294,6 @@ void std_vector_Tidy_Status(void** apThis)
 }   // namespace ns_std_vector_Tidy_Status
 
 // @f4 0x142696b70
-namespace ns_std_vector_Xlen_Status {
 // std_vector_Xlen_Status: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -6340,7 +6301,6 @@ void std_vector_Xlen_Status()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_Status
 
 // @f4 0x142696cf0
 namespace ns_std_vector_clear_Status {
@@ -7140,12 +7100,10 @@ void std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_dtor(void)
 }   // namespace ns_std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_dtor
 
 // @f4 0x14269be30
-namespace ns_std_Vector_const_iterator_Compat_CdpChunk {
 // Does nothing (an empty override or callback).
 void std_Vector_const_iterator_Compat_CdpChunk()
 {
 }
-}   // namespace ns_std_Vector_const_iterator_Compat_CdpChunk
 
 // @f4 0x14269be40
 namespace ns_std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Destroy {
@@ -7237,12 +7195,10 @@ Result Object::std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Mak
 }   // namespace ns_std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Make_iter
 
 // @f4 0x14269bf40
-namespace ns_std_vector_Orphan_range_CdpChunk {
 // Does nothing (an empty override or callback).
 void std_vector_Orphan_range_CdpChunk()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_CdpChunk
 
 // @f4 0x14269bf50
 namespace ns_std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Reallocate {
@@ -7731,7 +7687,6 @@ void ChunkVector::std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_
 }   // namespace ns_std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_resize
 
 // @f4 0x14269ee10
-namespace ns_std_Find_if_bnet_ElementNode_bnet_KeyIs {
 int bnet_impl_StringUtil_Compare_char_uint64(__int64, __int64, __int64);
 
 static inline const uint64_t& min_id(const uint64_t& a, const uint64_t& b)
@@ -7777,7 +7732,6 @@ __int64 std_Find_if_bnet_ElementNode_bnet_KeyIs(__int64 first, __int64 last, __i
     return first;
 }
 }
-}   // namespace ns_std_Find_if_bnet_ElementNode_bnet_KeyIs
 
 // @f4 0x14269ef30
 namespace ns_std_vector_Umove_BasicSubString_char {
@@ -8026,7 +7980,6 @@ void std_vector_Tidy_BasicSubString_char(Object* apArg1)
 }   // namespace ns_std_vector_Tidy_BasicSubString_char
 
 // @f4 0x1426a0670
-namespace ns_std_vector_Xlen_BasicSubString_char {
 // std_vector_Xlen_BasicSubString_char: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -8034,7 +7987,6 @@ void std_vector_Xlen_BasicSubString_char()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_BasicSubString_char
 
 // @f4 0x1426a0990
 namespace ns_std_vector_push_back_BasicSubString_char {
@@ -9763,14 +9715,12 @@ void std_Rotate_10(E48* first, E48* mid, E48* last)
 }   // namespace ns_std_Rotate_10
 
 // @f4 0x1426a5290
-namespace ns_std_Rotate_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char {
 void std_Rotate_64(void* apA, void* apB, void* apC, int aiD, void* apE);
 
 void std_Rotate_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(void* apA, void* apB, void* apC)
 {
 	std_Rotate_64(apA, apB, apC, 0, 0);
 }
-}   // namespace ns_std_Rotate_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char
 
 // @f4 0x1426a52b0
 namespace ns_std_Rotate_64 {
@@ -9876,14 +9826,12 @@ void std_Rotate_128(E160* first, E160* mid, E160* last)
 }   // namespace ns_std_Rotate_128
 
 // @f4 0x1426a5550
-namespace ns_std_Rotate_bnet_MediaImage {
 void std_Rotate_bnet_MediaImage_int64_bnet_MediaImage(void* apA, void* apB, void* apC, int aiD, void* apE);
 
 void std_Rotate_bnet_MediaImage(void* apA, void* apB, void* apC)
 {
 	std_Rotate_bnet_MediaImage_int64_bnet_MediaImage(apA, apB, apC, 0, 0);
 }
-}   // namespace ns_std_Rotate_bnet_MediaImage
 
 // @f4 0x1426a5570
 namespace ns_std_Rotate_bnet_MediaImage_int64_bnet_MediaImage {
@@ -9964,14 +9912,12 @@ void RotateCycle(Elem* first, Elem* mid, Elem* last, ptrdiff_t*, Elem*) {
 }   // namespace ns_std_Rotate_bnet_MediaImageFile_int64_bnet_MediaImageFile
 
 // @f4 0x1426a5810
-namespace ns_std_Rotate_bnet_MediaLink {
 void std_Rotate_bnet_MediaLink_int64_bnet_MediaLink(void* apA, void* apB, void* apC, int aiD, void* apE);
 
 void std_Rotate_bnet_MediaLink(void* apA, void* apB, void* apC)
 {
 	std_Rotate_bnet_MediaLink_int64_bnet_MediaLink(apA, apB, apC, 0, 0);
 }
-}   // namespace ns_std_Rotate_bnet_MediaLink
 
 // @f4 0x1426a5830
 namespace ns_std_Rotate_bnet_MediaLink_int64_bnet_MediaLink {
@@ -10052,14 +9998,12 @@ void RotateCycle(Elem* first, Elem* mid, Elem* last, ptrdiff_t*, Elem*) {
 }   // namespace ns_std_Rotate_bnet_VCCS_Price_int64_bnet_VCCS_Price
 
 // @f4 0x1426a5ad0
-namespace ns_std_Rotate_bnet_UgcReleaseNote {
 void std_Rotate_bnet_UgcReleaseNote_int64_bnet_UgcReleaseNote(void* apA, void* apB, void* apC, int aiD, void* apE);
 
 void std_Rotate_bnet_UgcReleaseNote(void* apA, void* apB, void* apC)
 {
 	std_Rotate_bnet_UgcReleaseNote_int64_bnet_UgcReleaseNote(apA, apB, apC, 0, 0);
 }
-}   // namespace ns_std_Rotate_bnet_UgcReleaseNote
 
 // @f4 0x1426a5d50
 namespace ns_std_vector_Ucopy_MediaImageFile {

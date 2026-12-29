@@ -316,7 +316,6 @@ void* hkContainerTempAllocator_Allocator_scalar_deleting_dtor(void* object, uint
 }   // namespace ns_hkContainerTempAllocator_Allocator_scalar_deleting_dtor
 
 // @f4 0x141505440
-namespace ns_hkMemoryAllocator_scalar_deleting_dtor {
 void hkMemoryAllocator_dtor(void*);
 
 void* hkMemoryAllocator_scalar_deleting_dtor(void* apArg1)
@@ -324,15 +323,12 @@ void* hkMemoryAllocator_scalar_deleting_dtor(void* apArg1)
     hkMemoryAllocator_dtor(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkMemoryAllocator_scalar_deleting_dtor
 
 // @f4 0x141505470
-namespace ns_hkMemoryAllocator_getExtendedInterface {
 int hkMemoryAllocator_getExtendedInterface()
 {
     return 0;
 }
-}   // namespace ns_hkMemoryAllocator_getExtendedInterface
 
 // @f4 0x141505480
 namespace ns_hkMemoryAllocator_resetPeakMemoryStatistics {
@@ -363,7 +359,6 @@ class hkMemoryAllocator & hkMemoryRouter::temp()
 }   // namespace ns_hkMemoryRouter_temp
 
 // @f4 0x142adfe60
-namespace ns_init_hkContainerDebugAllocator_s_alloc {
 void atexit_atonexit(void (*)());
 void atexit_hkContainerDebugAllocator_s_alloc();
 
@@ -371,10 +366,8 @@ void init_hkContainerDebugAllocator_s_alloc()
 {
     atexit_atonexit(atexit_hkContainerDebugAllocator_s_alloc);
 }
-}   // namespace ns_init_hkContainerDebugAllocator_s_alloc
 
 // @f4 0x142adfe70
-namespace ns_init_hkContainerHeapAllocator_s_alloc {
 void atexit_atonexit(void (*)());
 void atexit_hkContainerHeapAllocator_s_alloc();
 
@@ -382,10 +375,8 @@ void init_hkContainerHeapAllocator_s_alloc()
 {
     atexit_atonexit(atexit_hkContainerHeapAllocator_s_alloc);
 }
-}   // namespace ns_init_hkContainerHeapAllocator_s_alloc
 
 // @f4 0x142adfe80
-namespace ns_init_hkContainerTempAllocator_s_alloc {
 void atexit_atonexit(void (*)());
 void atexit_hkContainerTempAllocator_s_alloc();
 
@@ -393,4 +384,3 @@ void init_hkContainerTempAllocator_s_alloc()
 {
     atexit_atonexit(atexit_hkContainerTempAllocator_s_alloc);
 }
-}   // namespace ns_init_hkContainerTempAllocator_s_alloc

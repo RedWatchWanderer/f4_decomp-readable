@@ -172,7 +172,6 @@ void* LazyResourceOwner::GetResource()
 }   // namespace ns_GameScript_Logger_GetLog
 
 // @f4 0x14131bd10
-namespace ns_GameScript_Logger_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void GameScript_Logger_dtor(void*, int);
@@ -192,12 +191,9 @@ void* GameScript_Logger_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_GameScript_Logger_scalar_deleting_dtor
 
 // @f4 0x14131be10
-namespace ns_BSScript_ErrorLogger_ResetImpl {
 // Does nothing (an empty override or callback).
 void BSScript_ErrorLogger_ResetImpl()
 {
 }
-}   // namespace ns_BSScript_ErrorLogger_ResetImpl

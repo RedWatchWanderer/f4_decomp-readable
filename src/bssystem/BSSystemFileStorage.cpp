@@ -301,7 +301,6 @@ uint32_t FileStorage::Write(uint64_t size, const void* buf)
 }   // namespace ns_BSSystemFileStorage_Read
 
 // @f4 0x141b62df0
-namespace ns_BSSystemFileStorage_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -328,4 +327,3 @@ void* BSSystemFileStorage_scalar_deleting_dtor(void** self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_BSSystemFileStorage_scalar_deleting_dtor

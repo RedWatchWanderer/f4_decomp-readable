@@ -3,28 +3,22 @@
 #include <cstdint>
 
 // @f4 0x141de8bf0
-namespace ns_hkQTransformf_staticClass {
 extern unsigned char hkQTransformfClass[];
 
 void* hkQTransformf_staticClass()
 {
     return hkQTransformfClass;
 }
-}   // namespace ns_hkQTransformf_staticClass
 
 // @f4 0x141de8c00
-namespace ns_finishLoadedObjecthkQTransformf {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkQTransformf() {
 }
-}   // namespace ns_finishLoadedObjecthkQTransformf
 
 // @f4 0x141de8c10
-namespace ns_cleanupLoadedObjecthkQTransformf {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkQTransformf() {
 }
-}   // namespace ns_cleanupLoadedObjecthkQTransformf
 
 // @f4 0x141de8c20
 namespace ns_hkQTransformf_operator_new {
@@ -40,7 +34,6 @@ void * hkQTransformf::operator new(unsigned __int64, void * arg1)
 }   // namespace ns_hkQTransformf_operator_new
 
 // @f4 0x142b009d0
-namespace ns_init_hkQTransformfClass {
 extern unsigned char hkQTransformfClass_Members[];
 extern unsigned char hkQTransformfClass[];
 
@@ -50,4 +43,3 @@ void init_hkQTransformfClass()
 {
     hkClass_ctor(hkQTransformfClass, "hkQTransformf", 0, 32, 0, 0, 0, 0, hkQTransformfClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkQTransformfClass

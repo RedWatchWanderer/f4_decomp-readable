@@ -8,12 +8,10 @@
 #include <intrin.h>
 
 // @f4 0x1417f9e30
-namespace ns_hkVersionUtil_getCurrentVersion {
 const char* hkVersionUtil_getCurrentVersion()
 {
     return "hk_2014.1.0-r1";
 }
-}   // namespace ns_hkVersionUtil_getCurrentVersion
 
 // @f4 0x1417f9e40
 namespace ns_hkVersionUtil_renameMember {
@@ -50,7 +48,6 @@ void hkVersionUtil_renameMember(uint64_t oldObj, uint64_t oldName, uint64_t newO
 }   // namespace ns_hkVersionUtil_renameMember
 
 // @f4 0x1417fa070
-namespace ns_hkPointerMap_hkClass_int_hkContainerHeapAllocator_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -60,4 +57,3 @@ void hkPointerMap_hkClass_int_hkContainerHeapAllocator_dtor(void* apArg1)
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_hkClass_int_hkContainerHeapAllocator_dtor

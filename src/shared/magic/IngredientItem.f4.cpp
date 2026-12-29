@@ -105,8 +105,6 @@ SettingT<GameSettingCollection> fDefaultIngredientSkillUseModifier("fDefaultIngr
 }   // namespace ns_init_fDefaultIngredientSkillUseModifier
 
 // @f4 0x142b53250
-namespace ns_atexit_fDefaultIngredientSkillUseModifier {
 // src: PC_PDB_2019 0x1429a4320: fDefaultIngredientSkillUseModifier. One definition, two functions: its dynamic initializer 0x1429a4320 and its atexit
 // destructor 0x142b53250.
 SettingT<GameSettingCollection> fDefaultIngredientSkillUseModifier("fDefaultIngredientSkillUseModifier", 1.0f);
-}   // namespace ns_atexit_fDefaultIngredientSkillUseModifier

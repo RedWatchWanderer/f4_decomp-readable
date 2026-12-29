@@ -2226,7 +2226,6 @@ void* NiString_operator_add_assign(void* result, void** source)
 }   // namespace ns_NiString_operator_add_assign
 
 // @f4 0x142974c50
-namespace ns_NiString_operator_add_assign_char {
 void NiString_Concatenate_2(void* apThis);
 
 void* NiString_operator_add_assign_char(void* apThis)
@@ -2234,7 +2233,6 @@ void* NiString_operator_add_assign_char(void* apThis)
 	NiString_Concatenate_2(apThis);
 	return apThis;
 }
-}   // namespace ns_NiString_operator_add_assign_char
 
 // @f4 0x142974c70
 namespace ns_NiString_operator_add_assign_char_2 {
@@ -2391,7 +2389,6 @@ SharedString* SharedString::operator_add_char_NiString(char first, const SharedS
 }   // namespace ns_operator_add_char_NiString_2
 
 // @f4 0x142974de0
-namespace ns_operator_add_char_NiString_3 {
 void NiString_Concatenate(uint64_t, uint64_t);
 
 int64_t * operator_add_char_NiString_2(int64_t *argument1,int64_t *argument2,uint64_t argument3)
@@ -2407,7 +2404,6 @@ int64_t * operator_add_char_NiString_2(int64_t *argument1,int64_t *argument2,uin
   NiString_Concatenate((uint64_t)(argument1),(uint64_t)(argument3));
   return argument1;
 }
-}   // namespace ns_operator_add_char_NiString_3
 
 // @f4 0x142974e10
 namespace ns_operator_add_BSFixedString_NiString {
@@ -2534,7 +2530,6 @@ void* NiString_AllocateAndCopy(const char* str)
 }   // namespace ns_NiString_AllocateAndCopy
 
 // @f4 0x142975070
-namespace ns_NiString_AllocateAndCopyHandle {
 uint64_t NiMalloc_uint64(uint64_t);
 
 uint64_t NiString_AllocateAndCopyHandle(uint64_t kHandle)
@@ -2551,7 +2546,6 @@ uint64_t NiString_AllocateAndCopyHandle(uint64_t kHandle)
     static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(callResult1 + 0x18), static_cast<size_t>(value2 + 0x1), reinterpret_cast<const void*>(kHandle), static_cast<size_t>(value2 + 0x1)));
     return callResult1 + 0x18;
 }
-}   // namespace ns_NiString_AllocateAndCopyHandle
 
 // @f4 0x1429750e0
 namespace ns_NiString_Deallocate {

@@ -10,22 +10,16 @@ SettingT<INISettingCollection> iGamepadCursorMouseOverride("iGamepadCursorMouseO
 }   // namespace ns_init_iGamepadCursorMouseOverride
 
 // @f4 0x142c014a0
-namespace ns_atexit_fDefaultGamepadCursorSpeed_G {
 // src: PC_PDB_2019 0x142b159c0: fDefaultGamepadCursorSpeed_G. One definition, two functions: its dynamic initializer 0x142b159c0 and its atexit
 // destructor 0x142c014a0.
 SettingT<INISettingCollection> fDefaultGamepadCursorSpeed_G("fGamepadCursorSpeed:Interface", 1400.0f);
-}   // namespace ns_atexit_fDefaultGamepadCursorSpeed_G
 
 // @f4 0x142c014e0
-namespace ns_atexit_fGamepadCursorDeadzone {
 // src: PC_PDB_2019 0x142b15a30: fGamepadCursorDeadzone. One definition, two functions: its dynamic initializer 0x142b15a30 and its atexit
 // destructor 0x142c014e0.
 SettingT<INISettingCollection> fGamepadCursorDeadzone("fGamepadCursorDeadzone:Interface", 0.07f);
-}   // namespace ns_atexit_fGamepadCursorDeadzone
 
 // @f4 0x142c01520
-namespace ns_atexit_iGamepadCursorMouseOverride {
 // src: PC_PDB_2019 0x142b15aa0: iGamepadCursorMouseOverride. One definition, two functions: its dynamic initializer 0x142b15aa0 and its atexit
 // destructor 0x142c01520.
 SettingT<INISettingCollection> iGamepadCursorMouseOverride("iGamepadCursorMouseOverride:Interface", 1);
-}   // namespace ns_atexit_iGamepadCursorMouseOverride

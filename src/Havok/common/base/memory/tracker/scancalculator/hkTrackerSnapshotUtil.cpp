@@ -3,7 +3,6 @@
 #include "havok_base.h"
 
 // @f4 0x141a9dd10
-namespace ns_hkTrackerSnapshotUtil_createSnapshot {
 extern uint64_t makeSnapshot(uint64_t);
 extern void hkTrackerSnapshot_ctor(uint64_t);
 extern void hkTrackerSnapshot_dtor(uint64_t);
@@ -18,10 +17,8 @@ uint64_t hkTrackerSnapshotUtil_createSnapshot(void)
   hkTrackerSnapshot_dtor((uint64_t)(buffer98));
   return value1;
 }
-}   // namespace ns_hkTrackerSnapshotUtil_createSnapshot
 
 // @f4 0x141a9dd50
-namespace ns_hkTrackerSnapshotUtil_createSnapshot_hkMemoryAllocator {
 extern uint64_t makeSnapshot(uint64_t);
 extern void hkTrackerSnapshot_ctor_hkMemoryAllocator(uint64_t, uint64_t);
 extern void hkTrackerSnapshot_dtor(uint64_t);
@@ -36,7 +33,6 @@ uint64_t hkTrackerSnapshotUtil_createSnapshot_hkMemoryAllocator(uint64_t mem)
   hkTrackerSnapshot_dtor((uint64_t)(buffer98));
   return value1;
 }
-}   // namespace ns_hkTrackerSnapshotUtil_createSnapshot_hkMemoryAllocator
 
 // @f4 0x141a9dd90
 namespace ns_hkTrackerSnapshotUtil_createSnapshot_hkTrackerSnapshot {
@@ -90,7 +86,6 @@ hkTrackerScanSnapshot* hkTrackerSnapshotUtil::createSnapshot(const hkTrackerSnap
 }   // namespace ns_hkTrackerSnapshotUtil_createSnapshot_hkTrackerSnapshot
 
 // @f4 0x141a9dec0
-namespace ns_makeSnapshot {
 extern "C" void hkTrackerSnapshot_init(void* snapshot, void** out, int a, int b);
 extern "C" void hkTrackerSnapshotUtil_createSnapshot_hkTrackerSnapshot(void* snapshot, int zero);
 
@@ -103,7 +98,6 @@ void makeSnapshot(void* snapshot)
     }
     return hkTrackerSnapshotUtil_createSnapshot_hkTrackerSnapshot(snapshot, 0);
 }
-}   // namespace ns_makeSnapshot
 
 // @f4 0x141a9def0
 namespace ns_hkTrackerLayoutCalculator_operator_new {

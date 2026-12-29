@@ -39,7 +39,6 @@ int BSShadowDirectionalLight_Compute_Free()
 }   // namespace ns_BSShadowDirectionalLight_Compute_Free
 
 // @f4 0x142b4d1f0
-namespace ns_init_BSShadowDirectionalLight_Compute_iDirShadowSplits {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -60,7 +59,6 @@ void InitINIPrefSetting_iDirShadowSplits_Display()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_BSShadowDirectionalLight_Compute_iDirShadowSplits);
 }
-}   // namespace ns_init_BSShadowDirectionalLight_Compute_iDirShadowSplits
 
 // @f4 0x142c0a420
 namespace ns_atexit_BSShadowDirectionalLight_Compute_iDirShadowSplits {

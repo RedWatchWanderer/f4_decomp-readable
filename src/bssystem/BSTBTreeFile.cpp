@@ -196,7 +196,6 @@ BSSystemFile::ErrorCode PageFile::Write(const void* apSrc, unsigned __int64 auiP
 }   // namespace ns_BSBTreeFile_PageFile_Write
 
 // @f4 0x141b59590
-namespace ns_BSBTreeFile_PageInfoTable_QRequiredTableSize {
 // Reasoned: the power-of-two capacity for 1.5 times the count (at most 2^31).
 uint32_t BSBTreeFile_PageInfoTable_QRequiredTableSize(uint32_t count)
 {
@@ -207,10 +206,8 @@ uint32_t BSBTreeFile_PageInfoTable_QRequiredTableSize(uint32_t count)
         size += size;
     return size;
 }
-}   // namespace ns_BSBTreeFile_PageInfoTable_QRequiredTableSize
 
 // @f4 0x141b595c0
-namespace ns_BSBTreeFile_PageInfoTable_ctor {
 uint64_t * BSBTreeFile_PageInfoTable_ctor(uint64_t *self,uint64_t appTable,uint32_t auiTableSize,uint64_t apInfoA,uint32_t auiPageCount)
 {
   uint64_t *value1;
@@ -237,15 +234,12 @@ uint64_t * BSBTreeFile_PageInfoTable_ctor(uint64_t *self,uint64_t appTable,uint3
   }
   return self;
 }
-}   // namespace ns_BSBTreeFile_PageInfoTable_ctor
 
 // @f4 0x141b59630
-namespace ns_BSBTreeFile_PageInfoTable_dtor {
 // Does nothing (an empty override or callback).
 void BSBTreeFile_PageInfoTable_dtor()
 {
 }
-}   // namespace ns_BSBTreeFile_PageInfoTable_dtor
 
 // @f4 0x141b59640
 namespace ns_BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile {
@@ -833,15 +827,12 @@ Record* BSBTreeFile_MemoryPager_ctor(Record* self, unsigned int unused, unsigned
 }   // namespace ns_BSBTreeFile_MemoryPager_ctor
 
 // @f4 0x141b59da0
-namespace ns_BSBTreeFile_MemoryPager_dtor {
 // Does nothing (an empty override or callback).
 void BSBTreeFile_MemoryPager_dtor()
 {
 }
-}   // namespace ns_BSBTreeFile_MemoryPager_dtor
 
 // @f4 0x141b59db0
-namespace ns_BSBTreeFile_MemoryPager_AcquireRoot {
 void* BSBTreeFile_MemoryPager_AllocatePage(void* a, void* b, void* c, int* done);
 
 // src: reasoned; sets *done, then forwards everything to BSBTreeFile_MemoryPager_AllocatePage. Name unknown.
@@ -850,7 +841,6 @@ void* BSBTreeFile_MemoryPager_AcquireRoot(void* a, void* b, void* c, int* done)
     *done = 1;
     return BSBTreeFile_MemoryPager_AllocatePage(a, b, c, done);
 }
-}   // namespace ns_BSBTreeFile_MemoryPager_AcquireRoot
 
 // @f4 0x141b59dd0
 namespace ns_BSBTreeFile_MemoryPager_AllocatePage {

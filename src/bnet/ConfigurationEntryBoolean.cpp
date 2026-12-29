@@ -39,7 +39,6 @@ void* bnet_ConfigurationEntryBoolean_ctor(Object* apArg1, void* apArg2, unsigned
 }   // namespace ns_bnet_ConfigurationEntryBoolean_ctor
 
 // @f4 0x1425e9670
-namespace ns_bnet_ConfigurationEntryBoolean_dtor {
 extern const char bnet_ConfigurationEntry_vftable[];
 void bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_dtor(DispatchObject* self);
 
@@ -48,7 +47,6 @@ void bnet_ConfigurationEntryBoolean_dtor(DispatchObject* self)
     self->dispatch = bnet_ConfigurationEntry_vftable;
     bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_dtor(self);
 }
-}   // namespace ns_bnet_ConfigurationEntryBoolean_dtor
 
 // @f4 0x1425ea410
 namespace ns_bnet_ConfigurationEntryBoolean_GetBooleanValue {

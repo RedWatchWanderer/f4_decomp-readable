@@ -42,14 +42,12 @@ void cleanupLoadedObjecthkxSparselyAnimatedBool(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkxSparselyAnimatedBool
 
 // @f4 0x141ab8650
-namespace ns_getVtablehkxSparselyAnimatedBool {
 extern unsigned char hkxSparselyAnimatedBool_vftable[];
 
 void* getVtablehkxSparselyAnimatedBool()
 {
     return hkxSparselyAnimatedBool_vftable;
 }
-}   // namespace ns_getVtablehkxSparselyAnimatedBool
 
 // @f4 0x141ab8660
 namespace ns_hkArray_hkBool_hkContainerHeapAllocator_ctor_hkFinishLoadedObjectFlag {
@@ -224,7 +222,6 @@ void* hkxSparselyAnimatedBool::hkxSparselyAnimatedBool_scalar_deleting_dtor(unsi
 }   // namespace ns_hkxSparselyAnimatedBool_scalar_deleting_dtor
 
 // @f4 0x142aea680
-namespace ns_init_hkxSparselyAnimatedBoolClass {
 extern unsigned char hkxSparselyAnimatedBoolClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkxSparselyAnimatedBoolClass[];
@@ -235,7 +232,6 @@ void init_hkxSparselyAnimatedBoolClass()
 {
     hkClass_ctor(hkxSparselyAnimatedBoolClass, "hkxSparselyAnimatedBool", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkxSparselyAnimatedBoolClass_Members, 2, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkxSparselyAnimatedBoolClass
 
 // @f4 0x142aea6f0
 namespace ns_init_hkxSparselyAnimatedBoolTypeInfo {

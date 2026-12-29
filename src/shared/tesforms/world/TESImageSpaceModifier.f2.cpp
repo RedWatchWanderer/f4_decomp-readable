@@ -159,7 +159,6 @@ void TESImageSpaceModifier_Apply(Modifier* modifier, float elapsed, float weight
 }   // namespace ns_TESImageSpaceModifier_Apply
 
 // @f4 0x14039be20
-namespace ns_NiColorA_operator_eq {
 extern "C" bool NiColorA_operator_eq(const float* self, const float* other)
 {
     if (self[0] == other[0] &&
@@ -171,4 +170,3 @@ extern "C" bool NiColorA_operator_eq(const float* self, const float* other)
     }
     return false;
 }
-}   // namespace ns_NiColorA_operator_eq

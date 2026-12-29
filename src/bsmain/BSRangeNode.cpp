@@ -65,7 +65,6 @@ BSRangeNode* BSRangeNode::CreateClone(NiCloningProcess* process)
 }   // namespace ns_BSRangeNode_CreateClone
 
 // @f4 0x141cbfd90
-namespace ns_BSRangeNode_CopyMembers {
 extern "C" void BSNiNode_CopyMembers(void* self);
 extern "C" void BSRangeNode_SetCurrent(void* self, uint8_t value);
 
@@ -79,7 +78,6 @@ extern "C" void BSRangeNode_CopyMembers(void* self, void* other)
     uint8_t value = src[0x141];
     BSRangeNode_SetCurrent(other, value);
 }
-}   // namespace ns_BSRangeNode_CopyMembers
 
 // @f4 0x141cbfde0
 namespace ns_BSRangeNode_LoadBinary {
@@ -137,7 +135,6 @@ uint64_t BSRangeNode_LoadBinary(uint64_t self, uint64_t arStream)
 }   // namespace ns_BSRangeNode_LoadBinary
 
 // @f4 0x141cbfe90
-namespace ns_BSRangeNode_LinkObject {
 void NiNode_LinkObject();
 
 void BSRangeNode_LinkObject(void)
@@ -145,10 +142,8 @@ void BSRangeNode_LinkObject(void)
     NiNode_LinkObject();
     return;
 }
-}   // namespace ns_BSRangeNode_LinkObject
 
 // @f4 0x141cbfea0
-namespace ns_BSRangeNode_RegisterStreamables {
 unsigned char NiNode_RegisterStreamables();
 
 bool BSRangeNode_RegisterStreamables()
@@ -156,7 +151,6 @@ bool BSRangeNode_RegisterStreamables()
     unsigned char result = NiNode_RegisterStreamables();
     return result != 0;
 }
-}   // namespace ns_BSRangeNode_RegisterStreamables
 
 // @f4 0x141cbfec0
 namespace ns_BSRangeNode_SaveBinary {
@@ -307,7 +301,6 @@ BSRangeNode_ctor_Object* BSRangeNode_ctor(BSRangeNode_ctor_Object* object)
 }   // namespace ns_BSRangeNode_ctor
 
 // @f4 0x141cc00a0
-namespace ns_BSRangeNode_ctor_NiNode {
 uint64_t BSNiNode_ctor_NiNode(uint64_t, uint64_t, uint8_t);
 
 extern unsigned char BSRangeNode_vftable[];
@@ -319,7 +312,6 @@ uint64_t BSRangeNode_ctor_NiNode(uint64_t self, uint64_t apNode)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSRangeNode_vftable);
     return self;
 }
-}   // namespace ns_BSRangeNode_ctor_NiNode
 
 // @f4 0x141cc00e0
 namespace ns_BSRangeNode_SetCurrent {
@@ -515,7 +507,6 @@ void BSRangeNode::ParseNameForRanges()
 }   // namespace ns_BSRangeNode_ParseNameForRanges
 
 // @f4 0x141cc02a0
-namespace ns_BSRangeNode_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, unsigned char);
@@ -535,7 +526,6 @@ void* BSRangeNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSRangeNode_scalar_deleting_dtor
 
 // @f4 0x141cc0300
 namespace ns_BSRangeNode_GetRTTI {
@@ -598,7 +588,6 @@ void Object::BSRangeNode_SetMin(bool value)
 }   // namespace ns_BSRangeNode_SetMin
 
 // @f4 0x142af4860
-namespace ns_init_BSRangeNode_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSRangeNode_ms_RTTI;
@@ -610,4 +599,3 @@ void init_BSRangeNode_ms_RTTI()
 {
     NiRTTI_ctor(&BSRangeNode_ms_RTTI, "BSRangeNode", &BSNiNode_ms_RTTI);
 }
-}   // namespace ns_init_BSRangeNode_ms_RTTI

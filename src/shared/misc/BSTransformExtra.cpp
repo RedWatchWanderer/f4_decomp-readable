@@ -21,7 +21,6 @@ int init_BSTransformExtra_TagS()
 }   // namespace ns_init_BSTransformExtra_TagS
 
 // @f4 0x1429afa20
-namespace ns_init_BSTransformExtra_ms_RTTI {
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t BSTransformExtra_ms_RTTI;
@@ -33,14 +32,11 @@ void RegisterType_BSTransformExtra()
 {
     NiRTTI_ctor(&BSTransformExtra_ms_RTTI, "BSTransformExtra", &NiExtraData_ms_RTTI);
 }
-}   // namespace ns_init_BSTransformExtra_ms_RTTI
 
 // @f4 0x142b59bf0
-namespace ns_atexit_BSTransformExtra_TagS {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BSTransformExtra_TagS;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSTransformExtra_TagS() { BSFixedString_dtor(&BSTransformExtra_TagS); }
-}   // namespace ns_atexit_BSTransformExtra_TagS

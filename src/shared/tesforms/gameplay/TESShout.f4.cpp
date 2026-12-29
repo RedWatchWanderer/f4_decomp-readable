@@ -299,11 +299,9 @@ SettingT<GameSettingCollection> fShoutRumbleSmallMotorDurationV1("fShoutRumbleSm
 }   // namespace ns_init_fShoutRumbleSmallMotorDurationV1
 
 // @f4 0x1429d2780
-namespace ns_init_fShoutRumbleSmallMotorDurationV2 {
 // src: PC_PDB_2019 0x1429d2780: fShoutRumbleSmallMotorDurationV2. One definition, two functions: its dynamic initializer 0x1429d2780 and its atexit
 // destructor 0x142b6ce20.
 SettingT<GameSettingCollection> fShoutRumbleSmallMotorDurationV2("fShoutRumbleSmallMotorDurationV2", 0.0f);
-}   // namespace ns_init_fShoutRumbleSmallMotorDurationV2
 
 // @f4 0x1429d27f0
 namespace ns_init_fShoutRumbleSmallMotorDurationV3 {
@@ -355,11 +353,9 @@ SettingT<GameSettingCollection> fShoutRumbleBigMotorDurationV3("fShoutRumbleBigM
 }   // namespace ns_atexit_fShoutRumbleBigMotorDurationV3
 
 // @f4 0x142b6cd20
-namespace ns_atexit_fShoutRumbleBigMotorFrequencyV1 {
 // src: PC_PDB_2019 0x1429d25c0: fShoutRumbleBigMotorFrequencyV1. One definition, two functions: its dynamic initializer 0x1429d25c0 and its atexit
 // destructor 0x142b6cd20.
 SettingT<GameSettingCollection> fShoutRumbleBigMotorFrequencyV1("fShoutRumbleBigMotorFrequencyV1", 0.0f);
-}   // namespace ns_atexit_fShoutRumbleBigMotorFrequencyV1
 
 // @f4 0x142b6cd60
 namespace ns_atexit_fShoutRumbleBigMotorFrequencyV2 {
@@ -411,11 +407,9 @@ SettingT<GameSettingCollection> fShoutRumbleSmallMotorFrequencyV2("fShoutRumbleS
 }   // namespace ns_atexit_fShoutRumbleSmallMotorFrequencyV2
 
 // @f4 0x142b6cf20
-namespace ns_atexit_fShoutRumbleSmallMotorFrequencyV3 {
 // src: PC_PDB_2019 0x1429d2940: fShoutRumbleSmallMotorFrequencyV3. One definition, two functions: its dynamic initializer 0x1429d2940 and its atexit
 // destructor 0x142b6cf20.
 SettingT<GameSettingCollection> fShoutRumbleSmallMotorFrequencyV3("fShoutRumbleSmallMotorFrequencyV3", 0.0f);
-}   // namespace ns_atexit_fShoutRumbleSmallMotorFrequencyV3
 
 // @f4 0x142b6cf60
 namespace ns_atexit_sShoutFactory {

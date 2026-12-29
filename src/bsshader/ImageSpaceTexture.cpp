@@ -5,12 +5,10 @@
 #include "shared/Texture.h"
 
 // @f4 0x1428cd910
-namespace ns_ImageSpaceTexture_dtor {
 void ImageSpaceTexture_dtor(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
-}   // namespace ns_ImageSpaceTexture_dtor
 
 // @f4 0x1428cd920
 namespace ns_ImageSpaceTexture_SetTextureRenderTarget {
@@ -138,13 +136,11 @@ void ImageSpaceTexture_GetDimensions(IndexedPairTable* table, int32_t* outFirst,
 }   // namespace ns_ImageSpaceTexture_GetDimensions
 
 // @f4 0x1428cda50
-namespace ns_ImageSpaceTexture_GetTexture {
 // Answers the block's secondary link.
 void* ImageSpaceTexture_GetTexture(void** block)
 {
     return block[1];
 }
-}   // namespace ns_ImageSpaceTexture_GetTexture
 
 // @f4 0x1428cda60
 namespace ns_ImageSpaceTexture_GetRenderTarget {

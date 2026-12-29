@@ -10,8 +10,6 @@ SettingT<GameSettingCollection> uQuestTargetRepathInterval("uQuestTargetRepathIn
 }   // namespace ns_init_uQuestTargetRepathInterval
 
 // @f4 0x142b6da20
-namespace ns_atexit_uQuestTargetRepathInterval {
 // src: PC_PDB_2019 0x1429d45e0: uQuestTargetRepathInterval. One definition, two functions: its dynamic initializer 0x1429d45e0 and its atexit
 // destructor 0x142b6da20.
 SettingT<GameSettingCollection> uQuestTargetRepathInterval("uQuestTargetRepathInterval", 5u);
-}   // namespace ns_atexit_uQuestTargetRepathInterval

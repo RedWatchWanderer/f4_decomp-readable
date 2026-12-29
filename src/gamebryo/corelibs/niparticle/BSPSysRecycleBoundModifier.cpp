@@ -680,11 +680,9 @@ void init_BSPSysRecycleBoundModifier_ms_RTTI()
 }   // namespace ns_init_BSPSysRecycleBoundModifier_ms_RTTI
 
 // @f4 0x142bfe2c0
-namespace ns_atexit_BSPSysRecycleBoundModifier_ModifierTagS {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BSPSysRecycleBoundModifier_ModifierTagS;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSPSysRecycleBoundModifier_ModifierTagS() { BSFixedString_dtor(&BSPSysRecycleBoundModifier_ModifierTagS); }
-}   // namespace ns_atexit_BSPSysRecycleBoundModifier_ModifierTagS

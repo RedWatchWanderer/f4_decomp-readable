@@ -324,8 +324,6 @@ SettingT<INIPrefSettingCollection> bEnableStoryManagerLogging("bEnableStoryManag
 }   // namespace ns_atexit_bEnableStoryManagerLogging
 
 // @f4 0x142bc2010
-namespace ns_atexit_iStoryManagerLoggingEvent {
 // src: PC_PDB_2019 0x142a6b130: iStoryManagerLoggingEvent. One definition, two functions: its dynamic initializer 0x142a6b130 and its atexit
 // destructor 0x142bc2010.
 SettingT<INIPrefSettingCollection> iStoryManagerLoggingEvent("iStoryManagerLoggingEvent:General", -1);
-}   // namespace ns_atexit_iStoryManagerLoggingEvent

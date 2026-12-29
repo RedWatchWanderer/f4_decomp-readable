@@ -1250,7 +1250,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESConditionI
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESConditionItem
 
 // @f4 0x142a63880
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESConditionItem {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESConditionItem();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1259,7 +1258,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESCond
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESConditionItem);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESConditionItem
 
 // @f4 0x142a63890
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESConditionItem {
@@ -1344,7 +1342,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESConditionItem()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESConditionItem
 
 // @f4 0x142a63920
-namespace ns_init_bhkConvert_fBS2HkScaleSC_TESConditionItem {
 extern float fHk2BSScaleSC_TESConditionItem;
 extern float fBS2HkScaleSC_TESConditionItem;
 
@@ -1353,7 +1350,6 @@ void init_bhkConvert_fBS2HkScaleSC_TESConditionItem()
 {
     fBS2HkScaleSC_TESConditionItem = 1.0f / fHk2BSScaleSC_TESConditionItem;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESConditionItem
 
 // @f4 0x142a63940
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESConditionItem {
@@ -1450,13 +1446,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESConditionItem
 
 // @f4 0x142bbd050
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESConditionItem {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESConditionItem()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESConditionItem
 
 // @f4 0x142bbd060
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESConditionItem {

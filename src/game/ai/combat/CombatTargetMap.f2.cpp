@@ -116,7 +116,6 @@ bool CombatTargetLocation::CheckAngle(const NiPoint3& arTargetLocation, const Ni
 }   // namespace ns_CombatTargetLocation_CheckAngle
 
 // @f4 0x141093540
-namespace ns_CombatTargetLocationSearch_CalculateActorWidth_CombatTargetMap {
 extern const float fCombatTargetLocationWidthMax_uValue_str; // upper factor
 extern const float fCombatTargetLocationWidthMin_uValue_str; // lower factor
 extern float       DEG_1_CombatTargetMap; // scale
@@ -137,7 +136,6 @@ float CombatTargetLocationSearch_CalculateActorWidth(float a, float b)
     }
     return ratio;
 }
-}   // namespace ns_CombatTargetLocationSearch_CalculateActorWidth_CombatTargetMap
 
 // @f4 0x141093f40
 namespace ns_CombatTargetReservation_FindTargetReservations {

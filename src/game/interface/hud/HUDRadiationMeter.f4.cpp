@@ -397,8 +397,6 @@ SettingT<INISettingCollection> uRadCounterFadeInDurationMS("uRadCounterFadeInDur
 }   // namespace ns_atexit_uRadCounterFadeInDurationMS
 
 // @f4 0x142bcad00
-namespace ns_atexit_uRadCounterFadeOutDurationMS {
 // src: PC_PDB_2019 0x142a80f40: uRadCounterFadeOutDurationMS. One definition, two functions: its dynamic initializer 0x142a80f40 and its atexit
 // destructor 0x142bcad00.
 SettingT<INISettingCollection> uRadCounterFadeOutDurationMS("uRadCounterFadeOutDurationMS:Interface", 250u);
-}   // namespace ns_atexit_uRadCounterFadeOutDurationMS

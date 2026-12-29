@@ -200,13 +200,11 @@ void Scaleform_Render_DDS_DDSDescr_CalcShifts(BitWidths* self)
 }   // namespace ns_Scaleform_Render_DDS_DDSDescr_CalcShifts
 
 // @f4 0x142420ae0
-namespace ns_Scaleform_Render_DDS_FileReader_GetFormat {
 // Returns the fixed value 0x3; what the value means is not known yet.
 int Scaleform_Render_DDS_FileReader_GetFormat()
 {
     return 0x3;
 }
-}   // namespace ns_Scaleform_Render_DDS_FileReader_GetFormat
 
 // @f4 0x142420af0
 namespace ns_Scaleform_Render_DDS_DDSFileImageSource_GetMipmapCount {
@@ -494,7 +492,6 @@ void init_Scaleform_Render_DDS_FileReader_Instance()
 }   // namespace ns_init_Scaleform_Render_DDS_FileReader_Instance
 
 // @f4 0x142c01ba0
-namespace ns_atexit_Scaleform_Render_DDS_FileReader_Instance {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char Scaleform_Render_ImageFileHandler_vftable;
@@ -504,4 +501,3 @@ void atexit_Scaleform_Render_DDS_FileReader_Instance()
 {
     Scaleform_Render_DDS_FileReader_Instance = &Scaleform_Render_ImageFileHandler_vftable;
 }
-}   // namespace ns_atexit_Scaleform_Render_DDS_FileReader_Instance

@@ -2441,11 +2441,9 @@ SettingT<INISettingCollection> fShortPathRadiusMult("fShortPathRadiusMult:Pathfi
 }   // namespace ns_init_fShortPathRadiusMult
 
 // @f4 0x142b3b320
-namespace ns_init_uiMaxFailedUpdatesWaitingForPath {
 // src: PC_PDB_2019 0x142b3b320: uiMaxFailedUpdatesWaitingForPath. One definition, two functions: its dynamic initializer 0x142b3b320 and its atexit
 // destructor 0x142c02a60.
 SettingT<INISettingCollection> uiMaxFailedUpdatesWaitingForPath("uiMaxFailedUpdatesWaitingForPath:Pathfinding", 60u);
-}   // namespace ns_init_uiMaxFailedUpdatesWaitingForPath
 
 // @f4 0x142c02910
 namespace ns_atexit_fMaxDistFromPathRadiusMult {
@@ -2469,11 +2467,9 @@ SettingT<INISettingCollection> fShortPathRadiusMult("fShortPathRadiusMult:Pathfi
 }   // namespace ns_atexit_fShortPathRadiusMult
 
 // @f4 0x142c02a10
-namespace ns_atexit_fTeleportNodeAngleToleranceSC {
 // src: PC_PDB_2019 0x142b3b2b0: fTeleportNodeAngleToleranceSC. One definition, two functions: its dynamic initializer 0x142b3b2b0 and its atexit
 // destructor 0x142c02a10.
 SettingT<INISettingCollection> fTeleportNodeAngleToleranceSC("fTeleportNodeAngleTolerance:Pathfinding", 5.0f);
-}   // namespace ns_atexit_fTeleportNodeAngleToleranceSC
 
 // @f4 0x142c02a60
 namespace ns_atexit_uiMaxFailedUpdatesWaitingForPath {

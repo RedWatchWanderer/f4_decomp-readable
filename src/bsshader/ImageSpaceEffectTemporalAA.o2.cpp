@@ -308,7 +308,6 @@ bool ImageSpaceEffectTemporalAA_IsActive(Object* object)
 }   // namespace ns_ImageSpaceEffectTemporalAA_IsActive
 
 // @f4 0x142874c20
-namespace ns_ImageSpaceEffectTemporalAA_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -328,4 +327,3 @@ void* ImageSpaceEffectTemporalAA_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_ImageSpaceEffectTemporalAA_scalar_deleting_dtor

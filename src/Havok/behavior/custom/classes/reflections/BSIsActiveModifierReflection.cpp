@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x141df16b0
-namespace ns_finishLoadedObjectBSIsActiveModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSIsActiveModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +12,6 @@ void finishLoadedObjectBSIsActiveModifier(void* apThis)
 	if (apThis)
 		BSIsActiveModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSIsActiveModifier
 
 // @f4 0x141df16d0
 namespace ns_cleanupLoadedObjectBSIsActiveModifier {
@@ -52,7 +50,6 @@ void* getVtableBSIsActiveModifier()
 }   // namespace ns_getVtableBSIsActiveModifier
 
 // @f4 0x142b07650
-namespace ns_init_BSIsActiveModifierClass {
 extern unsigned char BSIsActiveModifierClass_Members[];
 extern unsigned char BSIsActiveModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -64,10 +61,8 @@ void init_BSIsActiveModifierClass()
 {
     hkClass_ctor(BSIsActiveModifierClass, "BSIsActiveModifier", hkbModifierClass, 104, 0, 0, 0, 0, BSIsActiveModifierClass_Members, 10, BSIsActiveModifier_Default, 0, 0, 1);
 }
-}   // namespace ns_init_BSIsActiveModifierClass
 
 // @f4 0x142b076c0
-namespace ns_init_BSIsActiveModifierTypeInfo {
 extern const void* BSIsActiveModifierTypeInfo;
 extern const void* BSIsActiveModifierTypeInfo_m_scopedName;
 extern void (*BSIsActiveModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -90,4 +85,3 @@ void init_BSIsActiveModifierTypeInfo()
 	BSIsActiveModifierTypeInfo_m_vtable = pResult;
 	BSIsActiveModifierTypeInfo_m_size = 0x68;
 }
-}   // namespace ns_init_BSIsActiveModifierTypeInfo

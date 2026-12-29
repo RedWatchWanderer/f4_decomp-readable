@@ -332,7 +332,6 @@ void png_reset_filter_heuristics(Object* apArg1, Tag)
 }   // namespace ns_png_reset_filter_heuristics
 
 // @f4 0x14245e660
-namespace ns_png_set_compression_window_bits {
 uint8_t png_warning(int64_t, char *);
 
 void png_set_compression_window_bits(int64_t a1,int a2)
@@ -359,10 +358,8 @@ LAB:
     *(int *)(a1 + 0x1d0) = a2;
     return;
 }
-}   // namespace ns_png_set_compression_window_bits
 
 // @f4 0x14245e6d0
-namespace ns_png_set_compression_method {
 extern "C" void png_warning(void* self, const char* message);
 
 extern "C" void png_set_compression_method(void* self, uint32_t method)
@@ -376,10 +373,8 @@ extern "C" void png_set_compression_method(void* self, uint32_t method)
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x158) |= 0x10;
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x1CC) = method;
 }
-}   // namespace ns_png_set_compression_method
 
 // @f4 0x14245e770
-namespace ns_png_set_text_compression_window_bits {
 uint8_t png_warning(int64_t, char *);
 
 void png_set_text_compression_window_bits(int64_t a1,int a2)
@@ -406,7 +401,6 @@ LAB:
     *(int *)(a1 + 0x1e4) = a2;
     return;
 }
-}   // namespace ns_png_set_text_compression_window_bits
 
 // @f4 0x14245e7e0
 namespace ns_png_set_text_compression_method {

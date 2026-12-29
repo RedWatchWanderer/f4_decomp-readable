@@ -767,7 +767,6 @@ void FOCollisionListener_ObjectDamageImpactData_dtor(uint64_t self)
 }   // namespace ns_FOCollisionListener_ObjectDamageImpactData_dtor
 
 // @f4 0x140631670
-namespace ns_FOCollisionListener_lambda_744f803c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -780,7 +779,6 @@ bool FOCollisionListener_lambda_744f803c_operator_call(const uint32_t& key, void
     }
     return false;
 }
-}   // namespace ns_FOCollisionListener_lambda_744f803c_operator_call
 
 // @f4 0x1406316f0
 namespace ns_FOCollisionListener_lambda_295e3406_operator_call {
@@ -851,7 +849,6 @@ bool FOCollisionListener_lambda_c60bbe2b_operator_call(void* unused, Record** re
 }   // namespace ns_FOCollisionListener_lambda_c60bbe2b_operator_call
 
 // @f4 0x140631840
-namespace ns_FOCollisionListener_lambda_c60bbe2b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -868,7 +865,6 @@ bool FOCollisionListener_lambda_c60bbe2b_helper_func_cdecl(ManagedObject* const&
     }
     return true;
 }
-}   // namespace ns_FOCollisionListener_lambda_c60bbe2b_helper_func_cdecl
 
 // @f4 0x1406318c0
 namespace ns_BSTArray_ctor_FOCollisionListener {
@@ -1270,14 +1266,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOColl
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOCollisionListener
 
 // @f4 0x1429d9020
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FOCollisionListener {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FOCollisionListener(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FOCollisionListener
 
 // @f4 0x1429d9030
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOCollisionListener {
@@ -1310,7 +1304,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOCollisionListener(v
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOCollisionListener
 
 // @f4 0x1429d9060
-namespace ns_init_DEG_15_FOCollisionListener {
 extern float DEG_1_FOCollisionListener;
 extern float real_41700000;
 extern float DEG_15_FOCollisionListener;
@@ -1319,7 +1312,6 @@ void init_DEG_15_FOCollisionListener()
 {
 	DEG_15_FOCollisionListener = real_41700000 * DEG_1_FOCollisionListener;
 }
-}   // namespace ns_init_DEG_15_FOCollisionListener
 
 // @f4 0x1429d9080
 namespace ns_init_DEG_1_FOCollisionListener {
@@ -1356,7 +1348,6 @@ float init_bhkConvert_fBS2HkScaleSC_FOCollisionListener()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_FOCollisionListener
 
 // @f4 0x1429d90d0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_FOCollisionListener {
 extern float DEG_15_FOCollisionListener;
 extern float fMaxAngleToConsiderForwardC_FOCollisionListener;
 
@@ -1364,7 +1355,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_FOCollisionListener()
 {
     fMaxAngleToConsiderForwardC_FOCollisionListener = DEG_15_FOCollisionListener;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_FOCollisionListener
 
 // @f4 0x1429d9160
 namespace ns_init_Movement_Constants_fSmallAngleS_FOCollisionListener {
@@ -1404,7 +1394,6 @@ void init_bhkConvert_vBS2HkScaleSC_FOCollisionListener()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_FOCollisionListener
 
 // @f4 0x1429d91d0
-namespace ns_init_bhkConvert_vHk2BSScaleSC_FOCollisionListener {
 extern float fHk2BSScaleSC_FOCollisionListener;
 extern float vHk2BSScaleSC_FOCollisionListener;
 extern float vHk2BSScaleSC_m128_f32_1_FOCollisionListener;
@@ -1416,7 +1405,6 @@ void init_bhkConvert_vHk2BSScaleSC_FOCollisionListener()
 	vHk2BSScaleSC_m128_f32_1_FOCollisionListener = fHk2BSScaleSC_FOCollisionListener;
 	vHk2BSScaleSC_m128_f32_2_FOCollisionListener = fHk2BSScaleSC_FOCollisionListener;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_FOCollisionListener
 
 // @f4 0x142b700c0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOCollisionListener {

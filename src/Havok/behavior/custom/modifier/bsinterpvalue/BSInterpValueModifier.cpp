@@ -75,14 +75,12 @@ BSInterpValueModifier::BSInterpValueModifier(InterpOptions options)
 }   // namespace ns_BSInterpValueModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f68890
-namespace ns_BSInterpValueModifier_isValid {
 class BSInterpValueModifier;
 
 bool BSInterpValueModifier_isValid(const BSInterpValueModifier*)
 {
     return true;
 }
-}   // namespace ns_BSInterpValueModifier_isValid
 
 // @f4 0x141f688a0
 namespace ns_BSInterpValueModifier_cloneNode {

@@ -1174,7 +1174,6 @@ extern "C" void PipboyMenu_HandleEvent(void* self, void* arg)
 }   // namespace ns_PipboyMenu_HandleEvent_MouseMoveEvent
 
 // @f4 0x140b95530
-namespace ns_PipboyMenu_OnButtonEventRelease {
 void BSFixedString_ctor_char(char**, const char*);
 void atexit_atonexit(char*);
 char* InterfaceStrings_QPipboyMenu();
@@ -1222,7 +1221,6 @@ bool PipboyMenu_OnButtonEventRelease(char* self, char* arEventName)
     UIMessageQueue_AddMessage(value18, result19, 3);
     return true;
 }
-}   // namespace ns_PipboyMenu_OnButtonEventRelease
 
 // @f4 0x140b955f0
 namespace ns_PipboyMenu_ProcessEvent_IdleInputEvent {
@@ -2185,7 +2183,6 @@ extern "C" void PipboyMenu_UpdateSitWaitVisibility(Cls* self)
 }   // namespace ns_PipboyMenu_UpdateSitWaitVisibility
 
 // @f4 0x140b960c0
-namespace ns_PipboyMenu_SetShowingModalMessage {
 void PipboyMenu_RefreshCursor(char*);
 void PipboyManager_TriggerScreenEffect(char*, uint32_t);
 extern char* BSTSingletonSDMBase_pinstanceS_PipboyManager;
@@ -2198,7 +2195,6 @@ void PipboyMenu_SetShowingModalMessage(char* self, uint8_t abShow)
     char* value2 = BSTSingletonSDMBase_pinstanceS_PipboyManager;
     PipboyManager_TriggerScreenEffect(value2, 3);
 }
-}   // namespace ns_PipboyMenu_SetShowingModalMessage
 
 // @f4 0x140b960f0
 namespace ns_ProcessTutorialEvent {
@@ -2463,7 +2459,6 @@ bool PipboyMenu_lambda_00bb7fc2_operator_call(unsigned int* apValue, void** appO
 }   // namespace ns_PipboyMenu_lambda_00bb7fc2_operator_call
 
 // @f4 0x140b96d90
-namespace ns_PipboyMenu_lambda_74acd47f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -2473,7 +2468,6 @@ bool PipboyMenu_lambda_74acd47f_operator_call(unsigned int* apValue, void** appO
 		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_PipboyMenu_lambda_74acd47f_operator_call
 
 // @f4 0x140b96e20
 namespace ns_PipboyMenu_lambda_adf36b61_operator_call {
@@ -2529,7 +2523,6 @@ bool PipboyMenu_lambda_ee9bf4be_operator_call(void*, void** handle)
 }   // namespace ns_PipboyMenu_lambda_ee9bf4be_operator_call
 
 // @f4 0x140b96f10
-namespace ns_PipboyMenu_lambda_ee9bf4be_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
@@ -2542,7 +2535,6 @@ bool PipboyMenu_lambda_ee9bf4be_helper_func_cdecl(EventSink* sink)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_PipboyMenu_lambda_ee9bf4be_helper_func_cdecl
 
 // @f4 0x140b96f40
 namespace ns_PipboyMenu_lambda_75c29e4f_operator_call {

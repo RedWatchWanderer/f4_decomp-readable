@@ -284,12 +284,10 @@ void Scaleform_Render_ImageScanlineBufferImpl_dtor(uint64_t self)
 }   // namespace ns_Scaleform_Render_ImageScanlineBufferImpl_dtor
 
 // @f4 0x142423450
-namespace ns_Scaleform_ArrayBase_operator_index_uchar {
 // src: REASONED adds the offset to the stored base address.
 uintptr_t AddReferencedOffset(const uintptr_t* base, uintptr_t offset) {
     return *base + offset;
 }
-}   // namespace ns_Scaleform_ArrayBase_operator_index_uchar
 
 // @f4 0x142423460
 namespace ns_Scaleform_Render_FileImageSource_scalar_deleting_dtor {

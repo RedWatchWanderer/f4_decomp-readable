@@ -7,7 +7,6 @@
 #include <windows.h>
 
 // @f4 0x141b68b70
-namespace ns_get_crc_table {
 extern const unsigned long crc_table[8][256];
 
 // src: zlib 1.2.7 crc32.c, get_crc_table (the precomputed CRC tables)
@@ -15,7 +14,6 @@ const unsigned long* get_crc_table()
 {
     return (const unsigned long*)crc_table;
 }
-}   // namespace ns_get_crc_table
 
 // @f4 0x141b68b80
 namespace f4m_141b68b80 {
@@ -63,7 +61,6 @@ unsigned long gf2_matrix_times(unsigned long* mat, unsigned long vec)
 }   // namespace f4m_141b68bc0
 
 // @f4 0x141b68be0
-namespace ns_zError {
 extern "C" const char* const z_errmsg[10];
 
 // src: zlib 1.2.7 zutil.c, zError (the message for an error code: z_errmsg[Z_NEED_DICT - err])
@@ -71,10 +68,8 @@ const char* zError(int err)
 {
     return z_errmsg[2 - err];
 }
-}   // namespace ns_zError
 
 // @f4 0x141b68c00
-namespace ns_zcalloc {
 extern "C" void* malloc(size_t size);
 
 // src: zlib 1.2.7 zutil.c, zcalloc (the default allocator; opaque is unused)
@@ -82,10 +77,8 @@ void* zcalloc(void* opaque, unsigned items, unsigned size)
 {
     return malloc(items * size);
 }
-}   // namespace ns_zcalloc
 
 // @f4 0x141b68c10
-namespace ns_zcfree {
 extern "C" void free(void* block);
 
 // src: zlib 1.2.7 zutil.c, zcfree (the default deallocator; opaque is unused)
@@ -93,10 +86,8 @@ void zcfree(void* opaque, void* ptr)
 {
     free(ptr);
 }
-}   // namespace ns_zcfree
 
 // @f4 0x141b68c20
-namespace ns_zlibCompileFlags {
 // src: zlib 1.2.7 zutil.c, zlibCompileFlags (type sizes packed two bits each)
 unsigned long zlibCompileFlags()
 {
@@ -129,16 +120,13 @@ unsigned long zlibCompileFlags()
     }
     return flags;
 }
-}   // namespace ns_zlibCompileFlags
 
 // @f4 0x141b68c30
-namespace ns_zlibVersion {
 // src: zlib 1.2.7 zutil.c, zlibVersion
 const char* zlibVersion()
 {
     return "1.2.7";
 }
-}   // namespace ns_zlibVersion
 
 // @f4 0x141b68c40
 #pragma push_macro("Assert")
@@ -3075,7 +3063,6 @@ common:
 }   // namespace ns_BSHash_MakeDirAndFile
 
 // @f4 0x141b699d0
-namespace ns_BSHash_MakeHashString {
 uint64_t BSsprintf_char_uint64(uint64_t, uint32_t, uint64_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 
 extern unsigned char str_c_02X_c_c_08X[];
@@ -3091,7 +3078,6 @@ void BSHash_MakeHashString(uint64_t self, uint64_t apString)
         BSsprintf_char_uint64(apString, 0x20, reinterpret_cast<uintptr_t>(str_c_02X_c_c_08X), static_cast<uint32_t>(value271), static_cast<uint32_t>(value221), static_cast<uint32_t>(value171), static_cast<uint32_t>(value101), value141);
     }
 }
-}   // namespace ns_BSHash_MakeHashString
 
 // @f4 0x141b69a30
 namespace ns_BSArchiveHeader_ctor {

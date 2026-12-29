@@ -1080,7 +1080,6 @@ PickableClassTraits MakeClassTraits(LocalVM& vm) {
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_Security_MakeClassTraits
 
 // @f4 0x1422a8d00
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_ApplicationDomain {
 void Scaleform_GFx_AS3_Value_Pick_Object(void*);
 
 void* Scaleform_GFx_AS3_Value_operator_assign_ApplicationDomain(void* apArg1)
@@ -1088,10 +1087,8 @@ void* Scaleform_GFx_AS3_Value_operator_assign_ApplicationDomain(void* apArg1)
     Scaleform_GFx_AS3_Value_Pick_Object(apArg1);
     return apArg1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_ApplicationDomain
 
 // @f4 0x1422a8d20
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_LoaderContext {
 void Scaleform_GFx_AS3_Value_Pick_Object(void*);
 
 void* Scaleform_GFx_AS3_Value_operator_assign_LoaderContext(void* apArg1)
@@ -1099,10 +1096,8 @@ void* Scaleform_GFx_AS3_Value_operator_assign_LoaderContext(void* apArg1)
     Scaleform_GFx_AS3_Value_Pick_Object(apArg1);
     return apArg1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_LoaderContext
 
 // @f4 0x1422a8d40
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_SecurityDomain {
 void Scaleform_GFx_AS3_Value_Pick_Object(void*);
 
 void* Scaleform_GFx_AS3_Value_operator_assign_SecurityDomain(void* apArg1)
@@ -1110,10 +1105,8 @@ void* Scaleform_GFx_AS3_Value_operator_assign_SecurityDomain(void* apArg1)
     Scaleform_GFx_AS3_Value_Pick_Object(apArg1);
     return apArg1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_SecurityDomain
 
 // @f4 0x1422a8d70
-namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_SecurityDomain {
 extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
@@ -1133,7 +1126,6 @@ void Scaleform_GFx_AS3_ConvertUnsafe_SecurityDomain(uint64_t to,uint64_t *from)
   Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
   return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_SecurityDomain
 
 // @f4 0x1422a8eb0
 namespace ns_Scaleform_GFx_AS3_Value_Pick_ApplicationDomain {
@@ -1278,7 +1270,6 @@ void Scaleform::GFx::AS3::Value::Pick<Scaleform::GFx::AS3::Instances::fl_system:
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_SecurityDomain
 
 // @f4 0x1422a8fe0
-namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_ApplicationDomain_ctor {
 // Base constructor of the object.
 void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(ConstructedObject* object);
 
@@ -1291,7 +1282,6 @@ ConstructedObject* Scaleform_GFx_AS3_ClassTraits_fl_system_ApplicationDomain_cto
     object->vtable = &Scaleform_GFx_AS3_ClassTraits_fl_system_ApplicationDomain_vftable;
     return object;
 }
-}   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_ApplicationDomain_ctor
 
 // @f4 0x1422a9010
 namespace ns_Scaleform_GFx_AS3_Classes_fl_system_ApplicationDomain_ctor {
@@ -1490,7 +1480,6 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_system_IMEConversionMode_ctor(Object* apA
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_IMEConversionMode_ctor
 
 // @f4 0x1422a91b0
-namespace ns_Scaleform_GFx_AS3_Classes_fl_system_IMEConversionMode_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_system_IMEConversionMode_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
@@ -1508,7 +1497,6 @@ uint64_t * Scaleform_GFx_AS3_Classes_fl_system_IMEConversionMode_ctor(uint64_t *
   self[0x11] = (uint64_t)"UNKNOWN";
   return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_IMEConversionMode_ctor
 
 // @f4 0x1422a9230
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_LoaderContext_ctor {
@@ -1602,7 +1590,6 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_system_Security_ctor(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_Security_ctor
 
 // @f4 0x1422a9300
-namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Security_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_system_Security_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
@@ -1617,7 +1604,6 @@ uint64_t * Scaleform_GFx_AS3_Classes_fl_system_Security_ctor(uint64_t *self)
   self[0xe] = (uint64_t)"remote";
   return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Security_ctor
 
 // @f4 0x1422a9360
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_SecurityDomain_ctor {
@@ -1720,7 +1706,6 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_system_SecurityPanel_ctor(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_SecurityPanel_ctor
 
 // @f4 0x1422a9450
-namespace ns_Scaleform_GFx_AS3_Classes_fl_system_SecurityPanel_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_system_SecurityPanel_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
@@ -1737,7 +1722,6 @@ uint64_t * Scaleform_GFx_AS3_Classes_fl_system_SecurityPanel_ctor(uint64_t *self
   self[0x10] = (uint64_t)"settingsManager";
   return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_SecurityPanel_ctor
 
 // @f4 0x1422a94d0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_System_ctor {
@@ -3346,7 +3330,6 @@ uint8_t* Scaleform_GFx_AS3_InstanceTraits_fl_system_ApplicationDomain_MakeInstan
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_system_ApplicationDomain_MakeInstanceS
 
 // @f4 0x1422aa770
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_system_ApplicationDomain_MakeObject {
 // src: PC_PDB_2019 0x1422aa770 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_vftable[];
@@ -3386,7 +3369,6 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_system_ApplicationDomain_MakeObject(uin
     }
     Scaleform_GFx_AS3_Value_Pick_Object(result, v1);
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_system_ApplicationDomain_MakeObject
 
 // @f4 0x1422aa7f0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_system_LoaderContext_MakeObject {
@@ -3431,7 +3413,6 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_system_LoaderContext_MakeObject(void* a
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_system_LoaderContext_MakeObject
 
 // @f4 0x1422aa860
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_system_SecurityDomain_MakeObject {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_system_SecurityDomain_vftable[];
 
 CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
@@ -3452,10 +3433,8 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_system_SecurityDomain_MakeObject(void*
     }
     return Scaleform_GFx_AS3_Value_Pick_Object(output, created);
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_system_SecurityDomain_MakeObject
 
 // @f4 0x1422aa900
-namespace ns_Scaleform_GFx_AS3_SPtr_Set_fl_system {
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
 RCntPtr** target(RCntPtr** self, RCntPtr** other) {
@@ -3477,7 +3456,6 @@ RCntPtr** target(RCntPtr** self, RCntPtr** other) {
     }
     return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_SPtr_Set_fl_system
 
 // @f4 0x1422aa970
 namespace ns_Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_SetAppDomain {
@@ -3498,7 +3476,6 @@ void Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_SetAppDomain(Object
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_SetAppDomain
 
 // @f4 0x1422aa980
-namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_fl_system {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
 uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_fl_system(uint64_t* self, uint64_t p)
@@ -3521,7 +3498,6 @@ uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_fl_system(uint64_t* self, uint64_t p)
     }
     return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_fl_system
 
 // @f4 0x1422aaa00
 namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_avHardwareDisableGet {
@@ -3582,7 +3558,6 @@ void Capabilities::avHardwareDisableGet(bool&)
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_avHardwareDisableGet
 
 // @f4 0x1422aaba0
-namespace ns_Scaleform_GFx_AS3_Classes_fl_system_ApplicationDomain_currentDomainGet {
 // src: PC_PDB_2019 0x1422aaba0 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_vftable[];
@@ -3650,7 +3625,6 @@ void Scaleform_GFx_AS3_Classes_fl_system_ApplicationDomain_currentDomainGet(uint
     t10 = *(uint64_t*)((uint8_t*)(uint8_t*)t9 + 0x1a0);
     Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAppDomain_SetPtr((uint8_t*)(t8 + (uint64_t)0x40), (uint8_t*)t10);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_ApplicationDomain_currentDomainGet
 
 // @f4 0x1422aac80
 namespace ns_Scaleform_GFx_AS3_Classes_fl_system_SecurityDomain_currentDomainGet {
@@ -4250,28 +4224,22 @@ void Capabilities::hasMP3Get(bool&)
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasMP3Get
 
 // @f4 0x1422ab280
-namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasPrintingGet {
 void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasPrintingGet(void*, unsigned char* result)
 {
     *result = 0;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasPrintingGet
 
 // @f4 0x1422ab290
-namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasScreenBroadcastGet {
 void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasScreenBroadcastGet(void*, unsigned char* result)
 {
     *result = 0;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasScreenBroadcastGet
 
 // @f4 0x1422ab2a0
-namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasScreenPlaybackGet {
 void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasScreenPlaybackGet(void*, unsigned char* result)
 {
     *result = 0;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasScreenPlaybackGet
 
 // @f4 0x1422ab2b0
 namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasStreamingAudioGet {
@@ -4404,12 +4372,10 @@ void Scaleform_GFx_AS3_Classes_fl_system_System_imeGet(const Binding* binding)
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_System_imeGet
 
 // @f4 0x1422ab3a0
-namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_isDebuggerGet {
 void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_isDebuggerGet(void*, unsigned char* result)
 {
     *result = 0;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_isDebuggerGet
 
 // @f4 0x1422ab3b0
 namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_languageGet {
@@ -4430,12 +4396,10 @@ void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_languageGet(const Binding*
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_languageGet
 
 // @f4 0x1422ab3e0
-namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_localFileReadDisableGet {
 void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_localFileReadDisableGet(void*, unsigned char* result)
 {
     *result = 0;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_localFileReadDisableGet
 
 // @f4 0x1422ab470
 #pragma push_macro("F4_ASSTRING_DECL")

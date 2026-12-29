@@ -370,7 +370,6 @@ void Matrix4x4<float>::MultiplyMatrix(const Matrix4x4& m1, const Matrix3x4<float
 }   // namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix3x4
 
 // @f4 0x142325d30
-namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix2x4_2 {
 void Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix2x4(float* out, const float* translation, const float* matrix)
 {
     __m128 t0 = _mm_load_ps(translation);
@@ -401,7 +400,6 @@ void Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix2x4(float* out, const
     _mm_store_ps(out + 8, m2);
     _mm_store_ps(out + 12, m3);
 }
-}   // namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix2x4_2
 
 // @f4 0x142325df0
 namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix3x4_2 {

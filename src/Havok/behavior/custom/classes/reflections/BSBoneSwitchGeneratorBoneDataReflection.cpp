@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 // @f4 0x141df0da0
-namespace ns_finishLoadedObjectBSBoneSwitchGeneratorBoneData {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSBoneSwitchGeneratorBoneData_ctor(void* apThis);
@@ -14,7 +13,6 @@ void finishLoadedObjectBSBoneSwitchGeneratorBoneData(void* apThis)
 	if (apThis)
 		BSBoneSwitchGeneratorBoneData_ctor(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSBoneSwitchGeneratorBoneData
 
 // @f4 0x141df0dc0
 namespace ns_cleanupLoadedObjectBSBoneSwitchGeneratorBoneData {
@@ -53,7 +51,6 @@ void* getVtableBSBoneSwitchGeneratorBoneData()
 }   // namespace ns_getVtableBSBoneSwitchGeneratorBoneData
 
 // @f4 0x142b06680
-namespace ns_init_BSBoneSwitchGeneratorBoneDataClass {
 extern unsigned char BSBoneSwitchGeneratorBoneDataClass_Members[];
 extern unsigned char hkbBindableClass[];
 extern unsigned char BSBoneSwitchGeneratorBoneDataClass[];
@@ -64,10 +61,8 @@ void init_BSBoneSwitchGeneratorBoneDataClass()
 {
     hkClass_ctor(BSBoneSwitchGeneratorBoneDataClass, "BSBoneSwitchGeneratorBoneData", hkbBindableClass, 64, 0, 0, 0, 0, BSBoneSwitchGeneratorBoneDataClass_Members, 2, 0, 0, 0, 1);
 }
-}   // namespace ns_init_BSBoneSwitchGeneratorBoneDataClass
 
 // @f4 0x142b066f0
-namespace ns_init_BSBoneSwitchGeneratorBoneDataTypeInfo {
 extern const char* BSBoneSwitchGeneratorBoneDataTypeInfo;
 extern const char* BSBoneSwitchGeneratorBoneDataTypeInfo_m_scopedName;
 extern void* BSBoneSwitchGeneratorBoneDataTypeInfo_m_finishLoadedObjectFunction;
@@ -88,4 +83,3 @@ void init_BSBoneSwitchGeneratorBoneDataTypeInfo()
 	BSBoneSwitchGeneratorBoneDataTypeInfo_m_vtable = pType;
 	BSBoneSwitchGeneratorBoneDataTypeInfo_m_size = 0x40;
 }
-}   // namespace ns_init_BSBoneSwitchGeneratorBoneDataTypeInfo

@@ -1397,7 +1397,6 @@ AutoRegisterFactory<BSTDerivedCreator<PathingDoor, BSPathingDoor >, BSTSmartPoin
 }   // namespace ns_AutoRegisterFactory_ctor_PathingDoor
 
 // @f4 0x140779200
-namespace ns_BSTScatterTableBase_dtor_BSPathingDoor {
 void BSTScatterTableKernel_NoOpFunctor_BSPathingDoor(char* entry, void** value);
 
 // Destroys every occupied entry and resets the hash map to empty.
@@ -1429,7 +1428,6 @@ void BSTScatterTableBase_dtor_BSPathingDoor(char* map)
         *(unsigned int*)(map + 0xc) = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_BSPathingDoor
 
 // @f4 0x140779350
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PathingDoor {
@@ -1571,7 +1569,6 @@ IBSTCreator<BSPathingDoor>* IBSTCreator_BSPathingDoor_ScalarDeletingDestructor(I
 }   // namespace ns_IBSTCreator_BSPathingDoor_scalar_deleting_dtor
 
 // @f4 0x1407794e0
-namespace ns_BSPathingDoor_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -1597,7 +1594,6 @@ void* BSPathingDoor_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fla
 
     return object;
 }
-}   // namespace ns_BSPathingDoor_scalar_deleting_dtor
 
 // @f4 0x140779530
 namespace ns_PathingDoor_scalar_deleting_dtor {
@@ -1935,7 +1931,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor_2
 
 // @f4 0x140779ae0
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingDoor_2 {
 void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_value, uint32_t a_seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor(char* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, void* a_value, bool* a_inserted);
 void BSTScatterTableBase_Rehash_BSPathingDoor(char* a_map);
@@ -1952,7 +1947,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_Pathin
 		BSTScatterTableBase_Rehash_BSPathingDoor(a_map);
 	}
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingDoor_2
 
 // @f4 0x142a65630
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PathingDoor {
@@ -2135,14 +2129,12 @@ void DestroyINISetting_fExpensiveDoorCost_Pathfinding()
 }   // namespace ns_atexit_fExpensiveDoorCost
 
 // @f4 0x142bbe150
-namespace ns_atexit_BSTSingletonImplicit_instance_BSPathingDoor {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char instance_at_8_PathingDoor;
 void BSTScatterTableBase_dtor_BSPathingDoor(void *object);
 
 void atexit_BSTSingletonImplicit_instance_BSPathingDoor() { BSTScatterTableBase_dtor_BSPathingDoor(&instance_at_8_PathingDoor); }
-}   // namespace ns_atexit_BSTSingletonImplicit_instance_BSPathingDoor
 
 // @f4 0x142bbe160
 namespace ns_atexit_registerPathingDoor {

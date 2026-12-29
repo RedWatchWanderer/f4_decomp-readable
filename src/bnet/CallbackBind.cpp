@@ -5498,7 +5498,6 @@ bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::MakePt
 }   // namespace ns_bnet_CallbackBind_MakePtr_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow
 
 // @f4 0x14266c480
-namespace ns_bnet_CallbackBind_ctor_21 {
 extern const void* const bnet_CallbackBind_vftable_SessionAuthResult_GameAccountExternalAuthenticationFlow[];
 extern uint8_t* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(uint8_t*, const uint8_t*);
 
@@ -5511,7 +5510,6 @@ uint8_t* CopyBoundCallback(uint8_t* dest, const uint8_t* source) {
     *reinterpret_cast<uint64_t*>(dest + 0xe80) = *reinterpret_cast<const uint64_t*>(source + 0xe80);
     return dest;
 }
-}   // namespace ns_bnet_CallbackBind_ctor_21
 
 // @f4 0x14266c4e0
 namespace ns_bnet_CallbackBind_ctor_GameAccountExternalAuthenticationFlow_uint64 {

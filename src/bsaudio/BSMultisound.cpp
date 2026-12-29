@@ -248,7 +248,6 @@ void GetSortedAttenArray_BSScrapArray_AttenIndexPair(AttenArray& arAttenA, const
 }   // namespace ns_GetSortedAttenArray
 
 // @f4 0x141af0720
-namespace ns_BSMultisound_lambda_d1e6de3c_operator_call {
 uint64_t BSSoundHandle_IsValid(uint64_t);
 
 bool BSMultisound_lambda_d1e6de3c_operator_call(uint64_t self, uint64_t arComp)
@@ -260,7 +259,6 @@ bool BSMultisound_lambda_d1e6de3c_operator_call(uint64_t self, uint64_t arComp)
     const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value4);
     return value5 == static_cast<uint8_t>(0);
 }
-}   // namespace ns_BSMultisound_lambda_d1e6de3c_operator_call
 
 // @f4 0x141af0750
 namespace ns_ArrayPartitionRecursive_AttenIndexPair {
@@ -416,7 +414,6 @@ BSContainer::ForEachResult MultisoundArray::ForEach(const Lambda& functor)
 }   // namespace ns_BSTArray_ForEach_BSMultisoundComponent
 
 // @f4 0x141af0990
-namespace ns_QuickSort_AttenIndexPair_lambda_ee4608bb_BSScrapArrayAllocator {
 uint32_t ArrayPartitionRecursive_AttenIndexPair(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_AttenIndexPair(SortList* list, void* context, uint32_t low, uint32_t high);
 
@@ -437,7 +434,6 @@ void QuickSort_AttenIndexPair_lambda_ee4608bb_BSScrapArrayAllocator(SortList* li
         }
     }
 }
-}   // namespace ns_QuickSort_AttenIndexPair_lambda_ee4608bb_BSScrapArrayAllocator
 
 // @f4 0x141af0a10
 namespace ns_BSScrapArray_AttenIndexPair_ctor {
@@ -492,7 +488,6 @@ Obj* BSTArray_AttenIndexPair_BSScrapArrayAllocator_ctor(Obj* self, uint32_t a, u
 }   // namespace ns_BSTArray_AttenIndexPair_BSScrapArrayAllocator_ctor
 
 // @f4 0x141af0ab0
-namespace ns_BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_ctor {
 void BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialSetup(void*, int, int);
 void BSTArrayBase_ctor(void*);
 void BSTArrayHeapAllocator_ctor(void*);
@@ -504,7 +499,6 @@ void* BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_ctor(void* apArg1, in
     BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialSetup(apArg1, apArg2, apArg3);
     return apArg1;
 }
-}   // namespace ns_BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141af0b30
 namespace ns_BSMultisoundComponent_ctor {

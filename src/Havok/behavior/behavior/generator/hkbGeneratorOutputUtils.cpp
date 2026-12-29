@@ -263,14 +263,12 @@ void hkbGeneratorOutputUtils::scaleTracksOnFraction(float fraction, hkbGenerator
 }   // namespace ns_hkbGeneratorOutputUtils_scaleTracksOnFraction
 
 // @f4 0x14188b200
-namespace ns_hkbGeneratorOutputUtils_copyGeneratorOutput {
 void hkbGeneratorOutputUtils_copyTrackData(void*, void*, unsigned char);
 
 void hkbGeneratorOutputUtils_copyGeneratorOutput(void* apArg1, void* apArg2)
 {
     hkbGeneratorOutputUtils_copyTrackData(apArg1, apArg2, 1);
 }
-}   // namespace ns_hkbGeneratorOutputUtils_copyGeneratorOutput
 
 // @f4 0x14188b380
 namespace ns_hkbGeneratorOutputUtils_initTrackInfos {
@@ -887,21 +885,17 @@ int hkbGeneratorOutputUtils::computeNumSparseTrackWeights(const hkbGeneratorOutp
 }   // namespace ns_hkbGeneratorOutputUtils_computeNumSparseTrackWeights
 
 // @f4 0x14188d020
-namespace ns_hkbGeneratorOutputUtils_getSizeOfBoneWeightsBuffer {
 uint64_t hkbGeneratorOutputUtils_getSizeOfBoneWeightsBuffer(uint32_t count)
 {
     uint64_t n = (uint64_t)(uint32_t)(count + 1);
     return (n * 4 + 0xf) & 0xfffffffffffffff0ull;
 }
-}   // namespace ns_hkbGeneratorOutputUtils_getSizeOfBoneWeightsBuffer
 
 // @f4 0x14188d040
-namespace ns_hkbGeneratorOutputUtils_getSizeOfPartitionInfoBuffer {
 int hkbGeneratorOutputUtils_getSizeOfPartitionInfoBuffer()
 {
     return 0x30;
 }
-}   // namespace ns_hkbGeneratorOutputUtils_getSizeOfPartitionInfoBuffer
 
 // @f4 0x14188d050
 namespace ns_hkbGeneratorOutputUtils_isBoneWithinRange {

@@ -2128,7 +2128,6 @@ TargetHolder* TargetHolder::BSTScatterTableEntry_scalar_deleting_dtor_BSPathingL
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPathingLOSGrid
 
 // @f4 0x14251e250
-namespace ns_BSPathingLOSGrid_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -2148,7 +2147,6 @@ void* BSPathingLOSGrid_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSPathingLOSGrid_scalar_deleting_dtor
 
 // @f4 0x14251e2b0
 namespace ns_BSPathingLOSGridCell_scalar_deleting_dtor {
@@ -2597,13 +2595,11 @@ int BSTArray_char_BSTArrayHeapAllocator_QAllocSize_BSPathingLOSGridMap(const Rec
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_QAllocSize_BSPathingLOSGridMap
 
 // @f4 0x14251eb60
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BSPathingLOSGrid_QKey {
 // Returns its argument unchanged.
 void* BSTScatterTableDefaultKVStorage_unsigned_int_BSPathingLOSGrid_QKey(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BSPathingLOSGrid_QKey
 
 // @f4 0x14251eb70
 namespace ns_BSTScatterTableEntry_QKey_BSPathingLOSGrid {

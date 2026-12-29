@@ -716,7 +716,6 @@ bool Owner::CombatGroup_GetTargetIdentified(Source* source)
 }   // namespace ns_CombatGroup_GetTargetIdentified
 
 // @f4 0x141028750
-namespace ns_CombatGroup_GetTargetHostile {
 extern "C" void* Actor_GetActorHandle(void* self, void* out);
 extern "C" void* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(void* self, void* arg);
 extern "C" float real_ff7fffff;
@@ -741,7 +740,6 @@ extern "C" bool CombatGroup_GetTargetHostile(void* self, void* arg)
 fail:
     return false;
 }
-}   // namespace ns_CombatGroup_GetTargetHostile
 
 // @f4 0x1410287b0
 namespace ns_CombatGroup_GetTargetObserved {

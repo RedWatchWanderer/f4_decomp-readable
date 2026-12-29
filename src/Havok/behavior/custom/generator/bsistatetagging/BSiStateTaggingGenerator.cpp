@@ -260,14 +260,12 @@ void BSiStateTaggingGenerator_generate(void*, void*, void** slot, void* value)
 }   // namespace ns_BSiStateTaggingGenerator_generate
 
 // @f4 0x14171c7d0
-namespace ns_BSiStateTaggingGenerator_canRecycleOutput {
 class BSiStateTaggingGenerator;
 
 bool BSiStateTaggingGenerator_canRecycleOutput(const BSiStateTaggingGenerator*)
 {
     return true;
 }
-}   // namespace ns_BSiStateTaggingGenerator_canRecycleOutput
 
 // @f4 0x14171c7e0
 namespace ns_BSiStateTaggingGenerator_updateSync {
@@ -411,7 +409,6 @@ Object* BSiStateTaggingStateListener_ctor_int(Object* apThis, unsigned int auiAr
 }   // namespace ns_BSiStateTaggingStateListener_ctor_int
 
 // @f4 0x14171c940
-namespace ns_BSiStateTaggingStateListener_ctor_hkFinishLoadedObjectFlag {
 extern const char BSiStateTaggingStateListener_vftable[];
 
 DispatchObject* BSiStateTaggingStateListener_ctor_hkFinishLoadedObjectFlag(DispatchObject* self)
@@ -419,7 +416,6 @@ DispatchObject* BSiStateTaggingStateListener_ctor_hkFinishLoadedObjectFlag(Dispa
     self->dispatch = BSiStateTaggingStateListener_vftable;
     return self;
 }
-}   // namespace ns_BSiStateTaggingStateListener_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x14171c960
 namespace ns_BSiStateTaggingStateListener_ctor_BSiStateTaggingGenerator {
@@ -455,17 +451,14 @@ Object* BSiStateTaggingStateListener_ctor_BSiStateTaggingGenerator(Object* apThi
 }   // namespace ns_BSiStateTaggingStateListener_ctor_BSiStateTaggingGenerator
 
 // @f4 0x14171c990
-namespace ns_BSiStateTaggingStateListener_operator_assign {
 // src: REASONED copies the observed fields in order.
 uint32_t* CopyDword10To10And14To14(uint32_t* dest, const uint32_t* src) {
     dest[4] = src[4];
     dest[5] = src[5];
     return dest;
 }
-}   // namespace ns_BSiStateTaggingStateListener_operator_assign
 
 // @f4 0x14171c9b0
-namespace ns_BSiStateTaggingStateListener_getClassType {
 void BSiStateTaggingStateListener_staticClass();
 
 void BSiStateTaggingStateListener_getClassType(void)
@@ -473,17 +466,14 @@ void BSiStateTaggingStateListener_getClassType(void)
     BSiStateTaggingStateListener_staticClass();
     return;
 }
-}   // namespace ns_BSiStateTaggingStateListener_getClassType
 
 // @f4 0x14171c9c0
-namespace ns_BSiStateTaggingStateListener_clone {
 class BSiStateTaggingStateListener;
 
 int BSiStateTaggingStateListener_clone(const BSiStateTaggingStateListener*)
 {
     return 0;
 }
-}   // namespace ns_BSiStateTaggingStateListener_clone
 
 // @f4 0x14171c9d0
 namespace ns_BSiStateTaggingStateListener_onEnterImplementation {

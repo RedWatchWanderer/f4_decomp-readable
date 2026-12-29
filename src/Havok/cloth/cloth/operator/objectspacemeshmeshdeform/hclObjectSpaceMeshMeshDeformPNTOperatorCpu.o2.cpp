@@ -111,17 +111,14 @@ void MeshDeformPNTOperator::hclObjectSpaceMeshMeshDeformPNTOperator_dtor()
 }   // namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_dtor
 
 // @f4 0x141eb96f0
-namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_spuElfsSupported {
 class hclObjectSpaceMeshMeshDeformPNTOperator;
 
 unsigned int hclObjectSpaceMeshMeshDeformPNTOperator_spuElfsSupported(const hclObjectSpaceMeshMeshDeformPNTOperator*)
 {
     return 0x1u;
 }
-}   // namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_spuElfsSupported
 
 // @f4 0x141eb9700
-namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_spuSupported {
 void hclObjectSpaceMeshMeshDeformOperator_spuSupported(void*, void*);
 
 void* hclObjectSpaceMeshMeshDeformPNTOperator_spuSupported(void* apArg1, void* apArg2)
@@ -129,7 +126,6 @@ void* hclObjectSpaceMeshMeshDeformPNTOperator_spuSupported(void* apArg1, void* a
     hclObjectSpaceMeshMeshDeformOperator_spuSupported(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_spuSupported
 
 // @f4 0x141eb9720
 namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_getBufferUsage {

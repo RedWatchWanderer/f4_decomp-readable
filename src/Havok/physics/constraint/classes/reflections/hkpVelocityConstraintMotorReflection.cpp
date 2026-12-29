@@ -17,7 +17,6 @@ void* hkpVelocityConstraintMotor_staticClass()
 }   // namespace ns_hkpVelocityConstraintMotor_staticClass
 
 // @f4 0x141de8df0
-namespace ns_finishLoadedObjecthkpVelocityConstraintMotor {
 extern uint8_t hkpVelocityConstraintMotor_vftable;
 
 void finishLoadedObjecthkpVelocityConstraintMotor(void* p)
@@ -27,7 +26,6 @@ void finishLoadedObjecthkpVelocityConstraintMotor(void* p)
         *(void**)p = &hkpVelocityConstraintMotor_vftable;
     }
 }
-}   // namespace ns_finishLoadedObjecthkpVelocityConstraintMotor
 
 // @f4 0x141de8e10
 namespace ns_cleanupLoadedObjecthkpVelocityConstraintMotor {
@@ -105,7 +103,6 @@ void * hkpVelocityConstraintMotor::operator new(unsigned __int64, void * arg1)
 }   // namespace ns_hkpVelocityConstraintMotor_operator_new_hkpVelocityConstraintMotorReflection
 
 // @f4 0x141de8e60
-namespace ns_hkpVelocityConstraintMotor_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -119,7 +116,6 @@ void hkpVelocityConstraintMotor_operator_delete(GameObject* object, uint64_t ind
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkpVelocityConstraintMotor_operator_delete
 
 // @f4 0x141de8eb0
 namespace ns_hkpVelocityConstraintMotor_scalar_deleting_dtor {
@@ -165,7 +161,6 @@ void init_hkpVelocityConstraintMotorClass()
 }   // namespace ns_init_hkpVelocityConstraintMotorClass
 
 // @f4 0x142b00df0
-namespace ns_init_hkpVelocityConstraintMotorTypeInfo {
 extern const char* hkpVelocityConstraintMotorTypeInfo;
 extern const char* hkpVelocityConstraintMotorTypeInfo_m_scopedName;
 extern void* hkpVelocityConstraintMotorTypeInfo_m_finishLoadedObjectFunction;
@@ -186,4 +181,3 @@ void init_hkpVelocityConstraintMotorTypeInfo()
 	hkpVelocityConstraintMotorTypeInfo_m_vtable = pType;
 	hkpVelocityConstraintMotorTypeInfo_m_size = 0x30;
 }
-}   // namespace ns_init_hkpVelocityConstraintMotorTypeInfo

@@ -237,7 +237,6 @@ extern "C" void MovementMessageApproachingDoor_dtor(Cls* self)
 }   // namespace ns_MovementMessageApproachingDoor_dtor
 
 // @f4 0x142534cf0
-namespace ns_MovementMessageApproachingDoor_GetType {
 extern int icrc_MovementMessageActivateDoor;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -249,7 +248,6 @@ int MovementMessageApproachingDoor_GetType()
     }
     return icrc_MovementMessageActivateDoor;
 }
-}   // namespace ns_MovementMessageApproachingDoor_GetType
 
 // @f4 0x142534d30
 namespace ns_MovementMessageApproachingDoor_GetClassType {
@@ -267,7 +265,6 @@ int MovementMessageApproachingDoor_GetClassType()
 }   // namespace ns_MovementMessageApproachingDoor_GetClassType
 
 // @f4 0x142534da0
-namespace ns_MovementMessageActivateDoor_ctor {
 extern uint8_t MovementMessageDoor_vftable[];
 extern uint8_t MovementMessageActivateDoor_vftable_MovementMessageDoor[];
 extern uint8_t MovementMessageActivateDoor_vftable_IPathFollowerAction[];
@@ -288,7 +285,6 @@ uint64_t * MovementMessageActivateDoor_ctor(uint64_t *self,int64_t *aspDoor)
   self[3] = (uint64_t)MovementMessageActivateDoor_vftable_IPathFollowerAction;
   return self;
 }
-}   // namespace ns_MovementMessageActivateDoor_ctor
 
 // @f4 0x142534df0
 namespace ns_MovementMessageActivateDoor_dtor {
@@ -343,7 +339,6 @@ int MovementMessageActivateDoor_GetType()
 }   // namespace ns_MovementMessageActivateDoor_GetType
 
 // @f4 0x142534e90
-namespace ns_MovementMessageActivateDoor_GetClassType {
 extern int icrc_MovementMessageActivateDoor_2;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -355,7 +350,6 @@ int MovementMessageActivateDoor_GetClassType()
     }
     return icrc_MovementMessageActivateDoor_2;
 }
-}   // namespace ns_MovementMessageActivateDoor_GetClassType
 
 // @f4 0x142534ed0
 namespace ns_MovementMessageActivateDoor_GetPathFollowerActionInterface {
@@ -1083,7 +1077,6 @@ MovementMessage* Creator::BSTDerivedCreator_MovementMessageActivateDoor_Movement
 
 // @f4 0x1425356e0
 #pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_MovementMessageActivateDoor_MovementMessage_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementMessage_DESTRUCTOR_DECLARED
@@ -1094,7 +1087,6 @@ void BSTDerivedCreator_MovementMessageActivateDoor_MovementMessage_Destroy(void*
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_MovementMessageActivateDoor_MovementMessage_Destroy
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
 // @f4 0x142535700
@@ -1126,7 +1118,6 @@ void init_DEG_15_MovementMessageActivateDoor()
 }   // namespace ns_init_DEG_15_MovementMessageActivateDoor
 
 // @f4 0x142b3c3e0
-namespace ns_init_DEG_1_MovementMessageActivateDoor {
 extern float DEG_TO_RAD_MovementMessageActivateDoor;
 extern float DEG_1_MovementMessageActivateDoor;
 
@@ -1134,7 +1125,6 @@ void init_DEG_1_MovementMessageActivateDoor()
 {
     DEG_1_MovementMessageActivateDoor = DEG_TO_RAD_MovementMessageActivateDoor;
 }
-}   // namespace ns_init_DEG_1_MovementMessageActivateDoor
 
 // @f4 0x142b3c400
 namespace ns_init_autoRegisterMovementMessageActivateDoor {
@@ -1157,7 +1147,6 @@ void init_autoRegisterMovementMessageActivateDoor()
 }   // namespace ns_init_autoRegisterMovementMessageActivateDoor
 
 // @f4 0x142b3c450
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementMessageActivateDoor {
 extern float DEG_15_MovementMessageActivateDoor;
 extern float fMaxAngleToConsiderForwardC_MovementMessageActivateDoor;
 
@@ -1165,7 +1154,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementMessageActivate
 {
     fMaxAngleToConsiderForwardC_MovementMessageActivateDoor = DEG_15_MovementMessageActivateDoor;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementMessageActivateDoor
 
 // @f4 0x142b3c470
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementMessageActivateDoor {
@@ -1179,7 +1167,6 @@ void init_Movement_Constants_fSmallAngleS_MovementMessageActivateDoor()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementMessageActivateDoor
 
 // @f4 0x142b3c490
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementMessageActivateDoor {
 extern float DEG_1_MovementMessageActivateDoor;
 extern float fSmallAngleSpeedS_MovementMessageActivateDoor;
 
@@ -1187,7 +1174,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementMessageActivateDoor()
 {
     fSmallAngleSpeedS_MovementMessageActivateDoor = DEG_1_MovementMessageActivateDoor;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementMessageActivateDoor
 
 // @f4 0x142c03160
 namespace ns_atexit_autoRegisterMovementMessageActivateDoor {

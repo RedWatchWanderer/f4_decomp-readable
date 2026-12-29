@@ -473,7 +473,6 @@ void* bnet_impl_Memory_New_SessionQuickCreateRequest(void* p1, void* p2, unsigne
 }   // namespace ns_bnet_impl_Memory_New_SessionQuickCreateRequest
 
 // @f4 0x1426564d0
-namespace ns_bnet_impl_Memory_AllocateInstance_BeamAuthResult {
 // bnet_impl_Memory_AllocateInstance_BeamAuthResult: calls the function the global bnet_impl_Memory_s_allocator_address points to with 0x470.
 // src: reasoned (name unknown)
 extern void (*bnet_impl_Memory_s_allocator_address)(uint32_t a_value);
@@ -482,7 +481,6 @@ void bnet_impl_Memory_AllocateInstance_BeamAuthResult()
 {
     bnet_impl_Memory_s_allocator_address(0x470);
 }
-}   // namespace ns_bnet_impl_Memory_AllocateInstance_BeamAuthResult
 
 // @f4 0x1426564e0
 namespace ns_bnet_impl_Memory_AllocateInstance_SessionAuthResult_UserCredentialsAuthenticationFlow {
@@ -755,7 +753,6 @@ CallbackBind* CallbackBind::MoveClone() {
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_14
 
 // @f4 0x142656aa0
-namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_7 {
 extern "C" __declspec(dllimport) void* __stdcall bnet_impl_Memory_s_allocator(int);
 
 void bnet_CallbackBind_ctor_UserCredentialsAuthenticationFlow(void*, void*);
@@ -768,7 +765,6 @@ void bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_5(void* apArg1
         bnet_CallbackBind_ctor_UserCredentialsAuthenticationFlow(result, apArg1);
     }
 }
-}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_7
 
 // @f4 0x142656ad0
 namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_8 {
@@ -2466,7 +2462,6 @@ void bnet_impl_Memory_Deleter_GameAccountLinkFlow(RuntimeObjectForRelease* objec
 }   // namespace ns_bnet_impl_Memory_Deleter_GameAccountLinkFlow
 
 // @f4 0x142668900
-namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_13 {
 extern "C" __declspec(dllimport) void* __stdcall bnet_impl_Memory_s_allocator(int);
 
 void bnet_CallbackBind_ctor_GameAccountLinkFlow(void*, void*);
@@ -2479,7 +2474,6 @@ void bnet_impl_Memory_New_SessionAuthResult_GameAccountLinkFlow(void* apArg1)
         bnet_CallbackBind_ctor_GameAccountLinkFlow(result, apArg1);
     }
 }
-}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_13
 
 // @f4 0x142668930
 namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_14 {
@@ -3270,7 +3264,6 @@ CallbackBind* CallbackBind::Clone() {
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_12
 
 // @f4 0x14266bfd0
-namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_21 {
 extern "C" __declspec(dllimport) void* __stdcall bnet_impl_Memory_s_allocator(int);
 
 void bnet_CallbackBind_ctor_GameAccountExternalAuthenticationFlow(void*, void*);
@@ -3283,7 +3276,6 @@ void bnet_impl_Memory_New_SessionAuthResult_GameAccountExternalAuthenticationFlo
         bnet_CallbackBind_ctor_GameAccountExternalAuthenticationFlow(result, apArg1);
     }
 }
-}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_21
 
 // @f4 0x14266c000
 namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_22 {
@@ -3926,7 +3918,6 @@ extern "C" void bnet_impl_Memory_Delete_bnet_impl_Vector_bnet_Entitlements_Item(
 }   // namespace ns_bnet_impl_Memory_Delete_bnet_impl_Vector_bnet_Entitlements_Item
 
 // @f4 0x14266fed0
-namespace ns_bnet_impl_Memory_Deleter_bnet_impl_Vector_bnet_Entitlements_Item {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void bnet_impl_Memory_Delete_bnet_impl_Vector_bnet_Entitlements_Item();
 
@@ -3935,7 +3926,6 @@ void bnet_impl_Memory_Deleter_bnet_impl_Vector_bnet_Entitlements_Item(void)
     bnet_impl_Memory_Delete_bnet_impl_Vector_bnet_Entitlements_Item();
     return;
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_bnet_impl_Vector_bnet_Entitlements_Item
 
 // @f4 0x14266fee0
 namespace ns_bnet_impl_Memory_New_bnet_impl_Vector_bnet_Entitlements_Item {
@@ -5079,7 +5069,6 @@ void bnet_impl_Memory_Delete_bnet_Status_ExtServerStatusResult(void* apArg1)
 }   // namespace ns_bnet_impl_Memory_Delete_bnet_Status_ExtServerStatusResult
 
 // @f4 0x142695070
-namespace ns_bnet_impl_Memory_Deleter_bnet_Status_ExtServerStatusResult {
 struct TaskResource;
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(TaskResource* resource);
@@ -5093,7 +5082,6 @@ void bnet_impl_Memory_Deleter_bnet_Status_ExtServerStatusResult(TaskResource* re
         bnet_impl_detail_ToValue_ctor_helper_address(resource);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_bnet_Status_ExtServerStatusResult
 
 // @f4 0x1426950b0
 namespace ns_bnet_impl_Memory_New_bnet_Status_ExtServerStatusResult {
@@ -7545,7 +7533,6 @@ Value* bnet_impl_Memory_PlacementNew_DetailsType(void* a_where, const Value& a_v
 }   // namespace ns_bnet_impl_Memory_PlacementNew_DetailsType
 
 // @f4 0x1426e19a0
-namespace ns_bnet_impl_Memory_PlacementNew_unsigned_int64_unsigned_int64 {
 void** bnet_impl_Memory_PlacementNew_unsigned_int64_unsigned_int64(void** target, void* const* source)
 {
     void** result = target;
@@ -7555,4 +7542,3 @@ void** bnet_impl_Memory_PlacementNew_unsigned_int64_unsigned_int64(void** target
         result = 0;
     return result;
 }
-}   // namespace ns_bnet_impl_Memory_PlacementNew_unsigned_int64_unsigned_int64

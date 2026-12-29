@@ -29,7 +29,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Vertib
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VertibirdMenu
 
 // @f4 0x142a8d450
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_VertibirdMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -37,7 +36,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_V
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_VertibirdMenu
 
 // @f4 0x142a8d460
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_VertibirdMenu {
@@ -78,7 +76,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VertibirdMenu
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VertibirdMenu
 
 // @f4 0x142a8d4c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VertibirdMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VertibirdMenu();
 
@@ -86,7 +83,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VertibirdMenu(
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VertibirdMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VertibirdMenu
 
 // @f4 0x142a8d4d0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VertibirdMenu {
@@ -100,7 +96,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VertibirdMenu()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VertibirdMenu
 
 // @f4 0x142a8d4e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VertibirdMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VertibirdMenu();
 
@@ -108,7 +103,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VertibirdMenu()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VertibirdMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VertibirdMenu
 
 // @f4 0x142a8d4f0
 namespace ns_init_DEG_15_VertibirdMenu {
@@ -123,7 +117,6 @@ void init_DEG_15_VertibirdMenu()
 }   // namespace ns_init_DEG_15_VertibirdMenu
 
 // @f4 0x142a8d510
-namespace ns_init_DEG_1_VertibirdMenu {
 extern float DEG_TO_RAD_VertibirdMenu;
 extern float DEG_1_VertibirdMenu;
 
@@ -131,7 +124,6 @@ void init_DEG_1_VertibirdMenu()
 {
     DEG_1_VertibirdMenu = DEG_TO_RAD_VertibirdMenu;
 }
-}   // namespace ns_init_DEG_1_VertibirdMenu
 
 // @f4 0x142a8d530
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_VertibirdMenu {
@@ -145,7 +137,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_VertibirdMenu()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_VertibirdMenu
 
 // @f4 0x142a8d540
-namespace ns_init_bhkConvert_fBS2HkScaleSC_VertibirdMenu {
 extern float fHk2BSScaleSC_VertibirdMenu;
 extern float fBS2HkScaleSC_VertibirdMenu;
 
@@ -154,7 +145,6 @@ void init_bhkConvert_fBS2HkScaleSC_VertibirdMenu()
 {
     fBS2HkScaleSC_VertibirdMenu = 1.0f / fHk2BSScaleSC_VertibirdMenu;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_VertibirdMenu
 
 // @f4 0x142a8d560
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_VertibirdMenu {
@@ -168,7 +158,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_VertibirdMenu()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_VertibirdMenu
 
 // @f4 0x142a8d580
-namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_VertibirdMenu {
 extern float DEG_15_VertibirdMenu;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_VertibirdMenu;
 
@@ -176,7 +165,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 {
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_VertibirdMenu = DEG_15_VertibirdMenu;
 }
-}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_VertibirdMenu
 
 // @f4 0x142a8d5a0
 namespace ns_init_Movement_Constants_fSmallAngleS_VertibirdMenu {
@@ -190,7 +178,6 @@ void init_Movement_Constants_fSmallAngleS_VertibirdMenu()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_VertibirdMenu
 
 // @f4 0x142a8d5c0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_VertibirdMenu {
 extern float DEG_1_VertibirdMenu;
 extern float fSmallAngleSpeedS_VertibirdMenu;
 
@@ -198,7 +185,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_VertibirdMenu()
 {
     fSmallAngleSpeedS_VertibirdMenu = DEG_1_VertibirdMenu;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_VertibirdMenu
 
 // @f4 0x142a8d5e0
 namespace ns_init_g_VertibirdMenuFactory {
@@ -220,7 +206,6 @@ uint64_t init_g_VertibirdMenuFactory()
 }   // namespace ns_init_g_VertibirdMenuFactory
 
 // @f4 0x142a8d620
-namespace ns_init_bhkConvert_vBS2HkScaleSC_VertibirdMenu {
 extern float fBS2HkScaleSC_VertibirdMenu;
 extern float vBS2HkScaleSC_VertibirdMenu;
 extern float vBS2HkScaleSC_m128_f32_1_VertibirdMenu;
@@ -233,7 +218,6 @@ void init_bhkConvert_vBS2HkScaleSC_VertibirdMenu()
     vBS2HkScaleSC_m128_f32_1_VertibirdMenu = fBS2HkScaleSC_VertibirdMenu;
     vBS2HkScaleSC_m128_f32_2_VertibirdMenu = fBS2HkScaleSC_VertibirdMenu;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_VertibirdMenu
 
 // @f4 0x142a8d650
 namespace ns_init_bhkConvert_vHk2BSScaleSC_VertibirdMenu {
@@ -252,7 +236,6 @@ void init_bhkConvert_vHk2BSScaleSC_VertibirdMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_VertibirdMenu
 
 // @f4 0x142bd1ac0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VertibirdMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -267,7 +250,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VertibirdMenu
 
 // @f4 0x142bd1b20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VertibirdMenu {
@@ -279,13 +261,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VertibirdMe
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VertibirdMenu
 
 // @f4 0x142bd1b30
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VertibirdMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VertibirdMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VertibirdMenu
 
 // @f4 0x142bd1b40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VertibirdMenu {
@@ -297,10 +277,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VertibirdMenu()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VertibirdMenu
 
 // @f4 0x142bd1b50
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VertibirdMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VertibirdMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VertibirdMenu

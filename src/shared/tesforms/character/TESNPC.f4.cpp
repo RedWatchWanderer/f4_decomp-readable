@@ -3981,11 +3981,9 @@ SettingT<GameSettingCollection> fAttributeClassPrimaryBonus("fAttributeClassPrim
 }   // namespace ns_init_fAttributeClassPrimaryBonus
 
 // @f4 0x1429d6560
-namespace ns_init_fAttributeClassSecondaryBonus {
 // src: PC_PDB_2019 0x1429d6560: fAttributeClassSecondaryBonus. One definition, two functions: its dynamic initializer 0x1429d6560 and its atexit
 // destructor 0x142b6e7d0.
 SettingT<GameSettingCollection> fAttributeClassSecondaryBonus("fAttributeClassSecondaryBonus", 5.0f);
-}   // namespace ns_init_fAttributeClassSecondaryBonus
 
 // @f4 0x1429d65f0
 namespace ns_init_fDefaultNPCWeightMax {
@@ -4009,11 +4007,9 @@ SettingT<GameSettingCollection> iAVDAutoCalcSkillMax("iAVDAutoCalcSkillMax", 100
 }   // namespace ns_init_iAVDAutoCalcSkillMax
 
 // @f4 0x1429d67b0
-namespace ns_init_iAVDSkillStart {
 // src: PC_PDB_2019 0x1429d67b0: iAVDSkillStart. One definition, two functions: its dynamic initializer 0x1429d67b0 and its atexit
 // destructor 0x142b6e8d0.
 SettingT<GameSettingCollection> iAVDSkillStart("iAVDSkillStart", 15);
-}   // namespace ns_init_iAVDSkillStart
 
 // @f4 0x1429d6810
 namespace ns_init_iAVDSkillsLevelUp {
@@ -4037,11 +4033,9 @@ SettingT<GameSettingCollection> iBrowMorphCount("iBrowMorphCount", 10);
 }   // namespace ns_init_iBrowMorphCount
 
 // @f4 0x1429d6930
-namespace ns_init_iEyeMorphCount {
 // src: PC_PDB_2019 0x1429d6930: iEyeMorphCount. One definition, two functions: its dynamic initializer 0x1429d6930 and its atexit
 // destructor 0x142b6e9d0.
 SettingT<GameSettingCollection> iEyeMorphCount("iEyeMorphCount", 10);
-}   // namespace ns_init_iEyeMorphCount
 
 // @f4 0x1429d6990
 namespace ns_init_iLipMorphCount {
@@ -4065,11 +4059,9 @@ SettingT<INISettingCollection> bDisableGearedUp("bDisableGearedUp:General", true
 }   // namespace ns_atexit_bDisableGearedUp
 
 // @f4 0x142b6e740
-namespace ns_atexit_bWarnWhenReplacingInvalidHeadParts {
 // src: PC_PDB_2019 0x1429d6460: bWarnWhenReplacingInvalidHeadParts. One definition, two functions: its dynamic initializer 0x1429d6460 and its atexit
 // destructor 0x142b6e740.
 SettingT<INISettingCollection> bWarnWhenReplacingInvalidHeadParts("bWarnWhenReplacingInvalidHeadParts:General", false);
-}   // namespace ns_atexit_bWarnWhenReplacingInvalidHeadParts
 
 // @f4 0x142b6e790
 namespace ns_atexit_fAttributeClassPrimaryBonus {
@@ -4093,11 +4085,9 @@ SettingT<INISettingCollection> fDefaultNPCWeightMax("fDefaultNPCWeightMax:Genera
 }   // namespace ns_atexit_fDefaultNPCWeightMax
 
 // @f4 0x142b6e850
-namespace ns_atexit_fDefaultNPCWeightMin {
 // src: PC_PDB_2019 0x1429d6660: fDefaultNPCWeightMin. One definition, two functions: its dynamic initializer 0x1429d6660 and its atexit
 // destructor 0x142b6e850.
 SettingT<INISettingCollection> fDefaultNPCWeightMin("fDefaultNPCWeightMin:General", 25.0f);
-}   // namespace ns_atexit_fDefaultNPCWeightMin
 
 // @f4 0x142b6e890
 namespace ns_atexit_iAVDAutoCalcSkillMax {
@@ -4121,11 +4111,9 @@ SettingT<GameSettingCollection> iAVDSkillsLevelUp("iAVDSkillsLevelUp", 10);
 }   // namespace ns_atexit_iAVDSkillsLevelUp
 
 // @f4 0x142b6e950
-namespace ns_atexit_iAVDhmsLevelUp {
 // src: PC_PDB_2019 0x1429d6870: iAVDhmsLevelUp. One definition, two functions: its dynamic initializer 0x1429d6870 and its atexit
 // destructor 0x142b6e950.
 SettingT<GameSettingCollection> iAVDhmsLevelUp("iAVDhmsLevelUp", 10);
-}   // namespace ns_atexit_iAVDhmsLevelUp
 
 // @f4 0x142b6e990
 namespace ns_atexit_iBrowMorphCount {
@@ -4149,11 +4137,9 @@ SettingT<GameSettingCollection> iLipMorphCount("iLipMorphCount", 10);
 }   // namespace ns_atexit_iLipMorphCount
 
 // @f4 0x142b6ea50
-namespace ns_atexit_iNoseMorphCount {
 // src: PC_PDB_2019 0x1429d69f0: iNoseMorphCount. One definition, two functions: its dynamic initializer 0x1429d69f0 and its atexit
 // destructor 0x142b6ea50.
 SettingT<GameSettingCollection> iNoseMorphCount("iNoseMorphCount", 10);
-}   // namespace ns_atexit_iNoseMorphCount
 
 // @f4 0x142b6ea90
 namespace ns_atexit_sActorFactory {

@@ -1172,12 +1172,10 @@ void* std_Callable_base_lambda_a4dff8ae_0_Get_BSCreationClubManager_2(void* obje
 }   // namespace ns_std_Callable_base_lambda_a4dff8ae_0_Get_BSCreationClubManager_2
 
 // @f4 0x1425d7ea0
-namespace ns_std_Callable_base_lambda_a9ebd384_0_Get_BSCreationClubManager {
 void* std_Callable_base_lambda_a9ebd384_0_Get_BSCreationClubManager(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_a9ebd384_0_Get_BSCreationClubManager
 
 // @f4 0x1425d7eb0
 namespace ns_std_Callable_base_lambda_a9ebd384_0_Get_BSCreationClubManager_2 {
@@ -3207,7 +3205,6 @@ Element* GameHeapAllocator::std_allocator_allocate_lambda_f0b55f18(size_t count)
 }   // namespace ns_std_allocator_allocate_lambda_f0b55f18
 
 // @f4 0x1425d9640
-namespace ns_std_allocator_allocate_lambda_fe01bf3e {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
@@ -3230,7 +3227,6 @@ void* AllocateElements32(void*, size_t count) {
     }
     return storage;
 }
-}   // namespace ns_std_allocator_allocate_lambda_fe01bf3e
 
 // @f4 0x1425d9710
 namespace ns_std_allocator_deallocate_lambda_0334f482 {
@@ -3902,7 +3898,6 @@ void init_DEG_150_BSCreationClubManager()
 }   // namespace ns_init_DEG_150_BSCreationClubManager
 
 // @f4 0x142b42db0
-namespace ns_init_DEG_15_BSCreationClubManager {
 extern float DEG_1_BSCreationClubManager;
 extern float real_41700000;
 extern float DEG_15_BSCreationClubManager;
@@ -3911,7 +3906,6 @@ void init_DEG_15_BSCreationClubManager()
 {
 	DEG_15_BSCreationClubManager = real_41700000 * DEG_1_BSCreationClubManager;
 }
-}   // namespace ns_init_DEG_15_BSCreationClubManager
 
 // @f4 0x142b42dd0
 namespace ns_init_DEG_180_BSCreationClubManager {

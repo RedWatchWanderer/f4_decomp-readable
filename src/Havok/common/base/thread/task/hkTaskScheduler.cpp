@@ -1181,7 +1181,6 @@ void hkArray<Elem, LocalAlloc>::setSize(int n) {
 }   // namespace ns_hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_setSize
 
 // @f4 0x1418e7210
-namespace ns_hkArray_swap_ushort {
 void hkArray_swap_ushort(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -1198,7 +1197,6 @@ void hkArray_swap_ushort(uint64_t *self,uint64_t *a)
   *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
-}   // namespace ns_hkArray_swap_ushort
 
 // @f4 0x1418e7240
 namespace ns_hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_swap {

@@ -66,7 +66,6 @@ float CombatAIFormulas_CalcOrbitTime()
 }   // namespace ns_CombatAIFormulas_CalcOrbitTime
 
 // @f4 0x14123d380
-namespace ns_CombatAIFormulas_CalcDiveBombChance {
 char* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatDiveBombChanceMin_uValue_str;
@@ -78,7 +77,6 @@ float CombatAIFormulas_CalcDiveBombChance(void* object)
 {
     return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0xC4), fCombatDiveBombChanceMin_uValue_str, fCombatDiveBombChanceMax_uValue_str);
 }
-}   // namespace ns_CombatAIFormulas_CalcDiveBombChance
 
 // @f4 0x14123d3b0
 namespace ns_CombatAIFormulas_CalcHoverChance {
@@ -130,7 +128,6 @@ extern "C" float CombatAIFormulas_CalcHoverStrafeTime()
 }   // namespace ns_CombatAIFormulas_CalcHoverStrafeTime
 
 // @f4 0x14123d460
-namespace ns_CombatAIFormulas_CalcGroundAttackChance {
 char* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatGroundAttackChanceMin_uValue_str;
@@ -142,7 +139,6 @@ float CombatAIFormulas_CalcGroundAttackChance(void* object)
 {
     return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0xC8), fCombatGroundAttackChanceMin_uValue_str, fCombatGroundAttackChanceMax_uValue_str);
 }
-}   // namespace ns_CombatAIFormulas_CalcGroundAttackChance
 
 // @f4 0x14123d490
 namespace ns_CombatAIFormulas_CalcGroundAttackTime {
@@ -215,7 +211,6 @@ float CombatAIFormulas_CalcFlyingAttackChance(void* object)
 }   // namespace ns_CombatAIFormulas_CalcFlyingAttackChance
 
 // @f4 0x14123d580
-namespace ns_CombatAIFormulas_Flight_lambda_166e4d1c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -225,7 +220,6 @@ bool CombatAIFormulas_Flight_lambda_166e4d1c_operator_call(unsigned int* apValue
 		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_CombatAIFormulas_Flight_lambda_166e4d1c_operator_call
 
 // @f4 0x14123d600
 namespace ns_CombatAIFormulas_Flight_lambda_a982ae81_operator_call {
@@ -293,7 +287,6 @@ bool CombatAIFormulas_Flight_lambda_5ca2b285_operator_call(void* context, Entry*
 }   // namespace ns_CombatAIFormulas_Flight_lambda_5ca2b285_operator_call
 
 // @f4 0x14123d750
-namespace ns_CombatAIFormulas_Flight_lambda_5ca2b285_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -310,7 +303,6 @@ bool CombatAIFormulas_Flight_lambda_5ca2b285_helper_func_cdecl(ManagedObject* co
     }
     return true;
 }
-}   // namespace ns_CombatAIFormulas_Flight_lambda_5ca2b285_helper_func_cdecl
 
 // @f4 0x142ac1c40
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Flight {
@@ -356,7 +348,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormu
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Flight
 
 // @f4 0x142ac1c90
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Flight {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Flight();
 void atexit_atonexit(void (*cleanup)());
 
@@ -365,7 +356,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormul
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Flight);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Flight
 
 // @f4 0x142ac1ca0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Flight {
@@ -403,7 +393,6 @@ void init_DEG_1_CombatAIFormulas_Flight()
 }   // namespace ns_init_DEG_1_CombatAIFormulas_Flight
 
 // @f4 0x142ac1cf0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_Flight {
 extern unsigned char EmptyIdentifierSC_CombatAIFormulas_Flight[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -411,7 +400,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_Flight()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatAIFormulas_Flight, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_Flight
 
 // @f4 0x142ac1d00
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_Flight {
@@ -448,7 +436,6 @@ void init_Movement_Constants_fSmallAngleS_CombatAIFormulas_Flight()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatAIFormulas_Flight
 
 // @f4 0x142ac1d60
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatAIFormulas_Flight {
 extern float DEG_1_CombatAIFormulas_Flight;
 extern float fSmallAngleSpeedS_CombatAIFormulas_Flight;
 
@@ -456,7 +443,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatAIFormulas_Flight()
 {
     fSmallAngleSpeedS_CombatAIFormulas_Flight = DEG_1_CombatAIFormulas_Flight;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatAIFormulas_Flight
 
 // @f4 0x142ac1d80
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatAIFormulas_Flight {
@@ -507,13 +493,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Flight
 
 // @f4 0x142bee140
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Flight {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Flight()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Flight
 
 // @f4 0x142bee150
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Flight {

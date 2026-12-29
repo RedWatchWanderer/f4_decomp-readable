@@ -263,7 +263,6 @@ unsigned int* ImageSpaceEffectVatsTarget_lambda_fdfb7d9b_ctor(unsigned int* self
 }   // namespace ns_ImageSpaceEffectVatsTarget_lambda_fdfb7d9b_ctor
 
 // @f4 0x1428341a0
-namespace ns_ImageSpaceEffectVatsTarget_lambda_fdfb7d9b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
@@ -273,7 +272,6 @@ bool ImageSpaceEffectVatsTarget_lambda_fdfb7d9b_operator_call(unsigned int* apVa
 		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_ImageSpaceEffectVatsTarget_lambda_fdfb7d9b_operator_call
 
 // @f4 0x142834230
 namespace ns_ImageSpaceEffectVatsTarget_lambda_2c0e1d38_operator_call {
@@ -337,7 +335,6 @@ void ImageSpaceEffectVatsTarget::Shutdown()
 }   // namespace ns_ImageSpaceEffect_Shutdown
 
 // @f4 0x142b4bce0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ImageSpaceEffectVatsTarget {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_ImageSpaceEffectVatsTarget();
 
@@ -345,7 +342,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_ImageSpaceEffectVatsTarget()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ImageSpaceEffectVatsTarget);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ImageSpaceEffectVatsTarget
 
 // @f4 0x142c09420
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ImageSpaceEffectVatsTarget {

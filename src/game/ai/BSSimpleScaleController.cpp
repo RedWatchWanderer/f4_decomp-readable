@@ -96,7 +96,6 @@ BSSimpleScaleController* BSSimpleScaleController::CreateClone(void* context)
 }   // namespace ns_BSSimpleScaleController_CreateClone
 
 // @f4 0x140e91a80
-namespace ns_BSSimpleScaleController_ctor {
 uint64_t NiTimeController_ctor(uint64_t);
 
 extern unsigned char BSSimpleScaleController_vftable[];
@@ -111,7 +110,6 @@ uint64_t BSSimpleScaleController_ctor(uint64_t self)
     *reinterpret_cast<uint16_t*>(self + 0x10) = static_cast<uint16_t>(((((static_cast<uint64_t>(static_cast<uint32_t>(value381)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(value381)) & static_cast<uint16_t>(0xfff7))) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(((static_cast<uint64_t>(static_cast<uint32_t>(value381)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(value381)) & static_cast<uint16_t>(0xfff7)))) | 1)));
     return self;
 }
-}   // namespace ns_BSSimpleScaleController_ctor
 
 // @f4 0x140e91b70
 namespace ns_BSSimpleScaleController_TargetIsRequiredType {
@@ -227,7 +225,6 @@ float NiTimeController_GetStartTime(C* self)
 }   // namespace ns_NiTimeController_GetStartTime
 
 // @f4 0x140e91c40
-namespace ns_NiTimeController_SetAnimType {
 void NiTimeController_SetAnimType(uint64_t self, uint64_t eType)
 {
     *reinterpret_cast<uint16_t*>(self + 0x10) = (*reinterpret_cast<const uint16_t*>(self + 0x10) & static_cast<uint16_t>(0xfffe));
@@ -240,7 +237,6 @@ void NiTimeController_SetAnimType(uint64_t self, uint64_t eType)
     *reinterpret_cast<uint16_t*>(self + 0x10) = (static_cast<uint16_t>(static_cast<uint32_t>(value3)) & static_cast<uint16_t>(0xfff7));
     return;
 }
-}   // namespace ns_NiTimeController_SetAnimType
 
 // @f4 0x140e91c70
 namespace ns_NiTFlags_unsigned_short_NiTimeController_SetField {
@@ -280,7 +276,6 @@ Object* NiTimeController_SetField(Object* object, unsigned short value, unsigned
 }   // namespace ns_NiTimeController_SetField
 
 // @f4 0x142aa9650
-namespace ns_init_BSSimpleScaleController_ms_RTTI {
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t BSSimpleScaleController_ms_RTTI;
@@ -292,4 +287,3 @@ void RegisterType_BSSimpleScaleController()
 {
     NiRTTI_ctor(&BSSimpleScaleController_ms_RTTI, "BSSimpleScaleController", &NiTimeController_ms_RTTI);
 }
-}   // namespace ns_init_BSSimpleScaleController_ms_RTTI

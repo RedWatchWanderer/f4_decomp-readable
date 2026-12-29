@@ -216,7 +216,6 @@ Object* hclCopyVerticesOperator_scalar_deleting_dtor(Object* apThis, unsigned in
 }   // namespace ns_hclCopyVerticesOperator_scalar_deleting_dtor
 
 // @f4 0x142b0c560
-namespace ns_init_hclCopyVerticesOperatorClass {
 extern unsigned char hclCopyVerticesOperatorClass_Members[];
 extern unsigned char hclOperatorClass[];
 extern unsigned char hclCopyVerticesOperatorClass[];
@@ -227,10 +226,8 @@ void init_hclCopyVerticesOperatorClass()
 {
     hkClass_ctor(hclCopyVerticesOperatorClass, "hclCopyVerticesOperator", hclOperatorClass, 56, 0, 0, 0, 0, hclCopyVerticesOperatorClass_Members, 6, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclCopyVerticesOperatorClass
 
 // @f4 0x142b0c5d0
-namespace ns_init_hclCopyVerticesOperatorTypeInfo {
 extern const void* hclCopyVerticesOperatorTypeInfo;
 extern const void* hclCopyVerticesOperatorTypeInfo_m_scopedName;
 extern void (*hclCopyVerticesOperatorTypeInfo_m_finishLoadedObjectFunction)();
@@ -253,4 +250,3 @@ void init_hclCopyVerticesOperatorTypeInfo()
 	hclCopyVerticesOperatorTypeInfo_m_vtable = pResult;
 	hclCopyVerticesOperatorTypeInfo_m_size = 0x38;
 }
-}   // namespace ns_init_hclCopyVerticesOperatorTypeInfo

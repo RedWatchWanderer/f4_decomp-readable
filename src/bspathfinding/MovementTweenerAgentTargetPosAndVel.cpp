@@ -339,10 +339,8 @@ unsigned char MovementTweenerAgentTargetPosAndVel_GetAgentSaveType() { return 20
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_GetAgentSaveType
 
 // @f4 0x14254f950
-namespace ns_MovementTweenerAgentTargetPosAndVel_QClassAgentSaveType {
 // Returns a fixed byte-sized constant.
 unsigned char MovementTweenerAgentTargetPosAndVel_QClassAgentSaveType() { return 20; }
-}   // namespace ns_MovementTweenerAgentTargetPosAndVel_QClassAgentSaveType
 
 // @f4 0x14254ffb0
 namespace ns_MovementTweenerAgentTargetPosAndVel_SaveGame {
@@ -1072,7 +1070,6 @@ void* MovementTweenerAgentTargetPosAndVel_scalar_deleting_dtor(void* apArg1, int
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_scalar_deleting_dtor
 
 // @f4 0x1425508e0
-namespace ns_BSTDerivedCreator_Create_MovementTweenerAgentTargetPosAndVel {
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -1099,7 +1096,6 @@ MovementAgent* Create(BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, Mov
     }
     return 0;
 }
-}   // namespace ns_BSTDerivedCreator_Create_MovementTweenerAgentTargetPosAndVel
 
 // @f4 0x142550930
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
@@ -1173,7 +1169,6 @@ void init_DEG_1_MovementTweenerAgentTargetPosAndVel()
 }   // namespace ns_init_DEG_1_MovementTweenerAgentTargetPosAndVel
 
 // @f4 0x142b3f3a0
-namespace ns_init_bContinueTweeningAfterTweenerEndS {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -1194,7 +1189,6 @@ void InitINISetting_bContinueTweeingAfterTweenerEnd_Pathfinding()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_bContinueTweeningAfterTweenerEndS);
 }
-}   // namespace ns_init_bContinueTweeningAfterTweenerEndS
 
 // @f4 0x142b3f400
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementTweenerAgentTargetPosAndVel {
@@ -1230,7 +1224,6 @@ void init_Movement_Constants_fSmallAngleS_MovementTweenerAgentTargetPosAndVel()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementTweenerAgentTargetPosAndVel
 
 // @f4 0x142b3f460
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementTweenerAgentTargetPosAndVel {
 extern float DEG_1_MovementTweenerAgentTargetPosAndVel;
 extern float fSmallAngleSpeedS_MovementTweenerAgentTargetPosAndVel;
 
@@ -1238,7 +1231,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementTweenerAgentTargetPosAndV
 {
     fSmallAngleSpeedS_MovementTweenerAgentTargetPosAndVel = DEG_1_MovementTweenerAgentTargetPosAndVel;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementTweenerAgentTargetPosAndVel
 
 // @f4 0x142c03c60
 namespace ns_atexit_autoRegisterMovementTweenerAgentTargetPosAndVel {

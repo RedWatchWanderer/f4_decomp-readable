@@ -99,7 +99,6 @@ extern "C" void BSUDPSocket_Initialize(Socket* self)
 }   // namespace ns_BSUDPSocket_Initialize
 
 // @f4 0x141b67550
-namespace ns_BSUDPSocket_Create {
 // BSUDPSocket_Create
 //
 // Makes an internet socket and hands the handle back through the caller's
@@ -125,7 +124,6 @@ void BSUDPSocket_Create(uintptr_t* handle)
 {
     *handle = socket(internetFamily, streamType, udpProtocol);
 }
-}   // namespace ns_BSUDPSocket_Create
 
 // @f4 0x141b67580
 namespace ns_BSUDPSocket_SetOptions {

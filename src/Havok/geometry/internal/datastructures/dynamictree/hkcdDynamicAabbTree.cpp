@@ -2174,7 +2174,6 @@ void hkcdAabbTree_getAllPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAa
 }   // namespace ns_hkcdAabbTree_getAllPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree
 
 // @f4 0x141f38210
-namespace ns_hkcdAabbTree_getAllPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree_2 {
 void hkcdTreeQueries_allPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree(uint8_t*, uint8_t*);
 void hkcdAabbTree_getAllPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree_2(uint64_t treePtr, uint64_t collector)
 {
@@ -2182,7 +2181,6 @@ void hkcdAabbTree_getAllPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAa
     treePtr = collector;
     hkcdTreeQueries_allPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree((uint8_t*)t, (uint8_t*)&treePtr);
 }
-}   // namespace ns_hkcdAabbTree_getAllPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree_2
 
 // @f4 0x141f38230
 namespace ns_hkcdAabbTree_getClosestPoint_hkcdDynamicTree_DefaultTree48Storage {

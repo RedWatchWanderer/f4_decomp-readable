@@ -163,7 +163,6 @@ Rotation NiRotKey_GenInterp(float time, const RotationKey* keys, int type, unsig
 }   // namespace ns_NiRotKey_GenInterp
 
 // @f4 0x142af12d0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiRotKey {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiRotKey;
@@ -178,10 +177,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiRotKey()
 
     ISQRT_ADDITIVE_CONSTANT_NiRotKey = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiRotKey
 
 // @f4 0x142af12f0
-namespace ns_init_ISQRT_FACTOR_NiRotKey {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -199,4 +196,3 @@ void init_ISQRT_FACTOR_NiRotKey()
 
     ISQRT_FACTOR_NiRotKey = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiRotKey

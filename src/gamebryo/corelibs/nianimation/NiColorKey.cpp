@@ -81,13 +81,11 @@ void NiColorKey_RegisterSupportedFunctions(int32_t row, int32_t column)
 }   // namespace ns_NiColorKey_RegisterSupportedFunctions
 
 // @f4 0x141c2d740
-namespace ns_NiColorKey_CreateFromStream {
 // Returns zero.
 int NiColorKey_CreateFromStream()
 {
     return 0;
 }
-}   // namespace ns_NiColorKey_CreateFromStream
 
 // @f4 0x141c2d750
 namespace ns_NiColorKey_LoadBinary {
@@ -149,7 +147,6 @@ void NiColorKey_SaveBinary(unsigned __int64 auiArg0, Arg1* apArg1)
 }   // namespace ns_NiColorKey_SaveBinary
 
 // @f4 0x141c2db60
-namespace ns_NiColorKeyautoloader_ctor {
 extern int NiColorKeyautoloaderresult;
 int NiColorKey_RegisterLoader(void*);
 
@@ -158,7 +155,6 @@ void* NiColorKeyautoloader_ctor(void* apArg1)
     NiColorKeyautoloaderresult = NiColorKey_RegisterLoader(apArg1);
     return apArg1;
 }
-}   // namespace ns_NiColorKeyautoloader_ctor
 
 // @f4 0x141c2db80
 namespace ns_NiColorKey_Copy {
@@ -170,13 +166,11 @@ void NiColorKey_Copy()
 }   // namespace ns_NiColorKey_Copy
 
 // @f4 0x141c2db90
-namespace ns_NiColorKey_CreateArray {
 // Same code as 0x1416dcfd0 (matched). Original name unknown.
 int NiColorKey_CreateArray()
 {
     return 0;
 }
-}   // namespace ns_NiColorKey_CreateArray
 
 // @f4 0x141c2dba0
 namespace ns_NiColorKey_DeleteArray {
@@ -206,7 +200,6 @@ void NiColorKey::Interpolate(float /*fraction*/, const NiAnimationKey* /*startKe
 }   // namespace ns_NiColorKey_Interpolate
 
 // @f4 0x142af1230
-namespace ns_init_NiColorKey_ms_kDefault {
 extern int NiColorA_BLACK;
 extern int NiColorA_BLACK_g;
 extern int NiColorA_BLACK_b;
@@ -224,7 +217,6 @@ int init_NiColorKey_ms_kDefault()
     NiColorKey_ms_kDefault_a = NiColorA_BLACK_a;
     return NiColorA_BLACK_a;
 }
-}   // namespace ns_init_NiColorKey_ms_kDefault
 
 // @f4 0x142af1270
 namespace ns_init_theNiColorKeyautoloader {

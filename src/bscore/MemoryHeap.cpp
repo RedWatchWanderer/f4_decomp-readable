@@ -57,7 +57,6 @@ Object* MemoryHeap_ctor_uint(Object* apThis, unsigned __int64 auiArg1, unsigned 
 }   // namespace ns_MemoryHeap_ctor_uint
 
 // @f4 0x141b1a260
-namespace ns_MemoryHeap_dtor {
 extern "C" {
     void AbstractHeap_DeleteHeap(void* param);
     void AbstractHeap_dtor(void* param);
@@ -73,10 +72,8 @@ void MemoryHeap_dtor(void* param) {
     ((uint8_t*)param)[0x2a8] = 1;
     AbstractHeap_dtor(param);
 }
-}   // namespace ns_MemoryHeap_dtor
 
 // @f4 0x141b1a2a0
-namespace ns_MemoryHeap_Allocate {
 void* AbstractHeap_BaseAllocate(void* heap, void* memory, unsigned long long size, bool flag);
 
 // src: reasoned; AbstractHeap_BaseAllocate with the 32-bit size widened and the flag set. Name unknown.
@@ -84,7 +81,6 @@ void* MemoryHeap_Allocate(void* heap, void* memory, unsigned int size)
 {
     return AbstractHeap_BaseAllocate(heap, memory, size, true);
 }
-}   // namespace ns_MemoryHeap_Allocate
 
 // @f4 0x141b1a2c0
 namespace ns_MemoryHeap_Deallocate {
@@ -131,7 +127,6 @@ void MemoryHeap::MemoryHeap_Deallocate(void* memory, uint32_t)
 }   // namespace ns_MemoryHeap_Deallocate
 
 // @f4 0x141b1a2e0
-namespace ns_MemoryHeap_Size {
 extern "C" uint64_t MemoryHeap_Size(void* unk_rcx, uint64_t* unk_rdx_minus_0x20)
 {
     uint64_t value = unk_rdx_minus_0x20[-4];
@@ -139,7 +134,6 @@ extern "C" uint64_t MemoryHeap_Size(void* unk_rcx, uint64_t* unk_rdx_minus_0x20)
 
     return value & mask;
 }
-}   // namespace ns_MemoryHeap_Size
 
 // @f4 0x141b1a300
 namespace ns_MemoryHeap_TotalSize {
@@ -169,7 +163,6 @@ uint64_t MemoryHeap::GetSize(const void* block)
 }   // namespace ns_MemoryHeap_TotalSize
 
 // @f4 0x141b1a330
-namespace ns_MemoryHeap_GetHeapStats {
 void AbstractHeap_GetHeapStats();
 
 void MemoryHeap_GetHeapStats(void)
@@ -177,21 +170,16 @@ void MemoryHeap_GetHeapStats(void)
     AbstractHeap_GetHeapStats();
     return;
 }
-}   // namespace ns_MemoryHeap_GetHeapStats
 
 // @f4 0x141b1a340
-namespace ns_MemoryHeap_GetCalculatedMemoryUsed {
 int MemoryHeap_GetCalculatedMemoryUsed()
 {
     return 0;
 }
-}   // namespace ns_MemoryHeap_GetCalculatedMemoryUsed
 
 // @f4 0x141b1a350
-namespace ns_MemoryHeap_GetReportedMemoryUsed {
 // Null stub: returns zero.
 int MemoryHeap_GetReportedMemoryUsed() { return 0; }
-}   // namespace ns_MemoryHeap_GetReportedMemoryUsed
 
 // @f4 0x141b1a360
 namespace ns_MemoryHeap_DoHeapAllocation {
@@ -229,7 +217,6 @@ void* MemoryHeap_DoHeapAllocation(Allocator* alloc, size_t reserveSize, size_t s
 }   // namespace ns_MemoryHeap_DoHeapAllocation
 
 // @f4 0x141b1a400
-namespace ns_MemoryHeap_DoHeapFree {
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* address, unsigned long long size, unsigned long freeType);
 
 // src: Windows import (VirtualFree with MEM_RELEASE); releases the whole reservation. Name unknown.
@@ -237,7 +224,6 @@ int MemoryHeap_DoHeapFree(void* unused, void* address)
 {
     return VirtualFree(address, 0, 0x8000);
 }
-}   // namespace ns_MemoryHeap_DoHeapFree
 
 // @f4 0x141b1a420
 namespace ns_MemoryHeap_CreateMorePages {
@@ -373,7 +359,6 @@ Object* UnitTestMemoryHeap_ctor(Object* apThis, unsigned __int64 auiArg1, unsign
 }   // namespace ns_UnitTestMemoryHeap_ctor
 
 // @f4 0x141b1a5f0
-namespace ns_UnitTestMemoryHeap_dtor {
 extern "C" {
     void AbstractHeap_DeleteHeap(void* param);
     void AbstractHeap_dtor(void* param);
@@ -389,7 +374,6 @@ void UnitTestMemoryHeap_dtor(void* param) {
     ((uint8_t*)param)[0x2a8] = 1;
     AbstractHeap_dtor(param);
 }
-}   // namespace ns_UnitTestMemoryHeap_dtor
 
 // @f4 0x141b1a630
 namespace ns_UnitTestMemoryHeap_TestMergeFreeBlocks {
@@ -635,19 +619,15 @@ void* HeapBlock_Prev(UnkObject* self) {
 }   // namespace ns_HeapBlock_Prev
 
 // @f4 0x141b1a9f0
-namespace ns_HeapBlock_SetAsDecommitted {
 // src: reasoned; sets bit 61 of the word. Name unknown.
 void HeapBlock_SetAsDecommitted(unsigned long long* word)
 {
     *word |= 0x2000000000000000;
 }
-}   // namespace ns_HeapBlock_SetAsDecommitted
 
 // @f4 0x141b1aa00
-namespace ns_HeapBlock_TotalSize {
 // src: reasoned; the size rounded up to 16 bytes plus a 32-byte header. Name unknown.
 unsigned long long HeapBlock_TotalSize(unsigned long long size)
 {
     return ((size + 15) & ~15ull) + 0x20;
 }
-}   // namespace ns_HeapBlock_TotalSize

@@ -7,7 +7,6 @@
 #include <stdint.h>
 
 // @f4 0x141de4220
-namespace ns_finishLoadedObjecthkbGetUpModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbGetUpModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -17,7 +16,6 @@ void finishLoadedObjecthkbGetUpModifier(void* apThis)
 	if (apThis)
 		hkbGetUpModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbGetUpModifier
 
 // @f4 0x141de4240
 namespace ns_cleanupLoadedObjecthkbGetUpModifier {
@@ -68,7 +66,6 @@ void* getVtablehkbGetUpModifier()
 }   // namespace ns_getVtablehkbGetUpModifier
 
 // @f4 0x142afcad0
-namespace ns_init_hkbGetUpModifierClass {
 extern unsigned char hkbGetUpModifier_Members[];
 extern const char hkbGetUpModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -80,10 +77,8 @@ void init_hkbGetUpModifierClass()
 {
     hkClass_ctor(hkbGetUpModifierClass, "hkbGetUpModifier", hkbModifierClass, 144, 0, 0, 0, 0, hkbGetUpModifier_Members, 9, hkbGetUpModifier_Default, 0, 0, 2);
 }
-}   // namespace ns_init_hkbGetUpModifierClass
 
 // @f4 0x142afcb40
-namespace ns_init_hkbGetUpModifierTypeInfo {
 extern const void* hkbGetUpModifierTypeInfo;
 extern const void* hkbGetUpModifierTypeInfo_m_scopedName;
 extern void (*hkbGetUpModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -106,4 +101,3 @@ void init_hkbGetUpModifierTypeInfo()
 	hkbGetUpModifierTypeInfo_m_vtable = pResult;
 	hkbGetUpModifierTypeInfo_m_size = 0x90;
 }
-}   // namespace ns_init_hkbGetUpModifierTypeInfo

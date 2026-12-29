@@ -192,7 +192,6 @@ uint32_t png_check_fp_string(uint8_t* buffer, uint64_t bufferSize)
 }   // namespace ns_png_check_fp_string
 
 // @f4 0x14245a270
-namespace ns_png_muldiv {
 // png_muldiv: safe multiply-then-divide with overflow check // src: PDB 1.10.155
 
 extern double floor_2(double a);
@@ -215,7 +214,6 @@ int png_muldiv(int *result, int a, int b, int c)
     }
     return 0;
 }
-}   // namespace ns_png_muldiv
 
 // @f4 0x14245a300
 namespace ns_png_muldiv_warn {
@@ -275,14 +273,12 @@ int png_reciprocal2(int a, int b)
 }   // namespace ns_png_reciprocal2
 
 // @f4 0x14245a6a0
-namespace ns_png_gamma_significant {
 // png_gamma_significant: 1 when the value lies outside the range 95000..105000.
 
 unsigned int png_gamma_significant(unsigned int a_value)
 {
     return a_value - 95000 > 10000;
 }
-}   // namespace ns_png_gamma_significant
 
 // @f4 0x14245ad30
 namespace ns_png_build_gamma_table {

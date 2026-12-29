@@ -7,7 +7,6 @@
 #include "shared/ObjectSlot.h"
 
 // @f4 0x14226af00
-namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDef_ctor_GFx_Sprite {
 void Scaleform_GFx_Resource_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDef_ctor_GFx_Sprite(ObjectSlot* slot, void* replacement)
@@ -17,10 +16,8 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDef_ctor_GFx_Sprite(ObjectSlot* slo
     slot->object = replacement;
     return slot;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDef_ctor_GFx_Sprite
 
 // @f4 0x14226af40
-namespace ns_Scaleform_Ptr_Scaleform_GFx_TimelineDef_ctor {
 void Scaleform_GFx_Resource_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_TimelineDef_ctor(ObjectSlot* slot, void* replacement)
@@ -30,7 +27,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_TimelineDef_ctor(ObjectSlot* slot, void*
     slot->object = replacement;
     return slot;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_TimelineDef_ctor
 
 // @f4 0x14226afc0
 namespace ns_Scaleform_GFx_FontHandle_ctor_Render {
@@ -701,7 +697,6 @@ Object* Scaleform_Render_Text_FontHandle_scalar_deleting_dtor(Object* self, int 
 }   // namespace ns_Scaleform_Render_Text_FontHandle_scalar_deleting_dtor
 
 // @f4 0x14226b800
-namespace ns_Scaleform_GFx_TimelineSnapshot_SnapshotElement_scalar_deleting_dtor {
 extern void operator_delete_BGSAIWorldLocation(void);
 
 uint64_t Scaleform_GFx_TimelineSnapshot_SnapshotElement_scalar_deleting_dtor(uint64_t argument1,uint8_t argument2)
@@ -711,7 +706,6 @@ uint64_t Scaleform_GFx_TimelineSnapshot_SnapshotElement_scalar_deleting_dtor(uin
   }
   return argument1;
 }
-}   // namespace ns_Scaleform_GFx_TimelineSnapshot_SnapshotElement_scalar_deleting_dtor
 
 // @f4 0x14226b820
 namespace ns_Scaleform_GFx_Sprite_scalar_deleting_dtor {
@@ -1191,7 +1185,6 @@ void Scaleform_GFx_Sprite_CreateAndReplaceDisplayObject(Object2* apArg1, void* a
 }   // namespace ns_Scaleform_GFx_Sprite_CreateAndReplaceDisplayObject
 
 // @f4 0x14226bad0
-namespace ns_Scaleform_GFx_Sprite_DefaultOnEventLoad {
 extern void Scaleform_GFx_Sprite_ExecuteFrameTags(uint64_t, uint64_t);
 
 void Scaleform_GFx_Sprite_DefaultOnEventLoad(int64_t self)
@@ -1200,7 +1193,6 @@ void Scaleform_GFx_Sprite_DefaultOnEventLoad(int64_t self)
   *(uint16_t *)(self + 0x6a) = *(uint16_t *)(self + 0x6a) | 0x20;
   return;
 }
-}   // namespace ns_Scaleform_GFx_Sprite_DefaultOnEventLoad
 
 // @f4 0x14226bb10
 namespace ns_Scaleform_GFx_Sprite_ExecuteFrame0Events {
@@ -1967,7 +1959,6 @@ void* Scaleform_GFx_Sprite_GetRectBounds(Object* apArg1, void* apArg2)
 }   // namespace ns_Scaleform_GFx_Sprite_GetRectBounds
 
 // @f4 0x14226c2f0
-namespace ns_Scaleform_GFx_Sprite_GetRenderContainer {
 extern uint64_t Scaleform_GFx_InteractiveObject_GetRenderContainer(void);
 
 uint64_t Scaleform_GFx_Sprite_GetRenderContainer(int64_t self)
@@ -1989,7 +1980,6 @@ uint64_t Scaleform_GFx_Sprite_GetRenderContainer(int64_t self)
   }
   return value1;
 }
-}   // namespace ns_Scaleform_GFx_Sprite_GetRenderContainer
 
 // @f4 0x14226c3f0
 namespace ns_Scaleform_GFx_Sprite_GetTextSnapshot {
@@ -3110,13 +3100,11 @@ InteractiveObject* Sprite::GetTopParent(bool ignoreLockRoot) const
 }   // namespace ns_Scaleform_GFx_Sprite_GetTopParent
 
 // @f4 0x14226c680
-namespace ns_Scaleform_GFx_Sprite_GetType {
 // src: RTTI, NiColorInterpolator, virtual function slot 63.
 int Scaleform_GFx_Sprite_GetType()
 {
     return 3;
 }
-}   // namespace ns_Scaleform_GFx_Sprite_GetType
 
 // @f4 0x14226c940
 namespace ns_Scaleform_GFx_Sprite_GotoLabeledFrame {
@@ -3926,11 +3914,9 @@ bool Scaleform::GFx::Sprite::OnEvent(const EventId& id) {
 }   // namespace ns_Scaleform_GFx_Sprite_OnEvent
 
 // @f4 0x14226cdb0
-namespace ns_Scaleform_GFx_Sprite_OnEventIntervalTimer {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_Sprite_OnEventIntervalTimer() {
 }
-}   // namespace ns_Scaleform_GFx_Sprite_OnEventIntervalTimer
 
 // @f4 0x14226cdc0
 namespace ns_Scaleform_GFx_Sprite_OnEventLoadProgress {
@@ -6021,7 +6007,6 @@ void Scaleform_GFx_Sprite_SetPlayState(Object* object, uint32_t value)
 }   // namespace ns_Scaleform_GFx_Sprite_SetPlayState
 
 // @f4 0x14226daf0
-namespace ns_Scaleform_GFx_Sprite_SetRootNodeLoadingStat {
 void Scaleform_GFx_Sprite_SetRootNodeLoadingStat(int64_t self,uint32_t bytesLoaded,uint32_t loadingFrame)
 {
   if (*(int64_t *)(self + 0x108) != 0) {
@@ -6033,7 +6018,6 @@ void Scaleform_GFx_Sprite_SetRootNodeLoadingStat(int64_t self,uint32_t bytesLoad
   }
   return;
 }
-}   // namespace ns_Scaleform_GFx_Sprite_SetRootNodeLoadingStat
 
 // @f4 0x14226db20
 namespace ns_Scaleform_GFx_DisplayObjectBase_SetSpriteFlag {

@@ -11,7 +11,6 @@
 #include <cstring>
 
 // @f4 0x14241cc80
-namespace ns_Scaleform_HeapMH_ListBinMH_ctor {
 void memset_2(char*, uint32_t, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -21,16 +20,13 @@ char* Scaleform_HeapMH_ListBinMH_ctor(char* self)
     memset_2((self + 0x8), 0, 0x200);
     return self;
 }
-}   // namespace ns_Scaleform_HeapMH_ListBinMH_ctor
 
 // @f4 0x14241ccf0
-namespace ns_Scaleform_HeapMH_ListBinMH_GetAlignedPtr {
 // src: reasoned - rounds up using the supplied alignment mask.
 unsigned __int64 RoundUpByMask(unsigned __int64 value, unsigned __int64 mask)
 {
     return (value + mask) & ~mask;
 }
-}   // namespace ns_Scaleform_HeapMH_ListBinMH_GetAlignedPtr
 
 // @f4 0x14241cd00
 namespace ns_Scaleform_HeapMH_BinNodeMH_GetNext {
@@ -48,14 +44,12 @@ unsigned __int64 GetValueWithoutLowTags(const Record* record)
 }   // namespace ns_Scaleform_HeapMH_BinNodeMH_GetNext
 
 // @f4 0x14241cd10
-namespace ns_Scaleform_HeapMH_BinNodeMH_GetPrev {
 // Returns the stored pointer with its low tag bits cleared, i.e. rounded down
 // to a 16-byte boundary.
 void* Scaleform_HeapMH_BinNodeMH_GetPrev(void* const* p)
 {
     return (void*)((uintptr_t)*p & ~(uintptr_t)0xF);
 }
-}   // namespace ns_Scaleform_HeapMH_BinNodeMH_GetPrev
 
 // @f4 0x14241cd20
 namespace ns_Scaleform_HeapMH_BinNodeMH_GetPrevBlocks {
@@ -76,14 +70,12 @@ uint64_t Scaleform_HeapMH_BinNodeMH_GetPrevBlocks(Source* source)
 }   // namespace ns_Scaleform_HeapMH_BinNodeMH_GetPrevBlocks
 
 // @f4 0x14241cd40
-namespace ns_Scaleform_HeapMH_BinNodeMH_GetPrevBytes {
 uint64_t Scaleform_HeapMH_BinNodeMH_GetPrevBytes(uint64_t self)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self - 0x8);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self - 0x10);
     return (((static_cast<uint64_t>((value1 & 15)) << 4) | static_cast<uint64_t>((value2 & 15))) << 4);
 }
-}   // namespace ns_Scaleform_HeapMH_BinNodeMH_GetPrevBytes
 
 // @f4 0x14241cd60
 namespace ns_Scaleform_HeapMH_ListBinMH_Merge {
@@ -672,13 +664,11 @@ void Scaleform_HeapMH_BinNodeMH_SetNext(Object* apThis, unsigned __int64 auiArg1
 }   // namespace ns_Scaleform_HeapMH_BinNodeMH_SetNext
 
 // @f4 0x14241d380
-namespace ns_Scaleform_HeapMH_BinNodeMH_SetPrev {
 // Keep the low four bits of the word and merge in the supplied bits.
 void Scaleform_HeapMH_BinNodeMH_SetPrev(uint64_t* word, uint64_t bits)
 {
     *word = (*word & 0xF) | bits;
 }
-}   // namespace ns_Scaleform_HeapMH_BinNodeMH_SetPrev
 
 // @f4 0x14241d390
 namespace ns_Scaleform_HeapMH_ListBinMH_findAligned {

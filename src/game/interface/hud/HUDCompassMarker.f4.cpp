@@ -294,15 +294,11 @@ HUDCompassMarker::HUDCompassMarker(BSGFxDisplayObject& arParentObject, const BSG
 }   // namespace ns_HUDCompassMarker_ctor
 
 // @f4 0x142bc8350
-namespace ns_atexit_fCompMarkerY {
 // src: PC_PDB_2019 0x142a78c80: fCompMarkerY. One definition, two functions: its dynamic initializer 0x142a78c80 and its atexit
 // destructor 0x142bc8350.
 SettingT<INISettingCollection> fCompMarkerY("fCompMarkerY:Interface", -3.0f);
-}   // namespace ns_atexit_fCompMarkerY
 
 // @f4 0x142bc8390
-namespace ns_atexit_fCompassViewAngleMultiplier {
 // src: PC_PDB_2019 0x142a78cf0: fCompassViewAngleMultiplier. One definition, two functions: its dynamic initializer 0x142a78cf0 and its atexit
 // destructor 0x142bc8390.
 SettingT<INISettingCollection> fCompassViewAngleMultiplier("fAestheticMaskTuningFactor:Interface", 1.15f);
-}   // namespace ns_atexit_fCompassViewAngleMultiplier

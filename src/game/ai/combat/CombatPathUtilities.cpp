@@ -21567,7 +21567,6 @@ ConstructedObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFollow(
 }   // namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFollow
 
 // @f4 0x1412091c0
-namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicyFollow {
 extern const char CombatPathBuilderT_vftable_CombatPathingGoalPolicyFollow[];
 void CombatPathBuilderStandard_ctor(DispatchObject* self);
 
@@ -21577,7 +21576,6 @@ DispatchObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFollow(DispatchOb
     self->dispatch = CombatPathBuilderT_vftable_CombatPathingGoalPolicyFollow;
     return self;
 }
-}   // namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicyFollow
 
 // @f4 0x1412092f0
 namespace ns_CombatPathRequestGeneric_ctor_CombatPathUtilities {

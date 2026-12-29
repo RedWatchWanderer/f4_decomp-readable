@@ -68,7 +68,6 @@ void BSGrassShaderProperty_RegisterStreamables(void)
 }   // namespace ns_BSGrassShaderProperty_RegisterStreamables
 
 // @f4 0x1428255f0
-namespace ns_BSGrassShaderProperty_SaveBinary {
 void BSShaderProperty_SaveBinary();
 
 void BSGrassShaderProperty_SaveBinary(void)
@@ -76,7 +75,6 @@ void BSGrassShaderProperty_SaveBinary(void)
     BSShaderProperty_SaveBinary();
     return;
 }
-}   // namespace ns_BSGrassShaderProperty_SaveBinary
 
 // @f4 0x142825600
 namespace ns_BSGrassShaderProperty_IsEqual {
@@ -186,7 +184,6 @@ void BSGrassShaderProperty_SetFadeParameters(float a, float b, float c, float d)
 }   // namespace ns_BSGrassShaderProperty_SetFadeParameters
 
 // @f4 0x142825860
-namespace ns_CreateNS_BSGrassShaderProperty_Create {
 void BSGrassShaderProperty_CreateObject();
 
 void CreateNS_BSGrassShaderProperty_Create(void)
@@ -194,7 +191,6 @@ void CreateNS_BSGrassShaderProperty_Create(void)
     BSGrassShaderProperty_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSGrassShaderProperty_Create
 
 // @f4 0x142825870
 namespace ns_BSGrassShaderProperty_lambda_62f22f16_ctor {
@@ -234,7 +230,6 @@ bool BSGrassShaderProperty_lambda_009c4fe1_operator_call(void* context, void* co
 }   // namespace ns_BSGrassShaderProperty_lambda_009c4fe1_operator_call
 
 // @f4 0x142825930
-namespace ns_BSGrassShaderProperty_lambda_009c4fe1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -243,7 +238,6 @@ bool BSGrassShaderProperty_lambda_009c4fe1_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_BSGrassShaderProperty_lambda_009c4fe1_helper_func_cdecl
 
 // @f4 0x142825960
 namespace ns_BSGrassShaderProperty_scalar_deleting_dtor {

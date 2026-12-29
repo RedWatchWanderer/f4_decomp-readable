@@ -22,7 +22,6 @@
 #include "fields/NiAVObject.h"
 
 // @f4 0x141ba3730
-namespace ns_NiAVObject_CopyMembers {
 // src: PC_PDB_2019 0x141ba3730 (declaration types; members are read and written at byte offsets)
 
 void NiObjectNET_CopyMembers(uint8_t*, uint8_t*, uint8_t*);
@@ -100,7 +99,6 @@ void NiAVObject_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
         }
     }
 }
-}   // namespace ns_NiAVObject_CopyMembers
 
 // @f4 0x141ba3860
 namespace ns_NiAVObject_LoadBinary {
@@ -633,22 +631,18 @@ void NiAVObject::NiAVObject_PerformOp(NiVisitor* visitor)
 }   // namespace ns_NiAVObject_PerformOp
 
 // @f4 0x141ba3d10
-namespace ns_NiAVObject_SetMaterialNeedsUpdate {
 class BGSDecalNode;
 
 void NiAVObject_SetMaterialNeedsUpdate(BGSDecalNode*)
 {
 }
-}   // namespace ns_NiAVObject_SetMaterialNeedsUpdate
 
 // @f4 0x141ba3d20
-namespace ns_NiAVObject_SetDefaultMaterialNeedsUpdateFlag {
 class BGSDecalNode;
 
 void NiAVObject_SetDefaultMaterialNeedsUpdateFlag(BGSDecalNode*)
 {
 }
-}   // namespace ns_NiAVObject_SetDefaultMaterialNeedsUpdateFlag
 
 // @f4 0x141ba3d30
 namespace ns_NiAVObject_SetAppCulled {
@@ -1902,13 +1896,11 @@ void NiAVObject_Cull_Object::NiAVObject_Cull(NiAVObject_Cull_Listener* listener)
 }   // namespace ns_NiAVObject_Cull
 
 // @f4 0x141ba4770
-namespace ns_NiAVObject_OnVisible {
 class NiAVObject;
 
 void NiAVObject_OnVisible(NiAVObject*)
 {
 }
-}   // namespace ns_NiAVObject_OnVisible
 
 // @f4 0x141ba4780
 namespace ns_NiAVObject_ProcessClone {
@@ -2040,12 +2032,10 @@ bool NiObjectNET::HasControllerWithFlag100() const
 }   // namespace ns_NiAVObject_ShouldMandatoryUpdate
 
 // @f4 0x141ba4840
-namespace ns_NiAVObject_DetachParent {
 void NiAVObject_DetachParent(void* self)
 {
     *reinterpret_cast<uint64_t*>(static_cast<unsigned char*>(self) + 0x28) = 0;
 }
-}   // namespace ns_NiAVObject_DetachParent
 
 // @f4 0x141ba4990
 namespace ns_NiAVObject_HasTransformController {
@@ -2077,7 +2067,6 @@ extern "C" bool NiAVObject_HasTransformController(Node_141ba4990* self)
 }   // namespace ns_NiAVObject_HasTransformController
 
 // @f4 0x141ba4a10
-namespace ns_NiAVObject_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, unsigned char);
@@ -2097,16 +2086,13 @@ void* NiAVObject_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiAVObject_scalar_deleting_dtor
 
 // @f4 0x141ba4a70
-namespace ns_NiAVObject_AttachProperty {
 class NiAVObject;
 
 void NiAVObject_AttachProperty(NiAVObject*)
 {
 }
-}   // namespace ns_NiAVObject_AttachProperty
 
 // @f4 0x141ba4a80
 namespace ns_NiStream_GetFileVersion {
@@ -2136,13 +2122,11 @@ const NiRTTI* NiAVObject::GetRTTI() const
 }   // namespace ns_NiAVObject_GetRTTI
 
 // @f4 0x141ba4aa0
-namespace ns_NiAVObject_GetWorldBoundChange {
 int NiAVObject_GetWorldBoundChange(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   uint64_t value = *reinterpret_cast<const uint32_t *>(bytes + 0x108);
   return (value >> 30) & 1;
 }
-}   // namespace ns_NiAVObject_GetWorldBoundChange
 
 // @f4 0x141ba4ab0
 namespace ns_NiTimeController_QMandatoryUpdate {
@@ -2162,33 +2146,26 @@ uint32_t Flags::NiTimeController_QMandatoryUpdate() const
 }   // namespace ns_NiTimeController_QMandatoryUpdate
 
 // @f4 0x141ba4ac0
-namespace ns_NiUpdateData_Reset {
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFields12And14(uint8_t* fields) {
     *reinterpret_cast<uint16_t*>(fields + 18) = 0;
     *reinterpret_cast<uint32_t*>(fields + 20) = 0;
 }
-}   // namespace ns_NiUpdateData_Reset
 
 // @f4 0x141ba4ad0
-namespace ns_NiAVObject_UpdateWorldBound {
 class NiAVObject;
 
 void NiAVObject_UpdateWorldBound(NiAVObject*)
 {
 }
-}   // namespace ns_NiAVObject_UpdateWorldBound
 
 // @f4 0x141ba4ae0
-namespace ns_NiPointer_NiCollisionObject_getPtr {
 __int64 NiPointer_NiCollisionObject_getPtr(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_NiPointer_NiCollisionObject_getPtr
 
 // @f4 0x142aeec20
-namespace ns_init_NiAVObject_NullBoundS {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -2202,10 +2179,8 @@ void init_NiAVObject_NullBoundS()
     NiAVObject_NullBoundS_m_kCenter_y = NiPoint3_ZERO_y;
     NiAVObject_NullBoundS_m_kCenter_z = NiPoint3_ZERO_z;
 }
-}   // namespace ns_init_NiAVObject_NullBoundS
 
 // @f4 0x142aeec60
-namespace ns_init_NiAVObject_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiAVObject_ms_RTTI;
@@ -2217,4 +2192,3 @@ void init_NiAVObject_ms_RTTI()
 {
     NiRTTI_ctor(&NiAVObject_ms_RTTI, "NiAVObject", &NiObjectNET_ms_RTTI);
 }
-}   // namespace ns_init_NiAVObject_ms_RTTI

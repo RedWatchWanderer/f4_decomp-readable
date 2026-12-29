@@ -381,23 +381,19 @@ ConstraintSetState* hclTransitionConstraintSet::createInstanceData(void* context
 }   // namespace ns_hclTransitionConstraintSet_createInstanceData
 
 // @f4 0x141f8f720
-namespace ns_hclTransitionConstraintSet_spuSupported {
 unsigned char* hclTransitionConstraintSet_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hclTransitionConstraintSet_spuSupported
 
 // @f4 0x141f8f730
-namespace ns_hclTransitionConstraintSet_spuElfsSupported {
 class hclTransitionConstraintSet;
 
 unsigned int hclTransitionConstraintSet_spuElfsSupported(const hclTransitionConstraintSet*)
 {
     return 0x1u;
 }
-}   // namespace ns_hclTransitionConstraintSet_spuElfsSupported
 
 // @f4 0x141f8f740
 namespace ns_hclTransitionConstraintSet_getBufferUsage {

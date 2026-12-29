@@ -516,13 +516,11 @@ void MovementHandlerArbiter_RemoveAllAgents(MovementHandlerArbiter* object)
 }   // namespace ns_MovementHandlerArbiter_RemoveAllAgents
 
 // @f4 0x1424e82e0
-namespace ns_MovementHandlerArbiter_SaveGame {
 class MovementHandlerArbiter;
 
 void MovementHandlerArbiter_SaveGame(MovementHandlerArbiter*)
 {
 }
-}   // namespace ns_MovementHandlerArbiter_SaveGame
 
 // @f4 0x1424e82f0
 namespace ns_MovementHandlerArbiter_LoadGame {
@@ -1599,7 +1597,6 @@ void* MovementAgentNullTracker_scalar_deleting_dtor_MovementHandlerUpdateDataSma
 }   // namespace ns_MovementAgentNullTracker_scalar_deleting_dtor_MovementHandlerUpdateDataSmallDelta
 
 // @f4 0x1424e8fa0
-namespace ns_IMovementHandlerAgent_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1619,7 +1616,6 @@ void* IMovementHandlerAgent_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_IMovementHandlerAgent_scalar_deleting_dtor
 
 // @f4 0x1424e9000
 namespace ns_MovementHandlerAgent_scalar_deleting_dtor {
@@ -2025,7 +2021,6 @@ bool Holder::BSTFactoryManager_RegisterFactory_MovementArbiter(Arg* first, Arg* 
 }   // namespace ns_BSTFactoryManager_RegisterFactory_MovementArbiter
 
 // @f4 0x1424e95b0
-namespace ns_BSTScatterTableBase_Rehash_MovementArbiter {
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter_2(void* table, void* entries, uint32_t hash, void* entry);
 
@@ -2062,7 +2057,6 @@ void BSTScatterTableBase_Rehash_MovementArbiter(void* self)
         } while (n != 0);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_MovementArbiter
 
 // @f4 0x1424e9660
 namespace ns_BSTArray_IMovementHandlerAgent_BSTArrayHeapAllocator_Remove {
@@ -2413,7 +2407,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerArbiter(
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerArbiter
 
 // @f4 0x142b39760
-namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerArbiter {
 extern float DEG_1_MovementHandlerArbiter;
 extern float fSmallAngleS_MovementHandlerArbiter;
 
@@ -2421,7 +2414,6 @@ void init_Movement_Constants_fSmallAngleS_MovementHandlerArbiter()
 {
     fSmallAngleS_MovementHandlerArbiter = DEG_1_MovementHandlerArbiter;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerArbiter
 
 // @f4 0x142b39780
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerArbiter {

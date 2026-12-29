@@ -247,7 +247,6 @@ void hknpBreakableConstraintData_operator_new(unsigned long long value)
 }   // namespace ns_hknpBreakableConstraintData_operator_new
 
 // @f4 0x1418de920
-namespace ns_hknpBreakableConstraintData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -261,7 +260,6 @@ void hknpBreakableConstraintData_operator_delete(GameObject* object, uint64_t in
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpBreakableConstraintData_operator_delete
 
 // @f4 0x1418de970
 namespace ns_hknpBreakableConstraintData_scalar_deleting_dtor {

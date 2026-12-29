@@ -170,8 +170,6 @@ SettingT<INISettingCollection> uMovieFadeGameAudioMS("uMovieFadeGameAudioMS:Gene
 }   // namespace ns_init_uMovieFadeGameAudioMS
 
 // @f4 0x142bd9140
-namespace ns_atexit_uMovieFadeGameAudioMS {
 // src: PC_PDB_2019 0x142a9e930: uMovieFadeGameAudioMS. One definition, two functions: its dynamic initializer 0x142a9e930 and its atexit
 // destructor 0x142bd9140.
 SettingT<INISettingCollection> uMovieFadeGameAudioMS("uMovieFadeGameAudioMS:General", 4000u);
-}   // namespace ns_atexit_uMovieFadeGameAudioMS

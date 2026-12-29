@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141943830
-namespace ns_hkClass_updateMetadataInplace_hkPointerMap {
 void walkMembers(void*, void*, int, void (*)());
 void updatePointerCharToCString();
 void updateClassVersion1Inplace_hkClassUpdate(void*, void*, int);
@@ -31,7 +30,6 @@ void hkClass_updateMetadataInplace(void* apArg1, void* apArg2, int apArg3)
         walkMembers(apArg1, apArg2, 8, updateEnumSizeAndTypeZero);
     }
 }
-}   // namespace ns_hkClass_updateMetadataInplace_hkPointerMap
 
 // @f4 0x1419438b0
 namespace ns_walkMembers {
@@ -160,7 +158,6 @@ void updateClassVersion1Inplace(const hkClass* classInOut, void* updateFlagFromC
 }   // namespace ns_updateClassVersion1Inplace
 
 // @f4 0x141943b30
-namespace ns_updateConstraintInstance300 {
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern uint8_t hkClassMemberClass_2[];
 extern uint64_t hkClass_getName(uint64_t);
@@ -191,7 +188,6 @@ void updateConstraintInstance300(uint64_t classInOut,uint64_t updateFlagFromClas
   }
   return;
 }
-}   // namespace ns_updateConstraintInstance300
 
 // @f4 0x141943bc0
 namespace ns_updateEnumSizeAndTypeZero {

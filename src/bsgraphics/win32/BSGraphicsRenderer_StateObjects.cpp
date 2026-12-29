@@ -1401,7 +1401,6 @@ int init_BSGraphics_iMaxAnisotropy()
 }   // namespace ns_init_BSGraphics_iMaxAnisotropy
 
 // @f4 0x142bff960
-namespace ns_atexit_BSGraphics_iMaxAnisotropy {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 extern SettingT<INIPrefSettingCollection> BSGraphics_iMaxAnisotropy;
@@ -1410,4 +1409,3 @@ void atexit_BSGraphics_iMaxAnisotropy()
 {
     BSGraphics_iMaxAnisotropy.~SettingT<INIPrefSettingCollection>();
 }
-}   // namespace ns_atexit_BSGraphics_iMaxAnisotropy

@@ -208,7 +208,6 @@ bool DamageEffect_lambda_07af6b5c_operator_call(void* context, Entry** item)
 }   // namespace ns_DamageEffect_lambda_07af6b5c_operator_call
 
 // @f4 0x140c59b00
-namespace ns_DamageEffect_lambda_07af6b5c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -225,7 +224,6 @@ bool DamageEffect_lambda_07af6b5c_helper_func_cdecl(ManagedObject* const& object
     }
     return true;
 }
-}   // namespace ns_DamageEffect_lambda_07af6b5c_helper_func_cdecl
 
 // @f4 0x140c59b60
 namespace ns_DamageEffect_ctor {
@@ -338,7 +336,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DamageEffect()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DamageEffect
 
 // @f4 0x142a95160
-namespace ns_init_DEG_15_DamageEffect {
 extern float DEG_1_DamageEffect;
 extern float real_41700000;
 extern float DEG_15_DamageEffect;
@@ -347,7 +344,6 @@ void init_DEG_15_DamageEffect()
 {
 	DEG_15_DamageEffect = real_41700000 * DEG_1_DamageEffect;
 }
-}   // namespace ns_init_DEG_15_DamageEffect
 
 // @f4 0x142a95180
 namespace ns_init_DEG_1_DamageEffect {
@@ -431,7 +427,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_DamageEffect()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DamageEffect
 
 // @f4 0x142a95260
-namespace ns_init_bhkConvert_vBS2HkScaleSC_DamageEffect {
 extern float fBS2HkScaleSC_DamageEffect;
 extern float vBS2HkScaleSC_DamageEffect;
 extern float vBS2HkScaleSC_m128_f32_1_DamageEffect;
@@ -443,7 +438,6 @@ void init_bhkConvert_vBS2HkScaleSC_DamageEffect()
 	vBS2HkScaleSC_m128_f32_1_DamageEffect = fBS2HkScaleSC_DamageEffect;
 	vBS2HkScaleSC_m128_f32_2_DamageEffect = fBS2HkScaleSC_DamageEffect;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_DamageEffect
 
 // @f4 0x142a95290
 namespace ns_init_bhkConvert_vHk2BSScaleSC_DamageEffect {

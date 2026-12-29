@@ -29,7 +29,6 @@ void* BSGameStreamUtility_QInstance()
 }   // namespace ns_BSGameStreamUtility_QInstance
 
 // @f4 0x14292d130
-namespace ns_BSGameStreamUtility_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -49,14 +48,11 @@ void* BSGameStreamUtility_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSGameStreamUtility_scalar_deleting_dtor
 
 // @f4 0x142c0bdd0
-namespace ns_atexit_BSGameStreamUtility_QInstance_gameStreamUtilityS {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char gameStreamUtilityS;
 void BSGameStreamUtility_dtor(void *object);
 
 void atexit_BSGameStreamUtility_QInstance_gameStreamUtilityS() { BSGameStreamUtility_dtor(&gameStreamUtilityS); }
-}   // namespace ns_atexit_BSGameStreamUtility_QInstance_gameStreamUtilityS

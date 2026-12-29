@@ -138,7 +138,6 @@ hkEnum_hkbAssetBundle_BundleType_signed_char_ctor::hkEnum_hkbAssetBundle_BundleT
 }   // namespace ns_hkEnum_hkbAssetBundle_BundleType_signed_char_ctor
 
 // @f4 0x1419b3570
-namespace ns_hkbAssetBundleStringData_ctor_hkFinishLoadedObjectFlag {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
 void* hkbAssetBundleStringData_ctor_hkFinishLoadedObjectFlag(void* apArg1)
@@ -146,7 +145,6 @@ void* hkbAssetBundleStringData_ctor_hkFinishLoadedObjectFlag(void* apArg1)
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkbAssetBundleStringData_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x1419b3680
 namespace ns_hkbAssetBundleStringData_dtor {
@@ -291,7 +289,6 @@ void init_hkbAssetBundleClass()
 }   // namespace ns_init_hkbAssetBundleClass
 
 // @f4 0x142ae4890
-namespace ns_init_hkbAssetBundleClass_Members {
 extern uint64_t hkbAssetBundleBundleTypeEnum;
 extern uint64_t hkbAssetBundleClass_Members_2_m_enum;
 
@@ -299,7 +296,6 @@ void init_hkbAssetBundleClass_Members()
 {
     hkbAssetBundleClass_Members_2_m_enum = hkbAssetBundleBundleTypeEnum;
 }
-}   // namespace ns_init_hkbAssetBundleClass_Members
 
 // @f4 0x142ae48a0
 namespace ns_init_hkbAssetBundleStringDataClass {

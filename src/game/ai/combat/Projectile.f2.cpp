@@ -430,7 +430,6 @@ void Projectile::SetProjectileOrientation(const NiMatrix3& aRot)
 }   // namespace ns_Projectile_SetProjectileOrientation
 
 // @f4 0x140fd0a80
-namespace ns_Projectile_SetLooking {
 // The base limit.  src: reasoned name
 extern "C" float DEG_1_Projectile;
 
@@ -453,7 +452,6 @@ float Projectile_SetLooking(void* self, float afAngle)
 
     return TESObjectREFR_SetAngleOnReferenceX(self, afAngle);
 }
-}   // namespace ns_Projectile_SetLooking
 
 // @f4 0x140fd0ac0
 namespace ns_Projectile_ApplyGravity {
@@ -807,7 +805,6 @@ void Projectile::AimAtPoint(const NiPoint3& arTargetLocation) {
 }   // namespace ns_Projectile_AimAtPoint
 
 // @f4 0x140fd3b20
-namespace ns_Projectile_InitializeAnimationGraphVariables {
 extern float real_3f800000;
 extern unsigned char ProjectilePowerStr[];
 extern unsigned char ProjectilePowerStrFloat[];
@@ -848,7 +845,6 @@ unsigned char Projectile_InitializeAnimationGraphVariables(__int64 obj, __int64 
     BShkbAnimationGraph_SetVariableImpl_float(*(__int64*)obj2, (__int64)ProjectilePowerStrFloat, f3);
     return 1;
 }
-}   // namespace ns_Projectile_InitializeAnimationGraphVariables
 
 // @f4 0x140fd4e00
 namespace ns_Projectile_CastSpell {

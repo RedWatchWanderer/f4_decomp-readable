@@ -168,7 +168,6 @@ void PipboyValue_SetDirtyToCompanion_Node::PipboyValue_SetDirtyToCompanion()
 }   // namespace ns_PipboyValue_SetDirtyToCompanion
 
 // @f4 0x140c47c10
-namespace ns_BSBinarySerializer_Serialize_PipboyValue_SERIALIZATION_DATA_TYPE {
 void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 
 // src: reasoned name (passes the object held at offset 0 and its argument to BSByteBuffer_Write with mode 1, then answers 1).
@@ -177,7 +176,6 @@ uint32_t BSBinarySerializer_Serialize_PipboyValue_SERIALIZATION_DATA_TYPE(void**
     BSByteBuffer_Write(*holder, argument, 1);
     return 1;
 }
-}   // namespace ns_BSBinarySerializer_Serialize_PipboyValue_SERIALIZATION_DATA_TYPE
 
 // @f4 0x140c47c30
 namespace ns_PipboyValue_scalar_deleting_dtor {

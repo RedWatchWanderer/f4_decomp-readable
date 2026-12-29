@@ -2629,7 +2629,6 @@ namespace NiCollisionTraversals
 }   // namespace ns_NiCollisionTraversals_Test_OBBvsOBB
 
 // @f4 0x141bde4b0
-namespace ns_NiCollisionTraversals_Test_OBBvsTRI {
 // src: PC_PDB_2019 0x141bde4b0 (declaration types; members are read and written at byte offsets)
 
 bool NiCollisionData_TestOBBCollisions(uint8_t*, float, uint8_t*, uint8_t*, uint8_t*, int32_t, int32_t);
@@ -2665,7 +2664,6 @@ bool NiCollisionTraversals_Test_OBBvsTRI(float fDeltaTime, uint8_t* pkObj1, uint
     testOBBCollisions = NiCollisionData_TestOBBCollisions((uint8_t*)t0, fDeltaTime, (uint8_t*)t1, (uint8_t*)t5, (uint8_t*)t4, (int32_t)t3, (int32_t)t2);
     return testOBBCollisions;
 }
-}   // namespace ns_NiCollisionTraversals_Test_OBBvsTRI
 
 // @f4 0x141bde580
 namespace ns_NiCollisionTraversals_Test_OBBvsABV {
@@ -4149,11 +4147,9 @@ void init_NiCollisionTraversals_gInstalledIntersectionTests()
 }   // namespace ns_init_NiCollisionTraversals_gInstalledIntersectionTests
 
 // @f4 0x142bfe1a0
-namespace ns_atexit_NiCollisionTraversals_gInstalledIntersectionTests {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char NiCollisionTraversals_gInstalledIntersectionTests;
 void BSTArray_dtor_NiCollisionTraversals(void *object);
 
 void atexit_NiCollisionTraversals_gInstalledIntersectionTests() { BSTArray_dtor_NiCollisionTraversals(&NiCollisionTraversals_gInstalledIntersectionTests); }
-}   // namespace ns_atexit_NiCollisionTraversals_gInstalledIntersectionTests

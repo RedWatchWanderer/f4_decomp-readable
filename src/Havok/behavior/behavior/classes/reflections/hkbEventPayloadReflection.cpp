@@ -102,14 +102,12 @@ void cleanupLoadedObjecthkbEventPayload(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbEventPayload
 
 // @f4 0x141986110
-namespace ns_getVtablehkbEventPayload {
 extern unsigned char hkbEventPayload_vftable[];
 
 void* getVtablehkbEventPayload()
 {
     return hkbEventPayload_vftable;
 }
-}   // namespace ns_getVtablehkbEventPayload
 
 // @f4 0x141986120
 namespace ns_finishLoadedObjecthkbEventPayloadList {
@@ -521,7 +519,6 @@ void* getVtablehkbRealEventPayload()
 }   // namespace ns_getVtablehkbRealEventPayload
 
 // @f4 0x141986400
-namespace ns_finishLoadedObjecthkbStringEventPayload {
 extern void* hkbStringEventPayload_vftable;
 
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* p);
@@ -534,7 +531,6 @@ void finishLoadedObjecthkbStringEventPayload(void* self)
         hkStringPtr_ctor_hkFinishLoadedObjectFlag((char*)self + 0x10);
     }
 }
-}   // namespace ns_finishLoadedObjecthkbStringEventPayload
 
 // @f4 0x141986430
 namespace ns_cleanupLoadedObjecthkbStringEventPayload {
@@ -1114,7 +1110,6 @@ void hkClassInit_hkbEventPayloadList()
 }   // namespace ns_init_hkbEventPayloadListClass
 
 // @f4 0x142ae3560
-namespace ns_init_hkbEventPayloadListTypeInfo {
 extern const char* hkbEventPayloadListTypeInfo;
 extern const char* hkbEventPayloadListTypeInfo_m_scopedName;
 extern void* hkbEventPayloadListTypeInfo_m_finishLoadedObjectFunction;
@@ -1135,7 +1130,6 @@ void init_hkbEventPayloadListTypeInfo()
 	hkbEventPayloadListTypeInfo_m_vtable = pType;
 	hkbEventPayloadListTypeInfo_m_size = 0x20;
 }
-}   // namespace ns_init_hkbEventPayloadListTypeInfo
 
 // @f4 0x142ae35c0
 namespace ns_init_hkbEventPayloadTypeInfo {
@@ -1383,7 +1377,6 @@ void init_hkbNamedRealEventPayloadTypeInfo()
 }   // namespace ns_init_hkbNamedRealEventPayloadTypeInfo
 
 // @f4 0x142ae3960
-namespace ns_init_hkbNamedStringEventPayloadClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -1407,7 +1400,6 @@ void hkClassInit_hkbNamedStringEventPayload()
     hkClass_ctor(&hkbNamedStringEventPayloadClass, "hkbNamedStringEventPayload", &hkbNamedEventPayloadClass, 0x20, 0, 0,
                   0, 0, hkbNamedStringEventPayloadClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbNamedStringEventPayloadClass
 
 // @f4 0x142ae39d0
 namespace ns_init_hkbNamedStringEventPayloadTypeInfo {

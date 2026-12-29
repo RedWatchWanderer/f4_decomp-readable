@@ -222,7 +222,6 @@ bool BGSMessageIcon_lambda_4555c93c_operator_call(void* context, void* const& it
 }   // namespace ns_BGSMessageIcon_lambda_4555c93c_operator_call
 
 // @f4 0x140142840
-namespace ns_BGSMessageIcon_lambda_4555c93c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -233,7 +232,6 @@ bool BGSMessageIcon_lambda_4555c93c_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_BGSMessageIcon_lambda_4555c93c_helper_func_cdecl
 
 // @f4 0x140142870
 namespace ns_BGSMessageIcon_lambda_ae903c19_operator_call {
@@ -339,14 +337,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMessageIc
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMessageIcon
 
 // @f4 0x1429aae20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMessageIcon {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMessageIcon;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMessageIcon(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMessageIcon);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMessageIcon
 
 // @f4 0x142b573b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMessageIcon {

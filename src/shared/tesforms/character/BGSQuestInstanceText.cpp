@@ -739,7 +739,6 @@ bool BGSQuestInstanceText_lambda_dc89395f_operator_call(const uint32_t& key, voi
 }   // namespace ns_BGSQuestInstanceText_lambda_dc89395f_operator_call
 
 // @f4 0x1405755e0
-namespace ns_BGSQuestInstanceText_lambda_e2162cf5_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -750,7 +749,6 @@ bool BGSQuestInstanceText_lambda_e2162cf5_operator_call(uint32_t* key, uint64_t*
     }
     return false;
 }
-}   // namespace ns_BGSQuestInstanceText_lambda_e2162cf5_operator_call
 
 // @f4 0x140575670
 namespace ns_BGSQuestInstanceText_lambda_7b9d454d_operator_call {
@@ -1151,7 +1149,6 @@ Obj* BSTArray_BGSQuestInstanceText_StringData_BSTArrayHeapAllocator_ctor(Obj* se
 }   // namespace ns_BSTArray_BGSQuestInstanceText_StringData_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140575f30
-namespace ns_InstanceDataParserFunc_ctor {
 uint64_t TESQuest_GetInstanceData_2(uint64_t, uint64_t);
 
 int64_t * InstanceDataParserFunc_ctor(int64_t *self,int64_t apQuest,uint32_t auiInstanceID)
@@ -1179,7 +1176,6 @@ int64_t * InstanceDataParserFunc_ctor(int64_t *self,int64_t apQuest,uint32_t aui
   return self;
 
 }
-}   // namespace ns_InstanceDataParserFunc_ctor
 
 // @f4 0x140575fe0
 namespace ns_BSTArray_BGSQuestInstanceText_GlobalValueData_BSTArrayHeapAllocator_dtor {
@@ -1704,14 +1700,12 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSQuestInstanceText
 
 // @f4 0x1429d4240
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText
 
 // @f4 0x1429d4250
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestInstanceText {
@@ -1744,7 +1738,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestInstanceText(
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestInstanceText
 
 // @f4 0x1429d4280
-namespace ns_init_AliasTag {
 class BSFixedString;
 
 extern BSFixedString AliasTag;
@@ -1757,7 +1750,6 @@ void init_AliasTag()
     BSFixedString_ctor_char(&AliasTag, "Alias");
     atexit_atonexit(atexit_AliasTag);
 }
-}   // namespace ns_init_AliasTag
 
 // @f4 0x1429d42b0
 namespace ns_init_CurrentNameSubTag {
@@ -1799,7 +1791,6 @@ void init_DEG_1_BGSQuestInstanceText()
 }   // namespace ns_init_DEG_1_BGSQuestInstanceText
 
 // @f4 0x1429d4320
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSQuestInstanceText {
 extern unsigned char EmptyIdentifierSC_BGSQuestInstanceText[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1807,7 +1798,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSQuestInstanceText()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSQuestInstanceText, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSQuestInstanceText
 
 // @f4 0x1429d4330
 namespace ns_init_GlobalTag {
@@ -1857,7 +1847,6 @@ void init_RelationshipTag()
 }   // namespace ns_init_RelationshipTag
 
 // @f4 0x1429d43c0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSQuestInstanceText {
 extern float fHk2BSScaleSC_BGSQuestInstanceText;
 extern float fBS2HkScaleSC_BGSQuestInstanceText;
 
@@ -1866,7 +1855,6 @@ float init_bhkConvert_fBS2HkScaleSC_BGSQuestInstanceText()
     fBS2HkScaleSC_BGSQuestInstanceText = 1.0f / fHk2BSScaleSC_BGSQuestInstanceText;
     return 1.0f / fHk2BSScaleSC_BGSQuestInstanceText;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSQuestInstanceText
 
 // @f4 0x1429d43e0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSQuestInstanceText {
@@ -1902,7 +1890,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSQuestInstanceText()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSQuestInstanceText
 
 // @f4 0x1429d4440
-namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSQuestInstanceText {
 extern float fBS2HkScaleSC_BGSQuestInstanceText;
 extern float vBS2HkScaleSC_BGSQuestInstanceText;
 extern float vBS2HkScaleSC_m128_f32_1_BGSQuestInstanceText;
@@ -1914,7 +1901,6 @@ void init_bhkConvert_vBS2HkScaleSC_BGSQuestInstanceText()
 	vBS2HkScaleSC_m128_f32_1_BGSQuestInstanceText = fBS2HkScaleSC_BGSQuestInstanceText;
 	vBS2HkScaleSC_m128_f32_2_BGSQuestInstanceText = fBS2HkScaleSC_BGSQuestInstanceText;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSQuestInstanceText
 
 // @f4 0x1429d4470
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSQuestInstanceText {
@@ -1959,13 +1945,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestIns
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText
 
 // @f4 0x142b6d820
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestInstanceText {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestInstanceText()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestInstanceText
 
 // @f4 0x142b6d830
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSQuestInstanceText {
@@ -1996,14 +1980,12 @@ void atexit_AliasTag() { BSFixedString_dtor(&AliasTag); }
 }   // namespace ns_atexit_AliasTag
 
 // @f4 0x142b6d860
-namespace ns_atexit_CurrentNameSubTag {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char CurrentNameSubTag;
 void BSFixedString_dtor(void *object);
 
 void atexit_CurrentNameSubTag() { BSFixedString_dtor(&CurrentNameSubTag); }
-}   // namespace ns_atexit_CurrentNameSubTag
 
 // @f4 0x142b6d870
 namespace ns_atexit_GlobalTag {

@@ -383,7 +383,6 @@ void BGSNote_SetHasBeenRead(uint64_t self, uint64_t abRead)
 }   // namespace ns_BGSNote_SetHasBeenRead
 
 // @f4 0x14056eb60
-namespace ns_BGSNote_Activate {
 extern void* pPlayer_2;
 
 void PlayerCharacter_AddNote(void*);
@@ -396,7 +395,6 @@ bool BGSNote_Activate(void*, void*, void* value3)
     }
     return false;
 }
-}   // namespace ns_BGSNote_Activate
 
 // @f4 0x14056eb90
 namespace ns_BGSNote_LoadGame {
@@ -536,7 +534,6 @@ bool BGSNote_lambda_934dd06e_operator_call(const uint32_t& key, void* const& ite
 }   // namespace ns_BGSNote_lambda_934dd06e_operator_call
 
 // @f4 0x14056ed00
-namespace ns_BGSNote_lambda_de2156b0_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -547,7 +544,6 @@ bool BGSNote_lambda_de2156b0_operator_call(uint32_t* key, uint64_t* value) {
     }
     return false;
 }
-}   // namespace ns_BGSNote_lambda_de2156b0_operator_call
 
 // @f4 0x14056ed90
 namespace ns_BGSNote_lambda_e230392e_operator_call {
@@ -562,7 +558,6 @@ bool BGSNote_lambda_e230392e_operator_call(void*, void* entry)
 }   // namespace ns_BGSNote_lambda_e230392e_operator_call
 
 // @f4 0x14056edb0
-namespace ns_BGSNote_lambda_e230392e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -573,7 +568,6 @@ bool BGSNote_lambda_e230392e_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_BGSNote_lambda_e230392e_helper_func_cdecl
 
 // @f4 0x14056ee00
 namespace ns_BGSNote_lambda_77649cd6_operator_call {
@@ -724,7 +718,6 @@ BGSNoteFormFactory* ConcreteObjectFormFactory_BGSNote_ScalarDeletingDestructor(B
 }   // namespace ns_ConcreteObjectFormFactory_BGSNote_50_54_1_scalar_deleting_dtor
 
 // @f4 0x14056f0c0
-namespace ns_BGSNote_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -745,7 +738,6 @@ void* BGSNote_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_BGSNote_scalar_deleting_dtor
 
 // @f4 0x14056f120
 namespace ns_ConcreteFormFactory_BGSNote_50_Create {
@@ -878,7 +870,6 @@ OBJECT_TYPE GetObjectType(const BGSNoteObjectFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSNote_50_54_1_GetObjectType
 
 // @f4 0x1429d3e50
-namespace ns_init_DEG_15_BGSNote {
 extern float DEG_1_BGSNote;
 extern float real_41700000;
 extern float DEG_15_BGSNote;
@@ -887,7 +878,6 @@ void init_DEG_15_BGSNote()
 {
 	DEG_15_BGSNote = real_41700000 * DEG_1_BGSNote;
 }
-}   // namespace ns_init_DEG_15_BGSNote
 
 // @f4 0x1429d3e70
 namespace ns_init_DEG_1_BGSNote {
@@ -901,7 +891,6 @@ void init_DEG_1_BGSNote()
 }   // namespace ns_init_DEG_1_BGSNote
 
 // @f4 0x1429d3e90
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSNote {
 extern unsigned char EmptyIdentifierSC_BGSNote[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -909,7 +898,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSNote()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSNote, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSNote
 
 // @f4 0x1429d3ea0
 namespace ns_init_FutureRetroHolotapes_DO {
@@ -926,7 +914,6 @@ void init_FutureRetroHolotapes_DO()
 }   // namespace ns_init_FutureRetroHolotapes_DO
 
 // @f4 0x1429d3ee0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSNote {
 extern float fHk2BSScaleSC_BGSNote;
 extern float fBS2HkScaleSC_BGSNote;
 
@@ -935,7 +922,6 @@ float init_bhkConvert_fBS2HkScaleSC_BGSNote()
     fBS2HkScaleSC_BGSNote = 1.0f / fHk2BSScaleSC_BGSNote;
     return 1.0f / fHk2BSScaleSC_BGSNote;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSNote
 
 // @f4 0x1429d3f00
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSNote {
@@ -949,7 +935,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSNote()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSNote
 
 // @f4 0x1429d3f20
-namespace ns_init_Movement_Constants_fSmallAngleS_BGSNote {
 extern float DEG_1_BGSNote;
 extern float fSmallAngleS_BGSNote;
 
@@ -957,7 +942,6 @@ void init_Movement_Constants_fSmallAngleS_BGSNote()
 {
     fSmallAngleS_BGSNote = DEG_1_BGSNote;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSNote
 
 // @f4 0x1429d3f40
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSNote {
@@ -971,7 +955,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSNote()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSNote
 
 // @f4 0x1429d3f60
-namespace ns_init_sNoteFactory {
 extern void* sNoteFactory;
 extern void* ConcreteObjectFormFactory_BGSNote_50_54_1_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -984,7 +967,6 @@ void init_sNoteFactory()
 	sNoteFactory = ConcreteObjectFormFactory_BGSNote_50_54_1_vftable;
 	atexit_atonexit(atexit_sNoteFactory);
 }
-}   // namespace ns_init_sNoteFactory
 
 // @f4 0x1429d3f90
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSNote {
@@ -1002,7 +984,6 @@ void init_bhkConvert_vBS2HkScaleSC_BGSNote()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSNote
 
 // @f4 0x1429d3fc0
-namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSNote {
 extern float fHk2BSScaleSC_BGSNote;
 extern float vHk2BSScaleSC_BGSNote;
 extern float vHk2BSScaleSC_m128_f32_1_BGSNote;
@@ -1014,7 +995,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSNote()
 	vHk2BSScaleSC_m128_f32_1_BGSNote = fHk2BSScaleSC_BGSNote;
 	vHk2BSScaleSC_m128_f32_2_BGSNote = fHk2BSScaleSC_BGSNote;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSNote
 
 // @f4 0x142b6d4b0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSNote {
@@ -1035,11 +1015,9 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSNote
 
 // @f4 0x142b6d550
-namespace ns_atexit_FutureRetroHolotapes_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char FutureRetroHolotapes_DO;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_FutureRetroHolotapes_DO() { BGSDefaultObject_dtor(&FutureRetroHolotapes_DO); }
-}   // namespace ns_atexit_FutureRetroHolotapes_DO

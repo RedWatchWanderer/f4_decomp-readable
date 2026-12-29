@@ -2189,7 +2189,6 @@ DispatchObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipRangedWeapon
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipRangedWeapon_ctor
 
 // @f4 0x1410dd590
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipSpell_ctor {
 extern const char CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipSpell_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -2199,7 +2198,6 @@ DispatchObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipSpell_ctor(D
     self->dispatch = CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipSpell_vftable;
     return self;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipSpell_ctor
 
 // @f4 0x1410dd5c0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPause_ctor {
@@ -3553,7 +3551,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorDyna
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorDynamicConditionalNode
 
 // @f4 0x1410de730
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipObject_Abort {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3576,7 +3573,6 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorEquipObject>*
 {
     CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipObject_Abort
 
 // @f4 0x1410de760
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipRangedWeapon_Abort {
@@ -5088,12 +5084,10 @@ int CombatBehaviorTreeValueNodeT_GetValue_CombatInventoryItem(const UnknownRecor
 }   // namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatInventoryItem_TYPE
 
 // @f4 0x1410df820
-namespace ns_CombatBehaviorChildSelector_ValueChildSelector_LoadGame {
 // Does nothing (an empty override or callback).
 void CombatBehaviorChildSelector_ValueChildSelector_LoadGame()
 {
 }
-}   // namespace ns_CombatBehaviorChildSelector_ValueChildSelector_LoadGame
 
 // @f4 0x1410df900
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_ValueChildSelector {
@@ -5578,7 +5572,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipSpell
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipSpell_Update
 
 // @f4 0x1410dfd80
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPause_Update {
 struct CombatBehaviorThread;
 
 // The behavior-tree thread this OS thread is running, a thread-local pointer.
@@ -5591,7 +5584,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorPause_Update()
 {
     CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPause_Update
 
 // @f4 0x1410dfdb0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSpawnParallel_Update {
@@ -5919,7 +5911,6 @@ void InitializeActionFixedString()
 }   // namespace ns_init_CombatActionResource
 
 // @f4 0x142abc920
-namespace ns_init_DEG_15_CombatBehaviorActionTree {
 extern float DEG_1_CombatBehaviorActionTree;
 extern float DEG_15_CombatBehaviorActionTree;
 
@@ -5928,7 +5919,6 @@ void init_DEG_15_CombatBehaviorActionTree()
 {
     DEG_15_CombatBehaviorActionTree = DEG_1_CombatBehaviorActionTree * 15.0f;
 }
-}   // namespace ns_init_DEG_15_CombatBehaviorActionTree
 
 // @f4 0x142abc940
 namespace ns_init_DEG_1_CombatBehaviorActionTree {
@@ -6130,14 +6120,12 @@ void atexit_BSTSingletonImplicit_instance_CombatBehaviorEquipContext()
 }   // namespace ns_atexit_BSTSingletonImplicit_instance_CombatBehaviorEquipContext
 
 // @f4 0x142beba60
-namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorEquipContext {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char CombatBehaviorTreeConditionalNode_type_CombatBehaviorEquipContext;
 void BSFixedString_dtor(void *object);
 
 void atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorEquipContext() { BSFixedString_dtor(&CombatBehaviorTreeConditionalNode_type_CombatBehaviorEquipContext); }
-}   // namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorEquipContext
 
 // @f4 0x142beba70
 namespace ns_atexit_CombatBehaviorTreeNodeEvaluateFunction_type_CombatBehaviorEquipContext {

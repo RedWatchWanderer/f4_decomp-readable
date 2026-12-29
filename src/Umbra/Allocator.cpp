@@ -19,7 +19,6 @@ Obj* Umbra_Allocator_ctor(Obj* self) { self->m_value = &Umbra_Allocator_vftable;
 }   // namespace ns_Umbra_Allocator_ctor
 
 // @f4 0x1428a3110
-namespace ns_Umbra_Allocator_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -30,4 +29,3 @@ void Umbra_Allocator_dtor(void* self)
 {
     *(void**)self = Umbra_Allocator_vftable;
 }
-}   // namespace ns_Umbra_Allocator_dtor

@@ -366,12 +366,10 @@ void Scaleform_Render_Renderer2D_FinishFrame(Object* apArg1)
 }   // namespace ns_Scaleform_Render_Renderer2D_FinishFrame
 
 // @f4 0x142142290
-namespace ns_Scaleform_Render_Renderer2D_GetContextNotify {
 uint64_t Scaleform_Render_Renderer2D_GetContextNotify(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_Scaleform_Render_Renderer2D_GetContextNotify
 
 // @f4 0x1421422a0
 namespace ns_Scaleform_Render_Renderer2DImpl_GetGlyphCache {
@@ -538,7 +536,6 @@ void* Scaleform_Render_Renderer2DImpl_GetToleranceParams(Object* apArg1)
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_GetToleranceParams
 
 // @f4 0x142142320
-namespace ns_Scaleform_Render_Renderer2D_SetToleranceParams {
 void Scaleform_Render_Renderer2D_SetToleranceParams(int64_t self,uint32_t *params)
 {
   int64_t value1;
@@ -564,10 +561,8 @@ void Scaleform_Render_Renderer2D_SetToleranceParams(int64_t self,uint32_t *param
   *(uint32_t *)(value1 + 0xd1c) = params[0x11];
   return;
 }
-}   // namespace ns_Scaleform_Render_Renderer2D_SetToleranceParams
 
 // @f4 0x1421423e0
-namespace ns_Scaleform_Render_Renderer2DImpl_SetToleranceParams {
 void Scaleform_Render_Renderer2DImpl_SetToleranceParams(int64_t self,uint32_t *params)
 {
   *(uint32_t *)(self + 0xcd8) = *params;
@@ -590,7 +585,6 @@ void Scaleform_Render_Renderer2DImpl_SetToleranceParams(int64_t self,uint32_t *p
   *(uint32_t *)(self + 0xd1c) = params[0x11];
   return;
 }
-}   // namespace ns_Scaleform_Render_Renderer2DImpl_SetToleranceParams
 
 // @f4 0x142b16070
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Renderer2D {

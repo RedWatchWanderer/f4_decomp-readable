@@ -128,7 +128,6 @@ bool BSBound_RegisterStreamables()
 }   // namespace ns_BSBound_RegisterStreamables
 
 // @f4 0x141cd77b0
-namespace ns_BSBound_SaveBinary {
 uint64_t NiExtraData_SaveBinary();
 uint64_t NiPoint3_SaveBinary(uint64_t, uint64_t);
 
@@ -138,7 +137,6 @@ uint64_t BSBound_SaveBinary(uint64_t self, uint64_t arStream)
     NiPoint3_SaveBinary(self + 0x18, arStream);
     return NiPoint3_SaveBinary(self + 0x24, arStream);
 }
-}   // namespace ns_BSBound_SaveBinary
 
 // @f4 0x141cd7880
 namespace ns_BSBound_CreateObject {
@@ -338,14 +336,12 @@ const NiRTTI* BSBound::GetRTTI() const
 }   // namespace ns_BSBound_GetRTTI
 
 // @f4 0x141cd7ad0
-namespace ns_BSBound_KeepForExport {
 class BSBound;
 
 bool BSBound_KeepForExport(const BSBound*)
 {
     return true;
 }
-}   // namespace ns_BSBound_KeepForExport
 
 // @f4 0x141cd7ae0
 namespace ns_BSBound_SetCenter {
@@ -420,11 +416,9 @@ void init_BSBound_ms_RTTI()
 }   // namespace ns_init_BSBound_ms_RTTI
 
 // @f4 0x142bfe730
-namespace ns_atexit_BSBound_TagS {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BSBound_TagS;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSBound_TagS() { BSFixedString_dtor(&BSBound_TagS); }
-}   // namespace ns_atexit_BSBound_TagS

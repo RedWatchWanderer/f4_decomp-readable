@@ -7,13 +7,11 @@
 #include "havok_base.h"
 
 // @f4 0x1414b0100
-namespace ns_hkStringPtr_ctor {
 Pointer* hkStringPtr_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_hkStringPtr_ctor
 
 // @f4 0x1414b0120
 namespace ns_hkStringPtr_ctor_char {
@@ -53,7 +51,6 @@ Object* hkStringPtr_ctor_int(Object* object, void* a, int count)
 }   // namespace ns_hkStringPtr_ctor_int
 
 // @f4 0x1414b0180
-namespace ns_hkStringPtr_ctor_2 {
 extern "C" void* assign_hkStringPtr(uint64_t* counter, void* value, int count);
 
 // Initializes a lock-tagged pointer holder to empty and installs the
@@ -66,18 +63,14 @@ uint64_t* hkStringPtr_ctor_2(uint64_t* counter, void** src)
     assign_hkStringPtr(counter, value, -1);
     return counter;
 }
-}   // namespace ns_hkStringPtr_ctor_2
 
 // @f4 0x1414b01b0
-namespace ns_hkStringPtr_ctor_hkFinishLoadedObjectFlag {
 void* hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* value)
 {
     return value;
 }
-}   // namespace ns_hkStringPtr_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x1414b01c0
-namespace ns_hkStringPtr_dtor {
 void assign_hkStringPtr(void* a_object, int a_start, int a_count);
 
 // Calls assign_hkStringPtr on the object with 0 and -1 (from the start, no limit).
@@ -85,10 +78,8 @@ void hkStringPtr_dtor(void* a_object)
 {
 	assign_hkStringPtr(a_object, 0, -1);
 }
-}   // namespace ns_hkStringPtr_dtor
 
 // @f4 0x1414b01e0
-namespace ns_hkStringPtr_operator_assign_char {
 void assign_hkStringPtr(void* object, void* a, int count);
 
 // src: reasoned; assign_hkStringPtr with count -1 (whole string), returns the object. Name unknown.
@@ -97,7 +88,6 @@ void* hkStringPtr_operator_assign_char(void* object, void* a)
     assign_hkStringPtr(object, a, -1);
     return object;
 }
-}   // namespace ns_hkStringPtr_operator_assign_char
 
 // @f4 0x1414b0210
 namespace ns_hkStringPtr_operator_assign {
@@ -138,7 +128,6 @@ void* hkStringPtr_getLength(const Tagged* tagged)
 }   // namespace ns_hkStringPtr_getLength
 
 // @f4 0x1414b03b0
-namespace ns_hkStringPtr_set {
 void assign_hkStringPtr();
 
 void hkStringPtr_set(void)
@@ -146,7 +135,6 @@ void hkStringPtr_set(void)
     assign_hkStringPtr();
     return;
 }
-}   // namespace ns_hkStringPtr_set
 
 // @f4 0x1414b03c0
 namespace ns_hkStringPtr_setPointerAligned {
@@ -226,7 +214,6 @@ char* strNdup_hkStringPtr(void* source, int maxLength)
 }   // namespace ns_strNdup
 
 // @f4 0x1414b04c0
-namespace ns_assign {
 char* strDup(const char* src);
 // This file's own strNdup, whose decorated name is not in the symbol map.
 char* strNdup_hkStringPtr(const char* src, int maxlen);
@@ -257,7 +244,6 @@ void assign(const char*& ptr, const char* src, int len)
         }
     }
 }
-}   // namespace ns_assign
 
 // @f4 0x1414b0560
 namespace ns_hkAllocate_char {

@@ -8,7 +8,5 @@
 #include <intrin.h>
 
 // @f4 0x142971780
-namespace ns_NiMessageBox_DefaultMessageBox {
 // Reference: saved FNV message-box helper; actual IAT, argument order and MB_TOPMOST value verified against target.
 int NiMessageBox_DefaultMessageBox(const char* text,const char* title){MessageBoxA(0,text,title,MB_TOPMOST);return 0;}
-}   // namespace ns_NiMessageBox_DefaultMessageBox

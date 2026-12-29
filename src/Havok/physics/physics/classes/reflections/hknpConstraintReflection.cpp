@@ -7,17 +7,14 @@
 #include "havok_base.h"
 
 // @f4 0x141a89540
-namespace ns_hknpConstraint_staticClass {
 extern unsigned char hknpConstraintClass[];
 
 void* hknpConstraint_staticClass()
 {
     return hknpConstraintClass;
 }
-}   // namespace ns_hknpConstraint_staticClass
 
 // @f4 0x141a89550
-namespace ns_cleanupLoadedObjecthknpConstraint {
 // The reflection cleanup callback frees a loaded hknpConstraint object.
 // The scalar deleting destructor is reached as a tail call with flag 0
 // (deallocate only), matching the original's last-millisecond jump.
@@ -29,10 +26,8 @@ void* cleanupLoadedObjecthknpConstraint(void* p)
 {
     return hknpConstraint_scalar_deleting_dtor(p, 0);
 }
-}   // namespace ns_cleanupLoadedObjecthknpConstraint
 
 // @f4 0x142ae9210
-namespace ns_init_hknpConstraintClass {
 extern unsigned char hknpConstraintEnums[];
 extern unsigned char hknpConstraintClass_Members[];
 extern unsigned char hknpConstraintClass[];
@@ -43,10 +38,8 @@ void init_hknpConstraintClass()
 {
     hkClass_ctor(hknpConstraintClass, "hknpConstraint", 0, 56, 0, 0, hknpConstraintEnums, 1, hknpConstraintClass_Members, 15, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpConstraintClass
 
 // @f4 0x142ae9280
-namespace ns_init_hknpConstraintClass_Members {
 extern uint64_t hknpConstraintFlagsEnumEnum;
 extern uint64_t hknpConstraintClass_Members_5_m_enum;
 extern uint64_t hkpConstraintDataConstraintTypeEnum;
@@ -57,4 +50,3 @@ void init_hknpConstraintClass_Members() {
     hknpConstraintClass_Members_5_m_enum = hknpConstraintFlagsEnumEnum;
     hknpConstraintClass_Members_6_m_enum = hkpConstraintDataConstraintTypeEnum;
 }
-}   // namespace ns_init_hknpConstraintClass_Members

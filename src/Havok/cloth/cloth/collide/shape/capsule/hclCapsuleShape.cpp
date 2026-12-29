@@ -8,7 +8,6 @@
 #include <stdint.h>
 
 // @f4 0x141f807b0
-namespace ns_hkMath_quadReciprocalSquareRoot_hclCapsuleShape {
 extern "C" {
     extern __m128 hkMath_hkSse_floatThree;
     extern __m128 hkMath_hkSse_floatHalf;
@@ -34,7 +33,6 @@ __m128 hkMath_quadReciprocalSquareRoot_hclCapsuleShape(__m128 input)
 
     return result;
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_hclCapsuleShape
 
 // @f4 0x141f807e0
 namespace ns_hclCapsuleShape_ctor_hkVector4f {

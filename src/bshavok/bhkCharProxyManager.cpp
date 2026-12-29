@@ -1718,14 +1718,12 @@ done:
 }   // namespace ns_BSTArray_SetSize_bhkCharProxyManager
 
 // @f4 0x141dd3ec0
-namespace ns_CharProxyBeforeWholePhysicsUpdateTask_getName {
 void hkStringBuf_operator_assign_char(void*, const char*);
 
 void CharProxyBeforeWholePhysicsUpdateTask_getName(void* apArg1, void* apArg2)
 {
     hkStringBuf_operator_assign_char(apArg2, "Character Proxy BetweenCollideAndSolve");
 }
-}   // namespace ns_CharProxyBeforeWholePhysicsUpdateTask_getName
 
 // @f4 0x141dd3ed0
 namespace ns_CharProxyBeforeWholePhysicsUpdateTriggerSeenTask_getName {

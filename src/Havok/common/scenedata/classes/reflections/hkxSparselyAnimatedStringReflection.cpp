@@ -42,14 +42,12 @@ void cleanupLoadedObjecthkxSparselyAnimatedString(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkxSparselyAnimatedString
 
 // @f4 0x141ab9180
-namespace ns_getVtablehkxSparselyAnimatedString {
 extern unsigned char hkxSparselyAnimatedString_vftable[];
 
 void* getVtablehkxSparselyAnimatedString()
 {
     return hkxSparselyAnimatedString_vftable;
 }
-}   // namespace ns_getVtablehkxSparselyAnimatedString
 
 // @f4 0x141ab9190
 namespace ns_hkxSparselyAnimatedString_ctor {
@@ -116,7 +114,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkxSparselyAnimatedString_scalar_deleting_dtor
 
 // @f4 0x142aeaa20
-namespace ns_init_hkxSparselyAnimatedStringClass {
 extern unsigned char hkxSparselyAnimatedStringClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkxSparselyAnimatedStringClass[];
@@ -127,7 +124,6 @@ void init_hkxSparselyAnimatedStringClass()
 {
     hkClass_ctor(hkxSparselyAnimatedStringClass, "hkxSparselyAnimatedString", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkxSparselyAnimatedStringClass_Members, 2, 0, 0, 0, 2);
 }
-}   // namespace ns_init_hkxSparselyAnimatedStringClass
 
 // @f4 0x142aeaa90
 namespace ns_init_hkxSparselyAnimatedStringTypeInfo {

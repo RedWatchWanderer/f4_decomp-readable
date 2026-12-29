@@ -1259,7 +1259,6 @@ void CombatMathUtilities_SaveShape_Capsule(void* object, char* record)
 }   // namespace ns_CombatMathUtilities_SaveShape_Capsule
 
 // @f4 0x1409880d0
-namespace ns_CombatMathUtilities_SaveShape_Cone {
 void BGSSaveGameBuffer_SaveDataEndian(void* object, void* data, uint32_t id, uint32_t size, uint32_t flags);  // the call forwarded to
 
 // src: reasoned name (one instance of a template). Forwards to the call with the data that follows the first word
@@ -1268,7 +1267,6 @@ void CombatMathUtilities_SaveShape_Cone(void* object, char* record)
 {
     BGSSaveGameBuffer_SaveDataEndian(object, record + 4, 0x44, 4, 0);
 }
-}   // namespace ns_CombatMathUtilities_SaveShape_Cone
 
 // @f4 0x140988100
 namespace ns_CombatMathUtilities_SaveShape_HalfSpace {
@@ -1307,7 +1305,6 @@ void CombatMathUtilities_SaveShape_Sphere(void* object, char* record)
 }   // namespace ns_CombatMathUtilities_SaveShape_Sphere
 
 // @f4 0x140988190
-namespace ns_CombatMathUtilities_SaveShape_AABB_2 {
 void BGSSaveGameBuffer_SaveDataEndian(void* object, void* data, uint32_t id, uint32_t size, uint32_t flags);  // the call forwarded to
 
 // src: reasoned name (one instance of a template). Forwards to the call with the data that follows the first word
@@ -1316,7 +1313,6 @@ void CombatMathUtilities_SaveShape_AABB_2(void* object, char* record)
 {
     BGSSaveGameBuffer_SaveDataEndian(object, record + 4, 0x28, 4, 0);
 }
-}   // namespace ns_CombatMathUtilities_SaveShape_AABB_2
 
 // @f4 0x1409881c0
 namespace ns_CombatMathUtilities_SaveShape_Box_2 {
@@ -1356,7 +1352,6 @@ void ForwardFixedPayload52(void* buffer, const uint8_t* data) {
 }   // namespace ns_CombatMathUtilities_SaveShape_Cone_2
 
 // @f4 0x140988250
-namespace ns_CombatMathUtilities_SaveShape_HalfSpace_2 {
 void BGSSaveGameBuffer_SaveDataEndian(void* object, void* data, uint32_t id, uint32_t size, uint32_t flags);  // the call forwarded to
 
 // src: reasoned name (one instance of a template). Forwards to the call with the data that follows the first word
@@ -1365,7 +1360,6 @@ void CombatMathUtilities_SaveShape_HalfSpace_2(void* object, char* record)
 {
     BGSSaveGameBuffer_SaveDataEndian(object, record + 4, 0x2c, 4, 0);
 }
-}   // namespace ns_CombatMathUtilities_SaveShape_HalfSpace_2
 
 // @f4 0x140988280
 namespace ns_CombatMathUtilities_SaveShape_Point_2 {
@@ -1443,7 +1437,6 @@ void CombatMathUtilities_SaveShape_CombatMathUtilities_Capsule(void* object, cha
 }   // namespace ns_CombatMathUtilities_SaveShape_CombatMathUtilities_Capsule
 
 // @f4 0x140988370
-namespace ns_CombatMathUtilities_SaveShape_CombatMathUtilities_Cone {
 void BGSSaveGameBuffer_SaveDataEndian(void* object, void* data, uint32_t id, uint32_t size, uint32_t flags);  // the call forwarded to
 
 // src: reasoned name (one instance of a template). Forwards to the call with the data that follows the first word
@@ -1452,7 +1445,6 @@ void CombatMathUtilities_SaveShape_CombatMathUtilities_Cone(void* object, char* 
 {
     BGSSaveGameBuffer_SaveDataEndian(object, record + 4, 0x24, 4, 0);
 }
-}   // namespace ns_CombatMathUtilities_SaveShape_CombatMathUtilities_Cone
 
 // @f4 0x1409883a0
 namespace ns_CombatMathUtilities_SaveShape_CombatMathUtilities_HalfSpace {
@@ -4566,7 +4558,6 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Swep
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Box_Sphere
 
 // @f4 0x14098d7d0
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Capsule_Sphere {
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Capsule_4(void* context, Segment* segment);
 
@@ -4595,7 +4586,6 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Swep
     segment.extra = source->extra;
     return CombatMathUtilities_CalculateDistance_SweptShape_Capsule_4(context, &segment);
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Capsule_Sphere
 
 // @f4 0x14098d9b0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Cone_Sphere {
@@ -4694,7 +4684,6 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Swep
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Point_Sphere
 
 // @f4 0x14098df50
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere {
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Capsule_3(void* context, Segment* segment);
 
@@ -4723,7 +4712,6 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Swep
     segment.extra = source->extra;
     return CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Capsule_3(context, &segment);
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere
 
 // @f4 0x14098e130
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_AABB_Sphere_2 {
@@ -4822,7 +4810,6 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Swep
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Capsule_Sphere_2
 
 // @f4 0x14098e6d0
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Cone_Sphere_2 {
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_6(void* context, Segment* segment);
 
@@ -4851,7 +4838,6 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Swep
     segment.extra = source->extra;
     return CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_6(context, &segment);
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Cone_Sphere_2
 
 // @f4 0x14098e8b0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_HalfSpace_Sphere_2 {
@@ -4950,7 +4936,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSha
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_AABB
 
 // @f4 0x14098edc0
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Box {
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Box(Segment* segment);
 
@@ -4979,7 +4964,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSha
     segment.extra = source->extra;
     CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Box(&segment);
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Box
 
 // @f4 0x14098ee70
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Capsule {
@@ -5137,7 +5121,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSha
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Point
 
 // @f4 0x14098f130
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_3 {
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Sphere(Segment* segment);
 
@@ -5166,7 +5149,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSha
     segment.extra = source->extra;
     CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Sphere(&segment);
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_3
 
 // @f4 0x14098f1e0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_AABB_2 {
@@ -5338,7 +5320,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSha
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Cone_2
 
 // @f4 0x14098f4a0
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_HalfSpace_2 {
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_HalfSpace_2(Segment* segment);
 
@@ -5367,7 +5348,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSha
     segment.extra = source->extra;
     CombatMathUtilities_CalculateDistance_Capsule_SweptShape_HalfSpace_2(&segment);
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_HalfSpace_2
 
 // @f4 0x14098f550
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Point_2 {
@@ -5466,7 +5446,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSha
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Box_3
 
 // @f4 0x14098f850
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Cone_3 {
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CalculateDistance_Capsule_Cone(Segment* segment);
 
@@ -5495,7 +5474,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSha
     segment.extra = source->extra;
     CombatMathUtilities_CalculateDistance_Capsule_Cone(&segment);
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Cone_3
 
 // @f4 0x14098f900
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_HalfSpace_3 {
@@ -5594,7 +5572,6 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Box_
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Box_SweptShape
 
 // @f4 0x140990310
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Cone_SweptShape {
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CalculateDistance_Cone_Capsule(void* context, Segment* segment);
 
@@ -5623,7 +5600,6 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Cone
     segment.extra = source->extra;
     return CombatMathUtilities_CalculateDistance_Cone_Capsule(context, &segment);
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Cone_SweptShape
 
 // @f4 0x140990550
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_HalfSpace_SweptShape {
@@ -7112,7 +7088,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Box_3
 
 // @f4 0x140991a30
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Capsule_3 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_3();
 
@@ -7121,7 +7096,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
     CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_3();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Capsule_3
 
 // @f4 0x140991a40
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Cone_3 {
@@ -7160,7 +7134,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Point_3
 
 // @f4 0x140991a70
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Sphere_3 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_AABB_Sphere();
 
@@ -7169,7 +7142,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
     CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_AABB_Sphere();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Sphere_3
 
 // @f4 0x140991a80
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box {
@@ -8817,7 +8789,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Capsule_3
 
 // @f4 0x140992d10
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Cone_3 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_3();
 
@@ -8826,7 +8797,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
     CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_3();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Cone_3
 
 // @f4 0x140992d20
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_HalfSpace_3 {
@@ -9845,7 +9815,6 @@ bool CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Sphere_2
 
 // @f4 0x140993c40
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_AABB_3 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_3();
 
@@ -9854,7 +9823,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
     CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_3();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_AABB_3
 
 // @f4 0x140993c50
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Box_3 {
@@ -9893,7 +9861,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Cone_3
 
 // @f4 0x140993c80
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_HalfSpace_3 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_3();
 
@@ -9902,7 +9869,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
     CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_3();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_HalfSpace_3
 
 // @f4 0x140993c90
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Point_3 {
@@ -10923,7 +10889,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_AABB_3
 
 // @f4 0x140994c80
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Box_3 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_3();
 
@@ -10932,7 +10897,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
     CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_3();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Box_3
 
 // @f4 0x140994c90
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Capsule_3 {
@@ -10971,7 +10935,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_HalfSpace_3
 
 // @f4 0x140994cc0
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Point_3 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_3();
 
@@ -10980,7 +10943,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
     CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_3();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Point_3
 
 // @f4 0x140994cd0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Sphere_3 {
@@ -12401,7 +12363,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Box_3
 
 // @f4 0x140995b10
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Capsule_3 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_3();
 
@@ -12410,7 +12371,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
     CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_3();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Capsule_3
 
 // @f4 0x140995b20
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Cone_3 {
@@ -12449,7 +12409,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Point_3
 
 // @f4 0x140995b50
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Sphere_3 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_HalfSpace_Sphere();
 
@@ -12458,7 +12417,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
     CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_HalfSpace_Sphere();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Sphere_3
 
 // @f4 0x140995b60
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point {
@@ -13801,7 +13759,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Capsule_3
 
 // @f4 0x1409967d0
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Cone_3 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_3();
 
@@ -13810,7 +13767,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
     CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_3();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Cone_3
 
 // @f4 0x1409967e0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_HalfSpace_3 {
@@ -15195,7 +15151,6 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_2
 
 // @f4 0x140997460
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_AABB_3 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CalculateDistance_SweptShape_Sphere_AABB_3();
 
@@ -15204,7 +15159,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
     CombatMathUtilities_CalculateDistance_SweptShape_Sphere_AABB_3();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_AABB_3
 
 // @f4 0x140997470
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Box_3 {
@@ -15243,7 +15197,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Cone_3
 
 // @f4 0x1409974a0
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_HalfSpace_3 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CalculateDistance_SweptShape_Sphere_HalfSpace_3();
 
@@ -15252,7 +15205,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
     CombatMathUtilities_CalculateDistance_SweptShape_Sphere_HalfSpace_3();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_HalfSpace_3
 
 // @f4 0x1409974b0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Point_3 {
@@ -16504,7 +16456,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_6
 
 // @f4 0x140998050
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Box_6 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_6();
 
@@ -16513,7 +16464,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
     CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_6();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Box_6
 
 // @f4 0x140998060
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Capsule_6 {
@@ -16552,7 +16502,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_HalfSpace_6
 
 // @f4 0x140998090
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Point_6 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_6();
 
@@ -16561,7 +16510,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
     CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_6();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Point_6
 
 // @f4 0x1409980a0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Sphere_6 {
@@ -17959,7 +17907,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_6
 
 // @f4 0x140998fb0
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Capsule_6 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_6();
 
@@ -17968,7 +17915,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
     CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_6();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Capsule_6
 
 // @f4 0x140998fc0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Cone_6 {
@@ -18007,7 +17953,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Point_6
 
 // @f4 0x140998ff0
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Sphere_6 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Box_Sphere_2();
 
@@ -18016,7 +17961,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
     CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Box_Sphere_2();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Sphere_6
 
 // @f4 0x140999000
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_4 {
@@ -19401,7 +19345,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_6
 
 // @f4 0x140999d50
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Cone_6 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_6();
 
@@ -19410,7 +19353,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
     CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_6();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Cone_6
 
 // @f4 0x140999d60
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_HalfSpace_6 {
@@ -20803,7 +20745,6 @@ bool CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Sphere_5
 
 // @f4 0x14099aac0
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_AABB_6 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_6();
 
@@ -20812,7 +20753,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
     CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_6();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_AABB_6
 
 // @f4 0x14099aad0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Box_6 {
@@ -20851,7 +20791,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_6
 
 // @f4 0x14099ab00
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_HalfSpace_6 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_6();
 
@@ -20860,7 +20799,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
     CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_6();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_HalfSpace_6
 
 // @f4 0x14099ab10
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Point_6 {
@@ -22203,7 +22141,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_AABB_6
 
 // @f4 0x14099b780
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Box_6 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_6();
 
@@ -22212,7 +22149,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
     CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_6();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Box_6
 
 // @f4 0x14099b790
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Capsule_6 {
@@ -22251,7 +22187,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_6
 
 // @f4 0x14099b7c0
-namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Point_6 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_6();
 
@@ -22260,7 +22195,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
     CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_6();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Point_6
 
 // @f4 0x14099b7d0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Sphere_6 {

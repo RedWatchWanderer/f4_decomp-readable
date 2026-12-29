@@ -475,7 +475,6 @@ bool BSShaderPropertyLightData_lambda_c06ad7b4_operator_call(void*, void** handl
 }   // namespace ns_BSShaderPropertyLightData_lambda_c06ad7b4_operator_call
 
 // @f4 0x1428b9e30
-namespace ns_BSShaderPropertyLightData_lambda_c06ad7b4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -484,7 +483,6 @@ bool BSShaderPropertyLightData_lambda_c06ad7b4_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_BSShaderPropertyLightData_lambda_c06ad7b4_helper_func_cdecl
 
 // @f4 0x1428b9e60
 namespace ns_RemoveFirstEqual_BSLight {

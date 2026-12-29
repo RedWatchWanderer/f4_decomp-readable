@@ -8,7 +8,6 @@
 #include <stdint.h>
 
 // @f4 0x142695c40
-namespace ns_bnet_Status_ExtServerStatusResult_StatusEntry_scalar_deleting_dtor {
 uint64_t operator_delete_BGSAIWorldLocation(uint64_t);
 extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper_address)(uint64_t);
 
@@ -33,4 +32,3 @@ uint64_t bnet_Status_ExtServerStatusResult_StatusEntry_scalar_deleting_dtor(uint
     }
     return arg1;
 }
-}   // namespace ns_bnet_Status_ExtServerStatusResult_StatusEntry_scalar_deleting_dtor

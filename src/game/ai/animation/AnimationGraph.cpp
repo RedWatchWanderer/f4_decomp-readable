@@ -85,7 +85,6 @@ unsigned int* AnimationGraph_lambda_eccae576_ctor(unsigned int* self, const unsi
 }   // namespace ns_AnimationGraph_lambda_eccae576_ctor
 
 // @f4 0x140f8c3f0
-namespace ns_AnimationGraph_lambda_eccae576_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -104,7 +103,6 @@ bool AnimationGraph_lambda_eccae576_operator_call(HandleOwner* owner, void** han
     }
     return false;
 }
-}   // namespace ns_AnimationGraph_lambda_eccae576_operator_call
 
 // @f4 0x140f8c470
 namespace ns_AnimationGraph_lambda_7bf5cd20_operator_call {
@@ -180,7 +178,6 @@ bool AnimationGraph_lambda_714fcfa6_operator_call(void*, void** handle)
 }   // namespace ns_AnimationGraph_lambda_714fcfa6_operator_call
 
 // @f4 0x140f8c5f0
-namespace ns_AnimationGraph_lambda_714fcfa6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -189,7 +186,6 @@ bool AnimationGraph_lambda_714fcfa6_helper_func_cdecl(void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_AnimationGraph_lambda_714fcfa6_helper_func_cdecl
 
 // @f4 0x142ab3720
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationGraph {
@@ -231,13 +227,11 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AnimationGraph()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationGraph
 
 // @f4 0x142be7d80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationGraph {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationGraph()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationGraph
 
 // @f4 0x142be7d90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationGraph {

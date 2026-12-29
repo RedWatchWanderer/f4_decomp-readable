@@ -267,7 +267,6 @@ BSLegalDocument& BSLegalDocument::operator=(const BSLegalDocument& rhs)
 }   // namespace ns_BSPlatform_BSLegalDocument_operator_assign
 
 // @f4 0x14256c5a0
-namespace ns_BSPlatform_BSLegalDocument_ctor_3 {
 uint32_t * BSPlatform_BSLegalDocument_ctor_3(uint32_t *self,uint32_t *rhs)
 
 {
@@ -329,7 +328,6 @@ uint32_t * BSPlatform_BSLegalDocument_ctor_3(uint32_t *self,uint32_t *rhs)
   return self;
 
 }
-}   // namespace ns_BSPlatform_BSLegalDocument_ctor_3
 
 // @f4 0x14256c630
 namespace ns_BSPlatform_BSLegalDocument_operator_assign_2 {
@@ -566,7 +564,6 @@ void ResetTarget_Reset(ResetTarget* target)
 }   // namespace ns_BSPlatform_BSLegalDocument_Clear
 
 // @f4 0x14256c8f0
-namespace ns_BSPlatform_BSLegalDocument_GetDocumentType {
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char* b);
 
 extern "C" const char str_ToS[];
@@ -597,10 +594,8 @@ extern "C" int BSPlatform_BSLegalDocument_GetDocumentType(const char* self, cons
     }
     return result;
 }
-}   // namespace ns_BSPlatform_BSLegalDocument_GetDocumentType
 
 // @f4 0x14256ca60
-namespace ns_std_unique_ptr_char_0_std_default_delete_char_0_operator_assign {
 void operator_delete_array(void* object);
 
 // Moves the object the source holder owns into the target holder: the source is cleared, and the target's old object
@@ -617,10 +612,8 @@ void** std_unique_ptr_char_0_std_default_delete_char_0_operator_assign(void** ta
     }
     return target;
 }
-}   // namespace ns_std_unique_ptr_char_0_std_default_delete_char_0_operator_assign
 
 // @f4 0x14256cbf0
-namespace ns_std_unique_ptr_char_0_std_default_delete_char_0_reset_nullptr_t {
 void operator_delete_array(void* object);
 
 // Releases the object the holder points to with operator_delete_array and clears the holder.
@@ -631,10 +624,8 @@ void std_unique_ptr_char_0_std_default_delete_char_0_reset_nullptr_t(void** hold
         *holder = 0;
     }
 }
-}   // namespace ns_std_unique_ptr_char_0_std_default_delete_char_0_reset_nullptr_t
 
 // @f4 0x14256cc20
-namespace ns_std_unique_ptr_char_0_std_default_delete_char_0_reset_BSLegalDocument {
 void operator_delete_array(void* object);
 
 // Replaces the object the holder points to: releases the old one with operator_delete_array unless it is the same one.
@@ -645,10 +636,8 @@ void std_unique_ptr_char_0_std_default_delete_char_0_reset_BSLegalDocument(void*
         *holder = object;
     }
 }
-}   // namespace ns_std_unique_ptr_char_0_std_default_delete_char_0_reset_BSLegalDocument
 
 // @f4 0x142b40dc0
-namespace ns_init_DEG_10_BSLegalDocument {
 extern float DEG_1_BSLegalDocument;
 extern float DEG_10_BSLegalDocument;
 
@@ -657,10 +646,8 @@ void init_DEG_10_BSLegalDocument()
 {
     DEG_10_BSLegalDocument = DEG_1_BSLegalDocument * 10.0f;
 }
-}   // namespace ns_init_DEG_10_BSLegalDocument
 
 // @f4 0x142b40de0
-namespace ns_init_DEG_120_BSLegalDocument {
 extern float DEG_1_BSLegalDocument;
 extern float DEG_120_BSLegalDocument;
 
@@ -669,10 +656,8 @@ void init_DEG_120_BSLegalDocument()
 {
     DEG_120_BSLegalDocument = DEG_1_BSLegalDocument * 120.0f;
 }
-}   // namespace ns_init_DEG_120_BSLegalDocument
 
 // @f4 0x142b40e00
-namespace ns_init_DEG_135_BSLegalDocument {
 extern float DEG_1_BSLegalDocument;
 extern float DEG_135_BSLegalDocument;
 
@@ -681,10 +666,8 @@ void init_DEG_135_BSLegalDocument()
 {
     DEG_135_BSLegalDocument = DEG_1_BSLegalDocument * 135.0f;
 }
-}   // namespace ns_init_DEG_135_BSLegalDocument
 
 // @f4 0x142b40e20
-namespace ns_init_DEG_150_BSLegalDocument {
 extern float DEG_1_BSLegalDocument;
 extern float DEG_150_BSLegalDocument;
 
@@ -693,10 +676,8 @@ void init_DEG_150_BSLegalDocument()
 {
     DEG_150_BSLegalDocument = DEG_1_BSLegalDocument * 150.0f;
 }
-}   // namespace ns_init_DEG_150_BSLegalDocument
 
 // @f4 0x142b40e40
-namespace ns_init_DEG_15_BSLegalDocument {
 extern float DEG_1_BSLegalDocument;
 extern float DEG_15_BSLegalDocument;
 
@@ -705,10 +686,8 @@ void init_DEG_15_BSLegalDocument()
 {
     DEG_15_BSLegalDocument = DEG_1_BSLegalDocument * 15.0f;
 }
-}   // namespace ns_init_DEG_15_BSLegalDocument
 
 // @f4 0x142b40e60
-namespace ns_init_DEG_180_BSLegalDocument {
 extern float DEG_1_BSLegalDocument;
 extern float DEG_180_BSLegalDocument;
 
@@ -717,10 +696,8 @@ void init_DEG_180_BSLegalDocument()
 {
     DEG_180_BSLegalDocument = DEG_1_BSLegalDocument * 180.0f;
 }
-}   // namespace ns_init_DEG_180_BSLegalDocument
 
 // @f4 0x142b40e80
-namespace ns_init_DEG_1_BSLegalDocument {
 extern "C" float DEG_TO_RAD_BSLegalDocument;
 extern "C" float DEG_1_BSLegalDocument;
 
@@ -729,10 +706,8 @@ void init_DEG_1_BSLegalDocument()
     float val = DEG_TO_RAD_BSLegalDocument;
     DEG_1_BSLegalDocument = val;
 }
-}   // namespace ns_init_DEG_1_BSLegalDocument
 
 // @f4 0x142b40ea0
-namespace ns_init_DEG_270_BSLegalDocument {
 extern float DEG_1_BSLegalDocument;
 extern float DEG_270_BSLegalDocument;
 
@@ -741,10 +716,8 @@ void init_DEG_270_BSLegalDocument()
 {
     DEG_270_BSLegalDocument = DEG_1_BSLegalDocument * 270.0f;
 }
-}   // namespace ns_init_DEG_270_BSLegalDocument
 
 // @f4 0x142b40ec0
-namespace ns_init_DEG_30_BSLegalDocument {
 extern float DEG_1_BSLegalDocument;
 extern float DEG_30_BSLegalDocument;
 
@@ -753,10 +726,8 @@ void init_DEG_30_BSLegalDocument()
 {
     DEG_30_BSLegalDocument = DEG_1_BSLegalDocument * 30.0f;
 }
-}   // namespace ns_init_DEG_30_BSLegalDocument
 
 // @f4 0x142b40ee0
-namespace ns_init_DEG_360_BSLegalDocument {
 extern float DEG_1_BSLegalDocument;
 extern float DEG_360_BSLegalDocument;
 
@@ -765,10 +736,8 @@ void init_DEG_360_BSLegalDocument()
 {
     DEG_360_BSLegalDocument = DEG_1_BSLegalDocument * 360.0f;
 }
-}   // namespace ns_init_DEG_360_BSLegalDocument
 
 // @f4 0x142b40f00
-namespace ns_init_DEG_45_BSLegalDocument {
 extern float DEG_1_BSLegalDocument;
 extern float DEG_45_BSLegalDocument;
 
@@ -777,10 +746,8 @@ void init_DEG_45_BSLegalDocument()
 {
     DEG_45_BSLegalDocument = DEG_1_BSLegalDocument * 45.0f;
 }
-}   // namespace ns_init_DEG_45_BSLegalDocument
 
 // @f4 0x142b40f20
-namespace ns_init_DEG_5_BSLegalDocument {
 extern float DEG_1_BSLegalDocument;
 extern float DEG_5_BSLegalDocument;
 
@@ -789,10 +756,8 @@ void init_DEG_5_BSLegalDocument()
 {
     DEG_5_BSLegalDocument = DEG_1_BSLegalDocument * 5.0f;
 }
-}   // namespace ns_init_DEG_5_BSLegalDocument
 
 // @f4 0x142b40f40
-namespace ns_init_DEG_60_BSLegalDocument {
 extern float DEG_1_BSLegalDocument;
 extern float DEG_60_BSLegalDocument;
 
@@ -801,10 +766,8 @@ void init_DEG_60_BSLegalDocument()
 {
     DEG_60_BSLegalDocument = DEG_1_BSLegalDocument * 60.0f;
 }
-}   // namespace ns_init_DEG_60_BSLegalDocument
 
 // @f4 0x142b40f60
-namespace ns_init_DEG_75_BSLegalDocument {
 extern float DEG_1_BSLegalDocument;
 extern float DEG_75_BSLegalDocument;
 
@@ -813,10 +776,8 @@ void init_DEG_75_BSLegalDocument()
 {
     DEG_75_BSLegalDocument = DEG_1_BSLegalDocument * 75.0f;
 }
-}   // namespace ns_init_DEG_75_BSLegalDocument
 
 // @f4 0x142b40f80
-namespace ns_init_DEG_90_BSLegalDocument {
 extern float DEG_1_BSLegalDocument;
 extern float DEG_90_BSLegalDocument;
 
@@ -825,4 +786,3 @@ void init_DEG_90_BSLegalDocument()
 {
     DEG_90_BSLegalDocument = DEG_1_BSLegalDocument * 90.0f;
 }
-}   // namespace ns_init_DEG_90_BSLegalDocument

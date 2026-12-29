@@ -197,11 +197,9 @@ SettingT<GameSettingCollection> fEffectShaderFillEdgeMinFadeRate("fEffectShaderF
 }   // namespace ns_init_fEffectShaderFillEdgeMinFadeRate
 
 // @f4 0x142b63c80
-namespace ns_atexit_fEffectShaderFillEdgeMinFadeRate {
 // src: PC_PDB_2019 0x1429c3390: fEffectShaderFillEdgeMinFadeRate. One definition, two functions: its dynamic initializer 0x1429c3390 and its atexit
 // destructor 0x142b63c80.
 SettingT<GameSettingCollection> fEffectShaderFillEdgeMinFadeRate("fEffectShaderFillEdgeMinFadeRate", 0.05f);
-}   // namespace ns_atexit_fEffectShaderFillEdgeMinFadeRate
 
 // @f4 0x142b63cc0
 namespace ns_atexit_sEffectShaderFactory {

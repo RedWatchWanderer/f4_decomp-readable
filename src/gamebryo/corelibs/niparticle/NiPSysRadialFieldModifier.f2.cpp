@@ -211,7 +211,6 @@ void NiPSysRadialFieldModifier::UpdateNoAttenuationNoDirNoDist(float fTime, NiPS
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
 
 // @f4 0x142af3b90
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysRadialFieldModifier {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysRadialFieldModifier;
@@ -226,10 +225,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysRadialFieldModifier()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysRadialFieldModifier = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysRadialFieldModifier
 
 // @f4 0x142af3bb0
-namespace ns_init_ISQRT_FACTOR_NiPSysRadialFieldModifier {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -247,4 +244,3 @@ void init_ISQRT_FACTOR_NiPSysRadialFieldModifier()
 
     ISQRT_FACTOR_NiPSysRadialFieldModifier = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysRadialFieldModifier

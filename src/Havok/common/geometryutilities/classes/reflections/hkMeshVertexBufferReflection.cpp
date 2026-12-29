@@ -10,25 +10,19 @@
 #include <string.h>
 
 // @f4 0x141ac1b10
-namespace ns_cleanupLoadedObjecthkVertexFormatElement {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkVertexFormatElement() {
 }
-}   // namespace ns_cleanupLoadedObjecthkVertexFormatElement
 
 // @f4 0x141ac1b20
-namespace ns_finishLoadedObjecthkVertexFormat {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkVertexFormat() {
 }
-}   // namespace ns_finishLoadedObjecthkVertexFormat
 
 // @f4 0x141ac1b30
-namespace ns_cleanupLoadedObjecthkVertexFormat {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkVertexFormat() {
 }
-}   // namespace ns_cleanupLoadedObjecthkVertexFormat
 
 // @f4 0x141ac1b40
 namespace ns_hkEnum_hkVertexFormat_ComponentType_unsigned_char_ctor {
@@ -96,20 +90,16 @@ hkVertexFormat_ctor_hkFinishLoadedObjectFlag::hkVertexFormat_ctor_hkFinishLoaded
 }   // namespace ns_hkVertexFormat_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141ac1b90
-namespace ns_hkVertexFormat_dtor {
 // Empty stub: returns immediately without touching any state.
 void hkVertexFormat_dtor() {
 }
-}   // namespace ns_hkVertexFormat_dtor
 
 // @f4 0x141ac1ba0
-namespace ns_hkVertexFormat_operator_new {
 // src: PC_PDB_2019 0x141ac1ba0  static void* hkVertexFormat::operator new(unsigned __int64, void* p)
 void* hkVertexFormat_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkVertexFormat_operator_new
 
 // @f4 0x141ac1bb0
 namespace ns_hkVertexFormat_operator_delete {
@@ -162,7 +152,6 @@ int64_t hkVertexFormat_scalar_deleting_dtor(int64_t argument1,uint64_t argument2
 }   // namespace ns_hkVertexFormat_scalar_deleting_dtor
 
 // @f4 0x142aeb120
-namespace ns_init_hkMeshVertexBufferClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -186,10 +175,8 @@ void hkClassInit_hkMeshVertexBuffer()
     hkClass_ctor(&hkMeshVertexBufferClass, "hkMeshVertexBuffer", &hkReferencedObjectClass_2, 0x10, 0, 0,
                   hkMeshVertexBufferEnums, 2, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkMeshVertexBufferClass
 
 // @f4 0x142aeb180
-namespace ns_init_hkVertexFormatClass {
 extern unsigned char hkVertexFormatEnums[];
 extern unsigned char hkVertexFormatClass_Members[];
 extern unsigned char hkVertexFormatClass[];
@@ -200,10 +187,8 @@ void init_hkVertexFormatClass()
 {
     hkClass_ctor(hkVertexFormatClass, "hkVertexFormat", 0, 260, 0, 0, hkVertexFormatEnums, 4, hkVertexFormatClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkVertexFormatClass
 
 // @f4 0x142aeb1f0
-namespace ns_init_hkVertexFormatElementClass {
 extern unsigned char hkVertexFormat_ElementClass_Members[];
 extern unsigned char hkVertexFormatElementClass[];
 
@@ -213,10 +198,8 @@ void init_hkVertexFormatElementClass()
 {
     hkClass_ctor(hkVertexFormatElementClass, "hkVertexFormatElement", 0, 8, 0, 0, 0, 0, hkVertexFormat_ElementClass_Members, 6, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkVertexFormatElementClass
 
 // @f4 0x142aeb250
-namespace ns_init_hkVertexFormat_ElementClass_Members {
 extern void* hkVertexFormatComponentTypeEnum;
 extern void* hkVertexFormatComponentUsageEnum;
 extern void* hkVertexFormatHintFlagsEnum;
@@ -230,4 +213,3 @@ void init_hkVertexFormat_ElementClass_Members()
     hkVertexFormat_ElementClass_Members_2_m_enum = hkVertexFormatComponentUsageEnum;
     hkVertexFormat_ElementClass_Members_4_m_enum = hkVertexFormatHintFlagsEnum;
 }
-}   // namespace ns_init_hkVertexFormat_ElementClass_Members

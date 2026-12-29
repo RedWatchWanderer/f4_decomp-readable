@@ -8,7 +8,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x142519db0
-namespace ns_INavmeshSearchFilterSet_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -19,7 +18,6 @@ void INavmeshSearchFilterSet_dtor(void* self)
 {
     *(void**)self = INavmeshSearchFilterSet_vftable;
 }
-}   // namespace ns_INavmeshSearchFilterSet_dtor
 
 // @f4 0x142519fe0
 namespace ns_BSNavmeshSearchFilters_CanCrossEdge {
@@ -239,7 +237,6 @@ bool BSNavmeshSearchFilters::CanCrossEdge(const NavmeshSearchTraversalData& arTr
 }   // namespace ns_BSNavmeshSearchFilters_CanCrossEdge
 
 // @f4 0x14251a1c0
-namespace ns_BSNavmeshSearchFilters_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSNavmeshSearchFilters_dtor(void*, int);
@@ -259,7 +256,6 @@ void* BSNavmeshSearchFilters_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSNavmeshSearchFilters_scalar_deleting_dtor
 
 // @f4 0x14251a220
 namespace ns_INavmeshSearchFilterSet_scalar_deleting_dtor {
@@ -291,7 +287,6 @@ void* INavmeshSearchFilterSet::INavmeshSearchFilterSet_scalar_deleting_dtor(unsi
 }   // namespace ns_INavmeshSearchFilterSet_scalar_deleting_dtor
 
 // @f4 0x14251a270
-namespace ns_NavmeshSearchAvoidNodeFilter_CanCrossEdge {
 extern const float real_3f800000;  // the base factor
 
 float BSPathingAvoidNodeArray_GetCostForPoint(void* source, const void* point);
@@ -305,7 +300,6 @@ bool NavmeshSearchAvoidNodeFilter_CanCrossEdge(void** holder, const char* record
     }
     return true;
 }
-}   // namespace ns_NavmeshSearchAvoidNodeFilter_CanCrossEdge
 
 // @f4 0x14251a2b0
 namespace ns_NavmeshSearchBadNodeFilter_CanCrossEdge {

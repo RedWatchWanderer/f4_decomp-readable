@@ -4145,7 +4145,6 @@ bool ActorMagicCaster_lambda_98a307a3_operator_call(void* context, ManagedObject
 }   // namespace ns_ActorMagicCaster_lambda_98a307a3_operator_call
 
 // @f4 0x140c55460
-namespace ns_ActorMagicCaster_lambda_98a307a3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4162,7 +4161,6 @@ bool ActorMagicCaster_lambda_98a307a3_helper_func_cdecl(ManagedObject* const& ob
     }
     return true;
 }
-}   // namespace ns_ActorMagicCaster_lambda_98a307a3_helper_func_cdecl
 
 // @f4 0x140c554e0
 namespace ns_ActorMagicCaster_lambda_df640886_operator_call {
@@ -5752,7 +5750,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorM
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMagicCaster
 
 // @f4 0x142a944f0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorMagicCaster {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -5760,7 +5757,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorMagicCaster
 
 // @f4 0x142a94500
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ActorMagicCaster {
@@ -5937,7 +5933,6 @@ void init_Movement_Constants_fSmallAngleS_ActorMagicCaster()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_ActorMagicCaster
 
 // @f4 0x142a94690
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActorMagicCaster {
 extern float DEG_1_ActorMagicCaster;
 extern float fSmallAngleSpeedS_ActorMagicCaster;
 
@@ -5945,7 +5940,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_ActorMagicCaster()
 {
     fSmallAngleSpeedS_ActorMagicCaster = DEG_1_ActorMagicCaster;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActorMagicCaster
 
 // @f4 0x142a946b0
 namespace ns_init_reticuleController {

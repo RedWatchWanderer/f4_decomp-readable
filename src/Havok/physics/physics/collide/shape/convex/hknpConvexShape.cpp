@@ -96,7 +96,6 @@ __m128 hkMath_quadSin_hknpConvexShape(const __m128* input)
 }   // namespace ns_hkMath_quadSin_hknpConvexShape
 
 // @f4 0x14164cc40
-namespace ns_hkMath_quadCos_hknpConvexShape {
 extern __m128 hkMath_hkSse_signMask;
 extern __m128 hkMath_hkSse_fourOverPi;
 extern __m128 hkMath_hkSse_DP1;
@@ -153,7 +152,6 @@ __m128 hkMath_quadCos_hknpConvexShape(__m128 value)
     result = _mm_min_ps(result, hkMath_hkSse_floatOne);
     return _mm_xor_ps(result, _mm_castsi128_ps(sign));
 }
-}   // namespace ns_hkMath_quadCos_hknpConvexShape
 
 // @f4 0x14164cd70
 namespace ns_hkMath_sin_hknpConvexShape {
@@ -639,7 +637,6 @@ int hknpConvexShape::getFaceVertices(int faceId, hkVector4f& planeOut, hkcdVerte
 }   // namespace ns_hknpConvexShape_getFaceVertices
 
 // @f4 0x14164f960
-namespace ns_hknpConvexShape_getShapeKeys {
 uint64_t hknpConvexShape_getShapeKeys(uint64_t self,uint32_t *shapeKeysOut,uint64_t capacity,int previousKey, uint32_t *config)
 {
   if (previousKey == -1) {
@@ -648,7 +645,6 @@ uint64_t hknpConvexShape_getShapeKeys(uint64_t self,uint32_t *shapeKeysOut,uint6
   }
   return 0;
 }
-}   // namespace ns_hknpConvexShape_getShapeKeys
 
 // @f4 0x14164f980
 namespace ns_hknpConvexShape_getLeafShapes {
@@ -1350,7 +1346,6 @@ hkUint32 getSupportingFaceId(const hkUint8* vertexIds, hkVector4fParameter norma
 // @f4 0x141652040
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hkVector4f_normalizeIfNotZero_3 {
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #define hkSse_floatThree hkMath_hkSse_floatThree
 
@@ -1359,7 +1354,6 @@ hkBool32 normalizeIfNotZero(hkVector4f& v)
 {
     return v.normalizeIfNotZero<3>();
 }
-}   // namespace ns_hkVector4f_normalizeIfNotZero_3
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 

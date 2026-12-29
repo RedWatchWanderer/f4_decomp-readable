@@ -5,7 +5,6 @@
 #include <new>
 
 // @f4 0x141fcf200
-namespace ns_doBlendAddMul4 {
 // src: PC_PDB_2019 0x141fcf200
 void doBlendAddMul4(hkQsTransformf* base, const hkQsTransformf* sample, hkVector4fParameter sampleWeights)
 {
@@ -28,10 +27,8 @@ void doBlendAddMul4(hkQsTransformf* base, const hkQsTransformf* sample, hkVector
     base[2] = base2;
     base[3] = base3;
 }
-}   // namespace ns_doBlendAddMul4
 
 // @f4 0x141fcf530
-namespace ns_doBlendSetMul4 {
 // src: PC_PDB_2019 0x141fcf530
 void doBlendSetMul4(hkQsTransformf* base, const hkQsTransformf* sample, hkVector4fParameter sampleWeights)
 {
@@ -66,7 +63,6 @@ void doBlendSetMul4(hkQsTransformf* base, const hkQsTransformf* sample, hkVector
     base[2] = result[2];
     base[3] = result[3];
 }
-}   // namespace ns_doBlendSetMul4
 
 // @f4 0x141fcf660
 namespace ns_doBlendAdditive4 {
@@ -187,7 +183,6 @@ void blendInPartitions(const hkQsTransformf* partitionPose, int numBones,
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_addInPartitions {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #define g_vectorfConstants g_vectorfConstants_2
@@ -228,7 +223,6 @@ void addInPartitions(const hkQsTransformf *partitionPose, short numBones,
                                   hkSimdFloat32::convert(_mm_set1_ps(w)));
   }
 }
-}   // namespace ns_addInPartitions
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

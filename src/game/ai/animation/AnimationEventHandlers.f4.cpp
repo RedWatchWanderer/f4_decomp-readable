@@ -4189,11 +4189,9 @@ SettingT<GameSettingCollection> sDragonCrashEffectModel("sDragonCrashEffectModel
 }   // namespace ns_init_sDragonCrashEffectModel
 
 // @f4 0x142be7480
-namespace ns_atexit_fKnockdownTargetMagnitude {
 // src: PC_PDB_2019 0x142ab3570: fKnockdownTargetMagnitude. One definition, two functions: its dynamic initializer 0x142ab3570 and its atexit
 // destructor 0x142be7480.
 SettingT<INISettingCollection> fKnockdownTargetMagnitude("fKnockdownTargetMagnitude:Gameplay", 100.0f);
-}   // namespace ns_atexit_fKnockdownTargetMagnitude
 
 // @f4 0x142be7d10
 namespace ns_atexit_sDragonCrashEffectModel {

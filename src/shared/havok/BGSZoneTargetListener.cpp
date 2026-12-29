@@ -735,7 +735,6 @@ void BGSZoneTargetListener_RemoveTargetFromZone_ZoneEntry(List* list, Node* node
 }   // namespace ns_BGSZoneTargetListener_RemoveTargetFromZone_ZoneEntry
 
 // @f4 0x140630140
-namespace ns_BGSZoneTargetListener_lambda_b291a72a_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -746,7 +745,6 @@ bool BGSZoneTargetListener_lambda_b291a72a_operator_call(uint32_t* key, uint64_t
     }
     return false;
 }
-}   // namespace ns_BGSZoneTargetListener_lambda_b291a72a_operator_call
 
 // @f4 0x1406301c0
 namespace ns_BGSZoneTargetListener_lambda_d04ac3a2_operator_call {
@@ -825,7 +823,6 @@ bool BGSZoneTargetListener_lambda_fa282fbf_operator_call(void*, void* entry)
 }   // namespace ns_BGSZoneTargetListener_lambda_fa282fbf_operator_call
 
 // @f4 0x140630340
-namespace ns_BGSZoneTargetListener_lambda_fa282fbf_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -836,7 +833,6 @@ bool BGSZoneTargetListener_lambda_fa282fbf_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_BGSZoneTargetListener_lambda_fa282fbf_helper_func_cdecl
 
 // @f4 0x140630390
 namespace ns_BSPrecisionTimeStamp_ctor {
@@ -1740,12 +1736,10 @@ void* hknpMotion_getLinearVelocity(UnkObject* self) {
 }   // namespace ns_hknpMotion_getLinearVelocity
 
 // @f4 0x140630a90
-namespace ns_hkVector4f_setZero4 {
 void hkVector4f_setZero4(__m128* value)
 {
     *value = _mm_setzero_ps();
 }
-}   // namespace ns_hkVector4f_setZero4
 
 // @f4 0x1429d8f40
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSZoneTargetListener {
@@ -1779,7 +1773,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSZoneTargetListener()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSZoneTargetListener
 
 // @f4 0x1429d8f70
-namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSZoneTargetListener {
 extern float fHk2BSScaleSC_BGSZoneTargetListener;
 extern float fBS2HkScaleSC_BGSZoneTargetListener;
 
@@ -1788,7 +1781,6 @@ float init_bhkConvert_fBS2HkScaleSC_BGSZoneTargetListener()
     fBS2HkScaleSC_BGSZoneTargetListener = 1.0f / fHk2BSScaleSC_BGSZoneTargetListener;
     return 1.0f / fHk2BSScaleSC_BGSZoneTargetListener;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSZoneTargetListener
 
 // @f4 0x1429d8f90
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSZoneTargetListener {
@@ -1830,10 +1822,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSZoneTarg
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSZoneTargetListener
 
 // @f4 0x142b700b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSZoneTargetListener {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSZoneTargetListener()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSZoneTargetListener

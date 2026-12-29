@@ -159,7 +159,6 @@ extern "C" void NiLookAtInterpolator_LoadBinary(Cls_141c3e1e0* self, Src_141c3e1
 }   // namespace ns_NiLookAtInterpolator_LoadBinary
 
 // @f4 0x141c3e2a0
-namespace ns_NiLookAtInterpolator_LinkObject {
 void NiInterpolator_LinkObject();
 
 void NiLookAtInterpolator_LinkObject(void)
@@ -167,7 +166,6 @@ void NiLookAtInterpolator_LinkObject(void)
     NiInterpolator_LinkObject();
     return;
 }
-}   // namespace ns_NiLookAtInterpolator_LinkObject
 
 // @f4 0x141c3e2b0
 namespace ns_NiLookAtInterpolator_RegisterStreamables {
@@ -512,14 +510,12 @@ bool NiLookAtInterpolator::IsEqual(NiObject* pkObject)
 }   // namespace ns_NiLookAtInterpolator_IsEqual
 
 // @f4 0x141c3f030
-namespace ns_NiLookAtInterpolator_IsTransformValueSupported {
 class NiLookAtInterpolator;
 
 bool NiLookAtInterpolator_IsTransformValueSupported(const NiLookAtInterpolator*)
 {
     return true;
 }
-}   // namespace ns_NiLookAtInterpolator_IsTransformValueSupported
 
 // @f4 0x141c3f040
 namespace ns_NiLookAtInterpolator_Collapse {
@@ -882,14 +878,12 @@ Object* Object::NiLookAtInterpolator_GetSequenceInterpolator(float start,float e
 }   // namespace ns_NiLookAtInterpolator_GetSequenceInterpolator
 
 // @f4 0x141c3f380
-namespace ns_NiLookAtInterpolator_AlwaysUpdate {
 class NiLookAtInterpolator;
 
 bool NiLookAtInterpolator_AlwaysUpdate(const NiLookAtInterpolator*)
 {
     return true;
 }
-}   // namespace ns_NiLookAtInterpolator_AlwaysUpdate
 
 // @f4 0x141c3f390
 namespace ns_NiLookAtInterpolator_SetLookAtName {
@@ -910,7 +904,6 @@ void NiLookAtInterpolator_SetLookAtName(Object* apArg1)
 }   // namespace ns_NiLookAtInterpolator_SetLookAtName
 
 // @f4 0x141c3f460
-namespace ns_CreateNS_NiLookAtInterpolator_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiLookAtInterpolator_CreateObject();
 
@@ -919,7 +912,6 @@ void CreateNS_NiLookAtInterpolator_Create(void)
     NiLookAtInterpolator_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiLookAtInterpolator_Create
 
 // @f4 0x141c3f470
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLookAtInterpolator {
@@ -1017,7 +1009,6 @@ void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiLookAtInterpolator(voi
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiLookAtInterpolator
 
 // @f4 0x141c3f530
-namespace ns_NiLookAtInterpolator_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1037,7 +1028,6 @@ void* NiLookAtInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiLookAtInterpolator_scalar_deleting_dtor
 
 // @f4 0x141c3f600
 namespace ns_NiLookAtInterpolator_GetRTTI {
@@ -1100,7 +1090,6 @@ long long NiLookAtInterpolator_GetTranslateInterpolator(C* self)
 }   // namespace ns_NiLookAtInterpolator_GetTranslateInterpolator
 
 // @f4 0x141c3f640
-namespace ns_NiLookAtInterpolator_Update {
 void NiInterpolator_Update();
 
 void NiLookAtInterpolator_Update(void)
@@ -1108,10 +1097,8 @@ void NiLookAtInterpolator_Update(void)
     NiInterpolator_Update();
     return;
 }
-}   // namespace ns_NiLookAtInterpolator_Update
 
 // @f4 0x141c3f650
-namespace ns_NiLookAtInterpolator_Update_NiColorA {
 void NiInterpolator_Update_NiColorA();
 
 void NiLookAtInterpolator_Update_NiColorA(void)
@@ -1119,10 +1106,8 @@ void NiLookAtInterpolator_Update_NiColorA(void)
     NiInterpolator_Update_NiColorA();
     return;
 }
-}   // namespace ns_NiLookAtInterpolator_Update_NiColorA
 
 // @f4 0x141c3f660
-namespace ns_NiLookAtInterpolator_Update_NiPoint3 {
 void NiInterpolator_Update_NiPoint3();
 
 void NiLookAtInterpolator_Update_NiPoint3(void)
@@ -1130,10 +1115,8 @@ void NiLookAtInterpolator_Update_NiPoint3(void)
     NiInterpolator_Update_NiPoint3();
     return;
 }
-}   // namespace ns_NiLookAtInterpolator_Update_NiPoint3
 
 // @f4 0x141c3f670
-namespace ns_NiLookAtInterpolator_Update_NiQuaternion {
 void NiInterpolator_Update_NiQuaternion();
 
 void NiLookAtInterpolator_Update_NiQuaternion(void)
@@ -1141,10 +1124,8 @@ void NiLookAtInterpolator_Update_NiQuaternion(void)
     NiInterpolator_Update_NiQuaternion();
     return;
 }
-}   // namespace ns_NiLookAtInterpolator_Update_NiQuaternion
 
 // @f4 0x141c3f680
-namespace ns_NiLookAtInterpolator_Update_bool {
 void NiInterpolator_Update_bool();
 
 void NiLookAtInterpolator_Update_bool(void)
@@ -1152,10 +1133,8 @@ void NiLookAtInterpolator_Update_bool(void)
     NiInterpolator_Update_bool();
     return;
 }
-}   // namespace ns_NiLookAtInterpolator_Update_bool
 
 // @f4 0x142af1a40
-namespace ns_init_NiLookAtInterpolator_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiLookAtInterpolator_ms_RTTI;
@@ -1167,4 +1146,3 @@ void init_NiLookAtInterpolator_ms_RTTI()
 {
     NiRTTI_ctor(&NiLookAtInterpolator_ms_RTTI, "NiLookAtInterpolator", &NiInterpolator_ms_RTTI);
 }
-}   // namespace ns_init_NiLookAtInterpolator_ms_RTTI

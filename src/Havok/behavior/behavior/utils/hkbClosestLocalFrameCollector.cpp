@@ -406,7 +406,6 @@ void hkLocalFrameCollector::operator delete(void* p, size_t nbytes) {
 }   // namespace ns_hkLocalFrameCollector_operator_delete
 
 // @f4 0x1419f7720
-namespace ns_hkbClosestLocalFrameCollector_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -420,7 +419,6 @@ void hkbClosestLocalFrameCollector_operator_delete(GameObject* object, uint64_t 
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbClosestLocalFrameCollector_operator_delete
 
 // @f4 0x1419f7770
 namespace ns_hkLocalFrameCollector_scalar_deleting_dtor {

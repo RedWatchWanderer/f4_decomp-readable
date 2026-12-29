@@ -41,7 +41,6 @@ void* hkSimpleLocalFrame_staticClass()
 }   // namespace ns_hkSimpleLocalFrame_staticClass
 
 // @f4 0x1419becd0
-namespace ns_finishLoadedObjecthkLocalFrameGroup {
 extern void* hkLocalFrameGroup_vftable;
 
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* p);
@@ -54,7 +53,6 @@ void finishLoadedObjecthkLocalFrameGroup(void* self)
         hkStringPtr_ctor_hkFinishLoadedObjectFlag((char*)self + 0x10);
     }
 }
-}   // namespace ns_finishLoadedObjecthkLocalFrameGroup
 
 // @f4 0x1419bed00
 namespace ns_cleanupLoadedObjecthkLocalFrameGroup {
@@ -341,7 +339,6 @@ void hkClassInit_hkLocalFrame()
 }   // namespace ns_init_hkLocalFrameClass
 
 // @f4 0x142ae5c00
-namespace ns_init_hkLocalFrameGroupClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -365,7 +362,6 @@ void hkClassInit_hkLocalFrameGroup()
     hkClass_ctor(&hkLocalFrameGroupClass, "hkLocalFrameGroup", &hkReferencedObjectClass_2, 0x18, 0, 0,
                   0, 0, hkLocalFrameGroup_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkLocalFrameGroupClass
 
 // @f4 0x142ae5c70
 namespace ns_init_hkLocalFrameGroupTypeInfo {

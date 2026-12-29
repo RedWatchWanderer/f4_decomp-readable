@@ -6,14 +6,11 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141e06dd0
-namespace ns_cleanupLoadedObjecthknpPairCollisionFilterMapPairFilterKeyOverrideType {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthknpPairCollisionFilterMapPairFilterKeyOverrideType() {
 }
-}   // namespace ns_cleanupLoadedObjecthknpPairCollisionFilterMapPairFilterKeyOverrideType
 
 // @f4 0x141e06de0
-namespace ns_finishLoadedObjecthknpPairCollisionFilter {
 void hknpPairCollisionFilter_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthknpPairCollisionFilter(void* object)
@@ -21,7 +18,6 @@ void finishLoadedObjecthknpPairCollisionFilter(void* object)
     if (object != 0)
         hknpPairCollisionFilter_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthknpPairCollisionFilter
 
 // @f4 0x141e06e00
 namespace ns_cleanupLoadedObjecthknpPairCollisionFilter {
@@ -63,7 +59,6 @@ const void* getVtablehknpPairCollisionFilter()
 }   // namespace ns_getVtablehknpPairCollisionFilter
 
 // @f4 0x142b11640
-namespace ns_init_hknpPairCollisionFilterClass {
 extern unsigned char hknpPairCollisionFilterClass_Members[];
 extern unsigned char hknpCollisionFilterClass[];
 extern unsigned char hknpPairCollisionFilterClass[];
@@ -74,10 +69,8 @@ void init_hknpPairCollisionFilterClass()
 {
     hkClass_ctor(hknpPairCollisionFilterClass, "hknpPairCollisionFilter", hknpCollisionFilterClass, 48, 0, 0, 0, 0, hknpPairCollisionFilterClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpPairCollisionFilterClass
 
 // @f4 0x142b116b0
-namespace ns_init_hknpPairCollisionFilterMapPairFilterKeyOverrideTypeClass {
 extern uint8_t hknpPairCollisionFilterMapPairFilterKeyOverrideTypeClass[];   // descriptor of the registered type
 extern uint8_t hknpPairCollisionFilter_MapPairFilterKeyOverrideTypeClass_Members[];   // its member layout table
 
@@ -93,10 +86,8 @@ void initPairFilterKeyOverrideType()
     hkClass_ctor(hknpPairCollisionFilterMapPairFilterKeyOverrideTypeClass, "hknpPairCollisionFilterMapPairFilterKeyOverrideType", 0, 0x10, 0, 0, 0, 0,
                   hknpPairCollisionFilter_MapPairFilterKeyOverrideTypeClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpPairCollisionFilterMapPairFilterKeyOverrideTypeClass
 
 // @f4 0x142b11710
-namespace ns_init_hknpPairCollisionFilterTypeInfo {
 extern const char* hknpPairCollisionFilterTypeInfo;
 extern const char* hknpPairCollisionFilterTypeInfo_m_scopedName;
 extern void* hknpPairCollisionFilterTypeInfo_m_finishLoadedObjectFunction;
@@ -117,4 +108,3 @@ void init_hknpPairCollisionFilterTypeInfo()
 	hknpPairCollisionFilterTypeInfo_m_vtable = pType;
 	hknpPairCollisionFilterTypeInfo_m_size = 0x30;
 }
-}   // namespace ns_init_hknpPairCollisionFilterTypeInfo

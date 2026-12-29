@@ -870,14 +870,12 @@ bool BSPreCulledObjects_QEnabled()
 }   // namespace ns_BSPreCulledObjects_QEnabled
 
 // @f4 0x142809e60
-namespace ns_BSPreCulledObjects_QWantEnabled {
 extern uint8_t BSPreCulledObjects_bWantEnabled;
 
 uint32_t BSPreCulledObjects_QWantEnabled()
 {
     return BSPreCulledObjects_bWantEnabled;
 }
-}   // namespace ns_BSPreCulledObjects_QWantEnabled
 
 // @f4 0x142809e70
 namespace ns_BSPreCulledObjects_SetWantEnabled {
@@ -2633,7 +2631,6 @@ void* BSTDefaultScatterTable_unsigned_int_NiPointer_NiAVObject_ctor(void* apThis
 }   // namespace ns_BSTDefaultScatterTable_unsigned_int_NiPointer_NiAVObject_ctor
 
 // @f4 0x14280be30
-namespace ns_BSTHashMap_unsigned_int_NiPointer_NiAVObject_BSTDefaultScatterTable_ctor {
 void BSTScatterTableBase_ctor_NiPointer_NiAVObject(void*);
 
 void* BSTHashMap_unsigned_int_NiPointer_NiAVObject_BSTDefaultScatterTable_ctor(void* apArg1)
@@ -2642,7 +2639,6 @@ void* BSTHashMap_unsigned_int_NiPointer_NiAVObject_BSTDefaultScatterTable_ctor(v
     BSTScatterTableBase_ctor_NiPointer_NiAVObject(ptr);
     return apArg1;
 }
-}   // namespace ns_BSTHashMap_unsigned_int_NiPointer_NiAVObject_BSTDefaultScatterTable_ctor
 
 // @f4 0x14280be90
 namespace ns_BSTHashMapBase_ctor_NiPointer_NiAVObject {
@@ -3234,7 +3230,6 @@ void BSTObjectArena<BSPreCulledObjects_ObjectRecordItem, BSTObjectArenaScrapAllo
 }   // namespace ns_BSTObjectArena_ClearFront_BSPreCulledObjects
 
 // @f4 0x14280cbd0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSTTuple_bool {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3250,7 +3245,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BSTTuple_bool(void*, void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSTTuple_bool
 
 // @f4 0x14280cc10
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiAVObject_BSTTuple {
@@ -4139,7 +4133,6 @@ uintptr_t BSTScatterTableKernel_Remove_NiPointer_NiAVObject(void* self, void* a,
 }   // namespace ns_BSTScatterTableKernel_Remove_NiPointer_NiAVObject
 
 // @f4 0x14280d620
-namespace ns_BSTScatterTableKernel_Remove_NiAVObject_BSTTuple_bool {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject_BSTTuple_bool(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_NiAVObject_BSTTuple_bool(void* self, void* a, void* b, void* c)
@@ -4147,7 +4140,6 @@ uintptr_t BSTScatterTableKernel_Remove_NiAVObject_BSTTuple_bool(void* self, void
     uintptr_t scratch[1];
     return BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject_BSTTuple_bool(self, a, b, c, scratch);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_NiAVObject_BSTTuple_bool
 
 // @f4 0x14280d640
 namespace ns_BSTObjectArena_RemoveHeadPage_BSPreCulledObjects {
@@ -4638,7 +4630,6 @@ int init_BSPreCulledObjects_PreCulledRainIDA()
 }   // namespace ns_init_BSPreCulledObjects_PreCulledRainIDA
 
 // @f4 0x142b4b470
-namespace ns_init_BSPreCulledObjects_PreCulledShadowIDA {
 extern "C" char BSPreCulledObjects_PreCulledShadowIDA[];
 extern "C" char BSPreCulledObjects_PreCulledShadowIDA_iSize[];
 extern "C" void BSTArrayHeapAllocator_ctor(void* self);
@@ -4665,7 +4656,6 @@ void init_BSPreCulledObjects_PreCulledShadowIDA()
 
     atexit_atonexit(&atexit_BSPreCulledObjects_PreCulledShadowIDA);
 }
-}   // namespace ns_init_BSPreCulledObjects_PreCulledShadowIDA
 
 // @f4 0x142b4b4d0
 namespace ns_init_BSPreCulledObjects_VisibleTrackedIDSet {
@@ -4835,14 +4825,12 @@ void atexit_BSPreCulledObjects_VisibleTrackedIDSet() { BSTScatterTableBase_dtor_
 }   // namespace ns_atexit_BSPreCulledObjects_VisibleTrackedIDSet
 
 // @f4 0x142c08f50
-namespace ns_atexit_BSPreCulledObjects_VisibleTrackedObjSet {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BSPreCulledObjects_VisibleTrackedObjSet_at_8;
 void BSTScatterTableBase_dtor_NiAVObject_BSTSetKeyValuePolicy(void *object);
 
 void atexit_BSPreCulledObjects_VisibleTrackedObjSet() { BSTScatterTableBase_dtor_NiAVObject_BSTSetKeyValuePolicy(&BSPreCulledObjects_VisibleTrackedObjSet_at_8); }
-}   // namespace ns_atexit_BSPreCulledObjects_VisibleTrackedObjSet
 
 // @f4 0x142c08f60
 namespace ns_atexit_BSPreCulledObjects_bUsePreCulledObjects {

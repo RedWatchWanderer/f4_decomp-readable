@@ -78,7 +78,6 @@ void BSNonUniformScaleExtraData_LinkObject(void)
 }   // namespace ns_BSNonUniformScaleExtraData_LinkObject
 
 // @f4 0x141cff630
-namespace ns_BSNonUniformScaleExtraData_RegisterStreamables {
 void NiExtraData_RegisterStreamables();
 
 void BSNonUniformScaleExtraData_RegisterStreamables(void)
@@ -86,7 +85,6 @@ void BSNonUniformScaleExtraData_RegisterStreamables(void)
     NiExtraData_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSNonUniformScaleExtraData_RegisterStreamables
 
 // @f4 0x141cff640
 namespace ns_BSNonUniformScaleExtraData_SaveBinary {
@@ -313,7 +311,6 @@ void InitializeBSNUScaleFixedString()
 }   // namespace ns_init_BSNonUniformScaleExtraData_TagS
 
 // @f4 0x142af5a30
-namespace ns_init_BSNonUniformScaleExtraData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSNonUniformScaleExtraData_ms_RTTI;
@@ -325,7 +322,6 @@ void init_BSNonUniformScaleExtraData_ms_RTTI()
 {
     NiRTTI_ctor(&BSNonUniformScaleExtraData_ms_RTTI, "BSNonUniformScaleExtraData", &NiExtraData_ms_RTTI);
 }
-}   // namespace ns_init_BSNonUniformScaleExtraData_ms_RTTI
 
 // @f4 0x142bfec50
 namespace ns_atexit_BSNonUniformScaleExtraData_TagS {

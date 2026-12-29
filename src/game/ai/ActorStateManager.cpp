@@ -965,7 +965,6 @@ bool ActorStateManager_lambda_824ecf8d_helper_func_cdecl(ManagedObject* const& o
 }   // namespace ns_ActorStateManager_lambda_824ecf8d_helper_func_cdecl
 
 // @f4 0x140e252e0
-namespace ns_ActorStateManager_lambda_1c552f97_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -975,7 +974,6 @@ bool ActorStateManager_lambda_1c552f97_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_ActorStateManager_lambda_1c552f97_operator_call
 
 // @f4 0x140e25300
 namespace ns_ActorStateManager_lambda_1c552f97_helper_func_cdecl {
@@ -1528,7 +1526,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActorStateManager()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorStateManager
 
 // @f4 0x142aa7a40
-namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorStateManager {
 extern float fHk2BSScaleSC_ActorStateManager;
 extern float fBS2HkScaleSC_ActorStateManager;
 
@@ -1537,7 +1534,6 @@ float init_bhkConvert_fBS2HkScaleSC_ActorStateManager()
     fBS2HkScaleSC_ActorStateManager = 1.0f / fHk2BSScaleSC_ActorStateManager;
     return 1.0f / fHk2BSScaleSC_ActorStateManager;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorStateManager
 
 // @f4 0x142aa7a60
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorStateManager {
@@ -1805,13 +1801,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorStateM
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorStateManager
 
 // @f4 0x142bdf2d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorStateManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorStateManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorStateManager
 
 // @f4 0x142bdf2e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_ActorStateManager {

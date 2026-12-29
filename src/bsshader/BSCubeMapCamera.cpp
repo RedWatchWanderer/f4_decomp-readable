@@ -430,7 +430,6 @@ Object* BSTArray_BSCullingGroup_BSScrapArrayAllocator_ctor(Object* object, uint3
 }   // namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_ctor
 
 // @f4 0x14288b860
-namespace ns_BSScrapArray_BSCullingGroup_dtor {
 void BSTArray_BSCullingGroup_BSScrapArrayAllocator_Clear(void*, unsigned char);
 void BSTArrayBase_dtor(void*);
 
@@ -439,7 +438,6 @@ void BSScrapArray_BSCullingGroup_dtor(void* apArg1)
     BSTArray_BSCullingGroup_BSScrapArrayAllocator_Clear(apArg1, 1);
     BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x18));
 }
-}   // namespace ns_BSScrapArray_BSCullingGroup_dtor
 
 // @f4 0x14288b880
 namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_dtor {
@@ -454,7 +452,6 @@ void BSTArray_BSCullingGroup_BSScrapArrayAllocator_dtor(void* apArg1)
 }   // namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_dtor
 
 // @f4 0x14288b8b0
-namespace ns_BSCubeMapCamera_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, unsigned char);
@@ -474,7 +471,6 @@ void* BSCubeMapCamera_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSCubeMapCamera_scalar_deleting_dtor
 
 // @f4 0x14288b910
 namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_Clear {
@@ -696,7 +692,6 @@ bool ScrapArray::BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialSetup(uint
 }   // namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialSetup
 
 // @f4 0x142b4e360
-namespace ns_init_BSCubeMapCamera_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSCubeMapCamera_ms_RTTI;
@@ -708,4 +703,3 @@ void init_BSCubeMapCamera_ms_RTTI()
 {
     NiRTTI_ctor(&BSCubeMapCamera_ms_RTTI, "BSCubeMapCamera", &NiCamera_ms_RTTI);
 }
-}   // namespace ns_init_BSCubeMapCamera_ms_RTTI

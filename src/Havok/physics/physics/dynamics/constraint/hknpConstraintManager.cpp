@@ -556,7 +556,6 @@ Handle hkMath_max2(Handle x, uint32_t y)
 }   // namespace ns_hkMath_max2
 
 // @f4 0x141761d70
-namespace ns_hkAlignedAllocate_hknpConstraint {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
 void hkMemoryRouter_alignedAlloc(void* threadData, int offset, int index);
@@ -568,7 +567,6 @@ void hkAlignedAllocate_hknpConstraint(int index, int tableIndex)
     int offset = tableIndex * 0x38;
     return hkMemoryRouter_alignedAlloc(threadData, offset, index);
 }
-}   // namespace ns_hkAlignedAllocate_hknpConstraint
 
 // @f4 0x141761db0
 namespace ns_hkAlignedDeallocate_hknpConstraint {

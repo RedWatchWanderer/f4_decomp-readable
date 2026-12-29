@@ -41,14 +41,12 @@ void cleanupLoadedObjecthkxAnimatedQuaternion(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkxAnimatedQuaternion
 
 // @f4 0x141ab9710
-namespace ns_getVtablehkxAnimatedQuaternion {
 extern unsigned char hkxAnimatedQuaternion_vftable[];
 
 void* getVtablehkxAnimatedQuaternion()
 {
     return hkxAnimatedQuaternion_vftable;
 }
-}   // namespace ns_getVtablehkxAnimatedQuaternion
 
 // @f4 0x141ab9720
 namespace ns_hkxAnimatedQuaternion_ctor {
@@ -198,7 +196,6 @@ Object* hkxAnimatedQuaternion_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_hkxAnimatedQuaternion_scalar_deleting_dtor
 
 // @f4 0x142aeacb0
-namespace ns_init_hkxAnimatedQuaternionClass {
 extern unsigned char hkxAnimatedQuaternionClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkxAnimatedQuaternionClass[];
@@ -209,7 +206,6 @@ void init_hkxAnimatedQuaternionClass()
 {
     hkClass_ctor(hkxAnimatedQuaternionClass, "hkxAnimatedQuaternion", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkxAnimatedQuaternionClass_Members, 1, 0, 0, 0, 2);
 }
-}   // namespace ns_init_hkxAnimatedQuaternionClass
 
 // @f4 0x142aead20
 namespace ns_init_hkxAnimatedQuaternionTypeInfo {

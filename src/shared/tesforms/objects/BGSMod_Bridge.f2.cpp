@@ -32,7 +32,6 @@ bool BGSMod_Property_CompareNE_float(FloatHolder* a, FloatHolder* b)
 }   // namespace ns_BGSMod_Property_CompareNE_float
 
 // @f4 0x1402f0960
-namespace ns_BGSMod_Property_CompareWithin_float {
 // src: reasoned — tests the point's third coordinate against an inclusive
 // interval.
 bool IsPointHeightInRange(const float *point, const void *bounds) {
@@ -40,4 +39,3 @@ bool IsPointHeightInRange(const float *point, const void *bounds) {
   return point[2] >= *reinterpret_cast<const float *>(data + 8) &&
          point[2] <= *reinterpret_cast<const float *>(data + 0x28);
 }
-}   // namespace ns_BGSMod_Property_CompareWithin_float

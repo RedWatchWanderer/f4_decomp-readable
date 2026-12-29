@@ -1797,7 +1797,6 @@ void SetVATSCommandValues(VATSCommand& arCommand, const ActionInfo& arAction)
 }   // namespace ns_VATSMenuPrivate_SetVATSCommandValues
 
 // @f4 0x140bd5d20
-namespace ns_VATSMenuPrivate_ASFunctionHandler_MapCodeObjectFunctions {
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
 void VATSMenuPrivate_ASFunctionHandler_MapCodeObjectFunctions(void* apArg1)
@@ -1811,7 +1810,6 @@ void VATSMenuPrivate_ASFunctionHandler_MapCodeObjectFunctions(void* apArg1)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "onCancel", 1);
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "CycleBodyPart", 4);
 }
-}   // namespace ns_VATSMenuPrivate_ASFunctionHandler_MapCodeObjectFunctions
 
 // @f4 0x140bd5de0
 namespace ns_VATSMenuPrivate_ASFunctionHandler_Call {
@@ -4154,7 +4152,6 @@ bool VATSMenu_lambda_ad3e34fb_helper_func_cdecl(void* ahActor)
 }   // namespace ns_VATSMenu_lambda_ad3e34fb_helper_func_cdecl
 
 // @f4 0x140bdf6d0
-namespace ns_VATSMenu_lambda_7290c9d2_operator_call {
 uint64_t VATSMenuPrivate_IsValidVATSTarget_Actor(uint64_t, uint8_t);
 
 bool VATSMenu_lambda_7290c9d2_operator_call(uint64_t self, uint64_t ahTarget)
@@ -4166,7 +4163,6 @@ bool VATSMenu_lambda_7290c9d2_operator_call(uint64_t self, uint64_t ahTarget)
     const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value4);
     return value5 == static_cast<uint8_t>(0);
 }
-}   // namespace ns_VATSMenu_lambda_7290c9d2_operator_call
 
 // @f4 0x140bdf720
 namespace ns_VATSMenu_lambda_0e8115cd_operator_call {
@@ -4532,7 +4528,6 @@ bool VATSMenu_lambda_b94130d2_helper_func_cdecl(ManagedObject* const& object)
 }   // namespace ns_VATSMenu_lambda_b94130d2_helper_func_cdecl
 
 // @f4 0x140bdfaf0
-namespace ns_VATSMenu_lambda_2dd6820a_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -4542,7 +4537,6 @@ bool VATSMenu_lambda_2dd6820a_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_VATSMenu_lambda_2dd6820a_operator_call
 
 // @f4 0x140bdfb10
 namespace ns_VATSMenu_lambda_2dd6820a_helper_func_cdecl {
@@ -4699,7 +4693,6 @@ int VATSMenu_lambda_aa0a6ebd_operator_call(void* apArg1)
 }   // namespace ns_VATSMenu_lambda_aa0a6ebd_operator_call
 
 // @f4 0x140bdfd80
-namespace ns_VATSMenu_lambda_2022b34b_operator_call {
 uint8_t Projectile_Manager_IsProjectileCellAttached(char*);
 uint32_t VATSMenu_lambda_e70009a0_operator_call(char*, char*);
 
@@ -4713,7 +4706,6 @@ uint32_t VATSMenu_lambda_2022b34b_operator_call(char* self, char* aspProjectile)
     }
     return 1;
 }
-}   // namespace ns_VATSMenu_lambda_2022b34b_operator_call
 
 // @f4 0x140bdfde0
 namespace ns_VATSMenu_lambda_95bba1a9_operator_call {
@@ -8257,7 +8249,6 @@ VATSMenuPrivate::ActionInfoArray* BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallAr
 }   // namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_ctor
 
 // @f4 0x140be2e00
-namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_ctor_2 {
 void BSTArrayBase_ctor(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -8267,7 +8258,6 @@ char* BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_ctor_2(
     BSTArrayBase_ctor((self + 0xB0));
     return self;
 }
-}   // namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_ctor_2
 
 // @f4 0x140be2e30
 namespace ns_BSTArray_VATSMenuPrivate_PotentialVATSTarget_BSTArrayHeapAllocator_ctor {
@@ -8438,7 +8428,6 @@ void* BSTSmallArray_VATSMenuPrivate_ActionInfo_3_ctor(void* apThis)
 }   // namespace ns_BSTSmallArray_VATSMenuPrivate_ActionInfo_3_ctor
 
 // @f4 0x140be32c0
-namespace ns_BSTSmallArray_VATSMenuPrivate_ActionInfo_3_ctor_2 {
 void BSTArrayBase_ctor(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -8448,7 +8437,6 @@ char* BSTSmallArray_VATSMenuPrivate_ActionInfo_3_ctor_2(char* self)
     BSTArrayBase_ctor((self + 0xB0));
     return self;
 }
-}   // namespace ns_BSTSmallArray_VATSMenuPrivate_ActionInfo_3_ctor_2
 
 // @f4 0x140be32f0
 namespace ns_BSTSmallArray_BSTSmallArray_VATSMenuPrivate_ActionInfo_3_16_ctor {
@@ -8805,7 +8793,6 @@ void BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_dtor(Obj
 }   // namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_dtor
 
 // @f4 0x140be3f60
-namespace ns_BSTArray_VATSMenuPrivate_PotentialVATSTarget_BSTArrayHeapAllocator_dtor {
 void BSTArray_VATSMenuPrivate_PotentialVATSTarget_BSTArrayHeapAllocator_Clear(void*, unsigned char);
 void BSTArrayBase_dtor(unsigned char*);
 void BSTArrayHeapAllocator_dtor(void*);
@@ -8816,7 +8803,6 @@ void BSTArray_VATSMenuPrivate_PotentialVATSTarget_BSTArrayHeapAllocator_dtor(voi
     BSTArrayBase_dtor(reinterpret_cast<unsigned char*>(apArg1) + 0x10);
     BSTArrayHeapAllocator_dtor(apArg1);
 }
-}   // namespace ns_BSTArray_VATSMenuPrivate_PotentialVATSTarget_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140be3f90
 namespace ns_BSTArray_VATSMenuPrivate_TargetHeading_BSTArrayHeapAllocator_dtor {
@@ -10154,7 +10140,6 @@ void* HUDActionPointData_scalar_deleting_dtor(Obj* p, unsigned int flags)
 }   // namespace ns_HUDActionPointData_scalar_deleting_dtor
 
 // @f4 0x140be5570
-namespace ns_VATSMenuPrivate_PartInfo_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void VATSMenuPrivate_PartInfo_dtor(void*, int);
@@ -10174,7 +10159,6 @@ void* VATSMenuPrivate_PartInfo_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_VATSMenuPrivate_PartInfo_scalar_deleting_dtor
 
 // @f4 0x140be55d0
 namespace ns_VATSMenuPrivate_PotentialVATSTarget_scalar_deleting_dtor {
@@ -11479,7 +11463,6 @@ void BSTSmallArrayHeapAllocator_26_Deallocate(void)
 }   // namespace ns_BSTSmallArrayHeapAllocator_26_Deallocate
 
 // @f4 0x140be6400
-namespace ns_BSTSmallArrayHeapAllocator_896_Deallocate {
 void BSTSmallArrayHeapAllocatorCore_Deallocate();
 
 void BSTSmallArrayHeapAllocator_896_Deallocate(void)
@@ -11487,7 +11470,6 @@ void BSTSmallArrayHeapAllocator_896_Deallocate(void)
     BSTSmallArrayHeapAllocatorCore_Deallocate();
     return;
 }
-}   // namespace ns_BSTSmallArrayHeapAllocator_896_Deallocate
 
 // @f4 0x140be6410
 namespace ns_BSTSmallArrayHeapAllocator_168_Deallocate {
@@ -11877,7 +11859,6 @@ void BSTArray_InitialReserve_VatsMenuObj(char* self, uint32_t aiReserveSize)
 }   // namespace ns_BSTArray_InitialReserve_VatsMenuObj
 
 // @f4 0x140be69d0
-namespace ns_BSTArray_InitialReserve_PartInfo {
 void BSTArrayBase_InitialReserve(char*, void*, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_896_vftable[];
 
@@ -11893,7 +11874,6 @@ void BSTArray_InitialReserve_PartInfo(char* self, uint32_t aiReserveSize)
     out1.f0 = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_896_vftable;
     BSTArrayBase_InitialReserve((self + 0x388), &out1, aiReserveSize, 0x38);
 }
-}   // namespace ns_BSTArray_InitialReserve_PartInfo
 
 // @f4 0x140be6a10
 namespace ns_BSTArray_bool_BSTSmallArrayHeapAllocator_26_InitialReserve {
@@ -13092,7 +13072,6 @@ void* UserEvents_QNextPart()
 }   // namespace ns_UserEvents_QNextPart
 
 // @f4 0x140be7e10
-namespace ns_UserEvents_QNextTarget {
 extern int UserEvents_QNextTarget_local_static_guard;
 extern unsigned char UserEvents_QNextTarget_NextTargetStr[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -13109,7 +13088,6 @@ void* UserEvents_QNextTarget()
     }
     return UserEvents_QNextTarget_NextTargetStr;
 }
-}   // namespace ns_UserEvents_QNextTarget
 
 // @f4 0x140be7ec0
 namespace ns_UserEvents_QPick {

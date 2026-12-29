@@ -648,14 +648,12 @@ bool BGSSoundOutput_DoGetHasSpeakerBias(const Record* record)
 }   // namespace ns_BGSSoundOutput_DoGetHasSpeakerBias
 
 // @f4 0x1404c0850
-namespace ns_BGSSoundOutput_DoGetSupportedInputChannels {
 class BGSSoundOutput;
 
 unsigned int BGSSoundOutput_DoGetSupportedInputChannels(const BGSSoundOutput*)
 {
     return 0x2u;
 }
-}   // namespace ns_BGSSoundOutput_DoGetSupportedInputChannels
 
 // @f4 0x1404c0860
 namespace ns_BGSSoundOutput_DoGetAttenuatesWithDistance {
@@ -1203,7 +1201,6 @@ ConcreteFormFactory<BGSSoundOutput, 135>::ConcreteFormFactory(const char* name)
 }   // namespace ns_ConcreteFormFactory_BGSSoundOutput_135_ctor
 
 // @f4 0x1404c0e20
-namespace ns_BGSSoundOutput_SpeakerArrays_ctor {
 extern unsigned char BGSSoundOutput_SpeakerArrays_defaultA[];
 
 uint64_t BGSSoundOutput_SpeakerArrays_ctor(uint64_t self)
@@ -1211,7 +1208,6 @@ uint64_t BGSSoundOutput_SpeakerArrays_ctor(uint64_t self)
     static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(self), static_cast<size_t>(0x18), reinterpret_cast<const void*>(reinterpret_cast<uintptr_t>(BGSSoundOutput_SpeakerArrays_defaultA)), static_cast<size_t>(0x18)));
     return self;
 }
-}   // namespace ns_BGSSoundOutput_SpeakerArrays_ctor
 
 // @f4 0x1404c0e50
 namespace ns_BSTObjectArena_dtor_BSISoundOutputModel {
@@ -1305,7 +1301,6 @@ ConcreteFormFactory<BGSSoundOutput, 135>::~ConcreteFormFactory()
 }   // namespace ns_ConcreteFormFactory_BGSSoundOutput_135_dtor
 
 // @f4 0x1404c1040
-namespace ns_TESForm_DefaultFormIDResolver_BGSAudioEffectChain_operator_call {
 uint64_t TESForm_GetFormByNumericID(uint32_t);
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 
@@ -1319,7 +1314,6 @@ uint64_t TESForm_DefaultFormIDResolver_BGSAudioEffectChain_operator_call(uint64_
     const uint64_t callResult2 = RTDynamicCast(callResult1, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSAudioEffectChain_RTTI_Type_Descriptor), 0);
     return callResult2;
 }
-}   // namespace ns_TESForm_DefaultFormIDResolver_BGSAudioEffectChain_operator_call
 
 // @f4 0x1404c1080
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
@@ -1467,7 +1461,6 @@ void* BSISoundOutputModel_BSIAttenuationCharacteristics_scalar_deleting_dtor(voi
 }   // namespace ns_BSISoundOutputModel_BSIAttenuationCharacteristics_scalar_deleting_dtor
 
 // @f4 0x1404c1250
-namespace ns_BSISoundOutputModel_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -1488,7 +1481,6 @@ void* BSISoundOutputModel_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_BSISoundOutputModel_scalar_deleting_dtor
 
 // @f4 0x1404c12b0
 namespace ns_BGSSoundOutput_DynamicAttenuationCharacteristics_scalar_deleting_dtor {
@@ -1515,7 +1507,6 @@ void* BGSSoundOutput_DynamicAttenuationCharacteristics_scalar_deleting_dtor(void
 }   // namespace ns_BGSSoundOutput_DynamicAttenuationCharacteristics_scalar_deleting_dtor
 
 // @f4 0x1404c1310
-namespace ns_BSTObjectArena_Begin_BSISoundOutputModel {
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -1543,7 +1534,6 @@ Cursor* BSTObjectArena_Begin_BSISoundOutputModel(Container* container, Cursor* r
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_Begin_BSISoundOutputModel
 
 // @f4 0x1404c1380
 namespace ns_BSTObjectArena_Clear_BSISoundOutputModel {
@@ -1812,7 +1802,6 @@ void* ConcreteFormFactory_BGSSoundOutput_135_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_BGSSoundOutput_135_GetFormName
 
 // @f4 0x1404c16e0
-namespace ns_ConcreteObjectFormFactory_BGSSoundOutput_135_98_8_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -1821,7 +1810,6 @@ OBJECT_CATEGORY_TYPE GetBGSSoundOutputFactoryObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSSoundOutput_135_98_8_GetObjectCategory
 
 // @f4 0x1404c16f0
 namespace ns_ConcreteObjectFormFactory_BGSSoundOutput_135_98_8_GetObjectName {
@@ -1855,12 +1843,10 @@ unsigned ConcreteObjectFormFactory<BGSSoundOutput, 135, 98, 8>::GetObjectType() 
 }   // namespace ns_ConcreteObjectFormFactory_BGSSoundOutput_135_98_8_GetObjectType
 
 // @f4 0x1404c1710
-namespace ns_BSTObjectArena_PageEnd_BSISoundOutputModel {
 void* BSTObjectArena_PageEnd_BSISoundOutputModel(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x100);
 }
-}   // namespace ns_BSTObjectArena_PageEnd_BSISoundOutputModel
 
 // @f4 0x1404c1720
 namespace ns_BSTObjectArena_PageEndT_BSISoundOutputModel {
@@ -1871,7 +1857,6 @@ void* BSTObjectArena_PageEndT_BSISoundOutputModel(void* rcx)
 }   // namespace ns_BSTObjectArena_PageEndT_BSISoundOutputModel
 
 // @f4 0x1404c1730
-namespace ns_BGSSoundOutput_SpeakerArrays_QArrayForChannel {
 uint64_t* BGSSoundOutput_SpeakerArrays_QArrayForChannel(uint64_t* base, uint32_t type, int index)
 {
     int slot = 0;
@@ -1879,7 +1864,6 @@ uint64_t* BGSSoundOutput_SpeakerArrays_QArrayForChannel(uint64_t* base, uint32_t
         slot = index + 1;
     return base + slot;
 }
-}   // namespace ns_BGSSoundOutput_SpeakerArrays_QArrayForChannel
 
 // @f4 0x1404c1750
 namespace ns_BGSSoundOutput_SpeakerArrays_QArrayIndexForChannel {
@@ -2103,7 +2087,6 @@ void BlockQueue::BSTObjectArena_RemoveHeadPage_BSISoundOutputModel(bool release)
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BSISoundOutputModel
 
 // @f4 0x1404c1880
-namespace ns_BSTObjectArena_Reserve_BSISoundOutputModel {
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
 void** BSTObjectArena_Reserve_BSISoundOutputModel(BlockPool* pool)
@@ -2131,7 +2114,6 @@ void** BSTObjectArena_Reserve_BSISoundOutputModel(BlockPool* pool)
     pool->cursor = slot + 1;
     return slot;
 }
-}   // namespace ns_BSTObjectArena_Reserve_BSISoundOutputModel
 
 // @f4 0x1429d0880
 namespace ns_init_fAbsoluteMaxDistC {
@@ -2146,7 +2128,6 @@ void init_fAbsoluteMaxDistC()
 }   // namespace ns_init_fAbsoluteMaxDistC
 
 // @f4 0x1429d08a0
-namespace ns_init_sSoundOutputFactory {
 extern void* sSoundOutputFactory;
 extern void* ConcreteObjectFormFactory_BGSSoundOutput_135_98_8_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -2159,4 +2140,3 @@ void init_sSoundOutputFactory()
 	sSoundOutputFactory = ConcreteObjectFormFactory_BGSSoundOutput_135_98_8_vftable;
 	atexit_atonexit(atexit_sSoundOutputFactory);
 }
-}   // namespace ns_init_sSoundOutputFactory

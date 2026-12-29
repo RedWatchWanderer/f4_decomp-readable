@@ -263,7 +263,6 @@ bool ToggleComponentFavoriteCommand_lambda_349e365c_operator_call(void* context,
 }   // namespace ns_ToggleComponentFavoriteCommand_lambda_349e365c_operator_call
 
 // @f4 0x1409fb5c0
-namespace ns_ToggleComponentFavoriteCommand_lambda_349e365c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -280,7 +279,6 @@ bool ToggleComponentFavoriteCommand_lambda_349e365c_helper_func_cdecl(ManagedObj
     }
     return true;
 }
-}   // namespace ns_ToggleComponentFavoriteCommand_lambda_349e365c_helper_func_cdecl
 
 // @f4 0x1409fb630
 namespace ns_ToggleComponentFavoriteCommand_scalar_deleting_dtor {
@@ -386,7 +384,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ToggleComponentFavorit
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ToggleComponentFavoriteCommand
 
 // @f4 0x142a76d20
-namespace ns_init_DEG_15_ToggleComponentFavoriteCommand {
 extern float DEG_1_ToggleComponentFavoriteCommand;
 extern float real_41700000;
 extern float DEG_15_ToggleComponentFavoriteCommand;
@@ -395,7 +392,6 @@ void init_DEG_15_ToggleComponentFavoriteCommand()
 {
 	DEG_15_ToggleComponentFavoriteCommand = real_41700000 * DEG_1_ToggleComponentFavoriteCommand;
 }
-}   // namespace ns_init_DEG_15_ToggleComponentFavoriteCommand
 
 // @f4 0x142a76d40
 namespace ns_init_DEG_1_ToggleComponentFavoriteCommand {
@@ -480,7 +476,6 @@ void init_bhkConvert_vBS2HkScaleSC_ToggleComponentFavoriteCommand()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ToggleComponentFavoriteCommand
 
 // @f4 0x142a76e20
-namespace ns_init_bhkConvert_vHk2BSScaleSC_ToggleComponentFavoriteCommand {
 extern float fHk2BSScaleSC_ToggleComponentFavoriteCommand;
 extern float vHk2BSScaleSC_ToggleComponentFavoriteCommand;
 extern float vHk2BSScaleSC_m128_f32_1_ToggleComponentFavoriteCommand;
@@ -492,7 +487,6 @@ void init_bhkConvert_vHk2BSScaleSC_ToggleComponentFavoriteCommand()
 	vHk2BSScaleSC_m128_f32_1_ToggleComponentFavoriteCommand = fHk2BSScaleSC_ToggleComponentFavoriteCommand;
 	vHk2BSScaleSC_m128_f32_2_ToggleComponentFavoriteCommand = fHk2BSScaleSC_ToggleComponentFavoriteCommand;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ToggleComponentFavoriteCommand
 
 // @f4 0x142bc7760
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ToggleComponentFavoriteCommand {

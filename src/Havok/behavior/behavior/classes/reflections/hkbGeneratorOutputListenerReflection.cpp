@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x142af96f0
-namespace ns_init_hkbGeneratorOutputListenerClass {
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbGeneratorOutputListenerClass[];
 
@@ -15,4 +14,3 @@ void init_hkbGeneratorOutputListenerClass()
 {
     hkClass_ctor(hkbGeneratorOutputListenerClass, "hkbGeneratorOutputListener", hkReferencedObjectClass_2, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbGeneratorOutputListenerClass

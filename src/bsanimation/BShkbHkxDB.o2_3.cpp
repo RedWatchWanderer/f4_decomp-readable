@@ -49,7 +49,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BShkbHkxDB()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BShkbHkxDB
 
 // @f4 0x142adf750
-namespace ns_init_HktExtensionSC {
 class BSFixedString;
 
 extern BSFixedString HktExtensionSC;
@@ -62,7 +61,6 @@ void init_HktExtensionSC()
     BSFixedString_ctor_char(&HktExtensionSC, ".hkt");
     atexit_atonexit(atexit_HktExtensionSC);
 }
-}   // namespace ns_init_HktExtensionSC
 
 // @f4 0x142adf780
 namespace ns_init_BShkbHkxDB_HktID {
@@ -109,7 +107,6 @@ void init_BShkbHkxDB_HkxID()
 }   // namespace ns_init_BShkbHkxDB_HkxID
 
 // @f4 0x142adf810
-namespace ns_init_ProjecthkxDBDataName {
 class BSFixedString;
 extern BSFixedString ProjecthkxDBDataName;
 
@@ -123,7 +120,6 @@ void InitializeProjecthkxDBDataFixedString()
     BSFixedString_ctor_char(&ProjecthkxDBDataName, "ProjecthkxDBData");
     atexit_atonexit(atexit_ProjecthkxDBDataName);
 }
-}   // namespace ns_init_ProjecthkxDBDataName
 
 // @f4 0x142adf840
 namespace ns_init_TxtExtensionSC {
@@ -167,7 +163,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BShkbHkxDB
 
 // @f4 0x142adf8c0
-namespace ns_init_hkxDBDataName {
 class BSFixedString;
 extern BSFixedString hkxDBDataName;
 
@@ -181,7 +176,6 @@ void InitializeHkxDBDataFixedString()
     BSFixedString_ctor_char(&hkxDBDataName, "hkxDBData");
     atexit_atonexit(atexit_hkxDBDataName);
 }
-}   // namespace ns_init_hkxDBDataName
 
 // @f4 0x142adf8f0
 namespace ns_init_registerProjectDBData {

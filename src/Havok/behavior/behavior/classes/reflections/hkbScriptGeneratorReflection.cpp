@@ -5,7 +5,6 @@
 #include <intrin.h>
 
 // @f4 0x141de6da0
-namespace ns_finishLoadedObjecthkbScriptGenerator {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbScriptGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -15,7 +14,6 @@ void finishLoadedObjecthkbScriptGenerator(void* apThis)
 	if (apThis)
 		hkbScriptGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbScriptGenerator
 
 // @f4 0x141de6dc0
 namespace ns_cleanupLoadedObjecthkbScriptGenerator {
@@ -66,7 +64,6 @@ void* getVtablehkbScriptGenerator()
 }   // namespace ns_getVtablehkbScriptGenerator
 
 // @f4 0x142afefd0
-namespace ns_init_hkbScriptGeneratorClass {
 extern unsigned char hkbScriptGenerator_Members[];
 extern unsigned char hkbGeneratorClass[];
 extern unsigned char hkbScriptGeneratorClass[];
@@ -77,10 +74,8 @@ void init_hkbScriptGeneratorClass()
 {
     hkClass_ctor(hkbScriptGeneratorClass, "hkbScriptGenerator", hkbGeneratorClass, 208, 0, 0, 0, 0, hkbScriptGenerator_Members, 12, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbScriptGeneratorClass
 
 // @f4 0x142aff040
-namespace ns_init_hkbScriptGeneratorTypeInfo {
 extern const void* hkbScriptGeneratorTypeInfo;
 extern const void* hkbScriptGeneratorTypeInfo_m_scopedName;
 extern void (*hkbScriptGeneratorTypeInfo_m_finishLoadedObjectFunction)();
@@ -103,4 +98,3 @@ void init_hkbScriptGeneratorTypeInfo()
 	hkbScriptGeneratorTypeInfo_m_vtable = pResult;
 	hkbScriptGeneratorTypeInfo_m_size = 0xd0;
 }
-}   // namespace ns_init_hkbScriptGeneratorTypeInfo

@@ -215,7 +215,6 @@ Result hkGeometryUtility_getAxesFromCovariance(Matrix& m,__m128* o0,__m128* o1,_
 }   // namespace ns_hkGeometryUtility_getAxesFromCovariance
 
 // @f4 0x14169ef10
-namespace ns_hkGeometryUtility_createMinBoundingSphere_float {
 void hkGeometryUtility_createMinBoundingSphere(void* apThis);
 
 void* hkGeometryUtility_createMinBoundingSphere_float(void* apThis)
@@ -223,7 +222,6 @@ void* hkGeometryUtility_createMinBoundingSphere_float(void* apThis)
 	hkGeometryUtility_createMinBoundingSphere(apThis);
 	return apThis;
 }
-}   // namespace ns_hkGeometryUtility_createMinBoundingSphere_float
 
 // @f4 0x14169ef30
 namespace ns_hkGeometryUtility_expandPlanes {
@@ -297,7 +295,6 @@ void makeOBBUsingAxes(const char* vertexArray, int numVertices, int striding,
 }   // namespace ns_makeOBBUsingAxes
 
 // @f4 0x1416a0700
-namespace ns_getVolumeFromAxes {
 // makeOBBUsingAxes (pdb name); not bound in the symbol map
 void makeOBBUsingAxes_hkGeometryUtility(const hkFloat32* vertexArray, int numVertices, int striding, hkVector4f& extents,
                    const hkVector4f* axes, hkVector4f& position);
@@ -324,7 +321,6 @@ hkSimdFloat32 getVolumeFromAxes(const hkFloat32* vertexArray, int numVertices, i
 
     return extents.horizontalMul<3>();
 }
-}   // namespace ns_getVolumeFromAxes
 
 // @f4 0x1416a0b80
 #pragma push_macro("hkSse_floatHalf")
@@ -359,7 +355,6 @@ void takeStepAxes(const hkVector4f* axesIn, const hkVector4f* direction,
 // @f4 0x1416a0d20
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_lineMinimize {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 
@@ -499,7 +494,6 @@ hkVector4f lineMinimize(const float* vertexArray, int numVertices, int striding,
     }
     return b;
 }
-}   // namespace ns_lineMinimize
 #pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
@@ -942,7 +936,6 @@ void hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_dtor(PhysicsArrayStora
 }   // namespace ns_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_dtor
 
 // @f4 0x1416a2200
-namespace ns_MinBoundingSphereFinder_dtor {
 extern "C" void MinBoundingSphereFinder_SimplexBoundingSphere_dtor(void* self);
 
 extern "C" void MinBoundingSphereFinder_dtor(void* self)
@@ -955,7 +948,6 @@ extern "C" void MinBoundingSphereFinder_dtor(void* self)
         --count;
     } while (count >= 0);
 }
-}   // namespace ns_MinBoundingSphereFinder_dtor
 
 // @f4 0x1416a2240
 namespace ns_MinBoundingSphereFinder_SimplexBoundingSphere_dtor {

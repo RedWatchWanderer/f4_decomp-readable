@@ -121,14 +121,12 @@ Object& Object::TESRegionPoint_operator_assign(const Object& other)
 }   // namespace ns_TESRegionPoint_operator_assign_NiPoint2
 
 // @f4 0x140296850
-namespace ns_TESRegionPoint_operator_assign_NiPoint3 {
 // src: REASONED copies the observed fields in order.
 uint32_t* CopyDword0To0And4To4(uint32_t* dest, const uint32_t* src) {
     dest[0] = src[0];
     dest[1] = src[1];
     return dest;
 }
-}   // namespace ns_TESRegionPoint_operator_assign_NiPoint3
 
 // @f4 0x140296870
 namespace ns_TESRegionPoint_operator_eq {

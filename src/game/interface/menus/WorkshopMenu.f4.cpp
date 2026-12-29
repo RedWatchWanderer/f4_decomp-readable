@@ -5393,11 +5393,9 @@ SettingT<INISettingCollection> bWorkshopAutoSaveOnExit("bWorkshopAutoSaveOnExit:
 }   // namespace ns_atexit_bWorkshopAutoSaveOnExit
 
 // @f4 0x142bd1eb0
-namespace ns_atexit_fWorkshopAnimTime {
 // src: PC_PDB_2019 0x142a8ddb0: fWorkshopAnimTime. One definition, two functions: its dynamic initializer 0x142a8ddb0 and its atexit
 // destructor 0x142bd1eb0.
 SettingT<INISettingCollection> fWorkshopAnimTime("fWorkshopAnimTime:Interface", 500.0f);
-}   // namespace ns_atexit_fWorkshopAnimTime
 
 // @f4 0x142bd1ef0
 namespace ns_atexit_fWorkshopDirectionalLIghtDimmer {
@@ -5421,11 +5419,9 @@ SettingT<INISettingCollection> fWorkshopDirectionalLightColorG("fWorkshopDirecti
 }   // namespace ns_atexit_fWorkshopDirectionalLightColorG
 
 // @f4 0x142bd1fb0
-namespace ns_atexit_fWorkshopDirectionalLightColorR {
 // src: PC_PDB_2019 0x142a8df70: fWorkshopDirectionalLightColorR. One definition, two functions: its dynamic initializer 0x142a8df70 and its atexit
 // destructor 0x142bd1fb0.
 SettingT<INISettingCollection> fWorkshopDirectionalLightColorR("fWorkshopDirectionalLightColorR:Interface", 0.7f);
-}   // namespace ns_atexit_fWorkshopDirectionalLightColorR
 
 // @f4 0x142bd1ff0
 namespace ns_atexit_fWorkshopDirectionalLightXYAngle {
@@ -5449,11 +5445,9 @@ SettingT<INISettingCollection> fWorkshopFadeOut3DAlpha("fWorkshopFadeOut3DAlpha:
 }   // namespace ns_atexit_fWorkshopFadeOut3DAlpha
 
 // @f4 0x142bd20b0
-namespace ns_atexit_fWorkshopMenuItem3DCameraFOV {
 // src: PC_PDB_2019 0x142a8e130: fWorkshopMenuItem3DCameraFOV. One definition, two functions: its dynamic initializer 0x142a8e130 and its atexit
 // destructor 0x142bd20b0.
 SettingT<INISettingCollection> fWorkshopMenuItem3DCameraFOV("fWorkshopMenuItem3DCameraFOR:Interface", 53.0f);
-}   // namespace ns_atexit_fWorkshopMenuItem3DCameraFOV
 
 // @f4 0x142bd20f0
 namespace ns_atexit_fWorkshopMenuItem3DScale {
@@ -5477,11 +5471,9 @@ SettingT<INISettingCollection> fWorkshopReenterTime("fWorkshopReenterTime:Interf
 }   // namespace ns_atexit_fWorkshopReenterTime
 
 // @f4 0x142bd21b0
-namespace ns_atexit_fWorkshopRepeatTime {
 // src: PC_PDB_2019 0x142a8e2f0: fWorkshopRepeatTime. One definition, two functions: its dynamic initializer 0x142a8e2f0 and its atexit
 // destructor 0x142bd21b0.
 SettingT<INISettingCollection> fWorkshopRepeatTime("fWorkshopRepeatTime:Interface", 0.25f);
-}   // namespace ns_atexit_fWorkshopRepeatTime
 
 // @f4 0x142bd21f0
 namespace ns_atexit_fWorkshopRotateSpeed {

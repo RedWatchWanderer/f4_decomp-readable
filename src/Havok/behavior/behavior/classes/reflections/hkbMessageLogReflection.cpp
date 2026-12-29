@@ -8,14 +8,11 @@
 #include "havok_base.h"
 
 // @f4 0x141de9880
-namespace ns_finishLoadedObjecthkbMessageLog {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbMessageLog() {
 }
-}   // namespace ns_finishLoadedObjecthkbMessageLog
 
 // @f4 0x141de9890
-namespace ns_cleanupLoadedObjecthkbMessageLog {
 void hkbMessageLog_dtor();
 
 void cleanupLoadedObjecthkbMessageLog(void)
@@ -23,7 +20,6 @@ void cleanupLoadedObjecthkbMessageLog(void)
     hkbMessageLog_dtor();
     return;
 }
-}   // namespace ns_cleanupLoadedObjecthkbMessageLog
 
 // @f4 0x141de98a0
 namespace ns_hkbMessageLog_ctor_hkFinishLoadedObjectFlag {
@@ -110,7 +106,6 @@ void* target(void* self, uint32_t flags) {
 }   // namespace ns_hkbMessageLog_scalar_deleting_dtor
 
 // @f4 0x142b018f0
-namespace ns_init_hkbMessageLogClass {
 extern unsigned char hkbMessageLog_Members[];
 extern unsigned char hkbMessageLogClass[];
 
@@ -120,4 +115,3 @@ void init_hkbMessageLogClass()
 {
     hkClass_ctor(hkbMessageLogClass, "hkbMessageLog", 0, 16, 0, 0, 0, 0, hkbMessageLog_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbMessageLogClass

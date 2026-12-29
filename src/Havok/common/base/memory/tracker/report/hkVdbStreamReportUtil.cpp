@@ -3,7 +3,6 @@
 #include "havok_base.h"
 
 // @f4 0x141a9d920
-namespace ns_writeModuleInfo {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 
 void writeModuleInfo(uint64_t argument1,uint64_t argument2)
@@ -15,7 +14,6 @@ void writeModuleInfo(uint64_t argument1,uint64_t argument2)
   hkOstream_operator_shl_char_2((uint64_t)(value1), (uint64_t)("\'\'\' )\n"));
   return;
 }
-}   // namespace ns_writeModuleInfo
 
 // @f4 0x141a9d960
 namespace ns_writeStackTrace {
@@ -104,7 +102,6 @@ void _writeMemorySystemStats(const hkTrackerScanSnapshot* scanSnapshot, hkOstrea
 }   // namespace ns_writeMemorySystemStats
 
 // @f4 0x141a9db40
-namespace ns_hkPointerMap_dtor_hkTrackerScanSnapshot_Block_int {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -114,10 +111,8 @@ void hkPointerMap_dtor_hkTrackerScanSnapshot_Block_int(void* apArg1)
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_dtor_hkTrackerScanSnapshot_Block_int
 
 // @f4 0x141a9db70
-namespace ns_hkPointerMap_hkTrackerTypeTreeNode_int_hkContainerHeapAllocator_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -127,7 +122,6 @@ void hkPointerMap_hkTrackerTypeTreeNode_int_hkContainerHeapAllocator_dtor(void* 
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_hkTrackerTypeTreeNode_int_hkContainerHeapAllocator_dtor
 
 // @f4 0x141a9dbf0
 namespace ns_hkPointerMap_hkTrackerTypeTreeNode_int_hkContainerHeapAllocator_get {

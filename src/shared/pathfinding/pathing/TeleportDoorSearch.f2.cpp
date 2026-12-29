@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14077d800
-namespace ns_AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstructNodeHelper {
 unsigned char BSTBTreePolicy_GetAtImpl_ParentSpaceNode(__int64, __int64, __int64);
 __int64 BSTObjectArena_Reserve_ParentSpaceNode(__int64);
 void BSTBTreePolicy_SetAtImpl_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch_2(__int64, __int64, __int64);
@@ -67,7 +66,6 @@ int AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstruc
     done:
     return result;
 }
-}   // namespace ns_AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstructNodeHelper
 
 // @f4 0x14077f100
 namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_BuildPathStep {

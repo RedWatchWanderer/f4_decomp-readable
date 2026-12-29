@@ -21,7 +21,6 @@ BSCompanionIListener::~BSCompanionIListener()
 }   // namespace ns_BSCompanionIListener_dtor
 
 // @f4 0x141b09ba0
-namespace ns_BSCompanionIListener_Create {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -39,7 +38,6 @@ void BSCompanionIListener_Create()
         BSCompanionDirectListener_ctor(result);
     }
 }
-}   // namespace ns_BSCompanionIListener_Create
 
 // @f4 0x141b09bf0
 namespace ns_BSCompanionIListener_scalar_deleting_dtor {

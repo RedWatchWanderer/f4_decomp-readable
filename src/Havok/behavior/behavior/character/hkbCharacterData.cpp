@@ -175,7 +175,6 @@ void* hkbCharacterControllerSetup_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 }   // namespace ns_hkbCharacterControllerSetup_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x14198de30
-namespace ns_hkbCharacterControllerSetup_ctor_hkbCharacterData {
 extern void hkStringPtr_ctor(uint64_t);
 
 uint32_t * hkbCharacterControllerSetup_ctor_hkbCharacterData(uint32_t *self)
@@ -189,7 +188,6 @@ uint32_t * hkbCharacterControllerSetup_ctor_hkbCharacterData(uint32_t *self)
   *(uint64_t *)(self + 8) = 0;
   return self;
 }
-}   // namespace ns_hkbCharacterControllerSetup_ctor_hkbCharacterData
 
 // @f4 0x14198de70
 namespace ns_hkbRigidBodySetup_ctor_hkFinishLoadedObjectFlag {
@@ -211,7 +209,6 @@ void* hkbRigidBodySetup_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 }   // namespace ns_hkbRigidBodySetup_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x14198de90
-namespace ns_hkbRigidBodySetup_ctor_hkbCharacterData {
 extern void hkStringPtr_ctor(uint64_t);
 
 uint32_t * hkbRigidBodySetup_ctor_hkbCharacterData(uint32_t *self)
@@ -224,7 +221,6 @@ uint32_t * hkbRigidBodySetup_ctor_hkbCharacterData(uint32_t *self)
   *(uint8_t *)(self + 6) = 0;
   return self;
 }
-}   // namespace ns_hkbRigidBodySetup_ctor_hkbCharacterData
 
 // @f4 0x14198dee0
 namespace ns_hkbShapeSetup_ctor_hkFinishLoadedObjectFlag {
@@ -509,7 +505,6 @@ hkRefPtr::~hkRefPtr() {
 }   // namespace ns_hkRefPtr_hkbVariableValueSet_dtor
 
 // @f4 0x14198e220
-namespace ns_hkbCharacterData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -523,7 +518,6 @@ void hkbCharacterData_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbCharacterData_operator_delete
 
 // @f4 0x14198e290
 namespace ns_hkRefPtr_hkbCharacterStringData_operator_assign {

@@ -689,7 +689,6 @@ bool BSPathSmootherPOVSearch::CheckSegmentAgainstAvoidNodes(const BSPathSmoother
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1424d0a60
-namespace ns_AngleArcStartSort {
 // The quadrant a direction points into, counted counter-clockwise from the positive x axis.
 inline int GetQuadrant(const NiPoint2& direction)
 {
@@ -745,7 +744,6 @@ int CompareDirectionsByAngle(const NiPoint2& left, const NiPoint2& right)
         result = -1;
     return result;
 }
-}   // namespace ns_AngleArcStartSort
 
 // @f4 0x1424d4c30
 namespace ns_AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_BuildPathStep {

@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x141c02630
-namespace ns_NiSphere_operator_eq {
 extern "C" bool NiSphere_operator_eq(const float* self, const float* other)
 {
     if (self[0] == other[0] &&
@@ -15,7 +14,6 @@ extern "C" bool NiSphere_operator_eq(const float* self, const float* other)
     }
     return false;
 }
-}   // namespace ns_NiSphere_operator_eq
 
 // @f4 0x141c02670
 namespace ns_NiSphere_operator_ne {

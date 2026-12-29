@@ -2204,11 +2204,9 @@ SettingT<GameSettingCollection> iSpeechChallengeDifficultyAverage("iSpeechChalle
 }   // namespace ns_init_iSpeechChallengeDifficultyAverage
 
 // @f4 0x1429d8b50
-namespace ns_init_iSpeechChallengeDifficultyEasy {
 // src: PC_PDB_2019 0x1429d8b50: iSpeechChallengeDifficultyEasy. One definition, two functions: its dynamic initializer 0x1429d8b50 and its atexit
 // destructor 0x142b6fe40.
 SettingT<GameSettingCollection> iSpeechChallengeDifficultyEasy("iSpeechChallengeDifficultyEasy", 25);
-}   // namespace ns_init_iSpeechChallengeDifficultyEasy
 
 // @f4 0x1429d8bb0
 namespace ns_init_iSpeechChallengeDifficultyHard {
@@ -2218,11 +2216,9 @@ SettingT<GameSettingCollection> iSpeechChallengeDifficultyHard("iSpeechChallenge
 }   // namespace ns_init_iSpeechChallengeDifficultyHard
 
 // @f4 0x1429d8c10
-namespace ns_init_iSpeechChallengeDifficultyVeryEasy {
 // src: PC_PDB_2019 0x1429d8c10: iSpeechChallengeDifficultyVeryEasy. One definition, two functions: its dynamic initializer 0x1429d8c10 and its atexit
 // destructor 0x142b6fec0.
 SettingT<GameSettingCollection> iSpeechChallengeDifficultyVeryEasy("iSpeechChallengeDifficultyVeryEasy", 0);
-}   // namespace ns_init_iSpeechChallengeDifficultyVeryEasy
 
 // @f4 0x1429d8c70
 namespace ns_init_iSpeechChallengeDifficultyVeryHard {
@@ -2232,11 +2228,9 @@ SettingT<GameSettingCollection> iSpeechChallengeDifficultyVeryHard("iSpeechChall
 }   // namespace ns_init_iSpeechChallengeDifficultyVeryHard
 
 // @f4 0x1429d8cd0
-namespace ns_init_sDefaultPlayerAddressDisplayFemale {
 // src: PC_PDB_2019 0x1429d8cd0: sDefaultPlayerAddressDisplayFemale. One definition, two functions: its dynamic initializer 0x1429d8cd0 and its atexit
 // destructor 0x142b6ff40.
 SettingT<GameSettingCollection> sDefaultPlayerAddressDisplayFemale("sDefaultPlayerAddressDisplayFemale", "Madam");
-}   // namespace ns_init_sDefaultPlayerAddressDisplayFemale
 
 // @f4 0x1429d8d30
 namespace ns_init_sDefaultPlayerAddressDisplayMale {
@@ -2246,11 +2240,9 @@ SettingT<GameSettingCollection> sDefaultPlayerAddressDisplayMale("sDefaultPlayer
 }   // namespace ns_init_sDefaultPlayerAddressDisplayMale
 
 // @f4 0x1429d8d90
-namespace ns_init_sDefaultPlayerAddressFileFemale {
 // src: PC_PDB_2019 0x1429d8d90: sDefaultPlayerAddressFileFemale. One definition, two functions: its dynamic initializer 0x1429d8d90 and its atexit
 // destructor 0x142b6ffc0.
 SettingT<GameSettingCollection> sDefaultPlayerAddressFileFemale("sDefaultPlayerAddressFileFemale", "Madam");
-}   // namespace ns_init_sDefaultPlayerAddressFileFemale
 
 // @f4 0x1429d8df0
 namespace ns_init_sDefaultPlayerAddressFileMale {
@@ -2260,11 +2252,9 @@ SettingT<GameSettingCollection> sDefaultPlayerAddressFileMale("sDefaultPlayerAdd
 }   // namespace ns_init_sDefaultPlayerAddressFileMale
 
 // @f4 0x142b6fe00
-namespace ns_atexit_iSpeechChallengeDifficultyAverage {
 // src: PC_PDB_2019 0x1429d8af0: iSpeechChallengeDifficultyAverage. One definition, two functions: its dynamic initializer 0x1429d8af0 and its atexit
 // destructor 0x142b6fe00.
 SettingT<GameSettingCollection> iSpeechChallengeDifficultyAverage("iSpeechChallengeDifficultyAverage", 50);
-}   // namespace ns_atexit_iSpeechChallengeDifficultyAverage
 
 // @f4 0x142b6fe40
 namespace ns_atexit_iSpeechChallengeDifficultyEasy {
@@ -2274,11 +2264,9 @@ SettingT<GameSettingCollection> iSpeechChallengeDifficultyEasy("iSpeechChallenge
 }   // namespace ns_atexit_iSpeechChallengeDifficultyEasy
 
 // @f4 0x142b6fe80
-namespace ns_atexit_iSpeechChallengeDifficultyHard {
 // src: PC_PDB_2019 0x1429d8bb0: iSpeechChallengeDifficultyHard. One definition, two functions: its dynamic initializer 0x1429d8bb0 and its atexit
 // destructor 0x142b6fe80.
 SettingT<GameSettingCollection> iSpeechChallengeDifficultyHard("iSpeechChallengeDifficultyHard", 75);
-}   // namespace ns_atexit_iSpeechChallengeDifficultyHard
 
 // @f4 0x142b6fec0
 namespace ns_atexit_iSpeechChallengeDifficultyVeryEasy {
@@ -2288,11 +2276,9 @@ SettingT<GameSettingCollection> iSpeechChallengeDifficultyVeryEasy("iSpeechChall
 }   // namespace ns_atexit_iSpeechChallengeDifficultyVeryEasy
 
 // @f4 0x142b6ff00
-namespace ns_atexit_iSpeechChallengeDifficultyVeryHard {
 // src: PC_PDB_2019 0x1429d8c70: iSpeechChallengeDifficultyVeryHard. One definition, two functions: its dynamic initializer 0x1429d8c70 and its atexit
 // destructor 0x142b6ff00.
 SettingT<GameSettingCollection> iSpeechChallengeDifficultyVeryHard("iSpeechChallengeDifficultyVeryHard", 100);
-}   // namespace ns_atexit_iSpeechChallengeDifficultyVeryHard
 
 // @f4 0x142b6ff40
 namespace ns_atexit_sDefaultPlayerAddressDisplayFemale {
@@ -2302,11 +2288,9 @@ SettingT<GameSettingCollection> sDefaultPlayerAddressDisplayFemale("sDefaultPlay
 }   // namespace ns_atexit_sDefaultPlayerAddressDisplayFemale
 
 // @f4 0x142b6ff80
-namespace ns_atexit_sDefaultPlayerAddressDisplayMale {
 // src: PC_PDB_2019 0x1429d8d30: sDefaultPlayerAddressDisplayMale. One definition, two functions: its dynamic initializer 0x1429d8d30 and its atexit
 // destructor 0x142b6ff80.
 SettingT<GameSettingCollection> sDefaultPlayerAddressDisplayMale("sDefaultPlayerAddressDisplayMale", "Sir");
-}   // namespace ns_atexit_sDefaultPlayerAddressDisplayMale
 
 // @f4 0x142b6ffc0
 namespace ns_atexit_sDefaultPlayerAddressFileFemale {
@@ -2316,11 +2300,9 @@ SettingT<GameSettingCollection> sDefaultPlayerAddressFileFemale("sDefaultPlayerA
 }   // namespace ns_atexit_sDefaultPlayerAddressFileFemale
 
 // @f4 0x142b70000
-namespace ns_atexit_sDefaultPlayerAddressFileMale {
 // src: PC_PDB_2019 0x1429d8df0: sDefaultPlayerAddressFileMale. One definition, two functions: its dynamic initializer 0x1429d8df0 and its atexit
 // destructor 0x142b70000.
 SettingT<GameSettingCollection> sDefaultPlayerAddressFileMale("sDefaultPlayerAddressFileMale", "Sir");
-}   // namespace ns_atexit_sDefaultPlayerAddressFileMale
 
 // @f4 0x142b70070
 namespace ns_atexit_sTopicInfoFactory {

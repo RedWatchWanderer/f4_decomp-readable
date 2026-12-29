@@ -10,7 +10,6 @@
 #include "fields/hkcdPlanarGeometryPolygonCollection.h"
 
 // @f4 0x141f2a7e0
-namespace ns_hkcdPlanarGeometryPolygonCollection_ctor {
 extern uint8_t hkcdPlanarGeometryPolygonCollection_vftable[];
 extern void hkcdPlanarGeometryPrimitives_Collection_28_clear(void);
 
@@ -24,10 +23,8 @@ uint64_t * hkcdPlanarGeometryPolygonCollection_ctor(uint64_t *self)
   hkcdPlanarGeometryPrimitives_Collection_28_clear();
   return self;
 }
-}   // namespace ns_hkcdPlanarGeometryPolygonCollection_ctor
 
 // @f4 0x141f2a820
-namespace ns_hkcdPlanarGeometryPolygonCollection_ctor_2 {
 extern uint8_t hkcdPlanarGeometryPolygonCollection_vftable[];
 extern void hkcdPlanarGeometryPrimitives_Collection_28_copy(void);
 
@@ -41,7 +38,6 @@ uint64_t * hkcdPlanarGeometryPolygonCollection_ctor_2(uint64_t *self)
   hkcdPlanarGeometryPrimitives_Collection_28_copy();
   return self;
 }
-}   // namespace ns_hkcdPlanarGeometryPolygonCollection_ctor_2
 
 // @f4 0x141f2a860
 namespace ns_hkcdPlanarGeometryPolygonCollection_ctor_hkFinishLoadedObjectFlag {
@@ -103,7 +99,6 @@ void hkcdPlanarGeometryPolygonCollection_dtor(IntBuffer* buffer)
 }   // namespace ns_hkcdPlanarGeometryPolygonCollection_dtor
 
 // @f4 0x141f2ad30
-namespace ns_hkcdPlanarGeometryPolygonCollection_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -117,7 +112,6 @@ void hkcdPlanarGeometryPolygonCollection_operator_delete(GameObject* object, uin
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkcdPlanarGeometryPolygonCollection_operator_delete
 
 // @f4 0x141f2ad80
 namespace ns_hkcdPlanarGeometryPolygonCollection_scalar_deleting_dtor {

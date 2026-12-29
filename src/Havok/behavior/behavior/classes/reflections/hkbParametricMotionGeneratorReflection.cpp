@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x141de5c10
-namespace ns_finishLoadedObjecthkbParametricMotionGenerator {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbParametricMotionGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -15,7 +14,6 @@ void finishLoadedObjecthkbParametricMotionGenerator(void* apThis)
 	if (apThis)
 		hkbParametricMotionGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbParametricMotionGenerator
 
 // @f4 0x141de5c30
 namespace ns_cleanupLoadedObjecthkbParametricMotionGenerator {
@@ -47,7 +45,6 @@ void* getVtablehkbParametricMotionGenerator()
 }   // namespace ns_getVtablehkbParametricMotionGenerator
 
 // @f4 0x142afe2f0
-namespace ns_init_hkbParametricMotionGenerator_Members {
 extern uint64_t hkbParametricMotionGeneratorMotionSpaceTypeEnum;
 extern uint64_t hkbParametricMotionGenerator_Members_0_m_enum;
 
@@ -55,10 +52,8 @@ void init_hkbParametricMotionGenerator_Members()
 {
     hkbParametricMotionGenerator_Members_0_m_enum = hkbParametricMotionGeneratorMotionSpaceTypeEnum;
 }
-}   // namespace ns_init_hkbParametricMotionGenerator_Members
 
 // @f4 0x142afe300
-namespace ns_init_hkbParametricMotionGeneratorClass {
 extern unsigned char hkbParametricMotionGenerator_Default[];
 extern unsigned char hkbParametricMotionGeneratorEnums[];
 extern unsigned char hkbParametricMotionGenerator_Members[];
@@ -71,7 +66,6 @@ void init_hkbParametricMotionGeneratorClass()
 {
     hkClass_ctor(hkbParametricMotionGeneratorClass, "hkbParametricMotionGenerator", hkbProceduralBlenderGeneratorClass, 240, 0, 0, hkbParametricMotionGeneratorEnums, 1, hkbParametricMotionGenerator_Members, 7, hkbParametricMotionGenerator_Default, 0, 0, 2);
 }
-}   // namespace ns_init_hkbParametricMotionGeneratorClass
 
 // @f4 0x142afe380
 namespace ns_init_hkbParametricMotionGeneratorTypeInfo {

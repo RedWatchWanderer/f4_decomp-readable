@@ -5,7 +5,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x140f02c80
-namespace ns_Procedure_GetProcedureCount {
 extern const int8_t ProcedureCount[]; // a per-kind table (52 entries)
 
 // Reasoned: the table entry for a kind, or -1 out of range.
@@ -15,4 +14,3 @@ int32_t Procedure_GetProcedureCount(int32_t kind)
         return ProcedureCount[kind];
     return -1;
 }
-}   // namespace ns_Procedure_GetProcedureCount

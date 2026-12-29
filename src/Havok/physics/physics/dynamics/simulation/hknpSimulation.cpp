@@ -38,8 +38,6 @@ void hknpSimulation::checkConsistencyOfCacheStream(hknpWorld* world, int checkFl
 }   // namespace ns_hknpSimulation_checkConsistencyOfCacheGrids
 
 // @f4 0x1418f9620
-namespace ns_hknpSimulation_checkConsistencyOfCacheStream {
 void hknpSimulation_checkConsistencyOfCacheStream()
 {
 }
-}   // namespace ns_hknpSimulation_checkConsistencyOfCacheStream

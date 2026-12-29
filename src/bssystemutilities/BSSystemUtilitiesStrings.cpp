@@ -173,7 +173,6 @@ void* BSSystemUtilitiesStrings::BSSystemUtilitiesStrings_scalar_deleting_dtor(un
 }   // namespace ns_BSSystemUtilitiesStrings_scalar_deleting_dtor
 
 // @f4 0x142c0be40
-namespace ns_atexit_BSSystemUtilitiesStrings_QInstance_ststringsUtility {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char BSSystemUtilitiesStrings_vftable;
@@ -183,4 +182,3 @@ void atexit_BSSystemUtilitiesStrings_QInstance_ststringsUtility()
 {
     ststringsUtility = &BSSystemUtilitiesStrings_vftable;
 }
-}   // namespace ns_atexit_BSSystemUtilitiesStrings_QInstance_ststringsUtility

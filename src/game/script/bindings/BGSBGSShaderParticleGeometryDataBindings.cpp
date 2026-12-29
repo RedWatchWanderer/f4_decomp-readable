@@ -208,7 +208,6 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSShaderParticleGeometryData
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSShaderParticleGeometryData
 
 // @f4 0x1413b76e0
-namespace ns_BSScript_TypeTraits_BGSShaderParticleGeometryData_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
 extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
@@ -241,7 +240,6 @@ void* BSScript_TypeTraits_BGSShaderParticleGeometryData_ExtractFromVariable(cons
     }
     return result;
 }
-}   // namespace ns_BSScript_TypeTraits_BGSShaderParticleGeometryData_ExtractFromVariable
 
 // @f4 0x1413b77a0
 namespace ns_BSScript_NativeFunction1_HasStub_BGSShaderParticleGeometryData {
@@ -441,7 +439,6 @@ void init_BSScript_Constants_sSelfVarNameC_BGSBGSShaderParticleGeometryDataBindi
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSShaderParticleGeometryDataBindings
 
 // @f4 0x142ad8010
-namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSShaderParticleGeometryDataBindings {
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSBGSShaderParticleGeometryDataBindings;
 
@@ -454,7 +451,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSShaderParticleGeometryDataBind
     BSFixedString_ctor_char(&sStateVarNameC_BGSBGSShaderParticleGeometryDataBindings, "::State");
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSShaderParticleGeometryDataBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSShaderParticleGeometryDataBindings
 
 // @f4 0x142ad8040
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSShaderParticleGeometryDataBindings {
@@ -492,14 +488,12 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSShaderParticleGeometryData
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSShaderParticleGeometryDataBindings
 
 // @f4 0x142bf90b0
-namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSShaderParticleGeometryDataBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sSelfVarNameC_BGSBGSShaderParticleGeometryDataBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSShaderParticleGeometryDataBindings() { BSFixedString_dtor(&sSelfVarNameC_BGSBGSShaderParticleGeometryDataBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSShaderParticleGeometryDataBindings
 
 // @f4 0x142bf90c0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSShaderParticleGeometryDataBindings {

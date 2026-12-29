@@ -1586,7 +1586,6 @@ bool BuildABot::CanModBePlacedAtIdx(const BGSMod::Attachment::Mod& arMod, unsign
 }   // namespace ns_BuildABot_CanModBePlacedAtIdx
 
 // @f4 0x1409e9620
-namespace ns_BuildABot_lambda_f618be34_operator_call {
 uint64_t BGSKeyword_GetTypedKeywordByIndex(uint32_t, uint32_t);
 uint64_t BGSConstructibleObject_FindRecipe(uint64_t);
 uint64_t BuildABot_CanModBePlacedAtIdx(uint64_t, uint32_t);
@@ -1621,7 +1620,6 @@ uint32_t BuildABot_lambda_f618be34_operator_call(uint64_t self, uint64_t apForm)
     BSTArray_Add_BGSMod((value9 + 0x20), apForm);
     return 1;
 }
-}   // namespace ns_BuildABot_lambda_f618be34_operator_call
 
 // @f4 0x1409e9710
 namespace ns_BuildABot_lambda_50dbdd85_operator_call {
@@ -4862,7 +4860,6 @@ bool BuildABot_lambda_a2667641_operator_call(Holder* self, void* context)
 }   // namespace ns_BuildABot_lambda_a2667641_operator_call
 
 // @f4 0x1409edc80
-namespace ns_BuildABot_lambda_d208a4e3_operator_call {
 class RegistryItem;
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
@@ -4879,7 +4876,6 @@ bool BuildABot_lambda_d208a4e3_operator_call(const RegistryKey* key, RegistryIte
     }
     return false;
 }
-}   // namespace ns_BuildABot_lambda_d208a4e3_operator_call
 
 // @f4 0x1409edd00
 namespace ns_BuildABot_lambda_2fc8691b_operator_call {
@@ -5272,7 +5268,6 @@ int32_t EntryVisitor::BuildABot_lambda_878728b6_operator_call(const Entry* entry
 }   // namespace ns_BuildABot_lambda_878728b6_operator_call
 
 // @f4 0x1409ee4b0
-namespace ns_BuildABot_lambda_ad5a55a4_operator_call {
 __int64 BGSObjectInstanceExtra_GetModFromID(int);
 
 int BuildABot_lambda_ad5a55a4_operator_call(__int64 self, __int64 arData)
@@ -5343,7 +5338,6 @@ int BuildABot_lambda_ad5a55a4_operator_call(__int64 self, __int64 arData)
     exit_p2:
     return ret_p2;
 }
-}   // namespace ns_BuildABot_lambda_ad5a55a4_operator_call
 
 // @f4 0x1409ee570
 namespace ns_BSTArray_BGSMod_Attachment_Mod_BSTArrayHeapAllocator_Add_std_nullptr_t {
@@ -8744,7 +8738,6 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_471fe2f1(ValueOwner* owner, Passed
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_471fe2f1
 
 // @f4 0x1409f09f0
-namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_5f958e03 {
 class ValueOwner;
 class PassedValue;
 
@@ -8756,7 +8749,6 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_5f958e03(ValueOwner* owner, Passed
     PassedValue* copy = value;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_878728b6(owner, &copy);
 }
-}   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_5f958e03
 
 // @f4 0x1409f0a10
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_6ab004c5 {
@@ -10408,7 +10400,6 @@ void BSTTupleBGSMod_Attachment_ModUcharArray::BSTArray_dtor_BuildABot()
 }   // namespace ns_BSTArray_dtor_BuildABot
 
 // @f4 0x1409f2740
-namespace ns_BSTObjectArena_dtor_BSConnectPoint {
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
 
@@ -10453,7 +10444,6 @@ void BSTObjectArena_dtor_BSConnectPoint(ObjectArena* arena)
     }
     BSTObjectArenaScrapAllocBase_dtor(arena);
 }
-}   // namespace ns_BSTObjectArena_dtor_BSConnectPoint
 
 // @f4 0x1409f2860
 namespace ns_BSTObjectArena_dtor_Mod {
@@ -11633,7 +11623,6 @@ uint32_t BSTArray_AddUninitialized_BuildABot(HeapArray10* array)
 }   // namespace ns_BSTArray_AddUninitialized_BuildABot
 
 // @f4 0x1409f3e70
-namespace ns_BSTScatterTableHeapAllocator_Allocate_uchar_BSTScatterTableDefaultKVStorage {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -11651,7 +11640,6 @@ void* BSTScatterTableHeapAllocator_Allocate_uchar_BSTScatterTableDefaultKVStorag
     const size_t elementSize = 16;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_uchar_BSTScatterTableDefaultKVStorage
 
 // @f4 0x1409f3ec0
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSKeyword_BuildABot {
@@ -12640,12 +12628,10 @@ void BSTScatterTableHeapAllocator_Deallocate_NiPointer_BSGeometry(void*, void* b
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiPointer_BSGeometry
 
 // @f4 0x1409f4ca0
-namespace ns_BSTArray_DestructItems_BGSMod {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BGSMod()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_BGSMod
 
 // @f4 0x1409f4cb0
 namespace ns_BSTObjectArena_End_BSConnectPoint {
@@ -13901,7 +13887,6 @@ void* UserEvents_QLTrigger()
 }   // namespace ns_UserEvents_QLTrigger
 
 // @f4 0x1409f5c70
-namespace ns_UserEvents_QRTrigger {
 extern int UserEvents_QRTrigger_local_static_guard;
 extern unsigned char UserEvents_QRTrigger_RTriggerStr[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -13918,7 +13903,6 @@ void* UserEvents_QRTrigger()
     }
     return UserEvents_QRTrigger_RTriggerStr;
 }
-}   // namespace ns_UserEvents_QRTrigger
 
 // @f4 0x1409f5ce0
 namespace ns_UserEvents_QRotateLeft {
@@ -14799,7 +14783,6 @@ void Array::BSTArray_SetAllocSize_BGSMod(uint32_t count)
 }   // namespace ns_BSTArray_SetAllocSize_BGSMod
 
 // @f4 0x1409f69c0
-namespace ns_BSTScatterTableKernel_SetAt_uchar_BSTScatterTableHeapAllocator {
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
@@ -14850,7 +14833,6 @@ bool BSTScatterTableKernel_SetAt_uchar_BSTScatterTableHeapAllocator(SetTable* ta
     }
     return false;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_uchar_BSTScatterTableHeapAllocator
 
 // @f4 0x1409f6b50
 namespace ns_BSTScatterTableKernel_SetAt_BuildABot_2 {
@@ -15446,7 +15428,6 @@ void init_BuildABot_CodsworthReplacementA()
 }   // namespace ns_init_BuildABot_CodsworthReplacementA
 
 // @f4 0x142a758b0
-namespace ns_init_BuildABot_CurieReplacementA {
 extern unsigned char BuildABot_CurieReplacementA[];
 extern unsigned char BuildABot_CurieReplacementA_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -15460,7 +15441,6 @@ void init_BuildABot_CurieReplacementA()
     BSTArrayBase_ctor(BuildABot_CurieReplacementA_iSize);
     atexit_atonexit(atexit_BuildABot_CurieReplacementA);
 }
-}   // namespace ns_init_BuildABot_CurieReplacementA
 
 // @f4 0x142a758e0
 namespace ns_init_DEG_15_BuildABot {
@@ -15584,7 +15564,6 @@ void init_BuildABot_ModExclusionA()
 }   // namespace ns_init_BuildABot_ModExclusionA
 
 // @f4 0x142a75a10
-namespace ns_init_BuildABot_ModFormToRaceFormMap {
 void atexit_atonexit(void* object);
 extern char atexit_BuildABot_ModFormToRaceFormMap;
 
@@ -15592,7 +15571,6 @@ void init_BuildABot_ModFormToRaceFormMap()
 {
     atexit_atonexit(&atexit_BuildABot_ModFormToRaceFormMap);
 }
-}   // namespace ns_init_BuildABot_ModFormToRaceFormMap
 
 // @f4 0x142a75a20
 namespace ns_init_BuildABot_SelectionDirectionalExcludedMods {
@@ -15673,7 +15651,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BuildABot()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BuildABot
 
 // @f4 0x142a75b50
-namespace ns_init_BuildABot_hBuildRobot {
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern int BuildABot_hBuildRobot;
 
@@ -15681,7 +15658,6 @@ void init_BuildABot_hBuildRobot()
 {
 	BuildABot_hBuildRobot = BSUntypedPointerHandle_21_5_hNull;
 }
-}   // namespace ns_init_BuildABot_hBuildRobot
 
 // @f4 0x142a75b60
 namespace ns_init_BuildABot_inputHandler {
@@ -15777,14 +15753,12 @@ void atexit_BuildABot_AnimLoadFormBuffer() { BGSLoadGameBuffer_dtor(&BuildABot_A
 }   // namespace ns_atexit_BuildABot_AnimLoadFormBuffer
 
 // @f4 0x142bc6e80
-namespace ns_atexit_BuildABot_AssignedModToIndexMap {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BuildABot_AssignedModToIndexMap_at_8;
 void BSTScatterTableBase_dtor_uint_uchar(void *object);
 
 void atexit_BuildABot_AssignedModToIndexMap() { BSTScatterTableBase_dtor_uint_uchar(&BuildABot_AssignedModToIndexMap_at_8); }
-}   // namespace ns_atexit_BuildABot_AssignedModToIndexMap
 
 // @f4 0x142bc6e90
 namespace ns_atexit_BuildABot_CodsworthReplacementA {
@@ -15977,14 +15951,12 @@ void atexit_UserEvents_QRTrigger_RTriggerStr() { BSFixedString_dtor(&UserEvents_
 }   // namespace ns_atexit_UserEvents_QRTrigger_RTriggerStr
 
 // @f4 0x142bc70d0
-namespace ns_atexit_UserEvents_QRotateLeft_RotateLeftStr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char UserEvents_QRotateLeft_RotateLeftStr;
 void BSFixedString_dtor(void *object);
 
 void atexit_UserEvents_QRotateLeft_RotateLeftStr() { BSFixedString_dtor(&UserEvents_QRotateLeft_RotateLeftStr); }
-}   // namespace ns_atexit_UserEvents_QRotateLeft_RotateLeftStr
 
 // @f4 0x142bc70e0
 namespace ns_atexit_UserEvents_QRotateRight_RotateRightStr {

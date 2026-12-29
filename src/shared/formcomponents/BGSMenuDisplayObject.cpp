@@ -214,7 +214,6 @@ bool BGSMenuDisplayObject_lambda_919e7761_operator_call(const uint32_t& key, voi
 }   // namespace ns_BGSMenuDisplayObject_lambda_919e7761_operator_call
 
 // @f4 0x140142360
-namespace ns_BGSMenuDisplayObject_lambda_3864a182_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
@@ -227,7 +226,6 @@ bool BGSMenuDisplayObject_lambda_3864a182_operator_call(const uint32_t& key, voi
     }
     return false;
 }
-}   // namespace ns_BGSMenuDisplayObject_lambda_3864a182_operator_call
 
 // @f4 0x1401423f0
 namespace ns_BGSMenuDisplayObject_lambda_6ab2d663_operator_call {
@@ -278,7 +276,6 @@ bool BGSMenuDisplayObject_lambda_17c98b57_operator_call(void* context, ManagedOb
 }   // namespace ns_BGSMenuDisplayObject_lambda_17c98b57_operator_call
 
 // @f4 0x140142490
-namespace ns_BGSMenuDisplayObject_lambda_17c98b57_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -295,7 +292,6 @@ bool BGSMenuDisplayObject_lambda_17c98b57_helper_func_cdecl(ManagedObject* const
     }
     return true;
 }
-}   // namespace ns_BGSMenuDisplayObject_lambda_17c98b57_helper_func_cdecl
 
 // @f4 0x1401424f0
 #pragma push_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
@@ -357,10 +353,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMenuDisp
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMenuDisplayObject
 
 // @f4 0x142b573a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMenuDisplayObject {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMenuDisplayObject()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMenuDisplayObject

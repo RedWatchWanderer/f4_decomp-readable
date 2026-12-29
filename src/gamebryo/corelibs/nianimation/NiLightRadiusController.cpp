@@ -55,7 +55,6 @@ void* CreateGuardedProperty(void* self, void* arg) {
 }   // namespace ns_NiLightRadiusController_CreateClone
 
 // @f4 0x141c3ce50
-namespace ns_NiLightRadiusController_LoadBinary {
 void NiFloatInterpController_LoadBinary();
 
 void NiLightRadiusController_LoadBinary(void)
@@ -63,10 +62,8 @@ void NiLightRadiusController_LoadBinary(void)
     NiFloatInterpController_LoadBinary();
     return;
 }
-}   // namespace ns_NiLightRadiusController_LoadBinary
 
 // @f4 0x141c3ce60
-namespace ns_NiLightRadiusController_LinkObject {
 void NiFloatInterpController_LinkObject();
 
 void NiLightRadiusController_LinkObject(void)
@@ -74,10 +71,8 @@ void NiLightRadiusController_LinkObject(void)
     NiFloatInterpController_LinkObject();
     return;
 }
-}   // namespace ns_NiLightRadiusController_LinkObject
 
 // @f4 0x141c3ce70
-namespace ns_NiLightRadiusController_RegisterStreamables {
 void NiFloatInterpController_RegisterStreamables();
 
 void NiLightRadiusController_RegisterStreamables(void)
@@ -85,10 +80,8 @@ void NiLightRadiusController_RegisterStreamables(void)
     NiFloatInterpController_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiLightRadiusController_RegisterStreamables
 
 // @f4 0x141c3ce80
-namespace ns_NiLightRadiusController_SaveBinary {
 void NiFloatInterpController_SaveBinary();
 
 void NiLightRadiusController_SaveBinary(void)
@@ -96,10 +89,8 @@ void NiLightRadiusController_SaveBinary(void)
     NiFloatInterpController_SaveBinary();
     return;
 }
-}   // namespace ns_NiLightRadiusController_SaveBinary
 
 // @f4 0x141c3ce90
-namespace ns_NiLightRadiusController_IsEqual {
 void NiFloatInterpController_IsEqual();
 
 void NiLightRadiusController_IsEqual(void)
@@ -107,7 +98,6 @@ void NiLightRadiusController_IsEqual(void)
     NiFloatInterpController_IsEqual();
     return;
 }
-}   // namespace ns_NiLightRadiusController_IsEqual
 
 // @f4 0x141c3cea0
 namespace ns_NiLightRadiusController_CreateObject {
@@ -247,7 +237,6 @@ void NiLightRadiusController_GetTargetFloatValue(const Object_141c3d110* object,
 }   // namespace ns_NiLightRadiusController_GetTargetFloatValue
 
 // @f4 0x141c3d130
-namespace ns_CreateNS_NiLightRadiusController_Create {
 void NiLightRadiusController_CreateObject();
 
 void CreateNS_NiLightRadiusController_Create(void)
@@ -255,7 +244,6 @@ void CreateNS_NiLightRadiusController_Create(void)
     NiLightRadiusController_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiLightRadiusController_Create
 
 // @f4 0x141c3d140
 namespace ns_NiLightRadiusController_scalar_deleting_dtor {
@@ -316,7 +304,6 @@ const NiRTTI* NiLightRadiusController::GetRTTI() const
 }   // namespace ns_NiLightRadiusController_GetRTTI
 
 // @f4 0x142af1960
-namespace ns_init_NiLightRadiusController_ms_RTTI {
 // The engine's type description; only its address is used here.
 struct NiRTTI;
 
@@ -332,4 +319,3 @@ void init_NiLightRadiusController_ms_RTTI()
 {
     NiRTTI_ctor(&NiLightRadiusController_ms_RTTI, "NiLightRadiusController", &NiFloatInterpController_ms_RTTI);
 }
-}   // namespace ns_init_NiLightRadiusController_ms_RTTI

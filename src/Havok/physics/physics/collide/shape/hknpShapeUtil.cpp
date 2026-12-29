@@ -27,7 +27,6 @@
 #include "shared/hknpShapeQueryInfo.h"
 
 // @f4 0x1417b9ed0
-namespace ns_hkMath_quadReciprocal_hknpShapeUtil {
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_hknpShapeUtil(const __m128* values)
 {
@@ -35,10 +34,8 @@ __m128 hkMath_quadReciprocal_hknpShapeUtil(const __m128* values)
     const __m128 product = _mm_mul_ps(*values, estimate);
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
-}   // namespace ns_hkMath_quadReciprocal_hknpShapeUtil
 
 // @f4 0x1417b9ef0
-namespace ns_hkMath_quadReciprocalSquareRoot_hknpShapeUtil {
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hknpShapeUtil(const Vector4* vector)
 {
@@ -47,7 +44,6 @@ __m128 hkMath_quadReciprocalSquareRoot_hknpShapeUtil(const Vector4* vector)
     const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_hknpShapeUtil
 
 // @f4 0x1417b9f20
 namespace ns_hkMath_quadFabs_hknpShapeUtil {
@@ -70,7 +66,6 @@ hkQuad hkMath::quadFabs(const hkQuad& q)
 }   // namespace ns_hkMath_quadFabs_hknpShapeUtil
 
 // @f4 0x1417b9f40
-namespace ns_hkMath_equal {
 extern const __m128 xmm_3727c5ac3727c5ac3727c5ac3727c5ac;
 
 bool hkMath_equal(float x, float y)
@@ -79,7 +74,6 @@ bool hkMath_equal(float x, float y)
     d = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(d), 1), 1));
     return _mm_ucomile_ss(d, xmm_3727c5ac3727c5ac3727c5ac3727c5ac) != 0;
 }
-}   // namespace ns_hkMath_equal
 
 // @f4 0x1417b9f80
 #pragma push_macro("g_vectorfConstants")
@@ -216,14 +210,12 @@ hkResult hknpShapeUtil::buildSphereMassProperties(const hknpShape::MassConfig& m
 }   // namespace ns_hknpShapeUtil_buildSphereMassProperties
 
 // @f4 0x1417badf0
-namespace ns_hknpShapeUtil_buildShapeDisplayGeometries {
 void buildShapeDisplayGeometriesRecursive(void* a, void* b, void* c, void* d, uint8_t flag, void* extra);
 
 void hknpShapeUtil_buildShapeDisplayGeometries(void* a, void* b, void* c, void* d, void* extra)
 {
     buildShapeDisplayGeometriesRecursive(a, b, c, d, 0, extra);
 }
-}   // namespace ns_hknpShapeUtil_buildShapeDisplayGeometries
 
 // @f4 0x1417bb470
 #pragma push_macro("g_vectorfConstants")
@@ -1202,7 +1194,6 @@ void hknpClosestPointFuncs_compoundVsShape_hknpShapeUtil(hknpCollisionQueryConte
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_hknpShapeUtil
 
 // @f4 0x1417bd0f0
-namespace ns_hknpClosestPointFuncs_compoundVsCompound_hknpShapeUtil {
 void hknpClosestPointFuncs_getClosestPointsFlipped_hknpShapeUtil(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_hknpShapeUtil(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -1213,7 +1204,6 @@ void hknpClosestPointFuncs_compoundVsCompound_hknpShapeUtil(void* object, Dispat
     else
         hknpClosestPointFuncs_compoundVsShape_hknpShapeUtil(object, source, count, context, value, index, flags, mode, data);
 }
-}   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_hknpShapeUtil
 
 // @f4 0x1417bd160
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

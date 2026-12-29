@@ -245,7 +245,6 @@ void hclCharacterUtils_transferMotion_hclClothInstance(Holder* holder, void* fir
 }   // namespace ns_hclCharacterUtils_transferMotion_hclClothInstance
 
 // @f4 0x141dde2f0
-namespace ns_hclCharacterUtils_transferMotion_hclSimClothInstance_float {
 extern void hclCharacterUtils_calculateWorldDelta(void*, void*, float, float, void*);
 extern void hclCharacterUtils_transferMotion_hclSimClothInstance(void*, void*);
 
@@ -256,7 +255,6 @@ void hclCharacterUtils_transferMotion_hclSimClothInstance_float(void* simClothIn
     hclCharacterUtils_calculateWorldDelta(previousLocation, newLocation, f4, f5, local);
     hclCharacterUtils_transferMotion_hclSimClothInstance(simClothInstance, local);
 }
-}   // namespace ns_hclCharacterUtils_transferMotion_hclSimClothInstance_float
 
 // @f4 0x141dde340
 namespace ns_hclCharacterUtils_transferMotionPrevBufferOnly {

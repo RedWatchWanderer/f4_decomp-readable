@@ -443,12 +443,10 @@ void Umbra_KDTraverseStack_unsigned_int_init(TreeTraversal* traversal, const Tre
 }   // namespace ns_Umbra_KDTraverseStack_unsigned_int_init
 
 // @f4 0x142904c50
-namespace ns_Umbra_KDTraverseStack_unsigned_int_isEmpty {
 bool Umbra_KDTraverseStack_unsigned_int_isEmpty(const void* self)
 {
     return *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(self) + 0x30) == 0xffffffffu;
 }
-}   // namespace ns_Umbra_KDTraverseStack_unsigned_int_isEmpty
 
 // @f4 0x142905830
 namespace ns_Umbra_KDTraverseStack_unsigned_int_traverse {

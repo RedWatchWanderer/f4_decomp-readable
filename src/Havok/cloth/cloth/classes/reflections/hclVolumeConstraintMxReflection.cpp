@@ -37,12 +37,10 @@ void cleanupLoadedObjecthclVolumeConstraintMxApplyBatchData()
 }   // namespace ns_cleanupLoadedObjecthclVolumeConstraintMxApplyBatchData
 
 // @f4 0x141e05100
-namespace ns_cleanupLoadedObjecthclVolumeConstraintMxApplySingleData {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclVolumeConstraintMxApplySingleData()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclVolumeConstraintMxApplySingleData
 
 // @f4 0x141e05150
 namespace ns_cleanupLoadedObjecthclVolumeConstraintMx {
@@ -608,7 +606,6 @@ void InitializeHclVolumeConstraintMxClass()
 }   // namespace ns_init_hclVolumeConstraintMxClass
 
 // @f4 0x142b10240
-namespace ns_init_hclVolumeConstraintMxFrameBatchDataClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -625,7 +622,6 @@ void init_hclVolumeConstraintMxFrameBatchDataClass()
     hkClass_ctor(hclVolumeConstraintMxFrameBatchDataClass, "hclVolumeConstraintMxFrameBatchData", 0, 352,
                   0, 0, 0, 0, hclVolumeConstraintMx_FrameBatchDataClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclVolumeConstraintMxFrameBatchDataClass
 
 // @f4 0x142b102a0
 namespace ns_init_hclVolumeConstraintMxFrameSingleDataClass {

@@ -23,7 +23,6 @@ void RegisterGameSetting() {
 }   // namespace ns_init_fPipboyRadioMaxFrequency
 
 // @f4 0x142a6d8b0
-namespace ns_init_fPipboyRadioMinFrequency {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -41,7 +40,6 @@ void RegisterGameSetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_fPipboyRadioMinFrequency);
 }
-}   // namespace ns_init_fPipboyRadioMinFrequency
 
 // @f4 0x142a6d920
 namespace ns_init_fRadioStationFuzzyRange {
@@ -155,7 +153,6 @@ int init_fSidechainThresholdMaxDB()
 }   // namespace ns_init_fSidechainThresholdMaxDB
 
 // @f4 0x142a6dae0
-namespace ns_init_fSidechainThresholdMinDB {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -173,4 +170,3 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_fSidechainThresholdMinDB);
 }
-}   // namespace ns_init_fSidechainThresholdMinDB

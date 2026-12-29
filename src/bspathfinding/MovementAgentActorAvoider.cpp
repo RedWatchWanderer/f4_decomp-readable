@@ -215,10 +215,8 @@ void* MovementAgentActorAvoider_QClassAgentType()
 }   // namespace ns_MovementAgentActorAvoider_QClassAgentType
 
 // @f4 0x142543ed0
-namespace ns_MovementAgentActorAvoider_GetAgentSaveType {
 // Returns a fixed byte-sized constant.
 unsigned char MovementAgentActorAvoider_GetAgentSaveType() { return 11; }
-}   // namespace ns_MovementAgentActorAvoider_GetAgentSaveType
 
 // @f4 0x142543ee0
 namespace ns_MovementAgentActorAvoider_QClassAgentSaveType {
@@ -312,13 +310,11 @@ void MovementAgentActorAvoider_UpdateSmallDelta(char* base, void* unused, char* 
 }   // namespace ns_MovementAgentActorAvoider_UpdateSmallDelta
 
 // @f4 0x142544000
-namespace ns_MovementAgentActorAvoider_UpdateLargeDelta {
 class MovementAgentActorAvoider;
 
 void MovementAgentActorAvoider_UpdateLargeDelta(MovementAgentActorAvoider*)
 {
 }
-}   // namespace ns_MovementAgentActorAvoider_UpdateLargeDelta
 
 // @f4 0x142544010
 namespace ns_MovementAgentActorAvoider_SetNewPath {
@@ -1432,7 +1428,6 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementAgentActorAvoider_ScalarDe
 }   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementAgentActorAvoider
 
 // @f4 0x142546430
-namespace ns_AvoidActorInfo_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1450,7 +1445,6 @@ void* AvoidActorInfo_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_AvoidActorInfo_scalar_deleting_dtor
 
 // @f4 0x142546480
 namespace ns_IMovementQueryActorAvoidance_scalar_deleting_dtor {
@@ -1812,7 +1806,6 @@ MovementAgent* Create(BSTDerivedCreator<MovementAgentActorAvoider, MovementAgent
 
 // @f4 0x142546950
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_MovementAgentActorAvoider_MovementAgent_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
@@ -1823,7 +1816,6 @@ void BSTDerivedCreator_MovementAgentActorAvoider_MovementAgent_Destroy(void*, Mo
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_MovementAgentActorAvoider_MovementAgent_Destroy
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142546970
@@ -1914,7 +1906,6 @@ uint8_t BSPathingStream_Trait_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Read
 }   // namespace ns_BSPathingStream_Trait_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Read
 
 // @f4 0x142546a80
-namespace ns_BSPathingStream_Trait_MovementAvoidancePriority_Read {
 // src: reasoned name
 
 void MovementAvoidancePriority_Read(void*, void*);
@@ -1924,7 +1915,6 @@ bool BSPathingStream_Trait_MovementAvoidancePriority_Read(char* rcx, char* rdx)
     MovementAvoidancePriority_Read(rdx, rcx);
     return 1;
 }
-}   // namespace ns_BSPathingStream_Trait_MovementAvoidancePriority_Read
 
 // @f4 0x142546aa0
 namespace ns_AvoidActorInfo_Read {
@@ -2430,7 +2420,6 @@ void init_IMovementQueryActorAvoidance_TypeString()
 }   // namespace ns_init_IMovementQueryActorAvoidance_TypeString
 
 // @f4 0x142b3d830
-namespace ns_init_DEG_15_MovementAgentActorAvoider {
 extern float DEG_1_MovementAgentActorAvoider;
 extern float real_41700000;
 extern float DEG_15_MovementAgentActorAvoider;
@@ -2439,7 +2428,6 @@ void init_DEG_15_MovementAgentActorAvoider()
 {
 	DEG_15_MovementAgentActorAvoider = real_41700000 * DEG_1_MovementAgentActorAvoider;
 }
-}   // namespace ns_init_DEG_15_MovementAgentActorAvoider
 
 // @f4 0x142b3d850
 namespace ns_init_DEG_1_MovementAgentActorAvoider {
@@ -2507,7 +2495,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementAgentActorAvoid
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementAgentActorAvoider
 
 // @f4 0x142b3de20
-namespace ns_init_Movement_Constants_fSmallAngleS_MovementAgentActorAvoider {
 extern float DEG_1_MovementAgentActorAvoider;
 extern float fSmallAngleS_MovementAgentActorAvoider;
 
@@ -2515,7 +2502,6 @@ void init_Movement_Constants_fSmallAngleS_MovementAgentActorAvoider()
 {
     fSmallAngleS_MovementAgentActorAvoider = DEG_1_MovementAgentActorAvoider;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementAgentActorAvoider
 
 // @f4 0x142b3de40
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementAgentActorAvoider {
@@ -2563,14 +2549,12 @@ void atexit_IMovementQueryActorAvoidance_TypeString() { BSFixedString_dtor(&IMov
 }   // namespace ns_atexit_IMovementQueryActorAvoidance_TypeString
 
 // @f4 0x142c03660
-namespace ns_atexit_MovementAgentActorAvoider_QClassAgentType_TypeString {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char TypeString;
 void BSFixedString_dtor(void *object);
 
 void atexit_MovementAgentActorAvoider_QClassAgentType_TypeString() { BSFixedString_dtor(&TypeString); }
-}   // namespace ns_atexit_MovementAgentActorAvoider_QClassAgentType_TypeString
 
 // @f4 0x142c03670
 namespace ns_atexit_autoRegisterMovementAgentActorAvoider {
@@ -2626,7 +2610,6 @@ void DestroyINISetting_fAvoidNodeRadiusAdd_Pathfinding()
 }   // namespace ns_atexit_fAvoidNodeRadiusAddSC
 
 // @f4 0x142c03740
-namespace ns_atexit_fAvoidanceTimeDeltaSC {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2643,7 +2626,6 @@ void DestroyINISetting_fAvoidanceTimeDelta_Pathfinding()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fAvoidanceTimeDeltaSC));
 	Setting_dtor(&fAvoidanceTimeDeltaSC);
 }
-}   // namespace ns_atexit_fAvoidanceTimeDeltaSC
 
 // @f4 0x142c03780
 namespace ns_atexit_fMaxAvoidanceRadiusSC {
@@ -2705,7 +2687,6 @@ void DestroyINISetting_fMaxTimeBlockedByActors_Pathfinding()
 }   // namespace ns_atexit_fMaxTimeBlockedByActorsSC
 
 // @f4 0x142c03840
-namespace ns_atexit_fMaxTimeSizeAvoidNodeSC {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2722,7 +2703,6 @@ void DestroyINISetting_fMaxTimeSizeAvoidNode_Pathfinding()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fMaxTimeSizeAvoidNodeSC));
 	Setting_dtor(&fMaxTimeSizeAvoidNodeSC);
 }
-}   // namespace ns_atexit_fMaxTimeSizeAvoidNodeSC
 
 // @f4 0x142c03880
 namespace ns_atexit_fMinAvoidanceRadiusSC {

@@ -110,7 +110,6 @@ const BSFixedString& GetMagicCastingNodeName(unsigned int castingSource)
 }   // namespace ns_MagicSystem_GetMagicNodeName
 
 // @f4 0x14007b9e0
-namespace ns_MagicSystem_GetCastingSourceName {
 extern const char* const pCastingSourceNames[];
 
 // src: the table contains the names Left, Right, Voice, Instant.
@@ -120,7 +119,6 @@ const char* GetCastingSourceName(int source)
         return pCastingSourceNames[source];
     return "unknown";
 }
-}   // namespace ns_MagicSystem_GetCastingSourceName
 
 // @f4 0x14007ba10
 namespace ns_MagicSystem_GetWardStateName {
@@ -346,12 +344,10 @@ int MagicSystem_CheckEffectFlares()
 }   // namespace ns_MagicSystem_CheckEffectFlares
 
 // @f4 0x14007bdc0
-namespace ns_MagicSystem_CheckEffectTriggersFlare {
 uint32_t MagicSystem_CheckEffectTriggersFlare()
 {
     return 0;
 }
-}   // namespace ns_MagicSystem_CheckEffectTriggersFlare
 
 // @f4 0x14007bdd0
 namespace ns_MagicSystem_lambda_37dac662_ctor {
@@ -441,7 +437,6 @@ bool MagicSystem_lambda_aa5dea73_operator_call(void*, void* entry)
 }   // namespace ns_MagicSystem_lambda_aa5dea73_operator_call
 
 // @f4 0x14007bfc0
-namespace ns_MagicSystem_lambda_aa5dea73_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -451,7 +446,6 @@ bool MagicSystem_lambda_aa5dea73_helper_func_cdecl(void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_MagicSystem_lambda_aa5dea73_helper_func_cdecl
 
 // @f4 0x14007bff0
 namespace ns_MagicSystem_lambda_a16b2b78_operator_call {
@@ -809,11 +803,9 @@ void Char_VoidArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_char_cdecl_void_BSTArrayHeapAllocator_Clear
 
 // @f4 0x14007c6b0
-namespace ns_BSTArray_char_cdecl_void_BSTArrayHeapAllocator_DestructItems {
 void BSTArray_char_cdecl_void_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_char_cdecl_void_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x14007c6c0
 namespace ns_BGSEquipSlot_QConditionActorValue {
@@ -973,7 +965,6 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicSystem()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicSystem
 
 // @f4 0x1429a4450
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicSystem {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicSystem();
 int atexit_atonexit(void (*fn)());
 
@@ -982,7 +973,6 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicSystem()
 {
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicSystem);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicSystem
 
 // @f4 0x1429a4460
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicSystem {
@@ -1075,7 +1065,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MagicSystem()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MagicSystem
 
 // @f4 0x1429a4a70
-namespace ns_init_Movement_Constants_fSmallAngleS_MagicSystem {
 extern float DEG_1_MagicSystem;
 extern float fSmallAngleS_MagicSystem;
 
@@ -1083,7 +1072,6 @@ void init_Movement_Constants_fSmallAngleS_MagicSystem()
 {
     fSmallAngleS_MagicSystem = DEG_1_MagicSystem;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_MagicSystem
 
 // @f4 0x1429a4a90
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MagicSystem {

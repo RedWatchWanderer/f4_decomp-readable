@@ -219,7 +219,6 @@ bool CheckFastTravelCommand_lambda_fe732aaa_operator_call(void* context, Managed
 }   // namespace ns_CheckFastTravelCommand_lambda_fe732aaa_operator_call
 
 // @f4 0x1409f7bd0
-namespace ns_CheckFastTravelCommand_lambda_fe732aaa_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -236,7 +235,6 @@ bool CheckFastTravelCommand_lambda_fe732aaa_helper_func_cdecl(ManagedObject* con
     }
     return true;
 }
-}   // namespace ns_CheckFastTravelCommand_lambda_fe732aaa_helper_func_cdecl
 
 // @f4 0x1409f7c40
 namespace ns_CheckFastTravelCommand_scalar_deleting_dtor {
@@ -334,7 +332,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CheckFastTravelCommand
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CheckFastTravelCommand
 
 // @f4 0x142a75c60
-namespace ns_init_DEG_15_CheckFastTravelCommand {
 extern float DEG_1_CheckFastTravelCommand;
 extern float real_41700000;
 extern float DEG_15_CheckFastTravelCommand;
@@ -343,7 +340,6 @@ void init_DEG_15_CheckFastTravelCommand()
 {
 	DEG_15_CheckFastTravelCommand = real_41700000 * DEG_1_CheckFastTravelCommand;
 }
-}   // namespace ns_init_DEG_15_CheckFastTravelCommand
 
 // @f4 0x142a75c80
 namespace ns_init_DEG_1_CheckFastTravelCommand {
@@ -428,7 +424,6 @@ void init_bhkConvert_vBS2HkScaleSC_CheckFastTravelCommand()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CheckFastTravelCommand
 
 // @f4 0x142a75d60
-namespace ns_init_bhkConvert_vHk2BSScaleSC_CheckFastTravelCommand {
 extern float fHk2BSScaleSC_CheckFastTravelCommand;
 extern float vHk2BSScaleSC_CheckFastTravelCommand;
 extern float vHk2BSScaleSC_m128_f32_1_CheckFastTravelCommand;
@@ -440,7 +435,6 @@ void init_bhkConvert_vHk2BSScaleSC_CheckFastTravelCommand()
 	vHk2BSScaleSC_m128_f32_1_CheckFastTravelCommand = fHk2BSScaleSC_CheckFastTravelCommand;
 	vHk2BSScaleSC_m128_f32_2_CheckFastTravelCommand = fHk2BSScaleSC_CheckFastTravelCommand;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CheckFastTravelCommand
 
 // @f4 0x142bc71f0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CheckFastTravelCommand {

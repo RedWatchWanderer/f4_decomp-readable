@@ -671,7 +671,6 @@ void* UISaveLoadManager_GetContinueCharacter()
 }   // namespace ns_UISaveLoadManager_GetContinueCharacter
 
 // @f4 0x1412bca80
-namespace ns_UISaveLoadManager_SaveNewGame {
 extern void* pSaveLoadManager;
 
 void BGSSaveLoadManager_SaveGame(void*, int, uint32_t, int, bool);
@@ -680,7 +679,6 @@ void UISaveLoadManager_SaveNewGame(void*, void*, uint32_t value3)
 {
     BGSSaveLoadManager_SaveGame(pSaveLoadManager, 0, value3 | 0xffffffff, 0, true);
 }
-}   // namespace ns_UISaveLoadManager_SaveNewGame
 
 // @f4 0x1412bcab0
 namespace ns_UISaveLoadManager_OverwriteSave {
@@ -1204,7 +1202,6 @@ bool UISaveLoadManager_lambda_2899106d_operator_call(void* context, Entry** item
 }   // namespace ns_UISaveLoadManager_lambda_2899106d_operator_call
 
 // @f4 0x1412bd860
-namespace ns_UISaveLoadManager_lambda_2899106d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1221,7 +1218,6 @@ bool UISaveLoadManager_lambda_2899106d_helper_func_cdecl(ManagedObject* const& o
     }
     return true;
 }
-}   // namespace ns_UISaveLoadManager_lambda_2899106d_helper_func_cdecl
 
 // @f4 0x1412bd8e0
 namespace ns_UISaveLoadManager_lambda_3c50c1a0_operator_call {
@@ -1237,7 +1233,6 @@ bool UISaveLoadManager_lambda_3c50c1a0_operator_call(void*, void** handle)
 }   // namespace ns_UISaveLoadManager_lambda_3c50c1a0_operator_call
 
 // @f4 0x1412bd900
-namespace ns_UISaveLoadManager_lambda_3c50c1a0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -1246,7 +1241,6 @@ bool UISaveLoadManager_lambda_3c50c1a0_helper_func_cdecl(void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_UISaveLoadManager_lambda_3c50c1a0_helper_func_cdecl
 
 // @f4 0x1412bd940
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_1f2d4251 {
@@ -1368,7 +1362,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UISave
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UISaveLoadManager
 
 // @f4 0x142ad1390
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_UISaveLoadManager {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1376,7 +1369,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_U
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_UISaveLoadManager
 
 // @f4 0x142ad13a0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_UISaveLoadManager {
@@ -1395,7 +1387,6 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_UISaveLoadManager
 
 // @f4 0x142ad13f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UISaveLoadManager {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UISaveLoadManager();
 
@@ -1403,7 +1394,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UISaveLoadMan
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UISaveLoadManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UISaveLoadManager
 
 // @f4 0x142ad1400
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UISaveLoadManager {
@@ -1417,7 +1407,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UISaveLoadMana
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UISaveLoadManager
 
 // @f4 0x142ad1410
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_UISaveLoadManager {
 extern unsigned char EmptyIdentifierSC_UISaveLoadManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1425,7 +1414,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_UISaveLoadManager()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_UISaveLoadManager, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_UISaveLoadManager
 
 // @f4 0x142bf6870
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UISaveLoadManager {
@@ -1450,13 +1438,11 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UIS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UISaveLoadManager
 
 // @f4 0x142bf68d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UISaveLoadManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UISaveLoadManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UISaveLoadManager
 
 // @f4 0x142bf68e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UISaveLoadManager {

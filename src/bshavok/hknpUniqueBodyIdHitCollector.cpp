@@ -229,13 +229,11 @@ hknpClosestUniqueBodyIdHitCollector::hknpClosestUniqueBodyIdHitCollector(hkVecto
 }   // namespace ns_hknpClosestUniqueBodyIdHitCollector_ctor_hkVector4f
 
 // @f4 0x141db4d40
-namespace ns_hknpClosestUniqueBodyIdHitCollector_SetCenter {
 // Stores a 16-byte vector into the object's member at offset 0x400.
 void hknpClosestUniqueBodyIdHitCollector_SetCenter(char* object, const __m128* value)
 {
     *reinterpret_cast<__m128*>(object + 0x400) = *value;
 }
-}   // namespace ns_hknpClosestUniqueBodyIdHitCollector_SetCenter
 
 // @f4 0x141db4d50
 namespace ns_hkSignal2_Slot_ctor_hknpUniqueBodyIdHitCollector {
@@ -655,7 +653,6 @@ template void hkSignal2<hknpWorld*, hknpBodyId>::MemberSlot<hknpUniqueBodyIdHitC
 }   // namespace ns_hkSignal2_MemberSlot_call_hknpUniqueBodyIdHitCollector
 
 // @f4 0x141db4fe0
-namespace ns_hkSignal2_MemberSlot_matchMethod_hknpUniqueBodyIdHitCollector {
 int hkSignal2_MemberSlot_matchMethod_hknpUniqueBodyIdHitCollector(void* a, void* b, int c)
 {
     if (c == 8)
@@ -668,7 +665,6 @@ int hkSignal2_MemberSlot_matchMethod_hknpUniqueBodyIdHitCollector(void* a, void*
     }
     return 0;
 }
-}   // namespace ns_hkSignal2_MemberSlot_matchMethod_hknpUniqueBodyIdHitCollector
 
 // @f4 0x141db5000
 namespace ns_hkArrayBase_hknpCollisionResult_removeAt {
@@ -704,7 +700,6 @@ void Entry96List::hkArrayBase_hknpCollisionResult_removeAt(int a_index)
 }   // namespace ns_hkArrayBase_hknpCollisionResult_removeAt
 
 // @f4 0x142af8380
-namespace ns_init_bhkConvert_fBS2HkScaleSC_hknpUniqueBodyIdHitCollector {
 extern float fHk2BSScaleSC_hknpUniqueBodyIdHitCollector;
 extern float fBS2HkScaleSC_hknpUniqueBodyIdHitCollector;
 
@@ -713,10 +708,8 @@ void init_bhkConvert_fBS2HkScaleSC_hknpUniqueBodyIdHitCollector()
 {
     fBS2HkScaleSC_hknpUniqueBodyIdHitCollector = 1.0f / fHk2BSScaleSC_hknpUniqueBodyIdHitCollector;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_hknpUniqueBodyIdHitCollector
 
 // @f4 0x142af83a0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_hknpUniqueBodyIdHitCollector {
 extern float fBS2HkScaleSC_hknpUniqueBodyIdHitCollector;
 extern float vBS2HkScaleSC_hknpUniqueBodyIdHitCollector;
 extern float vBS2HkScaleSC_m128_f32_1_hknpUniqueBodyIdHitCollector;
@@ -728,4 +721,3 @@ void init_bhkConvert_vBS2HkScaleSC_hknpUniqueBodyIdHitCollector()
 	vBS2HkScaleSC_m128_f32_1_hknpUniqueBodyIdHitCollector = fBS2HkScaleSC_hknpUniqueBodyIdHitCollector;
 	vBS2HkScaleSC_m128_f32_2_hknpUniqueBodyIdHitCollector = fBS2HkScaleSC_hknpUniqueBodyIdHitCollector;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_hknpUniqueBodyIdHitCollector

@@ -4,28 +4,22 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141de8d80
-namespace ns_hkbFootIkControlData_staticClass {
 extern unsigned char hkbFootIkControlDataClass[];
 
 void* hkbFootIkControlData_staticClass()
 {
     return hkbFootIkControlDataClass;
 }
-}   // namespace ns_hkbFootIkControlData_staticClass
 
 // @f4 0x141de8d90
-namespace ns_finishLoadedObjecthkbFootIkControlData {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbFootIkControlData() {
 }
-}   // namespace ns_finishLoadedObjecthkbFootIkControlData
 
 // @f4 0x141de8da0
-namespace ns_cleanupLoadedObjecthkbFootIkControlData {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbFootIkControlData() {
 }
-}   // namespace ns_cleanupLoadedObjecthkbFootIkControlData
 
 // @f4 0x141de8db0
 namespace ns_hkbFootIkControlData_ctor {
@@ -67,7 +61,6 @@ void * hkbFootIkControlData::operator new(unsigned __int64, void * arg1)
 }   // namespace ns_hkbFootIkControlData_operator_new
 
 // @f4 0x142b00d10
-namespace ns_init_hkbFootIkControlDataClass {
 extern unsigned char hkbFootIkControlData_Members[];
 extern unsigned char hkbFootIkControlDataClass[];
 
@@ -77,4 +70,3 @@ void init_hkbFootIkControlDataClass()
 {
     hkClass_ctor(hkbFootIkControlDataClass, "hkbFootIkControlData", 0, 80, 0, 0, 0, 0, hkbFootIkControlData_Members, 2, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkbFootIkControlDataClass

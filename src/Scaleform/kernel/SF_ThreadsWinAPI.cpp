@@ -1098,11 +1098,9 @@ void* Scaleform_WaitConditionImpl_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_Scaleform_WaitConditionImpl_scalar_deleting_dtor
 
 // @f4 0x14203f360
-namespace ns_Scaleform_Mutex_AreadyLockedAcquireInterface_AddRef {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Mutex_AreadyLockedAcquireInterface_AddRef() {
 }
-}   // namespace ns_Scaleform_Mutex_AreadyLockedAcquireInterface_AddRef
 
 // @f4 0x14203f460
 namespace ns_Scaleform_Mutex_AreadyLockedAcquireInterface_CanAcquire {
@@ -2322,11 +2320,9 @@ int Thread::PRun()
 }   // namespace ns_Scaleform_Thread_PRun
 
 // @f4 0x14203fe10
-namespace ns_Scaleform_Mutex_AreadyLockedAcquireInterface_Release {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Mutex_AreadyLockedAcquireInterface_Release() {
 }
-}   // namespace ns_Scaleform_Mutex_AreadyLockedAcquireInterface_Release
 
 // @f4 0x14203fe20
 namespace ns_Scaleform_WaitConditionImpl_ReleaseEvent {
@@ -2866,7 +2862,6 @@ bool Scaleform_Thread_TryAcquire(Base* self)
 }   // namespace ns_Scaleform_Thread_TryAcquire
 
 // @f4 0x142040250
-namespace ns_Scaleform_Mutex_TryAcquireCancel {
 extern void Scaleform_MutexImpl_Unlock(uint64_t, uint64_t);
 
 uint8_t Scaleform_Mutex_TryAcquireCancel(int64_t self)
@@ -2874,7 +2869,6 @@ uint8_t Scaleform_Mutex_TryAcquireCancel(int64_t self)
   Scaleform_MutexImpl_Unlock((uint64_t)(*(uint64_t *)(self + 8)), (uint64_t)(self + -0x18));
   return 1;
 }
-}   // namespace ns_Scaleform_Mutex_TryAcquireCancel
 
 // @f4 0x142040270
 namespace ns_Scaleform_Mutex_AreadyLockedAcquireInterface_TryAcquireCancel {

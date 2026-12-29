@@ -4618,7 +4618,6 @@ void* BSTScatterTable_ctor_Object(void* apThis)
 }   // namespace ns_BSTScatterTable_ctor_Object
 
 // @f4 0x141318230
-namespace ns_BSTScatterTable_ctor_CustomEventTargets {
 void BSTScatterTableBase_ctor_CustomEventTargets(void* apThis);
 
 void* BSTScatterTable_ctor_CustomEventTargets(void* apThis)
@@ -4626,7 +4625,6 @@ void* BSTScatterTable_ctor_CustomEventTargets(void* apThis)
 	BSTScatterTableBase_ctor_CustomEventTargets(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTScatterTable_ctor_CustomEventTargets
 
 // @f4 0x141318270
 namespace ns_BSTScatterTableBase_ctor_Object {
@@ -6659,12 +6657,10 @@ BSFixedStringBSTSmartPointerAnonymous_namespace_CustomEventTargetsBSTSmartPointe
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_CustomEventTargets
 
 // @f4 0x14131a7c0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_CustomEventRelay {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_CustomEventRelay()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CustomEventRelay
 
 // @f4 0x14131a7d0
 namespace ns_BSTScatterTableKernel_NoOpFunctor_CustomEventTargets {
@@ -7905,12 +7901,10 @@ void std_Func_impl_Do_call_lambda_b71d28fc(Object* apArg1)
 }   // namespace ns_std_Func_impl_Do_call_lambda_b71d28fc
 
 // @f4 0x14131b970
-namespace ns_std_Callable_base_lambda_b71d28fc_0_Get_BGSGameScriptCustomEventHandler {
 void* std_Callable_base_lambda_b71d28fc_0_Get_BGSGameScriptCustomEventHandler(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_b71d28fc_0_Get_BGSGameScriptCustomEventHandler
 
 // @f4 0x14131b980
 namespace ns_std_Callable_base_lambda_b71d28fc_0_Get_BGSGameScriptCustomEventHandler_2 {

@@ -27,11 +27,9 @@ void* BSSysInfoSystemUtility_QInstance()
 }   // namespace ns_BSSysInfoSystemUtility_QInstance
 
 // @f4 0x142c0bdc0
-namespace ns_atexit_BSSysInfoSystemUtility_QInstance_stsysInfoSystemUtility {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char stsysInfoSystemUtility;
 void BSSysInfoSystemUtility_dtor(void *object);
 
 void atexit_BSSysInfoSystemUtility_QInstance_stsysInfoSystemUtility() { BSSysInfoSystemUtility_dtor(&stsysInfoSystemUtility); }
-}   // namespace ns_atexit_BSSysInfoSystemUtility_QInstance_stsysInfoSystemUtility

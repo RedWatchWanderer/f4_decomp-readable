@@ -69,23 +69,19 @@ void Owner::hclObjectSpaceSkinPNOperator_dtor(){vtable=hclObjectSpaceSkinPNOpera
 }   // namespace ns_hclObjectSpaceSkinPNOperator_dtor
 
 // @f4 0x141e89550
-namespace ns_hclObjectSpaceSkinPNOperator_spuElfsSupported {
 class hclObjectSpaceSkinPNOperator;
 
 unsigned int hclObjectSpaceSkinPNOperator_spuElfsSupported(const hclObjectSpaceSkinPNOperator*)
 {
     return 0x1u;
 }
-}   // namespace ns_hclObjectSpaceSkinPNOperator_spuElfsSupported
 
 // @f4 0x141e89560
-namespace ns_hclObjectSpaceSkinPNOperator_spuSupported {
 unsigned char* hclObjectSpaceSkinPNOperator_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hclObjectSpaceSkinPNOperator_spuSupported
 
 // @f4 0x141e89570
 namespace ns_hclObjectSpaceSkinPNOperator_getBufferUsage {

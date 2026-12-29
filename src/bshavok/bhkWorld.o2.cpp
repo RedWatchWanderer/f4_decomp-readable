@@ -502,7 +502,6 @@ void init_DeferredPhysicsWorld_CommandA()
 }   // namespace ns_init_DeferredPhysicsWorld_CommandA
 
 // @f4 0x142af7540
-namespace ns_init_TheadLocalColObjDeferredReleaseA {
 extern unsigned char TheadLocalColObjDeferredReleaseA[];
 extern unsigned char TheadLocalColObjDeferredReleaseA_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -516,7 +515,6 @@ void init_TheadLocalColObjDeferredReleaseA()
     BSTArrayBase_ctor(TheadLocalColObjDeferredReleaseA_iSize);
     atexit_atonexit(atexit_TheadLocalColObjDeferredReleaseA);
 }
-}   // namespace ns_init_TheadLocalColObjDeferredReleaseA
 
 // @f4 0x142af7570
 namespace ns_init_DeferredPhysicsWorld_ThreadRegisterationLock {
@@ -679,7 +677,6 @@ void InitINISetting_uNumSimSettleSteps_Cloth()
 }   // namespace ns_init_BSClothJobs_uNumSimSettleSteps
 
 // @f4 0x142af78e0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkWorld {
 extern float fBS2HkScaleSC_bhkWorld;
 extern float vBS2HkScaleSC_bhkWorld;
 extern float vBS2HkScaleSC_m128_f32_1_bhkWorld;
@@ -691,7 +688,6 @@ void init_bhkConvert_vBS2HkScaleSC_bhkWorld()
 	vBS2HkScaleSC_m128_f32_1_bhkWorld = fBS2HkScaleSC_bhkWorld;
 	vBS2HkScaleSC_m128_f32_2_bhkWorld = fBS2HkScaleSC_bhkWorld;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkWorld
 
 // @f4 0x142bff9e0
 namespace ns_atexit_bhkTaskSchedule_TaskArrayLock {
@@ -1101,7 +1097,6 @@ void atexit_spBodyQualityLibrary()
 }   // namespace ns_atexit_spBodyQualityLibrary
 
 // @f4 0x142bffed0
-namespace ns_atexit_BSClothJobs_uNumSimSettleSteps {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -1118,4 +1113,3 @@ void DestroyINISetting_uNumSimSettleSteps_Cloth()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&BSClothJobs_uNumSimSettleSteps));
 	Setting_dtor(&BSClothJobs_uNumSimSettleSteps);
 }
-}   // namespace ns_atexit_BSClothJobs_uNumSimSettleSteps

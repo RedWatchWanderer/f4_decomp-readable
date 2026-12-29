@@ -744,7 +744,6 @@ void init_DEG_15_BGSProcedureCompanionUtils()
 }   // namespace ns_init_DEG_15_BGSProcedureCompanionUtils
 
 // @f4 0x142a6e740
-namespace ns_init_DEG_1_BGSProcedureCompanionUtils {
 extern float DEG_TO_RAD_BGSProcedureCompanionUtils;
 extern float DEG_1_BGSProcedureCompanionUtils;
 
@@ -752,7 +751,6 @@ void init_DEG_1_BGSProcedureCompanionUtils()
 {
     DEG_1_BGSProcedureCompanionUtils = DEG_TO_RAD_BGSProcedureCompanionUtils;
 }
-}   // namespace ns_init_DEG_1_BGSProcedureCompanionUtils
 
 // @f4 0x142a6e760
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureCompanionUtils {

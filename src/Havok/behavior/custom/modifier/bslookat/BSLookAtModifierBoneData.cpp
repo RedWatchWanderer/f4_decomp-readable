@@ -8,7 +8,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141f777b0
-namespace ns_hkMath_quadReciprocalSquareRoot_BSLookAtModifierBoneData {
 extern __m128 hkMath_hkSse_floatThree;
 extern __m128 hkMath_hkSse_floatHalf;
 
@@ -21,7 +20,6 @@ __m128 hkMath_quadReciprocalSquareRoot_BSLookAtModifierBoneData(const __m128& r)
     __m128 scaledE = _mm_mul_ps(hkMath_hkSse_floatHalf, e);
     return _mm_mul_ps(ree, scaledE);
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_BSLookAtModifierBoneData
 
 // @f4 0x141f777e0
 namespace ns_BSLookAtModifierBoneData_ctor_2 {

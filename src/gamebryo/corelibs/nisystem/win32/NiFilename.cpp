@@ -25,7 +25,6 @@ PathParts::PathParts(const char* path) {
 }   // namespace ns_NiFilename_ctor
 
 // @f4 0x141b3ef10
-namespace ns_NiFilename_GetFullPath {
 void NiFilename_Makepath(void* a, void* b, uint64_t value);
 
 // Forwards with the value widened.
@@ -33,7 +32,6 @@ void NiFilename_GetFullPath(void* a, void* b, uint32_t value)
 {
     NiFilename_Makepath(a, b, value);
 }
-}   // namespace ns_NiFilename_GetFullPath
 
 // @f4 0x141b3ef20
 namespace ns_NiFilename_Splitpath {

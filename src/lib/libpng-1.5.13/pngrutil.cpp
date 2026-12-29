@@ -5,7 +5,6 @@
 #include <setjmp.h>
 
 // @f4 0x142479890
-namespace ns_png_get_fixed_point {
 extern const char str_PNG_fixed_point_integer_out_of_range[];
 
 void png_warning(void* context, const char* message);
@@ -24,10 +23,8 @@ int32_t png_get_fixed_point(void* context, const uint8_t* bytes)
         png_warning(context, str_PNG_fixed_point_integer_out_of_range);
     return -1;
 }
-}   // namespace ns_png_get_fixed_point
 
 // @f4 0x142479a20
-namespace ns_png_crc_read {
 void png_calculate_crc(void*, void*, void*);
 void png_read_data(void*);
 
@@ -38,7 +35,6 @@ void png_crc_read(void* object, void* object2, void* object3)
         png_calculate_crc(object, object2, object3);
     }
 }
-}   // namespace ns_png_crc_read
 
 // @f4 0x142479a70
 namespace ns_png_crc_error {
@@ -95,7 +91,6 @@ int png_crc_error(void* png)
 }   // namespace ns_png_crc_error
 
 // @f4 0x142479eb0
-namespace ns_png_check_chunk_name {
 __declspec(noreturn) void png_chunk_error(void* context, const char* message);
 
 // Characters between 'Z' and 'a' are punctuation, not letters.
@@ -116,7 +111,6 @@ void png_check_chunk_name(void* context, uint32_t chunkType)
         chunkType >>= 8;
     }
 }
-}   // namespace ns_png_check_chunk_name
 
 // @f4 0x14247a8f0
 namespace ns_png_read_filter_row_up {

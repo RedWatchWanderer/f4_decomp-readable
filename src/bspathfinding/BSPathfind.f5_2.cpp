@@ -101,7 +101,6 @@ int init_fPseudoSweptSegmentMinObstacleWidth()
 }   // namespace ns_init_fPseudoSweptSegmentMinObstacleWidth
 
 // @f4 0x142b38aa0
-namespace ns_init_fStaticPathTangentSmoothingFactorC {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -119,11 +118,8 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_fStaticPathTangentSmoothingFactorC);
 }
-}   // namespace ns_init_fStaticPathTangentSmoothingFactorC
 
 // @f4 0x142b38b10
-namespace ns_init_fTangentMagnitudeForPathEndpoints {
 // src: PC_PDB_2019 0x142b38b10: fTangentMagnitudeForPathEndpoints. One definition, two functions: its dynamic initializer 0x142b38b10 and its atexit
 // destructor 0x142c01fd0.
 SettingT<INISettingCollection> fTangentMagnitudeForPathEndpoints("fTangentMagnitudeForPathEndpoints:Pathfinding", 1.0f);
-}   // namespace ns_init_fTangentMagnitudeForPathEndpoints

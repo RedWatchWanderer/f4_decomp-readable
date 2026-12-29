@@ -361,7 +361,6 @@ bool AttractionObjectLOS_lambda_21799a7c_operator_call(void* context, ManagedObj
 }   // namespace ns_AttractionObjectLOS_lambda_21799a7c_operator_call
 
 // @f4 0x140835cc0
-namespace ns_AttractionObjectLOS_lambda_21799a7c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -378,7 +377,6 @@ bool AttractionObjectLOS_lambda_21799a7c_helper_func_cdecl(ManagedObject* const&
     }
     return true;
 }
-}   // namespace ns_AttractionObjectLOS_lambda_21799a7c_helper_func_cdecl
 
 // @f4 0x140835d60
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_AttractionObjectLOSUtils {
@@ -1377,13 +1375,11 @@ UnkObject* BSTScatterTableDefaultKVStorage_QKey_AttractionObjectLOSUtils(UnkObje
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_AttractionObjectLOSUtils
 
 // @f4 0x140836ec0
-namespace ns_BSTScatterTableEntry_QKey_AttractionObjectLOSUtils {
 // Returns the object it is given, unchanged.
 void* BSTScatterTableEntry_QKey_AttractionObjectLOSUtils(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_AttractionObjectLOSUtils
 
 // @f4 0x140836ed0
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_AttractionObjectLOSUtils {
@@ -1780,7 +1776,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AttractionObj
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AttractionObjectLOS
 
 // @f4 0x142a6e4f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AttractionObjectLOS {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AttractionObjectLOS();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1789,7 +1784,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Attract
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AttractionObjectLOS);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AttractionObjectLOS
 
 // @f4 0x142a6e500
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AttractionObjectLOS {
@@ -1869,7 +1863,6 @@ void init_DEG_360_AttractionObjectLOS()
 }   // namespace ns_init_DEG_360_AttractionObjectLOS
 
 // @f4 0x142a6e5a0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AttractionObjectLOS {
 extern unsigned char EmptyIdentifierSC_AttractionObjectLOS[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1877,7 +1870,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AttractionObjectLOS()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AttractionObjectLOS, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AttractionObjectLOS
 
 // @f4 0x142a6e5b0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_AttractionObjectLOS {
@@ -1975,13 +1967,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AttractionObjectLOS
 
 // @f4 0x142bc3700
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AttractionObjectLOS {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AttractionObjectLOS()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AttractionObjectLOS
 
 // @f4 0x142bc3710
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AttractionObjectLOS {

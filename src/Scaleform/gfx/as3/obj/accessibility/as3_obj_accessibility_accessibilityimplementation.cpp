@@ -493,7 +493,6 @@ Pickable<ClassTraits::fl_accessibility::AccessibilityImplementation> ClassTraits
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityImplementation_MakeClassTraits
 
 // @f4 0x1423bc8f0
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AccessibilityImplementation {
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
 void* Scaleform_GFx_AS3_Value_operator_assign_AccessibilityImplementation(void* apThis)
@@ -501,10 +500,8 @@ void* Scaleform_GFx_AS3_Value_operator_assign_AccessibilityImplementation(void* 
 	Scaleform_GFx_AS3_Value_Pick_Object(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AccessibilityImplementation
 
 // @f4 0x1423bc910
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AccessibilityProperties {
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
 void* Scaleform_GFx_AS3_Value_operator_assign_AccessibilityProperties(void* apThis)
@@ -512,10 +509,8 @@ void* Scaleform_GFx_AS3_Value_operator_assign_AccessibilityProperties(void* apTh
 	Scaleform_GFx_AS3_Value_Pick_Object(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AccessibilityProperties
 
 // @f4 0x1423bc930
-namespace ns_Scaleform_GFx_AS3_Value_Pick_AccessibilityImplementation {
 // Scaleform_GFx_AS3_Value_Pick_AccessibilityImplementation: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
@@ -526,10 +521,8 @@ void Scaleform_GFx_AS3_Value_Pick_AccessibilityImplementation(void* a_first, voi
 {
     Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_AccessibilityImplementation
 
 // @f4 0x1423bc940
-namespace ns_Scaleform_GFx_AS3_Value_Pick_AccessibilityProperties {
 // Scaleform_GFx_AS3_Value_Pick_AccessibilityProperties: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
@@ -540,7 +533,6 @@ void Scaleform_GFx_AS3_Value_Pick_AccessibilityProperties(void* a_first, void* a
 {
     Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_AccessibilityProperties
 
 // @f4 0x1423bc970
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_Accessibility_ctor {
@@ -1554,7 +1546,6 @@ extern "C" Result** Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_Accessibil
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityImplementation_MakeInstance
 
 // @f4 0x1423bd250
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityProperties_MakeInstance {
 void *Scaleform_GFx_AS3_Traits_Alloc(void *key);
 void *Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityProperties_ctor(void *parent, void *key);
 
@@ -1567,7 +1558,6 @@ void **Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityProperties
         *slot = 0;
     return slot;
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityProperties_MakeInstance
 
 // @f4 0x1423bd2a0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityImplementation_MakeObject {
@@ -1600,7 +1590,6 @@ extern "C" void Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityI
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityImplementation_MakeObject
 
 // @f4 0x1423bd310
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityProperties_MakeObject {
 void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityProperties_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
@@ -1612,4 +1601,3 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityProperties_
         found = Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityProperties_ctor(found, source);
     return Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityProperties_MakeObject

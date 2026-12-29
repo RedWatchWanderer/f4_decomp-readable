@@ -69,7 +69,6 @@ Result* Request::GetResult(int kind)
 }   // namespace ns_ActorKnowledge_RequestDetectionState
 
 // @f4 0x140f5dad0
-namespace ns_ActorKnowledge_InitLoadGame {
 extern float real_ff7fffff;
 extern void* pDetectionManager;
 
@@ -85,4 +84,3 @@ void ActorKnowledge_InitLoadGame(float* object)
         DetectionManager_QueueDetectionRequest(pDetectionManager, self, previous);
     }
 }
-}   // namespace ns_ActorKnowledge_InitLoadGame

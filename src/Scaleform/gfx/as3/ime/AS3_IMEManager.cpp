@@ -8,7 +8,6 @@
 #include "shared/ObjectSlot.h"
 
 // @f4 0x1424196f0
-namespace ns_Scaleform_Ptr_Scaleform_GFx_AS3_IMEManager_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_AS3_IMEManager_ctor(ObjectSlot* slot, void* replacement)
@@ -18,7 +17,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_AS3_IMEManager_ctor(ObjectSlot* slot, vo
     slot->object = replacement;
     return slot;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_AS3_IMEManager_ctor
 
 // @f4 0x142419850
 namespace ns_Scaleform_GFx_AS3_IMEManager_ctor {
@@ -272,7 +270,6 @@ void Scaleform_GFx_AS3_IMEManager_dtor(Owner* self)
 }   // namespace ns_Scaleform_GFx_AS3_IMEManager_dtor
 
 // @f4 0x142419b90
-namespace ns_Scaleform_GFx_AS3_NotifyLoadInitCandidateList_dtor {
 uint64_t Scaleform_RefCountImplCore_dtor(uint64_t);
 uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
@@ -299,7 +296,6 @@ uint64_t Scaleform_GFx_AS3_NotifyLoadInitCandidateList_dtor(uint64_t self)
     result = Scaleform_RefCountImplCore_dtor(self);
     return result;
 }
-}   // namespace ns_Scaleform_GFx_AS3_NotifyLoadInitCandidateList_dtor
 
 // @f4 0x142419c60
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_ASIMEManager {
@@ -591,7 +587,6 @@ Object* Scaleform_GFx_URLBuilder_scalar_deleting_dtor(Object* apThis, unsigned i
 }   // namespace ns_Scaleform_GFx_URLBuilder_scalar_deleting_dtor
 
 // @f4 0x142419eb0
-namespace ns_Scaleform_GFx_ASIMEManager_ASRootMovieCreated {
 extern void Scaleform_RefCountNTSImpl_Release(void* object);
 
 // src: reasoned - releases the referenced object when the stored pointer is nonnull.
@@ -600,7 +595,6 @@ void ReleaseOptionalObject(const void*, void* const* object)
     if (*object)
         Scaleform_RefCountNTSImpl_Release(*object);
 }
-}   // namespace ns_Scaleform_GFx_ASIMEManager_ASRootMovieCreated
 
 // @f4 0x142419ec0
 namespace ns_Scaleform_GFx_AS3_IMEManager_ASRootMovieCreated {
@@ -853,58 +847,45 @@ void Scaleform::GFx::AS3::IMEManager::ASRootMovieCreated(Scaleform::Ptr<Scalefor
 }   // namespace ns_Scaleform_GFx_AS3_IMEManager_ASRootMovieCreated
 
 // @f4 0x14241a0c0
-namespace ns_Scaleform_GFx_ASIMEManager_AcquireCandidateList {
 // Always false (a trivial override).
 bool Scaleform_GFx_ASIMEManager_AcquireCandidateList()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_ASIMEManager_AcquireCandidateList
 
 // @f4 0x14241a790
-namespace ns_Scaleform_GFx_ASIMEManager_BroadcastDisplayStatusWindow {
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_ASIMEManager_BroadcastDisplayStatusWindow()
 {
 }
-}   // namespace ns_Scaleform_GFx_ASIMEManager_BroadcastDisplayStatusWindow
 
 // @f4 0x14241a7a0
-namespace ns_Scaleform_GFx_AS3_IMEManager_BroadcastDisplayStatusWindow {
 void Scaleform_GFx_AS3_IMEManager_DispatchEvent(void*, void*, const char*, const char*);
 
 void Scaleform_GFx_AS3_IMEManager_BroadcastDisplayStatusWindow(void* apArg1, void* apArg2)
 {
     Scaleform_GFx_AS3_IMEManager_DispatchEvent(apArg1, apArg2, "DisplayStatusWindow", "StatusWindow");
 }
-}   // namespace ns_Scaleform_GFx_AS3_IMEManager_BroadcastDisplayStatusWindow
 
 // @f4 0x14241a7c0
-namespace ns_Scaleform_GFx_ASIMEManager_BroadcastIMEConversion {
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_ASIMEManager_BroadcastIMEConversion()
 {
 }
-}   // namespace ns_Scaleform_GFx_ASIMEManager_BroadcastIMEConversion
 
 // @f4 0x14241a7d0
-namespace ns_Scaleform_GFx_AS3_IMEManager_BroadcastIMEConversion {
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_AS3_IMEManager_BroadcastIMEConversion()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_IMEManager_BroadcastIMEConversion
 
 // @f4 0x14241a7e0
-namespace ns_Scaleform_GFx_ASIMEManager_BroadcastRemoveStatusWindow {
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_ASIMEManager_BroadcastRemoveStatusWindow()
 {
 }
-}   // namespace ns_Scaleform_GFx_ASIMEManager_BroadcastRemoveStatusWindow
 
 // @f4 0x14241a7f0
-namespace ns_Scaleform_GFx_AS3_IMEManager_BroadcastRemoveStatusWindow {
 void Scaleform_GFx_AS3_IMEManager_DispatchEvent(void* first, void* second, const char* method, const char* object);
 
 // Calls Scaleform_GFx_AS3_IMEManager_DispatchEvent with the method "RemoveStatusWindow" of the object "StatusWindow".  src: STRING "StatusWindow", "RemoveStatusWindow"
@@ -912,18 +893,14 @@ void StatusWindowRemoveStatusWindow(void* first, void* second)
 {
     Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, second, "RemoveStatusWindow", "StatusWindow");
 }
-}   // namespace ns_Scaleform_GFx_AS3_IMEManager_BroadcastRemoveStatusWindow
 
 // @f4 0x14241a810
-namespace ns_Scaleform_GFx_ASIMEManager_BroadcastSetConversionStatus {
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_ASIMEManager_BroadcastSetConversionStatus()
 {
 }
-}   // namespace ns_Scaleform_GFx_ASIMEManager_BroadcastSetConversionStatus
 
 // @f4 0x14241a820
-namespace ns_Scaleform_GFx_AS3_IMEManager_BroadcastSetConversionStatus {
 void Scaleform_GFx_AS3_IMEManager_DispatchEvent(void* first, void* second, const char* method, const char* object);
 
 // Calls Scaleform_GFx_AS3_IMEManager_DispatchEvent with the method "SetConversionStatus" of the object "StatusWindow".  src: STRING "StatusWindow", "SetConversionStatus"
@@ -931,18 +908,14 @@ void StatusWindowSetConversionStatus(void* first, void* second)
 {
     Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, second, "SetConversionStatus", "StatusWindow");
 }
-}   // namespace ns_Scaleform_GFx_AS3_IMEManager_BroadcastSetConversionStatus
 
 // @f4 0x14241a840
-namespace ns_Scaleform_GFx_ASIMEManager_BroadcastSetCurrentInputLanguage {
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_ASIMEManager_BroadcastSetCurrentInputLanguage()
 {
 }
-}   // namespace ns_Scaleform_GFx_ASIMEManager_BroadcastSetCurrentInputLanguage
 
 // @f4 0x14241a850
-namespace ns_Scaleform_GFx_AS3_IMEManager_BroadcastSetCurrentInputLanguage {
 void Scaleform_GFx_AS3_IMEManager_DispatchEvent(void* first, void* second, const char* method, const char* object);
 
 // Calls Scaleform_GFx_AS3_IMEManager_DispatchEvent with the method "SetCurrentInputLanguage" of the object "LangBar".  src: STRING "LangBar", "SetCurrentInputLanguage"
@@ -950,18 +923,14 @@ void LangBarSetCurrentInputLanguage(void* first, void* second)
 {
     Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, second, "SetCurrentInputLanguage", "LangBar");
 }
-}   // namespace ns_Scaleform_GFx_AS3_IMEManager_BroadcastSetCurrentInputLanguage
 
 // @f4 0x14241a870
-namespace ns_Scaleform_GFx_ASIMEManager_BroadcastSetIMEName {
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_ASIMEManager_BroadcastSetIMEName()
 {
 }
-}   // namespace ns_Scaleform_GFx_ASIMEManager_BroadcastSetIMEName
 
 // @f4 0x14241a880
-namespace ns_Scaleform_GFx_AS3_IMEManager_BroadcastSetIMEName {
 void Scaleform_GFx_AS3_IMEManager_DispatchEvent(void* first, void* second, const char* method, const char* object);
 
 // Calls Scaleform_GFx_AS3_IMEManager_DispatchEvent with the method "SetIMEName" of the object "LangBar".  src: STRING "LangBar", "SetIMEName"
@@ -969,18 +938,14 @@ void LangBarSetIMEName(void* first, void* second)
 {
     Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, second, "SetIMEName", "LangBar");
 }
-}   // namespace ns_Scaleform_GFx_AS3_IMEManager_BroadcastSetIMEName
 
 // @f4 0x14241a8a0
-namespace ns_Scaleform_GFx_ASIMEManager_BroadcastSetSupportedIMEs {
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_ASIMEManager_BroadcastSetSupportedIMEs()
 {
 }
-}   // namespace ns_Scaleform_GFx_ASIMEManager_BroadcastSetSupportedIMEs
 
 // @f4 0x14241a8b0
-namespace ns_Scaleform_GFx_AS3_IMEManager_BroadcastSetSupportedIMEs {
 void Scaleform_GFx_AS3_IMEManager_DispatchEvent(void* first, void* second, const char* method, const char* object);
 
 // Calls Scaleform_GFx_AS3_IMEManager_DispatchEvent with the method "SetSupportedIMENames" of the object "LangBar".  src: STRING "LangBar", "SetSupportedIMENames"
@@ -988,18 +953,14 @@ void LangBarSetSupportedIMENames(void* first, void* second)
 {
     Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, second, "SetSupportedIMENames", "LangBar");
 }
-}   // namespace ns_Scaleform_GFx_AS3_IMEManager_BroadcastSetSupportedIMEs
 
 // @f4 0x14241a8d0
-namespace ns_Scaleform_GFx_ASIMEManager_BroadcastSetSupportedLanguages {
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_ASIMEManager_BroadcastSetSupportedLanguages()
 {
 }
-}   // namespace ns_Scaleform_GFx_ASIMEManager_BroadcastSetSupportedLanguages
 
 // @f4 0x14241a8e0
-namespace ns_Scaleform_GFx_AS3_IMEManager_BroadcastSetSupportedLanguages {
 void Scaleform_GFx_AS3_IMEManager_DispatchEvent(void* first, void* second, const char* method, const char* object);
 
 // Calls Scaleform_GFx_AS3_IMEManager_DispatchEvent with the method "SetSupportedLanguages" of the object "LangBar".  src: STRING "LangBar", "SetSupportedLanguages"
@@ -1007,18 +968,14 @@ void LangBarSetSupportedLanguages(void* first, void* second)
 {
     Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, second, "SetSupportedLanguages", "LangBar");
 }
-}   // namespace ns_Scaleform_GFx_AS3_IMEManager_BroadcastSetSupportedLanguages
 
 // @f4 0x14241a900
-namespace ns_Scaleform_GFx_ASIMEManager_BroadcastSwitchLanguage {
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_ASIMEManager_BroadcastSwitchLanguage()
 {
 }
-}   // namespace ns_Scaleform_GFx_ASIMEManager_BroadcastSwitchLanguage
 
 // @f4 0x14241a910
-namespace ns_Scaleform_GFx_AS3_IMEManager_BroadcastSwitchLanguage {
 void Scaleform_GFx_AS3_IMEManager_DispatchEvent(void* first, void* second, const char* method, const char* object);
 
 // Calls Scaleform_GFx_AS3_IMEManager_DispatchEvent with the method "SetCurrentLanguage" of the object "StatusWindow".  src: STRING "StatusWindow", "SetCurrentLanguage"
@@ -1026,7 +983,6 @@ void StatusWindowSetCurrentLanguage(void* first, void* second)
 {
     Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, second, "SetCurrentLanguage", "StatusWindow");
 }
-}   // namespace ns_Scaleform_GFx_AS3_IMEManager_BroadcastSwitchLanguage
 
 // @f4 0x14241a930
 namespace ns_Scaleform_GFx_IMEManagerBase_CheckCandListExists {
@@ -1051,15 +1007,12 @@ unsigned int Scaleform_GFx_IMEManagerBase_CheckCandListExists(UnkObject* self) {
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_CheckCandListExists
 
 // @f4 0x14241abb0
-namespace ns_Scaleform_GFx_AS3_NotifyLoadInitCandidateList_ErrorEventCallback {
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_AS3_NotifyLoadInitCandidateList_ErrorEventCallback()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_NotifyLoadInitCandidateList_ErrorEventCallback
 
 // @f4 0x14241ac90
-namespace ns_Scaleform_GFx_AS3_IMEManager_GetIMEMoviePath {
 uint64_t Scaleform_String_operator_assign_char(uint64_t, uint64_t);
 
 extern unsigned char str_empty[];
@@ -1071,7 +1024,6 @@ bool Scaleform_GFx_AS3_IMEManager_GetIMEMoviePath(uint64_t self, uint64_t candid
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>((value2 & 0xfffffffffffffffcULL));
     return (value3 & 0x7fffffffffffffffULL) != 0;
 }
-}   // namespace ns_Scaleform_GFx_AS3_IMEManager_GetIMEMoviePath
 
 // @f4 0x14241ace0
 namespace ns_Scaleform_GFx_StateBag_GetURLBuilder {
@@ -1092,108 +1044,84 @@ uint64_t Scaleform_GFx_StateBag_GetURLBuilder(uint64_t arg1, uint64_t arg2)
 }   // namespace ns_Scaleform_GFx_StateBag_GetURLBuilder
 
 // @f4 0x14241ad00
-namespace ns_Scaleform_GFx_ASIMEManager_HandleFocus {
 // Scaleform_GFx_ASIMEManager_HandleFocus: unknown purpose; returns 0.
 int Scaleform_GFx_ASIMEManager_HandleFocus()
 {
     return 0;
 }
-}   // namespace ns_Scaleform_GFx_ASIMEManager_HandleFocus
 
 // @f4 0x14241b340
-namespace ns_Scaleform_GFx_ASIMEManager_IMECommand {
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_ASIMEManager_IMECommand()
 {
 }
-}   // namespace ns_Scaleform_GFx_ASIMEManager_IMECommand
 
 // @f4 0x14241b350
-namespace ns_Scaleform_GFx_AS3_IMEManager_IMECommand {
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_AS3_IMEManager_IMECommand()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_IMEManager_IMECommand
 
 // @f4 0x14241b360
-namespace ns_Scaleform_GFx_AS3_IMEManager_Init {
 // Returns the fixed value 0x1; what the value means is not known yet.
 int Scaleform_GFx_AS3_IMEManager_Init()
 {
     return 0x1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_IMEManager_Init
 
 // @f4 0x14241b780
-namespace ns_Scaleform_GFx_ASIMEManager_Invoke {
 // Always false (a trivial override).
 bool Scaleform_GFx_ASIMEManager_Invoke()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_ASIMEManager_Invoke
 
 // @f4 0x14241ba40
-namespace ns_Scaleform_GFx_AS3_IMEManager_IsCandidateList {
 // Always false (a trivial override).
 bool Scaleform_GFx_AS3_IMEManager_IsCandidateList()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_AS3_IMEManager_IsCandidateList
 
 // @f4 0x14241ba50
-namespace ns_Scaleform_GFx_ASIMEManager_IsCandidateListLoaded {
 // Always false (a trivial override).
 bool Scaleform_GFx_ASIMEManager_IsCandidateListLoaded()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_ASIMEManager_IsCandidateListLoaded
 
 // @f4 0x14241bb00
-namespace ns_Scaleform_GFx_AS3_IMEManager_IsLangBar {
 // Always false (a trivial override).
 bool Scaleform_GFx_AS3_IMEManager_IsLangBar()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_AS3_IMEManager_IsLangBar
 
 // @f4 0x14241bb10
-namespace ns_Scaleform_GFx_AS3_IMEManager_IsStatusWindow {
 // Always false (a trivial override).
 bool Scaleform_GFx_AS3_IMEManager_IsStatusWindow()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_AS3_IMEManager_IsStatusWindow
 
 // @f4 0x14241bb20
-namespace ns_Scaleform_GFx_ASIMEManager_IsTextFieldFocused {
 // Always false (a trivial override).
 bool Scaleform_GFx_ASIMEManager_IsTextFieldFocused()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_ASIMEManager_IsTextFieldFocused
 
 // @f4 0x14241bcd0
-namespace ns_Scaleform_GFx_AS3_NotifyLoadInitCandidateList_LoadEventCallback {
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_AS3_NotifyLoadInitCandidateList_LoadEventCallback()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_NotifyLoadInitCandidateList_LoadEventCallback
 
 // @f4 0x14241bce0
-namespace ns_Scaleform_GFx_ASIMEManager_OnOpenCandidateList {
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_ASIMEManager_OnOpenCandidateList()
 {
 }
-}   // namespace ns_Scaleform_GFx_ASIMEManager_OnOpenCandidateList
 
 // @f4 0x14241bcf0
 namespace ns_Scaleform_GFx_AS3_IMEManager_OnOpenCandidateList {
@@ -1349,23 +1277,18 @@ void IMEManager::LocalSetCandidateListFont() {
 }   // namespace ns_Scaleform_GFx_AS3_IMEManager_OnOpenCandidateList
 
 // @f4 0x14241bde0
-namespace ns_Scaleform_GFx_AS3_IMEManager_OnShutdown {
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_AS3_IMEManager_OnShutdown()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_IMEManager_OnShutdown
 
 // @f4 0x14241bdf0
-namespace ns_Scaleform_GFx_AS3_NotifyLoadInitCandidateList_OpenEventCallback {
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_AS3_NotifyLoadInitCandidateList_OpenEventCallback()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_NotifyLoadInitCandidateList_OpenEventCallback
 
 // @f4 0x14241be00
-namespace ns_Scaleform_GFx_AS3_SPtr_Release_IMEEventEx {
 uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_SPtr_Release(uint64_t self)
@@ -1386,7 +1309,6 @@ void Scaleform_GFx_AS3_SPtr_Release(uint64_t self)
     }
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_SPtr_Release_IMEEventEx
 
 // @f4 0x14241be30
 namespace ns_Scaleform_GFx_AS3_IMEManager_Reset {
@@ -1437,13 +1359,11 @@ void Scaleform_GFx_AS3_IMEManager_SetActiveMovie(UnkObject* self, void* value) {
 }   // namespace ns_Scaleform_GFx_AS3_IMEManager_SetActiveMovie
 
 // @f4 0x14241be60
-namespace ns_Scaleform_GFx_AS3_IMEManager_SetCompositionString {
 // Always false (a trivial override).
 bool Scaleform_GFx_AS3_IMEManager_SetCompositionString()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_AS3_IMEManager_SetCompositionString
 
 // @f4 0x14241be70
 namespace ns_Scaleform_GFx_ASIMEManager_SetIMEManager {
@@ -1456,19 +1376,15 @@ void Scaleform_GFx_ASIMEManager_SetIMEManager(Obj* self, void* v) { self->m_valu
 }   // namespace ns_Scaleform_GFx_ASIMEManager_SetIMEManager
 
 // @f4 0x14241be80
-namespace ns_Scaleform_GFx_ASIMEManager_SetIMEMoviePath {
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_ASIMEManager_SetIMEMoviePath()
 {
 }
-}   // namespace ns_Scaleform_GFx_ASIMEManager_SetIMEMoviePath
 
 // @f4 0x14241be90
-namespace ns_Scaleform_GFx_AS3_IMEManager_SetIMEMoviePath {
 extern "C" void Scaleform_String_operator_assign_char(void* self, const char* text);
 // src: PC_PDB_2019 0x14241be90
 void Scaleform_GFx_AS3_IMEManager_SetIMEMoviePath(void* self, const char* text) { Scaleform_String_operator_assign_char((char*)self + 0x10, text); }
-}   // namespace ns_Scaleform_GFx_AS3_IMEManager_SetIMEMoviePath
 
 // @f4 0x14241bea0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_IMEEventEx_SetMessage {
@@ -1594,7 +1510,6 @@ void Scaleform_GFx_AS3_IMEManager_ShutDown(Owner* self)
 }   // namespace ns_Scaleform_GFx_AS3_IMEManager_ShutDown
 
 // @f4 0x142b37dc0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_IMEManager {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -1605,4 +1520,3 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_IMEManager

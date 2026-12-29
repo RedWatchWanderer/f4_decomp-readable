@@ -827,8 +827,6 @@ SettingT<INISettingCollection> bMeshCombinerMaterialComparison("bMeshCombinerMat
 }   // namespace ns_init_bMeshCombinerMaterialComparison
 
 // @f4 0x142c094f0
-namespace ns_atexit_bMeshCombinerMaterialComparison {
 // src: PC_PDB_2019 0x142b4bec0: bMeshCombinerMaterialComparison. One definition, two functions: its dynamic initializer 0x142b4bec0 and its atexit
 // destructor 0x142c094f0.
 SettingT<INISettingCollection> bMeshCombinerMaterialComparison("bMeshCombinerMaterialComparison:Display", false);
-}   // namespace ns_atexit_bMeshCombinerMaterialComparison

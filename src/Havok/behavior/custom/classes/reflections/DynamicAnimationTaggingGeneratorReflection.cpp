@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141df30d0
-namespace ns_finishLoadedObjectDynamicAnimationTaggingGenerator {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void DynamicAnimationTaggingGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -12,7 +11,6 @@ void finishLoadedObjectDynamicAnimationTaggingGenerator(void* apThis)
 	if (apThis)
 		DynamicAnimationTaggingGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectDynamicAnimationTaggingGenerator
 
 // @f4 0x141df30f0
 namespace ns_cleanupLoadedObjectDynamicAnimationTaggingGenerator {
@@ -59,7 +57,6 @@ void* getVtableDynamicAnimationTaggingGenerator()
 }   // namespace ns_getVtableDynamicAnimationTaggingGenerator
 
 // @f4 0x142b093a0
-namespace ns_init_DynamicAnimationTaggingGeneratorClass {
 extern char DynamicAnimationTaggingGeneratorClass[];
 extern char str_DynamicAnimationTaggingGenerator[];
 extern char hkbGeneratorClass[];
@@ -71,10 +68,8 @@ void init_DynamicAnimationTaggingGeneratorClass()
 {
 	hkClass_ctor(DynamicAnimationTaggingGeneratorClass, str_DynamicAnimationTaggingGenerator, hkbGeneratorClass, 0xa0, 0, 0, 0, 0, DynamicAnimationTaggingGeneratorClass_Members, 1, DynamicAnimationTaggingGenerator_Default, 0, 0, 1);
 }
-}   // namespace ns_init_DynamicAnimationTaggingGeneratorClass
 
 // @f4 0x142b09410
-namespace ns_init_DynamicAnimationTaggingGeneratorTypeInfo {
 extern const void* DynamicAnimationTaggingGeneratorTypeInfo;
 extern const void* DynamicAnimationTaggingGeneratorTypeInfo_m_scopedName;
 extern void (*DynamicAnimationTaggingGeneratorTypeInfo_m_finishLoadedObjectFunction)();
@@ -97,4 +92,3 @@ void init_DynamicAnimationTaggingGeneratorTypeInfo()
 	DynamicAnimationTaggingGeneratorTypeInfo_m_vtable = pResult;
 	DynamicAnimationTaggingGeneratorTypeInfo_m_size = 0xa0;
 }
-}   // namespace ns_init_DynamicAnimationTaggingGeneratorTypeInfo

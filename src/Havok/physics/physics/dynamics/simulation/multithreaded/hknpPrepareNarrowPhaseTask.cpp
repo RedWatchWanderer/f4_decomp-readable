@@ -36,14 +36,12 @@ Object* hknpPrepareNarrowPhaseTask_ctor(Object* apArg1, void* apArg2, void* apAr
 }   // namespace ns_hknpPrepareNarrowPhaseTask_ctor
 
 // @f4 0x1418f9a60
-namespace ns_hknpPrepareNarrowPhaseTask_getName {
 void hkStringBuf_operator_assign_char(void*, const char*);
 
 void hknpPrepareNarrowPhaseTask_getName(void* apArg1, void* apArg2)
 {
     hkStringBuf_operator_assign_char(apArg2, "Prepare Narrow Phase 1");
 }
-}   // namespace ns_hknpPrepareNarrowPhaseTask_getName
 
 // @f4 0x1418f9a70
 namespace ns_hknpCollideTaskContext_ctor {
@@ -108,7 +106,6 @@ void hknpSolverData_operator_new(void)
 }   // namespace ns_hknpSolverData_operator_new
 
 // @f4 0x1418f9bc0
-namespace ns_hknpPrepareNarrowPhaseTask_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -122,7 +119,6 @@ void hknpPrepareNarrowPhaseTask_operator_delete(GameObject* object, uint64_t ind
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpPrepareNarrowPhaseTask_operator_delete
 
 // @f4 0x1418f9c10
 namespace ns_hknpPrepareNarrowPhaseTask_scalar_deleting_dtor {

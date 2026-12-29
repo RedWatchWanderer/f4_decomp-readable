@@ -345,7 +345,6 @@ void hclLandscapeUtil_computeContactPlanesAddConvex(const SimClothInstance* inst
 }   // namespace ns_hclLandscapeUtil_computeContactPlanesAddConvex
 
 // @f4 0x141fb8620
-namespace ns_hclLandscapeUtil_computeContactPlanesEnd {
 extern __m128 hkMath_hkSse_floatThree;
 extern __m128 hkMath_hkSse_floatHalf;
 
@@ -485,7 +484,6 @@ void hclLandscapeUtil_computeContactPlanesEnd(__int64 simClothInstance, __int64 
         (__int64)(v1006);
     }
 }
-}   // namespace ns_hclLandscapeUtil_computeContactPlanesEnd
 
 // @f4 0x141fb8810
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
@@ -1392,7 +1390,6 @@ void LocalUInt16Array::hkLocalBuffer_unsigned_short_dtor()
 }   // namespace ns_hkLocalBuffer_unsigned_short_dtor
 
 // @f4 0x141fbd6c0
-namespace ns_IteratorAB_next {
 __int64 IteratorAB_next(__int64 self)
 {
     unsigned int v1004;
@@ -1470,12 +1467,10 @@ __int64 IteratorAB_next(__int64 self)
     LCopy:;
     return (__int64)(v1005);
 }
-}   // namespace ns_IteratorAB_next
 
 // @f4 0x141fbd8b0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("NDEBUG")
-namespace ns_releaseStuckLinkParticlesBatch {
 #define NDEBUG
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -1544,7 +1539,6 @@ void releaseStuckLinkParticlesBatch(
     releaseStretchedLinks(contactPlanes, indexAs + 8, indexBs + 8, release2);
     releaseStretchedLinks(contactPlanes, indexAs + 12, indexBs + 12, release3);
 }
-}   // namespace ns_releaseStuckLinkParticlesBatch
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("NDEBUG")
 
@@ -1732,7 +1726,6 @@ void hclAabb16Sorter::sort(int numEntries, hkAabb16* __restrict aabbs)
 }   // namespace ns_hclAabb16Sorter_sort
 
 // @f4 0x142b14e70
-namespace ns_init_maxLength {
 extern __m128 xmm_49742400497424004974240049742400;
 extern __m128 maxLength;
 
@@ -1740,4 +1733,3 @@ extern __m128 maxLength;
 void init_maxLength() {
     maxLength = xmm_49742400497424004974240049742400;
 }
-}   // namespace ns_init_maxLength

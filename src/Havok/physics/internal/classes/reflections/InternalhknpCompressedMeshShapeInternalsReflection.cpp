@@ -1332,7 +1332,6 @@ void* getVtablehknpCompressedMeshShapeData()
 }   // namespace ns_getVtablehknpCompressedMeshShapeData
 
 // @f4 0x141e0c320
-namespace ns_finishLoadedObjecthknpCompressedMeshShapeInternalsKeyMask {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
 extern uint8_t hknpCompressedMeshShapeInternals_KeyMask_vftable;
@@ -1344,7 +1343,6 @@ void finishLoadedObjecthknpCompressedMeshShapeInternalsKeyMask(void* p)
         *(void**)p = &hknpCompressedMeshShapeInternals_KeyMask_vftable;
     }
 }
-}   // namespace ns_finishLoadedObjecthknpCompressedMeshShapeInternalsKeyMask
 
 // @f4 0x141e0c340
 namespace ns_cleanupLoadedObjecthknpCompressedMeshShapeInternalsKeyMask {
@@ -1374,7 +1372,6 @@ void* getVtablehknpCompressedMeshShapeInternalsKeyMask()
 }   // namespace ns_getVtablehknpCompressedMeshShapeInternalsKeyMask
 
 // @f4 0x141e0c360
-namespace ns_finishLoadedObjecthknpCompressedMeshShapeTree {
 void hkcdStaticMeshTreeBase_ctor(void* object);
 
 void finishLoadedObjecthknpCompressedMeshShapeTree(void* object)
@@ -1382,7 +1379,6 @@ void finishLoadedObjecthknpCompressedMeshShapeTree(void* object)
     if (object != 0)
         hkcdStaticMeshTreeBase_ctor(object);
 }
-}   // namespace ns_finishLoadedObjecthknpCompressedMeshShapeTree
 
 // @f4 0x141e0c380
 namespace ns_cleanupLoadedObjecthknpCompressedMeshShapeTree {
@@ -1418,11 +1414,9 @@ void cleanupLoadedObjecthknpCompressedMeshShapeTreeDataRun() {
 }   // namespace ns_cleanupLoadedObjecthknpCompressedMeshShapeTreeDataRun
 
 // @f4 0x141e0c3a0
-namespace ns_cleanupLoadedObjecthknpCompressedMeshShapeTreeDataRunData {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthknpCompressedMeshShapeTreeDataRunData() {
 }
-}   // namespace ns_cleanupLoadedObjecthknpCompressedMeshShapeTreeDataRunData
 
 // @f4 0x141e0c3b0
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_InternalhknpCompressedMeshShapeInternals {
@@ -1601,7 +1595,6 @@ void* hkcdStaticMeshTree_ctor(void* apArg1)
 }   // namespace ns_hkcdStaticMeshTree_ctor
 
 // @f4 0x141e0c5c0
-namespace ns_hknpCompressedMeshShapeTree_ctor {
 void hkcdStaticMeshTreeBase_ctor(void*);
 
 void* hknpCompressedMeshShapeTree_ctor(void* apArg1)
@@ -1609,7 +1602,6 @@ void* hknpCompressedMeshShapeTree_ctor(void* apArg1)
     hkcdStaticMeshTreeBase_ctor(apArg1);
     return apArg1;
 }
-}   // namespace ns_hknpCompressedMeshShapeTree_ctor
 
 // @f4 0x141e0c610
 namespace ns_hknpCompressedMeshShapeTree_operator_delete {
@@ -1676,7 +1668,6 @@ void init_hknpCompressedMeshShapeDataClass()
 }   // namespace ns_init_hknpCompressedMeshShapeDataClass
 
 // @f4 0x142b13460
-namespace ns_init_hknpCompressedMeshShapeDataTypeInfo {
 extern const void* hknpCompressedMeshShapeDataTypeInfo;
 extern const void* hknpCompressedMeshShapeDataTypeInfo_m_scopedName;
 extern void (*hknpCompressedMeshShapeDataTypeInfo_m_finishLoadedObjectFunction)();
@@ -1699,7 +1690,6 @@ void init_hknpCompressedMeshShapeDataTypeInfo()
 	hknpCompressedMeshShapeDataTypeInfo_m_vtable = pResult;
 	hknpCompressedMeshShapeDataTypeInfo_m_size = 0xd0;
 }
-}   // namespace ns_init_hknpCompressedMeshShapeDataTypeInfo
 
 // @f4 0x142b134c0
 namespace ns_init_hknpCompressedMeshShapeInternalsKeyMaskClass {
@@ -1716,7 +1706,6 @@ void init_hknpCompressedMeshShapeInternalsKeyMaskClass()
 }   // namespace ns_init_hknpCompressedMeshShapeInternalsKeyMaskClass
 
 // @f4 0x142b13530
-namespace ns_init_hknpCompressedMeshShapeInternalsKeyMaskTypeInfo {
 extern const char* hknpCompressedMeshShapeInternalsKeyMaskTypeInfo;
 extern const char* hknpCompressedMeshShapeInternalsKeyMaskTypeInfo_m_scopedName;
 extern void* hknpCompressedMeshShapeInternalsKeyMaskTypeInfo_m_finishLoadedObjectFunction;
@@ -1737,7 +1726,6 @@ void init_hknpCompressedMeshShapeInternalsKeyMaskTypeInfo()
 	hknpCompressedMeshShapeInternalsKeyMaskTypeInfo_m_vtable = pType;
 	hknpCompressedMeshShapeInternalsKeyMaskTypeInfo_m_size = 0x20;
 }
-}   // namespace ns_init_hknpCompressedMeshShapeInternalsKeyMaskTypeInfo
 
 // @f4 0x142b13590
 namespace ns_init_hknpCompressedMeshShapeTreeClass {
@@ -1753,7 +1741,6 @@ void init_hknpCompressedMeshShapeTreeClass()
 }   // namespace ns_init_hknpCompressedMeshShapeTreeClass
 
 // @f4 0x142b135f0
-namespace ns_init_hknpCompressedMeshShapeTreeDataRunClass {
 extern unsigned char hkcdStaticMeshTreeBasePrimitiveDataRunBasehknpCompressedMeshShapeTreeDataRunDataClass[];
 extern unsigned char hknpCompressedMeshShapeTreeDataRunClass[];
 
@@ -1763,7 +1750,6 @@ void init_hknpCompressedMeshShapeTreeDataRunClass()
 {
     hkClass_ctor(hknpCompressedMeshShapeTreeDataRunClass, "hknpCompressedMeshShapeTreeDataRun", hkcdStaticMeshTreeBasePrimitiveDataRunBasehknpCompressedMeshShapeTreeDataRunDataClass, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpCompressedMeshShapeTreeDataRunClass
 
 // @f4 0x142b13650
 namespace ns_init_hknpCompressedMeshShapeTreeDataRunDataClass {

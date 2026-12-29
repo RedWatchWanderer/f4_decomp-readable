@@ -825,7 +825,6 @@ void BSNavmeshMath::RandomPointOnTriangle(const NiPoint3& first, const NiPoint3&
 }   // namespace ns_BSNavmeshMath_RandomPointOnTriangle
 
 // @f4 0x1424c9680
-namespace ns_BSNavmeshMath_SqrLengthFromVerticalSegment {
 float BSNavmeshMath_SqrLengthFromVerticalSegment(uint64_t arPoint, uint64_t arSegmentMidPoint, float afSegmentHalfHeight)
 {
     const float value1 = *reinterpret_cast<const float*>(arSegmentMidPoint + 0x8);
@@ -850,7 +849,6 @@ float BSNavmeshMath_SqrLengthFromVerticalSegment(uint64_t arPoint, uint64_t arSe
     const float value6 = *reinterpret_cast<const float*>(arSegmentMidPoint);
     return (((value4 - value5) * (value4 - value5)) + ((value3 - value6) * (value3 - value6)));
 }
-}   // namespace ns_BSNavmeshMath_SqrLengthFromVerticalSegment
 
 // @f4 0x1424ca620
 namespace ns_BSNavmeshMath_CalculateTriangleNormalAndArea {
@@ -923,7 +921,6 @@ void BSNavmeshMath::Intersect2(float const* const aV0, float const* const aV1, f
 }   // namespace ns_BSNavmeshMath_Intersect2
 
 // @f4 0x142b390e0
-namespace ns_init_DEG_1_BSNavmeshMath {
 extern float DEG_TO_RAD_BSNavmeshMath;
 extern float DEG_1_BSNavmeshMath;
 
@@ -931,10 +928,8 @@ void init_DEG_1_BSNavmeshMath()
 {
     DEG_1_BSNavmeshMath = DEG_TO_RAD_BSNavmeshMath;
 }
-}   // namespace ns_init_DEG_1_BSNavmeshMath
 
 // @f4 0x142b39100
-namespace ns_init_DEG_360_BSNavmeshMath {
 extern float DEG_1_BSNavmeshMath;
 extern float real_43b40000;
 extern float DEG_360_BSNavmeshMath;
@@ -943,4 +938,3 @@ void init_DEG_360_BSNavmeshMath()
 {
 	DEG_360_BSNavmeshMath = real_43b40000 * DEG_1_BSNavmeshMath;
 }
-}   // namespace ns_init_DEG_360_BSNavmeshMath

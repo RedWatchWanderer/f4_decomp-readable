@@ -455,7 +455,6 @@ int64_t Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_NodeRe
 }   // namespace ns_Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_FixedSizeHash_NodeRef
 
 // @f4 0x14233a630
-namespace ns_Scaleform_HashSetBase_findIndexCore_Render_SourceFormatHash_ResultFormat_FixedSizeHash {
 int64_t Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_FixedSizeHash(int64_t *self,int *key,int64_t hashValue)
 {
   int64_t *value1;
@@ -476,25 +475,20 @@ int64_t Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_FixedS
   }
   return -1;
 }
-}   // namespace ns_Scaleform_HashSetBase_findIndexCore_Render_SourceFormatHash_ResultFormat_FixedSizeHash
 
 // @f4 0x14233a6a0
-namespace ns_Scaleform_Hash_ctor_Render {
 Pointer* Scaleform_Hash_ctor_Render(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_Scaleform_Hash_ctor_Render
 
 // @f4 0x14233a6b0
-namespace ns_Scaleform_HashLH_ctor {
 Pointer* Scaleform_HashLH_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_Scaleform_HashLH_ctor
 
 // @f4 0x14233a6c0
 namespace ns_Scaleform_HashNode_ctor_D3D1x_Shader {
@@ -517,7 +511,6 @@ Block40_Scaleform_HashNode_ctor_D3D1x_Shader* Block40_Scaleform_HashNode_ctor_D3
 }   // namespace ns_Scaleform_HashNode_ctor_D3D1x_Shader
 
 // @f4 0x14233a6f0
-namespace ns_Scaleform_HashNode_ctor_Render_SourceFormatHash_ResultFormat_FixedSizeHash_NodeRef {
 uint64_t Scaleform_HashNode_ctor_Render_SourceFormatHash_ResultFormat_FixedSizeHash_NodeRef(uint64_t self, uint64_t src)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(src);
@@ -534,25 +527,20 @@ uint64_t Scaleform_HashNode_ctor_Render_SourceFormatHash_ResultFormat_FixedSizeH
     *reinterpret_cast<uint64_t*>(self + 0x20) = value11;
     return self;
 }
-}   // namespace ns_Scaleform_HashNode_ctor_Render_SourceFormatHash_ResultFormat_FixedSizeHash_NodeRef
 
 // @f4 0x14233a720
-namespace ns_Scaleform_HashSet_ctor_SourceFormatHash {
 Pointer* Scaleform_HashSet_ctor_SourceFormatHash(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_Scaleform_HashSet_ctor_SourceFormatHash
 
 // @f4 0x14233a730
-namespace ns_Scaleform_HashSetBase_ctor_SourceFormatHash {
 Pointer* Scaleform_HashSetBase_ctor_SourceFormatHash(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_Scaleform_HashSetBase_ctor_SourceFormatHash
 
 // @f4 0x14233a740
 namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_Render_SourceFormatHash_ResultFormat_FixedSizeHash_int64 {
@@ -690,24 +678,20 @@ extern "C" TargetStruct* Scaleform_Render_MultiKeyCollection_ctor(TargetStruct* 
 }   // namespace ns_Scaleform_Render_MultiKeyCollection_ctor
 
 // @f4 0x14233a810
-namespace ns_Scaleform_Render_PagedItemBuffer_ctor {
 TwoPointers* Scaleform_Render_PagedItemBuffer_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;
     ptr->second = nullptr;
     return ptr;
 }
-}   // namespace ns_Scaleform_Render_PagedItemBuffer_ctor
 
 // @f4 0x14233a820
-namespace ns_Scaleform_Render_PagedItemBuffer_Scaleform_Render_VertexElement_32_ctor {
 TwoPointers* Scaleform_Render_PagedItemBuffer_Scaleform_Render_VertexElement_32_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;
     ptr->second = nullptr;
     return ptr;
 }
-}   // namespace ns_Scaleform_Render_PagedItemBuffer_Scaleform_Render_VertexElement_32_ctor
 
 // @f4 0x14233a830
 namespace ns_Scaleform_Ptr_ID3D11InputLayout_ctor {
@@ -896,7 +880,6 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_SystemVertexFormat(void* apThi
 }   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_SystemVertexFormat
 
 // @f4 0x14233aec0
-namespace ns_Scaleform_Render_D3D1x_ShaderManager_scalar_deleting_dtor {
 void Scaleform_Render_D3D1x_ShaderManager_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -909,7 +892,6 @@ void* Scaleform_Render_D3D1x_ShaderManager_scalar_deleting_dtor(void* apArg1, in
     }
     return apArg1;
 }
-}   // namespace ns_Scaleform_Render_D3D1x_ShaderManager_scalar_deleting_dtor
 
 // @f4 0x14233aef0
 namespace ns_Scaleform_Render_D3D1x_SysVertexFormat_scalar_deleting_dtor {
@@ -1079,7 +1061,6 @@ template VertexFormat* MultiKeyCollection<VertexElement, VertexFormat, 32, 8>::A
 }   // namespace ns_Scaleform_Render_MultiKeyCollection_Add
 
 // @f4 0x14233b060
-namespace ns_Scaleform_Render_PagedItemBuffer_AddItem_MultiKeyCollection {
 extern void Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection(uint64_t, uint64_t);
 
 int64_t Scaleform_Render_PagedItemBuffer_AddItem(int64_t self)
@@ -1097,7 +1078,6 @@ int64_t Scaleform_Render_PagedItemBuffer_AddItem(int64_t self)
   *value1 = *value1 + 1;
   return value2;
 }
-}   // namespace ns_Scaleform_Render_PagedItemBuffer_AddItem_MultiKeyCollection
 
 // @f4 0x14233b0b0
 namespace ns_Scaleform_Render_PagedItemBuffer_AddItems {
@@ -1216,12 +1196,10 @@ void Scaleform_Render_D3D1x_ShaderInterface_BeginScene(ResetOwner* self)
 }   // namespace ns_Scaleform_Render_D3D1x_ShaderInterface_BeginScene
 
 // @f4 0x14233b1b0
-namespace ns_Scaleform_Render_D3D1x_ShaderManager_BeginScene {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_D3D1x_ShaderManager_BeginScene()
 {
 }
-}   // namespace ns_Scaleform_Render_D3D1x_ShaderManager_BeginScene
 
 // @f4 0x14233b1c0
 namespace ns_Scaleform_HashSetBase_CheckExpand_SourceFormatHash {
@@ -1366,12 +1344,10 @@ void Scaleform_Render_MultiKeyCollection_Clear(ListNodeHolder* self)
 }   // namespace ns_Scaleform_Render_MultiKeyCollection_Clear
 
 // @f4 0x14233b330
-namespace ns_Scaleform_Render_D3D1x_ShaderManager_EndScene {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_D3D1x_ShaderManager_EndScene()
 {
 }
-}   // namespace ns_Scaleform_Render_D3D1x_ShaderManager_EndScene
 
 // @f4 0x14233b340
 namespace ns_Scaleform_Render_MultiKeyCollection_Find {

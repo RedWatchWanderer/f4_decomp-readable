@@ -211,14 +211,12 @@ void BGSCameraPathManager_CreateDefaultPath(CameraPathOwner* owner)
 }   // namespace ns_BGSCameraPathManager_CreateDefaultPath
 
 // @f4 0x1404a1f10
-namespace ns_BGSCameraPathManager_GetDefaultPath {
 extern void* BGSCameraPathManager_pDefaultPath;
 
 void* BGSCameraPathManager_GetDefaultPath()
 {
     return BGSCameraPathManager_pDefaultPath;
 }
-}   // namespace ns_BGSCameraPathManager_GetDefaultPath
 
 // @f4 0x1404a1f20
 namespace ns_BGSCameraPathManager_AddLoadedPath {
@@ -517,7 +515,6 @@ BGSCameraPath* BGSCameraPathManager_GetCameraPathToPlay(CameraPathCollection* co
 }   // namespace ns_BGSCameraPathManager_GetCameraPathToPlay
 
 // @f4 0x1404a22e0
-namespace ns_BGSCameraPathManager_lambda_5195af63_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -530,7 +527,6 @@ bool BGSCameraPathManager_lambda_5195af63_operator_call(const uint32_t& key, voi
     }
     return false;
 }
-}   // namespace ns_BGSCameraPathManager_lambda_5195af63_operator_call
 
 // @f4 0x1404a2360
 namespace ns_BGSCameraPathManager_lambda_ab133951_operator_call {
@@ -577,7 +573,6 @@ bool BGSCameraPathManager_lambda_aab047e1_operator_call(void* unused, Record** r
 }   // namespace ns_BGSCameraPathManager_lambda_aab047e1_operator_call
 
 // @f4 0x1404a2440
-namespace ns_BGSCameraPathManager_lambda_aab047e1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -594,7 +589,6 @@ bool BGSCameraPathManager_lambda_aab047e1_helper_func_cdecl(ManagedObject* const
     }
     return true;
 }
-}   // namespace ns_BGSCameraPathManager_lambda_aab047e1_helper_func_cdecl
 
 // @f4 0x1404a24c0
 namespace ns_BGSCameraPathManager_lambda_ea9478a6_operator_call {
@@ -609,7 +603,6 @@ bool BGSCameraPathManager_lambda_ea9478a6_operator_call(void*, void* entry)
 }   // namespace ns_BGSCameraPathManager_lambda_ea9478a6_operator_call
 
 // @f4 0x1404a24e0
-namespace ns_BGSCameraPathManager_lambda_ea9478a6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -620,7 +613,6 @@ bool BGSCameraPathManager_lambda_ea9478a6_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_BGSCameraPathManager_lambda_ea9478a6_helper_func_cdecl
 
 // @f4 0x1404a2510
 namespace ns_NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_ctor {
@@ -722,7 +714,6 @@ void* NiTArray_scalar_deleting_dtor_BGSCameraPath(void** self, uint32_t flags) {
 }   // namespace ns_NiTArray_scalar_deleting_dtor_BGSCameraPath
 
 // @f4 0x1404a2670
-namespace ns_NiTPrimitiveArray_BGSCameraPath_scalar_deleting_dtor {
 // NiTPrimitiveArray<BGSCameraPath *> scalar deleting destructor // src: PDB 1.10.155
 
 extern const void *NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_vftable[];
@@ -747,7 +738,6 @@ void *NiTPrimitiveArray_BGSCameraPath_scalar_deleting_dtor(void *pThis, int a2)
     }
     return pThis;
 }
-}   // namespace ns_NiTPrimitiveArray_BGSCameraPath_scalar_deleting_dtor
 
 // @f4 0x1404a26e0
 namespace ns_NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_Add {

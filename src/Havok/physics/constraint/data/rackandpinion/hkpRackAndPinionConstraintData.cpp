@@ -335,18 +335,14 @@ Object* hkpRackAndPinionConstraintAtom_ctor(Object* apThis)
 }   // namespace ns_hkpRackAndPinionConstraintAtom_ctor
 
 // @f4 0x141f77090
-namespace ns_hkpRackAndPinionConstraintData_Atoms_getAtoms {
 void* hkpRackAndPinionConstraintData_Atoms_getAtoms(void* value)
 {
     return value;
 }
-}   // namespace ns_hkpRackAndPinionConstraintData_Atoms_getAtoms
 
 // @f4 0x141f770a0
-namespace ns_hkpRackAndPinionConstraintData_Atoms_getSizeOfAllAtoms {
 // src: reasoned - constant getter
 int hkpRackAndPinionConstraintData_Atoms_getSizeOfAllAtoms()
 {
     return 0xa0;
 }
-}   // namespace ns_hkpRackAndPinionConstraintData_Atoms_getSizeOfAllAtoms

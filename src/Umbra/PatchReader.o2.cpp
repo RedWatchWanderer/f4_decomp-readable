@@ -5,8 +5,6 @@
 #include <math.h>
 
 // @f4 0x14291d420
-namespace ns_Umbra_PatchReader_ctor {
 void* Umbra_PatchReader_ctor(void* self) {
     return self;
 }
-}   // namespace ns_Umbra_PatchReader_ctor

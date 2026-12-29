@@ -934,7 +934,6 @@ bool BGSImpactDataSet_lambda_29158408_helper_func_cdecl(void* const& item)
 }   // namespace ns_BGSImpactDataSet_lambda_29158408_helper_func_cdecl
 
 // @f4 0x1404ad3f0
-namespace ns_BSTBTreePolicy_ClearEachImpl_BGSImpactData {
 extern void BSTBTreePolicy_ClearNode_BGSImpactData(void* self, void* a2, void* arg, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
@@ -951,7 +950,6 @@ void BSTBTreePolicy_ClearEachImpl_BGSImpactData(void* self, void* arg, bool free
     }
     *reinterpret_cast<uint32_t*>(base + 0x8) = 0;
 }
-}   // namespace ns_BSTBTreePolicy_ClearEachImpl_BGSImpactData
 
 // @f4 0x1404ad450
 namespace ns_BSTBTreePolicy_ClearEachImpl_BGSTextureSet {
@@ -2550,7 +2548,6 @@ void BSTBTreePolicy_ClearImpl_BGSTextureSet(void* self, bool freeNodes)
 }   // namespace ns_BSTBTreePolicy_ClearImpl_BGSTextureSet
 
 // @f4 0x1404af4a0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSImpactData {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2566,7 +2563,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSImpactData(void*, void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSImpactData
 
 // @f4 0x1404af4e0
 namespace ns_BSTBTreePolicy_DeleteNode_BGSImpactData {
@@ -2871,13 +2867,11 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSImpactDataSet_2(void* r
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSImpactDataSet_2
 
 // @f4 0x1404af830
-namespace ns_BSTScatterTableKernel_HashToIndex_BGSImpactData {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BGSImpactData(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BGSImpactData
 
 // @f4 0x1404af840
 namespace ns_BSTScatterTableKernel_InitializeTable_BGSImpactData {
@@ -3040,10 +3034,8 @@ void* BSTScrapSet_Entry_QKey_BGSImpactData(void* self) { return self; }
 }   // namespace ns_BSTScrapSet_Entry_QKey_BGSImpactData
 
 // @f4 0x1404afa40
-namespace ns_BSTScrapSet_Entry_QKey_BGSTextureSet {
 // Returns the object itself.
 void* BSTScrapSet_Entry_QKey_BGSTextureSet(void* self) { return self; }
-}   // namespace ns_BSTScrapSet_Entry_QKey_BGSTextureSet
 
 // @f4 0x1404afa50
 namespace ns_BSTBTreePolicy_Node_QLeftEntryNode_BGSImpactData {
@@ -3442,7 +3434,6 @@ void BSTBTreePolicy_ShiftRight_BGSImpactData(uint64_t* items, uint32_t index, ui
 }   // namespace ns_BSTBTreePolicy_ShiftRight_BGSImpactData
 
 // @f4 0x1404b01a0
-namespace ns_BSTBTreePolicy_ShiftRight_BGSTextureSet {
 // Shifts the slots above index up by one in both 64-bit arrays.
 void BSTBTreePolicy_ShiftRight_BGSTextureSet(uint64_t* items, uint32_t index, uint32_t last)
 {
@@ -3453,7 +3444,6 @@ void BSTBTreePolicy_ShiftRight_BGSTextureSet(uint64_t* items, uint32_t index, ui
     memmove_s(items + index + 1, count * sizeof(uint64_t), items + index, count * sizeof(uint64_t));
     memmove_s(items + index + 8, count * sizeof(uint64_t), items + index + 7, count * sizeof(uint64_t));
 }
-}   // namespace ns_BSTBTreePolicy_ShiftRight_BGSTextureSet
 
 // @f4 0x1429cfdd0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSImpactDataSet {

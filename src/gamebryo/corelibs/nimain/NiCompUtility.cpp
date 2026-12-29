@@ -29,7 +29,6 @@ void NiCompUtility::DecompressFloatArray(short const* psSrcArray,
 }   // namespace ns_NiCompUtility_DecompressFloatArray
 
 // @f4 0x142972200
-namespace ns_NiCompUtility_GetMinMax {
 // NiCompUtility::GetMinMax  // src: PDB 1.10.155
 void NiCompUtility_GetMinMax(const float* pfArray, int uiCount, float* pfMin, float* pfMax)
 {
@@ -76,4 +75,3 @@ void NiCompUtility_GetMinMax(const float* pfArray, int uiCount, float* pfMin, fl
         } while (uiTailCount != 0);
     }
 }
-}   // namespace ns_NiCompUtility_GetMinMax

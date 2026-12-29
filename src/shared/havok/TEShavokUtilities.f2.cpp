@@ -55,7 +55,6 @@ float TESHavokUtilities::ScaleGameplayImpulseForce(float afBaseForce, unsigned i
 }   // namespace ns_TESHavokUtilities_ScaleGameplayImpulseForce
 
 // @f4 0x14063bd50
-namespace ns_TESHavokUtilities_GetDamageForImpact {
 extern float fPhysicsDamage1Mass_uValue_str;
 extern float fPhysicsDamage2Mass_uValue_str;
 extern float fPhysicsDamage3Mass_uValue_str;
@@ -83,4 +82,3 @@ float TESHavokUtilities_GetDamageForImpact(float value, float factor)
         result = fPhysicsDamageSpeedMult_uValue_str * factor + fPhysicsDamageSpeedBase_uValue_str;
     return result * multiplier;
 }
-}   // namespace ns_TESHavokUtilities_GetDamageForImpact

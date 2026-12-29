@@ -882,7 +882,6 @@ void TESShout_Preload(uint64_t self)
 }   // namespace ns_TESShout_Preload
 
 // @f4 0x140558c40
-namespace ns_TESShout_Unload {
 uint64_t MagicItem_Unload(uint64_t, uint8_t);
 
 void TESShout_Unload(uint64_t self)
@@ -901,7 +900,6 @@ void TESShout_Unload(uint64_t self)
         }
     }
 }
-}   // namespace ns_TESShout_Unload
 
 // @f4 0x140558c80
 namespace ns_TESShout_Rumble {
@@ -1061,7 +1059,6 @@ bool TESShout_lambda_8eecd80f_operator_call(const uint32_t& key, void* const& it
 }   // namespace ns_TESShout_lambda_8eecd80f_operator_call
 
 // @f4 0x140558f90
-namespace ns_TESShout_lambda_21ca8bef_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -1072,7 +1069,6 @@ bool TESShout_lambda_21ca8bef_operator_call(uint32_t* key, uint64_t* value) {
     }
     return false;
 }
-}   // namespace ns_TESShout_lambda_21ca8bef_operator_call
 
 // @f4 0x140559020
 namespace ns_TESShout_lambda_641f8fb8_operator_call {
@@ -1087,7 +1083,6 @@ bool TESShout_lambda_641f8fb8_operator_call(void*, void* entry)
 }   // namespace ns_TESShout_lambda_641f8fb8_operator_call
 
 // @f4 0x140559040
-namespace ns_TESShout_lambda_641f8fb8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -1098,7 +1093,6 @@ bool TESShout_lambda_641f8fb8_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_TESShout_lambda_641f8fb8_helper_func_cdecl
 
 // @f4 0x140559070
 namespace ns_TESShout_lambda_dd80361e_operator_call {
@@ -1149,7 +1143,6 @@ bool TESShout_lambda_dd80361e_helper_func_cdecl(ManagedObject* const& object)
 }   // namespace ns_TESShout_lambda_dd80361e_helper_func_cdecl
 
 // @f4 0x1405591b0
-namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_30eb5cf8 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_3f69ae31_lambda_b926c904(void* element, void* first, void* second);
 
@@ -1163,7 +1156,6 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_30eb5cf8(PointerL
     }
     return result;
 }
-}   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_30eb5cf8
 
 // @f4 0x140559230
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_3f69ae31_lambda_b926c904 {
@@ -1642,13 +1634,11 @@ bool PointerPair::TESShout_Variation_IsValid() const
 }   // namespace ns_TESShout_Variation_IsValid
 
 // @f4 0x1405597e0
-namespace ns_TESShout_QSpell {
 // src: reasoned - reads a 64-bit slot from records spaced three slots apart after fourteen leading slots.
 unsigned __int64 GetStridedRecordValue(const unsigned __int64* values, int index)
 {
     return values[static_cast<__int64>(index) * 3 + 14];
 }
-}   // namespace ns_TESShout_QSpell
 
 // @f4 0x1429d2450
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESShout {
@@ -1663,7 +1653,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESShout()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESShout
 
 // @f4 0x1429d2460
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESShout {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESShout();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1672,7 +1661,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESShout()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESShout);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESShout
 
 // @f4 0x1429d29b0
 namespace ns_init_sShoutFactory {
@@ -1691,13 +1679,11 @@ void init_sShoutFactory()
 }   // namespace ns_init_sShoutFactory
 
 // @f4 0x142b6cc40
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESShout {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESShout()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESShout
 
 // @f4 0x142b6cc50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESShout {

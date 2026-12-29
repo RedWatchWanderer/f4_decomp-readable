@@ -12266,7 +12266,6 @@ extern "C" uint64_t* BSTArray_BSTEventSink_FusionCoreEjected_Event_BSTArrayHeapA
 }   // namespace ns_BSTArray_BSTEventSink_FusionCoreEjected_Event_BSTArrayHeapAllocator_end
 
 // @f4 0x140efa8c0
-namespace ns_BSTArray_end_HolotapeStateChanged {
 extern "C" uint64_t* BSTArray_end_HolotapeStateChanged(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12280,7 +12279,6 @@ extern "C" uint64_t* BSTArray_end_HolotapeStateChanged(SourceStruct* self, uint6
 
     return dest;
 }
-}   // namespace ns_BSTArray_end_HolotapeStateChanged
 
 // @f4 0x140efa8f0
 namespace ns_BSTArray_BSTEventSink_InvestmentMade_Event_BSTArrayHeapAllocator_end {
@@ -13282,7 +13280,6 @@ void InitializeGrenadeTrajectoryFixedString()
 }   // namespace ns_init_PerkUtilities_GrenadeTrajectoryNameC
 
 // @f4 0x142aa9dc0
-namespace ns_init_PerkUtilities_HighlightedObjectMap {
 void atexit_atonexit(void (*)());
 void atexit_PerkUtilities_HighlightedObjectMap();
 
@@ -13290,7 +13287,6 @@ void init_PerkUtilities_HighlightedObjectMap()
 {
     atexit_atonexit(atexit_PerkUtilities_HighlightedObjectMap);
 }
-}   // namespace ns_init_PerkUtilities_HighlightedObjectMap
 
 // @f4 0x142aa9dd0
 namespace ns_init_MapMarkerLock {

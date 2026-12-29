@@ -4,31 +4,25 @@
 #include "BSTArray.h"
 
 // @f4 0x142bfc050
-namespace ns_atexit_hkContainerDebugAllocator_s_alloc {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char hkContainerDebugAllocator_s_alloc;
 void hkMemoryAllocator_dtor(void *object);
 
 void atexit_hkContainerDebugAllocator_s_alloc() { hkMemoryAllocator_dtor(&hkContainerDebugAllocator_s_alloc); }
-}   // namespace ns_atexit_hkContainerDebugAllocator_s_alloc
 
 // @f4 0x142bfc060
-namespace ns_atexit_hkContainerHeapAllocator_s_alloc {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char hkContainerHeapAllocator_s_alloc;
 void hkMemoryAllocator_dtor(void *object);
 
 void atexit_hkContainerHeapAllocator_s_alloc() { hkMemoryAllocator_dtor(&hkContainerHeapAllocator_s_alloc); }
-}   // namespace ns_atexit_hkContainerHeapAllocator_s_alloc
 
 // @f4 0x142bfc070
-namespace ns_atexit_hkContainerTempAllocator_s_alloc {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char hkContainerTempAllocator_s_alloc;
 void hkMemoryAllocator_dtor(void *object);
 
 void atexit_hkContainerTempAllocator_s_alloc() { hkMemoryAllocator_dtor(&hkContainerTempAllocator_s_alloc); }
-}   // namespace ns_atexit_hkContainerTempAllocator_s_alloc

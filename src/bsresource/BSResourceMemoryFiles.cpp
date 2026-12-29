@@ -659,7 +659,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSResource_ID_BSResourc
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSResource_ID_BSResourceMemoryFiles
 
 // @f4 0x141b8db30
-namespace ns_BSTDefaultScatterTable_ctor_BSResource {
 void BSTScatterTableBase_ctor_BSResource(void* apThis);
 
 void* BSTDefaultScatterTable_ctor_BSResource(void* apThis)
@@ -667,7 +666,6 @@ void* BSTDefaultScatterTable_ctor_BSResource(void* apThis)
 	BSTScatterTableBase_ctor_BSResource(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTDefaultScatterTable_ctor_BSResource
 
 // @f4 0x141b8db50
 namespace ns_BSTHashMap_ctor_BSResource {
@@ -1062,7 +1060,6 @@ extern "C" RefCounted** BSTSmartPointer_operator_assign_MemoryFileBuffer(RefCoun
 }   // namespace ns_BSTSmartPointer_operator_assign_MemoryFileBuffer
 
 // @f4 0x141b8e150
-namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_MemoryFileBuffer {
 void BSTSmartPointer_operator_assign_MemoryFileBuffer(void*, void*);
 
 bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_MemoryFileBuffer(void* apArg1, void* apArg2, void* apArg3)
@@ -1070,7 +1067,6 @@ bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_MemoryFi
     BSTSmartPointer_operator_assign_MemoryFileBuffer(*(void**)apArg1, apArg3);
     return true;
 }
-}   // namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_MemoryFileBuffer
 
 // @f4 0x141b8e170
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MemoryFileBuffer {
@@ -1673,13 +1669,11 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSRe
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSResource_ID_BSResourceMemoryFiles_2
 
 // @f4 0x141b8e8b0
-namespace ns_BSTScatterTableKernel_HashToIndex_MemoryFileBuffer {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_MemoryFileBuffer(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_MemoryFileBuffer
 
 // @f4 0x141b8e8c0
 namespace ns_BSTScatterTableKernel_InitializeTable_BSResource {

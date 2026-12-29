@@ -4,7 +4,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141de1850
-namespace ns_finishLoadedObjecthkbDelayedModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbDelayedModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -14,7 +13,6 @@ void finishLoadedObjecthkbDelayedModifier(void* apThis)
 	if (apThis)
 		hkbDelayedModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbDelayedModifier
 
 // @f4 0x141de1870
 namespace ns_cleanupLoadedObjecthkbDelayedModifier {
@@ -55,7 +53,6 @@ void* getVtablehkbDelayedModifier()
 }   // namespace ns_getVtablehkbDelayedModifier
 
 // @f4 0x142afb180
-namespace ns_init_hkbDelayedModifierClass {
 extern unsigned char hkbDelayedModifier_Members[];
 extern unsigned char hkbDelayedModifier_Default[];
 extern unsigned char hkbDelayedModifierClass[];
@@ -67,7 +64,6 @@ void init_hkbDelayedModifierClass()
 {
     hkClass_ctor(hkbDelayedModifierClass, "hkbDelayedModifier", hkbModifierWrapperClass, 112, 0, 0, 0, 0, hkbDelayedModifier_Members, 4, hkbDelayedModifier_Default, 0, 0, 0);
 }
-}   // namespace ns_init_hkbDelayedModifierClass
 
 // @f4 0x142afb1f0
 namespace ns_init_hkbDelayedModifierTypeInfo {

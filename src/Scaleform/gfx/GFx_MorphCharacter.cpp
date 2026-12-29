@@ -72,7 +72,6 @@ extern "C" TargetObj* Scaleform_GFx_MorphCharacterDef_ctor(volatile TargetObj* s
 }   // namespace ns_Scaleform_GFx_MorphCharacterDef_ctor
 
 // @f4 0x14231fb70
-namespace ns_Scaleform_Array_dtor_Render_FillStyleType {
 void Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH();
 
 void Scaleform_Array_dtor_Render_FillStyleType(void)
@@ -80,7 +79,6 @@ void Scaleform_Array_dtor_Render_FillStyleType(void)
     Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH();
     return;
 }
-}   // namespace ns_Scaleform_Array_dtor_Render_FillStyleType
 
 // @f4 0x14231fb80
 namespace ns_Scaleform_Array_dtor_Render_StrokeStyleType {
@@ -138,7 +136,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Array_dtor_Render_StrokeStyleType
 
 // @f4 0x14231fb90
-namespace ns_Scaleform_ArrayBase_dtor_FillStyleType_AllocatorGH {
 void Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH();
 
 void Scaleform_ArrayBase_dtor_FillStyleType_AllocatorGH(void)
@@ -146,7 +143,6 @@ void Scaleform_ArrayBase_dtor_FillStyleType_AllocatorGH(void)
     Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH();
     return;
 }
-}   // namespace ns_Scaleform_ArrayBase_dtor_FillStyleType_AllocatorGH
 
 // @f4 0x14231fba0
 namespace ns_Scaleform_ArrayBase_dtor_StrokeStyleType_AllocatorGH {
@@ -198,7 +194,6 @@ ArrayBase<StrokeStyleData>::~ArrayBase()
 }   // namespace ns_Scaleform_ArrayBase_dtor_StrokeStyleType_AllocatorGH
 
 // @f4 0x14231fbb0
-namespace ns_Scaleform_ArrayData_dtor_Render_FillStyleType {
 void Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH();
 
 void Scaleform_ArrayData_dtor_Render_FillStyleType(void)
@@ -206,10 +201,8 @@ void Scaleform_ArrayData_dtor_Render_FillStyleType(void)
     Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH();
     return;
 }
-}   // namespace ns_Scaleform_ArrayData_dtor_Render_FillStyleType
 
 // @f4 0x14231fbc0
-namespace ns_Scaleform_ArrayData_dtor_Render_StrokeStyleType {
 void Scaleform_ArrayDataBase_dtor_StrokeStyleType_AllocatorGH();
 
 void Scaleform_ArrayData_dtor_Render_StrokeStyleType(void)
@@ -217,7 +210,6 @@ void Scaleform_ArrayData_dtor_Render_StrokeStyleType(void)
     Scaleform_ArrayDataBase_dtor_StrokeStyleType_AllocatorGH();
     return;
 }
-}   // namespace ns_Scaleform_ArrayData_dtor_Render_StrokeStyleType
 
 // @f4 0x14231fbd0
 namespace ns_Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH {
@@ -323,7 +315,6 @@ void Scaleform_ArrayDataBase_dtor_StrokeStyleType_AllocatorGH(Owner* owner)
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_StrokeStyleType_AllocatorGH
 
 // @f4 0x14231fce0
-namespace ns_Scaleform_GFx_MorphCharacterDef_dtor {
 // src: PC_PDB_2019 0x14231fce0 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t Scaleform_GFx_Resource_vftable[];
@@ -346,10 +337,8 @@ void Scaleform_GFx_MorphCharacterDef_dtor(uint8_t* self)
     }
     *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_Resource_vftable;
 }
-}   // namespace ns_Scaleform_GFx_MorphCharacterDef_dtor
 
 // @f4 0x14231fd40
-namespace ns_Scaleform_Ptr_Scaleform_GFx_ConstShapeWithStyles_operator_assign {
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
 uint64_t Scaleform_Ptr_Scaleform_GFx_ConstShapeWithStyles_operator_assign(uint64_t self, uint64_t src)
@@ -363,7 +352,6 @@ uint64_t Scaleform_Ptr_Scaleform_GFx_ConstShapeWithStyles_operator_assign(uint64
     *reinterpret_cast<uint64_t*>(self) = src;
     return self;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ConstShapeWithStyles_operator_assign
 
 // @f4 0x14231fd90
 namespace ns_Scaleform_GFx_MorphCharacterDef_scalar_deleting_dtor {
@@ -442,10 +430,8 @@ void* Scaleform_GFx_MorphCharacterDef_ScalarDeletingDestructor(Scaleform_GFx_Mor
 }   // namespace ns_Scaleform_GFx_MorphCharacterDef_scalar_deleting_dtor
 
 // @f4 0x14231fee0
-namespace ns_Scaleform_GFx_MorphCharacterDef_ComputeGeometryHash {
 // Returns zero.
 int Scaleform_GFx_MorphCharacterDef_ComputeGeometryHash() { return 0; }
-}   // namespace ns_Scaleform_GFx_MorphCharacterDef_ComputeGeometryHash
 
 // @f4 0x142320120
 namespace ns_Scaleform_GFx_MorphCharacterDef_GetRectBoundsLocal {
@@ -495,13 +481,11 @@ void* Unknown::Scaleform_GFx_MorphCharacterDef_GetShape()
 }   // namespace ns_Scaleform_GFx_MorphCharacterDef_GetShape
 
 // @f4 0x142320150
-namespace ns_Scaleform_GFx_MorphCharacterDef_IsEqualGeometry {
 // Always false (a trivial override).
 bool Scaleform_GFx_MorphCharacterDef_IsEqualGeometry()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_MorphCharacterDef_IsEqualGeometry
 
 // @f4 0x142320160
 namespace ns_Scaleform_GFx_MorphCharacterDef_NeedsResolving {

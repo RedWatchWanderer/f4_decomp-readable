@@ -152,7 +152,6 @@ void Reader::skipCommentTokens(Token& token) {
 }   // namespace ns_Json_Reader_skipCommentTokens
 
 // @f4 0x1414a0660
-namespace ns_std_basic_ostringstream_char_std_char_traits_char_std_allocator_char_str {
 void std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_str(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
 
 unsigned __int64 std_basic_ostringstream_char_std_char_traits_char_std_allocator_char_str(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
@@ -160,10 +159,8 @@ unsigned __int64 std_basic_ostringstream_char_std_char_traits_char_std_allocator
 	std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_str(auiArg0 + 8, auiArg1, auiArg2, auiArg3, 0);
 	return auiArg1;
 }
-}   // namespace ns_std_basic_ostringstream_char_std_char_traits_char_std_allocator_char_str
 
 // @f4 0x1414a0a40
-namespace ns_Json_strnpbrk {
 #undef NDEBUG
 
 // jsoncpp strnpbrk (src: jsoncpp amalgamation, src/lib_json/jsoncpp.cpp)
@@ -181,7 +178,6 @@ const char* Json_strnpbrk(const char* s, const char* accept, size_t n)
 	}
 	return 0;
 }
-}   // namespace ns_Json_strnpbrk
 
 // @f4 0x1414a0be0
 namespace ns_Json_throwLogicError {

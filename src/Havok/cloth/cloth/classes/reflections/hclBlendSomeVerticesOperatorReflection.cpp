@@ -4,12 +4,10 @@
 #include "havok_base.h"
 
 // @f4 0x141df5620
-namespace ns_cleanupLoadedObjecthclBlendSomeVerticesOperatorBlendEntry {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclBlendSomeVerticesOperatorBlendEntry()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclBlendSomeVerticesOperatorBlendEntry
 
 // @f4 0x141df5670
 namespace ns_cleanupLoadedObjecthclBlendSomeVerticesOperator {
@@ -405,7 +403,6 @@ void hkArray_clearAndDeallocate_hclBlendSomeVerticesOperator(PhysicsArrayStorage
 }   // namespace ns_hkArray_clearAndDeallocate_hclBlendSomeVerticesOperator
 
 // @f4 0x142b0b180
-namespace ns_init_hclBlendSomeVerticesOperatorBlendEntryClass {
 struct hkClass;
 struct hkClassEnum;
 struct hkClassInterface;
@@ -426,10 +423,8 @@ void init_hclBlendSomeVerticesOperatorBlendEntryClass()
     hkClass_ctor(&hclBlendSomeVerticesOperatorBlendEntryClass, "hclBlendSomeVerticesOperatorBlendEntry",
         0, 8, 0, 0, 0, 0, hclBlendSomeVerticesOperator_BlendEntryClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclBlendSomeVerticesOperatorBlendEntryClass
 
 // @f4 0x142b0b1e0
-namespace ns_init_hclBlendSomeVerticesOperatorClass {
 extern unsigned char hclBlendSomeVerticesOperatorEnums[];
 extern unsigned char hclBlendSomeVerticesOperatorClass_Members[];
 extern unsigned char hclOperatorClass[];
@@ -441,10 +436,8 @@ void init_hclBlendSomeVerticesOperatorClass()
 {
     hkClass_ctor(hclBlendSomeVerticesOperatorClass, "hclBlendSomeVerticesOperator", hclOperatorClass, 64, 0, 0, hclBlendSomeVerticesOperatorEnums, 1, hclBlendSomeVerticesOperatorClass_Members, 7, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hclBlendSomeVerticesOperatorClass
 
 // @f4 0x142b0b250
-namespace ns_init_hclBlendSomeVerticesOperatorTypeInfo {
 extern const char* hclBlendSomeVerticesOperatorTypeInfo;
 extern const char* hclBlendSomeVerticesOperatorTypeInfo_m_scopedName;
 extern void* hclBlendSomeVerticesOperatorTypeInfo_m_finishLoadedObjectFunction;
@@ -465,4 +458,3 @@ void init_hclBlendSomeVerticesOperatorTypeInfo()
 	hclBlendSomeVerticesOperatorTypeInfo_m_vtable = pType;
 	hclBlendSomeVerticesOperatorTypeInfo_m_size = 0x40;
 }
-}   // namespace ns_init_hclBlendSomeVerticesOperatorTypeInfo

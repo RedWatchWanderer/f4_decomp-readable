@@ -475,7 +475,6 @@ void NiControllerSequence_CreateSequenceFromFile_char(void* apArg1, int apArg2, 
 }   // namespace ns_NiControllerSequence_CreateSequenceFromFile_char
 
 // @f4 0x141c133b0
-namespace ns_NiControllerSequence_CreateAllSequencesFromFile_char {
 void NiStream_ctor(uint64_t);
 void NiStream_dtor(uint64_t);
 uint64_t NiStream_Load_char(uint64_t, uint64_t);
@@ -500,7 +499,6 @@ uint8_t NiControllerSequence_CreateAllSequencesFromFile_char(uint64_t pcFilename
   NiStream_dtor((uint64_t)(value4));
   return value2;
 }
-}   // namespace ns_NiControllerSequence_CreateAllSequencesFromFile_char
 
 // @f4 0x141c136f0
 namespace ns_NiControllerSequence_SetPhase {
@@ -656,7 +654,6 @@ void Owner::NiControllerSequence_RemoveInterpolator(uint32_t index)
 }   // namespace ns_NiControllerSequence_RemoveInterpolator
 
 // @f4 0x141c13980
-namespace ns_NiControllerSequence_RemoveInterpolator_NiPointer {
 // src: PC_PDB_2019 0x141c13980 (declaration types; members are read and written at byte offsets)
 
 void NiControllerSequence_IDTag_ClearValues(uint8_t*);
@@ -712,7 +709,6 @@ void NiControllerSequence_RemoveInterpolator_NiPointer(uint8_t* self, uint32_t u
         v3 = (uint64_t)0;
     }
 }
-}   // namespace ns_NiControllerSequence_RemoveInterpolator_NiPointer
 
 // @f4 0x141c14300
 namespace ns_NiControllerSequence_GetTimeAt_NiTextKeyMatch {
@@ -1131,7 +1127,6 @@ void NiControllerSequence_IDTag_SaveBinary(Fields* fields, void* stream)
 }   // namespace ns_NiControllerSequence_IDTag_SaveBinary
 
 // @f4 0x141c14910
-namespace ns_NiControllerSequence_IDTag_LoadBinary {
 uint64_t NiStream_LoadFixedString(uint64_t, uint64_t);
 
 uint64_t NiControllerSequence_IDTag_LoadBinary(uint64_t self, uint64_t kStream)
@@ -1142,10 +1137,8 @@ uint64_t NiControllerSequence_IDTag_LoadBinary(uint64_t self, uint64_t kStream)
     NiStream_LoadFixedString(kStream, self + 0x18);
     return NiStream_LoadFixedString(kStream, self + 0x20);
 }
-}   // namespace ns_NiControllerSequence_IDTag_LoadBinary
 
 // @f4 0x141c14970
-namespace ns_NiControllerSequence_IDTag_HandleDeprecatedExtraData {
 uint8_t BSFixedString_ctor(uint8_t *);
 uint64_t BSFixedString_ctor_char(uint8_t *, char *);
 void BSFixedString_dtor(uint8_t *);
@@ -1200,7 +1193,6 @@ void NiControllerSequence_IDTag_HandleDeprecatedExtraData(uint8_t *self,uint8_t 
     BSFixedString_dtor(home_20);
     return;
 }
-}   // namespace ns_NiControllerSequence_IDTag_HandleDeprecatedExtraData
 
 // @f4 0x141c14b70
 namespace ns_NiControllerSequence_AddInterpolator_IDTag {
@@ -3306,7 +3298,6 @@ bool NiControllerSequence::VerifyMatchingMorphKeys(NiControllerSequence* pkTimeS
 }   // namespace ns_NiControllerSequence_VerifyMatchingMorphKeys
 
 // @f4 0x141c189e0
-namespace ns_CreateNS_NiControllerSequence_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiControllerSequence_CreateObject();
 
@@ -3315,7 +3306,6 @@ void CreateNS_NiControllerSequence_Create(void)
     NiControllerSequence_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiControllerSequence_Create
 
 // @f4 0x141c189f0
 namespace ns_NiBinaryStreamLoadEnum_NiTimeController_CycleType {
@@ -3534,7 +3524,6 @@ Object2* NiMultiTargetTransformController_ctor_ushort(Object2* controller, uint1
 }   // namespace ns_NiMultiTargetTransformController_ctor_ushort
 
 // @f4 0x141c18e80
-namespace ns_NiTextKeyMatch_ctor {
 uint64_t BSFixedString_ctor(uint64_t);
 uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 
@@ -3553,10 +3542,8 @@ uint64_t NiTextKeyMatch_ctor(uint64_t self, uint64_t kMatchKey)
     BSFixedString_operator_assign(self + 0x18, kMatchKey);
     return self;
 }
-}   // namespace ns_NiTextKeyMatch_ctor
 
 // @f4 0x141c18ff0
-namespace ns_NiControllerSequence_IDTag_dtor {
 uint64_t BSFixedString_dtor(uint64_t);
 
 uint64_t NiControllerSequence_IDTag_dtor(uint64_t self)
@@ -3567,7 +3554,6 @@ uint64_t NiControllerSequence_IDTag_dtor(uint64_t self)
     BSFixedString_dtor(self + 0x8);
     return BSFixedString_dtor(self);
 }
-}   // namespace ns_NiControllerSequence_IDTag_dtor
 
 // @f4 0x141c19030
 namespace ns_NiControllerSequence_InterpArrayItem_dtor {
@@ -3603,7 +3589,6 @@ void PointerPair::NiControllerSequence_InterpArrayItem_dtor()
 }   // namespace ns_NiControllerSequence_InterpArrayItem_dtor
 
 // @f4 0x141c19090
-namespace ns_NiTextKeyMatch_dtor {
 uint64_t BSFixedString_dtor(uint64_t);
 
 extern unsigned char NiTextKeyMatch_vftable[];
@@ -3619,10 +3604,8 @@ uint64_t NiTextKeyMatch_dtor(uint64_t self)
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     return reinterpret_cast<uintptr_t>(NiRefObject_vftable);
 }
-}   // namespace ns_NiTextKeyMatch_dtor
 
 // @f4 0x141c190d0
-namespace ns_NiPointer_BSAnimNote_operator_assign_NiControllerSequence {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSAnimNote_operator_assign_NiControllerSequence(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -3638,7 +3621,6 @@ OwnedRef** NiPointer_BSAnimNote_operator_assign_NiControllerSequence(OwnedRef** 
     }
     return destination;
 }
-}   // namespace ns_NiPointer_BSAnimNote_operator_assign_NiControllerSequence
 
 // @f4 0x141c19110
 namespace ns_NiPointer_BSAnimNote_operator_assign_NiControllerSequence_2 {
@@ -3715,7 +3697,6 @@ RefCell42a* NiPointer_BSMultiTargetTreadTransfController_operator_assign(RefCell
 }   // namespace ns_NiPointer_BSMultiTargetTreadTransfController_operator_assign
 
 // @f4 0x141c19190
-namespace ns_NiPointer_NiInterpController_operator_assign_NiControllerSequence {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiInterpController_operator_assign_NiControllerSequence(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -3731,7 +3712,6 @@ OwnedRef** NiPointer_NiInterpController_operator_assign_NiControllerSequence(Own
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiInterpController_operator_assign_NiControllerSequence
 
 // @f4 0x141c191d0
 namespace ns_NiPointer_NiInterpController_operator_assign_NiControllerSequence_2 {
@@ -3991,7 +3971,6 @@ RefCell42a* NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence_2(
 }   // namespace ns_NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence_2
 
 // @f4 0x141c19390
-namespace ns_NiControllerSequence_IDTag_operator_assign {
 void BSFixedString_operator_assign(void*, void*);
 
 void* NiControllerSequence_IDTag_operator_assign(void* apArg1, void* apArg2)
@@ -4007,10 +3986,8 @@ void* NiControllerSequence_IDTag_operator_assign(void* apArg1, void* apArg2)
                    reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg2) + 0x20));
     return apArg1;
 }
-}   // namespace ns_NiControllerSequence_IDTag_operator_assign
 
 // @f4 0x141c193f0
-namespace ns_NiControllerSequence_InterpArrayItem_operator_assign {
 // src: PC_PDB_2019 0x141c193f0 (declaration types; members are read and written at byte offsets)
 
 uint8_t* NiControllerSequence_InterpArrayItem_operator_assign(uint8_t* self, uint8_t* a1)
@@ -4062,7 +4039,6 @@ uint8_t* NiControllerSequence_InterpArrayItem_operator_assign(uint8_t* self, uin
     *(uint8_t*)(self + 0x19) = (uint8_t)*(uint8_t*)(a1 + 0x19);
     return self;
 }
-}   // namespace ns_NiControllerSequence_InterpArrayItem_operator_assign
 
 // @f4 0x141c195b0
 namespace ns_NiPointer_BSAnimNote_vector_deleting_dtor {
@@ -4204,7 +4180,6 @@ void NiControllerSequence_IDTag_default_ctor_closure(Object* apArg1)
 }   // namespace ns_NiControllerSequence_IDTag_default_ctor_closure
 
 // @f4 0x141c19ac0
-namespace ns_NiControllerSequence_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -4224,10 +4199,8 @@ void* NiControllerSequence_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiControllerSequence_scalar_deleting_dtor
 
 // @f4 0x141c19b20
-namespace ns_NiMultiTargetTransformController_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -4247,7 +4220,6 @@ void* NiMultiTargetTransformController_scalar_deleting_dtor(void* apArg1, int ap
     }
     return apArg1;
 }
-}   // namespace ns_NiMultiTargetTransformController_scalar_deleting_dtor
 
 // @f4 0x141c19b80
 namespace ns_NiTextKeyMatch_scalar_deleting_dtor {
@@ -4621,7 +4593,6 @@ void* Unk::NiSequence_GetTextKeys()
 }   // namespace ns_NiSequence_GetTextKeys
 
 // @f4 0x141c1a1a0
-namespace ns_NiTextKeyMatch_IsKeyMatch {
 uint64_t BSFixedString_operator_assign(uint64_t);
 
 uint8_t NiTextKeyMatch_IsKeyMatch(uint64_t self, uint64_t kTextKey)
@@ -4634,7 +4605,6 @@ uint8_t NiTextKeyMatch_IsKeyMatch(uint64_t self, uint64_t kTextKey)
     }
     return 0;
 }
-}   // namespace ns_NiTextKeyMatch_IsKeyMatch
 
 // @f4 0x141c1a1d0
 namespace ns_NiControllerSequence_IDTag_IsTransformController {
@@ -4867,7 +4837,6 @@ void NiControllerSequence_SetState(StateOwner* owner, uint32_t mode)
 }   // namespace ns_NiControllerSequence_SetState
 
 // @f4 0x142af07e0
-namespace ns_init_NiControllerSequence_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiControllerSequence_ms_RTTI;
@@ -4879,14 +4848,11 @@ void init_NiControllerSequence_ms_RTTI()
 {
     NiRTTI_ctor(&NiControllerSequence_ms_RTTI, "NiControllerSequence", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_NiControllerSequence_ms_RTTI
 
 // @f4 0x142bfe1e0
-namespace ns_atexit_NiControllerSequence_IDTag_IsTreadController_pc {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char NiControllerSequence_IDTag_IsTreadController_pc;
 void BSFixedString_dtor(void *object);
 
 void atexit_NiControllerSequence_IDTag_IsTreadController_pc() { BSFixedString_dtor(&NiControllerSequence_IDTag_IsTreadController_pc); }
-}   // namespace ns_atexit_NiControllerSequence_IDTag_IsTreadController_pc

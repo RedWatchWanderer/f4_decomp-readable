@@ -918,7 +918,6 @@ bool CombatTacticalUtilities_lambda_fb0aa32f_operator_call(void* context, Entry*
 }   // namespace ns_CombatTacticalUtilities_lambda_fb0aa32f_operator_call
 
 // @f4 0x1409b6eb0
-namespace ns_CombatTacticalUtilities_lambda_fb0aa32f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -935,7 +934,6 @@ bool CombatTacticalUtilities_lambda_fb0aa32f_helper_func_cdecl(ManagedObject* co
     }
     return true;
 }
-}   // namespace ns_CombatTacticalUtilities_lambda_fb0aa32f_helper_func_cdecl
 
 // @f4 0x1409b6f20
 namespace ns_CombatTacticalUtilities_lambda_cb2e72ea_operator_call {
@@ -3401,7 +3399,6 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatSuppressiveFireBehavior_S
 }   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatSuppressiveFireBehavior
 
 // @f4 0x1409b8da0
-namespace ns_CombatBlackboardKey_CombatSuppressiveFireBehavior_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBlackboardMemberBase_dtor(void*, int);
@@ -3421,7 +3418,6 @@ void* CombatBlackboardKey_CombatSuppressiveFireBehavior_scalar_deleting_dtor(voi
     }
     return apArg1;
 }
-}   // namespace ns_CombatBlackboardKey_CombatSuppressiveFireBehavior_scalar_deleting_dtor
 
 // @f4 0x1409b8e00
 namespace ns_CombatBlackboardMember_scalar_deleting_dtor_CombatSuppressiveFireBehavior {
@@ -3820,7 +3816,6 @@ void BSTArray_InsertUninitialized_Actor(ScrapArrayForResize* array, uint32_t cou
 }   // namespace ns_BSTArray_InsertUninitialized_Actor
 
 // @f4 0x1409b9190
-namespace ns_CombatBlackboardMember_LoadObject_CombatSuppressiveFireBehavior {
 void* CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(void* object);  // what the object gives
 
 // src: reasoned name (the first parameter is the unused owner). Stores what the object gives in the result.
@@ -3828,7 +3823,6 @@ void CombatBlackboardMember_LoadObject_CombatSuppressiveFireBehavior(void* owner
 {
     *result = CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(object);
 }
-}   // namespace ns_CombatBlackboardMember_LoadObject_CombatSuppressiveFireBehavior
 
 // @f4 0x1409b91b0
 namespace ns_CombatBlackboardMember_MergeObjects_CombatSuppressiveFireBehavior {
@@ -4113,7 +4107,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatTacticalUtilities
 
 // @f4 0x142a732b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTacticalUtilities {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTacticalUtilities;
 
@@ -4121,7 +4114,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTactica
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTacticalUtilities);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTacticalUtilities
 
 // @f4 0x142a732c0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTacticalUtilities {
@@ -4220,7 +4212,6 @@ void init_DEG_1_CombatTacticalUtilities()
 }   // namespace ns_init_DEG_1_CombatTacticalUtilities
 
 // @f4 0x142a733e0
-namespace ns_init_DEG_360_CombatTacticalUtilities {
 extern float DEG_1_CombatTacticalUtilities;
 extern float real_43b40000;
 extern float DEG_360_CombatTacticalUtilities;
@@ -4229,7 +4220,6 @@ void init_DEG_360_CombatTacticalUtilities()
 {
 	DEG_360_CombatTacticalUtilities = real_43b40000 * DEG_1_CombatTacticalUtilities;
 }
-}   // namespace ns_init_DEG_360_CombatTacticalUtilities
 
 // @f4 0x142a73400
 namespace ns_init_DEG_45_CombatTacticalUtilities {
@@ -4314,7 +4304,6 @@ void init_registerCombatSuppressiveFireBehavior()
 }   // namespace ns_init_registerCombatSuppressiveFireBehavior
 
 // @f4 0x142a734d0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatTacticalUtilities {
 extern float fBS2HkScaleSC_CombatTacticalUtilities;
 extern float vBS2HkScaleSC_CombatTacticalUtilities;
 extern float vBS2HkScaleSC_m128_f32_1_CombatTacticalUtilities;
@@ -4326,7 +4315,6 @@ void init_bhkConvert_vBS2HkScaleSC_CombatTacticalUtilities()
 	vBS2HkScaleSC_m128_f32_1_CombatTacticalUtilities = fBS2HkScaleSC_CombatTacticalUtilities;
 	vBS2HkScaleSC_m128_f32_2_CombatTacticalUtilities = fBS2HkScaleSC_CombatTacticalUtilities;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatTacticalUtilities
 
 // @f4 0x142a73500
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatTacticalUtilities {

@@ -299,7 +299,6 @@ void NiPSysEmitter::EmitParticles(float fTime, unsigned int uiNumParticles, cons
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x142af2820
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysEmitter {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysEmitter;
@@ -314,10 +313,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysEmitter()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysEmitter = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysEmitter
 
 // @f4 0x142af2840
-namespace ns_init_ISQRT_FACTOR_NiPSysEmitter {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -335,4 +332,3 @@ void init_ISQRT_FACTOR_NiPSysEmitter()
 
     ISQRT_FACTOR_NiPSysEmitter = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysEmitter

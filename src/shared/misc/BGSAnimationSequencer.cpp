@@ -665,7 +665,6 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BGSActionData_NoOpP
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BGSActionData_NoOpPreviousValueFunctor
 
 // @f4 0x14016b870
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSActionData_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_BGSActionData(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedString_BGSActionData_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -680,7 +679,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSActionData_BSTScatterTableKe
         BSTScatterTableBase_Rehash_BGSActionData(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSActionData_BSTScatterTableKernel
 
 // @f4 0x14016b900
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BGSActionData_ctor {
@@ -1027,7 +1025,6 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_BGSActionData_BSTScatterTableHeap
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BGSActionData_BSTScatterTableHeapAllocator
 
 // @f4 0x14016bf50
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSActionData_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_BGSActionData_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSActionData(HashMap* map);
@@ -1041,7 +1038,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSActionData_BSTScatterTableHe
     while (!BSTScatterTableKernel_SetAt_BSFixedString_BGSActionData_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_BGSActionData(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSActionData_BSTScatterTableHeapAllocator
 
 // @f4 0x1429ad0c0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimationSequencer {
@@ -1075,13 +1071,11 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAnimationSequencer()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAnimationSequencer
 
 // @f4 0x142b585a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimationSequencer {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimationSequencer()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimationSequencer
 
 // @f4 0x142b585b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAnimationSequencer {

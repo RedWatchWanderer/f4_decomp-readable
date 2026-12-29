@@ -140,7 +140,6 @@ uint32_t TESHealthForm_GetFormHealth(TESForm* form, TBO_InstanceData* instance) 
 }   // namespace ns_TESHealthForm_GetFormHealth
 
 // @f4 0x14015ad70
-namespace ns_TESHealthForm_lambda_fdc99547_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -153,7 +152,6 @@ bool TESHealthForm_lambda_fdc99547_operator_call(const uint32_t& key, void* cons
     }
     return false;
 }
-}   // namespace ns_TESHealthForm_lambda_fdc99547_operator_call
 
 // @f4 0x14015ae00
 namespace ns_TESHealthForm_lambda_3eceb5c6_operator_call {
@@ -170,7 +168,6 @@ bool TESHealthForm_lambda_3eceb5c6_operator_call(void* context, void* const& ite
 }   // namespace ns_TESHealthForm_lambda_3eceb5c6_operator_call
 
 // @f4 0x14015ae20
-namespace ns_TESHealthForm_lambda_3eceb5c6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -181,7 +178,6 @@ bool TESHealthForm_lambda_3eceb5c6_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_TESHealthForm_lambda_3eceb5c6_helper_func_cdecl
 
 // @f4 0x14015ae50
 namespace ns_TESHealthForm_scalar_deleting_dtor {
@@ -213,14 +209,12 @@ void* TESHealthForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fla
 }   // namespace ns_TESHealthForm_scalar_deleting_dtor
 
 // @f4 0x1429ac160
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESHealthForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESHealthForm;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_TESHealthForm(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESHealthForm);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESHealthForm
 
 // @f4 0x142b57d80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESHealthForm {

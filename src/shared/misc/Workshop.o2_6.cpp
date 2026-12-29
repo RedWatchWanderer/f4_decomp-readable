@@ -17,7 +17,6 @@
 #include "shared/hknpCollisionQueryContext.h"
 
 // @f4 0x1401f9000
-namespace ns_Workshop_GetSelectedItemHasVariants {
 uint64_t Workshop_GetSelectedWorkshopMenuNode(uint32_t, uint64_t);
 uint64_t BGSListForm_QSizeOfArray(uint64_t);
 
@@ -49,10 +48,8 @@ bool Workshop_GetSelectedItemHasVariants()
     }
     return result;
 }
-}   // namespace ns_Workshop_GetSelectedItemHasVariants
 
 // @f4 0x1401f9060
-namespace ns_Workshop_SendItemScrappedEvent {
 void* Workshop_QSource_Workshop_ItemScrappedEvent();
 void BSTEventSource_Workshop_ItemScrappedEvent_Notify(void* manager, void** object);
 
@@ -62,10 +59,8 @@ void Workshop_SendItemScrappedEvent()
     void* manager = Workshop_QSource_Workshop_ItemScrappedEvent();
     BSTEventSource_Workshop_ItemScrappedEvent_Notify(manager, &object);
 }
-}   // namespace ns_Workshop_SendItemScrappedEvent
 
 // @f4 0x1401f9300
-namespace ns_Workshop_GetEmbeddedNavmesh {
 extern "C" void* BGSNavmeshableObject_GetAsNavmeshableObject(void* self);
 extern "C" void BGSNavmeshableObject_GetEmbeddedNavmesh(void* self, void* arg);
 
@@ -82,10 +77,8 @@ extern "C" void Workshop_GetEmbeddedNavmesh(void* self, void* arg)
         }
     }
 }
-}   // namespace ns_Workshop_GetEmbeddedNavmesh
 
 // @f4 0x1401f9350
-namespace ns_Workshop_lambda_a75b792d_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
@@ -95,10 +88,8 @@ int Workshop_lambda_a75b792d_operator_call(Target** slot)
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_Workshop_lambda_a75b792d_operator_call
 
 // @f4 0x1401f9380
-namespace ns_Workshop_lambda_8038b3df_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
@@ -108,43 +99,34 @@ int Workshop_lambda_8038b3df_operator_call(Target** slot)
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_Workshop_lambda_8038b3df_operator_call
 
 // @f4 0x1401f93a0
-namespace ns_notImplementedClosestPoints_Workshop {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void notImplementedClosestPoints_Workshop()
 {
 }
-}   // namespace ns_notImplementedClosestPoints_Workshop
 
 // @f4 0x1401f93b0
-namespace ns_nopClosestPoints_Workshop {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void nopClosestPoints_Workshop()
 {
 }
-}   // namespace ns_nopClosestPoints_Workshop
 
 // @f4 0x1401f93c0
-namespace ns_notImplementedShapeCast_Workshop {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void notImplementedShapeCast_Workshop()
 {
 }
-}   // namespace ns_notImplementedShapeCast_Workshop
 
 // @f4 0x1401f93d0
-namespace ns_nopShapeCast_Workshop {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void nopShapeCast_Workshop()
 {
 }
-}   // namespace ns_nopShapeCast_Workshop
 
 // @f4 0x1401f93e0
 namespace ns_hknpClosestPointFuncs_convexVsConvex_Workshop {
@@ -531,7 +513,6 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 }   // namespace ns_hknpClosestPointFuncs_convexVsConvex_Workshop
 
 // @f4 0x1401f9d40
-namespace ns_hknpClosestPointFuncs_convexVsCompressedMesh_Workshop {
 // Same code as 0x1414c2f30 (matched). Original name unknown.
 
 void hknpCompressedMeshShapeUtil_getClosestPointsToConvex(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
@@ -540,10 +521,8 @@ void hknpClosestPointFuncs_convexVsCompressedMesh_Workshop(void* apA, void* apB,
 {
 	hknpCompressedMeshShapeUtil_getClosestPointsToConvex(apA, apB, apC, apD, apE, apF, apG, abH);
 }
-}   // namespace ns_hknpClosestPointFuncs_convexVsCompressedMesh_Workshop
 
 // @f4 0x1401f9d60
-namespace ns_hknpClosestPointFuncs_convexVsExternMesh_Workshop {
 // Same code as 0x1414c2f30 (matched). Original name unknown.
 
 void hknpExternMeshShapeUtil_getClosestPointsToConvex(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
@@ -552,10 +531,8 @@ void hknpClosestPointFuncs_convexVsExternMesh_Workshop(void* apA, void* apB, voi
 {
 	hknpExternMeshShapeUtil_getClosestPointsToConvex(apA, apB, apC, apD, apE, apF, apG, abH);
 }
-}   // namespace ns_hknpClosestPointFuncs_convexVsExternMesh_Workshop
 
 // @f4 0x1401f9d80
-namespace ns_hknpClosestPointFuncs_convexVsHeightField_Workshop {
 // Same code as 0x1414c2f30 (matched). Original name unknown.
 
 void hknpHeightFieldShape_getClosestPointsImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
@@ -564,10 +541,8 @@ void hknpClosestPointFuncs_convexVsHeightField_Workshop(void* apA, void* apB, vo
 {
 	hknpHeightFieldShape_getClosestPointsImpl(apA, apB, apC, apD, apE, apF, apG, abH);
 }
-}   // namespace ns_hknpClosestPointFuncs_convexVsHeightField_Workshop
 
 // @f4 0x1401f9da0
-namespace ns_hknpClosestPointFuncs_convexVsStaticCompound_Workshop {
 // Same code as 0x1414c2f30 (matched). Original name unknown.
 
 void hknpStaticCompoundShape_getClosestPointsImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
@@ -576,10 +551,8 @@ void hknpClosestPointFuncs_convexVsStaticCompound_Workshop(void* apA, void* apB,
 {
 	hknpStaticCompoundShape_getClosestPointsImpl(apA, apB, apC, apD, apE, apF, apG, abH);
 }
-}   // namespace ns_hknpClosestPointFuncs_convexVsStaticCompound_Workshop
 
 // @f4 0x1401f9dc0
-namespace ns_hknpClosestPointFuncs_convexVsDynamicCompound_Workshop {
 // Same code as 0x1414c2f30 (matched). Original name unknown.
 
 void hknpDynamicCompoundShape_getClosestPointsImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
@@ -588,10 +561,8 @@ void hknpClosestPointFuncs_convexVsDynamicCompound_Workshop(void* apA, void* apB
 {
 	hknpDynamicCompoundShape_getClosestPointsImpl(apA, apB, apC, apD, apE, apF, apG, abH);
 }
-}   // namespace ns_hknpClosestPointFuncs_convexVsDynamicCompound_Workshop
 
 // @f4 0x1401f9de0
-namespace ns_hknpClosestPointFuncs_compressedMeshVsCompressedMesh_Workshop {
 // Same code as 0x1414c2f30 (matched). Original name unknown.
 
 void hknpCompressedMeshShapeUtil_getClosestPointsToCompressedMesh(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
@@ -600,10 +571,8 @@ void hknpClosestPointFuncs_compressedMeshVsCompressedMesh_Workshop(void* apA, vo
 {
 	hknpCompressedMeshShapeUtil_getClosestPointsToCompressedMesh(apA, apB, apC, apD, apE, apF, apG, abH);
 }
-}   // namespace ns_hknpClosestPointFuncs_compressedMeshVsCompressedMesh_Workshop
 
 // @f4 0x1401f9e00
-namespace ns_hknpClosestPointFuncs_heightFieldVsCompressedMesh_Workshop {
 // Same code as 0x1414c2f30 (matched). Original name unknown.
 
 void hknpCompressedMeshShapeUtil_getClosestPointsToHeightfield(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
@@ -612,10 +581,8 @@ void hknpClosestPointFuncs_heightFieldVsCompressedMesh_Workshop(void* apA, void*
 {
 	hknpCompressedMeshShapeUtil_getClosestPointsToHeightfield(apA, apB, apC, apD, apE, apF, apG, abH);
 }
-}   // namespace ns_hknpClosestPointFuncs_heightFieldVsCompressedMesh_Workshop
 
 // @f4 0x1401f9e20
-namespace ns_hknpClosestPointFuncs_heightFieldVsHeightfield_Workshop {
 // Same code as 0x1414c2f30 (matched). Original name unknown.
 
 void hknpHeightFieldShape_getClosestPointsToHeightfieldImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
@@ -624,7 +591,6 @@ void hknpClosestPointFuncs_heightFieldVsHeightfield_Workshop(void* apA, void* ap
 {
 	hknpHeightFieldShape_getClosestPointsToHeightfieldImpl(apA, apB, apC, apD, apE, apF, apG, abH);
 }
-}   // namespace ns_hknpClosestPointFuncs_heightFieldVsHeightfield_Workshop
 
 // @f4 0x1401f9e40
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_Workshop {

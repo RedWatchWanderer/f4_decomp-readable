@@ -1072,7 +1072,6 @@ bool BGSStoryManager_lambda_ab6103e6_operator_call(void* context, ManagedObject*
 }   // namespace ns_BGSStoryManager_lambda_ab6103e6_operator_call
 
 // @f4 0x1407ef5c0
-namespace ns_BGSStoryManager_lambda_ab6103e6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1089,7 +1088,6 @@ bool BGSStoryManager_lambda_ab6103e6_helper_func_cdecl(ManagedObject* const& obj
     }
     return true;
 }
-}   // namespace ns_BGSStoryManager_lambda_ab6103e6_helper_func_cdecl
 
 // @f4 0x1407ef620
 namespace ns_BSCRC32_CRC_BGSRegisteredStoryEvent_BGSStoryManager {
@@ -2122,7 +2120,6 @@ void* BSLog_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_BSLog_scalar_deleting_dtor
 
 // @f4 0x1407f0860
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSRegisteredStoryEvent {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -2140,7 +2137,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSRegisteredStoryEvent(ArrayAllocat
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSRegisteredStoryEvent
 
 // @f4 0x1407f08b0
 namespace ns_BSTArray_BGSStoryManagerTreeForm_BSTArrayHeapAllocator_Clear {
@@ -2408,13 +2404,11 @@ int32_t BGSStoryEvent_QEventID(const int32_t* value)
 }   // namespace ns_BGSStoryEvent_QEventID
 
 // @f4 0x1407f0c70
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSStoryManagerQuestNode {
 // Returns the object pointer it is given.
 void* BSTScatterTableDefaultKVStorage_QKey_BGSStoryManagerQuestNode(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSStoryManagerQuestNode
 
 // @f4 0x1407f0c80
 namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSRegisteredStoryEvent {
@@ -2506,7 +2500,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_TESQuest_BSTSetKeyValuePolicy()
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESQuest_BSTSetKeyValuePolicy
 
 // @f4 0x1407f0d00
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSRegisteredStoryEvent {
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_BGSRegisteredStoryEvent[];
@@ -2515,7 +2508,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSRegisteredStoryEvent()
 {
     return BSTScatterTableKernel_deadbeef_BGSRegisteredStoryEvent;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSRegisteredStoryEvent
 
 // @f4 0x1407f0d10
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSStoryManagerQuestNode {
@@ -2806,14 +2798,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSto
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStoryManager
 
 // @f4 0x142a6afc0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSStoryManager {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSStoryManager(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSStoryManager
 
 // @f4 0x142a6afd0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryManager {
@@ -2892,7 +2882,6 @@ void init_bhkConvert_fBS2HkScaleSC_BGSStoryManager()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSStoryManager
 
 // @f4 0x142a6b0d0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSStoryManager {
 extern float DEG_15_BGSStoryManager;
 extern float fMaxAngleToConsiderForwardC_BGSStoryManager;
 
@@ -2900,7 +2889,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSStoryManager()
 {
     fMaxAngleToConsiderForwardC_BGSStoryManager = DEG_15_BGSStoryManager;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSStoryManager
 
 // @f4 0x142a6b0f0
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSStoryManager {
@@ -2997,10 +2985,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryMana
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryManager
 
 // @f4 0x142bc1fc0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSStoryManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSStoryManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSStoryManager

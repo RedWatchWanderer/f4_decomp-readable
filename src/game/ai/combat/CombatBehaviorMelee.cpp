@@ -4320,7 +4320,6 @@ void* CombatMeleeDebugData_AttackData_scalar_deleting_dtor(void* apArg1, int apA
 }   // namespace ns_CombatMeleeDebugData_AttackData_scalar_deleting_dtor
 
 // @f4 0x14116b3f0
-namespace ns_CombatAttackData_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -4338,7 +4337,6 @@ void* CombatAttackData_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_CombatAttackData_scalar_deleting_dtor
 
 // @f4 0x14116b440
 namespace ns_CombatBehaviorAttack_scalar_deleting_dtor {
@@ -6263,7 +6261,6 @@ extern "C" uint64_t* BSTArray_CombatAttackData_BSTArrayHeapAllocator_end(SourceS
 }   // namespace ns_BSTArray_CombatAttackData_BSTArrayHeapAllocator_end
 
 // @f4 0x142abe430
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMelee {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMelee();
 int atexit_atonexit(void (*callback)());
@@ -6280,7 +6277,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMelee);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMelee
 
 // @f4 0x142abe460
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorMelee {

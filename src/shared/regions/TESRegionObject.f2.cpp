@@ -100,7 +100,6 @@ void TESRegionObject::ConvertOldToNew(TESRegionObject::REGION_OBJECT_DATA_OLD& a
 }   // namespace ns_TESRegionObject_ConvertOldToNew
 
 // @f4 0x140294d00
-namespace ns_TESRegionObject_SetDensity {
 extern "C" float real_42c80000;
 extern "C" void TESRegionObject_ConstrainData(void* self);
 
@@ -113,10 +112,8 @@ extern "C" bool TESRegionObject_SetDensity(void* self, float value)
     }
     return false;
 }
-}   // namespace ns_TESRegionObject_SetDensity
 
 // @f4 0x140294f10
-namespace ns_TESRegionObject_SetMinimumZ {
 uint64_t TESRegionObject_ConstrainData();
 
 uint8_t TESRegionObject_SetMinimumZ(uint64_t self, float afMinimumZ)
@@ -135,10 +132,8 @@ uint8_t TESRegionObject_SetMinimumZ(uint64_t self, float afMinimumZ)
         return 0;
     }
 }
-}   // namespace ns_TESRegionObject_SetMinimumZ
 
 // @f4 0x140294f40
-namespace ns_TESRegionObject_SetMaximumZ {
 uint64_t TESRegionObject_ConstrainData();
 
 uint8_t TESRegionObject_SetMaximumZ(uint64_t self, float afMaximumZ)
@@ -157,7 +152,6 @@ uint8_t TESRegionObject_SetMaximumZ(uint64_t self, float afMaximumZ)
         return 0;
     }
 }
-}   // namespace ns_TESRegionObject_SetMaximumZ
 
 // @f4 0x140295070
 namespace ns_TESRegionObject_GetDimension {

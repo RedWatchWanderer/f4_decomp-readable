@@ -607,7 +607,6 @@ bool BGSAIWorldLocation_lambda_04fd3e36_operator_call(void*, void* entry)
 }   // namespace ns_BGSAIWorldLocation_lambda_04fd3e36_operator_call
 
 // @f4 0x140001590
-namespace ns_BGSAIWorldLocation_lambda_04fd3e36_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -619,7 +618,6 @@ bool BGSAIWorldLocation_lambda_04fd3e36_helper_func_cdecl(void* item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_BGSAIWorldLocation_lambda_04fd3e36_helper_func_cdecl
 
 // @f4 0x1400015e0
 namespace ns_BSCRC32_CRC_BSFixedString_BGSAIWorldLocation {
@@ -1139,7 +1137,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSStaticTriShapeDB_CpuBuffer_16384_
 }   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSStaticTriShapeDB_CpuBuffer_16384_LeftRight
 
 // @f4 0x140001e60
-namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSAnimationDBData_BShkbHkxDB_1024_LeftRight {
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSAnimationDBData_BShkbHkxDB_1024_LeftRight(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_right;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -1208,7 +1205,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSAnimationDBData_BShkbHkxDB_1024_L
     l->m_parentColor |= (unsigned __int64)(RbNode*)parent2;
     return true;
 }
-}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSAnimationDBData_BShkbHkxDB_1024_LeftRight
 
 // @f4 0x140001fb0
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSStaticTriShapeDB_CpuBuffer_16384_RightLeft {
@@ -1725,7 +1721,6 @@ void BSTHashMapBase_dtor_IAIWorldLocation(Object* apArg1)
 }   // namespace ns_BSTHashMapBase_dtor_IAIWorldLocation
 
 // @f4 0x140002d10
-namespace ns_BSTScatterTable_dtor_IAIWorldLocation {
 extern "C" void BSTScatterTableBase_dtor_IAIWorldLocation();
 
 // src: PC_PDB_2019 0x140002d10
@@ -1733,7 +1728,6 @@ void BSTScatterTable_dtor_IAIWorldLocation()
 {
     BSTScatterTableBase_dtor_IAIWorldLocation();
 }
-}   // namespace ns_BSTScatterTable_dtor_IAIWorldLocation
 
 // @f4 0x140002d20
 namespace ns_BSTScatterTableBase_dtor_IAIWorldLocation {
@@ -2288,7 +2282,6 @@ void* BSResource_Entry_scalar_deleting_dtor_BGSTerrainVisibilityData(void* objec
 }   // namespace ns_BSResource_Entry_scalar_deleting_dtor_BGSTerrainVisibilityData
 
 // @f4 0x140003470
-namespace ns_BSResource_Entry_scalar_deleting_dtor_BSAnimationDBData {
 // Allocator instance used for the block and the lock word that guards it.
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2312,7 +2305,6 @@ void* BSResource_Entry_scalar_deleting_dtor_BSAnimationDBData(void* object, int 
 
     return object;
 }
-}   // namespace ns_BSResource_Entry_scalar_deleting_dtor_BSAnimationDBData
 
 // @f4 0x1400034d0
 namespace ns_BSResource_Entry_scalar_deleting_dtor_BSPrecomputedVisibility {
@@ -2677,13 +2669,11 @@ void FreeUnalignedMemory(MemoryManager* manager, void* allocation)
 }   // namespace ns_MemoryManager_Deallocate_BGSAIWorldLocation
 
 // @f4 0x140003ed0
-namespace ns_BSIntrusiveRefCounted_DecRef {
 // Drops the count by one and returns the value after the drop.
 int BSIntrusiveRefCounted_DecRef(std::atomic<int> *pReferenceCount)
 {
     return --*pReferenceCount;
 }
-}   // namespace ns_BSIntrusiveRefCounted_DecRef
 
 // @f4 0x140003ee0
 namespace ns_BSResource_StreamBase_DecRef {
@@ -3519,13 +3509,11 @@ void* PopPointerRingQueue(PointerRingQueue* queue)
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSAnimationDBData
 
 // @f4 0x140004eb0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_IAIWorldLocation {
 // Empty function. // src: reasoned name
 
 void __stdcall NoOp()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_IAIWorldLocation
 
 // @f4 0x140004ec0
 namespace ns_BSResource_Streamer_PopMatchingEntry_BSStaticTriShapeDB {
@@ -5722,7 +5710,6 @@ void BSResource_Streamer_TableRemove_BSAnimationDBData(PendingStoreSmall* store,
 }   // namespace ns_BSResource_Streamer_TableRemove_BSAnimationDBData
 
 // @f4 0x140007190
-namespace ns_BSAutoLockDefaultPolicy_BSNonReentrantSpinLock_Unlock {
 // Publishes the null replacement across all threads: fence first, then the
 // atomic swap that hands back the previous value.
 long BSAutoLockDefaultPolicy_BSNonReentrantSpinLock_Unlock(long* target)
@@ -5730,7 +5717,6 @@ long BSAutoLockDefaultPolicy_BSNonReentrantSpinLock_Unlock(long* target)
     _mm_mfence();
     return _InterlockedExchange(target, 0);
 }
-}   // namespace ns_BSAutoLockDefaultPolicy_BSNonReentrantSpinLock_Unlock
 
 // @f4 0x1400071a0
 namespace ns_BSNonReentrantSpinLock_Unlock {
@@ -5824,7 +5810,6 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocat
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocation
 
 // @f4 0x14299fdd0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocation {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocation();
 int atexit_atonexit(void (*fn)());
 
@@ -5833,7 +5818,6 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocatio
 {
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocation);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocation
 
 // @f4 0x14299fde0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIWorldLocation {

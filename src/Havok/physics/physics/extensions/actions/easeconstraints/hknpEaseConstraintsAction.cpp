@@ -390,7 +390,6 @@ void* hknpEaseConstraintsAction_dtor(Object* apArg1)
 }   // namespace ns_hknpEaseConstraintsAction_dtor
 
 // @f4 0x141884fe0
-namespace ns_hknpArrayAction_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -404,10 +403,8 @@ void hknpArrayAction_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpArrayAction_operator_delete
 
 // @f4 0x141885030
-namespace ns_hknpEaseConstraintsAction_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -421,7 +418,6 @@ void hknpEaseConstraintsAction_operator_delete(GameObject* object, uint64_t inde
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpEaseConstraintsAction_operator_delete
 
 // @f4 0x141885120
 namespace ns_hknpEaseConstraintsAction_scalar_deleting_dtor {

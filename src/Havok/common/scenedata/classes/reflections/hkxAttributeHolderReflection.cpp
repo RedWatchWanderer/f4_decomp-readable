@@ -39,14 +39,12 @@ void cleanupLoadedObjecthkxAttributeHolder(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkxAttributeHolder
 
 // @f4 0x141a894f0
-namespace ns_getVtablehkxAttributeHolder {
 extern unsigned char hkxAttributeHolder_vftable[];
 
 void* getVtablehkxAttributeHolder()
 {
     return hkxAttributeHolder_vftable;
 }
-}   // namespace ns_getVtablehkxAttributeHolder
 
 // @f4 0x141a89500
 namespace ns_hkxAttributeHolder_operator_new {
@@ -58,7 +56,6 @@ void* hkxAttributeHolder_operator_new(unsigned __int64 size, void* p)
 }   // namespace ns_hkxAttributeHolder_operator_new
 
 // @f4 0x142ae9060
-namespace ns_init_hkxAttributeHolderClass {
 extern unsigned char hkxAttributeHolderClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkxAttributeHolderClass[];
@@ -69,7 +66,6 @@ void init_hkxAttributeHolderClass()
 {
     hkClass_ctor(hkxAttributeHolderClass, "hkxAttributeHolder", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkxAttributeHolderClass_Members, 1, 0, 0, 0, 2);
 }
-}   // namespace ns_init_hkxAttributeHolderClass
 
 // @f4 0x142ae90d0
 namespace ns_init_hkxAttributeHolderTypeInfo {

@@ -797,8 +797,6 @@ SettingT<INISettingCollection> uUISaveBatchLoadInterval("uUISaveBatchLoadInterva
 }   // namespace ns_init_uUISaveBatchLoadInterval
 
 // @f4 0x142bf68f0
-namespace ns_atexit_uUISaveBatchLoadInterval {
 // src: PC_PDB_2019 0x142ad1420: uUISaveBatchLoadInterval. One definition, two functions: its dynamic initializer 0x142ad1420 and its atexit
 // destructor 0x142bf68f0.
 SettingT<INISettingCollection> uUISaveBatchLoadInterval("uUISaveBatchLoadInterval:Menu", 125u);
-}   // namespace ns_atexit_uUISaveBatchLoadInterval

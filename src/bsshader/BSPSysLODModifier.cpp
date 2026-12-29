@@ -110,7 +110,6 @@ void LoadBinary(BSPSysLODModifierLoadView* object, PairStream& stream)
 }   // namespace ns_BSPSysLODModifier_LoadBinary
 
 // @f4 0x1428c7d00
-namespace ns_BSPSysLODModifier_LinkObject {
 void NiPSysModifier_LinkObject();
 
 void BSPSysLODModifier_LinkObject(void)
@@ -118,10 +117,8 @@ void BSPSysLODModifier_LinkObject(void)
     NiPSysModifier_LinkObject();
     return;
 }
-}   // namespace ns_BSPSysLODModifier_LinkObject
 
 // @f4 0x1428c7d10
-namespace ns_BSPSysLODModifier_RegisterStreamables {
 void NiPSysModifier_RegisterStreamables();
 
 void BSPSysLODModifier_RegisterStreamables(void)
@@ -129,7 +126,6 @@ void BSPSysLODModifier_RegisterStreamables(void)
     NiPSysModifier_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSPSysLODModifier_RegisterStreamables
 
 // @f4 0x1428c7d20
 namespace ns_BSPSysLODModifier_SaveBinary {
@@ -259,7 +255,6 @@ Object* BSPSysLODModifier_ctor(Object* apThis)
 }   // namespace ns_BSPSysLODModifier_ctor
 
 // @f4 0x1428c8090
-namespace ns_CreateNS_BSPSysLODModifier_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSPSysLODModifier_CreateObject();
 
@@ -268,10 +263,8 @@ void CreateNS_BSPSysLODModifier_Create(void)
     BSPSysLODModifier_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSPSysLODModifier_Create
 
 // @f4 0x1428c80b0
-namespace ns_BSPSysLODModifier_scalar_deleting_dtor {
 struct MemoryManager;
 class NiPSysModifier;
 
@@ -292,7 +285,6 @@ NiPSysModifier* BSPSysLODModifier_scalar_deleting_dtor(NiPSysModifier* modifier,
     }
     return modifier;
 }
-}   // namespace ns_BSPSysLODModifier_scalar_deleting_dtor
 
 // @f4 0x1428c8110
 namespace ns_BSPSysLODModifier_GetRTTI {
@@ -338,15 +330,12 @@ void NiParticleSystem_SetLODEmitScale_Object::NiParticleSystem_SetLODEmitScale(f
 }   // namespace ns_NiParticleSystem_SetLODEmitScale
 
 // @f4 0x1428c8140
-namespace ns_NiParticleSystem_SetLODSizeScale {
 void NiParticleSystem_SetLODSizeScale(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x190) = value;
 }
-}   // namespace ns_NiParticleSystem_SetLODSizeScale
 
 // @f4 0x142b4fc60
-namespace ns_init_BSPSysLODModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSPSysLODModifier_ms_RTTI;
@@ -358,4 +347,3 @@ void init_BSPSysLODModifier_ms_RTTI()
 {
     NiRTTI_ctor(&BSPSysLODModifier_ms_RTTI, "BSPSysLODModifier", &NiPSysModifier_ms_RTTI);
 }
-}   // namespace ns_init_BSPSysLODModifier_ms_RTTI

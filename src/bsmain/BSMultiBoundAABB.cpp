@@ -149,7 +149,6 @@ void BSMultiBoundAABB::LoadBinary(NiStream& stream)
 }   // namespace ns_BSMultiBoundAABB_LoadBinary
 
 // @f4 0x141cabab0
-namespace ns_BSMultiBoundAABB_LinkObject {
 void BSMultiBoundShape_LinkObject();
 
 void BSMultiBoundAABB_LinkObject(void)
@@ -157,10 +156,8 @@ void BSMultiBoundAABB_LinkObject(void)
     BSMultiBoundShape_LinkObject();
     return;
 }
-}   // namespace ns_BSMultiBoundAABB_LinkObject
 
 // @f4 0x141cabac0
-namespace ns_BSMultiBoundAABB_RegisterStreamables {
 unsigned char BSMultiBoundShape_RegisterStreamables();
 
 bool BSMultiBoundAABB_RegisterStreamables()
@@ -168,7 +165,6 @@ bool BSMultiBoundAABB_RegisterStreamables()
     unsigned char result = BSMultiBoundShape_RegisterStreamables();
     return result != 0;
 }
-}   // namespace ns_BSMultiBoundAABB_RegisterStreamables
 
 // @f4 0x141cabae0
 namespace ns_BSMultiBoundAABB_SaveBinary {
@@ -270,24 +266,20 @@ Object* BSMultiBoundAABB_ctor(Object* apThis)
 }   // namespace ns_BSMultiBoundAABB_ctor
 
 // @f4 0x141cabc90
-namespace ns_BSMultiBoundAABB_QType {
 class BSMultiBoundAABB;
 
 unsigned int BSMultiBoundAABB_QType(const BSMultiBoundAABB*)
 {
     return 0x1u;
 }
-}   // namespace ns_BSMultiBoundAABB_QType
 
 // @f4 0x141cabca0
-namespace ns_BSMultiBoundAABB_SetCenter {
 // src: REASONED copies the observed fields in order.
 void CopyDword0To20And4To24And8To28(uint32_t* dest, const uint32_t* src) {
     dest[8] = src[0];
     dest[9] = src[1];
     dest[10] = src[2];
 }
-}   // namespace ns_BSMultiBoundAABB_SetCenter
 
 // @f4 0x141cabcc0
 namespace ns_BSMultiBoundAABB_GetVertices {
@@ -631,7 +623,6 @@ void BSMultiBoundAABB_GetNiBound(Object* object, Result* result)
 }   // namespace ns_BSMultiBoundAABB_GetNiBound
 
 // @f4 0x141cac900
-namespace ns_CreateNS_BSMultiBoundAABB_Create {
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
@@ -650,10 +641,8 @@ void CreateNS_BSMultiBoundAABB_Create()
 	return;
 	}
 }
-}   // namespace ns_CreateNS_BSMultiBoundAABB_Create
 
 // @f4 0x141cac980
-namespace ns_DirectX_XMVectorSwizzle {
 __m128 DirectX_XMVectorSwizzle(uint64_t V, uint64_t E0, uint64_t E1, uint64_t E2, uint64_t E3)
 {
     __m128 vectorValue1;
@@ -668,10 +657,8 @@ __m128 DirectX_XMVectorSwizzle(uint64_t V, uint64_t E0, uint64_t E1, uint64_t E2
     const __m128 value431 = _mm_load_ps(reinterpret_cast<const float*>(reinterpret_cast<uintptr_t>(&vectorValue1)));
     return value431;
 }
-}   // namespace ns_DirectX_XMVectorSwizzle
 
 // @f4 0x142af4620
-namespace ns_init_BSMultiBoundAABB_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSMultiBoundAABB_ms_RTTI;
@@ -683,4 +670,3 @@ void init_BSMultiBoundAABB_ms_RTTI()
 {
     NiRTTI_ctor(&BSMultiBoundAABB_ms_RTTI, "BSMultiBoundAABB", &BSMultiBoundShape_ms_RTTI);
 }
-}   // namespace ns_init_BSMultiBoundAABB_ms_RTTI

@@ -65,13 +65,11 @@ void cleanupLoadedObjecthkbCharacterControllerSetup(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbCharacterControllerSetup
 
 // @f4 0x1419b5560
-namespace ns_cleanupLoadedObjecthkbConstraintSetup {
 // Nothing to unload for a ragdoll controller setup.
 // src: PC_PDB_2019 0x1419b5560
 void cleanupLoadedObjecthkbRagdollControllerSetup()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkbConstraintSetup
 
 // @f4 0x1419b5570
 namespace ns_cleanupLoadedObjecthkbRagdollControllerSetup {
@@ -81,7 +79,6 @@ void cleanupLoadedObjecthkbRagdollControllerSetup_hkbPhysicsBaseTypesReflection(
 }   // namespace ns_cleanupLoadedObjecthkbRagdollControllerSetup
 
 // @f4 0x1419b5580
-namespace ns_finishLoadedObjecthkbRigidBodySetup {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* ptr);
 
 void finishLoadedObjecthkbRigidBodySetup(void* object)
@@ -89,7 +86,6 @@ void finishLoadedObjecthkbRigidBodySetup(void* object)
     if (object != 0)
         hkStringPtr_ctor_hkFinishLoadedObjectFlag((uint8_t*)object + 0x10);
 }
-}   // namespace ns_finishLoadedObjecthkbRigidBodySetup
 
 // @f4 0x1419b55a0
 namespace ns_cleanupLoadedObjecthkbRigidBodySetup {
@@ -139,13 +135,11 @@ void cleanupLoadedObjecthkbShapeSetup(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbShapeSetup
 
 // @f4 0x1419b55e0
-namespace ns_hkbCharacterControllerSetup_operator_new {
 // src: PC_PDB_2019 0x1419b55e0  static void* hkbShapeSetup::operator new(unsigned __int64, void* p)
 void* hkbCharacterControllerSetup_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbCharacterControllerSetup_operator_new
 
 // @f4 0x1419b55f0
 namespace ns_hkbRigidBodySetup_operator_new {
@@ -157,13 +151,11 @@ void* hkbRigidBodySetup_operator_new(unsigned __int64 size, void* p)
 }   // namespace ns_hkbRigidBodySetup_operator_new
 
 // @f4 0x1419b5600
-namespace ns_hkbShapeSetup_operator_new {
 // src: PC_PDB_2019 0x1419b5600  static void* hkbShapeSetup::operator new(unsigned __int64, void* p)
 void* hkbShapeSetup_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbShapeSetup_operator_new
 
 // @f4 0x1419b5610
 namespace ns_hkbCharacterControllerSetup_operator_delete {
@@ -391,7 +383,6 @@ void* hkbShapeSetup_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_hkbShapeSetup_scalar_deleting_dtor
 
 // @f4 0x142ae53c0
-namespace ns_init_hkbCharacterControllerSetupClass {
 extern unsigned char hkbCharacterControllerSetupClass_Members[];
 extern unsigned char hkbCharacterControllerSetupClass[];
 
@@ -401,7 +392,6 @@ void init_hkbCharacterControllerSetupClass()
 {
     hkClass_ctor(hkbCharacterControllerSetupClass, "hkbCharacterControllerSetup", 0, 40, 0, 0, 0, 0, hkbCharacterControllerSetupClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbCharacterControllerSetupClass
 
 // @f4 0x142ae5420
 namespace ns_init_hkbConstraintSetupClass {
@@ -418,7 +408,6 @@ void init_hkbConstraintSetupClass()
 }   // namespace ns_init_hkbConstraintSetupClass
 
 // @f4 0x142ae5490
-namespace ns_init_hkbConstraintSetupClass_Members {
 extern uint64_t hkbConstraintSetupTypeEnum;
 extern uint64_t hkbConstraintSetupClass_Members_0_m_enum;
 
@@ -426,7 +415,6 @@ void init_hkbConstraintSetupClass_Members()
 {
     hkbConstraintSetupClass_Members_0_m_enum = hkbConstraintSetupTypeEnum;
 }
-}   // namespace ns_init_hkbConstraintSetupClass_Members
 
 // @f4 0x142ae54a0
 namespace ns_init_hkbRagdollControllerSetupClass {
@@ -443,7 +431,6 @@ void init_hkbRagdollControllerSetupClass()
 }   // namespace ns_init_hkbRagdollControllerSetupClass
 
 // @f4 0x142ae5510
-namespace ns_init_hkbRagdollControllerSetupClass_Members {
 extern uint64_t hkbRagdollControllerSetupTypeEnum;
 extern uint64_t hkbRagdollControllerSetupClass_Members_0_m_enum;
 
@@ -451,7 +438,6 @@ void init_hkbRagdollControllerSetupClass_Members()
 {
     hkbRagdollControllerSetupClass_Members_0_m_enum = hkbRagdollControllerSetupTypeEnum;
 }
-}   // namespace ns_init_hkbRagdollControllerSetupClass_Members
 
 // @f4 0x142ae5520
 namespace ns_init_hkbRigidBodySetupClass {
@@ -469,7 +455,6 @@ void init_hkbRigidBodySetupClass()
 }   // namespace ns_init_hkbRigidBodySetupClass
 
 // @f4 0x142ae5590
-namespace ns_init_hkbRigidBodySetupClass_Members {
 extern uint64_t hkbRigidBodySetupTypeEnum;
 extern uint64_t hkbRigidBodySetupClass_Members_1_m_enum;
 
@@ -477,7 +462,6 @@ void init_hkbRigidBodySetupClass_Members()
 {
     hkbRigidBodySetupClass_Members_1_m_enum = hkbRigidBodySetupTypeEnum;
 }
-}   // namespace ns_init_hkbRigidBodySetupClass_Members
 
 // @f4 0x142ae55a0
 namespace ns_init_hkbShapeSetupClass {
@@ -495,7 +479,6 @@ void init_hkbShapeSetupClass()
 }   // namespace ns_init_hkbShapeSetupClass
 
 // @f4 0x142ae5610
-namespace ns_init_hkbShapeSetupClass_Members {
 extern uint64_t hkbShapeSetupTypeEnum;
 extern uint64_t hkbShapeSetupClass_Members_3_m_enum;
 
@@ -503,4 +486,3 @@ void init_hkbShapeSetupClass_Members()
 {
     hkbShapeSetupClass_Members_3_m_enum = hkbShapeSetupTypeEnum;
 }
-}   // namespace ns_init_hkbShapeSetupClass_Members

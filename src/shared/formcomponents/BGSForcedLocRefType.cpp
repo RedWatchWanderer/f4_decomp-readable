@@ -25,20 +25,16 @@ BGSForcedLocRefType* BGSForcedLocRefType_ctor(BGSForcedLocRefType* self)
 }   // namespace ns_BGSForcedLocRefType_ctor
 
 // @f4 0x140049da0
-namespace ns_BGSForcedLocRefType_InitializeDataComponent {
 void BGSForcedLocRefType_InitializeDataComponent(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
-}   // namespace ns_BGSForcedLocRefType_InitializeDataComponent
 
 // @f4 0x140049db0
-namespace ns_BGSForcedLocRefType_ClearDataComponent {
 // Does nothing (an empty override or callback).
 void BGSForcedLocRefType_ClearDataComponent()
 {
 }
-}   // namespace ns_BGSForcedLocRefType_ClearDataComponent
 
 // @f4 0x140049dc0
 namespace ns_BGSForcedLocRefType_InitComponent {
@@ -60,7 +56,6 @@ void BGSForcedLocRefType_InitComponent(S* self, void* p)
 }   // namespace ns_BGSForcedLocRefType_InitComponent
 
 // @f4 0x140049e30
-namespace ns_BGSForcedLocRefType_CopyComponent_TESForm {
 void BGSForcedLocRefType_CopyComponent_TESForm(void* self, void* arg)
 {
     void** vt = *(void***)arg;
@@ -69,7 +64,6 @@ void BGSForcedLocRefType_CopyComponent_TESForm(void* self, void* arg)
         *(void**)((char*)self + 8) = *(void**)((char*)arg + 8);
     }
 }
-}   // namespace ns_BGSForcedLocRefType_CopyComponent_TESForm
 
 // @f4 0x140049e90
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -111,7 +105,6 @@ bool TESForm_InitItemTT_BGSLocationRefType(FormReference<BGSLocationRefType>& re
 #pragma pop_macro("F4_FORM_REFERENCE_BGSLocationRefType_DEFINED")
 
 // @f4 0x140049f20
-namespace ns_TESForm_DefaultFormIDResolver_BGSLocationRefType_operator_call {
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" char TESForm_RTTI_Type_Descriptor[];
 extern "C" char BGSLocationRefType_RTTI_Type_Descriptor[];
@@ -119,7 +112,6 @@ void* TESForm_DefaultFormIDResolver_BGSLocationRefType_operator_call(void* a, ui
     void* p = TESForm_GetFormByNumericID(*b);
     return __RTDynamicCast(p, 0, TESForm_RTTI_Type_Descriptor, BGSLocationRefType_RTTI_Type_Descriptor, 0);
 }
-}   // namespace ns_TESForm_DefaultFormIDResolver_BGSLocationRefType_operator_call
 
 // @f4 0x140049f50
 namespace ns_BGSForcedLocRefType_scalar_deleting_dtor {
@@ -152,19 +144,15 @@ BaseFormComponent* BGSForcedLocRefType_scalar_deleting_dtor(BaseFormComponent* c
 }   // namespace ns_BGSForcedLocRefType_scalar_deleting_dtor
 
 // @f4 0x140049fa0
-namespace ns_BGSForcedLocRefType_CopyComponent {
 // Does nothing (an empty override or callback).
 void BGSForcedLocRefType_CopyComponent()
 {
 }
-}   // namespace ns_BGSForcedLocRefType_CopyComponent
 
 // @f4 0x140049fb0
-namespace ns_BGSForcedLocRefType_GetFormComponentType {
 class BGSForcedLocRefType;
 
 unsigned int BGSForcedLocRefType_GetFormComponentType(const BGSForcedLocRefType*)
 {
     return 0x524c4643u;
 }
-}   // namespace ns_BGSForcedLocRefType_GetFormComponentType

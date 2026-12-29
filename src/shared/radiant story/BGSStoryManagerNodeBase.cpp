@@ -240,7 +240,6 @@ bool BGSStoryManagerNodeBase_lambda_4ddb3f53_operator_call(uint32_t* key, uint64
 }   // namespace ns_BGSStoryManagerNodeBase_lambda_4ddb3f53_operator_call
 
 // @f4 0x1407f22d0
-namespace ns_BGSStoryManagerNodeBase_lambda_922721bf_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -250,7 +249,6 @@ bool BGSStoryManagerNodeBase_lambda_922721bf_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_BGSStoryManagerNodeBase_lambda_922721bf_operator_call
 
 // @f4 0x1407f22f0
 namespace ns_BGSStoryManagerNodeBase_lambda_922721bf_helper_func_cdecl {

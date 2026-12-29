@@ -952,7 +952,6 @@ void bnet_BaseHttpRequest_AddBNETorBEAMKey(Outer* self)
 }   // namespace ns_bnet_BaseHttpRequest_AddBNETorBEAMKey
 
 // @f4 0x14267e8d0
-namespace ns_bnet_BaseHttpRequest_AddContentType {
 void bnet_BaseHttpRequest_AddHeader_wchar_t_char(void* object, const char* format, void** destination);
 
 extern char bnet_CONTENT_TYPE_HEADER[];
@@ -961,7 +960,6 @@ void bnet_BaseHttpRequest_AddContentType(void* object, void* destination)
 {
     bnet_BaseHttpRequest_AddHeader_wchar_t_char(object, bnet_CONTENT_TYPE_HEADER, &destination);
 }
-}   // namespace ns_bnet_BaseHttpRequest_AddContentType
 
 // @f4 0x14267e8f0
 namespace ns_bnet_BaseHttpRequest_AddFingerprint {
@@ -979,7 +977,6 @@ extern "C" void bnet_BaseHttpRequest_AddFingerprint(void* self)
 }   // namespace ns_bnet_BaseHttpRequest_AddFingerprint
 
 // @f4 0x14267e930
-namespace ns_bnet_BaseHttpRequest_AddFirstPartyToken {
 void bnet_BaseHttpRequest_AddHeader_wchar_t_char(void* object, const char* format, void** destination);
 
 extern char bnet_FIRST_PARTY_TOKEN_HEADER[];
@@ -988,7 +985,6 @@ void bnet_BaseHttpRequest_AddFirstPartyToken(void* object, void* destination)
 {
     bnet_BaseHttpRequest_AddHeader_wchar_t_char(object, bnet_FIRST_PARTY_TOKEN_HEADER, &destination);
 }
-}   // namespace ns_bnet_BaseHttpRequest_AddFirstPartyToken
 
 // @f4 0x14267e950
 namespace ns_bnet_BaseHttpRequest_AddLanguage {
@@ -1008,7 +1004,6 @@ extern "C" void bnet_BaseHttpRequest_AddLanguage(void* self)
 }   // namespace ns_bnet_BaseHttpRequest_AddLanguage
 
 // @f4 0x14267e990
-namespace ns_bnet_BaseHttpRequest_AddPlatform_char {
 void bnet_BaseHttpRequest_AddHeader_wchar_t_char(void* object, const char* format, void** destination);
 
 extern char bnet_PLATFORM_HEADER[];
@@ -1017,7 +1012,6 @@ void bnet_BaseHttpRequest_AddPlatform_char(void* object, void* destination)
 {
     bnet_BaseHttpRequest_AddHeader_wchar_t_char(object, bnet_PLATFORM_HEADER, &destination);
 }
-}   // namespace ns_bnet_BaseHttpRequest_AddPlatform_char
 
 // @f4 0x14267e9b0
 namespace ns_bnet_BaseHttpRequest_AddPlatform {
@@ -1356,7 +1350,6 @@ reportError:
 }   // namespace ns_bnet_BaseHttpRequest_AddUserToken_User_bool
 
 // @f4 0x14267eda0
-namespace ns_bnet_BaseHttpRequest_AddUserToken_char {
 // bnet_BaseHttpRequest_AddUserToken_char: 43 bytes.
 // Selector forwarder: calls bnet_BaseHttpRequest_AddHeader_wchar_t_char with the object, the
 // address of the caller's value argument, and one of two
@@ -1377,7 +1370,6 @@ void bnet_BaseHttpRequest_AddUserToken_char(void* object, void* value, bool flag
     else
         bnet_BaseHttpRequest_AddHeader_wchar_t_char(object, &bnet_BEAM_TOKEN_HEADER, &value);
 }
-}   // namespace ns_bnet_BaseHttpRequest_AddUserToken_char
 
 // @f4 0x14267edd0
 namespace ns_bnet_BaseHttpRequest_AddVCCSLanguage {
@@ -1486,13 +1478,11 @@ void bnet_BaseHttpRequest_CheckForFailureOrDelay(TimedObject* object)
 }   // namespace ns_bnet_BaseHttpRequest_CheckForFailureOrDelay
 
 // @f4 0x14267f480
-namespace ns_bnet_BaseHttpRequest_GetAdditionalInfo {
 // bnet::BaseHttpRequest virtual slot 5: returns an empty C string.
 const char* bnet_BaseHttpRequest_GetAdditionalInfo()
 {
     return "";
 }
-}   // namespace ns_bnet_BaseHttpRequest_GetAdditionalInfo
 
 // @f4 0x14267f590
 namespace ns_bnet_BaseHttpRequest_GetOperationId {
@@ -1622,12 +1612,10 @@ void bnet_BaseHttpRequest_HasBNETKey(Object* apThis)
 }   // namespace ns_bnet_BaseHttpRequest_HasBNETKey
 
 // @f4 0x14267f870
-namespace ns_bnet_BaseHttpRequest_LateSetup {
 // Does nothing (an empty override or callback).
 void bnet_BaseHttpRequest_LateSetup()
 {
 }
-}   // namespace ns_bnet_BaseHttpRequest_LateSetup
 
 // @f4 0x14267f880
 namespace ns_bnet_BaseHttpRequest_OnConnectionFailure {

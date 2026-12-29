@@ -10,18 +10,14 @@
 #include "shared/AllocatorVtable.h"
 
 // @f4 0x1419cbda0
-namespace ns_finishLoadedObjecthkbGeneratorPartitionInfo {
 void finishLoadedObjecthkbGeneratorPartitionInfo()
 {
 }
-}   // namespace ns_finishLoadedObjecthkbGeneratorPartitionInfo
 
 // @f4 0x1419cbdb0
-namespace ns_cleanupLoadedObjecthkbGeneratorPartitionInfo {
 void cleanupLoadedObjecthkbGeneratorPartitionInfo()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkbGeneratorPartitionInfo
 
 // @f4 0x1419cbdc0
 namespace ns_hkbGeneratorPartitionInfo_ctor_hkFinishLoadedObjectFlag {
@@ -76,7 +72,6 @@ int64_t hkbGeneratorPartitionInfo_scalar_deleting_dtor(int64_t argument1,uint64_
 }   // namespace ns_hkbGeneratorPartitionInfo_scalar_deleting_dtor
 
 // @f4 0x142ae5f40
-namespace ns_init_hkbGeneratorPartitionInfoClass {
 extern unsigned char hkbGeneratorPartitionInfo_Members[];
 extern unsigned char hkbGeneratorPartitionInfoClass[];
 
@@ -86,4 +81,3 @@ void init_hkbGeneratorPartitionInfoClass()
 {
     hkClass_ctor(hkbGeneratorPartitionInfoClass, "hkbGeneratorPartitionInfo", 0, 40, 0, 0, 0, 0, hkbGeneratorPartitionInfo_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbGeneratorPartitionInfoClass

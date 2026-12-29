@@ -41,7 +41,6 @@ bool BGSSaveLoadInitialData_lambda_3917b636_operator_call(unsigned int* apValue,
 }   // namespace ns_BGSSaveLoadInitialData_lambda_3917b636_operator_call
 
 // @f4 0x140cea6e0
-namespace ns_BGSSaveLoadInitialData_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -58,7 +57,6 @@ bool BGSSaveLoadInitialData_lambda_4b841932_operator_call(void* context, Managed
     }
     return true;
 }
-}   // namespace ns_BGSSaveLoadInitialData_lambda_4b841932_operator_call
 
 // @f4 0x140cea730
 namespace ns_CellInitialData_Initialize_ExteriorCellInitialDataChar {
@@ -114,7 +112,6 @@ void CellInitialData_Initialize_ExteriorCellInitialDataShort(char* self, char* a
 }   // namespace ns_CellInitialData_Initialize_ExteriorCellInitialDataShort
 
 // @f4 0x140cea7d0
-namespace ns_ReferenceInitialData_Initialize_ReferenceLocationInitialData {
 uint32_t BGSNumericIDIndex_GetNumericID(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -134,7 +131,6 @@ void ReferenceInitialData_Initialize_ReferenceLocationInitialData(char* self, ch
     *reinterpret_cast<uint32_t*>((self + 0x28)) = value5;
     *reinterpret_cast<uint8_t*>((self + 0x2C)) = 0;
 }
-}   // namespace ns_ReferenceInitialData_Initialize_ReferenceLocationInitialData
 
 // @f4 0x140cea830
 namespace ns_ReferenceInitialData_Initialize_CreatedReferenceInitialData {
@@ -163,7 +159,6 @@ void ReferenceInitialData_Initialize_CreatedReferenceInitialData(char* self, cha
 }   // namespace ns_ReferenceInitialData_Initialize_CreatedReferenceInitialData
 
 // @f4 0x140cea8a0
-namespace ns_ReferenceInitialData_Initialize_MovedReferenceInitialData {
 uint32_t BGSNumericIDIndex_GetNumericID(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -188,7 +183,6 @@ void ReferenceInitialData_Initialize_MovedReferenceInitialData(char* self, char*
     *reinterpret_cast<uint32_t*>((self + 0x28)) = value8;
     *reinterpret_cast<uint8_t*>((self + 0x2C)) = 0;
 }
-}   // namespace ns_ReferenceInitialData_Initialize_MovedReferenceInitialData
 
 // @f4 0x140cea910
 namespace ns_ReferenceInitialData_GetLocationCellAndWorld {
@@ -490,7 +484,6 @@ INITIAL_DATA_TYPE BGSSaveLoadInitialData::GetInitialDataType(
 }   // namespace ns_BGSSaveLoadInitialData_GetInitialDataType_uint
 
 // @f4 0x140ceab70
-namespace ns_BGSSaveLoadInitialData_GetInitialDataTypeDataSize {
 extern "C" {
     extern uint8_t BGSSaveLoadInitialData_iInitialDataTypeData[];
 }
@@ -500,7 +493,6 @@ uint8_t BGSSaveLoadInitialData_GetInitialDataTypeDataSize(int32_t index) {
     offset = offset + (offset * 2);
     return BGSSaveLoadInitialData_iInitialDataTypeData[offset];
 }
-}   // namespace ns_BGSSaveLoadInitialData_GetInitialDataTypeDataSize
 
 // @f4 0x140ceab90
 namespace ns_BGSSaveLoadInitialData_LoadInitialDataStruct_BGSSaveLoadFile {
@@ -641,7 +633,6 @@ uint64_t BGSSaveLoadInitialData_LoadInitialDataStruct_BGSLoadFormBuffer(uint64_t
 }   // namespace ns_BGSSaveLoadInitialData_LoadInitialDataStruct_BGSLoadFormBuffer
 
 // @f4 0x140cead80
-namespace ns_BGSSaveLoadInitialData_LoadInitialDataStruct_BGSUnloadedFormBuffer {
 extern uint8_t BGSSaveLoadInitialData_iInitialDataTypeData[];
 void BGSUnloadedFormBuffer_CopyData(uint64_t, uint64_t, uint64_t);
 uint64_t BGSSaveLoadInitialData_LoadInitialDataStruct_char(uint64_t, uint32_t, uint64_t);
@@ -659,7 +650,6 @@ uint64_t BGSSaveLoadInitialData_LoadInitialDataStruct_BGSUnloadedFormBuffer(uint
   value1 = BGSSaveLoadInitialData_LoadInitialDataStruct_char((uint64_t)(value2),(uint32_t)(aeType),(uint64_t)(apInitialDataBuffer));
   return value1;
 }
-}   // namespace ns_BGSSaveLoadInitialData_LoadInitialDataStruct_BGSUnloadedFormBuffer
 
 // @f4 0x140ceadf0
 namespace ns_BGSSaveLoadInitialData_LoadInitialDataStruct_char {
@@ -1333,7 +1323,6 @@ bool BGSSaveLoadInitialData_lambda_23f73547_operator_call(unsigned int* apValue,
 }   // namespace ns_BGSSaveLoadInitialData_lambda_23f73547_operator_call
 
 // @f4 0x140cec140
-namespace ns_BGSSaveLoadInitialData_lambda_f7ef9679_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -1343,7 +1332,6 @@ bool BGSSaveLoadInitialData_lambda_f7ef9679_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_BGSSaveLoadInitialData_lambda_f7ef9679_operator_call
 
 // @f4 0x140cec160
 namespace ns_BGSSaveLoadInitialData_lambda_f7ef9679_helper_func_cdecl {
@@ -1385,7 +1373,6 @@ bool BGSSaveLoadInitialData_lambda_73d13b16_operator_call(void* context, Entry**
 }   // namespace ns_BGSSaveLoadInitialData_lambda_73d13b16_operator_call
 
 // @f4 0x140cec200
-namespace ns_BGSSaveLoadInitialData_lambda_73d13b16_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1402,7 +1389,6 @@ bool BGSSaveLoadInitialData_lambda_73d13b16_helper_func_cdecl(ManagedObject* con
     }
     return true;
 }
-}   // namespace ns_BGSSaveLoadInitialData_lambda_73d13b16_helper_func_cdecl
 
 // @f4 0x142a9cd30
 namespace ns_init_DEG_15_BGSSaveLoadInitialData {
@@ -1417,7 +1403,6 @@ void init_DEG_15_BGSSaveLoadInitialData()
 }   // namespace ns_init_DEG_15_BGSSaveLoadInitialData
 
 // @f4 0x142a9cd50
-namespace ns_init_DEG_1_BGSSaveLoadInitialData {
 extern float DEG_TO_RAD_BGSSaveLoadInitialData;
 extern float DEG_1_BGSSaveLoadInitialData;
 
@@ -1425,7 +1410,6 @@ void init_DEG_1_BGSSaveLoadInitialData()
 {
     DEG_1_BGSSaveLoadInitialData = DEG_TO_RAD_BGSSaveLoadInitialData;
 }
-}   // namespace ns_init_DEG_1_BGSSaveLoadInitialData
 
 // @f4 0x142a9cd70
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadInitialData {
@@ -1439,7 +1423,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadInitialData()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadInitialData
 
 // @f4 0x142a9cd80
-namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadInitialData {
 extern float fHk2BSScaleSC_BGSSaveLoadInitialData;
 extern float fBS2HkScaleSC_BGSSaveLoadInitialData;
 
@@ -1448,7 +1431,6 @@ float init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadInitialData()
     fBS2HkScaleSC_BGSSaveLoadInitialData = 1.0f / fHk2BSScaleSC_BGSSaveLoadInitialData;
     return 1.0f / fHk2BSScaleSC_BGSSaveLoadInitialData;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadInitialData
 
 // @f4 0x142a9cda0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSaveLoadInitialData {
@@ -1462,7 +1444,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSaveLoadInitialData(
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSaveLoadInitialData
 
 // @f4 0x142a9cdc0
-namespace ns_init_Movement_Constants_fSmallAngleS_BGSSaveLoadInitialData {
 extern float DEG_1_BGSSaveLoadInitialData;
 extern float fSmallAngleS_BGSSaveLoadInitialData;
 
@@ -1470,7 +1451,6 @@ void init_Movement_Constants_fSmallAngleS_BGSSaveLoadInitialData()
 {
     fSmallAngleS_BGSSaveLoadInitialData = DEG_1_BGSSaveLoadInitialData;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSSaveLoadInitialData
 
 // @f4 0x142a9cde0
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSSaveLoadInitialData {
@@ -1484,7 +1464,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSSaveLoadInitialData()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSSaveLoadInitialData
 
 // @f4 0x142a9ce00
-namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSSaveLoadInitialData {
 extern float fBS2HkScaleSC_BGSSaveLoadInitialData;
 extern float vBS2HkScaleSC_BGSSaveLoadInitialData;
 extern float vBS2HkScaleSC_m128_f32_1_BGSSaveLoadInitialData;
@@ -1496,7 +1475,6 @@ void init_bhkConvert_vBS2HkScaleSC_BGSSaveLoadInitialData()
 	vBS2HkScaleSC_m128_f32_1_BGSSaveLoadInitialData = fBS2HkScaleSC_BGSSaveLoadInitialData;
 	vBS2HkScaleSC_m128_f32_2_BGSSaveLoadInitialData = fBS2HkScaleSC_BGSSaveLoadInitialData;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSSaveLoadInitialData
 
 // @f4 0x142a9ce30
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSSaveLoadInitialData {
@@ -1514,7 +1492,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSaveLoadInitialData()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSSaveLoadInitialData
 
 // @f4 0x142bd8320
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadInitialData {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1529,4 +1506,3 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadInitialData

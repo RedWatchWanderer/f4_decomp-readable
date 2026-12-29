@@ -236,7 +236,6 @@ bool TeleportPath_lambda_ad5c88d4_operator_call(void* context, ManagedObject* co
 }   // namespace ns_TeleportPath_lambda_ad5c88d4_operator_call
 
 // @f4 0x140780460
-namespace ns_TeleportPath_lambda_ad5c88d4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -253,7 +252,6 @@ bool TeleportPath_lambda_ad5c88d4_helper_func_cdecl(ManagedObject* const& object
     }
     return true;
 }
-}   // namespace ns_TeleportPath_lambda_ad5c88d4_helper_func_cdecl
 
 // @f4 0x1407804e0
 namespace ns_TeleportPath_lambda_878b6190_operator_call {
@@ -652,7 +650,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportPath(
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportPath
 
 // @f4 0x142a65bb0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportPath {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportPath();
 void atexit_atonexit(void (*cleanup)());
 
@@ -661,7 +658,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportPath()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportPath);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportPath
 
 // @f4 0x142a65bc0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TeleportPath {

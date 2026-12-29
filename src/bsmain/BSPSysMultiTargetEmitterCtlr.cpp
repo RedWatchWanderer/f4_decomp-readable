@@ -115,7 +115,6 @@ void LoadBinary(MultiTargetEmitterCtlrLoadView* controller, PairStream& stream)
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_LoadBinary
 
 // @f4 0x141ce52a0
-namespace ns_BSPSysMultiTargetEmitterCtlr_LinkObject {
 void NiPSysEmitterCtlr_LinkObject();
 
 void BSPSysMultiTargetEmitterCtlr_LinkObject(void)
@@ -123,10 +122,8 @@ void BSPSysMultiTargetEmitterCtlr_LinkObject(void)
     NiPSysEmitterCtlr_LinkObject();
     return;
 }
-}   // namespace ns_BSPSysMultiTargetEmitterCtlr_LinkObject
 
 // @f4 0x141ce52b0
-namespace ns_BSPSysMultiTargetEmitterCtlr_RegisterStreamables {
 unsigned char NiPSysEmitterCtlr_RegisterStreamables();
 
 bool BSPSysMultiTargetEmitterCtlr_RegisterStreamables()
@@ -134,7 +131,6 @@ bool BSPSysMultiTargetEmitterCtlr_RegisterStreamables()
     unsigned char result = NiPSysEmitterCtlr_RegisterStreamables();
     return result != 0;
 }
-}   // namespace ns_BSPSysMultiTargetEmitterCtlr_RegisterStreamables
 
 // @f4 0x141ce52d0
 namespace ns_BSPSysMultiTargetEmitterCtlr_SaveBinary {
@@ -414,7 +410,6 @@ Object* BSPSysMultiTargetEmitterCtlr_ctor(Object* apThis)
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_ctor
 
 // @f4 0x141ce5af0
-namespace ns_CreateNS_BSPSysMultiTargetEmitterCtlr_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSPSysMultiTargetEmitterCtlr_CreateObject();
 
@@ -423,7 +418,6 @@ void CreateNS_BSPSysMultiTargetEmitterCtlr_Create(void)
     BSPSysMultiTargetEmitterCtlr_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSPSysMultiTargetEmitterCtlr_Create
 
 // @f4 0x141ce5b00
 namespace ns_BSPSysMultiTargetEmitterCtlr_scalar_deleting_dtor {
@@ -487,27 +481,22 @@ const NiRTTI* BSPSysMultiTargetEmitterCtlr::GetRTTI() const
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_GetRTTI
 
 // @f4 0x141ce5bb0
-namespace ns_NiPSysEmitter_GetScale {
 // movss xmm0, dword ptr [rcx + 0x6c]. // src: reasoned name
 
 float NiPSysEmitter_GetScale(void* self, void* a2)
 {
     return ((fields::NiPSysEmitter *)self)->m_fScale;
 }
-}   // namespace ns_NiPSysEmitter_GetScale
 
 // @f4 0x141ce5bc0
-namespace ns_NiPSysEmitter_SetScale {
 // movss dword ptr [rcx + 0x6c], xmm1. // src: reasoned name
 
 void NiPSysEmitter_SetScale(void* self, float fScale)
 {
     ((fields::NiPSysEmitter *)self)->m_fScale = fScale;
 }
-}   // namespace ns_NiPSysEmitter_SetScale
 
 // @f4 0x142af5450
-namespace ns_init_BSPSysMultiTargetEmitterCtlr_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSPSysMultiTargetEmitterCtlr_ms_RTTI;
@@ -519,4 +508,3 @@ void init_BSPSysMultiTargetEmitterCtlr_ms_RTTI()
 {
     NiRTTI_ctor(&BSPSysMultiTargetEmitterCtlr_ms_RTTI, "BSPSysMultiTargetEmitterCtlr", &NiPSysEmitterCtlr_ms_RTTI);
 }
-}   // namespace ns_init_BSPSysMultiTargetEmitterCtlr_ms_RTTI

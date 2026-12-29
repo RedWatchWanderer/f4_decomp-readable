@@ -281,7 +281,6 @@ void hkaQuantizedAnimation::swizzleEndian32(void* data, int numWords)
 
 // @f4 0x141fa8970
 #pragma push_macro("class_hk")
-namespace ns_hkaQuantizedAnimation_QuantizedAnimationHeader_swizzleEndian {
 // addr: 0x141fa8970
 // src: public Havok Physics names (callee symbol hkaQuantizedAnimation::swizzleEndian16)
 
@@ -313,7 +312,6 @@ void hkaQuantizedAnimation_QuantizedAnimationHeader_swizzleEndian(void* self)
     x9 = a;
     x11 = d;
 }
-}   // namespace ns_hkaQuantizedAnimation_QuantizedAnimationHeader_swizzleEndian
 #pragma pop_macro("class_hk")
 
 // @f4 0x141fa89b0
@@ -471,13 +469,11 @@ void hkaQuantizedAnimationBuilder::identifyScalarElements(hkUint16 trackElement,
 }   // namespace ns_hkaQuantizedAnimationBuilder_identifyScalarElements
 
 // @f4 0x141fa9ef0
-namespace ns_hkaQuantizedAnimationBuilder_align_uint {
 void hkaQuantizedAnimationBuilder_align_uint(uint32_t *numInOut,int size)
 {
   *numInOut = size + -1 + *numInOut & ~(size - 1U);
   return;
 }
-}   // namespace ns_hkaQuantizedAnimationBuilder_align_uint
 
 // @f4 0x141fa9f10
 namespace ns_hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor {
@@ -538,17 +534,14 @@ void hkaQuantizedAnimationBuilder::appendData(const void* data, int size)
 }   // namespace ns_hkaQuantizedAnimationBuilder_appendData_int
 
 // @f4 0x141faa030
-namespace ns_hkaQuantizedAnimationBuilder_appendData_ushort {
 void hkaQuantizedAnimationBuilder_appendData_int(void*, void*, int);
 
 void hkaQuantizedAnimationBuilder_appendData_ushort(void* apArg1, void* apArg2)
 {
     hkaQuantizedAnimationBuilder_appendData_int(apArg1, apArg2, 2);
 }
-}   // namespace ns_hkaQuantizedAnimationBuilder_appendData_ushort
 
 // @f4 0x141faa050
-namespace ns_hkaQuantizedAnimationBuilder_appendData_uint {
 void hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor(void*, int);
 void hkaQuantizedAnimationBuilder_appendData_int(void*, void*, int);
 
@@ -557,10 +550,8 @@ void hkaQuantizedAnimationBuilder_appendData_uint(void* apArg1, void* apArg2)
     hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor(apArg1, 4);
     hkaQuantizedAnimationBuilder_appendData_int(apArg1, apArg2, 4);
 }
-}   // namespace ns_hkaQuantizedAnimationBuilder_appendData_uint
 
 // @f4 0x141faa090
-namespace ns_hkaQuantizedAnimationBuilder_appendData_float {
 void hkaQuantizedAnimationBuilder_appendData_int(void* target, float* value, int count);
 
 void hkaQuantizedAnimationBuilder_appendData_float(void* target, const float* source)
@@ -568,7 +559,6 @@ void hkaQuantizedAnimationBuilder_appendData_float(void* target, const float* so
     float value = *source;
     hkaQuantizedAnimationBuilder_appendData_int(target, &value, 4);
 }
-}   // namespace ns_hkaQuantizedAnimationBuilder_appendData_float
 
 // @f4 0x141faa0c0
 namespace ns_hkaQuantizedAnimationBuilder_appendData_hkArray {
@@ -606,7 +596,6 @@ void hkaQuantizedAnimationBuilder::appendData(const hkArray<unsigned char, hkCon
 }   // namespace ns_hkaQuantizedAnimationBuilder_appendData_hkArray
 
 // @f4 0x141faa160
-namespace ns_hkaQuantizedAnimationBuilder_appendElements_StaticScalar {
 extern void hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor(uint64_t, uint64_t);
 extern void hkaQuantizedAnimationBuilder_appendData_ushort(uint64_t, uint64_t);
 
@@ -624,10 +613,8 @@ void hkaQuantizedAnimationBuilder_appendElements_StaticScalar(uint64_t self,int6
   }
   return;
 }
-}   // namespace ns_hkaQuantizedAnimationBuilder_appendElements_StaticScalar
 
 // @f4 0x141faa1d0
-namespace ns_hkaQuantizedAnimationBuilder_appendElements_StaticRotation {
 extern void hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor(uint64_t, uint64_t);
 extern void hkaQuantizedAnimationBuilder_appendData_ushort(uint64_t, uint64_t);
 
@@ -645,10 +632,8 @@ void hkaQuantizedAnimationBuilder_appendElements_StaticRotation(uint64_t self,in
   }
   return;
 }
-}   // namespace ns_hkaQuantizedAnimationBuilder_appendElements_StaticRotation
 
 // @f4 0x141faa240
-namespace ns_hkaQuantizedAnimationBuilder_appendElements_DynamicScalar {
 extern void hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor(uint64_t, uint64_t);
 extern void hkaQuantizedAnimationBuilder_appendData_ushort(uint64_t, uint64_t);
 
@@ -666,10 +651,8 @@ void hkaQuantizedAnimationBuilder_appendElements_DynamicScalar(uint64_t self,int
   }
   return;
 }
-}   // namespace ns_hkaQuantizedAnimationBuilder_appendElements_DynamicScalar
 
 // @f4 0x141faa2b0
-namespace ns_hkaQuantizedAnimationBuilder_appendElements_DynamicRotation {
 extern void hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor(uint64_t, uint64_t);
 extern void hkaQuantizedAnimationBuilder_appendData_ushort(uint64_t, uint64_t);
 
@@ -687,7 +670,6 @@ void hkaQuantizedAnimationBuilder_appendElements_DynamicRotation(uint64_t self,i
   }
   return;
 }
-}   // namespace ns_hkaQuantizedAnimationBuilder_appendElements_DynamicRotation
 
 // @f4 0x141faa320
 namespace ns_hkaQuantizedAnimationBuilder_appendValues_StaticScalar {
@@ -935,14 +917,12 @@ hkUint16 hkaQuantizedAnimationBuilder::quantize16(float value, const Range& rang
 }   // namespace ns_hkaQuantizedAnimationBuilder_quantize16
 
 // @f4 0x141faa6a0
-namespace ns_hkaQuantizedAnimationBuilder_quantizeQuaternion {
 void hkaSignedQuaternion_packSignedQuaternion48(void*, void*);
 
 void hkaQuantizedAnimationBuilder_quantizeQuaternion(void* apArg1, void* apArg2)
 {
     hkaSignedQuaternion_packSignedQuaternion48(apArg2, apArg1);
 }
-}   // namespace ns_hkaQuantizedAnimationBuilder_quantizeQuaternion
 
 // @f4 0x141faa6b0
 namespace ns_hkMemoryAllocator_bufAlloc_hkaQuantizedAnimationBuilder_Range {

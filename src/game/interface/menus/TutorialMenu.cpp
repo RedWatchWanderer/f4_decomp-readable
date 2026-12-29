@@ -252,7 +252,6 @@ bool TutorialMenu_lambda_26d5463f_operator_call(void*, void** handle)
 }   // namespace ns_TutorialMenu_lambda_26d5463f_operator_call
 
 // @f4 0x1412b5aa0
-namespace ns_TutorialMenu_lambda_26d5463f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -261,7 +260,6 @@ bool TutorialMenu_lambda_26d5463f_helper_func_cdecl(void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_TutorialMenu_lambda_26d5463f_helper_func_cdecl
 
 // @f4 0x1412b5b00
 namespace ns_FindFirstGreaterEqualSorted_DEFAULT_OBJECT {

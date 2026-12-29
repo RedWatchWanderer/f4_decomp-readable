@@ -308,7 +308,6 @@ uint64_t BSScript_ByteCode_Argument_CreateStringLiteral(uint64_t asString)
 }   // namespace ns_BSScript_ByteCode_Argument_CreateStringLiteral
 
 // @f4 0x142789050
-namespace ns_BSScript_ByteCode_Argument_CreateTypeName {
 uint64_t BSFixedString_operator_assign(uint64_t);
 
 uint64_t BSScript_ByteCode_Argument_CreateTypeName(uint64_t asTypeName)
@@ -319,7 +318,6 @@ uint64_t BSScript_ByteCode_Argument_CreateTypeName(uint64_t asTypeName)
     BSFixedString_operator_assign((asTypeName + 4));
     return asTypeName;
 }
-}   // namespace ns_BSScript_ByteCode_Argument_CreateTypeName
 
 // @f4 0x142789080
 namespace ns_BSScript_ByteCode_Argument_CreateIntLiteral {
@@ -977,7 +975,6 @@ int32_t PackedInstructionStream::GetInstructionNumberForOffset(uint32_t offset) 
 }   // namespace ns_BSScript_ByteCode_PackedInstructionStream_GetInstructionNumberForOffset
 
 // @f4 0x14278a250
-namespace ns_BSScript_ByteCode_PackedInstructionStream_InstructionFunctor_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -988,7 +985,6 @@ void BSScript_ByteCode_PackedInstructionStream_InstructionFunctor_dtor(void* sel
 {
     *(void**)self = BSScript_ByteCode_PackedInstructionStream_InstructionFunctor_vftable;
 }
-}   // namespace ns_BSScript_ByteCode_PackedInstructionStream_InstructionFunctor_dtor
 
 // @f4 0x14278a5f0
 namespace ns_BSScript_ByteCode_PackedInstructionStream_GetChecksum {
@@ -1280,7 +1276,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptByteCode()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptByteCode
 
 // @f4 0x142b49130
-namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptByteCode {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptByteCode[];
 void BSFixedString_ctor_char(void*, void*);
@@ -1292,7 +1287,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BSScriptByteCode()
     BSFixedString_ctor_char(sEmptyStateNameC_BSScriptByteCode, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptByteCode);
 }
-}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptByteCode
 
 // @f4 0x142b49160
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptByteCode {
@@ -1381,14 +1375,12 @@ void atexit_BSScript_ByteCode_Argument_NoneArgument()
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
 // @f4 0x142c07b90
-namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptByteCode {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sBaseObjectNameC_BSScriptByteCode;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptByteCode() { BSFixedString_dtor(&sBaseObjectNameC_BSScriptByteCode); }
-}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptByteCode
 
 // @f4 0x142c07ba0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptByteCode {
@@ -1421,11 +1413,9 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptByteCode() { BSFixedString
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptByteCode
 
 // @f4 0x142c07bd0
-namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptByteCode {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sUngroupedPropertyGroupNameC_BSScriptByteCode;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptByteCode() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BSScriptByteCode); }
-}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptByteCode

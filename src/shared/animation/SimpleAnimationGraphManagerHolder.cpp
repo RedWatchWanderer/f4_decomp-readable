@@ -714,12 +714,10 @@ bool IOTask_GetTaskFinished(const StateRecord* record)
 }   // namespace ns_IOTask_GetTaskFinished
 
 // @f4 0x140822310
-namespace ns_IAnimationGraphManagerLoadingTask_QAborted {
 bool IAnimationGraphManagerLoadingTask_QAborted(const void* self)
 {
     return *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(self) + 0x310) == 0x4u;
 }
-}   // namespace ns_IAnimationGraphManagerLoadingTask_QAborted
 
 // @f4 0x140822320
 namespace ns_IAnimationGraphManagerLoadingTask_QCompleted {
@@ -794,10 +792,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SimpleAnimationGraphManagerHolder(
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SimpleAnimationGraphManagerHolder
 
 // @f4 0x142bc2b20
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SimpleAnimationGraphManagerHolder {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_SimpleAnimationGraphManagerHolder()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SimpleAnimationGraphManagerHolder

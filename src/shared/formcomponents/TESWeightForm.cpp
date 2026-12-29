@@ -360,7 +360,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWeightForm(void) {
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWeightForm
 
 // @f4 0x1429acf60
-namespace ns_init_DEG_15_TESWeightForm {
 extern float DEG_1_TESWeightForm;
 extern float DEG_15_TESWeightForm;
 
@@ -369,7 +368,6 @@ void init_DEG_15_TESWeightForm()
 {
     DEG_15_TESWeightForm = DEG_1_TESWeightForm * 15.0f;
 }
-}   // namespace ns_init_DEG_15_TESWeightForm
 
 // @f4 0x1429acf80
 namespace ns_init_DEG_1_TESWeightForm {
@@ -456,7 +454,6 @@ void init_bhkConvert_vBS2HkScaleSC_TESWeightForm()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESWeightForm
 
 // @f4 0x1429ad060
-namespace ns_init_bhkConvert_vHk2BSScaleSC_TESWeightForm {
 extern "C" float fHk2BSScaleSC_TESWeightForm;
 extern "C" float vHk2BSScaleSC_TESWeightForm;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESWeightForm;
@@ -470,7 +467,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESWeightForm()
     vHk2BSScaleSC_m128_f32_1_TESWeightForm = v;
     vHk2BSScaleSC_m128_f32_2_TESWeightForm = v;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESWeightForm
 
 // @f4 0x142b584f0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWeightForm {

@@ -110,7 +110,6 @@ bool NiSkinData::IsEqual(NiObject* pkObject) {
 }   // namespace ns_NiSkinData_IsEqual
 
 // @f4 0x142aefc60
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiSkinData {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiSkinData;
@@ -125,10 +124,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiSkinData()
 
     ISQRT_ADDITIVE_CONSTANT_NiSkinData = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiSkinData
 
 // @f4 0x142aefc80
-namespace ns_init_ISQRT_FACTOR_NiSkinData {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -146,4 +143,3 @@ void init_ISQRT_FACTOR_NiSkinData()
 
     ISQRT_FACTOR_NiSkinData = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiSkinData

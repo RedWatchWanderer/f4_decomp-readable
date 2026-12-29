@@ -495,14 +495,12 @@ uint32_t BSTScatterTableDefaultHashPolicy_BSPathingRequest_Hash_BSPathManager(vo
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BSPathingRequest_Hash_BSPathManager
 
 // @f4 0x1424ab4f0
-namespace ns_BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_MoveItems {
 // src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
 void MoveInlineArrayItemsOfSize18(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
     reinterpret_cast<BSTArrayBase*>(array + 0x20)->MoveItems(items, dest, source, count, 0x18);
 }
-}   // namespace ns_BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_MoveItems
 
 // @f4 0x1424ab530
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next {
@@ -1041,7 +1039,6 @@ void BSTHashMapBase_Remove_PathingTaskData(UnkOwner* owner, uint64_t* key)
 }   // namespace ns_BSTHashMapBase_Remove_PathingTaskData
 
 // @f4 0x1424abc70
-namespace ns_BSTScatterTableKernel_Remove_PathingTaskData {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_PathingTaskData(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_PathingTaskData(void* self, void* a, void* b, void* c)
@@ -1049,7 +1046,6 @@ uintptr_t BSTScatterTableKernel_Remove_PathingTaskData(void* self, void* a, void
     uintptr_t scratch[1];
     return BSTScatterTableKernel_ConditionalRemoveAt_PathingTaskData(self, a, b, c, scratch);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_PathingTaskData
 
 // @f4 0x1424abc90
 namespace ns_BSTObjectArena_RemoveHeadPage_PathingTaskData {
@@ -1202,7 +1198,6 @@ bool BSTScatterTableKernel_SetAt_BSPathManager_2(ScatterTable* table, ScatterEnt
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSPathManager_2
 
 // @f4 0x1424abf90
-namespace ns_BSTScatterTableBase_SetAtImpl_BSPathManager_2 {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSPathManager(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_PathingTaskData(HashMap* map);
@@ -1216,7 +1211,6 @@ void BSTScatterTableBase_SetAtImpl_BSPathManager_2(HashMap* map, void** key, voi
     while (!BSTScatterTableKernel_SetAt_BSPathManager(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_PathingTaskData(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSPathManager_2
 
 // @f4 0x1424ac020
 namespace ns_PathingTaskData_SetPathBuilder {

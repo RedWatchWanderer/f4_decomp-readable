@@ -370,14 +370,12 @@ int Scaleform_GFx_Button_CheckAdvanceStatus(Object* object, uint8_t arg)
 }   // namespace ns_Scaleform_GFx_Button_CheckAdvanceStatus
 
 // @f4 0x142273900
-namespace ns_Scaleform_ArrayBase_Clear_Button {
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Button(void*, void*, int);
 
 void Scaleform_ArrayBase_Clear_Button(void* apArg1)
 {
     Scaleform_ArrayDataBase_ResizeNoConstruct_Button(apArg1, apArg1, 0);
 }
-}   // namespace ns_Scaleform_ArrayBase_Clear_Button
 
 // @f4 0x142273910
 namespace ns_Scaleform_GFx_Button_ClearRenderTreeForState {
@@ -2248,14 +2246,12 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_Button_GetTopMostMouseEntity
 
 // @f4 0x1422745a0
-namespace ns_Scaleform_GFx_Button_GetType {
 // src: PC_PDB_2019 0x1422745a0
 // Scaleform::GFx::Button::GetType returns the CharacterDefType enum value 6.
 int Scaleform_GFx_Button_GetType()
 {
     return 6;
 }
-}   // namespace ns_Scaleform_GFx_Button_GetType
 
 // @f4 0x1422745b0
 namespace ns_Scaleform_GFx_Button_OnEventLoad {
@@ -2281,7 +2277,6 @@ void Scaleform_GFx_Button_OnEventLoad(int64_t self)
 }   // namespace ns_Scaleform_GFx_Button_OnEventLoad
 
 // @f4 0x1422745f0
-namespace ns_Scaleform_GFx_Button_OnEventUnload {
 extern void Scaleform_GFx_InteractiveObject_OnEventUnload(uint64_t);
 extern void Scaleform_GFx_Button_UnloadCharactersForState(uint64_t, uint64_t);
 
@@ -2295,7 +2290,6 @@ void Scaleform_GFx_Button_OnEventUnload(int64_t self)
   Scaleform_GFx_InteractiveObject_OnEventUnload((uint64_t)(self));
   return;
 }
-}   // namespace ns_Scaleform_GFx_Button_OnEventUnload
 
 // @f4 0x142274640
 namespace ns_Scaleform_GFx_Button_OnGettingKeyboardFocus {

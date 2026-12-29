@@ -319,14 +319,12 @@ void hkbBlendingTransitionEffect_activate(Object* apArg1, Object2* apArg2)
 }   // namespace ns_hkbBlendingTransitionEffect_activate
 
 // @f4 0x141ecc760
-namespace ns_hkbBlendingTransitionEffect_update {
 void hkbBlendingTransitionEffect_update_hkbGenerator(void*, void*, void*, void*);
 
 void hkbBlendingTransitionEffect_update(void* apArg1, void* apArg2, void* apArg3)
 {
     hkbBlendingTransitionEffect_update_hkbGenerator(apArg1, apArg2, apArg3, apArg1);
 }
-}   // namespace ns_hkbBlendingTransitionEffect_update
 
 // @f4 0x141ecc770
 namespace ns_hkbBlendingTransitionEffect_deactivate {
@@ -477,14 +475,12 @@ bool hkbBlendingTransitionEffect_canRecycleOutput(Object* apArg1)
 }   // namespace ns_hkbBlendingTransitionEffect_canRecycleOutput
 
 // @f4 0x141ecca70
-namespace ns_hkbBlendingTransitionEffect_updateSync {
 void hkbBlendingTransitionEffect_updateSync_hkbGenerator(void*, void*, void*);
 
 void hkbBlendingTransitionEffect_updateSync(void* apArg1, void* apArg2)
 {
     hkbBlendingTransitionEffect_updateSync_hkbGenerator(apArg1, apArg2, apArg1);
 }
-}   // namespace ns_hkbBlendingTransitionEffect_updateSync
 
 // @f4 0x141eccad0
 namespace ns_hkbBlendingTransitionEffect_getFromGeneratorBlendOutTime {
@@ -521,13 +517,11 @@ float hkbBlendingTransitionEffect_getToGeneratorBlendInTime(Object* apArg1)
 }   // namespace ns_hkbBlendingTransitionEffect_getToGeneratorBlendInTime
 
 // @f4 0x141ecd830
-namespace ns_hkbBlendingTransitionEffect_useFromGeneratorToSyncOnly {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool hkbBlendingTransitionEffect_useFromGeneratorToSyncOnly()
 {
     return false;
 }
-}   // namespace ns_hkbBlendingTransitionEffect_useFromGeneratorToSyncOnly
 
 // @f4 0x141ecd840
 namespace ns_hkbBlendingTransitionEffect_getFromGeneratorSyncInfo {
@@ -689,7 +683,6 @@ void hkbBlendingTransitionEffect_operator_new(unsigned long long value)
 }   // namespace ns_hkbBlendingTransitionEffect_operator_new
 
 // @f4 0x141ecd980
-namespace ns_hkbBlendingTransitionEffect_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -703,7 +696,6 @@ void hkbBlendingTransitionEffect_operator_delete(GameObject* object, uint64_t in
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbBlendingTransitionEffect_operator_delete
 
 // @f4 0x141ecd9e0
 namespace ns_hkbBlendingTransitionEffect_scalar_deleting_dtor {

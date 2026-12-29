@@ -186,7 +186,6 @@ void NiTransformController::Update(NiUpdateData& kUpdateData)
 }   // namespace ns_NiTransformController_Update
 
 // @f4 0x141c26cf0
-namespace ns_NiTransformInterpolator_SetPoseValue {
 extern float real_ff7fffff;
 extern void NiTransformData_ReplaceRotAnim(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void NiTransformData_ReplacePosAnim(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -225,10 +224,8 @@ void NiTransformInterpolator_SetPoseValue(int64_t self,float *kPoseValue)
   }
   return;
 }
-}   // namespace ns_NiTransformInterpolator_SetPoseValue
 
 // @f4 0x142af0ce0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiTransformController {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiTransformController;
@@ -243,10 +240,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiTransformController()
 
     ISQRT_ADDITIVE_CONSTANT_NiTransformController = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiTransformController
 
 // @f4 0x142af0d00
-namespace ns_init_ISQRT_FACTOR_NiTransformController {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -264,4 +259,3 @@ void init_ISQRT_FACTOR_NiTransformController()
 
     ISQRT_FACTOR_NiTransformController = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiTransformController

@@ -222,7 +222,6 @@ float MagicFormulas_GetEnchantmentCharge(float scalar)
 }   // namespace ns_MagicFormulas_GetEnchantmentCharge
 
 // @f4 0x140665e10
-namespace ns_MagicFormulas_CheckExplosionStrength {
 extern float real_3f800000;
 extern float fMagicExplosionPowerMult_uValue_str;
 extern float fMagicExplosionPowerBase_uValue_str;
@@ -241,7 +240,6 @@ float MagicFormulas_CheckExplosionStrength(int a, int b, float c, int d)
     result -= (float)d * fMagicExplosionAgilityMult_uValue_str;
     return result;
 }
-}   // namespace ns_MagicFormulas_CheckExplosionStrength
 
 // @f4 0x140665e70
 namespace ns_MagicFormulas_CalcMagickaReturn {
@@ -289,13 +287,11 @@ extern "C" float MagicFormulas_GetWortcraftEffectStrength(float scalar)
 }   // namespace ns_MagicFormulas_GetWortcraftEffectStrength
 
 // @f4 0x140665f10
-namespace ns_MagicFormulas_CalcWortcraftDuration {
 // truncates a float toward zero
 int MagicFormulas_CalcWortcraftDuration(float value)
 {
     return (int)value;
 }
-}   // namespace ns_MagicFormulas_CalcWortcraftDuration
 
 // @f4 0x140665f60
 namespace ns_MagicFormulas_CalcConstantEffectEnchantmentDrain {
@@ -348,7 +344,6 @@ float MagicFormulas_CalcAccumulatingModifierEffectRate(uint64_t arActorValue, fl
 }   // namespace ns_MagicFormulas_CalcAccumulatingModifierEffectRate
 
 // @f4 0x140666060
-namespace ns_MagicFormulas_CalcActiveEffectMagnitude {
 // MagicFormulas_CalcActiveEffectMagnitude: power-curve falloff: scales a_value by a_scale * (distance / range)^exponent,
 // with distance clamped at zero. At or beyond the range the value is returned unchanged; a
 // negative exponent at a positive distance yields the largest float of the value's sign.
@@ -369,7 +364,6 @@ float MagicFormulas_CalcActiveEffectMagnitude(float a_value, float a_distance, f
     }
     return a_value;
 }
-}   // namespace ns_MagicFormulas_CalcActiveEffectMagnitude
 
 // @f4 0x140666100
 namespace ns_MagicFormulas_CalcDualCastingTime {
@@ -471,7 +465,6 @@ uint32_t MagicFormulas_CalcMaxPlayerRunes()
 }   // namespace ns_MagicFormulas_CalcMaxPlayerRunes
 
 // @f4 0x1406661f0
-namespace ns_MagicFormulas_lambda_8b73b357_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -482,7 +475,6 @@ bool MagicFormulas_lambda_8b73b357_operator_call(uint32_t* key, uint64_t* value)
     }
     return false;
 }
-}   // namespace ns_MagicFormulas_lambda_8b73b357_operator_call
 
 // @f4 0x140666270
 namespace ns_MagicFormulas_lambda_6599fd09_operator_call {
@@ -553,7 +545,6 @@ bool MagicFormulas_lambda_a2b01954_operator_call(void* unused, Record** recordSl
 }   // namespace ns_MagicFormulas_lambda_a2b01954_operator_call
 
 // @f4 0x1406663e0
-namespace ns_MagicFormulas_lambda_a2b01954_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -570,7 +561,6 @@ bool MagicFormulas_lambda_a2b01954_helper_func_cdecl(ManagedObject* const& objec
     }
     return true;
 }
-}   // namespace ns_MagicFormulas_lambda_a2b01954_helper_func_cdecl
 
 // @f4 0x140666440
 namespace ns_ActorValue_QWARD_POWER {
@@ -707,14 +697,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicFormula
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicFormulas
 
 // @f4 0x142a37c70
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicFormulas {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicFormulas;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicFormulas(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicFormulas);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicFormulas
 
 // @f4 0x142a37c80
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicFormulas {
@@ -749,7 +737,6 @@ void init_DEG_15_MagicFormulas()
 }   // namespace ns_init_DEG_15_MagicFormulas
 
 // @f4 0x142a37cc0
-namespace ns_init_DEG_1_MagicFormulas {
 extern float DEG_TO_RAD_MagicFormulas;
 extern float DEG_1_MagicFormulas;
 
@@ -757,7 +744,6 @@ void init_DEG_1_MagicFormulas()
 {
     DEG_1_MagicFormulas = DEG_TO_RAD_MagicFormulas;
 }
-}   // namespace ns_init_DEG_1_MagicFormulas
 
 // @f4 0x142a37ce0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MagicFormulas {
@@ -797,7 +783,6 @@ float init_bhkConvert_fBS2HkScaleSC_MagicFormulas()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MagicFormulas
 
 // @f4 0x142a3ae50
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MagicFormulas {
 extern float DEG_15_MagicFormulas;
 extern float fMaxAngleToConsiderForwardC_MagicFormulas;
 
@@ -805,7 +790,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MagicFormulas()
 {
     fMaxAngleToConsiderForwardC_MagicFormulas = DEG_15_MagicFormulas;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MagicFormulas
 
 // @f4 0x142a3ba40
 namespace ns_init_Movement_Constants_fSmallAngleS_MagicFormulas {
@@ -845,7 +829,6 @@ void init_bhkConvert_vBS2HkScaleSC_MagicFormulas()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_MagicFormulas
 
 // @f4 0x142a3c6b0
-namespace ns_init_bhkConvert_vHk2BSScaleSC_MagicFormulas {
 extern float fHk2BSScaleSC_MagicFormulas;
 extern float vHk2BSScaleSC_MagicFormulas;
 extern float vHk2BSScaleSC_m128_f32_1_MagicFormulas;
@@ -857,7 +840,6 @@ void init_bhkConvert_vHk2BSScaleSC_MagicFormulas()
 	vHk2BSScaleSC_m128_f32_1_MagicFormulas = fHk2BSScaleSC_MagicFormulas;
 	vHk2BSScaleSC_m128_f32_2_MagicFormulas = fHk2BSScaleSC_MagicFormulas;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MagicFormulas
 
 // @f4 0x142ba66f0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicFormulas {
@@ -896,13 +878,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicFormula
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicFormulas
 
 // @f4 0x142ba6770
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicFormulas {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicFormulas()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicFormulas
 
 // @f4 0x142ba6780
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicFormulas {

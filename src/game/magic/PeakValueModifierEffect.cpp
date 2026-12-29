@@ -1429,7 +1429,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PeakValueModi
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PeakValueModifierEffect
 
 // @f4 0x142a97a30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PeakValueModifierEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PeakValueModifierEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1438,7 +1437,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PeakValueModif
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PeakValueModifierEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PeakValueModifierEffect
 
 // @f4 0x142a97a40
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PeakValueModifierEffect {

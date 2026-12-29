@@ -68,7 +68,6 @@ int hkString_vsnprintf(char* buffer, int count, const char* format, void* args)
 }   // namespace ns_hkString_vsnprintf
 
 // @f4 0x141654810
-namespace ns_hkString_sprintf {
 extern _locale_t cLocale;
 
 int hkString_sprintf(char* buffer, const char* format, ...)
@@ -79,7 +78,6 @@ int hkString_sprintf(char* buffer, const char* format, ...)
     va_end(args);
     return result;
 }
-}   // namespace ns_hkString_sprintf
 
 // @f4 0x141654840
 namespace ns_hkString_strCmp {
@@ -151,7 +149,6 @@ int hkString::strNcasecmp(const char* a, const char* b, int n)
 }   // namespace ns_hkString_strNcasecmp
 
 // @f4 0x141654990
-namespace ns_hkString_strCpy {
 void hkString_strCpy(int64_t dst,char *src)
 {
   char value1;
@@ -164,7 +161,6 @@ void hkString_strCpy(int64_t dst,char *src)
   } while (value1 != '\0');
   return;
 }
-}   // namespace ns_hkString_strCpy
 
 // @f4 0x1416549c0
 namespace ns_hkString_strNcpy {
@@ -399,7 +395,6 @@ namespace hkString
 }   // namespace ns_hkString_findAllOccurrences
 
 // @f4 0x141654bf0
-namespace ns_hkString_strChr {
 extern void (*imp_strchr)(void);
 
 void hkString_strChr(void)
@@ -407,7 +402,6 @@ void hkString_strChr(void)
     imp_strchr();
     return;
 }
-}   // namespace ns_hkString_strChr
 
 // @f4 0x141654c00
 namespace ns_hkString_strRchr {
@@ -569,7 +563,6 @@ void* hkString_strDup_hkMemoryAllocator(void* source, void* array)
 }   // namespace ns_hkString_strDup_hkMemoryAllocator
 
 // @f4 0x141654ef0
-namespace ns_hkString_strNdup_hkMemoryAllocator {
 // src: PC_PDB_2019 0x141654ef0 (declaration types; members are read and written at byte offsets)
 
 int32_t hkString_strLen(uint8_t*);
@@ -586,7 +579,6 @@ uint8_t* hkString_strNdup_hkMemoryAllocator(uint8_t* src, int32_t maxlen, uint8_
     *(uint8_t*)(((uint8_t*)(uint8_t*)(int64_t)(int32_t)(((int32_t)strLen > (int32_t)maxlen) ? (uint32_t)maxlen : (uint32_t)strLen) + (int64_t)easyAlloc)) = (uint8_t)0x0;
     return easyAlloc;
 }
-}   // namespace ns_hkString_strNdup_hkMemoryAllocator
 
 // @f4 0x141654f60
 namespace ns_hkString_strFree_hkMemoryAllocator {
@@ -661,7 +653,6 @@ void hkString_strNdup(void* self, uint32_t index, void* value)
 }   // namespace ns_hkString_strNdup
 
 // @f4 0x141655020
-namespace ns_hkString_strLwr {
 uint8_t hkString_toLower(uint8_t character);
 
 char* hkString_strLwr(char* text)
@@ -677,7 +668,6 @@ char* hkString_strLwr(char* text)
     }
     return original;
 }
-}   // namespace ns_hkString_strLwr
 
 // @f4 0x141655060
 namespace ns_hkString_strUpr {
@@ -730,7 +720,6 @@ void hkString_memSet(void* apArg1, void* apArg2, uint32_t apArg3)
 }   // namespace ns_hkString_memSet
 
 // @f4 0x1416550d0
-namespace ns_hkString_memClear128 {
 extern __m128 g_vectorfConstants_2_m128_f32_0;
 
 void hkString_memClear128(uint8_t* dest, int byteCount)
@@ -748,7 +737,6 @@ void hkString_memClear128(uint8_t* dest, int byteCount)
         } while (count >= 0);
     }
 }
-}   // namespace ns_hkString_memClear128
 
 // @f4 0x141655100
 namespace ns_hkString_memCmp {

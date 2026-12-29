@@ -10,7 +10,6 @@
 #include "fields/BSTreadTransfInterpolator.h"
 
 // @f4 0x141c49c10
-namespace ns_BSTreadTransfInterpolator_LinkObject {
 void NiKeyBasedInterpolator_LinkObject();
 
 void BSTreadTransfInterpolator_LinkObject(void)
@@ -18,7 +17,6 @@ void BSTreadTransfInterpolator_LinkObject(void)
     NiKeyBasedInterpolator_LinkObject();
     return;
 }
-}   // namespace ns_BSTreadTransfInterpolator_LinkObject
 
 // @f4 0x141c49c20
 namespace ns_BSTreadTransfInterpolator_RegisterStreamables {
@@ -218,7 +216,6 @@ void BSTreadTransfInterpolator::SaveBinary(Stream* stream)
 }   // namespace ns_BSTreadTransfInterpolator_SaveBinary
 
 // @f4 0x141c49d80
-namespace ns_BSTreadTransfInterpolator_IsEqual {
 void NiKeyBasedInterpolator_IsEqual();
 
 void BSTreadTransfInterpolator_IsEqual(void)
@@ -226,7 +223,6 @@ void BSTreadTransfInterpolator_IsEqual(void)
     NiKeyBasedInterpolator_IsEqual();
     return;
 }
-}   // namespace ns_BSTreadTransfInterpolator_IsEqual
 
 // @f4 0x141c4a170
 namespace ns_BSTreadTransfInterpolator_ctor {
@@ -255,7 +251,6 @@ Object* BSTreadTransfInterpolator_ctor(Object* apThis)
 }   // namespace ns_BSTreadTransfInterpolator_ctor
 
 // @f4 0x141c4a1b0
-namespace ns_BSTreadTransfInterpolator_ctor_uint {
 extern uint8_t BSTreadTransfInterpolator_vftable[];
 void NiKeyBasedInterpolator_ctor();
 
@@ -275,7 +270,6 @@ BSTreadTransfInterpolator_ctor_uint(uint64_t *self,uint32_t auiNumLinks,uint64_t
   }
   return self;
 }
-}   // namespace ns_BSTreadTransfInterpolator_ctor_uint
 
 // @f4 0x141c4a220
 namespace ns_BSTreadTransfInterpolator_dtor {
@@ -379,14 +373,12 @@ BSTreadTransfInterpolator::~BSTreadTransfInterpolator()
 }   // namespace ns_BSTreadTransfInterpolator_dtor
 
 // @f4 0x141c4a2e0
-namespace ns_BSTreadTransfInterpolator_GetKeyChannelCount {
 class BSTreadTransfInterpolator;
 
 unsigned int BSTreadTransfInterpolator_GetKeyChannelCount(const BSTreadTransfInterpolator*)
 {
     return 0x1u;
 }
-}   // namespace ns_BSTreadTransfInterpolator_GetKeyChannelCount
 
 // @f4 0x141c4a2f0
 namespace ns_BSTreadTransfInterpolator_GetKeyCount {
@@ -648,17 +640,14 @@ unsigned char BSTreadTransfInterpolator_GetChannelPosed(Object* apThis)
 }   // namespace ns_BSTreadTransfInterpolator_GetChannelPosed
 
 // @f4 0x141c4a460
-namespace ns_BSTreadTransfInterpolator_IsTransformValueSupported {
 class BSTreadTransfInterpolator;
 
 bool BSTreadTransfInterpolator_IsTransformValueSupported(const BSTreadTransfInterpolator*)
 {
     return true;
 }
-}   // namespace ns_BSTreadTransfInterpolator_IsTransformValueSupported
 
 // @f4 0x141c4a470
-namespace ns_CreateNS_BSTreadTransfInterpolator_Create {
 void BSTreadTransfInterpolator_CreateObject();
 
 void CreateNS_BSTreadTransfInterpolator_Create(void)
@@ -666,16 +655,13 @@ void CreateNS_BSTreadTransfInterpolator_Create(void)
     BSTreadTransfInterpolator_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSTreadTransfInterpolator_Create
 
 // @f4 0x141c4a480
-namespace ns_NiPointer_NiFloatData_ctor {
 Pointer* NiPointer_NiFloatData_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_NiPointer_NiFloatData_ctor
 
 // @f4 0x141c4a490
 namespace ns_BSTreadTransfInterpolator_LinkInfo_ctor {
@@ -729,7 +715,6 @@ BSTreadTransfInterpolator::LinkInfo::LinkInfo()
 }   // namespace ns_BSTreadTransfInterpolator_LinkInfo_ctor
 
 // @f4 0x141c4a660
-namespace ns_BSTreadTransfInterpolator_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -749,7 +734,6 @@ void* BSTreadTransfInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSTreadTransfInterpolator_scalar_deleting_dtor
 
 // @f4 0x141c4a6c0
 namespace ns_BSTreadTransfInterpolator_GetRTTI {
@@ -769,7 +753,6 @@ const NiRTTI* BSTreadTransfInterpolator::GetRTTI() const
 }   // namespace ns_BSTreadTransfInterpolator_GetRTTI
 
 // @f4 0x141c4a6d0
-namespace ns_BSTreadTransfInterpolator_Update {
 void NiInterpolator_Update();
 
 void BSTreadTransfInterpolator_Update(void)
@@ -777,10 +760,8 @@ void BSTreadTransfInterpolator_Update(void)
     NiInterpolator_Update();
     return;
 }
-}   // namespace ns_BSTreadTransfInterpolator_Update
 
 // @f4 0x141c4a6e0
-namespace ns_BSTreadTransfInterpolator_Update_NiColorA {
 void NiInterpolator_Update_NiColorA();
 
 void BSTreadTransfInterpolator_Update_NiColorA(void)
@@ -788,10 +769,8 @@ void BSTreadTransfInterpolator_Update_NiColorA(void)
     NiInterpolator_Update_NiColorA();
     return;
 }
-}   // namespace ns_BSTreadTransfInterpolator_Update_NiColorA
 
 // @f4 0x141c4a6f0
-namespace ns_BSTreadTransfInterpolator_Update_NiPoint3 {
 void NiInterpolator_Update_NiPoint3();
 
 void BSTreadTransfInterpolator_Update_NiPoint3(void)
@@ -799,10 +778,8 @@ void BSTreadTransfInterpolator_Update_NiPoint3(void)
     NiInterpolator_Update_NiPoint3();
     return;
 }
-}   // namespace ns_BSTreadTransfInterpolator_Update_NiPoint3
 
 // @f4 0x141c4a700
-namespace ns_BSTreadTransfInterpolator_Update_NiQuaternion {
 void NiInterpolator_Update_NiQuaternion();
 
 void BSTreadTransfInterpolator_Update_NiQuaternion(void)
@@ -810,10 +787,8 @@ void BSTreadTransfInterpolator_Update_NiQuaternion(void)
     NiInterpolator_Update_NiQuaternion();
     return;
 }
-}   // namespace ns_BSTreadTransfInterpolator_Update_NiQuaternion
 
 // @f4 0x141c4a710
-namespace ns_BSTreadTransfInterpolator_Update_bool {
 void NiInterpolator_Update_bool();
 
 void BSTreadTransfInterpolator_Update_bool(void)
@@ -821,10 +796,8 @@ void BSTreadTransfInterpolator_Update_bool(void)
     NiInterpolator_Update_bool();
     return;
 }
-}   // namespace ns_BSTreadTransfInterpolator_Update_bool
 
 // @f4 0x142af1e40
-namespace ns_init_BSTreadTransfInterpolator_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSTreadTransfInterpolator_ms_RTTI;
@@ -836,4 +809,3 @@ void init_BSTreadTransfInterpolator_ms_RTTI()
 {
     NiRTTI_ctor(&BSTreadTransfInterpolator_ms_RTTI, "BSTreadTransfInterpolator", &NiKeyBasedInterpolator_ms_RTTI);
 }
-}   // namespace ns_init_BSTreadTransfInterpolator_ms_RTTI

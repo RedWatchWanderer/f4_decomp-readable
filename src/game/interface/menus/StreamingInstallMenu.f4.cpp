@@ -618,11 +618,9 @@ SettingT<INISettingCollection> bLoadVideoAsync("bInstallMenuLoadVideoAsync:Gener
 }   // namespace ns_init_bLoadVideoAsync
 
 // @f4 0x142a8bff0
-namespace ns_init_sStreamInstallVideoPlayList {
 // src: PC_PDB_2019 0x142a8bff0: sStreamInstallVideoPlayList. One definition, two functions: its dynamic initializer 0x142a8bff0 and its atexit
 // destructor 0x142bd0ce0.
 SettingT<INISettingCollection> sStreamInstallVideoPlayList("sStreamInstallVideoPlayList:General", "STRENGTH.bk2;PERCEPTION.bk2;ENDURANCE.bk2;CHARISMA.bk2;INTELLIGENCE.bk2;AGILITY.bk2;LUCK.bk2");
-}   // namespace ns_init_sStreamInstallVideoPlayList
 
 // @f4 0x142a8c050
 namespace ns_init_uPlayVideoDelay {
@@ -632,11 +630,9 @@ SettingT<INISettingCollection> uPlayVideoDelay("uInstallMenuPlayVideoDelay:Gener
 }   // namespace ns_init_uPlayVideoDelay
 
 // @f4 0x142bd0ca0
-namespace ns_atexit_bLoadVideoAsync {
 // src: PC_PDB_2019 0x142a8bf50: bLoadVideoAsync. One definition, two functions: its dynamic initializer 0x142a8bf50 and its atexit
 // destructor 0x142bd0ca0.
 SettingT<INISettingCollection> bLoadVideoAsync("bInstallMenuLoadVideoAsync:General", false);
-}   // namespace ns_atexit_bLoadVideoAsync
 
 // @f4 0x142bd0ce0
 namespace ns_atexit_sStreamInstallVideoPlayList {
@@ -646,8 +642,6 @@ SettingT<INISettingCollection> sStreamInstallVideoPlayList("sStreamInstallVideoP
 }   // namespace ns_atexit_sStreamInstallVideoPlayList
 
 // @f4 0x142bd0d20
-namespace ns_atexit_uPlayVideoDelay {
 // src: PC_PDB_2019 0x142a8c050: uPlayVideoDelay. One definition, two functions: its dynamic initializer 0x142a8c050 and its atexit
 // destructor 0x142bd0d20.
 SettingT<INISettingCollection> uPlayVideoDelay("uInstallMenuPlayVideoDelay:General", 30u);
-}   // namespace ns_atexit_uPlayVideoDelay

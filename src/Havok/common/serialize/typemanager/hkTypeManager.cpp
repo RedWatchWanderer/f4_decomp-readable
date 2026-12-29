@@ -104,7 +104,6 @@ void* hkTypeManager_Type_getTypeName(Object* apArg1)
 }   // namespace ns_hkTypeManager_Type_getTypeName
 
 // @f4 0x141935ba0
-namespace ns_hkTypeManager_Type_calcHash {
 int hkTypeManager_Type_calcHash_2();
 
 int hkTypeManager_Type_calcHash()
@@ -112,10 +111,8 @@ int hkTypeManager_Type_calcHash()
     int result = hkTypeManager_Type_calcHash_2();
     return (result == -1 ? 0x7af1f32a : result);
 }
-}   // namespace ns_hkTypeManager_Type_calcHash
 
 // @f4 0x141935bc0
-namespace ns_hkTypeManager_Type_asText {
 void hkTypeManager_Type_asText_2();
 
 void hkTypeManager_Type_asText(void)
@@ -123,7 +120,6 @@ void hkTypeManager_Type_asText(void)
     hkTypeManager_Type_asText_2();
     return;
 }
-}   // namespace ns_hkTypeManager_Type_asText
 
 // @f4 0x141935cb0
 namespace ns_hkTypeManager_Type_isEqual {
@@ -519,7 +515,6 @@ hkTypeManager::Type* hkTypeManager::addClass(char const* clsName)
 }   // namespace ns_hkTypeManager_addClass
 
 // @f4 0x141936170
-namespace ns_hkTypeManager_renameClass {
 // src: PC_PDB_2019 0x141936170 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
@@ -593,7 +588,6 @@ void hkTypeManager_renameClass(uint8_t* self, uint8_t* clsName, uint8_t* newName
         v7 = 0;
     }
 }
-}   // namespace ns_hkTypeManager_renameClass
 
 // @f4 0x141936290
 namespace ns_hkTypeManager_findTypesUsingClass {
@@ -1608,7 +1602,6 @@ void freeListCallback(int* flag, void* unused, uint8_t enabled, void* unused2, P
 }   // namespace ns_freeListCallback
 
 // @f4 0x141937820
-namespace ns_hkPointerMultiMap_unsigned_int_hkTypeManager_Type_ctor {
 void hkMultiMap_ctor_uint64_hkMultiMapOperations(void*);
 
 void* hkPointerMultiMap_unsigned_int_hkTypeManager_Type_ctor(void* apArg1)
@@ -1616,7 +1609,6 @@ void* hkPointerMultiMap_unsigned_int_hkTypeManager_Type_ctor(void* apArg1)
     hkMultiMap_ctor_uint64_hkMultiMapOperations(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkPointerMultiMap_unsigned_int_hkTypeManager_Type_ctor
 
 // @f4 0x141937840
 namespace ns_hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_ctor {
@@ -1744,7 +1736,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArray_hkTypeManager_Type_16_hkContainerHeapAllocator_dtor
 
 // @f4 0x141937960
-namespace ns_hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_dtor {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void*);
 void hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_clear(void*);
 
@@ -1753,10 +1744,8 @@ void hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_dtor(void* a
     hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_clear(apArg1);
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(apArg1);
 }
-}   // namespace ns_hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_dtor
 
 // @f4 0x1419379a0
-namespace ns_hkTypeManager_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1770,7 +1759,6 @@ void hkTypeManager_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkTypeManager_operator_delete
 
 // @f4 0x141937a00
 namespace ns_hkTypeManager_scalar_deleting_dtor {
@@ -1968,7 +1956,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkTypeManager_Type_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x141937cd0
-namespace ns_hkFreeList_garbageCollect {
 void hkFreeList_findGarbage(void*);
 void hkFreeList_freeAllFreeBlocks(void*);
 
@@ -1977,7 +1964,6 @@ void hkFreeList_garbageCollect(void* apArg1)
     hkFreeList_findGarbage(apArg1);
     hkFreeList_freeAllFreeBlocks(apArg1);
 }
-}   // namespace ns_hkFreeList_garbageCollect
 
 // @f4 0x141937f30
 namespace ns_hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_insert {
@@ -2057,7 +2043,6 @@ const char* hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_inser
 }   // namespace ns_hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_insert
 
 // @f4 0x141938010
-namespace ns_hkStringMap_hkTypeManager_Type_hkContainerHeapAllocator_isValid {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
 void* hkStringMap_hkTypeManager_Type_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
@@ -2065,7 +2050,6 @@ void* hkStringMap_hkTypeManager_Type_hkContainerHeapAllocator_isValid(void* apAr
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_hkStringMap_hkTypeManager_Type_hkContainerHeapAllocator_isValid
 
 // @f4 0x141938040
 namespace ns_hkArray_hkTypeManager_Type_hkContainerHeapAllocator_pushBack {

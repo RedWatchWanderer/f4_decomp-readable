@@ -1876,7 +1876,6 @@ void GrenadeProjectile_LoadGame(void* self, void* apLoadGameBuffer) {
 }   // namespace ns_GrenadeProjectile_LoadGame
 
 // @f4 0x140fb9a50
-namespace ns_GrenadeProjectile_InitLoadGame {
 void Projectile_InitLoadGame();
 
 void GrenadeProjectile_InitLoadGame(void)
@@ -1884,7 +1883,6 @@ void GrenadeProjectile_InitLoadGame(void)
     Projectile_InitLoadGame();
     return;
 }
-}   // namespace ns_GrenadeProjectile_InitLoadGame
 
 // @f4 0x140fb9a60
 namespace ns_GrenadeProjectile_FinishLoadGame {
@@ -2074,7 +2072,6 @@ void GrenadeProjectile::OnEnterTrigger()
 }   // namespace ns_GrenadeProjectile_OnEnterTrigger
 
 // @f4 0x140fba520
-namespace ns_GrenadeProjectile_lambda_95ae4263_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -2084,7 +2081,6 @@ bool GrenadeProjectile_lambda_95ae4263_operator_call(unsigned int* apValue, void
 		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_GrenadeProjectile_lambda_95ae4263_operator_call
 
 // @f4 0x140fba5a0
 namespace ns_GrenadeProjectile_lambda_e486b28e_operator_call {
@@ -2140,7 +2136,6 @@ bool GrenadeProjectile_lambda_e536666a_helper_func_cdecl(ManagedObject* const& o
 }   // namespace ns_GrenadeProjectile_lambda_e536666a_helper_func_cdecl
 
 // @f4 0x140fba700
-namespace ns_GrenadeProjectile_lambda_d1590af9_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -2150,7 +2145,6 @@ bool GrenadeProjectile_lambda_d1590af9_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_GrenadeProjectile_lambda_d1590af9_operator_call
 
 // @f4 0x140fba720
 namespace ns_GrenadeProjectile_lambda_d1590af9_helper_func_cdecl {
@@ -2718,7 +2712,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Grenad
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GrenadeProjectile
 
 // @f4 0x142ab51f0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_GrenadeProjectile {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2726,7 +2719,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_G
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_GrenadeProjectile
 
 // @f4 0x142ab5200
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GrenadeProjectile {
@@ -2762,7 +2754,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GrenadeProject
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GrenadeProjectile
 
 // @f4 0x142ab5230
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GrenadeProjectile {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GrenadeProjectile();
 
@@ -2770,7 +2761,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GrenadeProjectil
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GrenadeProjectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GrenadeProjectile
 
 // @f4 0x142ab5240
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GrenadeProjectile {
@@ -2807,7 +2797,6 @@ void init_DEG_1_GrenadeProjectile()
 }   // namespace ns_init_DEG_1_GrenadeProjectile
 
 // @f4 0x142ab5290
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_GrenadeProjectile {
 extern unsigned char EmptyIdentifierSC_GrenadeProjectile[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2815,7 +2804,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_GrenadeProjectile()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_GrenadeProjectile, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_GrenadeProjectile
 
 // @f4 0x142ab52a0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_GrenadeProjectile {
@@ -2852,7 +2840,6 @@ void init_Movement_Constants_fSmallAngleS_GrenadeProjectile()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_GrenadeProjectile
 
 // @f4 0x142ab5300
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_GrenadeProjectile {
 extern float DEG_1_GrenadeProjectile;
 extern float fSmallAngleSpeedS_GrenadeProjectile;
 
@@ -2860,7 +2847,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_GrenadeProjectile()
 {
     fSmallAngleSpeedS_GrenadeProjectile = DEG_1_GrenadeProjectile;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_GrenadeProjectile
 
 // @f4 0x142ab5320
 namespace ns_init_bhkConvert_vBS2HkScaleSC_GrenadeProjectile {
@@ -2917,13 +2903,11 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Gre
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GrenadeProjectile
 
 // @f4 0x142be8840
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GrenadeProjectile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GrenadeProjectile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GrenadeProjectile
 
 // @f4 0x142be8850
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GrenadeProjectile {
@@ -2953,10 +2937,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GrenadeProject
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GrenadeProjectile
 
 // @f4 0x142be8880
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GrenadeProjectile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GrenadeProjectile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GrenadeProjectile

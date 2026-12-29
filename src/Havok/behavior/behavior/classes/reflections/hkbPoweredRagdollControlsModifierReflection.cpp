@@ -5,17 +5,14 @@
 #include <stdint.h>
 
 // @f4 0x141de5ce0
-namespace ns_hkbPoweredRagdollControlsModifier_staticClass {
 extern unsigned char hkbPoweredRagdollControlsModifierClass[];
 
 void* hkbPoweredRagdollControlsModifier_staticClass()
 {
     return hkbPoweredRagdollControlsModifierClass;
 }
-}   // namespace ns_hkbPoweredRagdollControlsModifier_staticClass
 
 // @f4 0x141de5cf0
-namespace ns_finishLoadedObjecthkbPoweredRagdollControlsModifier {
 void hkbPoweredRagdollControlsModifier_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbPoweredRagdollControlsModifier(void* object)
@@ -23,7 +20,6 @@ void finishLoadedObjecthkbPoweredRagdollControlsModifier(void* object)
     if (object != 0)
         hkbPoweredRagdollControlsModifier_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthkbPoweredRagdollControlsModifier
 
 // @f4 0x141de5d10
 namespace ns_cleanupLoadedObjecthkbPoweredRagdollControlsModifier {
@@ -84,7 +80,6 @@ void* getVtablehkbPoweredRagdollControlsModifier()
 }   // namespace ns_getVtablehkbPoweredRagdollControlsModifier
 
 // @f4 0x142afe4b0
-namespace ns_init_hkbPoweredRagdollControlsModifierClass {
 extern unsigned char hkbPoweredRagdollControlsModifier_Default[];
 extern unsigned char hkbPoweredRagdollControlsModifierClass_Members[];
 extern unsigned char hkbModifierClass[];
@@ -96,10 +91,8 @@ void init_hkbPoweredRagdollControlsModifierClass()
 {
     hkClass_ctor(hkbPoweredRagdollControlsModifierClass, "hkbPoweredRagdollControlsModifier", hkbModifierClass, 160, 0, 0, 0, 0, hkbPoweredRagdollControlsModifierClass_Members, 5, hkbPoweredRagdollControlsModifier_Default, 0, 0, 6);
 }
-}   // namespace ns_init_hkbPoweredRagdollControlsModifierClass
 
 // @f4 0x142afe520
-namespace ns_init_hkbPoweredRagdollControlsModifierTypeInfo {
 extern const void* hkbPoweredRagdollControlsModifierTypeInfo;
 extern const void* hkbPoweredRagdollControlsModifierTypeInfo_m_scopedName;
 extern void (*hkbPoweredRagdollControlsModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -122,4 +115,3 @@ void init_hkbPoweredRagdollControlsModifierTypeInfo()
 	hkbPoweredRagdollControlsModifierTypeInfo_m_vtable = pResult;
 	hkbPoweredRagdollControlsModifierTypeInfo_m_size = 0xa0;
 }
-}   // namespace ns_init_hkbPoweredRagdollControlsModifierTypeInfo

@@ -1965,11 +1965,9 @@ SettingT<INIPrefSettingCollection> bNVGodrays_ForceCasters("bVolumetricLightingF
 }   // namespace ns_init_bNVGodrays_ForceCasters
 
 // @f4 0x142b4c140
-namespace ns_init_bSinglePassDirShadow {
 // src: PC_PDB_2019 0x142b4c140: bSinglePassDirShadow. One definition, two functions: its dynamic initializer 0x142b4c140 and its atexit
 // destructor 0x142c09700.
 SettingT<INIPrefSettingCollection> bSinglePassDirShadow("bSinglePassDirShadow:Display", true);
-}   // namespace ns_init_bSinglePassDirShadow
 
 // @f4 0x142b4c1a0
 namespace ns_init_bUseAutoDynamicResolution {
@@ -1993,11 +1991,9 @@ SettingT<INIPrefSettingCollection> iMaxFocusShadows("iMaxFocusShadows:Display", 
 }   // namespace ns_init_iMaxFocusShadows
 
 // @f4 0x142b4c350
-namespace ns_init_iMaxFocusShadowsDialogue {
 // src: PC_PDB_2019 0x142b4c350: iMaxFocusShadowsDialogue. One definition, two functions: its dynamic initializer 0x142b4c350 and its atexit
 // destructor 0x142c09850.
 SettingT<INIPrefSettingCollection> iMaxFocusShadowsDialogue("iMaxFocusShadowsDialogue:Display", 4);
-}   // namespace ns_init_iMaxFocusShadowsDialogue
 
 // @f4 0x142b4c3b0
 namespace ns_init_iTiledLightingMinLights {
@@ -2021,11 +2017,9 @@ SettingT<INIPrefSettingCollection> bForceIgnoreSmoothness("bForceIgnoreSmoothnes
 }   // namespace ns_atexit_bForceIgnoreSmoothness
 
 // @f4 0x142c096c0
-namespace ns_atexit_bNVGodrays_ForceCasters {
 // src: PC_PDB_2019 0x142b4c0e0: bNVGodrays_ForceCasters. One definition, two functions: its dynamic initializer 0x142b4c0e0 and its atexit
 // destructor 0x142c096c0.
 SettingT<INIPrefSettingCollection> bNVGodrays_ForceCasters("bVolumetricLightingForceCasters:Display", false);
-}   // namespace ns_atexit_bNVGodrays_ForceCasters
 
 // @f4 0x142c09700
 namespace ns_atexit_bSinglePassDirShadow {
@@ -2049,11 +2043,9 @@ SettingT<INISettingCollection> bZPrePass("bZPrePass:Display", true);
 }   // namespace ns_atexit_bZPrePass
 
 // @f4 0x142c097d0
-namespace ns_atexit_fBlendSplitDirShadow {
 // src: PC_PDB_2019 0x142b4c280: fBlendSplitDirShadow. One definition, two functions: its dynamic initializer 0x142b4c280 and its atexit
 // destructor 0x142c097d0.
 SettingT<INIPrefSettingCollection> fBlendSplitDirShadow("fBlendSplitDirShadow:Display", 100.0f);
-}   // namespace ns_atexit_fBlendSplitDirShadow
 
 // @f4 0x142c09810
 namespace ns_atexit_iMaxFocusShadows {

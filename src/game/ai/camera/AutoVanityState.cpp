@@ -694,7 +694,6 @@ void init_DEG_15_AutoVanityState()
 }   // namespace ns_init_DEG_15_AutoVanityState
 
 // @f4 0x142ac26e0
-namespace ns_init_DEG_1_AutoVanityState {
 extern float DEG_TO_RAD_AutoVanityState;
 extern float DEG_1_AutoVanityState;
 
@@ -702,7 +701,6 @@ void init_DEG_1_AutoVanityState()
 {
     DEG_1_AutoVanityState = DEG_TO_RAD_AutoVanityState;
 }
-}   // namespace ns_init_DEG_1_AutoVanityState
 
 // @f4 0x142ac2700
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AutoVanityState {
@@ -791,7 +789,6 @@ void init_bhkConvert_vHk2BSScaleSC_AutoVanityState()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_AutoVanityState
 
 // @f4 0x142bee450
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AutoVanityState {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -806,7 +803,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AutoVanityState
 
 // @f4 0x142bee4b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AutoVanityState {

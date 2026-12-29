@@ -2374,7 +2374,6 @@ Map::~hkLocalPointerMap() {
 }   // namespace ns_hkLocalPointerMap_dtor_hkbCharacter
 
 // @f4 0x1418c5240
-namespace ns_hkPointerMap_hkbCharacter_int_hkContainerHeapAllocator_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -2384,7 +2383,6 @@ void hkPointerMap_hkbCharacter_int_hkContainerHeapAllocator_dtor(void* apArg1)
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_hkbCharacter_int_hkContainerHeapAllocator_dtor
 
 // @f4 0x1418c5270
 namespace ns_hkPointerMap_hkbCharacter_hkbEventQueue_hkContainerHeapAllocator_dtor {
@@ -2899,7 +2897,6 @@ void hkbContext_operator_delete(int64_t argument1)
 }   // namespace ns_hkbContext_operator_delete
 
 // @f4 0x1418c5750
-namespace ns_hkbDockingSceneModifier_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -2913,7 +2910,6 @@ void hkbDockingSceneModifier_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbDockingSceneModifier_operator_delete
 
 // @f4 0x1418c57a0
 namespace ns_hkbFootIkSceneModifier_operator_delete {
@@ -2933,7 +2929,6 @@ void hkbFootIkSceneModifier_operator_delete(GameObject* object, uint64_t index)
 }   // namespace ns_hkbFootIkSceneModifier_operator_delete
 
 // @f4 0x1418c57f0
-namespace ns_hkbHandIkFixupSceneModifier_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -2947,7 +2942,6 @@ void hkbHandIkFixupSceneModifier_operator_delete(GameObject* object, uint64_t in
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbHandIkFixupSceneModifier_operator_delete
 
 // @f4 0x1418c5840
 namespace ns_hkbHandIkSceneModifier_operator_delete {
@@ -2967,7 +2961,6 @@ void hkbHandIkSceneModifier_operator_delete(GameObject* object, uint64_t index)
 }   // namespace ns_hkbHandIkSceneModifier_operator_delete
 
 // @f4 0x1418c5890
-namespace ns_hkbSceneModifier_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -2981,7 +2974,6 @@ void hkbSceneModifier_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbSceneModifier_operator_delete
 
 // @f4 0x1418c58e0
 namespace ns_hkbSharedEventQueue_operator_delete {

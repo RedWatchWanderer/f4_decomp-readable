@@ -60,7 +60,6 @@ float Generator::GetUnitFloat()
 }   // namespace ns_Scaleform_Alg_Random_Generator_GetUnitFloat
 
 // @f4 0x142355810
-namespace ns_Scaleform_Alg_Random_GetUnitFloat {
 // State for the small PRNG that backs this helper.
 extern "C" {
 extern uint32_t Generator_1_I;      // ring index
@@ -91,7 +90,6 @@ float Scaleform_Alg_Random_GetUnitFloat(void)
     Generator_1[index] = next;
     return (float)(next >> 8) / real_4b7fffff;
 }
-}   // namespace ns_Scaleform_Alg_Random_GetUnitFloat
 
 // @f4 0x142355880
 namespace ns_Scaleform_Alg_Random_Generator_NextRandom {

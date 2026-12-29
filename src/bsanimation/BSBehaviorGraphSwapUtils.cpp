@@ -380,7 +380,6 @@ bool BSBehaviorGraphSwapUtils_ConvertFromSubGraphHandleToID(const uint64_t* self
 }   // namespace ns_BSBehaviorGraphSwapUtils_ConvertFromSubGraphHandleToID
 
 // @f4 0x1416fce90
-namespace ns_BSBehaviorGraphSwapUtils_lambda_037d895b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -390,7 +389,6 @@ bool BSBehaviorGraphSwapUtils_lambda_037d895b_operator_call(unsigned int* apValu
 		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_BSBehaviorGraphSwapUtils_lambda_037d895b_operator_call
 
 // @f4 0x1416fcf20
 namespace ns_BSBehaviorGraphSwapUtils_lambda_d3ba6af6_operator_call {
@@ -718,7 +716,6 @@ void BSTSingletonSDMOpStaticBuffer_StateMachineDefaultConstruction_Destroy(Objec
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_StateMachineDefaultConstruction_Destroy
 
 // @f4 0x1416fd3a0
-namespace ns_BSTSingletonSDM_InitSDM_StateMachineDefaultConstruction {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_StateMachineDefaultConstruction[];
 extern void* BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
 void* StateMachineDefaultConstruction_ctor(void*);
@@ -730,7 +727,6 @@ void BSTSingletonSDM_InitSDM_StateMachineDefaultConstruction()
         BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction = StateMachineDefaultConstruction_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_StateMachineDefaultConstruction);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_StateMachineDefaultConstruction
 
 // @f4 0x1416fd3d0
 namespace ns_BSTSingletonSDMBase_InitSDM_StateMachineDefaultConstruction {
@@ -788,7 +784,6 @@ void BSTSingletonSDMBase_KillSDM_StateMachineDefaultConstruction()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_StateMachineDefaultConstruction
 
 // @f4 0x142ae0fd0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSBehaviorGraphSwapUtils {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSBehaviorGraphSwapUtils();
 void atexit_atonexit(void (*cleanup)());
 
@@ -797,7 +792,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSBehaviorGraphSwapUtils()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSBehaviorGraphSwapUtils);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSBehaviorGraphSwapUtils
 
 // @f4 0x142ae0fe0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSBehaviorGraphSwapUtils {

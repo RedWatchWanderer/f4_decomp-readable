@@ -43,14 +43,12 @@ void cleanupLoadedObjecthkbBoneIndexArray(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbBoneIndexArray
 
 // @f4 0x141de07d0
-namespace ns_getVtablehkbBoneIndexArray {
 extern unsigned char hkbBoneIndexArray_vftable[];
 
 void* getVtablehkbBoneIndexArray()
 {
     return hkbBoneIndexArray_vftable;
 }
-}   // namespace ns_getVtablehkbBoneIndexArray
 
 // @f4 0x141de07e0
 namespace ns_hkbBoneIndexArray_ctor_hkFinishLoadedObjectFlag {
@@ -133,7 +131,6 @@ void hkbBoneIndexArray_operator_delete(GameObject* object, uint64_t index)
 }   // namespace ns_hkbBoneIndexArray_operator_delete
 
 // @f4 0x142afa050
-namespace ns_init_hkbBoneIndexArrayClass {
 extern unsigned char hkbBoneIndexArrayClass_Members[];
 extern unsigned char hkbBindableClass[];
 extern unsigned char hkbBoneIndexArrayClass[];
@@ -144,7 +141,6 @@ void init_hkbBoneIndexArrayClass()
 {
     hkClass_ctor(hkbBoneIndexArrayClass, "hkbBoneIndexArray", hkbBindableClass, 64, 0, 0, 0, 0, hkbBoneIndexArrayClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbBoneIndexArrayClass
 
 // @f4 0x142afa0c0
 namespace ns_init_hkbBoneIndexArrayTypeInfo {

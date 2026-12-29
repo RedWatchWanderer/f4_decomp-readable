@@ -267,7 +267,6 @@ bool AppMemory_lambda_3917b636_operator_call(unsigned int* apValue, void** appOb
 }   // namespace ns_AppMemory_lambda_3917b636_operator_call
 
 // @f4 0x140d0b690
-namespace ns_AppMemory_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -284,7 +283,6 @@ bool AppMemory_lambda_4b841932_operator_call(void* context, ManagedObject* const
     }
     return true;
 }
-}   // namespace ns_AppMemory_lambda_4b841932_operator_call
 
 // @f4 0x140d0b6f0
 namespace ns_AppMemory_lambda_b2ecc3dc_operator_call {
@@ -420,7 +418,6 @@ bool AppMemory_lambda_6a4eed73_operator_call(void* context, Entry** item)
 }   // namespace ns_AppMemory_lambda_6a4eed73_operator_call
 
 // @f4 0x140d0ba20
-namespace ns_AppMemory_lambda_6a4eed73_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, ManagedObject* object);
@@ -437,7 +434,6 @@ bool AppMemory_lambda_6a4eed73_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_AppMemory_lambda_6a4eed73_helper_func_cdecl
 
 // @f4 0x140d0bb60
 namespace ns_AppMemory_lambda_bd9d6df9_operator_call {
@@ -485,7 +481,6 @@ bool AppMemory_lambda_174e26df_operator_call(void* context, ManagedObject* const
 }   // namespace ns_AppMemory_lambda_174e26df_operator_call
 
 // @f4 0x140d0bc20
-namespace ns_AppMemory_lambda_174e26df_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
@@ -502,7 +497,6 @@ bool AppMemory_lambda_174e26df_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_AppMemory_lambda_174e26df_helper_func_cdecl
 
 // @f4 0x140d0bca0
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_5244bc72 {
@@ -906,7 +900,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_AppMemory()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_AppMemory
 
 // @f4 0x142a9dce0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_AppMemory {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_AppMemory();
 void atexit_atonexit(void (*cleanup)());
 
@@ -915,7 +908,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_AppMemory()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_AppMemory);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_AppMemory
 
 // @f4 0x142a9dcf0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AppMemory {
@@ -954,7 +946,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_A
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_AppMemory
 
 // @f4 0x142a9dd20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AppMemory {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AppMemory();
 void atexit_atonexit(void (*cleanup)());
 
@@ -963,7 +954,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AppMemory()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AppMemory);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AppMemory
 
 // @f4 0x142a9dd30
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_AppMemory {
@@ -1002,7 +992,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_AppMemory
 
 // @f4 0x142a9dd60
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AppMemory {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AppMemory();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1011,7 +1000,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AppMemory()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AppMemory);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AppMemory
 
 // @f4 0x142a9dd70
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AppMemory {
@@ -1052,7 +1040,6 @@ void init_bhkConvert_vBS2HkScaleSC_AppMemory()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_AppMemory
 
 // @f4 0x142a9ddd0
-namespace ns_init_bhkConvert_vHk2BSScaleSC_AppMemory {
 extern float fHk2BSScaleSC_AppMemory;
 extern float vHk2BSScaleSC_AppMemory;
 extern float vHk2BSScaleSC_m128_f32_1_AppMemory;
@@ -1064,7 +1051,6 @@ void init_bhkConvert_vHk2BSScaleSC_AppMemory()
 	vHk2BSScaleSC_m128_f32_1_AppMemory = fHk2BSScaleSC_AppMemory;
 	vHk2BSScaleSC_m128_f32_2_AppMemory = fHk2BSScaleSC_AppMemory;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_AppMemory
 
 // @f4 0x142bd8b20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AppMemory {
@@ -1094,13 +1080,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_AppMemory(
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_AppMemory
 
 // @f4 0x142bd8b50
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_AppMemory {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_AppMemory()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_AppMemory
 
 // @f4 0x142bd8b60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AppMemory {
@@ -1130,13 +1114,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_AppMemory
 
 // @f4 0x142bd8b90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AppMemory {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AppMemory()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AppMemory
 
 // @f4 0x142bd8ba0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_AppMemory {
@@ -1166,10 +1148,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TR
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_AppMemory
 
 // @f4 0x142bd8bd0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AppMemory {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AppMemory()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AppMemory

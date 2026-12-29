@@ -126,7 +126,6 @@ void* DeletehclGatherAllVerticesOperator(void* object, uint32_t flags) {
 }   // namespace ns_hclGatherAllVerticesOperator_scalar_deleting_dtor
 
 // @f4 0x142b0c630
-namespace ns_init_hclGatherAllVerticesOperatorClass {
 extern unsigned char hclGatherAllVerticesOperatorClass_Members[];
 extern unsigned char hclOperatorClass[];
 extern unsigned char hclGatherAllVerticesOperatorClass[];
@@ -137,10 +136,8 @@ void init_hclGatherAllVerticesOperatorClass()
 {
     hkClass_ctor(hclGatherAllVerticesOperatorClass, "hclGatherAllVerticesOperator", hclOperatorClass, 64, 0, 0, 0, 0, hclGatherAllVerticesOperatorClass_Members, 5, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hclGatherAllVerticesOperatorClass
 
 // @f4 0x142b0c6a0
-namespace ns_init_hclGatherAllVerticesOperatorTypeInfo {
 extern const char* hclGatherAllVerticesOperatorTypeInfo;
 extern const char* hclGatherAllVerticesOperatorTypeInfo_m_scopedName;
 extern void* hclGatherAllVerticesOperatorTypeInfo_m_finishLoadedObjectFunction;
@@ -161,4 +158,3 @@ void init_hclGatherAllVerticesOperatorTypeInfo()
 	hclGatherAllVerticesOperatorTypeInfo_m_vtable = pType;
 	hclGatherAllVerticesOperatorTypeInfo_m_size = 0x40;
 }
-}   // namespace ns_init_hclGatherAllVerticesOperatorTypeInfo

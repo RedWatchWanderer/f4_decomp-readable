@@ -496,7 +496,6 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl_BSAnimationDBData(void* a_map, 
 }   // namespace ns_BSResource_REntryCache_AcquireIfExistImpl_BSAnimationDBData
 
 // @f4 0x1414ab470
-namespace ns_BSResource_REntryCache_AcquireReadCtrl_BSAnimationDBData {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 
 static inline long CompareExchange(volatile long* addr, volatile long& exchange, volatile long& comparand)
@@ -539,7 +538,6 @@ void BSResource_REntryCache_AcquireReadCtrl_BSAnimationDBData(volatile long* loc
         cur &= 0x7fffffff;
     }
 }
-}   // namespace ns_BSResource_REntryCache_AcquireReadCtrl_BSAnimationDBData
 
 // @f4 0x1414ab600
 namespace ns_BSTArray_Add_BShkbHkxDB_48 {
@@ -680,7 +678,6 @@ uint32_t BSQueuedResourceCollectionBSResource_EntryDBBShkbHkxDB_DBTraits2_Handle
 }   // namespace ns_BSTArray_AddUninitialized_BShkbHkxDB_48
 
 // @f4 0x1414ab780
-namespace ns_BSTObjectArena_Begin_BSAnimationDBData {
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -708,7 +705,6 @@ Cursor* BSTObjectArena_Begin_BSAnimationDBData(Container* container, Cursor* res
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_Begin_BSAnimationDBData
 
 // @f4 0x1414ab800
 namespace ns_BSResource_EntryDBBase_CancelEntry_BShkbHkxDB {
@@ -1125,7 +1121,6 @@ void BSTScatterTableKernel_ConstructEntry_BSAnimationDBData(NamedEntry* a_entry,
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSAnimationDBData
 
 // @f4 0x1414abc40
-namespace ns_BSTCreateFactoryManager_BSFixedString_BSAnimationDBData_32_Create {
 class BSFixedString;
 class FactoryManager;
 
@@ -1141,7 +1136,6 @@ void* CreateByName(const BSFixedString& name)
         result = creator->Create();
     return result;
 }
-}   // namespace ns_BSTCreateFactoryManager_BSFixedString_BSAnimationDBData_32_Create
 
 // @f4 0x1414abc80
 namespace ns_BSTDerivedCreator_BShkbHkxDB_ProjectDBData_BSAnimationDBData_Create {
@@ -1271,7 +1265,6 @@ HeapObject* BSResource_REntryCache_Create_BSAnimationDBData(void* owner, void* a
 }   // namespace ns_BSResource_REntryCache_Create_BSAnimationDBData
 
 // @f4 0x1414abdd0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_hkbStateMachine {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1286,10 +1279,8 @@ void BSTScatterTableHeapAllocator_Deallocate_hkbStateMachine(void*, void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_hkbStateMachine
 
 // @f4 0x1414abe10
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedString_int {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1304,17 +1295,14 @@ void BSTScatterTableHeapAllocator_Deallocate_BSFixedString_int(void*, void* bloc
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedString_int
 
 // @f4 0x1414abe60
-namespace ns_BSResource_EntryDB_BShkbHkxDB_DBTraits_Demand_ID {
 void BSResource_EntryDBBase_Demand_BShkbHkxDB_char_ID_BSAnimationDBData(unsigned __int64, unsigned int, unsigned __int64, unsigned __int64, unsigned char, unsigned __int64);
 
 void BSResource_EntryDB_BShkbHkxDB_DBTraits_Demand(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned __int64 auiArg4)
 {
 	BSResource_EntryDBBase_Demand_BShkbHkxDB_char_ID_BSAnimationDBData(auiArg0 + 0x100, 0, auiArg1, auiArg2, (unsigned char)auiArg3, auiArg4);
 }
-}   // namespace ns_BSResource_EntryDB_BShkbHkxDB_DBTraits_Demand_ID
 
 // @f4 0x1414abe90
 namespace ns_BSResource_EntryDB_BShkbHkxDB_DBTraits_Demand_char {

@@ -501,7 +501,6 @@ void NiTexture_SetLoadLevel(unsigned int value)
 }   // namespace ns_NiTexture_SetLoadLevel
 
 // @f4 0x141ba5580
-namespace ns_NiTexture_QLoadLevel {
 extern __declspec(thread) unsigned int NiTextureThreadData_iLoadLevel;
 
 // src: reasoned; the thread-local value. Name unknown.
@@ -509,7 +508,6 @@ unsigned int NiTexture_QLoadLevel()
 {
     return NiTextureThreadData_iLoadLevel;
 }
-}   // namespace ns_NiTexture_QLoadLevel
 
 // @f4 0x141ba55b0
 namespace ns_NiTexture_SetAllowDegrade {
@@ -628,7 +626,6 @@ void* ScalarDeletingDestructor(NiTexture* object, unsigned int flags)
 }   // namespace ns_NiTexture_scalar_deleting_dtor
 
 // @f4 0x141ba5720
-namespace ns_NiTexture_AddTextureToList {
 extern unsigned char NiTexture_ms_kTextureListCriticalSection[];
 extern uint64_t NiTexture_ms_pkHead;
 extern uint64_t NiTexture_ms_pkTail;
@@ -650,7 +647,6 @@ void NiTexture_AddTextureToList(uint64_t self)
     *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
     LeaveCriticalSection(reinterpret_cast<CRITICAL_SECTION*>(reinterpret_cast<uintptr_t>(NiTexture_ms_kTextureListCriticalSection)));
 }
-}   // namespace ns_NiTexture_AddTextureToList
 
 // @f4 0x141ba5790
 namespace ns_NiTexture_GetRTTI {

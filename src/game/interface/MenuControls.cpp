@@ -740,7 +740,6 @@ bool MenuControls_lambda_619b2b47_operator_call(unsigned int* apValue, void** ap
 }   // namespace ns_MenuControls_lambda_619b2b47_operator_call
 
 // @f4 0x1412a8a70
-namespace ns_MenuControls_lambda_0b8d429f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
@@ -750,7 +749,6 @@ bool MenuControls_lambda_0b8d429f_operator_call(unsigned int* apValue, void** ap
 		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_MenuControls_lambda_0b8d429f_operator_call
 
 // @f4 0x1412a8af0
 namespace ns_MenuControls_lambda_dd88321a_operator_call {
@@ -895,7 +893,6 @@ bool MenuControls_lambda_e22cfb0b_helper_func_cdecl(ManagedObject* const& object
 }   // namespace ns_MenuControls_lambda_e22cfb0b_helper_func_cdecl
 
 // @f4 0x1412a8dd0
-namespace ns_MenuControls_lambda_22811c61_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -905,7 +902,6 @@ bool MenuControls_lambda_22811c61_operator_call(void*, void** handle)
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_MenuControls_lambda_22811c61_operator_call
 
 // @f4 0x1412a8df0
 namespace ns_MenuControls_lambda_22811c61_helper_func_cdecl {
@@ -1454,7 +1450,6 @@ RecordArray* BSTArray_BSTEventSink_BGSAppPausedEvent_BSTArrayHeapAllocator_ctor(
 }   // namespace ns_BSTArray_BSTEventSink_BGSAppPausedEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1412a94e0
-namespace ns_BSTArray_BSInputEventUser_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1467,7 +1462,6 @@ void* BSTArray_BSInputEventUser_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSInputEventUser_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1412a9570
 namespace ns_BSTEventSource_BGSAppPausedEvent_ctor {
@@ -3157,7 +3151,6 @@ void* UserEvents_QCameraPath()
 }   // namespace ns_UserEvents_QCameraPath
 
 // @f4 0x1412ac1d0
-namespace ns_UserEvents_QConsole {
 extern int UserEvents_QConsole_local_static_guard;
 extern unsigned char UserEvents_QConsole_ConsoleStr[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -3174,7 +3167,6 @@ void* UserEvents_QConsole()
     }
     return UserEvents_QConsole_ConsoleStr;
 }
-}   // namespace ns_UserEvents_QConsole
 
 // @f4 0x1412ac230
 namespace ns_UserEvents_QConsoleToggles {
@@ -3317,7 +3309,6 @@ void* UserEvents_QQuicksave()
 }   // namespace ns_UserEvents_QQuicksave
 
 // @f4 0x1412ac560
-namespace ns_UserEvents_QScreenshot {
 extern int UserEvents_QScreenshot_local_static_guard;
 extern unsigned char UserEvents_QScreenshot_ScreenshotStr[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -3334,7 +3325,6 @@ void* UserEvents_QScreenshot()
     }
     return UserEvents_QScreenshot_ScreenshotStr;
 }
-}   // namespace ns_UserEvents_QScreenshot
 
 // @f4 0x1412ac5d0
 namespace ns_BSTEventSource_BlockPipboyOpeningEvent_RegisterSink {
@@ -4067,7 +4057,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MenuControls(
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MenuControls
 
 // @f4 0x142ace4b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MenuControls {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MenuControls();
 void atexit_atonexit(void (*cleanup)());
 
@@ -4076,7 +4065,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MenuControls()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MenuControls);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MenuControls
 
 // @f4 0x142ace4c0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_MenuControls {
@@ -4161,7 +4149,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MenuControls()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MenuControls
 
 // @f4 0x142ace550
-namespace ns_init_bhkConvert_fBS2HkScaleSC_MenuControls {
 extern float fHk2BSScaleSC_MenuControls;
 extern float fBS2HkScaleSC_MenuControls;
 
@@ -4170,7 +4157,6 @@ float init_bhkConvert_fBS2HkScaleSC_MenuControls()
     fBS2HkScaleSC_MenuControls = 1.0f / fHk2BSScaleSC_MenuControls;
     return 1.0f / fHk2BSScaleSC_MenuControls;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MenuControls
 
 // @f4 0x142ace6c0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MenuControls {
@@ -4265,13 +4251,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuControls
 
 // @f4 0x142bf4f80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MenuControls {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MenuControls()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MenuControls
 
 // @f4 0x142bf4f90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MenuControls {
@@ -4339,14 +4323,12 @@ void atexit_UserEvents_QConsole_ConsoleStr() { BSFixedString_dtor(&UserEvents_QC
 }   // namespace ns_atexit_UserEvents_QConsole_ConsoleStr
 
 // @f4 0x142bf5000
-namespace ns_atexit_UserEvents_QConsoleToggles_ConsoleTogglesStr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char UserEvents_QConsoleToggles_ConsoleTogglesStr;
 void BSFixedString_dtor(void *object);
 
 void atexit_UserEvents_QConsoleToggles_ConsoleTogglesStr() { BSFixedString_dtor(&UserEvents_QConsoleToggles_ConsoleTogglesStr); }
-}   // namespace ns_atexit_UserEvents_QConsoleToggles_ConsoleTogglesStr
 
 // @f4 0x142bf5010
 namespace ns_atexit_UserEvents_QLand_LandStr {
@@ -4419,11 +4401,9 @@ void atexit_UserEvents_QScreenshot_ScreenshotStr() { BSFixedString_dtor(&UserEve
 }   // namespace ns_atexit_UserEvents_QScreenshot_ScreenshotStr
 
 // @f4 0x142bf5080
-namespace ns_atexit_lambda_d145360e_operator_blockPipboy {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char blockPipboy;
 void BSFixedString_dtor(void *object);
 
 void atexit_lambda_d145360e_operator_blockPipboy() { BSFixedString_dtor(&blockPipboy); }
-}   // namespace ns_atexit_lambda_d145360e_operator_blockPipboy

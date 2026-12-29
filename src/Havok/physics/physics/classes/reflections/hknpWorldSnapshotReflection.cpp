@@ -4,7 +4,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141e0a0e0
-namespace ns_finishLoadedObjecthknpWorldSnapshot {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpWorldSnapshot_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -14,7 +13,6 @@ void finishLoadedObjecthknpWorldSnapshot(void* apThis)
 	if (apThis)
 		hknpWorldSnapshot_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthknpWorldSnapshot
 
 // @f4 0x141e0a100
 namespace ns_cleanupLoadedObjecthknpWorldSnapshot {
@@ -96,7 +94,6 @@ void* getVtablehknpWorldSnapshot()
 }   // namespace ns_getVtablehknpWorldSnapshot
 
 // @f4 0x142b12eb0
-namespace ns_init_hknpWorldSnapshotClass {
 extern unsigned char hknpWorldSnapshot_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpWorldSnapshotClass[];
@@ -107,7 +104,6 @@ void init_hknpWorldSnapshotClass()
 {
     hkClass_ctor(hknpWorldSnapshotClass, "hknpWorldSnapshot", hkReferencedObjectClass_2, 336, 0, 0, 0, 0, hknpWorldSnapshot_Members, 5, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpWorldSnapshotClass
 
 // @f4 0x142b12f20
 namespace ns_init_hknpWorldSnapshotTypeInfo {

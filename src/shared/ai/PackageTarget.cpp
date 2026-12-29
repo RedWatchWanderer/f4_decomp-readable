@@ -1618,7 +1618,6 @@ int PackageTarget_lambda_2c6b63e3_helper_func_cdecl(Closable221* self)
 }   // namespace ns_PackageTarget_lambda_2c6b63e3_helper_func_cdecl
 
 // @f4 0x14072a2a0
-namespace ns_PackageTarget_lambda_6d415dce_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1629,7 +1628,6 @@ bool PackageTarget_lambda_6d415dce_operator_call(uint32_t* key, uint64_t* value)
     }
     return false;
 }
-}   // namespace ns_PackageTarget_lambda_6d415dce_operator_call
 
 // @f4 0x14072a320
 namespace ns_PackageTarget_lambda_b31169c4_operator_call {
@@ -1787,7 +1785,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Packag
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageTarget
 
 // @f4 0x142a63480
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PackageTarget {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -1795,7 +1792,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PackageTarget
 
 // @f4 0x142a63490
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PackageTarget {
@@ -1882,7 +1878,6 @@ void init_DEG_15_PackageTarget()
 }   // namespace ns_init_DEG_15_PackageTarget
 
 // @f4 0x142a63510
-namespace ns_init_DEG_1_PackageTarget {
 extern float DEG_TO_RAD_PackageTarget;
 extern float DEG_1_PackageTarget;
 
@@ -1890,7 +1885,6 @@ void init_DEG_1_PackageTarget()
 {
     DEG_1_PackageTarget = DEG_TO_RAD_PackageTarget;
 }
-}   // namespace ns_init_DEG_1_PackageTarget
 
 // @f4 0x142a63530
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PackageTarget {
@@ -1976,7 +1970,6 @@ void init_bhkConvert_vBS2HkScaleSC_PackageTarget()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_PackageTarget
 
 // @f4 0x142a63610
-namespace ns_init_bhkConvert_vHk2BSScaleSC_PackageTarget {
 extern float fHk2BSScaleSC_PackageTarget;
 extern float vHk2BSScaleSC_PackageTarget;
 extern float vHk2BSScaleSC_m128_f32_1_PackageTarget;
@@ -1989,7 +1982,6 @@ void init_bhkConvert_vHk2BSScaleSC_PackageTarget()
     vHk2BSScaleSC_m128_f32_1_PackageTarget = fHk2BSScaleSC_PackageTarget;
     vHk2BSScaleSC_m128_f32_2_PackageTarget = fHk2BSScaleSC_PackageTarget;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PackageTarget
 
 // @f4 0x142bbce70
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageTarget {

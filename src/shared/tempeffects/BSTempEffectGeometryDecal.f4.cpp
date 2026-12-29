@@ -421,8 +421,6 @@ SettingT<INISettingCollection> bBackgroundInitializeGeometryDecals("bBackgroundI
 }   // namespace ns_init_bBackgroundInitializeGeometryDecals
 
 // @f4 0x142bbd430
-namespace ns_atexit_bBackgroundInitializeGeometryDecals {
 // src: PC_PDB_2019 0x142a63f90: bBackgroundInitializeGeometryDecals. One definition, two functions: its dynamic initializer 0x142a63f90 and its atexit
 // destructor 0x142bbd430.
 SettingT<INISettingCollection> bBackgroundInitializeGeometryDecals("bBackgroundInitializeGeometryDecals:Decals", true);
-}   // namespace ns_atexit_bBackgroundInitializeGeometryDecals

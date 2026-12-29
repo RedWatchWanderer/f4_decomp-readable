@@ -50,7 +50,6 @@ void BSPCGamepadDevice_Shutdown(BSPCGamepadDevice*)
 }   // namespace ns_BSPCGamepadDevice_Shutdown
 
 // @f4 0x141b32910
-namespace ns_BSPCGamepadDevice_ClearInputState {
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFieldsB8AndC0AndC8AndD0AndD8AndE0AndE8AndF0AndF8And100(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 184) = 0;
@@ -64,7 +63,6 @@ void InitializeFieldsB8AndC0AndC8AndD0AndD8AndE0AndE8AndF0AndF8And100(uint8_t* f
     *reinterpret_cast<uint64_t*>(fields + 248) = 0;
     *reinterpret_cast<uint64_t*>(fields + 256) = 0;
 }
-}   // namespace ns_BSPCGamepadDevice_ClearInputState
 
 // @f4 0x141b32960
 namespace ns_BSPCGamepadDevice_SetVibration {
@@ -134,14 +132,12 @@ extern "C" void scePadRead_helper(Cls* self)
 }   // namespace ns_scePadRead_helper
 
 // @f4 0x141b32a20
-namespace ns_jediIsInitialized {
 extern uint8_t scePadInit_data;
 
 bool jediIsInitialized()
 {
     return scePadInit_data != 0;
 }
-}   // namespace ns_jediIsInitialized
 
 // @f4 0x141b32a30
 namespace ns_scePadClose {
@@ -333,7 +329,6 @@ int scePadInit2(TimerObj* obj)
 }   // namespace ns_scePadInit2
 
 // @f4 0x141b32d20
-namespace ns_scePadOpen {
 extern "C" {
 
 // Set once the record store this entry point reads from exists; calls that arrive before it
@@ -381,7 +376,6 @@ long scePadOpen(unsigned long record, unsigned long a2, unsigned long a3, unsign
 }
 
 }
-}   // namespace ns_scePadOpen
 
 // @f4 0x141b32db0
 namespace ns_scePadRead {

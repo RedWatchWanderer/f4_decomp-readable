@@ -381,7 +381,6 @@ void hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUnpackedP(Havok
 }   // namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUnpackedP
 
 // @f4 0x142b0d070
-namespace ns_init_hclObjectSpaceMeshMeshDeformPOperatorClass {
 extern const char hclObjectSpaceMeshMeshDeformPOperatorClass_Members[];
 extern unsigned char hclObjectSpaceMeshMeshDeformOperatorClass[];
 extern unsigned char hclObjectSpaceMeshMeshDeformPOperatorClass[];
@@ -392,10 +391,8 @@ void init_hclObjectSpaceMeshMeshDeformPOperatorClass()
 {
     hkClass_ctor(hclObjectSpaceMeshMeshDeformPOperatorClass, "hclObjectSpaceMeshMeshDeformPOperator", hclObjectSpaceMeshMeshDeformOperatorClass, 200, 0, 0, 0, 0, hclObjectSpaceMeshMeshDeformPOperatorClass_Members, 2, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hclObjectSpaceMeshMeshDeformPOperatorClass
 
 // @f4 0x142b0d0e0
-namespace ns_init_hclObjectSpaceMeshMeshDeformPOperatorTypeInfo {
 extern const void* hclObjectSpaceMeshMeshDeformPOperatorTypeInfo;
 extern const void* hclObjectSpaceMeshMeshDeformPOperatorTypeInfo_m_scopedName;
 extern void (*hclObjectSpaceMeshMeshDeformPOperatorTypeInfo_m_finishLoadedObjectFunction)();
@@ -418,4 +415,3 @@ void init_hclObjectSpaceMeshMeshDeformPOperatorTypeInfo()
 	hclObjectSpaceMeshMeshDeformPOperatorTypeInfo_m_vtable = pResult;
 	hclObjectSpaceMeshMeshDeformPOperatorTypeInfo_m_size = 0xc8;
 }
-}   // namespace ns_init_hclObjectSpaceMeshMeshDeformPOperatorTypeInfo

@@ -16,7 +16,6 @@ void* hkbBehaviorGraphStringData_staticClass()
 }   // namespace ns_hkbBehaviorGraphStringData_staticClass
 
 // @f4 0x141a6a510
-namespace ns_finishLoadedObjecthkbBehaviorGraphStringData {
 extern uint8_t hkbBehaviorGraphStringData_vftable;
 
 void finishLoadedObjecthkbBehaviorGraphStringData(void* p)
@@ -26,7 +25,6 @@ void finishLoadedObjecthkbBehaviorGraphStringData(void* p)
         *(void**)p = &hkbBehaviorGraphStringData_vftable;
     }
 }
-}   // namespace ns_finishLoadedObjecthkbBehaviorGraphStringData
 
 // @f4 0x141a6a530
 namespace ns_cleanupLoadedObjecthkbBehaviorGraphStringData {
@@ -73,13 +71,11 @@ Object* hkbBehaviorGraphStringData_ctor(Object* apArg1)
 }   // namespace ns_hkbBehaviorGraphStringData_ctor
 
 // @f4 0x141a6a560
-namespace ns_hkbBehaviorGraphStringData_operator_new_hkbBehaviorGraphStringDataReflection {
 // src: PC_PDB_2019 0x141a6a560  static void* hkbBehaviorGraphStringData::operator new(unsigned __int64, void* p)
 void* hkbBehaviorGraphStringData_operator_new_hkbBehaviorGraphStringDataReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbBehaviorGraphStringData_operator_new_hkbBehaviorGraphStringDataReflection
 
 // @f4 0x142ae8240
 namespace ns_init_hkbBehaviorGraphStringDataClass {
@@ -96,7 +92,6 @@ void init_hkbBehaviorGraphStringDataClass()
 }   // namespace ns_init_hkbBehaviorGraphStringDataClass
 
 // @f4 0x142ae82b0
-namespace ns_init_hkbBehaviorGraphStringDataTypeInfo {
 extern const void* hkbBehaviorGraphStringDataTypeInfo;
 extern const void* hkbBehaviorGraphStringDataTypeInfo_m_scopedName;
 extern void (*hkbBehaviorGraphStringDataTypeInfo_m_finishLoadedObjectFunction)();
@@ -119,4 +114,3 @@ void init_hkbBehaviorGraphStringDataTypeInfo()
 	hkbBehaviorGraphStringDataTypeInfo_m_vtable = pResult;
 	hkbBehaviorGraphStringDataTypeInfo_m_size = 0x50;
 }
-}   // namespace ns_init_hkbBehaviorGraphStringDataTypeInfo

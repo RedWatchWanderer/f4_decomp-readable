@@ -13,7 +13,6 @@
 #include <algorithm>
 
 // @f4 0x1425f2270
-namespace ns_bnet_ConnectionInfo_dtor {
 void bnet_ConnectionInfo_Server_dtor();
 void eh_vector_destructor_iterator(void*, int, int, void (*)());
 
@@ -21,7 +20,6 @@ void bnet_ConnectionInfo_dtor(void* apArg1)
 {
     eh_vector_destructor_iterator(apArg1, 0xa68, 0x14, bnet_ConnectionInfo_Server_dtor);
 }
-}   // namespace ns_bnet_ConnectionInfo_dtor
 
 // @f4 0x142643cf0
 namespace ns_bnet_ConnectionInfo_ctor {
@@ -883,7 +881,6 @@ extern "C" uint8_t* bnet_ConnectionInfo_MoveServer(uint8_t* self, int32_t index)
 }   // namespace ns_bnet_ConnectionInfo_MoveServer
 
 // @f4 0x1426457d0
-namespace ns_bnet_ConnectionInfo_SetServer {
 extern "C" uint64_t bnet_impl_StringUtil_CodePointLength_char(void* self);
 extern "C" void bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(void* self, void* a, uint64_t b);
 extern "C" void bnet_ConnectionInfo_SetServer_2(void* self, uint16_t a, void* b, void* c);
@@ -894,7 +891,6 @@ extern "C" void bnet_ConnectionInfo_SetServer(void* self, void* a, uint16_t b, v
     bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(static_cast<uint8_t*>(d) + 0x120, a, len + 1);
     bnet_ConnectionInfo_SetServer_2(self, b, c, d);
 }
-}   // namespace ns_bnet_ConnectionInfo_SetServer
 
 // @f4 0x142645850
 namespace ns_bnet_ConnectionInfo_SetServer_ServerInfo_Protocol {

@@ -534,7 +534,6 @@ bool BSShadowFrustumLight_lambda_0b2c2920_operator_call(void*, void** handle)
 }   // namespace ns_BSShadowFrustumLight_lambda_0b2c2920_operator_call
 
 // @f4 0x1428da5f0
-namespace ns_BSShadowFrustumLight_lambda_0b2c2920_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -543,7 +542,6 @@ bool BSShadowFrustumLight_lambda_0b2c2920_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_BSShadowFrustumLight_lambda_0b2c2920_helper_func_cdecl
 
 // @f4 0x1428da620
 namespace ns_BSFadeNode_ForEachGeomArrayItem_lambda_3c24d8d7 {

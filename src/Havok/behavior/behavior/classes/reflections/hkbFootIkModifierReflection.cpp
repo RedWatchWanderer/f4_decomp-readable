@@ -10,11 +10,9 @@
 #include "shared/hkRefObj.h"
 
 // @f4 0x141de3e60
-namespace ns_finishLoadedObjecthkbFootIkModifierLeg {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbFootIkModifierLeg() {
 }
-}   // namespace ns_finishLoadedObjecthkbFootIkModifierLeg
 
 // @f4 0x141de3e70
 namespace ns_cleanupLoadedObjecthkbFootIkModifierLeg {
@@ -34,14 +32,11 @@ void target(hkbClipTrigger* self) {
 }   // namespace ns_cleanupLoadedObjecthkbFootIkModifierLeg
 
 // @f4 0x141de3ee0
-namespace ns_cleanupLoadedObjecthkbFootIkModifierInternalLegData {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbFootIkModifierInternalLegData() {
 }
-}   // namespace ns_cleanupLoadedObjecthkbFootIkModifierInternalLegData
 
 // @f4 0x141de3ef0
-namespace ns_finishLoadedObjecthkbFootIkModifier {
 void hkbFootIkModifier_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbFootIkModifier(void* object)
@@ -49,7 +44,6 @@ void finishLoadedObjecthkbFootIkModifier(void* object)
     if (object != 0)
         hkbFootIkModifier_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthkbFootIkModifier
 
 // @f4 0x141de3f10
 namespace ns_cleanupLoadedObjecthkbFootIkModifier {
@@ -156,7 +150,6 @@ extern "C" hkbFootIkModifier_Leg* hkbFootIkModifier_Leg_scalar_deleting_dtor(hkb
 }   // namespace ns_hkbFootIkModifier_Leg_scalar_deleting_dtor
 
 // @f4 0x142afc650
-namespace ns_init_hkbFootIkModifier_Members {
 extern uint64_t hkbFootIkModifierAlignModeEnum;
 extern uint64_t hkbFootIkModifier_Members_15_m_enum;
 
@@ -164,10 +157,8 @@ void init_hkbFootIkModifier_Members()
 {
     hkbFootIkModifier_Members_15_m_enum = hkbFootIkModifierAlignModeEnum;
 }
-}   // namespace ns_init_hkbFootIkModifier_Members
 
 // @f4 0x142afc660
-namespace ns_init_hkbFootIkModifierClass {
 extern unsigned char hkbFootIkModifierEnums[];
 extern unsigned char hkbFootIkModifier_Default[];
 extern unsigned char hkbFootIkModifier_Members[];
@@ -180,10 +171,8 @@ void init_hkbFootIkModifierClass()
 {
     hkClass_ctor(hkbFootIkModifierClass, "hkbFootIkModifier", hkbModifierClass, 224, 0, 0, hkbFootIkModifierEnums, 1, hkbFootIkModifier_Members, 20, hkbFootIkModifier_Default, 0, 0, 4);
 }
-}   // namespace ns_init_hkbFootIkModifierClass
 
 // @f4 0x142afc6e0
-namespace ns_init_hkbFootIkModifierInternalLegDataClass {
 extern unsigned char hkbFootIkModifier_InternalLegDataClass_Members[];
 extern unsigned char hkbFootIkModifierInternalLegDataClass[];
 
@@ -193,10 +182,8 @@ void init_hkbFootIkModifierInternalLegDataClass()
 {
     hkClass_ctor(hkbFootIkModifierInternalLegDataClass, "hkbFootIkModifierInternalLegData", 0, 32, 0, 0, 0, 0, hkbFootIkModifier_InternalLegDataClass_Members, 2, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkbFootIkModifierInternalLegDataClass
 
 // @f4 0x142afc750
-namespace ns_init_hkbFootIkModifierLegClass {
 extern unsigned char hkbFootIkModifier_LegClass_Members[];
 extern const char hkbFootIkModifierLeg_Default[];
 extern unsigned char hkbFootIkModifierLegClass[];
@@ -207,10 +194,8 @@ void init_hkbFootIkModifierLegClass()
 {
     hkClass_ctor(hkbFootIkModifierLegClass, "hkbFootIkModifierLeg", 0, 144, 0, 0, 0, 0, hkbFootIkModifier_LegClass_Members, 17, hkbFootIkModifierLeg_Default, 0, 0, 2);
 }
-}   // namespace ns_init_hkbFootIkModifierLegClass
 
 // @f4 0x142afc7c0
-namespace ns_init_hkbFootIkModifierTypeInfo {
 extern const void* hkbFootIkModifierTypeInfo;
 extern const void* hkbFootIkModifierTypeInfo_m_scopedName;
 extern void (*hkbFootIkModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -233,4 +218,3 @@ void init_hkbFootIkModifierTypeInfo()
 	hkbFootIkModifierTypeInfo_m_vtable = pResult;
 	hkbFootIkModifierTypeInfo_m_size = 0xe0;
 }
-}   // namespace ns_init_hkbFootIkModifierTypeInfo

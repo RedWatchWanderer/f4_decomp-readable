@@ -446,7 +446,6 @@ int32_t BGSFormStreamer_lambda_401be432_operator_call(void* self, void* apFile)
 }   // namespace ns_BGSFormStreamer_lambda_401be432_operator_call
 
 // @f4 0x14030c170
-namespace ns_BGSFormStreamer_lambda_c2f858c9_operator_call {
 extern "C" {
     void BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_char(void* param_rcx, void* param_rdx);
 }
@@ -460,7 +459,6 @@ int32_t BGSFormStreamer_lambda_c2f858c9_operator_call(void* self, void* apFile)
 
     return 1;
 }
-}   // namespace ns_BGSFormStreamer_lambda_c2f858c9_operator_call
 
 // @f4 0x14030c1a0
 namespace ns_BGSFormStreamer_lambda_2f5b605a_operator_call {
@@ -479,7 +477,6 @@ bool BGSFormStreamer_lambda_2f5b605a_operator_call(const uint32_t& key, void* co
 }   // namespace ns_BGSFormStreamer_lambda_2f5b605a_operator_call
 
 // @f4 0x14030c230
-namespace ns_BGSFormStreamer_lambda_6d5b4515_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -488,7 +485,6 @@ bool BGSFormStreamer_lambda_6d5b4515_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_BGSFormStreamer_lambda_6d5b4515_operator_call
 
 // @f4 0x14030c250
 namespace ns_BGSFormStreamer_lambda_6d5b4515_helper_func_cdecl {
@@ -744,14 +740,12 @@ LocalBaseT& BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_char(LocalBa
 }   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_char
 
 // @f4 0x1429c30e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSFormStreamer {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFormStreamer;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BGSFormStreamer(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFormStreamer);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSFormStreamer
 
 // @f4 0x142b63ac0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFormStreamer {

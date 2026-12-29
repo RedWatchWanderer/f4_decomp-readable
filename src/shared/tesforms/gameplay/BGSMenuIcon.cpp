@@ -373,7 +373,6 @@ ConcreteFormFactory<BGSMenuIcon, 10>* ConcreteFormFactory_BGSMenuIcon_10_scalar_
 }   // namespace ns_ConcreteFormFactory_BGSMenuIcon_10_scalar_deleting_dtor
 
 // @f4 0x1404b4b50
-namespace ns_ConcreteObjectFormFactory_BGSMenuIcon_10_37_9_scalar_deleting_dtor {
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_BGSMenuIcon_10_vftable[];
 void IFormFactory_dtor(void* object);
@@ -395,7 +394,6 @@ void* DeleteConcreteObjectFormFactoryOfBGSMenuIcon(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSMenuIcon_10_37_9_scalar_deleting_dtor
 
 // @f4 0x1404b4bc0
 namespace ns_BGSMenuIcon_scalar_deleting_dtor {
@@ -474,7 +472,6 @@ extern "C" Cls* ConcreteFormFactory_BGSMenuIcon_10_Create()
 }   // namespace ns_ConcreteFormFactory_BGSMenuIcon_10_Create
 
 // @f4 0x1404b4ce0
-namespace ns_ConcreteFormFactory_BGSMenuIcon_10_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -483,7 +480,6 @@ ENUM_FORM_ID GetBGSMenuIconFactoryFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0xa);
 }
-}   // namespace ns_ConcreteFormFactory_BGSMenuIcon_10_GetFormID
 
 // @f4 0x1404b4cf0
 namespace ns_ConcreteFormFactory_BGSMenuIcon_10_GetFormName {
@@ -498,7 +494,6 @@ void* ConcreteFormFactory_BGSMenuIcon_10_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_BGSMenuIcon_10_GetFormName
 
 // @f4 0x1404b4d00
-namespace ns_ConcreteObjectFormFactory_BGSMenuIcon_10_37_9_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -507,7 +502,6 @@ OBJECT_CATEGORY_TYPE GetBGSMenuIconFactoryObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x9);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSMenuIcon_10_37_9_GetObjectCategory
 
 // @f4 0x1404b4d10
 namespace ns_ConcreteObjectFormFactory_BGSMenuIcon_10_37_9_GetObjectName {
@@ -522,7 +516,6 @@ void* ConcreteObjectFormFactory_BGSMenuIcon_10_37_9_GetObjectName(UnkObject* sel
 }   // namespace ns_ConcreteObjectFormFactory_BGSMenuIcon_10_37_9_GetObjectName
 
 // @f4 0x1404b4d20
-namespace ns_ConcreteObjectFormFactory_BGSMenuIcon_10_37_9_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -531,10 +524,8 @@ OBJECT_TYPE GetBGSMenuIconFactoryObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x25);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSMenuIcon_10_37_9_GetObjectType
 
 // @f4 0x1429cfec0
-namespace ns_init_sMenuIconFactory {
 extern void* sMenuIconFactory;
 extern void* ConcreteObjectFormFactory_BGSMenuIcon_10_37_9_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -547,4 +538,3 @@ void init_sMenuIconFactory()
 	sMenuIconFactory = ConcreteObjectFormFactory_BGSMenuIcon_10_37_9_vftable;
 	atexit_atonexit(atexit_sMenuIconFactory);
 }
-}   // namespace ns_init_sMenuIconFactory

@@ -854,7 +854,6 @@ bool BGSFootIkRaycastInterfaceDB_lambda_0f24e8bd_operator_call(void* context, Ma
 }   // namespace ns_BGSFootIkRaycastInterfaceDB_lambda_0f24e8bd_operator_call
 
 // @f4 0x140808600
-namespace ns_BGSFootIkRaycastInterfaceDB_lambda_0f24e8bd_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -871,7 +870,6 @@ bool BGSFootIkRaycastInterfaceDB_lambda_0f24e8bd_helper_func_cdecl(ManagedObject
     }
     return true;
 }
-}   // namespace ns_BGSFootIkRaycastInterfaceDB_lambda_0f24e8bd_helper_func_cdecl
 
 // @f4 0x140808680
 namespace ns_BGSFootIkRaycastInterfaceDB_lambda_0341bdb5_operator_call {
@@ -1416,7 +1414,6 @@ void* BSTHashMap_ctor_hkbCharacter(void* apArg1)
 }   // namespace ns_BSTHashMap_ctor_hkbCharacter
 
 // @f4 0x140809060
-namespace ns_BSTHashMapBase_ctor_hkbCharacter {
 void BSTScatterTableBase_ctor_hkbCharacter(void*);
 
 void* BSTHashMapBase_ctor_hkbCharacter(void* apArg1)
@@ -1425,7 +1422,6 @@ void* BSTHashMapBase_ctor_hkbCharacter(void* apArg1)
     BSTScatterTableBase_ctor_hkbCharacter(ptr);
     return apArg1;
 }
-}   // namespace ns_BSTHashMapBase_ctor_hkbCharacter
 
 // @f4 0x140809080
 namespace ns_BSTScatterTable_ctor_hkbCharacter {
@@ -3366,7 +3362,6 @@ HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_hkbCharacter_BSTTupl
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB_2
 
 // @f4 0x14080a4d0
-namespace ns_BSTScatterTableBase_GetAtImpl_hkbCharacter {
 extern void BSTScatterTableKernel_GetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void BSCRC32_GenerateCRC_uint64(uint64_t, uint64_t, uint64_t);
 
@@ -3378,7 +3373,6 @@ void BSTScatterTableBase_GetAtImpl_hkbCharacter(int64_t self,uint64_t *aKey,uint
   BSTScatterTableKernel_GetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB((uint64_t)(self), (uint64_t)(*(uint64_t *)(self + 0x20)), (uint64_t)(buffer8[0]), (uint64_t)(aKey), (uint64_t)(aValue));
   return;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_hkbCharacter
 
 // @f4 0x14080a540
 namespace ns_BSTScatterTableKernel_GetNewEntry_hkbCharacter {
@@ -4218,12 +4212,10 @@ namespace
 }   // namespace ns_hknpBSFootIKCollector_addHit
 
 // @f4 0x14080ae20
-namespace ns_CachedRaycastData_getNearbyRigidBodies {
 // Does nothing (an empty override or callback).
 void CachedRaycastData_getNearbyRigidBodies()
 {
 }
-}   // namespace ns_CachedRaycastData_getNearbyRigidBodies
 
 // @f4 0x14080ae30
 namespace ns_CachedRaycastData_lock {
@@ -4302,14 +4294,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInter
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInterfaceDB
 
 // @f4 0x142a6c390
-namespace ns_init_CachedCharacterMapLockS {
 extern uint32_t CachedCharacterMapLockS_uiLockCount;
 
 void init_CachedCharacterMapLockS()
 {
     CachedCharacterMapLockS_uiLockCount = 0;
 }
-}   // namespace ns_init_CachedCharacterMapLockS
 
 // @f4 0x142a6c3a0
 namespace ns_init_DEG_15_BGSFootIkRaycastInterfaceDB {
@@ -4406,7 +4396,6 @@ void init_bhkConvert_fBS2HkScaleSC_BGSFootIkRaycastInterfaceDB()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSFootIkRaycastInterfaceDB
 
 // @f4 0x142a6c4a0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSFootIkRaycastInterfaceDB {
 extern float DEG_15_BGSFootIkRaycastInterfaceDB;
 extern float fMaxAngleToConsiderForwardC_BGSFootIkRaycastInterfaceDB;
 
@@ -4414,7 +4403,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSFootIkRaycastInterfa
 {
     fMaxAngleToConsiderForwardC_BGSFootIkRaycastInterfaceDB = DEG_15_BGSFootIkRaycastInterfaceDB;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSFootIkRaycastInterfaceDB
 
 // @f4 0x142a6c4c0
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSFootIkRaycastInterfaceDB {
@@ -4543,14 +4531,12 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInte
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSFootIkRaycastInterfaceDB
 
 // @f4 0x142bc2820
-namespace ns_atexit_FootIKEnabledNameSC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char FootIKEnabledNameSC;
 void BSFixedString_dtor(void *object);
 
 void atexit_FootIKEnabledNameSC() { BSFixedString_dtor(&FootIKEnabledNameSC); }
-}   // namespace ns_atexit_FootIKEnabledNameSC
 
 // @f4 0x142bc2830
 namespace ns_atexit_IsSyncedNameSC {

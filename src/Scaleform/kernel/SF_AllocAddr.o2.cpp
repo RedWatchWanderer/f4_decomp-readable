@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1424440e0
-namespace ns_big2_toUtf16 {
 void big2_toUtf16(void* a1, const unsigned char** a2, const unsigned char* a3, unsigned char** a4, unsigned char* a5)
 {
 	const unsigned char* src = *a2;
@@ -30,4 +29,3 @@ void big2_toUtf16(void* a1, const unsigned char** a2, const unsigned char* a3, u
 		src = *a2;
 	}
 }
-}   // namespace ns_big2_toUtf16

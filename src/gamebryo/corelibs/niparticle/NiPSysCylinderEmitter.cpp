@@ -86,7 +86,6 @@ void NiPSysCylinderEmitter_LoadBinary(NiPSysCylinderEmitter* self, NiStream* str
 }   // namespace ns_NiPSysCylinderEmitter_LoadBinary
 
 // @f4 0x141c62320
-namespace ns_NiPSysCylinderEmitter_LinkObject {
 void NiPSysVolumeEmitter_LinkObject();
 
 void NiPSysCylinderEmitter_LinkObject(void)
@@ -94,10 +93,8 @@ void NiPSysCylinderEmitter_LinkObject(void)
     NiPSysVolumeEmitter_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysCylinderEmitter_LinkObject
 
 // @f4 0x141c62330
-namespace ns_NiPSysCylinderEmitter_RegisterStreamables {
 void NiPSysVolumeEmitter_RegisterStreamables();
 
 void NiPSysCylinderEmitter_RegisterStreamables(void)
@@ -105,7 +102,6 @@ void NiPSysCylinderEmitter_RegisterStreamables(void)
     NiPSysVolumeEmitter_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysCylinderEmitter_RegisterStreamables
 
 // @f4 0x141c62340
 namespace ns_NiPSysCylinderEmitter_SaveBinary {
@@ -220,7 +216,6 @@ NiPSysCylinderEmitter::NiPSysCylinderEmitter(char const* pcName, NiAVObject* pkE
 }   // namespace ns_NiPSysCylinderEmitter_ctor_char
 
 // @f4 0x141c625b0
-namespace ns_NiPSysCylinderEmitter_ProcessClone {
 void NiPSysVolumeEmitter_ProcessClone();
 
 void NiPSysCylinderEmitter_ProcessClone(void)
@@ -228,7 +223,6 @@ void NiPSysCylinderEmitter_ProcessClone(void)
     NiPSysVolumeEmitter_ProcessClone();
     return;
 }
-}   // namespace ns_NiPSysCylinderEmitter_ProcessClone
 
 // @f4 0x141c625c0
 namespace ns_NiPSysCylinderEmitter_ctor {
@@ -265,7 +259,6 @@ NiPSysCylinderEmitter* NiPSysCylinderEmitter_ctor(NiPSysCylinderEmitter* self)
 }   // namespace ns_NiPSysCylinderEmitter_ctor
 
 // @f4 0x141c627f0
-namespace ns_CreateNS_NiPSysCylinderEmitter_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysCylinderEmitter_CreateObject();
 
@@ -274,10 +267,8 @@ void CreateNS_NiPSysCylinderEmitter_Create(void)
     NiPSysCylinderEmitter_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysCylinderEmitter_Create
 
 // @f4 0x141c62820
-namespace ns_NiPSysCylinderEmitter_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -297,7 +288,6 @@ void* NiPSysCylinderEmitter_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysCylinderEmitter_scalar_deleting_dtor
 
 // @f4 0x141c62880
 namespace ns_NiPSysCylinderEmitter_GetRTTI {
@@ -317,20 +307,16 @@ const NiRTTI* NiPSysCylinderEmitter::GetRTTI() const
 }   // namespace ns_NiPSysCylinderEmitter_GetRTTI
 
 // @f4 0x141c62890
-namespace ns_NiPSysEmitter_QEmitRateMultiplier {
 float NiPSysEmitter_QEmitRateMultiplier()
 {
     return 1.0f;
 }
-}   // namespace ns_NiPSysEmitter_QEmitRateMultiplier
 
 // @f4 0x141c628a0
-namespace ns_NiPSysEmitter_QRadiusMultiplier {
 float NiPSysEmitter_QRadiusMultiplier()
 {
     return 1.0f;
 }
-}   // namespace ns_NiPSysEmitter_QRadiusMultiplier
 
 // @f4 0x141c628b0
 namespace ns_NiPSysVolumeEmitter_SetEmitterObj {
@@ -359,7 +345,6 @@ void NiPSysVolumeEmitter_SetEmitterObj(C* self, void* value)
 }   // namespace ns_NiPSysVolumeEmitter_SetEmitterObj
 
 // @f4 0x142af2720
-namespace ns_init_NiPSysCylinderEmitter_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysCylinderEmitter_ms_RTTI;
@@ -371,4 +356,3 @@ void init_NiPSysCylinderEmitter_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysCylinderEmitter_ms_RTTI, "NiPSysCylinderEmitter", &NiPSysVolumeEmitter_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysCylinderEmitter_ms_RTTI

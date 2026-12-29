@@ -52,7 +52,6 @@ uint32_t NiFloatKey_RegisterLoader()
 }   // namespace ns_NiFloatKey_RegisterLoader
 
 // @f4 0x141c2d030
-namespace ns_NiFloatKey_RegisterSupportedFunctions {
 extern void* NiAnimationKey_ms_interps[];
 extern char NiFloatKey_Interpolate_address[];
 extern unsigned __int64 NiAnimationKey_ms_curves[];
@@ -74,7 +73,6 @@ void NiFloatKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int au
 	NiAnimationKey_ms_inserts[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
 	NiAnimationKey_ms_fillderived[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiFloatKey_FillDerivedVals_address;
 }
-}   // namespace ns_NiFloatKey_RegisterSupportedFunctions
 
 // @f4 0x141c2d0a0
 namespace ns_NiFloatKey_CreateFromStream {
@@ -108,13 +106,11 @@ uint64_t NiFloatKey_LoadBinary(uint64_t self, uint64_t stream)
 }   // namespace ns_NiFloatKey_LoadBinary
 
 // @f4 0x141c2d100
-namespace ns_NiFloatKey_SaveToStream {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiFloatKey_SaveToStream()
 {
 }
-}   // namespace ns_NiFloatKey_SaveToStream
 
 // @f4 0x141c2d110
 namespace ns_NiFloatKey_SaveBinary {
@@ -150,7 +146,6 @@ void NiFloatKey_Interpolate()
 }   // namespace ns_NiFloatKey_Interpolate
 
 // @f4 0x141c2d410
-namespace ns_NiFloatKeyautoloader_ctor {
 int NiFloatKey_RegisterLoader(void* object);
 extern int NiFloatKeyautoloaderresult;
 
@@ -159,7 +154,6 @@ void* NiFloatKeyautoloader_ctor(void* object)
     NiFloatKeyautoloaderresult = NiFloatKey_RegisterLoader(object);
     return object;
 }
-}   // namespace ns_NiFloatKeyautoloader_ctor
 
 // @f4 0x141c2d430
 namespace ns_NiFloatKey_Copy {
@@ -171,13 +165,11 @@ void NiFloatKey_Copy()
 }   // namespace ns_NiFloatKey_Copy
 
 // @f4 0x141c2d440
-namespace ns_NiFloatKey_CreateArray {
 // Same code as 0x1416dcfd0 (matched). Original name unknown.
 int NiFloatKey_CreateArray()
 {
     return 0;
 }
-}   // namespace ns_NiFloatKey_CreateArray
 
 // @f4 0x141c2d450
 namespace ns_NiFloatKey_DeleteArray {
@@ -189,13 +181,11 @@ void NiFloatKey_DeleteArray()
 }   // namespace ns_NiFloatKey_DeleteArray
 
 // @f4 0x141c2d460
-namespace ns_NiFloatKey_FillDerivedVals {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiFloatKey_FillDerivedVals()
 {
 }
-}   // namespace ns_NiFloatKey_FillDerivedVals
 
 // @f4 0x142af1210
 namespace ns_init_theNiFloatKeyautoloader {

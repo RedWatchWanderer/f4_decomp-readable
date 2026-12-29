@@ -262,7 +262,6 @@ void* BSScript_NativeFunction0_TESLevCharacter_void_scalar_deleting_dtor(void* a
 }   // namespace ns_BSScript_NativeFunction0_TESLevCharacter_void_scalar_deleting_dtor
 
 // @f4 0x1413f26f0
-namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_TESLevCharacter {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -282,7 +281,6 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_TESLevCharacter(void* apArg1
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_TESLevCharacter
 
 // @f4 0x1413f2750
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESLevCharacter {
@@ -754,7 +752,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESLevCharacterBindings()
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESLevCharacterBindings
 
 // @f4 0x142adae40
-namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESLevCharacterBindings {
 extern const char str_self[];       // "self"
 extern unsigned char sSelfVarNameC_BGSTESLevCharacterBindings[];    // sSelfVarNameC
 
@@ -767,7 +764,6 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESLevCharacterBindings()   // src
     BSFixedString_ctor_char(sSelfVarNameC_BGSTESLevCharacterBindings, str_self);
     atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSTESLevCharacterBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESLevCharacterBindings
 
 // @f4 0x142adae70
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESLevCharacterBindings {
@@ -817,14 +813,12 @@ void init_ScriptShared_sUserFlagConditional_BGSTESLevCharacterBindings()
 }   // namespace ns_init_ScriptShared_sUserFlagConditional_BGSTESLevCharacterBindings
 
 // @f4 0x142bfa220
-namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESLevCharacterBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sBaseObjectNameC_BGSTESLevCharacterBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESLevCharacterBindings() { BSFixedString_dtor(&sBaseObjectNameC_BGSTESLevCharacterBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESLevCharacterBindings
 
 // @f4 0x142bfa230
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESLevCharacterBindings {
@@ -857,14 +851,12 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESLevCharacterBindings() { BSF
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESLevCharacterBindings
 
 // @f4 0x142bfa260
-namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevCharacterBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sUngroupedPropertyGroupNameC_BGSTESLevCharacterBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevCharacterBindings() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BGSTESLevCharacterBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevCharacterBindings
 
 // @f4 0x142bfa270
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSTESLevCharacterBindings {

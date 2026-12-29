@@ -63,7 +63,6 @@ uint64_t getVtablehclCollidable()
 }   // namespace ns_getVtablehclCollidable
 
 // @f4 0x141dfa340
-namespace ns_hclCollidable_ctor_hkFinishLoadedObjectFlag {
 extern void* hclCollidable_vftable[];
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -73,7 +72,6 @@ void** hclCollidable_ctor_hkFinishLoadedObjectFlag(void** apThis)
 	hkStringPtr_ctor_hkFinishLoadedObjectFlag(apThis + 2);
 	return apThis;
 }
-}   // namespace ns_hclCollidable_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x142b0bf60
 namespace ns_init_hclCollidableClass {
@@ -90,7 +88,6 @@ void init_hclCollidableClass()
 }   // namespace ns_init_hclCollidableClass
 
 // @f4 0x142b0bfd0
-namespace ns_init_hclCollidableTypeInfo {
 extern const void* hclCollidableTypeInfo;
 extern const void* hclCollidableTypeInfo_m_scopedName;
 extern void (*hclCollidableTypeInfo_m_finishLoadedObjectFunction)();
@@ -113,4 +110,3 @@ void init_hclCollidableTypeInfo()
 	hclCollidableTypeInfo_m_vtable = pResult;
 	hclCollidableTypeInfo_m_size = 0x90;
 }
-}   // namespace ns_init_hclCollidableTypeInfo

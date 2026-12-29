@@ -2194,7 +2194,6 @@ void hknpClosestPointFuncs_compoundVsShape_hknpDynamicCompoundShape(hknpCollisio
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_hknpDynamicCompoundShape
 
 // @f4 0x1415251b0
-namespace ns_hknpClosestPointFuncs_compoundVsCompound_hknpDynamicCompoundShape {
 void hknpClosestPointFuncs_getClosestPointsFlipped_hknpDynamicCompoundShape(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_hknpDynamicCompoundShape(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -2205,7 +2204,6 @@ void hknpClosestPointFuncs_compoundVsCompound_hknpDynamicCompoundShape(void* obj
     else
         hknpClosestPointFuncs_compoundVsShape_hknpDynamicCompoundShape(object, source, count, context, value, index, flags, mode, data);
 }
-}   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_hknpDynamicCompoundShape
 
 // @f4 0x1415261d0
 namespace ns_hkcdTreeQueries_aabbCastExternal_hknpDynamicCompoundShapeTree {
@@ -22678,7 +22676,6 @@ Object* hknpDynamicCompoundShapeData_ctor(Object* apThis)
 }   // namespace ns_hknpDynamicCompoundShapeData_ctor
 
 // @f4 0x14153adc0
-namespace ns_hknpDynamicCompoundShapeTree_ctor {
 void hkcdDynamicTree_DefaultTree32Storage_ctor(void* apThis);
 
 void* hknpDynamicCompoundShapeTree_ctor(void* apThis)
@@ -22686,7 +22683,6 @@ void* hknpDynamicCompoundShapeTree_ctor(void* apThis)
 	hkcdDynamicTree_DefaultTree32Storage_ctor(apThis);
 	return apThis;
 }
-}   // namespace ns_hknpDynamicCompoundShapeTree_ctor
 
 // @f4 0x14153ade0
 namespace ns_hkcdDynamicTree_DefaultDynamicStorage_hkcdDynamicTree_Codec32_dtor {
@@ -24552,7 +24548,6 @@ int32_t* hkArrayBase_reserve_DynamicStorage16_SAHTask(hkArray16* self, int32_t* 
 }   // namespace ns_hkArrayBase_reserve_DynamicStorage16_SAHTask
 
 // @f4 0x14153c0d0
-namespace ns_hkArrayBase_hkcdDynamicTree_Codec32_reserveExactly {
 uint64_t hkArrayUtil_reserve(uint64_t, uint64_t, uint64_t, uint64_t, uint32_t);
 
 uint64_t hkArrayBase_hkcdDynamicTree_Codec32_reserveExactly(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
@@ -24565,7 +24560,6 @@ uint64_t hkArrayBase_hkcdDynamicTree_Codec32_reserveExactly(uint64_t arg1, uint6
     *reinterpret_cast<uint32_t*>(arg2) = 0;
     return arg2;
 }
-}   // namespace ns_hkArrayBase_hkcdDynamicTree_Codec32_reserveExactly
 
 // @f4 0x14153c120
 namespace ns_hkArrayBase_unsigned_short_setSize_hknpDynamicCompoundShape {
@@ -25471,9 +25465,7 @@ Entry* hknpCompoundShapeInternals_Accessor_0_getInstance_hknpDynamicCompoundShap
 }   // namespace ns_hknpCompoundShapeInternals_Accessor_0_getInstance_hknpDynamicCompoundShapeInternals
 
 // @f4 0x14153d040
-namespace ns_hknpCompoundShapeInternals_Accessor_0_getInstanceMask_hknpDynamicCompoundShapeInternals {
 int hknpCompoundShapeInternals_Accessor_0_getInstanceMask_hknpDynamicCompoundShapeInternals() { return 0; }
-}   // namespace ns_hknpCompoundShapeInternals_Accessor_0_getInstanceMask_hknpDynamicCompoundShapeInternals
 
 // @f4 0x14153d050
 namespace ns_hknpCompoundShapeInternalsKeyMask_getInstanceMask {
@@ -25492,12 +25484,10 @@ void* hknpCompoundShapeInternalsKeyMask_getInstanceMask(const List* list, int i)
 }   // namespace ns_hknpCompoundShapeInternalsKeyMask_getInstanceMask
 
 // @f4 0x14153d060
-namespace ns_hknpShapeInstance_getLeafIndex {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskDwordAt3CByC0FFFFFF(const uint32_t* fields) {
     return static_cast<uint32_t>(fields[15]) & 0xc0ffffff;
 }
-}   // namespace ns_hknpShapeInstance_getLeafIndex
 
 // @f4 0x14153d070
 namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getNode_hknpDynamicCompoundShape {
@@ -25583,20 +25573,16 @@ int hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getNodeCapacity(const 
 }   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getNodeCapacity
 
 // @f4 0x14153d0b0
-namespace ns_hkcdDynamicTree_DynamicStorage_getNodesBuffer_hknpDynamicCompoundShape {
 __int64 hkcdDynamicTree_DynamicStorage_getNodesBuffer_hknpDynamicCompoundShape(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_hkcdDynamicTree_DynamicStorage_getNodesBuffer_hknpDynamicCompoundShape
 
 // @f4 0x14153d0c0
-namespace ns_hkcdDynamicTree_DynamicStorage_getNodesBuffer_hknpDynamicCompoundShape_2 {
 __int64 hkcdDynamicTree_DynamicStorage_getNodesBuffer_hknpDynamicCompoundShape_2(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_hkcdDynamicTree_DynamicStorage_getNodesBuffer_hknpDynamicCompoundShape_2
 
 // @f4 0x14153d0d0
 namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_getNumHits_hknpDynamicCompoundShapeInternals {
@@ -25818,12 +25804,10 @@ Part* Object::hknpDynamicCompoundShapeInternals_getTree_2()
 }   // namespace ns_hknpDynamicCompoundShapeInternals_getTree_2
 
 // @f4 0x14153d160
-namespace ns_hkIntVector_getU32 {
 // src: REASONED reads a 32-bit element at a signed index.
 uint32_t ReadSignedIndexDword(const uint32_t* values, int32_t index) {
     return values[index];
 }
-}   // namespace ns_hkIntVector_getU32
 
 // @f4 0x14153d170
 namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_hasHit_hknpDynamicCompoundShapeInternals {
@@ -25933,7 +25917,6 @@ void SetRecordValuePair(Record* record, unsigned short first, unsigned int secon
 }   // namespace ns_hkcdDynamicTree_Tree_SAHTask_init_DynamicStorage16
 
 // @f4 0x14153d1d0
-namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_init_hknpDynamicCompoundShapeInternals {
 uint32_t hknpCompoundShapeInternals_ScaleAndTransformCollector_init_hknpDynamicCompoundShapeInternals(uint64_t self, uint64_t transform, uint64_t scale, uint64_t invScale, uint64_t childCollector)
 {
     const __m128 value1 = _mm_load_ps(reinterpret_cast<const float*>(scale));
@@ -25948,10 +25931,8 @@ uint32_t hknpCompoundShapeInternals_ScaleAndTransformCollector_init_hknpDynamicC
     _mm_store_ps(reinterpret_cast<float*>(self + 0x10), value9);
     return value7;
 }
-}   // namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_init_hknpDynamicCompoundShapeInternals
 
 // @f4 0x14153d200
-namespace ns_hknpCompoundShapeInternals_AabbOverlaps_initialize_hknpDynamicCompoundShapeInternals_0_hkArray {
 void hknpCompoundShapeInternals_AabbOverlaps_initialize_hknpDynamicCompoundShapeInternals_0_hkArray(uint64_t *self,int64_t queryContext,uint64_t query,uint64_t queryShapeInfo,
 
                   uint64_t targetShape,int64_t targetShapeInfo,uint64_t targetShapeFilterData,uint64_t collector)
@@ -25983,7 +25964,6 @@ void hknpCompoundShapeInternals_AabbOverlaps_initialize_hknpDynamicCompoundShape
   return;
 
 }
-}   // namespace ns_hknpCompoundShapeInternals_AabbOverlaps_initialize_hknpDynamicCompoundShapeInternals_0_hkArray
 
 // @f4 0x14153d240
 namespace ns_hknpCompoundShapeInternals_AabbOverlaps_initialize_hknpDynamicCompoundShapeInternals_0_hknpCollisionQueryCollector {
@@ -26050,7 +26030,6 @@ void Object::hknpCompoundShapeInternals_Accessor_0_initialize_hknpDynamicCompoun
 }   // namespace ns_hknpCompoundShapeInternals_Accessor_0_initialize_hknpDynamicCompoundShapeInternals
 
 // @f4 0x14153d310
-namespace ns_hknpCompoundShapeInternals_RayCast_0_initialize_hknpDynamicCompoundShapeInternals {
 void hknpCompoundShapeInternals_RayCast_0_initialize_hknpDynamicCompoundShapeInternals(uint64_t *self,int64_t queryContext,uint64_t query,uint64_t targetShape,
 
                   int64_t targetShapeInfo,uint64_t targetShapeFilterData,uint64_t collector)
@@ -26080,7 +26059,6 @@ void hknpCompoundShapeInternals_RayCast_0_initialize_hknpDynamicCompoundShapeInt
   return;
 
 }
-}   // namespace ns_hknpCompoundShapeInternals_RayCast_0_initialize_hknpDynamicCompoundShapeInternals
 
 // @f4 0x14153d350
 namespace ns_hknpCompoundShapeInternals_ShapeCast_0_initialize_hknpDynamicCompoundShapeInternals {
@@ -27686,7 +27664,6 @@ extern "C" void* hkArray_hkcdDynamicTree_Codec32_hkContainerHeapAllocator_reserv
 }   // namespace ns_hkArray_hkcdDynamicTree_Codec32_hkContainerHeapAllocator_reserveExactly
 
 // @f4 0x141541980
-namespace ns_hkcdDynamicTree_DynamicStorage_reserveLeaves_Codec32 {
 void hkcdDynamicTree_DynamicStorage_reserveNodes_Codec32(void* object, void* result, int count);
 
 // src: reasoned; hkcdDynamicTree_DynamicStorage_reserveNodes_Codec32 with the count doubled, returning the result pointer. Name unknown.
@@ -27695,7 +27672,6 @@ void* hkcdDynamicTree_DynamicStorage_reserveLeaves_Codec32(void* object, void* r
     hkcdDynamicTree_DynamicStorage_reserveNodes_Codec32(object, result, count * 2);
     return result;
 }
-}   // namespace ns_hkcdDynamicTree_DynamicStorage_reserveLeaves_Codec32
 
 // @f4 0x1415419a0
 namespace ns_hkcdDynamicTree_DynamicStorage_reserveNodes_Codec32 {
@@ -27833,13 +27809,11 @@ void Codec32::setAabb(const hkAabb& aabb)
 }   // namespace ns_hkcdDynamicTree_Codec32_setAabb
 
 // @f4 0x141541b50
-namespace ns_hkcdDynamicTree_Codec32_setChild {
 // src: reasoned - writes an indexed 16-bit slot after fourteen leading slots.
 void SetIndexedWord(unsigned short* values, int index, unsigned short value)
 {
     values[static_cast<__int64>(index) + 14] = value;
 }
-}   // namespace ns_hkcdDynamicTree_Codec32_setChild
 
 // @f4 0x141541b60
 namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_setContextFromSlot {
@@ -28065,7 +28039,6 @@ extern "C" void hkArray_hkcdDynamicTree_Codec32_hkContainerHeapAllocator_swap(Da
 }   // namespace ns_hkArray_hkcdDynamicTree_Codec32_hkContainerHeapAllocator_swap
 
 // @f4 0x141541dc0
-namespace ns_hkcdDynamicTree_DynamicStorage_tryAllocateNode_Codec32 {
 uint64_t hkcdDynamicTree_DynamicStorage_reserveNodes_Codec32(uint64_t, uint64_t, uint64_t);
 
 uint16_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_Codec32(int64_t *self,int *res)
@@ -28109,4 +28082,3 @@ uint16_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_Codec32(int64_t *self,in
   return value1;
 
 }
-}   // namespace ns_hkcdDynamicTree_DynamicStorage_tryAllocateNode_Codec32

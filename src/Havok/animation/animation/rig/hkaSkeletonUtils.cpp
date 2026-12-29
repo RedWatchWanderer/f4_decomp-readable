@@ -12,7 +12,6 @@
 #include "shared/Vector4.h"
 
 // @f4 0x1418852c0
-namespace ns_hkMath_quadReciprocal_hkaSkeletonUtils {
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_hkaSkeletonUtils(const __m128* values)
 {
@@ -20,10 +19,8 @@ __m128 hkMath_quadReciprocal_hkaSkeletonUtils(const __m128* values)
     const __m128 product = _mm_mul_ps(*values, estimate);
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
-}   // namespace ns_hkMath_quadReciprocal_hkaSkeletonUtils
 
 // @f4 0x1418852e0
-namespace ns_hkMath_quadReciprocalSquareRoot_hkaSkeletonUtils {
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hkaSkeletonUtils(const Vector4* vector)
 {
@@ -32,10 +29,8 @@ __m128 hkMath_quadReciprocalSquareRoot_hkaSkeletonUtils(const Vector4* vector)
     const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_hkaSkeletonUtils
 
 // @f4 0x141885310
-namespace ns_hkMath_countBitsSet_hkaSkeletonUtils {
 extern "C" const volatile __m128i xmm_0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f;
 extern "C" const volatile __m128i xmm_33333333333333333333333333333333;
 extern "C" const volatile __m128i xmm_55555555555555555555555555555555;
@@ -65,18 +60,14 @@ int hkMath_countBitsSet_hkaSkeletonUtils(unsigned int value) {
     x = _mm_add_epi32(x, z);
     return _mm_cvtsi128_si32(x);
 }
-}   // namespace ns_hkMath_countBitsSet_hkaSkeletonUtils
 
 // @f4 0x141885380
-namespace ns_hkMath_intInRange {
 bool hkMath_intInRange(int value, int low, int high)
 {
     return (low <= value) & (value < high);
 }
-}   // namespace ns_hkMath_intInRange
 
 // @f4 0x1418853a0
-namespace ns_hkaSkeletonUtils_transformLocalPoseToModelPose {
 extern uint8_t hkQsTransformf_identityStorage_2[];
 extern void hkaSkeletonUtils_transformLocalPoseToWorldPose(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -85,7 +76,6 @@ void hkaSkeletonUtils_transformLocalPoseToModelPose(uint64_t numTransforms,uint6
   hkaSkeletonUtils_transformLocalPoseToWorldPose((uint64_t)(numTransforms), (uint64_t)(parentIndices), (uint64_t)(hkQsTransformf_identityStorage_2), (uint64_t)(poseLocal), (uint64_t)(poseModelOut));
   return;
 }
-}   // namespace ns_hkaSkeletonUtils_transformLocalPoseToModelPose
 
 // @f4 0x1418853d0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -124,7 +114,6 @@ void hkaSkeletonUtils::transformLocalBoneToModelBone(int boneIndex, const short 
 #pragma pop_macro("hkSse_floatTwo")
 
 // @f4 0x141885550
-namespace ns_hkaSkeletonUtils_transformModelPoseToLocalPose {
 extern uint8_t hkQsTransformf_identityStorage_2[];
 extern void hkaSkeletonUtils_transformWorldPoseToLocalPose(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -133,7 +122,6 @@ void hkaSkeletonUtils_transformModelPoseToLocalPose(uint64_t numTransforms,uint6
   hkaSkeletonUtils_transformWorldPoseToLocalPose((uint64_t)(numTransforms), (uint64_t)(parentIndices), (uint64_t)(hkQsTransformf_identityStorage_2), (uint64_t)(poseModel), (uint64_t)(poseLocalOut));
   return;
 }
-}   // namespace ns_hkaSkeletonUtils_transformModelPoseToLocalPose
 
 // @f4 0x141885580
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -1557,7 +1545,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceBitField_256_dtor
 
 // @f4 0x141888570
-namespace ns_hkBitFieldBase_hkBitFieldInplaceStorage_8_operator_assign {
 void hkBitFieldStorage_operator_assign_hkInplaceArray(void*);
 
 void* hkBitFieldBase_hkBitFieldInplaceStorage_8_operator_assign(void* apArg1)
@@ -1565,10 +1552,8 @@ void* hkBitFieldBase_hkBitFieldInplaceStorage_8_operator_assign(void* apArg1)
     hkBitFieldStorage_operator_assign_hkInplaceArray(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkBitFieldBase_hkBitFieldInplaceStorage_8_operator_assign
 
 // @f4 0x141888590
-namespace ns_hkBitFieldInplaceStorage_8_operator_assign {
 void hkBitFieldStorage_operator_assign_hkInplaceArray(void*);
 
 void* hkBitFieldInplaceStorage_8_operator_assign(void* apArg1)
@@ -1576,7 +1561,6 @@ void* hkBitFieldInplaceStorage_8_operator_assign(void* apArg1)
     hkBitFieldStorage_operator_assign_hkInplaceArray(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkBitFieldInplaceStorage_8_operator_assign
 
 // @f4 0x1418885b0
 namespace ns_hkBitFieldStorage_operator_assign_hkInplaceArray {
@@ -1721,7 +1705,6 @@ LocalObject* hkInplaceArray_unsigned_int_8_hkContainerHeapAllocator_operator_ass
 }   // namespace ns_hkInplaceArray_unsigned_int_8_hkContainerHeapAllocator_operator_assign
 
 // @f4 0x141888720
-namespace ns_hkInplaceBitField_256_operator_assign {
 void hkBitFieldStorage_operator_assign_hkInplaceArray(void*);
 
 void* hkInplaceBitField_256_operator_assign(void* apArg1)
@@ -1729,7 +1712,6 @@ void* hkInplaceBitField_256_operator_assign(void* apArg1)
     hkBitFieldStorage_operator_assign_hkInplaceArray(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkInplaceBitField_256_operator_assign
 
 // @f4 0x141888750
 namespace ns_hkArrayBase_hkBool_clearAndDeallocate {

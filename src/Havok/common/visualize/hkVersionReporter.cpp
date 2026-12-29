@@ -7,7 +7,6 @@
 #include "shared/ByteBuffer.h"
 
 // @f4 0x141a78640
-namespace ns_hkVersionReporter_receiveVersionInformation_hkStreamReader {
 extern void hkIArchive_dtor(uint64_t);
 extern void hkVersionReporter_receiveVersionInformation_hkDisplaySerializeIStream(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hkDisplaySerializeIStream_ctor(uint64_t);
@@ -21,7 +20,6 @@ uint64_t hkVersionReporter_receiveVersionInformation_hkStreamReader(uint64_t arg
   hkIArchive_dtor((uint64_t)(buffer28));
   return argument1;
 }
-}   // namespace ns_hkVersionReporter_receiveVersionInformation_hkStreamReader
 
 // @f4 0x141a786c0
 namespace ns_hkVersionReporter_receiveVersionInformation_hkDisplaySerializeIStream {

@@ -677,7 +677,6 @@ hkpLinMotorConstraintAtom::hkpLinMotorConstraintAtom()
 }   // namespace ns_hkpLinMotorConstraintAtom_ctor_hkpPrismaticConstraintData
 
 // @f4 0x14192f900
-namespace ns_hkpPrismaticConstraintData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -691,7 +690,6 @@ void hkpPrismaticConstraintData_operator_delete(GameObject* object, uint64_t ind
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkpPrismaticConstraintData_operator_delete
 
 // @f4 0x14192f950
 namespace ns_hkpPrismaticConstraintData_scalar_deleting_dtor {

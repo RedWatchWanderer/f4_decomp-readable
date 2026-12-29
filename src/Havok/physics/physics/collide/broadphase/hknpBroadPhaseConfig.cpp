@@ -76,7 +76,6 @@ hknpDefaultBroadPhaseConfig* hknpDefaultBroadPhaseConfig::hknpDefaultBroadPhaseC
 }   // namespace ns_hknpDefaultBroadPhaseConfig_ctor_hknpBroadPhaseConfig
 
 // @f4 0x141769e30
-namespace ns_hknpDefaultBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag {
 // Base constructor of the object.
 void hknpBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag(ConstructedObject* object);
 
@@ -89,24 +88,19 @@ ConstructedObject* hknpDefaultBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag(Con
     object->vtable = &hknpDefaultBroadPhaseConfig_vftable;
     return object;
 }
-}   // namespace ns_hknpDefaultBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141769e60
-namespace ns_hknpDefaultBroadPhaseConfig_getNumLayers {
 // Fixed result: always reports four.
 int hknpDefaultBroadPhaseConfig_getNumLayers()
 {
     return 4;
 }
-}   // namespace ns_hknpDefaultBroadPhaseConfig_getNumLayers
 
 // @f4 0x141769e70
-namespace ns_hknpDefaultBroadPhaseConfig_getLayer {
 uint64_t* hknpDefaultBroadPhaseConfig_getLayer(uint64_t* base, uint8_t index)
 {
     return base + (uint64_t)index + 2;
 }
-}   // namespace ns_hknpDefaultBroadPhaseConfig_getLayer
 
 // @f4 0x141769e90
 namespace ns_hknpDefaultBroadPhaseConfig_getLayerIndices {
@@ -241,7 +235,6 @@ void hknpBroadPhaseConfig::operator delete(void* p, size_t nbytes)
 }   // namespace ns_hknpBroadPhaseConfig_operator_delete
 
 // @f4 0x141769f80
-namespace ns_hknpDefaultBroadPhaseConfig_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -255,7 +248,6 @@ void hknpDefaultBroadPhaseConfig_operator_delete(GameObject* object, uint64_t in
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpDefaultBroadPhaseConfig_operator_delete
 
 // @f4 0x141769fd0
 namespace ns_hknpBroadPhaseConfig_scalar_deleting_dtor {

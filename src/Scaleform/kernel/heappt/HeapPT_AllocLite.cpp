@@ -1208,7 +1208,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_HeapPT_AllocLite_ReallocInPlace
 
 // @f4 0x142121e30
-namespace ns_Scaleform_HeapPT_AllocLite_ReleaseSegment {
 extern void Scaleform_RadixTree_Remove_DualTNode_AllocLite_AddrAccessor(uint64_t, uint64_t);
 extern void Scaleform_RadixTreeMulti_Remove_HeapPT(uint64_t, uint64_t);
 
@@ -1222,7 +1221,6 @@ void Scaleform_HeapPT_AllocLite_ReleaseSegment(int64_t self,int64_t seg)
   Scaleform_RadixTree_Remove_DualTNode_AllocLite_AddrAccessor((uint64_t)(self + 0x20), (uint64_t)(value1));
   return;
 }
-}   // namespace ns_Scaleform_HeapPT_AllocLite_ReleaseSegment
 
 // @f4 0x142121ed0
 namespace ns_Scaleform_RadixTree_Remove_DualTNode_AllocLite_AddrAccessor {
@@ -1421,7 +1419,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_RadixTree_Remove_DualTNode_AllocLite_SizeAccessor
 
 // @f4 0x1421220b0
-namespace ns_Scaleform_RadixTreeMulti_Remove_HeapPT {
 // src: PC_PDB_2019 0x1421220b0 (declaration types; members are read and written at byte offsets)
 
 void Scaleform_RadixTree_Remove_DualTNode_AllocLite_SizeAccessor(uint8_t*, uint8_t*);
@@ -1483,7 +1480,6 @@ void Scaleform_RadixTreeMulti_Remove_HeapPT(uint8_t* self, uint8_t* node)
         return;
     }
 }
-}   // namespace ns_Scaleform_RadixTreeMulti_Remove_HeapPT
 
 // @f4 0x142122120
 namespace ns_Scaleform_HeapPT_AllocLite_AddrAccessor_SetChild {

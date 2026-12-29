@@ -13,7 +13,6 @@
 #include "fields/hknpCsJacRange.h"
 
 // @f4 0x1417a0db0
-namespace ns_hknpConstraintAtomSolver_setupConstraints {
 extern void hknpConstraintAtomSolverSetup_buildJacobiansSt(uint64_t, uint64_t, uint64_t, uint32_t, uint64_t, uint64_t, uint64_t);
 
 void hknpConstraintAtomSolver_setupConstraints(uint64_t self,int64_t *tl,uint64_t schemaWriter,uint64_t solverTempsWriter, uint64_t activePairWriter)
@@ -24,7 +23,6 @@ void hknpConstraintAtomSolver_setupConstraints(uint64_t self,int64_t *tl,uint64_
   hknpConstraintAtomSolverSetup_buildJacobiansSt((uint64_t)(value1), (uint64_t)(value1 + 0x330), (uint64_t)(*(uint64_t *)(value1 + 0x128)), (uint32_t)(*(int *)(value1 + 0x148) + 1), (uint64_t)(schemaWriter), (uint64_t)(solverTempsWriter), (uint64_t)(activePairWriter));
   return;
 }
-}   // namespace ns_hknpConstraintAtomSolver_setupConstraints
 
 // @f4 0x1417a0e00
 namespace ns_hknpConstraintAtomSolver_solveJacobians {
@@ -277,7 +275,6 @@ void hknpAtomSolverFunctions::computeInverseVirtualMass3D(const hkQuaternionf& r
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1417a2e30
-namespace ns_hknpConstraintAtomSolver_solveJacobians_Impl_solveJacobians {
 extern void hknpConstraintAtomSolver_solveJacobiansImpl(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hknpConstraintAtomSolver_solveJacobians_Impl_solveJacobians(uint64_t threadContext,int64_t solverStepInfo,uint64_t solverStepRef,int64_t jacobianRange, uint64_t solverVelocityA,uint64_t solverVelocityB,int *motionIdxRangeA,int *motionIdxRangeB)
@@ -285,7 +282,6 @@ void hknpConstraintAtomSolver_solveJacobians_Impl_solveJacobians(uint64_t thread
   hknpConstraintAtomSolver_solveJacobiansImpl((uint64_t)(threadContext), (uint64_t)(*(uint64_t *)(solverStepInfo + 0x28)), (uint64_t)(solverStepRef), (uint64_t)(jacobianRange), (uint64_t)(jacobianRange + 0x30), (uint64_t)((int64_t)*motionIdxRangeA * 0x20 + *(int64_t *)(solverStepInfo + 0x88)), (uint64_t)(solverVelocityA), (uint64_t)((int64_t)*motionIdxRangeB * 0x20 + *(int64_t *)(solverStepInfo + 0x88)), (uint64_t)(solverVelocityB));
   return;
 }
-}   // namespace ns_hknpConstraintAtomSolver_solveJacobians_Impl_solveJacobians
 
 // @f4 0x1417a2eb0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -2135,7 +2131,6 @@ namespace hknpAtomSolverFunctions
 #pragma pop_macro("HK_SIMDFLOAT32_MEMBER_COMPARISONS")
 
 // @f4 0x1417a5ca0
-namespace ns_hknpAtomSolverFunctions_solveDeformableAngConstraintNpStub {
 extern void hknpAtomSolverFunctions_getFuturePositions(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hknpAtomSolverFunctions_solveDeformableAngConstraint(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -2148,7 +2143,6 @@ void hknpAtomSolverFunctions_solveDeformableAngConstraintNpStub(uint64_t solverI
   hknpAtomSolverFunctions_solveDeformableAngConstraint((uint64_t)(buffer28), (uint64_t)(buffer48), (uint64_t)(schema), (uint64_t)(mA), (uint64_t)(mB), (uint64_t)(temps));
   return;
 }
-}   // namespace ns_hknpAtomSolverFunctions_solveDeformableAngConstraintNpStub
 
 // @f4 0x1417a5d40
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -2355,7 +2349,6 @@ void solveDeformableLinConstraint<hknpVelocityAccumulator>(const hkQTransform& c
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1417a6440
-namespace ns_hknpAtomSolverFunctions_solveDeformableLinConstraintNpStub {
 extern void hknpAtomSolverFunctions_getFuturePositions(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hknpAtomSolverFunctions_solveDeformableLinConstraint(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -2368,7 +2361,6 @@ void hknpAtomSolverFunctions_solveDeformableLinConstraintNpStub(uint64_t solverI
   hknpAtomSolverFunctions_solveDeformableLinConstraint((uint64_t)(buffer28), (uint64_t)(buffer48), (uint64_t)(schema), (uint64_t)(mA), (uint64_t)(mB), (uint64_t)(temps));
   return;
 }
-}   // namespace ns_hknpAtomSolverFunctions_solveDeformableLinConstraintNpStub
 
 // @f4 0x1417a64e0
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
@@ -2989,7 +2981,6 @@ template class hkSymmetricMatrixUtilImpl<float>;
 // @f4 0x1417a81d0
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkSymmetricMatrixUtilImpl_float_solve {
 // Bind the Havok constant tables to the game's data symbols.
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
@@ -3062,7 +3053,6 @@ void hkSymmetricMatrixUtilImpl_float_solve(const hkSymmetricMatrix3Impl<float>& 
 	tmp0.addMul(inv.m_offDiag, tmp2);
 	solutionOut.setAdd(tmp0, tmp1);
 }
-}   // namespace ns_hkSymmetricMatrixUtilImpl_float_solve
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")
 
@@ -3729,9 +3719,7 @@ void* hkPadSpu::val() const
 }   // namespace ns_hkPadSpu_hknpSolverSumVelocity_val
 
 // @f4 0x1417a9110
-namespace ns_hkSimdFloat32_zeroIfTrue {
 void hkSimdFloat32_zeroIfTrue(__m128* dst, const __m128* src)
 {
     *dst = _mm_andnot_ps(*src, *dst);
 }
-}   // namespace ns_hkSimdFloat32_zeroIfTrue

@@ -515,7 +515,6 @@ void NiPSysGravityFieldModifier::SetDirection(const NiPoint3& kDirection)
 }   // namespace ns_NiPSysGravityFieldModifier_SetDirection
 
 // @f4 0x142af3730
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysGravityFieldModifier {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysGravityFieldModifier;
@@ -530,10 +529,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysGravityFieldModifier()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysGravityFieldModifier = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysGravityFieldModifier
 
 // @f4 0x142af3750
-namespace ns_init_ISQRT_FACTOR_NiPSysGravityFieldModifier {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -551,4 +548,3 @@ void init_ISQRT_FACTOR_NiPSysGravityFieldModifier()
 
     ISQRT_FACTOR_NiPSysGravityFieldModifier = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysGravityFieldModifier

@@ -196,7 +196,6 @@ Obj* BGSQuestObjective_ctor(Obj* self) {
 }   // namespace ns_BGSQuestObjective_ctor
 
 // @f4 0x140577380
-namespace ns_BGSQuestObjective_dtor {
 void BGSQuestObjective_ClearTargetList(void*);
 void BSFixedStringCS_dtor(void*);
 
@@ -205,7 +204,6 @@ void BGSQuestObjective_dtor(void* apArg1)
     BGSQuestObjective_ClearTargetList(apArg1);
     BSFixedStringCS_dtor(apArg1);
 }
-}   // namespace ns_BGSQuestObjective_dtor
 
 // @f4 0x1405773b0
 namespace ns_BGSQuestObjective_InitializeData {
@@ -885,7 +883,6 @@ LocalBSTEventSource* GetEventSource()
 }   // namespace ns_ObjectiveState_QEventSource
 
 // @f4 0x140577d80
-namespace ns_BGSQuestObjective_lambda_d30750f9_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -896,7 +893,6 @@ bool BGSQuestObjective_lambda_d30750f9_operator_call(uint32_t* key, uint64_t* va
     }
     return false;
 }
-}   // namespace ns_BGSQuestObjective_lambda_d30750f9_operator_call
 
 // @f4 0x140577e00
 namespace ns_BGSQuestObjective_lambda_b6841fac_operator_call {
@@ -975,7 +971,6 @@ bool BGSQuestObjective_lambda_1415c2d6_operator_call(void*, void* entry)
 }   // namespace ns_BGSQuestObjective_lambda_1415c2d6_operator_call
 
 // @f4 0x140577f80
-namespace ns_BGSQuestObjective_lambda_1415c2d6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -986,7 +981,6 @@ bool BGSQuestObjective_lambda_1415c2d6_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_BGSQuestObjective_lambda_1415c2d6_helper_func_cdecl
 
 // @f4 0x140577fb0
 namespace ns_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_ctor {
@@ -1852,7 +1846,6 @@ uint32_t TargetListUpdater_TESQuestTarget_BSTArrayHeapAllocator_operator_call(C8
 }   // namespace ns_TargetListUpdater_TESQuestTarget_BSTArrayHeapAllocator_operator_call
 
 // @f4 0x140578d80
-namespace ns_TESQuestTarget_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -1873,7 +1866,6 @@ void* TESQuestTarget_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_TESQuestTarget_scalar_deleting_dtor
 
 // @f4 0x140578de0
 namespace ns_BSTArray_BSTEventSink_ObjectiveState_Event_BSTArrayHeapAllocator_Add {
@@ -2228,12 +2220,10 @@ void BSTArray_TESQuestTarget_BSScrapArrayAllocator_DestructItems()
 }   // namespace ns_BSTArray_TESQuestTarget_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x140579290
-namespace ns_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_TESQuestTarget_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1405792a0
 namespace ns_BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_End {
@@ -2585,7 +2575,6 @@ void ScrapPointerArray::BSTArray_TESQuestTarget_BSScrapArrayAllocator_RemoveFast
 }   // namespace ns_BSTArray_TESQuestTarget_BSScrapArrayAllocator_RemoveFast
 
 // @f4 0x140579990
-namespace ns_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_TESQuestTarget_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2599,7 +2588,6 @@ void BSTArray_TESQuestTarget_BSTArrayHeapAllocator_RemoveFast(void* storage, uin
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x1405799f0
 namespace ns_BSTObjectArena_RemoveHeadPage_BGSQuestObjective {
@@ -2775,14 +2763,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSQue
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSQuestObjective
 
 // @f4 0x1429d44d0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSQuestObjective {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSQuestObjective(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSQuestObjective
 
 // @f4 0x1429d44e0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestObjective {
@@ -2815,7 +2801,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestObjective(voi
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestObjective
 
 // @f4 0x1429d4510
-namespace ns_init_DEG_15_BGSQuestObjective {
 extern float DEG_1_BGSQuestObjective;
 extern float real_41700000;
 extern float DEG_15_BGSQuestObjective;
@@ -2824,7 +2809,6 @@ void init_DEG_15_BGSQuestObjective()
 {
 	DEG_15_BGSQuestObjective = real_41700000 * DEG_1_BGSQuestObjective;
 }
-}   // namespace ns_init_DEG_15_BGSQuestObjective
 
 // @f4 0x1429d4530
 namespace ns_init_DEG_1_BGSQuestObjective {
@@ -2861,7 +2845,6 @@ float init_bhkConvert_fBS2HkScaleSC_BGSQuestObjective()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSQuestObjective
 
 // @f4 0x1429d4580
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSQuestObjective {
 extern float DEG_15_BGSQuestObjective;
 extern float fMaxAngleToConsiderForwardC_BGSQuestObjective;
 
@@ -2869,7 +2852,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSQuestObjective()
 {
     fMaxAngleToConsiderForwardC_BGSQuestObjective = DEG_15_BGSQuestObjective;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSQuestObjective
 
 // @f4 0x1429d45a0
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSQuestObjective {
@@ -2909,7 +2891,6 @@ void init_bhkConvert_vBS2HkScaleSC_BGSQuestObjective()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSQuestObjective
 
 // @f4 0x1429d4670
-namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSQuestObjective {
 extern float fHk2BSScaleSC_BGSQuestObjective;
 extern float vHk2BSScaleSC_BGSQuestObjective;
 extern float vHk2BSScaleSC_m128_f32_1_BGSQuestObjective;
@@ -2921,7 +2902,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSQuestObjective()
 	vHk2BSScaleSC_m128_f32_1_BGSQuestObjective = fHk2BSScaleSC_BGSQuestObjective;
 	vHk2BSScaleSC_m128_f32_2_BGSQuestObjective = fHk2BSScaleSC_BGSQuestObjective;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSQuestObjective
 
 // @f4 0x142b6d8a0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSQuestObjective {
@@ -2964,13 +2944,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestObje
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestObjective
 
 // @f4 0x142b6d920
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestObjective {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestObjective()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestObjective
 
 // @f4 0x142b6d930
 namespace ns_atexit_ObjectiveState_anonymous_namespace_QEventSource_evtSource {

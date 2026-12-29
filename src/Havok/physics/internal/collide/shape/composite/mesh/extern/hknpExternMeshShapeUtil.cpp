@@ -733,7 +733,6 @@ void hknpClosestPointFuncs_compoundVsShape_hknpExternMeshShapeUtil(hknpCollision
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_hknpExternMeshShapeUtil
 
 // @f4 0x141604190
-namespace ns_hknpClosestPointFuncs_compoundVsCompound_hknpExternMeshShapeUtil {
 void hknpClosestPointFuncs_getClosestPointsFlipped_hknpExternMeshShapeUtil(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_hknpExternMeshShapeUtil(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -744,7 +743,6 @@ void hknpClosestPointFuncs_compoundVsCompound_hknpExternMeshShapeUtil(void* obje
     else
         hknpClosestPointFuncs_compoundVsShape_hknpExternMeshShapeUtil(object, source, count, context, value, index, flags, mode, data);
 }
-}   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_hknpExternMeshShapeUtil
 
 // @f4 0x141605d70
 namespace ns_hknpExternMeshShapeInternals_GetClosestPointsToConvexQueryUnscaled_processLeaf {

@@ -7,7 +7,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x141cf9ab0
-namespace ns_BSNiNodeUtils_ReparentSkinInstances {
 void BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(void* object, void** item);
 
 // src: reasoned; BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils with the address of a copy of the item, when there is one. Name unknown.
@@ -18,7 +17,6 @@ void BSNiNodeUtils_ReparentSkinInstances(void* object, void* item)
         BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(object, &local);
     }
 }
-}   // namespace ns_BSNiNodeUtils_ReparentSkinInstances
 
 // @f4 0x141cf9ad0
 namespace ns_BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils {

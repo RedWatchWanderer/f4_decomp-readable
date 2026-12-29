@@ -8427,7 +8427,6 @@ uint32_t BSBinarySerializer_Serialize_int(void** holder, void* argument)
 }   // namespace ns_BSBinarySerializer_Serialize_int
 
 // @f4 0x140c17620
-namespace ns_BSBinarySerializer_Serialize_float {
 void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 
 // src: reasoned name (passes the object held at offset 0 and its argument to BSByteBuffer_Write with mode 4, then answers 4).
@@ -8436,7 +8435,6 @@ uint32_t BSBinarySerializer_Serialize_float(void** holder, void* argument)
     BSByteBuffer_Write(*holder, argument, 4);
     return 4;
 }
-}   // namespace ns_BSBinarySerializer_Serialize_float
 
 // @f4 0x140c17640
 namespace ns_BSBinarySerializer_Serialize_bool {
@@ -10901,12 +10899,10 @@ void PipboyObjectPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint
 }   // namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140c1ac10
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSInventoryItem {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BGSInventoryItem()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSInventoryItem
 
 // @f4 0x140c1ac20
 namespace ns_PipboyPrimitiveValue_int_OnValueChanged {
@@ -13534,7 +13530,6 @@ void InitializeFavoriteFixedString()
 }   // namespace ns_init_PipboyInventoryData_FavoriteKeySC
 
 // @f4 0x142a8ef20
-namespace ns_init_PipboyInventoryData_FilterFlagKeySC {
 class BSFixedString;
 
 extern BSFixedString PipboyInventoryData_FilterFlagKeySC;
@@ -13548,7 +13543,6 @@ void InitializeFilterFlagFixedString()
     BSFixedString_ctor_char(&PipboyInventoryData_FilterFlagKeySC, "filterFlag");
     atexit_atonexit(atexit_PipboyInventoryData_FilterFlagKeySC);
 }
-}   // namespace ns_init_PipboyInventoryData_FilterFlagKeySC
 
 // @f4 0x142a8ef50
 namespace ns_init_PipboyInventoryData_FormIDKeySC {
@@ -14064,7 +14058,6 @@ void InitializeStimpakObjectIDIsValidFixedString()
 }   // namespace ns_init_PipboyInventoryData_StimpakIDIsValidKeySC
 
 // @f4 0x142a8f5f0
-namespace ns_init_PipboyInventoryData_StimpakIDKeySC {
 class BSFixedString;
 
 extern BSFixedString PipboyInventoryData_StimpakIDKeySC;
@@ -14078,7 +14071,6 @@ void InitializeStimpakObjectIDFixedString()
     BSFixedString_ctor_char(&PipboyInventoryData_StimpakIDKeySC, "stimpakObjectID");
     atexit_atonexit(atexit_PipboyInventoryData_StimpakIDKeySC);
 }
-}   // namespace ns_init_PipboyInventoryData_StimpakIDKeySC
 
 // @f4 0x142a8f620
 namespace ns_init_PipboyInventoryData_TaggedForSearchKeySC {
@@ -14489,14 +14481,12 @@ void atexit_PipboyInventoryData_HandleIDKeySC() { BSFixedString_dtor(&PipboyInve
 }   // namespace ns_atexit_PipboyInventoryData_HandleIDKeySC
 
 // @f4 0x142bd26c0
-namespace ns_atexit_PipboyInventoryData_HolotapeKeySC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PipboyInventoryData_HolotapeKeySC;
 void BSFixedString_dtor(void *object);
 
 void atexit_PipboyInventoryData_HolotapeKeySC() { BSFixedString_dtor(&PipboyInventoryData_HolotapeKeySC); }
-}   // namespace ns_atexit_PipboyInventoryData_HolotapeKeySC
 
 // @f4 0x142bd26d0
 namespace ns_atexit_PipboyInventoryData_InventoryComponentsKeySC {

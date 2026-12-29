@@ -5128,7 +5128,6 @@ void CombatUtilities_CalculatePrimaryAttackRange(void* self, void* apTarget)
 }   // namespace ns_CombatUtilities_CalculatePrimaryAttackRange
 
 // @f4 0x1410b83e0
-namespace ns_CombatUtilities_CalculateItemAttackRange {
 float CalculateActorRange_lambda_275958fa_lambda_d3c7e972(void* apAttacker, void* apTarget, char* arItemFunctor, void*** arRangeFunctor);  // CalculateActorRange<...>  // src: PDB 1.10.155
 
 // CombatUtilities::CalculateItemAttackRange  // src: PDB 1.10.155
@@ -5139,7 +5138,6 @@ float CombatUtilities_CalculateItemAttackRange(void* apAttacker, void* apTarget)
     rangeFunctor = &apAttacker;
     return CalculateActorRange_lambda_275958fa_lambda_d3c7e972(apAttacker, apTarget, itemFunctor, &rangeFunctor);
 }
-}   // namespace ns_CombatUtilities_CalculateItemAttackRange
 
 // @f4 0x1410b8420
 namespace ns_CombatUtilities_IsInAttackRange {
@@ -8744,7 +8742,6 @@ BSTArray<EquippedItem, BSTArrayHeapAllocator>::ForEach(const AccurateAttackRange
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_584bb344
 
 // @f4 0x1410bd260
-namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9985ecde {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_8c31f8ff_lambda_e860b016(void* element, void* first, void* second);
 
@@ -8758,7 +8755,6 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9985ecde(PointerL
     }
     return result;
 }
-}   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9985ecde
 
 // @f4 0x1410bd2e0
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a25b16e5 {
@@ -10686,7 +10682,6 @@ void init_DEG_15_CombatUtilities()
 }   // namespace ns_init_DEG_15_CombatUtilities
 
 // @f4 0x142abb360
-namespace ns_init_DEG_180_CombatUtilities {
 extern float DEG_1_CombatUtilities;
 extern float DEG_180_CombatUtilities;
 
@@ -10695,7 +10690,6 @@ void init_DEG_180_CombatUtilities()
 {
     DEG_180_CombatUtilities = DEG_1_CombatUtilities * 180.0f;
 }
-}   // namespace ns_init_DEG_180_CombatUtilities
 
 // @f4 0x142abb380
 namespace ns_init_DEG_1_CombatUtilities {
@@ -10882,13 +10876,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatUtili
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatUtilities
 
 // @f4 0x142beb0a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatUtilities {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatUtilities()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatUtilities
 
 // @f4 0x142beb0b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatUtilities {

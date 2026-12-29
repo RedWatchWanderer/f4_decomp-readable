@@ -8,17 +8,14 @@
 #include "shared/hkTypeInfo.h"
 
 // @f4 0x141de41a0
-namespace ns_hkbGetHandleOnBoneModifier_staticClass {
 extern unsigned char hkbGetHandleOnBoneModifierClass[];
 
 void* hkbGetHandleOnBoneModifier_staticClass()
 {
     return hkbGetHandleOnBoneModifierClass;
 }
-}   // namespace ns_hkbGetHandleOnBoneModifier_staticClass
 
 // @f4 0x141de41b0
-namespace ns_finishLoadedObjecthkbGetHandleOnBoneModifier {
 void hkbGetHandleOnBoneModifier_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbGetHandleOnBoneModifier(void* object)
@@ -26,7 +23,6 @@ void finishLoadedObjecthkbGetHandleOnBoneModifier(void* object)
     if (object != 0)
         hkbGetHandleOnBoneModifier_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthkbGetHandleOnBoneModifier
 
 // @f4 0x141de41d0
 namespace ns_cleanupLoadedObjecthkbGetHandleOnBoneModifier {
@@ -45,7 +41,6 @@ void cleanupLoadedObjecthkbGetHandleOnBoneModifier(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbGetHandleOnBoneModifier
 
 // @f4 0x142afca00
-namespace ns_init_hkbGetHandleOnBoneModifierClass {
 extern unsigned char hkbGetHandleOnBoneModifierClass_Members[];
 extern unsigned char hkbGetHandleOnBoneModifier_Default[];
 extern unsigned char hkbGetHandleOnBoneModifierClass[];
@@ -57,10 +52,8 @@ void init_hkbGetHandleOnBoneModifierClass()
 {
     hkClass_ctor(hkbGetHandleOnBoneModifierClass, "hkbGetHandleOnBoneModifier", hkbModifierClass, 112, 0, 0, 0, 0, hkbGetHandleOnBoneModifierClass_Members, 4, hkbGetHandleOnBoneModifier_Default, 0, 0, 0);
 }
-}   // namespace ns_init_hkbGetHandleOnBoneModifierClass
 
 // @f4 0x142afca70
-namespace ns_init_hkbGetHandleOnBoneModifierTypeInfo {
 extern hkTypeInfo hkbGetHandleOnBoneModifierTypeInfo;
 const void* getVtablehkbGetHandleOnBoneModifier();
 void finishLoadedObjecthkbGetHandleOnBoneModifier(void* object, int finishing);
@@ -77,4 +70,3 @@ void InitTypeInfo_hkbGetHandleOnBoneModifier()
     hkbGetHandleOnBoneModifierTypeInfo.vtable = vtable;
     hkbGetHandleOnBoneModifierTypeInfo.size = 0x70;
 }
-}   // namespace ns_init_hkbGetHandleOnBoneModifierTypeInfo

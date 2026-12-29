@@ -101,14 +101,12 @@ void ScrollItem_InitItemImpl(Object* object)
 }   // namespace ns_ScrollItem_InitItemImpl
 
 // @f4 0x14007c8d0
-namespace ns_ScrollItem_GetSpellType {
 class ScrollItem;
 
 unsigned int ScrollItem_GetSpellType(const ScrollItem*)
 {
     return 0xdu;
 }
-}   // namespace ns_ScrollItem_GetSpellType
 
 // @f4 0x14007c8e0
 namespace ns_ScrollItem_GetCastingType {
@@ -121,13 +119,11 @@ unsigned int ScrollItem_GetCastingType(const ScrollItem*)
 }   // namespace ns_ScrollItem_GetCastingType
 
 // @f4 0x14007c8f0
-namespace ns_ScrollItem_GetAssociatedSkill {
 // Returns zero.
 int ScrollItem_GetAssociatedSkill()
 {
     return 0;
 }
-}   // namespace ns_ScrollItem_GetAssociatedSkill
 
 // @f4 0x14007c900
 namespace ns_ScrollItem_LoadMagicItemChunk {
@@ -238,7 +234,6 @@ bool ScrollItem_lambda_fec70dff_operator_call(const uint32_t& key, void* const& 
 }   // namespace ns_ScrollItem_lambda_fec70dff_operator_call
 
 // @f4 0x14007cc00
-namespace ns_ScrollItem_lambda_123104b1_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
@@ -251,7 +246,6 @@ bool ScrollItem_lambda_123104b1_operator_call(const uint32_t& key, void* const& 
     }
     return false;
 }
-}   // namespace ns_ScrollItem_lambda_123104b1_operator_call
 
 // @f4 0x14007cc90
 namespace ns_ScrollItem_lambda_8fe6ef03_operator_call {
@@ -266,7 +260,6 @@ bool ScrollItem_lambda_8fe6ef03_operator_call(void*, void* entry)
 }   // namespace ns_ScrollItem_lambda_8fe6ef03_operator_call
 
 // @f4 0x14007ccb0
-namespace ns_ScrollItem_lambda_8fe6ef03_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -276,7 +269,6 @@ bool ScrollItem_lambda_8fe6ef03_helper_func_cdecl(void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_ScrollItem_lambda_8fe6ef03_helper_func_cdecl
 
 // @f4 0x14007cce0
 namespace ns_ScrollItem_lambda_e1f14d73_operator_call {
@@ -299,7 +291,6 @@ bool ScrollItem_lambda_e1f14d73_operator_call(void* context, ManagedObject* cons
 }   // namespace ns_ScrollItem_lambda_e1f14d73_operator_call
 
 // @f4 0x14007cd30
-namespace ns_ScrollItem_lambda_e1f14d73_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -316,7 +307,6 @@ bool ScrollItem_lambda_e1f14d73_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_ScrollItem_lambda_e1f14d73_helper_func_cdecl
 
 // @f4 0x14007cd90
 namespace ns_ConcreteFormFactory_ScrollItem_26_ctor {
@@ -555,7 +545,6 @@ void* ScrollItem_scalar_deleting_dtor(S* self, uint32_t flags)
 }   // namespace ns_ScrollItem_scalar_deleting_dtor
 
 // @f4 0x14007d0c0
-namespace ns_ConcreteFormFactory_ScrollItem_26_Create {
 class MemoryManager;
 class ScrollItem;
 enum class ENUM_FORM_ID : int;
@@ -590,7 +579,6 @@ ScrollItem* ConcreteFormFactory<ScrollItem, static_cast<ENUM_FORM_ID>(26)>::Crea
     }
     return nullptr;
 }
-}   // namespace ns_ConcreteFormFactory_ScrollItem_26_Create
 
 // @f4 0x14007d110
 namespace ns_SpellItem_GetChunkID {
@@ -615,14 +603,12 @@ Obj* SpellItem_GetData_ScrollItem_2(Obj* self) { return (Obj*)((char*)self + 0x1
 }   // namespace ns_SpellItem_GetData_ScrollItem_2
 
 // @f4 0x14007d140
-namespace ns_SpellItem_GetDataSize {
 class ScrollItem;
 
 unsigned int SpellItem_GetDataSize(const ScrollItem*)
 {
     return 0x28u;
 }
-}   // namespace ns_SpellItem_GetDataSize
 
 // @f4 0x14007d150
 namespace ns_SpellItem_GetDelivery {
@@ -785,7 +771,6 @@ void *ConcreteFormFactory_ScrollItem_26_GetFormName(ConcreteFormFactoryScrollIte
 }   // namespace ns_ConcreteFormFactory_ScrollItem_26_GetFormName
 
 // @f4 0x14007d1b0
-namespace ns_ConcreteObjectFormFactory_ScrollItem_26_100_9_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -794,7 +779,6 @@ OBJECT_CATEGORY_TYPE GetScrollItemFactoryObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x9);
 }
-}   // namespace ns_ConcreteObjectFormFactory_ScrollItem_26_100_9_GetObjectCategory
 
 // @f4 0x14007d1c0
 namespace ns_ConcreteObjectFormFactory_ScrollItem_26_100_9_GetObjectName {
@@ -840,13 +824,11 @@ float SpellItem_Data_QCastDuration(FloatValueAt18* self)
 }   // namespace ns_SpellItem_Data_QCastDuration
 
 // @f4 0x14007d1f0
-namespace ns_SpellItem_Data_QDelivery {
 // Returns the 32-bit field at offset 0x14 of the object.
 int SpellItem_Data_QDelivery(int* object)
 {
     return object[5];
 }
-}   // namespace ns_SpellItem_Data_QDelivery
 
 // @f4 0x1429a5b90
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScrollItem {
@@ -861,7 +843,6 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScrollItem()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScrollItem
 
 // @f4 0x1429a5ba0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScrollItem {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScrollItem();
 int atexit_atonexit(void (*fn)());
 
@@ -870,7 +851,6 @@ int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScrollItem()
 {
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScrollItem);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScrollItem
 
 // @f4 0x1429a5bb0
 namespace ns_init_sScrollItemFactory {
@@ -889,13 +869,11 @@ void init_sScrollItemFactory()
 }   // namespace ns_init_sScrollItemFactory
 
 // @f4 0x142b541e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScrollItem {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScrollItem()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScrollItem
 
 // @f4 0x142b541f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScrollItem {

@@ -112,7 +112,6 @@ void State::CalculateCameraViewProj(DirectX::XMMATRIX &aViewMat, DirectX::XMMATR
 }   // namespace ns_BSGraphics_State_CalculateCameraViewProj
 
 // @f4 0x141d22af0
-namespace ns_BSGraphics_State_Halton {
 // Radical inverse (van der Corput) of index in the given base.
 float BSGraphics_State_Halton(float base, float index)
 {
@@ -127,7 +126,6 @@ float BSGraphics_State_Halton(float base, float index)
     }
     return result;
 }
-}   // namespace ns_BSGraphics_State_Halton
 
 // @f4 0x141d22bd0
 namespace ns_BSGraphics_State_BuildCameraStateData {
@@ -216,7 +214,6 @@ void UpdateCameraState(GraphicsState* state, CameraState& output, const Camera& 
 }   // namespace ns_BSGraphics_State_BuildCameraStateData
 
 // @f4 0x142af67e0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSGraphicsState {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSGraphicsState;
@@ -231,10 +228,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSGraphicsState()
 
     ISQRT_ADDITIVE_CONSTANT_BSGraphicsState = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSGraphicsState
 
 // @f4 0x142af6800
-namespace ns_init_ISQRT_FACTOR_BSGraphicsState {
 extern float ISQRT_FACTOR_BSGraphicsState;
 
 void init_ISQRT_FACTOR_BSGraphicsState()
@@ -243,4 +238,3 @@ void init_ISQRT_FACTOR_BSGraphicsState()
     const float scale = 1.000311017036438f;
     ISQRT_FACTOR_BSGraphicsState = (-0.5f / (sqrtf(exponentBase) * exponentBase)) * scale;
 }
-}   // namespace ns_init_ISQRT_FACTOR_BSGraphicsState

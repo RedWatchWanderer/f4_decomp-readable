@@ -6633,7 +6633,6 @@ bool TaskQueueInterface_lambda_efa42fa0_helper_func_cdecl(void* apArg)
 }   // namespace ns_TaskQueueInterface_lambda_efa42fa0_helper_func_cdecl
 
 // @f4 0x140d64080
-namespace ns_TaskQueueInterface_lambda_139e19a0_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
@@ -6643,7 +6642,6 @@ bool TaskQueueInterface_lambda_139e19a0_operator_call(void*, void** handle)
     BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_TaskQueueInterface_lambda_139e19a0_operator_call
 
 // @f4 0x140d640a0
 namespace ns_TaskQueueInterface_lambda_139e19a0_helper_func_cdecl {
@@ -7805,12 +7803,10 @@ void BSTScatterTableBase_dtor_NiNodeSetHashPolicy(Object* apArg1)
 }   // namespace ns_BSTScatterTableBase_dtor_NiNodeSetHashPolicy
 
 // @f4 0x140d64f40
-namespace ns_BSTScatterTableKernel_dtor_NiNode {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_dtor_NiNode()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_dtor_NiNode
 
 // @f4 0x140d64f50
 namespace ns_BSTSet_NiPointer_NiNode_NiNodeSetHashPolicy_dtor {
@@ -8233,13 +8229,11 @@ Entry* BSTScatterTableKernel_GetOccupied_NiNodeSetHashPolicy(Entry* a_begin, Ent
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_NiNodeSetHashPolicy
 
 // @f4 0x140d65510
-namespace ns_BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_GetPtr {
 // Returns the pointer stored at the start of the object it is given.
 void* BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_GetPtr(void* const* holder)
 {
     return *holder;
 }
-}   // namespace ns_BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_GetPtr
 
 // @f4 0x140d65520
 namespace ns_NiNodeSetHashPolicy_NiPointer_NiNode_Hash {
@@ -8621,7 +8615,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TaskQueueInte
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TaskQueueInterface
 
 // @f4 0x142aa3e10
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TaskQueueInterface {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TaskQueueInterface();
 void atexit_atonexit(void (*cleanup)());
 
@@ -8630,7 +8623,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TaskQue
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TaskQueueInterface);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TaskQueueInterface
 
 // @f4 0x142aa3e20
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TaskQueueInterface {
@@ -8715,7 +8707,6 @@ void init_ActiveQueueLock()
 }   // namespace ns_init_ActiveQueueLock
 
 // @f4 0x142aa3e90
-namespace ns_init_DEG_15_TaskQueueInterface {
 extern float DEG_1_TaskQueueInterface;
 extern float real_41700000;
 extern float DEG_15_TaskQueueInterface;
@@ -8724,7 +8715,6 @@ void init_DEG_15_TaskQueueInterface()
 {
 	DEG_15_TaskQueueInterface = real_41700000 * DEG_1_TaskQueueInterface;
 }
-}   // namespace ns_init_DEG_15_TaskQueueInterface
 
 // @f4 0x142aa3eb0
 namespace ns_init_DEG_1_TaskQueueInterface {
@@ -8863,7 +8853,6 @@ void init_Movement_Constants_fSmallAngleS_TaskQueueInterface()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TaskQueueInterface
 
 // @f4 0x142aa4010
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TaskQueueInterface {
 extern float DEG_1_TaskQueueInterface;
 extern float fSmallAngleSpeedS_TaskQueueInterface;
 
@@ -8871,7 +8860,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_TaskQueueInterface()
 {
     fSmallAngleSpeedS_TaskQueueInterface = DEG_1_TaskQueueInterface;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TaskQueueInterface
 
 // @f4 0x142aa4030
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TaskQueueInterface {
@@ -8958,13 +8946,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TaskQueueInterfac
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TaskQueueInterface
 
 // @f4 0x142bdc790
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TaskQueueInterface {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TaskQueueInterface()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TaskQueueInterface
 
 // @f4 0x142bdc7a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TaskQueueInterface {

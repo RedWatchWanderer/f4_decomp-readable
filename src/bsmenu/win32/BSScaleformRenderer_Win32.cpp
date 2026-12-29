@@ -1240,7 +1240,6 @@ void BSTEventSource_SFRendererInitializedEvent_dtor(Object* object) {
 }   // namespace ns_BSTEventSource_SFRendererInitializedEvent_dtor
 
 // @f4 0x14204e530
-namespace ns_Scaleform_Render_D3D1x_HALInitParams_dtor {
 extern "C" {
     void Scaleform_RefCountImpl_Release(void* param);
 }
@@ -1255,7 +1254,6 @@ void Scaleform_Render_D3D1x_HALInitParams_dtor(void* self) {
         Scaleform_RefCountImpl_Release(ptr2);
     }
 }
-}   // namespace ns_Scaleform_Render_D3D1x_HALInitParams_dtor
 
 // @f4 0x14204e560
 namespace ns_Scaleform_Render_HALInitParams_dtor {
@@ -2071,11 +2069,9 @@ int BGSActionData::Scaleform_Render_TextureManager_CreateDSBuffer() {
 }   // namespace ns_Scaleform_Render_TextureManager_CreateDSBuffer
 
 // @f4 0x14204ed20
-namespace ns_BSTArray_DestructItems_SFRendererInitializedEvent {
 // Empty stub: returns immediately without touching any state.
 void BSTArray_DestructItems_SFRendererInitializedEvent() {
 }
-}   // namespace ns_BSTArray_DestructItems_SFRendererInitializedEvent
 
 // @f4 0x14204ed30
 namespace ns_Scaleform_Render_Renderer2D_Display_ContextImpl {
@@ -2093,11 +2089,9 @@ void Scaleform_Render_Renderer2D_Display_ContextImpl(uint64_t self,uint64_t hroo
 }   // namespace ns_Scaleform_Render_Renderer2D_Display_ContextImpl
 
 // @f4 0x14204ed60
-namespace ns_Scaleform_Render_TextureManager_EndScene {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_TextureManager_EndScene() {
 }
-}   // namespace ns_Scaleform_Render_TextureManager_EndScene
 
 // @f4 0x14204ed70
 namespace ns_Scaleform_AtomicInt_int_ExchangeAdd_NoSync {
@@ -2123,13 +2117,11 @@ int Scaleform_AtomicOps_int_ExchangeAdd_NoSync(volatile long* p, int val)
 }   // namespace ns_Scaleform_AtomicOps_int_ExchangeAdd_NoSync
 
 // @f4 0x14204ed90
-namespace ns_Scaleform_Render_TextureManager_GetDrawableImageFormat {
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int Scaleform_Render_TextureManager_GetDrawableImageFormat()
 {
     return 1;
 }
-}   // namespace ns_Scaleform_Render_TextureManager_GetDrawableImageFormat
 
 // @f4 0x14204eda0
 namespace ns_Scaleform_Ptr_Scaleform_Render_HAL_GetPtr {
@@ -2269,13 +2261,11 @@ bool TextureManager::IsDrawableImageFormat(ImageFormat format) const
 }   // namespace ns_Scaleform_Render_D3D1x_TextureManager_IsDrawableImageFormat
 
 // @f4 0x14204ee00
-namespace ns_Scaleform_Render_TextureManager_IsNonPow2Supported {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_Render_TextureManager_IsNonPow2Supported()
 {
     return true;
 }
-}   // namespace ns_Scaleform_Render_TextureManager_IsNonPow2Supported
 
 // @f4 0x14204ee10
 namespace ns_BSTArray_MoveItems_SFRendererInitializedEvent {
@@ -2582,7 +2572,6 @@ bool Scaleform_Render_TextureManager_isScanlineCompatible()
 }   // namespace ns_Scaleform_Render_TextureManager_isScanlineCompatible
 
 // @f4 0x14204f4b0
-namespace ns_BSScaleformTextureManager_mapTexture {
 extern uint8_t BSGraphics_gRenderer[];
 extern void BSGraphics_Renderer_Lock(uint64_t);
 extern void BSGraphics_Renderer_Unlock(uint64_t);
@@ -2597,7 +2586,6 @@ uint64_t BSScaleformTextureManager_mapTexture(uint64_t self,uint64_t p,uint32_t 
   BSGraphics_Renderer_Unlock((uint64_t)(BSGraphics_gRenderer));
   return uint;
 }
-}   // namespace ns_BSScaleformTextureManager_mapTexture
 
 // @f4 0x14204f520
 namespace ns_Scaleform_Render_TextureManager_mapTexture_BSScaleformRenderer_Win32 {
@@ -2663,7 +2651,6 @@ void BSScaleformTextureManager_unmapTexture(void* self, void* arg, uint8_t flag)
 }   // namespace ns_BSScaleformTextureManager_unmapTexture
 
 // @f4 0x142b14f60
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BSScaleformRenderer_Win32 {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -2676,4 +2663,3 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BSScaleformRenderer_Win32

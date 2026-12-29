@@ -279,7 +279,6 @@ bool TESRegionDataLandscape::Validate() const
 }   // namespace ns_TESRegionDataLandscape_Validate
 
 // @f4 0x14028d340
-namespace ns_TESRegionDataLandscape_lambda_1804a26a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -292,7 +291,6 @@ bool TESRegionDataLandscape_lambda_1804a26a_operator_call(const uint32_t& key, v
     }
     return false;
 }
-}   // namespace ns_TESRegionDataLandscape_lambda_1804a26a_operator_call
 
 // @f4 0x14028d3d0
 namespace ns_TESRegionDataLandscape_lambda_ab671488_operator_call {

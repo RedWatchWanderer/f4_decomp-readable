@@ -6,7 +6,6 @@
 #include <stddef.h>
 
 // @f4 0x141bc5ea0
-namespace ns_NiMainSDM_ctor {
 extern uint32_t siCounter_NiMainSDM;
 
 void ShutdownSceneObjectTypes();
@@ -19,7 +18,6 @@ void* NiMainSDM_ctor(void* object)
         NiStaticDataManager_SetRootLibrary(NiMainSDM_Init, ShutdownSceneObjectTypes);
     return object;
 }
-}   // namespace ns_NiMainSDM_ctor
 
 // @f4 0x141bc5ee0
 namespace ns_NiMainSDM_Init {
@@ -163,7 +161,6 @@ void NiMainSDM_Init()
 }   // namespace ns_NiMainSDM_Init
 
 // @f4 0x141bc6310
-namespace ns_NiMainSDM_Shutdown {
 extern bool NiMainSDM_ms_bInitialized;
 void NiStream_UnregisterLoader(const char* typeName);
 void BSSkin_UnregisterLoaders();
@@ -258,7 +255,6 @@ void ShutdownSceneObjectTypes()
     BSPointerAllocator_SDMShutdown();
     BSPointerAllocatorSingleThread_SDMShutdown();
 }
-}   // namespace ns_NiMainSDM_Shutdown
 
 // @f4 0x141bc66a0
 namespace ns_NiTAbstractPoolAllocator_unsigned_int64_SDMShutdown {

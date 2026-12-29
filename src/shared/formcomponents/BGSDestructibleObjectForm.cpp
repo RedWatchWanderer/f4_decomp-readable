@@ -800,7 +800,6 @@ uint32_t BGSDestructibleObjectForm_GetObjectHealth()
 }   // namespace ns_BGSDestructibleObjectForm_GetObjectHealth
 
 // @f4 0x14013a360
-namespace ns_BGSDestructibleObjectForm_GetDestructionForm {
 
 // src: PC_PDB_2019 0x14013a360
 void* LocalFn(Form* f) {
@@ -853,7 +852,6 @@ void* LocalFn(Form* f) {
     }
     return res;
 }
-}   // namespace ns_BGSDestructibleObjectForm_GetDestructionForm
 
 // @f4 0x14013a4c0
 namespace ns_BGSDestructibleObjectForm_GetModelSwapIndex {
@@ -1879,7 +1877,6 @@ unsigned int BGSDestructibleObjectForm_lambda_f9d1a160_operator_call(Object* apT
 }   // namespace ns_BGSDestructibleObjectForm_lambda_f9d1a160_operator_call
 
 // @f4 0x14013d810
-namespace ns_BGSDestructibleObjectForm_lambda_18d63374_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -1892,7 +1889,6 @@ bool BGSDestructibleObjectForm_lambda_18d63374_operator_call(const uint32_t& key
     }
     return false;
 }
-}   // namespace ns_BGSDestructibleObjectForm_lambda_18d63374_operator_call
 
 // @f4 0x14013d890
 namespace ns_BGSDestructibleObjectForm_lambda_beba0da3_operator_call {
@@ -1947,7 +1943,6 @@ bool BGSDestructibleObjectForm_lambda_0e225c59_operator_call(void* context, Mana
 }   // namespace ns_BGSDestructibleObjectForm_lambda_0e225c59_operator_call
 
 // @f4 0x14013d9f0
-namespace ns_BGSDestructibleObjectForm_lambda_0e225c59_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1964,7 +1959,6 @@ bool BGSDestructibleObjectForm_lambda_0e225c59_helper_func_cdecl(ManagedObject* 
     }
     return true;
 }
-}   // namespace ns_BGSDestructibleObjectForm_lambda_0e225c59_helper_func_cdecl
 
 // @f4 0x14013da70
 namespace ns_BGSDestructibleObjectForm_lambda_36de2614_operator_call {
@@ -2012,7 +2006,6 @@ bool BGSDestructibleObjectForm_lambda_671860a5_operator_call(void* context, Mana
 }   // namespace ns_BGSDestructibleObjectForm_lambda_671860a5_operator_call
 
 // @f4 0x14013db10
-namespace ns_BGSDestructibleObjectForm_lambda_671860a5_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2029,7 +2022,6 @@ bool BGSDestructibleObjectForm_lambda_671860a5_helper_func_cdecl(ManagedObject* 
     }
     return true;
 }
-}   // namespace ns_BGSDestructibleObjectForm_lambda_671860a5_helper_func_cdecl
 
 // @f4 0x14013dbb0
 namespace ns_BSTArray_Add_BGSExplosion {
@@ -2536,7 +2528,6 @@ void BSCriticalSection_dtor(void)
 }   // namespace ns_BSCriticalSection_dtor
 
 // @f4 0x14013e320
-namespace ns_BGSObjectInstanceT_TESObjectWEAP_operator_assign {
 void BGSObjectInstance_operator_assign(void* apThis);
 
 void* BGSObjectInstanceT_TESObjectWEAP_operator_assign(void* apThis)
@@ -2544,7 +2535,6 @@ void* BGSObjectInstanceT_TESObjectWEAP_operator_assign(void* apThis)
 	BGSObjectInstance_operator_assign(apThis);
 	return apThis;
 }
-}   // namespace ns_BGSObjectInstanceT_TESObjectWEAP_operator_assign
 
 // @f4 0x14013e380
 namespace ns_NiMatrix3_operator_mul_BGSDestructibleObjectForm {
@@ -2877,12 +2867,10 @@ void NiNodePtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_Clear
 
 // @f4 0x14013e800
-namespace ns_NiTMapBase_ClearValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint {
 // Does nothing (an empty override or callback).
 void NiTMapBase_ClearValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint()
 {
 }
-}   // namespace ns_NiTMapBase_ClearValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint
 
 // @f4 0x14013e810
 namespace ns_BGSDestructibleObjectForm_CreateData {
@@ -3196,7 +3184,6 @@ void BSCriticalSection_Lock(void)
 }   // namespace ns_BSCriticalSection_Lock
 
 // @f4 0x14013ed50
-namespace ns_NiTMap_NewItem_uint {
 extern "C" void MemoryManager_UpdateInitState(void* self, void* a);
 extern "C" void* MemoryManager_Allocate(void* self, uint32_t size, uint32_t alignment, uint32_t flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -3219,7 +3206,6 @@ extern "C" void* NiTMap_NewItem(void* self)
     }
     return nullptr;
 }
-}   // namespace ns_NiTMap_NewItem_uint
 
 // @f4 0x14013ee70
 namespace ns_NiTMapBase_RemoveAll_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint {
@@ -3606,14 +3592,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDestructi
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDestructibleObjectForm
 
 // @f4 0x1429aa9b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDestructibleObjectForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDestructibleObjectForm;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDestructibleObjectForm(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDestructibleObjectForm);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDestructibleObjectForm
 
 // @f4 0x1429aa9c0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDestructibleObjectForm {
@@ -3646,7 +3630,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDestructibleObject
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDestructibleObjectForm
 
 // @f4 0x1429aa9f0
-namespace ns_init_DEG_15_BGSDestructibleObjectForm {
 extern float DEG_1_BGSDestructibleObjectForm;
 extern float DEG_15_BGSDestructibleObjectForm;
 
@@ -3655,7 +3638,6 @@ void init_DEG_15_BGSDestructibleObjectForm()
 {
     DEG_15_BGSDestructibleObjectForm = DEG_1_BGSDestructibleObjectForm * 15.0f;
 }
-}   // namespace ns_init_DEG_15_BGSDestructibleObjectForm
 
 // @f4 0x1429aaa10
 namespace ns_init_DEG_1_BGSDestructibleObjectForm {
@@ -3699,7 +3681,6 @@ void init_Destructible_PreloadedModelLock()
 }   // namespace ns_init_Destructible_PreloadedModelLock
 
 // @f4 0x1429aaa70
-namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSDestructibleObjectForm {
 extern float fHk2BSScaleSC_BGSDestructibleObjectForm;
 extern float fBS2HkScaleSC_BGSDestructibleObjectForm;
 
@@ -3708,7 +3689,6 @@ void init_bhkConvert_fBS2HkScaleSC_BGSDestructibleObjectForm()
 {
     fBS2HkScaleSC_BGSDestructibleObjectForm = 1.0f / fHk2BSScaleSC_BGSDestructibleObjectForm;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSDestructibleObjectForm
 
 // @f4 0x1429aaa90
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSDestructibleObjectForm {
@@ -3744,7 +3724,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSDestructibleObjectForm()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSDestructibleObjectForm
 
 // @f4 0x1429aaaf0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSDestructibleObjectForm {
 extern "C" float fBS2HkScaleSC_BGSDestructibleObjectForm;
 extern "C" float vBS2HkScaleSC_BGSDestructibleObjectForm;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSDestructibleObjectForm;
@@ -3758,7 +3737,6 @@ void init_bhkConvert_vBS2HkScaleSC_BGSDestructibleObjectForm()
     vBS2HkScaleSC_m128_f32_1_BGSDestructibleObjectForm = v;
     vBS2HkScaleSC_m128_f32_2_BGSDestructibleObjectForm = v;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSDestructibleObjectForm
 
 // @f4 0x1429aab20
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSDestructibleObjectForm {
@@ -3829,13 +3807,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDe
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDestructibleObjectForm
 
 // @f4 0x142b57220
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDestructibleObjectForm {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDestructibleObjectForm()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDestructibleObjectForm
 
 // @f4 0x142b57230
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDestructibleObjectForm {

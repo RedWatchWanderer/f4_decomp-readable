@@ -164,14 +164,12 @@ extern "C" void* bhkThreadMemorySource_bufRealloc(Cls* self, void* dst, int32_t 
 }   // namespace ns_bhkThreadMemorySource_bufRealloc
 
 // @f4 0x141e22450
-namespace ns_bhkThreadMemorySource_getMemoryStatistics {
 class bhkThreadMemorySource;
 
 // src: RTTI (slot 8 of bhkThreadMemorySource's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void bhkThreadMemorySource_getMemoryStatistics(bhkThreadMemorySource* object)
 {
 }
-}   // namespace ns_bhkThreadMemorySource_getMemoryStatistics
 
 // @f4 0x141e22460
 namespace ns_bhkThreadMemorySource_getAllocatedSize {
@@ -284,14 +282,12 @@ void* bhkThreadMemorySource_GetName()
 }   // namespace ns_bhkThreadMemorySource_GetName
 
 // @f4 0x141e22590
-namespace ns_bhkThreadMemorySource_GetPageSize {
 class bhkThreadMemorySource;
 
 unsigned int bhkThreadMemorySource_GetPageSize(const bhkThreadMemorySource*)
 {
     return 0x40000u;
 }
-}   // namespace ns_bhkThreadMemorySource_GetPageSize
 
 // @f4 0x141e225a0
 namespace ns_bhkThreadMemorySource_Size {
@@ -482,7 +478,6 @@ bool bhkThreadMemorySource::Owns(void* ptr)
 }   // namespace ns_bhkThreadMemorySource_PointerInHeap
 
 // @f4 0x141e22780
-namespace ns_bhkThreadMemorySource_TotalSize {
 extern "C" uint64_t bhkThreadMemorySource_TotalSize(void* unk_rcx, uint64_t* unk_rdx_minus_0x20)
 {
     uint64_t value = unk_rdx_minus_0x20[-4];
@@ -490,7 +485,6 @@ extern "C" uint64_t bhkThreadMemorySource_TotalSize(void* unk_rcx, uint64_t* unk
 
     return value & mask;
 }
-}   // namespace ns_bhkThreadMemorySource_TotalSize
 
 // @f4 0x141e227a0
 namespace ns_bhkThreadMemorySource_GetHeapStats {
@@ -639,7 +633,6 @@ bool bhkThreadMemorySource_ShouldTrySmallBlockPools(bhkThreadMemorySource* objec
 }   // namespace ns_bhkThreadMemorySource_ShouldTrySmallBlockPools
 
 // @f4 0x141e229b0
-namespace ns_bhkThreadMemorySource_BlockPage_PopBlock {
 uint64_t bhkThreadMemorySource_BlockPage_PopBlock(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
@@ -648,7 +641,6 @@ uint64_t bhkThreadMemorySource_BlockPage_PopBlock(uint64_t self)
     *reinterpret_cast<uint16_t*>(self + 0x1a) = (*reinterpret_cast<const uint16_t*>(self + 0x1a) + static_cast<uint16_t>(0xffff));
     return value1;
 }
-}   // namespace ns_bhkThreadMemorySource_BlockPage_PopBlock
 
 // @f4 0x141e229d0
 namespace ns_bhkThreadMemorySource_BlockPage_PushBlock {
@@ -2356,7 +2348,6 @@ void bhkThreadMemorySourceRunPMP(unsigned __int64 auiArg0, unsigned int auiArg1,
 }   // namespace ns_bhkThreadMemorySourceRunPMP
 
 // @f4 0x141e24850
-namespace ns_IsLargeRowBlockSize {
 // True for 1024, 2048, 4096 and 8192.  src: reasoned name
 // What the sizes are used for is not known yet.
 bool IsSize1KTo8K(int size)
@@ -2371,7 +2362,6 @@ bool IsSize1KTo8K(int size)
         return false;
     }
 }
-}   // namespace ns_IsLargeRowBlockSize
 
 // @f4 0x141e24880
 namespace ns_MemoryManager_AutoEnableFailedAlloc_ctor {
@@ -2401,7 +2391,6 @@ void* bhkThreadMemorySource_scalar_deleting_dtor(void* apThis)
 }   // namespace ns_bhkThreadMemorySource_scalar_deleting_dtor
 
 // @f4 0x142b14dd0
-namespace ns_init_AllocNameC_bhkThreadMemorySource {
 class BSFixedString;
 
 extern BSFixedString AllocNameC_bhkThreadMemorySource;
@@ -2414,7 +2403,6 @@ void init_AllocNameC()
     BSFixedString_ctor_char(&AllocNameC_bhkThreadMemorySource, "bhkThreadMemorySource");
     atexit_atonexit(atexit_AllocNameC_bhkThreadMemorySource);
 }
-}   // namespace ns_init_AllocNameC_bhkThreadMemorySource
 
 // @f4 0x142c00aa0
 namespace ns_atexit_AllocNameC_bhkThreadMemorySource {

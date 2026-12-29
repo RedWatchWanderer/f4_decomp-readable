@@ -149,7 +149,6 @@ bool PipboySpecialMenu_lambda_1b68f48c_operator_call(void* context, ManagedObjec
 }   // namespace ns_PipboySpecialMenu_lambda_1b68f48c_operator_call
 
 // @f4 0x140b9e320
-namespace ns_PipboySpecialMenu_lambda_1b68f48c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -166,7 +165,6 @@ bool PipboySpecialMenu_lambda_1b68f48c_helper_func_cdecl(ManagedObject* const& o
     }
     return true;
 }
-}   // namespace ns_PipboySpecialMenu_lambda_1b68f48c_helper_func_cdecl
 
 // @f4 0x140b9e380
 namespace ns_PipboySpecialData_ForEachSpecial_lambda_6d65ffce {
@@ -384,7 +382,6 @@ void init_DEG_15_PipboySpecialMenu()
 }   // namespace ns_init_DEG_15_PipboySpecialMenu
 
 // @f4 0x142a894e0
-namespace ns_init_DEG_1_PipboySpecialMenu {
 extern float DEG_TO_RAD_PipboySpecialMenu;
 extern float DEG_1_PipboySpecialMenu;
 
@@ -392,7 +389,6 @@ void init_DEG_1_PipboySpecialMenu()
 {
     DEG_1_PipboySpecialMenu = DEG_TO_RAD_PipboySpecialMenu;
 }
-}   // namespace ns_init_DEG_1_PipboySpecialMenu
 
 // @f4 0x142a89500
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboySpecialMenu {
@@ -507,13 +503,11 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboySpecialMenu
 
 // @f4 0x142bcf800
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboySpecialMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboySpecialMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboySpecialMenu
 
 // @f4 0x142bcf810
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboySpecialMenu {

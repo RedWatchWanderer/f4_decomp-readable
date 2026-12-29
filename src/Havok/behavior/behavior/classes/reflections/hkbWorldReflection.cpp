@@ -5,18 +5,14 @@
 #include <intrin.h>
 
 // @f4 0x141dea3f0
-namespace ns_finishLoadedObjecthkbWorldEnums {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbWorldEnums() {
 }
-}   // namespace ns_finishLoadedObjecthkbWorldEnums
 
 // @f4 0x141dea400
-namespace ns_cleanupLoadedObjecthkbWorldEnums {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbWorldEnums() {
 }
-}   // namespace ns_cleanupLoadedObjecthkbWorldEnums
 
 // @f4 0x141dea410
 namespace ns_hkbWorldEnums_ctor {
@@ -46,7 +42,6 @@ void * hkbWorldEnums::operator new(unsigned __int64, void * arg1)
 }   // namespace ns_hkbWorldEnums_operator_new
 
 // @f4 0x142b02310
-namespace ns_init_hkbWorldEnumsClass {
 extern char hkbWorldEnumsEnums[];
 extern char hkbWorldEnumsClass[];
 void hkClass_ctor(void* klass, const char* name, void* parent, int size, void* interfaces, int numInterfaces, void* enums, int numEnums, void* members, int numMembers, void* defaults, void* attributes, uint32_t flags, uint32_t version);
@@ -56,4 +51,3 @@ void init_hkbWorldEnumsClass()
 {
     hkClass_ctor(hkbWorldEnumsClass, "hkbWorldEnums", 0, 1, 0, 0, hkbWorldEnumsEnums, 2, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbWorldEnumsClass

@@ -9,7 +9,6 @@
 #include "TESForm.h"
 
 // @f4 0x140d6d820
-namespace ns_ActionInterpreter_InterpretAction {
 char* BSFixedString_QString(char*);
 char* TESIdleManager_GetIdleToPlay_BGSActionData(char*, char*);
 extern char* BSTSingletonSDMBase_pinstanceS_TESIdleManager;
@@ -39,4 +38,3 @@ bool ActionInterpreter_InterpretAction(char* arData)
     }
     return value8;
 }
-}   // namespace ns_ActionInterpreter_InterpretAction

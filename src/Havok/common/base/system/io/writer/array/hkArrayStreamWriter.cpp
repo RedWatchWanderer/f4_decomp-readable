@@ -764,7 +764,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_dtor_hkArrayStreamWriter
 
 // @f4 0x1418e3540
-namespace ns_hkMemoryTrackStreamReader_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -778,7 +777,6 @@ void hkMemoryTrackStreamReader_operator_delete(GameObject* object, uint64_t inde
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkMemoryTrackStreamReader_operator_delete
 
 // @f4 0x1418e35a0
 namespace ns_hkMemoryTrackStreamReader_scalar_deleting_dtor {
@@ -1017,7 +1015,6 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_pushBack_hkArrayStreamWriter
 
 // @f4 0x142ae3010
-namespace ns_init_hkArrayStreamWriterClass {
 extern unsigned char hkArrayStreamWriterClass[];
 
 void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, int64_t, int, int64_t, int64_t, int, int);
@@ -1026,4 +1023,3 @@ void init_hkArrayStreamWriterClass()
 {
     hkClass_ctor(hkArrayStreamWriterClass, "hkArrayStreamWriter", 0, 40, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkArrayStreamWriterClass

@@ -6,7 +6,6 @@
 #include "NiPoint3.h"
 
 // @f4 0x141ba88a0
-namespace ns_CreateSinTable {
 // src: PC_PDB_2019
 extern const float NI_TWO_PI_NiMath;
 
@@ -28,4 +27,3 @@ void CreateSinTable()
         angle += angleStep;
     }
 }
-}   // namespace ns_CreateSinTable

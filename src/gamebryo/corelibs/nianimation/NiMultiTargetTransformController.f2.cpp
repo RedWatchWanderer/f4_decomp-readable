@@ -275,7 +275,6 @@ void NiMultiTargetTransformController::ResetTimeExtrema()
 }   // namespace ns_NiMultiTargetTransformController_ResetTimeExtrema
 
 // @f4 0x142af09d0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiMultiTargetTransformController {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiMultiTargetTransformController;
@@ -290,10 +289,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiMultiTargetTransformController()
 
     ISQRT_ADDITIVE_CONSTANT_NiMultiTargetTransformController = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiMultiTargetTransformController
 
 // @f4 0x142af09f0
-namespace ns_init_ISQRT_FACTOR_NiMultiTargetTransformController {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -311,4 +308,3 @@ void init_ISQRT_FACTOR_NiMultiTargetTransformController()
 
     ISQRT_FACTOR_NiMultiTargetTransformController = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiMultiTargetTransformController

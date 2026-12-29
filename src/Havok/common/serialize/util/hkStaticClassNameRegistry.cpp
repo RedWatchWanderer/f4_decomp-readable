@@ -41,12 +41,10 @@ Object* hkStaticClassNameRegistry_ctor(Object* apArg1, void* apArg2, int apArg3,
 }   // namespace ns_hkStaticClassNameRegistry_ctor
 
 // @f4 0x1417fb430
-namespace ns_hkStaticClassNameRegistry_getName {
 uint64_t hkStaticClassNameRegistry_getName(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_hkStaticClassNameRegistry_getName
 
 // @f4 0x1417fb440
 namespace ns_hkStaticClassNameRegistry_getClassByName {
@@ -175,7 +173,6 @@ void hkStaticClassNameRegistry_checkIfReady(Object* apArg1)
 }   // namespace ns_hkStaticClassNameRegistry_checkIfReady
 
 // @f4 0x1417fb5d0
-namespace ns_hkStaticClassNameRegistry_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -189,7 +186,6 @@ void hkStaticClassNameRegistry_operator_delete(GameObject* object, uint64_t inde
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkStaticClassNameRegistry_operator_delete
 
 // @f4 0x1417fb620
 namespace ns_hkStaticClassNameRegistry_scalar_deleting_dtor {

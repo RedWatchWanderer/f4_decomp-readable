@@ -561,12 +561,10 @@ void hkaSampleAndCombineUtils::copyReferencePose(hkQsTransformf* pose, float* fl
 }   // namespace ns_hkaSampleAndCombineUtils_copyReferencePose_uint
 
 // @f4 0x141889bf0
-namespace ns_hkMath_min2_unsigned_int_unsigned_int_hkaSampleAndCombineUtils {
 int hkMath_min2_unsigned_int_unsigned_int_hkaSampleAndCombineUtils(int apArg1, int apArg2)
 {
     return ((unsigned int)apArg1 < (unsigned int)apArg2 ? apArg1 : apArg2);
 }
-}   // namespace ns_hkMath_min2_unsigned_int_unsigned_int_hkaSampleAndCombineUtils
 
 // @f4 0x141889c00
 namespace ns_hkArrayBase_float_begin {
@@ -584,7 +582,6 @@ const float* hkArrayBase::begin() const
 }   // namespace ns_hkArrayBase_float_begin
 
 // @f4 0x141889c10
-namespace ns_hkSimdFloat32_fromUint8 {
 __m128* hkSimdFloat32_fromUint8(__m128* result, const uint8_t* value)
 {
     int v = *value;
@@ -592,4 +589,3 @@ __m128* hkSimdFloat32_fromUint8(__m128* result, const uint8_t* value)
     *result = _mm_shuffle_ps(x, x, 0);
     return result;
 }
-}   // namespace ns_hkSimdFloat32_fromUint8

@@ -143,9 +143,7 @@ void bnet_RetrieveExternalAccountRequest_DoBody(uint8_t* base, Payload* payload)
 }   // namespace ns_bnet_RetrieveExternalAccountRequest_DoBody
 
 // @f4 0x1426c7300
-namespace ns_bnet_RetrieveExternalAccountRequest_OnBodyDone {
 // Does nothing (an empty override or callback).
 void bnet_RetrieveExternalAccountRequest_OnBodyDone()
 {
 }
-}   // namespace ns_bnet_RetrieveExternalAccountRequest_OnBodyDone

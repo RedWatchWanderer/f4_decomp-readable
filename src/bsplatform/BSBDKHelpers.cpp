@@ -74,7 +74,6 @@ int ReverseThreeWayIndex(int value)
 }   // namespace ns_BSPlatform_GetBDKPlatform
 
 // @f4 0x14259be40
-namespace ns_BSPlatform_GetBDKAbuseType {
 // src: reasoned name. The only caller passes the result as the reason of a "bnet::Ugc::Flag" request from BSModsManager;
 // reasons 1..7 carry over unchanged and anything else becomes 0.
 int ToBNetUgcFlagReason(int reason)
@@ -91,7 +90,6 @@ int ToBNetUgcFlagReason(int reason)
     default: return 0;
     }
 }
-}   // namespace ns_BSPlatform_GetBDKAbuseType
 
 // @f4 0x14259beb0
 namespace ns_BSPlatform_GetBDKSortType {
@@ -171,7 +169,6 @@ extern "C" const char* BSPlatform_GetBDKLanguageFromBGSLanguage(const char* name
 }   // namespace ns_BSPlatform_GetBDKLanguageFromBGSLanguage
 
 // @f4 0x14259bff0
-namespace ns_BSPlatform_GetBNetPlatform {
 // Maps 1 to 2 and 2 to 1; anything else gives 0.  src: reasoned name
 // What the values stand for is not known yet.
 int SwapOneAndTwo(int value)
@@ -185,7 +182,6 @@ int SwapOneAndTwo(int value)
         return 0;
     }
 }
-}   // namespace ns_BSPlatform_GetBNetPlatform
 
 // @f4 0x14259c010
 namespace ns_BSPlatform_GetBNetResult {
@@ -598,7 +594,6 @@ void* BSPlatform_GetVirtualCurrencyId()
 }   // namespace ns_BSPlatform_GetVirtualCurrencyId
 
 // @f4 0x14259f560
-namespace ns_BSPlatform_GetCurrentPlatform {
 extern uint32_t bnet_GetCurrentPlatform(const void *source);
 // src: reasoned mapping from an external status to the compact local state.
 uint32_t MapExternalStatus(const void *source) {
@@ -609,7 +604,6 @@ uint32_t MapExternalStatus(const void *source) {
     default: return 0;
   }
 }
-}   // namespace ns_BSPlatform_GetCurrentPlatform
 
 // @f4 0x14259f5a0
 namespace ns_BSPlatform_GetBNetResultString {
@@ -2639,7 +2633,6 @@ uint32_t BSCRC32_CRC_bnet_BNetError_BSBDKHelpers(uint64_t* value, uint32_t seed)
 }   // namespace ns_BSCRC32_CRC_bnet_BNetError_BSBDKHelpers
 
 // @f4 0x1425a5310
-namespace ns_BSCRC32_CRC_bnet_BNetError_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
 uint32_t BSCRC32_CRC_bnet_BNetError_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
@@ -2648,7 +2641,6 @@ uint32_t BSCRC32_CRC_bnet_BNetError_BSIntToType(uint64_t* source, uint32_t scale
     BSCRC32_GenerateCRC_uint64(&value, *source, scale);
     return value;
 }
-}   // namespace ns_BSCRC32_CRC_bnet_BNetError_BSIntToType
 
 // @f4 0x1425a5330
 namespace ns_BSCRC32_CRC_BSPlatform_BNetResult_BSBDKHelpers {
@@ -4265,7 +4257,6 @@ BSTHashMapBase_ctor_BSPlatform_324_Buffer* BSTHashMapBase_ctor_BSPlatform_324_Bu
 }   // namespace ns_BSTHashMapBase_ctor_BSPlatform_324
 
 // @f4 0x1425a60f0
-namespace ns_BSTScatterTable_ctor_bnet {
 extern char BSTScatterTableKernel_deadbeef_bnet;
 
 void* BSTScatterTable_ctor_bnet(void* obj)
@@ -4276,7 +4267,6 @@ void* BSTScatterTable_ctor_bnet(void* obj)
     *(uint64_t*)((uint8_t*)obj + 0x3018) = 0;
     return obj;
 }
-}   // namespace ns_BSTScatterTable_ctor_bnet
 
 // @f4 0x1425a6110
 namespace ns_BSTScatterTable_ctor_char {
@@ -4394,14 +4384,12 @@ extern "C" void* BSTScatterTableDefaultKVStorage_ctor_bnet(void* dest, void* src
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_bnet
 
 // @f4 0x1425a61a0
-namespace ns_BSTScatterTableDefaultKVStorage_BSPlatform_BNetResult_char_ctor {
 // src: REASONED initializes two fields from separate caller-provided inputs.
 uint8_t* CopyInputsToDwordAt0AndQwordAt8(uint8_t* fields, const uint32_t* first, const uint64_t* second) {
     *reinterpret_cast<uint32_t*>(fields + 0) = first[0];
     *reinterpret_cast<uint64_t*>(fields + 8) = second[0];
     return fields;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSPlatform_BNetResult_char_ctor
 
 // @f4 0x1425a61b0
 namespace ns_BSTScatterTableEntry_ctor_bnet {
@@ -4795,7 +4783,6 @@ void ClearInlineScatterTable512(InlineScatterTable512* table)
 }   // namespace ns_BSTScatterTableBase_dtor_BSPlatform_324
 
 // @f4 0x1425a64f0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_bnet {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -4814,7 +4801,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_bnet(OwnedObject* object, uint32
     }
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_bnet
 
 // @f4 0x1425a6540
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPlatform_BNetResult {
@@ -5150,12 +5136,10 @@ uint32_t BSTScatterTableDefaultHashPolicy_BSPlatform_BNetResult_Hash(void* self,
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BSPlatform_BNetResult_Hash
 
 // @f4 0x1425a6a30
-namespace ns_BSTScatterTableKernel_NoOpFunctor_bnet {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_bnet()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_bnet
 
 // @f4 0x1425a6a40
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPlatform_324 {
@@ -5182,13 +5166,11 @@ void* BSTScatterTableDefaultKVStorage_BSPlatform_BNetResult_char_QKey(void* valu
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSPlatform_BNetResult_char_QKey
 
 // @f4 0x1425a6a70
-namespace ns_BSTScatterTableEntry_QKey_bnet {
 // Returns its argument unchanged.
 void* BSTScatterTableEntry_QKey_bnet(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_bnet
 
 // @f4 0x1425a6a80
 namespace ns_BSTScatterTableEntry_QKey_BSPlatform_BNetResult {
@@ -5264,13 +5246,11 @@ void** BSTScatterTableEntry_QValue_bnet(Accessor* self) {
 }   // namespace ns_BSTScatterTableEntry_QValue_bnet
 
 // @f4 0x1425a6ae0
-namespace ns_BSTScatterTableEntry_QValue_BSPlatform_BNetResult {
 // src: reasoned name: accessor returning the address of the member at offset 0x08.
 
 void** BSTScatterTableEntry_QValue_BSPlatform_BNetResult(Accessor* self) {
     return &self->m_value;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_BSPlatform_BNetResult
 
 // @f4 0x1425a6af0
 namespace ns_BSTScatterTableBase_Rehash_bnet {
@@ -5973,12 +5953,10 @@ void* std_forward_bnet_StringCountryPair(void* value)
 }   // namespace ns_std_forward_bnet_StringCountryPair
 
 // @f4 0x1425a8ed0
-namespace ns_std_forward_lambda_57038108 {
 void* std_forward_lambda_57038108(void* value)
 {
     return value;
 }
-}   // namespace ns_std_forward_lambda_57038108
 
 // @f4 0x1425a8ee0
 namespace ns_std_forward_AlgorithmUtil {
@@ -6052,7 +6030,6 @@ void std_sort_bnet_StringCountryPair_lambda_57038108(std_sort_bnet_StringCountry
 }   // namespace ns_std_sort_bnet_StringCountryPair_lambda_57038108
 
 // @f4 0x1425a8fb0
-namespace ns_std_sort_heap_bnet_StringCountryPair_lambda_57038108 {
 // std_sort_heap_bnet_StringCountryPair_lambda_57038108: a sort entry point: passes the range and the (empty) comparison object on to std_Sort_heap_bnet_StringCountryPair_lambda_57038108. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
@@ -6063,7 +6040,6 @@ void std_sort_heap_bnet_StringCountryPair_lambda_57038108(void* a_first, void* a
 {
     std_Sort_heap_bnet_StringCountryPair_lambda_57038108(a_first, a_last, a_pred);
 }
-}   // namespace ns_std_sort_heap_bnet_StringCountryPair_lambda_57038108
 
 // @f4 0x1425a91a0
 namespace ns_GetCountryPairSingleton {
@@ -6417,7 +6393,6 @@ bool bnet_impl_StringUtil_Compare_caller_2(const void* functor, void* const* fir
 }   // namespace ns_bnet_impl_StringUtil_Compare_caller_2
 
 // @f4 0x142b418e0
-namespace ns_init_DEG_10_BSBDKHelpers {
 extern float DEG_1_BSBDKHelpers;
 extern float DEG_10_BSBDKHelpers;
 
@@ -6426,7 +6401,6 @@ void init_DEG_10_BSBDKHelpers()
 {
     DEG_10_BSBDKHelpers = DEG_1_BSBDKHelpers * 10.0f;
 }
-}   // namespace ns_init_DEG_10_BSBDKHelpers
 
 // @f4 0x142b41900
 namespace ns_init_DEG_120_BSBDKHelpers {
@@ -6465,7 +6439,6 @@ void init_DEG_150_BSBDKHelpers()
 }   // namespace ns_init_DEG_150_BSBDKHelpers
 
 // @f4 0x142b41960
-namespace ns_init_DEG_15_BSBDKHelpers {
 extern float DEG_1_BSBDKHelpers;
 extern float DEG_15_BSBDKHelpers;
 
@@ -6474,7 +6447,6 @@ void init_DEG_15_BSBDKHelpers()
 {
     DEG_15_BSBDKHelpers = DEG_1_BSBDKHelpers * 15.0f;
 }
-}   // namespace ns_init_DEG_15_BSBDKHelpers
 
 // @f4 0x142b41980
 namespace ns_init_DEG_180_BSBDKHelpers {
@@ -6513,7 +6485,6 @@ void init_DEG_270_BSBDKHelpers()
 }   // namespace ns_init_DEG_270_BSBDKHelpers
 
 // @f4 0x142b419e0
-namespace ns_init_DEG_30_BSBDKHelpers {
 extern float DEG_1_BSBDKHelpers;
 extern float real_41f00000;
 extern float DEG_30_BSBDKHelpers;
@@ -6522,7 +6493,6 @@ void init_DEG_30_BSBDKHelpers()
 {
 	DEG_30_BSBDKHelpers = real_41f00000 * DEG_1_BSBDKHelpers;
 }
-}   // namespace ns_init_DEG_30_BSBDKHelpers
 
 // @f4 0x142b41a00
 namespace ns_init_DEG_360_BSBDKHelpers {
@@ -6561,7 +6531,6 @@ void init_DEG_5_BSBDKHelpers()
 }   // namespace ns_init_DEG_5_BSBDKHelpers
 
 // @f4 0x142b41a60
-namespace ns_init_DEG_60_BSBDKHelpers {
 extern float DEG_1_BSBDKHelpers;
 extern float real_42700000;
 extern float DEG_60_BSBDKHelpers;
@@ -6570,7 +6539,6 @@ void init_DEG_60_BSBDKHelpers()
 {
 	DEG_60_BSBDKHelpers = real_42700000 * DEG_1_BSBDKHelpers;
 }
-}   // namespace ns_init_DEG_60_BSBDKHelpers
 
 // @f4 0x142b41a80
 namespace ns_init_DEG_75_BSBDKHelpers {
@@ -6610,7 +6578,6 @@ int RegisterExitDestructor_std_Generic_error_category()
 }   // namespace ns_init_DEG_90
 
 // @f4 0x142b41ad0
-namespace ns_init_DEG_90_2 {
 void atexit_DEG_90_4();
 int atexit_atonexit(void (*fn)());
 
@@ -6620,7 +6587,6 @@ int RegisterExitDestructor_std_Iostream_error_category()
 {
     return atexit_atonexit(atexit_DEG_90_4);
 }
-}   // namespace ns_init_DEG_90_2
 
 // @f4 0x142b41ae0
 namespace ns_init_std_Error_objects_int_System_object {
@@ -6656,7 +6622,6 @@ void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string()
 }   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string
 
 // @f4 0x142b41b10
-namespace ns_init_std_Error_objects_int_Generic_object {
 void atexit_std_Error_objects_int_Generic_object();
 int atexit_atonexit(void (*fn)());
 
@@ -6666,7 +6631,6 @@ int RegisterExitDestructor_std_Generic_error_category()
 {
     return atexit_atonexit(atexit_std_Error_objects_int_Generic_object);
 }
-}   // namespace ns_init_std_Error_objects_int_Generic_object
 
 // @f4 0x142b41b20
 namespace ns_init_std_Error_objects_int_Iostream_object {
@@ -6705,14 +6669,12 @@ void init_std_num_put_id_char_back_insert_iterator_basic_string_2()
 }   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_2
 
 // @f4 0x142b41b50
-namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_2 {
 extern void* std_num_put_id_wchar_t;
 
 void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_2()
 {
     std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_2
 
 // @f4 0x142b41b60
 namespace ns_init_std_Error_objects_int_Generic_object_2 {
@@ -6754,14 +6716,12 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_3
 
 // @f4 0x142b41b90
-namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_3 {
 extern void* std_num_put_id_char;
 
 void init_std_num_put_id_char_back_insert_iterator_basic_string_3()
 {
     std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_3
 
 // @f4 0x142b41ba0
 namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_3 {
@@ -6820,14 +6780,12 @@ void atexit_BSPlatform_GetBNetResultString_mapBNetResultMapping() { BSTScatterTa
 }   // namespace ns_atexit_BSPlatform_GetBNetResultString_mapBNetResultMapping
 
 // @f4 0x142c043e0
-namespace ns_atexit_BSPlatform_GetBNetResultUserMessage_mapBNetResultMapping {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char mapBNetResultMapping_at_8_BSBDKHelpers_3;
 void BSTScatterTableBase_dtor_BSPlatform_324(void *object);
 
 void atexit_BSPlatform_GetBNetResultUserMessage_mapBNetResultMapping() { BSTScatterTableBase_dtor_BSPlatform_324(&mapBNetResultMapping_at_8_BSBDKHelpers_3); }
-}   // namespace ns_atexit_BSPlatform_GetBNetResultUserMessage_mapBNetResultMapping
 
 // @f4 0x142c043f0
 namespace ns_atexit_DEG_90_3 {
@@ -6869,7 +6827,6 @@ void atexit_std_Error_objects_int_System_object_2()
 }   // namespace ns_atexit_std_Error_objects_int_System_object_2
 
 // @f4 0x142c04420
-namespace ns_atexit_std_Error_objects_int_Generic_object {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char std_error_category_vftable;
@@ -6879,7 +6836,6 @@ void atexit_std_Error_objects_int_Generic_object()
 {
     std_Error_objects_int_Generic_object = &std_error_category_vftable;
 }
-}   // namespace ns_atexit_std_Error_objects_int_Generic_object
 
 // @f4 0x142c04430
 namespace ns_atexit_std_Error_objects_int_Iostream_object {
@@ -6921,7 +6877,6 @@ void atexit_std_Error_objects_int_Generic_object_2()
 }   // namespace ns_atexit_std_Error_objects_int_Generic_object_2
 
 // @f4 0x142c04460
-namespace ns_atexit_std_Error_objects_int_Iostream_object_2 {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char std_error_category_vftable;
@@ -6931,7 +6886,6 @@ void atexit_std_Error_objects_int_Iostream_object_2()
 {
     std_Error_objects_int_Iostream_object = &std_error_category_vftable;
 }
-}   // namespace ns_atexit_std_Error_objects_int_Iostream_object_2
 
 // @f4 0x142c04470
 namespace ns_atexit_std_Error_objects_int_System_object_4 {

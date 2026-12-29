@@ -64,14 +64,12 @@ void* FileFinder_ctor(void* self, void* unused1, void* unused2, bool flag)
 }   // namespace ns_FileFinder_ctor
 
 // @f4 0x141b4ef00
-namespace ns_FileFinder_GetFile {
 void FileFinder_GetFile_2(void*, void*, void*, int);
 
 void FileFinder_GetFile(void* apArg1, void* apArg2, void* apArg3)
 {
     FileFinder_GetFile_2(apArg1, apArg2, apArg3, 0xffff);
 }
-}   // namespace ns_FileFinder_GetFile
 
 // @f4 0x141b4f240
 namespace ns_FileFinder_BuildFileList {
@@ -229,7 +227,6 @@ void FileFinder_DeleteFileNameList(Object* apArg1)
 }   // namespace ns_FileFinder_DeleteFileNameList
 
 // @f4 0x141b4f6e0
-namespace ns_FileFinder_Exist {
 int FileFinder_LookForFile(void* context, const char* path, uint32_t flags, uint32_t limit);
 
 int FileFinder_Exist(void* context, const char* path, char* resolved, uint32_t flags, uint32_t limit)
@@ -263,7 +260,6 @@ int FileFinder_Exist(void* context, const char* path, char* resolved, uint32_t f
     }
     return result;
 }
-}   // namespace ns_FileFinder_Exist
 
 // @f4 0x141b4f930
 namespace ns_FileFinder_GetFileTime {
@@ -515,7 +511,6 @@ RecordArray* BSTArray_char_BSTArrayHeapAllocator_ctor_FileFinder(RecordArray* se
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_ctor_FileFinder
 
 // @f4 0x141b4fda0
-namespace ns_BSSimpleList_char_dtor_FileFinder {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -538,7 +533,6 @@ void BSSimpleList_char_dtor_FileFinder(ListNode* list)
     }
     list->field_0 = 0;
 }
-}   // namespace ns_BSSimpleList_char_dtor_FileFinder
 
 // @f4 0x141b4fe40
 namespace ns_BSTArray_char_BSTArrayHeapAllocator_dtor_FileFinder {

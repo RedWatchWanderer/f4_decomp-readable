@@ -2084,7 +2084,6 @@ void BSTSingletonSDM_InitSDM_RevertPlayerCharacterEvent(LazyArgument* argument)
 }   // namespace ns_BSTSingletonSDM_InitSDM_RevertPlayerCharacterEvent
 
 // @f4 0x140a532a0
-namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ConditionBoyEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
@@ -2102,7 +2101,6 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ConditionBoyEvent(LazyArgument
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ConditionBoyEvent = BSTGlobalEvent_EventSource_BSTValueRequestEvent_ConditionBoyEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ConditionBoyEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ConditionBoyEvent
 
 // @f4 0x140a532d0
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_FaderMenuDisplayState {
@@ -2408,7 +2406,6 @@ void BSTSingletonSDMBase_InitSDM_ColorUpdateEvent(void* apArg1)
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_ColorUpdateEvent
 
 // @f4 0x140a535a0
-namespace ns_BSTSingletonSDMBase_InitSDM_DoBeforeNewOrLoadCompletedEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_DoBeforeNewOrLoadCompletedEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent;
 void* BSTGlobalEvent_EventSource_DoBeforeNewOrLoadCompletedEvent_ctor(void*, void*);
@@ -2420,7 +2417,6 @@ void BSTSingletonSDMBase_InitSDM_DoBeforeNewOrLoadCompletedEvent(void* apArg1)
         BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent = BSTGlobalEvent_EventSource_DoBeforeNewOrLoadCompletedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_DoBeforeNewOrLoadCompletedEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_DoBeforeNewOrLoadCompletedEvent
 
 // @f4 0x140a535d0
 namespace ns_BSTSingletonSDMBase_InitSDM_QueueSurvivalBumpDownMessage {
@@ -2648,7 +2644,6 @@ void BSTSingletonSDMBase_InitSDM_SaveLoadMessageTypeEvent(void* apArg1)
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_SaveLoadMessageTypeEvent
 
 // @f4 0x140a538a0
-namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_VATSCommandTargetEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSCommandTargetEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent;
 void* BSTGlobalEvent_EventSource_VATSCommandTargetEvent_ctor(void*, void*);
@@ -2660,7 +2655,6 @@ void BSTSingletonSDMBase_InitSDM_EventSource_VATSCommandTargetEvent(void* apArg1
         BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent = BSTGlobalEvent_EventSource_VATSCommandTargetEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSCommandTargetEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_VATSCommandTargetEvent
 
 // @f4 0x140a538d0
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_VATSForcedEnemyHealthPercentEvent {

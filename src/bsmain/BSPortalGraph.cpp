@@ -2379,7 +2379,6 @@ uint32_t DoClearVisibilityMap_operator_call(void*, void*, void* object)
 }   // namespace ns_DoClearVisibilityMap_operator_call
 
 // @f4 0x141cbe1b0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSCompoundFrustum {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -2398,7 +2397,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSCompoundFrustum(OwnedObject* o
     }
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSCompoundFrustum
 
 // @f4 0x141cbe200
 namespace ns_NiPointer_BSMultiBoundRoom_scalar_deleting_dtor {
@@ -2852,14 +2850,12 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSCompoundFrustum
 
 // @f4 0x141cbe820
-namespace ns_BSTScatterTableDefaultKVStorage_void_BSCompoundFrustum_QValue {
 // lea rax, [rcx + 8]. // src: reasoned name
 
 void* BSTScatterTableDefaultKVStorage_void_BSCompoundFrustum_QValue(void* self)
 {
     return (char*)self + 8;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_void_BSCompoundFrustum_QValue
 
 // @f4 0x141cbe830
 namespace ns_BSTScatterTableEntry_QValue_BSCompoundFrustum {

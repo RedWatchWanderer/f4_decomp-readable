@@ -524,7 +524,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SetQuickkeyCommand
 
 // @f4 0x142a768c0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_SetQuickkeyCommand {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -537,7 +536,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_SetQuickkeyCommand
 
 // @f4 0x142a76910
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SetQuickkeyCommand {
@@ -573,7 +571,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SetQuickkeyCommand()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SetQuickkeyCommand
 
 // @f4 0x142a76940
-namespace ns_init_DEG_15_SetQuickkeyCommand {
 extern float DEG_1_SetQuickkeyCommand;
 extern float DEG_15_SetQuickkeyCommand;
 
@@ -581,7 +578,6 @@ void init_DEG_15_SetQuickkeyCommand()
 {
     DEG_15_SetQuickkeyCommand = DEG_1_SetQuickkeyCommand * 15.0f;
 }
-}   // namespace ns_init_DEG_15_SetQuickkeyCommand
 
 // @f4 0x142a76960
 namespace ns_init_DEG_1_SetQuickkeyCommand {
@@ -618,7 +614,6 @@ float init_bhkConvert_fBS2HkScaleSC_SetQuickkeyCommand()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_SetQuickkeyCommand
 
 // @f4 0x142a769b0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SetQuickkeyCommand {
 extern float DEG_15_SetQuickkeyCommand;
 extern float fMaxAngleToConsiderForwardC_SetQuickkeyCommand;
 
@@ -626,7 +621,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_SetQuickkeyCommand()
 {
     fMaxAngleToConsiderForwardC_SetQuickkeyCommand = DEG_15_SetQuickkeyCommand;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SetQuickkeyCommand
 
 // @f4 0x142a769d0
 namespace ns_init_Movement_Constants_fSmallAngleS_SetQuickkeyCommand {
@@ -666,7 +660,6 @@ void init_bhkConvert_vBS2HkScaleSC_SetQuickkeyCommand()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_SetQuickkeyCommand
 
 // @f4 0x142a76a40
-namespace ns_init_bhkConvert_vHk2BSScaleSC_SetQuickkeyCommand {
 extern float fHk2BSScaleSC_SetQuickkeyCommand;
 extern float vHk2BSScaleSC_SetQuickkeyCommand;
 extern float vHk2BSScaleSC_m128_f32_1_SetQuickkeyCommand;
@@ -678,7 +671,6 @@ void init_bhkConvert_vHk2BSScaleSC_SetQuickkeyCommand()
 	vHk2BSScaleSC_m128_f32_1_SetQuickkeyCommand = fHk2BSScaleSC_SetQuickkeyCommand;
 	vHk2BSScaleSC_m128_f32_2_SetQuickkeyCommand = fHk2BSScaleSC_SetQuickkeyCommand;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_SetQuickkeyCommand
 
 // @f4 0x142bc7640
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SetQuickkeyCommand {
@@ -721,10 +713,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SetQuickkeyC
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SetQuickkeyCommand
 
 // @f4 0x142bc76c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SetQuickkeyCommand {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SetQuickkeyCommand()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SetQuickkeyCommand

@@ -234,7 +234,6 @@ bool BSShadowParabolicLight_lambda_0bcdae91_operator_call(unsigned int* apValue,
 }   // namespace ns_BSShadowParabolicLight_lambda_0bcdae91_operator_call
 
 // @f4 0x1428db860
-namespace ns_BSShadowParabolicLight_lambda_5837d9fb_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -244,7 +243,6 @@ bool BSShadowParabolicLight_lambda_5837d9fb_operator_call(void*, void** handle)
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_BSShadowParabolicLight_lambda_5837d9fb_operator_call
 
 // @f4 0x1428db880
 namespace ns_BSShadowParabolicLight_lambda_5837d9fb_helper_func_cdecl {
@@ -259,7 +257,6 @@ bool BSShadowParabolicLight_lambda_5837d9fb_helper_func_cdecl(void* apArg)
 }   // namespace ns_BSShadowParabolicLight_lambda_5837d9fb_helper_func_cdecl
 
 // @f4 0x1428db8d0
-namespace ns_BSShadowParabolicLight_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, unsigned char);
@@ -279,7 +276,6 @@ void* BSShadowParabolicLight_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSShadowParabolicLight_scalar_deleting_dtor
 
 // @f4 0x1428db930
 namespace ns_BSShadowParabolicLight_GetIsDualParabolicLight {
@@ -320,14 +316,12 @@ bool BSShadowParabolicLight_GetIsParabolicLight(const BSShadowParabolicLight*)
 }   // namespace ns_BSShadowParabolicLight_GetIsParabolicLight
 
 // @f4 0x1428db960
-namespace ns_BSShadowParabolicLight_GetNeedsClipPlanes {
 class BSShadowParabolicLight;
 
 bool BSShadowParabolicLight_GetNeedsClipPlanes(const BSShadowParabolicLight*)
 {
     return true;
 }
-}   // namespace ns_BSShadowParabolicLight_GetNeedsClipPlanes
 
 // @f4 0x1428db970
 namespace ns_BSShadowParabolicLight_GetPassExtraParam {
@@ -340,11 +334,9 @@ int BSShadowParabolicLight_GetPassExtraParam(const BSShadowParabolicLight*)
 }   // namespace ns_BSShadowParabolicLight_GetPassExtraParam
 
 // @f4 0x142c0bc10
-namespace ns_atexit_BSShadowParabolicLight_Accumulate_kpbculler {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char kpbculler;
 void BSParabolicCullingProcess_dtor(void *object);
 
 void atexit_BSShadowParabolicLight_Accumulate_kpbculler() { BSParabolicCullingProcess_dtor(&kpbculler); }
-}   // namespace ns_atexit_BSShadowParabolicLight_Accumulate_kpbculler

@@ -1481,11 +1481,9 @@ SettingT<INISettingCollection> bUseSeparatePlayerAddressTitle("bUseSeparatePlaye
 }   // namespace ns_atexit_bUseSeparatePlayerAddressTitle
 
 // @f4 0x142b6fc30
-namespace ns_atexit_sTestTopicSetting {
 // src: PC_PDB_2019 0x1429d8770: sTestTopicSetting. One definition, two functions: its dynamic initializer 0x1429d8770 and its atexit
 // destructor 0x142b6fc30.
 SettingT<GameSettingCollection> sTestTopicSetting("sTestTopicSetting", "");
-}   // namespace ns_atexit_sTestTopicSetting
 
 // @f4 0x142b6fc70
 namespace ns_atexit_sTopicFactory {

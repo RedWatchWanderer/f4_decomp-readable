@@ -71,7 +71,6 @@ void BSMeshLODTriShape_LinkObject(void)
 }   // namespace ns_BSMeshLODTriShape_LinkObject
 
 // @f4 0x1428bcfc0
-namespace ns_BSMeshLODTriShape_RegisterStreamables {
 void BSTriShape_RegisterStreamables();
 
 void BSMeshLODTriShape_RegisterStreamables(void)
@@ -79,7 +78,6 @@ void BSMeshLODTriShape_RegisterStreamables(void)
     BSTriShape_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSMeshLODTriShape_RegisterStreamables
 
 // @f4 0x1428bcfd0
 namespace ns_BSMeshLODTriShape_SaveBinary {
@@ -298,7 +296,6 @@ unsigned int BSMeshLODTriShape::GetStartIndex(unsigned int aLodLevel) const
 }   // namespace ns_BSMeshLODTriShape_GetStartIndex
 
 // @f4 0x1428bd1f0
-namespace ns_BSMeshLODTriShape_GetRenderableTris {
 void BSMeshLODTriShape_GetNumPrimitivesAtLodMode();
 
 void BSMeshLODTriShape_GetRenderableTris(void)
@@ -306,7 +303,6 @@ void BSMeshLODTriShape_GetRenderableTris(void)
     BSMeshLODTriShape_GetNumPrimitivesAtLodMode();
     return;
 }
-}   // namespace ns_BSMeshLODTriShape_GetRenderableTris
 
 // @f4 0x1428bd200
 namespace ns_BSMeshLODTriShape_GetRenderable {
@@ -363,7 +359,6 @@ void CreateNS_BSMeshLODTriShape_Create(void)
 }   // namespace ns_CreateNS_BSMeshLODTriShape_Create
 
 // @f4 0x1428bd3f0
-namespace ns_BSMeshLODTriShape_scalar_deleting_dtor {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 
@@ -385,7 +380,6 @@ BSMeshLODTriShape* BSMeshLODTriShape_scalar_deleting_dtor(BSMeshLODTriShape* sel
     }
     return self;
 }
-}   // namespace ns_BSMeshLODTriShape_scalar_deleting_dtor
 
 // @f4 0x1428bd450
 namespace ns_BSMeshLODTriShape_GetRTTI {
@@ -401,7 +395,6 @@ const NiRTTI* BSMeshLODTriShape_GetRTTI(const BSMeshLODTriShape*)
 }   // namespace ns_BSMeshLODTriShape_GetRTTI
 
 // @f4 0x142b4f950
-namespace ns_init_BSMeshLODTriShape_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSMeshLODTriShape_ms_RTTI;
@@ -413,4 +406,3 @@ void init_BSMeshLODTriShape_ms_RTTI()
 {
     NiRTTI_ctor(&BSMeshLODTriShape_ms_RTTI, "BSMeshLODTriShape", &BSTriShape_ms_RTTI);
 }
-}   // namespace ns_init_BSMeshLODTriShape_ms_RTTI

@@ -74,7 +74,6 @@ void hkQsTransformf_copyToTransformNoScale(Src* src, Dst* dst)
 }   // namespace ns_hkQsTransformf_copyToTransformNoScale
 
 // @f4 0x141871230
-namespace ns_hkQsTransformf_setFromTransform_hkTransformf {
 void hkQsTransformf_set4x4ColumnMajor();
 
 void hkQsTransformf_setFromTransform_hkTransformf(void)
@@ -82,10 +81,8 @@ void hkQsTransformf_setFromTransform_hkTransformf(void)
     hkQsTransformf_set4x4ColumnMajor();
     return;
 }
-}   // namespace ns_hkQsTransformf_setFromTransform_hkTransformf
 
 // @f4 0x141871240
-namespace ns_hkQsTransformf_setFromTransform_hkQTransformf {
 // src: PC_PDB_2019 0x141871240
 extern const __m128 g_vectorfConstants_3_m128_f32_0;
 // src: PC_PDB_2019 0x141871240
@@ -97,10 +94,8 @@ void hkQsTransformf_setFromTransform_hkQTransformf(void* dst, const float* src) 
     pDst[0] = second;
     pDst[2] = g_vectorfConstants_3_m128_f32_0;
 }
-}   // namespace ns_hkQsTransformf_setFromTransform_hkQTransformf
 
 // @f4 0x141871260
-namespace ns_hkQsTransformf_copyToTransform {
 void hkQsTransformf_get4x4ColumnMajor();
 
 void hkQsTransformf_copyToTransform(void)
@@ -108,7 +103,6 @@ void hkQsTransformf_copyToTransform(void)
     hkQsTransformf_get4x4ColumnMajor();
     return;
 }
-}   // namespace ns_hkQsTransformf_copyToTransform
 
 // @f4 0x141871340
 namespace ns_hkQsTransformf_set4x4ColumnMajor {
@@ -329,7 +323,6 @@ void hkQsTransformf::fastRenormalizeBatch(hkQsTransformf* poseOut, float weight,
 }   // namespace ns_hkQsTransformf_fastRenormalizeBatch_2
 
 // @f4 0x1418717b0
-namespace ns_hkMatrixDecompositionImpl_float_decompose4x4ColTransform {
 extern void hkMatrixDecompositionImpl_float_decomposeMatrix(uint64_t, uint64_t);
 extern void hkMatrix4f_set4x4ColumnMajor(uint64_t, uint64_t);
 
@@ -341,4 +334,3 @@ void hkMatrixDecompositionImpl_float_decompose4x4ColTransform(uint64_t matrixIn,
   hkMatrixDecompositionImpl_float_decomposeMatrix((uint64_t)(buffer48), (uint64_t)(decompOut));
   return;
 }
-}   // namespace ns_hkMatrixDecompositionImpl_float_decompose4x4ColTransform

@@ -1483,12 +1483,10 @@ extern "C" void AnimationStanceFireLocationData_NiPoint3_dtor(void* self)
 }   // namespace ns_AnimationStanceFireLocationData_NiPoint3_dtor
 
 // @f4 0x1416afed0
-namespace ns_AnimationStanceNodeLocationData_NiPoint3_dtor {
 // Does nothing (an empty override or callback).
 void AnimationStanceNodeLocationData_NiPoint3_dtor()
 {
 }
-}   // namespace ns_AnimationStanceNodeLocationData_NiPoint3_dtor
 
 // @f4 0x1416afee0
 namespace ns_AutoRegisterCreator_dtor_AnimationBoneTransform {
@@ -2336,7 +2334,6 @@ template class AnimationStanceData<AnimationBoneTransform>;
 }   // namespace ns_AnimationStanceData_AnimationBoneTransform_AddNodeLocationData
 
 // @f4 0x1416b0890
-namespace ns_AnimationStanceData_NiPoint3_AddNodeLocationData {
 extern uint32_t BSTArray_Add_AnimationStanceNodeLocationData_NiPoint3(uint64_t, uint64_t, uint64_t);
 extern void AnimationStanceNodeLocationData_NiPoint3_Init(uint64_t, uint64_t);
 
@@ -2350,7 +2347,6 @@ void AnimationStanceData_NiPoint3_AddNodeLocationData(int64_t self,uint64_t auiS
   AnimationStanceNodeLocationData_NiPoint3_Init((uint64_t)(*(int64_t *)(self + 0x10) + 4 + (uint64_t)niPoint * 0x28), (uint64_t)(aTransformDataArray));
   return;
 }
-}   // namespace ns_AnimationStanceData_NiPoint3_AddNodeLocationData
 
 // @f4 0x1416b08e0
 namespace ns_BSTArray_AddUninitialized_AnimationStanceFireLocationData_AnimationBoneTransform {
@@ -4045,7 +4041,6 @@ void atexit_AnimationStanceDataType_NiPoint3() { BSFixedString_dtor(&AnimationSt
 }   // namespace ns_atexit_AnimationStanceDataType_NiPoint3
 
 // @f4 0x142bfc6d0
-namespace ns_atexit_AnimationStanceDataUtils_InitSDM_registerAnimationStanceData_AnimationBoneTransform {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_IAnimationStanceData_vftable;
@@ -4055,7 +4050,6 @@ void atexit_AnimationStanceDataUtils_InitSDM_registerAnimationStanceData_Animati
 {
     registerAnimationStanceData_AnimationBoneTransform = &IBSTCreator_IAnimationStanceData_vftable;
 }
-}   // namespace ns_atexit_AnimationStanceDataUtils_InitSDM_registerAnimationStanceData_AnimationBoneTransform
 
 // @f4 0x142bfc6e0
 namespace ns_atexit_AnimationStanceDataUtils_InitSDM_registerAnimationStanceData_NiPoint3 {

@@ -159,7 +159,6 @@ void NiParticleSDM_Init()
 }   // namespace ns_NiParticleSDM_Init
 
 // @f4 0x141c61ee0
-namespace ns_NiParticleSDM_Shutdown {
 extern bool NiParticleSDM_ms_bInitialized;
 void NiStream_UnregisterLoader(const char* typeName);
 
@@ -225,4 +224,3 @@ void UnregisterParticleTypes()
     NiStream_UnregisterLoader("BSPSysRecycleBoundModifier");
     NiStream_UnregisterLoader("BSPSysInheritVelocityModifier");
 }
-}   // namespace ns_NiParticleSDM_Shutdown

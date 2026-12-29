@@ -728,7 +728,6 @@ namespace Scaleform {
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_ImageFileHandler
 
 // @f4 0x1422fc9e0
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ImageFileHandler {
 extern "C" void Scaleform_ArrayDataBase_Reserve_ImageFileHandler(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -741,4 +740,3 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
     }
     self->size = newSize;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ImageFileHandler

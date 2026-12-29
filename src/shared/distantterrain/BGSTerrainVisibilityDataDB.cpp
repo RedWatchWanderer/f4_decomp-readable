@@ -51,10 +51,8 @@ void BGSTerrainVisibilityDataDB_DBTraits_Destroy(void* apArg1)
 }   // namespace ns_BGSTerrainVisibilityDataDB_DBTraits_Destroy
 
 // @f4 0x1407cbd20
-namespace ns_BGSTerrainVisibilityDataDB_DBTraits_IsReleasable {
 // Returns a fixed byte-sized constant.
 unsigned char BGSTerrainVisibilityDataDB_DBTraits_IsReleasable() { return 1; }
-}   // namespace ns_BGSTerrainVisibilityDataDB_DBTraits_IsReleasable
 
 // @f4 0x1407cbdd0
 namespace ns_BGSTerrainVisibilityDataDB_KillSDM {
@@ -747,7 +745,6 @@ CacheWrapper::TEntry* CacheWrapper::AcquireImpl(
 }   // namespace ns_BSResource_REntryCache_Acquire_lambda_c93c53fb
 
 // @f4 0x1407cc7c0
-namespace ns_BSTIntrusiveRBTree_Iterate_BGSTerrainVisibilityData {
 
 // In-order successor of a node in a tree whose parent pointer carries a tag bit.
 TreeNode* BSTIntrusiveRBTree_Iterate_BGSTerrainVisibilityData(TreeNode* node)
@@ -778,7 +775,6 @@ TreeNode* BSTIntrusiveRBTree_Iterate_BGSTerrainVisibilityData(TreeNode* node)
     }
     return result;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Iterate_BGSTerrainVisibilityData
 
 // @f4 0x1407cc830
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_6c1d3102 {
@@ -914,7 +910,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleTy
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB
 
 // @f4 0x1407cca60
-namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB_2 {
 extern void BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_LeftRight(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_RightLeft(TreeNode** root, TreeNode* node);
 
@@ -970,7 +965,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleTy
     }
     return done;
 }
-}   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB_2
 
 // @f4 0x1407ccba0
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB {
@@ -1045,7 +1039,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
 }   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB
 
 // @f4 0x1407cccf0
-namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB_2 {
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB_2(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_left;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -1114,7 +1107,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
     l->m_parentColor |= (unsigned __int64)(RbNode*)parent2;
     return true;
 }
-}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB_2
 
 // @f4 0x1407cce40
 namespace ns_BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_LeftRight {
@@ -1384,7 +1376,6 @@ Pool* Pool::BSResource_EntryDBBase_ctor_BGSTerrainVisibilityDataDB()
 }   // namespace ns_BSResource_EntryDBBase_ctor_BGSTerrainVisibilityDataDB
 
 // @f4 0x1407cd1b0
-namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BGSTerrainVisibilityData {
 // The callee initializes the object in place; this wrapper forwards it and returns the same object.
 void BSTLocklessQueue_ObjQueueBase_ctor_BGSTerrainVisibilityData(void* self);
 
@@ -1393,7 +1384,6 @@ void* InitAndReturnSelf(void* self) {
     BSTLocklessQueue_ObjQueueBase_ctor_BGSTerrainVisibilityData(self);
     return self;
 }
-}   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BGSTerrainVisibilityData
 
 // @f4 0x1407cd1d0
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BGSTerrainVisibilityData {
@@ -1609,7 +1599,6 @@ Streamer::Streamer()
 }   // namespace ns_BSResource_Streamer_ctor_BGSTerrainVisibilityData
 
 // @f4 0x1407cd580
-namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSTerrainVisibilityDataDB_ArgsType {
 void BSFixedString_ctor_2(void*);
 
 void* BSResource_EntryDBTraits_CArgs_ctor_BGSTerrainVisibilityDataDB_ArgsType(void* apArg1)
@@ -1618,7 +1607,6 @@ void* BSResource_EntryDBTraits_CArgs_ctor_BGSTerrainVisibilityDataDB_ArgsType(vo
     BSFixedString_ctor_2(ptr);
     return apArg1;
 }
-}   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSTerrainVisibilityDataDB_ArgsType
 
 // @f4 0x1407cd5a0
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSTerrainVisibilityDataDB_BGSTerrainVisibilityDataDB {
@@ -1661,7 +1649,6 @@ Self* BSResource_EntryDBTraits_CArgs_ctor_BGSTerrainVisibilityDataDB_BGSTerrainV
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSTerrainVisibilityDataDB_BGSTerrainVisibilityDataDB_2
 
 // @f4 0x1407cd610
-namespace ns_BGSTerrainVisibilityDataDB_NameContext_ctor {
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
 
 void* BGSTerrainVisibilityDataDB_NameContext_ctor(char* apThis, const char* apName)
@@ -1669,7 +1656,6 @@ void* BGSTerrainVisibilityDataDB_NameContext_ctor(char* apThis, const char* apNa
 	*reinterpret_cast<void**>(apThis + 0x108) = BSResource_PrepareName(apThis, 0x104, apName, "vis\\");
 	return apThis;
 }
-}   // namespace ns_BGSTerrainVisibilityDataDB_NameContext_ctor
 
 // @f4 0x1407cd680
 namespace ns_BSTObjectArena_dtor_BGSTerrainVisibilityData {
@@ -2073,7 +2059,6 @@ void* BSResource_EntryDBTraits_CArgs_operator_assign_BGSTerrainVisibilityDataDB(
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_BGSTerrainVisibilityDataDB
 
 // @f4 0x1407cdc10
-namespace ns_BSResource_EntryDB_scalar_deleting_dtor_BGSTerrainVisibilityDataDB {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -2094,7 +2079,6 @@ void* BSResource_EntryDB_scalar_deleting_dtor_BGSTerrainVisibilityDataDB(void* o
     }
     return object;
 }
-}   // namespace ns_BSResource_EntryDB_scalar_deleting_dtor_BGSTerrainVisibilityDataDB
 
 // @f4 0x1407cdc70
 namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BGSTerrainVisibilityDataDB {
@@ -2381,7 +2365,6 @@ void PushPointer(LockFreePointerRing* ring, void* item)
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BGSTerrainVisibilityData
 
 // @f4 0x1407ce0c0
-namespace ns_BSTObjectArena_Begin_BGSTerrainVisibilityData {
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -2409,7 +2392,6 @@ Cursor* BSTObjectArena_Begin_BGSTerrainVisibilityData(Container* container, Curs
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_Begin_BGSTerrainVisibilityData
 
 // @f4 0x1407ce130
 namespace ns_BSResource_EntryDBBase_CallFactoryCreate_BGSTerrainVisibilityDataDB {
@@ -2758,7 +2740,6 @@ HeapObject* BSResource_REntryCache_Create_BGSTerrainVisibilityData(void* owner, 
 }   // namespace ns_BSResource_REntryCache_Create_BGSTerrainVisibilityData
 
 // @f4 0x1407ce6c0
-namespace ns_BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_Demand {
 extern "C" void* BSResource_ID_ctor_char_BSResourceID(void* p0);
 extern "C" void* BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData(void* a0, void* a1, void* a2, void* a3, unsigned char a4, void* a5);
 
@@ -2771,7 +2752,6 @@ void* forward_to_member(void* a0, void* a1, void* a2, unsigned char a3, void* a4
     return BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData(static_cast<char*>(a0) + 0x100, a1,
                  BSResource_ID_ctor_char_BSResourceID(&resolved[0]), a2, a3, a4);
 }
-}   // namespace ns_BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_Demand
 
 // @f4 0x1407ce730
 namespace ns_BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData {
@@ -2944,7 +2924,6 @@ void BSResource_EntryDB_DoMergeLoadsFromTo_BGSTerrainVisibilityDataDB(Object* ap
 }   // namespace ns_BSResource_EntryDB_DoMergeLoadsFromTo_BGSTerrainVisibilityDataDB
 
 // @f4 0x1407ceae0
-namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BGSTerrainVisibilityDataDB {
 void BSResource_EntryBucketQueue_Process_lambda_6c1d3102(void* owner, void* value);
 
 void BSResource_EntryDBBase_FlushReleaseQueue_BGSTerrainVisibilityDataDB(void* owner)
@@ -2952,7 +2931,6 @@ void BSResource_EntryDBBase_FlushReleaseQueue_BGSTerrainVisibilityDataDB(void* o
     void* saved = owner;
     BSResource_EntryBucketQueue_Process_lambda_6c1d3102((char*)owner + 0x2600, &saved);
 }
-}   // namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BGSTerrainVisibilityDataDB
 
 // @f4 0x1407ceb00
 namespace ns_BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_FlushReleases_bool {
@@ -3040,7 +3018,6 @@ bool BSResource_EntryDBBase_GetEntry_BGSTerrainVisibilityDataDB(Owner* owner, vo
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_BGSTerrainVisibilityDataDB
 
 // @f4 0x1407cec80
-namespace ns_BSTSingletonSDM_InitSDM_BGSTerrainVisibilityDataDB {
 struct Singleton;
 struct SingletonSource;
 extern Singleton* BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
@@ -3053,7 +3030,6 @@ void BSTSingletonSDM_InitSDM_BGSTerrainVisibilityDataDB()
     if (!BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB)
         BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB = BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BGSTerrainVisibilityDataDB);
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BGSTerrainVisibilityDataDB
 
 // @f4 0x1407cecb0
 namespace ns_BSTSingletonSDMBase_InitSDM_BGSTerrainVisibilityDataDB {
@@ -3308,10 +3284,8 @@ void* PopPointer(LockFreePointerRing* ring)
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainVisibilityData
 
 // @f4 0x1407cf1a0
-namespace ns_BSResource_REntryCache_NoOpFunctor_BGSTerrainVisibilityData {
 // Empty stub: performs no work and returns to the caller.
 void __stdcall BSResource_REntryCache_NoOpFunctor_BGSTerrainVisibilityData() {}
-}   // namespace ns_BSResource_REntryCache_NoOpFunctor_BGSTerrainVisibilityData
 
 // @f4 0x1407cf1b0
 namespace ns_BSTObjectArena_PageEnd_BGSTerrainVisibilityData {
@@ -3322,12 +3296,10 @@ void* BSTObjectArena_PageEnd_BGSTerrainVisibilityData(void* rcx)
 }   // namespace ns_BSTObjectArena_PageEnd_BGSTerrainVisibilityData
 
 // @f4 0x1407cf1c0
-namespace ns_BSTObjectArena_PageEndT_BGSTerrainVisibilityData {
 void* BSTObjectArena_PageEndT_BGSTerrainVisibilityData(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x400);
 }
-}   // namespace ns_BSTObjectArena_PageEndT_BGSTerrainVisibilityData
 
 // @f4 0x1407cf1d0
 namespace ns_BSResource_EntryQueue_Pop_BGSTerrainVisibilityData {
@@ -4770,13 +4742,11 @@ void BSResource_Streamer_UnscheduleRequest_BGSTerrainVisibilityData(Object* apTh
 }   // namespace ns_BSResource_Streamer_UnscheduleRequest_BGSTerrainVisibilityData
 
 // @f4 0x1407d1010
-namespace ns_BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_UserFlush {
 // Returns the null value.
 int32_t BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_UserFlush()
 {
     return 0;
 }
-}   // namespace ns_BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_UserFlush
 
 // @f4 0x142a67e20
 namespace ns_init_BGSTerrainVisibilityDataDB_ExtensionID {

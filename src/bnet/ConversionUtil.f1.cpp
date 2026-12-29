@@ -3,7 +3,6 @@
 #include <vector>
 
 // @f4 0x14267fdd0
-namespace ns_bnet_ConversionUtil_HexDigest {
 extern char str_0123456789abcdef[8];
 extern char str_89abcdef[8];
 extern uint8_t bnet_ConversionUtil_HexDigest_data;
@@ -31,4 +30,3 @@ bool bnet_ConversionUtil_HexDigest(const void* src, size_t len, void* dst, size_
 
     return true;
 }
-}   // namespace ns_bnet_ConversionUtil_HexDigest

@@ -55,12 +55,10 @@ void Object::BGSPickupPutdownSounds_InitializeDataComponent()
 }   // namespace ns_BGSPickupPutdownSounds_InitializeDataComponent
 
 // @f4 0x140146e50
-namespace ns_BGSPickupPutdownSounds_ClearDataComponent {
 // Does nothing (an empty override or callback).
 void BGSPickupPutdownSounds_ClearDataComponent()
 {
 }
-}   // namespace ns_BGSPickupPutdownSounds_ClearDataComponent
 
 // @f4 0x140146e60
 namespace ns_BGSPickupPutdownSounds_CopyComponent {

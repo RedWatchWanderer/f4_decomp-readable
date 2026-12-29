@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142b0e750
-namespace ns_init_hknpVehicleDriverInputClass {
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpVehicleDriverInputClass[];
 
@@ -12,10 +11,8 @@ void init_hknpVehicleDriverInputClass()
 {
     hkClass_ctor(hknpVehicleDriverInputClass, "hknpVehicleDriverInput", hkReferencedObjectClass_2, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpVehicleDriverInputClass
 
 // @f4 0x142b0e7b0
-namespace ns_init_hknpVehicleDriverInputStatusClass {
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpVehicleDriverInputStatusClass[];
 
@@ -25,4 +22,3 @@ void init_hknpVehicleDriverInputStatusClass()
 {
     hkClass_ctor(hknpVehicleDriverInputStatusClass, "hknpVehicleDriverInputStatus", hkReferencedObjectClass_2, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpVehicleDriverInputStatusClass

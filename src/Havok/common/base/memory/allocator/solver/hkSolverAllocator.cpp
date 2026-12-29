@@ -165,7 +165,6 @@ void hkSolverAllocator::setBuffer(void* vbuffer, int bufferSize)
 }   // namespace ns_hkSolverAllocator_setBuffer
 
 // @f4 0x141e208c0
-namespace ns_hkSolverAllocator_dtor {
 extern "C" void* hkSolverAllocator_vftable;
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* section);
 extern "C" void hkMemoryAllocator_dtor(void* self);
@@ -177,10 +176,8 @@ extern "C" void hkSolverAllocator_dtor(void* self)
     DeleteCriticalSection(p + 0x440);
     hkMemoryAllocator_dtor(self);
 }
-}   // namespace ns_hkSolverAllocator_dtor
 
 // @f4 0x141e20900
-namespace ns_hkSolverAllocator_blockAlloc {
 int hkSolverAllocator_allocate(void* object, uint32_t* size, bool flag);
 
 int hkSolverAllocator_blockAlloc(void* object, uint32_t size)
@@ -192,7 +189,6 @@ int hkSolverAllocator_blockAlloc(void* object, uint32_t size)
     }
     return 0;
 }
-}   // namespace ns_hkSolverAllocator_blockAlloc
 
 // @f4 0x141e20940
 namespace ns_hkSolverAllocator_blockFree {
@@ -215,14 +211,12 @@ void hkSolverAllocator_blockFree(hkSolverAllocator* allocator, void* address, in
 }   // namespace ns_hkSolverAllocator_blockFree
 
 // @f4 0x141e20970
-namespace ns_hkSolverAllocator_bufAlloc {
 void hkSolverAllocator_allocate(void*, void*, int);
 
 void hkSolverAllocator_bufAlloc(void* apArg1, void* apArg2)
 {
     hkSolverAllocator_allocate(apArg1, apArg2, 0);
 }
-}   // namespace ns_hkSolverAllocator_bufAlloc
 
 // @f4 0x141e20980
 namespace ns_hkSolverAllocator_bufFree {
@@ -343,7 +337,6 @@ bool hkSolverAllocator::canAllocSingleBlock(int numBytes)
 }   // namespace ns_hkSolverAllocator_canAllocSingleBlock
 
 // @f4 0x141e20be0
-namespace ns_hkSolverAllocator_getMemoryStatistics {
 void hkSolverAllocator_getMemoryStatistics(int64_t self,int64_t *u)
 {
   *u = *(int64_t *)&((fields::hkSolverAllocator *)self)->m_bufferEnd - *(int64_t *)&((fields::hkSolverAllocator *)self)->m_bufferStart;
@@ -352,7 +345,6 @@ void hkSolverAllocator_getMemoryStatistics(int64_t self,int64_t *u)
   u[2] = *(int64_t *)&((fields::hkSolverAllocator *)self)->m_peakUse;
   return;
 }
-}   // namespace ns_hkSolverAllocator_getMemoryStatistics
 
 // @f4 0x141e20c20
 namespace ns_hkSolverAllocator_resetPeakMemoryStatistics {
@@ -538,12 +530,10 @@ void* hkSolverAllocator_scalar_deleting_dtor(void* apArg1)
 }   // namespace ns_hkSolverAllocator_scalar_deleting_dtor
 
 // @f4 0x141e20ea0
-namespace ns_hkSolverAllocator_getAllocatedSize {
 // Returns the third integer argument.
 int hkSolverAllocator_getAllocatedSize(int a, int b, int c) {
     return c;
 }
-}   // namespace ns_hkSolverAllocator_getAllocatedSize
 
 // @f4 0x141e20eb0
 namespace ns_hkArrayBase_hkSolverAllocator_Element_getCapacity {

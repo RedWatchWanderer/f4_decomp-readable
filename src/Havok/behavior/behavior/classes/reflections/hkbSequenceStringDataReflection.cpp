@@ -42,14 +42,12 @@ void cleanupLoadedObjecthkbSequenceStringData(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbSequenceStringData
 
 // @f4 0x1419ccee0
-namespace ns_getVtablehkbSequenceStringData {
 extern unsigned char hkbSequenceStringData_vftable[];
 
 void* getVtablehkbSequenceStringData()
 {
     return hkbSequenceStringData_vftable;
 }
-}   // namespace ns_getVtablehkbSequenceStringData
 
 // @f4 0x1419ccef0
 namespace ns_hkbSequenceStringData_ctor {
@@ -133,7 +131,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbSequenceStringData_scalar_deleting_dtor
 
 // @f4 0x142ae6710
-namespace ns_init_hkbSequenceStringDataClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -151,7 +148,6 @@ void init_hkbSequenceStringDataClass()
     hkClass_ctor(hkbSequenceStringDataClass, "hkbSequenceStringData", hkReferencedObjectClass_2, 48,
                   0, 0, 0, 0, hkbSequenceStringDataClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbSequenceStringDataClass
 
 // @f4 0x142ae6780
 namespace ns_init_hkbSequenceStringDataTypeInfo {

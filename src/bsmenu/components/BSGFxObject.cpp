@@ -328,7 +328,6 @@ void Object::BSGFxObject_Invoke_uint(void* a, void* b, void* c, uint32_t d)
 }   // namespace ns_BSGFxObject_Invoke_uint
 
 // @f4 0x1420f0aa0
-namespace ns_BSGFxObject_Invoke {
 void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, char*, char*, char*, char*, uint8_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -341,7 +340,6 @@ void BSGFxObject_Invoke(char* self, char* name, char* presult)
     bool value5 = value4 == 0xA;
     Scaleform_GFx_Value_ObjectInterface_Invoke(value3, value2, presult, name, 0, 0, value5);
 }
-}   // namespace ns_BSGFxObject_Invoke
 
 // @f4 0x1420f0ae0
 namespace ns_BSGFxObject_HasMember {
@@ -639,7 +637,6 @@ GFxValue* GetChildElement(GFxValue* parent, GFxValue& child, const char* path)
 }   // namespace ns_BSGFxObject_GetMember
 
 // @f4 0x1420f0e00
-namespace ns_BSGFxObject_GetMemberObjectByPath {
 void BSGFxObject_AcquireFlashObjectByMemberName(void*, void*);
 
 void* BSGFxObject_GetMemberObjectByPath(void* apArg1, void* apArg2)
@@ -647,7 +644,6 @@ void* BSGFxObject_GetMemberObjectByPath(void* apArg1, void* apArg2)
     BSGFxObject_AcquireFlashObjectByMemberName(apArg2, apArg1);
     return apArg2;
 }
-}   // namespace ns_BSGFxObject_GetMemberObjectByPath
 
 // @f4 0x1420f0ea0
 namespace ns_BSGFxObject_GetMemberBool {
@@ -1000,7 +996,6 @@ RecordArray* BSTArray_ctor_BSGFxFunctionBase(RecordArray* self)
 }   // namespace ns_BSTArray_ctor_BSGFxFunctionBase
 
 // @f4 0x1420f16b0
-namespace ns_UsesBSGFXFunctionHandler_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1013,10 +1008,8 @@ void* UsesBSGFXFunctionHandler_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_UsesBSGFXFunctionHandler_ctor
 
 // @f4 0x142b15220
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BSGFxObject {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1029,4 +1022,3 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BSGFxObject

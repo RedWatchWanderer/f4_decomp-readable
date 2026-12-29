@@ -42,14 +42,12 @@ void cleanupLoadedObjecthkxMeshSection(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkxMeshSection
 
 // @f4 0x141a86410
-namespace ns_getVtablehkxMeshSection {
 extern unsigned char hkxMeshSection_vftable[];
 
 void* getVtablehkxMeshSection()
 {
     return hkxMeshSection_vftable;
 }
-}   // namespace ns_getVtablehkxMeshSection
 
 // @f4 0x141a86420
 namespace ns_hkArrayUtil_destruct_hkMeshBoneIndexMapping {

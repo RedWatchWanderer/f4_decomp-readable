@@ -51,51 +51,41 @@ BSNullImplGameSound::BSNullImplGameSound() :
 }   // namespace ns_BSNullImplGameSound_ctor
 
 // @f4 0x141af5270
-namespace ns_BSNullImplGameSound_SyncOpen {
 extern void BSGameSound_OpenResult(void* context, bool flag);
 void BSNullImplGameSound_SyncOpen(void* context)
 {
     BSGameSound_OpenResult(context, true);
 }
-}   // namespace ns_BSNullImplGameSound_SyncOpen
 
 // @f4 0x141af5280
-namespace ns_BSNullImplGameSound_StartAsyncOpen {
 extern void BSGameSound_OpenResult(void* context, bool flag);
 void BSNullImplGameSound_StartAsyncOpen(void* context)
 {
     BSGameSound_OpenResult(context, true);
 }
-}   // namespace ns_BSNullImplGameSound_StartAsyncOpen
 
 // @f4 0x141af5290
-namespace ns_BSNullImplGameSound_TestAsyncOpenReady {
 class BSNullImplGameSound;
 
 bool BSNullImplGameSound_TestAsyncOpenReady(const BSNullImplGameSound*)
 {
     return true;
 }
-}   // namespace ns_BSNullImplGameSound_TestAsyncOpenReady
 
 // @f4 0x141af52a0
-namespace ns_BSNullImplGameSound_FinishAsyncOpen {
 class BSNullImplGameSound;
 
 bool BSNullImplGameSound_FinishAsyncOpen(const BSNullImplGameSound*)
 {
     return true;
 }
-}   // namespace ns_BSNullImplGameSound_FinishAsyncOpen
 
 // @f4 0x141af52b0
-namespace ns_BSNullImplGameSound_HandleExternalOpen {
 extern void BSGameSound_OpenResult(void* context, bool flag);
 void BSNullImplGameSound_HandleExternalOpen(void* context)
 {
     BSGameSound_OpenResult(context, true);
 }
-}   // namespace ns_BSNullImplGameSound_HandleExternalOpen
 
 // @f4 0x141af52c0
 namespace ns_BSNullImplGameSound_Prepare {
@@ -114,16 +104,13 @@ bool SetFourthFlagAndSucceed(Record* record)
 }   // namespace ns_BSNullImplGameSound_Prepare
 
 // @f4 0x141af52d0
-namespace ns_BSNullImplGameSound_UpdateEmitterPosition {
 class BSNullImplGameSound;
 
 void BSNullImplGameSound_UpdateEmitterPosition(BSNullImplGameSound*)
 {
 }
-}   // namespace ns_BSNullImplGameSound_UpdateEmitterPosition
 
 // @f4 0x141af52e0
-namespace ns_BSNullImplGameSound_Update {
 uint64_t BSGameSound_Update();
 
 uint8_t BSNullImplGameSound_Update(uint64_t self)
@@ -142,54 +129,43 @@ uint8_t BSNullImplGameSound_Update(uint64_t self)
     }
     return 1;
 }
-}   // namespace ns_BSNullImplGameSound_Update
 
 // @f4 0x141af5330
-namespace ns_BSNullImplGameSound_Seek {
 class BSNullImplGameSound;
 
 void BSNullImplGameSound_Seek(BSNullImplGameSound*)
 {
 }
-}   // namespace ns_BSNullImplGameSound_Seek
 
 // @f4 0x141af5340
-namespace ns_BSNullImplGameSound_WaitForSyncedSeek {
 class BSNullImplGameSound;
 
 void BSNullImplGameSound_WaitForSyncedSeek(BSNullImplGameSound*)
 {
 }
-}   // namespace ns_BSNullImplGameSound_WaitForSyncedSeek
 
 // @f4 0x141af5350
-namespace ns_BSNullImplGameSound_SeekForClone {
 class BSNullImplGameSound;
 
 void BSNullImplGameSound_SeekForClone(BSNullImplGameSound*)
 {
 }
-}   // namespace ns_BSNullImplGameSound_SeekForClone
 
 // @f4 0x141af5360
-namespace ns_BSNullImplGameSound_IsSeeking {
 class BSNullImplGameSound;
 
 bool BSNullImplGameSound_IsSeeking(const BSNullImplGameSound*)
 {
     return false;
 }
-}   // namespace ns_BSNullImplGameSound_IsSeeking
 
 // @f4 0x141af5370
-namespace ns_BSNullImplGameSound_GetCurrentPlaybackPosition {
 class BSNullImplGameSound;
 
 int BSNullImplGameSound_GetCurrentPlaybackPosition(const BSNullImplGameSound*)
 {
     return 0;
 }
-}   // namespace ns_BSNullImplGameSound_GetCurrentPlaybackPosition
 
 // @f4 0x141af5380
 namespace ns_BSNullImplGameSound_PlayImpl {
@@ -332,63 +308,50 @@ void BSNullImplGameSound_StopSyncedPlaybackImpl(Voice* voice)
 }   // namespace ns_BSNullImplGameSound_StopSyncedPlaybackImpl
 
 // @f4 0x141af5410
-namespace ns_BSNullImplGameSound_SetVolumeImpl {
 class BSNullImplGameSound;
 
 void BSNullImplGameSound_SetVolumeImpl(BSNullImplGameSound*)
 {
 }
-}   // namespace ns_BSNullImplGameSound_SetVolumeImpl
 
 // @f4 0x141af5420
-namespace ns_BSNullImplGameSound_RecalcAttenuationCurveImpl {
 class BSNullImplGameSound;
 
 void BSNullImplGameSound_RecalcAttenuationCurveImpl(BSNullImplGameSound*)
 {
 }
-}   // namespace ns_BSNullImplGameSound_RecalcAttenuationCurveImpl
 
 // @f4 0x141af5430
-namespace ns_BSNullImplGameSound_DoApplyEffectChain {
 class BSNullImplGameSound;
 
 void BSNullImplGameSound_DoApplyEffectChain(BSNullImplGameSound*)
 {
 }
-}   // namespace ns_BSNullImplGameSound_DoApplyEffectChain
 
 // @f4 0x141af5440
-namespace ns_BSNullImplGameSound_DoApplyReverbIndex {
 class BSNullImplGameSound;
 
 void BSNullImplGameSound_DoApplyReverbIndex(BSNullImplGameSound*)
 {
 }
-}   // namespace ns_BSNullImplGameSound_DoApplyReverbIndex
 
 // @f4 0x141af5450
-namespace ns_BSNullImplGameSound_SetEmitterPositionImpl {
 // src: REASONED copies the observed fields in order.
 void CopyDword0ToC8And4ToCCAnd8ToD0(uint32_t* dest, const uint32_t* src) {
     dest[50] = src[0];
     dest[51] = src[1];
     dest[52] = src[2];
 }
-}   // namespace ns_BSNullImplGameSound_SetEmitterPositionImpl
 
 // @f4 0x141af5480
-namespace ns_BSNullImplGameSound_GetEmitterPositionImpl {
 // src: REASONED copies the observed fields in order.
 void CopyDwordC8To0AndCCTo4AndD0To8(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[50];
     dest[1] = src[51];
     dest[2] = src[52];
 }
-}   // namespace ns_BSNullImplGameSound_GetEmitterPositionImpl
 
 // @f4 0x141af54a0
-namespace ns_BSNullImplGameSound_dtor {
 void BSGameSound_dtor();
 
 void BSNullImplGameSound_dtor(void)
@@ -396,10 +359,8 @@ void BSNullImplGameSound_dtor(void)
     BSGameSound_dtor();
     return;
 }
-}   // namespace ns_BSNullImplGameSound_dtor
 
 // @f4 0x141af54b0
-namespace ns_BSNullImplGameSound_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSGameSound_dtor(void*, int);
@@ -419,4 +380,3 @@ void* BSNullImplGameSound_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSNullImplGameSound_scalar_deleting_dtor

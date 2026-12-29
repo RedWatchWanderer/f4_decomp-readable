@@ -352,7 +352,6 @@ void ConditionCheckParams_InitFromForm(UnkQuestContext* self, TESForm* form)
 }   // namespace ns_ConditionCheckParams_InitFromForm
 
 // @f4 0x14072a8d0
-namespace ns_ConditionCheckParams_Clear {
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFields0And8And10And18And20And64And28And38And40And48And50And58And60(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -369,7 +368,6 @@ void InitializeFields0And8And10And18And20And64And28And38And40And48And50And58And6
     *reinterpret_cast<uint64_t*>(fields + 88) = 0;
     *reinterpret_cast<uint32_t*>(fields + 96) = 0;
 }
-}   // namespace ns_ConditionCheckParams_Clear
 
 // @f4 0x14072a910
 namespace ns_ConditionCheckParams_ClearExtraForms {
@@ -1134,7 +1132,6 @@ void EntryList::TESCondition_RemoveConditionItem_int(int32_t index) {
 }   // namespace ns_TESCondition_RemoveConditionItem_int
 
 // @f4 0x14072b170
-namespace ns_TESCondition_ScriptScopeData_ctor {
 extern __declspec(thread) uint64_t Script_pScopeQuest;
 extern __declspec(thread) uint64_t Script_pScopeEvent;
 extern __declspec(thread) uint64_t Script_pScopeActor;
@@ -1160,7 +1157,6 @@ uint64_t TESCondition_ScriptScopeData_ctor(uint64_t self, uint64_t arData)
     *reinterpret_cast<uint64_t*>(self + 0x18) = value961;
     return self;
 }
-}   // namespace ns_TESCondition_ScriptScopeData_ctor
 
 // @f4 0x14072b1f0
 namespace ns_TESCondition_ScriptScopeData_dtor {
@@ -1287,7 +1283,6 @@ bool TESCondition_lambda_b348be30_operator_call(uint32_t* a, Object* b, void* c)
 }   // namespace ns_TESCondition_lambda_b348be30_operator_call
 
 // @f4 0x14072b350
-namespace ns_TESCondition_lambda_22b1477d_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1298,7 +1293,6 @@ bool TESCondition_lambda_22b1477d_operator_call(uint32_t* key, uint64_t* value) 
     }
     return false;
 }
-}   // namespace ns_TESCondition_lambda_22b1477d_operator_call
 
 // @f4 0x14072b3d0
 namespace ns_TESCondition_lambda_21a93c65_operator_call {
@@ -1375,7 +1369,6 @@ bool TESCondition_lambda_9f5a6668_operator_call(void*, void** handle)
 }   // namespace ns_TESCondition_lambda_9f5a6668_operator_call
 
 // @f4 0x14072b570
-namespace ns_TESCondition_lambda_9f5a6668_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -1386,7 +1379,6 @@ bool TESCondition_lambda_9f5a6668_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_TESCondition_lambda_9f5a6668_helper_func_cdecl
 
 // @f4 0x14072b600
 namespace ns_TESCondition_lambda_d8b929e0_operator_call {
@@ -1706,7 +1698,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESCon
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESCondition
 
 // @f4 0x142a63670
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESCondition {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -1714,7 +1705,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESCondition
 
 // @f4 0x142a63680
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESCondition {
@@ -1753,7 +1743,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESCondition()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESCondition
 
 // @f4 0x142a636b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESCondition {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESCondition();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1762,7 +1751,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESCondition()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESCondition);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESCondition
 
 // @f4 0x142a636c0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESCondition {
@@ -1801,7 +1789,6 @@ void init_DEG_15_TESCondition()
 }   // namespace ns_init_DEG_15_TESCondition
 
 // @f4 0x142a63700
-namespace ns_init_DEG_1_TESCondition {
 extern float DEG_TO_RAD_TESCondition;
 extern float DEG_1_TESCondition;
 
@@ -1809,7 +1796,6 @@ void init_DEG_1_TESCondition()
 {
     DEG_1_TESCondition = DEG_TO_RAD_TESCondition;
 }
-}   // namespace ns_init_DEG_1_TESCondition
 
 // @f4 0x142a63720
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESCondition {
@@ -1846,7 +1832,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESCondition()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESCondition
 
 // @f4 0x142a63770
-namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESCondition {
 extern float DEG_15_TESCondition;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESCondition;
 
@@ -1854,7 +1839,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 {
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESCondition = DEG_15_TESCondition;
 }
-}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESCondition
 
 // @f4 0x142a63790
 namespace ns_init_Movement_Constants_fSmallAngleS_TESCondition {
@@ -1895,7 +1879,6 @@ void init_bhkConvert_vBS2HkScaleSC_TESCondition()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESCondition
 
 // @f4 0x142a63800
-namespace ns_init_bhkConvert_vHk2BSScaleSC_TESCondition {
 extern float fHk2BSScaleSC_TESCondition;
 extern float vHk2BSScaleSC_TESCondition;
 extern float vHk2BSScaleSC_m128_f32_1_TESCondition;
@@ -1908,7 +1891,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESCondition()
     vHk2BSScaleSC_m128_f32_1_TESCondition = fHk2BSScaleSC_TESCondition;
     vHk2BSScaleSC_m128_f32_2_TESCondition = fHk2BSScaleSC_TESCondition;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESCondition
 
 // @f4 0x142bbcf30
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESCondition {
@@ -1947,13 +1929,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESCo
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESCondition
 
 // @f4 0x142bbcfb0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESCondition {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESCondition()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESCondition
 
 // @f4 0x142bbcfc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESCondition {

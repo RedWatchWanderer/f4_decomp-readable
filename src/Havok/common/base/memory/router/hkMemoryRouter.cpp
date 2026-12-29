@@ -243,12 +243,10 @@ void* hkMemoryRouter_easyAlloc(Object* apThis, unsigned int auiArg1)
 }   // namespace ns_hkMemoryRouter_easyAlloc
 
 // @f4 0x1414aea30
-namespace ns_hkMemoryRouter_getEasyAllocSize {
 __int64 hkMemoryRouter_getEasyAllocSize(int a, int *p)
 {
     return p[-2];
 }
-}   // namespace ns_hkMemoryRouter_getEasyAllocSize
 
 // @f4 0x1414aea40
 namespace ns_hkMemoryRouter_getEasyAllocStartAddress {
@@ -279,13 +277,11 @@ void hkMemoryRouter::easyFree(hkMemoryAllocator& b, void* p) {
 }   // namespace ns_hkMemoryRouter_easyFree
 
 // @f4 0x1414aea80
-namespace ns_hkThreadLocalData_hkMemoryRouter_ctor {
 uint32_t* hkThreadLocalData_hkMemoryRouter_ctor(uint32_t* index)
 {
     *index = TlsAlloc();
     return index;
 }
-}   // namespace ns_hkThreadLocalData_hkMemoryRouter_ctor
 
 // @f4 0x142adfaf0
 namespace ns_init_hkMemoryRouter_s_memoryRouter {

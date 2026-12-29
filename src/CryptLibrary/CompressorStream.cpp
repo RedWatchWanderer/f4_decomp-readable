@@ -125,7 +125,6 @@ void ResourceBuffer::CryptLibrary_CompressorStream_DeleteData()
 }   // namespace ns_CryptLibrary_CompressorStream_DeleteData
 
 // @f4 0x14264b670
-namespace ns_CryptLibrary_CompressorStream_Reset {
 extern uint64_t (*CryptLibrary_CryptLibrary_sAllocator)(uint32_t);
 extern uint64_t (*CryptLibrary_Hasher_256_dtor_data)(uint64_t);
 
@@ -163,7 +162,6 @@ uint64_t CryptLibrary_CompressorStream_Reset(uint64_t arg1)
     *reinterpret_cast<uint8_t*>(arg1 + 0x39) = static_cast<uint8_t>(0);
     return value1231;
 }
-}   // namespace ns_CryptLibrary_CompressorStream_Reset
 
 // @f4 0x14264b700
 namespace ns_CryptLibrary_CompressorStream_SetDeflateMode {

@@ -354,14 +354,12 @@ void* Umbra_QueryState_getTileArray(Rec* self)
 }   // namespace ns_Umbra_QueryState_getTileArray
 
 // @f4 0x142904af0
-namespace ns_Umbra_QueryState_importRemoteObj {
 struct Object;
 
 Object* Umbra_QueryState_importRemoteObj(Object* self, Object* other)
 {
     return other;
 }
-}   // namespace ns_Umbra_QueryState_importRemoteObj
 
 // @f4 0x142905060
 namespace ns_Umbra_QueryState_mapTome {

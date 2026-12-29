@@ -1072,7 +1072,6 @@ void* INIPrefSettingCollection::INIPrefSettingCollection_scalar_deleting_dtor(un
 }   // namespace ns_INIPrefSettingCollection_scalar_deleting_dtor
 
 // @f4 0x140108d60
-namespace ns_ModelLoader_scalar_deleting_dtor {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
@@ -1090,7 +1089,6 @@ void* ModelLoader_scalar_deleting_dtor(void* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_ModelLoader_scalar_deleting_dtor
 
 // @f4 0x140108dc0
 namespace ns_TES_ParticleObjectCache_scalar_deleting_dtor {

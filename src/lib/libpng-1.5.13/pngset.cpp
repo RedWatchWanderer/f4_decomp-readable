@@ -115,7 +115,6 @@ void png_set_gAMA_fixed(void* apArg1, Object* apArg2, int apArg3, Tag)
 }   // namespace ns_png_set_gAMA_fixed
 
 // @f4 0x142467290
-namespace ns_png_set_oFFs {
 void png_set_oFFs(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
 {
     if (arg1 == 0) {
@@ -130,10 +129,8 @@ void png_set_oFFs(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, ui
     *reinterpret_cast<uint32_t*>(arg2 + 0x80) = static_cast<uint32_t>(arg4);
     return;
 }
-}   // namespace ns_png_set_oFFs
 
 // @f4 0x142467830
-namespace ns_png_set_pHYs {
 void png_set_pHYs(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
 {
     if (arg1 == 0) {
@@ -148,10 +145,8 @@ void png_set_pHYs(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, ui
     *reinterpret_cast<uint32_t*>(arg2 + 0x8c) = static_cast<uint32_t>(arg4);
     return;
 }
-}   // namespace ns_png_set_pHYs
 
 // @f4 0x142467920
-namespace ns_png_set_sBIT {
 // name: libpng: caller is png_handle_sBIT (sBIT strings); valid |= PNG_INFO_sBIT
 
 // src: reasoned name (copies a 5-byte value into a target's fields and sets a flag; null-guarded)
@@ -163,10 +158,8 @@ void png_set_sBIT(void* owner, void* target, const void* value)
         *reinterpret_cast<uint32_t*>(static_cast<char*>(target) + 8) |= 2;
     }
 }
-}   // namespace ns_png_set_sBIT
 
 // @f4 0x142467940
-namespace ns_png_set_sRGB {
 void png_set_sRGB(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     if (arg1 == 0) {
@@ -179,7 +172,6 @@ void png_set_sRGB(uint64_t arg1, uint64_t arg2, uint64_t arg3)
     *reinterpret_cast<uint8_t*>(arg2 + 0x38) = static_cast<uint8_t>(arg3);
     return;
 }
-}   // namespace ns_png_set_sRGB
 
 // @f4 0x142467960
 namespace ns_png_set_sRGB_gAMA_and_cHRM {
@@ -280,7 +272,6 @@ void png_set_tIME(uint8_t* a0, uint8_t* a1, uint8_t* a2, Tag)
 }   // namespace ns_png_set_tIME
 
 // @f4 0x1424684b0
-namespace ns_png_set_rows {
 uint64_t png_free_data(uint64_t, uint64_t, uint32_t, uint32_t);
 
 void png_set_rows(uint64_t arg1, uint64_t arg2, uint64_t arg3)
@@ -300,7 +291,6 @@ void png_set_rows(uint64_t arg1, uint64_t arg2, uint64_t arg3)
         }
     }
 }
-}   // namespace ns_png_set_rows
 
 // @f4 0x142468510
 namespace ns_png_set_compression_buffer_size {
@@ -347,7 +337,6 @@ void png_set_compression_buffer_size(png_struct_def* a_png, unsigned long long a
 }   // namespace ns_png_set_compression_buffer_size
 
 // @f4 0x142468630
-namespace ns_png_set_text {
 extern "C" void png_error(void* self, const char* message);
 extern "C" int  png_set_text_2(void* self, void* a, void* b, uint32_t c);
 
@@ -363,4 +352,3 @@ void png_set_text(Self* self, void* a, void* b, uint32_t c)
         __debugbreak();
     }
 }
-}   // namespace ns_png_set_text

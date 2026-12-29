@@ -42,14 +42,12 @@ bool BSMTAManager_QIsCollecting()
 }   // namespace ns_BSMTAManager_QIsCollecting
 
 // @f4 0x1428605b0
-namespace ns_BSMTAManager_QIsExecuting {
 extern uint32_t BSMTAManager_Mode;
 
 bool BSMTAManager_QIsExecuting()
 {
     return BSMTAManager_Mode == 2;
 }
-}   // namespace ns_BSMTAManager_QIsExecuting
 
 // @f4 0x1428605d0
 namespace ns_BSMTAManager_QIsIdle {
@@ -310,7 +308,6 @@ uint64_t BSMTAManager_DeferRegisterBatchRendererPass(uint64_t apBatchRenderer, u
 }   // namespace ns_BSMTAManager_DeferRegisterBatchRendererPass
 
 // @f4 0x142860c10
-namespace ns_BSMTAManager_DeferRegisterGeometryGroupPass {
 // Forward declarations of game types (private types not in shared headers; Q5 flagged but accepted)
 struct BSBatchRenderer;
 struct BSRenderPass;
@@ -348,7 +345,6 @@ void __fastcall BSMTAManager_DeferRegisterGeometryGroupPass(
 
     BSTArray_Add_RegisterGeometryGroupPassTask(arr, apBatchRenderer, apRenderPass, aGroup, apGeometryGroup, aAddToFront);
 }
-}   // namespace ns_BSMTAManager_DeferRegisterGeometryGroupPass
 
 // @f4 0x142860d70
 namespace ns_BSMTAManager_CalculateBoneMatrices {
@@ -1259,12 +1255,10 @@ void BSMTAManager_RegisterObjectTaskArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSMTAManager_RegisterObjectTask_BSTArrayHeapAllocator_Clear
 
 // @f4 0x142861a60
-namespace ns_BSTArray_DestructItems_CalculateBoneMatricesTask {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_CalculateBoneMatricesTask()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_CalculateBoneMatricesTask
 
 // @f4 0x142861a70
 namespace ns_BSTArray_DestructItems_RegisterBatchRendererPassTask {
@@ -1291,14 +1285,12 @@ void BSTArray_DestructItems_RegisterObjectTask()
 }   // namespace ns_BSTArray_DestructItems_RegisterObjectTask
 
 // @f4 0x142861aa0
-namespace ns_BSMTAManager_CalculateBoneMatricesTask_Execute {
 void BSGraphics_Utility_CalculateBoneMatrices(void*);
 
 void BSMTAManager_CalculateBoneMatricesTask_Execute(void* apArg1)
 {
     BSGraphics_Utility_CalculateBoneMatrices(*(void**)apArg1);
 }
-}   // namespace ns_BSMTAManager_CalculateBoneMatricesTask_Execute
 
 // @f4 0x142861ab0
 namespace ns_BSMTAManager_RegisterBatchRendererPassTask_Execute {
@@ -1563,7 +1555,6 @@ void InitializeMTAFixedString()
 }   // namespace ns_init_BSMTAManager_JobListNameC
 
 // @f4 0x142b4cc40
-namespace ns_init_BSMTAManager_RegisterObjectTasksA {
 extern unsigned char BSMTAManager_RegisterObjectTasksA[];
 extern unsigned char BSMTAManager_RegisterObjectTasksA_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -1577,7 +1568,6 @@ void init_BSMTAManager_RegisterObjectTasksA()
     BSTArrayBase_ctor(BSMTAManager_RegisterObjectTasksA_iSize);
     atexit_atonexit(atexit_BSMTAManager_RegisterObjectTasksA);
 }
-}   // namespace ns_init_BSMTAManager_RegisterObjectTasksA
 
 // @f4 0x142c09e10
 namespace ns_atexit_BSMTAManager_CalculateBoneMatricesTasksA {

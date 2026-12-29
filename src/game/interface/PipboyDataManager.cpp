@@ -4404,7 +4404,6 @@ void BSTScatterTableHeapAllocator_Deallocate_PipboyInventoryData(void*, void* bl
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyInventoryData
 
 // @f4 0x140c09bc0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_PipboyObject {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4420,7 +4419,6 @@ void BSTScatterTableHeapAllocator_Deallocate_uint_PipboyObject(void*, void* bloc
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_PipboyObject
 
 // @f4 0x140c09c00
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_MagicItem_PipboyObject {
@@ -4790,13 +4788,11 @@ void* BSTScatterTableDefaultKVStorage_QKey_BSFixedStringCS_TESObjectREFR(void* o
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSFixedStringCS_TESObjectREFR
 
 // @f4 0x140c0a0c0
-namespace ns_BSTScatterTableEntry_QKey_PipboyInventoryData {
 // Returns the object pointer it is given.
 void* BSTScatterTableEntry_QKey_PipboyInventoryData(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_PipboyInventoryData
 
 // @f4 0x140c0a0d0
 namespace ns_BSTScatterTableEntry_QKey_uint_PipboyObject {
@@ -5578,7 +5574,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboyDataManager()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboyDataManager
 
 // @f4 0x142a8ec40
-namespace ns_init_Movement_Constants_fSmallAngleS_PipboyDataManager {
 extern float DEG_1_PipboyDataManager;
 extern float fSmallAngleS_PipboyDataManager;
 
@@ -5586,7 +5581,6 @@ void init_Movement_Constants_fSmallAngleS_PipboyDataManager()
 {
     fSmallAngleS_PipboyDataManager = DEG_1_PipboyDataManager;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_PipboyDataManager
 
 // @f4 0x142a8ec60
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PipboyDataManager {

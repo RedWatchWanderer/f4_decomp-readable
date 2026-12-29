@@ -253,7 +253,6 @@ bool BSTScatterTableKernel_GetAt_BSXAudio2AudioEffect(TableHeader* table, TableE
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSXAudio2AudioEffect
 
 // @f4 0x141b03940
-namespace ns_BSTScatterTableBase_KillTable_BSCXAPOWrapper {
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -290,7 +289,6 @@ void BSTScatterTableBase_KillTable_BSCXAPOWrapper(PoolOwner* owner, void (*relea
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BSCXAPOWrapper
 
 // @f4 0x141b03a00
 namespace ns_BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect {
@@ -712,7 +710,6 @@ extern "C" void BSCXAPOCache_BSOverdrive_XAPO_16_dtor(void* self)
 }   // namespace ns_BSCXAPOCache_BSOverdrive_XAPO_16_dtor
 
 // @f4 0x141b04220
-namespace ns_BSCXAPOCache_BSStateVariableFilter_XAPO_16_dtor {
 extern "C" void CXAPOBase_dtor(void* self);
 extern "C" void* BSCXAPOWrapper_vftable;
 
@@ -729,7 +726,6 @@ extern "C" void BSCXAPOCache_BSStateVariableFilter_XAPO_16_dtor(void* self)
         --edi;
     } while (edi >= 0);
 }
-}   // namespace ns_BSCXAPOCache_BSStateVariableFilter_XAPO_16_dtor
 
 // @f4 0x141b042b0
 namespace ns_BSTScatterTableBase_dtor_BSCXAPOWrapper {
@@ -1186,7 +1182,6 @@ bool BSTScatterTableBase_GetAtImpl_BSCXAPOWrapper(HashTable* table, const uint32
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSCXAPOWrapper
 
 // @f4 0x141b04810
-namespace ns_BSDelayEffect_XAPO_GetKey {
 void BSAudioEffects_BSDelayEffectParams_GetKeyS();
 
 void BSDelayEffect_XAPO_GetKey(void)
@@ -1194,7 +1189,6 @@ void BSDelayEffect_XAPO_GetKey(void)
     BSAudioEffects_BSDelayEffectParams_GetKeyS();
     return;
 }
-}   // namespace ns_BSDelayEffect_XAPO_GetKey
 
 // @f4 0x141b04820
 namespace ns_BSOverdrive_XAPO_GetKey {
@@ -1230,7 +1224,6 @@ void BSDelayEffect_XAPO_GetName(void)
 }   // namespace ns_BSDelayEffect_XAPO_GetName
 
 // @f4 0x141b04850
-namespace ns_BSOverdrive_XAPO_GetName {
 void BSAudioEffects_BSOverdriveParams_GetNameS();
 
 void BSOverdrive_XAPO_GetName(void)
@@ -1238,7 +1231,6 @@ void BSOverdrive_XAPO_GetName(void)
     BSAudioEffects_BSOverdriveParams_GetNameS();
     return;
 }
-}   // namespace ns_BSOverdrive_XAPO_GetName
 
 // @f4 0x141b04860
 namespace ns_BSStateVariableFilter_XAPO_GetName {
@@ -1838,12 +1830,10 @@ void BSDelayEffect_XAPO_ResetState(Pool* pool)
 }   // namespace ns_BSDelayEffect_XAPO_ResetState
 
 // @f4 0x141b05630
-namespace ns_BSOverdrive_XAPO_ResetState {
 // Does nothing (an empty override or callback).
 void BSOverdrive_XAPO_ResetState()
 {
 }
-}   // namespace ns_BSOverdrive_XAPO_ResetState
 
 // @f4 0x141b05640
 namespace ns_BSStateVariableFilter_XAPO_ResetState {
@@ -2036,7 +2026,6 @@ void init_BSDelayEffect_XAPOCreator()
 }   // namespace ns_init_BSDelayEffect_XAPOCreator
 
 // @f4 0x142aec310
-namespace ns_init_BSDelayEffect_XAPO_RegPropC {
 // src: PC_PDB_2019 0x142aec310 (declaration types; members are read and written at byte offsets)
 
 extern __m128 str_Copyright_c_2013_ZeniMax_Media;
@@ -2096,7 +2085,6 @@ void init_BSDelayEffect_XAPO_RegPropC()
     BSDelayEffect_XAPO_RegPropC_MinOutputBufferCount = 1;
     BSDelayEffect_XAPO_RegPropC_MaxOutputBufferCount = 1;
 }
-}   // namespace ns_init_BSDelayEffect_XAPO_RegPropC
 
 // @f4 0x142aec3f0
 namespace ns_init_BSOverdrive_XAPOCache {
@@ -2270,14 +2258,12 @@ void init_BSStateVariableFilter_XAPO_RegPropC()  // src: PDB 1.10.155
 }   // namespace ns_init_BSStateVariableFilter_XAPO_RegPropC
 
 // @f4 0x142bfd020
-namespace ns_atexit_BSCXAPOFactory {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BSCXAPOFactory_at_8;
 void BSTScatterTableBase_dtor_BSCXAPOWrapper(void *object);
 
 void atexit_BSCXAPOFactory() { BSTScatterTableBase_dtor_BSCXAPOWrapper(&BSCXAPOFactory_at_8); }
-}   // namespace ns_atexit_BSCXAPOFactory
 
 // @f4 0x142bfd030
 namespace ns_atexit_BSDelayEffect_XAPOCache {

@@ -11,7 +11,6 @@
 #include "fields/hclSkinOperator.h"
 
 // @f4 0x141e36a60
-namespace ns_hclSkinOperator_ctor_hclSkinOperatorCpu {
 // src: PC_PDB_2019 0x141e36a60 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t hclOperator_vftable[];
@@ -45,26 +44,21 @@ uint64_t hclSkinOperator_ctor(uint8_t* self)
     *(uint32_t*)(self + 0x60) = 0x1010101;
     return (uint64_t)self;
 }
-}   // namespace ns_hclSkinOperator_ctor_hclSkinOperatorCpu
 
 // @f4 0x141e36c30
-namespace ns_hclSkinOperator_spuElfsSupported {
 class hclSkinOperator;
 
 unsigned int hclSkinOperator_spuElfsSupported(const hclSkinOperator*)
 {
     return 0x1u;
 }
-}   // namespace ns_hclSkinOperator_spuElfsSupported
 
 // @f4 0x141e36c40
-namespace ns_hclSkinOperator_spuSupported {
 unsigned char* hclSkinOperator_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hclSkinOperator_spuSupported
 
 // @f4 0x141e36c50
 namespace ns_hclSkinOperator_getBufferUsage {
@@ -1150,13 +1144,11 @@ extern "C" Cls* hclBuffer_operator_assign(Cls* self, const Cls* other)
 }   // namespace ns_hclBuffer_operator_assign
 
 // @f4 0x141e5f170
-namespace ns_hkArrayBase_hclSkinOperator_BoneInfluence_operator_index {
 // Returns the address of 16-bit entry `index` of the array the object points to.
 int16_t* hkArrayBase_hclSkinOperator_BoneInfluence_operator_index(int16_t** array, int index)
 {
     return *array + index;
 }
-}   // namespace ns_hkArrayBase_hclSkinOperator_BoneInfluence_operator_index
 
 // @f4 0x141e5f180
 namespace ns_hkMatrix4f_add_hclSkinOperatorCpu {

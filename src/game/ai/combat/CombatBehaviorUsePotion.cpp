@@ -388,7 +388,6 @@ void CombatBehaviorUsePotion::Enter()
 }   // namespace ns_CombatBehaviorUsePotion_Enter
 
 // @f4 0x1411d7650
-namespace ns_CombatBehaviorUsePotion_lambda_b646cb83_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
@@ -398,7 +397,6 @@ int CombatBehaviorUsePotion_lambda_b646cb83_operator_call(Target** slot)
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_CombatBehaviorUsePotion_lambda_b646cb83_operator_call
 
 // @f4 0x1411d7680
 namespace ns_CombatBehaviorUsePotion_lambda_47e16576_operator_call {
@@ -625,7 +623,6 @@ bool CombatBehaviorUsePotion_lambda_853ffc55_operator_call(unsigned int* apValue
 }   // namespace ns_CombatBehaviorUsePotion_lambda_853ffc55_operator_call
 
 // @f4 0x1411d7ce0
-namespace ns_CombatBehaviorUsePotion_lambda_76e146c1_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -635,7 +632,6 @@ bool CombatBehaviorUsePotion_lambda_76e146c1_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_CombatBehaviorUsePotion_lambda_76e146c1_operator_call
 
 // @f4 0x1411d7d00
 namespace ns_CombatBehaviorUsePotion_lambda_76e146c1_helper_func_cdecl {
@@ -734,7 +730,6 @@ bool CombatBehaviorUsePotion_lambda_8fb0ef9d_operator_call(void* context, Manage
 }   // namespace ns_CombatBehaviorUsePotion_lambda_8fb0ef9d_operator_call
 
 // @f4 0x1411d7e70
-namespace ns_CombatBehaviorUsePotion_lambda_8fb0ef9d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -751,7 +746,6 @@ bool CombatBehaviorUsePotion_lambda_8fb0ef9d_helper_func_cdecl(ManagedObject* co
     }
     return true;
 }
-}   // namespace ns_CombatBehaviorUsePotion_lambda_8fb0ef9d_helper_func_cdecl
 
 // @f4 0x1411d7ef0
 namespace ns_CombatBehaviorUsePotion_lambda_b2865dc8_operator_call {
@@ -1137,7 +1131,6 @@ void** CombatBehaviorTreeCreateContextNode1_ctor_CombatBehaviorContextUsePotion(
 }   // namespace ns_CombatBehaviorTreeCreateContextNode1_ctor_CombatBehaviorContextUsePotion
 
 // @f4 0x1411d83c0
-namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_ctor {
 // Base constructor of the object.
 void CombatBehaviorTreeNode_ctor(ConstructedObject* object);
 
@@ -1150,7 +1143,6 @@ ConstructedObject* CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUseP
     object->vtable = &CombatBehaviorTreeCreateContextNode_vftable_CombatBehaviorContextUsePotion;
     return object;
 }
-}   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_ctor
 
 // @f4 0x1411d83f0
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorUsePotion_ctor {
@@ -1287,7 +1279,6 @@ CombatBehaviorTreeNode* CombatBehaviorTreeNode::CombatBehaviorTreeCreateContextN
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_scalar_deleting_dtor_CombatBehaviorContextUsePotion
 
 // @f4 0x1411d85c0
-namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUsePotion {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBehaviorTreeNode_dtor(void*, int);
@@ -1307,7 +1298,6 @@ void* CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUsePotion(
     }
     return apArg1;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUsePotion
 
 // @f4 0x1411d8620
 namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUsePotion {
@@ -1646,7 +1636,6 @@ uint8_t* CombatBehaviorContext_CombatBehaviorContextUsePotion_GetClass(OffsetTab
 }   // namespace ns_CombatBehaviorContext_CombatBehaviorContextUsePotion_GetClass
 
 // @f4 0x1411d89e0
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_GetClassType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorUsePotion;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorUsePotion[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -1663,7 +1652,6 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_GetClassType()
     }
     return CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorUsePotion;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_GetClassType
 
 // @f4 0x1411d8ae0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_GetType {
@@ -1714,12 +1702,10 @@ extern "C" void CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorConte
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextUsePotion
 
 // @f4 0x1411d8cb0
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_SaveGame {
 // Does nothing (an empty override or callback).
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_SaveGame()
 {
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_SaveGame
 
 // @f4 0x1411d8cc0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_Update {
@@ -1753,7 +1739,6 @@ bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextUsePotion
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextUsePotion
 
 // @f4 0x1411d8d30
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_Validate {
 class CombatBehaviorUsePotion;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
@@ -1767,7 +1752,6 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_Validate(CombatBeh
 {
     return CombatBehaviorAction_Validate(thread);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_Validate
 
 // @f4 0x142abff40
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorUsePotion {
@@ -1812,7 +1796,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehavio
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorUsePotion
 
 // @f4 0x142abff90
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorUsePotion {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorUsePotion();
 
@@ -1820,7 +1803,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorUsePotion);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorUsePotion
 
 // @f4 0x142abffa0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorUsePotion {
@@ -1854,7 +1836,6 @@ void init_DEG_15_CombatBehaviorUsePotion()
 }   // namespace ns_init_DEG_15_CombatBehaviorUsePotion
 
 // @f4 0x142abffe0
-namespace ns_init_DEG_1_CombatBehaviorUsePotion {
 extern float DEG_TO_RAD_CombatBehaviorUsePotion;
 extern float DEG_1_CombatBehaviorUsePotion;
 
@@ -1862,7 +1843,6 @@ void init_DEG_1_CombatBehaviorUsePotion()
 {
     DEG_1_CombatBehaviorUsePotion = DEG_TO_RAD_CombatBehaviorUsePotion;
 }
-}   // namespace ns_init_DEG_1_CombatBehaviorUsePotion
 
 // @f4 0x142ac0000
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorUsePotion {
@@ -1926,7 +1906,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorUsePotion
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorUsePotion
 
 // @f4 0x142ac0090
-namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatBehaviorUsePotion {
 extern float DEG_15_CombatBehaviorUsePotion;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatBehaviorUsePotion;
 
@@ -1934,7 +1913,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 {
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatBehaviorUsePotion = DEG_15_CombatBehaviorUsePotion;
 }
-}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatBehaviorUsePotion
 
 // @f4 0x142ac00b0
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorUsePotion {
@@ -1974,7 +1952,6 @@ void init_bhkConvert_vBS2HkScaleSC_CombatBehaviorUsePotion()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatBehaviorUsePotion
 
 // @f4 0x142ac0120
-namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorUsePotion {
 extern float fHk2BSScaleSC_CombatBehaviorUsePotion;
 extern float vHk2BSScaleSC_CombatBehaviorUsePotion;
 extern float vHk2BSScaleSC_m128_f32_1_CombatBehaviorUsePotion;
@@ -1986,7 +1963,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorUsePotion()
 	vHk2BSScaleSC_m128_f32_1_CombatBehaviorUsePotion = fHk2BSScaleSC_CombatBehaviorUsePotion;
 	vHk2BSScaleSC_m128_f32_2_CombatBehaviorUsePotion = fHk2BSScaleSC_CombatBehaviorUsePotion;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorUsePotion
 
 // @f4 0x142bed6d0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorUsePotion {
@@ -2046,13 +2022,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorUse
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorUsePotion
 
 // @f4 0x142bed760
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorUsePotion {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorUsePotion()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorUsePotion
 
 // @f4 0x142bed770
 namespace ns_atexit_UsePotionTree {

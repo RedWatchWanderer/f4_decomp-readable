@@ -236,7 +236,6 @@ void JobListManager_ResetDynamicJobLists()
 }   // namespace ns_JobListManager_ResetDynamicJobLists
 
 // @f4 0x140cbe5a0
-namespace ns_JobListManager_AllRenderEndJob {
 void Main_StartOfFrameUpdate(char*);
 void JobListManager_ActorAndCellUpdates(uint32_t);
 void BSThreadStagesManager_WaitOnThreadStage(uint32_t, uint32_t);
@@ -251,7 +250,6 @@ void JobListManager_AllRenderEndJob()
     uint32_t value4 = 6 - 5;
     BSThreadStagesManager_WaitOnThreadStage(value4, 6);
 }
-}   // namespace ns_JobListManager_AllRenderEndJob
 
 // @f4 0x140cbe5d0
 namespace ns_JobListManager_FillDynamicJobList {
@@ -522,7 +520,6 @@ bool JobListManager_lambda_e8fbcecc_operator_call(unsigned int* apValue, void** 
 }   // namespace ns_JobListManager_lambda_e8fbcecc_operator_call
 
 // @f4 0x140cbeb20
-namespace ns_JobListManager_lambda_1d1cdcb2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_ModelDB;
 void BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -532,7 +529,6 @@ bool JobListManager_lambda_1d1cdcb2_operator_call(unsigned int* apValue, void** 
 		BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(BSTSingletonSDMBase_pinstanceS_ModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_JobListManager_lambda_1d1cdcb2_operator_call
 
 // @f4 0x140cbeba0
 namespace ns_JobListManager_lambda_9a0bb38a_operator_call {
@@ -673,7 +669,6 @@ bool JobListManager_lambda_ad7a689b_operator_call(void*, void** handle)
 }   // namespace ns_JobListManager_lambda_ad7a689b_operator_call
 
 // @f4 0x140cbee20
-namespace ns_JobListManager_lambda_ad7a689b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -682,7 +677,6 @@ bool JobListManager_lambda_ad7a689b_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_JobListManager_lambda_ad7a689b_helper_func_cdecl
 
 // @f4 0x140cbee50
 namespace ns_JobListManager_lambda_a231e284_operator_call {

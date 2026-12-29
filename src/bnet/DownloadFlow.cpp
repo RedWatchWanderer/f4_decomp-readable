@@ -184,7 +184,6 @@ DownloadFlow::~DownloadFlow() {
 }   // namespace ns_bnet_DownloadFlow_dtor
 
 // @f4 0x14261c560
-namespace ns_bnet_DownloadFlow_Cancel {
 void bnet_impl_Mutex_lock(uint8_t *);
 void bnet_impl_Mutex_unlock(uint8_t *);
 
@@ -209,7 +208,6 @@ void bnet_DownloadFlow_Cancel(int64_t a1)
     }
     return;
 }
-}   // namespace ns_bnet_DownloadFlow_Cancel
 
 // @f4 0x14261c780
 namespace ns_bnet_DownloadFlow_CompleteWithError {
@@ -326,7 +324,6 @@ void Context::bnet_DownloadFlow_CompleteWithError(void* key, const Source* sourc
 }   // namespace ns_bnet_DownloadFlow_CompleteWithError
 
 // @f4 0x14261c8a0
-namespace ns_bnet_DownloadFlow_CopyFromOverflow {
 uint64_t bnet_DownloadFlow_CopyFromOverflow(int64_t a1,uint8_t *a2,uint64_t a3)
 {
     uint64_t v1;
@@ -349,7 +346,6 @@ uint64_t bnet_DownloadFlow_CopyFromOverflow(int64_t a1,uint8_t *a2,uint64_t a3)
     *(int64_t *)(a1 + 0x101928) = *(int64_t *)(a1 + 0x101928) + _MaxCount;
     return _MaxCount;
 }
-}   // namespace ns_bnet_DownloadFlow_CopyFromOverflow
 
 // @f4 0x14261ca00
 namespace ns_bnet_DownloadFlow_CopyToOverflow {
@@ -390,7 +386,6 @@ errno_t bnet::DownloadFlow::CopyToOverflow(const void* buffer, size_t count)
 }   // namespace ns_bnet_DownloadFlow_CopyToOverflow
 
 // @f4 0x14261cc30
-namespace ns_bnet_DownloadFlow_Decrypt {
 extern "C" uint32_t CryptLibrary_Encryptor_UpdateDecrypt(void* self, void* a, void* b);
 
 extern "C" uint64_t bnet_DownloadFlow_Decrypt(void* self, void* a, void* b)
@@ -399,10 +394,8 @@ extern "C" uint64_t bnet_DownloadFlow_Decrypt(void* self, void* a, void* b)
     uint64_t mask = (result != 0) ? 0x15000000000000ULL : 0ULL;
     return mask;
 }
-}   // namespace ns_bnet_DownloadFlow_Decrypt
 
 // @f4 0x14261cc70
-namespace ns_bnet_DownloadFlow_DetachLastChunkSent {
 uint64_t bnet_impl_Mutex_unlock(uint64_t);
 uint64_t bnet_impl_Mutex_lock(uint64_t);
 
@@ -424,7 +417,6 @@ uint64_t bnet_DownloadFlow_DetachLastChunkSent(uint64_t arg1)
         return callResult671;
     }
 }
-}   // namespace ns_bnet_DownloadFlow_DetachLastChunkSent
 
 // @f4 0x14261ccd0
 namespace ns_bnet_DownloadFlow_DoIsCompleted {
@@ -854,7 +846,6 @@ void bnet_DownloadFlow_OnChunkDestruction(StateObject* object, void* handle)
 }   // namespace ns_bnet_DownloadFlow_OnChunkDestruction
 
 // @f4 0x14261db70
-namespace ns_bnet_DownloadFlow_OnDownloadStatIncremented {
 extern unsigned char str_Download_stat_increment_failed_Server_me[];
 extern unsigned char bnet_Logger_s_minSeverity[];
 extern unsigned char bnet_Logger_s_maxDetail[];
@@ -914,7 +905,6 @@ void bnet_DownloadFlow_OnDownloadStatIncremented(__int64 a0, __int64 a1, __int64
     }
     return;
 }
-}   // namespace ns_bnet_DownloadFlow_OnDownloadStatIncremented
 
 // @f4 0x14261df40
 namespace ns_bnet_DownloadFlow_ResetOverflow {

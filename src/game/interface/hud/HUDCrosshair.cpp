@@ -210,7 +210,6 @@ void* nsFlashCrosshair_QCSCommand()
 }   // namespace ns_nsFlashCrosshair_QCSCommand
 
 // @f4 0x140a24510
-namespace ns_nsFlashCrosshair_QCSDot {
 extern int S25_HUDCrosshair;
 extern unsigned char DotStr[];
 void BSFixedStringCS_ctor_char(void*, const char*);
@@ -227,7 +226,6 @@ void* nsFlashCrosshair_QCSDot()
     }
     return DotStr;
 }
-}   // namespace ns_nsFlashCrosshair_QCSDot
 
 // @f4 0x140a24580
 namespace ns_HUDCrosshair_lambda_bc6ba475_operator_call {
@@ -478,7 +476,6 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDRolloverIsCrime(LazyArgument* arg
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDRolloverIsCrime
 
 // @f4 0x140a24ac0
-namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDRolloverIsCrime {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
@@ -496,7 +493,6 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDRolloverIsCrime(LazyArgumen
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverIsCrime = BSTGlobalEvent_EventSource_BSTValueRequestEvent_HUDRolloverIsCrime_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDRolloverIsCrime, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDRolloverIsCrime
 
 // @f4 0x140a24af0
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_HUDRolloverIsCrime {
@@ -2139,7 +2135,6 @@ void BSTArray_RemoveFast_BSTEventSink_HUDRolloverIsCrime(void* storage, uint32_t
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_HUDRolloverIsCrime
 
 // @f4 0x140a26950
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_HUDRolloverIsCrime {
 void BSTArray_RemoveFast_BSTValueRequestEvent_HUDRolloverIsCrime(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2153,7 +2148,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_HUDRolloverIsCrime(void* storage, 
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_HUDRolloverIsCrime
 
 // @f4 0x140a269b0
 namespace ns_BSTEventSource_HUDRolloverIsCrime_UnregisterSink {
@@ -2356,7 +2350,6 @@ void init_DEG_15_HUDCrosshair()
 }   // namespace ns_init_DEG_15_HUDCrosshair
 
 // @f4 0x142a79700
-namespace ns_init_DEG_1_HUDCrosshair {
 extern float DEG_TO_RAD_HUDCrosshair;
 extern float DEG_1_HUDCrosshair;
 
@@ -2364,7 +2357,6 @@ void init_DEG_1_HUDCrosshair()
 {
     DEG_1_HUDCrosshair = DEG_TO_RAD_HUDCrosshair;
 }
-}   // namespace ns_init_DEG_1_HUDCrosshair
 
 // @f4 0x142a79720
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDCrosshair {
@@ -2453,7 +2445,6 @@ void init_bhkConvert_vHk2BSScaleSC_HUDCrosshair()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDCrosshair
 
 // @f4 0x142bc8670
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCrosshair {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2468,7 +2459,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCrosshair
 
 // @f4 0x142bc86d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCrosshair {
@@ -2538,14 +2528,12 @@ void atexit_nsFlashCrosshair_QCSNone_NoneStr() { BSFixedStringCS_dtor(&NoneStr);
 }   // namespace ns_atexit_nsFlashCrosshair_QCSNone_NoneStr
 
 // @f4 0x142bc8740
-namespace ns_atexit_nsFlashCrosshair_QCSStandard_StandardStr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char StandardStr;
 void BSFixedStringCS_dtor(void *object);
 
 void atexit_nsFlashCrosshair_QCSStandard_StandardStr() { BSFixedStringCS_dtor(&StandardStr); }
-}   // namespace ns_atexit_nsFlashCrosshair_QCSStandard_StandardStr
 
 // @f4 0x142bc8790
 namespace ns_atexit_nsFlashCrosshair_QCSrequestedState_requestedStateStr {

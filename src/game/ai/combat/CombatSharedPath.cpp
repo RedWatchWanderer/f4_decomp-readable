@@ -472,7 +472,6 @@ bool CombatSharedPath_lambda_41e2b80d_operator_call(void* context, ManagedObject
 }   // namespace ns_CombatSharedPath_lambda_41e2b80d_operator_call
 
 // @f4 0x1409b4760
-namespace ns_CombatSharedPath_lambda_41e2b80d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -489,7 +488,6 @@ bool CombatSharedPath_lambda_41e2b80d_helper_func_cdecl(ManagedObject* const& ob
     }
     return true;
 }
-}   // namespace ns_CombatSharedPath_lambda_41e2b80d_helper_func_cdecl
 
 // @f4 0x1409b47d0
 namespace ns_CombatSharedPath_lambda_7592e58a_operator_call {
@@ -716,7 +714,6 @@ void init_DEG_15_CombatSharedPath()
 }   // namespace ns_init_DEG_15_CombatSharedPath
 
 // @f4 0x142a73160
-namespace ns_init_DEG_1_CombatSharedPath {
 extern float DEG_TO_RAD_CombatSharedPath;
 extern float DEG_1_CombatSharedPath;
 
@@ -724,7 +721,6 @@ void init_DEG_1_CombatSharedPath()
 {
     DEG_1_CombatSharedPath = DEG_TO_RAD_CombatSharedPath;
 }
-}   // namespace ns_init_DEG_1_CombatSharedPath
 
 // @f4 0x142a73180
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatSharedPath {
@@ -813,7 +809,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatSharedPath()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatSharedPath
 
 // @f4 0x142bc5d30
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatSharedPath {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -828,7 +823,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatSharedPath
 
 // @f4 0x142bc5d90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatSharedPath {

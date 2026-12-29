@@ -81,7 +81,6 @@ uint64_t BSPSysStripUpdateModifier_LoadBinary(uint64_t self, uint64_t kStream)
 }   // namespace ns_BSPSysStripUpdateModifier_LoadBinary
 
 // @f4 0x141cfd6c0
-namespace ns_BSPSysStripUpdateModifier_LinkObject {
 void NiPSysModifier_LinkObject();
 
 void BSPSysStripUpdateModifier_LinkObject(void)
@@ -89,10 +88,8 @@ void BSPSysStripUpdateModifier_LinkObject(void)
     NiPSysModifier_LinkObject();
     return;
 }
-}   // namespace ns_BSPSysStripUpdateModifier_LinkObject
 
 // @f4 0x141cfd6d0
-namespace ns_BSPSysStripUpdateModifier_RegisterStreamables {
 void NiPSysModifier_RegisterStreamables();
 
 void BSPSysStripUpdateModifier_RegisterStreamables(void)
@@ -100,7 +97,6 @@ void BSPSysStripUpdateModifier_RegisterStreamables(void)
     NiPSysModifier_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSPSysStripUpdateModifier_RegisterStreamables
 
 // @f4 0x141cfd6e0
 namespace ns_BSPSysStripUpdateModifier_SaveBinary {
@@ -286,7 +282,6 @@ CombatInventoryItem* CombatInventoryItem::BSPSysStripUpdateModifier_ctor()
 }   // namespace ns_BSPSysStripUpdateModifier_ctor
 
 // @f4 0x141cfd9a0
-namespace ns_CreateNS_BSPSysStripUpdateModifier_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSPSysStripUpdateModifier_CreateObject();
 
@@ -295,7 +290,6 @@ void CreateNS_BSPSysStripUpdateModifier_Create(void)
     BSPSysStripUpdateModifier_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSPSysStripUpdateModifier_Create
 
 // @f4 0x141cfd9b0
 namespace ns_BSPSysStripUpdateModifier_scalar_deleting_dtor {
@@ -348,7 +342,6 @@ const NiRTTI* BSPSysStripUpdateModifier::GetRTTI() const
 }   // namespace ns_BSPSysStripUpdateModifier_GetRTTI
 
 // @f4 0x142af5980
-namespace ns_init_BSPSysStripUpdateModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSPSysStripUpdateModifier_ms_RTTI;
@@ -360,4 +353,3 @@ void init_BSPSysStripUpdateModifier_ms_RTTI()
 {
     NiRTTI_ctor(&BSPSysStripUpdateModifier_ms_RTTI, "BSPSysStripUpdateModifier", &NiPSysModifier_ms_RTTI);
 }
-}   // namespace ns_init_BSPSysStripUpdateModifier_ms_RTTI

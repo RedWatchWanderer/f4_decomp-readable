@@ -129,7 +129,6 @@ template void hkArrayUtil::destruct<Elem>(Elem* p, int n, hkTrait::TraitBool<0> 
 }   // namespace ns_hkArrayUtil_destruct_hkbAnimationBindingWithTriggers_Trigger
 
 // @f4 0x141878930
-namespace ns_hkDebugOnlyMember_hkStringPtr_ctor {
 void hkStringPtr_ctor(void*);
 
 void* hkDebugOnlyMember_hkStringPtr_ctor(void* apArg1)
@@ -137,7 +136,6 @@ void* hkDebugOnlyMember_hkStringPtr_ctor(void* apArg1)
     hkStringPtr_ctor(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkDebugOnlyMember_hkStringPtr_ctor
 
 // @f4 0x1418789a0
 namespace ns_hkArray_dtor_hkbAnimationBindingWithTriggers {
@@ -237,7 +235,6 @@ hkRefPtr::~hkRefPtr() {
 }   // namespace ns_hkRefPtr_hkaAnimationBinding_dtor_hkbAnimationBindingSet
 
 // @f4 0x141878af0
-namespace ns_hkbAnimationBindingWithTriggers_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -251,7 +248,6 @@ void hkbAnimationBindingWithTriggers_operator_delete(GameObject* object, uint64_
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbAnimationBindingWithTriggers_operator_delete
 
 // @f4 0x141878b50
 namespace ns_hkbAnimationBindingWithTriggers_Trigger_scalar_deleting_dtor {

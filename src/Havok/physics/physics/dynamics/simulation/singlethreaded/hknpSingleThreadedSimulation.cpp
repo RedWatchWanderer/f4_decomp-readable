@@ -294,7 +294,6 @@ void* hknpDeactivationStepInfo_scalar_deleting_dtor(void* object, uint32_t flags
 }   // namespace ns_hknpDeactivationStepInfo_scalar_deleting_dtor
 
 // @f4 0x141776fc0
-namespace ns_hkBlockStream_hknpCollisionCache_clearAndSteal {
 void hkBlockStreamBase_Stream_clear(void*, void*, void*);
 void hkBlockStreamBase_Stream_append(void*, void*, void*);
 
@@ -303,7 +302,6 @@ void hkBlockStream_hknpCollisionCache_clearAndSteal(void* apArg1, void* apArg2, 
     hkBlockStreamBase_Stream_clear(apArg1, apArg2, apArg3);
     hkBlockStreamBase_Stream_append(apArg1, apArg2, apArg3);
 }
-}   // namespace ns_hkBlockStream_hknpCollisionCache_clearAndSteal
 
 // @f4 0x141777020
 namespace ns_hknpWorld_getNumConstraints {

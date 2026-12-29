@@ -60,7 +60,6 @@ Object2* hknpDecoratorShape_ctor_hknpShape(Object2* apArg1, Object* apArg2)
 }   // namespace ns_hknpDecoratorShape_ctor_hknpShape
 
 // @f4 0x141897710
-namespace ns_hknpDecoratorShape_ctor_hkFinishLoadedObjectFlag {
 // Base constructor of the object.
 void hknpShape_ctor(ConstructedObject* object);
 
@@ -73,7 +72,6 @@ ConstructedObject* hknpDecoratorShape_ctor_hkFinishLoadedObjectFlag(ConstructedO
     object->vtable = &hknpDecoratorShape_vftable;
     return object;
 }
-}   // namespace ns_hknpDecoratorShape_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141897740
 namespace ns_hknpDecoratorShape_calcAabb {
@@ -1129,7 +1127,6 @@ void* hknpDecoratorShape_buildSurfaceGeometry(Object* apArg1, void* apArg2)
 }   // namespace ns_hknpDecoratorShape_buildSurfaceGeometry
 
 // @f4 0x141897a20
-namespace ns_hknpDecoratorShape_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1143,7 +1140,6 @@ void hknpDecoratorShape_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpDecoratorShape_operator_delete
 
 // @f4 0x141897a70
 namespace ns_hknpDecoratorShape_scalar_deleting_dtor {

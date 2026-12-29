@@ -6,18 +6,14 @@
 #include <new>
 
 // @f4 0x141dee310
-namespace ns_finishLoadedObjecthkcdFourAabb {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkcdFourAabb() {
 }
-}   // namespace ns_finishLoadedObjecthkcdFourAabb
 
 // @f4 0x141dee320
-namespace ns_cleanupLoadedObjecthkcdFourAabb {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdFourAabb() {
 }
-}   // namespace ns_cleanupLoadedObjecthkcdFourAabb
 
 // @f4 0x141dee330
 namespace ns_hkcdFourAabb_operator_new {
@@ -34,7 +30,6 @@ void * hkcdFourAabb::operator new(unsigned __int64, void * arg1)
 }   // namespace ns_hkcdFourAabb_operator_new
 
 // @f4 0x142b046e0
-namespace ns_init_hkcdFourAabbClass {
 extern unsigned char hkcdFourAabbEnums[];
 extern unsigned char hkcdFourAabbClass_Members[];
 extern unsigned char hkcdFourAabbClass[];
@@ -45,4 +40,3 @@ void init_hkcdFourAabbClass()
 {
     hkClass_ctor(hkcdFourAabbClass, "hkcdFourAabb", 0, 96, 0, 0, hkcdFourAabbEnums, 1, hkcdFourAabbClass_Members, 6, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdFourAabbClass

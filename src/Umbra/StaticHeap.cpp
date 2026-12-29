@@ -7,12 +7,10 @@
 #include <xmmintrin.h>
 
 // @f4 0x14290baa0
-namespace ns_Umbra_StaticHeap_float_Umbra_ClusterPathNode_2000_dtor {
 // Does nothing (an empty override or callback).
 void Umbra_StaticHeap_float_Umbra_ClusterPathNode_2000_dtor()
 {
 }
-}   // namespace ns_Umbra_StaticHeap_float_Umbra_ClusterPathNode_2000_dtor
 
 // @f4 0x14290bcd0
 namespace ns_Umbra_StaticHeap_float_Umbra_ClusterPathNode_2000_decreaseKey {

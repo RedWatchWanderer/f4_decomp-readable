@@ -549,7 +549,6 @@ void* hkTrackerTypeTreeCache_dtor(Object* apArg1)
 }   // namespace ns_hkTrackerTypeTreeCache_dtor
 
 // @f4 0x141abcb80
-namespace ns_hkTrackerTypeTreeCache_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -563,7 +562,6 @@ void hkTrackerTypeTreeCache_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkTrackerTypeTreeCache_operator_delete
 
 // @f4 0x141abcbe0
 namespace ns_hkTrackerTypeTreeCache_scalar_deleting_dtor {
@@ -629,7 +627,6 @@ void* hkTrackerTypeTreeCache_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_hkTrackerTypeTreeCache_scalar_deleting_dtor
 
 // @f4 0x141abcce0
-namespace ns_hkStringMap_hkTrackerTypeTreeNode_hkContainerHeapAllocator_isValid {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
 void* hkStringMap_hkTrackerTypeTreeNode_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
@@ -637,4 +634,3 @@ void* hkStringMap_hkTrackerTypeTreeNode_hkContainerHeapAllocator_isValid(void* a
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_hkStringMap_hkTrackerTypeTreeNode_hkContainerHeapAllocator_isValid

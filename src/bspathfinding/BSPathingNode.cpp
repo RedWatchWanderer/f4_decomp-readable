@@ -570,7 +570,6 @@ bool Source::BSPathingNode_GetActionAtNode(Object** out)
 }   // namespace ns_BSPathingNode_GetActionAtNode
 
 // @f4 0x142b39120
-namespace ns_init_DEG_15_BSPathingNode {
 extern float DEG_1_BSPathingNode;
 extern float real_41700000;
 extern float DEG_15_BSPathingNode;
@@ -579,10 +578,8 @@ void init_DEG_15_BSPathingNode()
 {
 	DEG_15_BSPathingNode = real_41700000 * DEG_1_BSPathingNode;
 }
-}   // namespace ns_init_DEG_15_BSPathingNode
 
 // @f4 0x142b39140
-namespace ns_init_DEG_1_BSPathingNode {
 extern float DEG_TO_RAD_BSPathingNode;
 extern float DEG_1_BSPathingNode;
 
@@ -590,10 +587,8 @@ void init_DEG_1_BSPathingNode()
 {
     DEG_1_BSPathingNode = DEG_TO_RAD_BSPathingNode;
 }
-}   // namespace ns_init_DEG_1_BSPathingNode
 
 // @f4 0x142b39160
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathingNode {
 extern float DEG_15_BSPathingNode;
 extern float fMaxAngleToConsiderForwardC_BSPathingNode;
 
@@ -601,10 +596,8 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathingNode()
 {
     fMaxAngleToConsiderForwardC_BSPathingNode = DEG_15_BSPathingNode;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathingNode
 
 // @f4 0x142b39180
-namespace ns_init_Movement_Constants_fSmallAngleS_BSPathingNode {
 extern float DEG_1_BSPathingNode;
 extern float fSmallAngleS_BSPathingNode;
 
@@ -612,10 +605,8 @@ void init_Movement_Constants_fSmallAngleS_BSPathingNode()
 {
     fSmallAngleS_BSPathingNode = DEG_1_BSPathingNode;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_BSPathingNode
 
 // @f4 0x142b391a0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSPathingNode {
 extern float DEG_1_BSPathingNode;
 extern float fSmallAngleSpeedS_BSPathingNode;
 
@@ -623,4 +614,3 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSPathingNode()
 {
     fSmallAngleSpeedS_BSPathingNode = DEG_1_BSPathingNode;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSPathingNode

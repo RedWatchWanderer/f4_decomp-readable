@@ -675,7 +675,6 @@ hkQsTransformf &hkaPose::accessBoneModelSpace(int boneIdx, PropagateOrNot propag
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1418bd750
-namespace ns_hkaPose_accessSyncedPoseLocalSpace {
 void hkaPose_syncLocalSpace(void*);
 void hkaPose_accessUnsyncedPoseLocalSpace(void*);
 
@@ -684,10 +683,8 @@ void hkaPose_accessSyncedPoseLocalSpace(void* apArg1)
     hkaPose_syncLocalSpace(apArg1);
     hkaPose_accessUnsyncedPoseLocalSpace(apArg1);
 }
-}   // namespace ns_hkaPose_accessSyncedPoseLocalSpace
 
 // @f4 0x1418bd780
-namespace ns_hkaPose_accessSyncedPoseModelSpace {
 void hkaPose_syncModelSpace(void*);
 void hkaPose_accessUnsyncedPoseModelSpace(void*);
 
@@ -696,7 +693,6 @@ void hkaPose_accessSyncedPoseModelSpace(void* apArg1)
     hkaPose_syncModelSpace(apArg1);
     hkaPose_accessUnsyncedPoseModelSpace(apArg1);
 }
-}   // namespace ns_hkaPose_accessSyncedPoseModelSpace
 
 // @f4 0x1418bd7b0
 namespace ns_hkaPose_accessUnsyncedPoseLocalSpace {
@@ -1363,7 +1359,6 @@ template hkResult hkArrayBase<float>::_reserveExactly(hkMemoryAllocator& alloc, 
 }   // namespace ns_hkArrayBase_float_reserveExactly
 
 // @f4 0x1418be1c0
-namespace ns_hkaPose_makeFirstChildrenModelSpace {
 extern void hkaPose_calculateBoneModelSpace(uint64_t, uint32_t);
 
 void hkaPose_makeFirstChildrenModelSpace(int64_t *self,int boneIdx)
@@ -1386,7 +1381,6 @@ void hkaPose_makeFirstChildrenModelSpace(int64_t *self,int boneIdx)
   }
   return;
 }
-}   // namespace ns_hkaPose_makeFirstChildrenModelSpace
 
 // @f4 0x1418be260
 namespace ns_hkArray_float_hkContainerHeapAllocator_reserveExactly {

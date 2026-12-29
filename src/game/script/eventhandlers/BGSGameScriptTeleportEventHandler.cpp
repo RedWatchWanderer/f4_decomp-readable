@@ -650,7 +650,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptTeleportEventHandler(
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptTeleportEventHandler
 
 // @f4 0x142ade9c0
-namespace ns_init_sOnPlayerTeleportEventC {
 class BSFixedString;
 extern BSFixedString sOnPlayerTeleportEventC;
 
@@ -664,7 +663,6 @@ void InitializeOnPlayerTeleportFixedString()
     BSFixedString_ctor_char(&sOnPlayerTeleportEventC, "OnPlayerTeleport");
     atexit_atonexit(atexit_sOnPlayerTeleportEventC);
 }
-}   // namespace ns_init_sOnPlayerTeleportEventC
 
 // @f4 0x142ade9f0
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptTeleportEventHandler {
@@ -714,14 +712,12 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptTeleportE
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptTeleportEventHandler
 
 // @f4 0x142bfba00
-namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptTeleportEventHandler {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sBaseObjectNameC_BGSGameScriptTeleportEventHandler;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptTeleportEventHandler() { BSFixedString_dtor(&sBaseObjectNameC_BGSGameScriptTeleportEventHandler); }
-}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptTeleportEventHandler
 
 // @f4 0x142bfba10
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptTeleportEventHandler {
@@ -754,14 +750,12 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptTeleportEventHandler()
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptTeleportEventHandler
 
 // @f4 0x142bfba40
-namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptTeleportEventHandler {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sStateVarNameC_BGSGameScriptTeleportEventHandler;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptTeleportEventHandler() { BSFixedString_dtor(&sStateVarNameC_BGSGameScriptTeleportEventHandler); }
-}   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptTeleportEventHandler
 
 // @f4 0x142bfba50
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptTeleportEventHandler {

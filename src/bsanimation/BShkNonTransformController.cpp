@@ -70,7 +70,6 @@ void BShkNonTransformController::ConstructionInfo::ParseName()
 }   // namespace ns_BShkNonTransformController_ConstructionInfo_ParseName
 
 // @f4 0x1416e6990
-namespace ns_BShkNonTransformController_ConstructionInfo_SetString {
 bool BSStringUtilities_FindStrippedEnds(const char* text, size_t* start, size_t* end);
 
 // Copies a string into a local buffer, trims it and copies the trimmed text out when it fits.
@@ -102,7 +101,6 @@ bool BShkNonTransformController_ConstructionInfo_SetString(char* dest, const cha
     }
     return result;
 }
-}   // namespace ns_BShkNonTransformController_ConstructionInfo_SetString
 
 // @f4 0x1416e6a60
 namespace ns_BShkNonTransformController_Create_hkStringPtr {
@@ -326,7 +324,6 @@ bool ResourceTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStr
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkNonTransformController
 
 // @f4 0x1416e6ce0
-namespace ns_BSTCreateFactoryManager_Create_BShkNonTransformController {
 class BSFixedString;
 class FactoryManager;
 
@@ -342,7 +339,6 @@ void* CreateByName(const BSFixedString& name)
         result = creator->Create();
     return result;
 }
-}   // namespace ns_BSTCreateFactoryManager_Create_BShkNonTransformController
 
 // @f4 0x1416e6d30
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkNonTransformController_2 {

@@ -9185,10 +9185,8 @@ void* std_Callable_base_lambda_8ecb0e8b_0_Get_Workshop(void* self) { return self
 }   // namespace ns_std_Callable_base_lambda_8ecb0e8b_0_Get_Workshop
 
 // @f4 0x14024f7b0
-namespace ns_std_Callable_base_lambda_8ecb0e8b_0_Get_Workshop_2 {
 // Returns the object itself.
 void* std_Callable_base_lambda_8ecb0e8b_0_Get_Workshop_2(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_8ecb0e8b_0_Get_Workshop_2
 
 // @f4 0x14024f7c0
 namespace ns_std_Callable_base_lambda_929d9fe2_0_Get_Workshop {
@@ -9281,10 +9279,8 @@ void* std_Callable_base_lambda_f84b8c60_0_Get_Workshop(void* self) { return self
 }   // namespace ns_std_Callable_base_lambda_f84b8c60_0_Get_Workshop
 
 // @f4 0x14024f8b0
-namespace ns_std_Callable_base_lambda_f84b8c60_0_Get_Workshop_2 {
 // Returns the object itself.
 void* std_Callable_base_lambda_f84b8c60_0_Get_Workshop_2(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_f84b8c60_0_Get_Workshop_2
 
 // @f4 0x14024f8c0
 namespace ns_std_Func_impl_Get_lambda_054c0f92 {
@@ -13267,7 +13263,6 @@ void std_allocator_deallocate_lambda_0fbe6c20(void* apArg1, void* apArg2)
 }   // namespace ns_std_allocator_deallocate_lambda_0fbe6c20
 
 // @f4 0x140253170
-namespace ns_std_allocator_deallocate_lambda_1e2e2f32 {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -13281,7 +13276,6 @@ void std_allocator_deallocate_lambda_1e2e2f32(void* apArg1, void* apArg2)
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg2, 0);
 }
-}   // namespace ns_std_allocator_deallocate_lambda_1e2e2f32
 
 // @f4 0x1402531b0
 namespace ns_std_allocator_deallocate_lambda_8ecb0e8b {
@@ -13942,7 +13936,6 @@ void hknpFlippedShapeCastQueryCollector_hasHit(Object* apArg1)
 }   // namespace ns_hknpFlippedShapeCastQueryCollector_hasHit
 
 // @f4 0x140254430
-namespace ns_hknpShapeQueryInterface_setEOT {
 // src: PC_PDB_2019 0x140254430
 // The helper has no name in the development build's symbols; it takes the
 // component-wise minimum of two four-float vectors in place.
@@ -13951,7 +13944,6 @@ extern "C" void hknpShapeQueryInterface_setEOT(const __m128* a, __m128* b)
 {
     *b = _mm_min_ps(*b, *a);
 }
-}   // namespace ns_hknpShapeQueryInterface_setEOT
 
 // @f4 0x140254440
 namespace ns_hknpConvexPolytopeShape_init {
@@ -14773,7 +14765,6 @@ void init_Workshop_EditItemRot()
 }   // namespace ns_init_Workshop_EditItemRot
 
 // @f4 0x1429b96f0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Workshop {
 extern unsigned char EmptyIdentifierSC_Workshop[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -14781,7 +14772,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Workshop()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Workshop, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Workshop
 
 // @f4 0x1429b9700
 namespace ns_init_PowerUtils_GeneratesPower {
@@ -15006,7 +14996,6 @@ void init_PowerUtils_PowerSparks()
 }   // namespace ns_init_PowerUtils_PowerSparks
 
 // @f4 0x1429b9a40
-namespace ns_init_PowerUtils_RadiatesPower {
 extern unsigned char PowerUtils_RadiatesPower[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -15017,7 +15006,6 @@ void init_PowerUtils_RadiatesPower()
     BGSDefaultObject_ctor(PowerUtils_RadiatesPower, "RadiatesPower", 4, "Keyword to signify this object radiates power to objects in the vicinity.");
     atexit_atonexit(atexit_PowerUtils_RadiatesPower);
 }
-}   // namespace ns_init_PowerUtils_RadiatesPower
 
 // @f4 0x1429b9a80
 namespace ns_init_Workshop_RecalculateResourcesA {
@@ -15255,7 +15243,6 @@ void init_WorkshopAcousticSpace_DO()
 }   // namespace ns_init_WorkshopAcousticSpace_DO
 
 // @f4 0x1429b9d50
-namespace ns_init_Workshop_WorkshopAllowFreeBuild_DO {
 extern unsigned char Workshop_WorkshopAllowFreeBuild_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -15266,7 +15253,6 @@ void init_Workshop_WorkshopAllowFreeBuild_DO()
     BGSDefaultObject_ctor(Workshop_WorkshopAllowFreeBuild_DO, "WorkshopAllowFreeBuild_DO", 4, "Keyword to indicate that the Workshop where this keyword is found allows for free building.");
     atexit_atonexit(atexit_Workshop_WorkshopAllowFreeBuild_DO);
 }
-}   // namespace ns_init_Workshop_WorkshopAllowFreeBuild_DO
 
 // @f4 0x1429b9d90
 namespace ns_init_WorkshopAlwaysShowIcon {
@@ -15479,7 +15465,6 @@ void init_Workshop_WorkshopLocationLinkKeyword()
 }   // namespace ns_init_Workshop_WorkshopLocationLinkKeyword
 
 // @f4 0x1429ba150
-namespace ns_init_Workshop_WorkshopLocationShareResourcesKeyword {
 extern unsigned char Workshop_WorkshopLocationShareResourcesKeyword[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -15490,7 +15475,6 @@ void init_Workshop_WorkshopLocationShareResourcesKeyword()
     BGSDefaultObject_ctor(Workshop_WorkshopLocationShareResourcesKeyword, "WorkshopLocationShareResourcesKeyword", 4, "Keyword to link a location to another one so that their workshop containers share resources.");
     atexit_atonexit(atexit_Workshop_WorkshopLocationShareResourcesKeyword);
 }
-}   // namespace ns_init_Workshop_WorkshopLocationShareResourcesKeyword
 
 // @f4 0x1429ba190
 namespace ns_init_Workshop_WorkshopMenuRootFormList {
@@ -15703,7 +15687,6 @@ void init_Workshop_WorkshopPenetrationMaterialTypes()
 }   // namespace ns_init_Workshop_WorkshopPenetrationMaterialTypes
 
 // @f4 0x1429ba550
-namespace ns_init_Workshop_WorkshopPlacementWaterAllowedAV {
 extern unsigned char Workshop_WorkshopPlacementWaterAllowedAV[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -15714,7 +15697,6 @@ void init_Workshop_WorkshopPlacementWaterAllowedAV()
     BGSDefaultObject_ctor(Workshop_WorkshopPlacementWaterAllowedAV, "WorkshopPlacementWaterAllowedAV", 0x62, "Actor Value to indicate a workshop item may be placed in water. Absence of this or WorkshopPlacementWaterOnly means it may not be placed in water.");
     atexit_atonexit(atexit_Workshop_WorkshopPlacementWaterAllowedAV);
 }
-}   // namespace ns_init_Workshop_WorkshopPlacementWaterAllowedAV
 
 // @f4 0x1429ba590
 namespace ns_init_Workshop_WorkshopPlacementWaterOnlyAV {
@@ -15960,7 +15942,6 @@ void init_Workshop_WorkshopResourceVendorClothingAVObject()
 }   // namespace ns_init_Workshop_WorkshopResourceVendorClothingAVObject
 
 // @f4 0x1429ba990
-namespace ns_init_Workshop_WorkshopResourceVendorGeneralAVObject {
 extern unsigned char Workshop_WorkshopResourceVendorGeneralAVObject[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -15971,7 +15952,6 @@ void init_Workshop_WorkshopResourceVendorGeneralAVObject()
     BGSDefaultObject_ctor(Workshop_WorkshopResourceVendorGeneralAVObject, "WorkshopResourceVendorGeneralAVObject", 0x62, "Actor Value used for a general vendor in Workshop.");
     atexit_atonexit(atexit_Workshop_WorkshopResourceVendorGeneralAVObject);
 }
-}   // namespace ns_init_Workshop_WorkshopResourceVendorGeneralAVObject
 
 // @f4 0x1429ba9d0
 namespace ns_init_Workshop_WorkshopResourceVendorWeaponsAVObject {

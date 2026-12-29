@@ -83,23 +83,19 @@ hclObjectSpaceSkinPNTBOperator* hclObjectSpaceSkinPNTBOperator_ctor(hclObjectSpa
 }   // namespace ns_hclObjectSpaceSkinPNTBOperator_ctor_hclObjectSpaceSkinPNTBOperatorCpu
 
 // @f4 0x141e9e4b0
-namespace ns_hclObjectSpaceSkinPNTBOperator_spuElfsSupported {
 class hclObjectSpaceSkinPNTBOperator;
 
 unsigned int hclObjectSpaceSkinPNTBOperator_spuElfsSupported(const hclObjectSpaceSkinPNTBOperator*)
 {
     return 1u;
 }
-}   // namespace ns_hclObjectSpaceSkinPNTBOperator_spuElfsSupported
 
 // @f4 0x141e9e4c0
-namespace ns_hclObjectSpaceSkinPNTBOperator_spuSupported {
 unsigned char* hclObjectSpaceSkinPNTBOperator_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hclObjectSpaceSkinPNTBOperator_spuSupported
 
 // @f4 0x141e9e4d0
 namespace ns_hclObjectSpaceSkinPNTBOperator_getBufferUsage {

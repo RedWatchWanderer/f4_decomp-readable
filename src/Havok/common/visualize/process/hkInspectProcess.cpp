@@ -35,7 +35,6 @@ int64_t hkInspectProcess_create(uint64_t contexts)
 }   // namespace ns_hkInspectProcess_create
 
 // @f4 0x141a8db10
-namespace ns_hkInspectProcess_registerProcess {
 extern int hkInspectProcess_m_tag;
 extern void* hkSingleton_hkProcessFactory_s_instance;
 int hkProcessFactory_registerProcess(void*, const char*, void (*)());
@@ -45,7 +44,6 @@ void hkInspectProcess_registerProcess()
 {
     hkInspectProcess_m_tag = hkProcessFactory_registerProcess(hkSingleton_hkProcessFactory_s_instance, "ObjectInspection", hkInspectProcess_create);
 }
-}   // namespace ns_hkInspectProcess_registerProcess
 
 // @f4 0x141a8db40
 namespace ns_hkInspectProcess_getConsumableCommands {
@@ -685,7 +683,6 @@ void hkInspectProcess_operator_new(unsigned long long value)
 }   // namespace ns_hkInspectProcess_operator_new
 
 // @f4 0x141a8e990
-namespace ns_hkInspectProcess_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -699,7 +696,6 @@ void hkInspectProcess_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkInspectProcess_operator_delete
 
 // @f4 0x141a8ea00
 namespace ns_hkInspectProcess_vector_deleting_dtor {
@@ -976,7 +972,6 @@ int hkIArchive_read32u(hkIArchive* archive)
 }   // namespace ns_hkIArchive_read32u
 
 // @f4 0x141a8ec90
-namespace ns_hkIArchive_read64u {
 void hkIArchive_readArrayGeneric(void* self, void** out, uint32_t count, uint32_t flags);
 
 void* hkIArchive_read64u(void* self)
@@ -985,4 +980,3 @@ void* hkIArchive_read64u(void* self)
     hkIArchive_readArrayGeneric(self, &result, 8, 1);
     return result;
 }
-}   // namespace ns_hkIArchive_read64u

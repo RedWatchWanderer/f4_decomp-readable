@@ -432,7 +432,6 @@ void Scaleform_GFx_InteractiveObject_AddToPlayList(Thing* self)
 }   // namespace ns_Scaleform_GFx_InteractiveObject_AddToPlayList
 
 // @f4 0x1422040f0
-namespace ns_Scaleform_GFx_InteractiveObject_ClearMarkToRemoveFromOptimizedPlayListFlag {
 // src: REASONED 0x1422040f0
 //
 // The function sits in the interactive-object unit and only clears one bit of a
@@ -444,7 +443,6 @@ void Scaleform_GFx_InteractiveObject_ClearMarkToRemoveFromOptimizedPlayListFlag(
 	unsigned int* pFlags = (unsigned int*)((char*)apObject + 0xb8);
 	*pFlags &= ~0x400000u;
 }
-}   // namespace ns_Scaleform_GFx_InteractiveObject_ClearMarkToRemoveFromOptimizedPlayListFlag
 
 // @f4 0x142204100
 namespace ns_Scaleform_GFx_InteractiveObject_CloneInternalData {
@@ -1615,7 +1613,6 @@ void Scaleform_GFx_InteractiveObject_MoveNameHandle(Object3* apArg1, Object* apA
 }   // namespace ns_Scaleform_GFx_InteractiveObject_MoveNameHandle
 
 // @f4 0x1422049c0
-namespace ns_Scaleform_GFx_InteractiveObject_OnEventLoad {
 void Scaleform_GFx_DisplayObject_OnEventLoad();
 
 void Scaleform_GFx_InteractiveObject_OnEventLoad(void)
@@ -1623,10 +1620,8 @@ void Scaleform_GFx_InteractiveObject_OnEventLoad(void)
     Scaleform_GFx_DisplayObject_OnEventLoad();
     return;
 }
-}   // namespace ns_Scaleform_GFx_InteractiveObject_OnEventLoad
 
 // @f4 0x1422049d0
-namespace ns_Scaleform_GFx_InteractiveObject_OnEventUnload {
 extern void Scaleform_GFx_MovieImpl_ResetFocusForChar(uint64_t, uint64_t);
 extern void Scaleform_GFx_MovieImpl_StopDragCharacter(uint64_t, uint64_t);
 extern void Scaleform_GFx_DisplayObject_OnEventUnload(uint64_t);
@@ -1646,7 +1641,6 @@ void Scaleform_GFx_InteractiveObject_OnEventUnload(int64_t self)
   Scaleform_GFx_DisplayObject_OnEventUnload((uint64_t)(self));
   return;
 }
-}   // namespace ns_Scaleform_GFx_InteractiveObject_OnEventUnload
 
 // @f4 0x142204a20
 namespace ns_Scaleform_GFx_InteractiveObject_OnFocus {
@@ -1700,7 +1694,6 @@ void Scaleform_GFx_InteractiveObject_OnFocus(Object* apArg1, int apArg2, void* a
 }   // namespace ns_Scaleform_GFx_InteractiveObject_OnFocus
 
 // @f4 0x142204a80
-namespace ns_Scaleform_GFx_InteractiveObject_OnUnloading {
 void Scaleform_GFx_DisplayObjectBase_OnUnloading();
 
 void Scaleform_GFx_InteractiveObject_OnUnloading(void)
@@ -1708,7 +1701,6 @@ void Scaleform_GFx_InteractiveObject_OnUnloading(void)
     Scaleform_GFx_DisplayObjectBase_OnUnloading();
     return;
 }
-}   // namespace ns_Scaleform_GFx_InteractiveObject_OnUnloading
 
 // @f4 0x142204a90
 namespace ns_Scaleform_GFx_InteractiveObject_RemoveDisplayObject {
@@ -1809,7 +1801,6 @@ void Scaleform_GFx_InteractiveObject_RemoveFromOptimizedPlayList(IObj_x* self)
 }   // namespace ns_Scaleform_GFx_InteractiveObject_RemoveFromOptimizedPlayList
 
 // @f4 0x142204b80
-namespace ns_Scaleform_GFx_InteractiveObject_RemoveFromPlayList {
 // src: PC_PDB_2019 0x142204b80 (declaration types; members are read and written at byte offsets)
 
 void Scaleform_GFx_InteractiveObject_RemoveFromPlayList(uint8_t* self)
@@ -1890,7 +1881,6 @@ void Scaleform_GFx_InteractiveObject_RemoveFromPlayList(uint8_t* self)
         return;
     }
 }
-}   // namespace ns_Scaleform_GFx_InteractiveObject_RemoveFromPlayList
 
 // @f4 0x142204c80
 namespace ns_Scaleform_GFx_InteractiveObject_SetEnabledFlag {

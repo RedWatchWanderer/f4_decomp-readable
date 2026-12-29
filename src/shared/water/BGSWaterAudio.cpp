@@ -1081,7 +1081,6 @@ void SmallArray::BSTSmallArray_NiPoint3_9_dtor()
 }   // namespace ns_BSTSmallArray_NiPoint3_9_dtor
 
 // @f4 0x1407d54b0
-namespace ns_SoundIDReleaseFunc_operator_call_BGSWaterAudio {
 void BSSoundHandle_Stop(void*, void*);
 void BSSoundHandle_Release(void*, unsigned char);
 
@@ -1091,7 +1090,6 @@ int SoundIDReleaseFunc_operator_call_BGSWaterAudio(void* apArg1, void* apArg2)
     BSSoundHandle_Release(apArg2, 1);
     return 1;
 }
-}   // namespace ns_SoundIDReleaseFunc_operator_call_BGSWaterAudio
 
 // @f4 0x1407d54e0
 namespace ns_SoundIDReleaseFunc_operator_call_NiNode {
@@ -1536,7 +1534,6 @@ void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllo
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_108_Deallocate
 
 // @f4 0x1407d59e0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiNode_BSSoundHandle {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1552,7 +1549,6 @@ void BSTScatterTableHeapAllocator_Deallocate_NiNode_BSSoundHandle(void*, void* b
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiNode_BSSoundHandle
 
 // @f4 0x1407d5a50
 namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_DestructItems {
@@ -1815,7 +1811,6 @@ void* Cls::BSTSmallArrayHeapAllocator_108_QBuffer()
 }   // namespace ns_BSTSmallArrayHeapAllocator_108_QBuffer
 
 // @f4 0x1407d5dd0
-namespace ns_BSTSingletonSDMBase_QInstancePtr_BGSWaterAudio {
 // src: reasoned name
 
 extern unsigned char BSTSingletonSDMBase_pinstanceS_BGSWaterAudio[];
@@ -1824,7 +1819,6 @@ void* BSTSingletonSDMBase_QInstancePtr_BGSWaterAudio()
 {
     return BSTSingletonSDMBase_pinstanceS_BGSWaterAudio;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_BGSWaterAudio
 
 // @f4 0x1407d5de0
 namespace ns_BSTScatterTableDefaultKVStorage_QKey_NiNode {
@@ -2080,7 +2074,6 @@ void BSTHashMapBase_Remove_NiNode_BSSoundHandle(UnkOwner* owner, uint64_t* key)
 }   // namespace ns_BSTHashMapBase_Remove_NiNode_BSSoundHandle
 
 // @f4 0x1407d6090
-namespace ns_BSTScatterTableKernel_Remove_NiNode_BSSoundHandle {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
@@ -2092,7 +2085,6 @@ bool BSTScatterTableKernel_Remove_NiNode_BSSoundHandle(ScatterTable64* table, Sc
     RemovedEntry removed;
     return BSTScatterTableKernel_ConditionalRemoveAt_NiNode_BSSoundHandle(table, entries, count, key, &removed);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_NiNode_BSSoundHandle
 
 // @f4 0x1407d60b0
 namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_RemoveAt {
@@ -2302,7 +2294,6 @@ bool BSTScatterTableKernel_SetAt_NiNode_BSTArray_BSSoundHandle_BSTScatterTableHe
 }   // namespace ns_BSTScatterTableKernel_SetAt_NiNode_BSTArray_BSSoundHandle_BSTScatterTableHeapAllocator
 
 // @f4 0x1407d6480
-namespace ns_BSTScatterTableBase_SetAtImpl_NiNode_BSTArray_BSSoundHandle_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_NiNode_BSTArray_BSSoundHandle_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_NiNode_BSSoundHandle(HashMap* map);
@@ -2316,7 +2307,6 @@ void BSTScatterTableBase_SetAtImpl_NiNode_BSTArray_BSSoundHandle_BSTScatterTable
     while (!BSTScatterTableKernel_SetAt_NiNode_BSTArray_BSSoundHandle_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_NiNode_BSSoundHandle(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_NiNode_BSTArray_BSSoundHandle_BSTScatterTableHeapAllocator
 
 // @f4 0x142a67ed0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWaterAudio {
@@ -2349,14 +2339,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSWaterAudio
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSWaterAudio
 
 // @f4 0x142a67f00
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWaterAudio {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWaterAudio;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWaterAudio(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWaterAudio);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWaterAudio
 
 // @f4 0x142a67f10
 namespace ns_init_AudioRegistrationLock {
@@ -2397,14 +2385,12 @@ void init_LastPosition()
 }   // namespace ns_init_LastPosition
 
 // @f4 0x142a67f70
-namespace ns_init_PlacedWaterEmittersA {
 extern uint8_t atexit_PlacedWaterEmittersA;
 void* atexit_atonexit(void*);
 
 void* init_PlacedWaterEmittersA(void) {
     return atexit_atonexit(&atexit_PlacedWaterEmittersA);
 }
-}   // namespace ns_init_PlacedWaterEmittersA
 
 // @f4 0x142a67f80
 namespace ns_init_SoundNodeNameC {
@@ -2500,7 +2486,6 @@ void InitINISetting_uWaterAudioAmbientAttenuation_Audio()
 }   // namespace ns_init_uiWaterAudioAmbientAttenuation
 
 // @f4 0x142a68110
-namespace ns_init_uiWaterAudioAxisSamplePoints {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -2521,7 +2506,6 @@ void InitINISetting_uWaterAudioAxisSamplePoints_Audio()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_uiWaterAudioAxisSamplePoints);
 }
-}   // namespace ns_init_uiWaterAudioAxisSamplePoints
 
 // @f4 0x142a68170
 namespace ns_init_uiWaterAudioSamplePointsToUse {
@@ -2566,13 +2550,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWa
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWaterAudio
 
 // @f4 0x142bbf300
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSWaterAudio {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSWaterAudio()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSWaterAudio
 
 // @f4 0x142bbf310
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWaterAudio {
@@ -2604,7 +2586,6 @@ void atexit_SoundNodeNameC() { BSFixedString_dtor(&SoundNodeNameC); }
 }   // namespace ns_atexit_SoundNodeNameC
 
 // @f4 0x142bbf340
-namespace ns_atexit_WaterPointsA {
 extern uint32_t WaterPointsA;
 extern uint64_t WaterPointsA_ExtendedBuffer_Core_Buffer_InternalA_0;
 extern uint32_t WaterPointsA_iSize;
@@ -2623,7 +2604,6 @@ void atexit_WaterPointsA()
     }
     BSTArrayBase_dtor(&WaterPointsA_iSize);
 }
-}   // namespace ns_atexit_WaterPointsA
 
 // @f4 0x142bbf3a0
 namespace ns_atexit_fWaterAudioFadeInSeconds {

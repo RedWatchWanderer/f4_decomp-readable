@@ -105,7 +105,6 @@ void NiUVData::LoadBinary(NiStream& kStream) {
 }   // namespace ns_NiUVData_LoadBinary
 
 // @f4 0x141c47280
-namespace ns_NiUVData_LinkObject {
 void NiObject_LinkObject();
 
 void NiUVData_LinkObject(void)
@@ -113,10 +112,8 @@ void NiUVData_LinkObject(void)
     NiObject_LinkObject();
     return;
 }
-}   // namespace ns_NiUVData_LinkObject
 
 // @f4 0x141c47290
-namespace ns_NiUVData_RegisterStreamables {
 void NiObject_RegisterStreamables();
 
 void NiUVData_RegisterStreamables(void)
@@ -124,7 +121,6 @@ void NiUVData_RegisterStreamables(void)
     NiObject_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiUVData_RegisterStreamables
 
 // @f4 0x141c472a0
 namespace ns_NiUVData_SaveBinary {
@@ -815,7 +811,6 @@ void NiUVData_GuaranteeKeysAtStartAndEnd(ObservedLayout1* typed1, float fStartTi
 }   // namespace ns_NiUVData_GuaranteeKeysAtStartAndEnd
 
 // @f4 0x141c47c00
-namespace ns_CreateNS_NiUVData_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiUVData_CreateObject();
 
@@ -824,10 +819,8 @@ void CreateNS_NiUVData_Create(void)
     NiUVData_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiUVData_Create
 
 // @f4 0x141c47c10
-namespace ns_NiUVData_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -847,7 +840,6 @@ void* NiUVData_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiUVData_scalar_deleting_dtor
 
 // @f4 0x141c47c70
 namespace ns_NiUVData_GetRTTI {
@@ -867,7 +859,6 @@ const NiRTTI* NiUVData::GetRTTI() const
 }   // namespace ns_NiUVData_GetRTTI
 
 // @f4 0x142af1d30
-namespace ns_init_NiUVData_ms_RTTI {
 extern unsigned char NiObject_ms_RTTI[];  // NiObject::ms_RTTI  // src: PDB 1.10.155
 extern const char str_NiUVData[];     // "NiUVData"
 extern unsigned char NiUVData_ms_RTTI[];  // NiUVData::ms_RTTI  // src: PDB 1.10.155
@@ -881,4 +872,3 @@ void init_NiUVData_ms_RTTI()
 {
     NiRTTI_ctor(NiUVData_ms_RTTI, str_NiUVData, NiObject_ms_RTTI);
 }
-}   // namespace ns_init_NiUVData_ms_RTTI

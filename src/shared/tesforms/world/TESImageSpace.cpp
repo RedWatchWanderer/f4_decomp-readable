@@ -497,7 +497,6 @@ ConcreteFormFactory<TESImageSpace, 92>* ConcreteObjectFormFactory_TESImageSpace_
 #pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
 
 // @f4 0x140399f40
-namespace ns_TESImageSpace_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -518,7 +517,6 @@ void* TESImageSpace_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_TESImageSpace_scalar_deleting_dtor
 
 // @f4 0x140399fa0
 namespace ns_ConcreteFormFactory_TESImageSpace_92_Create {
@@ -541,7 +539,6 @@ void ConcreteFormFactory_TESImageSpace_92_Create()
 }   // namespace ns_ConcreteFormFactory_TESImageSpace_92_Create
 
 // @f4 0x140399ff0
-namespace ns_ConcreteFormFactory_TESImageSpace_92_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -550,7 +547,6 @@ ENUM_FORM_ID GetTESImageSpaceFactoryFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x5c);
 }
-}   // namespace ns_ConcreteFormFactory_TESImageSpace_92_GetFormID
 
 // @f4 0x14039a000
 namespace ns_ConcreteFormFactory_TESImageSpace_92_GetFormName {
@@ -589,7 +585,6 @@ void* ConcreteObjectFormFactory_TESImageSpace_92_59_6_GetObjectName(UnkObject* s
 }   // namespace ns_ConcreteObjectFormFactory_TESImageSpace_92_59_6_GetObjectName
 
 // @f4 0x14039a030
-namespace ns_ConcreteObjectFormFactory_TESImageSpace_92_59_6_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -598,7 +593,6 @@ OBJECT_TYPE GetTESImageSpaceFactoryObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x3b);
 }
-}   // namespace ns_ConcreteObjectFormFactory_TESImageSpace_92_59_6_GetObjectType
 
 // @f4 0x1429cb350
 namespace ns_init_sImageSpaceFactory {

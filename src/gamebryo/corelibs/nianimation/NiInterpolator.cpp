@@ -7,7 +7,6 @@
 #include "shared/PoolState.h"
 
 // @f4 0x141c2bcc0
-namespace ns_NiInterpolator_CopyMembers {
 void NiObject_CopyMembers();
 
 void NiInterpolator_CopyMembers(void)
@@ -15,10 +14,8 @@ void NiInterpolator_CopyMembers(void)
     NiObject_CopyMembers();
     return;
 }
-}   // namespace ns_NiInterpolator_CopyMembers
 
 // @f4 0x141c2bcd0
-namespace ns_NiInterpolator_LoadBinary {
 void NiObject_LoadBinary();
 
 void NiInterpolator_LoadBinary(void)
@@ -26,10 +23,8 @@ void NiInterpolator_LoadBinary(void)
     NiObject_LoadBinary();
     return;
 }
-}   // namespace ns_NiInterpolator_LoadBinary
 
 // @f4 0x141c2bce0
-namespace ns_NiInterpolator_LinkObject {
 void NiObject_LinkObject();
 
 void NiInterpolator_LinkObject(void)
@@ -37,10 +32,8 @@ void NiInterpolator_LinkObject(void)
     NiObject_LinkObject();
     return;
 }
-}   // namespace ns_NiInterpolator_LinkObject
 
 // @f4 0x141c2bcf0
-namespace ns_NiInterpolator_RegisterStreamables {
 void NiObject_RegisterStreamables();
 
 void NiInterpolator_RegisterStreamables(void)
@@ -48,10 +41,8 @@ void NiInterpolator_RegisterStreamables(void)
     NiObject_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiInterpolator_RegisterStreamables
 
 // @f4 0x141c2bd00
-namespace ns_NiInterpolator_SaveBinary {
 void NiObject_SaveBinary();
 
 void NiInterpolator_SaveBinary(void)
@@ -59,10 +50,8 @@ void NiInterpolator_SaveBinary(void)
     NiObject_SaveBinary();
     return;
 }
-}   // namespace ns_NiInterpolator_SaveBinary
 
 // @f4 0x141c2bd10
-namespace ns_NiInterpolator_IsEqual {
 void NiObject_IsEqual();
 
 void NiInterpolator_IsEqual(void)
@@ -70,7 +59,6 @@ void NiInterpolator_IsEqual(void)
     NiObject_IsEqual();
     return;
 }
-}   // namespace ns_NiInterpolator_IsEqual
 
 // @f4 0x141c2bd20
 namespace ns_NiInterpolator_dtor {
@@ -84,142 +72,114 @@ void NiInterpolator_dtor(Obj* self) { self->m_vt = &NiRefObject_vftable; _Interl
 }   // namespace ns_NiInterpolator_dtor
 
 // @f4 0x141c2bd40
-namespace ns_NiInterpolator_Update_bool {
 class NiBlendInterpolator;
 
 bool NiInterpolator_Update_bool(const NiBlendInterpolator*)
 {
     return false;
 }
-}   // namespace ns_NiInterpolator_Update_bool
 
 // @f4 0x141c2bd50
-namespace ns_NiInterpolator_Update {
 class NiBlendInterpolator;
 
 bool NiInterpolator_Update(const NiBlendInterpolator*)
 {
     return false;
 }
-}   // namespace ns_NiInterpolator_Update
 
 // @f4 0x141c2bd60
-namespace ns_NiInterpolator_Update_NiQuaternion {
 class NiBlendInterpolator;
 
 bool NiInterpolator_Update_NiQuaternion(const NiBlendInterpolator*)
 {
     return false;
 }
-}   // namespace ns_NiInterpolator_Update_NiQuaternion
 
 // @f4 0x141c2bd70
-namespace ns_NiInterpolator_Update_NiPoint3 {
 class NiBlendInterpolator;
 
 bool NiInterpolator_Update_NiPoint3(const NiBlendInterpolator*)
 {
     return false;
 }
-}   // namespace ns_NiInterpolator_Update_NiPoint3
 
 // @f4 0x141c2bd80
-namespace ns_NiInterpolator_Update_NiColorA {
 class NiBlendInterpolator;
 
 bool NiInterpolator_Update_NiColorA(const NiBlendInterpolator*)
 {
     return false;
 }
-}   // namespace ns_NiInterpolator_Update_NiColorA
 
 // @f4 0x141c2bd90
-namespace ns_NiInterpolator_Update_NiQuatTransform {
 class NiBlendInterpolator;
 
 bool NiInterpolator_Update_NiQuatTransform(const NiBlendInterpolator*)
 {
     return false;
 }
-}   // namespace ns_NiInterpolator_Update_NiQuatTransform
 
 // @f4 0x141c2bda0
-namespace ns_NiInterpolator_IsBoolValueSupported {
 class NiFloatInterpolator;
 
 bool NiInterpolator_IsBoolValueSupported(const NiFloatInterpolator*)
 {
     return false;
 }
-}   // namespace ns_NiInterpolator_IsBoolValueSupported
 
 // @f4 0x141c2bdb0
-namespace ns_NiInterpolator_IsFloatValueSupported {
 class NiColorInterpolator;
 
 bool NiInterpolator_IsFloatValueSupported(const NiColorInterpolator*)
 {
     return false;
 }
-}   // namespace ns_NiInterpolator_IsFloatValueSupported
 
 // @f4 0x141c2bdc0
-namespace ns_NiInterpolator_IsQuaternionValueSupported {
 class NiFloatInterpolator;
 
 bool NiInterpolator_IsQuaternionValueSupported(const NiFloatInterpolator*)
 {
     return false;
 }
-}   // namespace ns_NiInterpolator_IsQuaternionValueSupported
 
 // @f4 0x141c2bdd0
-namespace ns_NiInterpolator_IsPoint3ValueSupported {
 class NiFloatInterpolator;
 
 bool NiInterpolator_IsPoint3ValueSupported(const NiFloatInterpolator*)
 {
     return false;
 }
-}   // namespace ns_NiInterpolator_IsPoint3ValueSupported
 
 // @f4 0x141c2bde0
-namespace ns_NiInterpolator_IsColorAValueSupported {
 class NiFloatInterpolator;
 
 bool NiInterpolator_IsColorAValueSupported(const NiFloatInterpolator*)
 {
     return false;
 }
-}   // namespace ns_NiInterpolator_IsColorAValueSupported
 
 // @f4 0x141c2bdf0
-namespace ns_NiInterpolator_IsTransformValueSupported {
 class NiFloatInterpolator;
 
 bool NiInterpolator_IsTransformValueSupported(const NiFloatInterpolator*)
 {
     return false;
 }
-}   // namespace ns_NiInterpolator_IsTransformValueSupported
 
 // @f4 0x141c2be00
-namespace ns_NiInterpolator_Collapse {
 class NiPathInterpolator;
 
 void NiInterpolator_Collapse(NiPathInterpolator*)
 {
 }
-}   // namespace ns_NiInterpolator_Collapse
 
 // @f4 0x141c2be70
-namespace ns_NiInterpolator_GuaranteeTimeRange {
 class NiInterpolator;
 
 void NiInterpolator_GuaranteeTimeRange(NiInterpolator*)
 {
 }
-}   // namespace ns_NiInterpolator_GuaranteeTimeRange
 
 // @f4 0x141c2be80
 namespace ns_NiInterpolator_GetSequenceInterpolator {
@@ -338,34 +298,28 @@ NiInterpolator* NiInterpolator::GetSequenceInterpolator(float start, float end)
 }   // namespace ns_NiInterpolator_GetSequenceInterpolator
 
 // @f4 0x141c2beb0
-namespace ns_NiInterpolator_ResolveDependencies {
 class NiFloatInterpolator;
 
 bool NiInterpolator_ResolveDependencies(const NiFloatInterpolator*)
 {
     return true;
 }
-}   // namespace ns_NiInterpolator_ResolveDependencies
 
 // @f4 0x141c2bec0
-namespace ns_NiInterpolator_SetUpDependencies {
 class NiFloatInterpolator;
 
 bool NiInterpolator_SetUpDependencies(const NiFloatInterpolator*)
 {
     return true;
 }
-}   // namespace ns_NiInterpolator_SetUpDependencies
 
 // @f4 0x141c2bed0
-namespace ns_NiInterpolator_AlwaysUpdate {
 class NiFloatInterpolator;
 
 bool NiInterpolator_AlwaysUpdate(const NiFloatInterpolator*)
 {
     return false;
 }
-}   // namespace ns_NiInterpolator_AlwaysUpdate
 
 // @f4 0x141c2bee0
 namespace ns_NiInterpolator_ctor {
@@ -440,7 +394,6 @@ const NiRTTI* NiInterpolator::GetRTTI() const
 }   // namespace ns_NiInterpolator_GetRTTI
 
 // @f4 0x142af10b0
-namespace ns_init_NiInterpolator_INVALID_QUATERNION {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -454,10 +407,8 @@ void init_NiInterpolator_INVALID_QUATERNION()
     float value = real_ff7fffff;
     NiQuaternion_ctor(NiInterpolator_INVALID_QUATERNION, value, value, value, value);
 }
-}   // namespace ns_init_NiInterpolator_INVALID_QUATERNION
 
 // @f4 0x142af10e0
-namespace ns_init_NiInterpolator_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiInterpolator_ms_RTTI;
@@ -469,4 +420,3 @@ void init_NiInterpolator_ms_RTTI()
 {
     NiRTTI_ctor(&NiInterpolator_ms_RTTI, "NiInterpolator", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_NiInterpolator_ms_RTTI

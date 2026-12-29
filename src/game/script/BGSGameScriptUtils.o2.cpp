@@ -633,7 +633,6 @@ void* BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArgu
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_14
 
 // @f4 0x14136ffc0
-namespace ns_BSTThreadScrapSTLAllocator_allocate_RefStoryEventArgConverter_FormStoryEventArgConverter {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -655,7 +654,6 @@ void* BSTThreadScrapSTLAllocator_allocate_RefStoryEventArgConverter_FormStoryEve
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     return ScrapHeap_Allocate(heap, bytes, 8);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_RefStoryEventArgConverter_FormStoryEventArgConverter
 
 // @f4 0x141370010
 namespace ns_BSTThreadScrapSTLAllocator_allocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_15 {
@@ -1404,7 +1402,6 @@ void BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArg
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_19
 
 // @f4 0x1413709e0
-namespace ns_BSTThreadScrapSTLAllocator_deallocate_UIntStoryEventArgConverter_EmptyStoryEventArgConverter {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1425,7 +1422,6 @@ void BSTThreadScrapSTLAllocator_deallocate_UIntStoryEventArgConverter_EmptyStory
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     ScrapHeap_Deallocate(heap, block);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_UIntStoryEventArgConverter_EmptyStoryEventArgConverter
 
 // @f4 0x142ad4960
 namespace ns_init_GameScript_ConverterLock {
@@ -1883,7 +1879,6 @@ void init_GameScript_sOnStoryIncreaseLevelEventNameC()
 }   // namespace ns_init_GameScript_sOnStoryIncreaseLevelEventNameC
 
 // @f4 0x142ad4e90
-namespace ns_init_GameScript_sOnStoryIntimidateNPCEventNameC {
 class BSFixedString;
 extern BSFixedString sOnStoryIntimidateNPCEventNameC;
 
@@ -1896,7 +1891,6 @@ void init_GameScript_sOnStoryIntimidateNPCEventNameC()
     BSFixedString_ctor_char(&sOnStoryIntimidateNPCEventNameC, "OnStoryIntimidateNPC");
     atexit_atonexit(atexit_GameScript_sOnStoryIntimidateNPCEventNameC);
 }
-}   // namespace ns_init_GameScript_sOnStoryIntimidateNPCEventNameC
 
 // @f4 0x142ad4ec0
 namespace ns_init_GameScript_sOnStoryIronSightsEventNameC {

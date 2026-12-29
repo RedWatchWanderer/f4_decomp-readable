@@ -581,7 +581,6 @@ CharClass* hkIsDigit(CharClass* self, uint32_t ch)
 }   // namespace ns_hkIsDigit
 
 // @f4 0x141a60f10
-namespace ns_hkBsdSocket_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -595,7 +594,6 @@ void hkBsdSocket_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkBsdSocket_operator_delete
 
 // @f4 0x141a60f60
 namespace ns_hkBsdSocket_scalar_deleting_dtor {

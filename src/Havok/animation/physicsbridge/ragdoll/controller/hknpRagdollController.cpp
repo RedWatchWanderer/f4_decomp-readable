@@ -688,7 +688,6 @@ void hknpRagdollController::calcDesiredPoseWorldSpace(hkArrayBase<hkQsTransformf
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141a750b0
-namespace ns_hknpRagdollController_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -702,7 +701,6 @@ void hknpRagdollController_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpRagdollController_operator_delete
 
 // @f4 0x141a75100
 namespace ns_hknpRagdollController_scalar_deleting_dtor {

@@ -658,7 +658,6 @@ extern "C" bool nsMultiActivateMenu_CanShowMenu()
 }   // namespace ns_nsMultiActivateMenu_CanShowMenu
 
 // @f4 0x140b7bd00
-namespace ns_MultiActivateMenu_lambda_23f757a2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -668,7 +667,6 @@ bool MultiActivateMenu_lambda_23f757a2_operator_call(unsigned int* apValue, void
 		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_MultiActivateMenu_lambda_23f757a2_operator_call
 
 // @f4 0x140b7bd80
 namespace ns_MultiActivateMenu_lambda_27d1fb0e_operator_call {
@@ -3047,7 +3045,6 @@ extern "C" void** BSTArray_end_MultiActivateMenu_2(Cls* self, void** result)
 }   // namespace ns_BSTArray_end_MultiActivateMenu_2
 
 // @f4 0x140b7e590
-namespace ns_BSTArray_end_IMultiActivateUser {
 extern "C" uint64_t* BSTArray_end_IMultiActivateUser(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -3061,7 +3058,6 @@ extern "C" uint64_t* BSTArray_end_IMultiActivateUser(SourceStruct* self, uint64_
 
     return dest;
 }
-}   // namespace ns_BSTArray_end_IMultiActivateUser
 
 // @f4 0x142a86750
 namespace ns_init_DEG_15_MultiActivateMenu {
@@ -3098,7 +3094,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MultiActivateMenu()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MultiActivateMenu
 
 // @f4 0x142a867a0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_MultiActivateMenu {
 extern float fHk2BSScaleSC_MultiActivateMenu;
 extern float fBS2HkScaleSC_MultiActivateMenu;
 
@@ -3107,7 +3102,6 @@ void init_bhkConvert_fBS2HkScaleSC_MultiActivateMenu()
 {
     fBS2HkScaleSC_MultiActivateMenu = 1.0f / fHk2BSScaleSC_MultiActivateMenu;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MultiActivateMenu
 
 // @f4 0x142a867c0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MultiActivateMenu {
@@ -3143,7 +3137,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_MultiActivateMenu()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MultiActivateMenu
 
 // @f4 0x142a86820
-namespace ns_init_g_MultiActivateMenuFactory {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 extern "C" void* UI_ctor(void* p);
@@ -3159,7 +3152,6 @@ void init_g_MultiActivateMenuFactory()
     }
     UI_RegisterMenu(p, "MultiActivateMenu", TMenuFactory_MultiActivateMenu_g_pMultiActivateMenuNameA_CreateMenu, 0);
 }
-}   // namespace ns_init_g_MultiActivateMenuFactory
 
 // @f4 0x142a86860
 namespace ns_init_bhkConvert_vBS2HkScaleSC_MultiActivateMenu {

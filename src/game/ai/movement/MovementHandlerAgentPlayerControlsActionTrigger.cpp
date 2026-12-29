@@ -262,14 +262,12 @@ void MovementHandlerAgentPlayerControlsActionTrigger_Deactivate(MovementHandlerA
 }   // namespace ns_MovementHandlerAgentPlayerControlsActionTrigger_Deactivate
 
 // @f4 0x140f38ee0
-namespace ns_MovementHandlerAgentPlayerControlsActionTrigger_UpdateSmallDelta {
 class MovementHandlerAgentPlayerControlsActionTrigger;
 
 // src: RTTI (slot 2 of MovementHandlerAgentPlayerControlsActionTrigger's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void MovementHandlerAgentPlayerControlsActionTrigger_UpdateSmallDelta(MovementHandlerAgentPlayerControlsActionTrigger* object)
 {
 }
-}   // namespace ns_MovementHandlerAgentPlayerControlsActionTrigger_UpdateSmallDelta
 
 // @f4 0x140f38ef0
 namespace ns_MovementHandlerAgentPlayerControlsActionTrigger_UpdateLargeDelta {
@@ -984,7 +982,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandle
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentPlayerControlsAction
 
 // @f4 0x142aaecc0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgentPlayerControlsAction {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgentPlayerControlsAction();
 
@@ -992,7 +989,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgentPl
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgentPlayerControlsAction);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgentPlayerControlsAction
 
 // @f4 0x142aaecd0
 namespace ns_init_DEG_15_MovementHandlerAgentPlayerControlsAction {
@@ -1075,7 +1071,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentPlayerControl
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentPlayerControlsAction
 
 // @f4 0x142aaeec0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_MovementHandlerAgentPlayerControlsAction {
 extern float fBS2HkScaleSC_MovementHandlerAgentPlayerControlsAction;
 extern float vBS2HkScaleSC_MovementHandlerAgentPlayerControlsAction;
 extern float vBS2HkScaleSC_m128_f32_1_MovementHandlerAgentPlayerControlsAction;
@@ -1087,7 +1082,6 @@ void init_bhkConvert_vBS2HkScaleSC_MovementHandlerAgentPlayerControlsAction()
 	vBS2HkScaleSC_m128_f32_1_MovementHandlerAgentPlayerControlsAction = fBS2HkScaleSC_MovementHandlerAgentPlayerControlsAction;
 	vBS2HkScaleSC_m128_f32_2_MovementHandlerAgentPlayerControlsAction = fBS2HkScaleSC_MovementHandlerAgentPlayerControlsAction;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_MovementHandlerAgentPlayerControlsAction
 
 // @f4 0x142aaeef0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_MovementHandlerAgentPlayerControlsAction {

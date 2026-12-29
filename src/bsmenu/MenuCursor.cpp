@@ -313,7 +313,6 @@ Arg4* MenuCursor_GetCursorConstraints(Object* apThis, Arg1* apArg1, Arg2* apArg2
 }   // namespace ns_MenuCursor_GetCursorConstraints
 
 // @f4 0x142113d40
-namespace ns_MenuCursor_SetCursorConstraints {
 uint64_t MenuCursor_SetCursorPos(float, uint32_t, uint32_t);
 
 uint64_t MenuCursor_SetCursorConstraints(uint64_t self, float afLeftPct, float afRightPct, float afTopPct, float afBottomPct)
@@ -326,7 +325,6 @@ uint64_t MenuCursor_SetCursorConstraints(uint64_t self, float afLeftPct, float a
     *reinterpret_cast<float*>(self + 0x48) = afBottomPct;
     return MenuCursor_SetCursorPos(afBottomPct, value2, value1);
 }
-}   // namespace ns_MenuCursor_SetCursorConstraints
 
 // @f4 0x142113d70
 namespace ns_MenuCursor_SetCursorConstraintsRaw {

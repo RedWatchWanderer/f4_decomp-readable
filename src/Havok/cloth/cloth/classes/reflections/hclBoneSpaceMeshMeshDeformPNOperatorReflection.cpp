@@ -868,7 +868,6 @@ void hkArray_clearAndDeallocate_hclBoneSpaceDeformer_TwoBlendEntryBlock(hkArray4
 }   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_TwoBlendEntryBlock
 
 // @f4 0x142b0b3e0
-namespace ns_init_hclBoneSpaceMeshMeshDeformPNOperatorClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -886,10 +885,8 @@ void init_hclBoneSpaceMeshMeshDeformPNOperatorClass()
     hkClass_ctor(hclBoneSpaceMeshMeshDeformPNOperatorClass, "hclBoneSpaceMeshMeshDeformPNOperator", hclBoneSpaceMeshMeshDeformOperatorClass, 0xb8,
                   0, 0, 0, 0, hclBoneSpaceMeshMeshDeformPNOperatorClass_Members, 2, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hclBoneSpaceMeshMeshDeformPNOperatorClass
 
 // @f4 0x142b0b450
-namespace ns_init_hclBoneSpaceMeshMeshDeformPNOperatorTypeInfo {
 extern const void* hclBoneSpaceMeshMeshDeformPNOperatorTypeInfo;
 extern const void* hclBoneSpaceMeshMeshDeformPNOperatorTypeInfo_m_scopedName;
 extern void (*hclBoneSpaceMeshMeshDeformPNOperatorTypeInfo_m_finishLoadedObjectFunction)();
@@ -912,4 +909,3 @@ void init_hclBoneSpaceMeshMeshDeformPNOperatorTypeInfo()
 	hclBoneSpaceMeshMeshDeformPNOperatorTypeInfo_m_vtable = pResult;
 	hclBoneSpaceMeshMeshDeformPNOperatorTypeInfo_m_size = 0xb8;
 }
-}   // namespace ns_init_hclBoneSpaceMeshMeshDeformPNOperatorTypeInfo

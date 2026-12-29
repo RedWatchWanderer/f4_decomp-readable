@@ -62,7 +62,6 @@ LocalTESGrass* TESGrass_ctor(LocalTESGrass* self)
 }   // namespace ns_TESGrass_ctor
 
 // @f4 0x14031a850
-namespace ns_TESGrass_dtor {
 extern "C" void* TESGrass_vftable_TESBoundObject;
 extern "C" void* TESGrass_vftable_TESModel;
 extern "C" void TESModel_dtor(void* self);
@@ -76,7 +75,6 @@ extern "C" void TESGrass_dtor(void* self)
     TESModel_dtor(p + 0x68);
     TESBoundObject_dtor(p);
 }
-}   // namespace ns_TESGrass_dtor
 
 // @f4 0x14031a890
 namespace ns_TESGrass_SetDensity {
@@ -793,7 +791,6 @@ TESGrass* TESGrass_ScalarDeletingDestructor(TESGrass* object, uint32_t flags)
 }   // namespace ns_TESGrass_scalar_deleting_dtor
 
 // @f4 0x14031af80
-namespace ns_ConcreteFormFactory_TESGrass_39_Create {
 class MemoryManager;
 class TESGrass;
 enum class ENUM_FORM_ID : int;
@@ -829,7 +826,6 @@ TESGrass* ConcreteFormFactory<TESGrass, static_cast<ENUM_FORM_ID>(39)>::DoCreate
     }
     return nullptr;
 }
-}   // namespace ns_ConcreteFormFactory_TESGrass_39_Create
 
 // @f4 0x14031afd0
 namespace ns_TESGrass_GetColorRange {
@@ -842,22 +838,18 @@ float TESGrass_GetColorRange(Obj* self) { return self->m_value; }
 }   // namespace ns_TESGrass_GetColorRange
 
 // @f4 0x14031afe0
-namespace ns_TESGrass_GetDensity {
 // movzx eax, byte ptr [rcx + 0x98]. // src: reasoned name
 
 unsigned char TESGrass_GetDensity(void* self, void* a2)
 {
     return ((fields::TESGrass *)self)->Data_cDensity;
 }
-}   // namespace ns_TESGrass_GetDensity
 
 // @f4 0x14031aff0
-namespace ns_TESGrass_GetDistanceFromWaterLevel {
 // src: REASONED reads an unsigned field at a fixed offset.
 uint16_t ReadWordAt9C(const uint16_t* fields) {
     return fields[78];
 }
-}   // namespace ns_TESGrass_GetDistanceFromWaterLevel
 
 // @f4 0x14031b000
 namespace ns_TESGrass_GetFitToSlope {
@@ -877,7 +869,6 @@ bool TESGrass_GetFitToSlope_Object::TESGrass_GetFitToSlope() const
 }   // namespace ns_TESGrass_GetFitToSlope
 
 // @f4 0x14031b010
-namespace ns_ConcreteFormFactory_TESGrass_39_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -886,7 +877,6 @@ ENUM_FORM_ID GetTESGrassFactoryFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x27);
 }
-}   // namespace ns_ConcreteFormFactory_TESGrass_39_GetFormID
 
 // @f4 0x14031b020
 namespace ns_ConcreteFormFactory_TESGrass_39_GetFormName {
@@ -951,14 +941,12 @@ float TESGrass::GetMaxSlope() const
 }   // namespace ns_TESGrass_GetMaxSlope
 
 // @f4 0x14031b060
-namespace ns_TESGrass_GetMaxSlopeDegrees {
 // movzx eax, byte ptr [rcx + 0x9a]. // src: reasoned name
 
 unsigned char TESGrass_GetMaxSlopeDegrees(void* self, void* a2)
 {
     return ((fields::TESGrass *)self)->Data_cMaxSlopeDegrees;
 }
-}   // namespace ns_TESGrass_GetMaxSlopeDegrees
 
 // @f4 0x14031b070
 namespace ns_TESGrass_GetMinSlope {
@@ -1001,17 +989,14 @@ float TESGrass::GetMinSlope() const
 }   // namespace ns_TESGrass_GetMinSlope
 
 // @f4 0x14031b090
-namespace ns_TESGrass_GetMinSlopeDegrees {
 // movzx eax, byte ptr [rcx + 0x99]. // src: reasoned name
 
 unsigned char TESGrass_GetMinSlopeDegrees(void* self, void* a2)
 {
     return ((fields::TESGrass *)self)->Data_cMinSlopeDegrees;
 }
-}   // namespace ns_TESGrass_GetMinSlopeDegrees
 
 // @f4 0x14031b0a0
-namespace ns_ConcreteObjectFormFactory_TESGrass_39_9_3_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -1020,7 +1005,6 @@ OBJECT_CATEGORY_TYPE GetTESGrassFactoryObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x3);
 }
-}   // namespace ns_ConcreteObjectFormFactory_TESGrass_39_9_3_GetObjectCategory
 
 // @f4 0x14031b0b0
 namespace ns_ConcreteObjectFormFactory_TESGrass_39_9_3_GetObjectName {
@@ -1035,7 +1019,6 @@ void* ConcreteObjectFormFactory_TESGrass_39_9_3_GetObjectName(UnkObject* self) {
 }   // namespace ns_ConcreteObjectFormFactory_TESGrass_39_9_3_GetObjectName
 
 // @f4 0x14031b0c0
-namespace ns_ConcreteObjectFormFactory_TESGrass_39_9_3_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -1044,7 +1027,6 @@ OBJECT_TYPE GetTESGrassFactoryObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x9);
 }
-}   // namespace ns_ConcreteObjectFormFactory_TESGrass_39_9_3_GetObjectType
 
 // @f4 0x14031b0d0
 namespace ns_TESGrass_GetPositionRange {
@@ -1132,15 +1114,12 @@ float TESGrass_GetWavePeriod(Obj* self) { return self->m_value; }
 }   // namespace ns_TESGrass_GetWavePeriod
 
 // @f4 0x14031b120
-namespace ns_TESGrass_SetDistanceFromWaterLevel {
 void TESGrass_SetDistanceFromWaterLevel(void* self, uint16_t value)
 {
     *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(self) + 0x9c) = value;
 }
-}   // namespace ns_TESGrass_SetDistanceFromWaterLevel
 
 // @f4 0x14031b130
-namespace ns_TESGrass_SetFitToSlope {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetByteBitAtB4Mask4(uint8_t* fields, bool enabled) {
     if (enabled) {
@@ -1149,7 +1128,6 @@ void SetByteBitAtB4Mask4(uint8_t* fields, bool enabled) {
         fields[180] &= ~0x4;
     }
 }
-}   // namespace ns_TESGrass_SetFitToSlope
 
 // @f4 0x14031b150
 namespace ns_TESGrass_SetUnderwaterState {
@@ -1162,7 +1140,6 @@ void TESGrass_SetUnderwaterState(Obj* self, int v) { self->m_value = v; }
 }   // namespace ns_TESGrass_SetUnderwaterState
 
 // @f4 0x14031b160
-namespace ns_TESGrass_SetUniformScaling {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetByteBitAtB4Mask2(uint8_t* fields, bool enabled) {
     if (enabled) {
@@ -1171,10 +1148,8 @@ void SetByteBitAtB4Mask2(uint8_t* fields, bool enabled) {
         fields[180] &= ~0x2;
     }
 }
-}   // namespace ns_TESGrass_SetUniformScaling
 
 // @f4 0x14031b180
-namespace ns_TESGrass_SetVertexLighting {
 void TESGrass_SetVertexLighting(void *object, bool value) {
   uint8_t *flag =
       reinterpret_cast<uint8_t *>(static_cast<char *>(object) + 0xb4);
@@ -1184,7 +1159,6 @@ void TESGrass_SetVertexLighting(void *object, bool value) {
     *flag &= 0xfe;
   }
 }
-}   // namespace ns_TESGrass_SetVertexLighting
 
 // @f4 0x1429c3d60
 namespace ns_init_TESGrass_fWaveOffsetRange {
@@ -1224,7 +1198,6 @@ void InitINISetting_fWaveOffsetRange_Grass()
 }   // namespace ns_init_TESGrass_fWaveOffsetRange
 
 // @f4 0x1429c3dd0
-namespace ns_init_sGrassFactory {
 extern void* sGrassFactory;
 extern void* ConcreteObjectFormFactory_TESGrass_39_9_3_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -1237,7 +1210,6 @@ void init_sGrassFactory()
 	sGrassFactory = ConcreteObjectFormFactory_TESGrass_39_9_3_vftable;
 	atexit_atonexit(atexit_sGrassFactory);
 }
-}   // namespace ns_init_sGrassFactory
 
 // @f4 0x142b64070
 namespace ns_atexit_TESGrass_fWaveOffsetRange {

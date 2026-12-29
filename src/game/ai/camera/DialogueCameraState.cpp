@@ -2557,7 +2557,6 @@ void* UserEvents_QForward()
 }   // namespace ns_UserEvents_QForward
 
 // @f4 0x14083d5a0
-namespace ns_UserEvents_QLook {
 
 extern FixedString UserEvents_QLook_LookStr;
 extern uint32_t UserEvents_QLook_local_static_guard;
@@ -2576,7 +2575,6 @@ const FixedString* UserEvents_QLook()
     }
     return &UserEvents_QLook_LookStr;
 }
-}   // namespace ns_UserEvents_QLook
 
 // @f4 0x14083d630
 namespace ns_UserEvents_QMove {
@@ -2799,7 +2797,6 @@ void init_DEG_1_DialogueCameraState()
 }   // namespace ns_init_DEG_1_DialogueCameraState
 
 // @f4 0x142a6ec70
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DialogueCameraState {
 extern unsigned char EmptyIdentifierSC_DialogueCameraState[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2807,7 +2804,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DialogueCameraState()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DialogueCameraState, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DialogueCameraState
 
 // @f4 0x142a6ee00
 namespace ns_init_bhkConvert_fBS2HkScaleSC_DialogueCameraState {
@@ -2982,14 +2978,12 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialogueCameraState(
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialogueCameraState
 
 // @f4 0x142bc3a80
-namespace ns_atexit_UserEvents_QBack_BackStr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char UserEvents_QBack_BackStr;
 void BSFixedString_dtor(void *object);
 
 void atexit_UserEvents_QBack_BackStr() { BSFixedString_dtor(&UserEvents_QBack_BackStr); }
-}   // namespace ns_atexit_UserEvents_QBack_BackStr
 
 // @f4 0x142bc3a90
 namespace ns_atexit_UserEvents_QForward_ForwardStr {

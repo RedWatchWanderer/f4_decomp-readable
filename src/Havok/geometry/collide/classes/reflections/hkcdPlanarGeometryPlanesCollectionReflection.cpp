@@ -7,7 +7,6 @@
 #include <cstdint>
 
 // @f4 0x141de97a0
-namespace ns_finishLoadedObjecthkcdPlanarGeometryPlanesCollection {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkcdPlanarGeometryPlanesCollection_ctor(void* apThis);
@@ -17,7 +16,6 @@ void finishLoadedObjecthkcdPlanarGeometryPlanesCollection(void* apThis)
 	if (apThis)
 		hkcdPlanarGeometryPlanesCollection_ctor(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkcdPlanarGeometryPlanesCollection
 
 // @f4 0x141de97c0
 namespace ns_cleanupLoadedObjecthkcdPlanarGeometryPlanesCollection {
@@ -71,7 +69,6 @@ void* getVtablehkcdPlanarGeometryPlanesCollection()
 }   // namespace ns_getVtablehkcdPlanarGeometryPlanesCollection
 
 // @f4 0x142b01760
-namespace ns_init_hkcdPlanarGeometryPlanesCollectionClass {
 extern unsigned char hkcdPlanarGeometryPlanesCollectionEnums[];
 extern unsigned char hkcdPlanarGeometryPlanesCollection_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -83,10 +80,8 @@ void init_hkcdPlanarGeometryPlanesCollectionClass()
 {
     hkClass_ctor(hkcdPlanarGeometryPlanesCollectionClass, "hkcdPlanarGeometryPlanesCollection", hkReferencedObjectClass_2, 64, 0, 0, hkcdPlanarGeometryPlanesCollectionEnums, 1, hkcdPlanarGeometryPlanesCollection_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdPlanarGeometryPlanesCollectionClass
 
 // @f4 0x142b017d0
-namespace ns_init_hkcdPlanarGeometryPlanesCollectionTypeInfo {
 extern const char* hkcdPlanarGeometryPlanesCollectionTypeInfo;
 extern const char* hkcdPlanarGeometryPlanesCollectionTypeInfo_m_scopedName;
 extern void* hkcdPlanarGeometryPlanesCollectionTypeInfo_m_finishLoadedObjectFunction;
@@ -107,4 +102,3 @@ void init_hkcdPlanarGeometryPlanesCollectionTypeInfo()
 	hkcdPlanarGeometryPlanesCollectionTypeInfo_m_vtable = pType;
 	hkcdPlanarGeometryPlanesCollectionTypeInfo_m_size = 0x40;
 }
-}   // namespace ns_init_hkcdPlanarGeometryPlanesCollectionTypeInfo

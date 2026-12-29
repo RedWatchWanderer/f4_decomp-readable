@@ -71,7 +71,6 @@ void NiFloatData_LoadBinary(Value_141c1d250* self, Stream_141c1d250* stream)
 }   // namespace ns_NiFloatData_LoadBinary
 
 // @f4 0x141c1d320
-namespace ns_NiFloatData_LinkObject {
 void NiObject_LinkObject();
 
 void NiFloatData_LinkObject(void)
@@ -79,10 +78,8 @@ void NiFloatData_LinkObject(void)
     NiObject_LinkObject();
     return;
 }
-}   // namespace ns_NiFloatData_LinkObject
 
 // @f4 0x141c1d330
-namespace ns_NiFloatData_RegisterStreamables {
 void NiObject_RegisterStreamables();
 
 void NiFloatData_RegisterStreamables(void)
@@ -90,7 +87,6 @@ void NiFloatData_RegisterStreamables(void)
     NiObject_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiFloatData_RegisterStreamables
 
 // @f4 0x141c1d340
 namespace ns_NiFloatData_SaveBinary {
@@ -423,7 +419,6 @@ void NiFloatData_GetSequenceData(Object2* apArg1, float apArg2, float apArg3, Ob
 }   // namespace ns_NiFloatData_GetSequenceData
 
 // @f4 0x141c1d810
-namespace ns_CreateNS_NiFloatData_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiFloatData_CreateObject();
 
@@ -432,7 +427,6 @@ void CreateNS_NiFloatData_Create(void)
     NiFloatData_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiFloatData_Create
 
 // @f4 0x141c1d820
 namespace ns_NiBinaryStreamLoadEnum_NiAnimationKey_KeyType {
@@ -509,7 +503,6 @@ void NiStreamSaveEnum_NiAnimationKey_KeyType(Object* object, void* context)
 }   // namespace ns_NiStreamSaveEnum_NiAnimationKey_KeyType
 
 // @f4 0x141c1d900
-namespace ns_NiPointer_NiFloatData_operator_assign {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiFloatData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -525,10 +518,8 @@ OwnedRef** NiPointer_NiFloatData_operator_assign(OwnedRef** destination, OwnedRe
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiFloatData_operator_assign
 
 // @f4 0x142af0a20
-namespace ns_init_NiFloatData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiFloatData_ms_RTTI;
@@ -540,4 +531,3 @@ void init_NiFloatData_ms_RTTI()
 {
     NiRTTI_ctor(&NiFloatData_ms_RTTI, "NiFloatData", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_NiFloatData_ms_RTTI

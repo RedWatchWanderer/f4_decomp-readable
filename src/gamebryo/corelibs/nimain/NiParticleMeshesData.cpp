@@ -13,7 +13,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x141bd3ac0
-namespace ns_NiParticleMeshesData_LoadBinary {
 void NiStream_ReadLinkID(void*);
 void NiParticlesData_LoadBinary(void*, void*);
 
@@ -22,7 +21,6 @@ void NiParticleMeshesData_LoadBinary(void* apArg1, void* apArg2)
     NiParticlesData_LoadBinary(apArg1, apArg2);
     NiStream_ReadLinkID(apArg2);
 }
-}   // namespace ns_NiParticleMeshesData_LoadBinary
 
 // @f4 0x141bd3af0
 namespace ns_NiParticleMeshesData_LinkObject {
@@ -697,7 +695,6 @@ const NiRTTI* NiParticleMeshesData::GetRTTI() const
 }   // namespace ns_NiParticleMeshesData_GetRTTI
 
 // @f4 0x142aeffe0
-namespace ns_init_NiParticleMeshesData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiParticleMeshesData_ms_RTTI;
@@ -709,4 +706,3 @@ void init_NiParticleMeshesData_ms_RTTI()
 {
     NiRTTI_ctor(&NiParticleMeshesData_ms_RTTI, "NiParticleMeshesData", &NiParticlesData_ms_RTTI);
 }
-}   // namespace ns_init_NiParticleMeshesData_ms_RTTI

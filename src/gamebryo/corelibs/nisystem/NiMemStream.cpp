@@ -91,14 +91,12 @@ extern "C" void NiMemStream_dtor(NiMemStream* self)
 }   // namespace ns_NiMemStream_dtor
 
 // @f4 0x141b40350
-namespace ns_NiMemStream_operator_cast_bool {
 class NiMemStream;
 
 bool NiMemStream_operator_cast_bool(const NiMemStream*)
 {
     return true;
 }
-}   // namespace ns_NiMemStream_operator_cast_bool
 
 // @f4 0x141b40360
 namespace ns_NiMemStream_GetBufferInfo {

@@ -51,7 +51,6 @@ void SFRenderBufferManager_EndFrame(SFRenderBufferManager* self)
 }   // namespace ns_SFRenderBufferManager_EndFrame
 
 // @f4 0x1422e7250
-namespace ns_SFRenderBufferManager_UseLargeCacheReusePolicy {
 struct Manager;
 
 extern bool bScaleformLargeCacheModeAllowed_uValue_str;
@@ -64,7 +63,6 @@ bool SFRenderBufferManager_UseLargeCacheReusePolicy()
 {
     return bScaleformLargeCacheModeAllowed_uValue_str && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer && UI_QUseLargeCacheRenderMode(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
 }
-}   // namespace ns_SFRenderBufferManager_UseLargeCacheReusePolicy
 
 // @f4 0x1422e7290
 namespace ns_BSScaleformRenderer_GetTextureManager {

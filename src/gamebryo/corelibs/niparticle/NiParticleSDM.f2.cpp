@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142af26d0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiParticleSDM {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiParticleSDM;
@@ -19,10 +18,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiParticleSDM()
 
     ISQRT_ADDITIVE_CONSTANT_NiParticleSDM = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiParticleSDM
 
 // @f4 0x142af26f0
-namespace ns_init_ISQRT_FACTOR_NiParticleSDM {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -40,4 +37,3 @@ void init_ISQRT_FACTOR_NiParticleSDM()
 
     ISQRT_FACTOR_NiParticleSDM = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiParticleSDM

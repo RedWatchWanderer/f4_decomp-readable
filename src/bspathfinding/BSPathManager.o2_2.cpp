@@ -182,7 +182,6 @@ void* BSRayCastPath_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BSRayCastPath_scalar_deleting_dtor
 
 // @f4 0x1424aa450
-namespace ns_BSRayCastPathRequest_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSRayCastPathRequest_dtor(void*, int);
@@ -202,7 +201,6 @@ void* BSRayCastPathRequest_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSRayCastPathRequest_scalar_deleting_dtor
 
 // @f4 0x1424aa4b0
 namespace ns_PathManagerImpl_scalar_deleting_dtor {
@@ -795,7 +793,6 @@ bool PathManagerServer_AttachTask(State* state, Item** item)
 }   // namespace ns_PathManagerServer_AttachTask
 
 // @f4 0x1424aac00
-namespace ns_BSTObjectArena_Begin_PathingTaskData {
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -823,7 +820,6 @@ Cursor* BSTObjectArena_Begin_PathingTaskData(Container* container, Cursor* resul
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_Begin_PathingTaskData
 
 // @f4 0x1424aacb0
 namespace ns_BSPathManager_CheckUpdateTime {

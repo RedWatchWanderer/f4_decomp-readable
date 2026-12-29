@@ -239,7 +239,6 @@ void RegisterINISetting() {
 }   // namespace ns_init_TESAudio_VoiceCategoryMgmt_fNearbyDuckingCooldownSecs
 
 // @f4 0x142a9a090
-namespace ns_init_TESAudio_VoiceCategoryMgmt_fNearbyHighlightRadius {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -257,7 +256,6 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_TESAudio_VoiceCategoryMgmt_fNearbyHighlightRadius);
 }
-}   // namespace ns_init_TESAudio_VoiceCategoryMgmt_fNearbyHighlightRadius
 
 // @f4 0x142a9a100
 namespace ns_init_TESAudio_DuckingMgmt_fNonDialogVoiceDuckingFadeIn {

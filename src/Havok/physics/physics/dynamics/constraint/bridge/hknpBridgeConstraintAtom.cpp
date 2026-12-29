@@ -197,7 +197,6 @@ float hknpMalleableConstraintData::getStrength() const {
 }   // namespace ns_hknpMalleableConstraintData_getStrength
 
 // @f4 0x141f93530
-namespace ns_hknpMalleableConstraintData_getType {
 // hknpMalleableConstraintData::getType - virtual function slot 4.
 // Returns the constraint data type identifier (hknpConstraintDataTypes enum value).
 // src: PC_PDB_2019 0x141f93530
@@ -205,7 +204,6 @@ int hknpMalleableConstraintData_getType()
 {
     return 13;
 }
-}   // namespace ns_hknpMalleableConstraintData_getType
 
 // @f4 0x141f93540
 namespace ns_hknpMalleableConstraintData_getConstraintInfo {
@@ -568,7 +566,6 @@ void hknpMalleableConstraintData_operator_new(unsigned long long value)
 }   // namespace ns_hknpMalleableConstraintData_operator_new
 
 // @f4 0x141f93770
-namespace ns_hknpMalleableConstraintData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -582,7 +579,6 @@ void hknpMalleableConstraintData_operator_delete(GameObject* object, uint64_t in
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpMalleableConstraintData_operator_delete
 
 // @f4 0x141f937c0
 namespace ns_hknpMalleableConstraintData_scalar_deleting_dtor {

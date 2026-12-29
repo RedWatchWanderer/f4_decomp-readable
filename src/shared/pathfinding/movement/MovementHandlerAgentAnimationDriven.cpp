@@ -1102,7 +1102,6 @@ void BSTHashMapBase_dtor_MovementAgent(Object* apArg1)
 }   // namespace ns_BSTHashMapBase_dtor_MovementAgent
 
 // @f4 0x140281dd0
-namespace ns_BSTScatterTable_dtor_MovementAgent {
 void BSTScatterTableBase_dtor_MovementAgent();
 
 void BSTScatterTable_dtor_MovementAgent(void)
@@ -1110,7 +1109,6 @@ void BSTScatterTable_dtor_MovementAgent(void)
     BSTScatterTableBase_dtor_MovementAgent();
     return;
 }
-}   // namespace ns_BSTScatterTable_dtor_MovementAgent
 
 // @f4 0x140281de0
 namespace ns_BSTScatterTableBase_dtor_MovementAgent {
@@ -1577,10 +1575,8 @@ void* IMovementMotionDrivenControl_QClassType()
 }   // namespace ns_IMovementMotionDrivenControl_QClassType
 
 // @f4 0x140282460
-namespace ns_MovementVector_QEulerAngles {
 // Returns the object itself.
 void* MovementVector_QEulerAngles(void* self) { return self; }
-}   // namespace ns_MovementVector_QEulerAngles
 
 // @f4 0x140282470
 namespace ns_BSTSingletonImplicit_QInstance_MovementAgent {
@@ -1974,7 +1970,6 @@ void init_DEG_1_MovementHandlerAgentAnimationDriven()
 }   // namespace ns_init_DEG_1_MovementHandlerAgentAnimationDriven
 
 // @f4 0x1429be7f0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementHandlerAgentAnimationDriven {
 extern unsigned char EmptyIdentifierSC_MovementHandlerAgentAnimationDriven[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1982,7 +1977,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MovementHandlerAgentAnimationDrive
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MovementHandlerAgentAnimationDriven, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementHandlerAgentAnimationDriven
 
 // @f4 0x1429be920
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentAnimationDriven {
@@ -2092,11 +2086,9 @@ void atexit_BSTSingletonImplicit_instance_MovementAgent() { BSTScatterTableBase_
 }   // namespace ns_atexit_BSTSingletonImplicit_instance_MovementAgent
 
 // @f4 0x142b61800
-namespace ns_atexit_MovementHandlerAgentAnimationDriven_QClassAgentType_typeString {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char typeString_MovementHandlerAgentAnimationDriven;
 void BSFixedString_dtor(void *object);
 
 void atexit_MovementHandlerAgentAnimationDriven_QClassAgentType_typeString() { BSFixedString_dtor(&typeString_MovementHandlerAgentAnimationDriven); }
-}   // namespace ns_atexit_MovementHandlerAgentAnimationDriven_QClassAgentType_typeString

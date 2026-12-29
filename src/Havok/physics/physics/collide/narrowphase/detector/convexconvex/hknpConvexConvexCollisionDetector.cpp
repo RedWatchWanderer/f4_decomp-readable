@@ -114,7 +114,6 @@ void hknpConvexConvexCollisionDetector::destructAndKillJacobian(
 }   // namespace ns_hknpConvexConvexCollisionDetector_destructAndKillJacobian
 
 // @f4 0x1417872c0
-namespace ns_hknpConvexConvexCollisionDetector_destructCollisionCache {
 void hknpConvexConvexCollisionDetector_destructCollisionCache(uint8_t *self,uint8_t *tl, uint8_t *sharedData,uint8_t *cacheToDestruct, uint8_t *childCdCacheStream,uint8_t *childCdCacheStreamPpu, uint8_t *cdBodyA,uint8_t *cdBodyB,uint32_t reason)
 {
     struct { uint32_t v; } w_v1;
@@ -141,7 +140,6 @@ void hknpConvexConvexCollisionDetector_destructCollisionCache(uint8_t *self,uint
     }
     return;
 }
-}   // namespace ns_hknpConvexConvexCollisionDetector_destructCollisionCache
 
 // @f4 0x141787380
 namespace ns_hknpManifoldCollisionCache_fireManifoldDestroyed_hknpConvexConvexCollisionDetector {

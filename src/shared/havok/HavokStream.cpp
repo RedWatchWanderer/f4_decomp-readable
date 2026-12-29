@@ -3088,14 +3088,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HavokStream(voi
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HavokStream
 
 // @f4 0x1429d9480
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HavokStream {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HavokStream;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HavokStream(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HavokStream);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HavokStream
 
 // @f4 0x1429d9490
 namespace ns_init_DEG_15_HavokStream {

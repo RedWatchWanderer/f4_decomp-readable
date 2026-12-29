@@ -330,7 +330,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathBuilderSafeStraightLine()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathBuilderSafeStraightLine
 
 // @f4 0x142bbe810
-namespace ns_atexit_PathBuilderSafeStraightLine_autoRegisterPathBuilderSafeStraightLinePath {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IPathBuilderFactoryBase_vftable;
@@ -340,4 +339,3 @@ void atexit_PathBuilderSafeStraightLine_autoRegisterPathBuilderSafeStraightLineP
 {
     PathBuilderSafeStraightLine_autoRegisterPathBuilderSafeStraightLinePath = &IPathBuilderFactoryBase_vftable;
 }
-}   // namespace ns_atexit_PathBuilderSafeStraightLine_autoRegisterPathBuilderSafeStraightLinePath

@@ -89,7 +89,6 @@ namespace bnet
 }   // namespace ns_bnet_Job_ctor
 
 // @f4 0x142642790
-namespace ns_bnet_Job_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -100,7 +99,6 @@ void bnet_Job_dtor(void* self)
 {
     *(void**)self = bnet_Job_vftable;
 }
-}   // namespace ns_bnet_Job_dtor
 
 // @f4 0x1426427e0
 namespace ns_bnet_Job_Abort {
@@ -128,12 +126,10 @@ void bnet_Job_Abort_Object::bnet_Job_Abort()
 }   // namespace ns_bnet_Job_Abort
 
 // @f4 0x142642800
-namespace ns_bnet_Job_DoAbort {
 // Does nothing (an empty override or callback).
 void bnet_Job_DoAbort()
 {
 }
-}   // namespace ns_bnet_Job_DoAbort
 
 // @f4 0x142642810
 namespace ns_bnet_Job_DoIsCompleted {
@@ -155,12 +151,10 @@ bool bnet_Job_DoIsCompleted(Object* obj, Tag)
 }   // namespace ns_bnet_Job_DoIsCompleted
 
 // @f4 0x142642850
-namespace ns_bnet_Job_DoPump {
 // Does nothing (an empty override or callback).
 void bnet_Job_DoPump()
 {
 }
-}   // namespace ns_bnet_Job_DoPump
 
 // @f4 0x142642860
 namespace ns_bnet_Job_DoSetError {
@@ -188,12 +182,10 @@ void bnet_Job_DoSetError_Task::bnet_Job_DoSetError(void* newOwner)
 }   // namespace ns_bnet_Job_DoSetError
 
 // @f4 0x142642880
-namespace ns_bnet_Job_DoStart {
 // Does nothing (an empty override or callback).
 void bnet_Job_DoStart()
 {
 }
-}   // namespace ns_bnet_Job_DoStart
 
 // @f4 0x142642890
 namespace ns_bnet_Job_Pump {

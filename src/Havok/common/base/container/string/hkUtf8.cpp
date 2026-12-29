@@ -9,7 +9,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141896380
-namespace ns_hkUtf8_strLen {
 int hkUtf8_strLen(const char* str)
 {
     int count = 0;
@@ -23,10 +22,8 @@ int hkUtf8_strLen(const char* str)
     }
     return count;
 }
-}   // namespace ns_hkUtf8_strLen
 
 // @f4 0x1418963b0
-namespace ns_hkUtf8_utf8FromWide {
 int hkUtf8_utf8FromWide(uint8_t* out, uint16_t ch)
 {
     if (ch <= 0x7f)
@@ -47,7 +44,6 @@ int hkUtf8_utf8FromWide(uint8_t* out, uint16_t ch)
     out[2] = (uint8_t)((ch & 0x3f) | 0x80);
     return 3;
 }
-}   // namespace ns_hkUtf8_utf8FromWide
 
 // @f4 0x141896410
 namespace ns_hkUtf8_utf8FromWide_int {
@@ -205,7 +201,6 @@ WideFromUtf8* WideFromUtf8::hkUtf8_WideFromUtf8_ctor(const char* __restrict s)
 }   // namespace ns_hkUtf8_WideFromUtf8_ctor
 
 // @f4 0x1418968f0
-namespace ns_hkUtf8_decodeLead_2 {
 // src: PC_PDB_2019 0x1418968f0
 bool hkUtf8_decodeLead_2(unsigned char value, unsigned int* out) {
     if ((value & 0xE0) == 0xC0) {
@@ -214,10 +209,8 @@ bool hkUtf8_decodeLead_2(unsigned char value, unsigned int* out) {
     }
     return false;
 }
-}   // namespace ns_hkUtf8_decodeLead_2
 
 // @f4 0x141896910
-namespace ns_hkUtf8_decodeLead_3 {
 bool hkUtf8_decodeLead_3(unsigned char code, unsigned int* out) {
     if ((code & 0xF0) == 0xE0) {
         *out = code & ~0xF0;
@@ -225,10 +218,8 @@ bool hkUtf8_decodeLead_3(unsigned char code, unsigned int* out) {
     }
     return false;
 }
-}   // namespace ns_hkUtf8_decodeLead_3
 
 // @f4 0x141896930
-namespace ns_hkUtf8_decodeLead_4 {
 // src: PC_PDB_2019 0x141896930
 bool hkUtf8_decodeLead_4(unsigned char value, unsigned int* out) {
     if ((value & 0xF8) == 0xF0) {
@@ -237,10 +228,8 @@ bool hkUtf8_decodeLead_4(unsigned char value, unsigned int* out) {
     }
     return false;
 }
-}   // namespace ns_hkUtf8_decodeLead_4
 
 // @f4 0x141896950
-namespace ns_hkUtf8_decodeLead_5 {
 // src: PC_PDB_2019 0x141896950
 bool hkUtf8_decodeLead_5(unsigned char value, unsigned int* out) {
     if ((value & 0xFC) == 0xF8) {
@@ -249,10 +238,8 @@ bool hkUtf8_decodeLead_5(unsigned char value, unsigned int* out) {
     }
     return false;
 }
-}   // namespace ns_hkUtf8_decodeLead_5
 
 // @f4 0x141896970
-namespace ns_hkUtf8_decodeLead_6 {
 // src: PC_PDB_2019 0x141896970
 bool hkUtf8_decodeLead_6(unsigned char value, unsigned int* out) {
     if ((value & 0xFE) == 0xFC) {
@@ -261,7 +248,6 @@ bool hkUtf8_decodeLead_6(unsigned char value, unsigned int* out) {
     }
     return false;
 }
-}   // namespace ns_hkUtf8_decodeLead_6
 
 // @f4 0x141896990
 namespace ns_hkArrayUtil_constructWithCopy_wchar_t {
@@ -301,12 +287,10 @@ void __fastcall hkArrayUtil_constructWithCopy_wchar_t(wchar_t *t, int n, wchar_t
 }   // namespace ns_hkArrayUtil_constructWithCopy_wchar_t
 
 // @f4 0x1418969b0
-namespace ns_hkAddByteOffsetConst_wchar_t {
 // hkAddByteOffsetConst_wchar_t: adds a byte offset to a buffer pointer.
 char* hkAddByteOffsetConst_wchar_t(char* a, size_t b) {
     return a + b;
 }
-}   // namespace ns_hkAddByteOffsetConst_wchar_t
 
 // @f4 0x1418969c0
 namespace ns_hkArray_wchar_t_hkContainerTempAllocator_ctor {

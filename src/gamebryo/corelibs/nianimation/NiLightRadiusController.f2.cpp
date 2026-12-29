@@ -105,7 +105,6 @@ void NiLightRadiusController::Update(NiUpdateData& arUpdateData) {
 #pragma pop_macro("RESERVED")
 
 // @f4 0x142af1980
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiLightRadiusController {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiLightRadiusController;
@@ -120,10 +119,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiLightRadiusController()
 
     ISQRT_ADDITIVE_CONSTANT_NiLightRadiusController = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiLightRadiusController
 
 // @f4 0x142af19a0
-namespace ns_init_ISQRT_FACTOR_NiLightRadiusController {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -141,4 +138,3 @@ void init_ISQRT_FACTOR_NiLightRadiusController()
 
     ISQRT_FACTOR_NiLightRadiusController = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiLightRadiusController

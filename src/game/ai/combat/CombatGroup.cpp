@@ -7662,12 +7662,10 @@ int CombatGroup_lambda_84f4f54c_helper_func_cdecl(S* self)
 }   // namespace ns_CombatGroup_lambda_84f4f54c_helper_func_cdecl
 
 // @f4 0x141032260
-namespace ns_CombatGroup_lambda_84f4f54c_operator_enum_BSContainer_ForEachResult_cdecl_CombatCluster_ptr64 {
 // CombatGroup_lambda_84f4f54c_operator_enum_BSContainer_ForEachResult_cdecl_CombatCluster_ptr64: returns the address of CombatGroup_lambda_84f4f54c_helper_func_cdecl.
 // src: reasoned â€” RIP-relative lea of a known function (L43).
 extern "C" void CombatGroup_lambda_84f4f54c_helper_func_cdecl();
 void* CombatGroup_lambda_84f4f54c_operator_enum_BSContainer_ForEachResult_cdecl_CombatCluster_ptr64(void* self) { return (void*)&CombatGroup_lambda_84f4f54c_helper_func_cdecl; }
-}   // namespace ns_CombatGroup_lambda_84f4f54c_operator_enum_BSContainer_ForEachResult_cdecl_CombatCluster_ptr64
 
 // @f4 0x141032270
 namespace ns_CombatGroup_lambda_985c6bee_ctor {
@@ -14090,7 +14088,6 @@ void* BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_ctor(void* array)
 }   // namespace ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1410381d0
-namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -14103,7 +14100,6 @@ void* BSTArray_CombatTarget_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1410382a0
 namespace ns_BSTObjectArena_ctor_BSTTuple3 {
@@ -15989,12 +15985,10 @@ __int64 BSTArrayIterator_CombatTarget_operator_mul(const __int64* value)
 }   // namespace ns_BSTArrayIterator_CombatTarget_operator_mul
 
 // @f4 0x141039c20
-namespace ns_BSTSmartPointer_operator_mul_BSPathingLOSGridMap {
 __int64 BSTSmartPointer_operator_mul_BSPathingLOSGridMap(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTSmartPointer_operator_mul_BSPathingLOSGridMap
 
 // @f4 0x141039c30
 namespace ns_NiPointer_CombatCluster_operator_mul {

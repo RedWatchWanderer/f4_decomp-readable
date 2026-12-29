@@ -237,7 +237,6 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_Com
 }   // namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterLight
 
 // @f4 0x14107cc20
-namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterOffensive {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -255,7 +254,6 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagi
         CombatMagicCasterOffensive_ctor(result, object);
     }
 }
-}   // namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterOffensive
 
 // @f4 0x14107cc80
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterParalyze {
@@ -460,7 +458,6 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_Com
 }   // namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterTargetEffect
 
 // @f4 0x14107d0b0
-namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterWard {
 
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -479,7 +476,6 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagi
         CombatMagicCasterWard_ctor(result, object);
     }
 }
-}   // namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterWard
 
 // @f4 0x14107d110
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterArmor {
@@ -706,7 +702,6 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_Com
 }   // namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterLight
 
 // @f4 0x14107d5e0
-namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterOffensive {
 
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -725,7 +720,6 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagi
         CombatMagicCasterOffensive_ctor(result, object);
     }
 }
-}   // namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterOffensive
 
 // @f4 0x14107d640
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterParalyze {
@@ -932,7 +926,6 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_Com
 }   // namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterTargetEffect
 
 // @f4 0x14107da70
-namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterWard {
 
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -951,7 +944,6 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagi
         CombatMagicCasterWard_ctor(result, object);
     }
 }
-}   // namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterWard
 
 // @f4 0x14107dad0
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterArmor {
@@ -1345,7 +1337,6 @@ CombatMagicCasterParalyze* CombatInventoryItemMagicT_CreateCaster_CombatInventor
 }   // namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterParalyze
 
 // @f4 0x14107e0b0
-namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterReanimate {
 
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1364,7 +1355,6 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagic
         CombatMagicCasterReanimate_ctor(result, object);
     }
 }
-}   // namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterReanimate
 
 // @f4 0x14107e110
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterRestore {
@@ -1559,7 +1549,6 @@ void BSTScatterTableHeapAllocator_Deallocate_CombatMagicEffectData(void*, void* 
 
 // @f4 0x14107e4d0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterArmor {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -1570,7 +1559,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterArmor(v
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterArmor
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e4f0
@@ -1687,7 +1675,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterOffensi
 
 // @f4 0x14107e5d0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterParalyze {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -1698,7 +1685,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterParalyz
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterParalyze
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e5f0
@@ -1815,7 +1801,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterWard(vo
 
 // @f4 0x14107e6d0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterArmor {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -1826,7 +1811,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterArmor(
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterArmor
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e6f0
@@ -1959,7 +1943,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterParaly
 
 // @f4 0x14107e7f0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterReanimate {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -1970,7 +1953,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterReanim
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterReanimate
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e810
@@ -2087,7 +2069,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterArmor(
 
 // @f4 0x14107e8f0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterBoundItem {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2098,7 +2079,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterBoundI
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterBoundItem
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107e910
@@ -2215,7 +2195,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterParaly
 
 // @f4 0x14107e9f0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterReanimate {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2226,7 +2205,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterReanim
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterReanimate
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107ea10
@@ -2343,7 +2321,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterArmor(v
 
 // @f4 0x14107eaf0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterBoundItem {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2354,7 +2331,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterBoundIt
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterBoundItem
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107eb10
@@ -2471,7 +2447,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterParalyz
 
 // @f4 0x14107ebf0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterReanimate {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2482,7 +2457,6 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterReanima
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterReanimate
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107ec10
@@ -2599,7 +2573,6 @@ void BSTDerivedCreator_CombatMagicCasterArmor_CombatObjectBase_Destroy(void*, Co
 
 // @f4 0x14107ecf0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatMagicCasterBoundItem_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2610,7 +2583,6 @@ void BSTDerivedCreator_CombatMagicCasterBoundItem_CombatObjectBase_Destroy(void*
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatMagicCasterBoundItem_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107ed10
@@ -2727,7 +2699,6 @@ void BSTDerivedCreator_CombatMagicCasterParalyze_CombatObjectBase_Destroy(void*,
 
 // @f4 0x14107edf0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatMagicCasterReanimate_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -2738,7 +2709,6 @@ void BSTDerivedCreator_CombatMagicCasterReanimate_CombatObjectBase_Destroy(void*
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatMagicCasterReanimate_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14107ee10
@@ -2866,7 +2836,6 @@ void CombatInventoryItemMagicT_Equip_CombatInventoryItemMagic_CombatMagicCasterA
 }   // namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemMagic_CombatMagicCasterArmor
 
 // @f4 0x14107eef0
-namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemMagic_CombatMagicCasterBoundItem {
 class CombatInventoryItemMagic;
 
 class CombatMagicCasterBoundItem;
@@ -2877,7 +2846,6 @@ template <class T0, class T1> class CombatInventoryItemMagicT;
 void CombatInventoryItemMagicT_Equip_CombatInventoryItemMagic_CombatMagicCasterBoundItem(CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterBoundItem>* object)
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemMagic_CombatMagicCasterBoundItem
 
 // @f4 0x14107ef00
 namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemMagic_CombatMagicCasterChameleon {
@@ -2978,7 +2946,6 @@ void CombatInventoryItemMagicT_Equip_CombatInventoryItemMagic_CombatMagicCasterP
 }   // namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemMagic_CombatMagicCasterParalyze
 
 // @f4 0x14107ef70
-namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemMagic_CombatMagicCasterReanimate {
 class CombatInventoryItemMagic;
 
 class CombatMagicCasterReanimate;
@@ -2989,7 +2956,6 @@ template <class T0, class T1> class CombatInventoryItemMagicT;
 void CombatInventoryItemMagicT_Equip_CombatInventoryItemMagic_CombatMagicCasterReanimate(CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterReanimate>* object)
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemMagic_CombatMagicCasterReanimate
 
 // @f4 0x14107ef80
 namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemMagic_CombatMagicCasterRestore {
@@ -3090,7 +3056,6 @@ void CombatInventoryItemMagicT_Equip_CombatInventoryItemPotion_CombatMagicCaster
 }   // namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemPotion_CombatMagicCasterArmor
 
 // @f4 0x14107eff0
-namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemPotion_CombatMagicCasterBoundItem {
 class CombatInventoryItemPotion;
 
 class CombatMagicCasterBoundItem;
@@ -3101,7 +3066,6 @@ template <class T0, class T1> class CombatInventoryItemMagicT;
 void CombatInventoryItemMagicT_Equip_CombatInventoryItemPotion_CombatMagicCasterBoundItem(CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterBoundItem>* object)
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemPotion_CombatMagicCasterBoundItem
 
 // @f4 0x14107f000
 namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemPotion_CombatMagicCasterChameleon {
@@ -3202,7 +3166,6 @@ void CombatInventoryItemMagicT_Equip_CombatInventoryItemPotion_CombatMagicCaster
 }   // namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemPotion_CombatMagicCasterParalyze
 
 // @f4 0x14107f070
-namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemPotion_CombatMagicCasterReanimate {
 class CombatInventoryItemPotion;
 
 class CombatMagicCasterReanimate;
@@ -3213,7 +3176,6 @@ template <class T0, class T1> class CombatInventoryItemMagicT;
 void CombatInventoryItemMagicT_Equip_CombatInventoryItemPotion_CombatMagicCasterReanimate(CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterReanimate>* object)
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemPotion_CombatMagicCasterReanimate
 
 // @f4 0x14107f080
 namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemPotion_CombatMagicCasterRestore {
@@ -3314,7 +3276,6 @@ void CombatInventoryItemMagicT_Equip_CombatInventoryItemScroll_CombatMagicCaster
 }   // namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemScroll_CombatMagicCasterArmor
 
 // @f4 0x14107f0f0
-namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemScroll_CombatMagicCasterBoundItem {
 class CombatInventoryItemScroll;
 
 class CombatMagicCasterBoundItem;
@@ -3325,7 +3286,6 @@ template <class T0, class T1> class CombatInventoryItemMagicT;
 void CombatInventoryItemMagicT_Equip_CombatInventoryItemScroll_CombatMagicCasterBoundItem(CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterBoundItem>* object)
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemScroll_CombatMagicCasterBoundItem
 
 // @f4 0x14107f100
 namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemScroll_CombatMagicCasterChameleon {
@@ -3426,7 +3386,6 @@ void CombatInventoryItemMagicT_Equip_CombatInventoryItemScroll_CombatMagicCaster
 }   // namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemScroll_CombatMagicCasterParalyze
 
 // @f4 0x14107f170
-namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemScroll_CombatMagicCasterReanimate {
 class CombatInventoryItemScroll;
 
 class CombatMagicCasterReanimate;
@@ -3437,7 +3396,6 @@ template <class T0, class T1> class CombatInventoryItemMagicT;
 void CombatInventoryItemMagicT_Equip_CombatInventoryItemScroll_CombatMagicCasterReanimate(CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterReanimate>* object)
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemScroll_CombatMagicCasterReanimate
 
 // @f4 0x14107f180
 namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemScroll_CombatMagicCasterRestore {
@@ -3538,7 +3496,6 @@ void CombatInventoryItemMagicT_Equip_CombatInventoryItemStaff_CombatMagicCasterA
 }   // namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemStaff_CombatMagicCasterArmor
 
 // @f4 0x14107f1f0
-namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemStaff_CombatMagicCasterBoundItem {
 class CombatInventoryItemStaff;
 
 class CombatMagicCasterBoundItem;
@@ -3549,7 +3506,6 @@ template <class T0, class T1> class CombatInventoryItemMagicT;
 void CombatInventoryItemMagicT_Equip_CombatInventoryItemStaff_CombatMagicCasterBoundItem(CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterBoundItem>* object)
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemStaff_CombatMagicCasterBoundItem
 
 // @f4 0x14107f200
 namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemStaff_CombatMagicCasterChameleon {
@@ -3650,7 +3606,6 @@ void CombatInventoryItemMagicT_Equip_CombatInventoryItemStaff_CombatMagicCasterP
 }   // namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemStaff_CombatMagicCasterParalyze
 
 // @f4 0x14107f270
-namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemStaff_CombatMagicCasterReanimate {
 class CombatInventoryItemStaff;
 
 class CombatMagicCasterReanimate;
@@ -3661,7 +3616,6 @@ template <class T0, class T1> class CombatInventoryItemMagicT;
 void CombatInventoryItemMagicT_Equip_CombatInventoryItemStaff_CombatMagicCasterReanimate(CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterReanimate>* object)
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemStaff_CombatMagicCasterReanimate
 
 // @f4 0x14107f280
 namespace ns_CombatInventoryItemMagicT_Equip_CombatInventoryItemStaff_CombatMagicCasterRestore {
@@ -3967,7 +3921,6 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagi
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterCloak
 
 // @f4 0x14107f490
-namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterDisarm {
 class CombatInventoryItemMagic;
 class CombatMagicCasterDisarm;
 template <class Item, class Caster> class CombatInventoryItemMagicT;
@@ -3976,7 +3929,6 @@ unsigned int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_Comb
 {
     return 4;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterDisarm
 
 // @f4 0x14107f4a0
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterInvisibility {
@@ -4589,7 +4541,6 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScro
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterCloak
 
 // @f4 0x14107f870
-namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterDisarm {
 class CombatInventoryItemScroll;
 class CombatMagicCasterDisarm;
 template <class Item, class Caster> class CombatInventoryItemMagicT;
@@ -4598,7 +4549,6 @@ unsigned int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_Com
 {
     return 4;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterDisarm
 
 // @f4 0x14107f880
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterInvisibility {
@@ -5096,13 +5046,11 @@ uint32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMa
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterWard
 
 // @f4 0x14107fbd0
-namespace ns_CombatMagicCasterDisarm_GetCategory_CombatInventoryItemMagic {
 // src: reasoned - constant getter
 int CombatMagicCasterDisarm_GetCategory_CombatInventoryItemMagic()
 {
     return 4;
 }
-}   // namespace ns_CombatMagicCasterDisarm_GetCategory_CombatInventoryItemMagic
 
 // @f4 0x14107fbe0
 namespace ns_CombatMagicCasterLight_GetCategory_CombatInventoryItemMagic {
@@ -5254,7 +5202,6 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
 }   // namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterCloak
 
 // @f4 0x14107ff10
-namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterDisarm {
 extern uint32_t CombatInventoryItemMagic_GetClassType_uiclassType;
 extern uint32_t CombatInventoryItemMagic_GetClassType_local_static_guard;
 extern uint32_t CombatMagicCasterDisarm_GetClassType_uiclassType;
@@ -5282,7 +5229,6 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterDisarm;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterDisarm
 
 // @f4 0x14107ffd0
 namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterInvisibility {
@@ -5571,7 +5517,6 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
 }   // namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterStagger
 
 // @f4 0x1410805d0
-namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterSummon {
 
 extern uint32_t CombatInventoryItemMagic_GetClassType_uiclassType;
 extern uint32_t CombatInventoryItemMagic_GetClassType_local_static_guard;
@@ -5600,7 +5545,6 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterSummon;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterSummon
 
 // @f4 0x141080690
 namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterTargetEffect {
@@ -5827,7 +5771,6 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
 }   // namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterDisarm
 
 // @f4 0x141080bd0
-namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterInvisibility {
 
 extern uint32_t CombatInventoryItemPotion_GetClassType_uiclassType;
 extern uint32_t CombatInventoryItemPotion_GetClassType_local_static_guard;
@@ -5856,7 +5799,6 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterInvisibility;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterInvisibility
 
 // @f4 0x141080c90
 namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterLight {
@@ -6083,7 +6025,6 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
 }   // namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterStagger
 
 // @f4 0x1410811d0
-namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterSummon {
 
 extern uint32_t CombatInventoryItemPotion_GetClassType_uiclassType;
 extern uint32_t CombatInventoryItemPotion_GetClassType_local_static_guard;
@@ -6112,7 +6053,6 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterSummon;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterSummon
 
 // @f4 0x141081290
 namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterTargetEffect {
@@ -6371,7 +6311,6 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_Combat
 }   // namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterDisarm
 
 // @f4 0x1410817d0
-namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterInvisibility {
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 extern uint32_t CombatInventoryItemScroll_GetClassType_local_static_guard;  // guard bit of the scroll type id
@@ -6412,7 +6351,6 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_Combat
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterInvisibility;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterInvisibility
 
 // @f4 0x141081890
 namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterLight {
@@ -6669,7 +6607,6 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_Combat
 }   // namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterStagger
 
 // @f4 0x141081dd0
-namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterSummon {
 
 extern uint32_t CombatInventoryItemScroll_GetClassType_uiclassType;
 extern uint32_t CombatInventoryItemScroll_GetClassType_local_static_guard;
@@ -6698,7 +6635,6 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_Combat
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterSummon;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterSummon
 
 // @f4 0x141081e90
 namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterTargetEffect {
@@ -6954,7 +6890,6 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
 }   // namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterDisarm
 
 // @f4 0x1410823d0
-namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterInvisibility {
 extern uint32_t CombatInventoryItemStaff_GetClassType_uiclassType;
 extern uint32_t CombatInventoryItemStaff_GetClassType_local_static_guard;
 extern uint32_t CombatMagicCasterInvisibility_GetClassType_uiclassType;
@@ -6982,7 +6917,6 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterInvisibility;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterInvisibility
 
 // @f4 0x141082490
 namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterLight {
@@ -7202,7 +7136,6 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
 }   // namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterStagger
 
 // @f4 0x1410829d0
-namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterSummon {
 extern uint32_t CombatInventoryItemStaff_GetClassType_uiclassType;
 extern uint32_t CombatInventoryItemStaff_GetClassType_local_static_guard;
 extern uint32_t CombatMagicCasterSummon_GetClassType_uiclassType;
@@ -7230,7 +7163,6 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterSummon;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterSummon
 
 // @f4 0x141082a90
 namespace ns_CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterTargetEffect {
@@ -7375,7 +7307,6 @@ uint32_t CombatMagicCasterArmor_GetClassType() {
 }   // namespace ns_CombatMagicCasterArmor_GetClassType
 
 // @f4 0x141082d50
-namespace ns_CombatMagicCasterBoundItem_GetClassType {
 extern uint32_t CombatMagicCasterBoundItem_GetClassType_local_static_guard, CombatMagicCasterBoundItem_GetClassType_uiclassType;
 extern const char str_CombatMagicCasterBoundItem[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -7388,7 +7319,6 @@ uint32_t CombatMagicCasterBoundItem_GetClassType() {
     }
     return CombatMagicCasterBoundItem_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatMagicCasterBoundItem_GetClassType
 
 // @f4 0x141082d90
 namespace ns_CombatMagicCasterChameleon_GetClassType {
@@ -7503,7 +7433,6 @@ uint32_t CombatMagicCasterParalyze_GetClassType() {
 }   // namespace ns_CombatMagicCasterParalyze_GetClassType
 
 // @f4 0x141082f50
-namespace ns_CombatMagicCasterReanimate_GetClassType {
 extern uint32_t CombatMagicCasterReanimate_GetClassType_local_static_guard, CombatMagicCasterReanimate_GetClassType_uiclassType;
 extern const char str_CombatMagicCasterReanimate[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -7516,7 +7445,6 @@ uint32_t CombatMagicCasterReanimate_GetClassType() {
     }
     return CombatMagicCasterReanimate_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatMagicCasterReanimate_GetClassType
 
 // @f4 0x141082f90
 namespace ns_CombatMagicCasterRestore_GetClassType {
@@ -7685,7 +7613,6 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemMagic_CombatMagi
 }   // namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemMagic_CombatMagicCasterArmor
 
 // @f4 0x1410831a0
-namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemMagic_CombatMagicCasterBoundItem {
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterBoundItem();
 
 void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemMagic_CombatMagicCasterBoundItem(void)
@@ -7693,7 +7620,6 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemMagic_CombatMagi
     CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterBoundItem();
     return;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemMagic_CombatMagicCasterBoundItem
 
 // @f4 0x1410831b0
 namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemMagic_CombatMagicCasterChameleon {
@@ -7773,7 +7699,6 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemMagic_CombatMagi
 }   // namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemMagic_CombatMagicCasterParalyze
 
 // @f4 0x141083220
-namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemMagic_CombatMagicCasterReanimate {
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterReanimate();
 
 void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemMagic_CombatMagicCasterReanimate(void)
@@ -7781,7 +7706,6 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemMagic_CombatMagi
     CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterReanimate();
     return;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemMagic_CombatMagicCasterReanimate
 
 // @f4 0x141083230
 namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemMagic_CombatMagicCasterRestore {
@@ -7861,7 +7785,6 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemPotion_CombatMag
 }   // namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemPotion_CombatMagicCasterArmor
 
 // @f4 0x1410832a0
-namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemPotion_CombatMagicCasterBoundItem {
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterBoundItem();
 
 void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemPotion_CombatMagicCasterBoundItem(void)
@@ -7869,7 +7792,6 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemPotion_CombatMag
     CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterBoundItem();
     return;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemPotion_CombatMagicCasterBoundItem
 
 // @f4 0x1410832b0
 namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemPotion_CombatMagicCasterChameleon {
@@ -7972,7 +7894,6 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemPotion_CombatMag
 }   // namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemPotion_CombatMagicCasterReanimate
 
 // @f4 0x141083330
-namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemPotion_CombatMagicCasterRestore {
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterRestore();
 
 void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemPotion_CombatMagicCasterRestore(void)
@@ -7980,7 +7901,6 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemPotion_CombatMag
     CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterRestore();
     return;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemPotion_CombatMagicCasterRestore
 
 // @f4 0x141083340
 namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemPotion_CombatMagicCasterScript {
@@ -8081,7 +8001,6 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemScroll_CombatMag
 }   // namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemScroll_CombatMagicCasterChameleon
 
 // @f4 0x1410833c0
-namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemScroll_CombatMagicCasterCloak {
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterCloak();
 
 void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemScroll_CombatMagicCasterCloak(void)
@@ -8089,7 +8008,6 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemScroll_CombatMag
     CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterCloak();
     return;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemScroll_CombatMagicCasterCloak
 
 // @f4 0x1410833d0
 namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemScroll_CombatMagicCasterDisarm {
@@ -8169,7 +8087,6 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemScroll_CombatMag
 }   // namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemScroll_CombatMagicCasterRestore
 
 // @f4 0x141083440
-namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemScroll_CombatMagicCasterScript {
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterScript();
 
 void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemScroll_CombatMagicCasterScript(void)
@@ -8177,7 +8094,6 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemScroll_CombatMag
     CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterScript();
     return;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemScroll_CombatMagicCasterScript
 
 // @f4 0x141083450
 namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemScroll_CombatMagicCasterStagger {
@@ -8253,7 +8169,6 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagi
 }   // namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterChameleon
 
 // @f4 0x1410834c0
-namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterCloak {
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterCloak();
 
 void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterCloak(void)
@@ -8261,7 +8176,6 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagi
     CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterCloak();
     return;
 }
-}   // namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterCloak
 
 // @f4 0x1410834d0
 namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterDisarm {

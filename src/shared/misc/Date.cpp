@@ -463,7 +463,6 @@ uint16_t Date_GetDaysInMonth(int index)
 }   // namespace ns_Date_GetDaysInMonth
 
 // @f4 0x1401ce7f0
-namespace ns_Date_GetDaysBeforeMonth {
 extern uint16_t Date_DaysBeforeMonth[13];
 
 // Reasoned: the value for 1..12, else the default (entry 0).
@@ -473,7 +472,6 @@ uint16_t Date_GetDaysBeforeMonth(int32_t index)
         return Date_DaysBeforeMonth[index];
     return Date_DaysBeforeMonth[0];
 }
-}   // namespace ns_Date_GetDaysBeforeMonth
 
 // @f4 0x1401ce820
 namespace ns_Date_GetHolidayDate {

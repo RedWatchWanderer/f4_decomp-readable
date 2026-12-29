@@ -12,11 +12,9 @@ void finishLoadedObjecthkMeshTextureRawBufferDescriptor() {
 }   // namespace ns_finishLoadedObjecthkMeshTextureRawBufferDescriptor
 
 // @f4 0x141defd10
-namespace ns_cleanupLoadedObjecthkMeshTextureRawBufferDescriptor {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkMeshTextureRawBufferDescriptor() {
 }
-}   // namespace ns_cleanupLoadedObjecthkMeshTextureRawBufferDescriptor
 
 // @f4 0x141defd20
 namespace ns_hkMeshTexture_RawBufferDescriptor_ctor {
@@ -62,7 +60,6 @@ void init_hkMeshTextureClass()
 }   // namespace ns_init_hkMeshTextureClass
 
 // @f4 0x142b05830
-namespace ns_init_hkMeshTextureRawBufferDescriptorClass {
 extern unsigned char hkMeshTexture_RawBufferDescriptorClass_Members[];
 extern unsigned char hkMeshTextureRawBufferDescriptorClass[];
 
@@ -72,4 +69,3 @@ void init_hkMeshTextureRawBufferDescriptorClass()
 {
     hkClass_ctor(hkMeshTextureRawBufferDescriptorClass, "hkMeshTextureRawBufferDescriptor", 0, 16, 0, 0, 0, 0, hkMeshTexture_RawBufferDescriptorClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkMeshTextureRawBufferDescriptorClass

@@ -5472,7 +5472,6 @@ bool BGSScene_lambda_2e3627f5_helper_func_cdecl(void* const& item)
 }   // namespace ns_BGSScene_lambda_2e3627f5_helper_func_cdecl
 
 // @f4 0x140591f90
-namespace ns_BGSScene_lambda_d0e2b31b_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -5485,7 +5484,6 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry
     }
     return 1;
 }
-}   // namespace ns_BGSScene_lambda_d0e2b31b_operator_call
 
 // @f4 0x140591fd0
 namespace ns_BGSScene_lambda_f8af395d_operator_call {
@@ -8355,7 +8353,6 @@ void* DeleteConcreteEventCallbackFactoryOfSceneResultsCallBack(void* object, uin
 }   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_scalar_deleting_dtor_SceneResultsCallBack
 
 // @f4 0x140594be0
-namespace ns_ConcreteFormFactory_BGSScene_126_scalar_deleting_dtor {
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_BGSScene_126_vftable[];
 void IFormFactory_dtor(void* object);
@@ -8377,7 +8374,6 @@ void* DeleteConcreteFormFactoryOfBGSScene(void* object, uint32_t flags) {
     }
     return object;
 }
-}   // namespace ns_ConcreteFormFactory_BGSScene_126_scalar_deleting_dtor
 
 // @f4 0x140594c50
 namespace ns_BGSScene_scalar_deleting_dtor {
@@ -9652,12 +9648,10 @@ void BSTScatterTableKernel_NoOpFunctor_BGSScene_float_BSTScatterTableHeapAllocat
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSScene_float_BSTScatterTableHeapAllocator
 
 // @f4 0x140595be0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSScene_BGSKeywordForm {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BGSScene_BGSKeywordForm()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSScene_BGSKeywordForm
 
 // @f4 0x140595bf0
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSScene_SCENE_QUESTSTAGEDATA {
@@ -10736,7 +10730,6 @@ uintptr_t BSTScatterTableKernel_Remove_BGSScene_SCENE_QUESTSTAGEDATA(void* self,
 }   // namespace ns_BSTScatterTableKernel_Remove_BGSScene_SCENE_QUESTSTAGEDATA
 
 // @f4 0x140596490
-namespace ns_BSTScatterTableBase_RemoveImpl_BGSScene_float {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_BGSScene_float(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -10747,7 +10740,6 @@ bool BSTScatterTableBase_RemoveImpl_BGSScene_float(HashMap* a_map, void** a_key)
 	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
 	return BSTScatterTableKernel_ConditionalRemoveAt_BGSScene_float(a_map, a_map->entries, hash, a_key, &result);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSScene_float
 
 // @f4 0x1405964e0
 namespace ns_BSTScatterTableBase_RemoveImpl_BGSScene_BGSKeywordForm {
@@ -11660,14 +11652,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScene(void
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScene
 
 // @f4 0x1429d4c50
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSScene {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSScene;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSScene(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSScene);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSScene
 
 // @f4 0x1429d4c60
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSScene {
@@ -11855,7 +11845,6 @@ void init_sSceneResultsCallbackFactory()
 }   // namespace ns_init_sSceneResultsCallbackFactory
 
 // @f4 0x1429d4e50
-namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSScene {
 extern float fBS2HkScaleSC_BGSScene;
 extern float vBS2HkScaleSC_BGSScene;
 extern float vBS2HkScaleSC_m128_f32_1_BGSScene;
@@ -11869,7 +11858,6 @@ void init_bhkConvert_vBS2HkScaleSC_BGSScene()
     vBS2HkScaleSC_m128_f32_1_BGSScene = value;
     vBS2HkScaleSC_m128_f32_2_BGSScene = value;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSScene
 
 // @f4 0x1429d4e80
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSScene {

@@ -29,11 +29,9 @@ void* BSDiscBootSystemUtility_QInstance()
 }   // namespace ns_BSDiscBootSystemUtility_QInstance
 
 // @f4 0x142c0be30
-namespace ns_atexit_BSDiscBootSystemUtility_QInstance_stdiscBootSystemUtility {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char stdiscBootSystemUtility;
 void BSDiscBootSystemUtility_dtor(void *object);
 
 void atexit_BSDiscBootSystemUtility_QInstance_stdiscBootSystemUtility() { BSDiscBootSystemUtility_dtor(&stdiscBootSystemUtility); }
-}   // namespace ns_atexit_BSDiscBootSystemUtility_QInstance_stdiscBootSystemUtility

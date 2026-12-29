@@ -358,7 +358,6 @@ void QueueEvent(void* a, const void* b)
 }   // namespace ns_SendHUDMessage_DisplayQuestComplete
 
 // @f4 0x140ae2370
-namespace ns_SendHUDMessage_DisplayObjectiveStarted {
 extern "C" void* HUDCRC32_HDT_OBJECTIVE_ADDED;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
@@ -385,7 +384,6 @@ extern "C" void SendHUDMessage_DisplayObjectiveStarted(void* a)
     BSFixedStringCS_dtor(buf + 8);
     BSFixedString_dtor(buf);
 }
-}   // namespace ns_SendHUDMessage_DisplayObjectiveStarted
 
 // @f4 0x140ae23f0
 namespace ns_SendHUDMessage_DisplayObjectiveFailed {
@@ -581,7 +579,6 @@ extern "C" void SendHUDMessage_SetCharGenHUDMode(int index)
 }   // namespace ns_SendHUDMessage_SetCharGenHUDMode
 
 // @f4 0x140ae2690
-namespace ns_SendHUDMessage_SetPowerArmorMode {
 extern "C" void* HUDMode_QPowerArmor();
 extern "C" void* HUDMode_QInvalid();
 extern "C" void GenerateHUDMessage_SendHUDMessage(void* a, uint8_t b, void* c);
@@ -596,7 +593,6 @@ extern "C" void SendHUDMessage_SetPowerArmorMode(uint8_t flag)
         GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, flag, rbx);
     }
 }
-}   // namespace ns_SendHUDMessage_SetPowerArmorMode
 
 // @f4 0x140ae26e0
 namespace ns_SendHUDMessage_ClearMessages {
@@ -731,7 +727,6 @@ void HUDMenuUtils_WorldPtToScreenPt3(void* arWorldPt, float* arScreenPt)
 }   // namespace ns_HUDMenuUtils_WorldPtToScreenPt3
 
 // @f4 0x140ae2900
-namespace ns_SendHUDMessage_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -742,7 +737,6 @@ bool SendHUDMessage_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value
     }
     return false;
 }
-}   // namespace ns_SendHUDMessage_lambda_3917b636_operator_call
 
 // @f4 0x140ae2950
 namespace ns_SendHUDMessage_lambda_4b841932_operator_call {
@@ -832,7 +826,6 @@ void SendHUDMessage_RefreshMeters()
 }   // namespace ns_SendHUDMessage_RefreshMeters
 
 // @f4 0x140ae2a40
-namespace ns_SendHUDMessage_ShowHitIndicator {
 extern unsigned char HUDCRC32_HDT_SHOW_HIT_MARKER[];
 void GenerateHUDMessage_uint(void*, int, int, int);
 
@@ -840,7 +833,6 @@ void SendHUDMessage_ShowHitIndicator()
 {
     GenerateHUDMessage_uint(HUDCRC32_HDT_SHOW_HIT_MARKER, 0, 0, 0);
 }
-}   // namespace ns_SendHUDMessage_ShowHitIndicator
 
 // @f4 0x140ae2a60
 namespace ns_SendHUDMessage_SetForceShowMeter {
@@ -1092,7 +1084,6 @@ void SendNotificationEvent(Request* request)
 }   // namespace ns_SendNotificationEvent
 
 // @f4 0x140ae32b0
-namespace ns_SendHUDMessage_lambda_33594da9_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1103,7 +1094,6 @@ bool SendHUDMessage_lambda_33594da9_operator_call(uint32_t* key, uint64_t* value
     }
     return false;
 }
-}   // namespace ns_SendHUDMessage_lambda_33594da9_operator_call
 
 // @f4 0x140ae3330
 namespace ns_SendHUDMessage_lambda_7b1e95c9_operator_call {
@@ -1160,7 +1150,6 @@ bool SendHUDMessage_lambda_960bdbf7_helper_func_cdecl(ManagedObject* const& obje
 }   // namespace ns_SendHUDMessage_lambda_960bdbf7_helper_func_cdecl
 
 // @f4 0x140ae3490
-namespace ns_SendHUDMessage_lambda_ce000c75_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -1170,7 +1159,6 @@ bool SendHUDMessage_lambda_ce000c75_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_SendHUDMessage_lambda_ce000c75_operator_call
 
 // @f4 0x140ae34b0
 namespace ns_SendHUDMessage_lambda_ce000c75_helper_func_cdecl {
@@ -1598,7 +1586,6 @@ void* HUDData_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_HUDData_scalar_deleting_dtor
 
 // @f4 0x140ae3f20
-namespace ns_HUDDataBase_scalar_deleting_dtor {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void UIMessage_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -1621,7 +1608,6 @@ extern "C" void* HUDDataBase_scalar_deleting_dtor(void* self, int flags)
     }
     return p;
 }
-}   // namespace ns_HUDDataBase_scalar_deleting_dtor
 
 // @f4 0x140ae3fb0
 namespace ns_BSTEventSource_ClearHUDMessagesEvent_Notify {
@@ -2665,7 +2651,6 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_SendHUDMessage
 
 // @f4 0x142a81e90
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SendHUDMessage {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SendHUDMessage();
 
@@ -2673,7 +2658,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SendHUDMessag
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SendHUDMessage);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SendHUDMessage
 
 // @f4 0x142a81ea0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SendHUDMessage {
@@ -2710,7 +2694,6 @@ void init_DEG_15_SendHUDMessage()
 }   // namespace ns_init_DEG_15_SendHUDMessage
 
 // @f4 0x142a81ee0
-namespace ns_init_DEG_1_SendHUDMessage {
 extern float DEG_TO_RAD_SendHUDMessage;
 extern float DEG_1_SendHUDMessage;
 
@@ -2718,7 +2701,6 @@ void init_DEG_1_SendHUDMessage()
 {
     DEG_1_SendHUDMessage = DEG_TO_RAD_SendHUDMessage;
 }
-}   // namespace ns_init_DEG_1_SendHUDMessage
 
 // @f4 0x142a81f00
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SendHUDMessage {
@@ -2755,7 +2737,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_SendHUDMessage()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SendHUDMessage
 
 // @f4 0x142a81f50
-namespace ns_init_Movement_Constants_fSmallAngleS_SendHUDMessage {
 extern float DEG_1_SendHUDMessage;
 extern float fSmallAngleS_SendHUDMessage;
 
@@ -2763,7 +2744,6 @@ void init_Movement_Constants_fSmallAngleS_SendHUDMessage()
 {
     fSmallAngleS_SendHUDMessage = DEG_1_SendHUDMessage;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_SendHUDMessage
 
 // @f4 0x142a81f70
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SendHUDMessage {
@@ -2803,7 +2783,6 @@ void init_bhkConvert_vBS2HkScaleSC_SendHUDMessage()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_SendHUDMessage
 
 // @f4 0x142a81fd0
-namespace ns_init_bhkConvert_vHk2BSScaleSC_SendHUDMessage {
 extern float fHk2BSScaleSC_SendHUDMessage;
 extern float vHk2BSScaleSC_SendHUDMessage;
 extern float vHk2BSScaleSC_m128_f32_1_SendHUDMessage;
@@ -2816,7 +2795,6 @@ void init_bhkConvert_vHk2BSScaleSC_SendHUDMessage()
     vHk2BSScaleSC_m128_f32_1_SendHUDMessage = fHk2BSScaleSC_SendHUDMessage;
     vHk2BSScaleSC_m128_f32_2_SendHUDMessage = fHk2BSScaleSC_SendHUDMessage;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_SendHUDMessage
 
 // @f4 0x142bcb4c0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SendHUDMessage {
@@ -2855,10 +2833,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SendHUDMessa
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SendHUDMessage
 
 // @f4 0x142bcb540
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SendHUDMessage {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SendHUDMessage()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SendHUDMessage

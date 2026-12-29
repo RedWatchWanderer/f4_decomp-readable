@@ -47,7 +47,6 @@ TrackedObject* UIMessageQueue_ctor(TrackedObject* self)
 }   // namespace ns_UIMessageQueue_ctor
 
 // @f4 0x14204cb60
-namespace ns_UIMessageQueue_dtor {
 extern "C" void BSTArray_dtor_UIMessage(void* arg1);
 
 extern "C" {
@@ -60,7 +59,6 @@ extern "C" void UIMessageQueue_dtor(void* self)
     BSTArray_dtor_UIMessage((uint8_t*)self + 8);
     BSTSingletonSDMBase_pinstanceS_UIMessageQueue = 0;
 }
-}   // namespace ns_UIMessageQueue_dtor
 
 // @f4 0x14204cc90
 namespace ns_UIMessageQueue_HasMessage {
@@ -409,7 +407,6 @@ BSTArray<std::unique_ptr<UIMessage>, BSTSmallArrayHeapAllocator<512> >::ForEach<
 }   // namespace ns_BSTArray_ForEach_UIMessage
 
 // @f4 0x14204d350
-namespace ns_FindUIMessageFunc_operator_call {
 uint64_t BSFixedString_QLength(uint64_t);
 
 uint64_t FindUIMessageFunc_operator_call(uint64_t *argument1,int64_t *argument2)
@@ -425,4 +422,3 @@ uint64_t FindUIMessageFunc_operator_call(uint64_t *argument1,int64_t *argument2)
   }
   return 1;
 }
-}   // namespace ns_FindUIMessageFunc_operator_call

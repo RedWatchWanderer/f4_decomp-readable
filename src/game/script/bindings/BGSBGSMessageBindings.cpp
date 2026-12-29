@@ -416,7 +416,6 @@ bool BGSBGSMessageBindings_lambda_74a97519_operator_call(unsigned int* apValue, 
 }   // namespace ns_BGSBGSMessageBindings_lambda_74a97519_operator_call
 
 // @f4 0x1413afa80
-namespace ns_BGSBGSMessageBindings_lambda_1d8ab95c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -426,7 +425,6 @@ bool BGSBGSMessageBindings_lambda_1d8ab95c_operator_call(unsigned int* apValue, 
 		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_BGSBGSMessageBindings_lambda_1d8ab95c_operator_call
 
 // @f4 0x1413afb10
 namespace ns_BGSBGSMessageBindings_lambda_29576f70_operator_call {
@@ -1099,7 +1097,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSMessageBindings(void* 
 }   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSMessageBindings
 
 // @f4 0x1413b0310
-namespace ns_BSScript_NativeFunction6_scalar_deleting_dtor_BGSMessage {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1119,7 +1116,6 @@ void* BSScript_NativeFunction6_scalar_deleting_dtor_BGSMessage(void* apArg1, int
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction6_scalar_deleting_dtor_BGSMessage
 
 // @f4 0x1413b0370
 namespace ns_BSScript_NativeFunction9_scalar_deleting_dtor_BGSMessage {
@@ -1926,7 +1922,6 @@ void init_bhkConvert_fBS2HkScaleSC_BGSBGSMessageBindings()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSBGSMessageBindings
 
 // @f4 0x142ad7230
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSBGSMessageBindings {
 extern float DEG_15_BGSBGSMessageBindings;
 extern float fMaxAngleToConsiderForwardC_BGSBGSMessageBindings;
 
@@ -1934,7 +1929,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSBGSMessageBindings()
 {
     fMaxAngleToConsiderForwardC_BGSBGSMessageBindings = DEG_15_BGSBGSMessageBindings;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSBGSMessageBindings
 
 // @f4 0x142ad7250
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSBGSMessageBindings {
@@ -2037,7 +2031,6 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSMessageBindings(
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSMessageBindings
 
 // @f4 0x142ad7380
-namespace ns_init_ScriptShared_sUserFlagConditional_BGSBGSMessageBindings {
 class BSFixedString;
 extern BSFixedString sUserFlagConditional_BGSBGSMessageBindings;
 
@@ -2050,7 +2043,6 @@ void init_ScriptShared_sUserFlagConditional_BGSBGSMessageBindings()
     BSFixedString_ctor_char(&sUserFlagConditional_BGSBGSMessageBindings, "conditional");
     atexit_atonexit(atexit_ScriptShared_sUserFlagConditional_BGSBGSMessageBindings);
 }
-}   // namespace ns_init_ScriptShared_sUserFlagConditional_BGSBGSMessageBindings
 
 // @f4 0x142ad73b0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSBGSMessageBindings {
@@ -2141,14 +2133,12 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSMessageBindings() { BSFixedS
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSMessageBindings
 
 // @f4 0x142bf8bb0
-namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSMessageBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSMessageBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSMessageBindings() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BGSBGSMessageBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSMessageBindings
 
 // @f4 0x142bf8bc0
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSBGSMessageBindings {

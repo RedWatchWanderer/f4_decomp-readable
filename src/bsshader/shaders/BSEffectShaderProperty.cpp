@@ -314,7 +314,6 @@ void BSEffectShaderProperty_LinkObject(Owner* self, RenderState* state)
 }   // namespace ns_BSEffectShaderProperty_LinkObject
 
 // @f4 0x1427ca800
-namespace ns_BSEffectShaderProperty_RegisterStreamables {
 void BSShaderProperty_RegisterStreamables();
 
 void BSEffectShaderProperty_RegisterStreamables(void)
@@ -322,7 +321,6 @@ void BSEffectShaderProperty_RegisterStreamables(void)
     BSShaderProperty_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSEffectShaderProperty_RegisterStreamables
 
 // @f4 0x1427ca810
 namespace ns_BSEffectShaderProperty_SaveBinary {
@@ -423,7 +421,6 @@ void BSEffectShaderProperty_SaveBinary(EffectShader* self, Stream* stream)
 }   // namespace ns_BSEffectShaderProperty_SaveBinary
 
 // @f4 0x1427ca9d0
-namespace ns_BSEffectShaderProperty_IsEqual {
 void BSShaderProperty_IsEqual();
 
 void BSEffectShaderProperty_IsEqual(void)
@@ -431,7 +428,6 @@ void BSEffectShaderProperty_IsEqual(void)
     BSShaderProperty_IsEqual();
     return;
 }
-}   // namespace ns_BSEffectShaderProperty_IsEqual
 
 // @f4 0x1427ca9e0
 namespace ns_BSEffectShaderProperty_CreateObject {
@@ -479,7 +475,6 @@ void* AllocWithTag()
 }   // namespace ns_BSEffectShaderProperty_CreateObject
 
 // @f4 0x1427caa70
-namespace ns_BSEffectShaderProperty_PostLinkObject {
 struct BSEffectShaderProperty;
 struct NiStream;
 
@@ -493,7 +488,6 @@ void BSEffectShaderProperty_PostLinkObject(BSEffectShaderProperty* property, NiS
     BSShaderProperty_PostLinkObject(property, stream);
     etMemContextS = previousContext;
 }
-}   // namespace ns_BSEffectShaderProperty_PostLinkObject
 
 // @f4 0x1427caac0
 namespace ns_BSEffectShaderProperty_ctor {
@@ -524,14 +518,12 @@ extern "C" BSEffectShaderProperty* BSEffectShaderProperty_ctor(BSEffectShaderPro
 }   // namespace ns_BSEffectShaderProperty_ctor
 
 // @f4 0x1427cab50
-namespace ns_BSEffectShaderProperty_QShader {
 class BSEffectShaderProperty;
 
 int BSEffectShaderProperty_QShader(const BSEffectShaderProperty*)
 {
     return 0;
 }
-}   // namespace ns_BSEffectShaderProperty_QShader
 
 // @f4 0x1427cab60
 namespace ns_BSEffectShaderProperty_SetupGeometry {
@@ -811,7 +803,6 @@ void Owner::BSEffectShaderProperty_LoadTextures()
 }   // namespace ns_BSEffectShaderProperty_LoadTextures
 
 // @f4 0x1427cb7c0
-namespace ns_BSEffectShaderProperty_SetBaseColorRecurse {
 // Second argument points at an 8-byte value the callee reads.
 void BSVisit_TraverseScenegraphAVObjects_DoSetColor(void* owner, void* value);
 
@@ -820,10 +811,8 @@ void BSEffectShaderProperty_SetBaseColorRecurse(void* owner, void* value)
     void* saved = value;
     BSVisit_TraverseScenegraphAVObjects_DoSetColor(owner, &saved);
 }
-}   // namespace ns_BSEffectShaderProperty_SetBaseColorRecurse
 
 // @f4 0x1427cb7e0
-namespace ns_BSEffectShaderProperty_SetBaseColorAlphaRecurse {
 extern "C" void BSVisit_TraverseScenegraphAVObjects_DoSetColorAlpha(void* self, float* vec);
 
 extern "C" void BSEffectShaderProperty_SetBaseColorAlphaRecurse(void* self, float val)
@@ -832,7 +821,6 @@ extern "C" void BSEffectShaderProperty_SetBaseColorAlphaRecurse(void* self, floa
     vec[0] = val;
     BSVisit_TraverseScenegraphAVObjects_DoSetColorAlpha(self, vec);
 }
-}   // namespace ns_BSEffectShaderProperty_SetBaseColorAlphaRecurse
 
 // @f4 0x1427cb800
 namespace ns_BSEffectShaderProperty_DetermineTechniqueID {
@@ -1195,7 +1183,6 @@ void NiStreamSaveBinary_NiColorA(NiStream& stream, const NiColorA& color)
 }   // namespace ns_NiStreamSaveBinary_NiColorA
 
 // @f4 0x1427cbc90
-namespace ns_BSVisit_TraverseScenegraphAVObjects_DoSetColor {
 struct TraversalVisitor;
 
 int DoSetColor_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -1222,10 +1209,8 @@ int BSVisit_TraverseScenegraphAVObjects_DoSetColor(TraversalNode* node, Traversa
     }
     return result;
 }
-}   // namespace ns_BSVisit_TraverseScenegraphAVObjects_DoSetColor
 
 // @f4 0x1427cbd60
-namespace ns_BSVisit_TraverseScenegraphAVObjects_DoSetColorAlpha {
 struct TraversalVisitor;
 
 int DoSetColorAlpha_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -1252,7 +1237,6 @@ int BSVisit_TraverseScenegraphAVObjects_DoSetColorAlpha(TraversalNode* node, Tra
     }
     return result;
 }
-}   // namespace ns_BSVisit_TraverseScenegraphAVObjects_DoSetColorAlpha
 
 // @f4 0x1427cbe60
 namespace ns_DoSetColor_operator_call {
@@ -1445,14 +1429,12 @@ float BSEffectShaderMaterial_GetLightingInfluence(Object* object)
 }   // namespace ns_BSEffectShaderMaterial_GetLightingInfluence
 
 // @f4 0x1427cc020
-namespace ns_BSEffectShaderProperty_GetMaterialType {
 class BSEffectShaderProperty;
 
 unsigned int BSEffectShaderProperty_GetMaterialType(const BSEffectShaderProperty*)
 {
     return 1u;
 }
-}   // namespace ns_BSEffectShaderProperty_GetMaterialType
 
 // @f4 0x1427cc030
 namespace ns_BSEffectShaderProperty_GetRTTI {
@@ -1500,13 +1482,11 @@ uint32_t NiParticles_GetSubTextureOffsetCount(Object* object)
 }   // namespace ns_NiParticles_GetSubTextureOffsetCount
 
 // @f4 0x1427cc060
-namespace ns_BSShaderManager_IsDepthRenderMode {
 // True for the values 13 to 17.
 bool BSShaderManager_IsDepthRenderMode(uint32_t value)
 {
     return value - 13 <= 4;
 }
-}   // namespace ns_BSShaderManager_IsDepthRenderMode
 
 // @f4 0x1427cc070
 namespace ns_NiStream_IsFlagSet {
@@ -1540,12 +1520,10 @@ uint32_t Flags::BSFadeNode_IsMeshLODLevelChanged() const
 }   // namespace ns_BSFadeNode_IsMeshLODLevelChanged
 
 // @f4 0x1427cc090
-namespace ns_BSShaderAccumulator_Q1stPerson {
 uint32_t BSShaderAccumulator_Q1stPerson(const void* self)
 {
     return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0xb0);
 }
-}   // namespace ns_BSShaderAccumulator_Q1stPerson
 
 // @f4 0x1427cc0a0
 namespace ns_BSEffectShaderProperty_QBaseColorScale {
@@ -1713,14 +1691,12 @@ void* Object::BSEffectShaderProperty_QNormalMap() const
 }   // namespace ns_BSEffectShaderProperty_QNormalMap
 
 // @f4 0x1427cc120
-namespace ns_BSRenderPass_QNumLights {
 struct Object;
 
 uint8_t BSRenderPass_QNumLights(const Object *object)
 {
     return *reinterpret_cast<const uint8_t *>(reinterpret_cast<const char *>(object) + 0x50);
 }
-}   // namespace ns_BSRenderPass_QNumLights
 
 // @f4 0x1427cc130
 namespace ns_BSEffectShaderProperty_QSoftFalloffDepth {
@@ -1758,15 +1734,12 @@ unsigned int BSParticleShaderEmitter_QType(UnkObject* self) {
 }   // namespace ns_BSParticleShaderEmitter_QType
 
 // @f4 0x1427cc170
-namespace ns_NiStream_ShouldLoadTextures {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskWordAt3D6By1(const uint16_t* fields) {
     return static_cast<uint32_t>(fields[491]) & 0x1;
 }
-}   // namespace ns_NiStream_ShouldLoadTextures
 
 // @f4 0x142b49c50
-namespace ns_init_BSEffectShaderProperty_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSEffectShaderProperty_ms_RTTI;
@@ -1778,4 +1751,3 @@ void init_BSEffectShaderProperty_ms_RTTI()
 {
     NiRTTI_ctor(&BSEffectShaderProperty_ms_RTTI, "BSEffectShaderProperty", &BSShaderProperty_ms_RTTI);
 }
-}   // namespace ns_init_BSEffectShaderProperty_ms_RTTI

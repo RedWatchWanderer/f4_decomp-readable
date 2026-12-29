@@ -4,17 +4,14 @@
 #include <stdint.h>
 
 // @f4 0x141de78a0
-namespace ns_hkbTimerModifier_staticClass {
 extern unsigned char hkbTimerModifierClass[];
 
 void* hkbTimerModifier_staticClass()
 {
     return hkbTimerModifierClass;
 }
-}   // namespace ns_hkbTimerModifier_staticClass
 
 // @f4 0x141de78b0
-namespace ns_finishLoadedObjecthkbTimerModifier {
 void hkbTimerModifier_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbTimerModifier(void* object)
@@ -22,7 +19,6 @@ void finishLoadedObjecthkbTimerModifier(void* object)
     if (object != 0)
         hkbTimerModifier_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthkbTimerModifier
 
 // @f4 0x141de78d0
 namespace ns_cleanupLoadedObjecthkbTimerModifier {
@@ -72,7 +68,6 @@ void* getVtablehkbTimerModifier()
 }   // namespace ns_getVtablehkbTimerModifier
 
 // @f4 0x142affe70
-namespace ns_init_hkbTimerModifierClass {
 extern unsigned char hkbTimerModifier_Members[];
 extern unsigned char hkbTimerModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -84,10 +79,8 @@ void init_hkbTimerModifierClass()
 {
     hkClass_ctor(hkbTimerModifierClass, "hkbTimerModifier", hkbModifierClass, 120, 0, 0, 0, 0, hkbTimerModifier_Members, 3, hkbTimerModifier_Default, 0, 0, 1);
 }
-}   // namespace ns_init_hkbTimerModifierClass
 
 // @f4 0x142affee0
-namespace ns_init_hkbTimerModifierTypeInfo {
 extern const void* hkbTimerModifierTypeInfo;
 extern const void* hkbTimerModifierTypeInfo_m_scopedName;
 extern void (*hkbTimerModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -110,4 +103,3 @@ void init_hkbTimerModifierTypeInfo()
 	hkbTimerModifierTypeInfo_m_vtable = pResult;
 	hkbTimerModifierTypeInfo_m_size = 0x78;
 }
-}   // namespace ns_init_hkbTimerModifierTypeInfo

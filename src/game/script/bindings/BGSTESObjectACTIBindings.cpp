@@ -495,7 +495,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectACTIBindings()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectACTIBindings
 
 // @f4 0x142adb430
-namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectACTIBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESObjectACTIBindings[];
 void BSFixedString_ctor_char(void*, void*);
@@ -507,7 +506,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectACTIBindings()
     BSFixedString_ctor_char(sEmptyStateNameC_BGSTESObjectACTIBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectACTIBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectACTIBindings
 
 // @f4 0x142adb460
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESObjectACTIBindings {
@@ -557,14 +555,12 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectACTIBindin
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectACTIBindings
 
 // @f4 0x142bfa430
-namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESObjectACTIBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sBaseObjectNameC_BGSTESObjectACTIBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESObjectACTIBindings() { BSFixedString_dtor(&sBaseObjectNameC_BGSTESObjectACTIBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESObjectACTIBindings
 
 // @f4 0x142bfa440
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectACTIBindings {
@@ -597,11 +593,9 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectACTIBindings() { BSFix
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectACTIBindings
 
 // @f4 0x142bfa470
-namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectACTIBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sUngroupedPropertyGroupNameC_BGSTESObjectACTIBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectACTIBindings() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BGSTESObjectACTIBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectACTIBindings

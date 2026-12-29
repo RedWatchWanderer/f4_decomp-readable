@@ -38,7 +38,6 @@ void NiAlphaAccumulator_CopyMembers(Object* apThis, Arg1* apArg1)
 }   // namespace ns_NiAlphaAccumulator_CopyMembers
 
 // @f4 0x141bcf8a0
-namespace ns_NiAlphaAccumulator_LoadBinary {
 void NiBackToFrontAccumulator_LoadBinary();
 
 void NiAlphaAccumulator_LoadBinary(void)
@@ -46,10 +45,8 @@ void NiAlphaAccumulator_LoadBinary(void)
     NiBackToFrontAccumulator_LoadBinary();
     return;
 }
-}   // namespace ns_NiAlphaAccumulator_LoadBinary
 
 // @f4 0x141bcf8b0
-namespace ns_NiAlphaAccumulator_LinkObject {
 void NiBackToFrontAccumulator_LinkObject();
 
 void NiAlphaAccumulator_LinkObject(void)
@@ -57,10 +54,8 @@ void NiAlphaAccumulator_LinkObject(void)
     NiBackToFrontAccumulator_LinkObject();
     return;
 }
-}   // namespace ns_NiAlphaAccumulator_LinkObject
 
 // @f4 0x141bcf8c0
-namespace ns_NiAlphaAccumulator_RegisterStreamables {
 void NiBackToFrontAccumulator_RegisterStreamables();
 
 void NiAlphaAccumulator_RegisterStreamables(void)
@@ -68,10 +63,8 @@ void NiAlphaAccumulator_RegisterStreamables(void)
     NiBackToFrontAccumulator_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiAlphaAccumulator_RegisterStreamables
 
 // @f4 0x141bcf8d0
-namespace ns_NiAlphaAccumulator_SaveBinary {
 void NiBackToFrontAccumulator_SaveBinary();
 
 void NiAlphaAccumulator_SaveBinary(void)
@@ -79,10 +72,8 @@ void NiAlphaAccumulator_SaveBinary(void)
     NiBackToFrontAccumulator_SaveBinary();
     return;
 }
-}   // namespace ns_NiAlphaAccumulator_SaveBinary
 
 // @f4 0x141bcf8e0
-namespace ns_NiAlphaAccumulator_IsEqual {
 unsigned char NiBackToFrontAccumulator_IsEqual();
 
 bool NiAlphaAccumulator_IsEqual()
@@ -90,7 +81,6 @@ bool NiAlphaAccumulator_IsEqual()
     unsigned char result = NiBackToFrontAccumulator_IsEqual();
     return result != 0;
 }
-}   // namespace ns_NiAlphaAccumulator_IsEqual
 
 // @f4 0x141bcf900
 namespace ns_NiAlphaAccumulator_CreateObject {
@@ -184,7 +174,6 @@ Self* NiAlphaAccumulator_ctor(Self* self)
 }   // namespace ns_NiAlphaAccumulator_ctor
 
 // @f4 0x141bcfa00
-namespace ns_NiAlphaAccumulator_dtor {
 extern const char NiAlphaAccumulator_vftable[];
 void NiBackToFrontAccumulator_dtor(DispatchObject* self);
 
@@ -193,29 +182,23 @@ void NiAlphaAccumulator_dtor(DispatchObject* self)
     self->dispatch = NiAlphaAccumulator_vftable;
     NiBackToFrontAccumulator_dtor(self);
 }
-}   // namespace ns_NiAlphaAccumulator_dtor
 
 // @f4 0x141bcfa20
-namespace ns_NiAlphaAccumulator_RegisterObjectArray {
 class NiAlphaAccumulator;
 
 void NiAlphaAccumulator_RegisterObjectArray(NiAlphaAccumulator*)
 {
 }
-}   // namespace ns_NiAlphaAccumulator_RegisterObjectArray
 
 // @f4 0x141bcfa30
-namespace ns_NiAlphaAccumulator_RegisterObject {
 class NiAlphaAccumulator;
 
 bool NiAlphaAccumulator_RegisterObject(const NiAlphaAccumulator*)
 {
     return false;
 }
-}   // namespace ns_NiAlphaAccumulator_RegisterObject
 
 // @f4 0x141bcfa40
-namespace ns_CreateNS_NiAlphaAccumulator_Create {
 void NiAlphaAccumulator_CreateObject();
 
 void CreateNS_NiAlphaAccumulator_Create(void)
@@ -223,7 +206,6 @@ void CreateNS_NiAlphaAccumulator_Create(void)
     NiAlphaAccumulator_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiAlphaAccumulator_Create
 
 // @f4 0x141bcfa50
 namespace ns_NiAlphaAccumulator_scalar_deleting_dtor {
@@ -275,25 +257,20 @@ const NiRTTI* NiAlphaAccumulator::GetRTTI() const
 }   // namespace ns_NiAlphaAccumulator_GetRTTI
 
 // @f4 0x141bcfac0
-namespace ns_NiAccumulator_StartGroupingAlphas {
 class NiAlphaAccumulator;
 
 void NiAccumulator_StartGroupingAlphas(NiAlphaAccumulator*)
 {
 }
-}   // namespace ns_NiAccumulator_StartGroupingAlphas
 
 // @f4 0x141bcfad0
-namespace ns_NiAccumulator_StopGroupingAlphas {
 class NiAlphaAccumulator;
 
 void NiAccumulator_StopGroupingAlphas(NiAlphaAccumulator*)
 {
 }
-}   // namespace ns_NiAccumulator_StopGroupingAlphas
 
 // @f4 0x142aefd50
-namespace ns_init_NiAlphaAccumulator_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiAlphaAccumulator_ms_RTTI;
@@ -305,4 +282,3 @@ void init_NiAlphaAccumulator_ms_RTTI()
 {
     NiRTTI_ctor(&NiAlphaAccumulator_ms_RTTI, "NiAlphaAccumulator", &NiBackToFrontAccumulator_ms_RTTI);
 }
-}   // namespace ns_init_NiAlphaAccumulator_ms_RTTI

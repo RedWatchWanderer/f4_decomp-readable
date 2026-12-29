@@ -11,8 +11,6 @@ SettingT<INISettingCollection> bWarnOnMaterialCollisions("bWarnOnMaterialCollisi
 }   // namespace ns_init_bWarnOnMaterialCollisions
 
 // @f4 0x142c09dc0
-namespace ns_atexit_bWarnOnMaterialCollisions {
 // src: PC_PDB_2019 0x142b4caa0: bWarnOnMaterialCollisions. One definition, two functions: its dynamic initializer 0x142b4caa0 and its atexit
 // destructor 0x142c09dc0.
 SettingT<INISettingCollection> bWarnOnMaterialCollisions("bWarnOnMaterialCollisions:General", false);
-}   // namespace ns_atexit_bWarnOnMaterialCollisions

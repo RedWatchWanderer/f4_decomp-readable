@@ -9,7 +9,6 @@
 #include "fields/hkbSyncVariableSetup.h"
 
 // @f4 0x1418d1690
-namespace ns_hkbSyncVariableSetup_setRootBehavior {
 void hkbSyncVariableSetup_setRootBehavior(uint64_t *self,int64_t rootBehavior)
 {
   int64_t value1;
@@ -25,10 +24,8 @@ void hkbSyncVariableSetup_setRootBehavior(uint64_t *self,int64_t rootBehavior)
   *(uint32_t *)(self + 8) = *(uint32_t *)(value1 + 0x58);
   return;
 }
-}   // namespace ns_hkbSyncVariableSetup_setRootBehavior
 
 // @f4 0x1418d16d0
-namespace ns_hkbSyncVariableSetup_setCurrentBehavior {
 void hkbSyncVariableSetup_setCurrentBehavior(int64_t self,int64_t currentBehavior)
 {
   int64_t value1;
@@ -48,7 +45,6 @@ void hkbSyncVariableSetup_setCurrentBehavior(int64_t self,int64_t currentBehavio
   *(uint32_t *)&((fields::hkbSyncVariableSetup *)self)->m_numCharacterPropertyInfos = *(uint32_t *)(value1 + 0x38);
   return;
 }
-}   // namespace ns_hkbSyncVariableSetup_setCurrentBehavior
 
 // @f4 0x1418d1730
 namespace ns_hkbSyncVariableSetup_setCharacterSetup {
@@ -382,27 +378,22 @@ void* hkbVariableBindingSetUtils::computeMemberDataPtr(const hkbVariableBindingS
 }   // namespace ns_hkbVariableBindingSetUtils_computeMemberDataPtr
 
 // @f4 0x1418d1b70
-namespace ns_hkMath_clamp_bool_bool_bool {
 bool hkMath_clamp_bool_bool_bool(bool x, bool mi, bool ma)
 {
     if (x < mi)
         return mi;
     return x > ma ? ma : x;
 }
-}   // namespace ns_hkMath_clamp_bool_bool_bool
 
 // @f4 0x1418d1ba0
-namespace ns_hkMath_clamp_signed_char_signed_char_signed_char {
 uint8_t hkMath_clamp_signed_char_signed_char_signed_char(int8_t first, int8_t second, int8_t third)
 {
     if (first < second)
         return second;
     return first > third ? third : first;
 }
-}   // namespace ns_hkMath_clamp_signed_char_signed_char_signed_char
 
 // @f4 0x1418d1bd0
-namespace ns_hkMath_clamp_short_short_short {
 int hkMath_clamp_short_short_short(unsigned short apArg1, unsigned short apArg2, unsigned short apArg3)
 {
     if ((short)apArg1 < (short)apArg2)
@@ -411,10 +402,8 @@ int hkMath_clamp_short_short_short(unsigned short apArg1, unsigned short apArg2,
     }
     return ((short)apArg1 > (short)apArg3 ? apArg3 : apArg1);
 }
-}   // namespace ns_hkMath_clamp_short_short_short
 
 // @f4 0x1418d1bf0
-namespace ns_hkMath_clamp_int_int_int_hkbVariableBindingSetUtils {
 int hkMath_clamp_int_int_int_hkbVariableBindingSetUtils(int apArg1, int apArg2, int apArg3)
 {
     if (apArg1 < apArg2)
@@ -423,15 +412,12 @@ int hkMath_clamp_int_int_int_hkbVariableBindingSetUtils(int apArg1, int apArg2, 
     }
     return (apArg1 > apArg3 ? apArg3 : apArg1);
 }
-}   // namespace ns_hkMath_clamp_int_int_int_hkbVariableBindingSetUtils
 
 // @f4 0x1418d1c10
-namespace ns_hkbVariableBindingSetUtils_checkIsFinite_signed_char {
 bool hkbVariableBindingSetUtils_checkIsFinite_signed_char()
 {
     return true;
 }
-}   // namespace ns_hkbVariableBindingSetUtils_checkIsFinite_signed_char
 
 // @f4 0x1418d1c20
 namespace ns_hkbVariableBindingSetUtils_checkIsFinite_short {
@@ -484,12 +470,10 @@ bool hkbVariableBindingSetUtils::checkIsFinite<float>(float value)  // src: PC_P
 }   // namespace ns_hkbVariableBindingSetUtils_checkIsFinite_float
 
 // @f4 0x1418d1c60
-namespace ns_hkbVariableBindingSetUtils_checkIsFinite_bool {
 bool hkbVariableBindingSetUtils_checkIsFinite_bool()
 {
     return true;
 }
-}   // namespace ns_hkbVariableBindingSetUtils_checkIsFinite_bool
 
 // @f4 0x1418d1c70
 namespace ns_hkbVariableBindingSetUtils_copyVariableToMemberInternal_signed_char {
@@ -937,9 +921,7 @@ unsigned int hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_conver
 }   // namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_signed_char_int
 
 // @f4 0x1418d2520
-namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_signed_char_float {
 signed char hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_signed_char_float(float* m) { return (signed char)*m; }
-}   // namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_signed_char_float
 
 // @f4 0x1418d2530
 namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_short_signed {
@@ -987,9 +969,7 @@ unsigned int hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_conver
 }   // namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_short_int
 
 // @f4 0x1418d2560
-namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_short_float {
 signed char hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_short_float(float* m) { return (signed char)*m; }
-}   // namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_short_float
 
 // @f4 0x1418d2570
 namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_int_signed {
@@ -1045,43 +1025,33 @@ int (*g_pfnConvertIntToInt)(int*) = &IntToIntConverter::convert;
 }   // namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_int
 
 // @f4 0x1418d25a0
-namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_int_float {
 signed char hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_int_float(float* m) { return (signed char)*m; }
-}   // namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_int_float
 
 // @f4 0x1418d25b0
-namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_float_signed {
 float hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_float_signed(const int8_t* value)
 {
     return (float)*value;
 }
-}   // namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_float_signed
 
 // @f4 0x1418d25c0
-namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_float_short {
 float hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_float_short(const int16_t* value)
 {
     return (float)*value;
 }
-}   // namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_float_short
 
 // @f4 0x1418d25d0
-namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_float_int {
 // Converts the int the pointer refers to into the low lane of a float vector.
 __m128 hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_float_int(const int* value)
 {
     return _mm_cvtepi32_ps(_mm_cvtsi32_si128(*value));
 }
-}   // namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_float_int
 
 // @f4 0x1418d25e0
-namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_float {
 // Returns the float stored at the start of the given object.
 float hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_float(const float* value)
 {
     return *value;
 }
-}   // namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_float
 
 // @f4 0x1418d25f0
 namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_bool_signed {

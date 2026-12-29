@@ -95,7 +95,6 @@ Object2* hknpBSMouseSpringAction_ctor(Object2* apArg1, Object* apArg2)
 }   // namespace ns_hknpBSMouseSpringAction_ctor
 
 // @f4 0x141dc2020
-namespace ns_hknpBSMouseSpringAction_applyAction {
 void hknpBSMouseSpringAction_applyAction_bool(void*, void*, void*, unsigned char);
 
 int hknpBSMouseSpringAction_applyAction(void* apArg1, void* apArg2, void* apArg3)
@@ -103,10 +102,8 @@ int hknpBSMouseSpringAction_applyAction(void* apArg1, void* apArg2, void* apArg3
     hknpBSMouseSpringAction_applyAction_bool(apArg1, apArg2, apArg3, 1);
     return 0;
 }
-}   // namespace ns_hknpBSMouseSpringAction_applyAction
 
 // @f4 0x141dc2040
-namespace ns_hknpBSMouseSpringAction_applyActionForPhysicsUpdate {
 void hknpBSMouseSpringAction_applyAction_bool(void*, void*, void*, int);
 
 int hknpBSMouseSpringAction_applyActionForPhysicsUpdate(void* apArg1, void* apArg2, void* apArg3)
@@ -114,7 +111,6 @@ int hknpBSMouseSpringAction_applyActionForPhysicsUpdate(void* apArg1, void* apAr
     hknpBSMouseSpringAction_applyAction_bool(apArg1, apArg2, apArg3, 0);
     return 0;
 }
-}   // namespace ns_hknpBSMouseSpringAction_applyActionForPhysicsUpdate
 
 // @f4 0x141dc2060
 namespace ns_hknpBSMouseSpringAction_setWorldPosition {
@@ -207,7 +203,6 @@ void* hknpBSMouseSpringAction_getLocalPosition(Object* apArg1)
 }   // namespace ns_hknpBSMouseSpringAction_getLocalPosition
 
 // @f4 0x141dc2640
-namespace ns_hknpBSMouseSpringAction_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -221,7 +216,6 @@ void hknpBSMouseSpringAction_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpBSMouseSpringAction_operator_delete
 
 // @f4 0x141dc2690
 namespace ns_hknpBSMouseSpringAction_scalar_deleting_dtor {
@@ -268,7 +262,6 @@ void* hknpBSMouseSpringAction_ScalarDeletingDestructor(hknpBSMouseSpringAction* 
 }   // namespace ns_hknpBSMouseSpringAction_scalar_deleting_dtor
 
 // @f4 0x142af8bc0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_hknpBSMouseSpringAction {
 extern float fHk2BSScaleSC_hknpBSMouseSpringAction;
 extern float fBS2HkScaleSC_hknpBSMouseSpringAction;
 
@@ -277,10 +270,8 @@ void init_bhkConvert_fBS2HkScaleSC_hknpBSMouseSpringAction()
 {
     fBS2HkScaleSC_hknpBSMouseSpringAction = 1.0f / fHk2BSScaleSC_hknpBSMouseSpringAction;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_hknpBSMouseSpringAction
 
 // @f4 0x142af8be0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_hknpBSMouseSpringAction {
 extern float fBS2HkScaleSC_hknpBSMouseSpringAction;
 extern float vBS2HkScaleSC_hknpBSMouseSpringAction;
 extern float vBS2HkScaleSC_m128_f32_1_hknpBSMouseSpringAction;
@@ -292,4 +283,3 @@ void init_bhkConvert_vBS2HkScaleSC_hknpBSMouseSpringAction()
 	vBS2HkScaleSC_m128_f32_1_hknpBSMouseSpringAction = fBS2HkScaleSC_hknpBSMouseSpringAction;
 	vBS2HkScaleSC_m128_f32_2_hknpBSMouseSpringAction = fBS2HkScaleSC_hknpBSMouseSpringAction;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_hknpBSMouseSpringAction

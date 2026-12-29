@@ -4574,11 +4574,9 @@ SettingT<INISettingCollection> bShowInventory3D("bShowInventory3D:Interface", tr
 }   // namespace ns_init_bShowInventory3D
 
 // @f4 0x142ac9fc0
-namespace ns_init_fInventory3DBoundRadiusMult {
 // src: PC_PDB_2019 0x142ac9fc0: fInventory3DBoundRadiusMult. One definition, two functions: its dynamic initializer 0x142ac9fc0 and its atexit
 // destructor 0x142bf2690.
 SettingT<INISettingCollection> fInventory3DBoundRadiusMult("fInventory3DBoundRadiusMult:Interface", 0.01f);
-}   // namespace ns_init_fInventory3DBoundRadiusMult
 
 // @f4 0x142aca030
 namespace ns_init_fInventory3DBoundRadiusScale {
@@ -4588,11 +4586,9 @@ SettingT<INISettingCollection> fInventory3DBoundRadiusScale("fInventory3DBoundRa
 }   // namespace ns_init_fInventory3DBoundRadiusScale
 
 // @f4 0x142aca0a0
-namespace ns_init_fInventory3DItemPosX {
 // src: PC_PDB_2019 0x142aca0a0: fInventory3DItemPosX. One definition, two functions: its dynamic initializer 0x142aca0a0 and its atexit
 // destructor 0x142bf2710.
 SettingT<INISettingCollection> fInventory3DItemPosX("fInventory3DItemPosX:Interface", 0.0f);
-}   // namespace ns_init_fInventory3DItemPosX
 
 // @f4 0x142aca650
 namespace ns_init_fInventory3DItemScreenPosY {
@@ -4602,11 +4598,9 @@ SettingT<INISettingCollection> fInventory3DItemScreenPosY("fInventory3DItemScree
 }   // namespace ns_init_fInventory3DItemScreenPosY
 
 // @f4 0x142aca6c0
-namespace ns_init_fInventory3DItemZoomScale {
 // src: PC_PDB_2019 0x142aca6c0: fInventory3DItemZoomScale. One definition, two functions: its dynamic initializer 0x142aca6c0 and its atexit
 // destructor 0x142bf2a90.
 SettingT<INISettingCollection> fInventory3DItemZoomScale("fInventory3DItemZoomScale:Interface", 2.25f);
-}   // namespace ns_init_fInventory3DItemZoomScale
 
 // @f4 0x142aca730
 namespace ns_init_fInventory3DItemZoomSpeed {
@@ -4616,11 +4610,9 @@ SettingT<INISettingCollection> fInventory3DItemZoomSpeed("fInventory3DItemZoomSp
 }   // namespace ns_init_fInventory3DItemZoomSpeed
 
 // @f4 0x142bf2650
-namespace ns_atexit_bShowInventory3D {
 // src: PC_PDB_2019 0x142ac9f40: bShowInventory3D. One definition, two functions: its dynamic initializer 0x142ac9f40 and its atexit
 // destructor 0x142bf2650.
 SettingT<INISettingCollection> bShowInventory3D("bShowInventory3D:Interface", true);
-}   // namespace ns_atexit_bShowInventory3D
 
 // @f4 0x142bf2690
 namespace ns_atexit_fInventory3DBoundRadiusMult {
@@ -4630,11 +4622,9 @@ SettingT<INISettingCollection> fInventory3DBoundRadiusMult("fInventory3DBoundRad
 }   // namespace ns_atexit_fInventory3DBoundRadiusMult
 
 // @f4 0x142bf26d0
-namespace ns_atexit_fInventory3DBoundRadiusScale {
 // src: PC_PDB_2019 0x142aca030: fInventory3DBoundRadiusScale. One definition, two functions: its dynamic initializer 0x142aca030 and its atexit
 // destructor 0x142bf26d0.
 SettingT<INISettingCollection> fInventory3DBoundRadiusScale("fInventory3DBoundRadiusScale:Interface", 12.5f);
-}   // namespace ns_atexit_fInventory3DBoundRadiusScale
 
 // @f4 0x142bf2710
 namespace ns_atexit_fInventory3DItemPosX {
@@ -4644,11 +4634,9 @@ SettingT<INISettingCollection> fInventory3DItemPosX("fInventory3DItemPosX:Interf
 }   // namespace ns_atexit_fInventory3DItemPosX
 
 // @f4 0x142bf2750
-namespace ns_atexit_fInventory3DItemPosXWide {
 // src: PC_PDB_2019 0x142aca110: fInventory3DItemPosXWide. One definition, two functions: its dynamic initializer 0x142aca110 and its atexit
 // destructor 0x142bf2750.
 SettingT<INISettingCollection> fInventory3DItemPosXWide("fInventory3DItemPosXWide:Interface", 0.0f);
-}   // namespace ns_atexit_fInventory3DItemPosXWide
 
 // @f4 0x142bf2790
 namespace ns_atexit_fInventory3DItemPosY {
@@ -4658,11 +4646,9 @@ SettingT<INISettingCollection> fInventory3DItemPosY("fInventory3DItemPosY:Interf
 }   // namespace ns_atexit_fInventory3DItemPosY
 
 // @f4 0x142bf27d0
-namespace ns_atexit_fInventory3DItemPosYOffset {
 // src: PC_PDB_2019 0x142aca1f0: fInventory3DItemPosYOffset. One definition, two functions: its dynamic initializer 0x142aca1f0 and its atexit
 // destructor 0x142bf27d0.
 SettingT<INISettingCollection> fInventory3DItemPosYOffset("fInventory3DItemPosYOffset:Interface", -40.0f);
-}   // namespace ns_atexit_fInventory3DItemPosYOffset
 
 // @f4 0x142bf2810
 namespace ns_atexit_fInventory3DItemPosYWide {
@@ -4672,11 +4658,9 @@ SettingT<INISettingCollection> fInventory3DItemPosYWide("fInventory3DItemPosYWid
 }   // namespace ns_atexit_fInventory3DItemPosYWide
 
 // @f4 0x142bf2850
-namespace ns_atexit_fInventory3DItemPosZ {
 // src: PC_PDB_2019 0x142aca2d0: fInventory3DItemPosZ. One definition, two functions: its dynamic initializer 0x142aca2d0 and its atexit
 // destructor 0x142bf2850.
 SettingT<INISettingCollection> fInventory3DItemPosZ("fInventory3DItemPosZ:Interface", 0.0f);
-}   // namespace ns_atexit_fInventory3DItemPosZ
 
 // @f4 0x142bf2890
 namespace ns_atexit_fInventory3DItemPosZOffset {
@@ -4686,11 +4670,9 @@ SettingT<INISettingCollection> fInventory3DItemPosZOffset("fInventory3DItemPosZO
 }   // namespace ns_atexit_fInventory3DItemPosZOffset
 
 // @f4 0x142bf28d0
-namespace ns_atexit_fInventory3DItemPosZWide {
 // src: PC_PDB_2019 0x142aca3b0: fInventory3DItemPosZWide. One definition, two functions: its dynamic initializer 0x142aca3b0 and its atexit
 // destructor 0x142bf28d0.
 SettingT<INISettingCollection> fInventory3DItemPosZWide("fInventory3DItemPosZWide:Interface", 0.0f);
-}   // namespace ns_atexit_fInventory3DItemPosZWide
 
 // @f4 0x142bf2910
 namespace ns_atexit_fInventory3DItemRotMouseSpeed {
@@ -4700,11 +4682,9 @@ SettingT<INISettingCollection> fInventory3DItemRotMouseSpeed("fInventory3DItemRo
 }   // namespace ns_atexit_fInventory3DItemRotMouseSpeed
 
 // @f4 0x142bf2950
-namespace ns_atexit_fInventory3DItemRotSpeed {
 // src: PC_PDB_2019 0x142aca490: fInventory3DItemRotSpeed. One definition, two functions: its dynamic initializer 0x142aca490 and its atexit
 // destructor 0x142bf2950.
 SettingT<INISettingCollection> fInventory3DItemRotSpeed("fInventory3DItemRotSpeed:Interface", 1.5f);
-}   // namespace ns_atexit_fInventory3DItemRotSpeed
 
 // @f4 0x142bf2990
 namespace ns_atexit_fInventory3DItemScale {
@@ -4714,11 +4694,9 @@ SettingT<INISettingCollection> fInventory3DItemScale("fInventory3DItemPosScale:I
 }   // namespace ns_atexit_fInventory3DItemScale
 
 // @f4 0x142bf29d0
-namespace ns_atexit_fInventory3DItemScaleWide {
 // src: PC_PDB_2019 0x142aca570: fInventory3DItemScaleWide. One definition, two functions: its dynamic initializer 0x142aca570 and its atexit
 // destructor 0x142bf29d0.
 SettingT<INISettingCollection> fInventory3DItemScaleWide("fInventory3DItemPosScaleWide:Interface", 1.5f);
-}   // namespace ns_atexit_fInventory3DItemScaleWide
 
 // @f4 0x142bf2a10
 namespace ns_atexit_fInventory3DItemScreenPosX {
@@ -4728,11 +4706,9 @@ SettingT<INISettingCollection> fInventory3DItemScreenPosX("fInventory3DItemScree
 }   // namespace ns_atexit_fInventory3DItemScreenPosX
 
 // @f4 0x142bf2a50
-namespace ns_atexit_fInventory3DItemScreenPosY {
 // src: PC_PDB_2019 0x142aca650: fInventory3DItemScreenPosY. One definition, two functions: its dynamic initializer 0x142aca650 and its atexit
 // destructor 0x142bf2a50.
 SettingT<INISettingCollection> fInventory3DItemScreenPosY("fInventory3DItemScreenPosY:Interface", 0.5f);
-}   // namespace ns_atexit_fInventory3DItemScreenPosY
 
 // @f4 0x142bf2a90
 namespace ns_atexit_fInventory3DItemZoomScale {
@@ -4742,11 +4718,9 @@ SettingT<INISettingCollection> fInventory3DItemZoomScale("fInventory3DItemZoomSc
 }   // namespace ns_atexit_fInventory3DItemZoomScale
 
 // @f4 0x142bf2ad0
-namespace ns_atexit_fInventory3DItemZoomSpeed {
 // src: PC_PDB_2019 0x142aca730: fInventory3DItemZoomSpeed. One definition, two functions: its dynamic initializer 0x142aca730 and its atexit
 // destructor 0x142bf2ad0.
 SettingT<INISettingCollection> fInventory3DItemZoomSpeed("fInventory3DItemZoomSpeed:Interface", 1.5f);
-}   // namespace ns_atexit_fInventory3DItemZoomSpeed
 
 // @f4 0x142bf2b10
 namespace ns_atexit_fInventory3DItemZoomX {
@@ -4756,11 +4730,9 @@ SettingT<INISettingCollection> fInventory3DItemZoomX("fInventory3DItemZoomX:Inte
 }   // namespace ns_atexit_fInventory3DItemZoomX
 
 // @f4 0x142bf2b50
-namespace ns_atexit_fInventory3DItemZoomY {
 // src: PC_PDB_2019 0x142aca810: fInventory3DItemZoomY. One definition, two functions: its dynamic initializer 0x142aca810 and its atexit
 // destructor 0x142bf2b50.
 SettingT<INISettingCollection> fInventory3DItemZoomY("fInventory3DItemZoomY:Interface", -500.0f);
-}   // namespace ns_atexit_fInventory3DItemZoomY
 
 // @f4 0x142bf2b90
 namespace ns_atexit_fInventory3DItemZoomZ {
@@ -4770,11 +4742,9 @@ SettingT<INISettingCollection> fInventory3DItemZoomZ("fInventory3DItemZoomZ:Inte
 }   // namespace ns_atexit_fInventory3DItemZoomZ
 
 // @f4 0x142bf2bd0
-namespace ns_atexit_fInventory3DMaxScreenThreshold {
 // src: PC_PDB_2019 0x142aca8f0: fInventory3DMaxScreenThreshold. One definition, two functions: its dynamic initializer 0x142aca8f0 and its atexit
 // destructor 0x142bf2bd0.
 SettingT<INISettingCollection> fInventory3DMaxScreenThreshold("fInventory3DMaxScreenThreshold:Interface", 0.7f);
-}   // namespace ns_atexit_fInventory3DMaxScreenThreshold
 
 // @f4 0x142bf2c10
 namespace ns_atexit_fInventory3DMinScreenThreshold {
@@ -4784,11 +4754,9 @@ SettingT<INISettingCollection> fInventory3DMinScreenThreshold("fInventory3DMinSc
 }   // namespace ns_atexit_fInventory3DMinScreenThreshold
 
 // @f4 0x142bf2c50
-namespace ns_atexit_fInventory3DTransitionTime {
 // src: PC_PDB_2019 0x142aca9d0: fInventory3DTransitionTime. One definition, two functions: its dynamic initializer 0x142aca9d0 and its atexit
 // destructor 0x142bf2c50.
 SettingT<INISettingCollection> fInventory3DTransitionTime("fInventory3DTransitionTime:Interface", 0.0f);
-}   // namespace ns_atexit_fInventory3DTransitionTime
 
 // @f4 0x142bf2c90
 namespace ns_atexit_fInventoryLight2DiffuseColorB {
@@ -4798,11 +4766,9 @@ SettingT<INISettingCollection> fInventoryLight2DiffuseColorB("fInventoryLight2Di
 }   // namespace ns_atexit_fInventoryLight2DiffuseColorB
 
 // @f4 0x142bf2cd0
-namespace ns_atexit_fInventoryLight2DiffuseColorG {
 // src: PC_PDB_2019 0x142acaab0: fInventoryLight2DiffuseColorG. One definition, two functions: its dynamic initializer 0x142acaab0 and its atexit
 // destructor 0x142bf2cd0.
 SettingT<INISettingCollection> fInventoryLight2DiffuseColorG("fInventoryLight2DiffuseColorG:Interface", 1.0f);
-}   // namespace ns_atexit_fInventoryLight2DiffuseColorG
 
 // @f4 0x142bf2d10
 namespace ns_atexit_fInventoryLight2DiffuseColorR {
@@ -4812,11 +4778,9 @@ SettingT<INISettingCollection> fInventoryLight2DiffuseColorR("fInventoryLight2Di
 }   // namespace ns_atexit_fInventoryLight2DiffuseColorR
 
 // @f4 0x142bf2d50
-namespace ns_atexit_fInventoryLight2DimmerValue {
 // src: PC_PDB_2019 0x142acab90: fInventoryLight2DimmerValue. One definition, two functions: its dynamic initializer 0x142acab90 and its atexit
 // destructor 0x142bf2d50.
 SettingT<INISettingCollection> fInventoryLight2DimmerValue("fInventoryLight2DimmerValue:Interface", 2.25f);
-}   // namespace ns_atexit_fInventoryLight2DimmerValue
 
 // @f4 0x142bf2d90
 namespace ns_atexit_fInventoryLight2Radius {
@@ -4826,11 +4790,9 @@ SettingT<INISettingCollection> fInventoryLight2Radius("fInventoryLight2Radius:In
 }   // namespace ns_atexit_fInventoryLight2Radius
 
 // @f4 0x142bf2dd0
-namespace ns_atexit_fInventoryLight3DiffuseColorB {
 // src: PC_PDB_2019 0x142acac70: fInventoryLight3DiffuseColorB. One definition, two functions: its dynamic initializer 0x142acac70 and its atexit
 // destructor 0x142bf2dd0.
 SettingT<INISettingCollection> fInventoryLight3DiffuseColorB("fInventoryLight3DiffuseColorB:Interface", 0.63f);
-}   // namespace ns_atexit_fInventoryLight3DiffuseColorB
 
 // @f4 0x142bf2e10
 namespace ns_atexit_fInventoryLight3DiffuseColorG {
@@ -4840,11 +4802,9 @@ SettingT<INISettingCollection> fInventoryLight3DiffuseColorG("fInventoryLight3Di
 }   // namespace ns_atexit_fInventoryLight3DiffuseColorG
 
 // @f4 0x142bf2e50
-namespace ns_atexit_fInventoryLight3DiffuseColorR {
 // src: PC_PDB_2019 0x142acad50: fInventoryLight3DiffuseColorR. One definition, two functions: its dynamic initializer 0x142acad50 and its atexit
 // destructor 0x142bf2e50.
 SettingT<INISettingCollection> fInventoryLight3DiffuseColorR("fInventoryLight3DiffuseColorR:Interface", 0.71f);
-}   // namespace ns_atexit_fInventoryLight3DiffuseColorR
 
 // @f4 0x142bf2e90
 namespace ns_atexit_fInventoryLight3DimmerValue {
@@ -4854,11 +4814,9 @@ SettingT<INISettingCollection> fInventoryLight3DimmerValue("fInventoryLight3Dimm
 }   // namespace ns_atexit_fInventoryLight3DimmerValue
 
 // @f4 0x142bf2ed0
-namespace ns_atexit_fInventoryLight3Radius {
 // src: PC_PDB_2019 0x142acae30: fInventoryLight3Radius. One definition, two functions: its dynamic initializer 0x142acae30 and its atexit
 // destructor 0x142bf2ed0.
 SettingT<INISettingCollection> fInventoryLight3Radius("fInventoryLight3Radius:Interface", 1800.0f);
-}   // namespace ns_atexit_fInventoryLight3Radius
 
 // @f4 0x142bf2f10
 namespace ns_atexit_fInventoryLightDiffuseColorB {
@@ -4868,11 +4826,9 @@ SettingT<INISettingCollection> fInventoryLightDiffuseColorB("fInventoryLightDiff
 }   // namespace ns_atexit_fInventoryLightDiffuseColorB
 
 // @f4 0x142bf2f50
-namespace ns_atexit_fInventoryLightDiffuseColorG {
 // src: PC_PDB_2019 0x142acaf10: fInventoryLightDiffuseColorG. One definition, two functions: its dynamic initializer 0x142acaf10 and its atexit
 // destructor 0x142bf2f50.
 SettingT<INISettingCollection> fInventoryLightDiffuseColorG("fInventoryLightDiffuseColorG:Interface", 0.758f);
-}   // namespace ns_atexit_fInventoryLightDiffuseColorG
 
 // @f4 0x142bf2f90
 namespace ns_atexit_fInventoryLightDiffuseColorR {
@@ -4882,11 +4838,9 @@ SettingT<INISettingCollection> fInventoryLightDiffuseColorR("fInventoryLightDiff
 }   // namespace ns_atexit_fInventoryLightDiffuseColorR
 
 // @f4 0x142bf2fd0
-namespace ns_atexit_fInventoryLightDimmerValue {
 // src: PC_PDB_2019 0x142acaff0: fInventoryLightDimmerValue. One definition, two functions: its dynamic initializer 0x142acaff0 and its atexit
 // destructor 0x142bf2fd0.
 SettingT<INISettingCollection> fInventoryLightDimmerValue("fInventoryLightDimmerValue:Interface", 7.0f);
-}   // namespace ns_atexit_fInventoryLightDimmerValue
 
 // @f4 0x142bf3010
 namespace ns_atexit_fInventoryLightRadius {
@@ -4896,11 +4850,9 @@ SettingT<INISettingCollection> fInventoryLightRadius("fInventoryLightRadius:Inte
 }   // namespace ns_atexit_fInventoryLightRadius
 
 // @f4 0x142bf3050
-namespace ns_atexit_fInventoryMenuLight2X {
 // src: PC_PDB_2019 0x142acb0d0: fInventoryMenuLight2X. One definition, two functions: its dynamic initializer 0x142acb0d0 and its atexit
 // destructor 0x142bf3050.
 SettingT<INISettingCollection> fInventoryMenuLight2X("fInventoryMenuLight2X:Interface", 500.0f);
-}   // namespace ns_atexit_fInventoryMenuLight2X
 
 // @f4 0x142bf3090
 namespace ns_atexit_fInventoryMenuLight2Y {
@@ -4910,11 +4862,9 @@ SettingT<INISettingCollection> fInventoryMenuLight2Y("fInventoryMenuLight2Y:Inte
 }   // namespace ns_atexit_fInventoryMenuLight2Y
 
 // @f4 0x142bf30d0
-namespace ns_atexit_fInventoryMenuLight2Z {
 // src: PC_PDB_2019 0x142acb1b0: fInventoryMenuLight2Z. One definition, two functions: its dynamic initializer 0x142acb1b0 and its atexit
 // destructor 0x142bf30d0.
 SettingT<INISettingCollection> fInventoryMenuLight2Z("fInventoryMenuLight2Z:Interface", 400.0f);
-}   // namespace ns_atexit_fInventoryMenuLight2Z
 
 // @f4 0x142bf3110
 namespace ns_atexit_fInventoryMenuLight3X {
@@ -4924,11 +4874,9 @@ SettingT<INISettingCollection> fInventoryMenuLight3X("fInventoryMenuLight3X:Inte
 }   // namespace ns_atexit_fInventoryMenuLight3X
 
 // @f4 0x142bf3150
-namespace ns_atexit_fInventoryMenuLight3Y {
 // src: PC_PDB_2019 0x142acb290: fInventoryMenuLight3Y. One definition, two functions: its dynamic initializer 0x142acb290 and its atexit
 // destructor 0x142bf3150.
 SettingT<INISettingCollection> fInventoryMenuLight3Y("fInventoryMenuLight3Y:Interface", -512.0f);
-}   // namespace ns_atexit_fInventoryMenuLight3Y
 
 // @f4 0x142bf3190
 namespace ns_atexit_fInventoryMenuLight3Z {
@@ -4938,11 +4886,9 @@ SettingT<INISettingCollection> fInventoryMenuLight3Z("fInventoryMenuLight3Z:Inte
 }   // namespace ns_atexit_fInventoryMenuLight3Z
 
 // @f4 0x142bf31d0
-namespace ns_atexit_fInventoryMenuLightX {
 // src: PC_PDB_2019 0x142acb370: fInventoryMenuLightX. One definition, two functions: its dynamic initializer 0x142acb370 and its atexit
 // destructor 0x142bf31d0.
 SettingT<INISettingCollection> fInventoryMenuLightX("fInventoryMenuLightX:Interface", -300.0f);
-}   // namespace ns_atexit_fInventoryMenuLightX
 
 // @f4 0x142bf3210
 namespace ns_atexit_fInventoryMenuLightY {
@@ -4952,11 +4898,9 @@ SettingT<INISettingCollection> fInventoryMenuLightY("fInventoryMenuLightY:Interf
 }   // namespace ns_atexit_fInventoryMenuLightY
 
 // @f4 0x142bf3250
-namespace ns_atexit_fInventoryMenuLightZ {
 // src: PC_PDB_2019 0x142acb450: fInventoryMenuLightZ. One definition, two functions: its dynamic initializer 0x142acb450 and its atexit
 // destructor 0x142bf3250.
 SettingT<INISettingCollection> fInventoryMenuLightZ("fInventoryMenuLightZ:Interface", 460.0f);
-}   // namespace ns_atexit_fInventoryMenuLightZ
 
 // @f4 0x142bf3290
 namespace ns_atexit_fModOffset {
@@ -4966,8 +4910,6 @@ SettingT<INISettingCollection> fModOffset("fModOffset:Interface", 5.0f);
 }   // namespace ns_atexit_fModOffset
 
 // @f4 0x142bf32d0
-namespace ns_atexit_fModZoom {
 // src: PC_PDB_2019 0x142acb550: fModZoom. One definition, two functions: its dynamic initializer 0x142acb550 and its atexit
 // destructor 0x142bf32d0.
 SettingT<INISettingCollection> fModZoom("fModZoom:Interface", 0.8f);
-}   // namespace ns_atexit_fModZoom

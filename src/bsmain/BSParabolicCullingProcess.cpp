@@ -936,7 +936,6 @@ char *BSParabolicCullingProcess_GetRTTI() { return &BSParabolicCullingProcess_ms
 }   // namespace ns_BSParabolicCullingProcess_GetRTTI
 
 // @f4 0x142b51550
-namespace ns_init_BSParabolicCullingProcess_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSParabolicCullingProcess_ms_RTTI;
@@ -948,4 +947,3 @@ void init_BSParabolicCullingProcess_ms_RTTI()
 {
     NiRTTI_ctor(&BSParabolicCullingProcess_ms_RTTI, "BSParabolicCullingProcess", &BSCullingProcess_ms_RTTI);
 }
-}   // namespace ns_init_BSParabolicCullingProcess_ms_RTTI

@@ -371,7 +371,6 @@ bool bhkRagdollPenetrationUtil_lambda_f184a036_operator_call(uint8_t** holder, v
 }   // namespace ns_bhkRagdollPenetrationUtil_lambda_f184a036_operator_call
 
 // @f4 0x141db65e0
-namespace ns_bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call {
 __int64 hkaPose_accessUnsyncedPoseModelSpace(__int64);
 __int64 bhkNPCollisionObject_GetCollisionFilterInfo(__int64, __int64);
 unsigned char bhkNPCollisionObject_IsAddedToWorld(__int64);
@@ -405,7 +404,6 @@ int bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call(__int64 obj, int val
     }
     return 1;
 }
-}   // namespace ns_bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call
 
 // @f4 0x141db6a60
 namespace ns_bhkRagdollPenetrationUtil_lambda_831599da_operator_call {
@@ -1475,7 +1473,6 @@ void BSTObjectArena_dtor_bhkRagdollPenetrationUtil(ObjectArena* arena)
 }   // namespace ns_BSTObjectArena_dtor_bhkRagdollPenetrationUtil
 
 // @f4 0x141db7a60
-namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_dtor {
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
 
@@ -1520,7 +1517,6 @@ void BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_dtor(ObjectAren
     }
     BSTObjectArenaScrapAllocBase_dtor(arena);
 }
-}   // namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_dtor
 
 // @f4 0x141db7ba0
 namespace ns_hkArray_dtor_BonePenetration {
@@ -2141,7 +2137,6 @@ int BSTObjectArena_Add_bhkRagdollPenetrationUtil(int64_t self,uint64_t *arElem)
 }   // namespace ns_BSTObjectArena_Add_bhkRagdollPenetrationUtil
 
 // @f4 0x141db8200
-namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Add_bhkRagdollPenetrationUtil {
 extern uint64_t BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Reserve(void);
 
 int BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Add_bhkRagdollPenetrationUtil(int64_t self,uint64_t *amValue)
@@ -2154,7 +2149,6 @@ int BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Add_bhkRagdollPenetrat
   }
   return *(int *)(self + 0x38) + -1;
 }
-}   // namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Add_bhkRagdollPenetrationUtil
 
 // @f4 0x141db8230
 namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Add {
@@ -3275,7 +3269,6 @@ template hkArrayOut<hkaNpRagdollPenetrationDetector::BonePenetration, hkContaine
 }   // namespace ns_hkArray_clearAndDeallocate_BonePenetration
 
 // @f4 0x142af8590
-namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkRagdollPenetrationUtil {
 extern float fHk2BSScaleSC_bhkRagdollPenetrationUtil;
 extern float fBS2HkScaleSC_bhkRagdollPenetrationUtil;
 
@@ -3284,7 +3277,6 @@ void init_bhkConvert_fBS2HkScaleSC_bhkRagdollPenetrationUtil()
 {
     fBS2HkScaleSC_bhkRagdollPenetrationUtil = 1.0f / fHk2BSScaleSC_bhkRagdollPenetrationUtil;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkRagdollPenetrationUtil
 
 // @f4 0x142af85b0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkRagdollPenetrationUtil {
@@ -3342,7 +3334,6 @@ void DestroyINISetting_fDetectionUpdateTimeSec_RagdollAnim()
 }   // namespace ns_atexit_bhkRagdollPenetrationUtil_fDetectionUpdateTimeSec
 
 // @f4 0x142c003f0
-namespace ns_atexit_bhkRagdollPenetrationUtil_fImpulseLimit {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -3359,4 +3350,3 @@ void DestroyINISetting_fImpulseLimit_RagdollAnim()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bhkRagdollPenetrationUtil_fImpulseLimit));
 	Setting_dtor(&bhkRagdollPenetrationUtil_fImpulseLimit);
 }
-}   // namespace ns_atexit_bhkRagdollPenetrationUtil_fImpulseLimit

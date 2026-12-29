@@ -39,7 +39,6 @@ Handle* Handle::bnet_impl_LockedPtr_bnet_impl_AsyncOperation_bnet_impl_SharedMut
 }   // namespace ns_bnet_impl_LockedPtr_bnet_impl_AsyncOperation_bnet_impl_SharedMutex_ctor
 
 // @f4 0x1425adb20
-namespace ns_bnet_impl_LockedPtr_bnet_impl_AsyncOperation_bnet_impl_SharedMutex_dtor {
 extern "C" {
     extern void bnet_impl_Mutex_unlock(void* rcx);
 }
@@ -54,4 +53,3 @@ extern "C" void bnet_impl_LockedPtr_bnet_impl_AsyncOperation_bnet_impl_SharedMut
         bnet_impl_Mutex_unlock(adjusted_ptr);
     }
 }
-}   // namespace ns_bnet_impl_LockedPtr_bnet_impl_AsyncOperation_bnet_impl_SharedMutex_dtor

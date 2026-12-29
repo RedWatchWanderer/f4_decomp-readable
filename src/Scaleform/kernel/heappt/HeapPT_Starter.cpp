@@ -7,7 +7,6 @@
 #include <cstring>
 
 // @f4 0x14241d520
-namespace ns_Scaleform_HeapPT_Starter_ctor {
 void Scaleform_HeapPT_Granulator_ctor(unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
 
 unsigned __int64 Scaleform_HeapPT_Starter_ctor(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
@@ -15,10 +14,8 @@ unsigned __int64 Scaleform_HeapPT_Starter_ctor(unsigned __int64 auiArg0, unsigne
 	Scaleform_HeapPT_Granulator_ctor(auiArg0, auiArg1, 0x100, auiArg2, auiArg3);
 	return auiArg0;
 }
-}   // namespace ns_Scaleform_HeapPT_Starter_ctor
 
 // @f4 0x14241d550
-namespace ns_Scaleform_HeapPT_Starter_Alloc {
 void Scaleform_HeapPT_Granulator_Alloc();
 
 void Scaleform_HeapPT_Starter_Alloc(void)
@@ -26,10 +23,8 @@ void Scaleform_HeapPT_Starter_Alloc(void)
     Scaleform_HeapPT_Granulator_Alloc();
     return;
 }
-}   // namespace ns_Scaleform_HeapPT_Starter_Alloc
 
 // @f4 0x14241d560
-namespace ns_Scaleform_HeapPT_Starter_Free {
 void Scaleform_HeapPT_Granulator_Free();
 
 void Scaleform_HeapPT_Starter_Free(void)
@@ -37,20 +32,16 @@ void Scaleform_HeapPT_Starter_Free(void)
     Scaleform_HeapPT_Granulator_Free();
     return;
 }
-}   // namespace ns_Scaleform_HeapPT_Starter_Free
 
 // @f4 0x14241d570
-namespace ns_Scaleform_HeapPT_Starter_VisitMem {
 uint64_t Scaleform_HeapPT_Granulator_VisitMem(uint64_t, uint64_t, uint32_t, uint32_t);
 
 uint64_t Scaleform_HeapPT_Starter_VisitMem(uint64_t self, uint64_t visitor)
 {
     return Scaleform_HeapPT_Granulator_VisitMem(self, visitor, static_cast<uint32_t>(static_cast<uint64_t>(3) - 0x1), 3);
 }
-}   // namespace ns_Scaleform_HeapPT_Starter_VisitMem
 
 // @f4 0x14241d580
-namespace ns_Scaleform_HeapPT_Starter_VisitSegments {
 void* Scaleform_HeapPT_Granulator_VisitSegments(void* a, void* b, uint32_t c, uint32_t d);
 
 // Reasoned: Scaleform_HeapPT_Granulator_VisitSegments with its fixed arguments (2, 0x82).
@@ -58,4 +49,3 @@ void* Scaleform_HeapPT_Starter_VisitSegments(void* a, void* b)
 {
     return Scaleform_HeapPT_Granulator_VisitSegments(a, b, 2, 0x82);
 }
-}   // namespace ns_Scaleform_HeapPT_Starter_VisitSegments

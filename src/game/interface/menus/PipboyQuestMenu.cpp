@@ -1358,7 +1358,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyQuestMen
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyQuestMenu
 
 // @f4 0x142a88a40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyQuestMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyQuestMenu();
 
@@ -1366,7 +1365,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyQuestMenu()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyQuestMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyQuestMenu
 
 // @f4 0x142a88a50
 namespace ns_init_DEG_15_PipboyQuestMenu {
@@ -1469,7 +1467,6 @@ void init_bhkConvert_vBS2HkScaleSC_PipboyQuestMenu()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_PipboyQuestMenu
 
 // @f4 0x142a88b50
-namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyQuestMenu {
 extern float fHk2BSScaleSC_PipboyQuestMenu;
 extern float vHk2BSScaleSC_PipboyQuestMenu;
 extern float vHk2BSScaleSC_m128_f32_1_PipboyQuestMenu;
@@ -1482,7 +1479,6 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyQuestMenu()
     vHk2BSScaleSC_m128_f32_1_PipboyQuestMenu = fHk2BSScaleSC_PipboyQuestMenu;
     vHk2BSScaleSC_m128_f32_2_PipboyQuestMenu = fHk2BSScaleSC_PipboyQuestMenu;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyQuestMenu
 
 // @f4 0x142bcf450
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyQuestMenu {

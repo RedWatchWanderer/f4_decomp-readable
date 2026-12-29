@@ -1145,7 +1145,6 @@ bool AiFormulas_lambda_63250898_operator_call(uint32_t* key, uint64_t* value) {
 }   // namespace ns_AiFormulas_lambda_63250898_operator_call
 
 // @f4 0x14065e1a0
-namespace ns_AiFormulas_lambda_87fd7ffc_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -1154,7 +1153,6 @@ bool AiFormulas_lambda_87fd7ffc_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_AiFormulas_lambda_87fd7ffc_operator_call
 
 // @f4 0x14065e1c0
 namespace ns_AiFormulas_lambda_87fd7ffc_helper_func_cdecl {
@@ -2080,7 +2078,6 @@ void InitINISetting_bHealthRegenFromRacePlayerOnly_General()
 }   // namespace ns_init_bHealthRegenFromRacePlayerOnly
 
 // @f4 0x1429e0c40
-namespace ns_init_bhkConvert_fBS2HkScaleSC_AiFormulas {
 extern float fHk2BSScaleSC_AiFormulas;
 extern float fBS2HkScaleSC_AiFormulas;
 
@@ -2089,7 +2086,6 @@ float init_bhkConvert_fBS2HkScaleSC_AiFormulas()
     fBS2HkScaleSC_AiFormulas = 1.0f / fHk2BSScaleSC_AiFormulas;
     return 1.0f / fHk2BSScaleSC_AiFormulas;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_AiFormulas
 
 // @f4 0x1429e41c0
 namespace ns_init_fFlyingActorDefaultTurningSpeed {

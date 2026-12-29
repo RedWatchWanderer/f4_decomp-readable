@@ -378,13 +378,11 @@ void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_GetError(Obj* s
 }   // namespace ns_bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_GetError
 
 // @f4 0x1426000a0
-namespace ns_bnet_Callback_GetOperationId_SessionAuthResult {
 // Answers the block's secondary link.
 void* bnet_Callback_GetOperationId_SessionAuthResult(void** block)
 {
     return block[1];
 }
-}   // namespace ns_bnet_Callback_GetOperationId_SessionAuthResult
 
 // @f4 0x1426000f0
 namespace ns_bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_GetStatus {
@@ -605,13 +603,11 @@ void* bnet_Callback_unsigned_int64_bnet_HttpResponseInfo_GetError(UnkObject* sel
 }   // namespace ns_bnet_Callback_unsigned_int64_bnet_HttpResponseInfo_GetError
 
 // @f4 0x1426176e0
-namespace ns_bnet_Callback_unsigned_int64_bnet_HttpResponseInfo_GetOperationId {
 // Answers the block's secondary link.
 void* bnet_Callback_unsigned_int64_bnet_HttpResponseInfo_GetOperationId(void** block)
 {
     return block[1];
 }
-}   // namespace ns_bnet_Callback_unsigned_int64_bnet_HttpResponseInfo_GetOperationId
 
 // @f4 0x142617ae0
 namespace ns_bnet_Callback_unsigned_int64_bnet_HttpResponseInfo_MakePtr {
@@ -691,7 +687,6 @@ void EntryHolder::bnet_Callback_SetStatus_UgcChunkUploadResult(const EntryInfo* 
 }   // namespace ns_bnet_Callback_SetStatus_UgcChunkUploadResult
 
 // @f4 0x142619160
-namespace ns_bnet_Callback_DefaultData_CdpFileInfoResult {
 template <class T>
 inline T Take(T &slot)
 {
@@ -707,7 +702,6 @@ void bnet_Callback_DefaultData_CdpFileInfoResult(CallbackStub *self)
 	local.ptr = Take(self->owned.ptr);
 	local.reset();
 }
-}   // namespace ns_bnet_Callback_DefaultData_CdpFileInfoResult
 
 // @f4 0x1426191b0
 namespace ns_bnet_Callback_DefaultData_CdpKeyResult {
@@ -1321,13 +1315,11 @@ void bnet_Callback_SetData_Count(Outer* self, Inner* other)
 }   // namespace ns_bnet_Callback_SetData_Count
 
 // @f4 0x1426266c0
-namespace ns_bnet_Callback_GetOperationId_Count {
 // Answers the block's secondary link.
 void* bnet_Callback_GetOperationId_Count(void** block)
 {
     return block[1];
 }
-}   // namespace ns_bnet_Callback_GetOperationId_Count
 
 // @f4 0x142626730
 namespace ns_bnet_Callback_GetStatus_Count {
@@ -1381,13 +1373,11 @@ void bnet_Callback_SetStatus_Count(Object* apArg1)
 }   // namespace ns_bnet_Callback_SetStatus_Count
 
 // @f4 0x142628710
-namespace ns_bnet_Callback_GetOperationId_UgcType {
 // Answers the block's secondary link.
 void* bnet_Callback_GetOperationId_UgcType(void** block)
 {
     return block[1];
 }
-}   // namespace ns_bnet_Callback_GetOperationId_UgcType
 
 // @f4 0x142628740
 namespace ns_bnet_Callback_bnet_UgcType_UploadStatus_bnet_HttpResponseInfo_GetStatus {
@@ -1554,13 +1544,11 @@ void bnet_Callback_SetData_UgcUploadDetails(Outer* self, Inner* other)
 }   // namespace ns_bnet_Callback_SetData_UgcUploadDetails
 
 // @f4 0x14262ae30
-namespace ns_bnet_Callback_GetOperationId_UgcUploadDetails {
 // Answers the block's secondary link.
 void* bnet_Callback_GetOperationId_UgcUploadDetails(void** block)
 {
     return block[1];
 }
-}   // namespace ns_bnet_Callback_GetOperationId_UgcUploadDetails
 
 // @f4 0x14262af80
 namespace ns_bnet_Callback_GetStatus_UgcUploadDetails {
@@ -1871,13 +1859,11 @@ void Target::bnet_Callback_SetData_32_16(MovePair* other) {
 }   // namespace ns_bnet_Callback_SetData_32_16
 
 // @f4 0x142632650
-namespace ns_bnet_Callback_GetOperationId_32_16 {
 // Answers the block's secondary link.
 void* bnet_Callback_GetOperationId_32_16(void** block)
 {
     return block[1];
 }
-}   // namespace ns_bnet_Callback_GetOperationId_32_16
 
 // @f4 0x1426326a0
 namespace ns_bnet_Callback_GetStatus_32_16 {
@@ -1967,13 +1953,11 @@ void Target::bnet_Callback_SetData_Platform(MovePair* other) {
 }   // namespace ns_bnet_Callback_SetData_Platform
 
 // @f4 0x1426343b0
-namespace ns_bnet_Callback_GetOperationId_Platform {
 // Answers the block's secondary link.
 void* bnet_Callback_GetOperationId_Platform(void** block)
 {
     return block[1];
 }
-}   // namespace ns_bnet_Callback_GetOperationId_Platform
 
 // @f4 0x142634400
 namespace ns_bnet_Callback_GetStatus_Platform {
@@ -2063,13 +2047,11 @@ void Target::bnet_Callback_SetData_128_8(MovePair* other) {
 }   // namespace ns_bnet_Callback_SetData_128_8
 
 // @f4 0x142636300
-namespace ns_bnet_Callback_GetOperationId_128_8 {
 // Answers the block's secondary link.
 void* bnet_Callback_GetOperationId_128_8(void** block)
 {
     return block[1];
 }
-}   // namespace ns_bnet_Callback_GetOperationId_128_8
 
 // @f4 0x142636350
 namespace ns_bnet_Callback_GetStatus_128_8 {
@@ -2159,13 +2141,11 @@ void Target::bnet_Callback_SetData_UgcAuthor(MovePair* other) {
 }   // namespace ns_bnet_Callback_SetData_UgcAuthor
 
 // @f4 0x142637cb0
-namespace ns_bnet_Callback_GetOperationId_UgcAuthor {
 // Answers the block's secondary link.
 void* bnet_Callback_GetOperationId_UgcAuthor(void** block)
 {
     return block[1];
 }
-}   // namespace ns_bnet_Callback_GetOperationId_UgcAuthor
 
 // @f4 0x142637d00
 namespace ns_bnet_Callback_GetStatus_UgcAuthor {
@@ -2407,13 +2387,11 @@ void bnet_Callback_SetStatus_10_16(Object* apArg1)
 }   // namespace ns_bnet_Callback_SetStatus_10_16
 
 // @f4 0x14263f290
-namespace ns_bnet_Callback_bnet_UgcReleaseNote_bnet_HttpResponseInfo_GetOperationId {
 // Answers the block's secondary link.
 void* bnet_Callback_bnet_UgcReleaseNote_bnet_HttpResponseInfo_GetOperationId(void** block)
 {
     return block[1];
 }
-}   // namespace ns_bnet_Callback_bnet_UgcReleaseNote_bnet_HttpResponseInfo_GetOperationId
 
 // @f4 0x14263f2c0
 namespace ns_bnet_Callback_bnet_UgcReleaseNote_bnet_HttpResponseInfo_GetStatus {
@@ -2755,13 +2733,11 @@ void* bnet_Callback_GetError_BeamUserData(OwnedBlockH* self)
 }   // namespace ns_bnet_Callback_GetError_BeamUserData
 
 // @f4 0x142653250
-namespace ns_bnet_Callback_GetOperationId_BeamUserData {
 // Answers the block's secondary link.
 void* bnet_Callback_GetOperationId_BeamUserData(void** block)
 {
     return block[1];
 }
-}   // namespace ns_bnet_Callback_GetOperationId_BeamUserData
 
 // @f4 0x142653310
 namespace ns_bnet_Callback_MakePtr_BeamUserData {
@@ -3001,13 +2977,11 @@ void* bnet_Callback_GetError_BeamAuthResult(OwnedBlockI* self)
 }   // namespace ns_bnet_Callback_GetError_BeamAuthResult
 
 // @f4 0x142657bd0
-namespace ns_bnet_Callback_GetOperationId_BeamAuthResult {
 // Answers the block's secondary link.
 void* bnet_Callback_GetOperationId_BeamAuthResult(void** block)
 {
     return block[1];
 }
-}   // namespace ns_bnet_Callback_GetOperationId_BeamAuthResult
 
 // @f4 0x142657be0
 namespace ns_bnet_Callback_GetStatus_BeamAuthResult {
@@ -3237,13 +3211,11 @@ long long bnet_Callback_GetError_UpgradeTokenResult(Self* self) {
 }   // namespace ns_bnet_Callback_GetError_UpgradeTokenResult
 
 // @f4 0x14265c570
-namespace ns_bnet_Callback_GetOperationId_UpgradeTokenResult {
 // Answers the block's secondary link.
 void* bnet_Callback_GetOperationId_UpgradeTokenResult(void** block)
 {
     return block[1];
 }
-}   // namespace ns_bnet_Callback_GetOperationId_UpgradeTokenResult
 
 // @f4 0x14265c5d0
 namespace ns_bnet_Callback_MakePtr_UpgradeTokenResult {
@@ -3363,13 +3335,11 @@ void Target::bnet_Callback_SetData_TwitchAccountInfoResult(MovePair* other) {
 }   // namespace ns_bnet_Callback_SetData_TwitchAccountInfoResult
 
 // @f4 0x14265e3b0
-namespace ns_bnet_Callback_GetOperationId_TwitchAccountInfoResult {
 // Answers the block's secondary link.
 void* bnet_Callback_GetOperationId_TwitchAccountInfoResult(void** block)
 {
     return block[1];
 }
-}   // namespace ns_bnet_Callback_GetOperationId_TwitchAccountInfoResult
 
 // @f4 0x14265e3e0
 namespace ns_bnet_Callback_GetStatus_TwitchAccountInfoResult {
@@ -3459,13 +3429,11 @@ void Target::bnet_Callback_SetData_SessionValidateResult(MovePair* other) {
 }   // namespace ns_bnet_Callback_SetData_SessionValidateResult
 
 // @f4 0x14265fe70
-namespace ns_bnet_Callback_GetOperationId_SessionValidateResult {
 // Answers the block's secondary link.
 void* bnet_Callback_GetOperationId_SessionValidateResult(void** block)
 {
     return block[1];
 }
-}   // namespace ns_bnet_Callback_GetOperationId_SessionValidateResult
 
 // @f4 0x14265fea0
 namespace ns_bnet_Callback_GetStatus_SessionValidateResult {
@@ -3789,14 +3757,12 @@ long long bnet_Callback_GetError_ExternalAccountInfo(Self* self) {
 }   // namespace ns_bnet_Callback_GetError_ExternalAccountInfo
 
 // @f4 0x142662460
-namespace ns_bnet_Callback_GetOperationId_ExternalAccountInfo {
 
 // Returns the second pointer.
 void* bnet_Callback_GetOperationId_ExternalAccountInfo(const PointerPair* pair)
 {
     return pair->second;
 }
-}   // namespace ns_bnet_Callback_GetOperationId_ExternalAccountInfo
 
 // @f4 0x142662540
 namespace ns_bnet_Callback_MakePtr_ExternalAccountInfo {
@@ -4083,13 +4049,11 @@ void TextHolder667690::bnet_Callback_SetData_FixedString_2000(TextBuffer667690* 
 }   // namespace ns_bnet_Callback_SetData_FixedString_2000
 
 // @f4 0x142668350
-namespace ns_bnet_Callback_GetOperationId_FixedString_2000 {
 // Answers the block's secondary link.
 void* bnet_Callback_GetOperationId_FixedString_2000(void** block)
 {
     return block[1];
 }
-}   // namespace ns_bnet_Callback_GetOperationId_FixedString_2000
 
 // @f4 0x142668380
 namespace ns_bnet_Callback_GetStatus_FixedString_2000 {
@@ -4196,13 +4160,11 @@ void bnet_Callback_SetStatus_Vector(Object* apArg1)
 }   // namespace ns_bnet_Callback_SetStatus_Vector
 
 // @f4 0x1426741e0
-namespace ns_bnet_Callback_GetOperationId_ConsumeResponse {
 // Answers the block's secondary link.
 void* bnet_Callback_GetOperationId_ConsumeResponse(void** block)
 {
     return block[1];
 }
-}   // namespace ns_bnet_Callback_GetOperationId_ConsumeResponse
 
 // @f4 0x142674210
 namespace ns_bnet_Callback_GetStatus_Entitlements {

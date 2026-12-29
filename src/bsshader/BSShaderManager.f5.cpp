@@ -3,22 +3,16 @@
 #include "Setting.h"
 
 // @f4 0x142b4b070
-namespace ns_init_fMipBias {
 // src: PC_PDB_2019 0x142b4b070: fMipBias. One definition, two functions: its dynamic initializer 0x142b4b070 and its atexit
 // destructor 0x142c08ca0.
 SettingT<INISettingCollection> fMipBias("fMipBias:Display", 0.0f);
-}   // namespace ns_init_fMipBias
 
 // @f4 0x142b4b0e0
-namespace ns_init_fTessFactorMaxDistanceScale {
 // src: PC_PDB_2019 0x142b4b0e0: fTessFactorMaxDistanceScale. One definition, two functions: its dynamic initializer 0x142b4b0e0 and its atexit
 // destructor 0x142c08ce0.
 SettingT<INIPrefSettingCollection> fTessFactorMaxDistanceScale("fTessFactorMaxDistanceScale:Display", 500.0f);
-}   // namespace ns_init_fTessFactorMaxDistanceScale
 
 // @f4 0x142b4b150
-namespace ns_init_fTessFactorMinDistanceScale {
 // src: PC_PDB_2019 0x142b4b150: fTessFactorMinDistanceScale. One definition, two functions: its dynamic initializer 0x142b4b150 and its atexit
 // destructor 0x142c08d20.
 SettingT<INIPrefSettingCollection> fTessFactorMinDistanceScale("fTessFactorMaxDistanceScale:Display", 100.0f);
-}   // namespace ns_init_fTessFactorMinDistanceScale

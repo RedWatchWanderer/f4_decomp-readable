@@ -6,7 +6,6 @@
 #include <stdint.h>
 
 // @f4 0x142937ca0
-namespace ns_FindPESection {
 extern "C" void* FindPESection(void* self, uint64_t value)
 {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
@@ -25,10 +24,8 @@ extern "C" void* FindPESection(void* self, uint64_t value)
     }
     return nullptr;
 }
-}   // namespace ns_FindPESection
 
 // @f4 0x142937cf0
-namespace ns_IsNonwritableInCurrentImage {
 extern "C" uint8_t lambda_1472f570_operator_call_helper[];
 extern "C" int _ValidateImageBase(void *);
 extern "C" uint64_t _FindPESection(void *, uint64_t);
@@ -53,10 +50,8 @@ uint32_t IsNonwritableInCurrentImage(uint8_t *argument1)
     return 0;
   }
 }
-}   // namespace ns_IsNonwritableInCurrentImage
 
 // @f4 0x142937d40
-namespace ns_ValidateImageBase {
 // True when the image at base is a valid PE32+ image (MZ, PE and optional-header magic 0x20b).
 int ValidateImageBase(const char* base)
 {
@@ -69,4 +64,3 @@ int ValidateImageBase(const char* base)
     }
     return *reinterpret_cast<const uint16_t*>(headers + 0x18) == 0x20B;
 }
-}   // namespace ns_ValidateImageBase

@@ -11,20 +11,16 @@
 #include "havok_base.h"
 
 // @f4 0x141ddf3a0
-namespace ns_cleanupLoadedObjecthkaSplineCompressedAnimationTrackCompressionParams {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkaSplineCompressedAnimationTrackCompressionParams()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkaSplineCompressedAnimationTrackCompressionParams
 
 // @f4 0x141ddf3b0
-namespace ns_cleanupLoadedObjecthkaSplineCompressedAnimationAnimationCompressionParams {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkaSplineCompressedAnimationAnimationCompressionParams()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkaSplineCompressedAnimationAnimationCompressionParams
 
 // @f4 0x141ddf3c0
 namespace ns_finishLoadedObjecthkaSplineCompressedAnimation {
@@ -78,12 +74,10 @@ void* getVtablehkaSplineCompressedAnimation()
 }   // namespace ns_getVtablehkaSplineCompressedAnimation
 
 // @f4 0x141ddf400
-namespace ns_hkArray_hkaAnnotationTrack_hkContainerHeapAllocator_ctor {
 void* hkArray_hkaAnnotationTrack_hkContainerHeapAllocator_ctor(void* value)
 {
     return value;
 }
-}   // namespace ns_hkArray_hkaAnnotationTrack_hkContainerHeapAllocator_ctor
 
 // @f4 0x141ddf410
 namespace ns_hkArrayBase_hkaAnnotationTrack_ctor {
@@ -99,15 +93,12 @@ ObjectView* ObjectView::hkArrayBase_hkaAnnotationTrack_ctor()
 }   // namespace ns_hkArrayBase_hkaAnnotationTrack_ctor
 
 // @f4 0x141ddf420
-namespace ns_hkRefPtr_hkaAnimatedReferenceFrame_ctor {
 void* hkRefPtr_hkaAnimatedReferenceFrame_ctor(void* value)
 {
     return value;
 }
-}   // namespace ns_hkRefPtr_hkaAnimatedReferenceFrame_ctor
 
 // @f4 0x141ddf430
-namespace ns_hkaAnimation_ctor_hkFinishLoadedObjectFlag {
 extern const char hkaAnimation_vftable[];
 
 DispatchObject* hkaAnimation_ctor_hkFinishLoadedObjectFlag(DispatchObject* self)
@@ -115,7 +106,6 @@ DispatchObject* hkaAnimation_ctor_hkFinishLoadedObjectFlag(DispatchObject* self)
     self->dispatch = hkaAnimation_vftable;
     return self;
 }
-}   // namespace ns_hkaAnimation_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141ddf440
 namespace ns_hkaSplineCompressedAnimation_ctor_hkFinishLoadedObjectFlag {
@@ -192,7 +182,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkaSplineCompressedAnimation_scalar_deleting_dtor
 
 // @f4 0x142af9380
-namespace ns_init_hkaSplineCompressedAnimationAnimationCompressionParamsClass {
 extern unsigned char hkaSplineCompressedAnimation_AnimationCompressionParamsClass_Members[];
 extern unsigned char hkaSplineCompressedAnimationAnimationCompressionParamsClass[];
 
@@ -202,10 +191,8 @@ void init_hkaSplineCompressedAnimationAnimationCompressionParamsClass()
 {
     hkClass_ctor(hkaSplineCompressedAnimationAnimationCompressionParamsClass, "hkaSplineCompressedAnimationAnimationCompressionParams", 0, 4, 0, 0, 0, 0, hkaSplineCompressedAnimation_AnimationCompressionParamsClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkaSplineCompressedAnimationAnimationCompressionParamsClass
 
 // @f4 0x142af93e0
-namespace ns_init_hkaSplineCompressedAnimationClass {
 extern char hkaSplineCompressedAnimationClass;
 extern char hkaSplineCompressedAnimation_Members;
 extern char hkaAnimationClass;
@@ -234,10 +221,8 @@ void init_hkaSplineCompressedAnimationClass()
         0,
         0);
 }
-}   // namespace ns_init_hkaSplineCompressedAnimationClass
 
 // @f4 0x142af9450
-namespace ns_init_hkaSplineCompressedAnimationTrackCompressionParamsClass {
 struct HkClass;
 struct HkClassInterface;
 struct HkClassEnum;
@@ -260,7 +245,6 @@ void init_hkaSplineCompressedAnimationTrackCompressionParamsClass()
     hkClass_ctor(&hkaSplineCompressedAnimationTrackCompressionParamsClass, "hkaSplineCompressedAnimationTrackCompressionParams", 0, 0x1c,
                   0, 0, hkaSplineCompressedAnimationTrackCompressionParamsEnums, 2, hkaSplineCompressedAnimation_TrackCompressionParamsClass_Members, 12, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkaSplineCompressedAnimationTrackCompressionParamsClass
 
 // @f4 0x142af94c0
 namespace ns_init_hkaSplineCompressedAnimationTypeInfo {
@@ -287,7 +271,6 @@ void init_hkaSplineCompressedAnimationTypeInfo()
 }   // namespace ns_init_hkaSplineCompressedAnimationTypeInfo
 
 // @f4 0x142af9520
-namespace ns_init_hkaSplineCompressedAnimation_TrackCompressionParamsClass_Members {
 extern void* hkaSplineCompressedAnimationTrackCompressionParamsRotationQuantizationEnum;
 extern void* hkaSplineCompressedAnimationTrackCompressionParamsScalarQuantizationEnum;
 extern void* hkaSplineCompressedAnimation_TrackCompressionParamsClass_Members_8_m_enum;
@@ -303,4 +286,3 @@ void* init_hkaSplineCompressedAnimation_TrackCompressionParamsClass_Members()
     hkaSplineCompressedAnimation_TrackCompressionParamsClass_Members_11_m_enum = hkaSplineCompressedAnimationTrackCompressionParamsScalarQuantizationEnum;
     return hkaSplineCompressedAnimationTrackCompressionParamsScalarQuantizationEnum;
 }
-}   // namespace ns_init_hkaSplineCompressedAnimation_TrackCompressionParamsClass_Members

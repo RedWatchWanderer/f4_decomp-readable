@@ -5401,7 +5401,6 @@ void init_BSScript_Constants_sSelfVarNameC_BSScriptObjectTypeInfo()
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptObjectTypeInfo
 
 // @f4 0x142b478a0
-namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptObjectTypeInfo {
 class BSFixedString;
 
 extern BSFixedString sStateVarNameC_BSScriptObjectTypeInfo;
@@ -5414,7 +5413,6 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptObjectTypeInfo()
     BSFixedString_ctor_char(&sStateVarNameC_BSScriptObjectTypeInfo, "::State");
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BSScriptObjectTypeInfo);
 }
-}   // namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptObjectTypeInfo
 
 // @f4 0x142b478d0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptObjectTypeInfo {

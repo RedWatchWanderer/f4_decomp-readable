@@ -6,7 +6,6 @@
 #include "shared/BSShader.h"
 
 // @f4 0x1428bee80
-namespace ns_BSParticleShader_ctor {
 uint64_t BSShader_ctor(uint64_t, uint64_t);
 
 extern unsigned char str_Particle[];
@@ -23,7 +22,6 @@ uint64_t BSParticleShader_ctor(uint64_t self)
     BSParticleShader_pInstance = self;
     return self;
 }
-}   // namespace ns_BSParticleShader_ctor
 
 // @f4 0x1428beed0
 namespace ns_BSParticleShader_dtor {
@@ -351,7 +349,6 @@ void BSParticleShader::RestoreGeometry(ParticlePass* pass)
 }   // namespace ns_BSParticleShader_RestoreGeometry
 
 // @f4 0x1428bfd40
-namespace ns_BSParticleShader_GetTechniqueName {
 const char* BSParticleShaderTechniques_GetString(uint32_t kind);
 void BSsprintf_char_uint64(char* buffer, uint32_t size, const char* format, ...);
 
@@ -360,7 +357,6 @@ void BSParticleShader_GetTechniqueName(void* self, uint32_t kind, char* buffer, 
 {
     BSsprintf_char_uint64(buffer, size, "Particle%s", BSParticleShaderTechniques_GetString(kind));
 }
-}   // namespace ns_BSParticleShader_GetTechniqueName
 
 // @f4 0x1428bfd90
 namespace ns_BSParticleShader_GeometrySetupConstantWorldViewProj {

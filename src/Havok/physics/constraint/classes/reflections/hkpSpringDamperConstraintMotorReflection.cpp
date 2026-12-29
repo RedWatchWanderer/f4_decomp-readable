@@ -42,14 +42,12 @@ void cleanupLoadedObjecthkpSpringDamperConstraintMotor(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkpSpringDamperConstraintMotor
 
 // @f4 0x141de28b0
-namespace ns_getVtablehkpSpringDamperConstraintMotor {
 extern unsigned char hkpSpringDamperConstraintMotor_vftable[];
 
 void* getVtablehkpSpringDamperConstraintMotor()
 {
     return hkpSpringDamperConstraintMotor_vftable;
 }
-}   // namespace ns_getVtablehkpSpringDamperConstraintMotor
 
 // @f4 0x141de28c0
 namespace ns_hkpSpringDamperConstraintMotor_ctor {
@@ -147,7 +145,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkpSpringDamperConstraintMotor_scalar_deleting_dtor
 
 // @f4 0x142afbc70
-namespace ns_init_hkpSpringDamperConstraintMotorClass {
 extern unsigned char hkpSpringDamperConstraintMotorClass_Members[];
 extern unsigned char hkpLimitedForceConstraintMotorClass[];
 extern unsigned char hkpSpringDamperConstraintMotorClass[];
@@ -158,7 +155,6 @@ void init_hkpSpringDamperConstraintMotorClass()
 {
     hkClass_ctor(hkpSpringDamperConstraintMotorClass, "hkpSpringDamperConstraintMotor", hkpLimitedForceConstraintMotorClass, 40, 0, 0, 0, 0, hkpSpringDamperConstraintMotorClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpSpringDamperConstraintMotorClass
 
 // @f4 0x142afbce0
 namespace ns_init_hkpSpringDamperConstraintMotorTypeInfo {

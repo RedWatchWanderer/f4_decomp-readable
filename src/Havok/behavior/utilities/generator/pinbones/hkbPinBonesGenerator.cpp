@@ -14,7 +14,6 @@
 #include "fields/hkbPinBonesGenerator.h"
 
 // @f4 0x141f51b00
-namespace ns_hkMath_quadReciprocal_hkbPinBonesGenerator {
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_hkbPinBonesGenerator(const __m128* values)
 {
@@ -22,10 +21,8 @@ __m128 hkMath_quadReciprocal_hkbPinBonesGenerator(const __m128* values)
     const __m128 product = _mm_mul_ps(*values, estimate);
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
-}   // namespace ns_hkMath_quadReciprocal_hkbPinBonesGenerator
 
 // @f4 0x141f51b20
-namespace ns_hkMath_quadReciprocalSquareRoot_hkbPinBonesGenerator {
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hkbPinBonesGenerator(const Vector4* vector)
 {
@@ -34,7 +31,6 @@ __m128 hkMath_quadReciprocalSquareRoot_hkbPinBonesGenerator(const Vector4* vecto
     const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_hkbPinBonesGenerator
 
 // @f4 0x141f51b50
 namespace ns_hkbPinBonesGenerator_ctor {
@@ -214,7 +210,6 @@ void Node::getChildren(int flags, ChildrenInfo& childrenInfo) {
 }   // namespace ns_hkbPinBonesGenerator_getChildren
 
 // @f4 0x141f52060
-namespace ns_hkbPinBonesGenerator_isValid {
 extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 
 uint8_t hkbPinBonesGenerator_isValid(int64_t self,uint64_t character,uint64_t errorString)
@@ -229,7 +224,6 @@ uint8_t hkbPinBonesGenerator_isValid(int64_t self,uint64_t character,uint64_t er
   }
   return 1;
 }
-}   // namespace ns_hkbPinBonesGenerator_isValid
 
 // @f4 0x141f520c0
 namespace ns_hkbPinBonesGenerator_cloneNode {
@@ -343,7 +337,6 @@ void hkbPinBonesGenerator::updateSync(Object* context)
 }   // namespace ns_hkbPinBonesGenerator_updateSync
 
 // @f4 0x141f52a30
-namespace ns_hkbPinBonesGenerator_computePartitionInfo {
 void hkbPinBonesGenerator_computePartitionInfo(int64_t self,int64_t *activeChildren)
 {
   int64_t value1;
@@ -361,7 +354,6 @@ void hkbPinBonesGenerator_computePartitionInfo(int64_t self,int64_t *activeChild
   *(uint32_t *)(self + 0x74) = *(uint32_t *)(value1 + 0x74);
   return;
 }
-}   // namespace ns_hkbPinBonesGenerator_computePartitionInfo
 
 // @f4 0x141f52a80
 namespace ns_hkbPinBonesGenerator_ctor_hkFinishLoadedObjectFlag {
@@ -444,7 +436,6 @@ void hkbPinBonesGenerator_operator_new(unsigned long long value)
 }   // namespace ns_hkbPinBonesGenerator_operator_new
 
 // @f4 0x141f52b00
-namespace ns_hkbPinBonesGenerator_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -458,7 +449,6 @@ void hkbPinBonesGenerator_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbPinBonesGenerator_operator_delete
 
 // @f4 0x141f52b50
 namespace ns_hkbPinBonesGenerator_scalar_deleting_dtor {

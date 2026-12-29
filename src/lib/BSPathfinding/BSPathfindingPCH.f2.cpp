@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x142b3ffa0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSPathfindingPCH {
 extern float real_3f758559;
 extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_BSPathfindingPCH;
@@ -15,10 +14,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSPathfindingPCH()
     float factor = real_3f800a31;
     ISQRT_ADDITIVE_CONSTANT_BSPathfindingPCH = factor / sqrtf(divisor);
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSPathfindingPCH
 
 // @f4 0x142b3ffc0
-namespace ns_init_ISQRT_FACTOR_BSPathfindingPCH {
 extern float real_3f758559;
 extern float real_bf000000;
 extern float real_3f800a31;
@@ -31,4 +28,3 @@ void init_ISQRT_FACTOR_BSPathfindingPCH()
     float denominator = sqrtf(value) * value;
     ISQRT_FACTOR_BSPathfindingPCH = (numerator / denominator) * real_3f800a31;
 }
-}   // namespace ns_init_ISQRT_FACTOR_BSPathfindingPCH

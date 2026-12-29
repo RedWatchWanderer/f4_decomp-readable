@@ -388,7 +388,6 @@ void GameScript_mem_InputEnableLayer_EnablePlayerControls(void* a, void* b, cons
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnablePlayerControls
 
 // @f4 0x1413d0440
-namespace ns_GameScript_mem_InputEnableLayer_EnableSneaking {
 void BSInputEnableManager_EnableUserEvent(void* manager, uint32_t id, uint32_t a, void* d, uint32_t b);
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
@@ -398,7 +397,6 @@ void GameScript_mem_InputEnableLayer_EnableSneaking(void* unused1, void* unused2
 {
     BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *id, 128, extra, 3);
 }
-}   // namespace ns_GameScript_mem_InputEnableLayer_EnableSneaking
 
 // @f4 0x1413d0470
 namespace ns_GameScript_mem_InputEnableLayer_IsActivateEnabled {
@@ -1221,7 +1219,6 @@ bool BGSInputEnableLayerBindings_lambda_3c72d18f_operator_call(unsigned int* apV
 }   // namespace ns_BGSInputEnableLayerBindings_lambda_3c72d18f_operator_call
 
 // @f4 0x1413d2080
-namespace ns_BGSInputEnableLayerBindings_lambda_ed76cdc4_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -1231,7 +1228,6 @@ bool BGSInputEnableLayerBindings_lambda_ed76cdc4_operator_call(void*, void** han
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_BGSInputEnableLayerBindings_lambda_ed76cdc4_operator_call
 
 // @f4 0x1413d20a0
 namespace ns_BGSInputEnableLayerBindings_lambda_ed76cdc4_helper_func_cdecl {
@@ -2715,7 +2711,6 @@ void init_DEG_1_BGSInputEnableLayerBindings()
 }   // namespace ns_init_DEG_1_BGSInputEnableLayerBindings
 
 // @f4 0x142ad9220
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSInputEnableLayerBindings {
 extern unsigned char EmptyIdentifierSC_BGSInputEnableLayerBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2723,7 +2718,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSInputEnableLayerBindings()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSInputEnableLayerBindings, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSInputEnableLayerBindings
 
 // @f4 0x142ad9230
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSInputEnableLayerBindings {
@@ -2927,14 +2921,12 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSInputEnableLayerBindings() { BSF
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSInputEnableLayerBindings
 
 // @f4 0x142bf9880
-namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSInputEnableLayerBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sStateVarNameC_BGSInputEnableLayerBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sStateVarNameC_BGSInputEnableLayerBindings() { BSFixedString_dtor(&sStateVarNameC_BGSInputEnableLayerBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSInputEnableLayerBindings
 
 // @f4 0x142bf9890
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSInputEnableLayerBindings {

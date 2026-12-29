@@ -269,11 +269,9 @@ SettingT<INISettingCollection> uRainSplashBufferSize("uRainSplashBufferSize", 16
 }   // namespace ns_init_uRainSplashBufferSize
 
 // @f4 0x142c0ac30
-namespace ns_atexit_bRainSplash {
 // src: PC_PDB_2019 0x142b4df30: bRainSplash. One definition, two functions: its dynamic initializer 0x142b4df30 and its atexit
 // destructor 0x142c0ac30.
 SettingT<INISettingCollection> bRainSplash("bRainSplash", false);
-}   // namespace ns_atexit_bRainSplash
 
 // @f4 0x142c0ac70
 namespace ns_atexit_fDensityDistModifier {
@@ -297,11 +295,9 @@ SettingT<INISettingCollection> fMinSplashSize("fMinSplashSize", 3.0f);
 }   // namespace ns_atexit_fMinSplashSize
 
 // @f4 0x142c0ad30
-namespace ns_atexit_uMaxRainSplashPerFrame {
 // src: PC_PDB_2019 0x142b4e0e0: uMaxRainSplashPerFrame. One definition, two functions: its dynamic initializer 0x142b4e0e0 and its atexit
 // destructor 0x142c0ad30.
 SettingT<INISettingCollection> uMaxRainSplashPerFrame("uMaxRainSplashPerFrame", 32u);
-}   // namespace ns_atexit_uMaxRainSplashPerFrame
 
 // @f4 0x142c0ad70
 namespace ns_atexit_uRainSplashBufferSize {

@@ -156,7 +156,6 @@ hknpCapsuleShape* hknpCapsuleShape::hknpCapsuleShape_ctor(hkFinishLoadedObjectFl
 }   // namespace ns_hknpCapsuleShape_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141658550
-namespace ns_hknpCapsuleShape_calcSize {
 extern void hknpConvexPolytopeShape_calcConvexPolytopeShapeSize(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hknpCapsuleShape_calcSize(void)
@@ -164,17 +163,14 @@ void hknpCapsuleShape_calcSize(void)
   hknpConvexPolytopeShape_calcConvexPolytopeShapeSize((uint64_t)(8), (uint64_t)(6), (uint64_t)(0x18), (uint64_t)(0x70));
   return;
 }
-}   // namespace ns_hknpCapsuleShape_calcSize
 
 // @f4 0x141658570
-namespace ns_hknpCapsuleShape_getNumberOfSupportVertices {
 // Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
 // a constant accessor returning 8.
 int hknpCapsuleShape_getNumberOfSupportVertices()
 {
     return 8;
 }
-}   // namespace ns_hknpCapsuleShape_getNumberOfSupportVertices
 
 // @f4 0x141658580
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -219,12 +215,10 @@ const hkcdVertex* hknpCapsuleShape::getSupportVertices(hkcdVertex* __restrict ve
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1416586a0
-namespace ns_hknpCapsuleShape_calcMinAngleBetweenFaces {
 float hknpCapsuleShape_calcMinAngleBetweenFaces()
 {
     return 1.5707964f;
 }
-}   // namespace ns_hknpCapsuleShape_calcMinAngleBetweenFaces
 
 // @f4 0x1416586b0
 namespace ns_hknpCapsuleShape_getSignedDistances {
@@ -594,7 +588,6 @@ void hknpCapsuleShape::buildMassProperties(const hknpShape::MassConfig& massConf
 }   // namespace ns_hknpCapsuleShape_buildMassProperties
 
 // @f4 0x141659430
-namespace ns_hkcdPointSegmentDistanceSquared_hknpCapsuleShape {
 // src: PC_PDB_2019 0x141659430
 hkSimdFloat32 hkcdPointSegmentDistanceSquared_hknpCapsuleShape(hkVector4fParameter point, hkVector4fParameter lineStart,
     hkVector4fParameter lineEnd, hkVector4f* projectionOut)
@@ -619,4 +612,3 @@ hkSimdFloat32 hkcdPointSegmentDistanceSquared_hknpCapsuleShape(hkVector4fParamet
     }
     return distSq;
 }
-}   // namespace ns_hkcdPointSegmentDistanceSquared_hknpCapsuleShape

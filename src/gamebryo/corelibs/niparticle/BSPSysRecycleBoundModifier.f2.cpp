@@ -42,7 +42,6 @@ bool IsEqual(BSPSysRecycleBoundModifier* modifier, BSPSysRecycleBoundModifier* o
 }   // namespace ns_BSPSysRecycleBoundModifier_IsEqual
 
 // @f4 0x142af3fb0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSPSysRecycleBoundModifier {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSPSysRecycleBoundModifier;
@@ -57,10 +56,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSPSysRecycleBoundModifier()
 
     ISQRT_ADDITIVE_CONSTANT_BSPSysRecycleBoundModifier = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSPSysRecycleBoundModifier
 
 // @f4 0x142af3fd0
-namespace ns_init_ISQRT_FACTOR_BSPSysRecycleBoundModifier {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -78,4 +75,3 @@ void init_ISQRT_FACTOR_BSPSysRecycleBoundModifier()
 
     ISQRT_FACTOR_BSPSysRecycleBoundModifier = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_BSPSysRecycleBoundModifier

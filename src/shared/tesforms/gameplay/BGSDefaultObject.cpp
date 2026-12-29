@@ -229,7 +229,6 @@ uint64_t DefaultObjectFormFactory_dtor(uint64_t self)
 }   // namespace ns_DefaultObjectFormFactory_dtor
 
 // @f4 0x1402d2290
-namespace ns_BGSDefaultObject_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -250,7 +249,6 @@ void* BGSDefaultObject_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_BGSDefaultObject_scalar_deleting_dtor
 
 // @f4 0x1402d22f0
 namespace ns_DefaultObjectFormFactory_scalar_deleting_dtor {
@@ -382,13 +380,11 @@ const char* GetDefaultObjectFactoryFormName(const IFormFactory*)
 }   // namespace ns_DefaultObjectFormFactory_GetFormName
 
 // @f4 0x1402d2490
-namespace ns_DefaultObjectFormFactory_GetObjectCategory {
 // Returns the constant 4.
 int DefaultObjectFormFactory_GetObjectCategory()
 {
     return 4;
 }
-}   // namespace ns_DefaultObjectFormFactory_GetObjectCategory
 
 // @f4 0x1402d24a0
 namespace ns_DefaultObjectFormFactory_GetObjectName {
@@ -448,7 +444,6 @@ void BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_Remove(void* storage, uint3
 }   // namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1402d2550
-namespace ns_BGSDefaultObject_SetFormEditorID {
 extern "C" void* BSFixedString_ctor_char(void* string, const char* str);
 extern "C" void  BSFixedString_operator_assign_2(void* a, void* b);
 extern "C" void  BSFixedString_dtor(void* string);
@@ -460,7 +455,6 @@ bool BGSDefaultObject_SetFormEditorID(void* self, const char* str)
     BSFixedString_dtor(buffer);
     return true;
 }
-}   // namespace ns_BGSDefaultObject_SetFormEditorID
 
 // @f4 0x1429c0c80
 namespace ns_init_DOFactory {

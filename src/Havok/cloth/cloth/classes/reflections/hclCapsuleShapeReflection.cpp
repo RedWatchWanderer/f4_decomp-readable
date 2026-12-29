@@ -64,12 +64,10 @@ void* getVtablehclCapsuleShape()
 }   // namespace ns_getVtablehclCapsuleShape
 
 // @f4 0x141df8210
-namespace ns_hkEnum_hclShapeType_int_ctor_hclCapsuleShapeReflection {
 void* hkEnum_hclShapeType_int_ctor_hclCapsuleShapeReflection(void* value)
 {
     return value;
 }
-}   // namespace ns_hkEnum_hclShapeType_int_ctor_hclCapsuleShapeReflection
 
 // @f4 0x141df8220
 namespace ns_hclCapsuleShape_ctor_hkFinishLoadedObjectFlag {
@@ -90,7 +88,6 @@ Object* hclCapsuleShape_ctor_hkFinishLoadedObjectFlag(Object* apThis)
 }   // namespace ns_hclCapsuleShape_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141df8240
-namespace ns_hclShape_ctor_hkFinishLoadedObjectFlag {
 extern const char hclShape_vftable[];
 
 DispatchObject* hclShape_ctor_hkFinishLoadedObjectFlag(DispatchObject* self)
@@ -98,36 +95,29 @@ DispatchObject* hclShape_ctor_hkFinishLoadedObjectFlag(DispatchObject* self)
     self->dispatch = hclShape_vftable;
     return self;
 }
-}   // namespace ns_hclShape_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141df8250
-namespace ns_hclCapsuleShape_dtor {
 extern void* hkBaseObject_vftable[];
 
 void hclCapsuleShape_dtor(void** apObject)
 {
 	*apObject = hkBaseObject_vftable;
 }
-}   // namespace ns_hclCapsuleShape_dtor
 
 // @f4 0x141df8260
-namespace ns_hclShape_dtor {
 extern void* hkBaseObject_vftable[];
 
 void hclShape_dtor(void** apObject)
 {
 	*apObject = hkBaseObject_vftable;
 }
-}   // namespace ns_hclShape_dtor
 
 // @f4 0x141df8270
-namespace ns_hclCapsuleShape_operator_new {
 // Returns its second argument unchanged.
 void* hclCapsuleShape_operator_new(void* object, void* value)
 {
     return value;
 }
-}   // namespace ns_hclCapsuleShape_operator_new
 
 // @f4 0x141df8280
 namespace ns_hclCapsuleShape_operator_delete {
@@ -492,7 +482,6 @@ void hclCapsuleShape::getClosestPointVirtual(const hkVector4f& localPos, const h
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x142b0bb30
-namespace ns_init_hclCapsuleShapeClass {
 extern unsigned char hclCapsuleShape_Members[];
 extern unsigned char hclShapeClass[];
 extern unsigned char hclCapsuleShapeClass[];
@@ -503,7 +492,6 @@ void init_hclCapsuleShapeClass()
 {
     hkClass_ctor(hclCapsuleShapeClass, "hclCapsuleShape", hclShapeClass, 96, 0, 0, 0, 0, hclCapsuleShape_Members, 5, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hclCapsuleShapeClass
 
 // @f4 0x142b0bba0
 namespace ns_init_hclCapsuleShapeTypeInfo {

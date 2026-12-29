@@ -33,8 +33,6 @@ int init_fNavmeshBoundsActorRadiusMultiplierSC()
 }   // namespace ns_init_fNavmeshBoundsActorRadiusMultiplierSC
 
 // @f4 0x142b3ea30
-namespace ns_init_fNavmeshBoundsMinTimeOfImpactSC {
 // src: PC_PDB_2019 0x142b3ea30: fNavmeshBoundsMinTimeOfImpactSC. One definition, two functions: its dynamic initializer 0x142b3ea30 and its atexit
 // destructor 0x142c03ab0.
 SettingT<INISettingCollection> fNavmeshBoundsMinTimeOfImpactSC("fNavmeshBoundsMinTimeOfImpact:Pathfinding", 0.0333f);
-}   // namespace ns_init_fNavmeshBoundsMinTimeOfImpactSC

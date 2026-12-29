@@ -35,8 +35,6 @@ void InitINISetting_fWorkshopShaderSolidBurstAmount_Workshop()
 }   // namespace ns_init_fWorkshopShaderSolidBurstAmount
 
 // @f4 0x1429bc2f0
-namespace ns_init_fWorkshopWireMaxLength {
 // src: PC_PDB_2019 0x1429bc2f0: fWorkshopWireMaxLength. One definition, two functions: its dynamic initializer 0x1429bc2f0 and its atexit
 // destructor 0x142b60130.
 SettingT<GameSettingCollection> fWorkshopWireMaxLength("fWorkshopWireMaxLength", 1100.0f);
-}   // namespace ns_init_fWorkshopWireMaxLength

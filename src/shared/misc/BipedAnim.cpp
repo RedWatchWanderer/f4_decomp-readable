@@ -366,9 +366,7 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* a1)
 }   // namespace ns_BIPOBJECT_operator_assign
 
 // @f4 0x1401bda20
-namespace ns_UpdateAnimationBIPObjectVisitor_ctor {
 void* UpdateAnimationBIPObjectVisitor_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_UpdateAnimationBIPObjectVisitor_ctor
 
 // @f4 0x1401bda30
 namespace ns_UpdateAnimationBIPObjectVisitor_operator_call {
@@ -2165,7 +2163,6 @@ bool BipedAnim_FindSkinnedNode(void* apThis)
 }   // namespace ns_BipedAnim_FindSkinnedNode
 
 // @f4 0x1401c26a0
-namespace ns_BipedAnim_FindParentExtra {
 void BSVisit_TraverseScenegraphAVObjects_lambda_170789d2(void* object, uint64_t** output);
 
 uint64_t BipedAnim_FindParentExtra(void* object)
@@ -2175,7 +2172,6 @@ uint64_t BipedAnim_FindParentExtra(void* object)
     BSVisit_TraverseScenegraphAVObjects_lambda_170789d2(object, &resultPointer);
     return result;
 }
-}   // namespace ns_BipedAnim_FindParentExtra
 
 // @f4 0x1401c2dd0
 namespace ns_BipedAnim_GetBipedObject {
@@ -2581,7 +2577,6 @@ void ScaleSkinBones(void* a, void* b, void* c)
 }   // namespace ns_ScaleSkinBones
 
 // @f4 0x1401c4940
-namespace ns_BipedAnim_lambda_08be9c43_operator_call {
 uint64_t TESNPC_ScaleSkinBones_BSSkin(uint64_t, uint64_t, uint32_t, uint32_t);
 
 uint32_t BipedAnim_lambda_08be9c43_operator_call(uint64_t self, uint64_t apGeom)
@@ -2597,7 +2592,6 @@ uint32_t BipedAnim_lambda_08be9c43_operator_call(uint64_t self, uint64_t apGeom)
     TESNPC_ScaleSkinBones_BSSkin(value1, value2, 0, 0);
     return 0;
 }
-}   // namespace ns_BipedAnim_lambda_08be9c43_operator_call
 
 // @f4 0x1401c49c0
 namespace ns_BipedAnim_lambda_48165cac_operator_call {
@@ -3167,14 +3161,12 @@ void* BipedAnim_lambda_7e5edb20_operator_bool_cdecl_BSResource_RHandleType()
 }   // namespace ns_BipedAnim_lambda_7e5edb20_operator_bool_cdecl_BSResource_RHandleType
 
 // @f4 0x1401c5850
-namespace ns_BipedAnim_lambda_fe292b18_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BipedAnim_lambda_fe292b18_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BipedAnim_lambda_fe292b18_ctor
 
 // @f4 0x1401c5860
 namespace ns_BipedAnim_lambda_fe292b18_operator_call {
@@ -3229,7 +3221,6 @@ bool BipedAnim_lambda_c223a6b8_operator_call(void* context, ManagedObject* const
 }   // namespace ns_BipedAnim_lambda_c223a6b8_operator_call
 
 // @f4 0x1401c59c0
-namespace ns_BipedAnim_lambda_c223a6b8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3246,7 +3237,6 @@ bool BipedAnim_lambda_c223a6b8_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_BipedAnim_lambda_c223a6b8_helper_func_cdecl
 
 // @f4 0x1401c5a60
 namespace ns_BipedAnim_lambda_f7787319_operator_call {
@@ -3295,7 +3285,6 @@ bool BipedAnim_lambda_0e1d8e7b_operator_call(void* context, ManagedObject* const
 }   // namespace ns_BipedAnim_lambda_0e1d8e7b_operator_call
 
 // @f4 0x1401c5b20
-namespace ns_BipedAnim_lambda_0e1d8e7b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, ManagedObject* object);
@@ -3312,7 +3301,6 @@ bool BipedAnim_lambda_0e1d8e7b_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_BipedAnim_lambda_0e1d8e7b_helper_func_cdecl
 
 // @f4 0x1401c5ba0
 namespace ns_BipedAnim_lambda_39cb396c_operator_call {
@@ -3371,7 +3359,6 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry
 }   // namespace ns_BipedAnim_lambda_660359dd_operator_call
 
 // @f4 0x1401c5cf0
-namespace ns_BipedAnim_lambda_90c6c741_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
 int BipedAnim_lambda_90c6c741_operator_call(void* apArg1)
@@ -3380,7 +3367,6 @@ int BipedAnim_lambda_90c6c741_operator_call(void* apArg1)
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_BipedAnim_lambda_90c6c741_operator_call
 
 // @f4 0x1401c5d30
 namespace ns_BipedAnim_lambda_e8e6ca59_operator_call {
@@ -4486,7 +4472,6 @@ int Object::BSVisit_TraverseScenegraphAVObjects_lambda_170789d2(void*** arg)
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_170789d2
 
 // @f4 0x1401c69f0
-namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_b5488091 {
 struct TraversalVisitor;
 
 int BipedAnim_lambda_b5488091_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -4513,7 +4498,6 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_b5488091(TraversalNode* node, Tra
     }
     return result;
 }
-}   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_b5488091
 
 // @f4 0x1401c6ac0
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_ba6f0b0c {
@@ -5403,7 +5387,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_BipedAnim_2(RefObject* other)
 }   // namespace ns_BSTSmartPointer_operator_assign_BipedAnim_2
 
 // @f4 0x1401c78c0
-namespace ns_NiPointer_ModelReferenceEffect_operator_assign_BipedAnim {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_ModelReferenceEffect_operator_assign_BipedAnim(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -5419,7 +5402,6 @@ OwnedRef** NiPointer_ModelReferenceEffect_operator_assign_BipedAnim(OwnedRef** d
     }
     return destination;
 }
-}   // namespace ns_NiPointer_ModelReferenceEffect_operator_assign_BipedAnim
 
 // @f4 0x1401c7900
 namespace ns_NiPointer_ModelReferenceEffect_operator_assign_BipedAnim_2 {
@@ -5711,7 +5693,6 @@ void* OwnedController_scalar_deleting_dtor(void** self, uint32_t flags) {
 }   // namespace ns_OwnedController_scalar_deleting_dtor
 
 // @f4 0x1401c7fb0
-namespace ns_ReferenceEffectController_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -5732,7 +5713,6 @@ void* ReferenceEffectController_scalar_deleting_dtor(void* object, uint32_t flag
     }
     return object;
 }
-}   // namespace ns_ReferenceEffectController_scalar_deleting_dtor
 
 // @f4 0x1401c8070
 namespace ns_BSTArray_Add_BSTSmartPointer_BipedAnim {
@@ -6694,7 +6674,6 @@ void* BSTArray_NiAVObject_BSTArrayHeapAllocator_begin_BipedAnim(Owner* self, voi
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_begin_BipedAnim
 
 // @f4 0x1401c8f40
-namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_end_BipedAnim {
 extern "C" uint64_t* BSTArray_NiAVObject_BSTArrayHeapAllocator_end_BipedAnim(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -6708,7 +6687,6 @@ extern "C" uint64_t* BSTArray_NiAVObject_BSTArrayHeapAllocator_end_BipedAnim(Sou
 
     return dest;
 }
-}   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_end_BipedAnim
 
 // @f4 0x1401c8f70
 namespace ns_hkRefPtr_hclBSWorld_val {
@@ -6744,7 +6722,6 @@ void* init_BSAttachTechniques_AttachTechniqueM_BipedAnim(void) {
 }   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_BipedAnim
 
 // @f4 0x1429af610
-namespace ns_init_DEG_15_BipedAnim {
 extern float DEG_1_BipedAnim;
 extern float DEG_15_BipedAnim;
 
@@ -6753,7 +6730,6 @@ void init_DEG_15_BipedAnim()
 {
     DEG_15_BipedAnim = DEG_1_BipedAnim * 15.0f;
 }
-}   // namespace ns_init_DEG_15_BipedAnim
 
 // @f4 0x1429af630
 namespace ns_init_DEG_1_BipedAnim {
@@ -6797,7 +6773,6 @@ void init_SkipSegmentChecksKeyword()
 }   // namespace ns_init_SkipSegmentChecksKeyword
 
 // @f4 0x1429af6a0
-namespace ns_init_bLoadHelmetsInBackground {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -6818,7 +6793,6 @@ void InitINISetting_bLoadHelmetsInBackground_BackgroundLoad()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_bLoadHelmetsInBackground);
 }
-}   // namespace ns_init_bLoadHelmetsInBackground
 
 // @f4 0x1429af700
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BipedAnim {
@@ -6855,7 +6829,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BipedAnim
 
 // @f4 0x1429af7d0
-namespace ns_init_Movement_Constants_fSmallAngleS_BipedAnim {
 extern float DEG_1_BipedAnim;
 extern float fSmallAngleS_BipedAnim;
 
@@ -6863,7 +6836,6 @@ void init_Movement_Constants_fSmallAngleS_BipedAnim()
 {
     fSmallAngleS_BipedAnim = DEG_1_BipedAnim;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_BipedAnim
 
 // @f4 0x1429af7f0
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BipedAnim {
@@ -6904,7 +6876,6 @@ void init_bhkConvert_vBS2HkScaleSC_BipedAnim()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BipedAnim
 
 // @f4 0x1429af8b0
-namespace ns_init_bhkConvert_vHk2BSScaleSC_BipedAnim {
 extern "C" float fHk2BSScaleSC_BipedAnim;
 extern "C" float vHk2BSScaleSC_BipedAnim;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BipedAnim;
@@ -6918,7 +6889,6 @@ void init_bhkConvert_vHk2BSScaleSC_BipedAnim()
     vHk2BSScaleSC_m128_f32_1_BipedAnim = v;
     vHk2BSScaleSC_m128_f32_2_BipedAnim = v;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BipedAnim
 
 // @f4 0x142b59990
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BipedAnim {

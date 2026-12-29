@@ -668,7 +668,6 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_CurrentRadsPercentOfLethal(Pointe
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_CurrentRadsPercentOfLethal
 
 // @f4 0x140a81f90
-namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_CurrentRadsPercentOfLethal {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CurrentRadsPercentOfLethal[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal;
 void* BSTGlobalEvent_EventSource_CurrentRadsPercentOfLethal_ctor(void*, void*);
@@ -680,7 +679,6 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_CurrentRadsPercentOfLethal(void* apA
         BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal = BSTGlobalEvent_EventSource_CurrentRadsPercentOfLethal_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CurrentRadsPercentOfLethal, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_CurrentRadsPercentOfLethal
 
 // @f4 0x140a81fc0
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CurrentRadsPercentOfLethal {
@@ -2400,7 +2398,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDPlayerHealthMeter()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDPlayerHealthMeter
 
 // @f4 0x142a80640
-namespace ns_init_DEG_15_HUDPlayerHealthMeter {
 extern float DEG_1_HUDPlayerHealthMeter;
 extern float DEG_15_HUDPlayerHealthMeter;
 
@@ -2409,7 +2406,6 @@ void init_DEG_15_HUDPlayerHealthMeter()
 {
     DEG_15_HUDPlayerHealthMeter = DEG_1_HUDPlayerHealthMeter * 15.0f;
 }
-}   // namespace ns_init_DEG_15_HUDPlayerHealthMeter
 
 // @f4 0x142a80660
 namespace ns_init_DEG_1_HUDPlayerHealthMeter {
@@ -2495,7 +2491,6 @@ void init_bhkConvert_vBS2HkScaleSC_HUDPlayerHealthMeter()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDPlayerHealthMeter
 
 // @f4 0x142a80740
-namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDPlayerHealthMeter {
 extern float fHk2BSScaleSC_HUDPlayerHealthMeter;
 extern float vHk2BSScaleSC_HUDPlayerHealthMeter;
 extern float vHk2BSScaleSC_m128_f32_1_HUDPlayerHealthMeter;
@@ -2508,7 +2503,6 @@ void init_bhkConvert_vHk2BSScaleSC_HUDPlayerHealthMeter()
     vHk2BSScaleSC_m128_f32_1_HUDPlayerHealthMeter = fHk2BSScaleSC_HUDPlayerHealthMeter;
     vHk2BSScaleSC_m128_f32_2_HUDPlayerHealthMeter = fHk2BSScaleSC_HUDPlayerHealthMeter;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDPlayerHealthMeter
 
 // @f4 0x142bca880
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDPlayerHealthMeter {

@@ -3,7 +3,6 @@
 #include "Setting.h"
 
 // @f4 0x142b3be30
-namespace ns_init_fAcceptableErrorRatioC {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -21,7 +20,6 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_fAcceptableErrorRatioC);
 }
-}   // namespace ns_init_fAcceptableErrorRatioC
 
 // @f4 0x142b3bea0
 namespace ns_init_fDefaultAvoidNodeCostC {

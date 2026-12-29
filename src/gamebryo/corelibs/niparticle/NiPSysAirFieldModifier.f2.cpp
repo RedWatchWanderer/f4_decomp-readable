@@ -947,7 +947,6 @@ void NiPSysAirFieldModifier::SetDirection(const NiPoint3& kDirection) {
 }   // namespace ns_NiPSysAirFieldModifier_SetDirection
 
 // @f4 0x142af2e50
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysAirFieldModifier {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysAirFieldModifier;
@@ -962,10 +961,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysAirFieldModifier()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysAirFieldModifier = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysAirFieldModifier
 
 // @f4 0x142af2e70
-namespace ns_init_ISQRT_FACTOR_NiPSysAirFieldModifier {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -983,4 +980,3 @@ void init_ISQRT_FACTOR_NiPSysAirFieldModifier()
 
     ISQRT_FACTOR_NiPSysAirFieldModifier = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysAirFieldModifier

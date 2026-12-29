@@ -197,7 +197,6 @@ void hkBsdSocket_operator_new(unsigned long long value)
 }   // namespace ns_hkBsdSocket_operator_new
 
 // @f4 0x1419979d0
-namespace ns_hkSocket_ReaderAdapter_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -211,10 +210,8 @@ void hkSocket_ReaderAdapter_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkSocket_ReaderAdapter_operator_delete
 
 // @f4 0x141997a20
-namespace ns_hkSocket_WriterAdapter_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -228,10 +225,8 @@ void hkSocket_WriterAdapter_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkSocket_WriterAdapter_operator_delete
 
 // @f4 0x141997a70
-namespace ns_hkSocket_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -245,7 +240,6 @@ void hkSocket_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkSocket_operator_delete
 
 // @f4 0x141997ac0
 namespace ns_hkSocket_ReaderAdapter_scalar_deleting_dtor {

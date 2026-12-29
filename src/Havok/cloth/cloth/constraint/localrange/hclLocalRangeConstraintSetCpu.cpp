@@ -124,13 +124,11 @@ hclLocalRangeConstraintSet::~hclLocalRangeConstraintSet() throw()
 }   // namespace ns_hclLocalRangeConstraintSet_dtor
 
 // @f4 0x141f853f0
-namespace ns_hclLocalRangeConstraintSet_spuSupported {
 unsigned char* hclLocalRangeConstraintSet_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hclLocalRangeConstraintSet_spuSupported
 
 // @f4 0x141f85400
 namespace ns_hclLocalRangeConstraintSet_getBufferUsage {
@@ -155,14 +153,12 @@ void hclLocalRangeConstraintSet::getBufferUsage(hclBufferUsageTracker& tracker)c
 }   // namespace ns_hclLocalRangeConstraintSet_getBufferUsage
 
 // @f4 0x141f85490
-namespace ns_hclLocalRangeConstraintSet_spuElfsSupported {
 class hclLocalRangeConstraintSet;
 
 unsigned int hclLocalRangeConstraintSet_spuElfsSupported(const hclLocalRangeConstraintSet*)
 {
     return 0x1u;
 }
-}   // namespace ns_hclLocalRangeConstraintSet_spuElfsSupported
 
 // @f4 0x141f854a0
 namespace ns_hclLocalRangeConstraintSet_apply {

@@ -52,26 +52,21 @@ void cleanupLoadedObjecthkbBindable(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbBindable
 
 // @f4 0x141a789c0
-namespace ns_getVtablehkbBindable {
 extern unsigned char hkbBindable_vftable[];
 
 void* getVtablehkbBindable()
 {
     return hkbBindable_vftable;
 }
-}   // namespace ns_getVtablehkbBindable
 
 // @f4 0x141a789d0
-namespace ns_hkbBindable_operator_new {
 // src: PC_PDB_2019 0x141a789d0  static void* hkbBindable::operator new(unsigned __int64, void* p)
 void* hkbBindable_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbBindable_operator_new
 
 // @f4 0x142ae8640
-namespace ns_init_hkbBindableClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -94,4 +89,3 @@ void hkClassInit_hkbBindable()
 {
     hkClass_ctor(&hkbBindableClass, "hkbBindable", &hkReferencedObjectClass_2, 0x30, 0, 0, 0, 0, hkbBindable_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbBindableClass

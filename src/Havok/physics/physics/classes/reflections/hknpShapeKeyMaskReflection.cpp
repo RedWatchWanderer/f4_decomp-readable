@@ -6,7 +6,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x142ae3e20
-namespace ns_init_hknpShapeKeyMaskClass {
 extern unsigned char hknpShapeKeyMaskClass[];
 extern unsigned char hkBaseObjectClass_2[];
 
@@ -16,4 +15,3 @@ void init_hknpShapeKeyMaskClass()
 {
     hkClass_ctor(hknpShapeKeyMaskClass, "hknpShapeKeyMask", hkBaseObjectClass_2, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpShapeKeyMaskClass

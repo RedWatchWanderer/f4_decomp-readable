@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x141de0be0
-namespace ns_finishLoadedObjecthkbCharacterSetup {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbCharacterSetup_ctor(void* apThis);
@@ -15,7 +14,6 @@ void finishLoadedObjecthkbCharacterSetup(void* apThis)
 	if (apThis)
 		hkbCharacterSetup_ctor(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbCharacterSetup
 
 // @f4 0x141de0c00
 namespace ns_cleanupLoadedObjecthkbCharacterSetup {
@@ -53,7 +51,6 @@ void* getVtablehkbCharacterSetup()  // src: PC_PDB_2019 0x141de0c10
 }   // namespace ns_getVtablehkbCharacterSetup
 
 // @f4 0x142afa440
-namespace ns_init_hkbCharacterSetupClass {
 extern unsigned char hkbCharacterSetup_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbCharacterSetupClass[];
@@ -64,7 +61,6 @@ void init_hkbCharacterSetupClass()
 {
     hkClass_ctor(hkbCharacterSetupClass, "hkbCharacterSetup", hkReferencedObjectClass_2, 104, 0, 0, 0, 0, hkbCharacterSetup_Members, 10, 0, 0, 0, 2);
 }
-}   // namespace ns_init_hkbCharacterSetupClass
 
 // @f4 0x142afa4b0
 namespace ns_init_hkbCharacterSetupTypeInfo {

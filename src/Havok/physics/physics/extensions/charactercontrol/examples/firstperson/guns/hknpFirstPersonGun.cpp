@@ -365,7 +365,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hknpFirstPersonGunBulletListener_hkContainerHeapAllocator_dtor
 
 // @f4 0x141f8c1d0
-namespace ns_hknpFirstPersonGun_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -379,7 +378,6 @@ void hknpFirstPersonGun_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpFirstPersonGun_operator_delete
 
 // @f4 0x141f8c220
 namespace ns_hknpFirstPersonGun_scalar_deleting_dtor {
@@ -470,11 +468,9 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpFirstPersonGunBulletListener
 
 // @f4 0x141f8c350
-namespace ns_hknpFirstPersonGun_fireGun {
 // Empty stub: returns immediately without touching any state.
 void hknpFirstPersonGun_fireGun() {
 }
-}   // namespace ns_hknpFirstPersonGun_fireGun
 
 // @f4 0x141f8c360
 namespace ns_hkArrayBase_hknpFirstPersonGunBulletListener_getCapacity {
@@ -494,8 +490,6 @@ int hkArrayBase_hknpFirstPersonGunBulletListener_getCapacity(Object* apArg1)
 }   // namespace ns_hkArrayBase_hknpFirstPersonGunBulletListener_getCapacity
 
 // @f4 0x141f8c370
-namespace ns_hknpFirstPersonGun_reset {
 // Empty stub: returns immediately without touching any state.
 void hknpFirstPersonGun_reset() {
 }
-}   // namespace ns_hknpFirstPersonGun_reset

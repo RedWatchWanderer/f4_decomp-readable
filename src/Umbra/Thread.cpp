@@ -139,7 +139,6 @@ void Holder::Umbra_Thread_dtor()
 }   // namespace ns_Umbra_Thread_dtor
 
 // @f4 0x14291c620
-namespace ns_Umbra_Thread_allocTls {
 extern void (*imp_TlsAlloc)(void);
 
 void Umbra_Thread_allocTls(void)
@@ -147,7 +146,6 @@ void Umbra_Thread_allocTls(void)
     imp_TlsAlloc();
     return;
 }
-}   // namespace ns_Umbra_Thread_allocTls
 
 // @f4 0x14291c6b0
 namespace ns_Umbra_Thread_freeTls {
@@ -173,7 +171,6 @@ void Thread::freeTls(int index)
 }   // namespace ns_Umbra_Thread_freeTls
 
 // @f4 0x14291c7c0
-namespace ns_Umbra_Thread_getNumProcessors {
 // The number of processors the system reports.
 DWORD Umbra_Thread_getNumProcessors()
 {
@@ -181,7 +178,6 @@ DWORD Umbra_Thread_getNumProcessors()
     GetSystemInfo(&info);
     return info.dwNumberOfProcessors;
 }
-}   // namespace ns_Umbra_Thread_getNumProcessors
 
 // @f4 0x14291c870
 namespace ns_Umbra_Thread_isFinished {

@@ -66,26 +66,21 @@ void Owner::hclBoneSpaceSkinPNOperator_dtor(){vtable=hclBoneSpaceSkinPNOperator_
 }   // namespace ns_hclBoneSpaceSkinPNOperator_dtor
 
 // @f4 0x141e63550
-namespace ns_hclBoneSpaceSkinPNOperator_spuElfsSupported {
 class hclBoneSpaceSkinPNOperator;
 
 unsigned int hclBoneSpaceSkinPNOperator_spuElfsSupported(const hclBoneSpaceSkinPNOperator*)
 {
     return 0x1u;
 }
-}   // namespace ns_hclBoneSpaceSkinPNOperator_spuElfsSupported
 
 // @f4 0x141e63560
-namespace ns_hclBoneSpaceSkinPNOperator_spuSupported {
 unsigned char* hclBoneSpaceSkinPNOperator_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hclBoneSpaceSkinPNOperator_spuSupported
 
 // @f4 0x141e63570
-namespace ns_hclBoneSpaceSkinPNOperator_getBufferUsage {
 extern "C" void hclBoneSpaceDeformer_flagVerticesWritten(void* self, void* arg, uint32_t count, uint32_t flag);
 
 extern "C" void hclBoneSpaceSkinPNOperator_getBufferUsage(void* self, void* arg)
@@ -94,7 +89,6 @@ extern "C" void hclBoneSpaceSkinPNOperator_getBufferUsage(void* self, void* arg)
     hclBoneSpaceDeformer_flagVerticesWritten(p + 0x38, arg, *reinterpret_cast<uint32_t*>(p + 0x30), 0);
     hclBoneSpaceDeformer_flagVerticesWritten(p + 0x38, arg, *reinterpret_cast<uint32_t*>(p + 0x30), 1);
 }
-}   // namespace ns_hclBoneSpaceSkinPNOperator_getBufferUsage
 
 // @f4 0x141e635c0
 namespace ns_hclBoneSpaceSkinPNOperator_executeCpu {

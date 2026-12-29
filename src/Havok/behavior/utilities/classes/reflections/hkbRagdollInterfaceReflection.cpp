@@ -5,17 +5,14 @@
 #include <intrin.h>
 
 // @f4 0x141dea460
-namespace ns_hkbRagdollInterface_staticClass {
 extern unsigned char hkbRagdollInterfaceClass[];
 
 void* hkbRagdollInterface_staticClass()
 {
     return hkbRagdollInterfaceClass;
 }
-}   // namespace ns_hkbRagdollInterface_staticClass
 
 // @f4 0x142b02450
-namespace ns_init_hkbRagdollInterfaceClass {
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbRagdollInterfaceClass[];
 
@@ -25,4 +22,3 @@ void init_hkbRagdollInterfaceClass()
 {
     hkClass_ctor(hkbRagdollInterfaceClass, "hkbRagdollInterface", hkReferencedObjectClass_2, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbRagdollInterfaceClass

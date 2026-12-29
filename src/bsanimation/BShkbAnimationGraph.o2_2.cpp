@@ -3147,7 +3147,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtil
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_16
 
 // @f4 0x141647130
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_17 {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_7(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_SavedSyncClipGenData(HashMap* map);
@@ -3161,7 +3160,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtil
     while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_7(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_SavedSyncClipGenData(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_17
 
 // @f4 0x1416471c0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_18 {
@@ -6320,7 +6318,6 @@ void InitINISetting_bDriveRagdollWithGraph_Animation()
 }   // namespace ns_init_bDriveRagdollWithGraphS
 
 // @f4 0x142ae02f0
-namespace ns_init_bFootIKS {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -6341,7 +6338,6 @@ void InitINISetting_bFootIK_Animation()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_bFootIKS);
 }
-}   // namespace ns_init_bFootIKS
 
 // @f4 0x142ae0350
 namespace ns_init_bHandIKS {
@@ -6621,7 +6617,6 @@ void DestroyINISetting_bDrawRagdollPoseInVDB_Animation()
 }   // namespace ns_atexit_bDrawRagdollPoseInVDB
 
 // @f4 0x142bfc210
-namespace ns_atexit_bDriveRagdollWithGraphS {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -6638,7 +6633,6 @@ void DestroyINISetting_bDriveRagdollWithGraph_Animation()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bDriveRagdollWithGraphS));
 	Setting_dtor(&bDriveRagdollWithGraphS);
 }
-}   // namespace ns_atexit_bDriveRagdollWithGraphS
 
 // @f4 0x142bfc250
 namespace ns_atexit_bFootIKS {

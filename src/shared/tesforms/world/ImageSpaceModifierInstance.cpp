@@ -614,7 +614,6 @@ void ImageSpaceModifierInstanceForm_SetCrossFadeFromSaveGame(void* object)
 }   // namespace ns_ImageSpaceModifierInstanceForm_SetCrossFadeFromSaveGame
 
 // @f4 0x140396f00
-namespace ns_ImageSpaceModifierInstanceForm_SetPreviousCrossFadeFromSaveGame {
 extern "C" {
 void BSSpinLock_Lock(void* lock, int id);
 extern void* ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance;
@@ -639,7 +638,6 @@ void ImageSpaceModifierInstanceForm_SetPreviousCrossFadeFromSaveGame(void* objec
         _InterlockedDecrement(&CrossFadeLock_uiLockCount);
     }
 }
-}   // namespace ns_ImageSpaceModifierInstanceForm_SetPreviousCrossFadeFromSaveGame
 
 // @f4 0x140396f60
 namespace ns_ImageSpaceModifierInstanceForm_TriggerCrossFade {
@@ -1374,7 +1372,6 @@ bool ImageSpaceModifierInstance_lambda_5c477bcd_operator_call(void*, void* entry
 }   // namespace ns_ImageSpaceModifierInstance_lambda_5c477bcd_operator_call
 
 // @f4 0x140398030
-namespace ns_ImageSpaceModifierInstance_lambda_5c477bcd_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -1385,7 +1382,6 @@ bool ImageSpaceModifierInstance_lambda_5c477bcd_helper_func_cdecl(void* const& i
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_ImageSpaceModifierInstance_lambda_5c477bcd_helper_func_cdecl
 
 // @f4 0x140398150
 namespace ns_ImageSpaceModifierInstance_ctor {
@@ -1642,7 +1638,6 @@ void* ImageSpaceModifierInstanceRB_scalar_deleting_dtor(void* object, uint32_t f
 }   // namespace ns_ImageSpaceModifierInstanceRB_scalar_deleting_dtor
 
 // @f4 0x1403984b0
-namespace ns_ImageSpaceModifierInstanceTemp_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -1663,7 +1658,6 @@ void* ImageSpaceModifierInstanceTemp_scalar_deleting_dtor(void* object, uint32_t
     }
     return object;
 }
-}   // namespace ns_ImageSpaceModifierInstanceTemp_scalar_deleting_dtor
 
 // @f4 0x140398510
 namespace ns_BSSimpleList_NiPointer_ImageSpaceModifierInstance_AddTail {
@@ -1780,14 +1774,12 @@ bool ImageSpaceModifierInstance_IsExpired(const ImageSpaceModifierInstance*)
 }   // namespace ns_ImageSpaceModifierInstance_IsExpired
 
 // @f4 0x140398690
-namespace ns_ImageSpaceModifierInstance_IsForm {
 class ImageSpaceModifierInstance;
 
 int ImageSpaceModifierInstance_IsForm(const ImageSpaceModifierInstance*)
 {
     return 0;
 }
-}   // namespace ns_ImageSpaceModifierInstance_IsForm
 
 // @f4 0x1403986a0
 namespace ns_ImageSpaceModifierInstanceForm_IsForm {

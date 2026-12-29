@@ -432,7 +432,6 @@ unsigned int CExpression::GetNextToken(char** appInput, char* apToken, EXPRESSIO
 }   // namespace ns_CExpression_GetNextToken
 
 // @f4 0x1404c5090
-namespace ns_CExpression_GetOperator {
 extern "C" char scriptOperators_0_pOperator_0[16][8];
 extern "C" int (__cdecl* imp_strncmp)(const char*, const char*, size_t);
 
@@ -445,7 +444,6 @@ int CExpression_GetOperator(void* unused, const char* name)
     }
     return 16;
 }
-}   // namespace ns_CExpression_GetOperator
 
 // @f4 0x1404c5cc0
 namespace ns_TESScript_IsAnInteger {
@@ -518,7 +516,6 @@ unsigned int* Expression_lambda_32e4c7b1_ctor(unsigned int* self, const unsigned
 }   // namespace ns_Expression_lambda_32e4c7b1_ctor
 
 // @f4 0x1404c5db0
-namespace ns_Expression_lambda_32e4c7b1_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -531,7 +528,6 @@ bool Expression_lambda_32e4c7b1_operator_call(const uint32_t& key, void* const& 
     }
     return false;
 }
-}   // namespace ns_Expression_lambda_32e4c7b1_operator_call
 
 // @f4 0x1404c5e30
 namespace ns_Expression_lambda_1b4be2d0_operator_call {
@@ -578,7 +574,6 @@ bool Expression_lambda_28ce16ee_operator_call(void* unused, Record** recordSlot)
 }   // namespace ns_Expression_lambda_28ce16ee_operator_call
 
 // @f4 0x1404c5f10
-namespace ns_Expression_lambda_28ce16ee_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -595,7 +590,6 @@ bool Expression_lambda_28ce16ee_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_Expression_lambda_28ce16ee_helper_func_cdecl
 
 // @f4 0x1404c5f90
 namespace ns_Expression_lambda_3e4351c0_operator_call {
@@ -610,7 +604,6 @@ bool Expression_lambda_3e4351c0_operator_call(void*, void* entry)
 }   // namespace ns_Expression_lambda_3e4351c0_operator_call
 
 // @f4 0x1404c5fb0
-namespace ns_Expression_lambda_3e4351c0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -621,7 +614,6 @@ bool Expression_lambda_3e4351c0_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_Expression_lambda_3e4351c0_helper_func_cdecl
 
 // @f4 0x1429d0bf0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Expression {
@@ -638,7 +630,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Expression()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Expression
 
 // @f4 0x1429d0c00
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Expression {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -649,7 +640,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Expression()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Expression);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Expression
 
 // @f4 0x1429d0c10
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Expression {
@@ -663,13 +653,11 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Expression()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Expression
 
 // @f4 0x142b6c100
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Expression {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Expression()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Expression
 
 // @f4 0x142b6c110
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Expression {

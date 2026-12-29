@@ -8,12 +8,10 @@
 #include "havok_base.h"
 
 // @f4 0x141e02e90
-namespace ns_cleanupLoadedObjecthclStretchLinkConstraintSetLink {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclStretchLinkConstraintSetLink()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclStretchLinkConstraintSetLink
 
 // @f4 0x141e02ee0
 namespace ns_cleanupLoadedObjecthclStretchLinkConstraintSet {
@@ -235,7 +233,6 @@ void hkArray_clearAndDeallocate_hclStretchLinkConstraintSet(hkArray48* self) {
 }   // namespace ns_hkArray_clearAndDeallocate_hclStretchLinkConstraintSet
 
 // @f4 0x142b0f230
-namespace ns_init_hclStretchLinkConstraintSetClass {
 extern unsigned char hclStretchLinkConstraintSetClass_Members[];
 extern unsigned char hclStretchLinkConstraintSetClass[];
 extern unsigned char hclConstraintSetClass[];
@@ -246,10 +243,8 @@ void init_hclStretchLinkConstraintSetClass()
 {
     hkClass_ctor(hclStretchLinkConstraintSetClass, "hclStretchLinkConstraintSet", hclConstraintSetClass, 48, 0, 0, 0, 0, hclStretchLinkConstraintSetClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclStretchLinkConstraintSetClass
 
 // @f4 0x142b0f2a0
-namespace ns_init_hclStretchLinkConstraintSetLinkClass {
 extern unsigned char hclStretchLinkConstraintSet_LinkClass_Members[];
 extern unsigned char hclStretchLinkConstraintSetLinkClass[];
 
@@ -259,10 +254,8 @@ void init_hclStretchLinkConstraintSetLinkClass()
 {
     hkClass_ctor(hclStretchLinkConstraintSetLinkClass, "hclStretchLinkConstraintSetLink", 0, 12, 0, 0, 0, 0, hclStretchLinkConstraintSet_LinkClass_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclStretchLinkConstraintSetLinkClass
 
 // @f4 0x142b0f300
-namespace ns_init_hclStretchLinkConstraintSetTypeInfo {
 extern const char* hclStretchLinkConstraintSetTypeInfo;
 extern const char* hclStretchLinkConstraintSetTypeInfo_m_scopedName;
 extern void* hclStretchLinkConstraintSetTypeInfo_m_finishLoadedObjectFunction;
@@ -283,4 +276,3 @@ void init_hclStretchLinkConstraintSetTypeInfo()
 	hclStretchLinkConstraintSetTypeInfo_m_vtable = pType;
 	hclStretchLinkConstraintSetTypeInfo_m_size = 0x30;
 }
-}   // namespace ns_init_hclStretchLinkConstraintSetTypeInfo

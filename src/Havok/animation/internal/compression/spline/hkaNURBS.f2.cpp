@@ -235,7 +235,6 @@ int hkaNURBS::Multiplicity(int i, int m, const hkArray<hkReal, hkContainerHeapAl
 }   // namespace ns_hkaNURBS_Multiplicity
 
 // @f4 0x141fc5520
-namespace ns_hkaNURBS_UniqueKnotCount {
 // Stand-in for the hkArray header: its first field is the pointer to contiguous
 // element storage, which is all this routine reads (the length is passed in m).
 // Counts runs of distinct knots: each differing neighbour pair adds one, and
@@ -251,7 +250,6 @@ int UniqueKnotCount(const BSTArrayHeapAllocator& U, int m)
     }
     return unique + 1;
 }
-}   // namespace ns_hkaNURBS_UniqueKnotCount
 
 // @f4 0x141fc5560
 namespace ns_hkaNURBS_Find {
@@ -395,7 +393,6 @@ bool* hkaNURBS_IsUnique(bool* out, int index, const Knots* knots, int count)
 }   // namespace ns_hkaNURBS_IsUnique
 
 // @f4 0x141fc6eb0
-namespace ns_hkaNURBS_MinIndex {
 int hkaNURBS_MinIndex(float** arr, int n) {
     if (n <= 0) return -1;
     float* a = *arr;
@@ -409,7 +406,6 @@ int hkaNURBS_MinIndex(float** arr, int n) {
     }
     return minIdx;
 }
-}   // namespace ns_hkaNURBS_MinIndex
 
 // @f4 0x141fc7e30
 namespace ns_hkaSparseLSQMatrix_float_Set {

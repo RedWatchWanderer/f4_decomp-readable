@@ -1804,7 +1804,6 @@ bool BGSCombinedCellGeometryDB_lambda_b6433731_operator_call(void* unused, Recor
 }   // namespace ns_BGSCombinedCellGeometryDB_lambda_b6433731_operator_call
 
 // @f4 0x14035f250
-namespace ns_BGSCombinedCellGeometryDB_lambda_b6433731_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
@@ -1821,7 +1820,6 @@ bool BGSCombinedCellGeometryDB_lambda_b6433731_helper_func_cdecl(ManagedObject* 
     }
     return true;
 }
-}   // namespace ns_BGSCombinedCellGeometryDB_lambda_b6433731_helper_func_cdecl
 
 // @f4 0x14035f360
 namespace ns_BGSCombinedCellGeometryDB_lambda_239a8b1b_operator_call {
@@ -4922,7 +4920,6 @@ void* BSTDefaultScatterTable_unsigned_int_NiPointer_NiNode_ctor(void* apThis)
 }   // namespace ns_BSTDefaultScatterTable_unsigned_int_NiPointer_NiNode_ctor
 
 // @f4 0x1403624f0
-namespace ns_BSTHashMap_unsigned_int_NiPointer_NiNode_BSTDefaultScatterTable_ctor {
 void BSTScatterTableBase_ctor_NiPointer_NiNode(void*);
 
 void* BSTHashMap_unsigned_int_NiPointer_NiNode_BSTDefaultScatterTable_ctor(void* apArg1)
@@ -4931,7 +4928,6 @@ void* BSTHashMap_unsigned_int_NiPointer_NiNode_BSTDefaultScatterTable_ctor(void*
     BSTScatterTableBase_ctor_NiPointer_NiNode(ptr);
     return apArg1;
 }
-}   // namespace ns_BSTHashMap_unsigned_int_NiPointer_NiNode_BSTDefaultScatterTable_ctor
 
 // @f4 0x140362530
 namespace ns_BSTHashMapBase_ctor_NiPointer_NiNode_BSTDefaultScatterTable {
@@ -6340,7 +6336,6 @@ extern "C" Cls* BSTextureDB_TextureIDs_ctor(Cls* self)
 }   // namespace ns_BSTextureDB_TextureIDs_ctor
 
 // @f4 0x1403645d0
-namespace ns_BGSCombinedCellGeometryDB_Unpacker_Thread_ctor {
 extern const void* const BGSCombinedCellGeometryDB_Unpacker_Thread_vftable[];
 extern uint8_t* BSThread_ctor(uint8_t*);
 
@@ -6351,7 +6346,6 @@ uint8_t* InitializeBGSCombinedCellGeometryDBUnpackerThread(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0x50) = 0;
     return fields;
 }
-}   // namespace ns_BGSCombinedCellGeometryDB_Unpacker_Thread_ctor
 
 // @f4 0x140364710
 namespace ns_BGSCombinedCellGeometryDB_Unpacker_ctor {
@@ -8744,7 +8738,6 @@ void* NativeClosure::BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BGSCombinedCellGeometryDB
 
 // @f4 0x140366a70
-namespace ns_BGSCombinedCellGeometryDB_LoadTask_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -8765,7 +8758,6 @@ void* BGSCombinedCellGeometryDB_LoadTask_scalar_deleting_dtor(void* object, uint
     }
     return object;
 }
-}   // namespace ns_BGSCombinedCellGeometryDB_LoadTask_scalar_deleting_dtor
 
 // @f4 0x140366ad0
 namespace ns_BGSCombinedCellGeometryDB_PreloadTask_PreloadRequest_scalar_deleting_dtor {

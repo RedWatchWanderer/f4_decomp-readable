@@ -24,14 +24,12 @@ Object* bhkCharacterStateSwimming_ctor(Object* apThis)
 }   // namespace ns_bhkCharacterStateSwimming_ctor
 
 // @f4 0x141e16190
-namespace ns_bhkCharacterStateSwimming_getType {
 class bhkCharacterStateSwimming;
 
 unsigned int bhkCharacterStateSwimming_getType(const bhkCharacterStateSwimming*)
 {
     return 0x5u;
 }
-}   // namespace ns_bhkCharacterStateSwimming_getType
 
 // @f4 0x141e16510
 namespace ns_bhkCharacterStateSwimming_scalar_deleting_dtor {
@@ -56,7 +54,6 @@ void* DeletebhkCharacterStateSwimming(void* object, uint32_t flags) {
 }   // namespace ns_bhkCharacterStateSwimming_scalar_deleting_dtor
 
 // @f4 0x142b14990
-namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharacterStateSwimming {
 extern float fHk2BSScaleSC_bhkCharacterStateSwimming;
 extern float fBS2HkScaleSC_bhkCharacterStateSwimming;
 
@@ -65,10 +62,8 @@ void init_bhkConvert_fBS2HkScaleSC_bhkCharacterStateSwimming()
 {
     fBS2HkScaleSC_bhkCharacterStateSwimming = 1.0f / fHk2BSScaleSC_bhkCharacterStateSwimming;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharacterStateSwimming
 
 // @f4 0x142b149b0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkCharacterStateSwimming {
 extern float fBS2HkScaleSC_bhkCharacterStateSwimming;
 extern float vBS2HkScaleSC_bhkCharacterStateSwimming;
 extern float vBS2HkScaleSC_m128_f32_1_bhkCharacterStateSwimming;
@@ -80,4 +75,3 @@ void init_bhkConvert_vBS2HkScaleSC_bhkCharacterStateSwimming()
 	vBS2HkScaleSC_m128_f32_1_bhkCharacterStateSwimming = fBS2HkScaleSC_bhkCharacterStateSwimming;
 	vBS2HkScaleSC_m128_f32_2_bhkCharacterStateSwimming = fBS2HkScaleSC_bhkCharacterStateSwimming;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkCharacterStateSwimming

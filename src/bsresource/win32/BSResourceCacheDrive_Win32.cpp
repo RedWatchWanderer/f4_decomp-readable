@@ -7,12 +7,10 @@
 #include "NiPoint3.h"
 
 // @f4 0x141b8f5f0
-namespace ns_BSResource_CacheDrive_FlushCache {
 // Does nothing (an empty override or callback).
 void BSResource_CacheDrive_FlushCache()
 {
 }
-}   // namespace ns_BSResource_CacheDrive_FlushCache
 
 // @f4 0x141b8f600
 namespace ns_BSResource_CacheDrive_Task_InfoEqual {
@@ -76,27 +74,21 @@ bool BSResource::CacheDrive::Task::InfoEqual(const BSResource::Info& arLhs, cons
 }   // namespace ns_BSResource_CacheDrive_Task_InfoEqual
 
 // @f4 0x141b8f6a0
-namespace ns_BSResource_CacheDrive_SetupDrive {
 // Always false (a trivial override).
 bool BSResource_CacheDrive_SetupDrive()
 {
     return false;
 }
-}   // namespace ns_BSResource_CacheDrive_SetupDrive
 
 // @f4 0x141b8f6b0
-namespace ns_BSResource_CacheDrive_GetShouldValidate {
 // Always false (a trivial override).
 bool BSResource_CacheDrive_GetShouldValidate()
 {
     return false;
 }
-}   // namespace ns_BSResource_CacheDrive_GetShouldValidate
 
 // @f4 0x141b8f6c0
-namespace ns_BSResource_CacheDrive_PostValidate {
 // Does nothing (an empty override or callback).
 void BSResource_CacheDrive_PostValidate()
 {
 }
-}   // namespace ns_BSResource_CacheDrive_PostValidate

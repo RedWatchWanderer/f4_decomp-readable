@@ -15,7 +15,6 @@ void* hknpCharacterRigidBodyCinfo_staticClass()
 }   // namespace ns_hknpCharacterRigidBodyCinfo_staticClass
 
 // @f4 0x1419c8200
-namespace ns_finishLoadedObjecthknpCharacterRigidBodyCinfo {
 extern uint8_t hknpCharacterRigidBodyCinfo_vftable;
 
 void finishLoadedObjecthknpCharacterRigidBodyCinfo(void* p)
@@ -25,7 +24,6 @@ void finishLoadedObjecthknpCharacterRigidBodyCinfo(void* p)
         *(void**)p = &hknpCharacterRigidBodyCinfo_vftable;
     }
 }
-}   // namespace ns_finishLoadedObjecthknpCharacterRigidBodyCinfo
 
 // @f4 0x1419c8220
 namespace ns_cleanupLoadedObjecthknpCharacterRigidBodyCinfo {
@@ -85,13 +83,11 @@ Object* hknpCharacterRigidBodyCinfo_ctor_hkFinishLoadedObjectFlag(Object* apArg1
 }   // namespace ns_hknpCharacterRigidBodyCinfo_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x1419c8260
-namespace ns_hknpCharacterRigidBodyCinfo_operator_new {
 // src: PC_PDB_2019 0x1419c8260  static void* hknpCharacterRigidBodyCinfo::operator new(unsigned __int64, void* p)
 void* hknpCharacterRigidBodyCinfo_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hknpCharacterRigidBodyCinfo_operator_new
 
 // @f4 0x142ae5e70
 namespace ns_init_hknpCharacterRigidBodyCinfoClass {
@@ -109,7 +105,6 @@ void init_hknpCharacterRigidBodyCinfoClass()
 }   // namespace ns_init_hknpCharacterRigidBodyCinfoClass
 
 // @f4 0x142ae5ee0
-namespace ns_init_hknpCharacterRigidBodyCinfoTypeInfo {
 extern const char* hknpCharacterRigidBodyCinfoTypeInfo;
 extern const char* hknpCharacterRigidBodyCinfoTypeInfo_m_scopedName;
 extern void* hknpCharacterRigidBodyCinfoTypeInfo_m_finishLoadedObjectFunction;
@@ -130,4 +125,3 @@ void init_hknpCharacterRigidBodyCinfoTypeInfo()
 	hknpCharacterRigidBodyCinfoTypeInfo_m_vtable = pType;
 	hknpCharacterRigidBodyCinfoTypeInfo_m_size = 0xa0;
 }
-}   // namespace ns_init_hknpCharacterRigidBodyCinfoTypeInfo

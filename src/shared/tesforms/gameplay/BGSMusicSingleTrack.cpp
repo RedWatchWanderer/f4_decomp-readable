@@ -20,7 +20,6 @@
 #include "Setting.h"
 
 // @f4 0x1404b8df0
-namespace ns_BGSMusicSingleTrack_GetTrackTypeS {
 extern int uiSingleClassKey;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -32,7 +31,6 @@ int BGSMusicSingleTrack_GetTrackTypeS()
     }
     return uiSingleClassKey;
 }
-}   // namespace ns_BGSMusicSingleTrack_GetTrackTypeS
 
 // @f4 0x1404b8ef0
 namespace ns_BGSMusicSingleTrack_dtor {
@@ -807,7 +805,6 @@ uint32_t FindClosestCuePoint(const FloatSamples* samples, float threshold)
 }   // namespace ns_FindClosestCuePoint
 
 // @f4 0x1404b98a0
-namespace ns_DoCrossFade {
 extern float fMusicFinaleCrossFadeTimeIn_uValue_str;
 extern float fMusicFinaleCrossFadeTimeOut_uValue_str;
 
@@ -820,10 +817,8 @@ void DoCrossFade(void* object, void* object2)
     BSSoundHandle_FadeOutAndRelease(object, BSAudioUtil_ClampFadeTimeSeconds(fMusicFinaleCrossFadeTimeOut_uValue_str));
     BSSoundHandle_FadeInPlay(object2, BSAudioUtil_ClampFadeTimeSeconds(fMusicFinaleCrossFadeTimeIn_uValue_str));
 }
-}   // namespace ns_DoCrossFade
 
 // @f4 0x1404b9a00
-namespace ns_ArrayQuickSortRecursive_float_ArrayQuickSortFunctor {
 unsigned int ArrayPartitionRecursive_float_ArrayQuickSortFunctor(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -839,10 +834,8 @@ void ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(SortedRange* range, voi
         low = split + 1;
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_float_ArrayQuickSortFunctor
 
 // @f4 0x1404b9aa0
-namespace ns_QuickSort_float_ArrayQuickSortFunctor_float_BSTArrayHeapAllocator {
 uint32_t ArrayPartitionRecursive_float_ArrayQuickSortFunctor(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -861,7 +854,6 @@ void QuickSort_float_ArrayQuickSortFunctor_float_BSTArrayHeapAllocator(CountedLi
         }
     }
 }
-}   // namespace ns_QuickSort_float_ArrayQuickSortFunctor_float_BSTArrayHeapAllocator
 
 // @f4 0x1404b9b20
 namespace ns_QuickSort_float_BSTArrayHeapAllocator {
@@ -933,7 +925,6 @@ MusicTrackFactory* AutoRegisterCreator_ctor_BGSMusicSingleTrack(MusicTrackFactor
 }   // namespace ns_AutoRegisterCreator_ctor_BGSMusicSingleTrack
 
 // @f4 0x1404b9bf0
-namespace ns_AutoRegisterFactory_ctor_BGSMusicSingleTrack {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSMusicSingleTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
 extern const void* const AutoRegisterFactory_vftable_BGSMusicSingleTrack;
 
@@ -949,7 +940,6 @@ const void** AutoRegisterFactory_BGSMusicSingleTrack(const void** creator, const
     BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(static_cast<char*>(BSTSingletonImplicit_QInstance_BSIMusicTrack()) + 8, key, &self);
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_BGSMusicSingleTrack
 
 // @f4 0x1404b9c40
 namespace ns_BSTArray_float_BSTArrayHeapAllocator_ctor_BGSMusicSingleTrack {
@@ -980,7 +970,6 @@ UInt32HeapArray* InitializeUInt32HeapArray(UInt32HeapArray* array, uint32_t rese
 }   // namespace ns_BSTArray_float_BSTArrayHeapAllocator_ctor_BGSMusicSingleTrack
 
 // @f4 0x1404b9cf0
-namespace ns_BGSAudio_MusicContext_ctor {
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
 
 void* BGSAudio_MusicContext_ctor(char* apThis, const char* apName)
@@ -988,7 +977,6 @@ void* BGSAudio_MusicContext_ctor(char* apThis, const char* apName)
 	*reinterpret_cast<void**>(apThis + 0x108) = BSResource_PrepareName(apThis, 0x104, apName, "music\\");
 	return apThis;
 }
-}   // namespace ns_BGSAudio_MusicContext_ctor
 
 // @f4 0x1404b9d80
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSMusicSingleTrack {
@@ -1117,7 +1105,6 @@ BGSMusicSingleTrack* BGSMusicSingleTrack::BGSMusicSingleTrack_scalar_deleting_dt
 }   // namespace ns_BGSMusicSingleTrack_scalar_deleting_dtor
 
 // @f4 0x1404b9ed0
-namespace ns_BSTDerivedCreator_BGSMusicSingleTrack_BSIMusicTrack_Create {
 struct MemoryManager;
 struct BGSMusicSingleTrack;
 
@@ -1137,11 +1124,9 @@ BGSMusicSingleTrack* BSTDerivedCreator_BGSMusicSingleTrack_BSIMusicTrack_Create(
     void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x70, 0, false);
     return storage ? BGSMusicSingleTrack_ctor(storage) : 0;
 }
-}   // namespace ns_BSTDerivedCreator_BGSMusicSingleTrack_BSIMusicTrack_Create
 
 // @f4 0x1404b9f20
 #pragma push_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSMusicSingleTrack_BSIMusicTrack_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSIMusicTrack_DESTRUCTOR_DECLARED
@@ -1152,11 +1137,9 @@ void BSTDerivedCreator_BGSMusicSingleTrack_BSIMusicTrack_Destroy(void*, BSIMusic
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSMusicSingleTrack_BSIMusicTrack_Destroy
 #pragma pop_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
 
 // @f4 0x1404b9f40
-namespace ns_BGSMusicSingleTrack_GetType {
 extern int uiSingleClassKey;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -1168,7 +1151,6 @@ int BGSMusicSingleTrack_GetType()
     }
     return uiSingleClassKey;
 }
-}   // namespace ns_BGSMusicSingleTrack_GetType
 
 // @f4 0x1404b9f80
 namespace ns_BSTArray_float_BSTArrayHeapAllocator_InitialReserve {
@@ -1191,7 +1173,6 @@ void Array::BSTArray_float_BSTArrayHeapAllocator_InitialReserve(uint32_t count)
 }   // namespace ns_BSTArray_float_BSTArrayHeapAllocator_InitialReserve
 
 // @f4 0x1404b9fc0
-namespace ns_BSTArray_float_BSTArrayHeapAllocator_InitialSetup {
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
 
@@ -1205,7 +1186,6 @@ void ResetAndReserveHeapArrayFor4ByteEntries(uint8_t* fields, uint32_t minimum, 
         entries->size = count;
     }
 }
-}   // namespace ns_BSTArray_float_BSTArrayHeapAllocator_InitialSetup
 
 // @f4 0x1429d01d0
 namespace ns_init_fMusicDuckingSeconds {
@@ -1591,7 +1571,6 @@ void DestroyINISetting_fMusicUnDuckingSeconds_Audio()
 }   // namespace ns_atexit_fMusicUnDuckingSeconds
 
 // @f4 0x142b6bd80
-namespace ns_atexit_registerBGSMusicSingleTrackTrack {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_BSIMusicTrack_vftable;
@@ -1601,4 +1580,3 @@ void atexit_registerBGSMusicSingleTrackTrack()
 {
     registerBGSMusicSingleTrackTrack = &IBSTCreator_BSIMusicTrack_vftable;
 }
-}   // namespace ns_atexit_registerBGSMusicSingleTrackTrack

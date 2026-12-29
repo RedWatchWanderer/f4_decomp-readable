@@ -40,7 +40,6 @@ unsigned int GetSize(unsigned int auiIndex, unsigned int auiTechnique)
 }   // namespace ns_BSDFCompositeShaderPixelConstants_GetSize
 
 // @f4 0x1428de7d0
-namespace ns_BSDFCompositeShaderSamplers_GetString {
 extern uint8_t str_DepthSampler[];
 extern uint8_t str_NormalSampler[];
 extern uint8_t str_BaseSampler[];
@@ -96,7 +95,6 @@ uint8_t * BSDFCompositeShaderSamplers_GetString(uint32_t auiIndex)
     return str_Add_your_constant_to_BSDFLightShaderSamp;
   }
 }
-}   // namespace ns_BSDFCompositeShaderSamplers_GetString
 
 // @f4 0x1428de8c0
 namespace ns_BSDFCompositeShaderMacros_Get {
@@ -243,15 +241,12 @@ ShaderDefine* BSDFCompositeShaderMacros_Get(uint32_t technique, ShaderDefine* de
 }   // namespace ns_BSDFCompositeShaderMacros_Get
 
 // @f4 0x1428deb50
-namespace ns_BSDFCompositeShaderMacros_GetVertexShaderID {
 uint32_t BSDFCompositeShaderMacros_GetVertexShaderID(uint32_t value)
 {
     return value & 0xffe07011;
 }
-}   // namespace ns_BSDFCompositeShaderMacros_GetVertexShaderID
 
 // @f4 0x1428deb60
-namespace ns_BSDFCompositeShaderMacros_GetPixelShaderID {
 bool DrawWorld_QTiledLighting(uint32_t flags);
 
 uint32_t BSDFCompositeShaderMacros_GetPixelShaderID(uint32_t flags)
@@ -263,4 +258,3 @@ uint32_t BSDFCompositeShaderMacros_GetPixelShaderID(uint32_t flags)
         result &= ~0x10000;
     return result;
 }
-}   // namespace ns_BSDFCompositeShaderMacros_GetPixelShaderID

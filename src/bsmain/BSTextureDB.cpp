@@ -1382,12 +1382,10 @@ void BSTextureDB_QueuedHandles_DoOnRequeue(void* apThis, void* apUnused, int aiV
 }   // namespace ns_BSTextureDB_QueuedHandles_DoOnRequeue
 
 // @f4 0x141c981c0
-namespace ns_BSTextureDB_QueuedHandles_OnErrorImpl {
 // Does nothing (an empty override or callback).
 void BSTextureDB_QueuedHandles_OnErrorImpl()
 {
 }
-}   // namespace ns_BSTextureDB_QueuedHandles_OnErrorImpl
 
 // @f4 0x141c981d0
 namespace ns_BSTextureDB_QueuedHandles_TryCompleteTask {
@@ -3124,7 +3122,6 @@ Object* BSQueuedResourceCollection_HandleEntry_ctor_BSTextureDB_2(Object* destin
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSTextureDB_2
 
 // @f4 0x141c99aa0
-namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSTextureDB_RHandleType_NiPointer_NiTexture {
 void BSFixedString_ctor_3(void* apThis, void* apArg);
 
 void** BSQueuedResourceCollection_HandleEntry_ctor_BSTextureDB_RHandleType_NiPointer_NiTexture(void** apThis, void** apOther, void* apArg)
@@ -3135,7 +3132,6 @@ void** BSQueuedResourceCollection_HandleEntry_ctor_BSTextureDB_RHandleType_NiPoi
 	*reinterpret_cast<int*>(apThis + 2) = -1;
 	return apThis;
 }
-}   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSTextureDB_RHandleType_NiPointer_NiTexture
 
 // @f4 0x141c99b10
 namespace ns_BSQueuedResourceCollection_dtor_BSTextureDB_2 {

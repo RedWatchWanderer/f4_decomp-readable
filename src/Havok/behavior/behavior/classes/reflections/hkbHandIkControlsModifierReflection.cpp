@@ -7,21 +7,16 @@
 #include <stdint.h>
 
 // @f4 0x141de4570
-namespace ns_finishLoadedObjecthkbHandIkControlsModifierHand {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbHandIkControlsModifierHand() {
 }
-}   // namespace ns_finishLoadedObjecthkbHandIkControlsModifierHand
 
 // @f4 0x141de4580
-namespace ns_cleanupLoadedObjecthkbHandIkControlsModifierHand {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbHandIkControlsModifierHand() {
 }
-}   // namespace ns_cleanupLoadedObjecthkbHandIkControlsModifierHand
 
 // @f4 0x141de4590
-namespace ns_finishLoadedObjecthkbHandIkControlsModifier {
 void hkbHandIkControlsModifier_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbHandIkControlsModifier(void* object)
@@ -29,7 +24,6 @@ void finishLoadedObjecthkbHandIkControlsModifier(void* object)
     if (object != 0)
         hkbHandIkControlsModifier_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthkbHandIkControlsModifier
 
 // @f4 0x141de45b0
 namespace ns_cleanupLoadedObjecthkbHandIkControlsModifier {
@@ -77,7 +71,6 @@ void* getVtablehkbHandIkControlsModifier()
 }   // namespace ns_getVtablehkbHandIkControlsModifier
 
 // @f4 0x142afce10
-namespace ns_init_hkbHandIkControlsModifierClass {
 extern unsigned char hkbHandIkControlsModifierClass_Members[];
 extern unsigned char hkbModifierClass[];
 extern unsigned char hkbHandIkControlsModifierClass[];
@@ -88,10 +81,8 @@ void init_hkbHandIkControlsModifierClass()
 {
     hkClass_ctor(hkbHandIkControlsModifierClass, "hkbHandIkControlsModifier", hkbModifierClass, 104, 0, 0, 0, 0, hkbHandIkControlsModifierClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbHandIkControlsModifierClass
 
 // @f4 0x142afce80
-namespace ns_init_hkbHandIkControlsModifierHandClass {
 extern unsigned char hkbHandIkControlsModifier_HandClass_Members[];
 extern unsigned char hkbHandIkControlsModifierHand_Default[];
 extern unsigned char hkbHandIkControlsModifierHandClass[];
@@ -102,10 +93,8 @@ void init_hkbHandIkControlsModifierHandClass()
 {
     hkClass_ctor(hkbHandIkControlsModifierHandClass, "hkbHandIkControlsModifierHand", 0, 112, 0, 0, 0, 0, hkbHandIkControlsModifier_HandClass_Members, 3, hkbHandIkControlsModifierHand_Default, 0, 0, 0);
 }
-}   // namespace ns_init_hkbHandIkControlsModifierHandClass
 
 // @f4 0x142afcef0
-namespace ns_init_hkbHandIkControlsModifierTypeInfo {
 extern const void* hkbHandIkControlsModifierTypeInfo;
 extern const void* hkbHandIkControlsModifierTypeInfo_m_scopedName;
 extern void (*hkbHandIkControlsModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -128,4 +117,3 @@ void init_hkbHandIkControlsModifierTypeInfo()
 	hkbHandIkControlsModifierTypeInfo_m_vtable = pResult;
 	hkbHandIkControlsModifierTypeInfo_m_size = 0x68;
 }
-}   // namespace ns_init_hkbHandIkControlsModifierTypeInfo

@@ -966,7 +966,6 @@ void bhkPickData_operator_delete(void* p)
 }   // namespace ns_bhkPickData_operator_delete
 
 // @f4 0x142557610
-namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_576 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -989,7 +988,6 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_5
     }
     return self;
 }
-}   // namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_576
 
 // @f4 0x142557660
 namespace ns_BSPathingSearchRayCast_scalar_deleting_dtor {
@@ -1105,17 +1103,14 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Allocate(Obj* self,
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Allocate
 
 // @f4 0x1425577a0
-namespace ns_BSTSmallArrayHeapAllocator_576_Allocate {
 void BSTSmallArrayHeapAllocatorCore_Allocate(void*, void*, void*, int);
 
 void BSTSmallArrayHeapAllocator_576_Allocate(void* apArg1, void* apArg2, void* apArg3)
 {
     BSTSmallArrayHeapAllocatorCore_Allocate(apArg1, apArg2, apArg3, 0x240);
 }
-}   // namespace ns_BSTSmallArrayHeapAllocator_576_Allocate
 
 // @f4 0x1425577b0
-namespace ns_BSPathingSearchRayCast_CheckUpdateTime {
 int64_t BSPrecisionTimer_GetTimer();  // the current tick count
 
 // Answers whether the timer's limit (+0xB0) is set and has been exceeded since its start (+0xA8).
@@ -1127,7 +1122,6 @@ bool BSPathingSearchRayCast_CheckUpdateTime(char* object)
     }
     return false;
 }
-}   // namespace ns_BSPathingSearchRayCast_CheckUpdateTime
 
 // @f4 0x1425577f0
 namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Clear {
@@ -1199,7 +1193,6 @@ void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllo
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Deallocate
 
 // @f4 0x142557890
-namespace ns_BSTSmallArrayHeapAllocator_576_Deallocate {
 void BSTSmallArrayHeapAllocatorCore_Deallocate();
 
 void BSTSmallArrayHeapAllocator_576_Deallocate(void)
@@ -1207,7 +1200,6 @@ void BSTSmallArrayHeapAllocator_576_Deallocate(void)
     BSTSmallArrayHeapAllocatorCore_Deallocate();
     return;
 }
-}   // namespace ns_BSTSmallArrayHeapAllocator_576_Deallocate
 
 // @f4 0x1425578a0
 namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_DestructItems {
@@ -1274,7 +1266,6 @@ void Functor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Reallocate
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Reallocate
 
 // @f4 0x1425579f0
-namespace ns_BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_Remove {
 void BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1292,7 +1283,6 @@ void BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_Remove(void* storage, 
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_Remove
 
 // @f4 0x142557a50
 namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Swap {
@@ -1329,7 +1319,6 @@ void InlineEntryArray::BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Swa
 }   // namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Swap
 
 // @f4 0x142557aa0
-namespace ns_BSTArrayInternal_SwapItems_BSPathingNode_72_Swap {
 void BSTArrayInternal_SwapElements(void* target, void* source, void* scratch, uint32_t itemSize);
 
 // Calls BSTArrayInternal_SwapElements for 0x48-byte items, giving it room for one item on the stack.
@@ -1338,10 +1327,8 @@ void BSTArrayInternal_SwapItems_BSPathingNode_72_Swap(void* target, void* source
     char scratch[0x48];
     BSTArrayInternal_SwapElements(target, source, scratch, 0x48);
 }
-}   // namespace ns_BSTArrayInternal_SwapItems_BSPathingNode_72_Swap
 
 // @f4 0x142b3fc40
-namespace ns_init_BSPathingSearchRayCast_spRootDrawNode {
 void atexit_BSPathingSearchRayCast_spRootDrawNode();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1350,10 +1337,8 @@ void init_BSPathingSearchRayCast_spRootDrawNode()
 {
     atexit_atonexit(atexit_BSPathingSearchRayCast_spRootDrawNode);
 }
-}   // namespace ns_init_BSPathingSearchRayCast_spRootDrawNode
 
 // @f4 0x142b3fc50
-namespace ns_init_DEG_15_BSPathingSearchRayCast {
 extern float DEG_1_BSPathingSearchRayCast;
 extern float real_41700000;
 extern float DEG_15_BSPathingSearchRayCast;
@@ -1362,10 +1347,8 @@ void init_DEG_15_BSPathingSearchRayCast()
 {
 	DEG_15_BSPathingSearchRayCast = real_41700000 * DEG_1_BSPathingSearchRayCast;
 }
-}   // namespace ns_init_DEG_15_BSPathingSearchRayCast
 
 // @f4 0x142b3fc70
-namespace ns_init_DEG_1_BSPathingSearchRayCast {
 extern float DEG_TO_RAD_BSPathingSearchRayCast;
 extern float DEG_1_BSPathingSearchRayCast;
 
@@ -1373,10 +1356,8 @@ void init_DEG_1_BSPathingSearchRayCast()
 {
     DEG_1_BSPathingSearchRayCast = DEG_TO_RAD_BSPathingSearchRayCast;
 }
-}   // namespace ns_init_DEG_1_BSPathingSearchRayCast
 
 // @f4 0x142b3fc90
-namespace ns_init_bhkConvert_fBS2HkScaleSC_BSPathingSearchRayCast {
 extern float real_3f800000;
 extern float fHk2BSScaleSC_BSPathingSearchRayCast;
 extern float fBS2HkScaleSC_BSPathingSearchRayCast;
@@ -1385,10 +1366,8 @@ void init_bhkConvert_fBS2HkScaleSC_BSPathingSearchRayCast()
 {
 	fBS2HkScaleSC_BSPathingSearchRayCast = real_3f800000 / fHk2BSScaleSC_BSPathingSearchRayCast;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSPathingSearchRayCast
 
 // @f4 0x142b3fcb0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathingSearchRayCast {
 extern float DEG_15_BSPathingSearchRayCast;
 extern float fMaxAngleToConsiderForwardC_BSPathingSearchRayCast;
 
@@ -1396,10 +1375,8 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathingSearchRayCast(
 {
     fMaxAngleToConsiderForwardC_BSPathingSearchRayCast = DEG_15_BSPathingSearchRayCast;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathingSearchRayCast
 
 // @f4 0x142b3fcd0
-namespace ns_init_Movement_Constants_fSmallAngleS_BSPathingSearchRayCast {
 extern float DEG_1_BSPathingSearchRayCast;
 extern float fSmallAngleS_BSPathingSearchRayCast;
 
@@ -1407,10 +1384,8 @@ void init_Movement_Constants_fSmallAngleS_BSPathingSearchRayCast()
 {
     fSmallAngleS_BSPathingSearchRayCast = DEG_1_BSPathingSearchRayCast;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_BSPathingSearchRayCast
 
 // @f4 0x142b3fcf0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSPathingSearchRayCast {
 extern float DEG_1_BSPathingSearchRayCast;
 extern float fSmallAngleSpeedS_BSPathingSearchRayCast;
 
@@ -1418,10 +1393,8 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSPathingSearchRayCast()
 {
     fSmallAngleSpeedS_BSPathingSearchRayCast = DEG_1_BSPathingSearchRayCast;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSPathingSearchRayCast
 
 // @f4 0x142b3fd10
-namespace ns_init_bhkConvert_vBS2HkScaleSC_BSPathingSearchRayCast {
 extern float fBS2HkScaleSC_BSPathingSearchRayCast;
 extern float vBS2HkScaleSC_BSPathingSearchRayCast;
 extern float vBS2HkScaleSC_m128_f32_1_BSPathingSearchRayCast;
@@ -1433,10 +1406,8 @@ void init_bhkConvert_vBS2HkScaleSC_BSPathingSearchRayCast()
 	vBS2HkScaleSC_m128_f32_1_BSPathingSearchRayCast = fBS2HkScaleSC_BSPathingSearchRayCast;
 	vBS2HkScaleSC_m128_f32_2_BSPathingSearchRayCast = fBS2HkScaleSC_BSPathingSearchRayCast;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BSPathingSearchRayCast
 
 // @f4 0x142b3fd40
-namespace ns_init_bhkConvert_vHk2BSScaleSC_BSPathingSearchRayCast {
 extern float fHk2BSScaleSC_BSPathingSearchRayCast;
 extern float vHk2BSScaleSC_BSPathingSearchRayCast;
 extern float vHk2BSScaleSC_m128_f32_1_BSPathingSearchRayCast;
@@ -1448,7 +1419,6 @@ void init_bhkConvert_vHk2BSScaleSC_BSPathingSearchRayCast()
 	vHk2BSScaleSC_m128_f32_1_BSPathingSearchRayCast = fHk2BSScaleSC_BSPathingSearchRayCast;
 	vHk2BSScaleSC_m128_f32_2_BSPathingSearchRayCast = fHk2BSScaleSC_BSPathingSearchRayCast;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BSPathingSearchRayCast
 
 // @f4 0x142c03eb0
 namespace ns_atexit_BSPathingSearchRayCast_spRootDrawNode {

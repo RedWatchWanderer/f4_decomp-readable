@@ -777,11 +777,9 @@ SettingT<INISettingCollection> bFixPortalEdgeindices("bFixPortalEdgeindices:NavM
 }   // namespace ns_init_bFixPortalEdgeindices
 
 // @f4 0x142bbd880
-namespace ns_atexit_bFixPortalEdgeindices {
 // src: PC_PDB_2019 0x142a64720: bFixPortalEdgeindices. One definition, two functions: its dynamic initializer 0x142a64720 and its atexit
 // destructor 0x142bbd880.
 SettingT<INISettingCollection> bFixPortalEdgeindices("bFixPortalEdgeindices:NavMeshGeneration", false);
-}   // namespace ns_atexit_bFixPortalEdgeindices
 
 // @f4 0x142bbd8c0
 namespace ns_atexit_sNavMeshFactory {

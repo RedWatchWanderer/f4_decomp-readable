@@ -907,7 +907,6 @@ uint32_t BSTArray_Add_hclClothInstance(RefCountedPointerArray* array, RefCounted
 }   // namespace ns_BSTArray_Add_hclClothInstance
 
 // @f4 0x141da7ff0
-namespace ns_BSCRC32_CRC_hkRefPtr_hkaSkeleton_BSClothExtraData {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -919,7 +918,6 @@ uint32_t BSCRC32_CRC_hkRefPtr_hkaSkeleton_BSClothExtraData(uint64_t* value, uint
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_hkRefPtr_hkaSkeleton_BSClothExtraData
 
 // @f4 0x141da8010
 namespace ns_BSCRC32_CRC_hkRefPtr_hkaSkeleton_BSIntToType {
@@ -2150,7 +2148,6 @@ void hkRefPtr_hclClothData_dtor(SharedObject** slot)
 }   // namespace ns_hkRefPtr_hclClothData_dtor
 
 // @f4 0x141da94c0
-namespace ns_hkRefPtr_hclClothInstance_dtor {
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hclClothInstance_dtor(SharedObject** slot)
@@ -2168,7 +2165,6 @@ void hkRefPtr_hclClothInstance_dtor(SharedObject** slot)
     }
     *slot = nullptr;
 }
-}   // namespace ns_hkRefPtr_hclClothInstance_dtor
 
 // @f4 0x141da9520
 namespace ns_BSClothUtils_BSInstantiationUtil_dtor {
@@ -3036,7 +3032,6 @@ const NiRTTI* BSClothExtraData::GetRTTI() const
 }   // namespace ns_BSClothExtraData_GetRTTI
 
 // @f4 0x141daa360
-namespace ns_BSTScatterTableDefaultHashPolicy_hkRefPtr_hkaSkeleton_Hash {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 uint32_t BSTScatterTableDefaultHashPolicy_hkRefPtr_hkaSkeleton_Hash(void* unused, const uint64_t* value)
@@ -3045,7 +3040,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_hkRefPtr_hkaSkeleton_Hash(void* unused
     BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
     return hash;
 }
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_hkRefPtr_hkaSkeleton_Hash
 
 // @f4 0x141daa3d0
 namespace ns_BSTScatterTableKernel_NoOpFunctor_hkRefPtr {
@@ -3119,7 +3113,6 @@ void* BSTScrapSet_Entry_QKey_hkRefPtr(void* object)
 }   // namespace ns_BSTScrapSet_Entry_QKey_hkRefPtr
 
 // @f4 0x141daa450
-namespace ns_bhkWorld_QNumClothUpdateSteps {
 // mov eax, dword ptr [rip -> bhkWorld_uiNumClothStepsS]. // src: reasoned name
 
 extern "C" { extern int bhkWorld_uiNumClothStepsS; }
@@ -3128,7 +3121,6 @@ int bhkWorld_QNumClothUpdateSteps(void)
 {
     return bhkWorld_uiNumClothStepsS;
 }
-}   // namespace ns_bhkWorld_QNumClothUpdateSteps
 
 // @f4 0x141daa460
 namespace ns_BSClothUtils_BSTransformSet_QSkeleton {
@@ -3645,7 +3637,6 @@ void InitializeCEDFixedString()
 }   // namespace ns_init_BSClothExtraData_ExtraDataStr
 
 // @f4 0x142af7f00
-namespace ns_init_BSClothExtraData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSClothExtraData_ms_RTTI;
@@ -3657,7 +3648,6 @@ void init_BSClothExtraData_ms_RTTI()
 {
     NiRTTI_ctor(&BSClothExtraData_ms_RTTI, "BSClothExtraData", &NiExtraData_ms_RTTI);
 }
-}   // namespace ns_init_BSClothExtraData_ms_RTTI
 
 // @f4 0x142af7f20
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BSClothExtraData {

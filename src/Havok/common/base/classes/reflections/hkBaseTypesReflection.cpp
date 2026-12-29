@@ -4,24 +4,19 @@
 #include <stdint.h>
 
 // @f4 0x141de7690
-namespace ns_hkFloat16_staticClass {
 extern unsigned char hkFloat16Class[];
 
 void* hkFloat16_staticClass()
 {
     return hkFloat16Class;
 }
-}   // namespace ns_hkFloat16_staticClass
 
 // @f4 0x141de76a0
-namespace ns_cleanupLoadedObjecthkFloat16 {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkFloat16() {
 }
-}   // namespace ns_cleanupLoadedObjecthkFloat16
 
 // @f4 0x142affc80
-namespace ns_init_hkFloat16Class {
 extern unsigned char hkFloat16_Members[];
 extern unsigned char hkFloat16Class[];
 
@@ -31,4 +26,3 @@ void init_hkFloat16Class()
 {
     hkClass_ctor(hkFloat16Class, "hkFloat16", 0, 2, 0, 0, 0, 0, hkFloat16_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkFloat16Class

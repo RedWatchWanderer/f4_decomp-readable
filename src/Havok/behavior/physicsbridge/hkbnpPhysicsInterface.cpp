@@ -6028,7 +6028,6 @@ void hkSignal2_MemberSlot_operator_delete_hknpBodyId_hkbnpPhysicsInterface(void*
 }   // namespace ns_hkSignal2_MemberSlot_operator_delete_hknpBodyId_hkbnpPhysicsInterface
 
 // @f4 0x1418d9b80
-namespace ns_hkbnpRefCountedId_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -6042,7 +6041,6 @@ void hkbnpRefCountedId_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbnpRefCountedId_operator_delete
 
 // @f4 0x1418d9bd0
 namespace ns_hkbnpRefCountedId_hknpBodyId_operator_delete {
@@ -6098,7 +6096,6 @@ void hkSignal3_Slot_operator_delete_hknpBodyCinfo(void* p)
 }   // namespace ns_hkSignal3_Slot_operator_delete_hknpBodyCinfo
 
 // @f4 0x1418d9cb0
-namespace ns_hkbPhysicsInterface_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -6112,7 +6109,6 @@ void hkbPhysicsInterface_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbPhysicsInterface_operator_delete
 
 // @f4 0x1418d9d00
 namespace ns_hkbnpPhysicsInterface_operator_delete {
@@ -6166,7 +6162,6 @@ void hknpCharacterRigidBodyCinfo_operator_delete(GameObject* object, uint64_t in
 }   // namespace ns_hknpCharacterRigidBodyCinfo_operator_delete
 
 // @f4 0x1418d9df0
-namespace ns_hknpGroupCollisionFilter_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -6180,7 +6175,6 @@ void hknpGroupCollisionFilter_operator_delete(GameObject* object, uint64_t index
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpGroupCollisionFilter_operator_delete
 
 // @f4 0x1418d9e40
 namespace ns_hkRefPtr_hkTaskQueue_operator_assign {

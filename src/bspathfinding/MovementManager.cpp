@@ -431,7 +431,6 @@ void* MovementArbitrationScheme<NiPoint3>::MovementArbitrationScheme_NiPoint3_sc
 }   // namespace ns_MovementArbitrationScheme_NiPoint3_scalar_deleting_dtor
 
 // @f4 0x142518e50
-namespace ns_MovementArbitrationAverageFloat_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -454,7 +453,6 @@ void* MovementArbitrationAverageFloat_scalar_deleting_dtor(void** self, uint32_t
     }
     return self;
 }
-}   // namespace ns_MovementArbitrationAverageFloat_scalar_deleting_dtor
 
 // @f4 0x142518ea0
 namespace ns_MovementArbitrationMaxWeightParameters_scalar_deleting_dtor {
@@ -630,13 +628,11 @@ bool Iter::MovementArbitrationMaxWeight_NiPoint3_DoArbitrate(Vec3* best)
 }   // namespace ns_MovementArbitrationMaxWeight_NiPoint3_DoArbitrate
 
 // @f4 0x142519340
-namespace ns_NullMovementSelectIdleResult_OnPlayIdleResult {
 class NullMovementSelectIdleResult;
 
 void NullMovementSelectIdleResult_OnPlayIdleResult(NullMovementSelectIdleResult*)
 {
 }
-}   // namespace ns_NullMovementSelectIdleResult_OnPlayIdleResult
 
 // @f4 0x142519350
 namespace ns_BSTSmartPointerIntrusiveRefCount_MovementArbitrationAverageFloat_Release {
@@ -759,7 +755,6 @@ void init_DEG_1_MovementManager()
 }   // namespace ns_init_DEG_1_MovementManager
 
 // @f4 0x142b3b3f0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementManager {
 extern float DEG_15_MovementManager;
 extern float fMaxAngleToConsiderForwardC_MovementManager;
 
@@ -767,7 +762,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementManager()
 {
     fMaxAngleToConsiderForwardC_MovementManager = DEG_15_MovementManager;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementManager
 
 // @f4 0x142b3b410
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementManager {

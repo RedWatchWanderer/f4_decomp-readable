@@ -1103,10 +1103,8 @@ void IngredientItem::Revert(BGSLoadFormBuffer* buffer)
 }   // namespace ns_IngredientItem_Revert
 
 // @f4 0x140075c20
-namespace ns_IngredientItem_GetAssociatedSkill {
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 void* IngredientItem_GetAssociatedSkill() { void* p = BSTSingletonImplicit_ActorValue_QInstance(); return *(void**)((char*)p + 0x28); }
-}   // namespace ns_IngredientItem_GetAssociatedSkill
 
 // @f4 0x140075c70
 namespace ns_IngredientItem_InitFromChunk {
@@ -1271,7 +1269,6 @@ bool IngredientItem_lambda_6d84c717_operator_call(const uint32_t& key, void* con
 }   // namespace ns_IngredientItem_lambda_6d84c717_operator_call
 
 // @f4 0x140076090
-namespace ns_IngredientItem_lambda_715864e0_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
@@ -1284,7 +1281,6 @@ bool IngredientItem_lambda_715864e0_operator_call(const uint32_t& key, void* con
     }
     return false;
 }
-}   // namespace ns_IngredientItem_lambda_715864e0_operator_call
 
 // @f4 0x140076120
 namespace ns_IngredientItem_lambda_b2e6bb4f_operator_call {
@@ -1332,7 +1328,6 @@ bool IngredientItem_lambda_e72fb014_operator_call(void* context, ManagedObject* 
 }   // namespace ns_IngredientItem_lambda_e72fb014_operator_call
 
 // @f4 0x1400761c0
-namespace ns_IngredientItem_lambda_e72fb014_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1349,7 +1344,6 @@ bool IngredientItem_lambda_e72fb014_helper_func_cdecl(ManagedObject* const& obje
     }
     return true;
 }
-}   // namespace ns_IngredientItem_lambda_e72fb014_helper_func_cdecl
 
 // @f4 0x140076220
 namespace ns_BSCRC32_CRC_unsigned_int64_IngredientItem {
@@ -1649,7 +1643,6 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint6
 }   // namespace ns_BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor
 
 // @f4 0x140076590
-namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BSTSetKeyValuePolicy_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1664,7 +1657,6 @@ void BSTScatterTableBase_SetAtImpl_uint64_BSTSetKeyValuePolicy_BSTScatterTableKe
         BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BSTSetKeyValuePolicy_BSTScatterTableKernel
 
 // @f4 0x140076700
 namespace ns_ConcreteFormFactory_IngredientItem_33_ctor {
@@ -2357,7 +2349,6 @@ IngredientItem* ConcreteFormFactory<IngredientItem, static_cast<ENUM_FORM_ID>(33
 }   // namespace ns_ConcreteFormFactory_IngredientItem_33_Create
 
 // @f4 0x140076da0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint64_BSTSetKeyValuePolicy {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -2372,7 +2363,6 @@ void FreeAllocatorEntry(void*, void* allocation)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint64_BSTSetKeyValuePolicy
 
 // @f4 0x140076e70
 namespace ns_BSTScatterTableBase_GetAtImpl_uint64_BSTSetKeyValuePolicy {
@@ -2490,14 +2480,12 @@ void *IngredientItem_GetData_2(void *object) {
 }   // namespace ns_IngredientItem_GetData_2
 
 // @f4 0x140076f60
-namespace ns_IngredientItem_GetDataSize {
 class IngredientItem;
 
 unsigned int IngredientItem_GetDataSize(const IngredientItem*)
 {
     return 0x8u;
 }
-}   // namespace ns_IngredientItem_GetDataSize
 
 // @f4 0x140076f70
 namespace ns_IngredientItem_GetDelivery {
@@ -2590,14 +2578,12 @@ bool ScatterSetContains(Owner* owner, const uint64_t& key)
 }   // namespace ns_BSTSetBase_GetIsElement_uint64
 
 // @f4 0x140077040
-namespace ns_IngredientItem_GetMaxEffectCount {
 class IngredientItem;
 
 unsigned int IngredientItem_GetMaxEffectCount(const IngredientItem*)
 {
     return 0x4u;
 }
-}   // namespace ns_IngredientItem_GetMaxEffectCount
 
 // @f4 0x140077050
 namespace ns_BSTScatterTableKernel_GetNewEntry_uint64_BSTSetKeyValuePolicy {
@@ -2725,14 +2711,12 @@ float IngredientItem_GetSkillUseModifierUseDefaultValue()
 }   // namespace ns_IngredientItem_GetSkillUseModifierUseDefaultValue
 
 // @f4 0x140077110
-namespace ns_IngredientItem_GetSpellType {
 class IngredientItem;
 
 unsigned int IngredientItem_GetSpellType(const IngredientItem*)
 {
     return 0x8u;
 }
-}   // namespace ns_IngredientItem_GetSpellType
 
 // @f4 0x140077120
 namespace ns_BSTScatterTableDefaultHashPolicy_unsigned_int64_Hash {
@@ -2773,13 +2757,11 @@ void* BSTScatterTableEntry_QKey_uint64_BSTSetKeyValuePolicy(void* object)
 }   // namespace ns_BSTScatterTableEntry_QKey_uint64_BSTSetKeyValuePolicy
 
 // @f4 0x140077200
-namespace ns_BSTSetKeyValuePolicy_unsigned_int64_unsigned_int64_QKey {
 // Returns the object pointer unchanged.
 void* BSTSetKeyValuePolicy_unsigned_int64_unsigned_int64_QKey(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTSetKeyValuePolicy_unsigned_int64_unsigned_int64_QKey
 
 // @f4 0x140077210
 namespace ns_BSTSetBase_QSize_uint64 {
@@ -2829,13 +2811,11 @@ void* BSTScatterTableEntry_QValue_uint64_BSTSetKeyValuePolicy(void* object)
 }   // namespace ns_BSTScatterTableEntry_QValue_uint64_BSTSetKeyValuePolicy
 
 // @f4 0x140077250
-namespace ns_BSTSetKeyValuePolicy_unsigned_int64_unsigned_int64_QValue {
 // Returns the object pointer unchanged.
 void* BSTSetKeyValuePolicy_unsigned_int64_unsigned_int64_QValue(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTSetKeyValuePolicy_unsigned_int64_unsigned_int64_QValue
 
 // @f4 0x140077260
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
@@ -3237,14 +3217,12 @@ void DestroyGameSetting_iIngredientWortcraftUses()
 }   // namespace ns_atexit_IngredientItem_iIngredientWortcraftUses
 
 // @f4 0x142b53240
-namespace ns_atexit_KnownFailures {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char KnownFailures_at_8;
 void BSTScatterTableBase_dtor_uint64_BSTSetKeyValuePolicy(void *object);
 
 void atexit_KnownFailures() { BSTScatterTableBase_dtor_uint64_BSTSetKeyValuePolicy(&KnownFailures_at_8); }
-}   // namespace ns_atexit_KnownFailures
 
 // @f4 0x142b53290
 namespace ns_atexit_sIngredientFactory {

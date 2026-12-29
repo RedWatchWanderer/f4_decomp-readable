@@ -72,7 +72,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSObjectModBindings()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSObjectModBindings
 
 // @f4 0x142adf190
-namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSObjectModBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSObjectModBindings[];
 void BSFixedString_ctor_char(void*, void*);
@@ -84,7 +83,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSObjectModBindings()
     BSFixedString_ctor_char(sEmptyStateNameC_BGSObjectModBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSObjectModBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSObjectModBindings
 
 // @f4 0x142adf1c0
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSObjectModBindings {
@@ -134,14 +132,12 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSObjectModBindings()
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSObjectModBindings
 
 // @f4 0x142bfbd00
-namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSObjectModBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sBaseObjectNameC_BGSObjectModBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sBaseObjectNameC_BGSObjectModBindings() { BSFixedString_dtor(&sBaseObjectNameC_BGSObjectModBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSObjectModBindings
 
 // @f4 0x142bfbd10
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSObjectModBindings {
@@ -174,11 +170,9 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSObjectModBindings() { BSFixedSt
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSObjectModBindings
 
 // @f4 0x142bfbd40
-namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSObjectModBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sUngroupedPropertyGroupNameC_BGSObjectModBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSObjectModBindings() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BGSObjectModBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSObjectModBindings

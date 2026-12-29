@@ -392,7 +392,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathBuilderClosePoint()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathBuilderClosePoint
 
 // @f4 0x142bbe5f0
-namespace ns_atexit_autoRegisterPathBuilderClosePointPath {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IPathBuilderFactoryBase_vftable;
@@ -402,4 +401,3 @@ void atexit_autoRegisterPathBuilderClosePointPath()
 {
     autoRegisterPathBuilderClosePointPath = &IPathBuilderFactoryBase_vftable;
 }
-}   // namespace ns_atexit_autoRegisterPathBuilderClosePointPath

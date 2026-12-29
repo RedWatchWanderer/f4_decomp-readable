@@ -692,7 +692,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSReferenceEffectBindings()
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSReferenceEffectBindings
 
 // @f4 0x142ad7dd0
-namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSReferenceEffectBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSReferenceEffectBindings[];
 void BSFixedString_ctor_char(void*, void*);
@@ -704,7 +703,6 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSReferenceEffectB
     BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSReferenceEffectBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSReferenceEffectBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSReferenceEffectBindings
 
 // @f4 0x142ad7e00
 namespace ns_init_ScriptShared_sUserFlagConditional_BGSBGSReferenceEffectBindings {

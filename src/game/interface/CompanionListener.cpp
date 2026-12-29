@@ -494,7 +494,6 @@ bool CompanionListener_lambda_8c5f02ce_operator_call(void*, void** handle)
 }   // namespace ns_CompanionListener_lambda_8c5f02ce_operator_call
 
 // @f4 0x140a00380
-namespace ns_CompanionListener_lambda_8c5f02ce_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* manager, void* object);
 
@@ -503,7 +502,6 @@ bool CompanionListener_lambda_8c5f02ce_helper_func_cdecl(void* object) {
     BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, object);
     return true;
 }
-}   // namespace ns_CompanionListener_lambda_8c5f02ce_helper_func_cdecl
 
 // @f4 0x140a003f0
 namespace ns_CompanionListener_lambda_8aeb0580_operator_call {
@@ -1565,7 +1563,6 @@ void init_DEG_15_CompanionListener()
 }   // namespace ns_init_DEG_15_CompanionListener
 
 // @f4 0x142a77660
-namespace ns_init_DEG_1_CompanionListener {
 extern float DEG_TO_RAD_CompanionListener;
 extern float DEG_1_CompanionListener;
 
@@ -1573,7 +1570,6 @@ void init_DEG_1_CompanionListener()
 {
     DEG_1_CompanionListener = DEG_TO_RAD_CompanionListener;
 }
-}   // namespace ns_init_DEG_1_CompanionListener
 
 // @f4 0x142a77680
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CompanionListener {

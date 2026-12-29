@@ -406,7 +406,6 @@ void TESFullName_SetSparseFullName(RequestSlot request, void* argument)
 }   // namespace ns_TESFullName_SetSparseFullName
 
 // @f4 0x140159c80
-namespace ns_BSCRC32_CRC_TESForm_TESFullName {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -418,7 +417,6 @@ uint32_t BSCRC32_CRC_TESForm_TESFullName(uint64_t* value, uint32_t seed)
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_TESForm_TESFullName
 
 // @f4 0x140159ca0
 namespace ns_BSCRC32_CRC_TESForm_BSIntToType_TESFullName {
@@ -676,7 +674,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESForm_BGSLocalizedString_NoOpPreviousValueFunctor
 
 // @f4 0x14015a080
-namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BGSLocalizedString_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_TESForm_BGSLocalizedString(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TESForm_BGSLocalizedString_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -691,7 +688,6 @@ void BSTScatterTableBase_SetAtImpl_TESForm_BGSLocalizedString_BSTScatterTableKer
         BSTScatterTableBase_Rehash_TESForm_BGSLocalizedString(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BGSLocalizedString_BSTScatterTableKernel
 
 // @f4 0x14015a1c0
 namespace ns_BSTScatterTableDefaultKVStorage_TESForm_BGSLocalizedString_ctor {
@@ -889,7 +885,6 @@ void* TESFormBGSLocalizedStringEntryAllocator::BSTScatterTableHeapAllocator_Allo
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESForm_BGSLocalizedString
 
 // @f4 0x14015a510
-namespace ns_BSTScatterTableKernel_ConstructEntry_TESForm_BGSLocalizedString {
 extern "C" void BSFixedStringCS_ctor_2(void* self, void* src);
 
 extern "C" void BSTScatterTableKernel_ConstructEntry_TESForm_BGSLocalizedString(void* self, void* apNext, void** aKey, void* aValue)
@@ -901,7 +896,6 @@ extern "C" void BSTScatterTableKernel_ConstructEntry_TESForm_BGSLocalizedString(
     BSFixedStringCS_ctor_2(reinterpret_cast<uint8_t*>(self) + 8, aValue);
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10) = apNext;
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_TESForm_BGSLocalizedString
 
 // @f4 0x14015a550
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESForm_BGSLocalizedString {
@@ -1073,7 +1067,6 @@ TESFormBGSLocalizedStringEntry* TESFormBGSLocalizedStringEntryKernel::BSTScatter
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESForm_BGSLocalizedString
 
 // @f4 0x14015a720
-namespace ns_BSTScatterTableDefaultHashPolicy_TESForm_Hash_TESFullName {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 uint32_t BSTScatterTableDefaultHashPolicy_TESForm_Hash_TESFullName(void* unused, const uint64_t* value)
@@ -1082,7 +1075,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESForm_Hash_TESFullName(void* unused,
     BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
     return hash;
 }
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_TESForm_Hash_TESFullName
 
 // @f4 0x14015a7b0
 namespace ns_BSTScatterTableKernel_NoOpFunctor_TESForm_BGSLocalizedString {
@@ -1092,10 +1084,8 @@ void BSTScatterTableKernel_NoOpFunctor_TESForm_BGSLocalizedString()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESForm_BGSLocalizedString
 
 // @f4 0x14015a7c0
-namespace ns_BSTScatterTableDefaultKVStorage_TESForm_BGSLocalizedString_QKey {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_TESForm_BGSLocalizedString_QKey(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_TESForm_BGSLocalizedString_QKey
 
 // @f4 0x14015a7d0
 namespace ns_BSTScatterTableEntry_QKey_TESForm_BGSLocalizedString {
@@ -1104,7 +1094,6 @@ void* BSTScatterTableEntry_QKey_TESForm_BGSLocalizedString(void* self) { return 
 }   // namespace ns_BSTScatterTableEntry_QKey_TESForm_BGSLocalizedString
 
 // @f4 0x14015a7e0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESForm_BGSLocalizedString {
 extern uint32_t BSTScatterTableKernel_deadbeef_TESForm_BGSLocalizedString;
 
 // Returns the address of a static data block (first word 0xDEADBEEF).
@@ -1112,7 +1101,6 @@ uint32_t* BSTScatterTableKernel_QTerminatorAddr_TESForm_BGSLocalizedString()
 {
     return &BSTScatterTableKernel_deadbeef_TESForm_BGSLocalizedString;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESForm_BGSLocalizedString
 
 // @f4 0x14015a7f0
 namespace ns_BSTScatterTableDefaultKVStorage_TESForm_BGSLocalizedString_QValue {
@@ -1273,7 +1261,6 @@ bool StringTable::BSTScatterTableBase_RemoveImpl_TESForm_BGSLocalizedString(Inte
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_TESForm_BGSLocalizedString
 
 // @f4 0x14015a9f0
-namespace ns_BSTScatterTableKernel_SetAt_TESForm_BGSLocalizedString_BSTScatterTableHeapAllocator {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESForm_BGSLocalizedString(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -1308,7 +1295,6 @@ bool BSTScatterTableKernel_SetAt_TESForm_BGSLocalizedString_BSTScatterTableHeapA
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESForm_BGSLocalizedString_BSTScatterTableHeapAllocator
 
 // @f4 0x14015ab40
 namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BGSLocalizedString_BSTScatterTableHeapAllocator {
@@ -1328,14 +1314,12 @@ void BSTScatterTableBase_SetAtImpl_TESForm_BGSLocalizedString_BSTScatterTableHea
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BGSLocalizedString_BSTScatterTableHeapAllocator
 
 // @f4 0x1429ac150
-namespace ns_init_SparseFullNameMap {
 extern uint8_t atexit_SparseFullNameMap;
 void* atexit_atonexit(void*);
 
 void* init_SparseFullNameMap(void) {
     return atexit_atonexit(&atexit_SparseFullNameMap);
 }
-}   // namespace ns_init_SparseFullNameMap
 
 // @f4 0x142b57d70
 namespace ns_atexit_SparseFullNameMap {

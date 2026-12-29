@@ -4,7 +4,6 @@
 #include <algorithm>
 
 // @f4 0x141d44d50
-namespace ns_DirectX_TableDecodeGamma22 {
 // Scale applied to the squared component before the table lookup.
 extern float real_437e0000;
 // Lookup table of 256 values, linearly interpolated.
@@ -25,4 +24,3 @@ __m128 DirectX_TableDecodeGamma22(const float* color)
     }
     return _mm_loadu_ps(result);
 }
-}   // namespace ns_DirectX_TableDecodeGamma22

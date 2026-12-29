@@ -5,7 +5,6 @@
 #include <math.h>
 
 // @f4 0x14291d870
-namespace ns_Umbra_Random_ctor {
 void Umbra_Random_reset(void*, uint32_t);
 
 void* Umbra_Random_ctor(void* object, uint32_t value)
@@ -13,7 +12,6 @@ void* Umbra_Random_ctor(void* object, uint32_t value)
     Umbra_Random_reset(object, value | 0xffffffff);
     return object;
 }
-}   // namespace ns_Umbra_Random_ctor
 
 // @f4 0x14291d890
 namespace ns_Umbra_Random_get {

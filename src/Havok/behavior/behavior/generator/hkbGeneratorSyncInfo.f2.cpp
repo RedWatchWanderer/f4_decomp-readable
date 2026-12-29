@@ -154,7 +154,6 @@ void hkbGeneratorSyncInfo::computeLocalTimeFromOther(const hkbGeneratorSyncInfo&
 }   // namespace ns_hkbGeneratorSyncInfo_computeLocalTimeFromOther
 
 // @f4 0x1418bc230
-namespace ns_hkbGeneratorSyncInfo_computeActiveIntervalFraction {
 float hkbGeneratorSyncInfo_computeActiveIntervalFraction(uint64_t self,float localTime,float endTime,float startTime)
 {
   float value1;
@@ -165,4 +164,3 @@ float hkbGeneratorSyncInfo_computeActiveIntervalFraction(uint64_t self,float loc
   }
   return value1;
 }
-}   // namespace ns_hkbGeneratorSyncInfo_computeActiveIntervalFraction

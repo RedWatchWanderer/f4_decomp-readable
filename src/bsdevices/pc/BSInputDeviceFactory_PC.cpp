@@ -107,7 +107,6 @@ void* BSInputDeviceFactory_CreateInputDevice(uint32_t type)
 }   // namespace ns_BSInputDeviceFactory_CreateInputDevice
 
 // @f4 0x141b2f790
-namespace ns_BSPCKeyboardDevice_ctor {
 // Base constructor of the object.
 void BSKeyboardDevice_ctor(ConstructedObject* object);
 
@@ -120,7 +119,6 @@ ConstructedObject* BSPCKeyboardDevice_ctor(ConstructedObject* object)
     object->vtable = &BSPCKeyboardDevice_vftable;
     return object;
 }
-}   // namespace ns_BSPCKeyboardDevice_ctor
 
 // @f4 0x141b2f7c0
 namespace ns_BSPCMouseDevice_ctor {
@@ -155,7 +153,6 @@ BSPCMouseDevice* BSPCMouseDevice::BSPCMouseDevice_ctor()
 }   // namespace ns_BSPCMouseDevice_ctor
 
 // @f4 0x141b2f7f0
-namespace ns_BSKeyboardDevice_dtor {
 extern void* BSInputDevice_vftable[];
 void BSInputDevice_ClearButtonMap(void* apThis);
 void BSTScatterTableBase_dtor_BSFixedStringCS_uint(void* apThis);
@@ -168,10 +165,8 @@ void BSKeyboardDevice_dtor(void** apThis)
 	BSTScatterTableBase_dtor_BSFixedStringCS_uint(reinterpret_cast<char*>(apThis) + 0x48);
 	BSTScatterTableBase_dtor_BSInputDevice(reinterpret_cast<char*>(apThis) + 0x18);
 }
-}   // namespace ns_BSKeyboardDevice_dtor
 
 // @f4 0x141b2f820
-namespace ns_BSMouseDevice_dtor {
 extern void* BSInputDevice_vftable[];
 void BSInputDevice_ClearButtonMap(void* apThis);
 void BSTScatterTableBase_dtor_BSFixedStringCS_uint(void* apThis);
@@ -184,10 +179,8 @@ void BSMouseDevice_dtor(void** apThis)
 	BSTScatterTableBase_dtor_BSFixedStringCS_uint(reinterpret_cast<char*>(apThis) + 0x48);
 	BSTScatterTableBase_dtor_BSInputDevice(reinterpret_cast<char*>(apThis) + 0x18);
 }
-}   // namespace ns_BSMouseDevice_dtor
 
 // @f4 0x141b2f850
-namespace ns_BSPCKeyboardDevice_dtor {
 extern void* BSInputDevice_vftable[];
 void BSInputDevice_ClearButtonMap(void* apThis);
 void BSTScatterTableBase_dtor_BSFixedStringCS_uint(void* apThis);
@@ -200,10 +193,8 @@ void BSPCKeyboardDevice_dtor(void** apThis)
 	BSTScatterTableBase_dtor_BSFixedStringCS_uint(reinterpret_cast<char*>(apThis) + 0x48);
 	BSTScatterTableBase_dtor_BSInputDevice(reinterpret_cast<char*>(apThis) + 0x18);
 }
-}   // namespace ns_BSPCKeyboardDevice_dtor
 
 // @f4 0x141b2f880
-namespace ns_BSPCMouseDevice_dtor {
 extern void* BSInputDevice_vftable[];
 void BSInputDevice_ClearButtonMap(void* apThis);
 void BSTScatterTableBase_dtor_BSFixedStringCS_uint(void* apThis);
@@ -216,7 +207,6 @@ void BSPCMouseDevice_dtor(void** apThis)
 	BSTScatterTableBase_dtor_BSFixedStringCS_uint(reinterpret_cast<char*>(apThis) + 0x48);
 	BSTScatterTableBase_dtor_BSInputDevice(reinterpret_cast<char*>(apThis) + 0x18);
 }
-}   // namespace ns_BSPCMouseDevice_dtor
 
 // @f4 0x141b2f8b0
 namespace ns_BSPCKeyboardDevice_scalar_deleting_dtor {

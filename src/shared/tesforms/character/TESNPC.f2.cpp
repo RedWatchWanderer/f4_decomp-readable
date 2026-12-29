@@ -22,7 +22,6 @@
 #include "shared/Shape.h"
 
 // @f4 0x1405b4500
-namespace ns_TESNPC_SetMorphSliderValue {
 extern unsigned char BSTScatterTableKernel_deadbeef_uint_float[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
@@ -186,7 +185,6 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
     }
     return;
 }
-}   // namespace ns_TESNPC_SetMorphSliderValue
 
 // @f4 0x1405b46f0
 namespace ns_TESNPC_GetMorphNameForSlider {

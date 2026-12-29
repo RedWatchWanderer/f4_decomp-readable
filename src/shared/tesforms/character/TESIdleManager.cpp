@@ -1799,7 +1799,6 @@ int TESIdleManager_lambda_75c70356_operator_call(Context* context, Input* item)
 }   // namespace ns_TESIdleManager_lambda_75c70356_operator_call
 
 // @f4 0x1405abed0
-namespace ns_TESIdleManager_lambda_f68f9d9b_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1810,7 +1809,6 @@ bool TESIdleManager_lambda_f68f9d9b_operator_call(uint32_t* key, uint64_t* value
     }
     return false;
 }
-}   // namespace ns_TESIdleManager_lambda_f68f9d9b_operator_call
 
 // @f4 0x1405abf50
 namespace ns_TESIdleManager_lambda_64f8ce83_operator_call {
@@ -3119,7 +3117,6 @@ IdleAnimationMap* BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_scalar_deleting_dto
 }   // namespace ns_BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_scalar_deleting_dtor
 
 // @f4 0x1405ad6c0
-namespace ns_NiTMap_char_IDLE_ANIM_ROOT_scalar_deleting_dtor {
 void NiTMapBase_RemoveAll_IDLE_ANIM_ROOT(void* map);
 void NiFree_NiMemoryDefines(void* storage);
 extern const void* const NiTMap_char_IDLE_ANIM_ROOT_vftable[];
@@ -3144,7 +3141,6 @@ void* DeleteNiTMapCharConstIDLE_ANIM_ROOT(void* object, uint32_t flags) {
     }
     return object;
 }
-}   // namespace ns_NiTMap_char_IDLE_ANIM_ROOT_scalar_deleting_dtor
 
 // @f4 0x1405ad740
 namespace ns_NiTMapBase_scalar_deleting_dtor_IDLE_ANIM_ROOT {
@@ -3599,12 +3595,10 @@ bool BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_IsKeysEqual(void*, const char* o
 }   // namespace ns_BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_IsKeysEqual
 
 // @f4 0x1405adda0
-namespace ns_NiTMapBase_IsKeysEqual_IDLE_ANIM_ROOT {
 bool NiTMapBase_IsKeysEqual_IDLE_ANIM_ROOT(const void* context, const void* left, const void* right)
 {
     return left == right;
 }
-}   // namespace ns_NiTMapBase_IsKeysEqual_IDLE_ANIM_ROOT
 
 // @f4 0x1405addb0
 namespace ns_NiTStringTemplateMap_IsKeysEqual_NiTMap {
@@ -3962,7 +3956,6 @@ void init_DEG_15_TESIdleManager()
 }   // namespace ns_init_DEG_15_TESIdleManager
 
 // @f4 0x1429d5cc0
-namespace ns_init_DEG_1_TESIdleManager {
 extern float DEG_TO_RAD_TESIdleManager;
 extern float DEG_1_TESIdleManager;
 
@@ -3970,7 +3963,6 @@ void init_DEG_1_TESIdleManager()
 {
     DEG_1_TESIdleManager = DEG_TO_RAD_TESIdleManager;
 }
-}   // namespace ns_init_DEG_1_TESIdleManager
 
 // @f4 0x1429d5ce0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESIdleManager {

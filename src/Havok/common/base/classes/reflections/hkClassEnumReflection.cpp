@@ -28,10 +28,8 @@ void* hkClassEnum_Item_staticClass()
 }   // namespace ns_hkClassEnum_Item_staticClass
 
 // @f4 0x1419357a0
-namespace ns_cleanupLoadedObjecthkClassEnumItem {
 // src: PC_PDB_2019 0x1419357a0
 void cleanupLoadedObjecthkClassEnumItem(void* p) {}
-}   // namespace ns_cleanupLoadedObjecthkClassEnumItem
 
 // @f4 0x1419357b0
 namespace ns_cleanupLoadedObjecthkClassEnum {
@@ -41,7 +39,6 @@ void cleanupLoadedObjecthkClassEnum()
 }   // namespace ns_cleanupLoadedObjecthkClassEnum
 
 // @f4 0x142ae3240
-namespace ns_init_hkClassEnum_Members {
 extern uint64_t hkClassEnumFlagValuesEnum;
 extern uint64_t hkClassEnum_Members_3_m_enum;
 
@@ -49,7 +46,6 @@ void init_hkClassEnum_Members()
 {
     hkClassEnum_Members_3_m_enum = hkClassEnumFlagValuesEnum;
 }
-}   // namespace ns_init_hkClassEnum_Members
 
 // @f4 0x142ae3250
 namespace ns_init_hkClassEnumClass {
@@ -66,7 +62,6 @@ void init_hkClassEnumClass()
 }   // namespace ns_init_hkClassEnumClass
 
 // @f4 0x142ae32c0
-namespace ns_init_hkClassEnumItemClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -83,4 +78,3 @@ void init_hkClassEnumItemClass()
     hkClass_ctor(hkClassEnumItemClass, "hkClassEnumItem", 0, 16,
                   0, 0, 0, 0, hkClassEnum_Item_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkClassEnumItemClass

@@ -1197,11 +1197,9 @@ SettingT<INISettingCollection> sMenuOKSoundFile("sMenuOKSoundFile:General", "Sou
 }   // namespace ns_init_sMenuOKSoundFile
 
 // @f4 0x142a8ad40
-namespace ns_init_uMenuPreESMAttenmB {
 // src: PC_PDB_2019 0x142a8ad40: uMenuPreESMAttenmB. One definition, two functions: its dynamic initializer 0x142a8ad40 and its atexit
 // destructor 0x142bd0200.
 SettingT<INISettingCollection> uMenuPreESMAttenmB("uMenuPreESMAttenmB:General", 1000u);
-}   // namespace ns_init_uMenuPreESMAttenmB
 
 // @f4 0x142a8ada0
 namespace ns_init_uScreenshotFastDelayTimer {
@@ -1225,11 +1223,9 @@ SettingT<INISettingCollection> sMenuCancelSoundFile("sMenuCancelSoundFile:Genera
 }   // namespace ns_atexit_sMenuCancelSoundFile
 
 // @f4 0x142bd0180
-namespace ns_atexit_sMenuFocusSoundFile {
 // src: PC_PDB_2019 0x142a8ac80: sMenuFocusSoundFile. One definition, two functions: its dynamic initializer 0x142a8ac80 and its atexit
 // destructor 0x142bd0180.
 SettingT<INISettingCollection> sMenuFocusSoundFile("sMenuFocusSoundFile:General", "Sound\\FX\\UI\\General\\UI_General_Focus.wav");
-}   // namespace ns_atexit_sMenuFocusSoundFile
 
 // @f4 0x142bd01c0
 namespace ns_atexit_sMenuOKSoundFile {
@@ -1253,8 +1249,6 @@ SettingT<INISettingCollection> uScreenshotFastDelayTimer("uScreenshotFastDelayTi
 }   // namespace ns_atexit_uScreenshotFastDelayTimer
 
 // @f4 0x142bd0280
-namespace ns_atexit_uScreenshotSlowDelayTimer {
 // src: PC_PDB_2019 0x142a8ae00: uScreenshotSlowDelayTimer. One definition, two functions: its dynamic initializer 0x142a8ae00 and its atexit
 // destructor 0x142bd0280.
 SettingT<INISettingCollection> uScreenshotSlowDelayTimer("uScreenshotSlowDelayTimer:General", 5000u);
-}   // namespace ns_atexit_uScreenshotSlowDelayTimer

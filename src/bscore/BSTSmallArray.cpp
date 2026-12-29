@@ -213,7 +213,6 @@ void InlineBuffer::BSTSmallArrayHeapAllocatorCore_Adopt(InlineBuffer& source, ui
 }   // namespace ns_BSTSmallArrayHeapAllocatorCore_Adopt
 
 // @f4 0x141b12450
-namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_ctor {
 void BSTArrayBase_ctor(void*);
 
 void* BSTArray_float_BSTSmallArrayHeapAllocator_12_ctor(void* apArg1)
@@ -222,10 +221,8 @@ void* BSTArray_float_BSTSmallArrayHeapAllocator_12_ctor(void* apArg1)
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x18);
     return apArg1;
 }
-}   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_ctor
 
 // @f4 0x141b124a0
-namespace ns_BSTSmallArray_float_3_ctor {
 void BSTArrayBase_ctor(void*);
 
 void* BSTSmallArray_float_3_ctor(void* apArg1)
@@ -234,7 +231,6 @@ void* BSTSmallArray_float_3_ctor(void* apArg1)
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x18);
     return apArg1;
 }
-}   // namespace ns_BSTSmallArray_float_3_ctor
 
 // @f4 0x141b124e0
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_dtor {
@@ -313,7 +309,6 @@ void SmallArray::BSTSmallArray_float_3_dtor()
 }   // namespace ns_BSTSmallArray_float_3_dtor
 
 // @f4 0x141b12590
-namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_12 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -336,7 +331,6 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_1
     }
     return self;
 }
-}   // namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_12
 
 // @f4 0x141b125e0
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_Add {
@@ -413,7 +407,6 @@ uint32_t BSTSmallArrayU32::Append(const uint32_t* items, uint32_t count)
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_AddN
 
 // @f4 0x141b126f0
-namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_AddUninitialized {
 extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_vftable[];
 
 // src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
@@ -423,7 +416,6 @@ uint32_t AppendInlineEntryOfSize4(uint8_t* fields) {
     return reinterpret_cast<BSTArrayBase*>(fields + 0x18)->AddUninitialized(
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x4);
 }
-}   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_AddUninitialized
 
 // @f4 0x141b12730
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_Allocate {
@@ -437,14 +429,12 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_Allocate(Obj* self, 
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_Allocate
 
 // @f4 0x141b12740
-namespace ns_BSTSmallArrayHeapAllocator_12_Allocate {
 void BSTSmallArrayHeapAllocatorCore_Allocate(void*, void*, void*, int);
 
 void BSTSmallArrayHeapAllocator_12_Allocate(void* apArg1, void* apArg2, void* apArg3)
 {
     BSTSmallArrayHeapAllocatorCore_Allocate(apArg1, apArg2, apArg3, 0xc);
 }
-}   // namespace ns_BSTSmallArrayHeapAllocator_12_Allocate
 
 // @f4 0x141b12750
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_Clear {
@@ -505,7 +495,6 @@ void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllo
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_Deallocate
 
 // @f4 0x141b127a0
-namespace ns_BSTSmallArrayHeapAllocator_12_Deallocate {
 void BSTSmallArrayHeapAllocatorCore_Deallocate();
 
 void BSTSmallArrayHeapAllocator_12_Deallocate(void)
@@ -513,15 +502,12 @@ void BSTSmallArrayHeapAllocator_12_Deallocate(void)
     BSTSmallArrayHeapAllocatorCore_Deallocate();
     return;
 }
-}   // namespace ns_BSTSmallArrayHeapAllocator_12_Deallocate
 
 // @f4 0x141b127b0
-namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_float_BSTSmallArrayHeapAllocator_12_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_DestructItems
 
 // @f4 0x141b12860
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_InsertUninitialized {
@@ -577,7 +563,6 @@ void BSTArray_float_BSTSmallArrayHeapAllocator_12_MoveItems(BSTSmallArrayExtende
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_MoveItems
 
 // @f4 0x141b12980
-namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_Remove {
 // src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
 void EraseOrderedInlineRangeOfItemSize4(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
@@ -596,7 +581,6 @@ void EraseOrderedInlineRangeOfItemSize4(uint8_t* fields, uint32_t first, uint32_
     entries->MoveItems(items, first, first + count, remaining, 0x4);
     entries->size -= count;
 }
-}   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_Remove
 
 // @f4 0x141b12a00
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_RemoveFast {

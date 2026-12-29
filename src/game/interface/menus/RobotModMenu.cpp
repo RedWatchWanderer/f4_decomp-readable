@@ -517,14 +517,12 @@ void RobotModMenu_HighlightWeaponPart(RobotModMenu* object)
 }   // namespace ns_RobotModMenu_HighlightWeaponPart
 
 // @f4 0x140bac610
-namespace ns_RobotModMenu_ShouldShowModSlot {
 void RobotModMenu_ShouldShowModSlot_uchar(void*, void*, int);
 
 void RobotModMenu_ShouldShowModSlot(void* apArg1, void* apArg2)
 {
     RobotModMenu_ShouldShowModSlot_uchar(apArg1, apArg2, 0);
 }
-}   // namespace ns_RobotModMenu_ShouldShowModSlot
 
 // @f4 0x140bac620
 namespace ns_RobotModMenu_ShowCurrent3D {
@@ -1704,7 +1702,6 @@ int lambda_c1e4ca27d5152c1e28d8761040ead055::operator()(BGSConstructibleObject* 
 }   // namespace ns_RobotModMenu_lambda_c1e4ca27_operator_call
 
 // @f4 0x140baef70
-namespace ns_RobotModMenu_lambda_8feaaf77_operator_call {
 int ExtraDataList_GetModRank(__int64);
 __int64 TESObjectMISC_GetDefaultMod(__int64);
 void WorkbenchMenuBase_RemoveItemFromWorkshopContainers(__int64, __int64, int);
@@ -1743,7 +1740,6 @@ int RobotModMenu_lambda_8feaaf77_operator_call(__int64 obj, __int64 obj2)
     }
     return (unsigned int)(unsigned char)(*(unsigned char*)*(__int64*)((char*)obj + 8) == 0);
 }
-}   // namespace ns_RobotModMenu_lambda_8feaaf77_operator_call
 
 // @f4 0x140baf060
 namespace ns_RobotModMenu_lambda_24e6f4dc_operator_call {
@@ -2963,7 +2959,6 @@ bool RobotModMenu_lambda_7d21b1b7_operator_call(HandleOwner* owner, void** handl
 }   // namespace ns_RobotModMenu_lambda_7d21b1b7_operator_call
 
 // @f4 0x140bb10b0
-namespace ns_RobotModMenu_lambda_3c462fb5_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
@@ -2973,7 +2968,6 @@ bool RobotModMenu_lambda_3c462fb5_operator_call(unsigned int* apValue, void** ap
 		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_RobotModMenu_lambda_3c462fb5_operator_call
 
 // @f4 0x140bb1130
 namespace ns_RobotModMenu_lambda_d9ecb120_operator_call {
@@ -3115,7 +3109,6 @@ bool RobotModMenu_lambda_6352efa1_operator_call(void*, void** handle)
 }   // namespace ns_RobotModMenu_lambda_6352efa1_operator_call
 
 // @f4 0x140bb1440
-namespace ns_RobotModMenu_lambda_6352efa1_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
@@ -3128,7 +3121,6 @@ bool RobotModMenu_lambda_6352efa1_helper_func_cdecl(EventSink* sink)
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, sink);
     return true;
 }
-}   // namespace ns_RobotModMenu_lambda_6352efa1_helper_func_cdecl
 
 // @f4 0x140bb1470
 namespace ns_RobotModMenu_lambda_d9761a68_operator_call {
@@ -3469,7 +3461,6 @@ int RobotModMenu_lambda_3a1663c6_operator_call(void** object, uint32_t* source)
 }   // namespace ns_RobotModMenu_lambda_3a1663c6_operator_call
 
 // @f4 0x140bb1b90
-namespace ns_RobotModMenu_lambda_c3fe7db8_operator_call {
 void* BGSObjectInstanceExtra_GetModFromID(int id);
 int RobotModMenu_lambda_19891e11_operator_call(void* a, void* b, int* c);
 
@@ -3480,7 +3471,6 @@ int RobotModMenu_lambda_c3fe7db8_operator_call(void** a, int* b) {
     }
     return 1;
 }
-}   // namespace ns_RobotModMenu_lambda_c3fe7db8_operator_call
 
 // @f4 0x140bb1be0
 namespace ns_BSTArray_Add_RobotModMenu {
@@ -6683,7 +6673,6 @@ void* BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_ctor(void
 }   // namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_ctor
 
 // @f4 0x140bb4830
-namespace ns_TMenuFactory_RobotModMenu_g_pRobotModMenuNameA_ctor {
 struct UI;
 struct UIPool;
 struct Menu;
@@ -6704,7 +6693,6 @@ Registration* TMenuFactory_RobotModMenu_g_pRobotModMenuNameA_ctor(Registration* 
     UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "RobotModMenu", TMenuFactory_RobotModMenu_g_pRobotModMenuNameA_CreateMenu, argument);
     return registration;
 }
-}   // namespace ns_TMenuFactory_RobotModMenu_g_pRobotModMenuNameA_ctor
 
 // @f4 0x140bb4960
 namespace ns_FavoriteMissingComponentsConfirmCallback_ctor {
@@ -7329,7 +7317,6 @@ uint32_t BSTTupleTESObjectWEAPUintArray::AddUninitialized()
 }   // namespace ns_BSTArray_AddUninitialized_TESObjectWEAP
 
 // @f4 0x140bb53f0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BuildABot {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -7347,7 +7334,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BuildABot(ArrayAllocator*, uint32_t 
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BuildABot
 
 // @f4 0x140bb5440
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSKeyword_BSTScatterTableDefaultKVStorage {
@@ -8100,7 +8086,6 @@ bool UIntFloatArray::BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_Insert
 
 // @f4 0x140bb5e00
-namespace ns_BSTArray_InsertUninitialized_BSTTuple_float_BSScrapArrayAllocator_RobotModMenu {
 uint32_t BSTArrayBase_InsertUninitialized(char*, void*, char*, uint32_t, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
@@ -8119,7 +8104,6 @@ uint32_t BSTArray_InsertUninitialized_BSTTuple_float_BSScrapArrayAllocator_Robot
     uint32_t result3 = BSTArrayBase_InsertUninitialized((self + 0x18), &out1, value2, value1, aiIndex, 0x8);
     return result3;
 }
-}   // namespace ns_BSTArray_InsertUninitialized_BSTTuple_float_BSScrapArrayAllocator_RobotModMenu
 
 // @f4 0x140bb5e40
 namespace ns_BSTArray_InsertUninitialized_BSTTuple_float_RobotModMenu {
@@ -8285,13 +8269,11 @@ void *BSTScatterTableEntry_QKey_BGSKeyword_uint(void *value) { return value; }
 }   // namespace ns_BSTScatterTableEntry_QKey_BGSKeyword_uint
 
 // @f4 0x140bb5fd0
-namespace ns_BSTHashMapBase_QSize_BGSKeyword_uint {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTHashMapBase_QSize_BGSKeyword_uint(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTHashMapBase_QSize_BGSKeyword_uint
 
 // @f4 0x140bb5fe0
 namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_QSize {
@@ -9074,7 +9056,6 @@ Cursor* BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_begin(C
 }   // namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_begin
 
 // @f4 0x142a8a390
-namespace ns_init_DEG_15_RobotModMenu {
 extern float DEG_1_RobotModMenu;
 extern float DEG_15_RobotModMenu;
 
@@ -9083,7 +9064,6 @@ void init_DEG_15_RobotModMenu()
 {
     DEG_15_RobotModMenu = DEG_1_RobotModMenu * 15.0f;
 }
-}   // namespace ns_init_DEG_15_RobotModMenu
 
 // @f4 0x142a8a3b0
 namespace ns_init_DEG_1_RobotModMenu {
@@ -9167,7 +9147,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_RobotModMenu
 
 // @f4 0x142a8a490
-namespace ns_init_Movement_Constants_fSmallAngleS_RobotModMenu {
 extern float DEG_1_RobotModMenu;
 extern float fSmallAngleS_RobotModMenu;
 
@@ -9175,7 +9154,6 @@ void init_Movement_Constants_fSmallAngleS_RobotModMenu()
 {
     fSmallAngleS_RobotModMenu = DEG_1_RobotModMenu;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_RobotModMenu
 
 // @f4 0x142a8a4b0
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_RobotModMenu {
@@ -9284,11 +9262,9 @@ void atexit_RobotRenamed_AV() { BGSDefaultObject_dtor(&RobotRenamed_AV); }
 }   // namespace ns_atexit_RobotRenamed_AV
 
 // @f4 0x142bcfe00
-namespace ns_atexit_RobotModMenu_onUpdateItemCard_strCarryWeightCS {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char strCarryWeightCS;
 void BSFixedStringCS_dtor(void *object);
 
 void atexit_RobotModMenu_onUpdateItemCard_strCarryWeightCS() { BSFixedStringCS_dtor(&strCarryWeightCS); }
-}   // namespace ns_atexit_RobotModMenu_onUpdateItemCard_strCarryWeightCS

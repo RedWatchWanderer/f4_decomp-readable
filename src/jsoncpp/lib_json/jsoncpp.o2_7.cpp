@@ -4,7 +4,6 @@
 #include <vector>
 
 // @f4 0x1414a2410
-namespace ns_Json_valueToString_int {
 void Json_valueToString_int64(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
 
 unsigned __int64 Json_valueToString_int(unsigned __int64 auiArg0, unsigned int auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
@@ -12,7 +11,6 @@ unsigned __int64 Json_valueToString_int(unsigned __int64 auiArg0, unsigned int a
 	Json_valueToString_int64(auiArg0, (int)((unsigned int)auiArg1), auiArg2, auiArg3, 0);
 	return auiArg0;
 }
-}   // namespace ns_Json_valueToString_int
 
 // @f4 0x1414a2440
 namespace ns_Json_valueToString_uint {

@@ -10,12 +10,10 @@
 #include <math.h>
 
 // @f4 0x1428a89b0
-namespace ns_Umbra_PortalIteratorT_1_dtor {
 // Does nothing (an empty override or callback).
 void Umbra_PortalIteratorT_1_dtor()
 {
 }
-}   // namespace ns_Umbra_PortalIteratorT_1_dtor
 
 // @f4 0x142907e00
 namespace ns_Umbra_PortalIteratorT_1_init_MappedTile {

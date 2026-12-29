@@ -2685,11 +2685,9 @@ void atexit_NukaColaSpell_DO() { BGSDefaultObject_dtor(&NukaColaSpell_DO); }
 }   // namespace ns_atexit_NukaColaSpell_DO
 
 // @f4 0x142b542d0
-namespace ns_atexit_SpellEquipSlot {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char SpellEquipSlot;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_SpellEquipSlot() { BGSDefaultObject_dtor(&SpellEquipSlot); }
-}   // namespace ns_atexit_SpellEquipSlot

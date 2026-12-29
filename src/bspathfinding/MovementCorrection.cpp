@@ -8,7 +8,6 @@
 #include "shared/Point3.h"
 
 // @f4 0x142536d20
-namespace ns_MovementCorrection_ctor {
 // Clears the first 32-bit field and the 20 bytes at +0x7C (two 64-bit values and a 32-bit value); returns the object.
 char* MovementCorrection_ctor(char* object)
 {
@@ -18,15 +17,12 @@ char* MovementCorrection_ctor(char* object)
     *reinterpret_cast<uint32_t*>(object + 0x8C) = 0;
     return object;
 }
-}   // namespace ns_MovementCorrection_ctor
 
 // @f4 0x142536d40
-namespace ns_MovementCorrection_dtor {
 // Does nothing (an empty override or callback).
 void MovementCorrection_dtor()
 {
 }
-}   // namespace ns_MovementCorrection_dtor
 
 // @f4 0x142536d50
 namespace ns_MovementCorrection_ctor_2 {
@@ -239,7 +235,6 @@ void MovementCorrection_ClearCorrection(Obj* self) { self->m_value = 0; }
 }   // namespace ns_MovementCorrection_ClearCorrection
 
 // @f4 0x142537140
-namespace ns_MovementCorrection_ComputeCorrection {
 bool MovementCorrection_ComputeCorrectionTargetPosVelAndIdle(void* object, void* first, void* second);
 bool MovementCorrection_ComputeCorrectionFixedDelta(void* object, void* first, void* second);
 
@@ -256,7 +251,6 @@ bool MovementCorrection_ComputeCorrection(uint32_t* object, void* first, void* s
     }
     return false;
 }
-}   // namespace ns_MovementCorrection_ComputeCorrection
 
 // @f4 0x142537170
 namespace ns_MovementCorrection_Write {
@@ -405,7 +399,6 @@ void* BSPathingStreamRead_ReadEnum_MovementCorrection_CORRECTION_TYPE(Source1425
 }   // namespace ns_BSPathingStreamRead_ReadEnum_MovementCorrection_CORRECTION_TYPE
 
 // @f4 0x142b3c5a0
-namespace ns_init_DEG_15_MovementCorrection {
 extern float DEG_1_MovementCorrection;
 extern float real_41700000;
 extern float DEG_15_MovementCorrection;
@@ -414,10 +407,8 @@ void init_DEG_15_MovementCorrection()
 {
 	DEG_15_MovementCorrection = real_41700000 * DEG_1_MovementCorrection;
 }
-}   // namespace ns_init_DEG_15_MovementCorrection
 
 // @f4 0x142b3c5c0
-namespace ns_init_DEG_1_MovementCorrection {
 extern float DEG_TO_RAD_MovementCorrection;
 extern float DEG_1_MovementCorrection;
 
@@ -425,10 +416,8 @@ void init_DEG_1_MovementCorrection()
 {
     DEG_1_MovementCorrection = DEG_TO_RAD_MovementCorrection;
 }
-}   // namespace ns_init_DEG_1_MovementCorrection
 
 // @f4 0x142b3c5e0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementCorrection {
 extern float DEG_15_MovementCorrection;
 extern float fMaxAngleToConsiderForwardC_MovementCorrection;
 
@@ -436,10 +425,8 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementCorrection()
 {
     fMaxAngleToConsiderForwardC_MovementCorrection = DEG_15_MovementCorrection;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementCorrection
 
 // @f4 0x142b3c600
-namespace ns_init_Movement_Constants_fSmallAngleS_MovementCorrection {
 extern float DEG_1_MovementCorrection;
 extern float fSmallAngleS_MovementCorrection;
 
@@ -447,10 +434,8 @@ void init_Movement_Constants_fSmallAngleS_MovementCorrection()
 {
     fSmallAngleS_MovementCorrection = DEG_1_MovementCorrection;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementCorrection
 
 // @f4 0x142b3c620
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementCorrection {
 extern float DEG_1_MovementCorrection;
 extern float fSmallAngleSpeedS_MovementCorrection;
 
@@ -458,4 +443,3 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementCorrection()
 {
     fSmallAngleSpeedS_MovementCorrection = DEG_1_MovementCorrection;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementCorrection

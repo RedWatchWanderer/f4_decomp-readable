@@ -6,7 +6,6 @@
 #include "shared/NiRefObj.h"
 
 // @f4 0x142acf3d0
-namespace ns_init_TutorialMenu_TutorialsShownA {
 extern unsigned char TutorialMenu_TutorialsShownA[];
 extern unsigned char TutorialMenu_TutorialsShownA_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -20,10 +19,8 @@ void init_TutorialMenu_TutorialsShownA()
     BSTArrayBase_ctor(TutorialMenu_TutorialsShownA_iSize);
     atexit_atonexit(atexit_TutorialMenu_TutorialsShownA);
 }
-}   // namespace ns_init_TutorialMenu_TutorialsShownA
 
 // @f4 0x142acf400
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TutorialMenu {
 extern unsigned char EmptyIdentifierSC_TutorialMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -31,10 +28,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TutorialMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TutorialMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TutorialMenu
 
 // @f4 0x142acf470
-namespace ns_init_g_TutorialMenuFactory {
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);
@@ -50,10 +45,8 @@ uint64_t init_g_TutorialMenuFactory()
 
     return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "TutorialMenu", (void*)&TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_CreateMenu, 0);
 }
-}   // namespace ns_init_g_TutorialMenuFactory
 
 // @f4 0x142bf56a0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TutorialMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -68,7 +61,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TutorialMenu
 
 // @f4 0x142bf5720
 namespace ns_atexit_TutorialMenu_TutorialsShownA {

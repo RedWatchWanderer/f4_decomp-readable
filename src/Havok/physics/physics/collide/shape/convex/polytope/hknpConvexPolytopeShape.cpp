@@ -12,7 +12,6 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x141655150
-namespace ns_hkMath_quadReciprocal_hknpConvexPolytopeShape {
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_hknpConvexPolytopeShape(const __m128* values)
 {
@@ -20,10 +19,8 @@ __m128 hkMath_quadReciprocal_hknpConvexPolytopeShape(const __m128* values)
     const __m128 product = _mm_mul_ps(*values, estimate);
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
-}   // namespace ns_hkMath_quadReciprocal_hknpConvexPolytopeShape
 
 // @f4 0x141655170
-namespace ns_hkMath_quadReciprocalSquareRoot_hknpConvexPolytopeShape {
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hknpConvexPolytopeShape(const Vector4* vector)
 {
@@ -32,7 +29,6 @@ __m128 hkMath_quadReciprocalSquareRoot_hknpConvexPolytopeShape(const Vector4* ve
     const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_hknpConvexPolytopeShape
 
 // @f4 0x1416551a0
 namespace ns_hkMath_quadAsin_hknpConvexPolytopeShape {
@@ -674,7 +670,6 @@ void hknpConvexPolytopeShape::checkConsistency() const
 }   // namespace ns_hknpConvexPolytopeShape_checkConsistency
 
 // @f4 0x141655e10
-namespace ns_hknpConvexPolytopeShape_calcConvexPolytopeShapeSize {
 static inline int align16(int value)
 {
     return (value + 15) & ~15;
@@ -689,7 +684,6 @@ int hknpConvexPolytopeShape_calcConvexPolytopeShapeSize(int first, int second, i
         + align16(third)
         + align16(fourth));
 }
-}   // namespace ns_hknpConvexPolytopeShape_calcConvexPolytopeShapeSize
 
 // @f4 0x141656e30
 namespace ns_checkForDegenerateTriangles {

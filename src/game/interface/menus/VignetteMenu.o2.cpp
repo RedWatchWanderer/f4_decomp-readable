@@ -3,7 +3,6 @@
 #include <cstring>
 
 // @f4 0x142a8d680
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_VignetteMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -16,10 +15,8 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_VignetteMenu
 
 // @f4 0x142a8d6d0
-namespace ns_init_g_VignetteMenuFactory {
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);
@@ -35,4 +32,3 @@ uint64_t init_g_VignetteMenuFactory()
 
     return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "VignetteMenu", (void*)&TMenuFactory_VignetteMenu_g_pVignetteMenuNameA_CreateMenu, 0);
 }
-}   // namespace ns_init_g_VignetteMenuFactory

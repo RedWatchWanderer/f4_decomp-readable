@@ -799,13 +799,11 @@ void Actor_GetMagicEquipSlot(void* apArg1)
 }   // namespace ns_Actor_GetMagicEquipSlot
 
 // @f4 0x140e11730
-namespace ns_Actor_GetMagicCastingSource_BGSEquipSlot {
 // src: reasoned — constant 1
 int Actor_GetMagicCastingSource_BGSEquipSlot()
 {
     return 1;
 }
-}   // namespace ns_Actor_GetMagicCastingSource_BGSEquipSlot
 
 // @f4 0x140e11740
 namespace ns_Actor_GetMagicCastingSource_BGSEquipIndex {
@@ -5232,13 +5230,11 @@ extern "C" uint32_t Actor_GetSoulLevel(Cls* self)
 }   // namespace ns_Actor_GetSoulLevel
 
 // @f4 0x140e155a0
-namespace ns_Actor_TrapSoul {
 // Always false (a trivial override).
 bool Actor_TrapSoul()
 {
     return false;
 }
-}   // namespace ns_Actor_TrapSoul
 
 // @f4 0x140e155b0
 namespace ns_Actor_DispelAlteredStates {
@@ -7520,7 +7516,6 @@ bool Actor_Magic_lambda_97a22e13_operator_call(uint32_t* self, void** aHandle)
 }   // namespace ns_Actor_Magic_lambda_97a22e13_operator_call
 
 // @f4 0x140e16b20
-namespace ns_Actor_Magic_lambda_1004fc11_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
@@ -7530,7 +7525,6 @@ bool Actor_Magic_lambda_1004fc11_operator_call(unsigned int* apValue, void** app
 		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_Actor_Magic_lambda_1004fc11_operator_call
 
 // @f4 0x140e16bb0
 namespace ns_Actor_Magic_lambda_1673c755_operator_call {
@@ -7671,7 +7665,6 @@ int Actor_Magic_lambda_5c3dfe35_operator_call(void* apArg1)
 }   // namespace ns_Actor_Magic_lambda_5c3dfe35_operator_call
 
 // @f4 0x140e16e80
-namespace ns_Actor_Magic_lambda_b12e2cbe_operator_call {
 uint64_t BGSInventoryItem_IsEquipped_uint(uint64_t, uint32_t);
 uint64_t BGSInventoryItem_ForEachStack_FindEquippedWeaponMagicItemFunctor(uint64_t, uint64_t);
 
@@ -7692,7 +7685,6 @@ uint32_t Actor_Magic_lambda_b12e2cbe_operator_call(uint64_t self, uint64_t arIte
     }
     return 1;
 }
-}   // namespace ns_Actor_Magic_lambda_b12e2cbe_operator_call
 
 // @f4 0x140e16f70
 namespace ns_Actor_Magic_lambda_8b17b3ff_operator_call {
@@ -12784,12 +12776,10 @@ void BSTArray_DestructItems_SoulsTrapped()
 }   // namespace ns_BSTArray_DestructItems_SoulsTrapped
 
 // @f4 0x140e1a380
-namespace ns_BSTArray_DestructItems_SpellsLearned {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_SpellsLearned()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_SpellsLearned
 
 // @f4 0x140e1a390
 namespace ns_CastPowerItem_GetCount {
@@ -14240,7 +14230,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Magic
 
 // @f4 0x142aa7200
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Actor_Magic {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -14248,7 +14237,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Actor_Magic
 
 // @f4 0x142aa7210
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Actor_Magic {
@@ -14372,7 +14360,6 @@ void init_DEG_1_Actor_Magic()
 }   // namespace ns_init_DEG_1_Actor_Magic
 
 // @f4 0x142aa72f0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Actor_Magic {
 extern unsigned char EmptyIdentifierSC_Actor_Magic[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -14380,7 +14367,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Actor_Magic()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Actor_Magic, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Actor_Magic
 
 // @f4 0x142aa7300
 namespace ns_init_bhkConvert_fBS2HkScaleSC_Actor_Magic {
@@ -14469,7 +14455,6 @@ void init_bhkConvert_vHk2BSScaleSC_Actor_Magic()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_Actor_Magic
 
 // @f4 0x142bded80
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Magic {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -14484,7 +14469,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Magic
 
 // @f4 0x142bdede0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_Magic {

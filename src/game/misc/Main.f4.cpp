@@ -4372,11 +4372,9 @@ SettingT<INISettingCollection> bAllowMergeInstancing("bAllowMergeInstancing:Disp
 }   // namespace ns_init_bAllowMergeInstancing
 
 // @f4 0x142a9f790
-namespace ns_init_bAllowTextureFallback {
 // src: PC_PDB_2019 0x142a9f790: bAllowTextureFallback. One definition, two functions: its dynamic initializer 0x142a9f790 and its atexit
 // destructor 0x142bd9aa0.
 SettingT<INISettingCollection> bAllowTextureFallback("bAllowTextureFallback:General", true);
-}   // namespace ns_init_bAllowTextureFallback
 
 // @f4 0x142a9f7f0
 namespace ns_init_bAllowYesToAll {
@@ -4386,11 +4384,9 @@ SettingT<INISettingCollection> bAllowYesToAll("bAllowYesToAll:MESSAGES", true);
 }   // namespace ns_init_bAllowYesToAll
 
 // @f4 0x142a9f850
-namespace ns_init_bAlwaysActive {
 // src: PC_PDB_2019 0x142a9f850: bAlwaysActive. One definition, two functions: its dynamic initializer 0x142a9f850 and its atexit
 // destructor 0x142bd9b20.
 SettingT<INISettingCollection> bAlwaysActive("bAlwaysActive:General", false);
-}   // namespace ns_init_bAlwaysActive
 
 // @f4 0x142a9f8b0
 namespace ns_init_bAutoloadDLC {
@@ -4400,11 +4396,9 @@ SettingT<INISettingCollection> bAutoloadDLC("bAutoloadDLC:General", true);
 }   // namespace ns_init_bAutoloadDLC
 
 // @f4 0x142a9f910
-namespace ns_init_bBlockMessageBoxes {
 // src: PC_PDB_2019 0x142a9f910: bBlockMessageBoxes. One definition, two functions: its dynamic initializer 0x142a9f910 and its atexit
 // destructor 0x142bd9ba0.
 SettingT<INISettingCollection> bBlockMessageBoxes("bBlockMessageBoxes:MESSAGES", true);
-}   // namespace ns_init_bBlockMessageBoxes
 
 // @f4 0x142a9f970
 namespace ns_init_bBuildPrimitives {
@@ -4414,11 +4408,9 @@ SettingT<INISettingCollection> bBuildPrimitives("bBuildPrimitives:Display", fals
 }   // namespace ns_init_bBuildPrimitives
 
 // @f4 0x142a9f9d0
-namespace ns_init_bCRTMemoryChecks {
 // src: PC_PDB_2019 0x142a9f9d0: bCRTMemoryChecks. One definition, two functions: its dynamic initializer 0x142a9f9d0 and its atexit
 // destructor 0x142bd9c20.
 SettingT<INISettingCollection> bCRTMemoryChecks("bCRTMemoryChecks:General", false);
-}   // namespace ns_init_bCRTMemoryChecks
 
 // @f4 0x142a9fa30
 namespace ns_init_bCameraPathRecord {
@@ -4428,11 +4420,9 @@ SettingT<INISettingCollection> bCameraPathRecord("bRecord:CameraPath", false);
 }   // namespace ns_init_bCameraPathRecord
 
 // @f4 0x142a9fa90
-namespace ns_init_bCameraPathStart {
 // src: PC_PDB_2019 0x142a9fa90: bCameraPathStart. One definition, two functions: its dynamic initializer 0x142a9fa90 and its atexit
 // destructor 0x142bd9ca0.
 SettingT<INISettingCollection> bCameraPathStart("bStart:CameraPath", false);
-}   // namespace ns_init_bCameraPathStart
 
 // @f4 0x142a9faf0
 namespace ns_init_bChangeTimeMultSlowly {
@@ -4442,11 +4432,9 @@ SettingT<INISettingCollection> bChangeTimeMultSlowly("bChangeTimeMultSlowly:Gene
 }   // namespace ns_init_bChangeTimeMultSlowly
 
 // @f4 0x142a9fb50
-namespace ns_init_bCheckRuntimeCollisions {
 // src: PC_PDB_2019 0x142a9fb50: bCheckRuntimeCollisions. One definition, two functions: its dynamic initializer 0x142a9fb50 and its atexit
 // destructor 0x142bd9d20.
 SettingT<INISettingCollection> bCheckRuntimeCollisions("bCheckRuntimeCollisions:Archive", false);
-}   // namespace ns_init_bCheckRuntimeCollisions
 
 // @f4 0x142a9fbb0
 namespace ns_init_bDisableAssertQueuing {
@@ -4456,11 +4444,9 @@ SettingT<INISettingCollection> bDisableAssertQueuing("bDisableAssertQueuing:MESS
 }   // namespace ns_init_bDisableAssertQueuing
 
 // @f4 0x142a9fc10
-namespace ns_init_bDisplayBoundingVolumes {
 // src: PC_PDB_2019 0x142a9fc10: bDisplayBoundingVolumes. One definition, two functions: its dynamic initializer 0x142a9fc10 and its atexit
 // destructor 0x142bd9da0.
 SettingT<INISettingCollection> bDisplayBoundingVolumes("bDisplayBoundingVolumes:General", false);
-}   // namespace ns_init_bDisplayBoundingVolumes
 
 // @f4 0x142a9fc70
 namespace ns_init_bDisplayLODLandINI {
@@ -4470,11 +4456,9 @@ SettingT<INISettingCollection> bDisplayLODLandINI("bDisplayLODLand:LOD", true);
 }   // namespace ns_init_bDisplayLODLandINI
 
 // @f4 0x142a9fcd0
-namespace ns_init_bDynamicObjectQueryManager {
 // src: PC_PDB_2019 0x142a9fcd0: bDynamicObjectQueryManager. One definition, two functions: its dynamic initializer 0x142a9fcd0 and its atexit
 // destructor 0x142bd9e20.
 SettingT<INISettingCollection> bDynamicObjectQueryManager("bDynamicObjectQueryManager:Display", true);
-}   // namespace ns_init_bDynamicObjectQueryManager
 
 // @f4 0x142a9fd30
 namespace ns_init_bEnableAsyncLoads {
@@ -4484,11 +4468,9 @@ SettingT<INISettingCollection> bEnableAsyncLoads("bEnableAsyncLoads:Audio", true
 }   // namespace ns_init_bEnableAsyncLoads
 
 // @f4 0x142a9fd90
-namespace ns_init_bEnableAudio {
 // src: PC_PDB_2019 0x142a9fd90: bEnableAudio. One definition, two functions: its dynamic initializer 0x142a9fd90 and its atexit
 // destructor 0x142bd9ea0.
 SettingT<INISettingCollection> bEnableAudio("bEnableAudio:Audio", true);
-}   // namespace ns_init_bEnableAudio
 
 // @f4 0x142a9fdf0
 namespace ns_init_bEnableBoundingVolumeOcclusion {
@@ -4498,11 +4480,9 @@ SettingT<INISettingCollection> bEnableBoundingVolumeOcclusion("bEnableBoundingVo
 }   // namespace ns_init_bEnableBoundingVolumeOcclusion
 
 // @f4 0x142a9fe50
-namespace ns_init_bEnableFileCaching {
 // src: PC_PDB_2019 0x142a9fe50: bEnableFileCaching. One definition, two functions: its dynamic initializer 0x142a9fe50 and its atexit
 // destructor 0x142bd9f20.
 SettingT<INISettingCollection> bEnableFileCaching("bEnableFileCaching:General", false);
-}   // namespace ns_init_bEnableFileCaching
 
 // @f4 0x142a9feb0
 namespace ns_init_bEnableFileStreamer {
@@ -4512,11 +4492,9 @@ SettingT<INISettingCollection> bEnableFileStreamer("bEnableFileStreamer:General"
 }   // namespace ns_init_bEnableFileStreamer
 
 // @f4 0x142a9ff10
-namespace ns_init_bEnableLayerDebugging {
 // src: PC_PDB_2019 0x142a9ff10: bEnableLayerDebugging. One definition, two functions: its dynamic initializer 0x142a9ff10 and its atexit
 // destructor 0x142bd9fa0.
 SettingT<INISettingCollection> bEnableLayerDebugging("bEnableLayerDebugging:Controls", true);
-}   // namespace ns_init_bEnableLayerDebugging
 
 // @f4 0x142a9ff70
 namespace ns_init_bInvalidateOlderFiles {
@@ -4526,11 +4504,9 @@ SettingT<INISettingCollection> bInvalidateOlderFiles("bInvalidateOlderFiles:Arch
 }   // namespace ns_init_bInvalidateOlderFiles
 
 // @f4 0x142a9ffd0
-namespace ns_init_bLaunchVisibilityQueriesInPlayerUpdate {
 // src: PC_PDB_2019 0x142a9ffd0: bLaunchVisibilityQueriesInPlayerUpdate. One definition, two functions: its dynamic initializer 0x142a9ffd0 and its atexit
 // destructor 0x142bda020.
 SettingT<INISettingCollection> bLaunchVisibilityQueriesInPlayerUpdate("bLaunchVisibilityQueriesInPlayerUpdate:General", true);
-}   // namespace ns_init_bLaunchVisibilityQueriesInPlayerUpdate
 
 // @f4 0x142aa0030
 namespace ns_init_bLoadMarkers {
@@ -4540,11 +4516,9 @@ SettingT<INISettingCollection> bLoadMarkers("bLoadMarkers:Display", true);
 }   // namespace ns_init_bLoadMarkers
 
 // @f4 0x142aa0090
-namespace ns_init_bMergeInstancingOnAllCombinedMeshes {
 // src: PC_PDB_2019 0x142aa0090: bMergeInstancingOnAllCombinedMeshes. One definition, two functions: its dynamic initializer 0x142aa0090 and its atexit
 // destructor 0x142bda0a0.
 SettingT<INISettingCollection> bMergeInstancingOnAllCombinedMeshes("bMergeInstancingOnAllCombinedMeshes:Display", false);
-}   // namespace ns_init_bMergeInstancingOnAllCombinedMeshes
 
 // @f4 0x142aa00f0
 namespace ns_init_bMultiThreadedAccumulation {
@@ -4554,11 +4528,9 @@ SettingT<INISettingCollection> bMultiThreadedAccumulation("bMultiThreadedAccumul
 }   // namespace ns_init_bMultiThreadedAccumulation
 
 // @f4 0x142aa0150
-namespace ns_init_bMultiThreadedRendering {
 // src: PC_PDB_2019 0x142aa0150: bMultiThreadedRendering. One definition, two functions: its dynamic initializer 0x142aa0150 and its atexit
 // destructor 0x142bda120.
 SettingT<INISettingCollection> bMultiThreadedRendering("bMultiThreadedRendering:Display", false);
-}   // namespace ns_init_bMultiThreadedRendering
 
 // @f4 0x142aa01b0
 namespace ns_init_bMultiThreadedRenderingDFL {
@@ -4568,11 +4540,9 @@ SettingT<INISettingCollection> bMultiThreadedRenderingDFL("bMultiThreadedRenderi
 }   // namespace ns_init_bMultiThreadedRenderingDFL
 
 // @f4 0x142aa0210
-namespace ns_init_bMultiThreadedRenderingFWD {
 // src: PC_PDB_2019 0x142aa0210: bMultiThreadedRenderingFWD. One definition, two functions: its dynamic initializer 0x142aa0210 and its atexit
 // destructor 0x142bda1a0.
 SettingT<INISettingCollection> bMultiThreadedRenderingFWD("bMultiThreadedRenderingFWD:Display", false);
-}   // namespace ns_init_bMultiThreadedRenderingFWD
 
 // @f4 0x142aa0270
 namespace ns_init_bMultiThreadedRenderingPPLD {
@@ -4582,11 +4552,9 @@ SettingT<INISettingCollection> bMultiThreadedRenderingPPLD("bMultiThreadedRender
 }   // namespace ns_init_bMultiThreadedRenderingPPLD
 
 // @f4 0x142aa02d0
-namespace ns_init_bMultiThreadedRenderingPPM {
 // src: PC_PDB_2019 0x142aa02d0: bMultiThreadedRenderingPPM. One definition, two functions: its dynamic initializer 0x142aa02d0 and its atexit
 // destructor 0x142bda220.
 SettingT<INISettingCollection> bMultiThreadedRenderingPPM("bMultiThreadedRenderingPPM:Display", false);
-}   // namespace ns_init_bMultiThreadedRenderingPPM
 
 // @f4 0x142aa0330
 namespace ns_init_bMultiThreadedRenderingUNP {
@@ -4596,11 +4564,9 @@ SettingT<INISettingCollection> bMultiThreadedRenderingUNP("bMultiThreadedRenderi
 }   // namespace ns_init_bMultiThreadedRenderingUNP
 
 // @f4 0x142aa0390
-namespace ns_init_bPauseMenuDrawOptimization {
 // src: PC_PDB_2019 0x142aa0390: bPauseMenuDrawOptimization. One definition, two functions: its dynamic initializer 0x142aa0390 and its atexit
 // destructor 0x142bda2a0.
 SettingT<INISettingCollection> bPauseMenuDrawOptimization("bPauseMenuDrawOptimization:Display", true);
-}   // namespace ns_init_bPauseMenuDrawOptimization
 
 // @f4 0x142aa0450
 namespace ns_init_bPipboyCompanionEnabled {
@@ -4610,11 +4576,9 @@ SettingT<INIPrefSettingCollection> bPipboyCompanionEnabled("bPipboyCompanionEnab
 }   // namespace ns_init_bPipboyCompanionEnabled
 
 // @f4 0x142aa04b0
-namespace ns_init_bPreCullActors {
 // src: PC_PDB_2019 0x142aa04b0: bPreCullActors. One definition, two functions: its dynamic initializer 0x142aa04b0 and its atexit
 // destructor 0x142bda360.
 SettingT<INISettingCollection> bPreCullActors("bPreCullActors:General", true);
-}   // namespace ns_init_bPreCullActors
 
 // @f4 0x142aa0510
 namespace ns_init_bPreloadPlayerFlyMountPathCells {
@@ -4624,11 +4588,9 @@ SettingT<INISettingCollection> bPreloadPlayerFlyMountPathCells("bPreloadPlayerFl
 }   // namespace ns_init_bPreloadPlayerFlyMountPathCells
 
 // @f4 0x142aa0570
-namespace ns_init_bRunVTuneTest {
 // src: PC_PDB_2019 0x142aa0570: bRunVTuneTest. One definition, two functions: its dynamic initializer 0x142aa0570 and its atexit
 // destructor 0x142bda3e0.
 SettingT<INISettingCollection> bRunVTuneTest("bRunVTuneTest:General", false);
-}   // namespace ns_init_bRunVTuneTest
 
 // @f4 0x142aa05d0
 namespace ns_init_bShowMarkersGame {
@@ -4638,11 +4600,9 @@ SettingT<INISettingCollection> bShowMarkersGame("bShowMarkers:Display", false);
 }   // namespace ns_init_bShowMarkersGame
 
 // @f4 0x142aa0630
-namespace ns_init_bSkipStreamInstall {
 // src: PC_PDB_2019 0x142aa0630: bSkipStreamInstall. One definition, two functions: its dynamic initializer 0x142aa0630 and its atexit
 // destructor 0x142bda460.
 SettingT<INISettingCollection> bSkipStreamInstall("bSkipStreamInstall:StreamInstall", true);
-}   // namespace ns_init_bSkipStreamInstall
 
 // @f4 0x142aa0690
 namespace ns_init_bUseArchives {
@@ -4652,11 +4612,9 @@ SettingT<INISettingCollection> bUseArchives("bUseArchives:Archive", true);
 }   // namespace ns_init_bUseArchives
 
 // @f4 0x142aa06f0
-namespace ns_init_bUseBackgroundFileLoader {
 // src: PC_PDB_2019 0x142aa06f0: bUseBackgroundFileLoader. One definition, two functions: its dynamic initializer 0x142aa06f0 and its atexit
 // destructor 0x142bda4e0.
 SettingT<INISettingCollection> bUseBackgroundFileLoader("bUseBackgroundFileLoader:BackgroundLoad", false);
-}   // namespace ns_init_bUseBackgroundFileLoader
 
 // @f4 0x142aa0750
 namespace ns_init_bUseHardDriveCache {
@@ -4666,11 +4624,9 @@ SettingT<INISettingCollection> bUseHardDriveCache("bUseHardDriveCache:General", 
 }   // namespace ns_init_bUseHardDriveCache
 
 // @f4 0x142aa07b0
-namespace ns_init_bUsePlayerFlyMountCellNextCellQueue {
 // src: PC_PDB_2019 0x142aa07b0: bUsePlayerFlyMountCellNextCellQueue. One definition, two functions: its dynamic initializer 0x142aa07b0 and its atexit
 // destructor 0x142bda560.
 SettingT<INISettingCollection> bUsePlayerFlyMountCellNextCellQueue("bUsePlayerFlyMountCellNextCellQueue:General", true);
-}   // namespace ns_init_bUsePlayerFlyMountCellNextCellQueue
 
 // @f4 0x142aa0810
 namespace ns_init_bUsePlayerFlyMountCellUpdateCustomGridCenter {
@@ -4680,11 +4636,9 @@ SettingT<INISettingCollection> bUsePlayerFlyMountCellUpdateCustomGridCenter("bUs
 }   // namespace ns_init_bUsePlayerFlyMountCellUpdateCustomGridCenter
 
 // @f4 0x142aa0870
-namespace ns_init_bUsePlayerFlyMountCellUpdateLogic {
 // src: PC_PDB_2019 0x142aa0870: bUsePlayerFlyMountCellUpdateLogic. One definition, two functions: its dynamic initializer 0x142aa0870 and its atexit
 // destructor 0x142bda5e0.
 SettingT<INISettingCollection> bUsePlayerFlyMountCellUpdateLogic("bUsePlayerFlyMountCellUpdateLogic:General", true);
-}   // namespace ns_init_bUsePlayerFlyMountCellUpdateLogic
 
 // @f4 0x142aa08d0
 namespace ns_init_bUsePlayerFlyMountSpeedScale {
@@ -4694,11 +4648,9 @@ SettingT<INISettingCollection> bUsePlayerFlyMountSpeedScale("bUsePlayerFlyMountS
 }   // namespace ns_init_bUsePlayerFlyMountSpeedScale
 
 // @f4 0x142aa0930
-namespace ns_init_bUseSunbeams {
 // src: PC_PDB_2019 0x142aa0930: bUseSunbeams. One definition, two functions: its dynamic initializer 0x142aa0930 and its atexit
 // destructor 0x142bda660.
 SettingT<INISettingCollection> bUseSunbeams("bUseSunbeams:Display", false);
-}   // namespace ns_init_bUseSunbeams
 
 // @f4 0x142aa0990
 namespace ns_init_bUseThreadedMorpher {
@@ -4708,11 +4660,9 @@ SettingT<INISettingCollection> bUseThreadedMorpher("bUseThreadedMorpher:General"
 }   // namespace ns_init_bUseThreadedMorpher
 
 // @f4 0x142aa09f0
-namespace ns_init_bUseThreadedParticleSystem {
 // src: PC_PDB_2019 0x142aa09f0: bUseThreadedParticleSystem. One definition, two functions: its dynamic initializer 0x142aa09f0 and its atexit
 // destructor 0x142bda6e0.
 SettingT<INISettingCollection> bUseThreadedParticleSystem("bUseThreadedParticleSystem:General", false);
-}   // namespace ns_init_bUseThreadedParticleSystem
 
 // @f4 0x142aa0a50
 namespace ns_init_bUseThreadedTempEffects {
@@ -4722,11 +4672,9 @@ SettingT<INISettingCollection> bUseThreadedTempEffects("bUseThreadedTempEffects:
 }   // namespace ns_init_bUseThreadedTempEffects
 
 // @f4 0x142aa0ab0
-namespace ns_init_bUseWindowsMessageBox {
 // src: PC_PDB_2019 0x142aa0ab0: bUseWindowsMessageBox. One definition, two functions: its dynamic initializer 0x142aa0ab0 and its atexit
 // destructor 0x142bda760.
 SettingT<INISettingCollection> bUseWindowsMessageBox("bUseWindowsMessageBox:MESSAGES", false);
-}   // namespace ns_init_bUseWindowsMessageBox
 
 // @f4 0x142aa1750
 namespace ns_init_hAsyncReadPriorityThreshold {
@@ -4736,11 +4684,9 @@ SettingT<INISettingCollection> hAsyncReadPriorityThreshold("hAsyncReadPriorityTh
 }   // namespace ns_init_hAsyncReadPriorityThreshold
 
 // @f4 0x142aa17b0
-namespace ns_init_iCameraPathFPS {
 // src: PC_PDB_2019 0x142aa17b0: iCameraPathFPS. One definition, two functions: its dynamic initializer 0x142aa17b0 and its atexit
 // destructor 0x142bdae70.
 SettingT<INISettingCollection> iCameraPathFPS("iFPS:CameraPath", 30);
-}   // namespace ns_init_iCameraPathFPS
 
 // @f4 0x142aa1810
 namespace ns_init_iCameraPathTake {
@@ -4750,11 +4696,9 @@ SettingT<INISettingCollection> iCameraPathTake("iTake:CameraPath", 0);
 }   // namespace ns_init_iCameraPathTake
 
 // @f4 0x142aa1870
-namespace ns_init_iDebugTextSubPage {
 // src: PC_PDB_2019 0x142aa1870: iDebugTextSubPage. One definition, two functions: its dynamic initializer 0x142aa1870 and its atexit
 // destructor 0x142bdaef0.
 SettingT<INISettingCollection> iDebugTextSubPage("iDebugTextSubPage:Display", 0);
-}   // namespace ns_init_iDebugTextSubPage
 
 // @f4 0x142aa18d0
 namespace ns_init_iFPSClamp {
@@ -4764,11 +4708,9 @@ SettingT<INISettingCollection> iFPSClamp("iFPSClamp:General", 0);
 }   // namespace ns_init_iFPSClamp
 
 // @f4 0x142aa1990
-namespace ns_init_iMaxDesiredParticles {
 // src: PC_PDB_2019 0x142aa1990: iMaxDesiredParticles. One definition, two functions: its dynamic initializer 0x142aa1990 and its atexit
 // destructor 0x142bdafb0.
 SettingT<INIPrefSettingCollection> iMaxDesiredParticles("iMaxDesired:Particles", 750);
-}   // namespace ns_init_iMaxDesiredParticles
 
 // @f4 0x142aa19f0
 namespace ns_init_iMaxJobThreads {
@@ -4778,11 +4720,9 @@ SettingT<INISettingCollection> iMaxJobThreads("iMaxJobThreads:General", 32);
 }   // namespace ns_init_iMaxJobThreads
 
 // @f4 0x142aa1a50
-namespace ns_init_iMultiplexDecompressionBufferSize {
 // src: PC_PDB_2019 0x142aa1a50: iMultiplexDecompressionBufferSize. One definition, two functions: its dynamic initializer 0x142aa1a50 and its atexit
 // destructor 0x142bdb030.
 SettingT<INISettingCollection> iMultiplexDecompressionBufferSize("iMultiplexDecompressionBufferSize:Archive", 65536);
-}   // namespace ns_init_iMultiplexDecompressionBufferSize
 
 // @f4 0x142aa1ab0
 namespace ns_init_iPlayerFlyMountHighQueuedRefCount {
@@ -4792,11 +4732,9 @@ SettingT<INISettingCollection> iPlayerFlyMountHighQueuedRefCount("iPlayerFlyMoun
 }   // namespace ns_init_iPlayerFlyMountHighQueuedRefCount
 
 // @f4 0x142aa1b10
-namespace ns_init_iPreloadPlayerFlyMountPathCellsGridSize {
 // src: PC_PDB_2019 0x142aa1b10: iPreloadPlayerFlyMountPathCellsGridSize. One definition, two functions: its dynamic initializer 0x142aa1b10 and its atexit
 // destructor 0x142bdb0b0.
 SettingT<INISettingCollection> iPreloadPlayerFlyMountPathCellsGridSize("iPreloadPlayerFlyMountPathCellsGridSize:General", 3);
-}   // namespace ns_init_iPreloadPlayerFlyMountPathCellsGridSize
 
 // @f4 0x142aa1b70
 namespace ns_init_iPreloadPlayerFlyMountPathCellsMax {
@@ -4806,11 +4744,9 @@ SettingT<INISettingCollection> iPreloadPlayerFlyMountPathCellsMax("iPreloadPlaye
 }   // namespace ns_init_iPreloadPlayerFlyMountPathCellsMax
 
 // @f4 0x142aa1bd0
-namespace ns_init_iRetainDirectoryStringTable {
 // src: PC_PDB_2019 0x142aa1bd0: iRetainDirectoryStringTable. One definition, two functions: its dynamic initializer 0x142aa1bd0 and its atexit
 // destructor 0x142bdb130.
 SettingT<INISettingCollection> iRetainDirectoryStringTable("iRetainDirectoryStringTable:Archive", 1);
-}   // namespace ns_init_iRetainDirectoryStringTable
 
 // @f4 0x142aa1c30
 namespace ns_init_iRetainFilenameOffsetTable {
@@ -4820,11 +4756,9 @@ SettingT<INISettingCollection> iRetainFilenameOffsetTable("iRetainFilenameOffset
 }   // namespace ns_init_iRetainFilenameOffsetTable
 
 // @f4 0x142aa1c90
-namespace ns_init_iRetainFilenameStringTable {
 // src: PC_PDB_2019 0x142aa1c90: iRetainFilenameStringTable. One definition, two functions: its dynamic initializer 0x142aa1c90 and its atexit
 // destructor 0x142bdb1b0.
 SettingT<INISettingCollection> iRetainFilenameStringTable("iRetainFilenameStringTable:Archive", 1);
-}   // namespace ns_init_iRetainFilenameStringTable
 
 // @f4 0x142aa1d00
 namespace ns_init_pAbortText {
@@ -4834,11 +4768,9 @@ SettingT<GameSettingCollection> pAbortText("sAbortText", "Abort");
 }   // namespace ns_init_pAbortText
 
 // @f4 0x142aa1d60
-namespace ns_init_pContinueText {
 // src: PC_PDB_2019 0x142aa1d60: pContinueText. One definition, two functions: its dynamic initializer 0x142aa1d60 and its atexit
 // destructor 0x142bdb250.
 SettingT<GameSettingCollection> pContinueText("sContinueText", "Continue Running Executable?");
-}   // namespace ns_init_pContinueText
 
 // @f4 0x142aa1dc0
 namespace ns_init_pIgnoreText {
@@ -4848,11 +4780,9 @@ SettingT<GameSettingCollection> pIgnoreText("sIgnoreText", "Ignore");
 }   // namespace ns_init_pIgnoreText
 
 // @f4 0x142aa1e20
-namespace ns_init_pNoText {
 // src: PC_PDB_2019 0x142aa1e20: pNoText. One definition, two functions: its dynamic initializer 0x142aa1e20 and its atexit
 // destructor 0x142bdb2d0.
 SettingT<GameSettingCollection> pNoText("sNoText", "No");
-}   // namespace ns_init_pNoText
 
 // @f4 0x142aa1e80
 namespace ns_init_pOKText {
@@ -4862,11 +4792,9 @@ SettingT<GameSettingCollection> pOKText("sOKText", "OK");
 }   // namespace ns_init_pOKText
 
 // @f4 0x142aa1ef0
-namespace ns_init_pRetryText {
 // src: PC_PDB_2019 0x142aa1ef0: pRetryText. One definition, two functions: its dynamic initializer 0x142aa1ef0 and its atexit
 // destructor 0x142bdb380.
 SettingT<GameSettingCollection> pRetryText("sRetryText", "Retry");
-}   // namespace ns_init_pRetryText
 
 // @f4 0x142aa1f50
 namespace ns_init_pYesText {
@@ -4876,11 +4804,9 @@ SettingT<GameSettingCollection> pYesText("sYesText", "Yes");
 }   // namespace ns_init_pYesText
 
 // @f4 0x142aa1fb0
-namespace ns_init_pYesToAllText {
 // src: PC_PDB_2019 0x142aa1fb0: pYesToAllText. One definition, two functions: its dynamic initializer 0x142aa1fb0 and its atexit
 // destructor 0x142bdb400.
 SettingT<GameSettingCollection> pYesToAllText("sYesToAllText", "Yes to All");
-}   // namespace ns_init_pYesToAllText
 
 // @f4 0x142aa2020
 namespace ns_init_sArchiveInvalidationFile {
@@ -4890,11 +4816,9 @@ SettingT<INISettingCollection> sArchiveInvalidationFile("sInvalidationFile:Archi
 }   // namespace ns_init_sArchiveInvalidationFile
 
 // @f4 0x142aa2080
-namespace ns_init_sAudioAPI {
 // src: PC_PDB_2019 0x142aa2080: sAudioAPI. One definition, two functions: its dynamic initializer 0x142aa2080 and its atexit
 // destructor 0x142bdb4d0.
 SettingT<INISettingCollection> sAudioAPI("sAudioAPI:Audio", "XAudio2");
-}   // namespace ns_init_sAudioAPI
 
 // @f4 0x142aa2170
 namespace ns_init_sCameraOffsetID {
@@ -4904,11 +4828,9 @@ SettingT<INISettingCollection> sCameraOffsetID("sOffsetID:CameraPath", "");
 }   // namespace ns_init_sCameraOffsetID
 
 // @f4 0x142aa21d0
-namespace ns_init_sCameraPathDir {
 // src: PC_PDB_2019 0x142aa21d0: sCameraPathDir. One definition, two functions: its dynamic initializer 0x142aa21d0 and its atexit
 // destructor 0x142bdb5a0.
 SettingT<INISettingCollection> sCameraPathDir("sDirectoryName:CameraPath", "TestCameraPath");
-}   // namespace ns_init_sCameraPathDir
 
 // @f4 0x142aa2230
 namespace ns_init_sCameraPathNif {
@@ -4918,11 +4840,9 @@ SettingT<INISettingCollection> sCameraPathNif("sNif:CameraPath", "Cameras\\Camer
 }   // namespace ns_init_sCameraPathNif
 
 // @f4 0x142aa22f0
-namespace ns_init_sCopyProtectionMessage2 {
 // src: PC_PDB_2019 0x142aa22f0: sCopyProtectionMessage2. One definition, two functions: its dynamic initializer 0x142aa22f0 and its atexit
 // destructor 0x142bdb660.
 SettingT<INISettingCollection> sCopyProtectionMessage2("sCopyProtectionMessage2:CopyProtectionStrings", "Insert the Fallout4 Disc.");
-}   // namespace ns_init_sCopyProtectionMessage2
 
 // @f4 0x142aa2350
 namespace ns_init_sCopyProtectionMessage {
@@ -4932,11 +4852,9 @@ SettingT<INISettingCollection> sCopyProtectionMessage("sCopyProtectionMessage:Co
 }   // namespace ns_init_sCopyProtectionMessage
 
 // @f4 0x142aa23b0
-namespace ns_init_sCopyProtectionTitle2 {
 // src: PC_PDB_2019 0x142aa23b0: sCopyProtectionTitle2. One definition, two functions: its dynamic initializer 0x142aa23b0 and its atexit
 // destructor 0x142bdb6e0.
 SettingT<INISettingCollection> sCopyProtectionTitle2("sCopyProtectionTitle2:CopyProtectionStrings", "Fallout4 Disc Not Found");
-}   // namespace ns_init_sCopyProtectionTitle2
 
 // @f4 0x142aa2410
 namespace ns_init_sCopyProtectionTitle {
@@ -4946,11 +4864,9 @@ SettingT<INISettingCollection> sCopyProtectionTitle("sCopyProtectionTitle:CopyPr
 }   // namespace ns_init_sCopyProtectionTitle
 
 // @f4 0x142aa2470
-namespace ns_init_sDebugText {
 // src: PC_PDB_2019 0x142aa2470: sDebugText. One definition, two functions: its dynamic initializer 0x142aa2470 and its atexit
 // destructor 0x142bdb760.
 SettingT<INISettingCollection> sDebugText("sDebugText:Display", "VATS");
-}   // namespace ns_init_sDebugText
 
 // @f4 0x142aa2500
 namespace ns_init_sEssentialFileCacheList {
@@ -4960,11 +4876,9 @@ SettingT<INISettingCollection> sEssentialFileCacheList("sEssentialFileCacheList:
 }   // namespace ns_init_sEssentialFileCacheList
 
 // @f4 0x142aa2560
-namespace ns_init_sFaceEmotionalIdlesAsset {
 // src: PC_PDB_2019 0x142aa2560: sFaceEmotionalIdlesAsset. One definition, two functions: its dynamic initializer 0x142aa2560 and its atexit
 // destructor 0x142bdb7f0.
 SettingT<INISettingCollection> sFaceEmotionalIdlesAsset("sFaceEmotionalIdlesAsset:FaceGen", "Misc\\FaceEmotions.bin");
-}   // namespace ns_init_sFaceEmotionalIdlesAsset
 
 // @f4 0x142aa2620
 namespace ns_init_sHideTexturePath {
@@ -4974,11 +4888,9 @@ SettingT<INISettingCollection> sHideTexturePath("sHideTexturePath:Display", "");
 }   // namespace ns_init_sHideTexturePath
 
 // @f4 0x142aa2680
-namespace ns_init_sMasterArchiveList {
 // src: PC_PDB_2019 0x142aa2680: sMasterArchiveList. One definition, two functions: its dynamic initializer 0x142aa2680 and its atexit
 // destructor 0x142bdb8b0.
 SettingT<INISettingCollection> sMasterArchiveList("sArchiveList:Archive", "");
-}   // namespace ns_init_sMasterArchiveList
 
 // @f4 0x142aa26e0
 namespace ns_init_sMissingAssetSoundFile {
@@ -4988,11 +4900,9 @@ SettingT<INISettingCollection> sMissingAssetSoundFile("sMissingAssetSoundFile:Au
 }   // namespace ns_init_sMissingAssetSoundFile
 
 // @f4 0x142aa2a70
-namespace ns_init_sStartingCell {
 // src: PC_PDB_2019 0x142aa2a70: sStartingCell. One definition, two functions: its dynamic initializer 0x142aa2a70 and its atexit
 // destructor 0x142bdbb40.
 SettingT<INISettingCollection> sStartingCell("sStartingCell:General", "");
-}   // namespace ns_init_sStartingCell
 
 // @f4 0x142aa2ad0
 namespace ns_init_sStartingCellX {
@@ -5002,11 +4912,9 @@ SettingT<INISettingCollection> sStartingCellX("sStartingCellX:General", "");
 }   // namespace ns_init_sStartingCellX
 
 // @f4 0x142aa2b30
-namespace ns_init_sStartingCellY {
 // src: PC_PDB_2019 0x142aa2b30: sStartingCellY. One definition, two functions: its dynamic initializer 0x142aa2b30 and its atexit
 // destructor 0x142bdbbc0.
 SettingT<INISettingCollection> sStartingCellY("sStartingCellY:General", "");
-}   // namespace ns_init_sStartingCellY
 
 // @f4 0x142aa2b90
 namespace ns_init_sStartingConsoleCommand {
@@ -5016,11 +4924,9 @@ SettingT<INISettingCollection> sStartingConsoleCommand("sStartingConsoleCommand:
 }   // namespace ns_init_sStartingConsoleCommand
 
 // @f4 0x142aa2bf0
-namespace ns_init_sStartingWorld {
 // src: PC_PDB_2019 0x142aa2bf0: sStartingWorld. One definition, two functions: its dynamic initializer 0x142aa2bf0 and its atexit
 // destructor 0x142bdbc40.
 SettingT<INISettingCollection> sStartingWorld("sStartingWorld:General", "");
-}   // namespace ns_init_sStartingWorld
 
 // @f4 0x142aa2c80
 namespace ns_init_sTestFile10 {
@@ -5030,11 +4936,9 @@ SettingT<INISettingCollection> sTestFile10("sTestFile10:General", "");
 }   // namespace ns_init_sTestFile10
 
 // @f4 0x142aa2ce0
-namespace ns_init_sTestFile1 {
 // src: PC_PDB_2019 0x142aa2ce0: sTestFile1. One definition, two functions: its dynamic initializer 0x142aa2ce0 and its atexit
 // destructor 0x142bdbcd0.
 SettingT<INISettingCollection> sTestFile1("sTestFile1:General", "");
-}   // namespace ns_init_sTestFile1
 
 // @f4 0x142aa2d40
 namespace ns_init_sTestFile2 {
@@ -5044,11 +4948,9 @@ SettingT<INISettingCollection> sTestFile2("sTestFile2:General", "");
 }   // namespace ns_init_sTestFile2
 
 // @f4 0x142aa2da0
-namespace ns_init_sTestFile3 {
 // src: PC_PDB_2019 0x142aa2da0: sTestFile3. One definition, two functions: its dynamic initializer 0x142aa2da0 and its atexit
 // destructor 0x142bdbd50.
 SettingT<INISettingCollection> sTestFile3("sTestFile3:General", "");
-}   // namespace ns_init_sTestFile3
 
 // @f4 0x142aa2e00
 namespace ns_init_sTestFile4 {
@@ -5058,11 +4960,9 @@ SettingT<INISettingCollection> sTestFile4("sTestFile4:General", "");
 }   // namespace ns_init_sTestFile4
 
 // @f4 0x142aa2e60
-namespace ns_init_sTestFile5 {
 // src: PC_PDB_2019 0x142aa2e60: sTestFile5. One definition, two functions: its dynamic initializer 0x142aa2e60 and its atexit
 // destructor 0x142bdbdd0.
 SettingT<INISettingCollection> sTestFile5("sTestFile5:General", "");
-}   // namespace ns_init_sTestFile5
 
 // @f4 0x142aa2ec0
 namespace ns_init_sTestFile6 {
@@ -5072,11 +4972,9 @@ SettingT<INISettingCollection> sTestFile6("sTestFile6:General", "");
 }   // namespace ns_init_sTestFile6
 
 // @f4 0x142aa2f20
-namespace ns_init_sTestFile7 {
 // src: PC_PDB_2019 0x142aa2f20: sTestFile7. One definition, two functions: its dynamic initializer 0x142aa2f20 and its atexit
 // destructor 0x142bdbe50.
 SettingT<INISettingCollection> sTestFile7("sTestFile7:General", "");
-}   // namespace ns_init_sTestFile7
 
 // @f4 0x142aa2f80
 namespace ns_init_sTestFile8 {
@@ -5086,11 +4984,9 @@ SettingT<INISettingCollection> sTestFile8("sTestFile8:General", "");
 }   // namespace ns_init_sTestFile8
 
 // @f4 0x142aa2fe0
-namespace ns_init_sTestFile9 {
 // src: PC_PDB_2019 0x142aa2fe0: sTestFile9. One definition, two functions: its dynamic initializer 0x142aa2fe0 and its atexit
 // destructor 0x142bdbed0.
 SettingT<INISettingCollection> sTestFile9("sTestFile9:General", "");
-}   // namespace ns_init_sTestFile9
 
 // @f4 0x142aa3040
 namespace ns_init_sUnessentialFileCacheList {
@@ -5100,11 +4996,9 @@ SettingT<INISettingCollection> sUnessentialFileCacheList("sUnessentialFileCacheL
 }   // namespace ns_init_sUnessentialFileCacheList
 
 // @f4 0x142aa30f0
-namespace ns_init_uESMPageCacheMaxPageCount {
 // src: PC_PDB_2019 0x142aa30f0: uESMPageCacheMaxPageCount. One definition, two functions: its dynamic initializer 0x142aa30f0 and its atexit
 // destructor 0x142bdc000.
 SettingT<INISettingCollection> uESMPageCacheMaxPageCount("uESMPageCacheMaxPageCount:General", 5000u);
-}   // namespace ns_init_uESMPageCacheMaxPageCount
 
 // @f4 0x142aa3150
 namespace ns_init_uMaxSizeForCachedSound {
@@ -5114,11 +5008,9 @@ SettingT<INISettingCollection> uMaxSizeForCachedSound("uMaxSizeForCachedSound:Au
 }   // namespace ns_init_uMaxSizeForCachedSound
 
 // @f4 0x142aa31b0
-namespace ns_init_uStreamingThreshold {
 // src: PC_PDB_2019 0x142aa31b0: uStreamingThreshold. One definition, two functions: its dynamic initializer 0x142aa31b0 and its atexit
 // destructor 0x142bdc080.
 SettingT<INISettingCollection> uStreamingThreshold("uStreamingThreshold:Audio", 4194304u);
-}   // namespace ns_init_uStreamingThreshold
 
 // @f4 0x142aa3210
 namespace ns_init_uiAudioHWThread {
@@ -5128,11 +5020,9 @@ SettingT<INISettingCollection> uiAudioHWThread("uiAudioHWThread:Audio", 2u);
 }   // namespace ns_init_uiAudioHWThread
 
 // @f4 0x142aa3270
-namespace ns_init_uiInitialCacheSize {
 // src: PC_PDB_2019 0x142aa3270: uiInitialCacheSize. One definition, two functions: its dynamic initializer 0x142aa3270 and its atexit
 // destructor 0x142bdc100.
 SettingT<INISettingCollection> uiInitialCacheSize("uiInitialCacheSize:Audio", 1048576u);
-}   // namespace ns_init_uiInitialCacheSize
 
 // @f4 0x142aa32d0
 namespace ns_init_uiMaxAudioCacheSize {
@@ -5142,11 +5032,9 @@ SettingT<INISettingCollection> uiMaxAudioCacheSize("uiMaxAudioCacheSize:Audio", 
 }   // namespace ns_init_uiMaxAudioCacheSize
 
 // @f4 0x142bd9a60
-namespace ns_atexit_bAllowMergeInstancing {
 // src: PC_PDB_2019 0x142a9f730: bAllowMergeInstancing. One definition, two functions: its dynamic initializer 0x142a9f730 and its atexit
 // destructor 0x142bd9a60.
 SettingT<INISettingCollection> bAllowMergeInstancing("bAllowMergeInstancing:Display", true);
-}   // namespace ns_atexit_bAllowMergeInstancing
 
 // @f4 0x142bd9aa0
 namespace ns_atexit_bAllowTextureFallback {
@@ -5156,11 +5044,9 @@ SettingT<INISettingCollection> bAllowTextureFallback("bAllowTextureFallback:Gene
 }   // namespace ns_atexit_bAllowTextureFallback
 
 // @f4 0x142bd9ae0
-namespace ns_atexit_bAllowYesToAll {
 // src: PC_PDB_2019 0x142a9f7f0: bAllowYesToAll. One definition, two functions: its dynamic initializer 0x142a9f7f0 and its atexit
 // destructor 0x142bd9ae0.
 SettingT<INISettingCollection> bAllowYesToAll("bAllowYesToAll:MESSAGES", true);
-}   // namespace ns_atexit_bAllowYesToAll
 
 // @f4 0x142bd9b20
 namespace ns_atexit_bAlwaysActive {
@@ -5170,11 +5056,9 @@ SettingT<INISettingCollection> bAlwaysActive("bAlwaysActive:General", false);
 }   // namespace ns_atexit_bAlwaysActive
 
 // @f4 0x142bd9b60
-namespace ns_atexit_bAutoloadDLC {
 // src: PC_PDB_2019 0x142a9f8b0: bAutoloadDLC. One definition, two functions: its dynamic initializer 0x142a9f8b0 and its atexit
 // destructor 0x142bd9b60.
 SettingT<INISettingCollection> bAutoloadDLC("bAutoloadDLC:General", true);
-}   // namespace ns_atexit_bAutoloadDLC
 
 // @f4 0x142bd9ba0
 namespace ns_atexit_bBlockMessageBoxes {
@@ -5184,11 +5068,9 @@ SettingT<INISettingCollection> bBlockMessageBoxes("bBlockMessageBoxes:MESSAGES",
 }   // namespace ns_atexit_bBlockMessageBoxes
 
 // @f4 0x142bd9be0
-namespace ns_atexit_bBuildPrimitives {
 // src: PC_PDB_2019 0x142a9f970: bBuildPrimitives. One definition, two functions: its dynamic initializer 0x142a9f970 and its atexit
 // destructor 0x142bd9be0.
 SettingT<INISettingCollection> bBuildPrimitives("bBuildPrimitives:Display", false);
-}   // namespace ns_atexit_bBuildPrimitives
 
 // @f4 0x142bd9c20
 namespace ns_atexit_bCRTMemoryChecks {
@@ -5198,11 +5080,9 @@ SettingT<INISettingCollection> bCRTMemoryChecks("bCRTMemoryChecks:General", fals
 }   // namespace ns_atexit_bCRTMemoryChecks
 
 // @f4 0x142bd9c60
-namespace ns_atexit_bCameraPathRecord {
 // src: PC_PDB_2019 0x142a9fa30: bCameraPathRecord. One definition, two functions: its dynamic initializer 0x142a9fa30 and its atexit
 // destructor 0x142bd9c60.
 SettingT<INISettingCollection> bCameraPathRecord("bRecord:CameraPath", false);
-}   // namespace ns_atexit_bCameraPathRecord
 
 // @f4 0x142bd9ca0
 namespace ns_atexit_bCameraPathStart {
@@ -5212,11 +5092,9 @@ SettingT<INISettingCollection> bCameraPathStart("bStart:CameraPath", false);
 }   // namespace ns_atexit_bCameraPathStart
 
 // @f4 0x142bd9ce0
-namespace ns_atexit_bChangeTimeMultSlowly {
 // src: PC_PDB_2019 0x142a9faf0: bChangeTimeMultSlowly. One definition, two functions: its dynamic initializer 0x142a9faf0 and its atexit
 // destructor 0x142bd9ce0.
 SettingT<INISettingCollection> bChangeTimeMultSlowly("bChangeTimeMultSlowly:General", true);
-}   // namespace ns_atexit_bChangeTimeMultSlowly
 
 // @f4 0x142bd9d20
 namespace ns_atexit_bCheckRuntimeCollisions {
@@ -5226,11 +5104,9 @@ SettingT<INISettingCollection> bCheckRuntimeCollisions("bCheckRuntimeCollisions:
 }   // namespace ns_atexit_bCheckRuntimeCollisions
 
 // @f4 0x142bd9d60
-namespace ns_atexit_bDisableAssertQueuing {
 // src: PC_PDB_2019 0x142a9fbb0: bDisableAssertQueuing. One definition, two functions: its dynamic initializer 0x142a9fbb0 and its atexit
 // destructor 0x142bd9d60.
 SettingT<INISettingCollection> bDisableAssertQueuing("bDisableAssertQueuing:MESSAGES", true);
-}   // namespace ns_atexit_bDisableAssertQueuing
 
 // @f4 0x142bd9da0
 namespace ns_atexit_bDisplayBoundingVolumes {
@@ -5240,11 +5116,9 @@ SettingT<INISettingCollection> bDisplayBoundingVolumes("bDisplayBoundingVolumes:
 }   // namespace ns_atexit_bDisplayBoundingVolumes
 
 // @f4 0x142bd9de0
-namespace ns_atexit_bDisplayLODLandINI {
 // src: PC_PDB_2019 0x142a9fc70: bDisplayLODLandINI. One definition, two functions: its dynamic initializer 0x142a9fc70 and its atexit
 // destructor 0x142bd9de0.
 SettingT<INISettingCollection> bDisplayLODLandINI("bDisplayLODLand:LOD", true);
-}   // namespace ns_atexit_bDisplayLODLandINI
 
 // @f4 0x142bd9e20
 namespace ns_atexit_bDynamicObjectQueryManager {
@@ -5254,11 +5128,9 @@ SettingT<INISettingCollection> bDynamicObjectQueryManager("bDynamicObjectQueryMa
 }   // namespace ns_atexit_bDynamicObjectQueryManager
 
 // @f4 0x142bd9e60
-namespace ns_atexit_bEnableAsyncLoads {
 // src: PC_PDB_2019 0x142a9fd30: bEnableAsyncLoads. One definition, two functions: its dynamic initializer 0x142a9fd30 and its atexit
 // destructor 0x142bd9e60.
 SettingT<INISettingCollection> bEnableAsyncLoads("bEnableAsyncLoads:Audio", true);
-}   // namespace ns_atexit_bEnableAsyncLoads
 
 // @f4 0x142bd9ea0
 namespace ns_atexit_bEnableAudio {
@@ -5268,11 +5140,9 @@ SettingT<INISettingCollection> bEnableAudio("bEnableAudio:Audio", true);
 }   // namespace ns_atexit_bEnableAudio
 
 // @f4 0x142bd9ee0
-namespace ns_atexit_bEnableBoundingVolumeOcclusion {
 // src: PC_PDB_2019 0x142a9fdf0: bEnableBoundingVolumeOcclusion. One definition, two functions: its dynamic initializer 0x142a9fdf0 and its atexit
 // destructor 0x142bd9ee0.
 SettingT<INISettingCollection> bEnableBoundingVolumeOcclusion("bEnableBoundingVolumeOcclusion:General", true);
-}   // namespace ns_atexit_bEnableBoundingVolumeOcclusion
 
 // @f4 0x142bd9f20
 namespace ns_atexit_bEnableFileCaching {
@@ -5282,11 +5152,9 @@ SettingT<INISettingCollection> bEnableFileCaching("bEnableFileCaching:General", 
 }   // namespace ns_atexit_bEnableFileCaching
 
 // @f4 0x142bd9f60
-namespace ns_atexit_bEnableFileStreamer {
 // src: PC_PDB_2019 0x142a9feb0: bEnableFileStreamer. One definition, two functions: its dynamic initializer 0x142a9feb0 and its atexit
 // destructor 0x142bd9f60.
 SettingT<INISettingCollection> bEnableFileStreamer("bEnableFileStreamer:General", true);
-}   // namespace ns_atexit_bEnableFileStreamer
 
 // @f4 0x142bd9fa0
 namespace ns_atexit_bEnableLayerDebugging {
@@ -5296,11 +5164,9 @@ SettingT<INISettingCollection> bEnableLayerDebugging("bEnableLayerDebugging:Cont
 }   // namespace ns_atexit_bEnableLayerDebugging
 
 // @f4 0x142bd9fe0
-namespace ns_atexit_bInvalidateOlderFiles {
 // src: PC_PDB_2019 0x142a9ff70: bInvalidateOlderFiles. One definition, two functions: its dynamic initializer 0x142a9ff70 and its atexit
 // destructor 0x142bd9fe0.
 SettingT<INISettingCollection> bInvalidateOlderFiles("bInvalidateOlderFiles:Archive", false);
-}   // namespace ns_atexit_bInvalidateOlderFiles
 
 // @f4 0x142bda020
 namespace ns_atexit_bLaunchVisibilityQueriesInPlayerUpdate {
@@ -5310,11 +5176,9 @@ SettingT<INISettingCollection> bLaunchVisibilityQueriesInPlayerUpdate("bLaunchVi
 }   // namespace ns_atexit_bLaunchVisibilityQueriesInPlayerUpdate
 
 // @f4 0x142bda060
-namespace ns_atexit_bLoadMarkers {
 // src: PC_PDB_2019 0x142aa0030: bLoadMarkers. One definition, two functions: its dynamic initializer 0x142aa0030 and its atexit
 // destructor 0x142bda060.
 SettingT<INISettingCollection> bLoadMarkers("bLoadMarkers:Display", true);
-}   // namespace ns_atexit_bLoadMarkers
 
 // @f4 0x142bda0a0
 namespace ns_atexit_bMergeInstancingOnAllCombinedMeshes {
@@ -5324,11 +5188,9 @@ SettingT<INISettingCollection> bMergeInstancingOnAllCombinedMeshes("bMergeInstan
 }   // namespace ns_atexit_bMergeInstancingOnAllCombinedMeshes
 
 // @f4 0x142bda0e0
-namespace ns_atexit_bMultiThreadedAccumulation {
 // src: PC_PDB_2019 0x142aa00f0: bMultiThreadedAccumulation. One definition, two functions: its dynamic initializer 0x142aa00f0 and its atexit
 // destructor 0x142bda0e0.
 SettingT<INISettingCollection> bMultiThreadedAccumulation("bMultiThreadedAccumulation:Display", true);
-}   // namespace ns_atexit_bMultiThreadedAccumulation
 
 // @f4 0x142bda120
 namespace ns_atexit_bMultiThreadedRendering {
@@ -5338,11 +5200,9 @@ SettingT<INISettingCollection> bMultiThreadedRendering("bMultiThreadedRendering:
 }   // namespace ns_atexit_bMultiThreadedRendering
 
 // @f4 0x142bda160
-namespace ns_atexit_bMultiThreadedRenderingDFL {
 // src: PC_PDB_2019 0x142aa01b0: bMultiThreadedRenderingDFL. One definition, two functions: its dynamic initializer 0x142aa01b0 and its atexit
 // destructor 0x142bda160.
 SettingT<INISettingCollection> bMultiThreadedRenderingDFL("bMultiThreadedRenderingDFL:Display", false);
-}   // namespace ns_atexit_bMultiThreadedRenderingDFL
 
 // @f4 0x142bda1a0
 namespace ns_atexit_bMultiThreadedRenderingFWD {
@@ -5352,11 +5212,9 @@ SettingT<INISettingCollection> bMultiThreadedRenderingFWD("bMultiThreadedRenderi
 }   // namespace ns_atexit_bMultiThreadedRenderingFWD
 
 // @f4 0x142bda1e0
-namespace ns_atexit_bMultiThreadedRenderingPPLD {
 // src: PC_PDB_2019 0x142aa0270: bMultiThreadedRenderingPPLD. One definition, two functions: its dynamic initializer 0x142aa0270 and its atexit
 // destructor 0x142bda1e0.
 SettingT<INISettingCollection> bMultiThreadedRenderingPPLD("bMultiThreadedRenderingPPLD:Display", false);
-}   // namespace ns_atexit_bMultiThreadedRenderingPPLD
 
 // @f4 0x142bda220
 namespace ns_atexit_bMultiThreadedRenderingPPM {
@@ -5366,11 +5224,9 @@ SettingT<INISettingCollection> bMultiThreadedRenderingPPM("bMultiThreadedRenderi
 }   // namespace ns_atexit_bMultiThreadedRenderingPPM
 
 // @f4 0x142bda260
-namespace ns_atexit_bMultiThreadedRenderingUNP {
 // src: PC_PDB_2019 0x142aa0330: bMultiThreadedRenderingUNP. One definition, two functions: its dynamic initializer 0x142aa0330 and its atexit
 // destructor 0x142bda260.
 SettingT<INISettingCollection> bMultiThreadedRenderingUNP("bMultiThreadedRenderingUNP:Display", true);
-}   // namespace ns_atexit_bMultiThreadedRenderingUNP
 
 // @f4 0x142bda2a0
 namespace ns_atexit_bPauseMenuDrawOptimization {
@@ -5380,11 +5236,9 @@ SettingT<INISettingCollection> bPauseMenuDrawOptimization("bPauseMenuDrawOptimiz
 }   // namespace ns_atexit_bPauseMenuDrawOptimization
 
 // @f4 0x142bda320
-namespace ns_atexit_bPipboyCompanionEnabled {
 // src: PC_PDB_2019 0x142aa0450: bPipboyCompanionEnabled. One definition, two functions: its dynamic initializer 0x142aa0450 and its atexit
 // destructor 0x142bda320.
 SettingT<INIPrefSettingCollection> bPipboyCompanionEnabled("bPipboyCompanionEnabled:General", false);
-}   // namespace ns_atexit_bPipboyCompanionEnabled
 
 // @f4 0x142bda360
 namespace ns_atexit_bPreCullActors {
@@ -5394,11 +5248,9 @@ SettingT<INISettingCollection> bPreCullActors("bPreCullActors:General", true);
 }   // namespace ns_atexit_bPreCullActors
 
 // @f4 0x142bda3a0
-namespace ns_atexit_bPreloadPlayerFlyMountPathCells {
 // src: PC_PDB_2019 0x142aa0510: bPreloadPlayerFlyMountPathCells. One definition, two functions: its dynamic initializer 0x142aa0510 and its atexit
 // destructor 0x142bda3a0.
 SettingT<INISettingCollection> bPreloadPlayerFlyMountPathCells("bPreloadPlayerFlyMountPathCells:General", true);
-}   // namespace ns_atexit_bPreloadPlayerFlyMountPathCells
 
 // @f4 0x142bda3e0
 namespace ns_atexit_bRunVTuneTest {
@@ -5408,11 +5260,9 @@ SettingT<INISettingCollection> bRunVTuneTest("bRunVTuneTest:General", false);
 }   // namespace ns_atexit_bRunVTuneTest
 
 // @f4 0x142bda420
-namespace ns_atexit_bShowMarkersGame {
 // src: PC_PDB_2019 0x142aa05d0: bShowMarkersGame. One definition, two functions: its dynamic initializer 0x142aa05d0 and its atexit
 // destructor 0x142bda420.
 SettingT<INISettingCollection> bShowMarkersGame("bShowMarkers:Display", false);
-}   // namespace ns_atexit_bShowMarkersGame
 
 // @f4 0x142bda460
 namespace ns_atexit_bSkipStreamInstall {
@@ -5422,11 +5272,9 @@ SettingT<INISettingCollection> bSkipStreamInstall("bSkipStreamInstall:StreamInst
 }   // namespace ns_atexit_bSkipStreamInstall
 
 // @f4 0x142bda4a0
-namespace ns_atexit_bUseArchives {
 // src: PC_PDB_2019 0x142aa0690: bUseArchives. One definition, two functions: its dynamic initializer 0x142aa0690 and its atexit
 // destructor 0x142bda4a0.
 SettingT<INISettingCollection> bUseArchives("bUseArchives:Archive", true);
-}   // namespace ns_atexit_bUseArchives
 
 // @f4 0x142bda4e0
 namespace ns_atexit_bUseBackgroundFileLoader {
@@ -5436,11 +5284,9 @@ SettingT<INISettingCollection> bUseBackgroundFileLoader("bUseBackgroundFileLoade
 }   // namespace ns_atexit_bUseBackgroundFileLoader
 
 // @f4 0x142bda520
-namespace ns_atexit_bUseHardDriveCache {
 // src: PC_PDB_2019 0x142aa0750: bUseHardDriveCache. One definition, two functions: its dynamic initializer 0x142aa0750 and its atexit
 // destructor 0x142bda520.
 SettingT<INISettingCollection> bUseHardDriveCache("bUseHardDriveCache:General", false);
-}   // namespace ns_atexit_bUseHardDriveCache
 
 // @f4 0x142bda560
 namespace ns_atexit_bUsePlayerFlyMountCellNextCellQueue {
@@ -5450,11 +5296,9 @@ SettingT<INISettingCollection> bUsePlayerFlyMountCellNextCellQueue("bUsePlayerFl
 }   // namespace ns_atexit_bUsePlayerFlyMountCellNextCellQueue
 
 // @f4 0x142bda5a0
-namespace ns_atexit_bUsePlayerFlyMountCellUpdateCustomGridCenter {
 // src: PC_PDB_2019 0x142aa0810: bUsePlayerFlyMountCellUpdateCustomGridCenter. One definition, two functions: its dynamic initializer 0x142aa0810 and its atexit
 // destructor 0x142bda5a0.
 SettingT<INISettingCollection> bUsePlayerFlyMountCellUpdateCustomGridCenter("bUsePlayerFlyMountCellUpdateCustomGridCenter:General", true);
-}   // namespace ns_atexit_bUsePlayerFlyMountCellUpdateCustomGridCenter
 
 // @f4 0x142bda5e0
 namespace ns_atexit_bUsePlayerFlyMountCellUpdateLogic {
@@ -5464,11 +5308,9 @@ SettingT<INISettingCollection> bUsePlayerFlyMountCellUpdateLogic("bUsePlayerFlyM
 }   // namespace ns_atexit_bUsePlayerFlyMountCellUpdateLogic
 
 // @f4 0x142bda620
-namespace ns_atexit_bUsePlayerFlyMountSpeedScale {
 // src: PC_PDB_2019 0x142aa08d0: bUsePlayerFlyMountSpeedScale. One definition, two functions: its dynamic initializer 0x142aa08d0 and its atexit
 // destructor 0x142bda620.
 SettingT<INISettingCollection> bUsePlayerFlyMountSpeedScale("bUsePlayerFlyMountSpeedScale:General", true);
-}   // namespace ns_atexit_bUsePlayerFlyMountSpeedScale
 
 // @f4 0x142bda660
 namespace ns_atexit_bUseSunbeams {
@@ -5478,11 +5320,9 @@ SettingT<INISettingCollection> bUseSunbeams("bUseSunbeams:Display", false);
 }   // namespace ns_atexit_bUseSunbeams
 
 // @f4 0x142bda6a0
-namespace ns_atexit_bUseThreadedMorpher {
 // src: PC_PDB_2019 0x142aa0990: bUseThreadedMorpher. One definition, two functions: its dynamic initializer 0x142aa0990 and its atexit
 // destructor 0x142bda6a0.
 SettingT<INISettingCollection> bUseThreadedMorpher("bUseThreadedMorpher:General", false);
-}   // namespace ns_atexit_bUseThreadedMorpher
 
 // @f4 0x142bda6e0
 namespace ns_atexit_bUseThreadedParticleSystem {
@@ -5492,11 +5332,9 @@ SettingT<INISettingCollection> bUseThreadedParticleSystem("bUseThreadedParticleS
 }   // namespace ns_atexit_bUseThreadedParticleSystem
 
 // @f4 0x142bda720
-namespace ns_atexit_bUseThreadedTempEffects {
 // src: PC_PDB_2019 0x142aa0a50: bUseThreadedTempEffects. One definition, two functions: its dynamic initializer 0x142aa0a50 and its atexit
 // destructor 0x142bda720.
 SettingT<INISettingCollection> bUseThreadedTempEffects("bUseThreadedTempEffects:General", true);
-}   // namespace ns_atexit_bUseThreadedTempEffects
 
 // @f4 0x142bda760
 namespace ns_atexit_bUseWindowsMessageBox {
@@ -5506,11 +5344,9 @@ SettingT<INISettingCollection> bUseWindowsMessageBox("bUseWindowsMessageBox:MESS
 }   // namespace ns_atexit_bUseWindowsMessageBox
 
 // @f4 0x142bda830
-namespace ns_atexit_fDefaultMasterVolume {
 // src: PC_PDB_2019 0x142aa0c50: fDefaultMasterVolume. One definition, two functions: its dynamic initializer 0x142aa0c50 and its atexit
 // destructor 0x142bda830.
 SettingT<INISettingCollection> fDefaultMasterVolume("fDefaultMasterVolume:Audio", 1.0f);
-}   // namespace ns_atexit_fDefaultMasterVolume
 
 // @f4 0x142bda8b0
 namespace ns_atexit_fLODFadeOutActorMultCity {
@@ -5520,11 +5356,9 @@ SettingT<INISettingCollection> fLODFadeOutActorMultCity("fLODFadeOutActorMultCit
 }   // namespace ns_atexit_fLODFadeOutActorMultCity
 
 // @f4 0x142bda8f0
-namespace ns_atexit_fLODFadeOutActorMultComplex {
 // src: PC_PDB_2019 0x142aa0da0: fLODFadeOutActorMultComplex. One definition, two functions: its dynamic initializer 0x142aa0da0 and its atexit
 // destructor 0x142bda8f0.
 SettingT<INISettingCollection> fLODFadeOutActorMultComplex("fLODFadeOutActorMultComplex:LOD", 1.0f);
-}   // namespace ns_atexit_fLODFadeOutActorMultComplex
 
 // @f4 0x142bda930
 namespace ns_atexit_fLODFadeOutActorMultInterior {
@@ -5534,11 +5368,9 @@ SettingT<INISettingCollection> fLODFadeOutActorMultInterior("fLODFadeOutActorMul
 }   // namespace ns_atexit_fLODFadeOutActorMultInterior
 
 // @f4 0x142bda970
-namespace ns_atexit_fLODFadeOutItemMultCity {
 // src: PC_PDB_2019 0x142aa0e80: fLODFadeOutItemMultCity. One definition, two functions: its dynamic initializer 0x142aa0e80 and its atexit
 // destructor 0x142bda970.
 SettingT<INISettingCollection> fLODFadeOutItemMultCity("fLODFadeOutItemMultCity:LOD", 1.0f);
-}   // namespace ns_atexit_fLODFadeOutItemMultCity
 
 // @f4 0x142bda9b0
 namespace ns_atexit_fLODFadeOutItemMultComplex {
@@ -5548,11 +5380,9 @@ SettingT<INISettingCollection> fLODFadeOutItemMultComplex("fLODFadeOutItemMultCo
 }   // namespace ns_atexit_fLODFadeOutItemMultComplex
 
 // @f4 0x142bda9f0
-namespace ns_atexit_fLODFadeOutItemMultInterior {
 // src: PC_PDB_2019 0x142aa0f60: fLODFadeOutItemMultInterior. One definition, two functions: its dynamic initializer 0x142aa0f60 and its atexit
 // destructor 0x142bda9f0.
 SettingT<INISettingCollection> fLODFadeOutItemMultInterior("fLODFadeOutItemMultInterior:LOD", 1.0f);
-}   // namespace ns_atexit_fLODFadeOutItemMultInterior
 
 // @f4 0x142bdaa30
 namespace ns_atexit_fLODFadeOutObjectMultCity {
@@ -5562,11 +5392,9 @@ SettingT<INISettingCollection> fLODFadeOutObjectMultCity("fLODFadeOutObjectMultC
 }   // namespace ns_atexit_fLODFadeOutObjectMultCity
 
 // @f4 0x142bdaa70
-namespace ns_atexit_fLODFadeOutObjectMultComplex {
 // src: PC_PDB_2019 0x142aa1040: fLODFadeOutObjectMultComplex. One definition, two functions: its dynamic initializer 0x142aa1040 and its atexit
 // destructor 0x142bdaa70.
 SettingT<INISettingCollection> fLODFadeOutObjectMultComplex("fLODFadeOutObjectMultComplex:LOD", 1.0f);
-}   // namespace ns_atexit_fLODFadeOutObjectMultComplex
 
 // @f4 0x142bdaab0
 namespace ns_atexit_fLODFadeOutObjectMultInterior {
@@ -5576,11 +5404,9 @@ SettingT<INISettingCollection> fLODFadeOutObjectMultInterior("fLODFadeOutObjectM
 }   // namespace ns_atexit_fLODFadeOutObjectMultInterior
 
 // @f4 0x142bdaaf0
-namespace ns_atexit_fLODLandDropAmount {
 // src: PC_PDB_2019 0x142aa1120: fLODLandDropAmount. One definition, two functions: its dynamic initializer 0x142aa1120 and its atexit
 // destructor 0x142bdaaf0.
 SettingT<INISettingCollection> fLODLandDropAmount("fLODLandDropAmount:LOD", 230.0f);
-}   // namespace ns_atexit_fLODLandDropAmount
 
 // @f4 0x142bdab30
 namespace ns_atexit_fLODLandVerticalBias {
@@ -5590,11 +5416,9 @@ SettingT<INISettingCollection> fLODLandVerticalBias("fLODLandVerticalBias:LOD", 
 }   // namespace ns_atexit_fLODLandVerticalBias
 
 // @f4 0x142bdab70
-namespace ns_atexit_fLODTreeMipMapLODBiasINI {
 // src: PC_PDB_2019 0x142aa1200: fLODTreeMipMapLODBiasINI. One definition, two functions: its dynamic initializer 0x142aa1200 and its atexit
 // destructor 0x142bdab70.
 SettingT<INISettingCollection> fLODTreeMipMapLODBiasINI("fLODTreeMipMapLODBias:SpeedTree", -0.75f);
-}   // namespace ns_atexit_fLODTreeMipMapLODBiasINI
 
 // @f4 0x142bdabb0
 namespace ns_atexit_fLocalTreeMipMapLODBiasINI {
@@ -5604,11 +5428,9 @@ SettingT<INISettingCollection> fLocalTreeMipMapLODBiasINI("fLocalTreeMipMapLODBi
 }   // namespace ns_atexit_fLocalTreeMipMapLODBiasINI
 
 // @f4 0x142bdac30
-namespace ns_atexit_fMaxFocusShadowMapDistance {
 // src: PC_PDB_2019 0x142aa1390: fMaxFocusShadowMapDistance. One definition, two functions: its dynamic initializer 0x142aa1390 and its atexit
 // destructor 0x142bdac30.
 SettingT<INIPrefSettingCollection> fMaxFocusShadowMapDistance("fMaxFocusShadowMapDistance:Display", 450.0f);
-}   // namespace ns_atexit_fMaxFocusShadowMapDistance
 
 // @f4 0x142bdac70
 namespace ns_atexit_fPlayerFlyMountCellUpdateCustomGridCenterSpeed {
@@ -5618,11 +5440,9 @@ SettingT<INISettingCollection> fPlayerFlyMountCellUpdateCustomGridCenterSpeed("f
 }   // namespace ns_atexit_fPlayerFlyMountCellUpdateCustomGridCenterSpeed
 
 // @f4 0x142bdacb0
-namespace ns_atexit_fPlayerFlyMountMinSpeed {
 // src: PC_PDB_2019 0x142aa1470: fPlayerFlyMountMinSpeed. One definition, two functions: its dynamic initializer 0x142aa1470 and its atexit
 // destructor 0x142bdacb0.
 SettingT<INISettingCollection> fPlayerFlyMountMinSpeed("fPlayerFlyMountMinSpeed:General", 0.4f);
-}   // namespace ns_atexit_fPlayerFlyMountMinSpeed
 
 // @f4 0x142bdacf0
 namespace ns_atexit_fScopeScissorAmount {
@@ -5632,11 +5452,9 @@ SettingT<INISettingCollection> fScopeScissorAmount("fScopeScissorAmount:Display"
 }   // namespace ns_atexit_fScopeScissorAmount
 
 // @f4 0x142bdad30
-namespace ns_atexit_fTaskQueueBudgetMS {
 // src: PC_PDB_2019 0x142aa1590: fTaskQueueBudgetMS. One definition, two functions: its dynamic initializer 0x142aa1590 and its atexit
 // destructor 0x142bdad30.
 SettingT<INISettingCollection> fTaskQueueBudgetMS("fTaskQueueBudgetMS:General", 5.0f);
-}   // namespace ns_atexit_fTaskQueueBudgetMS
 
 // @f4 0x142bdad70
 namespace ns_atexit_fVegetationCollisionActorBaseInfluence {
@@ -5646,11 +5464,9 @@ SettingT<INISettingCollection> fVegetationCollisionActorBaseInfluence("fVegetati
 }   // namespace ns_atexit_fVegetationCollisionActorBaseInfluence
 
 // @f4 0x142bdadb0
-namespace ns_atexit_fVegetationCollisionPAMultiplier {
 // src: PC_PDB_2019 0x142aa1670: fVegetationCollisionPAMultiplier. One definition, two functions: its dynamic initializer 0x142aa1670 and its atexit
 // destructor 0x142bdadb0.
 SettingT<INISettingCollection> fVegetationCollisionPAMultiplier("fVegetationCollisionPAMultiplier:General", 0.5f);
-}   // namespace ns_atexit_fVegetationCollisionPAMultiplier
 
 // @f4 0x142bdadf0
 namespace ns_atexit_fVegetationCollisionRunningAttenuation {
@@ -5660,11 +5476,9 @@ SettingT<INISettingCollection> fVegetationCollisionRunningAttenuation("fVegetati
 }   // namespace ns_atexit_fVegetationCollisionRunningAttenuation
 
 // @f4 0x142bdae30
-namespace ns_atexit_hAsyncReadPriorityThreshold {
 // src: PC_PDB_2019 0x142aa1750: hAsyncReadPriorityThreshold. One definition, two functions: its dynamic initializer 0x142aa1750 and its atexit
 // destructor 0x142bdae30.
 SettingT<INISettingCollection> hAsyncReadPriorityThreshold("hAsyncReadPriorityThreshold:Audio", (unsigned char)64);
-}   // namespace ns_atexit_hAsyncReadPriorityThreshold
 
 // @f4 0x142bdae70
 namespace ns_atexit_iCameraPathFPS {
@@ -5674,11 +5488,9 @@ SettingT<INISettingCollection> iCameraPathFPS("iFPS:CameraPath", 30);
 }   // namespace ns_atexit_iCameraPathFPS
 
 // @f4 0x142bdaeb0
-namespace ns_atexit_iCameraPathTake {
 // src: PC_PDB_2019 0x142aa1810: iCameraPathTake. One definition, two functions: its dynamic initializer 0x142aa1810 and its atexit
 // destructor 0x142bdaeb0.
 SettingT<INISettingCollection> iCameraPathTake("iTake:CameraPath", 0);
-}   // namespace ns_atexit_iCameraPathTake
 
 // @f4 0x142bdaef0
 namespace ns_atexit_iDebugTextSubPage {
@@ -5688,11 +5500,9 @@ SettingT<INISettingCollection> iDebugTextSubPage("iDebugTextSubPage:Display", 0)
 }   // namespace ns_atexit_iDebugTextSubPage
 
 // @f4 0x142bdaf30
-namespace ns_atexit_iFPSClamp {
 // src: PC_PDB_2019 0x142aa18d0: iFPSClamp. One definition, two functions: its dynamic initializer 0x142aa18d0 and its atexit
 // destructor 0x142bdaf30.
 SettingT<INISettingCollection> iFPSClamp("iFPSClamp:General", 0);
-}   // namespace ns_atexit_iFPSClamp
 
 // @f4 0x142bdafb0
 namespace ns_atexit_iMaxDesiredParticles {
@@ -5702,11 +5512,9 @@ SettingT<INIPrefSettingCollection> iMaxDesiredParticles("iMaxDesired:Particles",
 }   // namespace ns_atexit_iMaxDesiredParticles
 
 // @f4 0x142bdaff0
-namespace ns_atexit_iMaxJobThreads {
 // src: PC_PDB_2019 0x142aa19f0: iMaxJobThreads. One definition, two functions: its dynamic initializer 0x142aa19f0 and its atexit
 // destructor 0x142bdaff0.
 SettingT<INISettingCollection> iMaxJobThreads("iMaxJobThreads:General", 32);
-}   // namespace ns_atexit_iMaxJobThreads
 
 // @f4 0x142bdb030
 namespace ns_atexit_iMultiplexDecompressionBufferSize {
@@ -5716,11 +5524,9 @@ SettingT<INISettingCollection> iMultiplexDecompressionBufferSize("iMultiplexDeco
 }   // namespace ns_atexit_iMultiplexDecompressionBufferSize
 
 // @f4 0x142bdb070
-namespace ns_atexit_iPlayerFlyMountHighQueuedRefCount {
 // src: PC_PDB_2019 0x142aa1ab0: iPlayerFlyMountHighQueuedRefCount. One definition, two functions: its dynamic initializer 0x142aa1ab0 and its atexit
 // destructor 0x142bdb070.
 SettingT<INISettingCollection> iPlayerFlyMountHighQueuedRefCount("iPlayerFlyMountHighQueuedRefCount:General", 200);
-}   // namespace ns_atexit_iPlayerFlyMountHighQueuedRefCount
 
 // @f4 0x142bdb0b0
 namespace ns_atexit_iPreloadPlayerFlyMountPathCellsGridSize {
@@ -5730,11 +5536,9 @@ SettingT<INISettingCollection> iPreloadPlayerFlyMountPathCellsGridSize("iPreload
 }   // namespace ns_atexit_iPreloadPlayerFlyMountPathCellsGridSize
 
 // @f4 0x142bdb0f0
-namespace ns_atexit_iPreloadPlayerFlyMountPathCellsMax {
 // src: PC_PDB_2019 0x142aa1b70: iPreloadPlayerFlyMountPathCellsMax. One definition, two functions: its dynamic initializer 0x142aa1b70 and its atexit
 // destructor 0x142bdb0f0.
 SettingT<INISettingCollection> iPreloadPlayerFlyMountPathCellsMax("iPreloadPlayerFlyMountPathCellsMax:General", 6);
-}   // namespace ns_atexit_iPreloadPlayerFlyMountPathCellsMax
 
 // @f4 0x142bdb130
 namespace ns_atexit_iRetainDirectoryStringTable {
@@ -5744,11 +5548,9 @@ SettingT<INISettingCollection> iRetainDirectoryStringTable("iRetainDirectoryStri
 }   // namespace ns_atexit_iRetainDirectoryStringTable
 
 // @f4 0x142bdb170
-namespace ns_atexit_iRetainFilenameOffsetTable {
 // src: PC_PDB_2019 0x142aa1c30: iRetainFilenameOffsetTable. One definition, two functions: its dynamic initializer 0x142aa1c30 and its atexit
 // destructor 0x142bdb170.
 SettingT<INISettingCollection> iRetainFilenameOffsetTable("iRetainFilenameOffsetTable:Archive", 1);
-}   // namespace ns_atexit_iRetainFilenameOffsetTable
 
 // @f4 0x142bdb1b0
 namespace ns_atexit_iRetainFilenameStringTable {
@@ -5758,11 +5560,9 @@ SettingT<INISettingCollection> iRetainFilenameStringTable("iRetainFilenameString
 }   // namespace ns_atexit_iRetainFilenameStringTable
 
 // @f4 0x142bdb210
-namespace ns_atexit_pAbortText {
 // src: PC_PDB_2019 0x142aa1d00: pAbortText. One definition, two functions: its dynamic initializer 0x142aa1d00 and its atexit
 // destructor 0x142bdb210.
 SettingT<GameSettingCollection> pAbortText("sAbortText", "Abort");
-}   // namespace ns_atexit_pAbortText
 
 // @f4 0x142bdb250
 namespace ns_atexit_pContinueText {
@@ -5772,11 +5572,9 @@ SettingT<GameSettingCollection> pContinueText("sContinueText", "Continue Running
 }   // namespace ns_atexit_pContinueText
 
 // @f4 0x142bdb290
-namespace ns_atexit_pIgnoreText {
 // src: PC_PDB_2019 0x142aa1dc0: pIgnoreText. One definition, two functions: its dynamic initializer 0x142aa1dc0 and its atexit
 // destructor 0x142bdb290.
 SettingT<GameSettingCollection> pIgnoreText("sIgnoreText", "Ignore");
-}   // namespace ns_atexit_pIgnoreText
 
 // @f4 0x142bdb2d0
 namespace ns_atexit_pNoText {
@@ -5786,11 +5584,9 @@ SettingT<GameSettingCollection> pNoText("sNoText", "No");
 }   // namespace ns_atexit_pNoText
 
 // @f4 0x142bdb310
-namespace ns_atexit_pOKText {
 // src: PC_PDB_2019 0x142aa1e80: pOKText. One definition, two functions: its dynamic initializer 0x142aa1e80 and its atexit
 // destructor 0x142bdb310.
 SettingT<GameSettingCollection> pOKText("sOKText", "OK");
-}   // namespace ns_atexit_pOKText
 
 // @f4 0x142bdb380
 namespace ns_atexit_pRetryText {
@@ -5800,11 +5596,9 @@ SettingT<GameSettingCollection> pRetryText("sRetryText", "Retry");
 }   // namespace ns_atexit_pRetryText
 
 // @f4 0x142bdb3c0
-namespace ns_atexit_pYesText {
 // src: PC_PDB_2019 0x142aa1f50: pYesText. One definition, two functions: its dynamic initializer 0x142aa1f50 and its atexit
 // destructor 0x142bdb3c0.
 SettingT<GameSettingCollection> pYesText("sYesText", "Yes");
-}   // namespace ns_atexit_pYesText
 
 // @f4 0x142bdb400
 namespace ns_atexit_pYesToAllText {
@@ -5814,11 +5608,9 @@ SettingT<GameSettingCollection> pYesToAllText("sYesToAllText", "Yes to All");
 }   // namespace ns_atexit_pYesToAllText
 
 // @f4 0x142bdb490
-namespace ns_atexit_sArchiveInvalidationFile {
 // src: PC_PDB_2019 0x142aa2020: sArchiveInvalidationFile. One definition, two functions: its dynamic initializer 0x142aa2020 and its atexit
 // destructor 0x142bdb490.
 SettingT<INISettingCollection> sArchiveInvalidationFile("sInvalidationFile:Archive", "ArchiveInvalidation.txt");
-}   // namespace ns_atexit_sArchiveInvalidationFile
 
 // @f4 0x142bdb4d0
 namespace ns_atexit_sAudioAPI {
@@ -5828,11 +5620,9 @@ SettingT<INISettingCollection> sAudioAPI("sAudioAPI:Audio", "XAudio2");
 }   // namespace ns_atexit_sAudioAPI
 
 // @f4 0x142bdb560
-namespace ns_atexit_sCameraOffsetID {
 // src: PC_PDB_2019 0x142aa2170: sCameraOffsetID. One definition, two functions: its dynamic initializer 0x142aa2170 and its atexit
 // destructor 0x142bdb560.
 SettingT<INISettingCollection> sCameraOffsetID("sOffsetID:CameraPath", "");
-}   // namespace ns_atexit_sCameraOffsetID
 
 // @f4 0x142bdb5a0
 namespace ns_atexit_sCameraPathDir {
@@ -5842,11 +5632,9 @@ SettingT<INISettingCollection> sCameraPathDir("sDirectoryName:CameraPath", "Test
 }   // namespace ns_atexit_sCameraPathDir
 
 // @f4 0x142bdb5e0
-namespace ns_atexit_sCameraPathNif {
 // src: PC_PDB_2019 0x142aa2230: sCameraPathNif. One definition, two functions: its dynamic initializer 0x142aa2230 and its atexit
 // destructor 0x142bdb5e0.
 SettingT<INISettingCollection> sCameraPathNif("sNif:CameraPath", "Cameras\\CameraTest.nif");
-}   // namespace ns_atexit_sCameraPathNif
 
 // @f4 0x142bdb660
 namespace ns_atexit_sCopyProtectionMessage2 {
@@ -5856,11 +5644,9 @@ SettingT<INISettingCollection> sCopyProtectionMessage2("sCopyProtectionMessage2:
 }   // namespace ns_atexit_sCopyProtectionMessage2
 
 // @f4 0x142bdb6a0
-namespace ns_atexit_sCopyProtectionMessage {
 // src: PC_PDB_2019 0x142aa2350: sCopyProtectionMessage. One definition, two functions: its dynamic initializer 0x142aa2350 and its atexit
 // destructor 0x142bdb6a0.
 SettingT<INISettingCollection> sCopyProtectionMessage("sCopyProtectionMessage:CopyProtectionStrings", "Unable to find a CD-ROM/DVD drive on this computer.");
-}   // namespace ns_atexit_sCopyProtectionMessage
 
 // @f4 0x142bdb6e0
 namespace ns_atexit_sCopyProtectionTitle2 {
@@ -5870,11 +5656,9 @@ SettingT<INISettingCollection> sCopyProtectionTitle2("sCopyProtectionTitle2:Copy
 }   // namespace ns_atexit_sCopyProtectionTitle2
 
 // @f4 0x142bdb720
-namespace ns_atexit_sCopyProtectionTitle {
 // src: PC_PDB_2019 0x142aa2410: sCopyProtectionTitle. One definition, two functions: its dynamic initializer 0x142aa2410 and its atexit
 // destructor 0x142bdb720.
 SettingT<INISettingCollection> sCopyProtectionTitle("sCopyProtectionTitle:CopyProtectionStrings", "CD-ROM Drive Not Found");
-}   // namespace ns_atexit_sCopyProtectionTitle
 
 // @f4 0x142bdb760
 namespace ns_atexit_sDebugText {
@@ -5884,11 +5668,9 @@ SettingT<INISettingCollection> sDebugText("sDebugText:Display", "VATS");
 }   // namespace ns_atexit_sDebugText
 
 // @f4 0x142bdb7b0
-namespace ns_atexit_sEssentialFileCacheList {
 // src: PC_PDB_2019 0x142aa2500: sEssentialFileCacheList. One definition, two functions: its dynamic initializer 0x142aa2500 and its atexit
 // destructor 0x142bdb7b0.
 SettingT<INISettingCollection> sEssentialFileCacheList("sEssentialFileCacheList:General", "");
-}   // namespace ns_atexit_sEssentialFileCacheList
 
 // @f4 0x142bdb7f0
 namespace ns_atexit_sFaceEmotionalIdlesAsset {
@@ -5898,11 +5680,9 @@ SettingT<INISettingCollection> sFaceEmotionalIdlesAsset("sFaceEmotionalIdlesAsse
 }   // namespace ns_atexit_sFaceEmotionalIdlesAsset
 
 // @f4 0x142bdb870
-namespace ns_atexit_sHideTexturePath {
 // src: PC_PDB_2019 0x142aa2620: sHideTexturePath. One definition, two functions: its dynamic initializer 0x142aa2620 and its atexit
 // destructor 0x142bdb870.
 SettingT<INISettingCollection> sHideTexturePath("sHideTexturePath:Display", "");
-}   // namespace ns_atexit_sHideTexturePath
 
 // @f4 0x142bdb8b0
 namespace ns_atexit_sMasterArchiveList {
@@ -5912,11 +5692,9 @@ SettingT<INISettingCollection> sMasterArchiveList("sArchiveList:Archive", "");
 }   // namespace ns_atexit_sMasterArchiveList
 
 // @f4 0x142bdb8f0
-namespace ns_atexit_sMissingAssetSoundFile {
 // src: PC_PDB_2019 0x142aa26e0: sMissingAssetSoundFile. One definition, two functions: its dynamic initializer 0x142aa26e0 and its atexit
 // destructor 0x142bdb8f0.
 SettingT<INISettingCollection> sMissingAssetSoundFile("sMissingAssetSoundFile:Audio", "");
-}   // namespace ns_atexit_sMissingAssetSoundFile
 
 // @f4 0x142bdbb40
 namespace ns_atexit_sStartingCell {
@@ -5926,11 +5704,9 @@ SettingT<INISettingCollection> sStartingCell("sStartingCell:General", "");
 }   // namespace ns_atexit_sStartingCell
 
 // @f4 0x142bdbb80
-namespace ns_atexit_sStartingCellX {
 // src: PC_PDB_2019 0x142aa2ad0: sStartingCellX. One definition, two functions: its dynamic initializer 0x142aa2ad0 and its atexit
 // destructor 0x142bdbb80.
 SettingT<INISettingCollection> sStartingCellX("sStartingCellX:General", "");
-}   // namespace ns_atexit_sStartingCellX
 
 // @f4 0x142bdbbc0
 namespace ns_atexit_sStartingCellY {
@@ -5940,11 +5716,9 @@ SettingT<INISettingCollection> sStartingCellY("sStartingCellY:General", "");
 }   // namespace ns_atexit_sStartingCellY
 
 // @f4 0x142bdbc00
-namespace ns_atexit_sStartingConsoleCommand {
 // src: PC_PDB_2019 0x142aa2b90: sStartingConsoleCommand. One definition, two functions: its dynamic initializer 0x142aa2b90 and its atexit
 // destructor 0x142bdbc00.
 SettingT<INISettingCollection> sStartingConsoleCommand("sStartingConsoleCommand:General", "");
-}   // namespace ns_atexit_sStartingConsoleCommand
 
 // @f4 0x142bdbc40
 namespace ns_atexit_sStartingWorld {
@@ -5954,11 +5728,9 @@ SettingT<INISettingCollection> sStartingWorld("sStartingWorld:General", "");
 }   // namespace ns_atexit_sStartingWorld
 
 // @f4 0x142bdbc90
-namespace ns_atexit_sTestFile10 {
 // src: PC_PDB_2019 0x142aa2c80: sTestFile10. One definition, two functions: its dynamic initializer 0x142aa2c80 and its atexit
 // destructor 0x142bdbc90.
 SettingT<INISettingCollection> sTestFile10("sTestFile10:General", "");
-}   // namespace ns_atexit_sTestFile10
 
 // @f4 0x142bdbcd0
 namespace ns_atexit_sTestFile1 {
@@ -5968,11 +5740,9 @@ SettingT<INISettingCollection> sTestFile1("sTestFile1:General", "");
 }   // namespace ns_atexit_sTestFile1
 
 // @f4 0x142bdbd10
-namespace ns_atexit_sTestFile2 {
 // src: PC_PDB_2019 0x142aa2d40: sTestFile2. One definition, two functions: its dynamic initializer 0x142aa2d40 and its atexit
 // destructor 0x142bdbd10.
 SettingT<INISettingCollection> sTestFile2("sTestFile2:General", "");
-}   // namespace ns_atexit_sTestFile2
 
 // @f4 0x142bdbd50
 namespace ns_atexit_sTestFile3 {
@@ -5982,11 +5752,9 @@ SettingT<INISettingCollection> sTestFile3("sTestFile3:General", "");
 }   // namespace ns_atexit_sTestFile3
 
 // @f4 0x142bdbd90
-namespace ns_atexit_sTestFile4 {
 // src: PC_PDB_2019 0x142aa2e00: sTestFile4. One definition, two functions: its dynamic initializer 0x142aa2e00 and its atexit
 // destructor 0x142bdbd90.
 SettingT<INISettingCollection> sTestFile4("sTestFile4:General", "");
-}   // namespace ns_atexit_sTestFile4
 
 // @f4 0x142bdbdd0
 namespace ns_atexit_sTestFile5 {
@@ -5996,11 +5764,9 @@ SettingT<INISettingCollection> sTestFile5("sTestFile5:General", "");
 }   // namespace ns_atexit_sTestFile5
 
 // @f4 0x142bdbe10
-namespace ns_atexit_sTestFile6 {
 // src: PC_PDB_2019 0x142aa2ec0: sTestFile6. One definition, two functions: its dynamic initializer 0x142aa2ec0 and its atexit
 // destructor 0x142bdbe10.
 SettingT<INISettingCollection> sTestFile6("sTestFile6:General", "");
-}   // namespace ns_atexit_sTestFile6
 
 // @f4 0x142bdbe50
 namespace ns_atexit_sTestFile7 {
@@ -6010,11 +5776,9 @@ SettingT<INISettingCollection> sTestFile7("sTestFile7:General", "");
 }   // namespace ns_atexit_sTestFile7
 
 // @f4 0x142bdbe90
-namespace ns_atexit_sTestFile8 {
 // src: PC_PDB_2019 0x142aa2f80: sTestFile8. One definition, two functions: its dynamic initializer 0x142aa2f80 and its atexit
 // destructor 0x142bdbe90.
 SettingT<INISettingCollection> sTestFile8("sTestFile8:General", "");
-}   // namespace ns_atexit_sTestFile8
 
 // @f4 0x142bdbed0
 namespace ns_atexit_sTestFile9 {
@@ -6024,11 +5788,9 @@ SettingT<INISettingCollection> sTestFile9("sTestFile9:General", "");
 }   // namespace ns_atexit_sTestFile9
 
 // @f4 0x142bdbf10
-namespace ns_atexit_sUnessentialFileCacheList {
 // src: PC_PDB_2019 0x142aa3040: sUnessentialFileCacheList. One definition, two functions: its dynamic initializer 0x142aa3040 and its atexit
 // destructor 0x142bdbf10.
 SettingT<INISettingCollection> sUnessentialFileCacheList("sUnessentialFileCacheList:General", "");
-}   // namespace ns_atexit_sUnessentialFileCacheList
 
 // @f4 0x142bdc000
 namespace ns_atexit_uESMPageCacheMaxPageCount {
@@ -6038,11 +5800,9 @@ SettingT<INISettingCollection> uESMPageCacheMaxPageCount("uESMPageCacheMaxPageCo
 }   // namespace ns_atexit_uESMPageCacheMaxPageCount
 
 // @f4 0x142bdc040
-namespace ns_atexit_uMaxSizeForCachedSound {
 // src: PC_PDB_2019 0x142aa3150: uMaxSizeForCachedSound. One definition, two functions: its dynamic initializer 0x142aa3150 and its atexit
 // destructor 0x142bdc040.
 SettingT<INISettingCollection> uMaxSizeForCachedSound("uMaxSizeForCachedSound:Audio", 262144u);
-}   // namespace ns_atexit_uMaxSizeForCachedSound
 
 // @f4 0x142bdc080
 namespace ns_atexit_uStreamingThreshold {
@@ -6052,11 +5812,9 @@ SettingT<INISettingCollection> uStreamingThreshold("uStreamingThreshold:Audio", 
 }   // namespace ns_atexit_uStreamingThreshold
 
 // @f4 0x142bdc0c0
-namespace ns_atexit_uiAudioHWThread {
 // src: PC_PDB_2019 0x142aa3210: uiAudioHWThread. One definition, two functions: its dynamic initializer 0x142aa3210 and its atexit
 // destructor 0x142bdc0c0.
 SettingT<INISettingCollection> uiAudioHWThread("uiAudioHWThread:Audio", 2u);
-}   // namespace ns_atexit_uiAudioHWThread
 
 // @f4 0x142bdc100
 namespace ns_atexit_uiInitialCacheSize {
@@ -6066,8 +5824,6 @@ SettingT<INISettingCollection> uiInitialCacheSize("uiInitialCacheSize:Audio", 10
 }   // namespace ns_atexit_uiInitialCacheSize
 
 // @f4 0x142bdc140
-namespace ns_atexit_uiMaxAudioCacheSize {
 // src: PC_PDB_2019 0x142aa32d0: uiMaxAudioCacheSize. One definition, two functions: its dynamic initializer 0x142aa32d0 and its atexit
 // destructor 0x142bdc140.
 SettingT<INISettingCollection> uiMaxAudioCacheSize("uiMaxAudioCacheSize:Audio", 2097152u);
-}   // namespace ns_atexit_uiMaxAudioCacheSize

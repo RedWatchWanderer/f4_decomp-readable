@@ -893,7 +893,6 @@ uint32_t Workshop_lambda_1e44b046_operator_call(uint64_t self, uint64_t arMod, u
 }   // namespace ns_Workshop_lambda_1e44b046_operator_call
 
 // @f4 0x14021dc80
-namespace ns_Workshop_lambda_4f1c626a_operator_call {
 uint64_t Workshop_AggregateItemAndCount_TESForm(uint64_t, uint64_t, uint32_t);
 
 uint32_t Workshop_lambda_4f1c626a_operator_call(uint64_t self, uint64_t apForm, uint64_t aCount)
@@ -910,7 +909,6 @@ uint32_t Workshop_lambda_4f1c626a_operator_call(uint64_t self, uint64_t apForm, 
     Workshop_AggregateItemAndCount_TESForm(value4, apForm, (value5 > static_cast<uint32_t>(aCount)) ? value6 : static_cast<uint32_t>(aCount));
     return 1;
 }
-}   // namespace ns_Workshop_lambda_4f1c626a_operator_call
 
 // @f4 0x14021dcc0
 namespace ns_Workshop_lambda_b40b585f_operator_call {
@@ -3094,7 +3092,6 @@ uint32_t Find_BSTEventSink_Workshop_WorkshopModeEvent(BSTEventSinkWorkshop_Works
 }   // namespace ns_Find_BSTEventSink_Workshop_WorkshopModeEvent
 
 // @f4 0x140220ea0
-namespace ns_Find_BGSLocation {
 int32_t Find_BGSLocation(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -3108,7 +3105,6 @@ int32_t Find_BGSLocation(const void* self, const uint64_t* val, uint32_t startId
     }
     return idx;
 }
-}   // namespace ns_Find_BGSLocation
 
 // @f4 0x140220ef0
 namespace ns_Find_BGSLocation_BSScrapArrayAllocator_BGSLocation {
@@ -3673,7 +3669,6 @@ int SegmentedDwordArray_IndexOf(SegmentedDwordArray* array, const uint32_t* valu
 }   // namespace ns_Find_hknpBodyId_BSTObjectArenaScrapAlloc
 
 // @f4 0x140221650
-namespace ns_FindFirstGreaterEqualSorted_Workshop {
 void FindFirstGreaterEqualSorted_Workshop_WorkshopMenuNode_lambda_2225447f_bool(void* apA, void* apB, void* apC, void* apOut);
 
 void FindFirstGreaterEqualSorted_Workshop(void* apA, void* apB, void* apC)
@@ -3681,7 +3676,6 @@ void FindFirstGreaterEqualSorted_Workshop(void* apA, void* apB, void* apC)
 	char acBuffer[8];
 	FindFirstGreaterEqualSorted_Workshop_WorkshopMenuNode_lambda_2225447f_bool(apA, apB, apC, acBuffer);
 }
-}   // namespace ns_FindFirstGreaterEqualSorted_Workshop
 
 // @f4 0x140221670
 namespace ns_FindFirstGreaterEqualSorted_Workshop_WorkshopMenuNode_lambda_2225447f_bool {
@@ -4176,7 +4170,6 @@ uint32_t ItemArray::BSTArray_ForEach_lambda_a0bd3c64(NameFilter& filter)
 }   // namespace ns_BSTArray_ForEach_lambda_a0bd3c64
 
 // @f4 0x140221e00
-namespace ns_BSTSetBase_ForEach_lambda_188a7328 {
 void BSTScatterTableBase_ForEachImpl_lambda_188a7328(void* self, void** value);
 
 void BSTSetBase_ForEach_lambda_188a7328(void* self, void* value)
@@ -4184,7 +4177,6 @@ void BSTSetBase_ForEach_lambda_188a7328(void* self, void* value)
     void* saved = value;
     BSTScatterTableBase_ForEachImpl_lambda_188a7328((uint8_t*)self + 8, &saved);
 }
-}   // namespace ns_BSTSetBase_ForEach_lambda_188a7328
 
 // @f4 0x140221e20
 namespace ns_BSTArray_ForEach_lambda_d7600ad0 {
@@ -5201,7 +5193,6 @@ void BSTScrapSet_TESObjectREFR_ForEach_lambda_9fa51917(void* self, void* arFunct
 }   // namespace ns_BSTScrapSet_TESObjectREFR_ForEach_lambda_9fa51917
 
 // @f4 0x1402229d0
-namespace ns_BSTSetBase_ForEach_lambda_a291ff69 {
 void BSTScatterTableBase_ForEachImpl_lambda_a291ff69(void* self, void** value);
 
 void BSTSetBase_ForEach_lambda_a291ff69(void* self, void* value)
@@ -5209,7 +5200,6 @@ void BSTSetBase_ForEach_lambda_a291ff69(void* self, void* value)
     void* saved = value;
     BSTScatterTableBase_ForEachImpl_lambda_a291ff69((uint8_t*)self + 8, &saved);
 }
-}   // namespace ns_BSTSetBase_ForEach_lambda_a291ff69
 
 // @f4 0x1402229f0
 namespace ns_BSTArray_ForEach_lambda_047dffff {
@@ -9763,7 +9753,6 @@ done:
 }   // namespace ns_TES_ForEachLoadedReference_lambda_e6d372fb
 
 // @f4 0x140226dd0
-namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_1e44b046 {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_b40b585f(void* owner, void* value);
 
@@ -9772,7 +9761,6 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_1e44b046(void* owner, void* value)
     void* saved = value;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_b40b585f(owner, &saved);
 }
-}   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_1e44b046
 
 // @f4 0x140226df0
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_b40b585f {
@@ -14593,7 +14581,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSet_Workshop(Fo
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSet_Workshop
 
 // @f4 0x14022acd0
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop {
 void BSTScatterTableBase_Rehash_BSTTuple3(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -14608,7 +14595,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESObjectREFR_BSTArray_
         BSTScatterTableBase_Rehash_BSTTuple3(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop
 
 // @f4 0x14022ad60
 namespace ns_BSTScatterTableBase_SetAtImpl_PowerUtils_GridConnection_BSTSetKeyValuePolicy_BSTScatterTableKernel {
@@ -15929,7 +15915,6 @@ void std_Func_class_Do_alloc_lambda_054c0f92(CallbackOwner* owner, const Callbac
 }   // namespace ns_std_Func_class_Do_alloc_lambda_054c0f92
 
 // @f4 0x14022d2e0
-namespace ns_std_Func_class_Do_alloc_lambda_0fbe6c20 {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -15952,7 +15937,6 @@ void std_Func_class_Do_alloc_lambda_0fbe6c20(CallbackOwner* owner, const Callbac
     impl->field_10 = capture->field_08;
     owner->impl = impl;
 }
-}   // namespace ns_std_Func_class_Do_alloc_lambda_0fbe6c20
 
 // @f4 0x14022d4e0
 namespace ns_std_Func_class_Do_alloc_lambda_99b9e662 {
@@ -16033,7 +16017,6 @@ void std_Func_class_Reset_lambda_054c0f92(CallbackOwner* owner, const CallbackCa
 }   // namespace ns_std_Func_class_Reset_lambda_054c0f92
 
 // @f4 0x14022d770
-namespace ns_std_Func_class_Reset_lambda_0fbe6c20 {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -16056,7 +16039,6 @@ void std_Func_class_Reset_lambda_0fbe6c20(CallbackOwner* owner, const CallbackCa
     impl->field_10 = capture->field_08;
     owner->impl = impl;
 }
-}   // namespace ns_std_Func_class_Reset_lambda_0fbe6c20
 
 // @f4 0x14022d970
 namespace ns_std_Func_class_Reset_lambda_99b9e662 {

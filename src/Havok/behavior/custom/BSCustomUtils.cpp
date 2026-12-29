@@ -8,7 +8,6 @@
 #include "shared/Vector4.h"
 
 // @f4 0x142008aa0
-namespace ns_hkMath_quadReciprocalSquareRoot_BSCustomUtils {
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_BSCustomUtils(const Vector4* vector)
 {
@@ -17,19 +16,15 @@ __m128 hkMath_quadReciprocalSquareRoot_BSCustomUtils(const Vector4* vector)
     const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_BSCustomUtils
 
 // @f4 0x142008ad0
-namespace ns_hkMath_sqrt_BSCustomUtils {
 float hkMath_sqrt_BSCustomUtils(const float r)
 {
     __m128 value = _mm_load_ss(&r);
     return _mm_cvtss_f32(_mm_sqrt_ss(value));
 }
-}   // namespace ns_hkMath_sqrt_BSCustomUtils
 
 // @f4 0x142008af0
-namespace ns_hkMath_atan2 {
 void atan2f_2();
 
 void hkMath_atan2(void)
@@ -37,7 +32,6 @@ void hkMath_atan2(void)
     atan2f_2();
     return;
 }
-}   // namespace ns_hkMath_atan2
 
 // @f4 0x142008bc0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

@@ -769,14 +769,12 @@ namespace InteractionUtils
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
 // @f4 0x14019bee0
-namespace ns_InteractionUtils_GetPassengerMountKeyword {
 extern void* PassengerMountKeywordDO_SC_pForm;
 
 void* InteractionUtils_GetPassengerMountKeyword()
 {
     return PassengerMountKeywordDO_SC_pForm;
 }
-}   // namespace ns_InteractionUtils_GetPassengerMountKeyword
 
 // @f4 0x14019bef0
 namespace ns_InteractionUtils_GetGunnerSeatKeyword {
@@ -811,14 +809,12 @@ void* InteractionUtils_GetVehicleLinkedRefKeyword()
 }   // namespace ns_InteractionUtils_GetVehicleLinkedRefKeyword
 
 // @f4 0x14019bf20
-namespace ns_InteractionUtils_GetFurnitureAllowExitThroughGeometryKeyword {
 extern void* FurnitureAllowExitThroughGeometryDO_SC_pForm;
 
 void* InteractionUtils_GetFurnitureAllowExitThroughGeometryKeyword()
 {
     return FurnitureAllowExitThroughGeometryDO_SC_pForm;
 }
-}   // namespace ns_InteractionUtils_GetFurnitureAllowExitThroughGeometryKeyword
 
 // @f4 0x14019bf30
 namespace ns_InteractionUtils_GetFurnitureAllowEnterThroughGeometryKeyword {
@@ -873,7 +869,6 @@ float InteractionUtils_QUprightAngleCosine()
 }   // namespace ns_InteractionUtils_QUprightAngleCosine
 
 // @f4 0x14019bf90
-namespace ns_InteractionUtils_InitSDM {
 extern float fFurnitureUprightAngle_uValue_str;
 extern float UprightAngleCosine;
 void BSFurnitureMarkerUtils_InitSDM();
@@ -885,7 +880,6 @@ void InitializeFurnitureAngleAndNames()
     UprightAngleCosine = cosf((fFurnitureUprightAngle_uValue_str + 0.001f) * degreesToRadians);
     BSFurnitureMarkerUtils_InitSDM();
 }
-}   // namespace ns_InteractionUtils_InitSDM
 
 // @f4 0x14019bfd0
 namespace ns_InteractionUtils_KillSDM {
@@ -1120,7 +1114,6 @@ namespace
 }   // namespace ns_CreateInteractionDataForIdles
 
 // @f4 0x14019ccf0
-namespace ns_GetIdlesAndCreateInteractionData {
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 unsigned char CreateIdleRootArray(__int64, int, __int64, __int64);
 unsigned char CollectQualifyingIdlesForBehaviors(__int64, __int64, int, __int64, __int64, __int64, unsigned char, __int64);
@@ -1295,7 +1288,6 @@ int GetIdlesAndCreateInteractionData(__int64 arRace, int aeSex, int auiAction, _
     v_w_rsp = (__int64)(v1253);
     return (int)(v1016);
 }
-}   // namespace ns_GetIdlesAndCreateInteractionData
 
 // @f4 0x14019ced0
 namespace ns_BGSInteractionUtils_lambda_13c96be8_operator_call {
@@ -1380,7 +1372,6 @@ bool BGSInteractionUtils_lambda_5756ef47_operator_call(void*, void* entry)
 }   // namespace ns_BGSInteractionUtils_lambda_5756ef47_operator_call
 
 // @f4 0x14019de00
-namespace ns_BGSInteractionUtils_lambda_5756ef47_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -1390,7 +1381,6 @@ bool BGSInteractionUtils_lambda_5756ef47_helper_func_cdecl(void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_BGSInteractionUtils_lambda_5756ef47_helper_func_cdecl
 
 // @f4 0x14019de50
 namespace ns_BGSInteractionUtils_lambda_279274ac_operator_call {
@@ -2447,7 +2437,6 @@ uint32_t Find_CollectQualifyingSubgraphsHelperData(SearchCollection* collection,
 }   // namespace ns_Find_CollectQualifyingSubgraphsHelperData
 
 // @f4 0x14019f110
-namespace ns_Find_SubgraphIdentifier_BSScrapArrayAllocator {
 int32_t Find_SubgraphIdentifier(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -2461,7 +2450,6 @@ int32_t Find_SubgraphIdentifier(const void* self, const uint64_t* val, uint32_t 
     }
     return idx;
 }
-}   // namespace ns_Find_SubgraphIdentifier_BSScrapArrayAllocator
 
 // @f4 0x14019f160
 namespace ns_Find_SubgraphIdentifier_BSScrapArrayAllocator_SubgraphIdentifier {
@@ -3726,7 +3714,6 @@ void BSTArray_CollectQualifyingIdlesHelperData_BSScrapArrayAllocator_dtor(int64_
 }   // namespace ns_BSTArray_CollectQualifyingIdlesHelperData_BSScrapArrayAllocator_dtor
 
 // @f4 0x1401a06a0
-namespace ns_BSTArray_CollectQualifyingSubgraphsHelperData_BSScrapArrayAllocator_dtor {
 extern void BSTArrayBase_dtor(uint64_t);
 extern void BSScrapArrayAllocator_Deallocate(uint64_t);
 
@@ -3755,7 +3742,6 @@ void BSTArray_CollectQualifyingSubgraphsHelperData_BSScrapArrayAllocator_dtor(in
   BSTArrayBase_dtor((uint64_t)(self + 0x18));
   return;
 }
-}   // namespace ns_BSTArray_CollectQualifyingSubgraphsHelperData_BSScrapArrayAllocator_dtor
 
 // @f4 0x1401a0720
 namespace ns_BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_dtor {
@@ -4254,7 +4240,6 @@ Object* CollectQualifyingSubgraphsHelperData_scalar_deleting_dtor(Object* apArg1
 }   // namespace ns_CollectQualifyingSubgraphsHelperData_scalar_deleting_dtor
 
 // @f4 0x1401a1040
-namespace ns_InteractionCombatDataCollectFunctor_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -4275,7 +4260,6 @@ void* InteractionCombatDataCollectFunctor_scalar_deleting_dtor(void* object, uin
     }
     return object;
 }
-}   // namespace ns_InteractionCombatDataCollectFunctor_scalar_deleting_dtor
 
 // @f4 0x1401a10a0
 namespace ns_InteractionUtils_InteractionData_scalar_deleting_dtor {
@@ -5065,7 +5049,6 @@ void BSTArray_CollectQualifyingIdlesHelperData_BSScrapArrayAllocator_Clear(int64
 }   // namespace ns_BSTArray_CollectQualifyingIdlesHelperData_BSScrapArrayAllocator_Clear
 
 // @f4 0x1401a19e0
-namespace ns_BSTArray_Clear_CollectQualifyingSubgraphsHelperData {
 void BSScrapArrayAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 
@@ -5096,7 +5079,6 @@ void BSTArray_Clear_CollectQualifyingSubgraphsHelperData(int64_t self,char abFre
   }
   return;
 }
-}   // namespace ns_BSTArray_Clear_CollectQualifyingSubgraphsHelperData
 
 // @f4 0x1401a1a70
 namespace ns_BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_Clear {
@@ -6091,7 +6073,6 @@ hknpSphereShape* hknpSphereShape::createInPlace(hkVector4f const& center, float 
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1401a2c90
-namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_end {
 int64_t * BSTArray_TESIdleForm_BSScrapArrayAllocator_end(int64_t argument1,int64_t *argument2)
 {
   if (*(uint32_t *)(argument1 + 0x18) == 0) {
@@ -6101,7 +6082,6 @@ int64_t * BSTArray_TESIdleForm_BSScrapArrayAllocator_end(int64_t argument1,int64
   *argument2 = *(int64_t *)(argument1 + 8) + (uint64_t)*(uint32_t *)(argument1 + 0x18) * 8;
   return argument2;
 }
-}   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_end
 
 // @f4 0x1401a2cc0
 namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_end {
@@ -6349,7 +6329,6 @@ LocalHkVector4Comparison LocalHkVector4::hkSimdFloat32_greater(const LocalHkVect
 }   // namespace ns_hkSimdFloat32_greater
 
 // @f4 0x1401a3100
-namespace ns_hknpConvexShape_init {
 uint32_t hknpConvexShape_init(uint64_t self, uint64_t numVertices, float radius, uint64_t sizeOfBaseClass)
 {
     *reinterpret_cast<uint16_t*>(self + 0x10) = (*reinterpret_cast<const uint16_t*>(self + 0x10) | 1);
@@ -6358,7 +6337,6 @@ uint32_t hknpConvexShape_init(uint64_t self, uint64_t numVertices, float radius,
     *reinterpret_cast<uint16_t*>(self + 0x32) = (((static_cast<uint16_t>(sizeOfBaseClass) + 15) & static_cast<uint16_t>(0xfff0)) - 0x30);
     return 0xfff0;
 }
-}   // namespace ns_hknpConvexShape_init
 
 // @f4 0x1401a3130
 namespace ns_hknpShape_init {
@@ -6592,11 +6570,9 @@ void LocalHkVector4::hkSimdFloat32_setSelect(const LocalHkVector4Comparison& com
 }   // namespace ns_hkSimdFloat32_setSelect
 
 // @f4 0x1401a3370
-namespace ns_hkMxSinglef_4_setVector {
 void hkMxSinglef_4_setVector(__m128* dst, const __m128* src) {
     *dst = *src;
 }
-}   // namespace ns_hkMxSinglef_4_setVector
 
 // @f4 0x1429aea40
 namespace ns_init_CutNavmeshWhenLandedKeywordDO_SC {
@@ -6639,7 +6615,6 @@ void init_DEG_1_BGSInteractionUtils()
 }   // namespace ns_init_DEG_1_BGSInteractionUtils
 
 // @f4 0x1429aeac0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSInteractionUtils {
 extern unsigned char EmptyIdentifierSC_BGSInteractionUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6647,7 +6622,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSInteractionUtils()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSInteractionUtils, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSInteractionUtils
 
 // @f4 0x1429aead0
 namespace ns_init_FurnitureAllowEnterThroughGeometryDO_SC {
@@ -6692,7 +6666,6 @@ void init_GunnerSeatKeywordDO_SC()
 }   // namespace ns_init_GunnerSeatKeywordDO_SC
 
 // @f4 0x1429aeb90
-namespace ns_init_PassengerMountKeywordDO_SC {
 extern unsigned char PassengerMountKeywordDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -6703,7 +6676,6 @@ void init_PassengerMountKeywordDO_SC()
     BGSDefaultObject_ctor(PassengerMountKeywordDO_SC, "PassengerMountKeyword_DO", 4, "Keyword used to flag things that can have passengers");
     atexit_atonexit(atexit_PassengerMountKeywordDO_SC);
 }
-}   // namespace ns_init_PassengerMountKeywordDO_SC
 
 // @f4 0x1429aebd0
 namespace ns_init_PassengerSeatKeywordDO_SC {
@@ -6753,7 +6725,6 @@ void init_VehicleLinkedRefKeywordDO_SC()
 }   // namespace ns_init_VehicleLinkedRefKeywordDO_SC
 
 // @f4 0x1429aec90
-namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSInteractionUtils {
 extern float fHk2BSScaleSC_BGSInteractionUtils;
 extern float fBS2HkScaleSC_BGSInteractionUtils;
 
@@ -6762,7 +6733,6 @@ void init_bhkConvert_fBS2HkScaleSC_BGSInteractionUtils()
 {
     fBS2HkScaleSC_BGSInteractionUtils = 1.0f / fHk2BSScaleSC_BGSInteractionUtils;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSInteractionUtils
 
 // @f4 0x1429aed90
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSInteractionUtils {
@@ -6798,7 +6768,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSInteractionUtils()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSInteractionUtils
 
 // @f4 0x1429aedf0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSInteractionUtils {
 extern "C" float fBS2HkScaleSC_BGSInteractionUtils;
 extern "C" float vBS2HkScaleSC_BGSInteractionUtils;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSInteractionUtils;
@@ -6812,7 +6781,6 @@ void init_bhkConvert_vBS2HkScaleSC_BGSInteractionUtils()
     vBS2HkScaleSC_m128_f32_1_BGSInteractionUtils = v;
     vBS2HkScaleSC_m128_f32_2_BGSInteractionUtils = v;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSInteractionUtils
 
 // @f4 0x1429aee20
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSInteractionUtils {
@@ -6885,14 +6853,12 @@ void atexit_FurnitureAllowEnterThroughGeometryDO_SC() { BGSDefaultObject_dtor(&F
 }   // namespace ns_atexit_FurnitureAllowEnterThroughGeometryDO_SC
 
 // @f4 0x142b59440
-namespace ns_atexit_FurnitureAllowExitThroughGeometryDO_SC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char FurnitureAllowExitThroughGeometryDO_SC;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_FurnitureAllowExitThroughGeometryDO_SC() { BGSDefaultObject_dtor(&FurnitureAllowExitThroughGeometryDO_SC); }
-}   // namespace ns_atexit_FurnitureAllowExitThroughGeometryDO_SC
 
 // @f4 0x142b59450
 namespace ns_atexit_GunnerSeatKeywordDO_SC {
@@ -6925,14 +6891,12 @@ void atexit_PassengerSeatKeywordDO_SC() { BGSDefaultObject_dtor(&PassengerSeatKe
 }   // namespace ns_atexit_PassengerSeatKeywordDO_SC
 
 // @f4 0x142b59480
-namespace ns_atexit_StayInFurnitureOnDeathKeywordDO_SC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char StayInFurnitureOnDeathKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_StayInFurnitureOnDeathKeywordDO_SC() { BGSDefaultObject_dtor(&StayInFurnitureOnDeathKeywordDO_SC); }
-}   // namespace ns_atexit_StayInFurnitureOnDeathKeywordDO_SC
 
 // @f4 0x142b59490
 namespace ns_atexit_VehicleLinkedRefKeywordDO_SC {

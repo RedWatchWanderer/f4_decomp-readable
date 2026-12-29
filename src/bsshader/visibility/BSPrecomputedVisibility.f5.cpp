@@ -45,7 +45,6 @@ void RegisterINISetting() {
 }   // namespace ns_init_BSPrecomputedVisibility_fPreVisCameraBufferNear
 
 // @f4 0x142b49ad0
-namespace ns_init_BSPrecomputedVisibility_fPreVisCameraZShift {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -63,4 +62,3 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_BSPrecomputedVisibility_fPreVisCameraZShift);
 }
-}   // namespace ns_init_BSPrecomputedVisibility_fPreVisCameraZShift

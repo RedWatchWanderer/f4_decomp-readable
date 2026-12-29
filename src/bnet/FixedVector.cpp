@@ -69,20 +69,16 @@ Array* bnet_impl_FixedVector_operator_assign_StringCountryPair(Array* destinatio
 }   // namespace ns_bnet_impl_FixedVector_operator_assign_StringCountryPair
 
 // @f4 0x1425aba80
-namespace ns_bnet_impl_FixedVector_ClearStaticBuffer_StringCountryPair {
 // Does nothing (an empty override or callback).
 void bnet_impl_FixedVector_ClearStaticBuffer_StringCountryPair()
 {
 }
-}   // namespace ns_bnet_impl_FixedVector_ClearStaticBuffer_StringCountryPair
 
 // @f4 0x1425aba90
-namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_StringCountryPair {
 // Does nothing (an empty override or callback).
 void bnet_impl_FixedVector_CopyStaticToDynamic_StringCountryPair()
 {
 }
-}   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_StringCountryPair
 
 // @f4 0x1425ac860
 namespace ns_bnet_impl_FixedVector_StaticBuffer_StringCountryPair_237_0 {
@@ -151,12 +147,10 @@ void* bnet_impl_FixedVector_begin_StringCountryPair_237_0_2(C* self)
 }   // namespace ns_bnet_impl_FixedVector_begin_StringCountryPair_237_0_2
 
 // @f4 0x1425ac8c0
-namespace ns_bnet_impl_FixedVector_capacity_StringCountryPair {
 int bnet_impl_FixedVector_capacity_StringCountryPair()
 {
     return 237;
 }
-}   // namespace ns_bnet_impl_FixedVector_capacity_StringCountryPair
 
 // @f4 0x1425ac8e0
 namespace ns_bnet_impl_FixedVector_clear_StringCountryPair {
@@ -238,12 +232,10 @@ extern "C" void bnet_impl_FixedVector_push_back_StringCountryPair(Cls* self, con
 }   // namespace ns_bnet_impl_FixedVector_push_back_StringCountryPair
 
 // @f4 0x1425ac9d0
-namespace ns_bnet_impl_FixedVector_size_StringCountryPair {
 __int64 bnet_impl_FixedVector_size_StringCountryPair(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_bnet_impl_FixedVector_size_StringCountryPair
 
 // @f4 0x1425e9390
 namespace ns_bnet_impl_FixedVector_dtor_OneToManyObserver {
@@ -354,40 +346,31 @@ void Holder::ReserveAndCopy(size_t cap) {
 }   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_ConfigurationEntry_40
 
 // @f4 0x1425ea560
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_OneToManyObserver_ConfigurationEntry_10 {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_OneToManyObserver_ConfigurationEntry_10(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_OneToManyObserver_ConfigurationEntry_10
 
 // @f4 0x1425ea570
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_OneToManyObserver_ConfigurationEntry_10_2 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_OneToManyObserver_ConfigurationEntry_10_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_OneToManyObserver_ConfigurationEntry_10_2
 
 // @f4 0x1425ea580
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ConfigurationEntry_40 {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_ConfigurationEntry_40(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ConfigurationEntry_40
 
 // @f4 0x1425ea590
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ConfigurationEntry_40_2 {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_ConfigurationEntry_40_2(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ConfigurationEntry_40_2
 
 // @f4 0x1425eb5c0
-namespace ns_bnet_impl_FixedVector_push_back_ConfigurationEntry_40 {
 extern void bnet_impl_FixedVector_CopyStaticToDynamic_ConfigurationEntry_40(void* self, uint64_t newCap);
 extern void std_vector_push_back_bnet_ConfigurationEntry_2(void* self, const uint64_t* val);
 
@@ -415,7 +398,6 @@ void bnet_impl_FixedVector_push_back_ConfigurationEntry_40(void* self, const uin
     *reinterpret_cast<int64_t*>(base + 0x18) =
         *reinterpret_cast<uint64_t**>(base + 8) - *reinterpret_cast<uint64_t**>(base);
 }
-}   // namespace ns_bnet_impl_FixedVector_push_back_ConfigurationEntry_40
 
 // @f4 0x1425ec180
 namespace ns_bnet_impl_FixedVector_ctor_UniquePtr {
@@ -635,31 +617,25 @@ void bnet_impl_FixedVector_CopyStaticToDynamic_UniquePtr(CallbackQueue* queue, u
 }   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_UniquePtr
 
 // @f4 0x1425eccc0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_UniquePtr_Job_10 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_UniquePtr_Job_10(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_UniquePtr_Job_10
 
 // @f4 0x1425eccd0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_UniquePtr_Job_10_2 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_UniquePtr_Job_10_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_UniquePtr_Job_10_2
 
 // @f4 0x1425ecd10
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_UniquePtr {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_UniquePtr()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_UniquePtr
 
 // @f4 0x1425ecd20
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_UniquePtr {
@@ -678,12 +654,10 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_UniquePtr()
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_UniquePtr
 
 // @f4 0x1425ecd30
-namespace ns_bnet_impl_FixedVector_MoveDynamicBuffer_UniquePtr {
 void* bnet_impl_FixedVector_MoveDynamicBuffer_UniquePtr(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_MoveDynamicBuffer_UniquePtr
 
 // @f4 0x1425ed090
 namespace ns_bnet_impl_FixedVector_clear_UniquePtr {
@@ -1355,7 +1329,6 @@ extern "C" void bnet_impl_FixedVector_int_4_1_bnet_impl_StdAllocator_int_push_ba
 }   // namespace ns_bnet_impl_FixedVector_int_4_1_bnet_impl_StdAllocator_int_push_back
 
 // @f4 0x1425f7f80
-namespace ns_bnet_impl_FixedVector_push_back_OneToManyObserver {
 extern void bnet_impl_FixedVector_CopyStaticToDynamic_OneToManyObserver(void* self, uint64_t newCap);
 extern void std_vector_push_back_bnet_OneToManyObserver_ConfigurationEntry_2(void* self, const uint64_t* val);
 
@@ -1383,7 +1356,6 @@ void bnet_impl_FixedVector_push_back_OneToManyObserver(void* self, const uint64_
     *reinterpret_cast<int64_t*>(base + 0x18) =
         *reinterpret_cast<uint64_t**>(base + 8) - *reinterpret_cast<uint64_t**>(base);
 }
-}   // namespace ns_bnet_impl_FixedVector_push_back_OneToManyObserver
 
 // @f4 0x1425f8000
 namespace ns_bnet_impl_FixedVector_push_back_BNetErrorResult {
@@ -1477,7 +1449,6 @@ void KeyedStringSmallVector::bnet_impl_FixedVector_push_back_BNetErrorResult(con
 }   // namespace ns_bnet_impl_FixedVector_push_back_BNetErrorResult
 
 // @f4 0x1425f80e0
-namespace ns_bnet_impl_FixedVector_push_back_uint64 {
 extern void bnet_impl_FixedVector_CopyStaticToDynamic_4_1(void* self, uint64_t newCap);
 extern void std_vector_push_back_uint64_bnet_2(void* self, const uint64_t* val);
 
@@ -1505,7 +1476,6 @@ void bnet_impl_FixedVector_push_back_uint64(void* self, const uint64_t* val)
     *reinterpret_cast<int64_t*>(base + 0x18) =
         *reinterpret_cast<uint64_t**>(base + 8) - *reinterpret_cast<uint64_t**>(base);
 }
-}   // namespace ns_bnet_impl_FixedVector_push_back_uint64
 
 // @f4 0x1425f85d0
 namespace ns_bnet_impl_FixedVector_int_4_1_bnet_impl_StdAllocator_int_reserve {
@@ -1728,20 +1698,16 @@ void bnet_impl_FixedVector_dtor_NetString(VectorState* self)
 }   // namespace ns_bnet_impl_FixedVector_dtor_NetString
 
 // @f4 0x14260d770
-namespace ns_bnet_impl_FixedVector_ClearStaticBuffer_wchar_t {
 // Does nothing (an empty override or callback).
 void bnet_impl_FixedVector_ClearStaticBuffer_wchar_t()
 {
 }
-}   // namespace ns_bnet_impl_FixedVector_ClearStaticBuffer_wchar_t
 
 // @f4 0x14260d780
-namespace ns_bnet_impl_FixedVector_ClearStaticBuffer_JsonBuilder {
 // Does nothing (an empty override or callback).
 void bnet_impl_FixedVector_ClearStaticBuffer_JsonBuilder()
 {
 }
-}   // namespace ns_bnet_impl_FixedVector_ClearStaticBuffer_JsonBuilder
 
 // @f4 0x14260d790
 namespace ns_bnet_impl_FixedVector_ClearStaticBuffer_HttpHeader {
@@ -1918,64 +1884,50 @@ extern "C" void bnet_impl_FixedVector_CopyStaticToDynamic_HttpHeader(Pool* self,
 }   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_NetString
 
 // @f4 0x14260e910
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_wchar_t_3 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_wchar_t_3(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_wchar_t_3
 
 // @f4 0x14260e920
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_wchar_t_3_2 {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_wchar_t_3_2(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_wchar_t_3_2
 
 // @f4 0x14260e930
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_JsonBuilder {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_JsonBuilder(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_JsonBuilder
 
 // @f4 0x14260e940
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_HttpHeader_NetString_48 {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_HttpHeader_NetString_48(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_HttpHeader_NetString_48
 
 // @f4 0x14260e950
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_HttpHeader_NetString_48_2 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_HttpHeader_NetString_48_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_HttpHeader_NetString_48_2
 
 // @f4 0x14260eaa0
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_wchar_t {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_wchar_t()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_wchar_t
 
 // @f4 0x14260eab0
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_NetString {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_NetString()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_NetString
 
 // @f4 0x14260eb50
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_wchar_t {
@@ -2010,20 +1962,16 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_NetString()
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_NetString
 
 // @f4 0x14260f3c0
-namespace ns_bnet_impl_FixedVector_StaticBuffer_wchar_t {
 uintptr_t bnet_impl_FixedVector_StaticBuffer_wchar_t(uintptr_t rcx, uintptr_t rdx)
 {
     return rcx + (rdx + 4) * 8;
 }
-}   // namespace ns_bnet_impl_FixedVector_StaticBuffer_wchar_t
 
 // @f4 0x14260f3d0
-namespace ns_bnet_impl_FixedVector_StaticBuffer_JsonBuilder {
 uintptr_t bnet_impl_FixedVector_StaticBuffer_JsonBuilder(uintptr_t rcx, uintptr_t rdx)
 {
     return rcx + (rdx + 4) * 8;
 }
-}   // namespace ns_bnet_impl_FixedVector_StaticBuffer_JsonBuilder
 
 // @f4 0x14260f3e0
 namespace ns_bnet_impl_FixedVector_StaticBuffer_NetString {
@@ -2078,7 +2026,6 @@ void Container::bnet_impl_FixedVector_clear_HttpHeader()
 }   // namespace ns_bnet_impl_FixedVector_clear_HttpHeader
 
 // @f4 0x142610450
-namespace ns_bnet_impl_FixedVector_push_back_wchar_t_3_1 {
 extern void bnet_impl_FixedVector_CopyStaticToDynamic_wchar_t(void* self, uint64_t newCap);
 extern void std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_push_back_2(void* self, const uint64_t* val);
 
@@ -2106,7 +2053,6 @@ void bnet_impl_FixedVector_push_back_wchar_t_3_1(void* self, const uint64_t* val
     *reinterpret_cast<int64_t*>(base + 0x18) =
         *reinterpret_cast<uint64_t**>(base + 8) - *reinterpret_cast<uint64_t**>(base);
 }
-}   // namespace ns_bnet_impl_FixedVector_push_back_wchar_t_3_1
 
 // @f4 0x1426104d0
 namespace ns_bnet_impl_FixedVector_push_back_NetString {
@@ -2378,54 +2324,42 @@ void DynArray::MigrateToDynamic(size_t newCap) {
 }   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_uchar_1049600
 
 // @f4 0x14261d560
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_uchar_1049600 {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_uchar_1049600(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_uchar_1049600
 
 // @f4 0x14261d570
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_uchar_1049600_2 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_uchar_1049600_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_uchar_1049600_2
 
 // @f4 0x14261d580
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_uchar_32 {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_uchar_32(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_uchar_32
 
 // @f4 0x14261d590
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_uchar_32_2 {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_uchar_32_2(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_uchar_32_2
 
 // @f4 0x14261d5a0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_CdpChunk_5 {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_CdpChunk_5(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_CdpChunk_5
 
 // @f4 0x14261d670
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_uchar_1049600 {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_uchar_1049600()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_uchar_1049600
 
 // @f4 0x14261d680
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_uchar_1049600 {
@@ -3359,78 +3293,60 @@ extern "C" void bnet_impl_FixedVector_ClearStaticBuffer_UgcReleaseNote(bnet_impl
 }   // namespace ns_bnet_impl_FixedVector_ClearStaticBuffer_UgcReleaseNote
 
 // @f4 0x142623a20
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_VCCS_AssociatedMedia {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_VCCS_AssociatedMedia(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_VCCS_AssociatedMedia
 
 // @f4 0x142623a30
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_VCCS_AssociatedMedia_2 {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_VCCS_AssociatedMedia_2(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_VCCS_AssociatedMedia_2
 
 // @f4 0x142623a40
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_MediaImage {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_MediaImage(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_MediaImage
 
 // @f4 0x142623a50
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_MediaImageFile {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_MediaImageFile(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_MediaImageFile
 
 // @f4 0x142623a60
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_MediaLink_10 {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_MediaLink_10(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_MediaLink_10
 
 // @f4 0x142623a70
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_MediaLink_10_2 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_MediaLink_10_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_MediaLink_10_2
 
 // @f4 0x142623a80
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_Price {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_Price(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_Price
 
 // @f4 0x142623a90
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_UgcContent {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_UgcContent(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_UgcContent
 
 // @f4 0x142623aa0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_UgcReleaseNote {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_UgcReleaseNote(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_UgcReleaseNote
 
 // @f4 0x142623ad0
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_AssociatedMedia {
@@ -3579,7 +3495,6 @@ void bnet_impl_FixedVector_clear_MediaImage(LocalQ* q)
 }   // namespace ns_bnet_impl_FixedVector_clear_MediaImage
 
 // @f4 0x142624350
-namespace ns_bnet_impl_FixedVector_clear_MediaImageFile {
 void bnet_impl_FixedVector_ClearStaticBuffer_MediaImageFile();
 void std_vector_clear_MediaImageFile(void* a1);
 
@@ -3598,7 +3513,6 @@ void bnet_impl_FixedVector_clear_MediaImageFile(void* a1)
         *(void**)((char*)ptr2 + 0x18) = nullptr;
     }
 }
-}   // namespace ns_bnet_impl_FixedVector_clear_MediaImageFile
 
 // @f4 0x142624390
 namespace ns_bnet_impl_FixedVector_clear_MediaLink {
@@ -3941,55 +3855,43 @@ void bnet_impl_FixedVector_CopyStaticToDynamic_Count(EntryCollection* collection
 }   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_Count
 
 // @f4 0x1426266e0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_64 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_64(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_64
 
 // @f4 0x1426266f0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_64_2 {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_64_2(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_64_2
 
 // @f4 0x142626700
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_Count_FixedString_64 {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_Count_FixedString_64(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_Count_FixedString_64
 
 // @f4 0x142626710
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_Count_FixedString_64_2 {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_Count_FixedString_64_2(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_Count_FixedString_64_2
 
 // @f4 0x142626740
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_ElementNode_64 {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_ElementNode_64()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_ElementNode_64
 
 // @f4 0x142626750
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_Count {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_Count()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_Count
 
 // @f4 0x142626770
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_64 {
@@ -4024,20 +3926,16 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_Count()
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_Count
 
 // @f4 0x1426269a0
-namespace ns_bnet_impl_FixedVector_StaticBuffer_ElementNode_64_1 {
 uintptr_t bnet_impl_FixedVector_StaticBuffer_ElementNode_64_1(uintptr_t rcx, uintptr_t rdx)
 {
     return rcx + (rdx + 4) * 8;
 }
-}   // namespace ns_bnet_impl_FixedVector_StaticBuffer_ElementNode_64_1
 
 // @f4 0x1426269b0
-namespace ns_bnet_impl_FixedVector_StaticBuffer_ElementNode_64_1_2 {
 uintptr_t bnet_impl_FixedVector_StaticBuffer_ElementNode_64_1_2(uintptr_t rcx, uintptr_t rdx)
 {
     return rcx + (rdx + 4) * 8;
 }
-}   // namespace ns_bnet_impl_FixedVector_StaticBuffer_ElementNode_64_1_2
 
 // @f4 0x1426269c0
 namespace ns_bnet_impl_FixedVector_StaticBuffer_Count {
@@ -4090,7 +3988,6 @@ void bnet_impl_FixedVector_clear_Count(BufferWriter* writer)
 }   // namespace ns_bnet_impl_FixedVector_clear_Count
 
 // @f4 0x142627380
-namespace ns_bnet_impl_FixedVector_push_back_ElementNode_64 {
 extern void bnet_impl_FixedVector_CopyStaticToDynamic_ElementNode_64(void* self, uint64_t newCap);
 extern void std_vector_push_back_ElementNode(void* self, const uint64_t* val);
 
@@ -4118,7 +4015,6 @@ void bnet_impl_FixedVector_push_back_ElementNode_64(void* self, const uint64_t* 
     *reinterpret_cast<int64_t*>(base + 0x18) =
         *reinterpret_cast<uint64_t**>(base + 8) - *reinterpret_cast<uint64_t**>(base);
 }
-}   // namespace ns_bnet_impl_FixedVector_push_back_ElementNode_64
 
 // @f4 0x142627400
 namespace ns_bnet_impl_FixedVector_push_back_Count {
@@ -4370,30 +4266,24 @@ void Holder::bnet_impl_FixedVector_CopyStaticToDynamic_JsonSubString_40(uint64_t
 }   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_JsonSubString_40
 
 // @f4 0x142630320
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_JsonSubString_40 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_JsonSubString_40(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_JsonSubString_40
 
 // @f4 0x142630330
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_JsonSubString_40_2 {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_JsonSubString_40_2(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_JsonSubString_40_2
 
 // @f4 0x142630370
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_JsonSubString_40 {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_JsonSubString_40()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_JsonSubString_40
 
 // @f4 0x142630390
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_JsonSubString_40 {
@@ -4781,39 +4671,31 @@ void DynArray::MigrateToDynamic(size_t newCap) {
 }   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_JsonSubString_16
 
 // @f4 0x142632670
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_JsonSubString_16 {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_JsonSubString_16(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_JsonSubString_16
 
 // @f4 0x142632680
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_JsonSubString_16_2 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_JsonSubString_16_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_JsonSubString_16_2
 
 // @f4 0x1426326b0
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_FixedString_32 {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_FixedString_32()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_FixedString_32
 
 // @f4 0x1426326c0
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_JsonSubString_16 {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_JsonSubString_16()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_JsonSubString_16
 
 // @f4 0x1426326e0
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_JsonSubString_16 {
@@ -5120,29 +5002,23 @@ void DynArray::MigrateToDynamic(size_t newCap) {
 }   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_JsonSubString_8
 
 // @f4 0x1426343d0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_JsonSubString_8 {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_JsonSubString_8(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_JsonSubString_8
 
 // @f4 0x1426343e0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_JsonSubString_8_2 {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_JsonSubString_8_2(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_JsonSubString_8_2
 
 // @f4 0x142634410
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_JsonSubString_8 {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_JsonSubString_8()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_JsonSubString_8
 
 // @f4 0x142634430
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_JsonSubString_8 {
@@ -5524,30 +5400,24 @@ void DynArray::MigrateToDynamic(size_t newCap) {
 }   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_FixedString_128_8
 
 // @f4 0x142636320
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_FixedString_128_char {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_FixedString_128_char(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_FixedString_128_char
 
 // @f4 0x142636330
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_FixedString_128_char_2 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_FixedString_128_char_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_FixedString_128_char_2
 
 // @f4 0x142636360
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_128_8 {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_128_8()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_128_8
 
 // @f4 0x142636380
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_FixedString_128_8 {
@@ -5566,16 +5436,13 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_FixedString_128_8()
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_FixedString_128_8
 
 // @f4 0x142636590
-namespace ns_bnet_impl_FixedVector_StaticBuffer_FixedString_128 {
 // Address of entry a_index in a run of 160-byte entries that starts 0x20 bytes into the owner.
 void* bnet_impl_FixedVector_StaticBuffer_FixedString_128(void* a_owner, unsigned __int64 a_index)
 {
 	return static_cast<char*>(a_owner) + 0x20 + a_index * 160;
 }
-}   // namespace ns_bnet_impl_FixedVector_StaticBuffer_FixedString_128
 
 // @f4 0x142636900
-namespace ns_bnet_impl_FixedVector_clear_128_8 {
 void bnet_impl_FixedVector_ClearStaticBuffer_128_8();
 void std_vector_clear_FixedString_128(void* a1);
 
@@ -5594,7 +5461,6 @@ void bnet_impl_FixedVector_clear_128_8(void* a1)
         *(void**)((char*)ptr2 + 0x18) = nullptr;
     }
 }
-}   // namespace ns_bnet_impl_FixedVector_clear_128_8
 
 // @f4 0x142636c60
 namespace ns_bnet_impl_FixedVector_resize_128_8 {
@@ -5768,21 +5634,17 @@ extern "C" void bnet_impl_FixedVector_ClearStaticBuffer_UgcAuthor(Cls* self)
 }   // namespace ns_bnet_impl_FixedVector_ClearStaticBuffer_UgcAuthor
 
 // @f4 0x142637cd0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_UgcAuthor_20 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_UgcAuthor_20(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_UgcAuthor_20
 
 // @f4 0x142637ce0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_UgcAuthor_20_2 {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_UgcAuthor_20_2(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_UgcAuthor_20_2
 
 // @f4 0x142637d20
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_UgcAuthor {
@@ -5801,16 +5663,13 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_UgcAuthor()
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_UgcAuthor
 
 // @f4 0x142637f30
-namespace ns_bnet_impl_FixedVector_StaticBuffer_UgcAuthor {
 // Address of entry a_index in a run of 72-byte entries that starts 0x20 bytes into the owner.
 void* bnet_impl_FixedVector_StaticBuffer_UgcAuthor(void* a_owner, unsigned __int64 a_index)
 {
 	return static_cast<char*>(a_owner) + 0x20 + a_index * 72;
 }
-}   // namespace ns_bnet_impl_FixedVector_StaticBuffer_UgcAuthor
 
 // @f4 0x142638030
-namespace ns_bnet_impl_FixedVector_clear_UgcAuthor {
 void bnet_impl_FixedVector_ClearStaticBuffer_UgcAuthor();
 void std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_clear(void* a1);
 
@@ -5829,7 +5688,6 @@ void bnet_impl_FixedVector_clear_UgcAuthor(void* a1)
         *(void**)((char*)ptr2 + 0x18) = nullptr;
     }
 }
-}   // namespace ns_bnet_impl_FixedVector_clear_UgcAuthor
 
 // @f4 0x142638850
 namespace ns_bnet_impl_FixedVector_dtor_UgcNotification {
@@ -6103,13 +5961,11 @@ void DynArray::MigrateToDynamic(size_t newCap) {
 }   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_FixedString_16
 
 // @f4 0x14263be80
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_FixedString_10 {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_FixedString_10()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_FixedString_10
 
 // @f4 0x14263c4d0
 namespace ns_bnet_impl_FixedVector_push_back_FixedString_16 {
@@ -6358,25 +6214,20 @@ void DynArray::MigrateToDynamic(size_t newCap) {
 }   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_NetworkLoop
 
 // @f4 0x142647060
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_NetworkLoop_Connection_20 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_NetworkLoop_Connection_20(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_NetworkLoop_Connection_20
 
 // @f4 0x142647070
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_NetworkLoop_Connection_20_2 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_NetworkLoop_Connection_20_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_NetworkLoop_Connection_20_2
 
 // @f4 0x142647730
-namespace ns_bnet_impl_FixedVector_clear_NetworkLoop {
 void bnet_impl_FixedVector_ClearStaticBuffer_NetworkLoop();
 void std_vector_clear_NetworkLoop(void* a1);
 
@@ -6395,7 +6246,6 @@ void bnet_impl_FixedVector_clear_NetworkLoop(void* a1)
         *(void**)((char*)ptr2 + 0x18) = nullptr;
     }
 }
-}   // namespace ns_bnet_impl_FixedVector_clear_NetworkLoop
 
 // @f4 0x142647920
 namespace ns_bnet_impl_FixedVector_push_back_NetworkLoop {
@@ -6924,58 +6774,46 @@ void bnet_impl_FixedVector_CopyStaticToDynamic_ExternalIdAccountInfo(RecordSet* 
 }   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_ExternalIdAccountInfo
 
 // @f4 0x1426664a0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_32 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_32(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_32
 
 // @f4 0x1426664b0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_32_2 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_32_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_32_2
 
 // @f4 0x1426664c0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ExternalIdAccountInfo_4 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_ExternalIdAccountInfo_4(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ExternalIdAccountInfo_4
 
 // @f4 0x1426664d0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ExternalIdAccountInfo_4_2 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_ExternalIdAccountInfo_4_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ExternalIdAccountInfo_4_2
 
 // @f4 0x142666500
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_ElementNode_32 {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_ElementNode_32()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_ElementNode_32
 
 // @f4 0x142666510
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_ExternalIdAccountInfo {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_ExternalIdAccountInfo()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_ExternalIdAccountInfo
 
 // @f4 0x142666540
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_32 {
@@ -7010,12 +6848,10 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_ExternalIdAccountInfo()
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_ExternalIdAccountInfo
 
 // @f4 0x142666780
-namespace ns_bnet_impl_FixedVector_StaticBuffer_ElementNode_32 {
 uintptr_t bnet_impl_FixedVector_StaticBuffer_ElementNode_32(uintptr_t rcx, uintptr_t rdx)
 {
     return rcx + (rdx + 4) * 8;
 }
-}   // namespace ns_bnet_impl_FixedVector_StaticBuffer_ElementNode_32
 
 // @f4 0x142666790
 namespace ns_bnet_impl_FixedVector_StaticBuffer_ExternalIdAccountInfo {
@@ -7053,7 +6889,6 @@ void bnet_impl_FixedVector_clear_ExternalIdAccountInfo(Vector* vector)
 }   // namespace ns_bnet_impl_FixedVector_clear_ExternalIdAccountInfo
 
 // @f4 0x142666f80
-namespace ns_bnet_impl_FixedVector_push_back_ElementNode_32 {
 extern void bnet_impl_FixedVector_CopyStaticToDynamic_ElementNode_32(void* self, uint64_t newCap);
 extern void std_vector_push_back_ElementNode(void* self, const uint64_t* val);
 
@@ -7081,7 +6916,6 @@ void bnet_impl_FixedVector_push_back_ElementNode_32(void* self, const uint64_t* 
     *reinterpret_cast<int64_t*>(base + 0x18) =
         *reinterpret_cast<uint64_t**>(base + 8) - *reinterpret_cast<uint64_t**>(base);
 }
-}   // namespace ns_bnet_impl_FixedVector_push_back_ElementNode_32
 
 // @f4 0x1426670e0
 namespace ns_bnet_impl_FixedVector_reserve_ElementNode_32 {
@@ -7504,40 +7338,32 @@ Container* Container::bnet_impl_FixedVector_operator_assign_Platform_8(const Con
 }   // namespace ns_bnet_impl_FixedVector_operator_assign_Platform_8
 
 // @f4 0x142671be0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_int_8 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_int_8(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_int_8
 
 // @f4 0x142671bf0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_int_8_2 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_int_8_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_int_8_2
 
 // @f4 0x142671c00
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_Platform_8 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_Platform_8(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_Platform_8
 
 // @f4 0x142671c10
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_Platform_8_2 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_Platform_8_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_Platform_8_2
 
 // @f4 0x142671c40
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_int_8 {
@@ -7689,16 +7515,13 @@ void Holder::ReserveAndCopy(size_t cap) {
 }   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_JsonBuilder
 
 // @f4 0x142675d40
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_JsonBuilder {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_JsonBuilder()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_JsonBuilder
 
 // @f4 0x1426767f0
-namespace ns_bnet_impl_FixedVector_push_back_JsonBuilder {
 extern void bnet_impl_FixedVector_CopyStaticToDynamic_JsonBuilder(void* self, uint64_t newCap);
 extern void std_vector_push_back_JsonBuilder(void* self, const uint64_t* val);
 
@@ -7726,7 +7549,6 @@ void bnet_impl_FixedVector_push_back_JsonBuilder(void* self, const uint64_t* val
     *reinterpret_cast<int64_t*>(base + 0x18) =
         *reinterpret_cast<uint64_t**>(base + 8) - *reinterpret_cast<uint64_t**>(base);
 }
-}   // namespace ns_bnet_impl_FixedVector_push_back_JsonBuilder
 
 // @f4 0x14267dc90
 namespace ns_bnet_impl_FixedVector_wchar_t_3_1_bnet_impl_StdAllocator_wchar_t_ctor {
@@ -7919,13 +7741,11 @@ void DynArray::MigrateToDynamic(size_t newCap) {
 }   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_HttpHeader_BasicSubString
 
 // @f4 0x142682e50
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_BasicSubString {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_BasicSubString()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_BasicSubString
 
 // @f4 0x142682e80
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_BasicSubString {
@@ -8274,12 +8094,10 @@ InlineRecordList::~InlineRecordList() {
 }   // namespace ns_bnet_impl_FixedVector_dtor_0_4
 
 // @f4 0x142689480
-namespace ns_bnet_impl_FixedVector_ClearStaticBuffer_char_4 {
 // Does nothing (an empty override or callback).
 void bnet_impl_FixedVector_ClearStaticBuffer_char_4()
 {
 }
-}   // namespace ns_bnet_impl_FixedVector_ClearStaticBuffer_char_4
 
 // @f4 0x142689490
 namespace ns_bnet_impl_FixedVector_ClearStaticBuffer_32_0 {
@@ -8368,7 +8186,6 @@ void Holder::ReserveAndCopy(size_t cap) {
 }   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_char_4
 
 // @f4 0x14268a170
-namespace ns_bnet_impl_FixedVector_clear_32_0 {
 void bnet_impl_FixedVector_ClearStaticBuffer_32_0();
 void std_vector_clear_32_0(void* a1);
 
@@ -8387,10 +8204,8 @@ void bnet_impl_FixedVector_clear_32_0(void* a1)
         *(void**)((char*)ptr2 + 0x18) = nullptr;
     }
 }
-}   // namespace ns_bnet_impl_FixedVector_clear_32_0
 
 // @f4 0x14268a4b0
-namespace ns_bnet_impl_FixedVector_char_4_1_bnet_impl_StdAllocator_char_push_back {
 extern void bnet_impl_FixedVector_CopyStaticToDynamic_char_4(void* self, uint64_t newCap);
 extern void std_vector_char_bnet_impl_StdAllocator_char_push_back(void* self, const uint64_t* val);
 
@@ -8418,7 +8233,6 @@ void bnet_impl_FixedVector_char_4_1_bnet_impl_StdAllocator_char_push_back(void* 
     *reinterpret_cast<int64_t*>(base + 0x18) =
         *reinterpret_cast<uint64_t**>(base + 8) - *reinterpret_cast<uint64_t**>(base);
 }
-}   // namespace ns_bnet_impl_FixedVector_char_4_1_bnet_impl_StdAllocator_char_push_back
 
 // @f4 0x14268bd60
 namespace ns_bnet_impl_FixedVector_dtor_Catalog {
@@ -8633,31 +8447,25 @@ void bnet_impl_FixedVector_ClearStaticBuffer_Fulfillment(Owner* owner)
 }   // namespace ns_bnet_impl_FixedVector_ClearStaticBuffer_Fulfillment
 
 // @f4 0x14268cac0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_VCCS_Catalog_LocalizationData {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_VCCS_Catalog_LocalizationData(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_VCCS_Catalog_LocalizationData
 
 // @f4 0x14268cad0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_VCCS_Catalog_LocalizationData_2 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_VCCS_Catalog_LocalizationData_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_VCCS_Catalog_LocalizationData_2
 
 // @f4 0x14268cae0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_VCCS_Fulfillment {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_VCCS_Fulfillment(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_VCCS_Fulfillment
 
 // @f4 0x14268cb30
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_Catalog {
@@ -9357,40 +9165,32 @@ void DynArray::MigrateToDynamic(size_t newCap) {
 }   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_CMS
 
 // @f4 0x142694210
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_5 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_5(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_5
 
 // @f4 0x142694220
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_5_2 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_5_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_5_2
 
 // @f4 0x142694240
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_ElementNode_5 {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_ElementNode_5()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_ElementNode_5
 
 // @f4 0x142694250
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_CMS {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_CMS()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_CMS
 
 // @f4 0x142694270
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_5 {
@@ -9409,23 +9209,18 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_5()
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_5
 
 // @f4 0x142694480
-namespace ns_bnet_impl_FixedVector_StaticBuffer_ElementNode_5_1 {
 uintptr_t bnet_impl_FixedVector_StaticBuffer_ElementNode_5_1(uintptr_t rcx, uintptr_t rdx)
 {
     return rcx + (rdx + 4) * 8;
 }
-}   // namespace ns_bnet_impl_FixedVector_StaticBuffer_ElementNode_5_1
 
 // @f4 0x142694490
-namespace ns_bnet_impl_FixedVector_StaticBuffer_ElementNode_5_1_2 {
 uintptr_t bnet_impl_FixedVector_StaticBuffer_ElementNode_5_1_2(uintptr_t rcx, uintptr_t rdx)
 {
     return rcx + (rdx + 4) * 8;
 }
-}   // namespace ns_bnet_impl_FixedVector_StaticBuffer_ElementNode_5_1_2
 
 // @f4 0x142694810
-namespace ns_bnet_impl_FixedVector_back_CMS {
 // src: REASONED returns the last slot address using external storage or the buffer embedded in the object.
 uintptr_t LastSlotAddressStride448(const uintptr_t* fields) {
     const uintptr_t offset = fields[3] * 0x448;
@@ -9435,7 +9230,6 @@ uintptr_t LastSlotAddressStride448(const uintptr_t* fields) {
     }
     return offset - 0x428 + reinterpret_cast<uintptr_t>(fields);
 }
-}   // namespace ns_bnet_impl_FixedVector_back_CMS
 
 // @f4 0x142694850
 namespace ns_bnet_impl_FixedVector_capacity_ElementNode_5 {
@@ -9633,7 +9427,6 @@ Elem* bnet_impl_FixedVector_emplace_back_CMS(DynArray* self)
 }   // namespace ns_bnet_impl_FixedVector_emplace_back_CMS
 
 // @f4 0x142694c40
-namespace ns_bnet_impl_FixedVector_push_back_ElementNode_5 {
 extern void bnet_impl_FixedVector_CopyStaticToDynamic_ElementNode_5(void* self, uint64_t newCap);
 extern void std_vector_push_back_ElementNode(void* self, const uint64_t* val);
 
@@ -9661,7 +9454,6 @@ void bnet_impl_FixedVector_push_back_ElementNode_5(void* self, const uint64_t* v
     *reinterpret_cast<int64_t*>(base + 0x18) =
         *reinterpret_cast<uint64_t**>(base + 8) - *reinterpret_cast<uint64_t**>(base);
 }
-}   // namespace ns_bnet_impl_FixedVector_push_back_ElementNode_5
 
 // @f4 0x142694db0
 namespace ns_bnet_impl_FixedVector_reserve_ElementNode_5 {
@@ -9887,22 +9679,18 @@ void ElementList::bnet_impl_FixedVector_CopyStaticToDynamic_Status(size_t capaci
 }   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_Status
 
 // @f4 0x1426965a0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_Status {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_Status(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_Status
 
 // @f4 0x1426965c0
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_Status {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_Status()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_Status
 
 // @f4 0x142696850
 namespace ns_bnet_impl_FixedVector_StaticBuffer_Status {
@@ -10230,49 +10018,39 @@ extern "C" void bnet_impl_FixedVector_CopyStaticToDynamic_CdpChunk(Pool* self, s
 }   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_CdpChunk
 
 // @f4 0x14269bb90
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode
 
 // @f4 0x14269bba0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_2 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_2
 
 // @f4 0x14269bbb0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_CdpChunk_5_2 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_CdpChunk_5_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_CdpChunk_5_2
 
 // @f4 0x14269bbd0
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_ElementNode {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_ElementNode()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_ElementNode
 
 // @f4 0x14269bbe0
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_CdpChunk {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_CdpChunk()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_CdpChunk
 
 // @f4 0x14269bc00
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode {
@@ -10291,12 +10069,10 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode()
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode
 
 // @f4 0x14269be10
-namespace ns_bnet_impl_FixedVector_StaticBuffer_ElementNode_1 {
 uintptr_t bnet_impl_FixedVector_StaticBuffer_ElementNode_1(uintptr_t rcx, uintptr_t rdx)
 {
     return rcx + (rdx + 4) * 8;
 }
-}   // namespace ns_bnet_impl_FixedVector_StaticBuffer_ElementNode_1
 
 // @f4 0x14269be20
 namespace ns_bnet_impl_FixedVector_StaticBuffer_CdpChunk {
@@ -10316,7 +10092,6 @@ Entry* bnet_impl_FixedVector_StaticBuffer_CdpChunk(Object* object, size_t index)
 }   // namespace ns_bnet_impl_FixedVector_StaticBuffer_CdpChunk
 
 // @f4 0x14269c310
-namespace ns_bnet_impl_FixedVector_clear_CdpChunk {
 void bnet_impl_FixedVector_ClearStaticBuffer_CdpChunk();
 void std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_clear(void* a1);
 
@@ -10335,10 +10110,8 @@ void bnet_impl_FixedVector_clear_CdpChunk(void* a1)
         *(void**)((char*)ptr2 + 0x18) = nullptr;
     }
 }
-}   // namespace ns_bnet_impl_FixedVector_clear_CdpChunk
 
 // @f4 0x14269c5a0
-namespace ns_bnet_impl_FixedVector_push_back_ElementNode_1 {
 extern void bnet_impl_FixedVector_CopyStaticToDynamic_ElementNode_1(void* self, uint64_t newCap);
 extern void std_vector_push_back_ElementNode(void* self, const uint64_t* val);
 
@@ -10366,7 +10139,6 @@ void bnet_impl_FixedVector_push_back_ElementNode_1(void* self, const uint64_t* v
     *reinterpret_cast<int64_t*>(base + 0x18) =
         *reinterpret_cast<uint64_t**>(base + 8) - *reinterpret_cast<uint64_t**>(base);
 }
-}   // namespace ns_bnet_impl_FixedVector_push_back_ElementNode_1
 
 // @f4 0x14269c710
 namespace ns_bnet_impl_FixedVector_reserve_ElementNode {
@@ -10677,40 +10449,32 @@ void Holder::ReserveAndCopy(size_t cap) {
 }   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_int_32
 
 // @f4 0x14269de20
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_int_32 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_int_32(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_int_32
 
 // @f4 0x14269de30
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_int_32_2 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_int_32_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_int_32_2
 
 // @f4 0x14269de50
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_uchar_32 {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_uchar_32()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_uchar_32
 
 // @f4 0x14269de60
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_int {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_int()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_int
 
 // @f4 0x14269de80
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_int_32 {

@@ -74,7 +74,6 @@ bool Scaleform::HashSetBase<Key, HashF, AltHashF, Alloc, EntryT>::IsEmpty() cons
 }   // namespace ns_Scaleform_HashSetBase_IsEmpty_MultinameHash
 
 // @f4 0x1420b35e0
-namespace ns_Scaleform_HashSetBase_IsEmpty_Ptr {
 bool Scaleform_HashSetBase_IsEmpty(int64_t *self)
 {
 
@@ -84,7 +83,6 @@ bool Scaleform_HashSetBase_IsEmpty(int64_t *self)
   }
   return 0;
 }
-}   // namespace ns_Scaleform_HashSetBase_IsEmpty_Ptr
 
 // @f4 0x1420b3600
 namespace ns_Scaleform_HashsetCachedEntry_IsEmpty_ParagraphFormat {
@@ -391,7 +389,6 @@ bool Scaleform_HashsetNodeEntry_IsEmpty_Value(Object* apArg1)
 }   // namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_Value
 
 // @f4 0x1420b3730
-namespace ns_Scaleform_GFx_AS3_MultinameHash_IsEmpty {
 bool Scaleform_GFx_AS3_MultinameHash_IsEmpty(int64_t *self)
 {
 
@@ -401,7 +398,6 @@ bool Scaleform_GFx_AS3_MultinameHash_IsEmpty(int64_t *self)
   }
   return 0;
 }
-}   // namespace ns_Scaleform_GFx_AS3_MultinameHash_IsEmpty
 
 // @f4 0x1420b3750
 namespace ns_Scaleform_Render_Rect_float_IsEmpty {
@@ -445,21 +441,17 @@ bool Scaleform_GFx_ASConstString_IsEmpty(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_ASConstString_IsEmpty
 
 // @f4 0x1420b3780
-namespace ns_Scaleform_Render_ShapeDataInterface_IsEmpty {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_ShapeDataInterface_IsEmpty()
 {
     return false;
 }
-}   // namespace ns_Scaleform_Render_ShapeDataInterface_IsEmpty
 
 // @f4 0x1420b3790
-namespace ns_Scaleform_String_IsEmpty {
 bool Scaleform_String_IsEmpty(uint64_t *self)
 {
   return (*(uint64_t *)(*self & 0xfffffffffffffffc) & 0x7fffffffffffffff) == 0;
 }
-}   // namespace ns_Scaleform_String_IsEmpty
 
 // @f4 0x1420b37b0
 namespace ns_Scaleform_StringDataPtr_IsEmpty {
@@ -511,14 +503,12 @@ uint8_t Scaleform_GFx_AS3_VMAppDomain_IsEmpty(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_AS3_VMAppDomain_IsEmpty
 
 // @f4 0x1420b37e0
-namespace ns_Scaleform_GFx_AS3_VMAppDomain_IsEnabled {
 extern unsigned char Scaleform_GFx_AS3_VMAppDomain_Enabled;
 
 int Scaleform_GFx_AS3_VMAppDomain_IsEnabled()
 {
     return Scaleform_GFx_AS3_VMAppDomain_Enabled;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VMAppDomain_IsEnabled
 
 // @f4 0x1420b37f0
 namespace ns_Scaleform_GFx_AS3_XMLSupport_IsEnabled {
@@ -1177,13 +1167,11 @@ bool Scaleform_GFx_Value_DisplayInfo_IsFlagSet(Object* apArg1, int apArg2)
 }   // namespace ns_Scaleform_GFx_Value_DisplayInfo_IsFlagSet
 
 // @f4 0x1420b3b20
-namespace ns_Scaleform_GFx_AS3_AvmButton_IsFocusEnabled_AS3_All {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_AS3_AvmButton_IsFocusEnabled()
 {
     return true;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmButton_IsFocusEnabled_AS3_All
 
 // @f4 0x1420b3b24
 namespace ns_Scaleform_GFx_AS3_AvmButton_IsFocusEnabled_AS3_All_2 {
@@ -1213,13 +1201,11 @@ template void InstantiateVtable<ThunkOwner>();
 }   // namespace ns_Scaleform_GFx_AS3_AvmButton_IsFocusEnabled_AS3_All_2
 
 // @f4 0x1420b3b30
-namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_IsFocusEnabled_AS3_All {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_AS3_AvmDisplayObjContainer_IsFocusEnabled()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_IsFocusEnabled_AS3_All
 
 // @f4 0x1420b3b34
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_IsFocusEnabled_AS3_All_2 {
@@ -1381,7 +1367,6 @@ template AvmSprite::AvmSprite(void*, void*);
 }   // namespace ns_Scaleform_GFx_AS3_AvmSprite_IsFocusEnabled_AS3_All_3
 
 // @f4 0x1420b3ba0
-namespace ns_Scaleform_GFx_AS3_AvmTextField_IsFocusEnabled_AS3_All {
 extern uint64_t Scaleform_GFx_TextField_IsReadOnly(uint64_t);
 
 bool Scaleform_GFx_AS3_AvmTextField_IsFocusEnabled(int64_t self,int fmt)
@@ -1394,7 +1379,6 @@ bool Scaleform_GFx_AS3_AvmTextField_IsFocusEnabled(int64_t self,int fmt)
   }
   return true;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmTextField_IsFocusEnabled_AS3_All
 
 // @f4 0x1420b3bc4
 namespace ns_Scaleform_GFx_AS3_AvmTextField_IsFocusEnabled_AS3_All_2 {
@@ -1433,13 +1417,11 @@ template void InstantiateVtable<Scaleform::GFx::AS3::AvmTextField>();
 }   // namespace ns_Scaleform_GFx_AS3_AvmTextField_IsFocusEnabled_AS3_All_2
 
 // @f4 0x1420b3bd0
-namespace ns_Scaleform_GFx_AS3_Stage_IsFocusEnabled {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_AS3_Stage_IsFocusEnabled()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Stage_IsFocusEnabled
 
 // @f4 0x1420b3be0
 namespace ns_Scaleform_Render_Text_TextFormat_IsFontHandleSet {
@@ -1568,7 +1550,6 @@ bool Value::IsFunction(KindType k)
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsFunction_KindType
 
 // @f4 0x1420b3c40
-namespace ns_Scaleform_GFx_AS3_Value_IsGarbageCollectable {
 // src: PC_PDB_2019 0x1420b3c40
 // The helper has no name in the development build's symbols; it tests the
 // five-bit kind stored in the first word of the argument.
@@ -1577,25 +1558,20 @@ extern "C" bool Scaleform_GFx_AS3_Value_IsGarbageCollectable(const int* value)
 {
     return (*value & 0x1F) > 0x0A;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsGarbageCollectable
 
 // @f4 0x1420b3c50
-namespace ns_Scaleform_GFx_AS3_SlotInfo_IsGetter {
 bool Scaleform_GFx_AS3_SlotInfo_IsGetter(const uint32_t* value)
 {
     int field = (int)(*value << 17) >> 27;
     return field == 12 || field == 14;
 }
-}   // namespace ns_Scaleform_GFx_AS3_SlotInfo_IsGetter
 
 // @f4 0x1420b3c70
-namespace ns_Scaleform_GFx_AS3_Traits_IsGlobal {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_AS3_Traits_IsGlobal()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Traits_IsGlobal
 
 // @f4 0x1420b3c80
 namespace ns_Scaleform_GFx_TextField_IsHtml {
@@ -1675,12 +1651,10 @@ unsigned int Scaleform_GFx_AS3_RefCountBaseGC_328_IsInRootList(Holder* p) { retu
 }   // namespace ns_Scaleform_GFx_AS3_RefCountBaseGC_328_IsInRootList
 
 // @f4 0x1420b3cd0
-namespace ns_Scaleform_GFx_AS3_RefCountBaseGC_328_IsInState {
 bool Scaleform_GFx_AS3_RefCountBaseGC_328_IsInState(int64_t self,uint32_t c)
 {
   return ((*(uint32_t *)(self + 0x20) >> 0x1c) & 7) == c;
 }
-}   // namespace ns_Scaleform_GFx_AS3_RefCountBaseGC_328_IsInState
 
 // @f4 0x1420b3cf0
 namespace ns_Scaleform_GFx_AS3_TR_Block_IsInitializedBlock {
@@ -2063,12 +2037,10 @@ bool Value::IsInt() const
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsInt_AS3_All
 
 // @f4 0x1420b3ec0
-namespace ns_Scaleform_GFx_AS3_Value_IsInt_KindType {
 bool Scaleform_GFx_AS3_Value_IsInt(uint32_t value)
 {
     return value - 2 <= 1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsInt_KindType
 
 // @f4 0x1420b3ed0
 namespace ns_Scaleform_GFx_DisplayObjectBase_IsInteractiveObject {
@@ -2153,13 +2125,11 @@ bool Scaleform::GFx::AS3::TypeInfo::IsInterface() const
 }   // namespace ns_Scaleform_GFx_AS3_TypeInfo_IsInterface
 
 // @f4 0x1420b3f00
-namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_IsLevelMovie {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_AS3_AvmDisplayObjContainer_IsLevelMovie()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_IsLevelMovie
 
 // @f4 0x1420b3f10
 namespace ns_Scaleform_GFx_AS3_AvmSprite_IsLevelMovie_AS3_All {
@@ -2222,22 +2192,18 @@ template void InstantiateVtable<Scaleform::GFx::AS3::AvmSprite>();
 }   // namespace ns_Scaleform_GFx_AS3_AvmSprite_IsLevelMovie_AS3_All_2
 
 // @f4 0x1420b3f30
-namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_IsLogNotNull {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_IsLogNotNull()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_IsLogNotNull
 
 // @f4 0x1420b3f40
-namespace ns_Scaleform_GFx_LogState_IsLogNotNull {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_LogState_IsLogNotNull()
 {
     return true;
 }
-}   // namespace ns_Scaleform_GFx_LogState_IsLogNotNull
 
 // @f4 0x1420b3f50
 namespace ns_Scaleform_GFx_AS3_RefCountCollector_328_IsMarkInCycle {
@@ -2342,12 +2308,10 @@ bool Scaleform_Render_TreeNode_IsMaskNode(Node* node)
 }   // namespace ns_Scaleform_Render_TreeNode_IsMaskNode
 
 // @f4 0x1420b3fd0
-namespace ns_Scaleform_Alg_IsMax {
 bool Scaleform_Alg_IsMax(void* apArg1)
 {
     return ((unsigned __int64)apArg1 == -1);
 }
-}   // namespace ns_Scaleform_Alg_IsMax
 
 // @f4 0x1420b3fe0
 namespace ns_Scaleform_GFx_AS3_SlotInfo_IsMethod {
@@ -2523,292 +2487,228 @@ bool Scaleform_GFx_MovieImpl_IsMouseSupportEnabled(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_MovieImpl_IsMouseSupportEnabled
 
 // @f4 0x1420b4050
-namespace ns_Scaleform_ConstructorCPP_Scaleform_GFx_Value_IsMovable {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_ConstructorCPP_Scaleform_GFx_Value_IsMovable()
 {
     return false;
 }
-}   // namespace ns_Scaleform_ConstructorCPP_Scaleform_GFx_Value_IsMovable
 
 // @f4 0x1420b4060
-namespace ns_Scaleform_ConstructorMov_unsigned_char_IsMovable {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_unsigned_char_IsMovable()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_unsigned_char_IsMovable
 
 // @f4 0x1420b4070
-namespace ns_Scaleform_ConstructorMov_IsMovable_Accelerometer {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_Accelerometer()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_Accelerometer
 
 // @f4 0x1420b4080
-namespace ns_Scaleform_ConstructorMov_IsMovable_fl_external {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_fl_external()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_fl_external
 
 // @f4 0x1420b4090
-namespace ns_Scaleform_ConstructorMov_IsMovable_Geolocation {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_Geolocation()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_Geolocation
 
 // @f4 0x1420b40a0
-namespace ns_Scaleform_ConstructorMov_IsMovable_GlobalObject {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_GlobalObject()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_GlobalObject
 
 // @f4 0x1420b40b0
-namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_AS3_TR_State_IsMovable {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_Scaleform_GFx_AS3_TR_State_IsMovable()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_AS3_TR_State_IsMovable
 
 // @f4 0x1420b40c0
-namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_Button_CharToRec_IsMovable {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_Scaleform_GFx_Button_CharToRec_IsMovable()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_Button_CharToRec_IsMovable
 
 // @f4 0x1420b40d0
-namespace ns_Scaleform_ConstructorMov_Scaleform_Render_FillStyleType_IsMovable {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_Scaleform_Render_FillStyleType_IsMovable()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_FillStyleType_IsMovable
 
 // @f4 0x1420b40e0
-namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_MovieImpl_LevelInfo_IsMovable {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_Scaleform_GFx_MovieImpl_LevelInfo_IsMovable()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_MovieImpl_LevelInfo_IsMovable
 
 // @f4 0x1420b40f0
-namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_AS3_MethodInfo_IsMovable {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_Scaleform_GFx_AS3_MethodInfo_IsMovable()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_AS3_MethodInfo_IsMovable
 
 // @f4 0x1420b4100
-namespace ns_Scaleform_ConstructorMov_IsMovable_SlotContainerType {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_SlotContainerType()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_SlotContainerType
 
 // @f4 0x1420b4110
-namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_AS3_Slots_Pair_IsMovable {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_Scaleform_GFx_AS3_Slots_Pair_IsMovable()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_AS3_Slots_Pair_IsMovable
 
 // @f4 0x1420b4120
-namespace ns_Scaleform_ConstructorMov_IsMovable_DisplayObjectBase {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_DisplayObjectBase()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_DisplayObjectBase
 
 // @f4 0x1420b4130
-namespace ns_Scaleform_ConstructorMov_IsMovable_InteractiveObject {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_InteractiveObject()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_InteractiveObject
 
 // @f4 0x1420b4140
-namespace ns_Scaleform_ConstructorMov_IsMovable_GFx_AS3_SPtr_AS3_All {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_GFx_AS3_SPtr_AS3_All()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_GFx_AS3_SPtr_AS3_All
 
 // @f4 0x1420b4150
-namespace ns_Scaleform_ConstructorMov_IsMovable_ASStringNode {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_ASStringNode()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_ASStringNode
 
 // @f4 0x1420b4160
-namespace ns_Scaleform_ConstructorMov_IsMovable_GFx_AS3_SPtr_AS3_All_2 {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_GFx_AS3_SPtr_AS3_All_2()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_GFx_AS3_SPtr_AS3_All_2
 
 // @f4 0x1420b4170
-namespace ns_Scaleform_ConstructorMov_IsMovable_NamespaceSet {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_NamespaceSet()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_NamespaceSet
 
 // @f4 0x1420b4180
-namespace ns_Scaleform_ConstructorMov_IsMovable_ClassTraits {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_ClassTraits()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_ClassTraits
 
 // @f4 0x1420b4190
-namespace ns_Scaleform_ConstructorMov_IsMovable_VMAbcFile {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_VMAbcFile()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_VMAbcFile
 
 // @f4 0x1420b41a0
-namespace ns_Scaleform_ConstructorMov_IsMovable_VMAppDomain {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_VMAppDomain()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_VMAppDomain
 
 // @f4 0x1420b41b0
-namespace ns_Scaleform_ConstructorMov_IsMovable_XML {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_XML()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_XML
 
 // @f4 0x1420b41c0
-namespace ns_Scaleform_ConstructorMov_IsMovable_WeakPtr {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_WeakPtr()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_WeakPtr
 
 // @f4 0x1420b41d0
-namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_ASString_IsMovable {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_Scaleform_GFx_ASString_IsMovable()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_ASString_IsMovable
 
 // @f4 0x1420b41e0
-namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_AS3_Multiname_IsMovable {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_Scaleform_GFx_AS3_Multiname_IsMovable()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_AS3_Multiname_IsMovable
 
 // @f4 0x1420b41f0
-namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_IsMovable {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_IsMovable()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_IsMovable
 
 // @f4 0x1420b4200
-namespace ns_Scaleform_ConstructorPOD_unsigned_char_IsMovable {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorPOD_unsigned_char_IsMovable()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorPOD_unsigned_char_IsMovable
 
 // @f4 0x1420b4210
-namespace ns_Scaleform_ConstructorPOD_Scaleform_GFx_AS3_VMAbcFile_IsMovable {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorPOD_Scaleform_GFx_AS3_VMAbcFile_IsMovable()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorPOD_Scaleform_GFx_AS3_VMAbcFile_IsMovable
 
 // @f4 0x1420b4220
-namespace ns_Scaleform_ConstructorPOD_Scaleform_GFx_AS3_Tracer_Recalculate_IsMovable {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorPOD_Scaleform_GFx_AS3_Tracer_Recalculate_IsMovable()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorPOD_Scaleform_GFx_AS3_Tracer_Recalculate_IsMovable
 
 // @f4 0x1420b4230
-namespace ns_Scaleform_ConstructorPOD_IsMovable_GFx {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorPOD_IsMovable_GFx()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorPOD_IsMovable_GFx
 
 // @f4 0x1420b4240
-namespace ns_Scaleform_ConstructorPOD_unsigned_int64_IsMovable {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorPOD_unsigned_int64_IsMovable()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorPOD_unsigned_int64_IsMovable
 
 // @f4 0x1420b4250
 namespace ns_Scaleform_GFx_AS3_Multiname_IsMultiname {
@@ -2873,7 +2773,6 @@ void Scaleform_GFx_AS3_Value_IsNEGATIVE_ZERO(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsNEGATIVE_ZERO
 
 // @f4 0x1420b42a0
-namespace ns_Scaleform_GFx_NumberUtil_IsNaN {
 bool Scaleform_GFx_NumberUtil_IsNaN(double value)
 {
     uint64_t bits;
@@ -2882,7 +2781,6 @@ bool Scaleform_GFx_NumberUtil_IsNaN(double value)
         return true;
     return false;
 }
-}   // namespace ns_Scaleform_GFx_NumberUtil_IsNaN
 
 // @f4 0x1420b42e0
 namespace ns_Scaleform_GFx_AS3_Value_IsNaN {
@@ -3000,13 +2898,11 @@ bool Scaleform_GFx_AS3_Value_IsNamespace_AS3_All(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsNamespace_AS3_All
 
 // @f4 0x1420b4370
-namespace ns_Scaleform_GFx_AS3_Value_IsNamespace_KindType {
 // src: PC_PDB_2019 0x1420b4370
 bool Scaleform_GFx_AS3_Value_IsNamespace_KindType(int k)
 {
     return k == 11;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsNamespace_KindType
 
 // @f4 0x1420b4380
 namespace ns_Scaleform_GFx_AS3_Tracer_IsNamespaceType {
@@ -3126,7 +3022,6 @@ uint32_t Scaleform_GFx_MovieImpl_IsNoInvisibleAdvanceFlagSet(UnkObject* obj)
 }   // namespace ns_Scaleform_GFx_MovieImpl_IsNoInvisibleAdvanceFlagSet
 
 // @f4 0x1420b43d0
-namespace ns_Scaleform_GFx_AS3_Tracer_IsNotNullableType {
 uint8_t Scaleform_GFx_AS3_Tracer_IsNotNullableType(int64_t self,int64_t tr)
 {
   int64_t value1;
@@ -3142,10 +3037,8 @@ uint8_t Scaleform_GFx_AS3_Tracer_IsNotNullableType(int64_t self,int64_t tr)
   }
   return (uint8_t)(value2 & 0xffffffffffffff00);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Tracer_IsNotNullableType
 
 // @f4 0x1420b4430
-namespace ns_Scaleform_GFx_AS3_Tracer_IsNotObjectType {
 uint8_t Scaleform_GFx_AS3_Tracer_IsNotObjectType(int64_t self,int64_t tr)
 {
   int64_t value1;
@@ -3163,10 +3056,8 @@ uint8_t Scaleform_GFx_AS3_Tracer_IsNotObjectType(int64_t self,int64_t tr)
   }
   return (uint8_t)(value2 & 0xffffffffffffff00);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Tracer_IsNotObjectType
 
 // @f4 0x1420b44a0
-namespace ns_Scaleform_GFx_AS3_Tracer_IsNotRefCountedType {
 uint8_t Scaleform_GFx_AS3_Tracer_IsNotRefCountedType(int64_t self,int64_t tr)
 {
   int64_t value1;
@@ -3183,7 +3074,6 @@ uint8_t Scaleform_GFx_AS3_Tracer_IsNotRefCountedType(int64_t self,int64_t tr)
   }
   return (uint8_t)(value2 & 0xffffffffffffff00);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Tracer_IsNotRefCountedType
 
 // @f4 0x1420b4510
 namespace ns_Scaleform_GFx_AS3_IsNulableType {
@@ -3244,12 +3134,10 @@ bool IsNulableType(BuiltinTraitsType tt)
 }   // namespace ns_Scaleform_GFx_AS3_IsNulableType
 
 // @f4 0x1420b4520
-namespace ns_Scaleform_List_IsNull_AS3 {
 // src: PC_PDB_2019 0x1420b4520
 bool Scaleform_List_IsNull_AS3(void* self, const void* p) {
     return p == self;
 }
-}   // namespace ns_Scaleform_List_IsNull_AS3
 
 // @f4 0x1420b4530
 namespace ns_Scaleform_List_IsNull_MovieDefRootNode {
@@ -3849,7 +3737,6 @@ bool Scaleform_GFx_AS3_VM_IsNumericType_AS3_All(Holder* holder, Ref* ref)
 }   // namespace ns_Scaleform_GFx_AS3_VM_IsNumericType_AS3_All
 
 // @f4 0x1420b47d0
-namespace ns_Scaleform_GFx_AS3_VM_IsNumericType_ClassTraits {
 uint8_t Scaleform_GFx_AS3_VM_IsNumericType_ClassTraits(int64_t self,int64_t tr)
 {
   if (((tr == *(int64_t *)(self + 0x200)) || (tr == *(int64_t *)(self + 0x208)))
@@ -3858,7 +3745,6 @@ uint8_t Scaleform_GFx_AS3_VM_IsNumericType_ClassTraits(int64_t self,int64_t tr)
   }
   return 0;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VM_IsNumericType_ClassTraits
 
 // @f4 0x1420b4800
 namespace ns_Scaleform_GFx_AS3_VM_IsNumericType_InstanceTraits {
@@ -4736,7 +4622,6 @@ bool Scaleform_GFx_AS3_Value_IsPrimitive_KindType(Scaleform::GFx::AS3::Value::Ki
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsPrimitive_KindType
 
 // @f4 0x1420b4f90
-namespace ns_Scaleform_GFx_AS3_Tracer_IsPrimitiveType {
 uint8_t Scaleform_GFx_AS3_Tracer_IsPrimitiveType(int64_t self,int64_t tr)
 {
   int64_t value1;
@@ -4754,7 +4639,6 @@ uint8_t Scaleform_GFx_AS3_Tracer_IsPrimitiveType(int64_t self,int64_t tr)
   }
   return (uint8_t)(value2 & 0xffffffffffffff00);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Tracer_IsPrimitiveType
 
 // @f4 0x1420b5010
 namespace ns_Scaleform_GFx_AS3_VM_IsPrimitiveType_AS3_All {
@@ -4805,7 +4689,6 @@ bool Scaleform_GFx_AS3_VM_IsPrimitiveType_ClassTraits(Object* object, void* valu
 }   // namespace ns_Scaleform_GFx_AS3_VM_IsPrimitiveType_ClassTraits
 
 // @f4 0x1420b50f0
-namespace ns_Scaleform_GFx_AS3_VM_IsPrimitiveType_InstanceTraits {
 uint8_t Scaleform_GFx_AS3_VM_IsPrimitiveType_InstanceTraits(int64_t self, uint64_t tr)
 {
   bool result = false;
@@ -4822,7 +4705,6 @@ uint8_t Scaleform_GFx_AS3_VM_IsPrimitiveType_InstanceTraits(int64_t self, uint64
 
   return result;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VM_IsPrimitiveType_InstanceTraits
 
 // @f4 0x1420b5150
 namespace ns_Scaleform_GFx_AS3_Abc_NamespaceInfo_IsPublic {
@@ -4965,12 +4847,10 @@ bool IsQNameObject(const Value& v)
 }   // namespace ns_Scaleform_GFx_AS3_IsQNameObject
 
 // @f4 0x1420b51c0
-namespace ns_Scaleform_GFx_AS3_SlotInfo_IsReadonly {
 bool Scaleform_GFx_AS3_SlotInfo_IsReadonly(const void *self)
 {
     return (*(const unsigned char *)self & 3) != 0;
 }
-}   // namespace ns_Scaleform_GFx_AS3_SlotInfo_IsReadonly
 
 // @f4 0x1420b51d0
 namespace ns_Scaleform_GFx_AS3_RefCountBaseGC_328_IsRefCntZero {
@@ -5019,13 +4899,11 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsRefCounted_AS3_All
 
 // @f4 0x1420b51f0
-namespace ns_Scaleform_GFx_AS3_Value_IsRefCounted_KindType {
 // src: PC_PDB_2019 0x1420b51f0
 bool Scaleform_GFx_AS3_Value_IsRefCounted(int k)
 {
     return k > 9;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsRefCounted_KindType
 
 // @f4 0x1420b5200
 namespace ns_Scaleform_GFx_AS3_Multiname_IsRunTime {
@@ -5469,22 +5347,18 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_IsSprite
 
 // @f4 0x1420b5420
-namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_IsStage {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_AS3_AvmInteractiveObj_IsStage()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_IsStage
 
 // @f4 0x1420b5430
-namespace ns_Scaleform_GFx_AS3_AvmStage_IsStage {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_AS3_AvmStage_IsStage()
 {
     return true;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmStage_IsStage
 
 // @f4 0x1420b5440
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_IsStageAccessible {
@@ -6446,13 +6320,11 @@ bool Scaleform_GFx_AS3_AvmTextField_IsTabable(Prefix* arg)
 }   // namespace ns_Scaleform_GFx_AS3_AvmTextField_IsTabable
 
 // @f4 0x1420b58c0
-namespace ns_Scaleform_GFx_AS3_Value_IsThunk_KindType {
 // src: PC_PDB_2019 0x1420b58c0
 bool Scaleform_GFx_AS3_Value_IsThunk_KindType(int k)
 {
     return k == 5;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsThunk_KindType
 
 // @f4 0x1420b58d0
 namespace ns_Scaleform_GFx_AS3_Value_IsThunkFunction {
@@ -6603,12 +6475,10 @@ bool Value::IsTraits() const
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsTraits_AS3_All
 
 // @f4 0x1420b5920
-namespace ns_Scaleform_GFx_AS3_Value_IsTraits_KindType {
 bool Scaleform_GFx_AS3_Value_IsTraits(uint32_t value)
 {
     return value - 8 <= 1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsTraits_KindType
 
 // @f4 0x1420b5930
 namespace ns_Scaleform_GFx_AS3_TypeInfo_IsUInt {
@@ -6657,12 +6527,10 @@ bool Value::IsUInt() const
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsUInt_AS3_All
 
 // @f4 0x1420b5980
-namespace ns_Scaleform_GFx_AS3_Value_IsUInt_KindType {
 bool Scaleform_GFx_AS3_Value_IsUInt(uint32_t value)
 {
     return value - 2 <= 1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_IsUInt_KindType
 
 // @f4 0x1420b5990
 namespace ns_Scaleform_GFx_AS3_Tracer_IsUIntType {
@@ -7446,12 +7314,10 @@ uint32_t Scaleform_Render_Text_DocView_IsWordWrap(const UnkObject* obj)
 }   // namespace ns_Scaleform_Render_Text_DocView_IsWordWrap
 
 // @f4 0x1420b5f10
-namespace ns_Scaleform_GFx_TextField_IsWordWrap {
 uint8_t Scaleform_GFx_TextField_IsWordWrap(int64_t self)
 {
   return (*(uint8_t *)(*(int64_t *)(self + 0xe0) + 0x148) >> 3) & 1;
 }
-}   // namespace ns_Scaleform_GFx_TextField_IsWordWrap
 
 // @f4 0x1420b5f30
 namespace ns_Scaleform_GFx_AS3_IsXMLListObject_Value {
@@ -7618,21 +7484,17 @@ bool Scaleform_GFx_AS3_IsXMLObject_Object(Outer* obj)
 }   // namespace ns_Scaleform_GFx_AS3_IsXMLObject_Object
 
 // @f4 0x1420b6010
-namespace ns_Scaleform_GFx_AS3_Tracer_JoinSNodesAssign {
 void Scaleform_GFx_AS3_Value_Assign_AS3_All(void*, void*, void*);
 
 void Scaleform_GFx_AS3_Tracer_JoinSNodesAssign(void* apArg1, void* apArg2, void* apArg3)
 {
     Scaleform_GFx_AS3_Value_Assign_AS3_All(apArg2, apArg3, apArg3);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Tracer_JoinSNodesAssign
 
 // @f4 0x1420b6020
-namespace ns_Scaleform_GFx_AS3_Tracer_JoinSNodesNoAssignment {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_Tracer_JoinSNodesNoAssignment() {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Tracer_JoinSNodesNoAssignment
 
 // @f4 0x1420b6250
 namespace ns_Scaleform_GFx_AS3_SocketBuffer_LSeek {
@@ -7812,7 +7674,6 @@ void Scaleform::Render::ShapeDataFloatTempl<Scaleform::Array<unsigned char, 2, S
 }   // namespace ns_Scaleform_Render_ShapeDataFloatTempl_LineTo_Array
 
 // @f4 0x1420b6430
-namespace ns_Scaleform_GFx_AS3_VMAbcFile_Load {
 bool Scaleform_GFx_AS3_VMAbcFile_RegisterUserDefinedClassTraits(void *object);
 bool Scaleform_GFx_AS3_VMAbcFile_RegisterScrips(void *object, uint8_t flag);
 
@@ -7824,7 +7685,6 @@ bool *Scaleform_GFx_AS3_VMAbcFile_Load(void *object, bool *result, uint8_t flag)
         *result = false;
     return result;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VMAbcFile_Load
 
 // @f4 0x1420b6490
 namespace ns_Scaleform_GFx_AS3_VM_LoadFile {
@@ -9006,7 +8866,6 @@ void* Scaleform_GFx_AS3_VM_MakeInternedNamespace_char(Owner_1420b73e0* owner, vo
 }   // namespace ns_Scaleform_GFx_AS3_VM_MakeInternedNamespace_char
 
 // @f4 0x1420b7770
-namespace ns_Scaleform_GFx_AS3_VMAbcFile_MakeInternedString {
 // src: PC_PDB_2019 0x1420b7770 (declaration types; members are read and written at byte offsets)
 
 uint8_t* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(uint8_t*, uint8_t*, uint64_t);
@@ -9032,7 +8891,6 @@ uint8_t* Scaleform_GFx_AS3_VMAbcFile_MakeInternedString(uint8_t* self, uint8_t* 
     *(uint64_t*)(a1) = (uint64_t)uint;
     return a1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VMAbcFile_MakeInternedString
 
 // @f4 0x1420b77d0
 namespace ns_Scaleform_GFx_AS3_VM_MakeNamespace_ASString {
@@ -9191,11 +9049,9 @@ Pickable<Instances::fl::Namespace> VM::MakeNamespace(Abc::NamespaceKind kind,
 }   // namespace ns_Scaleform_GFx_AS3_VM_MakeNamespace_ASString
 
 // @f4 0x1420b7800
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_Prototype_MakeObject {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_InstanceTraits_Prototype_MakeObject() {
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_Prototype_MakeObject
 
 // @f4 0x1420b7810
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_RTraits_MakeObject {
@@ -9928,13 +9784,11 @@ Pickable<Instances::fl::XMLList> XMLSupportImpl::MakeXMLList() const
 }   // namespace ns_Scaleform_GFx_AS3_XMLSupportImpl_MakeXMLList
 
 // @f4 0x1420b7bf0
-namespace ns_Scaleform_Render_Image_Map {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_Image_Map()
 {
     return false;
 }
-}   // namespace ns_Scaleform_Render_Image_Map
 
 // @f4 0x1420b7c00
 namespace ns_Scaleform_Render_ImageDelegate_Map {
@@ -10777,16 +10631,13 @@ bool Scaleform_GFx_AS3_AvmSprite_MustBeInPlaylist(SubObject* sub)
 }   // namespace ns_Scaleform_GFx_AS3_AvmSprite_MustBeInPlaylist
 
 // @f4 0x1420b93d0
-namespace ns_Scaleform_GFx_AvmSpriteBase_MustBeInPlaylist {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_AvmSpriteBase_MustBeInPlaylist()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_AvmSpriteBase_MustBeInPlaylist
 
 // @f4 0x1420b93e0
-namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedArguments_AS3_All {
 // Scaleform_GFx_AS3_Abc_MethodInfo_NeedArguments_AS3_All: 7 bytes.
 // Reads the Flags byte through the pointer and returns whether bit 0 (the
 // NEED_ARGUMENTS flag) is set.
@@ -10794,16 +10645,13 @@ bool Scaleform_GFx_AS3_Abc_MethodInfo_NeedArguments_AS3_All(const unsigned char*
 {
     return (*flags & 1) != 0;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedArguments_AS3_All
 
 // @f4 0x1420b93f0
-namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedArguments_uchar {
 // src: PC_PDB_2019 0x1420b93f0
 bool Scaleform_GFx_AS3_Abc_MethodInfo_NeedArguments_uchar(unsigned char flags)
 {
     return (flags & 1) != 0;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedArguments_uchar
 
 // @f4 0x1420b9400
 namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedRest_AS3_All {
@@ -10819,12 +10667,10 @@ uint32_t Scaleform_GFx_AS3_Abc_MethodInfo_NeedRest_AS3_All(const Flags* self)
 }   // namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedRest_AS3_All
 
 // @f4 0x1420b9410
-namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedRest_uchar {
 uint32_t Scaleform_GFx_AS3_Abc_MethodInfo_NeedRest_uchar(uint8_t value)
 {
     return (value >> 2) & 1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedRest_uchar
 
 // @f4 0x1420b9420
 namespace ns_Scaleform_GFx_AS3_FlashUI_NeedToCheckOpCode {
@@ -10942,13 +10788,11 @@ bool Scaleform_GFx_AS3_VM_NeedToStepInto(Object* object, unsigned __int64 value,
 }   // namespace ns_Scaleform_GFx_AS3_VM_NeedToStepInto
 
 // @f4 0x1420b9480
-namespace ns_Scaleform_ArrayConstPolicy_0_4_1_NeverShrinking {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ArrayConstPolicy_0_4_1_NeverShrinking()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ArrayConstPolicy_0_4_1_NeverShrinking
 
 // @f4 0x1420b9490
 namespace ns_Scaleform_ArrayDefaultPolicy_NeverShrinking {
@@ -11134,11 +10978,9 @@ StringDataPtr* Tokenizer::NextToken() {
 }   // namespace ns_Scaleform_GFx_AS3_PathTokenizer_NextToken
 
 // @f4 0x1420b9640
-namespace ns_Scaleform_GFx_ASMovieRootBase_NotifyAccelerometerEvent {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_ASMovieRootBase_NotifyAccelerometerEvent() {
 }
-}   // namespace ns_Scaleform_GFx_ASMovieRootBase_NotifyAccelerometerEvent
 
 // @f4 0x1420b9650
 namespace ns_Scaleform_GFx_AS3_MovieRoot_NotifyAccelerometerEvent {
@@ -11318,11 +11160,9 @@ void Scaleform_GFx_AS3_Object_UserDataHolder_NotifyDestroy(Object* apArg1, void*
 }   // namespace ns_Scaleform_GFx_AS3_Object_UserDataHolder_NotifyDestroy
 
 // @f4 0x1420b9850
-namespace ns_Scaleform_GFx_ASMovieRootBase_NotifyGamePadAnalogEvent {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_ASMovieRootBase_NotifyGamePadAnalogEvent() {
 }
-}   // namespace ns_Scaleform_GFx_ASMovieRootBase_NotifyGamePadAnalogEvent
 
 // @f4 0x1420b9860
 namespace ns_Scaleform_GFx_AS3_MovieRoot_NotifyGamePadAnalogEvent {
@@ -11420,11 +11260,9 @@ void Scaleform_GFx_AS3_MovieRoot_NotifyGamePadAnalogEvent(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_NotifyGamePadAnalogEvent
 
 // @f4 0x1420b9880
-namespace ns_Scaleform_GFx_ASMovieRootBase_NotifyGeolocationEvent {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_ASMovieRootBase_NotifyGeolocationEvent() {
 }
-}   // namespace ns_Scaleform_GFx_ASMovieRootBase_NotifyGeolocationEvent
 
 // @f4 0x1420b9890
 namespace ns_Scaleform_GFx_AS3_MovieRoot_NotifyGeolocationEvent {
@@ -11528,11 +11366,9 @@ void MovieRoot::NotifyGeolocationEvent(const EventId* id, int evtIdGeo)
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_NotifyGeolocationEvent
 
 // @f4 0x1420b9970
-namespace ns_Scaleform_GFx_AS3_MovieRoot_NotifyMouseEvent {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_MovieRoot_NotifyMouseEvent() {
 }
-}   // namespace ns_Scaleform_GFx_AS3_MovieRoot_NotifyMouseEvent
 
 // @f4 0x1420b9980
 namespace ns_Scaleform_GFx_AS3_WeakProxy_NotifyObjectDied {
@@ -11776,18 +11612,14 @@ void Scaleform_GFx_AS3_MovieRoot_NotifyQueueSetFocus(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_NotifyQueueSetFocus
 
 // @f4 0x1420b9a30
-namespace ns_Scaleform_GFx_ASMovieRootBase_NotifyStatusEvent {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_ASMovieRootBase_NotifyStatusEvent() {
 }
-}   // namespace ns_Scaleform_GFx_ASMovieRootBase_NotifyStatusEvent
 
 // @f4 0x1420b9c20
-namespace ns_Scaleform_GFx_AS3_MovieRoot_NotifyTransferFocus {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_MovieRoot_NotifyTransferFocus() {
 }
-}   // namespace ns_Scaleform_GFx_AS3_MovieRoot_NotifyTransferFocus
 
 // @f4 0x1420b9c30
 namespace ns_Scaleform_GFx_Value_ObjectInterface_ObjectAddRef {
@@ -11928,27 +11760,21 @@ void Value::ObjectInterface::ObjectRelease(Value* val, void* pobj)
 }   // namespace ns_Scaleform_GFx_Value_ObjectInterface_ObjectRelease
 
 // @f4 0x1420b9ce0
-namespace ns_Scaleform_GFx_ASMovieRootBase_OnAccelerometerEvent {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_ASMovieRootBase_OnAccelerometerEvent() {
 }
-}   // namespace ns_Scaleform_GFx_ASMovieRootBase_OnAccelerometerEvent
 
 // @f4 0x1420b9fd0
-namespace ns_Scaleform_GFx_ASMovieRootBase_OnAppLifecycleEvent {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_ASMovieRootBase_OnAppLifecycleEvent() {
 }
-}   // namespace ns_Scaleform_GFx_ASMovieRootBase_OnAppLifecycleEvent
 
 // @f4 0x1420b9fe0
-namespace ns_Scaleform_GFx_AS3_AvmButton_OnButtonKeyEvent {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_AS3_AvmButton_OnButtonKeyEvent()
 {
     return true;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmButton_OnButtonKeyEvent
 
 // @f4 0x1420b9ff0
 namespace ns_Scaleform_GFx_AS3_AvmTextField_OnCharEvent {
@@ -12020,13 +11846,11 @@ bool AS3::AvmTextField::OnCharEvent(wchar_t wcharCode, unsigned controllerIdx) {
 }   // namespace ns_Scaleform_GFx_AS3_AvmTextField_OnCharEvent
 
 // @f4 0x1420ba050
-namespace ns_Scaleform_GFx_InteractiveObject_OnCharEvent {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_InteractiveObject_OnCharEvent()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_InteractiveObject_OnCharEvent
 
 // @f4 0x1420ba060
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_OnDetachFromTimeline {
@@ -12082,23 +11906,18 @@ void Scaleform_GFx_AS3_AvmDisplayObj_OnDetachFromTimeline(Handle* handle)
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_OnDetachFromTimeline
 
 // @f4 0x1420ba0d0
-namespace ns_Scaleform_GFx_ASMovieRootBase_OnDeviceOrientationChanged {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_ASMovieRootBase_OnDeviceOrientationChanged() {
 }
-}   // namespace ns_Scaleform_GFx_ASMovieRootBase_OnDeviceOrientationChanged
 
 // @f4 0x1420ba330
-namespace ns_Scaleform_GFx_AS3_AvmTextField_OnEditorRemovingText {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_AS3_AvmTextField_OnEditorRemovingText()
 {
     return true;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmTextField_OnEditorRemovingText
 
 // @f4 0x1420ba340
-namespace ns_Scaleform_GFx_AS3_AvmButton_OnEvent {
 void Scaleform_GFx_AS3_AvmInteractiveObj_OnEvent();
 
 void Scaleform_GFx_AS3_AvmButton_OnEvent(void)
@@ -12106,7 +11925,6 @@ void Scaleform_GFx_AS3_AvmButton_OnEvent(void)
     Scaleform_GFx_AS3_AvmInteractiveObj_OnEvent();
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmButton_OnEvent
 
 // @f4 0x1420ba360
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_OnEvent {
@@ -12348,7 +12166,6 @@ bool EventHandler::Scaleform_GFx_AS3_AvmDisplayObj_OnEvent(const EventId &id) {
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_OnEvent
 
 // @f4 0x1420ba630
-namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_OnEvent {
 void Scaleform_GFx_AS3_AvmInteractiveObj_OnEvent();
 
 void Scaleform_GFx_AS3_AvmDisplayObjContainer_OnEvent(void)
@@ -12356,7 +12173,6 @@ void Scaleform_GFx_AS3_AvmDisplayObjContainer_OnEvent(void)
     Scaleform_GFx_AS3_AvmInteractiveObj_OnEvent();
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_OnEvent
 
 // @f4 0x1420ba650
 namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_OnEvent {
@@ -14087,7 +13903,6 @@ bool AvmStage::OnEvent(const EventId& id)
 }   // namespace ns_Scaleform_GFx_AS3_AvmStage_OnEvent
 
 // @f4 0x1420baa70
-namespace ns_Scaleform_GFx_AS3_AvmTextField_OnEvent {
 void Scaleform_GFx_AS3_AvmDisplayObj_OnEvent();
 
 void Scaleform_GFx_AS3_AvmTextField_OnEvent(void)
@@ -14095,7 +13910,6 @@ void Scaleform_GFx_AS3_AvmTextField_OnEvent(void)
     Scaleform_GFx_AS3_AvmDisplayObj_OnEvent();
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmTextField_OnEvent
 
 // @f4 0x1420baa90
 namespace ns_Scaleform_GFx_AS3_AvmButton_OnEventLoad {
@@ -14121,7 +13935,6 @@ void Scaleform_GFx_AS3_AvmButton_OnEventLoad(Object* buffer)
 }   // namespace ns_Scaleform_GFx_AS3_AvmButton_OnEventLoad
 
 // @f4 0x1420baae0
-namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_OnEventLoad {
 extern void Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_AvmDisplayObj_OnEventLoad(int64_t self)
@@ -14139,10 +13952,8 @@ void Scaleform_GFx_AS3_AvmDisplayObj_OnEventLoad(int64_t self)
   *(uint64_t *)(self + 0x10) = 0;
   return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_OnEventLoad
 
 // @f4 0x1420bab20
-namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_OnEventLoad {
 extern void Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_AvmDisplayObjContainer_OnEventLoad(int64_t self)
@@ -14160,10 +13971,8 @@ void Scaleform_GFx_AS3_AvmDisplayObjContainer_OnEventLoad(int64_t self)
   *(uint64_t *)(self + 0x10) = 0;
   return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_OnEventLoad
 
 // @f4 0x1420bab70
-namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_OnEventLoad {
 extern void Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_AvmInteractiveObj_OnEventLoad(int64_t self)
@@ -14181,10 +13990,8 @@ void Scaleform_GFx_AS3_AvmInteractiveObj_OnEventLoad(int64_t self)
   *(uint64_t *)(self + 0x10) = 0;
   return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_OnEventLoad
 
 // @f4 0x1420babc0
-namespace ns_Scaleform_GFx_AS3_AvmSprite_OnEventLoad {
 extern void Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_AvmSprite_OnEventLoad(int64_t self)
@@ -14202,14 +14009,11 @@ void Scaleform_GFx_AS3_AvmSprite_OnEventLoad(int64_t self)
   *(uint64_t *)(self + 0x10) = 0;
   return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmSprite_OnEventLoad
 
 // @f4 0x1420bac20
-namespace ns_Scaleform_GFx_AS3_AvmStage_OnEventLoad {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_AvmStage_OnEventLoad() {
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmStage_OnEventLoad
 
 // @f4 0x1420bac40
 namespace ns_Scaleform_GFx_AS3_AvmTextField_OnEventLoad {
@@ -14451,7 +14255,6 @@ void Scaleform::GFx::AS3::AvmTextField::OnEventLoad()
 }   // namespace ns_Scaleform_GFx_AS3_AvmTextField_OnEventLoad
 
 // @f4 0x1420bad30
-namespace ns_Scaleform_GFx_AS3_AvmButton_OnEventUnload {
 void Scaleform_GFx_AS3_AvmDisplayObj_OnEventUnload();
 
 void Scaleform_GFx_AS3_AvmButton_OnEventUnload(void)
@@ -14459,7 +14262,6 @@ void Scaleform_GFx_AS3_AvmButton_OnEventUnload(void)
     Scaleform_GFx_AS3_AvmDisplayObj_OnEventUnload();
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmButton_OnEventUnload
 
 // @f4 0x1420bb310
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_OnEventUnload {
@@ -14492,7 +14294,6 @@ void AvmInteractiveObj::OnEventUnload()
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_OnEventUnload
 
 // @f4 0x1420bb330
-namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_OnEventUnload {
 void Scaleform_GFx_AS3_AvmDisplayObj_OnEventUnload();
 
 void Scaleform_GFx_AS3_AvmInteractiveObj_OnEventUnload(void)
@@ -14500,10 +14301,8 @@ void Scaleform_GFx_AS3_AvmInteractiveObj_OnEventUnload(void)
     Scaleform_GFx_AS3_AvmDisplayObj_OnEventUnload();
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_OnEventUnload
 
 // @f4 0x1420bb350
-namespace ns_Scaleform_GFx_AS3_AvmSprite_OnEventUnload {
 void Scaleform_GFx_AS3_AvmDisplayObj_OnEventUnload();
 
 void Scaleform_GFx_AS3_AvmSprite_OnEventUnload(void)
@@ -14511,10 +14310,8 @@ void Scaleform_GFx_AS3_AvmSprite_OnEventUnload(void)
     Scaleform_GFx_AS3_AvmDisplayObj_OnEventUnload();
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmSprite_OnEventUnload
 
 // @f4 0x1420bb380
-namespace ns_Scaleform_GFx_AS3_AvmStage_OnEventUnload {
 void Scaleform_GFx_AS3_AvmDisplayObj_OnEventUnload();
 
 void Scaleform_GFx_AS3_AvmStage_OnEventUnload(void)
@@ -14522,10 +14319,8 @@ void Scaleform_GFx_AS3_AvmStage_OnEventUnload(void)
     Scaleform_GFx_AS3_AvmDisplayObj_OnEventUnload();
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmStage_OnEventUnload
 
 // @f4 0x1420bb3a0
-namespace ns_Scaleform_GFx_AS3_AvmTextField_OnEventUnload {
 void Scaleform_GFx_AS3_AvmDisplayObj_OnEventUnload();
 
 void Scaleform_GFx_AS3_AvmTextField_OnEventUnload(void)
@@ -14533,7 +14328,6 @@ void Scaleform_GFx_AS3_AvmTextField_OnEventUnload(void)
     Scaleform_GFx_AS3_AvmDisplayObj_OnEventUnload();
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmTextField_OnEventUnload
 
 // @f4 0x1420bb3c0
 namespace ns_Scaleform_GFx_AS3_MemoryContextImpl_HeapLimit_OnExceedLimit {
@@ -14971,7 +14765,6 @@ int VM::OnException(size_t offset, CallFrame &cf) {
 }   // namespace ns_Scaleform_GFx_AS3_VM_OnException
 
 // @f4 0x1420bb820
-namespace ns_Scaleform_GFx_AS3_AvmButton_OnFocus {
 void Scaleform_GFx_AS3_AvmInteractiveObj_OnFocus();
 
 void Scaleform_GFx_AS3_AvmButton_OnFocus(void)
@@ -14979,10 +14772,8 @@ void Scaleform_GFx_AS3_AvmButton_OnFocus(void)
     Scaleform_GFx_AS3_AvmInteractiveObj_OnFocus();
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmButton_OnFocus
 
 // @f4 0x1420bb840
-namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_OnFocus {
 void Scaleform_GFx_AS3_AvmInteractiveObj_OnFocus();
 
 void Scaleform_GFx_AS3_AvmDisplayObjContainer_OnFocus(void)
@@ -14990,10 +14781,8 @@ void Scaleform_GFx_AS3_AvmDisplayObjContainer_OnFocus(void)
     Scaleform_GFx_AS3_AvmInteractiveObj_OnFocus();
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_OnFocus
 
 // @f4 0x1420bb9c0
-namespace ns_Scaleform_GFx_AS3_AvmSprite_OnFocus {
 void Scaleform_GFx_AS3_AvmInteractiveObj_OnFocus();
 
 void Scaleform_GFx_AS3_AvmSprite_OnFocus(void)
@@ -15001,10 +14790,8 @@ void Scaleform_GFx_AS3_AvmSprite_OnFocus(void)
     Scaleform_GFx_AS3_AvmInteractiveObj_OnFocus();
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmSprite_OnFocus
 
 // @f4 0x1420bb9e0
-namespace ns_Scaleform_GFx_AS3_AvmTextField_OnFocus {
 void Scaleform_GFx_AS3_AvmInteractiveObj_OnFocus();
 
 void Scaleform_GFx_AS3_AvmTextField_OnFocus(void)
@@ -15012,7 +14799,6 @@ void Scaleform_GFx_AS3_AvmTextField_OnFocus(void)
     Scaleform_GFx_AS3_AvmInteractiveObj_OnFocus();
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmTextField_OnFocus
 
 // @f4 0x1420bbbb0
 namespace ns_Scaleform_GFx_AS3_MemoryContextImpl_HeapLimit_OnFreeSegment {
@@ -15052,53 +14838,39 @@ void Scaleform_GFx_AS3_MemoryContextImpl_HeapLimit_OnFreeSegment(HeapLimit* self
 }   // namespace ns_Scaleform_GFx_AS3_MemoryContextImpl_HeapLimit_OnFreeSegment
 
 // @f4 0x1420bbbe0
-namespace ns_Scaleform_GFx_ASMovieRootBase_OnGeolocationEvent {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_ASMovieRootBase_OnGeolocationEvent() {
 }
-}   // namespace ns_Scaleform_GFx_ASMovieRootBase_OnGeolocationEvent
 
 // @f4 0x1420bbbf0
-namespace ns_Scaleform_GFx_AS3_AvmButton_OnGettingKeyboardFocus {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_AvmButton_OnGettingKeyboardFocus() {
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmButton_OnGettingKeyboardFocus
 
 // @f4 0x1420bbc00
-namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_OnGettingKeyboardFocus {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_AvmDisplayObjContainer_OnGettingKeyboardFocus() {
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_OnGettingKeyboardFocus
 
 // @f4 0x1420bbc10
-namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_OnGettingKeyboardFocus {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_AvmInteractiveObj_OnGettingKeyboardFocus() {
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_OnGettingKeyboardFocus
 
 // @f4 0x1420bbc20
-namespace ns_Scaleform_GFx_AS3_AvmSprite_OnGettingKeyboardFocus {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_AvmSprite_OnGettingKeyboardFocus() {
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmSprite_OnGettingKeyboardFocus
 
 // @f4 0x1420bbc40
-namespace ns_Scaleform_GFx_AS3_AvmTextField_OnGettingKeyboardFocus {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_AvmTextField_OnGettingKeyboardFocus() {
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmTextField_OnGettingKeyboardFocus
 
 // @f4 0x1420bbc50
-namespace ns_Scaleform_GFx_InteractiveObject_OnGettingKeyboardFocus {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_InteractiveObject_OnGettingKeyboardFocus() {
 }
-}   // namespace ns_Scaleform_GFx_InteractiveObject_OnGettingKeyboardFocus
 
 // @f4 0x1420bbc60
 namespace ns_Scaleform_GFx_AS3_Stage_OnInsertionAsLevel {
@@ -15359,40 +15131,32 @@ void Scaleform::GFx::AS3::MovieRoot::OnKeyDown(Scaleform::GFx::InteractiveObject
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_OnKeyDown
 
 // @f4 0x1420bbe70
-namespace ns_Scaleform_GFx_AS3_AvmButton_OnKeyEvent {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_AS3_AvmButton_OnKeyEvent()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmButton_OnKeyEvent
 
 // @f4 0x1420bbe80
-namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_OnKeyEvent {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_AS3_AvmDisplayObjContainer_OnKeyEvent()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_OnKeyEvent
 
 // @f4 0x1420bbe90
-namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_OnKeyEvent {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_AS3_AvmInteractiveObj_OnKeyEvent()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_OnKeyEvent
 
 // @f4 0x1420bbea0
-namespace ns_Scaleform_GFx_AS3_AvmSprite_OnKeyEvent {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_AS3_AvmSprite_OnKeyEvent()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmSprite_OnKeyEvent
 
 // @f4 0x1420bbec0
 namespace ns_Scaleform_GFx_AS3_AvmTextField_OnKeyEvent {
@@ -15723,65 +15487,51 @@ void Scaleform::GFx::AS3::MovieRoot::OnKeyUp(Scaleform::GFx::InteractiveObject* 
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_OnKeyUp
 
 // @f4 0x1420bc340
-namespace ns_Scaleform_GFx_AvmTextFieldBase_OnLinkEventEx {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AvmTextFieldBase_OnLinkEventEx() {
 }
-}   // namespace ns_Scaleform_GFx_AvmTextFieldBase_OnLinkEventEx
 
 // @f4 0x1420bc350
-namespace ns_Scaleform_GFx_AS3_AvmButton_OnLosingKeyboardFocus {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_AS3_AvmButton_OnLosingKeyboardFocus()
 {
     return true;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmButton_OnLosingKeyboardFocus
 
 // @f4 0x1420bc360
-namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_OnLosingKeyboardFocus {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_AS3_AvmDisplayObjContainer_OnLosingKeyboardFocus()
 {
     return true;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_OnLosingKeyboardFocus
 
 // @f4 0x1420bc370
-namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_OnLosingKeyboardFocus {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_AS3_AvmInteractiveObj_OnLosingKeyboardFocus()
 {
     return true;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_OnLosingKeyboardFocus
 
 // @f4 0x1420bc380
-namespace ns_Scaleform_GFx_AS3_AvmSprite_OnLosingKeyboardFocus {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_AS3_AvmSprite_OnLosingKeyboardFocus()
 {
     return true;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmSprite_OnLosingKeyboardFocus
 
 // @f4 0x1420bc3a0
-namespace ns_Scaleform_GFx_AS3_AvmTextField_OnLosingKeyboardFocus {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_AS3_AvmTextField_OnLosingKeyboardFocus()
 {
     return true;
 }
-}   // namespace ns_Scaleform_GFx_AS3_AvmTextField_OnLosingKeyboardFocus
 
 // @f4 0x1420bc3b0
-namespace ns_Scaleform_GFx_InteractiveObject_OnLosingKeyboardFocus {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_InteractiveObject_OnLosingKeyboardFocus()
 {
     return true;
 }
-}   // namespace ns_Scaleform_GFx_InteractiveObject_OnLosingKeyboardFocus
 
 // @f4 0x1420bc3c0
 namespace ns_Scaleform_GFx_AS3_AvmButton_OnMouseEvent {
@@ -15921,13 +15671,11 @@ void Scaleform_GFx_InteractiveObject_OnMouseEvent(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_InteractiveObject_OnMouseEvent
 
 // @f4 0x1420bc830
-namespace ns_Scaleform_GFx_InteractiveObject_OnMouseWheelEvent {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_InteractiveObject_OnMouseWheelEvent()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_InteractiveObject_OnMouseWheelEvent
 
 // @f4 0x1420bc840
 namespace ns_Scaleform_GFx_AS3_MovieRoot_OnMovieFocus {

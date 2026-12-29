@@ -94,7 +94,6 @@ void BoundDistanceTracker::UpdateDistance(const NiPoint3& point, const NiAVObjec
 }   // namespace ns_bhkCharacterController_UpdateLODDistance
 
 // @f4 0x141d9a7a0
-namespace ns_bhkCharacterController_SetRotationModifier {
 // Keeps the strongest impulse: when the new magnitude beats the stored one (+0x30C), stores it with its time (+0x310).
 void bhkCharacterController_SetRotationModifier(char* object, float impulse, float time)
 {
@@ -103,7 +102,6 @@ void bhkCharacterController_SetRotationModifier(char* object, float impulse, flo
         *reinterpret_cast<float*>(object + 0x310) = time;
     }
 }
-}   // namespace ns_bhkCharacterController_SetRotationModifier
 
 // @f4 0x141d9a7e0
 namespace ns_bhkCharacterController_ApplyRotationModifier {

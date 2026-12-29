@@ -4,7 +4,6 @@
 #include "fields/hkTrackerLayoutCalculator.h"
 
 // @f4 0x141ac5ef0
-namespace ns_hkTrackerJobQueueLayoutHandler_getReferences {
 extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 extern uint64_t hkTrackerTypeTreeCache_newNode(uint64_t, uint64_t);
 extern uint64_t hkTrackerLayoutCalculator_getLayout(uint64_t, uint64_t);
@@ -53,7 +52,6 @@ void hkTrackerJobQueueLayoutHandler_getReferences(uint64_t self,uint64_t curBloc
   }
   return;
 }
-}   // namespace ns_hkTrackerJobQueueLayoutHandler_getReferences
 
 // @f4 0x141ac6030
 namespace ns_hkTrackerJobQueueLayoutHandler_getSize {
@@ -75,7 +73,6 @@ unsigned __int64 hkTrackerJobQueueLayoutHandler::getSize(hkTrackerTypeTreeNode c
 }   // namespace ns_hkTrackerJobQueueLayoutHandler_getSize
 
 // @f4 0x141ac6040
-namespace ns_hkTrackerJobQueueDynamicDataLayoutHandler_getReferences {
 extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 extern uint64_t hkTrackerTypeTreeCache_newNode(uint64_t, uint64_t);
 extern uint64_t hkTrackerLayoutCalculator_getLayout(uint64_t, uint64_t);
@@ -118,16 +115,13 @@ void hkTrackerJobQueueDynamicDataLayoutHandler_getReferences(uint64_t self,uint6
   }
   return;
 }
-}   // namespace ns_hkTrackerJobQueueDynamicDataLayoutHandler_getReferences
 
 // @f4 0x141ac6160
-namespace ns_hkTrackerJobQueueDynamicDataLayoutHandler_getSize {
 // hkTrackerJobQueueDynamicDataLayoutHandler::getSize - reports the fixed layout size.
 unsigned __int64 hkTrackerJobQueueDynamicDataLayoutHandler_getSize()
 {
     return 0x220;
 }
-}   // namespace ns_hkTrackerJobQueueDynamicDataLayoutHandler_getSize
 
 // @f4 0x141ac6170
 namespace ns_hkTrackerTypeTreeNode_operator_assign {

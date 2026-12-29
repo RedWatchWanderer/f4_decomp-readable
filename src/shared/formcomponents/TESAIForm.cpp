@@ -320,11 +320,9 @@ void* TESAIForm_CopyAIPackageList(char* rcx, char* rdx)
 }   // namespace ns_TESAIForm_CopyAIPackageList
 
 // @f4 0x14014ca70
-namespace ns_TESAIForm_GetAggression {
 unsigned TESAIForm_GetAggression(unsigned* values) {
     return values[2] & 3u;
 }
-}   // namespace ns_TESAIForm_GetAggression
 
 // @f4 0x14014ca80
 namespace ns_TESAIForm_SetAggression {
@@ -566,11 +564,9 @@ void TESAIForm_SetConfidence(Flagged* self, uint8_t mode, bool apply)
 }   // namespace ns_TESAIForm_SetConfidence
 
 // @f4 0x14014cc40
-namespace ns_TESAIForm_GetEnergy {
 unsigned TESAIForm_GetEnergy(unsigned* values) {
     return values[2] >> 5;
 }
-}   // namespace ns_TESAIForm_GetEnergy
 
 // @f4 0x14014cc50
 namespace ns_TESAIForm_SetEnergy {
@@ -845,14 +841,12 @@ void TESAIForm_SetNoSlowApproachAggroRadius(Object* apThis, unsigned char auiArg
 }   // namespace ns_TESAIForm_SetNoSlowApproachAggroRadius
 
 // @f4 0x14014cee0
-namespace ns_TESAIForm_GetAggroRadius {
 uint16_t TESAIForm_GetAggroRadius(const void* table, uint32_t index)
 {
     const char* data = static_cast<const char*>(table);
     const uint16_t* entries = reinterpret_cast<const uint16_t*>(data + 12);
     return entries[index];
 }
-}   // namespace ns_TESAIForm_GetAggroRadius
 
 // @f4 0x14014cef0
 namespace ns_TESAIForm_SetAggroRadius {
@@ -1140,7 +1134,6 @@ void TESAIForm_LoadGame(void* target, Flaggable* source)
 }   // namespace ns_TESAIForm_LoadGame
 
 // @f4 0x14014d0d0
-namespace ns_TESAIForm_lambda_537554c4_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -1153,7 +1146,6 @@ bool TESAIForm_lambda_537554c4_operator_call(const uint32_t& key, void* const& i
     }
     return false;
 }
-}   // namespace ns_TESAIForm_lambda_537554c4_operator_call
 
 // @f4 0x14014d160
 namespace ns_TESAIForm_lambda_62660755_operator_call {
@@ -1170,7 +1162,6 @@ bool TESAIForm_lambda_62660755_operator_call(void* context, void* const& item)
 }   // namespace ns_TESAIForm_lambda_62660755_operator_call
 
 // @f4 0x14014d180
-namespace ns_TESAIForm_lambda_62660755_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -1181,7 +1172,6 @@ bool TESAIForm_lambda_62660755_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_TESAIForm_lambda_62660755_helper_func_cdecl
 
 // @f4 0x14014d1b0
 namespace ns_TESAIForm_scalar_deleting_dtor {
@@ -1240,7 +1230,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_TESAIForm(void) {
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESAIForm
 
 // @f4 0x1429ab7c0
-namespace ns_init_bFixAIPackagesOnLoad {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -1261,7 +1250,6 @@ void InitINISetting_bFixAIPackagesOnLoad_General()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_bFixAIPackagesOnLoad);
 }
-}   // namespace ns_init_bFixAIPackagesOnLoad
 
 // @f4 0x142b57890
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESAIForm {

@@ -811,7 +811,6 @@ void NiQuaternion::FastNormalize()
 }   // namespace ns_NiQuaternion_FastNormalize
 
 // @f4 0x142a6be50
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_AnimationSystemUtils {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -823,10 +822,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_AnimationSystemUtils()
 {
     ISQRT_ADDITIVE_CONSTANT_AnimationSystemUtils = real_3f800a31 / sqrtf(real_3f758559);
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_AnimationSystemUtils
 
 // @f4 0x142a6be70
-namespace ns_init_ISQRT_FACTOR_AnimationSystemUtils {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -842,4 +839,3 @@ void init_ISQRT_FACTOR_AnimationSystemUtils()
     float divisor = sqrtf(base) * base;
     ISQRT_FACTOR_AnimationSystemUtils = numerator / divisor * real_3f800a31;
 }
-}   // namespace ns_init_ISQRT_FACTOR_AnimationSystemUtils

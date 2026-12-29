@@ -1614,7 +1614,6 @@ void* std_Func_impl_Target_type_lambda_ea9bd934()
 }   // namespace ns_std_Func_impl_Target_type_lambda_ea9bd934
 
 // @f4 0x1413559a0
-namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_54a6f70c {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1636,7 +1635,6 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_54a6f70c(ScrapAllocator*, size_
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     return ScrapHeap_Allocate(heap, bytes, 8);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_54a6f70c
 
 // @f4 0x1413559f0
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_ea9bd934 {
@@ -1883,12 +1881,10 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScri
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptSleepEventHandler
 
 // @f4 0x142bf7a00
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptSleepEventHandler {
 // Does nothing (an empty override or callback).
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptSleepEventHandler()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptSleepEventHandler
 
 // @f4 0x142bf7a10
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptSleepEventHandler {

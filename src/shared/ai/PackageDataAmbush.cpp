@@ -8,7 +8,6 @@
 #include "TESForm.h"
 
 // @f4 0x14071fa20
-namespace ns_TESAmbushPackageData_ctor {
 extern void* TESAmbushPackageData_vftable[];
 
 void** TESAmbushPackageData_ctor(void** apThis)
@@ -17,7 +16,6 @@ void** TESAmbushPackageData_ctor(void** apThis)
 	*apThis = TESAmbushPackageData_vftable;
 	return apThis;
 }
-}   // namespace ns_TESAmbushPackageData_ctor
 
 // @f4 0x14071fa80
 namespace ns_TESAmbushPackageData_Copy {
@@ -327,30 +325,24 @@ TESPackageData* TESPackageData::TESPackageData_scalar_deleting_dtor(uint32_t fla
 }   // namespace ns_TESPackageData_scalar_deleting_dtor
 
 // @f4 0x14071fdd0
-namespace ns_TESPackageData_Compare {
 class TESPackageData;
 
 bool TESPackageData_Compare(const TESPackageData*)
 {
     return true;
 }
-}   // namespace ns_TESPackageData_Compare
 
 // @f4 0x14071fde0
-namespace ns_TESPackageData_Copy {
 // Does nothing (an empty override or callback).
 void TESPackageData_Copy()
 {
 }
-}   // namespace ns_TESPackageData_Copy
 
 // @f4 0x14071fdf0
-namespace ns_TESPackageData_InitItem {
 // Does nothing (an empty override or callback).
 void TESPackageData_InitItem()
 {
 }
-}   // namespace ns_TESPackageData_InitItem
 
 // @f4 0x14071fe00
 namespace ns_TESPackageData_LoadGame {

@@ -34,7 +34,6 @@ __int64 init_fMaxAngleDeltaToTurnInPlaceS()
 }   // namespace ns_init_fMaxAngleDeltaToTurnInPlaceS
 
 // @f4 0x142b3f970
-namespace ns_init_fMaxAngleToConsiderFacingAndDirectionAlignedS {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -52,7 +51,6 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_fMaxAngleToConsiderFacingAndDirectionAlignedS);
 }
-}   // namespace ns_init_fMaxAngleToConsiderFacingAndDirectionAlignedS
 
 // @f4 0x142b3fa00
 namespace ns_init_fMaxAngleToCrossBlendS {

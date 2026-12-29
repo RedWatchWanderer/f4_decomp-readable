@@ -3,7 +3,6 @@
 #include <cstdint>
 
 // @f4 0x141de8760
-namespace ns_finishLoadedObjecthkpPrismaticConstraintDataAtoms {
 void hkpPrismaticConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkpPrismaticConstraintDataAtoms(void* object)
@@ -11,17 +10,13 @@ void finishLoadedObjecthkpPrismaticConstraintDataAtoms(void* object)
     if (object != 0)
         hkpPrismaticConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthkpPrismaticConstraintDataAtoms
 
 // @f4 0x141de8780
-namespace ns_cleanupLoadedObjecthkpPrismaticConstraintDataAtoms {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpPrismaticConstraintDataAtoms() {
 }
-}   // namespace ns_cleanupLoadedObjecthkpPrismaticConstraintDataAtoms
 
 // @f4 0x141de8790
-namespace ns_finishLoadedObjecthkpPrismaticConstraintData {
 extern uint8_t hkpPrismaticConstraintData_vftable[];
 extern void hkpPrismaticConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(uint64_t, uint64_t);
 extern void hkpConstraintData_ctor(void);
@@ -35,7 +30,6 @@ void finishLoadedObjecthkpPrismaticConstraintData(uint64_t *p,uint32_t finishing
   }
   return;
 }
-}   // namespace ns_finishLoadedObjecthkpPrismaticConstraintData
 
 // @f4 0x141de87d0
 namespace ns_cleanupLoadedObjecthkpPrismaticConstraintData {
@@ -105,7 +99,6 @@ Obj* hkpPrismaticConstraintData_ctor_hkFinishLoadedObjectFlag(Obj* self, Flag fl
 }   // namespace ns_hkpPrismaticConstraintData_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x142b00380
-namespace ns_init_hkpPrismaticConstraintDataAtomsClass {
 extern unsigned char hkpPrismaticConstraintDataAtomsEnums[];
 extern unsigned char hkpPrismaticConstraintData_AtomsClass_Members[];
 extern unsigned char hkpPrismaticConstraintDataAtomsClass[];
@@ -116,10 +109,8 @@ void init_hkpPrismaticConstraintDataAtomsClass()
 {
     hkClass_ctor(hkpPrismaticConstraintDataAtomsClass, "hkpPrismaticConstraintDataAtoms", 0, 256, 0, 0, hkpPrismaticConstraintDataAtomsEnums, 1, hkpPrismaticConstraintData_AtomsClass_Members, 7, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpPrismaticConstraintDataAtomsClass
 
 // @f4 0x142b003f0
-namespace ns_init_hkpPrismaticConstraintDataClass {
 extern unsigned char hkpPrismaticConstraintDataClass_Members[];
 extern unsigned char hkpConstraintDataClass[];
 extern unsigned char hkpPrismaticConstraintDataClass[];
@@ -130,10 +121,8 @@ void init_hkpPrismaticConstraintDataClass()
 {
     hkClass_ctor(hkpPrismaticConstraintDataClass, "hkpPrismaticConstraintData", hkpConstraintDataClass, 288, 0, 0, 0, 0, hkpPrismaticConstraintDataClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpPrismaticConstraintDataClass
 
 // @f4 0x142b00460
-namespace ns_init_hkpPrismaticConstraintDataTypeInfo {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -158,4 +147,3 @@ void init_hkpPrismaticConstraintDataTypeInfo()
     hkpPrismaticConstraintDataTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkpPrismaticConstraintData;
     hkpPrismaticConstraintDataTypeInfo_m_vtable = parent;
 }
-}   // namespace ns_init_hkpPrismaticConstraintDataTypeInfo

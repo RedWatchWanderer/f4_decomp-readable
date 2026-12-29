@@ -873,7 +873,6 @@ UInt32 Scaleform_UTF8Util_GetCharAt(SPInt index, const char* putf8str, SPInt len
 }   // namespace ns_Scaleform_UTF8Util_GetCharAt
 
 // @f4 0x14211dfb0
-namespace ns_Scaleform_UTF8Util_GetEncodeCharSize {
 // Returns how many bytes a code point takes in UTF-8, using the original 1-6 byte form of the encoding;
 // 0 for values above 0x7FFFFFFF.  src: reasoned name
 int GetUtf8SequenceLength(unsigned int codePoint)
@@ -895,10 +894,8 @@ int GetUtf8SequenceLength(unsigned int codePoint)
     }
     return codePoint <= 0x7FFFFFFF ? 6 : 0;
 }
-}   // namespace ns_Scaleform_UTF8Util_GetEncodeCharSize
 
 // @f4 0x14211e010
-namespace ns_Scaleform_UTF8Util_GetEncodeStringSize {
 // src: PC_PDB_2019 0x14211e010
 
 static inline int GetEncodeCharSize(uint32_t c) {
@@ -924,7 +921,6 @@ int64_t target(const uint16_t* pchar, int64_t length) {
     }
     return size;
 }
-}   // namespace ns_Scaleform_UTF8Util_GetEncodeStringSize
 
 // @f4 0x14211e120
 namespace ns_Scaleform_UTF8Util_GetLength {

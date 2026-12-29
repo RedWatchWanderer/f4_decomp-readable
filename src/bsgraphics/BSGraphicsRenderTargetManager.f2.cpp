@@ -90,7 +90,6 @@ void BSGraphics::RenderTargetManager::UpdateDynamicResolution(const NiPoint3& ar
 }   // namespace ns_BSGraphics_RenderTargetManager_UpdateDynamicResolution
 
 // @f4 0x141d31df0
-namespace ns_BSGraphics_RenderTargetManager_UpdateDynamicResolution_part {
 void BSGraphics_RenderTargetManager_UpdateDynamicResolution_part(uint64_t arg1, uint64_t arg2, float arg3)
 {
     const float value1 = *reinterpret_cast<const float*>(arg1 + 0xf8c);
@@ -105,4 +104,3 @@ void BSGraphics_RenderTargetManager_UpdateDynamicResolution_part(uint64_t arg1, 
         *reinterpret_cast<uint8_t*>(arg1 + 0xfa8) = 1;
     }
 }
-}   // namespace ns_BSGraphics_RenderTargetManager_UpdateDynamicResolution_part

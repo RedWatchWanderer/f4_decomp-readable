@@ -5,12 +5,10 @@
 #include <algorithm>
 
 // @f4 0x1426b5380
-namespace ns_bnet_detail_UgcFilterInfo_IsCategoriesSet {
 bool bnet_detail_UgcFilterInfo_IsCategoriesSet(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   return *reinterpret_cast<const uint64_t *>(bytes + 0x138) > 0;
 }
-}   // namespace ns_bnet_detail_UgcFilterInfo_IsCategoriesSet
 
 // @f4 0x1426b5390
 namespace ns_bnet_detail_UgcFilterInfo_IsContentNameSet {
@@ -552,20 +550,16 @@ bool Object::bnet_detail_UgcFilterInfo_IsContentNameSet()
 }   // namespace ns_bnet_detail_UgcFilterInfo_IsContentNameSet
 
 // @f4 0x1426b53a0
-namespace ns_bnet_detail_UgcFilterInfo_IsCreationClubContentSet {
 uint32_t bnet_detail_UgcFilterInfo_IsCreationClubContentSet(const void* self)
 {
     return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x1251);
 }
-}   // namespace ns_bnet_detail_UgcFilterInfo_IsCreationClubContentSet
 
 // @f4 0x1426b53b0
-namespace ns_bnet_detail_UgcFilterInfo_IsCreationClubStudioModsSet {
 uint32_t bnet_detail_UgcFilterInfo_IsCreationClubStudioModsSet(const void* self)
 {
     return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x1253);
 }
-}   // namespace ns_bnet_detail_UgcFilterInfo_IsCreationClubStudioModsSet
 
 // @f4 0x1426b53c0
 namespace ns_bnet_detail_UgcFilterInfo_IsFranchiseSet {

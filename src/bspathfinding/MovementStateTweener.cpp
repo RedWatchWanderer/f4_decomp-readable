@@ -151,13 +151,11 @@ bool MovementStateTweener_GetAgentSaveType(const MovementStateTweener*)
 }   // namespace ns_MovementStateTweener_GetAgentSaveType
 
 // @f4 0x14254d840
-namespace ns_MovementStateTweener_QClassAgentSaveType {
 // Always true (a trivial override).
 bool MovementStateTweener_QClassAgentSaveType()
 {
     return true;
 }
-}   // namespace ns_MovementStateTweener_QClassAgentSaveType
 
 // @f4 0x14254d850
 namespace ns_MovementStateTweener_GetPipelineStageInterface {
@@ -1093,7 +1091,6 @@ void* IMovementState::MovementStateTransformOverride_scalar_deleting_dtor(unsign
 }   // namespace ns_MovementStateTransformOverride_scalar_deleting_dtor
 
 // @f4 0x14254e5c0
-namespace ns_MovementStateTweener_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1113,7 +1110,6 @@ void* MovementStateTweener_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_MovementStateTweener_scalar_deleting_dtor
 
 // @f4 0x14254e620
 namespace ns_BSTDerivedCreator_MovementStateTweener_MovementAgent_Create {
@@ -1196,7 +1192,6 @@ void init_DEG_1_MovementStateTweener()
 }   // namespace ns_init_DEG_1_MovementStateTweener
 
 // @f4 0x142b3f020
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementStateTweener {
 extern float DEG_15_MovementStateTweener;
 extern float fMaxAngleToConsiderForwardC_MovementStateTweener;
 
@@ -1204,7 +1199,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementStateTweener()
 {
     fMaxAngleToConsiderForwardC_MovementStateTweener = DEG_15_MovementStateTweener;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementStateTweener
 
 // @f4 0x142b3f040
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementStateTweener {
@@ -1242,11 +1236,9 @@ void atexit_autoRegisterMovementStateTweener()
 }   // namespace ns_atexit_autoRegisterMovementStateTweener
 
 // @f4 0x142c03c30
-namespace ns_atexit_MovementStateTweener_QClassAgentType_typeString {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char typeString_MovementStateTweener;
 void BSFixedString_dtor(void *object);
 
 void atexit_MovementStateTweener_QClassAgentType_typeString() { BSFixedString_dtor(&typeString_MovementStateTweener); }
-}   // namespace ns_atexit_MovementStateTweener_QClassAgentType_typeString

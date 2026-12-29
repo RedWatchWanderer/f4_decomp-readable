@@ -23,12 +23,10 @@ BSBehaviorGraphExtraData* BSBehaviorGraphExtraData_CreateClone(BSBehaviorGraphEx
 }   // namespace ns_BSBehaviorGraphExtraData_CreateClone
 
 // @f4 0x141ccb560
-namespace ns_BSBehaviorGraphExtraData_CopyMembers {
 // Does nothing (an empty override or callback).
 void BSBehaviorGraphExtraData_CopyMembers()
 {
 }
-}   // namespace ns_BSBehaviorGraphExtraData_CopyMembers
 
 // @f4 0x141ccb570
 namespace ns_BSBehaviorGraphExtraData_LoadBinary {
@@ -260,7 +258,6 @@ BSBehaviorGraphExtraData::~BSBehaviorGraphExtraData() throw()
 }   // namespace ns_BSBehaviorGraphExtraData_dtor
 
 // @f4 0x141ccb780
-namespace ns_CreateNS_BSBehaviorGraphExtraData_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSBehaviorGraphExtraData_CreateObject();
 
@@ -269,7 +266,6 @@ void CreateNS_BSBehaviorGraphExtraData_Create(void)
     BSBehaviorGraphExtraData_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSBehaviorGraphExtraData_Create
 
 // @f4 0x141ccb790
 namespace ns_BSBehaviorGraphExtraData_ctor {
@@ -345,14 +341,12 @@ const NiRTTI* BSBehaviorGraphExtraData::GetRTTI() const
 }   // namespace ns_BSBehaviorGraphExtraData_GetRTTI
 
 // @f4 0x141ccb840
-namespace ns_BSBehaviorGraphExtraData_KeepForExport {
 class BSBehaviorGraphExtraData;
 
 bool BSBehaviorGraphExtraData_KeepForExport(const BSBehaviorGraphExtraData*)
 {
     return true;
 }
-}   // namespace ns_BSBehaviorGraphExtraData_KeepForExport
 
 // @f4 0x142af4c10
 namespace ns_init_BSBehaviorGraphExtraData_TagS {
@@ -372,7 +366,6 @@ void InitializeBGEDFixedString()
 }   // namespace ns_init_BSBehaviorGraphExtraData_TagS
 
 // @f4 0x142af4c40
-namespace ns_init_BSBehaviorGraphExtraData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSBehaviorGraphExtraData_ms_RTTI;
@@ -384,7 +377,6 @@ void init_BSBehaviorGraphExtraData_ms_RTTI()
 {
     NiRTTI_ctor(&BSBehaviorGraphExtraData_ms_RTTI, "BSBehaviorGraphExtraData", &NiExtraData_ms_RTTI);
 }
-}   // namespace ns_init_BSBehaviorGraphExtraData_ms_RTTI
 
 // @f4 0x142bfe6a0
 namespace ns_atexit_BSBehaviorGraphExtraData_TagS {

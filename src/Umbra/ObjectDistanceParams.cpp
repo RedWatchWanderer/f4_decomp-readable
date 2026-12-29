@@ -9,7 +9,6 @@
 #include "NiPoint3.h"
 
 // @f4 0x1428a9140
-namespace ns_Umbra_ObjectDistanceParams_operator_assign {
 // src: reasoned name — copies a six-word record, align4-ing both pointers.
 int* Umbra_ObjectDistanceParams_operator_assign(int* dst, int* src) {
     int* d = nullptr;
@@ -18,10 +17,8 @@ int* Umbra_ObjectDistanceParams_operator_assign(int* dst, int* src) {
     for (int i = 0; i < 6; ++i) d[i] = s[i];
     return dst;
 }
-}   // namespace ns_Umbra_ObjectDistanceParams_operator_assign
 
 // @f4 0x1428b86a0
-namespace ns_Umbra_ObjectDistanceParams_setMinRelativeContribution {
 inline float* AlignParameters(void* storage)
 {
     if (!storage)
@@ -35,4 +32,3 @@ void Umbra_ObjectDistanceParams_setMinRelativeContribution(void* storage, float 
 {
     AlignParameters(storage)[5] = value;
 }
-}   // namespace ns_Umbra_ObjectDistanceParams_setMinRelativeContribution

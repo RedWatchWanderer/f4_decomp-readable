@@ -766,7 +766,6 @@ void CombatManager::Revert(BGSLoadGameBuffer*) {
 }   // namespace ns_CombatManager_Revert
 
 // @f4 0x141089e40
-namespace ns_CombatManager_QCombatMusicStarted {
 extern float real_ff7fffff;
 
 uint8_t CombatManager_QCombatMusicStarted(uint64_t self)
@@ -779,4 +778,3 @@ uint8_t CombatManager_QCombatMusicStarted(uint64_t self)
         return 0;
     }
 }
-}   // namespace ns_CombatManager_QCombatMusicStarted

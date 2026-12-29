@@ -399,7 +399,6 @@ void NiPSysRotationModifier::Initialize(NiPSysData *pkData, unsigned short usNew
 }   // namespace ns_NiPSysRotationModifier_Initialize
 
 // @f4 0x142af3c70
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysRotationModifier {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysRotationModifier;
@@ -414,10 +413,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysRotationModifier()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysRotationModifier = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysRotationModifier
 
 // @f4 0x142af3c90
-namespace ns_init_ISQRT_FACTOR_NiPSysRotationModifier {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -435,4 +432,3 @@ void init_ISQRT_FACTOR_NiPSysRotationModifier()
 
     ISQRT_FACTOR_NiPSysRotationModifier = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysRotationModifier

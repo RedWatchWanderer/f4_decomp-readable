@@ -417,7 +417,6 @@ unsigned int* BSMultiIndexTriShape_lambda_5712a090_ctor(unsigned int* self, cons
 }   // namespace ns_BSMultiIndexTriShape_lambda_5712a090_ctor
 
 // @f4 0x1428be360
-namespace ns_BSMultiIndexTriShape_lambda_5712a090_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
@@ -427,7 +426,6 @@ bool BSMultiIndexTriShape_lambda_5712a090_operator_call(unsigned int* apValue, v
 		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_BSMultiIndexTriShape_lambda_5712a090_operator_call
 
 // @f4 0x1428be3f0
 namespace ns_BSMultiIndexTriShape_lambda_201c0a4f_operator_call {
@@ -565,7 +563,6 @@ void BSLightingShaderProperty_SetNormalTexture(Owner* owner, RefObject* object)
 }   // namespace ns_BSLightingShaderProperty_SetNormalTexture
 
 // @f4 0x142b4fa40
-namespace ns_init_BSMultiIndexTriShape_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSMultiIndexTriShape_ms_RTTI;
@@ -577,4 +574,3 @@ void init_BSMultiIndexTriShape_ms_RTTI()
 {
     NiRTTI_ctor(&BSMultiIndexTriShape_ms_RTTI, "BSMultiIndexTriShape", &BSTriShape_ms_RTTI);
 }
-}   // namespace ns_init_BSMultiIndexTriShape_ms_RTTI

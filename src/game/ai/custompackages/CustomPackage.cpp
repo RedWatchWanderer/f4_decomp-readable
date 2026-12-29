@@ -672,7 +672,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CustomPackage(
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CustomPackage
 
 // @f4 0x142ab1940
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CustomPackage {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CustomPackage();
 
@@ -680,7 +679,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CustomPackage()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CustomPackage);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CustomPackage
 
 // @f4 0x142ab1950
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CustomPackage {
@@ -757,13 +755,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CustomPackag
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CustomPackage
 
 // @f4 0x142be6650
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CustomPackage {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CustomPackage()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CustomPackage
 
 // @f4 0x142be6660
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CustomPackage {

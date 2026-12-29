@@ -5,31 +5,25 @@
 #include <intrin.h>
 
 // @f4 0x141dea010
-namespace ns_hkcdPlanarGeometryPrimitives_Plane_staticClass {
 extern unsigned char hkcdPlanarGeometryPrimitivesPlaneClass[];
 
 void* hkcdPlanarGeometryPrimitives_Plane_staticClass()
 {
     return hkcdPlanarGeometryPrimitivesPlaneClass;
 }
-}   // namespace ns_hkcdPlanarGeometryPrimitives_Plane_staticClass
 
 // @f4 0x141dea020
-namespace ns_finishLoadedObjecthkcdPlanarGeometryPrimitivesPlane {
 // src: PC_PDB_2019 0x141dea020
 extern "C" void hkcdPlanarGeometryPrimitives_Plane_ctor(void* p);
 
 extern "C" void finishLoadedObjecthkcdPlanarGeometryPrimitivesPlane(void* p) {
     if (p) hkcdPlanarGeometryPrimitives_Plane_ctor(p);
 }
-}   // namespace ns_finishLoadedObjecthkcdPlanarGeometryPrimitivesPlane
 
 // @f4 0x141dea040
-namespace ns_cleanupLoadedObjecthkcdPlanarGeometryPrimitivesPlane {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdPlanarGeometryPrimitivesPlane() {
 }
-}   // namespace ns_cleanupLoadedObjecthkcdPlanarGeometryPrimitivesPlane
 
 // @f4 0x141dea050
 namespace ns_hkcdPlanarGeometryPrimitives_Plane_operator_new {
@@ -47,7 +41,6 @@ void * hkcdPlanarGeometryPrimitives::Plane::operator new(unsigned __int64, void 
 }   // namespace ns_hkcdPlanarGeometryPrimitives_Plane_operator_new
 
 // @f4 0x142b01ea0
-namespace ns_init_hkcdPlanarGeometryPrimitivesPlaneClass {
 // src: reasoned
 extern uint8_t hkcdPlanarGeometryPrimitivesPlaneClass[];
 // src: reasoned
@@ -88,4 +81,3 @@ void RegisterHkClass_hkcdPlanarGeometryPrimitivesPlane() {
         0,
         0);
 }
-}   // namespace ns_init_hkcdPlanarGeometryPrimitivesPlaneClass

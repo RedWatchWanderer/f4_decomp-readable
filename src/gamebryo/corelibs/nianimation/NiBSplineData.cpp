@@ -53,7 +53,6 @@ void NiBSplineData_LoadBinary(int64_t self,int64_t kStream)
 }   // namespace ns_NiBSplineData_LoadBinary
 
 // @f4 0x141c35320
-namespace ns_NiBSplineData_LinkObject {
 void NiObject_LinkObject();
 
 void NiBSplineData_LinkObject(void)
@@ -61,10 +60,8 @@ void NiBSplineData_LinkObject(void)
     NiObject_LinkObject();
     return;
 }
-}   // namespace ns_NiBSplineData_LinkObject
 
 // @f4 0x141c35330
-namespace ns_NiBSplineData_RegisterStreamables {
 void NiObject_RegisterStreamables();
 
 void NiBSplineData_RegisterStreamables(void)
@@ -72,7 +69,6 @@ void NiBSplineData_RegisterStreamables(void)
     NiObject_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiBSplineData_RegisterStreamables
 
 // @f4 0x141c35340
 namespace ns_NiBSplineData_SaveBinary {
@@ -614,7 +610,6 @@ void NiBSplineData::GetCompactedValueDegree3(float fTime, float* afPos,
 }   // namespace ns_NiBSplineData_GetCompactedValueDegree3
 
 // @f4 0x141c35c50
-namespace ns_CreateNS_NiBSplineData_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiBSplineData_CreateObject();
 
@@ -623,7 +618,6 @@ void CreateNS_NiBSplineData_Create(void)
     NiBSplineData_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiBSplineData_Create
 
 // @f4 0x141c35c60
 namespace ns_NiStreamLoadBinary_short_uint {
@@ -970,7 +964,6 @@ float Floats::NiBSplineBasis_float_3_GetValue(int i) const
 }   // namespace ns_NiBSplineBasis_float_3_GetValue
 
 // @f4 0x142af15f0
-namespace ns_init_NiBSplineData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBSplineData_ms_RTTI;
@@ -982,4 +975,3 @@ void init_NiBSplineData_ms_RTTI()
 {
     NiRTTI_ctor(&NiBSplineData_ms_RTTI, "NiBSplineData", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_NiBSplineData_ms_RTTI

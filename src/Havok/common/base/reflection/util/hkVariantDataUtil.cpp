@@ -9,7 +9,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x141932690
-namespace ns_hkVariantDataUtil_getReal {
 float hkVariantDataUtil_getReal(int type, const void* data)
 {
     switch (type)
@@ -25,7 +24,6 @@ float hkVariantDataUtil_getReal(int type, const void* data)
         return 0.0f;
     }
 }
-}   // namespace ns_hkVariantDataUtil_getReal
 
 // @f4 0x1419326c0
 namespace ns_hkVariantDataUtil_setReal {
@@ -187,7 +185,6 @@ void __cdecl hkVariantDataUtil::setInt( hkClassMember::Type type, void* data, hk
 }   // namespace ns_hkVariantDataUtil_setInt
 
 // @f4 0x141932840
-namespace ns_hkVariantDataUtil_setInt_2 {
 void hkVariantDataUtil_setInt(int code, void* arg, void* arg2);
 
 void hkVariantDataUtil_setInt_2(int code, int value, void* arg, void* arg2)
@@ -197,15 +194,12 @@ void hkVariantDataUtil_setInt_2(int code, int value, void* arg, void* arg2)
     else
         hkVariantDataUtil_setInt(code, arg, arg2);
 }
-}   // namespace ns_hkVariantDataUtil_setInt_2
 
 // @f4 0x141932870
-namespace ns_hkVariantDataUtil_getString {
 // src: PC_PDB_2019 0x141932870
 unsigned long long hkVariantDataUtil_getString(int code, void* p) {
     switch (code) { case 0x1d: return *(unsigned long long*)p; case 0x21: return *(unsigned long long*)p & 0xfffffffffffffffeULL; default: return 0; }
 }
-}   // namespace ns_hkVariantDataUtil_getString
 
 // @f4 0x141932890
 namespace ns_hkVariantDataUtil_setString {
@@ -775,7 +769,6 @@ int hkArrayBase::hkVariantDataUtil_getArraySize() const
 }   // namespace ns_hkVariantDataUtil_getArraySize
 
 // @f4 0x141932fb0
-namespace ns_hkVariantDataUtil_reserveArray {
 // addr: 0x141932fb0
 // src: reasoned
 
@@ -791,10 +784,8 @@ void* hkVariantDataUtil_reserveArray(void* array, int type, const void* klass, i
     hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, array, numElem, elemSize);
     return *(void**)array;
 }
-}   // namespace ns_hkVariantDataUtil_reserveArray
 
 // @f4 0x141933000
-namespace ns_hkVariantDataUtil_calcElementSize {
 extern uint64_t hkClass_getObjectSize(uint64_t);
 extern uint64_t hkClassMember_getClassMemberTypeProperties(void);
 
@@ -810,7 +801,6 @@ uint64_t hkVariantDataUtil_calcElementSize(int type,uint64_t cls)
   classMemberTypeProperties = hkClassMember_getClassMemberTypeProperties();
   return (uint64_t)(uint32_t)(int)*(short *)(classMemberTypeProperties + 0x10);
 }
-}   // namespace ns_hkVariantDataUtil_calcElementSize
 
 // @f4 0x141933030
 namespace ns_hkVariantDataUtil_calcNumReals {
@@ -1131,7 +1121,6 @@ void __cdecl hkVariantDataUtil::convertTypeToInt32Array(hkClassMember::Type type
 }   // namespace ns_hkVariantDataUtil_convertTypeToInt32Array
 
 // @f4 0x141933850
-namespace ns_hkVariantDataUtil_convertInt32ToTypeArray {
 extern "C" {
     void hkVariantDataUtil_convertTypeToBoolArray(int mode, const void* src, void* dst, int count);
     void hkString_memCpy(void* dst, const void* src, int bytes);
@@ -1172,10 +1161,8 @@ void LocalFn(const int* src, int type, void* dst, int count) {
         break;
     }
 }
-}   // namespace ns_hkVariantDataUtil_convertInt32ToTypeArray
 
 // @f4 0x1419339f0
-namespace ns_hkVariantDataUtil_convertUint32ToTypeArray {
 extern "C" {
     void hkVariantDataUtil_convertTypeToBoolArray(int mode, const void* src, void* dst, int count);
     void hkString_memCpy(void* dst, const void* src, int bytes);
@@ -1216,10 +1203,8 @@ void LocalFn(const unsigned int* src, int type, void* dst, int count) {
         break;
     }
 }
-}   // namespace ns_hkVariantDataUtil_convertUint32ToTypeArray
 
 // @f4 0x141933b90
-namespace ns_hkVariantDataUtil_convertInt64ToTypeArray {
 extern "C" {
     void hkVariantDataUtil_convertTypeToBoolArray(int mode, const void* src, void* dst, int count);
     void hkString_memCpy(void* dst, const void* src, int bytes);
@@ -1260,7 +1245,6 @@ void LocalFn(const unsigned long long* src, int type, void* dst, int count) {
         break;
     }
 }
-}   // namespace ns_hkVariantDataUtil_convertInt64ToTypeArray
 
 // @f4 0x141933d30
 namespace ns_hkVariantDataUtil_convertTypeToBoolArray {

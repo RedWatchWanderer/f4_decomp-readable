@@ -24,7 +24,6 @@
 #include "BSFixedString.h"
 
 // @f4 0x1427b64f0
-namespace ns_BSPrecomputedVisibility_BSVisDB_NameContext_ctor {
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
 
 void* BSPrecomputedVisibility_BSVisDB_NameContext_ctor(char* apThis, const char* apName)
@@ -32,7 +31,6 @@ void* BSPrecomputedVisibility_BSVisDB_NameContext_ctor(char* apThis, const char*
 	*reinterpret_cast<void**>(apThis + 0x108) = BSResource_PrepareName(apThis, 0x104, apName, "vis\\");
 	return apThis;
 }
-}   // namespace ns_BSPrecomputedVisibility_BSVisDB_NameContext_ctor
 
 // @f4 0x1427b6540
 namespace ns_BSPrecomputedVisibility_BSVisDB_DBTraits_Create {
@@ -148,7 +146,6 @@ extern "C" void BSPrecomputedVisibility_BSVisDB_DBTraits_Destroy(RefCounted** se
 }   // namespace ns_BSPrecomputedVisibility_BSVisDB_DBTraits_Destroy
 
 // @f4 0x1427b6730
-namespace ns_BSPrecomputedVisibility_BSVisDB_DBTraits_IsReleasable {
 // True when there is no object, or its first field is 1.
 bool BSPrecomputedVisibility_BSVisDB_DBTraits_IsReleasable(void* context, const uint32_t* const* holder)
 {
@@ -158,7 +155,6 @@ bool BSPrecomputedVisibility_BSVisDB_DBTraits_IsReleasable(void* context, const 
     }
     return false;
 }
-}   // namespace ns_BSPrecomputedVisibility_BSVisDB_DBTraits_IsReleasable
 
 // @f4 0x1427b67f0
 namespace ns_BSPrecomputedVisibility_BSVisDB_KillSDM {
@@ -1557,7 +1553,6 @@ ResourceEntry *Cache::Acquire<lambda_fdd9da55a7f0aab0873dd2156f6b52fd>(
 }   // namespace ns_BSResource_REntryCache_Acquire_lambda_fdd9da55
 
 // @f4 0x1427b7310
-namespace ns_BSTIntrusiveRBTree_Iterate_BSPrecomputedVisibility {
 // src: REASONED finds the neighboring node in tree order, ignoring the tagged parent color.
 const uintptr_t* FindNextTreeNodeWithParentTagAt28(const uintptr_t* node) {
     const uintptr_t* result = nullptr;
@@ -1586,7 +1581,6 @@ const uintptr_t* FindNextTreeNodeWithParentTagAt28(const uintptr_t* node) {
     }
     return result;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Iterate_BSPrecomputedVisibility
 
 // @f4 0x1427b7380
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_30730e65 {
@@ -1658,7 +1652,6 @@ void BSResource_EntryBucketQueue_Process_lambda_30730e65(SlotRing* ring, NodeSin
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_30730e65
 
 // @f4 0x1427b7470
-namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BSVisDB {
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB_2(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB(TreeNode** root, TreeNode* node);
 
@@ -1714,10 +1707,8 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleTy
     }
     return done;
 }
-}   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BSVisDB
 
 // @f4 0x1427b75b0
-namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BSVisDB_2 {
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB_2(TreeNode** root, TreeNode* node);
 
@@ -1773,10 +1764,8 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleTy
     }
     return done;
 }
-}   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BSVisDB_2
 
 // @f4 0x1427b76f0
-namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSVisDB {
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSVisDB(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_right;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -1845,10 +1834,8 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
     l->m_parentColor |= (unsigned __int64)(RbNode*)parent2;
     return true;
 }
-}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSVisDB
 
 // @f4 0x1427b7840
-namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSVisDB_2 {
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSVisDB_2(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_left;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -1917,7 +1904,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
     l->m_parentColor |= (unsigned __int64)(RbNode*)parent2;
     return true;
 }
-}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSVisDB_2
 
 // @f4 0x1427b7990
 namespace ns_BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB {
@@ -1961,7 +1947,6 @@ void RotateTaggedTreeLeft(TaggedTreeNo*& root, TaggedTreeNo* node)
 }   // namespace ns_BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB
 
 // @f4 0x1427b7a00
-namespace ns_BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB_2 {
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
 void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
     uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[2]);
@@ -1987,7 +1972,6 @@ void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
     }
     pivot[5] = (pivot[5] & 1) | oldParent;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB_2
 
 // @f4 0x1427b7a70
 namespace ns_BSResource_StreamRequestGetStreamKey_BSPrecomputedVisibility {
@@ -2015,11 +1999,9 @@ void* Owner::BSResource_StreamRequestGetStreamKey_BSPrecomputedVisibility()
 }   // namespace ns_BSResource_StreamRequestGetStreamKey_BSPrecomputedVisibility
 
 // @f4 0x1427b7a90
-namespace ns_std_move_BSTSmartPointer {
 void* std_move_BSTSmartPointer(void* self) {
     return self;
 }
-}   // namespace ns_std_move_BSTSmartPointer
 
 // @f4 0x1427b7aa0
 namespace ns_BSTObjectArena_ctor_BSPrecomputedVisibility {
@@ -2186,7 +2168,6 @@ EntryDBBase::EntryDBBase()
 }   // namespace ns_BSResource_EntryDBBase_ctor_BSPrecomputedVisibility
 
 // @f4 0x1427b7d00
-namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BSPrecomputedVisibility {
 void BSTLocklessQueue_ObjQueueBase_ctor_BSPrecomputedVisibility(void* apThis);
 
 void* BSTLocklessQueue_ObjMultiProdCons_ctor_BSPrecomputedVisibility(void* apThis)
@@ -2194,7 +2175,6 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_BSPrecomputedVisibility(void* apThi
 	BSTLocklessQueue_ObjQueueBase_ctor_BSPrecomputedVisibility(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BSPrecomputedVisibility
 
 // @f4 0x1427b7d20
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSPrecomputedVisibility {
@@ -2246,7 +2226,6 @@ VisibilityRequestQueue::VisibilityRequestQueue() {
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSPrecomputedVisibility
 
 // @f4 0x1427b7f30
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSPrecomputedVisibility {
 extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
 
 void* BSTLocklessQueue_PtrMultiProdCons_ctor_BSPrecomputedVisibility(void* apArg1)
@@ -2258,7 +2237,6 @@ void* BSTLocklessQueue_PtrMultiProdCons_ctor_BSPrecomputedVisibility(void* apArg
     *(int*)((uint8_t*)apArg1 + 0x580) = 0;
     return apArg1;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSPrecomputedVisibility
 
 // @f4 0x1427b7f70
 namespace ns_BSResource_REntryCache_ctor_BSPrecomputedVisibility {
@@ -2393,7 +2371,6 @@ BigObject* InitBigObject(BigObject* self)
 }   // namespace ns_BSResource_Streamer_ctor_BSPrecomputedVisibility
 
 // @f4 0x1427b80e0
-namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSPrecomputedVisibility_BSVisDB_ArgsType {
 void BSFixedString_ctor_2(void*);
 
 void* BSResource_EntryDBTraits_CArgs_ctor_BSPrecomputedVisibility_BSVisDB_ArgsType(void* apArg1)
@@ -2402,10 +2379,8 @@ void* BSResource_EntryDBTraits_CArgs_ctor_BSPrecomputedVisibility_BSVisDB_ArgsTy
     BSFixedString_ctor_2(ptr);
     return apArg1;
 }
-}   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSPrecomputedVisibility_BSVisDB_ArgsType
 
 // @f4 0x1427b8100
-namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSPrecomputedVisibility_BSVisDB_BSVisDB {
 void BSFixedString_ctor_2(void*, void*);
 
 void* BSResource_EntryDBTraits_CArgs_ctor_BSPrecomputedVisibility_BSVisDB_BSVisDB(void* apArg1, void* apArg2)
@@ -2415,10 +2390,8 @@ void* BSResource_EntryDBTraits_CArgs_ctor_BSPrecomputedVisibility_BSVisDB_BSVisD
     BSFixedString_ctor_2(ptr1, ptr2);
     return apArg1;
 }
-}   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSPrecomputedVisibility_BSVisDB_BSVisDB
 
 // @f4 0x1427b8120
-namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSPrecomputedVisibility_BSVisDB_BSVisDB_2 {
 void BSFixedString_ctor(void*);
 
 void* BSResource_EntryDBTraits_CArgs_ctor_BSPrecomputedVisibility_BSVisDB_BSVisDB_2(void* apArg1)
@@ -2427,7 +2400,6 @@ void* BSResource_EntryDBTraits_CArgs_ctor_BSPrecomputedVisibility_BSVisDB_BSVisD
     BSFixedString_ctor(ptr);
     return apArg1;
 }
-}   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSPrecomputedVisibility_BSVisDB_BSVisDB_2
 
 // @f4 0x1427b81b0
 namespace ns_BSTObjectArena_dtor_BSPrecomputedVisibility {
@@ -2695,7 +2667,6 @@ ResourcePointer& ResourcePointer::BSTSmartPointer_operator_assign_BSVisDB(Shader
 }   // namespace ns_BSTSmartPointer_operator_assign_BSVisDB
 
 // @f4 0x1427b8540
-namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_BSPrecomputedVisibility {
 void BSFixedString_operator_assign(void*, void*);
 
 void* BSResource_EntryDBTraits_CArgs_operator_assign_BSPrecomputedVisibility(void* apArg1, void* apArg2)
@@ -2705,7 +2676,6 @@ void* BSResource_EntryDBTraits_CArgs_operator_assign_BSPrecomputedVisibility(voi
     BSFixedString_operator_assign(ptr1, ptr2);
     return apArg1;
 }
-}   // namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_BSPrecomputedVisibility
 
 // @f4 0x1427b86c0
 namespace ns_BSResource_EntryDB_scalar_deleting_dtor_BSPrecomputedVisibility {
@@ -2740,7 +2710,6 @@ PooledObject* PooledObject::BSResource_EntryDB_scalar_deleting_dtor_BSPrecompute
 }   // namespace ns_BSResource_EntryDB_scalar_deleting_dtor_BSPrecomputedVisibility
 
 // @f4 0x1427b8720
-namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSPrecomputedVisibility {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -2760,7 +2729,6 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSPrecomputedVisibilit
     }
     return apArg1;
 }
-}   // namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSPrecomputedVisibility
 
 // @f4 0x1427b8790
 namespace ns_BSResource_Streamer_AcquireEntry_BSPrecomputedVisibility {
@@ -2885,7 +2853,6 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl_BSPrecomputedVisibility(void* a
 }   // namespace ns_BSResource_REntryCache_AcquireIfExistImpl_BSPrecomputedVisibility
 
 // @f4 0x1427b8910
-namespace ns_BSResource_REntryCache_AcquireReadCtrl_BSPrecomputedVisibility {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 
 static inline long CompareExchange(volatile long* addr, volatile long& exchange, volatile long& comparand)
@@ -2928,7 +2895,6 @@ void BSResource_REntryCache_AcquireReadCtrl_BSPrecomputedVisibility(volatile lon
         cur &= 0x7fffffff;
     }
 }
-}   // namespace ns_BSResource_REntryCache_AcquireReadCtrl_BSPrecomputedVisibility
 
 // @f4 0x1427b89a0
 namespace ns_BSResource_REntryCache_AcquireWriteCtrl_BSPrecomputedVisibility {
@@ -2959,7 +2925,6 @@ void BSResource_REntryCache_AcquireWriteCtrl_BSPrecomputedVisibility(Ctrl* apCtr
 }   // namespace ns_BSResource_REntryCache_AcquireWriteCtrl_BSPrecomputedVisibility
 
 // @f4 0x1427b8a20
-namespace ns_BSTObjectArena_Add_BSPrecomputedVisibility {
 void** BSTObjectArena_Reserve_BSPrecomputedVisibility(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
@@ -2970,7 +2935,6 @@ uint32_t BSTObjectArena_Add_BSPrecomputedVisibility(PointerBlockPool* pool, void
         *slot = *value;
     return pool->count - 1;
 }
-}   // namespace ns_BSTObjectArena_Add_BSPrecomputedVisibility
 
 // @f4 0x1427b8a50
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSPrecomputedVisibility {
@@ -3060,7 +3024,6 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSPrecomputedVisibilit
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSPrecomputedVisibility
 
 // @f4 0x1427b8b60
-namespace ns_BSTObjectArena_Begin_BSPrecomputedVisibility {
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -3088,7 +3051,6 @@ Cursor* BSTObjectArena_Begin_BSPrecomputedVisibility(Container* container, Curso
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_Begin_BSPrecomputedVisibility
 
 // @f4 0x1427b8bd0
 namespace ns_BSResource_EntryDBBase_CallFactoryCreate_BSPrecomputedVisibility {
@@ -3250,7 +3212,6 @@ void BSTObjectArena_Clear_BSPrecomputedVisibility(ObjectArena* arena, bool relea
 }   // namespace ns_BSTObjectArena_Clear_BSPrecomputedVisibility
 
 // @f4 0x1427b8dc0
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSPrecomputedVisibility {
 extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
 
 void BSTLocklessQueue_PtrMultiProdCons_Clear_BSPrecomputedVisibility(void* apArg1)
@@ -3261,7 +3222,6 @@ void BSTLocklessQueue_PtrMultiProdCons_Clear_BSPrecomputedVisibility(void* apArg
     *(int*)((uint8_t*)apArg1 + 0x480) = 0;
     *(int*)((uint8_t*)apArg1 + 0x580) = 0;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSPrecomputedVisibility
 
 // @f4 0x1427b8e00
 namespace ns_BSResource_REntryCache_Clear_BSPrecomputedVisibility {
@@ -3443,14 +3403,12 @@ ExtendedRecord* BSResource_REntryCache_Create_BSPrecomputedVisibility(const void
 }   // namespace ns_BSResource_REntryCache_Create_BSPrecomputedVisibility
 
 // @f4 0x1427b9160
-namespace ns_BSResource_EntryDB_BSPrecomputedVisibility_BSVisDB_DBTraits_Demand {
 void BSResource_EntryDBBase_Demand_BSPrecomputedVisibility_BSVisDB_char(unsigned __int64, unsigned int, unsigned __int64, unsigned __int64, unsigned char, unsigned __int64);
 
 void BSResource_EntryDB_BSPrecomputedVisibility_BSVisDB_DBTraits_Demand(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned __int64 auiArg4)
 {
 	BSResource_EntryDBBase_Demand_BSPrecomputedVisibility_BSVisDB_char(auiArg0 + 0x100, 0, auiArg1, auiArg2, (unsigned char)auiArg3, auiArg4);
 }
-}   // namespace ns_BSResource_EntryDB_BSPrecomputedVisibility_BSVisDB_DBTraits_Demand
 
 // @f4 0x1427b9190
 namespace ns_BSResource_EntryDBBase_Demand_BSPrecomputedVisibility_BSVisDB_char {
@@ -3503,14 +3461,12 @@ found:
 }   // namespace ns_BSResource_EntryDBBase_Demand_BSPrecomputedVisibility_BSVisDB_char
 
 // @f4 0x1427b92a0
-namespace ns_BSResource_EntryDBBase_Demand_BSPrecomputedVisibility_BSVisDB_ID {
 void BSResource_EntryDBBase_Demand_BSPrecomputedVisibility_BSVisDB_char(unsigned __int64, unsigned int, unsigned __int64, unsigned __int64, unsigned char, unsigned __int64);
 
 void BSResource_EntryDBBase_Demand_BSPrecomputedVisibility_BSVisDB_ID(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned __int64 auiArg4)
 {
 	BSResource_EntryDBBase_Demand_BSPrecomputedVisibility_BSVisDB_char(auiArg0, 0, auiArg1, auiArg2, (unsigned char)auiArg3, auiArg4);
 }
-}   // namespace ns_BSResource_EntryDBBase_Demand_BSPrecomputedVisibility_BSVisDB_ID
 
 // @f4 0x1427b92d0
 namespace ns_BSResource_EntryDBBase_DemandEntry_BSPrecomputedVisibility {
@@ -3593,13 +3549,11 @@ int BSResource_EntryDBBase_DemandEntry_BSPrecomputedVisibility(void* first, cons
 }   // namespace ns_BSResource_EntryDBBase_DemandEntry_BSPrecomputedVisibility
 
 // @f4 0x1427b93f0
-namespace ns_BSResource_EntryDB_DoLoadIfSameOrBetter_BSPrecomputedVisibility {
 void BSResource_EntryDBBase_PopIfSameOrBetter_BSPrecomputedVisibility(void *adjusted, void *value, bool flag);
 
 void BSResource_EntryDB_DoLoadIfSameOrBetter_BSPrecomputedVisibility(void *object, void *value) {
   BSResource_EntryDBBase_PopIfSameOrBetter_BSPrecomputedVisibility(static_cast<char *>(object) + 0x100, value, true);
 }
-}   // namespace ns_BSResource_EntryDB_DoLoadIfSameOrBetter_BSPrecomputedVisibility
 
 // @f4 0x1427b9400
 namespace ns_BSResource_EntryDB_DoMergeLoadsFromTo_BSPrecomputedVisibility {
@@ -3620,7 +3574,6 @@ void BSResource_EntryDB_DoMergeLoadsFromTo_BSPrecomputedVisibility(Object* apArg
 }   // namespace ns_BSResource_EntryDB_DoMergeLoadsFromTo_BSPrecomputedVisibility
 
 // @f4 0x1427b9500
-namespace ns_BSResource_EntryDB_FlushReleases_BSPrecomputedVisibility {
 void BSResource_EntryBucketQueue_Process_lambda_30730e65(void* arg0, void* arg1);
 
 void BSResource_EntryDB_FlushReleases_BSPrecomputedVisibility(void* base)
@@ -3629,7 +3582,6 @@ void BSResource_EntryDB_FlushReleases_BSPrecomputedVisibility(void* base)
     void* local = p;
     BSResource_EntryBucketQueue_Process_lambda_30730e65((char*)p + 0x2600, &local);
 }
-}   // namespace ns_BSResource_EntryDB_FlushReleases_BSPrecomputedVisibility
 
 // @f4 0x1427b9540
 namespace ns_BSResource_EntryDBBase_GetEntry_BSPrecomputedVisibility {
@@ -3674,7 +3626,6 @@ bool BSResource_EntryDBBase_GetEntry_BSPrecomputedVisibility(Owner* owner, void*
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_BSPrecomputedVisibility
 
 // @f4 0x1427b9600
-namespace ns_BSTSingletonSDM_InitSDM_BSVisDB {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSVisDB[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSVisDB;
 void* BSResource_EntryDB_BSPrecomputedVisibility_BSVisDB_DBTraits_ctor(void*);
@@ -3686,10 +3637,8 @@ void BSTSingletonSDM_InitSDM_BSVisDB()
         BSTSingletonSDMBase_pinstanceS_BSVisDB = BSResource_EntryDB_BSPrecomputedVisibility_BSVisDB_DBTraits_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSVisDB);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSVisDB
 
 // @f4 0x1427b9630
-namespace ns_BSTSingletonSDMBase_InitSDM_BSVisDB {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSVisDB[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSVisDB;
 void* BSResource_EntryDB_BSPrecomputedVisibility_BSVisDB_DBTraits_ctor(void*);
@@ -3701,7 +3650,6 @@ void BSTSingletonSDMBase_InitSDM_BSVisDB()
         BSTSingletonSDMBase_pinstanceS_BSVisDB = BSResource_EntryDB_BSPrecomputedVisibility_BSVisDB_DBTraits_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSVisDB);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSVisDB
 
 // @f4 0x1427b9660
 namespace ns_BSTIntrusiveRBTree_Insert_BSPrecomputedVisibility {
@@ -3941,28 +3889,22 @@ void* PopPointer(LockFreePointerRing* ring)
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSPrecomputedVisibility
 
 // @f4 0x1427b9b20
-namespace ns_BSResource_REntryCache_NoOpFunctor_BSPrecomputedVisibility {
 // Does nothing (an empty override or callback).
 void BSResource_REntryCache_NoOpFunctor_BSPrecomputedVisibility()
 {
 }
-}   // namespace ns_BSResource_REntryCache_NoOpFunctor_BSPrecomputedVisibility
 
 // @f4 0x1427b9b30
-namespace ns_BSTObjectArena_PageEnd_BSPrecomputedVisibility {
 void* BSTObjectArena_PageEnd_BSPrecomputedVisibility(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x400);
 }
-}   // namespace ns_BSTObjectArena_PageEnd_BSPrecomputedVisibility
 
 // @f4 0x1427b9b40
-namespace ns_BSTObjectArena_PageEndT_BSPrecomputedVisibility {
 void* BSTObjectArena_PageEndT_BSPrecomputedVisibility(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x400);
 }
-}   // namespace ns_BSTObjectArena_PageEndT_BSPrecomputedVisibility
 
 // @f4 0x1427b9d00
 namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSPrecomputedVisibility {
@@ -4654,14 +4596,12 @@ int BSResource_EntryDBBase_Request_BSPrecomputedVisibility_BSVisDB_char(Containe
 }   // namespace ns_BSResource_EntryDBBase_Request_BSPrecomputedVisibility_BSVisDB_char
 
 // @f4 0x1427bab00
-namespace ns_BSResource_EntryDBBase_Request_BSPrecomputedVisibility_BSVisDB_ID {
 void BSResource_EntryDBBase_Request_BSPrecomputedVisibility_BSVisDB_char(unsigned __int64, unsigned int, unsigned __int64, unsigned __int64, unsigned char, unsigned int, unsigned __int64);
 
 void BSResource_EntryDBBase_Request_BSPrecomputedVisibility_BSVisDB_ID(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
 {
 	BSResource_EntryDBBase_Request_BSPrecomputedVisibility_BSVisDB_char(auiArg0, 0, auiArg1, auiArg2, (unsigned char)auiArg3, (unsigned int)auiArg4, auiArg5);
 }
-}   // namespace ns_BSResource_EntryDBBase_Request_BSPrecomputedVisibility_BSVisDB_ID
 
 // @f4 0x1427bab30
 namespace ns_BSResource_Streamer_Request_BSPrecomputedVisibility {
@@ -4744,7 +4684,6 @@ bool BSResource_Streamer_Request_BSPrecomputedVisibility(Registry* registry, Bin
 }   // namespace ns_BSResource_Streamer_Request_BSPrecomputedVisibility
 
 // @f4 0x1427bac20
-namespace ns_BSResource_EntryDBBase_RequestEntry_BSPrecomputedVisibility {
 int BSResource_EntryDBBaseUtil_RequestEntryAction(void* object, uint64_t key, int* status, int value);
 void BSResource_RHandleType_operator_assign_BSPrecomputedVisibility(void* other, uint64_t key);
 int BSResource_EntryDBBase_QueueToStreamer_BSPrecomputedVisibility(void* object, void* first, uint64_t key, int value, void* extra);
@@ -4759,7 +4698,6 @@ int BSResource_EntryDBBase_RequestEntry_BSPrecomputedVisibility(void* object, vo
     }
     return result;
 }
-}   // namespace ns_BSResource_EntryDBBase_RequestEntry_BSPrecomputedVisibility
 
 // @f4 0x1427bacb0
 namespace ns_BSResource_Streamer_Reschedule_BSPrecomputedVisibility {
@@ -5297,13 +5235,10 @@ void BSResource_Streamer_UnscheduleRequest_BSPrecomputedVisibility(Object* objec
 }   // namespace ns_BSResource_Streamer_UnscheduleRequest_BSPrecomputedVisibility
 
 // @f4 0x1427bb710
-namespace ns_BSResource_EntryDB_BSPrecomputedVisibility_BSVisDB_DBTraits_UserFlush {
 // Returns zero.
 int BSResource_EntryDB_BSPrecomputedVisibility_BSVisDB_DBTraits_UserFlush() { return 0; }
-}   // namespace ns_BSResource_EntryDB_BSPrecomputedVisibility_BSVisDB_DBTraits_UserFlush
 
 // @f4 0x142b49b50
-namespace ns_init_BSPrecomputedVisibility_BSVisDB_VisID {
 // Tail-call stub: the shared symbol map has no name at 0x142b49b50.
 // src: disassembled entry (no RTTI/string/mapping provenance available).
 extern "C" char BSPrecomputedVisibility_BSVisDB_VisID[];
@@ -5313,4 +5248,3 @@ void init_BSPrecomputedVisibility_BSVisDB_VisID()
 {
     BSResource_ID_ctor_char_BSResourceID(&BSPrecomputedVisibility_BSVisDB_VisID, ".uvd");
 }
-}   // namespace ns_init_BSPrecomputedVisibility_BSVisDB_VisID

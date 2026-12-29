@@ -4682,7 +4682,6 @@ bool IsValidSnapPoint(Object* apArg1)
 }   // namespace ns_IsValidSnapPoint
 
 // @f4 0x1401fc580
-namespace ns_SetVATShaderColor {
 extern const unsigned char SwitchByteTable[0x1fc6b4] = {1};
 
 extern void* pPlayer_2;
@@ -4757,7 +4756,6 @@ void SetVATShaderColor(int aeColor)
         return;
     }
 }
-}   // namespace ns_SetVATShaderColor
 
 // @f4 0x1401fc6e0
 namespace ns_ClearHighlightedItem {
@@ -13580,7 +13578,6 @@ int Sink::Workshop_lambda_f4853aa7_operator_call(Obj* obj)
 }   // namespace ns_Workshop_lambda_f4853aa7_operator_call
 
 // @f4 0x140214e10
-namespace ns_Workshop_CheckSplineConnectionDistance {
 
 struct Object;
 
@@ -13600,7 +13597,6 @@ bool Workshop_CheckSplineConnectionDistance(Object* a_lhs, Object* a_rhs)
 	float distanceSq = dx * dx + dy * dy + dz * dz;
 	return distanceSq <= fWorkshopWireMaxLength_uValue_str * fWorkshopWireMaxLength_uValue_str;
 }
-}   // namespace ns_Workshop_CheckSplineConnectionDistance
 
 // @f4 0x140214f60
 namespace ns_Workshop_lambda_67ebf12b_operator_call {

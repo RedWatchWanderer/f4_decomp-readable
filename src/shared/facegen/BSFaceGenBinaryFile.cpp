@@ -30,7 +30,6 @@ unsigned int* BSFaceGenBinaryFile_lambda_3917b636_ctor(unsigned int* self, const
 }   // namespace ns_BSFaceGenBinaryFile_lambda_3917b636_ctor
 
 // @f4 0x140669d30
-namespace ns_BSFaceGenBinaryFile_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -41,7 +40,6 @@ bool BSFaceGenBinaryFile_lambda_3917b636_operator_call(uint32_t* key, uint64_t* 
     }
     return false;
 }
-}   // namespace ns_BSFaceGenBinaryFile_lambda_3917b636_operator_call
 
 // @f4 0x140669d80
 namespace ns_BSFaceGenBinaryFile_lambda_4b841932_operator_call {
@@ -338,14 +336,12 @@ extern "C" int32_t BSResourceFaceGenBinaryFile_GetFileSize(TargetStruct* self)
 }   // namespace ns_BSResourceFaceGenBinaryFile_GetFileSize
 
 // @f4 0x14066a3c0
-namespace ns_BSFaceGenBinaryFile_lambda_0a8b590b_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSFaceGenBinaryFile_lambda_0a8b590b_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BSFaceGenBinaryFile_lambda_0a8b590b_ctor
 
 // @f4 0x14066a3d0
 namespace ns_BSFaceGenBinaryFile_lambda_0a8b590b_operator_call {
@@ -390,7 +386,6 @@ bool BSFaceGenBinaryFile_lambda_c1c98d0b_operator_call(void* unused, Record** re
 }   // namespace ns_BSFaceGenBinaryFile_lambda_c1c98d0b_operator_call
 
 // @f4 0x14066a4b0
-namespace ns_BSFaceGenBinaryFile_lambda_c1c98d0b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -407,7 +402,6 @@ bool BSFaceGenBinaryFile_lambda_c1c98d0b_helper_func_cdecl(ManagedObject* const&
     }
     return true;
 }
-}   // namespace ns_BSFaceGenBinaryFile_lambda_c1c98d0b_helper_func_cdecl
 
 // @f4 0x14066a520
 namespace ns_std_operator_eq_char {
@@ -451,7 +445,6 @@ bool String::std_operator_ne(const char* text) const
 }   // namespace ns_std_operator_ne
 
 // @f4 0x14066a5e0
-namespace ns_std_Move_char_char_BSFaceGenBinaryFile {
 extern "C" void* imp_memmove;
 
 extern "C" void* std_Move_char_char_BSFaceGenBinaryFile(void* dst, void* src, void* end)
@@ -461,7 +454,6 @@ extern "C" void* std_Move_char_char_BSFaceGenBinaryFile(void* dst, void* src, vo
     memmove(end, dst, count);
     return result;
 }
-}   // namespace ns_std_Move_char_char_BSFaceGenBinaryFile
 
 // @f4 0x14066a620
 namespace ns_std_Move_char_char_Scalar_ptr_iterator_tag {
@@ -477,13 +469,11 @@ extern "C" void* std_Move_char_char_Scalar_ptr_iterator_tag(void* dst, void* src
 }   // namespace ns_std_Move_char_char_Scalar_ptr_iterator_tag
 
 // @f4 0x14066a6b0
-namespace ns_std_vector_char_std_allocator_char_Umove_char_BSFaceGenBinaryFile {
 void* std_vector_char_std_allocator_char_Umove_char(void* unused, char* first, char* last, char* dest)
 {
     size_t n = last - first;
     return (char*)memmove(dest, first, n) + n;
 }
-}   // namespace ns_std_vector_char_std_allocator_char_Umove_char_BSFaceGenBinaryFile
 
 // @f4 0x14066a720
 namespace ns_std_Uninit_move_char_char_char_BSFaceGenBinaryFile {
@@ -494,12 +484,10 @@ char* std_Uninit_move_char_char_char(const char* begin, const char* end, char* d
 }   // namespace ns_std_Uninit_move_char_char_char_BSFaceGenBinaryFile
 
 // @f4 0x14066a790
-namespace ns_std_Uninitialized_move_char_char_std_Wrap_alloc_std_allocator_char_BSFaceGenBinaryFile {
 char* std_Uninitialized_move_char_char_std_Wrap_alloc_std_allocator_char(const char* begin, const char* end, char* destination) {
     size_t count = end - begin;
     return (char*)memmove(destination, begin, count) + count;
 }
-}   // namespace ns_std_Uninitialized_move_char_char_std_Wrap_alloc_std_allocator_char_BSFaceGenBinaryFile
 
 // @f4 0x14066a8b0
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_BSFaceGenBinaryFile {
@@ -765,7 +753,6 @@ BSResourceFaceGenBinaryFile::BSResourceFaceGenBinaryFile(int flags) {
 }   // namespace ns_BSResourceFaceGenBinaryFile_scalar_deleting_dtor
 
 // @f4 0x14066ac80
-namespace ns_FutBinaryFileC_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -786,7 +773,6 @@ void* FutBinaryFileC_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_FutBinaryFileC_scalar_deleting_dtor
 
 // @f4 0x14066acf0
 namespace ns_BSFaceGenUtils_Read {
@@ -961,7 +947,6 @@ extern "C" void std_vector_char_std_allocator_char_Tidy_BSFaceGenBinaryFile(Cont
 }   // namespace ns_std_vector_char_std_allocator_char_Tidy_BSFaceGenBinaryFile
 
 // @f4 0x14066b0a0
-namespace ns_std_vector_char_std_allocator_char_Xlen_BSFaceGenBinaryFile {
 // std_vector_char_std_allocator_char_Xlen: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -969,7 +954,6 @@ void std_vector_char_std_allocator_char_Xlen()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_char_std_allocator_char_Xlen_BSFaceGenBinaryFile
 
 // @f4 0x14066b110
 namespace ns_std_vector_char_std_allocator_char_clear {
@@ -1145,14 +1129,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBina
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile
 
 // @f4 0x142a53230
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile
 
 // @f4 0x142a53240
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenBinaryFile {
@@ -1166,13 +1148,11 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenBinaryFile()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenBinaryFile
 
 // @f4 0x142bb6f20
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile
 
 // @f4 0x142bb6f30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile {

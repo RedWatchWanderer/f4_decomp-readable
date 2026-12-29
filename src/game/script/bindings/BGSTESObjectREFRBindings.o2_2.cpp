@@ -4425,7 +4425,6 @@ void* BSScript_TypeTraits_TESWorldSpace_CreateVarFromValue(void* apThis)
 }   // namespace ns_BSScript_TypeTraits_TESWorldSpace_CreateVarFromValue
 
 // @f4 0x14143b070
-namespace ns_BSScript_TypeTraits_BSScript_ArrayWrapper_float_CreateVarFromValue {
 void BSScript_Variable_Assign(void*);
 void BSScript_Variable_Cleanup(void*);
 
@@ -4438,7 +4437,6 @@ void* BSScript_TypeTraits_BSScript_ArrayWrapper_float_CreateVarFromValue(void* a
     BSScript_Variable_Cleanup(apArg2);
     return apArg1;
 }
-}   // namespace ns_BSScript_TypeTraits_BSScript_ArrayWrapper_float_CreateVarFromValue
 
 // @f4 0x14143b0b0
 namespace ns_BSScript_TypeTraits_CreateVarFromValue_BGSLocationRefType {
@@ -5274,7 +5272,6 @@ namespace BSScript {
 }   // namespace ns_BSScript_TypeTraits_GameScript_FormOrInventoryObj_GetFromStackFrame
 
 // @f4 0x14143bce0
-namespace ns_BSScript_TypeTraits_GameScript_RefrOrInventoryObj_GetFromStackFrame {
 uint64_t BSScript_Stack_GetStackFrameVariable(uint64_t);
 uint64_t BSScript_TypeTraits_GameScript_RefrOrInventoryObj_ExtractFromVariable(uint64_t, uint64_t, uint64_t);
 uint64_t GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(uint64_t);
@@ -5301,7 +5298,6 @@ BSScript_TypeTraits_GameScript_RefrOrInventoryObj_GetFromStackFrame(uint64_t *ar
   argument1[2] = value2[2];
   return argument1;
 }
-}   // namespace ns_BSScript_TypeTraits_GameScript_RefrOrInventoryObj_GetFromStackFrame
 
 // @f4 0x14143bd40
 namespace ns_GameScript_ConcreteDelayFunctorFactory_GetFunctorType_AddItemFunctor {
@@ -8102,13 +8098,11 @@ bool GameScript_ClearDestructionFunctor_IsLatent()
 }   // namespace ns_GameScript_ClearDestructionFunctor_IsLatent
 
 // @f4 0x14143c890
-namespace ns_GameScript_DamageObjectFunctor_IsLatent {
 // Always true (a trivial override).
 bool GameScript_DamageObjectFunctor_IsLatent()
 {
     return true;
 }
-}   // namespace ns_GameScript_DamageObjectFunctor_IsLatent
 
 // @f4 0x14143c8a0
 namespace ns_GameScript_DeleteFunctor_IsLatent {
@@ -8210,13 +8204,11 @@ bool GameScript_RemoveComponentFunctor_IsLatent()
 }   // namespace ns_GameScript_RemoveComponentFunctor_IsLatent
 
 // @f4 0x14143c930
-namespace ns_GameScript_RemoveItemFunctor_IsLatent {
 // Always true (a trivial override).
 bool GameScript_RemoveItemFunctor_IsLatent()
 {
     return true;
 }
-}   // namespace ns_GameScript_RemoveItemFunctor_IsLatent
 
 // @f4 0x14143c940
 namespace ns_GameScript_ResetFunctor_IsLatent {
@@ -17869,7 +17861,6 @@ bool DispatchFunction::MarshallAndDispatch(Variable &base, IVirtualMachine &vm,
 }   // namespace ns_BSScript_NativeFunction9_MarshallAndDispatch_TESObjectREFR
 
 // @f4 0x141443e70
-namespace ns_BSTArray_TESForm_BSScrapArrayAllocator_MoveItems {
 extern "C" {
     void BSTArrayBase_MoveItems(BSTArrayBase* self, void* param_rdx, uint32_t param_r8, uint32_t param_r9, uint32_t param_rsp_20, uint32_t param_rsp_28);
 }
@@ -17893,7 +17884,6 @@ void BSTArray_TESForm_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self, uint32
         stack_28
     );
 }
-}   // namespace ns_BSTArray_TESForm_BSScrapArrayAllocator_MoveItems
 
 // @f4 0x141443ea0
 namespace ns_BSTArray_GameScript_FadeStatus_BSTArrayHeapAllocator_MoveItems {

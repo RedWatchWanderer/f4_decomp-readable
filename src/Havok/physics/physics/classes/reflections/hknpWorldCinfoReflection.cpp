@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x141e0a490
-namespace ns_finishLoadedObjecthknpWorldCinfo {
 void hknpWorldCinfo_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthknpWorldCinfo(void* object)
@@ -13,10 +12,8 @@ void finishLoadedObjecthknpWorldCinfo(void* object)
     if (object != 0)
         hknpWorldCinfo_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthknpWorldCinfo
 
 // @f4 0x141e0a4b0
-namespace ns_cleanupLoadedObjecthknpWorldCinfo {
 void hknpWorldCinfo_dtor();
 
 void cleanupLoadedObjecthknpWorldCinfo(void)
@@ -24,7 +21,6 @@ void cleanupLoadedObjecthknpWorldCinfo(void)
     hknpWorldCinfo_dtor();
     return;
 }
-}   // namespace ns_cleanupLoadedObjecthknpWorldCinfo
 
 // @f4 0x141e0a4c0
 namespace ns_hknpWorldCinfo_operator_delete {
@@ -84,7 +80,6 @@ void* target(void* self, uint32_t flags) {
 }   // namespace ns_hknpWorldCinfo_scalar_deleting_dtor
 
 // @f4 0x142b13350
-namespace ns_init_hknpWorldCinfoClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -107,10 +102,8 @@ void init_hknpWorldCinfoClass()
     hkClass_ctor(&hknpWorldCinfoClass, "hknpWorldCinfo", 0, 0x100,
         0, 0, &hknpWorldCinfoEnums, 3, &hknpWorldCinfoClass_Members, 37, &hknpWorldCinfo_Default, 0, 0, 5);
 }
-}   // namespace ns_init_hknpWorldCinfoClass
 
 // @f4 0x142b133d0
-namespace ns_init_hknpWorldCinfoClass_Members {
 extern uint64_t hknpWorldCinfoSimulationTypeEnum;
 extern uint64_t hknpWorldCinfoClass_Members_10_m_enum;
 extern uint64_t hknpWorldCinfoLeavingBroadPhaseBehaviorEnum;
@@ -121,4 +114,3 @@ void init_hknpWorldCinfoClass_Members() {
     hknpWorldCinfoClass_Members_10_m_enum = hknpWorldCinfoSimulationTypeEnum;
     hknpWorldCinfoClass_Members_15_m_enum = hknpWorldCinfoLeavingBroadPhaseBehaviorEnum;
 }
-}   // namespace ns_init_hknpWorldCinfoClass_Members

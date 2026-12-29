@@ -494,7 +494,6 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent
 
 // @f4 0x140a77190
-namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingPerkVaultBoyState {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingPerkVaultBoyState[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState;
 void* BSTGlobalEvent_EventSource_ctor_ShowingPerkVaultBoyState(void*, void*);
@@ -506,7 +505,6 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingPerkVaultBoyState(void*
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState = BSTGlobalEvent_EventSource_ctor_ShowingPerkVaultBoyState(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingPerkVaultBoyState, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingPerkVaultBoyState
 
 // @f4 0x140a771c0
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDPerkVaultBoySwfDisplayEvent {
@@ -1119,7 +1117,6 @@ LockedLists140A779F0::LockedLists140A779F0() : flag(false)
 }   // namespace ns_BSTEventSource_ShowingPerkVaultBoyState_ctor
 
 // @f4 0x140a77a60
-namespace ns_BSTFunction_HUDPerkVaultBoy_ctor {
 extern uint8_t BSTFunction_HUDPerkVaultBoy_vftable[];
 void BSGFxFunctionBase_ctor(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -1141,7 +1138,6 @@ BSTFunction_HUDPerkVaultBoy_ctor(uint64_t *self,int64_t arParentObject,uint64_t 
   self[6] = arParentObject;
   return self;
 }
-}   // namespace ns_BSTFunction_HUDPerkVaultBoy_ctor
 
 // @f4 0x140a77ad0
 namespace ns_BSTOptional_HUDPerkVaultBoyData_ctor {
@@ -2092,7 +2088,6 @@ void* BSTGlobalEvent_EventSource_ShowingPerkVaultBoyState_scalar_deleting_dtor(K
 }   // namespace ns_BSTGlobalEvent_EventSource_ShowingPerkVaultBoyState_scalar_deleting_dtor
 
 // @f4 0x140a78db0
-namespace ns_HUDPerkVaultBoy_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDPerkVaultBoy_dtor(void*, int);
@@ -2112,7 +2107,6 @@ void* HUDPerkVaultBoy_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_HUDPerkVaultBoy_scalar_deleting_dtor
 
 // @f4 0x140a78e10
 namespace ns_HUDPerkVaultBoyData_scalar_deleting_dtor {
@@ -4090,7 +4084,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDPerkVaultBoy()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDPerkVaultBoy
 
 // @f4 0x142bca780
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDPerkVaultBoy {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -4105,4 +4098,3 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDPerkVaultBoy

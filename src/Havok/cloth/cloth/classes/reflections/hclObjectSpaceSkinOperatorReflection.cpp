@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142b0a890
-namespace ns_init_hclObjectSpaceSkinOperatorClass {
 extern unsigned char hclObjectSpaceSkinOperatorClass_Members[];
 extern unsigned char hclObjectSpaceSkinOperatorClass[];
 extern unsigned char hclOperatorClass[];
@@ -13,4 +12,3 @@ void init_hclObjectSpaceSkinOperatorClass()
 {
     hkClass_ctor(hclObjectSpaceSkinOperatorClass, "hclObjectSpaceSkinOperator", hclOperatorClass, 160, 0, 0, 0, 0, hclObjectSpaceSkinOperatorClass_Members, 5, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hclObjectSpaceSkinOperatorClass

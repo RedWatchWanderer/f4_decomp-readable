@@ -50,7 +50,6 @@ void cleanupLoadedObjecthclTaperedCapsuleShape(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthclTaperedCapsuleShape
 
 // @f4 0x141e038a0
-namespace ns_getVtablehclTaperedCapsuleShape {
 // src: reasoned name
 
 extern unsigned char hclTaperedCapsuleShape_vftable[];
@@ -59,7 +58,6 @@ void* getVtablehclTaperedCapsuleShape()
 {
     return hclTaperedCapsuleShape_vftable;
 }
-}   // namespace ns_getVtablehclTaperedCapsuleShape
 
 // @f4 0x141e038b0
 namespace ns_hclTaperedCapsuleShape_ctor_hkFinishLoadedObjectFlag {
@@ -80,22 +78,18 @@ Object* hclTaperedCapsuleShape_ctor(Object* apThis)
 }   // namespace ns_hclTaperedCapsuleShape_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e038d0
-namespace ns_hclTaperedCapsuleShape_dtor {
 extern void* hkBaseObject_vftable[];
 
 void hclTaperedCapsuleShape_dtor(void** apObject)
 {
 	*apObject = hkBaseObject_vftable;
 }
-}   // namespace ns_hclTaperedCapsuleShape_dtor
 
 // @f4 0x141e038e0
-namespace ns_hclTaperedCapsuleShape_operator_new {
 void* hclTaperedCapsuleShape_operator_new(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_hclTaperedCapsuleShape_operator_new
 
 // @f4 0x141e038f0
 namespace ns_hclTaperedCapsuleShape_operator_delete {
@@ -148,7 +142,6 @@ void* DeletehclTaperedCapsuleShape(void* object, uint32_t flags) {
 }   // namespace ns_hclTaperedCapsuleShape_scalar_deleting_dtor
 
 // @f4 0x141e039a0
-namespace ns_hclTaperedCapsuleShape_createTransformedShapeVirtual {
 void hclTaperedCapsuleShape_createTransformedShape();
 
 void hclTaperedCapsuleShape_createTransformedShapeVirtual(void)
@@ -156,10 +149,8 @@ void hclTaperedCapsuleShape_createTransformedShapeVirtual(void)
     hclTaperedCapsuleShape_createTransformedShape();
     return;
 }
-}   // namespace ns_hclTaperedCapsuleShape_createTransformedShapeVirtual
 
 // @f4 0x141e039b0
-namespace ns_hclTaperedCapsuleShape_getClosestPoint4Virtual {
 void hclTaperedCapsuleShape_getClosestPoint4();
 
 void hclTaperedCapsuleShape_getClosestPoint4Virtual(void)
@@ -167,10 +158,8 @@ void hclTaperedCapsuleShape_getClosestPoint4Virtual(void)
     hclTaperedCapsuleShape_getClosestPoint4();
     return;
 }
-}   // namespace ns_hclTaperedCapsuleShape_getClosestPoint4Virtual
 
 // @f4 0x141e039c0
-namespace ns_hclTaperedCapsuleShape_getClosestPointVirtual {
 void hclTaperedCapsuleShape_getClosestPoint();
 
 void hclTaperedCapsuleShape_getClosestPointVirtual(void)
@@ -178,10 +167,8 @@ void hclTaperedCapsuleShape_getClosestPointVirtual(void)
     hclTaperedCapsuleShape_getClosestPoint();
     return;
 }
-}   // namespace ns_hclTaperedCapsuleShape_getClosestPointVirtual
 
 // @f4 0x142b0f690
-namespace ns_init_hclTaperedCapsuleShapeClass {
 extern unsigned char hclTaperedCapsuleShape_Members[];
 extern unsigned char hclShapeClass[];
 extern unsigned char hclTaperedCapsuleShapeClass[];
@@ -192,7 +179,6 @@ void init_hclTaperedCapsuleShapeClass()
 {
     hkClass_ctor(hclTaperedCapsuleShapeClass, "hclTaperedCapsuleShape", hclShapeClass, 176, 0, 0, 0, 0, hclTaperedCapsuleShape_Members, 15, 0, 0, 0, 2);
 }
-}   // namespace ns_init_hclTaperedCapsuleShapeClass
 
 // @f4 0x142b0f700
 namespace ns_init_hclTaperedCapsuleShapeTypeInfo {

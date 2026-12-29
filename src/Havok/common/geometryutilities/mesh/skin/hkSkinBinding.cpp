@@ -11,7 +11,6 @@
 #include "havok_base.h"
 
 // @f4 0x141f625e0
-namespace ns_hkSkinBinding_ctor_hkFinishLoadedObjectFlag {
 extern const char hkSkinBinding_vftable[];
 
 DispatchObject* hkSkinBinding_ctor_hkFinishLoadedObjectFlag(DispatchObject* self)
@@ -19,7 +18,6 @@ DispatchObject* hkSkinBinding_ctor_hkFinishLoadedObjectFlag(DispatchObject* self
     self->dispatch = hkSkinBinding_vftable;
     return self;
 }
-}   // namespace ns_hkSkinBinding_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f62600
 namespace ns_hkSkinBinding_getNumSections {
@@ -167,14 +165,12 @@ void hkSkinBinding_setName(Object* apArg1)
 }   // namespace ns_hkSkinBinding_setName
 
 // @f4 0x141f626a0
-namespace ns_hkSkinBinding_getClassType {
 extern unsigned char hkSkinBindingClass[];
 
 void* hkSkinBinding_getClassType()
 {
     return hkSkinBindingClass;
 }
-}   // namespace ns_hkSkinBinding_getClassType
 
 // @f4 0x141f626b0
 namespace ns_hkSkinBinding_findBone {
@@ -328,7 +324,6 @@ void hkSkinBinding_dtor(Object* object)
 }   // namespace ns_hkSkinBinding_dtor
 
 // @f4 0x141f62880
-namespace ns_hkSkinBinding_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -342,7 +337,6 @@ void hkSkinBinding_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkSkinBinding_operator_delete
 
 // @f4 0x141f628e0
 namespace ns_hkSkinBinding_scalar_deleting_dtor {

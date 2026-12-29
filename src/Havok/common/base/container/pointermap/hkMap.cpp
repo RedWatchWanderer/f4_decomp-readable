@@ -12,7 +12,6 @@ int hkMath_max2_int_int_hkMap(int apArg1, int apArg2)
 }   // namespace ns_hkMath_max2_int_int_hkMap
 
 // @f4 0x1416dc510
-namespace ns_hkMap_ctor_uint64 {
 void hkMapBase_ctor_uint64(void*);
 
 void* hkMap_ctor_uint64(void* apArg1)
@@ -20,7 +19,6 @@ void* hkMap_ctor_uint64(void* apArg1)
     hkMapBase_ctor_uint64(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkMap_ctor_uint64
 
 // @f4 0x1416dc550
 namespace ns_hkMapBase_ctor_uint64 {
@@ -182,7 +180,6 @@ void hkMapBase_operator_delete_hkMapOperations(void* p, uint64_t __formal)
 }   // namespace ns_hkMapBase_operator_delete_hkMapOperations
 
 // @f4 0x1416dc6e0
-namespace ns_hkMapBase_clear_uint64 {
 void hkMapBase_clear_uint64(int64_t *self)
 {
   int value1;
@@ -202,7 +199,6 @@ void hkMapBase_clear_uint64(int64_t *self)
   *(uint32_t *)(self + 1) = *(uint32_t *)(self + 1) & 0x80000000;
   return;
 }
-}   // namespace ns_hkMapBase_clear_uint64
 
 // @f4 0x1416dc710
 namespace ns_hkMapBase_clearAndDeallocate_uint64 {
@@ -280,7 +276,6 @@ uint64_t hkMapBase_findKey_uint64(int64_t *self,uint64_t key)
 }   // namespace ns_hkMapBase_findKey_uint64
 
 // @f4 0x1416dc7d0
-namespace ns_hkMap_findOrInsertKey_uint64 {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_findOrInsertKey(void*, void*, void*, void*);
 
@@ -288,7 +283,6 @@ void hkMap_findOrInsertKey_uint64(void* apArg1, void* apArg2, void* apArg3)
 {
     hkMapBase_findOrInsertKey(apArg1, hkContainerHeapAllocator_s_alloc, apArg2, apArg3);
 }
-}   // namespace ns_hkMap_findOrInsertKey_uint64
 
 // @f4 0x1416dc7f0
 namespace ns_hkMapBase_findOrInsertKey_uint64 {
@@ -529,13 +523,11 @@ template unsigned __int64 hkMapBase<unsigned __int64, unsigned __int64, hkMapOpe
 }   // namespace ns_hkMapBase_getWithDefault_uint64
 
 // @f4 0x1416dc9f0
-namespace ns_hkMapOperations_unsigned_int64_hash {
 uint32_t hkMapOperations_unsigned_int64_hash(uint64_t value, uint32_t mask)
 {
     uint32_t mixed = (uint32_t)(value >> 4) * 0x9e3779b1u;
     return mixed & mask;
 }
-}   // namespace ns_hkMapOperations_unsigned_int64_hash
 
 // @f4 0x1416dca00
 namespace ns_hkMapBase_init_uint64 {

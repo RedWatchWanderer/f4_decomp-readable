@@ -1338,7 +1338,6 @@ bool BSDynamicNavmesh_lambda_1b4b6d8b_helper_func_cdecl(ManagedObject* const& ob
 }   // namespace ns_BSDynamicNavmesh_lambda_1b4b6d8b_helper_func_cdecl
 
 // @f4 0x1424e1600
-namespace ns_BSDynamicNavmesh_lambda_c2059022_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1355,7 +1354,6 @@ bool BSDynamicNavmesh_lambda_c2059022_operator_call(void* context, ManagedObject
     }
     return true;
 }
-}   // namespace ns_BSDynamicNavmesh_lambda_c2059022_operator_call
 
 // @f4 0x1424e1650
 namespace ns_BSDynamicNavmesh_lambda_c2059022_helper_func_cdecl {
@@ -2162,12 +2160,10 @@ uint64_t BSTArrayIterator_NavMeshInfo_operator_mul(const Object* object)
 }   // namespace ns_BSTArrayIterator_NavMeshInfo_operator_mul
 
 // @f4 0x1424e42e0
-namespace ns_BSTArrayIterator_BSFastNavmeshEdgeHandle_operator_mul {
 __int64 BSTArrayIterator_BSFastNavmeshEdgeHandle_operator_mul(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayIterator_BSFastNavmeshEdgeHandle_operator_mul
 
 // @f4 0x1424e42f0
 namespace ns_BSTArrayIterator_operator_mul_InjectedNavmeshRecord {
@@ -2370,7 +2366,6 @@ uintptr_t* AdvanceChunkIteratorBy8ToBoundary100(uintptr_t* fields) {
 }   // namespace ns_BSTObjectArena_Iterator_operator_inc_BSTSmartPointer
 
 // @f4 0x1424e4430
-namespace ns_DynamicNavmesh_BuildTask_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -2390,7 +2385,6 @@ void* DynamicNavmesh_BuildTask_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_DynamicNavmesh_BuildTask_scalar_deleting_dtor
 
 // @f4 0x1424e4490
 namespace ns_DynamicNavmesh_BuildThread_scalar_deleting_dtor {
@@ -3651,7 +3645,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSDynamicNavmesh(void* rcx
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSDynamicNavmesh
 
 // @f4 0x1424e5a70
-namespace ns_BSTScatterTableKernel_HashToEntry_BSDynamicNavmesh_2 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSDynamicNavmesh_2(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
@@ -3662,7 +3655,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSDynamicNavmesh_2(void* r
 
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSDynamicNavmesh_2
 
 // @f4 0x1424e5a90
 namespace ns_BSTScatterTableKernel_HashToIndex_BSDynamicNavmesh {
@@ -3970,7 +3962,6 @@ void DestroyAndEraseRangeOfItemSizeC0(uint8_t* fields, uint32_t first, uint32_t 
 }   // namespace ns_BSTArray_DynamicNavmesh_OperationRecord_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1424e5e90
-namespace ns_BSTArray_Remove_ConnectExternalPortals {
 void BSTArray_Remove_ConnectExternalPortals(void* self, uint32_t index, uint32_t count)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
@@ -3984,7 +3975,6 @@ void BSTArray_Remove_ConnectExternalPortals(void* self, uint32_t index, uint32_t
         base->size -= count;
     }
 }
-}   // namespace ns_BSTArray_Remove_ConnectExternalPortals
 
 // @f4 0x1424e5f00
 namespace ns_BSNavmeshInfo_RemoveAdjacentDynamicMesh {
@@ -4638,7 +4628,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSDynam
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSDynamicNavmesh
 
 // @f4 0x142b39430
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDynamicNavmesh {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDynamicNavmesh();
 void atexit_atonexit(void (*cleanup)());
 
@@ -4647,7 +4636,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDynamicNavme
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDynamicNavmesh);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDynamicNavmesh
 
 // @f4 0x142b39440
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDynamicNavmesh {
@@ -4731,7 +4719,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSDynamicNavmesh()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSDynamicNavmesh
 
 // @f4 0x142b394f0
-namespace ns_init_Movement_Constants_fSmallAngleS_BSDynamicNavmesh {
 extern float DEG_1_BSDynamicNavmesh;
 extern float fSmallAngleS_BSDynamicNavmesh;
 
@@ -4739,7 +4726,6 @@ void init_Movement_Constants_fSmallAngleS_BSDynamicNavmesh()
 {
     fSmallAngleS_BSDynamicNavmesh = DEG_1_BSDynamicNavmesh;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_BSDynamicNavmesh
 
 // @f4 0x142b39510
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSDynamicNavmesh {
@@ -4819,10 +4805,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDynamicNavme
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSDynamicNavmesh
 
 // @f4 0x142c02260
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDynamicNavmesh {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDynamicNavmesh()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDynamicNavmesh

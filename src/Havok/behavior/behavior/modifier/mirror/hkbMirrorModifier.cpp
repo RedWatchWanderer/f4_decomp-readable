@@ -94,7 +94,6 @@ void hkbMirrorModifier_cloneNode(uint64_t self)
 }   // namespace ns_hkbMirrorModifier_cloneNode
 
 // @f4 0x141eef460
-namespace ns_hkbMirrorModifier_modify {
 // src: PC_PDB_2019 0x141eef460 (declaration types; members are read and written at byte offsets)
 
 uint8_t* hkbCharacterSetup_getMirroredSkeleton(uint8_t*);
@@ -112,7 +111,6 @@ void hkbMirrorModifier_modify(uint8_t* self, uint8_t* context, uint8_t* inOut)
         hkbMirrorModifierUtils_modifyInternal(self, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x20), mirroredSkeleton, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x20) + 0x38), (uint8_t*)((uint64_t)(int64_t)*(int16_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(context) + 0x30)) + 0x14) + *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(context) + 0x30))), (uint8_t*)inOut);
     }
 }
-}   // namespace ns_hkbMirrorModifier_modify
 
 // @f4 0x141eef4e0
 namespace ns_hkbMirrorModifier_predictiveModify {
@@ -154,17 +152,14 @@ void hkbMirrorModifier_predictiveModify(Object* apArg1)
 }   // namespace ns_hkbMirrorModifier_predictiveModify
 
 // @f4 0x141eef4f0
-namespace ns_hkbMirrorModifier_modifySyncInfo {
 void hkbGeneratorSyncInfo_mirrorSyncInfo(void*, void*, void*);
 
 void hkbMirrorModifier_modifySyncInfo(void* apArg1, void* apArg2, void* apArg3)
 {
     hkbGeneratorSyncInfo_mirrorSyncInfo(apArg3, apArg2, apArg3);
 }
-}   // namespace ns_hkbMirrorModifier_modifySyncInfo
 
 // @f4 0x141eef500
-namespace ns_hkbMirrorModifier_modifyPartitionInfo {
 extern void hkbGeneratorPartitionInfo_mirror(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkbCharacterSetup_getMirroredSkeleton(void);
 
@@ -178,7 +173,6 @@ void hkbMirrorModifier_modifyPartitionInfo(uint64_t self,int64_t *context,uint64
   hkbGeneratorPartitionInfo_mirror((uint64_t)(partitionInfo), (uint64_t)(value1), (uint64_t)(mirroredSkeleton));
   return;
 }
-}   // namespace ns_hkbMirrorModifier_modifyPartitionInfo
 
 // @f4 0x141eef540
 namespace ns_hkbMirrorModifier_ctor_hkFinishLoadedObjectFlag {
@@ -239,7 +233,6 @@ void hkbMirrorModifier_operator_new(unsigned long long value)
 }   // namespace ns_hkbMirrorModifier_operator_new
 
 // @f4 0x141eef5b0
-namespace ns_hkbMirrorModifier_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -253,7 +246,6 @@ void hkbMirrorModifier_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbMirrorModifier_operator_delete
 
 // @f4 0x141eef600
 namespace ns_hkbMirrorModifier_scalar_deleting_dtor {

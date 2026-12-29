@@ -331,7 +331,6 @@ uint32_t KeywordResolver::CreatureSounds_lambda_4031924e_operator_call(KeywordVa
 }   // namespace ns_CreatureSounds_lambda_4031924e_operator_call
 
 // @f4 0x1405a1c90
-namespace ns_CreatureSounds_lambda_babdac70_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -344,7 +343,6 @@ bool CreatureSounds_lambda_babdac70_operator_call(const uint32_t& key, void* con
     }
     return false;
 }
-}   // namespace ns_CreatureSounds_lambda_babdac70_operator_call
 
 // @f4 0x1405a1d20
 namespace ns_CreatureSounds_lambda_a9248766_operator_call {
@@ -753,11 +751,9 @@ void init_awakeTagC()
 }   // namespace ns_init_awakeTagC
 
 // @f4 0x142b6e160
-namespace ns_atexit_awakeTagC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char awakeTagC;
 void BSFixedString_dtor(void *object);
 
 void atexit_awakeTagC() { BSFixedString_dtor(&awakeTagC); }
-}   // namespace ns_atexit_awakeTagC

@@ -31,14 +31,12 @@ void* hkbnpSerializedRagdollInterfaceClass_ctor(void* apArg1)
 }   // namespace ns_hkbnpSerializedRagdollInterfaceClass_ctor
 
 // @f4 0x141734ac0
-namespace ns_hkbnpSerializedRagdollInterface_getClassType {
 extern unsigned char hkbnpSerializedRagdollInterfaceClass_sInstance[];
 
 void* hkbnpSerializedRagdollInterface_getClassType()
 {
     return hkbnpSerializedRagdollInterfaceClass_sInstance;
 }
-}   // namespace ns_hkbnpSerializedRagdollInterface_getClassType
 
 // @f4 0x141734ad0
 namespace ns_hkbnpSerializedRagdollInterface_ctor {
@@ -96,12 +94,10 @@ hkbRagdollInterface* hkbnpSerializedRagdollInterface::clone() const
 }   // namespace ns_hkbnpSerializedRagdollInterface_clone
 
 // @f4 0x141734b10
-namespace ns_hkbnpSerializedRagdollInterface_scaleBy {
 // src: PC_PDB_2019 0x141734b10
 extern "C" void hkbnpSerializedRagdollInterface_scaleBy()
 {
 }
-}   // namespace ns_hkbnpSerializedRagdollInterface_scaleBy
 
 // @f4 0x141734b20
 namespace ns_hkbnpSerializedRagdollInterface_getRigidBodyOfBone {
@@ -112,13 +108,11 @@ int hkbnpSerializedRagdollInterface_getRigidBodyOfBone()
 }   // namespace ns_hkbnpSerializedRagdollInterface_getRigidBodyOfBone
 
 // @f4 0x141734b30
-namespace ns_hkbnpSerializedRagdollInterface_getConstraintOfBone {
 // Returns a null result for this interface slot.
 int hkbnpSerializedRagdollInterface_getConstraintOfBone()
 {
     return 0;
 }
-}   // namespace ns_hkbnpSerializedRagdollInterface_getConstraintOfBone
 
 // @f4 0x141734b40
 namespace ns_hkbnpSerializedRagdollInterface_updateConstraints {
@@ -254,12 +248,10 @@ Object* hkbnpSerializedRagdollInterface_addRagdollToWorld(void* apArg1, Object* 
 }   // namespace ns_hkbnpSerializedRagdollInterface_addRagdollToWorld
 
 // @f4 0x141734cf0
-namespace ns_hkbnpSerializedRagdollInterface_setDisabledRigidBodiesSize {
 // src: PC_PDB_2019 0x141734cf0
 extern "C" void hkbnpSerializedRagdollInterface_setDisabledRigidBodiesSize()
 {
 }
-}   // namespace ns_hkbnpSerializedRagdollInterface_setDisabledRigidBodiesSize
 
 // @f4 0x141734d00
 namespace ns_hkbnpSerializedRagdollInterface_isAnyRigidBodyDisabled {
@@ -304,7 +296,6 @@ int hkbnpSerializedRagdollInterface::getDisabledRigidBodySize() const
 }   // namespace ns_hkbnpSerializedRagdollInterface_getDisabledRigidBodySize
 
 // @f4 0x141734d30
-namespace ns_hkbnpRagdollSkeletonRemapDataClass_ctor {
 // hkClass::hkClass(name, parent, objectSize, interfaces, numInterfaces,
 //                  enums, numEnums, members, numMembers, defaults,
 //                  attributes, flags, version)
@@ -323,7 +314,6 @@ void* hkbnpRagdollSkeletonRemapDataClass_ctor(void* self)
     hkClass_ctor(self, "hkbnpRagdollSkeletonRemapDataClass", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     return self;
 }
-}   // namespace ns_hkbnpRagdollSkeletonRemapDataClass_ctor
 
 // @f4 0x141734ee0
 namespace ns_hkbnpRagdollSkeletonRemapData_getClassType {
@@ -336,7 +326,6 @@ void* hkbnpRagdollSkeletonRemapData_getClassType()
 }   // namespace ns_hkbnpRagdollSkeletonRemapData_getClassType
 
 // @f4 0x141734ef0
-namespace ns_hkbnpRagdollScaledSkeletonClass_ctor {
 // hkClass::hkClass(name, parent, objectSize, interfaces, numInterfaces,
 //                  enums, numEnums, members, numMembers, defaults,
 //                  attributes, flags, version)
@@ -355,7 +344,6 @@ void* hkbnpRagdollScaledSkeletonClass_ctor(void* self)
     hkClass_ctor(self, "hkbnpRagdollScaledSkeletonClass", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     return self;
 }
-}   // namespace ns_hkbnpRagdollScaledSkeletonClass_ctor
 
 // @f4 0x141734f50
 namespace ns_hkbnpRagdollScaledSkeleton_ctor {
@@ -612,7 +600,6 @@ void BSTScatterTableBase_SetAtImpl_short_BSTScatterTableKernel(Object* object, u
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_short_BSTScatterTableKernel
 
 // @f4 0x141735400
-namespace ns_BSTDefaultScatterTable_short_short_ctor {
 void BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(void*);
 
 void* BSTDefaultScatterTable_short_short_ctor(void* apArg1)
@@ -620,7 +607,6 @@ void* BSTDefaultScatterTable_short_short_ctor(void* apArg1)
     BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(apArg1);
     return apArg1;
 }
-}   // namespace ns_BSTDefaultScatterTable_short_short_ctor
 
 // @f4 0x141735420
 namespace ns_BSTHashMap_short_short_BSTDefaultScatterTable_ctor {
@@ -821,7 +807,6 @@ void* hkbnpRagdollSkeletonRemapData_dtor(Object* apArg1)
 }   // namespace ns_hkbnpRagdollSkeletonRemapData_dtor
 
 // @f4 0x141735780
-namespace ns_hkbRagdollInterface_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -835,7 +820,6 @@ void hkbRagdollInterface_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbRagdollInterface_operator_delete
 
 // @f4 0x141735810
 namespace ns_hkbRagdollInterface_scalar_deleting_dtor {
@@ -1008,7 +992,6 @@ void BSTScatterTableHeapAllocator_Allocate_short(uint64_t self,uint32_t auiCount
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_short
 
 // @f4 0x141735a50
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_short {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1022,7 +1005,6 @@ void BSTScatterTableHeapAllocator_Deallocate_short(void* apArg1, void* apArg2)
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg2, 0);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_short
 
 // @f4 0x141735ad0
 namespace ns_BSTScatterTableKernel_GetNewEntry_short_BSTScatterTableHeapAllocator {
@@ -1175,14 +1157,12 @@ void (*g_pfnNoOpFunctor)(const short&, const short&) = &ScatterKernel::NoOpFunct
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_short_BSTScatterTableHeapAllocator
 
 // @f4 0x141735b90
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_short {
 extern unsigned char BSTScatterTableKernel_deadbeef_short_BSTScatterTableHeapAllocator[];
 
 void* BSTScatterTableKernel_QTerminatorAddr_short()
 {
     return BSTScatterTableKernel_deadbeef_short_BSTScatterTableHeapAllocator;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_short
 
 // @f4 0x141735ba0
 namespace ns_BSTScatterTableBase_Rehash_short_BSTScatterTableHeapAllocator {
@@ -1460,7 +1440,6 @@ void hkClassInit_hkbnpRagdollScaledSkeletonClass()
 }   // namespace ns_init_hkbnpRagdollScaledSkeletonClass_sInstance
 
 // @f4 0x142ae1430
-namespace ns_init_hkbnpRagdollSkeletonRemapDataClass_sInstance {
 struct HKClass;
 struct HKClassEnum;
 struct HKClassMember;
@@ -1484,7 +1463,6 @@ void RegisterHkClass_hkbnpRagdollSkeletonRemapDataClass()
     hkClass_ctor(&hkbnpRagdollSkeletonRemapDataClass_sInstance, "hkbnpRagdollSkeletonRemapDataClass", 0, 0,
                   0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbnpRagdollSkeletonRemapDataClass_sInstance
 
 // @f4 0x142ae1490
 namespace ns_init_hkbnpSerializedRagdollInterfaceClass_sInstance {

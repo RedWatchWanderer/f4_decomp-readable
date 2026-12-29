@@ -12,7 +12,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x141ca8de0
-namespace ns_BSCurrent_Velocities_SetVel {
 extern const __m128 x0y0z0w1C_BSCurrent;
 
 // src: reasoned; keeps the masked lanes of *target and takes the others from *source (a lane select). Name unknown.
@@ -20,7 +19,6 @@ void BSCurrent_Velocities_SetVel(const __m128* source, __m128* target)
 {
     *target = _mm_or_ps(_mm_andnot_ps(x0y0z0w1C_BSCurrent, *source), _mm_and_ps(*target, x0y0z0w1C_BSCurrent));
 }
-}   // namespace ns_BSCurrent_Velocities_SetVel
 
 // @f4 0x141ca8e10
 namespace ns_BSCurrent_Velocities_SetWAsFloat {

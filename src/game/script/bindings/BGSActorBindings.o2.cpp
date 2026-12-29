@@ -8320,7 +8320,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSActorBindings
 
 // @f4 0x142ad5de0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BGSActorBindings {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -8333,7 +8332,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BGSActorBindings
 
 // @f4 0x142ad5e30
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActorBindings {
@@ -8413,7 +8411,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BGSActorBinding
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BGSActorBindings
 
 // @f4 0x142ad5ea0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BGSActorBindings {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BGSActorBindings();
 
@@ -8421,7 +8418,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BGSActorBind
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BGSActorBindings);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BGSActorBindings
 
 // @f4 0x142ad5eb0
 namespace ns_init_DEG_15_BGSActorBindings {
@@ -8503,7 +8499,6 @@ void init_Movement_Constants_fSmallAngleS_BGSActorBindings()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSActorBindings
 
 // @f4 0x142ad5f80
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSActorBindings {
 extern float DEG_1_BGSActorBindings;
 extern float fSmallAngleSpeedS_BGSActorBindings;
 
@@ -8511,7 +8506,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSActorBindings()
 {
     fSmallAngleSpeedS_BGSActorBindings = DEG_1_BGSActorBindings;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSActorBindings
 
 // @f4 0x142ad5fa0
 namespace ns_init_GameScript_sAttachAshPileFunctorFactory {
@@ -8619,7 +8613,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSActorBindings()
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSActorBindings
 
 // @f4 0x142ad60f0
-namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActorBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSActorBindings[];
 void BSFixedString_ctor_char(void*, void*);
@@ -8631,7 +8624,6 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActorBindings()
     BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSActorBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActorBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActorBindings
 
 // @f4 0x142ad6120
 namespace ns_init_ScriptShared_sUserFlagConditional_BGSActorBindings {
@@ -8725,13 +8717,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActorBind
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActorBindings
 
 // @f4 0x142bf8430
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BGSActorBindings {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BGSActorBindings()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BGSActorBindings
 
 // @f4 0x142bf8440
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSActorBindings {
@@ -8809,14 +8799,12 @@ void atexit_GameScript_sAttachAshPileFunctorFactory()
 }   // namespace ns_atexit_GameScript_sAttachAshPileFunctorFactory
 
 // @f4 0x142bf84d0
-namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSActorBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sBaseObjectNameC_BGSActorBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sBaseObjectNameC_BGSActorBindings() { BSFixedString_dtor(&sBaseObjectNameC_BGSActorBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSActorBindings
 
 // @f4 0x142bf84e0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSActorBindings {

@@ -17,7 +17,6 @@
 #include "fields/hknpSolverData.h"
 
 // @f4 0x1418f42f0
-namespace ns_hknpSolverData_clear {
 extern void hkBlockStreamBase_Stream_clear(uint64_t, uint64_t);
 
 void hknpSolverData_clear(int64_t self,uint64_t jacobianAllocator,uint64_t tempAllocator)
@@ -43,7 +42,6 @@ void hknpSolverData_clear(int64_t self,uint64_t jacobianAllocator,uint64_t tempA
   hkBlockStreamBase_Stream_clear((uint64_t)(self + 0x40), (uint64_t)(tempAllocator));
   return;
 }
-}   // namespace ns_hknpSolverData_clear
 
 // @f4 0x1418f43c0
 namespace ns_hknpSolverData_addImmediateContactConstraint {

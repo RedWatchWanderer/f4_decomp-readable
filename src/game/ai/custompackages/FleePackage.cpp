@@ -69,7 +69,6 @@ Self* FleePackage_lambda_3917b636_ctor(Self* self, Self* other) {
 }   // namespace ns_FleePackage_lambda_3917b636_ctor
 
 // @f4 0x140f53ba0
-namespace ns_FleePackage_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
@@ -79,7 +78,6 @@ bool FleePackage_lambda_3917b636_operator_call(unsigned int* apValue, void** app
 		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_FleePackage_lambda_3917b636_operator_call
 
 // @f4 0x140f53bf0
 namespace ns_FleePackage_lambda_4b841932_operator_call {
@@ -744,7 +742,6 @@ int FleePackage_lambda_eaee3ad7_operator_call(Target** slot)
 }   // namespace ns_FleePackage_lambda_eaee3ad7_operator_call
 
 // @f4 0x140f559b0
-namespace ns_FleePackage_lambda_8ad563ef_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
@@ -754,7 +751,6 @@ int FleePackage_lambda_8ad563ef_operator_call(Target** slot)
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_FleePackage_lambda_8ad563ef_operator_call
 
 // @f4 0x140f55cc0
 namespace ns_FleePackage_lambda_741ba3c7_operator_call {
@@ -1172,7 +1168,6 @@ bool FleePackage_lambda_a9ba16e0_operator_call(void*, void** handle)
 }   // namespace ns_FleePackage_lambda_a9ba16e0_operator_call
 
 // @f4 0x140f55ef0
-namespace ns_FleePackage_lambda_a9ba16e0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -1181,7 +1176,6 @@ bool FleePackage_lambda_a9ba16e0_helper_func_cdecl(void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_FleePackage_lambda_a9ba16e0_helper_func_cdecl
 
 // @f4 0x140f55f40
 namespace ns_FleePackage_lambda_30032062_operator_call {
@@ -1204,7 +1198,6 @@ bool FleePackage_lambda_30032062_operator_call(void* context, ManagedObject* con
 }   // namespace ns_FleePackage_lambda_30032062_operator_call
 
 // @f4 0x140f55f90
-namespace ns_FleePackage_lambda_30032062_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1221,7 +1214,6 @@ bool FleePackage_lambda_30032062_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_FleePackage_lambda_30032062_helper_func_cdecl
 
 // @f4 0x140f56030
 namespace ns_FleePackage_lambda_5217a6a1_operator_call {
@@ -1503,7 +1495,6 @@ void UInt32Array::ForEachRemovable(void* ctx, bool fastRemove) {
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_9205c370
 
 // @f4 0x140f56530
-namespace ns_FleePackage_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1526,7 +1517,6 @@ void* ScalarDeletingDestructor(FleePackage* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_FleePackage_scalar_deleting_dtor
 
 // @f4 0x140f56600
 namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_SetSize {
@@ -1587,7 +1577,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FleePa
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FleePackage
 
 // @f4 0x142ab1d40
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FleePackage {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1595,7 +1584,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_F
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FleePackage
 
 // @f4 0x142ab1d50
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FleePackage {
@@ -1609,7 +1597,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FleePackage()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FleePackage
 
 // @f4 0x142ab1d60
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FleePackage {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FleePackage();
 
@@ -1617,7 +1604,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FleePackage()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FleePackage);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FleePackage
 
 // @f4 0x142ab1d70
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FleePackage {
@@ -1631,7 +1617,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FleePackage()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FleePackage
 
 // @f4 0x142ab1d80
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FleePackage {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FleePackage();
 
@@ -1639,7 +1624,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FleePackage()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FleePackage);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FleePackage
 
 // @f4 0x142ab1d90
 namespace ns_init_DEG_15_FleePackage {
@@ -1654,7 +1638,6 @@ void init_DEG_15_FleePackage()
 }   // namespace ns_init_DEG_15_FleePackage
 
 // @f4 0x142ab1db0
-namespace ns_init_DEG_1_FleePackage {
 extern float DEG_TO_RAD_FleePackage;
 extern float DEG_1_FleePackage;
 
@@ -1662,7 +1645,6 @@ void init_DEG_1_FleePackage()
 {
     DEG_1_FleePackage = DEG_TO_RAD_FleePackage;
 }
-}   // namespace ns_init_DEG_1_FleePackage
 
 // @f4 0x142ab1dd0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FleePackage {
@@ -1676,7 +1658,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_FleePackage()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FleePackage
 
 // @f4 0x142ab1de0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_FleePackage {
 extern float fHk2BSScaleSC_FleePackage;
 extern float fBS2HkScaleSC_FleePackage;
 
@@ -1685,7 +1666,6 @@ void init_bhkConvert_fBS2HkScaleSC_FleePackage()
 {
     fBS2HkScaleSC_FleePackage = 1.0f / fHk2BSScaleSC_FleePackage;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_FleePackage
 
 // @f4 0x142ab1e00
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_FleePackage {
@@ -1699,7 +1679,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_FleePackage()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_FleePackage
 
 // @f4 0x142ab1e20
-namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_FleePackage {
 extern float DEG_15_FleePackage;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_FleePackage;
 
@@ -1707,7 +1686,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 {
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_FleePackage = DEG_15_FleePackage;
 }
-}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_FleePackage
 
 // @f4 0x142ab1e40
 namespace ns_init_Movement_Constants_fSmallAngleS_FleePackage {
@@ -1721,7 +1699,6 @@ void init_Movement_Constants_fSmallAngleS_FleePackage()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_FleePackage
 
 // @f4 0x142ab1e60
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_FleePackage {
 extern float DEG_1_FleePackage;
 extern float fSmallAngleSpeedS_FleePackage;
 
@@ -1729,7 +1706,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_FleePackage()
 {
     fSmallAngleSpeedS_FleePackage = DEG_1_FleePackage;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_FleePackage
 
 // @f4 0x142ab1e80
 namespace ns_init_spstaticTeleportDoor_FleePackage {
@@ -1743,7 +1719,6 @@ void init_spstaticTeleportDoor_FleePackage()
 }   // namespace ns_init_spstaticTeleportDoor_FleePackage
 
 // @f4 0x142ab1e90
-namespace ns_init_bhkConvert_vBS2HkScaleSC_FleePackage {
 extern float fBS2HkScaleSC_FleePackage;
 extern float vBS2HkScaleSC_FleePackage;
 extern float vBS2HkScaleSC_m128_f32_1_FleePackage;
@@ -1756,7 +1731,6 @@ void init_bhkConvert_vBS2HkScaleSC_FleePackage()
     vBS2HkScaleSC_m128_f32_1_FleePackage = fBS2HkScaleSC_FleePackage;
     vBS2HkScaleSC_m128_f32_2_FleePackage = fBS2HkScaleSC_FleePackage;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_FleePackage
 
 // @f4 0x142ab1ec0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_FleePackage {
@@ -1775,7 +1749,6 @@ void init_bhkConvert_vHk2BSScaleSC_FleePackage()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_FleePackage
 
 // @f4 0x142be6790
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FleePackage {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1790,7 +1763,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FleePackage
 
 // @f4 0x142be67f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FleePackage {
@@ -1802,13 +1774,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FleePackage
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FleePackage
 
 // @f4 0x142be6800
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FleePackage {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FleePackage()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FleePackage
 
 // @f4 0x142be6810
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FleePackage {
@@ -1820,13 +1790,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FleePackage()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FleePackage
 
 // @f4 0x142be6820
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FleePackage {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FleePackage()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FleePackage
 
 // @f4 0x142be6830
 namespace ns_atexit_spstaticTeleportDoor_FleePackage {

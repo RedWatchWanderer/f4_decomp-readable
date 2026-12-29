@@ -121,7 +121,6 @@ void hknpBSCharacterRigidBody_addWorldSubscriptions(uint64_t self)
 }   // namespace ns_hknpBSCharacterRigidBody_addWorldSubscriptions
 
 // @f4 0x141e1e240
-namespace ns_hknpBSCharacterRigidBody_removeWorldSubscriptions {
 uint64_t hkSignal_unsubscribeAll(uint64_t, uint64_t);
 uint64_t hknpWorld_getEventSignal_hknpBodyId(uint64_t, uint32_t, uint32_t);
 
@@ -145,7 +144,6 @@ void hknpBSCharacterRigidBody_removeWorldSubscriptions(uint64_t self)
     *reinterpret_cast<uint8_t*>(self + 0xa8) = 0;
     return;
 }
-}   // namespace ns_hknpBSCharacterRigidBody_removeWorldSubscriptions
 
 // @f4 0x141e1e560
 namespace ns_hknpBSCharacterRigidBody_BetweenPhysicsCollideAndSolve_Finish {
@@ -1345,7 +1343,6 @@ int BSTArray_Add_SetCharRBLinVelCmd(Object* apArg1, Object2* apArg2)
 }   // namespace ns_BSTArray_Add_SetCharRBLinVelCmd
 
 // @f4 0x141e1f9b0
-namespace ns_BSTArray_AddUninitialized_AddConstraintImmediateCmd {
 extern const void* const BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 
 // src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
@@ -1355,7 +1352,6 @@ uint32_t AppendAlignedEntryOfSize40(uint8_t* fields) {
     return reinterpret_cast<BSTArrayBase*>(fields + 0x10)->AddUninitialized(
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x40);
 }
-}   // namespace ns_BSTArray_AddUninitialized_AddConstraintImmediateCmd
 
 // @f4 0x141e1f9f0
 namespace ns_BSTArray_AddUninitialized_SetCharRBLinVelCmd {
@@ -1544,7 +1540,6 @@ template void hkArrayBase<hknpCharacterRigidBody::ContactPointInfo>::copy(hknpCh
 }   // namespace ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_copy
 
 // @f4 0x141e1fec0
-namespace ns_hkSignal2_MemberSlot_matchMethod_hknpBSCharacterRigidBody_hknpCharacterRigidBody {
 int hkSignal2_MemberSlot_matchMethod_hknpBSCharacterRigidBody_hknpCharacterRigidBody(void* a, void* b, int c)
 {
     if (c == 8)
@@ -1557,7 +1552,6 @@ int hkSignal2_MemberSlot_matchMethod_hknpBSCharacterRigidBody_hknpCharacterRigid
     }
     return 0;
 }
-}   // namespace ns_hkSignal2_MemberSlot_matchMethod_hknpBSCharacterRigidBody_hknpCharacterRigidBody
 
 // @f4 0x141e1fee0
 namespace ns_hkSignal1_MemberSlot_matchMethod_hknpBSCharacterRigidBody {
@@ -1576,7 +1570,6 @@ int hkSignal1_MemberSlot_matchMethod_hknpBSCharacterRigidBody(void* a, void* b, 
 }   // namespace ns_hkSignal1_MemberSlot_matchMethod_hknpBSCharacterRigidBody
 
 // @f4 0x141e1ff00
-namespace ns_hkSignal2_MemberSlot_matchMethod_hknpStepInput_hknpBSCharacterRigidBody {
 int hkSignal2_MemberSlot_matchMethod_hknpStepInput_hknpBSCharacterRigidBody(void* a, void* b, int c)
 {
     if (c == 8)
@@ -1589,7 +1582,6 @@ int hkSignal2_MemberSlot_matchMethod_hknpStepInput_hknpBSCharacterRigidBody(void
     }
     return 0;
 }
-}   // namespace ns_hkSignal2_MemberSlot_matchMethod_hknpStepInput_hknpBSCharacterRigidBody
 
 // @f4 0x141e1ff20
 namespace ns_hkArray_setSize_hknpCharacterRigidBody {
@@ -1670,14 +1662,12 @@ void init_bhkCharacterRigidBody_ms_RTTI()
 }   // namespace ns_init_bhkCharacterRigidBody_ms_RTTI
 
 // @f4 0x142b14d70
-namespace ns_init_CloneCrit {
 extern int CloneCrit_uiLockCount;
 
 void init_CloneCrit()
 {
     CloneCrit_uiLockCount = 0;
 }
-}   // namespace ns_init_CloneCrit
 
 // @f4 0x142b14d80
 namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharacterRigidBody {
@@ -1692,7 +1682,6 @@ void init_bhkConvert_fBS2HkScaleSC_bhkCharacterRigidBody()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharacterRigidBody
 
 // @f4 0x142b14da0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkCharacterRigidBody {
 extern float fBS2HkScaleSC_bhkCharacterRigidBody;
 extern float vBS2HkScaleSC_bhkCharacterRigidBody;
 extern float vBS2HkScaleSC_m128_f32_1_bhkCharacterRigidBody;
@@ -1704,4 +1693,3 @@ void init_bhkConvert_vBS2HkScaleSC_bhkCharacterRigidBody()
 	vBS2HkScaleSC_m128_f32_1_bhkCharacterRigidBody = fBS2HkScaleSC_bhkCharacterRigidBody;
 	vBS2HkScaleSC_m128_f32_2_bhkCharacterRigidBody = fBS2HkScaleSC_bhkCharacterRigidBody;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkCharacterRigidBody

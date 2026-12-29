@@ -143,7 +143,6 @@ void InitializeMUSQuestCompleteInstituteFixedString()
 }   // namespace ns_init_strMUSQuestComplete_Inst
 
 // @f4 0x142a84480
-namespace ns_init_strMUSQuestComplete_MM {
 class BSFixedString;
 
 extern BSFixedString strMUSQuestComplete_MM;
@@ -157,7 +156,6 @@ void InitializeMUSQuestCompleteMinutemenFixedString()
     BSFixedString_ctor_char(&strMUSQuestComplete_MM, "MUSQuestCompleteMinutemen");
     atexit_atonexit(atexit_strMUSQuestComplete_MM);
 }
-}   // namespace ns_init_strMUSQuestComplete_MM
 
 // @f4 0x142a844b0
 namespace ns_init_strMUSQuestComplete_MQ {
@@ -211,7 +209,6 @@ void InitializeMUSDiscoveryBrotherhoodFixedString()
 }   // namespace ns_init_strMarkerSoundBoS
 
 // @f4 0x142a84540
-namespace ns_init_strMarkerSoundCity {
 class BSFixedString;
 
 extern BSFixedString strMarkerSoundCity;
@@ -225,7 +222,6 @@ void InitializeMUSDiscoveryCityFixedString()
     BSFixedString_ctor_char(&strMarkerSoundCity, "MUSDiscoveryCity");
     atexit_atonexit(atexit_strMarkerSoundCity);
 }
-}   // namespace ns_init_strMarkerSoundCity
 
 // @f4 0x142a84570
 namespace ns_init_strMarkerSoundDungeon {
@@ -279,7 +275,6 @@ void InitializeMUSDiscoveryInstituteFixedString()
 }   // namespace ns_init_strMarkerSoundInstitute
 
 // @f4 0x142a84600
-namespace ns_init_strMarkerSoundMinutemen {
 class BSFixedString;
 
 extern BSFixedString strMarkerSoundMinutemen;
@@ -293,7 +288,6 @@ void InitializeMUSDiscoveryMinutemenFixedString()
     BSFixedString_ctor_char(&strMarkerSoundMinutemen, "MUSDiscoveryMinutemen");
     atexit_atonexit(atexit_strMarkerSoundMinutemen);
 }
-}   // namespace ns_init_strMarkerSoundMinutemen
 
 // @f4 0x142a84630
 namespace ns_init_strMarkerSoundRailroad {
@@ -347,7 +341,6 @@ void InitializeMUSDiscoveryTownFixedString()
 }   // namespace ns_init_strMarkerSoundTown
 
 // @f4 0x142a846c0
-namespace ns_init_strNewQuestSound {
 class BSFixedString;
 
 extern BSFixedString strNewQuestSound;
@@ -361,7 +354,6 @@ void InitializeUIQuestNewFixedString()
     BSFixedString_ctor_char(&strNewQuestSound, "UIQuestNew");
     atexit_atonexit(atexit_strNewQuestSound);
 }
-}   // namespace ns_init_strNewQuestSound
 
 // @f4 0x142a846f0
 namespace ns_init_strUpdateQuestSound {
@@ -408,14 +400,12 @@ void atexit_strCompleteQuestSound() { BSFixedString_dtor(&strCompleteQuestSound)
 }   // namespace ns_atexit_strCompleteQuestSound
 
 // @f4 0x142bcc620
-namespace ns_atexit_strMUSQuestComplete_BoS {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char strMUSQuestComplete_BoS;
 void BSFixedString_dtor(void *object);
 
 void atexit_strMUSQuestComplete_BoS() { BSFixedString_dtor(&strMUSQuestComplete_BoS); }
-}   // namespace ns_atexit_strMUSQuestComplete_BoS
 
 // @f4 0x142bcc630
 namespace ns_atexit_strMUSQuestComplete_Inst {
@@ -448,14 +438,12 @@ void atexit_strMUSQuestComplete_MQ() { BSFixedString_dtor(&strMUSQuestComplete_M
 }   // namespace ns_atexit_strMUSQuestComplete_MQ
 
 // @f4 0x142bcc660
-namespace ns_atexit_strMUSQuestComplete_RR {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char strMUSQuestComplete_RR;
 void BSFixedString_dtor(void *object);
 
 void atexit_strMUSQuestComplete_RR() { BSFixedString_dtor(&strMUSQuestComplete_RR); }
-}   // namespace ns_atexit_strMUSQuestComplete_RR
 
 // @f4 0x142bcc670
 namespace ns_atexit_strMarkerSoundBoS {
@@ -488,14 +476,12 @@ void atexit_strMarkerSoundDungeon() { BSFixedString_dtor(&strMarkerSoundDungeon)
 }   // namespace ns_atexit_strMarkerSoundDungeon
 
 // @f4 0x142bcc6a0
-namespace ns_atexit_strMarkerSoundGeneric {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char strMarkerSoundGeneric;
 void BSFixedString_dtor(void *object);
 
 void atexit_strMarkerSoundGeneric() { BSFixedString_dtor(&strMarkerSoundGeneric); }
-}   // namespace ns_atexit_strMarkerSoundGeneric
 
 // @f4 0x142bcc6b0
 namespace ns_atexit_strMarkerSoundInstitute {
@@ -528,14 +514,12 @@ void atexit_strMarkerSoundRailroad() { BSFixedString_dtor(&strMarkerSoundRailroa
 }   // namespace ns_atexit_strMarkerSoundRailroad
 
 // @f4 0x142bcc6e0
-namespace ns_atexit_strMarkerSoundSanctuary {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char strMarkerSoundSanctuary;
 void BSFixedString_dtor(void *object);
 
 void atexit_strMarkerSoundSanctuary() { BSFixedString_dtor(&strMarkerSoundSanctuary); }
-}   // namespace ns_atexit_strMarkerSoundSanctuary
 
 // @f4 0x142bcc6f0
 namespace ns_atexit_strMarkerSoundTown {
@@ -568,11 +552,9 @@ void atexit_strUpdateQuestSound() { BSFixedString_dtor(&strUpdateQuestSound); }
 }   // namespace ns_atexit_strUpdateQuestSound
 
 // @f4 0x142bcc720
-namespace ns_atexit_strUpdateSkillSound {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char strUpdateSkillSound;
 void BSFixedString_dtor(void *object);
 
 void atexit_strUpdateSkillSound() { BSFixedString_dtor(&strUpdateSkillSound); }
-}   // namespace ns_atexit_strUpdateSkillSound

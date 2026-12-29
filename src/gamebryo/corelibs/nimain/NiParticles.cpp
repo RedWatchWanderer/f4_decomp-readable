@@ -547,7 +547,6 @@ void NiParticles_SaveBinary(Record_141bb6d80* record, Loader_141bb6d80* loader)
 }   // namespace ns_NiParticles_SaveBinary
 
 // @f4 0x141bb6e50
-namespace ns_NiParticles_IsEqual {
 void BSGeometry_IsEqual();
 
 void NiParticles_IsEqual(void)
@@ -555,7 +554,6 @@ void NiParticles_IsEqual(void)
     BSGeometry_IsEqual();
     return;
 }
-}   // namespace ns_NiParticles_IsEqual
 
 // @f4 0x141bb6e60
 namespace ns_NiParticles_CreateObject {
@@ -734,14 +732,12 @@ void NiParticles_dtor(NiParticles_dtor_Object* object)
 }   // namespace ns_NiParticles_dtor
 
 // @f4 0x141bb7060
-namespace ns_NiParticles_IsParticlesGeom {
 class NiParticles;
 
 NiParticles* NiParticles_IsParticlesGeom(NiParticles* self)
 {
     return self;
 }
-}   // namespace ns_NiParticles_IsParticlesGeom
 
 // @f4 0x141bb7070
 namespace ns_NiParticles_ShouldSort {
@@ -775,7 +771,6 @@ bool NiParticles_ShouldSort_Object::NiParticles_ShouldSort() const
 }   // namespace ns_NiParticles_ShouldSort
 
 // @f4 0x141bb70a0
-namespace ns_NiParticles_UpdateGlobalEmissionScale {
 extern long NiParticles_uiParticlesUpdatedThisFrameS;
 extern float NiParticles_fGlobalEmissionScaleS;
 
@@ -790,10 +785,8 @@ void UpdateSquaredCountRatio(uint32_t count)
         NiParticles_fGlobalEmissionScaleS = 1.0f;
     }
 }
-}   // namespace ns_NiParticles_UpdateGlobalEmissionScale
 
 // @f4 0x141bb70f0
-namespace ns_NiParticles_RecordParticleUpdate {
 // Adds the given count to the shared total at NiParticles_uiParticlesUpdatedThisFrameS atomically, retrying while another thread changes it in
 // between; a count of zero changes nothing.
 // Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
@@ -812,7 +805,6 @@ void NiParticles_RecordParticleUpdate(int32_t count)
         } while (_InterlockedCompareExchange(&NiParticles_uiParticlesUpdatedThisFrameS, previous + count, previous) != previous);
     }
 }
-}   // namespace ns_NiParticles_RecordParticleUpdate
 
 // @f4 0x141bb7200
 namespace ns_NiParticles_ctor {
@@ -1038,7 +1030,6 @@ void NiAVObject_SetFlags(Obj* self, void* v) { self->m_value = v; }
 }   // namespace ns_NiAVObject_SetFlags
 
 // @f4 0x141bb7420
-namespace ns_BSGeometry_SetNeedsCustomRender {
 uint64_t BSGeometry_SetNeedsCustomRender(uint64_t self, uint64_t abTF)
 {
     if (!(static_cast<uint8_t>(abTF) == 0)) {
@@ -1048,10 +1039,8 @@ uint64_t BSGeometry_SetNeedsCustomRender(uint64_t self, uint64_t abTF)
     *reinterpret_cast<uint64_t*>(self + 0x108) = (*reinterpret_cast<const uint64_t*>(self + 0x108) & 0xfffffffbffffffffULL);
     return 0xfffffffbffffffffULL;
 }
-}   // namespace ns_BSGeometry_SetNeedsCustomRender
 
 // @f4 0x142aef330
-namespace ns_init_NiParticles_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiParticles_ms_RTTI;
@@ -1063,4 +1052,3 @@ void init_NiParticles_ms_RTTI()
 {
     NiRTTI_ctor(&NiParticles_ms_RTTI, "NiParticles", &BSGeometry_ms_RTTI);
 }
-}   // namespace ns_init_NiParticles_ms_RTTI

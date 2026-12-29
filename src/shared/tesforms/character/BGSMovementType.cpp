@@ -2062,7 +2062,6 @@ void InsertHashedName(HashedNameTable* table, const char** name)
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSMovementType
 
 // @f4 0x14056e010
-namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_BSTScatterTableHeapAllocator {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSMovementType(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -2097,7 +2096,6 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_BSTScatterTableHe
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_BSTScatterTableHeapAllocator
 
 // @f4 0x14056e160
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType_BSTScatterTableHeapAllocator {

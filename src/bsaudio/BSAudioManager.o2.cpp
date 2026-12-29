@@ -429,7 +429,6 @@ void BSTCreateFactoryManager<BSFixedString, BSAudio, 4>::Destroy(BSFixedString& 
 }   // namespace ns_BSTCreateFactoryManager_BSFixedString_BSAudio_4_Destroy
 
 // @f4 0x141ae2d50
-namespace ns_BSTList_BSGameSound_BSTListHeapAllocator_DestroyList {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -445,7 +444,6 @@ void BSTList_BSGameSound_BSTListHeapAllocator_DestroyList(void* apArg1)
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, lValue, 0);
     *(void**)apArg1 = 0;
 }
-}   // namespace ns_BSTList_BSGameSound_BSTListHeapAllocator_DestroyList
 
 // @f4 0x141ae2df0
 namespace ns_BSTScatterTableKernel_DestructEntry_CategoryChangeCrossfade {
@@ -3441,12 +3439,10 @@ void BSTScatterTableKernel_NoOpFunctor_BSSoundInfo()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSSoundInfo
 
 // @f4 0x141ae57b0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_SndCallbackEntry {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_SndCallbackEntry()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_SndCallbackEntry
 
 // @f4 0x141ae57c0
 namespace ns_BSTScatterTableKernel_NoOpFunctor_CategoryChangeCrossfade {
@@ -6084,7 +6080,6 @@ void BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_uint(void* self, u
 }   // namespace ns_BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_uint
 
 // @f4 0x141ae8600
-namespace ns_BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -6116,7 +6111,6 @@ void BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQ
 		queue->freeList = reused;
 	}
 }
-}   // namespace ns_BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_RemoveHeadPage
 
 // @f4 0x141ae8680
 namespace ns_BSTScatterTableBase_RemoveImpl_BSGameSound {
@@ -8021,7 +8015,6 @@ void BufferBinding::BSTScatterTableEntry_SetValue_BSISoundCategoryUtils(const Bu
 }   // namespace ns_BSTScatterTableEntry_SetValue_BSISoundCategoryUtils
 
 // @f4 0x141aeb2c0
-namespace ns_BSTBTreePolicy_ShiftRight_BSGameSound {
 struct Entry;
 
 void BSTBTreePolicy_ShiftRight_BSGameSound(Entry** entries, uint32_t first, uint32_t last)
@@ -8036,7 +8029,6 @@ void BSTBTreePolicy_ShiftRight_BSGameSound(Entry** entries, uint32_t first, uint
         memmove_s(entries + (index + 8), bytes, entries + (index + 7), bytes);
     }
 }
-}   // namespace ns_BSTBTreePolicy_ShiftRight_BSGameSound
 
 // @f4 0x141aeb330
 namespace ns_ShouldCache {
@@ -8444,7 +8436,6 @@ void init_SyncedSeeksM()
 }   // namespace ns_init_SyncedSeeksM
 
 // @f4 0x142aeb4d0
-namespace ns_init_VolumeFadeMap {
 void atexit_VolumeFadeMap();
 void atexit_atonexit(void (*cleanup)());
 
@@ -8453,7 +8444,6 @@ void init_VolumeFadeMap()
 {
     atexit_atonexit(atexit_VolumeFadeMap);
 }
-}   // namespace ns_init_VolumeFadeMap
 
 // @f4 0x142bfcb50
 namespace ns_atexit_CallBackMap {

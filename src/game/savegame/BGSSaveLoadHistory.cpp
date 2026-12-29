@@ -16,7 +16,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x140ce9b70
-namespace ns_BGSSaveLoadHistory_ctor {
 void BSTArrayHeapAllocator_ctor();
 void BSTArrayBase_ctor(char*);
 void BSTArrayBase_SetAllocSize(char*, void*, uint32_t, uint32_t, uint32_t);
@@ -42,7 +41,6 @@ char* BGSSaveLoadHistory_ctor(char* self)
     }
     return self;
 }
-}   // namespace ns_BGSSaveLoadHistory_ctor
 
 // @f4 0x140ce9be0
 namespace ns_BGSSaveLoadHistory_dtor {
@@ -69,7 +67,6 @@ void ElementArray::BGSSaveLoadHistory_dtor()
 }   // namespace ns_BGSSaveLoadHistory_dtor
 
 // @f4 0x140ce9c30
-namespace ns_BGSSaveLoadHistory_Clear {
 void ClearArrayOfArrays_char_BSTArrayHeapAllocator();
 
 void BGSSaveLoadHistory_Clear(void)
@@ -77,10 +74,8 @@ void BGSSaveLoadHistory_Clear(void)
     ClearArrayOfArrays_char_BSTArrayHeapAllocator();
     return;
 }
-}   // namespace ns_BGSSaveLoadHistory_Clear
 
 // @f4 0x140ce9c40
-namespace ns_BGSSaveLoadHistory_AddNote {
 void BGSSaveLoadHistory_AddNoteVarArgs(void* target, const char* format, va_list args);
 
 // src: reasoned name (the variadic front end of BGSSaveLoadHistory_AddNoteVarArgs: it packs its arguments into a va_list and forwards them).
@@ -91,7 +86,6 @@ void BGSSaveLoadHistory_AddNote(void* target, const char* format, ...)
     BGSSaveLoadHistory_AddNoteVarArgs(target, format, args);
     va_end(args);
 }
-}   // namespace ns_BGSSaveLoadHistory_AddNote
 
 // @f4 0x140ce9c70
 namespace ns_BGSSaveLoadHistory_AddNoteVarArgs {
@@ -280,7 +274,6 @@ void BGSSaveLoadHistory::Rewind(unsigned int aiCount)
 }   // namespace ns_BGSSaveLoadHistory_Rewind
 
 // @f4 0x140cea030
-namespace ns_BGSSaveLoadHistory_AddHistory {
 void BGSSaveLoadHistory_AddNote(uint64_t, uint64_t);
 
 void BGSSaveLoadHistory_AddHistory(uint64_t self,int64_t *apHistory)
@@ -312,7 +305,6 @@ void BGSSaveLoadHistory_AddHistory(uint64_t self,int64_t *apHistory)
   return;
 
 }
-}   // namespace ns_BGSSaveLoadHistory_AddHistory
 
 // @f4 0x140cea0a0
 namespace ns_BGSSaveLoadHistory_Swap {
@@ -483,7 +475,6 @@ void CharPtrArray::BSTArray_char_BSTArrayHeapAllocator_dtor_BGSSaveLoadHistory()
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_dtor_BGSSaveLoadHistory
 
 // @f4 0x140cea360
-namespace ns_BSContainer_ArrayDeleteArrayElements_char_operator_call {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -498,7 +489,6 @@ int BSContainer_ArrayDeleteArrayElements_char_operator_call(void* apArg1, void* 
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg2, 0);
     return 1;
 }
-}   // namespace ns_BSContainer_ArrayDeleteArrayElements_char_operator_call
 
 // @f4 0x140cea3b0
 namespace ns_BSTArray_char_BSTArrayHeapAllocator_Add_BGSSaveLoadHistory {
@@ -573,7 +563,6 @@ void CharPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t cou
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_MoveItems_BGSSaveLoadHistory
 
 // @f4 0x140cea500
-namespace ns_BSTArray_char_BSTArrayHeapAllocator_RemoveFast_BGSSaveLoadHistory {
 void BSTArray_char_BSTArrayHeapAllocator_RemoveFast_BGSSaveLoadHistory(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -587,7 +576,6 @@ void BSTArray_char_BSTArrayHeapAllocator_RemoveFast_BGSSaveLoadHistory(void* sto
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_RemoveFast_BGSSaveLoadHistory
 
 // @f4 0x140cea560
 namespace ns_BSTArray_char_BSTArrayHeapAllocator_SetAllocSize_BGSSaveLoadHistory {

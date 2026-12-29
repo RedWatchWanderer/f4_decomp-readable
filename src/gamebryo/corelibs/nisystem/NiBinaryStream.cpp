@@ -6,7 +6,6 @@
 #include <string.h>
 
 // @f4 0x141b3f180
-namespace ns_NiBinaryStream_ctor {
 extern void* NiBinaryStream_vftable[];
 
 void** NiBinaryStream_ctor(void** apThis)
@@ -15,7 +14,6 @@ void** NiBinaryStream_ctor(void** apThis)
 	*apThis = NiBinaryStream_vftable;
 	return apThis;
 }
-}   // namespace ns_NiBinaryStream_ctor
 
 // @f4 0x141b3f1a0
 namespace ns_NiBinaryStream_dtor {
@@ -49,7 +47,6 @@ void* NiBinaryStream_GetPosition(UnkObject* self) {
 }   // namespace ns_NiBinaryStream_GetPosition
 
 // @f4 0x141b3f1d0
-namespace ns_NiBinaryStream_GetBufferInfo {
 // src: REASONED clears the selected fields in the output object.
 void ClearOutputFieldsAt0And8And10And18And20And28(const void*, uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -59,7 +56,6 @@ void ClearOutputFieldsAt0And8And10And18And20And28(const void*, uint8_t* fields) 
     *reinterpret_cast<uint64_t*>(fields + 32) = 0;
     *reinterpret_cast<uint64_t*>(fields + 40) = 0;
 }
-}   // namespace ns_NiBinaryStream_GetBufferInfo
 
 // @f4 0x141b3f1f0
 namespace ns_NiBinaryStream_GetLine {

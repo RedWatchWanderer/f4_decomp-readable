@@ -55,7 +55,6 @@ void* getVtablehknpBodyQualityLibrary()
 }   // namespace ns_getVtablehknpBodyQualityLibrary
 
 // @f4 0x142b0f5c0
-namespace ns_init_hknpBodyQualityLibraryClass {
 extern unsigned char hknpBodyQualityLibrary_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpBodyQualityLibraryClass[];
@@ -66,7 +65,6 @@ void init_hknpBodyQualityLibraryClass()
 {
     hkClass_ctor(hknpBodyQualityLibraryClass, "hknpBodyQualityLibrary", hkReferencedObjectClass_2, 544, 0, 0, 0, 0, hknpBodyQualityLibrary_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpBodyQualityLibraryClass
 
 // @f4 0x142b0f630
 namespace ns_init_hknpBodyQualityLibraryTypeInfo {

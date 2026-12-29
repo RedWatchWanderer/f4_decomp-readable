@@ -506,7 +506,6 @@ void* UnpackScriptForm(const void* var) {
 }   // namespace ns_BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings_2
 
 // @f4 0x1412c7fb0
-namespace ns_BSScript_Internal_CachedErrorMessageImpl_char_GetErrorMsg_BGSBGSInstanceNamingRulesBindings {
 void BSFixedString_ctor_char(char**, char*);
 void atexit_atonexit(char*);
 void BSFixedString_operator_shl(char*, char*);
@@ -534,7 +533,6 @@ void BSScript_Internal_CachedErrorMessageImpl_char_GetErrorMsg_BGSBGSInstanceNam
     }
     BSFixedString_operator_assign(arMessage, (self + 0x10));
 }
-}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_char_GetErrorMsg_BGSBGSInstanceNamingRulesBindings
 
 // @f4 0x1412c8030
 namespace ns_BSScript_TypeTraits_BGSInstanceNamingRules_GetFromStackFrame {
@@ -771,7 +769,6 @@ int init_BSScript_Constants_sSelfVarNameC_BGSBGSInstanceNamingRulesBindings()
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSInstanceNamingRulesBindings
 
 // @f4 0x142ad21e0
-namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSInstanceNamingRulesBindings {
 struct BSFixedString;
 extern BSFixedString sStateVarNameC_BGSBGSInstanceNamingRulesBindings;
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
@@ -784,7 +781,6 @@ int init_BSScript_Constants_sStateVarNameC_BGSBGSInstanceNamingRulesBindings()
     BSFixedString_ctor_char(&sStateVarNameC_BGSBGSInstanceNamingRulesBindings, "::State");
     return atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSInstanceNamingRulesBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSInstanceNamingRulesBindings
 
 // @f4 0x142ad2210
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSInstanceNamingRulesBindings {
@@ -822,14 +818,12 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSInstanceNamingRulesBinding
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSInstanceNamingRulesBindings
 
 // @f4 0x142bf6d70
-namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSInstanceNamingRulesBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sSelfVarNameC_BGSBGSInstanceNamingRulesBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSInstanceNamingRulesBindings() { BSFixedString_dtor(&sSelfVarNameC_BGSBGSInstanceNamingRulesBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSInstanceNamingRulesBindings
 
 // @f4 0x142bf6d80
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSInstanceNamingRulesBindings {

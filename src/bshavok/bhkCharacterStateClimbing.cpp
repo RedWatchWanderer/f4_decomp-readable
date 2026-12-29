@@ -5,14 +5,12 @@
 #include <xmmintrin.h>
 
 // @f4 0x141e14a70
-namespace ns_bhkCharacterStateClimbing_getType {
 class bhkCharacterStateClimbing;
 
 unsigned int bhkCharacterStateClimbing_getType(const bhkCharacterStateClimbing*)
 {
     return 0x3u;
 }
-}   // namespace ns_bhkCharacterStateClimbing_getType
 
 // @f4 0x141e14a80
 namespace ns_bhkCharacterStateClimbing_Update {

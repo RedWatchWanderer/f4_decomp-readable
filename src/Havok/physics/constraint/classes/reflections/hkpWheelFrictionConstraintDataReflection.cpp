@@ -17,14 +17,12 @@ void* hkpWheelFrictionConstraintData_Runtime_staticClass()
 }   // namespace ns_hkpWheelFrictionConstraintData_Runtime_staticClass
 
 // @f4 0x141df3360
-namespace ns_hkpWheelFrictionConstraintData_Atoms_staticClass {
 extern unsigned char hkpWheelFrictionConstraintDataAtomsClass[];
 
 void* hkpWheelFrictionConstraintData_Atoms_staticClass()
 {
     return hkpWheelFrictionConstraintDataAtomsClass;
 }
-}   // namespace ns_hkpWheelFrictionConstraintData_Atoms_staticClass
 
 // @f4 0x141df3370
 namespace ns_hkpWheelFrictionConstraintData_staticClass {
@@ -37,11 +35,9 @@ void* hkpWheelFrictionConstraintData_staticClass()
 }   // namespace ns_hkpWheelFrictionConstraintData_staticClass
 
 // @f4 0x141df3380
-namespace ns_cleanupLoadedObjecthkpWheelFrictionConstraintDataRuntime {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpWheelFrictionConstraintDataRuntime() {
 }
-}   // namespace ns_cleanupLoadedObjecthkpWheelFrictionConstraintDataRuntime
 
 // @f4 0x141df3390
 namespace ns_finishLoadedObjecthkpWheelFrictionConstraintDataAtoms {
@@ -56,11 +52,9 @@ void finishLoadedObjecthkpWheelFrictionConstraintDataAtoms(int64_t p,int finishi
 }   // namespace ns_finishLoadedObjecthkpWheelFrictionConstraintDataAtoms
 
 // @f4 0x141df33c0
-namespace ns_cleanupLoadedObjecthkpWheelFrictionConstraintDataAtoms {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpWheelFrictionConstraintDataAtoms() {
 }
-}   // namespace ns_cleanupLoadedObjecthkpWheelFrictionConstraintDataAtoms
 
 // @f4 0x141df33d0
 namespace ns_finishLoadedObjecthkpWheelFrictionConstraintData {
@@ -211,7 +205,6 @@ hkpWheelFrictionConstraintData::hkpWheelFrictionConstraintData(hkFinishLoadedObj
 }   // namespace ns_hkpWheelFrictionConstraintData_ctor
 
 // @f4 0x141df3510
-namespace ns_hkpWheelFrictionConstraintData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -225,7 +218,6 @@ void hkpWheelFrictionConstraintData_operator_delete(GameObject* object, uint64_t
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkpWheelFrictionConstraintData_operator_delete
 
 // @f4 0x141df3560
 namespace ns_hkpWheelFrictionConstraintData_scalar_deleting_dtor {
@@ -270,7 +262,6 @@ void init_hkpWheelFrictionConstraintDataAtomsClass()
 }   // namespace ns_init_hkpWheelFrictionConstraintDataAtomsClass
 
 // @f4 0x142b096a0
-namespace ns_init_hkpWheelFrictionConstraintDataClass {
 extern unsigned char hkpWheelFrictionConstraintDataClass_Members[];
 extern unsigned char hkpConstraintDataClass[];
 extern unsigned char hkpWheelFrictionConstraintDataClass[];
@@ -281,7 +272,6 @@ void init_hkpWheelFrictionConstraintDataClass()
 {
     hkClass_ctor(hkpWheelFrictionConstraintDataClass, "hkpWheelFrictionConstraintData", hkpConstraintDataClass, 224, 0, 0, 0, 0, hkpWheelFrictionConstraintDataClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpWheelFrictionConstraintDataClass
 
 // @f4 0x142b09710
 namespace ns_init_hkpWheelFrictionConstraintDataRuntimeClass {
@@ -296,7 +286,6 @@ void init_hkpWheelFrictionConstraintDataRuntimeClass()
 }   // namespace ns_init_hkpWheelFrictionConstraintDataRuntimeClass
 
 // @f4 0x142b09770
-namespace ns_init_hkpWheelFrictionConstraintDataTypeInfo {
 extern "C" {
 extern uint64_t hkpWheelFrictionConstraintDataTypeInfo;
 extern uint64_t hkpWheelFrictionConstraintDataTypeInfo_m_scopedName;
@@ -320,4 +309,3 @@ extern "C" void init_hkpWheelFrictionConstraintDataTypeInfo()
     hkpWheelFrictionConstraintDataTypeInfo_m_cleanupLoadedObjectFunction = (uint64_t) &cleanupLoadedObjecthkpWheelFrictionConstraintData;
     hkpWheelFrictionConstraintDataTypeInfo_m_vtable = result;
 }
-}   // namespace ns_init_hkpWheelFrictionConstraintDataTypeInfo

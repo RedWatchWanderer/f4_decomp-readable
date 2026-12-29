@@ -528,7 +528,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadHe
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadHeader
 
 // @f4 0x142a9ca30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadHeader {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadHeader();
 void atexit_atonexit(void (*cleanup)());
 
@@ -537,7 +536,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadHea
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadHeader);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadHeader
 
 // @f4 0x142a9ca40
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadHeader {
@@ -620,7 +618,6 @@ void init_Movement_Constants_fSmallAngleS_BGSSaveLoadHeader()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSSaveLoadHeader
 
 // @f4 0x142a9cb00
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSSaveLoadHeader {
 extern float DEG_1_BGSSaveLoadHeader;
 extern float fSmallAngleSpeedS_BGSSaveLoadHeader;
 
@@ -628,7 +625,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSSaveLoadHeader()
 {
     fSmallAngleSpeedS_BGSSaveLoadHeader = DEG_1_BGSSaveLoadHeader;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSSaveLoadHeader
 
 // @f4 0x142a9cbe0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSSaveLoadHeader {

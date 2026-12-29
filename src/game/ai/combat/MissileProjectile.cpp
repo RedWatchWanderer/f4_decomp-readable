@@ -42,7 +42,6 @@ bool MissileProjectile_lambda_3917b636_operator_call(unsigned int* apValue, void
 }   // namespace ns_MissileProjectile_lambda_3917b636_operator_call
 
 // @f4 0x140fc30e0
-namespace ns_MissileProjectile_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -59,7 +58,6 @@ bool MissileProjectile_lambda_4b841932_operator_call(void* context, ManagedObjec
     }
     return true;
 }
-}   // namespace ns_MissileProjectile_lambda_4b841932_operator_call
 
 // @f4 0x140fc3130
 namespace ns_MissileProjectile_ctor {
@@ -567,7 +565,6 @@ void MissileProjectile::InitHavok()
 }   // namespace ns_MissileProjectile_InitHavok
 
 // @f4 0x140fc4390
-namespace ns_MissileProjectile_DetachHavok {
 void Projectile_DetachHavok();
 
 void MissileProjectile_DetachHavok(void)
@@ -575,7 +572,6 @@ void MissileProjectile_DetachHavok(void)
     Projectile_DetachHavok();
     return;
 }
-}   // namespace ns_MissileProjectile_DetachHavok
 
 // @f4 0x140fc43a0
 namespace ns_MissileProjectile_InitializeImpl {
@@ -642,14 +638,12 @@ unsigned char MissileProjectile_GetAllowMovement(Object* apThis)
 }   // namespace ns_MissileProjectile_GetAllowMovement
 
 // @f4 0x140fc46c0
-namespace ns_MissileProjectile_Handle3DLoaded {
 uint64_t MissileProjectile_Handle3DLoaded(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x260);
     *reinterpret_cast<uint64_t*>(self + 0x260) = ((value1 & 0xffffffffffffdfd4ULL) | 0x8040);
     return ((value1 & 0xffffffffffffdfd4ULL) | 0x8040);
 }
-}   // namespace ns_MissileProjectile_Handle3DLoaded
 
 // @f4 0x140fc46f0
 namespace ns_MissileProjectile_SaveGame {
@@ -942,7 +936,6 @@ void MissileProjectile::FinishLoadGame(BGSLoadFormBuffer* buffer)
 }   // namespace ns_MissileProjectile_FinishLoadGame
 
 // @f4 0x140fc4880
-namespace ns_MissileProjectile_Revert {
 // src: PC_PDB_2019 0x140fc4880 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t FixedStrings_strPinnedLimb[];
@@ -986,7 +979,6 @@ void MissileProjectile_Revert(uint8_t* self, uint8_t* apLoadGameBuffer)
         return;
     }
 }
-}   // namespace ns_MissileProjectile_Revert
 
 // @f4 0x140fc4910
 namespace ns_MissileProjectile_ShouldReorient {
@@ -1134,7 +1126,6 @@ int MissileProjectile_lambda_1b581aab_operator_call(Target** slot)
 }   // namespace ns_MissileProjectile_lambda_1b581aab_operator_call
 
 // @f4 0x140fc6280
-namespace ns_MissileProjectile_lambda_f64e8a9a_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
@@ -1144,7 +1135,6 @@ int MissileProjectile_lambda_f64e8a9a_operator_call(Target** slot)
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_MissileProjectile_lambda_f64e8a9a_operator_call
 
 // @f4 0x140fc6440
 namespace ns_MissileProjectile_lambda_818033a2_operator_call {
@@ -1238,7 +1228,6 @@ bool MissileProjectile_lambda_bb802312_operator_call(unsigned int* apValue, void
 }   // namespace ns_MissileProjectile_lambda_bb802312_operator_call
 
 // @f4 0x140fc6520
-namespace ns_MissileProjectile_lambda_8f4f55ed_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -1248,7 +1237,6 @@ bool MissileProjectile_lambda_8f4f55ed_operator_call(unsigned int* apValue, void
 		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_MissileProjectile_lambda_8f4f55ed_operator_call
 
 // @f4 0x140fc65b0
 namespace ns_MissileProjectile_lambda_4e089376_operator_call {
@@ -1298,7 +1286,6 @@ bool MissileProjectile_lambda_4e089376_helper_func_cdecl(ManagedObject* const& o
 }   // namespace ns_MissileProjectile_lambda_4e089376_helper_func_cdecl
 
 // @f4 0x140fc6680
-namespace ns_MissileProjectile_lambda_08daad81_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -1308,7 +1295,6 @@ bool MissileProjectile_lambda_08daad81_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_MissileProjectile_lambda_08daad81_operator_call
 
 // @f4 0x140fc66a0
 namespace ns_MissileProjectile_lambda_08daad81_helper_func_cdecl {
@@ -1344,7 +1330,6 @@ int MissileProjectile_lambda_1bb93d4b_operator_call(TypeMatcher* matcher, Form**
 }   // namespace ns_MissileProjectile_lambda_1bb93d4b_operator_call
 
 // @f4 0x140fc6790
-namespace ns_MissileProjectile_lambda_3550a7cf_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
 int MissileProjectile_lambda_3550a7cf_operator_call(void* apArg1)
@@ -1353,7 +1338,6 @@ int MissileProjectile_lambda_3550a7cf_operator_call(void* apArg1)
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_MissileProjectile_lambda_3550a7cf_operator_call
 
 // @f4 0x140fc67d0
 namespace ns_MissileProjectile_lambda_ef89354e_operator_call {
@@ -1627,7 +1611,6 @@ template void InstantiateVtable<MissileProjectile>();
 }   // namespace ns_MissileProjectile_vector_deleting_dtor_7
 
 // @f4 0x140fc6be0
-namespace ns_MissileProjectile_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1650,7 +1633,6 @@ void* ScalarDeletingDestructor(MissileProjectile* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_MissileProjectile_scalar_deleting_dtor
 
 // @f4 0x142ab5780
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MissileProjectile {
@@ -1673,7 +1655,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Missil
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MissileProjectile
 
 // @f4 0x142ab57b0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MissileProjectile {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1681,7 +1662,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MissileProjectile
 
 // @f4 0x142ab57c0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MissileProjectile {
@@ -1695,7 +1675,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MissileProjec
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MissileProjectile
 
 // @f4 0x142ab57d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MissileProjectile {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MissileProjectile();
 
@@ -1703,7 +1682,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Missile
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MissileProjectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MissileProjectile
 
 // @f4 0x142ab57e0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MissileProjectile {
@@ -1717,7 +1695,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MissileProject
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MissileProjectile
 
 // @f4 0x142ab57f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MissileProjectile {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MissileProjectile();
 
@@ -1725,7 +1702,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MissileProjectile()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MissileProjectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MissileProjectile
 
 // @f4 0x142ab5800
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MissileProjectile {
@@ -1739,7 +1715,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MissileProjectil
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MissileProjectile
 
 // @f4 0x142ab5810
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MissileProjectile {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MissileProjectile();
 
@@ -1747,7 +1722,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MissileProjectile()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MissileProjectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MissileProjectile
 
 // @f4 0x142ab5820
 namespace ns_init_DEG_15_MissileProjectile {
@@ -1762,7 +1736,6 @@ void init_DEG_15_MissileProjectile()
 }   // namespace ns_init_DEG_15_MissileProjectile
 
 // @f4 0x142ab5840
-namespace ns_init_DEG_1_MissileProjectile {
 extern float DEG_TO_RAD_MissileProjectile;
 extern float DEG_1_MissileProjectile;
 
@@ -1770,7 +1743,6 @@ void init_DEG_1_MissileProjectile()
 {
     DEG_1_MissileProjectile = DEG_TO_RAD_MissileProjectile;
 }
-}   // namespace ns_init_DEG_1_MissileProjectile
 
 // @f4 0x142ab5860
 namespace ns_init_DEG_45_MissileProjectile {
@@ -1785,7 +1757,6 @@ void init_DEG_45_MissileProjectile()
 }   // namespace ns_init_DEG_45_MissileProjectile
 
 // @f4 0x142ab5880
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MissileProjectile {
 extern unsigned char EmptyIdentifierSC_MissileProjectile[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1793,7 +1764,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MissileProjectile()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MissileProjectile, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MissileProjectile
 
 // @f4 0x142ab5890
 namespace ns_init_bhkConvert_fBS2HkScaleSC_MissileProjectile {
@@ -1808,7 +1778,6 @@ void init_bhkConvert_fBS2HkScaleSC_MissileProjectile()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MissileProjectile
 
 // @f4 0x142ab58b0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MissileProjectile {
 extern float DEG_15_MissileProjectile;
 extern float fMaxAngleToConsiderForwardC_MissileProjectile;
 
@@ -1816,7 +1785,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MissileProjectile()
 {
     fMaxAngleToConsiderForwardC_MissileProjectile = DEG_15_MissileProjectile;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MissileProjectile
 
 // @f4 0x142ab58d0
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_MissileProjectile {
@@ -1830,7 +1798,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_MissileProjectile
 
 // @f4 0x142ab58f0
-namespace ns_init_Movement_Constants_fSmallAngleS_MissileProjectile {
 extern float DEG_1_MissileProjectile;
 extern float fSmallAngleS_MissileProjectile;
 
@@ -1838,7 +1805,6 @@ void init_Movement_Constants_fSmallAngleS_MissileProjectile()
 {
     fSmallAngleS_MissileProjectile = DEG_1_MissileProjectile;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_MissileProjectile
 
 // @f4 0x142ab5910
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MissileProjectile {
@@ -1852,7 +1818,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_MissileProjectile()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MissileProjectile
 
 // @f4 0x142ab5930
-namespace ns_init_bhkConvert_vBS2HkScaleSC_MissileProjectile {
 extern float fBS2HkScaleSC_MissileProjectile;
 extern float vBS2HkScaleSC_MissileProjectile;
 extern float vBS2HkScaleSC_m128_f32_1_MissileProjectile;
@@ -1865,7 +1830,6 @@ void init_bhkConvert_vBS2HkScaleSC_MissileProjectile()
     vBS2HkScaleSC_m128_f32_1_MissileProjectile = fBS2HkScaleSC_MissileProjectile;
     vBS2HkScaleSC_m128_f32_2_MissileProjectile = fBS2HkScaleSC_MissileProjectile;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_MissileProjectile
 
 // @f4 0x142ab5960
 namespace ns_init_bhkConvert_vHk2BSScaleSC_MissileProjectile {
@@ -1884,7 +1848,6 @@ void init_bhkConvert_vHk2BSScaleSC_MissileProjectile()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MissileProjectile
 
 // @f4 0x142be8a30
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MissileProjectile {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -1903,7 +1866,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mis
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MissileProjectile
 
 // @f4 0x142be8a90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MissileProjectile {
@@ -1915,13 +1877,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MissileProj
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MissileProjectile
 
 // @f4 0x142be8aa0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MissileProjectile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MissileProjectile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MissileProjectile
 
 // @f4 0x142be8ab0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MissileProjectile {
@@ -1933,13 +1893,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MissileProje
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MissileProjectile
 
 // @f4 0x142be8ac0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MissileProjectile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MissileProjectile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MissileProjectile
 
 // @f4 0x142be8ad0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MissileProjectile {
@@ -1951,10 +1909,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MissileProject
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MissileProjectile
 
 // @f4 0x142be8ae0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MissileProjectile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MissileProjectile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MissileProjectile

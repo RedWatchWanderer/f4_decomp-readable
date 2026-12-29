@@ -537,14 +537,12 @@ OBJECT_TYPE GetBGSMovableStaticFactoryObjectType(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSMovableStatic_38_42_3_GetObjectType
 
 // @f4 0x1402f1500
-namespace ns_TESObjectSTAT_GetPlayable {
 class BGSMovableStatic;
 
 bool TESObjectSTAT_GetPlayable(const BGSMovableStatic*)
 {
     return true;
 }
-}   // namespace ns_TESObjectSTAT_GetPlayable
 
 // @f4 0x1402f1510
 namespace ns_TESObjectSTAT_IsHeadingMarker {

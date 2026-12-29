@@ -249,12 +249,10 @@ bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSAnimationDBData(REntryC
 }   // namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSAnimationDBData
 
 // @f4 0x1414ae5c0
-namespace ns_BSResource_EntryDB_BShkbHkxDB_DBTraits_UserFlush {
 int BSResource_EntryDB_BShkbHkxDB_DBTraits_UserFlush()
 {
     return 0;
 }
-}   // namespace ns_BSResource_EntryDB_BShkbHkxDB_DBTraits_UserFlush
 
 // @f4 0x1414ae5d0
 namespace ns_hkArrayBase_hkResource_clearAndDeallocate {
@@ -514,13 +512,11 @@ Arg1* BShkbHkxDB_StreamAdaptor_seek(void*, Arg1* apArg1)
 }   // namespace ns_BShkbHkxDB_StreamAdaptor_seek
 
 // @f4 0x1414ae7b0
-namespace ns_BShkbHkxDB_StreamAdaptor_seekTellSupported {
 unsigned char* BShkbHkxDB_StreamAdaptor_seekTellSupported(const void* context, unsigned char* value)
 {
     *value = 0;
     return value;
 }
-}   // namespace ns_BShkbHkxDB_StreamAdaptor_seekTellSupported
 
 // @f4 0x1414ae7c0
 namespace ns_BShkbHkxDB_StreamAdaptor_sysGetFileSize {

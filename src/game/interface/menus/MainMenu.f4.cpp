@@ -2974,11 +2974,9 @@ SettingT<INISettingCollection> bShowCrewOnMainMenu("bShowCrewOnMainMenu", true);
 }   // namespace ns_init_bShowCrewOnMainMenu
 
 // @f4 0x142acde80
-namespace ns_init_bTEMPEnableMainMenuBink {
 // src: PC_PDB_2019 0x142acde80: bTEMPEnableMainMenuBink. One definition, two functions: its dynamic initializer 0x142acde80 and its atexit
 // destructor 0x142bf4ad0.
 SettingT<INISettingCollection> bTEMPEnableMainMenuBink("bEnableMainMenuBink:General", true);
-}   // namespace ns_init_bTEMPEnableMainMenuBink
 
 // @f4 0x142acdfa0
 namespace ns_init_sBNetDeveloperEmail {
@@ -3002,11 +3000,9 @@ SettingT<INISettingCollection> sGamerIconTextureName("sGamerIconTextureName:Gene
 }   // namespace ns_init_sGamerIconTextureName
 
 // @f4 0x142ace0c0
-namespace ns_init_sMainMenuMusic {
 // src: PC_PDB_2019 0x142ace0c0: sMainMenuMusic. One definition, two functions: its dynamic initializer 0x142ace0c0 and its atexit
 // destructor 0x142bf4bd0.
 SettingT<INISettingCollection> sMainMenuMusic("sMainMenuMusic:General", "\\Data\\Music\\Special\\MUS_MainTheme.xwm");
-}   // namespace ns_init_sMainMenuMusic
 
 // @f4 0x142ace120
 namespace ns_init_sMenuNewGameSoundFile {
@@ -3030,11 +3026,9 @@ SettingT<INISettingCollection> uMainMenuDelayBeforeAllowSkip("uMainMenuDelayBefo
 }   // namespace ns_init_uMainMenuDelayBeforeAllowSkip
 
 // @f4 0x142ace290
-namespace ns_init_uMainMenuMusicAttnmB {
 // src: PC_PDB_2019 0x142ace290: uMainMenuMusicAttnmB. One definition, two functions: its dynamic initializer 0x142ace290 and its atexit
 // destructor 0x142bf4e60.
 SettingT<INISettingCollection> uMainMenuMusicAttnmB("uMainMenuMusicAttnmB:General", 300u);
-}   // namespace ns_init_uMainMenuMusicAttnmB
 
 // @f4 0x142ace2f0
 namespace ns_init_uMainMenuMusicFadeTimeMS {
@@ -3058,11 +3052,9 @@ SettingT<INISettingCollection> bAutoSkipMainMenuLogin("bAutoSkipMainMenuLogin:Be
 }   // namespace ns_atexit_bAutoSkipMainMenuLogin
 
 // @f4 0x142bf4a50
-namespace ns_atexit_bPlayMainMenuMusic {
 // src: PC_PDB_2019 0x142acddc0: bPlayMainMenuMusic. One definition, two functions: its dynamic initializer 0x142acddc0 and its atexit
 // destructor 0x142bf4a50.
 SettingT<INISettingCollection> bPlayMainMenuMusic("bPlayMainMenuMusic:General", true);
-}   // namespace ns_atexit_bPlayMainMenuMusic
 
 // @f4 0x142bf4a90
 namespace ns_atexit_bShowCrewOnMainMenu {
@@ -3086,11 +3078,9 @@ SettingT<INISettingCollection> sBNetDeveloperEmail("sDeveloperEmail:Bethesda.net
 }   // namespace ns_atexit_sBNetDeveloperEmail
 
 // @f4 0x142bf4b50
-namespace ns_atexit_sCharGenQuest_G {
 // src: PC_PDB_2019 0x142ace000: sCharGenQuest_G. One definition, two functions: its dynamic initializer 0x142ace000 and its atexit
 // destructor 0x142bf4b50.
 SettingT<INISettingCollection> sCharGenQuest_G("sCharGenQuest:General", "0001ED86");
-}   // namespace ns_atexit_sCharGenQuest_G
 
 // @f4 0x142bf4b90
 namespace ns_atexit_sGamerIconTextureName {
@@ -3114,11 +3104,9 @@ SettingT<INISettingCollection> sMenuNewGameSoundFile("sMenuNewGameSoundFile:Gene
 }   // namespace ns_atexit_sMenuNewGameSoundFile
 
 // @f4 0x142bf4c50
-namespace ns_atexit_sMenuStartSoundFile {
 // src: PC_PDB_2019 0x142ace180: sMenuStartSoundFile. One definition, two functions: its dynamic initializer 0x142ace180 and its atexit
 // destructor 0x142bf4c50.
 SettingT<INISettingCollection> sMenuStartSoundFile("sMenuNewGameSoundFile:General", "Sound\\FX\\UI\\UI_Start_01.wav");
-}   // namespace ns_atexit_sMenuStartSoundFile
 
 // @f4 0x142bf4e20
 namespace ns_atexit_uMainMenuDelayBeforeAllowSkip {
@@ -3142,8 +3130,6 @@ SettingT<INISettingCollection> uMainMenuMusicFadeTimeMS("uMainMenuMusicFadeTimeM
 }   // namespace ns_atexit_uMainMenuMusicFadeTimeMS
 
 // @f4 0x142bf4ee0
-namespace ns_atexit_uModMenuMusicAttnmB {
 // src: PC_PDB_2019 0x142ace350: uModMenuMusicAttnmB. One definition, two functions: its dynamic initializer 0x142ace350 and its atexit
 // destructor 0x142bf4ee0.
 SettingT<INISettingCollection> uModMenuMusicAttnmB("uMainMenuMusicAttnmB:General", 2000u);
-}   // namespace ns_atexit_uModMenuMusicAttnmB

@@ -504,7 +504,6 @@ void hkSimplexSolverSortInfo(hkSimplexSolverInfo& info)
 }   // namespace ns_hkSimplexSolverSortInfo
 
 // @f4 0x141a8c970
-namespace ns_hkSimplexSolverSolveTest1d {
 extern const float real_ba83126f;
 
 // src: PC_PDB_2019 0x141a8c970
@@ -519,7 +518,6 @@ int hkSimplexSolverSolveTest1d(const __m128* sci, const __m128* velocityIn)
     int result = 0;
     return result + c;
 }
-}   // namespace ns_hkSimplexSolverSolveTest1d
 
 // @f4 0x141a8c9d0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

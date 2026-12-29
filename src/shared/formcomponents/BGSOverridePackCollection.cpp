@@ -91,12 +91,10 @@ void BGSOverridePackCollection::InitializeDataComponent()
 }   // namespace ns_BGSOverridePackCollection_InitializeDataComponent
 
 // @f4 0x140145aa0
-namespace ns_BGSOverridePackCollection_ClearDataComponent {
 // Does nothing (an empty override or callback).
 void BGSOverridePackCollection_ClearDataComponent()
 {
 }
-}   // namespace ns_BGSOverridePackCollection_ClearDataComponent
 
 // @f4 0x140145ab0
 namespace ns_BGSOverridePackCollection_CopyComponent {
@@ -396,7 +394,6 @@ int BGSOverridePackCollection_lambda_c4960f00_helper_func_cdecl(Closable221* sel
 }   // namespace ns_BGSOverridePackCollection_lambda_c4960f00_helper_func_cdecl
 
 // @f4 0x1401461c0
-namespace ns_BGSOverridePackCollection_lambda_c1e4796a_operator_call {
 void TESPackage_QInterruptOverrideType(void*, void*);
 
 int BGSOverridePackCollection_lambda_c1e4796a_operator_call(void* apArg1, void* apArg2)
@@ -404,10 +401,8 @@ int BGSOverridePackCollection_lambda_c1e4796a_operator_call(void* apArg1, void* 
     TESPackage_QInterruptOverrideType(apArg2, apArg2);
     return 1;
 }
-}   // namespace ns_BGSOverridePackCollection_lambda_c1e4796a_operator_call
 
 // @f4 0x1401461e0
-namespace ns_BGSOverridePackCollection_lambda_c1e4796a_helper_func_cdecl {
 void TESPackage_QInterruptOverrideType();
 
 int BGSOverridePackCollection_lambda_c1e4796a_helper_func_cdecl()
@@ -415,7 +410,6 @@ int BGSOverridePackCollection_lambda_c1e4796a_helper_func_cdecl()
     TESPackage_QInterruptOverrideType();
     return 1;
 }
-}   // namespace ns_BGSOverridePackCollection_lambda_c1e4796a_helper_func_cdecl
 
 // @f4 0x140146210
 namespace ns_BGSListForm_ForEachInList_PackListFilterFunc {

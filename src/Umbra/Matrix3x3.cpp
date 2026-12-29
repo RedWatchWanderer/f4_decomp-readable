@@ -54,7 +54,6 @@ Matrix3x3& Matrix3x3::operator*=(Matrix3x3& rhs)
 }   // namespace ns_Umbra_Matrix3x3_operator_mul_assign
 
 // @f4 0x1428f8a50
-namespace ns_Umbra_Matrix3x3_det {
 float Umbra_Matrix3x3_det(float *argument1)
 
 {
@@ -66,7 +65,6 @@ float Umbra_Matrix3x3_det(float *argument1)
          (argument1[7] * argument1[3] - argument1[4] * argument1[6]) * argument1[2];
 
 }
-}   // namespace ns_Umbra_Matrix3x3_det
 
 // @f4 0x1428f9510
 namespace ns_Umbra_Matrix3x3_getScale {

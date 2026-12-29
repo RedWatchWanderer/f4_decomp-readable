@@ -5,7 +5,6 @@
 #include <intrin.h>
 
 // @f4 0x14247e3f0
-namespace ns_png_set_bgr {
 // src: reasoned - null-checked bit setter at +0x15c
 void png_set_bgr(void* self)
 {
@@ -13,7 +12,6 @@ void png_set_bgr(void* self)
         *(unsigned int*)((char*)self + 0x15c) |= 1u;
     }
 }
-}   // namespace ns_png_set_bgr
 
 // @f4 0x14247e400
 namespace ns_png_set_swap {
@@ -61,7 +59,6 @@ void png_set_packing(AnimState *self)
 }   // namespace ns_png_set_packing
 
 // @f4 0x14247e440
-namespace ns_png_set_packswap {
 void png_set_packswap(uint64_t arg1)
 {
     if (arg1 == 0) {
@@ -74,10 +71,8 @@ void png_set_packswap(uint64_t arg1)
     *reinterpret_cast<uint32_t*>(arg1 + 0x15c) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x15c) | 0x10000);
     return;
 }
-}   // namespace ns_png_set_packswap
 
 // @f4 0x14247e460
-namespace ns_png_set_shift {
 void png_set_shift(uint64_t arg1, uint64_t arg2)
 {
     if (!(arg1 == 0)) {
@@ -88,10 +83,8 @@ void png_set_shift(uint64_t arg1, uint64_t arg2)
         *reinterpret_cast<uint8_t*>(arg1 + 0x2f9) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
     }
 }
-}   // namespace ns_png_set_shift
 
 // @f4 0x14247e480
-namespace ns_png_set_interlace_handling {
 uint32_t png_set_interlace_handling(uint64_t arg1)
 {
     if (!(arg1 == 0)) {
@@ -104,7 +97,6 @@ uint32_t png_set_interlace_handling(uint64_t arg1)
     }
     return 1;
 }
-}   // namespace ns_png_set_interlace_handling
 
 // @f4 0x14247e4b0
 namespace ns_png_set_filler {
@@ -303,7 +295,6 @@ void png_set_invert_alpha(Object* object)
 }   // namespace ns_png_set_invert_alpha
 
 // @f4 0x14247e5c0
-namespace ns_png_set_invert_mono {
 // src: reasoned - null-checked bit setter at +0x15c (bit 0x20)
 void png_set_invert_mono(void* self)
 {
@@ -311,10 +302,8 @@ void png_set_invert_mono(void* self)
         *(unsigned int*)((char*)self + 0x15c) |= 0x20u;
     }
 }
-}   // namespace ns_png_set_invert_mono
 
 // @f4 0x14247ebb0
-namespace ns_png_set_user_transform_info {
 void png_set_user_transform_info(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     if (!(arg1 == 0)) {
@@ -323,7 +312,6 @@ void png_set_user_transform_info(uint64_t arg1, uint64_t arg2, uint64_t arg3, ui
         *reinterpret_cast<uint8_t*>(arg1 + 0x151) = static_cast<uint8_t>(arg4);
     }
 }
-}   // namespace ns_png_set_user_transform_info
 
 // @f4 0x14247ebd0
 namespace ns_png_get_user_transform_ptr {

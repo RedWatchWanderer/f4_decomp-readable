@@ -33,7 +33,6 @@ int init_fObstacleManagerMinHeightS()
 }   // namespace ns_init_fObstacleManagerMinHeightS
 
 // @f4 0x142a64fb0
-namespace ns_init_fObstacleManagerMinWidthS {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -51,18 +50,13 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_fObstacleManagerMinWidthS);
 }
-}   // namespace ns_init_fObstacleManagerMinWidthS
 
 // @f4 0x142a65020
-namespace ns_init_fObstacleUpdateDeltaWhenMoving {
 // src: PC_PDB_2019 0x142a65020: fObstacleUpdateDeltaWhenMoving. One definition, two functions: its dynamic initializer 0x142a65020 and its atexit
 // destructor 0x142bbde30.
 SettingT<INISettingCollection> fObstacleUpdateDeltaWhenMoving("fObstacleUpdateDeltaWhenMoving:Pathfinding", 1.0f);
-}   // namespace ns_init_fObstacleUpdateDeltaWhenMoving
 
 // @f4 0x142a65090
-namespace ns_init_fObstacleUpdateDeltaWhenUnknown {
 // src: PC_PDB_2019 0x142a65090: fObstacleUpdateDeltaWhenUnknown. One definition, two functions: its dynamic initializer 0x142a65090 and its atexit
 // destructor 0x142bbde70.
 SettingT<INISettingCollection> fObstacleUpdateDeltaWhenUnknown("fObstacleUpdateDeltaWhenUnknown:Pathfinding", 5.0f);
-}   // namespace ns_init_fObstacleUpdateDeltaWhenUnknown

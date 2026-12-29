@@ -546,11 +546,9 @@ SettingT<GameSettingCollection> fAIDialogueGunDownTimer("fAIDialogueGunDownTimer
 }   // namespace ns_init_fAIDialogueGunDownTimer
 
 // @f4 0x1429dcaa0
-namespace ns_init_fAIDistanceRadiusForceToMinLocation {
 // src: PC_PDB_2019 0x1429dcaa0: fAIDistanceRadiusForceToMinLocation. One definition, two functions: its dynamic initializer 0x1429dcaa0 and its atexit
 // destructor 0x142b72050.
 SettingT<GameSettingCollection> fAIDistanceRadiusForceToMinLocation("fAIDistanceRadiusForceToMinLocation", 25.0f);
-}   // namespace ns_init_fAIDistanceRadiusForceToMinLocation
 
 // @f4 0x1429dcb10
 namespace ns_init_fAIDistanceRadiusMinLocation {
@@ -658,11 +656,9 @@ SettingT<GameSettingCollection> fAIGreetingTimer("fAIGreetingTimer", 20.0f);
 }   // namespace ns_init_fAIGreetingTimer
 
 // @f4 0x1429dd210
-namespace ns_init_fAIHeadTrackDialogueOffsetRandomValue {
 // src: PC_PDB_2019 0x1429dd210: fAIHeadTrackDialogueOffsetRandomValue. One definition, two functions: its dynamic initializer 0x1429dd210 and its atexit
 // destructor 0x142b72490.
 SettingT<GameSettingCollection> fAIHeadTrackDialogueOffsetRandomValue("fAIHeadTrackDialogueOffsetRandomValue", 30.0f);
-}   // namespace ns_init_fAIHeadTrackDialogueOffsetRandomValue
 
 // @f4 0x1429dd280
 namespace ns_init_fAIHeadTrackDialoguePickNewOffsetTimer {
@@ -770,11 +766,9 @@ SettingT<GameSettingCollection> fAIIdleChatterDistance("fAIIdleChatterDistance",
 }   // namespace ns_init_fAIIdleChatterDistance
 
 // @f4 0x1429dd980
-namespace ns_init_fAIIdleWaitTime {
 // src: PC_PDB_2019 0x1429dd980: fAIIdleWaitTime. One definition, two functions: its dynamic initializer 0x1429dd980 and its atexit
 // destructor 0x142b728d0.
 SettingT<GameSettingCollection> fAIIdleWaitTime("fAIIdleWaitTime", 1.0f);
-}   // namespace ns_init_fAIIdleWaitTime
 
 // @f4 0x1429dd9f0
 namespace ns_init_fAIIdleWaitTimeComplexScene {
@@ -882,11 +876,9 @@ SettingT<GameSettingCollection> fAIMaxHeadTrackDistanceWhileMoving("fAIMaxHeadTr
 }   // namespace ns_init_fAIMaxHeadTrackDistanceWhileMoving
 
 // @f4 0x1429de1d0
-namespace ns_init_fAIMaxLargeCreatureHeadTrackDistance {
 // src: PC_PDB_2019 0x1429de1d0: fAIMaxLargeCreatureHeadTrackDistance. One definition, two functions: its dynamic initializer 0x1429de1d0 and its atexit
 // destructor 0x142b72d90.
 SettingT<GameSettingCollection> fAIMaxLargeCreatureHeadTrackDistance("fAIMaxLargeCreatureHeadTrackDistance", 12000.0f);
-}   // namespace ns_init_fAIMaxLargeCreatureHeadTrackDistance
 
 // @f4 0x1429de240
 namespace ns_init_fAIMaxRangeOverrideMod {
@@ -994,11 +986,9 @@ SettingT<GameSettingCollection> fAIPercentVoicePlayListenIdle("fAIPercentVoicePl
 }   // namespace ns_init_fAIPercentVoicePlayListenIdle
 
 // @f4 0x1429de8d0
-namespace ns_init_fAIPursueDistanceLineOfSight {
 // src: PC_PDB_2019 0x1429de8d0: fAIPursueDistanceLineOfSight. One definition, two functions: its dynamic initializer 0x1429de8d0 and its atexit
 // destructor 0x142b73190.
 SettingT<GameSettingCollection> fAIPursueDistanceLineOfSight("fAIPursueDistanceLineOfSight", 2500.0f);
-}   // namespace ns_init_fAIPursueDistanceLineOfSight
 
 // @f4 0x1429de940
 namespace ns_init_fAIRandomChancePlayerInterrupt {
@@ -1106,11 +1096,9 @@ SettingT<GameSettingCollection> fAISocialTimerForConversationsMin("fAISocialTime
 }   // namespace ns_init_fAISocialTimerForConversationsMin
 
 // @f4 0x1429df040
-namespace ns_init_fAISocialTimerToWaitForEvent {
 // src: PC_PDB_2019 0x1429df040: fAISocialTimerToWaitForEvent. One definition, two functions: its dynamic initializer 0x1429df040 and its atexit
 // destructor 0x142b735d0.
 SettingT<GameSettingCollection> fAISocialTimerToWaitForEvent("fAISocialTimerToWaitForEvent", 20.0f);
-}   // namespace ns_init_fAISocialTimerToWaitForEvent
 
 // @f4 0x1429df0b0
 namespace ns_init_fAISocialchanceForConversation {
@@ -1218,11 +1206,9 @@ SettingT<GameSettingCollection> fAITrespassWarningTimer("fAITrespassWarningTimer
 }   // namespace ns_init_fAITrespassWarningTimer
 
 // @f4 0x1429df7b0
-namespace ns_init_fAIUseMagicToleranceDegrees {
 // src: PC_PDB_2019 0x1429df7b0: fAIUseMagicToleranceDegrees. One definition, two functions: its dynamic initializer 0x1429df7b0 and its atexit
 // destructor 0x142b73a10.
 SettingT<GameSettingCollection> fAIUseMagicToleranceDegrees("fAIUseMagicToleranceDegrees", 5.0f);
-}   // namespace ns_init_fAIUseMagicToleranceDegrees
 
 // @f4 0x1429df890
 namespace ns_init_fAIUseWeaponDistance {
@@ -1330,11 +1316,9 @@ SettingT<GameSettingCollection> fAVDCharismaMin("fAVDCharismaMin", 5.0f);
 }   // namespace ns_init_fAVDCharismaMin
 
 // @f4 0x1429dff90
-namespace ns_init_fAVDCharismaMultEasy {
 // src: PC_PDB_2019 0x1429dff90: fAVDCharismaMultEasy. One definition, two functions: its dynamic initializer 0x1429dff90 and its atexit
 // destructor 0x142b73e90.
 SettingT<GameSettingCollection> fAVDCharismaMultEasy("fAVDCharismaMultEasy", 5.0f);
-}   // namespace ns_init_fAVDCharismaMultEasy
 
 // @f4 0x1429e0000
 namespace ns_init_fAVDCharismaMultHard {
@@ -1442,11 +1426,9 @@ SettingT<GameSettingCollection> fAggroRadiusViolatedCheckProjectileDistance("fAg
 }   // namespace ns_init_fAggroRadiusViolatedCheckProjectileDistance
 
 // @f4 0x1429e0770
-namespace ns_init_fAggroRadiusViolatedWarnAttackRadiusMult {
 // src: PC_PDB_2019 0x1429e0770: fAggroRadiusViolatedWarnAttackRadiusMult. One definition, two functions: its dynamic initializer 0x1429e0770 and its atexit
 // destructor 0x142b74310.
 SettingT<GameSettingCollection> fAggroRadiusViolatedWarnAttackRadiusMult("fAggroRadiusViolatedWarnAttackRadiusMult", 0.33f);
-}   // namespace ns_init_fAggroRadiusViolatedWarnAttackRadiusMult
 
 // @f4 0x1429e07e0
 namespace ns_init_fAiAcquireKillBase {
@@ -1554,11 +1536,9 @@ SettingT<GameSettingCollection> fBigBumpSpeed("fBigBumpSpeed", 600.0f);
 }   // namespace ns_init_fBigBumpSpeed
 
 // @f4 0x1429e0f00
-namespace ns_init_fBleedoutDefault {
 // src: PC_PDB_2019 0x1429e0f00: fBleedoutDefault. One definition, two functions: its dynamic initializer 0x1429e0f00 and its atexit
 // destructor 0x142b74750.
 SettingT<GameSettingCollection> fBleedoutDefault("fBleedoutDefault", 0.2f);
-}   // namespace ns_init_fBleedoutDefault
 
 // @f4 0x1429e0f70
 namespace ns_init_fBleedoutMin {
@@ -1666,11 +1646,9 @@ SettingT<GameSettingCollection> fCheckDeadBodyTimer("fCheckDeadBodyTimer", 20.0f
 }   // namespace ns_init_fCheckDeadBodyTimer
 
 // @f4 0x1429e1600
-namespace ns_init_fClosetoPlayerDistance {
 // src: PC_PDB_2019 0x1429e1600: fClosetoPlayerDistance. One definition, two functions: its dynamic initializer 0x1429e1600 and its atexit
 // destructor 0x142b74b50.
 SettingT<GameSettingCollection> fClosetoPlayerDistance("fClosetoPlayerDistance", 800.0f);
-}   // namespace ns_init_fClosetoPlayerDistance
 
 // @f4 0x1429e1670
 namespace ns_init_fCombatActionPointsRegenRateMult {
@@ -1778,11 +1756,9 @@ SettingT<GameSettingCollection> fDefaultAngleTolerance("fDefaultAngleTolerance",
 }   // namespace ns_init_fDefaultAngleTolerance
 
 // @f4 0x1429e1de0
-namespace ns_init_fDefaultBowSpeedBonus {
 // src: PC_PDB_2019 0x1429e1de0: fDefaultBowSpeedBonus. One definition, two functions: its dynamic initializer 0x1429e1de0 and its atexit
 // destructor 0x142b74fd0.
 SettingT<GameSettingCollection> fDefaultBowSpeedBonus("fDefaultBowSpeedBonus", 0.5f);
-}   // namespace ns_init_fDefaultBowSpeedBonus
 
 // @f4 0x1429e1e50
 namespace ns_init_fDetectEventDistanceNPC {
@@ -1890,11 +1866,9 @@ SettingT<GameSettingCollection> fDetectionCoverVerticalHeight("fDetectionCoverVe
 }   // namespace ns_init_fDetectionCoverVerticalHeight
 
 // @f4 0x1429e2550
-namespace ns_init_fDetectionCoverVerticalOffset {
 // src: PC_PDB_2019 0x1429e2550: fDetectionCoverVerticalOffset. One definition, two functions: its dynamic initializer 0x1429e2550 and its atexit
 // destructor 0x142b75410.
 SettingT<GameSettingCollection> fDetectionCoverVerticalOffset("fDetectionCoverVerticalOffset", 18.0f);
-}   // namespace ns_init_fDetectionCoverVerticalOffset
 
 // @f4 0x1429e2630
 namespace ns_init_fDetectionForceDetectTime {
@@ -2002,11 +1976,9 @@ SettingT<GameSettingCollection> iActorIntelligenceModerate("iActorIntelligenceMo
 }   // namespace ns_init_iActorIntelligenceModerate
 
 // @f4 0x1429ea8e0
-namespace ns_init_iActorIntelligenceNone {
 // src: PC_PDB_2019 0x1429ea8e0: iActorIntelligenceNone. One definition, two functions: its dynamic initializer 0x1429ea8e0 and its atexit
 // destructor 0x142b79f50.
 SettingT<GameSettingCollection> iActorIntelligenceNone("iActorIntelligenceNone", 0);
-}   // namespace ns_init_iActorIntelligenceNone
 
 // @f4 0x1429ea940
 namespace ns_init_iActorIntelligenceNormal {
@@ -2114,11 +2086,9 @@ SettingT<GameSettingCollection> iCrimeCommentNumber("iCrimeCommentNumber", 2);
 }   // namespace ns_init_iCrimeCommentNumber
 
 // @f4 0x1429eaee0
-namespace ns_init_iCrimeEnemyCoolDownTimer {
 // src: PC_PDB_2019 0x1429eaee0: iCrimeEnemyCoolDownTimer. One definition, two functions: its dynamic initializer 0x1429eaee0 and its atexit
 // destructor 0x142b7a350.
 SettingT<GameSettingCollection> iCrimeEnemyCoolDownTimer("iCrimeEnemyCoolDownTimer", 24);
-}   // namespace ns_init_iCrimeEnemyCoolDownTimer
 
 // @f4 0x1429eaf40
 namespace ns_init_iCrimeFavorBaseValue {
@@ -2226,11 +2196,9 @@ SettingT<GameSettingCollection> iFavorFriendValue("iFavorFriendValue", 100);
 }   // namespace ns_init_iFavorFriendValue
 
 // @f4 0x1429eb4e0
-namespace ns_init_iFavorLoverValue {
 // src: PC_PDB_2019 0x1429eb4e0: iFavorLoverValue. One definition, two functions: its dynamic initializer 0x1429eb4e0 and its atexit
 // destructor 0x142b7a750.
 SettingT<GameSettingCollection> iFavorLoverValue("iFavorLoverValue", 400);
-}   // namespace ns_init_iFavorLoverValue
 
 // @f4 0x1429eb540
 namespace ns_init_iFavorPointsRestore {
@@ -2338,11 +2306,9 @@ SettingT<GameSettingCollection> iPickPocketWarnings("iPickPocketWarnings", 2);
 }   // namespace ns_init_iPickPocketWarnings
 
 // @f4 0x1429ebae0
-namespace ns_init_iRelationshipAcquaintanceValue {
 // src: PC_PDB_2019 0x1429ebae0: iRelationshipAcquaintanceValue. One definition, two functions: its dynamic initializer 0x1429ebae0 and its atexit
 // destructor 0x142b7ab50.
 SettingT<GameSettingCollection> iRelationshipAcquaintanceValue("iRelationshipAcquaintanceValue", 0);
-}   // namespace ns_init_iRelationshipAcquaintanceValue
 
 // @f4 0x1429ebb40
 namespace ns_init_iRelationshipAllyValue {
@@ -2450,11 +2416,9 @@ SettingT<GameSettingCollection> iSoundLevelSilent("iSoundLevelSilent", 10);
 }   // namespace ns_init_iSoundLevelSilent
 
 // @f4 0x1429ec0e0
-namespace ns_init_iSoundLevelVeryLoud {
 // src: PC_PDB_2019 0x1429ec0e0: iSoundLevelVeryLoud. One definition, two functions: its dynamic initializer 0x1429ec0e0 and its atexit
 // destructor 0x142b7af50.
 SettingT<GameSettingCollection> iSoundLevelVeryLoud("iSoundLevelVeryLoud", 200);
-}   // namespace ns_init_iSoundLevelVeryLoud
 
 // @f4 0x1429ec140
 namespace ns_init_iStealWarnings {
@@ -2562,11 +2526,9 @@ SettingT<GameSettingCollection> fAICommentTimeWindow("fAICommentTimeWindow", 1.0
 }   // namespace ns_atexit_fAICommentTimeWindow
 
 // @f4 0x142b71ed0
-namespace ns_atexit_fAICommentWaitingForPlayerInput {
 // src: PC_PDB_2019 0x1429dc800: fAICommentWaitingForPlayerInput. One definition, two functions: its dynamic initializer 0x1429dc800 and its atexit
 // destructor 0x142b71ed0.
 SettingT<GameSettingCollection> fAICommentWaitingForPlayerInput("fAICommentWaitingForPlayerInput", 10.0f);
-}   // namespace ns_atexit_fAICommentWaitingForPlayerInput
 
 // @f4 0x142b71f10
 namespace ns_atexit_fAIConversationExploreTime {
@@ -2674,11 +2636,9 @@ SettingT<GameSettingCollection> fAIEscortWaitDistanceInterior("fAIEscortWaitDist
 }   // namespace ns_atexit_fAIEscortWaitDistanceInterior
 
 // @f4 0x142b722d0
-namespace ns_atexit_fAIExclusiveGreetingTimer {
 // src: PC_PDB_2019 0x1429dcf00: fAIExclusiveGreetingTimer. One definition, two functions: its dynamic initializer 0x1429dcf00 and its atexit
 // destructor 0x142b722d0.
 SettingT<GameSettingCollection> fAIExclusiveGreetingTimer("fAIExclusiveGreetingTimer", 2.0f);
-}   // namespace ns_atexit_fAIExclusiveGreetingTimer
 
 // @f4 0x142b72310
 namespace ns_atexit_fAIExteriorSpectatorDetection {
@@ -2786,11 +2746,9 @@ SettingT<GameSettingCollection> fAIHeadTrackResetPositionTimer("fAIHeadTrackRese
 }   // namespace ns_atexit_fAIHeadTrackResetPositionTimer
 
 // @f4 0x142b726d0
-namespace ns_atexit_fAIHeadTrackStayInOffsetMax {
 // src: PC_PDB_2019 0x1429dd600: fAIHeadTrackStayInOffsetMax. One definition, two functions: its dynamic initializer 0x1429dd600 and its atexit
 // destructor 0x142b726d0.
 SettingT<GameSettingCollection> fAIHeadTrackStayInOffsetMax("fAIHeadTrackStayInOffsetMax", 6.0f);
-}   // namespace ns_atexit_fAIHeadTrackStayInOffsetMax
 
 // @f4 0x142b72710
 namespace ns_atexit_fAIHeadTrackStayInOffsetMin {
@@ -2898,11 +2856,9 @@ SettingT<GameSettingCollection> fAIInspectCommandTimer("fAIInspectCommandTimer",
 }   // namespace ns_atexit_fAIInspectCommandTimer
 
 // @f4 0x142b72ad0
-namespace ns_atexit_fAIInteriorHeadTrackMult {
 // src: PC_PDB_2019 0x1429ddd00: fAIInteriorHeadTrackMult. One definition, two functions: its dynamic initializer 0x1429ddd00 and its atexit
 // destructor 0x142b72ad0.
 SettingT<GameSettingCollection> fAIInteriorHeadTrackMult("fAIInteriorHeadTrackMult", 0.5f);
-}   // namespace ns_atexit_fAIInteriorHeadTrackMult
 
 // @f4 0x142b72b10
 namespace ns_atexit_fAIInteriorSpectatorDetection {
@@ -3010,11 +2966,9 @@ SettingT<GameSettingCollection> fAIMinLocationHeight("fAIMinLocationHeight", 100
 }   // namespace ns_atexit_fAIMinLocationHeight
 
 // @f4 0x142b72ed0
-namespace ns_atexit_fAIMinRangeOverrideMod {
 // src: PC_PDB_2019 0x1429de400: fAIMinRangeOverrideMod. One definition, two functions: its dynamic initializer 0x1429de400 and its atexit
 // destructor 0x142b72ed0.
 SettingT<GameSettingCollection> fAIMinRangeOverrideMod("fAIMinRangeOverrideMod", 0.5f);
-}   // namespace ns_atexit_fAIMinRangeOverrideMod
 
 // @f4 0x142b72f10
 namespace ns_atexit_fAIMoveCommandTimer {
@@ -3122,11 +3076,9 @@ SettingT<GameSettingCollection> fAIRangeMinOffScreenRangingSpeed("fAIRangeMinOff
 }   // namespace ns_atexit_fAIRangeMinOffScreenRangingSpeed
 
 // @f4 0x142b732d0
-namespace ns_atexit_fAIRangeSideSwitchCooldown {
 // src: PC_PDB_2019 0x1429deb00: fAIRangeSideSwitchCooldown. One definition, two functions: its dynamic initializer 0x1429deb00 and its atexit
 // destructor 0x142b732d0.
 SettingT<GameSettingCollection> fAIRangeSideSwitchCooldown("fAIRangeSideSwitchCooldown", 5.0f);
-}   // namespace ns_atexit_fAIRangeSideSwitchCooldown
 
 // @f4 0x142b73310
 namespace ns_atexit_fAIRangeStartIdlingCooldown {

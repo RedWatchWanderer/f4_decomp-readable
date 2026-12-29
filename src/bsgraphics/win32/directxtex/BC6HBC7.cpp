@@ -447,7 +447,6 @@ int D3DX_BC6H::Unquantize(int comp, uint8_t uBitsPerComp, bool bSigned)
 }   // namespace ns_DirectX_D3DX_BC6H_Unquantize
 
 // @f4 0x141d5c180
-namespace ns_DirectX_D3DX_BC6H_FinishUnquantize {
 // Reasoned: scales a value by 31/32 (rounded toward zero when signed), or by 31/64 when not.
 int32_t DirectX_D3DX_BC6H_FinishUnquantize(int32_t value, bool signedScale)
 {
@@ -459,7 +458,6 @@ int32_t DirectX_D3DX_BC6H_FinishUnquantize(int32_t value, bool signedScale)
     }
     return (value * 31) >> 6;
 }
-}   // namespace ns_DirectX_D3DX_BC6H_FinishUnquantize
 
 // @f4 0x141d5c1b0
 namespace ns_DirectX_D3DX_BC6H_EndPointsFit {
@@ -2410,7 +2408,6 @@ void DirectX_D3DXDecodeBC6HS(DirectX::HDRColorA* colors, const DirectX::D3DX_BC6
 #pragma pop_macro("F4_BC6H_DECODE_DECL")
 
 // @f4 0x141d629e0
-namespace ns_DirectX_D3DXDecodeBC7 {
 // Same code as 0x141654f60 (matched). Original name unknown.
 
 void DirectX_D3DX_BC7_Decode(void*, void*);
@@ -2419,10 +2416,8 @@ void DirectX_D3DXDecodeBC7(void* apArg1, void* apArg2)
 {
     DirectX_D3DX_BC7_Decode(apArg2, apArg1);
 }
-}   // namespace ns_DirectX_D3DXDecodeBC7
 
 // @f4 0x141d62a00
-namespace ns_DirectX_D3DXEncodeBC6HU {
 // Same code as 0x141930290 (matched). Original name unknown.
 
 void DirectX_D3DX_BC6H_Encode(void*, int, void*);
@@ -2431,7 +2426,6 @@ void DirectX_D3DXEncodeBC6HU(void* apArg1, void* apArg2)
 {
     DirectX_D3DX_BC6H_Encode(apArg1, 0, apArg2);
 }
-}   // namespace ns_DirectX_D3DXEncodeBC6HU
 
 // @f4 0x141d62a10
 namespace ns_DirectX_D3DXEncodeBC6HS {
@@ -2444,7 +2438,6 @@ void DirectX_D3DXEncodeBC6HS(DirectX::D3DX_BC6H* encoder, const DirectX::HDRColo
 }   // namespace ns_DirectX_D3DXEncodeBC6HS
 
 // @f4 0x141d62a20
-namespace ns_DirectX_D3DXEncodeBC7 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void DirectX_D3DX_BC7_Encode();
 
@@ -2453,7 +2446,6 @@ void DirectX_D3DXEncodeBC7(void)
     DirectX_D3DX_BC7_Encode();
     return;
 }
-}   // namespace ns_DirectX_D3DXEncodeBC7
 
 // @f4 0x141d62be0
 #pragma push_macro("NDEBUG")
@@ -2511,7 +2503,6 @@ void TransformInverse(INTEndPntPair aEndPts[], const LDRColorA& Prec, bool bSign
 #pragma pop_macro("NDEBUG")
 
 // @f4 0x141d62d30
-namespace ns_DirectX_NBits {
 int DirectX_NBits(int value, uint8_t roundUp)
 {
     if (value == 0)
@@ -2534,7 +2525,6 @@ int DirectX_NBits(int value, uint8_t roundUp)
     }
     return count + 1;
 }
-}   // namespace ns_DirectX_NBits
 
 // @f4 0x141d65860
 namespace ns_DirectX_D3DX_BC6H_EncodeParams_ctor {
@@ -2572,7 +2562,6 @@ extern "C" Cls* DirectX_D3DX_BC6H_EncodeParams_ctor(Cls* self, void* a, uint8_t 
 }   // namespace ns_DirectX_D3DX_BC6H_EncodeParams_ctor
 
 // @f4 0x141d65a00
-namespace ns_DirectX_LDRColorA_operator_index_BC6HBC7 {
 uintptr_t DirectX_LDRColorA_operator_index_BC6HBC7(uintptr_t value, uint64_t count)
 {
     switch (count)
@@ -2589,10 +2578,8 @@ uintptr_t DirectX_LDRColorA_operator_index_BC6HBC7(uintptr_t value, uint64_t cou
         return value;
     }
 }
-}   // namespace ns_DirectX_LDRColorA_operator_index_BC6HBC7
 
 // @f4 0x141d65a30
-namespace ns_DirectX_LDRColorA_operator_index_BC6HBC7_2 {
 uintptr_t DirectX_LDRColorA_operator_index_BC6HBC7_2(uintptr_t value, uint64_t count)
 {
     switch (count)
@@ -2609,7 +2596,6 @@ uintptr_t DirectX_LDRColorA_operator_index_BC6HBC7_2(uintptr_t value, uint64_t c
         return value;
     }
 }
-}   // namespace ns_DirectX_LDRColorA_operator_index_BC6HBC7_2
 
 // @f4 0x141d65a60
 namespace ns_DirectX_HDRColorA_operator_mul_float {
@@ -2802,7 +2788,6 @@ IntTriple* DirectX_INTColor_Clamp(IntTriple* object, int lo, int hi)
 }   // namespace ns_DirectX_INTColor_Clamp
 
 // @f4 0x141d65df0
-namespace ns_DirectX_CBits_16_GetBits {
 extern "C" uint8_t DirectX_CBits_16_GetBits(const uint8_t* self, uint64_t* pos, uint64_t count)
 {
     if (count == 0) {
@@ -2826,7 +2811,6 @@ extern "C" uint8_t DirectX_CBits_16_GetBits(const uint8_t* self, uint64_t* pos, 
     *pos = bitPos + count;
     return result;
 }
-}   // namespace ns_DirectX_CBits_16_GetBits
 
 // @f4 0x141d65ec0
 namespace ns_DirectX_LDRColorA_Interpolate {
@@ -2946,7 +2930,6 @@ LDRColorA D3DX_BC7::Quantize(const LDRColorA& c, const LDRColorA& prec) {
 }   // namespace ns_DirectX_D3DX_BC7_Quantize
 
 // @f4 0x141d663e0
-namespace ns_DirectX_CBits_16_SetBits {
 void DirectX_CBits_16_SetBits(uint8_t* dst, uint64_t* bitOffset, uint64_t numBits, uint8_t val) {
     if (numBits == 0) {
         return;
@@ -2967,7 +2950,6 @@ void DirectX_CBits_16_SetBits(uint8_t* dst, uint64_t* bitOffset, uint64_t numBit
     }
     *bitOffset += numBits;
 }
-}   // namespace ns_DirectX_CBits_16_SetBits
 
 // @f4 0x141d664b0
 #pragma push_macro("SIGN_EXTEND")

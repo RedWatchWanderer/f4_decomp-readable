@@ -1452,11 +1452,9 @@ SettingT<INISettingCollection> bSaveGameOnQuitToMainMenu("bSaveGameOnQuitToMainM
 }   // namespace ns_init_bSaveGameOnQuitToMainMenu
 
 // @f4 0x142bce4b0
-namespace ns_atexit_bSaveGameOnQuitToMainMenu {
 // src: PC_PDB_2019 0x142a86a20: bSaveGameOnQuitToMainMenu. One definition, two functions: its dynamic initializer 0x142a86a20 and its atexit
 // destructor 0x142bce4b0.
 SettingT<INISettingCollection> bSaveGameOnQuitToMainMenu("bSaveGameOnQuitToMainMenu:General", true);
-}   // namespace ns_atexit_bSaveGameOnQuitToMainMenu
 
 // @f4 0x142bce4f0
 namespace ns_atexit_fLoadGameFadeSecs {

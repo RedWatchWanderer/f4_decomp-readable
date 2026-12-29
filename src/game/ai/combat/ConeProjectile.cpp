@@ -1441,7 +1441,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ConeProjectile
 
 // @f4 0x142ab4ad0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ConeProjectile {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ConeProjectile();
 
@@ -1449,7 +1448,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ConeProjectil
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ConeProjectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ConeProjectile
 
 // @f4 0x142ab4ae0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ConeProjectile {
@@ -1530,7 +1528,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ConeProjectile()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ConeProjectile
 
 // @f4 0x142ab4b70
-namespace ns_init_bhkConvert_fBS2HkScaleSC_ConeProjectile {
 extern float fHk2BSScaleSC_ConeProjectile;
 extern float fBS2HkScaleSC_ConeProjectile;
 
@@ -1539,7 +1536,6 @@ void init_bhkConvert_fBS2HkScaleSC_ConeProjectile()
 {
     fBS2HkScaleSC_ConeProjectile = 1.0f / fHk2BSScaleSC_ConeProjectile;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ConeProjectile
 
 // @f4 0x142ab4b90
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ConeProjectile {
@@ -1633,13 +1629,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ConeProject
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ConeProjectile
 
 // @f4 0x142be8520
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ConeProjectile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ConeProjectile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ConeProjectile
 
 // @f4 0x142be8530
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ConeProjectile {

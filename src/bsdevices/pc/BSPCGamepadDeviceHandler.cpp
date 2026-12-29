@@ -409,7 +409,6 @@ CombatInventoryItem* CombatInventoryItem::BSPCGamepadDevice_ctor()
 }   // namespace ns_BSPCGamepadDevice_ctor
 
 // @f4 0x141b31fd0
-namespace ns_BSPCGamepadDeviceDelegate_ctor {
 extern const char BSPCGamepadDeviceDelegate_vftable[];
 void BSGamepadDevice_ctor(DispatchObject* self);
 
@@ -419,7 +418,6 @@ DispatchObject* BSPCGamepadDeviceDelegate_ctor(DispatchObject* self)
     self->dispatch = BSPCGamepadDeviceDelegate_vftable;
     return self;
 }
-}   // namespace ns_BSPCGamepadDeviceDelegate_ctor
 
 // @f4 0x141b32000
 namespace ns_BSPCOrbisGamepadDevice_ctor {
@@ -444,7 +442,6 @@ CombatInventoryItem* CombatInventoryItem::BSPCOrbisGamepadDevice_ctor()
 }   // namespace ns_BSPCOrbisGamepadDevice_ctor
 
 // @f4 0x141b32030
-namespace ns_BSPCGamepadDevice_dtor {
 extern void* BSInputDevice_vftable[];
 void BSInputDevice_ClearButtonMap(void* apThis);
 void BSTScatterTableBase_dtor_BSFixedStringCS_uint(void* apThis);
@@ -457,10 +454,8 @@ void BSPCGamepadDevice_dtor(void** apThis)
 	BSTScatterTableBase_dtor_BSFixedStringCS_uint(reinterpret_cast<char*>(apThis) + 0x48);
 	BSTScatterTableBase_dtor_BSInputDevice(reinterpret_cast<char*>(apThis) + 0x18);
 }
-}   // namespace ns_BSPCGamepadDevice_dtor
 
 // @f4 0x141b32060
-namespace ns_BSPCGamepadDeviceDelegate_dtor {
 extern void* BSInputDevice_vftable[];
 void BSInputDevice_ClearButtonMap(void* apThis);
 void BSTScatterTableBase_dtor_BSFixedStringCS_uint(void* apThis);
@@ -473,7 +468,6 @@ void BSPCGamepadDeviceDelegate_dtor(void** apThis)
 	BSTScatterTableBase_dtor_BSFixedStringCS_uint(reinterpret_cast<char*>(apThis) + 0x48);
 	BSTScatterTableBase_dtor_BSInputDevice(reinterpret_cast<char*>(apThis) + 0x18);
 }
-}   // namespace ns_BSPCGamepadDeviceDelegate_dtor
 
 // @f4 0x141b32090
 namespace ns_BSPCOrbisGamepadDevice_dtor {
@@ -653,31 +647,25 @@ Obj* BSPCOrbisGamepadDevice_scalar_deleting_dtor(Obj* self, uint32_t flags) {
 }   // namespace ns_BSPCOrbisGamepadDevice_scalar_deleting_dtor
 
 // @f4 0x141b322e0
-namespace ns_BSPCGamepadDeviceDelegate_ClearInputState {
 class BSPCGamepadDeviceDelegate;
 
 void BSPCGamepadDeviceDelegate_ClearInputState(BSPCGamepadDeviceDelegate*)
 {
 }
-}   // namespace ns_BSPCGamepadDeviceDelegate_ClearInputState
 
 // @f4 0x141b322f0
-namespace ns_BSPCGamepadDeviceDelegate_Initialize {
 class BSPCGamepadDeviceDelegate;
 
 void BSPCGamepadDeviceDelegate_Initialize(BSPCGamepadDeviceDelegate*)
 {
 }
-}   // namespace ns_BSPCGamepadDeviceDelegate_Initialize
 
 // @f4 0x141b32300
-namespace ns_BSPCGamepadDeviceDelegate_Poll {
 class BSPCGamepadDeviceDelegate;
 
 void BSPCGamepadDeviceDelegate_Poll(BSPCGamepadDeviceDelegate*)
 {
 }
-}   // namespace ns_BSPCGamepadDeviceDelegate_Poll
 
 // @f4 0x141b32310
 namespace ns_BSPCGamepadDeviceDelegate_SetConnectedState {
@@ -715,19 +703,15 @@ void BSPCGamepadDeviceDelegate_SetGamepadDeviceHandler(Obj* self, void* v) { sel
 }   // namespace ns_BSPCGamepadDeviceDelegate_SetGamepadDeviceHandler
 
 // @f4 0x141b32340
-namespace ns_BSPCGamepadDeviceDelegate_SetVibration {
 class BSPCGamepadDeviceDelegate;
 
 void BSPCGamepadDeviceDelegate_SetVibration(BSPCGamepadDeviceDelegate*)
 {
 }
-}   // namespace ns_BSPCGamepadDeviceDelegate_SetVibration
 
 // @f4 0x141b32350
-namespace ns_BSPCGamepadDeviceDelegate_Shutdown {
 class BSPCGamepadDeviceDelegate;
 
 void BSPCGamepadDeviceDelegate_Shutdown(BSPCGamepadDeviceDelegate*)
 {
 }
-}   // namespace ns_BSPCGamepadDeviceDelegate_Shutdown

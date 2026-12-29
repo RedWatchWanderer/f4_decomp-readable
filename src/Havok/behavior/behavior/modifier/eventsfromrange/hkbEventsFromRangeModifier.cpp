@@ -15,7 +15,6 @@
 #include "fields/hkbEventsFromRangeModifier.h"
 
 // @f4 0x141ed3f10
-namespace ns_hkbEventsFromRangeModifier_ctor {
 extern uint8_t hkbEventsFromRangeModifier_vftable[];
 extern void hkbNode_ctor_hkbNodeType(uint64_t, uint64_t);
 
@@ -31,7 +30,6 @@ uint64_t * hkbEventsFromRangeModifier_ctor(uint64_t *self)
   *(uint32_t *)&((fields::hkbEventsFromRangeModifier *)self)->m_wasActiveInPreviousFrame_m_capacityAndFlags = 0x80000000;
   return self;
 }
-}   // namespace ns_hkbEventsFromRangeModifier_ctor
 
 // @f4 0x141ed3f60
 #pragma push_macro("HK_FORCE_INLINE")
@@ -781,7 +779,6 @@ void hkbEventsFromRangeModifier_operator_new(unsigned long long value)
 }   // namespace ns_hkbEventsFromRangeModifier_operator_new
 
 // @f4 0x141ed4770
-namespace ns_hkbEventsFromRangeModifier_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -795,7 +792,6 @@ void hkbEventsFromRangeModifier_operator_delete(GameObject* object, uint64_t ind
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbEventsFromRangeModifier_operator_delete
 
 // @f4 0x141ed4910
 namespace ns_hkbEventRangeData_operator_assign {

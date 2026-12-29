@@ -69,7 +69,6 @@ void* Umbra_Query_ctor_Tome(void* buffer, void* context)
 }   // namespace ns_Umbra_Query_ctor_Tome
 
 // @f4 0x1428a8280
-namespace ns_Umbra_Query_ctor_TomeCollection {
 void Umbra_Query_init_TomeCollection(void* apThis);
 
 void* Umbra_Query_ctor_TomeCollection(void* apThis)
@@ -77,7 +76,6 @@ void* Umbra_Query_ctor_TomeCollection(void* apThis)
 	Umbra_Query_init_TomeCollection(apThis);
 	return apThis;
 }
-}   // namespace ns_Umbra_Query_ctor_TomeCollection
 
 // @f4 0x1428a82a0
 namespace ns_Umbra_Query_ctor_2 {
@@ -119,15 +117,12 @@ void* Umbra_Query_ctor(void* buffer)
 }   // namespace ns_Umbra_Query_ctor_2
 
 // @f4 0x1428a8a70
-namespace ns_Umbra_Query_dtor {
 // Does nothing (an empty override or callback).
 void Umbra_Query_dtor()
 {
 }
-}   // namespace ns_Umbra_Query_dtor
 
 // @f4 0x1428a92d0
-namespace ns_Umbra_Query_operator_assign {
 extern "C" void Umbra_Query_init_TomeCollection(void* self, void* ptr);
 extern "C" void Umbra_Query_init_Tome(void* self, void* ptr);
 
@@ -145,7 +140,6 @@ extern "C" void* Umbra_Query_operator_assign(void* self, void* param)
     }
     return self;
 }
-}   // namespace ns_Umbra_Query_operator_assign
 
 // @f4 0x1428af3e0
 namespace ns_Umbra_Query_init_Tome {
@@ -203,11 +197,9 @@ void Umbra_Query_setGateStates(void* storage, void* const* value)
 }   // namespace ns_Umbra_Query_setGateStates
 
 // @f4 0x1428b8990
-namespace ns_Umbra_Query_setThreadId {
 // Writes value + 1 at +0xa8 of the pointer rounded up to 8 bytes.
 void Umbra_Query_setThreadId(char* pointer, int32_t value)
 {
     char* base = !pointer ? 0 : reinterpret_cast<char*>((reinterpret_cast<uintptr_t>(pointer) + 7) & ~static_cast<uintptr_t>(7));
     *reinterpret_cast<int32_t*>(base + 0xA8) = value + 1;
 }
-}   // namespace ns_Umbra_Query_setThreadId

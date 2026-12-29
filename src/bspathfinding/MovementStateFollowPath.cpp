@@ -123,7 +123,6 @@ void* MovementStateFollowPath_GetAgentType()
 }   // namespace ns_MovementStateFollowPath_GetAgentType
 
 // @f4 0x14254e800
-namespace ns_MovementStateFollowPath_QClassAgentType {
 extern int S4_MovementStateFollowPath;
 extern unsigned char typeString_MovementStateFollowPath[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -140,7 +139,6 @@ void* MovementStateFollowPath_QClassAgentType()
     }
     return typeString_MovementStateFollowPath;
 }
-}   // namespace ns_MovementStateFollowPath_QClassAgentType
 
 // @f4 0x14254e860
 namespace ns_MovementStateFollowPath_GetAgentSaveType {
@@ -153,13 +151,11 @@ bool MovementStateFollowPath_GetAgentSaveType(const MovementStateFollowPath*)
 }   // namespace ns_MovementStateFollowPath_GetAgentSaveType
 
 // @f4 0x14254e870
-namespace ns_MovementStateFollowPath_QClassAgentSaveType {
 // Always false (a trivial override).
 bool MovementStateFollowPath_QClassAgentSaveType()
 {
     return false;
 }
-}   // namespace ns_MovementStateFollowPath_QClassAgentSaveType
 
 // @f4 0x14254e880
 namespace ns_MovementStateFollowPath_GetPipelineStageInterface {
@@ -259,11 +255,9 @@ void MovementStateFollowPath_UnregisterWithController(Object* apArg1)
 }   // namespace ns_MovementStateFollowPath_UnregisterWithController
 
 // @f4 0x14254e970
-namespace ns_MovementStateFollowPath_GetBaseMovementState {
 void* MovementStateFollowPath_GetBaseMovementState(void* self) {
     return *(void**)((char*)self - 8);
 }
-}   // namespace ns_MovementStateFollowPath_GetBaseMovementState
 
 // @f4 0x14254e980
 namespace ns_MovementStateFollowPath_DoGetLocation {
@@ -1068,7 +1062,6 @@ MovementStateFollowPath* CreateMovementStateFollowPath()
 
 // @f4 0x14254f460
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_MovementStateFollowPath_MovementAgent_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
@@ -1079,7 +1072,6 @@ void BSTDerivedCreator_MovementStateFollowPath_MovementAgent_Destroy(void*, Move
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_MovementStateFollowPath_MovementAgent_Destroy
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142b3f080
@@ -1095,7 +1087,6 @@ void init_DEG_15_MovementStateFollowPath()
 }   // namespace ns_init_DEG_15_MovementStateFollowPath
 
 // @f4 0x142b3f0a0
-namespace ns_init_DEG_1_MovementStateFollowPath {
 extern float DEG_TO_RAD_MovementStateFollowPath;
 extern float DEG_1_MovementStateFollowPath;
 
@@ -1103,7 +1094,6 @@ void init_DEG_1_MovementStateFollowPath()
 {
     DEG_1_MovementStateFollowPath = DEG_TO_RAD_MovementStateFollowPath;
 }
-}   // namespace ns_init_DEG_1_MovementStateFollowPath
 
 // @f4 0x142b3f1e0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementStateFollowPath {
@@ -1117,7 +1107,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementStateFollowPath
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementStateFollowPath
 
 // @f4 0x142b3f200
-namespace ns_init_Movement_Constants_fSmallAngleS_MovementStateFollowPath {
 extern float DEG_1_MovementStateFollowPath;
 extern float fSmallAngleS_MovementStateFollowPath;
 
@@ -1125,7 +1114,6 @@ void init_Movement_Constants_fSmallAngleS_MovementStateFollowPath()
 {
     fSmallAngleS_MovementStateFollowPath = DEG_1_MovementStateFollowPath;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementStateFollowPath
 
 // @f4 0x142b3f220
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementStateFollowPath {
@@ -1139,7 +1127,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementStateFollowPath()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementStateFollowPath
 
 // @f4 0x142c03c40
-namespace ns_atexit_autoRegisterMovementStateFollowPath {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_MovementAgent_vftable;
@@ -1149,7 +1136,6 @@ void atexit_autoRegisterMovementStateFollowPath()
 {
     autoRegisterMovementStateFollowPath = &IBSTCreator_MovementAgent_vftable;
 }
-}   // namespace ns_atexit_autoRegisterMovementStateFollowPath
 
 // @f4 0x142c03c50
 namespace ns_atexit_MovementStateFollowPath_QClassAgentType_typeString {

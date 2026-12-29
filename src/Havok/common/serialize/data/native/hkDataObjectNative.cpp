@@ -214,14 +214,12 @@ void hkDataWorldNative_newObject(Context* context, Source* source)
 }   // namespace ns_hkDataWorldNative_newObject
 
 // @f4 0x1417d8db0
-namespace ns_hkDataWorldNative_newClass {
 // The native data world has no array storage of its own.
 // src: PC_PDB_2019 0x1417d8db0
 extern "C" void* hkDataWorldNative_newClass()
 {
     return NULL;
 }
-}   // namespace ns_hkDataWorldNative_newClass
 
 // @f4 0x1417d8dc0
 namespace ns_hkDataWorldNative_newArray {
@@ -1051,7 +1049,6 @@ hkRefPtr::~hkRefPtr() {
 }   // namespace ns_hkRefPtr_hkVtableClassRegistry_dtor
 
 // @f4 0x1417d9700
-namespace ns_hkDataWorldNative_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1065,7 +1062,6 @@ void hkDataWorldNative_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkDataWorldNative_operator_delete
 
 // @f4 0x1417d9750
 namespace ns_hkRefPtr_hkClassNameRegistry_operator_assign {
@@ -1717,7 +1713,6 @@ hkDataArrayImpl* hkDataArrayNative::asArray(int index) const
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1417da270
-namespace ns_hkDataArrayNative_asInt64 {
 extern void hkVariantDataUtil_getInt(uint64_t, uint64_t, uint64_t);
 
 void hkDataArrayNative_asInt64(int64_t self,int index)
@@ -1725,10 +1720,8 @@ void hkDataArrayNative_asInt64(int64_t self,int index)
   hkVariantDataUtil_getInt((uint64_t)(*(uint32_t *)&((fields::hkDataArrayNative *)self)->m_nativeType), (uint64_t)(*(uint32_t *)&((fields::hkDataArrayNative *)self)->m_nativeSubType), (uint64_t)((int64_t)(((fields::hkDataArrayNative *)self)->m_elementStride * index) + *(int64_t *)&((fields::hkDataArrayNative *)self)->m_address));
   return;
 }
-}   // namespace ns_hkDataArrayNative_asInt64
 
 // @f4 0x1417da290
-namespace ns_hkDataArrayNative_asInt {
 extern void hkVariantDataUtil_getInt(uint64_t, uint64_t, uint64_t);
 
 void hkDataArrayNative_asInt(int64_t self,int index)
@@ -1736,10 +1729,8 @@ void hkDataArrayNative_asInt(int64_t self,int index)
   hkVariantDataUtil_getInt((uint64_t)(*(uint32_t *)&((fields::hkDataArrayNative *)self)->m_nativeType), (uint64_t)(*(uint32_t *)&((fields::hkDataArrayNative *)self)->m_nativeSubType), (uint64_t)((int64_t)(((fields::hkDataArrayNative *)self)->m_elementStride * index) + *(int64_t *)&((fields::hkDataArrayNative *)self)->m_address));
   return;
 }
-}   // namespace ns_hkDataArrayNative_asInt
 
 // @f4 0x1417da2b0
-namespace ns_hkDataObjectNative_asInt {
 extern void hkVariantDataUtil_getInt(uint64_t, uint64_t, uint64_t);
 extern void hkClassMemberAccessor_ctor_hkClassMember(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkClassMemberAccessor_getAddress(uint64_t);
@@ -1758,7 +1749,6 @@ void hkDataObjectNative_asInt(int64_t self,int64_t handle)
   hkVariantDataUtil_getInt((uint64_t)(value2), (uint64_t)(value1), (uint64_t)(address));
   return;
 }
-}   // namespace ns_hkDataObjectNative_asInt
 
 // @f4 0x1417da300
 namespace ns_hkDataArrayNative_asObject {
@@ -1928,7 +1918,6 @@ hkDataObjectImpl* hkDataObjectNative::asObject(const _hkDataObject_MemberHandle*
 }   // namespace ns_hkDataObjectNative_asObject
 
 // @f4 0x1417da440
-namespace ns_hkDataArrayNative_asReal {
 extern void hkVariantDataUtil_getReal(uint64_t, uint64_t);
 
 void hkDataArrayNative_asReal(int64_t self,int index)
@@ -1936,7 +1925,6 @@ void hkDataArrayNative_asReal(int64_t self,int index)
   hkVariantDataUtil_getReal((uint64_t)(*(uint32_t *)&((fields::hkDataArrayNative *)self)->m_nativeType), (uint64_t)((int64_t)(((fields::hkDataArrayNative *)self)->m_elementStride * index) + *(int64_t *)&((fields::hkDataArrayNative *)self)->m_address));
   return;
 }
-}   // namespace ns_hkDataArrayNative_asReal
 
 // @f4 0x1417da460
 namespace ns_hkDataObjectNative_asReal {
@@ -2048,7 +2036,6 @@ hkResult hkDataArrayNative::asStridedBasicArray(hkStridedBasicArray& arrOut)
 }   // namespace ns_hkDataArrayNative_asStridedBasicArray
 
 // @f4 0x1417da580
-namespace ns_hkDataArrayNative_asString {
 extern void hkVariantDataUtil_getString(uint64_t, uint64_t);
 
 void hkDataArrayNative_asString(int64_t self,int index)
@@ -2056,10 +2043,8 @@ void hkDataArrayNative_asString(int64_t self,int index)
   hkVariantDataUtil_getString((uint64_t)(*(uint32_t *)&((fields::hkDataArrayNative *)self)->m_nativeType), (uint64_t)((int64_t)(((fields::hkDataArrayNative *)self)->m_elementStride * index) + *(int64_t *)&((fields::hkDataArrayNative *)self)->m_address));
   return;
 }
-}   // namespace ns_hkDataArrayNative_asString
 
 // @f4 0x1417da5a0
-namespace ns_hkDataObjectNative_asString {
 extern void hkVariantDataUtil_getString(uint64_t, uint64_t);
 extern void hkClassMemberAccessor_ctor_hkClassMember(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkClassMemberAccessor_getAddress(uint64_t);
@@ -2076,10 +2061,8 @@ void hkDataObjectNative_asString(int64_t self,int64_t handle)
   hkVariantDataUtil_getString((uint64_t)(value1), (uint64_t)(address));
   return;
 }
-}   // namespace ns_hkDataObjectNative_asString
 
 // @f4 0x1417da5e0
-namespace ns_hkDataArrayNative_asVec {
 extern void hkVariantDataUtil_getReals(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hkDataArrayNative_asVec(int64_t self,int index)
@@ -2087,7 +2070,6 @@ void hkDataArrayNative_asVec(int64_t self,int index)
   hkVariantDataUtil_getReals((uint64_t)(*(uint32_t *)&((fields::hkDataArrayNative *)self)->m_nativeType), (uint64_t)(*(uint32_t *)&((fields::hkDataArrayNative *)self)->m_tupleCount), (uint64_t)((int64_t)(((fields::hkDataArrayNative *)self)->m_elementStride * index) + *(int64_t *)&((fields::hkDataArrayNative *)self)->m_address), (uint64_t)(*(int64_t *)&((fields::hkDataArrayNative *)self)->m_world + 0x158));
   return;
 }
-}   // namespace ns_hkDataArrayNative_asVec
 
 // @f4 0x1417da610
 namespace ns_hkDataObjectNative_asVec {
@@ -2133,7 +2115,6 @@ void hkDataObjectNative_asVec(Object* apArg1, Object2* apArg2)
 }   // namespace ns_hkDataObjectNative_asVec
 
 // @f4 0x1417da680
-namespace ns_hkDataObjectNative_assign_hkDataObject_Value {
 void hkDataObjectImpl_assignValueImpl();
 
 void hkDataObjectNative_assign_hkDataObject_Value(void)
@@ -2141,7 +2122,6 @@ void hkDataObjectNative_assign_hkDataObject_Value(void)
     hkDataObjectImpl_assignValueImpl();
     return;
 }
-}   // namespace ns_hkDataObjectNative_assign_hkDataObject_Value
 
 // @f4 0x1417da690
 namespace ns_hkDataObjectNative_assign_int {
@@ -2457,13 +2437,11 @@ void hkDataArrayNative_clear(Object* apArg1)
 }   // namespace ns_hkDataArrayNative_clear
 
 // @f4 0x1417da9c0
-namespace ns_hkDataObjectNative_createdDuringPatching {
 // src: PC_PDB_2019 0x1417da9c0
 extern "C" void* hkDataObjectNative_createdDuringPatching()
 {
     return NULL;
 }
-}   // namespace ns_hkDataObjectNative_createdDuringPatching
 
 // @f4 0x1417da9d0
 namespace ns_hkDataObjectNative_destroy {
@@ -2692,7 +2670,6 @@ void hkDataClassNative_getDeclaredMemberIndexByName(Object* apArg1)
 }   // namespace ns_hkDataClassNative_getDeclaredMemberIndexByName
 
 // @f4 0x1417dabb0
-namespace ns_hkDataClassNative_getDeclaredMemberInfo {
 extern uint64_t hkClass_getDeclaredMember(uint64_t);
 extern uint64_t hkClass_getDeclaredDefault(uint64_t, uint64_t);
 extern void hkDataClassNative_fillMemberInfo_hkDataClassImpl(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -2707,7 +2684,6 @@ void hkDataClassNative_getDeclaredMemberInfo(int64_t self,uint32_t i,int64_t inf
   *(uint64_t *)(info + 0x18) = value1;
   return;
 }
-}   // namespace ns_hkDataClassNative_getDeclaredMemberInfo
 
 // @f4 0x1417dac10
 namespace ns_hkDataObjectNative_getHandle {
@@ -2764,7 +2740,6 @@ void hkDataClassNative_getMemberIndexByName(Object* apArg1)
 }   // namespace ns_hkDataClassNative_getMemberIndexByName
 
 // @f4 0x1417dac70
-namespace ns_hkDataClassNative_getMemberInfo {
 extern uint64_t hkClass_getMember(uint64_t);
 extern uint64_t hkClass_getDefault(uint64_t, uint64_t);
 extern void hkDataClassNative_fillMemberInfo_hkDataClassImpl(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -2779,7 +2754,6 @@ void hkDataClassNative_getMemberInfo(int64_t self,uint32_t i,int64_t info)
   *(uint64_t *)(info + 0x18) = value1;
   return;
 }
-}   // namespace ns_hkDataClassNative_getMemberInfo
 
 // @f4 0x1417dacd0
 namespace ns_hkDataObjectNative_getMemberInfo {
@@ -2883,7 +2857,6 @@ void hkDataClassNative_getName(Object* apArg1)
 }   // namespace ns_hkDataClassNative_getName
 
 // @f4 0x1417dad70
-namespace ns_hkStringMap_hkDataClassNative_hkContainerHeapAllocator_getNext {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext();
 
 void hkStringMap_hkDataClassNative_hkContainerHeapAllocator_getNext(void)
@@ -2891,7 +2864,6 @@ void hkStringMap_hkDataClassNative_hkContainerHeapAllocator_getNext(void)
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext();
     return;
 }
-}   // namespace ns_hkStringMap_hkDataClassNative_hkContainerHeapAllocator_getNext
 
 // @f4 0x1417dad80
 namespace ns_hkDataObjectNative_getNextMember {
@@ -3073,7 +3045,6 @@ int hkDataArrayNative_getUnderlyingIntegerSize(Object* apArg1)
 }   // namespace ns_hkDataArrayNative_getUnderlyingIntegerSize
 
 // @f4 0x1417dae80
-namespace ns_hkStringMap_hkDataClassNative_hkContainerHeapAllocator_getValue {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue();
 
 void hkStringMap_hkDataClassNative_hkContainerHeapAllocator_getValue(void)
@@ -3081,7 +3052,6 @@ void hkStringMap_hkDataClassNative_hkContainerHeapAllocator_getValue(void)
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue();
     return;
 }
-}   // namespace ns_hkStringMap_hkDataClassNative_hkContainerHeapAllocator_getValue
 
 // @f4 0x1417dae90
 namespace ns_hkDataClassNative_getVersion {
@@ -3102,7 +3072,6 @@ void hkDataClassNative_getVersion(Object* apArg1)
 }   // namespace ns_hkDataClassNative_getVersion
 
 // @f4 0x1417daea0
-namespace ns_hkStringMap_hkDataClassNative_hkContainerHeapAllocator_getWithDefault {
 void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator();
 
 void hkStringMap_hkDataClassNative_hkContainerHeapAllocator_getWithDefault(void)
@@ -3110,15 +3079,12 @@ void hkStringMap_hkDataClassNative_hkContainerHeapAllocator_getWithDefault(void)
     hkCachedHashMap_getWithDefault_hkContainerHeapAllocator();
     return;
 }
-}   // namespace ns_hkStringMap_hkDataClassNative_hkContainerHeapAllocator_getWithDefault
 
 // @f4 0x1417daeb0
-namespace ns_hkDataArrayNative_getWorld {
 uint64_t hkDataArrayNative_getWorld(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_hkDataArrayNative_getWorld
 
 // @f4 0x1417daec0
 namespace ns_hkDataClassNative_getWorld {
@@ -3226,7 +3192,6 @@ uint8_t * hkDataClassNative_isSuperClass(int64_t *argument1,uint8_t *argument2,i
 }   // namespace ns_hkDataClassNative_isSuperClass
 
 // @f4 0x1417dafe0
-namespace ns_hkStringMap_hkDataClassNative_hkContainerHeapAllocator_isValid {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
 void* hkStringMap_hkDataClassNative_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
@@ -3234,7 +3199,6 @@ void* hkStringMap_hkDataClassNative_hkContainerHeapAllocator_isValid(void* apArg
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_hkStringMap_hkDataClassNative_hkContainerHeapAllocator_isValid
 
 // @f4 0x1417db000
 namespace ns_hkDataObjectNative_isValid {
@@ -3272,7 +3236,6 @@ unsigned int hkDataObjectNative::isValid(int it) const
 }   // namespace ns_hkDataObjectNative_isValid
 
 // @f4 0x1417db020
-namespace ns_hkClassAccessor_member_char {
 void hkClassMemberAccessor_ctor_hkVariant(void*, void*);
 
 void* hkClassAccessor_member_char(void* apArg1, void* apArg2)
@@ -3280,10 +3243,8 @@ void* hkClassAccessor_member_char(void* apArg1, void* apArg2)
     hkClassMemberAccessor_ctor_hkVariant(apArg2, apArg1);
     return apArg2;
 }
-}   // namespace ns_hkClassAccessor_member_char
 
 // @f4 0x1417db040
-namespace ns_hkClassAccessor_member_hkClassMember {
 extern void hkClassMemberAccessor_ctor_hkClassMember(uint64_t, uint64_t);
 
 uint64_t hkClassAccessor_member_hkClassMember(uint64_t *self,uint64_t mem)
@@ -3291,7 +3252,6 @@ uint64_t hkClassAccessor_member_hkClassMember(uint64_t *self,uint64_t mem)
   hkClassMemberAccessor_ctor_hkClassMember((uint64_t)(mem), (uint64_t)(*self));
   return mem;
 }
-}   // namespace ns_hkClassAccessor_member_hkClassMember
 
 // @f4 0x1417db060
 namespace ns_hkArray_hkDataClassImpl_hkContainerTempAllocator_pushBack {
@@ -4002,7 +3962,6 @@ void hkDataArrayNative::setHalf(int index, hkHalf val)
 }   // namespace ns_hkDataArrayNative_setHalf
 
 // @f4 0x1417db5c0
-namespace ns_hkDataArrayNative_setInt64 {
 extern void hkVariantDataUtil_setInt(uint64_t, uint64_t);
 
 void hkDataArrayNative_setInt64(int64_t self,int index)
@@ -4010,10 +3969,8 @@ void hkDataArrayNative_setInt64(int64_t self,int index)
   hkVariantDataUtil_setInt((uint64_t)(*(uint32_t *)&((fields::hkDataArrayNative *)self)->m_nativeType), (uint64_t)((int64_t)(((fields::hkDataArrayNative *)self)->m_elementStride * index) + *(int64_t *)&((fields::hkDataArrayNative *)self)->m_address));
   return;
 }
-}   // namespace ns_hkDataArrayNative_setInt64
 
 // @f4 0x1417db5e0
-namespace ns_hkDataArrayNative_setInt {
 extern void hkVariantDataUtil_setInt(uint64_t, uint64_t, uint64_t);
 
 void hkDataArrayNative_setInt(int64_t self,int index,int val)
@@ -4021,10 +3978,8 @@ void hkDataArrayNative_setInt(int64_t self,int index,int val)
   hkVariantDataUtil_setInt((uint64_t)(*(uint32_t *)&((fields::hkDataArrayNative *)self)->m_nativeType), (uint64_t)((int64_t)(((fields::hkDataArrayNative *)self)->m_elementStride * index) + *(int64_t *)&((fields::hkDataArrayNative *)self)->m_address), (uint64_t)((int64_t)val));
   return;
 }
-}   // namespace ns_hkDataArrayNative_setInt
 
 // @f4 0x1417db600
-namespace ns_hkDataArrayNative_setReal {
 extern void hkVariantDataUtil_setReal(uint64_t, uint64_t);
 
 void hkDataArrayNative_setReal(int64_t self,int index)
@@ -4032,7 +3987,6 @@ void hkDataArrayNative_setReal(int64_t self,int index)
   hkVariantDataUtil_setReal((uint64_t)(*(uint32_t *)&((fields::hkDataArrayNative *)self)->m_nativeType), (uint64_t)((int64_t)(((fields::hkDataArrayNative *)self)->m_elementStride * index) + *(int64_t *)&((fields::hkDataArrayNative *)self)->m_address));
   return;
 }
-}   // namespace ns_hkDataArrayNative_setReal
 
 // @f4 0x1417db620
 namespace ns_hkDataArrayNative_setSize {
@@ -4087,7 +4041,6 @@ void hkDataArrayNative_setSize(ArrayImpl* self, int size)
 }   // namespace ns_hkDataArrayNative_setSize
 
 // @f4 0x1417db670
-namespace ns_hkDataArrayNative_setString {
 extern void hkVariantDataUtil_setString(uint64_t, uint64_t);
 
 void hkDataArrayNative_setString(int64_t self,int index)
@@ -4095,7 +4048,6 @@ void hkDataArrayNative_setString(int64_t self,int index)
   hkVariantDataUtil_setString((uint64_t)(*(uint32_t *)&((fields::hkDataArrayNative *)self)->m_nativeType), (uint64_t)((int64_t)(((fields::hkDataArrayNative *)self)->m_elementStride * index) + *(int64_t *)&((fields::hkDataArrayNative *)self)->m_address));
   return;
 }
-}   // namespace ns_hkDataArrayNative_setString
 
 // @f4 0x1417db690
 namespace ns_hkDataArrayNative_setVec {

@@ -7,7 +7,6 @@
 #include "shared/OwnerStandIn.h"
 
 // @f4 0x1406821f0
-namespace ns_BSFaceGenMorph_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -18,7 +17,6 @@ bool BSFaceGenMorph_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value
     }
     return false;
 }
-}   // namespace ns_BSFaceGenMorph_lambda_3917b636_operator_call
 
 // @f4 0x140682240
 namespace ns_BSFaceGenMorph_lambda_4b841932_operator_call {

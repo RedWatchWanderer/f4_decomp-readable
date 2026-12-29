@@ -822,7 +822,6 @@ bool TESObjectREFR_Sync_lambda_73c503c4_helper_func_cdecl(ManagedObject* const& 
 }   // namespace ns_TESObjectREFR_Sync_lambda_73c503c4_helper_func_cdecl
 
 // @f4 0x1404880b0
-namespace ns_TESObjectREFR_Sync_lambda_ffa5d329_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -831,7 +830,6 @@ bool TESObjectREFR_Sync_lambda_ffa5d329_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_TESObjectREFR_Sync_lambda_ffa5d329_operator_call
 
 // @f4 0x1404880d0
 namespace ns_TESObjectREFR_Sync_lambda_ffa5d329_helper_func_cdecl {
@@ -1290,7 +1288,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR_
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR_Sync
 
 // @f4 0x1429ce6d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectREFR_Sync {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectREFR_Sync();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1299,7 +1296,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectREFR_Sync()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectREFR_Sync);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectREFR_Sync
 
 // @f4 0x1429ce6e0
 namespace ns_init_TESObjectREFRSync_REFRSyncController_ms_RTTI {
@@ -1385,7 +1381,6 @@ void init_Movement_Constants_fSmallAngleS_TESObjectREFR_Sync()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESObjectREFR_Sync
 
 // @f4 0x1429ce7b0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESObjectREFR_Sync {
 extern float DEG_1_TESObjectREFR_Sync;
 extern float fSmallAngleSpeedS_TESObjectREFR_Sync;
 
@@ -1393,7 +1388,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESObjectREFR_Sync()
 {
     fSmallAngleSpeedS_TESObjectREFR_Sync = DEG_1_TESObjectREFR_Sync;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESObjectREFR_Sync
 
 // @f4 0x1429ce7d0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESObjectREFR_Sync {

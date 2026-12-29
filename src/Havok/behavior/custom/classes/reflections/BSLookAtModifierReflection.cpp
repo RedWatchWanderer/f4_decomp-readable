@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x141df1870
-namespace ns_finishLoadedObjectBSLookAtModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSLookAtModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +12,6 @@ void finishLoadedObjectBSLookAtModifier(void* apThis)
 	if (apThis)
 		BSLookAtModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSLookAtModifier
 
 // @f4 0x141df1890
 namespace ns_cleanupLoadedObjectBSLookAtModifier {
@@ -52,7 +50,6 @@ void* getVtableBSLookAtModifier()
 }   // namespace ns_getVtableBSLookAtModifier
 
 // @f4 0x142b07990
-namespace ns_init_BSLookAtModifierClass {
 extern unsigned char BSLookAtModifierEnums[];
 extern unsigned char BSLookAtModifier_Default[];
 extern unsigned char BSLookAtModifierClass_Members[];
@@ -65,10 +62,8 @@ void init_BSLookAtModifierClass()
 {
     hkClass_ctor(BSLookAtModifierClass, "BSLookAtModifier", hkbModifierClass, 816, 0, 0, BSLookAtModifierEnums, 2, BSLookAtModifierClass_Members, 38, BSLookAtModifier_Default, 0, 0, 5);
 }
-}   // namespace ns_init_BSLookAtModifierClass
 
 // @f4 0x142b07a10
-namespace ns_init_BSLookAtModifierClass_Members {
 extern uint64_t BSLookAtModifierTARGETEnum;
 extern uint64_t BSLookAtModifierClass_Members_2_m_enum;
 extern uint64_t BSLookAtModifierCHARACTER_TYPEEnum;
@@ -79,10 +74,8 @@ void init_BSLookAtModifierClass_Members() {
     BSLookAtModifierClass_Members_2_m_enum = BSLookAtModifierTARGETEnum;
     BSLookAtModifierClass_Members_5_m_enum = BSLookAtModifierCHARACTER_TYPEEnum;
 }
-}   // namespace ns_init_BSLookAtModifierClass_Members
 
 // @f4 0x142b07a30
-namespace ns_init_BSLookAtModifierTypeInfo {
 extern const char* BSLookAtModifierTypeInfo;
 extern const char* BSLookAtModifierTypeInfo_m_scopedName;
 extern void* BSLookAtModifierTypeInfo_m_finishLoadedObjectFunction;
@@ -103,4 +96,3 @@ void init_BSLookAtModifierTypeInfo()
 	BSLookAtModifierTypeInfo_m_vtable = pType;
 	BSLookAtModifierTypeInfo_m_size = 0x330;
 }
-}   // namespace ns_init_BSLookAtModifierTypeInfo

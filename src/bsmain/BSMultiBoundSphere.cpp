@@ -130,7 +130,6 @@ extern "C" void BSMultiBoundSphere_LoadBinary(Obj* self, void* arg)
 }   // namespace ns_BSMultiBoundSphere_LoadBinary
 
 // @f4 0x141cc73b0
-namespace ns_BSMultiBoundSphere_LinkObject {
 void BSMultiBoundShape_LinkObject();
 
 void BSMultiBoundSphere_LinkObject(void)
@@ -138,10 +137,8 @@ void BSMultiBoundSphere_LinkObject(void)
     BSMultiBoundShape_LinkObject();
     return;
 }
-}   // namespace ns_BSMultiBoundSphere_LinkObject
 
 // @f4 0x141cc73c0
-namespace ns_BSMultiBoundSphere_RegisterStreamables {
 unsigned char BSMultiBoundShape_RegisterStreamables();
 
 bool BSMultiBoundSphere_RegisterStreamables()
@@ -149,7 +146,6 @@ bool BSMultiBoundSphere_RegisterStreamables()
     unsigned char result = BSMultiBoundShape_RegisterStreamables();
     return result != 0;
 }
-}   // namespace ns_BSMultiBoundSphere_RegisterStreamables
 
 // @f4 0x141cc73e0
 namespace ns_BSMultiBoundSphere_SaveBinary {
@@ -257,14 +253,12 @@ CombatInventoryItem* CombatInventoryItem::BSMultiBoundSphere_ctor()
 }   // namespace ns_BSMultiBoundSphere_ctor
 
 // @f4 0x141cc7550
-namespace ns_BSMultiBoundSphere_QType {
 class BSMultiBoundSphere;
 
 unsigned int BSMultiBoundSphere_QType(const BSMultiBoundSphere*)
 {
     return 0x3u;
 }
-}   // namespace ns_BSMultiBoundSphere_QType
 
 // @f4 0x141cc7560
 namespace ns_BSMultiBoundSphere_SetCenter {
@@ -480,7 +474,6 @@ BehaviorTreeNode* CreateNS_BSMultiBoundSphere_Create()
 }   // namespace ns_CreateNS_BSMultiBoundSphere_Create
 
 // @f4 0x142af4aa0
-namespace ns_init_BSMultiBoundSphere_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSMultiBoundSphere_ms_RTTI;
@@ -492,4 +485,3 @@ void init_BSMultiBoundSphere_ms_RTTI()
 {
     NiRTTI_ctor(&BSMultiBoundSphere_ms_RTTI, "BSMultiBoundSphere", &BSMultiBoundShape_ms_RTTI);
 }
-}   // namespace ns_init_BSMultiBoundSphere_ms_RTTI

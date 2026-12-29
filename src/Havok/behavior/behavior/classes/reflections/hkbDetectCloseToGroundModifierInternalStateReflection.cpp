@@ -39,14 +39,12 @@ void cleanupLoadedObjecthkbDetectCloseToGroundModifierInternalState(Object* apAr
 }   // namespace ns_cleanupLoadedObjecthkbDetectCloseToGroundModifierInternalState
 
 // @f4 0x141de1a90
-namespace ns_getVtablehkbDetectCloseToGroundModifierInternalState {
 extern unsigned char hkbDetectCloseToGroundModifierInternalState_vftable[];
 
 void* getVtablehkbDetectCloseToGroundModifierInternalState()
 {
     return hkbDetectCloseToGroundModifierInternalState_vftable;
 }
-}   // namespace ns_getVtablehkbDetectCloseToGroundModifierInternalState
 
 // @f4 0x141de1aa0
 namespace ns_hkbDetectCloseToGroundModifierInternalState_ctor_hkFinishLoadedObjectFlag {
@@ -144,7 +142,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbDetectCloseToGroundModifierInternalState_scalar_deleting_dtor
 
 // @f4 0x142afb3f0
-namespace ns_init_hkbDetectCloseToGroundModifierInternalStateClass {
 extern unsigned char hkbDetectCloseToGroundModifierInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbDetectCloseToGroundModifierInternalStateClass[];
@@ -155,7 +152,6 @@ void init_hkbDetectCloseToGroundModifierInternalStateClass()
 {
     hkClass_ctor(hkbDetectCloseToGroundModifierInternalStateClass, "hkbDetectCloseToGroundModifierInternalState", hkReferencedObjectClass_2, 24, 0, 0, 0, 0, hkbDetectCloseToGroundModifierInternalStateClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbDetectCloseToGroundModifierInternalStateClass
 
 // @f4 0x142afb460
 namespace ns_init_hkbDetectCloseToGroundModifierInternalStateTypeInfo {

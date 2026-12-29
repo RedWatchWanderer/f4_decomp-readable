@@ -681,7 +681,6 @@ hkRefPtr::~hkRefPtr() {
 }   // namespace ns_hkRefPtr_hkaAnimationBinding_dtor_hkaAnimationControl
 
 // @f4 0x1419abff0
-namespace ns_hkaAnimationControl_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -695,7 +694,6 @@ void hkaAnimationControl_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkaAnimationControl_operator_delete
 
 // @f4 0x1419ac050
 namespace ns_hkaAnimationControl_scalar_deleting_dtor {

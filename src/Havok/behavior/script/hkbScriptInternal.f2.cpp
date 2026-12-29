@@ -415,7 +415,6 @@ int hks_obj_rawequal(lua_State* s, const HksObject* a, const HksObject* b)
 }   // namespace ns_hkbInternal_hks_obj_rawequal
 
 // @f4 0x141a0f6e0
-namespace ns_hkbInternal_luaL_checknumber {
 float hkbInternal_hksi_lua_tonumber(void* self, int index);
 int hkbInternal_hksi_lua_isnumber(void* self, int index);
 void hkbInternal_luaL_typerror(void* self, int index, const char* name);
@@ -430,7 +429,6 @@ float hkbInternal_luaL_checknumber(void* self, int index)
     }
     return value;
 }
-}   // namespace ns_hkbInternal_luaL_checknumber
 
 // @f4 0x141a13580
 namespace ns_hkbInternal_hks_calculateFrequency {

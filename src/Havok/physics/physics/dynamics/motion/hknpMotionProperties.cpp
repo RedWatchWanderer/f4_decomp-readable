@@ -5,13 +5,11 @@
 #include <emmintrin.h>
 
 // @f4 0x1417bf060
-namespace ns_hknpMotionProperties_ctor_hkFinishLoadedObjectFlag {
 // Same code as 0x1400d9fc0 (matched). Original name unknown.
 void* hknpMotionProperties_ctor_hkFinishLoadedObjectFlag(void* value)
 {
     return value;
 }
-}   // namespace ns_hknpMotionProperties_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x1417bf070
 namespace ns_hknpMotionProperties_setPreset {
@@ -277,12 +275,10 @@ template unsigned char min2<unsigned char, unsigned char>(unsigned char x, unsig
 }   // namespace ns_hkMath_min2_unsigned_char_unsigned_char
 
 // @f4 0x1417bf570
-namespace ns_hkAddByteOffset_hknpMotionProperties {
 // hkAddByteOffset_hknpMotionProperties: adds a byte offset to a buffer pointer.
 char* hkAddByteOffset_hknpMotionProperties(char* a, size_t b) {
     return a + b;
 }
-}   // namespace ns_hkAddByteOffset_hknpMotionProperties
 
 // @f4 0x1417bf580
 namespace ns_hkFlags_hknpMotionProperties_FlagsEnum_unsigned_int_orWith {

@@ -6,7 +6,6 @@
 #include <windows.h>
 
 // @f4 0x1416a50c0
-namespace ns_hkUFloat8_operator_assign_double {
 extern "C" void hkUFloat8_operator_assign_float(void* self, float* value);
 
 void hkUFloat8_operator_assign_double(void* self, double* value)
@@ -15,4 +14,3 @@ void hkUFloat8_operator_assign_double(void* self, double* value)
     v = static_cast<float>(value[0]);
     hkUFloat8_operator_assign_float(self, &v);
 }
-}   // namespace ns_hkUFloat8_operator_assign_double

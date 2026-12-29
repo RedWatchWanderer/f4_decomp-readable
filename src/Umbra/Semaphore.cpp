@@ -80,7 +80,6 @@ extern "C" SemaphoreHolder** Umbra_Semaphore_ctor(SemaphoreHolder** out, long in
 }   // namespace ns_Umbra_Semaphore_ctor
 
 // @f4 0x14291c350
-namespace ns_Umbra_Semaphore_dtor {
 void operator_delete_BGSAIWorldLocation(void* memory);
 
 // Closes and frees the held handle block, then clears the holder.
@@ -94,22 +93,17 @@ void Umbra_Semaphore_dtor(HANDLE** holder)
     }
     *holder = 0;
 }
-}   // namespace ns_Umbra_Semaphore_dtor
 
 // @f4 0x14291c650
-namespace ns_Umbra_Semaphore_checkDown {
 // True when the event behind the holder is already signalled (does not wait).
 bool Umbra_Semaphore_checkDown(HANDLE** holder)
 {
     return WaitForSingleObject(**holder, 0) == WAIT_OBJECT_0;
 }
-}   // namespace ns_Umbra_Semaphore_checkDown
 
 // @f4 0x14291cc80
-namespace ns_Umbra_Semaphore_tryDown {
 // True when the event behind the holder is signalled (waits for it).
 bool Umbra_Semaphore_tryDown(HANDLE** holder, DWORD timeout)
 {
     return WaitForSingleObject(**holder, timeout) == WAIT_OBJECT_0;
 }
-}   // namespace ns_Umbra_Semaphore_tryDown

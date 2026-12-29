@@ -290,7 +290,6 @@ void hkbDelayedModifier::modify(const hkbContext& context, hkbGeneratorOutput& o
 }   // namespace ns_hkbDelayedModifier_modify
 
 // @f4 0x141ecef70
-namespace ns_hkbDelayedModifier_predictiveModify {
 extern void hkbModifierUtils_modify(uint64_t, uint64_t);
 
 void hkbDelayedModifier_predictiveModify(int64_t self,uint64_t context)
@@ -301,7 +300,6 @@ void hkbDelayedModifier_predictiveModify(int64_t self,uint64_t context)
   hkbModifierUtils_modify((uint64_t)(context), (uint64_t)(*(uint64_t *)&((fields::hkbDelayedModifier *)self)->m_modifier_m_pntr));
   return;
 }
-}   // namespace ns_hkbDelayedModifier_predictiveModify
 
 // @f4 0x141ecef90
 namespace ns_hkbDelayedModifier_modifySyncInfo {
@@ -476,7 +474,6 @@ void hkbDelayedModifier_operator_new(unsigned long long value)
 }   // namespace ns_hkbDelayedModifier_operator_new
 
 // @f4 0x141ecf100
-namespace ns_hkbDelayedModifier_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -490,7 +487,6 @@ void hkbDelayedModifier_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbDelayedModifier_operator_delete
 
 // @f4 0x141ecf160
 namespace ns_hkbDelayedModifier_scalar_deleting_dtor {

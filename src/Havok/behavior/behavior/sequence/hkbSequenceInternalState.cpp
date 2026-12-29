@@ -251,7 +251,6 @@ void* hkbSequenceInternalState::operator new(unsigned __int64 nbytes) {
 }   // namespace ns_hkbSequenceInternalState_operator_new
 
 // @f4 0x141a7ab80
-namespace ns_hkbSequenceInternalState_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -265,7 +264,6 @@ void hkbSequenceInternalState_operator_delete(GameObject* object, uint64_t index
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbSequenceInternalState_operator_delete
 
 // @f4 0x141a7abd0
 namespace ns_hkbSequenceInternalState_scalar_deleting_dtor {

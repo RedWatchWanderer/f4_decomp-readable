@@ -3525,11 +3525,9 @@ SettingT<INISettingCollection> bSandboxPathFailedDebug("bSandboxPathFailedDebug:
 }   // namespace ns_init_bSandboxPathFailedDebug
 
 // @f4 0x142a5ede0
-namespace ns_init_bSandboxSmoothPathDebug {
 // src: PC_PDB_2019 0x142a5ede0: bSandboxSmoothPathDebug. One definition, two functions: its dynamic initializer 0x142a5ede0 and its atexit
 // destructor 0x142bbb7d0.
 SettingT<INISettingCollection> bSandboxSmoothPathDebug("bSandboxSmoothPathDebug:AI", false);
-}   // namespace ns_init_bSandboxSmoothPathDebug
 
 // @f4 0x142a5ee40
 namespace ns_init_bSandboxStandingEnterDebug {
@@ -3539,11 +3537,9 @@ SettingT<INISettingCollection> bSandboxStandingEnterDebug("bSandboxStandingEnter
 }   // namespace ns_init_bSandboxStandingEnterDebug
 
 // @f4 0x142bbb790
-namespace ns_atexit_bSandboxPathFailedDebug {
 // src: PC_PDB_2019 0x142a5ed80: bSandboxPathFailedDebug. One definition, two functions: its dynamic initializer 0x142a5ed80 and its atexit
 // destructor 0x142bbb790.
 SettingT<INISettingCollection> bSandboxPathFailedDebug("bSandboxPathFailedDebug:AI", false);
-}   // namespace ns_atexit_bSandboxPathFailedDebug
 
 // @f4 0x142bbb7d0
 namespace ns_atexit_bSandboxSmoothPathDebug {
@@ -3553,11 +3549,9 @@ SettingT<INISettingCollection> bSandboxSmoothPathDebug("bSandboxSmoothPathDebug:
 }   // namespace ns_atexit_bSandboxSmoothPathDebug
 
 // @f4 0x142bbb810
-namespace ns_atexit_bSandboxStandingEnterDebug {
 // src: PC_PDB_2019 0x142a5ee40: bSandboxStandingEnterDebug. One definition, two functions: its dynamic initializer 0x142a5ee40 and its atexit
 // destructor 0x142bbb810.
 SettingT<INISettingCollection> bSandboxStandingEnterDebug("bSandboxStandingEnterDebug:AI", false);
-}   // namespace ns_atexit_bSandboxStandingEnterDebug
 
 // @f4 0x142bbb850
 namespace ns_atexit_fStandingEnterOnlyWeightMultiplier {

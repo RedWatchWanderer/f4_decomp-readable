@@ -62,7 +62,6 @@ void NiBlendColorInterpolator::LinkObject(NiStream& kStream)
 }   // namespace ns_NiBlendColorInterpolator_LinkObject
 
 // @f4 0x141c31b90
-namespace ns_NiBlendColorInterpolator_RegisterStreamables {
 void NiBlendInterpolator_RegisterStreamables();
 
 void NiBlendColorInterpolator_RegisterStreamables(void)
@@ -70,7 +69,6 @@ void NiBlendColorInterpolator_RegisterStreamables(void)
     NiBlendInterpolator_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiBlendColorInterpolator_RegisterStreamables
 
 // @f4 0x141c31ba0
 namespace ns_NiBlendColorInterpolator_SaveBinary {
@@ -187,14 +185,12 @@ bool Update(NiBlendColorInterpolatorUpdateView* interpolator, float time, NiObje
 }   // namespace ns_NiBlendColorInterpolator_Update_NiColorA
 
 // @f4 0x141c31e00
-namespace ns_NiBlendColorInterpolator_IsColorAValueSupported {
 class NiBlendColorInterpolator;
 
 bool NiBlendColorInterpolator_IsColorAValueSupported(const NiBlendColorInterpolator*)
 {
     return true;
 }
-}   // namespace ns_NiBlendColorInterpolator_IsColorAValueSupported
 
 // @f4 0x141c31e10
 namespace ns_NiBlendColorInterpolator_ctor {
@@ -300,7 +296,6 @@ void Object_141c31e60::NiBlendColorInterpolator_InterpolatorIsCorrectType(Inner_
 }   // namespace ns_NiBlendColorInterpolator_InterpolatorIsCorrectType
 
 // @f4 0x141c32190
-namespace ns_CreateNS_NiBlendColorInterpolator_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiBlendColorInterpolator_CreateObject();
 
@@ -309,10 +304,8 @@ void CreateNS_NiBlendColorInterpolator_Create(void)
     NiBlendColorInterpolator_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiBlendColorInterpolator_Create
 
 // @f4 0x141c32230
-namespace ns_NiBlendColorInterpolator_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -332,7 +325,6 @@ void* NiBlendColorInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiBlendColorInterpolator_scalar_deleting_dtor
 
 // @f4 0x141c32290
 namespace ns_NiBlendColorInterpolator_GetRTTI {
@@ -352,7 +344,6 @@ const NiRTTI* NiBlendColorInterpolator::GetRTTI() const
 }   // namespace ns_NiBlendColorInterpolator_GetRTTI
 
 // @f4 0x141c322a0
-namespace ns_NiBlendColorInterpolator_Update {
 void NiInterpolator_Update();
 
 void NiBlendColorInterpolator_Update(void)
@@ -360,10 +351,8 @@ void NiBlendColorInterpolator_Update(void)
     NiInterpolator_Update();
     return;
 }
-}   // namespace ns_NiBlendColorInterpolator_Update
 
 // @f4 0x141c322b0
-namespace ns_NiBlendColorInterpolator_Update_NiPoint3 {
 void NiInterpolator_Update_NiPoint3();
 
 void NiBlendColorInterpolator_Update_NiPoint3(void)
@@ -371,10 +360,8 @@ void NiBlendColorInterpolator_Update_NiPoint3(void)
     NiInterpolator_Update_NiPoint3();
     return;
 }
-}   // namespace ns_NiBlendColorInterpolator_Update_NiPoint3
 
 // @f4 0x141c322c0
-namespace ns_NiBlendColorInterpolator_Update_NiQuatTransform {
 void NiInterpolator_Update_NiQuatTransform();
 
 void NiBlendColorInterpolator_Update_NiQuatTransform(void)
@@ -382,10 +369,8 @@ void NiBlendColorInterpolator_Update_NiQuatTransform(void)
     NiInterpolator_Update_NiQuatTransform();
     return;
 }
-}   // namespace ns_NiBlendColorInterpolator_Update_NiQuatTransform
 
 // @f4 0x141c322d0
-namespace ns_NiBlendColorInterpolator_Update_NiQuaternion {
 void NiInterpolator_Update_NiQuaternion();
 
 void NiBlendColorInterpolator_Update_NiQuaternion(void)
@@ -393,10 +378,8 @@ void NiBlendColorInterpolator_Update_NiQuaternion(void)
     NiInterpolator_Update_NiQuaternion();
     return;
 }
-}   // namespace ns_NiBlendColorInterpolator_Update_NiQuaternion
 
 // @f4 0x141c322e0
-namespace ns_NiBlendColorInterpolator_Update_bool {
 void NiInterpolator_Update_bool();
 
 void NiBlendColorInterpolator_Update_bool(void)
@@ -404,10 +387,8 @@ void NiBlendColorInterpolator_Update_bool(void)
     NiInterpolator_Update_bool();
     return;
 }
-}   // namespace ns_NiBlendColorInterpolator_Update_bool
 
 // @f4 0x142af14c0
-namespace ns_init_NiBlendColorInterpolator_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBlendColorInterpolator_ms_RTTI;
@@ -419,4 +400,3 @@ void init_NiBlendColorInterpolator_ms_RTTI()
 {
     NiRTTI_ctor(&NiBlendColorInterpolator_ms_RTTI, "NiBlendColorInterpolator", &NiBlendInterpolator_ms_RTTI);
 }
-}   // namespace ns_init_NiBlendColorInterpolator_ms_RTTI

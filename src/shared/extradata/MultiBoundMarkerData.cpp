@@ -167,7 +167,6 @@ bool MultiBoundMarkerData_lambda_9a1aba18_helper_func_cdecl(void** handle)
 }   // namespace ns_MultiBoundMarkerData_lambda_9a1aba18_helper_func_cdecl
 
 // @f4 0x1400dfc20
-namespace ns_BSMultiBoundAABB_operator_new {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
@@ -180,7 +179,6 @@ void* BSMultiBoundAABB_operator_new(uint64_t size)
     }
     return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 16, true);
 }
-}   // namespace ns_BSMultiBoundAABB_operator_new
 
 // @f4 0x1400dfc70
 namespace ns_NiPointer_BSMultiBoundShape_operator_assign {
@@ -323,7 +321,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MultiBoundMar
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MultiBoundMarkerData
 
 // @f4 0x1429a7760
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MultiBoundMarkerData {
 extern unsigned char EmptyIdentifierSC_MultiBoundMarkerData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -331,7 +328,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MultiBoundMarkerData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MultiBoundMarkerData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MultiBoundMarkerData
 
 // @f4 0x142b551b0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MultiBoundMarkerData {

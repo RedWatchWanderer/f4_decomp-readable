@@ -24,7 +24,6 @@
 #include "shared/hkDiagonalizedMassProperties.h"
 
 // @f4 0x14165c610
-namespace ns_hknpDynamicCompoundShape_ctor_hkFinishLoadedObjectFlag {
 // Base constructor of the object.
 void hknpCompoundShape_ctor(ConstructedObject* object);
 
@@ -37,7 +36,6 @@ ConstructedObject* hknpDynamicCompoundShape_ctor_hkFinishLoadedObjectFlag(Constr
     object->vtable = &hknpDynamicCompoundShape_vftable;
     return object;
 }
-}   // namespace ns_hknpDynamicCompoundShape_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x14165c640
 namespace ns_hknpDynamicCompoundShape_dtor {
@@ -85,14 +83,12 @@ void hknpDynamicCompoundShape_dtor(Object* apArg1)
 }   // namespace ns_hknpDynamicCompoundShape_dtor
 
 // @f4 0x14165c6c0
-namespace ns_hknpDynamicCompoundShape_getClassType {
 extern unsigned char hknpDynamicCompoundShapeClass[];
 
 void* hknpDynamicCompoundShape_getClassType()
 {
     return hknpDynamicCompoundShapeClass;
 }
-}   // namespace ns_hknpDynamicCompoundShape_getClassType
 
 // @f4 0x14165c6d0
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
@@ -701,7 +697,6 @@ int hknpDynamicCompoundShape::calcSize() const { return 208; }
 }   // namespace ns_hknpDynamicCompoundShape_calcSize
 
 // @f4 0x14165cce0
-namespace ns_hknpDynamicCompoundShape_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -715,7 +710,6 @@ void hknpDynamicCompoundShape_operator_delete(GameObject* object, uint64_t index
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpDynamicCompoundShape_operator_delete
 
 // @f4 0x14165cd30
 namespace ns_hkRefPtr_hknpShape_operator_assign_hknpDynamicCompoundShape {
@@ -847,14 +841,12 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hknpDynamicCompoundShape_scalar_deleting_dtor
 
 // @f4 0x14165cff0
-namespace ns_hknpDynamicCompoundShape_getType {
 // Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
 // a constant accessor returning 8.
 int hknpDynamicCompoundShape_getType()
 {
     return 8;
 }
-}   // namespace ns_hknpDynamicCompoundShape_getType
 
 // @f4 0x14165d000
 namespace ns_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_invalid {

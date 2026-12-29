@@ -1710,7 +1710,6 @@ bool BSParticleSystemManager::CheckEmitterRecurse(NiAVObject* apObject, BSMaster
 }   // namespace ns_BSParticleSystemManager_CheckEmitterRecurse
 
 // @f4 0x141cd6ab0
-namespace ns_CullChildMarkersOn3D_BSParticleSystemManager {
 void* BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_BSParticleSystemManager(void* object, const bool* flag);
 
 // src: reasoned; BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_BSParticleSystemManager with the address of a copy of the flag. Name unknown.
@@ -1719,7 +1718,6 @@ void* CullChildMarkersOn3D_BSParticleSystemManager(void* object, bool flag)
     bool local = flag;
     return BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_BSParticleSystemManager(object, &local);
 }
-}   // namespace ns_CullChildMarkersOn3D_BSParticleSystemManager
 
 // @f4 0x141cd6ae0
 namespace ns_BSParticleSystemManager_lambda_0434e04d_operator_call {
@@ -1771,7 +1769,6 @@ bool BSParticleSystemManager_lambda_30d21a7c_operator_call(void* context, Entry*
 }   // namespace ns_BSParticleSystemManager_lambda_30d21a7c_operator_call
 
 // @f4 0x141cd6bc0
-namespace ns_BSParticleSystemManager_lambda_30d21a7c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1788,7 +1785,6 @@ bool BSParticleSystemManager_lambda_30d21a7c_helper_func_cdecl(ManagedObject* co
     }
     return true;
 }
-}   // namespace ns_BSParticleSystemManager_lambda_30d21a7c_helper_func_cdecl
 
 // @f4 0x141cd6c20
 namespace ns_ClearArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator {
@@ -2038,7 +2034,6 @@ void BSParticleSystemManager_QueuedMPSPtrArray::BSTArray_BSParticleSystemManager
 }   // namespace ns_BSTArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator_dtor
 
 // @f4 0x141cd7150
-namespace ns_BSContainer_ArrayElementDeleter_operator_call_BSParticleSystemManager {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -2058,7 +2053,6 @@ int BSContainer_ArrayElementDeleter_operator_call_BSParticleSystemManager(void* 
     }
     return 1;
 }
-}   // namespace ns_BSContainer_ArrayElementDeleter_operator_call_BSParticleSystemManager
 
 // @f4 0x141cd71a0
 namespace ns_CullChildMarkersFunctor_operator_call_BSParticleSystemManager {
@@ -2442,14 +2436,12 @@ const NiRTTI* BSParticleSystemManager::GetRTTI() const
 }   // namespace ns_BSParticleSystemManager_GetRTTI
 
 // @f4 0x141cd7530
-namespace ns_NiParticleSystem_GetWorldSpace {
 // movzx eax, byte ptr [rcx + 0x19e]. // src: reasoned name
 
 unsigned char NiParticleSystem_GetWorldSpace(void* self, void* a2)
 {
     return *(unsigned char *)&((fields::NiParticleSystem *)self)->m_bWorldSpace;
 }
-}   // namespace ns_NiParticleSystem_GetWorldSpace
 
 // @f4 0x141cd7540
 namespace ns_BSTArray_MoveItems_BSParticleSystemManager {
@@ -2520,7 +2512,6 @@ uint64_t BSParticleSystemManager_RemoveMasterParticleSystem_BSMasterParticleSyst
 }   // namespace ns_BSParticleSystemManager_RemoveMasterParticleSystem_BSMasterParticleSystem
 
 // @f4 0x142af4d20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSParticleSystemManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSParticleSystemManager();
 void atexit_atonexit(void (*cleanup)());
 
@@ -2529,7 +2520,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSParticleSystemManager()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSParticleSystemManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSParticleSystemManager
 
 // @f4 0x142af4d30
 namespace ns_init_BSParticleSystemManager_ms_RTTI {
@@ -2547,7 +2537,6 @@ void init_BSParticleSystemManager_ms_RTTI()
 }   // namespace ns_init_BSParticleSystemManager_ms_RTTI
 
 // @f4 0x142af4d50
-namespace ns_init_BSParticleSystemManager_spInstance {
 void atexit_BSParticleSystemManager_spInstance();
 void atexit_atonexit(void (*cleanup)());
 
@@ -2556,7 +2545,6 @@ void init_BSParticleSystemManager_spInstance()
 {
     atexit_atonexit(atexit_BSParticleSystemManager_spInstance);
 }
-}   // namespace ns_init_BSParticleSystemManager_spInstance
 
 // @f4 0x142af4d60
 namespace ns_init_AddQueueLock {
@@ -2571,12 +2559,10 @@ void init_AddQueueLock()
 }   // namespace ns_init_AddQueueLock
 
 // @f4 0x142af4d70
-namespace ns_init_ParticleSystemManagerLock {
 extern char ParticleSystemManagerLock;
 void BSReadWriteLock_ctor(void *object);
 
 void init_ParticleSystemManagerLock() { BSReadWriteLock_ctor(&ParticleSystemManagerLock); }
-}   // namespace ns_init_ParticleSystemManagerLock
 
 // @f4 0x142bfe6f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSParticleSystemManager {
@@ -2606,10 +2592,8 @@ void atexit_BSParticleSystemManager_spInstance()
 }   // namespace ns_atexit_BSParticleSystemManager_spInstance
 
 // @f4 0x142bfe720
-namespace ns_atexit_AddQueueLock {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_AddQueueLock()
 {
 }
-}   // namespace ns_atexit_AddQueueLock

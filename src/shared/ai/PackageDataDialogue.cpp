@@ -215,7 +215,6 @@ void TESDialoguePackageData_Copy(Object2* apArg1, void* apArg2)
 }   // namespace ns_TESDialoguePackageData_Copy
 
 // @f4 0x140722a00
-namespace ns_TESDialoguePackageData_InitItem {
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
 uint64_t TESForm_GetFormByNumericID(uint32_t);
@@ -237,7 +236,6 @@ uint64_t TESDialoguePackageData_InitItem(uint64_t self, uint64_t apOwner)
     *reinterpret_cast<uint64_t*>(self + 0x10) = callResult791;
     return callResult791;
 }
-}   // namespace ns_TESDialoguePackageData_InitItem
 
 // @f4 0x140722a70
 namespace ns_TESDialoguePackageData_SaveGame {

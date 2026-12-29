@@ -583,7 +583,6 @@ bool LoadingMenu_IsValidLoadScreen_Object::LoadingMenu_IsValidLoadScreen(Loading
 }   // namespace ns_LoadingMenu_IsValidLoadScreen
 
 // @f4 0x141297b50
-namespace ns_LoadingMenu_StartTestingLoadingMenu {
 void TES_ShowLoadingMenu(char*, char*, uint32_t, uint32_t);
 void Main_Run_WindowsMessageLoop(char*);
 void TES_HideLoadingMenu(char*, uint32_t, uint32_t, float, uint8_t);
@@ -619,7 +618,6 @@ void LoadingMenu_StartTestingLoadingMenu()
     float value11 = real_bf800000;
     TES_HideLoadingMenu(value10, 0, 0, value11, 0x0);
 }
-}   // namespace ns_LoadingMenu_StartTestingLoadingMenu
 
 // @f4 0x141297be0
 namespace ns_LoadingMenu_Render {
@@ -1225,7 +1223,6 @@ bool LoadingMenu_lambda_2ba19e67_operator_call(unsigned int* apValue, void** app
 }   // namespace ns_LoadingMenu_lambda_2ba19e67_operator_call
 
 // @f4 0x14129a4a0
-namespace ns_LoadingMenu_lambda_dcf53a69_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_Streamer_RescheduleEntry_NiTexture(void*, void*, int);
 
@@ -1237,7 +1234,6 @@ bool LoadingMenu_lambda_dcf53a69_operator_call(int* self, void** aHandle)
     }
     return false;
 }
-}   // namespace ns_LoadingMenu_lambda_dcf53a69_operator_call
 
 // @f4 0x14129a520
 namespace ns_LoadingMenu_lambda_45f6a9a2_operator_call {
@@ -1279,7 +1275,6 @@ bool LoadingMenu_lambda_fb00cc7d_operator_call(void*, void** handle)
 }   // namespace ns_LoadingMenu_lambda_fb00cc7d_operator_call
 
 // @f4 0x14129a650
-namespace ns_LoadingMenu_lambda_fb00cc7d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -1288,7 +1283,6 @@ bool LoadingMenu_lambda_fb00cc7d_helper_func_cdecl(void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_LoadingMenu_lambda_fb00cc7d_helper_func_cdecl
 
 // @f4 0x14129a680
 namespace ns_LoadingMenu_lambda_3b5c02a5_operator_call {
@@ -1363,7 +1357,6 @@ bool LoadingMenu_lambda_33ab9c54_helper_func_cdecl(void* entry)
 }   // namespace ns_LoadingMenu_lambda_33ab9c54_helper_func_cdecl
 
 // @f4 0x14129a780
-namespace ns_LoadingMenu_lambda_90fcb259_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
@@ -1373,7 +1366,6 @@ bool LoadingMenu_lambda_90fcb259_operator_call(void*, void** handle)
     BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_LoadingMenu_lambda_90fcb259_operator_call
 
 // @f4 0x14129a7a0
 namespace ns_LoadingMenu_lambda_90fcb259_helper_func_cdecl {
@@ -1551,7 +1543,6 @@ unsigned ArrayPartitionRecursive<ItemPtr, LoadScreenSortFunc, BSTArrayHeapAlloca
 }   // namespace ns_ArrayPartitionRecursive_TESLoadScreen
 
 // @f4 0x14129ab00
-namespace ns_ArrayQuickSortRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator {
 uint32_t ArrayPartitionRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
@@ -1568,7 +1559,6 @@ void ArrayQuickSortRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAlloca
         } while (low < high);
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator
 
 // @f4 0x14129ab90
 namespace ns_ArrayQuickSortRecursive_TESLoadScreen {
@@ -1819,7 +1809,6 @@ InitializedOwner* BSScrapArray_TESLoadScreen_ctor(InitializedOwner* self)
 }   // namespace ns_BSScrapArray_TESLoadScreen_ctor
 
 // @f4 0x14129b610
-namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_ctor {
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_TESLoadScreen_BSScrapArrayAllocator_ctor(InitializedOwner* self)
@@ -1830,7 +1819,6 @@ InitializedOwner* BSTArray_TESLoadScreen_BSScrapArrayAllocator_ctor(InitializedO
     BSTArrayBase_ctor(&self->childStorage);
     return self;
 }
-}   // namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_ctor
 
 // @f4 0x14129b640
 namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_ctor {
@@ -2103,7 +2091,6 @@ int CollectGoodLoadingScreensFunctor_operator_call(__int64 a0, __int64 a1)
 }   // namespace ns_CollectGoodLoadingScreensFunctor_operator_call
 
 // @f4 0x14129b930
-namespace ns_LoadScreenSortFunc_operator_call {
 extern "C" bool TESLoadScreen_IsDefaultLoadScreen(void* self);
 
 extern "C" int LoadScreenSortFunc_operator_call(void* self, void** a, void** b)
@@ -2120,7 +2107,6 @@ extern "C" int LoadScreenSortFunc_operator_call(void* self, void** a, void** b)
     }
     return 0;
 }
-}   // namespace ns_LoadScreenSortFunc_operator_call
 
 // @f4 0x14129b9b0
 namespace ns_LoadingMenu_scalar_deleting_dtor {
@@ -2362,7 +2348,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Loadin
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadingMenu
 
 // @f4 0x142acb690
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_LoadingMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2370,7 +2355,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_L
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_LoadingMenu
 
 // @f4 0x142acb6a0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_LoadingMenu {
@@ -2413,7 +2397,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LoadingMenu()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LoadingMenu
 
 // @f4 0x142acb710
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_LoadingMenu {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_LoadingMenu();
 void atexit_atonexit(void (*cleanup)());
 
@@ -2422,7 +2405,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_LoadingMenu()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_LoadingMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_LoadingMenu
 
 // @f4 0x142acb720
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_LoadingMenu {
@@ -2461,7 +2443,6 @@ void init_LoadingMenu_spModel()
 }   // namespace ns_init_LoadingMenu_spModel
 
 // @f4 0x142acb750
-namespace ns_init_DEG_15_LoadingMenu {
 extern float DEG_1_LoadingMenu;
 extern float real_41700000;
 extern float DEG_15_LoadingMenu;
@@ -2470,7 +2451,6 @@ void init_DEG_15_LoadingMenu()
 {
 	DEG_15_LoadingMenu = real_41700000 * DEG_1_LoadingMenu;
 }
-}   // namespace ns_init_DEG_15_LoadingMenu
 
 // @f4 0x142acb770
 namespace ns_init_DEG_1_LoadingMenu {
@@ -2511,7 +2491,6 @@ void init_LoadingMenuZoomTargetName()
 }   // namespace ns_init_LoadingMenuZoomTargetName
 
 // @f4 0x142acb8f0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_LoadingMenu {
 extern float fHk2BSScaleSC_LoadingMenu;
 extern float fBS2HkScaleSC_LoadingMenu;
 
@@ -2520,7 +2499,6 @@ float init_bhkConvert_fBS2HkScaleSC_LoadingMenu()
     fBS2HkScaleSC_LoadingMenu = 1.0f / fHk2BSScaleSC_LoadingMenu;
     return 1.0f / fHk2BSScaleSC_LoadingMenu;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_LoadingMenu
 
 // @f4 0x142accb70
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_LoadingMenu {
@@ -2556,7 +2534,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_LoadingMenu()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_LoadingMenu
 
 // @f4 0x142accbd0
-namespace ns_init_g_LoadingMenuFactory {
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);
@@ -2572,7 +2549,6 @@ uint64_t init_g_LoadingMenuFactory()
 
     return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "LoadingMenu", (void*)&TMenuFactory_LoadingMenu_g_pLoadingMenuNameA_CreateMenu, 0);
 }
-}   // namespace ns_init_g_LoadingMenuFactory
 
 // @f4 0x142acccd0
 namespace ns_init_nsLoadingMenu_strBackPCKey {
@@ -2620,7 +2596,6 @@ void init_nsLoadingMenu_strStrafeLeftPCKey()
 }   // namespace ns_init_nsLoadingMenu_strStrafeLeftPCKey
 
 // @f4 0x142accd30
-namespace ns_init_nsLoadingMenu_strStrafeRightPCKey {
 extern unsigned char nsLoadingMenu_strStrafeRightPCKey[];
 void BSFixedStringCS_ctor(void*);
 void atexit_atonexit(void (*)());
@@ -2631,7 +2606,6 @@ void init_nsLoadingMenu_strStrafeRightPCKey()
     BSFixedStringCS_ctor(nsLoadingMenu_strStrafeRightPCKey);
     atexit_atonexit(atexit_nsLoadingMenu_strStrafeRightPCKey);
 }
-}   // namespace ns_init_nsLoadingMenu_strStrafeRightPCKey
 
 // @f4 0x142accd50
 namespace ns_init_nsLoadingMenu_strVATSPCKey {
@@ -2678,7 +2652,6 @@ void init_bhkConvert_vHk2BSScaleSC_LoadingMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_LoadingMenu
 
 // @f4 0x142bf3310
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadingMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2693,7 +2666,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadingMenu
 
 // @f4 0x142bf3370
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LoadingMenu {
@@ -2723,13 +2695,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_LoadingMenu()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_LoadingMenu
 
 // @f4 0x142bf33a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_LoadingMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_LoadingMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_LoadingMenu
 
 // @f4 0x142bf33b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_LoadingMenu {
@@ -2779,14 +2749,12 @@ void atexit_UserEvents_QVATS_VATSStr() { BSFixedString_dtor(&UserEvents_QVATS_VA
 }   // namespace ns_atexit_UserEvents_QVATS_VATSStr
 
 // @f4 0x142bf3fc0
-namespace ns_atexit_nsLoadingMenu_strBackPCKey {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char nsLoadingMenu_strBackPCKey;
 void BSFixedStringCS_dtor(void *object);
 
 void atexit_nsLoadingMenu_strBackPCKey() { BSFixedStringCS_dtor(&nsLoadingMenu_strBackPCKey); }
-}   // namespace ns_atexit_nsLoadingMenu_strBackPCKey
 
 // @f4 0x142bf3fd0
 namespace ns_atexit_nsLoadingMenu_strForwardPCKey {
@@ -2819,11 +2787,9 @@ void atexit_nsLoadingMenu_strStrafeRightPCKey() { BSFixedStringCS_dtor(&nsLoadin
 }   // namespace ns_atexit_nsLoadingMenu_strStrafeRightPCKey
 
 // @f4 0x142bf4000
-namespace ns_atexit_nsLoadingMenu_strVATSPCKey {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char nsLoadingMenu_strVATSPCKey;
 void BSFixedStringCS_dtor(void *object);
 
 void atexit_nsLoadingMenu_strVATSPCKey() { BSFixedStringCS_dtor(&nsLoadingMenu_strVATSPCKey); }
-}   // namespace ns_atexit_nsLoadingMenu_strVATSPCKey

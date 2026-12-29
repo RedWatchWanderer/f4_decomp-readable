@@ -826,7 +826,6 @@ void MovementAgentPathFollowerFlight::ProcessUpdate(
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x142541e70
-namespace ns_IsAtGoalAngle {
 extern float DEG_360_MovementAgentPathFollowerFlight;
 extern float AtGoalAngleDeltaC;
 float fmodf_2(float, float);
@@ -860,4 +859,3 @@ bool IsAtGoalAngle(float aAngle,float aGoal)
     }
     return fabs(aGoal - aAngle) < AtGoalAngleDeltaC;
 }
-}   // namespace ns_IsAtGoalAngle

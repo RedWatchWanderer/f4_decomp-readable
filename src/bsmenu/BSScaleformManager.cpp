@@ -843,7 +843,6 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_BSScalef
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_BSScaleformManager
 
 // @f4 0x142112820
-namespace ns_Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_BSScaleformManager_2 {
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_GFx_Movie_Release(void* object);
 
@@ -858,7 +857,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_BSScaleformManager
     destination->object = source->object;
     return destination;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_BSScaleformManager_2
 
 // @f4 0x142112860
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDef_operator_assign_BSScaleformManager {
@@ -1102,7 +1100,6 @@ void* BSScaleformManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BSScaleformManager_scalar_deleting_dtor
 
 // @f4 0x142112be0
-namespace ns_BSScaleformRenderer_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1122,7 +1119,6 @@ void* BSScaleformRenderer_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSScaleformRenderer_scalar_deleting_dtor
 
 // @f4 0x142112c40
 namespace ns_BSScaleformSysMemMapper_scalar_deleting_dtor {
@@ -2044,7 +2040,6 @@ void BSScaleformAllocatorPaged_GetUsedSpace(Object* apArg1)
 }   // namespace ns_BSScaleformAllocatorPaged_GetUsedSpace
 
 // @f4 0x1421134c0
-namespace ns_BSTSingletonSDM_InitSDM_BSScaleformAllocatorPaged {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSScaleformAllocatorPaged_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSScaleformAllocatorPaged;
 void* BSScaleformAllocatorPaged_ctor(void*);
@@ -2056,7 +2051,6 @@ void BSTSingletonSDM_InitSDM_BSScaleformAllocatorPaged()
         BSTSingletonSDMBase_pinstanceS_BSScaleformAllocatorPaged = BSScaleformAllocatorPaged_ctor(BSTSingletonSDMOpStaticBuffer_BSScaleformAllocatorPaged_QBuffer_cBuffer);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSScaleformAllocatorPaged
 
 // @f4 0x1421134f0
 namespace ns_BSTSingletonSDMBase_InitSDM_BSScaleformAllocatorPaged {
@@ -2145,13 +2139,11 @@ void* BSScaleformSysMemMapper_MapPages(void* unused, void* address, SIZE_T size)
 }   // namespace ns_BSScaleformSysMemMapper_MapPages
 
 // @f4 0x1421135d0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedStringWCS {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void BSTScatterTableKernel_NoOpFunctor_BSFixedStringWCS()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedStringWCS
 
 // @f4 0x142113670
 namespace ns_BSScaleformAllocatorPaged_ReallocInPlace {
@@ -2429,12 +2421,10 @@ void Scaleform_GFx_Translator_Translate() {
 }   // namespace ns_Scaleform_GFx_Translator_Translate
 
 // @f4 0x142113920
-namespace ns_BSScaleformSysMemMapper_UnmapPages {
 bool BSScaleformSysMemMapper_UnmapPages(void* object, void* address, SIZE_T size)
 {
     return VirtualFree(address, size, MEM_DECOMMIT) == 1;
 }
-}   // namespace ns_BSScaleformSysMemMapper_UnmapPages
 
 // @f4 0x142113950
 namespace ns_BSTEventSource_SFRendererInitializedEvent_UnregisterSink {
@@ -2571,7 +2561,6 @@ void DestroyINISetting_fSafeZoneXWide_Interface()
 }   // namespace ns_atexit_fSafeZoneXWide
 
 // @f4 0x142c01360
-namespace ns_atexit_fSafeZoneY {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2588,7 +2577,6 @@ void DestroyINISetting_fSafeZoneY_Interface()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fSafeZoneY));
 	Setting_dtor(&fSafeZoneY);
 }
-}   // namespace ns_atexit_fSafeZoneY
 
 // @f4 0x142c013a0
 namespace ns_atexit_fSafeZoneYWide16x10 {

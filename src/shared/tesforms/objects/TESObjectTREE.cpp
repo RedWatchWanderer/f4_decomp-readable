@@ -636,12 +636,10 @@ void TESObjectTREE_OnCheckModels()
 }   // namespace ns_TESObjectTREE_OnCheckModels
 
 // @f4 0x1403477f0
-namespace ns_TESObjectTREE_OnCopyReference {
 // Does nothing (an empty override or callback).
 void TESObjectTREE_OnCopyReference()
 {
 }
-}   // namespace ns_TESObjectTREE_OnCopyReference
 
 // @f4 0x140347800
 namespace ns_TESObjectTREE_OnFinishScale {
@@ -702,7 +700,6 @@ bool TESObjectTREE_lambda_38d5482e_operator_call(const uint32_t& key, void* cons
 }   // namespace ns_TESObjectTREE_lambda_38d5482e_operator_call
 
 // @f4 0x1403478f0
-namespace ns_TESObjectTREE_lambda_a2d25797_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -715,7 +712,6 @@ bool TESObjectTREE_lambda_a2d25797_operator_call(const uint32_t& key, void* cons
     }
     return false;
 }
-}   // namespace ns_TESObjectTREE_lambda_a2d25797_operator_call
 
 // @f4 0x140347980
 namespace ns_TESObjectTREE_lambda_c47cfe90_operator_call {
@@ -1007,7 +1003,6 @@ ConcreteFormFactory<TESObjectTREE, 40>* ConcreteObjectFormFactory_TESObjectTREE_
 #pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
 
 // @f4 0x140347d60
-namespace ns_BaseTreeData_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -1028,7 +1023,6 @@ void* BaseTreeData_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_BaseTreeData_scalar_deleting_dtor
 
 // @f4 0x140347dc0
 namespace ns_TESObjectTREE_scalar_deleting_dtor {
@@ -1160,7 +1154,6 @@ void* ConcreteFormFactory_TESObjectTREE_40_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_TESObjectTREE_40_GetFormName
 
 // @f4 0x140347f10
-namespace ns_ConcreteObjectFormFactory_TESObjectTREE_40_10_3_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -1169,7 +1162,6 @@ OBJECT_CATEGORY_TYPE GetTESObjectTREEFactoryObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x3);
 }
-}   // namespace ns_ConcreteObjectFormFactory_TESObjectTREE_40_10_3_GetObjectCategory
 
 // @f4 0x140347f20
 namespace ns_ConcreteObjectFormFactory_TESObjectTREE_40_10_3_GetObjectName {
@@ -1241,7 +1233,6 @@ void init_TREEregister()
 }   // namespace ns_init_TREEregister
 
 // @f4 0x1429c6550
-namespace ns_init_sTreeFactory_TESObjectTREE {
 extern void* sTreeFactory_TESObjectTREE;
 extern void* ConcreteObjectFormFactory_TESObjectTREE_40_10_3_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -1254,4 +1245,3 @@ void init_sTreeFactory_TESObjectTREE()
 	sTreeFactory_TESObjectTREE = ConcreteObjectFormFactory_TESObjectTREE_40_10_3_vftable;
 	atexit_atonexit(atexit_sTreeFactory_TESObjectTREE);
 }
-}   // namespace ns_init_sTreeFactory_TESObjectTREE

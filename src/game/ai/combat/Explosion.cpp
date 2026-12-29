@@ -1195,11 +1195,9 @@ void Explosion::Update(float afDelta)
 }   // namespace ns_Explosion_Update
 
 // @f4 0x140fac5d0
-namespace ns_Explosion_GetExplosionBase {
 // Explosion_GetExplosionBase: qword field getter at far offset 0xe0.
 // src: reasoned â€” far-offset getter via byte arithmetic (Q4).
 long long Explosion_GetExplosionBase(void* self) { return *(long long*)((char*)self + 0xe0); }
-}   // namespace ns_Explosion_GetExplosionBase
 
 // @f4 0x140fac5e0
 namespace ns_Explosion_GetAllowPromoteToPersistent {
@@ -2602,7 +2600,6 @@ int Explosion_lambda_675214b8_operator_call(Target** slot)
 }   // namespace ns_Explosion_lambda_675214b8_operator_call
 
 // @f4 0x140fb11f0
-namespace ns_Explosion_lambda_573db4ab_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
@@ -2612,7 +2609,6 @@ int Explosion_lambda_573db4ab_operator_call(Target** slot)
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_Explosion_lambda_573db4ab_operator_call
 
 // @f4 0x140fb1280
 namespace ns_hknpClosestPointFuncs_convexVsConvex_Explosion {
@@ -4053,7 +4049,6 @@ bool Explosion_lambda_1d098455_operator_call(void*, void** handle)
 }   // namespace ns_Explosion_lambda_1d098455_operator_call
 
 // @f4 0x140fb3900
-namespace ns_Explosion_lambda_1d098455_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -4062,7 +4057,6 @@ bool Explosion_lambda_1d098455_helper_func_cdecl(void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_Explosion_lambda_1d098455_helper_func_cdecl
 
 // @f4 0x140fb3950
 namespace ns_Explosion_lambda_adc9ff7d_operator_call {
@@ -5501,7 +5495,6 @@ Object* BSTScrapSet_hknpBodyId_ctor(Object* object)
 }   // namespace ns_BSTScrapSet_hknpBodyId_ctor_uint
 
 // @f4 0x140fb4e30
-namespace ns_BSTSmallArray_BSSoundHandle_4_ctor {
 void BSTArrayBase_ctor(void*);
 
 void* BSTSmallArray_BSSoundHandle_4_ctor(void* apArg1)
@@ -5510,7 +5503,6 @@ void* BSTSmallArray_BSSoundHandle_4_ctor(void* apArg1)
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x28);
     return apArg1;
 }
-}   // namespace ns_BSTSmallArray_BSSoundHandle_4_ctor
 
 // @f4 0x140fb4f40
 #pragma push_macro("g_vectorfConstants")
@@ -6815,7 +6807,6 @@ void Handle::Release() {
 }   // namespace ns_BSPointerHandleManagerInterface_Explosion_HandleManager_Destroy
 
 // @f4 0x140fb5fd0
-namespace ns_TESImageSpaceModifier_GetExplosionInFace {
 uint64_t TESForm_GetFormByNumericID(uint32_t);
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 
@@ -6834,7 +6825,6 @@ uint64_t TESImageSpaceModifier_GetExplosionInFace()
     TESImageSpaceModifier_pExplosionInFace = callResult2;
     return callResult2;
 }
-}   // namespace ns_TESImageSpaceModifier_GetExplosionInFace
 
 // @f4 0x140fb6020
 namespace ns_BSPointerHandleManagerInterface_Explosion_HandleManager_GetHandle {
@@ -7406,7 +7396,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Explosion()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Explosion
 
 // @f4 0x142ab4ca0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Explosion {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Explosion();
 
@@ -7414,7 +7403,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Explosi
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Explosion);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Explosion
 
 // @f4 0x142ab4cb0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Explosion {
@@ -7496,7 +7484,6 @@ void init_DEG_360_Explosion()
 }   // namespace ns_init_DEG_360_Explosion
 
 // @f4 0x142ab4d50
-namespace ns_init_DEG_90_Explosion {
 extern float DEG_1_Explosion;
 extern float DEG_90_Explosion;
 
@@ -7505,7 +7492,6 @@ void init_DEG_90_Explosion()
 {
     DEG_90_Explosion = DEG_1_Explosion * 90.0f;
 }
-}   // namespace ns_init_DEG_90_Explosion
 
 // @f4 0x142ab4d70
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Explosion {
@@ -7619,7 +7605,6 @@ void init_bhkConvert_vBS2HkScaleSC_Explosion()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_Explosion
 
 // @f4 0x142ab4fd0
-namespace ns_init_bhkConvert_vHk2BSScaleSC_Explosion {
 extern const float fHk2BSScaleSC_Explosion;
 extern float vHk2BSScaleSC_Explosion;
 extern float vHk2BSScaleSC_m128_f32_1_Explosion;
@@ -7633,7 +7618,6 @@ void init_bhkConvert_vHk2BSScaleSC_Explosion()
     vHk2BSScaleSC_m128_f32_1_Explosion = value;
     vHk2BSScaleSC_m128_f32_2_Explosion = value;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_Explosion
 
 // @f4 0x142be8560
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Explosion {
@@ -7708,7 +7692,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Explosion()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Explosion
 
 // @f4 0x142be8620
-namespace ns_atexit_fDebrisDecalTimer {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -7725,7 +7708,6 @@ void DestroyINISetting_fDebrisDecalTimer_Decals()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fDebrisDecalTimer));
 	Setting_dtor(&fDebrisDecalTimer);
 }
-}   // namespace ns_atexit_fDebrisDecalTimer
 
 // @f4 0x142be8660
 namespace ns_atexit_fMaxLinearSpeedAfterExplosion {

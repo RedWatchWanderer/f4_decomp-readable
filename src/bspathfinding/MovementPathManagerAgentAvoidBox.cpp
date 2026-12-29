@@ -261,7 +261,6 @@ void* MovementPathManagerAgentAvoidBox_GetAgentType()
 }   // namespace ns_MovementPathManagerAgentAvoidBox_GetAgentType
 
 // @f4 0x14254b4c0
-namespace ns_MovementPathManagerAgentAvoidBox_QClassAgentType {
 extern int S4_MovementPathManagerAgentAvoidBox;
 extern unsigned char typeString_MovementPathManagerAgentAvoidBox[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -278,7 +277,6 @@ void* MovementPathManagerAgentAvoidBox_QClassAgentType()
     }
     return typeString_MovementPathManagerAgentAvoidBox;
 }
-}   // namespace ns_MovementPathManagerAgentAvoidBox_QClassAgentType
 
 // @f4 0x14254b520
 namespace ns_MovementPathManagerAgentAvoidBox_GetAgentSaveType {
@@ -287,10 +285,8 @@ unsigned char MovementPathManagerAgentAvoidBox_GetAgentSaveType() { return 16; }
 }   // namespace ns_MovementPathManagerAgentAvoidBox_GetAgentSaveType
 
 // @f4 0x14254b530
-namespace ns_MovementPathManagerAgentAvoidBox_QClassAgentSaveType {
 // Returns a fixed byte-sized constant.
 unsigned char MovementPathManagerAgentAvoidBox_QClassAgentSaveType() { return 16; }
-}   // namespace ns_MovementPathManagerAgentAvoidBox_QClassAgentSaveType
 
 // @f4 0x14254b540
 namespace ns_MovementPathManagerAgentAvoidBox_SetNewPath {
@@ -975,7 +971,6 @@ AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerAgentAvoidBox, Movement
 }   // namespace ns_AutoRegisterFactory_ctor_MovementPathManagerAgentAvoidBox
 
 // @f4 0x14254c810
-namespace ns_AutoRegisterMovementAgentCreator_MovementPathManagerAgentAvoidBox_ctor {
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementPathManagerAgentAvoidBox;
 extern void* AutoRegisterMovementAgentCreator_vftable_MovementPathManagerAgentAvoidBox;
@@ -996,7 +991,6 @@ CreatorObject* AutoRegisterMovementAgentCreator_MovementPathManagerAgentAvoidBox
     MovementAgent_RegisterSaveType(flag, manager);
     return object;
 }
-}   // namespace ns_AutoRegisterMovementAgentCreator_MovementPathManagerAgentAvoidBox_ctor
 
 // @f4 0x14254c940
 namespace ns_MovementAvoidBoxQuery_ctor_MovementPathManagerAgentAvoidBox {
@@ -1285,7 +1279,6 @@ PathFollowingNodeVisitor* PathFollowingNodeVisitor::IsTeleportDoorOnPath_scalar_
 }   // namespace ns_IsTeleportDoorOnPath_scalar_deleting_dtor
 
 // @f4 0x14254cfc0
-namespace ns_MovementPathManagerAgentAvoidBox_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1305,7 +1298,6 @@ void* MovementPathManagerAgentAvoidBox_scalar_deleting_dtor(void* apArg1, int ap
     }
     return apArg1;
 }
-}   // namespace ns_MovementPathManagerAgentAvoidBox_scalar_deleting_dtor
 
 // @f4 0x14254d020
 namespace ns_SkipJumpNode_scalar_deleting_dtor {
@@ -1331,7 +1323,6 @@ void* SkipJumpNode_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_SkipJumpNode_scalar_deleting_dtor
 
 // @f4 0x14254d080
-namespace ns_BSTCreateFactoryManager_unsigned_int_BSPathingLockData_64_Create {
 class BSFixedString;
 class FactoryManager;
 
@@ -1347,7 +1338,6 @@ void* CreateByName(const BSFixedString& name)
         result = creator->Create();
     return result;
 }
-}   // namespace ns_BSTCreateFactoryManager_unsigned_int_BSPathingLockData_64_Create
 
 // @f4 0x14254d0c0
 namespace ns_BSTDerivedCreator_MovementPathManagerAgentAvoidBox_MovementAgent_Create {
@@ -1381,7 +1371,6 @@ MovementAgent* Create(BSTDerivedCreator<MovementPathManagerAgentAvoidBox, Moveme
 
 // @f4 0x14254d110
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_MovementPathManagerAgentAvoidBox_MovementAgent_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
@@ -1392,7 +1381,6 @@ void BSTDerivedCreator_MovementPathManagerAgentAvoidBox_MovementAgent_Destroy(vo
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_MovementPathManagerAgentAvoidBox_MovementAgent_Destroy
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x14254d130
@@ -1759,7 +1747,6 @@ void init_DEG_15_MovementPathManagerAgentAvoidBox()
 }   // namespace ns_init_DEG_15_MovementPathManagerAgentAvoidBox
 
 // @f4 0x142b3eb00
-namespace ns_init_DEG_1_MovementPathManagerAgentAvoidBox {
 extern float DEG_TO_RAD_MovementPathManagerAgentAvoidBox;
 extern float DEG_1_MovementPathManagerAgentAvoidBox;
 
@@ -1767,7 +1754,6 @@ void init_DEG_1_MovementPathManagerAgentAvoidBox()
 {
     DEG_1_MovementPathManagerAgentAvoidBox = DEG_TO_RAD_MovementPathManagerAgentAvoidBox;
 }
-}   // namespace ns_init_DEG_1_MovementPathManagerAgentAvoidBox
 
 // @f4 0x142b3eb20
 namespace ns_init_DEG_360_MovementPathManagerAgentAvoidBox {
@@ -1782,7 +1768,6 @@ void init_DEG_360_MovementPathManagerAgentAvoidBox()
 }   // namespace ns_init_DEG_360_MovementPathManagerAgentAvoidBox
 
 // @f4 0x142b3eb40
-namespace ns_init_DEG_45_MovementPathManagerAgentAvoidBox {
 extern float DEG_1_MovementPathManagerAgentAvoidBox;
 extern float real_42340000;
 extern float DEG_45_MovementPathManagerAgentAvoidBox;
@@ -1791,7 +1776,6 @@ void init_DEG_45_MovementPathManagerAgentAvoidBox()
 {
 	DEG_45_MovementPathManagerAgentAvoidBox = real_42340000 * DEG_1_MovementPathManagerAgentAvoidBox;
 }
-}   // namespace ns_init_DEG_45_MovementPathManagerAgentAvoidBox
 
 // @f4 0x142b3eb60
 namespace ns_init_DEG_90_MovementPathManagerAgentAvoidBox {
@@ -1806,7 +1790,6 @@ void init_DEG_90_MovementPathManagerAgentAvoidBox()
 }   // namespace ns_init_DEG_90_MovementPathManagerAgentAvoidBox
 
 // @f4 0x142b3edd0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPathManagerAgentAvoidBox {
 extern float DEG_15_MovementPathManagerAgentAvoidBox;
 extern float fMaxAngleToConsiderForwardC_MovementPathManagerAgentAvoidBox;
 
@@ -1814,7 +1797,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPathManagerAgen
 {
     fMaxAngleToConsiderForwardC_MovementPathManagerAgentAvoidBox = DEG_15_MovementPathManagerAgentAvoidBox;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPathManagerAgentAvoidBox
 
 // @f4 0x142b3ee60
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementPathManagerAgentAvoidBox {
@@ -1828,7 +1810,6 @@ void init_Movement_Constants_fSmallAngleS_MovementPathManagerAgentAvoidBox()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementPathManagerAgentAvoidBox
 
 // @f4 0x142b3ee80
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementPathManagerAgentAvoidBox {
 extern float DEG_1_MovementPathManagerAgentAvoidBox;
 extern float fSmallAngleSpeedS_MovementPathManagerAgentAvoidBox;
 
@@ -1836,7 +1817,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementPathManagerAgentAvoidBox(
 {
     fSmallAngleSpeedS_MovementPathManagerAgentAvoidBox = DEG_1_MovementPathManagerAgentAvoidBox;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementPathManagerAgentAvoidBox
 
 // @f4 0x142b3eea0
 namespace ns_init_fValidDoorAngleRangeC {
@@ -1852,7 +1832,6 @@ float init_fValidDoorAngleRangeC()
 }   // namespace ns_init_fValidDoorAngleRangeC
 
 // @f4 0x142c03b00
-namespace ns_atexit_autoRegisterMovementPathManagerAgentAvoidBox {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_MovementAgent_vftable;
@@ -1862,7 +1841,6 @@ void atexit_autoRegisterMovementPathManagerAgentAvoidBox()
 {
     autoRegisterMovementPathManagerAgentAvoidBox = &IBSTCreator_MovementAgent_vftable;
 }
-}   // namespace ns_atexit_autoRegisterMovementPathManagerAgentAvoidBox
 
 // @f4 0x142c03c10
 namespace ns_atexit_MovementPathManagerAgentAvoidBox_QClassAgentType_typeString {

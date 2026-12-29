@@ -224,7 +224,6 @@ void hkbCompiledExpressionSet_operator_new_hkbExpressionCondition(unsigned long 
 }   // namespace ns_hkbCompiledExpressionSet_operator_new_hkbExpressionCondition
 
 // @f4 0x1419b0a10
-namespace ns_hkbCondition_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -238,10 +237,8 @@ void hkbCondition_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbCondition_operator_delete
 
 // @f4 0x1419b0a60
-namespace ns_hkbExpressionCondition_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -255,7 +252,6 @@ void hkbExpressionCondition_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbExpressionCondition_operator_delete
 
 // @f4 0x1419b0ad0
 namespace ns_hkbCondition_scalar_deleting_dtor {

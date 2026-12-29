@@ -61,7 +61,6 @@ DispatchObject* hclAction_ctor_hkFinishLoadedObjectFlag(DispatchObject* self)
 }   // namespace ns_hclAction_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e01160
-namespace ns_hclSimpleWindAction_ctor_hkFinishLoadedObjectFlag {
 extern const char hclSimpleWindAction_vftable[];
 
 DispatchObject* hclSimpleWindAction_ctor_hkFinishLoadedObjectFlag(DispatchObject* self)
@@ -69,7 +68,6 @@ DispatchObject* hclSimpleWindAction_ctor_hkFinishLoadedObjectFlag(DispatchObject
     self->dispatch = hclSimpleWindAction_vftable;
     return self;
 }
-}   // namespace ns_hclSimpleWindAction_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e01170
 namespace ns_hclSimpleWindAction_operator_new_hclSimpleWindActionReflection {

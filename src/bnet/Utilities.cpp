@@ -12,7 +12,6 @@
 #include <chrono>
 
 // @f4 0x14264ae00
-namespace ns_bnet_Utilities_GetCurrentTimestamp {
 // The current system time as whole seconds and the microseconds past them.
 void bnet_Utilities_GetCurrentTimestamp(int64_t* seconds, int64_t* microseconds)
 {
@@ -21,10 +20,8 @@ void bnet_Utilities_GetCurrentTimestamp(int64_t* seconds, int64_t* microseconds)
     *seconds = whole;
     *microseconds = std::chrono::duration_cast<std::chrono::microseconds>(now).count() - whole * 1000000;
 }
-}   // namespace ns_bnet_Utilities_GetCurrentTimestamp
 
 // @f4 0x14264ae70
-namespace ns_bnet_Utilities_GetTimestamp {
 // Splits a count of 100-nanosecond ticks into whole seconds and the remaining microseconds.
 void bnet_Utilities_GetTimestamp(int64_t ticks, int64_t* seconds, int64_t* microseconds)
 {
@@ -32,4 +29,3 @@ void bnet_Utilities_GetTimestamp(int64_t ticks, int64_t* seconds, int64_t* micro
     *seconds = wholeSeconds;
     *microseconds = ticks / 10 - wholeSeconds * 1000000;
 }
-}   // namespace ns_bnet_Utilities_GetTimestamp

@@ -39,14 +39,12 @@ void cleanupLoadedObjecthkbGeneratorTransitionEffectInternalState(Object* apArg1
 }   // namespace ns_cleanupLoadedObjecthkbGeneratorTransitionEffectInternalState
 
 // @f4 0x141de4170
-namespace ns_getVtablehkbGeneratorTransitionEffectInternalState {
 extern unsigned char hkbGeneratorTransitionEffectInternalState_vftable[];
 
 void* getVtablehkbGeneratorTransitionEffectInternalState()
 {
     return hkbGeneratorTransitionEffectInternalState_vftable;
 }
-}   // namespace ns_getVtablehkbGeneratorTransitionEffectInternalState
 
 // @f4 0x141de4180
 namespace ns_hkbGeneratorTransitionEffectInternalState_ctor_hkFinishLoadedObjectFlag {
@@ -94,7 +92,6 @@ void init_hkbGeneratorTransitionEffectInternalStateClass()
 }   // namespace ns_init_hkbGeneratorTransitionEffectInternalStateClass
 
 // @f4 0x142afc970
-namespace ns_init_hkbGeneratorTransitionEffectInternalStateClass_Members {
 extern void* hkbTransitionEffectSelfTransitionModeEnum;
 extern void* hkbGeneratorTransitionEffectStageEnum;
 extern void* hkbGeneratorTransitionEffectToGeneratorStateEnum;
@@ -109,7 +106,6 @@ void* init_hkbGeneratorTransitionEffectInternalStateClass_Members()
     hkbGeneratorTransitionEffectInternalStateClass_Members_9_m_enum = hkbGeneratorTransitionEffectStageEnum;
     return hkbGeneratorTransitionEffectStageEnum;
 }
-}   // namespace ns_init_hkbGeneratorTransitionEffectInternalStateClass_Members
 
 // @f4 0x142afc9a0
 namespace ns_init_hkbGeneratorTransitionEffectInternalStateTypeInfo {

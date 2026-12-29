@@ -411,7 +411,6 @@ hkBool hkStringBuf::operator<(const char* other) const {
 }   // namespace ns_hkStringBuf_operator_lt
 
 // @f4 0x14175be50
-namespace ns_hkStringBuf_operator_eq {
 int hkStringBuf_compareTo(const void* apThis, const char* apOther);
 
 // src: PC_PDB_2019 0x14175be50
@@ -419,7 +418,6 @@ unsigned int hkStringBuf_operator_eq(const void* apThis, const char* apOther)
 {
     return hkStringBuf_compareTo(apThis, apOther) == 0;
 }
-}   // namespace ns_hkStringBuf_operator_eq
 
 // @f4 0x14175be70
 namespace ns_hkStringBuf_startsWith {
@@ -778,7 +776,6 @@ void* hkStringBuf_operator_add_assign(Context* self, const void* key)
 }   // namespace ns_hkStringBuf_operator_add_assign
 
 // @f4 0x14175c630
-namespace ns_hkStringBuf_setJoin {
 extern void hkStringBuf_clear(void);
 extern void hkStringBuf_appendJoin(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -788,7 +785,6 @@ uint64_t hkStringBuf_setJoin(uint64_t self,uint64_t s0,uint64_t s1,uint64_t s2, 
   hkStringBuf_appendJoin((uint64_t)(self), (uint64_t)(s0), (uint64_t)(s1), (uint64_t)(s2), (uint64_t)(s3), (uint64_t)(s4), (uint64_t)(s5));
   return self;
 }
-}   // namespace ns_hkStringBuf_setJoin
 
 // @f4 0x14175c6b0
 namespace ns_hkStringBuf_chompStart {
@@ -993,7 +989,6 @@ void hkStringBuf::set(const char* s, int len)
 }   // namespace ns_hkStringBuf_set
 
 // @f4 0x14175c850
-namespace ns_hkStringBuf_append {
 extern void hkStringBuf_setLength(uint64_t, uint32_t);
 extern uint32_t hkString_strLen(uint64_t);
 extern void hkMemUtil_memCpy(uint64_t, uint64_t, uint32_t);
@@ -1012,10 +1007,8 @@ void hkStringBuf_append(int64_t *self,int64_t s,int len)
   }
   return;
 }
-}   // namespace ns_hkStringBuf_append
 
 // @f4 0x14175c8e0
-namespace ns_hkStringBuf_insert {
 extern uint8_t hkContainerTempAllocator_s_alloc;
 uint32_t hkString_strLen(const void*);
 void hkArrayBase_char_insertAt(void*,const void*,uint32_t,const void*,uint32_t);
@@ -1031,10 +1024,8 @@ void hkStringBuf_insert(void* a, int b, void* c, int d)
 
     hkArrayBase_char_insertAt(a, (const void*)&hkContainerTempAllocator_s_alloc, b, (const void*)c, value);
 }
-}   // namespace ns_hkStringBuf_insert
 
 // @f4 0x14175c940
-namespace ns_hkStringBuf_pathBasename {
 struct Parser;
 int hkStringBuf_lastIndexOf(Parser*,uint8_t,uint32_t,int);
 void hkStringBuf_chompStart(Parser*,int);
@@ -1050,10 +1041,8 @@ void hkStringBuf_pathBasename(char* path)
     if (longest >= 0)
         hkStringBuf_chompStart((Parser*)current, (uint32_t)(longest + 1));
 }
-}   // namespace ns_hkStringBuf_pathBasename
 
 // @f4 0x14175c9a0
-namespace ns_hkStringBuf_pathDirname {
 struct Parser;
 int hkStringBuf_lastIndexOf(Parser*,uint8_t,uint32_t,int);
 void hkStringBuf_slice(void* object, int start, int count);
@@ -1073,10 +1062,8 @@ void hkStringBuf_pathDirname(void* object)
     }
     hkStringBuf_clear((Parser*)object);
 }
-}   // namespace ns_hkStringBuf_pathDirname
 
 // @f4 0x14175ccf0
-namespace ns_hkStringBuf_pathExtension {
 struct Parser;
 
 int hkStringBuf_lastIndexOf(Parser* parser, uint8_t delimiter, uint32_t flags, int maxCount);
@@ -1091,7 +1078,6 @@ void hkStringBuf_pathExtension(Parser* parser)
     else
         hkStringBuf_clear(parser);
 }
-}   // namespace ns_hkStringBuf_pathExtension
 
 // @f4 0x14175ce90
 namespace ns_hkStringBuf_replace {
@@ -1201,41 +1187,32 @@ hkStringBuf_getArray::hkStringBuf_getArray()
 }   // namespace ns_hkStringBuf_getArray
 
 // @f4 0x14175d230
-namespace ns_tolower {
 char tolower(char i)
 {
     return i >= 'A' && i <= 'Z' ? i + ('a' - 'A') : i;
 }
-}   // namespace ns_tolower
 
 // @f4 0x14175d250
-namespace ns_toupper {
 int toupper(char c)
 {
     if ((uint8_t)(c - 'a') <= 'z' - 'a')
         return c - ('a' - 'A');
     return c;
 }
-}   // namespace ns_toupper
 
 // @f4 0x14175d270
-namespace ns_hkMath_min2_int_int_hkStringBuf {
 int hkMath_min2_int_int_hkStringBuf(int apArg1, int apArg2)
 {
     return (apArg1 < apArg2 ? apArg1 : apArg2);
 }
-}   // namespace ns_hkMath_min2_int_int_hkStringBuf
 
 // @f4 0x14175d280
-namespace ns_hkMath_max2_int_int_hkStringBuf {
 int hkMath_max2_int_int_hkStringBuf(int apArg1, int apArg2)
 {
     return (apArg1 > apArg2 ? apArg1 : apArg2);
 }
-}   // namespace ns_hkMath_max2_int_int_hkStringBuf
 
 // @f4 0x14175d290
-namespace ns_hkArrayUtil_constructWithArray_char {
 void hkArrayUtil_constructWithArray_char(uint8_t *t,int n,int64_t tcopy)
 {
   uint8_t *value1;
@@ -1252,10 +1229,8 @@ void hkArrayUtil_constructWithArray_char(uint8_t *t,int n,int64_t tcopy)
   }
   return;
 }
-}   // namespace ns_hkArrayUtil_constructWithArray_char
 
 // @f4 0x14175d2c0
-namespace ns_hkArrayUtil_constructWithCopy_char_hkStringBuf {
 int hkArrayUtil_constructWithCopy_char_hkStringBuf(char* dst, int n, const char* src)
 {
     long long i = 0;
@@ -1263,7 +1238,6 @@ int hkArrayUtil_constructWithCopy_char_hkStringBuf(char* dst, int n, const char*
         dst[i++] = *src;
     return (int)i;
 }
-}   // namespace ns_hkArrayUtil_constructWithCopy_char_hkStringBuf
 
 // @f4 0x14175d2f0
 namespace ns_hkArrayUtil_constructWithCopy_char_hkStringBuf_2 {

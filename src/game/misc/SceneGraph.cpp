@@ -209,7 +209,6 @@ bool SceneGraph_lambda_384c81f9_operator_call(void* context, Entry** item)
 }   // namespace ns_SceneGraph_lambda_384c81f9_operator_call
 
 // @f4 0x140d560d0
-namespace ns_SceneGraph_lambda_384c81f9_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -226,7 +225,6 @@ bool SceneGraph_lambda_384c81f9_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_SceneGraph_lambda_384c81f9_helper_func_cdecl
 
 // @f4 0x140d56150
 namespace ns_SceneGraph_lambda_e0ef25c5_operator_call {
@@ -323,7 +321,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SceneG
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SceneGraph
 
 // @f4 0x142aa3900
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SceneGraph {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -331,7 +328,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SceneGraph
 
 // @f4 0x142aa3910
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SceneGraph {
@@ -370,7 +366,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SceneGraph()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SceneGraph
 
 // @f4 0x142aa3940
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SceneGraph {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SceneGraph();
 void atexit_atonexit(void (*cleanup)());
 
@@ -379,7 +374,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SceneGraph()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SceneGraph);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SceneGraph
 
 // @f4 0x142aa3950
 namespace ns_init_SceneGraph_ms_RTTI {
@@ -430,13 +424,11 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sce
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SceneGraph
 
 // @f4 0x142bdc4c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SceneGraph {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SceneGraph()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SceneGraph
 
 // @f4 0x142bdc4d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SceneGraph {

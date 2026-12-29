@@ -8,7 +8,6 @@
 #include <stdlib.h>
 
 // @f4 0x141b67c00
-namespace ns_BSTranslateFileError {
 uint32_t BSTranslateFileError_ulong(uint32_t value)
 {
     switch (value)
@@ -27,10 +26,8 @@ uint32_t BSTranslateFileError_ulong(uint32_t value)
         return 6;
     }
 }
-}   // namespace ns_BSTranslateFileError
 
 // @f4 0x141b67c50
-namespace ns_BSAddTrailingSlash {
 void BSAddTrailingSlash(char* text)
 {
     int current = *text;
@@ -47,4 +44,3 @@ void BSAddTrailingSlash(char* text)
     text[0] = '\\';
     text[1] = 0;
 }
-}   // namespace ns_BSAddTrailingSlash

@@ -9,7 +9,6 @@
 #include "fields/BSRotAccumTransfInterpolator.h"
 
 // @f4 0x141c49290
-namespace ns_BSRotAccumTransfInterpolator_LoadBinary {
 void NiTransformInterpolator_LoadBinary();
 
 void BSRotAccumTransfInterpolator_LoadBinary(void)
@@ -17,10 +16,8 @@ void BSRotAccumTransfInterpolator_LoadBinary(void)
     NiTransformInterpolator_LoadBinary();
     return;
 }
-}   // namespace ns_BSRotAccumTransfInterpolator_LoadBinary
 
 // @f4 0x141c492a0
-namespace ns_BSRotAccumTransfInterpolator_LinkObject {
 __int64 NiTransformInterpolator_LinkObject();
 
 __int64 BSRotAccumTransfInterpolator_LinkObject(__int64 obj)
@@ -41,10 +38,8 @@ __int64 BSRotAccumTransfInterpolator_LinkObject(__int64 obj)
     }
     return result;
 }
-}   // namespace ns_BSRotAccumTransfInterpolator_LinkObject
 
 // @f4 0x141c492f0
-namespace ns_BSRotAccumTransfInterpolator_RegisterStreamables {
 void NiTransformInterpolator_RegisterStreamables();
 
 void BSRotAccumTransfInterpolator_RegisterStreamables(void)
@@ -52,7 +47,6 @@ void BSRotAccumTransfInterpolator_RegisterStreamables(void)
     NiTransformInterpolator_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSRotAccumTransfInterpolator_RegisterStreamables
 
 // @f4 0x141c49300
 namespace ns_BSRotAccumTransfInterpolator_SaveBinary {
@@ -78,7 +72,6 @@ void BSRotAccumTransfInterpolator::SaveBinary(NiStream& arStream)
 }   // namespace ns_BSRotAccumTransfInterpolator_SaveBinary
 
 // @f4 0x141c49310
-namespace ns_BSRotAccumTransfInterpolator_IsEqual {
 void NiTransformInterpolator_IsEqual();
 
 void BSRotAccumTransfInterpolator_IsEqual(void)
@@ -86,7 +79,6 @@ void BSRotAccumTransfInterpolator_IsEqual(void)
     NiTransformInterpolator_IsEqual();
     return;
 }
-}   // namespace ns_BSRotAccumTransfInterpolator_IsEqual
 
 // @f4 0x141c49320
 namespace ns_BSRotAccumTransfInterpolator_CreateObject {
@@ -372,7 +364,6 @@ void BSRotAccumTransfInterpolator_dtor(Object* apThis)
 }   // namespace ns_BSRotAccumTransfInterpolator_dtor
 
 // @f4 0x141c499b0
-namespace ns_CreateNS_BSRotAccumTransfInterpolator_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSRotAccumTransfInterpolator_CreateObject();
 
@@ -381,7 +372,6 @@ void CreateNS_BSRotAccumTransfInterpolator_Create(void)
     BSRotAccumTransfInterpolator_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSRotAccumTransfInterpolator_Create
 
 // @f4 0x141c499c0
 namespace ns_BSRotAccumTransfInterpolator_scalar_deleting_dtor {
@@ -451,7 +441,6 @@ const NiRTTI* BSRotAccumTransfInterpolator::GetRTTI() const
 }   // namespace ns_BSRotAccumTransfInterpolator_GetRTTI
 
 // @f4 0x141c49a50
-namespace ns_BSRotAccumTransfInterpolator_Update {
 void NiInterpolator_Update();
 
 void BSRotAccumTransfInterpolator_Update(void)
@@ -459,10 +448,8 @@ void BSRotAccumTransfInterpolator_Update(void)
     NiInterpolator_Update();
     return;
 }
-}   // namespace ns_BSRotAccumTransfInterpolator_Update
 
 // @f4 0x141c49a60
-namespace ns_BSRotAccumTransfInterpolator_Update_NiColorA {
 void NiInterpolator_Update_NiColorA();
 
 void BSRotAccumTransfInterpolator_Update_NiColorA(void)
@@ -470,10 +457,8 @@ void BSRotAccumTransfInterpolator_Update_NiColorA(void)
     NiInterpolator_Update_NiColorA();
     return;
 }
-}   // namespace ns_BSRotAccumTransfInterpolator_Update_NiColorA
 
 // @f4 0x141c49a70
-namespace ns_BSRotAccumTransfInterpolator_Update_NiPoint3 {
 void NiInterpolator_Update_NiPoint3();
 
 void BSRotAccumTransfInterpolator_Update_NiPoint3(void)
@@ -481,10 +466,8 @@ void BSRotAccumTransfInterpolator_Update_NiPoint3(void)
     NiInterpolator_Update_NiPoint3();
     return;
 }
-}   // namespace ns_BSRotAccumTransfInterpolator_Update_NiPoint3
 
 // @f4 0x141c49a80
-namespace ns_BSRotAccumTransfInterpolator_Update_NiQuaternion {
 void NiInterpolator_Update_NiQuaternion();
 
 void BSRotAccumTransfInterpolator_Update_NiQuaternion(void)
@@ -492,10 +475,8 @@ void BSRotAccumTransfInterpolator_Update_NiQuaternion(void)
     NiInterpolator_Update_NiQuaternion();
     return;
 }
-}   // namespace ns_BSRotAccumTransfInterpolator_Update_NiQuaternion
 
 // @f4 0x141c49a90
-namespace ns_BSRotAccumTransfInterpolator_Update_bool {
 void NiInterpolator_Update_bool();
 
 void BSRotAccumTransfInterpolator_Update_bool(void)
@@ -503,10 +484,8 @@ void BSRotAccumTransfInterpolator_Update_bool(void)
     NiInterpolator_Update_bool();
     return;
 }
-}   // namespace ns_BSRotAccumTransfInterpolator_Update_bool
 
 // @f4 0x142af1dd0
-namespace ns_init_BSRotAccumTransfInterpolator_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSRotAccumTransfInterpolator_ms_RTTI;
@@ -518,4 +497,3 @@ void init_BSRotAccumTransfInterpolator_ms_RTTI()
 {
     NiRTTI_ctor(&BSRotAccumTransfInterpolator_ms_RTTI, "BSRotAccumTransfInterpolator", &NiTransformInterpolator_ms_RTTI);
 }
-}   // namespace ns_init_BSRotAccumTransfInterpolator_ms_RTTI

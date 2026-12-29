@@ -4797,7 +4797,6 @@ const hknpBody& hknpWorld::getSimulatedBody(hknpBodyId bodyId) const
 }   // namespace ns_hknpWorld_getSimulatedBody
 
 // @f4 0x1414b8ef0
-namespace ns_hknpMotion_hasInfiniteMass {
 int hkString_memCmp(void* source, void* dest, uint32_t size);
 
 bool hknpMotion_hasInfiniteMass(char* self)
@@ -4806,7 +4805,6 @@ bool hknpMotion_hasInfiniteMass(char* self)
     int result = hkString_memCmp(self + 0x20, &value, 8);
     return result == 0;
 }
-}   // namespace ns_hknpMotion_hasInfiniteMass
 
 // @f4 0x1414b8f60
 #pragma push_macro("hkQuaternion_setFromRotationFpu")

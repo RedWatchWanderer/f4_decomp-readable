@@ -250,14 +250,12 @@ void StartMenuBase_PreDisplay(void)
 }   // namespace ns_StartMenuBase_PreDisplay
 
 // @f4 0x140bbcd10
-namespace ns_StartMenuBase_GetIsMenuReady {
 class PauseMenu;
 
 bool StartMenuBase_GetIsMenuReady(const PauseMenu*)
 {
     return true;
 }
-}   // namespace ns_StartMenuBase_GetIsMenuReady
 
 // @f4 0x140bbcd20
 namespace ns_StartMenuBase_GetHasSavedGames {
@@ -773,7 +771,6 @@ void ClipRegistry::StartMenuBase_SetUpPanelBackground(MovieClip* a_clip)
 }   // namespace ns_StartMenuBase_SetUpPanelBackground
 
 // @f4 0x140bbe2b0
-namespace ns_StartMenuBase_lambda_c80e109b_operator_call {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 extern "C" void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(unsigned __int64 aStreamer, void* aEntry, unsigned int aEntryIndex);
@@ -789,7 +786,6 @@ bool StartMenuBase_lambda_c80e109b_operator_call(const unsigned int* aHandle, vo
     }
     return false;
 }
-}   // namespace ns_StartMenuBase_lambda_c80e109b_operator_call
 
 // @f4 0x140bbe330
 namespace ns_StartMenuBase_lambda_043eda48_operator_call {
@@ -862,7 +858,6 @@ bool RefObject_Release(bool* unused, RefObject** objectPtr)
 }   // namespace ns_StartMenuBase_lambda_29413891_operator_call
 
 // @f4 0x140bbe480
-namespace ns_StartMenuBase_lambda_29413891_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -879,7 +874,6 @@ bool StartMenuBase_lambda_29413891_helper_func_cdecl(ManagedObject* const& objec
     }
     return true;
 }
-}   // namespace ns_StartMenuBase_lambda_29413891_helper_func_cdecl
 
 // @f4 0x140bbe4e0
 namespace ns_BSTGlobalEvent_Notify_ColorUpdateEvent {
@@ -1834,7 +1828,6 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_StartMenuBase
 
 // @f4 0x142a8ab20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenuBase {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenuBase();
 
@@ -1842,7 +1835,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenuBase
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenuBase);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenuBase
 
 // @f4 0x142a8ab30
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StartMenuBase {
@@ -1879,7 +1871,6 @@ void init_DEG_15_StartMenuBase()
 }   // namespace ns_init_DEG_15_StartMenuBase
 
 // @f4 0x142a8ab70
-namespace ns_init_DEG_1_StartMenuBase {
 extern float DEG_TO_RAD_StartMenuBase;
 extern float DEG_1_StartMenuBase;
 
@@ -1887,7 +1878,6 @@ void init_DEG_1_StartMenuBase()
 {
     DEG_1_StartMenuBase = DEG_TO_RAD_StartMenuBase;
 }
-}   // namespace ns_init_DEG_1_StartMenuBase
 
 // @f4 0x142a8ab90
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_StartMenuBase {
@@ -1924,7 +1914,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_StartMenuBase()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_StartMenuBase
 
 // @f4 0x142a8abe0
-namespace ns_init_Movement_Constants_fSmallAngleS_StartMenuBase {
 extern float DEG_1_StartMenuBase;
 extern float fSmallAngleS_StartMenuBase;
 
@@ -1932,7 +1921,6 @@ void init_Movement_Constants_fSmallAngleS_StartMenuBase()
 {
     fSmallAngleS_StartMenuBase = DEG_1_StartMenuBase;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_StartMenuBase
 
 // @f4 0x142a8ac00
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_StartMenuBase {
@@ -1978,7 +1966,6 @@ void init_bhkConvert_vHk2BSScaleSC_StartMenuBase()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_StartMenuBase
 
 // @f4 0x142bd00b0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StartMenuBase {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1993,7 +1980,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StartMenuBase
 
 // @f4 0x142bd0110
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenuBase {

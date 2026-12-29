@@ -131,7 +131,6 @@ void SummonCreatureEffect_dtor(ActiveEffect *self) // SummonCreatureEffect::~Sum
 }   // namespace ns_SummonCreatureEffect_dtor
 
 // @f4 0x140c852c0
-namespace ns_SummonCreatureEffect_ClearTargetImpl {
 void ActiveEffect_ClearTargetImpl(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -148,7 +147,6 @@ void SummonCreatureEffect_ClearTargetImpl(char* self)
     }
     ActiveEffect_ClearTargetImpl(self);
 }
-}   // namespace ns_SummonCreatureEffect_ClearTargetImpl
 
 // @f4 0x140c85310
 namespace ns_SummonCreatureEffect_Instantiate {
@@ -2072,7 +2070,6 @@ bool SummonCreatureEffect_lambda_edbebc45_operator_call(unsigned int* apValue, v
 }   // namespace ns_SummonCreatureEffect_lambda_edbebc45_operator_call
 
 // @f4 0x140c874b0
-namespace ns_SummonCreatureEffect_lambda_d42c98c6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
@@ -2082,7 +2079,6 @@ bool SummonCreatureEffect_lambda_d42c98c6_operator_call(unsigned int* apValue, v
 		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_SummonCreatureEffect_lambda_d42c98c6_operator_call
 
 // @f4 0x140c87540
 namespace ns_SummonCreatureEffect_lambda_754e3c5e_operator_call {
@@ -2138,7 +2134,6 @@ bool SummonCreatureEffect_lambda_f69d6173_operator_call(void*, void** handle)
 }   // namespace ns_SummonCreatureEffect_lambda_f69d6173_operator_call
 
 // @f4 0x140c87630
-namespace ns_SummonCreatureEffect_lambda_f69d6173_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -2147,7 +2142,6 @@ bool SummonCreatureEffect_lambda_f69d6173_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_SummonCreatureEffect_lambda_f69d6173_helper_func_cdecl
 
 // @f4 0x140c87660
 namespace ns_SummonCreatureEffect_lambda_71689667_operator_call {
@@ -2259,7 +2253,6 @@ uint32_t SummonCreatureEffect_lambda_2a6320d0_operator_call(Functor* self, Form*
 }   // namespace ns_SummonCreatureEffect_lambda_2a6320d0_operator_call
 
 // @f4 0x140c87850
-namespace ns_ConcreteTempEffectFactory_SummonPlacementEffect_11_ctor {
 void ITempEffectFactory_RegisterFactory(uint8_t kind, void* object);
 extern char ConcreteTempEffectFactory_SummonPlacementEffect_11_vftable[];
 
@@ -2271,7 +2264,6 @@ void** ConcreteTempEffectFactory_SummonPlacementEffect_11_ctor(void** object)
     ITempEffectFactory_RegisterFactory(11, object);
     return object;
 }
-}   // namespace ns_ConcreteTempEffectFactory_SummonPlacementEffect_11_ctor
 
 // @f4 0x140c878c0
 namespace ns_SummonPlacementEffect_ctor_SummonCreatureEffect {
@@ -2580,7 +2572,6 @@ uint32_t BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Add_SummonCreatureEff
 }   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Add_SummonCreatureEffect
 
 // @f4 0x140c87cb0
-namespace ns_ConcreteTempEffectFactory_SummonPlacementEffect_11_Create {
 class MemoryManager;
 class SummonPlacementEffect;
 enum class TEMP_EFFECT_TYPE : int;
@@ -2616,7 +2607,6 @@ SummonPlacementEffect* ConcreteTempEffectFactory<SummonPlacementEffect, static_c
     }
     return nullptr;
 }
-}   // namespace ns_ConcreteTempEffectFactory_SummonPlacementEffect_11_Create
 
 // @f4 0x140c87d00
 namespace ns_SummonPlacementEffect_GetRTTI {
@@ -2790,7 +2780,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Summon
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SummonCreatureEffect
 
 // @f4 0x142a98ca0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SummonCreatureEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2798,7 +2787,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SummonCreatureEffect
 
 // @f4 0x142a98cb0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SummonCreatureEffect {
@@ -2834,7 +2822,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SummonCreature
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SummonCreatureEffect
 
 // @f4 0x142a98ce0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SummonCreatureEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SummonCreatureEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -2843,7 +2830,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SummonCreatureEffec
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SummonCreatureEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SummonCreatureEffect
 
 // @f4 0x142a98cf0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SummonCreatureEffect {
@@ -2885,7 +2871,6 @@ void RegisterType_SummonPlacementEffect()
 }   // namespace ns_init_SummonPlacementEffect_ms_RTTI
 
 // @f4 0x142a98d30
-namespace ns_init_DEG_15_SummonCreatureEffect {
 extern float DEG_1_SummonCreatureEffect;
 extern float DEG_15_SummonCreatureEffect;
 
@@ -2894,7 +2879,6 @@ void init_DEG_15_SummonCreatureEffect()
 {
     DEG_15_SummonCreatureEffect = DEG_1_SummonCreatureEffect * 15.0f;
 }
-}   // namespace ns_init_DEG_15_SummonCreatureEffect
 
 // @f4 0x142a98d50
 namespace ns_init_DEG_1_SummonCreatureEffect {
@@ -2936,7 +2920,6 @@ void InitializePlaceActorFixedString()
 }   // namespace ns_init_PlaceActorTagC
 
 // @f4 0x142a98db0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_SummonCreatureEffect {
 extern float fHk2BSScaleSC_SummonCreatureEffect;
 extern float fBS2HkScaleSC_SummonCreatureEffect;
 
@@ -2945,7 +2928,6 @@ float init_bhkConvert_fBS2HkScaleSC_SummonCreatureEffect()
     fBS2HkScaleSC_SummonCreatureEffect = 1.0f / fHk2BSScaleSC_SummonCreatureEffect;
     return 1.0f / fHk2BSScaleSC_SummonCreatureEffect;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_SummonCreatureEffect
 
 // @f4 0x142a98dd0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SummonCreatureEffect {
@@ -2981,7 +2963,6 @@ void init_Movement_Constants_fSmallAngleS_SummonCreatureEffect()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_SummonCreatureEffect
 
 // @f4 0x142a98e30
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SummonCreatureEffect {
 extern float DEG_1_SummonCreatureEffect;
 extern float fSmallAngleSpeedS_SummonCreatureEffect;
 
@@ -2989,7 +2970,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_SummonCreatureEffect()
 {
     fSmallAngleSpeedS_SummonCreatureEffect = DEG_1_SummonCreatureEffect;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SummonCreatureEffect
 
 // @f4 0x142a98e50
 namespace ns_init_sDefaultSummonEffectFactory {
@@ -3035,7 +3015,6 @@ void init_bhkConvert_vBS2HkScaleSC_SummonCreatureEffect()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_SummonCreatureEffect
 
 // @f4 0x142a98ee0
-namespace ns_init_bhkConvert_vHk2BSScaleSC_SummonCreatureEffect {
 extern float fHk2BSScaleSC_SummonCreatureEffect;
 extern float vHk2BSScaleSC_SummonCreatureEffect;
 extern float vHk2BSScaleSC_m128_f32_1_SummonCreatureEffect;
@@ -3047,7 +3026,6 @@ void init_bhkConvert_vHk2BSScaleSC_SummonCreatureEffect()
 	vHk2BSScaleSC_m128_f32_1_SummonCreatureEffect = fHk2BSScaleSC_SummonCreatureEffect;
 	vHk2BSScaleSC_m128_f32_2_SummonCreatureEffect = fHk2BSScaleSC_SummonCreatureEffect;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_SummonCreatureEffect
 
 // @f4 0x142bd6230
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SummonCreatureEffect {
@@ -3086,13 +3064,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Summo
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SummonCreatureEffect
 
 // @f4 0x142bd62b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SummonCreatureEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SummonCreatureEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SummonCreatureEffect
 
 // @f4 0x142bd62c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SummonCreatureEffect {
@@ -3122,14 +3098,12 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SummonCreatureEffect
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SummonCreatureEffect
 
 // @f4 0x142bd62f0
-namespace ns_atexit_PlaceActorTagC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PlaceActorTagC;
 void BSFixedString_dtor(void *object);
 
 void atexit_PlaceActorTagC() { BSFixedString_dtor(&PlaceActorTagC); }
-}   // namespace ns_atexit_PlaceActorTagC
 
 // @f4 0x142bd6300
 namespace ns_atexit_sDefaultSummonEffectFactory {

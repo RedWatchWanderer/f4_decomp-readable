@@ -32,7 +32,6 @@ Object* ConsoleNativeUIMenu_ctor(Object* apThis)
 }   // namespace ns_ConsoleNativeUIMenu_ctor
 
 // @f4 0x141263360
-namespace ns_ConsoleNativeUIMenu_ProcessMessage {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t ConsoleNativeUIMenu_ProcessMessage(char* self, char* arMessage)
 {
@@ -56,7 +55,6 @@ uint32_t ConsoleNativeUIMenu_ProcessMessage(char* self, char* arMessage)
     }
     return 0;
 }
-}   // namespace ns_ConsoleNativeUIMenu_ProcessMessage
 
 // @f4 0x1412633b0
 namespace ns_TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_ctor {
@@ -122,7 +120,6 @@ ConsoleNativeUIMenu* ConsoleNativeUIMenu_ScalarDeletingDestructor(ConsoleNativeU
 }   // namespace ns_ConsoleNativeUIMenu_scalar_deleting_dtor
 
 // @f4 0x142ac7760
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ConsoleNativeUIMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -135,10 +132,8 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ConsoleNativeUIMenu
 
 // @f4 0x142ac77b0
-namespace ns_init_g_ConsoleNativeUIMenuFactory {
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);
@@ -154,4 +149,3 @@ uint64_t init_g_ConsoleNativeUIMenuFactory()
 
     return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "ConsoleNativeUIMenu", (void*)&TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_CreateMenu, 0);
 }
-}   // namespace ns_init_g_ConsoleNativeUIMenuFactory

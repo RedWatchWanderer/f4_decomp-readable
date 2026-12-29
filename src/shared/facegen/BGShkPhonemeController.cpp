@@ -439,7 +439,6 @@ void HashMap::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController
 
 // @f4 0x140666db0
-namespace ns_AutoRegisterCreator_ctor_BGShkPhonemeController {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGShkPhonemeController, BShkNonTransformController>, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32>>
 extern const void* const AutoRegisterFactory_vftable_BGShkPhonemeController;
 // vtable of AutoRegisterCreator<BGShkPhonemeController, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32>>
@@ -461,7 +460,6 @@ const void** AutoRegisterCreator_BGShkPhonemeController(const void** creator, co
     *creator = &AutoRegisterCreator_vftable_BGShkPhonemeController;
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_BGShkPhonemeController
 
 // @f4 0x140666e00
 namespace ns_AutoRegisterFactory_ctor_BGShkPhonemeController {
@@ -485,7 +483,6 @@ const void** AutoRegisterFactory_BGShkPhonemeController(const void** creator, co
 }   // namespace ns_AutoRegisterFactory_ctor_BGShkPhonemeController
 
 // @f4 0x140666f00
-namespace ns_BSTScatterTableDefaultKVStorage_ctor_BShkNonTransformController {
 void BSFixedString_ctor_2(void*, void*, void*);
 
 void* BSTScatterTableDefaultKVStorage_ctor_BShkNonTransformController(void* apArg1, void* apArg2, void* apArg3)
@@ -494,7 +491,6 @@ void* BSTScatterTableDefaultKVStorage_ctor_BShkNonTransformController(void* apAr
     *(void**)((uint8_t*)apArg1 + 8) = *(void**)(apArg3);
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BShkNonTransformController
 
 // @f4 0x140666f30
 namespace ns_BSTScatterTableEntry_ctor_BShkNonTransformController {
@@ -1028,7 +1024,6 @@ BShkNonTransformController* BSTDerivedCreator_Create_BGShkPhonemeController()
 
 // @f4 0x1406676e0
 #pragma push_macro("BShkNonTransformController_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BGShkPhonemeController {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BShkNonTransformController_DESTRUCTOR_DECLARED
@@ -1039,7 +1034,6 @@ void BSTDerivedCreator_Destroy_BGShkPhonemeController(void*, BShkNonTransformCon
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGShkPhonemeController
 #pragma pop_macro("BShkNonTransformController_DESTRUCTOR_DECLARED")
 
 // @f4 0x140667700
@@ -1309,7 +1303,6 @@ bool Holder::BSTFactoryManager_RegisterFactory_BShkNonTransformController(Arg* f
 }   // namespace ns_BSTFactoryManager_RegisterFactory_BShkNonTransformController
 
 // @f4 0x1406679a0
-namespace ns_BSTScatterTableBase_Rehash_BShkNonTransformController {
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(void* table, void* entries, uint32_t hash, void* entry);
 
@@ -1346,7 +1339,6 @@ void BSTScatterTableBase_Rehash_BShkNonTransformController(void* self)
         } while (n != 0);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BShkNonTransformController
 
 // @f4 0x140667a60
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2 {
@@ -1411,14 +1403,12 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreat
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2
 
 // @f4 0x142bb6190
-namespace ns_atexit_BSTSingletonImplicit_instance_BShkNonTransformController {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char instance_at_8_BGShkPhonemeController;
 void BSTScatterTableBase_dtor_BShkNonTransformController(void *object);
 
 void atexit_BSTSingletonImplicit_instance_BShkNonTransformController() { BSTScatterTableBase_dtor_BShkNonTransformController(&instance_at_8_BGShkPhonemeController); }
-}   // namespace ns_atexit_BSTSingletonImplicit_instance_BShkNonTransformController
 
 // @f4 0x142bb61a0
 namespace ns_atexit_registerPhonemeController {

@@ -299,7 +299,6 @@ void EffectSettingCollection_DisableEffect(const char* name)
 }   // namespace ns_EffectSettingCollection_DisableEffect
 
 // @f4 0x1400727f0
-namespace ns_EffectSettingCollection_EnableEffect {
 class EffectSetting;
 extern EffectSetting* EffectSettingCollection_GetEffectSetting(const char* name);
 
@@ -309,7 +308,6 @@ void EffectSettingCollection_EnableEffect(const char* name)
     if (setting)
         *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(setting) + 0x70) &= ~0x1000000u;
 }
-}   // namespace ns_EffectSettingCollection_EnableEffect
 
 // @f4 0x140072810
 namespace ns_EffectSettingCollection_SortByName {
@@ -586,7 +584,6 @@ void EffectSettingCollection_CreateDefaultEffects(void)
 }   // namespace ns_EffectSettingCollection_CreateDefaultEffects
 
 // @f4 0x140072ce0
-namespace ns_EffectSettingCollection_GetUsageMonitorEffectSetting {
 class EffectSetting;
 extern EffectSetting* pUsageMonitorEffectSetting;
 
@@ -595,7 +592,6 @@ EffectSetting* GetSharedEffectSetting()
 {
     return pUsageMonitorEffectSetting;
 }
-}   // namespace ns_EffectSettingCollection_GetUsageMonitorEffectSetting
 
 // @f4 0x140072cf0
 namespace ns_EffectSettingCollection_ctor {
@@ -607,7 +603,6 @@ void* ClearValuePairStorage(void* storage)
 }   // namespace ns_EffectSettingCollection_ctor
 
 // @f4 0x140072d10
-namespace ns_EffectSettingCollection_dtor {
 struct EffectCollection;
 extern void EffectSettingCollection_ClearData(EffectCollection* collection);
 extern void BSSimpleList_EffectSetting_dtor(EffectCollection* collection);
@@ -618,7 +613,6 @@ void CleanupEffectCollection(EffectCollection* collection)
     EffectSettingCollection_ClearData(collection);
     BSSimpleList_EffectSetting_dtor(collection);
 }
-}   // namespace ns_EffectSettingCollection_dtor
 
 // @f4 0x140072eb0
 namespace ns_EffectSettingCollection_lambda_902cedc1_operator_call {
@@ -637,7 +631,6 @@ bool EffectSettingCollection_lambda_902cedc1_operator_call(const uint32_t& key, 
 }   // namespace ns_EffectSettingCollection_lambda_902cedc1_operator_call
 
 // @f4 0x140072f30
-namespace ns_EffectSettingCollection_lambda_9d2ea231_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
@@ -650,7 +643,6 @@ bool EffectSettingCollection_lambda_9d2ea231_operator_call(const uint32_t& key, 
     }
     return false;
 }
-}   // namespace ns_EffectSettingCollection_lambda_9d2ea231_operator_call
 
 // @f4 0x140072fc0
 namespace ns_EffectSettingCollection_lambda_88dd039d_operator_call {
@@ -665,7 +657,6 @@ bool EffectSettingCollection_lambda_88dd039d_operator_call(void*, void* entry)
 }   // namespace ns_EffectSettingCollection_lambda_88dd039d_operator_call
 
 // @f4 0x140072fe0
-namespace ns_EffectSettingCollection_lambda_88dd039d_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -675,7 +666,6 @@ bool EffectSettingCollection_lambda_88dd039d_helper_func_cdecl(void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_EffectSettingCollection_lambda_88dd039d_helper_func_cdecl
 
 // @f4 0x140073010
 namespace ns_EffectSettingCollection_lambda_949e8da3_operator_call {
@@ -698,7 +688,6 @@ bool EffectSettingCollection_lambda_949e8da3_operator_call(void* context, Manage
 }   // namespace ns_EffectSettingCollection_lambda_949e8da3_operator_call
 
 // @f4 0x140073060
-namespace ns_EffectSettingCollection_lambda_949e8da3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -715,7 +704,6 @@ bool EffectSettingCollection_lambda_949e8da3_helper_func_cdecl(ManagedObject* co
     }
     return true;
 }
-}   // namespace ns_EffectSettingCollection_lambda_949e8da3_helper_func_cdecl
 
 // @f4 0x140073100
 namespace ns_BSSimpleList_EffectSetting_Insert {
@@ -862,7 +850,6 @@ int init_EffectSettingCollection_Instance()
 }   // namespace ns_init_EffectSettingCollection_Instance
 
 // @f4 0x1429a4160
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSettingCollection {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSettingCollection();
 int atexit_atonexit(void (*fn)());
 
@@ -871,7 +858,6 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSettingC
 {
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSettingCollection);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSettingCollection
 
 // @f4 0x1429a4170
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSettingCollection {
@@ -886,7 +872,6 @@ int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSettingCollection
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSettingCollection
 
 // @f4 0x142b530d0
-namespace ns_atexit_EffectSettingCollection_Instance {
 struct GlobalObject;
 extern GlobalObject EffectSettingCollection_Instance_address;
 void EffectSettingCollection_ClearData(GlobalObject* object);
@@ -899,7 +884,6 @@ int atexit_EffectSettingCollection_Instance()
     EffectSettingCollection_ClearData(&EffectSettingCollection_Instance_address);
     return BSSimpleList_EffectSetting_dtor(EffectSettingCollection_Instance);
 }
-}   // namespace ns_atexit_EffectSettingCollection_Instance
 
 // @f4 0x142b530f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSettingCollection {
@@ -911,10 +895,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetti
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSettingCollection
 
 // @f4 0x142b53100
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSettingCollection {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSettingCollection()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSettingCollection

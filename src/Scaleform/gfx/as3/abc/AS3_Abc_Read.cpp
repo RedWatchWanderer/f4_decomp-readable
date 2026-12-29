@@ -2619,7 +2619,6 @@ GFx::AS3::Abc::MetadataInfo::Item& MetadataItemArray::PushDefault()
 }   // namespace ns_Scaleform_ArrayBase_PushDefault_Abc
 
 // @f4 0x1421b1ce0
-namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read16 {
 uint16_t Scaleform_GFx_AS3_Abc_Read16_unsigned_char(void* self);
 
 bool Scaleform_GFx_AS3_Abc_Reader_Read16(void* self, uint16_t* out)
@@ -2628,7 +2627,6 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read16(void* self, uint16_t* out)
     *out = result;
     return true;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read16
 
 // @f4 0x1421b1f80
 namespace ns_Scaleform_GFx_AS3_Abc_Read_ValueDetail {
@@ -2668,7 +2666,6 @@ bool Scaleform_GFx_AS3_Abc_Read_ValueDetail(Object2* apArg1, Object* apArg2)
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Read_ValueDetail
 
 // @f4 0x1421b1fc0
-namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_long {
 struct State;
 uint32_t Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(State*);
 
@@ -2677,10 +2674,8 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read_long(void* self, uint32_t* result)
     *result = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((State*)((char*)self + 8));
     return true;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_long
 
 // @f4 0x1421b1fe0
-namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_ulong {
 struct State;
 uint32_t Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(State*);
 
@@ -2689,7 +2684,6 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read_ulong(void* self, uint32_t* result)
     *result = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((State*)((char*)self + 8));
     return true;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_ulong
 
 // @f4 0x1421b2000
 namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_Code {
@@ -3314,7 +3308,6 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read_StaticInfo(void *self, void *key, LocalRe
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_StaticInfo
 
 // @f4 0x1421b3970
-namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool_MetadataInfo {
 extern "C" int Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(__int64);
 extern "C" void Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr(__int64, __int64);
 extern "C" __int64 Scaleform_ArrayBase_PushDefault(__int64);
@@ -3427,7 +3420,6 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool_MetadataInfo(__int64 self, __in
     }
     return v1060;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool_MetadataInfo
 
 // @f4 0x1421b3c30
 namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_Multiname {

@@ -10,7 +10,6 @@
 #include "BSTArray_inst.h"
 
 // @f4 0x14292d8c0
-namespace ns_BSDiscBootSystemUtility_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -21,7 +20,6 @@ void BSDiscBootSystemUtility_dtor(void* self)
 {
     *(void**)self = BSDiscBootSystemUtility_vftable;
 }
-}   // namespace ns_BSDiscBootSystemUtility_dtor
 
 // @f4 0x14292d8e0
 namespace ns_BSDiscBootSystemUtility_Initialize {
@@ -62,13 +60,11 @@ void BSDiscBootSystemUtility::Initialize(const char* apcDefaultTitleID,
 }   // namespace ns_BSDiscBootSystemUtility_Initialize
 
 // @f4 0x14292d970
-namespace ns_BSDiscBootSystemUtility_Destroy {
 class BSDiscBootSystemUtility;
 
 void BSDiscBootSystemUtility_Destroy(BSDiscBootSystemUtility*)
 {
 }
-}   // namespace ns_BSDiscBootSystemUtility_Destroy
 
 // @f4 0x14292d980
 namespace ns_BSDiscBootSystemUtility_ctor {

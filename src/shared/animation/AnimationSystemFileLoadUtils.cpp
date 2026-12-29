@@ -645,13 +645,11 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AnimationSystemFileLoadUtils()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationSystemFileLoadUtils
 
 // @f4 0x142bc23e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemFileLoadUtils {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemFileLoadUtils()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemFileLoadUtils
 
 // @f4 0x142bc23f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemFileLoadUtils {

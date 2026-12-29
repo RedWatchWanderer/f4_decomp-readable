@@ -941,11 +941,9 @@ SettingT<INISettingCollection> bCalculateArmorMeshAndTextureFileCounts("bCalcula
 }   // namespace ns_atexit_bCalculateArmorMeshAndTextureFileCounts
 
 // @f4 0x142b64a10
-namespace ns_atexit_bUseLooseScalingFiles {
 // src: PC_PDB_2019 0x1429c4fb0: bUseLooseScalingFiles. One definition, two functions: its dynamic initializer 0x1429c4fb0 and its atexit
 // destructor 0x142b64a10.
 SettingT<INISettingCollection> bUseLooseScalingFiles("bUseLooseScalingFiles:General", false);
-}   // namespace ns_atexit_bUseLooseScalingFiles
 
 // @f4 0x142b64a50
 namespace ns_atexit_sArmorAddOnFactory {

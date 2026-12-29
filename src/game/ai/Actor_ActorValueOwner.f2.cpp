@@ -822,7 +822,6 @@ void Actor_ParalysisModifiedCallback(Actor* actor, const ActorValueInfo&, float 
 }   // namespace ns_Actor_ParalysisModifiedCallback
 
 // @f4 0x140df81e0
-namespace ns_Actor_InvisibilityModifiedCallback {
 class ActorValueInfo;
 
 
@@ -837,7 +836,6 @@ void Actor_InvisibilityModifiedCallback(Actor* actor, const ActorValueInfo&, flo
             actor->ucFlags &= ~2;
     }
 }
-}   // namespace ns_Actor_InvisibilityModifiedCallback
 
 // @f4 0x140df8260
 namespace ns_Actor_DamageResistanceModifiedCallback {
@@ -861,7 +859,6 @@ void Actor_DamageResistanceModifiedCallback(void* a, void* b, void* c, float d)
 }   // namespace ns_Actor_DamageResistanceModifiedCallback
 
 // @f4 0x140df8360
-namespace ns_Actor_BlockFlyingModifiedCallback {
 class ActorValueInfo;
 
 
@@ -873,7 +870,6 @@ void Actor_BlockFlyingModifiedCallback(Actor* actor, const ActorValueInfo&, floa
     else if (oldValue > 0.0f && oldValue + change <= 0.0f)
         actor->bFlightBlocked = false;
 }
-}   // namespace ns_Actor_BlockFlyingModifiedCallback
 
 // @f4 0x140df90e0
 namespace ns_Actor_GetDamagedActorValueRegenDelay {

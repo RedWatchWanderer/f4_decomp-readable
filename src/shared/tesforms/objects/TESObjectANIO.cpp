@@ -56,7 +56,6 @@ void* TESObjectANIO_ctor(Object* apArg1)
 }   // namespace ns_TESObjectANIO_ctor
 
 // @f4 0x14032d570
-namespace ns_TESObjectANIO_dtor {
 uint64_t TESForm_ClearData();
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t BGSModelMaterialSwap_dtor(uint64_t);
@@ -75,7 +74,6 @@ uint64_t TESObjectANIO_dtor(uint64_t self)
     BGSModelMaterialSwap_dtor(self + 0x20);
     return TESForm_dtor(self);
 }
-}   // namespace ns_TESObjectANIO_dtor
 
 // @f4 0x14032d900
 namespace ns_TESObjectANIO_InitItemImpl {
@@ -306,7 +304,6 @@ TESObjectANIO* TESObjectANIO_scalar_deleting_dtor(TESObjectANIO* object, uint32_
 }   // namespace ns_TESObjectANIO_scalar_deleting_dtor
 
 // @f4 0x14032dc20
-namespace ns_ConcreteFormFactory_TESObjectANIO_86_Create {
 class MemoryManager;
 class TESObjectANIO;
 enum class ENUM_FORM_ID : int;
@@ -342,7 +339,6 @@ TESObjectANIO* ConcreteFormFactory<TESObjectANIO, static_cast<ENUM_FORM_ID>(86)>
     }
     return nullptr;
 }
-}   // namespace ns_ConcreteFormFactory_TESObjectANIO_86_Create
 
 // @f4 0x14032dc70
 namespace ns_TESObjectANIO_GetFormEditorID {
@@ -391,7 +387,6 @@ void TESObjectANIO_GetFormEditorIDLength(Object* apArg1)
 }   // namespace ns_TESObjectANIO_GetFormEditorIDLength
 
 // @f4 0x14032dcc0
-namespace ns_ConcreteFormFactory_TESObjectANIO_86_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -400,7 +395,6 @@ ENUM_FORM_ID GetTESObjectANIOFactoryFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x56);
 }
-}   // namespace ns_ConcreteFormFactory_TESObjectANIO_86_GetFormID
 
 // @f4 0x14032dcd0
 namespace ns_ConcreteFormFactory_TESObjectANIO_86_GetFormName {
@@ -415,7 +409,6 @@ void* ConcreteFormFactory_TESObjectANIO_86_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_TESObjectANIO_86_GetFormName
 
 // @f4 0x14032dce0
-namespace ns_ConcreteObjectFormFactory_TESObjectANIO_86_28_4_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -424,7 +417,6 @@ OBJECT_CATEGORY_TYPE GetTESObjectANIOFactoryObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
 }
-}   // namespace ns_ConcreteObjectFormFactory_TESObjectANIO_86_28_4_GetObjectCategory
 
 // @f4 0x14032dcf0
 namespace ns_ConcreteObjectFormFactory_TESObjectANIO_86_28_4_GetObjectName {
@@ -439,7 +431,6 @@ void* ConcreteObjectFormFactory_TESObjectANIO_86_28_4_GetObjectName(UnkObject* s
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectANIO_86_28_4_GetObjectName
 
 // @f4 0x14032dd00
-namespace ns_ConcreteObjectFormFactory_TESObjectANIO_86_28_4_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -448,7 +439,6 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_TESObjectANIO_86_28_4_GetObject
 {
     return static_cast<OBJECT_TYPE>(28);
 }
-}   // namespace ns_ConcreteObjectFormFactory_TESObjectANIO_86_28_4_GetObjectType
 
 // @f4 0x1429c4e50
 namespace ns_init_sAnimObjectFactory {

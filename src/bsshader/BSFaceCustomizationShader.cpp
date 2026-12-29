@@ -438,13 +438,10 @@ void BSFaceCustomizationShader::RestoreGeometry(BSRenderPass* currentPass)
 }   // namespace ns_BSFaceCustomizationShader_RestoreGeometry
 
 // @f4 0x142884400
-namespace ns_BSFaceCustomizationShader_GetShaderDeclFromID {
 // Returns zero.
 int BSFaceCustomizationShader_GetShaderDeclFromID() { return 0; }
-}   // namespace ns_BSFaceCustomizationShader_GetShaderDeclFromID
 
 // @f4 0x142884410
-namespace ns_BSFaceCustomizationShader_GetTechniqueName {
 void BSsprintf_char_uint64(void* buffer, uint32_t size, const char* text);
 
 // Writes "BSFaceCustomization" into the buffer.
@@ -452,17 +449,14 @@ void BSFaceCustomizationShader_GetTechniqueName(void* unused1, void* unused2, vo
 {
     BSsprintf_char_uint64(buffer, size, "BSFaceCustomization");
 }
-}   // namespace ns_BSFaceCustomizationShader_GetTechniqueName
 
 // @f4 0x142884430
-namespace ns_BSFaceCustomizationShader_GetTechniqueCount {
 // mov eax, 1. // src: reasoned name
 
 int BSFaceCustomizationShader_GetTechniqueCount(void)
 {
     return 1;
 }
-}   // namespace ns_BSFaceCustomizationShader_GetTechniqueCount
 
 // @f4 0x142884440
 namespace ns_BSFaceCustomizationShader_scalar_deleting_dtor {

@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141df2c10
-namespace ns_finishLoadedObjectBSTweenerModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSTweenerModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -12,7 +11,6 @@ void finishLoadedObjectBSTweenerModifier(void* apThis)
 	if (apThis)
 		BSTweenerModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSTweenerModifier
 
 // @f4 0x141df2c30
 namespace ns_cleanupLoadedObjectBSTweenerModifier {
@@ -59,7 +57,6 @@ void* getVtableBSTweenerModifier()
 }   // namespace ns_getVtableBSTweenerModifier
 
 // @f4 0x142b08f30
-namespace ns_init_BSTweenerModifierClass {
 extern unsigned char BSTweenerModifierClass_Members[];
 extern const char BSTweenerModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -71,10 +68,8 @@ void init_BSTweenerModifierClass()
 {
     hkClass_ctor(BSTweenerModifierClass, "BSTweenerModifier", hkbModifierClass, 208, 0, 0, 0, 0, BSTweenerModifierClass_Members, 9, BSTweenerModifier_Default, 0, 0, 1);
 }
-}   // namespace ns_init_BSTweenerModifierClass
 
 // @f4 0x142b08fa0
-namespace ns_init_BSTweenerModifierTypeInfo {
 extern const void* BSTweenerModifierTypeInfo;
 extern const void* BSTweenerModifierTypeInfo_m_scopedName;
 extern void (*BSTweenerModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -97,4 +92,3 @@ void init_BSTweenerModifierTypeInfo()
 	BSTweenerModifierTypeInfo_m_vtable = pResult;
 	BSTweenerModifierTypeInfo_m_size = 0xd0;
 }
-}   // namespace ns_init_BSTweenerModifierTypeInfo

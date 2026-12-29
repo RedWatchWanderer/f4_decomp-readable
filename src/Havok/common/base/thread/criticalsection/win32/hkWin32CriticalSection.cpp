@@ -6,7 +6,6 @@
 #include <intrin.h>
 
 // @f4 0x14174e170
-namespace ns_hkCriticalSection_ctor {
 int hkHardwareInfo_calcNumHardwareThreads();
 
 CRITICAL_SECTION* hkCriticalSection_ctor(CRITICAL_SECTION* section, DWORD spinCount)
@@ -17,4 +16,3 @@ CRITICAL_SECTION* hkCriticalSection_ctor(CRITICAL_SECTION* section, DWORD spinCo
     InitializeCriticalSectionAndSpinCount(section, count);
     return section;
 }
-}   // namespace ns_hkCriticalSection_ctor

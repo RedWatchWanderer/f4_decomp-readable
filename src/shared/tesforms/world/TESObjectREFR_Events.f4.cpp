@@ -1266,7 +1266,6 @@ void TESObjectREFR_Events_SendReset(const ObjectRef* reference)
 }   // namespace ns_TESObjectREFR_Events_SendReset
 
 // @f4 0x1404380e0
-namespace ns_TESObjectREFR_Events_SendSwitchRaceCompleteEvent {
 
 
 
@@ -1279,7 +1278,6 @@ void TESObjectREFR_Events_SendSwitchRaceCompleteEvent(const NiPointer<TESObjectR
     NiPointer<TESObjectREFR> copy(ref);
     BSTEventSource_TESSwitchRaceCompleteEvent_Notify(QSource_TESSwitchRaceCompleteEvent(), copy);
 }
-}   // namespace ns_TESObjectREFR_Events_SendSwitchRaceCompleteEvent
 
 // @f4 0x140438460
 namespace ns_TESObjectREFR_Events_SendActorForOnPCDialogueTarget {

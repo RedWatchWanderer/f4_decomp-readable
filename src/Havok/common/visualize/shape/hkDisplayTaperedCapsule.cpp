@@ -113,14 +113,11 @@ void hkDisplayTaperedCapsule::buildGeometry()
 }   // namespace ns_hkDisplayTaperedCapsule_buildGeometry
 
 // @f4 0x141aac060
-namespace ns_hkDisplayTaperedCapsule_getWireframeGeometry {
 // Empty stub: returns immediately without touching any state.
 void hkDisplayTaperedCapsule_getWireframeGeometry() {
 }
-}   // namespace ns_hkDisplayTaperedCapsule_getWireframeGeometry
 
 // @f4 0x141aac070
-namespace ns_hkDisplayTaperedCapsule_dtor {
 void hkDisplayGeometry_dtor();
 
 void hkDisplayTaperedCapsule_dtor(void)
@@ -128,10 +125,8 @@ void hkDisplayTaperedCapsule_dtor(void)
     hkDisplayGeometry_dtor();
     return;
 }
-}   // namespace ns_hkDisplayTaperedCapsule_dtor
 
 // @f4 0x141aac080
-namespace ns_hkDisplayTaperedCapsule_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -145,7 +140,6 @@ void hkDisplayTaperedCapsule_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkDisplayTaperedCapsule_operator_delete
 
 // @f4 0x141aac0d0
 namespace ns_hkDisplayTaperedCapsule_scalar_deleting_dtor {

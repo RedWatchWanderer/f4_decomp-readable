@@ -2233,12 +2233,10 @@ void BSGraphics_Renderer_AlphaBlendStateSetWriteMode(void* self, int aeMode)
 }   // namespace ns_BSGraphics_Renderer_AlphaBlendStateSetWriteMode
 
 // @f4 0x1401e0370
-namespace ns_TESCameraState_Begin {
 // Does nothing (an empty override or callback).
 void TESCameraState_Begin()
 {
 }
-}   // namespace ns_TESCameraState_Begin
 
 // @f4 0x1401e0380
 namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Clear {
@@ -3071,12 +3069,10 @@ void BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(Nod
 }   // namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_RemoveHeadPage
 
 // @f4 0x1401e0e00
-namespace ns_TESCameraState_Revert {
 // Does nothing (an empty override or callback).
 void TESCameraState_Revert()
 {
 }
-}   // namespace ns_TESCameraState_Revert
 
 // @f4 0x1401e0e10
 namespace ns_TESCameraState_SaveGame {
@@ -3621,7 +3617,6 @@ bool BSInputEventUser::ShouldHandleEvent()
 }   // namespace ns_BSInputEventUser_ShouldHandleEvent
 
 // @f4 0x1401e1040
-namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_Swap {
 // name: solver name, address-suffixed
 
 // src: reasoned name (swaps two elements of a pointer array held by a container)
@@ -3635,7 +3630,6 @@ void SwapArrayElements(void* container, uint32_t indexA, uint32_t indexB)
     *slotA = b;
     *slotB = a;
 }
-}   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_Swap
 
 // @f4 0x1401e1060
 namespace ns_BSTArrayInternal_SwapItems_TESObjectCELL_8_Swap {
@@ -3749,7 +3743,6 @@ void init_fLocalCameraFarPlane()
 }   // namespace ns_init_fLocalCameraFarPlane
 
 // @f4 0x1429b2ce0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_LocalMap {
 extern float DEG_15_LocalMap;
 extern float fMaxAngleToConsiderForwardC_LocalMap;
 
@@ -3757,7 +3750,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_LocalMap()
 {
     fMaxAngleToConsiderForwardC_LocalMap = DEG_15_LocalMap;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_LocalMap
 
 // @f4 0x1429b2d00
 namespace ns_init_Movement_Constants_fSmallAngleS_LocalMap {

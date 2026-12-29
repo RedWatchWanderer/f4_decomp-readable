@@ -1736,7 +1736,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_WorldCamer
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_WorldCameraMode
 
 // @f4 0x142a6fc00
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_WorldCameraMode {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_WorldCameraMode();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1745,7 +1744,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_WorldCameraM
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_WorldCameraMode);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_WorldCameraMode
 
 // @f4 0x142a6fc10
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_WorldCameraMode {
@@ -1828,7 +1826,6 @@ void init_DEG_15_WorldCameraMode()
 }   // namespace ns_init_DEG_15_WorldCameraMode
 
 // @f4 0x142a6fc90
-namespace ns_init_DEG_1_WorldCameraMode {
 extern float DEG_TO_RAD_WorldCameraMode;
 extern float DEG_1_WorldCameraMode;
 
@@ -1836,7 +1833,6 @@ void init_DEG_1_WorldCameraMode()
 {
     DEG_1_WorldCameraMode = DEG_TO_RAD_WorldCameraMode;
 }
-}   // namespace ns_init_DEG_1_WorldCameraMode
 
 // @f4 0x142a6fcb0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_WorldCameraMode {
@@ -1946,13 +1942,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorldCameraMode
 
 // @f4 0x142bc4310
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WorldCameraMode {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WorldCameraMode()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WorldCameraMode
 
 // @f4 0x142bc4320
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_WorldCameraMode {

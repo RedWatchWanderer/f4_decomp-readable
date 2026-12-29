@@ -1286,14 +1286,12 @@ void InitializeUnmappedFixedString()
 }   // namespace ns_init_IDEvent_UnmappedEventSC
 
 // @f4 0x142bfd9f0
-namespace ns_atexit_IDEvent_DisabledEventSC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char IDEvent_DisabledEventSC;
 void BSFixedString_dtor(void *object);
 
 void atexit_IDEvent_DisabledEventSC() { BSFixedString_dtor(&IDEvent_DisabledEventSC); }
-}   // namespace ns_atexit_IDEvent_DisabledEventSC
 
 // @f4 0x142bfda00
 namespace ns_atexit_IDEvent_UnmappedEventSC {

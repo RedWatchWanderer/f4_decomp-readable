@@ -4901,7 +4901,6 @@ BtoResourceDatabase* BtoResourceDatabase::BSResource_EntryDB_BGSBtoDB_DBTraits_s
 }   // namespace ns_BSResource_EntryDB_BGSBtoDB_DBTraits_scalar_deleting_dtor
 
 // @f4 0x1407ab8b0
-namespace ns_BGSDistantObjectBlock_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSDistantObjectBlock_dtor(void*, int);
@@ -4921,7 +4920,6 @@ void* BGSDistantObjectBlock_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BGSDistantObjectBlock_scalar_deleting_dtor
 
 // @f4 0x1407ab910
 namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BGSBtoDB {
@@ -6015,7 +6013,6 @@ void BSTSingletonSDM_InitSDM_BGSBtoDB()
 }   // namespace ns_BSTSingletonSDM_InitSDM_BGSBtoDB
 
 // @f4 0x1407acb90
-namespace ns_BSTSingletonSDMBase_InitSDM_BGSBtoDB {
 struct Singleton;
 struct SingletonSource;
 extern Singleton* BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
@@ -6028,7 +6025,6 @@ void BSTSingletonSDMBase_InitSDM_BGSBtoDB()
     if (!BSTSingletonSDMBase_pinstanceS_BGSBtoDB)
         BSTSingletonSDMBase_pinstanceS_BGSBtoDB = BSResource_EntryDB_BGSBtoDB_DBTraits_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BGSBtoDB);
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_BGSBtoDB
 
 // @f4 0x1407acbc0
 namespace ns_BSTIntrusiveRBTree_Insert_BGSDistantObjectBlock {
@@ -7842,7 +7838,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_BGSDistantOb
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_BGSDistantObjectBlock
 
 // @f4 0x142a670c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSDistantObjectBlock {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSDistantObjectBlock();
 void atexit_atonexit(void (*cleanup)());
 
@@ -7851,7 +7846,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSDistantObject
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSDistantObjectBlock);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSDistantObjectBlock
 
 // @f4 0x142a670d0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDistantObjectBlock {
@@ -7930,13 +7924,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSDista
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSDistantObjectBlock
 
 // @f4 0x142bbe840
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_BGSDistantObjectBlock {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_BGSDistantObjectBlock()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_BGSDistantObjectBlock
 
 // @f4 0x142bbe850
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSDistantObjectBlock {

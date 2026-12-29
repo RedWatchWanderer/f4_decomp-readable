@@ -7,7 +7,6 @@
 #include "shared/ObjectSlot.h"
 
 // @f4 0x14212a1a0
-namespace ns_Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_ctor(ObjectSlot* destination, ObjectSlot* source)
@@ -18,10 +17,8 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_ctor(ObjectSlot* destina
     destination->object = source->object;
     return destination;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_ctor
 
 // @f4 0x14212a2b0
-namespace ns_Scaleform_Ptr_Scaleform_File_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_File_ctor(ObjectSlot* slot, void* replacement)
@@ -31,10 +28,8 @@ ObjectSlot* Scaleform_Ptr_Scaleform_File_ctor(ObjectSlot* slot, void* replacemen
     slot->object = replacement;
     return slot;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_File_ctor
 
 // @f4 0x14212a2f0
-namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageFileHandlerRegistry_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ImageFileHandlerRegistry_ctor(ObjectSlot* slot, void* replacement)
@@ -44,10 +39,8 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ImageFileHandlerRegistry_ctor(ObjectSlot
     slot->object = replacement;
     return slot;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageFileHandlerRegistry_ctor
 
 // @f4 0x14212a350
-namespace ns_Scaleform_Ptr_Scaleform_GFx_LoadStates_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_LoadStates_ctor(ObjectSlot* slot, void* replacement)
@@ -57,10 +50,8 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_LoadStates_ctor(ObjectSlot* slot, void* 
     slot->object = replacement;
     return slot;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_LoadStates_ctor
 
 // @f4 0x14212a3b0
-namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_ctor_GFx_LoaderImpl {
 void Scaleform_GFx_Resource_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDataDef_ctor_GFx_LoaderImpl(ObjectSlot* slot, void* replacement)
@@ -70,7 +61,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDataDef_ctor_GFx_LoaderImpl(ObjectS
     slot->object = replacement;
     return slot;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_ctor_GFx_LoaderImpl
 
 // @f4 0x14212a490
 namespace ns_Scaleform_GFx_ExporterInfoImpl_ctor {
@@ -575,7 +565,6 @@ MovieImageLoadTask::MovieImageLoadTask(MovieDataDef* pdef, MovieDefImpl* pdefImp
 }   // namespace ns_Scaleform_GFx_MovieImageLoadTask_ctor
 
 // @f4 0x14212ad20
-namespace ns_Scaleform_GFx_SWFProcessInfo_ctor {
 extern void Scaleform_GFx_MovieHeaderData_ctor(uint64_t);
 extern void Scaleform_GFx_Stream_ctor_File(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -586,7 +575,6 @@ int64_t Scaleform_GFx_SWFProcessInfo_ctor(int64_t self,uint64_t pheap)
   *(uint16_t *)(self + 0x300) = 0;
   return self;
 }
-}   // namespace ns_Scaleform_GFx_SWFProcessInfo_ctor
 
 // @f4 0x14212ae30
 namespace ns_Scaleform_HashSetBase_dtor_LoaderImpl {
@@ -2769,13 +2757,11 @@ void* Obj::Scaleform_GFx_LoadStates_GetZlibSupport()
 }   // namespace ns_Scaleform_GFx_LoadStates_GetZlibSupport
 
 // @f4 0x14212e580
-namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_LoaderImpl_IsVerboseActionErrors {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_LogBase_Scaleform_GFx_LoaderImpl_IsVerboseActionErrors()
 {
     return true;
 }
-}   // namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_LoaderImpl_IsVerboseActionErrors
 
 // @f4 0x14212e590
 namespace ns_Scaleform_GFx_ParseControl_IsVerboseParse {
@@ -3006,18 +2992,14 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_Stream_LogParse
 
 // @f4 0x14212e7c0
-namespace ns_Scaleform_GFx_MovieImageLoadTask_OnAbandon {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_MovieImageLoadTask_OnAbandon() {
 }
-}   // namespace ns_Scaleform_GFx_MovieImageLoadTask_OnAbandon
 
 // @f4 0x14212e7d0
-namespace ns_Scaleform_GFx_Task_OnAbandon {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_Task_OnAbandon() {
 }
-}   // namespace ns_Scaleform_GFx_Task_OnAbandon
 
 // @f4 0x14212e7e0
 namespace ns_Scaleform_GFx_Translator_OnBidirectionalText {
@@ -3686,7 +3668,6 @@ void ArrayDataBase<unsigned long, AllocatorGH<unsigned long, 2>, ArrayDefaultPol
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ulong_AllocatorGH
 
 // @f4 0x14212f5a0
-namespace ns_Scaleform_SFiswspace {
 extern uint16_t Scaleform_UnicodeSpaceBits[];
 
 uint32_t Scaleform_SFiswspace(wchar_t character)
@@ -3701,7 +3682,6 @@ uint32_t Scaleform_SFiswspace(wchar_t character)
     uint32_t bits = Scaleform_UnicodeSpaceBits[kind + field];
     return (bits & (1u << index)) != 0;
 }
-}   // namespace ns_Scaleform_SFiswspace
 
 // @f4 0x14212f5f0
 namespace ns_Scaleform_GFx_LoadProcess_SetBindProcess {
@@ -3905,7 +3885,6 @@ void ImageResource::SetImageSource(Render::ImageSource* pimageSrc)
 }   // namespace ns_Scaleform_GFx_ImageResource_SetImageSource
 
 // @f4 0x14212f7d0
-namespace ns_Scaleform_GFx_Translator_TranslateInfo_SetResult_char {
 extern void Scaleform_UTF8Util_DecodeString(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_UTF8Util_GetLength(uint64_t, uint64_t);
 extern void Scaleform_WStringBuffer_Resize(uint64_t, uint64_t);
@@ -3928,10 +3907,8 @@ void Scaleform_GFx_Translator_TranslateInfo_SetResult_char(int64_t self,int64_t 
   }
   return;
 }
-}   // namespace ns_Scaleform_GFx_Translator_TranslateInfo_SetResult_char
 
 // @f4 0x14212f840
-namespace ns_Scaleform_GFx_Translator_TranslateInfo_SetResult_wchar_t {
 extern uint64_t Scaleform_SFwcslen(uint64_t);
 extern void Scaleform_SFwcsncpy(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void Scaleform_WStringBuffer_Resize(uint64_t, uint64_t);
@@ -3948,7 +3925,6 @@ void Scaleform_GFx_Translator_TranslateInfo_SetResult_wchar_t(int64_t self,int64
   }
   return;
 }
-}   // namespace ns_Scaleform_GFx_Translator_TranslateInfo_SetResult_wchar_t
 
 // @f4 0x142b15dc0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_LoaderImpl {

@@ -805,7 +805,6 @@ PathingRequestLOS* BSTDerivedCreator<PathingRequestLOS, BSPathingRequest>::Creat
 
 // @f4 0x140797710
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_PathingRequestLOS_BSPathingRequest_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
@@ -816,7 +815,6 @@ void BSTDerivedCreator_PathingRequestLOS_BSPathingRequest_Destroy(void*, BSPathi
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_PathingRequestLOS_BSPathingRequest_Destroy
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x140797730

@@ -2,11 +2,9 @@
 #include "f4_common.h"
 
 // @f4 0x141ac6250
-namespace ns_hkTrackerFlagsLayoutHandler_getReferences {
 // Empty stub: returns immediately without touching any state.
 void hkTrackerFlagsLayoutHandler_getReferences() {
 }
-}   // namespace ns_hkTrackerFlagsLayoutHandler_getReferences
 
 // @f4 0x141ac6260
 namespace ns_hkTrackerFlagsLayoutHandler_getSize {

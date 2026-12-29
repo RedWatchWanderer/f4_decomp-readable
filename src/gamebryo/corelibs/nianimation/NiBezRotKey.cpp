@@ -4,7 +4,6 @@
 #include "shared/NiAnimationKey.h"
 
 // @f4 0x141c4c5f0
-namespace ns_NiBezRotKey_RegisterLoader {
 extern uint8_t bRegistered_NiBezRotKey;
 extern unsigned char NiBezRotKey_CreateFromStream[];
 extern uint64_t NiAnimationKey_ms_loaders_14;
@@ -51,14 +50,11 @@ uint32_t NiBezRotKey_RegisterLoader()
     NiAnimationKey_ms_inserts_14 = reinterpret_cast<uintptr_t>(NiBezRotKey_Insert_address);
     return static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1);
 }
-}   // namespace ns_NiBezRotKey_RegisterLoader
 
 // @f4 0x141c4c6b0
-namespace ns_NiBezRotKey_RegisterSupportedFunctions {
 void NiBezRotKey_Interpolate(); void NiBezRotKey_Equal(); void NiBezRotKey_FillDerivedVals(); void NiBezRotKey_Insert();
 extern void* NiAnimationKey_ms_interps[6][6]; extern void* NiAnimationKey_ms_curves[6][6]; extern void* NiAnimationKey_ms_equals[6][6]; extern void* NiAnimationKey_ms_interpd1s[6][6]; extern void* NiAnimationKey_ms_fillderived[6][6]; extern void* NiAnimationKey_ms_interpd2s[6][6]; extern void* NiAnimationKey_ms_inserts[6][6];
 void RegisterHandlerTable(int i, int j) { NiAnimationKey_ms_interps[i][j] = (void*)&NiBezRotKey_Interpolate; NiAnimationKey_ms_curves[i][j] = 0; NiAnimationKey_ms_equals[i][j] = (void*)&NiBezRotKey_Equal; NiAnimationKey_ms_interpd1s[i][j] = 0; NiAnimationKey_ms_fillderived[i][j] = (void*)&NiBezRotKey_FillDerivedVals; NiAnimationKey_ms_interpd2s[i][j] = 0; NiAnimationKey_ms_inserts[i][j] = (void*)&NiBezRotKey_Insert; }
-}   // namespace ns_NiBezRotKey_RegisterSupportedFunctions
 
 // @f4 0x141c4c840
 namespace ns_NiBezRotKey_SaveToStream {
@@ -98,7 +94,6 @@ void NiBezRotKey_Copy(LocalS* self, LocalS* src)
 }   // namespace ns_NiBezRotKey_Copy
 
 // @f4 0x141c4c9b0
-namespace ns_NiBezRotKey_DeleteArray {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -116,7 +111,6 @@ void NiBezRotKey_DeleteArray(void* apArg1)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
     }
 }
-}   // namespace ns_NiBezRotKey_DeleteArray
 
 // @f4 0x141c4cc50
 namespace ns_NiBezRotKey_Interpolate {
@@ -257,7 +251,6 @@ Object* Object::NiBezRotKeyautoloader_ctor()
 }   // namespace ns_NiBezRotKeyautoloader_ctor
 
 // @f4 0x141c4cea0
-namespace ns_NiBezRotKey_vector_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -287,10 +280,8 @@ void* NiBezRotKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiBezRotKey_vector_deleting_dtor
 
 // @f4 0x142af1fb0
-namespace ns_init_theNiBezRotKeyautoloader {
 extern uint32_t NiBezRotKeyautoloaderresult;
 uint32_t NiBezRotKey_RegisterLoader();
 
@@ -298,4 +289,3 @@ void init_theNiBezRotKeyautoloader()
 {
     NiBezRotKeyautoloaderresult = NiBezRotKey_RegisterLoader();
 }
-}   // namespace ns_init_theNiBezRotKeyautoloader

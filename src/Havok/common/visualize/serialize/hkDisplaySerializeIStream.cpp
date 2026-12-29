@@ -208,7 +208,6 @@ void hkDisplaySerializeIStream::readVectorArray(hkArray<hkVector4f, hkContainerH
 }   // namespace ns_hkDisplaySerializeIStream_readVectorArray
 
 // @f4 0x141a959f0
-namespace ns_hkDisplaySerializeIStream_readHash {
 void hkIArchive_readArrayGeneric(void* self, void** out, int count, int flags);
 
 void hkDisplaySerializeIStream_readHash(void* self, void* dest)
@@ -217,7 +216,6 @@ void hkDisplaySerializeIStream_readHash(void* self, void* dest)
     hkIArchive_readArrayGeneric(self, &result, 8, 1);
     *(void**)dest = result;
 }
-}   // namespace ns_hkDisplaySerializeIStream_readHash
 
 // @f4 0x141a95a30
 namespace ns_hkDisplaySerializeIStream_readAabb {
@@ -517,7 +515,6 @@ void hkDisplayTaperedCapsule_operator_new(unsigned long long value)
 }   // namespace ns_hkDisplayTaperedCapsule_operator_new
 
 // @f4 0x141a95c40
-namespace ns_hkDisplaySerializeIStream_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -531,7 +528,6 @@ void hkDisplaySerializeIStream_operator_delete(GameObject* object, uint64_t inde
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkDisplaySerializeIStream_operator_delete
 
 // @f4 0x141a95c90
 namespace ns_hkDisplaySerializeIStream_scalar_deleting_dtor {
@@ -600,7 +596,6 @@ void* hkDisplaySerializeIStream_scalar_deleting_dtor(hkDisplaySerializeIStream* 
 }   // namespace ns_hkDisplaySerializeIStream_scalar_deleting_dtor
 
 // @f4 0x141a95cf0
-namespace ns_hkIArchive_read8 {
 void hkIArchive_readArrayGeneric(void*, void*, int, int);
 
 int hkIArchive_read8(void* apArg1)
@@ -609,4 +604,3 @@ int hkIArchive_read8(void* apArg1)
     hkIArchive_readArrayGeneric(apArg1, &tmp, 1, 1);
     return tmp;
 }
-}   // namespace ns_hkIArchive_read8

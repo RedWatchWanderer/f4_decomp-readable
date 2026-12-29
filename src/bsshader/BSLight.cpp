@@ -457,7 +457,6 @@ bool BSLight_lambda_3aef1a35_operator_call(unsigned int* apValue, void** appObje
 }   // namespace ns_BSLight_lambda_3aef1a35_operator_call
 
 // @f4 0x14285e980
-namespace ns_BSLight_lambda_df1b9a7f_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -467,7 +466,6 @@ bool BSLight_lambda_df1b9a7f_operator_call(void*, void** handle)
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_BSLight_lambda_df1b9a7f_operator_call
 
 // @f4 0x14285e9a0
 namespace ns_BSLight_lambda_df1b9a7f_helper_func_cdecl {
@@ -548,7 +546,6 @@ uint32_t Find_BSMultiBoundNode_BSTArrayHeapAllocator_BSMultiBoundRoom(BSTEventSi
 }   // namespace ns_Find_BSMultiBoundNode_BSTArrayHeapAllocator_BSMultiBoundRoom
 
 // @f4 0x14285eb00
-namespace ns_BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -561,7 +558,6 @@ void* BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_ctor
 
 // @f4 0x14285eb20
 namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_ctor {
@@ -776,7 +772,6 @@ void* CurrentEntryOwner::FadeNodeListT_NiPointer_BSFadeNode_dtor()
 }   // namespace ns_FadeNodeListT_NiPointer_BSFadeNode_dtor
 
 // @f4 0x14285ed10
-namespace ns_BSLight_operator_delete {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -792,7 +787,6 @@ void BSLight_operator_delete(void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
 }
-}   // namespace ns_BSLight_operator_delete
 
 // @f4 0x14285edd0
 namespace ns_BSLight_scalar_deleting_dtor {
@@ -1071,7 +1065,6 @@ void EntryListOwner::NiTPointerListBase_DeleteItem_BSFadeNode(ListEntry* a_entry
 }   // namespace ns_NiTPointerListBase_DeleteItem_BSFadeNode
 
 // @f4 0x14285f0e0
-namespace ns_FadeNodeListT_NiPointer_BSFadeNode_DetachFence {
 void FadeNodeListT_NiPointer_BSFadeNode_DetachFence(uint64_t self, uint64_t arIter)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arIter);
@@ -1112,7 +1105,6 @@ void FadeNodeListT_NiPointer_BSFadeNode_DetachFence(uint64_t self, uint64_t arIt
     }
     *reinterpret_cast<uint32_t*>(self + 0x10) = (*reinterpret_cast<const uint32_t*>(self + 0x10) - 1);
 }
-}   // namespace ns_FadeNodeListT_NiPointer_BSFadeNode_DetachFence
 
 // @f4 0x14285f160
 namespace ns_NiTPointerListBase_FindPos {
@@ -1235,7 +1227,6 @@ ListPayload* NiTPointerListBase_GetNext(void* unused, ListEntry** cursor)
 }   // namespace ns_NiTPointerListBase_GetNext
 
 // @f4 0x14285f1e0
-namespace ns_BSLight_GetProjection {
 __m128 BSLight_GetProjection(uint64_t self, uint64_t arg2, uint64_t aProjection)
 {
     const __m128 value1 = _mm_load_ps(reinterpret_cast<const float*>(self + 0x20));
@@ -1248,7 +1239,6 @@ __m128 BSLight_GetProjection(uint64_t self, uint64_t arg2, uint64_t aProjection)
     _mm_store_ps(reinterpret_cast<float*>(aProjection + 0x30), value4);
     return value1;
 }
-}   // namespace ns_BSLight_GetProjection
 
 // @f4 0x14285f210
 namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_MoveItems {
@@ -1336,12 +1326,10 @@ uintptr_t BSDFLightShader_QBoxShape(const void* record)
 }   // namespace ns_BSDFLightShader_QBoxShape
 
 // @f4 0x14285f2c0
-namespace ns_BSLight_QFalloffPower {
 float BSLight_QFalloffPower(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xa0);
 }
-}   // namespace ns_BSLight_QFalloffPower
 
 // @f4 0x14285f2d0
 namespace ns_BSShaderManager_QGarbageCollectorCallbackSet {
@@ -1364,7 +1352,6 @@ void* BSDFLightShader_QHemisphereShape(Obj* self) { return self->m_value; }
 }   // namespace ns_BSDFLightShader_QHemisphereShape
 
 // @f4 0x14285f2f0
-namespace ns_BSLight_QShapeCenter {
 // src: REASONED copies the observed fields in order.
 uint32_t* CopyDwordA0To0AndA4To4AndA8To8(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[40];
@@ -1372,7 +1359,6 @@ uint32_t* CopyDwordA0To0AndA4To4AndA8To8(const uint32_t* src, uint32_t* dest) {
     dest[2] = src[42];
     return dest;
 }
-}   // namespace ns_BSLight_QShapeCenter
 
 // @f4 0x14285f310
 namespace ns_BSLight_QShapeRotation {
@@ -1409,7 +1395,6 @@ uint32_t* CopyDwordACTo0AndB0To4AndB4To8(const uint32_t* src, uint32_t* dest) {
 }   // namespace ns_BSLight_QShapeScale
 
 // @f4 0x14285f340
-namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_Remove {
 void BSTArray_BSLight_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1427,7 +1412,6 @@ void BSTArray_BSLight_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_Remove
 
 // @f4 0x14285f5a0
 namespace ns_NiTPointerListBase_RemoveAll_BSFadeNode {
@@ -1542,7 +1526,6 @@ void BSTArray_BSPortal_BSTArrayHeapAllocator_RemoveFast(PointerArray* array, uin
 }   // namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x14285f860
-namespace ns_NiTPointerListBase_RemovePos_NiPointer {
 // src: PC_PDB_2019 0x14285f860 (declaration types; members are read and written at byte offsets)
 
 void BSPointerAllocator_Deallocate(uint8_t*, uint8_t*);
@@ -1627,7 +1610,6 @@ uint8_t* NiTPointerListBase_RemovePos_NiPointer(uint8_t* self, uint8_t* a1, uint
         }
     }
 }
-}   // namespace ns_NiTPointerListBase_RemovePos_NiPointer
 
 // @f4 0x142c09da0
 namespace ns_atexit_BSLight_spFadeNodeListFenceObject {

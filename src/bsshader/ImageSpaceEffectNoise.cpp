@@ -597,7 +597,6 @@ float ImageSpaceEffectNoise::ImprovedNoise3(float x, float y, float z,
 }   // namespace ns_ImageSpaceEffectNoise_ImprovedNoise3
 
 // @f4 0x1428d6320
-namespace ns_ImageSpaceEffectNoise_Bias {
 extern float real_bfb8aa3b;
 
 // base raised to log(x) times the constant at 0x14309e188.
@@ -605,10 +604,8 @@ float ImageSpaceEffectNoise_Bias(void* unused, float base, float x)
 {
     return powf(base, logf(x) * real_bfb8aa3b);
 }
-}   // namespace ns_ImageSpaceEffectNoise_Bias
 
 // @f4 0x1428d6430
-namespace ns_ImageSpaceEffectNoise_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -628,17 +625,14 @@ void* ImageSpaceEffectNoise_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_ImageSpaceEffectNoise_scalar_deleting_dtor
 
 // @f4 0x1428d6490
-namespace ns_ImageSpaceEffectNoise_IsActive {
 class ImageSpaceEffectNoise;
 
 bool ImageSpaceEffectNoise_IsActive(const ImageSpaceEffectNoise*)
 {
     return true;
 }
-}   // namespace ns_ImageSpaceEffectNoise_IsActive
 
 // @f4 0x1428d64a0
 namespace ns_ImageSpaceEffectNoise_IsLoaded {
@@ -780,16 +774,13 @@ void ImageSpaceEffectNoise::Shutdown()
 }   // namespace ns_ImageSpaceEffectNoise_Shutdown
 
 // @f4 0x1428d64c0
-namespace ns_fade {
 float fade(float afArg0)
 {
 
 	return ((((afArg0 * 6.0f) - 15.0f) * afArg0) + 10.0f) * ((afArg0 * afArg0) * afArg0);
 }
-}   // namespace ns_fade
 
 // @f4 0x1428d6500
-namespace ns_grad_ImageSpaceEffectNoise {
 // Combines two values according to the low three bits of a mode word.
 float grad_ImageSpaceEffectNoise(int mode, float a, float b)
 {
@@ -812,10 +803,8 @@ float grad_ImageSpaceEffectNoise(int mode, float a, float b)
         return -b;
     }
 }
-}   // namespace ns_grad_ImageSpaceEffectNoise
 
 // @f4 0x1428d6570
-namespace ns_grad_ImageSpaceEffectNoise_2 {
 // Gradient function of improved Perlin noise: picks two of x, y, z from the low four bits of the hash
 // and adds them with signs taken from bits 0 and 1. // src: reasoned (Ken Perlin's reference grad())
 float grad_ImageSpaceEffectNoise_2(int aiHash, float afX, float afY, float afZ)
@@ -825,13 +814,10 @@ float grad_ImageSpaceEffectNoise_2(int aiHash, float afX, float afY, float afZ)
     float v = h < 4 ? afY : (h == 12 || h == 14) ? afX : afZ;
     return ((h & 1) == 0 ? u : -u) + ((h & 2) == 0 ? v : -v);
 }
-}   // namespace ns_grad_ImageSpaceEffectNoise_2
 
 // @f4 0x1428d65c0
-namespace ns_lerp {
 // Linear interpolation from a to b by t.
 float lerp(float t, float a, float b)
 {
     return (b - a) * t + a;
 }
-}   // namespace ns_lerp

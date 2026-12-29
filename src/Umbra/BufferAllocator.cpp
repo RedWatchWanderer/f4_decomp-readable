@@ -269,7 +269,6 @@ bool Umbra_BufferAllocator_expandBuffer(UmbraSlotPool* pool, UmbraSlotRect* rect
 }   // namespace ns_Umbra_BufferAllocator_expandBuffer
 
 // @f4 0x1429209b0
-namespace ns_Umbra_BufferAllocator_findFreeRun {
 // Target: Umbra_BufferAllocator_findFreeRun (161 bytes)
 // Finds the first run of `count` clear bits in a fixed bit array (bit count stored at +0x88).
 
@@ -306,7 +305,6 @@ int Umbra_BufferAllocator_findFreeRun(unsigned int* bits, int count)
     }
     return -1;
 }
-}   // namespace ns_Umbra_BufferAllocator_findFreeRun
 
 // @f4 0x142924c50
 namespace ns_Umbra_BufferAllocator_release {

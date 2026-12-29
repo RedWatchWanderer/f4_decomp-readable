@@ -6,7 +6,6 @@
 #include <stdint.h>
 
 // @f4 0x141de2670
-namespace ns_finishLoadedObjecthkbEvaluateHandleModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbEvaluateHandleModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -16,7 +15,6 @@ void finishLoadedObjecthkbEvaluateHandleModifier(void* apThis)
 	if (apThis)
 		hkbEvaluateHandleModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbEvaluateHandleModifier
 
 // @f4 0x141de2690
 namespace ns_cleanupLoadedObjecthkbEvaluateHandleModifier {
@@ -48,7 +46,6 @@ void* getVtablehkbEvaluateHandleModifier()
 }   // namespace ns_getVtablehkbEvaluateHandleModifier
 
 // @f4 0x142afb9e0
-namespace ns_init_hkbEvaluateHandleModifier_Members {
 extern uint64_t hkbEvaluateHandleModifierHandleChangeModeEnum;
 extern uint64_t hkbEvaluateHandleModifier_Members_6_m_enum;
 
@@ -56,10 +53,8 @@ void init_hkbEvaluateHandleModifier_Members()
 {
     hkbEvaluateHandleModifier_Members_6_m_enum = hkbEvaluateHandleModifierHandleChangeModeEnum;
 }
-}   // namespace ns_init_hkbEvaluateHandleModifier_Members
 
 // @f4 0x142afb9f0
-namespace ns_init_hkbEvaluateHandleModifierClass {
 extern unsigned char hkbEvaluateHandleModifierEnums[];
 extern unsigned char hkbEvaluateHandleModifier_Default[];
 extern unsigned char hkbEvaluateHandleModifier_Members[];
@@ -72,7 +67,6 @@ void init_hkbEvaluateHandleModifierClass()
 {
     hkClass_ctor(hkbEvaluateHandleModifierClass, "hkbEvaluateHandleModifier", hkbModifierClass, 240, 0, 0, hkbEvaluateHandleModifierEnums, 1, hkbEvaluateHandleModifier_Members, 12, hkbEvaluateHandleModifier_Default, 0, 0, 2);
 }
-}   // namespace ns_init_hkbEvaluateHandleModifierClass
 
 // @f4 0x142afba70
 namespace ns_init_hkbEvaluateHandleModifierTypeInfo {

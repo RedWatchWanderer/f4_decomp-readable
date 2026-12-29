@@ -4653,11 +4653,9 @@ SettingT<INISettingCollection> bVMLoadDebugInfo("bLoadDebugInformation:Papyrus",
 }   // namespace ns_init_bVMLoadDebugInfo
 
 // @f4 0x142ad5780
-namespace ns_init_iVMMaxAllocatedMemoryBytes {
 // src: PC_PDB_2019 0x142ad5780: iVMMaxAllocatedMemoryBytes. One definition, two functions: its dynamic initializer 0x142ad5780 and its atexit
 // destructor 0x142bf80f0.
 SettingT<INISettingCollection> iVMMaxAllocatedMemoryBytes("iMaxAllocatedMemoryBytes:Papyrus", 153600);
-}   // namespace ns_init_iVMMaxAllocatedMemoryBytes
 
 // @f4 0x142ad57e0
 namespace ns_init_iVMMaxMemoryPageSize {
@@ -4681,11 +4679,9 @@ SettingT<INISettingCollection> iVMMinMemoryPageSize("iMinMemoryPageSize:Papyrus"
 }   // namespace ns_init_iVMMinMemoryPageSize
 
 // @f4 0x142bf7f70
-namespace ns_atexit_bVMAssertOnOverflow {
 // src: PC_PDB_2019 0x142ad5490: bVMAssertOnOverflow. One definition, two functions: its dynamic initializer 0x142ad5490 and its atexit
 // destructor 0x142bf7f70.
 SettingT<INISettingCollection> bVMAssertOnOverflow("bAssertOnOverflow:Papyrus", false);
-}   // namespace ns_atexit_bVMAssertOnOverflow
 
 // @f4 0x142bf7fb0
 namespace ns_atexit_bVMEnableProfiling {
@@ -4709,11 +4705,9 @@ SettingT<INISettingCollection> fVMExtraTaskletBudgetMS("fExtraTaskletBudgetMS:Pa
 }   // namespace ns_atexit_fVMExtraTaskletBudgetMS
 
 // @f4 0x142bf8070
-namespace ns_atexit_fVMPostLoadUpdateTimeMS {
 // src: PC_PDB_2019 0x142ad56a0: fVMPostLoadUpdateTimeMS. One definition, two functions: its dynamic initializer 0x142ad56a0 and its atexit
 // destructor 0x142bf8070.
 SettingT<INISettingCollection> fVMPostLoadUpdateTimeMS("fPostLoadUpdateTimeMS:Papyrus", 500.0f);
-}   // namespace ns_atexit_fVMPostLoadUpdateTimeMS
 
 // @f4 0x142bf80b0
 namespace ns_atexit_fVMUpdateBudgetMS {
@@ -4737,11 +4731,9 @@ SettingT<INISettingCollection> iVMMaxMemoryPageSize("iMaxMemoryPageSize:Papyrus"
 }   // namespace ns_atexit_iVMMaxMemoryPageSize
 
 // @f4 0x142bf8170
-namespace ns_atexit_iVMMaxStackDepth {
 // src: PC_PDB_2019 0x142ad5840: iVMMaxStackDepth. One definition, two functions: its dynamic initializer 0x142ad5840 and its atexit
 // destructor 0x142bf8170.
 SettingT<INISettingCollection> iVMMaxStackDepth("iMaxStackDepth:Papyrus", 100);
-}   // namespace ns_atexit_iVMMaxStackDepth
 
 // @f4 0x142bf81b0
 namespace ns_atexit_iVMMinMemoryPageSize {

@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142b51500
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSDynamicLines {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSDynamicLines;
@@ -19,10 +18,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSDynamicLines()
 
     ISQRT_ADDITIVE_CONSTANT_BSDynamicLines = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSDynamicLines
 
 // @f4 0x142b51520
-namespace ns_init_ISQRT_FACTOR_BSDynamicLines {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -40,4 +37,3 @@ void init_ISQRT_FACTOR_BSDynamicLines()
 
     ISQRT_FACTOR_BSDynamicLines = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_BSDynamicLines

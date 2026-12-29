@@ -83,7 +83,6 @@ bool TEShavokUtilities_lambda_4b841932_operator_call(void* unused, Record** reco
 }   // namespace ns_TEShavokUtilities_lambda_4b841932_operator_call
 
 // @f4 0x14063b860
-namespace ns_TESHavokUtilities_GetSceneGraphMass {
 // Reads the value into the record.  src: reasoned name
 extern "C" void BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(void* a1, void* aRecord);
 
@@ -96,7 +95,6 @@ float TESHavokUtilities_GetSceneGraphMass(void* apObject)
     BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(apObject, &record);
     return value;
 }
-}   // namespace ns_TESHavokUtilities_GetSceneGraphMass
 
 // @f4 0x14063b8a0
 namespace ns_TESHavokUtilities_GetTotalBuoyancy {
@@ -918,7 +916,6 @@ void TESHavokUtilities_AddExplosionImpulse(void* context, void* value2, float va
 }   // namespace ns_TESHavokUtilities_AddExplosionImpulse
 
 // @f4 0x14063c070
-namespace ns_TESHavokUtilities_ClearTelekinesisObject {
 uint8_t bhkNPCollisionObject_HasProperty_float(void*, uint32_t);
 void bhkTelekinesisListener_UnsubscribeForContacts(void*);
 void bhkNPCollisionObject_RemoveProperty(void*, uint32_t);
@@ -932,7 +929,6 @@ void TESHavokUtilities_ClearTelekinesisObject(void* object)
         }
     }
 }
-}   // namespace ns_TESHavokUtilities_ClearTelekinesisObject
 
 // @f4 0x14063c0b0
 namespace ns_TESHavokUtilities_IsTelekinesisObject {
@@ -950,7 +946,6 @@ bool TESHavokUtilities_IsTelekinesisObject(void* object)
 }   // namespace ns_TESHavokUtilities_IsTelekinesisObject
 
 // @f4 0x14063c0e0
-namespace ns_TESHavokUtilities_GetTelekinesisValue {
 void bhkNPCollisionObject_GetProperty_float(void*, int, void*);
 unsigned char bhkNPCollisionObject_HasProperty_float(void*, int);
 
@@ -966,7 +961,6 @@ float TESHavokUtilities_GetTelekinesisValue(void* apArg1)
     }
     return _mm_cvtss_f32(zero);
 }
-}   // namespace ns_TESHavokUtilities_GetTelekinesisValue
 
 // @f4 0x14063c220
 namespace ns_TESHavokUtilities_PopTemporaryMass {
@@ -990,7 +984,6 @@ void TESHavokUtilities_PopTemporaryMass(Actor* actor)
 }   // namespace ns_TESHavokUtilities_PopTemporaryMass
 
 // @f4 0x14063c320
-namespace ns_TESHavokUtilities_ClearNonSelfDamagingThrownObject {
 uint8_t bhkNPCollisionObject_HasProperty_unsigned_int(void*, uint32_t);
 void bhkNPCollisionObject_RemoveProperty(void*, uint32_t);
 
@@ -1002,7 +995,6 @@ void TESHavokUtilities_ClearNonSelfDamagingThrownObject(void* object)
         }
     }
 }
-}   // namespace ns_TESHavokUtilities_ClearNonSelfDamagingThrownObject
 
 // @f4 0x14063c360
 namespace ns_TESHavokUtilities_IsNonSelfDamagingThrownObject {
@@ -1020,7 +1012,6 @@ bool TESHavokUtilities_IsNonSelfDamagingThrownObject(void* object)
 }   // namespace ns_TESHavokUtilities_IsNonSelfDamagingThrownObject
 
 // @f4 0x14063c390
-namespace ns_TESHavokUtilities_GetNonSelfDamagingThrownObjectSource {
 struct TESHavokUtilities_GetNonSelfDamagingThrownObjectSource_Object;
 
 bool bhkNPCollisionObject_HasProperty_unsigned_int(TESHavokUtilities_GetNonSelfDamagingThrownObjectSource_Object* object, uint32_t actorValue);
@@ -1036,7 +1027,6 @@ uint32_t TESHavokUtilities_GetNonSelfDamagingThrownObjectSource(TESHavokUtilitie
     }
     return 0;
 }
-}   // namespace ns_TESHavokUtilities_GetNonSelfDamagingThrownObjectSource
 
 // @f4 0x14063c480
 namespace ns_TESHavokUtilities_ClearPlayerGrabThrownObject {
@@ -1054,7 +1044,6 @@ void TESHavokUtilities_ClearPlayerGrabThrownObject(void* object)
 }   // namespace ns_TESHavokUtilities_ClearPlayerGrabThrownObject
 
 // @f4 0x14063c4c0
-namespace ns_TESHavokUtilities_IsPlayerGrabThrownObject {
 uint8_t bhkNPCollisionObject_HasProperty_bool(void*, uint32_t);
 
 bool TESHavokUtilities_IsPlayerGrabThrownObject(void* object)
@@ -1066,7 +1055,6 @@ bool TESHavokUtilities_IsPlayerGrabThrownObject(void* object)
     }
     return false;
 }
-}   // namespace ns_TESHavokUtilities_IsPlayerGrabThrownObject
 
 // @f4 0x14063c530
 namespace ns_hknpClosestPointFuncs_convexVsConvex_TEShavokUtilities {
@@ -2336,7 +2324,6 @@ void hknpCastShapeFuncs_castShapeConvex_TEShavokUtilities(
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x14063e400
-namespace ns_TEShavokUtilities_lambda_b390bd1b_operator_call {
 uint64_t bhkNPCollisionObject_GetShape(uint64_t);
 uint64_t bhkUtilFunctions_GetTriangleCountOfShape(uint64_t);
 
@@ -2348,7 +2335,6 @@ uint32_t TEShavokUtilities_lambda_b390bd1b_operator_call(uint64_t self, uint64_t
     *reinterpret_cast<uint32_t*>(value1) = (*reinterpret_cast<const uint32_t*>(value1) + static_cast<uint32_t>(callResult2));
     return 0;
 }
-}   // namespace ns_TEShavokUtilities_lambda_b390bd1b_operator_call
 
 // @f4 0x14063e440
 namespace ns_TEShavokUtilities_lambda_622235e1_operator_call {
@@ -2417,7 +2403,6 @@ uint32_t TEShavokUtilities_lambda_499c6ed8_operator_call(uint64_t self, uint64_t
 }   // namespace ns_TEShavokUtilities_lambda_499c6ed8_operator_call
 
 // @f4 0x14063eb00
-namespace ns_TEShavokUtilities_lambda_dcd4d85f_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -2428,7 +2413,6 @@ bool TEShavokUtilities_lambda_dcd4d85f_operator_call(uint32_t* key, uint64_t* va
     }
     return false;
 }
-}   // namespace ns_TEShavokUtilities_lambda_dcd4d85f_operator_call
 
 // @f4 0x14063eb80
 namespace ns_TEShavokUtilities_lambda_16ae1485_operator_call {
@@ -2499,7 +2483,6 @@ bool TEShavokUtilities_lambda_88ea4e13_helper_func_cdecl(ManagedObject* const& o
 }   // namespace ns_TEShavokUtilities_lambda_88ea4e13_helper_func_cdecl
 
 // @f4 0x14063ece0
-namespace ns_TEShavokUtilities_lambda_3a4f4276_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -2508,7 +2491,6 @@ bool TEShavokUtilities_lambda_3a4f4276_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_TEShavokUtilities_lambda_3a4f4276_operator_call
 
 // @f4 0x14063ed00
 namespace ns_TEShavokUtilities_lambda_3a4f4276_helper_func_cdecl {
@@ -4065,7 +4047,6 @@ Holder* hknpShapeKeyIterator_64_ctor(Holder* self, Source* source, const Params*
 }   // namespace ns_hknpShapeKeyIterator_64_ctor
 
 // @f4 0x1429d9be0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TEShavokUtilities {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TEShavokUtilities();
 int atexit_atonexit(void (*callback)());
@@ -4082,7 +4063,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TEShav
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TEShavokUtilities);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TEShavokUtilities
 
 // @f4 0x1429d9c10
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TEShavokUtilities {
@@ -4095,14 +4075,12 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TEShavokUtilities
 
 // @f4 0x1429d9c20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TEShavokUtilities {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TEShavokUtilities;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TEShavokUtilities(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TEShavokUtilities);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TEShavokUtilities
 
 // @f4 0x1429d9c30
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TEShavokUtilities {
@@ -4115,14 +4093,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TEShavokUtili
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TEShavokUtilities
 
 // @f4 0x1429d9c40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TEShavokUtilities {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TEShavokUtilities;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TEShavokUtilities(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TEShavokUtilities);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TEShavokUtilities
 
 // @f4 0x1429d9c50
 namespace ns_init_DEG_15_TEShavokUtilities {
@@ -4137,7 +4113,6 @@ void init_DEG_15_TEShavokUtilities()
 }   // namespace ns_init_DEG_15_TEShavokUtilities
 
 // @f4 0x1429d9c70
-namespace ns_init_DEG_1_TEShavokUtilities {
 extern float DEG_TO_RAD_TEShavokUtilities;
 extern float DEG_1_TEShavokUtilities;
 
@@ -4145,7 +4120,6 @@ void init_DEG_1_TEShavokUtilities()
 {
     DEG_1_TEShavokUtilities = DEG_TO_RAD_TEShavokUtilities;
 }
-}   // namespace ns_init_DEG_1_TEShavokUtilities
 
 // @f4 0x1429d9c90
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TEShavokUtilities {
@@ -4159,7 +4133,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TEShavokUtilities()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TEShavokUtilities
 
 // @f4 0x1429d9ca0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_TEShavokUtilities {
 extern float fHk2BSScaleSC_TEShavokUtilities;
 extern float fBS2HkScaleSC_TEShavokUtilities;
 
@@ -4168,7 +4141,6 @@ float init_bhkConvert_fBS2HkScaleSC_TEShavokUtilities()
     fBS2HkScaleSC_TEShavokUtilities = 1.0f / fHk2BSScaleSC_TEShavokUtilities;
     return 1.0f / fHk2BSScaleSC_TEShavokUtilities;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TEShavokUtilities
 
 // @f4 0x1429d9cc0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TEShavokUtilities {
@@ -4182,7 +4154,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TEShavokUtilities()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TEShavokUtilities
 
 // @f4 0x1429d9ce0
-namespace ns_init_Movement_Constants_fSmallAngleS_TEShavokUtilities {
 extern float DEG_1_TEShavokUtilities;
 extern float fSmallAngleS_TEShavokUtilities;
 
@@ -4190,7 +4161,6 @@ void init_Movement_Constants_fSmallAngleS_TEShavokUtilities()
 {
     fSmallAngleS_TEShavokUtilities = DEG_1_TEShavokUtilities;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_TEShavokUtilities
 
 // @f4 0x1429d9d00
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TEShavokUtilities {
@@ -4204,7 +4174,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_TEShavokUtilities()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TEShavokUtilities
 
 // @f4 0x1429d9d20
-namespace ns_init_bhkConvert_vBS2HkScaleSC_TEShavokUtilities {
 extern float fBS2HkScaleSC_TEShavokUtilities;
 extern float vBS2HkScaleSC_TEShavokUtilities;
 extern float vBS2HkScaleSC_m128_f32_1_TEShavokUtilities;
@@ -4216,7 +4185,6 @@ void init_bhkConvert_vBS2HkScaleSC_TEShavokUtilities()
 	vBS2HkScaleSC_m128_f32_1_TEShavokUtilities = fBS2HkScaleSC_TEShavokUtilities;
 	vBS2HkScaleSC_m128_f32_2_TEShavokUtilities = fBS2HkScaleSC_TEShavokUtilities;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TEShavokUtilities
 
 // @f4 0x1429d9d50
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TEShavokUtilities {
@@ -4234,7 +4202,6 @@ void init_bhkConvert_vHk2BSScaleSC_TEShavokUtilities()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TEShavokUtilities
 
 // @f4 0x142b70600
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TEShavokUtilities {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -4249,7 +4216,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TEShavokUtilities
 
 // @f4 0x142b70660
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TEShavokUtilities {
@@ -4261,13 +4227,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TEShavokUti
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TEShavokUtilities
 
 // @f4 0x142b70670
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TEShavokUtilities {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TEShavokUtilities()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TEShavokUtilities
 
 // @f4 0x142b70680
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TEShavokUtilities {

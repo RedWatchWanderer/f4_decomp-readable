@@ -2475,7 +2475,6 @@ EventSource* CriticalHitEvent_QEventSource()
 }   // namespace ns_CriticalHitEvent_QEventSource
 
 // @f4 0x140ec25c0
-namespace ns_CriticalHitEvent_NotifyOfCriticalHitEvent {
 uint64_t CriticalHitEvent_QEventSource();
 uint64_t BSTEventSource_CriticalHitEvent_Event_Notify(uint64_t, uint64_t);
 
@@ -2497,7 +2496,6 @@ void CriticalHitEvent_NotifyOfCriticalHitEvent(uint64_t apActor, uint64_t apWeap
     BSTEventSource_CriticalHitEvent_Event_Notify(callResult1, reinterpret_cast<uintptr_t>(&localState1));
     return;
 }
-}   // namespace ns_CriticalHitEvent_NotifyOfCriticalHitEvent
 
 // @f4 0x140ec2600
 namespace ns_BobbleheadCollected_QEventSource {
@@ -4895,7 +4893,6 @@ extern "C" int PlayerCharacter_lambda_2a26719a_helper_func_cdecl(void* self, voi
 }   // namespace ns_PlayerCharacter_lambda_2a26719a_helper_func_cdecl
 
 // @f4 0x140ec57b0
-namespace ns_PlayerCharacter_lambda_00600dc5_operator_call {
 extern "C" {
     void MuzzleFlash_Update(void* param_rcx, float param_xmm1, void* param_r8);
 }
@@ -4910,7 +4907,6 @@ int32_t PlayerCharacter_lambda_00600dc5_operator_call(void* self, void* apMuzzle
 
     return 1;
 }
-}   // namespace ns_PlayerCharacter_lambda_00600dc5_operator_call
 
 // @f4 0x140ec57e0
 namespace ns_SetStartSpellFunctor {
@@ -6311,7 +6307,6 @@ int WornOffChemNotifier::operator()(MagicItem* apItem, bool* apOut) const
 }   // namespace ns_PlayerCharacter_lambda_ea09930a_operator_call
 
 // @f4 0x140ec8890
-namespace ns_PlayerCharacter_lambda_cbfdd822_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -6330,7 +6325,6 @@ bool PlayerCharacter_lambda_cbfdd822_operator_call(HandleOwner* owner, void** ha
     }
     return false;
 }
-}   // namespace ns_PlayerCharacter_lambda_cbfdd822_operator_call
 
 // @f4 0x140ec8910
 namespace ns_PlayerCharacter_lambda_c8a37555_operator_call {
@@ -6430,7 +6424,6 @@ bool PlayerCharacter_lambda_bd1639cd_operator_call(void* context, ManagedObject*
 }   // namespace ns_PlayerCharacter_lambda_bd1639cd_operator_call
 
 // @f4 0x140ec8be0
-namespace ns_PlayerCharacter_lambda_bd1639cd_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -6447,7 +6440,6 @@ bool PlayerCharacter_lambda_bd1639cd_helper_func_cdecl(ManagedObject* const& obj
     }
     return true;
 }
-}   // namespace ns_PlayerCharacter_lambda_bd1639cd_helper_func_cdecl
 
 // @f4 0x140ec8c60
 namespace ns_PlayerCharacter_lambda_4310a0a2_operator_call {
@@ -6653,7 +6645,6 @@ uint32_t PlayerCharacter_lambda_2e48f3f6_operator_call(FloatTargetFunctor* funct
 }   // namespace ns_PlayerCharacter_lambda_2e48f3f6_operator_call
 
 // @f4 0x140ec9210
-namespace ns_PlayerCharacter_lambda_1a84d0e7_operator_call {
 uint64_t BGSInventoryItem_SumStackCounts(uint64_t);
 
 uint32_t PlayerCharacter_lambda_1a84d0e7_operator_call(uint64_t self, uint64_t apContObj)
@@ -6683,7 +6674,6 @@ uint32_t PlayerCharacter_lambda_1a84d0e7_operator_call(uint64_t self, uint64_t a
     }
     return 1;
 }
-}   // namespace ns_PlayerCharacter_lambda_1a84d0e7_operator_call
 
 // @f4 0x140ec9310
 namespace ns_PlayerCharacter_lambda_e15454ee_operator_call {
@@ -10085,7 +10075,6 @@ uint32_t Find_PlayerCharacter(uint8_t* arr, const uint64_t* key, uint32_t start)
 }   // namespace ns_Find_PlayerCharacter
 
 // @f4 0x140ecd970
-namespace ns_FindFirstGreaterEqualSorted_TESObjectREFR {
 void FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lambda_2a26719a_bool(void* apA, void* apB, void* apC, void* apOut);
 
 void FindFirstGreaterEqualSorted_TESObjectREFR(void* apA, void* apB, void* apC)
@@ -10093,7 +10082,6 @@ void FindFirstGreaterEqualSorted_TESObjectREFR(void* apA, void* apB, void* apC)
 	char acBuffer[8];
 	FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lambda_2a26719a_bool(apA, apB, apC, acBuffer);
 }
-}   // namespace ns_FindFirstGreaterEqualSorted_TESObjectREFR
 
 // @f4 0x140ecd990
 namespace ns_FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lambda_2a26719a_bool {
@@ -12168,7 +12156,6 @@ int AIProcess_ForEachEquippedWeapon_lambda_4c0ecf2a(Rel* self, void* arFunctor)
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_4c0ecf2a
 
 // @f4 0x140ecfe10
-namespace ns_AIProcess_ForEachEquippedWeapon_lambda_a463d1e9 {
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_3ca1d188(void* process, uint8_t listId, const void** callbackSlot);
 
@@ -12178,7 +12165,6 @@ int AIProcess_ForEachEquippedWeapon_lambda_a463d1e9(void* process, const void* c
     const void* slot = callback;
     return AIProcess_ForEachEquippedItem_lambda_3ca1d188(process, 0x2b, &slot);
 }
-}   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_a463d1e9
 
 // @f4 0x140ecfe30
 namespace ns_ProcessLists_ForEachHighActor_lambda_e5433ec1 {

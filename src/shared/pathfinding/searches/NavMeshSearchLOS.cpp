@@ -593,7 +593,6 @@ BSPathingLOSMap* __fastcall BSPathingLOSMap_scalar_deleting_dtor(BSPathingLOSMap
 }   // namespace ns_BSPathingLOSMap_scalar_deleting_dtor
 
 // @f4 0x14078bda0
-namespace ns_NavMeshSearchLOS_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void NavMeshSearchLOS_dtor(void*, int);
@@ -613,7 +612,6 @@ void* NavMeshSearchLOS_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NavMeshSearchLOS_scalar_deleting_dtor
 
 // @f4 0x14078be20
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Add {
@@ -957,7 +955,6 @@ void init_DEG_15_NavMeshSearchLOS()
 }   // namespace ns_init_DEG_15_NavMeshSearchLOS
 
 // @f4 0x142a65dd0
-namespace ns_init_DEG_1_NavMeshSearchLOS {
 extern float DEG_TO_RAD_NavMeshSearchLOS;
 extern float DEG_1_NavMeshSearchLOS;
 
@@ -965,7 +962,6 @@ void init_DEG_1_NavMeshSearchLOS()
 {
     DEG_1_NavMeshSearchLOS = DEG_TO_RAD_NavMeshSearchLOS;
 }
-}   // namespace ns_init_DEG_1_NavMeshSearchLOS
 
 // @f4 0x142a65df0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_NavMeshSearchLOS {
@@ -979,7 +975,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_NavMeshSearchLOS()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_NavMeshSearchLOS
 
 // @f4 0x142a65e10
-namespace ns_init_Movement_Constants_fSmallAngleS_NavMeshSearchLOS {
 extern float DEG_1_NavMeshSearchLOS;
 extern float fSmallAngleS_NavMeshSearchLOS;
 
@@ -987,7 +982,6 @@ void init_Movement_Constants_fSmallAngleS_NavMeshSearchLOS()
 {
     fSmallAngleS_NavMeshSearchLOS = DEG_1_NavMeshSearchLOS;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_NavMeshSearchLOS
 
 // @f4 0x142a65e30
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_NavMeshSearchLOS {

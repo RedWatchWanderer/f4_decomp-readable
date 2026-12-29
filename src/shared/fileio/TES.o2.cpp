@@ -56,7 +56,6 @@ void BSTSingletonSDM_BGSAutoWater_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }   // namespace ns_BSTSingletonSDM_BGSAutoWater_BSTSingletonSDMOpStaticBuffer_KillSDM
 
 // @f4 0x14010a690
-namespace ns_BSTSingletonSDM_ModelLoader_BSTSingletonSDMOpStaticBuffer_KillSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 void ModelLoader_dtor(void*);
 
@@ -68,7 +67,6 @@ void BSTSingletonSDM_ModelLoader_BSTSingletonSDMOpStaticBuffer_KillSDM()
         BSTSingletonSDMBase_pinstanceS_ModelLoader = 0;
     }
 }
-}   // namespace ns_BSTSingletonSDM_ModelLoader_BSTSingletonSDMOpStaticBuffer_KillSDM
 
 // @f4 0x14010a6c0
 namespace ns_BSTSingletonSDM_TESDataHandler_BSTSingletonSDMOpStaticBuffer_KillSDM {
@@ -86,7 +84,6 @@ void BSTSingletonSDM_TESDataHandler_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }   // namespace ns_BSTSingletonSDM_TESDataHandler_BSTSingletonSDMOpStaticBuffer_KillSDM
 
 // @f4 0x14010a6f0
-namespace ns_BSTSingletonSDM_TESIdleManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_TESIdleManager;
 void TESIdleManager_dtor(void*);
 
@@ -98,7 +95,6 @@ void BSTSingletonSDM_TESIdleManager_BSTSingletonSDMOpStaticBuffer_KillSDM()
         BSTSingletonSDMBase_pinstanceS_TESIdleManager = 0;
     }
 }
-}   // namespace ns_BSTSingletonSDM_TESIdleManager_BSTSingletonSDMOpStaticBuffer_KillSDM
 
 // @f4 0x14010a720
 namespace ns_BSTSingletonSDM_TESWaterSystem_BSTSingletonSDMOpStaticBuffer_KillSDM {
@@ -116,7 +112,6 @@ void BSTSingletonSDM_TESWaterSystem_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }   // namespace ns_BSTSingletonSDM_TESWaterSystem_BSTSingletonSDMOpStaticBuffer_KillSDM
 
 // @f4 0x14010a750
-namespace ns_BSTSingletonSDMBase_KillSDM_BGSAutoWater {
 extern void* BSTSingletonSDMBase_pinstanceS_BGSAutoWater;
 void BGSAutoWater_dtor(void*);
 
@@ -128,7 +123,6 @@ void BSTSingletonSDMBase_KillSDM_BGSAutoWater()
         BSTSingletonSDMBase_pinstanceS_BGSAutoWater = 0;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_BGSAutoWater
 
 // @f4 0x14010a780
 namespace ns_BSTSingletonSDMBase_KillSDM_ModelLoader {
@@ -146,7 +140,6 @@ void BSTSingletonSDMBase_KillSDM_ModelLoader()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_ModelLoader
 
 // @f4 0x14010a7b0
-namespace ns_BSTSingletonSDMBase_KillSDM_TESDataHandler {
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 void TESDataHandler_dtor(void*);
 
@@ -158,7 +151,6 @@ void BSTSingletonSDMBase_KillSDM_TESDataHandler()
         BSTSingletonSDMBase_pinstanceS_TESDataHandler = 0;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_TESDataHandler
 
 // @f4 0x14010a7e0
 namespace ns_BSTSingletonSDMBase_KillSDM_TESIdleManager {
@@ -176,7 +168,6 @@ void BSTSingletonSDMBase_KillSDM_TESIdleManager()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_TESIdleManager
 
 // @f4 0x14010a810
-namespace ns_BSTSingletonSDMBase_KillSDM_TESWaterSystem {
 extern void* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 void TESWaterSystem_dtor(void*);
 
@@ -188,7 +179,6 @@ void BSTSingletonSDMBase_KillSDM_TESWaterSystem()
         BSTSingletonSDMBase_pinstanceS_TESWaterSystem = 0;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_TESWaterSystem
 
 // @f4 0x14010a840
 namespace ns_BGSDefaultObject_KillSDM {
@@ -226,7 +216,6 @@ void DestroyGlobalHeapArray()
 }   // namespace ns_BGSDefaultObject_KillSDM
 
 // @f4 0x14010aa40
-namespace ns_TESObjectCELL_MarkerNode {
 extern "C" void* TESObjectCELL_Get3D();
 
 extern "C" void* TESObjectCELL_MarkerNode()
@@ -238,7 +227,6 @@ extern "C" void* TESObjectCELL_MarkerNode()
     }
     return nullptr;
 }
-}   // namespace ns_TESObjectCELL_MarkerNode
 
 // @f4 0x14010aac0
 namespace ns_BSTArray_MoveItems_CellAttachDetachEvent {
@@ -806,12 +794,10 @@ Entry* Streamer::PopMatchingEntry(const Entry* apEntry, CArgs& arArgs) {
 }   // namespace ns_BSResource_Streamer_PopMatchingEntry_BSShaderData
 
 // @f4 0x14010b3c0
-namespace ns_AddCellGrassTask_PostProcess {
 // Does nothing (an empty override or callback).
 void AddCellGrassTask_PostProcess()
 {
 }
-}   // namespace ns_AddCellGrassTask_PostProcess
 
 // @f4 0x14010b3d0
 namespace ns_BSResource_EntryQueue_Push_BGSDistantObjectBlock {
@@ -1734,7 +1720,6 @@ void Streamer::BSResource_Streamer_ReleaseRequest_BSShaderData(LocalStreamReques
 }   // namespace ns_BSResource_Streamer_ReleaseRequest_BSShaderData
 
 // @f4 0x14010c890
-namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_Remove {
 void BSTArray_TESObjectCELL_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1752,7 +1737,6 @@ void BSTArray_TESObjectCELL_BSTArrayHeapAllocator_Remove(void* storage, uint32_t
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_Remove
 
 // @f4 0x14010c8f0
 namespace ns_BSTArray_Remove_TESActorBase {
@@ -2467,7 +2451,6 @@ void Streamer::BSResource_Streamer_ScheduleRequest_BSShaderData(StreamRequest* a
 }   // namespace ns_BSResource_Streamer_ScheduleRequest_BSShaderData
 
 // @f4 0x14010d530
-namespace ns_BGSSaveLoadGame_SetLoadingSaveData {
 // The per-thread flags at .tls offset 0x8bc.  src: reasoned name
 extern "C" __declspec(thread) unsigned int BGSSaveLoadGame_iThreadSpecificFlags;
 
@@ -2485,7 +2468,6 @@ bool BGSSaveLoadGame_SetLoadingSaveData(void* self, unsigned char abValue)
 
     return wasSet;
 }
-}   // namespace ns_BGSSaveLoadGame_SetLoadingSaveData
 
 // @f4 0x14010d570
 namespace ns_bhkWorld_SetMaxPickTimeNormal {
@@ -2498,14 +2480,12 @@ void bhkWorld_SetMaxPickTimeNormal(float value)
 }   // namespace ns_bhkWorld_SetMaxPickTimeNormal
 
 // @f4 0x14010d580
-namespace ns_bhkWorld_SetMaxPickTimeVATS {
 extern float bhkWorld_fMaxPickTimeVATS;
 
 void bhkWorld_SetMaxPickTimeVATS(float value)
 {
     bhkWorld_fMaxPickTimeVATS = value;
 }
-}   // namespace ns_bhkWorld_SetMaxPickTimeVATS
 
 // @f4 0x14010d590
 namespace ns_bhkCharacterController_SetMinHurtfulMass {
@@ -2653,7 +2633,6 @@ extern "C" void BSResource_StreamerTraits_StreamRequest_SetPriority_NiPointer(ui
 }   // namespace ns_BSResource_StreamerTraits_StreamRequest_SetPriority_NiPointer
 
 // @f4 0x14010d670
-namespace ns_bhkWorld_SetRecFunction {
 extern void* bhkWorld_pRecFunctionA[]; // a global table of pointers
 
 // Reasoned: sets entry i of the global table.
@@ -2661,7 +2640,6 @@ void bhkWorld_SetRecFunction(int32_t index, void* value)
 {
     bhkWorld_pRecFunctionA[index] = value;
 }
-}   // namespace ns_bhkWorld_SetRecFunction
 
 // @f4 0x14010d680
 namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetRed_BSShaderData {
@@ -2765,14 +2743,12 @@ bool BGSSaveLoadGame_SetThreadAllowChanges(void* unused, bool enable)
 }   // namespace ns_BGSSaveLoadGame_SetThreadAllowChanges
 
 // @f4 0x14010d7b0
-namespace ns_bhkNPCollisionObjectBase_SetTransChangeCallback {
 extern void* bhkNPCollisionObjectBase_pTransChangeFunc;
 
 void bhkNPCollisionObjectBase_SetTransChangeCallback(void* rcx)
 {
     bhkNPCollisionObjectBase_pTransChangeFunc = rcx;
 }
-}   // namespace ns_bhkNPCollisionObjectBase_SetTransChangeCallback
 
 // @f4 0x14010d7c0
 namespace ns_BSTaskThread_SetUpdateSleepEnabled {
@@ -2787,14 +2763,12 @@ void BSTaskThread_SetUpdateSleepEnabled(char v)
 }   // namespace ns_BSTaskThread_SetUpdateSleepEnabled
 
 // @f4 0x14010d7d0
-namespace ns_BSRangeNode_SetVisibilityChangedCB {
 extern void* BSRangeNode_pVisibilityChangedCB;
 
 void BSRangeNode_SetVisibilityChangedCB(void* rcx)
 {
     BSRangeNode_pVisibilityChangedCB = rcx;
 }
-}   // namespace ns_BSRangeNode_SetVisibilityChangedCB
 
 // @f4 0x14010d7e0
 namespace ns_NiAVObject_SetWorldBoundChange {
@@ -2819,12 +2793,10 @@ void BSPortalGraphEntry_SetWorldID(Obj* self, int v) { self->m_value = v; }
 }   // namespace ns_BSPortalGraphEntry_SetWorldID
 
 // @f4 0x14010d810
-namespace ns_BSPerformanceTimer_Start {
 // Does nothing (an empty override or callback).
 void BSPerformanceTimer_Start()
 {
 }
-}   // namespace ns_BSPerformanceTimer_Start
 
 // @f4 0x14010d820
 namespace ns_BSPerformanceTimer_Stop {
@@ -2835,12 +2807,10 @@ void BSPerformanceTimer_Stop()
 }   // namespace ns_BSPerformanceTimer_Stop
 
 // @f4 0x14010d830
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_Sync_BSShaderData {
 // Does nothing (an empty override or callback).
 void BSTLocklessQueue_PtrMultiProdCons_Sync_BSShaderData()
 {
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Sync_BSShaderData
 
 // @f4 0x14010d840
 namespace ns_BSResource_Streamer_TableFind_BSShaderData {
@@ -3230,14 +3200,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES() 
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 
 // @f4 0x1429a7c10
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TES {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TES(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TES
 
 // @f4 0x1429a7c20
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TES {
@@ -3256,14 +3224,12 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TES
 
 // @f4 0x1429a7c70
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TES {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TES;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TES(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TES);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TES
 
 // @f4 0x1429a7c80
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_TES {
@@ -3276,14 +3242,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_TES(void)
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_TES
 
 // @f4 0x1429a7c90
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_TES {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_TES;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_TES(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_TES);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_TES
 
 // @f4 0x1429a7ca0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_TES {
@@ -3296,14 +3260,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_TES(void) {
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_TES
 
 // @f4 0x1429a7cb0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TES {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TES;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TES(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TES);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TES
 
 // @f4 0x1429a7cc0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TES {
@@ -3316,14 +3278,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TES(void) {
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TES
 
 // @f4 0x1429a7cd0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TES {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TES;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TES(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TES);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TES
 
 // @f4 0x1429a7ce0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TES {
@@ -3336,14 +3296,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TES
 
 // @f4 0x1429a7cf0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TES {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TES;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TES(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TES);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TES
 
 // @f4 0x1429a7d00
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TES {
@@ -3356,14 +3314,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Model
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TES
 
 // @f4 0x1429a7d10
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_TES {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_TES;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_TES(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_TES);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_TES
 
 // @f4 0x1429a7d20
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TES {
@@ -3376,14 +3332,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TES
 
 // @f4 0x1429a7d30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TES {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TES;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TES(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TES);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TES
 
 // @f4 0x1429a7d40
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TES {
@@ -3396,14 +3350,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TES(void) {
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TES
 
 // @f4 0x1429a7d50
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TES {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TES;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TES(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TES);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TES
 
 // @f4 0x1429a7d60
 namespace ns_init_TES_bSelectivePurgeUnusedOnFastTravel {
@@ -3430,7 +3382,6 @@ void InitINISetting_bSelectivePurgeUnusedOnFastTravel_BackgroundLoad()
 }   // namespace ns_init_TES_bSelectivePurgeUnusedOnFastTravel
 
 // @f4 0x1429a7dc0
-namespace ns_init_DEG_15_TES {
 extern float DEG_1_TES;
 extern float DEG_15_TES;
 
@@ -3439,7 +3390,6 @@ void init_DEG_15_TES()
 {
     DEG_15_TES = DEG_1_TES * 15.0f;
 }
-}   // namespace ns_init_DEG_15_TES
 
 // @f4 0x1429a7de0
 namespace ns_init_DEG_1_TES {
@@ -3453,7 +3403,6 @@ void init_DEG_1_TES()
 }   // namespace ns_init_DEG_1_TES
 
 // @f4 0x1429a7e00
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TES {
 extern unsigned char EmptyIdentifierSC_TES[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3461,7 +3410,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TES()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TES, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TES
 
 // @f4 0x1429a7e10
 namespace ns_init_LoadedQueuedRefArray {
@@ -3481,7 +3429,6 @@ void init_LoadedQueuedRefArray()
 }   // namespace ns_init_LoadedQueuedRefArray
 
 // @f4 0x1429a7e40
-namespace ns_init_PreloadedExtCellA {
 extern unsigned char PreloadedExtCellA[];
 extern unsigned char PreloadedExtCellA_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -3495,7 +3442,6 @@ void init_PreloadedExtCellA()
     BSTArrayBase_ctor(PreloadedExtCellA_iSize);
     atexit_atonexit(atexit_PreloadedExtCellA);
 }
-}   // namespace ns_init_PreloadedExtCellA
 
 // @f4 0x1429a7e70
 namespace ns_init_TransitionCellA {
@@ -3552,7 +3498,6 @@ void InitINISetting_fAlphaReduce_Weather()
 }   // namespace ns_init_fAlphReduce
 
 // @f4 0x1429a8450
-namespace ns_init_bhkConvert_fBS2HkScaleSC_TES {
 extern float fHk2BSScaleSC_TES;
 extern float fBS2HkScaleSC_TES;
 
@@ -3561,7 +3506,6 @@ void init_bhkConvert_fBS2HkScaleSC_TES()
 {
     fBS2HkScaleSC_TES = 1.0f / fHk2BSScaleSC_TES;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TES
 
 // @f4 0x1429a8860
 namespace ns_init_fGetMaterialPickHeightOffset {
@@ -3612,7 +3556,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TES()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TES
 
 // @f4 0x1429a8b20
-namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_TES {
 extern float DEG_15_TES;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_TES;
 
@@ -3620,7 +3563,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 {
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_TES = DEG_15_TES;
 }
-}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_TES
 
 // @f4 0x1429a8d70
 namespace ns_init_Movement_Constants_fSmallAngleS_TES {
@@ -3634,7 +3576,6 @@ void init_Movement_Constants_fSmallAngleS_TES()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TES
 
 // @f4 0x1429a8d90
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TES {
 extern float DEG_1_TES;
 extern float fSmallAngleSpeedS_TES;
 
@@ -3642,7 +3583,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_TES()
 {
     fSmallAngleSpeedS_TES = DEG_1_TES;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TES
 
 // @f4 0x1429a8e10
 namespace ns_init_iExteriorBufferSize {
@@ -3693,7 +3633,6 @@ void init_bhkConvert_vBS2HkScaleSC_TES()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TES
 
 // @f4 0x1429a9880
-namespace ns_init_bhkConvert_vHk2BSScaleSC_TES {
 extern "C" float fHk2BSScaleSC_TES;
 extern "C" float vHk2BSScaleSC_TES;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TES;
@@ -3707,7 +3646,6 @@ void init_bhkConvert_vHk2BSScaleSC_TES()
     vHk2BSScaleSC_m128_f32_1_TES = v;
     vHk2BSScaleSC_m128_f32_2_TES = v;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TES
 
 // @f4 0x142b554c0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES {
@@ -3747,13 +3685,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TES()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TES
 
 // @f4 0x142b55530
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_TES {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_TES()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_TES
 
 // @f4 0x142b55540
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_TES {
@@ -3765,13 +3701,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_TES()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_TES
 
 // @f4 0x142b55550
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_TES {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_TES()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_TES
 
 // @f4 0x142b55560
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TES {
@@ -3783,13 +3717,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TES()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TES
 
 // @f4 0x142b55570
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TES {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TES()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TES
 
 // @f4 0x142b55580
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TES {
@@ -3801,13 +3733,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TES()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TES
 
 // @f4 0x142b55590
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TES {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TES()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TES
 
 // @f4 0x142b555a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TES {
@@ -3819,13 +3749,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TES()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TES
 
 // @f4 0x142b555b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TES {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TES()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TES
 
 // @f4 0x142b555c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_TES {
@@ -3837,13 +3765,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedV
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_TES
 
 // @f4 0x142b555d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TES {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TES()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TES
 
 // @f4 0x142b555e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TES {
@@ -3855,13 +3781,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TR
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TES
 
 // @f4 0x142b555f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TES {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TES()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TES
 
 // @f4 0x142b55600
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TES {
@@ -4121,14 +4045,12 @@ void DestroyINISetting_uExterior_Cell_Buffer_General()
 }   // namespace ns_atexit_iExteriorBufferSize
 
 // @f4 0x142b56170
-namespace ns_atexit_BSTSingletonImplicit_instance_CellAttachDetachEventSource {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BSTSingletonImplicit_instance_CellAttachDetachEventSource;
 void BSTEventSource_CellAttachDetachEvent_dtor(void *object);
 
 void atexit_BSTSingletonImplicit_instance_CellAttachDetachEventSource() { BSTEventSource_CellAttachDetachEvent_dtor(&BSTSingletonImplicit_instance_CellAttachDetachEventSource); }
-}   // namespace ns_atexit_BSTSingletonImplicit_instance_CellAttachDetachEventSource
 
 // @f4 0x142b566c0
 namespace ns_atexit_LoadingStatusChanged_QEventSource_src {

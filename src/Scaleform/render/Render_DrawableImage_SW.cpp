@@ -9,16 +9,13 @@
 #include "shared/TargetStruct.h"
 
 // @f4 0x1423fb420
-namespace ns_Scaleform_Alg_Lerp_unsigned_char_float {
 int64_t Scaleform_Alg_Lerp_unsigned_char_float(uint8_t base, uint8_t offset, float scale)
 {
     int32_t difference = static_cast<int32_t>(offset) - static_cast<int32_t>(base);
     return static_cast<int64_t>(static_cast<float>(difference) * scale + static_cast<float>(base));
 }
-}   // namespace ns_Scaleform_Alg_Lerp_unsigned_char_float
 
 // @f4 0x1423fb450
-namespace ns_Scaleform_Array_ctor_Render {
 extern "C" TargetStruct* Scaleform_Array_ctor_Render(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -27,10 +24,8 @@ extern "C" TargetStruct* Scaleform_Array_ctor_Render(TargetStruct* self)
 
     return self;
 }
-}   // namespace ns_Scaleform_Array_ctor_Render
 
 // @f4 0x1423fb470
-namespace ns_Scaleform_ArrayBase_ctor_Point {
 extern "C" TargetStruct* Scaleform_ArrayBase_ctor_Point(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -39,10 +34,8 @@ extern "C" TargetStruct* Scaleform_ArrayBase_ctor_Point(TargetStruct* self)
 
     return self;
 }
-}   // namespace ns_Scaleform_ArrayBase_ctor_Point
 
 // @f4 0x1423fb490
-namespace ns_Scaleform_ArrayData_ctor_Point {
 extern "C" TargetStruct* Scaleform_ArrayData_ctor_Point(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -51,10 +44,8 @@ extern "C" TargetStruct* Scaleform_ArrayData_ctor_Point(TargetStruct* self)
 
     return self;
 }
-}   // namespace ns_Scaleform_ArrayData_ctor_Point
 
 // @f4 0x1423fb4b0
-namespace ns_Scaleform_ArrayDataBase_ctor_Point {
 extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_Point(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -63,7 +54,6 @@ extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_Point(TargetStruct* self)
 
     return self;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ctor_Point
 
 // @f4 0x1423fb4d0
 namespace ns_Scaleform_Render_Rect_long_ctor {
@@ -3509,7 +3499,6 @@ float LatticeNoise::SampleSmoothed(int32_t gridX, int32_t gridY) const
 }   // namespace ns_Scaleform_Render_PerlinGenerator_SmoothNoise
 
 // @f4 0x142b365b0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_DrawableImage_SW {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -3520,4 +3509,3 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_DrawableImage_SW

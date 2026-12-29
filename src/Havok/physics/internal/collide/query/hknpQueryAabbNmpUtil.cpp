@@ -69,7 +69,6 @@ unsigned int hknpQueryAabbNmpUtil::checkOverlapWithNmp(const hkAabb& queryAabb, 
 }   // namespace ns_hknpQueryAabbNmpUtil_checkOverlapWithNmp
 
 // @f4 0x1417c4670
-namespace ns_hknpQueryAabbNmpUtil_clearNmp {
 extern __m128 g_vectorfConstants_33_m128_f32_0;
 
 void hknpQueryAabbNmpUtil_clearNmp(__m128* out)
@@ -81,7 +80,6 @@ void hknpQueryAabbNmpUtil_clearNmp(__m128* out)
     __m128 shuffled = _mm_castsi128_ps(_mm_shuffle_epi32(mask, 0));
     out[1] = _mm_xor_ps(shuffled, out[0]);
 }
-}   // namespace ns_hknpQueryAabbNmpUtil_clearNmp
 
 // @f4 0x1417c46a0
 namespace ns_hknpQueryAabbNmpUtil_calcTIMWithNmp {

@@ -122,7 +122,6 @@ bool FOScriptFunctions_GetVATSValueFunction(QueryOwner* owner, void* request, Qu
 }   // namespace ns_FOScriptFunctions_GetVATSValueFunction
 
 // @f4 0x1404c6880
-namespace ns_FOScriptFunctions_lambda_13528328_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -135,7 +134,6 @@ bool FOScriptFunctions_lambda_13528328_operator_call(const uint32_t& key, void* 
     }
     return false;
 }
-}   // namespace ns_FOScriptFunctions_lambda_13528328_operator_call
 
 // @f4 0x1404c6900
 namespace ns_FOScriptFunctions_lambda_95f5d35c_operator_call {
@@ -154,7 +152,6 @@ bool FOScriptFunctions_lambda_95f5d35c_operator_call(const uint32_t& key, void* 
 }   // namespace ns_FOScriptFunctions_lambda_95f5d35c_operator_call
 
 // @f4 0x1404c6980
-namespace ns_FOScriptFunctions_lambda_b6a1f49a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
@@ -167,7 +164,6 @@ bool FOScriptFunctions_lambda_b6a1f49a_operator_call(const uint32_t& key, void* 
     }
     return false;
 }
-}   // namespace ns_FOScriptFunctions_lambda_b6a1f49a_operator_call
 
 // @f4 0x1404c6a10
 namespace ns_FOScriptFunctions_lambda_ea4cfa79_operator_call {
@@ -182,7 +178,6 @@ bool FOScriptFunctions_lambda_ea4cfa79_operator_call(void*, void* entry)
 }   // namespace ns_FOScriptFunctions_lambda_ea4cfa79_operator_call
 
 // @f4 0x1404c6a30
-namespace ns_FOScriptFunctions_lambda_ea4cfa79_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -193,7 +188,6 @@ bool FOScriptFunctions_lambda_ea4cfa79_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_FOScriptFunctions_lambda_ea4cfa79_helper_func_cdecl
 
 // @f4 0x1404c6a80
 namespace ns_FOScriptFunctions_lambda_4a332a25_operator_call {
@@ -272,7 +266,6 @@ bool FOScriptFunctions_lambda_0c93692c_operator_call(void* unused, Record** reco
 }   // namespace ns_FOScriptFunctions_lambda_0c93692c_operator_call
 
 // @f4 0x1404c6b80
-namespace ns_FOScriptFunctions_lambda_0c93692c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -289,7 +282,6 @@ bool FOScriptFunctions_lambda_0c93692c_helper_func_cdecl(ManagedObject* const& o
     }
     return true;
 }
-}   // namespace ns_FOScriptFunctions_lambda_0c93692c_helper_func_cdecl
 
 // @f4 0x1429d0c20
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOScriptFunctions {
@@ -312,7 +304,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOScri
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOScriptFunctions
 
 // @f4 0x1429d0c50
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FOScriptFunctions {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -320,7 +311,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_F
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FOScriptFunctions
 
 // @f4 0x1429d0c60
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOScriptFunctions {
@@ -337,7 +327,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOScriptFunct
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOScriptFunctions
 
 // @f4 0x1429d0c70
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOScriptFunctions {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -348,7 +337,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOScriptFuncti
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOScriptFunctions);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOScriptFunctions
 
 // @f4 0x1429d0c80
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOScriptFunctions {
@@ -365,7 +353,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOScriptFunctions()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOScriptFunctions
 
 // @f4 0x1429d0c90
-namespace ns_init_BSAttachTechniques_AttachTechniqueM_FOScriptFunctions {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -376,7 +363,6 @@ void init_BSAttachTechniques_AttachTechniqueM_FOScriptFunctions()
 {
     atexit_atonexit(atexit_BSAttachTechniques_AttachTechniqueM_FOScriptFunctions);
 }
-}   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_FOScriptFunctions
 
 // @f4 0x1429d0ca0
 namespace ns_init_DEG_15_FOScriptFunctions {
@@ -391,7 +377,6 @@ void init_DEG_15_FOScriptFunctions()
 }   // namespace ns_init_DEG_15_FOScriptFunctions
 
 // @f4 0x1429d0cc0
-namespace ns_init_DEG_1_FOScriptFunctions {
 extern float DEG_TO_RAD_FOScriptFunctions;
 extern float DEG_1_FOScriptFunctions;
 
@@ -399,7 +384,6 @@ void init_DEG_1_FOScriptFunctions()
 {
     DEG_1_FOScriptFunctions = DEG_TO_RAD_FOScriptFunctions;
 }
-}   // namespace ns_init_DEG_1_FOScriptFunctions
 
 // @f4 0x1429d0ce0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FOScriptFunctions {
@@ -413,7 +397,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_FOScriptFunctions()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FOScriptFunctions
 
 // @f4 0x1429d0cf0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_FOScriptFunctions {
 extern float fHk2BSScaleSC_FOScriptFunctions;
 extern float fBS2HkScaleSC_FOScriptFunctions;
 
@@ -422,7 +405,6 @@ float init_bhkConvert_fBS2HkScaleSC_FOScriptFunctions()
     fBS2HkScaleSC_FOScriptFunctions = 1.0f / fHk2BSScaleSC_FOScriptFunctions;
     return 1.0f / fHk2BSScaleSC_FOScriptFunctions;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_FOScriptFunctions
 
 // @f4 0x1429d0d10
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_FOScriptFunctions {
@@ -436,7 +418,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_FOScriptFunctions()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_FOScriptFunctions
 
 // @f4 0x1429d0d30
-namespace ns_init_Movement_Constants_fSmallAngleS_FOScriptFunctions {
 extern float DEG_1_FOScriptFunctions;
 extern float fSmallAngleS_FOScriptFunctions;
 
@@ -444,7 +425,6 @@ void init_Movement_Constants_fSmallAngleS_FOScriptFunctions()
 {
     fSmallAngleS_FOScriptFunctions = DEG_1_FOScriptFunctions;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_FOScriptFunctions
 
 // @f4 0x1429d0d50
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_FOScriptFunctions {
@@ -458,7 +438,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_FOScriptFunctions()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_FOScriptFunctions
 
 // @f4 0x1429d0d70
-namespace ns_init_bhkConvert_vBS2HkScaleSC_FOScriptFunctions {
 extern "C" float fBS2HkScaleSC_FOScriptFunctions;
 extern "C" float vBS2HkScaleSC_FOScriptFunctions;
 extern "C" float vBS2HkScaleSC_m128_f32_1_FOScriptFunctions;
@@ -472,7 +451,6 @@ void init_bhkConvert_vBS2HkScaleSC_FOScriptFunctions()
     vBS2HkScaleSC_m128_f32_1_FOScriptFunctions = v;
     vBS2HkScaleSC_m128_f32_2_FOScriptFunctions = v;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_FOScriptFunctions
 
 // @f4 0x1429d0da0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_FOScriptFunctions {
@@ -526,13 +504,11 @@ void ReleaseAllTableRefs()
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOScriptFunctions
 
 // @f4 0x142b6c180
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOScriptFunctions {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOScriptFunctions()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOScriptFunctions
 
 // @f4 0x142b6c190
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOScriptFunctions {
@@ -544,13 +520,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOScriptFunc
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOScriptFunctions
 
 // @f4 0x142b6c1a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOScriptFunctions {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOScriptFunctions()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOScriptFunctions
 
 // @f4 0x142b6c1b0
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_FOScriptFunctions {

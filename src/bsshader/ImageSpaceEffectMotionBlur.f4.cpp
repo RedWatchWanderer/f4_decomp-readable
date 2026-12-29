@@ -241,8 +241,6 @@ SettingT<INIPrefSettingCollection> bMBEnable("bMBEnable:Imagespace", true);
 }   // namespace ns_init_bMBEnable
 
 // @f4 0x142c0a5b0
-namespace ns_atexit_bMBEnable {
 // src: PC_PDB_2019 0x142b4d3e0: bMBEnable. One definition, two functions: its dynamic initializer 0x142b4d3e0 and its atexit
 // destructor 0x142c0a5b0.
 SettingT<INIPrefSettingCollection> bMBEnable("bMBEnable:Imagespace", true);
-}   // namespace ns_atexit_bMBEnable

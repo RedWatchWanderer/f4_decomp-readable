@@ -68,7 +68,6 @@ void LoadBinary(BSAnimNoteView* object, PairStream& stream)
 }   // namespace ns_BSAnimNote_LoadBinary
 
 // @f4 0x141c47cf0
-namespace ns_BSAnimNote_LinkObject {
 void NiObject_LinkObject();
 
 void BSAnimNote_LinkObject(void)
@@ -76,10 +75,8 @@ void BSAnimNote_LinkObject(void)
     NiObject_LinkObject();
     return;
 }
-}   // namespace ns_BSAnimNote_LinkObject
 
 // @f4 0x141c47d00
-namespace ns_BSAnimNote_RegisterStreamables {
 unsigned char NiObject_RegisterStreamables();
 
 bool BSAnimNote_RegisterStreamables()
@@ -87,7 +84,6 @@ bool BSAnimNote_RegisterStreamables()
     unsigned char result = NiObject_RegisterStreamables();
     return result != 0;
 }
-}   // namespace ns_BSAnimNote_RegisterStreamables
 
 // @f4 0x141c47d20
 namespace ns_BSAnimNote_SaveBinary {
@@ -148,14 +144,12 @@ void SaveBinary(BSAnimNoteView* object, PairStream& stream)
 }   // namespace ns_BSAnimNote_SaveBinary
 
 // @f4 0x141c47de0
-namespace ns_BSAnimNote_CreateClone {
 class BSAnimNote;
 
 BSAnimNote* BSAnimNote_CreateClone(BSAnimNote* self)
 {
     return self;
 }
-}   // namespace ns_BSAnimNote_CreateClone
 
 // @f4 0x141c47df0
 namespace ns_BSAnimNote_CopyMembers {
@@ -478,7 +472,6 @@ void SaveBinary(AnimNotesSaveView* notes, AnimNotesStream& stream)
 }   // namespace ns_BSAnimNotes_SaveBinary
 
 // @f4 0x141c480c0
-namespace ns_BSAnimNotes_IsEqual {
 void NiObject_IsEqual();
 
 void BSAnimNotes_IsEqual(void)
@@ -486,7 +479,6 @@ void BSAnimNotes_IsEqual(void)
     NiObject_IsEqual();
     return;
 }
-}   // namespace ns_BSAnimNotes_IsEqual
 
 // @f4 0x141c480d0
 namespace ns_BSAnimNotes_CreateObject {
@@ -546,14 +538,12 @@ NiObject* BSAnimNotes::CreateObject()
 }   // namespace ns_BSAnimNotes_CreateObject
 
 // @f4 0x141c48190
-namespace ns_BSAnimNotes_CreateClone {
 class BSAnimNotes;
 
 BSAnimNotes* BSAnimNotes_CreateClone(BSAnimNotes* self)
 {
     return self;
 }
-}   // namespace ns_BSAnimNotes_CreateClone
 
 // @f4 0x141c481a0
 namespace ns_BSAnimNotes_CopyMembers {
@@ -655,7 +645,6 @@ BSAnimNotes::~BSAnimNotes() throw()
 }   // namespace ns_BSAnimNotes_dtor
 
 // @f4 0x141c482c0
-namespace ns_CreateNS_BSAnimNotes_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSAnimNotes_CreateObject();
 
@@ -664,7 +653,6 @@ void CreateNS_BSAnimNotes_Create(void)
     BSAnimNotes_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSAnimNotes_Create
 
 // @f4 0x141c482d0
 namespace ns_NiBinaryStreamLoad_BSAnimNote_AnimNoteType {
@@ -781,7 +769,6 @@ void NiStreamSaveBinary_BSAnimNote_AnimNoteType(Object* object, void* context)
 }   // namespace ns_NiStreamSaveBinary_BSAnimNote_AnimNoteType
 
 // @f4 0x141c48380
-namespace ns_BSAnimNotes_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -801,7 +788,6 @@ void* BSAnimNotes_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSAnimNotes_scalar_deleting_dtor
 
 // @f4 0x141c483e0
 namespace ns_BSAnimNotes_GetRTTI {
@@ -821,7 +807,6 @@ const NiRTTI* BSAnimNotes::GetRTTI() const
 }   // namespace ns_BSAnimNotes_GetRTTI
 
 // @f4 0x142af1d50
-namespace ns_init_BSAnimNote_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSAnimNote_ms_RTTI;
@@ -833,10 +818,8 @@ void init_BSAnimNote_ms_RTTI()
 {
     NiRTTI_ctor(&BSAnimNote_ms_RTTI, "BSAnimNote", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_BSAnimNote_ms_RTTI
 
 // @f4 0x142af1d70
-namespace ns_init_BSAnimNotes_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSAnimNotes_ms_RTTI;
@@ -848,4 +831,3 @@ void init_BSAnimNotes_ms_RTTI()
 {
     NiRTTI_ctor(&BSAnimNotes_ms_RTTI, "BSAnimNotes", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_BSAnimNotes_ms_RTTI

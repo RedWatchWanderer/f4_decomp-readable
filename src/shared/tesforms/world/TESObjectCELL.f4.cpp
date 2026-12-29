@@ -13404,11 +13404,9 @@ SettingT<INISettingCollection> bAllowPluginPreCalcDataWipe("bAllowPluginPreCalcD
 }   // namespace ns_init_bAllowPluginPreCalcDataWipe
 
 // @f4 0x1429cc510
-namespace ns_init_bDefaultCOCPlacement {
 // src: PC_PDB_2019 0x1429cc510: bDefaultCOCPlacement. One definition, two functions: its dynamic initializer 0x1429cc510 and its atexit
 // destructor 0x142b693a0.
 SettingT<INISettingCollection> bDefaultCOCPlacement("bDefaultCOCPlacement:General", false);
-}   // namespace ns_init_bDefaultCOCPlacement
 
 // @f4 0x1429cc570
 namespace ns_init_bUseCombinedObjects {
@@ -13418,11 +13416,9 @@ SettingT<INISettingCollection> bUseCombinedObjects("bUseCombinedObjects:General"
 }   // namespace ns_init_bUseCombinedObjects
 
 // @f4 0x1429cc5d0
-namespace ns_init_bUseMultibounds {
 // src: PC_PDB_2019 0x1429cc5d0: bUseMultibounds. One definition, two functions: its dynamic initializer 0x1429cc5d0 and its atexit
 // destructor 0x142b69420.
 SettingT<INISettingCollection> bUseMultibounds("bUseMultibounds:General", true);
-}   // namespace ns_init_bUseMultibounds
 
 // @f4 0x1429cc650
 namespace ns_init_fFlickeringLightDistance {
@@ -13432,11 +13428,9 @@ SettingT<INISettingCollection> fFlickeringLightDistance("fFlickeringLightDistanc
 }   // namespace ns_init_fFlickeringLightDistance
 
 // @f4 0x1429cc740
-namespace ns_init_fSmallObjectSize {
 // src: PC_PDB_2019 0x1429cc740: fSmallObjectSize. One definition, two functions: its dynamic initializer 0x1429cc740 and its atexit
 // destructor 0x142b69540.
 SettingT<INISettingCollection> fSmallObjectSize("fSmallObjectSize:General", 100.0f);
-}   // namespace ns_init_fSmallObjectSize
 
 // @f4 0x1429cc7b0
 namespace ns_init_iMaxAnimatedRefDelayFrames {
@@ -13446,11 +13440,9 @@ SettingT<INISettingCollection> iMaxAnimatedRefDelayFrames("iMaxAnimatedRefDelayF
 }   // namespace ns_init_iMaxAnimatedRefDelayFrames
 
 // @f4 0x1429cc810
-namespace ns_init_iMaxAnimatedRefPhysicsDelayFrames {
 // src: PC_PDB_2019 0x1429cc810: iMaxAnimatedRefPhysicsDelayFrames. One definition, two functions: its dynamic initializer 0x1429cc810 and its atexit
 // destructor 0x142b695c0.
 SettingT<INISettingCollection> iMaxAnimatedRefPhysicsDelayFrames("iMaxAnimatedRefPhysicsDelayFrames:Animation", 1);
-}   // namespace ns_init_iMaxAnimatedRefPhysicsDelayFrames
 
 // @f4 0x1429cc870
 namespace ns_init_iMinAnimatedRefDelayFrames {
@@ -13460,11 +13452,9 @@ SettingT<INISettingCollection> iMinAnimatedRefDelayFrames("iMinAnimatedRefDelayF
 }   // namespace ns_init_iMinAnimatedRefDelayFrames
 
 // @f4 0x1429cc8d0
-namespace ns_init_iNumCellWorldExtents {
 // src: PC_PDB_2019 0x1429cc8d0: iNumCellWorldExtents. One definition, two functions: its dynamic initializer 0x1429cc8d0 and its atexit
 // destructor 0x142b69640.
 SettingT<INISettingCollection> iNumCellWorldExtents("iNumCellWorldExtents:Havok", 128);
-}   // namespace ns_init_iNumCellWorldExtents
 
 // @f4 0x1429cc9f0
 namespace ns_init_uDefaultCombinedObjectLevelsXY {
@@ -13474,11 +13464,9 @@ SettingT<INISettingCollection> uDefaultCombinedObjectLevelsXY("uDefaultCombinedO
 }   // namespace ns_init_uDefaultCombinedObjectLevelsXY
 
 // @f4 0x1429cca50
-namespace ns_init_uDefaultCombinedObjectLevelsZ {
 // src: PC_PDB_2019 0x1429cca50: uDefaultCombinedObjectLevelsZ. One definition, two functions: its dynamic initializer 0x1429cca50 and its atexit
 // destructor 0x142b69740.
 SettingT<INISettingCollection> uDefaultCombinedObjectLevelsZ("uDefaultCombinedObjectLevelsZ:General", 4u);
-}   // namespace ns_init_uDefaultCombinedObjectLevelsZ
 
 // @f4 0x1429ccab0
 namespace ns_init_uDistantObjectExtraHideDelayMS {
@@ -13488,11 +13476,9 @@ SettingT<INISettingCollection> uDistantObjectExtraHideDelayMS("uDistantObjectExt
 }   // namespace ns_init_uDistantObjectExtraHideDelayMS
 
 // @f4 0x142b69360
-namespace ns_atexit_bAllowPluginPreCalcDataWipe {
 // src: PC_PDB_2019 0x1429cc4b0: bAllowPluginPreCalcDataWipe. One definition, two functions: its dynamic initializer 0x1429cc4b0 and its atexit
 // destructor 0x142b69360.
 SettingT<INISettingCollection> bAllowPluginPreCalcDataWipe("bAllowPluginPreCalcDataWipe:General", true);
-}   // namespace ns_atexit_bAllowPluginPreCalcDataWipe
 
 // @f4 0x142b693a0
 namespace ns_atexit_bDefaultCOCPlacement {
@@ -13502,11 +13488,9 @@ SettingT<INISettingCollection> bDefaultCOCPlacement("bDefaultCOCPlacement:Genera
 }   // namespace ns_atexit_bDefaultCOCPlacement
 
 // @f4 0x142b693e0
-namespace ns_atexit_bUseCombinedObjects {
 // src: PC_PDB_2019 0x1429cc570: bUseCombinedObjects. One definition, two functions: its dynamic initializer 0x1429cc570 and its atexit
 // destructor 0x142b693e0.
 SettingT<INISettingCollection> bUseCombinedObjects("bUseCombinedObjects:General", true);
-}   // namespace ns_atexit_bUseCombinedObjects
 
 // @f4 0x142b69420
 namespace ns_atexit_bUseMultibounds {
@@ -13516,11 +13500,9 @@ SettingT<INISettingCollection> bUseMultibounds("bUseMultibounds:General", true);
 }   // namespace ns_atexit_bUseMultibounds
 
 // @f4 0x142b69500
-namespace ns_atexit_fFlickeringLightDistance {
 // src: PC_PDB_2019 0x1429cc650: fFlickeringLightDistance. One definition, two functions: its dynamic initializer 0x1429cc650 and its atexit
 // destructor 0x142b69500.
 SettingT<INISettingCollection> fFlickeringLightDistance("fFlickeringLightDistance:General", 1024.0f);
-}   // namespace ns_atexit_fFlickeringLightDistance
 
 // @f4 0x142b69540
 namespace ns_atexit_fSmallObjectSize {
@@ -13530,11 +13512,9 @@ SettingT<INISettingCollection> fSmallObjectSize("fSmallObjectSize:General", 100.
 }   // namespace ns_atexit_fSmallObjectSize
 
 // @f4 0x142b69580
-namespace ns_atexit_iMaxAnimatedRefDelayFrames {
 // src: PC_PDB_2019 0x1429cc7b0: iMaxAnimatedRefDelayFrames. One definition, two functions: its dynamic initializer 0x1429cc7b0 and its atexit
 // destructor 0x142b69580.
 SettingT<INISettingCollection> iMaxAnimatedRefDelayFrames("iMaxAnimatedRefDelayFrames:Animation", 1);
-}   // namespace ns_atexit_iMaxAnimatedRefDelayFrames
 
 // @f4 0x142b695c0
 namespace ns_atexit_iMaxAnimatedRefPhysicsDelayFrames {
@@ -13544,11 +13524,9 @@ SettingT<INISettingCollection> iMaxAnimatedRefPhysicsDelayFrames("iMaxAnimatedRe
 }   // namespace ns_atexit_iMaxAnimatedRefPhysicsDelayFrames
 
 // @f4 0x142b69600
-namespace ns_atexit_iMinAnimatedRefDelayFrames {
 // src: PC_PDB_2019 0x1429cc870: iMinAnimatedRefDelayFrames. One definition, two functions: its dynamic initializer 0x1429cc870 and its atexit
 // destructor 0x142b69600.
 SettingT<INISettingCollection> iMinAnimatedRefDelayFrames("iMinAnimatedRefDelayFrames:Animation", 1);
-}   // namespace ns_atexit_iMinAnimatedRefDelayFrames
 
 // @f4 0x142b69640
 namespace ns_atexit_iNumCellWorldExtents {
@@ -13590,11 +13568,9 @@ void atexit_sCellFactory()
 }   // namespace ns_atexit_sCellFactory
 
 // @f4 0x142b69700
-namespace ns_atexit_uDefaultCombinedObjectLevelsXY {
 // src: PC_PDB_2019 0x1429cc9f0: uDefaultCombinedObjectLevelsXY. One definition, two functions: its dynamic initializer 0x1429cc9f0 and its atexit
 // destructor 0x142b69700.
 SettingT<INISettingCollection> uDefaultCombinedObjectLevelsXY("uDefaultCombinedObjectLevelsXY:General", 2u);
-}   // namespace ns_atexit_uDefaultCombinedObjectLevelsXY
 
 // @f4 0x142b69740
 namespace ns_atexit_uDefaultCombinedObjectLevelsZ {
@@ -13604,8 +13580,6 @@ SettingT<INISettingCollection> uDefaultCombinedObjectLevelsZ("uDefaultCombinedOb
 }   // namespace ns_atexit_uDefaultCombinedObjectLevelsZ
 
 // @f4 0x142b69780
-namespace ns_atexit_uDistantObjectExtraHideDelayMS {
 // src: PC_PDB_2019 0x1429ccab0: uDistantObjectExtraHideDelayMS. One definition, two functions: its dynamic initializer 0x1429ccab0 and its atexit
 // destructor 0x142b69780.
 SettingT<INISettingCollection> uDistantObjectExtraHideDelayMS("uDistantObjectExtraHideDelayMS:LOD", 0u);
-}   // namespace ns_atexit_uDistantObjectExtraHideDelayMS

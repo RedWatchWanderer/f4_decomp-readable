@@ -162,7 +162,6 @@ void NiPSysAirFieldModifier_LoadBinary(NiPSysAirFieldModifier* self, NiStream* s
 }   // namespace ns_NiPSysAirFieldModifier_LoadBinary
 
 // @f4 0x141c68470
-namespace ns_NiPSysAirFieldModifier_LinkObject {
 void NiPSysFieldModifier_LinkObject();
 
 void NiPSysAirFieldModifier_LinkObject(void)
@@ -170,10 +169,8 @@ void NiPSysAirFieldModifier_LinkObject(void)
     NiPSysFieldModifier_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysAirFieldModifier_LinkObject
 
 // @f4 0x141c68480
-namespace ns_NiPSysAirFieldModifier_RegisterStreamables {
 void NiPSysFieldModifier_RegisterStreamables();
 
 void NiPSysAirFieldModifier_RegisterStreamables(void)
@@ -181,7 +178,6 @@ void NiPSysAirFieldModifier_RegisterStreamables(void)
     NiPSysFieldModifier_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysAirFieldModifier_RegisterStreamables
 
 // @f4 0x141c68490
 namespace ns_NiPSysAirFieldModifier_SaveBinary {
@@ -373,7 +369,6 @@ void NiPSysAirFieldModifier_ProcessClone(NiPSysAirFieldModifier* self, NiCloning
 }   // namespace ns_NiPSysAirFieldModifier_ProcessClone
 
 // @f4 0x141c699a0
-namespace ns_CreateNS_NiPSysAirFieldModifier_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysAirFieldModifier_CreateObject();
 
@@ -382,10 +377,8 @@ void CreateNS_NiPSysAirFieldModifier_Create(void)
     NiPSysAirFieldModifier_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysAirFieldModifier_Create
 
 // @f4 0x141c699d0
-namespace ns_NiPSysAirFieldModifier_scalar_deleting_dtor {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 
@@ -407,7 +400,6 @@ void* NiPSysAirFieldModifier_scalar_deleting_dtor(void* obj, int flags)
     }
     return obj;
 }
-}   // namespace ns_NiPSysAirFieldModifier_scalar_deleting_dtor
 
 // @f4 0x141c69a30
 namespace ns_NiPSysAirFieldModifier_GetRTTI {
@@ -427,7 +419,6 @@ const NiRTTI* NiPSysAirFieldModifier::GetRTTI() const
 }   // namespace ns_NiPSysAirFieldModifier_GetRTTI
 
 // @f4 0x142af2e30
-namespace ns_init_NiPSysAirFieldModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysAirFieldModifier_ms_RTTI;
@@ -439,4 +430,3 @@ void init_NiPSysAirFieldModifier_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysAirFieldModifier_ms_RTTI, "NiPSysAirFieldModifier", &NiPSysFieldModifier_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysAirFieldModifier_ms_RTTI

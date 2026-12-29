@@ -8,7 +8,6 @@
 #include <string.h>
 
 // @f4 0x1428a3190
-namespace ns_Umbra_MemInputStream_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -19,7 +18,6 @@ void Umbra_MemInputStream_dtor(void* self)
 {
     *(void**)self = Umbra_InputStream_vftable;
 }
-}   // namespace ns_Umbra_MemInputStream_dtor
 
 // @f4 0x1428f6f30
 namespace ns_Umbra_MemInputStream_read {

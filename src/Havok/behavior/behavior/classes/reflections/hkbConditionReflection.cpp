@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x142ae7d70
-namespace ns_init_hkbConditionClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -25,4 +24,3 @@ void hkClassInit_hkbCondition()
 {
     hkClass_ctor(&hkbConditionClass, "hkbCondition", &hkReferencedObjectClass_2, 0x10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbConditionClass

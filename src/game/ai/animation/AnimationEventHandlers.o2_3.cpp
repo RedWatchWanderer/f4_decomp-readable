@@ -4201,7 +4201,6 @@ void Destroy(BSTDerivedCreator<WeaponDetachHandler, IHandlerFunctor<Actor, BSFix
 }   // namespace ns_BSTDerivedCreator_Destroy_WeaponDetachHandler
 
 // @f4 0x140f8bd10
-namespace ns_BSTDerivedCreator_Destroy_WeaponDrawHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4231,7 +4230,6 @@ void Destroy(BSTDerivedCreator<WeaponDrawHandler, IHandlerFunctor<Actor, BSFixed
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_WeaponDrawHandler
 
 // @f4 0x140f8bd30
 namespace ns_BSTDerivedCreator_Destroy_WeaponFireHandler {
@@ -6201,7 +6199,6 @@ void atexit_AnimationEventHandlers_InitSDM_registerPlayerChairEnterHandler()
 }   // namespace ns_atexit_AnimationEventHandlers_InitSDM_registerPlayerChairEnterHandler
 
 // @f4 0x142be7ac0
-namespace ns_atexit_AnimationEventHandlers_InitSDM_registerPlayerFastEquipSoundHandler {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
@@ -6211,7 +6208,6 @@ void atexit_AnimationEventHandlers_InitSDM_registerPlayerFastEquipSoundHandler()
 {
     registerPlayerFastEquipSoundHandler = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 }
-}   // namespace ns_atexit_AnimationEventHandlers_InitSDM_registerPlayerFastEquipSoundHandler
 
 // @f4 0x142be7ad0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerPlayerFurnitureExitHandler {

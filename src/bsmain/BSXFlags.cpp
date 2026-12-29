@@ -194,7 +194,6 @@ Object* BSXFlags_ctor_int(Object* apThis, unsigned int auiArg1)
 }   // namespace ns_BSXFlags_ctor_int
 
 // @f4 0x141cadef0
-namespace ns_BSXFlags_Find {
 extern char BSXFlags_TagS;
 
 void* NiObjectNET_GetExtraData(void* object, void* table);
@@ -207,7 +206,6 @@ void* BSXFlags_Find(void* object)
     }
     return 0;
 }
-}   // namespace ns_BSXFlags_Find
 
 // @f4 0x141cadf10
 namespace ns_BSXFlags_Init {

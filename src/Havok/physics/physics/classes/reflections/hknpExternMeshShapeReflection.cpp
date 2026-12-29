@@ -7,7 +7,6 @@
 #include "shared/hkTypeInfo.h"
 
 // @f4 0x141e00ac0
-namespace ns_finishLoadedObjecthknpExternMeshShape {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpExternMeshShape_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -17,7 +16,6 @@ void finishLoadedObjecthknpExternMeshShape(void* apThis)
 	if (apThis)
 		hknpExternMeshShape_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthknpExternMeshShape
 
 // @f4 0x141e00ae0
 namespace ns_cleanupLoadedObjecthknpExternMeshShape {
@@ -56,7 +54,6 @@ void* getVtablehknpExternMeshShape()
 }   // namespace ns_getVtablehknpExternMeshShape
 
 // @f4 0x142b0e0d0
-namespace ns_init_hknpExternMeshShapeClass {
 extern unsigned char hknpExternMeshShape_Members[];
 extern unsigned char hknpExternMeshShapeEnums[];
 extern unsigned char hknpCompositeShapeClass[];
@@ -68,10 +65,8 @@ void init_hknpExternMeshShapeClass()
 {
     hkClass_ctor(hknpExternMeshShapeClass, "hknpExternMeshShape", hknpCompositeShapeClass, 112, 0, 0, hknpExternMeshShapeEnums, 1, hknpExternMeshShape_Members, 2, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hknpExternMeshShapeClass
 
 // @f4 0x142b0e140
-namespace ns_init_hknpExternMeshShapeGeometryClass {
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpExternMeshShapeGeometryClass[];
 
@@ -81,10 +76,8 @@ void init_hknpExternMeshShapeGeometryClass()
 {
     hkClass_ctor(hknpExternMeshShapeGeometryClass, "hknpExternMeshShapeGeometry", hkReferencedObjectClass_2, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpExternMeshShapeGeometryClass
 
 // @f4 0x142b0e1a0
-namespace ns_init_hknpExternMeshShapeTypeInfo {
 extern hkTypeInfo hknpExternMeshShapeTypeInfo;
 const void* getVtablehknpExternMeshShape();
 void finishLoadedObjecthknpExternMeshShape(void* object, int finishing);
@@ -101,4 +94,3 @@ void InitTypeInfo_hknpExternMeshShape()
     hknpExternMeshShapeTypeInfo.vtable = vtable;
     hknpExternMeshShapeTypeInfo.size = 0x70;
 }
-}   // namespace ns_init_hknpExternMeshShapeTypeInfo

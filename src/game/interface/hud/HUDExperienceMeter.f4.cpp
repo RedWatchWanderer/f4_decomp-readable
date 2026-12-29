@@ -702,8 +702,6 @@ SettingT<INISettingCollection> bWrapLevelPercentBetween("bWrapLevelPercentBetwee
 }   // namespace ns_init_bWrapLevelPercentBetween
 
 // @f4 0x142bc8a80
-namespace ns_atexit_bWrapLevelPercentBetween {
 // src: PC_PDB_2019 0x142a79e30: bWrapLevelPercentBetween. One definition, two functions: its dynamic initializer 0x142a79e30 and its atexit
 // destructor 0x142bc8a80.
 SettingT<INISettingCollection> bWrapLevelPercentBetween("bWrapLevelPercentBetween:Interface", true);
-}   // namespace ns_atexit_bWrapLevelPercentBetween

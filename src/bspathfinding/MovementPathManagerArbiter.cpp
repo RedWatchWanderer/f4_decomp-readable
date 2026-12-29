@@ -576,7 +576,6 @@ uint64_t MovementPathManagerArbiter_UnregisterWithController(uint64_t self)
 }   // namespace ns_MovementPathManagerArbiter_UnregisterWithController
 
 // @f4 0x1424ff360
-namespace ns_MovementPathManagerArbiter_UpdateSmallDelta {
 void MovementPathManagerArbiter_Update();
 
 void MovementPathManagerArbiter_UpdateSmallDelta(void)
@@ -584,7 +583,6 @@ void MovementPathManagerArbiter_UpdateSmallDelta(void)
     MovementPathManagerArbiter_Update();
     return;
 }
-}   // namespace ns_MovementPathManagerArbiter_UpdateSmallDelta
 
 // @f4 0x1424ff370
 namespace ns_MovementPathManagerArbiter_UpdateLargeDelta {
@@ -2199,7 +2197,6 @@ extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCoun
 }   // namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathCleared
 
 // @f4 0x1425010f0
-namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathComplete {
 extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathComplete(void* dest, void* src)
 {
     *(uint64_t*)dest = *(uint64_t*)src;
@@ -2207,7 +2204,6 @@ extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCoun
 
     return dest;
 }
-}   // namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathComplete
 
 // @f4 0x142501110
 namespace ns_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathFailed {
@@ -3280,7 +3276,6 @@ void* MovementPathManagerArbiter_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_MovementPathManagerArbiter_scalar_deleting_dtor
 
 // @f4 0x142501e50
-namespace ns_MovementPathManagerNullTracker_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3303,7 +3298,6 @@ void* MovementPathManagerNullTracker_scalar_deleting_dtor(void** self, uint32_t 
     }
     return self;
 }
-}   // namespace ns_MovementPathManagerNullTracker_scalar_deleting_dtor
 
 // @f4 0x142501ef0
 namespace ns_BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_Add {
@@ -3633,7 +3627,6 @@ StaticObject* BSTSingletonImplicit_MovementPathManagerNullTracker_QInstance()
 }   // namespace ns_BSTSingletonImplicit_MovementPathManagerNullTracker_QInstance
 
 // @f4 0x1425024e0
-namespace ns_BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3647,7 +3640,6 @@ void BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_RemoveFast(void* s
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x142b3a820
 namespace ns_init_IMovementPathManagerAgent_StageString {
@@ -3745,7 +3737,6 @@ void init_Movement_Constants_fSmallAngleS_MovementPathManagerArbiter()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementPathManagerArbiter
 
 // @f4 0x142b3aa50
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementPathManagerArbiter {
 extern float DEG_1_MovementPathManagerArbiter;
 extern float fSmallAngleSpeedS_MovementPathManagerArbiter;
 
@@ -3753,7 +3744,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementPathManagerArbiter()
 {
     fSmallAngleSpeedS_MovementPathManagerArbiter = DEG_1_MovementPathManagerArbiter;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementPathManagerArbiter
 
 // @f4 0x142c02740
 namespace ns_atexit_IMovementPathManagerAgent_StageString {

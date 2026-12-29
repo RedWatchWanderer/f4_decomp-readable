@@ -55,7 +55,6 @@ BSMaterialManager::BSMaterialManager()
 }   // namespace ns_BSMaterialManager_ctor
 
 // @f4 0x14285fae0
-namespace ns_BSMaterialManager_dtor {
 extern unsigned char bActive;
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 
@@ -64,7 +63,6 @@ void BSMaterialManager_dtor()
     bActive = 0;
     BSTSingletonSDMBase_pinstanceS_BSMaterialManager = 0;
 }
-}   // namespace ns_BSMaterialManager_dtor
 
 // @f4 0x14285fb00
 namespace ns_BSMaterialManager_RegisterMaterial {
@@ -368,7 +366,6 @@ void BSMaterialManager::UnregisterMaterial(BSShaderMaterial *apMaterial) {
 }   // namespace ns_BSMaterialManager_UnregisterMaterial
 
 // @f4 0x1428600e0
-namespace ns_AcquireRead {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 
 static inline long CompareExchange(volatile long* addr, volatile long& exchange, volatile long& comparand)
@@ -411,7 +408,6 @@ void AcquireRead(volatile long* lock, uint32_t* spin)
         cur &= 0x7fffffff;
     }
 }
-}   // namespace ns_AcquireRead
 
 // @f4 0x142860190
 namespace ns_AcquireWrite {

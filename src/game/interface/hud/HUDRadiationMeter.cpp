@@ -127,7 +127,6 @@ bool HUDRadiationMeter_lambda_4ab58f07_operator_call(void* context, ManagedObjec
 }   // namespace ns_HUDRadiationMeter_lambda_4ab58f07_operator_call
 
 // @f4 0x140aa7ab0
-namespace ns_HUDRadiationMeter_lambda_4ab58f07_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -144,7 +143,6 @@ bool HUDRadiationMeter_lambda_4ab58f07_helper_func_cdecl(ManagedObject* const& o
     }
     return true;
 }
-}   // namespace ns_HUDRadiationMeter_lambda_4ab58f07_helper_func_cdecl
 
 // @f4 0x140aa7b30
 namespace ns_HUDRadiationMeter_lambda_c3b96594_operator_call {
@@ -263,7 +261,6 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_CurrentRadsDisplayMagnitude(void* ap
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_CurrentRadsDisplayMagnitude
 
 // @f4 0x140aa7d70
-namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CurrentRadsDisplayMagnitude {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadsDisplayMagnitude[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude;
 void* BSTGlobalEvent_EventSource_ctor_CurrentRadsDisplayMagnitude(void*, void*);
@@ -275,7 +272,6 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CurrentRadsDisplayMagnitude(vo
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude = BSTGlobalEvent_EventSource_ctor_CurrentRadsDisplayMagnitude(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadsDisplayMagnitude, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CurrentRadsDisplayMagnitude
 
 // @f4 0x140aa7da0
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_CurrentRadsDisplayMagnitude {
@@ -1212,7 +1208,6 @@ void* DeleteEventSourceOfCurrentRadsDisplayMagnitude(void* object, uint32_t flag
 }   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_CurrentRadsDisplayMagnitude
 
 // @f4 0x140aa8c00
-namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_CurrentRadsDisplayMagnitude {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_dtor(void* object);
@@ -1234,7 +1229,6 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventCurrentRadsDisplayMagni
     }
     return object;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_CurrentRadsDisplayMagnitude
 
 // @f4 0x140aa8c70
 namespace ns_HUDRadiationMeter_scalar_deleting_dtor {
@@ -1892,7 +1886,6 @@ void BSTArray_RemoveFast_BSTEventSink_CurrentRadsDisplayMagnitude(void* storage,
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_CurrentRadsDisplayMagnitude
 
 // @f4 0x140aa9820
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_CurrentRadsDisplayMagnitude {
 void BSTArray_RemoveFast_BSTValueRequestEvent_CurrentRadsDisplayMagnitude(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1906,7 +1899,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_CurrentRadsDisplayMagnitude(void* 
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_CurrentRadsDisplayMagnitude
 
 // @f4 0x140aa9880
 namespace ns_BSStringT_char_16_FixedLengthMemoryManagementPol_SPrintF {

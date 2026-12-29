@@ -26,7 +26,6 @@ void png_save_uint_32(Color* color, uint32_t value)
 }   // namespace ns_png_save_uint_32
 
 // @f4 0x14247ec20
-namespace ns_png_save_int_32 {
 // Writes a 32-bit value into four bytes, most significant byte first.
 void png_save_int_32(unsigned char* bytes, int value)
 {
@@ -35,15 +34,11 @@ void png_save_int_32(unsigned char* bytes, int value)
     bytes[2] = (unsigned char)(value >> 8);
     bytes[3] = (unsigned char)value;
 }
-}   // namespace ns_png_save_int_32
 
 // @f4 0x14247ec40
-namespace ns_png_save_uint_16 {
 void png_save_uint_16(uint8_t* buf, unsigned int i) { buf[0] = (uint8_t)((i >> 8) & 0xff); buf[1] = (uint8_t)(i & 0xff); }
-}   // namespace ns_png_save_uint_16
 
 // @f4 0x14247edd0
-namespace ns_png_write_chunk_data {
 void png_calculate_crc(void*, void*, void*);
 void png_write_data();
 
@@ -58,7 +53,6 @@ void png_write_chunk_data(void* object, void* object2, void* object3)
         }
     }
 }
-}   // namespace ns_png_write_chunk_data
 
 // @f4 0x14247ee20
 namespace ns_png_write_chunk_end {
@@ -138,7 +132,6 @@ void png_write_complete_chunk(PngState* context, void* data, const void* extra, 
 }   // namespace ns_png_write_complete_chunk
 
 // @f4 0x14247ef30
-namespace ns_png_write_chunk {
 uint64_t png_write_complete_chunk(uint64_t, uint32_t, uint64_t, uint64_t);
 
 uint64_t png_write_chunk(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
@@ -149,7 +142,6 @@ uint64_t png_write_chunk(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t a
     const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arg2 + 0x3);
     return png_write_complete_chunk(arg1, (static_cast<uint32_t>(value4) | (((((static_cast<uint32_t>(value2) << 8) | static_cast<uint32_t>(value1)) << 8) | static_cast<uint32_t>(value3)) << 8)), arg3, arg4);
 }
-}   // namespace ns_png_write_chunk
 
 // @f4 0x14247fd40
 namespace ns_png_write_IDAT {

@@ -31,7 +31,6 @@ void init_hkClassVersion3_Members()
 }   // namespace ns_init_hkClassVersion3_Members
 
 // @f4 0x142ae69d0
-namespace ns_init_hkClassEnumItemVersion1Class {
 extern unsigned char hkClassEnumVersion1_Item_Members[];
 extern unsigned char hkClassEnumItemVersion1Class[];
 
@@ -41,7 +40,6 @@ void init_hkClassEnumItemVersion1Class()
 {
     hkClass_ctor(hkClassEnumItemVersion1Class, "hkClassEnumItem", 0, 16, 0, 0, 0, 0, hkClassEnumVersion1_Item_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkClassEnumItemVersion1Class
 
 // @f4 0x142ae6a30
 namespace ns_init_hkClassEnumVersion1Class {
@@ -57,7 +55,6 @@ void init_hkClassEnumVersion1Class()
 }   // namespace ns_init_hkClassEnumVersion1Class
 
 // @f4 0x142ae6a90
-namespace ns_init_hkClassMemberVersion1Class {
 extern unsigned char hkClassMemberVersion1Enums[];
 extern unsigned char hkClassMemberVersion1Class_Members[];
 extern unsigned char hkClassMemberVersion1Class[];
@@ -68,7 +65,6 @@ void init_hkClassMemberVersion1Class()
 {
     hkClass_ctor(hkClassMemberVersion1Class, "hkClassMember", 0, 32, 0, 0, hkClassMemberVersion1Enums, 3, hkClassMemberVersion1Class_Members, 8, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkClassMemberVersion1Class
 
 // @f4 0x142ae6b00
 namespace ns_init_hkClassMemberVersion1Class_Members {
@@ -85,7 +81,6 @@ void* init_hkClassMemberVersion1Class_Members()
 }   // namespace ns_init_hkClassMemberVersion1Class_Members
 
 // @f4 0x142ae6b20
-namespace ns_init_hkClassMemberVersion3Class {
 extern unsigned char hkClassMemberVersion3Enums[];
 extern unsigned char hkClassMemberVersion3_Members[];
 extern unsigned char hkClassMemberVersion3Class[];
@@ -96,7 +91,6 @@ void init_hkClassMemberVersion3Class()
 {
     hkClass_ctor(hkClassMemberVersion3Class, "hkClassMember", 0, 40, 0, 0, hkClassMemberVersion3Enums, 3, hkClassMemberVersion3_Members, 9, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkClassMemberVersion3Class
 
 // @f4 0x142ae6b90
 namespace ns_init_hkClassVersion1Class {
@@ -124,7 +118,6 @@ void hkClassInit_hkClass()
 }   // namespace ns_init_hkClassVersion1Class
 
 // @f4 0x142ae6bf0
-namespace ns_init_hkClassVersion2Class {
 // Havok reflection types used by the hkClass constructor (forward declarations only).
 struct hkClass;
 struct hkClassEnum;
@@ -171,7 +164,6 @@ void init_hkClassVersion2Class()
         0u,
         0u);
 }
-}   // namespace ns_init_hkClassVersion2Class
 
 // @f4 0x142ae6c50
 namespace ns_init_hkClassVersion3Class {

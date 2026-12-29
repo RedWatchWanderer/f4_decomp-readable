@@ -869,7 +869,6 @@ void BSTSingletonSDM_InitSDM_ApplyColorUpdateEvent(void* apArg1)
 }   // namespace ns_BSTSingletonSDM_InitSDM_ApplyColorUpdateEvent
 
 // @f4 0x1420f30a0
-namespace ns_BSTSingletonSDMBase_InitSDM_ApplyColorUpdateEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent;
 void* BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_ctor(void*, void*);
@@ -881,7 +880,6 @@ void BSTSingletonSDMBase_InitSDM_ApplyColorUpdateEvent(void* apArg1)
         BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent = BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_ApplyColorUpdateEvent
 
 // @f4 0x1420f30d0
 namespace ns_IsInArray_ApplyColorUpdateEvent_ArrayEqualFunctor {
@@ -1378,7 +1376,6 @@ uint32_t BSTEventSinkApplyColorUpdateEventPtrArray::AddUninitialized()
 }   // namespace ns_BSTArray_AddUninitialized_ApplyColorUpdateEvent
 
 // @f4 0x1420f3aa0
-namespace ns_BSTObjectArena_Begin_BSGFxShaderFXTarget {
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundary280(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
@@ -1404,7 +1401,6 @@ uint64_t* BuildChunkIteratorAtBoundary280(const uintptr_t* fields, uint64_t* res
     result[1] = selected[1];
     return result;
 }
-}   // namespace ns_BSTObjectArena_Begin_BSGFxShaderFXTarget
 
 // @f4 0x1420f3b10
 namespace ns_BSTArray_BSTEventSink_ApplyColorUpdateEvent_BSTArrayHeapAllocator_Clear {

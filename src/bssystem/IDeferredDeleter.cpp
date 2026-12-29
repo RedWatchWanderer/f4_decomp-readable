@@ -3310,7 +3310,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
 #pragma pop_macro("zmemzero")
 
 // @f4 0x141b65b40
-namespace ns_deflateInit {
 // addr: 0x141b65b40
 // src: reasoned from disassembly of argument forwarding
 
@@ -3320,7 +3319,6 @@ void deflateInit_2(void* arg0, void* arg1, void* arg2, uint32_t arg3)
 {
     deflateInit2_2(arg0, arg1, 8, 15, 8, 0, arg2, arg3);
 }
-}   // namespace ns_deflateInit
 
 // @f4 0x141b65b80
 namespace ns_deflateParams {
@@ -20763,7 +20761,6 @@ void IGCQueuePtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t
 }   // namespace ns_BSTArray_IGCQueue_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x141b67050
-namespace ns_BSTArray_IGCQueue_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_IGCQueue_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -20777,4 +20774,3 @@ void BSTArray_IGCQueue_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t 
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_IGCQueue_BSTArrayHeapAllocator_RemoveFast

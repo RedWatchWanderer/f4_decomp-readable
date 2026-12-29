@@ -125,7 +125,6 @@ bool ChannelSet::BSLODMultiIndexTriShape_GetRenderable(uint32_t first, uint32_t 
 }   // namespace ns_BSLODMultiIndexTriShape_GetRenderable
 
 // @f4 0x1428dd5a0
-namespace ns_BSLODMultiIndexTriShape_GetStartIndex {
 int BSLODMultiIndexTriShape_GetStartIndex(__int64 obj, int value, int value2)
 {
     unsigned int value4;
@@ -169,7 +168,6 @@ int BSLODMultiIndexTriShape_GetStartIndex(__int64 obj, int value, int value2)
     }
     return value3 + (value3 << 1);
 }
-}   // namespace ns_BSLODMultiIndexTriShape_GetStartIndex
 
 // @f4 0x1428dd640
 namespace ns_BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode {
@@ -241,7 +239,6 @@ AlignedResource* BSLODMultiIndexTriShape_scalar_deleting_dtor(AlignedResource* r
 }   // namespace ns_BSLODMultiIndexTriShape_scalar_deleting_dtor
 
 // @f4 0x1428dd760
-namespace ns_BSLODMultiIndexTriShape_GetRTTI {
 class NiRTTI;
 class BSLODMultiIndexTriShape;
 extern const NiRTTI BSLODMultiIndexTriShape_ms_RTTI;
@@ -251,7 +248,6 @@ const NiRTTI* BSLODMultiIndexTriShape_GetRTTI(const BSLODMultiIndexTriShape*)
 {
     return &BSLODMultiIndexTriShape_ms_RTTI;
 }
-}   // namespace ns_BSLODMultiIndexTriShape_GetRTTI
 
 // @f4 0x142b502d0
 namespace ns_init_BSLODMultiIndexTriShape_ms_RTTI {

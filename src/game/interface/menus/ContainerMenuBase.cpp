@@ -976,7 +976,6 @@ int ContainerMenuBase_lambda_de12c324_helper_func_cdecl(Closable221* self)
 }   // namespace ns_ContainerMenuBase_lambda_de12c324_helper_func_cdecl
 
 // @f4 0x140b0c6e0
-namespace ns_ContainerMenuBase_lambda_617a4a14_operator_call {
 uint64_t BGSInventoryItem_GetDisplayFullName_uint(uint64_t, uint32_t);
 
 uint32_t ContainerMenuBase_lambda_617a4a14_operator_call(uint64_t self, uint64_t apItem1, uint64_t auiStackID1, uint64_t apItem2, uint64_t auiStackID2)
@@ -995,7 +994,6 @@ uint32_t ContainerMenuBase_lambda_617a4a14_operator_call(uint64_t self, uint64_t
     }
     return result;
 }
-}   // namespace ns_ContainerMenuBase_lambda_617a4a14_operator_call
 
 // @f4 0x140b0c760
 namespace ns_ContainerMenuBase_lambda_617a4a14_helper_func_cdecl {
@@ -1484,7 +1482,6 @@ bool ContainerMenuBase_lambda_d778071f_operator_call(void* context, ManagedObjec
 }   // namespace ns_ContainerMenuBase_lambda_d778071f_operator_call
 
 // @f4 0x140b0d300
-namespace ns_ContainerMenuBase_lambda_d778071f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1501,7 +1498,6 @@ bool ContainerMenuBase_lambda_d778071f_helper_func_cdecl(ManagedObject* const& o
     }
     return true;
 }
-}   // namespace ns_ContainerMenuBase_lambda_d778071f_helper_func_cdecl
 
 // @f4 0x140b0d360
 namespace ns_ContainerMenuBase_lambda_750f171f_operator_call {
@@ -3692,7 +3688,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ContainerMenuBase()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ContainerMenuBase
 
 // @f4 0x142a83060
-namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ContainerMenuBase {
 extern float DEG_15_ContainerMenuBase;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_ContainerMenuBase;
 
@@ -3700,7 +3695,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 {
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_ContainerMenuBase = DEG_15_ContainerMenuBase;
 }
-}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ContainerMenuBase
 
 // @f4 0x142a83080
 namespace ns_init_Movement_Constants_fSmallAngleS_ContainerMenuBase {

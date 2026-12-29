@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142af2de0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysAirFieldInheritVelocityCtlr {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysAirFieldInheritVelocityCtlr;
@@ -19,10 +18,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysAirFieldInheritVelocityCtlr()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysAirFieldInheritVelocityCtlr = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysAirFieldInheritVelocityCtlr
 
 // @f4 0x142af2e00
-namespace ns_init_ISQRT_FACTOR_NiPSysAirFieldInheritVelocityCtlr {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -40,4 +37,3 @@ void init_ISQRT_FACTOR_NiPSysAirFieldInheritVelocityCtlr()
 
     ISQRT_FACTOR_NiPSysAirFieldInheritVelocityCtlr = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysAirFieldInheritVelocityCtlr

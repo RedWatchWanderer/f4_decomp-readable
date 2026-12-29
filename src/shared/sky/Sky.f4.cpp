@@ -2120,11 +2120,9 @@ SettingT<GameSettingCollection> fAuroraFadeIn("fAutoraFadeIn", 20.0f);
 }   // namespace ns_init_fAuroraFadeIn
 
 // @f4 0x1429da8f0
-namespace ns_init_fAuroraFadeInStart {
 // src: PC_PDB_2019 0x1429da8f0: fAuroraFadeInStart. One definition, two functions: its dynamic initializer 0x1429da8f0 and its atexit
 // destructor 0x142b70cd0.
 SettingT<GameSettingCollection> fAuroraFadeInStart("fAuroraFadeInStart", 19.5f);
-}   // namespace ns_init_fAuroraFadeInStart
 
 // @f4 0x1429da960
 namespace ns_init_fAuroraFadeOut {
@@ -2148,11 +2146,9 @@ SettingT<GameSettingCollection> fMasserAngleFadeEnd("fMasserAngleFadeEnd", 10.0f
 }   // namespace ns_init_fMasserAngleFadeEnd
 
 // @f4 0x1429dabd0
-namespace ns_init_fMasserAngleShadowEarlyFade {
 // src: PC_PDB_2019 0x1429dabd0: fMasserAngleShadowEarlyFade. One definition, two functions: its dynamic initializer 0x1429dabd0 and its atexit
 // destructor 0x142b70e50.
 SettingT<GameSettingCollection> fMasserAngleShadowEarlyFade("fMasserAngleShadowEarlyFade", 0.5f);
-}   // namespace ns_init_fMasserAngleShadowEarlyFade
 
 // @f4 0x1429dac40
 namespace ns_init_fMasserSpeed {
@@ -2176,11 +2172,9 @@ SettingT<GameSettingCollection> fSecondsBetweenWindowUpdate("fSecondsBetweenWind
 }   // namespace ns_init_fSecondsBetweenWindowUpdate
 
 // @f4 0x1429dadb0
-namespace ns_init_fSecundaAngleFadeEnd {
 // src: PC_PDB_2019 0x1429dadb0: fSecundaAngleFadeEnd. One definition, two functions: its dynamic initializer 0x1429dadb0 and its atexit
 // destructor 0x142b70f50.
 SettingT<GameSettingCollection> fSecundaAngleFadeEnd("fSecundaAngleFadeEnd", 10.0f);
-}   // namespace ns_init_fSecundaAngleFadeEnd
 
 // @f4 0x1429dae20
 namespace ns_init_fSecundaAngleFadeStart {
@@ -2204,11 +2198,9 @@ SettingT<GameSettingCollection> fSecundaSpeed("fSecundaSpeed", 0.3f);
 }   // namespace ns_init_fSecundaSpeed
 
 // @f4 0x1429dafe0
-namespace ns_init_fSkyStaticFadeLength {
 // src: PC_PDB_2019 0x1429dafe0: fSkyStaticFadeLength. One definition, two functions: its dynamic initializer 0x1429dafe0 and its atexit
 // destructor 0x142b71090.
 SettingT<INISettingCollection> fSkyStaticFadeLength("fSkyStaticFadeLength:Weather", 1000.0f);
-}   // namespace ns_init_fSkyStaticFadeLength
 
 // @f4 0x1429db100
 namespace ns_init_fUnderwaterFullDepth {
@@ -2232,11 +2224,9 @@ SettingT<GameSettingCollection> fWeatherDurationMin("fWeatherDurationMin", 1.0f)
 }   // namespace ns_init_fWeatherDurationMin
 
 // @f4 0x1429db250
-namespace ns_init_fWeatherFlashAmbient {
 // src: PC_PDB_2019 0x1429db250: fWeatherFlashAmbient. One definition, two functions: its dynamic initializer 0x1429db250 and its atexit
 // destructor 0x142b711d0.
 SettingT<GameSettingCollection> fWeatherFlashAmbient("fWeatherFlashAmbient", 0.3f);
-}   // namespace ns_init_fWeatherFlashAmbient
 
 // @f4 0x1429db2c0
 namespace ns_init_fWeatherFlashDirectional {
@@ -2260,11 +2250,9 @@ SettingT<GameSettingCollection> fWeatherTransAccel("fWeatherTransAccel", 4.0f);
 }   // namespace ns_init_fWeatherTransAccel
 
 // @f4 0x1429db410
-namespace ns_init_fWeatherTransMax {
 // src: PC_PDB_2019 0x1429db410: fWeatherTransMax. One definition, two functions: its dynamic initializer 0x1429db410 and its atexit
 // destructor 0x142b712d0.
 SettingT<GameSettingCollection> fWeatherTransMax("fWeatherTransMax", 1.0f);
-}   // namespace ns_init_fWeatherTransMax
 
 // @f4 0x1429db480
 namespace ns_init_fWeatherTransMin {
@@ -2288,11 +2276,9 @@ SettingT<INISettingCollection> fWindInteriorCellSpeed("fWindInteriorCellSpeed:We
 }   // namespace ns_init_fWindInteriorCellSpeed
 
 // @f4 0x1429db5d0
-namespace ns_init_fWindInteriorCellTurbulence {
 // src: PC_PDB_2019 0x1429db5d0: fWindInteriorCellTurbulence. One definition, two functions: its dynamic initializer 0x1429db5d0 and its atexit
 // destructor 0x142b713d0.
 SettingT<INISettingCollection> fWindInteriorCellTurbulence("fWindInteriorCellTurbulence:Weather", 0.1f);
-}   // namespace ns_init_fWindInteriorCellTurbulence
 
 // @f4 0x1429db640
 namespace ns_init_fWindLowestFrequency {
@@ -2316,11 +2302,9 @@ SettingT<INISettingCollection> fWindSpeedLowestLowMultiplier("fWindSpeedLowestLo
 }   // namespace ns_init_fWindSpeedLowestLowMultiplier
 
 // @f4 0x1429db790
-namespace ns_init_iMasserSize {
 // src: PC_PDB_2019 0x1429db790: iMasserSize. One definition, two functions: its dynamic initializer 0x1429db790 and its atexit
 // destructor 0x142b714d0.
 SettingT<GameSettingCollection> iMasserSize("iMasserSize", 94);
-}   // namespace ns_init_iMasserSize
 
 // @f4 0x1429db7f0
 namespace ns_init_iSecundaSize {
@@ -2344,11 +2328,9 @@ SettingT<INISettingCollection> bPrecipitation("bPrecipitation:Weather", true);
 }   // namespace ns_atexit_bPrecipitation
 
 // @f4 0x142b70c90
-namespace ns_atexit_fAuroraFadeIn {
 // src: PC_PDB_2019 0x1429da880: fAuroraFadeIn. One definition, two functions: its dynamic initializer 0x1429da880 and its atexit
 // destructor 0x142b70c90.
 SettingT<GameSettingCollection> fAuroraFadeIn("fAutoraFadeIn", 20.0f);
-}   // namespace ns_atexit_fAuroraFadeIn
 
 // @f4 0x142b70cd0
 namespace ns_atexit_fAuroraFadeInStart {
@@ -2372,11 +2354,9 @@ SettingT<GameSettingCollection> fAuroraFadeOutStart("fAuroraFadeOutStart", 5.0f)
 }   // namespace ns_atexit_fAuroraFadeOutStart
 
 // @f4 0x142b70d90
-namespace ns_atexit_fLightingTransitionDuration {
 // src: PC_PDB_2019 0x1429daa80: fLightingTransitionDuration. One definition, two functions: its dynamic initializer 0x1429daa80 and its atexit
 // destructor 0x142b70d90.
 SettingT<GameSettingCollection> fLightingTransitionDuration("fRoomLightingTransitionDuration", 3.0f);
-}   // namespace ns_atexit_fLightingTransitionDuration
 
 // @f4 0x142b70dd0
 namespace ns_atexit_fMasserAngleFadeEnd {
@@ -2400,11 +2380,9 @@ SettingT<GameSettingCollection> fMasserAngleShadowEarlyFade("fMasserAngleShadowE
 }   // namespace ns_atexit_fMasserAngleShadowEarlyFade
 
 // @f4 0x142b70e90
-namespace ns_atexit_fMasserSpeed {
 // src: PC_PDB_2019 0x1429dac40: fMasserSpeed. One definition, two functions: its dynamic initializer 0x1429dac40 and its atexit
 // destructor 0x142b70e90.
 SettingT<GameSettingCollection> fMasserSpeed("fMasserSpeed", 0.25f);
-}   // namespace ns_atexit_fMasserSpeed
 
 // @f4 0x142b70ed0
 namespace ns_atexit_fMasserZOffset {
@@ -2428,11 +2406,9 @@ SettingT<GameSettingCollection> fSecundaAngleFadeEnd("fSecundaAngleFadeEnd", 10.
 }   // namespace ns_atexit_fSecundaAngleFadeEnd
 
 // @f4 0x142b70f90
-namespace ns_atexit_fSecundaAngleFadeStart {
 // src: PC_PDB_2019 0x1429dae20: fSecundaAngleFadeStart. One definition, two functions: its dynamic initializer 0x1429dae20 and its atexit
 // destructor 0x142b70f90.
 SettingT<GameSettingCollection> fSecundaAngleFadeStart("fSecundaAngleFadeStart", 5.0f);
-}   // namespace ns_atexit_fSecundaAngleFadeStart
 
 // @f4 0x142b70fd0
 namespace ns_atexit_fSecundaAngleShadowEarlyFade {
@@ -2456,11 +2432,9 @@ SettingT<INISettingCollection> fSkyStaticFadeLength("fSkyStaticFadeLength:Weathe
 }   // namespace ns_atexit_fSkyStaticFadeLength
 
 // @f4 0x142b71110
-namespace ns_atexit_fUnderwaterFullDepth {
 // src: PC_PDB_2019 0x1429db100: fUnderwaterFullDepth. One definition, two functions: its dynamic initializer 0x1429db100 and its atexit
 // destructor 0x142b71110.
 SettingT<GameSettingCollection> fUnderwaterFullDepth("fUnderwaterFullDepth", 1000.0f);
-}   // namespace ns_atexit_fUnderwaterFullDepth
 
 // @f4 0x142b71150
 namespace ns_atexit_fWeatherDurationMax {
@@ -2484,11 +2458,9 @@ SettingT<GameSettingCollection> fWeatherFlashAmbient("fWeatherFlashAmbient", 0.3
 }   // namespace ns_atexit_fWeatherFlashAmbient
 
 // @f4 0x142b71210
-namespace ns_atexit_fWeatherFlashDirectional {
 // src: PC_PDB_2019 0x1429db2c0: fWeatherFlashDirectional. One definition, two functions: its dynamic initializer 0x1429db2c0 and its atexit
 // destructor 0x142b71210.
 SettingT<GameSettingCollection> fWeatherFlashDirectional("fWeatherFlashDirectional", 1.0f);
-}   // namespace ns_atexit_fWeatherFlashDirectional
 
 // @f4 0x142b71250
 namespace ns_atexit_fWeatherFlashDuration {
@@ -2512,11 +2484,9 @@ SettingT<GameSettingCollection> fWeatherTransMax("fWeatherTransMax", 1.0f);
 }   // namespace ns_atexit_fWeatherTransMax
 
 // @f4 0x142b71310
-namespace ns_atexit_fWeatherTransMin {
 // src: PC_PDB_2019 0x1429db480: fWeatherTransMin. One definition, two functions: its dynamic initializer 0x1429db480 and its atexit
 // destructor 0x142b71310.
 SettingT<GameSettingCollection> fWeatherTransMin("fWeatherTransMin", 0.01f);
-}   // namespace ns_atexit_fWeatherTransMin
 
 // @f4 0x142b71350
 namespace ns_atexit_fWindHighestFrequency {
@@ -2540,11 +2510,9 @@ SettingT<INISettingCollection> fWindInteriorCellTurbulence("fWindInteriorCellTur
 }   // namespace ns_atexit_fWindInteriorCellTurbulence
 
 // @f4 0x142b71410
-namespace ns_atexit_fWindLowestFrequency {
 // src: PC_PDB_2019 0x1429db640: fWindLowestFrequency. One definition, two functions: its dynamic initializer 0x1429db640 and its atexit
 // destructor 0x142b71410.
 SettingT<INISettingCollection> fWindLowestFrequency("fWindLowestFrequency:Weather", 0.5f);
-}   // namespace ns_atexit_fWindLowestFrequency
 
 // @f4 0x142b71450
 namespace ns_atexit_fWindSpeedHighestHighMultiplier {
@@ -2568,8 +2536,6 @@ SettingT<GameSettingCollection> iMasserSize("iMasserSize", 94);
 }   // namespace ns_atexit_iMasserSize
 
 // @f4 0x142b71510
-namespace ns_atexit_iSecundaSize {
 // src: PC_PDB_2019 0x1429db7f0: iSecundaSize. One definition, two functions: its dynamic initializer 0x1429db7f0 and its atexit
 // destructor 0x142b71510.
 SettingT<GameSettingCollection> iSecundaSize("iSecundaSize", 40);
-}   // namespace ns_atexit_iSecundaSize

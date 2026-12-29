@@ -9,11 +9,9 @@
 #include "fields/hknpVehicleWheelCollide.h"
 
 // @f4 0x141e09b80
-namespace ns_cleanupLoadedObjecthknpVehicleLinearCastWheelCollideWheelState {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthknpVehicleLinearCastWheelCollideWheelState() {
 }
-}   // namespace ns_cleanupLoadedObjecthknpVehicleLinearCastWheelCollideWheelState
 
 // @f4 0x141e09b90
 namespace ns_finishLoadedObjecthknpVehicleLinearCastWheelCollide {
@@ -63,11 +61,9 @@ void* getVtablehknpVehicleLinearCastWheelCollide()
 }   // namespace ns_getVtablehknpVehicleLinearCastWheelCollide
 
 // @f4 0x141e09bf0
-namespace ns_hkArrayUtil_destruct_hknpVehicleLinearCastWheelCollide_WheelState {
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_destruct_hknpVehicleLinearCastWheelCollide_WheelState() {
 }
-}   // namespace ns_hkArrayUtil_destruct_hknpVehicleLinearCastWheelCollide_WheelState
 
 // @f4 0x141e09c00
 namespace ns_hkArray_ctor_hknpVehicleLinearCastWheelCollide {
@@ -128,7 +124,6 @@ uint64_t * hknpVehicleLinearCastWheelCollide_ctor(uint64_t *self,int f)
 }   // namespace ns_hknpVehicleLinearCastWheelCollide_ctor
 
 // @f4 0x141e09c60
-namespace ns_hknpVehicleWheelCollide_ctor {
 extern uint8_t hknpVehicleWheelCollide_vftable[];
 
 uint64_t * hknpVehicleWheelCollide_ctor(uint64_t *self,int f)
@@ -139,7 +134,6 @@ uint64_t * hknpVehicleWheelCollide_ctor(uint64_t *self,int f)
   }
   return self;
 }
-}   // namespace ns_hknpVehicleWheelCollide_ctor
 
 // @f4 0x141e09c80
 namespace ns_hkArray_dtor_hknpVehicleLinearCastWheelCollide {
@@ -180,7 +174,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hknpVehicleLinearCastWheelCollide
 
 // @f4 0x141e09d10
-namespace ns_hknpVehicleLinearCastWheelCollide_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -194,10 +187,8 @@ void hknpVehicleLinearCastWheelCollide_operator_delete(GameObject* object, uint6
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpVehicleLinearCastWheelCollide_operator_delete
 
 // @f4 0x141e09d60
-namespace ns_hknpVehicleWheelCollide_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -211,7 +202,6 @@ void hknpVehicleWheelCollide_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpVehicleWheelCollide_operator_delete
 
 // @f4 0x141e09dc0
 namespace ns_hknpVehicleLinearCastWheelCollide_scalar_deleting_dtor {
@@ -345,14 +335,11 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpVehicleLinearCastWheelCollide
 
 // @f4 0x141e09f60
-namespace ns_hknpVehicleWheelCollide_wheelCollideCallback {
 // Empty stub: returns immediately without touching any state.
 void hknpVehicleWheelCollide_wheelCollideCallback() {
 }
-}   // namespace ns_hknpVehicleWheelCollide_wheelCollideCallback
 
 // @f4 0x142b12cc0
-namespace ns_init_hknpVehicleLinearCastWheelCollideClass {
 extern unsigned char hknpVehicleLinearCastWheelCollideClass_Members[];
 extern unsigned char hknpVehicleWheelCollideClass[];
 extern unsigned char hknpVehicleLinearCastWheelCollideClass[];
@@ -363,7 +350,6 @@ void init_hknpVehicleLinearCastWheelCollideClass()
 {
     hkClass_ctor(hknpVehicleLinearCastWheelCollideClass, "hknpVehicleLinearCastWheelCollide", hknpVehicleWheelCollideClass, 56, 0, 0, 0, 0, hknpVehicleLinearCastWheelCollideClass_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpVehicleLinearCastWheelCollideClass
 
 // @f4 0x142b12d30
 namespace ns_init_hknpVehicleLinearCastWheelCollideTypeInfo {
@@ -392,7 +378,6 @@ void init_hknpVehicleLinearCastWheelCollideTypeInfo()
 }   // namespace ns_init_hknpVehicleLinearCastWheelCollideTypeInfo
 
 // @f4 0x142b12d90
-namespace ns_init_hknpVehicleLinearCastWheelCollideWheelStateClass {
 extern unsigned char hknpVehicleLinearCastWheelCollide_WheelStateClass_Members[];
 extern unsigned char hknpVehicleLinearCastWheelCollideWheelStateClass[];
 
@@ -402,4 +387,3 @@ void init_hknpVehicleLinearCastWheelCollideWheelStateClass()
 {
     hkClass_ctor(hknpVehicleLinearCastWheelCollideWheelStateClass, "hknpVehicleLinearCastWheelCollideWheelState", 0, 128, 0, 0, 0, 0, hknpVehicleLinearCastWheelCollide_WheelStateClass_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpVehicleLinearCastWheelCollideWheelStateClass

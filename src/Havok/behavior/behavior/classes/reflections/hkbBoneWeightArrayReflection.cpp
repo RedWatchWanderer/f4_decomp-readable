@@ -42,14 +42,12 @@ void cleanupLoadedObjecthkbBoneWeightArray(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbBoneWeightArray
 
 // @f4 0x141a89fc0
-namespace ns_getVtablehkbBoneWeightArray {
 extern unsigned char hkbBoneWeightArray_vftable[];
 
 void* getVtablehkbBoneWeightArray()
 {
     return hkbBoneWeightArray_vftable;
 }
-}   // namespace ns_getVtablehkbBoneWeightArray
 
 // @f4 0x141a89fd0
 namespace ns_hkbBoneWeightArray_ctor_hkFinishLoadedObjectFlag {
@@ -86,7 +84,6 @@ void* hkbBoneWeightArray_operator_new_hkbBoneWeightArrayReflection(unsigned __in
 }   // namespace ns_hkbBoneWeightArray_operator_new_hkbBoneWeightArrayReflection
 
 // @f4 0x142ae92a0
-namespace ns_init_hkbBoneWeightArrayClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -110,7 +107,6 @@ void hkClassInit_hkbBoneWeightArray()
     hkClass_ctor(&hkbBoneWeightArrayClass, "hkbBoneWeightArray", &hkbBindableClass, 0x40, 0, 0,
                   0, 0, hkbBoneWeightArrayClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbBoneWeightArrayClass
 
 // @f4 0x142ae9310
 namespace ns_init_hkbBoneWeightArrayTypeInfo {

@@ -6,7 +6,6 @@
 #include "fields/NiAccumulator.h"
 
 // @f4 0x141bda5b0
-namespace ns_NiAccumulator_CopyMembers {
 void NiObject_CopyMembers();
 
 void NiAccumulator_CopyMembers(void)
@@ -14,10 +13,8 @@ void NiAccumulator_CopyMembers(void)
     NiObject_CopyMembers();
     return;
 }
-}   // namespace ns_NiAccumulator_CopyMembers
 
 // @f4 0x141bda5c0
-namespace ns_NiAccumulator_LoadBinary {
 void NiObject_LoadBinary();
 
 void NiAccumulator_LoadBinary(void)
@@ -25,10 +22,8 @@ void NiAccumulator_LoadBinary(void)
     NiObject_LoadBinary();
     return;
 }
-}   // namespace ns_NiAccumulator_LoadBinary
 
 // @f4 0x141bda5d0
-namespace ns_NiAccumulator_LinkObject {
 void NiObject_LinkObject();
 
 void NiAccumulator_LinkObject(void)
@@ -36,10 +31,8 @@ void NiAccumulator_LinkObject(void)
     NiObject_LinkObject();
     return;
 }
-}   // namespace ns_NiAccumulator_LinkObject
 
 // @f4 0x141bda5e0
-namespace ns_NiAccumulator_RegisterStreamables {
 void NiObject_RegisterStreamables();
 
 void NiAccumulator_RegisterStreamables(void)
@@ -47,10 +40,8 @@ void NiAccumulator_RegisterStreamables(void)
     NiObject_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiAccumulator_RegisterStreamables
 
 // @f4 0x141bda5f0
-namespace ns_NiAccumulator_SaveBinary {
 void NiObject_SaveBinary();
 
 void NiAccumulator_SaveBinary(void)
@@ -58,10 +49,8 @@ void NiAccumulator_SaveBinary(void)
     NiObject_SaveBinary();
     return;
 }
-}   // namespace ns_NiAccumulator_SaveBinary
 
 // @f4 0x141bda600
-namespace ns_NiAccumulator_IsEqual {
 void NiObject_IsEqual();
 
 void NiAccumulator_IsEqual(void)
@@ -69,7 +58,6 @@ void NiAccumulator_IsEqual(void)
     NiObject_IsEqual();
     return;
 }
-}   // namespace ns_NiAccumulator_IsEqual
 
 // @f4 0x141bda610
 namespace ns_NiAccumulator_ctor {
@@ -105,12 +93,10 @@ void NiAccumulator_StartAccumulating(UnkObject* self, void* value) {
 }   // namespace ns_NiAccumulator_StartAccumulating
 
 // @f4 0x141bda650
-namespace ns_NiAccumulator_FinishAccumulating {
 void NiAccumulator_FinishAccumulating(void* rcx)
 {
     *(void* *)&((fields::NiAccumulator *)rcx)->m_pkCamera = nullptr;
 }
-}   // namespace ns_NiAccumulator_FinishAccumulating
 
 // @f4 0x141bda660
 namespace ns_NiAccumulator_IsAccumulating {
@@ -141,7 +127,6 @@ void NiAccumulator_dtor(Obj* self) { self->m_vt = &NiRefObject_vftable; _Interlo
 }   // namespace ns_NiAccumulator_dtor
 
 // @f4 0x141bda690
-namespace ns_NiAccumulator_scalar_deleting_dtor {
 extern volatile long NiRefObject_ms_uiObjects;
 extern const void* const NiRefObject_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -161,7 +146,6 @@ void* DeleteNiAccumulator(void* object, uint32_t flags) {
     }
     return object;
 }
-}   // namespace ns_NiAccumulator_scalar_deleting_dtor
 
 // @f4 0x141bda6f0
 namespace ns_NiAccumulator_GetRTTI {
@@ -181,17 +165,14 @@ const NiRTTI* NiAccumulator::GetRTTI() const
 }   // namespace ns_NiAccumulator_GetRTTI
 
 // @f4 0x141bda700
-namespace ns_NiAccumulator_RegisterObject {
 class NiAccumulator;
 
 bool NiAccumulator_RegisterObject(const NiAccumulator*)
 {
     return false;
 }
-}   // namespace ns_NiAccumulator_RegisterObject
 
 // @f4 0x142af0360
-namespace ns_init_NiAccumulator_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiAccumulator_ms_RTTI;
@@ -203,4 +184,3 @@ void init_NiAccumulator_ms_RTTI()
 {
     NiRTTI_ctor(&NiAccumulator_ms_RTTI, "NiAccumulator", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_NiAccumulator_ms_RTTI

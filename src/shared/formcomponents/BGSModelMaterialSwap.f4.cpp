@@ -68,8 +68,6 @@ SettingT<INISettingCollection> bRenamePropertiesOnMaterialSwap("bRenamePropertie
 }   // namespace ns_init_bRenamePropertiesOnMaterialSwap
 
 // @f4 0x142b52890
-namespace ns_atexit_bRenamePropertiesOnMaterialSwap {
 // src: PC_PDB_2019 0x1429a2920: bRenamePropertiesOnMaterialSwap. One definition, two functions: its dynamic initializer 0x1429a2920 and its atexit
 // destructor 0x142b52890.
 SettingT<INISettingCollection> bRenamePropertiesOnMaterialSwap("bRenamePropertiesOnMaterialSwap:General", false);
-}   // namespace ns_atexit_bRenamePropertiesOnMaterialSwap

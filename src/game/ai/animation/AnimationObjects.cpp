@@ -1641,7 +1641,6 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_1c70347b(Object* object, void** v
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_1c70347b
 
 // @f4 0x140f8f0c0
-namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_29f7c148 {
 struct TraversalVisitor;
 
 int AnimationObjects_lambda_29f7c148_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -1668,7 +1667,6 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_29f7c148(TraversalNode* node, Tra
     }
     return result;
 }
-}   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_29f7c148
 
 // @f4 0x140f8f190
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_9220d0f5 {
@@ -2144,7 +2142,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_AnimationObjects
 
 // @f4 0x142ab3790
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationObjects {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationObjects();
 
@@ -2152,7 +2149,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationObje
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationObjects);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationObjects
 
 // @f4 0x142ab37a0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationObjects {
@@ -2189,7 +2185,6 @@ void init_DEG_15_AnimationObjects()
 }   // namespace ns_init_DEG_15_AnimationObjects
 
 // @f4 0x142ab37e0
-namespace ns_init_DEG_1_AnimationObjects {
 extern float DEG_TO_RAD_AnimationObjects;
 extern float DEG_1_AnimationObjects;
 
@@ -2197,7 +2192,6 @@ void init_DEG_1_AnimationObjects()
 {
     DEG_1_AnimationObjects = DEG_TO_RAD_AnimationObjects;
 }
-}   // namespace ns_init_DEG_1_AnimationObjects
 
 // @f4 0x142ab3800
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationObjects {
@@ -2234,7 +2228,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_AnimationObjects()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_AnimationObjects
 
 // @f4 0x142ab3850
-namespace ns_init_Movement_Constants_fSmallAngleS_AnimationObjects {
 extern float DEG_1_AnimationObjects;
 extern float fSmallAngleS_AnimationObjects;
 
@@ -2242,7 +2235,6 @@ void init_Movement_Constants_fSmallAngleS_AnimationObjects()
 {
     fSmallAngleS_AnimationObjects = DEG_1_AnimationObjects;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_AnimationObjects
 
 // @f4 0x142ab3870
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_AnimationObjects {
@@ -2321,13 +2313,11 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Ani
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AnimationObjects
 
 // @f4 0x142be7e00
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationObjects {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationObjects()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationObjects
 
 // @f4 0x142be7e10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationObjects {

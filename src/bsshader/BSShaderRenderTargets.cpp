@@ -382,7 +382,6 @@ bool BSShaderRenderTargets_lambda_d5f144a1_operator_call(void*, void** handle)
 }   // namespace ns_BSShaderRenderTargets_lambda_d5f144a1_operator_call
 
 // @f4 0x142897670
-namespace ns_BSShaderRenderTargets_lambda_d5f144a1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -391,7 +390,6 @@ bool BSShaderRenderTargets_lambda_d5f144a1_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_BSShaderRenderTargets_lambda_d5f144a1_helper_func_cdecl
 
 // @f4 0x142b4ee80
 namespace ns_init_uPipboyTargetWidth {

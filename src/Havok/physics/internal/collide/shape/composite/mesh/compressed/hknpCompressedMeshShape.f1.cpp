@@ -6,7 +6,6 @@
 // @f4 0x1415e7700
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkcdClosestPointLineLine {
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 // src: PC_PDB_2019 0x1415e7700
@@ -27,6 +26,5 @@ unsigned hkcdClosestPointLineLine(hkVector4f const& A,hkVector4f const& dA,hkVec
  u=(t*R-S2)/D2;
  return mask.anyIsSet();
 }
-}   // namespace ns_hkcdClosestPointLineLine
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")

@@ -1373,11 +1373,9 @@ SettingT<INISettingCollection> iDebugTextLeftRightOffset("iDebugTextLeftRightOff
 }   // namespace ns_init_iDebugTextLeftRightOffset
 
 // @f4 0x142b15cc0
-namespace ns_init_iDebugTextTopBottomOffset {
 // src: PC_PDB_2019 0x142b15cc0: iDebugTextTopBottomOffset. One definition, two functions: its dynamic initializer 0x142b15cc0 and its atexit
 // destructor 0x142c015c0.
 SettingT<INISettingCollection> iDebugTextTopBottomOffset("iDebugTextTopBottomOffset:Display", 20);
-}   // namespace ns_init_iDebugTextTopBottomOffset
 
 // @f4 0x142b15d60
 namespace ns_init_xDebugTextColor {
@@ -1387,11 +1385,9 @@ SettingT<INISettingCollection> xDebugTextColor("rDebugTextColor:Menu", 429469951
 }   // namespace ns_init_xDebugTextColor
 
 // @f4 0x142c01580
-namespace ns_atexit_iDebugTextLeftRightOffset {
 // src: PC_PDB_2019 0x142b15c60: iDebugTextLeftRightOffset. One definition, two functions: its dynamic initializer 0x142b15c60 and its atexit
 // destructor 0x142c01580.
 SettingT<INISettingCollection> iDebugTextLeftRightOffset("iDebugTextLeftRightOffset:Display", 10);
-}   // namespace ns_atexit_iDebugTextLeftRightOffset
 
 // @f4 0x142c015c0
 namespace ns_atexit_iDebugTextTopBottomOffset {
@@ -1401,8 +1397,6 @@ SettingT<INISettingCollection> iDebugTextTopBottomOffset("iDebugTextTopBottomOff
 }   // namespace ns_atexit_iDebugTextTopBottomOffset
 
 // @f4 0x142c01640
-namespace ns_atexit_xDebugTextColor {
 // src: PC_PDB_2019 0x142b15d60: xDebugTextColor. One definition, two functions: its dynamic initializer 0x142b15d60 and its atexit
 // destructor 0x142c01640.
 SettingT<INISettingCollection> xDebugTextColor("rDebugTextColor:Menu", 4294699519u);
-}   // namespace ns_atexit_xDebugTextColor

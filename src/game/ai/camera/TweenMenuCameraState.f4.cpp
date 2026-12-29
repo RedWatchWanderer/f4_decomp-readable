@@ -3,36 +3,26 @@
 #include "Setting.h"
 
 // @f4 0x142bf0120
-namespace ns_atexit_fTweenCamRotAngle {
 // src: PC_PDB_2019 0x142ac5fa0: fTweenCamRotAngle. One definition, two functions: its dynamic initializer 0x142ac5fa0 and its atexit
 // destructor 0x142bf0120.
 SettingT<INISettingCollection> fTweenCamRotAngle("fTweenCamRotAngle:Camera", 0.05f);
-}   // namespace ns_atexit_fTweenCamRotAngle
 
 // @f4 0x142bf0160
-namespace ns_atexit_fTweenCamRotClosingSpeed {
 // src: PC_PDB_2019 0x142ac6010: fTweenCamRotClosingSpeed. One definition, two functions: its dynamic initializer 0x142ac6010 and its atexit
 // destructor 0x142bf0160.
 SettingT<INISettingCollection> fTweenCamRotClosingSpeed("fTweenCamRotClosingSpeed:Camera", 10.0f);
-}   // namespace ns_atexit_fTweenCamRotClosingSpeed
 
 // @f4 0x142bf01a0
-namespace ns_atexit_fTweenCamRotSpeed {
 // src: PC_PDB_2019 0x142ac6080: fTweenCamRotSpeed. One definition, two functions: its dynamic initializer 0x142ac6080 and its atexit
 // destructor 0x142bf01a0.
 SettingT<INISettingCollection> fTweenCamRotSpeed("fTweenCamRotSpeed:Camera", 4.0f);
-}   // namespace ns_atexit_fTweenCamRotSpeed
 
 // @f4 0x142bf01e0
-namespace ns_atexit_fTweenCamZoomFOVMod {
 // src: PC_PDB_2019 0x142ac60f0: fTweenCamZoomFOVMod. One definition, two functions: its dynamic initializer 0x142ac60f0 and its atexit
 // destructor 0x142bf01e0.
 SettingT<INISettingCollection> fTweenCamZoomFOVMod("fTweenCamZoomFOVMod:Camera", 10.0f);
-}   // namespace ns_atexit_fTweenCamZoomFOVMod
 
 // @f4 0x142bf0220
-namespace ns_atexit_fTweenCamZoomSpeed {
 // src: PC_PDB_2019 0x142ac6160: fTweenCamZoomSpeed. One definition, two functions: its dynamic initializer 0x142ac6160 and its atexit
 // destructor 0x142bf0220.
 SettingT<INISettingCollection> fTweenCamZoomSpeed("fTweenCamZoomSpeed:Camera", 25.0f);
-}   // namespace ns_atexit_fTweenCamZoomSpeed

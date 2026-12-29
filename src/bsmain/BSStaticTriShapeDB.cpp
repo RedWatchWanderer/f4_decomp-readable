@@ -1385,7 +1385,6 @@ bool BSStaticTriShapeDB_lambda_4336fd2a_operator_call(HandleOwner* owner, void**
 }   // namespace ns_BSStaticTriShapeDB_lambda_4336fd2a_operator_call
 
 // @f4 0x141c84520
-namespace ns_BSStaticTriShapeDB_lambda_02472ac0_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -1395,7 +1394,6 @@ bool BSStaticTriShapeDB_lambda_02472ac0_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_BSStaticTriShapeDB_lambda_02472ac0_operator_call
 
 // @f4 0x141c84540
 namespace ns_BSStaticTriShapeDB_lambda_02472ac0_helper_func_cdecl {
@@ -4463,7 +4461,6 @@ uint8_t* InitializeFields0And8And10(uint8_t* fields) {
 }   // namespace ns_BSStaticTriShapeDB_Index_Entry_ctor_2
 
 // @f4 0x141c86f50
-namespace ns_BSTBTreePolicy_EntryAccum_ctor_BSSHA1 {
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And10And18And20And28(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -4474,7 +4471,6 @@ uint8_t* InitializeFields0And8And10And18And20And28(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 40) = 0;
     return fields;
 }
-}   // namespace ns_BSTBTreePolicy_EntryAccum_ctor_BSSHA1
 
 // @f4 0x141c86f70
 namespace ns_BSTBTreePolicy_ExtractValueFunctor_ctor {
@@ -5781,7 +5777,6 @@ extern "C" Copy* BSTBTreePolicy_EntryAccum_operator_assign_BSSHA1(Copy* self, Co
 }   // namespace ns_BSTBTreePolicy_EntryAccum_operator_assign_BSSHA1
 
 // @f4 0x141c87f60
-namespace ns_BSSHA1_Value_operator_assign {
 extern "C" {
     size_t __imp_memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 }
@@ -5801,7 +5796,6 @@ void* BSSHA1_Value_operator_assign(void* param_rcx, void* param_rdx) {
 
     return param_rcx;
 }
-}   // namespace ns_BSSHA1_Value_operator_assign
 
 // @f4 0x141c881b0
 namespace ns_BSSHA1_Value_operator_le {
@@ -6539,7 +6533,6 @@ uint32_t Unknown::BSTArray_Add_BSStaticTriShapeDB(Unknown_Item& item)
 }   // namespace ns_BSTArray_Add_BSStaticTriShapeDB_48
 
 // @f4 0x141c88b60
-namespace ns_BSTObjectArena_Add_Builder {
 void* BSTObjectArena_Reserve_Builder(void*, void*);
 
 int BSTObjectArena_Add_Builder(void* apArg1, void* apArg2)
@@ -6553,7 +6546,6 @@ int BSTObjectArena_Add_Builder(void* apArg1, void* apArg2)
     value--;
     return value;
 }
-}   // namespace ns_BSTObjectArena_Add_Builder
 
 // @f4 0x141c88b90
 namespace ns_BSTObjectArena_Add_CpuBuffer {
@@ -7954,12 +7946,10 @@ void BSQueuedResourceCollection_DoClearHandles_BSStaticTriShapeDB(void* apArg1)
 }   // namespace ns_BSQueuedResourceCollection_DoClearHandles_BSStaticTriShapeDB
 
 // @f4 0x141c8a210
-namespace ns_BSStaticTriShapeDB_CsgStream_DoClone {
 // Does nothing (an empty override or callback).
 void BSStaticTriShapeDB_CsgStream_DoClone()
 {
 }
-}   // namespace ns_BSStaticTriShapeDB_CsgStream_DoClone
 
 // @f4 0x141c8a220
 namespace ns_BSStaticTriShapeDB_CsgStream_DoClose {
@@ -8534,7 +8524,6 @@ uint32_t ClearQwordOutputAt0AndReturn8(const void*, const void*, const void*, ui
 }   // namespace ns_BSStaticTriShapeDB_CsgStream_DoWrite
 
 // @f4 0x141c8a8a0
-namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BSStaticTriShapeDB {
 void* BSResource_EntryBucketQueue_Process_BSStaticTriShapeDB(void* part, void** object);
 
 // src: reasoned; BSResource_EntryBucketQueue_Process_BSStaticTriShapeDB on the +0x240600 part with the address of a copy of the object pointer. Name unknown.
@@ -8543,7 +8532,6 @@ void* BSResource_EntryDBBase_FlushReleaseQueue_BSStaticTriShapeDB(char* object)
     void* self = object;
     return BSResource_EntryBucketQueue_Process_BSStaticTriShapeDB(object + 0x240600, &self);
 }
-}   // namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BSStaticTriShapeDB
 
 // @f4 0x141c8a8c0
 namespace ns_BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_FlushReleases_bool {
@@ -8945,7 +8933,6 @@ void *PoolStub::PopFreeNode()
 }   // namespace ns_BSTBTreePolicy_NewNode_BSSHA1
 
 // @f4 0x141c8b080
-namespace ns_BSBTreeFile_BPTree_NewPage_BSStaticTriShapeDB {
 uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t);
 
 uint64_t BSBTreeFile_BPTree_NewPage_BSStaticTriShapeDB(uint64_t self, uint64_t arResult)
@@ -8958,7 +8945,6 @@ uint64_t BSBTreeFile_BPTree_NewPage_BSStaticTriShapeDB(uint64_t self, uint64_t a
     *reinterpret_cast<uint64_t*>(arResult) = value4;
     return callResult1;
 }
-}   // namespace ns_BSBTreeFile_BPTree_NewPage_BSStaticTriShapeDB
 
 // @f4 0x141c8b0b0
 namespace ns_BSBTreeFile_BPTree_NewRoot_BSStaticTriShapeDB {
@@ -11138,7 +11124,6 @@ void* BSTArray_begin_BSStaticTriShapeDB(Source* self, void* out)
 }   // namespace ns_BSTArray_begin_BSStaticTriShapeDB
 
 // @f4 0x141c8d5d0
-namespace ns_BSTArray_end_BSStaticTriShapeDB {
 extern "C" uint64_t* BSTArray_end_BSStaticTriShapeDB(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -11152,7 +11137,6 @@ extern "C" uint64_t* BSTArray_end_BSStaticTriShapeDB(SourceStruct* self, uint64_
 
     return dest;
 }
-}   // namespace ns_BSTArray_end_BSStaticTriShapeDB
 
 // @f4 0x141c8d600
 namespace ns_BSStaticTriShapeDB_CsgStream_zscrapAllocate {

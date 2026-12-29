@@ -269,14 +269,12 @@ bool TESRegionDataObjects_Validate(const TESRegionDataObjects*)
 }   // namespace ns_TESRegionDataObjects_Validate
 
 // @f4 0x14028f4f0
-namespace ns_TESRegionDataObjects_lambda_16d23c2d_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESRegionDataObjects_lambda_16d23c2d_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_TESRegionDataObjects_lambda_16d23c2d_ctor
 
 // @f4 0x14028f500
 namespace ns_TESRegionDataObjects_lambda_16d23c2d_operator_call {
@@ -295,7 +293,6 @@ bool TESRegionDataObjects_lambda_16d23c2d_operator_call(const uint32_t& key, voi
 }   // namespace ns_TESRegionDataObjects_lambda_16d23c2d_operator_call
 
 // @f4 0x14028f590
-namespace ns_TESRegionDataObjects_lambda_53a00842_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -304,7 +301,6 @@ bool TESRegionDataObjects_lambda_53a00842_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_TESRegionDataObjects_lambda_53a00842_operator_call
 
 // @f4 0x14028f5b0
 namespace ns_TESRegionDataObjects_lambda_53a00842_helper_func_cdecl {
@@ -381,14 +377,12 @@ unsigned int TESRegionDataObjects_GetGeneratedObjects(UnkObject* self) {
 }   // namespace ns_TESRegionDataObjects_GetGeneratedObjects
 
 // @f4 0x14028f680
-namespace ns_TESRegionDataObjects_GetID {
 class TESRegionDataObjects;
 
 unsigned int TESRegionDataObjects_GetID(const TESRegionDataObjects*)
 {
     return 0x2u;
 }
-}   // namespace ns_TESRegionDataObjects_GetID
 
 // @f4 0x14028f690
 namespace ns_TESRegionDataObjects_GetObjectList {

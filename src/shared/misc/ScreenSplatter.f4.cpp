@@ -752,11 +752,9 @@ SettingT<INISettingCollection> bBloodSplatterEnabled("bBloodSplatterEnabled:Scre
 }   // namespace ns_init_bBloodSplatterEnabled
 
 // @f4 0x142b5b340
-namespace ns_atexit_bBloodSplatterEnabled {
 // src: PC_PDB_2019 0x1429b3910: bBloodSplatterEnabled. One definition, two functions: its dynamic initializer 0x1429b3910 and its atexit
 // destructor 0x142b5b340.
 SettingT<INISettingCollection> bBloodSplatterEnabled("bBloodSplatterEnabled:ScreenSplatter", true);
-}   // namespace ns_atexit_bBloodSplatterEnabled
 
 // @f4 0x142b5b380
 namespace ns_atexit_BSTSingletonImplicit_instance_ScreenSplatterTextureManager {

@@ -428,7 +428,6 @@ void Geometry::GetSkinnedVertex(unsigned vertex, Point &position, Point &normal)
 }   // namespace ns_GetSkinnedVertex
 
 // @f4 0x142af2420
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysMeshEmitter {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysMeshEmitter;
@@ -443,10 +442,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysMeshEmitter()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysMeshEmitter = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysMeshEmitter
 
 // @f4 0x142af2440
-namespace ns_init_ISQRT_FACTOR_NiPSysMeshEmitter {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -464,4 +461,3 @@ void init_ISQRT_FACTOR_NiPSysMeshEmitter()
 
     ISQRT_FACTOR_NiPSysMeshEmitter = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysMeshEmitter

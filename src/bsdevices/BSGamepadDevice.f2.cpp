@@ -215,7 +215,6 @@ void BSGamepadDevice::ProcessThumbstickValueNormalized(float afXNormalized, floa
 }   // namespace ns_BSGamepadDevice_ProcessThumbstickValueNormalized
 
 // @f4 0x141b2e560
-namespace ns_BSGamepadDevice_NormalizeTriggerValue {
 extern "C" float real_437f0000;
 
 float BSGamepadDevice_NormalizeTriggerValue(uint64_t self,int aiValue,float afDeadZoneThreshold)
@@ -226,4 +225,3 @@ float BSGamepadDevice_NormalizeTriggerValue(uint64_t self,int aiValue,float afDe
   }
   return 0.0;
 }
-}   // namespace ns_BSGamepadDevice_NormalizeTriggerValue

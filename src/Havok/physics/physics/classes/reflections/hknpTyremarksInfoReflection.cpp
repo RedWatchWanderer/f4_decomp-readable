@@ -21,14 +21,12 @@ void* hknpTyremarkPoint_staticClass()
 }   // namespace ns_hknpTyremarkPoint_staticClass
 
 // @f4 0x141e07180
-namespace ns_hknpTyremarksWheel_staticClass {
 extern unsigned char hknpTyremarksWheelClass[];
 
 void* hknpTyremarksWheel_staticClass()
 {
     return hknpTyremarksWheelClass;
 }
-}   // namespace ns_hknpTyremarksWheel_staticClass
 
 // @f4 0x141e07190
 namespace ns_hknpTyremarksInfo_staticClass {
@@ -41,11 +39,9 @@ void* hknpTyremarksInfo_staticClass()
 }   // namespace ns_hknpTyremarksInfo_staticClass
 
 // @f4 0x141e071a0
-namespace ns_finishLoadedObjecthknpTyremarkPoint {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthknpTyremarkPoint() {
 }
-}   // namespace ns_finishLoadedObjecthknpTyremarkPoint
 
 // @f4 0x141e071b0
 namespace ns_cleanupLoadedObjecthknpTyremarkPoint {
@@ -55,7 +51,6 @@ void cleanupLoadedObjecthknpTyremarkPoint() {
 }   // namespace ns_cleanupLoadedObjecthknpTyremarkPoint
 
 // @f4 0x141e071c0
-namespace ns_finishLoadedObjecthknpTyremarksInfo {
 extern uint8_t hknpTyremarksInfo_vftable;
 
 void finishLoadedObjecthknpTyremarksInfo(void* p)
@@ -65,7 +60,6 @@ void finishLoadedObjecthknpTyremarksInfo(void* p)
         *(void**)p = &hknpTyremarksInfo_vftable;
     }
 }
-}   // namespace ns_finishLoadedObjecthknpTyremarksInfo
 
 // @f4 0x141e071e0
 namespace ns_cleanupLoadedObjecthknpTyremarksInfo {
@@ -94,7 +88,6 @@ void* getVtablehknpTyremarksInfo()
 }   // namespace ns_getVtablehknpTyremarksInfo
 
 // @f4 0x141e07200
-namespace ns_finishLoadedObjecthknpTyremarksWheel {
 extern uint8_t hknpTyremarksWheel_vftable;
 
 void finishLoadedObjecthknpTyremarksWheel(void* p)
@@ -104,7 +97,6 @@ void finishLoadedObjecthknpTyremarksWheel(void* p)
         *(void**)p = &hknpTyremarksWheel_vftable;
     }
 }
-}   // namespace ns_finishLoadedObjecthknpTyremarksWheel
 
 // @f4 0x141e07220
 namespace ns_cleanupLoadedObjecthknpTyremarksWheel {
@@ -133,11 +125,9 @@ void* getVtablehknpTyremarksWheel()
 }   // namespace ns_getVtablehknpTyremarksWheel
 
 // @f4 0x141e07240
-namespace ns_hkArrayUtil_destruct_hknpTyremarksWheel {
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_destruct_hknpTyremarksWheel() {
 }
-}   // namespace ns_hkArrayUtil_destruct_hknpTyremarksWheel
 
 // @f4 0x141e07250
 namespace ns_hkArrayUtil_destruct_hknpTyremarkPoint {
@@ -366,7 +356,6 @@ void* hknpTyremarksWheel_dtor(Object* apArg1)
 }   // namespace ns_hknpTyremarksWheel_dtor
 
 // @f4 0x141e07450
-namespace ns_hknpTyremarksInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -380,7 +369,6 @@ void hknpTyremarksInfo_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpTyremarksInfo_operator_delete
 
 // @f4 0x141e074a0
 namespace ns_hknpTyremarksWheel_operator_delete {
@@ -568,7 +556,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x142b11b60
-namespace ns_init_hknpTyremarkPointClass {
 extern unsigned char hknpTyremarkPointClass_Members[];
 extern unsigned char hknpTyremarkPointClass[];
 
@@ -578,7 +565,6 @@ void init_hknpTyremarkPointClass()
 {
     hkClass_ctor(hknpTyremarkPointClass, "hknpTyremarkPoint", 0, 32, 0, 0, 0, 0, hknpTyremarkPointClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpTyremarkPointClass
 
 // @f4 0x142b11bc0
 namespace ns_init_hknpTyremarksInfoClass {
@@ -595,7 +581,6 @@ void init_hknpTyremarksInfoClass()
 }   // namespace ns_init_hknpTyremarksInfoClass
 
 // @f4 0x142b11c30
-namespace ns_init_hknpTyremarksInfoTypeInfo {
 extern uint64_t hknpTyremarksInfoTypeInfo_m_size;
 extern const char* hknpTyremarksInfoTypeInfo;
 extern void* hknpTyremarksInfoTypeInfo_m_vtable;
@@ -618,7 +603,6 @@ void init_hknpTyremarksInfoTypeInfo()
     hknpTyremarksInfoTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpTyremarksInfo;
     hknpTyremarksInfoTypeInfo_m_vtable = parent;
 }
-}   // namespace ns_init_hknpTyremarksInfoTypeInfo
 
 // @f4 0x142b11c90
 namespace ns_init_hknpTyremarksWheelClass {
@@ -635,7 +619,6 @@ void init_hknpTyremarksWheelClass()
 }   // namespace ns_init_hknpTyremarksWheelClass
 
 // @f4 0x142b11d00
-namespace ns_init_hknpTyremarksWheelTypeInfo {
 extern uint64_t hknpTyremarksWheelTypeInfo_m_size;
 extern const char* hknpTyremarksWheelTypeInfo;
 extern void* hknpTyremarksWheelTypeInfo_m_vtable;
@@ -658,4 +641,3 @@ void init_hknpTyremarksWheelTypeInfo()
     hknpTyremarksWheelTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpTyremarksWheel;
     hknpTyremarksWheelTypeInfo_m_vtable = parent;
 }
-}   // namespace ns_init_hknpTyremarksWheelTypeInfo

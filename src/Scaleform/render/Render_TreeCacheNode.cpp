@@ -18,7 +18,6 @@
 #include "stddef.h"
 
 // @f4 0x14235ee10
-namespace ns_j_free {
 void free_2();
 
 void j_free(void)
@@ -26,17 +25,14 @@ void j_free(void)
     free_2();
     return;
 }
-}   // namespace ns_j_free
 
 // @f4 0x14235ee20
-namespace ns_Scaleform_SIMD_SSE_InstructionSet_Constant_4294967295_4294967295_0_0 {
 extern const __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_4294967295_4294967295_0_0_v;
 
 __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_4294967295_4294967295_0_0()
 {
     return Scaleform_SIMD_SSE_InstructionSet_Constant_4294967295_4294967295_0_0_v;
 }
-}   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_Constant_4294967295_4294967295_0_0
 
 // @f4 0x14235ee30
 namespace ns_Scaleform_Render_CacheEffectChain_GetEffectOfType_BlendModeEffect {
@@ -925,7 +921,6 @@ void Scaleform::Render::TreeCacheNode::CalcCxform(Scaleform::Render::Cxform& des
 }   // namespace ns_Scaleform_Render_TreeCacheNode_CalcCxform
 
 // @f4 0x142360340
-namespace ns_Scaleform_Render_TreeCacheNode_CalcViewMatrix_Matrix2x4 {
 void Scaleform_Render_Matrix2x4_float_Append(uint64_t, uint64_t);
 
 void Scaleform_Render_TreeCacheNode_CalcViewMatrix(int64_t self,uint32_t *pviewMatrix)
@@ -981,7 +976,6 @@ void Scaleform_Render_TreeCacheNode_CalcViewMatrix(int64_t self,uint32_t *pviewM
   return;
 
 }
-}   // namespace ns_Scaleform_Render_TreeCacheNode_CalcViewMatrix_Matrix2x4
 
 // @f4 0x142360920
 namespace ns_Scaleform_Render_TreeCacheRoot_ChainUpdatesByDepth {
@@ -1151,23 +1145,19 @@ void* Object::Scaleform_Render_TreeCacheNode_GetHAL() const
 }   // namespace ns_Scaleform_Render_TreeCacheNode_GetHAL
 
 // @f4 0x142360df0
-namespace ns_Scaleform_Render_BundleEntryRange_GetIterator {
 // src: REASONED copies the observed fields in order.
 uint64_t* CopyQword0To0And8To8(const uint64_t* src, uint64_t* dest) {
     dest[0] = src[0];
     dest[1] = src[1];
     return dest;
 }
-}   // namespace ns_Scaleform_Render_BundleEntryRange_GetIterator
 
 // @f4 0x142360e10
-namespace ns_Scaleform_Render_BundleEntryRange_GetLast {
 
 void* Scaleform_Render_BundleEntryRange_GetLast(ListNode* node)
 {
     return node->next;
 }
-}   // namespace ns_Scaleform_Render_BundleEntryRange_GetLast
 
 // @f4 0x142360e20
 namespace ns_Scaleform_Render_BundleEntryRange_GetLength {
@@ -1287,7 +1277,6 @@ void* Scaleform_Render_TreeCacheContainer_GetNode(Getter* self) {
 }   // namespace ns_Scaleform_Render_TreeCacheContainer_GetNode
 
 // @f4 0x142360fc0
-namespace ns_Scaleform_Render_TreeCacheContainer_GetNodeData {
 // src: REASONED finds the entry in its owning page and returns its untagged handle.
 uintptr_t ReadPageEntryHandleAt20(const uintptr_t* fields) {
     const uintptr_t entry = fields[4];
@@ -1296,7 +1285,6 @@ uintptr_t ReadPageEntryHandleAt20(const uintptr_t* fields) {
     const unsigned index = static_cast<unsigned>((static_cast<intptr_t>(entry - page) - 0x38) / 56);
     return table[static_cast<size_t>(index) + 5] & ~uintptr_t(1);
 }
-}   // namespace ns_Scaleform_Render_TreeCacheContainer_GetNodeData
 
 // @f4 0x142361000
 namespace ns_Scaleform_Render_TreeCacheContainer_GetPatternChain {
@@ -2360,12 +2348,10 @@ void TreeCacheContainer::HandleChanges(unsigned changeBits)
 }   // namespace ns_Scaleform_Render_TreeCacheContainer_HandleChanges
 
 // @f4 0x1423619e0
-namespace ns_Scaleform_Render_TreeCacheMeshBase_HandleChanges {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_TreeCacheMeshBase_HandleChanges()
 {
 }
-}   // namespace ns_Scaleform_Render_TreeCacheMeshBase_HandleChanges
 
 // @f4 0x1423619f0
 namespace ns_Scaleform_Render_TreeCacheRoot_HandleChanges {
@@ -2522,7 +2508,6 @@ bool NiObject::Scaleform_Render_BundleEntry_HasNextPattern()
 }   // namespace ns_Scaleform_Render_BundleEntry_HasNextPattern
 
 // @f4 0x142361b80
-namespace ns_Scaleform_ListNode_Scaleform_Render_TreeCacheNode_InsertNodeAfter {
 uint64_t Scaleform_ListNode_Scaleform_Render_TreeCacheNode_InsertNodeAfter(uint64_t self, uint64_t p)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
@@ -2535,7 +2520,6 @@ uint64_t Scaleform_ListNode_Scaleform_Render_TreeCacheNode_InsertNodeAfter(uint6
     *reinterpret_cast<uint64_t*>(self + 0x8) = p;
     return value6;
 }
-}   // namespace ns_Scaleform_ListNode_Scaleform_Render_TreeCacheNode_InsertNodeAfter
 
 // @f4 0x142361bb0
 namespace ns_Scaleform_Render_Rect_float_IntersectRect {
@@ -2756,20 +2740,16 @@ bool FixedSizeArrayRect2F::Intersects(const RectF& bounds)
 }   // namespace ns_Scaleform_Render_FixedSizeArrayRect2F_Intersects
 
 // @f4 0x142361e60
-namespace ns_Scaleform_Render_TreeCacheContainer_IsPatternChainValid {
 bool Scaleform_Render_TreeCacheContainer_IsPatternChainValid(const void* self)
 {
     return *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(self) + 0x90) != 0x80000000u;
 }
-}   // namespace ns_Scaleform_Render_TreeCacheContainer_IsPatternChainValid
 
 // @f4 0x142361e70
-namespace ns_Scaleform_Render_BundleEntryRange_IsValid {
 bool Scaleform_Render_BundleEntryRange_IsValid(const void* self)
 {
     return *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(self) + 0x10) != 0x80000000u;
 }
-}   // namespace ns_Scaleform_Render_BundleEntryRange_IsValid
 
 // @f4 0x142361e80
 namespace ns_Scaleform_Render_DepthUpdateArrayPOD_Scaleform_Render_TreeCacheNode_Link {
@@ -2825,7 +2805,6 @@ bool Scaleform_Render_SortKey_MatchSingleItemOverlap(Entry* left, Entry* right)
 }   // namespace ns_Scaleform_Render_SortKey_MatchSingleItemOverlap
 
 // @f4 0x142361f20
-namespace ns_Scaleform_Render_BundleEntryRangeMatcher_MergeMatchingChains {
 void Scaleform_Render_BundleEntryRangeMatcher_Match(void* first, void* second, const uint32_t* value);  // takes the value by address
 
 // src: reasoned name (one instance of a template). Passes the value to 0x14081f940 by address.
@@ -2833,7 +2812,6 @@ void Scaleform_Render_BundleEntryRangeMatcher_MergeMatchingChains(void* first, v
 {
     Scaleform_Render_BundleEntryRangeMatcher_Match(first, second, &value);
 }
-}   // namespace ns_Scaleform_Render_BundleEntryRangeMatcher_MergeMatchingChains
 
 // @f4 0x142361f60
 namespace ns_Scaleform_Render_FixedSizeArrayRect2F_PushBack {
@@ -2966,7 +2944,6 @@ void Scaleform_Render_TreeCacheNode_RemoveFromParent(Node* node)
 }   // namespace ns_Scaleform_Render_TreeCacheNode_RemoveFromParent
 
 // @f4 0x142362130
-namespace ns_Scaleform_Render_TransformArgs_SetViewProj {
 // src: PC_PDB_2019 0x142362130 (declaration types; members are read and written at byte offsets)
 
 uint8_t* Scaleform_Render_StateBag_GetState(uint8_t*, int32_t);
@@ -3039,7 +3016,6 @@ void Scaleform_Render_TransformArgs_SetViewProj(uint8_t* self, uint8_t* data, ui
         v6 = 0;
     }
 }
-}   // namespace ns_Scaleform_Render_TransformArgs_SetViewProj
 
 // @f4 0x1423622b0
 namespace ns_Scaleform_Render_SnapRectToPixels {
@@ -3260,12 +3236,10 @@ void Owner::Scaleform_Render_TreeCacheMeshBase_UpdateBundlePattern()
 }   // namespace ns_Scaleform_Render_TreeCacheMeshBase_UpdateBundlePattern
 
 // @f4 0x142362670
-namespace ns_Scaleform_Render_TreeCacheNode_UpdateBundlePattern {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_TreeCacheNode_UpdateBundlePattern()
 {
 }
-}   // namespace ns_Scaleform_Render_TreeCacheNode_UpdateBundlePattern
 
 // @f4 0x142362680
 namespace ns_Scaleform_Render_TreeCacheContainer_UpdateChildSubtree {
@@ -3596,7 +3570,6 @@ void TreeCacheNode::UpdateInsertIntoParent(TreeCacheNode* pparent,
 }   // namespace ns_Scaleform_Render_TreeCacheNode_UpdateInsertIntoParent
 
 // @f4 0x1423638c0
-namespace ns_Scaleform_Render_VerifyPattern {
 extern unsigned char str_Null_pRoot_in_p_p_node[];
 extern unsigned char str_Null_pRoot_in_p_p_node_at_chain_loop_d[];
 extern unsigned char str_Frame_d_Null_NextPattern_after_p_count_d[];
@@ -3662,7 +3635,6 @@ void Scaleform_Render_VerifyPattern(__int64 obj)
         } while (ptr != 0);
     }
 }
-}   // namespace ns_Scaleform_Render_VerifyPattern
 
 // @f4 0x142364920
 namespace ns_Scaleform_Render_TreeCacheContainer_forceUpdateImages {
@@ -3710,12 +3682,10 @@ void Scaleform_Render_TreeCacheContainer_forceUpdateImages(Object* object)
 }   // namespace ns_Scaleform_Render_TreeCacheContainer_forceUpdateImages
 
 // @f4 0x142364960
-namespace ns_Scaleform_Render_TreeCacheNode_forceUpdateImages {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_TreeCacheNode_forceUpdateImages()
 {
 }
-}   // namespace ns_Scaleform_Render_TreeCacheNode_forceUpdateImages
 
 // @f4 0x142364970
 namespace ns_Scaleform_Render_DepthUpdateArrayPOD_Scaleform_Render_TreeCacheNode_grow {
@@ -3907,12 +3877,10 @@ void Owner::Scaleform_Render_TreeCacheContainer_propagate3DFlag(uint32_t mask)
 }   // namespace ns_Scaleform_Render_TreeCacheContainer_propagate3DFlag
 
 // @f4 0x142364b40
-namespace ns_Scaleform_Render_TreeCacheNode_propagate3DFlag {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_TreeCacheNode_propagate3DFlag()
 {
 }
-}   // namespace ns_Scaleform_Render_TreeCacheNode_propagate3DFlag
 
 // @f4 0x142364b50
 namespace ns_Scaleform_Render_TreeCacheContainer_propagateEdgeAA {
@@ -5331,7 +5299,6 @@ void NodeOwner::Scaleform_Render_TreeCacheNode_updateMaskTransform(RenderState* 
 }   // namespace ns_Scaleform_Render_TreeCacheNode_updateMaskTransform
 
 // @f4 0x142b31730
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_TreeCacheNode {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -5342,10 +5309,8 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_TreeCacheNode
 
 // @f4 0x142b31770
-namespace ns_init_Scaleform_Render_Matrix4x4_float_Identity_Render_TreeCacheNode {
 extern Matrix Scaleform_Render_Matrix4x4_float_Identity;
 
 // Sets the global matrix at 0x1465819b0 to the identity.
@@ -5357,4 +5322,3 @@ void init_Scaleform_Render_Matrix4x4_float_Identity_Render_TreeCacheNode()
     Scaleform_Render_Matrix4x4_float_Identity.m[2][2] = 1.0f;
     Scaleform_Render_Matrix4x4_float_Identity.m[3][3] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix4x4_float_Identity_Render_TreeCacheNode

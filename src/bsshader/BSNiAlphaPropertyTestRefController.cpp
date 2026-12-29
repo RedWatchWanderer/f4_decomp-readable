@@ -87,7 +87,6 @@ void BSNiAlphaPropertyTestRefController::LinkObject(NiStream& arStream)
 }   // namespace ns_BSNiAlphaPropertyTestRefController_LinkObject
 
 // @f4 0x1428c6810
-namespace ns_BSNiAlphaPropertyTestRefController_RegisterStreamables {
 void NiFloatInterpController_RegisterStreamables();
 
 void BSNiAlphaPropertyTestRefController_RegisterStreamables(void)
@@ -95,7 +94,6 @@ void BSNiAlphaPropertyTestRefController_RegisterStreamables(void)
     NiFloatInterpController_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSNiAlphaPropertyTestRefController_RegisterStreamables
 
 // @f4 0x1428c6820
 namespace ns_BSNiAlphaPropertyTestRefController_SaveBinary {
@@ -109,7 +107,6 @@ void BSNiAlphaPropertyTestRefController_SaveBinary(void)
 }   // namespace ns_BSNiAlphaPropertyTestRefController_SaveBinary
 
 // @f4 0x1428c6830
-namespace ns_BSNiAlphaPropertyTestRefController_IsEqual {
 void NiFloatInterpController_IsEqual();
 
 void BSNiAlphaPropertyTestRefController_IsEqual(void)
@@ -117,7 +114,6 @@ void BSNiAlphaPropertyTestRefController_IsEqual(void)
     NiFloatInterpController_IsEqual();
     return;
 }
-}   // namespace ns_BSNiAlphaPropertyTestRefController_IsEqual
 
 // @f4 0x1428c6840
 namespace ns_BSNiAlphaPropertyTestRefController_CreateObject {
@@ -225,7 +221,6 @@ void CreateNS_BSNiAlphaPropertyTestRefController_Create(void)
 }   // namespace ns_CreateNS_BSNiAlphaPropertyTestRefController_Create
 
 // @f4 0x1428c6a30
-namespace ns_BSNiAlphaPropertyTestRefController_ctor {
 // Base constructor of the object.
 void NiFloatInterpController_ctor(ConstructedObject* object);
 
@@ -238,7 +233,6 @@ ConstructedObject* BSNiAlphaPropertyTestRefController_ctor(ConstructedObject* ob
     object->vtable = &BSNiAlphaPropertyTestRefController_vftable;
     return object;
 }
-}   // namespace ns_BSNiAlphaPropertyTestRefController_ctor
 
 // @f4 0x1428c6a60
 namespace ns_BSNiAlphaPropertyTestRefController_dtor {
@@ -329,7 +323,6 @@ const NiRTTI* BSNiAlphaPropertyTestRefController_GetRTTI(const BSNiAlphaProperty
 }   // namespace ns_BSNiAlphaPropertyTestRefController_GetRTTI
 
 // @f4 0x142b4fc20
-namespace ns_init_BSNiAlphaPropertyTestRefController_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSNiAlphaPropertyTestRefController_ms_RTTI;
@@ -341,4 +334,3 @@ void init_BSNiAlphaPropertyTestRefController_ms_RTTI()
 {
     NiRTTI_ctor(&BSNiAlphaPropertyTestRefController_ms_RTTI, "BSNiAlphaPropertyTestRefController", &NiFloatInterpController_ms_RTTI);
 }
-}   // namespace ns_init_BSNiAlphaPropertyTestRefController_ms_RTTI

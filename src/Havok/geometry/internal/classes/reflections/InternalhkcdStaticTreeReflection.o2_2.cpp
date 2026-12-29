@@ -96,7 +96,6 @@ void hkClassInit_hkcdStaticTreeDefaultTreeStorage6()
 }   // namespace ns_init_hkcdStaticTreeDefaultTreeStorage6Class
 
 // @f4 0x142ae7bb0
-namespace ns_init_hkcdStaticTreeTreehkcdStaticTreeDynamicStorage32Class {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -121,7 +120,6 @@ void hkClassInit_hkcdStaticTreeTreehkcdStaticTreeDynamicStorage32()
     hkClass_ctor(&hkcdStaticTreeTreehkcdStaticTreeDynamicStorage32Class, "hkcdStaticTreeTreehkcdStaticTreeDynamicStorage32", &hkcdStaticTreeDynamicStorage32Class, 0x30,
                   0, 0, 0, 0, hkcdStaticTreeTreehkcdStaticTreeDynamicStorage32_typenameClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdStaticTreeTreehkcdStaticTreeDynamicStorage32Class
 
 // @f4 0x142ae7c20
 namespace ns_init_hkcdStaticTreeTreehkcdStaticTreeDynamicStorage4Class {

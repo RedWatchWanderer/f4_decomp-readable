@@ -31,7 +31,6 @@ void BGSLOSUtilities::SetBit(unsigned char* bits, unsigned int index, bool value
 }   // namespace ns_BGSLOSUtilities_SetBit
 
 // @f4 0x1407fdea0
-namespace ns_BGSLOSUtilities_TestBit {
 // name: bit test in byte array
 
 // src: reasoned name (tests bit `index` of a byte array)
@@ -39,7 +38,6 @@ bool IsBitSet(const uint8_t* bits, uint32_t index)
 {
     return (bits[index >> 3] & (1 << (index & 7))) != 0;
 }
-}   // namespace ns_BGSLOSUtilities_TestBit
 
 // @f4 0x1407fded0
 namespace ns_BGSLOSUtilities_CalculateCellIndex {

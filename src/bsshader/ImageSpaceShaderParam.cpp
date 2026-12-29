@@ -88,7 +88,6 @@ ImageSpaceShaderParam::ImageSpaceShaderParam() throw()
 }   // namespace ns_ImageSpaceShaderParam_ctor
 
 // @f4 0x14282c290
-namespace ns_ImageSpaceShaderParam_dtor {
 uint64_t ImageSpaceShaderParam_ClearConstantGroup();
 uint64_t NiFree_NiMemoryDefines(uint64_t);
 uint64_t NiTNewInterface_NiPointer_NiTexture_Deallocate(uint64_t);
@@ -111,7 +110,6 @@ uint64_t ImageSpaceShaderParam_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ImageSpaceEffectParam_vftable);
     return reinterpret_cast<uintptr_t>(ImageSpaceEffectParam_vftable);
 }
-}   // namespace ns_ImageSpaceShaderParam_dtor
 
 // @f4 0x14282c2f0
 namespace ns_ImageSpaceShaderParam_ClearConstantGroup {

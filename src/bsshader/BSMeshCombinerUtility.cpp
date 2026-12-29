@@ -425,7 +425,6 @@ void BSMeshCombinerUtility::ProcessBuffers(VertexBufferCSData& data)
 }   // namespace ns_BSMeshCombinerUtility_ProcessBuffers
 
 // @f4 0x14285a780
-namespace ns_BSMeshCombinerUtility_QComputeShaderEnabledS {
 extern uint8_t BSMeshCombinerUtility_ComputeShaderEnabledS;
 extern uint8_t bDisableComputeShaderOnCombinations_uValue_str;
 
@@ -438,7 +437,6 @@ bool BSMeshCombinerUtility_QComputeShaderEnabledS()
     }
     return false;
 }
-}   // namespace ns_BSMeshCombinerUtility_QComputeShaderEnabledS
 
 // @f4 0x14285a7a0
 namespace ns_BSMeshCombinerUtility_lambda_9dda3d21_ctor {
@@ -478,7 +476,6 @@ bool LocalVisitor::BSMeshCombinerUtility_lambda_9dda3d21_operator_call(void* con
 }   // namespace ns_BSMeshCombinerUtility_lambda_9dda3d21_operator_call
 
 // @f4 0x14285a840
-namespace ns_BSMeshCombinerUtility_lambda_46394764_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -488,7 +485,6 @@ bool BSMeshCombinerUtility_lambda_46394764_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_BSMeshCombinerUtility_lambda_46394764_operator_call
 
 // @f4 0x14285a860
 namespace ns_BSMeshCombinerUtility_lambda_46394764_helper_func_cdecl {
@@ -506,7 +502,6 @@ bool BSMeshCombinerUtility_lambda_46394764_helper_func_cdecl(void* arg)
 }   // namespace ns_BSMeshCombinerUtility_lambda_46394764_helper_func_cdecl
 
 // @f4 0x142b4ca10
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSMeshCombinerUtility {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSMeshCombinerUtility();
 
@@ -514,7 +509,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSMeshCombinerUtility()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSMeshCombinerUtility);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSMeshCombinerUtility
 
 // @f4 0x142c09d40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSMeshCombinerUtility {

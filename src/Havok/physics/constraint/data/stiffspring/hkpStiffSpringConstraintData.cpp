@@ -115,14 +115,12 @@ LocalHkpStiffSpringConstraintData* LocalHkpStiffSpringConstraintData::hkpStiffSp
 }   // namespace ns_hkpStiffSpringConstraintData_ctor
 
 // @f4 0x14192d1f0
-namespace ns_hkpStiffSpringConstraintData_getType {
 // Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
 // a constant accessor returning 8.
 int hkpStiffSpringConstraintData_getType()
 {
     return 8;
 }
-}   // namespace ns_hkpStiffSpringConstraintData_getType
 
 // @f4 0x14192d200
 namespace ns_hkpStiffSpringConstraintData_getConstraintInfo {
@@ -261,7 +259,6 @@ void* hkpStiffSpringConstraintData_dtor(Object* apArg1)
 }   // namespace ns_hkpStiffSpringConstraintData_dtor
 
 // @f4 0x14192d2b0
-namespace ns_hkpStiffSpringConstraintData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -275,7 +272,6 @@ void hkpStiffSpringConstraintData_operator_delete(GameObject* object, uint64_t i
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkpStiffSpringConstraintData_operator_delete
 
 // @f4 0x14192d300
 namespace ns_hkpStiffSpringConstraintData_scalar_deleting_dtor {

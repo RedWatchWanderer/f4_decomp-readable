@@ -1033,7 +1033,6 @@ template BarrierProjectileDeletionView<ActorValueOwnerDeletionSlot>::BarrierProj
 }   // namespace ns_BarrierProjectile_vector_deleting_dtor
 
 // @f4 0x140fa3df0
-namespace ns_BarrierProjectile_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1056,7 +1055,6 @@ void* ScalarDeletingDestructor(BarrierProjectile* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_BarrierProjectile_scalar_deleting_dtor
 
 // @f4 0x140fa3e50
 namespace ns_Projectile_ImpactData_scalar_deleting_dtor {
@@ -1300,7 +1298,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BarrierProjectile
 
 // @f4 0x142ab4790
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BarrierProjectile {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BarrierProjectile();
 
@@ -1308,7 +1305,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BarrierProjec
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BarrierProjectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BarrierProjectile
 
 // @f4 0x142ab47a0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BarrierProjectile {
@@ -1394,7 +1390,6 @@ void init_bhkConvert_vBS2HkScaleSC_BarrierProjectile()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BarrierProjectile
 
 // @f4 0x142ab4840
-namespace ns_init_bhkConvert_vHk2BSScaleSC_BarrierProjectile {
 extern float fHk2BSScaleSC_BarrierProjectile;
 extern float vHk2BSScaleSC_BarrierProjectile;
 extern float vHk2BSScaleSC_m128_f32_1_BarrierProjectile;
@@ -1407,7 +1402,6 @@ void init_bhkConvert_vHk2BSScaleSC_BarrierProjectile()
     vHk2BSScaleSC_m128_f32_1_BarrierProjectile = fHk2BSScaleSC_BarrierProjectile;
     vHk2BSScaleSC_m128_f32_2_BarrierProjectile = fHk2BSScaleSC_BarrierProjectile;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BarrierProjectile
 
 // @f4 0x142be8300
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarrierProjectile {

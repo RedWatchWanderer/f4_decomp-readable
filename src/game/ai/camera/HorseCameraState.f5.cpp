@@ -24,28 +24,21 @@ void RegisterINISetting() {
 }   // namespace ns_init_fHorseMaxAngleBeforeTurn_G
 
 // @f4 0x142ac3f90
-namespace ns_init_fHorseMaxUpwardPitch {
 // src: PC_PDB_2019 0x142ac3f90: fHorseMaxUpwardPitch. One definition, two functions: its dynamic initializer 0x142ac3f90 and its atexit
 // destructor 0x142bef080.
 SettingT<GameSettingCollection> fHorseMaxUpwardPitch("fHorseMaxUpwardPitch", 25.0f);
-}   // namespace ns_init_fHorseMaxUpwardPitch
 
 // @f4 0x142ac4020
-namespace ns_init_fOverShoulderHorseAddY_G {
 // src: PC_PDB_2019 0x142ac4020: fOverShoulderHorseAddY_G. One definition, two functions: its dynamic initializer 0x142ac4020 and its atexit
 // destructor 0x142bef0c0.
 SettingT<INISettingCollection> fOverShoulderHorseAddY_G("fOverShoulderHorseAddY:Camera", -300.0f);
-}   // namespace ns_init_fOverShoulderHorseAddY_G
 
 // @f4 0x142ac4090
-namespace ns_init_fOverShoulderHorsePosX_G {
 // src: PC_PDB_2019 0x142ac4090: fOverShoulderHorsePosX_G. One definition, two functions: its dynamic initializer 0x142ac4090 and its atexit
 // destructor 0x142bef100.
 SettingT<INISettingCollection> fOverShoulderHorsePosX_G("fOverShoulderHorsePosX:Camera", 0.0f);
-}   // namespace ns_init_fOverShoulderHorsePosX_G
 
 // @f4 0x142ac4100
-namespace ns_init_fOverShoulderHorsePosZ_G {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -63,25 +56,18 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_fOverShoulderHorsePosZ_G);
 }
-}   // namespace ns_init_fOverShoulderHorsePosZ_G
 
 // @f4 0x142ac4170
-namespace ns_init_fOverShoulderRangedMountedAddY_G {
 // src: PC_PDB_2019 0x142ac4170: fOverShoulderRangedMountedAddY_G. One definition, two functions: its dynamic initializer 0x142ac4170 and its atexit
 // destructor 0x142bef180.
 SettingT<GameSettingCollection> fOverShoulderRangedMountedAddY_G("fOverShoulderRangedMountedAddY", -150.0f);
-}   // namespace ns_init_fOverShoulderRangedMountedAddY_G
 
 // @f4 0x142ac41e0
-namespace ns_init_fOverShoulderRangedMountedPosX_G {
 // src: PC_PDB_2019 0x142ac41e0: fOverShoulderRangedMountedPosX_G. One definition, two functions: its dynamic initializer 0x142ac41e0 and its atexit
 // destructor 0x142bef1c0.
 SettingT<GameSettingCollection> fOverShoulderRangedMountedPosX_G("fOverShoulderRangedMountedPosX", 0.0f);
-}   // namespace ns_init_fOverShoulderRangedMountedPosX_G
 
 // @f4 0x142ac4250
-namespace ns_init_fOverShoulderRangedMountedPosZ_G {
 // src: PC_PDB_2019 0x142ac4250: fOverShoulderRangedMountedPosZ_G. One definition, two functions: its dynamic initializer 0x142ac4250 and its atexit
 // destructor 0x142bef200.
 SettingT<GameSettingCollection> fOverShoulderRangedMountedPosZ_G("fOverShoulderRangedMountedPosZ", 90.0f);
-}   // namespace ns_init_fOverShoulderRangedMountedPosZ_G

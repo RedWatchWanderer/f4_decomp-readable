@@ -18,7 +18,6 @@
 #include "shared/hkbEventProperty.h"
 
 // @f4 0x14165d190
-namespace ns_hkMath_quadReciprocal_hknpExternMeshShape {
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_hknpExternMeshShape(const __m128* values)
 {
@@ -26,10 +25,8 @@ __m128 hkMath_quadReciprocal_hknpExternMeshShape(const __m128* values)
     const __m128 product = _mm_mul_ps(*values, estimate);
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
-}   // namespace ns_hkMath_quadReciprocal_hknpExternMeshShape
 
 // @f4 0x14165d1b0
-namespace ns_hkMath_quadReciprocalSquareRoot_hknpExternMeshShape {
 extern __m128 hkMath_hkSse_floatThree;
 extern __m128 hkMath_hkSse_floatHalf;
 
@@ -42,7 +39,6 @@ __m128 hkMath_quadReciprocalSquareRoot_hknpExternMeshShape(const __m128& r)
     __m128 scaledE = _mm_mul_ps(hkMath_hkSse_floatHalf, e);
     return _mm_mul_ps(ree, scaledE);
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_hknpExternMeshShape
 
 // @f4 0x14165d1e0
 namespace ns_hkMath_quadFabs_hknpExternMeshShape {
@@ -65,15 +61,12 @@ hkQuad hkMath::quadFabs(const hkQuad& q)
 }   // namespace ns_hkMath_quadFabs_hknpExternMeshShape
 
 // @f4 0x14165d200
-namespace ns_hkMath_max2_int_int_hknpExternMeshShape {
 int hkMath_max2_int_int_hknpExternMeshShape(int apArg1, int apArg2)
 {
     return (apArg1 > apArg2 ? apArg1 : apArg2);
 }
-}   // namespace ns_hkMath_max2_int_int_hknpExternMeshShape
 
 // @f4 0x14165d210
-namespace ns_hkVector4UtilInternal_surfaceArea {
 __m128* hkVector4UtilInternal_surfaceArea(__m128* out, const __m128* points)
 {
     __m128 diff = _mm_sub_ps(points[1], points[0]);
@@ -89,7 +82,6 @@ __m128* hkVector4UtilInternal_surfaceArea(__m128* out, const __m128* points)
     *out = sum;
     return out;
 }
-}   // namespace ns_hkVector4UtilInternal_surfaceArea
 
 // @f4 0x14165dd70
 namespace ns_hknpExternMeshShape_swapRebuildBuffers {
@@ -448,7 +440,6 @@ void hknpExternMeshShape::getAabb(hkAabb* __restrict aabb) const
 #pragma pop_macro("g_vectorfConstants")
 
 // @f4 0x14165ed20
-namespace ns_notImplementedClosestPoints_hknpExternMeshShape {
 struct hknpCollisionQueryContext;
 struct hknpShapeCastQuery;
 struct hknpShapeQueryInfo;
@@ -462,10 +453,8 @@ void notImplementedClosestPoints_hknpExternMeshShape(hknpCollisionQueryContext* 
     const hkTransformf& queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector, hknpCollisionQueryCollector* startCollector)
 {
 }
-}   // namespace ns_notImplementedClosestPoints_hknpExternMeshShape
 
 // @f4 0x14165ed30
-namespace ns_nopClosestPoints_hknpExternMeshShape {
 struct hknpCollisionQueryContext;
 struct hknpClosestPointsQuery;
 struct hknpShapeQueryInfo;
@@ -479,25 +468,20 @@ void nopClosestPoints_hknpExternMeshShape(hknpCollisionQueryContext* queryContex
     const hkTransformf& queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
 }
-}   // namespace ns_nopClosestPoints_hknpExternMeshShape
 
 // @f4 0x14165ed40
-namespace ns_notImplementedShapeCast_hknpExternMeshShape {
 // A shape cast that does nothing.
 // src: PC_PDB_2019 0x14165ed40
 extern "C" void notImplementedShapeCast_hknpExternMeshShape()
 {
 }
-}   // namespace ns_notImplementedShapeCast_hknpExternMeshShape
 
 // @f4 0x14165ed50
-namespace ns_nopShapeCast_hknpExternMeshShape {
 // A shape cast that does nothing.
 // src: PC_PDB_2019 0x14165ed50
 extern "C" void nopShapeCast_hknpExternMeshShape()
 {
 }
-}   // namespace ns_nopShapeCast_hknpExternMeshShape
 
 // @f4 0x14165ed60
 namespace ns_hknpClosestPointFuncs_convexVsConvex_hknpExternMeshShape {
@@ -1394,7 +1378,6 @@ void hkcdTreeQueries_aabbCast(const void* tree, const Ray& ray, const __m128& ha
 }   // namespace ns_hkcdTreeQueries_aabbCastExternal_hkcdStaticTree
 
 // @f4 0x1416617b0
-namespace ns_hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_TransposedAabb {
 void hkcdSimdTreeUtils_aabbOverlaps_Trampoline_hkArray();
 
 void hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_TransposedAabb(void)
@@ -1402,7 +1385,6 @@ void hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_TransposedAabb(v
     hkcdSimdTreeUtils_aabbOverlaps_Trampoline_hkArray();
     return;
 }
-}   // namespace ns_hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_TransposedAabb
 
 // @f4 0x1416617c0
 namespace ns_hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_hkAabb {
@@ -1443,7 +1425,6 @@ void hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_hkAabb(void* sel
 }   // namespace ns_hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_hkAabb
 
 // @f4 0x141661820
-namespace ns_hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_TransposedAabb {
 void hkcdSimdTreeUtils_aabbOverlaps_Trampoline_hknpCollisionQueryCollector();
 
 void hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_TransposedAabb(void)
@@ -1451,7 +1432,6 @@ void hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_TransposedAabb(void)
     hkcdSimdTreeUtils_aabbOverlaps_Trampoline_hknpCollisionQueryCollector();
     return;
 }
-}   // namespace ns_hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_TransposedAabb
 
 // @f4 0x141661830
 namespace ns_hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_hkAabb {
@@ -11629,7 +11609,6 @@ void hkcdTreeQueries_UnaryTrampoline_processLeaf_ShapeCastQueryScaled(const hkcd
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x141683bf0
-namespace ns_hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processNode_hknpExternMeshShapeInternals_hkArray {
 // src: reasoned (segment clip against a four-vector bound pair)
 //
 // Two inclusive range tests build the two masks, then each of the two stored
@@ -11668,7 +11647,6 @@ uint32_t hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processNode_hknpExternM
 
     return (7 & _mm_movemask_ps(_mm_and_ps(maskLow, maskHigh))) == 7;
 }
-}   // namespace ns_hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processNode_hknpExternMeshShapeInternals_hkArray
 
 // @f4 0x141683c60
 namespace ns_hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processNode_hknpExternMeshShapeInternals_hknpCollisionQueryCollector {
@@ -19519,7 +19497,6 @@ int hkcdSimdTreeUtils::CompactAndCount_GenericSimd::compactAndCount(hkVector4fCo
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x14168f090
-namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_compactIndices {
 // rewrite: shlmul (insights R1800)
 
 // src: PC_PDB_2019 0x14168f090 (declaration types; members are read and written at byte offsets)
@@ -19553,7 +19530,6 @@ void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_compactIndices(uint8_
         }
     }
 }
-}   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_compactIndices
 
 // @f4 0x14168f160
 namespace ns_hkArrayBase_unsigned_int_copyFromArray {
@@ -19767,7 +19743,6 @@ hkArrayBase<unsigned int>& hkArrayBase<unsigned int>::copyFromArray(hkMemoryAllo
 }   // namespace ns_hkArrayBase_unsigned_int_copyFromArray
 
 // @f4 0x14168f2b0
-namespace ns_hkcdDynamicTree_DynamicStorage_exchange_CodecRawUint {
 extern void hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_swap(void);
 
 void hkcdDynamicTree_DynamicStorage_exchange_CodecRawUint(int64_t self,int64_t other)
@@ -19780,7 +19755,6 @@ void hkcdDynamicTree_DynamicStorage_exchange_CodecRawUint(int64_t self,int64_t o
   *(uint32_t *)(other + 0x10) = value1;
   return;
 }
-}   // namespace ns_hkcdDynamicTree_DynamicStorage_exchange_CodecRawUint
 
 // @f4 0x14168f2e0
 namespace ns_hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_expandBy {
@@ -24301,7 +24275,6 @@ hkResult hkArray<hkcdDynamicTree::CodecRawUint, hkContainerHeapAllocator>::reser
 }   // namespace ns_hkArray_reserveExactly_CodecRawUint
 
 // @f4 0x141696be0
-namespace ns_hkcdDynamicTree_DynamicStorage_reserveLeaves_CodecRawUint {
 void hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUint(void* object, void* result, int count);
 
 // src: reasoned; hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUint with the count doubled, returning the result pointer. Name unknown.
@@ -24310,7 +24283,6 @@ void* hkcdDynamicTree_DynamicStorage_reserveLeaves_CodecRawUint(void* object, vo
     hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUint(object, result, count * 2);
     return result;
 }
-}   // namespace ns_hkcdDynamicTree_DynamicStorage_reserveLeaves_CodecRawUint
 
 // @f4 0x141696c00
 namespace ns_hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUint {
@@ -24537,7 +24509,6 @@ extern "C" void hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_swap(DataBloc
 }   // namespace ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_swap
 
 // @f4 0x141696e40
-namespace ns_hkcdDynamicTree_DynamicStorage_tryAllocateNode_CodecRawUint {
 uint64_t hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUint(uint64_t, uint64_t, uint64_t);
 
 int64_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_CodecRawUint(int64_t *self,int *res)
@@ -24581,7 +24552,6 @@ int64_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_CodecRawUint(int64_t *sel
   return (int64_t)(int)value2;
 
 }
-}   // namespace ns_hkcdDynamicTree_DynamicStorage_tryAllocateNode_CodecRawUint
 
 // @f4 0x141696eb0
 namespace ns_hkArray_trySetSize_DynamicStorage32 {

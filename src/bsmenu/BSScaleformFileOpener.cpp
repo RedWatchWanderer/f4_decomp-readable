@@ -2426,7 +2426,6 @@ void* BSResource_EntryDBTraits_CArgs_operator_assign_ScaleformFile(Object2* apAr
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_ScaleformFile
 
 // @f4 0x142116d50
-namespace ns_BSResource_Entry_scalar_deleting_dtor_ScaleformFile {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -2446,7 +2445,6 @@ void* BSResource_Entry_scalar_deleting_dtor_ScaleformFile(void* apArg1, int apAr
     }
     return apArg1;
 }
-}   // namespace ns_BSResource_Entry_scalar_deleting_dtor_ScaleformFile
 
 // @f4 0x142116db0
 namespace ns_BSResource_EntryDB_ScaleformFile_DBTraits_scalar_deleting_dtor {
@@ -4339,7 +4337,6 @@ int Scaleform::MemoryFile::GetLength()
 }   // namespace ns_Scaleform_MemoryFile_GetLength
 
 // @f4 0x142118290
-namespace ns_BSTIntrusiveRBTree_GetSuccessor_ScaleformFile {
 void BSTIntrusiveRBTree_Iterate_ScaleformFile();
 
 void BSTIntrusiveRBTree_GetSuccessor_ScaleformFile(void)
@@ -4347,7 +4344,6 @@ void BSTIntrusiveRBTree_GetSuccessor_ScaleformFile(void)
     BSTIntrusiveRBTree_Iterate_ScaleformFile();
     return;
 }
-}   // namespace ns_BSTIntrusiveRBTree_GetSuccessor_ScaleformFile
 
 // @f4 0x1421182a0
 namespace ns_BSTSingletonSDM_InitSDM_ScaleformFile {
@@ -6472,7 +6468,6 @@ void BSResource_Streamer_TableInsert_ScaleformFile(StreamSlotArray* object, Stre
 }   // namespace ns_BSResource_Streamer_TableInsert_ScaleformFile
 
 // @f4 0x14211a450
-namespace ns_BSResource_Streamer_TableRemove_ScaleformFile {
 void BSResource_Streamer_TableRemove_ScaleformFile(int64_t self,int64_t apReq)
 {
   **(uint64_t **)(apReq + 0x30) = *(uint64_t *)(self + 0x718);
@@ -6480,7 +6475,6 @@ void BSResource_Streamer_TableRemove_ScaleformFile(int64_t self,int64_t apReq)
   *(int *)(self + 0x720) = *(int *)(self + 0x720) + -1;
   return;
 }
-}   // namespace ns_BSResource_Streamer_TableRemove_ScaleformFile
 
 // @f4 0x14211a470
 namespace ns_Scaleform_MemoryFile_Tell {

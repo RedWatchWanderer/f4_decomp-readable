@@ -153,7 +153,6 @@ float LocalFn(const BGSInventoryList* self, InventoryWeightFunctor& arFunc) {
 }   // namespace ns_BGSInventoryList_GetWeight
 
 // @f4 0x1401ac9e0
-namespace ns_BGSInventoryList_SetCachedWeightDirty {
 extern uint32_t hPlayer_2;
 extern float real_bf800000;
 extern float BGSInventoryList_fPreviousPlayerInventoryWeight;
@@ -172,4 +171,3 @@ uint32_t BGSInventoryList_SetCachedWeightDirty(uint64_t self)
     *reinterpret_cast<uint32_t*>(self + 0x70) = 0xbf800000u;
     return value1;
 }
-}   // namespace ns_BGSInventoryList_SetCachedWeightDirty

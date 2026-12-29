@@ -23,7 +23,6 @@ int QuestMenuUtils_lambda_e73b3edf_operator_call(void* self, Owner6* obj)
 }   // namespace ns_QuestMenuUtils_lambda_e73b3edf_operator_call
 
 // @f4 0x140c4b7c0
-namespace ns_QuestMenuUtils_lambda_e73b3edf_helper_func_cdecl {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t QuestMenuUtils_lambda_e73b3edf_helper_func_cdecl(char* apAlias)
 {
@@ -33,15 +32,12 @@ uint32_t QuestMenuUtils_lambda_e73b3edf_helper_func_cdecl(char* apAlias)
     }
     return 1;
 }
-}   // namespace ns_QuestMenuUtils_lambda_e73b3edf_helper_func_cdecl
 
 // @f4 0x140c4b7f0
-namespace ns_QuestMenuUtils_SetDisplayingMiscObjectives {
 // Does nothing (an empty override or callback).
 void QuestMenuUtils_SetDisplayingMiscObjectives()
 {
 }
-}   // namespace ns_QuestMenuUtils_SetDisplayingMiscObjectives
 
 // @f4 0x140c4b800
 namespace ns_QuestMenuUtils_IsValidForJournal {

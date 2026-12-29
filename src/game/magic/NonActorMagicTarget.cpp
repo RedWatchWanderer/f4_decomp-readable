@@ -407,10 +407,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NonActorMag
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NonActorMagicTarget
 
 // @f4 0x142bd5a60
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NonActorMagicTarget {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NonActorMagicTarget()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NonActorMagicTarget

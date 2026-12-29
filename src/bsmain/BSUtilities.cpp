@@ -448,16 +448,13 @@ const char* BSUtilities::GetSequenceFileName(NiControllerSequence* apSequence)
 }   // namespace ns_BSUtilities_GetSequenceFileName
 
 // @f4 0x141c944d0
-namespace ns_BSUtilities_HasMorpherController {
 // Always false (a trivial override).
 bool BSUtilities_HasMorpherController()
 {
     return false;
 }
-}   // namespace ns_BSUtilities_HasMorpherController
 
 // @f4 0x141c944e0
-namespace ns_BSUtilities_HasParticleSystem {
 void BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(void* apThis, bool** appResult);
 
 bool BSUtilities_HasParticleSystem(void* apThis)
@@ -467,10 +464,8 @@ bool BSUtilities_HasParticleSystem(void* apThis)
 	BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(apThis, &pResult);
 	return bResult;
 }
-}   // namespace ns_BSUtilities_HasParticleSystem
 
 // @f4 0x141c94510
-namespace ns_BSUtilities_ConvertFloatToHalf {
 void DirectX_PackedVector_XMConvertFloatToHalf();
 
 void BSUtilities_ConvertFloatToHalf(void)
@@ -478,10 +473,8 @@ void BSUtilities_ConvertFloatToHalf(void)
     DirectX_PackedVector_XMConvertFloatToHalf();
     return;
 }
-}   // namespace ns_BSUtilities_ConvertFloatToHalf
 
 // @f4 0x141c94520
-namespace ns_BSUtilities_ConvertHalfToFloat {
 void DirectX_PackedVector_XMConvertHalfToFloat();
 
 void BSUtilities_ConvertHalfToFloat(void)
@@ -489,7 +482,6 @@ void BSUtilities_ConvertHalfToFloat(void)
     DirectX_PackedVector_XMConvertHalfToFloat();
     return;
 }
-}   // namespace ns_BSUtilities_ConvertHalfToFloat
 
 // @f4 0x141c94530
 namespace ns_BSUtilities_RotateVector {
@@ -667,7 +659,6 @@ void BSUtilities::GetInverseWorldMatrix(const NiTransform& aWorld, bool abSkinne
 }   // namespace ns_BSUtilities_GetInverseWorldMatrix_DirectX
 
 // @f4 0x141c94fb0
-namespace ns_BSUtilities_GetFlattenedBoneTree {
 void BSVisit_TraverseScenegraphNodes_lambda_0df06984(void* object, void*** output);
 
 // src: reasoned; runs BSVisit_TraverseScenegraphNodes_lambda_0df06984 with a pointer to a null result it may fill, and returns the result. Name unknown.
@@ -678,7 +669,6 @@ void* BSUtilities_GetFlattenedBoneTree(void* object)
     BSVisit_TraverseScenegraphNodes_lambda_0df06984(object, &output);
     return result;
 }
-}   // namespace ns_BSUtilities_GetFlattenedBoneTree
 
 // @f4 0x141c94ff0
 #pragma push_macro("NDEBUG")
@@ -778,7 +768,6 @@ void BSUtilities::ApplyTransformToVerticesAndNormals(const NiTransform& aTrans, 
 }   // namespace ns_BSUtilities_ApplyTransformToVerticesAndNormals
 
 // @f4 0x141c952f0
-namespace ns_BSUtilities_SetLocalAppDataPath {
 extern "C" __declspec(dllimport) int __cdecl strcpy_s(char* destination, unsigned long long size, const char* source);
 
 extern char BSUtilities_pLocalAppDataPath[];
@@ -788,10 +777,8 @@ int BSUtilities_SetLocalAppDataPath(const char* text)
 {
     return strcpy_s(BSUtilities_pLocalAppDataPath, 0x104, text);
 }
-}   // namespace ns_BSUtilities_SetLocalAppDataPath
 
 // @f4 0x141c95310
-namespace ns_BSUtilities_SetPersonalPath {
 extern "C" __declspec(dllimport) int __cdecl strcpy_s(char* destination, unsigned long long size, const char* source);
 
 extern char BSUtilities_pPersonalPath[];
@@ -801,12 +788,9 @@ int BSUtilities_SetPersonalPath(const char* text)
 {
     return strcpy_s(BSUtilities_pPersonalPath, 0x104, text);
 }
-}   // namespace ns_BSUtilities_SetPersonalPath
 
 // @f4 0x141c95330
-namespace ns_BSUtilities_lambda_0df06984_ctor {
 void* BSUtilities_lambda_0df06984_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BSUtilities_lambda_0df06984_ctor
 
 // @f4 0x141c95340
 namespace ns_BSUtilities_lambda_0df06984_operator_call {
@@ -1030,7 +1014,6 @@ void NiMatrixStoreTranspose(const __m128& x, const __m128& y, const __m128& z,
 }   // namespace ns_NiMatrixStoreTranspose
 
 // @f4 0x141c95a70
-namespace ns_BSGraphics_Renderer_QPosAdjust {
 extern __declspec(thread) uint64_t BSGraphics_pCurContext;
 extern uint64_t BSGraphics_pDefaultContext;
 
@@ -1044,10 +1027,8 @@ uint64_t BSGraphics_Renderer_QPosAdjust()
         return (value331 + 0x2220);
     }
 }
-}   // namespace ns_BSGraphics_Renderer_QPosAdjust
 
 // @f4 0x141c95aa0
-namespace ns_DirectX_XMStoreFloat4x4 {
 // src: reasoned; copies a 4x4 float matrix from aligned rows into an unaligned destination. Name unknown.
 void DirectX_XMStoreFloat4x4(float* destination, const __m128* source)
 {
@@ -1056,4 +1037,3 @@ void DirectX_XMStoreFloat4x4(float* destination, const __m128* source)
     _mm_storeu_ps(destination + 8, source[2]);
     _mm_storeu_ps(destination + 12, source[3]);
 }
-}   // namespace ns_DirectX_XMStoreFloat4x4

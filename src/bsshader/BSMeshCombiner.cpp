@@ -472,7 +472,6 @@ void BSTBTreePolicy_ClearEachImpl_BSTriShape(void* self, void* arg, bool freeNod
 }   // namespace ns_BSTBTreePolicy_ClearEachImpl_BSTriShape
 
 // @f4 0x14283eb70
-namespace ns_BSTBTreePolicy_ClearEachImpl_MeshOffsetsEntry {
 extern void BSTBTreePolicy_ClearNode_MeshOffsetsEntry(void* self, void* a2, void* arg, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
@@ -489,7 +488,6 @@ void BSTBTreePolicy_ClearEachImpl_MeshOffsetsEntry(void* self, void* arg, bool f
     }
     *reinterpret_cast<uint32_t*>(base + 0x8) = 0;
 }
-}   // namespace ns_BSTBTreePolicy_ClearEachImpl_MeshOffsetsEntry
 
 // @f4 0x14283ebd0
 namespace ns_BSTBTreePolicy_ClearNode_BSTriShape {
@@ -1851,7 +1849,6 @@ void BSTScatterTableBase_dtor_TriShape(Collection* object)
 }   // namespace ns_BSTScatterTableBase_dtor_TriShape
 
 // @f4 0x142840780
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSStaticTriShapeDB {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -1870,7 +1867,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSStaticTriShapeDB(OwnedObject* 
     }
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSStaticTriShapeDB
 
 // @f4 0x1428407d0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TriShape {
@@ -2257,7 +2253,6 @@ void BSTBTreePolicy_ClearImpl_BSTriShape(void* self, bool freeNodes)
 }   // namespace ns_BSTBTreePolicy_ClearImpl_BSTriShape
 
 // @f4 0x142840d00
-namespace ns_BSTBTreePolicy_ClearImpl_MeshOffsetsEntry {
 extern void BSTBTreePolicy_ClearNode_MeshOffsetsEntry(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
@@ -2275,7 +2270,6 @@ void BSTBTreePolicy_ClearImpl_MeshOffsetsEntry(void* self, bool freeNodes)
     }
     *reinterpret_cast<uint32_t*>(base + 0x8) = 0;
 }
-}   // namespace ns_BSTBTreePolicy_ClearImpl_MeshOffsetsEntry
 
 // @f4 0x142840df0
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSStaticTriShapeDB {
@@ -2462,7 +2456,6 @@ void* BSTBTreePolicy_NewNode_BSTriShape(void* pool)
 }   // namespace ns_BSTBTreePolicy_NewNode_BSTriShape
 
 // @f4 0x1428410b0
-namespace ns_BSTBTreePolicy_NewNode_MeshOffsetsEntry {
 extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
 void* BSTBTreePolicy_NewNode_MeshOffsetsEntry(void* pool)
@@ -2479,7 +2472,6 @@ void* BSTBTreePolicy_NewNode_MeshOffsetsEntry(void* pool)
     *reinterpret_cast<uint32_t*>(node + 0x68) = 0;
     return node;
 }
-}   // namespace ns_BSTBTreePolicy_NewNode_MeshOffsetsEntry
 
 // @f4 0x142841100
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSStaticTriShapeDB {
@@ -2538,11 +2530,9 @@ void* BSTScatterTableEntry_QKey_TriShape(void* self) {
 }   // namespace ns_BSTScatterTableEntry_QKey_TriShape
 
 // @f4 0x142841170
-namespace ns_BSTScrapSet_Entry_QKey_BSTriShape {
 void* BSTScrapSet_Entry_QKey_BSTriShape(void* self) {
     return self;
 }
-}   // namespace ns_BSTScrapSet_Entry_QKey_BSTriShape
 
 // @f4 0x142841180
 namespace ns_MeshOffsetsEntry_QKey {
@@ -2939,7 +2929,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSMeshCombine
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSMeshCombiner
 
 // @f4 0x142b4be80
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSMeshCombiner {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSMeshCombiner();
 
@@ -2947,7 +2936,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSMeshCombiner()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSMeshCombiner);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSMeshCombiner
 
 // @f4 0x142b4be90
 namespace ns_init_MarkerName {

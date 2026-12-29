@@ -22,7 +22,6 @@ Object* bnet_Entitlements_Mapping_ctor(Object* object, Object* other)
 }   // namespace ns_bnet_Entitlements_Mapping_ctor
 
 // @f4 0x1426cf2f0
-namespace ns_bnet_Entitlements_Mapping_ctor_2 {
 void bnet_EntitlementsType_BaseMapping_ctor(void* apThis);
 
 void* bnet_Entitlements_Mapping_ctor_2(void* apThis)
@@ -30,4 +29,3 @@ void* bnet_Entitlements_Mapping_ctor_2(void* apThis)
 	bnet_EntitlementsType_BaseMapping_ctor(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_Entitlements_Mapping_ctor_2

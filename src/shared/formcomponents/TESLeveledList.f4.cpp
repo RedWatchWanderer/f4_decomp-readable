@@ -1596,11 +1596,9 @@ SettingT<GameSettingCollection> fSpecialLootMaxPCLevelBase("fEpicLootMaxPCLevelB
 }   // namespace ns_init_fSpecialLootMaxPCLevelBase
 
 // @f4 0x1429ac3d0
-namespace ns_init_fSpecialLootMaxPCLevelMult {
 // src: PC_PDB_2019 0x1429ac3d0: fSpecialLootMaxPCLevelMult. One definition, two functions: its dynamic initializer 0x1429ac3d0 and its atexit
 // destructor 0x142b57ec0.
 SettingT<GameSettingCollection> fSpecialLootMaxPCLevelMult("fEpicLootMaxPCLevelMult", 1.0f);
-}   // namespace ns_init_fSpecialLootMaxPCLevelMult
 
 // @f4 0x1429ac440
 namespace ns_init_fSpecialLootMaxZoneLevelBase {
@@ -1610,11 +1608,9 @@ SettingT<GameSettingCollection> fSpecialLootMaxZoneLevelBase("fEpicLootMaxZoneLe
 }   // namespace ns_init_fSpecialLootMaxZoneLevelBase
 
 // @f4 0x1429ac4b0
-namespace ns_init_fSpecialLootMaxZoneLevelMult {
 // src: PC_PDB_2019 0x1429ac4b0: fSpecialLootMaxZoneLevelMult. One definition, two functions: its dynamic initializer 0x1429ac4b0 and its atexit
 // destructor 0x142b57f40.
 SettingT<GameSettingCollection> fSpecialLootMaxZoneLevelMult("fEpicLootMaxZoneLevelMult", 1.5f);
-}   // namespace ns_init_fSpecialLootMaxZoneLevelMult
 
 // @f4 0x1429ac520
 namespace ns_init_fSpecialLootMinPCLevelBase {
@@ -1624,11 +1620,9 @@ SettingT<GameSettingCollection> fSpecialLootMinPCLevelBase("fEpicLootMinPCLevelB
 }   // namespace ns_init_fSpecialLootMinPCLevelBase
 
 // @f4 0x1429ac590
-namespace ns_init_fSpecialLootMinPCLevelMult {
 // src: PC_PDB_2019 0x1429ac590: fSpecialLootMinPCLevelMult. One definition, two functions: its dynamic initializer 0x1429ac590 and its atexit
 // destructor 0x142b57fc0.
 SettingT<GameSettingCollection> fSpecialLootMinPCLevelMult("fEpicLootMinPCLevelMult", 0.5f);
-}   // namespace ns_init_fSpecialLootMinPCLevelMult
 
 // @f4 0x1429ac600
 namespace ns_init_fSpecialLootMinZoneLevelBase {
@@ -1638,11 +1632,9 @@ SettingT<GameSettingCollection> fSpecialLootMinZoneLevelBase("fEpicLootMinZoneLe
 }   // namespace ns_init_fSpecialLootMinZoneLevelBase
 
 // @f4 0x1429ac670
-namespace ns_init_fSpecialLootMinZoneLevelMult {
 // src: PC_PDB_2019 0x1429ac670: fSpecialLootMinZoneLevelMult. One definition, two functions: its dynamic initializer 0x1429ac670 and its atexit
 // destructor 0x142b58040.
 SettingT<GameSettingCollection> fSpecialLootMinZoneLevelMult("fEpicLootMinZoneLevelMult", 0.5f);
-}   // namespace ns_init_fSpecialLootMinZoneLevelMult
 
 // @f4 0x1429ac6e0
 namespace ns_init_fSpecialLootWeighting {
@@ -1652,11 +1644,9 @@ SettingT<GameSettingCollection> fSpecialLootWeighting("fEpicLootWeighting", 4.0f
 }   // namespace ns_init_fSpecialLootWeighting
 
 // @f4 0x1429ac750
-namespace ns_init_iDefaultLLKeywordChance {
 // src: PC_PDB_2019 0x1429ac750: iDefaultLLKeywordChance. One definition, two functions: its dynamic initializer 0x1429ac750 and its atexit
 // destructor 0x142b580c0.
 SettingT<GameSettingCollection> iDefaultLLKeywordChance("iDefaultLLKeywordChance", 50);
-}   // namespace ns_init_iDefaultLLKeywordChance
 
 // @f4 0x1429ac7b0
 namespace ns_init_iSpecialLootEpicKeywordChance {
@@ -1666,11 +1656,9 @@ SettingT<GameSettingCollection> iSpecialLootEpicKeywordChance("iEpicLootEpicKeyw
 }   // namespace ns_init_iSpecialLootEpicKeywordChance
 
 // @f4 0x142b57e80
-namespace ns_atexit_fSpecialLootMaxPCLevelBase {
 // src: PC_PDB_2019 0x1429ac360: fSpecialLootMaxPCLevelBase. One definition, two functions: its dynamic initializer 0x1429ac360 and its atexit
 // destructor 0x142b57e80.
 SettingT<GameSettingCollection> fSpecialLootMaxPCLevelBase("fEpicLootMaxPCLevelBase", 0.0f);
-}   // namespace ns_atexit_fSpecialLootMaxPCLevelBase
 
 // @f4 0x142b57ec0
 namespace ns_atexit_fSpecialLootMaxPCLevelMult {
@@ -1680,11 +1668,9 @@ SettingT<GameSettingCollection> fSpecialLootMaxPCLevelMult("fEpicLootMaxPCLevelM
 }   // namespace ns_atexit_fSpecialLootMaxPCLevelMult
 
 // @f4 0x142b57f00
-namespace ns_atexit_fSpecialLootMaxZoneLevelBase {
 // src: PC_PDB_2019 0x1429ac440: fSpecialLootMaxZoneLevelBase. One definition, two functions: its dynamic initializer 0x1429ac440 and its atexit
 // destructor 0x142b57f00.
 SettingT<GameSettingCollection> fSpecialLootMaxZoneLevelBase("fEpicLootMaxZoneLevelBase", 0.0f);
-}   // namespace ns_atexit_fSpecialLootMaxZoneLevelBase
 
 // @f4 0x142b57f40
 namespace ns_atexit_fSpecialLootMaxZoneLevelMult {
@@ -1694,11 +1680,9 @@ SettingT<GameSettingCollection> fSpecialLootMaxZoneLevelMult("fEpicLootMaxZoneLe
 }   // namespace ns_atexit_fSpecialLootMaxZoneLevelMult
 
 // @f4 0x142b57f80
-namespace ns_atexit_fSpecialLootMinPCLevelBase {
 // src: PC_PDB_2019 0x1429ac520: fSpecialLootMinPCLevelBase. One definition, two functions: its dynamic initializer 0x1429ac520 and its atexit
 // destructor 0x142b57f80.
 SettingT<GameSettingCollection> fSpecialLootMinPCLevelBase("fEpicLootMinPCLevelBase", 0.0f);
-}   // namespace ns_atexit_fSpecialLootMinPCLevelBase
 
 // @f4 0x142b57fc0
 namespace ns_atexit_fSpecialLootMinPCLevelMult {
@@ -1708,11 +1692,9 @@ SettingT<GameSettingCollection> fSpecialLootMinPCLevelMult("fEpicLootMinPCLevelM
 }   // namespace ns_atexit_fSpecialLootMinPCLevelMult
 
 // @f4 0x142b58000
-namespace ns_atexit_fSpecialLootMinZoneLevelBase {
 // src: PC_PDB_2019 0x1429ac600: fSpecialLootMinZoneLevelBase. One definition, two functions: its dynamic initializer 0x1429ac600 and its atexit
 // destructor 0x142b58000.
 SettingT<GameSettingCollection> fSpecialLootMinZoneLevelBase("fEpicLootMinZoneLevelBase", 0.0f);
-}   // namespace ns_atexit_fSpecialLootMinZoneLevelBase
 
 // @f4 0x142b58040
 namespace ns_atexit_fSpecialLootMinZoneLevelMult {
@@ -1722,11 +1704,9 @@ SettingT<GameSettingCollection> fSpecialLootMinZoneLevelMult("fEpicLootMinZoneLe
 }   // namespace ns_atexit_fSpecialLootMinZoneLevelMult
 
 // @f4 0x142b58080
-namespace ns_atexit_fSpecialLootWeighting {
 // src: PC_PDB_2019 0x1429ac6e0: fSpecialLootWeighting. One definition, two functions: its dynamic initializer 0x1429ac6e0 and its atexit
 // destructor 0x142b58080.
 SettingT<GameSettingCollection> fSpecialLootWeighting("fEpicLootWeighting", 4.0f);
-}   // namespace ns_atexit_fSpecialLootWeighting
 
 // @f4 0x142b580c0
 namespace ns_atexit_iDefaultLLKeywordChance {
@@ -1736,8 +1716,6 @@ SettingT<GameSettingCollection> iDefaultLLKeywordChance("iDefaultLLKeywordChance
 }   // namespace ns_atexit_iDefaultLLKeywordChance
 
 // @f4 0x142b58100
-namespace ns_atexit_iSpecialLootEpicKeywordChance {
 // src: PC_PDB_2019 0x1429ac7b0: iSpecialLootEpicKeywordChance. One definition, two functions: its dynamic initializer 0x1429ac7b0 and its atexit
 // destructor 0x142b58100.
 SettingT<GameSettingCollection> iSpecialLootEpicKeywordChance("iEpicLootEpicKeywordChance", 20);
-}   // namespace ns_atexit_iSpecialLootEpicKeywordChance

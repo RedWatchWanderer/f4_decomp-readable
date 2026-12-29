@@ -19,7 +19,6 @@ void* hkxAnimatedVector_staticClass()
 }   // namespace ns_hkxAnimatedVector_staticClass
 
 // @f4 0x141ab9520
-namespace ns_finishLoadedObjecthkxAnimatedVector {
 extern uint8_t hkxAnimatedVector_vftable;
 
 void finishLoadedObjecthkxAnimatedVector(void* p)
@@ -29,7 +28,6 @@ void finishLoadedObjecthkxAnimatedVector(void* p)
         *(void**)p = &hkxAnimatedVector_vftable;
     }
 }
-}   // namespace ns_finishLoadedObjecthkxAnimatedVector
 
 // @f4 0x141ab9540
 namespace ns_cleanupLoadedObjecthkxAnimatedVector {
@@ -117,7 +115,6 @@ void hkxAnimatedVector_dtor(IntBuffer* buffer)
 }   // namespace ns_hkxAnimatedVector_dtor
 
 // @f4 0x141ab95e0
-namespace ns_hkxAnimatedVector_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -131,7 +128,6 @@ void hkxAnimatedVector_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkxAnimatedVector_operator_delete
 
 // @f4 0x141ab9630
 namespace ns_hkxAnimatedVector_scalar_deleting_dtor {
@@ -219,7 +215,6 @@ void init_hkxAnimatedVectorClass()
 }   // namespace ns_init_hkxAnimatedVectorClass
 
 // @f4 0x142aeac40
-namespace ns_init_hkxAnimatedVectorClass_Members {
 extern uint64_t hkxAttributeHintEnum;
 extern uint64_t hkxAnimatedVectorClass_Members_1_m_enum;
 
@@ -227,7 +222,6 @@ void init_hkxAnimatedVectorClass_Members()
 {
     hkxAnimatedVectorClass_Members_1_m_enum = hkxAttributeHintEnum;
 }
-}   // namespace ns_init_hkxAnimatedVectorClass_Members
 
 // @f4 0x142aeac50
 namespace ns_init_hkxAnimatedVectorTypeInfo {

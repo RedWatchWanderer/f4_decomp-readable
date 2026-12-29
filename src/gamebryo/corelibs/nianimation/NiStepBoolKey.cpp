@@ -56,7 +56,6 @@ uint32_t NiStepBoolKey_RegisterLoader()
 }   // namespace ns_NiStepBoolKey_RegisterLoader
 
 // @f4 0x141c4ffb0
-namespace ns_NiStepBoolKey_RegisterSupportedFunctions {
 extern "C" {
 void NiStepBoolKey_Interpolate(void);
 void NiStepBoolKey_Equal(void);
@@ -83,7 +82,6 @@ void RegisterHandlerSlot(int a, int b) {
     NiAnimationKey_ms_interpd2s[idx] = 0;
     NiAnimationKey_ms_inserts[idx] = (void*)&NiStepBoolKey_Insert;
 }
-}   // namespace ns_NiStepBoolKey_RegisterSupportedFunctions
 
 // @f4 0x141c50130
 namespace ns_NiStepBoolKey_SaveToStream {
@@ -103,7 +101,6 @@ void NiStepBoolKey_Copy(Record* dest, const Record* source)
 }   // namespace ns_NiStepBoolKey_Copy
 
 // @f4 0x141c50250
-namespace ns_NiStepBoolKey_DeleteArray {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -121,7 +118,6 @@ void NiStepBoolKey_DeleteArray(void* apArg1)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
     }
 }
-}   // namespace ns_NiStepBoolKey_DeleteArray
 
 // @f4 0x141c50450
 namespace ns_NiStepBoolKey_Interpolate {
@@ -150,7 +146,6 @@ void* NiStepBoolKeyautoloader_ctor(void* apArg1)
 }   // namespace ns_NiStepBoolKeyautoloader_ctor
 
 // @f4 0x141c504c0
-namespace ns_NiStepBoolKey_vector_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -180,7 +175,6 @@ void* NiStepBoolKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiStepBoolKey_vector_deleting_dtor
 
 // @f4 0x141c50550
 namespace ns_NiStepBoolKey_Equal {

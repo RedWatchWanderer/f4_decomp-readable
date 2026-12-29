@@ -142,7 +142,6 @@ void* BSFogProperty::BSFogProperty_scalar_deleting_dtor(unsigned int flags)
 }   // namespace ns_BSFogProperty_scalar_deleting_dtor
 
 // @f4 0x14289a850
-namespace ns_BSFogProperty_GetRTTI {
 class NiRTTI;
 class BSFogProperty;
 extern const NiRTTI BSFogProperty_ms_RTTI;
@@ -152,7 +151,6 @@ const NiRTTI* BSFogProperty_GetRTTI(const BSFogProperty*)
 {
     return &BSFogProperty_ms_RTTI;
 }
-}   // namespace ns_BSFogProperty_GetRTTI
 
 // @f4 0x142b4f500
 namespace ns_init_BSFogProperty_ms_RTTI {

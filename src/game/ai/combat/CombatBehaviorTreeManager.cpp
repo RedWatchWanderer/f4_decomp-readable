@@ -1978,7 +1978,6 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Validate(CombatBeha
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Validate
 
 // @f4 0x142abc1d0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorTreeManager {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorTreeManager();
 int atexit_atonexit(void (*callback)());
@@ -1995,7 +1994,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorTreeManager);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorTreeManager
 
 // @f4 0x142abc200
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorTreeManager {
@@ -2103,7 +2101,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorTreeManager()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorTreeManager
 
 // @f4 0x142abc2d0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorTreeManager {
 extern float fHk2BSScaleSC_CombatBehaviorTreeManager;
 extern float fBS2HkScaleSC_CombatBehaviorTreeManager;
 
@@ -2112,7 +2109,6 @@ void init_bhkConvert_fBS2HkScaleSC_CombatBehaviorTreeManager()
 {
     fBS2HkScaleSC_CombatBehaviorTreeManager = 1.0f / fHk2BSScaleSC_CombatBehaviorTreeManager;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorTreeManager
 
 // @f4 0x142abc2f0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorTreeManager {
@@ -2205,13 +2201,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorTreeManager
 
 // @f4 0x142beb6a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorTreeManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorTreeManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorTreeManager
 
 // @f4 0x142beb6b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorTreeManager {

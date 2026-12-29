@@ -480,8 +480,6 @@ SettingT<INISettingCollection> bShowTutorials("bShowTutorials:Interface", true);
 }   // namespace ns_init_bShowTutorials
 
 // @f4 0x142bf5780
-namespace ns_atexit_bShowTutorials {
 // src: PC_PDB_2019 0x142acf410: bShowTutorials. One definition, two functions: its dynamic initializer 0x142acf410 and its atexit
 // destructor 0x142bf5780.
 SettingT<INISettingCollection> bShowTutorials("bShowTutorials:Interface", true);
-}   // namespace ns_atexit_bShowTutorials

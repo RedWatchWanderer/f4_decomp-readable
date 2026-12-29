@@ -713,7 +713,6 @@ void ImageSpaceEffectDepthOfFieldSplitScreen::ReturnTextures()
 }   // namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_ReturnTextures
 
 // @f4 0x1428d2f40
-namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -733,10 +732,8 @@ void* ImageSpaceEffectDepthOfFieldSplitScreen_scalar_deleting_dtor(void* apArg1,
     }
     return apArg1;
 }
-}   // namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_scalar_deleting_dtor
 
 // @f4 0x1428d2fa0
-namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_DoStandard {
 // src: PC_PDB_2019 0x1428d2fa0 (declaration types; members are read and written at byte offsets)
 
 void ImageSpaceEffectDepthOfFieldSplitScreen_DoStandard(uint8_t* self)
@@ -809,4 +806,3 @@ void ImageSpaceEffectDepthOfFieldSplitScreen_DoStandard(uint8_t* self)
         return;
     }
 }
-}   // namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_DoStandard

@@ -87,11 +87,9 @@ SettingT<INISettingCollection> fDefaultSplineColorB("fDefaultSplineColorB:Genera
 }   // namespace ns_init_fDefaultSplineColorB
 
 // @f4 0x1429c0ff0
-namespace ns_init_fDefaultSplineColorG {
 // src: PC_PDB_2019 0x1429c0ff0: fDefaultSplineColorG. One definition, two functions: its dynamic initializer 0x1429c0ff0 and its atexit
 // destructor 0x142b62870.
 SettingT<INISettingCollection> fDefaultSplineColorG("fDefaultSplineColorG:General", 0.1f);
-}   // namespace ns_init_fDefaultSplineColorG
 
 // @f4 0x1429c1060
 namespace ns_init_fDefaultSplineColorR {
@@ -101,11 +99,9 @@ SettingT<INISettingCollection> fDefaultSplineColorR("fDefaultSplineColorR:Genera
 }   // namespace ns_init_fDefaultSplineColorR
 
 // @f4 0x1429c10d0
-namespace ns_init_fDefaultSplineFlexibility {
 // src: PC_PDB_2019 0x1429c10d0: fDefaultSplineFlexibility. One definition, two functions: its dynamic initializer 0x1429c10d0 and its atexit
 // destructor 0x142b628f0.
 SettingT<INISettingCollection> fDefaultSplineFlexibility("fDefaultSplineFlexibility:General", 0.0f);
-}   // namespace ns_init_fDefaultSplineFlexibility
 
 // @f4 0x1429c1140
 namespace ns_init_fDefaultSplineWindSensibility {
@@ -115,11 +111,9 @@ SettingT<INISettingCollection> fDefaultSplineWindSensibility("fDefaultSplineWind
 }   // namespace ns_init_fDefaultSplineWindSensibility
 
 // @f4 0x142b62830
-namespace ns_atexit_fDefaultSplineColorB {
 // src: PC_PDB_2019 0x1429c0f80: fDefaultSplineColorB. One definition, two functions: its dynamic initializer 0x1429c0f80 and its atexit
 // destructor 0x142b62830.
 SettingT<INISettingCollection> fDefaultSplineColorB("fDefaultSplineColorB:General", 0.1f);
-}   // namespace ns_atexit_fDefaultSplineColorB
 
 // @f4 0x142b62870
 namespace ns_atexit_fDefaultSplineColorG {
@@ -129,11 +123,9 @@ SettingT<INISettingCollection> fDefaultSplineColorG("fDefaultSplineColorG:Genera
 }   // namespace ns_atexit_fDefaultSplineColorG
 
 // @f4 0x142b628b0
-namespace ns_atexit_fDefaultSplineColorR {
 // src: PC_PDB_2019 0x1429c1060: fDefaultSplineColorR. One definition, two functions: its dynamic initializer 0x1429c1060 and its atexit
 // destructor 0x142b628b0.
 SettingT<INISettingCollection> fDefaultSplineColorR("fDefaultSplineColorR:General", 0.1f);
-}   // namespace ns_atexit_fDefaultSplineColorR
 
 // @f4 0x142b628f0
 namespace ns_atexit_fDefaultSplineFlexibility {
@@ -143,11 +135,9 @@ SettingT<INISettingCollection> fDefaultSplineFlexibility("fDefaultSplineFlexibil
 }   // namespace ns_atexit_fDefaultSplineFlexibility
 
 // @f4 0x142b62930
-namespace ns_atexit_fDefaultSplineWindSensibility {
 // src: PC_PDB_2019 0x1429c1140: fDefaultSplineWindSensibility. One definition, two functions: its dynamic initializer 0x1429c1140 and its atexit
 // destructor 0x142b62930.
 SettingT<INISettingCollection> fDefaultSplineWindSensibility("fDefaultSplineWindSensibility:General", 0.0f);
-}   // namespace ns_atexit_fDefaultSplineWindSensibility
 
 // @f4 0x142b62970
 namespace ns_atexit_sBendableSplineFactory {

@@ -399,11 +399,9 @@ void hkDataWorld::findObjectsByExactClass(const char* className, hkArray<hkDataO
 }   // namespace ns_hkDataWorld_findObjectsByExactClass
 
 // @f4 0x1419387a0
-namespace ns_hkDataWorld_castObject {
 void hkDataWorld_castObject()
 {
 }
-}   // namespace ns_hkDataWorld_castObject
 
 // @f4 0x1419387b0
 namespace ns_hkDataWorld_copyClassFromWorld {

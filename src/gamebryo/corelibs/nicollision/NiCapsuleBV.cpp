@@ -272,7 +272,6 @@ void NiCapsuleBV_Copy(Object* apThis, Arg1* apArg1)
 }   // namespace ns_NiCapsuleBV_Copy
 
 // @f4 0x141becec0
-namespace ns_NiCapsuleBV_Clone {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -290,7 +289,6 @@ void NiCapsuleBV_Clone(void* object)
         NiCapsuleBV_ctor(result, object);
     }
 }
-}   // namespace ns_NiCapsuleBV_Clone
 
 // @f4 0x141becf20
 namespace ns_NiCapsuleBV_operator_eq {
@@ -529,11 +527,9 @@ NiCapsuleBV* Create(NiCapsuleBVView* volume)
 }   // namespace ns_NiCapsuleBV_Create
 
 // @f4 0x141bee4b0
-namespace ns_NiCapsuleBV_Type {
 class NiCapsuleBV;
 
 unsigned int NiCapsuleBV_Type(const NiCapsuleBV*)
 {
     return 2u;
 }
-}   // namespace ns_NiCapsuleBV_Type

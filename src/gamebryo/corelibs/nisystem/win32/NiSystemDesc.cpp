@@ -46,7 +46,6 @@ void NiSystemDesc_InitSystemDesc()
 }   // namespace ns_NiSystemDesc_InitSystemDesc
 
 // @f4 0x141b401b0
-namespace ns_NiSystemDesc_ShutdownSystemDesc {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* NiSystemDesc_ms_pkSystemDesc;
@@ -62,7 +61,6 @@ void NiSystemDesc_ShutdownSystemDesc()
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
 }
-}   // namespace ns_NiSystemDesc_ShutdownSystemDesc
 
 // @f4 0x141b40200
 namespace ns_NiSystemDesc_ctor {

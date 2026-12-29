@@ -10,14 +10,11 @@
 #include "shared/AllocatorVtable.h"
 
 // @f4 0x1419325b0
-namespace ns_finishLoadedObjecthknpSparseCompactMapunsignedshort {
 void finishLoadedObjecthknpSparseCompactMapunsignedshort()
 {
 }
-}   // namespace ns_finishLoadedObjecthknpSparseCompactMapunsignedshort
 
 // @f4 0x1419325c0
-namespace ns_cleanupLoadedObjecthknpSparseCompactMapunsignedshort {
 void hknpSparseCompactMap_unsigned_short_dtor();
 
 void cleanupLoadedObjecthknpSparseCompactMapunsignedshort(void)
@@ -25,16 +22,13 @@ void cleanupLoadedObjecthknpSparseCompactMapunsignedshort(void)
     hknpSparseCompactMap_unsigned_short_dtor();
     return;
 }
-}   // namespace ns_cleanupLoadedObjecthknpSparseCompactMapunsignedshort
 
 // @f4 0x1419325d0
-namespace ns_hknpSparseCompactMap_unsigned_short_operator_new {
 // src: PC_PDB_2019 0x1419325d0  static void* hknpSparseCompactMap<unsigned short>::operator new(unsigned __int64, void* p)
 void* hknpSparseCompactMap_unsigned_short_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hknpSparseCompactMap_unsigned_short_operator_new
 
 // @f4 0x1419325e0
 namespace ns_hknpSparseCompactMap_unsigned_short_operator_delete {
@@ -85,7 +79,6 @@ void* target(void* self, uint32_t flags) {
 }   // namespace ns_hknpSparseCompactMap_unsigned_short_scalar_deleting_dtor
 
 // @f4 0x142ae3140
-namespace ns_init_hknpSparseCompactMapunsignedshortClass {
 extern unsigned char hknpSparseCompactMapunsignedshort_typenameClass_Members[];
 extern unsigned char hknpSparseCompactMapunsignedshortClass[];
 
@@ -95,4 +88,3 @@ void init_hknpSparseCompactMapunsignedshortClass()
 {
     hkClass_ctor(hknpSparseCompactMapunsignedshortClass, "hknpSparseCompactMapunsignedshort", 0, 40, 0, 0, 0, 0, hknpSparseCompactMapunsignedshort_typenameClass_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpSparseCompactMapunsignedshortClass

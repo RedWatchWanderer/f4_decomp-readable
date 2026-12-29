@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1420078c0
-namespace ns_GetClampedSourceWSCounterActAngle {
 float GetClampedSourceWSCounterActAngle(float value, float limit)
 {
     if (limit > 0.0f)
@@ -20,10 +19,8 @@ float GetClampedSourceWSCounterActAngle(float value, float limit)
         return 0.0f;
     return value;
 }
-}   // namespace ns_GetClampedSourceWSCounterActAngle
 
 // @f4 0x1420078f0
-namespace ns_hkMath_clamp_float_int_float {
 float hkMath_clamp_float_int_float(float value, int minValue, float maxValue)
 {
     float minFloat = (float)minValue;
@@ -33,10 +30,8 @@ float hkMath_clamp_float_int_float(float value, int minValue, float maxValue)
         return maxValue;
     return value;
 }
-}   // namespace ns_hkMath_clamp_float_int_float
 
 // @f4 0x142007910
-namespace ns_hkMath_clamp_float_float_int {
 float hkMath_clamp_float_float_int(float x, float mi, int ma)
 {
     if (x < mi)
@@ -46,7 +41,6 @@ float hkMath_clamp_float_float_int(float x, float mi, int ma)
         return limit;
     return x;
 }
-}   // namespace ns_hkMath_clamp_float_float_int
 
 // @f4 0x142007e20
 namespace ns_WrapForNoYawLimit {

@@ -15,17 +15,14 @@
 #include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x1407253a0
-namespace ns_PackageList_ctor {
 TwoPointers* PackageList_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;
     ptr->second = nullptr;
     return ptr;
 }
-}   // namespace ns_PackageList_ctor
 
 // @f4 0x1407253c0
-namespace ns_PackageList_dtor {
 void PackageList_FreePackageList(void*);
 void BSSimpleList_TESPackage_dtor(void*);
 
@@ -34,7 +31,6 @@ void PackageList_dtor(void* apArg1)
     PackageList_FreePackageList(apArg1);
     BSSimpleList_TESPackage_dtor(apArg1);
 }
-}   // namespace ns_PackageList_dtor
 
 // @f4 0x1407253f0
 namespace ns_PackageList_HasPackage {
@@ -232,7 +228,6 @@ void PackageList::InsertPackageAt(TESPackage *package, TESPackage *anchor,
 }   // namespace ns_PackageList_InsertPackageAt
 
 // @f4 0x140725920
-namespace ns_PackageList_RemovePackage {
 struct Object;
 struct Arg;
 void BSSimpleList_TESPackage_Remove(Object* object, Arg** arg, void* first, void* second);
@@ -242,7 +237,6 @@ void PackageList_RemovePackage(Object* object, Arg* arg)
 {
     BSSimpleList_TESPackage_Remove(object, &arg, 0, 0);
 }
-}   // namespace ns_PackageList_RemovePackage
 
 // @f4 0x140725950
 namespace ns_PackageList_FreePackageList {
@@ -628,7 +622,6 @@ void PackageList::VisitPackages(IPackageVisitor& visitor) const
 }   // namespace ns_PackageList_VisitPackages
 
 // @f4 0x140725e70
-namespace ns_BSSimpleList_TESPackage_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -651,7 +644,6 @@ void BSSimpleList_TESPackage_dtor(ListNode* list)
     }
     list->field_0 = 0;
 }
-}   // namespace ns_BSSimpleList_TESPackage_dtor
 
 // @f4 0x140725f10
 namespace ns_BSSimpleList_TESPackage_scalar_deleting_dtor {
@@ -683,7 +675,6 @@ Cls* Cls::BSSimpleList_TESPackage_scalar_deleting_dtor(int flags)
 }   // namespace ns_BSSimpleList_TESPackage_scalar_deleting_dtor
 
 // @f4 0x140725f70
-namespace ns_BSSimpleList_TESPackage_AddHead {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -716,7 +707,6 @@ void BSSimpleList_TESPackage_AddHead(ValueChainNode* head, void** source, ValueC
     head->next = node;
     head->value = *source;
 }
-}   // namespace ns_BSSimpleList_TESPackage_AddHead
 
 // @f4 0x140726010
 namespace ns_BSSimpleList_TESPackage_AddTail {

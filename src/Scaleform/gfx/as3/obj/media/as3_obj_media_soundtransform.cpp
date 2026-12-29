@@ -2112,7 +2112,6 @@ void* Scaleform_GFx_AS3_Value_operator_assign_SoundTransform(void* apThis)
 }   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_SoundTransform
 
 // @f4 0x1423ba260
-namespace ns_Scaleform_GFx_AS3_Convert_SoundLoaderContext {
 // Looks up a named member into a temporary value, copies its payload out and releases the temporary.
 
 extern char Scaleform_GFx_AS3_fl_media_SoundLoaderContextTI[];
@@ -2138,7 +2137,6 @@ void Scaleform_GFx_AS3_Convert_fl_media(void* a_owner, unsigned __int64* a_out, 
         if ((unsigned char)(value.type >> 9) & 1) Scaleform_GFx_AS3_Value_ReleaseWeakRef(&value); else Scaleform_GFx_AS3_Value_ReleaseInternal(&value);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_Convert_SoundLoaderContext
 
 // @f4 0x1423ba2c0
 namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_ID3Info {

@@ -82,7 +82,6 @@ uint64_t BSMultiBound_CopyMembers(uint64_t self, uint64_t pDest, uint64_t arClon
 }   // namespace ns_BSMultiBound_CopyMembers
 
 // @f4 0x141caa670
-namespace ns_BSMultiBound_LoadBinary {
 void NiObject_LoadBinary(void*, void*);
 void NiStream_ReadLinkID(void*);
 
@@ -91,7 +90,6 @@ void BSMultiBound_LoadBinary(void* apArg1, void* apArg2)
     NiObject_LoadBinary(apArg1, apArg2);
     NiStream_ReadLinkID(apArg2);
 }
-}   // namespace ns_BSMultiBound_LoadBinary
 
 // @f4 0x141caa6a0
 namespace ns_BSMultiBound_LinkObject {
@@ -396,7 +394,6 @@ bool BSMultiBound_GetPointWithin(const Object* object)
 }   // namespace ns_BSMultiBound_GetPointWithin
 
 // @f4 0x141caa950
-namespace ns_CreateNS_BSMultiBound_Create {
 void BSMultiBound_CreateObject();
 
 void CreateNS_BSMultiBound_Create(void)
@@ -404,16 +401,13 @@ void CreateNS_BSMultiBound_Create(void)
     BSMultiBound_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSMultiBound_Create
 
 // @f4 0x141caa960
-namespace ns_NiPointer_BSMultiBoundShape_ctor {
 Pointer* NiPointer_BSMultiBoundShape_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_NiPointer_BSMultiBoundShape_ctor
 
 // @f4 0x141caa970
 namespace ns_NiPointer_BSMultiBoundShape_dtor {
@@ -448,7 +442,6 @@ bool NiObject::NiPointer_BSMultiBoundShape_operator_eq(const NiObject* other)
 }   // namespace ns_NiPointer_BSMultiBoundShape_operator_eq
 
 // @f4 0x141caa9a0
-namespace ns_BSMultiBound_scalar_deleting_dtor {
 struct MemoryManager;
 struct Object;
 
@@ -470,7 +463,6 @@ Object* BSMultiBound_scalar_deleting_dtor(Object* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_BSMultiBound_scalar_deleting_dtor
 
 // @f4 0x141caaa00
 namespace ns_BSMultiBound_GetRTTI {
@@ -505,7 +497,6 @@ uint32_t BSMultiBound_QBoundFrameCount(const Object* object)
 }   // namespace ns_BSMultiBound_QBoundFrameCount
 
 // @f4 0x142af45e0
-namespace ns_init_BSMultiBound_ms_RTTI {
 extern unsigned char NiObject_ms_RTTI;
 extern unsigned char BSMultiBound_ms_RTTI;
 extern void NiRTTI_ctor(void* registration, const char* name, void* type);
@@ -514,4 +505,3 @@ void RegisterBSMultiBoundType()
 {
     NiRTTI_ctor(&BSMultiBound_ms_RTTI, "BSMultiBound", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_BSMultiBound_ms_RTTI

@@ -491,7 +491,6 @@ bool UISaveLoadStaticData_lambda_806926fc_helper_func_cdecl(ManagedObject* const
 }   // namespace ns_UISaveLoadStaticData_lambda_806926fc_helper_func_cdecl
 
 // @f4 0x1412be200
-namespace ns_UISaveLoadStaticData_lambda_5c80f889_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -502,7 +501,6 @@ bool UISaveLoadStaticData_lambda_5c80f889_operator_call(void* context, void* con
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_UISaveLoadStaticData_lambda_5c80f889_operator_call
 
 // @f4 0x1412be220
 namespace ns_UISaveLoadStaticData_lambda_5c80f889_helper_func_cdecl {

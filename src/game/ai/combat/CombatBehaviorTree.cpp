@@ -642,7 +642,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorTree
 
 // @f4 0x142abc090
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorTree {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorTree();
 
@@ -650,7 +649,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorTree()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorTree);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorTree
 
 // @f4 0x142abc0a0
 namespace ns_init_DEG_15_CombatBehaviorTree {

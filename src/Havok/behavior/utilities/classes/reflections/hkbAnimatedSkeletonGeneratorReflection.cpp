@@ -6,7 +6,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x141dedc40
-namespace ns_finishLoadedObjecthkbAnimatedSkeletonGenerator {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbAnimatedSkeletonGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -16,7 +15,6 @@ void finishLoadedObjecthkbAnimatedSkeletonGenerator(void* apThis)
 	if (apThis)
 		hkbAnimatedSkeletonGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbAnimatedSkeletonGenerator
 
 // @f4 0x141dedc60
 namespace ns_cleanupLoadedObjecthkbAnimatedSkeletonGenerator {
@@ -76,7 +74,6 @@ void* getVtablehkbAnimatedSkeletonGenerator()
 }   // namespace ns_getVtablehkbAnimatedSkeletonGenerator
 
 // @f4 0x142b03ba0
-namespace ns_init_hkbAnimatedSkeletonGeneratorClass {
 extern unsigned char hkbAnimatedSkeletonGenerator_Members[];
 extern unsigned char hkbGeneratorClass[];
 extern unsigned char hkbAnimatedSkeletonGeneratorClass[];
@@ -87,10 +84,8 @@ void init_hkbAnimatedSkeletonGeneratorClass()
 {
     hkClass_ctor(hkbAnimatedSkeletonGeneratorClass, "hkbAnimatedSkeletonGenerator", hkbGeneratorClass, 144, 0, 0, 0, 0, hkbAnimatedSkeletonGenerator_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbAnimatedSkeletonGeneratorClass
 
 // @f4 0x142b03c10
-namespace ns_init_hkbAnimatedSkeletonGeneratorTypeInfo {
 extern const void* hkbAnimatedSkeletonGeneratorTypeInfo;
 extern const void* hkbAnimatedSkeletonGeneratorTypeInfo_m_scopedName;
 extern void (*hkbAnimatedSkeletonGeneratorTypeInfo_m_finishLoadedObjectFunction)();
@@ -113,4 +108,3 @@ void init_hkbAnimatedSkeletonGeneratorTypeInfo()
 	hkbAnimatedSkeletonGeneratorTypeInfo_m_vtable = pResult;
 	hkbAnimatedSkeletonGeneratorTypeInfo_m_size = 0x90;
 }
-}   // namespace ns_init_hkbAnimatedSkeletonGeneratorTypeInfo

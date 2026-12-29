@@ -62,7 +62,6 @@ Array* BSAnimNoteListener_ctor(Array* self)
 }   // namespace ns_BSAnimNoteListener_ctor
 
 // @f4 0x141c26e30
-namespace ns_BSAnimNoteListener_dtor {
 extern unsigned char NiTArray_vftable_BSAnimNoteListener[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
@@ -108,7 +107,6 @@ void BSAnimNoteListener_dtor(__int64 obj)
     *(__int64*)obj = (__int64)NiTArray_vftable_BSAnimNoteListener;
     NiFree_NiMemoryDefines(value5);
 }
-}   // namespace ns_BSAnimNoteListener_dtor
 
 // @f4 0x141c26f00
 namespace ns_BSAnimNoteListener_Register {

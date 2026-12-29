@@ -147,13 +147,11 @@ UgcNotification::UgcNotification(UgcNotification&& other)
 }   // namespace ns_bnet_UgcNotification_ctor
 
 // @f4 0x1426b0690
-namespace ns_bnet_UgcNotification_GetRefAction {
 // Returns its argument unchanged.
 void* bnet_UgcNotification_GetRefAction(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_UgcNotification_GetRefAction
 
 // @f4 0x1426b0720
 namespace ns_bnet_UgcNotification_GetRefContentId {

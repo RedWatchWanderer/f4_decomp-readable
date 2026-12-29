@@ -253,11 +253,9 @@ uint8_t hknpMaskedShape_commitChanges(Container* container)
 }   // namespace ns_hknpMaskedShape_commitChanges
 
 // @f4 0x141e14550
-namespace ns_hknpMaskedShape_postFinish {
 // Empty stub: returns immediately without touching any state.
 void hknpMaskedShape_postFinish() {
 }
-}   // namespace ns_hknpMaskedShape_postFinish
 
 // @f4 0x141e14560
 namespace ns_hknpMaskedShape_calcSize {
@@ -1123,7 +1121,6 @@ void hknpMaskedShape_MaskWrapper_operator_delete(void* p, uint64_t __formal)
 }   // namespace ns_hknpMaskedShape_MaskWrapper_operator_delete
 
 // @f4 0x141e14970
-namespace ns_hknpMaskedShape_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1137,7 +1134,6 @@ void hknpMaskedShape_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpMaskedShape_operator_delete
 
 // @f4 0x141e149c0
 namespace ns_hknpMaskedShape_MaskWrapper_scalar_deleting_dtor {

@@ -4,12 +4,10 @@
 #include <new>
 
 // @f4 0x1429367a0
-namespace ns_fr2Error {
 // Does nothing (an empty override or callback).
 void fr2Error()
 {
 }
-}   // namespace ns_fr2Error
 
 // @f4 0x1429367b0
 namespace ns_fr2Assert {

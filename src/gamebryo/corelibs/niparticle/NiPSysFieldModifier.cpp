@@ -133,7 +133,6 @@ void NiPSysFieldModifier_LinkObject(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace ns_NiPSysFieldModifier_LinkObject
 
 // @f4 0x141c80450
-namespace ns_NiPSysFieldModifier_RegisterStreamables {
 void NiPSysModifier_RegisterStreamables();
 
 void NiPSysFieldModifier_RegisterStreamables(void)
@@ -141,7 +140,6 @@ void NiPSysFieldModifier_RegisterStreamables(void)
     NiPSysModifier_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysFieldModifier_RegisterStreamables
 
 // @f4 0x141c80460
 namespace ns_NiPSysFieldModifier_SaveBinary {
@@ -370,7 +368,6 @@ Object* NiPSysFieldModifier_ctor(Object* apThis)
 }   // namespace ns_NiPSysFieldModifier_ctor
 
 // @f4 0x141c807a0
-namespace ns_NiPSysFieldModifier_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -390,7 +387,6 @@ void* NiPSysFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysFieldModifier_scalar_deleting_dtor
 
 // @f4 0x141c80800
 namespace ns_NiPSysFieldModifier_GetRTTI {
@@ -410,7 +406,6 @@ const NiRTTI* NiPSysFieldModifier::GetRTTI() const
 }   // namespace ns_NiPSysFieldModifier_GetRTTI
 
 // @f4 0x142af40e0
-namespace ns_init_NiPSysFieldModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysFieldModifier_ms_RTTI;
@@ -422,4 +417,3 @@ void init_NiPSysFieldModifier_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysFieldModifier_ms_RTTI, "NiPSysFieldModifier", &NiPSysModifier_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysFieldModifier_ms_RTTI

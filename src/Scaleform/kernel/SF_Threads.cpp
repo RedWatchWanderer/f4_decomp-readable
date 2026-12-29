@@ -925,7 +925,6 @@ void* Scaleform_Waitable_HandlerArray_scalar_deleting_dtor(Object* apArg1, int a
 }   // namespace ns_Scaleform_Waitable_HandlerArray_scalar_deleting_dtor
 
 // @f4 0x14203bd40
-namespace ns_Scaleform_RefCountImplCore_scalar_deleting_dtor {
 void operator_delete_BGSAIWorldLocation(void*);
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
@@ -938,7 +937,6 @@ void* Scaleform_RefCountImplCore_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_Scaleform_RefCountImplCore_scalar_deleting_dtor
 
 // @f4 0x14203bd70
 namespace ns_Scaleform_Semaphore_scalar_deleting_dtor {
@@ -1340,11 +1338,9 @@ bool    AcquireInterface_AcquireDesc::AddHandlers(Waitable::WaitHandler handler)
 }   // namespace ns_Scaleform_AcquireInterface_AcquireDesc_AddHandlers
 
 // @f4 0x14203d160
-namespace ns_Scaleform_SemaphoreWaitableIncrement_AddRef {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_SemaphoreWaitableIncrement_AddRef() {
 }
-}   // namespace ns_Scaleform_SemaphoreWaitableIncrement_AddRef
 
 // @f4 0x14203d230
 namespace ns_Scaleform_AllocatorBaseGH_2_Alloc {
@@ -1483,13 +1479,11 @@ void Scaleform_Waitable_CallWaitHandlers(Object* object)
 }   // namespace ns_Scaleform_Waitable_CallWaitHandlers
 
 // @f4 0x14203d410
-namespace ns_Scaleform_AcquireInterface_CanAcquire {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_AcquireInterface_CanAcquire()
 {
     return true;
 }
-}   // namespace ns_Scaleform_AcquireInterface_CanAcquire
 
 // @f4 0x14203d420
 namespace ns_Scaleform_Event_CanAcquire {
@@ -1566,7 +1560,6 @@ bool SemaphoreWaitableIncrement::CanAcquire()
 }   // namespace ns_Scaleform_SemaphoreWaitableIncrement_CanAcquire
 
 // @f4 0x14203d470
-namespace ns_Scaleform_ArrayBase_Clear_Waitable {
 // Resizes an ArrayData to the given number of elements.
 void Scaleform_ArrayData_Resize_Waitable(void* arrayData, size_t count);
 
@@ -1575,10 +1568,8 @@ void Scaleform_ArrayBase_Clear_Waitable(void* self)
 {
     Scaleform_ArrayData_Resize_Waitable(self, 0);
 }
-}   // namespace ns_Scaleform_ArrayBase_Clear_Waitable
 
 // @f4 0x14203d480
-namespace ns_Scaleform_ConstructorMov_Scaleform_Waitable_HandlerStruct_Construct_SF_Threads {
 void Scaleform_ConstructorMov_Scaleform_Waitable_HandlerStruct_Construct_SF_Threads(uint64_t* object)
 {
     if (object != nullptr)
@@ -1587,10 +1578,8 @@ void Scaleform_ConstructorMov_Scaleform_Waitable_HandlerStruct_Construct_SF_Thre
         object[1] = 0;
     }
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_Waitable_HandlerStruct_Construct_SF_Threads
 
 // @f4 0x14203d490
-namespace ns_Scaleform_ConstructorMov_Scaleform_Waitable_HandlerStruct_Construct_SF_Threads_2 {
 void Scaleform_ConstructorMov_Scaleform_Waitable_HandlerStruct_Construct_SF_Threads_2(uint64_t *p,uint64_t *source)
 {
   if (p != (uint64_t *)0x0) {
@@ -1599,10 +1588,8 @@ void Scaleform_ConstructorMov_Scaleform_Waitable_HandlerStruct_Construct_SF_Thre
   }
   return;
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_Waitable_HandlerStruct_Construct_SF_Threads_2
 
 // @f4 0x14203d4b0
-namespace ns_Scaleform_ConstructorMov_Scaleform_Waitable_HandlerStruct_ConstructArray_SF_Threads {
 void Scaleform_ConstructorMov_Scaleform_Waitable_HandlerStruct_ConstructArray(uint64_t *p,int64_t count)
 {
   for (; count != 0; count = count + -1) {
@@ -1614,7 +1601,6 @@ void Scaleform_ConstructorMov_Scaleform_Waitable_HandlerStruct_ConstructArray(ui
   }
   return;
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_Waitable_HandlerStruct_ConstructArray_SF_Threads
 
 // @f4 0x14203d4d0
 namespace ns_Scaleform_ConstructorMov_Scaleform_Waitable_HandlerStruct_ConstructArray_SF_Threads_2 {
@@ -1658,14 +1644,12 @@ namespace Scaleform
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_Waitable_HandlerStruct_ConstructArray_SF_Threads_2
 
 // @f4 0x14203d500
-namespace ns_Scaleform_ConstructorMov_CopyArrayForward_Waitable {
 void memmove_2(void* dest, const void* src, size_t count);
 
 void Scaleform_ConstructorMov_CopyArrayForward_Waitable(void* dest, const void* src, size_t count)
 {
     memmove_2(dest, src, count << 4);
 }
-}   // namespace ns_Scaleform_ConstructorMov_CopyArrayForward_Waitable
 
 // @f4 0x14203d510
 namespace ns_Scaleform_Semaphore_CreateWaitableIncrement {
@@ -1764,7 +1748,6 @@ void* Scaleform_SemaphoreWaitableIncrement_GetAcquireInterface(Object* apArg1)
 }   // namespace ns_Scaleform_SemaphoreWaitableIncrement_GetAcquireInterface
 
 // @f4 0x14203d5f0
-namespace ns_Scaleform_Waitable_GetAcquireInterface {
 extern int S1_SF_Threads;
 extern unsigned char Scaleform_DefaultAcquireInterface_vftable[];
 extern void* di_SF_Threads;
@@ -1781,7 +1764,6 @@ void* Scaleform_Waitable_GetAcquireInterface()
     }
     return &di_SF_Threads;
 }
-}   // namespace ns_Scaleform_Waitable_GetAcquireInterface
 
 // @f4 0x14203d640
 namespace ns_Scaleform_Waitable_GetCallableHandlers {
@@ -1866,7 +1848,6 @@ void Scaleform_Waitable_GetCallableHandlers(Object* apArg1, Object3* apArg2)
 }   // namespace ns_Scaleform_Waitable_GetCallableHandlers
 
 // @f4 0x14203d6e0
-namespace ns_Scaleform_DefaultAcquireInterface_GetDefaultAcquireInterface {
 extern int S1_SF_Threads;
 extern unsigned char Scaleform_DefaultAcquireInterface_vftable[];
 extern void* di_SF_Threads;
@@ -1883,7 +1864,6 @@ void* Scaleform_DefaultAcquireInterface_GetDefaultAcquireInterface()
     }
     return &di_SF_Threads;
 }
-}   // namespace ns_Scaleform_DefaultAcquireInterface_GetDefaultAcquireInterface
 
 // @f4 0x14203d780
 namespace ns_Scaleform_Event_IsSignaled {
@@ -1999,22 +1979,18 @@ bool SemaphoreWaitableIncrement::IsSignaled() const
 }   // namespace ns_Scaleform_SemaphoreWaitableIncrement_IsSignaled
 
 // @f4 0x14203d7d0
-namespace ns_Scaleform_Waitable_IsSignaled {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_Waitable_IsSignaled()
 {
     return true;
 }
-}   // namespace ns_Scaleform_Waitable_IsSignaled
 
 // @f4 0x14203d7e0
-namespace ns_Scaleform_ArrayConstPolicy_0_16_1_NeverShrinking {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ArrayConstPolicy_0_16_1_NeverShrinking()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ArrayConstPolicy_0_16_1_NeverShrinking
 
 // @f4 0x14203d9b0
 namespace ns_Scaleform_ArrayData_PushBack_Waitable {
@@ -2226,11 +2202,9 @@ void Scaleform_Waitable_HandlerArray_Release(CountedObject* object)
 }   // namespace ns_Scaleform_Waitable_HandlerArray_Release
 
 // @f4 0x14203dac0
-namespace ns_Scaleform_SemaphoreWaitableIncrement_Release {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_SemaphoreWaitableIncrement_Release() {
 }
-}   // namespace ns_Scaleform_SemaphoreWaitableIncrement_Release
 
 // @f4 0x14203dbb0
 namespace ns_Scaleform_ArrayBase_RemoveAt_Waitable {
@@ -2586,7 +2560,6 @@ void Scaleform_ArrayData_Resize_Waitable(Object* array, uint64_t newSize)
 }   // namespace ns_Scaleform_ArrayData_Resize_Waitable
 
 // @f4 0x14203df80
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Waitable {
 extern "C" void Scaleform_ArrayDataBase_Reserve_Waitable(ArrData* self, void* heap, uint64_t newCap);
 
 // src: PC_PDB_2019 0x14203df80
@@ -2600,10 +2573,8 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
     }
     self->size = newSize;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Waitable
 
 // @f4 0x14203dfe0
-namespace ns_Scaleform_SemaphoreWaitableIncrement_SemaphoreWaitHandler {
 // Same code as 0x142730650 (matched). Original name unknown.
 
 void Scaleform_Waitable_HandlerArray_CallWaitHandlers(void* apObject);
@@ -2614,19 +2585,15 @@ void Scaleform_SemaphoreWaitableIncrement_SemaphoreWaitHandler(char* apThis)
 	if (pObject)
 		Scaleform_Waitable_HandlerArray_CallWaitHandlers(pObject);
 }
-}   // namespace ns_Scaleform_SemaphoreWaitableIncrement_SemaphoreWaitHandler
 
 // @f4 0x14203e0b0
-namespace ns_Scaleform_AcquireInterface_TryAcquire {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_AcquireInterface_TryAcquire()
 {
     return true;
 }
-}   // namespace ns_Scaleform_AcquireInterface_TryAcquire
 
 // @f4 0x14203e0c0
-namespace ns_Scaleform_Event_TryAcquire {
 // Scaleform::Event::TryAcquire  // src: PC_PDB_2019 0x14203e0c0
 // Event inherits from Waitable (offset 0) and AcquireInterface (offset 24).
 // This function dispatches to the AcquireInterface base's TryAcquire virtual.
@@ -2635,25 +2602,20 @@ bool __fastcall Scaleform_Event_TryAcquire(void* thisPtr)
     void* vtbl = *(void**)((char*)thisPtr - 24);
     return ((bool(*)(void*))((void**)vtbl)[1])((char*)thisPtr - 24);
 }
-}   // namespace ns_Scaleform_Event_TryAcquire
 
 // @f4 0x14203e1b0
-namespace ns_Scaleform_AcquireInterface_TryAcquireCancel {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_AcquireInterface_TryAcquireCancel()
 {
     return true;
 }
-}   // namespace ns_Scaleform_AcquireInterface_TryAcquireCancel
 
 // @f4 0x14203e1c0
-namespace ns_Scaleform_Event_TryAcquireCancel {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_Event_TryAcquireCancel()
 {
     return true;
 }
-}   // namespace ns_Scaleform_Event_TryAcquireCancel
 
 // @f4 0x14203e290
 namespace ns_Scaleform_SemaphoreWaitableIncrement_TryAcquireCancel {
@@ -2690,13 +2652,11 @@ bool SemaphoreWaitableIncrement::TryAcquireCancel()
 }   // namespace ns_Scaleform_SemaphoreWaitableIncrement_TryAcquireCancel
 
 // @f4 0x14203e2b0
-namespace ns_Scaleform_AcquireInterface_TryAcquireCommit {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_AcquireInterface_TryAcquireCommit()
 {
     return true;
 }
-}   // namespace ns_Scaleform_AcquireInterface_TryAcquireCommit
 
 // @f4 0x14203e2c0
 namespace ns_Scaleform_Event_TryAcquireCommit {
@@ -2840,13 +2800,11 @@ bool Event::TryAcquireCommit()
 }   // namespace ns_Scaleform_Event_TryAcquireCommit
 
 // @f4 0x14203e300
-namespace ns_Scaleform_Semaphore_TryAcquireCommit {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_Semaphore_TryAcquireCommit()
 {
     return true;
 }
-}   // namespace ns_Scaleform_Semaphore_TryAcquireCommit
 
 // @f4 0x14203e310
 namespace ns_Scaleform_SemaphoreWaitableIncrement_TryAcquireCommit {
@@ -2920,7 +2878,6 @@ void Scaleform_Waitable_SingleWaitHandler(Outer* self)
 }   // namespace ns_Scaleform_Waitable_SingleWaitHandler
 
 // @f4 0x142c00ac0
-namespace ns_atexit_Scaleform_DefaultAcquireInterface_GetDefaultAcquireInterface_di {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char Scaleform_AcquireInterface_vftable;
@@ -2930,4 +2887,3 @@ void atexit_Scaleform_DefaultAcquireInterface_GetDefaultAcquireInterface_di()
 {
     di_SF_Threads = &Scaleform_AcquireInterface_vftable;
 }
-}   // namespace ns_atexit_Scaleform_DefaultAcquireInterface_GetDefaultAcquireInterface_di

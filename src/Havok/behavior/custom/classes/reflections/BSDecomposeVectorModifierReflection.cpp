@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 // @f4 0x141df0fd0
-namespace ns_finishLoadedObjectBSDecomposeVectorModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSDecomposeVectorModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -14,7 +13,6 @@ void finishLoadedObjectBSDecomposeVectorModifier(void* apThis)
 	if (apThis)
 		BSDecomposeVectorModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSDecomposeVectorModifier
 
 // @f4 0x141df0ff0
 namespace ns_cleanupLoadedObjectBSDecomposeVectorModifier {
@@ -53,7 +51,6 @@ void* getVtableBSDecomposeVectorModifier()
 }   // namespace ns_getVtableBSDecomposeVectorModifier
 
 // @f4 0x142b06ab0
-namespace ns_init_BSDecomposeVectorModifierClass {
 extern unsigned char BSDecomposeVectorModifierClass_Members[];
 extern unsigned char BSDecomposeVectorModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -65,10 +62,8 @@ void init_BSDecomposeVectorModifierClass()
 {
     hkClass_ctor(BSDecomposeVectorModifierClass, "BSDecomposeVectorModifier", hkbModifierClass, 128, 0, 0, 0, 0, BSDecomposeVectorModifierClass_Members, 5, BSDecomposeVectorModifier_Default, 0, 0, 0);
 }
-}   // namespace ns_init_BSDecomposeVectorModifierClass
 
 // @f4 0x142b06b20
-namespace ns_init_BSDecomposeVectorModifierTypeInfo {
 extern const void* BSDecomposeVectorModifierTypeInfo;
 extern const void* BSDecomposeVectorModifierTypeInfo_m_scopedName;
 extern void (*BSDecomposeVectorModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -91,4 +86,3 @@ void init_BSDecomposeVectorModifierTypeInfo()
 	BSDecomposeVectorModifierTypeInfo_m_vtable = pResult;
 	BSDecomposeVectorModifierTypeInfo_m_size = 0x80;
 }
-}   // namespace ns_init_BSDecomposeVectorModifierTypeInfo

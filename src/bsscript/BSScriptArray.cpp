@@ -1469,14 +1469,12 @@ void* std_Callable_base_lambda_2f5407eb_0_Get_BSScriptArray(void* object)
 }   // namespace ns_std_Callable_base_lambda_2f5407eb_0_Get_BSScriptArray
 
 // @f4 0x142719a70
-namespace ns_std_Callable_base_lambda_2f5407eb_0_Get_BSScriptArray_2 {
 struct Holder;
 
 Holder* std_Callable_base_lambda_2f5407eb_0_Get_BSScriptArray_2(Holder* self)
 {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_2f5407eb_0_Get_BSScriptArray_2
 
 // @f4 0x142719a80
 namespace ns_std_Func_impl_Get_lambda_2f5407eb {
@@ -1667,7 +1665,6 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptArray()
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptArray
 
 // @f4 0x142b48680
-namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptArray {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptArray[];
 void BSFixedString_ctor_char(void*, void*);
@@ -1679,7 +1676,6 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptArray()
     BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptArray, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptArray);
 }
-}   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptArray
 
 // @f4 0x142c07840
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptArray {

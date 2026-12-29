@@ -8,7 +8,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x141a7dd80
-namespace ns_hkMatrix4d_get4x4RowMajor_float {
 // src: PC_PDB_2019 0x141a7dd80
 void get4x4RowMajor(const hkMatrix4d* self, hkFloat32* __restrict values)
 {
@@ -19,10 +18,8 @@ void get4x4RowMajor(const hkMatrix4d* self, hkFloat32* __restrict values)
     row2.store<4>(values + 8);
     row3.store<4>(values + 12);
 }
-}   // namespace ns_hkMatrix4d_get4x4RowMajor_float
 
 // @f4 0x141a7de50
-namespace ns_hkMatrix4d_get4x4RowMajor_double {
 // src: PC_PDB_2019 0x141a7de50
 void get4x4RowMajor(const hkMatrix4d* self, hkDouble64* __restrict values)
 {
@@ -33,10 +30,8 @@ void get4x4RowMajor(const hkMatrix4d* self, hkDouble64* __restrict values)
     row2.store<4>(values + 8);
     row3.store<4>(values + 12);
 }
-}   // namespace ns_hkMatrix4d_get4x4RowMajor_double
 
 // @f4 0x141a7df10
-namespace ns_hkMatrix4d_set4x4RowMajor_float {
 // src: PC_PDB_2019 0x141a7df10
 void set4x4RowMajor(hkMatrix4d* self, const hkFloat32* values)
 {
@@ -59,10 +54,8 @@ void set4x4RowMajor(hkMatrix4d* self, const hkFloat32* values)
     r3.m_quad.xy = _mm_unpackhi_pd(xy, zw);
     self->setCols(r0, r1, r2, r3);
 }
-}   // namespace ns_hkMatrix4d_set4x4RowMajor_float
 
 // @f4 0x141a7dfe0
-namespace ns_hkMatrix4d_set4x4RowMajor_double {
 // src: PC_PDB_2019 0x141a7dfe0
 void set4x4RowMajor(hkMatrix4d* self, const hkDouble64* values)
 {
@@ -85,10 +78,8 @@ void set4x4RowMajor(hkMatrix4d* self, const hkDouble64* values)
     r3.m_quad.xy = _mm_unpackhi_pd(xy, zw);
     self->setCols(r0, r1, r2, r3);
 }
-}   // namespace ns_hkMatrix4d_set4x4RowMajor_double
 
 // @f4 0x141a7e0a0
-namespace ns_hkMatrix4d_setInverse {
 void hkMatrix4UtilAlgo_setInverse_hkMatrix4d(void*, void*, void*);
 
 void* hkMatrix4d_setInverse(void* apArg1, void* apArg2, void* apArg3)
@@ -96,7 +87,6 @@ void* hkMatrix4d_setInverse(void* apArg1, void* apArg2, void* apArg3)
     hkMatrix4UtilAlgo_setInverse_hkMatrix4d(apArg2, apArg3, apArg1);
     return apArg2;
 }
-}   // namespace ns_hkMatrix4d_setInverse
 
 // @f4 0x141a7e160
 namespace ns_hkMatrix4d_add {
@@ -214,7 +204,6 @@ void hkTransformd::set(const hkQuaterniond& q, const hkVector4d& t)
 }   // namespace ns_hkTransformd_set
 
 // @f4 0x141a7e980
-namespace ns_hkMatrix4UtilImpl_double_setInverse {
 void hkMatrix4UtilAlgo_setInverse_hkMatrix4d(void*);
 
 void* hkMatrix4UtilImpl_double_setInverse(void* apArg1)
@@ -222,4 +211,3 @@ void* hkMatrix4UtilImpl_double_setInverse(void* apArg1)
     hkMatrix4UtilAlgo_setInverse_hkMatrix4d(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkMatrix4UtilImpl_double_setInverse

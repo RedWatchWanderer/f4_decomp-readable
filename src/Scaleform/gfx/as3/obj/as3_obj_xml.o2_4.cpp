@@ -2265,7 +2265,6 @@ void* init_Scaleform_GFx_AS3_InstanceTraits_fl_int_ti()
 }   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_int_ti
 
 // @f4 0x142b19a40
-namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_uint_ti {
 extern void* Scaleform_GFx_AS3_NS_AS3;
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_uint_ti_0_NamespaceName;
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_uint_ti_1_NamespaceName;
@@ -2282,4 +2281,3 @@ void* init_Scaleform_GFx_AS3_InstanceTraits_fl_uint_ti()
     Scaleform_GFx_AS3_InstanceTraits_fl_uint_ti_4_NamespaceName = Scaleform_GFx_AS3_NS_AS3;
     return Scaleform_GFx_AS3_NS_AS3;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_uint_ti

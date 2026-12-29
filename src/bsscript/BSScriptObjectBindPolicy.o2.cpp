@@ -1482,7 +1482,6 @@ void std_vector_bnet_UgcContent_bnet_impl_StdAllocator_bnet_UgcContent_Xlen()
 }   // namespace ns_std_vector_bnet_UgcContent_bnet_impl_StdAllocator_bnet_UgcContent_Xlen
 
 // @f4 0x1426b2180
-namespace ns_std_vector_Xlen_UgcNotification {
 // std_vector_Xlen_UgcNotification: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -1490,7 +1489,6 @@ void std_vector_Xlen_UgcNotification()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_UgcNotification
 
 // @f4 0x1426b21a0
 namespace ns_std_vector_Xlen_UgcReleaseNote {
@@ -2992,13 +2990,11 @@ bool IsSpaceOrQuotePredicate(void* unused, char c)
 }   // namespace ns_IsSpaceOrQuotePredicate
 
 // @f4 0x1426cae80
-namespace ns_IsSpaceOrCommaPredicate {
 // True for white space or a comma.
 bool IsSpaceOrCommaPredicate(void* unused, char c)
 {
     return isspace(c) || c == ',';
 }
-}   // namespace ns_IsSpaceOrCommaPredicate
 
 // @f4 0x1426caeb0
 namespace ns_IsSpaceOrEscapedQuotePredicate {
@@ -8886,7 +8882,6 @@ extern "C" const char* jRead_atoi(const char* p, int* out)
 }   // namespace ns_jRead_atoi
 
 // @f4 0x1426e1020
-namespace ns_jRead_atol {
 extern "C" const char* jRead_atol(const char* str, int32_t* out)
 {
     const char* p = str;
@@ -8908,7 +8903,6 @@ extern "C" const char* jRead_atol(const char* str, int32_t* out)
     *out = value;
     return p;
 }
-}   // namespace ns_jRead_atol
 
 // @f4 0x1426e1070
 namespace ns_jRead_double {
@@ -13491,7 +13485,6 @@ uint32_t BSTArray_AddUninitialized_BoundScript(ItemArray* array)
 }   // namespace ns_BSTArray_AddUninitialized_BSScript_BoundScript
 
 // @f4 0x1426e9db0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BSTSmallSharedArray_BoundScript {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -13509,7 +13502,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BSTSmallSharedArray_BoundScript(Arra
     const size_t elementSize = 32;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSTSmallSharedArray_BoundScript
 
 // @f4 0x1426e9ee0
 namespace ns_BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_Clear {

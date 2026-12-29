@@ -245,7 +245,6 @@ Object* BSPistonController_ctor(Object* apThis)
 }   // namespace ns_BSPistonController_ctor
 
 // @f4 0x141dcecb0
-namespace ns_BSPistonController_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -265,7 +264,6 @@ void* BSPistonController_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSPistonController_scalar_deleting_dtor
 
 // @f4 0x141dced10
 namespace ns_BSPistonController_GetRTTI {
@@ -285,34 +283,28 @@ const NiRTTI* BSPistonController::GetRTTI() const
 }   // namespace ns_BSPistonController_GetRTTI
 
 // @f4 0x141dced20
-namespace ns_BSPistonController_QEnabled {
 // movzx eax, byte ptr [rcx + 0x30]. // src: reasoned name
 
 unsigned char BSPistonController_QEnabled(void* self, void* a2)
 {
     return *(unsigned char *)&((fields::BSPistonController *)self)->bEnabled;
 }
-}   // namespace ns_BSPistonController_QEnabled
 
 // @f4 0x141dced30
-namespace ns_BSPistonController_QPistonLength {
 // movss xmm0, dword ptr [rcx + 0x2c]. // src: reasoned name
 
 float BSPistonController_QPistonLength(void* self, void* a2)
 {
     return ((fields::BSPistonController *)self)->fPistonLength;
 }
-}   // namespace ns_BSPistonController_QPistonLength
 
 // @f4 0x141dced40
-namespace ns_BSPistonController_QShaftLength {
 // movss xmm0, dword ptr [rcx + 0x28]. // src: reasoned name
 
 float BSPistonController_QShaftLength(void* self, void* a2)
 {
     return ((fields::BSPistonController *)self)->fShaftLength;
 }
-}   // namespace ns_BSPistonController_QShaftLength
 
 // @f4 0x141dced50
 namespace ns_BSPistonController_SetEnabled {
@@ -339,7 +331,6 @@ void BSPistonController_SetEnabled(UnknownRecord* record, unsigned char value)
 }   // namespace ns_BSPistonController_SetEnabled
 
 // @f4 0x142af9270
-namespace ns_init_BSPistonController_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSPistonController_ms_RTTI;
@@ -351,4 +342,3 @@ void init_BSPistonController_ms_RTTI()
 {
     NiRTTI_ctor(&BSPistonController_ms_RTTI, "BSPistonController", &NiCollisionObject_ms_RTTI);
 }
-}   // namespace ns_init_BSPistonController_ms_RTTI

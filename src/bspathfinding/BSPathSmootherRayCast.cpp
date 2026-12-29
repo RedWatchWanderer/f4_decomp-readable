@@ -1063,7 +1063,6 @@ SpatialHashOwner* SpatialHashOwner::BSTHashMap_BSNavmeshTriangle_unsigned_int_BS
 }   // namespace ns_BSTHashMap_BSNavmeshTriangle_unsigned_int_BSTDefaultScatterTable_ctor
 
 // @f4 0x14252d040
-namespace ns_BSTHashMapBase_ctor_BSNavmeshTriangle {
 void BSTScatterTableBase_ctor_BSNavmeshTriangle(void*);
 
 void* BSTHashMapBase_ctor_BSNavmeshTriangle(void* apArg1)
@@ -1072,7 +1071,6 @@ void* BSTHashMapBase_ctor_BSNavmeshTriangle(void* apArg1)
     BSTScatterTableBase_ctor_BSNavmeshTriangle(ptr);
     return apArg1;
 }
-}   // namespace ns_BSTHashMapBase_ctor_BSNavmeshTriangle
 
 // @f4 0x14252d060
 namespace ns_BSTScatterTable_ctor_BSNavmeshTriangle {
@@ -1777,12 +1775,10 @@ void BSTScatterTableKernel_NoOpFunctor_BSNavmeshTriangle()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSNavmeshTriangle
 
 // @f4 0x14252ddb0
-namespace ns_BSTScatterTableDefaultKVStorage_BSNavmeshTriangle_unsigned_int_QKey {
 void* BSTScatterTableDefaultKVStorage_BSNavmeshTriangle_unsigned_int_QKey(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSNavmeshTriangle_unsigned_int_QKey
 
 // @f4 0x14252ddc0
 namespace ns_BSTScatterTableEntry_QKey_BSNavmeshTriangle {

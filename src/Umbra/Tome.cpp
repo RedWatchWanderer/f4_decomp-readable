@@ -859,7 +859,6 @@ int Umbra_Tome_getTileCount(Obj* self) { return self->m_value; }
 }   // namespace ns_Umbra_Tome_getTileCount
 
 // @f4 0x1428a4e60
-namespace ns_Umbra_Tome_getVersion {
 // 1 for the 0xbaadc0de marker, otherwise the low 16 bits.
 uint32_t Umbra_Tome_getVersion(const uint32_t* value)
 {
@@ -869,7 +868,6 @@ uint32_t Umbra_Tome_getVersion(const uint32_t* value)
     }
     return static_cast<uint16_t>(v);
 }
-}   // namespace ns_Umbra_Tome_getVersion
 
 // @f4 0x1428a4ea0
 namespace ns_Umbra_Tome_init {

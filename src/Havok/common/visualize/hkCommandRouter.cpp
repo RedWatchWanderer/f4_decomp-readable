@@ -185,7 +185,6 @@ void hkReplayStreamReader_operator_new(unsigned long long value)
 }   // namespace ns_hkReplayStreamReader_operator_new
 
 // @f4 0x141a91d30
-namespace ns_hkReplayStreamReader_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -199,7 +198,6 @@ void hkReplayStreamReader_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkReplayStreamReader_operator_delete
 
 // @f4 0x141a91d80
 namespace ns_hkReplayStreamReader_scalar_deleting_dtor {
@@ -365,7 +363,6 @@ int hkReplayStreamReader::read(void* buf, int nbytes)
 }   // namespace ns_hkReplayStreamReader_read
 
 // @f4 0x141a92030
-namespace ns_hkPointerMultiMap_unsigned_char_hkProcess_remove {
 void hkMultiMap_remove_uint64_hkMultiMapOperations(void*, void*, int);
 
 void* hkPointerMultiMap_unsigned_char_hkProcess_remove(void* apArg1, void* apArg2, unsigned char apArg3)
@@ -373,4 +370,3 @@ void* hkPointerMultiMap_unsigned_char_hkProcess_remove(void* apArg1, void* apArg
     hkMultiMap_remove_uint64_hkMultiMapOperations(apArg1, apArg2, apArg3);
     return apArg2;
 }
-}   // namespace ns_hkPointerMultiMap_unsigned_char_hkProcess_remove

@@ -240,8 +240,6 @@ SettingT<INISettingCollection> sDeathCameraEffect("sDeathCameraEffect:Audio", "M
 }   // namespace ns_init_sDeathCameraEffect
 
 // @f4 0x142bee630
-namespace ns_atexit_sDeathCameraEffect {
 // src: PC_PDB_2019 0x142ac2aa0: sDeathCameraEffect. One definition, two functions: its dynamic initializer 0x142ac2aa0 and its atexit
 // destructor 0x142bee630.
 SettingT<INISettingCollection> sDeathCameraEffect("sDeathCameraEffect:Audio", "MAGShoutSlowTimeActiveLP");
-}   // namespace ns_atexit_sDeathCameraEffect

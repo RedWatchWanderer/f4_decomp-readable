@@ -191,7 +191,6 @@ void BSSubIndexTriShape_LinkObject(Object* apThis)
 }   // namespace ns_BSSubIndexTriShape_LinkObject
 
 // @f4 0x141cd4df0
-namespace ns_BSSubIndexTriShape_RegisterStreamables {
 void BSTriShape_RegisterStreamables();
 
 void BSSubIndexTriShape_RegisterStreamables(void)
@@ -199,7 +198,6 @@ void BSSubIndexTriShape_RegisterStreamables(void)
     BSTriShape_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSSubIndexTriShape_RegisterStreamables
 
 // @f4 0x141cd4e00
 namespace ns_BSSubIndexTriShape_SaveBinary {
@@ -259,7 +257,6 @@ void BSSubIndexTriShape_SaveBinary(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace ns_BSSubIndexTriShape_SaveBinary
 
 // @f4 0x141cd4e40
-namespace ns_BSSubIndexTriShape_IsEqual {
 void BSTriShape_IsEqual();
 
 void BSSubIndexTriShape_IsEqual(void)
@@ -267,7 +264,6 @@ void BSSubIndexTriShape_IsEqual(void)
     BSTriShape_IsEqual();
     return;
 }
-}   // namespace ns_BSSubIndexTriShape_IsEqual
 
 // @f4 0x141cd4e50
 namespace ns_BSSubIndexTriShape_CreateObject {
@@ -640,7 +636,6 @@ void BSSubIndexTriShape_SetCustomIndexBuffer(Object* apThis, unsigned int auiArg
 }   // namespace ns_BSSubIndexTriShape_SetCustomIndexBuffer
 
 // @f4 0x141cd5340
-namespace ns_BSSubIndexTriShape_ctor {
 extern uint8_t BSSubIndexTriShape_vftable[];
 void BSTriShape_ctor();
 
@@ -655,10 +650,8 @@ uint64_t * BSSubIndexTriShape_ctor(uint64_t *self)
   *(uint8_t *)(self + 0x2b) = 8;
   return self;
 }
-}   // namespace ns_BSSubIndexTriShape_ctor
 
 // @f4 0x141cd5440
-namespace ns_CreateNS_BSSubIndexTriShape_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSSubIndexTriShape_CreateObject();
 
@@ -667,7 +660,6 @@ void CreateNS_BSSubIndexTriShape_Create(void)
     BSSubIndexTriShape_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSSubIndexTriShape_Create
 
 // @f4 0x141cd54e0
 namespace ns_NiObjectNET_GetOrCreateExtraData_lambda_015c1785 {
@@ -1013,24 +1005,20 @@ void* BSSubIndexTriShape_GetSegmentData(Obj* self) { return self->m_value; }
 }   // namespace ns_BSSubIndexTriShape_GetSegmentData
 
 // @f4 0x141cd58a0
-namespace ns_BSSubIndexTriShape_IsSubIndexTriShape {
 class BSSubIndexTriShape;
 
 BSSubIndexTriShape* BSSubIndexTriShape_IsSubIndexTriShape(BSSubIndexTriShape* self)
 {
     return self;
 }
-}   // namespace ns_BSSubIndexTriShape_IsSubIndexTriShape
 
 // @f4 0x141cd58b0
-namespace ns_BSGeometrySegmentData_QSharedData {
 // lea rax, [rcx + 0x10]. // src: reasoned name
 
 void* BSGeometrySegmentData_QSharedData(void* self)
 {
     return (char*)self + 0x10;
 }
-}   // namespace ns_BSGeometrySegmentData_QSharedData
 
 // @f4 0x141cd58c0
 namespace ns_BSSubIndexTriShape_SetSegmentData {
@@ -1089,7 +1077,6 @@ const void* BGSProcedureRangeExecState::BSSegmentDataStorage_Tag() const
 }   // namespace ns_BSSegmentDataStorage_Tag
 
 // @f4 0x142af4d00
-namespace ns_init_BSSubIndexTriShape_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSSubIndexTriShape_ms_RTTI;
@@ -1101,4 +1088,3 @@ void init_BSSubIndexTriShape_ms_RTTI()
 {
     NiRTTI_ctor(&BSSubIndexTriShape_ms_RTTI, "BSSubIndexTriShape", &BSTriShape_ms_RTTI);
 }
-}   // namespace ns_init_BSSubIndexTriShape_ms_RTTI

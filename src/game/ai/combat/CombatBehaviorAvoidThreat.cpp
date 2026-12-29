@@ -13961,7 +13961,6 @@ CombatPathingSearchPolicy* GetSearchPolicy(CombatPathRequest* request, uint32_t 
 }   // namespace ns_CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyStandard
 
 // @f4 0x1410eebd0
-namespace ns_CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorContextAvoidThreat {
 
 extern FixedString CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextAvoidThreat;
 extern uint32_t CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextAvoidThreat;
@@ -13980,7 +13979,6 @@ FixedString* CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorContextAvoi
     }
     return &CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextAvoidThreat;
 }
-}   // namespace ns_CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorContextAvoidThreat
 
 // @f4 0x1410eec30
 namespace ns_CombatBehaviorTreeNodeEvaluateFunction_GetType_CombatBehaviorContextAvoidThreat {

@@ -4569,14 +4569,12 @@ void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t dest, uint32_t source,
 }   // namespace ns_BSTArray_MoveItems_ActiveAgentSmartPtr
 
 // @f4 0x1424f2ad0
-namespace ns_BSTArray_MoveItems_ActiveArbiterSmartPtr {
 // src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
 void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
     reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(items, dest, source, count, 0x8);
 }
-}   // namespace ns_BSTArray_MoveItems_ActiveArbiterSmartPtr
 
 // @f4 0x1424f2bd0
 namespace ns_BSTSingletonImplicit_MovementControllerNullDataTracker_QInstance {

@@ -389,7 +389,6 @@ bool HUDActorValueMeterBase_lambda_db0d8d6c_operator_call(const RegistryKey* key
 }   // namespace ns_HUDActorValueMeterBase_lambda_db0d8d6c_operator_call
 
 // @f4 0x140a0dff0
-namespace ns_HUDActorValueMeterBase_lambda_c0e7150d_operator_call {
 class RegistryItem;
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
@@ -406,7 +405,6 @@ bool HUDActorValueMeterBase_lambda_c0e7150d_operator_call(const RegistryKey* key
     }
     return false;
 }
-}   // namespace ns_HUDActorValueMeterBase_lambda_c0e7150d_operator_call
 
 // @f4 0x140a0e080
 namespace ns_HUDActorValueMeterBase_lambda_adc91ed2_operator_call {
@@ -586,7 +584,6 @@ void MeterFunctionArray::UsesBSGFXFunctionHandler_AddFunction_HUDActorValueMeter
 }   // namespace ns_UsesBSGFXFunctionHandler_AddFunction_HUDActorValueMeterBase
 
 // @f4 0x140a0e330
-namespace ns_BSTFunction_HUDActorValueMeterBase_ctor {
 extern uint8_t BSTFunction_HUDActorValueMeterBase_vftable[];
 void BSGFxFunctionBase_ctor(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -608,7 +605,6 @@ BSTFunction_HUDActorValueMeterBase_ctor(uint64_t *self,int64_t arParentObject,ui
   self[6] = arParentObject;
   return self;
 }
-}   // namespace ns_BSTFunction_HUDActorValueMeterBase_ctor
 
 // @f4 0x140a0e3c0
 namespace ns_BSTFunction_HUDActorValueMeterBase_scalar_deleting_dtor {
@@ -746,7 +742,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDActorValueMeterBase
 
 // @f4 0x142a782f0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDActorValueMeterBase {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -759,7 +754,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDActorValueMeterBase
 
 // @f4 0x142a78340
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDActorValueMeterBase {
@@ -795,7 +789,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDActorValueMeterBase
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDActorValueMeterBase
 
 // @f4 0x142a78370
-namespace ns_init_DEG_15_HUDActorValueMeterBase {
 extern float DEG_1_HUDActorValueMeterBase;
 extern float real_41700000;
 extern float DEG_15_HUDActorValueMeterBase;
@@ -804,7 +797,6 @@ void init_DEG_15_HUDActorValueMeterBase()
 {
 	DEG_15_HUDActorValueMeterBase = real_41700000 * DEG_1_HUDActorValueMeterBase;
 }
-}   // namespace ns_init_DEG_15_HUDActorValueMeterBase
 
 // @f4 0x142a78390
 namespace ns_init_DEG_1_HUDActorValueMeterBase {
@@ -841,7 +833,6 @@ float init_bhkConvert_fBS2HkScaleSC_HUDActorValueMeterBase()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDActorValueMeterBase
 
 // @f4 0x142a783e0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDActorValueMeterBase {
 extern float DEG_15_HUDActorValueMeterBase;
 extern float fMaxAngleToConsiderForwardC_HUDActorValueMeterBase;
 
@@ -849,7 +840,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDActorValueMeterBase(
 {
     fMaxAngleToConsiderForwardC_HUDActorValueMeterBase = DEG_15_HUDActorValueMeterBase;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDActorValueMeterBase
 
 // @f4 0x142a78400
 namespace ns_init_Movement_Constants_fSmallAngleS_HUDActorValueMeterBase {
@@ -889,7 +879,6 @@ void init_bhkConvert_vBS2HkScaleSC_HUDActorValueMeterBase()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDActorValueMeterBase
 
 // @f4 0x142a78470
-namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDActorValueMeterBase {
 extern float fHk2BSScaleSC_HUDActorValueMeterBase;
 extern float vHk2BSScaleSC_HUDActorValueMeterBase;
 extern float vHk2BSScaleSC_m128_f32_1_HUDActorValueMeterBase;
@@ -901,7 +890,6 @@ void init_bhkConvert_vHk2BSScaleSC_HUDActorValueMeterBase()
 	vHk2BSScaleSC_m128_f32_1_HUDActorValueMeterBase = fHk2BSScaleSC_HUDActorValueMeterBase;
 	vHk2BSScaleSC_m128_f32_2_HUDActorValueMeterBase = fHk2BSScaleSC_HUDActorValueMeterBase;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDActorValueMeterBase
 
 // @f4 0x142bc7fa0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActorValueMeterBase {
@@ -940,10 +928,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDActorValu
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDActorValueMeterBase
 
 // @f4 0x142bc8020
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDActorValueMeterBase {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDActorValueMeterBase()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDActorValueMeterBase

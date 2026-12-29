@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142aefcd0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiSkinInstance {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiSkinInstance;
@@ -19,10 +18,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiSkinInstance()
 
     ISQRT_ADDITIVE_CONSTANT_NiSkinInstance = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiSkinInstance
 
 // @f4 0x142aefcf0
-namespace ns_init_ISQRT_FACTOR_NiSkinInstance {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -40,4 +37,3 @@ void init_ISQRT_FACTOR_NiSkinInstance()
 
     ISQRT_FACTOR_NiSkinInstance = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiSkinInstance

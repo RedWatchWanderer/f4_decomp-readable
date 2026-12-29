@@ -351,7 +351,6 @@ UI_MESSAGE_RESULTS CursorMenu::ProcessMessage(UIMessage& arMessage)
 }   // namespace ns_CursorMenu_ProcessMessage
 
 // @f4 0x14126ae10
-namespace ns_CursorMenu_RefreshInputContext {
 uint8_t ControlMap_PopInputContext(char*, uint32_t);
 void BSFixedString_ctor_char(char*, const char*);
 void atexit_atonexit(char*);
@@ -387,7 +386,6 @@ void CursorMenu_RefreshInputContext()
         ControlMap_PushInputContext(value10, 4);
     }
 }
-}   // namespace ns_CursorMenu_RefreshInputContext
 
 // @f4 0x14126aea0
 namespace ns_CursorMenu_UpdateCustomRenderer {
@@ -410,7 +408,6 @@ void CursorMenu_UpdateCustomRenderer(uint64_t self, uint64_t apMessageData)
 }   // namespace ns_CursorMenu_UpdateCustomRenderer
 
 // @f4 0x14126af00
-namespace ns_TMenuFactory_CursorMenu_g_pCursorMenuNameA_ctor {
 extern unsigned char g_pCursorMenuNameA[];
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer[];
@@ -427,7 +424,6 @@ void* TMenuFactory_CursorMenu_g_pCursorMenuNameA_ctor(void* object, void* object
     UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, g_pCursorMenuNameA, TMenuFactory_CursorMenu_g_pCursorMenuNameA_CreateMenu, object2);
     return object;
 }
-}   // namespace ns_TMenuFactory_CursorMenu_g_pCursorMenuNameA_ctor
 
 // @f4 0x14126af70
 namespace ns_CursorMenu_scalar_deleting_dtor {

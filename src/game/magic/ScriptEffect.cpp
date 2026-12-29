@@ -423,7 +423,6 @@ bool ScriptEffect_lambda_36ed6259_operator_call(ResourceVisitor*, ResourceEntry*
 }   // namespace ns_ScriptEffect_lambda_36ed6259_operator_call
 
 // @f4 0x140c7f1f0
-namespace ns_ScriptEffect_lambda_36ed6259_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -440,7 +439,6 @@ bool ScriptEffect_lambda_36ed6259_helper_func_cdecl(ManagedObject* const& object
     }
     return true;
 }
-}   // namespace ns_ScriptEffect_lambda_36ed6259_helper_func_cdecl
 
 // @f4 0x140c7f270
 namespace ns_ScriptEffect_lambda_e6b961f6_operator_call {
@@ -786,7 +784,6 @@ void* DeleteScriptEffect(void* object, uint32_t flags) {
 }   // namespace ns_ScriptEffect_scalar_deleting_dtor
 
 // @f4 0x140c7f900
-namespace ns_ScriptedRefEffect_scalar_deleting_dtor {
 void ActiveEffect_ClearTarget(void* object);
 extern const void* const ScriptEffect_vftable[];
 void ActiveEffect_dtor(void* object);
@@ -808,7 +805,6 @@ void* DeleteScriptedRefEffect(void* object, uint32_t flags) {
     }
     return object;
 }
-}   // namespace ns_ScriptedRefEffect_scalar_deleting_dtor
 
 // @f4 0x140c7fbc0
 namespace ns_BSPointerHandleManagerInterface_Explosion_HandleManager_GetSmartPointer {
@@ -1026,7 +1022,6 @@ void init_DEG_1_ScriptEffect()
 }   // namespace ns_init_DEG_1_ScriptEffect
 
 // @f4 0x142a98170
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ScriptEffect {
 extern unsigned char EmptyIdentifierSC_ScriptEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1034,7 +1029,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ScriptEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ScriptEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ScriptEffect
 
 // @f4 0x142a98180
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ScriptEffect {
@@ -1125,7 +1119,6 @@ void init_bhkConvert_vBS2HkScaleSC_ScriptEffect() {
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ScriptEffect
 
 // @f4 0x142a98290
-namespace ns_init_bhkConvert_vHk2BSScaleSC_ScriptEffect {
 extern float fHk2BSScaleSC_ScriptEffect;
 extern float vHk2BSScaleSC_ScriptEffect;
 extern float vHk2BSScaleSC_m128_f32_1_ScriptEffect;
@@ -1137,7 +1130,6 @@ void init_bhkConvert_vHk2BSScaleSC_ScriptEffect()
 	vHk2BSScaleSC_m128_f32_1_ScriptEffect = fHk2BSScaleSC_ScriptEffect;
 	vHk2BSScaleSC_m128_f32_2_ScriptEffect = fHk2BSScaleSC_ScriptEffect;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ScriptEffect
 
 // @f4 0x142bd5e80
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ScriptEffect {

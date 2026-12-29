@@ -2631,7 +2631,6 @@ uint64_t BSTOptional_QuickContainerStateData_operator_assign(uint64_t self, uint
 }   // namespace ns_BSTOptional_QuickContainerStateData_operator_assign
 
 // @f4 0x140a8d120
-namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_280 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2654,7 +2653,6 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_2
     }
     return self;
 }
-}   // namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_280
 
 // @f4 0x140a8d170
 namespace ns_BSTEventSink_ControlsRemappedEvent_scalar_deleting_dtor {
@@ -4655,7 +4653,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<QuickContainerStateEvent >::Pro
 }   // namespace ns_BSTGlobalEvent_EventSource_QuickContainerStateEvent_ProcessEvent
 
 // @f4 0x140a8eae0
-namespace ns_UserEvents_QActivate {
 extern int UserEvents_QActivate_local_static_guard;
 extern unsigned char UserEvents_QActivate_ActivateStr[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -4672,7 +4669,6 @@ void* UserEvents_QActivate()
     }
     return UserEvents_QActivate_ActivateStr;
 }
-}   // namespace ns_UserEvents_QActivate
 
 // @f4 0x140a8ed60
 namespace ns_UserEvents_QJump {
@@ -5323,7 +5319,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDQuickContainer()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDQuickContainer
 
 // @f4 0x142a809a0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDQuickContainer {
 extern float fHk2BSScaleSC_HUDQuickContainer;
 extern float fBS2HkScaleSC_HUDQuickContainer;
 
@@ -5332,7 +5327,6 @@ void init_bhkConvert_fBS2HkScaleSC_HUDQuickContainer()
 {
     fBS2HkScaleSC_HUDQuickContainer = 1.0f / fHk2BSScaleSC_HUDQuickContainer;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDQuickContainer
 
 // @f4 0x142a809c0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDQuickContainer {

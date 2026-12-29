@@ -125,7 +125,6 @@ void NiTriStrips_LinkObject(void)
 }   // namespace ns_NiTriStrips_LinkObject
 
 // @f4 0x141bd7520
-namespace ns_NiTriStrips_RegisterStreamables {
 void NiTriBasedGeom_RegisterStreamables();
 
 void NiTriStrips_RegisterStreamables(void)
@@ -133,7 +132,6 @@ void NiTriStrips_RegisterStreamables(void)
     NiTriBasedGeom_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiTriStrips_RegisterStreamables
 
 // @f4 0x141bd7530
 namespace ns_NiTriStrips_SaveBinary {
@@ -147,7 +145,6 @@ void NiTriStrips_SaveBinary(void)
 }   // namespace ns_NiTriStrips_SaveBinary
 
 // @f4 0x141bd7540
-namespace ns_NiTriStrips_IsEqual {
 void NiTriBasedGeom_IsEqual();
 
 void NiTriStrips_IsEqual(void)
@@ -155,7 +152,6 @@ void NiTriStrips_IsEqual(void)
     NiTriBasedGeom_IsEqual();
     return;
 }
-}   // namespace ns_NiTriStrips_IsEqual
 
 // @f4 0x141bd7550
 namespace ns_NiTriStrips_CreateObject {
@@ -544,7 +540,6 @@ ConstructedObject* NiTriStrips_ctor_NiTriStripsData(ConstructedObject* object)
 }   // namespace ns_NiTriStrips_ctor_NiTriStripsData
 
 // @f4 0x141bd7ce0
-namespace ns_NiTriStrips_ctor {
 extern const char NiTriStrips_vftable[];
 void NiTriBasedGeom_ctor(DispatchObject* self);
 
@@ -554,7 +549,6 @@ DispatchObject* NiTriStrips_ctor(DispatchObject* self)
     self->dispatch = NiTriStrips_vftable;
     return self;
 }
-}   // namespace ns_NiTriStrips_ctor
 
 // @f4 0x141bd7d30
 namespace ns_NiTriStrips_scalar_deleting_dtor {
@@ -597,14 +591,12 @@ const NiRTTI* NiTriStrips::GetRTTI() const
 }   // namespace ns_NiTriStrips_GetRTTI
 
 // @f4 0x141bd7da0
-namespace ns_NiTriStrips_IsTriStrips {
 class NiTriStrips;
 
 NiTriStrips* NiTriStrips_IsTriStrips(NiTriStrips* self)
 {
     return self;
 }
-}   // namespace ns_NiTriStrips_IsTriStrips
 
 // @f4 0x142af01b0
 namespace ns_init_NiTriStrips_ms_RTTI {

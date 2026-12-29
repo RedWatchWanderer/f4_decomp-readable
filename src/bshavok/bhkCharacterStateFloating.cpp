@@ -23,14 +23,12 @@ Object* bhkCharacterStateFloating_ctor(Object* apThis)
 }   // namespace ns_bhkCharacterStateFloating_ctor
 
 // @f4 0x141e14ae0
-namespace ns_bhkCharacterStateFloating_getType {
 class bhkCharacterStateFloating;
 
 unsigned int bhkCharacterStateFloating_getType(const bhkCharacterStateFloating*)
 {
     return 0x6u;
 }
-}   // namespace ns_bhkCharacterStateFloating_getType
 
 // @f4 0x141e14d40
 namespace ns_bhkCharacterStateFloating_scalar_deleting_dtor {
@@ -55,7 +53,6 @@ void* DeletebhkCharacterStateFloating(void* object, uint32_t flags) {
 }   // namespace ns_bhkCharacterStateFloating_scalar_deleting_dtor
 
 // @f4 0x142b146d0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharacterStateFloating {
 extern float fHk2BSScaleSC_bhkCharacterStateFloating;
 extern float fBS2HkScaleSC_bhkCharacterStateFloating;
 
@@ -64,4 +61,3 @@ void init_bhkConvert_fBS2HkScaleSC_bhkCharacterStateFloating()
 {
     fBS2HkScaleSC_bhkCharacterStateFloating = 1.0f / fHk2BSScaleSC_bhkCharacterStateFloating;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharacterStateFloating

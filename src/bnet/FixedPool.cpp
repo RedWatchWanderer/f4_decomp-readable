@@ -54,7 +54,6 @@ FixedPool::FixedPool(PoolAllocator& source) : allocator(source)
 }   // namespace ns_bnet_impl_FixedPool_152_50_ctor
 
 // @f4 0x1425e9310
-namespace ns_bnet_impl_FixedPool_432_50_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -65,10 +64,8 @@ void bnet_impl_FixedPool_432_50_dtor(void* self)
 {
     *(void**)self = bnet_impl_IPool_vftable;
 }
-}   // namespace ns_bnet_impl_FixedPool_432_50_dtor
 
 // @f4 0x1425e9320
-namespace ns_bnet_impl_FixedPool_152_50_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -79,7 +76,6 @@ void bnet_impl_FixedPool_152_50_dtor(void* self)
 {
     *(void**)self = bnet_impl_IPool_vftable;
 }
-}   // namespace ns_bnet_impl_FixedPool_152_50_dtor
 
 // @f4 0x1425e9cb0
 namespace ns_bnet_impl_FixedPool_432_50_Allocate {
@@ -190,43 +186,35 @@ void bnet_impl_FixedPool_152_50_Deallocate(void *object, void *value) {
 }   // namespace ns_bnet_impl_FixedPool_152_50_Deallocate
 
 // @f4 0x1425ea430
-namespace ns_bnet_impl_FixedPool_432_50_GetElementSize {
 // Returns the fixed value 0x1b0; what the value means is not known yet.
 int bnet_impl_FixedPool_432_50_GetElementSize()
 {
     return 0x1b0;
 }
-}   // namespace ns_bnet_impl_FixedPool_432_50_GetElementSize
 
 // @f4 0x1425ea440
-namespace ns_bnet_impl_FixedPool_152_50_GetElementSize {
 // bnet::_impl::FixedPool<152,50>::GetElementSize  // src: reasoned
 // Returns the fixed element size used by the pool.
 int bnet_impl_FixedPool_152_50_GetElementSize()
 {
     return 152;
 }
-}   // namespace ns_bnet_impl_FixedPool_152_50_GetElementSize
 
 // @f4 0x1425ea5d0
-namespace ns_bnet_impl_FixedPool_432_50_Increment {
 // Advances a counter that wraps to 0 at 50; the first argument is not read.
 void bnet_impl_FixedPool_432_50_Increment(void* a_unused, int* a_counter)
 {
 	++*a_counter;
 	*a_counter = (*a_counter >= 50) ? 0 : *a_counter;
 }
-}   // namespace ns_bnet_impl_FixedPool_432_50_Increment
 
 // @f4 0x1425ea5e0
-namespace ns_bnet_impl_FixedPool_152_50_Increment {
 // Advances a counter that wraps to 0 at 50; the first argument is not read.
 void bnet_impl_FixedPool_152_50_Increment(void* a_unused, int* a_counter)
 {
 	++*a_counter;
 	*a_counter = (*a_counter >= 50) ? 0 : *a_counter;
 }
-}   // namespace ns_bnet_impl_FixedPool_152_50_Increment
 
 // @f4 0x1426dab20
 namespace ns_bnet_impl_FixedPool_163840_3_ctor {
@@ -327,16 +315,13 @@ void bnet_impl_FixedPool_163840_3_Deallocate(Pool* pool, char* block)
 }   // namespace ns_bnet_impl_FixedPool_163840_3_Deallocate
 
 // @f4 0x1426dac70
-namespace ns_bnet_impl_FixedPool_163840_3_GetElementSize {
 // Returns the fixed value 0x28000; what the value means is not known yet.
 int bnet_impl_FixedPool_163840_3_GetElementSize()
 {
     return 0x28000;
 }
-}   // namespace ns_bnet_impl_FixedPool_163840_3_GetElementSize
 
 // @f4 0x1426dac80
-namespace ns_bnet_impl_FixedPool_163840_3_Increment {
 // Advances a counter that cycles through 0, 1 and 2.
 void bnet_impl_FixedPool_163840_3_Increment(void* owner, int* index)
 {
@@ -344,4 +329,3 @@ void bnet_impl_FixedPool_163840_3_Increment(void* owner, int* index)
         *index = 0;
     }
 }
-}   // namespace ns_bnet_impl_FixedPool_163840_3_Increment

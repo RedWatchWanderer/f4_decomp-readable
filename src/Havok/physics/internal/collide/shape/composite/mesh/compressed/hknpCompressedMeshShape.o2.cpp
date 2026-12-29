@@ -3949,7 +3949,6 @@ void hknpCompressedMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector>
 }   // namespace ns_hknpCompressedMeshShapeInternals_AabbOverlaps_initialize_hknpCollisionQueryCollector
 
 // @f4 0x1415e8980
-namespace ns_hknpCompressedMeshShapeInternals_RayCastQueryBase_initialize {
 extern __declspec(align(16)) __m128 hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64;
 
 int hknpCompressedMeshShapeInternals_RayCastQueryBase_initialize(__int64 self, __int64 queryContext, __int64 query, __int64 targetShape, __int64 mesh, __int64 targetShapeInfo, __int64 targetShapeFilterData, __int64 collector)
@@ -4001,7 +4000,6 @@ int hknpCompressedMeshShapeInternals_RayCastQueryBase_initialize(__int64 self, _
     *(int*)((char*)((__int64)(self)) + 216) = (int)(v1017);
     return (int)((int)(v1017));
 }
-}   // namespace ns_hknpCompressedMeshShapeInternals_RayCastQueryBase_initialize
 
 // @f4 0x1415e8a50
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -4387,13 +4385,11 @@ void hknpCompressedMeshShapeInternals::ShapeCastQueryBase::initialize(hknpCollis
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1415e8cb0
-namespace ns_hkcdStaticMeshTree_CustomGeometryConverter_isKeyConvertionAllowed {
 // Always true (a trivial override).
 bool hkcdStaticMeshTree_CustomGeometryConverter_isKeyConvertionAllowed()
 {
     return true;
 }
-}   // namespace ns_hkcdStaticMeshTree_CustomGeometryConverter_isKeyConvertionAllowed
 
 // @f4 0x1415e8cc0
 namespace ns_hkcdStaticMeshTree_Decoder_isPrimitiveTriangleOrQuad {
@@ -4499,13 +4495,11 @@ bool hknpCompressedMeshShapeInternals::KeyMask::isShapeKeyEnabled(hkUint32 key) 
 }   // namespace ns_hknpCompressedMeshShapeInternals_KeyMask_isShapeKeyEnabled
 
 // @f4 0x1415e8d70
-namespace ns_hkSimdFloat32_isSignBitSet {
 
 unsigned int hkSimdFloat32_isSignBitSet(hkSimdFloat32 const* this_ptr)
 {
     return _mm_movemask_ps(this_ptr->m_real);
 }
-}   // namespace ns_hkSimdFloat32_isSignBitSet
 
 // @f4 0x1415e8d80
 namespace ns_hknpCompressedMeshShape_isTriangleInterior {
@@ -4685,17 +4679,14 @@ Object2* hkcdStaticMeshTree_Iterator_isValid(Object* apArg1, Object2* apArg2)
 }   // namespace ns_hkcdStaticMeshTree_Iterator_isValid
 
 // @f4 0x1415e8eb0
-namespace ns_hkGeometryUtils_IVertices_isWeldingAllowed {
 // A query that always answers "nothing went wrong".
 // src: PC_PDB_2019 0x1415e8eb0
 extern "C" bool hkGeometryUtils_IVertices_isWeldingAllowed()
 {
     return true;
 }
-}   // namespace ns_hkGeometryUtils_IVertices_isWeldingAllowed
 
 // @f4 0x1415e8ec0
-namespace ns_hknpCompressedMeshShapeInternals_KeyMask_keyToIndex {
 // addr: 0x1415e8ec0
 // src: Fallout 4 PC compressed mesh data layout
 
@@ -4708,7 +4699,6 @@ int hknpCompressedMeshShapeInternals_KeyMask_keyToIndex(const unsigned char* sel
     const unsigned char shift = static_cast<unsigned char>(32u - data[0x12]);
     return static_cast<int>((key >> shift) & ((1u << data[0x12]) - 1u));
 }
-}   // namespace ns_hknpCompressedMeshShapeInternals_KeyMask_keyToIndex
 
 // @f4 0x1415e8ee0
 namespace ns_hkcdStaticMeshTree_BaseUnaryQuery_leaveSubTree {
@@ -4748,13 +4738,11 @@ void RayCastQueryBase::leaveSubTree(const hkcdStaticMeshTreeBase::Section& from,
 }   // namespace ns_hknpCompressedMeshShapeInternals_RayCastQueryBase_leaveSubTree
 
 // @f4 0x1415e8f00
-namespace ns_hknpCompressedMeshShapeInternals_ShapeCastQueryBase_leaveSubTree {
 // Closing a binary-query section leaves the shared subtree state alone.
 // src: PC_PDB_2019 0x1415e8f00
 extern "C" void hknpCompressedMeshShapeInternals_ShapeCastQueryBase_leaveSubTree()
 {
 }
-}   // namespace ns_hknpCompressedMeshShapeInternals_ShapeCastQueryBase_leaveSubTree
 
 // @f4 0x1415e8f10
 namespace ns_hkcdStaticMeshTree_BaseBinaryQuery_leaveSubTrees {

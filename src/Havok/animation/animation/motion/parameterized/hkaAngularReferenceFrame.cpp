@@ -319,7 +319,6 @@ void hkaDefaultAnimatedReferenceFrame_operator_new(unsigned long long value)
 }   // namespace ns_hkaDefaultAnimatedReferenceFrame_operator_new
 
 // @f4 0x141f9e140
-namespace ns_hkaAngularReferenceFrame_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -333,10 +332,8 @@ void hkaAngularReferenceFrame_operator_delete(GameObject* object, uint64_t index
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkaAngularReferenceFrame_operator_delete
 
 // @f4 0x141f9e190
-namespace ns_hkaParameterizedReferenceFrame_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -350,7 +347,6 @@ void hkaParameterizedReferenceFrame_operator_delete(GameObject* object, uint64_t
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkaParameterizedReferenceFrame_operator_delete
 
 // @f4 0x141f9e200
 namespace ns_hkaDefaultAnimatedReferenceFrame_operator_assign {

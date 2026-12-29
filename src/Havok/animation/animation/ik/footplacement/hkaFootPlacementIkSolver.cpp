@@ -15,23 +15,19 @@
 #include "shared/hkaRaycastInterface.h"
 
 // @f4 0x14171eb60
-namespace ns_hkaRaycastInterface_castRay_hkaFootPlacementIkSolver {
 unsigned char* hkaRaycastInterface_castRay_hkaFootPlacementIkSolver(const void* context, unsigned char* value)
 {
     *value = 0;
     return value;
 }
-}   // namespace ns_hkaRaycastInterface_castRay_hkaFootPlacementIkSolver
 
 // @f4 0x14171eb70
-namespace ns_hkaRaycastInterface_castRay_uint {
 // hkaRaycastInterface::castRay -- ray cast stub that refuses the cast.
 // hkaRaycastInterface_castRay_uint: hkaRaycastInterface, virtual function slot 1.
 char* hkaRaycastInterface_castRay_uint(void* self, char* result) {
     *result = 0;
     return result;
 }
-}   // namespace ns_hkaRaycastInterface_castRay_uint
 
 // @f4 0x14171eb80
 namespace ns_hkaFootPlacementIkSolver_Setup_ctor {
@@ -568,7 +564,6 @@ void* hkaFootPlacementIkSolver_dtor(Object* apArg1)
 }   // namespace ns_hkaFootPlacementIkSolver_dtor
 
 // @f4 0x141720250
-namespace ns_hkaFootPlacementIkSolver_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -582,7 +577,6 @@ void hkaFootPlacementIkSolver_operator_delete(GameObject* object, uint64_t index
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkaFootPlacementIkSolver_operator_delete
 
 // @f4 0x1417202b0
 namespace ns_hkaFootPlacementIkSolver_scalar_deleting_dtor {

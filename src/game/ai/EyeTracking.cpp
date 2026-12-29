@@ -826,7 +826,6 @@ void cand(uint32_t* arg1, Vec2* out) {
 }   // namespace ns_EyeTrackingService_RemoveEyeTarget
 
 // @f4 0x1409c0360
-namespace ns_EyeTrackingService_TrackTargetFor {
 extern BSSpinLock EyeTrackingLock_2;
 extern uint32_t uiCurrentNumberTracking;
 extern uint32_t HandleMap[];
@@ -845,7 +844,6 @@ void EyeTrackingService_TrackTargetFor(uint32_t key, float val) {
     }
     EyeTrackingLock_2.Unlock();
 }
-}   // namespace ns_EyeTrackingService_TrackTargetFor
 
 // @f4 0x1409c0af0
 namespace ns_EyeTrackingService_ReleaseAtExtents {
@@ -1187,14 +1185,12 @@ void init_EyeRotationParents()
 }   // namespace ns_init_EyeRotationParents
 
 // @f4 0x142a73a40
-namespace ns_init_EyeTrackingLock {
 extern int EyeTrackingLock_uiLockCount;
 
 void init_EyeTrackingLock()
 {
     EyeTrackingLock_uiLockCount = 0;
 }
-}   // namespace ns_init_EyeTrackingLock
 
 // @f4 0x142a73a50
 namespace ns_init_EyesTracking {
@@ -1253,7 +1249,6 @@ void init_HeadTrackTargets()
 }   // namespace ns_init_HeadTrackTargets
 
 // @f4 0x142a73b70
-namespace ns_init_spEyeTrackingDebugSphere {
 extern "C" void atexit_spEyeTrackingDebugSphere();
 extern "C" int atexit_atonexit(void (__cdecl*)());
 
@@ -1270,7 +1265,6 @@ void init_spEyeTrackingDebugSphere()
         slot[i] = 0;
     atexit_atonexit(atexit_spEyeTrackingDebugSphere);
 }
-}   // namespace ns_init_spEyeTrackingDebugSphere
 
 // @f4 0x142bc5fe0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EyeTracking {

@@ -30,7 +30,6 @@ void* BSGameDataSystemUtility_QInstance()
 }   // namespace ns_BSGameDataSystemUtility_QInstance
 
 // @f4 0x14292caa0
-namespace ns_BSWin32GameDataSystemUtility_ctor {
 extern const char BSWin32GameDataSystemUtility_vftable[];
 void BSGameDataSystemUtility_ctor(DispatchObject* self);
 
@@ -40,7 +39,6 @@ DispatchObject* BSWin32GameDataSystemUtility_ctor(DispatchObject* self)
     self->dispatch = BSWin32GameDataSystemUtility_vftable;
     return self;
 }
-}   // namespace ns_BSWin32GameDataSystemUtility_ctor
 
 // @f4 0x14292caf0
 namespace ns_BSWin32GameDataSystemUtility_FindAndRegisterDLC {

@@ -3445,11 +3445,9 @@ SettingT<INISettingCollection> fNormalDoorFadeSecs("fNormalDoorFadeSecs:General"
 }   // namespace ns_init_fNormalDoorFadeSecs
 
 // @f4 0x1429c6250
-namespace ns_init_fRandomDoorDistance {
 // src: PC_PDB_2019 0x1429c6250: fRandomDoorDistance. One definition, two functions: its dynamic initializer 0x1429c6250 and its atexit
 // destructor 0x142b654a0.
 SettingT<GameSettingCollection> fRandomDoorDistance("fRandomDoorDistance", 150.0f);
-}   // namespace ns_init_fRandomDoorDistance
 
 // @f4 0x1429c6330
 namespace ns_init_sRandomDoorTeleportFailureMessage {
@@ -3473,11 +3471,9 @@ SettingT<GameSettingCollection> fAutoDoorDisplayDistance("fAutoDoorDisplayDistan
 }   // namespace ns_atexit_fAutoDoorDisplayDistance
 
 // @f4 0x142b653e0
-namespace ns_atexit_fAutoDoorFadeSecs {
 // src: PC_PDB_2019 0x1429c60a0: fAutoDoorFadeSecs. One definition, two functions: its dynamic initializer 0x1429c60a0 and its atexit
 // destructor 0x142b653e0.
 SettingT<INISettingCollection> fAutoDoorFadeSecs("fAutoDoorFadeSecs:General", 0.5f);
-}   // namespace ns_atexit_fAutoDoorFadeSecs
 
 // @f4 0x142b65420
 namespace ns_atexit_fNormalDoorFadeSecs {

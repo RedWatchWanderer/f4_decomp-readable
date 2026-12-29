@@ -543,7 +543,6 @@ void BSTScatterTableBase_SetAtImpl_RadioManager_9(HashMap* map, const uint32_t* 
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_RadioManager_9
 
 // @f4 0x140cd5fd0
-namespace ns_BSTScatterTableBase_SetAtImpl_RadioManager_10 {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_RadioManager_5(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_Handles(HashMap* map);
@@ -564,7 +563,6 @@ void BSTScatterTableBase_SetAtImpl_RadioManager_10(HashMap* map, const uint32_t*
         BSTScatterTableBase_Rehash_Handles(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_RadioManager_10
 
 // @f4 0x140cd6340
 namespace ns_BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_UnregisterSink {
@@ -964,7 +962,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_RadioManager()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_RadioManager
 
 // @f4 0x142a9b950
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RadioManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RadioManager();
 void atexit_atonexit(void (*cleanup)());
 
@@ -973,7 +970,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RadioManager()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RadioManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RadioManager
 
 // @f4 0x142a9b960
 namespace ns_init_DEG_15_RadioManager {
@@ -1146,7 +1142,6 @@ void init_PlayerFreqsMap()
 }   // namespace ns_init_PlayerFreqsMap
 
 // @f4 0x142a9bb50
-namespace ns_init_RadioStateLock {
 extern unsigned char RadioStateLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1154,7 +1149,6 @@ void init_RadioStateLock()
 {
     BSReadWriteLock_ctor(RadioStateLock);
 }
-}   // namespace ns_init_RadioStateLock
 
 // @f4 0x142a9bb60
 namespace ns_init_RangeInfoCache {
@@ -1573,7 +1567,6 @@ void init_TransmitterDataCache()
 }   // namespace ns_init_TransmitterDataCache
 
 // @f4 0x142a9bda0
-namespace ns_init_TransmitterMap {
 void atexit_TransmitterMap();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1582,7 +1575,6 @@ void init_TransmitterMap()
 {
     atexit_atonexit(atexit_TransmitterMap);
 }
-}   // namespace ns_init_TransmitterMap
 
 // @f4 0x142a9bdb0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_RadioManager {
@@ -1720,13 +1712,11 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Rad
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RadioManager
 
 // @f4 0x142bd7a60
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RadioManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RadioManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RadioManager
 
 // @f4 0x142bd7a70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_RadioManager {
@@ -1794,14 +1784,12 @@ void atexit_PipboyFrequencyDetectionEventSource() { BSTEventSource_RadioManager_
 }   // namespace ns_atexit_PipboyFrequencyDetectionEventSource
 
 // @f4 0x142bd7ae0
-namespace ns_atexit_PipboyRadioTuningEventSource {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PipboyRadioTuningEventSource;
 void BSTEventSource_RadioManager_PipboyRadioTuningEvent_dtor(void *object);
 
 void atexit_PipboyRadioTuningEventSource() { BSTEventSource_RadioManager_PipboyRadioTuningEvent_dtor(&PipboyRadioTuningEventSource); }
-}   // namespace ns_atexit_PipboyRadioTuningEventSource
 
 // @f4 0x142bd7af0
 namespace ns_atexit_PipboyTransmitterDetectionEventSource {
@@ -1923,7 +1911,6 @@ void atexit_TheInitialLoadListener()
 }   // namespace ns_atexit_TheInitialLoadListener
 
 // @f4 0x142bd7bf0
-namespace ns_atexit_TheLoadGameListener {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char BSTEventSink_TESLoadGameEvent_vftable;
@@ -1933,7 +1920,6 @@ void atexit_TheLoadGameListener()
 {
     TheLoadGameListener = &BSTEventSink_TESLoadGameEvent_vftable;
 }
-}   // namespace ns_atexit_TheLoadGameListener
 
 // @f4 0x142bd7c00
 namespace ns_atexit_ThePlayerCellListener {

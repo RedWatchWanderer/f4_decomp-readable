@@ -1620,10 +1620,8 @@ unsigned char TESRace_GoesOverWater(Object* apThis)
 }   // namespace ns_TESRace_GoesOverWater
 
 // @f4 0x140deb900
-namespace ns_DoNothingUnhandledPolicy_BSFixedString_HandleUnhandled {
 // Empty stub: performs no work and returns to the caller.
 void __stdcall DoNothingUnhandledPolicy_BSFixedString_HandleUnhandled() {}
-}   // namespace ns_DoNothingUnhandledPolicy_BSFixedString_HandleUnhandled
 
 // @f4 0x140deb910
 namespace ns_AIProcess_HasCachedValues {
@@ -5127,13 +5125,11 @@ const void* BGSProcedureRangeExecState::FixedStrings_QStaggerMagnitude() const
 }   // namespace ns_FixedStrings_QStaggerMagnitude
 
 // @f4 0x140df0290
-namespace ns_Actor_QStartSceneInfoRun {
 // src: reasoned name (a flag test: bit 6 of the uint32_t at offset 0x440; its real name is not known yet).
 uint8_t Actor_QStartSceneInfoRun(const void* object)
 {
     return (*reinterpret_cast<const uint32_t*>(static_cast<const char*>(object) + 0x440) & 0x40) != 0;
 }
-}   // namespace ns_Actor_QStartSceneInfoRun
 
 // @f4 0x140df02a0
 namespace ns_BSTransformDeltaEvent_QStartTransform {
@@ -7776,7 +7772,6 @@ void Owner::BSTAnimationGraphDataChannel_ResetImpl_ActorDirectionDegreesChannel(
 }   // namespace ns_BSTAnimationGraphDataChannel_ResetImpl_ActorDirectionDegreesChannel
 
 // @f4 0x140df29a0
-namespace ns_BSTAnimationGraphDataChannel_ResetImpl_ActorLeftWeaponSpeedChannel {
 class Actor;
 
 class ActorLeftWeaponSpeedChannel;
@@ -7787,7 +7782,6 @@ template <class T0, class T1, class T2> class BSTAnimationGraphDataChannel;
 void BSTAnimationGraphDataChannel_ResetImpl_ActorLeftWeaponSpeedChannel(BSTAnimationGraphDataChannel<Actor, float, ActorLeftWeaponSpeedChannel>* object)
 {
 }
-}   // namespace ns_BSTAnimationGraphDataChannel_ResetImpl_ActorLeftWeaponSpeedChannel
 
 // @f4 0x140df29b0
 namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorPitchChannel_ResetImpl {
@@ -9251,12 +9245,10 @@ void FleePackage_SetKnowsTarget(Obj* self, unsigned char v) { self->m_value = v;
 }   // namespace ns_FleePackage_SetKnowsTarget
 
 // @f4 0x140df36d0
-namespace ns_Actor_SetLastRiddenMount {
 // Does nothing (an empty override or callback).
 void Actor_SetLastRiddenMount()
 {
 }
-}   // namespace ns_Actor_SetLastRiddenMount
 
 // @f4 0x140df36e0
 namespace ns_bhkCharacterController_SetLinearVelocity {

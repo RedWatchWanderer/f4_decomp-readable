@@ -78,7 +78,6 @@ void BSCompanionSocket_UnregisterOnDisconnect(Object* apArg1)
 }   // namespace ns_BSCompanionSocket_UnregisterOnDisconnect
 
 // @f4 0x141b0d080
-namespace ns_BSCompanionSocket_IsDisconnectionError {
 extern uint32_t BSSocketError_NOTCONN;
 extern uint32_t BSSocketError_CONNRESET;
 extern uint32_t BSSocketError_TIMEDOUT;
@@ -89,7 +88,6 @@ bool BSCompanionSocket_IsDisconnectionError(uint32_t type, bool flag)
         return true;
     return false;
 }
-}   // namespace ns_BSCompanionSocket_IsDisconnectionError
 
 // @f4 0x141b0d0b0
 namespace ns_BSCompanionSocket_Send {
@@ -599,22 +597,18 @@ void BSTEventSinkOnCompanionDisconnected_EventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_Clear_OnCompanionDisconnected
 
 // @f4 0x141b0d6d0
-namespace ns_BSSocket_DoClose {
 class BSCompanionSocket;
 
 void BSSocket_DoClose(BSCompanionSocket*)
 {
 }
-}   // namespace ns_BSSocket_DoClose
 
 // @f4 0x141b0d6e0
-namespace ns_BSSocket_DoDisconnect {
 class BSSocket;
 
 void BSSocket_DoDisconnect(BSSocket*)
 {
 }
-}   // namespace ns_BSSocket_DoDisconnect
 
 // @f4 0x141b0d6f0
 namespace ns_BSTArray_MoveItems_OnCompanionDisconnected {
@@ -870,7 +864,6 @@ void BSTEventSource::BSTEventSource_OnCompanionDisconnected_Event_RegisterSink(B
 }   // namespace ns_BSTEventSource_OnCompanionDisconnected_Event_RegisterSink
 
 // @f4 0x141b0dbd0
-namespace ns_BSTArray_RemoveFast_OnCompanionDisconnected {
 void BSTArray_RemoveFast_OnCompanionDisconnected(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -884,7 +877,6 @@ void BSTArray_RemoveFast_OnCompanionDisconnected(void* storage, uint32_t first, 
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_OnCompanionDisconnected
 
 // @f4 0x141b0dc30
 namespace ns_BSTEventSource_OnCompanionDisconnected_Event_UnregisterSink {

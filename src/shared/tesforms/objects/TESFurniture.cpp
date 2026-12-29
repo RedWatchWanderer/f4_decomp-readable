@@ -1694,7 +1694,6 @@ bool TESFurniture_lambda_d1febc32_operator_call(const uint32_t& key, void* const
 }   // namespace ns_TESFurniture_lambda_d1febc32_operator_call
 
 // @f4 0x140316fd0
-namespace ns_TESFurniture_lambda_4081d660_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -1707,7 +1706,6 @@ bool TESFurniture_lambda_4081d660_operator_call(const uint32_t& key, void* const
     }
     return false;
 }
-}   // namespace ns_TESFurniture_lambda_4081d660_operator_call
 
 // @f4 0x140317050
 namespace ns_TESFurniture_lambda_21a38b9e_operator_call {
@@ -2877,7 +2875,6 @@ void* BSScrapArray_BSFurnitureMarkerSaveStruct_ctor(void* apThis)
 }   // namespace ns_BSScrapArray_BSFurnitureMarkerSaveStruct_ctor
 
 // @f4 0x1403186c0
-namespace ns_BSScrapArray_BSFurnitureMarkerSaveStruct_BeforeVersion125_ctor {
 void BSTArray_ctor_BSFurnitureMarkerSaveStruct_BeforeVersion125(void* apThis);
 
 void* BSScrapArray_BSFurnitureMarkerSaveStruct_BeforeVersion125_ctor(void* apThis)
@@ -2885,7 +2882,6 @@ void* BSScrapArray_BSFurnitureMarkerSaveStruct_BeforeVersion125_ctor(void* apThi
 	BSTArray_ctor_BSFurnitureMarkerSaveStruct_BeforeVersion125(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScrapArray_BSFurnitureMarkerSaveStruct_BeforeVersion125_ctor
 
 // @f4 0x1403186e0
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
@@ -4947,11 +4943,9 @@ void TESFurniture_EntryPointDataArray::MoveItems(uint32_t destIndex, uint32_t sr
 }   // namespace ns_BSTArray_TESFurniture_EntryPointData_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x14031a0e0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_TESFurniture {
 void BSTScatterTableKernel_NoOpFunctor_TESFurniture()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESFurniture
 
 // @f4 0x14031a0f0
 namespace ns_BSFurnitureMarker_QActorMustHaveKeyword {
@@ -5866,14 +5860,12 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESFurniture
 
 // @f4 0x1429c36e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFurniture {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFurniture;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFurniture(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFurniture);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFurniture
 
 // @f4 0x1429c36f0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFurniture {
@@ -6052,7 +6044,6 @@ void init_FurnitureNoLongerFullAction()
 }   // namespace ns_init_FurnitureNoLongerFullAction
 
 // @f4 0x1429c3900
-namespace ns_init_IgnoreWorkbenchData_DO {
 extern unsigned char IgnoreWorkbenchData_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -6063,7 +6054,6 @@ void init_IgnoreWorkbenchData_DO()
     BGSDefaultObject_ctor(IgnoreWorkbenchData_DO, "IgnoreWorkbenchDataKeyword_DO", 4, "Keyword to make the game ignore the workbench data on a furniture.");
     atexit_atonexit(atexit_IgnoreWorkbenchData_DO);
 }
-}   // namespace ns_init_IgnoreWorkbenchData_DO
 
 // @f4 0x1429c3940
 namespace ns_init_IsSleepFurnitureKeyword_S {
@@ -6277,7 +6267,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESFurniture()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESFurniture
 
 // @f4 0x142b63de0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESFurniture {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -6292,7 +6281,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESFurniture
 
 // @f4 0x142b63e40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFurniture {
@@ -6439,14 +6427,12 @@ void atexit_KeywordCanUseThisFurnitureForCombatDO_SC() { BGSDefaultObject_dtor(&
 }   // namespace ns_atexit_KeywordCanUseThisFurnitureForCombatDO_SC
 
 // @f4 0x142b63f30
-namespace ns_atexit_KeywordFurnitureThirdPersonOnlyDO_SC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char KeywordFurnitureThirdPersonOnlyDO_SC;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_KeywordFurnitureThirdPersonOnlyDO_SC() { BGSDefaultObject_dtor(&KeywordFurnitureThirdPersonOnlyDO_SC); }
-}   // namespace ns_atexit_KeywordFurnitureThirdPersonOnlyDO_SC
 
 // @f4 0x142b63f40
 namespace ns_atexit_KeywordPlayerShouldPathToFurnitureDO_SC {

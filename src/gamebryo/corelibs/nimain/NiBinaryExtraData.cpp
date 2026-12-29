@@ -110,7 +110,6 @@ void NiBinaryExtraData::LoadBinary(NiStream* stream)
 }   // namespace ns_NiBinaryExtraData_LoadBinary
 
 // @f4 0x141bcffa0
-namespace ns_NiBinaryExtraData_LinkObject {
 void NiExtraData_LinkObject();
 
 void NiBinaryExtraData_LinkObject(void)
@@ -118,10 +117,8 @@ void NiBinaryExtraData_LinkObject(void)
     NiExtraData_LinkObject();
     return;
 }
-}   // namespace ns_NiBinaryExtraData_LinkObject
 
 // @f4 0x141bcffb0
-namespace ns_NiBinaryExtraData_RegisterStreamables {
 void NiExtraData_RegisterStreamables();
 
 void NiBinaryExtraData_RegisterStreamables(void)
@@ -129,7 +126,6 @@ void NiBinaryExtraData_RegisterStreamables(void)
     NiExtraData_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiBinaryExtraData_RegisterStreamables
 
 // @f4 0x141bcffc0
 namespace ns_NiBinaryExtraData_SaveBinary {
@@ -313,7 +309,6 @@ const NiRTTI* NiBinaryExtraData::GetRTTI() const
 }   // namespace ns_NiBinaryExtraData_GetRTTI
 
 // @f4 0x142aefe30
-namespace ns_init_NiBinaryExtraData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBinaryExtraData_ms_RTTI;
@@ -325,4 +320,3 @@ void init_NiBinaryExtraData_ms_RTTI()
 {
     NiRTTI_ctor(&NiBinaryExtraData_ms_RTTI, "NiBinaryExtraData", &NiExtraData_ms_RTTI);
 }
-}   // namespace ns_init_NiBinaryExtraData_ms_RTTI

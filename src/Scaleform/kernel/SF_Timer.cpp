@@ -5,7 +5,6 @@
 #include <string.h>
 
 // @f4 0x142122800
-namespace ns_Scaleform_Timer_GetProfileSeconds {
 extern uint64_t StartTime;
 extern uint32_t S1_SF_Timer;
 extern double real_3eb0c6f7a0b5ed8d;
@@ -22,7 +21,6 @@ double Scaleform_Timer_GetProfileSeconds()
     uint64_t elapsed = Scaleform_Timer_GetProfileTicks() - StartTime;
     return (double)elapsed * real_3eb0c6f7a0b5ed8d;
 }
-}   // namespace ns_Scaleform_Timer_GetProfileSeconds
 
 // @f4 0x142122850
 namespace ns_Scaleform_Timer_GetProfileTicks {
@@ -164,7 +162,6 @@ unsigned __int64 Timer::GetTicks()
 }   // namespace ns_Scaleform_Timer_GetTicks
 
 // @f4 0x142122990
-namespace ns_Scaleform_Timer_GetTicksMs {
 extern void (*imp_GetTickCount64)(void);
 
 void Scaleform_Timer_GetTicksMs(void)
@@ -172,27 +169,22 @@ void Scaleform_Timer_GetTicksMs(void)
     imp_GetTickCount64();
     return;
 }
-}   // namespace ns_Scaleform_Timer_GetTicksMs
 
 // @f4 0x1421229a0
-namespace ns_Scaleform_Timer_GetTimerOverride {
 extern void* TimerOverrideInstance;
 
 void* Scaleform_Timer_GetTimerOverride()
 {
     return TimerOverrideInstance;
 }
-}   // namespace ns_Scaleform_Timer_GetTimerOverride
 
 // @f4 0x1421229b0
-namespace ns_Scaleform_Timer_SetTimerOverride {
 extern void* TimerOverrideInstance;
 
 void Scaleform_Timer_SetTimerOverride(void* apArg1)
 {
     TimerOverrideInstance = apArg1;
 }
-}   // namespace ns_Scaleform_Timer_SetTimerOverride
 
 // @f4 0x1421229c0
 namespace ns_Scaleform_Timer_TicksToSeconds {
@@ -216,15 +208,11 @@ double Timer::TicksToSeconds(unsigned __int64 ticks)
 }   // namespace ns_Scaleform_Timer_TicksToSeconds
 
 // @f4 0x1421229e0
-namespace ns_Scaleform_Timer_initializeTimerSystem {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Timer_initializeTimerSystem() {
 }
-}   // namespace ns_Scaleform_Timer_initializeTimerSystem
 
 // @f4 0x1421229f0
-namespace ns_Scaleform_Timer_shutdownTimerSystem {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Timer_shutdownTimerSystem() {
 }
-}   // namespace ns_Scaleform_Timer_shutdownTimerSystem

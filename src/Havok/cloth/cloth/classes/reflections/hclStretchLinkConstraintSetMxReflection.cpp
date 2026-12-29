@@ -9,20 +9,16 @@
 #include "havok_base.h"
 
 // @f4 0x141e032d0
-namespace ns_cleanupLoadedObjecthclStretchLinkConstraintSetMxBatch {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclStretchLinkConstraintSetMxBatch()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclStretchLinkConstraintSetMxBatch
 
 // @f4 0x141e032e0
-namespace ns_cleanupLoadedObjecthclStretchLinkConstraintSetMxSingle {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclStretchLinkConstraintSetMxSingle()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclStretchLinkConstraintSetMxSingle
 
 // @f4 0x141e032f0
 namespace ns_finishLoadedObjecthclStretchLinkConstraintSetMx {
@@ -442,7 +438,6 @@ void HavokArray::hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_Single
 }   // namespace ns_hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_Single
 
 // @f4 0x142b0f430
-namespace ns_init_hclStretchLinkConstraintSetMxBatchClass {
 extern unsigned char hclStretchLinkConstraintSetMx_BatchClass_Members[];
 extern unsigned char hclStretchLinkConstraintSetMxBatchClass[];
 
@@ -452,10 +447,8 @@ void init_hclStretchLinkConstraintSetMxBatchClass()
 {
     hkClass_ctor(hclStretchLinkConstraintSetMxBatchClass, "hclStretchLinkConstraintSetMxBatch", 0, 192, 0, 0, 0, 0, hclStretchLinkConstraintSetMx_BatchClass_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclStretchLinkConstraintSetMxBatchClass
 
 // @f4 0x142b0f490
-namespace ns_init_hclStretchLinkConstraintSetMxClass {
 extern unsigned char hclStretchLinkConstraintSetMxClass_Members[];
 extern unsigned char hclConstraintSetClass[];
 extern unsigned char hclStretchLinkConstraintSetMxClass[];
@@ -466,10 +459,8 @@ void init_hclStretchLinkConstraintSetMxClass()
 {
     hkClass_ctor(hclStretchLinkConstraintSetMxClass, "hclStretchLinkConstraintSetMx", hclConstraintSetClass, 64, 0, 0, 0, 0, hclStretchLinkConstraintSetMxClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclStretchLinkConstraintSetMxClass
 
 // @f4 0x142b0f500
-namespace ns_init_hclStretchLinkConstraintSetMxSingleClass {
 struct hkClass;
 struct hkClassMember;
 struct hkClassEnum;
@@ -487,10 +478,8 @@ void init_hclStretchLinkConstraintSetMxSingleClass()
 {
     hkClass_ctor(&hclStretchLinkConstraintSetMxSingleClass, "hclStretchLinkConstraintSetMxSingle", 0, 0x10, 0, 0, 0, 0, hclStretchLinkConstraintSetMx_SingleClass_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclStretchLinkConstraintSetMxSingleClass
 
 // @f4 0x142b0f560
-namespace ns_init_hclStretchLinkConstraintSetMxTypeInfo {
 extern const char* hclStretchLinkConstraintSetMxTypeInfo;
 extern const char* hclStretchLinkConstraintSetMxTypeInfo_m_scopedName;
 extern void* hclStretchLinkConstraintSetMxTypeInfo_m_finishLoadedObjectFunction;
@@ -511,4 +500,3 @@ void init_hclStretchLinkConstraintSetMxTypeInfo()
 	hclStretchLinkConstraintSetMxTypeInfo_m_vtable = pType;
 	hclStretchLinkConstraintSetMxTypeInfo_m_size = 0x40;
 }
-}   // namespace ns_init_hclStretchLinkConstraintSetMxTypeInfo

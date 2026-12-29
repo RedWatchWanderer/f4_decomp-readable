@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x141df1fa0
-namespace ns_finishLoadedObjectBSRagdollContactListenerModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSRagdollContactListenerModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +12,6 @@ void finishLoadedObjectBSRagdollContactListenerModifier(void* apThis)
 	if (apThis)
 		BSRagdollContactListenerModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSRagdollContactListenerModifier
 
 // @f4 0x141df1fc0
 namespace ns_cleanupLoadedObjectBSRagdollContactListenerModifier {
@@ -64,7 +62,6 @@ void* getVtableBSRagdollContactListenerModifier()
 }   // namespace ns_getVtableBSRagdollContactListenerModifier
 
 // @f4 0x142b08200
-namespace ns_init_BSRagdollContactListenerModifierClass {
 extern unsigned char BSRagdollContactListenerModifierClass_Members[];
 extern unsigned char hkbModifierClass[];
 extern unsigned char BSRagdollContactListenerModifierClass[];
@@ -75,10 +72,8 @@ void init_BSRagdollContactListenerModifierClass()
 {
     hkClass_ctor(BSRagdollContactListenerModifierClass, "BSRagdollContactListenerModifier", hkbModifierClass, 120, 0, 0, 0, 0, BSRagdollContactListenerModifierClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_BSRagdollContactListenerModifierClass
 
 // @f4 0x142b08270
-namespace ns_init_BSRagdollContactListenerModifierTypeInfo {
 extern const void* BSRagdollContactListenerModifierTypeInfo;
 extern const void* BSRagdollContactListenerModifierTypeInfo_m_scopedName;
 extern void (*BSRagdollContactListenerModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -101,4 +96,3 @@ void init_BSRagdollContactListenerModifierTypeInfo()
 	BSRagdollContactListenerModifierTypeInfo_m_vtable = pResult;
 	BSRagdollContactListenerModifierTypeInfo_m_size = 0x78;
 }
-}   // namespace ns_init_BSRagdollContactListenerModifierTypeInfo

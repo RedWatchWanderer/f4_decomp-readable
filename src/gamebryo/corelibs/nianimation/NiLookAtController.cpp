@@ -612,7 +612,6 @@ void NiLookAtController_ProcessClone(NiLookAtController* self, NiCloningProcess*
 }   // namespace ns_NiLookAtController_ProcessClone
 
 // @f4 0x141c3dd30
-namespace ns_CreateNS_NiLookAtController_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiLookAtController_CreateObject();
 
@@ -621,7 +620,6 @@ void CreateNS_NiLookAtController_Create(void)
     NiLookAtController_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiLookAtController_Create
 
 // @f4 0x141c3dd40
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLookAtController {
@@ -726,7 +724,6 @@ void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiLookAtController(void*
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiLookAtController
 
 // @f4 0x141c3ddf0
-namespace ns_NiLookAtController_ctor {
 extern uint8_t NiLookAtController_vftable[];
 void NiTimeController_ctor();
 
@@ -741,10 +738,8 @@ uint64_t * NiLookAtController_ctor(uint64_t *self)
   *(uint16_t *)(self + 2) = *(uint16_t *)(self + 2) & 0xffbf;
   return self;
 }
-}   // namespace ns_NiLookAtController_ctor
 
 // @f4 0x141c3de50
-namespace ns_NiLookAtController_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -764,7 +759,6 @@ void* NiLookAtController_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiLookAtController_scalar_deleting_dtor
 
 // @f4 0x141c3deb0
 namespace ns_NiLookAtController_GetRTTI {
@@ -784,14 +778,12 @@ const NiRTTI* NiLookAtController::GetRTTI() const
 }   // namespace ns_NiLookAtController_GetRTTI
 
 // @f4 0x141c3dec0
-namespace ns_NiLookAtController_IsTransformController {
 class NiLookAtController;
 
 bool NiLookAtController_IsTransformController(const NiLookAtController*)
 {
     return true;
 }
-}   // namespace ns_NiLookAtController_IsTransformController
 
 // @f4 0x141c3ded0
 namespace ns_NiLookAtController_SetAxis {
@@ -810,7 +802,6 @@ void NiLookAtController_SetAxis(NiLookAtController *controller, unsigned short a
 }   // namespace ns_NiLookAtController_SetAxis
 
 // @f4 0x141c3def0
-namespace ns_NiTFlags_unsigned_short_NiLookAtController_SetBit {
 // src: REASONED sets or clears the bits selected by the caller.
 void UpdateWordBitsAt0_141c3def0(uint16_t* fields, bool enabled, uint16_t mask) {
     if (enabled) {
@@ -819,10 +810,8 @@ void UpdateWordBitsAt0_141c3def0(uint16_t* fields, bool enabled, uint16_t mask) 
         fields[0] &= ~mask;
     }
 }
-}   // namespace ns_NiTFlags_unsigned_short_NiLookAtController_SetBit
 
 // @f4 0x141c3df10
-namespace ns_NiLookAtController_SetBit {
 // src: REASONED sets or clears the bits selected by the caller.
 void UpdateWordBitsAt48(uint16_t* fields, bool enabled, uint16_t mask) {
     if (enabled) {
@@ -831,7 +820,6 @@ void UpdateWordBitsAt48(uint16_t* fields, bool enabled, uint16_t mask) {
         fields[36] &= ~mask;
     }
 }
-}   // namespace ns_NiLookAtController_SetBit
 
 // @f4 0x141c3df30
 namespace ns_NiTFlags_unsigned_short_NiLookAtController_SetField {
@@ -953,7 +941,6 @@ bool NiLookAtController_TargetIsRequiredType(Object* object)
 }   // namespace ns_NiLookAtController_TargetIsRequiredType
 
 // @f4 0x142af19d0
-namespace ns_init_NiLookAtController_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiLookAtController_ms_RTTI;
@@ -965,4 +952,3 @@ void init_NiLookAtController_ms_RTTI()
 {
     NiRTTI_ctor(&NiLookAtController_ms_RTTI, "NiLookAtController", &NiTimeController_ms_RTTI);
 }
-}   // namespace ns_init_NiLookAtController_ms_RTTI

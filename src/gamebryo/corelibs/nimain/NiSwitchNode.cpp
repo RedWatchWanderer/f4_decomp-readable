@@ -97,7 +97,6 @@ uint64_t NiSwitchNode_LoadBinary(uint64_t self, uint64_t kStream)
 }   // namespace ns_NiSwitchNode_LoadBinary
 
 // @f4 0x141ba73e0
-namespace ns_NiSwitchNode_LinkObject {
 void NiNode_LinkObject();
 
 void NiSwitchNode_LinkObject(void)
@@ -105,10 +104,8 @@ void NiSwitchNode_LinkObject(void)
     NiNode_LinkObject();
     return;
 }
-}   // namespace ns_NiSwitchNode_LinkObject
 
 // @f4 0x141ba73f0
-namespace ns_NiSwitchNode_RegisterStreamables {
 void NiNode_RegisterStreamables();
 
 void NiSwitchNode_RegisterStreamables(void)
@@ -116,7 +113,6 @@ void NiSwitchNode_RegisterStreamables(void)
     NiNode_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiSwitchNode_RegisterStreamables
 
 // @f4 0x141ba7400
 namespace ns_NiSwitchNode_SaveBinary {
@@ -1772,7 +1768,6 @@ void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiSwitchNode(void* buffe
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiSwitchNode
 
 // @f4 0x141ba81c0
-namespace ns_NiSwitchNode_dtor {
 uint64_t NiFree_NiMemoryDefines(uint64_t);
 uint64_t NiNode_dtor(uint64_t);
 
@@ -1785,7 +1780,6 @@ uint64_t NiSwitchNode_dtor(uint64_t self)
     NiFree_NiMemoryDefines(value2);
     return NiNode_dtor(self);
 }
-}   // namespace ns_NiSwitchNode_dtor
 
 // @f4 0x141ba81f0
 namespace ns_NiSwitchNode_scalar_deleting_dtor {
@@ -1872,22 +1866,18 @@ uint32_t Flags::NiSwitchNode_GetUpdateControllers() const
 }   // namespace ns_NiSwitchNode_GetUpdateControllers
 
 // @f4 0x141ba82d0
-namespace ns_NiSwitchNode_GetUpdateOnlyActiveChild {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskWordAt140By1(const uint16_t* fields) {
     return static_cast<uint32_t>(fields[160]) & 0x1;
 }
-}   // namespace ns_NiSwitchNode_GetUpdateOnlyActiveChild
 
 // @f4 0x141ba82e0
-namespace ns_NiSwitchNode_IsSwitchNode {
 class NiSwitchNode;
 
 NiSwitchNode* NiSwitchNode_IsSwitchNode(NiSwitchNode* self)
 {
     return self;
 }
-}   // namespace ns_NiSwitchNode_IsSwitchNode
 
 // @f4 0x141ba82f0
 namespace ns_NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_RemoveAt {
@@ -1929,7 +1919,6 @@ template unsigned int NiTArray<unsigned int, NiTMallocInterface<unsigned int> >:
 }   // namespace ns_NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_RemoveAt
 
 // @f4 0x141ba8340
-namespace ns_NiTFlags_unsigned_short_NiSwitchNode_SetBit {
 // src: REASONED sets or clears the bits selected by the caller.
 void UpdateWordBitsAt0(uint16_t* fields, bool enabled, uint16_t mask) {
     if (enabled) {
@@ -1938,10 +1927,8 @@ void UpdateWordBitsAt0(uint16_t* fields, bool enabled, uint16_t mask) {
         fields[0] &= ~mask;
     }
 }
-}   // namespace ns_NiTFlags_unsigned_short_NiSwitchNode_SetBit
 
 // @f4 0x141ba8360
-namespace ns_NiSwitchNode_SetBit {
 // src: REASONED sets or clears the bits selected by the caller.
 void UpdateWordBitsAt140(uint16_t* fields, bool enabled, uint16_t mask) {
     if (enabled) {
@@ -1950,7 +1937,6 @@ void UpdateWordBitsAt140(uint16_t* fields, bool enabled, uint16_t mask) {
         fields[160] &= ~mask;
     }
 }
-}   // namespace ns_NiSwitchNode_SetBit
 
 // @f4 0x141ba8380
 namespace ns_NiSwitchNode_SetUpdateControllers {
@@ -1993,7 +1979,6 @@ void Flags::NiSwitchNode_UpdateOnlyActiveChild(bool on)
 }   // namespace ns_NiSwitchNode_UpdateOnlyActiveChild
 
 // @f4 0x142aeedb0
-namespace ns_init_NiSwitchNode_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiSwitchNode_ms_RTTI;
@@ -2005,4 +1990,3 @@ void init_NiSwitchNode_ms_RTTI()
 {
     NiRTTI_ctor(&NiSwitchNode_ms_RTTI, "NiSwitchNode", &NiNode_ms_RTTI);
 }
-}   // namespace ns_init_NiSwitchNode_ms_RTTI

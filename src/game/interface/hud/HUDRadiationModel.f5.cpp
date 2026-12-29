@@ -3,8 +3,6 @@
 #include "Setting.h"
 
 // @f4 0x142a81180
-namespace ns_init_fPowerArmorEnvironmentalRadsMultiplier {
 // src: PC_PDB_2019 0x142a81180: fPowerArmorEnvironmentalRadsMultiplier. One definition, two functions: its dynamic initializer 0x142a81180 and its atexit
 // destructor 0x142bcae40.
 SettingT<INISettingCollection> fPowerArmorEnvironmentalRadsMultiplier("fPowerArmorEnvironmentalRadsMultiplier:Interface", 5.0f);
-}   // namespace ns_init_fPowerArmorEnvironmentalRadsMultiplier

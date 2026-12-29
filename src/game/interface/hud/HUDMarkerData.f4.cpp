@@ -3,8 +3,6 @@
 #include "Setting.h"
 
 // @f4 0x142bc94c0
-namespace ns_atexit_fCompMarkerHeight {
 // src: PC_PDB_2019 0x142a7a7c0: fCompMarkerHeight. One definition, two functions: its dynamic initializer 0x142a7a7c0 and its atexit
 // destructor 0x142bc94c0.
 SettingT<INISettingCollection> fCompMarkerHeight("fCompMarkerHeight:Interface", 18.0f);
-}   // namespace ns_atexit_fCompMarkerHeight

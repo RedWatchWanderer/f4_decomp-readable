@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x14293792c
-namespace ns_isa_available_init {
 extern int isa_available;   // __isa_available
 extern int isa_enabled;   // __isa_enabled
 extern int favor_2;   // __favor
@@ -51,4 +50,3 @@ extern "C" int __cdecl __isa_available_init()
     }
     return 0;
 }
-}   // namespace ns_isa_available_init

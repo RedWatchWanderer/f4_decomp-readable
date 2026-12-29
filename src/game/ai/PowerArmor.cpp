@@ -6293,7 +6293,6 @@ bool PowerArmor_lambda_74592bea_operator_call(const RegistryKey* key, RegistryIt
 }   // namespace ns_PowerArmor_lambda_74592bea_operator_call
 
 // @f4 0x1409d6230
-namespace ns_PowerArmor_lambda_2f6b4ae0_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -6303,7 +6302,6 @@ bool PowerArmor_lambda_2f6b4ae0_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_PowerArmor_lambda_2f6b4ae0_operator_call
 
 // @f4 0x1409d6250
 namespace ns_PowerArmor_lambda_2f6b4ae0_helper_func_cdecl {
@@ -13007,7 +13005,6 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_1bb09c1e(ValueOwner* owner, Passed
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_1bb09c1e
 
 // @f4 0x1409dafe0
-namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_1f7c5a07 {
 struct MaterialData;
 struct MaterialVisitor;
 
@@ -13018,7 +13015,6 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_1f7c5a07(MaterialData* data, Mater
     MaterialVisitor* activeVisitor = visitor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_e8c66abf(data, activeVisitor);
 }
-}   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_1f7c5a07
 
 // @f4 0x1409db000
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_efda3b11 {
@@ -15917,7 +15913,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PowerAr
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PowerArmor
 
 // @f4 0x142a742f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PowerArmor {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PowerArmor;
 
@@ -15925,7 +15920,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PowerArmor()
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PowerArmor);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PowerArmor
 
 // @f4 0x142a74300
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PowerArmor {
@@ -16154,7 +16148,6 @@ void init_bhkConvert_vBS2HkScaleSC_PowerArmor()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_PowerArmor
 
 // @f4 0x142a74870
-namespace ns_init_bhkConvert_vHk2BSScaleSC_PowerArmor {
 extern float fHk2BSScaleSC_PowerArmor;
 extern float vHk2BSScaleSC_PowerArmor;
 extern float vHk2BSScaleSC_m128_f32_1_PowerArmor;
@@ -16166,7 +16159,6 @@ void init_bhkConvert_vHk2BSScaleSC_PowerArmor()
 	vHk2BSScaleSC_m128_f32_1_PowerArmor = fHk2BSScaleSC_PowerArmor;
 	vHk2BSScaleSC_m128_f32_2_PowerArmor = fHk2BSScaleSC_PowerArmor;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PowerArmor
 
 // @f4 0x142bc63c0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerArmor {

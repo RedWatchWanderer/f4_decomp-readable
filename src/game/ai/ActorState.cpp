@@ -353,14 +353,12 @@ bool ActorState::ActorState_DoGetMoveModeBits(uint16_t bits) const
 }   // namespace ns_ActorState_DoGetMoveModeBits
 
 // @f4 0x140e23090
-namespace ns_ActorState_SetReloadingImpl {
 class Actor;
 
 // src: RTTI (slot 38 of Actor's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
 void ActorState_SetReloadingImpl(Actor* object)
 {
 }
-}   // namespace ns_ActorState_SetReloadingImpl
 
 // @f4 0x140e230a0
 namespace ns_ActorState_DoGetSprinting {
@@ -658,7 +656,6 @@ int ActorState_Revert(PendingState* self) {
 }   // namespace ns_ActorState_Revert
 
 // @f4 0x140e23870
-namespace ns_IMovementState_ctor {
 extern const char IMovementState_vftable[];
 
 DispatchObject* IMovementState_ctor(DispatchObject* self)
@@ -666,7 +663,6 @@ DispatchObject* IMovementState_ctor(DispatchObject* self)
     self->dispatch = IMovementState_vftable;
     return self;
 }
-}   // namespace ns_IMovementState_ctor
 
 // @f4 0x140e23880
 namespace ns_ActorState_scalar_deleting_dtor {

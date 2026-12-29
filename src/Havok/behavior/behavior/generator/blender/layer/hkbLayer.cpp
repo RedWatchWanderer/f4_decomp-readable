@@ -129,7 +129,6 @@ Object* hkbLayer_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 }   // namespace ns_hkbLayer_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141ee9ef0
-namespace ns_hkbLayer_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -143,7 +142,6 @@ void hkbLayer_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbLayer_operator_delete
 
 // @f4 0x141ee9f40
 namespace ns_hkbLayer_scalar_deleting_dtor {

@@ -64,7 +64,6 @@ void SPECIALMenuEvent_RegisterSink(Object* object)
 }   // namespace ns_SPECIALMenuEvent_RegisterSink
 
 // @f4 0x140bb8680
-namespace ns_SPECIALMenuEvent_UnregisterSink {
 struct Object;
 struct Owner;
 Owner* SPECIALMenuEvent_QSource(Object* object);
@@ -75,7 +74,6 @@ void SPECIALMenuEvent_UnregisterSink(Object* object)
 {
     BSTEventSource_SPECIALMenuEvent_NameChangedEvent_UnregisterSink(SPECIALMenuEvent_QSource(object), object);
 }
-}   // namespace ns_SPECIALMenuEvent_UnregisterSink
 
 // @f4 0x140bb86b0
 namespace ns_SPECIALMenuEvent_Notify {
@@ -1031,7 +1029,6 @@ void LoadValidChars() {
 }   // namespace ns_LoadValidChars
 
 // @f4 0x140bba850
-namespace ns_nsSPECIALMenu_ShowMenu {
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 void* InterfaceStrings_QSPECIALMenu();
@@ -1042,7 +1039,6 @@ void nsSPECIALMenu_ShowMenu()
     void* value = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     UIMessageQueue_AddMessage(value, InterfaceStrings_QSPECIALMenu(), 1);
 }
-}   // namespace ns_nsSPECIALMenu_ShowMenu
 
 // @f4 0x140bba890
 namespace ns_SPECIALMenu_lambda_eda7781f_operator_call {
@@ -1084,7 +1080,6 @@ bool SPECIALMenu_lambda_3d52713a_operator_call(void*, void** handle)
 }   // namespace ns_SPECIALMenu_lambda_3d52713a_operator_call
 
 // @f4 0x140bba9c0
-namespace ns_SPECIALMenu_lambda_3d52713a_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
@@ -1097,7 +1092,6 @@ bool SPECIALMenu_lambda_3d52713a_helper_func_cdecl(EventSink* sink)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_SPECIALMenu_lambda_3d52713a_helper_func_cdecl
 
 // @f4 0x140bbaa10
 namespace ns_SPECIALMenu_lambda_6cad098c_operator_call {
@@ -1581,12 +1575,10 @@ void BSTEventSinkSPECIALMenuEvent_NameChangedEventPtrArray::Clear(bool freeMemor
 }   // namespace ns_BSTArray_Clear_SPECIALMenuEvent
 
 // @f4 0x140bbb200
-namespace ns_BSTArray_DestructItems_SPECIALMenuEvent {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_SPECIALMenuEvent()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_SPECIALMenuEvent
 
 // @f4 0x140bbb210
 namespace ns_BSTArray_MoveItems_SPECIALMenuEvent {
@@ -2010,7 +2002,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SPECIALMenu
 
 // @f4 0x142a8a7e0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_SPECIALMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -2023,7 +2014,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_SPECIALMenu
 
 // @f4 0x142a8a830
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SPECIALMenu {
@@ -2059,7 +2049,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SPECIALMenu()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SPECIALMenu
 
 // @f4 0x142a8a860
-namespace ns_init_DEG_15_SPECIALMenu {
 extern float DEG_1_SPECIALMenu;
 extern float DEG_15_SPECIALMenu;
 
@@ -2068,7 +2057,6 @@ void init_DEG_15_SPECIALMenu()
 {
     DEG_15_SPECIALMenu = DEG_1_SPECIALMenu * 15.0f;
 }
-}   // namespace ns_init_DEG_15_SPECIALMenu
 
 // @f4 0x142a8a880
 namespace ns_init_DEG_1_SPECIALMenu {
@@ -2105,7 +2093,6 @@ void init_bhkConvert_fBS2HkScaleSC_SPECIALMenu()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_SPECIALMenu
 
 // @f4 0x142a8a8d0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SPECIALMenu {
 extern float DEG_15_SPECIALMenu;
 extern float fMaxAngleToConsiderForwardC_SPECIALMenu;
 
@@ -2113,7 +2100,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_SPECIALMenu()
 {
     fMaxAngleToConsiderForwardC_SPECIALMenu = DEG_15_SPECIALMenu;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SPECIALMenu
 
 // @f4 0x142a8a8f0
 namespace ns_init_Movement_Constants_fSmallAngleS_SPECIALMenu {
@@ -2163,7 +2149,6 @@ void InitSPECIALMenuUI()
 }   // namespace ns_init_g_SPECIALMenuFactory
 
 // @f4 0x142a8a970
-namespace ns_init_sSalesmanActorID {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -2184,7 +2169,6 @@ void InitINISetting_sSalesmanActorID_Interface()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_sSalesmanActorID);
 }
-}   // namespace ns_init_sSalesmanActorID
 
 // @f4 0x142a8a9d0
 namespace ns_init_sValidNameCharsFile {
@@ -2243,7 +2227,6 @@ void init_bhkConvert_vHk2BSScaleSC_SPECIALMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_SPECIALMenu
 
 // @f4 0x142bcfeb0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SPECIALMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2258,7 +2241,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SPECIALMenu
 
 // @f4 0x142bcff10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SPECIALMenu {

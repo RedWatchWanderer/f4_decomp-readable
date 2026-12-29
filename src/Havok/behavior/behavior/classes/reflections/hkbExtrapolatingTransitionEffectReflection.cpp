@@ -12,7 +12,6 @@
 #include "fields/hkbExtrapolatingTransitionEffect.h"
 
 // @f4 0x141de3590
-namespace ns_finishLoadedObjecthkbExtrapolatingTransitionEffect {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbExtrapolatingTransitionEffect_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -22,7 +21,6 @@ void finishLoadedObjecthkbExtrapolatingTransitionEffect(void* apThis)
 	if (apThis)
 		hkbExtrapolatingTransitionEffect_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbExtrapolatingTransitionEffect
 
 // @f4 0x141de35b0
 namespace ns_cleanupLoadedObjecthkbExtrapolatingTransitionEffect {
@@ -54,7 +52,6 @@ void* getVtablehkbExtrapolatingTransitionEffect()
 }   // namespace ns_getVtablehkbExtrapolatingTransitionEffect
 
 // @f4 0x141de35e0
-namespace ns_hkbExtrapolatingTransitionEffect_ctor_hkFinishLoadedObjectFlag {
 extern uint8_t hkbExtrapolatingTransitionEffect_vftable[];
 extern void hkbGeneratorPartitionInfo_ctor(uint64_t);
 extern void hkbGeneratorSyncInfo_ctor(uint64_t);
@@ -77,7 +74,6 @@ uint64_t * hkbExtrapolatingTransitionEffect_ctor_hkFinishLoadedObjectFlag(uint64
   *(uint32_t *)&((fields::hkbExtrapolatingTransitionEffect *)self)->m_boneWeights_m_capacityAndFlags = 0x80000000;
   return self;
 }
-}   // namespace ns_hkbExtrapolatingTransitionEffect_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141de3710
 namespace ns_hkbExtrapolatingTransitionEffect_dtor {
@@ -154,7 +150,6 @@ void hkbExtrapolatingTransitionEffect_dtor(hkbExtrapolatingTransitionEffect* p)
 }   // namespace ns_hkbExtrapolatingTransitionEffect_dtor
 
 // @f4 0x141de3820
-namespace ns_hkbExtrapolatingTransitionEffect_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -168,7 +163,6 @@ void hkbExtrapolatingTransitionEffect_operator_delete(GameObject* object, uint64
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbExtrapolatingTransitionEffect_operator_delete
 
 // @f4 0x141de3870
 namespace ns_hkbExtrapolatingTransitionEffect_scalar_deleting_dtor {
@@ -200,7 +194,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbExtrapolatingTransitionEffect_scalar_deleting_dtor
 
 // @f4 0x142afc240
-namespace ns_init_hkbExtrapolatingTransitionEffectClass {
 extern unsigned char hkbExtrapolatingTransitionEffect_Members[];
 extern unsigned char hkbBlendingTransitionEffectClass[];
 extern unsigned char hkbExtrapolatingTransitionEffectClass[];
@@ -211,7 +204,6 @@ void init_hkbExtrapolatingTransitionEffectClass()
 {
     hkClass_ctor(hkbExtrapolatingTransitionEffectClass, "hkbExtrapolatingTransitionEffect", hkbBlendingTransitionEffectClass, 688, 0, 0, 0, 0, hkbExtrapolatingTransitionEffect_Members, 11, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbExtrapolatingTransitionEffectClass
 
 // @f4 0x142afc2b0
 namespace ns_init_hkbExtrapolatingTransitionEffectTypeInfo {

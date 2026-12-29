@@ -279,7 +279,6 @@ bool ImageSpaceEffectPipboyScreen_lambda_bf49088c_operator_call(void*, void** ha
 }   // namespace ns_ImageSpaceEffectPipboyScreen_lambda_bf49088c_operator_call
 
 // @f4 0x142896580
-namespace ns_ImageSpaceEffectPipboyScreen_lambda_bf49088c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -288,7 +287,6 @@ bool ImageSpaceEffectPipboyScreen_lambda_bf49088c_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_ImageSpaceEffectPipboyScreen_lambda_bf49088c_helper_func_cdecl
 
 // @f4 0x1428965b0
 namespace ns_ImageSpaceEffectPipboyScreen_scalar_deleting_dtor {

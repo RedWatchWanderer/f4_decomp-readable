@@ -436,7 +436,6 @@ String Object::bnet_JsonSubString_str_128_1() const
 }   // namespace ns_bnet_JsonSubString_str_128_1
 
 // @f4 0x14264fa50
-namespace ns_bnet_JsonSubString_CopyTo_1024_1 {
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_1024_uint64(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_1024_1(char* position, unsigned int length, void* output);
@@ -467,7 +466,6 @@ void bnet_JsonSubString_CopyTo_1024_1(TextSpan* text, void* output)
         bnet_impl_detail_FixedString_Append_1024_uint64(output, &value, 1);
     }
 }
-}   // namespace ns_bnet_JsonSubString_CopyTo_1024_1
 
 // @f4 0x14264fb00
 namespace ns_bnet_JsonSubString_CopyTo_1100_1 {
@@ -622,7 +620,6 @@ void* bnet_JsonSubString_size(void** block)
 }   // namespace ns_bnet_JsonSubString_size
 
 // @f4 0x1426629d0
-namespace ns_bnet_JsonSubString_CopyTo_40_1 {
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_40_uint64(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_40_1(char* position, unsigned int length, void* output);
@@ -653,7 +650,6 @@ void bnet_JsonSubString_CopyTo_40_1(TextSpan* text, void* output)
         bnet_impl_detail_FixedString_Append_40_uint64(output, &value, 1);
     }
 }
-}   // namespace ns_bnet_JsonSubString_CopyTo_40_1
 
 // @f4 0x142662a80
 namespace ns_bnet_JsonSubString_CopyTo_64_0 {
@@ -808,7 +804,6 @@ void bnet_JsonSubString_CopyTo_96_1(TextSpan* text, void* output)
 }   // namespace ns_bnet_JsonSubString_CopyTo_96_1
 
 // @f4 0x1426a0e60
-namespace ns_bnet_JsonSubString_CopyTo_256_1 {
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_256_uint64(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_256_1(char* position, unsigned int length, void* output);
@@ -839,7 +834,6 @@ void bnet_JsonSubString_CopyTo_256_1(TextSpan* text, void* output)
         bnet_impl_detail_FixedString_Append_256_uint64(output, &value, 1);
     }
 }
-}   // namespace ns_bnet_JsonSubString_CopyTo_256_1
 
 // @f4 0x1426a0f10
 namespace ns_bnet_JsonSubString_CopyTo_20_1 {
@@ -944,7 +938,6 @@ void bnet_JsonSubString_CopyTo_33_1(TextSpan* text, void* output)
 }   // namespace ns_bnet_JsonSubString_CopyTo_33_1
 
 // @f4 0x1426a1120
-namespace ns_bnet_JsonSubString_CopyTo_50_1 {
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_50_uint64(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_50_1(char* position, unsigned int length, void* output);
@@ -975,7 +968,6 @@ void bnet_JsonSubString_CopyTo_50_1(TextSpan* text, void* output)
         bnet_impl_detail_FixedString_Append_50_uint64(output, &value, 1);
     }
 }
-}   // namespace ns_bnet_JsonSubString_CopyTo_50_1
 
 // @f4 0x1426a11d0
 namespace ns_bnet_JsonSubString_CopyTo_65_1 {
@@ -1398,7 +1390,6 @@ void bnet_JsonSubString_CopyTo_50_0(TextSpan* text, void* output)
 }   // namespace ns_bnet_JsonSubString_CopyTo_50_0
 
 // @f4 0x1426c9710
-namespace ns_bnet_JsonSubString_CopyTo_80_1 {
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_80_uint64(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_80_1(char* position, unsigned int length, void* output);
@@ -1429,7 +1420,6 @@ void bnet_JsonSubString_CopyTo_80_1(TextSpan* text, void* output)
         bnet_impl_detail_FixedString_Append_80_uint64(output, &value, 1);
     }
 }
-}   // namespace ns_bnet_JsonSubString_CopyTo_80_1
 
 // @f4 0x1426c97c0
 namespace ns_bnet_JsonSubString_CopyTo_200_1 {
@@ -1583,7 +1573,6 @@ void bnet_JsonSubString_CopyTo_500_1(TextSpan* text, void* output)
 }   // namespace ns_bnet_JsonSubString_CopyTo_500_1
 
 // @f4 0x1426d6280
-namespace ns_bnet_JsonSubString_operator_eq_char {
 __int64 bnet_impl_StringUtil_CodePointLength_char(__int64);
 int bnet_impl_StringUtil_Compare_char_uint64(__int64, __int64, __int64, __int64);
 
@@ -1627,7 +1616,6 @@ unsigned char bnet_JsonSubString_operator_eq_char(__int64 a0, __int64 a1)
     returnFalse = (unsigned char)((unsigned char)0);
     return (unsigned char)(returnFalse);
 }
-}   // namespace ns_bnet_JsonSubString_operator_eq_char
 
 // @f4 0x1426d7da0
 namespace ns_bnet_JsonSubString_CopyTo_16_0 {
@@ -1782,7 +1770,6 @@ FixedString70 bnet::JsonSubString::str<FixedString70>() const
 }   // namespace ns_bnet_JsonSubString_str_70_1
 
 // @f4 0x1426dbd40
-namespace ns_bnet_JsonSubString_CopyTo_1800_1 {
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_1800_uint64(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_1800_1(char* position, unsigned int length, void* output);
@@ -1813,7 +1800,6 @@ void bnet_JsonSubString_CopyTo_1800_1(TextSpan* text, void* output)
         bnet_impl_detail_FixedString_Append_1800_uint64(output, &value, 1);
     }
 }
-}   // namespace ns_bnet_JsonSubString_CopyTo_1800_1
 
 // @f4 0x1426dc160
 namespace ns_bnet_JsonSubString_str_1800_1 {

@@ -229,7 +229,6 @@ void Queue::bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Enqueue_Job(Shar
 }   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Enqueue_Job
 
 // @f4 0x1425f4960
-namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_IsEmpty_BaseCallback {
 extern "C" void bnet_impl_Mutex_lock(void* self);
 extern "C" void bnet_impl_Mutex_unlock(void* self);
 
@@ -241,10 +240,8 @@ extern "C" bool bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_IsEmpty_Base
     bnet_impl_Mutex_unlock(self);
     return result;
 }
-}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_IsEmpty_BaseCallback
 
 // @f4 0x1425f49a0
-namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_IsEmpty_Job {
 extern "C" void bnet_impl_Mutex_lock(void* self);
 extern "C" void bnet_impl_Mutex_unlock(void* self);
 
@@ -256,7 +253,6 @@ extern "C" bool bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_IsEmpty_Job(
     bnet_impl_Mutex_unlock(self);
     return result;
 }
-}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_IsEmpty_Job
 
 // @f4 0x1425f5cb0
 namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size_BaseCallback {
@@ -308,7 +304,6 @@ int64_t bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size_Job(bnet_Produc
 }   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Size_Job
 
 // @f4 0x1425f5f90
-namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Unlock_BaseCallback {
 void bnet_impl_Mutex_unlock();
 
 void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Unlock_BaseCallback(void)
@@ -316,10 +311,8 @@ void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Unlock_BaseCallback(voi
     bnet_impl_Mutex_unlock();
     return;
 }
-}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Unlock_BaseCallback
 
 // @f4 0x1425f5fa0
-namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Unlock_Job {
 void bnet_impl_Mutex_unlock();
 
 void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Unlock_Job(void)
@@ -327,4 +320,3 @@ void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Unlock_Job(void)
     bnet_impl_Mutex_unlock();
     return;
 }
-}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Unlock_Job

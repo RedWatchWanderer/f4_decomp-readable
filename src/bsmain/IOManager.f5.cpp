@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142af43f0
-namespace ns_init_fBSTaskTime {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -20,4 +19,3 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_fBSTaskTime);
 }
-}   // namespace ns_init_fBSTaskTime

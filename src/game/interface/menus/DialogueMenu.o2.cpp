@@ -700,7 +700,6 @@ void* ForwardToCachedEntry(void* argument)
 }   // namespace ns_BSTGlobalEvent_RegisterSink_DialogueMenu
 
 // @f4 0x14126c4b0
-namespace ns_TMenuFactory_DialogueMenu_g_pDialogueMenuNameA_ctor {
 extern unsigned char g_pDialogueMenuNameA[];
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer[];
@@ -717,7 +716,6 @@ void* TMenuFactory_DialogueMenu_g_pDialogueMenuNameA_ctor(void* object, void* ob
     UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, g_pDialogueMenuNameA, TMenuFactory_DialogueMenu_g_pDialogueMenuNameA_CreateMenu, object2);
     return object;
 }
-}   // namespace ns_TMenuFactory_DialogueMenu_g_pDialogueMenuNameA_ctor
 
 // @f4 0x14126c560
 namespace ns_BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_dtor {
@@ -1100,7 +1098,6 @@ void* UserEvents_QMultiActivateA()
 }   // namespace ns_UserEvents_QMultiActivateA
 
 // @f4 0x14126cce0
-namespace ns_UserEvents_QMultiActivateB {
 extern int UserEvents_QMultiActivateB_local_static_guard;
 extern unsigned char UserEvents_QMultiActivateB_MultiActivateBStr[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -1117,7 +1114,6 @@ void* UserEvents_QMultiActivateB()
     }
     return UserEvents_QMultiActivateB_MultiActivateBStr;
 }
-}   // namespace ns_UserEvents_QMultiActivateB
 
 // @f4 0x14126cd40
 namespace ns_UserEvents_QMultiActivateX {
@@ -1392,7 +1388,6 @@ void init_DEG_15_DialogueMenu()
 }   // namespace ns_init_DEG_15_DialogueMenu
 
 // @f4 0x142ac7ea0
-namespace ns_init_DEG_1_DialogueMenu {
 extern float DEG_TO_RAD_DialogueMenu;
 extern float DEG_1_DialogueMenu;
 
@@ -1400,7 +1395,6 @@ void init_DEG_1_DialogueMenu()
 {
     DEG_1_DialogueMenu = DEG_TO_RAD_DialogueMenu;
 }
-}   // namespace ns_init_DEG_1_DialogueMenu
 
 // @f4 0x142ac7ec0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DialogueMenu {
@@ -1437,7 +1431,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_DialogueMenu()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DialogueMenu
 
 // @f4 0x142ac80c0
-namespace ns_init_Movement_Constants_fSmallAngleS_DialogueMenu {
 extern float DEG_1_DialogueMenu;
 extern float fSmallAngleS_DialogueMenu;
 
@@ -1445,7 +1438,6 @@ void init_Movement_Constants_fSmallAngleS_DialogueMenu()
 {
     fSmallAngleS_DialogueMenu = DEG_1_DialogueMenu;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_DialogueMenu
 
 // @f4 0x142ac80e0
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DialogueMenu {
@@ -1493,7 +1485,6 @@ void init_bhkConvert_vBS2HkScaleSC_DialogueMenu()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_DialogueMenu
 
 // @f4 0x142ac8830
-namespace ns_init_bhkConvert_vHk2BSScaleSC_DialogueMenu {
 extern float fHk2BSScaleSC_DialogueMenu;
 extern float vHk2BSScaleSC_DialogueMenu;
 extern float vHk2BSScaleSC_m128_f32_1_DialogueMenu;
@@ -1505,7 +1496,6 @@ void init_bhkConvert_vHk2BSScaleSC_DialogueMenu()
 	vHk2BSScaleSC_m128_f32_1_DialogueMenu = fHk2BSScaleSC_DialogueMenu;
 	vHk2BSScaleSC_m128_f32_2_DialogueMenu = fHk2BSScaleSC_DialogueMenu;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_DialogueMenu
 
 // @f4 0x142bf1140
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueMenu {
@@ -1546,14 +1536,12 @@ void atexit_UserEvents_QMultiActivateB_MultiActivateBStr() { BSFixedString_dtor(
 }   // namespace ns_atexit_UserEvents_QMultiActivateB_MultiActivateBStr
 
 // @f4 0x142bf11f0
-namespace ns_atexit_UserEvents_QMultiActivateX_MultiActivateXStr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char UserEvents_QMultiActivateX_MultiActivateXStr;
 void BSFixedString_dtor(void *object);
 
 void atexit_UserEvents_QMultiActivateX_MultiActivateXStr() { BSFixedString_dtor(&UserEvents_QMultiActivateX_MultiActivateXStr); }
-}   // namespace ns_atexit_UserEvents_QMultiActivateX_MultiActivateXStr
 
 // @f4 0x142bf1200
 namespace ns_atexit_UserEvents_QMultiActivateY_MultiActivateYStr {

@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142af35e0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysFieldAttenuationCtlr {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysFieldAttenuationCtlr;
@@ -19,10 +18,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysFieldAttenuationCtlr()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysFieldAttenuationCtlr = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysFieldAttenuationCtlr
 
 // @f4 0x142af3600
-namespace ns_init_ISQRT_FACTOR_NiPSysFieldAttenuationCtlr {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -40,4 +37,3 @@ void init_ISQRT_FACTOR_NiPSysFieldAttenuationCtlr()
 
     ISQRT_FACTOR_NiPSysFieldAttenuationCtlr = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysFieldAttenuationCtlr

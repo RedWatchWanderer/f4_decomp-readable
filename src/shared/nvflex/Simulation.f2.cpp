@@ -647,7 +647,6 @@ void Simulation::updateInstances(float dt)
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x14026fea0
-namespace ns_NiMatrix3_CloseEnough {
 // Single-precision absolute value.  Going through fabsf would take the double
 // path on this compiler, while the engine clears the sign bit in place.
 // src: reasoned name
@@ -673,7 +672,6 @@ bool WithinTolerance(const float* first, const float* second, float tolerance)
         && Abs(first[10] - second[10]) < tolerance
         && Abs(first[11] - second[11]) < tolerance;
 }
-}   // namespace ns_NiMatrix3_CloseEnough
 
 // @f4 0x14026ffa0
 namespace ns_NiPoint4_CloseEnough {

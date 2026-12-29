@@ -494,7 +494,6 @@ HelpMessageManager::Data::Data(const BGSMessage* apMsg, const BSFixedString& arE
 }   // namespace ns_HelpMessageManager_Data_ctor_BGSMessage
 
 // @f4 0x141277530
-namespace ns_HelpMessageManager_Data_GetConvertedDescriptionFromMessageForm {
 uint32_t BGSMessage_GetConvertedDescription(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -506,7 +505,6 @@ void HelpMessageManager_Data_GetConvertedDescriptionFromMessageForm(char* self)
         *reinterpret_cast<uint32_t*>((self + 0x30)) = result2;
     }
 }
-}   // namespace ns_HelpMessageManager_Data_GetConvertedDescriptionFromMessageForm
 
 // @f4 0x141277600
 namespace ns_HelpMessageManager_Data_SaveGame {
@@ -650,7 +648,6 @@ int HelpMessageManager_lambda_987a7f71_helper_func_cdecl(Closable221* self)
 }   // namespace ns_HelpMessageManager_lambda_987a7f71_helper_func_cdecl
 
 // @f4 0x141277930
-namespace ns_HelpMessageManager_lambda_94bd1de9_operator_call {
 uint32_t BGSMessage_GetConvertedDescription(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -663,7 +660,6 @@ uint32_t HelpMessageManager_lambda_94bd1de9_operator_call(char* self, char* arDa
     }
     return 1;
 }
-}   // namespace ns_HelpMessageManager_lambda_94bd1de9_operator_call
 
 // @f4 0x141277a10
 namespace ns_Find_BGSMessage {
@@ -699,7 +695,6 @@ int Find_BGSMessage(Container* object, SearchValue* target, uint32_t startIndex)
 }   // namespace ns_Find_BGSMessage
 
 // @f4 0x141277a60
-namespace ns_Find_HelpMessageManager_Data {
 uint32_t Find_HelpMessageManager_Data(uint8_t* arr, const uint64_t* key, uint32_t start)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 16);
@@ -712,7 +707,6 @@ uint32_t Find_HelpMessageManager_Data(uint8_t* arr, const uint64_t* key, uint32_
     }
     return idx;
 }
-}   // namespace ns_Find_HelpMessageManager_Data
 
 // @f4 0x141277ab0
 namespace ns_Find_HelpMessageManager_Data_BSTArrayHeapAllocator_BGSMessage {
@@ -953,7 +947,6 @@ bool BGSLoadGameBuffer_LoadFormID_BGSMessage_HelpMessageManager(Reader* reader, 
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSMessage_HelpMessageManager
 
 // @f4 0x141277db0
-namespace ns_HelpMessageManager_Data_ctor {
 void BSFixedString_ctor_2(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -982,7 +975,6 @@ char* HelpMessageManager_Data_ctor(char* self, char* arg1)
     *reinterpret_cast<uint8_t*>((self + 0x39)) = value12;
     return self;
 }
-}   // namespace ns_HelpMessageManager_Data_ctor
 
 // @f4 0x141277e30
 namespace ns_HelpMessageManager_Data_ctor_2 {
@@ -1021,7 +1013,6 @@ BoundsRecord* HelpMessageManager_Data_ctor_2(BoundsRecord* record)
 }   // namespace ns_HelpMessageManager_Data_ctor_2
 
 // @f4 0x141277f40
-namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_Add {
 extern void BSTArray_ConstructItems_HelpMessageManager(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
@@ -1035,7 +1026,6 @@ uint32_t InsertHeapArrayValueOfSize40(uint8_t* fields, const void* value) {
     }
     return index;
 }
-}   // namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_Add
 
 // @f4 0x141277fb0
 namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_AddUninitialized {
@@ -1184,7 +1174,6 @@ void BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>::Remove(unsigned 
 }   // namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_Remove
 
 // @f4 0x142ac8c30
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HelpMessageManager {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1197,4 +1186,3 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HelpMessageManager

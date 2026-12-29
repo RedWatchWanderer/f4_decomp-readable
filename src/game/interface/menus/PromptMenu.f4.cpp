@@ -1214,8 +1214,6 @@ SettingT<INISettingCollection> fPrompt_DurationSecs("fPrompt_DurationSecs:Interf
 }   // namespace ns_atexit_fPrompt_DurationSecs
 
 // @f4 0x142bcfc80
-namespace ns_atexit_fPrompt_HoldDownSecs {
 // src: PC_PDB_2019 0x142a8a1f0: fPrompt_HoldDownSecs. One definition, two functions: its dynamic initializer 0x142a8a1f0 and its atexit
 // destructor 0x142bcfc80.
 SettingT<INISettingCollection> fPrompt_HoldDownSecs("fPrompt_HoldDownSecs:Interface", 0.3f);
-}   // namespace ns_atexit_fPrompt_HoldDownSecs

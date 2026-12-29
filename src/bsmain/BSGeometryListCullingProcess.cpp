@@ -586,7 +586,6 @@ uint32_t BoolArray::AddUninitialized()
 }   // namespace ns_BSTArray_bool_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x142b51570
-namespace ns_init_BSGeometryListCullingProcess_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSGeometryListCullingProcess_ms_RTTI;
@@ -598,4 +597,3 @@ void init_BSGeometryListCullingProcess_ms_RTTI()
 {
     NiRTTI_ctor(&BSGeometryListCullingProcess_ms_RTTI, "BSGeometryListCullingProcess", &BSCullingProcess_ms_RTTI);
 }
-}   // namespace ns_init_BSGeometryListCullingProcess_ms_RTTI

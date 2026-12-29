@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142af1ed0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSFrustumFOVController {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSFrustumFOVController;
@@ -19,10 +18,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSFrustumFOVController()
 
     ISQRT_ADDITIVE_CONSTANT_BSFrustumFOVController = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSFrustumFOVController
 
 // @f4 0x142af1ef0
-namespace ns_init_ISQRT_FACTOR_BSFrustumFOVController {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -40,4 +37,3 @@ void init_ISQRT_FACTOR_BSFrustumFOVController()
 
     ISQRT_FACTOR_BSFrustumFOVController = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_BSFrustumFOVController

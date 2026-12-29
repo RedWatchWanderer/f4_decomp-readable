@@ -1049,8 +1049,6 @@ SettingT<INISettingCollection> bShowHUDMessages("bShowHUDMessages:Interface", tr
 }   // namespace ns_init_bShowHUDMessages
 
 // @f4 0x142bc96a0
-namespace ns_atexit_bShowHUDMessages {
 // src: PC_PDB_2019 0x142a7acb0: bShowHUDMessages. One definition, two functions: its dynamic initializer 0x142a7acb0 and its atexit
 // destructor 0x142bc96a0.
 SettingT<INISettingCollection> bShowHUDMessages("bShowHUDMessages:Interface", true);
-}   // namespace ns_atexit_bShowHUDMessages

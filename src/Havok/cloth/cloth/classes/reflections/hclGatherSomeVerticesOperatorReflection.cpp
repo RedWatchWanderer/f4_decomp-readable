@@ -7,12 +7,10 @@
 #include "havok_base.h"
 
 // @f4 0x141dfba60
-namespace ns_cleanupLoadedObjecthclGatherSomeVerticesOperatorVertexPair {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclGatherSomeVerticesOperatorVertexPair()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclGatherSomeVerticesOperatorVertexPair
 
 // @f4 0x141dfbab0
 namespace ns_cleanupLoadedObjecthclGatherSomeVerticesOperator {
@@ -275,7 +273,6 @@ void hkArray_clearAndDeallocate_hclGatherSomeVerticesOperator(PhysicsArrayStorag
 }   // namespace ns_hkArray_clearAndDeallocate_hclGatherSomeVerticesOperator
 
 // @f4 0x142b0c700
-namespace ns_init_hclGatherSomeVerticesOperatorClass {
 extern unsigned char hclGatherSomeVerticesOperatorClass_Members[];
 extern unsigned char hclOperatorClass[];
 extern unsigned char hclGatherSomeVerticesOperatorClass[];
@@ -286,10 +283,8 @@ void init_hclGatherSomeVerticesOperatorClass()
 {
     hkClass_ctor(hclGatherSomeVerticesOperatorClass, "hclGatherSomeVerticesOperator", hclOperatorClass, 64, 0, 0, 0, 0, hclGatherSomeVerticesOperatorClass_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclGatherSomeVerticesOperatorClass
 
 // @f4 0x142b0c770
-namespace ns_init_hclGatherSomeVerticesOperatorTypeInfo {
 extern const char* hclGatherSomeVerticesOperatorTypeInfo;
 extern const char* hclGatherSomeVerticesOperatorTypeInfo_m_scopedName;
 extern void* hclGatherSomeVerticesOperatorTypeInfo_m_finishLoadedObjectFunction;
@@ -310,10 +305,8 @@ void init_hclGatherSomeVerticesOperatorTypeInfo()
 	hclGatherSomeVerticesOperatorTypeInfo_m_vtable = pType;
 	hclGatherSomeVerticesOperatorTypeInfo_m_size = 0x40;
 }
-}   // namespace ns_init_hclGatherSomeVerticesOperatorTypeInfo
 
 // @f4 0x142b0c7d0
-namespace ns_init_hclGatherSomeVerticesOperatorVertexPairClass {
 struct hkClass;
 struct hkClassInterface;
 struct hkClassEnum;
@@ -335,4 +328,3 @@ void init_hclGatherSomeVerticesOperatorVertexPairClass()
     hkClass_ctor(&hclGatherSomeVerticesOperatorVertexPairClass, "hclGatherSomeVerticesOperatorVertexPair", 0, 4,
                   0, 0, 0, 0, hclGatherSomeVerticesOperator_VertexPairClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclGatherSomeVerticesOperatorVertexPairClass

@@ -278,14 +278,12 @@ void BSShaderMaterial_DestroyDefault()
 }   // namespace ns_BSShaderMaterial_DestroyDefault
 
 // @f4 0x14283aeb0
-namespace ns_BSShaderMaterial_DoIsCopy {
 class BSShaderMaterial;
 
 bool BSShaderMaterial_DoIsCopy(const BSShaderMaterial*)
 {
     return true;
 }
-}   // namespace ns_BSShaderMaterial_DoIsCopy
 
 // @f4 0x14283aec0
 namespace ns_BSCRC32_CRC_BSShaderMaterial_ComputeCRC32_2_Databuffer {
@@ -385,7 +383,6 @@ void BSShaderMaterial::ReceiveValuesFromRootMaterial(BSShaderProperty* property)
 }   // namespace ns_BSShaderMaterial_ReceiveValuesFromRootMaterial
 
 // @f4 0x142b4be20
-namespace ns_init_BSShaderMaterialExtraData_TagS {
 class BSFixedString;
 
 extern BSFixedString BSShaderMaterialExtraData_TagS;
@@ -399,7 +396,6 @@ void InitializeSMEDFixedString()
     BSFixedString_ctor_char(&BSShaderMaterialExtraData_TagS, "SMED");
     atexit_atonexit(atexit_BSShaderMaterialExtraData_TagS);
 }
-}   // namespace ns_init_BSShaderMaterialExtraData_TagS
 
 // @f4 0x142b4be50
 namespace ns_init_BSShaderMaterialExtraData_ms_RTTI {

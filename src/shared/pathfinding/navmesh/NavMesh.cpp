@@ -2119,7 +2119,6 @@ bool NavMesh_lambda_92b51da4_operator_call(void* context, ManagedObject* const& 
 }   // namespace ns_NavMesh_lambda_92b51da4_operator_call
 
 // @f4 0x140742560
-namespace ns_NavMesh_lambda_92b51da4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2136,7 +2135,6 @@ bool NavMesh_lambda_92b51da4_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_NavMesh_lambda_92b51da4_helper_func_cdecl
 
 // @f4 0x1407425e0
 namespace ns_NavMesh_lambda_c8bfad9a_operator_call {
@@ -4653,7 +4651,6 @@ OwnedRef** NiPointer_BSNavmeshObstacleData_operator_assign(OwnedRef** destinatio
 }   // namespace ns_NiPointer_BSNavmeshObstacleData_operator_assign
 
 // @f4 0x1407456b0
-namespace ns_NiPointer_BSNavmeshObstacleUndoData_operator_assign {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSNavmeshObstacleUndoData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -4669,7 +4666,6 @@ OwnedRef** NiPointer_BSNavmeshObstacleUndoData_operator_assign(OwnedRef** destin
     }
     return destination;
 }
-}   // namespace ns_NiPointer_BSNavmeshObstacleUndoData_operator_assign
 
 // @f4 0x1407456f0
 namespace ns_BSNavmeshClosedDoorInfo_operator_assign {
@@ -5718,7 +5714,6 @@ void* BSTScatterTableHeapAllocator_Allocate_ushort_BSNavmeshObstacleData(ArrayAl
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_ushort_BSNavmeshObstacleData
 
 // @f4 0x140746980
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BSTArray_ushort {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -5736,7 +5731,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BSTArray_ushort(ArrayAllocator*, uin
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSTArray_ushort
 
 // @f4 0x1407469d0
 namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Begin {
@@ -6308,7 +6302,6 @@ void BSTScatterTableKernel_ConstructEntry_BSNavmeshObstacleData(Target* object, 
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSNavmeshObstacleData
 
 // @f4 0x140747010
-namespace ns_BSTScatterTableKernel_ConstructEntry_BSTArray_ushort {
 void BSTScatterTableKernel_ConstructEntry_BSTArray_ushort(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     if (apArg1 != nullptr)
@@ -6321,7 +6314,6 @@ void BSTScatterTableKernel_ConstructEntry_BSTArray_ushort(void* apArg1, void* ap
         *(void**)((uint8_t*)apArg1 + 0x10) = apArg2;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSTArray_ushort
 
 // @f4 0x140747030
 namespace ns_ConcreteFormFactory_NavMesh_76_Create {
@@ -6928,14 +6920,12 @@ int32_t BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_QAllocSize(UnkHold
 }   // namespace ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_QAllocSize
 
 // @f4 0x140747a30
-namespace ns_BSTArray_QAllocSize_BSNavmeshObstacleUndoData {
 // Reads the word at offset 8 of the object.
 // src: reasoned name from the field offset it reads
 int BSTArray_QAllocSize_BSNavmeshObstacleUndoData(int* object)
 {
     return object[2];
 }
-}   // namespace ns_BSTArray_QAllocSize_BSNavmeshObstacleUndoData
 
 // @f4 0x140747a40
 namespace ns_BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_QAllocSize {
@@ -7156,7 +7146,6 @@ uint64_t* BSTScatterTableEntry_QValue_BSTArray_ushort(Word08Target* object)
 }   // namespace ns_BSTScatterTableEntry_QValue_BSTArray_ushort
 
 // @f4 0x140747b50
-namespace ns_BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr {
 // src: reasoned name
 
 extern unsigned char BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS[];
@@ -7165,7 +7154,6 @@ void* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr()
 {
     return BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 }
-}   // namespace ns_BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr
 
 // @f4 0x140747b60
 namespace ns_BSTScatterTableBase_Rehash_ushort_BSTScatterTableHeapAllocator {
@@ -8675,7 +8663,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMes
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMesh
 
 // @f4 0x142a646b0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NavMesh {
 // At-exit destructor of a global.
 void BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock();
 // atexit
@@ -8686,7 +8673,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_N
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NavMesh
 
 // @f4 0x142a646c0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMesh {
@@ -8772,7 +8758,6 @@ void init_bhkConvert_fBS2HkScaleSC_NavMesh()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_NavMesh
 
 // @f4 0x142a647a0
-namespace ns_init_sNavMeshFactory {
 extern unsigned char sNavMeshFactory[];
 void IFormFactory_RegisterFormFactory(unsigned char, void*);
 void atexit_atonexit(void (*)());
@@ -8783,7 +8768,6 @@ void init_sNavMeshFactory()
     IFormFactory_RegisterFormFactory(0x4c, sNavMeshFactory);
     atexit_atonexit(atexit_sNavMeshFactory);
 }
-}   // namespace ns_init_sNavMeshFactory
 
 // @f4 0x142a647d0
 namespace ns_init_uNavmeshTriangleCountInteriorWarnThreshold {
@@ -8902,13 +8886,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMe
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMesh
 
 // @f4 0x142bbd850
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMesh {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMesh()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMesh
 
 // @f4 0x142bbd860
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMesh {

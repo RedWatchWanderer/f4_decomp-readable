@@ -41,7 +41,6 @@ extern "C" void* BSDebrisNode_CreateClone(void* self, void* arg)
 }   // namespace ns_BSDebrisNode_CreateClone
 
 // @f4 0x141cc0610
-namespace ns_BSDebrisNode_LoadBinary {
 void BSRangeNode_LoadBinary();
 
 void BSDebrisNode_LoadBinary(void)
@@ -49,10 +48,8 @@ void BSDebrisNode_LoadBinary(void)
     BSRangeNode_LoadBinary();
     return;
 }
-}   // namespace ns_BSDebrisNode_LoadBinary
 
 // @f4 0x141cc0620
-namespace ns_BSDebrisNode_LinkObject {
 void BSRangeNode_LinkObject();
 
 void BSDebrisNode_LinkObject(void)
@@ -60,10 +57,8 @@ void BSDebrisNode_LinkObject(void)
     BSRangeNode_LinkObject();
     return;
 }
-}   // namespace ns_BSDebrisNode_LinkObject
 
 // @f4 0x141cc0630
-namespace ns_BSDebrisNode_RegisterStreamables {
 unsigned char BSRangeNode_RegisterStreamables();
 
 bool BSDebrisNode_RegisterStreamables()
@@ -71,10 +66,8 @@ bool BSDebrisNode_RegisterStreamables()
     unsigned char result = BSRangeNode_RegisterStreamables();
     return result != 0;
 }
-}   // namespace ns_BSDebrisNode_RegisterStreamables
 
 // @f4 0x141cc0650
-namespace ns_BSDebrisNode_SaveBinary {
 void BSRangeNode_SaveBinary();
 
 void BSDebrisNode_SaveBinary(void)
@@ -82,10 +75,8 @@ void BSDebrisNode_SaveBinary(void)
     BSRangeNode_SaveBinary();
     return;
 }
-}   // namespace ns_BSDebrisNode_SaveBinary
 
 // @f4 0x141cc0660
-namespace ns_BSDebrisNode_IsEqual {
 void BSRangeNode_IsEqual();
 
 void BSDebrisNode_IsEqual(void)
@@ -93,7 +84,6 @@ void BSDebrisNode_IsEqual(void)
     BSRangeNode_IsEqual();
     return;
 }
-}   // namespace ns_BSDebrisNode_IsEqual
 
 // @f4 0x141cc0670
 namespace ns_BSDebrisNode_CreateObject {
@@ -128,7 +118,6 @@ Result1* BSDebrisNode_CreateObject()
 }   // namespace ns_BSDebrisNode_CreateObject
 
 // @f4 0x141cc06e0
-namespace ns_CreateNS_BSDebrisNode_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSDebrisNode_CreateObject();
 
@@ -137,7 +126,6 @@ void CreateNS_BSDebrisNode_Create(void)
     BSDebrisNode_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSDebrisNode_Create
 
 // @f4 0x141cc06f0
 namespace ns_BSDebrisNode_ctor {
@@ -162,7 +150,6 @@ CombatInventoryItem* CombatInventoryItem::BSDebrisNode_ctor()
 }   // namespace ns_BSDebrisNode_ctor
 
 // @f4 0x141cc0730
-namespace ns_BSDebrisNode_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, unsigned char);
@@ -182,7 +169,6 @@ void* BSDebrisNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSDebrisNode_scalar_deleting_dtor
 
 // @f4 0x141cc0790
 namespace ns_BSDebrisNode_GetRTTI {
@@ -202,7 +188,6 @@ const NiRTTI* BSDebrisNode::GetRTTI() const
 }   // namespace ns_BSDebrisNode_GetRTTI
 
 // @f4 0x142af48a0
-namespace ns_init_BSDebrisNode_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSDebrisNode_ms_RTTI;
@@ -214,4 +199,3 @@ void init_BSDebrisNode_ms_RTTI()
 {
     NiRTTI_ctor(&BSDebrisNode_ms_RTTI, "BSDebrisNode", &BSRangeNode_ms_RTTI);
 }
-}   // namespace ns_init_BSDebrisNode_ms_RTTI

@@ -864,7 +864,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSRefCollectionAlias_TESObj
 }   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSRefCollectionAlias_TESObjectREFR_BGSBGSRefCollectionAliasBind
 
 // @f4 0x1413b40c0
-namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSRefCollectionAlias_TESObjectREFR_BGSBGSRefCollectionAliasBind_2 {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -884,7 +883,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSRefCollectionAlias_TESObj
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSRefCollectionAlias_TESObjectREFR_BGSBGSRefCollectionAliasBind_2
 
 // @f4 0x1413b4340
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSRefCollectionAlias_0_BGSBGSRefCollectionAliasBindings_2 {
@@ -1539,7 +1537,6 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSRefCollectionAli
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSRefCollectionAliasBindings
 
 // @f4 0x142ad7c60
-namespace ns_init_ScriptShared_sUserFlagConditional_BGSBGSRefCollectionAliasBindings {
 class BSFixedString;
 extern BSFixedString sUserFlagConditional_BGSBGSRefCollectionAliasBindings;
 
@@ -1552,7 +1549,6 @@ void init_ScriptShared_sUserFlagConditional_BGSBGSRefCollectionAliasBindings()
     BSFixedString_ctor_char(&sUserFlagConditional_BGSBGSRefCollectionAliasBindings, "conditional");
     atexit_atonexit(atexit_ScriptShared_sUserFlagConditional_BGSBGSRefCollectionAliasBindings);
 }
-}   // namespace ns_init_ScriptShared_sUserFlagConditional_BGSBGSRefCollectionAliasBindings
 
 // @f4 0x142bf8ec0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSRefCollectionAliasBindings {

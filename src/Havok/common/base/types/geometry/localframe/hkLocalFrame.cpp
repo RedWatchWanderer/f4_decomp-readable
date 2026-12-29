@@ -378,7 +378,6 @@ void hkSimpleLocalFrame_setGroup(Object* apArg1, void* apArg2)
 }   // namespace ns_hkSimpleLocalFrame_setGroup
 
 // @f4 0x14198bb10
-namespace ns_hkSimpleLocalFrame_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -392,7 +391,6 @@ void hkSimpleLocalFrame_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkSimpleLocalFrame_operator_delete
 
 // @f4 0x14198bb80
 namespace ns_hkSimpleLocalFrame_scalar_deleting_dtor {

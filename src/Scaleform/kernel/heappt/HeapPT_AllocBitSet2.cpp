@@ -575,7 +575,6 @@ void Scaleform_HeapPT_FreeBin_MakeNode(const void* src, SsoString* dest, uint64_
 }   // namespace ns_Scaleform_HeapPT_FreeBin_MakeNode
 
 // @f4 0x14241f290
-namespace ns_Scaleform_Heap_BitSet2_MarkBusy_HeapPT_AllocBitSet2 {
 // Writes one 2-bit symbol into a packed array of 32-bit words, sixteen symbols per word.
 static inline void SetSymbol(uint32_t* words, size_t index, uint32_t symbol)
 {
@@ -634,7 +633,6 @@ void Scaleform_Heap_BitSet2_MarkBusy(uint32_t* words, size_t index, size_t lengt
     }
     }
 }
-}   // namespace ns_Scaleform_Heap_BitSet2_MarkBusy_HeapPT_AllocBitSet2
 
 // @f4 0x14241f790
 namespace ns_Scaleform_HeapPT_AllocBitSet2_ReallocInPlace {

@@ -3,7 +3,6 @@
 #include <intrin.h>
 
 // @f4 0x142699360
-namespace ns_CryptLibrary_Encryptor_Decrypt {
 extern uint8_t aes_desc;
 extern uint8_t str_aes;
 
@@ -30,7 +29,6 @@ int CryptLibrary_Encryptor_Decrypt(void* arg1, uint64_t arg2, void* arg3, uint64
     ctr_done(buffer);
     return 0;
 }
-}   // namespace ns_CryptLibrary_Encryptor_Decrypt
 
 // @f4 0x142699440
 namespace ns_CryptLibrary_Encryptor_Encrypt {

@@ -149,7 +149,6 @@ int st_Math_Floor(BSScript::IVirtualMachine*, unsigned int, void*, float afValue
 }   // namespace ns_GameScript_st_Math_Floor
 
 // @f4 0x1413d50b0
-namespace ns_GameScript_st_Math_pow {
 extern float real_38d1b717;
 
 void BSScript_IVirtualMachine_PostErrorToLogger_char_35(void*, void*, int, int);
@@ -169,7 +168,6 @@ float GameScript_st_Math_pow(void* apArg1, int apArg2, void* apArg3, float apArg
     }
     return result;
 }
-}   // namespace ns_GameScript_st_Math_pow
 
 // @f4 0x1413d5140
 namespace ns_GameScript_st_Math_sin {
@@ -252,17 +250,13 @@ float GameScript_st_Math_tan(void* vm, uint32_t stackId, void* base, float afVal
 }   // namespace ns_GameScript_st_Math_tan
 
 // @f4 0x1413d5dc0
-namespace ns_GameScript_BindMathToScript_st_Math_abs_Math_abs {
 float GameScript_BindMathToScript_st_Math_abs_Math_abs(void*, void*, void*, float value)
 {
     return fabsf(value);
 }
-}   // namespace ns_GameScript_BindMathToScript_st_Math_abs_Math_abs
 
 // @f4 0x1413d5de0
-namespace ns_GameScript_BindMathToScript_st_Math_sqrt_Math_sqrt {
 float GameScript_BindMathToScript_st_Math_sqrt_Math_sqrt(void*, void*, void*, float value)
 {
     return sqrtf(value);
 }
-}   // namespace ns_GameScript_BindMathToScript_st_Math_sqrt_Math_sqrt

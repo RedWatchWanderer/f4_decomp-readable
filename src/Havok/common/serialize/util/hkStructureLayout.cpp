@@ -52,7 +52,6 @@ Object2* hkStructureLayout_ctor_LayoutRules(Object2* apArg1, Object* apArg2)
 }   // namespace ns_hkStructureLayout_ctor_LayoutRules
 
 // @f4 0x1417fa0d0
-namespace ns_hkStructureLayout_computeMemberOffsetsInplace {
 // src: PC_PDB_2019 0x1417fa0d0 (declaration types; members are read and written at byte offsets)
 
 uint8_t* hkMapBase_findKey_uint64(uint8_t*, uint64_t);
@@ -66,7 +65,6 @@ void hkStructureLayout_computeMemberOffsetsInplace(uint8_t* self, uint8_t* klass
         retargetClassInplace(klass, self, classesDone, recurse);
     }
 }
-}   // namespace ns_hkStructureLayout_computeMemberOffsetsInplace
 
 // @f4 0x1417fa330
 namespace ns_getLayoutAlignment {
@@ -503,7 +501,6 @@ hkResult hkArray<hkClass*, hkContainerTempAllocator>::reserve(int size) {
 }   // namespace ns_hkArray_hkClass_hkContainerTempAllocator_reserve
 
 // @f4 0x142ae1e70
-namespace ns_init_hkStructureLayout_HostLayoutRules {
 extern int32_t endianChecker;
 extern bool    hkStructureLayout_HostLayoutRules_m_littleEndian;
 
@@ -512,4 +509,3 @@ void init_hkStructureLayout_HostLayoutRules()
 {
     hkStructureLayout_HostLayoutRules_m_littleEndian = endianChecker == 1;
 }
-}   // namespace ns_init_hkStructureLayout_HostLayoutRules

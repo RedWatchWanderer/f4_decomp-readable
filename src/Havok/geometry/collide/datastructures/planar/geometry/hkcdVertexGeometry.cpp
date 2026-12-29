@@ -38,7 +38,6 @@ uint64_t * hkcdVertexGeometry_VPolygonCollectionBase_ctor(uint64_t *self)
 }   // namespace ns_hkcdVertexGeometry_VPolygonCollectionBase_ctor
 
 // @f4 0x141fdd990
-namespace ns_hkcdVertexGeometry_VPolygonCollectionBase_ctor_2 {
 extern uint8_t hkcdVertexGeometry_VPolygonCollectionBase_vftable[];
 extern void hkcdPlanarGeometryPrimitives_Collection_28_copy(void);
 
@@ -52,7 +51,6 @@ uint64_t * hkcdVertexGeometry_VPolygonCollectionBase_ctor_2(uint64_t *self)
   hkcdPlanarGeometryPrimitives_Collection_28_copy();
   return self;
 }
-}   // namespace ns_hkcdVertexGeometry_VPolygonCollectionBase_ctor_2
 
 // @f4 0x141fde1a0
 namespace ns_hkcdVertexGeometry_createFromPlanarGeometry {
@@ -571,7 +569,6 @@ void hkDeallocateStack_hkcdVertexGeometryImpl_VertexPlanePair(void* ptr, int n) 
 }   // namespace ns_hkDeallocateStack_hkcdVertexGeometryImpl_VertexPlanePair
 
 // @f4 0x141fe51b0
-namespace ns_hkAlgorithm_quickSort_hkcdVertexGeometryImpl {
 extern void hkAlgorithm_quickSortRecursive_hkcdVertexGeometryImpl(uint64_t, uint64_t, uint32_t, uint64_t);
 
 void hkAlgorithm_quickSort_hkcdVertexGeometryImpl(uint64_t pArr,int iSize,uint64_t *cmpLess)
@@ -586,7 +583,6 @@ void hkAlgorithm_quickSort_hkcdVertexGeometryImpl(uint64_t pArr,int iSize,uint64
   }
   return;
 }
-}   // namespace ns_hkAlgorithm_quickSort_hkcdVertexGeometryImpl
 
 // @f4 0x141fe51f0
 namespace ns_hkAlgorithm_quickSortRecursive_Edge {
@@ -1401,7 +1397,6 @@ void hkcdVertexGeometry_operator_new(unsigned long long value)
 }   // namespace ns_hkcdVertexGeometry_operator_new
 
 // @f4 0x141fe6b40
-namespace ns_hkcdVertexGeometry_VPolygonCollection_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1415,7 +1410,6 @@ void hkcdVertexGeometry_VPolygonCollection_operator_delete(GameObject* object, u
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkcdVertexGeometry_VPolygonCollection_operator_delete
 
 // @f4 0x141fe6b90
 namespace ns_hkcdVertexGeometry_VPolygonCollectionBase_operator_delete {
@@ -3847,7 +3841,6 @@ void hkArray<Elem, LocalAlloc>::setSize(int n) {
 }   // namespace ns_hkArray_setSize_hkcdVertexGeometryImpl
 
 // @f4 0x141fe96b0
-namespace ns_hkArray_hkcdVertexGeometry_Edge_hkContainerHeapAllocator_swap {
 void hkArray_hkcdVertexGeometry_Edge_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -3864,7 +3857,6 @@ void hkArray_hkcdVertexGeometry_Edge_hkContainerHeapAllocator_swap(uint64_t *sel
   *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
-}   // namespace ns_hkArray_hkcdVertexGeometry_Edge_hkContainerHeapAllocator_swap
 
 // @f4 0x141fe96e0
 namespace ns_hkArray_hkcdVertexGeometry_Line_hkContainerHeapAllocator_swap {
@@ -3887,7 +3879,6 @@ void hkArray_hkcdVertexGeometry_Line_hkContainerHeapAllocator_swap(uint64_t *sel
 }   // namespace ns_hkArray_hkcdVertexGeometry_Line_hkContainerHeapAllocator_swap
 
 // @f4 0x141fe9710
-namespace ns_hkArray_hkcdVertexGeometry_Vertex_hkContainerHeapAllocator_swap {
 void hkArray_hkcdVertexGeometry_Vertex_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -3904,7 +3895,6 @@ void hkArray_hkcdVertexGeometry_Vertex_hkContainerHeapAllocator_swap(uint64_t *s
   *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
-}   // namespace ns_hkArray_hkcdVertexGeometry_Vertex_hkContainerHeapAllocator_swap
 
 // @f4 0x141fe9740
 namespace ns_hkPadSpu_hkcdVertexGeometryImpl_VertexPlanePair_val {
@@ -3931,14 +3921,12 @@ int hkHandle_value_VPolygonCollectionBase(int* self)
 }   // namespace ns_hkHandle_value_VPolygonCollectionBase
 
 // @f4 0x141fe9760
-namespace ns_hkHandle_value_EdgeIdDiscriminant {
 // hkHandle_value_EdgeIdDiscriminant: reads a 32-bit value at the object's first field and
 // returns it.
 int hkHandle_value_EdgeIdDiscriminant(int* self)
 {
     return *self;
 }
-}   // namespace ns_hkHandle_value_EdgeIdDiscriminant
 
 // @f4 0x141fe9770
 namespace ns_hkHandle_value_LineIdDiscriminant {
@@ -3951,14 +3939,12 @@ int hkHandle_value_LineIdDiscriminant(int* self)
 }   // namespace ns_hkHandle_value_LineIdDiscriminant
 
 // @f4 0x141fe9780
-namespace ns_hkHandle_valueUnchecked_VPolygonCollectionBase {
 // hkHandle_valueUnchecked_VPolygonCollectionBase: reads a 32-bit value at the object's first field and
 // returns it.
 int hkHandle_valueUnchecked_VPolygonCollectionBase(int* self)
 {
     return *self;
 }
-}   // namespace ns_hkHandle_valueUnchecked_VPolygonCollectionBase
 
 // @f4 0x141fe9790
 namespace ns_hkHandle_valueUnchecked_EdgeIdDiscriminant {
@@ -3971,11 +3957,9 @@ int hkHandle_valueUnchecked_EdgeIdDiscriminant(int* self)
 }   // namespace ns_hkHandle_valueUnchecked_EdgeIdDiscriminant
 
 // @f4 0x141fe97a0
-namespace ns_hkHandle_valueUnchecked_LineIdDiscriminant {
 // hkHandle_valueUnchecked_LineIdDiscriminant: reads a 32-bit value at the object's first field and
 // returns it.
 int hkHandle_valueUnchecked_LineIdDiscriminant(int* self)
 {
     return *self;
 }
-}   // namespace ns_hkHandle_valueUnchecked_LineIdDiscriminant

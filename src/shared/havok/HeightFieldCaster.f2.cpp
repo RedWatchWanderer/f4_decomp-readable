@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1400678c0
-namespace ns_WorldToCellCoord {
 extern float real_3f800000;
 
 int WorldToCellCoord(float afVal)
@@ -15,4 +14,3 @@ int WorldToCellCoord(float afVal)
   }
   return (int)value1 >> 0xc;
 }
-}   // namespace ns_WorldToCellCoord

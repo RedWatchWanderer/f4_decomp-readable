@@ -13,11 +13,9 @@ void* hkbDefaultMessageLog_staticClass()
 }   // namespace ns_hkbDefaultMessageLog_staticClass
 
 // @f4 0x141de8c60
-namespace ns_finishLoadedObjecthkbDefaultMessageLog {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbDefaultMessageLog() {
 }
-}   // namespace ns_finishLoadedObjecthkbDefaultMessageLog
 
 // @f4 0x141de8c70
 namespace ns_cleanupLoadedObjecthkbDefaultMessageLog {
@@ -54,7 +52,6 @@ void * hkbDefaultMessageLog::operator new(unsigned __int64, void * arg1)
 }   // namespace ns_hkbDefaultMessageLog_operator_new
 
 // @f4 0x142b00aa0
-namespace ns_init_hkbDefaultMessageLogClass {
 struct hkClass;
 struct hkClassEnum;
 struct hkClassMember;
@@ -98,4 +95,3 @@ void init_hkbDefaultMessageLogClass(void)
         0,
         0);
 }
-}   // namespace ns_init_hkbDefaultMessageLogClass

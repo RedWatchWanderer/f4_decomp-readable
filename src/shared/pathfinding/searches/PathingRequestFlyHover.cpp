@@ -1178,7 +1178,6 @@ PathingRequestFlyHover* BSTDerivedCreator<PathingRequestFlyHover, BSPathingReque
 
 // @f4 0x140794ba0
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_PathingRequestFlyHover_BSPathingRequest_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
@@ -1189,7 +1188,6 @@ void BSTDerivedCreator_PathingRequestFlyHover_BSPathingRequest_Destroy(void*, BS
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_PathingRequestFlyHover_BSPathingRequest_Destroy
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x140794bc0
@@ -1461,7 +1459,6 @@ void init_autoRegisterPathingRequestFlyHover()
 }   // namespace ns_init_autoRegisterPathingRequestFlyHover
 
 // @f4 0x142bbe4d0
-namespace ns_atexit_autoRegisterPathingRequestFlyHover {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_BSPathingRequest_vftable;
@@ -1471,4 +1468,3 @@ void atexit_autoRegisterPathingRequestFlyHover()
 {
     autoRegisterPathingRequestFlyHover = &IBSTCreator_BSPathingRequest_vftable;
 }
-}   // namespace ns_atexit_autoRegisterPathingRequestFlyHover

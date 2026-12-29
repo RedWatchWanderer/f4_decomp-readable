@@ -57,7 +57,6 @@ void* CreateGuardedProperty(void* self, void* arg) {
 }   // namespace ns_NiShadeProperty_CreateClone
 
 // @f4 0x141bcf410
-namespace ns_NiShadeProperty_CopyMembers {
 void NiProperty_CopyMembers();
 
 void NiShadeProperty_CopyMembers(void)
@@ -65,10 +64,8 @@ void NiShadeProperty_CopyMembers(void)
     NiProperty_CopyMembers();
     return;
 }
-}   // namespace ns_NiShadeProperty_CopyMembers
 
 // @f4 0x141bcf420
-namespace ns_NiShadeProperty_LoadBinary {
 void NiProperty_LoadBinary();
 
 void NiShadeProperty_LoadBinary(void)
@@ -76,10 +73,8 @@ void NiShadeProperty_LoadBinary(void)
     NiProperty_LoadBinary();
     return;
 }
-}   // namespace ns_NiShadeProperty_LoadBinary
 
 // @f4 0x141bcf430
-namespace ns_NiShadeProperty_LinkObject {
 void NiProperty_LinkObject();
 
 void NiShadeProperty_LinkObject(void)
@@ -87,10 +82,8 @@ void NiShadeProperty_LinkObject(void)
     NiProperty_LinkObject();
     return;
 }
-}   // namespace ns_NiShadeProperty_LinkObject
 
 // @f4 0x141bcf440
-namespace ns_NiShadeProperty_RegisterStreamables {
 void NiProperty_RegisterStreamables();
 
 void NiShadeProperty_RegisterStreamables(void)
@@ -98,10 +91,8 @@ void NiShadeProperty_RegisterStreamables(void)
     NiProperty_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiShadeProperty_RegisterStreamables
 
 // @f4 0x141bcf450
-namespace ns_NiShadeProperty_SaveBinary {
 void NiProperty_SaveBinary();
 
 void NiShadeProperty_SaveBinary(void)
@@ -109,10 +100,8 @@ void NiShadeProperty_SaveBinary(void)
     NiProperty_SaveBinary();
     return;
 }
-}   // namespace ns_NiShadeProperty_SaveBinary
 
 // @f4 0x141bcf460
-namespace ns_NiShadeProperty_IsEqual {
 void NiProperty_IsEqual();
 
 void NiShadeProperty_IsEqual(void)
@@ -120,7 +109,6 @@ void NiShadeProperty_IsEqual(void)
     NiProperty_IsEqual();
     return;
 }
-}   // namespace ns_NiShadeProperty_IsEqual
 
 // @f4 0x141bcf470
 namespace ns_NiShadeProperty_CreateObject {
@@ -181,14 +169,12 @@ ShadeProperty* NiShadeProperty_CreateObject()
 }   // namespace ns_NiShadeProperty_CreateObject
 
 // @f4 0x141bcf520
-namespace ns_NiShadeProperty_SetupGeometry {
 class NiShadeProperty;
 
 bool NiShadeProperty_SetupGeometry(const NiShadeProperty*)
 {
     return true;
 }
-}   // namespace ns_NiShadeProperty_SetupGeometry
 
 // @f4 0x141bcf530
 namespace ns_NiShadeProperty_SDMInit {
@@ -257,7 +243,6 @@ void NiShadeProperty_SDMShutdown()
 }   // namespace ns_NiShadeProperty_SDMShutdown
 
 // @f4 0x141bcf600
-namespace ns_CreateNS_NiShadeProperty_Create {
 void NiShadeProperty_CreateObject();
 
 void CreateNS_NiShadeProperty_Create(void)
@@ -265,19 +250,15 @@ void CreateNS_NiShadeProperty_Create(void)
     NiShadeProperty_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiShadeProperty_Create
 
 // @f4 0x141bcf610
-namespace ns_NiPointer_NiShadeProperty_ctor {
 Pointer* NiPointer_NiShadeProperty_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_NiPointer_NiShadeProperty_ctor
 
 // @f4 0x141bcf620
-namespace ns_NiShadeProperty_ctor {
 extern const char NiShadeProperty_vftable[];
 void NiObjectNET_ctor(DispatchObject* self);
 
@@ -287,7 +268,6 @@ DispatchObject* NiShadeProperty_ctor(DispatchObject* self)
     self->dispatch = NiShadeProperty_vftable;
     return self;
 }
-}   // namespace ns_NiShadeProperty_ctor
 
 // @f4 0x141bcf680
 namespace ns_NiPointer_NiShadeProperty_operator_assign {
@@ -327,7 +307,6 @@ RefCell42a* NiPointer_NiShadeProperty_operator_assign(RefCell42a* self, RefCount
 }   // namespace ns_NiPointer_NiShadeProperty_operator_assign
 
 // @f4 0x141bcf6c0
-namespace ns_NiShadeProperty_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -350,7 +329,6 @@ void* ScalarDeletingDestructor(NiShadeProperty* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_NiShadeProperty_scalar_deleting_dtor
 
 // @f4 0x141bcf730
 namespace ns_NiShadeProperty_GetRTTI {
@@ -397,17 +375,14 @@ void Object::NiPointer_NiShadeProperty_Release(Inner* a_object)
 }   // namespace ns_NiPointer_NiShadeProperty_Release
 
 // @f4 0x141bcf760
-namespace ns_NiShadeProperty_Type {
 class NiShadeProperty;
 
 unsigned int NiShadeProperty_Type(const NiShadeProperty*)
 {
     return 0x1u;
 }
-}   // namespace ns_NiShadeProperty_Type
 
 // @f4 0x142aefd20
-namespace ns_init_NiShadeProperty_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiShadeProperty_ms_RTTI;
@@ -419,10 +394,8 @@ void init_NiShadeProperty_ms_RTTI()
 {
     NiRTTI_ctor(&NiShadeProperty_ms_RTTI, "NiShadeProperty", &NiProperty_ms_RTTI);
 }
-}   // namespace ns_init_NiShadeProperty_ms_RTTI
 
 // @f4 0x142aefd40
-namespace ns_init_NiShadeProperty_ms_spDefault {
 void atexit_NiShadeProperty_ms_spDefault();
 void atexit_atonexit(void (*cleanup)());
 
@@ -431,7 +404,6 @@ void init_NiShadeProperty_ms_spDefault()
 {
     atexit_atonexit(atexit_NiShadeProperty_ms_spDefault);
 }
-}   // namespace ns_init_NiShadeProperty_ms_spDefault
 
 // @f4 0x142bfe0e0
 namespace ns_atexit_NiShadeProperty_ms_spDefault {

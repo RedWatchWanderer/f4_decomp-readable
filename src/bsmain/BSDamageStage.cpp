@@ -47,7 +47,6 @@ Result1* BSDamageStage_CreateClone(unsigned __int64 auiArg0, unsigned __int64 au
 }   // namespace ns_BSDamageStage_CreateClone
 
 // @f4 0x141cc0840
-namespace ns_BSDamageStage_LoadBinary {
 void BSRangeNode_LoadBinary();
 
 void BSDamageStage_LoadBinary(void)
@@ -55,10 +54,8 @@ void BSDamageStage_LoadBinary(void)
     BSRangeNode_LoadBinary();
     return;
 }
-}   // namespace ns_BSDamageStage_LoadBinary
 
 // @f4 0x141cc0850
-namespace ns_BSDamageStage_LinkObject {
 void BSRangeNode_LinkObject();
 
 void BSDamageStage_LinkObject(void)
@@ -66,10 +63,8 @@ void BSDamageStage_LinkObject(void)
     BSRangeNode_LinkObject();
     return;
 }
-}   // namespace ns_BSDamageStage_LinkObject
 
 // @f4 0x141cc0860
-namespace ns_BSDamageStage_RegisterStreamables {
 unsigned char BSRangeNode_RegisterStreamables();
 
 bool BSDamageStage_RegisterStreamables()
@@ -77,10 +72,8 @@ bool BSDamageStage_RegisterStreamables()
     unsigned char result = BSRangeNode_RegisterStreamables();
     return result != 0;
 }
-}   // namespace ns_BSDamageStage_RegisterStreamables
 
 // @f4 0x141cc0880
-namespace ns_BSDamageStage_SaveBinary {
 void BSRangeNode_SaveBinary();
 
 void BSDamageStage_SaveBinary(void)
@@ -88,10 +81,8 @@ void BSDamageStage_SaveBinary(void)
     BSRangeNode_SaveBinary();
     return;
 }
-}   // namespace ns_BSDamageStage_SaveBinary
 
 // @f4 0x141cc0890
-namespace ns_BSDamageStage_IsEqual {
 void BSRangeNode_IsEqual();
 
 void BSDamageStage_IsEqual(void)
@@ -99,7 +90,6 @@ void BSDamageStage_IsEqual(void)
     BSRangeNode_IsEqual();
     return;
 }
-}   // namespace ns_BSDamageStage_IsEqual
 
 // @f4 0x141cc08a0
 namespace ns_BSDamageStage_CreateObject {
@@ -187,7 +177,6 @@ void BSDamageStage_UpdateRigidDownwardPass(Object* object)
 }   // namespace ns_BSDamageStage_UpdateRigidDownwardPass
 
 // @f4 0x141cc0970
-namespace ns_CreateNS_BSDamageStage_Create {
 void BSDamageStage_CreateObject();
 
 void CreateNS_BSDamageStage_Create(void)
@@ -195,7 +184,6 @@ void CreateNS_BSDamageStage_Create(void)
     BSDamageStage_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSDamageStage_Create
 
 // @f4 0x141cc0980
 namespace ns_BSDamageStage_ctor {
@@ -220,7 +208,6 @@ CombatInventoryItem* CombatInventoryItem::BSDamageStage_ctor()
 }   // namespace ns_BSDamageStage_ctor
 
 // @f4 0x141cc09c0
-namespace ns_BSDamageStage_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, unsigned char);
@@ -240,7 +227,6 @@ void* BSDamageStage_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSDamageStage_scalar_deleting_dtor
 
 // @f4 0x141cc0a20
 namespace ns_BSDamageStage_GetRTTI {
@@ -260,7 +246,6 @@ const NiRTTI* BSDamageStage::GetRTTI() const
 }   // namespace ns_BSDamageStage_GetRTTI
 
 // @f4 0x142af48c0
-namespace ns_init_BSDamageStage_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSDamageStage_ms_RTTI;
@@ -272,4 +257,3 @@ void init_BSDamageStage_ms_RTTI()
 {
     NiRTTI_ctor(&BSDamageStage_ms_RTTI, "BSDamageStage", &BSRangeNode_ms_RTTI);
 }
-}   // namespace ns_init_BSDamageStage_ms_RTTI

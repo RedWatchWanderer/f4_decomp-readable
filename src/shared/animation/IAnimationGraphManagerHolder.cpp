@@ -579,7 +579,6 @@ void IAnimationGraphManagerHolder_SetGraphVariable_NiPoint3(void)
 }   // namespace ns_IAnimationGraphManagerHolder_SetGraphVariable_NiPoint3
 
 // @f4 0x14081d440
-namespace ns_IAnimationGraphManagerHolder_SetGraphVariable_NiQuaternion {
 void IAnimationGraphManagerHolder_SetGraphVariableHelper_NiQuaternion();
 
 void IAnimationGraphManagerHolder_SetGraphVariable_NiQuaternion(void)
@@ -587,7 +586,6 @@ void IAnimationGraphManagerHolder_SetGraphVariable_NiQuaternion(void)
     IAnimationGraphManagerHolder_SetGraphVariableHelper_NiQuaternion();
     return;
 }
-}   // namespace ns_IAnimationGraphManagerHolder_SetGraphVariable_NiQuaternion
 
 // @f4 0x14081d450
 namespace ns_IAnimationGraphManagerHolder_Retarget3D {
@@ -1257,12 +1255,10 @@ bool IAnimationGraphManagerHolder_SetupAnimEventSinks(const ExtraAnimGraphPreloa
 }   // namespace ns_IAnimationGraphManagerHolder_SetupAnimEventSinks
 
 // @f4 0x14081e120
-namespace ns_IAnimationGraphManagerHolder_DoFailedToLoadGraph {
 // Does nothing (an empty override or callback).
 void IAnimationGraphManagerHolder_DoFailedToLoadGraph()
 {
 }
-}   // namespace ns_IAnimationGraphManagerHolder_DoFailedToLoadGraph
 
 // @f4 0x14081e130
 namespace ns_IAnimationGraphManagerHolder_CreateAnimationChannels {
@@ -1355,7 +1351,6 @@ void IAnimationGraphManagerHolder_GetGraphVariableImpl_BSFixedString_int(void)
 }   // namespace ns_IAnimationGraphManagerHolder_GetGraphVariableImpl_BSFixedString_int
 
 // @f4 0x14081e1c0
-namespace ns_IAnimationGraphManagerHolder_GetGraphVariableImpl_BSFixedString_float {
 void IAnimationGraphManagerHolder_GetGraphVariableHelper_float();
 
 void IAnimationGraphManagerHolder_GetGraphVariableImpl_BSFixedString_float(void)
@@ -1363,7 +1358,6 @@ void IAnimationGraphManagerHolder_GetGraphVariableImpl_BSFixedString_float(void)
     IAnimationGraphManagerHolder_GetGraphVariableHelper_float();
     return;
 }
-}   // namespace ns_IAnimationGraphManagerHolder_GetGraphVariableImpl_BSFixedString_float
 
 // @f4 0x14081e1d0
 namespace ns_IAnimationGraphManagerHolder_GetGraphVariableImpl_uint_int {
@@ -1496,7 +1490,6 @@ bool LocalIAnimationGraphManagerHolder::IAnimationGraphManagerHolder_RevertAnima
 }   // namespace ns_IAnimationGraphManagerHolder_RevertAnimationGraphManager_BSTSmartPointer
 
 // @f4 0x14081e2e0
-namespace ns_IAnimationGraphManagerLoadingTask_dtor {
 extern "C" void* IAnimationGraphManagerLoadingTask_vftable_QueuedFile;
 extern "C" void* IAnimationGraphManagerLoadingTask_vftable_BSResource;
 extern "C" void BShkbHkxDB_QueuedHandles_dtor(void* self);
@@ -1517,7 +1510,6 @@ extern "C" void IAnimationGraphManagerLoadingTask_dtor(void* self)
     } while (count >= 0);
     BShkbHkxDB_QueuedHandles_dtor(self);
 }
-}   // namespace ns_IAnimationGraphManagerLoadingTask_dtor
 
 // @f4 0x14081e770
 namespace ns_IAnimationGraphManagerLoadingTask_CancelLoadingTask {
@@ -4080,7 +4072,6 @@ bool ScrapPointerArray::BSTArray_InitialReserve_BSTSmartPointer_BSAnimationGraph
 }   // namespace ns_BSTArray_InitialReserve_BSTSmartPointer_BSAnimationGraphChannel_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator
 
 // @f4 0x140820f60
-namespace ns_BSTObjectArena_RemoveHeadPage_BShkbAnimationGraph_BSTSmartPointerIntrusiveRefCount {
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -4112,7 +4103,6 @@ void BSTObjectArena_RemoveHeadPage_BShkbAnimationGraph_BSTSmartPointerIntrusiveR
 		queue->freeList = reused;
 	}
 }
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_BShkbAnimationGraph_BSTSmartPointerIntrusiveRefCount
 
 // @f4 0x140820fe0
 namespace ns_BSTObjectArena_Reserve_BShkbAnimationGraph {

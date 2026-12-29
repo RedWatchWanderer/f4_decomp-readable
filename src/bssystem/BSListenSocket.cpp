@@ -44,7 +44,6 @@ Object* BSListenSocket_ctor(Object* apThis, unsigned short auiArg1, unsigned int
 }   // namespace ns_BSListenSocket_ctor
 
 // @f4 0x141b67820
-namespace ns_BSListenSocket_ctor_BSFixedString {
 uint64_t BSSocket_ctor();
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 uint64_t BSListenSocket_Initialize(uint64_t);
@@ -63,10 +62,8 @@ uint64_t BSListenSocket_ctor_BSFixedString(uint64_t self, uint64_t arsname, uint
     BSListenSocket_Initialize(self);
     return self;
 }
-}   // namespace ns_BSListenSocket_ctor_BSFixedString
 
 // @f4 0x141b678a0
-namespace ns_BSListenSocket_Renew {
 void BSSocket_Disconnect(void*);
 void BSListenSocket_Initialize(void*);
 void BSSocket_Close(void*);
@@ -77,7 +74,6 @@ void BSListenSocket_Renew(void* object)
     BSSocket_Close(object);
     BSListenSocket_Initialize(object);
 }
-}   // namespace ns_BSListenSocket_Renew
 
 // @f4 0x141b678d0
 namespace ns_BSListenSocket_Accept {

@@ -1941,14 +1941,12 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureHover()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureHover
 
 // @f4 0x142a5cbe0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHover {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHover;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHover(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHover);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHover
 
 // @f4 0x142a5cbf0
 namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureHover {
@@ -2159,7 +2157,6 @@ void init_DEG_15_BGSProcedureHover()
 }   // namespace ns_init_DEG_15_BGSProcedureHover
 
 // @f4 0x142a5cdd0
-namespace ns_init_DEG_1_BGSProcedureHover {
 extern float DEG_TO_RAD_BGSProcedureHover;
 extern float DEG_1_BGSProcedureHover;
 
@@ -2167,7 +2164,6 @@ void init_DEG_1_BGSProcedureHover()
 {
     DEG_1_BGSProcedureHover = DEG_TO_RAD_BGSProcedureHover;
 }
-}   // namespace ns_init_DEG_1_BGSProcedureHover
 
 // @f4 0x142a5cdf0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureHover {
@@ -2372,14 +2368,12 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProc
 }   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureHover
 
 // @f4 0x142bbabd0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes_BGSProcedureHover {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes;
 void BSFixedString_dtor(void *object);
 
 void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes_BGSProcedureHover() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes_BGSProcedureHover
 
 // @f4 0x142bbabe0
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSProcedureHover {

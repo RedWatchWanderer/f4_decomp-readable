@@ -12,7 +12,6 @@
 #include "shared/NiBinaryStream.h"
 
 // @f4 0x141bd8f90
-namespace ns_NiAdditionalGeometryData_LinkObject {
 void NiObject_LinkObject();
 
 void NiAdditionalGeometryData_LinkObject(void)
@@ -20,10 +19,8 @@ void NiAdditionalGeometryData_LinkObject(void)
     NiObject_LinkObject();
     return;
 }
-}   // namespace ns_NiAdditionalGeometryData_LinkObject
 
 // @f4 0x141bd8fa0
-namespace ns_NiAdditionalGeometryData_RegisterStreamables {
 void NiObject_RegisterStreamables();
 
 void NiAdditionalGeometryData_RegisterStreamables(void)
@@ -31,7 +28,6 @@ void NiAdditionalGeometryData_RegisterStreamables(void)
     NiObject_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiAdditionalGeometryData_RegisterStreamables
 
 // @f4 0x141bd8fb0
 namespace ns_NiAdditionalGeometryData_SaveBinary {
@@ -1119,7 +1115,6 @@ void NiBinaryStreamSave_NiAdditionalGeometryData(Stream* stream, void* value, ui
 }   // namespace ns_NiBinaryStreamSave_NiAdditionalGeometryData
 
 // @f4 0x142af02f0
-namespace ns_init_NiAdditionalGeometryData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiAdditionalGeometryData_ms_RTTI;
@@ -1131,4 +1126,3 @@ void init_NiAdditionalGeometryData_ms_RTTI()
 {
     NiRTTI_ctor(&NiAdditionalGeometryData_ms_RTTI, "NiAdditionalGeometryData", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_NiAdditionalGeometryData_ms_RTTI

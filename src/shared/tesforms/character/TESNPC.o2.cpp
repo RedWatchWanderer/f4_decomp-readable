@@ -1117,7 +1117,6 @@ void BSTScatterTableKernel_ConstructEntry_BGSHeadPart(void* apArg1, void* apArg2
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSHeadPart
 
 // @f4 0x1405cefe0
-namespace ns_BSTScatterTableKernel_ConstructEntry_TESNPC_Actor {
 void BSTScatterTableKernel_ConstructEntry_TESNPC_Actor(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     if (apArg1 != nullptr)
@@ -1130,7 +1129,6 @@ void BSTScatterTableKernel_ConstructEntry_TESNPC_Actor(void* apArg1, void* apArg
         *(void**)((uint8_t*)apArg1 + 0x10) = apArg2;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_TESNPC_Actor
 
 // @f4 0x1405cf000
 namespace ns_BSTScatterTableKernel_ConstructEntry_BODY_MORPH_REGION {
@@ -2888,13 +2886,11 @@ void* ConcreteBoundObjectFormFactory_TESNPC_45_13_0_GetPropertyBridge(UnkObject*
 }   // namespace ns_ConcreteBoundObjectFormFactory_TESNPC_45_13_0_GetPropertyBridge
 
 // @f4 0x1405d0200
-namespace ns_BGSMod_Property_Bridge_TESNPC_InstanceData_GetPropertyCount {
 // Returns the fixed count of items this family of objects holds.
 int32_t BGSMod_Property_Bridge_TESNPC_InstanceData_GetPropertyCount()
 {
     return 6;
 }
-}   // namespace ns_BGSMod_Property_Bridge_TESNPC_InstanceData_GetPropertyCount
 
 // @f4 0x1405d0210
 namespace ns_BGSMod_Property_Bridge_TESNPC_InstanceData_GetPropertyDisplayName {
@@ -4359,7 +4355,6 @@ void BSSimpleList_TESNPC_Remove(ListNode* list, void* const* item, NodeDeleter d
 }   // namespace ns_BSSimpleList_TESNPC_Remove
 
 // @f4 0x1405d1be0
-namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_Remove {
 void BSTArray_BGSHeadPart_BSScrapArrayAllocator_Remove(void* self, uint32_t index, uint32_t count)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
@@ -4373,7 +4368,6 @@ void BSTArray_BGSHeadPart_BSScrapArrayAllocator_Remove(void* self, uint32_t inde
         base->size -= count;
     }
 }
-}   // namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_Remove
 
 // @f4 0x1405d1c50
 namespace ns_BSTArray_BGSRelationship_BSTArrayHeapAllocator_Remove {
@@ -5611,7 +5605,6 @@ void BSTScatterTableBase_SetAtImpl_TESNPC_float_BSTScatterTableHeapAllocator(Has
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESNPC_float_BSTScatterTableHeapAllocator
 
 // @f4 0x1405d3300
-namespace ns_BSTScatterTableBase_SetAtImpl_TESNPC_BSTArray_BGSHeadPart_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESNPC_BSTArray_BGSHeadPart_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_TESNPC_BGSHeadPart(HashMap* map);
@@ -5625,7 +5618,6 @@ void BSTScatterTableBase_SetAtImpl_TESNPC_BSTArray_BGSHeadPart_BSTScatterTableHe
     while (!BSTScatterTableKernel_SetAt_TESNPC_BSTArray_BGSHeadPart_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_TESNPC_BGSHeadPart(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESNPC_BSTArray_BGSHeadPart_BSTScatterTableHeapAllocator
 
 // @f4 0x1405d3390
 namespace ns_BSTScatterTableBase_SetAtImpl_TESNPC_2 {
@@ -6309,14 +6301,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVi
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_TESNPC
 
 // @f4 0x1429d5ee0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TESNPC {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TESNPC;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TESNPC(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TESNPC);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TESNPC
 
 // @f4 0x1429d5ef0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TESNPC {
@@ -6534,7 +6524,6 @@ void init_PlayerChildKeyword()
 }   // namespace ns_init_PlayerChildKeyword
 
 // @f4 0x1429d6160
-namespace ns_init_PlayerSpouseFemale {
 extern unsigned char PlayerSpouseFemale[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -6545,7 +6534,6 @@ void init_PlayerSpouseFemale()
     BGSDefaultObject_ctor(PlayerSpouseFemale, "PlayerSpouseFemale_DO", 0x2d, "The player female spouse NPC.");
     atexit_atonexit(atexit_PlayerSpouseFemale);
 }
-}   // namespace ns_init_PlayerSpouseFemale
 
 // @f4 0x1429d61a0
 namespace ns_init_PlayerSpouseMale {
@@ -6766,7 +6754,6 @@ float init_bhkConvert_fBS2HkScaleSC_TESNPC()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESNPC
 
 // @f4 0x1429d66d0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESNPC {
 extern float DEG_15_TESNPC;
 extern float fMaxAngleToConsiderForwardC_TESNPC;
 
@@ -6774,7 +6761,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESNPC()
 {
     fMaxAngleToConsiderForwardC_TESNPC = DEG_15_TESNPC;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESNPC
 
 // @f4 0x1429d66f0
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESNPC {
@@ -7380,13 +7366,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TR
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TESNPC
 
 // @f4 0x142b6e550
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESNPC {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESNPC()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESNPC
 
 // @f4 0x142b6e560
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESNPC {
@@ -7567,14 +7551,12 @@ void atexit_PronounPosSubTag() { BSFixedString_dtor(&PronounPosSubTag); }
 }   // namespace ns_atexit_PronounPosSubTag
 
 // @f4 0x142b6e690
-namespace ns_atexit_PronounRefSubTag {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PronounRefSubTag;
 void BSFixedString_dtor(void *object);
 
 void atexit_PronounRefSubTag() { BSFixedString_dtor(&PronounRefSubTag); }
-}   // namespace ns_atexit_PronounRefSubTag
 
 // @f4 0x142b6e6a0
 namespace ns_atexit_PronounSubTag {

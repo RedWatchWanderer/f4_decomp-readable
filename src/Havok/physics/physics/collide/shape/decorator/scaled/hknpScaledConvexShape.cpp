@@ -21,7 +21,6 @@
 #include "shared/hkDiagonalizedMassProperties.h"
 
 // @f4 0x1416df480
-namespace ns_hknpScaledConvexShapeBase_ctor_hkFinishLoadedObjectFlag {
 // Base constructor of the object.
 void hknpDecoratorShape_ctor_hkFinishLoadedObjectFlag(ConstructedObject* object);
 
@@ -34,7 +33,6 @@ ConstructedObject* hknpScaledConvexShapeBase_ctor_hkFinishLoadedObjectFlag(Const
     object->vtable = &hknpScaledConvexShapeBase_vftable;
     return object;
 }
-}   // namespace ns_hknpScaledConvexShapeBase_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x1416df4b0
 namespace ns_hknpScaledConvexShapeBase_calcSize {
@@ -1135,7 +1133,6 @@ class hknpShapeSignals * hknpScaledConvexShape::getMutationSignals()
 }   // namespace ns_hknpScaledConvexShape_getMutationSignals
 
 // @f4 0x1416e2ba0
-namespace ns_hkcdPointSegmentDistanceSquared_hknpScaledConvexShape {
 // Same point-segment projection as the verified Havok twin.
 hkSimdFloat32 hkcdPointSegmentDistanceSquared_hknpScaledConvexShape(hkVector4fParameter point, hkVector4fParameter lineStart,
     hkVector4fParameter lineEnd, hkVector4f* projectionOut)
@@ -1160,7 +1157,6 @@ hkSimdFloat32 hkcdPointSegmentDistanceSquared_hknpScaledConvexShape(hkVector4fPa
     }
     return distSq;
 }
-}   // namespace ns_hkcdPointSegmentDistanceSquared_hknpScaledConvexShape
 
 // @f4 0x1416e2c90
 #pragma push_macro("hkSse_floatHalf")
@@ -1349,7 +1345,6 @@ hkLocalBuffer<hkcdVertex>::~hkLocalBuffer()
 }   // namespace ns_hkLocalBuffer_hkcdVertex_dtor
 
 // @f4 0x1416e2f50
-namespace ns_hknpScaledConvexShape_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1363,10 +1358,8 @@ void hknpScaledConvexShape_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpScaledConvexShape_operator_delete
 
 // @f4 0x1416e2fa0
-namespace ns_hknpScaledConvexShapeBase_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1380,7 +1373,6 @@ void hknpScaledConvexShapeBase_operator_delete(GameObject* object, uint64_t inde
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpScaledConvexShapeBase_operator_delete
 
 // @f4 0x1416e2ff0
 namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_operator_delete {

@@ -271,7 +271,6 @@ void init_HardcoreAdrenalineEffectKeyword_DO()
 }   // namespace ns_init_HardcoreAdrenalineEffectKeyword_DO
 
 // @f4 0x142a3c8a0
-namespace ns_init_HardcoreAllowFastTravelGlobal_DO {
 extern unsigned char HardcoreAllowFastTravelGlobal_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -282,7 +281,6 @@ void init_HardcoreAllowFastTravelGlobal_DO()
     BGSDefaultObject_ctor(HardcoreAllowFastTravelGlobal_DO, "HardcoreAllowFastTravelGlobal_DO", 0xb, "Global variable that overrides disabled Hardcore fast-travel.");
     atexit_atonexit(atexit_HardcoreAllowFastTravelGlobal_DO);
 }
-}   // namespace ns_init_HardcoreAllowFastTravelGlobal_DO
 
 // @f4 0x142a3c8e0
 namespace ns_init_HardcoreAllowFastTravelList_DO {
@@ -386,7 +384,6 @@ void init_HardcoreModeSettingsFormList()
 }   // namespace ns_init_HardcoreModeSettingsFormList
 
 // @f4 0x142a3caa0
-namespace ns_init_HardcoreSleepEffectKeyword_DO {
 extern unsigned char HardcoreSleepEffectKeyword_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -397,7 +394,6 @@ void init_HardcoreSleepEffectKeyword_DO()
     BGSDefaultObject_ctor(HardcoreSleepEffectKeyword_DO, "HardcoreSleepEffectKeyword_DO", 4, "Keyword that marks a potion that gives sleep effects.");
     atexit_atonexit(atexit_HardcoreSleepEffectKeyword_DO);
 }
-}   // namespace ns_init_HardcoreSleepEffectKeyword_DO
 
 // @f4 0x142a3cae0
 namespace ns_init_HardcoreThirstEffectKeyword_DO {
@@ -498,7 +494,6 @@ void init_IronSightsSoundWeaponAKeyword()
 }   // namespace ns_init_IronSightsSoundWeaponAKeyword
 
 // @f4 0x142a3cca0
-namespace ns_init_IronSightsSoundWeaponAOut {
 extern unsigned char IronSightsSoundWeaponAOut[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -509,7 +504,6 @@ void init_IronSightsSoundWeaponAOut()
     BGSDefaultObject_ctor(IronSightsSoundWeaponAOut, "IronSightsSoundWeaponAOut", 0x84, "Sound played when exiting iron sights with Weapon A");
     atexit_atonexit(atexit_IronSightsSoundWeaponAOut);
 }
-}   // namespace ns_init_IronSightsSoundWeaponAOut
 
 // @f4 0x142a3cce0
 namespace ns_init_IronSightsSoundWeaponBIn {
@@ -610,7 +604,6 @@ void init_IronSightsSoundWeaponDIn()
 }   // namespace ns_init_IronSightsSoundWeaponDIn
 
 // @f4 0x142a3cea0
-namespace ns_init_IronSightsSoundWeaponDKeyword {
 extern unsigned char IronSightsSoundWeaponDKeyword[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -621,7 +614,6 @@ void init_IronSightsSoundWeaponDKeyword()
     BGSDefaultObject_ctor(IronSightsSoundWeaponDKeyword, "IronSightsSoundWeaponDKeyword", 4, "Keyword used to identify weapons that play iron sights sounds");
     atexit_atonexit(atexit_IronSightsSoundWeaponDKeyword);
 }
-}   // namespace ns_init_IronSightsSoundWeaponDKeyword
 
 // @f4 0x142a3cee0
 namespace ns_init_IronSightsSoundWeaponDOut {
@@ -722,7 +714,6 @@ void init_IronSightsSoundWeaponFOut()
 }   // namespace ns_init_IronSightsSoundWeaponFOut
 
 // @f4 0x142a3d0a0
-namespace ns_init_IsCircularTerminal_DO {
 extern unsigned char IsCircularTerminal_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -733,7 +724,6 @@ void init_IsCircularTerminal_DO()
     BGSDefaultObject_ctor(IsCircularTerminal_DO, "IsCircularTerminal_DO", 4, "Keyword used to mark a terminal as having a circular monitor.");
     atexit_atonexit(atexit_IsCircularTerminal_DO);
 }
-}   // namespace ns_init_IsCircularTerminal_DO
 
 // @f4 0x142a3d0e0
 namespace ns_init_Keyword1HMeleeWeap_DO {
@@ -840,7 +830,6 @@ void init_KeywordBottlecapMine_DO()
 }   // namespace ns_init_KeywordBottlecapMine_DO
 
 // @f4 0x142a3d2a0
-namespace ns_init_KeywordBroadsider_DO {
 extern unsigned char KeywordBroadsider_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -851,7 +840,6 @@ void init_KeywordBroadsider_DO()
     BGSDefaultObject_ctor(KeywordBroadsider_DO, "KeywordBroadsider_DO", 4, "This keyword is used to identify the Broadsider and variants.");
     atexit_atonexit(atexit_KeywordBroadsider_DO);
 }
-}   // namespace ns_init_KeywordBroadsider_DO
 
 // @f4 0x142a3d2e0
 namespace ns_init_KeywordCryoGrenade_DO {
@@ -956,7 +944,6 @@ void init_KeywordGammaGun_DO()
 }   // namespace ns_init_KeywordGammaGun_DO
 
 // @f4 0x142a3d4a0
-namespace ns_init_KeywordGatlingLaser_DO {
 extern unsigned char KeywordGatlingLaser_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -967,7 +954,6 @@ void init_KeywordGatlingLaser_DO()
     BGSDefaultObject_ctor(KeywordGatlingLaser_DO, "KeywordGatlingLaser_DO", 4, "This keyword is used to identify the Gatling Laser and variants.");
     atexit_atonexit(atexit_KeywordGatlingLaser_DO);
 }
-}   // namespace ns_init_KeywordGatlingLaser_DO
 
 // @f4 0x142a3d4e0
 namespace ns_init_KeywordGaussRifle_DO {
@@ -1078,7 +1064,6 @@ void init_KeywordMissileLauncher_DO()
 }   // namespace ns_init_KeywordMissileLauncher_DO
 
 // @f4 0x142a3d6a0
-namespace ns_init_KeywordMolotovCocktail_DO {
 extern unsigned char KeywordMolotovCocktail_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -1089,7 +1074,6 @@ void init_KeywordMolotovCocktail_DO()
     BGSDefaultObject_ctor(KeywordMolotovCocktail_DO, "KeywordMolotovCocktail_DO", 4, "This keyword is used to identify any molotov cocktail weapons.");
     atexit_atonexit(atexit_KeywordMolotovCocktail_DO);
 }
-}   // namespace ns_init_KeywordMolotovCocktail_DO
 
 // @f4 0x142a3d6e0
 namespace ns_init_KeywordNukaGrenade_DO {
@@ -1190,7 +1174,6 @@ void init_KeywordPulseGrenade_DO()
 }   // namespace ns_init_KeywordPulseGrenade_DO
 
 // @f4 0x142a3d8a0
-namespace ns_init_KeywordPulseMine_DO {
 extern unsigned char KeywordPulseMine_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -1201,7 +1184,6 @@ void init_KeywordPulseMine_DO()
     BGSDefaultObject_ctor(KeywordPulseMine_DO, "KeywordPulseMine_DO", 4, "This keyword is used to identify any pulse mine weapons.");
     atexit_atonexit(atexit_KeywordPulseMine_DO);
 }
-}   // namespace ns_init_KeywordPulseMine_DO
 
 // @f4 0x142a3d8e0
 namespace ns_init_KeywordRailwayRifle_DO {
@@ -1302,7 +1284,6 @@ void init_KeywordSyringer_DO()
 }   // namespace ns_init_KeywordSyringer_DO
 
 // @f4 0x142a3daa0
-namespace ns_init_MapMarkerAlwaysExclude_DO {
 extern unsigned char MapMarkerAlwaysExclude_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -1313,7 +1294,6 @@ void init_MapMarkerAlwaysExclude_DO()
     BGSDefaultObject_ctor(MapMarkerAlwaysExclude_DO, "MapMarkerAlwaysExclude_DO", 4, "This is a map marker that should never be shown.");
     atexit_atonexit(atexit_MapMarkerAlwaysExclude_DO);
 }
-}   // namespace ns_init_MapMarkerAlwaysExclude_DO
 
 // @f4 0x142a3dae0
 namespace ns_init_MapMarkerRaider_DO {
@@ -1414,7 +1394,6 @@ void init_NoFirstTimeLootKeyword_DO()
 }   // namespace ns_init_NoFirstTimeLootKeyword_DO
 
 // @f4 0x142a3dca0
-namespace ns_init_PerkBulletPenetration {
 extern unsigned char PerkBulletPenetration[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -1425,7 +1404,6 @@ void init_PerkBulletPenetration()
     BGSDefaultObject_ctor(PerkBulletPenetration, "PerkBulletPenetration_DO", 0x5f, "Perk indicating an actor's bullets penetrate geometry.");
     atexit_atonexit(atexit_PerkBulletPenetration);
 }
-}   // namespace ns_init_PerkBulletPenetration
 
 // @f4 0x142a3dce0
 namespace ns_init_PerkImmuneCold {
@@ -1530,7 +1508,6 @@ void init_Pipfall_HolotapeGame_DO()
 }   // namespace ns_init_Pipfall_HolotapeGame_DO
 
 // @f4 0x142a3dea0
-namespace ns_init_PlayAnimOnActivateKeyword {
 extern unsigned char PlayAnimOnActivateKeyword[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -1541,7 +1518,6 @@ void init_PlayAnimOnActivateKeyword()
     BGSDefaultObject_ctor(PlayAnimOnActivateKeyword, "PlayAnimOnActivateKeyword_DO", 4, "When an object with this keyword is used by the player he will exit the pipboy and play an animation.");
     atexit_atonexit(atexit_PlayAnimOnActivateKeyword);
 }
-}   // namespace ns_init_PlayAnimOnActivateKeyword
 
 // @f4 0x142a3dee0
 namespace ns_init_PlayerCannotEquipKeyword {
@@ -1642,7 +1618,6 @@ void init_RobotWorkBench_Codsworth()
 }   // namespace ns_init_RobotWorkBench_Codsworth
 
 // @f4 0x142a3e0a0
-namespace ns_init_RobotWorkBench_CodsworthOriginalModList {
 extern unsigned char RobotWorkBench_CodsworthOriginalModList[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -1653,7 +1628,6 @@ void init_RobotWorkBench_CodsworthOriginalModList()
     BGSDefaultObject_ctor(RobotWorkBench_CodsworthOriginalModList, "RobotWorkBench_CodsworthOriginalModList", 0x5e, "Mods attached to the original Codsworth reference.");
     atexit_atonexit(atexit_RobotWorkBench_CodsworthOriginalModList);
 }
-}   // namespace ns_init_RobotWorkBench_CodsworthOriginalModList
 
 // @f4 0x142a3e0e0
 namespace ns_init_RobotWorkBench_CodsworthReplacementModList {
@@ -1754,7 +1728,6 @@ void init_RobotWorkBench_LegsKeyword()
 }   // namespace ns_init_RobotWorkBench_LegsKeyword
 
 // @f4 0x142a3e2a0
-namespace ns_init_RobotWorkBench_ModExclusionList {
 extern unsigned char RobotWorkBench_ModExclusionList[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -1765,7 +1738,6 @@ void init_RobotWorkBench_ModExclusionList()
     BGSDefaultObject_ctor(RobotWorkBench_ModExclusionList, "RobotWorkBench_ModExclusionList", 0x5e, "A list of mods which when added to a bot cause the removal of the corresponding entry in RobotWorkBench_ModExclusionRemovalList.");
     atexit_atonexit(atexit_RobotWorkBench_ModExclusionList);
 }
-}   // namespace ns_init_RobotWorkBench_ModExclusionList
 
 // @f4 0x142a3e2e0
 namespace ns_init_RobotWorkBench_ModExclusionRemovalList {
@@ -1870,7 +1842,6 @@ void init_RobotWorkBench_SlotSubLists()
 }   // namespace ns_init_RobotWorkBench_SlotSubLists
 
 // @f4 0x142a3e4a0
-namespace ns_init_RobotWorkBench_TopSlotList {
 extern unsigned char RobotWorkBench_TopSlotList[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -1881,7 +1852,6 @@ void init_RobotWorkBench_TopSlotList()
     BGSDefaultObject_ctor(RobotWorkBench_TopSlotList, "RobotWorkBench_TopSlotList", 0x5e, "A list of attach points used to fill the top level slots.");
     atexit_atonexit(atexit_RobotWorkBench_TopSlotList);
 }
-}   // namespace ns_init_RobotWorkBench_TopSlotList
 
 // @f4 0x142a3e4e0
 namespace ns_init_RobotWorkBench_TorsoKeyword {
@@ -1982,7 +1952,6 @@ void init_UnarmedPlayerWeapon_DO()
 }   // namespace ns_init_UnarmedPlayerWeapon_DO
 
 // @f4 0x142a3e6a0
-namespace ns_init_UnscrappableObject_DO {
 extern unsigned char UnscrappableObject_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -1993,7 +1962,6 @@ void init_UnscrappableObject_DO()
     BGSDefaultObject_ctor(UnscrappableObject_DO, "UnscrappableObject_DO", 4, "Unscrappable object");
     atexit_atonexit(atexit_UnscrappableObject_DO);
 }
-}   // namespace ns_init_UnscrappableObject_DO
 
 // @f4 0x142a3e6e0
 namespace ns_init_VATSApplyCriticalImageSpaceModifier {
@@ -2094,7 +2062,6 @@ void init_VATSMysteriousStrangerPerk()
 }   // namespace ns_init_VATSMysteriousStrangerPerk
 
 // @f4 0x142a3e8a0
-namespace ns_init_VATSMysteriousStrangerSoundCategorySnapshot {
 extern char VATSMysteriousStrangerSoundCategorySnapshot;
 extern char str_Sound_category_snapshot_applied_when_Mys;
 extern char atexit_VATSMysteriousStrangerSoundCategorySnapshot;
@@ -2106,7 +2073,6 @@ void init_VATSMysteriousStrangerSoundCategorySnapshot()
     BGSDefaultObject_ctor(&VATSMysteriousStrangerSoundCategorySnapshot, "VATSMysteriousStrangerSoundCategorySnapshot", 0x98, &str_Sound_category_snapshot_applied_when_Mys);
     atexit_atonexit(&atexit_VATSMysteriousStrangerSoundCategorySnapshot);
 }
-}   // namespace ns_init_VATSMysteriousStrangerSoundCategorySnapshot
 
 // @f4 0x142a3e8e0
 namespace ns_init_VATSRestrictedTarget_DO {
@@ -2207,7 +2173,6 @@ void init_WorkshopLocRefType_DO()
 }   // namespace ns_init_WorkshopLocRefType_DO
 
 // @f4 0x142a3eaa0
-namespace ns_init_WorkshopPopulationNoBed_DO {
 extern unsigned char WorkshopPopulationNoBed_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -2218,7 +2183,6 @@ void init_WorkshopPopulationNoBed_DO()
     BGSDefaultObject_ctor(WorkshopPopulationNoBed_DO, "WorkshopPopulationNoBed_DO", 0x62, "The number of NPCs assigned to a workshop that do not require beds.");
     atexit_atonexit(atexit_WorkshopPopulationNoBed_DO);
 }
-}   // namespace ns_init_WorkshopPopulationNoBed_DO
 
 // @f4 0x142a3eae0
 namespace ns_init_WorkshopPopulation_DO {
@@ -2315,14 +2279,12 @@ void atexit_AutoLoadHolotape_DO() { BGSDefaultObject_dtor(&AutoLoadHolotape_DO);
 }   // namespace ns_atexit_AutoLoadHolotape_DO
 
 // @f4 0x142ba9200
-namespace ns_atexit_DLC_HolotapeGame1_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char DLC_HolotapeGame1_DO;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_DLC_HolotapeGame1_DO() { BGSDefaultObject_dtor(&DLC_HolotapeGame1_DO); }
-}   // namespace ns_atexit_DLC_HolotapeGame1_DO
 
 // @f4 0x142ba9210
 namespace ns_atexit_FastTravelSkipEncumberanceTest_DO {
@@ -2395,14 +2357,12 @@ void atexit_HardcoreDiseaseEffectKeyword_DO() { BGSDefaultObject_dtor(&HardcoreD
 }   // namespace ns_atexit_HardcoreDiseaseEffectKeyword_DO
 
 // @f4 0x142ba9280
-namespace ns_atexit_HardcoreHungerEffectKeyword_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char HardcoreHungerEffectKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_HardcoreHungerEffectKeyword_DO() { BGSDefaultObject_dtor(&HardcoreHungerEffectKeyword_DO); }
-}   // namespace ns_atexit_HardcoreHungerEffectKeyword_DO
 
 // @f4 0x142ba9290
 namespace ns_atexit_HardcoreIconColorKeywordOrange_DO {
@@ -2475,14 +2435,12 @@ void atexit_HoloTapeFSound_DO() { BGSDefaultObject_dtor(&HoloTapeFSound_DO); }
 }   // namespace ns_atexit_HoloTapeFSound_DO
 
 // @f4 0x142ba9300
-namespace ns_atexit_ImmortalModeKillSound_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char ImmortalModeKillSound_DO;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_ImmortalModeKillSound_DO() { BGSDefaultObject_dtor(&ImmortalModeKillSound_DO); }
-}   // namespace ns_atexit_ImmortalModeKillSound_DO
 
 // @f4 0x142ba9310
 namespace ns_atexit_IronSightsSoundDefaultIn {
@@ -2555,14 +2513,12 @@ void atexit_IronSightsSoundWeaponBKeyword() { BGSDefaultObject_dtor(&IronSightsS
 }   // namespace ns_atexit_IronSightsSoundWeaponBKeyword
 
 // @f4 0x142ba9380
-namespace ns_atexit_IronSightsSoundWeaponBOut {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char IronSightsSoundWeaponBOut;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_IronSightsSoundWeaponBOut() { BGSDefaultObject_dtor(&IronSightsSoundWeaponBOut); }
-}   // namespace ns_atexit_IronSightsSoundWeaponBOut
 
 // @f4 0x142ba9390
 namespace ns_atexit_IronSightsSoundWeaponCIn {
@@ -2635,14 +2591,12 @@ void atexit_IronSightsSoundWeaponEIn() { BGSDefaultObject_dtor(&IronSightsSoundW
 }   // namespace ns_atexit_IronSightsSoundWeaponEIn
 
 // @f4 0x142ba9400
-namespace ns_atexit_IronSightsSoundWeaponEKeyword {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char IronSightsSoundWeaponEKeyword;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_IronSightsSoundWeaponEKeyword() { BGSDefaultObject_dtor(&IronSightsSoundWeaponEKeyword); }
-}   // namespace ns_atexit_IronSightsSoundWeaponEKeyword
 
 // @f4 0x142ba9410
 namespace ns_atexit_IronSightsSoundWeaponEOut {
@@ -2715,14 +2669,12 @@ void atexit_Keyword2HMeleeWeap_DO() { BGSDefaultObject_dtor(&Keyword2HMeleeWeap_
 }   // namespace ns_atexit_Keyword2HMeleeWeap_DO
 
 // @f4 0x142ba9480
-namespace ns_atexit_KeywordAlienBlaster_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char KeywordAlienBlaster_DO;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_KeywordAlienBlaster_DO() { BGSDefaultObject_dtor(&KeywordAlienBlaster_DO); }
-}   // namespace ns_atexit_KeywordAlienBlaster_DO
 
 // @f4 0x142ba9490
 namespace ns_atexit_KeywordAssaultRifle_DO {
@@ -2795,14 +2747,12 @@ void atexit_KeywordCryoMine_DO() { BGSDefaultObject_dtor(&KeywordCryoMine_DO); }
 }   // namespace ns_atexit_KeywordCryoMine_DO
 
 // @f4 0x142ba9500
-namespace ns_atexit_KeywordCryolator_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char KeywordCryolator_DO;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_KeywordCryolator_DO() { BGSDefaultObject_dtor(&KeywordCryolator_DO); }
-}   // namespace ns_atexit_KeywordCryolator_DO
 
 // @f4 0x142ba9510
 namespace ns_atexit_KeywordFatman_DO {
@@ -2875,14 +2825,12 @@ void atexit_KeywordH2HWeap_DO() { BGSDefaultObject_dtor(&KeywordH2HWeap_DO); }
 }   // namespace ns_atexit_KeywordH2HWeap_DO
 
 // @f4 0x142ba9580
-namespace ns_atexit_KeywordJunkJet_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char KeywordJunkJet_DO;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_KeywordJunkJet_DO() { BGSDefaultObject_dtor(&KeywordJunkJet_DO); }
-}   // namespace ns_atexit_KeywordJunkJet_DO
 
 // @f4 0x142ba9590
 namespace ns_atexit_KeywordLaserMusket_DO {
@@ -2955,14 +2903,12 @@ void atexit_KeywordNukaMine_DO() { BGSDefaultObject_dtor(&KeywordNukaMine_DO); }
 }   // namespace ns_atexit_KeywordNukaMine_DO
 
 // @f4 0x142ba9600
-namespace ns_atexit_KeywordPlasmaGrenade_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char KeywordPlasmaGrenade_DO;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_KeywordPlasmaGrenade_DO() { BGSDefaultObject_dtor(&KeywordPlasmaGrenade_DO); }
-}   // namespace ns_atexit_KeywordPlasmaGrenade_DO
 
 // @f4 0x142ba9610
 namespace ns_atexit_KeywordPlasmaMine_DO {
@@ -3035,14 +2981,12 @@ void atexit_KeywordRepairKitObject() { BGSDefaultObject_dtor(&KeywordRepairKitOb
 }   // namespace ns_atexit_KeywordRepairKitObject
 
 // @f4 0x142ba9680
-namespace ns_atexit_KeywordRipper_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char KeywordRipper_DO;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_KeywordRipper_DO() { BGSDefaultObject_dtor(&KeywordRipper_DO); }
-}   // namespace ns_atexit_KeywordRipper_DO
 
 // @f4 0x142ba9690
 namespace ns_atexit_KeywordShishkebab_DO {
@@ -3115,14 +3059,12 @@ void atexit_MapMarkerRefType_DO() { BGSDefaultObject_dtor(&MapMarkerRefType_DO);
 }   // namespace ns_atexit_MapMarkerRefType_DO
 
 // @f4 0x142ba9700
-namespace ns_atexit_MapMarkerVassal_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char MapMarkerVassal_DO;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_MapMarkerVassal_DO() { BGSDefaultObject_dtor(&MapMarkerVassal_DO); }
-}   // namespace ns_atexit_MapMarkerVassal_DO
 
 // @f4 0x142ba9710
 namespace ns_atexit_ModMenuSlotKeywordList {
@@ -3195,14 +3137,12 @@ void atexit_PerkImmuneFire() { BGSDefaultObject_dtor(&PerkImmuneFire); }
 }   // namespace ns_atexit_PerkImmuneFire
 
 // @f4 0x142ba9780
-namespace ns_atexit_PerkImmunePoison {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PerkImmunePoison;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_PerkImmunePoison() { BGSDefaultObject_dtor(&PerkImmunePoison); }
-}   // namespace ns_atexit_PerkImmunePoison
 
 // @f4 0x142ba9790
 namespace ns_atexit_PerkImmuneRadiation {
@@ -3275,14 +3215,12 @@ void atexit_RadAwayObject() { BGSDefaultObject_dtor(&RadAwayObject); }
 }   // namespace ns_atexit_RadAwayObject
 
 // @f4 0x142ba9800
-namespace ns_atexit_RadXObject {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char RadXObject;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_RadXObject() { BGSDefaultObject_dtor(&RadXObject); }
-}   // namespace ns_atexit_RadXObject
 
 // @f4 0x142ba9810
 namespace ns_atexit_RedMenace_HolotapeGame_DO {
@@ -3355,14 +3293,12 @@ void atexit_RobotWorkBench_Curie() { BGSDefaultObject_dtor(&RobotWorkBench_Curie
 }   // namespace ns_atexit_RobotWorkBench_Curie
 
 // @f4 0x142ba9880
-namespace ns_atexit_RobotWorkBench_CurieOriginalModList {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char RobotWorkBench_CurieOriginalModList;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_RobotWorkBench_CurieOriginalModList() { BGSDefaultObject_dtor(&RobotWorkBench_CurieOriginalModList); }
-}   // namespace ns_atexit_RobotWorkBench_CurieOriginalModList
 
 // @f4 0x142ba9890
 namespace ns_atexit_RobotWorkBench_CurieReplacementModList {
@@ -3435,14 +3371,12 @@ void atexit_RobotWorkBench_ModIndexAssignmentList() { BGSDefaultObject_dtor(&Rob
 }   // namespace ns_atexit_RobotWorkBench_ModIndexAssignmentList
 
 // @f4 0x142ba9900
-namespace ns_atexit_RobotWorkBench_ModIndexPrefixLists {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char RobotWorkBench_ModIndexPrefixLists;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_RobotWorkBench_ModIndexPrefixLists() { BGSDefaultObject_dtor(&RobotWorkBench_ModIndexPrefixLists); }
-}   // namespace ns_atexit_RobotWorkBench_ModIndexPrefixLists
 
 // @f4 0x142ba9910
 namespace ns_atexit_RobotWorkBench_ModIndexPrefix_ModSlotOnly {
@@ -3515,14 +3449,12 @@ void atexit_ShowWornItemsKeyword_DO() { BGSDefaultObject_dtor(&ShowWornItemsKeyw
 }   // namespace ns_atexit_ShowWornItemsKeyword_DO
 
 // @f4 0x142ba9980
-namespace ns_atexit_StealthBoyObject {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char StealthBoyObject;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_StealthBoyObject() { BGSDefaultObject_dtor(&StealthBoyObject); }
-}   // namespace ns_atexit_StealthBoyObject
 
 // @f4 0x142ba9990
 namespace ns_atexit_StimpakObject {
@@ -3595,14 +3527,12 @@ void atexit_VATSCriticalButtonImageSpaceModifier() { BGSDefaultObject_dtor(&VATS
 }   // namespace ns_atexit_VATSCriticalButtonImageSpaceModifier
 
 // @f4 0x142ba9a00
-namespace ns_atexit_VATSGlassOccludeMaterial {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char VATSGlassOccludeMaterial;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_VATSGlassOccludeMaterial() { BGSDefaultObject_dtor(&VATSGlassOccludeMaterial); }
-}   // namespace ns_atexit_VATSGlassOccludeMaterial
 
 // @f4 0x142ba9a10
 namespace ns_atexit_VATSLongBurstKeyword {
@@ -3675,14 +3605,12 @@ void atexit_VATSWeakSpotPerk() { BGSDefaultObject_dtor(&VATSWeakSpotPerk); }
 }   // namespace ns_atexit_VATSWeakSpotPerk
 
 // @f4 0x142ba9a80
-namespace ns_atexit_VaultSuit_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char VaultSuit_DO;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_VaultSuit_DO() { BGSDefaultObject_dtor(&VaultSuit_DO); }
-}   // namespace ns_atexit_VaultSuit_DO
 
 // @f4 0x142ba9a90
 namespace ns_atexit_WorkbenchScrappableKeyword {
@@ -3755,14 +3683,12 @@ void atexit_WorkshopRatingHappinessTarget_DO() { BGSDefaultObject_dtor(&Workshop
 }   // namespace ns_atexit_WorkshopRatingHappinessTarget_DO
 
 // @f4 0x142ba9b00
-namespace ns_atexit_WorkshopRatingMissingFood_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char WorkshopRatingMissingFood_DO;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_WorkshopRatingMissingFood_DO() { BGSDefaultObject_dtor(&WorkshopRatingMissingFood_DO); }
-}   // namespace ns_atexit_WorkshopRatingMissingFood_DO
 
 // @f4 0x142ba9b10
 namespace ns_atexit_WorkshopRatingMissingWater_DO {

@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14072b050
-namespace ns_TESCondition_CheckValue {
 bool TESCondition_CheckValue(int comparison, float first, float second)
 {
     bool result = true;
@@ -19,4 +18,3 @@ bool TESCondition_CheckValue(int comparison, float first, float second)
 
     return result;
 }
-}   // namespace ns_TESCondition_CheckValue

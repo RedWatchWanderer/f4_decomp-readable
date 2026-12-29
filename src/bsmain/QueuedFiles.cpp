@@ -226,7 +226,6 @@ void QueuedFile_Run()
 }   // namespace ns_QueuedFile_Run
 
 // @f4 0x141ca7ef0
-namespace ns_QueuedFile_Finish {
 void QueuedFile_CheckFinished();
 
 void QueuedFile_Finish(void)
@@ -234,7 +233,6 @@ void QueuedFile_Finish(void)
     QueuedFile_CheckFinished();
     return;
 }
-}   // namespace ns_QueuedFile_Finish
 
 // @f4 0x141ca7f00
 namespace ns_QueuedFile_Requeue {
@@ -542,13 +540,11 @@ void QueuedFile_DoOnQueueMe(AddCellGrassTask*)
 }   // namespace ns_QueuedFile_DoOnQueueMe
 
 // @f4 0x141ca81b0
-namespace ns_QueuedFile_DoOnChildrenFinished {
 class AddCellGrassTask;
 
 void QueuedFile_DoOnChildrenFinished(AddCellGrassTask*)
 {
 }
-}   // namespace ns_QueuedFile_DoOnChildrenFinished
 
 // @f4 0x141ca81c0
 namespace ns_QueuedFile_DoOnTaskFinished {
@@ -560,7 +556,6 @@ void QueuedFile_DoOnTaskFinished(AddCellGrassTask*)
 }   // namespace ns_QueuedFile_DoOnTaskFinished
 
 // @f4 0x141ca81d0
-namespace ns_QueuedNamedFile_dtor {
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t QueuedFile_dtor(uint64_t);
 
@@ -572,7 +567,6 @@ uint64_t QueuedNamedFile_dtor(uint64_t self)
     BSFixedString_dtor((self + 0x60));
     return QueuedFile_dtor(self);
 }
-}   // namespace ns_QueuedNamedFile_dtor
 
 // @f4 0x141ca8220
 namespace ns_QueuedNamedFile_GetDescription {
@@ -786,7 +780,6 @@ void* QueuedChildren_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_QueuedChildren_scalar_deleting_dtor
 
 // @f4 0x141ca8470
-namespace ns_QueuedFile_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -806,7 +799,6 @@ void* QueuedFile_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_QueuedFile_scalar_deleting_dtor
 
 // @f4 0x141ca84d0
 namespace ns_QueuedNamedFile_scalar_deleting_dtor {

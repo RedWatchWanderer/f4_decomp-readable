@@ -14,17 +14,14 @@
 #include "shared/NiQuaternion.h"
 
 // @f4 0x141bd2b30
-namespace ns_NiParticlesData_LinkObject {
 extern void NiStream_GetObjectFromLinkID(void* value);
 
 void NiParticlesData_LinkObject(void*, void* value)
 {
     NiStream_GetObjectFromLinkID(value);
 }
-}   // namespace ns_NiParticlesData_LinkObject
 
 // @f4 0x141bd2b40
-namespace ns_NiParticlesData_RegisterStreamables {
 void NiObject_RegisterStreamables();
 
 void NiParticlesData_RegisterStreamables(void)
@@ -32,7 +29,6 @@ void NiParticlesData_RegisterStreamables(void)
     NiObject_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiParticlesData_RegisterStreamables
 
 // @f4 0x141bd2b50
 namespace ns_NiParticlesData_SaveBinary {
@@ -148,14 +144,12 @@ void NiParticlesData::SaveBinary(NiStream& stream)
 }   // namespace ns_NiParticlesData_SaveBinary
 
 // @f4 0x141bd2ea0
-namespace ns_NiParticlesData_IsEqual {
 class NiParticlesData;
 
 bool NiParticlesData_IsEqual(const NiParticlesData*)
 {
     return false;
 }
-}   // namespace ns_NiParticlesData_IsEqual
 
 // @f4 0x141bd2eb0
 namespace ns_NiParticlesData_CreateObject {
@@ -773,7 +767,6 @@ Object* NiParticlesData_CreateOldRotatingParticlesObject()
 }   // namespace ns_NiParticlesData_CreateOldRotatingParticlesObject
 
 // @f4 0x141bd3980
-namespace ns_NiParticlesData_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -796,24 +789,19 @@ void* ScalarDeletingDestructor(NiParticlesData* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_NiParticlesData_scalar_deleting_dtor
 
 // @f4 0x141bd39e0
-namespace ns_NiParticlesData_CalculateNormals {
 class NiParticlesData;
 
 void NiParticlesData_CalculateNormals(NiParticlesData*)
 {
 }
-}   // namespace ns_NiParticlesData_CalculateNormals
 
 // @f4 0x141bd39f0
-namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_ConstructDefaultItems {
 // Does nothing (an empty override or callback).
 void BSTArray_unsigned_short_BSScrapArrayAllocator_ConstructDefaultItems()
 {
 }
-}   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_ConstructDefaultItems
 
 // @f4 0x141bd3a00
 namespace ns_NiParticlesData_GetActiveVertexCount {
@@ -902,7 +890,6 @@ bool UshortArrayScrap::SetSize(uint32_t newSize)
 }   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_SetSize
 
 // @f4 0x142aeff70
-namespace ns_init_NiParticlesData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiParticlesData_ms_RTTI;
@@ -914,4 +901,3 @@ void init_NiParticlesData_ms_RTTI()
 {
     NiRTTI_ctor(&NiParticlesData_ms_RTTI, "NiParticlesData", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_NiParticlesData_ms_RTTI

@@ -150,7 +150,6 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiTimeController()
 }   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiTimeController
 
 // @f4 0x142aeed80
-namespace ns_init_ISQRT_FACTOR_NiTimeController {
 extern const float real_3f758559;
 extern const float real_bf000000;
 extern const float real_3f800a31;
@@ -161,4 +160,3 @@ void init_ISQRT_FACTOR_NiTimeController()
 {
     ISQRT_FACTOR_NiTimeController = real_bf000000 / (sqrtf(real_3f758559) * real_3f758559) * real_3f800a31;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiTimeController

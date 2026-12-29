@@ -98,7 +98,6 @@ void NiPSysBoxEmitter_LoadBinary(NiPSysBoxEmitter* self, NiStream* stream)
 }   // namespace ns_NiPSysBoxEmitter_LoadBinary
 
 // @f4 0x141c6cb50
-namespace ns_NiPSysBoxEmitter_LinkObject {
 void NiPSysVolumeEmitter_LinkObject();
 
 void NiPSysBoxEmitter_LinkObject(void)
@@ -106,10 +105,8 @@ void NiPSysBoxEmitter_LinkObject(void)
     NiPSysVolumeEmitter_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysBoxEmitter_LinkObject
 
 // @f4 0x141c6cb60
-namespace ns_NiPSysBoxEmitter_RegisterStreamables {
 void NiPSysVolumeEmitter_RegisterStreamables();
 
 void NiPSysBoxEmitter_RegisterStreamables(void)
@@ -117,7 +114,6 @@ void NiPSysBoxEmitter_RegisterStreamables(void)
     NiPSysVolumeEmitter_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysBoxEmitter_RegisterStreamables
 
 // @f4 0x141c6cb70
 namespace ns_NiPSysBoxEmitter_SaveBinary {
@@ -252,7 +248,6 @@ NiPSysBoxEmitter::NiPSysBoxEmitter(char const* pcName, NiAVObject* pkEmitterObj,
 }   // namespace ns_NiPSysBoxEmitter_ctor_char
 
 // @f4 0x141c6ce20
-namespace ns_NiPSysBoxEmitter_ProcessClone {
 void NiPSysVolumeEmitter_ProcessClone();
 
 void NiPSysBoxEmitter_ProcessClone(void)
@@ -260,7 +255,6 @@ void NiPSysBoxEmitter_ProcessClone(void)
     NiPSysVolumeEmitter_ProcessClone();
     return;
 }
-}   // namespace ns_NiPSysBoxEmitter_ProcessClone
 
 // @f4 0x141c6ce30
 namespace ns_NiPSysBoxEmitter_ctor {
@@ -359,7 +353,6 @@ void NiPSysBoxEmitter::ComputeVolumeInitialPositionAndVelocity(NiTransform &kEmi
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x141c6d040
-namespace ns_CreateNS_NiPSysBoxEmitter_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysBoxEmitter_CreateObject();
 
@@ -368,10 +361,8 @@ void CreateNS_NiPSysBoxEmitter_Create(void)
     NiPSysBoxEmitter_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysBoxEmitter_Create
 
 // @f4 0x141c6d060
-namespace ns_NiPSysBoxEmitter_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -391,7 +382,6 @@ void* NiPSysBoxEmitter_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysBoxEmitter_scalar_deleting_dtor
 
 // @f4 0x141c6d0c0
 namespace ns_NiPSysBoxEmitter_GetRTTI {
@@ -411,7 +401,6 @@ const NiRTTI* NiPSysBoxEmitter::GetRTTI() const
 }   // namespace ns_NiPSysBoxEmitter_GetRTTI
 
 // @f4 0x142af3060
-namespace ns_init_NiPSysBoxEmitter_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysBoxEmitter_ms_RTTI;
@@ -423,4 +412,3 @@ void init_NiPSysBoxEmitter_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysBoxEmitter_ms_RTTI, "NiPSysBoxEmitter", &NiPSysVolumeEmitter_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysBoxEmitter_ms_RTTI

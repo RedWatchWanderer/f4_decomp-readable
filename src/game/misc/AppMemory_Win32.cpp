@@ -4,10 +4,8 @@
 #include "MemoryManager.h"
 
 // @f4 0x140d0c4f0
-namespace ns_ScrapHeap_QMaxMemory {
 // Returns the fixed value 0x4000000; what the value means is not known yet.
 int ScrapHeap_QMaxMemory()
 {
     return 0x4000000;
 }
-}   // namespace ns_ScrapHeap_QMaxMemory

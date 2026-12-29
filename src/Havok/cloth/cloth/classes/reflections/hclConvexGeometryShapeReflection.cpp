@@ -80,12 +80,10 @@ Object* hclConvexGeometryShape_ctor(Object* apThis)
 }   // namespace ns_hclConvexGeometryShape_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141dfad00
-namespace ns_hclConvexGeometryShape_operator_new {
 void* hclConvexGeometryShape_operator_new(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_hclConvexGeometryShape_operator_new
 
 // @f4 0x141dfad10
 namespace ns_hclConvexGeometryShape_operator_delete {
@@ -138,7 +136,6 @@ void* DeletehclConvexGeometryShape(void* object, uint32_t flags) {
 }   // namespace ns_hclConvexGeometryShape_scalar_deleting_dtor
 
 // @f4 0x141dfadc0
-namespace ns_hclConvexGeometryShape_createTransformedShapeVirtual {
 void hclConvexGeometryShape_createTransformedShape();
 
 void hclConvexGeometryShape_createTransformedShapeVirtual(void)
@@ -146,7 +143,6 @@ void hclConvexGeometryShape_createTransformedShapeVirtual(void)
     hclConvexGeometryShape_createTransformedShape();
     return;
 }
-}   // namespace ns_hclConvexGeometryShape_createTransformedShapeVirtual
 
 // @f4 0x141dfadd0
 namespace ns_hclConvexGeometryShape_getClosestPoint4 {
@@ -201,7 +197,6 @@ void hclConvexGeometryShape_getClosestPoint4Virtual(Context* context, const __m1
 }   // namespace ns_hclConvexGeometryShape_getClosestPoint4Virtual
 
 // @f4 0x141dfb0b0
-namespace ns_hclConvexGeometryShape_getClosestPointVirtual {
 void hclConvexGeometryShape_getClosestPoint();
 
 void hclConvexGeometryShape_getClosestPointVirtual(void)
@@ -209,10 +204,8 @@ void hclConvexGeometryShape_getClosestPointVirtual(void)
     hclConvexGeometryShape_getClosestPoint();
     return;
 }
-}   // namespace ns_hclConvexGeometryShape_getClosestPointVirtual
 
 // @f4 0x142b0c2f0
-namespace ns_init_hclConvexGeometryShapeClass {
 extern unsigned char hclConvexGeometryShape_Members[];
 extern unsigned char hclShapeClass[];
 extern unsigned char hclConvexGeometryShapeClass[];
@@ -223,7 +216,6 @@ void init_hclConvexGeometryShapeClass()
 {
     hkClass_ctor(hclConvexGeometryShapeClass, "hclConvexGeometryShape", hclShapeClass, 288, 0, 0, 0, 0, hclConvexGeometryShape_Members, 9, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclConvexGeometryShapeClass
 
 // @f4 0x142b0c360
 namespace ns_init_hclConvexGeometryShapeTypeInfo {

@@ -48,8 +48,6 @@ VATSCameraState::VATSCameraState(TESCamera& arCamera, unsigned int auiID)
 }   // namespace ns_VATSCameraState_ctor
 
 // @f4 0x142bf0340
-namespace ns_atexit_fVATSCameraCasterSpringStrength_G {
 // src: PC_PDB_2019 0x142ac63b0: fVATSCameraCasterSpringStrength_G. One definition, two functions: its dynamic initializer 0x142ac63b0 and its atexit
 // destructor 0x142bf0340.
 SettingT<GameSettingCollection> fVATSCameraCasterSpringStrength_G("fVATSCameraCasterSpringStrength", 10.0f);
-}   // namespace ns_atexit_fVATSCameraCasterSpringStrength_G

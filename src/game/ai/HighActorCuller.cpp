@@ -486,7 +486,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HighAct
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HighActorCuller
 
 // @f4 0x142aa96e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HighActorCuller {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HighActorCuller();
 void atexit_atonexit(void (*cleanup)());
 
@@ -495,7 +494,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HighActorCulle
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HighActorCuller);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HighActorCuller
 
 // @f4 0x142aa96f0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HighActorCuller {
@@ -579,7 +577,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HighActorCuller()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HighActorCuller
 
 // @f4 0x142aa97a0
-namespace ns_init_Movement_Constants_fSmallAngleS_HighActorCuller {
 extern float DEG_1_HighActorCuller;
 extern float fSmallAngleS_HighActorCuller;
 
@@ -587,7 +584,6 @@ void init_Movement_Constants_fSmallAngleS_HighActorCuller()
 {
     fSmallAngleS_HighActorCuller = DEG_1_HighActorCuller;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_HighActorCuller
 
 // @f4 0x142aa97c0
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HighActorCuller {
@@ -676,13 +672,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HighActorCul
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HighActorCuller
 
 // @f4 0x142be0100
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HighActorCuller {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HighActorCuller()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HighActorCuller
 
 // @f4 0x142be0110
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HighActorCuller {

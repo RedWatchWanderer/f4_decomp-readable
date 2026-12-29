@@ -37,9 +37,7 @@ int hkStreamReader_skip(Stream* stream, int total)
 }   // namespace ns_hkStreamReader_skip
 
 // @f4 0x1416dcfd0
-namespace ns_hkStreamReader_peek {
 int hkStreamReader_peek()
 {
     return 0;
 }
-}   // namespace ns_hkStreamReader_peek

@@ -35,7 +35,6 @@ bool NiPSysCollider_IsEqual(NiPSysCollider* self, NiPSysCollider* other)
 }   // namespace ns_NiPSysCollider_IsEqual
 
 // @f4 0x142af41e0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysCollider {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysCollider;
@@ -50,10 +49,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysCollider()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysCollider = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysCollider
 
 // @f4 0x142af4200
-namespace ns_init_ISQRT_FACTOR_NiPSysCollider {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -71,4 +68,3 @@ void init_ISQRT_FACTOR_NiPSysCollider()
 
     ISQRT_FACTOR_NiPSysCollider = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysCollider

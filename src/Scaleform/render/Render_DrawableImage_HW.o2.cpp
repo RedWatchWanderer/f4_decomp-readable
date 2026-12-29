@@ -279,12 +279,10 @@ extern "C" void* Scaleform_Render_DICommand_Compare_ExecuteHWCopyAction(Cls* sel
 }   // namespace ns_Scaleform_Render_DICommand_Compare_ExecuteHWCopyAction
 
 // @f4 0x1423fb300
-namespace ns_Scaleform_Render_DICommand_Threshold_ExecuteHWCopyAction {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_DICommand_Threshold_ExecuteHWCopyAction()
 {
 }
-}   // namespace ns_Scaleform_Render_DICommand_Threshold_ExecuteHWCopyAction
 
 // @f4 0x1423fb310
 namespace ns_Scaleform_Render_DICommand_ApplyFilter_ExecuteHWGetImages {
@@ -558,14 +556,12 @@ Arg1* Scaleform_Render_Rect_long_GetSize(Object* apThis, Arg1* apArg1)
 }   // namespace ns_Scaleform_Render_Rect_long_GetSize
 
 // @f4 0x1423fb400
-namespace ns_Scaleform_Render_Size_float_SetHeight {
 // movss dword ptr [rcx + 4], xmm1. // src: reasoned name
 
 void Scaleform_Render_Size_float_SetHeight(void* self, float h)
 {
     *(float*)((char*)self + 4) = h;
 }
-}   // namespace ns_Scaleform_Render_Size_float_SetHeight
 
 // @f4 0x1423fb410
 namespace ns_Scaleform_Render_Size_float_SetWidth {
@@ -581,7 +577,6 @@ void Scaleform_Render_Size_float_SetWidth(FloatHolder* object, float value)
 }   // namespace ns_Scaleform_Render_Size_float_SetWidth
 
 // @f4 0x142b36570
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_DrawableImage_HW {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -592,4 +587,3 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_DrawableImage_HW

@@ -5,28 +5,21 @@
 #include <intrin.h>
 
 // @f4 0x141de6040
-namespace ns_cleanupLoadedObjecthkbGeneratorSyncInfoSyncPoint {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbGeneratorSyncInfoSyncPoint() {
 }
-}   // namespace ns_cleanupLoadedObjecthkbGeneratorSyncInfoSyncPoint
 
 // @f4 0x141de6050
-namespace ns_finishLoadedObjecthkbGeneratorSyncInfoActiveInterval {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbGeneratorSyncInfoActiveInterval() {
 }
-}   // namespace ns_finishLoadedObjecthkbGeneratorSyncInfoActiveInterval
 
 // @f4 0x141de6060
-namespace ns_cleanupLoadedObjecthkbGeneratorSyncInfoActiveInterval {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbGeneratorSyncInfoActiveInterval() {
 }
-}   // namespace ns_cleanupLoadedObjecthkbGeneratorSyncInfoActiveInterval
 
 // @f4 0x141de6070
-namespace ns_finishLoadedObjecthkbGeneratorSyncInfo {
 void hkbGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbGeneratorSyncInfo(void* object)
@@ -34,17 +27,13 @@ void finishLoadedObjecthkbGeneratorSyncInfo(void* object)
     if (object != 0)
         hkbGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthkbGeneratorSyncInfo
 
 // @f4 0x141de6090
-namespace ns_cleanupLoadedObjecthkbGeneratorSyncInfo {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbGeneratorSyncInfo() {
 }
-}   // namespace ns_cleanupLoadedObjecthkbGeneratorSyncInfo
 
 // @f4 0x141de60a0
-namespace ns_finishLoadedObjecthkbReferencedGeneratorSyncInfo {
 void hkbReferencedGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbReferencedGeneratorSyncInfo(void* object)
@@ -52,7 +41,6 @@ void finishLoadedObjecthkbReferencedGeneratorSyncInfo(void* object)
     if (object != 0)
         hkbReferencedGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthkbReferencedGeneratorSyncInfo
 
 // @f4 0x141de60c0
 namespace ns_cleanupLoadedObjecthkbReferencedGeneratorSyncInfo {
@@ -102,7 +90,6 @@ void* getVtablehkbReferencedGeneratorSyncInfo()
 }   // namespace ns_getVtablehkbReferencedGeneratorSyncInfo
 
 // @f4 0x142afe850
-namespace ns_init_hkbGeneratorSyncInfoActiveIntervalClass {
 extern unsigned char hkbGeneratorSyncInfo_ActiveIntervalClass_Members[];
 extern unsigned char hkbGeneratorSyncInfoActiveIntervalClass[];
 
@@ -112,10 +99,8 @@ void init_hkbGeneratorSyncInfoActiveIntervalClass()
 {
     hkClass_ctor(hkbGeneratorSyncInfoActiveIntervalClass, "hkbGeneratorSyncInfoActiveInterval", 0, 20, 0, 0, 0, 0, hkbGeneratorSyncInfo_ActiveIntervalClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbGeneratorSyncInfoActiveIntervalClass
 
 // @f4 0x142afe8b0
-namespace ns_init_hkbGeneratorSyncInfoClass {
 extern unsigned char hkbGeneratorSyncInfoClass_Members[];
 extern unsigned char hkbGeneratorSyncInfoClass[];
 
@@ -125,10 +110,8 @@ void init_hkbGeneratorSyncInfoClass()
 {
     hkClass_ctor(hkbGeneratorSyncInfoClass, "hkbGeneratorSyncInfo", 0, 168, 0, 0, 0, 0, hkbGeneratorSyncInfoClass_Members, 10, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkbGeneratorSyncInfoClass
 
 // @f4 0x142afe920
-namespace ns_init_hkbGeneratorSyncInfoSyncPointClass {
 extern const char hkbGeneratorSyncInfo_SyncPointClass_Members[];
 extern unsigned char hkbGeneratorSyncInfoSyncPointClass[];
 
@@ -138,7 +121,6 @@ void init_hkbGeneratorSyncInfoSyncPointClass()
 {
     hkClass_ctor(hkbGeneratorSyncInfoSyncPointClass, "hkbGeneratorSyncInfoSyncPoint", 0, 8, 0, 0, 0, 0, hkbGeneratorSyncInfo_SyncPointClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbGeneratorSyncInfoSyncPointClass
 
 // @f4 0x142afe980
 namespace ns_init_hkbReferencedGeneratorSyncInfoClass {
@@ -166,7 +148,6 @@ void init_hkbReferencedGeneratorSyncInfoClass()
 }   // namespace ns_init_hkbReferencedGeneratorSyncInfoClass
 
 // @f4 0x142afe9f0
-namespace ns_init_hkbReferencedGeneratorSyncInfoTypeInfo {
 extern const char* hkbReferencedGeneratorSyncInfoTypeInfo;
 extern const char* hkbReferencedGeneratorSyncInfoTypeInfo_m_scopedName;
 extern void* hkbReferencedGeneratorSyncInfoTypeInfo_m_finishLoadedObjectFunction;
@@ -187,4 +168,3 @@ void init_hkbReferencedGeneratorSyncInfoTypeInfo()
 	hkbReferencedGeneratorSyncInfoTypeInfo_m_vtable = pType;
 	hkbReferencedGeneratorSyncInfoTypeInfo_m_size = 0xb8;
 }
-}   // namespace ns_init_hkbReferencedGeneratorSyncInfoTypeInfo

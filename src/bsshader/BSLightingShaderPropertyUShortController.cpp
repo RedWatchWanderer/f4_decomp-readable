@@ -338,13 +338,11 @@ BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortControll
 }   // namespace ns_BSLightingShaderPropertyUShortController_ctor
 
 // @f4 0x1428c5200
-namespace ns_BSLightingShaderPropertyUShortController_Update {
 class BSLightingShaderPropertyUShortController;
 
 void BSLightingShaderPropertyUShortController_Update(BSLightingShaderPropertyUShortController*)
 {
 }
-}   // namespace ns_BSLightingShaderPropertyUShortController_Update
 
 // @f4 0x1428c5210
 namespace ns_BSLightingShaderPropertyUShortController_InitSDM {
@@ -410,7 +408,6 @@ unsigned int* BSLightingShaderPropertyUShortController_lambda_37ed298a_ctor(unsi
 }   // namespace ns_BSLightingShaderPropertyUShortController_lambda_37ed298a_ctor
 
 // @f4 0x1428c52d0
-namespace ns_BSLightingShaderPropertyUShortController_lambda_37ed298a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
@@ -420,7 +417,6 @@ bool BSLightingShaderPropertyUShortController_lambda_37ed298a_operator_call(unsi
 		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_BSLightingShaderPropertyUShortController_lambda_37ed298a_operator_call
 
 // @f4 0x1428c5360
 namespace ns_BSLightingShaderPropertyUShortController_lambda_60c118ec_operator_call {
@@ -615,7 +611,6 @@ void BSLightingShaderPropertyUShortController_SetType(UnkObject* self, int value
 }   // namespace ns_BSLightingShaderPropertyUShortController_SetType
 
 // @f4 0x142b4fb80
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSLightingShaderPropertyUShortController {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSLightingShaderPropertyUShortController;
 
@@ -623,7 +618,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSLightingShaderPropertyUShortCo
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSLightingShaderPropertyUShortController);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSLightingShaderPropertyUShortController
 
 // @f4 0x142b4fb90
 namespace ns_init_BSLightingShaderPropertyUShortController_ms_RTTI {

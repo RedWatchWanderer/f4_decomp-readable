@@ -1109,7 +1109,6 @@ Out* CombatTargetSelectorFixed_SelectTarget(void* self, Out* out)
 }   // namespace ns_CombatTargetSelectorFixed_SelectTarget
 
 // @f4 0x1410a40a0
-namespace ns_CombatTargetSelectorFixed_GetObjectType {
 extern uint32_t CombatTargetSelectorFixed_GetClassType_local_static_guard, CombatTargetSelectorFixed_GetClassType_uiclassType;
 extern const char str_CombatTargetSelectorFixed[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -1122,7 +1121,6 @@ uint32_t CombatTargetSelectorFixed_GetObjectType() {
     }
     return CombatTargetSelectorFixed_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatTargetSelectorFixed_GetObjectType
 
 // @f4 0x1410a4330
 namespace ns_CombatTargetSelectorRandom_SaveGame {
@@ -3461,7 +3459,6 @@ void BSTDerivedCreator_CombatTargetSelectorFixed_CombatObjectBase_Destroy(void*,
 
 // @f4 0x1410a5f80
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatTargetSelectorPreferred_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -3472,7 +3469,6 @@ void BSTDerivedCreator_CombatTargetSelectorPreferred_CombatObjectBase_Destroy(vo
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatTargetSelectorPreferred_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1410a5fa0
@@ -3643,7 +3639,6 @@ float CombatGroup_GetTargetWeightedDPS(Object* apThis)
 }   // namespace ns_CombatGroup_GetTargetWeightedDPS
 
 // @f4 0x142abad20
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTargetSelector {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTargetSelector();
 int atexit_atonexit(void (*callback)());
@@ -3660,7 +3655,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTargetSelector);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTargetSelector
 
 // @f4 0x142abad50
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatTargetSelector {
@@ -3746,7 +3740,6 @@ void init_DEG_1_CombatTargetSelector()
 }   // namespace ns_init_DEG_1_CombatTargetSelector
 
 // @f4 0x142abadf0
-namespace ns_init_DEG_45_CombatTargetSelector {
 extern float DEG_1_CombatTargetSelector;
 extern float DEG_45_CombatTargetSelector;
 
@@ -3755,7 +3748,6 @@ void init_DEG_45_CombatTargetSelector()
 {
     DEG_45_CombatTargetSelector = DEG_1_CombatTargetSelector * 45.0f;
 }
-}   // namespace ns_init_DEG_45_CombatTargetSelector
 
 // @f4 0x142abae10
 namespace ns_init_DEG_90_CombatTargetSelector {
@@ -3842,7 +3834,6 @@ int init_registerCombatTargetSelectorFixed()
 }   // namespace ns_init_registerCombatTargetSelectorFixed
 
 // @f4 0x142abaf40
-namespace ns_init_registerCombatTargetSelectorPreferred {
 struct GlobalObject;
 extern GlobalObject registerCombatTargetSelectorPreferred;
 void AutoRegisterCombatObject_CombatTargetSelectorPreferred_ctor(GlobalObject* object);
@@ -3855,7 +3846,6 @@ int init_registerCombatTargetSelectorPreferred()
     AutoRegisterCombatObject_CombatTargetSelectorPreferred_ctor(&registerCombatTargetSelectorPreferred);
     return atexit_atonexit(atexit_registerCombatTargetSelectorPreferred);
 }
-}   // namespace ns_init_registerCombatTargetSelectorPreferred
 
 // @f4 0x142abaf60
 namespace ns_init_registerCombatTargetSelectorRandom {
@@ -3956,13 +3946,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTarget
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetSelector
 
 // @f4 0x142beae70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetSelector {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetSelector()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetSelector
 
 // @f4 0x142beaec0
 namespace ns_atexit_registerCombatTargetSelectorFixed {

@@ -343,7 +343,6 @@ void hkbLodUtils::initPoseFromPartialPoseLocal(
 }   // namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_bool
 
 // @f4 0x1418a6e70
-namespace ns_hkbLodUtils_fillWeights {
 extern float real_3f800000;
 
 void hkbLodUtils_fillWeights(int count, float* dest)
@@ -358,7 +357,6 @@ void hkbLodUtils_fillWeights(int count, float* dest)
         __stosd((unsigned long*)dest, bits, (unsigned int)(m + 1));
     }
 }
-}   // namespace ns_hkbLodUtils_fillWeights
 
 // @f4 0x1418a6f90
 namespace ns_hkbLodUtils_clearWeights {

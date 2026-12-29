@@ -5,7 +5,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x141b13b50
-namespace ns_BSStringUtilities_IsWhitespace {
 bool BSStringUtilities_IsWhitespace(char character)
 {
     switch (character)
@@ -19,10 +18,8 @@ bool BSStringUtilities_IsWhitespace(char character)
         return false;
     }
 }
-}   // namespace ns_BSStringUtilities_IsWhitespace
 
 // @f4 0x141b13b80
-namespace ns_BSStringUtilities_IsWhitespaceString {
 // True when the text is null, empty or only spaces, tabs and line breaks.
 bool BSStringUtilities_IsWhitespaceString(const char* text)
 {
@@ -39,10 +36,8 @@ bool BSStringUtilities_IsWhitespaceString(const char* text)
     }
     return blank;
 }
-}   // namespace ns_BSStringUtilities_IsWhitespaceString
 
 // @f4 0x141b13bc0
-namespace ns_BSStringUtilities_IsNumericString {
 // Checks that a string is a plain number: digits, at most one decimal point,
 // and an optional leading minus sign.
 // src: reasoned name
@@ -70,10 +65,8 @@ bool IsValidNumberString(const char* text)
 
     return valid;
 }
-}   // namespace ns_BSStringUtilities_IsNumericString
 
 // @f4 0x141b13c20
-namespace ns_BSStringUtilities_Rstrip {
 // Removes trailing whitespace from a null-terminated string in place.
 char* BSStringUtilities_Rstrip(char* text)
 {
@@ -88,7 +81,6 @@ char* BSStringUtilities_Rstrip(char* text)
     text[length] = 0;
     return text;
 }
-}   // namespace ns_BSStringUtilities_Rstrip
 
 // @f4 0x141b13c80
 namespace ns_BSStringUtilities_Strip {
@@ -124,7 +116,6 @@ char* BSStringUtilities::Strip(char* apString)
 }   // namespace ns_BSStringUtilities_Strip
 
 // @f4 0x141b13cf0
-namespace ns_BSStringUtilities_FindStrippedEnds {
 // src: reasoned name; finds inclusive bounds after trimming ASCII whitespace.
 bool FindTrimmedStringBounds(const char* text, size_t* first, size_t* last)
 {
@@ -154,4 +145,3 @@ bool FindTrimmedStringBounds(const char* text, size_t* first, size_t* last)
     }
     return found;
 }
-}   // namespace ns_BSStringUtilities_FindStrippedEnds

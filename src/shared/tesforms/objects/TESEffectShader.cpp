@@ -1088,7 +1088,6 @@ void TESEffectShader_AnimateEdgeEffectAlpha(ObjectState* state, float f1, float 
 }   // namespace ns_TESEffectShader_AnimateEdgeEffectAlpha
 
 // @f4 0x140312450
-namespace ns_TESEffectShader_CalculateEdgeEffectPulse {
 extern float NI_TWO_PI_TESEffectShader;
 // src: reasoned — evaluates a sine wave from frequency and amplitude
 // parameters.
@@ -1098,7 +1097,6 @@ float EvaluateObjectSineWave(const void *object, float phase) {
               *reinterpret_cast<const float *>(data + 0x9C)) *
          *reinterpret_cast<const float *>(data + 0x98);
 }
-}   // namespace ns_TESEffectShader_CalculateEdgeEffectPulse
 
 // @f4 0x140312490
 namespace ns_TESEffectShader_CalculateFillEffectPulse {
@@ -1270,7 +1268,6 @@ unsigned int* TESEffectShader_lambda_af771232_ctor(unsigned int* self, const uns
 }   // namespace ns_TESEffectShader_lambda_af771232_ctor
 
 // @f4 0x140312700
-namespace ns_TESEffectShader_lambda_af771232_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -1283,7 +1280,6 @@ bool TESEffectShader_lambda_af771232_operator_call(const uint32_t& key, void* co
     }
     return false;
 }
-}   // namespace ns_TESEffectShader_lambda_af771232_operator_call
 
 // @f4 0x140312780
 namespace ns_TESEffectShader_lambda_e3f69281_operator_call {
@@ -1342,7 +1338,6 @@ bool TESEffectShader_lambda_da7e51ac_helper_func_cdecl(ManagedObject* const& obj
 }   // namespace ns_TESEffectShader_lambda_da7e51ac_helper_func_cdecl
 
 // @f4 0x1403128e0
-namespace ns_TESEffectShader_lambda_e833d366_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -1351,7 +1346,6 @@ bool TESEffectShader_lambda_e833d366_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_TESEffectShader_lambda_e833d366_operator_call
 
 // @f4 0x140312900
 namespace ns_TESEffectShader_lambda_e833d366_helper_func_cdecl {
@@ -1582,7 +1576,6 @@ TESEffectShader* ConcreteFormFactory<TESEffectShader, static_cast<ENUM_FORM_ID>(
 }   // namespace ns_ConcreteFormFactory_TESEffectShader_88_Create
 
 // @f4 0x140313200
-namespace ns_ConcreteFormFactory_TESEffectShader_88_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -1591,7 +1584,6 @@ ENUM_FORM_ID GetTESEffectShaderFactoryFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x58);
 }
-}   // namespace ns_ConcreteFormFactory_TESEffectShader_88_GetFormID
 
 // @f4 0x140313210
 namespace ns_ConcreteFormFactory_TESEffectShader_88_GetFormName {
@@ -2173,7 +2165,6 @@ void BSEffectShaderData_SetRimAlpha(Self* self, float v) { self->value = v; }
 }   // namespace ns_BSEffectShaderData_SetRimAlpha
 
 // @f4 0x140313480
-namespace ns_BSEffectShaderData_SetRimColor {
 // src: REASONED copies the observed fields in order.
 void CopyDword0To3CAnd4To40And8To44AndCTo48(uint32_t* dest, const uint32_t* src) {
     dest[15] = src[0];
@@ -2181,7 +2172,6 @@ void CopyDword0To3CAnd4To40And8To44AndCTo48(uint32_t* dest, const uint32_t* src)
     dest[17] = src[2];
     dest[18] = src[3];
 }
-}   // namespace ns_BSEffectShaderData_SetRimColor
 
 // @f4 0x1403134a0
 namespace ns_BSEffectShaderData_SetUOffset {
@@ -2322,11 +2312,9 @@ void atexit_TESEffectShader_StartEffectShader_screenDustGeomName() { BSFixedStri
 }   // namespace ns_atexit_TESEffectShader_StartEffectShader_screenDustGeomName
 
 // @f4 0x142b63d00
-namespace ns_atexit_TESEffectShader_StartEffectShader_screenGeomName {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char screenGeomName;
 void BSFixedString_dtor(void *object);
 
 void atexit_TESEffectShader_StartEffectShader_screenGeomName() { BSFixedString_dtor(&screenGeomName); }
-}   // namespace ns_atexit_TESEffectShader_StartEffectShader_screenGeomName

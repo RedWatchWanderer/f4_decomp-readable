@@ -333,10 +333,8 @@ NiColorA AnimateValueT_NiColorA(const float* apKeyTimes, const NiColorA* apKeyVa
 }   // namespace ns_AnimateValueT_NiColorA
 
 // @f4 0x1403132a0
-namespace ns_NiMin_float {
 // The smaller of two floats.
 float NiMin(float a, float b)
 {
     return a < b ? a : b;
 }
-}   // namespace ns_NiMin_float

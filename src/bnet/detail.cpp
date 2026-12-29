@@ -12,7 +12,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x1425ec6e0
-namespace ns_bnet_detail_Composite_scalar_deleting_dtor {
 void bnet_detail_Composite_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -25,10 +24,8 @@ void* bnet_detail_Composite_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_bnet_detail_Composite_scalar_deleting_dtor
 
 // @f4 0x1425fa0f0
-namespace ns_bnet_detail_implComposite_bnet_ta_ThreadSafe_scalar_deleting_dtor {
 void bnet_detail_Composite_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -41,10 +38,8 @@ void* bnet_detail_implComposite_bnet_ta_ThreadSafe_scalar_deleting_dtor(void* ap
     }
     return apArg1;
 }
-}   // namespace ns_bnet_detail_implComposite_bnet_ta_ThreadSafe_scalar_deleting_dtor
 
 // @f4 0x1425fc480
-namespace ns_bnet_detail_implComposite_bnet_ta_NonThreadSafe_scalar_deleting_dtor {
 void bnet_detail_Composite_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -57,4 +52,3 @@ void* bnet_detail_implComposite_bnet_ta_NonThreadSafe_scalar_deleting_dtor(void*
     }
     return apArg1;
 }
-}   // namespace ns_bnet_detail_implComposite_bnet_ta_NonThreadSafe_scalar_deleting_dtor

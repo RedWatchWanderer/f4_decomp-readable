@@ -3882,7 +3882,6 @@ void BSTSmallArrayHeapAllocator_64_Deallocate(void)
 }   // namespace ns_BSTSmallArrayHeapAllocator_64_Deallocate
 
 // @f4 0x140784c70
-namespace ns_BSTBTreePolicy_DeleteNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
 void BSTObjectArenaHeapAlloc_Deallocate(void);
 
 void BSTBTreePolicy_DeleteNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(void* apArg1, void* apArg2, uint8_t apArg3)
@@ -3901,7 +3900,6 @@ void BSTBTreePolicy_DeleteNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(
         *((void**)((uintptr_t)obj + 0x10)) = apArg2;
     }
 }
-}   // namespace ns_BSTBTreePolicy_DeleteNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
 // @f4 0x140784cd0
 namespace ns_BSTArray_DestructItems_BSNavmesh_256 {

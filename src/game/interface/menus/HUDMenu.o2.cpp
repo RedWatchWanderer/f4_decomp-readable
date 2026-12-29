@@ -5,37 +5,30 @@
 #include "Setting.h"
 
 // @f4 0x142bf1f60
-namespace ns_atexit_anonymous_namespace_QfHUD_cLegRLamp_fHUD_cLegRLampStr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char fHUD_cLegRLampStr;
 void BSFixedString_dtor(void *object);
 
 void atexit_anonymous_namespace_QfHUD_cLegRLamp_fHUD_cLegRLampStr() { BSFixedString_dtor(&fHUD_cLegRLampStr); }
-}   // namespace ns_atexit_anonymous_namespace_QfHUD_cLegRLamp_fHUD_cLegRLampStr
 
 // @f4 0x142bf1f70
-namespace ns_atexit_anonymous_namespace_QfHUD_cTorsoColor_fHUD_cTorsoColorStr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char fHUD_cTorsoColorStr;
 void BSFixedString_dtor(void *object);
 
 void atexit_anonymous_namespace_QfHUD_cTorsoColor_fHUD_cTorsoColorStr() { BSFixedString_dtor(&fHUD_cTorsoColorStr); }
-}   // namespace ns_atexit_anonymous_namespace_QfHUD_cTorsoColor_fHUD_cTorsoColorStr
 
 // @f4 0x142bf1f80
-namespace ns_atexit_anonymous_namespace_QfHUD_cTorsoLamp_fHUD_cTorsoLampStr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char fHUD_cTorsoLampStr;
 void BSFixedString_dtor(void *object);
 
 void atexit_anonymous_namespace_QfHUD_cTorsoLamp_fHUD_cTorsoLampStr() { BSFixedString_dtor(&fHUD_cTorsoLampStr); }
-}   // namespace ns_atexit_anonymous_namespace_QfHUD_cTorsoLamp_fHUD_cTorsoLampStr
 
 // @f4 0x142bf2190
-namespace ns_atexit_fUIPowerArmorGeometry_TranslateZ {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -52,10 +45,8 @@ void DestroyINISetting_fUIPowerArmorGeometry_TranslateZ_Interface()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fUIPowerArmorGeometry_TranslateZ));
 	Setting_dtor(&fUIPowerArmorGeometry_TranslateZ);
 }
-}   // namespace ns_atexit_fUIPowerArmorGeometry_TranslateZ
 
 // @f4 0x142bf2290
-namespace ns_atexit_iHUDColorAltWarningR {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -72,10 +63,8 @@ void DestroyINISetting_iHUDColorAltWarningR_Interface()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&iHUDColorAltWarningR));
 	Setting_dtor(&iHUDColorAltWarningR);
 }
-}   // namespace ns_atexit_iHUDColorAltWarningR
 
 // @f4 0x142bf22d0
-namespace ns_atexit_iHUDColorB {
 
 
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
@@ -92,7 +81,6 @@ void DestroyINIPrefSetting_iHUDColorB_Interface()
 	SettingT_INIPrefSettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&iHUDColorB));
 	Setting_dtor(&iHUDColorB);
 }
-}   // namespace ns_atexit_iHUDColorB
 
 // @f4 0x142bf2310
 namespace ns_atexit_iHUDColorG {
@@ -131,7 +119,6 @@ void atexit_iHUDColorG()
 }   // namespace ns_atexit_iHUDColorG
 
 // @f4 0x142bf2350
-namespace ns_atexit_iHUDColorR {
 
 
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
@@ -148,10 +135,8 @@ void DestroyINIPrefSetting_iHUDColorR_Interface()
 	SettingT_INIPrefSettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&iHUDColorR));
 	Setting_dtor(&iHUDColorR);
 }
-}   // namespace ns_atexit_iHUDColorR
 
 // @f4 0x142bf2410
-namespace ns_atexit_iHUDColorWarningR {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -168,7 +153,6 @@ void DestroyINISetting_iHUDColorWarningR_Interface()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&iHUDColorWarningR));
 	Setting_dtor(&iHUDColorWarningR);
 }
-}   // namespace ns_atexit_iHUDColorWarningR
 
 // @f4 0x142bf2490
 namespace ns_atexit_iHUDElementDisplayTimeShort {

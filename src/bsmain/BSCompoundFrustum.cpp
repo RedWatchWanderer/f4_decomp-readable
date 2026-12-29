@@ -1685,7 +1685,6 @@ void Object_BSCompoundFrustum_RemoveEmptyGroups::BSCompoundFrustum_RemoveEmptyGr
 }   // namespace ns_BSCompoundFrustum_RemoveEmptyGroups
 
 // @f4 0x141cf2db0
-namespace ns_BSCompoundFrustum_VerifyGroups {
 extern "C" __declspec(dllimport) void __stdcall DebugBreak();
 
 void BSCompoundFrustum_VerifyGroups(int64_t self)
@@ -1720,7 +1719,6 @@ void BSCompoundFrustum_VerifyGroups(int64_t self)
         }
     }
 }
-}   // namespace ns_BSCompoundFrustum_VerifyGroups
 
 // @f4 0x141cf2e30
 namespace ns_BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_ctor {
@@ -1745,7 +1743,6 @@ RecordArray* BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_ctor(Re
 }   // namespace ns_BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141cf2e50
-namespace ns_BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1758,7 +1755,6 @@ void* BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141cf2e70
 namespace ns_BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_dtor {
@@ -1813,7 +1809,6 @@ void NiFrustumPlanesArray::BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_dtor()
 }   // namespace ns_BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_dtor
 
 // @f4 0x141cf2f10
-namespace ns_BSCompoundFrustum_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1833,7 +1828,6 @@ void* BSCompoundFrustum_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSCompoundFrustum_scalar_deleting_dtor
 
 // @f4 0x141cf2f70
 #pragma push_macro("BIT")
@@ -2001,20 +1995,16 @@ void BSTArray<NiFrustumPlanes, BSTArrayHeapAllocator>::ConstructDefaultItems(
 }   // namespace ns_BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_ConstructDefaultItems
 
 // @f4 0x141cf3250
-namespace ns_BSTArray_DestructItems_BSCompoundFrustum {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSCompoundFrustum()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_BSCompoundFrustum
 
 // @f4 0x141cf3260
-namespace ns_BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x141cf3270
 namespace ns_BSOcclusionPlane_GetChildSide {
@@ -2203,7 +2193,6 @@ bool NiFrustumPlanesArray::SetSize(uint32_t newSize)
 }   // namespace ns_BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x142af5480
-namespace ns_init_BSCompoundFrustum_CompoundFrustumCache {
 extern "C" void BSCompoundFrustum_ctor(void* self);
 extern "C" void atexit_atonexit(void* fn);
 extern "C" void atexit_BSCompoundFrustum_CompoundFrustumCache();
@@ -2220,10 +2209,8 @@ extern "C" void init_BSCompoundFrustum_CompoundFrustumCache()
     } while (count >= 0);
     atexit_atonexit(reinterpret_cast<void*>(&atexit_BSCompoundFrustum_CompoundFrustumCache));
 }
-}   // namespace ns_init_BSCompoundFrustum_CompoundFrustumCache
 
 // @f4 0x142af54c0
-namespace ns_init_CacheLock {
 void atexit_CacheLock();
 void atexit_atonexit(void (*cleanup)());
 
@@ -2232,7 +2219,6 @@ void init_CacheLock()
 {
     atexit_atonexit(atexit_CacheLock);
 }
-}   // namespace ns_init_CacheLock
 
 // @f4 0x142bfeac0
 namespace ns_atexit_BSCompoundFrustum_CompoundFrustumCache {
@@ -2309,10 +2295,8 @@ void atexit_BSCompoundFrustum_CompoundFrustumCache()
 }   // namespace ns_atexit_BSCompoundFrustum_CompoundFrustumCache
 
 // @f4 0x142bfebb0
-namespace ns_atexit_CacheLock {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_CacheLock()
 {
 }
-}   // namespace ns_atexit_CacheLock

@@ -356,11 +356,9 @@ SettingT<GameSettingCollection> iMaxArrowsInQuiver("iMaxArrowsInQuiver", 20);
 }   // namespace ns_init_iMaxArrowsInQuiver
 
 // @f4 0x142b63ba0
-namespace ns_atexit_iMaxArrowsInQuiver {
 // src: PC_PDB_2019 0x1429c3270: iMaxArrowsInQuiver. One definition, two functions: its dynamic initializer 0x1429c3270 and its atexit
 // destructor 0x142b63ba0.
 SettingT<GameSettingCollection> iMaxArrowsInQuiver("iMaxArrowsInQuiver", 20);
-}   // namespace ns_atexit_iMaxArrowsInQuiver
 
 // @f4 0x142b63be0
 namespace ns_atexit_sAmmoFactory {

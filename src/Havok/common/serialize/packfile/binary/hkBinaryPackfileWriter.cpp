@@ -143,7 +143,6 @@ void hkBinaryPackfileWriter::writeClassName(SaveContext& context, const hkClass&
 }   // namespace ns_hkBinaryPackfileWriter_writeClassName
 
 // @f4 0x1417e1020
-namespace ns_padUp {
 // 0x1417e1020
 
 extern char hkContainerHeapAllocator_s_alloc[];
@@ -165,7 +164,6 @@ extern "C" int padUp(hkStreamWriter* self, int alignment, uint8_t fillChar) {
     buf._clearAndDeallocate(alloc);
     return written;
 }
-}   // namespace ns_padUp
 
 // @f4 0x1417e1130
 namespace ns_saveFileHeader {
@@ -288,7 +286,6 @@ void saveFileHeader(Owner* owner, void* target, Config* config, uint32_t numSect
 }   // namespace ns_saveFileHeader
 
 // @f4 0x1417e1310
-namespace ns_hkArrayUtil_construct_hkPackfileSectionHeader {
 extern void hkString_memSet(uint64_t, uint64_t, uint64_t);
 
 void hkArrayUtil_construct_hkPackfileSectionHeader(int64_t t,uint32_t n)
@@ -307,7 +304,6 @@ void hkArrayUtil_construct_hkPackfileSectionHeader(int64_t t,uint32_t n)
   }
   return;
 }
-}   // namespace ns_hkArrayUtil_construct_hkPackfileSectionHeader
 
 // @f4 0x1417e13f0
 namespace ns_hkArrayUtil_destruct_hkRelocationInfo {
@@ -401,7 +397,6 @@ int getArraySizeInBytes_hkPackfileSectionHeader(hkArray<hkPackfileSectionHeader,
 }   // namespace ns_getArraySizeInBytes_hkPackfileSectionHeader
 
 // @f4 0x1417e1440
-namespace ns_hkMemUtil_memCpyOneAligned_32_8 {
 // src: PC_PDB_2019 0x1417e1440
 
 extern "C" void hkMemUtil_memCpyOneAligned_32_8(void* dst, const void* src)
@@ -415,7 +410,6 @@ extern "C" void hkMemUtil_memCpyOneAligned_32_8(void* dst, const void* src)
         s += 8;
     }
 }
-}   // namespace ns_hkMemUtil_memCpyOneAligned_32_8
 
 // @f4 0x1417e1470
 namespace ns_hkArray_WriteLocation_hkContainerHeapAllocator_ctor {
@@ -857,7 +851,6 @@ hkBinaryPackfileWriter::SaveContext::~SaveContext() throw() {}
 }   // namespace ns_hkBinaryPackfileWriter_SaveContext_dtor
 
 // @f4 0x1417e18d0
-namespace ns_hkBinaryPackfileWriter_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -871,7 +864,6 @@ void hkBinaryPackfileWriter_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkBinaryPackfileWriter_operator_delete
 
 // @f4 0x1417e1920
 namespace ns_hkRelocationInfo_operator_delete {
@@ -892,7 +884,6 @@ void hkRelocationInfo_operator_delete(int64_t argument1)
 }   // namespace ns_hkRelocationInfo_operator_delete
 
 // @f4 0x1417e1960
-namespace ns_hkSubStreamWriter_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -906,7 +897,6 @@ void hkSubStreamWriter_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkSubStreamWriter_operator_delete
 
 // @f4 0x1417e1a10
 namespace ns_hkBinaryPackfileWriter_scalar_deleting_dtor {
@@ -2114,7 +2104,6 @@ template hkResult hkPointerMap<ConstVoidPtr, int, hkContainerHeapAllocator>::get
 }   // namespace ns_hkPointerMap_void_int_hkContainerHeapAllocator_get
 
 // @f4 0x1417e2470
-namespace ns_hkStringMap_unsigned_int_hkContainerHeapAllocator_hasKey {
 extern uint64_t hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(uint64_t, uint64_t);
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(uint64_t, uint64_t, uint64_t);
 
@@ -2126,7 +2115,6 @@ uint64_t hkStringMap_unsigned_int_hkContainerHeapAllocator_hasKey(uint64_t argum
   hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(findKey));
   return argument2;
 }
-}   // namespace ns_hkStringMap_unsigned_int_hkContainerHeapAllocator_hasKey
 
 // @f4 0x1417e24b0
 namespace ns_hkSubStreamWriter_isOk {
@@ -2651,7 +2639,6 @@ template void hkArray<hkRelocationInfo, hkContainerHeapAllocator>::setSize(int n
 }   // namespace ns_hkArray_hkRelocationInfo_hkContainerHeapAllocator_setSize
 
 // @f4 0x1417e28e0
-namespace ns_hkArray_hkRelocationInfo_Finish_hkContainerHeapAllocator_swap {
 void hkArray_hkRelocationInfo_Finish_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -2668,10 +2655,8 @@ void hkArray_hkRelocationInfo_Finish_hkContainerHeapAllocator_swap(uint64_t *sel
   *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
-}   // namespace ns_hkArray_hkRelocationInfo_Finish_hkContainerHeapAllocator_swap
 
 // @f4 0x1417e2910
-namespace ns_hkArray_hkRelocationInfo_Global_hkContainerHeapAllocator_swap {
 void hkArray_hkRelocationInfo_Global_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -2688,10 +2673,8 @@ void hkArray_hkRelocationInfo_Global_hkContainerHeapAllocator_swap(uint64_t *sel
   *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
-}   // namespace ns_hkArray_hkRelocationInfo_Global_hkContainerHeapAllocator_swap
 
 // @f4 0x1417e2940
-namespace ns_hkArray_hkRelocationInfo_Import_hkContainerHeapAllocator_swap {
 void hkArray_hkRelocationInfo_Import_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -2708,7 +2691,6 @@ void hkArray_hkRelocationInfo_Import_hkContainerHeapAllocator_swap(uint64_t *sel
   *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
-}   // namespace ns_hkArray_hkRelocationInfo_Import_hkContainerHeapAllocator_swap
 
 // @f4 0x1417e2970
 namespace ns_hkSubStreamWriter_tell {

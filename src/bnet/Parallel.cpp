@@ -69,7 +69,6 @@ JobQueueHolder::~JobQueueHolder()
 }   // namespace ns_bnet_Parallel_bnet_ta_ThreadSafe_bnet_ta_NoErrorPropagation_dtor
 
 // @f4 0x1425f9610
-namespace ns_bnet_Parallel_bnet_ta_ThreadSafe_bnet_ta_NoErrorPropagation_ctor {
 extern void* bnet_Parallel_bnet_ta_ThreadSafe_bnet_ta_NoErrorPropagation_vftable_Job[];
 extern void* bnet_Parallel_bnet_ta_ThreadSafe_bnet_ta_NoErrorPropagation_vftable_IJobCollection[];
 void bnet_Composite_bnet_ta_ThreadSafe_ctor(void* apThis);
@@ -81,7 +80,6 @@ void** bnet_Parallel_bnet_ta_ThreadSafe_bnet_ta_NoErrorPropagation_ctor(void** a
 	apThis[3] = bnet_Parallel_bnet_ta_ThreadSafe_bnet_ta_NoErrorPropagation_vftable_IJobCollection;
 	return apThis;
 }
-}   // namespace ns_bnet_Parallel_bnet_ta_ThreadSafe_bnet_ta_NoErrorPropagation_ctor
 
 // @f4 0x1425fac70
 namespace ns_bnet_Parallel_bnet_ta_ThreadSafe_bnet_ta_NoErrorPropagation_DoPump {

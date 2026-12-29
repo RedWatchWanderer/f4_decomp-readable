@@ -262,7 +262,6 @@ BSDirectAtModifier::BSDirectAtModifier(hkFinishLoadedObjectFlag flag):hkbModifie
 }   // namespace ns_BSDirectAtModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f65ad0
-namespace ns_BSDirectAtModifier_activate {
 float BSDirectAtModifier_activate(uint64_t self)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x50);
@@ -277,7 +276,6 @@ float BSDirectAtModifier_activate(uint64_t self)
     *reinterpret_cast<float*>(self + 0xb8) = value3;
     return value3;
 }
-}   // namespace ns_BSDirectAtModifier_activate
 
 // @f4 0x141f65b20
 namespace ns_BSDirectAtModifier_deactivate {
@@ -361,7 +359,6 @@ void BSDirectAtModifier_getActiveEvents(Object* apThis, unsigned __int64 auiArg1
 }   // namespace ns_BSDirectAtModifier_getActiveEvents
 
 // @f4 0x141f65c20
-namespace ns_BSDirectAtModifier_handleEvent {
 extern "C" uint8_t hkbContextConstants_cEventChangedNodeStateFlagC;
 
 extern "C" void BSDirectAtModifier_handleEvent(uint8_t* self, uint8_t* obj, uint32_t* id)
@@ -378,7 +375,6 @@ extern "C" void BSDirectAtModifier_handleEvent(uint8_t* self, uint8_t* obj, uint
         self[0x150] = 1;
     }
 }
-}   // namespace ns_BSDirectAtModifier_handleEvent
 
 // @f4 0x141f65c70
 namespace ns_BSDirectAtModifier_update {

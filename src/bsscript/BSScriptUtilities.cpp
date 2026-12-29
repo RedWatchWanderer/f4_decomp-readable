@@ -10249,7 +10249,6 @@ void init_BSScript_Internal_sNativeFileNameC()
 }   // namespace ns_init_BSScript_Internal_sNativeFileNameC
 
 // @f4 0x142b48440
-namespace ns_init_BSScript_sNoneTypeC_BSScriptUtilities {
 class BSFixedString;
 
 extern BSFixedString sNoneTypeC_BSScriptUtilities;
@@ -10262,7 +10261,6 @@ void init_BSScript_sNoneTypeC_BSScriptUtilities()
     BSFixedString_ctor_char(&sNoneTypeC_BSScriptUtilities, "None");
     atexit_atonexit(atexit_BSScript_sNoneTypeC_BSScriptUtilities);
 }
-}   // namespace ns_init_BSScript_sNoneTypeC_BSScriptUtilities
 
 // @f4 0x142b48470
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptUtilities {

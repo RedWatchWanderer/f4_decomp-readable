@@ -1605,11 +1605,9 @@ SettingT<INISettingCollection> uLockedObjectMapLOD("uLockedObjectMapLOD:MapMenu"
 }   // namespace ns_init_uLockedObjectMapLOD
 
 // @f4 0x142a67c90
-namespace ns_init_uLockedTerrainLOD {
 // src: PC_PDB_2019 0x142a67c90: uLockedTerrainLOD. One definition, two functions: its dynamic initializer 0x142a67c90 and its atexit
 // destructor 0x142bbf170.
 SettingT<INISettingCollection> uLockedTerrainLOD("uLockedTerrainLOD:MapMenu", 32u);
-}   // namespace ns_init_uLockedTerrainLOD
 
 // @f4 0x142bbeef0
 namespace ns_atexit_bEnableCrossfading {
@@ -1633,11 +1631,9 @@ SettingT<INIPrefSettingCollection> fBlockLevel0Distance("fBlockLevel0Distance:Te
 }   // namespace ns_atexit_fBlockLevel0Distance
 
 // @f4 0x142bbefb0
-namespace ns_atexit_fBlockLevel1Distance {
 // src: PC_PDB_2019 0x142a67990: fBlockLevel1Distance. One definition, two functions: its dynamic initializer 0x142a67990 and its atexit
 // destructor 0x142bbefb0.
 SettingT<INIPrefSettingCollection> fBlockLevel1Distance("fBlockLevel1Distance:TerrainManager", 27876.0f);
-}   // namespace ns_atexit_fBlockLevel1Distance
 
 // @f4 0x142bbeff0
 namespace ns_atexit_fBlockLevel2Distance {
@@ -1661,11 +1657,9 @@ SettingT<INIPrefSettingCollection> fSplitDistanceMult("fSplitDistanceMult:Terrai
 }   // namespace ns_atexit_fSplitDistanceMult
 
 // @f4 0x142bbf130
-namespace ns_atexit_uLockedObjectMapLOD {
 // src: PC_PDB_2019 0x142a67c30: uLockedObjectMapLOD. One definition, two functions: its dynamic initializer 0x142a67c30 and its atexit
 // destructor 0x142bbf130.
 SettingT<INISettingCollection> uLockedObjectMapLOD("uLockedObjectMapLOD:MapMenu", 16u);
-}   // namespace ns_atexit_uLockedObjectMapLOD
 
 // @f4 0x142bbf170
 namespace ns_atexit_uLockedTerrainLOD {

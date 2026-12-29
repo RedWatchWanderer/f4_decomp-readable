@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142b0a650
-namespace ns_init_hclActionClass {
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hclActionClass[];
 
@@ -12,4 +11,3 @@ void init_hclActionClass()
 {
     hkClass_ctor(hclActionClass, "hclAction", hkReferencedObjectClass_2, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclActionClass

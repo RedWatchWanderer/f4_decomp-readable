@@ -8,7 +8,6 @@
 #include <intrin.h>
 
 // @f4 0x141bae200
-namespace ns_NiFrustum_ctor {
 // src: REASONED initializes selected object fields from the argument and defaults.
 uint8_t* InitializeFieldsFromArgumentAt18And0And8And10(uint8_t* fields, uint8_t value) {
     fields[24] = value;
@@ -17,7 +16,6 @@ uint8_t* InitializeFieldsFromArgumentAt18And0And8And10(uint8_t* fields, uint8_t 
     *reinterpret_cast<uint64_t*>(fields + 16) = 0;
     return fields;
 }
-}   // namespace ns_NiFrustum_ctor
 
 // @f4 0x141bae220
 namespace ns_NiFrustum_ctor_float {

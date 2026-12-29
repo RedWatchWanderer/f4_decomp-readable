@@ -559,11 +559,9 @@ SettingT<INISettingCollection> bUseAllNonDefaultLoadScreensFirst("bUseAllNonDefa
 }   // namespace ns_init_bUseAllNonDefaultLoadScreensFirst
 
 // @f4 0x142acc320
-namespace ns_init_fLoadingMenuSceneLightSpotFOV {
 // src: PC_PDB_2019 0x142acc320: fLoadingMenuSceneLightSpotFOV. One definition, two functions: its dynamic initializer 0x142acc320 and its atexit
 // destructor 0x142bf3a80.
 SettingT<INISettingCollection> fLoadingMenuSceneLightSpotFOV("fLoadingMenuSceneLightSpotFOV:Interface", 10.0f);
-}   // namespace ns_init_fLoadingMenuSceneLightSpotFOV
 
 // @f4 0x142acc940
 namespace ns_init_fLoadingModel_ThumbstickAxisMin {
@@ -587,11 +585,9 @@ SettingT<INISettingCollection> fLoadingModel_TriggerRepeatRate("fLoadingModel_Tr
 }   // namespace ns_init_fLoadingModel_TriggerRepeatRate
 
 // @f4 0x142accb00
-namespace ns_init_fLoadingModel_TriggerZoomSpeed {
 // src: PC_PDB_2019 0x142accb00: fLoadingModel_TriggerZoomSpeed. One definition, two functions: its dynamic initializer 0x142accb00 and its atexit
 // destructor 0x142bf3f00.
 SettingT<INISettingCollection> fLoadingModel_TriggerZoomSpeed("fLoadingModel_TriggerZoomSpeed:Interface", 0.02f);
-}   // namespace ns_init_fLoadingModel_TriggerZoomSpeed
 
 // @f4 0x142accc10
 namespace ns_init_sForcedLoadScreenEditorID {
@@ -615,11 +611,9 @@ SettingT<INISettingCollection> uLoadingModel_DelayBeforeAutoSpin("uLoadingModel_
 }   // namespace ns_init_uLoadingModel_DelayBeforeAutoSpin
 
 // @f4 0x142accdd0
-namespace ns_init_uLoadingModel_DelayBeforeSoundLoopEnds {
 // src: PC_PDB_2019 0x142accdd0: uLoadingModel_DelayBeforeSoundLoopEnds. One definition, two functions: its dynamic initializer 0x142accdd0 and its atexit
 // destructor 0x142bf4050.
 SettingT<INISettingCollection> uLoadingModel_DelayBeforeSoundLoopEnds("uLoadingModel_DelayBeforeSoundLoopEnds:Interface", 100u);
-}   // namespace ns_init_uLoadingModel_DelayBeforeSoundLoopEnds
 
 // @f4 0x142bf3400
 namespace ns_atexit_bDefRenderLoadingMenu {
@@ -643,11 +637,9 @@ SettingT<INISettingCollection> bUseAllNonDefaultLoadScreensFirst("bUseAllNonDefa
 }   // namespace ns_atexit_bUseAllNonDefaultLoadScreensFirst
 
 // @f4 0x142bf34c0
-namespace ns_atexit_fLoadingMenuSceneLight2DiffuseColorB {
 // src: PC_PDB_2019 0x142acb910: fLoadingMenuSceneLight2DiffuseColorB. One definition, two functions: its dynamic initializer 0x142acb910 and its atexit
 // destructor 0x142bf34c0.
 SettingT<INISettingCollection> fLoadingMenuSceneLight2DiffuseColorB("fLoadingMenuSceneLight2DiffuseColorB:Interface", 0.74f);
-}   // namespace ns_atexit_fLoadingMenuSceneLight2DiffuseColorB
 
 // @f4 0x142bf3500
 namespace ns_atexit_fLoadingMenuSceneLight2DiffuseColorG {
@@ -671,11 +663,9 @@ SettingT<INISettingCollection> fLoadingMenuSceneLight2DimmerValue("fLoadingMenuS
 }   // namespace ns_atexit_fLoadingMenuSceneLight2DimmerValue
 
 // @f4 0x142bf35c0
-namespace ns_atexit_fLoadingMenuSceneLight2Radius {
 // src: PC_PDB_2019 0x142acbad0: fLoadingMenuSceneLight2Radius. One definition, two functions: its dynamic initializer 0x142acbad0 and its atexit
 // destructor 0x142bf35c0.
 SettingT<INISettingCollection> fLoadingMenuSceneLight2Radius("fLoadingMenuSceneLight2Radius:Interface", 4000.0f);
-}   // namespace ns_atexit_fLoadingMenuSceneLight2Radius
 
 // @f4 0x142bf3600
 namespace ns_atexit_fLoadingMenuSceneLight2SpotFOV {
@@ -699,11 +689,9 @@ SettingT<INISettingCollection> fLoadingMenuSceneLight2Y("fLoadingMenuSceneLight2
 }   // namespace ns_atexit_fLoadingMenuSceneLight2Y
 
 // @f4 0x142bf36c0
-namespace ns_atexit_fLoadingMenuSceneLight2Z {
 // src: PC_PDB_2019 0x142acbc90: fLoadingMenuSceneLight2Z. One definition, two functions: its dynamic initializer 0x142acbc90 and its atexit
 // destructor 0x142bf36c0.
 SettingT<INISettingCollection> fLoadingMenuSceneLight2Z("fLoadingMenuSceneLight2Z:Interface", 1700.0f);
-}   // namespace ns_atexit_fLoadingMenuSceneLight2Z
 
 // @f4 0x142bf3700
 namespace ns_atexit_fLoadingMenuSceneLight3DiffuseColorB {
@@ -727,11 +715,9 @@ SettingT<INISettingCollection> fLoadingMenuSceneLight3DiffuseColorR("fLoadingMen
 }   // namespace ns_atexit_fLoadingMenuSceneLight3DiffuseColorR
 
 // @f4 0x142bf37c0
-namespace ns_atexit_fLoadingMenuSceneLight3DimmerValue {
 // src: PC_PDB_2019 0x142acbe50: fLoadingMenuSceneLight3DimmerValue. One definition, two functions: its dynamic initializer 0x142acbe50 and its atexit
 // destructor 0x142bf37c0.
 SettingT<INISettingCollection> fLoadingMenuSceneLight3DimmerValue("fLoadingMenuSceneLight3DimmerValue:Interface", 1.2f);
-}   // namespace ns_atexit_fLoadingMenuSceneLight3DimmerValue
 
 // @f4 0x142bf3800
 namespace ns_atexit_fLoadingMenuSceneLight3Radius {
@@ -755,11 +741,9 @@ SettingT<INISettingCollection> fLoadingMenuSceneLight3X("fLoadingMenuSceneLight3
 }   // namespace ns_atexit_fLoadingMenuSceneLight3X
 
 // @f4 0x142bf38c0
-namespace ns_atexit_fLoadingMenuSceneLight3Y {
 // src: PC_PDB_2019 0x142acc010: fLoadingMenuSceneLight3Y. One definition, two functions: its dynamic initializer 0x142acc010 and its atexit
 // destructor 0x142bf38c0.
 SettingT<INISettingCollection> fLoadingMenuSceneLight3Y("fLoadingMenuSceneLight3Y:Interface", -800.0f);
-}   // namespace ns_atexit_fLoadingMenuSceneLight3Y
 
 // @f4 0x142bf3900
 namespace ns_atexit_fLoadingMenuSceneLight3Z {
@@ -783,11 +767,9 @@ SettingT<INISettingCollection> fLoadingMenuSceneLightDiffuseColorG("fLoadingMenu
 }   // namespace ns_atexit_fLoadingMenuSceneLightDiffuseColorG
 
 // @f4 0x142bf39c0
-namespace ns_atexit_fLoadingMenuSceneLightDiffuseColorR {
 // src: PC_PDB_2019 0x142acc1d0: fLoadingMenuSceneLightDiffuseColorR. One definition, two functions: its dynamic initializer 0x142acc1d0 and its atexit
 // destructor 0x142bf39c0.
 SettingT<INISettingCollection> fLoadingMenuSceneLightDiffuseColorR("fLoadingMenuSceneLightDiffuseColorR:Interface", 1.0f);
-}   // namespace ns_atexit_fLoadingMenuSceneLightDiffuseColorR
 
 // @f4 0x142bf3a00
 namespace ns_atexit_fLoadingMenuSceneLightDimmerValue {
@@ -811,11 +793,9 @@ SettingT<INISettingCollection> fLoadingMenuSceneLightSpotFOV("fLoadingMenuSceneL
 }   // namespace ns_atexit_fLoadingMenuSceneLightSpotFOV
 
 // @f4 0x142bf3ac0
-namespace ns_atexit_fLoadingMenuSceneLightX {
 // src: PC_PDB_2019 0x142acc390: fLoadingMenuSceneLightX. One definition, two functions: its dynamic initializer 0x142acc390 and its atexit
 // destructor 0x142bf3ac0.
 SettingT<INISettingCollection> fLoadingMenuSceneLightX("fLoadingMenuSceneLightX:Interface", -1800.0f);
-}   // namespace ns_atexit_fLoadingMenuSceneLightX
 
 // @f4 0x142bf3b00
 namespace ns_atexit_fLoadingMenuSceneLightY {
@@ -839,11 +819,9 @@ SettingT<INISettingCollection> fLoadingModel_DefaultSpinRate("fLoadingModel_Defa
 }   // namespace ns_atexit_fLoadingModel_DefaultSpinRate
 
 // @f4 0x142bf3bc0
-namespace ns_atexit_fLoadingModel_KeyToPanSpeed {
 // src: PC_PDB_2019 0x142acc550: fLoadingModel_KeyToPanSpeed. One definition, two functions: its dynamic initializer 0x142acc550 and its atexit
 // destructor 0x142bf3bc0.
 SettingT<INISettingCollection> fLoadingModel_KeyToPanSpeed("fLoadingModel_MouseToRotateSpeed:Interface", 0.005f);
-}   // namespace ns_atexit_fLoadingModel_KeyToPanSpeed
 
 // @f4 0x142bf3c00
 namespace ns_atexit_fLoadingModel_MaxScreenThresholdX {
@@ -867,11 +845,9 @@ SettingT<INISettingCollection> fLoadingModel_MaxZoomDistance("fLoadingModel_MaxZ
 }   // namespace ns_atexit_fLoadingModel_MaxZoomDistance
 
 // @f4 0x142bf3cc0
-namespace ns_atexit_fLoadingModel_MinScreenThresholdX {
 // src: PC_PDB_2019 0x142acc710: fLoadingModel_MinScreenThresholdX. One definition, two functions: its dynamic initializer 0x142acc710 and its atexit
 // destructor 0x142bf3cc0.
 SettingT<INISettingCollection> fLoadingModel_MinScreenThresholdX("fLoadingModel_MinScreenThresholdX:Interface", 0.15f);
-}   // namespace ns_atexit_fLoadingModel_MinScreenThresholdX
 
 // @f4 0x142bf3d00
 namespace ns_atexit_fLoadingModel_MinScreenThresholdY {
@@ -895,11 +871,9 @@ SettingT<INISettingCollection> fLoadingModel_MouseToRotateSpeed("fLoadingModel_M
 }   // namespace ns_atexit_fLoadingModel_MouseToRotateSpeed
 
 // @f4 0x142bf3dc0
-namespace ns_atexit_fLoadingModel_MouseToZoomSpeed {
 // src: PC_PDB_2019 0x142acc8d0: fLoadingModel_MouseToZoomSpeed. One definition, two functions: its dynamic initializer 0x142acc8d0 and its atexit
 // destructor 0x142bf3dc0.
 SettingT<INISettingCollection> fLoadingModel_MouseToZoomSpeed("fLoadingModel_MouseToZoomSpeed:Interface", 0.025f);
-}   // namespace ns_atexit_fLoadingModel_MouseToZoomSpeed
 
 // @f4 0x142bf3e00
 namespace ns_atexit_fLoadingModel_ThumbstickAxisMin {
@@ -923,11 +897,9 @@ SettingT<INISettingCollection> fLoadingModel_ThumbstickToRotateSpeed("fLoadingMo
 }   // namespace ns_atexit_fLoadingModel_ThumbstickToRotateSpeed
 
 // @f4 0x142bf3ec0
-namespace ns_atexit_fLoadingModel_TriggerRepeatRate {
 // src: PC_PDB_2019 0x142acca90: fLoadingModel_TriggerRepeatRate. One definition, two functions: its dynamic initializer 0x142acca90 and its atexit
 // destructor 0x142bf3ec0.
 SettingT<INISettingCollection> fLoadingModel_TriggerRepeatRate("fLoadingModel_TriggerRepeatRate:Interface", 0.016666f);
-}   // namespace ns_atexit_fLoadingModel_TriggerRepeatRate
 
 // @f4 0x142bf3f00
 namespace ns_atexit_fLoadingModel_TriggerZoomSpeed {
@@ -951,11 +923,9 @@ SettingT<INISettingCollection> sLoadScreenLUT("sLoadScreenLUT:Display", "Texture
 }   // namespace ns_atexit_sLoadScreenLUT
 
 // @f4 0x142bf4010
-namespace ns_atexit_uLoadingModel_DelayBeforeAutoSpin {
 // src: PC_PDB_2019 0x142accd70: uLoadingModel_DelayBeforeAutoSpin. One definition, two functions: its dynamic initializer 0x142accd70 and its atexit
 // destructor 0x142bf4010.
 SettingT<INISettingCollection> uLoadingModel_DelayBeforeAutoSpin("uLoadingModel_DelayBeforeAutoSpin:Interface", 1000u);
-}   // namespace ns_atexit_uLoadingModel_DelayBeforeAutoSpin
 
 // @f4 0x142bf4050
 namespace ns_atexit_uLoadingModel_DelayBeforeSoundLoopEnds {

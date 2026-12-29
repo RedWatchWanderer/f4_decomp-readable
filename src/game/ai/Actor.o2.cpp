@@ -7656,7 +7656,6 @@ uint32_t Actor_OnSetStaticPath(char* self, char* arSetStaticPathMessage)
 }   // namespace ns_Actor_OnSetStaticPath
 
 // @f4 0x140db22b0
-namespace ns_Actor_OnJump {
 void Actor_Jump(void*, float, void*, void*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -7666,7 +7665,6 @@ uint32_t Actor_OnJump(void* self, char* arJumpMessage, void* arg2, void* arg3)
     Actor_Jump(self, value1, arg2, arg3);
     return 1;
 }
-}   // namespace ns_Actor_OnJump
 
 // @f4 0x140db22d0
 namespace ns_Actor_OnApproachDoor {
@@ -21334,7 +21332,6 @@ unsigned int Actor_lambda_765c7404_operator_call(Object* apThis, Arg1* apArg1)
 }   // namespace ns_Actor_lambda_765c7404_operator_call
 
 // @f4 0x140dc7830
-namespace ns_Actor_lambda_74ec4ce6_operator_call {
 extern "C" {
     void EquippedWeaponData_ReleaseSounds(void* param_rcx, uint32_t param_edx);
 }
@@ -21345,7 +21342,6 @@ int32_t Actor_lambda_74ec4ce6_operator_call(void* self, void* arEquippedWeapon)
     EquippedWeaponData_ReleaseSounds(param_rcx_ptr, 0);
     return 1;
 }
-}   // namespace ns_Actor_lambda_74ec4ce6_operator_call
 
 // @f4 0x140dc7850
 namespace ns_Actor_lambda_74ec4ce6_helper_func_cdecl {

@@ -53,7 +53,6 @@ float TESRegionNoiseFunction::InterpolatedNoise(float afX, float afY, float (*No
 }   // namespace ns_TESRegionNoiseFunction_InterpolatedNoise
 
 // @f4 0x1402936a0
-namespace ns_TESRegionNoiseFunction_GetBasicNoise1 {
 // src: reasoned name (one of the four integer noise functions TESRegionNoiseFunction::GetValue chooses from)
 // Returns a repeatable pseudo-random value from 0 to 1 for a lattice point.
 float IntegerNoise1(int x, int y)
@@ -62,10 +61,8 @@ float IntegerNoise1(int x, int y)
     n = (n << 13) ^ n;
     return static_cast<float>((n * (n * n * 15731 + 789221) + -771171059) & 0x7fffffff) * 9.313225746154785e-10f;
 }
-}   // namespace ns_TESRegionNoiseFunction_GetBasicNoise1
 
 // @f4 0x1402936e0
-namespace ns_TESRegionNoiseFunction_GetBasicNoise2 {
 // src: reasoned name (one of the four integer noise functions TESRegionNoiseFunction::GetValue chooses from)
 // Returns a repeatable pseudo-random value from 0 to 1 for a lattice point.
 float IntegerNoise2(int x, int y)
@@ -74,10 +71,8 @@ float IntegerNoise2(int x, int y)
     n = (n << 13) ^ n;
     return static_cast<float>((n * (n * n * 16931 + 787547) + -777451125) & 0x7fffffff) * 9.313281257306016e-10f;
 }
-}   // namespace ns_TESRegionNoiseFunction_GetBasicNoise2
 
 // @f4 0x140293720
-namespace ns_TESRegionNoiseFunction_GetBasicNoise3 {
 // src: reasoned name (one of the four integer noise functions TESRegionNoiseFunction::GetValue chooses from)
 // Returns a repeatable pseudo-random value from 0 to 1 for a lattice point.
 float IntegerNoise3(int x, int y)
@@ -86,10 +81,8 @@ float IntegerNoise3(int x, int y)
     n = (n << 13) ^ n;
     return static_cast<float>((n * (n * n * 15217 + 786553) + -777471469) & 0x7fffffff) * 9.313393389831504e-10f;
 }
-}   // namespace ns_TESRegionNoiseFunction_GetBasicNoise3
 
 // @f4 0x140293760
-namespace ns_TESRegionNoiseFunction_GetBasicNoise4 {
 // src: reasoned name, the integer lattice noise beside TESRegionNoiseFunction
 float RegionLatticeNoise(int aiX, int aiY)
 {
@@ -97,7 +90,6 @@ float RegionLatticeNoise(int aiX, int aiY)
     n = (n << 13) ^ n;
     return ((n * (n * n * 14423 + 781211) - 777449287) & 0x7fffffff) * (1.0f / 1073714432.0f);
 }
-}   // namespace ns_TESRegionNoiseFunction_GetBasicNoise4
 
 // @f4 0x140293800
 namespace ns_TESRegionNoiseFunction_GetValue_NiPoint2 {
@@ -123,7 +115,6 @@ void TESRegionNoiseFunction_GetValue_NiPoint2_Object::TESRegionNoiseFunction_Get
 }   // namespace ns_TESRegionNoiseFunction_GetValue_NiPoint2
 
 // @f4 0x140293830
-namespace ns_TESRegionNoiseFunction_GetValue_TESRegionPoint {
 // src: reasoned — signature derived from the caller argument registers and the callee prologue.
 extern float TESRegionNoiseFunction_GetValue_float(void* owner, float x, float y, unsigned char flag, char mode);
 
@@ -134,7 +125,6 @@ float TESRegionNoiseFunction_GetValue_TESRegionPoint(void* owner, float* params,
         return 0.0f;
     return TESRegionNoiseFunction_GetValue_float(owner, params[0], params[1], (unsigned char)flag, mode);
 }
-}   // namespace ns_TESRegionNoiseFunction_GetValue_TESRegionPoint
 
 // @f4 0x140293870
 namespace ns_TESRegionNoiseFunction_GetValue_float {
@@ -375,7 +365,6 @@ float TESRegionNoiseFunction::GetValue(float x, float y, bool interpolate, bool 
 }   // namespace ns_TESRegionNoiseFunction_GetValue_float
 
 // @f4 0x140294430
-namespace ns_TESRegionNoiseFunction_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -401,4 +390,3 @@ void* TESRegionNoiseFunction_scalar_deleting_dtor(PolymorphicObject* object, uin
 
     return object;
 }
-}   // namespace ns_TESRegionNoiseFunction_scalar_deleting_dtor

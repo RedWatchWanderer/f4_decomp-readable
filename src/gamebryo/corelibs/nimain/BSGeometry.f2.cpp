@@ -113,7 +113,6 @@ void BSGeometry::UpdateWorldBound() {
 }   // namespace ns_BSGeometry_UpdateWorldBound
 
 // @f4 0x142aef0f0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSGeometry {
 extern float real_3f758559;
 extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_BSGeometry;
@@ -125,10 +124,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSGeometry()
     float factor = real_3f800a31;
     ISQRT_ADDITIVE_CONSTANT_BSGeometry = factor / sqrtf(divisor);
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSGeometry
 
 // @f4 0x142aef110
-namespace ns_init_ISQRT_FACTOR_BSGeometry {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -146,4 +143,3 @@ void init_ISQRT_FACTOR_BSGeometry()
 
     ISQRT_FACTOR_BSGeometry = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_BSGeometry

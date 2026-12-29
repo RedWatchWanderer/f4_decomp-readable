@@ -454,7 +454,6 @@ uint32_t BSTArray_Add_BGSProcedureRange(UInt32Array* array, const uint32_t* valu
 }   // namespace ns_BSTArray_Add_BGSProcedureRange
 
 // @f4 0x1400241b0
-namespace ns_BSTArray_InitialReserve_BGSProcedureRangeExecState {
 void BSTArrayBase_InitialReserve(void*, void*, uint32_t, uint32_t);
 
 void BSTArray_InitialReserve_BGSProcedureRangeExecState(void* self, uint32_t count)
@@ -462,7 +461,6 @@ void BSTArray_InitialReserve_BGSProcedureRangeExecState(void* self, uint32_t cou
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)self);
     BSTArrayBase_InitialReserve((char*)self + 0x10, &functor, count, 0x1c);
 }
-}   // namespace ns_BSTArray_InitialReserve_BGSProcedureRangeExecState
 
 // @f4 0x140024230
 namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Insert {

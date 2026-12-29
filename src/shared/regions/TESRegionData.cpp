@@ -96,7 +96,6 @@ bool SetPercentageIfValid(Record* record, unsigned char value)
 }   // namespace ns_TESRegionData_SetPriority
 
 // @f4 0x14028c530
-namespace ns_TESRegionData_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -122,15 +121,12 @@ void* TESRegionData_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fla
 
     return object;
 }
-}   // namespace ns_TESRegionData_scalar_deleting_dtor
 
 // @f4 0x14028c580
-namespace ns_TESRegionData_Initialize {
 // Does nothing (an empty override or callback).
 void TESRegionData_Initialize()
 {
 }
-}   // namespace ns_TESRegionData_Initialize
 
 // @f4 0x14028c590
 namespace ns_TESRegionData_SetOverride {

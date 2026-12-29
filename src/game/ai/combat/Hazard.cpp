@@ -694,7 +694,6 @@ void LocalHazard::Hazard_dtor()
 }   // namespace ns_Hazard_dtor
 
 // @f4 0x140fbb810
-namespace ns_Hazard_Kill {
 uint64_t TaskQueueInterface_QueueKillHazard(uint64_t, uint64_t);
 
 extern uint64_t TaskQueueInterface_pInstance;
@@ -710,7 +709,6 @@ void Hazard_Kill(uint64_t self)
     TaskQueueInterface_QueueKillHazard(value3, self);
     return;
 }
-}   // namespace ns_Hazard_Kill
 
 // @f4 0x140fbb8d0
 namespace ns_Hazard_Release3DRelatedData {
@@ -1827,7 +1825,6 @@ bool Hazard_IsEditorCreated(void* object)
 }   // namespace ns_Hazard_IsEditorCreated
 
 // @f4 0x140fbc090
-namespace ns_Hazard_IsPermanent {
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 bool TESDataHandler_IsFormIDCreated(void* registry, int index);
@@ -1836,7 +1833,6 @@ bool Hazard_IsPermanent(void* object)
 {
     return !TESDataHandler_IsFormIDCreated((void*)BSTSingletonSDMBase_pinstanceS_TESDataHandler, *(int *)&((fields::Hazard *)object)->iFormID);
 }
-}   // namespace ns_Hazard_IsPermanent
 
 // @f4 0x140fbc120
 namespace ns_Hazard_HandleInitializeHazard3D {
@@ -2693,7 +2689,6 @@ namespace
 }   // namespace ns_PerformRadiusCheck
 
 // @f4 0x140fbc8f0
-namespace ns_Hazard_lambda_775c0392_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -2703,7 +2698,6 @@ bool Hazard_lambda_775c0392_operator_call(unsigned int* apValue, void** appObjec
 		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_Hazard_lambda_775c0392_operator_call
 
 // @f4 0x140fbc970
 namespace ns_Hazard_lambda_d5b7ebda_operator_call {
@@ -2779,7 +2773,6 @@ bool Hazard_lambda_cf73f06b_helper_func_cdecl(ManagedObject* const& object)
 }   // namespace ns_Hazard_lambda_cf73f06b_helper_func_cdecl
 
 // @f4 0x140fbcb50
-namespace ns_Hazard_lambda_c159825e_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -2789,7 +2782,6 @@ bool Hazard_lambda_c159825e_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_Hazard_lambda_c159825e_operator_call
 
 // @f4 0x140fbcb70
 namespace ns_Hazard_lambda_c159825e_helper_func_cdecl {
@@ -3002,7 +2994,6 @@ bool UIntArray::IsInArray_Hazard(const uint32_t& a_item) const
 }   // namespace ns_IsInArray_BSPointerHandle_Hazard_BSUntypedPointerHandle_21_5_ArrayEqualFunctor
 
 // @f4 0x140fbd220
-namespace ns_IsInArray_Hazard {
 // src: REASONED reports whether an entry has a matching key.
 bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const uint32_t* key) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -3015,7 +3006,6 @@ bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const uint
     }
     return result != UINT32_MAX;
 }
-}   // namespace ns_IsInArray_Hazard
 
 // @f4 0x140fbd280
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSHazard {
@@ -3480,7 +3470,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hazard
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hazard
 
 // @f4 0x142ab53b0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Hazard {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -3488,7 +3477,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Hazard
 
 // @f4 0x142ab53c0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Hazard {
@@ -3524,7 +3512,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Hazard()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Hazard
 
 // @f4 0x142ab53f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Hazard {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Hazard();
 
@@ -3532,7 +3519,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Hazard()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Hazard);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Hazard
 
 // @f4 0x142ab5400
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Hazard {
@@ -3569,7 +3555,6 @@ void init_DEG_15_Hazard()
 }   // namespace ns_init_DEG_15_Hazard
 
 // @f4 0x142ab5440
-namespace ns_init_DEG_1_Hazard {
 extern float DEG_TO_RAD_Hazard;
 extern float DEG_1_Hazard;
 
@@ -3577,7 +3562,6 @@ void init_DEG_1_Hazard()
 {
     DEG_1_Hazard = DEG_TO_RAD_Hazard;
 }
-}   // namespace ns_init_DEG_1_Hazard
 
 // @f4 0x142ab5460
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Hazard {
@@ -3614,7 +3598,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_Hazard()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Hazard
 
 // @f4 0x142ab5510
-namespace ns_init_Movement_Constants_fSmallAngleS_Hazard {
 extern float DEG_1_Hazard;
 extern float fSmallAngleS_Hazard;
 
@@ -3622,7 +3605,6 @@ void init_Movement_Constants_fSmallAngleS_Hazard()
 {
     fSmallAngleS_Hazard = DEG_1_Hazard;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_Hazard
 
 // @f4 0x142ab5530
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Hazard {
@@ -3668,7 +3650,6 @@ void init_bhkConvert_vHk2BSScaleSC_Hazard()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_Hazard
 
 // @f4 0x142be8890
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hazard {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -3687,7 +3668,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Haz
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hazard
 
 // @f4 0x142be88f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Hazard {
@@ -3717,13 +3697,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Hazard()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Hazard
 
 // @f4 0x142be8920
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Hazard {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Hazard()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Hazard
 
 // @f4 0x142be8930
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Hazard {

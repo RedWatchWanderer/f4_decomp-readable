@@ -1137,7 +1137,6 @@ void init_bhkConvert_vHk2BSScaleSC_MovementHandlerAgentStairsHelper()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MovementHandlerAgentStairsHelper
 
 // @f4 0x142be53c0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentStairsHelper {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1152,7 +1151,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentStairsHelper
 
 // @f4 0x142be5420
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentStairsHelper {

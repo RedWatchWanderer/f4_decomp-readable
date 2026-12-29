@@ -2758,7 +2758,6 @@ void* NiTArray_scalar_deleting_dtor_NiAVObject_NiTNewInterface(void** self, uint
 }   // namespace ns_NiTArray_scalar_deleting_dtor_NiAVObject_NiTNewInterface
 
 // @f4 0x141b99fd0
-namespace ns_NiTObjectArray_NiPointer_NiAVObject_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2783,7 +2782,6 @@ void* NiTObjectArray_NiPointer_NiAVObject_scalar_deleting_dtor(void** self, uint
     }
     return self;
 }
-}   // namespace ns_NiTObjectArray_NiPointer_NiAVObject_scalar_deleting_dtor
 
 // @f4 0x141b9a040
 namespace ns_NiNode_scalar_deleting_dtor {

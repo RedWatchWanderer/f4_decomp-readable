@@ -1445,13 +1445,11 @@ void* bnet_Status_ExtServerStatusResult_StatusEntry_GetName(StandInStruct* obj)
 }   // namespace ns_bnet_Status_ExtServerStatusResult_StatusEntry_GetName
 
 // @f4 0x1425dd4d0
-namespace ns_bnet_Callback_GetOperationId_CMS {
 // Answers the block's secondary link.
 void* bnet_Callback_GetOperationId_CMS(void** block)
 {
     return block[1];
 }
-}   // namespace ns_bnet_Callback_GetOperationId_CMS
 
 // @f4 0x1425dd4e0
 namespace ns_bnet_Callback_GetOperationId_Status {
@@ -1479,13 +1477,11 @@ void* bnet_impl_FixedVector_GetRefDynamicBuffer_CMS_Message_5_BSCoreServicesMana
 }   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_CMS_Message_5_BSCoreServicesManager_2
 
 // @f4 0x1425dd510
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_Status_BSCoreServicesManager {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_Status_BSCoreServicesManager(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_Status_BSCoreServicesManager
 
 // @f4 0x1425dd520
 namespace ns_bnet_Callback_GetStatus_CMS {
@@ -2270,12 +2266,10 @@ void* std_Callable_base_lambda_d63480f7_0_Get_BSCoreServicesManager(void* object
 }   // namespace ns_std_Callable_base_lambda_d63480f7_0_Get_BSCoreServicesManager
 
 // @f4 0x1425dd9d0
-namespace ns_std_Callable_base_lambda_d63480f7_0_Get_BSCoreServicesManager_2 {
 void* std_Callable_base_lambda_d63480f7_0_Get_BSCoreServicesManager_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_d63480f7_0_Get_BSCoreServicesManager_2
 
 // @f4 0x1425dd9e0
 namespace ns_std_Func_impl_Get_lambda_b868380e {
@@ -2467,7 +2461,6 @@ void* std_allocator_allocate_lambda_b868380e(void* self, size_t count) {
 }   // namespace ns_std_allocator_allocate_lambda_b868380e
 
 // @f4 0x1425ddc10
-namespace ns_std_allocator_allocate_lambda_d63480f7 {
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 extern "C" void MemoryManager_UpdateInitState(MemoryManager* mm, int* state);
@@ -2486,7 +2479,6 @@ void* std_allocator_allocate_BSExternalServerStatusInfo(void* self, size_t count
     }
     return ptr;
 }
-}   // namespace ns_std_allocator_allocate_lambda_d63480f7
 
 // @f4 0x1425ddce0
 namespace ns_std_allocator_deallocate_lambda_b868380e {
@@ -2747,7 +2739,6 @@ void init_DEG_10_BSCoreServicesManager()
 }   // namespace ns_init_DEG_10_BSCoreServicesManager
 
 // @f4 0x142b42fb0
-namespace ns_init_DEG_120_BSCoreServicesManager {
 extern float DEG_1_BSCoreServicesManager;
 extern float real_42f00000;
 extern float DEG_120_BSCoreServicesManager;
@@ -2756,7 +2747,6 @@ void init_DEG_120_BSCoreServicesManager()
 {
 	DEG_120_BSCoreServicesManager = real_42f00000 * DEG_1_BSCoreServicesManager;
 }
-}   // namespace ns_init_DEG_120_BSCoreServicesManager
 
 // @f4 0x142b42fd0
 namespace ns_init_DEG_135_BSCoreServicesManager {
@@ -2795,7 +2785,6 @@ void init_DEG_15_BSCoreServicesManager()
 }   // namespace ns_init_DEG_15_BSCoreServicesManager
 
 // @f4 0x142b43030
-namespace ns_init_DEG_180_BSCoreServicesManager {
 extern float DEG_1_BSCoreServicesManager;
 extern float real_43340000;
 extern float DEG_180_BSCoreServicesManager;
@@ -2804,7 +2793,6 @@ void init_DEG_180_BSCoreServicesManager()
 {
 	DEG_180_BSCoreServicesManager = real_43340000 * DEG_1_BSCoreServicesManager;
 }
-}   // namespace ns_init_DEG_180_BSCoreServicesManager
 
 // @f4 0x142b43050
 namespace ns_init_DEG_1_BSCoreServicesManager {
@@ -2842,7 +2830,6 @@ void init_DEG_30_BSCoreServicesManager()
 }   // namespace ns_init_DEG_30_BSCoreServicesManager
 
 // @f4 0x142b430b0
-namespace ns_init_DEG_360_BSCoreServicesManager {
 extern float DEG_1_BSCoreServicesManager;
 extern float real_43b40000;
 extern float DEG_360_BSCoreServicesManager;
@@ -2851,7 +2838,6 @@ void init_DEG_360_BSCoreServicesManager()
 {
 	DEG_360_BSCoreServicesManager = real_43b40000 * DEG_1_BSCoreServicesManager;
 }
-}   // namespace ns_init_DEG_360_BSCoreServicesManager
 
 // @f4 0x142b430d0
 namespace ns_init_DEG_45_BSCoreServicesManager {
@@ -2890,7 +2876,6 @@ void init_DEG_60_BSCoreServicesManager()
 }   // namespace ns_init_DEG_60_BSCoreServicesManager
 
 // @f4 0x142b43130
-namespace ns_init_DEG_75_BSCoreServicesManager {
 extern float DEG_1_BSCoreServicesManager;
 extern float real_42960000;
 extern float DEG_75_BSCoreServicesManager;
@@ -2899,7 +2884,6 @@ void init_DEG_75_BSCoreServicesManager()
 {
 	DEG_75_BSCoreServicesManager = real_42960000 * DEG_1_BSCoreServicesManager;
 }
-}   // namespace ns_init_DEG_75_BSCoreServicesManager
 
 // @f4 0x142b43150
 namespace ns_init_DEG_90_BSCoreServicesManager {
@@ -2940,7 +2924,6 @@ int RegisterExitDestructor_std_Iostream_error_category()
 }   // namespace ns_init_DEG_90_4
 
 // @f4 0x142b43190
-namespace ns_init_std_Error_objects_int_System_object_6 {
 void atexit_std_Error_objects_int_System_object_7();
 int atexit_atonexit(void (*fn)());
 
@@ -2950,7 +2933,6 @@ int RegisterExitDestructor_std_System_error_category()
 {
     return atexit_atonexit(atexit_std_Error_objects_int_System_object_7);
 }
-}   // namespace ns_init_std_Error_objects_int_System_object_6
 
 // @f4 0x142b431a0
 namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_6 {
@@ -2984,7 +2966,6 @@ void bnet_Allocator_ctor_caller()
 }   // namespace ns_bnet_Allocator_ctor_caller
 
 // @f4 0x142b431d0
-namespace ns_init_std_Error_objects_int_Generic_object_5 {
 void atexit_std_Error_objects_int_Generic_object_5();
 int atexit_atonexit(void (*fn)());
 
@@ -2994,7 +2975,6 @@ int RegisterExitDestructor_std_Generic_error_category()
 {
     return atexit_atonexit(atexit_std_Error_objects_int_Generic_object_5);
 }
-}   // namespace ns_init_std_Error_objects_int_Generic_object_5
 
 // @f4 0x142b431e0
 namespace ns_init_std_Error_objects_int_Iostream_object_5 {
@@ -3033,14 +3013,12 @@ void init_std_num_put_id_char_back_insert_iterator_basic_string_7()
 }   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_7
 
 // @f4 0x142b43210
-namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_7 {
 extern void* std_num_put_id_wchar_t;
 
 void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_7()
 {
     std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_7
 
 // @f4 0x142b43220
 namespace ns_init_std_Error_objects_int_Generic_object_6 {
@@ -3081,14 +3059,12 @@ void init_std_Error_objects_int_System_object()
 }   // namespace ns_init_std_Error_objects_int_System_object_8
 
 // @f4 0x142b43250
-namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_8 {
 extern void* std_num_put_id_char;
 
 void init_std_num_put_id_char_back_insert_iterator_basic_string_8()
 {
     std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_8
 
 // @f4 0x142b43260
 namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_8 {
@@ -3127,7 +3103,6 @@ int RegisterExitDestructor_std_Iostream_error_category()
 }   // namespace ns_init_std_Error_objects_int_Iostream_object_7
 
 // @f4 0x142c04c00
-namespace ns_atexit_DEG_90_5 {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char std_error_category_vftable;
@@ -3137,7 +3112,6 @@ void atexit_DEG_90_5()
 {
     std_Error_objects_int_Generic_object = &std_error_category_vftable;
 }
-}   // namespace ns_atexit_DEG_90_5
 
 // @f4 0x142c04c10
 namespace ns_atexit_DEG_90_6 {
@@ -3179,7 +3153,6 @@ void atexit_std_Error_objects_int_Generic_object_5()
 }   // namespace ns_atexit_std_Error_objects_int_Generic_object_5
 
 // @f4 0x142c04c40
-namespace ns_atexit_std_Error_objects_int_Iostream_object_5 {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char std_error_category_vftable;
@@ -3189,7 +3162,6 @@ void atexit_std_Error_objects_int_Iostream_object_5()
 {
     std_Error_objects_int_Iostream_object = &std_error_category_vftable;
 }
-}   // namespace ns_atexit_std_Error_objects_int_Iostream_object_5
 
 // @f4 0x142c04c50
 namespace ns_atexit_std_Error_objects_int_System_object_8 {
@@ -3231,7 +3203,6 @@ void atexit_std_Error_objects_int_Iostream_object_6()
 }   // namespace ns_atexit_std_Error_objects_int_Iostream_object_6
 
 // @f4 0x142c04c80
-namespace ns_atexit_std_Error_objects_int_System_object_9 {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char std_error_category_vftable;
@@ -3241,7 +3212,6 @@ void atexit_std_Error_objects_int_System_object_9()
 {
     std_Error_objects_int_System_object = &std_error_category_vftable;
 }
-}   // namespace ns_atexit_std_Error_objects_int_System_object_9
 
 // @f4 0x142c04c90
 namespace ns_atexit_std_Error_objects_int_Generic_object_7 {

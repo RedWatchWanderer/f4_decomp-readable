@@ -1953,7 +1953,6 @@ bool ActorMover_lambda_d7ad0377_helper_func_cdecl(ManagedObject* const& object)
 }   // namespace ns_ActorMover_lambda_d7ad0377_helper_func_cdecl
 
 // @f4 0x140f22f40
-namespace ns_ActorMover_lambda_a9ee9c3b_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
 int ActorMover_lambda_a9ee9c3b_operator_call(const EntryFilter* self, const void* const* entry)
@@ -1966,7 +1965,6 @@ int ActorMover_lambda_a9ee9c3b_operator_call(const EntryFilter* self, const void
     }
     return 1;
 }
-}   // namespace ns_ActorMover_lambda_a9ee9c3b_operator_call
 
 // @f4 0x140f22f80
 namespace ns_ActorMover_lambda_c46ea825_operator_call {
@@ -3536,7 +3534,6 @@ bool BSTScatterTableKernel_SetAt_ActorMover_2(ScatterTable* table, ScatterEntry*
 }   // namespace ns_BSTScatterTableKernel_SetAt_ActorMover_2
 
 // @f4 0x140f242c0
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover_2 {
 void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_value, uint32_t a_seed);
 bool BSTScatterTableKernel_SetAt_ActorMover(char* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, void* a_value, bool* a_inserted);
 void BSTScatterTableBase_Rehash_IMovementParameters(char* a_map);
@@ -3553,7 +3550,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorM
 		BSTScatterTableBase_Rehash_IMovementParameters(a_map);
 	}
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover_2
 
 // @f4 0x142aadff0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMover {
@@ -3643,7 +3639,6 @@ void init_DEG_15_ActorMover()
 }   // namespace ns_init_DEG_15_ActorMover
 
 // @f4 0x142aae090
-namespace ns_init_DEG_1_ActorMover {
 extern float DEG_TO_RAD_ActorMover;
 extern float DEG_1_ActorMover;
 
@@ -3651,7 +3646,6 @@ void init_DEG_1_ActorMover()
 {
     DEG_1_ActorMover = DEG_TO_RAD_ActorMover;
 }
-}   // namespace ns_init_DEG_1_ActorMover
 
 // @f4 0x142aae0b0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorMover {
@@ -3750,7 +3744,6 @@ void init_Movement_Constants_fSmallAngleS_ActorMover()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_ActorMover
 
 // @f4 0x142aae3a0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActorMover {
 extern float DEG_1_ActorMover;
 extern float fSmallAngleSpeedS_ActorMover;
 
@@ -3758,7 +3751,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_ActorMover()
 {
     fSmallAngleSpeedS_ActorMover = DEG_1_ActorMover;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActorMover
 
 // @f4 0x142aae3c0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_ActorMover {
@@ -3845,7 +3837,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMover()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMover
 
 // @f4 0x142be4e00
-namespace ns_atexit_autoRegisterMovementParameters {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_IMovementParameters_vftable;
@@ -3855,7 +3846,6 @@ void atexit_autoRegisterMovementParameters()
 {
     autoRegisterMovementParameters = &IBSTCreator_IMovementParameters_vftable;
 }
-}   // namespace ns_atexit_autoRegisterMovementParameters
 
 // @f4 0x142be4e10
 namespace ns_atexit_autoRegisterMovementParametersFixed {

@@ -54,10 +54,8 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdStaticTreeDynamicStorage32
 
 // @f4 0x141a83ba0
-namespace ns_finishLoadedObjecthkcdStaticTreeDynamicStorage4 {
 // src: PC_PDB_2019 0x141a83ba0
 void finishLoadedObjecthkcdStaticTreeDynamicStorage4(void*, int) {}
-}   // namespace ns_finishLoadedObjecthkcdStaticTreeDynamicStorage4
 
 // @f4 0x141a83bb0
 namespace ns_cleanupLoadedObjecthkcdStaticTreeDynamicStorage4 {
@@ -134,11 +132,9 @@ void cleanupLoadedObjecthkcdStaticTreeDynamicStorage5(Buffer* buffer)
 }   // namespace ns_cleanupLoadedObjecthkcdStaticTreeDynamicStorage5
 
 // @f4 0x141a83ca0
-namespace ns_finishLoadedObjecthkcdStaticTreeDynamicStorage6 {
 void finishLoadedObjecthkcdStaticTreeDynamicStorage6()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdStaticTreeDynamicStorage6
 
 // @f4 0x141a83cb0
 namespace ns_cleanupLoadedObjecthkcdStaticTreeDynamicStorage6 {
@@ -236,11 +232,9 @@ void cleanupLoadedObjecthkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis4(vo
 }   // namespace ns_cleanupLoadedObjecthkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis4
 
 // @f4 0x141a83da0
-namespace ns_finishLoadedObjecthkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis5 {
 void finishLoadedObjecthkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis5()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis5
 
 // @f4 0x141a83db0
 namespace ns_cleanupLoadedObjecthkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis5 {
@@ -325,11 +319,9 @@ void cleanupLoadedObjecthkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis6(vo
 }   // namespace ns_cleanupLoadedObjecthkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis6
 
 // @f4 0x141a83ea0
-namespace ns_finishLoadedObjecthkcdStaticTreeDynamicStoragehkcdStaticTreeCodecRaw {
 void finishLoadedObjecthkcdStaticTreeDynamicStoragehkcdStaticTreeCodecRaw()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdStaticTreeDynamicStoragehkcdStaticTreeCodecRaw
 
 // @f4 0x141a83eb0
 namespace ns_cleanupLoadedObjecthkcdStaticTreeDynamicStoragehkcdStaticTreeCodecRaw {
@@ -885,7 +877,6 @@ void hkClassInit_hkcdStaticTreeDynamicStorage32()
 }   // namespace ns_init_hkcdStaticTreeDynamicStorage32Class
 
 // @f4 0x142ae8cf0
-namespace ns_init_hkcdStaticTreeDynamicStorage4Class {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -908,7 +899,6 @@ void hkClassInit_hkcdStaticTreeDynamicStorage4()
     hkClass_ctor(&hkcdStaticTreeDynamicStorage4Class, "hkcdStaticTreeDynamicStorage4", &hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis4Class, 0x10, 0, 0,
                   0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdStaticTreeDynamicStorage4Class
 
 // @f4 0x142ae8d50
 namespace ns_init_hkcdStaticTreeDynamicStorage5Class {
@@ -937,7 +927,6 @@ void hkClassInit_hkcdStaticTreeDynamicStorage5()
 }   // namespace ns_init_hkcdStaticTreeDynamicStorage5Class
 
 // @f4 0x142ae8db0
-namespace ns_init_hkcdStaticTreeDynamicStorage6Class {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -960,7 +949,6 @@ void hkClassInit_hkcdStaticTreeDynamicStorage6()
     hkClass_ctor(&hkcdStaticTreeDynamicStorage6Class, "hkcdStaticTreeDynamicStorage6", &hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis6Class, 0x10, 0, 0,
                   0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdStaticTreeDynamicStorage6Class
 
 // @f4 0x142ae8e10
 namespace ns_init_hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis4Class {
@@ -976,7 +964,6 @@ void init_hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis4Class()
 }   // namespace ns_init_hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis4Class
 
 // @f4 0x142ae8e70
-namespace ns_init_hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis5Class {
 extern unsigned char hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis5_typenameClass_Members[];
 extern unsigned char hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis5Class[];
 
@@ -986,7 +973,6 @@ void init_hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis5Class()
 {
     hkClass_ctor(hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis5Class, "hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis5", 0, 16, 0, 0, 0, 0, hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis5_typenameClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis5Class
 
 // @f4 0x142ae8ed0
 namespace ns_init_hkcdStaticTreeDynamicStoragehkcdStaticTreeCodec3Axis6Class {

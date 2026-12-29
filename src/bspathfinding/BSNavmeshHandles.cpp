@@ -82,7 +82,6 @@ int BSNavmeshTriHandle_Print(const Location* location, char* buffer, uint32_t si
 }   // namespace ns_BSNavmeshTriHandle_Print
 
 // @f4 0x1425553f0
-namespace ns_BSNavmeshEdgeHandle_ctor {
 void* BSNavmesh_QNavmeshInfo(void* navmesh);
 
 // Copies a navmesh location: the navmesh through BSNavmesh_QNavmeshInfo, the 16-bit index at +0x8 and the 32-bit value at +0x10.
@@ -93,7 +92,6 @@ char* BSNavmeshEdgeHandle_ctor(char* target, const char* source)
     *reinterpret_cast<uint32_t*>(target + 0x10) = *reinterpret_cast<const uint32_t*>(source + 0x10);
     return target;
 }
-}   // namespace ns_BSNavmeshEdgeHandle_ctor
 
 // @f4 0x142555430
 namespace ns_BSNavmeshEdgeHandle_Print {

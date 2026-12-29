@@ -4152,11 +4152,9 @@ SettingT<GameSettingCollection> iFavoritesDisplayTime("iFavoritesDisplayTime:Int
 }   // namespace ns_init_iFavoritesDisplayTime
 
 // @f4 0x142ac94b0
-namespace ns_init_iHUDColorAltWarningB {
 // src: PC_PDB_2019 0x142ac94b0: iHUDColorAltWarningB. One definition, two functions: its dynamic initializer 0x142ac94b0 and its atexit
 // destructor 0x142bf2210.
 SettingT<INISettingCollection> iHUDColorAltWarningB("iHUDColorAltWarningB:Interface", 0);
-}   // namespace ns_init_iHUDColorAltWarningB
 
 // @f4 0x142ac9510
 namespace ns_init_iHUDColorAltWarningG {
@@ -4180,11 +4178,9 @@ SettingT<INISettingCollection> iHUDColorWarningG("iHUDColorWarningG:Interface", 
 }   // namespace ns_init_iHUDColorWarningG
 
 // @f4 0x142ac9840
-namespace ns_init_iHUDElementDisplayTime {
 // src: PC_PDB_2019 0x142ac9840: iHUDElementDisplayTime. One definition, two functions: its dynamic initializer 0x142ac9840 and its atexit
 // destructor 0x142bf2450.
 SettingT<GameSettingCollection> iHUDElementDisplayTime("iHUDElementDisplayTime", 5000);
-}   // namespace ns_init_iHUDElementDisplayTime
 
 // @f4 0x142ac9c80
 namespace ns_init_sPowerArmorGeometryNif {
@@ -4208,11 +4204,9 @@ SettingT<INISettingCollection> uPAEmergencyLIghtBlinkTimer("uPAEmergencyLIghtBli
 }   // namespace ns_init_uPAEmergencyLIghtBlinkTimer
 
 // @f4 0x142bf1bc0
-namespace ns_atexit_bShowAAAAPattern {
 // src: PC_PDB_2019 0x142ac8ee0: bShowAAAAPattern. One definition, two functions: its dynamic initializer 0x142ac8ee0 and its atexit
 // destructor 0x142bf1bc0.
 SettingT<INISettingCollection> bShowAAAAPattern("bShowAAAAPattern:Interface", false);
-}   // namespace ns_atexit_bShowAAAAPattern
 
 // @f4 0x142bf1f90
 namespace ns_atexit_fPAEmergencyLightBlinkPercent {
@@ -4236,11 +4230,9 @@ SettingT<INISettingCollection> fShadedBackgroundDimFactor("fShadedBackgroundDimF
 }   // namespace ns_atexit_fShadedBackgroundDimFactor
 
 // @f4 0x142bf2050
-namespace ns_atexit_fUIPowerArmorGeometry_TranslateX16x10 {
 // src: PC_PDB_2019 0x142ac9130: fUIPowerArmorGeometry_TranslateX16x10. One definition, two functions: its dynamic initializer 0x142ac9130 and its atexit
 // destructor 0x142bf2050.
 SettingT<INISettingCollection> fUIPowerArmorGeometry_TranslateX16x10("fUIPowerArmorGeometry_TranslateX:Interface", 0.0f);
-}   // namespace ns_atexit_fUIPowerArmorGeometry_TranslateX16x10
 
 // @f4 0x142bf2090
 namespace ns_atexit_fUIPowerArmorGeometry_TranslateX {
@@ -4264,11 +4256,9 @@ SettingT<INISettingCollection> fUIPowerArmorGeometry_TranslateY("fUIPowerArmorGe
 }   // namespace ns_atexit_fUIPowerArmorGeometry_TranslateY
 
 // @f4 0x142bf2150
-namespace ns_atexit_fUIPowerArmorGeometry_TranslateZ16x10 {
 // src: PC_PDB_2019 0x142ac92f0: fUIPowerArmorGeometry_TranslateZ16x10. One definition, two functions: its dynamic initializer 0x142ac92f0 and its atexit
 // destructor 0x142bf2150.
 SettingT<INISettingCollection> fUIPowerArmorGeometry_TranslateZ16x10("fUIPowerArmorGeometry_TranslateZ:Interface", -6.5f);
-}   // namespace ns_atexit_fUIPowerArmorGeometry_TranslateZ16x10
 
 // @f4 0x142bf21d0
 namespace ns_atexit_iFavoritesDisplayTime {
@@ -4292,11 +4282,9 @@ SettingT<INISettingCollection> iHUDColorAltWarningG("iHUDColorAltWarningG:Interf
 }   // namespace ns_atexit_iHUDColorAltWarningG
 
 // @f4 0x142bf2390
-namespace ns_atexit_iHUDColorWarningB {
 // src: PC_PDB_2019 0x142ac9720: iHUDColorWarningB. One definition, two functions: its dynamic initializer 0x142ac9720 and its atexit
 // destructor 0x142bf2390.
 SettingT<INISettingCollection> iHUDColorWarningB("iHUDColorWarningB:Interface", 55);
-}   // namespace ns_atexit_iHUDColorWarningB
 
 // @f4 0x142bf23d0
 namespace ns_atexit_iHUDColorWarningG {
@@ -4320,11 +4308,9 @@ SettingT<INISettingCollection> sPowerArmorGeometryNif("sPowerArmorGeometryNif:In
 }   // namespace ns_atexit_sPowerArmorGeometryNif
 
 // @f4 0x142bf2510
-namespace ns_atexit_uLocationTextThrottleTimeMS {
 // src: PC_PDB_2019 0x142ac9ce0: uLocationTextThrottleTimeMS. One definition, two functions: its dynamic initializer 0x142ac9ce0 and its atexit
 // destructor 0x142bf2510.
 SettingT<INISettingCollection> uLocationTextThrottleTimeMS("uLocationTextThrottleTimeMS:Interface", 30000u);
-}   // namespace ns_atexit_uLocationTextThrottleTimeMS
 
 // @f4 0x142bf2550
 namespace ns_atexit_uPAEmergencyLIghtBlinkTimer {

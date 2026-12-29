@@ -1736,11 +1736,9 @@ SettingT<INISettingCollection> bDrawQuadBorders("bDrawQuadBorders:Landscape", tr
 }   // namespace ns_init_bDrawQuadBorders
 
 // @f4 0x1429cb830
-namespace ns_init_fLandBorderHeightFt {
 // src: PC_PDB_2019 0x1429cb830: fLandBorderHeightFt. One definition, two functions: its dynamic initializer 0x1429cb830 and its atexit
 // destructor 0x142b68b60.
 SettingT<INISettingCollection> fLandBorderHeightFt("fLandBorderHeightFt:Landscape", 1.0f);
-}   // namespace ns_init_fLandBorderHeightFt
 
 // @f4 0x1429cb8a0
 namespace ns_init_fLandFriction {
@@ -1764,11 +1762,9 @@ SettingT<INISettingCollection> fQuadBorderHeightFt("fQuadBorderHeightFt:Landscap
 }   // namespace ns_init_fQuadBorderHeightFt
 
 // @f4 0x1429cb9f0
-namespace ns_init_fTexturePctThreshold {
 // src: PC_PDB_2019 0x1429cb9f0: fTexturePctThreshold. One definition, two functions: its dynamic initializer 0x1429cb9f0 and its atexit
 // destructor 0x142b68c60.
 SettingT<INISettingCollection> fTexturePctThreshold("fTexturePctThreshold:Grass", 0.005f);
-}   // namespace ns_init_fTexturePctThreshold
 
 // @f4 0x1429cba60
 namespace ns_init_iLandBorder1B {
@@ -1792,11 +1788,9 @@ SettingT<INISettingCollection> iLandBorder1R("iLandBorder1R:Landscape", 255);
 }   // namespace ns_init_iLandBorder1R
 
 // @f4 0x1429cbb80
-namespace ns_init_iLandBorder2B {
 // src: PC_PDB_2019 0x1429cbb80: iLandBorder2B. One definition, two functions: its dynamic initializer 0x1429cbb80 and its atexit
 // destructor 0x142b68d60.
 SettingT<INISettingCollection> iLandBorder2B("iLandBorder2B:Landscape", 0);
-}   // namespace ns_init_iLandBorder2B
 
 // @f4 0x1429cbbe0
 namespace ns_init_iLandBorder2G {
@@ -1820,11 +1814,9 @@ SettingT<INISettingCollection> iMaxGrassTypesPerTexture("iMaxGrassTypesPerTexure
 }   // namespace ns_init_iMaxGrassTypesPerTexture
 
 // @f4 0x1429cbd00
-namespace ns_init_iQuadBorderB {
 // src: PC_PDB_2019 0x1429cbd00: iQuadBorderB. One definition, two functions: its dynamic initializer 0x1429cbd00 and its atexit
 // destructor 0x142b68e60.
 SettingT<INISettingCollection> iQuadBorderB("iQuadBorderB:Landscape", 255);
-}   // namespace ns_init_iQuadBorderB
 
 // @f4 0x1429cbd60
 namespace ns_init_iQuadBorderG {
@@ -1848,11 +1840,9 @@ SettingT<INISettingCollection> bCurrentCellOnly("bCurrentCellOnly:Landscape", fa
 }   // namespace ns_atexit_bCurrentCellOnly
 
 // @f4 0x142b68ae0
-namespace ns_atexit_bDisableLandTextureLoad {
 // src: PC_PDB_2019 0x1429cb750: bDisableLandTextureLoad. One definition, two functions: its dynamic initializer 0x1429cb750 and its atexit
 // destructor 0x142b68ae0.
 SettingT<INISettingCollection> bDisableLandTextureLoad("bDisableLandTextureLoad:Display", false);
-}   // namespace ns_atexit_bDisableLandTextureLoad
 
 // @f4 0x142b68b20
 namespace ns_atexit_bDrawQuadBorders {
@@ -1876,11 +1866,9 @@ SettingT<INISettingCollection> fLandFriction("fLandFriction:Landscape", 2.5f);
 }   // namespace ns_atexit_fLandFriction
 
 // @f4 0x142b68be0
-namespace ns_atexit_fLandTextureTilingMult {
 // src: PC_PDB_2019 0x1429cb910: fLandTextureTilingMult. One definition, two functions: its dynamic initializer 0x1429cb910 and its atexit
 // destructor 0x142b68be0.
 SettingT<INISettingCollection> fLandTextureTilingMult("fLandTextureTilingMult:Landscape", 1.5f);
-}   // namespace ns_atexit_fLandTextureTilingMult
 
 // @f4 0x142b68c20
 namespace ns_atexit_fQuadBorderHeightFt {
@@ -1904,11 +1892,9 @@ SettingT<INISettingCollection> iLandBorder1B("iLandBorder1B:Landscape", 0);
 }   // namespace ns_atexit_iLandBorder1B
 
 // @f4 0x142b68ce0
-namespace ns_atexit_iLandBorder1G {
 // src: PC_PDB_2019 0x1429cbac0: iLandBorder1G. One definition, two functions: its dynamic initializer 0x1429cbac0 and its atexit
 // destructor 0x142b68ce0.
 SettingT<INISettingCollection> iLandBorder1G("iLandBorder1G:Landscape", 255);
-}   // namespace ns_atexit_iLandBorder1G
 
 // @f4 0x142b68d20
 namespace ns_atexit_iLandBorder1R {
@@ -1932,11 +1918,9 @@ SettingT<INISettingCollection> iLandBorder2G("iLandBorder2G:Landscape", 0);
 }   // namespace ns_atexit_iLandBorder2G
 
 // @f4 0x142b68de0
-namespace ns_atexit_iLandBorder2R {
 // src: PC_PDB_2019 0x1429cbc40: iLandBorder2R. One definition, two functions: its dynamic initializer 0x1429cbc40 and its atexit
 // destructor 0x142b68de0.
 SettingT<INISettingCollection> iLandBorder2R("iLandBorder2R:Landscape", 0);
-}   // namespace ns_atexit_iLandBorder2R
 
 // @f4 0x142b68e20
 namespace ns_atexit_iMaxGrassTypesPerTexture {
@@ -1960,11 +1944,9 @@ SettingT<INISettingCollection> iQuadBorderG("iQuadBorderG:Landscape", 255);
 }   // namespace ns_atexit_iQuadBorderG
 
 // @f4 0x142b68ee0
-namespace ns_atexit_iQuadBorderR {
 // src: PC_PDB_2019 0x1429cbdc0: iQuadBorderR. One definition, two functions: its dynamic initializer 0x1429cbdc0 and its atexit
 // destructor 0x142b68ee0.
 SettingT<INISettingCollection> iQuadBorderR("iQuadBorderR:Landscape", 0);
-}   // namespace ns_atexit_iQuadBorderR
 
 // @f4 0x142b68f20
 namespace ns_atexit_sLandFactory {

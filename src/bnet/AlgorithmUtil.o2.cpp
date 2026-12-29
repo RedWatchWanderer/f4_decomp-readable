@@ -6,7 +6,6 @@
 #include <string.h>
 
 // @f4 0x1425a7fd0
-namespace ns_bnet_impl_AlgorithmUtil_BinaryFind {
 int bnet_impl_StringUtil_Compare_char(__int64, __int64);
 __int64 std_Lower_bound_StringCountryPair(__int64, __int64, __int64, int, __int64);
 
@@ -78,4 +77,3 @@ __int64 bnet_impl_AlgorithmUtil_BinaryFind(__int64 a0, __int64 a1, __int64 a2)
     v1052 = (__int64)(v1031);
     return (__int64)(v1052);
 }
-}   // namespace ns_bnet_impl_AlgorithmUtil_BinaryFind

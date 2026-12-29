@@ -11035,8 +11035,6 @@ SettingT<GameSettingCollection> iMaxAttachedArrows("iMaxAttachedArrows", 3);
 }   // namespace ns_init_iMaxAttachedArrows
 
 // @f4 0x142b54400
-namespace ns_atexit_iMaxAttachedArrows {
 // src: PC_PDB_2019 0x1429a6070: iMaxAttachedArrows. One definition, two functions: its dynamic initializer 0x1429a6070 and its atexit
 // destructor 0x142b54400.
 SettingT<GameSettingCollection> iMaxAttachedArrows("iMaxAttachedArrows", 3);
-}   // namespace ns_atexit_iMaxAttachedArrows

@@ -73,7 +73,6 @@ unsigned int* TESObjectREFR_Events_lambda_3917b636_ctor(unsigned int* self, cons
 }   // namespace ns_TESObjectREFR_Events_lambda_3917b636_ctor
 
 // @f4 0x140434000
-namespace ns_TESObjectREFR_Events_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
@@ -86,7 +85,6 @@ bool TESObjectREFR_Events_lambda_3917b636_operator_call(const uint32_t& key, voi
     }
     return false;
 }
-}   // namespace ns_TESObjectREFR_Events_lambda_3917b636_operator_call
 
 // @f4 0x140434050
 namespace ns_TESObjectREFR_Events_lambda_4b841932_operator_call {
@@ -538,7 +536,6 @@ uint32_t CachedValue::GetValue()
 }   // namespace ns_TESHitEvent_GetProjectileFormID
 
 // @f4 0x1404347b0
-namespace ns_TESObjectREFR_Events_RegisterForEventProcessed {
 struct Object;
 struct Owner;
 Owner* QSource_BGSEventProcessedEvent(Object* object);
@@ -549,7 +546,6 @@ void TESObjectREFR_Events_RegisterForEventProcessed(Object* object)
 {
     BSTEventSource_BGSEventProcessedEvent_RegisterSink(QSource_BGSEventProcessedEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForEventProcessed
 
 // @f4 0x1404347e0
 namespace ns_TESObjectREFR_Events_UnregisterForEventProcessed {
@@ -585,7 +581,6 @@ void TESObjectREFR_Events_SendEventProcessed(uint32_t id, bool value)
 }   // namespace ns_TESObjectREFR_Events_SendEventProcessed
 
 // @f4 0x140434840
-namespace ns_TESObjectREFR_Events_RegisterForTerminalMenuItemRun {
 struct Object;
 struct Owner;
 Owner* QSource_TerminalMenuItemRunEvent(Object* object);
@@ -596,7 +591,6 @@ void TESObjectREFR_Events_RegisterForTerminalMenuItemRun(Object* object)
 {
     BSTEventSource_TerminalMenuItemRunEvent_RegisterSink(QSource_TerminalMenuItemRunEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForTerminalMenuItemRun
 
 // @f4 0x140434870
 namespace ns_TESObjectREFR_Events_UnregisterForTerminalMenuItemRun {
@@ -654,7 +648,6 @@ extern "C" void TESObjectREFR_Events_SendTerminalMenuItemRun(uint32_t auiTermina
 }   // namespace ns_TESObjectREFR_Events_SendTerminalMenuItemRun
 
 // @f4 0x140434900
-namespace ns_TESObjectREFR_Events_RegisterForActivate {
 struct Object;
 struct Owner;
 Owner* QSource_TESActivateEvent(Object* object);
@@ -665,7 +658,6 @@ void TESObjectREFR_Events_RegisterForActivate(Object* object)
 {
     BSTEventSource_TESActivateEvent_RegisterSink(QSource_TESActivateEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForActivate
 
 // @f4 0x140434930
 namespace ns_TESObjectREFR_Events_UnregisterForActivate {
@@ -769,7 +761,6 @@ void TESObjectREFR_Events_SendActivate(SmartPointer& a, SmartPointer& b)
 }   // namespace ns_TESObjectREFR_Events_SendActivate
 
 // @f4 0x140434a00
-namespace ns_TESObjectREFR_Events_RegisterForExitFurniture {
 struct Object;
 struct Owner;
 Owner* QSource_TESExitFurnitureEvent(Object* object);
@@ -780,7 +771,6 @@ void TESObjectREFR_Events_RegisterForExitFurniture(Object* object)
 {
     BSTEventSource_TESExitFurnitureEvent_RegisterSink(QSource_TESExitFurnitureEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForExitFurniture
 
 // @f4 0x140434a30
 namespace ns_TESObjectREFR_Events_UnregisterForExitFurniture {
@@ -884,7 +874,6 @@ void TESObjectREFR_Events_SendExitFurniture(SmartPointer& a, SmartPointer& b)
 }   // namespace ns_TESObjectREFR_Events_SendExitFurniture
 
 // @f4 0x140434b00
-namespace ns_TESObjectREFR_Events_RegisterForActiveEffectApplyRemoveEvent {
 struct Object;
 struct Owner;
 Owner* QSource_TESActiveEffectApplyRemoveEvent(Object* object);
@@ -895,7 +884,6 @@ void TESObjectREFR_Events_RegisterForActiveEffectApplyRemoveEvent(Object* object
 {
     BSTEventSource_TESActiveEffectApplyRemoveEvent_RegisterSink(QSource_TESActiveEffectApplyRemoveEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForActiveEffectApplyRemoveEvent
 
 // @f4 0x140434b30
 namespace ns_TESObjectREFR_Events_UnregisterForActiveEffectApplyRemoveEvent {
@@ -1030,7 +1018,6 @@ void TESObjectREFR_Events_SendActiveEffectApplyRemoveEvent(Object* apArg1, Objec
 }   // namespace ns_TESObjectREFR_Events_SendActiveEffectApplyRemoveEvent
 
 // @f4 0x140434c10
-namespace ns_TESObjectREFR_Events_RegisterForActorLocationChange {
 struct Entry;
 struct EntryRegistry;
 
@@ -1041,7 +1028,6 @@ void TESObjectREFR_Events_RegisterForActorLocationChange(Entry* entry)
 {
     BSTEventSource_TESActorLocationChangeEvent_RegisterSink(QSource_TESActorLocationChangeEvent(), entry);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForActorLocationChange
 
 // @f4 0x140434c40
 namespace ns_TESObjectREFR_Events_UnregisterForActorLocationChange {
@@ -1117,7 +1103,6 @@ void TESObjectREFR_Events_SendActorLocationChange(Obj** a_ref, void* a_first, vo
 }   // namespace ns_TESObjectREFR_Events_SendActorLocationChange
 
 // @f4 0x140434ce0
-namespace ns_TESObjectREFR_Events_RegisterForBookRead {
 struct Object;
 struct Owner;
 Owner* QSource_TESBookReadEvent(Object* object);
@@ -1128,7 +1113,6 @@ void TESObjectREFR_Events_RegisterForBookRead(Object* object)
 {
     BSTEventSource_TESBookReadEvent_RegisterSink(QSource_TESBookReadEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForBookRead
 
 // @f4 0x140434d10
 namespace ns_TESObjectREFR_Events_UnregisterForBookRead {
@@ -1145,7 +1129,6 @@ void TESObjectREFR_Events_UnregisterForBookRead(Object* object)
 }   // namespace ns_TESObjectREFR_Events_UnregisterForBookRead
 
 // @f4 0x140434e10
-namespace ns_TESObjectREFR_Events_UnregisterForCellAttachDetach {
 struct Object;
 struct Owner;
 Owner* QSource_TESCellAttachDetachEvent(Object* object);
@@ -1156,7 +1139,6 @@ void TESObjectREFR_Events_UnregisterForCellAttachDetach(Object* object)
 {
     BSTEventSource_TESCellAttachDetachEvent_UnregisterSink(QSource_TESCellAttachDetachEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForCellAttachDetach
 
 // @f4 0x140434e40
 namespace ns_TESObjectREFR_Events_SendCellAttachDetach {
@@ -1230,7 +1212,6 @@ void TESObjectREFR_Events_UnregisterForCellFullyLoaded(Object* object)
 }   // namespace ns_TESObjectREFR_Events_UnregisterForCellFullyLoaded
 
 // @f4 0x140434f30
-namespace ns_TESObjectREFR_Events_SendCellFullyLoaded {
 void* QSource_TESCellFullyLoadedEvent();
 void BSTEventSource_TESCellFullyLoadedEvent_Notify(void* apThis, void** apValue);
 
@@ -1239,7 +1220,6 @@ void TESObjectREFR_Events_SendCellFullyLoaded(void* apValue)
 	void* pValue = apValue;
 	BSTEventSource_TESCellFullyLoadedEvent_Notify(QSource_TESCellFullyLoadedEvent(), &pValue);
 }
-}   // namespace ns_TESObjectREFR_Events_SendCellFullyLoaded
 
 // @f4 0x140434fc0
 namespace ns_TESObjectREFR_Events_UnregisterForCellReadyToApplyDecals {
@@ -1256,7 +1236,6 @@ void TESObjectREFR_Events_UnregisterForCellReadyToApplyDecals(Object* object)
 }   // namespace ns_TESObjectREFR_Events_UnregisterForCellReadyToApplyDecals
 
 // @f4 0x140434ff0
-namespace ns_TESObjectREFR_Events_SendCellReadyToApplyDecals {
 void* QSource_TESCellReadyToApplyDecalsEvent();
 void BSTEventSource_TESCellReadyToApplyDecalsEvent_Notify(void* apThis, void** apValue);
 
@@ -1265,7 +1244,6 @@ void TESObjectREFR_Events_SendCellReadyToApplyDecals(void* apValue)
 	void* pValue = apValue;
 	BSTEventSource_TESCellReadyToApplyDecalsEvent_Notify(QSource_TESCellReadyToApplyDecalsEvent(), &pValue);
 }
-}   // namespace ns_TESObjectREFR_Events_SendCellReadyToApplyDecals
 
 // @f4 0x140435020
 namespace ns_TESObjectREFR_Events_RegisterForCombat {
@@ -1282,7 +1260,6 @@ void TESObjectREFR_Events_RegisterForCombat(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForCombat
 
 // @f4 0x140435050
-namespace ns_TESObjectREFR_Events_UnregisterForCombat {
 struct Object;
 struct Owner;
 Owner* QSource_TESCombatEvent(Object* object);
@@ -1293,7 +1270,6 @@ void TESObjectREFR_Events_UnregisterForCombat(Object* object)
 {
     BSTEventSource_TESCombatEvent_UnregisterSink(QSource_TESCombatEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForCombat
 
 // @f4 0x140435080
 namespace ns_TESObjectREFR_Events_SendCombat {
@@ -1376,7 +1352,6 @@ void TESObjectREFR_Events_RegisterForCommandModeCompleteCommand(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForCommandModeCompleteCommand
 
 // @f4 0x140435150
-namespace ns_TESObjectREFR_Events_UnregisterForCommandModeCompleteCommand {
 struct Object;
 struct Owner;
 Owner* QSource_TESCommandModeCompleteCommandEvent(Object* object);
@@ -1387,7 +1362,6 @@ void TESObjectREFR_Events_UnregisterForCommandModeCompleteCommand(Object* object
 {
     BSTEventSource_TESCommandModeCompleteCommandEvent_UnregisterSink(QSource_TESCommandModeCompleteCommandEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForCommandModeCompleteCommand
 
 // @f4 0x140435180
 namespace ns_TESObjectREFR_Events_SendCommandModeCompleteCommand {
@@ -1470,7 +1444,6 @@ void TESObjectREFR_Events_RegisterForCommandModeEnter(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForCommandModeEnter
 
 // @f4 0x140435250
-namespace ns_TESObjectREFR_Events_UnregisterForCommandModeEnter {
 struct Object;
 struct Owner;
 Owner* QSource_TESCommandModeEnterEvent(Object* object);
@@ -1481,7 +1454,6 @@ void TESObjectREFR_Events_UnregisterForCommandModeEnter(Object* object)
 {
     BSTEventSource_TESCommandModeEnterEvent_UnregisterSink(QSource_TESCommandModeEnterEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForCommandModeEnter
 
 // @f4 0x1404352e0
 namespace ns_TESObjectREFR_Events_RegisterForCommandModeExit {
@@ -1498,7 +1470,6 @@ void TESObjectREFR_Events_RegisterForCommandModeExit(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForCommandModeExit
 
 // @f4 0x140435310
-namespace ns_TESObjectREFR_Events_UnregisterForCommandModeExit {
 struct Object;
 struct Owner;
 Owner* QSource_TESCommandModeExitEvent(Object* object);
@@ -1509,7 +1480,6 @@ void TESObjectREFR_Events_UnregisterForCommandModeExit(Object* object)
 {
     BSTEventSource_TESCommandModeExitEvent_UnregisterSink(QSource_TESCommandModeExitEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForCommandModeExit
 
 // @f4 0x1404353a0
 namespace ns_TESObjectREFR_Events_RegisterForCommandModeGiveCommand {
@@ -1526,7 +1496,6 @@ void TESObjectREFR_Events_RegisterForCommandModeGiveCommand(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForCommandModeGiveCommand
 
 // @f4 0x1404353d0
-namespace ns_TESObjectREFR_Events_UnregisterForCommandModeGiveCommand {
 struct Object;
 struct Owner;
 Owner* QSource_TESCommandModeGiveCommandEvent(Object* object);
@@ -1537,7 +1506,6 @@ void TESObjectREFR_Events_UnregisterForCommandModeGiveCommand(Object* object)
 {
     BSTEventSource_TESCommandModeGiveCommandEvent_UnregisterSink(QSource_TESCommandModeGiveCommandEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForCommandModeGiveCommand
 
 // @f4 0x140435400
 namespace ns_TESObjectREFR_Events_SendCommandModeGiveCommand {
@@ -1620,7 +1588,6 @@ void TESObjectREFR_Events_RegisterForContainerChanged(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForContainerChanged
 
 // @f4 0x1404354d0
-namespace ns_TESObjectREFR_Events_UnregisterForContainerChanged {
 struct Object;
 struct Owner;
 Owner* QSource_TESContainerChangedEvent(Object* object);
@@ -1631,7 +1598,6 @@ void TESObjectREFR_Events_UnregisterForContainerChanged(Object* object)
 {
     BSTEventSource_TESContainerChangedEvent_UnregisterSink(QSource_TESContainerChangedEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForContainerChanged
 
 // @f4 0x140435500
 namespace ns_TESObjectREFR_Events_SendContainerChanged {
@@ -1660,7 +1626,6 @@ extern "C" void TESObjectREFR_Events_SendContainerChanged(uint32_t a, uint32_t b
 }   // namespace ns_TESObjectREFR_Events_SendContainerChanged
 
 // @f4 0x140435550
-namespace ns_TESObjectREFR_Events_RegisterForLocationLoaded {
 struct Object;
 struct Owner;
 Owner* QSource_BGSLocationLoadedEvent(Object* object);
@@ -1671,7 +1636,6 @@ void TESObjectREFR_Events_RegisterForLocationLoaded(Object* object)
 {
     BSTEventSource_BGSLocationLoadedEvent_RegisterSink(QSource_BGSLocationLoadedEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForLocationLoaded
 
 // @f4 0x140435580
 namespace ns_TESObjectREFR_Events_UnregisterForLocationLoaded {
@@ -1688,7 +1652,6 @@ void TESObjectREFR_Events_UnregisterForLocationLoaded(Object* object)
 }   // namespace ns_TESObjectREFR_Events_UnregisterForLocationLoaded
 
 // @f4 0x1404355b0
-namespace ns_TESObjectREFR_Events_SendLocationLoaded {
 struct Object;
 struct Owner;
 Owner* QSource_BGSLocationLoadedEvent(Object* object);
@@ -1699,7 +1662,6 @@ void TESObjectREFR_Events_SendLocationLoaded(Object* object)
 {
     BSTEventSource_BGSLocationLoadedEvent_Notify(QSource_BGSLocationLoadedEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_SendLocationLoaded
 
 // @f4 0x1404355e0
 namespace ns_TESObjectREFR_Events_RegisterForDeferredKill {
@@ -1716,7 +1678,6 @@ void TESObjectREFR_Events_RegisterForDeferredKill(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForDeferredKill
 
 // @f4 0x140435610
-namespace ns_TESObjectREFR_Events_UnregisterForDeferredKill {
 struct Object;
 struct Owner;
 Owner* QSource_TESDeferredKillEvent(Object* object);
@@ -1727,7 +1688,6 @@ void TESObjectREFR_Events_UnregisterForDeferredKill(Object* object)
 {
     BSTEventSource_TESDeferredKillEvent_UnregisterSink(QSource_TESDeferredKillEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForDeferredKill
 
 // @f4 0x140435640
 namespace ns_TESObjectREFR_Events_SendDeferredKill {
@@ -1831,7 +1791,6 @@ void TESObjectREFR_Events_RegisterForDeath(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForDeath
 
 // @f4 0x140435710
-namespace ns_TESObjectREFR_Events_UnregisterForDeath {
 struct Object;
 struct Owner;
 Owner* QSource_TESDeathEvent(Object* object);
@@ -1842,7 +1801,6 @@ void TESObjectREFR_Events_UnregisterForDeath(Object* object)
 {
     BSTEventSource_TESDeathEvent_UnregisterSink(QSource_TESDeathEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForDeath
 
 // @f4 0x140435740
 namespace ns_TESObjectREFR_Events_SendDeath {
@@ -1979,7 +1937,6 @@ void TESObjectREFR_Events_RegisterForDestructionStageChanged(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForDestructionStageChanged
 
 // @f4 0x1404358b0
-namespace ns_TESObjectREFR_Events_UnregisterForDestructionStageChanged {
 struct Object;
 struct Owner;
 Owner* QSource_TESDestructionStageChangedEvent(Object* object);
@@ -1990,7 +1947,6 @@ void TESObjectREFR_Events_UnregisterForDestructionStageChanged(Object* object)
 {
     BSTEventSource_TESDestructionStageChangedEvent_UnregisterSink(QSource_TESDestructionStageChangedEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForDestructionStageChanged
 
 // @f4 0x1404358e0
 namespace ns_TESObjectREFR_Events_SendDestructionStageChanged {
@@ -2077,7 +2033,6 @@ void TESObjectREFR_Events_RegisterForEnterBleedout(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForEnterBleedout
 
 // @f4 0x140435980
-namespace ns_TESObjectREFR_Events_UnregisterForEnterBleedout {
 struct Object;
 struct Owner;
 Owner* QSource_TESEnterBleedoutEvent(Object* object);
@@ -2088,7 +2043,6 @@ void TESObjectREFR_Events_UnregisterForEnterBleedout(Object* object)
 {
     BSTEventSource_TESEnterBleedoutEvent_UnregisterSink(QSource_TESEnterBleedoutEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForEnterBleedout
 
 // @f4 0x140435a10
 namespace ns_TESObjectREFR_Events_RegisterForEnterSneaking {
@@ -2105,7 +2059,6 @@ void TESObjectREFR_Events_RegisterForEnterSneaking(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForEnterSneaking
 
 // @f4 0x140435a40
-namespace ns_TESObjectREFR_Events_UnregisterForEnterSneaking {
 struct Object;
 struct Owner;
 Owner* QSource_TESEnterSneakingEvent(Object* object);
@@ -2116,7 +2069,6 @@ void TESObjectREFR_Events_UnregisterForEnterSneaking(Object* object)
 {
     BSTEventSource_TESEnterSneakingEvent_UnregisterSink(QSource_TESEnterSneakingEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForEnterSneaking
 
 // @f4 0x140435ad0
 namespace ns_TESObjectREFR_Events_RegisterForEscortWaitStart {
@@ -2133,7 +2085,6 @@ void TESObjectREFR_Events_RegisterForEscortWaitStart(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForEscortWaitStart
 
 // @f4 0x140435b00
-namespace ns_TESObjectREFR_Events_UnregisterForEscortWaitStart {
 struct Object;
 struct Owner;
 Owner* QSource_TESEscortWaitStartEvent(Object* object);
@@ -2144,7 +2095,6 @@ void TESObjectREFR_Events_UnregisterForEscortWaitStart(Object* object)
 {
     BSTEventSource_TESEscortWaitStartEvent_UnregisterSink(QSource_TESEscortWaitStartEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForEscortWaitStart
 
 // @f4 0x140435b90
 namespace ns_TESObjectREFR_Events_RegisterForEscortWaitStop {
@@ -2161,7 +2111,6 @@ void TESObjectREFR_Events_RegisterForEscortWaitStop(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForEscortWaitStop
 
 // @f4 0x140435bc0
-namespace ns_TESObjectREFR_Events_UnregisterForEscortWaitStop {
 struct Object;
 struct Owner;
 Owner* QSource_TESEscortWaitStopEvent(Object* object);
@@ -2172,7 +2121,6 @@ void TESObjectREFR_Events_UnregisterForEscortWaitStop(Object* object)
 {
     BSTEventSource_TESEscortWaitStopEvent_UnregisterSink(QSource_TESEscortWaitStopEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForEscortWaitStop
 
 // @f4 0x140435c50
 namespace ns_TESObjectREFR_Events_RegisterForEquip {
@@ -2189,7 +2137,6 @@ void TESObjectREFR_Events_RegisterForEquip(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForEquip
 
 // @f4 0x140435c80
-namespace ns_TESObjectREFR_Events_UnregisterForEquip {
 struct Object;
 struct Owner;
 Owner* QSource_TESEquipEvent(Object* object);
@@ -2200,7 +2147,6 @@ void TESObjectREFR_Events_UnregisterForEquip(Object* object)
 {
     BSTEventSource_TESEquipEvent_UnregisterSink(QSource_TESEquipEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForEquip
 
 // @f4 0x140435cb0
 namespace ns_TESObjectREFR_Events_SendEquip {
@@ -2267,7 +2213,6 @@ void TESObjectREFR_Events_RegisterForFormDeleteEvent(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForFormDeleteEvent
 
 // @f4 0x140435d60
-namespace ns_TESObjectREFR_Events_UnregisterForFormDeleteEvent {
 struct Object;
 struct Owner;
 Owner* QSource_TESFormDeleteEvent(Object* object);
@@ -2278,7 +2223,6 @@ void TESObjectREFR_Events_UnregisterForFormDeleteEvent(Object* object)
 {
     BSTEventSource_TESFormDeleteEvent_UnregisterSink(QSource_TESFormDeleteEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForFormDeleteEvent
 
 // @f4 0x140435d90
 namespace ns_TESObjectREFR_Events_RegisterForFormIDRemap {
@@ -2295,7 +2239,6 @@ void TESObjectREFR_Events_RegisterForFormIDRemap(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForFormIDRemap
 
 // @f4 0x140435dc0
-namespace ns_TESObjectREFR_Events_UnregisterForFormIDRemap {
 struct Object;
 struct Owner;
 Owner* QSource_TESFormIDRemapEvent(Object* object);
@@ -2306,7 +2249,6 @@ void TESObjectREFR_Events_UnregisterForFormIDRemap(Object* object)
 {
     BSTEventSource_TESFormIDRemapEvent_UnregisterSink(QSource_TESFormIDRemapEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForFormIDRemap
 
 // @f4 0x140435df0
 namespace ns_TESObjectREFR_Events_SendFormIDRemapEvent {
@@ -2340,7 +2282,6 @@ void TESObjectREFR_Events_SendFormDeleteEvent(int aiValue)
 }   // namespace ns_TESObjectREFR_Events_SendFormDeleteEvent
 
 // @f4 0x140435e50
-namespace ns_TESObjectREFR_Events_RegisterForFurniture {
 struct Object;
 struct Owner;
 Owner* QSource_TESFurnitureEvent(Object* object);
@@ -2351,7 +2292,6 @@ void TESObjectREFR_Events_RegisterForFurniture(Object* object)
 {
     BSTEventSource_TESFurnitureEvent_RegisterSink(QSource_TESFurnitureEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForFurniture
 
 // @f4 0x140435e80
 namespace ns_TESObjectREFR_Events_UnregisterForFurniture {
@@ -2445,7 +2385,6 @@ void TESObjectREFR_Events_SendFurniture(const ReferencePointer& source, const Re
 }   // namespace ns_TESObjectREFR_Events_SendFurniture
 
 // @f4 0x140435f50
-namespace ns_TESObjectREFR_Events_RegisterForGrabReleaseEvent {
 struct Object;
 struct Owner;
 Owner* QSource_TESGrabReleaseEvent(Object* object);
@@ -2456,7 +2395,6 @@ void TESObjectREFR_Events_RegisterForGrabReleaseEvent(Object* object)
 {
     BSTEventSource_TESGrabReleaseEvent_RegisterSink(QSource_TESGrabReleaseEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForGrabReleaseEvent
 
 // @f4 0x140435f80
 namespace ns_TESObjectREFR_Events_UnregisterForGrabReleaseEvent {
@@ -2544,7 +2482,6 @@ void TESObjectREFR_Events_SendGrabReleaseEvent(ReferencePointer* reference, bool
 }   // namespace ns_TESObjectREFR_Events_SendGrabReleaseEvent
 
 // @f4 0x140436010
-namespace ns_TESObjectREFR_Events_RegisterForHit {
 struct Object;
 struct Owner;
 Owner* QSource_TESHitEvent(Object* object);
@@ -2555,7 +2492,6 @@ void TESObjectREFR_Events_RegisterForHit(Object* object)
 {
     BSTEventSource_TESHitEvent_RegisterSink(QSource_TESHitEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForHit
 
 // @f4 0x140436040
 namespace ns_TESObjectREFR_Events_UnregisterForHit {
@@ -2698,7 +2634,6 @@ void TESObjectREFR_Events_SendHit(__int64 ahTarget, __int64 ahCause, int auiSour
 }   // namespace ns_TESObjectREFR_Events_SendHit_NiPointer
 
 // @f4 0x140436270
-namespace ns_TESObjectREFR_Events_RegisterForHolotapeChatter {
 struct Object;
 struct Owner;
 Owner* QSource_HolotapeChatterEvent(Object* object);
@@ -2709,7 +2644,6 @@ void TESObjectREFR_Events_RegisterForHolotapeChatter(Object* object)
 {
     BSTEventSource_HolotapeChatterEvent_RegisterSink(QSource_HolotapeChatterEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForHolotapeChatter
 
 // @f4 0x1404362a0
 namespace ns_TESObjectREFR_Events_UnregisterForHolotapeChatter {
@@ -2793,7 +2727,6 @@ void TESObjectREFR_Events::SendHolotapeChatter(const NiPointer<TESObjectREFR>& a
 }   // namespace ns_TESObjectREFR_Events_SendHolotapeChatter
 
 // @f4 0x1404363c0
-namespace ns_TESObjectREFR_Events_RegisterForHolotapePlay {
 struct Object;
 struct Owner;
 Owner* QSource_HolotapePlayEvent(Object* object);
@@ -2804,7 +2737,6 @@ void TESObjectREFR_Events_RegisterForHolotapePlay(Object* object)
 {
     BSTEventSource_HolotapePlayEvent_RegisterSink(QSource_HolotapePlayEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForHolotapePlay
 
 // @f4 0x1404363f0
 namespace ns_TESObjectREFR_Events_UnregisterForHolotapePlay {
@@ -2897,7 +2829,6 @@ void TESObjectREFR_Events_SendHolotapePlay(ObjectReference* firstObject, ObjectR
 }   // namespace ns_TESObjectREFR_Events_SendHolotapePlay
 
 // @f4 0x1404364c0
-namespace ns_TESObjectREFR_Events_RegisterForWNPCTransfer {
 struct Object;
 struct Owner;
 Owner* QSource_WorkshopNPCTransferEvent(Object* object);
@@ -2908,7 +2839,6 @@ void TESObjectREFR_Events_RegisterForWNPCTransfer(Object* object)
 {
     BSTEventSource_WorkshopNPCTransferEvent_RegisterSink(QSource_WorkshopNPCTransferEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForWNPCTransfer
 
 // @f4 0x1404364f0
 namespace ns_TESObjectREFR_Events_UnregisterForWNPCTransfer {
@@ -2977,7 +2907,6 @@ void TESObjectREFR_Events_SendWNPCTransferEvent(JobArguments* job, void* first, 
 }   // namespace ns_TESObjectREFR_Events_SendWNPCTransferEvent
 
 // @f4 0x140436590
-namespace ns_TESObjectREFR_Events_RegisterForInitScript {
 struct Object;
 struct Owner;
 Owner* QSource_TESInitScriptEvent(Object* object);
@@ -2988,7 +2917,6 @@ void TESObjectREFR_Events_RegisterForInitScript(Object* object)
 {
     BSTEventSource_TESInitScriptEvent_RegisterSink(QSource_TESInitScriptEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForInitScript
 
 // @f4 0x1404365c0
 namespace ns_TESObjectREFR_Events_UnregisterForInitScript {
@@ -3005,7 +2933,6 @@ void TESObjectREFR_Events_UnregisterForInitScript(Object* object)
 }   // namespace ns_TESObjectREFR_Events_UnregisterForInitScript
 
 // @f4 0x140436650
-namespace ns_TESObjectREFR_Events_RegisterForLocationCleared {
 struct Object;
 struct Owner;
 Owner* QSource_TESLocationClearedEvent(Object* object);
@@ -3016,7 +2943,6 @@ void TESObjectREFR_Events_RegisterForLocationCleared(Object* object)
 {
     BSTEventSource_TESLocationClearedEvent_RegisterSink(QSource_TESLocationClearedEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForLocationCleared
 
 // @f4 0x140436680
 namespace ns_TESObjectREFR_Events_UnregisterForLocationCleared {
@@ -3033,7 +2959,6 @@ void TESObjectREFR_Events_UnregisterForLocationCleared(Object* object)
 }   // namespace ns_TESObjectREFR_Events_UnregisterForLocationCleared
 
 // @f4 0x1404366b0
-namespace ns_TESObjectREFR_Events_SendLocationClearedChange {
 void* QSource_TESLocationClearedEvent();
 void BSTEventSource_TESLocationClearedEvent_Notify(void* apThis, void** apValue);
 
@@ -3042,7 +2967,6 @@ void TESObjectREFR_Events_SendLocationClearedChange(void* apValue)
 	void* pValue = apValue;
 	BSTEventSource_TESLocationClearedEvent_Notify(QSource_TESLocationClearedEvent(), &pValue);
 }
-}   // namespace ns_TESObjectREFR_Events_SendLocationClearedChange
 
 // @f4 0x1404366e0
 namespace ns_TESObjectREFR_Events_RegisterForLockChanged {
@@ -3059,7 +2983,6 @@ void TESObjectREFR_Events_RegisterForLockChanged(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForLockChanged
 
 // @f4 0x140436710
-namespace ns_TESObjectREFR_Events_UnregisterForLockChanged {
 struct Object;
 struct Owner;
 Owner* QSource_TESLockChangedEvent(Object* object);
@@ -3070,7 +2993,6 @@ void TESObjectREFR_Events_UnregisterForLockChanged(Object* object)
 {
     BSTEventSource_TESLockChangedEvent_UnregisterSink(QSource_TESLockChangedEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForLockChanged
 
 // @f4 0x140436740
 namespace ns_TESObjectREFR_Events_SendLockChanged {
@@ -3161,7 +3083,6 @@ void TESObjectREFR_Events_RegisterForLoadGame(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForLoadGame
 
 // @f4 0x1404367d0
-namespace ns_TESObjectREFR_Events_UnregisterForLoadGame {
 struct Object;
 struct Owner;
 Owner* QSource_TESLoadGameEvent(Object* object);
@@ -3172,7 +3093,6 @@ void TESObjectREFR_Events_UnregisterForLoadGame(Object* object)
 {
     BSTEventSource_TESLoadGameEvent_UnregisterSink(QSource_TESLoadGameEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForLoadGame
 
 // @f4 0x140436800
 namespace ns_TESObjectREFR_Events_SendLoadGame {
@@ -3190,7 +3110,6 @@ void TESObjectREFR_Events_SendLoadGame()
 }   // namespace ns_TESObjectREFR_Events_SendLoadGame
 
 // @f4 0x140436830
-namespace ns_TESObjectREFR_Events_RegisterForMagicEffectApply {
 struct Object;
 struct Owner;
 Owner* QSource_TESMagicEffectApplyEvent(Object* object);
@@ -3201,7 +3120,6 @@ void TESObjectREFR_Events_RegisterForMagicEffectApply(Object* object)
 {
     BSTEventSource_TESMagicEffectApplyEvent_RegisterSink(QSource_TESMagicEffectApplyEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForMagicEffectApply
 
 // @f4 0x140436860
 namespace ns_TESObjectREFR_Events_UnregisterForMagicEffectApply {
@@ -3284,7 +3202,6 @@ void TESObjectREFR_Events_SendMagicEffectApply(const NiPointer<TESObjectREFR>& f
 }   // namespace ns_TESObjectREFR_Events_SendMagicEffectApply
 
 // @f4 0x140436930
-namespace ns_TESObjectREFR_Events_RegisterForMagicWardHit {
 struct Object;
 struct Owner;
 Owner* QSource_TESMagicWardHitEvent(Object* object);
@@ -3295,7 +3212,6 @@ void TESObjectREFR_Events_RegisterForMagicWardHit(Object* object)
 {
     BSTEventSource_TESMagicWardHitEvent_RegisterSink(QSource_TESMagicWardHitEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForMagicWardHit
 
 // @f4 0x140436960
 namespace ns_TESObjectREFR_Events_UnregisterForMagicWardHit {
@@ -3375,7 +3291,6 @@ void TESObjectREFR_Events_SendMagicWardHit(Ref* first, Ref* second, int a, int b
 }   // namespace ns_TESObjectREFR_Events_SendMagicWardHit
 
 // @f4 0x140436a40
-namespace ns_TESObjectREFR_Events_RegisterForObjectLoaded {
 struct Object;
 struct Owner;
 Owner* QSource_TESObjectLoadedEvent(Object* object);
@@ -3386,7 +3301,6 @@ void TESObjectREFR_Events_RegisterForObjectLoaded(Object* object)
 {
     BSTEventSource_TESObjectLoadedEvent_RegisterSink(QSource_TESObjectLoadedEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForObjectLoaded
 
 // @f4 0x140436a70
 namespace ns_TESObjectREFR_Events_UnregisterForObjectLoaded {
@@ -3422,7 +3336,6 @@ void TESObjectREFR_Events_SendObjectLoaded(uint32_t id, bool value)
 }   // namespace ns_TESObjectREFR_Events_SendObjectLoaded
 
 // @f4 0x140436ad0
-namespace ns_TESObjectREFR_Events_RegisterForOpenCloseEvent {
 struct Object;
 struct Owner;
 Owner* QSource_TESOpenCloseEvent(Object* object);
@@ -3433,7 +3346,6 @@ void TESObjectREFR_Events_RegisterForOpenCloseEvent(Object* object)
 {
     BSTEventSource_TESOpenCloseEvent_RegisterSink(QSource_TESOpenCloseEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForOpenCloseEvent
 
 // @f4 0x140436b00
 namespace ns_TESObjectREFR_Events_UnregisterForOpenCloseEvent {
@@ -3509,7 +3421,6 @@ void TESObjectREFR_Events_SendOpenCloseEvent(ManagedObject** a, ManagedObject** 
 }   // namespace ns_TESObjectREFR_Events_SendOpenCloseEvent
 
 // @f4 0x140436bd0
-namespace ns_TESObjectREFR_Events_RegisterForPackage {
 struct Object;
 struct Owner;
 Owner* QSource_TESPackageEvent(Object* object);
@@ -3520,7 +3431,6 @@ void TESObjectREFR_Events_RegisterForPackage(Object* object)
 {
     BSTEventSource_TESPackageEvent_RegisterSink(QSource_TESPackageEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForPackage
 
 // @f4 0x140436c00
 namespace ns_TESObjectREFR_Events_UnregisterForPackage {
@@ -3607,7 +3517,6 @@ void TESObjectREFR_Events_SendPackage(int apArg1, Object* apArg2, int apArg3)
 }   // namespace ns_TESObjectREFR_Events_SendPackage
 
 // @f4 0x140436ca0
-namespace ns_TESObjectREFR_Events_RegisterForPerkEntryRun {
 struct Object;
 struct Owner;
 Owner* QSource_TESPerkEntryRunEvent(Object* object);
@@ -3618,7 +3527,6 @@ void TESObjectREFR_Events_RegisterForPerkEntryRun(Object* object)
 {
     BSTEventSource_TESPerkEntryRunEvent_RegisterSink(QSource_TESPerkEntryRunEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForPerkEntryRun
 
 // @f4 0x140436cd0
 namespace ns_TESObjectREFR_Events_UnregisterForPerkEntryRun {
@@ -3697,7 +3605,6 @@ void TESObjectREFR_Events_SendPerkEntryRun(uint32_t value, uint16_t index, RefOb
 }   // namespace ns_TESObjectREFR_Events_SendPerkEntryRun
 
 // @f4 0x140436db0
-namespace ns_TESObjectREFR_Events_RegisterForPickpocketFailed {
 struct Object;
 struct Owner;
 Owner* QSource_TESPickpocketFailedEvent(Object* object);
@@ -3708,7 +3615,6 @@ void TESObjectREFR_Events_RegisterForPickpocketFailed(Object* object)
 {
     BSTEventSource_TESPickpocketFailedEvent_RegisterSink(QSource_TESPickpocketFailedEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForPickpocketFailed
 
 // @f4 0x140436de0
 namespace ns_TESObjectREFR_Events_UnregisterForPickpocketFailed {
@@ -3725,7 +3631,6 @@ void TESObjectREFR_Events_UnregisterForPickpocketFailed(Object* object)
 }   // namespace ns_TESObjectREFR_Events_UnregisterForPickpocketFailed
 
 // @f4 0x140436e70
-namespace ns_TESObjectREFR_Events_RegisterForQuestInit {
 struct Object;
 struct Owner;
 Owner* QSource_TESQuestInitEvent(Object* object);
@@ -3736,7 +3641,6 @@ void TESObjectREFR_Events_RegisterForQuestInit(Object* object)
 {
     BSTEventSource_TESQuestInitEvent_RegisterSink(QSource_TESQuestInitEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForQuestInit
 
 // @f4 0x140436ea0
 namespace ns_TESObjectREFR_Events_UnregisterForQuestInit {
@@ -3753,7 +3657,6 @@ void TESObjectREFR_Events_UnregisterForQuestInit(Object* object)
 }   // namespace ns_TESObjectREFR_Events_UnregisterForQuestInit
 
 // @f4 0x140436ed0
-namespace ns_TESObjectREFR_Events_SendQuestInit {
 void* QSource_TESQuestInitEvent();
 void BSTEventSource_TESQuestInitEvent_Notify(void* apThis, int* apValue);
 
@@ -3762,7 +3665,6 @@ void TESObjectREFR_Events_SendQuestInit(int aiValue)
 	int iValue = aiValue;
 	BSTEventSource_TESQuestInitEvent_Notify(QSource_TESQuestInitEvent(), &iValue);
 }
-}   // namespace ns_TESObjectREFR_Events_SendQuestInit
 
 // @f4 0x140436f00
 namespace ns_TESObjectREFR_Events_RegisterForQuestStage {
@@ -3779,7 +3681,6 @@ void TESObjectREFR_Events_RegisterForQuestStage(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForQuestStage
 
 // @f4 0x140436f30
-namespace ns_TESObjectREFR_Events_UnregisterForQuestStage {
 struct Object;
 struct Owner;
 Owner* QSource_TESQuestStageEvent(Object* object);
@@ -3790,7 +3691,6 @@ void TESObjectREFR_Events_UnregisterForQuestStage(Object* object)
 {
     BSTEventSource_TESQuestStageEvent_UnregisterSink(QSource_TESQuestStageEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForQuestStage
 
 // @f4 0x140436f60
 namespace ns_TESObjectREFR_Events_SendQuestStage {
@@ -3856,7 +3756,6 @@ void TESObjectREFR_Events_RegisterForQuestStageItemDone(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForQuestStageItemDone
 
 // @f4 0x140436ff0
-namespace ns_TESObjectREFR_Events_UnregisterForQuestStageItemDone {
 struct Object;
 struct Owner;
 Owner* QSource_TESQuestStageItemDoneEvent(Object* object);
@@ -3867,7 +3766,6 @@ void TESObjectREFR_Events_UnregisterForQuestStageItemDone(Object* object)
 {
     BSTEventSource_TESQuestStageItemDoneEvent_UnregisterSink(QSource_TESQuestStageItemDoneEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForQuestStageItemDone
 
 // @f4 0x140437020
 namespace ns_TESObjectREFR_Events_SendQuestStageItemDone {
@@ -3910,7 +3808,6 @@ void TESObjectREFR_Events_RegisterForQuestStartStop(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForQuestStartStop
 
 // @f4 0x140437080
-namespace ns_TESObjectREFR_Events_UnregisterForQuestStartStop {
 struct Object;
 struct Owner;
 Owner* QSource_TESQuestStartStopEvent(Object* object);
@@ -3921,7 +3818,6 @@ void TESObjectREFR_Events_UnregisterForQuestStartStop(Object* object)
 {
     BSTEventSource_TESQuestStartStopEvent_UnregisterSink(QSource_TESQuestStartStopEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForQuestStartStop
 
 // @f4 0x1404370b0
 namespace ns_TESObjectREFR_Events_SendQuestStartStop {
@@ -3964,7 +3860,6 @@ void TESObjectREFR_Events_RegisterForReset(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForReset
 
 // @f4 0x140437110
-namespace ns_TESObjectREFR_Events_UnregisterForReset {
 struct Object;
 struct Owner;
 Owner* QSource_TESResetEvent(Object* object);
@@ -3975,7 +3870,6 @@ void TESObjectREFR_Events_UnregisterForReset(Object* object)
 {
     BSTEventSource_TESResetEvent_UnregisterSink(QSource_TESResetEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForReset
 
 // @f4 0x1404371a0
 namespace ns_TESObjectREFR_Events_RegisterForResolveNPCTemplatesEvent {
@@ -3992,7 +3886,6 @@ void TESObjectREFR_Events_RegisterForResolveNPCTemplatesEvent(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForResolveNPCTemplatesEvent
 
 // @f4 0x1404371d0
-namespace ns_TESObjectREFR_Events_UnregisterForResolveNPCTemplatesEvent {
 struct Object;
 struct Owner;
 Owner* QSource_TESResolveNPCTemplatesEvent(Object* object);
@@ -4003,7 +3896,6 @@ void TESObjectREFR_Events_UnregisterForResolveNPCTemplatesEvent(Object* object)
 {
     BSTEventSource_TESResolveNPCTemplatesEvent_UnregisterSink(QSource_TESResolveNPCTemplatesEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForResolveNPCTemplatesEvent
 
 // @f4 0x140437200
 namespace ns_TESObjectREFR_Events_SendResolveNPCTemplatesEvent {
@@ -4018,7 +3910,6 @@ void TESObjectREFR_Events_SendResolveNPCTemplatesEvent(int aiValue)
 }   // namespace ns_TESObjectREFR_Events_SendResolveNPCTemplatesEvent
 
 // @f4 0x140437230
-namespace ns_TESObjectREFR_Events_RegisterForScene {
 struct Object;
 struct Owner;
 Owner* QSource_TESSceneEvent(Object* object);
@@ -4029,7 +3920,6 @@ void TESObjectREFR_Events_RegisterForScene(Object* object)
 {
     BSTEventSource_TESSceneEvent_RegisterSink(QSource_TESSceneEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForScene
 
 // @f4 0x140437260
 namespace ns_TESObjectREFR_Events_UnregisterForScene {
@@ -4095,7 +3985,6 @@ uint64_t TESObjectREFR_Events_SendScene(uint64_t auiSceneFormID, uint64_t aeType
 }   // namespace ns_TESObjectREFR_Events_SendScene
 
 // @f4 0x1404372f0
-namespace ns_TESObjectREFR_Events_RegisterForSceneAction {
 struct Object;
 struct Owner;
 Owner* QSource_TESSceneActionEvent(Object* object);
@@ -4106,7 +3995,6 @@ void TESObjectREFR_Events_RegisterForSceneAction(Object* object)
 {
     BSTEventSource_TESSceneActionEvent_RegisterSink(QSource_TESSceneActionEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForSceneAction
 
 // @f4 0x140437320
 namespace ns_TESObjectREFR_Events_UnregisterForSceneAction {
@@ -4176,7 +4064,6 @@ uint64_t TESObjectREFR_Events_SendSceneAction(uint64_t auiSceneFormID, uint64_t 
 }   // namespace ns_TESObjectREFR_Events_SendSceneAction
 
 // @f4 0x1404373c0
-namespace ns_TESObjectREFR_Events_RegisterForScenePhase {
 struct Object;
 struct Owner;
 Owner* QSource_TESScenePhaseEvent(Object* object);
@@ -4187,7 +4074,6 @@ void TESObjectREFR_Events_RegisterForScenePhase(Object* object)
 {
     BSTEventSource_TESScenePhaseEvent_RegisterSink(QSource_TESScenePhaseEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForScenePhase
 
 // @f4 0x1404373f0
 namespace ns_TESObjectREFR_Events_UnregisterForScenePhase {
@@ -4263,7 +4149,6 @@ void TESObjectREFR_Events_SendScenePhase(uint32_t a, uint32_t b, uint32_t c, uin
 }   // namespace ns_TESObjectREFR_Events_SendScenePhase
 
 // @f4 0x140437490
-namespace ns_TESObjectREFR_Events_RegisterForSellEvent {
 struct Object;
 struct Owner;
 Owner* QSource_TESSellEvent(Object* object);
@@ -4274,7 +4159,6 @@ void TESObjectREFR_Events_RegisterForSellEvent(Object* object)
 {
     BSTEventSource_TESSellEvent_RegisterSink(QSource_TESSellEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForSellEvent
 
 // @f4 0x1404374c0
 namespace ns_TESObjectREFR_Events_UnregisterForSellEvent {
@@ -4342,7 +4226,6 @@ extern "C" void TESObjectREFR_Events_SendSellEvent(Cls* self, uint32_t auiBuyerC
 }   // namespace ns_TESObjectREFR_Events_SendSellEvent
 
 // @f4 0x140437560
-namespace ns_TESObjectREFR_Events_RegisterForSleepStartEvent {
 struct Object;
 struct Owner;
 Owner* QSource_TESSleepStartEvent(Object* object);
@@ -4353,7 +4236,6 @@ void TESObjectREFR_Events_RegisterForSleepStartEvent(Object* object)
 {
     BSTEventSource_TESSleepStartEvent_RegisterSink(QSource_TESSleepStartEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForSleepStartEvent
 
 // @f4 0x140437590
 namespace ns_TESObjectREFR_Events_UnregisterForSleepStartEvent {
@@ -4401,7 +4283,6 @@ void TESObjectREFR_Events::SendSleepStartEvent(float afStartTime, float afDesire
 }   // namespace ns_TESObjectREFR_Events_SendSleepStartEvent
 
 // @f4 0x140437660
-namespace ns_TESObjectREFR_Events_RegisterForSleepStopEvent {
 struct Object;
 struct Owner;
 Owner* QSource_TESSleepStopEvent(Object* object);
@@ -4412,7 +4293,6 @@ void TESObjectREFR_Events_RegisterForSleepStopEvent(Object* object)
 {
     BSTEventSource_TESSleepStopEvent_RegisterSink(QSource_TESSleepStopEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForSleepStopEvent
 
 // @f4 0x140437690
 namespace ns_TESObjectREFR_Events_UnregisterForSleepStopEvent {
@@ -4522,7 +4402,6 @@ void TESObjectREFR_Events_SendSleepStopEvent(unsigned char apArg1, Object* apArg
 }   // namespace ns_TESObjectREFR_Events_SendSleepStopEvent
 
 // @f4 0x140437750
-namespace ns_TESObjectREFR_Events_RegisterForSpellCast {
 struct Object;
 struct Owner;
 Owner* QSource_TESSpellCastEvent(Object* object);
@@ -4533,7 +4412,6 @@ void TESObjectREFR_Events_RegisterForSpellCast(Object* object)
 {
     BSTEventSource_TESSpellCastEvent_RegisterSink(QSource_TESSpellCastEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForSpellCast
 
 // @f4 0x140437780
 namespace ns_TESObjectREFR_Events_UnregisterForSpellCast {
@@ -4600,7 +4478,6 @@ extern "C" void TESObjectREFR_Events_SendSpellCast(Cls* self, uint32_t value)
 }   // namespace ns_TESObjectREFR_Events_SendSpellCast
 
 // @f4 0x140437810
-namespace ns_TESObjectREFR_Events_RegisterForTopicInfo {
 struct Object;
 struct Owner;
 Owner* QSource_TESTopicInfoEvent(Object* object);
@@ -4611,7 +4488,6 @@ void TESObjectREFR_Events_RegisterForTopicInfo(Object* object)
 {
     BSTEventSource_TESTopicInfoEvent_RegisterSink(QSource_TESTopicInfoEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForTopicInfo
 
 // @f4 0x140437840
 namespace ns_TESObjectREFR_Events_UnregisterForTopicInfo {
@@ -4703,7 +4579,6 @@ void TESObjectREFR_Events_SendTopicInfo(int32_t iFirst, Asset** ppAsset, int32_t
 }   // namespace ns_TESObjectREFR_Events_SendTopicInfo
 
 // @f4 0x140437910
-namespace ns_TESObjectREFR_Events_RegisterForTrackedStatsEvent {
 struct Object;
 struct Owner;
 Owner* QSource_TESTrackedStatsEvent(Object* object);
@@ -4714,7 +4589,6 @@ void TESObjectREFR_Events_RegisterForTrackedStatsEvent(Object* object)
 {
     BSTEventSource_TESTrackedStatsEvent_RegisterSink(QSource_TESTrackedStatsEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForTrackedStatsEvent
 
 // @f4 0x140437940
 namespace ns_TESObjectREFR_Events_UnregisterForTrackedStatsEvent {
@@ -4731,7 +4605,6 @@ void TESObjectREFR_Events_UnregisterForTrackedStatsEvent(Object* object)
 }   // namespace ns_TESObjectREFR_Events_UnregisterForTrackedStatsEvent
 
 // @f4 0x140437970
-namespace ns_TESObjectREFR_Events_SendTrackedStatsEvent {
 extern "C" void BSFixedString_ctor_2(void* self, void* src);
 extern "C" void* QSource_TESTrackedStatsEvent();
 extern "C" void BSTEventSource_TESTrackedStatsEvent_Notify(void* self, void* item);
@@ -4746,7 +4619,6 @@ extern "C" void TESObjectREFR_Events_SendTrackedStatsEvent(void* src, uint32_t v
     BSTEventSource_TESTrackedStatsEvent_Notify(obj, local);
     BSFixedString_dtor(local);
 }
-}   // namespace ns_TESObjectREFR_Events_SendTrackedStatsEvent
 
 // @f4 0x1404379c0
 namespace ns_TESObjectREFR_Events_RegisterForTranslationEvent {
@@ -4763,7 +4635,6 @@ void TESObjectREFR_Events_RegisterForTranslationEvent(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForTranslationEvent
 
 // @f4 0x1404379f0
-namespace ns_TESObjectREFR_Events_UnregisterForTranslationEvent {
 struct Object;
 struct Owner;
 Owner* QSource_TESObjectREFRTranslationEvent(Object* object);
@@ -4774,7 +4645,6 @@ void TESObjectREFR_Events_UnregisterForTranslationEvent(Object* object)
 {
     BSTEventSource_TESObjectREFRTranslationEvent_UnregisterSink(QSource_TESObjectREFRTranslationEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForTranslationEvent
 
 // @f4 0x140437a20
 namespace ns_TESObjectREFR_Events_SendTranslationEvent {
@@ -4841,7 +4711,6 @@ void TESObjectREFR_Events_RegisterForTrapHit(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForTrapHit
 
 // @f4 0x140437ab0
-namespace ns_TESObjectREFR_Events_UnregisterForTrapHit {
 struct Object;
 struct Owner;
 Owner* QSource_TESTrapHitEvent(Object* object);
@@ -4852,7 +4721,6 @@ void TESObjectREFR_Events_UnregisterForTrapHit(Object* object)
 {
     BSTEventSource_TESTrapHitEvent_UnregisterSink(QSource_TESTrapHitEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForTrapHit
 
 // @f4 0x140437ae0
 namespace ns_TESObjectREFR_Events_SendTrapHit {
@@ -4971,7 +4839,6 @@ void TESObjectREFR_Events_RegisterForTrigger(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForTrigger
 
 // @f4 0x140437bf0
-namespace ns_TESObjectREFR_Events_UnregisterForTrigger {
 struct Object;
 struct Owner;
 Owner* QSource_TESTriggerEvent(Object* object);
@@ -4982,7 +4849,6 @@ void TESObjectREFR_Events_UnregisterForTrigger(Object* object)
 {
     BSTEventSource_TESTriggerEvent_UnregisterSink(QSource_TESTriggerEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForTrigger
 
 // @f4 0x140437c20
 namespace ns_TESObjectREFR_Events_SendTrigger {
@@ -5086,7 +4952,6 @@ void TESObjectREFR_Events_RegisterForTriggerEnter(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForTriggerEnter
 
 // @f4 0x140437cf0
-namespace ns_TESObjectREFR_Events_UnregisterForTriggerEnter {
 struct Object;
 struct Owner;
 Owner* QSource_TESTriggerEnterEvent(Object* object);
@@ -5097,7 +4962,6 @@ void TESObjectREFR_Events_UnregisterForTriggerEnter(Object* object)
 {
     BSTEventSource_TESTriggerEnterEvent_UnregisterSink(QSource_TESTriggerEnterEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForTriggerEnter
 
 // @f4 0x140437d20
 namespace ns_TESObjectREFR_Events_SendTriggerEnter {
@@ -5201,7 +5065,6 @@ void TESObjectREFR_Events_RegisterForTriggerLeave(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForTriggerLeave
 
 // @f4 0x140437df0
-namespace ns_TESObjectREFR_Events_UnregisterForTriggerLeave {
 struct Object;
 struct Owner;
 Owner* QSource_TESTriggerLeaveEvent(Object* object);
@@ -5212,7 +5075,6 @@ void TESObjectREFR_Events_UnregisterForTriggerLeave(Object* object)
 {
     BSTEventSource_TESTriggerLeaveEvent_UnregisterSink(QSource_TESTriggerLeaveEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForTriggerLeave
 
 // @f4 0x140437e20
 namespace ns_TESObjectREFR_Events_SendTriggerLeave {
@@ -5316,7 +5178,6 @@ void TESObjectREFR_Events_RegisterForUniqueIDChange(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForUniqueIDChange
 
 // @f4 0x140437ef0
-namespace ns_TESObjectREFR_Events_UnregisterForUniqueIDChange {
 struct Object;
 struct Owner;
 Owner* QSource_TESUniqueIDChangeEvent(Object* object);
@@ -5327,7 +5188,6 @@ void TESObjectREFR_Events_UnregisterForUniqueIDChange(Object* object)
 {
     BSTEventSource_TESUniqueIDChangeEvent_UnregisterSink(QSource_TESUniqueIDChangeEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForUniqueIDChange
 
 // @f4 0x140437f20
 namespace ns_TESObjectREFR_Events_SendUniqueIDChange {
@@ -5355,7 +5215,6 @@ extern "C" void TESObjectREFR_Events_SendUniqueIDChange(uint16_t a, uint32_t b, 
 }   // namespace ns_TESObjectREFR_Events_SendUniqueIDChange
 
 // @f4 0x140437f60
-namespace ns_TESObjectREFR_Events_RegisterForWaitStartEvent {
 struct Object;
 struct Owner;
 Owner* QSource_TESWaitStartEvent(Object* object);
@@ -5366,7 +5225,6 @@ void TESObjectREFR_Events_RegisterForWaitStartEvent(Object* object)
 {
     BSTEventSource_TESWaitStartEvent_RegisterSink(QSource_TESWaitStartEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForWaitStartEvent
 
 // @f4 0x140437f90
 namespace ns_TESObjectREFR_Events_UnregisterForWaitStartEvent {
@@ -5400,7 +5258,6 @@ void TESObjectREFR_Events_SendWaitStartEvent(float first, float second) {
 }   // namespace ns_TESObjectREFR_Events_SendWaitStartEvent
 
 // @f4 0x140437ff0
-namespace ns_TESObjectREFR_Events_RegisterForWaitStopEvent {
 struct Object;
 struct Owner;
 Owner* QSource_TESWaitStopEvent(Object* object);
@@ -5411,7 +5268,6 @@ void TESObjectREFR_Events_RegisterForWaitStopEvent(Object* object)
 {
     BSTEventSource_TESWaitStopEvent_RegisterSink(QSource_TESWaitStopEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForWaitStopEvent
 
 // @f4 0x140438020
 namespace ns_TESObjectREFR_Events_UnregisterForWaitStopEvent {
@@ -5428,7 +5284,6 @@ void TESObjectREFR_Events_UnregisterForWaitStopEvent(Object* object)
 }   // namespace ns_TESObjectREFR_Events_UnregisterForWaitStopEvent
 
 // @f4 0x140438050
-namespace ns_TESObjectREFR_Events_SendWaitStopEvent {
 uint64_t QSource_TESWaitStopEvent();
 uint64_t BSTEventSource_TESWaitStopEvent_Notify(uint64_t, uint64_t);
 
@@ -5440,7 +5295,6 @@ uint64_t TESObjectREFR_Events_SendWaitStopEvent(uint64_t abInterrupted)
     const uint64_t callResult2 = BSTEventSource_TESWaitStopEvent_Notify(callResult1, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult2;
 }
-}   // namespace ns_TESObjectREFR_Events_SendWaitStopEvent
 
 // @f4 0x140438080
 namespace ns_TESObjectREFR_Events_RegisterForSwitchRaceCompleteEvent {
@@ -5457,7 +5311,6 @@ void TESObjectREFR_Events_RegisterForSwitchRaceCompleteEvent(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForSwitchRaceCompleteEvent
 
 // @f4 0x1404380b0
-namespace ns_TESObjectREFR_Events_UnregisterForSwitchRaceCompleteEvent {
 struct Object;
 struct Owner;
 Owner* QSource_TESSwitchRaceCompleteEvent(Object* object);
@@ -5468,7 +5321,6 @@ void TESObjectREFR_Events_UnregisterForSwitchRaceCompleteEvent(Object* object)
 {
     BSTEventSource_TESSwitchRaceCompleteEvent_UnregisterSink(QSource_TESSwitchRaceCompleteEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForSwitchRaceCompleteEvent
 
 // @f4 0x140438140
 namespace ns_TESObjectREFR_Events_RegisterForConsciousnessEvent {
@@ -5485,7 +5337,6 @@ void TESObjectREFR_Events_RegisterForConsciousnessEvent(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForConsciousnessEvent
 
 // @f4 0x140438170
-namespace ns_TESObjectREFR_Events_UnregisterForConsciousnessEvent {
 struct Object;
 struct Owner;
 Owner* QSource_TESConsciousnessEvent(Object* object);
@@ -5496,7 +5347,6 @@ void TESObjectREFR_Events_UnregisterForConsciousnessEvent(Object* object)
 {
     BSTEventSource_TESConsciousnessEvent_UnregisterSink(QSource_TESConsciousnessEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForConsciousnessEvent
 
 // @f4 0x1404381a0
 namespace ns_TESObjectREFR_Events_SendConsciousnessEvent {
@@ -5597,7 +5447,6 @@ void TESObjectREFR_Events_RegisterForLimbCrippleEvent(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForLimbCrippleEvent
 
 // @f4 0x140438270
-namespace ns_TESObjectREFR_Events_UnregisterForLimbCrippleEvent {
 struct Object;
 struct Owner;
 Owner* QSource_TESLimbCrippleEvent(Object* object);
@@ -5608,7 +5457,6 @@ void TESObjectREFR_Events_UnregisterForLimbCrippleEvent(Object* object)
 {
     BSTEventSource_TESLimbCrippleEvent_UnregisterSink(QSource_TESLimbCrippleEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForLimbCrippleEvent
 
 // @f4 0x1404382a0
 namespace ns_TESObjectREFR_Events_SendLimbCrippleEvent {
@@ -5657,7 +5505,6 @@ void TESObjectREFR_Events_SendLimbCrippleEvent(void* a, bool b, void** c, bool d
 }   // namespace ns_TESObjectREFR_Events_SendLimbCrippleEvent
 
 // @f4 0x140438340
-namespace ns_TESObjectREFR_Events_RegisterForPickNewIdleEvent {
 struct Object;
 struct Owner;
 Owner* QSource_TESPickNewIdleEvent(Object* object);
@@ -5668,7 +5515,6 @@ void TESObjectREFR_Events_RegisterForPickNewIdleEvent(Object* object)
 {
     BSTEventSource_TESPickNewIdleEvent_RegisterSink(QSource_TESPickNewIdleEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForPickNewIdleEvent
 
 // @f4 0x140438370
 namespace ns_TESObjectREFR_Events_UnregisterForPickNewIdleEvent {
@@ -5749,7 +5595,6 @@ void TESObjectREFR_Events_SendPickNewIdleEvent(Object* aspActor)
 }   // namespace ns_TESObjectREFR_Events_SendPickNewIdleEvent
 
 // @f4 0x140438400
-namespace ns_TESObjectREFR_Events_RegisterForOnPCDialogueTarget {
 struct Object;
 struct Owner;
 Owner* QSource_TESOnPCDialogueTargetEvent(Object* object);
@@ -5760,7 +5605,6 @@ void TESObjectREFR_Events_RegisterForOnPCDialogueTarget(Object* object)
 {
     BSTEventSource_TESOnPCDialogueTargetEvent_RegisterSink(QSource_TESOnPCDialogueTargetEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForOnPCDialogueTarget
 
 // @f4 0x140438430
 namespace ns_TESObjectREFR_Events_UnregisterForOnPCDialogueTarget {
@@ -5777,7 +5621,6 @@ void TESObjectREFR_Events_UnregisterForOnPCDialogueTarget(Object* object)
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnPCDialogueTarget
 
 // @f4 0x1404384c0
-namespace ns_TESObjectREFR_Events_RegisterForRadiationDamage {
 struct Object;
 struct Owner;
 Owner* QSource_BGSRadiationDamageEvent(Object* object);
@@ -5788,7 +5631,6 @@ void TESObjectREFR_Events_RegisterForRadiationDamage(Object* object)
 {
     BSTEventSource_BGSRadiationDamageEvent_RegisterSink(QSource_BGSRadiationDamageEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForRadiationDamage
 
 // @f4 0x1404384f0
 namespace ns_TESObjectREFR_Events_UnregisterForRadiationDamage {
@@ -5868,7 +5710,6 @@ void TESObjectREFR_Events_SendRadiationDamage(const ObjectPtr* reference, bool e
 }   // namespace ns_TESObjectREFR_Events_SendRadiationDamage
 
 // @f4 0x140438580
-namespace ns_TESObjectREFR_Events_RegisterForOnPlayerHealTeammate {
 struct Object;
 struct Owner;
 Owner* QSource_BGSOnPlayerHealTeammateEvent(Object* object);
@@ -5879,7 +5720,6 @@ void TESObjectREFR_Events_RegisterForOnPlayerHealTeammate(Object* object)
 {
     BSTEventSource_BGSOnPlayerHealTeammateEvent_RegisterSink(QSource_BGSOnPlayerHealTeammateEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForOnPlayerHealTeammate
 
 // @f4 0x1404385b0
 namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerHealTeammate {
@@ -5896,7 +5736,6 @@ void TESObjectREFR_Events_UnregisterForOnPlayerHealTeammate(Object* object)
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerHealTeammate
 
 // @f4 0x140438640
-namespace ns_TESObjectREFR_Events_RegisterForOnPlayerCompanionDismiss {
 struct Object;
 struct Owner;
 Owner* QSource_BGSOnPlayerCompanionDismiss(Object* object);
@@ -5907,7 +5746,6 @@ void TESObjectREFR_Events_RegisterForOnPlayerCompanionDismiss(Object* object)
 {
     BSTEventSource_BGSOnPlayerCompanionDismiss_RegisterSink(QSource_BGSOnPlayerCompanionDismiss(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForOnPlayerCompanionDismiss
 
 // @f4 0x140438670
 namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerCompanionDismiss {
@@ -5924,7 +5762,6 @@ void TESObjectREFR_Events_UnregisterForOnPlayerCompanionDismiss(Object* object)
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerCompanionDismiss
 
 // @f4 0x140438700
-namespace ns_TESObjectREFR_Events_RegisterForOnPlayerFallLongDistance {
 struct Object;
 struct Owner;
 Owner* QSource_BGSOnPlayerFallLongDistances(Object* object);
@@ -5935,7 +5772,6 @@ void TESObjectREFR_Events_RegisterForOnPlayerFallLongDistance(Object* object)
 {
     BSTEventSource_BGSOnPlayerFallLongDistances_RegisterSink(QSource_BGSOnPlayerFallLongDistances(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForOnPlayerFallLongDistance
 
 // @f4 0x140438730
 namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerFallLongDistance {
@@ -5952,7 +5788,6 @@ void TESObjectREFR_Events_UnregisterForOnPlayerFallLongDistance(Object* object)
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerFallLongDistance
 
 // @f4 0x140438760
-namespace ns_TESObjectREFR_Events_SendOnPlayerFallLongDistance {
 uint64_t QSource_BGSOnPlayerFallLongDistances();
 uint64_t BSTEventSource_BGSOnPlayerFallLongDistances_Notify(uint64_t, uint64_t);
 
@@ -5964,7 +5799,6 @@ uint64_t TESObjectREFR_Events_SendOnPlayerFallLongDistance(float afDamage)
     const uint64_t callResult2 = BSTEventSource_BGSOnPlayerFallLongDistances_Notify(callResult1, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult2;
 }
-}   // namespace ns_TESObjectREFR_Events_SendOnPlayerFallLongDistance
 
 // @f4 0x140438790
 namespace ns_TESObjectREFR_Events_RegisterForOnPlayerModArmorWeapon {
@@ -5981,7 +5815,6 @@ void TESObjectREFR_Events_RegisterForOnPlayerModArmorWeapon(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForOnPlayerModArmorWeapon
 
 // @f4 0x1404387c0
-namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerModArmorWeapon {
 struct Object;
 struct Owner;
 Owner* QSource_BGSOnPlayerModArmorWeaponEvent(Object* object);
@@ -5992,7 +5825,6 @@ void TESObjectREFR_Events_UnregisterForOnPlayerModArmorWeapon(Object* object)
 {
     BSTEventSource_BGSOnPlayerModArmorWeaponEvent_UnregisterSink(QSource_BGSOnPlayerModArmorWeaponEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerModArmorWeapon
 
 // @f4 0x1404387f0
 namespace ns_TESObjectREFR_Events_SendOnPlayerModArmorWeapon {
@@ -6008,7 +5840,6 @@ void TESObjectREFR_Events_SendOnPlayerModArmorWeapon(uint64_t first, uint64_t se
 }   // namespace ns_TESObjectREFR_Events_SendOnPlayerModArmorWeapon
 
 // @f4 0x140438820
-namespace ns_TESObjectREFR_Events_RegisterForOnPlayerCreateRobot {
 struct Object;
 struct Owner;
 Owner* QSource_BGSOnPlayerCreateRobotEvent(Object* object);
@@ -6019,7 +5850,6 @@ void TESObjectREFR_Events_RegisterForOnPlayerCreateRobot(Object* object)
 {
     BSTEventSource_BGSOnPlayerCreateRobotEvent_RegisterSink(QSource_BGSOnPlayerCreateRobotEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForOnPlayerCreateRobot
 
 // @f4 0x140438850
 namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerCreateRobot {
@@ -6036,7 +5866,6 @@ void TESObjectREFR_Events_UnregisterForOnPlayerCreateRobot(Object* object)
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerCreateRobot
 
 // @f4 0x1404388e0
-namespace ns_TESObjectREFR_Events_RegisterForOnPlayerModRobot {
 struct Object;
 struct Owner;
 Owner* QSource_BGSOnPlayerModRobotEvent(Object* object);
@@ -6047,7 +5876,6 @@ void TESObjectREFR_Events_RegisterForOnPlayerModRobot(Object* object)
 {
     BSTEventSource_BGSOnPlayerModRobotEvent_RegisterSink(QSource_BGSOnPlayerModRobotEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForOnPlayerModRobot
 
 // @f4 0x140438910
 namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerModRobot {
@@ -6091,7 +5919,6 @@ void TESObjectREFR_Events_SendOnPlayerModRobot(const NiPointer<TESObjectREFR>& r
 }   // namespace ns_TESObjectREFR_Events_SendOnPlayerModRobot
 
 // @f4 0x1404389b0
-namespace ns_TESObjectREFR_Events_RegisterForOnPlayerFireWeapon {
 struct Object;
 struct Owner;
 Owner* QSource_BGSOnPlayerFireWeaponEvent(Object* object);
@@ -6102,7 +5929,6 @@ void TESObjectREFR_Events_RegisterForOnPlayerFireWeapon(Object* object)
 {
     BSTEventSource_BGSOnPlayerFireWeaponEvent_RegisterSink(QSource_BGSOnPlayerFireWeaponEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForOnPlayerFireWeapon
 
 // @f4 0x1404389e0
 namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerFireWeapon {
@@ -6119,7 +5945,6 @@ void TESObjectREFR_Events_UnregisterForOnPlayerFireWeapon(Object* object)
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerFireWeapon
 
 // @f4 0x140438a10
-namespace ns_TESObjectREFR_Events_SendOnPlayerFireWeapon {
 void* QSource_BGSOnPlayerFireWeaponEvent();
 void BSTEventSource_BGSOnPlayerFireWeaponEvent_Notify(void* apThis, void** apValue);
 
@@ -6128,7 +5953,6 @@ void TESObjectREFR_Events_SendOnPlayerFireWeapon(void* apValue)
 	void* pValue = apValue;
 	BSTEventSource_BGSOnPlayerFireWeaponEvent_Notify(QSource_BGSOnPlayerFireWeaponEvent(), &pValue);
 }
-}   // namespace ns_TESObjectREFR_Events_SendOnPlayerFireWeapon
 
 // @f4 0x140438a40
 namespace ns_TESObjectREFR_Events_RegisterForOnPlayerSwimming {
@@ -6145,7 +5969,6 @@ void TESObjectREFR_Events_RegisterForOnPlayerSwimming(Object* object)
 }   // namespace ns_TESObjectREFR_Events_RegisterForOnPlayerSwimming
 
 // @f4 0x140438a70
-namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerSwimming {
 struct Object;
 struct Owner;
 Owner* QSource_BGSOnPlayerSwimmingEvent(Object* object);
@@ -6156,7 +5979,6 @@ void TESObjectREFR_Events_UnregisterForOnPlayerSwimming(Object* object)
 {
     BSTEventSource_BGSOnPlayerSwimmingEvent_UnregisterSink(QSource_BGSOnPlayerSwimmingEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerSwimming
 
 // @f4 0x140438aa0
 namespace ns_TESObjectREFR_Events_SendOnPlayerSwimming {
@@ -6174,7 +5996,6 @@ void TESObjectREFR_Events_SendOnPlayerSwimming()
 }   // namespace ns_TESObjectREFR_Events_SendOnPlayerSwimming
 
 // @f4 0x140438ad0
-namespace ns_TESObjectREFR_Events_RegisterForOnPlayerEnterVertibird {
 struct Object;
 struct Owner;
 Owner* QSource_BGSOnPlayerEnterVertibirdEvent(Object* object);
@@ -6185,7 +6006,6 @@ void TESObjectREFR_Events_RegisterForOnPlayerEnterVertibird(Object* object)
 {
     BSTEventSource_BGSOnPlayerEnterVertibirdEvent_RegisterSink(QSource_BGSOnPlayerEnterVertibirdEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForOnPlayerEnterVertibird
 
 // @f4 0x140438b00
 namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerEnterVertibird {
@@ -6202,7 +6022,6 @@ void TESObjectREFR_Events_UnregisterForOnPlayerEnterVertibird(Object* object)
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerEnterVertibird
 
 // @f4 0x140438b90
-namespace ns_TESObjectREFR_Events_RegisterForOnPlayerUseWorkBench {
 struct Object;
 struct Owner;
 Owner* QSource_BGSOnPlayerUseWorkBenchEvent(Object* object);
@@ -6213,7 +6032,6 @@ void TESObjectREFR_Events_RegisterForOnPlayerUseWorkBench(Object* object)
 {
     BSTEventSource_BGSOnPlayerUseWorkBenchEvent_RegisterSink(QSource_BGSOnPlayerUseWorkBenchEvent(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForOnPlayerUseWorkBench
 
 // @f4 0x140438bc0
 namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerUseWorkBench {
@@ -6230,7 +6048,6 @@ void TESObjectREFR_Events_UnregisterForOnPlayerUseWorkBench(Object* object)
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerUseWorkBench
 
 // @f4 0x140438c50
-namespace ns_TESObjectREFR_Events_RegisterForOnSpeechChallengeAvailable {
 struct Object;
 struct Owner;
 Owner* QSource_BGSOnSpeechChallengeAvailable(Object* object);
@@ -6241,7 +6058,6 @@ void TESObjectREFR_Events_RegisterForOnSpeechChallengeAvailable(Object* object)
 {
     BSTEventSource_BGSOnSpeechChallengeAvailable_RegisterSink(QSource_BGSOnSpeechChallengeAvailable(object), object);
 }
-}   // namespace ns_TESObjectREFR_Events_RegisterForOnSpeechChallengeAvailable
 
 // @f4 0x140438c80
 namespace ns_TESObjectREFR_Events_UnregisterForOnSpeechChallengeAvailable {
@@ -6258,7 +6074,6 @@ void TESObjectREFR_Events_UnregisterForOnSpeechChallengeAvailable(Object* object
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnSpeechChallengeAvailable
 
 // @f4 0x140438d20
-namespace ns_TESObjectREFR_Events_lambda_d2827e7c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -6271,7 +6086,6 @@ bool TESObjectREFR_Events_lambda_d2827e7c_operator_call(const uint32_t& key, voi
     }
     return false;
 }
-}   // namespace ns_TESObjectREFR_Events_lambda_d2827e7c_operator_call
 
 // @f4 0x140438da0
 namespace ns_TESObjectREFR_Events_lambda_3a83eca2_operator_call {
@@ -6318,7 +6132,6 @@ bool TESObjectREFR_Events_lambda_af581309_operator_call(void* unused, Record** r
 }   // namespace ns_TESObjectREFR_Events_lambda_af581309_operator_call
 
 // @f4 0x140438e80
-namespace ns_TESObjectREFR_Events_lambda_af581309_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -6335,7 +6148,6 @@ bool TESObjectREFR_Events_lambda_af581309_helper_func_cdecl(ManagedObject* const
     }
     return true;
 }
-}   // namespace ns_TESObjectREFR_Events_lambda_af581309_helper_func_cdecl
 
 // @f4 0x140438f00
 namespace ns_TESObjectREFR_Events_lambda_07fd786c_operator_call {
@@ -6350,7 +6162,6 @@ bool TESObjectREFR_Events_lambda_07fd786c_operator_call(void*, void* entry)
 }   // namespace ns_TESObjectREFR_Events_lambda_07fd786c_operator_call
 
 // @f4 0x140438f20
-namespace ns_TESObjectREFR_Events_lambda_07fd786c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -6361,7 +6172,6 @@ bool TESObjectREFR_Events_lambda_07fd786c_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_TESObjectREFR_Events_lambda_07fd786c_helper_func_cdecl
 
 // @f4 0x140439f10
 namespace ns_Find_BGSEventProcessedEvent_ArrayEqualFunctor {

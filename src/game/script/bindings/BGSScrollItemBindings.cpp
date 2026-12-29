@@ -1321,7 +1321,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSScrollItemBindings()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSScrollItemBindings
 
 // @f4 0x142ad9a10
-namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSScrollItemBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSScrollItemBindings;
 
@@ -1334,7 +1333,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSScrollItemBindings()
     BSFixedString_ctor_char(&sBaseObjectNameC_BGSScrollItemBindings, "ScriptObject");
     atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSScrollItemBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSScrollItemBindings
 
 // @f4 0x142ad9a40
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSScrollItemBindings {
@@ -1557,14 +1555,12 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSScrollItemBindings() { BSFixedSt
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSScrollItemBindings
 
 // @f4 0x142bf9b30
-namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSScrollItemBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sStateVarNameC_BGSScrollItemBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sStateVarNameC_BGSScrollItemBindings() { BSFixedString_dtor(&sStateVarNameC_BGSScrollItemBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSScrollItemBindings
 
 // @f4 0x142bf9b40
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSScrollItemBindings {

@@ -1130,7 +1130,6 @@ bool CheckFlag(int a, int b) { return (a & b) != 0; }
 }   // namespace ns_CheckFlag
 
 // @f4 0x1427d2aa0
-namespace ns_SetFlag {
 // Sets or clears the mask bits in flags.
 uint32_t SetFlag(uint32_t flags, uint32_t mask, bool set)
 {
@@ -1139,7 +1138,6 @@ uint32_t SetFlag(uint32_t flags, uint32_t mask, bool set)
     }
     return ~mask & flags;
 }
-}   // namespace ns_SetFlag
 
 // @f4 0x1427d2ac0
 namespace ns_BSFadeNode_lambda_0eb890f7_ctor {
@@ -1619,7 +1617,6 @@ template void BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>
 }   // namespace ns_BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1427d3150
-namespace ns_BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_Clear {
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
@@ -1632,7 +1629,6 @@ void BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_Clear(void* arra
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
 }
-}   // namespace ns_BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_Clear
 
 // @f4 0x1427d3190
 namespace ns_BSTArray_ConstructDefaultItems_BSFadeNode {
@@ -1980,7 +1976,6 @@ void init_BSFadeNode_spNullFadeNode()
 }   // namespace ns_init_BSFadeNode_spNullFadeNode
 
 // @f4 0x142b4a620
-namespace ns_init_bMeshLODRenderAllLevels {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -2001,7 +1996,6 @@ void InitINISetting_bMeshLODRenderAllLevels_LOD()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_bMeshLODRenderAllLevels);
 }
-}   // namespace ns_init_bMeshLODRenderAllLevels
 
 // @f4 0x142b4a760
 namespace ns_init_fInvLog2 {

@@ -100,7 +100,6 @@ hkTrackerScanSnapshot::Block* hkTrackerScanSnapshot::addBlock(const hkTrackerTyp
 }   // namespace ns_hkTrackerScanSnapshot_addBlock
 
 // @f4 0x141aba120
-namespace ns_hkTrackerScanSnapshot_findBlock {
 extern uint64_t hkMapBase_getWithDefault_uint64(uint64_t, uint64_t, uint64_t);
 
 void hkTrackerScanSnapshot_findBlock(int64_t self,int64_t ptr)
@@ -113,7 +112,6 @@ void hkTrackerScanSnapshot_findBlock(int64_t self,int64_t ptr)
   }
   return;
 }
-}   // namespace ns_hkTrackerScanSnapshot_findBlock
 
 // @f4 0x141aba170
 namespace ns_hkTrackerScanSnapshot_clear {
@@ -544,7 +542,6 @@ uint64_t hkTrackerScanSnapshot_calcOrderedTotalUsed(Node** nodes, int count)
 }   // namespace ns_hkTrackerScanSnapshot_calcOrderedTotalUsed
 
 // @f4 0x141abaab0
-namespace ns_hkTrackerScanSnapshot_orderBlocks {
 void hkAlgorithm_quickSortRecursive_hkTrackerScanSnapshot(void* object, int start, int count, void (*fn)(void*, int));
 
 void orderBlocks(void* object, int index);
@@ -554,7 +551,6 @@ void hkTrackerScanSnapshot_orderBlocks(void* object, int count)
     if (count > 1)
         hkAlgorithm_quickSortRecursive_hkTrackerScanSnapshot(object, 0, count - 1, orderBlocks);
 }
-}   // namespace ns_hkTrackerScanSnapshot_orderBlocks
 
 // @f4 0x141abaad0
 namespace ns_orderBlocks {
@@ -622,11 +618,9 @@ hkPointerMap_StoreCast_hkTrackerScanSnapshot_Block_hkTrackerScanSnapshot_2::hkPo
 }   // namespace ns_hkPointerMap_StoreCast_hkTrackerScanSnapshot_Block_hkTrackerScanSnapshot_2
 
 // @f4 0x141abab30
-namespace ns_hkArrayUtil_construct_hkTrackerScanSnapshot_Block {
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_construct_hkTrackerScanSnapshot_Block() {
 }
-}   // namespace ns_hkArrayUtil_construct_hkTrackerScanSnapshot_Block
 
 // @f4 0x141abab40
 namespace ns_hkArrayUtil_constructWithCopy_hkTrackerScanSnapshot_Block {
@@ -671,18 +665,14 @@ template void hkArrayUtil::constructWithCopy<hkTrackerScanSnapshot::Block*>(hkTr
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkTrackerScanSnapshot_Block
 
 // @f4 0x141abab70
-namespace ns_hkArrayUtil_destruct_hkTrackerScanSnapshot_Block {
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_destruct_hkTrackerScanSnapshot_Block() {
 }
-}   // namespace ns_hkArrayUtil_destruct_hkTrackerScanSnapshot_Block
 
 // @f4 0x141abab80
-namespace ns_hkArrayUtil_destruct_hkTrackerScanSnapshot_Block_2 {
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_destruct_hkTrackerScanSnapshot_Block_2() {
 }
-}   // namespace ns_hkArrayUtil_destruct_hkTrackerScanSnapshot_Block_2
 
 // @f4 0x141abab90
 namespace ns_hkAlgorithm_quickSort_hkTrackerScanSnapshot_Block_hkBool_hkTrackerScanSnapshot {
@@ -937,7 +927,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkTrackerScanSnapshot_Block_hkContainerHeapAllocator_dtor_2
 
 // @f4 0x141abb150
-namespace ns_hkPointerMap_dtor_hkTrackerScanSnapshot_Block_hkContainerHeapAllocator {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -947,7 +936,6 @@ void hkPointerMap_dtor_hkTrackerScanSnapshot_Block_hkContainerHeapAllocator(void
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_dtor_hkTrackerScanSnapshot_Block_hkContainerHeapAllocator
 
 // @f4 0x141abb180
 namespace ns_hkRefPtr_hkTrackerLayoutCalculator_dtor {
@@ -988,7 +976,6 @@ hkRefPtr::~hkRefPtr() {
 }   // namespace ns_hkRefPtr_hkTrackerLayoutCalculator_dtor
 
 // @f4 0x141abb1f0
-namespace ns_hkTrackerScanSnapshot_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1002,7 +989,6 @@ void hkTrackerScanSnapshot_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkTrackerScanSnapshot_operator_delete
 
 // @f4 0x141abb240
 namespace ns_hkTrackerScanSnapshot_scalar_deleting_dtor {

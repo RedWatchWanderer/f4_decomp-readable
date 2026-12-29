@@ -165,7 +165,6 @@ int MountInteraction_QInteractMethod(const MountInteraction*)
 }   // namespace ns_MountInteraction_QInteractMethod
 
 // @f4 0x140e93a20
-namespace ns_MountInteraction_CanInteractionTeleport {
 class MountInteraction;
 
 // src: RTTI (slot 4 of MountInteraction's vtable); the function's name is not known. It returns true.
@@ -173,7 +172,6 @@ bool MountInteraction_CanInteractionTeleport(MountInteraction* object)
 {
     return true;
 }
-}   // namespace ns_MountInteraction_CanInteractionTeleport
 
 // @f4 0x140e93a30
 namespace ns_MountInteraction_QExpectedSitSleepState {
@@ -844,7 +842,6 @@ int Interactions_lambda_378f78f5_operator_call(Target** slot)
 }   // namespace ns_Interactions_lambda_378f78f5_operator_call
 
 // @f4 0x140e94b70
-namespace ns_Interactions_lambda_087166ea_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
@@ -854,7 +851,6 @@ int Interactions_lambda_087166ea_operator_call(Target** slot)
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_Interactions_lambda_087166ea_operator_call
 
 // @f4 0x140e94ba0
 namespace ns_Interactions_lambda_2b82992e_operator_call {
@@ -896,7 +892,6 @@ bool Interactions_lambda_687f6c1d_operator_call(void*, void** handle)
 }   // namespace ns_Interactions_lambda_687f6c1d_operator_call
 
 // @f4 0x140e94cd0
-namespace ns_Interactions_lambda_687f6c1d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -905,7 +900,6 @@ bool Interactions_lambda_687f6c1d_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_Interactions_lambda_687f6c1d_helper_func_cdecl
 
 // @f4 0x140e94d20
 namespace ns_Interactions_lambda_01417fc1_operator_call {
@@ -1431,7 +1425,6 @@ void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_int(void** self, uint32_
 }   // namespace ns_BSTAnimationGraphDataChannel_scalar_deleting_dtor_int_ActorCopyGraphVariableChannel
 
 // @f4 0x140e95490
-namespace ns_BSTAnimationGraphDataChannel_scalar_deleting_dtor_float_ActorCopyGraphVariableChannel {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1456,7 +1449,6 @@ void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_float_ActorCopyGraphVari
     }
     return self;
 }
-}   // namespace ns_BSTAnimationGraphDataChannel_scalar_deleting_dtor_float_ActorCopyGraphVariableChannel
 
 // @f4 0x140e95500
 namespace ns_BSTDerivedCreator_MountInteraction_RefrInteraction_scalar_deleting_dtor {
@@ -1756,7 +1748,6 @@ extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_float_ActorCo
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_float_ActorCopyGraphVariableChannel
 
 // @f4 0x140e95880
-namespace ns_BSTAnimationGraphDataChannel_ResetImpl_int {
 class Actor;
 
 class ActorCopyGraphVariableChannel;
@@ -1767,7 +1758,6 @@ template <class T0, class T1, class T2> class BSTAnimationGraphDataChannel;
 void BSTAnimationGraphDataChannel_ResetImpl_int(BSTAnimationGraphDataChannel<Actor, int, ActorCopyGraphVariableChannel>* object)
 {
 }
-}   // namespace ns_BSTAnimationGraphDataChannel_ResetImpl_int
 
 // @f4 0x140e95890
 namespace ns_BSTAnimationGraphDataChannel_ResetImpl_float_ActorCopyGraphVariableChannel {
@@ -1815,7 +1805,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_I
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Interactions
 
 // @f4 0x142aa9880
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Interactions {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Interactions();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1824,7 +1813,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Interactions(
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Interactions);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Interactions
 
 // @f4 0x142aa9890
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Interactions {
@@ -1863,7 +1851,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Interactions()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Interactions
 
 // @f4 0x142aa98c0
-namespace ns_init_DEG_15_Interactions {
 extern float DEG_1_Interactions;
 extern float real_41700000;
 extern float DEG_15_Interactions;
@@ -1872,7 +1859,6 @@ void init_DEG_15_Interactions()
 {
 	DEG_15_Interactions = real_41700000 * DEG_1_Interactions;
 }
-}   // namespace ns_init_DEG_15_Interactions
 
 // @f4 0x142aa98e0
 namespace ns_init_DEG_1_Interactions {
@@ -1909,7 +1895,6 @@ float init_bhkConvert_fBS2HkScaleSC_Interactions()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Interactions
 
 // @f4 0x142aa99a0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Interactions {
 extern float DEG_15_Interactions;
 extern float fMaxAngleToConsiderForwardC_Interactions;
 
@@ -1917,7 +1902,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_Interactions()
 {
     fMaxAngleToConsiderForwardC_Interactions = DEG_15_Interactions;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Interactions
 
 // @f4 0x142aa99c0
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_Interactions {
@@ -2003,7 +1987,6 @@ int InitCreator() {
 }   // namespace ns_init_registerMountInteraction
 
 // @f4 0x142aa9ae0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_Interactions {
 extern float fBS2HkScaleSC_Interactions;
 extern float vBS2HkScaleSC_Interactions;
 extern float vBS2HkScaleSC_m128_f32_1_Interactions;
@@ -2015,7 +1998,6 @@ void init_bhkConvert_vBS2HkScaleSC_Interactions()
 	vBS2HkScaleSC_m128_f32_1_Interactions = fBS2HkScaleSC_Interactions;
 	vBS2HkScaleSC_m128_f32_2_Interactions = fBS2HkScaleSC_Interactions;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_Interactions
 
 // @f4 0x142aa9b10
 namespace ns_init_bhkConvert_vHk2BSScaleSC_Interactions {
@@ -2091,13 +2073,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Interactions
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Interactions
 
 // @f4 0x142be01a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Interactions {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Interactions()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Interactions
 
 // @f4 0x142be01b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Interactions {

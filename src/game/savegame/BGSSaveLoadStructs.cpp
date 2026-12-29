@@ -4016,7 +4016,6 @@ bool BSTScatterTableKernel_Remove_BGSFormChanges_BSTScatterTableScrapAllocator(S
 }   // namespace ns_BSTScatterTableKernel_Remove_BGSFormChanges_BSTScatterTableScrapAllocator
 
 // @f4 0x140d05af0
-namespace ns_BSSimpleList_MiscSaveStat_RemoveAll {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4052,7 +4051,6 @@ void BSSimpleList_MiscSaveStat_RemoveAll(void** self, void (*fn)(void*, void*), 
     }
     self[0] = nullptr;
 }
-}   // namespace ns_BSSimpleList_MiscSaveStat_RemoveAll
 
 // @f4 0x140d05bc0
 namespace ns_NiTMapBase_RemoveAll_ENUM_FORM_ID {

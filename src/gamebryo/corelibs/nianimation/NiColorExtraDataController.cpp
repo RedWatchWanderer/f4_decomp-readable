@@ -69,7 +69,6 @@ void NiColorExtraDataController_LoadBinary(void)
 }   // namespace ns_NiColorExtraDataController_LoadBinary
 
 // @f4 0x141c39e60
-namespace ns_NiColorExtraDataController_LinkObject {
 void NiExtraDataController_LinkObject();
 
 void NiColorExtraDataController_LinkObject(void)
@@ -77,7 +76,6 @@ void NiColorExtraDataController_LinkObject(void)
     NiExtraDataController_LinkObject();
     return;
 }
-}   // namespace ns_NiColorExtraDataController_LinkObject
 
 // @f4 0x141c39e70
 namespace ns_NiColorExtraDataController_RegisterStreamables {
@@ -91,7 +89,6 @@ void NiColorExtraDataController_RegisterStreamables(void)
 }   // namespace ns_NiColorExtraDataController_RegisterStreamables
 
 // @f4 0x141c39e80
-namespace ns_NiColorExtraDataController_SaveBinary {
 void NiExtraDataController_SaveBinary();
 
 void NiColorExtraDataController_SaveBinary(void)
@@ -99,7 +96,6 @@ void NiColorExtraDataController_SaveBinary(void)
     NiExtraDataController_SaveBinary();
     return;
 }
-}   // namespace ns_NiColorExtraDataController_SaveBinary
 
 // @f4 0x141c39e90
 namespace ns_NiColorExtraDataController_IsEqual {
@@ -160,7 +156,6 @@ void* Create_NiColorExtraDataController()
 }   // namespace ns_NiColorExtraDataController_CreateObject
 
 // @f4 0x141c39f50
-namespace ns_NiColorExtraDataController_ctor_BSFixedString {
 // Base constructor of the object.
 void NiExtraDataController_ctor_BSFixedString(ConstructedObject* object);
 
@@ -173,7 +168,6 @@ ConstructedObject* NiColorExtraDataController_ctor_BSFixedString(ConstructedObje
     object->vtable = &NiColorExtraDataController_vftable;
     return object;
 }
-}   // namespace ns_NiColorExtraDataController_ctor_BSFixedString
 
 // @f4 0x141c39f80
 namespace ns_NiColorExtraDataController_Update {
@@ -481,7 +475,6 @@ void Object::NiColorExtraDataController_InterpolatorIsCorrectType(Inner* a_objec
 }   // namespace ns_NiColorExtraDataController_InterpolatorIsCorrectType
 
 // @f4 0x141c3a1e0
-namespace ns_CreateNS_NiColorExtraDataController_Create {
 void NiColorExtraDataController_CreateObject();
 
 void CreateNS_NiColorExtraDataController_Create(void)
@@ -489,7 +482,6 @@ void CreateNS_NiColorExtraDataController_Create(void)
     NiColorExtraDataController_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiColorExtraDataController_Create
 
 // @f4 0x141c3a1f0
 namespace ns_NiColorExtraDataController_dtor {
@@ -503,7 +495,6 @@ void NiColorExtraDataController_dtor(void)
 }   // namespace ns_NiColorExtraDataController_dtor
 
 // @f4 0x141c3a200
-namespace ns_NiColorExtraDataController_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -523,7 +514,6 @@ void* NiColorExtraDataController_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiColorExtraDataController_scalar_deleting_dtor
 
 // @f4 0x141c3a260
 namespace ns_NiColorExtraDataController_GetRTTI {
@@ -555,7 +545,6 @@ uint32_t* CopyDword18To0And1CTo4And20To8And24ToC(const uint32_t* src, uint32_t* 
 }   // namespace ns_NiColorExtraData_GetValue
 
 // @f4 0x142af17b0
-namespace ns_init_NiColorExtraDataController_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiColorExtraDataController_ms_RTTI;
@@ -567,4 +556,3 @@ void init_NiColorExtraDataController_ms_RTTI()
 {
     NiRTTI_ctor(&NiColorExtraDataController_ms_RTTI, "NiColorExtraDataController", &NiExtraDataController_ms_RTTI);
 }
-}   // namespace ns_init_NiColorExtraDataController_ms_RTTI

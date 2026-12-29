@@ -93,7 +93,6 @@ bool hkMatrix3d::isApproximatelyEqualSimd(const hkMatrix3d& t, const hkSimdDoubl
 }   // namespace ns_hkMatrix3d_isApproximatelyEqualSimd
 
 // @f4 0x141ab0c40
-namespace ns_hkMatrix3d_isSymmetric {
 // src: PC_PDB_2019 0x141ab0c40
 bool hkMatrix3d_isSymmetric(const hkMatrix3d& matrix, double tolerance)
 {
@@ -101,7 +100,6 @@ bool hkMatrix3d_isSymmetric(const hkMatrix3d& matrix, double tolerance)
     transposed._setTranspose(matrix);
     return matrix.isApproximatelyEqual(transposed, tolerance);
 }
-}   // namespace ns_hkMatrix3d_isSymmetric
 
 // @f4 0x141ab1590
 namespace ns_hkMatrix3d_frobeniusNormSqr {
@@ -146,7 +144,6 @@ hkSimdDouble64 hkMatrix3d::frobeniusNormSqr() const
 }   // namespace ns_hkMatrix3d_frobeniusNormSqr
 
 // @f4 0x141ab1640
-namespace ns_hkMatrix3d_transpose {
 // src: PC_PDB_2019 0x141ab1640
 void transpose(hkMatrix3d* self)
 {
@@ -163,7 +160,6 @@ void transpose(hkMatrix3d* self)
     self->getColumn<1>().m_quad.zw = _mm_unpackhi_pd(self->getColumn<2>().m_quad.xy, zero);
     self->getColumn<2>().m_quad.xy = _mm_unpacklo_pd(firstPair, secondPair);
 }
-}   // namespace ns_hkMatrix3d_transpose
 
 // @f4 0x141ab1730
 namespace ns_hkMatrix3d_setMul {
@@ -302,7 +298,6 @@ bool hkMatrix3d::isOk() const
 }   // namespace ns_hkMatrix3d_isOk
 
 // @f4 0x141ab20a0
-namespace ns_hkMatrix3d_getDeterminant {
 // src: PC_PDB_2019 0x141ab20a0
 hkSimdDouble64& hkMatrix3dGetDeterminant(const hkMatrix3d& matrix, hkSimdDouble64& result)
 {
@@ -313,7 +308,6 @@ hkSimdDouble64& hkMatrix3dGetDeterminant(const hkMatrix3d& matrix, hkSimdDouble6
     result = first.dot<3>(normal);
     return result;
 }
-}   // namespace ns_hkMatrix3d_getDeterminant
 
 // @f4 0x141ab3470
 namespace ns_hkMatrix3d_setMulMat3Mat3 {
@@ -439,7 +433,6 @@ hkSimdDouble64 frobeniusNormSqr_hkMatrix3d(const hkMatrix3d& m)
 
 // @f4 0x141ab3df0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkMatrix3UtilImpl_double_computeMulInverse {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // src: PC_PDB_2019 0x141ab3df0
@@ -456,7 +449,6 @@ void hkMatrix3UtilImpl_double_computeMulInverse(const hkMatrix3d& mtxA, const hk
 
     mtxOut = ret;
 }
-}   // namespace ns_hkMatrix3UtilImpl_double_computeMulInverse
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141ab3f90

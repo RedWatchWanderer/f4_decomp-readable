@@ -495,7 +495,6 @@ bool Moon_lambda_d26ee4a9_operator_call(uint32_t* key, uint64_t* value) {
 }   // namespace ns_Moon_lambda_d26ee4a9_operator_call
 
 // @f4 0x1406485d0
-namespace ns_Moon_lambda_a28fefef_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -508,7 +507,6 @@ bool Moon_lambda_a28fefef_operator_call(const uint32_t& key, void* const& item)
     }
     return false;
 }
-}   // namespace ns_Moon_lambda_a28fefef_operator_call
 
 // @f4 0x140648660
 namespace ns_Moon_lambda_1e0d3821_operator_call {
@@ -559,7 +557,6 @@ bool Moon_lambda_1e0d3821_helper_func_cdecl(ManagedObject* const& object)
 }   // namespace ns_Moon_lambda_1e0d3821_helper_func_cdecl
 
 // @f4 0x140648730
-namespace ns_Moon_lambda_4dbb3a10_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -568,7 +565,6 @@ bool Moon_lambda_4dbb3a10_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_Moon_lambda_4dbb3a10_operator_call
 
 // @f4 0x140648750
 namespace ns_Moon_lambda_4dbb3a10_helper_func_cdecl {
@@ -682,7 +678,6 @@ RefCell42a* NiPointer_NiBillboardNode_operator_assign(RefCell42a* self, RefCount
 }   // namespace ns_NiPointer_NiBillboardNode_operator_assign
 
 // @f4 0x140648920
-namespace ns_Moon_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -703,7 +698,6 @@ void* Moon_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_Moon_scalar_deleting_dtor
 
 // @f4 0x140648980
 namespace ns_NiBillboardNode_scalar_deleting_dtor {
@@ -927,14 +921,12 @@ float Stars_GetVisibility(UnkFloatSource* self)
 }   // namespace ns_Stars_GetVisibility
 
 // @f4 0x140648bc0
-namespace ns_Sun_QSunAlphaTransTime {
 extern float Sun_fSunAlphaTransTime_uValue_str;
 
 float Sun_QSunAlphaTransTime()
 {
     return Sun_fSunAlphaTransTime_uValue_str;
 }
-}   // namespace ns_Sun_QSunAlphaTransTime
 
 // @f4 0x140648bd0
 namespace ns_Sun_QSunXExtreme {
@@ -947,14 +939,12 @@ float Sun_QSunXExtreme()
 }   // namespace ns_Sun_QSunXExtreme
 
 // @f4 0x140648be0
-namespace ns_Sun_QSunYExtreme {
 extern float Sun_fSunYExtreme_uValue_str;
 
 float Sun_QSunYExtreme()
 {
     return Sun_fSunYExtreme_uValue_str;
 }
-}   // namespace ns_Sun_QSunYExtreme
 
 // @f4 0x140648bf0
 namespace ns_NiPointer_NiBillboardNode_Release {
@@ -1018,14 +1008,12 @@ BitFieldMerge* BitFieldMerge::Merge(unsigned short value, unsigned short clear, 
 }   // namespace ns_NiTFlags_unsigned_short_NiBillboardNode_SetField
 
 // @f4 0x140648c50
-namespace ns_NiBillboardNode_SetField {
 uint64_t NiBillboardNode_SetField(uint64_t self, uint64_t uVal, uint64_t uMask, uint64_t uPos)
 {
     const uint16_t value1 = *reinterpret_cast<const uint16_t*>(self + 0x140);
     *reinterpret_cast<uint16_t*>(self + 0x140) = ((static_cast<uint16_t>(uVal) << static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(uPos)))) | ((~static_cast<uint16_t>(uMask)) & value1));
     return self;
 }
-}   // namespace ns_NiBillboardNode_SetField
 
 // @f4 0x140648c80
 namespace ns_NiBillboardNode_SetMode {
@@ -1091,7 +1079,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Moon()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Moon
 
 // @f4 0x142b70950
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Moon {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1106,4 +1093,3 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Moon

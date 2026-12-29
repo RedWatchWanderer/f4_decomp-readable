@@ -12,7 +12,6 @@
 #include <cstring>
 
 // @f4 0x1425f1d10
-namespace ns_bnet_Caller_void_cdecl_bnet_NetworkLoop_bnet_NetworkLoop_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -23,7 +22,6 @@ void bnet_Caller_void_cdecl_bnet_NetworkLoop_bnet_NetworkLoop_dtor(void* self)
 {
     *(void**)self = bnet_BaseCallback_vftable;
 }
-}   // namespace ns_bnet_Caller_void_cdecl_bnet_NetworkLoop_bnet_NetworkLoop_dtor
 
 // @f4 0x1425f37d0
 namespace ns_bnet_Caller_void_cdecl_bnet_NetworkLoop_bnet_NetworkLoop_BaseClone {
@@ -69,7 +67,6 @@ void bnet_Caller_void_cdecl_bnet_NetworkLoop_bnet_NetworkLoop_Call(Caller *calle
 }   // namespace ns_bnet_Caller_void_cdecl_bnet_NetworkLoop_bnet_NetworkLoop_Call
 
 // @f4 0x1425f9cd0
-namespace ns_bnet_Caller_void_cdecl_bnet_InternalBNet_bnet_InternalBNet_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -80,7 +77,6 @@ void bnet_Caller_void_cdecl_bnet_InternalBNet_bnet_InternalBNet_dtor(void* self)
 {
     *(void**)self = bnet_BaseCallback_vftable;
 }
-}   // namespace ns_bnet_Caller_void_cdecl_bnet_InternalBNet_bnet_InternalBNet_dtor
 
 // @f4 0x1425faa10
 namespace ns_bnet_Caller_void_cdecl_bnet_InternalBNet_bnet_InternalBNet_BaseClone {

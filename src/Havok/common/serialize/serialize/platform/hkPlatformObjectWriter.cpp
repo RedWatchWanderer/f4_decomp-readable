@@ -348,7 +348,6 @@ void hkObjectCopier_operator_new(unsigned long long value)
 }   // namespace ns_hkObjectCopier_operator_new
 
 // @f4 0x1419354e0
-namespace ns_hkPlatformObjectWriter_Cache_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -362,10 +361,8 @@ void hkPlatformObjectWriter_Cache_operator_delete(GameObject* object, uint64_t i
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkPlatformObjectWriter_Cache_operator_delete
 
 // @f4 0x141935530
-namespace ns_hkObjectWriter_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -379,10 +376,8 @@ void hkObjectWriter_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkObjectWriter_operator_delete
 
 // @f4 0x141935580
-namespace ns_hkPlatformObjectWriter_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -396,7 +391,6 @@ void hkPlatformObjectWriter_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkPlatformObjectWriter_operator_delete
 
 // @f4 0x1419355d0
 namespace ns_hkPlatformObjectWriter_Cache_scalar_deleting_dtor {

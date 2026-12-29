@@ -57,7 +57,6 @@ NiObject* NiPSysAirFieldAirFrictionCtlr_CreateClone(NiPSysAirFieldAirFrictionCtl
 }   // namespace ns_NiPSysAirFieldAirFrictionCtlr_CreateClone
 
 // @f4 0x141c67b20
-namespace ns_NiPSysAirFieldAirFrictionCtlr_LoadBinary {
 void NiPSysModifierFloatCtlr_LoadBinary();
 
 void NiPSysAirFieldAirFrictionCtlr_LoadBinary(void)
@@ -65,10 +64,8 @@ void NiPSysAirFieldAirFrictionCtlr_LoadBinary(void)
     NiPSysModifierFloatCtlr_LoadBinary();
     return;
 }
-}   // namespace ns_NiPSysAirFieldAirFrictionCtlr_LoadBinary
 
 // @f4 0x141c67b30
-namespace ns_NiPSysAirFieldAirFrictionCtlr_LinkObject {
 void NiPSysModifierFloatCtlr_LinkObject();
 
 void NiPSysAirFieldAirFrictionCtlr_LinkObject(void)
@@ -76,10 +73,8 @@ void NiPSysAirFieldAirFrictionCtlr_LinkObject(void)
     NiPSysModifierFloatCtlr_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysAirFieldAirFrictionCtlr_LinkObject
 
 // @f4 0x141c67b40
-namespace ns_NiPSysAirFieldAirFrictionCtlr_RegisterStreamables {
 void NiPSysModifierFloatCtlr_RegisterStreamables();
 
 void NiPSysAirFieldAirFrictionCtlr_RegisterStreamables(void)
@@ -87,10 +82,8 @@ void NiPSysAirFieldAirFrictionCtlr_RegisterStreamables(void)
     NiPSysModifierFloatCtlr_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysAirFieldAirFrictionCtlr_RegisterStreamables
 
 // @f4 0x141c67b50
-namespace ns_NiPSysAirFieldAirFrictionCtlr_SaveBinary {
 void NiPSysModifierFloatCtlr_SaveBinary();
 
 void NiPSysAirFieldAirFrictionCtlr_SaveBinary(void)
@@ -98,10 +91,8 @@ void NiPSysAirFieldAirFrictionCtlr_SaveBinary(void)
     NiPSysModifierFloatCtlr_SaveBinary();
     return;
 }
-}   // namespace ns_NiPSysAirFieldAirFrictionCtlr_SaveBinary
 
 // @f4 0x141c67b60
-namespace ns_NiPSysAirFieldAirFrictionCtlr_IsEqual {
 void NiPSysModifierFloatCtlr_IsEqual();
 
 void NiPSysAirFieldAirFrictionCtlr_IsEqual(void)
@@ -109,7 +100,6 @@ void NiPSysAirFieldAirFrictionCtlr_IsEqual(void)
     NiPSysModifierFloatCtlr_IsEqual();
     return;
 }
-}   // namespace ns_NiPSysAirFieldAirFrictionCtlr_IsEqual
 
 // @f4 0x141c67b70
 namespace ns_NiPSysAirFieldAirFrictionCtlr_CreateObject {
@@ -423,7 +413,6 @@ void NiPSysAirFieldAirFrictionCtlr::GetTargetFloatValue(float& value) const
 }   // namespace ns_NiPSysAirFieldAirFrictionCtlr_GetTargetFloatValue
 
 // @f4 0x141c67d60
-namespace ns_CreateNS_NiPSysAirFieldAirFrictionCtlr_Create {
 void NiPSysAirFieldAirFrictionCtlr_CreateObject();
 
 void CreateNS_NiPSysAirFieldAirFrictionCtlr_Create(void)
@@ -431,10 +420,8 @@ void CreateNS_NiPSysAirFieldAirFrictionCtlr_Create(void)
     NiPSysAirFieldAirFrictionCtlr_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysAirFieldAirFrictionCtlr_Create
 
 // @f4 0x141c67d70
-namespace ns_NiPSysAirFieldAirFrictionCtlr_dtor {
 void NiPSysModifierCtlr_dtor();
 
 void NiPSysAirFieldAirFrictionCtlr_dtor(void)
@@ -442,10 +429,8 @@ void NiPSysAirFieldAirFrictionCtlr_dtor(void)
     NiPSysModifierCtlr_dtor();
     return;
 }
-}   // namespace ns_NiPSysAirFieldAirFrictionCtlr_dtor
 
 // @f4 0x141c67d80
-namespace ns_NiPSysModifierFloatCtlr_dtor {
 void NiPSysModifierCtlr_dtor();
 
 void NiPSysModifierFloatCtlr_dtor(void)
@@ -453,10 +438,8 @@ void NiPSysModifierFloatCtlr_dtor(void)
     NiPSysModifierCtlr_dtor();
     return;
 }
-}   // namespace ns_NiPSysModifierFloatCtlr_dtor
 
 // @f4 0x141c67d90
-namespace ns_NiPSysAirFieldAirFrictionCtlr_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -476,7 +459,6 @@ void* NiPSysAirFieldAirFrictionCtlr_scalar_deleting_dtor(void* apArg1, int apArg
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysAirFieldAirFrictionCtlr_scalar_deleting_dtor
 
 // @f4 0x141c67e00
 namespace ns_NiPSysAirFieldAirFrictionCtlr_GetRTTI {
@@ -496,7 +478,6 @@ const NiRTTI* NiPSysAirFieldAirFrictionCtlr::GetRTTI() const
 }   // namespace ns_NiPSysAirFieldAirFrictionCtlr_GetRTTI
 
 // @f4 0x142af2d50
-namespace ns_init_NiPSysAirFieldAirFrictionCtlr_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysAirFieldAirFrictionCtlr_ms_RTTI;
@@ -508,4 +489,3 @@ void init_NiPSysAirFieldAirFrictionCtlr_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysAirFieldAirFrictionCtlr_ms_RTTI, "NiPSysAirFieldAirFrictionCtlr", &NiPSysModifierFloatCtlr_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysAirFieldAirFrictionCtlr_ms_RTTI

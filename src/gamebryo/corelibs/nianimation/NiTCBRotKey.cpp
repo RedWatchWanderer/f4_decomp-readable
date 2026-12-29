@@ -520,7 +520,6 @@ Object* NiTCBRotKey_ctor(Object* object)
 }   // namespace ns_NiTCBRotKey_ctor
 
 // @f4 0x141c54e40
-namespace ns_NiTCBRotKeyautoloader_ctor {
 extern int NiTCBRotKeyautoloaderresult;
 int NiTCBRotKey_RegisterLoader(void*);
 
@@ -529,7 +528,6 @@ void* NiTCBRotKeyautoloader_ctor(void* apArg1)
     NiTCBRotKeyautoloaderresult = NiTCBRotKey_RegisterLoader(apArg1);
     return apArg1;
 }
-}   // namespace ns_NiTCBRotKeyautoloader_ctor
 
 // @f4 0x141c54e70
 namespace ns_NiTCBRotKey_vector_deleting_dtor {

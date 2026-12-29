@@ -156,7 +156,6 @@ void hkbExtrapolatingTransitionEffect::setInternalState(const hkReferencedObject
 }   // namespace ns_hkbExtrapolatingTransitionEffect_setInternalState
 
 // @f4 0x141ed75e0
-namespace ns_hkbExtrapolatingTransitionEffectInternalState_ctor {
 extern uint8_t hkbExtrapolatingTransitionEffectInternalState_vftable[];
 extern void hkbGeneratorPartitionInfo_ctor(uint64_t);
 extern void hkbGeneratorSyncInfo_ctor(uint64_t);
@@ -178,7 +177,6 @@ uint64_t * hkbExtrapolatingTransitionEffectInternalState_ctor(uint64_t *self)
   *(uint32_t *)&((fields::hkbExtrapolatingTransitionEffectInternalState *)self)->m_boneWeights_m_capacityAndFlags = 0x80000000;
   return self;
 }
-}   // namespace ns_hkbExtrapolatingTransitionEffectInternalState_ctor
 
 // @f4 0x141ed7660
 namespace ns_hkbExtrapolatingTransitionEffectInternalState_operator_new {

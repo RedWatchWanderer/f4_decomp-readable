@@ -913,7 +913,6 @@ bool BGSEquipSlot_lambda_c24f0aca_operator_call(const uint32_t& key, void* const
 }   // namespace ns_BGSEquipSlot_lambda_c24f0aca_operator_call
 
 // @f4 0x140564a20
-namespace ns_BGSEquipSlot_lambda_b1fb2975_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -922,7 +921,6 @@ bool BGSEquipSlot_lambda_b1fb2975_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_BGSEquipSlot_lambda_b1fb2975_operator_call
 
 // @f4 0x140564a40
 namespace ns_BGSEquipSlot_lambda_b1fb2975_helper_func_cdecl {
@@ -939,7 +937,6 @@ bool BGSEquipSlot_lambda_b1fb2975_helper_func_cdecl(void* const& item)
 }   // namespace ns_BGSEquipSlot_lambda_b1fb2975_helper_func_cdecl
 
 // @f4 0x140564e10
-namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_38fb61b1 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachSlot_lambda_c73ec290_lambda_de18f641(void* element, void* first, void* second);
 
@@ -953,7 +950,6 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_38fb61b1(PointerL
     }
     return result;
 }
-}   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_38fb61b1
 
 // @f4 0x140564e90
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_3afcc274 {
@@ -973,7 +969,6 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_3afcc274(PointerL
 }   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_3afcc274
 
 // @f4 0x140564f10
-namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_40b8edb0 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_66cf6537_lambda_ca0843d6(void* element, void* first, void* second);
 
@@ -987,7 +982,6 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_40b8edb0(PointerL
     }
     return result;
 }
-}   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_40b8edb0
 
 // @f4 0x140564f90
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_8ea59611 {
@@ -1007,7 +1001,6 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_8ea59611(PointerL
 }   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_8ea59611
 
 // @f4 0x140565010
-namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9566b870 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_f155f76c_lambda_916b2bc9(void* element, void* first, void* second);
 
@@ -1021,7 +1014,6 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9566b870(PointerL
     }
     return result;
 }
-}   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9566b870
 
 // @f4 0x140565090
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_a0319d7a {
@@ -1041,7 +1033,6 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_a0319d7a(PointerL
 }   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_a0319d7a
 
 // @f4 0x140565110
-namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_cc6c94c6 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_12567d3f_lambda_abbd6c58(void* element, void* first, void* second);
 
@@ -1055,7 +1046,6 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_cc6c94c6(PointerL
     }
     return result;
 }
-}   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_cc6c94c6
 
 // @f4 0x140565190
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_d6132355 {
@@ -1967,7 +1957,6 @@ template class ConcreteFormFactory<BGSEquipSlot, static_cast<ENUM_FORM_ID>(124)>
 }   // namespace ns_ConcreteObjectFormFactory_BGSEquipSlot_124_81_5_scalar_deleting_dtor
 
 // @f4 0x140565d10
-namespace ns_BGSEquipSlot_scalar_deleting_dtor {
 class BGSEquipSlot;
 struct MemoryManager;
 
@@ -1989,7 +1978,6 @@ BGSEquipSlot* BGSEquipSlot_scalar_deleting_dtor(BGSEquipSlot* slot, uint32_t del
     }
     return slot;
 }
-}   // namespace ns_BGSEquipSlot_scalar_deleting_dtor
 
 // @f4 0x140565d70
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_Clear {
@@ -2111,7 +2099,6 @@ void BGSEquipSlotPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint
 }   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140565ee0
-namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_Remove {
 void BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2129,7 +2116,6 @@ void BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_Remove(void* storage, uint32_t 
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_Remove
 
 // @f4 0x140565f60
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_SetSize {
@@ -2179,7 +2165,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSEquipSlot()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEquipSlot
 
 // @f4 0x1429d3ab0
-namespace ns_init_sEquipSlotFactory {
 extern void* sEquipSlotFactory;
 extern void* ConcreteObjectFormFactory_BGSEquipSlot_124_81_5_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -2192,7 +2177,6 @@ void init_sEquipSlotFactory()
 	sEquipSlotFactory = ConcreteObjectFormFactory_BGSEquipSlot_124_81_5_vftable;
 	atexit_atonexit(atexit_sEquipSlotFactory);
 }
-}   // namespace ns_init_sEquipSlotFactory
 
 // @f4 0x142b6d2d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEquipSlot {

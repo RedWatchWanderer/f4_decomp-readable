@@ -328,12 +328,10 @@ bool ShapeFilter::bhkPhysicsSystem_HasInstanceInWorld(const CollisionBody* body)
 }   // namespace ns_bhkPhysicsSystem_HasInstanceInWorld
 
 // @f4 0x141d83d00
-namespace ns_bhkPhysicsSystem_IsSameInstance {
 // src: REASONED compares an unsigned field with the requested or fixed value.
 bool QwordAt18Equals(const uint64_t* fields, uint64_t expected) {
     return fields[3] == expected;
 }
-}   // namespace ns_bhkPhysicsSystem_IsSameInstance
 
 // @f4 0x141d83d10
 namespace ns_bhkPhysicsSystem_GetBodyId {
@@ -784,7 +782,6 @@ void bhkRagdollSystem::LoadBinary(NiStream& arStream)
 }   // namespace ns_bhkRagdollSystem_LoadBinary
 
 // @f4 0x141d84fb0
-namespace ns_bhkRagdollSystem_LinkObject {
 void NiObject_LinkObject();
 
 void bhkRagdollSystem_LinkObject(void)
@@ -792,7 +789,6 @@ void bhkRagdollSystem_LinkObject(void)
     NiObject_LinkObject();
     return;
 }
-}   // namespace ns_bhkRagdollSystem_LinkObject
 
 // @f4 0x141d84fc0
 namespace ns_bhkRagdollSystem_RegisterStreamables {
@@ -980,7 +976,6 @@ void* bhkRagdollSystem_GetSkeleton(const char* object)
 }   // namespace ns_bhkRagdollSystem_GetSkeleton
 
 // @f4 0x141d85dd0
-namespace ns_bhkRagdollSystem_GetPoseWorldSpace {
 void** hkaPose_accessUnsyncedPoseModelSpace(void* source);
 void hknpRagdoll_getPoseWorldSpace(void* target, void* value);
 
@@ -995,7 +990,6 @@ bool bhkRagdollSystem_GetPoseWorldSpace(const char* object, void* source)
     }
     return false;
 }
-}   // namespace ns_bhkRagdollSystem_GetPoseWorldSpace
 
 // @f4 0x141d85e10
 namespace ns_bhkRagdollSystem_CreateUniqueSystem {
@@ -1043,7 +1037,6 @@ void CreateNS_bhkPhysicsSystem_Create(void)
 }   // namespace ns_CreateNS_bhkPhysicsSystem_Create
 
 // @f4 0x141d87270
-namespace ns_CreateNS_bhkRagdollSystem_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void bhkRagdollSystem_CreateObject();
 
@@ -1052,7 +1045,6 @@ void CreateNS_bhkRagdollSystem_Create(void)
     bhkRagdollSystem_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_bhkRagdollSystem_Create
 
 // @f4 0x141d87310
 namespace ns_Find_hknpMaterialId {
@@ -1756,7 +1748,6 @@ void AllocatorArray::BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_dtor(
 }   // namespace ns_BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_dtor
 
 // @f4 0x141d87e30
-namespace ns_hkRefPtr_hknpPhysicsSystem_dtor {
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hknpPhysicsSystem_dtor(SharedObject** slot)
@@ -1774,7 +1765,6 @@ void hkRefPtr_hknpPhysicsSystem_dtor(SharedObject** slot)
     }
     *slot = nullptr;
 }
-}   // namespace ns_hkRefPtr_hknpPhysicsSystem_dtor
 
 // @f4 0x141d87e90
 namespace ns_hknpShapeScalingUtil_ShapePair_dtor {
@@ -2384,7 +2374,6 @@ void NiCamera::BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_Clear(bool 
 }   // namespace ns_BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_Clear
 
 // @f4 0x141d88690
-namespace ns_bhkPhysicsSystem_GetRTTI {
 class NiRTTI;
 class bhkPhysicsSystem;
 extern const NiRTTI bhkPhysicsSystem_ms_RTTI;
@@ -2394,7 +2383,6 @@ const NiRTTI* bhkPhysicsSystem_GetRTTI(const bhkPhysicsSystem*)
 {
     return &bhkPhysicsSystem_ms_RTTI;
 }
-}   // namespace ns_bhkPhysicsSystem_GetRTTI
 
 // @f4 0x141d886a0
 namespace ns_bhkRagdollSystem_GetRTTI {
@@ -3041,7 +3029,6 @@ void init_bhkRagdollSystem_ms_RTTI()
 }   // namespace ns_init_bhkRagdollSystem_ms_RTTI
 
 // @f4 0x142af7a50
-namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkPhysicsSystem {
 extern float fHk2BSScaleSC_bhkPhysicsSystem;
 extern float fBS2HkScaleSC_bhkPhysicsSystem;
 
@@ -3050,7 +3037,6 @@ void init_bhkConvert_fBS2HkScaleSC_bhkPhysicsSystem()
 {
     fBS2HkScaleSC_bhkPhysicsSystem = 1.0f / fHk2BSScaleSC_bhkPhysicsSystem;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkPhysicsSystem
 
 // @f4 0x142af7a70
 namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkPhysicsSystem {

@@ -221,7 +221,6 @@ void hknpSimulationContext::clear() {
 }   // namespace ns_hknpSimulationContext_clear
 
 // @f4 0x1417751e0
-namespace ns_hknpSimulationContext_getThreadContext {
 extern DWORD hkThreadNumber;
 
 uint8_t* hknpSimulationContext_getThreadContext(uint8_t* base)
@@ -230,7 +229,6 @@ uint8_t* hknpSimulationContext_getThreadContext(uint8_t* base)
     int value = (int)(intptr_t)TlsGetValue(tlsIndex);
     return base + 0x10 + (int64_t)value * 0x3e0;
 }
-}   // namespace ns_hknpSimulationContext_getThreadContext
 
 // @f4 0x141775220
 namespace ns_hknpSimulationContext_dispatchCommands {

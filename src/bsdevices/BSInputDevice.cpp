@@ -1001,7 +1001,6 @@ InputButton* BSInputDevice_InputButton_ctor(InputButton* self)
 }   // namespace ns_BSInputDevice_InputButton_ctor
 
 // @f4 0x141b30a10
-namespace ns_BSInputDevice_InputButtonClearFunctor_operator_call {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -1019,7 +1018,6 @@ void BSInputDevice_InputButtonClearFunctor_operator_call(void*, void*, void* obj
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
     }
 }
-}   // namespace ns_BSInputDevice_InputButtonClearFunctor_operator_call
 
 // @f4 0x141b30a60
 namespace ns_BSInputDevice_InputButton_scalar_deleting_dtor {
@@ -1587,7 +1585,6 @@ bool BSTScatterTableKernel_SetAt_BSInputDevice_2(ScatterTable* table, ScatterEnt
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSInputDevice_2
 
 // @f4 0x141b31480
-namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSInputDevice_InputButton_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSInputDevice_InputButton_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_BSInputDevice(HashMap* map);
@@ -1608,7 +1605,6 @@ void BSTScatterTableBase_SetAtImpl_uint_BSInputDevice_InputButton_BSTScatterTabl
         BSTScatterTableBase_Rehash_BSInputDevice(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSInputDevice_InputButton_BSTScatterTableHeapAllocator
 
 // @f4 0x141b31510
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedStringCS_uint_BSTScatterTableHeapAllocator {

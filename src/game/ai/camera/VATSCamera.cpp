@@ -256,7 +256,6 @@ void VATSCamera_BaseCamera_dtor(HolderAt90* holder)
 }   // namespace ns_VATSCamera_BaseCamera_dtor
 
 // @f4 0x14083dff0
-namespace ns_VATSCamera_Camera_ctor {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void VATSCamera_BaseCamera_ctor();
@@ -286,7 +285,6 @@ int64_t VATSCamera_Camera_ctor(int64_t self)
   *(uint64_t *)(self + 0xb0) = 0;
   return self;
 }
-}   // namespace ns_VATSCamera_Camera_ctor
 
 // @f4 0x14083e0a0
 namespace ns_VATSCamera_Camera_dtor {
@@ -718,7 +716,6 @@ Object* Object::VATSCamera_CameraData_scalar_deleting_dtor(uint32_t flags)
 }   // namespace ns_VATSCamera_CameraData_scalar_deleting_dtor
 
 // @f4 0x142a6f680
-namespace ns_init_DEG_15_VATSCamera {
 extern float DEG_1_VATSCamera;
 extern float DEG_15_VATSCamera;
 
@@ -727,10 +724,8 @@ void init_DEG_15_VATSCamera()
 {
     DEG_15_VATSCamera = DEG_1_VATSCamera * 15.0f;
 }
-}   // namespace ns_init_DEG_15_VATSCamera
 
 // @f4 0x142a6f6a0
-namespace ns_init_DEG_1_VATSCamera {
 extern float DEG_TO_RAD_VATSCamera;
 extern float DEG_1_VATSCamera;
 
@@ -738,10 +733,8 @@ void init_DEG_1_VATSCamera()
 {
     DEG_1_VATSCamera = DEG_TO_RAD_VATSCamera;
 }
-}   // namespace ns_init_DEG_1_VATSCamera
 
 // @f4 0x142a6f6c0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_VATSCamera {
 extern float DEG_15_VATSCamera;
 extern float fMaxAngleToConsiderForwardC_VATSCamera;
 
@@ -749,10 +742,8 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_VATSCamera()
 {
     fMaxAngleToConsiderForwardC_VATSCamera = DEG_15_VATSCamera;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_VATSCamera
 
 // @f4 0x142a6f6e0
-namespace ns_init_Movement_Constants_fSmallAngleS_VATSCamera {
 extern float DEG_1_VATSCamera;
 extern float fSmallAngleS_VATSCamera;
 
@@ -760,10 +751,8 @@ void init_Movement_Constants_fSmallAngleS_VATSCamera()
 {
     fSmallAngleS_VATSCamera = DEG_1_VATSCamera;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_VATSCamera
 
 // @f4 0x142a6f700
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_VATSCamera {
 extern float DEG_1_VATSCamera;
 extern float fSmallAngleSpeedS_VATSCamera;
 
@@ -771,4 +760,3 @@ void init_Movement_Constants_fSmallAngleSpeedS_VATSCamera()
 {
     fSmallAngleSpeedS_VATSCamera = DEG_1_VATSCamera;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_VATSCamera

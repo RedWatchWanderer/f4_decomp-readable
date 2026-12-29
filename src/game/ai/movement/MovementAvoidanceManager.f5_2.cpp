@@ -3,8 +3,6 @@
 #include "Setting.h"
 
 // @f4 0x142aae680
-namespace ns_init_fActorAvoidanceDialogRadiusMult {
 // src: PC_PDB_2019 0x142aae680: fActorAvoidanceDialogRadiusMult. One definition, two functions: its dynamic initializer 0x142aae680 and its atexit
 // destructor 0x142be5050.
 SettingT<INISettingCollection> fActorAvoidanceDialogRadiusMult("fActorAvoidanceDialogRadiusMult:Pathing", 2.0f);
-}   // namespace ns_init_fActorAvoidanceDialogRadiusMult

@@ -18,7 +18,6 @@
 #include "shared/hkPtrAndInt.h"
 
 // @f4 0x1416e6f40
-namespace ns_hkMath_quadReciprocalSquareRoot_hknpMotionPropertiesLibrary {
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hknpMotionPropertiesLibrary(const Vector4* vector)
 {
@@ -27,7 +26,6 @@ __m128 hkMath_quadReciprocalSquareRoot_hknpMotionPropertiesLibrary(const Vector4
     const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_hknpMotionPropertiesLibrary
 
 // @f4 0x1416e6f70
 namespace ns_hknpMotionPropertiesLibrary_ctor_int {

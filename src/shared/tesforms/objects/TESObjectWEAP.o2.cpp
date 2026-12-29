@@ -654,7 +654,6 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_MELEE_ATTACK_SPEED(HashTable* table
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_MELEE_ATTACK_SPEED
 
 // @f4 0x140359930
-namespace ns_ConcreteObjectFormFactory_TESObjectWEAP_43_12_1_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -663,7 +662,6 @@ OBJECT_CATEGORY_TYPE GetTESObjectWEAPFactoryObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x1);
 }
-}   // namespace ns_ConcreteObjectFormFactory_TESObjectWEAP_43_12_1_GetObjectCategory
 
 // @f4 0x140359940
 namespace ns_ConcreteObjectFormFactory_TESObjectWEAP_43_12_1_GetObjectName {
@@ -1147,7 +1145,6 @@ int TESObjectWEAP_GetRumblePattern(OuterRecord* self)
 }   // namespace ns_TESObjectWEAP_GetRumblePattern
 
 // @f4 0x140359c40
-namespace ns_Main_GetSceneIsComplex {
 extern int32_t Main_iSceneIsComplex;
 
 // Reasoned: whether the global counter is nonzero.
@@ -1155,7 +1152,6 @@ bool Main_GetSceneIsComplex()
 {
     return Main_iSceneIsComplex != 0;
 }
-}   // namespace ns_Main_GetSceneIsComplex
 
 // @f4 0x140359c50
 namespace ns_BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_TESObjectWEAP {
@@ -2215,7 +2211,6 @@ void init_DEG_15_TESObjectWEAP()
 }   // namespace ns_init_DEG_15_TESObjectWEAP
 
 // @f4 0x1429c6670
-namespace ns_init_DEG_1_TESObjectWEAP {
 extern float DEG_TO_RAD_TESObjectWEAP;
 extern float DEG_1_TESObjectWEAP;
 
@@ -2223,7 +2218,6 @@ void init_DEG_1_TESObjectWEAP()
 {
     DEG_1_TESObjectWEAP = DEG_TO_RAD_TESObjectWEAP;
 }
-}   // namespace ns_init_DEG_1_TESObjectWEAP
 
 // @f4 0x1429c6690
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectWEAP {
@@ -2339,7 +2333,6 @@ void init_WeaponUtils_WeaponFiredEventSource() {
 }   // namespace ns_init_WeaponUtils_WeaponFiredEventSource
 
 // @f4 0x1429c67f0
-namespace ns_init_WeaponRequiresMods {
 extern unsigned char WeaponRequiresMods[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -2350,7 +2343,6 @@ void init_WeaponRequiresMods()
     BGSDefaultObject_ctor(WeaponRequiresMods, "Weapon Requires Mods Keyword", 4, "Indicates the weapon requires mods to be functional");
     atexit_atonexit(atexit_WeaponRequiresMods);
 }
-}   // namespace ns_init_WeaponRequiresMods
 
 // @f4 0x1429c6a30
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectWEAP {
@@ -6049,7 +6041,6 @@ void init_sWeaponFactory()
 }   // namespace ns_init_sWeaponFactory
 
 // @f4 0x1429ca330
-namespace ns_init_bhkConvert_vBS2HkScaleSC_TESObjectWEAP {
 extern "C" float fBS2HkScaleSC_TESObjectWEAP;
 extern "C" float vBS2HkScaleSC_TESObjectWEAP;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESObjectWEAP;
@@ -6063,7 +6054,6 @@ void init_bhkConvert_vBS2HkScaleSC_TESObjectWEAP()
     vBS2HkScaleSC_m128_f32_1_TESObjectWEAP = v;
     vBS2HkScaleSC_m128_f32_2_TESObjectWEAP = v;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESObjectWEAP
 
 // @f4 0x1429ca360
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TESObjectWEAP {
@@ -6162,14 +6152,12 @@ void atexit_WeaponEquipSlot() { BGSDefaultObject_dtor(&WeaponEquipSlot); }
 }   // namespace ns_atexit_WeaponEquipSlot
 
 // @f4 0x142b65730
-namespace ns_atexit_WeaponUtils_WeaponFiredEventSource {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char WeaponUtils_WeaponFiredEventSource;
 void BSTEventSource_WeaponFiredEvent_dtor(void *object);
 
 void atexit_WeaponUtils_WeaponFiredEventSource() { BSTEventSource_WeaponFiredEvent_dtor(&WeaponUtils_WeaponFiredEventSource); }
-}   // namespace ns_atexit_WeaponUtils_WeaponFiredEventSource
 
 // @f4 0x142b65740
 namespace ns_atexit_WeaponRequiresMods {

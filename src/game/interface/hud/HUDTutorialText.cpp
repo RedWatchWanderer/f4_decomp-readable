@@ -686,7 +686,6 @@ void BSTValueEventSink_HUDTutorialTextEvent_OnEventReceived(OneStringSinkFields*
 }   // namespace ns_BSTValueEventSink_HUDTutorialTextEvent_OnEventReceived
 
 // @f4 0x140ae0d80
-namespace ns_BSTValueEventSink_HUDTutorialTextEvent_ProcessEvent {
 void BSTValueEventSink_HUDTutorialTextEvent_OnEventReceived();
 
 int BSTValueEventSink_HUDTutorialTextEvent_ProcessEvent()
@@ -694,7 +693,6 @@ int BSTValueEventSink_HUDTutorialTextEvent_ProcessEvent()
     BSTValueEventSink_HUDTutorialTextEvent_OnEventReceived();
     return 0;
 }
-}   // namespace ns_BSTValueEventSink_HUDTutorialTextEvent_ProcessEvent
 
 // @f4 0x140ae0dc0
 namespace ns_BSTEventSource_HUDTutorialTextEvent_RegisterSink {
@@ -1006,13 +1004,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDTutorialText
 
 // @f4 0x142bcb4a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDTutorialText {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDTutorialText()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDTutorialText
 
 // @f4 0x142bcb4b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDTutorialText {

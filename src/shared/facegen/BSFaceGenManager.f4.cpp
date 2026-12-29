@@ -2197,11 +2197,9 @@ SettingT<INISettingCollection> bDebugFaceGenCriticalSection("bDebugFaceGenCritic
 }   // namespace ns_init_bDebugFaceGenCriticalSection
 
 // @f4 0x142a538a0
-namespace ns_init_bDebugFaceGenMultithreading {
 // src: PC_PDB_2019 0x142a538a0: bDebugFaceGenMultithreading. One definition, two functions: its dynamic initializer 0x142a538a0 and its atexit
 // destructor 0x142bb7370.
 SettingT<INISettingCollection> bDebugFaceGenMultithreading("bDebugFaceGenMultithreading:Debug", false);
-}   // namespace ns_init_bDebugFaceGenMultithreading
 
 // @f4 0x142a53900
 namespace ns_init_bFaceGenWarnings {
@@ -2211,11 +2209,9 @@ SettingT<INISettingCollection> bFaceGenWarnings("bFaceGenWarnings:MESSAGES", fal
 }   // namespace ns_init_bFaceGenWarnings
 
 // @f4 0x142bb7330
-namespace ns_atexit_bDebugFaceGenCriticalSection {
 // src: PC_PDB_2019 0x142a53840: bDebugFaceGenCriticalSection. One definition, two functions: its dynamic initializer 0x142a53840 and its atexit
 // destructor 0x142bb7330.
 SettingT<INISettingCollection> bDebugFaceGenCriticalSection("bDebugFaceGenCriticalSection:Debug", false);
-}   // namespace ns_atexit_bDebugFaceGenCriticalSection
 
 // @f4 0x142bb7370
 namespace ns_atexit_bDebugFaceGenMultithreading {
@@ -2225,8 +2221,6 @@ SettingT<INISettingCollection> bDebugFaceGenMultithreading("bDebugFaceGenMultith
 }   // namespace ns_atexit_bDebugFaceGenMultithreading
 
 // @f4 0x142bb73b0
-namespace ns_atexit_bFaceGenWarnings {
 // src: PC_PDB_2019 0x142a53900: bFaceGenWarnings. One definition, two functions: its dynamic initializer 0x142a53900 and its atexit
 // destructor 0x142bb73b0.
 SettingT<INISettingCollection> bFaceGenWarnings("bFaceGenWarnings:MESSAGES", false);
-}   // namespace ns_atexit_bFaceGenWarnings

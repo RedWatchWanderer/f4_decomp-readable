@@ -205,7 +205,6 @@ void BSDynamicTriShape::LoadBinary(NiStream& kStream)
 }   // namespace ns_BSDynamicTriShape_LoadBinary
 
 // @f4 0x141bc3120
-namespace ns_BSDynamicTriShape_LinkObject {
 void BSTriShape_LinkObject();
 
 void BSDynamicTriShape_LinkObject(void)
@@ -213,10 +212,8 @@ void BSDynamicTriShape_LinkObject(void)
     BSTriShape_LinkObject();
     return;
 }
-}   // namespace ns_BSDynamicTriShape_LinkObject
 
 // @f4 0x141bc3130
-namespace ns_BSDynamicTriShape_RegisterStreamables {
 void BSTriShape_RegisterStreamables();
 
 void BSDynamicTriShape_RegisterStreamables(void)
@@ -224,7 +221,6 @@ void BSDynamicTriShape_RegisterStreamables(void)
     BSTriShape_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSDynamicTriShape_RegisterStreamables
 
 // @f4 0x141bc3140
 namespace ns_BSDynamicTriShape_SaveBinary {
@@ -266,14 +262,12 @@ void Record::BSDynamicTriShape_SaveBinary(File* file)
 }   // namespace ns_BSDynamicTriShape_SaveBinary
 
 // @f4 0x141bc3190
-namespace ns_BSDynamicTriShape_IsEqual {
 class BSDynamicTriShape;
 
 bool BSDynamicTriShape_IsEqual(const BSDynamicTriShape*)
 {
     return false;
 }
-}   // namespace ns_BSDynamicTriShape_IsEqual
 
 // @f4 0x141bc3230
 namespace ns_BSDynamicTriShape_ctor_uint64 {
@@ -909,7 +903,6 @@ RefCell42a* NiPointer_BSGeometrySegmentData_operator_assign_BSDynamicTriShape(Re
 }   // namespace ns_NiPointer_BSGeometrySegmentData_operator_assign_BSDynamicTriShape
 
 // @f4 0x141bc3fb0
-namespace ns_BSDynamicTriShape_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, unsigned char);
@@ -929,7 +922,6 @@ void* BSDynamicTriShape_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSDynamicTriShape_scalar_deleting_dtor
 
 // @f4 0x141bc4050
 namespace ns_BSDynamicTriShape_GetRTTI {
@@ -959,14 +951,12 @@ void* BSDynamicTriShape_GetSegmentData(Obj* self) { return self->m_value; }
 }   // namespace ns_BSDynamicTriShape_GetSegmentData
 
 // @f4 0x141bc4070
-namespace ns_BSDynamicTriShape_IsDynamicTriShape {
 class BSDynamicTriShape;
 
 BSDynamicTriShape* BSDynamicTriShape_IsDynamicTriShape(BSDynamicTriShape* self)
 {
     return self;
 }
-}   // namespace ns_BSDynamicTriShape_IsDynamicTriShape
 
 // @f4 0x141bc4080
 namespace ns_BSDynamicTriShape_SetSegmentData {
@@ -1044,7 +1034,6 @@ uint16_t* XMConvertFloatToHalfStream(uint16_t* pOutputStream, size_t OutputStrid
 }   // namespace ns_DirectX_PackedVector_XMConvertFloatToHalfStream
 
 // @f4 0x142aef580
-namespace ns_init_BSDynamicTriShape_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSDynamicTriShape_ms_RTTI;
@@ -1056,4 +1045,3 @@ void init_BSDynamicTriShape_ms_RTTI()
 {
     NiRTTI_ctor(&BSDynamicTriShape_ms_RTTI, "BSDynamicTriShape", &BSTriShape_ms_RTTI);
 }
-}   // namespace ns_init_BSDynamicTriShape_ms_RTTI

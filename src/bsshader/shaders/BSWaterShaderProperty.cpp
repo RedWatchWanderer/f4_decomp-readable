@@ -1001,7 +1001,6 @@ void BSWaterShaderProperty_DoClearRenderPasses(Object* apThis)
 }   // namespace ns_BSWaterShaderProperty_DoClearRenderPasses
 
 // @f4 0x1428324f0
-namespace ns_CreateNS_BSWaterShaderProperty_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSWaterShaderProperty_CreateObject();
 
@@ -1010,7 +1009,6 @@ void CreateNS_BSWaterShaderProperty_Create(void)
     BSWaterShaderProperty_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSWaterShaderProperty_Create
 
 // @f4 0x142832500
 namespace ns_BSWaterShaderProperty_scalar_deleting_dtor {
@@ -1074,13 +1072,11 @@ const NiRTTI* BSWaterShaderProperty::GetRTTI() const
 }   // namespace ns_BSWaterShaderProperty_GetRTTI
 
 // @f4 0x142832590
-namespace ns_BSWaterShaderUniqueFeatures_GetUniqueFeatureMask {
 // src: reasoned - transforms the argument
 unsigned int BSWaterShaderUniqueFeatures_GetUniqueFeatureMask(unsigned int value)
 {
     return value << 13;
 }
-}   // namespace ns_BSWaterShaderUniqueFeatures_GetUniqueFeatureMask
 
 // @f4 0x1428325a0
 namespace ns_BSWaterShaderMaterial_QNormalTexture01 {
@@ -1212,7 +1208,6 @@ void init_BSWaterShaderProperty_ms_RTTI()
 }   // namespace ns_init_BSWaterShaderProperty_ms_RTTI
 
 // @f4 0x142c093b0
-namespace ns_atexit_BSWaterShaderProperty_bForceLowDetailWater {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -1229,4 +1224,3 @@ void DestroyINISetting_bForceLowDetailWater_Water()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&BSWaterShaderProperty_bForceLowDetailWater));
 	Setting_dtor(&BSWaterShaderProperty_bForceLowDetailWater);
 }
-}   // namespace ns_atexit_BSWaterShaderProperty_bForceLowDetailWater

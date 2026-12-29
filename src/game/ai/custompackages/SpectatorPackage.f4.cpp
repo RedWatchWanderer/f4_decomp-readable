@@ -1139,8 +1139,6 @@ SettingT<INISettingCollection> bDebugSpectatorThreats("bDebugSpectatorThreats:Ge
 }   // namespace ns_init_bDebugSpectatorThreats
 
 // @f4 0x142be6a50
-namespace ns_atexit_bDebugSpectatorThreats {
 // src: PC_PDB_2019 0x142ab2350: bDebugSpectatorThreats. One definition, two functions: its dynamic initializer 0x142ab2350 and its atexit
 // destructor 0x142be6a50.
 SettingT<INISettingCollection> bDebugSpectatorThreats("bDebugSpectatorThreats:General", false);
-}   // namespace ns_atexit_bDebugSpectatorThreats

@@ -633,7 +633,6 @@ void CreateD3DAndSwapChain() {
 }   // namespace ns_BSGraphics_CreateD3DAndSwapChain
 
 // @f4 0x141d1dce0
-namespace ns_operator_eq_D3D11_VIEWPORT {
 extern "C" bool operator_eq_D3D11_VIEWPORT(const float* self, const float* other)
 {
     if (self[0] == other[0] &&
@@ -647,10 +646,8 @@ extern "C" bool operator_eq_D3D11_VIEWPORT(const float* self, const float* other
     }
     return false;
 }
-}   // namespace ns_operator_eq_D3D11_VIEWPORT
 
 // @f4 0x142af5b80
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSGraphicsRenderer {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSGraphicsRenderer;
@@ -665,10 +662,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSGraphicsRenderer()
 
     ISQRT_ADDITIVE_CONSTANT_BSGraphicsRenderer = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSGraphicsRenderer
 
 // @f4 0x142af5ba0
-namespace ns_init_ISQRT_FACTOR_BSGraphicsRenderer {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -686,4 +681,3 @@ void init_ISQRT_FACTOR_BSGraphicsRenderer()
 
     ISQRT_FACTOR_BSGraphicsRenderer = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_BSGraphicsRenderer

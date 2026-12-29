@@ -6,7 +6,6 @@
 #include <stdint.h>
 
 // @f4 0x142937308
-namespace ns_ArrayUnwindFilter {
 __declspec(noreturn) void terminate();
 
 int ArrayUnwindFilter_ehvecdtr(void** exceptionInfo)
@@ -18,10 +17,8 @@ int ArrayUnwindFilter_ehvecdtr(void** exceptionInfo)
     }
     return 0;
 }
-}   // namespace ns_ArrayUnwindFilter
 
 // @f4 0x142937324
-namespace ns_ArrayUnwind {
 static int ArrayUnwindFilter(void* pExPtrs)
 {
     if (pExPtrs) {
@@ -41,4 +38,3 @@ void __ArrayUnwind(void* ptr, unsigned __int64 size, int count, void (*pDtor)(vo
     } __except (ArrayUnwindFilter(GetExceptionInformation())) {
     }
 }
-}   // namespace ns_ArrayUnwind

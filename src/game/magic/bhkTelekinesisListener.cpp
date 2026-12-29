@@ -450,7 +450,6 @@ void init_DEG_15_bhkTelekinesisListener()
 }   // namespace ns_init_DEG_15_bhkTelekinesisListener
 
 // @f4 0x142a947d0
-namespace ns_init_DEG_1_bhkTelekinesisListener {
 extern float DEG_TO_RAD_bhkTelekinesisListener;
 extern float DEG_1_bhkTelekinesisListener;
 
@@ -458,7 +457,6 @@ void init_DEG_1_bhkTelekinesisListener()
 {
     DEG_1_bhkTelekinesisListener = DEG_TO_RAD_bhkTelekinesisListener;
 }
-}   // namespace ns_init_DEG_1_bhkTelekinesisListener
 
 // @f4 0x142a947f0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_bhkTelekinesisListener {
@@ -547,7 +545,6 @@ void init_bhkConvert_vHk2BSScaleSC_bhkTelekinesisListener()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_bhkTelekinesisListener
 
 // @f4 0x142bd4980
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_bhkTelekinesisListener {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -562,7 +559,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_bhkTelekinesisListener
 
 // @f4 0x142bd49e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_bhkTelekinesisListener {

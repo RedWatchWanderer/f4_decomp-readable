@@ -6,7 +6,6 @@
 #include "shared/ObjectSlot.h"
 
 // @f4 0x1422ed770
-namespace ns_Scaleform_Ptr_Scaleform_GFx_ASIMEManager_ctor_GFx_AS3Support {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_ctor_GFx_AS3Support(ObjectSlot* destination, ObjectSlot* source)
@@ -17,7 +16,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_ctor_GFx_AS3Support(ObjectS
     destination->object = source->object;
     return destination;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ASIMEManager_ctor_GFx_AS3Support
 
 // @f4 0x1422ed7b0
 namespace ns_Scaleform_GFx_LoadProcess_AllocTag_Scaleform_GFx_AS3_DoAbc {
@@ -1179,25 +1177,19 @@ void* Scaleform_GFx_AS3Support_CreateMovie(void* self, Holder* holder)
 }   // namespace ns_Scaleform_GFx_AS3Support_CreateMovie
 
 // @f4 0x1422eebe0
-namespace ns_Scaleform_GFx_AS3Support_DoActionLoader {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3Support_DoActionLoader() {
 }
-}   // namespace ns_Scaleform_GFx_AS3Support_DoActionLoader
 
 // @f4 0x1422eebf0
-namespace ns_Scaleform_GFx_AS3Support_DoActions {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3Support_DoActions() {
 }
-}   // namespace ns_Scaleform_GFx_AS3Support_DoActions
 
 // @f4 0x1422eec00
-namespace ns_Scaleform_GFx_AS3Support_DoInitActionLoader {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3Support_DoInitActionLoader() {
 }
-}   // namespace ns_Scaleform_GFx_AS3Support_DoInitActionLoader
 
 // @f4 0x1422eecf0
 namespace ns_Scaleform_GFx_AS3_DoAbc_ExecuteWithPriority {
@@ -1229,12 +1221,10 @@ uint32_t Scaleform_GFx_LoadProcess_GetASInitActionTagsNum(SettingHolder* holder)
 }   // namespace ns_Scaleform_GFx_LoadProcess_GetASInitActionTagsNum
 
 // @f4 0x1422eed10
-namespace ns_Scaleform_GFx_AS3Support_GetAVMVersion {
 char Scaleform_GFx_AS3Support_GetAVMVersion()
 {
     return 2;
 }
-}   // namespace ns_Scaleform_GFx_AS3Support_GetAVMVersion
 
 // @f4 0x1422eed20
 namespace ns_Scaleform_GFx_LoadProcess_IncASInitActionTagsNum {
@@ -1265,34 +1255,26 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_LoadProcess_IncASInitActionTagsNum
 
 // @f4 0x1422eed30
-namespace ns_Scaleform_GFx_AS3_DoAbc_IsActionTag {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_AS3_DoAbc_IsActionTag()
 {
     return true;
 }
-}   // namespace ns_Scaleform_GFx_AS3_DoAbc_IsActionTag
 
 // @f4 0x1422eed40
-namespace ns_Scaleform_GFx_AS3Support_ReadButton2ActionConditions {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3Support_ReadButton2ActionConditions() {
 }
-}   // namespace ns_Scaleform_GFx_AS3Support_ReadButton2ActionConditions
 
 // @f4 0x1422eed50
-namespace ns_Scaleform_GFx_AS3Support_ReadButtonActions {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3Support_ReadButtonActions() {
 }
-}   // namespace ns_Scaleform_GFx_AS3Support_ReadButtonActions
 
 // @f4 0x1422eef50
-namespace ns_Scaleform_GFx_AS3_DoAbc_Trace {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_DoAbc_Trace() {
 }
-}   // namespace ns_Scaleform_GFx_AS3_DoAbc_Trace
 
 // @f4 0x142b24420
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_AS3Support {

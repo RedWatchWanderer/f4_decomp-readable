@@ -302,7 +302,6 @@ void LocalEventSource::BSTGlobalEvent_EventSource_ButtonBarMenuUpdateEvent_dtor(
 }   // namespace ns_BSTGlobalEvent_EventSource_ButtonBarMenuUpdateEvent_dtor
 
 // @f4 0x140b07640
-namespace ns_std_unique_ptr_dtor_ButtonHintDataVector {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 
@@ -323,7 +322,6 @@ void std_unique_ptr_dtor_ButtonHintDataVector(void* apArg1)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, arg1, 0);
     }
 }
-}   // namespace ns_std_unique_ptr_dtor_ButtonHintDataVector
 
 // @f4 0x140b07690
 namespace ns_std_unique_ptr_dtor_ButtonHintDataWithClone {
@@ -618,7 +616,6 @@ void* ScalarDeletingDestructor(BSTEventSink<SaveLoadMessageStringEvent>* object,
 }   // namespace ns_BSTEventSink_SaveLoadMessageStringEvent_scalar_deleting_dtor
 
 // @f4 0x140b07c30
-namespace ns_BSTFunction_ButtonHintDataWithClone_scalar_deleting_dtor {
 extern const void* const BSTFunction_ButtonHintDataWithClone_vftable[];
 void BSGFxFunctionBase_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -638,7 +635,6 @@ void* DeleteBSTFunctionOfButtonHintDataWithClone(void* object, uint32_t flags) {
     }
     return object;
 }
-}   // namespace ns_BSTFunction_ButtonHintDataWithClone_scalar_deleting_dtor
 
 // @f4 0x140b07d40
 namespace ns_BSTGlobalEvent_EventSource_ButtonBarMenuUpdateEvent_scalar_deleting_dtor {
@@ -1381,14 +1377,12 @@ void Unknown::BSTEventSource_ButtonBarMenuUpdateEvent_Notify(const UnknownEvent*
 }   // namespace ns_BSTEventSource_ButtonBarMenuUpdateEvent_Notify
 
 // @f4 0x140b08a50
-namespace ns_IMenu_OnButtonEventRelease {
 class ButtonBarMenu;
 
 bool IMenu_OnButtonEventRelease(const ButtonBarMenu*)
 {
     return false;
 }
-}   // namespace ns_IMenu_OnButtonEventRelease
 
 // @f4 0x140b08ad0
 namespace ns_IMenu_PreDisplay {
@@ -1844,7 +1838,6 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 }   // namespace ns_BSTEventSource_SaveLoadMessageStringEvent_UnregisterSink
 
 // @f4 0x140b09390
-namespace ns_std_unique_ptr_Delete_ButtonHintDataVector {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 
@@ -1865,7 +1858,6 @@ void std_unique_ptr_Delete_ButtonHintDataVector(void* apArg1)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, arg1, 0);
     }
 }
-}   // namespace ns_std_unique_ptr_Delete_ButtonHintDataVector
 
 // @f4 0x140b093e0
 namespace ns_std_unique_ptr_Delete_ButtonHintDataWithClone {
@@ -1954,7 +1946,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ButtonBarMenu
 
 // @f4 0x142a82b80
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ButtonBarMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1967,7 +1958,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ButtonBarMenu
 
 // @f4 0x142a82bd0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ButtonBarMenu {
@@ -2003,7 +1993,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ButtonBarMenu()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ButtonBarMenu
 
 // @f4 0x142a82c00
-namespace ns_init_g_ButtonBarMenuFactory {
 // src: reasoned
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 // src: reasoned
@@ -2025,7 +2014,6 @@ void RegisterButtonBarMenu() {
     }
     UI_RegisterMenu(uiManager, "ButtonBarMenu", TMenuFactory_ButtonBarMenu_g_pButtonBarMenuNameA_CreateMenu, 0);
 }
-}   // namespace ns_init_g_ButtonBarMenuFactory
 
 // @f4 0x142bcba40
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ButtonBarMenu {

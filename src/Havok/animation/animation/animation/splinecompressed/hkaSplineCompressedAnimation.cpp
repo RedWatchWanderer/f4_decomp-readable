@@ -12,7 +12,6 @@
 #include "fields/hkaSplineCompressedAnimation.h"
 
 // @f4 0x141ec3ce0
-namespace ns_hkMath_quadReciprocal_hkaSplineCompressedAnimation {
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_hkaSplineCompressedAnimation(const __m128* values)
 {
@@ -20,10 +19,8 @@ __m128 hkMath_quadReciprocal_hkaSplineCompressedAnimation(const __m128* values)
     const __m128 product = _mm_mul_ps(*values, estimate);
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
-}   // namespace ns_hkMath_quadReciprocal_hkaSplineCompressedAnimation
 
 // @f4 0x141ec3d00
-namespace ns_hkMath_quadFloor_hkaSplineCompressedAnimation {
 extern "C" __m128 two23_hkaSplineCompressedAnimation;
 
 extern "C" __m128 hkMath_quadFloor_hkaSplineCompressedAnimation(__m128* self)
@@ -48,7 +45,6 @@ extern "C" __m128 hkMath_quadFloor_hkaSplineCompressedAnimation(__m128* self)
     xmm0 = _mm_or_ps(xmm0, xmm4);
     return xmm0;
 }
-}   // namespace ns_hkMath_quadFloor_hkaSplineCompressedAnimation
 
 // @f4 0x141ec3d50
 namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_validQuantization_RotationQuantization {
@@ -127,7 +123,6 @@ float hkaSplineCompressedAnimation::TrackCompressionParams::approximateQuantizat
 }   // namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizationAccuracy_RotationQuantization
 
 // @f4 0x141ec4070
-namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizationAccuracy_ScalarQuantization {
 extern const float real_3c000000;  // the value for kind 0
 extern const float real_38000000;  // the value for kind 1
 
@@ -142,7 +137,6 @@ float hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizatio
     }
     return 0.0f;
 }
-}   // namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizationAccuracy_ScalarQuantization
 
 // @f4 0x141ec40a0
 namespace ns_hkaSplineCompressedAnimation_PerTrackCompressionParams_isOk {
@@ -899,13 +893,11 @@ int hkaSplineCompressedAnimation::getNumOriginalFrames() const
 }   // namespace ns_hkaSplineCompressedAnimation_getNumOriginalFrames
 
 // @f4 0x141ec4ec0
-namespace ns_hkaSplineCompressedAnimation_getNumDataChunks {
 // src: RTTI, NiColorInterpolator, virtual function slot 63.
 int hkaSplineCompressedAnimation_getNumDataChunks()
 {
     return 3;
 }
-}   // namespace ns_hkaSplineCompressedAnimation_getNumDataChunks
 
 // @f4 0x141ec4ed0
 #pragma push_macro("HK_NEXT_MULTIPLE_OF")
@@ -1240,7 +1232,6 @@ void hkaSplineCompressedAnimation::samplePartialWithDataChunks(
 }   // namespace ns_hkaSplineCompressedAnimation_samplePartialWithDataChunks
 
 // @f4 0x141ec5450
-namespace ns_hkaSplineCompressedAnimation_getSizeInBytes {
 int64_t hkaSplineCompressedAnimation_getSizeInBytes(int64_t self)
 {
   return (uint64_t)*(uint32_t *)&((fields::hkaSplineCompressedAnimation *)self)->m_data_m_size +
@@ -1248,7 +1239,6 @@ int64_t hkaSplineCompressedAnimation_getSizeInBytes(int64_t self)
          (uint32_t)(((fields::hkaSplineCompressedAnimation *)self)->m_floatOffsets_m_size + ((fields::hkaSplineCompressedAnimation *)self)->m_transformOffsets_m_size + ((fields::hkaSplineCompressedAnimation *)self)->m_blockOffsets_m_size) * 4
          + 0xb0;
 }
-}   // namespace ns_hkaSplineCompressedAnimation_getSizeInBytes
 
 // @f4 0x141ec55f0
 namespace ns_hkaSplineCompressedAnimation_readKnots {
@@ -2346,7 +2336,6 @@ void hkaSplineCompressedAnimation::sampleScale<1>(
 }   // namespace ns_hkaSplineCompressedAnimation_sampleScale_1
 
 // @f4 0x141ec7620
-namespace ns_hkaSplineCompressedAnimation_sampleTranslation_1 {
 // src: PC_PDB_2019 0x141ec7620 (declaration types; members are read and written at byte offsets)
 
 void hkaSplineCompressedAnimation_readNURBSCurve_1(uint8_t*, uint8_t*, uint8_t, float, float, uint8_t, uint8_t*, uint8_t*);
@@ -2364,7 +2353,6 @@ void hkaSplineCompressedAnimation_sampleTranslation_1(uint8_t* self, float time,
     }
     *(uint64_t*)((uint8_t*)(uint8_t*)dataInOut) = ((*(uint64_t*)((uint8_t*)(uint8_t*)dataInOut) + (uint64_t)3) & 0xfffffffffffffffcull);
 }
-}   // namespace ns_hkaSplineCompressedAnimation_sampleTranslation_1
 
 // @f4 0x141ec78e0
 namespace ns_hkaAnimation_getFrameAndDelta {

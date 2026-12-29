@@ -992,12 +992,10 @@ void Object::NullMovementState_DoGetEulerAngles(NiPoint3& point) const
 }   // namespace ns_NullMovementState_DoGetEulerAngles
 
 // @f4 0x1424cbf40
-namespace ns_NullMovementState_DoGetMovementSpeed {
 float NullMovementState_DoGetMovementSpeed()
 {
     return 0.0f;
 }
-}   // namespace ns_NullMovementState_DoGetMovementSpeed
 
 // @f4 0x1424cbf50
 namespace ns_NullMovementState_DoGetAnimationSpeed {
@@ -1034,14 +1032,12 @@ void NullMovementState_DoGetRotationSpeed(void* unused_rcx, float* out_ptr)
 }   // namespace ns_NullMovementState_DoGetRotationSpeed
 
 // @f4 0x1424cbfa0
-namespace ns_NullMovementState_DoGetMovementRotation {
 struct NullMovementState;
 
 // src: RTTI (slot 9 of NullMovementState's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void NullMovementState_DoGetMovementRotation(NullMovementState* object)
 {
 }
-}   // namespace ns_NullMovementState_DoGetMovementRotation
 
 // @f4 0x1424cbfb0
 namespace ns_NullMovementState_DoGetCurrentMaxSpeeds {
@@ -1070,13 +1066,11 @@ float NullMovementState_DoGetMovementWidth()
 }   // namespace ns_NullMovementState_DoGetMovementWidth
 
 // @f4 0x1424cbfe0
-namespace ns_NullMovementState_DoGetMovementLength {
 // Always returns zero.
 float NullMovementState_DoGetMovementLength()
 {
     return 0.0f;
 }
-}   // namespace ns_NullMovementState_DoGetMovementLength
 
 // @f4 0x1424cbff0
 namespace ns_NullMovementState_DoGetMovementHeight {
@@ -1103,13 +1097,11 @@ float NullMovementState_DoGetLookingHeight()
 }   // namespace ns_NullMovementState_DoGetLookingHeight
 
 // @f4 0x1424cc020
-namespace ns_NullMovementState_DoGetPathingRadius {
 // Always returns zero.
 float NullMovementState_DoGetPathingRadius()
 {
     return 0.0f;
 }
-}   // namespace ns_NullMovementState_DoGetPathingRadius
 
 // @f4 0x1424cc030
 namespace ns_NullMovementState_DoMakeDefaultMovementParameters {
@@ -1166,14 +1158,12 @@ float NullMovementState_DoGetFlightAngleGain()
 }   // namespace ns_NullMovementState_DoGetFlightAngleGain
 
 // @f4 0x1424cc0f0
-namespace ns_NullMovementState_DoGetCharacterState {
 class NullMovementState;
 
 int NullMovementState_DoGetCharacterState(const NullMovementState*)
 {
     return 0;
 }
-}   // namespace ns_NullMovementState_DoGetCharacterState
 
 // @f4 0x1424cc100
 namespace ns_NullMovementState_DoGetUseVelocityObstacles {
@@ -1206,14 +1196,12 @@ bool NullMovementState_DoCanRotate(const NullMovementState*)
 }   // namespace ns_NullMovementState_DoCanRotate
 
 // @f4 0x1424cc130
-namespace ns_NullMovementState_DoUpdatePathingRequest {
 class NullMovementState;
 
 bool NullMovementState_DoUpdatePathingRequest(const NullMovementState*)
 {
     return false;
 }
-}   // namespace ns_NullMovementState_DoUpdatePathingRequest
 
 // @f4 0x1424cc140
 namespace ns_NullMovementState_DoGetFaceTargetSource {
@@ -1291,14 +1279,12 @@ bool NullMovementState_DoGetSprinting(const NullMovementState*)
 }   // namespace ns_NullMovementState_DoGetSprinting
 
 // @f4 0x1424cc1a0
-namespace ns_NullMovementState_DoIsHovering {
 class NullMovementState;
 
 bool NullMovementState_DoIsHovering(const NullMovementState*)
 {
     return false;
 }
-}   // namespace ns_NullMovementState_DoIsHovering
 
 // @f4 0x1424cc1b0
 namespace ns_MovementStateTransformOverride_DoGetNumericID {
@@ -3119,7 +3105,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_IMovementState()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_IMovementState
 
 // @f4 0x142b39220
-namespace ns_init_Movement_Constants_fSmallAngleS_IMovementState {
 extern float DEG_1_IMovementState;
 extern float fSmallAngleS_IMovementState;
 
@@ -3127,7 +3112,6 @@ void init_Movement_Constants_fSmallAngleS_IMovementState()
 {
     fSmallAngleS_IMovementState = DEG_1_IMovementState;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_IMovementState
 
 // @f4 0x142b39240
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_IMovementState {

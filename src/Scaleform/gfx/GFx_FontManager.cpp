@@ -2727,7 +2727,6 @@ void* Scaleform_Render_Text_FontManagerBase_scalar_deleting_dtor(Object* apArg1,
 }   // namespace ns_Scaleform_Render_Text_FontManagerBase_scalar_deleting_dtor
 
 // @f4 0x1422df1c0
-namespace ns_Scaleform_GFx_AddSearchInfo_GFx_FontManager {
 extern uint8_t str_empty[];
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_StringBuffer_ctor_SF_String_2(uint64_t, uint64_t);
@@ -2760,10 +2759,8 @@ void Scaleform_GFx_AddSearchInfo_GFx_FontManager(int64_t psearchInfo,uint64_t st
   }
   return;
 }
-}   // namespace ns_Scaleform_GFx_AddSearchInfo_GFx_FontManager
 
 // @f4 0x1422df2c0
-namespace ns_Scaleform_GFx_AddSearchInfo_GFx_FontManager_2 {
 extern uint8_t str_empty[];
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_StringBuffer_ctor_SF_String_2(uint64_t, uint64_t);
@@ -2790,10 +2787,8 @@ void Scaleform_GFx_AddSearchInfo_GFx_FontManager_2(int64_t psearchInfo,uint64_t 
   }
   return;
 }
-}   // namespace ns_Scaleform_GFx_AddSearchInfo_GFx_FontManager_2
 
 // @f4 0x1422df370
-namespace ns_Scaleform_GFx_AddSearchInfo_GFx_FontManager_3 {
 extern uint8_t str_empty[];
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_StringBuffer_ctor_SF_String_2(uint64_t, uint64_t);
@@ -2829,10 +2824,8 @@ void Scaleform_GFx_AddSearchInfo_GFx_FontManager_3(int64_t psearchInfo,uint64_t 
   }
   return;
 }
-}   // namespace ns_Scaleform_GFx_AddSearchInfo_GFx_FontManager_3
 
 // @f4 0x1422df4a0
-namespace ns_Scaleform_GFx_AddSearchInfo_GFx_FontManager_4 {
 extern uint8_t str_empty[];
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_StringBuffer_ctor_SF_String_2(uint64_t, uint64_t);
@@ -2864,7 +2857,6 @@ void Scaleform_GFx_AddSearchInfo_GFx_FontManager_4(int64_t psearchInfo,uint64_t 
   }
   return;
 }
-}   // namespace ns_Scaleform_GFx_AddSearchInfo_GFx_FontManager_4
 
 // @f4 0x1422dff50
 namespace ns_Scaleform_GFx_FontManager_FontKey_CalcHashCode {
@@ -3408,7 +3400,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedEntry_Get
 }   // namespace ns_Scaleform_HashsetCachedEntry_GetCachedHash_FontManager
 
 // @f4 0x1422e1760
-namespace ns_Scaleform_GFx_FontManager_GetEmptyFont {
 extern void Scaleform_RefCountImpl_AddRef(uint64_t);
 
 uint64_t Scaleform_GFx_FontManager_GetEmptyFont(int64_t self)
@@ -3416,7 +3407,6 @@ uint64_t Scaleform_GFx_FontManager_GetEmptyFont(int64_t self)
   Scaleform_RefCountImpl_AddRef((uint64_t)(*(uint64_t *)(self + 0x48)));
   return *(uint64_t *)(self + 0x48);
 }
-}   // namespace ns_Scaleform_GFx_FontManager_GetEmptyFont
 
 // @f4 0x1422e1890
 namespace ns_Scaleform_GFx_FontManagerStates_GetStateAddRef {
@@ -3482,7 +3472,6 @@ void* Scaleform_GFx_FontManagerStates_GetStateAddRef(Object* apArg1, int apArg2)
 }   // namespace ns_Scaleform_GFx_FontManagerStates_GetStateAddRef
 
 // @f4 0x1422e19a0
-namespace ns_Scaleform_GFx_FontManager_RemoveFontHandle {
 extern void Scaleform_HashSetBase_RemoveAlt_FontManager(uint64_t, uint64_t);
 
 void Scaleform_GFx_FontManager_RemoveFontHandle(int64_t self,int64_t phandle)
@@ -3493,10 +3482,8 @@ void Scaleform_GFx_FontManager_RemoveFontHandle(int64_t self,int64_t phandle)
   }
   return;
 }
-}   // namespace ns_Scaleform_GFx_FontManager_RemoveFontHandle
 
 // @f4 0x1422e19d0
-namespace ns_Scaleform_SFstrncpy {
 void strncpy_s_2(void*);
 
 void* Scaleform_SFstrncpy(void* apArg1)
@@ -3504,7 +3491,6 @@ void* Scaleform_SFstrncpy(void* apArg1)
     strncpy_s_2(apArg1);
     return apArg1;
 }
-}   // namespace ns_Scaleform_SFstrncpy
 
 // @f4 0x1422e1a00
 namespace ns_Scaleform_GFx_FontManager_SetIMECandidateFont {

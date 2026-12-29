@@ -12,7 +12,6 @@
 #include "NiPoint3.h"
 
 // @f4 0x1428a7f80
-namespace ns_Umbra_OcclusionBuffer_ctor {
 void Umbra_ImpOcclusionBuffer_operator_assign(char* a, char* b);
 
 // Runs Umbra_ImpOcclusionBuffer_operator_assign on the 16-aligned buffers.
@@ -28,7 +27,6 @@ char* Umbra_OcclusionBuffer_ctor(char* first, char* second)
     Umbra_ImpOcclusionBuffer_operator_assign(a, b);
     return first;
 }
-}   // namespace ns_Umbra_OcclusionBuffer_ctor
 
 // @f4 0x1428a7fc0
 namespace ns_Umbra_OcclusionBuffer_ctor_2 {
@@ -65,7 +63,6 @@ OcclusionBuffer::OcclusionBuffer()
 }   // namespace ns_Umbra_OcclusionBuffer_ctor_2
 
 // @f4 0x1428a9190
-namespace ns_Umbra_OcclusionBuffer_operator_assign {
 void Umbra_ImpOcclusionBuffer_operator_assign(char* a, char* b);
 
 // Runs Umbra_ImpOcclusionBuffer_operator_assign on the 16-aligned buffers.
@@ -81,7 +78,6 @@ char* Umbra_OcclusionBuffer_operator_assign(char* first, char* second)
     Umbra_ImpOcclusionBuffer_operator_assign(a, b);
     return first;
 }
-}   // namespace ns_Umbra_OcclusionBuffer_operator_assign
 
 // @f4 0x1428abff0
 namespace ns_Umbra_OcclusionBuffer_combine {
@@ -133,9 +129,7 @@ void OcclusionBuffer::combine(const OcclusionBuffer& other)
 }   // namespace ns_Umbra_OcclusionBuffer_combine
 
 // @f4 0x1428aefb0
-namespace ns_Umbra_OcclusionBuffer_getWidth {
 int Umbra_OcclusionBuffer_getWidth(void* self) { return 64; }
-}   // namespace ns_Umbra_OcclusionBuffer_getWidth
 
 // @f4 0x1428b8ba0
 namespace ns_Umbra_OcclusionBuffer_testAABBVisibility {

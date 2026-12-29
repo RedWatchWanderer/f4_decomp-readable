@@ -348,7 +348,6 @@ void BSDistantObjectInstanceDataBlock_LinkObject(void)
 }   // namespace ns_BSDistantObjectInstanceDataBlock_LinkObject
 
 // @f4 0x141d02b60
-namespace ns_BSDistantObjectInstanceDataBlock_RegisterStreamables {
 void NiObject_RegisterStreamables();
 
 void BSDistantObjectInstanceDataBlock_RegisterStreamables(void)
@@ -356,7 +355,6 @@ void BSDistantObjectInstanceDataBlock_RegisterStreamables(void)
     NiObject_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSDistantObjectInstanceDataBlock_RegisterStreamables
 
 // @f4 0x141d02b70
 namespace ns_BSDistantObjectInstanceDataBlock_SaveBinary {
@@ -548,7 +546,6 @@ void BSDistantObjectInstanceDataBlock_IsEqual(void)
 }   // namespace ns_BSDistantObjectInstanceDataBlock_IsEqual
 
 // @f4 0x141d02d00
-namespace ns_CreateNS_BSDistantObjectInstanceDataBlock_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSDistantObjectInstanceDataBlock_CreateObject();
 
@@ -557,7 +554,6 @@ void CreateNS_BSDistantObjectInstanceDataBlock_Create(void)
     BSDistantObjectInstanceDataBlock_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSDistantObjectInstanceDataBlock_Create
 
 // @f4 0x141d02d10
 namespace ns_NiBinaryStreamLoad_BSDistantObjectInstanceDataBlock_Instance {
@@ -667,7 +663,6 @@ void* BSDistantObjectInstanceDataBlock_scalar_deleting_dtor(void* apArg1, int ap
 }   // namespace ns_BSDistantObjectInstanceDataBlock_scalar_deleting_dtor
 
 // @f4 0x141d02e10
-namespace ns_BSDistantObjectInstanceDataBlock_GetRTTI {
 class NiRTTI;
 class BSDistantObjectInstanceDataBlock;
 extern const NiRTTI BSDistantObjectInstanceDataBlock_ms_RTTI;
@@ -677,7 +672,6 @@ const NiRTTI* BSDistantObjectInstanceDataBlock_GetRTTI(const BSDistantObjectInst
 {
     return &BSDistantObjectInstanceDataBlock_ms_RTTI;
 }
-}   // namespace ns_BSDistantObjectInstanceDataBlock_GetRTTI
 
 // @f4 0x142af5a80
 namespace ns_init_BSDistantObjectInstanceDataBlock_ms_RTTI {

@@ -82,11 +82,9 @@ SettingT<INISettingCollection> fHorseClampAngle("fHorseClampAngle:Controls", 10.
 }   // namespace ns_init_fHorseClampAngle
 
 // @f4 0x142aaaa00
-namespace ns_init_fIronSightsFOVRotateMult {
 // src: PC_PDB_2019 0x142aaaa00: fIronSightsFOVRotateMult. One definition, two functions: its dynamic initializer 0x142aaaa00 and its atexit
 // destructor 0x142be2ee0.
 SettingT<INISettingCollection> fIronSightsFOVRotateMult("fIronSightsFOVRotateMult", 1.0f);
-}   // namespace ns_init_fIronSightsFOVRotateMult
 
 // @f4 0x142aaaa70
 namespace ns_init_fIronSightsPitchSpeedRatio {
@@ -228,11 +226,9 @@ SettingT<INISettingCollection> fPitchSpeedRatioSC("fPitchSpeedRatio:Controls", 0
 }   // namespace ns_init_fPitchSpeedRatioSC
 
 // @f4 0x142aaaf80
-namespace ns_init_fPlayerAutoReloadDelaySec {
 // src: PC_PDB_2019 0x142aaaf80: fPlayerAutoReloadDelaySec. One definition, two functions: its dynamic initializer 0x142aaaf80 and its atexit
 // destructor 0x142be31e0.
 SettingT<INISettingCollection> fPlayerAutoReloadDelaySec("fPlayerAutoReloadDelaySec:Controls", 0.66f);
-}   // namespace ns_init_fPlayerAutoReloadDelaySec
 
 // @f4 0x142aaaff0
 namespace ns_init_fPlayerCharacterDrawSheatheTimeoutG {
@@ -444,11 +440,9 @@ SettingT<GameSettingCollection> fPlayerVelocityCacheTime("fPlayerVelocityCacheTi
 }   // namespace ns_init_fPlayerVelocityCacheTime
 
 // @f4 0x142aab680
-namespace ns_init_fPlayerVelocitySampleInterval {
 // src: PC_PDB_2019 0x142aab680: fPlayerVelocitySampleInterval. One definition, two functions: its dynamic initializer 0x142aab680 and its atexit
 // destructor 0x142be35e0.
 SettingT<GameSettingCollection> fPlayerVelocitySampleInterval("fPlayerVelocitySampleInterval", 0.05f);
-}   // namespace ns_init_fPlayerVelocitySampleInterval
 
 // @f4 0x142aab760
 namespace ns_init_fSecondsToBlendOut1stPersonRotationOffset {

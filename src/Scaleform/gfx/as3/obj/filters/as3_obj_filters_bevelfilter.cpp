@@ -6587,7 +6587,6 @@ void* Scaleform_GFx_AS3_Value_operator_assign_BlurFilter(void* apThis)
 }   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_BlurFilter
 
 // @f4 0x1423db0f0
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_ColorMatrixFilter {
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
 void* Scaleform_GFx_AS3_Value_operator_assign_ColorMatrixFilter(void* apThis)
@@ -6595,7 +6594,6 @@ void* Scaleform_GFx_AS3_Value_operator_assign_ColorMatrixFilter(void* apThis)
 	Scaleform_GFx_AS3_Value_Pick_Object(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_ColorMatrixFilter
 
 // @f4 0x1423db110
 namespace ns_Scaleform_GFx_AS3_Value_operator_assign_DisplacementMapFilter {
@@ -8454,7 +8452,6 @@ void Scaleform_GFx_AS3_ClassTraits_fl_filters_BevelFilter_dtor(Host* self) {
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_BevelFilter_dtor
 
 // @f4 0x1423dc190
-namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_dtor {
 extern "C" {
     void Scaleform_RefCountImpl_Release(void* param);
     void Scaleform_GFx_AS3_Instance_dtor(void* param);
@@ -8469,7 +8466,6 @@ void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_dtor(void* param)
     }
     Scaleform_GFx_AS3_Instance_dtor(param);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_dtor
 
 // @f4 0x1423dc1c0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilter_dtor {
@@ -8969,7 +8965,6 @@ void Scaleform_GFx_AS3_ClassTraits_fl_filters_GlowFilter_dtor(Host* self) {
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_GlowFilter_dtor
 
 // @f4 0x1423dc720
-namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_dtor {
 extern "C" {
     void Scaleform_RefCountImpl_Release(void* param);
     void Scaleform_GFx_AS3_Instance_dtor(void* param);
@@ -8984,7 +8979,6 @@ void Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_dtor(void* param)
     }
     Scaleform_GFx_AS3_Instance_dtor(param);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_dtor
 
 // @f4 0x1423dc750
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientBevelFilter_dtor {
@@ -11881,12 +11875,10 @@ uint64_t Scaleform_Pickable_GetPtr_DisplacementMapFilter(const Object* object)
 }   // namespace ns_Scaleform_Pickable_GetPtr_DisplacementMapFilter
 
 // @f4 0x1423de500
-namespace ns_Scaleform_Pickable_GetPtr_DropShadowFilter {
 __int64 Scaleform_Pickable_GetPtr_DropShadowFilter(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_Scaleform_Pickable_GetPtr_DropShadowFilter
 
 // @f4 0x1423de510
 namespace ns_Scaleform_Pickable_GetPtr_GlowFilter {
@@ -12050,7 +12042,6 @@ uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_filters_BitmapFilter_MakeInstance(u
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_filters_BitmapFilter_MakeInstance
 
 // @f4 0x1423de660
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_filters_BlurFilter_MakeInstance {
 void *Scaleform_GFx_AS3_Traits_Alloc(void *key);
 void *Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_ctor(void *parent, void *key);
 
@@ -12063,7 +12054,6 @@ void **Scaleform_GFx_AS3_InstanceTraits_fl_filters_BlurFilter_MakeInstance(void 
         *slot = 0;
     return slot;
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_filters_BlurFilter_MakeInstance
 
 // @f4 0x1423de6b0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_filters_ColorMatrixFilter_MakeInstance {
@@ -12114,7 +12104,6 @@ void **Scaleform_GFx_AS3_InstanceTraits_fl_filters_DropShadowFilter_MakeInstance
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_filters_DropShadowFilter_MakeInstance
 
 // @f4 0x1423de7a0
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_filters_GlowFilter_MakeInstance {
 void *Scaleform_GFx_AS3_Traits_Alloc(void *key);
 void *Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_ctor(void *parent, void *key);
 
@@ -12127,7 +12116,6 @@ void **Scaleform_GFx_AS3_InstanceTraits_fl_filters_GlowFilter_MakeInstance(void 
         *slot = 0;
     return slot;
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_filters_GlowFilter_MakeInstance
 
 // @f4 0x1423de7f0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_filters_BevelFilter_MakeObject {
@@ -12182,7 +12170,6 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_filters_BlurFilter_MakeObject(void* ob
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_filters_BlurFilter_MakeObject
 
 // @f4 0x1423de8d0
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_filters_ColorMatrixFilter_MakeObject {
 void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
@@ -12194,7 +12181,6 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_filters_ColorMatrixFilter_MakeObject(v
         found = Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_ctor(found, source);
     return Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_filters_ColorMatrixFilter_MakeObject
 
 // @f4 0x1423de910
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_filters_DisplacementMapFilter_MakeObject {
@@ -12701,7 +12687,6 @@ extern "C" void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_angleSet(Cls*
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_angleSet
 
 // @f4 0x1423dec50
-namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_angleSet {
 extern double real_400921fb54442d18;
 extern double real_4066800000000000;
 float cosf_2(float, double);
@@ -12722,7 +12707,6 @@ float Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_angleSet(__int64 o
     *(float*)(target + 0x2c) = y;
     return y;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_angleSet
 
 // @f4 0x1423dece0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurXGet {
@@ -13502,7 +13486,6 @@ void Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_clone_SPtr(Holder*
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_clone_SPtr
 
 // @f4 0x1423df710
-namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_clone_AS3_Obj_Filters_All {
 struct Self;
 struct Result;
 void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_clone_SPtr(Self* self, Result** out);
@@ -13514,7 +13497,6 @@ Result** Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_clone_AS3_
     Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_clone_SPtr(self, out);
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_clone_AS3_Obj_Filters_All
 
 // @f4 0x1423df730
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_clone_SPtr {
@@ -15637,7 +15619,6 @@ void DisplacementMapFilter::mapPointSet(const Value&, fl_geom::Point* value)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapPointSet
 
 // @f4 0x1423e0530
-namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_matrixGet_AS3_Obj_Filters_All {
 struct Self;
 struct Result;
 void Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_matrixGet_SPtr(Self* self, Result** out);
@@ -15649,7 +15630,6 @@ Result** Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_matrixGet_AS3_
     Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_matrixGet_SPtr(self, out);
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_matrixGet_AS3_Obj_Filters_All
 
 // @f4 0x1423e0700
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_matrixSet {

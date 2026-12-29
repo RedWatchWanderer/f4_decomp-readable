@@ -36,7 +36,6 @@ void target(hkbClipTrigger* self) {
 }   // namespace ns_cleanupLoadedObjecthkbEventRangeData
 
 // @f4 0x141de2a50
-namespace ns_finishLoadedObjecthkbEventRangeDataArray {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
 extern uint8_t hkbEventRangeDataArray_vftable;
@@ -48,7 +47,6 @@ void finishLoadedObjecthkbEventRangeDataArray(void* p)
         *(void**)p = &hkbEventRangeDataArray_vftable;
     }
 }
-}   // namespace ns_finishLoadedObjecthkbEventRangeDataArray
 
 // @f4 0x141de2a70
 namespace ns_cleanupLoadedObjecthkbEventRangeDataArray {
@@ -78,7 +76,6 @@ void* getVtablehkbEventRangeDataArray()
 }   // namespace ns_getVtablehkbEventRangeDataArray
 
 // @f4 0x141de2a90
-namespace ns_finishLoadedObjecthkbEventsFromRangeModifier {
 void hkbEventsFromRangeModifier_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbEventsFromRangeModifier(void* object)
@@ -86,7 +83,6 @@ void finishLoadedObjecthkbEventsFromRangeModifier(void* object)
     if (object != 0)
         hkbEventsFromRangeModifier_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthkbEventsFromRangeModifier
 
 // @f4 0x141de2ab0
 namespace ns_cleanupLoadedObjecthkbEventsFromRangeModifier {
@@ -612,7 +608,6 @@ template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_hkbEventRangeData_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x142afbd40
-namespace ns_init_hkbEventRangeDataArrayClass {
 extern unsigned char hkbEventRangeDataArrayClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbEventRangeDataArrayClass[];
@@ -623,7 +618,6 @@ void init_hkbEventRangeDataArrayClass()
 {
     hkClass_ctor(hkbEventRangeDataArrayClass, "hkbEventRangeDataArray", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkbEventRangeDataArrayClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbEventRangeDataArrayClass
 
 // @f4 0x142afbdb0
 namespace ns_init_hkbEventRangeDataArrayTypeInfo {
@@ -672,7 +666,6 @@ void init_hkbEventRangeDataClass()
 }   // namespace ns_init_hkbEventRangeDataClass
 
 // @f4 0x142afbe80
-namespace ns_init_hkbEventRangeDataClass_Members {
 extern uint64_t hkbEventRangeDataEventRangeModeEnum;
 extern uint64_t hkbEventRangeDataClass_Members_2_m_enum;
 
@@ -680,7 +673,6 @@ void init_hkbEventRangeDataClass_Members()
 {
     hkbEventRangeDataClass_Members_2_m_enum = hkbEventRangeDataEventRangeModeEnum;
 }
-}   // namespace ns_init_hkbEventRangeDataClass_Members
 
 // @f4 0x142afbe90
 namespace ns_init_hkbEventsFromRangeModifierClass {
@@ -697,7 +689,6 @@ void init_hkbEventsFromRangeModifierClass()
 }   // namespace ns_init_hkbEventsFromRangeModifierClass
 
 // @f4 0x142afbf00
-namespace ns_init_hkbEventsFromRangeModifierTypeInfo {
 extern const char* hkbEventsFromRangeModifierTypeInfo;
 extern const char* hkbEventsFromRangeModifierTypeInfo_m_scopedName;
 extern void* hkbEventsFromRangeModifierTypeInfo_m_finishLoadedObjectFunction;
@@ -718,4 +709,3 @@ void init_hkbEventsFromRangeModifierTypeInfo()
 	hkbEventsFromRangeModifierTypeInfo_m_vtable = pType;
 	hkbEventsFromRangeModifierTypeInfo_m_size = 0x78;
 }
-}   // namespace ns_init_hkbEventsFromRangeModifierTypeInfo

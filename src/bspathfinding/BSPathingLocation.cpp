@@ -24,7 +24,6 @@
 #include "fields/BSPathingLocation.h"
 
 // @f4 0x142488da0
-namespace ns_BSPathingLocation_ctor {
 uint32_t * BSPathingLocation_ctor(uint32_t *self)
 
 {
@@ -46,7 +45,6 @@ uint32_t * BSPathingLocation_ctor(uint32_t *self)
   return self;
 
 }
-}   // namespace ns_BSPathingLocation_ctor
 
 // @f4 0x142488de0
 namespace ns_BSPathingLocation_ctor_2 {
@@ -504,7 +502,6 @@ Object* Object::BSPathingLocation_ctor_ushort(const Point& p, Source* s, uint16_
 }   // namespace ns_BSPathingLocation_ctor_ushort
 
 // @f4 0x142489110
-namespace ns_BSPathingLocation_ctor_NiPoint3 {
 extern uint64_t BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 void BSPathingLocation_SetupData_FindTriangleForLocationFilter(uint64_t, uint64_t, uint64_t);
 
@@ -531,10 +528,8 @@ uint32_t * BSPathingLocation_ctor_NiPoint3(uint32_t *self,uint32_t *arLocation,u
   return self;
 
 }
-}   // namespace ns_BSPathingLocation_ctor_NiPoint3
 
 // @f4 0x142489170
-namespace ns_BSPathingLocation_ctor_FindTriangleForLocationFilter {
 void BSPathingLocation_SetupData_FindTriangleForLocationFilter(uint64_t, uint64_t, uint64_t);
 
 uint32_t *
@@ -562,7 +557,6 @@ BSPathingLocation_ctor_FindTriangleForLocationFilter(uint32_t *self,uint32_t *ar
   return self;
 
 }
-}   // namespace ns_BSPathingLocation_ctor_FindTriangleForLocationFilter
 
 // @f4 0x1424891c0
 namespace ns_BSPathingLocation_dtor {
@@ -849,7 +843,6 @@ void* BSPathingLocation_SetLocationAndCell(Object2* apArg1, Object* apArg2, Obje
 }   // namespace ns_BSPathingLocation_SetLocationAndCell
 
 // @f4 0x142489760
-namespace ns_BSPathingLocation_GetBestNavMeshInfo {
 uint64_t BSPathingLocation_GetBestNavMeshInfo(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
@@ -868,7 +861,6 @@ uint64_t BSPathingLocation_GetBestNavMeshInfo(uint64_t self)
     }
     return value1;
 }
-}   // namespace ns_BSPathingLocation_GetBestNavMeshInfo
 
 // @f4 0x142489830
 namespace ns_BSPathingLocation_GetNavMesh_BSTSmartPointer {
@@ -1083,7 +1075,6 @@ void BSPathingLocation_ResolveNavMeshInfo(void* a_object)
 }   // namespace ns_BSPathingLocation_ResolveNavMeshInfo
 
 // @f4 0x142489f70
-namespace ns_BSPathingLocation_ForceResolveNavMeshInfo {
 void BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(void* self);
 
 // src: reasoned - sets field +0x28 to 0xffff then tail-calls BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter
@@ -1092,7 +1083,6 @@ void BSPathingLocation_ForceResolveNavMeshInfo(void* self)
     *(unsigned short *)&((fields::BSPathingLocation *)self)->usTriangle = 0xffff;
     BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(self);
 }
-}   // namespace ns_BSPathingLocation_ForceResolveNavMeshInfo
 
 // @f4 0x142489f90
 namespace ns_BSPathingLocation_ResolveToClosestNavmeshAndTriangle {
@@ -2134,7 +2124,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSPathingLocation(RefObject* oth
 }   // namespace ns_BSTSmartPointer_operator_assign_BSPathingLocation
 
 // @f4 0x14248bd10
-namespace ns_BSTCreateFactoryManager_unsigned_int_BSPathingCell_64_Create {
 class BSFixedString;
 class FactoryManager;
 
@@ -2150,7 +2139,6 @@ void* CreateByName(const BSFixedString& name)
         result = creator->Create();
     return result;
 }
-}   // namespace ns_BSTCreateFactoryManager_unsigned_int_BSPathingCell_64_Create
 
 // @f4 0x14248bd70
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_BSPathingLocation_2 {
@@ -2188,7 +2176,6 @@ HashSetEntry* FindHashEntry(HashSetHeader* table, HashSetEntry* entries, uint32_
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_BSPathingLocation_2
 
 // @f4 0x14248bdd0
-namespace ns_BSTScatterTableBase_GetAtImpl_BSPathingCell {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 bool BSTScatterTableBase_GetAtImpl_BSPathingCell(const void* table, const uint32_t* key, uint64_t* outValue)
@@ -2220,7 +2207,6 @@ bool BSTScatterTableBase_GetAtImpl_BSPathingCell(const void* table, const uint32
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSPathingCell
 
 // @f4 0x14248be70
 namespace ns_BSTFactoryManager_GetFactory_BSPathingCell {
@@ -2271,7 +2257,6 @@ void* ScatterTableFindValue(Owner* self, const uint32_t& key)
 }   // namespace ns_BSTFactoryManager_GetFactory_BSPathingCell
 
 // @f4 0x14248bf50
-namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_MoveItems {
 extern "C" {
     void BSTArrayBase_MoveItems(BSTArrayBase* self, void* param_rdx, uint32_t param_r8, uint32_t param_r9, uint32_t param_rsp_20, uint32_t param_rsp_28);
 }
@@ -2295,7 +2280,6 @@ void BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self, 
         stack_28
     );
 }
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_MoveItems
 
 // @f4 0x14248bfb0
 namespace ns_BSTPathingFactoryManager_Read_BSPathingCell {
@@ -2452,7 +2436,6 @@ uint8_t BSPathingStream_Trait_BSNavmeshInfo_Read_BSPathingLocation(Source* objec
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshInfo_Read_BSPathingLocation
 
 // @f4 0x14248c140
-namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_RemoveFast {
 void BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_RemoveFast(void* self, uint32_t index, uint32_t count)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
@@ -2462,7 +2445,6 @@ void BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_RemoveFast(void* self, uint32_
     base->MoveItems(*reinterpret_cast<void**>(raw + 0x8), index, base->size - moveCount, moveCount, 0x8);
     base->size -= count;
 }
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_RemoveFast
 
 // @f4 0x14248c1f0
 namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_SetSize {

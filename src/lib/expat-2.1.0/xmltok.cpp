@@ -3,13 +3,11 @@
 #include <stdint.h>
 
 // @f4 0x1424402d0
-namespace ns_isNever {
 // Reports that no special handling is requested.
 int isNever()
 {
     return 0;
 }
-}   // namespace ns_isNever
 
 // @f4 0x1424402e0
 namespace ns_utf8_isName2 {
@@ -40,7 +38,6 @@ uint32_t utf8_isName2(void* object, const uint8_t* source)
 }   // namespace ns_utf8_isName2
 
 // @f4 0x1424403a0
-namespace ns_utf8_isNmstrt2 {
 extern "C" uint8_t lambda_1472f570_operator_call_helper;
 
 uint32_t utf8_isNmstrt2(const void* unused, const uint8_t* input)
@@ -58,7 +55,6 @@ uint32_t utf8_isNmstrt2(const void* unused, const uint8_t* input)
     uint32_t mask = 1u << bitIndex;
     return flags & mask;
 }
-}   // namespace ns_utf8_isNmstrt2
 
 // @f4 0x142440460
 namespace ns_utf8_isInvalid2 {
@@ -77,7 +73,6 @@ int32_t utf8_isInvalid2_Decoder::utf8_isInvalid2(const uint8_t* text) const
 }   // namespace ns_utf8_isInvalid2
 
 // @f4 0x142440500
-namespace ns_utf8_isInvalid4 {
 // Validates the three trail bytes of a four-byte UTF-8 character.
 // Returns 1 when the four bytes are a malformed sequence, 0 when they are well formed.
 int utf8_isInvalid4(void* owner, const unsigned char* text)
@@ -108,10 +103,8 @@ int utf8_isInvalid4(void* owner, const unsigned char* text)
     }
     return 0;
 }
-}   // namespace ns_utf8_isInvalid4
 
 // @f4 0x142443c80
-namespace ns_latin1_toUtf8 {
 // Encodes bytes from the source range into the destination buffer, using a
 // two-byte form for source bytes with the high bit set and one byte otherwise.
 // The first argument is unused by this routine.
@@ -139,10 +132,8 @@ void latin1_toUtf8(void*, char** src, char* srcEnd, char** dst, char* dstEnd)
         ++*src;
     } while (*src != srcEnd);
 }
-}   // namespace ns_latin1_toUtf8
 
 // @f4 0x142443d40
-namespace ns_unicode_byte_type {
 // Classifies a UTF-16 code unit from its high and low bytes.
 int unicode_byte_type(char hi, char lo)
 {
@@ -169,20 +160,16 @@ int unicode_byte_type(char hi, char lo)
     }
     return 29;
 }
-}   // namespace ns_unicode_byte_type
 
 // @f4 0x14244b300
-namespace ns_initUpdatePosition {
 extern uint8_t utf8_encoding;
 void* normal_updatePosition(void*);
 
 void* initUpdatePosition(void) {
     return normal_updatePosition(&utf8_encoding);
 }
-}   // namespace ns_initUpdatePosition
 
 // @f4 0x14244b8d0
-namespace ns_checkCharRefNumber {
 // src: reasoned name unknown; kept as the placeholder.
 
 // Byte types of the Latin-1 encoding (0 marks characters that are not allowed in XML).
@@ -214,10 +201,8 @@ int checkCharRefNumber(int result)
     }
     return result;
 }
-}   // namespace ns_checkCharRefNumber
 
 // @f4 0x14244b920
-namespace ns_XmlUtf8Encode {
 uint32_t XmlUtf8Encode(int codePoint, uint8_t* buffer)
 {
     if (codePoint < 0)
@@ -251,10 +236,8 @@ uint32_t XmlUtf8Encode(int codePoint, uint8_t* buffer)
 
     return 0;
 }
-}   // namespace ns_XmlUtf8Encode
 
 // @f4 0x14244b9c0
-namespace ns_XmlUtf16Encode {
 // Encodes one Unicode scalar value as UTF-16 into out, returning the number
 // of 16-bit code units written (0 for an invalid scalar).  src: reasoned name
 int Utf16_EncodeScalar(int codePoint, uint16_t* out)
@@ -278,16 +261,13 @@ int Utf16_EncodeScalar(int codePoint, uint16_t* out)
 
     return 0;
 }
-}   // namespace ns_XmlUtf16Encode
 
 // @f4 0x14244ba20
-namespace ns_XmlSizeOfUnknownEncoding {
 // Returns the fixed value 0x7e8; what the value means is not known yet.
 int XmlSizeOfUnknownEncoding()
 {
     return 0x7e8;
 }
-}   // namespace ns_XmlSizeOfUnknownEncoding
 
 // @f4 0x14244bb10
 namespace ns_unknown_isInvalid {

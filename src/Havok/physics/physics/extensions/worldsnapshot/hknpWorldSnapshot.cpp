@@ -16,7 +16,6 @@
 #include "shared/hknpSparseCompactMap.h"
 
 // @f4 0x141dd8240
-namespace ns_hknpWorldSnapshot_save_char {
 extern void hkOstream_ctor_char(uint64_t, uint64_t);
 extern void hkOstream_dtor(uint64_t);
 extern void hknpWorldSnapshot_save_hkStreamWriter(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -30,7 +29,6 @@ uint64_t hknpWorldSnapshot_save_char(uint64_t argument1,uint64_t argument2,uint6
   hkOstream_dtor((uint64_t)(buffer28));
   return argument2;
 }
-}   // namespace ns_hknpWorldSnapshot_save_char
 
 // @f4 0x141dd8290
 namespace ns_hknpWorldSnapshot_save_hkStreamWriter {
@@ -299,7 +297,6 @@ void synchronizeMotion( const hknpMotion& sourceMotion, hknpMotion& destMotion )
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141dd8890
-namespace ns_hkArrayUtil_constructWithCopy_ObjectConverter_ReplacedGeometry {
 void hkArrayUtil_constructWithCopy_ObjectConverter_ReplacedGeometry(uint64_t *t,int n,uint64_t *tcopy)
 {
   int64_t value1;
@@ -315,7 +312,6 @@ void hkArrayUtil_constructWithCopy_ObjectConverter_ReplacedGeometry(uint64_t *t,
   }
   return;
 }
-}   // namespace ns_hkArrayUtil_constructWithCopy_ObjectConverter_ReplacedGeometry
 
 // @f4 0x141dd88c0
 namespace ns_hkArrayUtil_constructWithCopy_hknpBody {
@@ -332,7 +328,6 @@ void hkArrayUtil_constructWithCopy_hknpBody(VectorBlock* destination, int count,
 }   // namespace ns_hkArrayUtil_constructWithCopy_hknpBody
 
 // @f4 0x141dd8900
-namespace ns_hkArrayUtil_constructWithCopy_hknpMotion {
 void hkArrayUtil_constructWithCopy_hknpMotion(__m128* dst, int n, const __m128* src)
 {
     for (int i = 0; i < n; ++i) {
@@ -342,14 +337,11 @@ void hkArrayUtil_constructWithCopy_hknpMotion(__m128* dst, int n, const __m128* 
         do { --m; *d++ = *s++; } while (m > 0);
     }
 }
-}   // namespace ns_hkArrayUtil_constructWithCopy_hknpMotion
 
 // @f4 0x141dd8940
-namespace ns_hkArrayUtil_destruct_ObjectConverter_ReplacedGeometry {
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_destruct_ObjectConverter_ReplacedGeometry() {
 }
-}   // namespace ns_hkArrayUtil_destruct_ObjectConverter_ReplacedGeometry
 
 // @f4 0x141dd8950
 namespace ns_hkArray_ObjectConverter_ReplacedGeometry_hkContainerHeapAllocator_ctor {
@@ -703,7 +695,6 @@ void hkPackfileWriter::AddObjectListener::operator delete(void* p, unsigned __in
 }   // namespace ns_hkPackfileWriter_AddObjectListener_operator_delete
 
 // @f4 0x141dd8c90
-namespace ns_ObjectConverter_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -717,10 +708,8 @@ void ObjectConverter_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_ObjectConverter_operator_delete
 
 // @f4 0x141dd8ce0
-namespace ns_hknpWorldSnapshot_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -734,7 +723,6 @@ void hknpWorldSnapshot_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpWorldSnapshot_operator_delete
 
 // @f4 0x141dd8da0
 namespace ns_hkPackfileWriter_AddObjectListener_scalar_deleting_dtor {

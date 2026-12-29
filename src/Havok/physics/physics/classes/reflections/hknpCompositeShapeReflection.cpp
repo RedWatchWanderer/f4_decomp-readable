@@ -79,7 +79,6 @@ const void* getVtablehknpCompositeShape()  // src: PC_PDB_2019 0x1417c2680
 }   // namespace ns_getVtablehknpCompositeShape
 
 // @f4 0x142ae1d40
-namespace ns_init_hknpCompositeShapeClass {
 extern unsigned char hknpCompositeShape_Members[];
 extern unsigned char hknpShapeClass[];
 extern unsigned char hknpCompositeShapeClass[];
@@ -90,7 +89,6 @@ void init_hknpCompositeShapeClass()
 {
     hkClass_ctor(hknpCompositeShapeClass, "hknpCompositeShape", hknpShapeClass, 96, 0, 0, 0, 0, hknpCompositeShape_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpCompositeShapeClass
 
 // @f4 0x142ae1db0
 namespace ns_init_hknpCompositeShapeTypeInfo {

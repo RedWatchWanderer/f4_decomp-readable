@@ -1105,7 +1105,6 @@ void UpdateParticles(BSGeometry* apGeom, float afDensity, float afDelta, float a
 }   // namespace ns_UpdateParticles
 
 // @f4 0x14064a830
-namespace ns_Precipitation_lambda_cd9b7838_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1116,7 +1115,6 @@ bool Precipitation_lambda_cd9b7838_operator_call(uint32_t* key, uint64_t* value)
     }
     return false;
 }
-}   // namespace ns_Precipitation_lambda_cd9b7838_operator_call
 
 // @f4 0x14064a8b0
 namespace ns_Precipitation_lambda_6acb26fa_operator_call {
@@ -1195,7 +1193,6 @@ bool Precipitation_lambda_54240f4c_operator_call(void*, void* entry)
 }   // namespace ns_Precipitation_lambda_54240f4c_operator_call
 
 // @f4 0x14064aa30
-namespace ns_Precipitation_lambda_54240f4c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -1206,7 +1203,6 @@ bool Precipitation_lambda_54240f4c_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_Precipitation_lambda_54240f4c_helper_func_cdecl
 
 // @f4 0x14064ac40
 namespace ns_DirectX_XMFLOAT4A_ctor {
@@ -1666,7 +1662,6 @@ uint64_t NiPointer_NiCamera_operator_mul(Owner* p) { return p->value; }
 }   // namespace ns_NiPointer_NiCamera_operator_mul
 
 // @f4 0x14064afe0
-namespace ns_BSCuller_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -1687,7 +1682,6 @@ void* BSCuller_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_BSCuller_scalar_deleting_dtor
 
 // @f4 0x14064b040
 namespace ns_Precipitation_scalar_deleting_dtor {
@@ -2535,7 +2529,6 @@ Matrix4 DirectX_XMMatrixMultiplyTranspose(const Matrix4& a, const Matrix4& b)
 }   // namespace ns_DirectX_XMMatrixMultiplyTranspose
 
 // @f4 0x1429da380
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Precipitation {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Precipitation();
 int atexit_atonexit(void (*callback)());
@@ -2552,7 +2545,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Precip
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Precipitation);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Precipitation
 
 // @f4 0x1429da3b0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Precipitation {
@@ -2585,14 +2577,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Precip
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Precipitation
 
 // @f4 0x1429da3e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Precipitation {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Precipitation;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Precipitation(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Precipitation);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Precipitation
 
 // @f4 0x1429da3f0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation {
@@ -2648,7 +2638,6 @@ void init_PrecipLoadArgs()
 }   // namespace ns_init_PrecipLoadArgs
 
 // @f4 0x1429da480
-namespace ns_init_bhkConvert_fBS2HkScaleSC_Precipitation {
 extern float fHk2BSScaleSC_Precipitation;
 extern float fBS2HkScaleSC_Precipitation;
 
@@ -2657,7 +2646,6 @@ float init_bhkConvert_fBS2HkScaleSC_Precipitation()
     fBS2HkScaleSC_Precipitation = 1.0f / fHk2BSScaleSC_Precipitation;
     return 1.0f / fHk2BSScaleSC_Precipitation;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Precipitation
 
 // @f4 0x1429da510
 namespace ns_init_bhkConvert_vBS2HkScaleSC_Precipitation {
@@ -2708,13 +2696,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Precipitation
 
 // @f4 0x142b70a30
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Precipitation {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Precipitation()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Precipitation
 
 // @f4 0x142b70a40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Precipitation {
@@ -2744,10 +2730,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation(
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation
 
 // @f4 0x142b70a70
-namespace ns_atexit_PrecipLoadArgs {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_PrecipLoadArgs()
 {
 }
-}   // namespace ns_atexit_PrecipLoadArgs

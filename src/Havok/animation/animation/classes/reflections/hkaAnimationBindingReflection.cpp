@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x1418b8c20
-namespace ns_finishLoadedObjecthkaAnimationBinding {
 // Same code as 0x141df8ec0 (matched). Original name unknown.
 
 uint64_t hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
@@ -19,7 +18,6 @@ void finishLoadedObjecthkaAnimationBinding(uint64_t p)
         hkStringPtr_ctor_hkFinishLoadedObjectFlag((p + 16));
     }
 }
-}   // namespace ns_finishLoadedObjecthkaAnimationBinding
 
 // @f4 0x1418b8c50
 namespace ns_cleanupLoadedObjecthkaAnimationBinding {
@@ -75,7 +73,6 @@ void* getVtablehkaAnimationBinding()
 }   // namespace ns_getVtablehkaAnimationBinding
 
 // @f4 0x142ae2250
-namespace ns_init_hkaAnimationBindingClass {
 extern unsigned char hkaAnimationBindingEnums[];
 extern unsigned char hkaAnimationBinding_Default[];
 extern unsigned char hkaAnimationBindingClass_Members[];
@@ -88,10 +85,8 @@ void init_hkaAnimationBindingClass()
 {
     hkClass_ctor(hkaAnimationBindingClass, "hkaAnimationBinding", hkReferencedObjectClass_2, 88, 0, 0, hkaAnimationBindingEnums, 1, hkaAnimationBindingClass_Members, 6, hkaAnimationBinding_Default, 0, 0, 3);
 }
-}   // namespace ns_init_hkaAnimationBindingClass
 
 // @f4 0x142ae22d0
-namespace ns_init_hkaAnimationBindingClass_Members {
 extern uint64_t hkaAnimationBindingBlendHintEnum;
 extern uint64_t hkaAnimationBindingClass_Members_5_m_enum;
 
@@ -99,10 +94,8 @@ void init_hkaAnimationBindingClass_Members()
 {
     hkaAnimationBindingClass_Members_5_m_enum = hkaAnimationBindingBlendHintEnum;
 }
-}   // namespace ns_init_hkaAnimationBindingClass_Members
 
 // @f4 0x142ae22e0
-namespace ns_init_hkaAnimationBindingTypeInfo {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -127,4 +120,3 @@ void init_hkaAnimationBindingTypeInfo()
     hkaAnimationBindingTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkaAnimationBinding;
     hkaAnimationBindingTypeInfo_m_vtable = parent;
 }
-}   // namespace ns_init_hkaAnimationBindingTypeInfo

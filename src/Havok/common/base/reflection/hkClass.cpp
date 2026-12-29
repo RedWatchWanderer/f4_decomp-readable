@@ -119,7 +119,6 @@ int hkClass_getInheritanceDepth(Node* node)
 }   // namespace ns_hkClass_getInheritanceDepth
 
 // @f4 0x1414ff470
-namespace ns_hkClass_isSuperClass {
 extern "C" void* hkClass_getName(void* self);
 extern "C" int hkString_strCmp(void* a, void* b);
 extern "C" void* hkClass_getParent(void* self);
@@ -141,7 +140,6 @@ extern "C" uint8_t* hkClass_isSuperClass(void* a, uint8_t* out, void* b)
     *out = 0;
     return out;
 }
-}   // namespace ns_hkClass_isSuperClass
 
 // @f4 0x1414ff500
 namespace ns_hkClass_getNumInterfaces {
@@ -244,7 +242,6 @@ const hkClassEnum& hkClass::getEnum(int enumIndex) const {
 }   // namespace ns_hkClass_getEnum
 
 // @f4 0x1414ff5c0
-namespace ns_hkClass_getEnumByName {
 extern "C" int hkClass_getNumEnums(void* self);
 extern "C" void* hkClass_getEnum(void* self, int index);
 extern "C" int hkString_strCmp(void* a, void* b);
@@ -263,7 +260,6 @@ extern "C" void* hkClass_getEnumByName(void* self, void* key)
     }
     return nullptr;
 }
-}   // namespace ns_hkClass_getEnumByName
 
 // @f4 0x1414ff640
 namespace ns_hkClass_getNumEnums {
@@ -383,7 +379,6 @@ extern "C" void* hkClass_getMember(Cls* self, int index)
 }   // namespace ns_hkClass_getMember
 
 // @f4 0x1414ff790
-namespace ns_hkClass_getMember_2 {
 void hkClass_getMember();
 
 void hkClass_getMember_2(void)
@@ -391,7 +386,6 @@ void hkClass_getMember_2(void)
     hkClass_getMember();
     return;
 }
-}   // namespace ns_hkClass_getMember_2
 
 // @f4 0x1414ff7a0
 namespace ns_hkClass_getMemberByName {
@@ -447,7 +441,6 @@ int hkClass_getMemberIndexByName(NameList* list, const char* name)
 }   // namespace ns_hkClass_getMemberIndexByName
 
 // @f4 0x1414ff8a0
-namespace ns_hkClass_getMemberIndexByNameCaseInsensitive {
 extern "C" int hkClass_getNumMembers(void* self);
 extern "C" void* hkClass_getMember(void* self, uint32_t index);
 extern "C" int hkString_strCasecmp(void* a, void* b);
@@ -467,7 +460,6 @@ extern "C" int hkClass_getMemberIndexByNameCaseInsensitive(void* self, void* key
     }
     return -1;
 }
-}   // namespace ns_hkClass_getMemberIndexByNameCaseInsensitive
 
 // @f4 0x1414ff920
 namespace ns_hkClass_getNumMembers {
@@ -541,7 +533,6 @@ extern "C" void* hkClass_getDeclaredMemberByName(void* self, void* key)
 }   // namespace ns_hkClass_getDeclaredMemberByName
 
 // @f4 0x1414ff9f0
-namespace ns_hkClass_getDeclaredMemberIndexByName {
 extern "C" int hkClass_getNumDeclaredMembers(void* self);
 extern "C" void* hkClass_getDeclaredMember(void* self, uint32_t index);
 extern "C" int hkString_strCmp(void* a, void* b);
@@ -561,7 +552,6 @@ extern "C" int hkClass_getDeclaredMemberIndexByName(void* self, void* key)
     }
     return -1;
 }
-}   // namespace ns_hkClass_getDeclaredMemberIndexByName
 
 // @f4 0x1414ffa70
 namespace ns_hkClass_getNumDeclaredMembers {

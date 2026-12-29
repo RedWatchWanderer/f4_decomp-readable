@@ -7,7 +7,6 @@
 #include <type_traits>
 
 // @f4 0x1425af9d0
-namespace ns_bnet_EmptyTerminationCB_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -18,7 +17,6 @@ void bnet_EmptyTerminationCB_dtor(void* self)
 {
     *(void**)self = bnet_BaseCallback_vftable;
 }
-}   // namespace ns_bnet_EmptyTerminationCB_dtor
 
 // @f4 0x1425aff30
 namespace ns_bnet_EmptyTerminationCB_Call {

@@ -1870,7 +1870,6 @@ bool PipboyPlayerInfoData_lambda_0ff3f178_operator_call(unsigned int* apValue, v
 }   // namespace ns_PipboyPlayerInfoData_lambda_0ff3f178_operator_call
 
 // @f4 0x140c3da30
-namespace ns_PipboyPlayerInfoData_lambda_03146513_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -1880,7 +1879,6 @@ bool PipboyPlayerInfoData_lambda_03146513_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_PipboyPlayerInfoData_lambda_03146513_operator_call
 
 // @f4 0x140c3da50
 namespace ns_PipboyPlayerInfoData_lambda_03146513_helper_func_cdecl {
@@ -2682,7 +2680,6 @@ bool IsInArray(BSTEventSinkPerkPointIncreaseEventPtrArray& array, BSTEventSinkPe
 }   // namespace ns_IsInArray_BSTEventSink_PerkPointIncreaseEvent
 
 // @f4 0x140c3e560
-namespace ns_BSBinarySerializer_Serialize_char {
 void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 
 // src: reasoned name (passes the object held at offset 0 and its argument to BSByteBuffer_Write with mode 1, then answers 1).
@@ -2691,7 +2688,6 @@ uint32_t BSBinarySerializer_Serialize_char(void** holder, void* argument)
     BSByteBuffer_Write(*holder, argument, 1);
     return 1;
 }
-}   // namespace ns_BSBinarySerializer_Serialize_char
 
 // @f4 0x140c3e5a0
 namespace ns_BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_ctor {
@@ -3923,7 +3919,6 @@ void InitializeDateYearFixedString()
 }   // namespace ns_init_PipboyPlayerInfoData_DateYearKeySC
 
 // @f4 0x142a92610
-namespace ns_init_PipboyPlayerInfoData_ExperiencePercentKeySC {
 class BSFixedString;
 
 extern BSFixedString PipboyPlayerInfoData_ExperiencePercentKeySC;
@@ -3937,7 +3932,6 @@ void InitializeXPProgressPctFixedString()
     BSFixedString_ctor_char(&PipboyPlayerInfoData_ExperiencePercentKeySC, "XPProgressPct");
     atexit_atonexit(atexit_PipboyPlayerInfoData_ExperiencePercentKeySC);
 }
-}   // namespace ns_init_PipboyPlayerInfoData_ExperiencePercentKeySC
 
 // @f4 0x142a92640
 namespace ns_init_PipboyPlayerInfoData_GoldKeySC {
@@ -4059,7 +4053,6 @@ void InitializePerkPointsFixedString()
 }   // namespace ns_init_PipboyPlayerInfoData_PerkPointsKeySC
 
 // @f4 0x142a92850
-namespace ns_init_PipboyPlayerInfoData_PlayerNameKeySC {
 class BSFixedString;
 
 extern BSFixedString PipboyPlayerInfoData_PlayerNameKeySC;
@@ -4073,7 +4066,6 @@ void InitializePlayerNameFixedString()
     BSFixedString_ctor_char(&PipboyPlayerInfoData_PlayerNameKeySC, "PlayerName");
     atexit_atonexit(atexit_PipboyPlayerInfoData_PlayerNameKeySC);
 }
-}   // namespace ns_init_PipboyPlayerInfoData_PlayerNameKeySC
 
 // @f4 0x142a92880
 namespace ns_init_PipboyPlayerInfoData_SlotResistKeySC {
@@ -4188,7 +4180,6 @@ void init_DEG_15_PipboyPlayerInfoData()
 }   // namespace ns_init_DEG_15_PipboyPlayerInfoData
 
 // @f4 0x142a929c0
-namespace ns_init_DEG_1_PipboyPlayerInfoData {
 extern float DEG_TO_RAD_PipboyPlayerInfoData;
 extern float DEG_1_PipboyPlayerInfoData;
 
@@ -4196,7 +4187,6 @@ void init_DEG_1_PipboyPlayerInfoData()
 {
     DEG_1_PipboyPlayerInfoData = DEG_TO_RAD_PipboyPlayerInfoData;
 }
-}   // namespace ns_init_DEG_1_PipboyPlayerInfoData
 
 // @f4 0x142a929e0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyPlayerInfoData {
@@ -4285,14 +4275,12 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyPlayerInfoData()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyPlayerInfoData
 
 // @f4 0x142bd3da0
-namespace ns_atexit_PipboyPlayerInfoData_ActionPointKeySC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PipboyPlayerInfoData_ActionPointKeySC;
 void BSFixedString_dtor(void *object);
 
 void atexit_PipboyPlayerInfoData_ActionPointKeySC() { BSFixedString_dtor(&PipboyPlayerInfoData_ActionPointKeySC); }
-}   // namespace ns_atexit_PipboyPlayerInfoData_ActionPointKeySC
 
 // @f4 0x142bd3db0
 namespace ns_atexit_PipboyPlayerInfoData_CurrentHPGainKeySC {
@@ -4365,7 +4353,6 @@ void atexit_PipboyPlayerInfoData_GoldKeySC() { BSFixedString_dtor(&PipboyPlayerI
 }   // namespace ns_atexit_PipboyPlayerInfoData_GoldKeySC
 
 // @f4 0x142bd3e20
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPlayerInfoData {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -4380,7 +4367,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPlayerInfoData
 
 // @f4 0x142bd3e80
 namespace ns_atexit_PipboyPlayerInfoData_InventoryEncumbranceKeySC {
@@ -4453,14 +4439,12 @@ void atexit_PipboyPlayerInfoData_PlayerNameKeySC() { BSFixedString_dtor(&PipboyP
 }   // namespace ns_atexit_PipboyPlayerInfoData_PlayerNameKeySC
 
 // @f4 0x142bd3f20
-namespace ns_atexit_PipboyPlayerInfoData_SlotResistKeySC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PipboyPlayerInfoData_SlotResistKeySC;
 void BSFixedString_dtor(void *object);
 
 void atexit_PipboyPlayerInfoData_SlotResistKeySC() { BSFixedString_dtor(&PipboyPlayerInfoData_SlotResistKeySC); }
-}   // namespace ns_atexit_PipboyPlayerInfoData_SlotResistKeySC
 
 // @f4 0x142bd3f30
 namespace ns_atexit_PipboyPlayerInfoData_TimeHourKeySC {

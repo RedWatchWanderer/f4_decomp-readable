@@ -4949,7 +4949,6 @@ uint32_t CombatController_lambda_9d2c03ea_operator_call(Visitor* visitor, const 
 }   // namespace ns_CombatController_lambda_9d2c03ea_operator_call
 
 // @f4 0x1408a3630
-namespace ns_CombatController_lambda_62bece0d_operator_call {
 class RegistryItem;
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
@@ -4966,7 +4965,6 @@ bool CombatController_lambda_62bece0d_operator_call(const RegistryKey* key, Regi
     }
     return false;
 }
-}   // namespace ns_CombatController_lambda_62bece0d_operator_call
 
 // @f4 0x1408a36b0
 namespace ns_CombatController_lambda_ff8103a3_operator_call {
@@ -5141,7 +5139,6 @@ int CombatController_lambda_38d04cf3_operator_call(TypeMatcher* matcher, Form** 
 }   // namespace ns_CombatController_lambda_38d04cf3_operator_call
 
 // @f4 0x1408a3a50
-namespace ns_CombatController_lambda_e989368b_operator_call {
 class VisitedItem;
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // handles one item
@@ -5153,7 +5150,6 @@ uint32_t CombatController_lambda_e989368b_operator_call(VisitedItem* const* cons
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*holder);
     return 1;
 }
-}   // namespace ns_CombatController_lambda_e989368b_operator_call
 
 // @f4 0x1408a3ae0
 namespace ns_CombatController_lambda_882714d8_operator_call {
@@ -7342,7 +7338,6 @@ void CombatObjectT_Load_CombatViewController(ResultSource* source, ResultValue**
 }   // namespace ns_CombatObjectT_Load_CombatViewController
 
 // @f4 0x1408a6310
-namespace ns_QuickSort_CombatTargetSelector {
 uint32_t ArrayPartitionRecursive_CombatTargetSelector(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_CombatTargetSelector(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -7361,7 +7356,6 @@ void QuickSort_CombatTargetSelector(CountedList* list, void* key) {
         }
     }
 }
-}   // namespace ns_QuickSort_CombatTargetSelector
 
 // @f4 0x1408a63b0
 namespace ns_RemoveFirstEqual_CombatAimController_ArrayEqualFunctor {
@@ -9000,7 +8994,6 @@ CombatArea* CombatArea::CombatArea_scalar_deleting_dtor(uint32_t deletionFlags)
 }   // namespace ns_CombatArea_scalar_deleting_dtor
 
 // @f4 0x1408a82f0
-namespace ns_CombatAreaShape_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatArea_dtor(void*, int);
@@ -9020,7 +9013,6 @@ void* CombatAreaShape_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_CombatAreaShape_scalar_deleting_dtor
 
 // @f4 0x1408a8350
 namespace ns_CombatBehaviorController_scalar_deleting_dtor {
@@ -9702,12 +9694,10 @@ void BSTArray_ConstructDefaultItems_CombatTargetSelector()
 }   // namespace ns_BSTArray_ConstructDefaultItems_CombatTargetSelector
 
 // @f4 0x1408a8bc0
-namespace ns_BSTArray_ConstructDefaultItems_CombatViewController {
 // Does nothing (an empty override or callback).
 void BSTArray_ConstructDefaultItems_CombatViewController()
 {
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_CombatViewController
 
 // @f4 0x1408a8bd0
 namespace ns_BSTArray_ConstructDefaultItems_CombatArea {
@@ -10254,11 +10244,9 @@ uint8_t CombatArea_QActive(const FieldHolder_u8_2d* holder)
 }   // namespace ns_CombatArea_QActive
 
 // @f4 0x1408a93f0
-namespace ns_CombatTargetSelector_QActive {
 unsigned CombatTargetSelector_QActive(unsigned* values) {
     return values[8] & 1u;
 }
-}   // namespace ns_CombatTargetSelector_QActive
 
 // @f4 0x1408a9400
 namespace ns_CombatViewController_QActive {
@@ -10667,12 +10655,10 @@ uint32_t CombatEventT_CombatProjectileFiredEvent_QEventID()
 }   // namespace ns_CombatEventT_CombatProjectileFiredEvent_QEventID
 
 // @f4 0x1408a9580
-namespace ns_CombatViewController_QFlag {
 bool CombatViewController_QFlag(unsigned* flags, uint32_t mask)
 {
     return (flags[11] & mask) != 0;
 }
-}   // namespace ns_CombatViewController_QFlag
 
 // @f4 0x1408a9590
 namespace ns_CombatState_QFleeing {
@@ -11667,7 +11653,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatController
 
 // @f4 0x142a71c90
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatController {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatController;
 
@@ -11675,7 +11660,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatControl
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatController);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatController
 
 // @f4 0x142a71ca0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatController {
@@ -11759,7 +11743,6 @@ void AdvanceGlobalCounter() {
 }   // namespace ns_init_CombatEventT_CombatAreaChangedEvent_uiEventID_CombatController
 
 // @f4 0x142a71d30
-namespace ns_init_CombatEventT_CombatMeleeAttackEvent_uiEventID_CombatController {
 extern uint32_t CombatEvent_GenerateEventID_uiEventTypeCounter;
 extern uint32_t CombatEventT_CombatMeleeAttackEvent_uiEventID;
 
@@ -11769,7 +11752,6 @@ void init_CombatEventT_CombatMeleeAttackEvent_uiEventID_CombatController()
     CombatEventT_CombatMeleeAttackEvent_uiEventID = value;
     CombatEvent_GenerateEventID_uiEventTypeCounter = value + 1;
 }
-}   // namespace ns_init_CombatEventT_CombatMeleeAttackEvent_uiEventID_CombatController
 
 // @f4 0x142a71d50
 namespace ns_init_CombatEventT_CombatPathStartedEvent_uiEventID_CombatController {
@@ -11860,7 +11842,6 @@ void init_DEG_360_CombatController()
 }   // namespace ns_init_DEG_360_CombatController
 
 // @f4 0x142a71e40
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatController {
 extern unsigned char EmptyIdentifierSC_CombatController[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -11868,7 +11849,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatController()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatController, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatController
 
 // @f4 0x142a72090
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatController {
@@ -11957,7 +11937,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatController()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatController
 
 // @f4 0x142bc56b0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatController {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -11976,7 +11955,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatController
 
 // @f4 0x142bc5710
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatController {
@@ -12043,14 +12021,12 @@ void atexit_CombatCanTunnelBlackboardFlag() { BSFixedString_dtor(&CombatCanTunne
 }   // namespace ns_atexit_CombatCanTunnelBlackboardFlag
 
 // @f4 0x142bc5900
-namespace ns_atexit_CombatController_UpdateCurrentCombatStyle_chargingMovement {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char chargingMovement;
 void BSFixedString_dtor(void *object);
 
 void atexit_CombatController_UpdateCurrentCombatStyle_chargingMovement() { BSFixedString_dtor(&chargingMovement); }
-}   // namespace ns_atexit_CombatController_UpdateCurrentCombatStyle_chargingMovement
 
 // @f4 0x142bc5910
 namespace ns_atexit_CombatController_UpdateCurrentCombatStyle_closeMovement {

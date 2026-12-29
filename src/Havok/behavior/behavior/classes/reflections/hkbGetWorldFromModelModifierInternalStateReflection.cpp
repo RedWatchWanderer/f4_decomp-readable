@@ -43,14 +43,12 @@ void cleanupLoadedObjecthkbGetWorldFromModelModifierInternalState(Object* apArg1
 }   // namespace ns_cleanupLoadedObjecthkbGetWorldFromModelModifierInternalState
 
 // @f4 0x141de4460
-namespace ns_getVtablehkbGetWorldFromModelModifierInternalState {
 extern unsigned char hkbGetWorldFromModelModifierInternalState_vftable[];
 
 void* getVtablehkbGetWorldFromModelModifierInternalState()
 {
     return hkbGetWorldFromModelModifierInternalState_vftable;
 }
-}   // namespace ns_getVtablehkbGetWorldFromModelModifierInternalState
 
 // @f4 0x141de4470
 namespace ns_hkbGetWorldFromModelModifierInternalState_ctor_hkFinishLoadedObjectFlag {
@@ -148,7 +146,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbGetWorldFromModelModifierInternalState_scalar_deleting_dtor
 
 // @f4 0x142afcd40
-namespace ns_init_hkbGetWorldFromModelModifierInternalStateClass {
 extern unsigned char hkbGetWorldFromModelModifierInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbGetWorldFromModelModifierInternalStateClass[];
@@ -159,7 +156,6 @@ void init_hkbGetWorldFromModelModifierInternalStateClass()
 {
     hkClass_ctor(hkbGetWorldFromModelModifierInternalStateClass, "hkbGetWorldFromModelModifierInternalState", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkbGetWorldFromModelModifierInternalStateClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbGetWorldFromModelModifierInternalStateClass
 
 // @f4 0x142afcdb0
 namespace ns_init_hkbGetWorldFromModelModifierInternalStateTypeInfo {

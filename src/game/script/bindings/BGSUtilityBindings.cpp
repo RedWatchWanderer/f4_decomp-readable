@@ -2750,7 +2750,6 @@ Obj* BSScript_NativeLatentFunction1_scalar_deleting_dtor_StaticFunctionTag_BSFix
 }   // namespace ns_BSScript_NativeLatentFunction1_scalar_deleting_dtor_StaticFunctionTag_BSFixedString
 
 // @f4 0x1414558f0
-namespace ns_BSScript_NativeLatentFunction1_scalar_deleting_dtor_StaticFunctionTag {
 struct ManagedObject;
 struct MemoryManager;
 
@@ -2774,7 +2773,6 @@ ManagedObject* BSScript_NativeLatentFunction1_scalar_deleting_dtor_StaticFunctio
     }
     return object;
 }
-}   // namespace ns_BSScript_NativeLatentFunction1_scalar_deleting_dtor_StaticFunctionTag
 
 // @f4 0x141455950
 namespace ns_BSScript_NativeLatentFunction3_scalar_deleting_dtor_StaticFunctionTag {
@@ -4855,14 +4853,12 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSUtilityBindings() { BSFixedSt
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSUtilityBindings
 
 // @f4 0x142bfb3a0
-namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSUtilityBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sEmptyStateNameC_BGSUtilityBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sEmptyStateNameC_BGSUtilityBindings() { BSFixedString_dtor(&sEmptyStateNameC_BGSUtilityBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSUtilityBindings
 
 // @f4 0x142bfb3b0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSUtilityBindings {

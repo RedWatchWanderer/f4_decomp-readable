@@ -176,7 +176,6 @@ void BSEffectShaderPropertyColorController_LinkObject(void)
 }   // namespace ns_BSEffectShaderPropertyColorController_LinkObject
 
 // @f4 0x1428c62b0
-namespace ns_BSEffectShaderPropertyColorController_RegisterStreamables {
 void NiPoint3InterpController_RegisterStreamables();
 
 void BSEffectShaderPropertyColorController_RegisterStreamables(void)
@@ -184,7 +183,6 @@ void BSEffectShaderPropertyColorController_RegisterStreamables(void)
     NiPoint3InterpController_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSEffectShaderPropertyColorController_RegisterStreamables
 
 // @f4 0x1428c62c0
 namespace ns_BSEffectShaderPropertyColorController_SaveBinary {
@@ -436,14 +434,12 @@ void BSEffectShaderPropertyColorController::Update(NiUpdateData& data)
 }   // namespace ns_BSEffectShaderPropertyColorController_Update
 
 // @f4 0x1428c6560
-namespace ns_BSEffectShaderPropertyColorController_InitSDM {
 extern unsigned int BSEffectShaderPropertyColorController_uiOffsetTableA;
 
 void BSEffectShaderPropertyColorController_InitSDM()
 {
     BSEffectShaderPropertyColorController_uiOffsetTableA = 0xffffffff;
 }
-}   // namespace ns_BSEffectShaderPropertyColorController_InitSDM
 
 // @f4 0x1428c6580
 namespace ns_BSEffectShaderPropertyColorController_InterpTargetIsCorrectType {
@@ -609,7 +605,6 @@ void* BSEffectShaderPropertyColorController_GetCtlrID(Object* object)
 }   // namespace ns_BSEffectShaderPropertyColorController_GetCtlrID
 
 // @f4 0x1428c66c0
-namespace ns_BSEffectShaderPropertyColorController_GetRTTI {
 class NiRTTI;
 class BSEffectShaderPropertyColorController;
 extern const NiRTTI BSEffectShaderPropertyColorController_ms_RTTI;
@@ -619,7 +614,6 @@ const NiRTTI* BSEffectShaderPropertyColorController_GetRTTI(const BSEffectShader
 {
     return &BSEffectShaderPropertyColorController_ms_RTTI;
 }
-}   // namespace ns_BSEffectShaderPropertyColorController_GetRTTI
 
 // @f4 0x1428c66d0
 namespace ns_BSEffectShaderPropertyColorController_QTarget {

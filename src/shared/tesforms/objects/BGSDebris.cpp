@@ -142,7 +142,6 @@ Object* BGSDebris_ctor(Object* apThis)
 }   // namespace ns_BGSDebris_ctor
 
 // @f4 0x1402ead90
-namespace ns_BGSDebris_dtor {
 extern "C" void* BGSDebris_vftable_TESForm;
 extern "C" void* BGSDebris_vftable_BGSPreloadable;
 extern "C" void* BaseFormComponent_vftable;
@@ -160,7 +159,6 @@ extern "C" void BGSDebris_dtor(void* self)
     *reinterpret_cast<void**>(p + 0x20) = &BaseFormComponent_vftable;
     TESForm_dtor(p);
 }
-}   // namespace ns_BGSDebris_dtor
 
 // @f4 0x1402eade0
 namespace ns_BGSDebris_InitializeData {
@@ -962,7 +960,6 @@ bool Lambda::BGSDebris_lambda_1ce18dab_operator_call(const void* apColObj) const
 }   // namespace ns_BGSDebris_lambda_1ce18dab_operator_call
 
 // @f4 0x1402ebb80
-namespace ns_BGSDebris_lambda_8bb4d5e9_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -975,7 +972,6 @@ bool BGSDebris_lambda_8bb4d5e9_operator_call(const uint32_t& key, void* const& i
     }
     return false;
 }
-}   // namespace ns_BGSDebris_lambda_8bb4d5e9_operator_call
 
 // @f4 0x1402ebc50
 namespace ns_BGSDebris_lambda_4f659b86_operator_call {
@@ -1148,7 +1144,6 @@ EventDispatcher* EventDispatcher::BGSDebrisData_ctor()
 }   // namespace ns_BGSDebrisData_ctor
 
 // @f4 0x1402ebf10
-namespace ns_BSSimpleList_BGSDebrisData_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -1171,7 +1166,6 @@ void BSSimpleList_BGSDebrisData_dtor(ListNode* list)
     }
     list->field_0 = 0;
 }
-}   // namespace ns_BSSimpleList_BGSDebrisData_dtor
 
 // @f4 0x1402ebfb0
 namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_dtor {
@@ -1523,12 +1517,10 @@ void BSResource_IDArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1402ec450
-namespace ns_BGSPreloadable_ClearDataComponent {
 // Does nothing (an empty override or callback).
 void BGSPreloadable_ClearDataComponent()
 {
 }
-}   // namespace ns_BGSPreloadable_ClearDataComponent
 
 // @f4 0x1402ec460
 namespace ns_BGSPreloadable_CopyComponent {
@@ -1608,7 +1600,6 @@ void* BSSimpleList_BGSDebrisData_GetNext(UnkObject* self) {
 }   // namespace ns_BSSimpleList_BGSDebrisData_GetNext
 
 // @f4 0x1402ec560
-namespace ns_ConcreteObjectFormFactory_BGSDebris_91_36_6_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -1617,7 +1608,6 @@ OBJECT_CATEGORY_TYPE GetBGSDebrisFactoryObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x6);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSDebris_91_36_6_GetObjectCategory
 
 // @f4 0x1402ec570
 namespace ns_ConcreteObjectFormFactory_BGSDebris_91_36_6_GetObjectName {
@@ -1877,14 +1867,12 @@ void BSSimpleList_BGSDebrisData_RemoveHead(ItemList* list, NodeCallback callback
 }   // namespace ns_BSSimpleList_BGSDebrisData_RemoveHead
 
 // @f4 0x1429c1570
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDebris {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDebris;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDebris(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDebris);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDebris
 
 // @f4 0x1429c1580
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDebris {
@@ -1917,7 +1905,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDebris(void) {
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDebris
 
 // @f4 0x1429c15b0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSDebris {
 extern unsigned char EmptyIdentifierSC_BGSDebris[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1925,7 +1912,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSDebris()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSDebris, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSDebris
 
 // @f4 0x1429c15c0
 namespace ns_init_sDebrisFactory {
@@ -1962,13 +1948,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDebris()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDebris
 
 // @f4 0x142b62b80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDebris {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDebris()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDebris
 
 // @f4 0x142b62b90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDebris {

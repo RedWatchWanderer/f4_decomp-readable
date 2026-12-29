@@ -165,7 +165,6 @@ void* DeletehclStaticShadowBufferDefinition(void* object, uint32_t flags) {
 }   // namespace ns_hclStaticShadowBufferDefinition_scalar_deleting_dtor
 
 // @f4 0x142b0f070
-namespace ns_init_hclStaticShadowBufferDefinitionClass {
 extern unsigned char hclStaticShadowBufferDefinitionClass_Members[];
 extern unsigned char hclBufferDefinitionClass[];
 extern unsigned char hclStaticShadowBufferDefinitionClass[];
@@ -176,10 +175,8 @@ void init_hclStaticShadowBufferDefinitionClass()
 {
     hkClass_ctor(hclStaticShadowBufferDefinitionClass, "hclStaticShadowBufferDefinition", hclBufferDefinitionClass, 152, 0, 0, 0, 0, hclStaticShadowBufferDefinitionClass_Members, 5, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclStaticShadowBufferDefinitionClass
 
 // @f4 0x142b0f0e0
-namespace ns_init_hclStaticShadowBufferDefinitionTypeInfo {
 extern const void* hclStaticShadowBufferDefinitionTypeInfo;
 extern const void* hclStaticShadowBufferDefinitionTypeInfo_m_scopedName;
 extern void (*hclStaticShadowBufferDefinitionTypeInfo_m_finishLoadedObjectFunction)();
@@ -202,4 +199,3 @@ void init_hclStaticShadowBufferDefinitionTypeInfo()
 	hclStaticShadowBufferDefinitionTypeInfo_m_vtable = pResult;
 	hclStaticShadowBufferDefinitionTypeInfo_m_size = 0x98;
 }
-}   // namespace ns_init_hclStaticShadowBufferDefinitionTypeInfo

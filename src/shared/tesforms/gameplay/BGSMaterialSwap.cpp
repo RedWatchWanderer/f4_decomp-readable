@@ -1963,7 +1963,6 @@ uint32_t CharPtrArrayScrap::AddUninitialized()
 }   // namespace ns_BSTArray_char_BSScrapArrayAllocator_AddUninitialized_BGSMaterialSwap
 
 // @f4 0x1402d8390
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSMaterialSwap {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
@@ -1976,7 +1975,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSMaterialSwap(void*, uint32_t coun
     }
     return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, static_cast<uint64_t>(count) * 32, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSMaterialSwap
 
 // @f4 0x1402d8420
 namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_Clear {
@@ -2297,7 +2295,6 @@ Entry* BSTScatterTableKernel_GetNewEntry_BGSMaterialSwap(Table* t, Entry* entrie
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSMaterialSwap
 
 // @f4 0x1402d87e0
-namespace ns_ConcreteObjectFormFactory_BGSMaterialSwap_145_111_4_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -2306,7 +2303,6 @@ OBJECT_CATEGORY_TYPE GetBGSMaterialSwapFactoryObjectCategory(const IFormFactory*
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSMaterialSwap_145_111_4_GetObjectCategory
 
 // @f4 0x1402d87f0
 namespace ns_ConcreteObjectFormFactory_BGSMaterialSwap_145_111_4_GetObjectName {
@@ -2451,10 +2447,8 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_BGSMaterialSwap_Entry_QKey(v
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BGSMaterialSwap_Entry_QKey
 
 // @f4 0x1402d88f0
-namespace ns_BSTScatterTableEntry_QKey_BGSMaterialSwap {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSMaterialSwap(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSMaterialSwap
 
 // @f4 0x1402d8900
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSMaterialSwap {

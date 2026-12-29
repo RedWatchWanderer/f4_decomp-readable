@@ -4964,7 +4964,6 @@ uint32_t CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorContextGun(Siz
 }   // namespace ns_CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorContextGun
 
 // @f4 0x140895090
-namespace ns_CombatObjectT_Load_CombatObject_CombatProjectileAimController {
 class ResultSource;
 class ResultValue;
 
@@ -4975,7 +4974,6 @@ void CombatObjectT_Load_CombatObject_CombatProjectileAimController(ResultSource*
 {
     *out = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(source);
 }
-}   // namespace ns_CombatObjectT_Load_CombatObject_CombatProjectileAimController
 
 // @f4 0x1408950e0
 namespace ns_CombatBehaviorContext_CombatBehaviorContextGun_ctor {
@@ -6078,7 +6076,6 @@ void* CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorGunBurstFi
 }   // namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorGunBurstFire
 
 // @f4 0x1408963e0
-namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunFire_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBehaviorTreeNode_dtor(void*, int);
@@ -6098,7 +6095,6 @@ void* CombatBehaviorTreeNodeObject_CombatBehaviorGunFire_scalar_deleting_dtor(vo
     }
     return apArg1;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunFire_scalar_deleting_dtor
 
 // @f4 0x140896440
 namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorGunFireCharge {
@@ -6505,7 +6501,6 @@ void* CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorContextGun
 }   // namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorContextGun
 
 // @f4 0x140896aa0
-namespace ns_CombatBehaviorContextGun_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBehaviorContextGun_dtor(void*, int);
@@ -6525,7 +6520,6 @@ void* CombatBehaviorContextGun_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_CombatBehaviorContextGun_scalar_deleting_dtor
 
 // @f4 0x140896b00
 namespace ns_CombatBehaviorGunReload_scalar_deleting_dtor {
@@ -8206,7 +8200,6 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_IndexChildSelector()
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_IndexChildSelector
 
 // @f4 0x140897c80
-namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorLoopFallbackSelector {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorLoopFallbackSelector;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLoopFallbackSelector[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -8223,7 +8216,6 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorLoopFallbackSe
     }
     return CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLoopFallbackSelector;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorLoopFallbackSelector
 
 // @f4 0x140897ce0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_GetClassType {
@@ -8895,7 +8887,6 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFireCharge_GetType()
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFireCharge_GetType
 
 // @f4 0x140898480
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_GetType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGunReload;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunReload[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -8912,7 +8903,6 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_GetType()
     }
     return CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunReload;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_GetType
 
 // @f4 0x1408984e0
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorGunReloadBehindCover {
@@ -10023,7 +10013,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorGun
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorGunSuppressiveFireCharge
 
 // @f4 0x140899560
-namespace ns_CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextGun {
 // src: reasoned name. The state object of the running thread (an incomplete type; views are cast per use).
 struct ThreadState;
 
@@ -10040,7 +10029,6 @@ void CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextGun(
     CombatBehaviorContextGun_Update(argument);
     CombatBehaviorController_pCurrentThread = saved;
 }
-}   // namespace ns_CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextGun
 
 // @f4 0x1408995b0
 namespace ns_CombatBehaviorChildSelector_IndexChildSelector_Validate {
@@ -10298,7 +10286,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedGu
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedGun
 
 // @f4 0x142a718a0
-namespace ns_init_CombatEventT_CombatAnimationEvent_uiEventID {
 extern uint32_t CombatEvent_GenerateEventID_uiEventTypeCounter;
 extern uint32_t CombatEventT_CombatAnimationEvent_uiEventID;
 
@@ -10308,7 +10295,6 @@ void init_CombatEventT_CombatAnimationEvent_uiEventID()
     CombatEventT_CombatAnimationEvent_uiEventID = value;
     CombatEvent_GenerateEventID_uiEventTypeCounter = value + 1;
 }
-}   // namespace ns_init_CombatEventT_CombatAnimationEvent_uiEventID
 
 // @f4 0x142a718c0
 namespace ns_init_DEG_15_CombatBehaviorRangedGun {
@@ -10518,14 +10504,12 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRanged
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedGun
 
 // @f4 0x142bc5450
-namespace ns_atexit_GunTree {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char GunTree;
 void CombatBehaviorTree_dtor(void *object);
 
 void atexit_GunTree() { CombatBehaviorTree_dtor(&GunTree); }
-}   // namespace ns_atexit_GunTree
 
 // @f4 0x142bc5460
 namespace ns_atexit_BSTSingletonImplicit_instance_CombatBehaviorContextGun {

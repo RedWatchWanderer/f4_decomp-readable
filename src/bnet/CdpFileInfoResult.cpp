@@ -6,13 +6,11 @@
 #include <intrin.h>
 
 // @f4 0x14261d5e0
-namespace ns_bnet_CdpFileInfoResult_GetSize {
 // Answers the block's secondary link.
 void* bnet_CdpFileInfoResult_GetSize(void** block)
 {
     return block[1];
 }
-}   // namespace ns_bnet_CdpFileInfoResult_GetSize
 
 // @f4 0x14261d610
 namespace ns_bnet_CdpFileInfoResult_GetStorageUrl {

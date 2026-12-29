@@ -1170,7 +1170,6 @@ void CombatBehaviorSearchInvestigateDoor::Exit() throw()
 }   // namespace ns_CombatBehaviorSearchInvestigateDoor_Exit
 
 // @f4 0x14119d170
-namespace ns_CombatUtilities_CalculateDistance_CombatHandlePtr_Actor_BGSWorldLocation {
 extern "C" {
     float CombatUtilities_CalculateDistanceSquared_TESObjectREFR_BGSWorldLocation(void* param);
 }
@@ -1185,7 +1184,6 @@ extern "C" float CombatUtilities_CalculateDistance_CombatHandlePtr_Actor_BGSWorl
     UnkStruct* self = (UnkStruct*)arArg1;
     return sqrtf(CombatUtilities_CalculateDistanceSquared_TESObjectREFR_BGSWorldLocation(self->unk08));
 }
-}   // namespace ns_CombatUtilities_CalculateDistance_CombatHandlePtr_Actor_BGSWorldLocation
 
 // @f4 0x1411a88a0
 namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyInvestigateLocation_CombatPathingSearchPolicyTunnel {

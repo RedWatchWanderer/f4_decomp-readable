@@ -47,7 +47,6 @@ void Object::cleanupLoadedObjecthkpVehicleFrictionDescription()
 }   // namespace ns_cleanupLoadedObjecthkpVehicleFrictionDescription
 
 // @f4 0x141dfec30
-namespace ns_getVtablehkpVehicleFrictionDescription {
 // src: reasoned name
 
 extern unsigned char hkpVehicleFrictionDescription_vftable[];
@@ -56,7 +55,6 @@ void* getVtablehkpVehicleFrictionDescription()
 {
     return hkpVehicleFrictionDescription_vftable;
 }
-}   // namespace ns_getVtablehkpVehicleFrictionDescription
 
 // @f4 0x141dfec40
 namespace ns_finishLoadedObjecthkpVehicleFrictionStatusAxisStatus {
@@ -67,12 +65,10 @@ void finishLoadedObjecthkpVehicleFrictionStatusAxisStatus()
 }   // namespace ns_finishLoadedObjecthkpVehicleFrictionStatusAxisStatus
 
 // @f4 0x141dfec50
-namespace ns_cleanupLoadedObjecthkpVehicleFrictionStatusAxisStatus {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpVehicleFrictionStatusAxisStatus()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpVehicleFrictionStatusAxisStatus
 
 // @f4 0x141dfec60
 namespace ns_finishLoadedObjecthkpVehicleFrictionStatus {
@@ -83,12 +79,10 @@ void finishLoadedObjecthkpVehicleFrictionStatus()
 }   // namespace ns_finishLoadedObjecthkpVehicleFrictionStatus
 
 // @f4 0x141dfec70
-namespace ns_cleanupLoadedObjecthkpVehicleFrictionStatus {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpVehicleFrictionStatus()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkpVehicleFrictionStatus
 
 // @f4 0x141dfec80
 namespace ns_hkpVehicleFrictionStatus_AxisStatus_ctor_hkFinishLoadedObjectFlag {
@@ -100,12 +94,10 @@ void* hkpVehicleFrictionStatus_AxisStatus_ctor_hkFinishLoadedObjectFlag(void* ob
 }   // namespace ns_hkpVehicleFrictionStatus_AxisStatus_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141dfec90
-namespace ns_hkpVehicleFrictionStatus_AxisStatus_ctor_hkpVehicleFrictionReflection {
 void* hkpVehicleFrictionStatus_AxisStatus_ctor_hkpVehicleFrictionReflection(void* value)
 {
     return value;
 }
-}   // namespace ns_hkpVehicleFrictionStatus_AxisStatus_ctor_hkpVehicleFrictionReflection
 
 // @f4 0x141dfeca0
 namespace ns_hkpVehicleFrictionDescription_ctor {
@@ -119,12 +111,10 @@ DispatchObject* hkpVehicleFrictionDescription_ctor(DispatchObject* self)
 }   // namespace ns_hkpVehicleFrictionDescription_ctor
 
 // @f4 0x141dfecb0
-namespace ns_hkpVehicleFrictionStatus_ctor {
 void* hkpVehicleFrictionStatus_ctor(void* value)
 {
     return value;
 }
-}   // namespace ns_hkpVehicleFrictionStatus_ctor
 
 // @f4 0x141dfecc0
 namespace ns_hkpVehicleFrictionDescription_dtor {
@@ -137,12 +127,10 @@ void hkpVehicleFrictionDescription_dtor(void** apObject)
 }   // namespace ns_hkpVehicleFrictionDescription_dtor
 
 // @f4 0x141dfecd0
-namespace ns_hkpVehicleFrictionStatus_AxisStatus_operator_new {
 void* hkpVehicleFrictionStatus_AxisStatus_operator_new(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpVehicleFrictionStatus_AxisStatus_operator_new
 
 // @f4 0x141dfece0
 namespace ns_hkpVehicleFrictionDescription_operator_new {
@@ -154,12 +142,10 @@ void* hkpVehicleFrictionDescription_operator_new(void* object, void* value)
 }   // namespace ns_hkpVehicleFrictionDescription_operator_new
 
 // @f4 0x141dfecf0
-namespace ns_hkpVehicleFrictionStatus_operator_new {
 void* hkpVehicleFrictionStatus_operator_new(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_hkpVehicleFrictionStatus_operator_new
 
 // @f4 0x141dfed00
 namespace ns_hkpVehicleFrictionDescription_operator_delete {
@@ -232,7 +218,6 @@ void init_hkpVehicleFrictionDescriptionAxisDescriptionClass()
 }   // namespace ns_init_hkpVehicleFrictionDescriptionAxisDescriptionClass
 
 // @f4 0x142b0d270
-namespace ns_init_hkpVehicleFrictionDescriptionClass {
 class hkClass;
 class hkClassMember;
 
@@ -251,7 +236,6 @@ void InitHkpVehicleFrictionDescriptionClass()
     hkClass_ctor(&hkpVehicleFrictionDescriptionClass, "hkpVehicleFrictionDescription", &hkReferencedObjectClass_2, 0xe0, nullptr, 0, nullptr, 0,
                   hkpVehicleFrictionDescriptionClass_Members, 3, nullptr, nullptr, 0, 1);
 }
-}   // namespace ns_init_hkpVehicleFrictionDescriptionClass
 
 // @f4 0x142b0d2e0
 namespace ns_init_hkpVehicleFrictionDescriptionTypeInfo {
@@ -280,7 +264,6 @@ void init_hkpVehicleFrictionDescriptionTypeInfo()
 }   // namespace ns_init_hkpVehicleFrictionDescriptionTypeInfo
 
 // @f4 0x142b0d340
-namespace ns_init_hkpVehicleFrictionStatusAxisStatusClass {
 extern unsigned char hkpVehicleFrictionStatus_AxisStatusClass_Members[];
 extern unsigned char hkpVehicleFrictionStatusAxisStatusClass[];
 
@@ -290,7 +273,6 @@ void init_hkpVehicleFrictionStatusAxisStatusClass()
 {
     hkClass_ctor(hkpVehicleFrictionStatusAxisStatusClass, "hkpVehicleFrictionStatusAxisStatus", 0, 36, 0, 0, 0, 0, hkpVehicleFrictionStatus_AxisStatusClass_Members, 9, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpVehicleFrictionStatusAxisStatusClass
 
 // @f4 0x142b0d3a0
 namespace ns_init_hkpVehicleFrictionStatusClass {

@@ -121,7 +121,6 @@ BSEventEveryNEventsModifier::BSEventEveryNEventsModifier(hkFinishLoadedObjectFla
 }   // namespace ns_BSEventEveryNEventsModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f66a20
-namespace ns_BSEventEveryNEventsModifier_activate {
 class BSEventEveryNEventsModifier;
 
 void BSEventEveryNEventsModifier_ChooseNewRandomNumber(BSEventEveryNEventsModifier* object);
@@ -139,7 +138,6 @@ void BSEventEveryNEventsModifier_activate(BSEventEveryNEventsModifier* object)
         BSEventEveryNEventsModifier_ChooseNewRandomNumber(object);
     }
 }
-}   // namespace ns_BSEventEveryNEventsModifier_activate
 
 // @f4 0x141f66a50
 namespace ns_BSEventEveryNEventsModifier_handleEvent {

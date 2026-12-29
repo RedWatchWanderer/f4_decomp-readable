@@ -613,7 +613,6 @@ __int64 Scaleform::FILEFile::LTell()
 }   // namespace ns_Scaleform_FILEFile_LTell
 
 // @f4 0x14241c790
-namespace ns_Scaleform_FILEFile_Read {
 void fflush_2(uint64_t);
 uint64_t fread_2(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t errno_2();
@@ -650,7 +649,6 @@ uint64_t Scaleform_FILEFile_Read(int64_t self,uint64_t pbuffer,int numBytes)
   }
   return fread;
 }
-}   // namespace ns_Scaleform_FILEFile_Read
 
 // @f4 0x14241c830
 namespace ns_Scaleform_SFerror {
@@ -812,7 +810,6 @@ long FileStream::Scaleform_FILEFile_Tell()
 }   // namespace ns_Scaleform_FILEFile_Tell
 
 // @f4 0x14241ca00
-namespace ns_Scaleform_FILEFile_Write {
 void fflush_2(uint64_t);
 uint64_t fwrite_2(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t errno_2();
@@ -849,4 +846,3 @@ uint64_t Scaleform_FILEFile_Write(int64_t self,uint64_t pbuffer,int numBytes)
   }
   return fwrite;
 }
-}   // namespace ns_Scaleform_FILEFile_Write

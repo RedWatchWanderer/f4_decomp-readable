@@ -159,13 +159,11 @@ unsigned char MovementPathManagerAgentLoadedAreaMonitor_GetAgentSaveType()
 }   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_GetAgentSaveType
 
 // @f4 0x14253f2f0
-namespace ns_MovementPathManagerAgentLoadedAreaMonitor_QClassAgentSaveType {
 // Returns a small constant stage index.
 unsigned char MovementPathManagerAgentLoadedAreaMonitor_QClassAgentSaveType()
 {
     return 0x11;
 }
-}   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_QClassAgentSaveType
 
 // @f4 0x14253f300
 namespace ns_MovementPathManagerAgentLoadedAreaMonitor_SetNewPath {
@@ -716,7 +714,6 @@ void BSTDerivedCreator_Destroy_MovementPathManagerAgentLoadedAreaMonitor(void*, 
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142b3cf40
-namespace ns_init_DEG_15_MovementPathManagerAgentLoadedAreaMonito {
 extern float DEG_1_MovementPathManagerAgentLoadedAreaMonito;
 extern float real_41700000;
 extern float DEG_15_MovementPathManagerAgentLoadedAreaMonito;
@@ -725,7 +722,6 @@ void init_DEG_15_MovementPathManagerAgentLoadedAreaMonito()
 {
 	DEG_15_MovementPathManagerAgentLoadedAreaMonito = real_41700000 * DEG_1_MovementPathManagerAgentLoadedAreaMonito;
 }
-}   // namespace ns_init_DEG_15_MovementPathManagerAgentLoadedAreaMonito
 
 // @f4 0x142b3cf60
 namespace ns_init_DEG_1_MovementPathManagerAgentLoadedAreaMonito {
@@ -761,7 +757,6 @@ void init_Movement_Constants_fSmallAngleS_MovementPathManagerAgentLoadedAreaMoni
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementPathManagerAgentLoadedAreaMonito
 
 // @f4 0x142b3d0e0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementPathManagerAgentLoadedAreaMonito {
 extern float DEG_1_MovementPathManagerAgentLoadedAreaMonito;
 extern float fSmallAngleSpeedS_MovementPathManagerAgentLoadedAreaMonito;
 
@@ -769,7 +764,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementPathManagerAgentLoadedAre
 {
     fSmallAngleSpeedS_MovementPathManagerAgentLoadedAreaMonito = DEG_1_MovementPathManagerAgentLoadedAreaMonito;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementPathManagerAgentLoadedAreaMonito
 
 // @f4 0x142c03420
 namespace ns_atexit_autoRegisterMovementPathManagerAgentLoadedAreaMonitor {

@@ -69,7 +69,6 @@ void LoadBinary(BSGrabIKNoteStreamView* object, PairStream& stream)
 }   // namespace ns_BSGrabIKNote_LoadBinary
 
 // @f4 0x141c48480
-namespace ns_BSGrabIKNote_LinkObject {
 void BSAnimNote_LinkObject();
 
 void BSGrabIKNote_LinkObject(void)
@@ -77,10 +76,8 @@ void BSGrabIKNote_LinkObject(void)
     BSAnimNote_LinkObject();
     return;
 }
-}   // namespace ns_BSGrabIKNote_LinkObject
 
 // @f4 0x141c48490
-namespace ns_BSGrabIKNote_RegisterStreamables {
 unsigned char BSAnimNote_RegisterStreamables();
 
 bool BSGrabIKNote_RegisterStreamables()
@@ -88,7 +85,6 @@ bool BSGrabIKNote_RegisterStreamables()
     unsigned char result = BSAnimNote_RegisterStreamables();
     return result != 0;
 }
-}   // namespace ns_BSGrabIKNote_RegisterStreamables
 
 // @f4 0x141c484b0
 namespace ns_BSGrabIKNote_SaveBinary {
@@ -354,7 +350,6 @@ BSGrabIKNote::BSGrabIKNote()
 }   // namespace ns_BSGrabIKNote_ctor
 
 // @f4 0x141c489b0
-namespace ns_CreateNS_BSGrabIKNote_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSGrabIKNote_CreateObject();
 
@@ -363,7 +358,6 @@ void CreateNS_BSGrabIKNote_Create(void)
     BSGrabIKNote_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSGrabIKNote_Create
 
 // @f4 0x141c489c0
 namespace ns_NiBinaryStreamLoad_BSGrabIKNote_GRABIK_ARM {
@@ -633,7 +627,6 @@ Object* BSAnimNote_ctor(Object* apThis, unsigned int auiArg1, float afArg2)
 }   // namespace ns_BSAnimNote_ctor
 
 // @f4 0x141c48b80
-namespace ns_BSGrabIKNote_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -653,7 +646,6 @@ void* BSGrabIKNote_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSGrabIKNote_scalar_deleting_dtor
 
 // @f4 0x141c48be0
 namespace ns_BSAnimNote_GetRTTI {
@@ -690,7 +682,6 @@ const NiRTTI* BSGrabIKNote::GetRTTI() const
 }   // namespace ns_BSGrabIKNote_GetRTTI
 
 // @f4 0x142af1d90
-namespace ns_init_BSGrabIKNote_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSGrabIKNote_ms_RTTI;
@@ -702,4 +693,3 @@ void init_BSGrabIKNote_ms_RTTI()
 {
     NiRTTI_ctor(&BSGrabIKNote_ms_RTTI, "BSGrabIKNote", &BSAnimNote_ms_RTTI);
 }
-}   // namespace ns_init_BSGrabIKNote_ms_RTTI

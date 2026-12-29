@@ -734,14 +734,12 @@ void hknpCompoundShape::checkConsistency() const
 }   // namespace ns_hknpCompoundShape_checkConsistency
 
 // @f4 0x14165ae80
-namespace ns_hknpCompoundShape_getClassType {
 extern unsigned char hknpCompoundShapeClass[];
 
 void* hknpCompoundShape_getClassType()
 {
     return hknpCompoundShapeClass;
 }
-}   // namespace ns_hknpCompoundShape_getClassType
 
 // @f4 0x14165b090
 namespace ns_hknpCompoundShape_ctor_hkFinishLoadedObjectFlag {
@@ -894,7 +892,6 @@ hkMassElement* hkAllocateStack<hkMassElement>(int n, const char* what)
 }   // namespace ns_hkAllocateStack_hkMassElement
 
 // @f4 0x14165b300
-namespace ns_hkDeallocateStack_hkMassElement {
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int numBytes);
 
 
@@ -909,7 +906,6 @@ void hkDeallocateStack_hkMassElement(hkbGeneratorOutput* ptr, int n) {
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     stack->fastBlockFree((char*)ptr, bytes);
 }
-}   // namespace ns_hkDeallocateStack_hkMassElement
 
 // @f4 0x14165b530
 #pragma push_macro("HK_FORCE_INLINE")
@@ -1138,7 +1134,6 @@ void hknpShapeSignals_dtor(Object* apArg1)
 }   // namespace ns_hknpShapeSignals_dtor
 
 // @f4 0x14165b870
-namespace ns_hknpCompoundShape_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1152,7 +1147,6 @@ void hknpCompoundShape_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpCompoundShape_operator_delete
 
 // @f4 0x14165b8e0
 namespace ns_hknpCompoundShape_scalar_deleting_dtor {

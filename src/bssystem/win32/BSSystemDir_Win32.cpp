@@ -42,7 +42,6 @@ extern "C" uint32_t BSSystemDir_NextEntry(Cls* self, uint8_t* out)
 }   // namespace ns_BSSystemDir_NextEntry
 
 // @f4 0x141b56bd0
-namespace ns_BSSystemDir_MakeDir {
 extern "C" __declspec(dllimport) int __stdcall CreateDirectoryA(const char* path, void* security);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError();
 
@@ -56,7 +55,6 @@ int BSSystemDir_MakeDir(const char* path)
     }
     return 0;
 }
-}   // namespace ns_BSSystemDir_MakeDir
 
 // @f4 0x141b56c00
 namespace ns_BSSystemDir_DoOpen {

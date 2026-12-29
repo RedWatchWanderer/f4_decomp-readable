@@ -5376,8 +5376,6 @@ SettingT<INISettingCollection> bCombatDisableAmmoUsage("bCombatDisableAmmoUsage:
 }   // namespace ns_atexit_bCombatDisableAmmoUsage
 
 // @f4 0x142bdeaa0
-namespace ns_atexit_bPlayerAlwaysStaggered {
 // src: PC_PDB_2019 0x142aa6e30: bPlayerAlwaysStaggered. One definition, two functions: its dynamic initializer 0x142aa6e30 and its atexit
 // destructor 0x142bdeaa0.
 SettingT<INISettingCollection> bPlayerAlwaysStaggered("bPlayerAlwaysStaggered:Combat", true);
-}   // namespace ns_atexit_bPlayerAlwaysStaggered

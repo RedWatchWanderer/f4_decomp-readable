@@ -2140,7 +2140,6 @@ const void** AutoRegisterCreator_BGSPackageDataBool(const void** creator, const 
 }   // namespace ns_AutoRegisterCreator_ctor_BGSPackageDataBool
 
 // @f4 0x1406aabf0
-namespace ns_AutoRegisterCreator_ctor_BGSPackageDataFloat {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataFloat, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 extern const void* const AutoRegisterFactory_vftable_BGSPackageDataFloat;
 // vtable of AutoRegisterCreator<BGSPackageDataFloat, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
@@ -2162,7 +2161,6 @@ const void** AutoRegisterCreator_BGSPackageDataFloat(const void** creator, const
     *creator = &AutoRegisterCreator_vftable_BGSPackageDataFloat;
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_BGSPackageDataFloat
 
 // @f4 0x1406aac40
 namespace ns_AutoRegisterCreator_ctor_BGSPackageDataInt {
@@ -5178,12 +5176,10 @@ void BGSNamedPackageData_IPackageData_Copy()
 }   // namespace ns_BGSNamedPackageData_IPackageData_Copy
 
 // @f4 0x1406ad2b0
-namespace ns_BGSNamedPackageData_IPackageDataAIWorldLocationHandle_Copy {
 // Does nothing (an empty override or callback).
 void BGSNamedPackageData_IPackageDataAIWorldLocationHandle_Copy()
 {
 }
-}   // namespace ns_BGSNamedPackageData_IPackageDataAIWorldLocationHandle_Copy
 
 // @f4 0x1406ad2c0
 namespace ns_BGSPackageDataBasicTemplate_Copy_IAITarget {
@@ -6448,7 +6444,6 @@ const BSFixedString& BGSPackageDataBasicTemplate<IAITarget, ReferenceHandle, kPa
 }   // namespace ns_BGSPackageDataBasicTemplate_QType_IAITarget
 
 // @f4 0x1406adfe0
-namespace ns_BGSPackageDataBasicTemplate_QType_int {
 class BSFixedString;
 extern const BSFixedString kPackageDataIntTypeName;
 
@@ -6469,7 +6464,6 @@ const BSFixedString& BGSPackageDataBasicTemplate<IPackageData, int, kPackageData
 {
     return kPackageDataIntTypeName;
 }
-}   // namespace ns_BGSPackageDataBasicTemplate_QType_int
 
 // @f4 0x1406adff0
 namespace ns_BGSPackageDataBasicTemplate_QType_float {
@@ -6887,14 +6881,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPackageDat
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPackageData
 
 // @f4 0x142a56110
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPackageData {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPackageData;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPackageData(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPackageData);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPackageData
 
 // @f4 0x142a56120
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPackageData {
@@ -7487,13 +7479,11 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPackageData
 
 // @f4 0x142bb8490
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPackageData {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPackageData()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPackageData
 
 // @f4 0x142bb84a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPackageData {
@@ -7665,14 +7655,12 @@ void atexit_kPackageDataBoolTypeName() { BSFixedString_dtor(&kPackageDataBoolTyp
 }   // namespace ns_atexit_kPackageDataBoolTypeName
 
 // @f4 0x142bb8590
-namespace ns_atexit_kPackageDataFloatTypeName {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char kPackageDataFloatTypeName;
 void BSFixedString_dtor(void *object);
 
 void atexit_kPackageDataFloatTypeName() { BSFixedString_dtor(&kPackageDataFloatTypeName); }
-}   // namespace ns_atexit_kPackageDataFloatTypeName
 
 // @f4 0x142bb85a0
 namespace ns_atexit_kPackageDataIntTypeName {

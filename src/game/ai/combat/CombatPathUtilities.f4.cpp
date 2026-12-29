@@ -10391,8 +10391,6 @@ SettingT<INISettingCollection> bCombatPathSprinting("bCombatPathSprinting:Combat
 }   // namespace ns_init_bCombatPathSprinting
 
 // @f4 0x142bedbc0
-namespace ns_atexit_bCombatPathSprinting {
 // src: PC_PDB_2019 0x142ac0da0: bCombatPathSprinting. One definition, two functions: its dynamic initializer 0x142ac0da0 and its atexit
 // destructor 0x142bedbc0.
 SettingT<INISettingCollection> bCombatPathSprinting("bCombatPathSprinting:Combat", true);
-}   // namespace ns_atexit_bCombatPathSprinting

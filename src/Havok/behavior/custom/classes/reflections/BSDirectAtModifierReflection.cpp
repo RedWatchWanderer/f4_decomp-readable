@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x141df1100
-namespace ns_finishLoadedObjectBSDirectAtModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSDirectAtModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +12,6 @@ void finishLoadedObjectBSDirectAtModifier(void* apThis)
 	if (apThis)
 		BSDirectAtModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSDirectAtModifier
 
 // @f4 0x141df1120
 namespace ns_cleanupLoadedObjectBSDirectAtModifier {
@@ -52,7 +50,6 @@ void* getVtableBSDirectAtModifier()
 }   // namespace ns_getVtableBSDirectAtModifier
 
 // @f4 0x142b06cc0
-namespace ns_init_BSDirectAtModifier_Members {
 extern uint64_t BSDirectAtModifierTARGETEnum;
 extern uint64_t BSDirectAtModifier_Members_1_m_enum;
 extern uint64_t BSDirectAtModifierCONTEXTEnum;
@@ -63,10 +60,8 @@ void init_BSDirectAtModifier_Members() {
     BSDirectAtModifier_Members_1_m_enum = BSDirectAtModifierTARGETEnum;
     BSDirectAtModifier_Members_2_m_enum = BSDirectAtModifierCONTEXTEnum;
 }
-}   // namespace ns_init_BSDirectAtModifier_Members
 
 // @f4 0x142b06ce0
-namespace ns_init_BSDirectAtModifierClass {
 extern unsigned char BSDirectAtModifierEnums[];
 extern unsigned char BSDirectAtModifier_Default[];
 extern unsigned char BSDirectAtModifier_Members[];
@@ -79,10 +74,8 @@ void init_BSDirectAtModifierClass()
 {
     hkClass_ctor(BSDirectAtModifierClass, "BSDirectAtModifier", hkbModifierClass, 432, 0, 0, BSDirectAtModifierEnums, 2, BSDirectAtModifier_Members, 45, BSDirectAtModifier_Default, 0, 0, 3);
 }
-}   // namespace ns_init_BSDirectAtModifierClass
 
 // @f4 0x142b06d60
-namespace ns_init_BSDirectAtModifierTypeInfo {
 extern const char* BSDirectAtModifierTypeInfo;
 extern const char* BSDirectAtModifierTypeInfo_m_scopedName;
 extern void* BSDirectAtModifierTypeInfo_m_finishLoadedObjectFunction;
@@ -103,4 +96,3 @@ void init_BSDirectAtModifierTypeInfo()
 	BSDirectAtModifierTypeInfo_m_vtable = pType;
 	BSDirectAtModifierTypeInfo_m_size = 0x1b0;
 }
-}   // namespace ns_init_BSDirectAtModifierTypeInfo

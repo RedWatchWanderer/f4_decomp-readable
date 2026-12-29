@@ -134,7 +134,6 @@ void hkDefaultMemoryTracker::onNewRaw(const char* name, unsigned __int64 size, v
 }   // namespace ns_hkDefaultMemoryTracker_onNewRaw
 
 // @f4 0x141ac3740
-namespace ns_hkDefaultMemoryTracker_onDeleteRaw {
 void hkDefaultMemoryTracker_removeClassAlloc();
 
 void hkDefaultMemoryTracker_onDeleteRaw(void)
@@ -142,7 +141,6 @@ void hkDefaultMemoryTracker_onDeleteRaw(void)
     hkDefaultMemoryTracker_removeClassAlloc();
     return;
 }
-}   // namespace ns_hkDefaultMemoryTracker_onDeleteRaw
 
 // @f4 0x141ac37c0
 namespace ns_hkDefaultMemoryTracker_clearTypeDefinitions {
@@ -515,7 +513,6 @@ void* hkMap_ctor_hkDefaultMemoryTrackerAllocator(Object* apArg1, int apArg2)
 }   // namespace ns_hkMap_ctor_hkDefaultMemoryTrackerAllocator
 
 // @f4 0x141ac3e50
-namespace ns_hkStringMap_ctor_hkMemoryTracker {
 // src: PC_PDB_2019 0x141ac3e50
 
 
@@ -525,7 +522,6 @@ void* hkStringMap_ctor_hkMemoryTracker(void* self) {
     hkCachedHashMap_ctor(self, hkStringMapOperations());
     return self;
 }
-}   // namespace ns_hkStringMap_ctor_hkMemoryTracker
 
 // @f4 0x141ac3e70
 namespace ns_hkCachedHashMap_dtor {
@@ -593,7 +589,6 @@ void hkPointerMap_dtor_hkDefaultMemoryTracker(void* apArg1)
 }   // namespace ns_hkPointerMap_dtor_hkDefaultMemoryTracker
 
 // @f4 0x141ac3f40
-namespace ns_hkDefaultMemoryTracker_dtor {
 extern uint8_t hkMemoryTracker_vftable[];
 extern uint64_t hkDefaultMemoryTrackerAllocator_s_allocator;
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void *);
@@ -616,7 +611,6 @@ void hkDefaultMemoryTracker_dtor(uint64_t *self)
   *self = reinterpret_cast<uint64_t>(hkMemoryTracker_vftable);
   return;
 }
-}   // namespace ns_hkDefaultMemoryTracker_dtor
 
 // @f4 0x141ac3fe0
 namespace ns_hkCachedHashMap_operator_new_hkDefaultMemoryTrackerAllocator {
@@ -1004,7 +998,6 @@ Dummy* hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator>::
 }   // namespace ns_hkCachedHashMap_getIterator_hkDefaultMemoryTrackerAllocator
 
 // @f4 0x141ac4480
-namespace ns_hkStringMap_getIterator_hkMemoryTracker {
 void hkCachedHashMap_getIterator_hkDefaultMemoryTrackerAllocator();
 
 void hkStringMap_getIterator_hkMemoryTracker(void)
@@ -1012,7 +1005,6 @@ void hkStringMap_getIterator_hkMemoryTracker(void)
     hkCachedHashMap_getIterator_hkDefaultMemoryTrackerAllocator();
     return;
 }
-}   // namespace ns_hkStringMap_getIterator_hkMemoryTracker
 
 // @f4 0x141ac4490
 namespace ns_hkCachedHashMap_getKey {
@@ -1422,7 +1414,6 @@ Object2* hkCachedHashMap_isValid(Object* apArg1, Object2* apArg2, int apArg3)
 }   // namespace ns_hkCachedHashMap_isValid
 
 // @f4 0x141ac4880
-namespace ns_hkStringMap_isValid_hkMemoryTracker {
 void hkCachedHashMap_isValid(void*, void*);
 
 void* hkStringMap_isValid_hkMemoryTracker(void* apArg1, void* apArg2)
@@ -1430,7 +1421,6 @@ void* hkStringMap_isValid_hkMemoryTracker(void* apArg1, void* apArg2)
     hkCachedHashMap_isValid(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_hkStringMap_isValid_hkMemoryTracker
 
 // @f4 0x141ac48a0
 namespace ns_hkCachedHashMap_merge {

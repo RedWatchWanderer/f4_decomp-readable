@@ -564,11 +564,9 @@ SettingT<INISettingCollection> bImageSpace("bImageSpaceEffects:Display", true);
 }   // namespace ns_init_bImageSpace
 
 // @f4 0x142b4b220
-namespace ns_init_sAntiAliasing {
 // src: PC_PDB_2019 0x142b4b220: sAntiAliasing. One definition, two functions: its dynamic initializer 0x142b4b220 and its atexit
 // destructor 0x142c08da0.
 SettingT<INIPrefSettingCollection> sAntiAliasing("sAntiAliasing:Display", "TAA");
-}   // namespace ns_init_sAntiAliasing
 
 // @f4 0x142c08be0
 namespace ns_atexit_bDo30VFog {
@@ -592,11 +590,9 @@ SettingT<INISettingCollection> bImageSpace("bImageSpaceEffects:Display", true);
 }   // namespace ns_atexit_bImageSpace
 
 // @f4 0x142c08ca0
-namespace ns_atexit_fMipBias {
 // src: PC_PDB_2019 0x142b4b070: fMipBias. One definition, two functions: its dynamic initializer 0x142b4b070 and its atexit
 // destructor 0x142c08ca0.
 SettingT<INISettingCollection> fMipBias("fMipBias:Display", 0.0f);
-}   // namespace ns_atexit_fMipBias
 
 // @f4 0x142c08ce0
 namespace ns_atexit_fTessFactorMaxDistanceScale {

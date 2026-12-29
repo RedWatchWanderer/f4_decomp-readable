@@ -10,8 +10,6 @@ SettingT<INISettingCollection> fMinSoundVel("fMinSoundVel:Audio", 30.0f);
 }   // namespace ns_init_fMinSoundVel
 
 // @f4 0x142b70150
-namespace ns_atexit_fMinSoundVel {
 // src: PC_PDB_2019 0x1429d90f0: fMinSoundVel. One definition, two functions: its dynamic initializer 0x1429d90f0 and its atexit
 // destructor 0x142b70150.
 SettingT<INISettingCollection> fMinSoundVel("fMinSoundVel:Audio", 30.0f);
-}   // namespace ns_atexit_fMinSoundVel

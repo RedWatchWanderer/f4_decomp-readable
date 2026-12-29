@@ -15,7 +15,6 @@
 #include <algorithm>
 
 // @f4 0x14291ba80
-namespace ns_BSParticleShaderTechniques_GetString {
 extern const char str_Add_your_constant_to_BSLightingShaderTec[];
 
 const char* BSParticleShaderTechniques_GetString(uint32_t index)
@@ -31,10 +30,8 @@ const char* BSParticleShaderTechniques_GetString(uint32_t index)
     default: return str_Add_your_constant_to_BSLightingShaderTec;
     }
 }
-}   // namespace ns_BSParticleShaderTechniques_GetString
 
 // @f4 0x14291bb00
-namespace ns_BSParticleShaderVertexConstants_GetString {
 extern const char str_Velocity[];  // "Velocity"
 extern const char str_WorldViewProj[];  // "WorldViewProj"
 extern const char str_Add_your_constant_to_BSLightingShaderVer[];  // "Add-your-constant-to-BSLightingShaderVertexConstants::GetString()"
@@ -70,10 +67,8 @@ const char* BSLightingShaderVertexConstants_GetString(uint32_t index)
     default: return str_Add_your_constant_to_BSLightingShaderVer;
     }
 }
-}   // namespace ns_BSParticleShaderVertexConstants_GetString
 
 // @f4 0x14291bbd0
-namespace ns_BSParticleShaderVertexConstants_GetSize {
 // src: reasoned name unknown; kept as the placeholder.
 // Maps a 13-value kind to a category: kind 0 -> 4, kinds 1-12 -> 1, anything else -> 0.
 
@@ -111,10 +106,8 @@ uint32_t BSParticleShaderVertexConstants_GetSize(uint32_t kind)
         return 0;
     }
 }
-}   // namespace ns_BSParticleShaderVertexConstants_GetSize
 
 // @f4 0x14291bc40
-namespace ns_BSParticleShaderPixelConstants_GetString {
 // BSParticleShaderPixelConstants_GetString: returns the name of a shader constant by its index; an index without a name gets the text asking
 // for the constant to be added.
 
@@ -128,19 +121,15 @@ const char* BSParticleShaderPixelConstants_GetString(uint32_t index)
         return "Add-your-constant-to-BSLightingShaderPixelConstants::GetString()";
     }
 }
-}   // namespace ns_BSParticleShaderPixelConstants_GetString
 
 // @f4 0x14291bc60
-namespace ns_BSParticleShaderPixelConstants_GetSize {
 // Returns 1 when the given value is zero, 0 otherwise.
 int BSParticleShaderPixelConstants_GetSize(int value)
 {
     return value == 0;
 }
-}   // namespace ns_BSParticleShaderPixelConstants_GetSize
 
 // @f4 0x14291bc70
-namespace ns_BSParticleShaderSamplers_GetString {
 extern const char str_Add_your_constant_to_BSLightingShaderSam[];
 
 // The name of texture slot index (0 "SourceTexture", 1 "GrayscaleTexture").
@@ -154,7 +143,6 @@ const char* BSParticleShaderSamplers_GetString(uint32_t index)
     }
     return str_Add_your_constant_to_BSLightingShaderSam;
 }
-}   // namespace ns_BSParticleShaderSamplers_GetString
 
 // @f4 0x14291bca0
 namespace ns_BSParticleShaderMacros_Get {
@@ -207,7 +195,6 @@ ShaderMacro* BSParticleShaderMacros_Get(unsigned int a_variant, ShaderMacro* a_d
 }   // namespace ns_BSParticleShaderMacros_Get
 
 // @f4 0x14291bdb0
-namespace ns_BSParticleShaderMacros_GetVertexShaderID {
 uint32_t BSParticleShaderMacros_GetVertexShaderID(uint32_t value)
 {
     uint32_t result = value;
@@ -217,23 +204,18 @@ uint32_t BSParticleShaderMacros_GetVertexShaderID(uint32_t value)
     }
     return result;
 }
-}   // namespace ns_BSParticleShaderMacros_GetVertexShaderID
 
 // @f4 0x14291bdd0
-namespace ns_BSParticleShaderMacros_GetPixelShaderID {
 // Returns argument 1 unchanged.
 int BSParticleShaderMacros_GetPixelShaderID(int value) { return value; }
-}   // namespace ns_BSParticleShaderMacros_GetPixelShaderID
 
 // @f4 0x14291bde0
-namespace ns_BSParticleShaderMacros_GetShaderVersion {
 // mov eax, 7. // src: reasoned name
 
 int BSParticleShaderMacros_GetShaderVersion(void)
 {
     return 7;
 }
-}   // namespace ns_BSParticleShaderMacros_GetShaderVersion
 
 // @f4 0x14291cb80
 namespace ns_Umbra_Thread_run_helper {
@@ -268,7 +250,6 @@ int Umbra_Thread_run_helper(Job* job)
 }   // namespace ns_Umbra_Thread_run_helper
 
 // @f4 0x14291cfa0
-namespace ns_Umbra_sha1Hash_helper {
 // Builds the final padded block(s) of a 64-byte-block hash: the trailing bytes, a 0x80 marker, zero fill and the
 // message length in bits as a big-endian 64-bit value. Returns the number of 64-byte blocks written.
 size_t Umbra_sha1Hash_helper(const uint8_t* data, size_t length, uint8_t* out)
@@ -297,7 +278,6 @@ size_t Umbra_sha1Hash_helper(const uint8_t* data, size_t length, uint8_t* out)
     *out = static_cast<uint8_t>(bits);
     return blocks;
 }
-}   // namespace ns_Umbra_sha1Hash_helper
 
 // @f4 0x14291da00
 namespace f4m_14291da00 {
@@ -308,13 +288,11 @@ uint32_t RotateDwordLeft(uint32_t value, int count) {
 }   // namespace f4m_14291da00
 
 // @f4 0x14291dab0
-namespace ns_FloatToBits {
 // Returns the bits of a float as an integer.
 uint32_t FloatToBits(float value)
 {
     return *reinterpret_cast<uint32_t*>(&value);
 }
-}   // namespace ns_FloatToBits
 
 // @f4 0x14291dac0
 namespace ns_getClipMask {
@@ -409,7 +387,6 @@ BoxExtremes GetBoxExtremesAlong(const Box& arBox, const Vec3& arDir)
 }   // namespace ns_GetBoxExtremesAlong
 
 // @f4 0x14291f7f0
-namespace ns_GetTileCoverageMask4x4 {
 extern const __m128 Umbra_RasterizerImpl_processTileBlocks_data; // the listing's per-sample offset vector, bound by address
 
 inline unsigned coveredRow(__m128 a, __m128 b, __m128 c, __m128 d) {
@@ -453,10 +430,8 @@ unsigned GetTileCoverageMask4x4(const __m128 &position, const __m128 &slopeX, co
     const unsigned row3 = coveredRow(a3, b3, c3, d3);
     return ((((((row3 << 4) | row2) << 4) | row1) << 4) | row0);
 }
-}   // namespace ns_GetTileCoverageMask4x4
 
 // @f4 0x1429202a0
-namespace ns_ClearBitRangeRaster {
 // Clears the bits in [first, last) of a packed bit array.
 void ClearBitRangeRaster(uint32_t* bits, int first, int last)
 {
@@ -480,4 +455,3 @@ void ClearBitRangeRaster(uint32_t* bits, int first, int last)
     if (remaining != 0)
         *word &= ~(((1u << (last & 0x1f)) - 1) & mask);
 }
-}   // namespace ns_ClearBitRangeRaster

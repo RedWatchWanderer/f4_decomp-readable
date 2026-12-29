@@ -6,12 +6,10 @@
 #include <string.h>
 
 // @f4 0x141b3f3e0
-namespace ns_NiMemManager_SDMShutdown {
 // Does nothing (an empty override or callback).
 void NiMemManager_SDMShutdown()
 {
 }
-}   // namespace ns_NiMemManager_SDMShutdown
 
 // @f4 0x141b3f3f0
 namespace ns_NiMemManager_VerifyAddress {
@@ -58,19 +56,15 @@ bool NiMemManager_VerifyAddress(const void* pvMemory)  // NiMemManager::VerifyAd
 }   // namespace ns_NiMemManager_VerifyAddress
 
 // @f4 0x141b3f410
-namespace ns_NiMemManager_ctor {
 void *NiMemManager_ctor(void *object) {
   *reinterpret_cast<uint64_t *>(object) = 0;
   return object;
 }
-}   // namespace ns_NiMemManager_ctor
 
 // @f4 0x141b3f420
-namespace ns_NiStaticDataManager_GetInitOptions {
 extern void* NiStaticDataManager_ms_pkInitOptions;
 
 void* NiStaticDataManager_GetInitOptions()
 {
     return NiStaticDataManager_ms_pkInitOptions;
 }
-}   // namespace ns_NiStaticDataManager_GetInitOptions

@@ -887,14 +887,12 @@ template class hkArrayBase<BGSGamebryoSequenceTrigger>;
 }   // namespace ns_hkArrayBase_BGSGamebryoSequenceTrigger_clearAndDeallocate
 
 // @f4 0x14171e790
-namespace ns_BGSGamebryoSequenceGenerator_canRecycleOutput {
 class BGSGamebryoSequenceGenerator;
 
 bool BGSGamebryoSequenceGenerator_canRecycleOutput(const BGSGamebryoSequenceGenerator*)
 {
     return true;
 }
-}   // namespace ns_BGSGamebryoSequenceGenerator_canRecycleOutput
 
 // @f4 0x14171e7a0
 namespace ns_hkArrayBase_BGSGamebryoSequenceTrigger_clear {

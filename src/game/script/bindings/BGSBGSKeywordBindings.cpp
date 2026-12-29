@@ -235,7 +235,6 @@ bool BGSBGSKeywordBindings_lambda_f43d32c9_operator_call(void* context, ManagedO
 }   // namespace ns_BGSBGSKeywordBindings_lambda_f43d32c9_operator_call
 
 // @f4 0x1413a8850
-namespace ns_BGSBGSKeywordBindings_lambda_f43d32c9_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -252,7 +251,6 @@ bool BGSBGSKeywordBindings_lambda_f43d32c9_helper_func_cdecl(ManagedObject* cons
     }
     return true;
 }
-}   // namespace ns_BGSBGSKeywordBindings_lambda_f43d32c9_helper_func_cdecl
 
 // @f4 0x1413a88d0
 namespace ns_BGSBGSKeywordBindings_lambda_e1a8e113_operator_call {
@@ -387,7 +385,6 @@ ManagedObject* BSScript_NativeFunction5_scalar_deleting_dtor_BGSKeyword_bool_BGS
 }   // namespace ns_BSScript_NativeFunction5_scalar_deleting_dtor_BGSKeyword_bool_BGSLocation
 
 // @f4 0x1413a8e40
-namespace ns_BSScript_NativeLatentFunction5_scalar_deleting_dtor_BGSKeyword {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -407,7 +404,6 @@ void* BSScript_NativeLatentFunction5_scalar_deleting_dtor_BGSKeyword(void* apArg
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeLatentFunction5_scalar_deleting_dtor_BGSKeyword
 
 // @f4 0x1413a8ea0
 namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_BGSKeyword_BGSLocation_0 {
@@ -999,7 +995,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSKeywordBindings()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSKeywordBindings
 
 // @f4 0x142ad6d40
-namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSKeywordBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSKeywordBindings[];
 void BSFixedString_ctor_char(void*, void*);
@@ -1011,7 +1006,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSBGSKeywordBindings()
     BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSKeywordBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSKeywordBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSKeywordBindings
 
 // @f4 0x142ad6d70
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSKeywordBindings {
@@ -1061,14 +1055,12 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSKeywordBindings(
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSKeywordBindings
 
 // @f4 0x142bf8990
-namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSKeywordBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sBaseObjectNameC_BGSBGSKeywordBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSKeywordBindings() { BSFixedString_dtor(&sBaseObjectNameC_BGSBGSKeywordBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSKeywordBindings
 
 // @f4 0x142bf89a0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSKeywordBindings {
@@ -1101,11 +1093,9 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSKeywordBindings() { BSFixedS
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSKeywordBindings
 
 // @f4 0x142bf89d0
-namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSKeywordBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSKeywordBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSKeywordBindings() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BGSBGSKeywordBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSKeywordBindings

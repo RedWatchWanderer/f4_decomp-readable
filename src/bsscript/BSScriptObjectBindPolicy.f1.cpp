@@ -136,7 +136,6 @@ void std_swap_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char(String& f
 }   // namespace ns_std_swap_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char
 
 // @f4 0x142698dd0
-namespace ns_Sha256_Update_helper {
 extern const unsigned Sha256_Final_helper_data[64];
 
 void Sha256_Update_helper(unsigned *state, const unsigned block[16]) {
@@ -174,7 +173,6 @@ void Sha256_Update_helper(unsigned *state, const unsigned block[16]) {
   for (unsigned i = 0; i < 8; ++i)
     state[i] += working[i];
 }
-}   // namespace ns_Sha256_Update_helper
 
 // @f4 0x142699000
 namespace ns_Sha256_Update {

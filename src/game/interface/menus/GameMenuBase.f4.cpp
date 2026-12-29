@@ -454,8 +454,6 @@ SettingT<INISettingCollection> bShowShaderQuads("bShowShaderQuads:Interface", fa
 }   // namespace ns_init_bShowShaderQuads
 
 // @f4 0x142bcc340
-namespace ns_atexit_bShowShaderQuads {
 // src: PC_PDB_2019 0x142a83e40: bShowShaderQuads. One definition, two functions: its dynamic initializer 0x142a83e40 and its atexit
 // destructor 0x142bcc340.
 SettingT<INISettingCollection> bShowShaderQuads("bShowShaderQuads:Interface", false);
-}   // namespace ns_atexit_bShowShaderQuads

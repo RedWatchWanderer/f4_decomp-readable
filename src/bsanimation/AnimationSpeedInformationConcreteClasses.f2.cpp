@@ -138,7 +138,6 @@ bool IndividualClipAnimationSpeedContour::GetOptimalSpeedsForDirectionImpl(float
 }   // namespace ns_IndividualClipAnimationSpeedContour_GetOptimalSpeedsForDirectionImpl
 
 // @f4 0x1416ef2b0
-namespace ns_IndividualClipAnimationSpeedContour_CreateDirectionalMinAndMaxArraysImpl {
 extern unsigned char real_40490fdb[];
 extern unsigned char real_c0490fdb[];
 extern unsigned char real_40c90fdb[];
@@ -252,7 +251,6 @@ unsigned char IndividualClipAnimationSpeedContour_CreateDirectionalMinAndMaxArra
     LCopy:;
     return (unsigned char)(v1013);
 }
-}   // namespace ns_IndividualClipAnimationSpeedContour_CreateDirectionalMinAndMaxArraysImpl
 
 // @f4 0x1416ef570
 namespace ns_SpeedSampledAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionImpl {
@@ -903,7 +901,6 @@ AnimationSpeedInformationTypes::GraphSpeedInputResponse CollectionAnimationSpeed
 }   // namespace ns_CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionForSpeedContourHelper
 
 // @f4 0x1416f0bf0
-namespace ns_DirectionCloseEnough {
 extern float fDirectionAngleDifferenceToUseBinForSC;
 
 bool DirectionCloseEnough(float* a, float* b)
@@ -916,7 +913,6 @@ bool DirectionCloseEnough(float* a, float* b)
     }
     return fDirectionAngleDifferenceToUseBinForSC > fabsf(d);
 }
-}   // namespace ns_DirectionCloseEnough
 
 // @f4 0x1416f1200
 namespace ns_Find_AnimationSpeedInformationTypes_RequestedSpeed {

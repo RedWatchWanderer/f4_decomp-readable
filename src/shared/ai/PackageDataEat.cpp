@@ -10,7 +10,6 @@
 #include "TESForm.h"
 
 // @f4 0x140722df0
-namespace ns_TESEatPackageData_ctor {
 extern void* TESEatPackageData_vftable[];
 
 void** TESEatPackageData_ctor(void** apThis)
@@ -19,7 +18,6 @@ void** TESEatPackageData_ctor(void** apThis)
 	*apThis = TESEatPackageData_vftable;
 	return apThis;
 }
-}   // namespace ns_TESEatPackageData_ctor
 
 // @f4 0x140722e50
 namespace ns_TESEatPackageData_Copy {

@@ -2498,7 +2498,6 @@ void init_DEG_1_BGSImpactManager()
 }   // namespace ns_init_DEG_1_BGSImpactManager
 
 // @f4 0x142a9e580
-namespace ns_init_DefaultWaterName {
 class BSFixedString;
 
 extern BSFixedString DefaultWaterName;
@@ -2511,7 +2510,6 @@ void init_DefaultWaterName()
     BSFixedString_ctor_char(&DefaultWaterName, "Water");
     atexit_atonexit(atexit_DefaultWaterName);
 }
-}   // namespace ns_init_DefaultWaterName
 
 // @f4 0x142a9e5b0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSImpactManager {

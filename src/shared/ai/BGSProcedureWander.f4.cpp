@@ -493,8 +493,6 @@ SettingT<INISettingCollection> iFramesBetweenClosePointRequests("iFramesBetweenC
 }   // namespace ns_init_iFramesBetweenClosePointRequests
 
 // @f4 0x142bbc6e0
-namespace ns_atexit_iFramesBetweenClosePointRequests {
 // src: PC_PDB_2019 0x142a62330: iFramesBetweenClosePointRequests. One definition, two functions: its dynamic initializer 0x142a62330 and its atexit
 // destructor 0x142bbc6e0.
 SettingT<INISettingCollection> iFramesBetweenClosePointRequests("iFramesBetweenClosePointRequests:AI", 10);
-}   // namespace ns_atexit_iFramesBetweenClosePointRequests

@@ -1489,7 +1489,6 @@ void* BSTListHeapAllocator_BSCompanionConnection_BSCompanionMessage_Allocate()
 }   // namespace ns_BSTListHeapAllocator_BSCompanionConnection_BSCompanionMessage_Allocate
 
 // @f4 0x141b0c1d0
-namespace ns_BSTListHeapAllocator_Json_Value_Allocate {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1505,7 +1504,6 @@ void* BSTListHeapAllocator_Json_Value_Allocate()
 
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 56, 0, false);
 }
-}   // namespace ns_BSTListHeapAllocator_Json_Value_Allocate
 
 // @f4 0x141b0c230
 namespace ns_BSTList_Clear_BSCompanionConnection {
@@ -2082,7 +2080,6 @@ void* std_Func_impl_Target_type_uchar()
 }   // namespace ns_std_Func_impl_Target_type_uchar
 
 // @f4 0x141b0ca20
-namespace ns_std_allocator_allocate_uchar {
 class MemoryManager;
 class GameAllocator;
 
@@ -2110,7 +2107,6 @@ void* Allocate24ByteElements(GameAllocator*, size_t count)
     }
     return memory;
 }
-}   // namespace ns_std_allocator_allocate_uchar
 
 // @f4 0x141b0ca90
 namespace ns_std_allocator_deallocate_uchar {

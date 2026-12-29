@@ -591,14 +591,12 @@ void BSTScatterTableKernel_dtor_BSThread()
 }   // namespace ns_BSTScatterTableKernel_dtor_BSThread
 
 // @f4 0x141dbb990
-namespace ns_BSTSingletonSDM_HavokThreadMemorySink_BSTSingletonSDMOpStaticBuffer_dtor {
 extern void* BSTSingletonSDMBase_pinstanceS_HavokThreadMemorySink;
 
 void BSTSingletonSDM_HavokThreadMemorySink_BSTSingletonSDMOpStaticBuffer_dtor()
 {
     BSTSingletonSDMBase_pinstanceS_HavokThreadMemorySink = 0;
 }
-}   // namespace ns_BSTSingletonSDM_HavokThreadMemorySink_BSTSingletonSDMOpStaticBuffer_dtor
 
 // @f4 0x141dbb9a0
 namespace ns_BSTSingletonSDMBase_dtor_HavokThreadMemorySink {
@@ -856,7 +854,6 @@ RefCountedPtr* BSTSmartPointer_operator_assign_BSHavok_2(RefCountedPtr* a_this, 
 }   // namespace ns_BSTSmartPointer_operator_assign_BSHavok_2
 
 // @f4 0x141dbbce0
-namespace ns_BSTTuple_operator_assign {
 void BSTSmartPointer_operator_assign_BSHavok(void* target, const void* source);
 
 // Assigns the source to the target: the common part with BSTSmartPointer_operator_assign_BSHavok and the 32-bit value at +0x8, unless both are
@@ -869,7 +866,6 @@ char* BSTTuple_operator_assign(char* target, const char* source)
     }
     return target;
 }
-}   // namespace ns_BSTTuple_operator_assign
 
 // @f4 0x141dbbd30
 namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_BSThread {
@@ -1029,7 +1025,6 @@ void BSTHashMapBase_GetAt_BSThread(Object* apThis, Arg1* apArg1, unsigned __int6
 }   // namespace ns_BSTHashMapBase_GetAt_BSThread
 
 // @f4 0x141dbc050
-namespace ns_BSTScatterTableBase_GetAtImpl_BSThread {
 uint64_t BSCRC32_GenerateCRC_uint64(uint64_t, uint64_t, uint32_t);
 uint64_t BSTScatterTableKernel_GetAt_BSThread(uint64_t, uint64_t, uint32_t, uint64_t, uint64_t);
 
@@ -1043,7 +1038,6 @@ uint64_t BSTScatterTableBase_GetAtImpl_BSThread(uint64_t self, uint64_t aKey, ui
     const uint64_t callResult2 = BSTScatterTableKernel_GetAt_BSThread(self, value4, value3, aKey, aValue);
     return callResult2;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSThread
 
 // @f4 0x141dbc0b0
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSThread {
@@ -1159,12 +1153,10 @@ void Anonymous_namespace_HavokThreadMemorySinkSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_HavokThreadMemorySink
 
 // @f4 0x141dbc250
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSThread {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSThread()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSThread
 
 // @f4 0x141dbc650
 namespace ns_BSTScatterTableBase_Rehash_BSThread {
@@ -1539,7 +1531,6 @@ void BSTScatterTableEntry_SetValue_BSThread(char* object, const char* source)
 }   // namespace ns_BSTScatterTableEntry_SetValue_BSThread
 
 // @f4 0x142af85e0
-namespace ns_init_HavokThreadMemorySink_HavokThreadMemoryMap {
 void atexit_HavokThreadMemorySink_HavokThreadMemoryMap();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1548,7 +1539,6 @@ void init_HavokThreadMemorySink_HavokThreadMemoryMap()
 {
     atexit_atonexit(atexit_HavokThreadMemorySink_HavokThreadMemoryMap);
 }
-}   // namespace ns_init_HavokThreadMemorySink_HavokThreadMemoryMap
 
 // @f4 0x142af85f0
 namespace ns_init_HavokThreadMemorySink_MapLock {
@@ -1592,7 +1582,6 @@ void init_bhkConvert_fBS2HkScaleSC_BSHavok()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSHavok
 
 // @f4 0x142af8650
-namespace ns_init_bhkConvert_vBS2HkScaleSC_BSHavok {
 extern float fBS2HkScaleSC_BSHavok;
 extern float vBS2HkScaleSC_BSHavok;
 extern float vBS2HkScaleSC_m128_f32_1_BSHavok;
@@ -1604,7 +1593,6 @@ void init_bhkConvert_vBS2HkScaleSC_BSHavok()
 	vBS2HkScaleSC_m128_f32_1_BSHavok = fBS2HkScaleSC_BSHavok;
 	vBS2HkScaleSC_m128_f32_2_BSHavok = fBS2HkScaleSC_BSHavok;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BSHavok
 
 // @f4 0x142c00430
 namespace ns_atexit_HavokThreadMemorySink_HavokThreadMemoryMap {

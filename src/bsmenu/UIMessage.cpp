@@ -99,7 +99,6 @@ Object* UIMessage_ctor(Object* apThis)
 }   // namespace ns_UIMessage_ctor
 
 // @f4 0x1420502e0
-namespace ns_UIMessage_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -124,24 +123,19 @@ void* UIMessage_scalar_deleting_dtor(void** self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_UIMessage_scalar_deleting_dtor
 
 // @f4 0x142050350
-namespace ns_UIMessage_QData {
 class UIMessage;
 
 int UIMessage_QData(const UIMessage*)
 {
     return 0;
 }
-}   // namespace ns_UIMessage_QData
 
 // @f4 0x142050360
-namespace ns_UIMessage_QData_2 {
 class UIMessage;
 
 int UIMessage_QData_2(const UIMessage*)
 {
     return 0;
 }
-}   // namespace ns_UIMessage_QData_2

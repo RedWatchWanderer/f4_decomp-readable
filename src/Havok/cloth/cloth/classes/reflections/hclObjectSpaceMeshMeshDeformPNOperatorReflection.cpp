@@ -873,7 +873,6 @@ void hkArray_clearAndDeallocate_hclObjectSpaceDeformer_TwoBlendEntryBlock(hkArra
 }   // namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_TwoBlendEntryBlock
 
 // @f4 0x142b0ce00
-namespace ns_init_hclObjectSpaceMeshMeshDeformPNOperatorClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -891,10 +890,8 @@ void init_hclObjectSpaceMeshMeshDeformPNOperatorClass()
     hkClass_ctor(hclObjectSpaceMeshMeshDeformPNOperatorClass, "hclObjectSpaceMeshMeshDeformPNOperator", hclObjectSpaceMeshMeshDeformOperatorClass, 0xc8,
                   0, 0, 0, 0, hclObjectSpaceMeshMeshDeformPNOperatorClass_Members, 2, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hclObjectSpaceMeshMeshDeformPNOperatorClass
 
 // @f4 0x142b0ce70
-namespace ns_init_hclObjectSpaceMeshMeshDeformPNOperatorTypeInfo {
 uint64_t getVtablehclObjectSpaceMeshMeshDeformPNOperator(uint64_t, uint64_t, uint64_t, uint64_t);
 
 extern unsigned char str_hclObjectSpaceMeshMeshDeformPNOperator[];
@@ -919,4 +916,3 @@ uint64_t init_hclObjectSpaceMeshMeshDeformPNOperatorTypeInfo(uint64_t arg1, uint
     hclObjectSpaceMeshMeshDeformPNOperatorTypeInfo_m_cleanupLoadedObjectFunction = reinterpret_cast<uintptr_t>(cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNOperator);
     return value1;
 }
-}   // namespace ns_init_hclObjectSpaceMeshMeshDeformPNOperatorTypeInfo

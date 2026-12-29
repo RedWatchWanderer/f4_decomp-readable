@@ -1290,13 +1290,11 @@ void BGSCharacterTint_Entry_LoadFromImpl()
 }   // namespace ns_BGSCharacterTint_Entry_LoadFromImpl
 
 // @f4 0x1402a58b0
-namespace ns_BGSCharacterTint_MaskEntry_GetType {
 // src: RTTI - BGSCharacterTint::MaskEntry, virtual function slot 5.
 int BGSCharacterTint_MaskEntry_GetType()
 {
 	return 0;
 }
-}   // namespace ns_BGSCharacterTint_MaskEntry_GetType
 
 // @f4 0x1402a58c0
 namespace ns_BGSCharacterTint_PaletteEntry_GetIsIdentical {
@@ -4718,7 +4716,6 @@ BSContainer::ForEachResult TintGroupArray::BSTArray_ForEach_lambda_e19177ee(cons
 }   // namespace ns_BSTArray_ForEach_lambda_e19177ee
 
 // @f4 0x1402a8f50
-namespace ns_BGSCharacterTint_Template_Groups_ForEachEntry_lambda_7d5d05b2 {
 // addr: 0x1402a9010
 // src: reasoned name
 
@@ -4730,7 +4727,6 @@ void BGSCharacterTint_Template_Groups_ForEachEntry_lambda_7d5d05b2(void* a, void
     void* value = b;
     BSTArray_ForEach_lambda_e19177ee(first, &value);
 }
-}   // namespace ns_BGSCharacterTint_Template_Groups_ForEachEntry_lambda_7d5d05b2
 
 // @f4 0x1402a8fe0
 namespace ns_BGSCharacterTint_Template_Groups_ForEachEntry_lambda_81981a6f {
@@ -5782,7 +5778,6 @@ extern "C" void BGSCharacterTint_Template_TextureSet_dtor(Entry* self)
 }   // namespace ns_BGSCharacterTint_Template_TextureSet_dtor
 
 // @f4 0x1402aa0e0
-namespace ns_BSContainer_ArrayElementDeleter_BGSCharacterTint_Entry_operator_call {
 int BSContainer_ArrayElementDeleter_BGSCharacterTint_Entry_operator_call(void* owner, Interface* object)
 {
     if (object != NULL)
@@ -5791,7 +5786,6 @@ int BSContainer_ArrayElementDeleter_BGSCharacterTint_Entry_operator_call(void* o
     }
     return 1;
 }
-}   // namespace ns_BSContainer_ArrayElementDeleter_BGSCharacterTint_Entry_operator_call
 
 // @f4 0x1402aa1b0
 namespace ns_TESForm_DefaultFormIDResolver_BGSColorForm_operator_call {
@@ -6481,12 +6475,10 @@ void BSTScatterTableScrapAllocator_Deallocate_BGSCharacterTint(void* apArg1)
 }   // namespace ns_BSTScatterTableScrapAllocator_Deallocate_BGSCharacterTint
 
 // @f4 0x1402aaab0
-namespace ns_BSTScatterTableKernel_DestructEntry_BGSCharacterTint {
 void BSTScatterTableKernel_DestructEntry_BGSCharacterTint(void* rcx)
 {
     *(void**)((char*)rcx + 0x10) = nullptr;
 }
-}   // namespace ns_BSTScatterTableKernel_DestructEntry_BGSCharacterTint
 
 // @f4 0x1402aaac0
 namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_DestructItems {
@@ -6889,10 +6881,8 @@ void* BSTScatterTableDefaultKVStorage_BGSCharacterTint_Entry_unsigned_int_QKey(v
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BGSCharacterTint_Entry_unsigned_int_QKey
 
 // @f4 0x1402aaf40
-namespace ns_BSTScatterTableEntry_QKey_BGSCharacterTint_Entry {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSCharacterTint_Entry(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSCharacterTint_Entry
 
 // @f4 0x1402aaf50
 namespace ns_BGSCharacterTint_Template_Entry_QOnOffOnly {
@@ -7422,7 +7412,6 @@ void init_DEG_15_BGSCharacterTint()
 }   // namespace ns_init_DEG_15_BGSCharacterTint
 
 // @f4 0x1429bf9b0
-namespace ns_init_DEG_1_BGSCharacterTint {
 extern float DEG_TO_RAD_BGSCharacterTint;
 extern float DEG_1_BGSCharacterTint;
 
@@ -7430,7 +7419,6 @@ void init_DEG_1_BGSCharacterTint()
 {
     DEG_1_BGSCharacterTint = DEG_TO_RAD_BGSCharacterTint;
 }
-}   // namespace ns_init_DEG_1_BGSCharacterTint
 
 // @f4 0x1429bf9d0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSCharacterTint {

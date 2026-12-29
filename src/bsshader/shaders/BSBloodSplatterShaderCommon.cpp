@@ -9,7 +9,6 @@
 #include <string.h>
 
 // @f4 0x1428dc000
-namespace ns_BSBloodSplatterShaderTechniques_GetString {
 extern const char str_Add_your_constant_to_BSLightingShaderTec[];
 
 // The name of texture slot index (0 "Splatter", 1 "Flare").
@@ -23,10 +22,8 @@ const char* BSBloodSplatterShaderTechniques_GetString(uint32_t index)
     }
     return str_Add_your_constant_to_BSLightingShaderTec;
 }
-}   // namespace ns_BSBloodSplatterShaderTechniques_GetString
 
 // @f4 0x1428dc030
-namespace ns_BSBloodSplatterShaderVertexConstants_GetString {
 extern const char str_Add_your_constant_to_BSLightingShaderVer[];
 
 // The name of constant index (0 "WorldViewProj", 1 "LightLoc", 2 "Ctrl").
@@ -42,10 +39,8 @@ const char* BSBloodSplatterShaderVertexConstants_GetString(uint32_t index)
     }
     return str_Add_your_constant_to_BSLightingShaderVer;
 }
-}   // namespace ns_BSBloodSplatterShaderVertexConstants_GetString
 
 // @f4 0x1428dc070
-namespace ns_BSBloodSplatterShaderVertexConstants_GetSize {
 // 4 for 0, 1 for 1 or 2, 0 otherwise.
 uint32_t BSBloodSplatterShaderVertexConstants_GetSize(uint32_t value)
 {
@@ -59,10 +54,8 @@ uint32_t BSBloodSplatterShaderVertexConstants_GetSize(uint32_t value)
     }
     return 0;
 }
-}   // namespace ns_BSBloodSplatterShaderVertexConstants_GetSize
 
 // @f4 0x1428dc0a0
-namespace ns_BSBloodSplatterShaderPixelConstants_GetString {
 // BSBloodSplatterShaderPixelConstants_GetString: returns the name of a shader constant by its index; an index without a name gets the text asking
 // for the constant to be added.
 
@@ -76,20 +69,16 @@ const char* BSBloodSplatterShaderPixelConstants_GetString(uint32_t index)
         return "Add-your-constant-to-BSLightingShaderPixelConstants::GetString()";
     }
 }
-}   // namespace ns_BSBloodSplatterShaderPixelConstants_GetString
 
 // @f4 0x1428dc0c0
-namespace ns_BSBloodSplatterShaderPixelConstants_GetSize {
 // BSBloodSplatterShaderPixelConstants_GetSize: returns 1 when a_value is zero, otherwise 0.
 
 int BSBloodSplatterShaderPixelConstants_GetSize(int a_value)
 {
     return a_value == 0;
 }
-}   // namespace ns_BSBloodSplatterShaderPixelConstants_GetSize
 
 // @f4 0x1428dc0d0
-namespace ns_BSBloodSplatterShaderSamplers_GetString {
 extern const char str_Add_your_constant_to_BSLightingShaderSam[];
 
 // The name of texture index (0 "BloodColor", 1 "BloodAlpha", 2 "FlareColor", 3 "FlareHDR").
@@ -107,7 +96,6 @@ const char* BSBloodSplatterShaderSamplers_GetString(uint32_t index)
     }
     return str_Add_your_constant_to_BSLightingShaderSam;
 }
-}   // namespace ns_BSBloodSplatterShaderSamplers_GetString
 
 // @f4 0x1428dc110
 namespace ns_BSBloodSplatterShaderMacros_Get {
@@ -146,24 +134,18 @@ Names* BSBloodSplatterShaderMacros_Get(uint32_t index, Names* names)
 }   // namespace ns_BSBloodSplatterShaderMacros_Get
 
 // @f4 0x1428dc170
-namespace ns_BSBloodSplatterShaderMacros_GetVertexShaderID {
 // Returns the value it was given unchanged.
 int BSBloodSplatterShaderMacros_GetVertexShaderID(int value)
 {
     return value;
 }
-}   // namespace ns_BSBloodSplatterShaderMacros_GetVertexShaderID
 
 // @f4 0x1428dc180
-namespace ns_BSBloodSplatterShaderMacros_GetPixelShaderID {
 // Returns the handle it was given unchanged.
 int BSBloodSplatterShaderMacros_GetPixelShaderID(int handle)
 {
     return handle;
 }
-}   // namespace ns_BSBloodSplatterShaderMacros_GetPixelShaderID
 
 // @f4 0x1428dc190
-namespace ns_BSBloodSplatterShaderMacros_GetShaderVersion {
 int BSBloodSplatterShaderMacros_GetShaderVersion(void* self) { return 1; }
-}   // namespace ns_BSBloodSplatterShaderMacros_GetShaderVersion

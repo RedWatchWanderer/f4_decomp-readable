@@ -9,20 +9,16 @@
 #include "havok_base.h"
 
 // @f4 0x1419c8270
-namespace ns_hkMath_max2_int_int_hkpConstraintData {
 int hkMath_max2_int_int_hkpConstraintData(int apArg1, int apArg2)
 {
     return (apArg1 > apArg2 ? apArg1 : apArg2);
 }
-}   // namespace ns_hkMath_max2_int_int_hkpConstraintData
 
 // @f4 0x1419c8280
-namespace ns_hkMath_max2_int {
 int hkMath_max2_int(int apArg1, int apArg2)
 {
     return (apArg1 > apArg2 ? apArg1 : apArg2);
 }
-}   // namespace ns_hkMath_max2_int
 
 // @f4 0x1419c8290
 namespace ns_hkpConstraintData_ctor {
@@ -157,12 +153,10 @@ void Obj::hkpConstraintData_setBodyToNotify()
 }   // namespace ns_hkpConstraintData_setBodyToNotify
 
 // @f4 0x1419c8320
-namespace ns_hkpConstraintData_getNotifiedBodyIndex {
 unsigned char hkpConstraintData_getNotifiedBodyIndex()
 {
     return 0xff;
 }
-}   // namespace ns_hkpConstraintData_getNotifiedBodyIndex
 
 // @f4 0x1419c8330
 namespace ns_hkpConstraintData_setSolvingMethod {
@@ -211,16 +205,13 @@ Object* hkpConstraintData_getInertiaStabilizationFactor(void* apArg1, Object* ap
 }   // namespace ns_hkpConstraintData_getInertiaStabilizationFactor
 
 // @f4 0x1419c8360
-namespace ns_hkpConstraintData_getSolverResults {
 // src: PC_PDB_2019 0x1419c8360  virtual hkpSolverResults* hkpConstraintData::getSolverResults(hkpConstraintRuntime* runtime) const
 void* hkpConstraintData_getSolverResults(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkpConstraintData_getSolverResults
 
 // @f4 0x1419c8370
-namespace ns_hkpConstraintData_addInstance {
 extern void hkString_memSet(uint64_t, uint64_t);
 
 void hkpConstraintData_addInstance(uint64_t self,int64_t runtime)
@@ -231,7 +222,6 @@ void hkpConstraintData_addInstance(uint64_t self,int64_t runtime)
   hkString_memSet((uint64_t)(runtime), (uint64_t)(0));
   return;
 }
-}   // namespace ns_hkpConstraintData_addInstance
 
 // @f4 0x1419c8390
 namespace ns_hkpConstraintData_buildJacobian {
@@ -713,7 +703,6 @@ template void hkpConstraintInfo::addMultiple<hkpJacobianSchemaInfo::Angular1D>(i
 }   // namespace ns_hkpConstraintInfo_addMultiple_hkpJacobianSchemaInfo_Angular1D
 
 // @f4 0x1419c86d0
-namespace ns_hkpConstraintInfo_addMultiple_hkpJacobianSchemaInfo_AngularFriction1D {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 void hkpConstraintInfo_addMultiple_hkpJacobianSchemaInfo_AngularFriction1D(hkpConstraintInfo* info, int n)
@@ -722,10 +711,8 @@ void hkpConstraintInfo_addMultiple_hkpJacobianSchemaInfo_AngularFriction1D(hkpCo
     info->m_numSolverResults += n * 2;
     info->m_numSolverElemTemps += n * 2;
 }
-}   // namespace ns_hkpConstraintInfo_addMultiple_hkpJacobianSchemaInfo_AngularFriction1D
 
 // @f4 0x1419c86f0
-namespace ns_hkpConstraintInfo_addMultiple_hkpJacobianSchemaInfo_AngularMotor1D {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 void hkpConstraintInfo_addMultiple_hkpJacobianSchemaInfo_AngularMotor1D(hkpConstraintInfo* object, int n)
@@ -734,15 +721,12 @@ void hkpConstraintInfo_addMultiple_hkpJacobianSchemaInfo_AngularMotor1D(hkpConst
     object->m_numSolverResults += n + n;
     object->m_numSolverElemTemps += n + n;
 }
-}   // namespace ns_hkpConstraintInfo_addMultiple_hkpJacobianSchemaInfo_AngularMotor1D
 
 // @f4 0x1419c8710
-namespace ns_hkAddByteOffsetConst_hkpConstraintAtom {
 // hkAddByteOffsetConst_hkpConstraintAtom: adds a byte offset to a buffer pointer.
 char* hkAddByteOffsetConst_hkpConstraintAtom(char* a, size_t b) {
     return a + b;
 }
-}   // namespace ns_hkAddByteOffsetConst_hkpConstraintAtom
 
 // @f4 0x1419c8720
 namespace ns_hkEnum_operator_enum_hkpConstraintAtom_AtomType {
@@ -860,14 +844,12 @@ void hkpAngFrictionConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOu
 }   // namespace ns_hkpAngFrictionConstraintAtom_addToConstraintInfo
 
 // @f4 0x1419c8790
-namespace ns_hkpAngLimitConstraintAtom_addToConstraintInfo {
 void hkpAngLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x30;
     stats->unk08++;
     stats->unk0c++;
 }
-}   // namespace ns_hkpAngLimitConstraintAtom_addToConstraintInfo
 
 // @f4 0x1419c87a0
 namespace ns_hkpAngMotorConstraintAtom_addToConstraintInfo {
@@ -921,24 +903,20 @@ void hkpBallSocketConstraintAtom_addToConstraintInfo(const hkpBallSocketConstrai
 }   // namespace ns_hkpBallSocketConstraintAtom_addToConstraintInfo
 
 // @f4 0x1419c87c0
-namespace ns_hkpCogWheelConstraintAtom_addToConstraintInfo {
 void hkpCogWheelConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x40;
     stats->unk08++;
     stats->unk0c++;
 }
-}   // namespace ns_hkpCogWheelConstraintAtom_addToConstraintInfo
 
 // @f4 0x1419c87d0
-namespace ns_hkpConeLimitConstraintAtom_addToConstraintInfo {
 void hkpConeLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x30;
     stats->unk08++;
     stats->unk0c++;
 }
-}   // namespace ns_hkpConeLimitConstraintAtom_addToConstraintInfo
 
 // @f4 0x1419c87e0
 namespace ns_hkpDeformableAngConstraintAtom_addToConstraintInfo {
@@ -979,14 +957,12 @@ void hkpDeformableLinConstraintAtom_addToConstraintInfo(void* owner, CounterBloc
 }   // namespace ns_hkpDeformableLinConstraintAtom_addToConstraintInfo
 
 // @f4 0x1419c8800
-namespace ns_hkpLinConstraintAtom_addToConstraintInfo {
 void hkpLinConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x30;
     stats->unk08++;
     stats->unk0c++;
 }
-}   // namespace ns_hkpLinConstraintAtom_addToConstraintInfo
 
 // @f4 0x1419c8810
 namespace ns_hkpLinFrictionConstraintAtom_addToConstraintInfo {
@@ -1014,14 +990,12 @@ void hkpLinMotorConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) 
 }   // namespace ns_hkpLinFrictionConstraintAtom_addToConstraintInfo
 
 // @f4 0x1419c8820
-namespace ns_hkpLinLimitConstraintAtom_addToConstraintInfo {
 void hkpLinLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x40;
     stats->unk08++;
     stats->unk0c++;
 }
-}   // namespace ns_hkpLinLimitConstraintAtom_addToConstraintInfo
 
 // @f4 0x1419c8830
 namespace ns_hkpLinMotorConstraintAtom_addToConstraintInfo {
@@ -1042,34 +1016,28 @@ void hkpLinMotorConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 }   // namespace ns_hkpLinMotorConstraintAtom_addToConstraintInfo
 
 // @f4 0x1419c8840
-namespace ns_hkpLinSoftConstraintAtom_addToConstraintInfo {
 void hkpLinSoftConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x40;
     stats->unk08++;
     stats->unk0c++;
 }
-}   // namespace ns_hkpLinSoftConstraintAtom_addToConstraintInfo
 
 // @f4 0x1419c8850
-namespace ns_hkpPulleyConstraintAtom_addToConstraintInfo {
 void hkpPulleyConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x40;
     stats->unk08++;
     stats->unk0c++;
 }
-}   // namespace ns_hkpPulleyConstraintAtom_addToConstraintInfo
 
 // @f4 0x1419c8860
-namespace ns_hkpRackAndPinionConstraintAtom_addToConstraintInfo {
 void hkpRackAndPinionConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x40;
     stats->unk08++;
     stats->unk0c++;
 }
-}   // namespace ns_hkpRackAndPinionConstraintAtom_addToConstraintInfo
 
 // @f4 0x1419c8870
 namespace ns_hkpRagdollMotorConstraintAtom_addToConstraintInfo {
@@ -1097,24 +1065,20 @@ void hkpRagdollMotorConstraintAtom_addToConstraintInfo(const hkpRagdollMotorCons
 }   // namespace ns_hkpRagdollMotorConstraintAtom_addToConstraintInfo
 
 // @f4 0x1419c8880
-namespace ns_hkpStiffSpringConstraintAtom_addToConstraintInfo {
 void hkpStiffSpringConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x30;
     stats->unk08++;
     stats->unk0c++;
 }
-}   // namespace ns_hkpStiffSpringConstraintAtom_addToConstraintInfo
 
 // @f4 0x1419c8890
-namespace ns_hkpTwistLimitConstraintAtom_addToConstraintInfo {
 void hkpTwistLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x30;
     stats->unk08++;
     stats->unk0c++;
 }
-}   // namespace ns_hkpTwistLimitConstraintAtom_addToConstraintInfo
 
 // @f4 0x1419c88a0
 namespace ns_hkpWheelFrictionConstraintAtom_addToConstraintInfo {
@@ -1368,12 +1332,10 @@ struct hkpConstraintAtom * hkpPulleyConstraintAtom::next() const
 }   // namespace ns_hkpPulleyConstraintAtom_next
 
 // @f4 0x1419c89b0
-namespace ns_hkpRackAndPinionConstraintAtom_next {
 // Returns a pointer to the member located at offset 0x10 of the object.
 void* hkpRackAndPinionConstraintAtom_next(void* pThis) {
     return static_cast<char*>(pThis) + 0x10;
 }
-}   // namespace ns_hkpRackAndPinionConstraintAtom_next
 
 // @f4 0x1419c89c0
 namespace ns_hkpRagdollMotorConstraintAtom_next {
@@ -1422,13 +1384,11 @@ void* hkpSetLocalTransformsConstraintAtom_next(Object* apArg1)
 }   // namespace ns_hkpSetLocalTransformsConstraintAtom_next
 
 // @f4 0x1419c89f0
-namespace ns_hkpSetLocalTranslationsConstraintAtom_next {
 // hkpSetLocalTranslationsConstraintAtom_next: returns a pointer to the object's data at offset 0x30.
 void* hkpSetLocalTranslationsConstraintAtom_next(void* object)
 {
     return (char*)object + 0x30;
 }
-}   // namespace ns_hkpSetLocalTranslationsConstraintAtom_next
 
 // @f4 0x1419c8a00
 namespace ns_hkpSetupStabilizationAtom_next {
@@ -1446,12 +1406,10 @@ struct hkpConstraintAtom * hkpSetupStabilizationAtom::next() const
 }   // namespace ns_hkpSetupStabilizationAtom_next
 
 // @f4 0x1419c8a10
-namespace ns_hkpStiffSpringConstraintAtom_next {
 // Returns a pointer to the member at offset 0xC of the supplied object.
 void* hkpStiffSpringConstraintAtom_next(void* self) {
     return (char*)self + 0xC;
 }
-}   // namespace ns_hkpStiffSpringConstraintAtom_next
 
 // @f4 0x1419c8a20
 namespace ns_hkpTwistLimitConstraintAtom_next {
@@ -1484,10 +1442,8 @@ struct hkpConstraintAtom * hkpWheelFrictionConstraintAtom::next() const
 }   // namespace ns_hkpWheelFrictionConstraintAtom_next
 
 // @f4 0x1419c8a40
-namespace ns_hkpBallSocketConstraintAtom_numSolverResults {
 // src: RTTI, NiColorInterpolator, virtual function slot 63.
 int hkpBallSocketConstraintAtom_numSolverResults()
 {
     return 3;
 }
-}   // namespace ns_hkpBallSocketConstraintAtom_numSolverResults

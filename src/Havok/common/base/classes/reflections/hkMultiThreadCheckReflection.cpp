@@ -3,24 +3,19 @@
 #include <cstdint>
 
 // @f4 0x141de8a40
-namespace ns_hkMultiThreadCheck_staticClass {
 extern unsigned char hkMultiThreadCheckClass[];
 
 void* hkMultiThreadCheck_staticClass()
 {
     return hkMultiThreadCheckClass;
 }
-}   // namespace ns_hkMultiThreadCheck_staticClass
 
 // @f4 0x141de8a50
-namespace ns_cleanupLoadedObjecthkMultiThreadCheck {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkMultiThreadCheck() {
 }
-}   // namespace ns_cleanupLoadedObjecthkMultiThreadCheck
 
 // @f4 0x142b00700
-namespace ns_init_hkMultiThreadCheckClass {
 extern unsigned char hkMultiThreadCheckEnums[];
 extern unsigned char hkMultiThreadCheck_Members[];
 extern unsigned char hkMultiThreadCheckClass[];
@@ -31,4 +26,3 @@ void init_hkMultiThreadCheckClass()
 {
     hkClass_ctor(hkMultiThreadCheckClass, "hkMultiThreadCheck", 0, 12, 0, 0, hkMultiThreadCheckEnums, 2, hkMultiThreadCheck_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkMultiThreadCheckClass

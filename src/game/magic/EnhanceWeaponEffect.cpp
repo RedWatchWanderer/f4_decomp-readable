@@ -2282,7 +2282,6 @@ void init_DEG_1_EnhanceWeaponEffect()
 }   // namespace ns_init_DEG_1_EnhanceWeaponEffect
 
 // @f4 0x142a9ee90
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_EnhanceWeaponEffect {
 extern unsigned char EmptyIdentifierSC_EnhanceWeaponEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2290,7 +2289,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_EnhanceWeaponEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_EnhanceWeaponEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_EnhanceWeaponEffect
 
 // @f4 0x142a9eea0
 namespace ns_init_enhanceWeaponRegistrar {

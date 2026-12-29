@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 // @f4 0x1420141c0
-namespace ns_hkaPredictiveBlockCompression_encodeBlock {
 void hkaPredictiveBlockCompression_ScalarEncoder_encodeBlock();
 
 void hkaPredictiveBlockCompression_encodeBlock(void)
@@ -12,10 +11,8 @@ void hkaPredictiveBlockCompression_encodeBlock(void)
     hkaPredictiveBlockCompression_ScalarEncoder_encodeBlock();
     return;
 }
-}   // namespace ns_hkaPredictiveBlockCompression_encodeBlock
 
 // @f4 0x1420141d0
-namespace ns_hkaPredictiveBlockCompression_decodeWholeBlock {
 void hkaPredictiveBlockCompression_ScalarDecoder_decodeWholeBlock();
 
 void hkaPredictiveBlockCompression_decodeWholeBlock(void)
@@ -23,10 +20,8 @@ void hkaPredictiveBlockCompression_decodeWholeBlock(void)
     hkaPredictiveBlockCompression_ScalarDecoder_decodeWholeBlock();
     return;
 }
-}   // namespace ns_hkaPredictiveBlockCompression_decodeWholeBlock
 
 // @f4 0x1420141e0
-namespace ns_hkaPredictiveBlockCompression_decodeSingleFrame {
 void hkaPredictiveBlockCompression_ScalarDecoder_decodeSingleFrame();
 
 void hkaPredictiveBlockCompression_decodeSingleFrame(void)
@@ -34,10 +29,8 @@ void hkaPredictiveBlockCompression_decodeSingleFrame(void)
     hkaPredictiveBlockCompression_ScalarDecoder_decodeSingleFrame();
     return;
 }
-}   // namespace ns_hkaPredictiveBlockCompression_decodeSingleFrame
 
 // @f4 0x1420141f0
-namespace ns_hkaPredictiveBlockCompression_decodeAdjacentFrames {
 void hkaPredictiveBlockCompression_ScalarDecoder_decodeAdjacentFrames();
 
 void hkaPredictiveBlockCompression_decodeAdjacentFrames(void)
@@ -45,7 +38,6 @@ void hkaPredictiveBlockCompression_decodeAdjacentFrames(void)
     hkaPredictiveBlockCompression_ScalarDecoder_decodeAdjacentFrames();
     return;
 }
-}   // namespace ns_hkaPredictiveBlockCompression_decodeAdjacentFrames
 
 // @f4 0x142014200
 namespace ns_hkaPredictiveBlockCompression_ScalarDecoder_decodeSingleFrame {
@@ -494,7 +486,6 @@ namespace hkaPredictiveBlockCompression
 }   // namespace ns_hkaPredictiveBlockCompression_ScalarEncoder_encodeBlock
 
 // @f4 0x142015aa0
-namespace ns_hkaPredictiveBlockCompression_ScalarEncoder_fitsIn {
 bool hkaPredictiveBlockCompression_ScalarEncoder_fitsIn(int value, int numBits)
 {
     if (numBits == 0)
@@ -504,7 +495,6 @@ bool hkaPredictiveBlockCompression_ScalarEncoder_fitsIn(int value, int numBits)
     int shiftedValue = value >> (numBits - 1);
     return shiftedValue == -1 || shiftedValue == 0;
 }
-}   // namespace ns_hkaPredictiveBlockCompression_ScalarEncoder_fitsIn
 
 // @f4 0x142015ad0
 namespace ns_hkaPredictiveBlockCompression_ScalarEncoder_writeBits {
@@ -567,7 +557,6 @@ void hkaPredictiveBlockCompression::ScalarEncoder::writeBits(unsigned char* data
 }   // namespace ns_hkaPredictiveBlockCompression_ScalarEncoder_writeBits
 
 // @f4 0x142015d50
-namespace ns_hkaPredictiveBlockCompression_ScalarEncoder_encodeTrackBlock {
 uint32_t hkaPredictiveBlockCompression_ScalarEncoder_encodeSegment(const uint16_t* source, int count, char** output);
 
 void hkaPredictiveBlockCompression_ScalarEncoder_encodeTrackBlock(const uint16_t* source, int count, char** output, uint8_t* result)
@@ -590,7 +579,6 @@ void hkaPredictiveBlockCompression_ScalarEncoder_encodeTrackBlock(const uint16_t
     uint8_t low = (uint8_t)(second - 1);
     *result = (uint8_t)((high << 4) | low);
 }
-}   // namespace ns_hkaPredictiveBlockCompression_ScalarEncoder_encodeTrackBlock
 
 // @f4 0x142015e20
 namespace ns_hkaPredictiveBlockCompression_ScalarDecoder_decodeSegment {

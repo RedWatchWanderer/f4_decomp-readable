@@ -909,7 +909,6 @@ bool BSAudioEffects::BSStateVariableFilterParams::Deserialize(const BSStorage& a
 }   // namespace ns_BSAudioEffects_BSStateVariableFilterParams_Deserialize
 
 // @f4 0x141aec680
-namespace ns_BSAudioEffects_BSDelayEffectParams_GetKeyS {
 extern uint32_t S4_BSIAudioEffect;
 extern uint32_t uiid_BSIAudioEffect_3;
 
@@ -927,7 +926,6 @@ uint32_t BSAudioEffects_BSDelayEffectParams_GetKeyS()
     }
     return uiid_BSIAudioEffect_3;
 }
-}   // namespace ns_BSAudioEffects_BSDelayEffectParams_GetKeyS
 
 // @f4 0x141aec6d0
 namespace ns_BSAudioEffects_BSDelayEffectParams_GetKey {
@@ -2714,12 +2712,10 @@ void BSTDerivedCreator_Destroy_BSStateVariableFilterParams(void*, BSIAudioEffect
 #pragma pop_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
 
 // @f4 0x141aedab0
-namespace ns_BSTArray_EffectIDData_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_EffectIDData_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_EffectIDData_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x141aedac0
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSIAudioEffectParameters {
@@ -3300,7 +3296,6 @@ void InitializeOverdriveEffectFactory()
 }   // namespace ns_init_BSAudioEffects_sBSOverdriveParamsCreator
 
 // @f4 0x142aeb970
-namespace ns_init_BSAudioEffects_sBSOverdriveParamsNameC {
 class BSFixedString;
 
 extern BSFixedString BSAudioEffects_sBSOverdriveParamsNameC;
@@ -3314,7 +3309,6 @@ void InitializeBSOverdriveFixedString()
     BSFixedString_ctor_char(&BSAudioEffects_sBSOverdriveParamsNameC, "BSOverdrive");
     atexit_atonexit(atexit_BSAudioEffects_sBSOverdriveParamsNameC);
 }
-}   // namespace ns_init_BSAudioEffects_sBSOverdriveParamsNameC
 
 // @f4 0x142aeb9a0
 namespace ns_init_BSAudioEffects_sBSStateVariableFilterParamsCreator {
@@ -3494,7 +3488,6 @@ void atexit_BSAudioEffects_sBSDelayEffectParamsNameC() { BSFixedString_dtor(&BSA
 }   // namespace ns_atexit_BSAudioEffects_sBSDelayEffectParamsNameC
 
 // @f4 0x142bfcd80
-namespace ns_atexit_BSAudioEffects_sBSOverdriveParamsCreator {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_BSIAudioEffectParameters_vftable;
@@ -3504,7 +3497,6 @@ void atexit_BSAudioEffects_sBSOverdriveParamsCreator()
 {
     BSAudioEffects_sBSOverdriveParamsCreator = &IBSTCreator_BSIAudioEffectParameters_vftable;
 }
-}   // namespace ns_atexit_BSAudioEffects_sBSOverdriveParamsCreator
 
 // @f4 0x142bfcd90
 namespace ns_atexit_BSAudioEffects_sBSOverdriveParamsNameC {

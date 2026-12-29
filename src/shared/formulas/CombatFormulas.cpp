@@ -869,11 +869,9 @@ SettingT<GameSettingCollection> fAIPowerAttackCreatureChance("fAIPowerAttackCrea
 }   // namespace ns_init_fAIPowerAttackCreatureChance
 
 // @f4 0x142a15bd0
-namespace ns_init_fAIPowerAttackKnockdownBonus {
 // src: PC_PDB_2019 0x142a15bd0: fAIPowerAttackKnockdownBonus. One definition, two functions: its dynamic initializer 0x142a15bd0 and its atexit
 // destructor 0x142b92b30.
 SettingT<GameSettingCollection> fAIPowerAttackKnockdownBonus("fAIPowerAttackKnockdownBonus", 15.0f);
-}   // namespace ns_init_fAIPowerAttackKnockdownBonus
 
 // @f4 0x142a15c40
 namespace ns_init_fAIPowerAttackNPCChance {
@@ -981,11 +979,9 @@ SettingT<GameSettingCollection> fAimModelRecoilMaxDegMultipleCrippledLimbMult("f
 }   // namespace ns_init_fAimModelRecoilMaxDegMultipleCrippledLimbMult
 
 // @f4 0x142a16880
-namespace ns_init_fAimModelRecoilMaxDegSingleCrippledLimbMult {
 // src: PC_PDB_2019 0x142a16880: fAimModelRecoilMaxDegSingleCrippledLimbMult. One definition, two functions: its dynamic initializer 0x142a16880 and its atexit
 // destructor 0x142b93270.
 SettingT<GameSettingCollection> fAimModelRecoilMaxDegSingleCrippledLimbMult("fAimModelRecoilMaxDegSingleCrippledLimbMult", 2.0f);
-}   // namespace ns_init_fAimModelRecoilMaxDegSingleCrippledLimbMult
 
 // @f4 0x142a168f0
 namespace ns_init_fAimModelRecoilMinDegMultipleCrippledLimbMult {
@@ -1093,11 +1089,9 @@ SettingT<GameSettingCollection> fBloodSplatterMinOpacity("fBloodSplatterMinOpaci
 }   // namespace ns_init_fBloodSplatterMinOpacity
 
 // @f4 0x142a184a0
-namespace ns_init_fBloodSplatterMinSize {
 // src: PC_PDB_2019 0x142a184a0: fBloodSplatterMinSize. One definition, two functions: its dynamic initializer 0x142a184a0 and its atexit
 // destructor 0x142b94270.
 SettingT<GameSettingCollection> fBloodSplatterMinSize("fBloodSplatterMinSize", 0.025f);
-}   // namespace ns_init_fBloodSplatterMinSize
 
 // @f4 0x142a18510
 namespace ns_init_fBloodSplatterOpacityChance {
@@ -1205,11 +1199,9 @@ SettingT<GameSettingCollection> fCombatDamageMeleeCrippledSingleMult("fCombatDam
 }   // namespace ns_init_fCombatDamageMeleeCrippledSingleMult
 
 // @f4 0x142a19150
-namespace ns_init_fCombatDamageScale {
 // src: PC_PDB_2019 0x142a19150: fCombatDamageScale. One definition, two functions: its dynamic initializer 0x142a19150 and its atexit
 // destructor 0x142b949b0.
 SettingT<GameSettingCollection> fCombatDamageScale("fCombatDamageScale", 0.5f);
-}   // namespace ns_init_fCombatDamageScale
 
 // @f4 0x142a191c0
 namespace ns_init_fCombatDeadActorHitConeMult {
@@ -1317,11 +1309,9 @@ SettingT<GameSettingCollection> fCombatDialogueHitDistanceMult("fCombatDialogueH
 }   // namespace ns_init_fCombatDialogueHitDistanceMult
 
 // @f4 0x142a19d20
-namespace ns_init_fCombatDialoguePowerAttackDistanceMult {
 // src: PC_PDB_2019 0x142a19d20: fCombatDialoguePowerAttackDistanceMult. One definition, two functions: its dynamic initializer 0x142a19d20 and its atexit
 // destructor 0x142b95070.
 SettingT<GameSettingCollection> fCombatDialoguePowerAttackDistanceMult("fCombatDialoguePowerAttackDistanceMult", 0.5f);
-}   // namespace ns_init_fCombatDialoguePowerAttackDistanceMult
 
 // @f4 0x142a19e00
 namespace ns_init_fCombatDialogueStandardMaxElapsedTime {
@@ -1429,11 +1419,9 @@ SettingT<GameSettingCollection> fCombatMusicUpdateTime("fCombatMusicUpdateTime",
 }   // namespace ns_init_fCombatMusicUpdateTime
 
 // @f4 0x142a1b990
-namespace ns_init_fCombatPathingLookAheadDelta {
 // src: PC_PDB_2019 0x142a1b990: fCombatPathingLookAheadDelta. One definition, two functions: its dynamic initializer 0x142a1b990 and its atexit
 // destructor 0x142b960b0.
 SettingT<GameSettingCollection> fCombatPathingLookAheadDelta("fCombatPathingLookAheadDelta", 0.5f);
-}   // namespace ns_init_fCombatPathingLookAheadDelta
 
 // @f4 0x142a1ba00
 namespace ns_init_fCombatPlayerBleedoutHealthDamageMult {
@@ -1541,11 +1529,9 @@ SettingT<GameSettingCollection> fCoveredAdvanceMinAdvanceDistanceMax("fCoveredAd
 }   // namespace ns_init_fCoveredAdvanceMinAdvanceDistanceMax
 
 // @f4 0x142a1c870
-namespace ns_init_fCoveredAdvanceMinAdvanceDistanceMin {
 // src: PC_PDB_2019 0x142a1c870: fCoveredAdvanceMinAdvanceDistanceMin. One definition, two functions: its dynamic initializer 0x142a1c870 and its atexit
 // destructor 0x142b96930.
 SettingT<GameSettingCollection> fCoveredAdvanceMinAdvanceDistanceMin("fCoveredAdvanceMinAdvanceDistanceMin", 256.0f);
-}   // namespace ns_init_fCoveredAdvanceMinAdvanceDistanceMin
 
 // @f4 0x142a1c8e0
 namespace ns_init_fCreatureDefaultTurningSpeed {
@@ -1653,11 +1639,9 @@ SettingT<GameSettingCollection> fDangerousObjectExplosionRadius("fDangerousObjec
 }   // namespace ns_init_fDangerousObjectExplosionRadius
 
 // @f4 0x142a1d1a0
-namespace ns_init_fDangerousProjectileExplosionDamage {
 // src: PC_PDB_2019 0x142a1d1a0: fDangerousProjectileExplosionDamage. One definition, two functions: its dynamic initializer 0x142a1d1a0 and its atexit
 // destructor 0x142b96e70.
 SettingT<GameSettingCollection> fDangerousProjectileExplosionDamage("fDangerousProjectileExplosionDamage", 5.0f);
-}   // namespace ns_init_fDangerousProjectileExplosionDamage
 
 // @f4 0x142a1d210
 namespace ns_init_fDangerousProjectileExplosionRadius {
@@ -1765,11 +1749,9 @@ SettingT<GameSettingCollection> fGrenadeLinearDamping("fGrenadeLinearDamping", 2
 }   // namespace ns_init_fGrenadeLinearDamping
 
 // @f4 0x142a1ee80
-namespace ns_init_fGunDecalCameraDistance {
 // src: PC_PDB_2019 0x142a1ee80: fGunDecalCameraDistance. One definition, two functions: its dynamic initializer 0x142a1ee80 and its atexit
 // destructor 0x142b97ef0.
 SettingT<GameSettingCollection> fGunDecalCameraDistance("fGunDecalCameraDistance", 2048.0f);
-}   // namespace ns_init_fGunDecalCameraDistance
 
 // @f4 0x142a1eef0
 namespace ns_init_fGunDownCollisionRadiusDown {
@@ -1877,11 +1859,9 @@ SettingT<GameSettingCollection> fPlayerCoverGunUpDelayTime("fPlayerCoverGunUpDel
 }   // namespace ns_init_fPlayerCoverGunUpDelayTime
 
 // @f4 0x142a22500
-namespace ns_init_fPlayerCoverMoveHeightCheck {
 // src: PC_PDB_2019 0x142a22500: fPlayerCoverMoveHeightCheck. One definition, two functions: its dynamic initializer 0x142a22500 and its atexit
 // destructor 0x142b99df0.
 SettingT<GameSettingCollection> fPlayerCoverMoveHeightCheck("fPlayerCoverMoveHeightCheck", 32.0f);
-}   // namespace ns_init_fPlayerCoverMoveHeightCheck
 
 // @f4 0x142a22570
 namespace ns_init_fPlayerCoverPeekBufferDistance {
@@ -1989,11 +1969,9 @@ SettingT<GameSettingCollection> fRadsArmorDmgReductionExp("fRadsArmorDmgReductio
 }   // namespace ns_init_fRadsArmorDmgReductionExp
 
 // @f4 0x142a23370
-namespace ns_init_fRadsArmorFactor {
 // src: PC_PDB_2019 0x142a23370: fRadsArmorFactor. One definition, two functions: its dynamic initializer 0x142a23370 and its atexit
 // destructor 0x142b9a630.
 SettingT<GameSettingCollection> fRadsArmorFactor("fRadsArmorFactor", 1.0f);
-}   // namespace ns_init_fRadsArmorFactor
 
 // @f4 0x142a233e0
 namespace ns_init_fRadsDamageBase {
@@ -2101,11 +2079,9 @@ SettingT<GameSettingCollection> fShieldBashSkillUseMult("fShieldBashSkillUseMult
 }   // namespace ns_init_fShieldBashSkillUseMult
 
 // @f4 0x142a23a70
-namespace ns_init_fShieldScalingFactor {
 // src: PC_PDB_2019 0x142a23a70: fShieldScalingFactor. One definition, two functions: its dynamic initializer 0x142a23a70 and its atexit
 // destructor 0x142b9aa30.
 SettingT<GameSettingCollection> fShieldScalingFactor("fShieldScalingFactor", 0.25f);
-}   // namespace ns_init_fShieldScalingFactor
 
 // @f4 0x142a23ae0
 namespace ns_init_fShockArmorBase {
@@ -2213,11 +2189,9 @@ SettingT<GameSettingCollection> fVATSChanceConeDistanceMult("fVATSChanceConeDist
 }   // namespace ns_init_fVATSChanceConeDistanceMult
 
 // @f4 0x142a24c30
-namespace ns_init_fVATSChanceDistanceMultiplier {
 // src: PC_PDB_2019 0x142a24c30: fVATSChanceDistanceMultiplier. One definition, two functions: its dynamic initializer 0x142a24c30 and its atexit
 // destructor 0x142b9b430.
 SettingT<GameSettingCollection> fVATSChanceDistanceMultiplier("fVATSChanceDistanceMultiplier", 1.0f);
-}   // namespace ns_init_fVATSChanceDistanceMultiplier
 
 // @f4 0x142a24ca0
 namespace ns_init_fVATSChanceDistanceOffset {
@@ -2325,11 +2299,9 @@ SettingT<GameSettingCollection> fVATSStrangerMaxHPPerc("fVATSStrangerMaxHPPerc",
 }   // namespace ns_init_fVATSStrangerMaxHPPerc
 
 // @f4 0x142a26130
-namespace ns_init_fVATSTargetMaxNavmeshZOffsetAbove {
 // src: PC_PDB_2019 0x142a26130: fVATSTargetMaxNavmeshZOffsetAbove. One definition, two functions: its dynamic initializer 0x142a26130 and its atexit
 // destructor 0x142b9c030.
 SettingT<GameSettingCollection> fVATSTargetMaxNavmeshZOffsetAbove("fVATSTargetMaxNavmeshZOffsetAbove", 200.0f);
-}   // namespace ns_init_fVATSTargetMaxNavmeshZOffsetAbove
 
 // @f4 0x142a261a0
 namespace ns_init_fVATSTargetMaxNavmeshZOffsetBelow {
@@ -2437,11 +2409,9 @@ SettingT<GameSettingCollection> fWeaponBlockSkillUseMult("fWeaponBlockSkillUseMu
 }   // namespace ns_init_fWeaponBlockSkillUseMult
 
 // @f4 0x142a269f0
-namespace ns_init_fWeaponClutterKnockBipedScale {
 // src: PC_PDB_2019 0x142a269f0: fWeaponClutterKnockBipedScale. One definition, two functions: its dynamic initializer 0x142a269f0 and its atexit
 // destructor 0x142b9c530.
 SettingT<GameSettingCollection> fWeaponClutterKnockBipedScale("fWeaponClutterKnockBipedScale", 5.0f);
-}   // namespace ns_init_fWeaponClutterKnockBipedScale
 
 // @f4 0x142a26a60
 namespace ns_init_fWeaponClutterKnockMaxWeaponMass {
@@ -2549,11 +2519,9 @@ SettingT<GameSettingCollection> fWeaponConditionRateOfFire9("fWeaponConditionRat
 }   // namespace ns_init_fWeaponConditionRateOfFire9
 
 // @f4 0x142a27470
-namespace ns_init_fWeaponConditionReloadJam10 {
 // src: PC_PDB_2019 0x142a27470: fWeaponConditionReloadJam10. One definition, two functions: its dynamic initializer 0x142a27470 and its atexit
 // destructor 0x142b9cb30.
 SettingT<GameSettingCollection> fWeaponConditionReloadJam10("fWeaponConditionReloadJam10", 0.0f);
-}   // namespace ns_init_fWeaponConditionReloadJam10
 
 // @f4 0x142a274e0
 namespace ns_init_fWeaponConditionReloadJam1 {
@@ -2661,11 +2629,9 @@ SettingT<GameSettingCollection> iAICombatMinDetection("iAICombatMinDetection", -
 }   // namespace ns_init_iAICombatMinDetection
 
 // @f4 0x142a27e60
-namespace ns_init_iAICombatRestoreHealthPercentage {
 // src: PC_PDB_2019 0x142a27e60: iAICombatRestoreHealthPercentage. One definition, two functions: its dynamic initializer 0x142a27e60 and its atexit
 // destructor 0x142b9d0f0.
 SettingT<GameSettingCollection> iAICombatRestoreHealthPercentage("iAICombatRestoreHealthPercentage", 30);
-}   // namespace ns_init_iAICombatRestoreHealthPercentage
 
 // @f4 0x142a27ec0
 namespace ns_init_iAICombatRestoreMagickaPercentage {
@@ -2773,11 +2739,9 @@ SettingT<GameSettingCollection> iBallisticProjectilePathPickSegmentsPlayer("iBal
 }   // namespace ns_init_iBallisticProjectilePathPickSegmentsPlayer
 
 // @f4 0x142a28460
-namespace ns_init_iBloodSplatterMaxCount {
 // src: PC_PDB_2019 0x142a28460: iBloodSplatterMaxCount. One definition, two functions: its dynamic initializer 0x142a28460 and its atexit
 // destructor 0x142b9d4f0.
 SettingT<GameSettingCollection> iBloodSplatterMaxCount("iBloodSplatterMaxCount", 10);
-}   // namespace ns_init_iBloodSplatterMaxCount
 
 // @f4 0x142a284c0
 namespace ns_init_iCombatCastDrainMinimumValue {
@@ -2885,11 +2849,9 @@ SettingT<GameSettingCollection> iMessTorsoExplodeChance("iMessTorsoExplodeChance
 }   // namespace ns_init_iMessTorsoExplodeChance
 
 // @f4 0x142a28a60
-namespace ns_init_iMineDisarmExperience {
 // src: PC_PDB_2019 0x142a28a60: iMineDisarmExperience. One definition, two functions: its dynamic initializer 0x142a28a60 and its atexit
 // destructor 0x142b9d8f0.
 SettingT<GameSettingCollection> iMineDisarmExperience("iMineDisarmExperience", 0);
-}   // namespace ns_init_iMineDisarmExperience
 
 // @f4 0x142a28ac0
 namespace ns_init_iPartialCrippleAV {
@@ -2997,11 +2959,9 @@ SettingT<GameSettingCollection> iProjectileMineShooterCanTrigger("iProjectileMin
 }   // namespace ns_init_iProjectileMineShooterCanTrigger
 
 // @f4 0x142a29060
-namespace ns_init_iStaggerAttackChance {
 // src: PC_PDB_2019 0x142a29060: iStaggerAttackChance. One definition, two functions: its dynamic initializer 0x142a29060 and its atexit
 // destructor 0x142b9dcf0.
 SettingT<GameSettingCollection> iStaggerAttackChance("iStaggerAttackChance", 100);
-}   // namespace ns_init_iStaggerAttackChance
 
 // @f4 0x142a290c0
 namespace ns_init_iStaggerBlockOffset {
@@ -3109,11 +3069,9 @@ SettingT<GameSettingCollection> sImpactParticleConcreteDefault("sImpactParticleC
 }   // namespace ns_init_sImpactParticleConcreteDefault
 
 // @f4 0x142a29660
-namespace ns_init_sImpactParticleMetalDefault {
 // src: PC_PDB_2019 0x142a29660: sImpactParticleMetalDefault. One definition, two functions: its dynamic initializer 0x142a29660 and its atexit
 // destructor 0x142b9e0f0.
 SettingT<GameSettingCollection> sImpactParticleMetalDefault("sImpactParticleMetalDefault", "Effects\\ImpactBallisticMetal01.nif");
-}   // namespace ns_init_sImpactParticleMetalDefault
 
 // @f4 0x142a296c0
 namespace ns_init_sImpactParticleWoodDefault {
@@ -3221,11 +3179,9 @@ SettingT<GameSettingCollection> fAIExplosiveWeaponRangeMult("fAIExplosiveWeaponR
 }   // namespace ns_atexit_fAIExplosiveWeaponRangeMult
 
 // @f4 0x142b92870
-namespace ns_atexit_fAIFaceTargetAnimationAngle {
 // src: PC_PDB_2019 0x142a15700: fAIFaceTargetAnimationAngle. One definition, two functions: its dynamic initializer 0x142a15700 and its atexit
 // destructor 0x142b92870.
 SettingT<GameSettingCollection> fAIFaceTargetAnimationAngle("fAIFaceTargetAnimationAngle", 35.0f);
-}   // namespace ns_atexit_fAIFaceTargetAnimationAngle
 
 // @f4 0x142b928b0
 namespace ns_atexit_fAIFleeConfBase {
@@ -3333,11 +3289,9 @@ SettingT<GameSettingCollection> fAIRangedWeaponMult("fAIRangedWeaponMult", 5.0f)
 }   // namespace ns_atexit_fAIRangedWeaponMult
 
 // @f4 0x142b92c70
-namespace ns_atexit_fAIUpdateMovementRestrictionsDistance {
 // src: PC_PDB_2019 0x142a15e00: fAIUpdateMovementRestrictionsDistance. One definition, two functions: its dynamic initializer 0x142a15e00 and its atexit
 // destructor 0x142b92c70.
 SettingT<GameSettingCollection> fAIUpdateMovementRestrictionsDistance("fAIUpdateMovementRestrictionsDistance", 48.0f);
-}   // namespace ns_atexit_fAIUpdateMovementRestrictionsDistance
 
 // @f4 0x142b92cb0
 namespace ns_atexit_fActionPointsAttackWeaponBase {
@@ -3445,11 +3399,9 @@ SettingT<GameSettingCollection> fAimModelConePerceptionCrippledLimbMult("fAimMod
 }   // namespace ns_atexit_fAimModelConePerceptionCrippledLimbMult
 
 // @f4 0x142b93070
-namespace ns_atexit_fAimModelMaxConeMultipleCrippledLimbMult {
 // src: PC_PDB_2019 0x142a16500: fAimModelMaxConeMultipleCrippledLimbMult. One definition, two functions: its dynamic initializer 0x142a16500 and its atexit
 // destructor 0x142b93070.
 SettingT<GameSettingCollection> fAimModelMaxConeMultipleCrippledLimbMult("fAimModelMaxConeMultipleCrippledLimbMult", 3.0f);
-}   // namespace ns_atexit_fAimModelMaxConeMultipleCrippledLimbMult
 
 // @f4 0x142b930b0
 namespace ns_atexit_fAimModelMaxConeSingleCrippledLimbMult {

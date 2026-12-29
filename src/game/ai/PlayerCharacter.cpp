@@ -140,7 +140,6 @@ __m128 hkMath_quadReciprocal_PlayerCharacter(const __m128* values)
 }   // namespace ns_hkMath_quadReciprocal_PlayerCharacter
 
 // @f4 0x140e95930
-namespace ns_hkMath_quadReciprocalSquareRoot_PlayerCharacter {
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_PlayerCharacter(const Vector4* vector)
 {
@@ -149,7 +148,6 @@ __m128 hkMath_quadReciprocalSquareRoot_PlayerCharacter(const Vector4* vector)
     const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_PlayerCharacter
 
 // @f4 0x140e95960
 namespace ns_PlayerCharacter_lambda_3917b636_ctor {
@@ -248,7 +246,6 @@ int PlayerCharacter_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unuse
 }   // namespace ns_PlayerCharacter_lambda_8070c6ed_operator_call
 
 // @f4 0x140e95ad0
-namespace ns_CriticalHitEvent_RegisterSink {
 struct Object;
 struct Owner;
 Owner* CriticalHitEvent_QEventSource(Object* object);
@@ -259,7 +256,6 @@ void CriticalHitEvent_RegisterSink(Object* object)
 {
     BSTEventSource_CriticalHitEvent_Event_RegisterSink(CriticalHitEvent_QEventSource(object), object);
 }
-}   // namespace ns_CriticalHitEvent_RegisterSink
 
 // @f4 0x140e95b00
 namespace ns_CriticalHitEvent_UnregisterSink {
@@ -304,7 +300,6 @@ void BobbleheadCollected_UnregisterSink(Object* object)
 }   // namespace ns_BobbleheadCollected_UnregisterSink
 
 // @f4 0x140e95b90
-namespace ns_BobbleheadCollected_NotifyOfBobbleheadCollected {
 struct Manager;
 
 Manager* BobbleheadCollected_QEventSource();
@@ -316,7 +311,6 @@ void BobbleheadCollected_NotifyOfBobbleheadCollected()
     Scratch scratch;
     BSTEventSource_BobbleheadCollected_Event_Notify(BobbleheadCollected_QEventSource(), &scratch);
 }
-}   // namespace ns_BobbleheadCollected_NotifyOfBobbleheadCollected
 
 // @f4 0x140e95bc0
 namespace ns_Bounty_RegisterSink {
@@ -382,7 +376,6 @@ void ChestLooted_RegisterSink(Object* object)
 }   // namespace ns_ChestLooted_RegisterSink
 
 // @f4 0x140e95c80
-namespace ns_ChestLooted_UnregisterSink {
 struct Object;
 struct Owner;
 Owner* ChestLooted_QEventSource(Object* object);
@@ -393,7 +386,6 @@ void ChestLooted_UnregisterSink(Object* object)
 {
     BSTEventSource_ChestLooted_Event_UnregisterSink(ChestLooted_QEventSource(object), object);
 }
-}   // namespace ns_ChestLooted_UnregisterSink
 
 // @f4 0x140e95cb0
 namespace ns_ChestLooted_NotifyOfChestLooted {
@@ -440,7 +432,6 @@ void CorpseEaten_UnregisterSink(Object* object)
 }   // namespace ns_CorpseEaten_UnregisterSink
 
 // @f4 0x140e95d40
-namespace ns_CorpseEaten_NotifyOfCorpseEaten {
 struct Manager;
 
 Manager* CorpseEaten_QEventSource();
@@ -452,7 +443,6 @@ void CorpseEaten_NotifyOfCorpseEaten()
     Scratch scratch;
     BSTEventSource_CorpseEaten_Event_Notify(CorpseEaten_QEventSource(), &scratch);
 }
-}   // namespace ns_CorpseEaten_NotifyOfCorpseEaten
 
 // @f4 0x140e95d70
 namespace ns_CustomMarkerUpdate_RegisterSink {
@@ -498,7 +488,6 @@ void CustomMarkerUpdate_NotifyOfCustomMarkerUpdate()
 }   // namespace ns_CustomMarkerUpdate_NotifyOfCustomMarkerUpdate
 
 // @f4 0x140e95e00
-namespace ns_DaysJailed_RegisterSink {
 struct Object;
 struct Owner;
 Owner* DaysJailed_QEventSource(Object* object);
@@ -509,7 +498,6 @@ void DaysJailed_RegisterSink(Object* object)
 {
     BSTEventSource_DaysJailed_Event_RegisterSink(DaysJailed_QEventSource(object), object);
 }
-}   // namespace ns_DaysJailed_RegisterSink
 
 // @f4 0x140e95e30
 namespace ns_DaysJailed_UnregisterSink {
@@ -552,7 +540,6 @@ void FatmanDeaths_RegisterSink(Object* object)
 }   // namespace ns_FatmanDeaths_RegisterSink
 
 // @f4 0x140e95ec0
-namespace ns_FatmanDeaths_UnregisterSink {
 struct Object;
 struct Owner;
 Owner* FatmanDeaths_QEventSource(Object* object);
@@ -563,7 +550,6 @@ void FatmanDeaths_UnregisterSink(Object* object)
 {
     BSTEventSource_FatmanDeaths_Event_UnregisterSink(FatmanDeaths_QEventSource(object), object);
 }
-}   // namespace ns_FatmanDeaths_UnregisterSink
 
 // @f4 0x140e95ef0
 namespace ns_FatmanDeaths_NotifyOfFatmanDeaths {
@@ -606,7 +592,6 @@ void FinePaid_UnregisterSink(Object* object)
 }   // namespace ns_FinePaid_UnregisterSink
 
 // @f4 0x140e95f80
-namespace ns_FinePaid_NotifyOfFinePaid {
 void* FinePaid_QEventSource();
 void BSTEventSource_FinePaid_Event_Notify(void* apThis, int* apValue);
 
@@ -615,7 +600,6 @@ void FinePaid_NotifyOfFinePaid(int aiValue)
 	int iValue = aiValue;
 	BSTEventSource_FinePaid_Event_Notify(FinePaid_QEventSource(), &iValue);
 }
-}   // namespace ns_FinePaid_NotifyOfFinePaid
 
 // @f4 0x140e95fb0
 namespace ns_FusionCoreConsumed_RegisterSink {
@@ -661,7 +645,6 @@ void FusionCoreConsumed_NotifyOfFusionCoreConsumed()
 }   // namespace ns_FusionCoreConsumed_NotifyOfFusionCoreConsumed
 
 // @f4 0x140e96040
-namespace ns_FusionCoreEjected_RegisterSink {
 struct Object;
 struct Owner;
 Owner* FusionCoreEjected_QEventSource(Object* object);
@@ -672,7 +655,6 @@ void FusionCoreEjected_RegisterSink(Object* object)
 {
     BSTEventSource_FusionCoreEjected_Event_RegisterSink(FusionCoreEjected_QEventSource(object), object);
 }
-}   // namespace ns_FusionCoreEjected_RegisterSink
 
 // @f4 0x140e96070
 namespace ns_FusionCoreEjected_UnregisterSink {
@@ -716,7 +698,6 @@ void HolotapeStateChanged_RegisterSink(Object* object)
 }   // namespace ns_HolotapeStateChanged_RegisterSink
 
 // @f4 0x140e96100
-namespace ns_HolotapeStateChanged_UnregisterSink {
 struct Object;
 struct Owner;
 Owner* HolotapeStateChanged_QEventSource(Object* object);
@@ -727,7 +708,6 @@ void HolotapeStateChanged_UnregisterSink(Object* object)
 {
     BSTEventSource_HolotapeStateChanged_Event_UnregisterSink(HolotapeStateChanged_QEventSource(object), object);
 }
-}   // namespace ns_HolotapeStateChanged_UnregisterSink
 
 // @f4 0x140e96130
 namespace ns_HolotapeStateChanged_NotifyOfHolotapeStateChanged {
@@ -773,7 +753,6 @@ void InvestmentMade_UnregisterSink(Object* object)
 }   // namespace ns_InvestmentMade_UnregisterSink
 
 // @f4 0x140e961c0
-namespace ns_InvestmentMade_NotifyOfInvestmentMade {
 struct Manager;
 
 Manager* InvestmentMade_QEventSource();
@@ -785,7 +764,6 @@ void InvestmentMade_NotifyOfInvestmentMade()
     Scratch scratch;
     BSTEventSource_InvestmentMade_Event_Notify(InvestmentMade_QEventSource(), &scratch);
 }
-}   // namespace ns_InvestmentMade_NotifyOfInvestmentMade
 
 // @f4 0x140e961f0
 namespace ns_ItemCrafted_RegisterSink {
@@ -836,7 +814,6 @@ void ItemCrafted_NotifyOfItemCrafted(char* apWorkbench, char* apRecipe)
 }   // namespace ns_ItemCrafted_NotifyOfItemCrafted
 
 // @f4 0x140e96280
-namespace ns_ItemPickpocketed_RegisterSink {
 struct Object;
 struct Owner;
 Owner* ItemPickpocketed_QEventSource(Object* object);
@@ -847,7 +824,6 @@ void ItemPickpocketed_RegisterSink(Object* object)
 {
     BSTEventSource_ItemPickpocketed_Event_RegisterSink(ItemPickpocketed_QEventSource(object), object);
 }
-}   // namespace ns_ItemPickpocketed_RegisterSink
 
 // @f4 0x140e962b0
 namespace ns_ItemPickpocketed_UnregisterSink {
@@ -900,7 +876,6 @@ void ItemSteal_RegisterSink(Object* object)
 }   // namespace ns_ItemSteal_RegisterSink
 
 // @f4 0x140e96340
-namespace ns_ItemSteal_UnregisterSink {
 struct Object;
 struct Owner;
 Owner* ItemSteal_QEventSource(Object* object);
@@ -911,7 +886,6 @@ void ItemSteal_UnregisterSink(Object* object)
 {
     BSTEventSource_ItemSteal_Event_UnregisterSink(ItemSteal_QEventSource(object), object);
 }
-}   // namespace ns_ItemSteal_UnregisterSink
 
 // @f4 0x140e96370
 namespace ns_ItemSteal_NotifyOfItemSteal {
@@ -954,7 +928,6 @@ void JailEscape_UnregisterSink(Object* object)
 }   // namespace ns_JailEscape_UnregisterSink
 
 // @f4 0x140e96400
-namespace ns_JailEscape_NotifyOfJailEscape {
 struct Manager;
 
 Manager* JailEscape_QEventSource();
@@ -966,7 +939,6 @@ void JailEscape_NotifyOfJailEscape()
     Scratch scratch;
     BSTEventSource_JailEscape_Event_Notify(JailEscape_QEventSource(), &scratch);
 }
-}   // namespace ns_JailEscape_NotifyOfJailEscape
 
 // @f4 0x140e96430
 namespace ns_Jailing_RegisterSink {
@@ -1012,7 +984,6 @@ void Jailing_NotifyOfJailing()
 }   // namespace ns_Jailing_NotifyOfJailing
 
 // @f4 0x140e964c0
-namespace ns_JunkItemFound_RegisterSink {
 struct Object;
 struct Owner;
 Owner* JunkItemFound_QEventSource(Object* object);
@@ -1023,7 +994,6 @@ void JunkItemFound_RegisterSink(Object* object)
 {
     BSTEventSource_JunkItemFound_Event_RegisterSink(JunkItemFound_QEventSource(object), object);
 }
-}   // namespace ns_JunkItemFound_RegisterSink
 
 // @f4 0x140e964f0
 namespace ns_JunkItemFound_UnregisterSink {
@@ -1066,7 +1036,6 @@ void LevelIncrease_RegisterSink(Object* object)
 }   // namespace ns_LevelIncrease_RegisterSink
 
 // @f4 0x140e96580
-namespace ns_LevelIncrease_UnregisterSink {
 struct Object;
 struct Owner;
 Owner* LevelIncrease_QEventSource(Object* object);
@@ -1077,7 +1046,6 @@ void LevelIncrease_UnregisterSink(Object* object)
 {
     BSTEventSource_LevelIncrease_Event_UnregisterSink(LevelIncrease_QEventSource(object), object);
 }
-}   // namespace ns_LevelIncrease_UnregisterSink
 
 // @f4 0x140e965b0
 namespace ns_LevelIncrease_NotifyOfLevelIncrease {
@@ -1120,7 +1088,6 @@ void LocationMarkerArrayUpdate_UnregisterSink(Object* object)
 }   // namespace ns_LocationMarkerArrayUpdate_UnregisterSink
 
 // @f4 0x140e96640
-namespace ns_LocationMarkerArrayUpdate_NotifyOfLocationMarkerArrayUpdate {
 class ByteHandler;
 ByteHandler* LocationMarkerArrayUpdate_QEventSource();                                 // the handler
 void* BSTEventSource_LocationMarkerArrayUpdate_Event_Notify(ByteHandler* handler, uint8_t* value);    // passes it the byte
@@ -1131,7 +1098,6 @@ void* LocationMarkerArrayUpdate_NotifyOfLocationMarkerArrayUpdate(uint8_t value)
     uint8_t copy = value;
     return BSTEventSource_LocationMarkerArrayUpdate_Event_Notify(LocationMarkerArrayUpdate_QEventSource(), &copy);
 }
-}   // namespace ns_LocationMarkerArrayUpdate_NotifyOfLocationMarkerArrayUpdate
 
 // @f4 0x140e96670
 namespace ns_MineDisarmed_RegisterSink {
@@ -1177,7 +1143,6 @@ void MineDisarmed_NotifyOfMineDisarmed()
 }   // namespace ns_MineDisarmed_NotifyOfMineDisarmed
 
 // @f4 0x140e96700
-namespace ns_MysteriousStrangerVisits_RegisterSink {
 struct Object;
 struct Owner;
 Owner* MysteriousStrangerVisits_QEventSource(Object* object);
@@ -1188,7 +1153,6 @@ void MysteriousStrangerVisits_RegisterSink(Object* object)
 {
     BSTEventSource_MysteriousStrangerVisits_Event_RegisterSink(MysteriousStrangerVisits_QEventSource(object), object);
 }
-}   // namespace ns_MysteriousStrangerVisits_RegisterSink
 
 // @f4 0x140e96730
 namespace ns_MysteriousStrangerVisits_UnregisterSink {
@@ -1234,7 +1198,6 @@ void PlayerAddicted_RegisterSink(Object* object)
 }   // namespace ns_PlayerAddicted_RegisterSink
 
 // @f4 0x140e967c0
-namespace ns_PlayerAddicted_UnregisterSink {
 struct Object;
 struct Owner;
 Owner* PlayerAddicted_QEventSource(Object* object);
@@ -1245,7 +1208,6 @@ void PlayerAddicted_UnregisterSink(Object* object)
 {
     BSTEventSource_PlayerAddicted_Event_UnregisterSink(PlayerAddicted_QEventSource(object), object);
 }
-}   // namespace ns_PlayerAddicted_UnregisterSink
 
 // @f4 0x140e967f0
 namespace ns_PlayerAddicted_NotifyOfPlayerAddicted {
@@ -1308,7 +1270,6 @@ void PlayerDifficultySettingChanged_NotifyOfPlayerDifficultySettingChanged(int32
 }   // namespace ns_PlayerDifficultySettingChanged_NotifyOfPlayerDifficultySettingChanged
 
 // @f4 0x140e968b0
-namespace ns_PlayerInDialogueChanged_RegisterSink {
 struct Object;
 struct Owner;
 Owner* PlayerInDialogueChanged_QEventSource(Object* object);
@@ -1319,7 +1280,6 @@ void PlayerInDialogueChanged_RegisterSink(Object* object)
 {
     BSTEventSource_PlayerInDialogueChanged_Event_RegisterSink(PlayerInDialogueChanged_QEventSource(object), object);
 }
-}   // namespace ns_PlayerInDialogueChanged_RegisterSink
 
 // @f4 0x140e968e0
 namespace ns_PlayerInDialogueChanged_UnregisterSink {
@@ -1364,7 +1324,6 @@ void PlayerLifeStateChanged_RegisterSink(Object* object)
 }   // namespace ns_PlayerLifeStateChanged_RegisterSink
 
 // @f4 0x140e96970
-namespace ns_PlayerLifeStateChanged_UnregisterSink {
 struct Object;
 struct Owner;
 Owner* PlayerLifeStateChanged_QEventSource(Object* object);
@@ -1375,7 +1334,6 @@ void PlayerLifeStateChanged_UnregisterSink(Object* object)
 {
     BSTEventSource_PlayerLifeStateChanged_Event_UnregisterSink(PlayerLifeStateChanged_QEventSource(object), object);
 }
-}   // namespace ns_PlayerLifeStateChanged_UnregisterSink
 
 // @f4 0x140e969a0
 namespace ns_PlayerLifeStateChanged_NotifyOfPlayerLifeStateChanged {
@@ -1418,7 +1376,6 @@ void PoisonedWeapon_UnregisterSink(Object* object)
 }   // namespace ns_PoisonedWeapon_UnregisterSink
 
 // @f4 0x140e96a30
-namespace ns_PoisonedWeapon_NotifyOfPoisonedWeapon {
 struct Manager;
 
 Manager* PoisonedWeapon_QEventSource();
@@ -1430,7 +1387,6 @@ void PoisonedWeapon_NotifyOfPoisonedWeapon()
     Scratch scratch;
     BSTEventSource_PoisonedWeapon_Event_Notify(PoisonedWeapon_QEventSource(), &scratch);
 }
-}   // namespace ns_PoisonedWeapon_NotifyOfPoisonedWeapon
 
 // @f4 0x140e96a60
 namespace ns_RelationshipChange_RegisterSink {
@@ -1496,7 +1452,6 @@ void RicochetHit_RegisterSink(Object* object)
 }   // namespace ns_RicochetHit_RegisterSink
 
 // @f4 0x140e96b20
-namespace ns_RicochetHit_UnregisterSink {
 struct Object;
 struct Owner;
 Owner* RicochetHit_QEventSource(Object* object);
@@ -1507,7 +1462,6 @@ void RicochetHit_UnregisterSink(Object* object)
 {
     BSTEventSource_RicochetHit_Event_UnregisterSink(RicochetHit_QEventSource(object), object);
 }
-}   // namespace ns_RicochetHit_UnregisterSink
 
 // @f4 0x140e96b50
 namespace ns_RicochetHit_NotifyOfRicochetHit {
@@ -1553,7 +1507,6 @@ void SandmanKill_UnregisterSink(Object* object)
 }   // namespace ns_SandmanKill_UnregisterSink
 
 // @f4 0x140e96be0
-namespace ns_SandmanKill_NotifyOfSandmanKill {
 struct Manager;
 
 Manager* SandmanKill_QEventSource();
@@ -1565,7 +1518,6 @@ void SandmanKill_NotifyOfSandmanKill()
     Scratch scratch;
     BSTEventSource_SandmanKill_Event_Notify(SandmanKill_QEventSource(), &scratch);
 }
-}   // namespace ns_SandmanKill_NotifyOfSandmanKill
 
 // @f4 0x140e96c10
 namespace ns_SpeechChallengeSucceeded_RegisterSink {
@@ -1611,7 +1563,6 @@ void SpeechChallengeSucceeded_NotifyOfSpeechChallengeSucceeded()
 }   // namespace ns_SpeechChallengeSucceeded_NotifyOfSpeechChallengeSucceeded
 
 // @f4 0x140e96ca0
-namespace ns_TerminalHacked_RegisterSink {
 struct Object;
 struct Owner;
 Owner* TerminalHacked_QEventSource(Object* object);
@@ -1622,7 +1573,6 @@ void TerminalHacked_RegisterSink(Object* object)
 {
     BSTEventSource_TerminalHacked_Event_RegisterSink(TerminalHacked_QEventSource(object), object);
 }
-}   // namespace ns_TerminalHacked_RegisterSink
 
 // @f4 0x140e96cd0
 namespace ns_TerminalHacked_UnregisterSink {
@@ -1686,7 +1636,6 @@ void WeaponAttack_UnregisterSink(Object* object)
 }   // namespace ns_WeaponAttack_UnregisterSink
 
 // @f4 0x140e96d90
-namespace ns_WeaponAttack_NotifyOfWeaponAttack {
 void* WeaponAttack_QEventSource();
 void BSTEventSource_WeaponAttack_Event_Notify(void* apThis, void** apValue);
 
@@ -1695,7 +1644,6 @@ void WeaponAttack_NotifyOfWeaponAttack(void* apValue)
 	void* pValue = apValue;
 	BSTEventSource_WeaponAttack_Event_Notify(WeaponAttack_QEventSource(), &pValue);
 }
-}   // namespace ns_WeaponAttack_NotifyOfWeaponAttack
 
 // @f4 0x140e96dc0
 namespace ns_TravelMarkerStateChange_RegisterSink {
@@ -1751,7 +1699,6 @@ uint64_t TravelMarkerStateChange_NotifyOfChange(uint64_t ahMarkerRef, uint64_t a
 }   // namespace ns_TravelMarkerStateChange_NotifyOfChange
 
 // @f4 0x140e96e60
-namespace ns_FirstThirdPersonSwitch_RegisterForEvent {
 struct Object;
 struct Owner;
 Owner* FirstThirdPersonSwitch_QEventSource(Object* object);
@@ -1762,7 +1709,6 @@ void FirstThirdPersonSwitch_RegisterForEvent(Object* object)
 {
     BSTEventSource_FirstThirdPersonSwitch_Event_RegisterSink(FirstThirdPersonSwitch_QEventSource(object), object);
 }
-}   // namespace ns_FirstThirdPersonSwitch_RegisterForEvent
 
 // @f4 0x140e96e90
 namespace ns_FirstThirdPersonSwitch_UnregisterForEvent {
@@ -1985,7 +1931,6 @@ void Object::PLAYER_TARGET_LOC_LoadData(Buffer* b){b->BGSLoadGameBuffer_LoadData
 }   // namespace ns_PLAYER_TARGET_LOC_LoadData
 
 // @f4 0x140e97310
-namespace ns_PlayerCharacterQuestEvent_RegisterSink {
 struct Object;
 struct Owner;
 Owner* PlayerCharacterQuestEvent_QEventSource(Object* object);
@@ -1996,7 +1941,6 @@ void PlayerCharacterQuestEvent_RegisterSink(Object* object)
 {
     BSTEventSource_PlayerCharacterQuestEvent_Event_RegisterSink(PlayerCharacterQuestEvent_QEventSource(object), object);
 }
-}   // namespace ns_PlayerCharacterQuestEvent_RegisterSink
 
 // @f4 0x140e97340
 namespace ns_PlayerCharacterQuestEvent_UnregisterSink {
@@ -3780,7 +3724,6 @@ void PlayerCharacter::CopyToInventoryActor(Actor* inventoryActor)
 #pragma pop_macro("RESERVED_VIRTUALS_8")
 
 // @f4 0x140e9c060
-namespace ns_PlayerCharacter_CreateInventoryList {
 extern void* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 void TESObjectREFR_CreateInventoryList();
 void FavoritesManager_RegisterPlayer(void*);
@@ -3790,7 +3733,6 @@ void PlayerCharacter_CreateInventoryList()
     TESObjectREFR_CreateInventoryList();
     FavoritesManager_RegisterPlayer(BSTSingletonSDMBase_pinstanceS_FavoritesManager);
 }
-}   // namespace ns_PlayerCharacter_CreateInventoryList
 
 // @f4 0x140e9c080
 namespace ns_PlayerCharacter_DestroyInventoryList {
@@ -4117,7 +4059,6 @@ extern "C" void PlayerCharacter_ClearCellsIfTargetNotLoaded(Cls* self, void* arg
 }   // namespace ns_PlayerCharacter_ClearCellsIfTargetNotLoaded
 
 // @f4 0x140e9e490
-namespace ns_PlayerCharacter_UpdateHeadingAndLooking {
 extern void* BSTSingletonSDMBase_pinstanceS_VATS;
 void PlayerCharacter_UpdateDialogueRotation(void*);
 void PlayerCharacter_TryDialogueCamera(void*, int, int);
@@ -4129,7 +4070,6 @@ void PlayerCharacter_UpdateHeadingAndLooking(void* apArg1)
     PlayerCharacter_TryDialogueCamera(apArg1, 0, 0);
     PlayerCharacter_UpdateDialogueRotation(apArg1);
 }
-}   // namespace ns_PlayerCharacter_UpdateHeadingAndLooking
 
 // @f4 0x140e9e4d0
 namespace ns_PlayerCharacter_UpdateCamera {
@@ -7406,7 +7346,6 @@ extern "C" float PlayerCharacter_GetLevelProgressPct(Owner* self, float value)
 }   // namespace ns_PlayerCharacter_GetLevelProgressPct
 
 // @f4 0x140ea19d0
-namespace ns_PlayerCharacter_GetLevelThreshold {
 extern "C" uint16_t Actor_GetLevel();
 extern "C" float GamePlayFormulas_GetRequiredExperiencePoints(uint32_t index);
 
@@ -7417,7 +7356,6 @@ extern "C" float PlayerCharacter_GetLevelThreshold()
     float b = GamePlayFormulas_GetRequiredExperiencePoints(v);
     return a - b;
 }
-}   // namespace ns_PlayerCharacter_GetLevelThreshold
 
 // @f4 0x140ea1a10
 namespace ns_PlayerCharacter_IsReadyToLevelUp {
@@ -8917,7 +8855,6 @@ void PlayerCharacter::StopRotation()
 }   // namespace ns_PlayerCharacter_StopRotation
 
 // @f4 0x140ea3b90
-namespace ns_PlayerCharacter_SetGodMode {
 // mov byte ptr [rip -> bGodMode], cl. // src: reasoned name
 
 extern "C" { extern unsigned char bGodMode; }
@@ -8926,7 +8863,6 @@ void PlayerCharacter_SetGodMode(char v)
 {
     bGodMode = v;
 }
-}   // namespace ns_PlayerCharacter_SetGodMode
 
 // @f4 0x140ea3ba0
 namespace ns_PlayerCharacter_IsGodMode {
@@ -10450,7 +10386,6 @@ LAB:
 }   // namespace ns_PlayerCharacter_Get1stPersonSkeletonModelName
 
 // @f4 0x140ea6940
-namespace ns_PlayerCharacter_Get1stPersonGraphName {
 void AnimationSystemUtils_GetPotentialFirstPersonProject(void*, void*);
 void* BGSAnimationSystemUtils_GetProjectForActor(void*, void*);
 
@@ -10459,7 +10394,6 @@ void PlayerCharacter_Get1stPersonGraphName(void* apArg1, void* apArg2)
     void* result = BGSAnimationSystemUtils_GetProjectForActor(apArg1, apArg2);
     AnimationSystemUtils_GetPotentialFirstPersonProject(result, apArg2);
 }
-}   // namespace ns_PlayerCharacter_Get1stPersonGraphName
 
 // @f4 0x140ea6970
 namespace ns_PlayerCharacter_ResetPlayerGreetFlag {
@@ -10878,7 +10812,6 @@ bool PlayerCharacter_HasBeenAttacked(const Flags* apThis)
 }   // namespace ns_PlayerCharacter_HasBeenAttacked
 
 // @f4 0x140ea6b90
-namespace ns_PlayerCharacter_SetBeenAttacked {
 extern "C" void PlayerCharacter_SetBeenAttacked(void* rcx, uint32_t edx)
 {
     uint8_t* target = (uint8_t*)rcx + 0xdfd;
@@ -10889,7 +10822,6 @@ extern "C" void PlayerCharacter_SetBeenAttacked(void* rcx, uint32_t edx)
 
     *target = (*target & 0xdf) | shifted;
 }
-}   // namespace ns_PlayerCharacter_SetBeenAttacked
 
 // @f4 0x140ea71a0
 namespace ns_PlayerCharacter_QPlayerMarkerTrackingRef {
@@ -12157,7 +12089,6 @@ bool PlayerCharacter::CheckInBorderRegion(bool *apbOutClose) const {
 }   // namespace ns_PlayerCharacter_CheckInBorderRegion
 
 // @f4 0x140eb06b0
-namespace ns_PlayerCharacter_GetDifficultyLevel {
 extern int iDifficultySetting_G_uValue_str;
 extern uint8_t bStroud_uValue_str;
 
@@ -12173,7 +12104,6 @@ int PlayerCharacter_GetDifficultyLevel()
     }
     return (bStroud_uValue_str != 0) + 5;
 }
-}   // namespace ns_PlayerCharacter_GetDifficultyLevel
 
 // @f4 0x140eb06e0
 namespace ns_PlayerCharacter_SetDifficultyLevel {
@@ -13689,7 +13619,6 @@ uint32_t FollowerCounter::PlayerCharacter_GetNumberOfFollowers() {
 }   // namespace ns_PlayerCharacter_GetNumberOfFollowers
 
 // @f4 0x140eb19a0
-namespace ns_PlayerCharacter_ResetInsufficientChargeMessage {
 extern "C" void PlayerCharacter_ResetInsufficientChargeMessage(void* rcx, uint8_t r8)
 {
     uint8_t* target = (uint8_t*)((uint8_t*)rcx + 0xdfe);
@@ -13704,7 +13633,6 @@ extern "C" void PlayerCharacter_ResetInsufficientChargeMessage(void* rcx, uint8_
         *target &= 0x7f;
     }
 }
-}   // namespace ns_PlayerCharacter_ResetInsufficientChargeMessage
 
 // @f4 0x140eb19c0
 namespace ns_PlayerCharacter_ShowInsufficientChargeMessage {
@@ -15740,14 +15668,12 @@ void PlayerCharacter_UpdateConcussionIMod(void*, uint8_t value2)
 }   // namespace ns_PlayerCharacter_UpdateConcussionIMod
 
 // @f4 0x140eb3900
-namespace ns_PlayerCharacter_ClearLowHealthIMod {
 extern void* pLowHealthIMod;
 
 void PlayerCharacter_ClearLowHealthIMod()
 {
     pLowHealthIMod = 0;
 }
-}   // namespace ns_PlayerCharacter_ClearLowHealthIMod
 
 // @f4 0x140eb3920
 namespace ns_PlayerCharacter_AddNote {
@@ -21020,7 +20946,6 @@ bool PlayerCharacter::DrinkPotion(AlchemyItem* apPotion, unsigned int auiStackID
 }   // namespace ns_PlayerCharacter_DrinkPotion
 
 // @f4 0x140eb7f70
-namespace ns_PlayerCharacter_GetIsPlayerOwner {
 class PlayerCharacter;
 
 // src: RTTI (slot 10 of PlayerCharacter's vtable); the function's name is not known. It returns true.
@@ -21028,7 +20953,6 @@ bool PlayerCharacter_GetIsPlayerOwner(PlayerCharacter* object)
 {
     return true;
 }
-}   // namespace ns_PlayerCharacter_GetIsPlayerOwner
 
 // @f4 0x140eb7f80
 namespace ns_PlayerCharacter_AddSayOnceTopicInfo {
@@ -23266,13 +23190,11 @@ bool PlayerCharacter_GetAllowPromoteToPersistent(PlayerCharacter* object)
 }   // namespace ns_PlayerCharacter_GetAllowPromoteToPersistent
 
 // @f4 0x140eb9000
-namespace ns_PlayerCharacter_ToggleControllerSprint {
 void PlayerCharacter_ToggleControllerSprint(uint64_t self)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0xe00);
     *reinterpret_cast<uint8_t*>(self + 0xe00) = (((((~(static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(value1)))) >> 3)) << 3) ^ static_cast<uint8_t>(static_cast<uint32_t>(value1))) & 8) ^ static_cast<uint8_t>(static_cast<uint32_t>(value1)));
 }
-}   // namespace ns_PlayerCharacter_ToggleControllerSprint
 
 // @f4 0x140eb9030
 namespace ns_PlayerCharacter_UpdateHighSpeedLoadingFlag {
@@ -25645,7 +25567,6 @@ void PlayerCharacter_RequestSpellExpiredFeedback(void)
 }   // namespace ns_PlayerCharacter_RequestSpellExpiredFeedback
 
 // @f4 0x140ebaea0
-namespace ns_PlayerCharacter_ProcessSpellExpiredFeedback {
 extern uint8_t SpellExpiredFeedback_RWLock[];   // handled first and last
 extern uint8_t SpellExpiredFeedback_DataA[];   // the list taken from
 
@@ -25664,7 +25585,6 @@ void PlayerCharacter_ProcessSpellExpiredFeedback()
     }
     BSReadWriteLock_UnlockWrite(SpellExpiredFeedback_RWLock);
 }
-}   // namespace ns_PlayerCharacter_ProcessSpellExpiredFeedback
 
 // @f4 0x140ebaee0
 #pragma push_macro("V1")

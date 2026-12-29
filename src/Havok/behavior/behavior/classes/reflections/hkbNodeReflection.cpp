@@ -9,7 +9,6 @@
 #include <stdint.h>
 
 // @f4 0x1419cbe60
-namespace ns_finishLoadedObjecthkbNode {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbNode_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -19,7 +18,6 @@ void finishLoadedObjecthkbNode(void* apThis)
 	if (apThis)
 		hkbNode_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbNode
 
 // @f4 0x1419cbe80
 namespace ns_cleanupLoadedObjecthkbNode {
@@ -71,7 +69,6 @@ void* getVtablehkbNode()
 }   // namespace ns_getVtablehkbNode
 
 // @f4 0x142ae5fa0
-namespace ns_init_hkbNodeClass {
 extern unsigned char hkbNodeEnums[];
 extern unsigned char hkbNode_Members[];
 extern unsigned char hkbNodeClass[];
@@ -83,10 +80,8 @@ void init_hkbNodeClass()
 {
     hkClass_ctor(hkbNodeClass, "hkbNode", hkbBindableClass, 80, 0, 0, hkbNodeEnums, 3, hkbNode_Members, 6, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkbNodeClass
 
 // @f4 0x142ae6010
-namespace ns_init_hkbNodeTypeInfo {
 extern const char* hkbNodeTypeInfo;
 extern const char* hkbNodeTypeInfo_m_scopedName;
 extern void* hkbNodeTypeInfo_m_finishLoadedObjectFunction;
@@ -107,4 +102,3 @@ void init_hkbNodeTypeInfo()
 	hkbNodeTypeInfo_m_vtable = pType;
 	hkbNodeTypeInfo_m_size = 0x50;
 }
-}   // namespace ns_init_hkbNodeTypeInfo

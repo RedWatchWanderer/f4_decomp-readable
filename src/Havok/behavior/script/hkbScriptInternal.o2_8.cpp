@@ -4,7 +4,6 @@
 #include <emmintrin.h>
 
 // @f4 0x141a1d050
-namespace ns_hkbInternal_hks_HashTable_growArray {
 extern void hkbInternal_hks_MemoryManager_release(uint64_t, uint64_t, uint64_t, uint64_t);
 extern uint64_t hkbInternal_hks_getMemoryNoHeader(uint64_t, uint64_t, uint64_t);
 
@@ -28,7 +27,6 @@ void hkbInternal_hks_HashTable_growArray(int64_t self,int64_t s,uint32_t arraySi
   }
   return;
 }
-}   // namespace ns_hkbInternal_hks_HashTable_growArray
 
 // @f4 0x141a1d100
 namespace ns_hkbInternal_hks_HashTable_getNextArray {
@@ -498,7 +496,6 @@ void* Obj::hkbInternal_hks_BytecodeWriter_getGcPrev()
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_getGcPrev
 
 // @f4 0x141a1d5a0
-namespace ns_hkbInternal_hks_BytecodeWriter_dumpChar {
 extern void hkbInternal_hks_BytecodeWriter_dumpBlock(uint64_t, uint64_t, uint64_t);
 
 void hkbInternal_hks_BytecodeWriter_dumpChar(uint64_t self,uint8_t x)
@@ -507,7 +504,6 @@ void hkbInternal_hks_BytecodeWriter_dumpChar(uint64_t self,uint8_t x)
   hkbInternal_hks_BytecodeWriter_dumpBlock((uint64_t)(self), (uint64_t)(&x), (uint64_t)(1));
   return;
 }
-}   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpChar
 
 // @f4 0x141a1d5d0
 namespace ns_hkbInternal_hks_BytecodeWriter_dumpInt {
@@ -795,7 +791,6 @@ void hkbInternal_hks_BytecodeWriter_dumpString(BytecodeWriter* self, InternStrin
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpString
 
 // @f4 0x141a1d780
-namespace ns_hkbInternal_hks_BytecodeWriter_dumpInstructions {
 extern void hkbInternal_hks_BytecodeWriter_dumpSize(uint64_t, uint64_t);
 extern void hkbInternal_hks_BytecodeWriter_dumpVector_hkbInternal_hksInstruction(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -809,7 +804,6 @@ void hkbInternal_hks_BytecodeWriter_dumpInstructions(int64_t *self,int64_t fun)
   hkbInternal_hks_BytecodeWriter_dumpSize((uint64_t)(self), (uint64_t)(*(uint64_t *)(fun + 0x20)));
   return;
 }
-}   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpInstructions
 
 // @f4 0x141a1d7f0
 namespace ns_hkbInternal_hks_BytecodeWriter_dumpConstants {
@@ -1122,7 +1116,6 @@ void hkbInternal::hks::BytecodeWriter::dumpMethod(hkbInternal::hks::Method const
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpMethod
 
 // @f4 0x141a1df30
-namespace ns_hkbInternal_hks_BytecodeWriter_writeAlignmentBytes {
 extern void hkbInternal_hks_BytecodeWriter_dumpBlock(uint64_t, uint64_t, uint64_t);
 
 void hkbInternal_hks_BytecodeWriter_writeAlignmentBytes(int64_t self)
@@ -1131,7 +1124,6 @@ void hkbInternal_hks_BytecodeWriter_writeAlignmentBytes(int64_t self)
                 *(int64_t *)(self + 0x40)));
   return;
 }
-}   // namespace ns_hkbInternal_hks_BytecodeWriter_writeAlignmentBytes
 
 // @f4 0x141a1df60
 namespace ns_hkbInternal_hks_BytecodeWriter_updateReferencedPrototypes {

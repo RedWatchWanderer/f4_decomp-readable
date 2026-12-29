@@ -1004,8 +1004,6 @@ SettingT<INISettingCollection> bHazardDebug("bHazardDebug:Combat", false);
 }   // namespace ns_init_bHazardDebug
 
 // @f4 0x142be8950
-namespace ns_atexit_bHazardDebug {
 // src: PC_PDB_2019 0x142ab5470: bHazardDebug. One definition, two functions: its dynamic initializer 0x142ab5470 and its atexit
 // destructor 0x142be8950.
 SettingT<INISettingCollection> bHazardDebug("bHazardDebug:Combat", false);
-}   // namespace ns_atexit_bHazardDebug

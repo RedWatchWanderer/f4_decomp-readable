@@ -8,7 +8,6 @@
 #include "shared/DispatchObject.h"
 
 // @f4 0x141720f10
-namespace ns_BSIAlignBoneModifierSingleton_ctor {
 extern const char BSIAlignBoneModifierSingleton_vftable[];
 
 DispatchObject* BSIAlignBoneModifierSingleton_ctor(DispatchObject* self)
@@ -16,7 +15,6 @@ DispatchObject* BSIAlignBoneModifierSingleton_ctor(DispatchObject* self)
     self->dispatch = BSIAlignBoneModifierSingleton_vftable;
     return self;
 }
-}   // namespace ns_BSIAlignBoneModifierSingleton_ctor
 
 // @f4 0x141720f30
 namespace ns_BSIAlignBoneModifierSingleton_dtor {
@@ -34,7 +32,6 @@ void BSIAlignBoneModifierSingleton_dtor(LocalC* self)
 }   // namespace ns_BSIAlignBoneModifierSingleton_dtor
 
 // @f4 0x141720f40
-namespace ns_BSIAlignBoneModifierSingleton_scalar_deleting_dtor {
 void BSIAlignBoneModifierSingleton_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -47,4 +44,3 @@ void* BSIAlignBoneModifierSingleton_scalar_deleting_dtor(void* apArg1, int apArg
     }
     return apArg1;
 }
-}   // namespace ns_BSIAlignBoneModifierSingleton_scalar_deleting_dtor

@@ -38,7 +38,6 @@ void init_GameScript_sOnStoryPickPocketEventNameC()
 }   // namespace ns_init_GameScript_sOnStoryPickPocketEventNameC
 
 // @f4 0x142ad5070
-namespace ns_init_GameScript_sOnStoryPlayerGetsFavorEventNameC {
 class BSFixedString;
 extern BSFixedString sOnStoryPlayerGetsFavorEventNameC;
 
@@ -51,7 +50,6 @@ void init_GameScript_sOnStoryPlayerGetsFavorEventNameC()
     BSFixedString_ctor_char(&sOnStoryPlayerGetsFavorEventNameC, "OnStoryPlayerGetsFavor");
     atexit_atonexit(atexit_GameScript_sOnStoryPlayerGetsFavorEventNameC);
 }
-}   // namespace ns_init_GameScript_sOnStoryPlayerGetsFavorEventNameC
 
 // @f4 0x142ad50a0
 namespace ns_init_GameScript_sOnStoryRelationshipChangeEventNameC {
@@ -70,7 +68,6 @@ void init_GameScript_sOnStoryRelationshipChangeEventNameC()
 }   // namespace ns_init_GameScript_sOnStoryRelationshipChangeEventNameC
 
 // @f4 0x142ad50d0
-namespace ns_init_GameScript_sOnStoryRemoveFromPlayerEventNameC {
 class BSFixedString;
 extern BSFixedString sOnStoryRemoveFromPlayerEventNameC;
 
@@ -83,7 +80,6 @@ void init_GameScript_sOnStoryRemoveFromPlayerEventNameC()
     BSFixedString_ctor_char(&sOnStoryRemoveFromPlayerEventNameC, "OnStoryRemoveFromPlayer");
     atexit_atonexit(atexit_GameScript_sOnStoryRemoveFromPlayerEventNameC);
 }
-}   // namespace ns_init_GameScript_sOnStoryRemoveFromPlayerEventNameC
 
 // @f4 0x142ad5100
 namespace ns_init_GameScript_sOnStoryScriptEventNameC {
@@ -102,7 +98,6 @@ void init_GameScript_sOnStoryScriptEventNameC()
 }   // namespace ns_init_GameScript_sOnStoryScriptEventNameC
 
 // @f4 0x142ad5130
-namespace ns_init_GameScript_sOnStoryServedTimeEventNameC {
 
 extern FixedString sOnStoryServedTimeEventNameC;
 FixedString* BSFixedString_ctor_char(FixedString* target, const char* text);
@@ -114,7 +109,6 @@ void init_GameScript_sOnStoryServedTimeEventNameC()
     BSFixedString_ctor_char(&sOnStoryServedTimeEventNameC, "OnStoryServedTime");
     atexit_atonexit(atexit_GameScript_sOnStoryServedTimeEventNameC);
 }
-}   // namespace ns_init_GameScript_sOnStoryServedTimeEventNameC
 
 // @f4 0x142ad5160
 namespace ns_init_GameScript_sOnStoryTrespassEventNameC {
@@ -133,7 +127,6 @@ void init_GameScript_sOnStoryTrespassEventNameC()
 }   // namespace ns_init_GameScript_sOnStoryTrespassEventNameC
 
 // @f4 0x142ad5190
-namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptUtils {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSGameScriptUtils;
 
@@ -146,7 +139,6 @@ void init_BSScript_Constants_sSelfVarNameC_BGSGameScriptUtils()
     BSFixedString_ctor_char(&sSelfVarNameC_BGSGameScriptUtils, "self");
     atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptUtils);
 }
-}   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptUtils
 
 // @f4 0x142ad51c0
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptUtils {
@@ -165,7 +157,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptUtils()
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptUtils
 
 // @f4 0x142ad51f0
-namespace ns_init_GameScript_sStoryInfectionEventNameC {
 class BSFixedString;
 extern BSFixedString sStoryInfectionEventNameC;
 
@@ -178,7 +169,6 @@ void init_GameScript_sStoryInfectionEventNameC()
     BSFixedString_ctor_char(&sStoryInfectionEventNameC, "OnStoryInfection");
     atexit_atonexit(atexit_GameScript_sStoryInfectionEventNameC);
 }
-}   // namespace ns_init_GameScript_sStoryInfectionEventNameC
 
 // @f4 0x142ad5220
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptUtils {
@@ -196,7 +186,6 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptUtils()
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptUtils
 
 // @f4 0x142ad5250
-namespace ns_init_ScriptShared_sUserFlagConditional_BGSGameScriptUtils {
 class BSFixedString;
 extern BSFixedString sUserFlagConditional_BGSGameScriptUtils;
 
@@ -209,7 +198,6 @@ void init_ScriptShared_sUserFlagConditional_BGSGameScriptUtils()
     BSFixedString_ctor_char(&sUserFlagConditional_BGSGameScriptUtils, "conditional");
     atexit_atonexit(atexit_ScriptShared_sUserFlagConditional_BGSGameScriptUtils);
 }
-}   // namespace ns_init_ScriptShared_sUserFlagConditional_BGSGameScriptUtils
 
 // @f4 0x142ad52e0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSGameScriptUtils {
@@ -227,7 +215,6 @@ void init_bhkConvert_vBS2HkScaleSC_BGSGameScriptUtils()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSGameScriptUtils
 
 // @f4 0x142ad5310
-namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSGameScriptUtils {
 extern float fHk2BSScaleSC_BGSGameScriptUtils;
 extern float vHk2BSScaleSC_BGSGameScriptUtils;
 extern float vHk2BSScaleSC_m128_f32_1_BGSGameScriptUtils;
@@ -239,7 +226,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSGameScriptUtils()
 	vHk2BSScaleSC_m128_f32_1_BGSGameScriptUtils = fHk2BSScaleSC_BGSGameScriptUtils;
 	vHk2BSScaleSC_m128_f32_2_BGSGameScriptUtils = fHk2BSScaleSC_BGSGameScriptUtils;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSGameScriptUtils
 
 // @f4 0x142bf7b30
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptUtils {
@@ -264,14 +250,12 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptUtils
 
 // @f4 0x142bf7bc0
-namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptUtils {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sBaseObjectNameC_BGSGameScriptUtils;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptUtils() { BSFixedString_dtor(&sBaseObjectNameC_BGSGameScriptUtils); }
-}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptUtils
 
 // @f4 0x142bf7bd0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptUtils {
@@ -284,14 +268,12 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptUtils() { BSFixedSt
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptUtils
 
 // @f4 0x142bf7be0
-namespace ns_atexit_GameScript_sNoneObjNameC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sNoneObjNameC;
 void BSFixedString_dtor(void *object);
 
 void atexit_GameScript_sNoneObjNameC() { BSFixedString_dtor(&sNoneObjNameC); }
-}   // namespace ns_atexit_GameScript_sNoneObjNameC
 
 // @f4 0x142bf7bf0
 namespace ns_atexit_GameScript_sOnStoryActivateActorEventNameC {
@@ -304,14 +286,12 @@ void atexit_GameScript_sOnStoryActivateActorEventNameC() { BSFixedString_dtor(&s
 }   // namespace ns_atexit_GameScript_sOnStoryActivateActorEventNameC
 
 // @f4 0x142bf7c00
-namespace ns_atexit_GameScript_sOnStoryActorAttachEventNameC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sOnStoryActorAttachEventNameC;
 void BSFixedString_dtor(void *object);
 
 void atexit_GameScript_sOnStoryActorAttachEventNameC() { BSFixedString_dtor(&sOnStoryActorAttachEventNameC); }
-}   // namespace ns_atexit_GameScript_sOnStoryActorAttachEventNameC
 
 // @f4 0x142bf7c10
 namespace ns_atexit_GameScript_sOnStoryAddToPlayerEventNameC {
@@ -324,14 +304,12 @@ void atexit_GameScript_sOnStoryAddToPlayerEventNameC() { BSFixedString_dtor(&sOn
 }   // namespace ns_atexit_GameScript_sOnStoryAddToPlayerEventNameC
 
 // @f4 0x142bf7c20
-namespace ns_atexit_GameScript_sOnStoryArrestEventNameC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sOnStoryArrestEventNameC;
 void BSFixedString_dtor(void *object);
 
 void atexit_GameScript_sOnStoryArrestEventNameC() { BSFixedString_dtor(&sOnStoryArrestEventNameC); }
-}   // namespace ns_atexit_GameScript_sOnStoryArrestEventNameC
 
 // @f4 0x142bf7c30
 namespace ns_atexit_GameScript_sOnStoryAssaultActorEventNameC {
@@ -344,14 +322,12 @@ void atexit_GameScript_sOnStoryAssaultActorEventNameC() { BSFixedString_dtor(&sO
 }   // namespace ns_atexit_GameScript_sOnStoryAssaultActorEventNameC
 
 // @f4 0x142bf7c40
-namespace ns_atexit_GameScript_sOnStoryAttractionObjectEventNameC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sOnStoryAttractionObjectEventNameC;
 void BSFixedString_dtor(void *object);
 
 void atexit_GameScript_sOnStoryAttractionObjectEventNameC() { BSFixedString_dtor(&sOnStoryAttractionObjectEventNameC); }
-}   // namespace ns_atexit_GameScript_sOnStoryAttractionObjectEventNameC
 
 // @f4 0x142bf7c50
 namespace ns_atexit_GameScript_sOnStoryBribeNPCEventNameC {
@@ -364,14 +340,12 @@ void atexit_GameScript_sOnStoryBribeNPCEventNameC() { BSFixedString_dtor(&sOnSto
 }   // namespace ns_atexit_GameScript_sOnStoryBribeNPCEventNameC
 
 // @f4 0x142bf7c60
-namespace ns_atexit_GameScript_sOnStoryCastMagicEventNameC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sOnStoryCastMagicEventNameC;
 void BSFixedString_dtor(void *object);
 
 void atexit_GameScript_sOnStoryCastMagicEventNameC() { BSFixedString_dtor(&sOnStoryCastMagicEventNameC); }
-}   // namespace ns_atexit_GameScript_sOnStoryCastMagicEventNameC
 
 // @f4 0x142bf7c70
 namespace ns_atexit_GameScript_sOnStoryChangeLocationEventNameC {
@@ -384,14 +358,12 @@ void atexit_GameScript_sOnStoryChangeLocationEventNameC() { BSFixedString_dtor(&
 }   // namespace ns_atexit_GameScript_sOnStoryChangeLocationEventNameC
 
 // @f4 0x142bf7c80
-namespace ns_atexit_GameScript_sOnStoryClearLocationEventNameC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sOnStoryClearLocationEventNameC;
 void BSFixedString_dtor(void *object);
 
 void atexit_GameScript_sOnStoryClearLocationEventNameC() { BSFixedString_dtor(&sOnStoryClearLocationEventNameC); }
-}   // namespace ns_atexit_GameScript_sOnStoryClearLocationEventNameC
 
 // @f4 0x142bf7c90
 namespace ns_atexit_GameScript_sOnStoryCraftItemEventNameC {
@@ -404,14 +376,12 @@ void atexit_GameScript_sOnStoryCraftItemEventNameC() { BSFixedString_dtor(&sOnSt
 }   // namespace ns_atexit_GameScript_sOnStoryCraftItemEventNameC
 
 // @f4 0x142bf7ca0
-namespace ns_atexit_GameScript_sOnStoryCrimeGoldEventNameC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sOnStoryCrimeGoldEventNameC;
 void BSFixedString_dtor(void *object);
 
 void atexit_GameScript_sOnStoryCrimeGoldEventNameC() { BSFixedString_dtor(&sOnStoryCrimeGoldEventNameC); }
-}   // namespace ns_atexit_GameScript_sOnStoryCrimeGoldEventNameC
 
 // @f4 0x142bf7cb0
 namespace ns_atexit_GameScript_sOnStoryCureEventNameC {
@@ -424,14 +394,12 @@ void atexit_GameScript_sOnStoryCureEventNameC() { BSFixedString_dtor(&sOnStoryCu
 }   // namespace ns_atexit_GameScript_sOnStoryCureEventNameC
 
 // @f4 0x142bf7cc0
-namespace ns_atexit_GameScript_sOnStoryDialogueEventNameC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sOnStoryDialogueEventNameC;
 void BSFixedString_dtor(void *object);
 
 void atexit_GameScript_sOnStoryDialogueEventNameC() { BSFixedString_dtor(&sOnStoryDialogueEventNameC); }
-}   // namespace ns_atexit_GameScript_sOnStoryDialogueEventNameC
 
 // @f4 0x142bf7cd0
 namespace ns_atexit_GameScript_sOnStoryDiscoverDeadBodyEventNameC {
@@ -444,14 +412,12 @@ void atexit_GameScript_sOnStoryDiscoverDeadBodyEventNameC() { BSFixedString_dtor
 }   // namespace ns_atexit_GameScript_sOnStoryDiscoverDeadBodyEventNameC
 
 // @f4 0x142bf7ce0
-namespace ns_atexit_GameScript_sOnStoryEscapeJailEventNameC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sOnStoryEscapeJailEventNameC;
 void BSFixedString_dtor(void *object);
 
 void atexit_GameScript_sOnStoryEscapeJailEventNameC() { BSFixedString_dtor(&sOnStoryEscapeJailEventNameC); }
-}   // namespace ns_atexit_GameScript_sOnStoryEscapeJailEventNameC
 
 // @f4 0x142bf7cf0
 namespace ns_atexit_GameScript_sOnStoryFlatterNPCEventNameC {
@@ -464,14 +430,12 @@ void atexit_GameScript_sOnStoryFlatterNPCEventNameC() { BSFixedString_dtor(&sOnS
 }   // namespace ns_atexit_GameScript_sOnStoryFlatterNPCEventNameC
 
 // @f4 0x142bf7d00
-namespace ns_atexit_GameScript_sOnStoryHackTerminalEventNameC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sOnStoryHackTerminalEventNameC;
 void BSFixedString_dtor(void *object);
 
 void atexit_GameScript_sOnStoryHackTerminalEventNameC() { BSFixedString_dtor(&sOnStoryHackTerminalEventNameC); }
-}   // namespace ns_atexit_GameScript_sOnStoryHackTerminalEventNameC
 
 // @f4 0x142bf7d10
 namespace ns_atexit_GameScript_sOnStoryHelloEventNameC {
@@ -484,14 +448,12 @@ void atexit_GameScript_sOnStoryHelloEventNameC() { BSFixedString_dtor(&sOnStoryH
 }   // namespace ns_atexit_GameScript_sOnStoryHelloEventNameC
 
 // @f4 0x142bf7d20
-namespace ns_atexit_GameScript_sOnStoryIncreaseLevelEventNameC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sOnStoryIncreaseLevelEventNameC;
 void BSFixedString_dtor(void *object);
 
 void atexit_GameScript_sOnStoryIncreaseLevelEventNameC() { BSFixedString_dtor(&sOnStoryIncreaseLevelEventNameC); }
-}   // namespace ns_atexit_GameScript_sOnStoryIncreaseLevelEventNameC
 
 // @f4 0x142bf7d30
 namespace ns_atexit_GameScript_sOnStoryIntimidateNPCEventNameC {
@@ -507,7 +469,6 @@ void DestroyOnStoryIntimidateNPCString()
 }   // namespace ns_atexit_GameScript_sOnStoryIntimidateNPCEventNameC
 
 // @f4 0x142bf7d40
-namespace ns_atexit_GameScript_sOnStoryIronSightsEventNameC {
 class BSFixedString;
 extern BSFixedString sOnStoryIronSightsEventNameC;
 void BSFixedString_dtor(BSFixedString* string);
@@ -517,7 +478,6 @@ void DestroyOnStoryIronSightsString()
 {
     BSFixedString_dtor(&sOnStoryIronSightsEventNameC);
 }
-}   // namespace ns_atexit_GameScript_sOnStoryIronSightsEventNameC
 
 // @f4 0x142bf7d50
 namespace ns_atexit_GameScript_sOnStoryJailEventNameC {
@@ -533,7 +493,6 @@ void DestroyOnStoryJailString()
 }   // namespace ns_atexit_GameScript_sOnStoryJailEventNameC
 
 // @f4 0x142bf7d60
-namespace ns_atexit_GameScript_sOnStoryKillActorEventNameC {
 class BSFixedString;
 extern BSFixedString sOnStoryKillActorEventNameC;
 void BSFixedString_dtor(BSFixedString* string);
@@ -543,7 +502,6 @@ void DestroyOnStoryKillActorString()
 {
     BSFixedString_dtor(&sOnStoryKillActorEventNameC);
 }
-}   // namespace ns_atexit_GameScript_sOnStoryKillActorEventNameC
 
 // @f4 0x142bf7d70
 namespace ns_atexit_GameScript_sOnStoryLocationLoadedEventNameC {
@@ -559,7 +517,6 @@ void DestroyOnStoryLocationLoadedString()
 }   // namespace ns_atexit_GameScript_sOnStoryLocationLoadedEventNameC
 
 // @f4 0x142bf7d80
-namespace ns_atexit_GameScript_sOnStoryMineExplosionEventNameC {
 class BSFixedString;
 extern BSFixedString sOnStoryMineExplosionEventNameC;
 void BSFixedString_dtor(BSFixedString* string);
@@ -569,7 +526,6 @@ void DestroyOnStoryMineExplosionString()
 {
     BSFixedString_dtor(&sOnStoryMineExplosionEventNameC);
 }
-}   // namespace ns_atexit_GameScript_sOnStoryMineExplosionEventNameC
 
 // @f4 0x142bf7d90
 namespace ns_atexit_GameScript_sOnStoryNewVoicePowerEventNameC {
@@ -585,7 +541,6 @@ void DestroyOnStoryNewVoicePowerString()
 }   // namespace ns_atexit_GameScript_sOnStoryNewVoicePowerEventNameC
 
 // @f4 0x142bf7da0
-namespace ns_atexit_GameScript_sOnStoryPayFineEventNameC {
 class BSFixedString;
 extern BSFixedString sOnStoryPayFineEventNameC;
 void BSFixedString_dtor(BSFixedString* string);
@@ -595,7 +550,6 @@ void DestroyOnStoryPayFineString()
 {
     BSFixedString_dtor(&sOnStoryPayFineEventNameC);
 }
-}   // namespace ns_atexit_GameScript_sOnStoryPayFineEventNameC
 
 // @f4 0x142bf7db0
 namespace ns_atexit_GameScript_sOnStoryPickLockEventNameC {
@@ -611,7 +565,6 @@ void DestroyOnStoryPickLockString()
 }   // namespace ns_atexit_GameScript_sOnStoryPickLockEventNameC
 
 // @f4 0x142bf7dc0
-namespace ns_atexit_GameScript_sOnStoryPickPocketEventNameC {
 class BSFixedString;
 extern BSFixedString sOnStoryPickPocketEventNameC;
 void BSFixedString_dtor(BSFixedString* string);
@@ -621,7 +574,6 @@ void DestroyOnStoryPickpocketString()
 {
     BSFixedString_dtor(&sOnStoryPickPocketEventNameC);
 }
-}   // namespace ns_atexit_GameScript_sOnStoryPickPocketEventNameC
 
 // @f4 0x142bf7dd0
 namespace ns_atexit_GameScript_sOnStoryPlayerGetsFavorEventNameC {
@@ -637,7 +589,6 @@ void DestroyOnStoryPlayerGetsFavorString()
 }   // namespace ns_atexit_GameScript_sOnStoryPlayerGetsFavorEventNameC
 
 // @f4 0x142bf7de0
-namespace ns_atexit_GameScript_sOnStoryRelationshipChangeEventNameC {
 class BSFixedString;
 extern BSFixedString sOnStoryRelationshipChangeEventNameC;
 void BSFixedString_dtor(BSFixedString* string);
@@ -647,7 +598,6 @@ void DestroyOnStoryRelationshipChangeString()
 {
     BSFixedString_dtor(&sOnStoryRelationshipChangeEventNameC);
 }
-}   // namespace ns_atexit_GameScript_sOnStoryRelationshipChangeEventNameC
 
 // @f4 0x142bf7df0
 namespace ns_atexit_GameScript_sOnStoryRemoveFromPlayerEventNameC {
@@ -663,7 +613,6 @@ void DestroyOnStoryRemoveFromPlayerString()
 }   // namespace ns_atexit_GameScript_sOnStoryRemoveFromPlayerEventNameC
 
 // @f4 0x142bf7e00
-namespace ns_atexit_GameScript_sOnStoryScriptEventNameC {
 class BSFixedString;
 extern BSFixedString sOnStoryScriptEventNameC;
 void BSFixedString_dtor(BSFixedString* string);
@@ -673,7 +622,6 @@ void DestroyOnStoryScriptString()
 {
     BSFixedString_dtor(&sOnStoryScriptEventNameC);
 }
-}   // namespace ns_atexit_GameScript_sOnStoryScriptEventNameC
 
 // @f4 0x142bf7e10
 namespace ns_atexit_GameScript_sOnStoryServedTimeEventNameC {
@@ -689,7 +637,6 @@ void DestroyOnStoryServedTimeString()
 }   // namespace ns_atexit_GameScript_sOnStoryServedTimeEventNameC
 
 // @f4 0x142bf7e20
-namespace ns_atexit_GameScript_sOnStoryTrespassEventNameC {
 class BSFixedString;
 extern BSFixedString sOnStoryTrespassEventNameC;
 void BSFixedString_dtor(BSFixedString* string);
@@ -699,7 +646,6 @@ void DestroyOnStoryTrespassString()
 {
     BSFixedString_dtor(&sOnStoryTrespassEventNameC);
 }
-}   // namespace ns_atexit_GameScript_sOnStoryTrespassEventNameC
 
 // @f4 0x142bf7e30
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptUtils {
@@ -715,7 +661,6 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptUtils()
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptUtils
 
 // @f4 0x142bf7e40
-namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptUtils {
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSGameScriptUtils;
 void BSFixedString_dtor(BSFixedString* string);
@@ -725,7 +670,6 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptUtils()
 {
     BSFixedString_dtor(&sStateVarNameC_BGSGameScriptUtils);
 }
-}   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptUtils
 
 // @f4 0x142bf7e50
 namespace ns_atexit_GameScript_sStoryInfectionEventNameC {
@@ -741,7 +685,6 @@ void DestroyOnStoryInfectionString()
 }   // namespace ns_atexit_GameScript_sStoryInfectionEventNameC
 
 // @f4 0x142bf7e60
-namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptUtils {
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptUtils;
 void BSFixedString_dtor(void *object);
 
@@ -749,7 +692,6 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptUtils()
 {
     BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BGSGameScriptUtils);
 }
-}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptUtils
 
 // @f4 0x142bf7e70
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSGameScriptUtils {

@@ -600,7 +600,6 @@ int BGSConveyorBelt_lambda_9ecf11c3_operator_call(Ctx* ctx, Arg* arg)
 }   // namespace ns_BGSConveyorBelt_lambda_9ecf11c3_operator_call
 
 // @f4 0x140057890
-namespace ns_BGSConveyorBelt_lambda_1365669b_operator_call {
 uint64_t bhkNPCollisionObject_AccessWorld(uint64_t);
 uint64_t BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(uint64_t, uint64_t, uint64_t, uint32_t);
 
@@ -614,7 +613,6 @@ uint32_t BGSConveyorBelt_lambda_1365669b_operator_call(uint64_t self, uint64_t a
     BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(value2, callResult1, apColObj, 0);
     return 0;
 }
-}   // namespace ns_BGSConveyorBelt_lambda_1365669b_operator_call
 
 // @f4 0x140057a30
 namespace ns_BGSConveyorBelt_lambda_36ad8108_operator_call {
@@ -669,7 +667,6 @@ bool BGSConveyorBelt_lambda_d1f26e28_operator_call(void* context, ManagedObject*
 }   // namespace ns_BGSConveyorBelt_lambda_d1f26e28_operator_call
 
 // @f4 0x140057b90
-namespace ns_BGSConveyorBelt_lambda_d1f26e28_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -686,7 +683,6 @@ bool BGSConveyorBelt_lambda_d1f26e28_helper_func_cdecl(ManagedObject* const& obj
     }
     return true;
 }
-}   // namespace ns_BGSConveyorBelt_lambda_d1f26e28_helper_func_cdecl
 
 // @f4 0x140057c10
 namespace ns_BGSConveyorBelt_lambda_92d99a07_operator_call {
@@ -1149,7 +1145,6 @@ const void** AutoRegisterCreator_BGSConveyorBeltConveyorBelt(const void** creato
 }   // namespace ns_AutoRegisterCreator_ctor_BGSConveyorBelt
 
 // @f4 0x1400582f0
-namespace ns_AutoRegisterFactory_ctor_BGSConveyorBelt {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSConveyorBelt::ConveyorBelt, InitActionI>, BSTCreateFactoryManager<unsigned int, InitActionI, 16>>
 extern const void* const AutoRegisterFactory_vftable_BGSConveyorBelt;
 
@@ -1165,7 +1160,6 @@ const void** AutoRegisterFactory_BGSConveyorBeltConveyorBelt(const void** creato
     BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSConveyorBelt_2(static_cast<char*>(BSTSingletonImplicit_QInstance_InitActionI()) + 8, key, &self);
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_BGSConveyorBelt
 
 // @f4 0x140058430
 namespace ns_BGSConveyorBelt_ConveyorBelt_ctor {
@@ -1590,7 +1584,6 @@ IBSTCreator<InitActionI>* IBSTCreator_InitActionI_scalar_deleting_dtor(IBSTCreat
 #pragma pop_macro("IBST_CREATOR_DECLARED")
 
 // @f4 0x140058a30
-namespace ns_BGSConveyorBelt_ConveyorBelt_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSConveyorBelt_ConveyorBelt_dtor(void*, int);
@@ -1610,7 +1603,6 @@ void* BGSConveyorBelt_ConveyorBelt_scalar_deleting_dtor(void* apArg1, int apArg2
     }
     return apArg1;
 }
-}   // namespace ns_BGSConveyorBelt_ConveyorBelt_scalar_deleting_dtor
 
 // @f4 0x140058a90
 namespace ns_InitActionI_scalar_deleting_dtor {
@@ -3001,7 +2993,6 @@ void hkRefPtr_hknpLinearSurfaceVelocity_setAndDontIncrementRefCount(Obj** self, 
 }   // namespace ns_hkRefPtr_hknpLinearSurfaceVelocity_setAndDontIncrementRefCount
 
 // @f4 0x1429a2a70
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConveyorBelt {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConveyorBelt();
 int atexit_atonexit(void (*fn)());
 
@@ -3010,7 +3001,6 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConveyorBel
 {
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConveyorBelt);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConveyorBelt
 
 // @f4 0x1429a2a80
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConveyorBelt {
@@ -3057,7 +3047,6 @@ int init_BGSConveyorBelt_ConveyorBeltsNodeNameSC()
 }   // namespace ns_init_BGSConveyorBelt_ConveyorBeltsNodeNameSC
 
 // @f4 0x1429a2af0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSConveyorBelt {
 extern unsigned char EmptyIdentifierSC_BGSConveyorBelt[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3065,7 +3054,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSConveyorBelt()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSConveyorBelt, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSConveyorBelt
 
 // @f4 0x1429a2b00
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSConveyorBelt {
@@ -3163,13 +3151,11 @@ void init_bhkConvert_vHk2BSScaleSC_BGSConveyorBelt()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSConveyorBelt
 
 // @f4 0x142b52990
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConveyorBelt {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConveyorBelt()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConveyorBelt
 
 // @f4 0x142b529a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConveyorBelt {
@@ -3201,7 +3187,6 @@ void atexit_BGSConveyorBelt_ConveyorBeltsNodeNameSC() { BSFixedString_dtor(&Conv
 }   // namespace ns_atexit_BGSConveyorBelt_ConveyorBeltsNodeNameSC
 
 // @f4 0x142b529d0
-namespace ns_atexit_BGSConveyorBelt_registerConveyorBelt {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_InitActionI_vftable;
@@ -3211,4 +3196,3 @@ void atexit_BGSConveyorBelt_registerConveyorBelt()
 {
     BGSConveyorBelt_registerConveyorBelt = &IBSTCreator_InitActionI_vftable;
 }
-}   // namespace ns_atexit_BGSConveyorBelt_registerConveyorBelt

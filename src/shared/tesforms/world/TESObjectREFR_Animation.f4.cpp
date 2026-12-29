@@ -979,8 +979,6 @@ SettingT<INISettingCollection> bFileControllerOnRoot("bFileControllerOnRoot:Test
 }   // namespace ns_init_bFileControllerOnRoot
 
 // @f4 0x142b6a400
-namespace ns_atexit_bFileControllerOnRoot {
 // src: PC_PDB_2019 0x1429ce110: bFileControllerOnRoot. One definition, two functions: its dynamic initializer 0x1429ce110 and its atexit
 // destructor 0x142b6a400.
 SettingT<INISettingCollection> bFileControllerOnRoot("bFileControllerOnRoot:TestAllCells", true);
-}   // namespace ns_atexit_bFileControllerOnRoot

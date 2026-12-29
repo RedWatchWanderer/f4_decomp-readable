@@ -213,7 +213,6 @@ void* hkxAnimatedMatrix::hkxAnimatedMatrix_scalar_deleting_dtor(uint32_t flags)
 }   // namespace ns_hkxAnimatedMatrix_scalar_deleting_dtor
 
 // @f4 0x142aead80
-namespace ns_init_hkxAnimatedMatrixClass {
 extern unsigned char hkxAnimatedMatrixClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkxAnimatedMatrixClass[];
@@ -224,7 +223,6 @@ void init_hkxAnimatedMatrixClass()
 {
     hkClass_ctor(hkxAnimatedMatrixClass, "hkxAnimatedMatrix", hkReferencedObjectClass_2, 40, 0, 0, 0, 0, hkxAnimatedMatrixClass_Members, 2, 0, 0, 0, 2);
 }
-}   // namespace ns_init_hkxAnimatedMatrixClass
 
 // @f4 0x142aeadf0
 namespace ns_init_hkxAnimatedMatrixClass_Members {

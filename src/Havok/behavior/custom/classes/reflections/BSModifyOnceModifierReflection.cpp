@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x141df1a00
-namespace ns_finishLoadedObjectBSModifyOnceModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSModifyOnceModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +12,6 @@ void finishLoadedObjectBSModifyOnceModifier(void* apThis)
 	if (apThis)
 		BSModifyOnceModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSModifyOnceModifier
 
 // @f4 0x141df1a20
 namespace ns_cleanupLoadedObjectBSModifyOnceModifier {
@@ -77,7 +75,6 @@ void init_BSModifyOnceModifierClass()
 }   // namespace ns_init_BSModifyOnceModifierClass
 
 // @f4 0x142b07cb0
-namespace ns_init_BSModifyOnceModifierTypeInfo {
 extern const void* BSModifyOnceModifierTypeInfo;
 extern const void* BSModifyOnceModifierTypeInfo_m_scopedName;
 extern void (*BSModifyOnceModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -100,4 +97,3 @@ void init_BSModifyOnceModifierTypeInfo()
 	BSModifyOnceModifierTypeInfo_m_vtable = pResult;
 	BSModifyOnceModifierTypeInfo_m_size = 0x80;
 }
-}   // namespace ns_init_BSModifyOnceModifierTypeInfo

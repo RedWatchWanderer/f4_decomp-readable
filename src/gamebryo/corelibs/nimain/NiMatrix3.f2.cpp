@@ -464,7 +464,6 @@ bool NiMatrix3::Tridiagonal(float* const afDiag, float* const afSubd)
 }   // namespace ns_NiMatrix3_Tridiagonal
 
 // @f4 0x141b92ed0
-namespace ns_NiMatrix3_QLAlgorithm {
 bool NiMatrix3_QLAlgorithm(float basis[][4], float diagonal[3], float subdiagonal[2]) {
     for (int iteration = 0; iteration < 32; ++iteration) {
         float c, s, previous, sum;
@@ -598,4 +597,3 @@ bool NiMatrix3_QLAlgorithm(float basis[][4], float diagonal[3], float subdiagona
     }
     return false;
 }
-}   // namespace ns_NiMatrix3_QLAlgorithm

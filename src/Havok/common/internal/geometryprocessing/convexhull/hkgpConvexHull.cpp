@@ -380,7 +380,6 @@ void hkgpConvexHull_deleteUserObject(int64_t self)
 }   // namespace ns_hkgpConvexHull_deleteUserObject
 
 // @f4 0x141811b40
-namespace ns_hkgpConvexHull_build_hkVector4f {
 extern void hkgpConvexHullImpl_build(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hkgpConvexHull_build_hkVector4f(int64_t self,uint64_t points,uint64_t numPoints,uint32_t *config)
@@ -395,7 +394,6 @@ void hkgpConvexHull_build_hkVector4f(int64_t self,uint64_t points,uint64_t numPo
   hkgpConvexHullImpl_build((uint64_t)(*(uint64_t *)&((fields::hkgpConvexHull *)self)->m_data), (uint64_t)(points), (uint64_t)(numPoints), (uint64_t)(0), (uint64_t)(0));
   return;
 }
-}   // namespace ns_hkgpConvexHull_build_hkVector4f
 
 // @f4 0x141811b90
 namespace ns_hkgpConvexHull_build_hkStridedVertices {
@@ -1088,13 +1086,11 @@ int hkgpConvexHull_819460::getIndex(Vertex const* vertex) const
 }   // namespace ns_hkgpConvexHull_getIndex_Vertex
 
 // @f4 0x141819520
-namespace ns_hkgpConvexHull_getNext_Vertex {
 // src: PC_PDB_2019 0x141819520  hkgpConvexHull::getNext
 void* hkgpConvexHull_getNext_Vertex(void* self, void* vertex)
 {
     return *(void**)vertex;
 }
-}   // namespace ns_hkgpConvexHull_getNext_Vertex
 
 // @f4 0x141819530
 namespace ns_hkgpConvexHull_getPosition {
@@ -1496,7 +1492,6 @@ hkSimdFloat32 hkgpConvexHull::getMaxWidth() const
 }   // namespace ns_hkgpConvexHull_getMaxWidth
 
 // @f4 0x1418199a0
-namespace ns_hkgpConvexHull_getWidthBounds {
 struct Obj;
 
 void hkgpConvexHull_getOrientedBoundingBox(Obj* obj, __m128* out, __m128* scratch);
@@ -1541,7 +1536,6 @@ void hkgpConvexHull_getWidthBounds(Obj* obj, __m128* minOut, __m128* maxOut)
         *maxOut = _mm_max_ps(currentMax, h2);
     }
 }
-}   // namespace ns_hkgpConvexHull_getWidthBounds
 
 // @f4 0x141819ab0
 namespace ns_hkgpConvexHull_getMinimumDistanceFromPlane {
@@ -3437,7 +3431,6 @@ hkSphere* hkMemoryAllocator_bufAlloc_hkSphere(hkMemoryAllocator& alloc, int& cou
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkSphere
 
 // @f4 0x14181d260
-namespace ns_hkAlgorithm_explicitStackQuickSort_uint_less_hkgpConvexHull {
 // src: PC_PDB_2019 0x14181d260
 
 void __cdecl LocalF4(uint32_t* arr, int count) {
@@ -3502,7 +3495,6 @@ void __cdecl LocalF4(uint32_t* arr, int count) {
         --sp;
     } while (sp >= 0);
 }
-}   // namespace ns_hkAlgorithm_explicitStackQuickSort_uint_less_hkgpConvexHull
 
 // @f4 0x14181d650
 namespace ns_hkgpTopology_Edge_applyFan_FanVolume {
@@ -4930,7 +4922,6 @@ const hkVector4f& hkgpConvexHullImpl::getCentroid<hkgpConvexHullImpl::PositionAs
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141821520
-namespace ns_hkSimdFloat32_getConstant_22 {
 extern __m128 g_vectorfConstants_22_m128_f32_0;
 
 __m128* hkSimdFloat32_getConstant_22(__m128* result)
@@ -4938,7 +4929,6 @@ __m128* hkSimdFloat32_getConstant_22(__m128* result)
     *result = g_vectorfConstants_22_m128_f32_0;
     return result;
 }
-}   // namespace ns_hkSimdFloat32_getConstant_22
 
 // @f4 0x141821530
 namespace ns_hkgpConvexHullImpl_getFarthestVertex_hkgpConvexHullImpl_PositionAsSource {
@@ -5430,7 +5420,6 @@ hkVector4f hkgpConvexHullImpl::planeFromTriangle<hkgpConvexHullImpl::PositionAsT
 }   // namespace ns_hkgpConvexHullImpl_planeFromTriangle_PositionAsTransform
 
 // @f4 0x141821e30
-namespace ns_hkAlgorithm_quickSort_SortByPlaneId {
 // src: PC_PDB_2019 0x141821e30
 
 // The element the sort orders.
@@ -5446,7 +5435,6 @@ void hkAlgorithm_quickSort_hkgpConvexHullImpl(SortData* pArr, int iSize, Less cm
     if (iSize > 1)
         hkAlgorithm_quickSortRecursive_hkgpConvexHullImpl(pArr, 0, iSize - 1, cmpLess);
 }
-}   // namespace ns_hkAlgorithm_quickSort_SortByPlaneId
 
 // @f4 0x141821e70
 namespace ns_hkAlgorithm_quickSort_SortedEdge {
@@ -6371,7 +6359,6 @@ void hkgpAbstractMeshDefinitions_List_dtor_hkgpConvexHullImpl_Triangle_hkgpConve
 }   // namespace ns_hkgpAbstractMeshDefinitions_List_dtor_hkgpConvexHullImpl_Triangle_hkgpConvexHull
 
 // @f4 0x1418242f0
-namespace ns_hkgpAbstractMeshDefinitions_List_dtor_hkgpConvexHullImpl {
 void hkGeometryProcessing_PoolAllocator_dtor_hkgpConvexHullImpl_Vertex(void*);
 void hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl(void*);
 
@@ -6380,7 +6367,6 @@ void hkgpAbstractMeshDefinitions_List_dtor_hkgpConvexHullImpl(void* apArg1)
     hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl(apArg1);
     hkGeometryProcessing_PoolAllocator_dtor_hkgpConvexHullImpl_Vertex(apArg1);
 }
-}   // namespace ns_hkgpAbstractMeshDefinitions_List_dtor_hkgpConvexHullImpl
 
 // @f4 0x141824310
 namespace ns_hkGeometryProcessing_PoolAllocator_dtor_hkgpConvexHullImpl_Triangle {
@@ -7146,7 +7132,6 @@ void hkPointerMap_dtor_hkgpConvexHullImpl_Triangle(void* apArg1)
 }   // namespace ns_hkPointerMap_dtor_hkgpConvexHullImpl_Triangle
 
 // @f4 0x141824c20
-namespace ns_hkPointerMap_hkgpConvexHullImpl_Vertex_int_hkContainerHeapAllocator_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -7156,7 +7141,6 @@ void hkPointerMap_hkgpConvexHullImpl_Vertex_int_hkContainerHeapAllocator_dtor(vo
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_hkgpConvexHullImpl_Vertex_int_hkContainerHeapAllocator_dtor
 
 // @f4 0x141824c50
 namespace ns_hkPointerMap_dtor_hkgpConvexHullImpl_Vertex {
@@ -7420,7 +7404,6 @@ void hkArrayBase_hkVector4f_operator_delete(void* p, uint64_t __formal)
 }   // namespace ns_hkArrayBase_hkVector4f_operator_delete
 
 // @f4 0x141824ed0
-namespace ns_hkgpAbstractMesh_operator_delete_hkgpConvexHullImpl {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -7434,7 +7417,6 @@ void hkgpAbstractMesh_operator_delete_hkgpConvexHullImpl(GameObject* object, uin
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkgpAbstractMesh_operator_delete_hkgpConvexHullImpl
 
 // @f4 0x141824f20
 namespace ns_hkgpConvexHull_operator_delete {
@@ -9031,7 +9013,6 @@ void call(hkArrayBase* a, hkMemoryAllocator& alloc, int n) {
 }   // namespace ns_hkArrayBase_hkArray_int_hkContainerHeapAllocator_setSize
 
 // @f4 0x1418264f0
-namespace ns_hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_Triangle_hkgpConvexHull {
 // src: PC_PDB_2019 0x1418264f0 (declaration types; members are read and written at byte offsets)
 
 uint8_t* hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Triangle(uint8_t*);
@@ -9092,7 +9073,6 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_Triangle_h
         return 0;
     }
 }
-}   // namespace ns_hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_Triangle_hkgpConvexHull
 
 // @f4 0x1418265e0
 namespace ns_hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_hkgpConvexHull_hkgpConvexHull {
@@ -9547,7 +9527,6 @@ template struct PoolAllocator<hkgpConvexHullImpl::Vertex, 32, hkContainerHeapAll
 }   // namespace ns_hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Vertex
 
 // @f4 0x141826e40
-namespace ns_hkgpConvexHullImpl_buildMassProperties {
 void hkgpConvexHullImpl_buildMassProperties_PositionAsTransform(void*, void*);
 
 void* hkgpConvexHullImpl_buildMassProperties(void* apArg1, void* apArg2)
@@ -9555,7 +9534,6 @@ void* hkgpConvexHullImpl_buildMassProperties(void* apArg1, void* apArg2)
     hkgpConvexHullImpl_buildMassProperties_PositionAsTransform(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_hkgpConvexHullImpl_buildMassProperties
 
 // @f4 0x141826e60
 namespace ns_VertexInfo_calculateDeterminant {
@@ -12647,7 +12625,6 @@ void EdgeCollapseData::setFromErrorMetrics(hkgpConvexHull* hull, unsigned int ed
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x14182df20
-namespace ns_hkMatrix4f_setMul {
 // src: PC_PDB_2019 0x14182df20
 
 void hkMatrix4f_setMul( hkMatrix4f* self, const hkMatrix4f& a, const hkMatrix4f& b )
@@ -12679,7 +12656,6 @@ void hkMatrix4f_setMul( hkMatrix4f* self, const hkMatrix4f& a, const hkMatrix4f&
 	self->setColumn<2>( col2 );
 	self->setColumn<3>( col3 );
 }
-}   // namespace ns_hkMatrix4f_setMul
 
 // @f4 0x14182e110
 namespace ns_hkArray_VertexInfo_hkContainerHeapAllocator_setSize {

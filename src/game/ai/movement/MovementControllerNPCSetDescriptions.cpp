@@ -1882,7 +1882,6 @@ Object* BSTArray_ctor_MovementControllerActiveSetDescription_Description(Object*
 }   // namespace ns_BSTArray_ctor_MovementControllerActiveSetDescription_Description
 
 // @f4 0x140f36440
-namespace ns_BSTArray_ctor_MovementControllerActiveSetDescription_1024 {
 void BSTArrayBase_ctor(void*);
 
 void* BSTArray_ctor_MovementControllerActiveSetDescription_1024(void* apArg1)
@@ -1891,10 +1890,8 @@ void* BSTArray_ctor_MovementControllerActiveSetDescription_1024(void* apArg1)
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x408);
     return apArg1;
 }
-}   // namespace ns_BSTArray_ctor_MovementControllerActiveSetDescription_1024
 
 // @f4 0x140f36470
-namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_16_ctor {
 void BSTArrayBase_ctor(void*);
 
 void* BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_16_ctor(void* apArg1)
@@ -1903,10 +1900,8 @@ void* BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_16_ctor(void* apArg1)
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x18);
     return apArg1;
 }
-}   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_16_ctor
 
 // @f4 0x140f364a0
-namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_ctor {
 void BSTArrayBase_ctor(void*);
 
 void* BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_ctor(void* apArg1)
@@ -1915,10 +1910,8 @@ void* BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_ctor(void* apArg1)
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x108);
     return apArg1;
 }
-}   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_ctor
 
 // @f4 0x140f364d0
-namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24_ctor {
 void BSTArrayBase_ctor(void*);
 
 void* BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24_ctor(void* apArg1)
@@ -1927,7 +1920,6 @@ void* BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24_ctor(void* apArg1)
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x20);
     return apArg1;
 }
-}   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24_ctor
 
 // @f4 0x140f36500
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_ctor {
@@ -1953,7 +1945,6 @@ TargetObject* BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_ctor(TargetOb
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_ctor
 
 // @f4 0x140f36530
-namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_ctor {
 void BSTArrayBase_ctor(void*);
 
 void* BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_ctor(void* apArg1)
@@ -1962,10 +1953,8 @@ void* BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_ctor(void* apArg1)
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x48);
     return apArg1;
 }
-}   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_ctor
 
 // @f4 0x140f36a00
-namespace ns_BSTSmallArray_MovementControllerActiveSetDescription_Description_8_ctor {
 void BSTArrayBase_ctor(void*);
 
 void* BSTSmallArray_MovementControllerActiveSetDescription_Description_8_ctor(void* apArg1)
@@ -1974,10 +1963,8 @@ void* BSTSmallArray_MovementControllerActiveSetDescription_Description_8_ctor(vo
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x108);
     return apArg1;
 }
-}   // namespace ns_BSTSmallArray_MovementControllerActiveSetDescription_Description_8_ctor
 
 // @f4 0x140f36a30
-namespace ns_BSTSmallArray_MovementControllerActiveSetDescription_Description_32_ctor {
 void BSTArrayBase_ctor(void*);
 
 void* BSTSmallArray_MovementControllerActiveSetDescription_Description_32_ctor(void* apArg1)
@@ -1986,10 +1973,8 @@ void* BSTSmallArray_MovementControllerActiveSetDescription_Description_32_ctor(v
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x408);
     return apArg1;
 }
-}   // namespace ns_BSTSmallArray_MovementControllerActiveSetDescription_Description_32_ctor
 
 // @f4 0x140f36a60
-namespace ns_BSTSmallArray_BSFixedString_2_ctor {
 void BSTArrayBase_ctor(void*);
 
 void* BSTSmallArray_BSFixedString_2_ctor(void* apArg1)
@@ -1998,7 +1983,6 @@ void* BSTSmallArray_BSFixedString_2_ctor(void* apArg1)
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x18);
     return apArg1;
 }
-}   // namespace ns_BSTSmallArray_BSFixedString_2_ctor
 
 // @f4 0x140f36a90
 namespace ns_BSTSmallArray_BSFixedString_3_ctor {
@@ -2048,7 +2032,6 @@ TargetObject* BSTSmallArray_BSFixedString_5_ctor(TargetObject* self) {
 }   // namespace ns_BSTSmallArray_BSFixedString_5_ctor
 
 // @f4 0x140f36af0
-namespace ns_BSTSmallArray_BSFixedString_8_ctor {
 void BSTArrayBase_ctor(void*);
 
 void* BSTSmallArray_BSFixedString_8_ctor(void* apArg1)
@@ -2057,10 +2040,8 @@ void* BSTSmallArray_BSFixedString_8_ctor(void* apArg1)
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x48);
     return apArg1;
 }
-}   // namespace ns_BSTSmallArray_BSFixedString_8_ctor
 
 // @f4 0x140f36b20
-namespace ns_BSTSmallArray_BSFixedString_32_ctor {
 void BSTArrayBase_ctor(void*);
 
 void* BSTSmallArray_BSFixedString_32_ctor(void* apArg1)
@@ -2069,7 +2050,6 @@ void* BSTSmallArray_BSFixedString_32_ctor(void* apArg1)
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x108);
     return apArg1;
 }
-}   // namespace ns_BSTSmallArray_BSFixedString_32_ctor
 
 // @f4 0x140f36b70
 namespace ns_MovementControllerActiveSetDescription_Description_ctor_MovementControllerNPCSetDescriptions {
@@ -2298,7 +2278,6 @@ void SmallArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_dtor() thr
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_dtor
 
 // @f4 0x140f36e90
-namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_256 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2321,7 +2300,6 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_2
     }
     return self;
 }
-}   // namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_256
 
 // @f4 0x140f36ee0
 namespace ns_BSPathingStreamSimpleBufferWrite_scalar_deleting_dtor {
@@ -2682,14 +2660,12 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_Allocate(Obj* self,
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_Allocate
 
 // @f4 0x140f37580
-namespace ns_BSTSmallArrayHeapAllocator_256_Allocate {
 void BSTSmallArrayHeapAllocatorCore_Allocate(void*, void*, void*, int);
 
 void BSTSmallArrayHeapAllocator_256_Allocate(void* apArg1, void* apArg2, void* apArg3)
 {
     BSTSmallArrayHeapAllocatorCore_Allocate(apArg1, apArg2, apArg3, 0x100);
 }
-}   // namespace ns_BSTSmallArrayHeapAllocator_256_Allocate
 
 // @f4 0x140f37590
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_16_Clear {
@@ -3157,7 +3133,6 @@ bool BSPathingStream_Trait_Write_BSFixedString_40(Visitor* visitor, SmallArray* 
 }   // namespace ns_BSPathingStream_Trait_Write_BSFixedString_40
 
 // @f4 0x142aaea00
-namespace ns_init_DEG_15_MovementControllerNPCSetDescriptions {
 extern float DEG_1_MovementControllerNPCSetDescriptions;
 extern float real_41700000;
 extern float DEG_15_MovementControllerNPCSetDescriptions;
@@ -3166,10 +3141,8 @@ void init_DEG_15_MovementControllerNPCSetDescriptions()
 {
 	DEG_15_MovementControllerNPCSetDescriptions = real_41700000 * DEG_1_MovementControllerNPCSetDescriptions;
 }
-}   // namespace ns_init_DEG_15_MovementControllerNPCSetDescriptions
 
 // @f4 0x142aaea20
-namespace ns_init_DEG_1_MovementControllerNPCSetDescriptions {
 extern float DEG_TO_RAD_MovementControllerNPCSetDescriptions;
 extern float DEG_1_MovementControllerNPCSetDescriptions;
 
@@ -3177,10 +3150,8 @@ void init_DEG_1_MovementControllerNPCSetDescriptions()
 {
     DEG_1_MovementControllerNPCSetDescriptions = DEG_TO_RAD_MovementControllerNPCSetDescriptions;
 }
-}   // namespace ns_init_DEG_1_MovementControllerNPCSetDescriptions
 
 // @f4 0x142aaea40
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementControllerNPCSetDescriptions {
 extern float DEG_15_MovementControllerNPCSetDescriptions;
 extern float fMaxAngleToConsiderForwardC_MovementControllerNPCSetDescriptions;
 
@@ -3188,10 +3159,8 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementControllerNPCSe
 {
     fMaxAngleToConsiderForwardC_MovementControllerNPCSetDescriptions = DEG_15_MovementControllerNPCSetDescriptions;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementControllerNPCSetDescriptions
 
 // @f4 0x142aaea60
-namespace ns_init_Movement_Constants_fSmallAngleS_MovementControllerNPCSetDescriptions {
 extern float DEG_1_MovementControllerNPCSetDescriptions;
 extern float fSmallAngleS_MovementControllerNPCSetDescriptions;
 
@@ -3199,10 +3168,8 @@ void init_Movement_Constants_fSmallAngleS_MovementControllerNPCSetDescriptions()
 {
     fSmallAngleS_MovementControllerNPCSetDescriptions = DEG_1_MovementControllerNPCSetDescriptions;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementControllerNPCSetDescriptions
 
 // @f4 0x142aaea80
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementControllerNPCSetDescriptions {
 extern float DEG_1_MovementControllerNPCSetDescriptions;
 extern float fSmallAngleSpeedS_MovementControllerNPCSetDescriptions;
 
@@ -3210,4 +3177,3 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementControllerNPCSetDescripti
 {
     fSmallAngleSpeedS_MovementControllerNPCSetDescriptions = DEG_1_MovementControllerNPCSetDescriptions;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementControllerNPCSetDescriptions

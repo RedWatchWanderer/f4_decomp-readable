@@ -54,13 +54,11 @@ void hkbDockingGenerator::activate(const hkbContext& context)
 }   // namespace ns_hkbDockingGenerator_activate
 
 // @f4 0x141ecfac0
-namespace ns_hkbDockingGenerator_getMaxNumChildren {
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int hkbDockingGenerator_getMaxNumChildren()
 {
     return 1;
 }
-}   // namespace ns_hkbDockingGenerator_getMaxNumChildren
 
 // @f4 0x141ecfad0
 namespace ns_hkbDockingGenerator_getChildren {
@@ -287,13 +285,11 @@ void hkbDockingGenerator::updateSync(const hkbContext& context)
 }   // namespace ns_hkbDockingGenerator_updateSync
 
 // @f4 0x141ed0140
-namespace ns_hkbDockingGenerator_canRecycleOutput {
 // Constant affirmative answer for the interior-cell world location query.
 bool hkbDockingGenerator_canRecycleOutput()
 {
     return true;
 }
-}   // namespace ns_hkbDockingGenerator_canRecycleOutput
 
 // @f4 0x141ed0540
 namespace ns_hkbDockingGenerator_ctor_hkFinishLoadedObjectFlag {
@@ -415,7 +411,6 @@ void hkbDockingGenerator_operator_new(unsigned long long value)
 }   // namespace ns_hkbDockingGenerator_operator_new
 
 // @f4 0x141ed0690
-namespace ns_hkbDockingGenerator_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -429,4 +424,3 @@ void hkbDockingGenerator_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbDockingGenerator_operator_delete

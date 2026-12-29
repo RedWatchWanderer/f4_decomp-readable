@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142444820
-namespace ns_little2_scanCdataSection {
 extern "C" int little2_scanCdataSection(const char* begin, const char* end, const char** out)
 {
     if (end - begin < 0xC) {
@@ -28,7 +27,6 @@ extern "C" int little2_scanCdataSection(const char* begin, const char* end, cons
     *out = p;
     return 8;
 }
-}   // namespace ns_little2_scanCdataSection
 
 // @f4 0x1424475c0
 namespace ns_little2_predefinedEntityName {
@@ -88,7 +86,6 @@ int EntityDecoder::little2_predefinedEntityName(const char* begin, const char* e
 }   // namespace ns_little2_predefinedEntityName
 
 // @f4 0x142447840
-namespace ns_little2_nameMatchesAscii {
 // Compares a narrow NUL-terminated string against a byte pair string.
 int little2_nameMatchesAscii(void* context, const char* current, const char* end, const char* narrow)
 {
@@ -102,10 +99,8 @@ int little2_nameMatchesAscii(void* context, const char* current, const char* end
     }
     return current == end;
 }
-}   // namespace ns_little2_nameMatchesAscii
 
 // @f4 0x1424480f0
-namespace ns_big2_scanCdataSection {
 enum
 {
     XML_TOK_PARTIAL = -1,
@@ -130,10 +125,8 @@ extern "C" int big2_scanCdataSection(const char* ptr, const char* end, const cha
     *nextTokPtr = ptr;
     return XML_TOK_CDATA_SECT_OPEN;
 }
-}   // namespace ns_big2_scanCdataSection
 
 // @f4 0x14244b0c0
-namespace ns_big2_nameMatchesAscii {
 int big2_nameMatchesAscii(void* unused, const uint8_t* cur, const uint8_t* end, const char* text)
 {
     while (*text) {
@@ -144,4 +137,3 @@ int big2_nameMatchesAscii(void* unused, const uint8_t* cur, const uint8_t* end, 
     }
     return cur == end;
 }
-}   // namespace ns_big2_nameMatchesAscii

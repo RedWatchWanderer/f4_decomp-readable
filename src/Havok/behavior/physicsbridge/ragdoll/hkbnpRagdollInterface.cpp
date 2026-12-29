@@ -362,12 +362,10 @@ void hkbnpRagdollInterface_removeFromWorld(Object* apArg1)
 }   // namespace ns_hkbnpRagdollInterface_removeFromWorld
 
 // @f4 0x141736e60
-namespace ns_hkbnpRagdollInterface_getPhysicsInterface {
 uint64_t hkbnpRagdollInterface_getPhysicsInterface(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_hkbnpRagdollInterface_getPhysicsInterface
 
 // @f4 0x141736e70
 namespace ns_hkbnpRagdollInterface_getRagdollData {
@@ -874,14 +872,12 @@ hkResult hkbnpRagdollInterface::addRagdollToWorld(hkbPhysicsInterface* physicsIn
 }   // namespace ns_hkbnpRagdollInterface_addRagdollToWorld
 
 // @f4 0x141737430
-namespace ns_hkbnpRagdollInterface_setDisabledRigidBodiesSize {
 void hkBitFieldBase_setSizeAndFill(void* obj, int a, int b, int c);
 
 void hkbnpRagdollInterface_setDisabledRigidBodiesSize(void* obj, int16_t value)
 {
 	hkBitFieldBase_setSizeAndFill((char*)obj + 0x40, 0, (int)value, 0);
 }
-}   // namespace ns_hkbnpRagdollInterface_setDisabledRigidBodiesSize
 
 // @f4 0x141737450
 namespace ns_hkbnpRagdollInterface_getDisabledRigidBodySize {
@@ -1417,7 +1413,6 @@ hkArray<hkRefPtr<hkReferencedObject>, hkContainerHeapAllocator>::~hkArray()
 }   // namespace ns_hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_dtor_hkbnpRagdollInterface
 
 // @f4 0x141738860
-namespace ns_hkPointerMap_hknpShape_hknpShape_hkContainerHeapAllocator_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -1427,7 +1422,6 @@ void hkPointerMap_hknpShape_hknpShape_hkContainerHeapAllocator_dtor(void* apArg1
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_hknpShape_hknpShape_hkContainerHeapAllocator_dtor
 
 // @f4 0x141738890
 namespace ns_hkRefPtr_hkbnpPhysicsInterface_dtor {
@@ -1566,7 +1560,6 @@ void hknpRagdoll_operator_new(unsigned long long value)
 }   // namespace ns_hknpRagdoll_operator_new
 
 // @f4 0x1417389c0
-namespace ns_hkbnpRagdollInterface_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1580,7 +1573,6 @@ void hkbnpRagdollInterface_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbnpRagdollInterface_operator_delete
 
 // @f4 0x141738a10
 namespace ns_hkArray_hkReferencedObject_hkContainerHeapAllocator_operator_assign {
@@ -2595,9 +2587,7 @@ uint64_t hkRefPtr_hkLocalFrame_val(const Object* object)
 }   // namespace ns_hkRefPtr_hkLocalFrame_val
 
 // @f4 0x141739860
-namespace ns_hkRefPtr_hknpRagdollData_val {
 __int64 hkRefPtr_hknpRagdollData_val(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_hkRefPtr_hknpRagdollData_val

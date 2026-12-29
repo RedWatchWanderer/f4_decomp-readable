@@ -32,7 +32,6 @@ Object* bnet_ProducerConsumerQueue_QueueInternal_ctor(Object* apArg1)
 }   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ctor
 
 // @f4 0x1425fc150
-namespace ns_bnet_ProducerConsumerQueue_QueueInternal_dtor {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void std_vector_Tidy_Job();
 
@@ -41,7 +40,6 @@ void bnet_ProducerConsumerQueue_QueueInternal_dtor(void)
     std_vector_Tidy_Job();
     return;
 }
-}   // namespace ns_bnet_ProducerConsumerQueue_QueueInternal_dtor
 
 // @f4 0x1425fc920
 namespace ns_bnet_ProducerConsumerQueue_QueueInternal_Enqueue {

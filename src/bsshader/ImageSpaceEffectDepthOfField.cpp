@@ -230,11 +230,9 @@ SettingT<INIPrefSettingCollection> bDoDepthOfField("bDoDepthOfField:Imagespace",
 }   // namespace ns_init_bDoDepthOfField
 
 // @f4 0x142c0b9f0
-namespace ns_atexit_bDoDepthOfField {
 // src: PC_PDB_2019 0x142b4ff70: bDoDepthOfField. One definition, two functions: its dynamic initializer 0x142b4ff70 and its atexit
 // destructor 0x142c0b9f0.
 SettingT<INIPrefSettingCollection> bDoDepthOfField("bDoDepthOfField:Imagespace", true);
-}   // namespace ns_atexit_bDoDepthOfField
 
 // @f4 0x142c0ba30
 namespace ns_atexit_fRenderDepthMaxDepth {

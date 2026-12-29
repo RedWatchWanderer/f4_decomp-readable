@@ -757,11 +757,9 @@ SettingT<INISettingCollection> bDefaultLandscape_WetnessControl_UseScreenSpaceRe
 }   // namespace ns_init_bDefaultLandscape_WetnessControl_UseScreenSpaceReflections
 
 // @f4 0x142c091d0
-namespace ns_atexit_bDefaultLandscape_WetnessControl_UseScreenSpaceReflections {
 // src: PC_PDB_2019 0x142b4b8a0: bDefaultLandscape_WetnessControl_UseScreenSpaceReflections. One definition, two functions: its dynamic initializer 0x142b4b8a0 and its atexit
 // destructor 0x142c091d0.
 SettingT<INISettingCollection> bDefaultLandscape_WetnessControl_UseScreenSpaceReflections("bDefaultLandscape_WetnessControl_UseScreenSpaceReflections", true);
-}   // namespace ns_atexit_bDefaultLandscape_WetnessControl_UseScreenSpaceReflections
 
 // @f4 0x142c09210
 namespace ns_atexit_fDefaultLandscape_WetnessControl_EnvMapScale {
@@ -771,11 +769,9 @@ SettingT<INISettingCollection> fDefaultLandscape_WetnessControl_EnvMapScale("fDe
 }   // namespace ns_atexit_fDefaultLandscape_WetnessControl_EnvMapScale
 
 // @f4 0x142c09250
-namespace ns_atexit_fDefaultLandscape_WetnessControl_FresnelPower {
 // src: PC_PDB_2019 0x142b4b970: fDefaultLandscape_WetnessControl_FresnelPower. One definition, two functions: its dynamic initializer 0x142b4b970 and its atexit
 // destructor 0x142c09250.
 SettingT<INISettingCollection> fDefaultLandscape_WetnessControl_FresnelPower("fDefaultLandscape_WetnessControl_FresnelPower", 0.65f);
-}   // namespace ns_atexit_fDefaultLandscape_WetnessControl_FresnelPower
 
 // @f4 0x142c09290
 namespace ns_atexit_fDefaultLandscape_WetnessControl_Metalness {
@@ -785,11 +781,9 @@ SettingT<INISettingCollection> fDefaultLandscape_WetnessControl_Metalness("fDefa
 }   // namespace ns_atexit_fDefaultLandscape_WetnessControl_Metalness
 
 // @f4 0x142c092d0
-namespace ns_atexit_fDefaultLandscape_WetnessControl_SpecMin {
 // src: PC_PDB_2019 0x142b4ba50: fDefaultLandscape_WetnessControl_SpecMin. One definition, two functions: its dynamic initializer 0x142b4ba50 and its atexit
 // destructor 0x142c092d0.
 SettingT<INISettingCollection> fDefaultLandscape_WetnessControl_SpecMin("fDefaultLandscape_WetnessControl_SpecMin", 0.3f);
-}   // namespace ns_atexit_fDefaultLandscape_WetnessControl_SpecMin
 
 // @f4 0x142c09310
 namespace ns_atexit_fDefaultLandscape_WetnessControl_SpecPowerScale {
@@ -799,8 +793,6 @@ SettingT<INISettingCollection> fDefaultLandscape_WetnessControl_SpecPowerScale("
 }   // namespace ns_atexit_fDefaultLandscape_WetnessControl_SpecPowerScale
 
 // @f4 0x142c09350
-namespace ns_atexit_fDefaultLandscape_WetnessControl_SpecScale {
 // src: PC_PDB_2019 0x142b4bb30: fDefaultLandscape_WetnessControl_SpecScale. One definition, two functions: its dynamic initializer 0x142b4bb30 and its atexit
 // destructor 0x142c09350.
 SettingT<INISettingCollection> fDefaultLandscape_WetnessControl_SpecScale("fDefaultLandscape_WetnessControl_SpecScale", 0.5f);
-}   // namespace ns_atexit_fDefaultLandscape_WetnessControl_SpecScale

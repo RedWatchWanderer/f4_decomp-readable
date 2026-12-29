@@ -38,7 +38,6 @@ void bnet_CallbackWrapper_dtor_lambda_bcae189c(void* self)
 }   // namespace ns_bnet_CallbackWrapper_dtor_lambda_bcae189c
 
 // @f4 0x1425df290
-namespace ns_bnet_CallbackWrapper_dtor_lambda_c211967a {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -49,7 +48,6 @@ void bnet_CallbackWrapper_dtor_lambda_c211967a(void* self)
 {
     *(void**)self = bnet_BaseCallback_vftable;
 }
-}   // namespace ns_bnet_CallbackWrapper_dtor_lambda_c211967a
 
 // @f4 0x1425df7a0
 namespace ns_bnet_CallbackWrapper_Call_lambda_bcae189c {
@@ -60,12 +58,10 @@ void bnet_CallbackWrapper_Call_lambda_bcae189c()
 }   // namespace ns_bnet_CallbackWrapper_Call_lambda_bcae189c
 
 // @f4 0x1425df7b0
-namespace ns_bnet_CallbackWrapper_Call_lambda_c211967a {
 // Does nothing (an empty override or callback).
 void bnet_CallbackWrapper_Call_lambda_c211967a()
 {
 }
-}   // namespace ns_bnet_CallbackWrapper_Call_lambda_c211967a
 
 // @f4 0x1425df7c0
 namespace ns_bnet_CallbackWrapper_Clone_lambda_bcae189c {
@@ -252,7 +248,6 @@ void bnet_CallbackWrapper_dtor_lambda_9399aef1(void* self)
 }   // namespace ns_bnet_CallbackWrapper_dtor_lambda_9399aef1
 
 // @f4 0x1425f1d00
-namespace ns_bnet_CallbackWrapper_dtor_lambda_d7c73fab {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -263,7 +258,6 @@ void bnet_CallbackWrapper_dtor_lambda_d7c73fab(void* self)
 {
     *(void**)self = bnet_BaseCallback_vftable;
 }
-}   // namespace ns_bnet_CallbackWrapper_dtor_lambda_d7c73fab
 
 // @f4 0x1425f37f0
 namespace ns_bnet_CallbackWrapper_Call_lambda_9399aef1 {
@@ -274,12 +268,10 @@ void bnet_CallbackWrapper_Call_lambda_9399aef1()
 }   // namespace ns_bnet_CallbackWrapper_Call_lambda_9399aef1
 
 // @f4 0x1425f3800
-namespace ns_bnet_CallbackWrapper_Call_lambda_d7c73fab {
 // Does nothing (an empty override or callback).
 void bnet_CallbackWrapper_Call_lambda_d7c73fab()
 {
 }
-}   // namespace ns_bnet_CallbackWrapper_Call_lambda_d7c73fab
 
 // @f4 0x1425f3a20
 namespace ns_bnet_CallbackWrapper_Clone_lambda_9399aef1 {
@@ -456,12 +448,10 @@ void bnet_CallbackWrapper_dtor_lambda_ede56f28(void* self)
 }   // namespace ns_bnet_CallbackWrapper_dtor_lambda_ede56f28
 
 // @f4 0x1425faa30
-namespace ns_bnet_CallbackWrapper_Call_lambda_ede56f28 {
 // Does nothing (an empty override or callback).
 void bnet_CallbackWrapper_Call_lambda_ede56f28()
 {
 }
-}   // namespace ns_bnet_CallbackWrapper_Call_lambda_ede56f28
 
 // @f4 0x1425faaf0
 namespace ns_bnet_CallbackWrapper_Clone_lambda_ede56f28 {
@@ -721,7 +711,6 @@ void bnet_CallbackWrapper_dtor_lambda_4a6a5efa(void* self)
 }   // namespace ns_bnet_CallbackWrapper_dtor_lambda_4a6a5efa
 
 // @f4 0x1425fee00
-namespace ns_bnet_CallbackWrapper_dtor_lambda_934f5db8 {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -732,7 +721,6 @@ void bnet_CallbackWrapper_dtor_lambda_934f5db8(void* self)
 {
     *(void**)self = bnet_BaseCallback_vftable;
 }
-}   // namespace ns_bnet_CallbackWrapper_dtor_lambda_934f5db8
 
 // @f4 0x1425fee10
 namespace ns_bnet_CallbackWrapper_dtor_lambda_2a3d0974 {
@@ -1559,7 +1547,6 @@ void bnet_CallbackWrapper_dtor_lambda_761a9567(void* self)
 }   // namespace ns_bnet_CallbackWrapper_dtor_lambda_761a9567
 
 // @f4 0x14260b8a0
-namespace ns_bnet_CallbackWrapper_dtor_lambda_b03e91aa {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -1570,7 +1557,6 @@ void bnet_CallbackWrapper_dtor_lambda_b03e91aa(void* self)
 {
     *(void**)self = bnet_BaseCallback_vftable;
 }
-}   // namespace ns_bnet_CallbackWrapper_dtor_lambda_b03e91aa
 
 // @f4 0x14260b8b0
 namespace ns_bnet_CallbackWrapper_dtor_lambda_cb01a838 {
@@ -1587,12 +1573,10 @@ void bnet_CallbackWrapper_dtor_lambda_cb01a838(void* self)
 }   // namespace ns_bnet_CallbackWrapper_dtor_lambda_cb01a838
 
 // @f4 0x14260d740
-namespace ns_bnet_CallbackWrapper_Call_lambda_761a9567 {
 // Does nothing (an empty override or callback).
 void bnet_CallbackWrapper_Call_lambda_761a9567()
 {
 }
-}   // namespace ns_bnet_CallbackWrapper_Call_lambda_761a9567
 
 // @f4 0x14260d750
 namespace ns_bnet_CallbackWrapper_Call_lambda_b03e91aa {
@@ -1603,12 +1587,10 @@ void bnet_CallbackWrapper_Call_lambda_b03e91aa()
 }   // namespace ns_bnet_CallbackWrapper_Call_lambda_b03e91aa
 
 // @f4 0x14260d760
-namespace ns_bnet_CallbackWrapper_Call_lambda_cb01a838 {
 // Does nothing (an empty override or callback).
 void bnet_CallbackWrapper_Call_lambda_cb01a838()
 {
 }
-}   // namespace ns_bnet_CallbackWrapper_Call_lambda_cb01a838
 
 // @f4 0x14260d820
 namespace ns_bnet_CallbackWrapper_Clone_lambda_761a9567 {
@@ -1983,7 +1965,6 @@ bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor LocalCal
 }   // namespace ns_bnet_CallbackWrapper_MakePtr_lambda_52f20290
 
 // @f4 0x14264a000
-namespace ns_bnet_CallbackWrapper_ctor_4 {
 extern const void* const bnet_CallbackWrapper_vftable_lambda_588386b9[];
 extern uint8_t* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(uint8_t*, const uint8_t*);
 
@@ -1996,7 +1977,6 @@ uint8_t* CopyBoundCallback(uint8_t* dest, const uint8_t* source) {
     *reinterpret_cast<uint64_t*>(dest + 0xe80) = *reinterpret_cast<const uint64_t*>(source + 0xe80);
     return dest;
 }
-}   // namespace ns_bnet_CallbackWrapper_ctor_4
 
 // @f4 0x14264a060
 namespace ns_bnet_CallbackWrapper_ctor_5 {
@@ -2226,7 +2206,6 @@ bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackWrapper::Mak
 }   // namespace ns_bnet_CallbackWrapper_MakePtr_lambda_588386b9
 
 // @f4 0x1426bed40
-namespace ns_bnet_CallbackWrapper_dtor_lambda_bfa368bf {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -2237,7 +2216,6 @@ void bnet_CallbackWrapper_dtor_lambda_bfa368bf(void* self)
 {
     *(void**)self = bnet_BaseCallback_vftable;
 }
-}   // namespace ns_bnet_CallbackWrapper_dtor_lambda_bfa368bf
 
 // @f4 0x1426bfc80
 namespace ns_bnet_CallbackWrapper_Call_lambda_bfa368bf {

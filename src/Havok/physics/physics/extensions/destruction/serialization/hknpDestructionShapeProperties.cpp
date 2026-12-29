@@ -8,7 +8,6 @@
 #include "shared/hkObj.h"
 
 // @f4 0x141f927b0
-namespace ns_hknpDestructionShapeProperties_ctor {
 extern const char hknpDestructionShapeProperties_vftable[];
 
 DispatchObject* hknpDestructionShapeProperties_ctor(DispatchObject* self)
@@ -16,7 +15,6 @@ DispatchObject* hknpDestructionShapeProperties_ctor(DispatchObject* self)
     self->dispatch = hknpDestructionShapeProperties_vftable;
     return self;
 }
-}   // namespace ns_hknpDestructionShapeProperties_ctor
 
 // @f4 0x141f927d0
 namespace ns_hknpDestructionShapeProperties_dtor {

@@ -2816,11 +2816,9 @@ SettingT<GameSettingCollection> fSprayDecalsDistance("fSprayDecalsDistance", 64.
 }   // namespace ns_init_fSprayDecalsDistance
 
 // @f4 0x1429adfd0
-namespace ns_init_iSprayDecalsDebug {
 // src: PC_PDB_2019 0x1429adfd0: iSprayDecalsDebug. One definition, two functions: its dynamic initializer 0x1429adfd0 and its atexit
 // destructor 0x142b58d80.
 SettingT<GameSettingCollection> iSprayDecalsDebug("iSprayDecalsDebug", 0);
-}   // namespace ns_init_iSprayDecalsDebug
 
 // @f4 0x142b58d00
 namespace ns_atexit_fSprayDecalsDistance {
@@ -2830,11 +2828,9 @@ SettingT<GameSettingCollection> fSprayDecalsDistance("fSprayDecalsDistance", 64.
 }   // namespace ns_atexit_fSprayDecalsDistance
 
 // @f4 0x142b58d40
-namespace ns_atexit_fSprayDecalsGravity {
 // src: PC_PDB_2019 0x1429adf60: fSprayDecalsGravity. One definition, two functions: its dynamic initializer 0x1429adf60 and its atexit
 // destructor 0x142b58d40.
 SettingT<GameSettingCollection> fSprayDecalsGravity("fSprayDecalsGravity", 128.0f);
-}   // namespace ns_atexit_fSprayDecalsGravity
 
 // @f4 0x142b58d80
 namespace ns_atexit_iSprayDecalsDebug {

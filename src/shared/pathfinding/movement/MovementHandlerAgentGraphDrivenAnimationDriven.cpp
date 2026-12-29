@@ -277,12 +277,10 @@ unsigned char MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentSaveType
 }   // namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentSaveType
 
 // @f4 0x140282ea0
-namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_UpdateLargeDelta {
 // Does nothing (an empty override or callback).
 void MovementHandlerAgentGraphDrivenAnimationDriven_UpdateLargeDelta()
 {
 }
-}   // namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_UpdateLargeDelta
 
 // @f4 0x140282eb0
 namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_SaveGame {
@@ -447,7 +445,6 @@ bool MovementHandlerAgentGraphDrivenAnimation_lambda_f54a845f_operator_call(void
 }   // namespace ns_MovementHandlerAgentGraphDrivenAnimation_lambda_f54a845f_operator_call
 
 // @f4 0x1402830a0
-namespace ns_MovementHandlerAgentGraphDrivenAnimation_lambda_f54a845f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -464,7 +461,6 @@ bool MovementHandlerAgentGraphDrivenAnimation_lambda_f54a845f_helper_func_cdecl(
     }
     return true;
 }
-}   // namespace ns_MovementHandlerAgentGraphDrivenAnimation_lambda_f54a845f_helper_func_cdecl
 
 // @f4 0x140283120
 namespace ns_MovementHandlerAgentGraphDrivenAnimation_lambda_5edcf983_operator_call {
@@ -695,7 +691,6 @@ IBSTCreator<MovementAgent>* MovementHandlerAgentGraphDrivenAnimationDrivenCreato
 }   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimationDriven
 
 // @f4 0x1402833c0
-namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimationDriven {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -721,7 +716,6 @@ void* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgent
 
     return object;
 }
-}   // namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimationDriven
 
 // @f4 0x140283410
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimationDriven {
@@ -950,7 +944,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandl
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentGraphDrivenAnimation
 
 // @f4 0x1429be9d0
-namespace ns_init_DEG_15_MovementHandlerAgentGraphDrivenAnimation {
 extern float DEG_1_MovementHandlerAgentGraphDrivenAnimation;
 extern float real_41700000;
 extern float DEG_15_MovementHandlerAgentGraphDrivenAnimation;
@@ -959,7 +952,6 @@ void init_DEG_15_MovementHandlerAgentGraphDrivenAnimation()
 {
 	DEG_15_MovementHandlerAgentGraphDrivenAnimation = real_41700000 * DEG_1_MovementHandlerAgentGraphDrivenAnimation;
 }
-}   // namespace ns_init_DEG_15_MovementHandlerAgentGraphDrivenAnimation
 
 // @f4 0x1429be9f0
 namespace ns_init_DEG_1_MovementHandlerAgentGraphDrivenAnimation {
@@ -995,7 +987,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentGra
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentGraphDrivenAnimation
 
 // @f4 0x1429beb60
-namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentGraphDrivenAnimation {
 extern float DEG_1_MovementHandlerAgentGraphDrivenAnimation;
 extern float fSmallAngleS_MovementHandlerAgentGraphDrivenAnimation;
 
@@ -1003,7 +994,6 @@ void init_Movement_Constants_fSmallAngleS_MovementHandlerAgentGraphDrivenAnimati
 {
     fSmallAngleS_MovementHandlerAgentGraphDrivenAnimation = DEG_1_MovementHandlerAgentGraphDrivenAnimation;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentGraphDrivenAnimation
 
 // @f4 0x1429beb80
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentGraphDrivenAnimation {
@@ -1068,7 +1058,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHand
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentGraphDrivenAnimation
 
 // @f4 0x142b61890
-namespace ns_atexit_autoRegisterMovementHandlerAgentGraphDrivenAnimationDriven {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_MovementAgent_vftable;
@@ -1078,7 +1067,6 @@ void atexit_autoRegisterMovementHandlerAgentGraphDrivenAnimationDriven()
 {
     autoRegisterMovementHandlerAgentGraphDrivenAnimationDriven = &IBSTCreator_MovementAgent_vftable;
 }
-}   // namespace ns_atexit_autoRegisterMovementHandlerAgentGraphDrivenAnimationDriven
 
 // @f4 0x142b618a0
 namespace ns_atexit_MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentType_typeString {

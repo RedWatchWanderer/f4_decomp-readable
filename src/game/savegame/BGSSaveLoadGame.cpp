@@ -1208,7 +1208,6 @@ void BGSSaveLoadGame_ClearChanges(char* self, uint32_t aiFormID)
 }   // namespace ns_BGSSaveLoadGame_ClearChanges
 
 // @f4 0x140cdd1c0
-namespace ns_BGSSaveLoadGame_RevertAllChanges {
 uint64_t BGSSaveLoadReferencesMap_Clear(uint64_t);
 uint64_t BGSSaveLoadGlobalData_RevertGlobalData(uint8_t);
 uint64_t BGSSaveLoadGame_RevertCurrentChanges(uint64_t, uint32_t, uint32_t);
@@ -1229,7 +1228,6 @@ uint64_t BGSSaveLoadGame_RevertAllChanges(uint64_t self)
     *reinterpret_cast<uint32_t*>(self + 0x360) = (*reinterpret_cast<const uint32_t*>(self + 0x360) & 0xfffffffdu);
     return callResult5;
 }
-}   // namespace ns_BGSSaveLoadGame_RevertAllChanges
 
 // @f4 0x140cddf50
 namespace ns_BGSSaveLoadGame_QueueSubBuffer {
@@ -2458,7 +2456,6 @@ bool BGSSaveLoadGame_lambda_650f9711_operator_call(HandleOwner* owner, void** ha
 }   // namespace ns_BGSSaveLoadGame_lambda_650f9711_operator_call
 
 // @f4 0x140ce0630
-namespace ns_BGSSaveLoadGame_lambda_5e861b37_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -2468,7 +2465,6 @@ bool BGSSaveLoadGame_lambda_5e861b37_operator_call(unsigned int* apValue, void**
 		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_BGSSaveLoadGame_lambda_5e861b37_operator_call
 
 // @f4 0x140ce06c0
 namespace ns_BGSSaveLoadGame_lambda_efbdab3c_operator_call {
@@ -3821,7 +3817,6 @@ bool BSTBTreePolicy_Search_int64(ExpiredCellNode * apNode, const __int64 & arKey
 }   // namespace ns_BSTBTreePolicy_Search_int64
 
 // @f4 0x140ce1c10
-namespace ns_BSTBTreePolicy_SetAtImpl_int64_int_ExpiredCellMapEntry_NoOpFunctor {
 struct Arg;
 void BSTBTreePolicy_InsertEntryAtRoot_int64(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
 
@@ -3830,7 +3825,6 @@ void BSTBTreePolicy_SetAtImpl_int64_int_ExpiredCellMapEntry_NoOpFunctor(Arg* a, 
 {
     BSTBTreePolicy_InsertEntryAtRoot_int64(a, b, c, d, false);
 }
-}   // namespace ns_BSTBTreePolicy_SetAtImpl_int64_int_ExpiredCellMapEntry_NoOpFunctor
 
 // @f4 0x140ce1c30
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSPointerHandle_BGSSaveLoadGame {
@@ -5003,7 +4997,6 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_int64(Output* output, SourceTable*
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_int64
 
 // @f4 0x140ce2eb0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSTScatterTableDefaultKVStorage {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -5021,7 +5014,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BSPointerHandle_Actor_BSUntypedPoint
     const size_t elementSize = 16;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSTScatterTableDefaultKVStorage
 
 // @f4 0x140ce2fd0
 namespace ns_BSTArray_BGSLoadFormData_BSTArrayHeapAllocator_Clear {
@@ -5574,7 +5566,6 @@ void EntrySet::BSTBTreePolicy_MoveToNode_int64(uint32_t index, const EntrySet& s
 }   // namespace ns_BSTBTreePolicy_MoveToNode_int64
 
 // @f4 0x140ce3820
-namespace ns_BSTBTreePolicy_NewNode_int64 {
 extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
 void* BSTBTreePolicy_NewNode_int64(void* pool)
@@ -5591,7 +5582,6 @@ void* BSTBTreePolicy_NewNode_int64(void* pool)
     *reinterpret_cast<uint32_t*>(node + 0x68) = 0;
     return node;
 }
-}   // namespace ns_BSTBTreePolicy_NewNode_int64
 
 // @f4 0x140ce3870
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_uint_BSPointerHandle_Actor {
@@ -6196,7 +6186,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSPointerHandle_BG
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSPointerHandle_BGSSaveLoadGame_2
 
 // @f4 0x140ce4310
-namespace ns_BSTBTreePolicy_ShiftRight_int64 {
 extern "C" __declspec(dllimport) int __cdecl memmove_s(void* dest, size_t destSize, const void* src, size_t count);
 
 extern "C" void BSTBTreePolicy_ShiftRight_int64(uint8_t* self, uint32_t edx, uint32_t r8d)
@@ -6215,7 +6204,6 @@ extern "C" void BSTBTreePolicy_ShiftRight_int64(uint8_t* self, uint32_t edx, uin
     uint64_t rbx = static_cast<uint64_t>(eax) + 0xa;
     memmove_s(reinterpret_cast<void*>(reinterpret_cast<uint64_t>(self) + rbx * 8), static_cast<size_t>(rdx2), reinterpret_cast<const void*>(r8b), static_cast<size_t>(rdx2));
 }
-}   // namespace ns_BSTBTreePolicy_ShiftRight_int64
 
 // @f4 0x142a9c360
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadGame {
@@ -6309,7 +6297,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadGame()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadGame
 
 // @f4 0x142a9c3f0
-namespace ns_init_DEG_15_BGSSaveLoadGame {
 extern float DEG_1_BGSSaveLoadGame;
 extern float real_41700000;
 extern float DEG_15_BGSSaveLoadGame;
@@ -6318,7 +6305,6 @@ void init_DEG_15_BGSSaveLoadGame()
 {
 	DEG_15_BGSSaveLoadGame = real_41700000 * DEG_1_BGSSaveLoadGame;
 }
-}   // namespace ns_init_DEG_15_BGSSaveLoadGame
 
 // @f4 0x142a9c410
 namespace ns_init_DEG_1_BGSSaveLoadGame {
@@ -6405,7 +6391,6 @@ void init_Movement_Constants_fSmallAngleS_BGSSaveLoadGame()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSSaveLoadGame
 
 // @f4 0x142a9c4e0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSSaveLoadGame {
 extern float DEG_1_BGSSaveLoadGame;
 extern float fSmallAngleSpeedS_BGSSaveLoadGame;
 
@@ -6413,7 +6398,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSSaveLoadGame()
 {
     fSmallAngleSpeedS_BGSSaveLoadGame = DEG_1_BGSSaveLoadGame;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSSaveLoadGame
 
 // @f4 0x142a9c500
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSSaveLoadGame {
@@ -6500,13 +6484,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadGam
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadGame
 
 // @f4 0x142bd7fb0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadGame {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadGame()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadGame
 
 // @f4 0x142bd7fc0
 namespace ns_atexit_SaveLoadInitFormsLock {

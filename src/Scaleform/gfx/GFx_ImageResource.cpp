@@ -251,14 +251,12 @@ UnkObject *Scaleform_GFx_ImageFileKeyInterface_scalar_deleting_dtor(UnkObject *o
 }   // namespace ns_Scaleform_GFx_ImageFileKeyInterface_scalar_deleting_dtor
 
 // @f4 0x1423a1d20
-namespace ns_Scaleform_GFx_ImageFileKeyInterface_AddRef {
 extern void Scaleform_RefCountImpl_AddRef(void* value);
 
 void Scaleform_GFx_ImageFileKeyInterface_AddRef(void*, void* value)
 {
     Scaleform_RefCountImpl_AddRef(value);
 }
-}   // namespace ns_Scaleform_GFx_ImageFileKeyInterface_AddRef
 
 // @f4 0x1423a1d30
 namespace ns_Scaleform_GFx_ImageResource_CreateImageFileKey {
@@ -389,13 +387,11 @@ unsigned __int64 Scaleform_GFx_ImageFileKeyInterface_GetHashCode(void*, Arg1* ap
 }   // namespace ns_Scaleform_GFx_ImageFileKeyInterface_GetHashCode
 
 // @f4 0x1423a1ea0
-namespace ns_Scaleform_GFx_ImageFileKeyInterface_GetKeyType {
 // Returns the fixed type code 2.
 int Scaleform_GFx_ImageFileKeyInterface_GetKeyType()
 {
     return 2;
 }
-}   // namespace ns_Scaleform_GFx_ImageFileKeyInterface_GetKeyType
 
 // @f4 0x1423a1eb0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageFileInfoKeyData_GetPtr {
@@ -517,17 +513,14 @@ bool ImageFileKeyInterface::KeyEquals(void* hdata, const ResourceKey& other) {
 }   // namespace ns_Scaleform_GFx_ImageFileKeyInterface_KeyEquals
 
 // @f4 0x1423a1f30
-namespace ns_Scaleform_GFx_ImageFileKeyInterface_Release {
 extern void Scaleform_RefCountImpl_Release(void* value);
 
 void Scaleform_GFx_ImageFileKeyInterface_Release(void*, void* value)
 {
     Scaleform_RefCountImpl_Release(value);
 }
-}   // namespace ns_Scaleform_GFx_ImageFileKeyInterface_Release
 
 // @f4 0x142b31ac0
-namespace ns_init_Scaleform_GFx_ImageFileKeyInterface_Instance {
 void atexit_Scaleform_GFx_ImageFileKeyInterface_Instance();
 void atexit_atonexit(void (*cleanup)());
 
@@ -536,10 +529,8 @@ void init_Scaleform_GFx_ImageFileKeyInterface_Instance()
 {
     atexit_atonexit(atexit_Scaleform_GFx_ImageFileKeyInterface_Instance);
 }
-}   // namespace ns_init_Scaleform_GFx_ImageFileKeyInterface_Instance
 
 // @f4 0x142c01b80
-namespace ns_atexit_Scaleform_GFx_ImageFileKeyInterface_Instance {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char Scaleform_GFx_ResourceKey_KeyInterface_vftable;
@@ -549,4 +540,3 @@ void atexit_Scaleform_GFx_ImageFileKeyInterface_Instance()
 {
     ImageFileKeyInterface_Instance = &Scaleform_GFx_ResourceKey_KeyInterface_vftable;
 }
-}   // namespace ns_atexit_Scaleform_GFx_ImageFileKeyInterface_Instance

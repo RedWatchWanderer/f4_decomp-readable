@@ -1882,7 +1882,6 @@ bool BGSEntryPointFunction_lambda_6ff00726_operator_call(uint32_t* key, uint64_t
 }   // namespace ns_BGSEntryPointFunction_lambda_6ff00726_operator_call
 
 // @f4 0x140562df0
-namespace ns_BGSEntryPointFunction_lambda_751befac_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -1891,7 +1890,6 @@ bool BGSEntryPointFunction_lambda_751befac_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_BGSEntryPointFunction_lambda_751befac_operator_call
 
 // @f4 0x140562e10
 namespace ns_BGSEntryPointFunction_lambda_751befac_helper_func_cdecl {
@@ -2947,7 +2945,6 @@ void BGSEntryPointFunctionDataAVAndValue_SetValue(Unk563990* obj, float value)
 }   // namespace ns_BGSEntryPointFunctionDataAVAndValue_SetValue
 
 // @f4 0x1429d3900
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEntryPointFunction {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEntryPointFunction();
 int atexit_atonexit(void (*callback)());
@@ -2964,7 +2961,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEnt
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEntryPointFunction);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEntryPointFunction
 
 // @f4 0x1429d3930
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSEntryPointFunction {
@@ -3048,7 +3044,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSEntryPointFunction()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSEntryPointFunction
 
 // @f4 0x1429d39c0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSEntryPointFunction {
 extern float fHk2BSScaleSC_BGSEntryPointFunction;
 extern float fBS2HkScaleSC_BGSEntryPointFunction;
 
@@ -3056,7 +3051,6 @@ void init_bhkConvert_fBS2HkScaleSC_BGSEntryPointFunction()
 {
     fBS2HkScaleSC_BGSEntryPointFunction = 1.0f / fHk2BSScaleSC_BGSEntryPointFunction;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSEntryPointFunction
 
 // @f4 0x1429d39e0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSEntryPointFunction {
@@ -3153,13 +3147,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEntryPoi
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEntryPointFunction
 
 // @f4 0x142b6d2b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEntryPointFunction {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEntryPointFunction()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEntryPointFunction
 
 // @f4 0x142b6d2c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEntryPointFunction {

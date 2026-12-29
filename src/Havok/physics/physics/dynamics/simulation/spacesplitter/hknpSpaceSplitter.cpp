@@ -725,7 +725,6 @@ void hknpDynamicSpaceSplitter_updateCenters(ClusterNode* node, int32_t count)
 }   // namespace ns_hknpDynamicSpaceSplitter_updateCenters
 
 // @f4 0x141778370
-namespace ns_calc4DistsSquared {
 // src: PC_PDB_2019 0x141778370
 void calc4DistsSquared(const __m128& v, const __m128& a0, const __m128& a1, const __m128& a2, const __m128& a3, __m128& distOut)
 {
@@ -751,7 +750,6 @@ void calc4DistsSquared(const __m128& v, const __m128& a0, const __m128& a1, cons
 
     distOut = _mm_add_ps(zs, _mm_add_ps(ys, xs));
 }
-}   // namespace ns_calc4DistsSquared
 
 // @f4 0x141778500
 namespace ns_hkArray_hknpSpaceSplitter_Link_hkContainerHeapAllocator_dtor {

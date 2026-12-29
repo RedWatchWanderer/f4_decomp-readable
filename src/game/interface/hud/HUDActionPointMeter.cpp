@@ -426,7 +426,6 @@ bool HUDActionPointMeter_lambda_ed686e09_operator_call(void* context, ManagedObj
 }   // namespace ns_HUDActionPointMeter_lambda_ed686e09_operator_call
 
 // @f4 0x140a03bf0
-namespace ns_HUDActionPointMeter_lambda_ed686e09_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -443,7 +442,6 @@ bool HUDActionPointMeter_lambda_ed686e09_helper_func_cdecl(ManagedObject* const&
     }
     return true;
 }
-}   // namespace ns_HUDActionPointMeter_lambda_ed686e09_helper_func_cdecl
 
 // @f4 0x140a03c70
 namespace ns_HUDActionPointMeter_lambda_7fc5fe64_operator_call {
@@ -696,7 +694,6 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingWideSubtitleEvent(L
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingWideSubtitleEvent
 
 // @f4 0x140a04050
-namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ShowingWideSubtitleEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
@@ -714,7 +711,6 @@ void BSTSingletonSDMBase_InitSDM_EventSource_ShowingWideSubtitleEvent(LazyArgume
         BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent = BSTGlobalEvent_EventSource_ShowingWideSubtitleEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingWideSubtitleEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ShowingWideSubtitleEvent
 
 // @f4 0x140a04080
 namespace ns_IsInArray_MeleeAttackJustReleasedEvent_ArrayEqualFunctor {
@@ -1831,7 +1827,6 @@ void* HUDActionPointMeter_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_HUDActionPointMeter_scalar_deleting_dtor
 
 // @f4 0x140a05520
-namespace ns_HUDModeType_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1851,7 +1846,6 @@ void* HUDModeType_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_HUDModeType_scalar_deleting_dtor
 
 // @f4 0x140a05580
 namespace ns_BSTArray_Add_MeleeAttackJustReleasedEvent {
@@ -3217,7 +3211,6 @@ void init_DEG_15_HUDActionPointMeter()
 }   // namespace ns_init_DEG_15_HUDActionPointMeter
 
 // @f4 0x142a77d60
-namespace ns_init_DEG_1_HUDActionPointMeter {
 extern float DEG_TO_RAD_HUDActionPointMeter;
 extern float DEG_1_HUDActionPointMeter;
 
@@ -3225,7 +3218,6 @@ void init_DEG_1_HUDActionPointMeter()
 {
     DEG_1_HUDActionPointMeter = DEG_TO_RAD_HUDActionPointMeter;
 }
-}   // namespace ns_init_DEG_1_HUDActionPointMeter
 
 // @f4 0x142a77d80
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDActionPointMeter {
@@ -3316,7 +3308,6 @@ void init_bhkConvert_vHk2BSScaleSC_HUDActionPointMeter()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDActionPointMeter
 
 // @f4 0x142bc7db0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActionPointMeter {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -3331,4 +3322,3 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActionPointMeter

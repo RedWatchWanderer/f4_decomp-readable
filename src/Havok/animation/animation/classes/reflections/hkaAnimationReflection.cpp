@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x142ae4960
-namespace ns_init_hkaAnimation_Members {
 extern uint64_t hkaAnimationAnimationTypeEnum;
 extern uint64_t hkaAnimation_Members_0_m_enum;
 
@@ -11,10 +10,8 @@ void init_hkaAnimation_Members()
 {
     hkaAnimation_Members_0_m_enum = hkaAnimationAnimationTypeEnum;
 }
-}   // namespace ns_init_hkaAnimation_Members
 
 // @f4 0x142ae4970
-namespace ns_init_hkaAnimationClass {
 extern unsigned char hkaAnimationEnums[];
 extern unsigned char hkaAnimation_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -26,4 +23,3 @@ void init_hkaAnimationClass()
 {
     hkClass_ctor(hkaAnimationClass, "hkaAnimation", hkReferencedObjectClass_2, 56, 0, 0, hkaAnimationEnums, 1, hkaAnimation_Members, 6, 0, 0, 0, 3);
 }
-}   // namespace ns_init_hkaAnimationClass

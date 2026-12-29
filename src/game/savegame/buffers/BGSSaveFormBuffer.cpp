@@ -252,7 +252,6 @@ bool BGSSaveFormBuffer_lambda_549648c1_operator_call(void* context, Entry** item
 }   // namespace ns_BGSSaveFormBuffer_lambda_549648c1_operator_call
 
 // @f4 0x140d09760
-namespace ns_BGSSaveFormBuffer_lambda_549648c1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -269,7 +268,6 @@ bool BGSSaveFormBuffer_lambda_549648c1_helper_func_cdecl(ManagedObject* const& o
     }
     return true;
 }
-}   // namespace ns_BGSSaveFormBuffer_lambda_549648c1_helper_func_cdecl
 
 // @f4 0x140d097e0
 namespace ns_BGSSaveFormBuffer_lambda_8eea840d_operator_call {
@@ -351,7 +349,6 @@ void SetUpperTwoBits(Flags* flags, unsigned char value)
 }   // namespace ns_BGSSaveLoadFormInfo_SetSizeType
 
 // @f4 0x142a9dc80
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveFormBuffer {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveFormBuffer();
 void atexit_atonexit(void (*cleanup)());
 
@@ -360,7 +357,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveFormBu
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveFormBuffer);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveFormBuffer
 
 // @f4 0x142a9dc90
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveFormBuffer {
@@ -395,10 +391,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveForm
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveFormBuffer
 
 // @f4 0x142bd8b10
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveFormBuffer {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveFormBuffer()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveFormBuffer

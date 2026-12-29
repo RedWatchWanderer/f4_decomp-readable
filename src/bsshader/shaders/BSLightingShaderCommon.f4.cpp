@@ -18,11 +18,9 @@ SettingT<INISettingCollection> bSimpleLightingMode("bSimpleLighting:Display", fa
 }   // namespace ns_init_bSimpleLightingMode
 
 // @f4 0x142c0b730
-namespace ns_atexit_bCompileOnRender {
 // src: PC_PDB_2019 0x142b4f970: bCompileOnRender. One definition, two functions: its dynamic initializer 0x142b4f970 and its atexit
 // destructor 0x142c0b730.
 SettingT<INISettingCollection> bCompileOnRender("bCompileOnRender:Display", true);
-}   // namespace ns_atexit_bCompileOnRender
 
 // @f4 0x142c0b770
 namespace ns_atexit_bSimpleLightingMode {

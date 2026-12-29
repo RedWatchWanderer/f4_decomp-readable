@@ -122,7 +122,6 @@ void NiBSplineInterpolator_CopyMembers(Object* apArg1, Object2* apArg2, void* ap
 }   // namespace ns_NiBSplineInterpolator_CopyMembers
 
 // @f4 0x141c559a0
-namespace ns_NiBSplineInterpolator_LoadBinary {
 // src: PC_PDB_2019 0x141c559a0 (declaration types; members are read and written at byte offsets)
 
 bool NiInterpolator_LoadBinary(uint8_t*, uint8_t*);
@@ -188,10 +187,8 @@ void NiBSplineInterpolator_LoadBinary(uint8_t* self, uint8_t* kStream)
         }
     }
 }
-}   // namespace ns_NiBSplineInterpolator_LoadBinary
 
 // @f4 0x141c55a70
-namespace ns_NiBSplineInterpolator_LinkObject {
 void NiInterpolator_LinkObject();
 
 void NiBSplineInterpolator_LinkObject(void)
@@ -199,7 +196,6 @@ void NiBSplineInterpolator_LinkObject(void)
     NiInterpolator_LinkObject();
     return;
 }
-}   // namespace ns_NiBSplineInterpolator_LinkObject
 
 // @f4 0x141c55a80
 namespace ns_NiBSplineInterpolator_RegisterStreamables {
@@ -448,14 +444,12 @@ uint32_t NiBSplineInterpolator_GetControlPointCount(int64_t *self,uint16_t usCha
 }   // namespace ns_NiBSplineInterpolator_GetControlPointCount
 
 // @f4 0x141c55d10
-namespace ns_NiBSplineInterpolator_UsesCompressedControlPoints {
 class NiBSplineColorInterpolator;
 
 bool NiBSplineInterpolator_UsesCompressedControlPoints(const NiBSplineColorInterpolator*)
 {
     return false;
 }
-}   // namespace ns_NiBSplineInterpolator_UsesCompressedControlPoints
 
 // @f4 0x141c55d20
 namespace ns_NiBSplineInterpolator_GetAllocatedSize {
@@ -553,13 +547,11 @@ unsigned int NiBSplineInterpolator::GetAllocatedSize(unsigned short usChannel) c
 }   // namespace ns_NiBSplineInterpolator_GetAllocatedSize
 
 // @f4 0x141c55dc0
-namespace ns_NiBSplineInterpolator_Collapse {
 class NiBSplineColorInterpolator;
 
 void NiBSplineInterpolator_Collapse(NiBSplineColorInterpolator*)
 {
 }
-}   // namespace ns_NiBSplineInterpolator_Collapse
 
 // @f4 0x141c55dd0
 namespace ns_NiBSplineInterpolator_GetData {
@@ -612,23 +604,19 @@ void NiBSplineInterpolator::SetData(NiBSplineData* data, NiBSplineBasisData* bas
 }   // namespace ns_NiBSplineInterpolator_SetData
 
 // @f4 0x141c55e90
-namespace ns_NiBSplineInterpolator_GuaranteeTimeRange {
 class NiBSplineColorInterpolator;
 
 void NiBSplineInterpolator_GuaranteeTimeRange(NiBSplineColorInterpolator*)
 {
 }
-}   // namespace ns_NiBSplineInterpolator_GuaranteeTimeRange
 
 // @f4 0x141c55ea0
-namespace ns_NiBSplineInterpolator_GetSequenceInterpolator {
 class NiBSplineColorInterpolator;
 
 int NiBSplineInterpolator_GetSequenceInterpolator(const NiBSplineColorInterpolator*)
 {
     return 0;
 }
-}   // namespace ns_NiBSplineInterpolator_GetSequenceInterpolator
 
 // @f4 0x141c55eb0
 namespace ns_NiBSplineInterpolator_ctor {
@@ -794,7 +782,6 @@ RefCell42a* NiPointer_NiBSplineBasisData_operator_assign(RefCell42a* self, RefCo
 }   // namespace ns_NiPointer_NiBSplineBasisData_operator_assign
 
 // @f4 0x141c55ff0
-namespace ns_NiPointer_NiBSplineData_operator_assign_NiBSplineInterpolator {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiBSplineData_operator_assign_NiBSplineInterpolator(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -810,7 +797,6 @@ OwnedRef** NiPointer_NiBSplineData_operator_assign_NiBSplineInterpolator(OwnedRe
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiBSplineData_operator_assign_NiBSplineInterpolator
 
 // @f4 0x141c56050
 namespace ns_NiBSplineInterpolator_scalar_deleting_dtor {
@@ -926,7 +912,6 @@ void Object::NiPointer_NiBSplineBasisData_Release(Inner* a_object)
 }   // namespace ns_NiPointer_NiBSplineBasisData_Release
 
 // @f4 0x142af2310
-namespace ns_init_NiBSplineInterpolator_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBSplineInterpolator_ms_RTTI;
@@ -938,4 +923,3 @@ void init_NiBSplineInterpolator_ms_RTTI()
 {
     NiRTTI_ctor(&NiBSplineInterpolator_ms_RTTI, "NiBSplineInterpolator", &NiInterpolator_ms_RTTI);
 }
-}   // namespace ns_init_NiBSplineInterpolator_ms_RTTI

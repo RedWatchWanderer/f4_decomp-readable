@@ -402,7 +402,6 @@ void BSJobs_SetThreadEntryCallback(void* rcx)
 }   // namespace ns_BSJobs_SetThreadEntryCallback
 
 // @f4 0x141b50740
-namespace ns_BSJobs_GetNumJobThreads {
 // mov eax, dword ptr [rip -> BSJobs_JobThread_uiNumJobThreads]. // src: reasoned name
 
 extern "C" { extern int BSJobs_JobThread_uiNumJobThreads; }
@@ -411,7 +410,6 @@ int BSJobs_GetNumJobThreads(void)
 {
     return BSJobs_JobThread_uiNumJobThreads;
 }
-}   // namespace ns_BSJobs_GetNumJobThreads
 
 // @f4 0x141b50750
 namespace ns_BSJobs_GetJobThread {
@@ -2218,13 +2216,11 @@ __int64 BSTAtomicValue_unsigned_int64_CAS(volatile __int64* d, volatile __int64 
 }   // namespace ns_BSTAtomicValue_unsigned_int64_CAS
 
 // @f4 0x141b52cf0
-namespace ns_BSTAtomicValue_int64_CAS {
 // Atomically replaces the value when it equals the expected one; returns the previous value.
 int64_t BSTAtomicValue_int64_CAS(volatile int64_t* value, int64_t expected, int64_t replacement)
 {
     return _InterlockedCompareExchange64(value, replacement, expected);
 }
-}   // namespace ns_BSTAtomicValue_int64_CAS
 
 // @f4 0x141b52d00
 namespace ns_BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_Clear {
@@ -3406,7 +3402,6 @@ void init_BSJobs_JobListLocal_JobListA()
 }   // namespace ns_init_BSJobs_JobListLocal_JobListA
 
 // @f4 0x142aee110
-namespace ns_init_BSJobs_JobThread_PrimaryNewWorkSema {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -3421,7 +3416,6 @@ void init_BSJobs_JobThread_PrimaryNewWorkSema()
     BSJobs_JobThread_PrimaryNewWorkSema = CreateSemaphoreA(NULL, 0, 0x40000000, NULL);
     atexit_atonexit(atexit_BSJobs_JobThread_PrimaryNewWorkSema);
 }
-}   // namespace ns_init_BSJobs_JobThread_PrimaryNewWorkSema
 
 // @f4 0x142aee140
 namespace ns_init_BSJobs_JobThread_PrimaryRingBuffer {
@@ -3679,13 +3673,11 @@ void atexit_BSJobs_JobThread_SecondaryNewWorkSema()
 }   // namespace ns_atexit_BSJobs_JobThread_SecondaryNewWorkSema
 
 // @f4 0x142bfde20
-namespace ns_atexit_BSJobs_JobThread_SecondaryRingBuffer {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSJobs_JobThread_SecondaryRingBuffer()
 {
 }
-}   // namespace ns_atexit_BSJobs_JobThread_SecondaryRingBuffer
 
 // @f4 0x142bfde30
 namespace ns_atexit_BSJobs_JobThread_ThreadA {

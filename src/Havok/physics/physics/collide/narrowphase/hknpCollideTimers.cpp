@@ -128,7 +128,6 @@ void hknpCvxCvxDetectorTimers::exportTimers(hkMonitorStream& stream)
 }   // namespace ns_hknpCvxCvxDetectorTimers_exportTimers
 
 // @f4 0x1419d1b40
-namespace ns_hknpSdfDetectorTimers_exportTimers {
 // src: PC_PDB_2019 0x1419d1b40 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t str_Wt[];
@@ -190,7 +189,6 @@ void hknpSdfDetectorTimers_exportTimers(uint8_t* self, uint8_t* stream)
         v4 = v3;
     }
 }
-}   // namespace ns_hknpSdfDetectorTimers_exportTimers
 
 // @f4 0x1419d1be0
 namespace ns_hknpCvxCompositeKeysTimers_exportTimers {

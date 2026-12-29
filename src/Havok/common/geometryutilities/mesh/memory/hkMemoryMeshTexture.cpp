@@ -8,11 +8,9 @@
 #include "havok_base.h"
 
 // @f4 0x141f5d3f0
-namespace ns_hkMemoryMeshTexture_Sampler_sample {
 // Empty stub: returns immediately without touching any state.
 void hkMemoryMeshTexture_Sampler_sample() {
 }
-}   // namespace ns_hkMemoryMeshTexture_Sampler_sample
 
 // @f4 0x141f5d400
 namespace ns_hkMemoryMeshTexture_Sampler_getImage {
@@ -74,7 +72,6 @@ hkImage* hkMemoryMeshTexture::Sampler::getImage(int mipLevel) const
 }   // namespace ns_hkMemoryMeshTexture_Sampler_getImage
 
 // @f4 0x141f5d420
-namespace ns_hkMemoryMeshTexture_Sampler_ctor {
 extern uint8_t hkMemoryMeshTexture_Sampler_vftable[];
 extern void hkStringPtr_ctor_2(uint64_t, uint64_t);
 extern void hkMeshTexture_Sampler_ctor(void);
@@ -86,7 +83,6 @@ uint64_t * hkMemoryMeshTexture_Sampler_ctor(uint64_t *self,uint64_t imgFilename)
   hkStringPtr_ctor_2((uint64_t)(self + 2), (uint64_t)(imgFilename));
   return self;
 }
-}   // namespace ns_hkMemoryMeshTexture_Sampler_ctor
 
 // @f4 0x141f5d4b0
 namespace ns_hkMemoryMeshTexture_getData {
@@ -439,17 +435,14 @@ bool hkMemoryMeshTexture::equals(const hkMeshTexture* other) const
 }   // namespace ns_hkMemoryMeshTexture_equals
 
 // @f4 0x141f5d770
-namespace ns_hkMemoryMeshTexture_getClassType {
 extern unsigned char hkMemoryMeshTextureClass[];
 
 void* hkMemoryMeshTexture_getClassType()
 {
     return hkMemoryMeshTextureClass;
 }
-}   // namespace ns_hkMemoryMeshTexture_getClassType
 
 // @f4 0x141f5d780
-namespace ns_hkArrayUtil_constructWithArray_unsigned_char {
 void hkArrayUtil_constructWithArray_unsigned_char(uint8_t *t,int n,int64_t tcopy)
 {
   uint8_t *value1;
@@ -466,7 +459,6 @@ void hkArrayUtil_constructWithArray_unsigned_char(uint8_t *t,int n,int64_t tcopy
   }
   return;
 }
-}   // namespace ns_hkArrayUtil_constructWithArray_unsigned_char
 
 // @f4 0x141f5d7b0
 namespace ns_hkEnum_hkMeshTexture_FilterMode_signed_char_ctor {
@@ -483,22 +475,18 @@ template struct hkEnum<hkMeshTexture::TextureUsageType, signed char>;
 }   // namespace ns_hkEnum_hkMeshTexture_FilterMode_signed_char_ctor
 
 // @f4 0x141f5d7c0
-namespace ns_hkEnum_hkMeshTexture_Format_signed_char_ctor {
 unsigned char* hkEnum_hkMeshTexture_Format_signed_char_ctor(unsigned char* destination, unsigned char value)
 {
     *destination = value;
     return destination;
 }
-}   // namespace ns_hkEnum_hkMeshTexture_Format_signed_char_ctor
 
 // @f4 0x141f5d7d0
-namespace ns_hkEnum_hkMeshTexture_TextureUsageType_signed_char_ctor {
 unsigned char* hkEnum_hkMeshTexture_TextureUsageType_signed_char_ctor(unsigned char* destination, unsigned char value)
 {
     *destination = value;
     return destination;
 }
-}   // namespace ns_hkEnum_hkMeshTexture_TextureUsageType_signed_char_ctor
 
 // @f4 0x141f5d7e0
 namespace ns_hkMeshTexture_ctor {
@@ -573,7 +561,6 @@ void hkMemoryMeshTexture_Sampler_operator_new(unsigned long long value)
 }   // namespace ns_hkMemoryMeshTexture_Sampler_operator_new
 
 // @f4 0x141f5d870
-namespace ns_hkMemoryMeshTexture_Sampler_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -587,7 +574,6 @@ void hkMemoryMeshTexture_Sampler_operator_delete(GameObject* object, uint64_t in
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkMemoryMeshTexture_Sampler_operator_delete
 
 // @f4 0x141f5d950
 namespace ns_hkMemoryMeshTexture_Sampler_scalar_deleting_dtor {

@@ -1647,11 +1647,9 @@ SettingT<INISettingCollection> fBookDistance("fBookDistance:Interface", 110.0f);
 }   // namespace ns_atexit_fBookDistance
 
 // @f4 0x142bf0530
-namespace ns_atexit_fBookMenuLightDiffuseX {
 // src: PC_PDB_2019 0x142ac66f0: fBookMenuLightDiffuseX. One definition, two functions: its dynamic initializer 0x142ac66f0 and its atexit
 // destructor 0x142bf0530.
 SettingT<INISettingCollection> fBookMenuLightDiffuseX("fBookMenuLightDiffuseX:Interface", 1.0f);
-}   // namespace ns_atexit_fBookMenuLightDiffuseX
 
 // @f4 0x142bf0570
 namespace ns_atexit_fBookMenuLightDiffuseY {
@@ -1675,11 +1673,9 @@ SettingT<INISettingCollection> fBookMenuLightDimmerVal("fBookMenuLightDimmerVal:
 }   // namespace ns_atexit_fBookMenuLightDimmerVal
 
 // @f4 0x142bf0630
-namespace ns_atexit_fBookMenuLightPosX {
 // src: PC_PDB_2019 0x142ac68b0: fBookMenuLightPosX. One definition, two functions: its dynamic initializer 0x142ac68b0 and its atexit
 // destructor 0x142bf0630.
 SettingT<INISettingCollection> fBookMenuLightPosX("fBookMenuLightPosX:Interface", 0.0f);
-}   // namespace ns_atexit_fBookMenuLightPosX
 
 // @f4 0x142bf0670
 namespace ns_atexit_fBookMenuLightPosY {
@@ -1703,11 +1699,9 @@ SettingT<INISettingCollection> fBookMenuLightSpecularX("fBookMenuLightSpecularX:
 }   // namespace ns_atexit_fBookMenuLightSpecularX
 
 // @f4 0x142bf0730
-namespace ns_atexit_fBookMenuLightSpecularY {
 // src: PC_PDB_2019 0x142ac6a70: fBookMenuLightSpecularY. One definition, two functions: its dynamic initializer 0x142ac6a70 and its atexit
 // destructor 0x142bf0730.
 SettingT<INISettingCollection> fBookMenuLightSpecularY("fBookMenuLightSpecularY:Interface", 0.0f);
-}   // namespace ns_atexit_fBookMenuLightSpecularY
 
 // @f4 0x142bf0770
 namespace ns_atexit_fBookMenuLightSpecularZ {
@@ -1731,11 +1725,9 @@ SettingT<INISettingCollection> fBookPosHeightPercentage("fBookPosHeightPercentag
 }   // namespace ns_atexit_fBookPosHeightPercentage
 
 // @f4 0x142bf0830
-namespace ns_atexit_fBookPosWidthPercentage {
 // src: PC_PDB_2019 0x142ac6c30: fBookPosWidthPercentage. One definition, two functions: its dynamic initializer 0x142ac6c30 and its atexit
 // destructor 0x142bf0830.
 SettingT<INISettingCollection> fBookPosWidthPercentage("fBookPosWidthPercentage:Interface", 0.5f);
-}   // namespace ns_atexit_fBookPosWidthPercentage
 
 // @f4 0x142bf0870
 namespace ns_atexit_fBookXRotation {

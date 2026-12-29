@@ -53,7 +53,6 @@ void RegisterINISetting() {
 }   // namespace ns_init_fAnimInterpMaxTimeS
 
 // @f4 0x142ae0490
-namespace ns_init_fAnimInterpMinTimeS {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -71,7 +70,6 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_fAnimInterpMinTimeS);
 }
-}   // namespace ns_init_fAnimInterpMinTimeS
 
 // @f4 0x142ae0500
 namespace ns_init_fAnimInterpNearDistS {

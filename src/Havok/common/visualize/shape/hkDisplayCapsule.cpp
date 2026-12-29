@@ -316,7 +316,6 @@ void hkDisplayCapsule::getWireframeGeometry(hkArrayBase<hkVector4f>& lines, hkMe
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141929210
-namespace ns_hkDisplayCapsule_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -330,7 +329,6 @@ void hkDisplayCapsule_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkDisplayCapsule_operator_delete
 
 // @f4 0x141929260
 namespace ns_hkDisplayCapsule_scalar_deleting_dtor {

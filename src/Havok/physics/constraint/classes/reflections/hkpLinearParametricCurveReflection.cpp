@@ -17,7 +17,6 @@ void* hkpLinearParametricCurve_staticClass()
 }   // namespace ns_hkpLinearParametricCurve_staticClass
 
 // @f4 0x141df2720
-namespace ns_finishLoadedObjecthkpLinearParametricCurve {
 extern uint8_t hkpLinearParametricCurve_vftable;
 
 void finishLoadedObjecthkpLinearParametricCurve(void* p)
@@ -27,7 +26,6 @@ void finishLoadedObjecthkpLinearParametricCurve(void* p)
         *(void**)p = &hkpLinearParametricCurve_vftable;
     }
 }
-}   // namespace ns_finishLoadedObjecthkpLinearParametricCurve
 
 // @f4 0x141df2740
 namespace ns_cleanupLoadedObjecthkpLinearParametricCurve {
@@ -124,7 +122,6 @@ void hkpLinearParametricCurve_dtor(hkbBlenderGeneratorInternalState_x* self)
 }   // namespace ns_hkpLinearParametricCurve_dtor
 
 // @f4 0x141df2840
-namespace ns_hkpLinearParametricCurve_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -138,7 +135,6 @@ void hkpLinearParametricCurve_operator_delete(GameObject* object, uint64_t index
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkpLinearParametricCurve_operator_delete
 
 // @f4 0x141df2890
 namespace ns_hkpParametricCurve_operator_delete {
@@ -216,7 +212,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkpParametricCurve_scalar_deleting_dtor
 
 // @f4 0x142b08aa0
-namespace ns_init_hkpLinearParametricCurveClass {
 extern unsigned char hkpLinearParametricCurveClass_Members[];
 extern unsigned char hkpParametricCurveClass[];
 extern unsigned char hkpLinearParametricCurveClass[];
@@ -227,7 +222,6 @@ void init_hkpLinearParametricCurveClass()
 {
     hkClass_ctor(hkpLinearParametricCurveClass, "hkpLinearParametricCurve", hkpParametricCurveClass, 80, 0, 0, 0, 0, hkpLinearParametricCurveClass_Members, 5, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpLinearParametricCurveClass
 
 // @f4 0x142b08b10
 namespace ns_init_hkpLinearParametricCurveTypeInfo {

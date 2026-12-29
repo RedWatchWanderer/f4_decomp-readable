@@ -399,7 +399,6 @@ void init_TESObjectCELL_AutoWaterListLock()
 }   // namespace ns_init_TESObjectCELL_AutoWaterListLock
 
 // @f4 0x1429cbf20
-namespace ns_init_TESObjectCELL_AutoWaterReflectList {
 void atexit_TESObjectCELL_AutoWaterReflectList();
 void atexit_atonexit(void (*cleanup)());
 
@@ -408,7 +407,6 @@ void init_TESObjectCELL_AutoWaterReflectList()
 {
     atexit_atonexit(atexit_TESObjectCELL_AutoWaterReflectList);
 }
-}   // namespace ns_init_TESObjectCELL_AutoWaterReflectList
 
 // @f4 0x1429cbf30
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL {
@@ -459,7 +457,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_TESObjectCELL()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESObjectCELL
 
 // @f4 0x1429cbfc0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectCELL {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectCELL();
 void atexit_atonexit(void (*cleanup)());
 
@@ -468,7 +465,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectCELL
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectCELL);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectCELL
 
 // @f4 0x1429cbfd0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectCELL {
@@ -507,7 +503,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_T
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectCELL
 
 // @f4 0x1429cc000
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectCELL {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectCELL();
 void atexit_atonexit(void (*cleanup)());
 
@@ -516,7 +511,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectCELL()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectCELL);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectCELL
 
 // @f4 0x1429cc010
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESObjectCELL {
@@ -764,7 +758,6 @@ int RegisterSDefaultCubeMap() {
 }   // namespace ns_init_TESObjectCELL_sDefaultInteriorCubeMapName
 
 // @f4 0x1429cc300
-namespace ns_init_CELLJobs_AnimatedRefJobDataA {
 extern unsigned char CELLJobs_AnimatedRefJobDataA[];
 extern unsigned char CELLJobs_AnimatedRefJobDataA_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -778,7 +771,6 @@ void init_CELLJobs_AnimatedRefJobDataA()
     BSTArrayBase_ctor(CELLJobs_AnimatedRefJobDataA_iSize);
     atexit_atonexit(atexit_CELLJobs_AnimatedRefJobDataA);
 }
-}   // namespace ns_init_CELLJobs_AnimatedRefJobDataA
 
 // @f4 0x1429cc330
 namespace ns_init_CellDecalApplier {
@@ -819,7 +811,6 @@ void init_DEG_1_TESObjectCELL()
 }   // namespace ns_init_DEG_1_TESObjectCELL
 
 // @f4 0x1429cc390
-namespace ns_init_EMSystemTurfLink_DO {
 extern unsigned char EMSystemTurfLink_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -830,7 +821,6 @@ void init_EMSystemTurfLink_DO()
     BGSDefaultObject_ctor(EMSystemTurfLink_DO, "EMSystemTurfLink", 4, "This is the keyword used to link EMS actors to their turf.");
     atexit_atonexit(atexit_EMSystemTurfLink_DO);
 }
-}   // namespace ns_init_EMSystemTurfLink_DO
 
 // @f4 0x1429cc3d0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectCELL {
@@ -872,14 +862,12 @@ void init_HoursToRespawnCellMult_DO()
 }   // namespace ns_init_HoursToRespawnCellMult_DO
 
 // @f4 0x1429cc460
-namespace ns_init_SetLowestLock {
 extern int SetLowestLock_uiLockCount;
 
 void init_SetLowestLock()
 {
     SetLowestLock_uiLockCount = 0;
 }
-}   // namespace ns_init_SetLowestLock
 
 // @f4 0x1429cc470
 namespace ns_init_Skip3DLoadOnVertibird_DO {
@@ -919,7 +907,6 @@ void init_HavokWorldProps_fIntHavokWorldSizeSC()
 }   // namespace ns_init_HavokWorldProps_fIntHavokWorldSizeSC
 
 // @f4 0x1429cc6e0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectCELL {
 extern float DEG_15_TESObjectCELL;
 extern float fMaxAngleToConsiderForwardC_TESObjectCELL;
 
@@ -927,7 +914,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectCELL()
 {
     fMaxAngleToConsiderForwardC_TESObjectCELL = DEG_15_TESObjectCELL;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectCELL
 
 // @f4 0x1429cc700
 namespace ns_init_Movement_Constants_fSmallAngleS_TESObjectCELL {
@@ -968,7 +954,6 @@ void init_pDrawName()
 }   // namespace ns_init_pDrawName
 
 // @f4 0x1429cc960
-namespace ns_init_pMaxHeightPath {
 extern unsigned char pMaxHeightPath[];
 void BSFixedString_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
@@ -979,7 +964,6 @@ void init_pMaxHeightPath()
     BSFixedString_ctor_char(pMaxHeightPath, "Data\\MaxHeights");
     atexit_atonexit(atexit_pMaxHeightPath);
 }
-}   // namespace ns_init_pMaxHeightPath
 
 // @f4 0x1429cc990
 namespace ns_init_pVisDataPath {
@@ -1027,7 +1011,6 @@ void init_bhkConvert_vBS2HkScaleSC_TESObjectCELL()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESObjectCELL
 
 // @f4 0x1429ccb40
-namespace ns_init_bhkConvert_vHk2BSScaleSC_TESObjectCELL {
 extern "C" float fHk2BSScaleSC_TESObjectCELL;
 extern "C" float vHk2BSScaleSC_TESObjectCELL;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESObjectCELL;
@@ -1041,7 +1024,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESObjectCELL()
     vHk2BSScaleSC_m128_f32_1_TESObjectCELL = v;
     vHk2BSScaleSC_m128_f32_2_TESObjectCELL = v;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESObjectCELL
 
 // @f4 0x142b68fa0
 namespace ns_atexit_TESObjectCELL_AutoWaterListLock {
@@ -1081,13 +1063,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL
 
 // @f4 0x142b69020
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectCELL {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectCELL()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectCELL
 
 // @f4 0x142b69030
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectCELL {
@@ -1117,13 +1097,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectCELL
 
 // @f4 0x142b69060
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectCELL {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectCELL()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectCELL
 
 // @f4 0x142b69070
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESObjectCELL {
@@ -1417,7 +1395,6 @@ void atexit_CELLJobs_AnimatedRefJobDataA()
 }   // namespace ns_atexit_CELLJobs_AnimatedRefJobDataA
 
 // @f4 0x142b692e0
-namespace ns_atexit_CellDecalApplier {
 extern void* CellDecalApplier;
 extern void* DecalApplier_vftable[];
 extern void* BSTEventSink_TESCellReadyToApplyDecalsEvent_vftable[];
@@ -1429,7 +1406,6 @@ void atexit_CellDecalApplier()
 	TESObjectREFR_Events_UnregisterForCellReadyToApplyDecals(&CellDecalApplier);
 	CellDecalApplier = BSTEventSink_TESCellReadyToApplyDecalsEvent_vftable;
 }
-}   // namespace ns_atexit_CellDecalApplier
 
 // @f4 0x142b69320
 namespace ns_atexit_EMSystemTurfLink_DO {
@@ -1462,14 +1438,12 @@ void atexit_HoursToRespawnCellMult_DO() { BGSDefaultObject_dtor(&HoursToRespawnC
 }   // namespace ns_atexit_HoursToRespawnCellMult_DO
 
 // @f4 0x142b69350
-namespace ns_atexit_Skip3DLoadOnVertibird_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char Skip3DLoadOnVertibird_DO;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_Skip3DLoadOnVertibird_DO() { BGSDefaultObject_dtor(&Skip3DLoadOnVertibird_DO); }
-}   // namespace ns_atexit_Skip3DLoadOnVertibird_DO
 
 // @f4 0x142b69460
 namespace ns_atexit_TESObjectCELL_EnumReferencesCloseToPointFromInterior_checkedcells {
@@ -1536,14 +1510,12 @@ void atexit_CELLJobs_PostRenderUpdateJob_minStrC() { BSFixedString_dtor(&minStrC
 }   // namespace ns_atexit_CELLJobs_PostRenderUpdateJob_minStrC
 
 // @f4 0x142b696a0
-namespace ns_atexit_pDrawName {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char pDrawName;
 void BSFixedString_dtor(void *object);
 
 void atexit_pDrawName() { BSFixedString_dtor(&pDrawName); }
-}   // namespace ns_atexit_pDrawName
 
 // @f4 0x142b696b0
 namespace ns_atexit_pMaxHeightPath {

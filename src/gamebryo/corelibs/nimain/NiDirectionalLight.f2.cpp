@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142aef530
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiDirectionalLight {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiDirectionalLight;
@@ -19,10 +18,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiDirectionalLight()
 
     ISQRT_ADDITIVE_CONSTANT_NiDirectionalLight = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiDirectionalLight
 
 // @f4 0x142aef550
-namespace ns_init_ISQRT_FACTOR_NiDirectionalLight {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -40,4 +37,3 @@ void init_ISQRT_FACTOR_NiDirectionalLight()
 
     ISQRT_FACTOR_NiDirectionalLight = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiDirectionalLight

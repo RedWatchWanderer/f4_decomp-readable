@@ -11679,7 +11679,6 @@ uint32_t CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindAtt
 }   // namespace ns_CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindAttackLocation
 
 // @f4 0x141112b70
-namespace ns_CombatPathingGoalPolicyFindAttackLocation_GetClassType {
 extern unsigned int CombatPathingGoalPolicyFindAttackLocation_GetClassType_local_static_guard;
 extern unsigned int CombatPathingGoalPolicyFindAttackLocation_GetClassType_uiclassType;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int* crc, const char* text, int mode, unsigned int seed);
@@ -11696,7 +11695,6 @@ unsigned int GetTypeCRC_CombatPathingGoalPolicyFindAttackLocation()
     }
     return CombatPathingGoalPolicyFindAttackLocation_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatPathingGoalPolicyFindAttackLocation_GetClassType
 
 // @f4 0x141112be0
 namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyTunnel {
@@ -16020,7 +16018,6 @@ void init_DEG_1_CombatBehaviorFindAttackLocation()
 }   // namespace ns_init_DEG_1_CombatBehaviorFindAttackLocation
 
 // @f4 0x142abd390
-namespace ns_init_DEG_60_CombatBehaviorFindAttackLocation {
 extern float DEG_1_CombatBehaviorFindAttackLocation;
 extern float DEG_60_CombatBehaviorFindAttackLocation;
 
@@ -16029,4 +16026,3 @@ void init_DEG_60_CombatBehaviorFindAttackLocation()
 {
     DEG_60_CombatBehaviorFindAttackLocation = DEG_1_CombatBehaviorFindAttackLocation * 60.0f;
 }
-}   // namespace ns_init_DEG_60_CombatBehaviorFindAttackLocation

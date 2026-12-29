@@ -391,7 +391,6 @@ void DirectX::D3DXEncodeBC5S(uint8_t* pBC, const XMVECTOR* pColor, uint32_t flag
 }   // namespace ns_DirectX_D3DXEncodeBC5S
 
 // @f4 0x141d59850
-namespace ns_DirectX_FloatToSNorm {
 extern const float real_3f800000;  // upper bound
 extern const float real_bf800000;  // lower bound
 extern const float real_42fe0000;  // scale
@@ -414,10 +413,8 @@ void DirectX_FloatToSNorm(float value, int8_t* packed)
         value += real_bf000000;
     *packed = static_cast<int8_t>(value);
 }
-}   // namespace ns_DirectX_FloatToSNorm
 
 // @f4 0x141d5a7b0
-namespace ns_DirectX_FindEndPointsBC5U {
 // DirectX_FindEndPointsBC5U: applies the same operation to two targets, each with its own pair of
 // arguments.
 
@@ -429,10 +426,8 @@ void* DirectX_FindEndPointsBC5U(void* a_targetA, void* a_targetB, void* a_firstA
     DirectX_FindEndPointsBC4U(a_targetA, a_firstA, a_secondA);
     return DirectX_FindEndPointsBC4U(a_targetB, a_firstB, a_secondB);
 }
-}   // namespace ns_DirectX_FindEndPointsBC5U
 
 // @f4 0x141d5a7f0
-namespace ns_DirectX_FindEndPointsBC5S {
 void DirectX_FindEndPointsBC4S(unsigned __int64, unsigned __int64, unsigned __int64);
 
 void DirectX_FindEndPointsBC5S(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
@@ -440,7 +435,6 @@ void DirectX_FindEndPointsBC5S(unsigned __int64 auiArg0, unsigned __int64 auiArg
 	DirectX_FindEndPointsBC4S(auiArg0, auiArg2, auiArg3);
 	DirectX_FindEndPointsBC4S(auiArg1, auiArg4, auiArg5);
 }
-}   // namespace ns_DirectX_FindEndPointsBC5S
 
 // @f4 0x141d5b3b0
 namespace ns_DirectX_BC4_UNORM_DecodeFromIndex {
@@ -486,17 +480,14 @@ float DirectX::BC4_UNORM::DecodeFromIndex(unsigned long long index) const
 }   // namespace ns_DirectX_BC4_UNORM_DecodeFromIndex
 
 // @f4 0x141d5b4c0
-namespace ns_DirectX_BC4_SNORM_GetIndex {
 uint32_t DirectX_BC4_SNORM_GetIndex(uint64_t* bits, uint8_t index)
 {
     uint8_t scaled = (uint8_t)(index * 3);
     uint8_t shift = (uint8_t)(scaled + 0x10);
     return (uint32_t)(*bits >> shift) & 7;
 }
-}   // namespace ns_DirectX_BC4_SNORM_GetIndex
 
 // @f4 0x141d5b4e0
-namespace ns_DirectX_BC4_UNORM_GetIndex {
 uint32_t DirectX_BC4_UNORM_GetIndex(uint64_t* bits, uint8_t index)
 {
     uint8_t doubled = (uint8_t)(index + index);
@@ -504,7 +495,6 @@ uint32_t DirectX_BC4_UNORM_GetIndex(uint64_t* bits, uint8_t index)
     uint32_t shift = (uint8_t)(index + 16);
     return (uint32_t)((*bits >> shift) & 7);
 }
-}   // namespace ns_DirectX_BC4_UNORM_GetIndex
 
 // @f4 0x141d5b500
 namespace ns_DirectX_BC4_SNORM_R {
@@ -529,7 +519,6 @@ uint32_t BitPacked::ExtractField(uint8_t value)
 }   // namespace ns_DirectX_BC4_SNORM_R
 
 // @f4 0x141d5b520
-namespace ns_DirectX_BC4_UNORM_R {
 void DirectX_BC4_UNORM_DecodeFromIndex(void *object, uint32_t value);
 
 void DirectX_BC4_UNORM_R(void *object, unsigned char index) {
@@ -539,22 +528,17 @@ void DirectX_BC4_UNORM_R(void *object, unsigned char index) {
   uint64_t bits = *static_cast<uint64_t *>(object);
   DirectX_BC4_UNORM_DecodeFromIndex(object, static_cast<uint32_t>((bits >> shift) & 7));
 }
-}   // namespace ns_DirectX_BC4_UNORM_R
 
 // @f4 0x141d5b540
-namespace ns_DirectX_BC4_SNORM_SetIndex {
 void DirectX_BC4_SNORM_SetIndex(uint64_t* value, uint64_t bitOffset, uint64_t bits)
 {
     uint64_t mask = ~(7ULL << (bitOffset * 3 + 16));
     *value = (*value & mask) | (bits << (bitOffset * 3 + 16));
 }
-}   // namespace ns_DirectX_BC4_SNORM_SetIndex
 
 // @f4 0x141d5b570
-namespace ns_DirectX_BC4_UNORM_SetIndex {
 void DirectX_BC4_UNORM_SetIndex(uint64_t* value, uint64_t bitOffset, uint64_t bits)
 {
     uint64_t mask = ~(7ULL << (bitOffset * 3 + 16));
     *value = (*value & mask) | (bits << (bitOffset * 3 + 16));
 }
-}   // namespace ns_DirectX_BC4_UNORM_SetIndex

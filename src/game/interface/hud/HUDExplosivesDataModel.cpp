@@ -256,7 +256,6 @@ bool HUDExplosivesDataModel_lambda_76b3d9fe_operator_call(void*, void** handle)
 }   // namespace ns_HUDExplosivesDataModel_lambda_76b3d9fe_operator_call
 
 // @f4 0x140a31520
-namespace ns_HUDExplosivesDataModel_lambda_76b3d9fe_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
@@ -265,7 +264,6 @@ bool HUDExplosivesDataModel_lambda_76b3d9fe_helper_func_cdecl(void* object) {
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_HUDExplosivesDataModel_lambda_76b3d9fe_helper_func_cdecl
 
 // @f4 0x140a31560
 namespace ns_HUDExplosivesDataModel_lambda_598f664a_operator_call {
@@ -1593,7 +1591,6 @@ void HUDExplosiveIndicatorDataArray_dtor(Arr* self)
 }   // namespace ns_HUDExplosiveIndicatorDataArray_dtor
 
 // @f4 0x140a331c0
-namespace ns_BSTEventSink_scalar_deleting_dtor_ExplosiveIndicatorResultEvent {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1616,7 +1613,6 @@ void* BSTEventSink_scalar_deleting_dtor_ExplosiveIndicatorResultEvent(void** sel
     }
     return self;
 }
-}   // namespace ns_BSTEventSink_scalar_deleting_dtor_ExplosiveIndicatorResultEvent
 
 // @f4 0x140a33210
 namespace ns_BSTValueEventSource_ExplosiveIndicatorResultEvent_scalar_deleting_dtor {
@@ -3082,7 +3078,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDExp
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDExplosivesDataModel
 
 // @f4 0x142a79fa0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDExplosivesDataModel {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -3090,7 +3085,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDExplosivesDataModel
 
 // @f4 0x142a79fb0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDExplosivesDataModel {
@@ -3190,7 +3184,6 @@ float init_bhkConvert_fBS2HkScaleSC_HUDExplosivesDataModel()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDExplosivesDataModel
 
 // @f4 0x142a7a260
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDExplosivesDataModel {
 extern float DEG_15_HUDExplosivesDataModel;
 extern float fMaxAngleToConsiderForwardC_HUDExplosivesDataModel;
 
@@ -3198,7 +3191,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDExplosivesDataModel(
 {
     fMaxAngleToConsiderForwardC_HUDExplosivesDataModel = DEG_15_HUDExplosivesDataModel;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDExplosivesDataModel
 
 // @f4 0x142a7a280
 namespace ns_init_Movement_Constants_fSmallAngleS_HUDExplosivesDataModel {
@@ -3289,10 +3281,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDExplosive
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDExplosivesDataModel
 
 // @f4 0x142bc8b40
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDExplosivesDataModel {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDExplosivesDataModel()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDExplosivesDataModel

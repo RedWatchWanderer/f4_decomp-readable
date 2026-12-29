@@ -373,7 +373,6 @@ bool UIMessageData_lambda_0221c6aa_operator_call(void* context, ManagedObject* c
 }   // namespace ns_UIMessageData_lambda_0221c6aa_operator_call
 
 // @f4 0x1412ba6b0
-namespace ns_UIMessageData_lambda_0221c6aa_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -390,7 +389,6 @@ bool UIMessageData_lambda_0221c6aa_helper_func_cdecl(ManagedObject* const& objec
     }
     return true;
 }
-}   // namespace ns_UIMessageData_lambda_0221c6aa_helper_func_cdecl
 
 // @f4 0x1412ba730
 namespace ns_UIMessageData_lambda_b054ebab_operator_call {
@@ -499,7 +497,6 @@ bool UIMessageData_lambda_267a5cbf_operator_call(void*, void** handle)
 }   // namespace ns_UIMessageData_lambda_267a5cbf_operator_call
 
 // @f4 0x1412ba8a0
-namespace ns_UIMessageData_lambda_267a5cbf_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* owner, void* entry);
 
@@ -508,7 +505,6 @@ bool UIMessageData_lambda_267a5cbf_helper_func_cdecl(void* entry)
     BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, entry);
     return true;
 }
-}   // namespace ns_UIMessageData_lambda_267a5cbf_helper_func_cdecl
 
 // @f4 0x1412baec0
 namespace ns_UIMessageDataFactory_CreateT_FaderData {
@@ -1367,7 +1363,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_UIMessageData()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_UIMessageData
 
 // @f4 0x142ad1280
-namespace ns_init_bhkConvert_fBS2HkScaleSC_UIMessageData {
 extern float fHk2BSScaleSC_UIMessageData;
 extern float fBS2HkScaleSC_UIMessageData;
 
@@ -1376,7 +1371,6 @@ void init_bhkConvert_fBS2HkScaleSC_UIMessageData()
 {
     fBS2HkScaleSC_UIMessageData = 1.0f / fHk2BSScaleSC_UIMessageData;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_UIMessageData
 
 // @f4 0x142ad12a0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_UIMessageData {

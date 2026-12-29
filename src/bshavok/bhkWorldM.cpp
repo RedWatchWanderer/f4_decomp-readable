@@ -8,13 +8,11 @@
 #include <new>
 
 // @f4 0x141db5050
-namespace ns_hkMath_quadFabs_bhkWorldM {
 // Returns the vector with the sign bit of every 32-bit lane cleared.
 __m128i hkMath_quadFabs_bhkWorldM(const __m128i* value)
 {
     return _mm_srli_epi32(_mm_slli_epi32(*value, 1), 1);
 }
-}   // namespace ns_hkMath_quadFabs_bhkWorldM
 
 // @f4 0x141db5070
 namespace ns_bhkWorldM_ctor {
@@ -112,7 +110,6 @@ const NiRTTI* bhkWorldM::GetRTTI() const
 }   // namespace ns_bhkWorldM_GetRTTI
 
 // @f4 0x142af83d0
-namespace ns_init_bhkWorldM_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration bhkWorldM_ms_RTTI;
@@ -124,10 +121,8 @@ void init_bhkWorldM_ms_RTTI()
 {
     NiRTTI_ctor(&bhkWorldM_ms_RTTI, "bhkWorldM", &bhkWorld_ms_RTTI);
 }
-}   // namespace ns_init_bhkWorldM_ms_RTTI
 
 // @f4 0x142af83f0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkWorldM {
 extern float fHk2BSScaleSC_bhkWorldM;
 extern float fBS2HkScaleSC_bhkWorldM;
 
@@ -136,10 +131,8 @@ void init_bhkConvert_fBS2HkScaleSC_bhkWorldM()
 {
     fBS2HkScaleSC_bhkWorldM = 1.0f / fHk2BSScaleSC_bhkWorldM;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkWorldM
 
 // @f4 0x142af8410
-namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkWorldM {
 extern float fBS2HkScaleSC_bhkWorldM;
 extern float vBS2HkScaleSC_bhkWorldM;
 extern float vBS2HkScaleSC_m128_f32_1_bhkWorldM;
@@ -152,4 +145,3 @@ void init_bhkConvert_vBS2HkScaleSC_bhkWorldM()
     vBS2HkScaleSC_m128_f32_1_bhkWorldM = component;
     vBS2HkScaleSC_m128_f32_2_bhkWorldM = component;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkWorldM

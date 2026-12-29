@@ -134,7 +134,6 @@ void RegisterINISetting() {
 }   // namespace ns_init_fPathToAnimLengthMaxMultiplierSC
 
 // @f4 0x142b39e50
-namespace ns_init_fWeightOfMovementAnglePercentageToTiesS {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -152,7 +151,6 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_fWeightOfMovementAnglePercentageToTiesS);
 }
-}   // namespace ns_init_fWeightOfMovementAnglePercentageToTiesS
 
 // @f4 0x142b39ec0
 namespace ns_init_fWeightOfOrientationPercentageToTiesS {

@@ -1812,7 +1812,6 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackLow_GetType()
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackLow_GetType
 
 // @f4 0x14115e3e0
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_GetType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPursueTarget;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPursueTarget[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -1829,7 +1828,6 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_GetType()
     }
     return CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPursueTarget;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_GetType
 
 // @f4 0x14115e440
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_TESObjectREFR {
@@ -2276,7 +2274,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorLowCombat
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorLowCombat
 
 // @f4 0x142abe1a0
-namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorLowCombat {
 extern float DEG_1_CombatBehaviorLowCombat;
 extern float fSmallAngleS_CombatBehaviorLowCombat;
 
@@ -2284,7 +2281,6 @@ void init_Movement_Constants_fSmallAngleS_CombatBehaviorLowCombat()
 {
     fSmallAngleS_CombatBehaviorLowCombat = DEG_1_CombatBehaviorLowCombat;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorLowCombat
 
 // @f4 0x142abe1c0
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorLowCombat {

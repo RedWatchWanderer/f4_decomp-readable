@@ -115,11 +115,9 @@ bool Scaleform_HeapPT_ListBin_AlignmentIsOK(const BinLNode* node, unsigned __int
 }   // namespace ns_Scaleform_HeapPT_ListBin_AlignmentIsOK
 
 // @f4 0x1422f2250
-namespace ns_Scaleform_HeapPT_FreeBin_CheckIntegrity {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_HeapPT_FreeBin_CheckIntegrity() {
 }
-}   // namespace ns_Scaleform_HeapPT_FreeBin_CheckIntegrity
 
 // @f4 0x1422f2260
 namespace ns_Scaleform_HeapPT_TreeBin_ComputeTreeIndex {
@@ -395,7 +393,6 @@ Scaleform::HeapPT::BinTNode const* Scaleform::HeapPT::TreeBin::FindExactSize(uin
 }   // namespace ns_Scaleform_HeapPT_TreeBin_FindExactSize
 
 // @f4 0x1422f2540
-namespace ns_Scaleform_HeapPT_ListBin_GetAlignedPtr {
 uint64_t Scaleform_HeapPT_ListBin_GetAlignedPtr(int64_t start,uint64_t alignMask)
 {
   uint64_t value1;
@@ -407,7 +404,6 @@ uint64_t Scaleform_HeapPT_ListBin_GetAlignedPtr(int64_t start,uint64_t alignMask
   }
   return value2;
 }
-}   // namespace ns_Scaleform_HeapPT_ListBin_GetAlignedPtr
 
 // @f4 0x1422f2570
 namespace ns_Scaleform_HeapPT_FreeBin_GetBytes {

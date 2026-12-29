@@ -434,7 +434,6 @@ void hknpAtomSolverForceClippedCommand_printCommand(Object* self, void* unused, 
 }   // namespace ns_hknpAtomSolverForceClippedCommand_printCommand
 
 // @f4 0x1417732e0
-namespace ns_hknpCellIndexModifiedCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern uint64_t hkOstream_operator_shl_int(uint64_t, uint64_t);
 extern uint64_t hkOstream_operator_shl_uint(uint64_t, uint64_t);
@@ -457,7 +456,6 @@ void hknpCellIndexModifiedCommand_printCommand(int64_t self,uint64_t world,uint6
   hkOstream_operator_shl_int((uint64_t)(value4), (uint64_t)(newCellIndex));
   return;
 }
-}   // namespace ns_hknpCellIndexModifiedCommand_printCommand
 
 // @f4 0x141773370
 namespace ns_hknpValidateTriggerEventCommand_printCommand {

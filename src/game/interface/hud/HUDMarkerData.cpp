@@ -1945,7 +1945,6 @@ void* nsHUDMarkerData_QCSBrownstoneMarker()
 }   // namespace ns_nsHUDMarkerData_QCSBrownstoneMarker
 
 // @f4 0x140a3adc0
-namespace ns_nsHUDMarkerData_QCSBunkerMarker {
 extern int S74_HUDMarkerData;
 extern unsigned char BunkerMarkerStr[];
 void BSFixedStringCS_ctor_char(void*, const char*);
@@ -1962,7 +1961,6 @@ void* nsHUDMarkerData_QCSBunkerMarker()
     }
     return BunkerMarkerStr;
 }
-}   // namespace ns_nsHUDMarkerData_QCSBunkerMarker
 
 // @f4 0x140a3ae20
 namespace ns_nsHUDMarkerData_QCSCastleMarker {
@@ -3026,14 +3024,12 @@ void atexit_nsHUDMarkerData_QCSBoSMarker_BoSMarkerStr() { BSFixedStringCS_dtor(&
 }   // namespace ns_atexit_nsHUDMarkerData_QCSBoSMarker_BoSMarkerStr
 
 // @f4 0x142bc8e90
-namespace ns_atexit_nsHUDMarkerData_QCSBottlingPlantMarker_BottlingPlantMarkerStr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BottlingPlantMarkerStr;
 void BSFixedStringCS_dtor(void *object);
 
 void atexit_nsHUDMarkerData_QCSBottlingPlantMarker_BottlingPlantMarkerStr() { BSFixedStringCS_dtor(&BottlingPlantMarkerStr); }
-}   // namespace ns_atexit_nsHUDMarkerData_QCSBottlingPlantMarker_BottlingPlantMarkerStr
 
 // @f4 0x142bc8ea0
 namespace ns_atexit_nsHUDMarkerData_QCSBrownstoneMarker_BrownstoneMarkerStr {
@@ -3666,14 +3662,12 @@ void atexit_nsHUDMarkerData_QCSPowerArmorLocMarker_PowerArmorLocMarkerStr() { BS
 }   // namespace ns_atexit_nsHUDMarkerData_QCSPowerArmorLocMarker_PowerArmorLocMarkerStr
 
 // @f4 0x142bc9290
-namespace ns_atexit_nsHUDMarkerData_QCSPrydwenMarker_PrydwenMarkerStr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PrydwenMarkerStr;
 void BSFixedStringCS_dtor(void *object);
 
 void atexit_nsHUDMarkerData_QCSPrydwenMarker_PrydwenMarkerStr() { BSFixedStringCS_dtor(&PrydwenMarkerStr); }
-}   // namespace ns_atexit_nsHUDMarkerData_QCSPrydwenMarker_PrydwenMarkerStr
 
 // @f4 0x142bc92a0
 namespace ns_atexit_nsHUDMarkerData_QCSQuarryMarker_QuarryMarkerStr {

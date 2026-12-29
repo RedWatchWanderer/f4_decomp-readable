@@ -111,7 +111,6 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 }   // namespace ns_bnet_CMS_ListMessagesRequest_scalar_deleting_dtor
 
 // @f4 0x142693c70
-namespace ns_bnet_CMS_Message_scalar_deleting_dtor {
 void bnet_CMS_Message_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -124,10 +123,8 @@ void* bnet_CMS_Message_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_bnet_CMS_Message_scalar_deleting_dtor
 
 // @f4 0x1426941f0
-namespace ns_bnet_CMS_GetCMSPlatform {
 // Counts a value down and answers 0 however it gets here: every way out of this function gives the same
 // answer, so the run-down itself is all the work that is left, and what it counts down to is not returned.
 // The count is asked about at each step - before spending anything, after the first two units are spent,
@@ -153,4 +150,3 @@ unsigned int bnet_CMS_GetCMSPlatform(unsigned int count)
 
     return 0;
 }
-}   // namespace ns_bnet_CMS_GetCMSPlatform

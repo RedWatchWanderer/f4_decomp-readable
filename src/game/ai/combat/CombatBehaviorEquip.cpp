@@ -644,7 +644,6 @@ bool CombatBehaviorEquip_lambda_06d12051_operator_call(unsigned int* apValue, vo
 }   // namespace ns_CombatBehaviorEquip_lambda_06d12051_operator_call
 
 // @f4 0x141106ba0
-namespace ns_CombatBehaviorEquip_lambda_052cc04c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -654,7 +653,6 @@ bool CombatBehaviorEquip_lambda_052cc04c_operator_call(unsigned int* apValue, vo
 		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_CombatBehaviorEquip_lambda_052cc04c_operator_call
 
 // @f4 0x141106c20
 namespace ns_CombatBehaviorEquip_lambda_26478e74_operator_call {
@@ -798,7 +796,6 @@ int CombatBehaviorEquip_lambda_dc8e353c_operator_call(const EntryFilter* self, c
 }   // namespace ns_CombatBehaviorEquip_lambda_dc8e353c_operator_call
 
 // @f4 0x141106f00
-namespace ns_CombatBehaviorEquip_lambda_0a0e6669_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
 int CombatBehaviorEquip_lambda_0a0e6669_operator_call(void* apArg1)
@@ -807,7 +804,6 @@ int CombatBehaviorEquip_lambda_0a0e6669_operator_call(void* apArg1)
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_CombatBehaviorEquip_lambda_0a0e6669_operator_call
 
 // @f4 0x141106f90
 namespace ns_CombatBehaviorEquip_lambda_5c2196ff_operator_call {
@@ -1121,7 +1117,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorEquip()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorEquip
 
 // @f4 0x142abd190
-namespace ns_init_DEG_15_CombatBehaviorEquip {
 extern float DEG_1_CombatBehaviorEquip;
 extern float DEG_15_CombatBehaviorEquip;
 
@@ -1130,7 +1125,6 @@ void init_DEG_15_CombatBehaviorEquip()
 {
     DEG_15_CombatBehaviorEquip = DEG_1_CombatBehaviorEquip * 15.0f;
 }
-}   // namespace ns_init_DEG_15_CombatBehaviorEquip
 
 // @f4 0x142abd1b0
 namespace ns_init_DEG_1_CombatBehaviorEquip {
@@ -1211,7 +1205,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorEquip()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorEquip
 
 // @f4 0x142abd280
-namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatBehaviorEquip {
 extern float fBS2HkScaleSC_CombatBehaviorEquip;
 extern float vBS2HkScaleSC_CombatBehaviorEquip;
 extern float vBS2HkScaleSC_m128_f32_1_CombatBehaviorEquip;
@@ -1223,7 +1216,6 @@ void init_bhkConvert_vBS2HkScaleSC_CombatBehaviorEquip()
 	vBS2HkScaleSC_m128_f32_1_CombatBehaviorEquip = fBS2HkScaleSC_CombatBehaviorEquip;
 	vBS2HkScaleSC_m128_f32_2_CombatBehaviorEquip = fBS2HkScaleSC_CombatBehaviorEquip;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatBehaviorEquip
 
 // @f4 0x142abd2b0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorEquip {

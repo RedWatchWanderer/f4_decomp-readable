@@ -100,7 +100,6 @@ void * hknpMaterialLibrary::operator new(unsigned __int64, void * arg1)
 }   // namespace ns_hknpMaterialLibrary_operator_new_hknpMaterialLibraryReflection
 
 // @f4 0x142b113d0
-namespace ns_init_hknpMaterialLibraryClass {
 extern unsigned char hknpMaterialLibrary_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpMaterialLibraryClass[];
@@ -111,7 +110,6 @@ void init_hknpMaterialLibraryClass()
 {
     hkClass_ctor(hknpMaterialLibraryClass, "hknpMaterialLibrary", hkReferencedObjectClass_2, 64, 0, 0, 0, 0, hknpMaterialLibrary_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpMaterialLibraryClass
 
 // @f4 0x142b11440
 namespace ns_init_hknpMaterialLibraryTypeInfo {

@@ -1007,7 +1007,6 @@ void Object::NiPointer_DisguiseEffect_DetectionChecker_Release(Inner* a_object)
 }   // namespace ns_NiPointer_DisguiseEffect_DetectionChecker_Release
 
 // @f4 0x142a95830
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DisguiseEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DisguiseEffect();
 int atexit_atonexit(void (*callback)());
@@ -1024,7 +1023,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Disgui
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DisguiseEffect);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DisguiseEffect
 
 // @f4 0x142a95860
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DisguiseEffect {
@@ -1108,7 +1106,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DisguiseEffect()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DisguiseEffect
 
 // @f4 0x142a958f0
-namespace ns_init_disguiseRegistrar {
 extern unsigned char disguiseRegistrar[];
 
 void DisguiseEffect_Instantiate();
@@ -1119,7 +1116,6 @@ void init_disguiseRegistrar()
 {
     ActiveEffectFactory_AutoAERegistrar_ctor(disguiseRegistrar, 44, DisguiseEffect_Instantiate, 0, DisguiseEffect_CheckTarget);
 }
-}   // namespace ns_init_disguiseRegistrar
 
 // @f4 0x142a95920
 namespace ns_init_bhkConvert_fBS2HkScaleSC_DisguiseEffect {
@@ -1215,13 +1211,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DisguiseEffect
 
 // @f4 0x142bd4f30
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DisguiseEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DisguiseEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DisguiseEffect
 
 // @f4 0x142bd4f40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DisguiseEffect {

@@ -11,7 +11,6 @@
 #include "shared/TexMetadata.h"
 
 // @f4 0x141d388a0
-namespace ns_DirectX_GetMetadataFromDDSMemory {
 // src: DirectXTex (MIT License, Copyright (c) Microsoft Corporation), GetMetadataFromDDSMemory
 // in DirectXTexDDS.cpp: checks the arguments, then decodes the DDS header with no conversion flags.
 
@@ -27,7 +26,6 @@ long DirectX_GetMetadataFromDDSMemory(const void* source, uint64_t size, uint32_
 
     return DirectX_DecodeDDSHeader(source, size, flags, metadata, 0);
 }
-}   // namespace ns_DirectX_GetMetadataFromDDSMemory
 
 // @f4 0x141d38a30
 namespace ns_DirectX_LoadFromDDSMemory {
@@ -1872,7 +1870,6 @@ int32_t DirectX_CopyImageInPlace(uint32_t options, ResourceSet* set)
 }   // namespace ns_DirectX_CopyImageInPlace
 
 // @f4 0x141d3aed0
-namespace ns_std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_dtor {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1890,10 +1887,8 @@ void std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_dtor(void* 
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_dtor
 
 // @f4 0x141d3af10
-namespace ns_std_unique_ptr_DirectX_Image_0_std_default_delete_DirectX_Image_0_dtor {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1911,10 +1906,8 @@ void std_unique_ptr_DirectX_Image_0_std_default_delete_DirectX_Image_0_dtor(void
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_std_unique_ptr_DirectX_Image_0_std_default_delete_DirectX_Image_0_dtor
 
 // @f4 0x141d3af50
-namespace ns_std_unique_ptr_void_handle_closer_dtor {
 extern "C" __declspec(dllimport) int32_t __stdcall CloseHandle(void* handle);
 
 void std_unique_ptr_void_handle_closer_dtor(void* const* ownedHandle)
@@ -1922,7 +1915,6 @@ void std_unique_ptr_void_handle_closer_dtor(void* const* ownedHandle)
     if (void* handle = *ownedHandle)
         CloseHandle(handle);
 }
-}   // namespace ns_std_unique_ptr_void_handle_closer_dtor
 
 // @f4 0x141d3af70
 namespace ns_std_unique_ptr_operator_index {
@@ -1993,7 +1985,6 @@ int PointerStatus::std_unique_ptr_operator_int_std_Bool_struct_ptr64_handle_clos
 }   // namespace ns_std_unique_ptr_operator_int_std_Bool_struct_ptr64_handle_closer
 
 // @f4 0x141d3afb0
-namespace ns_std_default_delete_unsigned_int_0_operator_call {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2009,10 +2000,8 @@ void std_default_delete_unsigned_int_0_operator_call(void*, void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_std_default_delete_unsigned_int_0_operator_call
 
 // @f4 0x141d3aff0
-namespace ns_std_default_delete_DirectX_Image_0_operator_call {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2028,10 +2017,8 @@ void std_default_delete_DirectX_Image_0_operator_call(void*, void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_std_default_delete_DirectX_Image_0_operator_call
 
 // @f4 0x141d3b0a0
-namespace ns_std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_Delete {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2049,10 +2036,8 @@ void std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_Delete(void
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_Delete
 
 // @f4 0x141d3b0e0
-namespace ns_std_unique_ptr_DirectX_Image_0_std_default_delete_DirectX_Image_0_Delete {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2070,7 +2055,6 @@ void std_unique_ptr_DirectX_Image_0_std_default_delete_DirectX_Image_0_Delete(vo
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_std_unique_ptr_DirectX_Image_0_std_default_delete_DirectX_Image_0_Delete
 
 // @f4 0x141d3b1a0
 namespace ns_std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_reset {

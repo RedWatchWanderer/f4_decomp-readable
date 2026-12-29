@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x14192c8b0
-namespace ns_hkpRagdollLimitsData_isValid {
 extern unsigned char real_40490fdb[];
 extern unsigned char real_c2c80000[];
 extern unsigned char real_3727c5ac[];
@@ -103,4 +102,3 @@ char* hkpRagdollLimitsData_isValid(__int64 a0, char* a1)
     *(unsigned char*)((char*)(v1006)) = (unsigned char)((unsigned char)0);
     return (char*)(v1006);
 }
-}   // namespace ns_hkpRagdollLimitsData_isValid

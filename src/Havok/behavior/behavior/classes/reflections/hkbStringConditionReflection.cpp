@@ -9,14 +9,12 @@
 #include "shared/AllocatorVtable.h"
 
 // @f4 0x141de76b0
-namespace ns_hkbStringCondition_staticClass {
 extern unsigned char hkbStringConditionClass[];
 
 void* hkbStringCondition_staticClass()
 {
     return hkbStringConditionClass;
 }
-}   // namespace ns_hkbStringCondition_staticClass
 
 // @f4 0x141de76c0
 namespace ns_finishLoadedObjecthkbStringCondition {
@@ -150,7 +148,6 @@ void* hkbStringCondition_dtor(Object* apArg1)
 }   // namespace ns_hkbStringCondition_dtor
 
 // @f4 0x141de77a0
-namespace ns_hkbStringCondition_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -164,7 +161,6 @@ void hkbStringCondition_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbStringCondition_operator_delete
 
 // @f4 0x141de77f0
 namespace ns_hkbStringCondition_scalar_deleting_dtor {
@@ -209,7 +205,6 @@ void* hkbStringCondition_scalar_deleting_dtor(hkbStringCondition* object, unsign
 }   // namespace ns_hkbStringCondition_scalar_deleting_dtor
 
 // @f4 0x142affce0
-namespace ns_init_hkbStringConditionClass {
 // The static class-info object this initialiser fills in.  src: reasoned name
 extern "C" uint8_t hkbStringConditionClass[];
 
@@ -234,10 +229,8 @@ void RegisterStringCondition()
     hkClass_ctor(hkbStringConditionClass, "hkbStringCondition", hkbConditionClass, 0x18,
                   NULL, 0, NULL, 0, hkbStringConditionClass_Members, 1, NULL, NULL, 0, 0);
 }
-}   // namespace ns_init_hkbStringConditionClass
 
 // @f4 0x142affd50
-namespace ns_init_hkbStringConditionTypeInfo {
 extern const char* hkbStringConditionTypeInfo;
 extern const char* hkbStringConditionTypeInfo_m_scopedName;
 extern void* hkbStringConditionTypeInfo_m_finishLoadedObjectFunction;
@@ -258,4 +251,3 @@ void init_hkbStringConditionTypeInfo()
 	hkbStringConditionTypeInfo_m_vtable = pType;
 	hkbStringConditionTypeInfo_m_size = 0x18;
 }
-}   // namespace ns_init_hkbStringConditionTypeInfo

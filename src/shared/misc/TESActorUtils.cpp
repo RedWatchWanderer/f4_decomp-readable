@@ -391,7 +391,6 @@ void init_DEG_15_TESActorUtils()
 }   // namespace ns_init_DEG_15_TESActorUtils
 
 // @f4 0x1429b3b00
-namespace ns_init_DEG_1_TESActorUtils {
 extern float DEG_TO_RAD_TESActorUtils;
 extern float DEG_1_TESActorUtils;
 
@@ -399,7 +398,6 @@ void init_DEG_1_TESActorUtils()
 {
     DEG_1_TESActorUtils = DEG_TO_RAD_TESActorUtils;
 }
-}   // namespace ns_init_DEG_1_TESActorUtils
 
 // @f4 0x1429b3b20
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESActorUtils {
@@ -484,14 +482,12 @@ void atexit_CompanionDisableMenuAllDO_SC() { BGSDefaultObject_dtor(&CompanionDis
 }   // namespace ns_atexit_CompanionDisableMenuAllDO_SC
 
 // @f4 0x142b5b440
-namespace ns_atexit_CompanionDisableMenuCommandDO_SC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char CompanionDisableMenuCommandDO_SC;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_CompanionDisableMenuCommandDO_SC() { BGSDefaultObject_dtor(&CompanionDisableMenuCommandDO_SC); }
-}   // namespace ns_atexit_CompanionDisableMenuCommandDO_SC
 
 // @f4 0x142b5b450
 namespace ns_atexit_CompanionDisableMenuDialogueDO_SC {

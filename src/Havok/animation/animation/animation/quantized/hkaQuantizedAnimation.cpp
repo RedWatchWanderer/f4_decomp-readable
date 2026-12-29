@@ -171,18 +171,14 @@ void hkaQuantizedAnimation::sampleFullPose(int numBones, int numFloats, hkQsTran
 }   // namespace ns_hkaQuantizedAnimation_sampleFullPose_int_2
 
 // @f4 0x141fac3f0
-namespace ns_hkaQuantizedAnimation_sampleIndividualTransformTracks {
 // Empty stub: returns immediately without touching any state.
 void hkaQuantizedAnimation_sampleIndividualTransformTracks() {
 }
-}   // namespace ns_hkaQuantizedAnimation_sampleIndividualTransformTracks
 
 // @f4 0x141fac400
-namespace ns_hkaQuantizedAnimation_sampleIndividualFloatTracks {
 // Empty stub: returns immediately without touching any state.
 void hkaQuantizedAnimation_sampleIndividualFloatTracks() {
 }
-}   // namespace ns_hkaQuantizedAnimation_sampleIndividualFloatTracks
 
 // @f4 0x141fac410
 namespace ns_hkaQuantizedAnimation_getNumOriginalFrames {
@@ -360,13 +356,11 @@ void hkaQuantizedAnimation::sampleFullPose(const unsigned char* headerData, int 
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141facf70
-namespace ns_hkaQuantizedAnimation_getNumDataChunks {
 // Fixed result: always reports four.
 int hkaQuantizedAnimation_getNumDataChunks()
 {
     return 4;
 }
-}   // namespace ns_hkaQuantizedAnimation_getNumDataChunks
 
 // @f4 0x141facf80
 namespace ns_hkaQuantizedAnimation_getDataChunks {
@@ -738,13 +732,11 @@ void hkaQuantizedAnimation::samplePartialWithDataChunks(unsigned int frameIndex,
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141fad810
-namespace ns_hkaQuantizedAnimation_requiresSkeleton {
 // Constant affirmative answer for the interior-cell world location query.
 bool hkaQuantizedAnimation_requiresSkeleton()
 {
     return true;
 }
-}   // namespace ns_hkaQuantizedAnimation_requiresSkeleton
 
 // @f4 0x141fad820
 namespace ns_hkaQuantizedAnimation_getSkeleton {
@@ -777,7 +769,6 @@ void hkaQuantizedAnimation::setSkeleton(const hkaSkeleton* skeleton) { m_skeleto
 }   // namespace ns_hkaQuantizedAnimation_setSkeleton
 
 // @f4 0x141fad840
-namespace ns_hkaQuantizedAnimation_sampleStaticScalars {
 void hkaQuantizedAnimation_sampleStaticScalars(uint32_t* dest, int limit, const uint16_t* indices, const uint32_t* values, int count)
 {
     if (count <= 0)
@@ -801,7 +792,6 @@ void hkaQuantizedAnimation_sampleStaticScalars(uint32_t* dest, int limit, const 
     if ((int)index < limit)
         dest[index] = values[valueIndex];
 }
-}   // namespace ns_hkaQuantizedAnimation_sampleStaticScalars
 
 // @f4 0x141fad8c0
 namespace ns_hkaQuantizedAnimation_sampleDynamicScalars {

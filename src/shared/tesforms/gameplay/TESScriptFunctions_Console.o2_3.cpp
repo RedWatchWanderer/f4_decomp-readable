@@ -2740,7 +2740,6 @@ void std_Func_impl_Do_call_lambda_2d6b8ee0(void* rcx, void* rdx)
 }   // namespace ns_std_Func_impl_Do_call_lambda_2d6b8ee0
 
 // @f4 0x140552f20
-namespace ns_std_Func_impl_Do_call_lambda_37beb9fc {
 // console log the timer dump prints to
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // "\tReal-time timer %u expires in %.2f seconds"
@@ -2755,7 +2754,6 @@ uint32_t PrintRealTimeTimer(const void* context, const uint32_t& timerID, const 
     ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Real_time_timer_u_expires_in_2f_seconds, timerID, remaining);
     return 1;
 }
-}   // namespace ns_std_Func_impl_Do_call_lambda_37beb9fc
 
 // @f4 0x140552f60
 namespace ns_std_Func_impl_Do_call_lambda_48efb91e {
@@ -2927,7 +2925,6 @@ uint32_t PrintRealTimeTimer(const void* context, const uint32_t& timerID, const 
 }   // namespace ns_std_Func_impl_Do_call_lambda_b0b33eca
 
 // @f4 0x140553150
-namespace ns_std_Func_impl_Do_call_lambda_ba9be308 {
 void TESScriptFunctions_Console_lambda_ba9be308_operator_call(void*, void*);
 
 void std_Func_impl_Do_call_lambda_ba9be308(void* rcx, void* rdx)
@@ -2936,7 +2933,6 @@ void std_Func_impl_Do_call_lambda_ba9be308(void* rcx, void* rdx)
     rcx = (void*)((uintptr_t)rcx + 8);
     TESScriptFunctions_Console_lambda_ba9be308_operator_call(rcx, rdx);
 }
-}   // namespace ns_std_Func_impl_Do_call_lambda_ba9be308
 
 // @f4 0x140553160
 namespace ns_std_Func_impl_Do_call_lambda_bddc1f6b {
@@ -3069,10 +3065,8 @@ void* std_Callable_base_bool_cdecl_BSScrapArray_BSScript_Variable_0_Get(void* se
 }   // namespace ns_std_Callable_base_bool_cdecl_BSScrapArray_BSScript_Variable_0_Get
 
 // @f4 0x140553250
-namespace ns_std_Callable_base_lambda_13e98d26_0_Get_TESScriptFunctions_Console {
 // Returns the object itself.
 void* std_Callable_base_lambda_13e98d26_0_Get_TESScriptFunctions_Console(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_13e98d26_0_Get_TESScriptFunctions_Console
 
 // @f4 0x140553260
 namespace ns_std_Callable_base_lambda_13e98d26_0_Get_TESScriptFunctions_Console_2 {
@@ -3117,10 +3111,8 @@ void* std_Callable_base_lambda_de5fa4cf_0_Get_TESScriptFunctions_Console_2(void*
 }   // namespace ns_std_Callable_base_lambda_de5fa4cf_0_Get_TESScriptFunctions_Console_2
 
 // @f4 0x1405532d0
-namespace ns_std_Callable_base_lambda_48efb91e_0_Get_TESScriptFunctions_Console {
 // Returns the object itself.
 void* std_Callable_base_lambda_48efb91e_0_Get_TESScriptFunctions_Console(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_48efb91e_0_Get_TESScriptFunctions_Console
 
 // @f4 0x1405532e0
 namespace ns_std_Callable_base_lambda_48efb91e_0_Get_TESScriptFunctions_Console_2 {
@@ -3165,10 +3157,8 @@ void* std_Callable_base_lambda_8011a55e_0_Get_TESScriptFunctions_Console_2(void*
 }   // namespace ns_std_Callable_base_lambda_8011a55e_0_Get_TESScriptFunctions_Console_2
 
 // @f4 0x140553350
-namespace ns_std_Callable_base_lambda_b0b33eca_0_Get_TESScriptFunctions_Console {
 // Returns the object itself.
 void* std_Callable_base_lambda_b0b33eca_0_Get_TESScriptFunctions_Console(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_b0b33eca_0_Get_TESScriptFunctions_Console
 
 // @f4 0x140553360
 namespace ns_std_Callable_base_lambda_b0b33eca_0_Get_TESScriptFunctions_Console_2 {
@@ -3213,10 +3203,8 @@ void* std_Callable_base_lambda_ba9be308_0_Get_TESScriptFunctions_Console_2(void*
 }   // namespace ns_std_Callable_base_lambda_ba9be308_0_Get_TESScriptFunctions_Console_2
 
 // @f4 0x1405533d0
-namespace ns_std_Callable_base_lambda_8698aa50_0_Get_TESScriptFunctions_Console {
 // Returns the object itself.
 void* std_Callable_base_lambda_8698aa50_0_Get_TESScriptFunctions_Console(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_8698aa50_0_Get_TESScriptFunctions_Console
 
 // @f4 0x1405533e0
 namespace ns_std_Callable_base_lambda_8698aa50_0_Get_TESScriptFunctions_Console_2 {
@@ -4969,7 +4957,6 @@ void* std_Func_impl_Target_type_lambda_37beb9fc()
 }   // namespace ns_std_Func_impl_Target_type_lambda_37beb9fc
 
 // @f4 0x140554400
-namespace ns_std_Func_impl_Target_type_lambda_48efb91e {
 extern void* lambda_48efb91e_RTTI_Type_Descriptor;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1436f1760.
@@ -4977,7 +4964,6 @@ void* std_Func_impl_Target_type_lambda_48efb91e()
 {
     return &lambda_48efb91e_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_48efb91e
 
 // @f4 0x140554410
 namespace ns_std_Func_impl_Target_type_lambda_4ebcbf81 {
@@ -5057,7 +5043,6 @@ void* std_Func_impl_Target_type_lambda_a268fc89()
 }   // namespace ns_std_Func_impl_Target_type_lambda_a268fc89
 
 // @f4 0x140554480
-namespace ns_std_Func_impl_Target_type_lambda_b0b33eca {
 extern void* lambda_b0b33eca_RTTI_Type_Descriptor;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1436f15a0.
@@ -5065,7 +5050,6 @@ void* std_Func_impl_Target_type_lambda_b0b33eca()
 {
     return &lambda_b0b33eca_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_b0b33eca
 
 // @f4 0x140554490
 namespace ns_std_Func_impl_Target_type_lambda_ba9be308 {
@@ -5145,7 +5129,6 @@ void* std_Func_impl_Target_type_lambda_eea0087e()
 }   // namespace ns_std_Func_impl_Target_type_lambda_eea0087e
 
 // @f4 0x140554500
-namespace ns_std_Func_impl_Target_type_SetPapyrusVarFunctor {
 extern void* SetPapyrusVarFunctor_RTTI_Type_Descriptor;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1436f1390.
@@ -5153,7 +5136,6 @@ void* std_Func_impl_Target_type_SetPapyrusVarFunctor()
 {
     return &SetPapyrusVarFunctor_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_SetPapyrusVarFunctor
 
 // @f4 0x140554510
 namespace ns_std_Func_class_Tidy_BSContainer_uint {
@@ -5496,7 +5478,6 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_4ebcbf81(ScrapAllocator*, size_
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_4ebcbf81
 
 // @f4 0x1405548e0
-namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_8011a55e {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -5518,7 +5499,6 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_8011a55e(ScrapAllocator*, size_
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     return ScrapHeap_Allocate(heap, bytes, 8);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_8011a55e
 
 // @f4 0x140554930
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_b0b33eca {
@@ -5694,7 +5674,6 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_a268fc89(ScrapAllocator*, size_
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_a268fc89
 
 // @f4 0x140554b60
-namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_d628282d {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -5716,7 +5695,6 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_d628282d(ScrapAllocator*, size_
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     return ScrapHeap_Allocate(heap, bytes, 8);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_d628282d
 
 // @f4 0x140554bb0
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_de5fa4cf {
@@ -5973,7 +5951,6 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_37beb9fc(ScrapAllocator*, void
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_37beb9fc
 
 // @f4 0x140554fe0
-namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_2d6b8ee0 {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -5994,7 +5971,6 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_2d6b8ee0(ScrapAllocator*, void
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     ScrapHeap_Deallocate(heap, block);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_2d6b8ee0
 
 // @f4 0x140555030
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_de5fa4cf {
@@ -6165,7 +6141,6 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_4ebcbf81(ScrapAllocator*, void
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_4ebcbf81
 
 // @f4 0x140555260
-namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_ba9be308 {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -6186,7 +6161,6 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_ba9be308(ScrapAllocator*, void
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     ScrapHeap_Deallocate(heap, block);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_ba9be308
 
 // @f4 0x1405552b0
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_8698aa50 {
@@ -6357,7 +6331,6 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_eea0087e(ScrapAllocator*, void
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_eea0087e
 
 // @f4 0x1405554e0
-namespace ns_BSTThreadScrapSTLAllocator_deallocate_SetPapyrusVarFunctor {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -6378,7 +6351,6 @@ void BSTThreadScrapSTLAllocator_deallocate_SetPapyrusVarFunctor(ScrapAllocator*,
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     ScrapHeap_Deallocate(heap, block);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_SetPapyrusVarFunctor
 
 // @f4 0x140555530
 namespace ns_std_allocator_deallocate_Interface3D {
@@ -6934,7 +6906,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_TESScriptF
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_TESScriptFunctions_Console
 
 // @f4 0x1429d1e50
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_TESScriptFunctions_Console {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_TESScriptFunctions_Console();
 void atexit_atonexit(void (*cleanup)());
 
@@ -6943,7 +6914,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_TESScriptFun
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_TESScriptFunctions_Console);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_TESScriptFunctions_Console
 
 // @f4 0x1429d1e60
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_TESScriptFunctions_Console {
@@ -7030,7 +7000,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelD
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESScriptFunctions_Console
 
 // @f4 0x1429d1ed0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_TESScriptFunctions_Console {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_TESScriptFunctions_Console();
 void atexit_atonexit(void (*cleanup)());
 
@@ -7039,7 +7008,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVis
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_TESScriptFunctions_Console);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_TESScriptFunctions_Console
 
 // @f4 0x1429d1ee0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TESScriptFunctions_Console {
@@ -7135,7 +7103,6 @@ void init_BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_TypeName
 }   // namespace ns_init_BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_TypeName_TESScriptFunctions_Console
 
 // @f4 0x1429d1f80
-namespace ns_init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_TESScriptFunctions_Console {
 void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
 void atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_TESScriptFunctions_Console();
@@ -7147,7 +7114,6 @@ void init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_T
     BSFixedString_ctor(&BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName);
     atexit_atonexit(atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_TESScriptFunctions_Console);
 }
-}   // namespace ns_init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_TESScriptFunctions_Console
 
 // @f4 0x1429d1fa0
 namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_TESScriptFunctions_Console {
@@ -7255,7 +7221,6 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_TESScriptFunct
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_TESScriptFunctions_Console
 
 // @f4 0x1429d2080
-namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_TESScriptFunctions_Console {
 void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
 void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_TESScriptFunctions_Console();
@@ -7267,7 +7232,6 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_TESScriptFunctions_
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous);
     atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_TESScriptFunctions_Console);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_TESScriptFunctions_Console
 
 // @f4 0x1429d20a0
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_TESScriptFunctions_Console {
@@ -7361,7 +7325,6 @@ float init_bhkConvert_fBS2HkScaleSC_TESScriptFunctions_Console()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESScriptFunctions_Console
 
 // @f4 0x1429d2180
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESScriptFunctions_Console {
 extern float DEG_15_TESScriptFunctions_Console;
 extern float fMaxAngleToConsiderForwardC_TESScriptFunctions_Console;
 
@@ -7369,7 +7332,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESScriptFunctions_Cons
 {
     fMaxAngleToConsiderForwardC_TESScriptFunctions_Console = DEG_15_TESScriptFunctions_Console;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESScriptFunctions_Console
 
 // @f4 0x1429d21a0
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESScriptFunctions_Console {
@@ -7468,7 +7430,6 @@ void init_BSScript_Constants_sStateVarNameC_TESScriptFunctions_Console()
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_TESScriptFunctions_Console
 
 // @f4 0x1429d22c0
-namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESScriptFunctions_Console {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_TESScriptFunctions_Console[];
 void BSFixedString_ctor_char(void*, void*);
@@ -7480,7 +7441,6 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESScriptFunctions_Con
     BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_TESScriptFunctions_Console, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_TESScriptFunctions_Console);
 }
-}   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESScriptFunctions_Console
 
 // @f4 0x1429d22f0
 namespace ns_init_ScriptShared_sUserFlagConditional_TESScriptFunctions_Console {
@@ -7578,13 +7538,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_TESScriptF
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_TESScriptFunctions_Console
 
 // @f4 0x142b6c930
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_TESScriptFunctions_Console {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_TESScriptFunctions_Console()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_TESScriptFunctions_Console
 
 // @f4 0x142b6c940
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptFunctions_Console {
@@ -7650,13 +7608,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedV
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_TESScriptFunctions_Console
 
 // @f4 0x142b6c9b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TESScriptFunctions_Console {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TESScriptFunctions_Console()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TESScriptFunctions_Console
 
 // @f4 0x142b6c9c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TESScriptFunctions_Console {
@@ -7726,14 +7682,12 @@ void atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName
 }   // namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_TESScriptFunctions_Console
 
 // @f4 0x142b6ca30
-namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_TESScriptFunctions_Console {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName;
 void BSFixedString_dtor(void *object);
 
 void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_TESScriptFunctions_Console() { BSFixedString_dtor(&BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName); }
-}   // namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_TESScriptFunctions_Console
 
 // @f4 0x142b6ca40
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureSandboxExecState_TESScriptFunctions_Console {
@@ -7806,14 +7760,12 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_TESScriptFunction
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_TESScriptFunctions_Console
 
 // @f4 0x142b6cab0
-namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_TESScriptFunctions_Console {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState;
 void BSFixedString_dtor(void *object);
 
 void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_TESScriptFunctions_Console() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_TESScriptFunctions_Console
 
 // @f4 0x142b6cac0
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_TESScriptFunctions_Console {
@@ -7886,14 +7838,12 @@ void atexit_BSScript_Constants_sSelfVarNameC_TESScriptFunctions_Console() { BSFi
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_TESScriptFunctions_Console
 
 // @f4 0x142b6cb40
-namespace ns_atexit_BSScript_Constants_sStateVarNameC_TESScriptFunctions_Console {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sStateVarNameC_TESScriptFunctions_Console;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sStateVarNameC_TESScriptFunctions_Console() { BSFixedString_dtor(&sStateVarNameC_TESScriptFunctions_Console); }
-}   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_TESScriptFunctions_Console
 
 // @f4 0x142b6cb50
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_TESScriptFunctions_Console {

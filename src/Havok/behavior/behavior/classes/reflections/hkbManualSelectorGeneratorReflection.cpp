@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x141de52f0
-namespace ns_finishLoadedObjecthkbManualSelectorGenerator {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbManualSelectorGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -15,7 +14,6 @@ void finishLoadedObjecthkbManualSelectorGenerator(void* apThis)
 	if (apThis)
 		hkbManualSelectorGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbManualSelectorGenerator
 
 // @f4 0x141de5310
 namespace ns_cleanupLoadedObjecthkbManualSelectorGenerator {
@@ -66,7 +64,6 @@ void* getVtablehkbManualSelectorGenerator()
 }   // namespace ns_getVtablehkbManualSelectorGenerator
 
 // @f4 0x142afd9f0
-namespace ns_init_hkbManualSelectorGeneratorClass {
 extern unsigned char hkbManualSelectorGenerator_Members[];
 extern unsigned char hkbManualSelectorGenerator_Default[];
 extern unsigned char hkbGeneratorClass[];
@@ -78,10 +75,8 @@ void init_hkbManualSelectorGeneratorClass()
 {
     hkClass_ctor(hkbManualSelectorGeneratorClass, "hkbManualSelectorGenerator", hkbGeneratorClass, 208, 0, 0, 0, 0, hkbManualSelectorGenerator_Members, 8, hkbManualSelectorGenerator_Default, 0, 0, 3);
 }
-}   // namespace ns_init_hkbManualSelectorGeneratorClass
 
 // @f4 0x142afda60
-namespace ns_init_hkbManualSelectorGeneratorTypeInfo {
 extern const void* hkbManualSelectorGeneratorTypeInfo;
 extern const void* hkbManualSelectorGeneratorTypeInfo_m_scopedName;
 extern void (*hkbManualSelectorGeneratorTypeInfo_m_finishLoadedObjectFunction)();
@@ -104,4 +99,3 @@ void init_hkbManualSelectorGeneratorTypeInfo()
 	hkbManualSelectorGeneratorTypeInfo_m_vtable = pResult;
 	hkbManualSelectorGeneratorTypeInfo_m_size = 0xd0;
 }
-}   // namespace ns_init_hkbManualSelectorGeneratorTypeInfo

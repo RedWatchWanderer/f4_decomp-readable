@@ -360,13 +360,11 @@ bool SIFFileImageSource::Decode(ImageData* pdest, CopyScanlineFunc copyScanline,
 }   // namespace ns_Scaleform_Render_SIF_SIFFileImageSource_Decode
 
 // @f4 0x142422c90
-namespace ns_Scaleform_Render_SIF_FileReader_GetFormat {
 // Returns the fixed value 0xb; what the value means is not known yet.
 int Scaleform_Render_SIF_FileReader_GetFormat()
 {
     return 0xb;
 }
-}   // namespace ns_Scaleform_Render_SIF_FileReader_GetFormat
 
 // @f4 0x142422ca0
 namespace ns_Scaleform_Render_SIF_SIFFileImageSource_GetMipmapCount {
@@ -598,7 +596,6 @@ void init_Scaleform_Render_SIF_FileReader_Instance()
 }   // namespace ns_init_Scaleform_Render_SIF_FileReader_Instance
 
 // @f4 0x142c01bd0
-namespace ns_atexit_Scaleform_Render_SIF_FileReader_Instance {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char Scaleform_Render_ImageFileHandler_vftable;
@@ -608,4 +605,3 @@ void atexit_Scaleform_Render_SIF_FileReader_Instance()
 {
     Scaleform_Render_SIF_FileReader_Instance = &Scaleform_Render_ImageFileHandler_vftable;
 }
-}   // namespace ns_atexit_Scaleform_Render_SIF_FileReader_Instance

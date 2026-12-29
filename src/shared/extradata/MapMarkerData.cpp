@@ -430,7 +430,6 @@ bool MapMarkerData_lambda_1ccec8d0_operator_call(void*, void* entry)
 }   // namespace ns_MapMarkerData_lambda_1ccec8d0_operator_call
 
 // @f4 0x1400ded00
-namespace ns_MapMarkerData_lambda_1ccec8d0_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -440,7 +439,6 @@ bool MapMarkerData_lambda_1ccec8d0_helper_func_cdecl(void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_MapMarkerData_lambda_1ccec8d0_helper_func_cdecl
 
 // @f4 0x1429a76e0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MapMarkerData {

@@ -50,7 +50,6 @@ struct Ref{virtual void v0();virtual void DeleteThis();long count;Ref* NiFloatIn
 }   // namespace ns_NiPSysModifierFloatCtlr_LinkObject
 
 // @f4 0x141c7ffc0
-namespace ns_NiPSysModifierFloatCtlr_RegisterStreamables {
 void NiPSysModifierCtlr_RegisterStreamables();
 
 void NiPSysModifierFloatCtlr_RegisterStreamables(void)
@@ -58,7 +57,6 @@ void NiPSysModifierFloatCtlr_RegisterStreamables(void)
     NiPSysModifierCtlr_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysModifierFloatCtlr_RegisterStreamables
 
 // @f4 0x141c7ffd0
 namespace ns_NiPSysModifierFloatCtlr_SaveBinary {
@@ -72,7 +70,6 @@ void NiPSysModifierFloatCtlr_SaveBinary(void)
 }   // namespace ns_NiPSysModifierFloatCtlr_SaveBinary
 
 // @f4 0x141c7ffe0
-namespace ns_NiPSysModifierFloatCtlr_IsEqual {
 void NiPSysModifierCtlr_IsEqual();
 
 void NiPSysModifierFloatCtlr_IsEqual(void)
@@ -80,7 +77,6 @@ void NiPSysModifierFloatCtlr_IsEqual(void)
     NiPSysModifierCtlr_IsEqual();
     return;
 }
-}   // namespace ns_NiPSysModifierFloatCtlr_IsEqual
 
 // @f4 0x141c7fff0
 namespace ns_NiPSysModifierFloatCtlr_Update {
@@ -435,7 +431,6 @@ void NiPSysModifierFloatCtlr_CreateBlendInterpolator(void* object, uint32_t inde
 }   // namespace ns_NiPSysModifierFloatCtlr_CreateBlendInterpolator
 
 // @f4 0x141c801f0
-namespace ns_NiPSysModifierFloatCtlr_ctor_char {
 // addr: 0x141c801f0
 // src: reasoned name (vtable ??_7NiPSysModifierFloatCtlr@@6B@, symbol map)
 
@@ -452,7 +447,6 @@ void* NiPSysModifierFloatCtlr_ctor_char(void* self, const char* name)
     *(void**)self = &NiPSysModifierFloatCtlr_vftable;
     return self;
 }
-}   // namespace ns_NiPSysModifierFloatCtlr_ctor_char
 
 // @f4 0x141c80240
 namespace ns_NiPSysModifierFloatCtlr_ctor {
@@ -592,7 +586,6 @@ const NiRTTI* NiPSysModifierFloatCtlr::GetRTTI() const
 }   // namespace ns_NiPSysModifierFloatCtlr_GetRTTI
 
 // @f4 0x142af4070
-namespace ns_init_NiPSysModifierFloatCtlr_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysModifierFloatCtlr_ms_RTTI;
@@ -604,4 +597,3 @@ void init_NiPSysModifierFloatCtlr_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysModifierFloatCtlr_ms_RTTI, "NiPSysModifierFloatCtlr", &NiPSysModifierCtlr_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysModifierFloatCtlr_ms_RTTI

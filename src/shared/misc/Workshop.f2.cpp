@@ -35,7 +35,6 @@
 #include "shared/Point3.h"
 
 // @f4 0x1401ee770
-namespace ns_Workshop_GetBudgetFraction {
 extern uint32_t Workshop_Budget_TriangleCount;
 extern uint32_t Workshop_Budget_MaxTriangles;
 extern uint32_t Workshop_Budget_DrawCount;
@@ -53,7 +52,6 @@ float Workshop_GetBudgetFraction()
         result = ratio2;
     return result;
 }
-}   // namespace ns_Workshop_GetBudgetFraction
 
 // @f4 0x1401f3000
 namespace ns_Workshop_IsResourceObject {
@@ -669,7 +667,6 @@ float Workshop_GetWorkshopResourceDamage(WorkshopRef& arWorkshop, const ActorVal
 }   // namespace ns_Workshop_GetWorkshopResourceDamage
 
 // @f4 0x1401fb000
-namespace ns_Workshop_AdjustComponentCount {
 extern float Workshop_fWorkshopRepairComponentMult_uValue_str;
 
 // src: the setting is named fWorkshopRepairComponentMult.
@@ -681,7 +678,6 @@ unsigned int GetWorkshopComponentCount(bool repairing, unsigned int count)
     }
     return count;
 }
-}   // namespace ns_Workshop_AdjustComponentCount
 
 // @f4 0x1401fc140
 namespace ns_PowerUtils_ItemIsPowerReceiver {
@@ -1230,7 +1226,6 @@ unsigned int lambda_0c7c8bb89cd00506b9e868a4b338ae87::operator()(TESForm* apForm
 }   // namespace ns_Workshop_lambda_0c7c8bb8_operator_call
 
 // @f4 0x1401fff50
-namespace ns_SplineUtils_GetSplineSlack {
 extern float fWorkshopWireMaxLength_uValue_str;
 extern float real_3f800000;
 extern float fWorkshopSplineMaxSlack_uValue_str;
@@ -1249,7 +1244,6 @@ float SplineUtils_GetSplineSlack(float value)
         f = real_3f800000;
     return (fWorkshopSplineMaxSlack_uValue_str - fWorkshopSplineMinSlack_uValue_str) * f + fWorkshopSplineMinSlack_uValue_str;
 }
-}   // namespace ns_SplineUtils_GetSplineSlack
 
 // @f4 0x140200590
 namespace ns_Workshop_lambda_7cb17451_operator_call {
@@ -3182,7 +3176,6 @@ bool PowerUtils::PowerGrid::AreDirectlyConnected(const TESObjectREFR &arRefr0,
 }   // namespace ns_PowerUtils_PowerGrid_AreDirectlyConnected
 
 // @f4 0x140240330
-namespace ns_ClampAngle {
 extern "C" float fmodf(float value, float divisor);
 extern float DEG_360_Workshop;
 
@@ -3194,7 +3187,6 @@ float WrapValueToPeriod(float value)
         remainder += DEG_360_Workshop;
     return remainder;
 }
-}   // namespace ns_ClampAngle
 
 // @f4 0x140240360
 namespace ns_Workshop_GroundInfo_ClampToGround {

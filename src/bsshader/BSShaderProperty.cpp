@@ -199,14 +199,12 @@ void BSShaderProperty::SaveBinary(NiStream& stream)
 }   // namespace ns_BSShaderProperty_SaveBinary
 
 // @f4 0x1427bb850
-namespace ns_BSShaderProperty_IsEqual {
 class BSShaderProperty;
 
 bool BSShaderProperty_IsEqual(const BSShaderProperty*)
 {
     return false;
 }
-}   // namespace ns_BSShaderProperty_IsEqual
 
 // @f4 0x1427bb860
 namespace ns_BSShaderProperty_LoadBinary_BSShaderMaterial {
@@ -522,14 +520,12 @@ int BSShaderProperty_GetRenderPasses_ShadowMapOrMask(const BSShaderProperty*)
 }   // namespace ns_BSShaderProperty_GetRenderPasses_ShadowMapOrMask
 
 // @f4 0x1427bbd80
-namespace ns_BSShaderProperty_GetRenderPasses_LocalMap {
 class BSShaderProperty;
 
 int BSShaderProperty_GetRenderPasses_LocalMap(const BSShaderProperty*)
 {
     return 0;
 }
-}   // namespace ns_BSShaderProperty_GetRenderPasses_LocalMap
 
 // @f4 0x1427bc2c0
 namespace ns_BSShaderProperty_GetSilhouetteRenderPass {
@@ -1273,7 +1269,6 @@ unsigned int* BSShaderProperty_lambda_dd3b4e01_ctor(unsigned int* self, const un
 }   // namespace ns_BSShaderProperty_lambda_dd3b4e01_ctor
 
 // @f4 0x1427bca20
-namespace ns_BSShaderProperty_lambda_dd3b4e01_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -1292,7 +1287,6 @@ bool BSShaderProperty_lambda_dd3b4e01_operator_call(HandleOwner* owner, void** h
     }
     return false;
 }
-}   // namespace ns_BSShaderProperty_lambda_dd3b4e01_operator_call
 
 // @f4 0x1427bcab0
 namespace ns_BSShaderProperty_lambda_c204591f_operator_call {
@@ -1373,14 +1367,12 @@ BSShaderProperty* BSShaderProperty::BSShaderProperty_scalar_deleting_dtor(uint32
 }   // namespace ns_BSShaderProperty_scalar_deleting_dtor
 
 // @f4 0x1427bcbc0
-namespace ns_BSShaderProperty_AcceptsEffectData {
 class BSShaderProperty;
 
 bool BSShaderProperty_AcceptsEffectData(const BSShaderProperty*)
 {
     return false;
 }
-}   // namespace ns_BSShaderProperty_AcceptsEffectData
 
 // @f4 0x1427bcbd0
 namespace ns_BSShaderProperty_ClarifyShader {
@@ -1412,14 +1404,12 @@ int BSShaderProperty_CreateVatsMaskRenderPass(const BSShaderProperty*)
 }   // namespace ns_BSShaderProperty_CreateVatsMaskRenderPass
 
 // @f4 0x1427bcc00
-namespace ns_BSShaderProperty_DetermineUtilityShaderDecl {
 class BSShaderProperty;
 
 int BSShaderProperty_DetermineUtilityShaderDecl(const BSShaderProperty*)
 {
     return 0;
 }
-}   // namespace ns_BSShaderProperty_DetermineUtilityShaderDecl
 
 // @f4 0x1427bcc10
 namespace ns_BSShaderProperty_ForEachTexture {
@@ -1452,14 +1442,12 @@ int BSShaderProperty_GetMaterialType(const BSShaderProperty*)
 }   // namespace ns_BSShaderProperty_GetMaterialType
 
 // @f4 0x1427bcc40
-namespace ns_BSShaderProperty_GetNumberofPasses {
 class BSShaderProperty;
 
 unsigned int BSShaderProperty_GetNumberofPasses(const BSShaderProperty*)
 {
     return 1u;
 }
-}   // namespace ns_BSShaderProperty_GetNumberofPasses
 
 // @f4 0x1427bcc50
 namespace ns_BSShaderProperty_GetRTTI {
@@ -1523,13 +1511,11 @@ uint32_t CombineDwordsWithByteShift(uint32_t low, uint32_t high) {
 }   // namespace ns_BSShaderProperty_MakePassState
 
 // @f4 0x1427bcca0
-namespace ns_BSShaderProperty_PrecacheTextures {
 class BSShaderProperty;
 
 void BSShaderProperty_PrecacheTextures(BSShaderProperty*)
 {
 }
-}   // namespace ns_BSShaderProperty_PrecacheTextures
 
 // @f4 0x1427bccb0
 namespace ns_BSLight_QAffectLand {
@@ -1655,13 +1641,11 @@ void* BSLightingShaderMaterialBase_QSoftLightingTexture(UnkObject* self) {
 }   // namespace ns_BSLightingShaderMaterialBase_QSoftLightingTexture
 
 // @f4 0x1427bcd40
-namespace ns_BSShaderProperty_SetMaterialAlpha {
 class BSShaderProperty;
 
 void BSShaderProperty_SetMaterialAlpha(BSShaderProperty*)
 {
 }
-}   // namespace ns_BSShaderProperty_SetMaterialAlpha
 
 // @f4 0x142b49b70
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderProperty {
@@ -1699,11 +1683,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderProperty()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderProperty
 
 // @f4 0x142c07fc0
-namespace ns_atexit_BSShaderProperty_GetRootName_sNullRootName {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sNullRootName;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSShaderProperty_GetRootName_sNullRootName() { BSFixedString_dtor(&sNullRootName); }
-}   // namespace ns_atexit_BSShaderProperty_GetRootName_sNullRootName

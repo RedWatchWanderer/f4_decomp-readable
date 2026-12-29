@@ -10,7 +10,6 @@
 #include "shared/QueueNode.h"
 
 // @f4 0x140bd3040
-namespace ns_BSTObjectArena_RemoveHeadPage_BSFixedStringCS {
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -42,10 +41,8 @@ void BSTObjectArena_RemoveHeadPage_BSFixedStringCS(NodeQueue* queue, bool releas
 		queue->freeList = reused;
 	}
 }
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSFixedStringCS
 
 // @f4 0x140bd30d0
-namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Reserve {
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
 void** BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
@@ -73,7 +70,6 @@ void** BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Reserve(BlockP
     pool->cursor = slot + 1;
     return slot;
 }
-}   // namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Reserve
 
 // @f4 0x140bd3170
 namespace ns_TerminalRunResultsCallback_Run {
@@ -113,7 +109,6 @@ void TerminalRunResultsCallback_Run(Object* apThis)
 }   // namespace ns_TerminalRunResultsCallback_Run
 
 // @f4 0x140bd31e0
-namespace ns_TerminalRunResultsCallback_Save {
 void REFREventCallbacks_IEventCallback_Save();
 
 void TerminalRunResultsCallback_Save(void)
@@ -121,7 +116,6 @@ void TerminalRunResultsCallback_Save(void)
     REFREventCallbacks_IEventCallback_Save();
     return;
 }
-}   // namespace ns_TerminalRunResultsCallback_Save
 
 // @f4 0x140bd31f0
 namespace ns_BSStringT_char_21_FixedLengthMemoryManagementPol_Set {
@@ -182,7 +176,6 @@ bool StaticString::Set(const char* src, size_t maxLen) {
 }   // namespace ns_BSStringT_char_21_FixedLengthMemoryManagementPol_Set
 
 // @f4 0x140bd32f0
-namespace ns_HolotapeMenuItemHandler_SetActiveHolotape {
 void BGSTerminal_MenuItem_SetDisplayResult();
 void* BSFixedString_ctor_char(void*, const char*);
 void BSFixedString_dtor(void*);
@@ -199,7 +192,6 @@ void HolotapeMenuItemHandler_SetActiveHolotape()
     BSFixedString_dtor(&menu);
     BSFixedString_dtor(&text);
 }
-}   // namespace ns_HolotapeMenuItemHandler_SetActiveHolotape
 
 // @f4 0x140bd3360
 namespace ns_BSTScatterTableKernel_SetAt_TerminalMenu_2 {
@@ -264,7 +256,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TerminalMenu_2(Entry* entries,
 }   // namespace ns_BSTScatterTableKernel_SetAt_TerminalMenu_2
 
 // @f4 0x140bd34b0
-namespace ns_BSTScatterTableBase_SetAtImpl_TerminalMenu_2 {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TerminalMenu(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_TerminalMenu(HashMap* map);
@@ -278,7 +269,6 @@ void BSTScatterTableBase_SetAtImpl_TerminalMenu_2(HashMap* map, void** key, void
     while (!BSTScatterTableKernel_SetAt_TerminalMenu(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_TerminalMenu(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TerminalMenu_2
 
 // @f4 0x140bd35c0
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TerminalRunResultsCallback {
@@ -358,7 +348,6 @@ void BSTArrayInternal_SwapItems_HackingGame_WordMapping_16_Swap(Arg* a, Arg* b)
 }   // namespace ns_BSTArrayInternal_SwapItems_HackingGame_WordMapping_16_Swap
 
 // @f4 0x140bd3760
-namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_begin {
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -386,4 +375,3 @@ Cursor* BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_begin(Contain
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_begin

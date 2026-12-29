@@ -440,7 +440,6 @@ bool TESTrackedEvents_lambda_cb55aac6_operator_call(void*, void** handle)
 }   // namespace ns_TESTrackedEvents_lambda_cb55aac6_operator_call
 
 // @f4 0x140d66220
-namespace ns_TESTrackedEvents_lambda_cb55aac6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -449,7 +448,6 @@ bool TESTrackedEvents_lambda_cb55aac6_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_TESTrackedEvents_lambda_cb55aac6_helper_func_cdecl
 
 // @f4 0x140d66270
 namespace ns_TESTrackedEvents_lambda_ba76e8bf_operator_call {
@@ -2000,7 +1998,6 @@ EventSink* EventSink::MiscStatIncrementer_CorpseEaten_Event_scalar_deleting_dtor
 }   // namespace ns_MiscStatIncrementer_CorpseEaten_Event_scalar_deleting_dtor
 
 // @f4 0x140d67c20
-namespace ns_MiscStatIncrementer_InvestmentMade_Event_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2023,7 +2020,6 @@ void* MiscStatIncrementer_InvestmentMade_Event_scalar_deleting_dtor(void** self,
     }
     return self;
 }
-}   // namespace ns_MiscStatIncrementer_InvestmentMade_Event_scalar_deleting_dtor
 
 // @f4 0x140d67c70
 namespace ns_MiscStatIncrementer_LocationCleared_Event_scalar_deleting_dtor {
@@ -4041,7 +4037,6 @@ uint32_t DisarmedToMiscStatHandler::ProcessEvent(const DisarmedEvent* event) {
 }   // namespace ns_DisarmedToMiscStatHandler_ProcessEvent
 
 // @f4 0x140d68cf0
-namespace ns_FatmanDeathsToMiscStatHandler_ProcessEvent {
 extern "C" void MiscStatManager_Increment(void* self, uint8_t flag);
 extern "C" void* TESObjectREFR_pPlayerRefr;
 extern "C" void* TESTrackedEvents_strFatmanDeaths;
@@ -4054,7 +4049,6 @@ extern "C" int32_t FatmanDeathsToMiscStatHandler_ProcessEvent(void* self, void* 
     }
     return 0;
 }
-}   // namespace ns_FatmanDeathsToMiscStatHandler_ProcessEvent
 
 // @f4 0x140d68d20
 namespace ns_FusionCoreConsumedToMiscStatHandler_ProcessEvent {
@@ -4426,7 +4420,6 @@ uint32_t JunkItemFoundStatHandler_ProcessEvent(uint64_t self, uint64_t arEvent)
 }   // namespace ns_JunkItemFoundStatHandler_ProcessEvent
 
 // @f4 0x140d69070
-namespace ns_LevelIncreaseToMiscStatHandler_ProcessEvent {
 extern unsigned char TESTrackedEvents_strSurvivalLevelUps[];
 extern void* pPlayer_2;
 
@@ -4440,7 +4433,6 @@ int LevelIncreaseToMiscStatHandler_ProcessEvent()
     }
     return 0;
 }
-}   // namespace ns_LevelIncreaseToMiscStatHandler_ProcessEvent
 
 // @f4 0x140d690a0
 namespace ns_LocationDiscoveryMiscStatHandler_ProcessEvent {
@@ -4975,7 +4967,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTra
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrackedEvents
 
 // @f4 0x142aa40c0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESTrackedEvents {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -4983,7 +4974,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESTrackedEvents
 
 // @f4 0x142aa40d0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESTrackedEvents {
@@ -5074,7 +5064,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTrackedEvents()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTrackedEvents
 
 // @f4 0x142aa4180
-namespace ns_init_ActorItemEquippedHandler {
 void atexit_ActorItemEquippedHandler();
 int atexit_atonexit(void (*fn)());
 
@@ -5084,7 +5073,6 @@ int RegisterExitDestructor_ActorItemEquippedToMiscStatHandler()
 {
     return atexit_atonexit(atexit_ActorItemEquippedHandler);
 }
-}   // namespace ns_init_ActorItemEquippedHandler
 
 // @f4 0x142aa4190
 namespace ns_init_ActorKillHandler {
@@ -5178,7 +5166,6 @@ int RegisterExitDestructor_CriticalHitToMiscStatHandler()
 }   // namespace ns_init_CriticalHitMiscHandler
 
 // @f4 0x142aa4200
-namespace ns_init_DEG_15_TESTrackedEvents {
 extern float DEG_1_TESTrackedEvents;
 extern float real_41700000;
 extern float DEG_15_TESTrackedEvents;
@@ -5187,7 +5174,6 @@ void init_DEG_15_TESTrackedEvents()
 {
 	DEG_15_TESTrackedEvents = real_41700000 * DEG_1_TESTrackedEvents;
 }
-}   // namespace ns_init_DEG_15_TESTrackedEvents
 
 // @f4 0x142aa4220
 namespace ns_init_DEG_1_TESTrackedEvents {
@@ -5277,7 +5263,6 @@ int RegisterExitDestructor_FusionCoreConsumedToMiscStatHandler()
 }   // namespace ns_init_FusionCoreConsumedHandler
 
 // @f4 0x142aa42a0
-namespace ns_init_FusionCoreEjectedHandler {
 void atexit_FusionCoreEjectedHandler();
 int atexit_atonexit(void (*fn)());
 
@@ -5287,7 +5272,6 @@ int RegisterExitDestructor_FusionCoreEjectedToMiscStatHandler()
 {
     return atexit_atonexit(atexit_FusionCoreEjectedHandler);
 }
-}   // namespace ns_init_FusionCoreEjectedHandler
 
 // @f4 0x142aa42b0
 namespace ns_init_HarvestHandler {
@@ -5381,7 +5365,6 @@ int RegisterExitDestructor_ItemPlacedToMiscStatHandler()
 }   // namespace ns_init_ItemPlacedMiscHandler
 
 // @f4 0x142aa4320
-namespace ns_init_ItemScrappedMiscHandler {
 void atexit_ItemScrappedMiscHandler();
 int atexit_atonexit(void (*fn)());
 
@@ -5391,7 +5374,6 @@ int RegisterExitDestructor_ItemScrappedToMiscStatHandler()
 {
     return atexit_atonexit(atexit_ItemScrappedMiscHandler);
 }
-}   // namespace ns_init_ItemScrappedMiscHandler
 
 // @f4 0x142aa4330
 namespace ns_init_ItemsPickpocketedMiscHandler {
@@ -5485,7 +5467,6 @@ int RegisterExitDestructor_MineDisarmedToMiscStatHandler()
 }   // namespace ns_init_MineDisarmedMiscHandler
 
 // @f4 0x142aa43a0
-namespace ns_init_MurdersMiscHandler {
 void atexit_MurdersMiscHandler();
 int atexit_atonexit(void (*fn)());
 
@@ -5495,7 +5476,6 @@ int RegisterExitDestructor_MiscStatIncrementer_MurderCrimeEvent()
 {
     return atexit_atonexit(atexit_MurdersMiscHandler);
 }
-}   // namespace ns_init_MurdersMiscHandler
 
 // @f4 0x142aa43b0
 namespace ns_init_MysteriousStrangerMiscHandler {
@@ -5589,7 +5569,6 @@ int RegisterExitDestructor_SpeechChallengeSucceededStatHandler()
 }   // namespace ns_init_SpeechChallengeSucceededMiscHandler
 
 // @f4 0x142aa4420
-namespace ns_init_TerminalsHackedMiscHandler {
 void atexit_TerminalsHackedMiscHandler();
 int atexit_atonexit(void (*fn)());
 
@@ -5599,7 +5578,6 @@ int RegisterExitDestructor_TerminalsHackedToMiscStatHandler()
 {
     return atexit_atonexit(atexit_TerminalsHackedMiscHandler);
 }
-}   // namespace ns_init_TerminalsHackedMiscHandler
 
 // @f4 0x142aa4430
 namespace ns_init_TrespassHandler {
@@ -5690,7 +5668,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESTrackedEvents()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESTrackedEvents
 
 // @f4 0x142bdc7f0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrackedEvents {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -5705,7 +5682,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrackedEvents
 
 // @f4 0x142bdc850
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTrackedEvents {
@@ -5775,7 +5751,6 @@ void atexit_ActorItemEquippedHandler()
 }   // namespace ns_atexit_ActorItemEquippedHandler
 
 // @f4 0x142bdc8c0
-namespace ns_atexit_ActorKillHandler {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char BSTEventSink_ActorKill_Event_vftable;
@@ -5785,7 +5760,6 @@ void atexit_ActorKillHandler()
 {
     ActorKillHandler = &BSTEventSink_ActorKill_Event_vftable;
 }
-}   // namespace ns_atexit_ActorKillHandler
 
 // @f4 0x142bdc8d0
 namespace ns_atexit_AssaultsMiscHandler {
@@ -5879,7 +5853,6 @@ void atexit_DaysPassedMiscHandler()
 }   // namespace ns_atexit_DaysPassedMiscHandler
 
 // @f4 0x142bdc940
-namespace ns_atexit_DisarmedMiscHandler {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char BSTEventSink_DisarmedEvent_Event_vftable;
@@ -5889,7 +5862,6 @@ void atexit_DisarmedMiscHandler()
 {
     DisarmedMiscHandler = &BSTEventSink_DisarmedEvent_Event_vftable;
 }
-}   // namespace ns_atexit_DisarmedMiscHandler
 
 // @f4 0x142bdc950
 namespace ns_atexit_DungeonClearedHandler {
@@ -5983,7 +5955,6 @@ void atexit_InventoryKillHandler()
 }   // namespace ns_atexit_InventoryKillHandler
 
 // @f4 0x142bdc9c0
-namespace ns_atexit_InventoryMiscStatHandler {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char BSTEventSink_InventoryInterface_CountChangedEvent_vftable;
@@ -5993,7 +5964,6 @@ void atexit_InventoryMiscStatHandler()
 {
     InventoryMiscStatHandler = &BSTEventSink_InventoryInterface_CountChangedEvent_vftable;
 }
-}   // namespace ns_atexit_InventoryMiscStatHandler
 
 // @f4 0x142bdc9d0
 namespace ns_atexit_InvestmentMadeHandler {
@@ -6087,7 +6057,6 @@ void atexit_JunkItemFoundHandler()
 }   // namespace ns_atexit_JunkItemFoundHandler
 
 // @f4 0x142bdca40
-namespace ns_atexit_LevelIncreaseMiscHandler {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char BSTEventSink_LevelIncrease_Event_vftable;
@@ -6097,7 +6066,6 @@ void atexit_LevelIncreaseMiscHandler()
 {
     LevelIncreaseMiscHandler = &BSTEventSink_LevelIncrease_Event_vftable;
 }
-}   // namespace ns_atexit_LevelIncreaseMiscHandler
 
 // @f4 0x142bdca50
 namespace ns_atexit_LocationDiscoveryHandler {
@@ -6191,7 +6159,6 @@ void atexit_PlayerAddictedHandler()
 }   // namespace ns_atexit_PlayerAddictedHandler
 
 // @f4 0x142bdcac0
-namespace ns_atexit_QuestStatusHandler {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char BSTEventSink_QuestStatus_Event_vftable;
@@ -6201,7 +6168,6 @@ void atexit_QuestStatusHandler()
 {
     QuestStatusHandler = &BSTEventSink_QuestStatus_Event_vftable;
 }
-}   // namespace ns_atexit_QuestStatusHandler
 
 // @f4 0x142bdcad0
 namespace ns_atexit_RicochetHandler {

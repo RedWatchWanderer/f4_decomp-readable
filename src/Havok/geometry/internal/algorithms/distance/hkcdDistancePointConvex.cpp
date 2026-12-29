@@ -244,7 +244,6 @@ bool dualGJK_iteration(const hkVector4f& x0, const hkVector4f* __restrict planes
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_findFurthestPlaneAndDistance {
 // findFurthestPlaneAndDistance  // src: PC_PDB_2019 0x1418902e0
 // Written after the Havok 2014.1.0 SDK (Common/Internal/GeometricsAlgorithms/DistancePointConvex, hkcdInternal).
 // Finds, among a set of planes, the one the point lies furthest in front of: returns that plane with the signed distance
@@ -296,7 +295,6 @@ void findFurthestPlaneAndDistance(const hkVector4f& x0, const hkVector4f* __rest
     const hkSimdReal d = maxPlane.dot<3>(x);
     maxPlane.setW(maxDist - d);
 }
-}   // namespace ns_findFurthestPlaneAndDistance
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

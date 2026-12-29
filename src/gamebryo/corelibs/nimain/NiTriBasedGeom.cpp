@@ -18,7 +18,6 @@ void NiTriBasedGeom_CopyMembers(void)
 }   // namespace ns_NiTriBasedGeom_CopyMembers
 
 // @f4 0x141bc9b00
-namespace ns_NiTriBasedGeom_LoadBinary {
 void NiGeometry_LoadBinary();
 
 void NiTriBasedGeom_LoadBinary(void)
@@ -26,7 +25,6 @@ void NiTriBasedGeom_LoadBinary(void)
     NiGeometry_LoadBinary();
     return;
 }
-}   // namespace ns_NiTriBasedGeom_LoadBinary
 
 // @f4 0x141bc9b10
 namespace ns_NiTriBasedGeom_LinkObject {
@@ -40,7 +38,6 @@ void NiTriBasedGeom_LinkObject(void)
 }   // namespace ns_NiTriBasedGeom_LinkObject
 
 // @f4 0x141bc9b20
-namespace ns_NiTriBasedGeom_RegisterStreamables {
 void NiGeometry_RegisterStreamables();
 
 void NiTriBasedGeom_RegisterStreamables(void)
@@ -48,7 +45,6 @@ void NiTriBasedGeom_RegisterStreamables(void)
     NiGeometry_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiTriBasedGeom_RegisterStreamables
 
 // @f4 0x141bc9b30
 namespace ns_NiTriBasedGeom_SaveBinary {
@@ -62,7 +58,6 @@ void NiTriBasedGeom_SaveBinary(void)
 }   // namespace ns_NiTriBasedGeom_SaveBinary
 
 // @f4 0x141bc9b40
-namespace ns_NiTriBasedGeom_IsEqual {
 void NiGeometry_IsEqual();
 
 void NiTriBasedGeom_IsEqual(void)
@@ -70,7 +65,6 @@ void NiTriBasedGeom_IsEqual(void)
     NiGeometry_IsEqual();
     return;
 }
-}   // namespace ns_NiTriBasedGeom_IsEqual
 
 // @f4 0x141bc9b50
 namespace ns_NiTriBasedGeom_dtor {
@@ -85,7 +79,6 @@ void NiTriBasedGeom_dtor(DispatchObject* self)
 }   // namespace ns_NiTriBasedGeom_dtor
 
 // @f4 0x141bc9b70
-namespace ns_NiTriBasedGeom_SetModelData {
 void NiGeometry_SetModelData();
 
 void NiTriBasedGeom_SetModelData(void)
@@ -93,7 +86,6 @@ void NiTriBasedGeom_SetModelData(void)
     NiGeometry_SetModelData();
     return;
 }
-}   // namespace ns_NiTriBasedGeom_SetModelData
 
 // @f4 0x141bc9b80
 namespace ns_NiTriBasedGeom_GetRenderableTris {
@@ -245,7 +237,6 @@ const NiRTTI* NiTriBasedGeom::GetRTTI() const
 }   // namespace ns_NiTriBasedGeom_GetRTTI
 
 // @f4 0x142aefaf0
-namespace ns_init_NiTriBasedGeom_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiTriBasedGeom_ms_RTTI;
@@ -257,4 +248,3 @@ void init_NiTriBasedGeom_ms_RTTI()
 {
     NiRTTI_ctor(&NiTriBasedGeom_ms_RTTI, "NiTriBasedGeom", &NiGeometry_ms_RTTI);
 }
-}   // namespace ns_init_NiTriBasedGeom_ms_RTTI

@@ -195,12 +195,10 @@ bool IMovementQueryPathFollowing_GetNextAction(const IMovementQueryPathFollowing
 }   // namespace ns_IMovementQueryPathFollowing_GetNextAction
 
 // @f4 0x142503ba0
-namespace ns_IMovementQueryPathFollowing_GetNumNodesRemaining {
 int IMovementQueryPathFollowing_GetNumNodesRemaining()
 {
     return -1;
 }
-}   // namespace ns_IMovementQueryPathFollowing_GetNumNodesRemaining
 
 // @f4 0x142503bb0
 namespace ns_IMovementQueryPathFollowing_GetNextNode {
@@ -1677,12 +1675,10 @@ bool MovementAgentPathFollowerStandard_QLastPathInterrupted(MovementAgentPathFol
 }   // namespace ns_MovementAgentPathFollowerStandard_QLastPathInterrupted
 
 // @f4 0x142505b00
-namespace ns_MovementAgentPathFollowerStandard_QCurrentPathParameter {
 float MovementAgentPathFollowerStandard_QCurrentPathParameter(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x168);
 }
-}   // namespace ns_MovementAgentPathFollowerStandard_QCurrentPathParameter
 
 // @f4 0x142505b10
 namespace ns_MovementAgentPathFollowerStandard_IsPathing {
@@ -5683,7 +5679,6 @@ void InitializeIMovementQueryPathFollowingFixedString()
 }   // namespace ns_init_IMovementQueryPathFollowing_TypeString
 
 // @f4 0x142b3ad30
-namespace ns_init_IMovementSetPathFollowing_TypeString {
 class BSFixedString;
 
 extern BSFixedString IMovementSetPathFollowing_TypeString;
@@ -5697,7 +5692,6 @@ void InitializeIMovementSetPathFollowingFixedString()
     BSFixedString_ctor_char(&IMovementSetPathFollowing_TypeString, "IMovementSetPathFollowing");
     atexit_atonexit(atexit_IMovementSetPathFollowing_TypeString);
 }
-}   // namespace ns_init_IMovementSetPathFollowing_TypeString
 
 // @f4 0x142b3ad60
 namespace ns_init_DEG_120_MovementAgentPathFollowerStandard {
@@ -5895,7 +5889,6 @@ void atexit_autoRegisterMovementAgentPathFollowerStandard()
 }   // namespace ns_atexit_autoRegisterMovementAgentPathFollowerStandard
 
 // @f4 0x142c02850
-namespace ns_atexit_bShouldTryPathEndIdlesS {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -5912,7 +5905,6 @@ void DestroyINISetting_bShouldTryPathEndIdles_Pathfinding()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bShouldTryPathEndIdlesS));
 	Setting_dtor(&bShouldTryPathEndIdlesS);
 }
-}   // namespace ns_atexit_bShouldTryPathEndIdlesS
 
 // @f4 0x142c02890
 namespace ns_atexit_bShouldTurnBackToPathDuringFollowS {

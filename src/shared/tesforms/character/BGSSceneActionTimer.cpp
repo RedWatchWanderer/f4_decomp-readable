@@ -2118,12 +2118,10 @@ bool SceneActionResultsCallBack_Load(SceneActionResultsCallBack* apThis, Object*
 }   // namespace ns_SceneActionResultsCallBack_Load
 
 // @f4 0x14059e690
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSSceneActionTimer {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BGSSceneActionTimer()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSSceneActionTimer
 
 // @f4 0x14059e6a0
 namespace ns_BSTScatterTableDefaultKVStorage_BGSSceneActionTimer_unsigned_short_QKey {
@@ -2745,13 +2743,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAct
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer
 
 // @f4 0x142b6dfc0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionTimer {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionTimer()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionTimer
 
 // @f4 0x142b6dfd0
 namespace ns_atexit_SceneActionResultsCallBack_sCallbackTypeC {

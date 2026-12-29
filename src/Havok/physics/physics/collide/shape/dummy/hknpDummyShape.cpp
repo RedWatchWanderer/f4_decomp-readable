@@ -159,7 +159,6 @@ void hknpDummyShape::setHalfExtents(const hkVector4f& halfExtents)
 }   // namespace ns_hknpDummyShape_setHalfExtents
 
 // @f4 0x141e25250
-namespace ns_hknpDummyShape_calcAabb {
 void hkAabbUtil_calcAabb_hkTransformf(__int64, __int64);
 
 float hknpDummyShape_calcAabb(__int64 obj, __int64 value, __int64 obj2)
@@ -175,10 +174,8 @@ float hknpDummyShape_calcAabb(__int64 obj, __int64 value, __int64 obj2)
     *(__m128*)((char*)obj2 + 0x10) = value7;
     return (float)_mm_cvtss_f32(value7);
 }
-}   // namespace ns_hknpDummyShape_calcAabb
 
 // @f4 0x141e252a0
-namespace ns_hknpDummyShape_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -192,7 +189,6 @@ void hknpDummyShape_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpDummyShape_operator_delete
 
 // @f4 0x141e252f0
 namespace ns_hknpDummyShape_scalar_deleting_dtor {
@@ -261,21 +257,17 @@ void* hknpDummyShape::hknpDummyShape_scalar_deleting_dtor(unsigned int auiFlags)
 }   // namespace ns_hknpDummyShape_scalar_deleting_dtor
 
 // @f4 0x141e25350
-namespace ns_hknpDummyShape_calcSize {
 // src: PC_PDB_2019 0x141e25350
 // hknpDummyShape::getType - virtual slot 5; returns the hknpShapeType enum value 0x60.
 int hknpDummyShape_calcSize()
 {
     return 0x60;
 }
-}   // namespace ns_hknpDummyShape_calcSize
 
 // @f4 0x141e25360
-namespace ns_hknpDummyShape_castRayImpl {
 // Empty stub: returns immediately without touching any state.
 void hknpDummyShape_castRayImpl() {
 }
-}   // namespace ns_hknpDummyShape_castRayImpl
 
 // @f4 0x141e25370
 namespace ns_hknpDummyShape_getMutationSignals {
@@ -302,35 +294,27 @@ uint64_t* hknpDummyShape_getMutationSignals(Word50Holder* object)
 }   // namespace ns_hknpDummyShape_getMutationSignals
 
 // @f4 0x141e25380
-namespace ns_hknpDummyShape_getType {
 // hknpDummyShape::getType returns the shape type of a dummy shape.
 // The type enumeration value for a dummy shape is 15.
 extern "C" int hknpDummyShape_getType(void* self)
 {
     return 15;
 }
-}   // namespace ns_hknpDummyShape_getType
 
 // @f4 0x141e25390
-namespace ns_hknpDummyShape_queryAabbImpl_hkArray {
 // Empty stub: returns immediately without touching any state.
 void hknpDummyShape_queryAabbImpl_hkArray() {
 }
-}   // namespace ns_hknpDummyShape_queryAabbImpl_hkArray
 
 // @f4 0x141e253a0
-namespace ns_hknpDummyShape_queryAabbImpl_hknpCollisionQueryCollector {
 // Empty stub: returns immediately without touching any state.
 void hknpDummyShape_queryAabbImpl_hknpCollisionQueryCollector() {
 }
-}   // namespace ns_hknpDummyShape_queryAabbImpl_hknpCollisionQueryCollector
 
 // @f4 0x141e253b0
-namespace ns_hknpDummyShape_queryPointImpl {
 // Empty stub: returns immediately without touching any state.
 void hknpDummyShape_queryPointImpl() {
 }
-}   // namespace ns_hknpDummyShape_queryPointImpl
 
 // @f4 0x141e253c0
 namespace ns_hkAabb_setFromPoint {

@@ -664,7 +664,6 @@ bool Debris_lambda_dd4abb8e_operator_call(void*, void* entry)
 }   // namespace ns_Debris_lambda_dd4abb8e_operator_call
 
 // @f4 0x1402601d0
-namespace ns_Debris_lambda_dd4abb8e_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -674,7 +673,6 @@ bool Debris_lambda_dd4abb8e_helper_func_cdecl(void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_Debris_lambda_dd4abb8e_helper_func_cdecl
 
 // @f4 0x140260520
 namespace ns_BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes {
@@ -1545,7 +1543,6 @@ extern "C" void std_basic_ofstream_char_std_char_traits_char_vbase_destructor(Se
 }   // namespace ns_std_basic_ofstream_char_std_char_traits_char_vbase_destructor
 
 // @f4 0x1402613a4
-namespace ns_std_basic_ofstream_char_std_char_traits_char_vector_deleting_dtor {
 void std_basic_ofstream_char_std_char_traits_char_scalar_deleting_dtor(void* p);
 
 void std_basic_ofstream_char_std_char_traits_char_vector_deleting_dtor(void* p)
@@ -1553,7 +1550,6 @@ void std_basic_ofstream_char_std_char_traits_char_vector_deleting_dtor(void* p)
     int offset = *(int*)((uint8_t*)p - 4);
     std_basic_ofstream_char_std_char_traits_char_scalar_deleting_dtor((uint8_t*)p - offset);
 }
-}   // namespace ns_std_basic_ofstream_char_std_char_traits_char_vector_deleting_dtor
 
 // @f4 0x1402613b0
 namespace ns_BSTArray_scalar_deleting_dtor_NVFlex {
@@ -2274,12 +2270,10 @@ float DirectX::PackedVector::XMConvertHalfToFloat(HALF Value) {
 }   // namespace ns_DirectX_PackedVector_XMConvertHalfToFloat
 
 // @f4 0x140261d30
-namespace ns_DirectX_XMLoadFloat4 {
 __m128 DirectX_XMLoadFloat4(const float* values)
 {
     return _mm_loadu_ps(values);
 }
-}   // namespace ns_DirectX_XMLoadFloat4
 
 // @f4 0x140261d40
 namespace ns_DirectX_PackedVector_XMLoadHalf4 {
@@ -2926,13 +2920,11 @@ int std_char_traits_char_eof()
 }   // namespace ns_std_char_traits_char_eof
 
 // @f4 0x140262b70
-namespace ns_std_char_traits_char_eq_int_type {
 // Compares the 32-bit values the two pointers refer to.
 bool std_char_traits_char_eq_int_type(const int *first, const int *second)
 {
     return *first == *second;
 }
-}   // namespace ns_std_char_traits_char_eq_int_type
 
 // @f4 0x140262b80
 namespace ns_std_error_category_equivalent_error_code {
@@ -3367,7 +3359,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Debris()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Debris
 
 // @f4 0x1429bd3c0
-namespace ns_init_NVFlex_creatureTemplates {
 extern unsigned char NVFlex_creatureTemplates[];
 extern unsigned char NVFlex_creatureTemplates_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -3381,7 +3372,6 @@ void init_NVFlex_creatureTemplates()
     BSTArrayBase_ctor(NVFlex_creatureTemplates_iSize);
     atexit_atonexit(atexit_NVFlex_creatureTemplates);
 }
-}   // namespace ns_init_NVFlex_creatureTemplates
 
 // @f4 0x1429bd3f0
 namespace ns_init_NVFlex_debrisTemplates {
@@ -3472,7 +3462,6 @@ void init_NVFlex_default_solidRestDistance_Debris()
 }   // namespace ns_init_NVFlex_default_solidRestDistance_Debris
 
 // @f4 0x1429bd4e0
-namespace ns_init_NVFlex_explosionTemplates {
 extern unsigned char NVFlex_explosionTemplates[];
 extern unsigned char NVFlex_explosionTemplates_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -3486,7 +3475,6 @@ void init_NVFlex_explosionTemplates()
     BSTArrayBase_ctor(NVFlex_explosionTemplates_iSize);
     atexit_atonexit(atexit_NVFlex_explosionTemplates);
 }
-}   // namespace ns_init_NVFlex_explosionTemplates
 
 // @f4 0x1429bd510
 namespace ns_init_bhkConvert_fBS2HkScaleSC_Debris {

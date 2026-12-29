@@ -56,7 +56,6 @@ Url bnet::UgcUtil::GenerateFilterUrl(const char* basePath, const _detail::UgcFil
 }   // namespace ns_bnet_UgcUtil_GenerateFilterUrl
 
 // @f4 0x1426b5240
-namespace ns_bnet_UgcUtil_GetBrowseSortString {
 // Returns the static label associated with a sort/order selector.
 const char* bnet_UgcUtil_GetBrowseSortString(int selector)
 {
@@ -82,4 +81,3 @@ const char* bnet_UgcUtil_GetBrowseSortString(int selector)
     default: return "";
     }
 }
-}   // namespace ns_bnet_UgcUtil_GetBrowseSortString

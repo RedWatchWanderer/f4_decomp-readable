@@ -158,7 +158,6 @@ void BSSkyShaderProperty_LinkObject(void)
 }   // namespace ns_BSSkyShaderProperty_LinkObject
 
 // @f4 0x14287c0a0
-namespace ns_BSSkyShaderProperty_RegisterStreamables {
 void BSShaderProperty_RegisterStreamables();
 
 void BSSkyShaderProperty_RegisterStreamables(void)
@@ -166,7 +165,6 @@ void BSSkyShaderProperty_RegisterStreamables(void)
     BSShaderProperty_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSSkyShaderProperty_RegisterStreamables
 
 // @f4 0x14287c0b0
 namespace ns_BSSkyShaderProperty_SaveBinary {
@@ -440,14 +438,12 @@ void BSSkyShaderProperty_dtor(Object* apArg1)
 }   // namespace ns_BSSkyShaderProperty_dtor
 
 // @f4 0x14287c3f0
-namespace ns_BSSkyShaderProperty_QShader {
 class BSSkyShaderProperty;
 
 unsigned int BSSkyShaderProperty_QShader(const BSSkyShaderProperty*)
 {
     return 7u;
 }
-}   // namespace ns_BSSkyShaderProperty_QShader
 
 // @f4 0x14287c620
 namespace ns_BSSkyShaderProperty_ForEachTexture {
@@ -488,7 +484,6 @@ void CreateNS_BSSkyShaderProperty_Create(void)
 }   // namespace ns_CreateNS_BSSkyShaderProperty_Create
 
 // @f4 0x14287c690
-namespace ns_BSSkyShaderProperty_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -508,7 +503,6 @@ void* BSSkyShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSSkyShaderProperty_scalar_deleting_dtor
 
 // @f4 0x14287c6f0
 namespace ns_BSSkyShaderProperty_GetBaseTexture {
@@ -551,7 +545,6 @@ bool BSSkyShaderProperty_GetVCOnly(Object* object)
 }   // namespace ns_BSSkyShaderProperty_GetVCOnly
 
 // @f4 0x142b4df00
-namespace ns_init_BSSkyShaderProperty_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSSkyShaderProperty_ms_RTTI;
@@ -563,4 +556,3 @@ void init_BSSkyShaderProperty_ms_RTTI()
 {
     NiRTTI_ctor(&BSSkyShaderProperty_ms_RTTI, "BSSkyShaderProperty", &BSShaderProperty_ms_RTTI);
 }
-}   // namespace ns_init_BSSkyShaderProperty_ms_RTTI

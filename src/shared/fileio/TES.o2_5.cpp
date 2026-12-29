@@ -542,7 +542,6 @@ Object* GridCellArray_AutoDisableQueuedCellAttachDetach_ctor(Object* apThis, uns
 }   // namespace ns_GridCellArray_AutoDisableQueuedCellAttachDetach_ctor
 
 // @f4 0x140105ca0
-namespace ns_BSResource_EntryDBTraits_CArgs_ctor_TES {
 extern "C" {
     void BSFixedString_ctor(void* param);
 }
@@ -552,7 +551,6 @@ void* BSResource_EntryDBTraits_CArgs_ctor_TES(void* self) {
     BSFixedString_ctor((uint8_t*)self + 8);
     return self;
 }
-}   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_TES
 
 // @f4 0x140105cc0
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")

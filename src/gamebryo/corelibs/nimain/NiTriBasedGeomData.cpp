@@ -45,7 +45,6 @@ void Record::NiTriBasedGeomData_LoadBinary(File* file)
 }   // namespace ns_NiTriBasedGeomData_LoadBinary
 
 // @f4 0x141bdb030
-namespace ns_NiTriBasedGeomData_LinkObject {
 void NiGeometryData_LinkObject();
 
 void NiTriBasedGeomData_LinkObject(void)
@@ -53,10 +52,8 @@ void NiTriBasedGeomData_LinkObject(void)
     NiGeometryData_LinkObject();
     return;
 }
-}   // namespace ns_NiTriBasedGeomData_LinkObject
 
 // @f4 0x141bdb040
-namespace ns_NiTriBasedGeomData_RegisterStreamables {
 void NiGeometryData_RegisterStreamables();
 
 void NiTriBasedGeomData_RegisterStreamables(void)
@@ -64,7 +61,6 @@ void NiTriBasedGeomData_RegisterStreamables(void)
     NiGeometryData_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiTriBasedGeomData_RegisterStreamables
 
 // @f4 0x141bdb050
 namespace ns_NiTriBasedGeomData_SaveBinary {
@@ -106,7 +102,6 @@ void Record::NiTriBasedGeomData_SaveBinary(File* file)
 }   // namespace ns_NiTriBasedGeomData_SaveBinary
 
 // @f4 0x141bdb0a0
-namespace ns_NiTriBasedGeomData_IsEqual {
 extern uint64_t NiGeometryData_IsEqual(void);
 
 uint8_t NiTriBasedGeomData_IsEqual(int64_t self,int64_t pkObject)
@@ -119,10 +114,8 @@ uint8_t NiTriBasedGeomData_IsEqual(int64_t self,int64_t pkObject)
   }
   return (*(short *)&((fields::NiTriBasedGeomData *)self)->m_usTriangles == *(short *)(pkObject + 0x70));
 }
-}   // namespace ns_NiTriBasedGeomData_IsEqual
 
 // @f4 0x141bdb0e0
-namespace ns_NiTriBasedGeomData_dtor {
 extern const char NiTriBasedGeomData_vftable[];
 void NiGeometryData_dtor(DispatchObject* self);
 
@@ -131,25 +124,20 @@ void NiTriBasedGeomData_dtor(DispatchObject* self)
     self->dispatch = NiTriBasedGeomData_vftable;
     NiGeometryData_dtor(self);
 }
-}   // namespace ns_NiTriBasedGeomData_dtor
 
 // @f4 0x141bdb100
-namespace ns_NiTriBasedGeomData_GetTriangleIndices {
 class NiTriBasedGeomData;
 
 void NiTriBasedGeomData_GetTriangleIndices(NiTriBasedGeomData*)
 {
 }
-}   // namespace ns_NiTriBasedGeomData_GetTriangleIndices
 
 // @f4 0x141bdb110
-namespace ns_NiTriBasedGeomData_GetStripData {
 class NiTriBasedGeomData;
 
 void NiTriBasedGeomData_GetStripData(NiTriBasedGeomData*)
 {
 }
-}   // namespace ns_NiTriBasedGeomData_GetStripData
 
 // @f4 0x141bdb120
 namespace ns_NiTriBasedGeomData_ctor_ushort {
@@ -245,7 +233,6 @@ const NiRTTI* NiTriBasedGeomData::GetRTTI() const
 }   // namespace ns_NiTriBasedGeomData_GetRTTI
 
 // @f4 0x142af0440
-namespace ns_init_NiTriBasedGeomData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiTriBasedGeomData_ms_RTTI;
@@ -257,4 +244,3 @@ void init_NiTriBasedGeomData_ms_RTTI()
 {
     NiRTTI_ctor(&NiTriBasedGeomData_ms_RTTI, "NiTriBasedGeomData", &NiGeometryData_ms_RTTI);
 }
-}   // namespace ns_init_NiTriBasedGeomData_ms_RTTI

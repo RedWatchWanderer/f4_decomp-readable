@@ -52,7 +52,6 @@ uint64_t BSPositionData_LoadBinary(uint64_t self, uint64_t arStream)
 }   // namespace ns_BSPositionData_LoadBinary
 
 // @f4 0x141baa2b0
-namespace ns_BSPositionData_LinkObject {
 void NiExtraData_LinkObject();
 
 void BSPositionData_LinkObject(void)
@@ -60,7 +59,6 @@ void BSPositionData_LinkObject(void)
     NiExtraData_LinkObject();
     return;
 }
-}   // namespace ns_BSPositionData_LinkObject
 
 // @f4 0x141baa2c0
 namespace ns_BSPositionData_RegisterStreamables {
@@ -125,7 +123,6 @@ void BSPositionData::SaveBinary(NiStream& stream)
 }   // namespace ns_BSPositionData_SaveBinary
 
 // @f4 0x141baa350
-namespace ns_BSPositionData_IsEqual {
 void NiExtraData_IsEqual();
 
 void BSPositionData_IsEqual(void)
@@ -133,7 +130,6 @@ void BSPositionData_IsEqual(void)
     NiExtraData_IsEqual();
     return;
 }
-}   // namespace ns_BSPositionData_IsEqual
 
 // @f4 0x141baa360
 namespace ns_BSPositionData_CreateObject {
@@ -622,14 +618,12 @@ const NiRTTI* BSPositionData::GetRTTI() const
 }   // namespace ns_BSPositionData_GetRTTI
 
 // @f4 0x141baac30
-namespace ns_BSPositionData_KeepForExport {
 class BSPositionData;
 
 bool BSPositionData_KeepForExport(const BSPositionData*)
 {
     return true;
 }
-}   // namespace ns_BSPositionData_KeepForExport
 
 // @f4 0x141baac40
 namespace ns_BSPositionData_QDataForWrite {
@@ -678,7 +672,6 @@ void InitializeBSPosDataFixedString()
 }   // namespace ns_init_BSPositionData_TagS
 
 // @f4 0x142aeef30
-namespace ns_init_BSPositionData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSPositionData_ms_RTTI;
@@ -690,7 +683,6 @@ void init_BSPositionData_ms_RTTI()
 {
     NiRTTI_ctor(&BSPositionData_ms_RTTI, "BSPositionData", &NiExtraData_ms_RTTI);
 }
-}   // namespace ns_init_BSPositionData_ms_RTTI
 
 // @f4 0x142bfe050
 namespace ns_atexit_BSPositionData_TagS {

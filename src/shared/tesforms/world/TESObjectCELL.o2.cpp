@@ -4870,7 +4870,6 @@ namespace {
 }   // namespace ns_CollectedObjectData_ctor
 
 // @f4 0x1403d3a90
-namespace ns_DecalApplier_ctor {
 extern void* DecalApplier_vftable[];
 void TESObjectREFR_Events_RegisterForCellReadyToApplyDecals(void* apThis);
 
@@ -4880,7 +4879,6 @@ void** DecalApplier_ctor(void** apThis)
 	TESObjectREFR_Events_RegisterForCellReadyToApplyDecals(apThis);
 	return apThis;
 }
-}   // namespace ns_DecalApplier_ctor
 
 // @f4 0x1403d3ea0
 namespace ns_CELLJobs_TransUpdateFunctor_ctor {
@@ -8605,7 +8603,6 @@ uint32_t NiPoint3ArrayScrap::Add(const NiPoint3& item)
 }   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_Add_TESObjectCELL
 
 // @f4 0x1403d7ce0
-namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Add {
 void** BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
@@ -8616,7 +8613,6 @@ uint32_t BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Add(PointerBlo
         *slot = *value;
     return pool->count - 1;
 }
-}   // namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Add
 
 // @f4 0x1403d7d10
 namespace ns_BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_64_Add {
@@ -10872,7 +10868,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BSPointerHandle_NiNode(void*, void*
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSPointerHandle_NiNode
 
 // @f4 0x1403d9e00
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSPointerHandle_TESForm {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -10888,7 +10883,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BSPointerHandle_TESForm(void*, void
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSPointerHandle_TESForm
 
 // @f4 0x1403d9e40
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiPointer_BSMultiBoundNode {
@@ -12613,12 +12607,10 @@ void BSTScatterTableKernel_NoOpFunctor_NiNode_TESObjectREFR()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiNode_TESObjectREFR
 
 // @f4 0x1403db970
-namespace ns_BSTScatterTableKernel_NoOpFunctor_bhkPhysicsSystem_BSTScatterTableScrapAllocator {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_bhkPhysicsSystem_BSTScatterTableScrapAllocator()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_bhkPhysicsSystem_BSTScatterTableScrapAllocator
 
 // @f4 0x1403db980
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPointerHandle_NiNode {
@@ -12774,7 +12766,6 @@ void* BSTObjectArena_PageEndT_TESObjectREFR_64(void* rcx)
 }   // namespace ns_BSTObjectArena_PageEndT_TESObjectREFR_64
 
 // @f4 0x1403dbac0
-namespace ns_DecalApplier_ProcessEvent {
 extern "C" {
     void TESObjectCELL_UpdateAllDecals(void* param);
 }
@@ -12791,7 +12782,6 @@ int32_t DecalApplier_ProcessEvent(void* self, void** arEvt)
 
     return 0;
 }
-}   // namespace ns_DecalApplier_ProcessEvent
 
 // @f4 0x1403dbb40
 namespace ns_BSTBTreePolicy_QContainsKeyImpl_BSPointerHandle {
@@ -15418,7 +15408,6 @@ Cursor* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_begin(Co
 }   // namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_begin
 
 // @f4 0x1403dee80
-namespace ns_BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_begin {
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -15446,7 +15435,6 @@ Cursor* BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_begin
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_begin
 
 // @f4 0x1403deef0
 namespace ns_BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_64_begin {

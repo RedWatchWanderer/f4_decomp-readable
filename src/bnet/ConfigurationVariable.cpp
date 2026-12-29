@@ -122,7 +122,6 @@ ConfigurationVariable<int>::ConfigurationVariable(const char* apName, int aDefau
 }   // namespace ns_bnet_ConfigurationVariable_int_ctor
 
 // @f4 0x1425f1d20
-namespace ns_bnet_ConfigurationVariable_int_dtor {
 void bnet_impl_OneToManyObserver_bnet_ConfigurationEntry_dtor();
 
 void bnet_ConfigurationVariable_int_dtor(void)
@@ -130,7 +129,6 @@ void bnet_ConfigurationVariable_int_dtor(void)
     bnet_impl_OneToManyObserver_bnet_ConfigurationEntry_dtor();
     return;
 }
-}   // namespace ns_bnet_ConfigurationVariable_int_dtor
 
 // @f4 0x1425f54b0
 namespace ns_bnet_ConfigurationVariable_int_OnNotify {

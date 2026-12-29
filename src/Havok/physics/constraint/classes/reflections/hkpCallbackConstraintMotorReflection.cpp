@@ -59,7 +59,6 @@ void* hkEnum_hkpCallbackConstraintMotor_CallbackType_unsigned_int_ctor(void* val
 }   // namespace ns_hkEnum_hkpCallbackConstraintMotor_CallbackType_unsigned_int_ctor
 
 // @f4 0x141df1ac0
-namespace ns_hkpCallbackConstraintMotor_ctor {
 extern const char hkpCallbackConstraintMotor_vftable[];
 
 DispatchObject* hkpCallbackConstraintMotor_ctor(DispatchObject* self)
@@ -67,7 +66,6 @@ DispatchObject* hkpCallbackConstraintMotor_ctor(DispatchObject* self)
     self->dispatch = hkpCallbackConstraintMotor_vftable;
     return self;
 }
-}   // namespace ns_hkpCallbackConstraintMotor_ctor
 
 // @f4 0x141df1ad0
 namespace ns_hkpCallbackConstraintMotor_dtor {
@@ -178,7 +176,6 @@ void init_hkpCallbackConstraintMotorClass_Members() {
 }   // namespace ns_init_hkpCallbackConstraintMotorClass_Members
 
 // @f4 0x142b07da0
-namespace ns_init_hkpCallbackConstraintMotorTypeInfo {
 extern const void* hkpCallbackConstraintMotorTypeInfo;
 extern const void* hkpCallbackConstraintMotorTypeInfo_m_scopedName;
 extern void (*hkpCallbackConstraintMotorTypeInfo_m_finishLoadedObjectFunction)();
@@ -201,4 +198,3 @@ void init_hkpCallbackConstraintMotorTypeInfo()
 	hkpCallbackConstraintMotorTypeInfo_m_vtable = pResult;
 	hkpCallbackConstraintMotorTypeInfo_m_size = 0x48;
 }
-}   // namespace ns_init_hkpCallbackConstraintMotorTypeInfo

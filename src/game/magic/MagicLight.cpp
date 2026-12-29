@@ -455,7 +455,6 @@ bool MagicLight_lambda_edec4906_helper_func_cdecl(ManagedObject* const& object)
 }   // namespace ns_MagicLight_lambda_edec4906_helper_func_cdecl
 
 // @f4 0x140c6aa60
-namespace ns_MagicLight_lambda_0eff11d8_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -465,7 +464,6 @@ bool MagicLight_lambda_0eff11d8_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_MagicLight_lambda_0eff11d8_operator_call
 
 // @f4 0x140c6aa80
 namespace ns_MagicLight_lambda_0eff11d8_helper_func_cdecl {
@@ -515,7 +513,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MagicLight
 
 // @f4 0x142a96d20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicLight {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicLight();
 void atexit_atonexit(void (*cleanup)());
 
@@ -524,7 +521,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicLight()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicLight);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicLight
 
 // @f4 0x142a96d30
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicLight {
@@ -562,7 +558,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MagicLight()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MagicLight
 
 // @f4 0x142bd55f0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicLight {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -581,7 +576,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mag
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicLight
 
 // @f4 0x142bd5650
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicLight {

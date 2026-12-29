@@ -148,7 +148,6 @@ void Owner::NiBSPNode_LoadBinary(Arg* arg)
 }   // namespace ns_NiBSPNode_LoadBinary
 
 // @f4 0x141bd0790
-namespace ns_NiBSPNode_LinkObject {
 void NiNode_LinkObject();
 
 void NiBSPNode_LinkObject(void)
@@ -156,10 +155,8 @@ void NiBSPNode_LinkObject(void)
     NiNode_LinkObject();
     return;
 }
-}   // namespace ns_NiBSPNode_LinkObject
 
 // @f4 0x141bd07a0
-namespace ns_NiBSPNode_RegisterStreamables {
 void NiNode_RegisterStreamables();
 
 void NiBSPNode_RegisterStreamables(void)
@@ -167,7 +164,6 @@ void NiBSPNode_RegisterStreamables(void)
     NiNode_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiBSPNode_RegisterStreamables
 
 // @f4 0x141bd07b0
 namespace ns_NiBSPNode_SaveBinary {
@@ -198,7 +194,6 @@ void Owner::NiBSPNode_SaveBinary(Arg* arg)
 }   // namespace ns_NiBSPNode_SaveBinary
 
 // @f4 0x141bd0a80
-namespace ns_NiBSPNode_UpdateWorldData {
 void NiAVObject_UpdateWorldData(void*);
 void NiBSPNode_UpdateWorldPlane(void*);
 
@@ -207,7 +202,6 @@ void NiBSPNode_UpdateWorldData(void* apArg1)
     NiAVObject_UpdateWorldData(apArg1);
     NiBSPNode_UpdateWorldPlane(apArg1);
 }
-}   // namespace ns_NiBSPNode_UpdateWorldData
 
 // @f4 0x141bd0ab0
 namespace ns_NiBSPNode_UpdateWorldPlane {
@@ -317,7 +311,6 @@ extern "C" NiBSPNode_141bd0bc0* NiBSPNode_ctor(NiBSPNode_141bd0bc0* self)
 }   // namespace ns_NiBSPNode_ctor
 
 // @f4 0x141bd0ca0
-namespace ns_NiBSPNode_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, unsigned char);
@@ -337,7 +330,6 @@ void* NiBSPNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiBSPNode_scalar_deleting_dtor
 
 // @f4 0x141bd0d00
 namespace ns_NiBSPNode_GetRTTI {
@@ -357,17 +349,14 @@ const NiRTTI* NiBSPNode::GetRTTI() const
 }   // namespace ns_NiBSPNode_GetRTTI
 
 // @f4 0x141bd0d10
-namespace ns_NiPlane_SetNormal {
 // src: REASONED copies the observed fields in order.
 void CopyDword0To0And4To4And8To8_141bd0d10(uint32_t* dest, const uint32_t* src) {
     dest[0] = src[0];
     dest[1] = src[1];
     dest[2] = src[2];
 }
-}   // namespace ns_NiPlane_SetNormal
 
 // @f4 0x142aefe70
-namespace ns_init_NiBSPNode_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBSPNode_ms_RTTI;
@@ -379,4 +368,3 @@ void init_NiBSPNode_ms_RTTI()
 {
     NiRTTI_ctor(&NiBSPNode_ms_RTTI, "NiBSPNode", &NiNode_ms_RTTI);
 }
-}   // namespace ns_init_NiBSPNode_ms_RTTI

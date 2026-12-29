@@ -87,7 +87,6 @@ hclBuffer::hclBuffer()
 }   // namespace ns_hclBuffer_ctor
 
 // @f4 0x141e18b50
-namespace ns_hclBuffer_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -98,10 +97,8 @@ void hclBuffer_dtor(void* self)
 {
     *(void**)self = hkBaseObject_vftable;
 }
-}   // namespace ns_hclBuffer_dtor
 
 // @f4 0x141e18b60
-namespace ns_hclTriangleBuffer_ctor {
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8AndC(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -109,7 +106,6 @@ uint8_t* InitializeFields0And8AndC(uint8_t* fields) {
     *reinterpret_cast<uint16_t*>(fields + 12) = 0;
     return fields;
 }
-}   // namespace ns_hclTriangleBuffer_ctor
 
 // @f4 0x141e18b70
 namespace ns_hclVectorBuffer_ctor {

@@ -932,7 +932,6 @@ void* BSTArray_unsigned_char_BSTSmallArrayHeapAllocator_4_ctor(void* apArg1)
 }   // namespace ns_BSTArray_unsigned_char_BSTSmallArrayHeapAllocator_4_ctor
 
 // @f4 0x140684810
-namespace ns_BSTSmallArray_unsigned_char_4_ctor {
 void BSTArrayBase_ctor(void*);
 
 void* BSTSmallArray_unsigned_char_4_ctor(void* apArg1)
@@ -941,7 +940,6 @@ void* BSTSmallArray_unsigned_char_4_ctor(void* apArg1)
     BSTArrayBase_ctor((char*)apArg1 + 0x10);
     return apArg1;
 }
-}   // namespace ns_BSTSmallArray_unsigned_char_4_ctor
 
 // @f4 0x1406848a0
 namespace ns_BSTArray_unsigned_char_BSTSmallArrayHeapAllocator_4_dtor {
@@ -1378,14 +1376,12 @@ int BSFaceGenMorphData_IsBhkBlendCollisionObject(const BSFaceGenMorphData*)
 }   // namespace ns_BSFaceGenMorphData_IsBhkBlendCollisionObject
 
 // @f4 0x140684fa0
-namespace ns_BSFaceGenMorphData_IsBhkLimitedHingeConstraint {
 class BSFaceGenMorphData;
 
 int BSFaceGenMorphData_IsBhkLimitedHingeConstraint(const BSFaceGenMorphData*)
 {
     return 0;
 }
-}   // namespace ns_BSFaceGenMorphData_IsBhkLimitedHingeConstraint
 
 // @f4 0x140684fb0
 namespace ns_BSFaceGenMorphData_IsBhkNiCollisionObject {
@@ -1418,14 +1414,12 @@ int BSFaceGenMorphData_IsDynamicTriShape(const BSFaceGenMorphData*)
 }   // namespace ns_BSFaceGenMorphData_IsDynamicTriShape
 
 // @f4 0x140684fe0
-namespace ns_BSFaceGenMorphData_IsFadeNode {
 class BSFaceGenMorphData;
 
 int BSFaceGenMorphData_IsFadeNode(const BSFaceGenMorphData*)
 {
     return 0;
 }
-}   // namespace ns_BSFaceGenMorphData_IsFadeNode
 
 // @f4 0x140684ff0
 namespace ns_BSFaceGenMorphData_IsGeometry {
@@ -1458,14 +1452,12 @@ int BSFaceGenMorphData_IsLinesGeom(const BSFaceGenMorphData*)
 }   // namespace ns_BSFaceGenMorphData_IsLinesGeom
 
 // @f4 0x140685020
-namespace ns_BSFaceGenMorphData_IsMultiBoundNode {
 class BSFaceGenMorphData;
 
 int BSFaceGenMorphData_IsMultiBoundNode(const BSFaceGenMorphData*)
 {
     return 0;
 }
-}   // namespace ns_BSFaceGenMorphData_IsMultiBoundNode
 
 // @f4 0x140685030
 namespace ns_BSFaceGenMorphData_IsNiGeometry {
@@ -1498,14 +1490,12 @@ int BSFaceGenMorphData_IsNiTriShape(const BSFaceGenMorphData*)
 }   // namespace ns_BSFaceGenMorphData_IsNiTriShape
 
 // @f4 0x140685060
-namespace ns_BSFaceGenMorphData_IsNode {
 class BSFaceGenMorphData;
 
 int BSFaceGenMorphData_IsNode(const BSFaceGenMorphData*)
 {
     return 0;
 }
-}   // namespace ns_BSFaceGenMorphData_IsNode
 
 // @f4 0x140685070
 namespace ns_BSFaceGenMorphData_IsNode_2 {
@@ -1538,14 +1528,12 @@ int BSFaceGenMorphData_IsParticlesGeom(const BSFaceGenMorphData*)
 }   // namespace ns_BSFaceGenMorphData_IsParticlesGeom
 
 // @f4 0x1406850a0
-namespace ns_BSFaceGenMorphData_IsSegmentedTriShape {
 class BSFaceGenMorphData;
 
 int BSFaceGenMorphData_IsSegmentedTriShape(const BSFaceGenMorphData*)
 {
     return 0;
 }
-}   // namespace ns_BSFaceGenMorphData_IsSegmentedTriShape
 
 // @f4 0x1406850b0
 namespace ns_BSFaceGenMorphData_IsSubIndexTriShape {
@@ -1578,14 +1566,12 @@ int BSFaceGenMorphData_IsTriShape(const BSFaceGenMorphData*)
 }   // namespace ns_BSFaceGenMorphData_IsTriShape
 
 // @f4 0x1406850e0
-namespace ns_BSFaceGenMorphData_IsTriStrips {
 class BSFaceGenMorphData;
 
 int BSFaceGenMorphData_IsTriStrips(const BSFaceGenMorphData*)
 {
     return 0;
 }
-}   // namespace ns_BSFaceGenMorphData_IsTriStrips
 
 // @f4 0x1406850f0
 namespace ns_BSFaceGenMorphData_IsbhkNPCollisionObject {
@@ -1706,7 +1692,6 @@ int init_BSFaceGenMorphData_Morphs()
 }   // namespace ns_init_BSFaceGenMorphData_Morphs
 
 // @f4 0x142a540b0
-namespace ns_init_BSFaceGenBaseMorphExtraData_ms_RTTI {
 extern unsigned char BSFaceGenBaseMorphExtraData_ms_RTTI[];
 extern unsigned char NiExtraData_ms_RTTI[];
 void NiRTTI_ctor(void*, const char*, void*);
@@ -1715,7 +1700,6 @@ void init_BSFaceGenBaseMorphExtraData_ms_RTTI()
 {
     NiRTTI_ctor(BSFaceGenBaseMorphExtraData_ms_RTTI, "BSFaceGenBaseMorphExtraData", NiExtraData_ms_RTTI);
 }
-}   // namespace ns_init_BSFaceGenBaseMorphExtraData_ms_RTTI
 
 // @f4 0x142a540d0
 namespace ns_init_BSFaceGenMorphData_ms_RTTI {
@@ -1756,7 +1740,6 @@ void init_BSFaceGenMorphDataHead_ms_RTTI()
 }   // namespace ns_init_BSFaceGenMorphDataHead_ms_RTTI
 
 // @f4 0x142a54130
-namespace ns_init_BSFaceGenBaseMorphExtraData_sTag {
 void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
 void atexit_BSFaceGenBaseMorphExtraData_sTag();
@@ -1768,7 +1751,6 @@ void init_BSFaceGenBaseMorphExtraData_sTag() {
     BSFixedString_ctor(&BSFaceGenBaseMorphExtraData_sTag);
     atexit_atonexit(atexit_BSFaceGenBaseMorphExtraData_sTag);
 }
-}   // namespace ns_init_BSFaceGenBaseMorphExtraData_sTag
 
 // @f4 0x142bb7490
 namespace ns_atexit_BSFaceGenMorphData_Morphs {

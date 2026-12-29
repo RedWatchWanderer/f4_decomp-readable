@@ -54,7 +54,6 @@ int init_TESWaterSystem_fExteriorWaterReflectionThreshold()
 }   // namespace ns_init_TESWaterSystem_fExteriorWaterReflectionThreshold
 
 // @f4 0x142a68fb0
-namespace ns_init_TESWaterSystem_fInteriorWaterReflectionThreshold {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -72,7 +71,6 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_TESWaterSystem_fInteriorWaterReflectionThreshold);
 }
-}   // namespace ns_init_TESWaterSystem_fInteriorWaterReflectionThreshold
 
 // @f4 0x142a69020
 namespace ns_init_TESWaterSystem_fSurfaceTileSize {
@@ -216,8 +214,6 @@ int init_TESWaterSystem_fWaterGroupHeightRange()
 }   // namespace ns_init_TESWaterSystem_fWaterGroupHeightRange
 
 // @f4 0x142a694b0
-namespace ns_init_fRefractionWaterPlaneBias {
 // src: PC_PDB_2019 0x142a694b0: fRefractionWaterPlaneBias. One definition, two functions: its dynamic initializer 0x142a694b0 and its atexit
 // destructor 0x142bc0040.
 SettingT<INISettingCollection> fRefractionWaterPlaneBias("fRefractionWaterPlaneBias:Water", 3.0f);
-}   // namespace ns_init_fRefractionWaterPlaneBias

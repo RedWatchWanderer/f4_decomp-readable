@@ -10,22 +10,16 @@ SettingT<INISettingCollection> fVertibirdAutoVanityZoom_G("fVertibirdAutoVanityZ
 }   // namespace ns_init_fVertibirdAutoVanityZoom_G
 
 // @f4 0x142bee4e0
-namespace ns_atexit_fAutoVanityIncrement_G {
 // src: PC_PDB_2019 0x142ac2710: fAutoVanityIncrement_G. One definition, two functions: its dynamic initializer 0x142ac2710 and its atexit
 // destructor 0x142bee4e0.
 SettingT<INISettingCollection> fAutoVanityIncrement_G("fAutoVanityIncrement:Camera", 0.3f);
-}   // namespace ns_atexit_fAutoVanityIncrement_G
 
 // @f4 0x142bee520
-namespace ns_atexit_fDefaultAutoVanityZoom_G {
 // src: PC_PDB_2019 0x142ac27a0: fDefaultAutoVanityZoom_G. One definition, two functions: its dynamic initializer 0x142ac27a0 and its atexit
 // destructor 0x142bee520.
 SettingT<INISettingCollection> fDefaultAutoVanityZoom_G("fDefaultAutoVanityZoom:Camera", 300.0f);
-}   // namespace ns_atexit_fDefaultAutoVanityZoom_G
 
 // @f4 0x142bee560
-namespace ns_atexit_fVertibirdAutoVanityZoom_G {
 // src: PC_PDB_2019 0x142ac2870: fVertibirdAutoVanityZoom_G. One definition, two functions: its dynamic initializer 0x142ac2870 and its atexit
 // destructor 0x142bee560.
 SettingT<INISettingCollection> fVertibirdAutoVanityZoom_G("fVertibirdAutoVanityZoom:Camera", 975.0f);
-}   // namespace ns_atexit_fVertibirdAutoVanityZoom_G

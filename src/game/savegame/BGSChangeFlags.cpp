@@ -323,7 +323,6 @@ void* BGSChangeFlags_lambda_bc4bdd05_ctor(void* self, void* _AeNewPriority, void
 }   // namespace ns_BGSChangeFlags_lambda_bc4bdd05_ctor
 
 // @f4 0x140cd7810
-namespace ns_BGSChangeFlags_lambda_bc4bdd05_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -342,7 +341,6 @@ bool BGSChangeFlags_lambda_bc4bdd05_operator_call(HandleOwner* owner, void** han
     }
     return false;
 }
-}   // namespace ns_BGSChangeFlags_lambda_bc4bdd05_operator_call
 
 // @f4 0x140cd7890
 namespace ns_BGSChangeFlags_lambda_5eb88d5f_operator_call {
@@ -410,7 +408,6 @@ bool BGSChangeFlags_lambda_4af20bfe_operator_call(void* context, Entry** item)
 }   // namespace ns_BGSChangeFlags_lambda_4af20bfe_operator_call
 
 // @f4 0x140cd79e0
-namespace ns_BGSChangeFlags_lambda_4af20bfe_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -427,7 +424,6 @@ bool BGSChangeFlags_lambda_4af20bfe_helper_func_cdecl(ManagedObject* const& obje
     }
     return true;
 }
-}   // namespace ns_BGSChangeFlags_lambda_4af20bfe_helper_func_cdecl
 
 // @f4 0x142a9c120
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSChangeFlags {
@@ -465,13 +461,11 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSChangeFlags()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSChangeFlags
 
 // @f4 0x142bd7df0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSChangeFlags {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSChangeFlags()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSChangeFlags
 
 // @f4 0x142bd7e00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSChangeFlags {

@@ -3399,13 +3399,11 @@ void* std_Callable_base_lambda_76127435_0_Get_BSScriptInternalCodeTasklet(void* 
 }   // namespace ns_std_Callable_base_lambda_76127435_0_Get_BSScriptInternalCodeTasklet
 
 // @f4 0x1427880b0
-namespace ns_std_Callable_base_lambda_76127435_0_Get_BSScriptInternalCodeTasklet_2 {
 // Returns its argument unchanged.
 void* std_Callable_base_lambda_76127435_0_Get_BSScriptInternalCodeTasklet_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_76127435_0_Get_BSScriptInternalCodeTasklet_2
 
 // @f4 0x1427880c0
 namespace ns_std_Callable_base_lambda_a448cbea_0_Get_BSScriptInternalCodeTasklet {
@@ -4133,7 +4131,6 @@ void* std_Func_impl_Target_type_lambda_c295031e()
 }   // namespace ns_std_Func_impl_Target_type_lambda_c295031e
 
 // @f4 0x142788690
-namespace ns_std_Func_impl_Target_type_lambda_d2f89bfd {
 // src: reasoned name
 
 extern unsigned char lambda_d2f89bfd_RTTI_Type_Descriptor[];
@@ -4142,7 +4139,6 @@ void* std_Func_impl_Target_type_lambda_d2f89bfd()
 {
     return lambda_d2f89bfd_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_d2f89bfd
 
 // @f4 0x1427886a0
 namespace ns_std_Func_class_Tidy_BSScript_Variable_BSScriptInternalCodeTasklet {
@@ -4637,7 +4633,6 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_d2f89bfd(ScrapAllocator*, void
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_d2f89bfd
 
 // @f4 0x142b48ff0
-namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptInternalCodeTasklet {
 class BSFixedString;
 
 extern BSFixedString sBaseObjectNameC_BSScriptInternalCodeTasklet;
@@ -4650,7 +4645,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptInternalCodeTasklet()
     BSFixedString_ctor_char(&sBaseObjectNameC_BSScriptInternalCodeTasklet, "ScriptObject");
     atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BSScriptInternalCodeTasklet);
 }
-}   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptInternalCodeTasklet
 
 // @f4 0x142b49020
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalCodeTasklet {

@@ -279,7 +279,6 @@ void* hkbAnimatedSkeletonGenerator::operator new(size_t nbytes) {
 }   // namespace ns_hkbAnimatedSkeletonGenerator_operator_new
 
 // @f4 0x141f435f0
-namespace ns_hkbAnimatedSkeletonGenerator_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -293,7 +292,6 @@ void hkbAnimatedSkeletonGenerator_operator_delete(GameObject* object, uint64_t i
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbAnimatedSkeletonGenerator_operator_delete
 
 // @f4 0x141f43640
 namespace ns_hkRefPtr_hkaAnimatedSkeleton_operator_assign {

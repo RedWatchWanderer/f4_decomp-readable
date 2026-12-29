@@ -6,20 +6,16 @@
 #include "havok_base.h"
 
 // @f4 0x141dfa780
-namespace ns_cleanupLoadedObjecthclCompressibleLinkConstraintSetMxBatch {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclCompressibleLinkConstraintSetMxBatch()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclCompressibleLinkConstraintSetMxBatch
 
 // @f4 0x141dfa790
-namespace ns_cleanupLoadedObjecthclCompressibleLinkConstraintSetMxSingle {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclCompressibleLinkConstraintSetMxSingle()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclCompressibleLinkConstraintSetMxSingle
 
 // @f4 0x141dfa7e0
 namespace ns_cleanupLoadedObjecthclCompressibleLinkConstraintSetMx {
@@ -457,7 +453,6 @@ void hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetMx_Single(hkArra
 }   // namespace ns_hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetMx_Single
 
 // @f4 0x142b0c160
-namespace ns_init_hclCompressibleLinkConstraintSetMxBatchClass {
 extern unsigned char hclCompressibleLinkConstraintSetMx_BatchClass_Members[];
 extern unsigned char hclCompressibleLinkConstraintSetMxBatchClass[];
 
@@ -467,10 +462,8 @@ void init_hclCompressibleLinkConstraintSetMxBatchClass()
 {
     hkClass_ctor(hclCompressibleLinkConstraintSetMxBatchClass, "hclCompressibleLinkConstraintSetMxBatch", 0, 320, 0, 0, 0, 0, hclCompressibleLinkConstraintSetMx_BatchClass_Members, 6, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclCompressibleLinkConstraintSetMxBatchClass
 
 // @f4 0x142b0c1c0
-namespace ns_init_hclCompressibleLinkConstraintSetMxClass {
 extern unsigned char hclCompressibleLinkConstraintSetMxClass_Members[];
 extern unsigned char hclConstraintSetClass[];
 extern unsigned char hclCompressibleLinkConstraintSetMxClass[];
@@ -481,10 +474,8 @@ void init_hclCompressibleLinkConstraintSetMxClass()
 {
     hkClass_ctor(hclCompressibleLinkConstraintSetMxClass, "hclCompressibleLinkConstraintSetMx", hclConstraintSetClass, 64, 0, 0, 0, 0, hclCompressibleLinkConstraintSetMxClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclCompressibleLinkConstraintSetMxClass
 
 // @f4 0x142b0c230
-namespace ns_init_hclCompressibleLinkConstraintSetMxSingleClass {
 extern unsigned char hclCompressibleLinkConstraintSetMx_SingleClass_Members[];
 extern unsigned char hclCompressibleLinkConstraintSetMxSingleClass[];
 
@@ -494,10 +485,8 @@ void init_hclCompressibleLinkConstraintSetMxSingleClass()
 {
     hkClass_ctor(hclCompressibleLinkConstraintSetMxSingleClass, "hclCompressibleLinkConstraintSetMxSingle", 0, 20, 0, 0, 0, 0, hclCompressibleLinkConstraintSetMx_SingleClass_Members, 6, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclCompressibleLinkConstraintSetMxSingleClass
 
 // @f4 0x142b0c290
-namespace ns_init_hclCompressibleLinkConstraintSetMxTypeInfo {
 extern const char* hclCompressibleLinkConstraintSetMxTypeInfo;
 extern const char* hclCompressibleLinkConstraintSetMxTypeInfo_m_scopedName;
 extern void* hclCompressibleLinkConstraintSetMxTypeInfo_m_finishLoadedObjectFunction;
@@ -518,4 +507,3 @@ void init_hclCompressibleLinkConstraintSetMxTypeInfo()
 	hclCompressibleLinkConstraintSetMxTypeInfo_m_vtable = pType;
 	hclCompressibleLinkConstraintSetMxTypeInfo_m_size = 0x40;
 }
-}   // namespace ns_init_hclCompressibleLinkConstraintSetMxTypeInfo

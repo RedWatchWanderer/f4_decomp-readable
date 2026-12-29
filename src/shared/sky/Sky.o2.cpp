@@ -11,7 +11,6 @@
 #include "shared/OwnerStandIn.h"
 
 // @f4 0x14064bd30
-namespace ns_Sky_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -22,7 +21,6 @@ bool Sky_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     }
     return false;
 }
-}   // namespace ns_Sky_lambda_3917b636_operator_call
 
 // @f4 0x14064bd80
 namespace ns_Sky_lambda_4b841932_operator_call {
@@ -227,7 +225,6 @@ void Sky_StartSkyBlend(InitObject* self)
 }   // namespace ns_Sky_StartSkyBlend
 
 // @f4 0x14064d540
-namespace ns_Sky_SetFastTravel {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt394Mask10(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -236,4 +233,3 @@ void SetDwordBitAt394Mask10(uint32_t* fields, bool enabled) {
         fields[229] &= ~0x10;
     }
 }
-}   // namespace ns_Sky_SetFastTravel

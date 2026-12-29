@@ -525,7 +525,6 @@ bool PlayAddonLoopingSound(Context* context, Object* object, float value, void* 
 }   // namespace ns_PlayAddonLoopingSound
 
 // @f4 0x1402e2320
-namespace ns_KillAddonLoopingSound {
 extern unsigned char AddonLoopingSoundMap_at_8[];
 extern unsigned char AddonLoopingSoundMap_pTable[];
 extern unsigned char AddonLoopLock[];
@@ -586,7 +585,6 @@ void KillAddonLoopingSound(__int64 arNodeExtra)
     t19 = (int)_InterlockedDecrement((long*)(t17));
     (int)((int)(v1066));
 }
-}   // namespace ns_KillAddonLoopingSound
 
 // @f4 0x1402e23e0
 namespace ns_BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds_ScoredEntry_SortFunctor {
@@ -750,7 +748,6 @@ bool BGSAddonNode_lambda_ce3402fa_operator_call(const uint32_t& key, void* const
 }   // namespace ns_BGSAddonNode_lambda_ce3402fa_operator_call
 
 // @f4 0x1402e26a0
-namespace ns_BGSAddonNode_lambda_21809acd_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -759,7 +756,6 @@ bool BGSAddonNode_lambda_21809acd_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_BGSAddonNode_lambda_21809acd_operator_call
 
 // @f4 0x1402e26c0
 namespace ns_BGSAddonNode_lambda_21809acd_helper_func_cdecl {
@@ -1858,7 +1854,6 @@ ArrayStorage<BSScrapArrayAllocator>* BSTArray_ctor_BGSAddonNodeSoundHandleExtra(
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
 // @f4 0x1402e3460
-namespace ns_ConcreteFormFactory_BGSAddonNode_97_ctor {
 uint64_t IFormFactory_RegisterFormFactory(uint8_t, uint64_t);
 
 extern unsigned char ConcreteFormFactory_BGSAddonNode_97_vftable[];
@@ -1870,7 +1865,6 @@ uint64_t ConcreteFormFactory_BGSAddonNode_97_ctor(uint64_t self, uint64_t apName
     IFormFactory_RegisterFormFactory(0x61, self);
     return self;
 }
-}   // namespace ns_ConcreteFormFactory_BGSAddonNode_97_ctor
 
 // @f4 0x1402e3530
 namespace ns_BSScrapArray_AddonLoopingSoundEntry_dtor {
@@ -2591,7 +2585,6 @@ BGSAddonNode* ConcreteFormFactory<BGSAddonNode, static_cast<ENUM_FORM_ID>(97)>::
 }   // namespace ns_ConcreteFormFactory_BGSAddonNode_97_Create
 
 // @f4 0x1402e3f30
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSAddonNodeSoundHandleExtra {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2607,7 +2600,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSAddonNodeSoundHandleExtra(void*,
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSAddonNodeSoundHandleExtra
 
 // @f4 0x1402e3fd0
 namespace ns_BSTScatterTableKernel_GetAt_BGSAddonNode_2 {
@@ -2755,7 +2747,6 @@ void* ConcreteObjectFormFactory_BGSAddonNode_97_41_6_GetObjectName(UnkObject* se
 }   // namespace ns_ConcreteObjectFormFactory_BGSAddonNode_97_41_6_GetObjectName
 
 // @f4 0x1402e40f0
-namespace ns_ConcreteObjectFormFactory_BGSAddonNode_97_41_6_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -2764,7 +2755,6 @@ OBJECT_TYPE GetBGSAddonNodeFactoryObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x29);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSAddonNode_97_41_6_GetObjectType
 
 // @f4 0x1402e4100
 namespace ns_BSTScatterTableKernel_GetOccupied_BGSAddonNodeSoundHandleExtra {
@@ -3336,7 +3326,6 @@ void BSTArrayInternal_SwapItems_Swap_BGSAddonNodeSoundHandleExtra(Arg* a, Arg* b
 }   // namespace ns_BSTArrayInternal_SwapItems_Swap_BGSAddonNodeSoundHandleExtra
 
 // @f4 0x1429c0e80
-namespace ns_init_BGSAddonNodeSoundHandleExtra_ms_RTTI {
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t BGSAddonNodeSoundHandleExtra_ms_RTTI;
@@ -3348,7 +3337,6 @@ void RegisterType_BGSAddonNodeSoundHandleExtra()
 {
     NiRTTI_ctor(&BGSAddonNodeSoundHandleExtra_ms_RTTI, "BGSAddonNodeSoundHandleExtra", &NiExtraData_ms_RTTI);
 }
-}   // namespace ns_init_BGSAddonNodeSoundHandleExtra_ms_RTTI
 
 // @f4 0x1429c0ea0
 namespace ns_init_AddonLoopLock {
@@ -3389,7 +3377,6 @@ void init_sAddOnFactory()
 }   // namespace ns_init_sAddOnFactory
 
 // @f4 0x142b62750
-namespace ns_atexit_AddonLoopingSoundMap {
 extern unsigned char AddonLoopingSoundMap_at_8[];
 void BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra(void*, void (*)(), unsigned char);
 void BSTScatterTableKernel_dtor_BGSAddonNodeSoundHandleExtra(void*);
@@ -3400,4 +3387,3 @@ void atexit_AddonLoopingSoundMap()
     BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra(AddonLoopingSoundMap_at_8, BSTScatterTableKernel_NoOpFunctor_BGSAddonNodeSoundHandleExtra, 1);
     BSTScatterTableKernel_dtor_BGSAddonNodeSoundHandleExtra(AddonLoopingSoundMap_at_8);
 }
-}   // namespace ns_atexit_AddonLoopingSoundMap

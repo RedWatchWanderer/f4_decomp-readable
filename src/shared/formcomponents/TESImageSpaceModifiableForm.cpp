@@ -8,7 +8,6 @@
 #include "BaseFormComponent.h"
 
 // @f4 0x14015af70
-namespace ns_TESImageSpaceModifiableForm_ctor {
 extern void* TESImageSpaceModifiableForm_vftable[];
 
 void** TESImageSpaceModifiableForm_ctor(void** apThis)
@@ -17,23 +16,18 @@ void** TESImageSpaceModifiableForm_ctor(void** apThis)
 	*apThis = TESImageSpaceModifiableForm_vftable;
 	return apThis;
 }
-}   // namespace ns_TESImageSpaceModifiableForm_ctor
 
 // @f4 0x14015af90
-namespace ns_TESImageSpaceModifiableForm_InitializeDataComponent {
 void TESImageSpaceModifiableForm_InitializeDataComponent(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
-}   // namespace ns_TESImageSpaceModifiableForm_InitializeDataComponent
 
 // @f4 0x14015afa0
-namespace ns_TESImageSpaceModifiableForm_ClearDataComponent {
 // Does nothing (an empty override or callback).
 void TESImageSpaceModifiableForm_ClearDataComponent()
 {
 }
-}   // namespace ns_TESImageSpaceModifiableForm_ClearDataComponent
 
 // @f4 0x14015afb0
 namespace ns_TESImageSpaceModifiableForm_InitComponent {
@@ -135,7 +129,6 @@ class TESImageSpaceModifiableForm:public BaseFormComponent{public:void* imageSpa
 }   // namespace ns_TESImageSpaceModifiableForm_CopyComponent
 
 // @f4 0x14015b090
-namespace ns_TESImageSpaceModifiableForm_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -161,4 +154,3 @@ void* TESImageSpaceModifiableForm_scalar_deleting_dtor(PolymorphicObject* object
 
     return object;
 }
-}   // namespace ns_TESImageSpaceModifiableForm_scalar_deleting_dtor

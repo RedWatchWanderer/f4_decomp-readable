@@ -89,14 +89,12 @@ void BSMusicManager_Reset()
 }   // namespace ns_BSMusicManager_Reset
 
 // @f4 0x1424871e0
-namespace ns_BSMusicManager_QCurrentMusic {
 extern void* pCurrent_2;
 
 void* BSMusicManager_QCurrentMusic()
 {
     return pCurrent_2;
 }
-}   // namespace ns_BSMusicManager_QCurrentMusic
 
 // @f4 0x1424871f0
 namespace ns_TrackPriorityCompareFunctor_operator_call {
@@ -1041,12 +1039,10 @@ void BSTBinaryHeap_ClearImpl_BSIMusicType(void* array, bool releaseStorage) {
 }   // namespace ns_BSTBinaryHeap_ClearImpl_BSIMusicType
 
 // @f4 0x142488180
-namespace ns_BSTArray_BSIMusicType_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BSIMusicType_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_BSIMusicType_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x142488190
 namespace ns_NoMusic_DoFinish {
@@ -1073,12 +1069,10 @@ void SetDwordAt48To1(uint32_t* fields) {
 }   // namespace ns_NoMusic_DoPlay
 
 // @f4 0x1424881c0
-namespace ns_NoMusic_DoUpdate {
 // Does nothing (an empty override or callback).
 void NoMusic_DoUpdate()
 {
 }
-}   // namespace ns_NoMusic_DoUpdate
 
 // @f4 0x1424881d0
 namespace ns_BSIMusicType_Finish {
@@ -1739,14 +1733,12 @@ void init_MESource() {
 }   // namespace ns_init_MESource
 
 // @f4 0x142b385a0
-namespace ns_init_MusicLock {
 extern int MusicLock_uiLockCount;
 
 void init_MusicLock()
 {
     MusicLock_uiLockCount = 0;
 }
-}   // namespace ns_init_MusicLock
 
 // @f4 0x142b385b0
 namespace ns_init_MusicQueue {
@@ -1858,7 +1850,6 @@ void atexit_MusicQueue()
 }   // namespace ns_atexit_MusicQueue
 
 // @f4 0x142c01df0
-namespace ns_atexit_NoMusicType {
 extern int NoMusicType_TrackHistoryA_iSize;
 extern int NoMusicType_TracksA_iSize;
 extern unsigned char BSIMusicType_vftable[];
@@ -1891,4 +1882,3 @@ void atexit_NoMusicType()
     BSTArrayBase_dtor(&NoMusicType_TrackHistoryA_iSize);
     BSTArrayHeapAllocator_dtor(&NoMusicType_TrackHistoryA_pBuffer);
 }
-}   // namespace ns_atexit_NoMusicType

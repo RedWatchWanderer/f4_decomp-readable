@@ -502,7 +502,6 @@ void CombatBehaviorFindHoldPositionAttackLocation::Enter()
 }   // namespace ns_CombatBehaviorFindHoldPositionAttackLocation_Enter
 
 // @f4 0x14110a870
-namespace ns_CombatUtilities_CalculateDistance_CombatHandlePtr_Actor_NiPoint3 {
 extern "C" {
     float CombatUtilities_CalculateDistanceSquared_NiPoint3(void* param);
 }
@@ -517,7 +516,6 @@ extern "C" float CombatUtilities_CalculateDistance_CombatHandlePtr_Actor_NiPoint
     UnkStruct* self = (UnkStruct*)arArg1;
     return sqrtf(CombatUtilities_CalculateDistanceSquared_NiPoint3(self->unk08));
 }
-}   // namespace ns_CombatUtilities_CalculateDistance_CombatHandlePtr_Actor_NiPoint3
 
 // @f4 0x141110020
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

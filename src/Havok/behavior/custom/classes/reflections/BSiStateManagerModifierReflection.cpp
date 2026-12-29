@@ -54,7 +54,6 @@ void* getVtableBSIStateManagerModifierBSIStateManagerStateListener()
 }   // namespace ns_getVtableBSIStateManagerModifierBSIStateManagerStateListener
 
 // @f4 0x141df1480
-namespace ns_finishLoadedObjectBSIStateManagerModifier {
 void BSIStateManagerModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
 void finishLoadedObjectBSIStateManagerModifier(void* apThis)
@@ -62,7 +61,6 @@ void finishLoadedObjectBSIStateManagerModifier(void* apThis)
 	if (apThis)
 		BSIStateManagerModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSIStateManagerModifier
 
 // @f4 0x141df14a0
 namespace ns_cleanupLoadedObjectBSIStateManagerModifier {
@@ -228,7 +226,6 @@ void init_BSIStateManagerModifierBSiStateDataClass()
 }   // namespace ns_init_BSIStateManagerModifierBSiStateDataClass
 
 // @f4 0x142b073e0
-namespace ns_init_BSIStateManagerModifierClass {
 extern unsigned char BSIStateManagerModifier_Default[];
 extern unsigned char BSIStateManagerModifier_Members[];
 extern unsigned char hkbModifierClass[];
@@ -240,7 +237,6 @@ void init_BSIStateManagerModifierClass()
 {
     hkClass_ctor(BSIStateManagerModifierClass, "BSIStateManagerModifier", hkbModifierClass, 136, 0, 0, 0, 0, BSIStateManagerModifier_Members, 3, BSIStateManagerModifier_Default, 0, 0, 1);
 }
-}   // namespace ns_init_BSIStateManagerModifierClass
 
 // @f4 0x142b07450
 namespace ns_init_BSIStateManagerModifierTypeInfo {

@@ -15,7 +15,6 @@ void* hknpSurfaceVelocity_staticClass()
 }   // namespace ns_hknpSurfaceVelocity_staticClass
 
 // @f4 0x142ae8770
-namespace ns_init_hknpSurfaceVelocityClass {
 extern char hknpSurfaceVelocityEnums[];
 extern char hkReferencedObjectClass_2[];
 extern char hknpSurfaceVelocityClass[];
@@ -26,4 +25,3 @@ void init_hknpSurfaceVelocityClass()
 {
     hkClass_ctor(hknpSurfaceVelocityClass, "hknpSurfaceVelocity", hkReferencedObjectClass_2, 0x10, 0, 0, hknpSurfaceVelocityEnums, 1, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpSurfaceVelocityClass

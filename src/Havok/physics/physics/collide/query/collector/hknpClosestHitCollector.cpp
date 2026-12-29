@@ -89,14 +89,12 @@ void hknpClosestHitCollector_addHit(Dest* dest, const Source* source)
 }   // namespace ns_hknpClosestHitCollector_addHit
 
 // @f4 0x1414ae870
-namespace ns_hkSimdFloat32_load_1 {
 void hkSimdFloat32_load_1(float* destination, float* source)
 {
     __m128 value = _mm_load_ss(source);
     value = _mm_shuffle_ps(value, value, 0);
     _mm_store_ps(destination, value);
 }
-}   // namespace ns_hkSimdFloat32_load_1
 
 // @f4 0x1414ae880
 namespace ns_hkSimdReal_AdvancedInterface_unrollf_load_1_apply {
@@ -114,29 +112,23 @@ void LocalHkVector4::hkSimdReal_AdvancedInterface_unrollf_load_1_apply(const flo
 }   // namespace ns_hkSimdReal_AdvancedInterface_unrollf_load_1_apply
 
 // @f4 0x1414ae890
-namespace ns_hkSimdReal_AdvancedInterface_unrollf_load_2_apply {
 void hkSimdReal_AdvancedInterface_unrollf_load_2_apply(float* destination, float* source)
 {
     __m128 value = _mm_load_ss(source);
     value = _mm_shuffle_ps(value, value, 0);
     _mm_store_ps(destination, value);
 }
-}   // namespace ns_hkSimdReal_AdvancedInterface_unrollf_load_2_apply
 
 // @f4 0x1414ae8a0
-namespace ns_hkSimdReal_AdvancedInterface_unrollf_load_0_apply {
 void hkSimdReal_AdvancedInterface_unrollf_load_0_apply(float* destination, float* source)
 {
     __m128 value = _mm_load_ss(source);
     value = _mm_shuffle_ps(value, value, 0);
     _mm_store_ps(destination, value);
 }
-}   // namespace ns_hkSimdReal_AdvancedInterface_unrollf_load_0_apply
 
 // @f4 0x1414ae8b0
-namespace ns_hkPadSpu_float_ref {
 void* hkPadSpu_float_ref(void* value)
 {
     return value;
 }
-}   // namespace ns_hkPadSpu_float_ref

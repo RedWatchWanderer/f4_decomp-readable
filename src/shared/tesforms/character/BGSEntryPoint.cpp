@@ -70,7 +70,6 @@ unsigned int* BGSEntryPoint_lambda_3917b636_ctor(unsigned int* self, const unsig
 }   // namespace ns_BGSEntryPoint_lambda_3917b636_ctor
 
 // @f4 0x140560c60
-namespace ns_BGSEntryPoint_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -81,7 +80,6 @@ bool BGSEntryPoint_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value)
     }
     return false;
 }
-}   // namespace ns_BGSEntryPoint_lambda_3917b636_operator_call
 
 // @f4 0x140560cb0
 namespace ns_BGSEntryPoint_lambda_4b841932_operator_call {
@@ -550,7 +548,6 @@ bool BGSEntryPoint_lambda_93a4f477_operator_call(const uint32_t& key, void* cons
 }   // namespace ns_BGSEntryPoint_lambda_93a4f477_operator_call
 
 // @f4 0x140561020
-namespace ns_BGSEntryPoint_lambda_cdfa27e4_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -561,7 +558,6 @@ bool BGSEntryPoint_lambda_cdfa27e4_operator_call(uint32_t* key, uint64_t* value)
     }
     return false;
 }
-}   // namespace ns_BGSEntryPoint_lambda_cdfa27e4_operator_call
 
 // @f4 0x1405610b0
 namespace ns_BGSEntryPoint_lambda_fe3bb49d_operator_call {
@@ -576,7 +572,6 @@ bool BGSEntryPoint_lambda_fe3bb49d_operator_call(void*, void* entry)
 }   // namespace ns_BGSEntryPoint_lambda_fe3bb49d_operator_call
 
 // @f4 0x1405610d0
-namespace ns_BGSEntryPoint_lambda_fe3bb49d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -587,7 +582,6 @@ bool BGSEntryPoint_lambda_fe3bb49d_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_BGSEntryPoint_lambda_fe3bb49d_helper_func_cdecl
 
 // @f4 0x140561120
 namespace ns_BGSEntryPoint_lambda_64e18497_operator_call {
@@ -866,7 +860,6 @@ void init_BGSEntryPoint_EntryPoints() {
 }   // namespace ns_init_BGSEntryPoint_EntryPoints
 
 // @f4 0x1429d37d0
-namespace ns_init_DEG_15_BGSEntryPoint {
 extern float DEG_1_BGSEntryPoint;
 extern float real_41700000;
 extern float DEG_15_BGSEntryPoint;
@@ -875,7 +868,6 @@ void init_DEG_15_BGSEntryPoint()
 {
 	DEG_15_BGSEntryPoint = real_41700000 * DEG_1_BGSEntryPoint;
 }
-}   // namespace ns_init_DEG_15_BGSEntryPoint
 
 // @f4 0x1429d37f0
 namespace ns_init_DEG_1_BGSEntryPoint {
@@ -889,7 +881,6 @@ void init_DEG_1_BGSEntryPoint()
 }   // namespace ns_init_DEG_1_BGSEntryPoint
 
 // @f4 0x1429d3810
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSEntryPoint {
 extern unsigned char EmptyIdentifierSC_BGSEntryPoint[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -897,7 +888,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSEntryPoint()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSEntryPoint, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSEntryPoint
 
 // @f4 0x1429d3820
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSEntryPoint {
@@ -912,7 +902,6 @@ float init_bhkConvert_fBS2HkScaleSC_BGSEntryPoint()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSEntryPoint
 
 // @f4 0x1429d3840
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSEntryPoint {
 extern float DEG_15_BGSEntryPoint;
 extern float fMaxAngleToConsiderForwardC_BGSEntryPoint;
 
@@ -920,7 +909,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSEntryPoint()
 {
     fMaxAngleToConsiderForwardC_BGSEntryPoint = DEG_15_BGSEntryPoint;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSEntryPoint
 
 // @f4 0x1429d3860
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSEntryPoint {
@@ -934,7 +922,6 @@ void init_Movement_Constants_fSmallAngleS_BGSEntryPoint()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSEntryPoint
 
 // @f4 0x1429d3880
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSEntryPoint {
 extern float DEG_1_BGSEntryPoint;
 extern float fSmallAngleSpeedS_BGSEntryPoint;
 
@@ -942,7 +929,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSEntryPoint()
 {
     fSmallAngleSpeedS_BGSEntryPoint = DEG_1_BGSEntryPoint;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSEntryPoint
 
 // @f4 0x1429d38a0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSEntryPoint {
@@ -960,7 +946,6 @@ void init_bhkConvert_vBS2HkScaleSC_BGSEntryPoint()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSEntryPoint
 
 // @f4 0x1429d38d0
-namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSEntryPoint {
 extern float fHk2BSScaleSC_BGSEntryPoint;
 extern float vHk2BSScaleSC_BGSEntryPoint;
 extern float vHk2BSScaleSC_m128_f32_1_BGSEntryPoint;
@@ -972,7 +957,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSEntryPoint()
 	vHk2BSScaleSC_m128_f32_1_BGSEntryPoint = fHk2BSScaleSC_BGSEntryPoint;
 	vHk2BSScaleSC_m128_f32_2_BGSEntryPoint = fHk2BSScaleSC_BGSEntryPoint;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSEntryPoint
 
 // @f4 0x142b6d1b0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEntryPoint {

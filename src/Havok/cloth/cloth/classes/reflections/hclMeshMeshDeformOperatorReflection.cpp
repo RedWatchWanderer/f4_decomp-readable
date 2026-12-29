@@ -8,12 +8,10 @@
 #include "havok_base.h"
 
 // @f4 0x141dfc6e0
-namespace ns_cleanupLoadedObjecthclMeshMeshDeformOperatorTriangleVertexPair {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclMeshMeshDeformOperatorTriangleVertexPair()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclMeshMeshDeformOperatorTriangleVertexPair
 
 // @f4 0x141dfc730
 namespace ns_cleanupLoadedObjecthclMeshMeshDeformOperator {
@@ -286,7 +284,6 @@ void hkArray_clearAndDeallocate_hclMeshMeshDeformOperator(PhysicsBuffer* buffer)
 }   // namespace ns_hkArray_clearAndDeallocate_hclMeshMeshDeformOperator
 
 // @f4 0x142b0cb70
-namespace ns_init_hclMeshMeshDeformOperatorClass {
 extern unsigned char hclMeshMeshDeformOperator_Default[];
 extern unsigned char hclMeshMeshDeformOperatorEnums[];
 extern unsigned char hclMeshMeshDeformOperatorClass_Members[];
@@ -299,10 +296,8 @@ void init_hclMeshMeshDeformOperatorClass()
 {
     hkClass_ctor(hclMeshMeshDeformOperatorClass, "hclMeshMeshDeformOperator", hclOperatorClass, 104, 0, 0, hclMeshMeshDeformOperatorEnums, 1, hclMeshMeshDeformOperatorClass_Members, 10, hclMeshMeshDeformOperator_Default, 0, 0, 2);
 }
-}   // namespace ns_init_hclMeshMeshDeformOperatorClass
 
 // @f4 0x142b0cbf0
-namespace ns_init_hclMeshMeshDeformOperatorClass_Members {
 extern uint64_t hclMeshMeshDeformOperatorScaleNormalBehaviourEnum;
 extern uint64_t hclMeshMeshDeformOperatorClass_Members_7_m_enum;
 
@@ -310,7 +305,6 @@ extern uint64_t hclMeshMeshDeformOperatorClass_Members_7_m_enum;
 void init_hclMeshMeshDeformOperatorClass_Members() {
     hclMeshMeshDeformOperatorClass_Members_7_m_enum = hclMeshMeshDeformOperatorScaleNormalBehaviourEnum;
 }
-}   // namespace ns_init_hclMeshMeshDeformOperatorClass_Members
 
 // @f4 0x142b0cc00
 namespace ns_init_hclMeshMeshDeformOperatorTriangleVertexPairClass {
@@ -339,7 +333,6 @@ void init_hclMeshMeshDeformOperatorTriangleVertexPairClass()
 }   // namespace ns_init_hclMeshMeshDeformOperatorTriangleVertexPairClass
 
 // @f4 0x142b0cc70
-namespace ns_init_hclMeshMeshDeformOperatorTypeInfo {
 extern const void* hclMeshMeshDeformOperatorTypeInfo;
 extern const void* hclMeshMeshDeformOperatorTypeInfo_m_scopedName;
 extern void (*hclMeshMeshDeformOperatorTypeInfo_m_finishLoadedObjectFunction)();
@@ -362,4 +355,3 @@ void init_hclMeshMeshDeformOperatorTypeInfo()
 	hclMeshMeshDeformOperatorTypeInfo_m_vtable = pResult;
 	hclMeshMeshDeformOperatorTypeInfo_m_size = 0x68;
 }
-}   // namespace ns_init_hclMeshMeshDeformOperatorTypeInfo

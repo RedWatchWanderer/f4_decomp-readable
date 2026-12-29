@@ -63,7 +63,6 @@ void bnet_NetString_128_1_1_dtor(Object* apArg1)
 }   // namespace ns_bnet_NetString_128_1_1_dtor
 
 // @f4 0x14260afd0
-namespace ns_bnet_NetString_48_1_1_ctor {
 void bnet_impl_detail_FixedString_ctor_wchar_t_48(void* apThis);
 
 void* bnet_NetString_48_1_1_ctor(void* apThis)
@@ -71,7 +70,6 @@ void* bnet_NetString_48_1_1_ctor(void* apThis)
 	bnet_impl_detail_FixedString_ctor_wchar_t_48(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_NetString_48_1_1_ctor
 
 // @f4 0x14260aff0
 namespace ns_bnet_NetString_48_1_1_ctor_wchar_t {
@@ -99,7 +97,6 @@ WideFixedString::WideFixedString(const wchar_t* ptr) : m_length(0)
 }   // namespace ns_bnet_NetString_48_1_1_ctor_wchar_t
 
 // @f4 0x14260b080
-namespace ns_bnet_NetString_4048_1_1_ctor {
 void bnet_impl_detail_FixedString_ctor_wchar_t_4048(void* apThis);
 
 void* bnet_NetString_4048_1_1_ctor(void* apThis)
@@ -107,7 +104,6 @@ void* bnet_NetString_4048_1_1_ctor(void* apThis)
 	bnet_impl_detail_FixedString_ctor_wchar_t_4048(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_NetString_4048_1_1_ctor
 
 // @f4 0x14260bda0
 namespace ns_bnet_NetString_48_1_1_dtor {
@@ -212,7 +208,6 @@ String* bnet_NetString_2000_1_1_operator_assign(String* self, const char* s)
 }   // namespace ns_bnet_NetString_2000_1_1_operator_assign
 
 // @f4 0x14260c550
-namespace ns_bnet_NetString_4048_1_1_operator_assign {
 void bnet_impl_detail_FixedString_operator_assign_wchar_t_4048_1(void* apThis);
 
 void* bnet_NetString_4048_1_1_operator_assign(void* apThis)
@@ -220,7 +215,6 @@ void* bnet_NetString_4048_1_1_operator_assign(void* apThis)
 	bnet_impl_detail_FixedString_operator_assign_wchar_t_4048_1(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_NetString_4048_1_1_operator_assign
 
 // @f4 0x142628140
 namespace ns_bnet_NetString_48_1_1_operator_assign_wchar_t {
@@ -248,7 +242,6 @@ bnet_NetString_48_1_1_operator_assign_wchar_t_Target* bnet_NetString_48_1_1_oper
 }   // namespace ns_bnet_NetString_48_1_1_operator_assign_wchar_t
 
 // @f4 0x142628170
-namespace ns_bnet_NetString_4048_1_1_operator_assign_char {
 __int64 bnet_impl_StringUtil_CodePointLength_char(const void* apString);
 void bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(void* apThis, const void* apString, __int64 aiLength);
 
@@ -257,10 +250,8 @@ void* bnet_NetString_4048_1_1_operator_assign_char(void* apThis, const void* apS
 	bnet_impl_FixedWString_4048_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(apThis, apString, bnet_impl_StringUtil_CodePointLength_char(apString) + 1);
 	return apThis;
 }
-}   // namespace ns_bnet_NetString_4048_1_1_operator_assign_char
 
 // @f4 0x142643c40
-namespace ns_bnet_NetString_128_1_1_ctor {
 void bnet_impl_detail_FixedString_ctor_wchar_t_128(void* apThis);
 
 void* bnet_NetString_128_1_1_ctor(void* apThis)
@@ -268,7 +259,6 @@ void* bnet_NetString_128_1_1_ctor(void* apThis)
 	bnet_impl_detail_FixedString_ctor_wchar_t_128(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_NetString_128_1_1_ctor
 
 // @f4 0x142643c60
 namespace ns_bnet_NetString_128_1_1_ctor_2 {
@@ -304,7 +294,6 @@ LocalFixedWString::LocalFixedWString(const LocalFixedWString& rhs) :
 }   // namespace ns_bnet_NetString_128_1_1_ctor_2
 
 // @f4 0x142644560
-namespace ns_bnet_NetString_128_1_1_operator_assign {
 void bnet_impl_detail_FixedString_operator_assign_wchar_t_128_1(void* apThis);
 
 void* bnet_NetString_128_1_1_operator_assign(void* apThis)
@@ -312,7 +301,6 @@ void* bnet_NetString_128_1_1_operator_assign(void* apThis)
 	bnet_impl_detail_FixedString_operator_assign_wchar_t_128_1(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_NetString_128_1_1_operator_assign
 
 // @f4 0x142644580
 namespace ns_bnet_NetString_128_1_1_operator_assign_2 {
@@ -353,7 +341,6 @@ TextWriter& TextWriter::bnet_NetString_128_1_1_operator_assign_2(const WideText&
 }   // namespace ns_bnet_NetString_128_1_1_operator_assign_2
 
 // @f4 0x1426445d0
-namespace ns_bnet_NetString_128_1_1_operator_assign_char {
 __int64 bnet_impl_StringUtil_CodePointLength_char(const void* apString);
 void bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(void* apThis, const void* apString, __int64 aiLength);
 
@@ -362,7 +349,6 @@ void* bnet_NetString_128_1_1_operator_assign_char(void* apThis, const void* apSt
 	bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(apThis, apString, bnet_impl_StringUtil_CodePointLength_char(apString) + 1);
 	return apThis;
 }
-}   // namespace ns_bnet_NetString_128_1_1_operator_assign_char
 
 // @f4 0x142648190
 namespace ns_bnet_NetString_49_1_1_ctor {
@@ -431,7 +417,6 @@ TextWriter& TextWriter::bnet_NetString_49_1_1_operator_assign(const WideText& te
 }   // namespace ns_bnet_NetString_49_1_1_operator_assign
 
 // @f4 0x142648500
-namespace ns_bnet_NetString_49_1_1_operator_assign_char {
 // Returns the length of a zero-terminated string.  src: reasoned name
 extern "C" size_t bnet_impl_StringUtil_CodePointLength_char(const char* text);
 // Assigns a character range to the string object.  src: reasoned name
@@ -445,10 +430,8 @@ void* bnet_NetString_49_1_1_operator_assign_char(void* self, const char* text)
     bnet_impl_FixedWString_49_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(self, text, length + 1);
     return self;
 }
-}   // namespace ns_bnet_NetString_49_1_1_operator_assign_char
 
 // @f4 0x14267de40
-namespace ns_bnet_NetString_2000_1_1_ctor {
 void bnet_impl_detail_FixedString_ctor_wchar_t_2000_1(void* apThis);
 
 void* bnet_NetString_2000_1_1_ctor(void* apThis)
@@ -456,7 +439,6 @@ void* bnet_NetString_2000_1_1_ctor(void* apThis)
 	bnet_impl_detail_FixedString_ctor_wchar_t_2000_1(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_NetString_2000_1_1_ctor
 
 // @f4 0x14267de60
 namespace ns_bnet_NetString_2000_1_1_ctor_char {
@@ -559,7 +541,6 @@ StringBuffer::StringBuffer(const char* str) {
 }   // namespace ns_bnet_NetString_128_1_1_ctor_char
 
 // @f4 0x14267e550
-namespace ns_bnet_NetString_4048_1_1_operator_assign_wchar_t {
 void bnet_impl_detail_FixedString_Append_wchar_t_4048_1(void*);
 
 void* bnet_NetString_4048_1_1_operator_assign_wchar_t(void* apArg1)
@@ -571,7 +552,6 @@ void* bnet_NetString_4048_1_1_operator_assign_wchar_t(void* apArg1)
     bnet_impl_detail_FixedString_Append_wchar_t_4048_1(apArg1);
     return apArg1;
 }
-}   // namespace ns_bnet_NetString_4048_1_1_operator_assign_wchar_t
 
 // @f4 0x14269a600
 namespace ns_bnet_NetString_4048_1_1_ctor_char {

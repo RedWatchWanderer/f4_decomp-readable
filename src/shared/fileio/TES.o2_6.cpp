@@ -87,7 +87,6 @@ bool TES_GetLandNormal(void* context, Position_1400fa0a0* position, Point_1400fa
 }   // namespace ns_TES_GetLandNormal
 
 // @f4 0x1400fa190
-namespace ns_TES_GetLandColor {
 // addr: 0x1400fa190
 // src: reasoned name (looks up the land color at a world position)
 
@@ -131,7 +130,6 @@ bool TES_GetLandColorAtPosition(void* self, float* acoord, void* acolor)
 
     return false;
 }
-}   // namespace ns_TES_GetLandColor
 
 // @f4 0x1400fa240
 namespace ns_TES_GetLandGeometry {
@@ -170,7 +168,6 @@ done:
 }   // namespace ns_TES_GetLandGeometry
 
 // @f4 0x1400fa3f0
-namespace ns_TES_GetLandMaterialType {
 void* TES_GetLandTexture(void);
 void TESLandTexture_GetHavokMaterialType(void*);
 
@@ -182,10 +179,8 @@ void TES_GetLandMaterialType(void)
         TESLandTexture_GetHavokMaterialType(result);
     }
 }
-}   // namespace ns_TES_GetLandMaterialType
 
 // @f4 0x1400fa420
-namespace ns_TES_GetLandFrictionValue {
 struct ValueProvider;
 struct ValueProviderOwner;
 extern ValueProvider* TES_GetLandTexture(ValueProviderOwner* owner);
@@ -200,10 +195,8 @@ float QueryPrimaryValueOrDefault(ValueProviderOwner* owner)
         return TESLandTexture_GetHavokFrictionValue(provider);
     return real_3e99999a;
 }
-}   // namespace ns_TES_GetLandFrictionValue
 
 // @f4 0x1400fa450
-namespace ns_TES_GetLandRestitutionValue {
 struct ValueProvider;
 struct ValueProviderOwner;
 extern ValueProvider* TES_GetLandTexture(ValueProviderOwner* owner);
@@ -218,7 +211,6 @@ float QuerySecondaryValueOrDefault(ValueProviderOwner* owner)
         return TESLandTexture_GetHavokRestitutionValue(provider);
     return real_3e99999a;
 }
-}   // namespace ns_TES_GetLandRestitutionValue
 
 // @f4 0x1400fa880
 namespace ns_TES_GetMaterialType {
@@ -360,7 +352,6 @@ unsigned int TES::GetMaterialType(const NiPoint3& center)
 }   // namespace ns_TES_GetMaterialType
 
 // @f4 0x1400fa9b0
-namespace ns_TES_GetMaterial {
 int TES_GetMaterialType(void* a);
 void* BGSMaterialType_GetMaterialFromID(int value);
 
@@ -373,10 +364,8 @@ void* TES_GetMaterial(void* a)
     }
     return 0;
 }
-}   // namespace ns_TES_GetMaterial
 
 // @f4 0x1400faa70
-namespace ns_TES_PreCloneMove {
 extern "C" {
 int32_t Actor_GetDesiredProcessLevel(void* object);
 void Actor_ChangeProcessLevel_bool(void* object, void** result, uint32_t first, uint32_t second);
@@ -393,7 +382,6 @@ void ProcessType41ObjectWithLowCount(void*, uint8_t* object)
         }
     }
 }
-}   // namespace ns_TES_PreCloneMove
 
 // @f4 0x1400faac0
 namespace ns_TES_AttachModel {

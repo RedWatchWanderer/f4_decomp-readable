@@ -79,10 +79,8 @@ extern "C" int hkbCpuBehaviorJob_processGenerateBehaviorGraphJob(void* self, Job
 }   // namespace ns_hkbCpuBehaviorJob_processGenerateBehaviorGraphJob
 
 // @f4 0x141fae520
-namespace ns_hkbCpuBehaviorJob_processGenerateNodesJob {
 // Same code as 0x142302720 (matched). Original name unknown.
 int hkbCpuBehaviorJob_processGenerateNodesJob(void* self) { return 1; }
-}   // namespace ns_hkbCpuBehaviorJob_processGenerateNodesJob
 
 // @f4 0x141fae530
 namespace ns_hkbCpuBehaviorJob_processUpdateCharacterJob {

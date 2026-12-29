@@ -497,7 +497,6 @@ void ObjectStub::BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_dtor()
 }   // namespace ns_BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_dtor
 
 // @f4 0x140a026a0
-namespace ns_BSTGlobalEvent_EventSource_UIAdvanceMenusFunctionCompleteEvent_dtor {
 extern void BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_dtor(void *pEventSource);
 extern const void *BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent;
@@ -508,7 +507,6 @@ void BSTGlobalEvent_EventSource_UIAdvanceMenusFunctionCompleteEvent_dtor(void *p
     *(const void **)pThis = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent = 0;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_UIAdvanceMenusFunctionCompleteEvent_dtor
 
 // @f4 0x140a026f0
 namespace ns_BSTEventSink_UIAdvanceMenusFunctionCompleteEvent_scalar_deleting_dtor {
@@ -982,7 +980,6 @@ void BSTEventSource::BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_Unregist
 }   // namespace ns_BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_UnregisterSink
 
 // @f4 0x142a77850
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_FlatScreenModel {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -995,4 +992,3 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_FlatScreenModel

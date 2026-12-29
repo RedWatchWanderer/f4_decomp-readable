@@ -16,14 +16,12 @@ void* hclTransformSetUsage_staticClass()
 }   // namespace ns_hclTransformSetUsage_staticClass
 
 // @f4 0x141e0a370
-namespace ns_hclTransformSetUsage_TransformTracker_staticClass {
 extern unsigned char hclTransformSetUsageTransformTrackerClass[];
 
 void* hclTransformSetUsage_TransformTracker_staticClass()
 {
     return hclTransformSetUsageTransformTrackerClass;
 }
-}   // namespace ns_hclTransformSetUsage_TransformTracker_staticClass
 
 // @f4 0x141e0a380
 namespace ns_finishLoadedObjecthclTransformSetUsageTransformTracker {
@@ -33,7 +31,6 @@ void finishLoadedObjecthclTransformSetUsageTransformTracker() {
 }   // namespace ns_finishLoadedObjecthclTransformSetUsageTransformTracker
 
 // @f4 0x141e0a390
-namespace ns_cleanupLoadedObjecthclTransformSetUsageTransformTracker {
 void hclTransformSetUsage_TransformTracker_dtor();
 
 void cleanupLoadedObjecthclTransformSetUsageTransformTracker(void)
@@ -41,7 +38,6 @@ void cleanupLoadedObjecthclTransformSetUsageTransformTracker(void)
     hclTransformSetUsage_TransformTracker_dtor();
     return;
 }
-}   // namespace ns_cleanupLoadedObjecthclTransformSetUsageTransformTracker
 
 // @f4 0x141e0a3a0
 namespace ns_finishLoadedObjecthclTransformSetUsage {
@@ -51,7 +47,6 @@ void finishLoadedObjecthclTransformSetUsage() {
 }   // namespace ns_finishLoadedObjecthclTransformSetUsage
 
 // @f4 0x141e0a3b0
-namespace ns_cleanupLoadedObjecthclTransformSetUsage {
 void hclTransformSetUsage_dtor();
 
 void cleanupLoadedObjecthclTransformSetUsage(void)
@@ -59,7 +54,6 @@ void cleanupLoadedObjecthclTransformSetUsage(void)
     hclTransformSetUsage_dtor();
     return;
 }
-}   // namespace ns_cleanupLoadedObjecthclTransformSetUsage
 
 // @f4 0x141e0a3c0
 namespace ns_hclTransformSetUsage_TransformTracker_ctor_hkFinishLoadedObjectFlag {
@@ -151,7 +145,6 @@ void* target(void* self, uint32_t flags) {
 }   // namespace ns_hclTransformSetUsage_scalar_deleting_dtor
 
 // @f4 0x142b13280
-namespace ns_init_hclTransformSetUsageClass {
 extern unsigned char hclTransformSetUsageEnums[];
 extern unsigned char hclTransformSetUsageClass_Members[];
 extern unsigned char hclTransformSetUsageClass[];
@@ -162,7 +155,6 @@ void init_hclTransformSetUsageClass()
 {
     hkClass_ctor(hclTransformSetUsageClass, "hclTransformSetUsage", 0, 24, 0, 0, hclTransformSetUsageEnums, 2, hclTransformSetUsageClass_Members, 2, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hclTransformSetUsageClass
 
 // @f4 0x142b132f0
 namespace ns_init_hclTransformSetUsageTransformTrackerClass {

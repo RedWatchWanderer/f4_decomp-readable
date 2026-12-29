@@ -6,7 +6,6 @@
 #include "shared/AllocInfo.h"
 
 // @f4 0x1422e9ad0
-namespace ns_Scaleform_Ptr_Scaleform_GFx_ResourceLib_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ResourceLib_ctor(ObjectSlot* slot, void* replacement)
@@ -16,7 +15,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ResourceLib_ctor(ObjectSlot* slot, void*
     slot->object = replacement;
     return slot;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ResourceLib_ctor
 
 // @f4 0x1422e9ba0
 namespace ns_Scaleform_GFx_DrawTextImpl_ctor {
@@ -1172,7 +1170,6 @@ void* Scaleform_GFx_DrawTextManagerImpl_scalar_deleting_dtor(void* apArg1, int a
 }   // namespace ns_Scaleform_GFx_DrawTextManagerImpl_scalar_deleting_dtor
 
 // @f4 0x1422eaea0
-namespace ns_Scaleform_GFx_DrawTextManager_Capture {
 extern void Scaleform_Render_ContextImpl_Context_Capture(uint64_t);
 extern uint64_t Scaleform_Render_ContextImpl_Context_HasChanges(uint64_t);
 
@@ -1189,7 +1186,6 @@ void Scaleform_GFx_DrawTextManager_Capture(int64_t self,char onChangeOnly)
   Scaleform_Render_ContextImpl_Context_Capture((uint64_t)(*(int64_t *)(self + 0x18) + 0x70));
   return;
 }
-}   // namespace ns_Scaleform_GFx_DrawTextManager_Capture
 
 // @f4 0x1422eafc0
 namespace ns_Scaleform_GFx_DrawTextImpl_ClearFilters {
@@ -3132,7 +3128,6 @@ void Scaleform_GFx_DrawTextImpl_SetMultiline(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetMultiline
 
 // @f4 0x1422ed300
-namespace ns_Scaleform_GFx_DrawTextImpl_SetText_String {
 extern void Scaleform_GFx_DrawTextManager_CheckFontStatesChange(uint64_t);
 extern void Scaleform_Render_TreeText_SetText_char(uint64_t, uint64_t, uint64_t);
 
@@ -3142,7 +3137,6 @@ void Scaleform_GFx_DrawTextImpl_SetText_String(int64_t self,uint64_t *str)
   Scaleform_Render_TreeText_SetText_char((uint64_t)(*(uint64_t *)(self + 0x18)), (uint64_t)((int64_t)(*str & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*str & 0xfffffffffffffffc) & 0x7fffffffffffffff));
   return;
 }
-}   // namespace ns_Scaleform_GFx_DrawTextImpl_SetText_String
 
 // @f4 0x1422ed350
 namespace ns_Scaleform_GFx_DrawTextImpl_SetText_char {

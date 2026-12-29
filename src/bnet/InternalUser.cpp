@@ -450,7 +450,6 @@ void bnet_InternalUser_SetUserJob(Obj* self, void* v) { self->m_value = v; }
 }   // namespace ns_bnet_InternalUser_SetUserJob
 
 // @f4 0x1425fcf80
-namespace ns_bnet_InternalUser_UpdateSessionSuspendPoint {
 extern "C" __declspec(dllimport) long long __cdecl _Xtime_get_ticks();
 
 // Stamps the object's time (+0x1628) with the current tick count.
@@ -458,7 +457,6 @@ void bnet_InternalUser_UpdateSessionSuspendPoint(char* object)
 {
     *reinterpret_cast<long long*>(object + 0x1628) = _Xtime_get_ticks();
 }
-}   // namespace ns_bnet_InternalUser_UpdateSessionSuspendPoint
 
 // @f4 0x1425fdca0
 namespace ns_bnet_InternalUser_SetSessionToken_bnet_Session_Token {

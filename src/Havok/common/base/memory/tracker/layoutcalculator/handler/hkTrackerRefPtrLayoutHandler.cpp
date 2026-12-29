@@ -45,11 +45,9 @@ void hkTrackerRefPtrLayoutHandler_getReferences(Owner* unused, Owner* owner, uin
 }   // namespace ns_hkTrackerRefPtrLayoutHandler_getReferences
 
 // @f4 0x141ac4ff0
-namespace ns_hkTrackerRefPtrLayoutHandler_getSize {
 // Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
 // a constant accessor returning 8.
 int hkTrackerRefPtrLayoutHandler_getSize()
 {
     return 8;
 }
-}   // namespace ns_hkTrackerRefPtrLayoutHandler_getSize

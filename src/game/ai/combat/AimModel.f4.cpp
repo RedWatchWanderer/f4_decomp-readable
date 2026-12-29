@@ -31,11 +31,9 @@ SettingT<GameSettingCollection> uAimModelRecoilDecreaseDelayMs("uAimModelRecoilD
 }   // namespace ns_init_uAimModelRecoilDecreaseDelayMs
 
 // @f4 0x142bc4790
-namespace ns_atexit_bAimModelCrippledLimbsAffectPlayer {
 // src: PC_PDB_2019 0x142a703e0: bAimModelCrippledLimbsAffectPlayer. One definition, two functions: its dynamic initializer 0x142a703e0 and its atexit
 // destructor 0x142bc4790.
 SettingT<GameSettingCollection> bAimModelCrippledLimbsAffectPlayer("bAimModelCrippledLimbsAffectPlayer", true);
-}   // namespace ns_atexit_bAimModelCrippledLimbsAffectPlayer
 
 // @f4 0x142bc47d0
 namespace ns_atexit_fAimModelAIAccuracyConeMaxExtentOffsetMax {
@@ -59,11 +57,9 @@ SettingT<GameSettingCollection> fAimModelAIAccuracyConeMinExtentOffsetMax("fAimM
 }   // namespace ns_atexit_fAimModelAIAccuracyConeMinExtentOffsetMax
 
 // @f4 0x142bc4890
-namespace ns_atexit_fAimModelAIAccuracyConeMinExtentOffsetMin {
 // src: PC_PDB_2019 0x142a70590: fAimModelAIAccuracyConeMinExtentOffsetMin. One definition, two functions: its dynamic initializer 0x142a70590 and its atexit
 // destructor 0x142bc4890.
 SettingT<GameSettingCollection> fAimModelAIAccuracyConeMinExtentOffsetMin("fAimModelAIAccuracyConeMinExtentOffsetMin", 5.0f);
-}   // namespace ns_atexit_fAimModelAIAccuracyConeMinExtentOffsetMin
 
 // @f4 0x142bc48d0
 namespace ns_atexit_fAimModelAIIronSightsConeMult {
@@ -87,11 +83,9 @@ SettingT<GameSettingCollection> fAimModelFireConeAngleLimitMin("fAimModelFireCon
 }   // namespace ns_atexit_fAimModelFireConeAngleLimitMin
 
 // @f4 0x142bc4990
-namespace ns_atexit_fAimModelPlayer3rdSightsConeMultMin {
 // src: PC_PDB_2019 0x142a70750: fAimModelPlayer3rdSightsConeMultMin. One definition, two functions: its dynamic initializer 0x142a70750 and its atexit
 // destructor 0x142bc4990.
 SettingT<GameSettingCollection> fAimModelPlayer3rdSightsConeMultMin("fAimModelPlayer3rdSightsConeMultMin", 0.2f);
-}   // namespace ns_atexit_fAimModelPlayer3rdSightsConeMultMin
 
 // @f4 0x142bc49d0
 namespace ns_atexit_fAimModelRecoilMaxYawDeg {
@@ -115,11 +109,9 @@ SettingT<GameSettingCollection> fAimModelRecoilSpringForce("fAimModelRecoilSprin
 }   // namespace ns_atexit_fAimModelRecoilSpringForce
 
 // @f4 0x142bc4a90
-namespace ns_atexit_uAimModelContinuousShotBreakMs {
 // src: PC_PDB_2019 0x142a709b0: uAimModelContinuousShotBreakMs. One definition, two functions: its dynamic initializer 0x142a709b0 and its atexit
 // destructor 0x142bc4a90.
 SettingT<GameSettingCollection> uAimModelContinuousShotBreakMs("uAimModelContinuousShotBreakMs", 200u);
-}   // namespace ns_atexit_uAimModelContinuousShotBreakMs
 
 // @f4 0x142bc4ad0
 namespace ns_atexit_uAimModelRecoilDecreaseDelayMs {

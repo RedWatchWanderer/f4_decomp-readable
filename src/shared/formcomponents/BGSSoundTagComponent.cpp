@@ -330,14 +330,12 @@ void BGSSoundTagComponent::Load(TESFile* apFile)
 }   // namespace ns_BGSSoundTagComponent_Load
 
 // @f4 0x140055420
-namespace ns_BGSSoundTagComponent_GetFormComponentType {
 class BGSSoundTagComponent;
 
 unsigned int BGSSoundTagComponent_GetFormComponentType(const BGSSoundTagComponent*)
 {
     return 0x43544143u;
 }
-}   // namespace ns_BGSSoundTagComponent_GetFormComponentType
 
 // @f4 0x140055430
 namespace ns_BGSSoundTagComponent_InitializeDataComponent {
@@ -531,12 +529,10 @@ void BGSSoundTagComponent::InitComponent(TESForm* owner) {
 }   // namespace ns_BGSSoundTagComponent_InitComponent
 
 // @f4 0x1400557b0
-namespace ns_BGSSoundTagComponent_CopyComponent {
 // Does nothing (an empty override or callback).
 void BGSSoundTagComponent_CopyComponent()
 {
 }
-}   // namespace ns_BGSSoundTagComponent_CopyComponent
 
 // @f4 0x1400557c0
 namespace ns_BGSSoundTagComponent_CopyComponent_TESForm {
@@ -655,7 +651,6 @@ uint32_t BSCRC32_CRC_BGSSoundTagComponent(uint64_t* value, uint32_t seed)
 }   // namespace ns_BSCRC32_CRC_BGSSoundTagComponent
 
 // @f4 0x140055a10
-namespace ns_BSCRC32_CRC_BGSSoundTagComponent_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*,const void*,uint32_t);
 
 // Scales the value the source points at and returns the result.
@@ -665,7 +660,6 @@ uint32_t BSCRC32_CRC_BGSSoundTagComponent_BSIntToType(uint64_t* source, uint32_t
     BSCRC32_GenerateCRC_uint64(&value, (const void*)(*source), scale);
     return value;
 }
-}   // namespace ns_BSCRC32_CRC_BGSSoundTagComponent_BSIntToType
 
 // @f4 0x140055a30
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundTagComponent {
@@ -835,7 +829,6 @@ bool TESForm_InitItemTT_BGSSoundTagSet(FormReference<BGSSoundTagSet>& reference,
 
 // @f4 0x140055ce0
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_KillTable_BGSSoundTagComponent {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
@@ -873,7 +866,6 @@ void BSTScatterTableBase_KillTable_BGSSoundTagComponent(unsigned char* table, vo
     counts.freeCount = counts.capacity;
     counts.freeOffset = counts.capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSSoundTagComponent
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
 // @f4 0x140055f20
@@ -1054,7 +1046,6 @@ void BSTScatterTableBase_dtor_BGSSoundTagComponent(Collection* object)
 }   // namespace ns_BSTScatterTableBase_dtor_BGSSoundTagComponent
 
 // @f4 0x140056430
-namespace ns_TESForm_DefaultFormIDResolver_BGSSoundTagSet_operator_call {
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" char TESForm_RTTI_Type_Descriptor[];
 extern "C" char BGSSoundTagSet_RTTI_Type_Descriptor[];
@@ -1062,7 +1053,6 @@ void* TESForm_DefaultFormIDResolver_BGSSoundTagSet_operator_call(void* a, uint32
     void* p = TESForm_GetFormByNumericID(*b);
     return __RTDynamicCast(p, 0, TESForm_RTTI_Type_Descriptor, BGSSoundTagSet_RTTI_Type_Descriptor, 0);
 }
-}   // namespace ns_TESForm_DefaultFormIDResolver_BGSSoundTagSet_operator_call
 
 // @f4 0x140056480
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSoundTagComponent {
@@ -1327,14 +1317,12 @@ BGSSoundTagComponentBGSSoundTagSetEntry* BGSSoundTagComponentBGSSoundTagSetEntry
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSoundTagComponent
 
 // @f4 0x140056780
-namespace ns_BSTScatterTableDefaultHashPolicy_BGSSoundTagComponent_Hash {
 extern "C" void BSCRC32_GenerateCRC_uint64(int* out, uint64_t value, int zero);
 int BSTScatterTableDefaultHashPolicy_BGSSoundTagComponent_Hash(void* a, uint64_t* b) {
     int n;
     BSCRC32_GenerateCRC_uint64(&n, *b, 0);
     return n;
 }
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSSoundTagComponent_Hash
 
 // @f4 0x140056810
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSSoundTagComponent {
@@ -1344,13 +1332,11 @@ void BSTScatterTableKernel_NoOpFunctor_BGSSoundTagComponent()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSSoundTagComponent
 
 // @f4 0x140056820
-namespace ns_BSTScatterTableDefaultKVStorage_BGSSoundTagComponent_BGSSoundTagSet_QKey {
 // Returns the given object unchanged.
 void* BSTScatterTableDefaultKVStorage_BGSSoundTagComponent_BGSSoundTagSet_QKey(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BGSSoundTagComponent_BGSSoundTagSet_QKey
 
 // @f4 0x140056830
 namespace ns_BSTScatterTableEntry_QKey_BGSSoundTagComponent {
@@ -1362,7 +1348,6 @@ void* BSTScatterTableEntry_QKey_BGSSoundTagComponent(void* object)
 }   // namespace ns_BSTScatterTableEntry_QKey_BGSSoundTagComponent
 
 // @f4 0x140056840
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSSoundTagComponent {
 extern uint8_t BSTScatterTableKernel_deadbeef_BGSSoundTagComponent[];
 
 // Returns the address of a static object.
@@ -1370,7 +1355,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSSoundTagComponent()
 {
     return BSTScatterTableKernel_deadbeef_BGSSoundTagComponent;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSSoundTagComponent
 
 // @f4 0x140056850
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSSoundTagComponent {
@@ -1602,7 +1586,6 @@ bool BSTScatterTableBase_RemoveImpl_BGSSoundTagComponent(ScatterTable* table, co
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSSoundTagComponent
 
 // @f4 0x140056b50
-namespace ns_BSTScatterTableKernel_SetAt_BGSSoundTagComponent_2 {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSSoundTagComponent(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -1637,7 +1620,6 @@ bool BSTScatterTableKernel_SetAt_BGSSoundTagComponent_2(HashTable* table, HashEn
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSSoundTagComponent_2
 
 // @f4 0x140056ca0
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSSoundTagComponent_2 {
@@ -1657,7 +1639,6 @@ void BSTScatterTableBase_SetAtImpl_BGSSoundTagComponent_2(HashMap* map, void** k
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSSoundTagComponent_2
 
 // @f4 0x1429a2a50
-namespace ns_init_ComponentMap {
 void atexit_ComponentMap();
 int atexit_atonexit(void (*fn)());
 
@@ -1666,7 +1647,6 @@ int init_ComponentMap()
 {
     return atexit_atonexit(atexit_ComponentMap);
 }
-}   // namespace ns_init_ComponentMap
 
 // @f4 0x1429a2a60
 namespace ns_init_ComponentMapLock {
@@ -1682,11 +1662,9 @@ void init_ComponentMapLock()
 }   // namespace ns_init_ComponentMapLock
 
 // @f4 0x142b52980
-namespace ns_atexit_ComponentMap {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char ComponentMap_at_8;
 void BSTScatterTableBase_dtor_BGSSoundTagComponent(void *object);
 
 void atexit_ComponentMap() { BSTScatterTableBase_dtor_BGSSoundTagComponent(&ComponentMap_at_8); }
-}   // namespace ns_atexit_ComponentMap

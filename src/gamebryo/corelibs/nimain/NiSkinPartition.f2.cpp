@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142aefbf0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiSkinPartition {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiSkinPartition;
@@ -19,10 +18,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiSkinPartition()
 
     ISQRT_ADDITIVE_CONSTANT_NiSkinPartition = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiSkinPartition
 
 // @f4 0x142aefc10
-namespace ns_init_ISQRT_FACTOR_NiSkinPartition {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -40,4 +37,3 @@ void init_ISQRT_FACTOR_NiSkinPartition()
 
     ISQRT_FACTOR_NiSkinPartition = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiSkinPartition

@@ -66,7 +66,6 @@ NiBackToFrontAccumulator* NiBackToFrontAccumulator::CreateClone(NiCloningProcess
 }   // namespace ns_NiBackToFrontAccumulator_CreateClone
 
 // @f4 0x141bda800
-namespace ns_NiBackToFrontAccumulator_CopyMembers {
 void NiAccumulator_CopyMembers();
 
 void NiBackToFrontAccumulator_CopyMembers(void)
@@ -74,10 +73,8 @@ void NiBackToFrontAccumulator_CopyMembers(void)
     NiAccumulator_CopyMembers();
     return;
 }
-}   // namespace ns_NiBackToFrontAccumulator_CopyMembers
 
 // @f4 0x141bda810
-namespace ns_NiBackToFrontAccumulator_LoadBinary {
 void NiAccumulator_LoadBinary();
 
 void NiBackToFrontAccumulator_LoadBinary(void)
@@ -85,10 +82,8 @@ void NiBackToFrontAccumulator_LoadBinary(void)
     NiAccumulator_LoadBinary();
     return;
 }
-}   // namespace ns_NiBackToFrontAccumulator_LoadBinary
 
 // @f4 0x141bda820
-namespace ns_NiBackToFrontAccumulator_LinkObject {
 void NiAccumulator_LinkObject();
 
 void NiBackToFrontAccumulator_LinkObject(void)
@@ -96,10 +91,8 @@ void NiBackToFrontAccumulator_LinkObject(void)
     NiAccumulator_LinkObject();
     return;
 }
-}   // namespace ns_NiBackToFrontAccumulator_LinkObject
 
 // @f4 0x141bda830
-namespace ns_NiBackToFrontAccumulator_RegisterStreamables {
 void NiAccumulator_RegisterStreamables();
 
 void NiBackToFrontAccumulator_RegisterStreamables(void)
@@ -107,10 +100,8 @@ void NiBackToFrontAccumulator_RegisterStreamables(void)
     NiAccumulator_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiBackToFrontAccumulator_RegisterStreamables
 
 // @f4 0x141bda840
-namespace ns_NiBackToFrontAccumulator_SaveBinary {
 void NiAccumulator_SaveBinary();
 
 void NiBackToFrontAccumulator_SaveBinary(void)
@@ -118,10 +109,8 @@ void NiBackToFrontAccumulator_SaveBinary(void)
     NiAccumulator_SaveBinary();
     return;
 }
-}   // namespace ns_NiBackToFrontAccumulator_SaveBinary
 
 // @f4 0x141bda850
-namespace ns_NiBackToFrontAccumulator_IsEqual {
 unsigned char NiAccumulator_IsEqual();
 
 bool NiBackToFrontAccumulator_IsEqual()
@@ -129,7 +118,6 @@ bool NiBackToFrontAccumulator_IsEqual()
     unsigned char result = NiAccumulator_IsEqual();
     return result != 0;
 }
-}   // namespace ns_NiBackToFrontAccumulator_IsEqual
 
 // @f4 0x141bda870
 namespace ns_NiBackToFrontAccumulator_CreateObject {
@@ -290,13 +278,11 @@ void RegisterObjectArray(NiBackToFrontAccumulator* accumulator, NiVisibleArray& 
 }   // namespace ns_NiBackToFrontAccumulator_RegisterObjectArray
 
 // @f4 0x141bdab10
-namespace ns_NiBackToFrontAccumulator_FinishAccumulating {
 class NiAlphaAccumulator;
 
 void NiBackToFrontAccumulator_FinishAccumulating(NiAlphaAccumulator*)
 {
 }
-}   // namespace ns_NiBackToFrontAccumulator_FinishAccumulating
 
 // @f4 0x141bdad10
 namespace ns_NiTPointerList_BSGeometry_dtor {
@@ -378,7 +364,6 @@ void NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_dtor(NodeL
 }   // namespace ns_NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_dtor
 
 // @f4 0x141bdadd0
-namespace ns_NiBackToFrontAccumulator_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -401,7 +386,6 @@ void* ScalarDeletingDestructor(NiBackToFrontAccumulator* object, unsigned int fl
     }
     return object;
 }
-}   // namespace ns_NiBackToFrontAccumulator_scalar_deleting_dtor
 
 // @f4 0x141bdae60
 namespace ns_NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_AddTail {
@@ -560,7 +544,6 @@ uint64_t NiTPointerListBase_RemoveHead_BSGeometry(Object* object)
 }   // namespace ns_NiTPointerListBase_RemoveHead_BSGeometry
 
 // @f4 0x142af03d0
-namespace ns_init_NiBackToFrontAccumulator_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBackToFrontAccumulator_ms_RTTI;
@@ -572,4 +555,3 @@ void init_NiBackToFrontAccumulator_ms_RTTI()
 {
     NiRTTI_ctor(&NiBackToFrontAccumulator_ms_RTTI, "NiBackToFrontAccumulator", &NiAccumulator_ms_RTTI);
 }
-}   // namespace ns_init_NiBackToFrontAccumulator_ms_RTTI

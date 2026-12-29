@@ -212,7 +212,6 @@ float NiBoxCapsuleIntersector::Pseudodistance(const NiPoint3& kV0, const NiPoint
 }   // namespace ns_NiBoxCapsuleIntersector_Pseudodistance
 
 // @f4 0x141bfe2b0
-namespace ns_NiBoxCapsuleIntersector_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -235,4 +234,3 @@ void* ScalarDeletingDestructor(NiBoxCapsuleIntersector* object, unsigned int fla
     }
     return object;
 }
-}   // namespace ns_NiBoxCapsuleIntersector_scalar_deleting_dtor

@@ -182,7 +182,6 @@ void hkBlockStreamBase_Writer_setToStartOfStream(hkBlockStreamBase::Writer* writ
 }   // namespace ns_hkBlockStreamBase_Writer_setToStartOfStream
 
 // @f4 0x14175e650
-namespace ns_hkBlockStreamBase_Writer_setToEndOfStream {
 void hkBlockStreamBase_Writer_setToEndOfStream(int64_t *self,int64_t allocator,int64_t blockStream)
 {
   uint16_t value1;
@@ -199,7 +198,6 @@ void hkBlockStreamBase_Writer_setToEndOfStream(int64_t *self,int64_t allocator,i
   self[1] = (int64_t)value2;
   return;
 }
-}   // namespace ns_hkBlockStreamBase_Writer_setToEndOfStream
 
 // @f4 0x14175e690
 namespace ns_hkBlockStreamBase_Writer_batchReserveAndAdvance {
@@ -591,20 +589,16 @@ void* hkBlockStreamBase_Modifier_advanceToNewBlock(hkBlockStreamBase::Modifier* 
 }   // namespace ns_hkBlockStreamBase_Modifier_advanceToNewBlock
 
 // @f4 0x14175e9f0
-namespace ns_hkMath_min2_int_int_hkBlockStreamBaseIterators {
 int hkMath_min2_int_int_hkBlockStreamBaseIterators(int apArg1, int apArg2)
 {
     return (apArg1 < apArg2 ? apArg1 : apArg2);
 }
-}   // namespace ns_hkMath_min2_int_int_hkBlockStreamBaseIterators
 
 // @f4 0x14175ea00
-namespace ns_hkAddByteOffsetConst_hkBlockStreamBase_Block {
 // hkAddByteOffsetConst_hkBlockStreamBase_Block: adds a byte offset to a buffer pointer.
 char* hkAddByteOffsetConst_hkBlockStreamBase_Block(char* a, size_t b) {
     return a + b;
 }
-}   // namespace ns_hkAddByteOffsetConst_hkBlockStreamBase_Block
 
 // @f4 0x14175ea10
 namespace ns_hkBlockStreamBase_Block_atomicDecreaseElementCount {

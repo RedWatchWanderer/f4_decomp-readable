@@ -1752,7 +1752,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSActiveEffectBindings
 
 // @f4 0x142ad5b20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActiveEffectBindings {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActiveEffectBindings();
 
@@ -1760,7 +1759,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActiveEffe
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActiveEffectBindings);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActiveEffectBindings
 
 // @f4 0x142ad5b30
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActiveEffectBindings {
@@ -1842,7 +1840,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSActiveEffectBindings
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSActiveEffectBindings
 
 // @f4 0x142ad5be0
-namespace ns_init_Movement_Constants_fSmallAngleS_BGSActiveEffectBindings {
 extern float DEG_1_BGSActiveEffectBindings;
 extern float fSmallAngleS_BGSActiveEffectBindings;
 
@@ -1850,7 +1847,6 @@ void init_Movement_Constants_fSmallAngleS_BGSActiveEffectBindings()
 {
     fSmallAngleS_BGSActiveEffectBindings = DEG_1_BGSActiveEffectBindings;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSActiveEffectBindings
 
 // @f4 0x142ad5c00
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSActiveEffectBindings {
@@ -1958,7 +1954,6 @@ void init_ScriptShared_sUserFlagConditional_BGSActiveEffectBindings()
 }   // namespace ns_init_ScriptShared_sUserFlagConditional_BGSActiveEffectBindings
 
 // @f4 0x142ad5d40
-namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSActiveEffectBindings {
 extern float fBS2HkScaleSC_BGSActiveEffectBindings;
 extern float vBS2HkScaleSC_BGSActiveEffectBindings;
 extern float vBS2HkScaleSC_m128_f32_1_BGSActiveEffectBindings;
@@ -1970,7 +1965,6 @@ void init_bhkConvert_vBS2HkScaleSC_BGSActiveEffectBindings()
 	vBS2HkScaleSC_m128_f32_1_BGSActiveEffectBindings = fBS2HkScaleSC_BGSActiveEffectBindings;
 	vBS2HkScaleSC_m128_f32_2_BGSActiveEffectBindings = fBS2HkScaleSC_BGSActiveEffectBindings;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSActiveEffectBindings
 
 // @f4 0x142ad5d70
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSActiveEffectBindings {
@@ -2057,14 +2051,12 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSActiveEffectBindings() { BSFi
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSActiveEffectBindings
 
 // @f4 0x142bf8360
-namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSActiveEffectBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sSelfVarNameC_BGSActiveEffectBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sSelfVarNameC_BGSActiveEffectBindings() { BSFixedString_dtor(&sSelfVarNameC_BGSActiveEffectBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSActiveEffectBindings
 
 // @f4 0x142bf8370
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSActiveEffectBindings {

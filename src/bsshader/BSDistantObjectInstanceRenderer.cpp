@@ -957,7 +957,6 @@ bool BSDistantObjectInstanceRenderer_lambda_e44a435a_operator_call(HandleOwner* 
 }   // namespace ns_BSDistantObjectInstanceRenderer_lambda_e44a435a_operator_call
 
 // @f4 0x142830be0
-namespace ns_BSDistantObjectInstanceRenderer_lambda_f9b34460_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -967,7 +966,6 @@ bool BSDistantObjectInstanceRenderer_lambda_f9b34460_operator_call(void*, void**
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_BSDistantObjectInstanceRenderer_lambda_f9b34460_operator_call
 
 // @f4 0x142830c00
 namespace ns_BSDistantObjectInstanceRenderer_lambda_f9b34460_helper_func_cdecl {
@@ -1581,7 +1579,6 @@ void BSDistantObjectInstanceRenderer_InstanceBlockArray::MoveItems(uint32_t dest
 }   // namespace ns_BSTArray_MoveItems_BSDistantObjectInstanceRenderer
 
 // @f4 0x142831590
-namespace ns_BSTArray_Remove_BSDistantObjectInstanceRenderer {
 void BSTArray_Remove_BSDistantObjectInstanceRenderer(void* self, uint32_t index, uint32_t count)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
@@ -1595,7 +1592,6 @@ void BSTArray_Remove_BSDistantObjectInstanceRenderer(void* self, uint32_t index,
         base->size -= count;
     }
 }
-}   // namespace ns_BSTArray_Remove_BSDistantObjectInstanceRenderer
 
 // @f4 0x142b4bbd0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSDistantObjectInstanceRenderer {
@@ -1609,10 +1605,8 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSDistantObjectInstanceRenderer(
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSDistantObjectInstanceRenderer
 
 // @f4 0x142c093a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSDistantObjectInstanceRenderer {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSDistantObjectInstanceRenderer()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSDistantObjectInstanceRenderer

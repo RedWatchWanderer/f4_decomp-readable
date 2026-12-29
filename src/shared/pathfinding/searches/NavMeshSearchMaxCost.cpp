@@ -38,7 +38,6 @@ Object* NavMeshSearchMaxCost_ctor(Object* apThis, unsigned __int64 auiArg1, unsi
 }   // namespace ns_NavMeshSearchMaxCost_ctor
 
 // @f4 0x14078c230
-namespace ns_NavMeshSearchMaxCost_dtor {
 extern const char NavMeshSearchMaxCost_vftable[];
 void BSNavmeshSearch_dtor(DispatchObject* self);
 
@@ -47,7 +46,6 @@ void NavMeshSearchMaxCost_dtor(DispatchObject* self)
     self->dispatch = NavMeshSearchMaxCost_vftable;
     BSNavmeshSearch_dtor(self);
 }
-}   // namespace ns_NavMeshSearchMaxCost_dtor
 
 // @f4 0x14078ca10
 namespace ns_NavMeshSearchMaxCost_IsGoalNode {
@@ -131,7 +129,6 @@ void BSFastNavmeshEdgeHandleArray::BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeap
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_dtor
 
 // @f4 0x14078cae0
-namespace ns_BSNavmeshSearchMaxCostFilters_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSNavmeshSearchFilters_dtor(void*, int);
@@ -151,7 +148,6 @@ void* BSNavmeshSearchMaxCostFilters_scalar_deleting_dtor(void* apArg1, int apArg
     }
     return apArg1;
 }
-}   // namespace ns_BSNavmeshSearchMaxCostFilters_scalar_deleting_dtor
 
 // @f4 0x14078cb40
 namespace ns_NavMeshSearchMaxCost_scalar_deleting_dtor {

@@ -11,7 +11,6 @@
 #include "fields/hkpPointToPlaneConstraintData.h"
 
 // @f4 0x141930810
-namespace ns_hkpPointToPlaneConstraintData_ctor {
 extern unsigned char hkpPointToPlaneConstraintData_vftable[];
 extern __declspec(align(16)) float g_vectorfConstants_29_m128_f32_0[4], g_vectorfConstants_30_m128_f32_0[4], g_vectorfConstants_31_m128_f32_0[4];
 void* hkpPointToPlaneConstraintData_ctor(void* self) {
@@ -32,7 +31,6 @@ void* hkpPointToPlaneConstraintData_ctor(void* self) {
     ((fields::hkpPointToPlaneConstraintData *)self)->m_atoms_m_lin_m_axisIndex = 0;
     return self;
 }
-}   // namespace ns_hkpPointToPlaneConstraintData_ctor
 
 // @f4 0x1419308b0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -315,7 +313,6 @@ void* hkpPointToPlaneConstraintData_dtor(Object* apArg1)
 }   // namespace ns_hkpPointToPlaneConstraintData_dtor
 
 // @f4 0x141930d00
-namespace ns_hkpPointToPlaneConstraintData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -329,7 +326,6 @@ void hkpPointToPlaneConstraintData_operator_delete(GameObject* object, uint64_t 
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkpPointToPlaneConstraintData_operator_delete
 
 // @f4 0x141930d50
 namespace ns_hkpPointToPlaneConstraintData_scalar_deleting_dtor {

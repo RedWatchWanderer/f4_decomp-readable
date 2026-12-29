@@ -107,7 +107,6 @@ void ImageSpaceEffectRefraction_dtor(Object* apThis)
 }   // namespace ns_ImageSpaceEffectRefraction_dtor
 
 // @f4 0x1428d0590
-namespace ns_ImageSpaceEffectRefraction_Render {
 // src: PC_PDB_2019 0x1428d0590 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t ImageSpaceEffectRefraction_bClearedNormalsTexture;
@@ -143,7 +142,6 @@ void ImageSpaceEffectRefraction_Render(uint8_t* self, uint8_t* apGeometry, uint8
     ImageSpaceEffectRefraction_bClearedNormalsTexture = (uint8_t)0x0;
     ImageSpaceEffectRefraction_bActive = (uint8_t)0x0;
 }
-}   // namespace ns_ImageSpaceEffectRefraction_Render
 
 // @f4 0x1428d0690
 namespace ns_ImageSpaceEffectRefraction_UpdateParams {
@@ -171,7 +169,6 @@ bool ImageSpaceEffectRefraction_UpdateParams(Object* object)
 }   // namespace ns_ImageSpaceEffectRefraction_UpdateParams
 
 // @f4 0x1428d06d0
-namespace ns_ImageSpaceEffectRefraction_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -191,20 +188,16 @@ void* ImageSpaceEffectRefraction_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_ImageSpaceEffectRefraction_scalar_deleting_dtor
 
 // @f4 0x1428d0740
-namespace ns_ImageSpaceEffectRefraction_IsActive {
 extern uint8_t ImageSpaceEffectRefraction_bActive;
 
 uint32_t ImageSpaceEffectRefraction_IsActive()
 {
     return ImageSpaceEffectRefraction_bActive;
 }
-}   // namespace ns_ImageSpaceEffectRefraction_IsActive
 
 // @f4 0x142b4fef0
-namespace ns_init_ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMax {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -218,10 +211,8 @@ void init_ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMax()
     ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMax_y = NiPoint3_ZERO_y;
     ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMax_z = NiPoint3_ZERO_z;
 }
-}   // namespace ns_init_ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMax
 
 // @f4 0x142b4ff30
-namespace ns_init_ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMin {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -235,4 +226,3 @@ void init_ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMin()
     ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMin_y = NiPoint3_ZERO_y;
     ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMin_z = NiPoint3_ZERO_z;
 }
-}   // namespace ns_init_ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMin

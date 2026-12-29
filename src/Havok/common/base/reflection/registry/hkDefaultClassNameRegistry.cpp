@@ -58,7 +58,6 @@ hkDefaultClassNameRegistry* hkDefaultClassNameRegistrycreate()
 }   // namespace ns_hkDefaultClassNameRegistrycreate
 
 // @f4 0x142ae1ed0
-namespace ns_init_hkSingletonRegisterhkDefaultClassNameRegistry {
 extern "C" {
     extern void* hkSingletonInitList_2;
     extern void* hkSingletonRegisterhkDefaultClassNameRegistry_m_next;
@@ -70,4 +69,3 @@ void init_hkSingletonRegisterhkDefaultClassNameRegistry() {
     hkSingletonRegisterhkDefaultClassNameRegistry_m_next = temp;
     hkSingletonInitList_2 = (void*)&hkSingletonRegisterhkDefaultClassNameRegistry;
 }
-}   // namespace ns_init_hkSingletonRegisterhkDefaultClassNameRegistry

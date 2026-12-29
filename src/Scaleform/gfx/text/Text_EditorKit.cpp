@@ -637,7 +637,6 @@ void* Scaleform_GFx_Text_CompositionString_scalar_deleting_dtor(void* apThis, un
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_scalar_deleting_dtor
 
 // @f4 0x1423ecf60
-namespace ns_Scaleform_Render_Text_CompositionStringBase_scalar_deleting_dtor {
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -651,7 +650,6 @@ void* Scaleform_Render_Text_CompositionStringBase_scalar_deleting_dtor(void* obj
     }
     return object;
 }
-}   // namespace ns_Scaleform_Render_Text_CompositionStringBase_scalar_deleting_dtor
 
 // @f4 0x1423ecfa0
 namespace ns_Scaleform_GFx_Text_EditorKit_scalar_deleting_dtor {
@@ -965,14 +963,12 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_Advance
 
 // @f4 0x1423ed570
-namespace ns_Scaleform_GFx_Text_EditorKit_CalcAbsCursorRectInLineBuffer {
 void Scaleform_GFx_Text_EditorKit_CalcCursorRectInLineBuffer(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned __int64);
 
 void Scaleform_GFx_Text_EditorKit_CalcAbsCursorRectInLineBuffer(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
 	Scaleform_GFx_Text_EditorKit_CalcCursorRectInLineBuffer(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, 0, 0);
 }
-}   // namespace ns_Scaleform_GFx_Text_EditorKit_CalcAbsCursorRectInLineBuffer
 
 // @f4 0x1423ed890
 namespace ns_Scaleform_GFx_Text_EditorKit_CalcCursorRectOnScreen {
@@ -2111,24 +2107,19 @@ void* Scaleform_GFx_Text_EditorKit_GetDocument(UnkObject* self) {
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_GetDocument
 
 // @f4 0x1423ee650
-namespace ns_Scaleform_GFx_Text_IMEStyle_GetElement {
 // Pointer to the index-th 16-byte element of an array.
 void* Scaleform_GFx_Text_IMEStyle_GetElement(void* base, unsigned __int64 index)
 {
     return (char*)base + index * 16;
 }
-}   // namespace ns_Scaleform_GFx_Text_IMEStyle_GetElement
 
 // @f4 0x1423ee660
-namespace ns_Scaleform_Render_Text_DocView_GetFormatCounter {
 // src: REASONED reads an unsigned field at a fixed offset.
 uint16_t ReadWordAt140(const uint16_t* fields) {
     return fields[160];
 }
-}   // namespace ns_Scaleform_Render_Text_DocView_GetFormatCounter
 
 // @f4 0x1423ee860
-namespace ns_Scaleform_RangeDataArray_GetIteratorAt {
 // src: PC_PDB_2019 0x1423ee860 (declaration types; members are read and written at byte offsets)
 
 uint64_t Scaleform_RangeDataArray_FindRangeIndex(uint8_t*, int64_t);
@@ -2159,7 +2150,6 @@ uint8_t* Scaleform_RangeDataArray_GetIteratorAt(uint8_t* self, uint8_t* a1, int6
         return a1;
     }
 }
-}   // namespace ns_Scaleform_RangeDataArray_GetIteratorAt
 
 // @f4 0x1423ee8e0
 namespace ns_Scaleform_RangeDataArray_GetIteratorByNearestIndex_ArrayLH {
@@ -2787,7 +2777,6 @@ uint32_t Flags::Scaleform_GFx_Text_EditorKit_IsLastDoubleClickFlagSet() const
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_IsLastDoubleClickFlagSet
 
 // @f4 0x1423eede0
-namespace ns_Scaleform_Render_Text_LineBuffer_IsLineVisible_Text_EditorKit {
 
 uint32_t Scaleform_Render_Text_LineBuffer_GetVScrollOffsetInFixp(void* object);
 void Scaleform_Render_Text_LineBuffer_IsLineVisible_float(void* object, uint32_t value, float delta);
@@ -2798,15 +2787,12 @@ void Scaleform_Render_Text_LineBuffer_IsLineVisible_Text_EditorKit(void* object,
     float delta = -(float)(int64_t)(uint64_t)current;
     Scaleform_Render_Text_LineBuffer_IsLineVisible_float(object, value, delta);
 }
-}   // namespace ns_Scaleform_Render_Text_LineBuffer_IsLineVisible_Text_EditorKit
 
 // @f4 0x1423eee30
-namespace ns_Scaleform_GFx_Text_EditorKit_IsReadOnly {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskWordAtA0By1(const uint16_t* fields) {
     return static_cast<uint32_t>(fields[80]) & 0x1;
 }
-}   // namespace ns_Scaleform_GFx_Text_EditorKit_IsReadOnly
 
 // @f4 0x1423eee40
 namespace ns_Scaleform_GFx_Text_EditorKit_IsShiftPressed {
@@ -2826,12 +2812,10 @@ uint32_t Flags::Scaleform_GFx_Text_EditorKit_IsShiftPressed() const
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_IsShiftPressed
 
 // @f4 0x1423eee50
-namespace ns_Scaleform_Render_Text_CachedValue_Scaleform_Render_Rect_float_IsValid {
 // src: REASONED compares an unsigned field with the requested or fixed value.
 bool WordAt10Equals(const uint16_t* fields, uint16_t expected) {
     return fields[8] == expected;
 }
-}   // namespace ns_Scaleform_Render_Text_CachedValue_Scaleform_Render_Rect_float_IsValid
 
 // @f4 0x1423eee60
 namespace ns_Scaleform_GFx_Text_EditorKit_IsWideCursor {
@@ -5205,7 +5189,6 @@ void SetTarget(Owner* owner, void* target)
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_SetPosition
 
 // @f4 0x1423f1330
-namespace ns_Scaleform_RangeDataArray_SetRange_int64_uint64 {
 uint64_t Scaleform_RangeDataArray_SetRange_ArrayLH(uint64_t, uint64_t);
 
 uint64_t Scaleform_RangeDataArray_SetRange_int64_uint64(uint64_t self, uint64_t index, uint64_t length, uint64_t data)
@@ -5223,7 +5206,6 @@ uint64_t Scaleform_RangeDataArray_SetRange_int64_uint64(uint64_t self, uint64_t 
     const uint64_t callResult1 = Scaleform_RangeDataArray_SetRange_ArrayLH(self, reinterpret_cast<uintptr_t>(&localState1));
     return callResult1;
 }
-}   // namespace ns_Scaleform_RangeDataArray_SetRange_int64_uint64
 
 // @f4 0x1423f1360
 namespace ns_Scaleform_GFx_Text_EditorKit_SetRestrict {
@@ -5619,7 +5601,6 @@ void Scaleform::GFx::Text::EditorKit::UpdateWideCursor()
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_UpdateWideCursor
 
 // @f4 0x142b364b0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Text_EditorKit {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -5630,4 +5611,3 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Text_EditorKit

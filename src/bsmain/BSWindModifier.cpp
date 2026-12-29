@@ -138,7 +138,6 @@ void Record::BSWindModifier_LoadBinary(File* file)
 }   // namespace ns_BSWindModifier_LoadBinary
 
 // @f4 0x141cbb990
-namespace ns_BSWindModifier_LinkObject {
 void NiPSysModifier_LinkObject();
 
 void BSWindModifier_LinkObject(void)
@@ -146,10 +145,8 @@ void BSWindModifier_LinkObject(void)
     NiPSysModifier_LinkObject();
     return;
 }
-}   // namespace ns_BSWindModifier_LinkObject
 
 // @f4 0x141cbb9a0
-namespace ns_BSWindModifier_RegisterStreamables {
 void NiPSysModifier_RegisterStreamables();
 
 void BSWindModifier_RegisterStreamables(void)
@@ -157,7 +154,6 @@ void BSWindModifier_RegisterStreamables(void)
     NiPSysModifier_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSWindModifier_RegisterStreamables
 
 // @f4 0x141cbb9b0
 namespace ns_BSWindModifier_SaveBinary {
@@ -370,7 +366,6 @@ bool Update(BSWindModifier* modifier, float time, ParticleData* data)
 }   // namespace ns_BSWindModifier_Update
 
 // @f4 0x141cbbc30
-namespace ns_CreateNS_BSWindModifier_Create {
 void BSWindModifier_CreateObject();
 
 void CreateNS_BSWindModifier_Create(void)
@@ -378,10 +373,8 @@ void CreateNS_BSWindModifier_Create(void)
     BSWindModifier_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSWindModifier_Create
 
 // @f4 0x141cbbc40
-namespace ns_BSWindModifier_dtor {
 void NiPSysModifier_dtor();
 
 void BSWindModifier_dtor(void)
@@ -389,10 +382,8 @@ void BSWindModifier_dtor(void)
     NiPSysModifier_dtor();
     return;
 }
-}   // namespace ns_BSWindModifier_dtor
 
 // @f4 0x141cbbc50
-namespace ns_BSWindModifier_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -412,7 +403,6 @@ void* BSWindModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSWindModifier_scalar_deleting_dtor
 
 // @f4 0x141cbbcb0
 namespace ns_BSWindModifier_GetRTTI {
@@ -460,7 +450,6 @@ void BSWindModifier_SetStrength(Self* self, float value)
 }   // namespace ns_BSWindModifier_SetStrength
 
 // @f4 0x142af4770
-namespace ns_init_BSWindModifier_WindDir {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -474,10 +463,8 @@ void init_BSWindModifier_WindDir()
     BSWindModifier_WindDir_y = NiPoint3_ZERO_y;
     BSWindModifier_WindDir_z = NiPoint3_ZERO_z;
 }
-}   // namespace ns_init_BSWindModifier_WindDir
 
 // @f4 0x142af47b0
-namespace ns_init_BSWindModifier_ms_RTTI {
 extern uint8_t BSWindModifier_ms_RTTI;
 extern uint8_t NiPSysModifier_ms_RTTI;
 
@@ -487,4 +474,3 @@ void NiRTTI_ctor(void* owner, const char* name, void* info);
 void init_BSWindModifier_ms_RTTI() {
     return NiRTTI_ctor(&BSWindModifier_ms_RTTI, "BSWindModifier", &NiPSysModifier_ms_RTTI);
 }
-}   // namespace ns_init_BSWindModifier_ms_RTTI

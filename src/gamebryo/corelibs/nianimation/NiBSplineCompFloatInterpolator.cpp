@@ -74,7 +74,6 @@ void Record::NiBSplineCompFloatInterpolator_LoadBinary(File* file)
 }   // namespace ns_NiBSplineCompFloatInterpolator_LoadBinary
 
 // @f4 0x141c37250
-namespace ns_NiBSplineCompFloatInterpolator_LinkObject {
 void NiBSplineFloatInterpolator_LinkObject();
 
 void NiBSplineCompFloatInterpolator_LinkObject(void)
@@ -82,10 +81,8 @@ void NiBSplineCompFloatInterpolator_LinkObject(void)
     NiBSplineFloatInterpolator_LinkObject();
     return;
 }
-}   // namespace ns_NiBSplineCompFloatInterpolator_LinkObject
 
 // @f4 0x141c37260
-namespace ns_NiBSplineCompFloatInterpolator_RegisterStreamables {
 unsigned char NiBSplineFloatInterpolator_RegisterStreamables();
 
 bool NiBSplineCompFloatInterpolator_RegisterStreamables()
@@ -93,7 +90,6 @@ bool NiBSplineCompFloatInterpolator_RegisterStreamables()
     unsigned char result = NiBSplineFloatInterpolator_RegisterStreamables();
     return result != 0;
 }
-}   // namespace ns_NiBSplineCompFloatInterpolator_RegisterStreamables
 
 // @f4 0x141c37280
 namespace ns_NiBSplineCompFloatInterpolator_SaveBinary {
@@ -175,17 +171,14 @@ Object* NiBSplineCompFloatInterpolator_ctor_float(Object* apThis)
 }   // namespace ns_NiBSplineCompFloatInterpolator_ctor_float
 
 // @f4 0x141c375a0
-namespace ns_NiBSplineCompFloatInterpolator_UsesCompressedControlPoints {
 class NiBSplineCompFloatInterpolator;
 
 bool NiBSplineCompFloatInterpolator_UsesCompressedControlPoints(const NiBSplineCompFloatInterpolator*)
 {
     return true;
 }
-}   // namespace ns_NiBSplineCompFloatInterpolator_UsesCompressedControlPoints
 
 // @f4 0x141c375b0
-namespace ns_CreateNS_NiBSplineCompFloatInterpolator_Create {
 void NiBSplineCompFloatInterpolator_CreateObject();
 
 void CreateNS_NiBSplineCompFloatInterpolator_Create(void)
@@ -193,10 +186,8 @@ void CreateNS_NiBSplineCompFloatInterpolator_Create(void)
     NiBSplineCompFloatInterpolator_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiBSplineCompFloatInterpolator_Create
 
 // @f4 0x141c375c0
-namespace ns_NiBSplineCompFloatInterpolator_dtor {
 void NiBSplineInterpolator_dtor();
 
 void NiBSplineCompFloatInterpolator_dtor(void)
@@ -204,10 +195,8 @@ void NiBSplineCompFloatInterpolator_dtor(void)
     NiBSplineInterpolator_dtor();
     return;
 }
-}   // namespace ns_NiBSplineCompFloatInterpolator_dtor
 
 // @f4 0x141c375d0
-namespace ns_NiBSplineFloatInterpolator_dtor {
 void NiBSplineInterpolator_dtor();
 
 void NiBSplineFloatInterpolator_dtor(void)
@@ -215,10 +204,8 @@ void NiBSplineFloatInterpolator_dtor(void)
     NiBSplineInterpolator_dtor();
     return;
 }
-}   // namespace ns_NiBSplineFloatInterpolator_dtor
 
 // @f4 0x141c375e0
-namespace ns_NiBSplineCompFloatInterpolator_scalar_deleting_dtor {
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -246,7 +233,6 @@ Object* NiBSplineCompFloatInterpolator_scalar_deleting_dtor(Object* object, uint
         MemoryManager_Deallocate(GetMemoryManager(), object, false);
     return object;
 }
-}   // namespace ns_NiBSplineCompFloatInterpolator_scalar_deleting_dtor
 
 // @f4 0x141c37640
 namespace ns_NiBSplineCompFloatInterpolator_GetRTTI {
@@ -266,7 +252,6 @@ const NiRTTI* NiBSplineCompFloatInterpolator::GetRTTI() const
 }   // namespace ns_NiBSplineCompFloatInterpolator_GetRTTI
 
 // @f4 0x141c37650
-namespace ns_NiBSplineCompFloatInterpolator_Update_NiColorA {
 void NiInterpolator_Update_NiColorA();
 
 void NiBSplineCompFloatInterpolator_Update_NiColorA(void)
@@ -274,7 +259,6 @@ void NiBSplineCompFloatInterpolator_Update_NiColorA(void)
     NiInterpolator_Update_NiColorA();
     return;
 }
-}   // namespace ns_NiBSplineCompFloatInterpolator_Update_NiColorA
 
 // @f4 0x141c37660
 namespace ns_NiBSplineCompFloatInterpolator_Update_NiPoint3 {
@@ -305,7 +289,6 @@ bool NiBSplineCompFloatInterpolator::Update(float fTime, NiObjectNET* pkInterpTa
 }   // namespace ns_NiBSplineCompFloatInterpolator_Update_NiPoint3
 
 // @f4 0x141c37670
-namespace ns_NiBSplineCompFloatInterpolator_Update_NiQuatTransform {
 void NiInterpolator_Update_NiQuatTransform();
 
 void NiBSplineCompFloatInterpolator_Update_NiQuatTransform(void)
@@ -313,10 +296,8 @@ void NiBSplineCompFloatInterpolator_Update_NiQuatTransform(void)
     NiInterpolator_Update_NiQuatTransform();
     return;
 }
-}   // namespace ns_NiBSplineCompFloatInterpolator_Update_NiQuatTransform
 
 // @f4 0x141c37680
-namespace ns_NiBSplineCompFloatInterpolator_Update_NiQuaternion {
 void NiInterpolator_Update_NiQuaternion();
 
 void NiBSplineCompFloatInterpolator_Update_NiQuaternion(void)
@@ -324,10 +305,8 @@ void NiBSplineCompFloatInterpolator_Update_NiQuaternion(void)
     NiInterpolator_Update_NiQuaternion();
     return;
 }
-}   // namespace ns_NiBSplineCompFloatInterpolator_Update_NiQuaternion
 
 // @f4 0x141c37690
-namespace ns_NiBSplineCompFloatInterpolator_Update_bool {
 void NiInterpolator_Update_bool();
 
 void NiBSplineCompFloatInterpolator_Update_bool(void)
@@ -335,10 +314,8 @@ void NiBSplineCompFloatInterpolator_Update_bool(void)
     NiInterpolator_Update_bool();
     return;
 }
-}   // namespace ns_NiBSplineCompFloatInterpolator_Update_bool
 
 // @f4 0x142af1650
-namespace ns_init_NiBSplineCompFloatInterpolator_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBSplineCompFloatInterpolator_ms_RTTI;
@@ -350,4 +327,3 @@ void init_NiBSplineCompFloatInterpolator_ms_RTTI()
 {
     NiRTTI_ctor(&NiBSplineCompFloatInterpolator_ms_RTTI, "NiBSplineCompFloatInterpolator", &NiBSplineFloatInterpolator_ms_RTTI);
 }
-}   // namespace ns_init_NiBSplineCompFloatInterpolator_ms_RTTI

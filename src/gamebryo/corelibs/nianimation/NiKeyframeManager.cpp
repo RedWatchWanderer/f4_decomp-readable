@@ -538,7 +538,6 @@ RefCell42a* NiPointer_NiSequence_operator_assign_NiKeyframeManager_2(RefCell42a*
 }   // namespace ns_NiPointer_NiSequence_operator_assign_NiKeyframeManager_2
 
 // @f4 0x141c3ba50
-namespace ns_NiTMapBase_scalar_deleting_dtor_NiPointer {
 void NiTMapBase_RemoveAll_NiPointer(void* map);
 void NiFree_NiMemoryDefines(void* storage);
 extern const void* const NiTMapBase_vftable_NiPointer[];
@@ -560,7 +559,6 @@ void* DeleteNiTMapBaseNiTPointerAllocatorUnsignedInt64CharConstNiPointerNiSequen
     }
     return object;
 }
-}   // namespace ns_NiTMapBase_scalar_deleting_dtor_NiPointer
 
 // @f4 0x141c3bac0
 namespace ns_NiTPointerMap_char_NiPointer_NiSequence_scalar_deleting_dtor {
@@ -794,12 +792,10 @@ bool NiTMapBase_IsKeysEqual_NiPointer(void *, const void *left, const void *righ
 }   // namespace ns_NiTMapBase_IsKeysEqual_NiPointer
 
 // @f4 0x141c3bd30
-namespace ns_NiTStringTemplateMap_IsKeysEqual_NiPointer {
 bool NiTStringTemplateMap_IsKeysEqual_NiPointer(void*, const char* object, const char* object2)
 {
     return _stricmp(object, object2) == 0;
 }
-}   // namespace ns_NiTStringTemplateMap_IsKeysEqual_NiPointer
 
 // @f4 0x141c3bd50
 namespace ns_NiTMapBase_KeyToHashIndex_NiPointer {

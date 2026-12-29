@@ -169,7 +169,6 @@ void NiBlendAccumTransformInterpolator_SetAccumulatedTransform(DestValues* self,
 }   // namespace ns_NiBlendAccumTransformInterpolator_SetAccumulatedTransform
 
 // @f4 0x142af0790
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiControllerManager {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiControllerManager;
@@ -184,10 +183,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiControllerManager()
 
     ISQRT_ADDITIVE_CONSTANT_NiControllerManager = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiControllerManager
 
 // @f4 0x142af07b0
-namespace ns_init_ISQRT_FACTOR_NiControllerManager {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -205,4 +202,3 @@ void init_ISQRT_FACTOR_NiControllerManager()
 
     ISQRT_FACTOR_NiControllerManager = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiControllerManager

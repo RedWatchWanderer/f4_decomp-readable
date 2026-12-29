@@ -397,7 +397,6 @@ void init_BSScript_Constants_sSelfVarNameC_BSScriptInternalIFuncCallQuery()
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptInternalIFuncCallQuery
 
 // @f4 0x142b49460
-namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptInternalIFuncCallQuery {
 class BSFixedString;
 
 extern BSFixedString sStateVarNameC_BSScriptInternalIFuncCallQuery;
@@ -410,7 +409,6 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptInternalIFuncCallQuery()
     BSFixedString_ctor_char(&sStateVarNameC_BSScriptInternalIFuncCallQuery, "::State");
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BSScriptInternalIFuncCallQuery);
 }
-}   // namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptInternalIFuncCallQuery
 
 // @f4 0x142b49490
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalIFuncCallQuery {
@@ -448,14 +446,12 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalIFuncCallQuery()
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalIFuncCallQuery
 
 // @f4 0x142c07ca0
-namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptInternalIFuncCallQuery {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sSelfVarNameC_BSScriptInternalIFuncCallQuery;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sSelfVarNameC_BSScriptInternalIFuncCallQuery() { BSFixedString_dtor(&sSelfVarNameC_BSScriptInternalIFuncCallQuery); }
-}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptInternalIFuncCallQuery
 
 // @f4 0x142c07cb0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptInternalIFuncCallQuery {

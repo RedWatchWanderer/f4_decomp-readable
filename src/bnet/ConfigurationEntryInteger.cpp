@@ -61,7 +61,6 @@ bnet::ConfigurationEntryInteger* bnet::ConfigurationEntryInteger::bnet_Configura
 }   // namespace ns_bnet_ConfigurationEntryInteger_ctor
 
 // @f4 0x1425e9690
-namespace ns_bnet_ConfigurationEntryInteger_dtor {
 extern const char bnet_ConfigurationEntry_vftable[];
 void bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_dtor(DispatchObject* self);
 
@@ -70,7 +69,6 @@ void bnet_ConfigurationEntryInteger_dtor(DispatchObject* self)
     self->dispatch = bnet_ConfigurationEntry_vftable;
     bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_dtor(self);
 }
-}   // namespace ns_bnet_ConfigurationEntryInteger_dtor
 
 // @f4 0x1425ea470
 namespace ns_bnet_ConfigurationEntryInteger_GetFloatValue {
@@ -156,7 +154,6 @@ unsigned __int64 bnet_ConfigurationEntryInteger_GetLongValue(Object* apThis, Arg
 }   // namespace ns_bnet_ConfigurationEntryInteger_GetLongValue
 
 // @f4 0x1425eab90
-namespace ns_bnet_ConfigurationEntryInteger_SetValue_int {
 extern "C" void bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_NotifyObservers(void* self);
 
 extern "C" bool bnet_ConfigurationEntryInteger_SetValue_int(void* self, uint32_t value)
@@ -165,7 +162,6 @@ extern "C" bool bnet_ConfigurationEntryInteger_SetValue_int(void* self, uint32_t
     bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_NotifyObservers(self);
     return true;
 }
-}   // namespace ns_bnet_ConfigurationEntryInteger_SetValue_int
 
 // @f4 0x1425eabb0
 namespace ns_bnet_ConfigurationEntryInteger_SetValue_float {
@@ -191,7 +187,6 @@ uint8_t bnet_ConfigurationEntryInteger_SetValue_float(bnet_ConfigurationEntryInt
 }   // namespace ns_bnet_ConfigurationEntryInteger_SetValue_float
 
 // @f4 0x1425eabd0
-namespace ns_bnet_ConfigurationEntryInteger_SetValue_int64 {
 extern "C" void bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_NotifyObservers(void* self);
 
 extern "C" bool bnet_ConfigurationEntryInteger_SetValue_int64(void* self, uint32_t value)
@@ -200,4 +195,3 @@ extern "C" bool bnet_ConfigurationEntryInteger_SetValue_int64(void* self, uint32
     bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_NotifyObservers(self);
     return true;
 }
-}   // namespace ns_bnet_ConfigurationEntryInteger_SetValue_int64

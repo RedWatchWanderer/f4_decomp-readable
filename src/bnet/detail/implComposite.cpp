@@ -12,7 +12,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x1425af980
-namespace ns_bnet_detail_implComposite_bnet_ta_ThreadSafe_dtor {
 void bnet_detail_Composite_dtor();
 
 void bnet_detail_implComposite_bnet_ta_ThreadSafe_dtor(void)
@@ -20,7 +19,6 @@ void bnet_detail_implComposite_bnet_ta_ThreadSafe_dtor(void)
     bnet_detail_Composite_dtor();
     return;
 }
-}   // namespace ns_bnet_detail_implComposite_bnet_ta_ThreadSafe_dtor
 
 // @f4 0x1425f96e0
 namespace ns_bnet_detail_implComposite_bnet_ta_ThreadSafe_ctor {
@@ -243,7 +241,6 @@ Result* bnet_detail_implComposite_bnet_ta_ThreadSafe_JobSharedLock(Holder* self,
 }   // namespace ns_bnet_detail_implComposite_bnet_ta_ThreadSafe_JobSharedLock
 
 // @f4 0x1425fbdb0
-namespace ns_bnet_detail_implComposite_bnet_ta_NonThreadSafe_ctor {
 extern void* bnet_detail_implComposite_bnet_ta_NonThreadSafe_vftable_Job[];
 extern void* bnet_detail_implComposite_bnet_ta_NonThreadSafe_vftable_IJobCollection[];
 void bnet_detail_Composite_ctor(void* apThis);
@@ -255,7 +252,6 @@ void** bnet_detail_implComposite_bnet_ta_NonThreadSafe_ctor(void** apThis)
 	apThis[3] = bnet_detail_implComposite_bnet_ta_NonThreadSafe_vftable_IJobCollection;
 	return apThis;
 }
-}   // namespace ns_bnet_detail_implComposite_bnet_ta_NonThreadSafe_ctor
 
 // @f4 0x1425fc020
 namespace ns_bnet_detail_implComposite_bnet_ta_NonThreadSafe_dtor {

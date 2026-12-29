@@ -6305,7 +6305,6 @@ BSTArray40* BSTArray40_ConstructWithCapacity(BSTArray40* array, uint32_t capacit
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_ctor_uint
 
 // @f4 0x1411ea640
-namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_ctor_CombatPathBuilder {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -6318,7 +6317,6 @@ void* BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_ctor_CombatPathBuilder
 
 // @f4 0x1411ea690
 namespace ns_BSTBTree_ctor_CombatNavmeshSearchNode {
@@ -7486,7 +7484,6 @@ void BSTArray_Clear_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_B
 }   // namespace ns_BSTArray_Clear_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator
 
 // @f4 0x1411eb580
-namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_Clear_CombatPathBuilder {
 void BSPathingNode_dtor(uint64_t);
 void BSScrapArrayAllocator_Deallocate(uint64_t);
 
@@ -7531,7 +7528,6 @@ void BSTArray_BSPathingNode_BSScrapArrayAllocator_Clear_CombatPathBuilder(int64_
   return;
 
 }
-}   // namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_Clear_CombatPathBuilder
 
 // @f4 0x1411eb5f0
 namespace ns_BSTHashMapBase_Clear_BSNavmeshInfo {
@@ -8897,7 +8893,6 @@ bool DynArray::SetSize(uint32_t newSize) {
 }   // namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x142ac0360
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathBuilder {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathBuilder();
 int atexit_atonexit(void (*callback)());
@@ -8914,7 +8909,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathBuilder);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathBuilder
 
 // @f4 0x142ac0390
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatPathBuilder {
@@ -8997,7 +8991,6 @@ void init_DEG_1_CombatPathBuilder()
 }   // namespace ns_init_DEG_1_CombatPathBuilder
 
 // @f4 0x142ac0430
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatPathBuilder {
 extern unsigned char EmptyIdentifierSC_CombatPathBuilder[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -9005,7 +8998,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatPathBuilder()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatPathBuilder, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatPathBuilder
 
 // @f4 0x142ac04a0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatPathBuilder {
@@ -9101,13 +9093,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathBuilder
 
 // @f4 0x142bed8a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathBuilder {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathBuilder()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathBuilder
 
 // @f4 0x142bed8b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathBuilder {

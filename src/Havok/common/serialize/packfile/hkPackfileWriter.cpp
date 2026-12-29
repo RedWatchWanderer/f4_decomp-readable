@@ -251,7 +251,6 @@ void hkPackfileWriter_addExport(Object* apArg1, void* apArg2, void* apArg3)
 }   // namespace ns_hkPackfileWriter_addExport
 
 // @f4 0x1417c69f0
-namespace ns_hkPackfileWriter_addSection {
 void hkPackfileWriter_sectionTagToIndex();
 
 void hkPackfileWriter_addSection(void)
@@ -259,7 +258,6 @@ void hkPackfileWriter_addSection(void)
     hkPackfileWriter_sectionTagToIndex();
     return;
 }
-}   // namespace ns_hkPackfileWriter_addSection
 
 // @f4 0x1417c6a00
 namespace ns_hkPackfileWriter_setSectionForPointer {
@@ -327,14 +325,12 @@ void hkPackfileWriter_setSectionForClass(Object* apArg1, void* apArg2, void* apA
 }   // namespace ns_hkPackfileWriter_setSectionForClass
 
 // @f4 0x1417c6aa0
-namespace ns_hkPackfileWriter_getCurrentVersion {
 void hkString_snprintf(void*, void*, const char*, const char*);
 
 void hkPackfileWriter_getCurrentVersion(void* apArg1, void* apArg2)
 {
     hkString_snprintf(apArg1, apArg2, "%s", "hk_2014.1.0-r1");
 }
-}   // namespace ns_hkPackfileWriter_getCurrentVersion
 
 // @f4 0x1417c6ac0
 namespace ns_hkPackfileWriter_findSectionFor {
@@ -1045,7 +1041,6 @@ void hkArray_dtor_hkSerializeMultiMap_hkPointerMap(PointerArray* array)
 }   // namespace ns_hkArray_dtor_hkPackfileWriter
 
 // @f4 0x1417c7b90
-namespace ns_hkPointerMap_void_int_hkContainerHeapAllocator_dtor_hkPackfileWriter {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -1055,10 +1050,8 @@ void hkPointerMap_void_int_hkContainerHeapAllocator_dtor_hkPackfileWriter(void* 
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_void_int_hkContainerHeapAllocator_dtor_hkPackfileWriter
 
 // @f4 0x1417c7bc0
-namespace ns_hkPointerMap_void_unsigned_int_hkContainerHeapAllocator_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -1068,10 +1061,8 @@ void hkPointerMap_void_unsigned_int_hkContainerHeapAllocator_dtor(void* apArg1)
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_void_unsigned_int_hkContainerHeapAllocator_dtor
 
 // @f4 0x1417c7bf0
-namespace ns_hkPointerMap_void_char_hkContainerHeapAllocator_dtor_hkPackfileWriter {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -1081,10 +1072,8 @@ void hkPointerMap_void_char_hkContainerHeapAllocator_dtor_hkPackfileWriter(void*
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_void_char_hkContainerHeapAllocator_dtor_hkPackfileWriter
 
 // @f4 0x1417c7c20
-namespace ns_hkPointerMap_void_void_hkContainerHeapAllocator_dtor_hkPackfileWriter {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -1094,7 +1083,6 @@ void hkPointerMap_void_void_hkContainerHeapAllocator_dtor_hkPackfileWriter(void*
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_void_void_hkContainerHeapAllocator_dtor_hkPackfileWriter
 
 // @f4 0x1417c7c50
 namespace ns_hkSerializeMultiMap_dtor_hkPackfileWriter {
@@ -1139,7 +1127,6 @@ void hkSerializeMultiMap_dtor_hkPackfileWriter(BufferOwner* buffer)
 }   // namespace ns_hkSerializeMultiMap_dtor_hkPackfileWriter
 
 // @f4 0x1417c7ce0
-namespace ns_hkPackfileWriter_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1153,7 +1140,6 @@ void hkPackfileWriter_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkPackfileWriter_operator_delete
 
 // @f4 0x1417c7d70
 namespace ns_hkPackfileWriter_scalar_deleting_dtor {

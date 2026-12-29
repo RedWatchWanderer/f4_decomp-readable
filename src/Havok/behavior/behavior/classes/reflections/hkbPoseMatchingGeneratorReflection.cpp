@@ -9,17 +9,14 @@
 #include "shared/hkObj.h"
 
 // @f4 0x1418d14a0
-namespace ns_hkbPoseMatchingGenerator_staticClass {
 extern unsigned char hkbPoseMatchingGeneratorClass[];
 
 void* hkbPoseMatchingGenerator_staticClass()
 {
     return hkbPoseMatchingGeneratorClass;
 }
-}   // namespace ns_hkbPoseMatchingGenerator_staticClass
 
 // @f4 0x1418d14b0
-namespace ns_finishLoadedObjecthkbPoseMatchingGenerator {
 extern uint8_t hkbPoseMatchingGenerator_vftable[];
 extern void hkbBlenderGenerator_ctor_hkFinishLoadedObjectFlag(void);
 
@@ -31,7 +28,6 @@ void finishLoadedObjecthkbPoseMatchingGenerator(uint64_t *p)
   }
   return;
 }
-}   // namespace ns_finishLoadedObjecthkbPoseMatchingGenerator
 
 // @f4 0x1418d14e0
 namespace ns_cleanupLoadedObjecthkbPoseMatchingGenerator {
@@ -103,7 +99,6 @@ void* hkbPoseMatchingGenerator_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 }   // namespace ns_hkbPoseMatchingGenerator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x1418d15c0
-namespace ns_hkbPoseMatchingGenerator_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -117,7 +112,6 @@ void hkbPoseMatchingGenerator_operator_delete(GameObject* object, uint64_t index
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbPoseMatchingGenerator_operator_delete
 
 // @f4 0x1418d1610
 namespace ns_hkbPoseMatchingGenerator_scalar_deleting_dtor {
@@ -149,7 +143,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbPoseMatchingGenerator_scalar_deleting_dtor
 
 // @f4 0x142ae2910
-namespace ns_init_hkbPoseMatchingGenerator_Members {
 extern uint64_t hkbPoseMatchingGeneratorModeEnum;
 extern uint64_t hkbPoseMatchingGenerator_Members_11_m_enum;
 
@@ -157,10 +150,8 @@ void init_hkbPoseMatchingGenerator_Members()
 {
     hkbPoseMatchingGenerator_Members_11_m_enum = hkbPoseMatchingGeneratorModeEnum;
 }
-}   // namespace ns_init_hkbPoseMatchingGenerator_Members
 
 // @f4 0x142ae2920
-namespace ns_init_hkbPoseMatchingGeneratorClass {
 extern unsigned char hkbPoseMatchingGeneratorEnums[];
 extern const char hkbPoseMatchingGenerator_Default[];
 extern unsigned char hkbPoseMatchingGenerator_Members[];
@@ -173,10 +164,8 @@ void init_hkbPoseMatchingGeneratorClass()
 {
     hkClass_ctor(hkbPoseMatchingGeneratorClass, "hkbPoseMatchingGenerator", hkbBlenderGeneratorClass, 304, 0, 0, hkbPoseMatchingGeneratorEnums, 1, hkbPoseMatchingGenerator_Members, 18, hkbPoseMatchingGenerator_Default, 0, 0, 2);
 }
-}   // namespace ns_init_hkbPoseMatchingGeneratorClass
 
 // @f4 0x142ae29a0
-namespace ns_init_hkbPoseMatchingGeneratorTypeInfo {
 void* getVtablehkbPoseMatchingGenerator();
 void finishLoadedObjecthkbPoseMatchingGenerator();
 void cleanupLoadedObjecthkbPoseMatchingGenerator();
@@ -199,4 +188,3 @@ void init_hkbPoseMatchingGeneratorTypeInfo()
     hkbPoseMatchingGeneratorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbPoseMatchingGenerator;
     hkbPoseMatchingGeneratorTypeInfo_m_vtable = parent;
 }
-}   // namespace ns_init_hkbPoseMatchingGeneratorTypeInfo

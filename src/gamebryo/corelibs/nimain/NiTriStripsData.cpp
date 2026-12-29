@@ -92,7 +92,6 @@ void NiTriStripsData_LinkObject(void)
 }   // namespace ns_NiTriStripsData_LinkObject
 
 // @f4 0x141bd6730
-namespace ns_NiTriStripsData_RegisterStreamables {
 void NiTriBasedGeomData_RegisterStreamables();
 
 void NiTriStripsData_RegisterStreamables(void)
@@ -100,7 +99,6 @@ void NiTriStripsData_RegisterStreamables(void)
     NiTriBasedGeomData_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiTriStripsData_RegisterStreamables
 
 // @f4 0x141bd6740
 namespace ns_NiTriStripsData_SaveBinary {
@@ -1000,7 +998,6 @@ int NiTriStripsData_GetBlockAllocationSize(NiTriStripsData* self)
 }   // namespace ns_NiTriStripsData_GetBlockAllocationSize
 
 // @f4 0x141bd72b0
-namespace ns_NiObjectGroup_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1020,7 +1017,6 @@ void* NiObjectGroup_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiObjectGroup_scalar_deleting_dtor
 
 // @f4 0x141bd7310
 namespace ns_NiTriStripsData_scalar_deleting_dtor {
@@ -1108,14 +1104,12 @@ int NiTriStripsData_GetStripLengthSum(const Object* object)
 }   // namespace ns_NiTriStripsData_GetStripLengthSum
 
 // @f4 0x141bd7410
-namespace ns_NiTriStripsData_IsTriStripsData {
 class NiTriStripsData;
 
 NiTriStripsData* NiTriStripsData_IsTriStripsData(NiTriStripsData* self)
 {
     return self;
 }
-}   // namespace ns_NiTriStripsData_IsTriStripsData
 
 // @f4 0x142af0190
 namespace ns_init_NiTriStripsData_ms_RTTI {

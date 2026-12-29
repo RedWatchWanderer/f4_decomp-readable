@@ -365,7 +365,6 @@ void* hkIstream_operator_shr_char(Object* apArg1, void* apArg2)
 }   // namespace ns_hkIstream_operator_shr_char
 
 // @f4 0x1417c98a0
-namespace ns_hkIstream_operator_shr_short {
 extern uint64_t readInteger64_hkIStream(uint64_t, uint64_t);
 
 int64_t hkIstream_operator_shr_short(int64_t argument1,short *argument2)
@@ -380,10 +379,8 @@ int64_t hkIstream_operator_shr_short(int64_t argument1,short *argument2)
   *argument2 = value1;
   return argument1;
 }
-}   // namespace ns_hkIstream_operator_shr_short
 
 // @f4 0x1417c98e0
-namespace ns_hkIstream_operator_shr_ushort {
 extern uint64_t readInteger64_hkIStream(uint64_t, uint64_t);
 
 int64_t hkIstream_operator_shr_ushort(int64_t argument1,short *argument2)
@@ -398,7 +395,6 @@ int64_t hkIstream_operator_shr_ushort(int64_t argument1,short *argument2)
   *argument2 = value1;
   return argument1;
 }
-}   // namespace ns_hkIstream_operator_shr_ushort
 
 // @f4 0x1417c9920
 namespace ns_hkIstream_operator_shr_int {
@@ -514,7 +510,6 @@ SourceObject* hkIstream_operator_shr_int64(SourceObject* source, int64_t* output
 }   // namespace ns_hkIstream_operator_shr_int64
 
 // @f4 0x1417c9a60
-namespace ns_hkIstream_operator_shr_uint64 {
 extern uint64_t readInteger64_hkIStream(uint64_t, uint64_t);
 
 int64_t hkIstream_operator_shr_uint64(int64_t argument1,int64_t *argument2)
@@ -529,7 +524,6 @@ int64_t hkIstream_operator_shr_uint64(int64_t argument1,int64_t *argument2)
   *argument2 = value1;
   return argument1;
 }
-}   // namespace ns_hkIstream_operator_shr_uint64
 
 // @f4 0x1417c9ca0
 namespace ns_hkIstream_getline {
@@ -821,7 +815,6 @@ float readFloat(hkStreamReader& reader)
 }   // namespace ns_readFloat
 
 // @f4 0x1417ca160
-namespace ns_readInteger_short {
 uint16_t readInteger64_hkIStream(uint64_t address, bool* negative);
 
 void readInteger_short(uint64_t address, uint16_t* out)
@@ -832,10 +825,8 @@ void readInteger_short(uint64_t address, uint16_t* out)
         value = -value;
     *out = value;
 }
-}   // namespace ns_readInteger_short
 
 // @f4 0x1417ca190
-namespace ns_readInteger_unsigned_short {
 uint16_t readInteger64_hkIStream(uint64_t address, bool* negative);
 
 void readInteger_unsigned_short(uint64_t address, uint16_t* out)
@@ -846,10 +837,8 @@ void readInteger_unsigned_short(uint64_t address, uint16_t* out)
         value = -value;
     *out = value;
 }
-}   // namespace ns_readInteger_unsigned_short
 
 // @f4 0x1417ca1c0
-namespace ns_readInteger_int {
 struct ResultSlot;
 int readInteger64_hkIStream(void*,ResultSlot*);
 
@@ -861,10 +850,8 @@ void readInteger_int(void* self, int* result)
         value = -value;
     *result = value;
 }
-}   // namespace ns_readInteger_int
 
 // @f4 0x1417ca1f0
-namespace ns_readInteger_unsigned_int {
 struct ResultSlot;
 int readInteger64_hkIStream(void*,ResultSlot*);
 
@@ -876,10 +863,8 @@ void readInteger_unsigned_int(void* self, int* result)
         value = -value;
     *result = value;
 }
-}   // namespace ns_readInteger_unsigned_int
 
 // @f4 0x1417ca220
-namespace ns_readInteger_int64 {
 struct Object;
 
 int64_t readInteger64_hkIStream(Object* object, bool* flag);
@@ -892,10 +877,8 @@ void readInteger_int64(Object* object, int64_t* result)
         value = -value;
     *result = value;
 }
-}   // namespace ns_readInteger_int64
 
 // @f4 0x1417ca250
-namespace ns_readInteger_unsigned_int64 {
 struct Object;
 
 int64_t readInteger64_hkIStream(Object* object, bool* flag);
@@ -908,7 +891,6 @@ void readInteger_unsigned_int64(Object* object, int64_t* result)
         value = -value;
     *result = value;
 }
-}   // namespace ns_readInteger_unsigned_int64
 
 // @f4 0x1417ca2e0
 namespace ns_hkRefPtr_hkStreamReader_dtor {
@@ -999,7 +981,6 @@ void hkMemoryTrackStreamReader_operator_new(unsigned long long value)
 }   // namespace ns_hkMemoryTrackStreamReader_operator_new
 
 // @f4 0x1417ca3a0
-namespace ns_hkIstream_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1013,7 +994,6 @@ void hkIstream_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkIstream_operator_delete
 
 // @f4 0x1417ca3f0
 namespace ns_hkRefPtr_hkStreamReader_operator_assign_hkIStream {

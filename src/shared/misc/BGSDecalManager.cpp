@@ -3890,7 +3890,6 @@ DECAL_CREATION_DATA::DECAL_CREATION_DATA()
 }   // namespace ns_DECAL_CREATION_DATA_ctor
 
 // @f4 0x140185c10
-namespace ns_DoAddDecal_ctor {
 extern uint8_t BGSDecalManager_bForceAllDecals_uValue_str;
 
 uint64_t DoAddDecal_ctor(uint64_t self, uint64_t arDecalData, uint64_t abForceAdd, uint64_t auiSkinnedDecalsThisFrame)
@@ -3904,7 +3903,6 @@ uint64_t DoAddDecal_ctor(uint64_t self, uint64_t arDecalData, uint64_t abForceAd
     *reinterpret_cast<uint8_t*>(self + 0x11) = static_cast<uint8_t>(value6 > 0);
     return self;
 }
-}   // namespace ns_DoAddDecal_ctor
 
 // @f4 0x140185c40
 namespace ns_ITempEffectFactory_ctor {
@@ -5694,14 +5692,12 @@ void BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_DestructItems(RefCoun
 }   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140187430
-namespace ns_BSTempEffect_Detach {
 class BSTempEffect;
 
 // src: RTTI and CommonLibF4 declaration order, BSTempEffect::Detach, slot 0x2A.
 extern "C" void BSTempEffect_Detach(BSTempEffect*)
 {
 }
-}   // namespace ns_BSTempEffect_Detach
 
 // @f4 0x140187440
 namespace ns_BSTLocklessQueue_ObjQueueBase_FreeObject_BGSDecalManager {
@@ -6503,12 +6499,10 @@ void BSTempEffect_Initialize(UnkObject* self) {
 }   // namespace ns_BSTempEffect_Initialize
 
 // @f4 0x140187820
-namespace ns_BSTempEffect_IsBhkBlendCollisionObject {
 int BSTempEffect_IsBhkBlendCollisionObject()
 {
     return 0;
 }
-}   // namespace ns_BSTempEffect_IsBhkBlendCollisionObject
 
 // @f4 0x140187830
 namespace ns_BSTempEffect_IsBhkLimitedHingeConstraint {
@@ -6702,14 +6696,12 @@ int BSTempEffect_IsSegmentedTriShape(const BSTempEffect*)
 }   // namespace ns_BSTempEffect_IsSegmentedTriShape
 
 // @f4 0x140187990
-namespace ns_BGSDecalNode_IsSkinnedDecalNode {
 // movzx eax, byte ptr [rcx + 0x170]. // src: reasoned name
 
 unsigned char BGSDecalNode_IsSkinnedDecalNode(void* self, void* a2)
 {
     return *(unsigned char *)&((fields::BGSDecalNode *)self)->bSkinnedNode;
 }
-}   // namespace ns_BGSDecalNode_IsSkinnedDecalNode
 
 // @f4 0x1401879a0
 namespace ns_BSTempEffect_IsSubIndexTriShape {
@@ -8298,12 +8290,10 @@ void BSTempEffect_SetInterfaceEffect()
 }   // namespace ns_BSTempEffect_SetInterfaceEffect
 
 // @f4 0x140189250
-namespace ns_BSLightingShaderProperty_SetStencilRef {
 void BSLightingShaderProperty_SetStencilRef(void* self, uint16_t value)
 {
     *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(self) + 0xe2) = value;
 }
-}   // namespace ns_BSLightingShaderProperty_SetStencilRef
 
 // @f4 0x140189260
 namespace ns_BSTempEffectScreenSpaceDecal_SetStencilRef {
@@ -9110,7 +9100,6 @@ extern "C" uint64_t* BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_end_B
 }   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_end_BGSDecalManager
 
 // @f4 0x14018a560
-namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_end_BGSDecalManager_2 {
 extern "C" uint64_t* BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_end_BGSDecalManager_2(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -9124,7 +9113,6 @@ extern "C" uint64_t* BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_end_B
 
     return dest;
 }
-}   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_end_BGSDecalManager_2
 
 // @f4 0x14018a590
 namespace ns_hknpRayCastQueryResult_getBodyId {
@@ -9508,7 +9496,6 @@ void InitINIPrefSetting_iMaxDecalsPerFrame_Display()
 }   // namespace ns_init_BGSDecalManager_iMaxDecalsPerFrame
 
 // @f4 0x1429adc40
-namespace ns_init_BGSDecalManager_iMaxSkinDecalPerActor {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -9529,7 +9516,6 @@ void InitINISetting_uMaxSkinDecalPerActor_Decals()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_BGSDecalManager_iMaxSkinDecalPerActor);
 }
-}   // namespace ns_init_BGSDecalManager_iMaxSkinDecalPerActor
 
 // @f4 0x1429adca0
 namespace ns_init_BGSDecalManager_iMaxSkinDecals {
@@ -9868,13 +9854,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDecalMana
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDecalManager
 
 // @f4 0x142b589d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDecalManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDecalManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDecalManager
 
 // @f4 0x142b589e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDecalManager {

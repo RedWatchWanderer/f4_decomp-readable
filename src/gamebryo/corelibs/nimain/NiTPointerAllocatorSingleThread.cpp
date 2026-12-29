@@ -365,7 +365,6 @@ void init_sBSPointerAllocatorSingleThreadInstance()
 }   // namespace ns_init_sBSPointerAllocatorSingleThreadInstance
 
 // @f4 0x142bfe120
-namespace ns_atexit_sBSPointerAllocatorSingleThreadInstance {
 extern "C" void* sBSPointerAllocatorSingleThreadInstance;
 extern "C" void* sBSPointerAllocatorSingleThreadInstance_pInitialChunkStart;
 extern "C" void BSSmallBlockAllocatorUtil_Pool_RemovePage(void* a, void* b);
@@ -386,4 +385,3 @@ extern "C" void atexit_sBSPointerAllocatorSingleThreadInstance()
     }
     BSSmallBlockAllocatorUtil_Pool_dtor(&sBSPointerAllocatorSingleThreadInstance);
 }
-}   // namespace ns_atexit_sBSPointerAllocatorSingleThreadInstance

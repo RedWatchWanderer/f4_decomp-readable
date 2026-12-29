@@ -226,12 +226,10 @@ Matrix4& Umbra_Matrix4x4_operator_mul_assign_Matrix4x3(Matrix4& matrix, const Af
 }   // namespace ns_Umbra_Matrix4x4_operator_mul_assign_Matrix4x3
 
 // @f4 0x1428f89a0
-namespace ns_Umbra_Matrix4x4_det3x3 {
 float Umbra_Matrix4x4_det3x3(float arg1, float arg2, float arg3, float arg4, float arg5, float arg6, float arg7, float arg8, float arg9)
 {
     return (((((arg5 * arg9) - (arg6 * arg8)) * arg1) - (((arg2 * arg9) - (arg3 * arg8)) * arg4)) + (((arg2 * arg6) - (arg3 * arg5)) * arg7));
 }
-}   // namespace ns_Umbra_Matrix4x4_det3x3
 
 // @f4 0x1428f8ae0
 namespace ns_Umbra_Matrix4x4_det {
@@ -342,7 +340,6 @@ Vector3 Matrix4x4::getScale() const
 }   // namespace ns_Umbra_Matrix4x4_getScale
 
 // @f4 0x1428f98f0
-namespace ns_Umbra_Matrix4x4_ident {
 // src: reasoned name (Umbra visibility library): sets a row-major 4x4 float matrix to identity.
 void UmbraMatrix4x4SetIdentity(float* m)
 {
@@ -351,7 +348,6 @@ void UmbraMatrix4x4SetIdentity(float* m)
     m[8] = 0.0f;  m[9] = 0.0f;  m[10] = 1.0f; m[11] = 0.0f;
     m[12] = 0.0f; m[13] = 0.0f; m[14] = 0.0f; m[15] = 1.0f;
 }
-}   // namespace ns_Umbra_Matrix4x4_ident
 
 // @f4 0x1428f9e20
 namespace ns_Umbra_Matrix4x4_invert {
@@ -571,7 +567,6 @@ Vector4 Matrix4x4::transform(const Vector4& arVector) const
 }   // namespace ns_Umbra_Matrix4x4_transform
 
 // @f4 0x1428fbb50
-namespace ns_Umbra_Matrix4x4_transpose {
 // src: reasoned name (Umbra visibility library): transposes a row-major 4x4 float matrix in place.
 void UmbraMatrix4x4Transpose(float (*rows)[4])
 {
@@ -583,4 +578,3 @@ void UmbraMatrix4x4Transpose(float (*rows)[4])
     t = rows[1][3]; rows[1][3] = rows[3][1]; rows[3][1] = t;
     t = rows[2][3]; rows[2][3] = rows[3][2]; rows[3][2] = t;
 }
-}   // namespace ns_Umbra_Matrix4x4_transpose

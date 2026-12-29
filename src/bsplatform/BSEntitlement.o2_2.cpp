@@ -388,14 +388,12 @@ void init_std_num_put_id_char_back_insert_iterator_basic_string_90()
 }   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_90
 
 // @f4 0x142b45000
-namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_90 {
 extern void* std_num_put_id_wchar_t;
 
 void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_90()
 {
     std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_90
 
 // @f4 0x142b45010
 namespace ns_init_std_Error_objects_int_Generic_object_88 {
@@ -765,7 +763,6 @@ int RegisterExitDestructor_std_Generic_error_category()
 }   // namespace ns_init_std_Error_objects_int_Generic_object_94
 
 // @f4 0x142b45200
-namespace ns_init_std_Error_objects_int_Iostream_object_94 {
 void atexit_std_Error_objects_int_Iostream_object_94();
 int atexit_atonexit(void (*fn)());
 
@@ -775,7 +772,6 @@ int RegisterExitDestructor_std_Iostream_error_category()
 {
     return atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_94);
 }
-}   // namespace ns_init_std_Error_objects_int_Iostream_object_94
 
 // @f4 0x142b45210
 namespace ns_init_std_Error_objects_int_System_object_98 {
@@ -1145,7 +1141,6 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_104
 
 // @f4 0x142b45400
-namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_103 {
 extern void* std_num_put_id_char;
 
 // Clears the global pointer.
@@ -1153,7 +1148,6 @@ void init_std_num_put_id_char_back_insert_iterator_basic_string_103()
 {
     std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_103
 
 // @f4 0x142b45410
 namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_103 {
@@ -1515,7 +1509,6 @@ void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_109()
 }   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_109
 
 // @f4 0x142b45600
-namespace ns_init_std_Error_objects_int_Generic_object_107 {
 void atexit_std_Error_objects_int_Generic_object_107();
 int atexit_atonexit(void (*fn)());
 
@@ -1525,7 +1518,6 @@ int RegisterExitDestructor_std_Generic_error_category()
 {
     return atexit_atonexit(atexit_std_Error_objects_int_Generic_object_107);
 }
-}   // namespace ns_init_std_Error_objects_int_Generic_object_107
 
 // @f4 0x142b45610
 namespace ns_init_std_Error_objects_int_Iostream_object_107 {
@@ -1895,7 +1887,6 @@ int RegisterExitDestructor_std_Iostream_error_category()
 }   // namespace ns_init_std_Error_objects_int_Iostream_object_113
 
 // @f4 0x142b45800
-namespace ns_init_std_Error_objects_int_System_object_117 {
 void atexit_std_Error_objects_int_System_object_118();
 int atexit_atonexit(void (*fn)());
 
@@ -1905,4 +1896,3 @@ int RegisterExitDestructor_std_System_error_category()
 {
     return atexit_atonexit(atexit_std_Error_objects_int_System_object_118);
 }
-}   // namespace ns_init_std_Error_objects_int_System_object_117

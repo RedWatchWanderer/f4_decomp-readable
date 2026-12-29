@@ -12,7 +12,6 @@
 #include "shared/SourceStruct.h"
 
 // @f4 0x1425c2600
-namespace ns_bnet_impl_detail_FixedString_capacity_32_1 {
 // src: REASONED returns the last byte index, or the observed default for an empty range.
 size_t LastByteIndexOr1F(const unsigned char* const* fields) {
     const size_t size = fields[2] - fields[0];
@@ -21,10 +20,8 @@ size_t LastByteIndexOr1F(const unsigned char* const* fields) {
     }
     return 0x1f;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_capacity_32_1
 
 // @f4 0x1425c2620
-namespace ns_bnet_impl_detail_FixedString_capacity_1024_1 {
 // src: REASONED returns the last byte index, or the observed default for an empty range.
 size_t LastByteIndexOr3FF(const unsigned char* const* fields) {
     const size_t size = fields[2] - fields[0];
@@ -33,10 +30,8 @@ size_t LastByteIndexOr3FF(const unsigned char* const* fields) {
     }
     return 0x3ff;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_capacity_1024_1
 
 // @f4 0x1425c2640
-namespace ns_bnet_impl_detail_FixedString_capacity_96_1 {
 // src: REASONED returns the last byte index, or the observed default for an empty range.
 size_t LastByteIndexOr5F(const unsigned char* const* fields) {
     const size_t size = fields[2] - fields[0];
@@ -45,7 +40,6 @@ size_t LastByteIndexOr5F(const unsigned char* const* fields) {
     }
     return 0x5f;
 }
-}   // namespace ns_bnet_impl_detail_FixedString_capacity_96_1
 
 // @f4 0x1425c2660
 namespace ns_bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_capacity {
@@ -103,16 +97,13 @@ Entry* EntryBuffer::bnet_impl_FixedVector_cbegin_LegalDocument()
 }   // namespace ns_bnet_impl_FixedVector_cbegin_LegalDocument
 
 // @f4 0x1425c26a0
-namespace ns_std_vector_cbegin {
 void* std_vector_cbegin(void* src, void* dst)
 {
     *(void**)dst = *(void**)src;
     return dst;
 }
-}   // namespace ns_std_vector_cbegin
 
 // @f4 0x1425c26b0
-namespace ns_bnet_impl_FixedVector_cend_LegalDocument {
 uint64_t bnet_impl_FixedVector_cend_LegalDocument(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
@@ -123,7 +114,6 @@ uint64_t bnet_impl_FixedVector_cend_LegalDocument(uint64_t self)
     }
     return (((value1 * 0x128) + 0x20) + self);
 }
-}   // namespace ns_bnet_impl_FixedVector_cend_LegalDocument
 
 // @f4 0x1425c26d0
 namespace ns_std_vector_cend {
@@ -188,7 +178,6 @@ void std_vector_int_bnet_impl_StdAllocator_int_clear(Vector* vector)
 }   // namespace ns_std_vector_int_bnet_impl_StdAllocator_int_clear
 
 // @f4 0x1425c2790
-namespace ns_std_allocator_deallocate_lambda_fb41d256 {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -204,10 +193,8 @@ void std_allocator_deallocate_lambda_fb41d256(void*, void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_std_allocator_deallocate_lambda_fb41d256
 
 // @f4 0x1425c27d0
-namespace ns_std_allocator_deallocate_BSEntitlement {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -223,10 +210,8 @@ void std_allocator_deallocate_BSEntitlement(void*, void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_std_allocator_deallocate_BSEntitlement
 
 // @f4 0x1425c2810
-namespace ns_std_allocator_deallocate_BSBNetAccountManager_BSLegalDocument {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -242,10 +227,8 @@ void std_allocator_deallocate_BSBNetAccountManager_BSLegalDocument(void*, void* 
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_std_allocator_deallocate_BSBNetAccountManager_BSLegalDocument
 
 // @f4 0x1425c2850
-namespace ns_std_allocator_deallocate_Bind_BSBNetAccountManager {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -261,10 +244,8 @@ void std_allocator_deallocate_Bind_BSBNetAccountManager(void*, void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_std_allocator_deallocate_Bind_BSBNetAccountManager
 
 // @f4 0x1425c28c0
-namespace ns_BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_end {
 extern "C" uint64_t* BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -278,7 +259,6 @@ extern "C" uint64_t* BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_end
 
     return dest;
 }
-}   // namespace ns_BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_end
 
 // @f4 0x1425c28f0
 namespace ns_std_vector_end_Entitlements {
@@ -309,28 +289,22 @@ uint64_t bnet_UniquePtr_get_LegalDocument(const Object* object)
 }   // namespace ns_bnet_UniquePtr_get_LegalDocument
 
 // @f4 0x1425c2910
-namespace ns_bnet_UniquePtr_bnet_impl_Vector_bnet_Entitlements_Item_get {
 __int64 bnet_UniquePtr_bnet_impl_Vector_bnet_Entitlements_Item_get(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_impl_Vector_bnet_Entitlements_Item_get
 
 // @f4 0x1425c2920
-namespace ns_bnet_UniquePtr_bnet_AccountLinkingResult_get {
 __int64 bnet_UniquePtr_bnet_AccountLinkingResult_get(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_AccountLinkingResult_get
 
 // @f4 0x1425c2930
-namespace ns_bnet_UniquePtr_bnet_AccountResult_get {
 __int64 bnet_UniquePtr_bnet_AccountResult_get(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_AccountResult_get
 
 // @f4 0x1425c2940
 namespace ns_bnet_UniquePtr_bnet_ExternalAccountInfo_get {
@@ -347,12 +321,10 @@ uint64_t bnet_UniquePtr_bnet_ExternalAccountInfo_get(const Object* object)
 }   // namespace ns_bnet_UniquePtr_bnet_ExternalAccountInfo_get
 
 // @f4 0x1425c2950
-namespace ns_bnet_UniquePtr_bnet_User_get {
 __int64 bnet_UniquePtr_bnet_User_get(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_User_get
 
 // @f4 0x1425c2960
 namespace ns_bnet_impl_detail_FixedString_length_32 {
@@ -405,40 +377,32 @@ void *bnet_impl_detail_FixedString_length_96(const PointerView *object)
 }   // namespace ns_bnet_impl_detail_FixedString_length_96
 
 // @f4 0x1425c2990
-namespace ns_bnet_impl_StdAllocator_int_max_size {
 // Returns the constant.
 uint64_t bnet_impl_StdAllocator_int_max_size()
 {
     return 0x3fffffffffffffffULL;
 }
-}   // namespace ns_bnet_impl_StdAllocator_int_max_size
 
 // @f4 0x1425c29a0
-namespace ns_std_Wrap_alloc_bnet_impl_StdAllocator_int_max_size {
 // Returns the constant.
 uint64_t std_Wrap_alloc_bnet_impl_StdAllocator_int_max_size()
 {
     return 0x3fffffffffffffffULL;
 }
-}   // namespace ns_std_Wrap_alloc_bnet_impl_StdAllocator_int_max_size
 
 // @f4 0x1425c29b0
-namespace ns_std_allocator_traits_bnet_impl_StdAllocator_int_max_size {
 // Returns the constant.
 uint64_t std_allocator_traits_bnet_impl_StdAllocator_int_max_size()
 {
     return 0x3fffffffffffffffULL;
 }
-}   // namespace ns_std_allocator_traits_bnet_impl_StdAllocator_int_max_size
 
 // @f4 0x1425c29c0
-namespace ns_std_vector_int_bnet_impl_StdAllocator_int_max_size {
 // Returns the constant.
 uint64_t std_vector_int_bnet_impl_StdAllocator_int_max_size()
 {
     return 0x3fffffffffffffffULL;
 }
-}   // namespace ns_std_vector_int_bnet_impl_StdAllocator_int_max_size
 
 // @f4 0x1425c29d0
 namespace ns_bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_push_back {
@@ -597,7 +561,6 @@ void ManagedHandle::bnet_UniquePtr_bnet_ExternalAuthInfo_reset()
 }   // namespace ns_bnet_UniquePtr_bnet_ExternalAuthInfo_reset
 
 // @f4 0x1425c2bf0
-namespace ns_bnet_UniquePtr_bnet_SteamExternalAuthInfo_reset {
 void bnet_UniquePtr_bnet_SteamExternalAuthInfo_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -605,10 +568,8 @@ void bnet_UniquePtr_bnet_SteamExternalAuthInfo_reset(CallbackSlot* slot) {
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_SteamExternalAuthInfo_reset
 
 // @f4 0x1425c2c30
-namespace ns_bnet_UniquePtr_reset_Callback_FixedVector_LegalDocument {
 void bnet_UniquePtr_reset_Callback_FixedVector_LegalDocument(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -616,10 +577,8 @@ void bnet_UniquePtr_reset_Callback_FixedVector_LegalDocument(CallbackSlot* slot)
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_Callback_FixedVector_LegalDocument
 
 // @f4 0x1425c2c70
-namespace ns_bnet_UniquePtr_reset_Vector_Entitlements_Item_HttpResponseInfo {
 void bnet_UniquePtr_reset_Vector_Entitlements_Item_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -627,10 +586,8 @@ void bnet_UniquePtr_reset_Vector_Entitlements_Item_HttpResponseInfo(CallbackSlot
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_Vector_Entitlements_Item_HttpResponseInfo
 
 // @f4 0x1425c2cb0
-namespace ns_bnet_UniquePtr_reset_AccountLinkingResult_HttpResponseInfo {
 void bnet_UniquePtr_reset_AccountLinkingResult_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -638,10 +595,8 @@ void bnet_UniquePtr_reset_AccountLinkingResult_HttpResponseInfo(CallbackSlot* sl
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_AccountLinkingResult_HttpResponseInfo
 
 // @f4 0x1425c2cf0
-namespace ns_bnet_UniquePtr_reset_Callback_AccountResult_AccountAuthenticationStatus {
 void bnet_UniquePtr_reset_Callback_AccountResult_AccountAuthenticationStatus(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -649,10 +604,8 @@ void bnet_UniquePtr_reset_Callback_AccountResult_AccountAuthenticationStatus(Cal
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_Callback_AccountResult_AccountAuthenticationStatus
 
 // @f4 0x1425c2d30
-namespace ns_bnet_UniquePtr_bnet_Callback_bool_bnet_HttpResponseInfo_reset {
 void bnet_UniquePtr_bnet_Callback_bool_bnet_HttpResponseInfo_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -660,10 +613,8 @@ void bnet_UniquePtr_bnet_Callback_bool_bnet_HttpResponseInfo_reset(CallbackSlot*
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_Callback_bool_bnet_HttpResponseInfo_reset
 
 // @f4 0x1425c2d70
-namespace ns_bnet_UniquePtr_reset_bnet_std_BSBNetAccountManager {
 void bnet_UniquePtr_reset_bnet_std_BSBNetAccountManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -671,10 +622,8 @@ void bnet_UniquePtr_reset_bnet_std_BSBNetAccountManager(CallbackSlot* slot) {
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_bnet_std_BSBNetAccountManager
 
 // @f4 0x1425c2db0
-namespace ns_bnet_UniquePtr_reset_LegalDocument_BSBNetAccountManager {
 void bnet_UniquePtr_reset_LegalDocument_BSBNetAccountManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -682,10 +631,8 @@ void bnet_UniquePtr_reset_LegalDocument_BSBNetAccountManager(CallbackSlot* slot)
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_LegalDocument_BSBNetAccountManager
 
 // @f4 0x1425c2df0
-namespace ns_bnet_UniquePtr_reset_Vector_Entitlements_Item_BSBNetAccountManager {
 void bnet_UniquePtr_reset_Vector_Entitlements_Item_BSBNetAccountManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -693,10 +640,8 @@ void bnet_UniquePtr_reset_Vector_Entitlements_Item_BSBNetAccountManager(Callback
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_Vector_Entitlements_Item_BSBNetAccountManager
 
 // @f4 0x1425c2e30
-namespace ns_bnet_UniquePtr_reset_AccountLinkingResult_BSBNetAccountManager {
 void bnet_UniquePtr_reset_AccountLinkingResult_BSBNetAccountManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -704,10 +649,8 @@ void bnet_UniquePtr_reset_AccountLinkingResult_BSBNetAccountManager(CallbackSlot
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_AccountLinkingResult_BSBNetAccountManager
 
 // @f4 0x1425c2e70
-namespace ns_bnet_UniquePtr_reset_AccountResult_AccountAuthenticationStatus_BSBNetAccountManager {
 void bnet_UniquePtr_reset_AccountResult_AccountAuthenticationStatus_BSBNetAccountManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -715,10 +658,8 @@ void bnet_UniquePtr_reset_AccountResult_AccountAuthenticationStatus_BSBNetAccoun
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_AccountResult_AccountAuthenticationStatus_BSBNetAccountManager
 
 // @f4 0x1425c2eb0
-namespace ns_bnet_UniquePtr_reset_bool {
 void bnet_UniquePtr_reset_bool(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -726,10 +667,8 @@ void bnet_UniquePtr_reset_bool(CallbackSlot* slot) {
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_bool
 
 // @f4 0x1425c2ef0
-namespace ns_bnet_UniquePtr_reset_FixedVector_LegalDocument {
 void bnet_UniquePtr_reset_FixedVector_LegalDocument(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -737,10 +676,8 @@ void bnet_UniquePtr_reset_FixedVector_LegalDocument(CallbackSlot* slot) {
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_reset_FixedVector_LegalDocument
 
 // @f4 0x1425c2f30
-namespace ns_bnet_UniquePtr_bnet_impl_Vector_bnet_Entitlements_Item_reset {
 void bnet_UniquePtr_bnet_impl_Vector_bnet_Entitlements_Item_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -748,10 +685,8 @@ void bnet_UniquePtr_bnet_impl_Vector_bnet_Entitlements_Item_reset(CallbackSlot* 
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_impl_Vector_bnet_Entitlements_Item_reset
 
 // @f4 0x1425c2f70
-namespace ns_bnet_UniquePtr_bnet_AccountLinkingResult_reset {
 void bnet_UniquePtr_bnet_AccountLinkingResult_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -759,10 +694,8 @@ void bnet_UniquePtr_bnet_AccountLinkingResult_reset(CallbackSlot* slot) {
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_AccountLinkingResult_reset
 
 // @f4 0x1425c2fb0
-namespace ns_bnet_UniquePtr_bnet_AccountResult_reset {
 void bnet_UniquePtr_bnet_AccountResult_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -770,10 +703,8 @@ void bnet_UniquePtr_bnet_AccountResult_reset(CallbackSlot* slot) {
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_AccountResult_reset
 
 // @f4 0x1425c2ff0
-namespace ns_bnet_UniquePtr_bnet_User_reset {
 void bnet_UniquePtr_bnet_User_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -781,10 +712,8 @@ void bnet_UniquePtr_bnet_User_reset(CallbackSlot* slot) {
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_User_reset
 
 // @f4 0x142b428e0
-namespace ns_init_DEG_10_BSBNetAccountManager {
 extern float DEG_1_BSBNetAccountManager;
 extern float real_41200000;
 extern float DEG_10_BSBNetAccountManager;
@@ -793,10 +722,8 @@ void init_DEG_10_BSBNetAccountManager()
 {
 	DEG_10_BSBNetAccountManager = real_41200000 * DEG_1_BSBNetAccountManager;
 }
-}   // namespace ns_init_DEG_10_BSBNetAccountManager
 
 // @f4 0x142b42900
-namespace ns_init_DEG_120_BSBNetAccountManager {
 extern float DEG_1_BSBNetAccountManager;
 extern float real_42f00000;
 extern float DEG_120_BSBNetAccountManager;
@@ -805,10 +732,8 @@ void init_DEG_120_BSBNetAccountManager()
 {
 	DEG_120_BSBNetAccountManager = real_42f00000 * DEG_1_BSBNetAccountManager;
 }
-}   // namespace ns_init_DEG_120_BSBNetAccountManager
 
 // @f4 0x142b42920
-namespace ns_init_DEG_135_BSBNetAccountManager {
 extern float DEG_1_BSBNetAccountManager;
 extern float real_43070000;
 extern float DEG_135_BSBNetAccountManager;
@@ -817,10 +742,8 @@ void init_DEG_135_BSBNetAccountManager()
 {
 	DEG_135_BSBNetAccountManager = real_43070000 * DEG_1_BSBNetAccountManager;
 }
-}   // namespace ns_init_DEG_135_BSBNetAccountManager
 
 // @f4 0x142b42940
-namespace ns_init_DEG_150_BSBNetAccountManager {
 extern float DEG_1_BSBNetAccountManager;
 extern float real_43160000;
 extern float DEG_150_BSBNetAccountManager;
@@ -829,10 +752,8 @@ void init_DEG_150_BSBNetAccountManager()
 {
 	DEG_150_BSBNetAccountManager = real_43160000 * DEG_1_BSBNetAccountManager;
 }
-}   // namespace ns_init_DEG_150_BSBNetAccountManager
 
 // @f4 0x142b42960
-namespace ns_init_DEG_15_BSBNetAccountManager {
 extern float DEG_1_BSBNetAccountManager;
 extern float real_41700000;
 extern float DEG_15_BSBNetAccountManager;
@@ -841,10 +762,8 @@ void init_DEG_15_BSBNetAccountManager()
 {
 	DEG_15_BSBNetAccountManager = real_41700000 * DEG_1_BSBNetAccountManager;
 }
-}   // namespace ns_init_DEG_15_BSBNetAccountManager
 
 // @f4 0x142b42980
-namespace ns_init_DEG_180_BSBNetAccountManager {
 extern float DEG_1_BSBNetAccountManager;
 extern float real_43340000;
 extern float DEG_180_BSBNetAccountManager;
@@ -853,10 +772,8 @@ void init_DEG_180_BSBNetAccountManager()
 {
 	DEG_180_BSBNetAccountManager = real_43340000 * DEG_1_BSBNetAccountManager;
 }
-}   // namespace ns_init_DEG_180_BSBNetAccountManager
 
 // @f4 0x142b429a0
-namespace ns_init_DEG_1_BSBNetAccountManager {
 extern float DEG_TO_RAD_BSBNetAccountManager;
 extern float DEG_1_BSBNetAccountManager;
 
@@ -864,10 +781,8 @@ void init_DEG_1_BSBNetAccountManager()
 {
     DEG_1_BSBNetAccountManager = DEG_TO_RAD_BSBNetAccountManager;
 }
-}   // namespace ns_init_DEG_1_BSBNetAccountManager
 
 // @f4 0x142b429c0
-namespace ns_init_DEG_270_BSBNetAccountManager {
 extern float DEG_1_BSBNetAccountManager;
 extern float real_43870000;
 extern float DEG_270_BSBNetAccountManager;
@@ -876,10 +791,8 @@ void init_DEG_270_BSBNetAccountManager()
 {
 	DEG_270_BSBNetAccountManager = real_43870000 * DEG_1_BSBNetAccountManager;
 }
-}   // namespace ns_init_DEG_270_BSBNetAccountManager
 
 // @f4 0x142b429e0
-namespace ns_init_DEG_30_BSBNetAccountManager {
 extern float DEG_1_BSBNetAccountManager;
 extern float real_41f00000;
 extern float DEG_30_BSBNetAccountManager;
@@ -888,10 +801,8 @@ void init_DEG_30_BSBNetAccountManager()
 {
 	DEG_30_BSBNetAccountManager = real_41f00000 * DEG_1_BSBNetAccountManager;
 }
-}   // namespace ns_init_DEG_30_BSBNetAccountManager
 
 // @f4 0x142b42a00
-namespace ns_init_DEG_360_BSBNetAccountManager {
 extern float DEG_1_BSBNetAccountManager;
 extern float real_43b40000;
 extern float DEG_360_BSBNetAccountManager;
@@ -900,10 +811,8 @@ void init_DEG_360_BSBNetAccountManager()
 {
 	DEG_360_BSBNetAccountManager = real_43b40000 * DEG_1_BSBNetAccountManager;
 }
-}   // namespace ns_init_DEG_360_BSBNetAccountManager
 
 // @f4 0x142b42a20
-namespace ns_init_DEG_45_BSBNetAccountManager {
 extern float DEG_1_BSBNetAccountManager;
 extern float real_42340000;
 extern float DEG_45_BSBNetAccountManager;
@@ -912,10 +821,8 @@ void init_DEG_45_BSBNetAccountManager()
 {
 	DEG_45_BSBNetAccountManager = real_42340000 * DEG_1_BSBNetAccountManager;
 }
-}   // namespace ns_init_DEG_45_BSBNetAccountManager
 
 // @f4 0x142b42a40
-namespace ns_init_DEG_5_BSBNetAccountManager {
 extern float DEG_1_BSBNetAccountManager;
 extern float real_40a00000;
 extern float DEG_5_BSBNetAccountManager;
@@ -924,10 +831,8 @@ void init_DEG_5_BSBNetAccountManager()
 {
 	DEG_5_BSBNetAccountManager = real_40a00000 * DEG_1_BSBNetAccountManager;
 }
-}   // namespace ns_init_DEG_5_BSBNetAccountManager
 
 // @f4 0x142b42a60
-namespace ns_init_DEG_60_BSBNetAccountManager {
 extern float DEG_1_BSBNetAccountManager;
 extern float real_42700000;
 extern float DEG_60_BSBNetAccountManager;
@@ -936,10 +841,8 @@ void init_DEG_60_BSBNetAccountManager()
 {
 	DEG_60_BSBNetAccountManager = real_42700000 * DEG_1_BSBNetAccountManager;
 }
-}   // namespace ns_init_DEG_60_BSBNetAccountManager
 
 // @f4 0x142b42a80
-namespace ns_init_DEG_75_BSBNetAccountManager {
 extern float DEG_1_BSBNetAccountManager;
 extern float real_42960000;
 extern float DEG_75_BSBNetAccountManager;
@@ -948,10 +851,8 @@ void init_DEG_75_BSBNetAccountManager()
 {
 	DEG_75_BSBNetAccountManager = real_42960000 * DEG_1_BSBNetAccountManager;
 }
-}   // namespace ns_init_DEG_75_BSBNetAccountManager
 
 // @f4 0x142b42aa0
-namespace ns_init_DEG_90_BSBNetAccountManager {
 extern float DEG_1_BSBNetAccountManager;
 extern float real_42b40000;
 extern float DEG_90_BSBNetAccountManager;
@@ -960,4 +861,3 @@ void init_DEG_90_BSBNetAccountManager()
 {
 	DEG_90_BSBNetAccountManager = real_42b40000 * DEG_1_BSBNetAccountManager;
 }
-}   // namespace ns_init_DEG_90_BSBNetAccountManager

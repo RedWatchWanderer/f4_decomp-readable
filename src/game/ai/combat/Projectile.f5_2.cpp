@@ -24,7 +24,6 @@ void RegisterINISetting() {
 }   // namespace ns_init_Projectile_fMostCommonRadius2S
 
 // @f4 0x142ab5d00
-namespace ns_init_Projectile_fMostCommonRadius3S {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -42,32 +41,23 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_Projectile_fMostCommonRadius3S);
 }
-}   // namespace ns_init_Projectile_fMostCommonRadius3S
 
 // @f4 0x142ab6000
-namespace ns_init_fProjectileDebugDuration {
 // src: PC_PDB_2019 0x142ab6000: fProjectileDebugDuration. One definition, two functions: its dynamic initializer 0x142ab6000 and its atexit
 // destructor 0x142be9080.
 SettingT<INISettingCollection> fProjectileDebugDuration("fProjectileDebugDuration:Combat", 5.0f);
-}   // namespace ns_init_fProjectileDebugDuration
 
 // @f4 0x142ab6070
-namespace ns_init_fProjectileDefaultWaterSplashSize {
 // src: PC_PDB_2019 0x142ab6070: fProjectileDefaultWaterSplashSize. One definition, two functions: its dynamic initializer 0x142ab6070 and its atexit
 // destructor 0x142be90c0.
 SettingT<INISettingCollection> fProjectileDefaultWaterSplashSize("fProjectileDefaultWaterSplashSize:Combat", 10.0f);
-}   // namespace ns_init_fProjectileDefaultWaterSplashSize
 
 // @f4 0x142ab60e0
-namespace ns_init_fProjectileMaxPenetration {
 // src: PC_PDB_2019 0x142ab60e0: fProjectileMaxPenetration. One definition, two functions: its dynamic initializer 0x142ab60e0 and its atexit
 // destructor 0x142be9100.
 SettingT<INISettingCollection> fProjectileMaxPenetration("fProjectileMaxPenetration:Combat", 120.0f);
-}   // namespace ns_init_fProjectileMaxPenetration
 
 // @f4 0x142ab6150
-namespace ns_init_fProjectileNearMissDist {
 // src: PC_PDB_2019 0x142ab6150: fProjectileNearMissDist. One definition, two functions: its dynamic initializer 0x142ab6150 and its atexit
 // destructor 0x142be9140.
 SettingT<INISettingCollection> fProjectileNearMissDist("fProjectileNearMissDist:Combat", 400.0f);
-}   // namespace ns_init_fProjectileNearMissDist

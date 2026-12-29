@@ -51,7 +51,6 @@ void TES_PurgeBufferedCells(void* apThis)
 }   // namespace ns_TES_PurgeBufferedCells
 
 // @f4 0x1400f7180
-namespace ns_TES_ClearCellsForWorld {
 extern "C" {
 extern uint32_t iExteriorBufferSize_uValue_str;
 void TES_RemoveCellFromExteriorBuffer(void* owner, void* entry, bool remove);
@@ -77,7 +76,6 @@ void RemoveEntriesMatchingSource(void* owner, const void* source)
         }
     }
 }
-}   // namespace ns_TES_ClearCellsForWorld
 
 // @f4 0x1400f7200
 namespace ns_TES_IsCoordInLoadedArea {
@@ -1310,7 +1308,6 @@ RefCell42a* NiPointer_BSFadeNode_operator_assign_TES(RefCell42a* self, RefCounte
 }   // namespace ns_NiPointer_BSFadeNode_operator_assign_TES
 
 // @f4 0x140106a20
-namespace ns_NiPointer_ImageSpaceModifierInstance_operator_assign_TES {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_ImageSpaceModifierInstance_operator_assign_TES(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1326,7 +1323,6 @@ OwnedRef** NiPointer_ImageSpaceModifierInstance_operator_assign_TES(OwnedRef** d
     }
     return destination;
 }
-}   // namespace ns_NiPointer_ImageSpaceModifierInstance_operator_assign_TES
 
 // @f4 0x140106a60
 namespace ns_NiPointer_LoadedAreaBound_operator_assign {
@@ -1458,7 +1454,6 @@ FlaggedHolder* BSResource_EntryDBTraits_CArgs_operator_assign_BSMaterialDB(Flagg
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_BSMaterialDB
 
 // @f4 0x140106b70
-namespace ns_Setting_operator_assign_uint {
 void SettingHandlerMap_SettingUpdated(void*, int);
 
 void* Setting_operator_assign_uint(void* apArg1, int aArg2)
@@ -1467,7 +1462,6 @@ void* Setting_operator_assign_uint(void* apArg1, int aArg2)
     SettingHandlerMap_SettingUpdated(apArg1, aArg2);
     return apArg1;
 }
-}   // namespace ns_Setting_operator_assign_uint
 
 // @f4 0x140106db0
 namespace ns_BSAutoQueuedResourceCollection_operator_arrow_TESModelDB {

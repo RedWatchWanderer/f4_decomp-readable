@@ -44,7 +44,6 @@ void RegisterINISetting() {
 }   // namespace ns_init_BSClothUtils_fMaxRootAngleBeforeTeleport
 
 // @f4 0x142af82e0
-namespace ns_init_BSClothUtils_fMaxRootDistanceBeforeTeleport {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -62,4 +61,3 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_BSClothUtils_fMaxRootDistanceBeforeTeleport);
 }
-}   // namespace ns_init_BSClothUtils_fMaxRootDistanceBeforeTeleport

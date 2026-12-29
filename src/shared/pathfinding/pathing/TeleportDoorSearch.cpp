@@ -282,7 +282,6 @@ bool TeleportDoorSearch_lambda_dcfaddf6_operator_call(void*, void** handle)
 }   // namespace ns_TeleportDoorSearch_lambda_dcfaddf6_operator_call
 
 // @f4 0x14077d330
-namespace ns_TeleportDoorSearch_lambda_dcfaddf6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -293,7 +292,6 @@ bool TeleportDoorSearch_lambda_dcfaddf6_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_TeleportDoorSearch_lambda_dcfaddf6_helper_func_cdecl
 
 // @f4 0x14077d3c0
 namespace ns_TeleportDoorSearch_lambda_2db1b179_operator_call {
@@ -392,7 +390,6 @@ PooledListNode* AllocatePooledListNode(NodeBlockPool* pool, const NodeKey& key)
 }   // namespace ns_BSTObjectArena_Allocate_AStarNode_ParentSpaceNode_TeleportLink_TeleportDoorSearch
 
 // @f4 0x14077d530
-namespace ns_AllocateSufficient_ParentSpaceNode_BSTArrayHeapAllocator {
 uint64_t BSTArrayBase_SetAllocSize(uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
 
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -414,7 +411,6 @@ void AllocateSufficient_ParentSpaceNode_BSTArrayHeapAllocator(uint64_t arArray, 
     BSTArrayBase_SetAllocSize((arArray + 16), reinterpret_cast<uintptr_t>(&localState1), value2, (value1 + static_cast<uint32_t>(auiNumToAdd)), 0x18);
     return;
 }
-}   // namespace ns_AllocateSufficient_ParentSpaceNode_BSTArrayHeapAllocator
 
 // @f4 0x14077d570
 namespace ns_AllocateSufficient_TeleportLink_BSTArrayHeapAllocator {
@@ -1429,7 +1425,6 @@ AStarSearch<ParentSpaceNode, TeleportLink, 1>::AStarSearch() throw()
 }   // namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_ctor
 
 // @f4 0x14077e4a0
-namespace ns_BSTArray_ctor_ParentSpaceNode {
 void BSTArrayBase_ctor(void*);
 
 void* BSTArray_ctor_ParentSpaceNode(void* apArg1)
@@ -1438,7 +1433,6 @@ void* BSTArray_ctor_ParentSpaceNode(void* apArg1)
     BSTArrayBase_ctor((char*)apArg1 + 0x10);
     return apArg1;
 }
-}   // namespace ns_BSTArray_ctor_ParentSpaceNode
 
 // @f4 0x14077e4d0
 namespace ns_BSTBTree_ctor_ParentSpaceNode {
@@ -1909,7 +1903,6 @@ void* AStarSearch_ParentSpaceNode_TeleportLink_1_scalar_deleting_dtor(void* apAr
 }   // namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_scalar_deleting_dtor
 
 // @f4 0x14077eb90
-namespace ns_BSPathfindingTemporary_PathingDoor_scalar_deleting_dtor {
 extern "C" void* BSPathfindingTemporary_PathingDoor_vftable;
 extern "C" void PathingDoor_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -1930,7 +1923,6 @@ extern "C" BSPathfindingTemporary* BSPathfindingTemporary_PathingDoor_scalar_del
     }
     return self;
 }
-}   // namespace ns_BSPathfindingTemporary_PathingDoor_scalar_deleting_dtor
 
 // @f4 0x14077ec00
 namespace ns_TeleportDoorSearch_scalar_deleting_dtor {
@@ -2811,7 +2803,6 @@ TeleportNode* TeleportNodeHelper::Create()
 }   // namespace ns_DefaultConstructNodeHelper_ParentSpaceNode_TeleportLink_Create
 
 // @f4 0x14077f610
-namespace ns_BSTBTreePolicy_DeleteNode_ParentSpaceNode {
 void BSTObjectArenaHeapAlloc_Deallocate(void);
 
 void BSTBTreePolicy_DeleteNode_ParentSpaceNode(void* apArg1, void* apArg2, uint8_t apArg3)
@@ -2830,7 +2821,6 @@ void BSTBTreePolicy_DeleteNode_ParentSpaceNode(void* apArg1, void* apArg2, uint8
         *((void**)((uintptr_t)obj + 0x10)) = apArg2;
     }
 }
-}   // namespace ns_BSTBTreePolicy_DeleteNode_ParentSpaceNode
 
 // @f4 0x14077f690
 namespace ns_BSTBTreePolicy_GetAtImpl_ParentSpaceNode {
@@ -3255,7 +3245,6 @@ void BSTArrayInternal_SwapItems_TeleportLink_24_Swap(void* apA, void* apB)
 }   // namespace ns_BSTArrayInternal_SwapItems_TeleportLink_24_Swap
 
 // @f4 0x142a65b90
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TeleportDoorSearch {
 extern unsigned char EmptyIdentifierSC_TeleportDoorSearch[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3263,7 +3252,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TeleportDoorSearch()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TeleportDoorSearch, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TeleportDoorSearch
 
 // @f4 0x142bbe270
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TeleportDoorSearch {

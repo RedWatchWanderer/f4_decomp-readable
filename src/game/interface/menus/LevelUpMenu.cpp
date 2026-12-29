@@ -1553,7 +1553,6 @@ bool LevelUpMenu_lambda_70654efe_helper_func_cdecl(EventSink* sink)
 }   // namespace ns_LevelUpMenu_lambda_70654efe_helper_func_cdecl
 
 // @f4 0x140b3ac80
-namespace ns_LevelUpMenu_lambda_318ec58a_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
@@ -1563,7 +1562,6 @@ bool LevelUpMenu_lambda_318ec58a_operator_call(void*, void** handle)
     BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_LevelUpMenu_lambda_318ec58a_operator_call
 
 // @f4 0x140b3aca0
 namespace ns_LevelUpMenu_lambda_318ec58a_helper_func_cdecl {
@@ -2524,7 +2522,6 @@ void init_DEG_15_LevelUpMenu()
 }   // namespace ns_init_DEG_15_LevelUpMenu
 
 // @f4 0x142a84850
-namespace ns_init_DEG_1_LevelUpMenu {
 extern float DEG_TO_RAD_LevelUpMenu;
 extern float DEG_1_LevelUpMenu;
 
@@ -2532,7 +2529,6 @@ void init_DEG_1_LevelUpMenu()
 {
     DEG_1_LevelUpMenu = DEG_TO_RAD_LevelUpMenu;
 }
-}   // namespace ns_init_DEG_1_LevelUpMenu
 
 // @f4 0x142a84870
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LevelUpMenu {
@@ -2626,7 +2622,6 @@ void init_bhkConvert_vBS2HkScaleSC_LevelUpMenu()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_LevelUpMenu
 
 // @f4 0x142a84b20
-namespace ns_init_bhkConvert_vHk2BSScaleSC_LevelUpMenu {
 extern float fHk2BSScaleSC_LevelUpMenu;
 extern float vHk2BSScaleSC_LevelUpMenu;
 extern float vHk2BSScaleSC_m128_f32_1_LevelUpMenu;
@@ -2639,7 +2634,6 @@ void init_bhkConvert_vHk2BSScaleSC_LevelUpMenu()
     vHk2BSScaleSC_m128_f32_1_LevelUpMenu = fHk2BSScaleSC_LevelUpMenu;
     vHk2BSScaleSC_m128_f32_2_LevelUpMenu = fHk2BSScaleSC_LevelUpMenu;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_LevelUpMenu
 
 // @f4 0x142bcc730
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LevelUpMenu {
@@ -2724,14 +2718,12 @@ void atexit_LevelUpMenu_InitTextures_overlayTopTextureID() { BSFixedString_dtor(
 }   // namespace ns_atexit_LevelUpMenu_InitTextures_overlayTopTextureID
 
 // @f4 0x142bcc940
-namespace ns_atexit_LevelUpMenu_HandleEvent_strCurrZoomDirection {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char strCurrZoomDirection;
 void BSFixedString_dtor(void *object);
 
 void atexit_LevelUpMenu_HandleEvent_strCurrZoomDirection() { BSFixedString_dtor(&strCurrZoomDirection); }
-}   // namespace ns_atexit_LevelUpMenu_HandleEvent_strCurrZoomDirection
 
 // @f4 0x142bcc950
 namespace ns_atexit_LevelUpMenu_InitTextures_topTextureID {

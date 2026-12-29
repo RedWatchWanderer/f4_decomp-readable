@@ -58,7 +58,6 @@ __int64 NiTCBFloatKey_RegisterLoader(void)
 }   // namespace ns_NiTCBFloatKey_RegisterLoader
 
 // @f4 0x141c522c0
-namespace ns_NiTCBFloatKey_RegisterSupportedFunctions {
 // Callback tables filled in for every (row, slot) pair.  src: reasoned name
 extern "C" uint64_t NiAnimationKey_ms_curves[];
 extern "C" uint64_t NiAnimationKey_ms_interps[];
@@ -87,7 +86,6 @@ extern "C" void NiTCBFloatKey_RegisterSupportedFunctions(int row, int slot)
     NiAnimationKey_ms_interpd2s[index] = 0;
     NiAnimationKey_ms_inserts[index] = (uint64_t)&NiTCBFloatKey_Insert;
 }
-}   // namespace ns_NiTCBFloatKey_RegisterSupportedFunctions
 
 // @f4 0x141c52490
 namespace ns_NiTCBFloatKey_LoadBinary {
@@ -448,7 +446,6 @@ CachedSource* CachedSource::NiTCBFloatKeyautoloader_ctor()
 }   // namespace ns_NiTCBFloatKeyautoloader_ctor
 
 // @f4 0x141c52c90
-namespace ns_NiTCBFloatKey_vector_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -478,7 +475,6 @@ void* NiTCBFloatKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiTCBFloatKey_vector_deleting_dtor
 
 // @f4 0x142af2220
 namespace ns_init_theNiTCBFloatKeyautoloader {

@@ -48,7 +48,6 @@ bool NiPSysData_IsEqual(NiPSysData* self, NiPSysData* other)
 }   // namespace ns_NiPSysData_IsEqual
 
 // @f4 0x142af2ad0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysData {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysData;
@@ -63,10 +62,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysData()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysData = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysData
 
 // @f4 0x142af2af0
-namespace ns_init_ISQRT_FACTOR_NiPSysData {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -84,4 +81,3 @@ void init_ISQRT_FACTOR_NiPSysData()
 
     ISQRT_FACTOR_NiPSysData = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysData

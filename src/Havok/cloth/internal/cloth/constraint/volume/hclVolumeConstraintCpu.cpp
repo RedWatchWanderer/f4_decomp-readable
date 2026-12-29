@@ -139,14 +139,12 @@ Bool LocalHclVolumeConstraint::hclVolumeConstraint_spuSupported() const
 }   // namespace ns_hclVolumeConstraint_spuSupported
 
 // @f4 0x141f90e00
-namespace ns_hclVolumeConstraint_spuElfsSupported {
 class hclVolumeConstraint;
 
 unsigned int hclVolumeConstraint_spuElfsSupported(const hclVolumeConstraint*)
 {
     return 1u;
 }
-}   // namespace ns_hclVolumeConstraint_spuElfsSupported
 
 // @f4 0x141f90e10
 namespace ns_hclVolumeConstraint_apply {

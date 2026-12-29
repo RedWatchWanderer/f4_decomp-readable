@@ -376,7 +376,6 @@ void* ActorValue_QAGGRESSION()
 }   // namespace ns_ActorValue_QAGGRESSION
 
 // @f4 0x14006c8c0
-namespace ns_ActorValue_QCONFIDENCE {
 struct SharedEffectResources;
 extern SharedEffectResources* BSTSingletonImplicit_ActorValue_QInstance();
 
@@ -385,7 +384,6 @@ void* ActorValue_QCONFIDENCE()
     SharedEffectResources* resources = BSTSingletonImplicit_ActorValue_QInstance();
     return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(resources) + 0x98);
 }
-}   // namespace ns_ActorValue_QCONFIDENCE
 
 // @f4 0x14006c8e0
 namespace ns_ActorValue_QHEALTH {
@@ -424,7 +422,6 @@ void* ActorValue_QNIGHT_EYE_BONUS()
 }   // namespace ns_ActorValue_QNIGHT_EYE_BONUS
 
 // @f4 0x14006c940
-namespace ns_ActorValue_QPARALYSIS {
 struct SharedEffectResources;
 extern SharedEffectResources* BSTSingletonImplicit_ActorValue_QInstance();
 
@@ -433,7 +430,6 @@ void* ActorValue_QPARALYSIS()
     SharedEffectResources* resources = BSTSingletonImplicit_ActorValue_QInstance();
     return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(resources) + 0x320);
 }
-}   // namespace ns_ActorValue_QPARALYSIS
 
 // @f4 0x14006c970
 namespace ns_ActorValue_QWEAPON_SPEED_MULT {

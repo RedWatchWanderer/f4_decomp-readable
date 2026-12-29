@@ -77,7 +77,6 @@ void* MapMarker_lambda_4960f988_ctor(void** self, void* value) { *self = value; 
 }   // namespace ns_MapMarker_lambda_4960f988_ctor
 
 // @f4 0x140af93e0
-namespace ns_MapMarker_lambda_1e5c69da_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -88,7 +87,6 @@ bool MapMarker_lambda_1e5c69da_operator_call(uint32_t* key, uint64_t* value) {
     }
     return false;
 }
-}   // namespace ns_MapMarker_lambda_1e5c69da_operator_call
 
 // @f4 0x140af9460
 namespace ns_MapMarker_lambda_cb54e77c_operator_call {
@@ -157,7 +155,6 @@ bool MapMarker_lambda_cd7c7de6_operator_call(void* context, Entry** item)
 }   // namespace ns_MapMarker_lambda_cd7c7de6_operator_call
 
 // @f4 0x140af95b0
-namespace ns_MapMarker_lambda_cd7c7de6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -174,7 +171,6 @@ bool MapMarker_lambda_cd7c7de6_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_MapMarker_lambda_cd7c7de6_helper_func_cdecl
 
 // @f4 0x142a826e0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MapMarker {
@@ -219,7 +215,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MapMarker()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MapMarker
 
 // @f4 0x142a82730
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MapMarker {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MapMarker();
 
@@ -227,7 +222,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MapMark
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MapMarker);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MapMarker
 
 // @f4 0x142a82740
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MapMarker {
@@ -263,7 +257,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MapMarker()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MapMarker
 
 // @f4 0x142a82770
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MapMarker {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MapMarker();
 
@@ -271,7 +264,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MapMarker()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MapMarker);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MapMarker
 
 // @f4 0x142a82780
 namespace ns_init_MapMarker_hPlayerMarkerLoc_S {
@@ -308,7 +300,6 @@ void init_DEG_1_MapMarker()
 }   // namespace ns_init_DEG_1_MapMarker
 
 // @f4 0x142a827d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MapMarker {
 extern unsigned char EmptyIdentifierSC_MapMarker[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -316,7 +307,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MapMarker()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MapMarker, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MapMarker
 
 // @f4 0x142a827e0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_MapMarker {
@@ -353,7 +343,6 @@ void init_Movement_Constants_fSmallAngleS_MapMarker()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MapMarker
 
 // @f4 0x142a82840
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MapMarker {
 extern float DEG_1_MapMarker;
 extern float fSmallAngleSpeedS_MapMarker;
 
@@ -361,7 +350,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_MapMarker()
 {
     fSmallAngleSpeedS_MapMarker = DEG_1_MapMarker;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MapMarker
 
 // @f4 0x142a82860
 namespace ns_init_bhkConvert_vBS2HkScaleSC_MapMarker {
@@ -414,13 +402,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MapMarker
 
 // @f4 0x142bcb8c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MapMarker {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MapMarker()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MapMarker
 
 // @f4 0x142bcb8d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MapMarker {
@@ -450,13 +436,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MapMarker()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MapMarker
 
 // @f4 0x142bcb900
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MapMarker {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MapMarker()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MapMarker
 
 // @f4 0x142bcb910
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MapMarker {

@@ -797,7 +797,6 @@ uint32_t LipSynchAnimDB_Demand_char(const char* filename, SoundResource* resourc
 }   // namespace ns_LipSynchAnimDB_Demand_char
 
 // @f4 0x1401d7330
-namespace ns_LipSynchAnimDB_QLipAudioInterface {
 // src: reasoned name
 
 extern unsigned char LipSynchAnimDB_AudioInterface[];
@@ -806,7 +805,6 @@ void* LipSynchAnimDB_QLipAudioInterface()
 {
     return LipSynchAnimDB_AudioInterface;
 }
-}   // namespace ns_LipSynchAnimDB_QLipAudioInterface
 
 // @f4 0x1401d7340
 namespace ns_LIP_SYNC_GetFaceGenPhonemeText {
@@ -1561,7 +1559,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim_LipSynchAnimDB_64_Left
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim_LipSynchAnimDB_64_LeftRight
 
 // @f4 0x1401d8100
-namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim_LipSynchAnimDB_64_RightLeft {
 extern void BSTIntrusiveRBTree_Rotate_LipSynchAnim_LipSynchAnimDB_64_LeftRight(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_LipSynchAnim_LipSynchAnimDB_64_RightLeft(TreeNode** root, TreeNode* node);
 
@@ -1617,7 +1614,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim_LipSynchAnimDB_64_Righ
     }
     return done;
 }
-}   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim_LipSynchAnimDB_64_RightLeft
 
 // @f4 0x1401d8240
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_LipSynchAnim_LipSynchAnimDB_64_LeftRight {
@@ -2339,7 +2335,6 @@ BSResource::Streamer<BSResource::TargetHandle, 64>::Streamer()
 }   // namespace ns_BSResource_Streamer_ctor_LipSynchAnim
 
 // @f4 0x1401d8c50
-namespace ns_BSResource_EntryDBTraits_CArgs_ctor_LipSynchAnimDB_ArgsType {
 void BSFixedString_ctor_2(void*);
 
 void* BSResource_EntryDBTraits_CArgs_ctor_LipSynchAnimDB_ArgsType(void* apArg1)
@@ -2348,7 +2343,6 @@ void* BSResource_EntryDBTraits_CArgs_ctor_LipSynchAnimDB_ArgsType(void* apArg1)
     BSFixedString_ctor_2(ptr);
     return apArg1;
 }
-}   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_LipSynchAnimDB_ArgsType
 
 // @f4 0x1401d8c70
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_LipSynchAnimDB_LipSynchAnim {
@@ -2736,7 +2730,6 @@ RHandleType<
 }   // namespace ns_BSResource_RHandleType_operator_assign_LipSynchAnim
 
 // @f4 0x1401d91a0
-namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_LipSynchAnimDB {
 void BSFixedString_operator_assign(void*, void*);
 
 void* BSResource_EntryDBTraits_CArgs_operator_assign_LipSynchAnimDB(void* apArg1, void* apArg2)
@@ -2746,7 +2739,6 @@ void* BSResource_EntryDBTraits_CArgs_operator_assign_LipSynchAnimDB(void* apArg1
     BSFixedString_operator_assign(ptr1, ptr2);
     return apArg1;
 }
-}   // namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_LipSynchAnimDB
 
 // @f4 0x1401d9360
 namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_scalar_deleting_dtor {
@@ -2825,7 +2817,6 @@ void* BSExternalAudioIO_ExternalIOInterface_scalar_deleting_dtor(PolymorphicObje
 }   // namespace ns_BSExternalAudioIO_ExternalIOInterface_scalar_deleting_dtor
 
 // @f4 0x1401d9470
-namespace ns_LipSynchAnimDB_LipAudioInterface_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -2851,7 +2842,6 @@ void* LipSynchAnimDB_LipAudioInterface_scalar_deleting_dtor(PolymorphicObject* o
 
     return object;
 }
-}   // namespace ns_LipSynchAnimDB_LipAudioInterface_scalar_deleting_dtor
 
 // @f4 0x1401d94c0
 namespace ns_LipSynchAnim_scalar_deleting_dtor {
@@ -3604,14 +3594,12 @@ found:
 }   // namespace ns_BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim
 
 // @f4 0x1401da060
-namespace ns_BSResource_EntryDBBase_Demand_LipSynchAnimDB_ID_LipSynchAnim_ArgsType {
 void BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim(unsigned __int64, unsigned int, unsigned __int64, unsigned __int64, unsigned char, unsigned __int64);
 
 void BSResource_EntryDBBase_Demand_LipSynchAnimDB_ID_LipSynchAnim_ArgsType(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned __int64 auiArg4)
 {
 	BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim(auiArg0, 0, auiArg1, auiArg2, (unsigned char)auiArg3, auiArg4);
 }
-}   // namespace ns_BSResource_EntryDBBase_Demand_LipSynchAnimDB_ID_LipSynchAnim_ArgsType
 
 // @f4 0x1401da090
 namespace ns_BSResource_EntryDBBase_DemandEntry_LipSynchAnimDB {
@@ -3858,7 +3846,6 @@ void BSTSingletonSDM_InitSDM_LipSynchAnimDB()
 }   // namespace ns_BSTSingletonSDM_InitSDM_LipSynchAnimDB
 
 // @f4 0x1401da4e0
-namespace ns_BSTSingletonSDMBase_InitSDM_LipSynchAnimDB {
 struct Singleton;
 struct SingletonSource;
 extern Singleton* BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
@@ -3871,7 +3858,6 @@ void BSTSingletonSDMBase_InitSDM_LipSynchAnimDB()
     if (!BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB)
         BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB = BSResource_EntryDB_LipSynchAnimDB_DBTraits_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_LipSynchAnimDB);
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_LipSynchAnimDB
 
 // @f4 0x1401da510
 namespace ns_BSTIntrusiveRBTree_Insert_LipSynchAnim {
@@ -4843,7 +4829,6 @@ bool BSResource_Streamer_Request_LipSynchAnim(Registry* registry, Binding* bindi
 }   // namespace ns_BSResource_Streamer_Request_LipSynchAnim
 
 // @f4 0x1401dbbe0
-namespace ns_BSResource_EntryDBBase_RequestEntry_LipSynchAnimDB {
 uint32_t BSResource_EntryDBBaseUtil_RequestEntryAction(void* first, void* third, uint32_t* status, uint32_t flags);
 void BSResource_RHandleType_operator_assign_LipSynchAnim(void* fourth, void* third);
 uint32_t BSResource_EntryDBBase_QueueToStreamer_LipSynchAnimDB(void* first, void* second, void* third, uint32_t flags, void* extra);
@@ -4859,7 +4844,6 @@ uint32_t BSResource_EntryDBBase_RequestEntry_LipSynchAnimDB(void* first, void* s
     }
     return result;
 }
-}   // namespace ns_BSResource_EntryDBBase_RequestEntry_LipSynchAnimDB
 
 // @f4 0x1401dbc70
 namespace ns_BSResource_Streamer_Reschedule_LipSynchAnim {
@@ -5469,7 +5453,6 @@ void init_LipSynchAnimDB_LipVoiceID()
 }   // namespace ns_init_LipSynchAnimDB_LipVoiceID
 
 // @f4 0x1429b2820
-namespace ns_init_LipSynchAnimDB_WavID {
 extern unsigned char LipSynchAnimDB_WavID[];
 extern void* WavFileExt;
 void BSResource_ID_ctor_char_BSResourceID(void*, void*);
@@ -5478,7 +5461,6 @@ void init_LipSynchAnimDB_WavID()
 {
     BSResource_ID_ctor_char_BSResourceID(LipSynchAnimDB_WavID, WavFileExt);
 }
-}   // namespace ns_init_LipSynchAnimDB_WavID
 
 // @f4 0x1429b2840
 namespace ns_init_bEnableLipLookup {

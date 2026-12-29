@@ -1108,7 +1108,6 @@ bool BGSCameraShot_lambda_fa8bd4ef_operator_call(const uint32_t& key, void* cons
 }   // namespace ns_BGSCameraShot_lambda_fa8bd4ef_operator_call
 
 // @f4 0x1404a5710
-namespace ns_BGSCameraShot_lambda_347c94d0_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -1121,7 +1120,6 @@ bool BGSCameraShot_lambda_347c94d0_operator_call(const uint32_t& key, void* cons
     }
     return false;
 }
-}   // namespace ns_BGSCameraShot_lambda_347c94d0_operator_call
 
 // @f4 0x1404a57c0
 namespace ns_BGSCameraShot_lambda_72323da0_operator_call {
@@ -2291,7 +2289,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSCameraShot
 
 // @f4 0x1429cf6f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCameraShot {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCameraShot();
 void atexit_atonexit(void (*cleanup)());
 
@@ -2300,7 +2297,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCameraShot
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCameraShot);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCameraShot
 
 // @f4 0x1429cf700
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCameraShot {
@@ -2500,7 +2496,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSCameraShot()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSCameraShot
 
 // @f4 0x142b6b590
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCameraShot {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2515,7 +2510,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCameraShot
 
 // @f4 0x142b6b5f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCameraShot {

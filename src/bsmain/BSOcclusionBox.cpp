@@ -98,7 +98,6 @@ void BSOcclusionBox_CopyMembers(Object* apThis, Arg1* apArg1)
 }   // namespace ns_BSOcclusionBox_CopyMembers
 
 // @f4 0x141cc8190
-namespace ns_BSOcclusionBox_GetVertices {
 extern "C" void BSOcclusionBox_UpdateVertices(void* self);
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
@@ -107,7 +106,6 @@ extern "C" void BSOcclusionBox_GetVertices(void* self, void* dest)
     BSOcclusionBox_UpdateVertices(self);
     memcpy_s(dest, 0x80, reinterpret_cast<uint8_t*>(self) + 0x150, 0x80);
 }
-}   // namespace ns_BSOcclusionBox_GetVertices
 
 // @f4 0x141cc8820
 namespace ns_BSOcclusionBox_GetFrustumPlanes {
@@ -166,24 +164,20 @@ bool BSOcclusionBox_GetFrustumPlanes(Source* self, void* argument, ValueBlock* f
 }   // namespace ns_BSOcclusionBox_GetFrustumPlanes
 
 // @f4 0x141cc9860
-namespace ns_BSOcclusionBox_GetIsPlane {
 class BSOcclusionBox;
 
 bool BSOcclusionBox_GetIsPlane(const BSOcclusionBox*)
 {
     return false;
 }
-}   // namespace ns_BSOcclusionBox_GetIsPlane
 
 // @f4 0x141cc9870
-namespace ns_BSOcclusionBox_GetIsBox {
 class BSOcclusionBox;
 
 bool BSOcclusionBox_GetIsBox(const BSOcclusionBox*)
 {
     return true;
 }
-}   // namespace ns_BSOcclusionBox_GetIsBox
 
 // @f4 0x141cc9880
 namespace ns_BSOcclusionShape_ctor_NiPoint3 {
@@ -323,7 +317,6 @@ const NiRTTI* BSOcclusionBox::GetRTTI() const
 }   // namespace ns_BSOcclusionBox_GetRTTI
 
 // @f4 0x141cc9a00
-namespace ns_BSOcclusionShape_QAdjustedViewPlanes {
 // A global singleton instance.
 extern char BSOcclusionShape_kAdjustedViewPlanes[];
 
@@ -332,10 +325,8 @@ void* BSOcclusionShape_QAdjustedViewPlanes()
 {
     return BSOcclusionShape_kAdjustedViewPlanes;
 }
-}   // namespace ns_BSOcclusionShape_QAdjustedViewPlanes
 
 // @f4 0x142af4ac0
-namespace ns_init_BSOcclusionBox_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSOcclusionBox_ms_RTTI;
@@ -347,4 +338,3 @@ void init_BSOcclusionBox_ms_RTTI()
 {
     NiRTTI_ctor(&BSOcclusionBox_ms_RTTI, "BSOcclusionBox", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_BSOcclusionBox_ms_RTTI

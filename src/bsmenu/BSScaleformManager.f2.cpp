@@ -151,7 +151,6 @@ float Scaleform_Render_Matrix2x4_float_GetYScale(Scaleform_Render_Matrix2x4_floa
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_GetYScale
 
 // @f4 0x142b154f0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSScaleformManager {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSScaleformManager;
@@ -166,10 +165,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSScaleformManager()
 
     ISQRT_ADDITIVE_CONSTANT_BSScaleformManager = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSScaleformManager
 
 // @f4 0x142b15510
-namespace ns_init_ISQRT_FACTOR_BSScaleformManager {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -187,4 +184,3 @@ void init_ISQRT_FACTOR_BSScaleformManager()
 
     ISQRT_FACTOR_BSScaleformManager = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_BSScaleformManager

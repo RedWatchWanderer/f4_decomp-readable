@@ -351,13 +351,11 @@ char MovementAgentActorState_GetAgentSaveType()
 }   // namespace ns_MovementAgentActorState_GetAgentSaveType
 
 // @f4 0x142502950
-namespace ns_MovementAgentActorState_QClassAgentSaveType {
 // Returns a small constant tag.
 unsigned char MovementAgentActorState_QClassAgentSaveType()
 {
     return 0x0A;
 }
-}   // namespace ns_MovementAgentActorState_QClassAgentSaveType
 
 // @f4 0x142502b60
 namespace ns_MovementAgentActorState_UpdateLargeDelta {
@@ -881,7 +879,6 @@ void* MovementAgentActorState_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_MovementAgentActorState_scalar_deleting_dtor
 
 // @f4 0x142503570
-namespace ns_BSTDerivedCreator_MovementAgentActorState_MovementAgent_Create {
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -908,7 +905,6 @@ MovementAgent* Create(BSTDerivedCreator<MovementAgentActorState, MovementAgent>*
     }
     return 0;
 }
-}   // namespace ns_BSTDerivedCreator_MovementAgentActorState_MovementAgent_Create
 
 // @f4 0x1425035c0
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
@@ -961,7 +957,6 @@ void InitializeIMovementSetStateFixedString()
 }   // namespace ns_init_IMovementSetState_TypeString
 
 // @f4 0x142b3aad0
-namespace ns_init_DEG_15_MovementAgentActorState {
 extern float DEG_1_MovementAgentActorState;
 extern float real_41700000;
 extern float DEG_15_MovementAgentActorState;
@@ -970,7 +965,6 @@ void init_DEG_15_MovementAgentActorState()
 {
 	DEG_15_MovementAgentActorState = real_41700000 * DEG_1_MovementAgentActorState;
 }
-}   // namespace ns_init_DEG_15_MovementAgentActorState
 
 // @f4 0x142b3aaf0
 namespace ns_init_DEG_1_MovementAgentActorState {
@@ -1006,7 +1000,6 @@ void init_Movement_Constants_fSmallAngleS_MovementAgentActorState()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementAgentActorState
 
 // @f4 0x142b3ace0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementAgentActorState {
 extern float DEG_1_MovementAgentActorState;
 extern float fSmallAngleSpeedS_MovementAgentActorState;
 
@@ -1014,7 +1007,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementAgentActorState()
 {
     fSmallAngleSpeedS_MovementAgentActorState = DEG_1_MovementAgentActorState;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementAgentActorState
 
 // @f4 0x142c027a0
 namespace ns_atexit_IMovementQueryState_TypeString {
@@ -1050,11 +1042,9 @@ void atexit_autoRegisterMovementAgentActorState()
 }   // namespace ns_atexit_autoRegisterMovementAgentActorState
 
 // @f4 0x142c02810
-namespace ns_atexit_MovementAgentActorState_QClassAgentType_typeString {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char typeString_MovementAgentActorState;
 void BSFixedString_dtor(void *object);
 
 void atexit_MovementAgentActorState_QClassAgentType_typeString() { BSFixedString_dtor(&typeString_MovementAgentActorState); }
-}   // namespace ns_atexit_MovementAgentActorState_QClassAgentType_typeString

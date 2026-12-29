@@ -64,7 +64,6 @@ void NiFloatExtraDataController_LoadBinary(void)
 }   // namespace ns_NiFloatExtraDataController_LoadBinary
 
 // @f4 0x141c258a0
-namespace ns_NiFloatExtraDataController_LinkObject {
 void NiExtraDataController_LinkObject();
 
 void NiFloatExtraDataController_LinkObject(void)
@@ -72,7 +71,6 @@ void NiFloatExtraDataController_LinkObject(void)
     NiExtraDataController_LinkObject();
     return;
 }
-}   // namespace ns_NiFloatExtraDataController_LinkObject
 
 // @f4 0x141c258b0
 namespace ns_NiFloatExtraDataController_RegisterStreamables {
@@ -86,7 +84,6 @@ void NiFloatExtraDataController_RegisterStreamables(void)
 }   // namespace ns_NiFloatExtraDataController_RegisterStreamables
 
 // @f4 0x141c258c0
-namespace ns_NiFloatExtraDataController_SaveBinary {
 void NiExtraDataController_SaveBinary();
 
 void NiFloatExtraDataController_SaveBinary(void)
@@ -94,7 +91,6 @@ void NiFloatExtraDataController_SaveBinary(void)
     NiExtraDataController_SaveBinary();
     return;
 }
-}   // namespace ns_NiFloatExtraDataController_SaveBinary
 
 // @f4 0x141c258d0
 namespace ns_NiFloatExtraDataController_IsEqual {
@@ -379,7 +375,6 @@ void FloatExtraDataController::NiFloatExtraDataController_SynchronizePoseInterpo
 }   // namespace ns_NiFloatExtraDataController_SynchronizePoseInterpolator
 
 // @f4 0x141c25b30
-namespace ns_NiFloatExtraDataController_CreateBlendInterpolator {
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -398,7 +393,6 @@ void NiFloatExtraDataController_CreateBlendInterpolator(void* object, uint32_t i
     if (slot != NULL)
         NiBlendFloatInterpolator_ctor_bool(slot, flag, value, extra);
 }
-}   // namespace ns_NiFloatExtraDataController_CreateBlendInterpolator
 
 // @f4 0x141c25ba0
 namespace ns_NiFloatExtraDataController_ctor {
@@ -502,7 +496,6 @@ void CreateNS_NiFloatExtraDataController_Create(void)
 }   // namespace ns_CreateNS_NiFloatExtraDataController_Create
 
 // @f4 0x141c25c00
-namespace ns_NiFloatExtraDataController_dtor {
 void NiExtraDataController_dtor();
 
 void NiFloatExtraDataController_dtor(void)
@@ -510,7 +503,6 @@ void NiFloatExtraDataController_dtor(void)
     NiExtraDataController_dtor();
     return;
 }
-}   // namespace ns_NiFloatExtraDataController_dtor
 
 // @f4 0x141c25c10
 namespace ns_NiFloatExtraDataController_scalar_deleting_dtor {
@@ -595,7 +587,6 @@ uint64_t NiPointer_NiExtraData_getPtr(const Object* object)
 }   // namespace ns_NiPointer_NiExtraData_getPtr
 
 // @f4 0x142af0c30
-namespace ns_init_NiFloatExtraDataController_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiFloatExtraDataController_ms_RTTI;
@@ -607,4 +598,3 @@ void init_NiFloatExtraDataController_ms_RTTI()
 {
     NiRTTI_ctor(&NiFloatExtraDataController_ms_RTTI, "NiFloatExtraDataController", &NiExtraDataController_ms_RTTI);
 }
-}   // namespace ns_init_NiFloatExtraDataController_ms_RTTI

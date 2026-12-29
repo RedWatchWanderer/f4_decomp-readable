@@ -58,7 +58,6 @@ NiObject* NiPSysPositionModifier_CreateClone(NiPSysPositionModifier* self, NiClo
 }   // namespace ns_NiPSysPositionModifier_CreateClone
 
 // @f4 0x141c76de0
-namespace ns_NiPSysPositionModifier_LoadBinary {
 void NiPSysModifier_LoadBinary();
 
 void NiPSysPositionModifier_LoadBinary(void)
@@ -66,10 +65,8 @@ void NiPSysPositionModifier_LoadBinary(void)
     NiPSysModifier_LoadBinary();
     return;
 }
-}   // namespace ns_NiPSysPositionModifier_LoadBinary
 
 // @f4 0x141c76df0
-namespace ns_NiPSysPositionModifier_LinkObject {
 void NiPSysModifier_LinkObject();
 
 void NiPSysPositionModifier_LinkObject(void)
@@ -77,10 +74,8 @@ void NiPSysPositionModifier_LinkObject(void)
     NiPSysModifier_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysPositionModifier_LinkObject
 
 // @f4 0x141c76e00
-namespace ns_NiPSysPositionModifier_RegisterStreamables {
 void NiPSysModifier_RegisterStreamables();
 
 void NiPSysPositionModifier_RegisterStreamables(void)
@@ -88,10 +83,8 @@ void NiPSysPositionModifier_RegisterStreamables(void)
     NiPSysModifier_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysPositionModifier_RegisterStreamables
 
 // @f4 0x141c76e10
-namespace ns_NiPSysPositionModifier_SaveBinary {
 void NiPSysModifier_SaveBinary();
 
 void NiPSysPositionModifier_SaveBinary(void)
@@ -99,10 +92,8 @@ void NiPSysPositionModifier_SaveBinary(void)
     NiPSysModifier_SaveBinary();
     return;
 }
-}   // namespace ns_NiPSysPositionModifier_SaveBinary
 
 // @f4 0x141c76e20
-namespace ns_NiPSysPositionModifier_IsEqual {
 void NiPSysModifier_IsEqual();
 
 void NiPSysPositionModifier_IsEqual(void)
@@ -110,7 +101,6 @@ void NiPSysPositionModifier_IsEqual(void)
     NiPSysModifier_IsEqual();
     return;
 }
-}   // namespace ns_NiPSysPositionModifier_IsEqual
 
 // @f4 0x141c76e30
 namespace ns_NiPSysPositionModifier_CreateObject {
@@ -213,7 +203,6 @@ bool NiPSysPositionModifier_Update(void*, float time, MotionSource* source, Vect
 }   // namespace ns_NiPSysPositionModifier_Update
 
 // @f4 0x141c77000
-namespace ns_NiPSysPositionModifier_ctor {
 extern const char NiPSysPositionModifier_vftable[];
 void NiPSysModifier_ctor(DispatchObject* self);
 
@@ -223,10 +212,8 @@ DispatchObject* NiPSysPositionModifier_ctor(DispatchObject* self)
     self->dispatch = NiPSysPositionModifier_vftable;
     return self;
 }
-}   // namespace ns_NiPSysPositionModifier_ctor
 
 // @f4 0x141c77030
-namespace ns_CreateNS_NiPSysPositionModifier_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysPositionModifier_CreateObject();
 
@@ -235,10 +222,8 @@ void CreateNS_NiPSysPositionModifier_Create(void)
     NiPSysPositionModifier_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysPositionModifier_Create
 
 // @f4 0x141c77050
-namespace ns_NiPSysPositionModifier_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -258,7 +243,6 @@ void* NiPSysPositionModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysPositionModifier_scalar_deleting_dtor
 
 // @f4 0x141c770b0
 namespace ns_NiPSysPositionModifier_GetRTTI {
@@ -278,7 +262,6 @@ const NiRTTI* NiPSysPositionModifier::GetRTTI() const
 }   // namespace ns_NiPSysPositionModifier_GetRTTI
 
 // @f4 0x142af3b00
-namespace ns_init_NiPSysPositionModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysPositionModifier_ms_RTTI;
@@ -290,4 +273,3 @@ void init_NiPSysPositionModifier_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysPositionModifier_ms_RTTI, "NiPSysPositionModifier", &NiPSysModifier_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysPositionModifier_ms_RTTI

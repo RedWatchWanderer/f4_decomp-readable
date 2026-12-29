@@ -77,7 +77,6 @@ StringRecord::StringRecord(const StringRecord& rhs) :
 }   // namespace ns_bnet_VCCS_Currency_Info_ctor
 
 // @f4 0x1426121d0
-namespace ns_bnet_VCCS_Currency_Info_dtor {
 extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper_address)(uint64_t);
 
 void bnet_VCCS_Currency_Info_dtor(uint64_t arg1)
@@ -104,7 +103,6 @@ void bnet_VCCS_Currency_Info_dtor(uint64_t arg1)
         *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
     }
 }
-}   // namespace ns_bnet_VCCS_Currency_Info_dtor
 
 // @f4 0x1426908b0
 namespace ns_bnet_VCCS_Currency_Info_operator_assign {

@@ -248,7 +248,6 @@ extern "C" void hkbContext_dtor(Object* self)
 }   // namespace ns_hkbContext_dtor
 
 // @f4 0x141720620
-namespace ns_hkbContext_getPhysicsInterface {
 uint64_t hkbContext_getPhysicsInterface(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x50);
@@ -263,7 +262,6 @@ uint64_t hkbContext_getPhysicsInterface(uint64_t self)
     }
     return value1;
 }
-}   // namespace ns_hkbContext_getPhysicsInterface
 
 // @f4 0x141720650
 namespace ns_hkbContext_getWorldUpWS {
@@ -300,7 +298,6 @@ void* hkbContext_getWorldUpWS(const Handle* handle)
 }   // namespace ns_hkbContext_getWorldUpWS
 
 // @f4 0x141720680
-namespace ns_hkbContext_getAttachmentManager {
 uint64_t hkbContext_getAttachmentManager(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
@@ -315,7 +312,6 @@ uint64_t hkbContext_getAttachmentManager(uint64_t self)
     }
     return value1;
 }
-}   // namespace ns_hkbContext_getAttachmentManager
 
 // @f4 0x1417206b0
 namespace ns_hkbContext_setPhysicsInterface {
@@ -587,36 +583,28 @@ void hkbContext::sendEventToCharacter(hkbEvent e, hkbCharacter* character, hkbSy
 }   // namespace ns_hkbContext_sendEventToCharacter
 
 // @f4 0x141720910
-namespace ns_hkbContext_markPhysicsForWrite {
 // Does nothing (an empty override or callback).
 void hkbContext_markPhysicsForWrite()
 {
 }
-}   // namespace ns_hkbContext_markPhysicsForWrite
 
 // @f4 0x141720920
-namespace ns_hkbContext_unmarkPhysicsForWrite {
 // Does nothing (an empty override or callback).
 void hkbContext_unmarkPhysicsForWrite()
 {
 }
-}   // namespace ns_hkbContext_unmarkPhysicsForWrite
 
 // @f4 0x141720930
-namespace ns_hkbContext_assertNotMultithreading {
 // Does nothing (an empty override or callback).
 void hkbContext_assertNotMultithreading()
 {
 }
-}   // namespace ns_hkbContext_assertNotMultithreading
 
 // @f4 0x141720940
-namespace ns_hkPointerMap_hkbNode_int_hkContainerHeapAllocator_StoreCast_hkbNode {
 void* hkPointerMap_hkbNode_int_hkContainerHeapAllocator_StoreCast_hkbNode(void* value)
 {
     return value;
 }
-}   // namespace ns_hkPointerMap_hkbNode_int_hkContainerHeapAllocator_StoreCast_hkbNode
 
 // @f4 0x141720950
 namespace ns_hkArrayUtil_constructWithCopy_hkbSharedEventQueue_QueueEntry {
@@ -653,12 +641,10 @@ void hkArrayUtil_constructWithCopy_hkbSharedEventQueue_QueueEntry(Record* buffer
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkbSharedEventQueue_QueueEntry
 
 // @f4 0x1417209a0
-namespace ns_hkAddByteOffsetConst_hkbSharedEventQueue_QueueEntry {
 // hkAddByteOffsetConst_hkbSharedEventQueue_QueueEntry: adds a byte offset to a buffer pointer.
 char* hkAddByteOffsetConst_hkbSharedEventQueue_QueueEntry(char* a, size_t b) {
     return a + b;
 }
-}   // namespace ns_hkAddByteOffsetConst_hkbSharedEventQueue_QueueEntry
 
 // @f4 0x1417209b0
 namespace ns_hkRefPtr_hkbPhysicsInterface_ctor_hkbContext {
@@ -738,7 +724,6 @@ extern "C" TargetStruct* hkbSharedEventQueue_QueueEntry_ctor_hkbContext_2(Target
 }   // namespace ns_hkbSharedEventQueue_QueueEntry_ctor_hkbContext_2
 
 // @f4 0x141720a60
-namespace ns_hkRefPtr_hkbPhysicsInterface_dtor {
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hkbPhysicsInterface_dtor(SharedObject** slot)
@@ -756,7 +741,6 @@ void hkRefPtr_hkbPhysicsInterface_dtor(SharedObject** slot)
     }
     *slot = nullptr;
 }
-}   // namespace ns_hkRefPtr_hkbPhysicsInterface_dtor
 
 // @f4 0x141720ac0
 namespace ns_hkRefPtr_hkbPhysicsInterface_operator_assign_hkbContext {
@@ -814,7 +798,6 @@ void hkRefPtr_hkbPhysicsInterface_operator_assign_hkbContext(RefPtr* self, RefPt
 }   // namespace ns_hkRefPtr_hkbPhysicsInterface_operator_assign_hkbContext
 
 // @f4 0x141720b60
-namespace ns_hkRefPtr_hkbPhysicsInterface_operator_assign_hkbContext_2 {
 void hkRefPtr_hkbPhysicsInterface_operator_assign_hkbContext_2(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -838,7 +821,6 @@ void hkRefPtr_hkbPhysicsInterface_operator_assign_hkbContext_2(SharedObject** sl
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hkbPhysicsInterface_operator_assign_hkbContext_2
 
 // @f4 0x141720c10
 namespace ns_hkArrayBase_hkbSharedEventQueue_QueueEntry_pushBack {

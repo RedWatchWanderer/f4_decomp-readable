@@ -110,23 +110,19 @@ void SkinOperator_Destroy(SkinOperator* self)
 }   // namespace ns_hclObjectSpaceSkinPNTOperator_dtor
 
 // @f4 0x141e917e0
-namespace ns_hclObjectSpaceSkinPNTOperator_spuElfsSupported {
 class hclObjectSpaceSkinPNTOperator;
 
 unsigned int hclObjectSpaceSkinPNTOperator_spuElfsSupported(const hclObjectSpaceSkinPNTOperator*)
 {
     return 0x1u;
 }
-}   // namespace ns_hclObjectSpaceSkinPNTOperator_spuElfsSupported
 
 // @f4 0x141e917f0
-namespace ns_hclObjectSpaceSkinPNTOperator_spuSupported {
 unsigned char* hclObjectSpaceSkinPNTOperator_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hclObjectSpaceSkinPNTOperator_spuSupported
 
 // @f4 0x141e91800
 namespace ns_hclObjectSpaceSkinPNTOperator_getBufferUsage {

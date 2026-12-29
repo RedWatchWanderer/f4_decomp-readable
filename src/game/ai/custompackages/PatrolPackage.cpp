@@ -1186,7 +1186,6 @@ bool PatrolPackage_lambda_1ed5d831_operator_call(void*, void** handle)
 }   // namespace ns_PatrolPackage_lambda_1ed5d831_operator_call
 
 // @f4 0x140f58770
-namespace ns_PatrolPackage_lambda_1ed5d831_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -1195,7 +1194,6 @@ bool PatrolPackage_lambda_1ed5d831_helper_func_cdecl(void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_PatrolPackage_lambda_1ed5d831_helper_func_cdecl
 
 // @f4 0x140f587c0
 namespace ns_PatrolPackage_lambda_11577cf9_operator_call {
@@ -1334,7 +1332,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PatrolPackage(
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PatrolPackage
 
 // @f4 0x142ab2120
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PatrolPackage {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PatrolPackage();
 
@@ -1342,7 +1339,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PatrolPackage()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PatrolPackage);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PatrolPackage
 
 // @f4 0x142ab2130
 namespace ns_init_DEG_15_PatrolPackage {
@@ -1424,7 +1420,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_PatrolPackage()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PatrolPackage
 
 // @f4 0x142ab2200
-namespace ns_init_bhkConvert_vBS2HkScaleSC_PatrolPackage {
 extern float fBS2HkScaleSC_PatrolPackage;
 extern float vBS2HkScaleSC_PatrolPackage;
 extern float vBS2HkScaleSC_m128_f32_1_PatrolPackage;
@@ -1437,7 +1432,6 @@ void init_bhkConvert_vBS2HkScaleSC_PatrolPackage()
     vBS2HkScaleSC_m128_f32_1_PatrolPackage = fBS2HkScaleSC_PatrolPackage;
     vBS2HkScaleSC_m128_f32_2_PatrolPackage = fBS2HkScaleSC_PatrolPackage;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_PatrolPackage
 
 // @f4 0x142ab2230
 namespace ns_init_bhkConvert_vHk2BSScaleSC_PatrolPackage {

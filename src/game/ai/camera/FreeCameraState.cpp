@@ -589,7 +589,6 @@ void BGSSaveGameBuffer_SaveData_float(void* self, void* apData, void* auiSize, u
 }   // namespace ns_BGSSaveGameBuffer_SaveData_float
 
 // @f4 0x142ac35e0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_FreeCameraState {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -602,7 +601,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_FreeCameraState
 
 // @f4 0x142ac37f0
 namespace ns_init_strCameraZDown {
@@ -656,7 +654,6 @@ void InitializeLockToZPlaneFixedString()
 }   // namespace ns_init_strLockToZPlane
 
 // @f4 0x142ac3880
-namespace ns_init_strWorldZDown {
 class BSFixedString;
 
 extern BSFixedString strWorldZDown;
@@ -669,7 +666,6 @@ void init_strWorldZDown()
     BSFixedString_ctor_char(&strWorldZDown, "WorldZDown");
     atexit_atonexit(atexit_strWorldZDown);
 }
-}   // namespace ns_init_strWorldZDown
 
 // @f4 0x142ac38b0
 namespace ns_init_strWorldZUp {
@@ -708,14 +704,12 @@ void atexit_strCameraZUp() { BSFixedString_dtor(&strCameraZUp); }
 }   // namespace ns_atexit_strCameraZUp
 
 // @f4 0x142beece0
-namespace ns_atexit_strLockToZPlane {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char strLockToZPlane;
 void BSFixedString_dtor(void *object);
 
 void atexit_strLockToZPlane() { BSFixedString_dtor(&strLockToZPlane); }
-}   // namespace ns_atexit_strLockToZPlane
 
 // @f4 0x142beecf0
 namespace ns_atexit_strWorldZDown {

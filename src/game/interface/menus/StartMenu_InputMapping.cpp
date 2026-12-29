@@ -1133,7 +1133,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_StartMenu_InputMapping
 
 // @f4 0x142a8af00
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_StartMenu_InputMapping {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1146,7 +1145,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_StartMenu_InputMapping
 
 // @f4 0x142a8af50
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenu_InputMapping {
@@ -1260,14 +1258,12 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StartMenu_In
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StartMenu_InputMapping
 
 // @f4 0x142bd0340
-namespace ns_atexit_nsStartMenu_InputMapping_CurrentMappingsA {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char nsStartMenu_InputMapping_CurrentMappingsA_at_8;
 void BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(void *object);
 
 void atexit_nsStartMenu_InputMapping_CurrentMappingsA() { BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(&nsStartMenu_InputMapping_CurrentMappingsA_at_8); }
-}   // namespace ns_atexit_nsStartMenu_InputMapping_CurrentMappingsA
 
 // @f4 0x142bd0350
 namespace ns_atexit_nsStartMenu_InputMapping_RemappingHandler_G {

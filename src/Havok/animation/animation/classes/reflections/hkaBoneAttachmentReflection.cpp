@@ -86,7 +86,6 @@ void* getVtablehkaBoneAttachment()
 }   // namespace ns_getVtablehkaBoneAttachment
 
 // @f4 0x142ae49e0
-namespace ns_init_hkaBoneAttachmentClass {
 extern unsigned char hkaBoneAttachmentClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkaBoneAttachmentClass[];
@@ -97,7 +96,6 @@ void init_hkaBoneAttachmentClass()
 {
     hkClass_ctor(hkaBoneAttachmentClass, "hkaBoneAttachment", hkReferencedObjectClass_2, 128, 0, 0, 0, 0, hkaBoneAttachmentClass_Members, 5, 0, 0, 0, 2);
 }
-}   // namespace ns_init_hkaBoneAttachmentClass
 
 // @f4 0x142ae4a50
 namespace ns_init_hkaBoneAttachmentTypeInfo {

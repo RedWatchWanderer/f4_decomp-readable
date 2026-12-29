@@ -379,7 +379,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SortInventoryC
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SortInventoryCommand
 
 // @f4 0x142a76b20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SortInventoryCommand {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SortInventoryCommand;
 
@@ -387,7 +386,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SortInventoryCommand()
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SortInventoryCommand);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SortInventoryCommand
 
 // @f4 0x142a76b30
 namespace ns_init_DEG_15_SortInventoryCommand {
@@ -469,7 +467,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_SortInventoryCommand()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SortInventoryCommand
 
 // @f4 0x142a76c00
-namespace ns_init_bhkConvert_vBS2HkScaleSC_SortInventoryCommand {
 extern float fBS2HkScaleSC_SortInventoryCommand;
 extern float vBS2HkScaleSC_SortInventoryCommand;
 extern float vBS2HkScaleSC_m128_f32_1_SortInventoryCommand;
@@ -481,7 +478,6 @@ void init_bhkConvert_vBS2HkScaleSC_SortInventoryCommand()
 	vBS2HkScaleSC_m128_f32_1_SortInventoryCommand = fBS2HkScaleSC_SortInventoryCommand;
 	vBS2HkScaleSC_m128_f32_2_SortInventoryCommand = fBS2HkScaleSC_SortInventoryCommand;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_SortInventoryCommand
 
 // @f4 0x142a76c30
 namespace ns_init_bhkConvert_vHk2BSScaleSC_SortInventoryCommand {

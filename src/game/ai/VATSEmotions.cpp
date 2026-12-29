@@ -195,7 +195,6 @@ bool VATSEmotions_lambda_2959e1a8_operator_call(const RegistryKey* key, Registry
 }   // namespace ns_VATSEmotions_lambda_2959e1a8_operator_call
 
 // @f4 0x1409dd3d0
-namespace ns_VATSEmotions_lambda_169c4059_operator_call {
 class RegistryItem;
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
@@ -212,7 +211,6 @@ bool VATSEmotions_lambda_169c4059_operator_call(const RegistryKey* key, Registry
     }
     return false;
 }
-}   // namespace ns_VATSEmotions_lambda_169c4059_operator_call
 
 // @f4 0x1409dd460
 namespace ns_VATSEmotions_lambda_f5da435d_operator_call {
@@ -493,7 +491,6 @@ int VATSFaceEmotionManager_ProcessEvent(void* apArg1, Object* apArg2)
 }   // namespace ns_VATSFaceEmotionManager_ProcessEvent_VATSEvents
 
 // @f4 0x142a748a0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSEmotions {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSEmotions();
 int atexit_atonexit(void (*callback)());
@@ -510,7 +507,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSEm
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSEmotions);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSEmotions
 
 // @f4 0x142a748d0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_VATSEmotions {
@@ -591,7 +587,6 @@ void init_DEG_1_VATSEmotions()
 }   // namespace ns_init_DEG_1_VATSEmotions
 
 // @f4 0x142a74960
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_VATSEmotions {
 extern unsigned char EmptyIdentifierSC_VATSEmotions[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -599,7 +594,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_VATSEmotions()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_VATSEmotions, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_VATSEmotions
 
 // @f4 0x142a74970
 namespace ns_init_bhkConvert_fBS2HkScaleSC_VATSEmotions {
@@ -687,7 +681,6 @@ void init_sShooting()
 }   // namespace ns_init_sShooting
 
 // @f4 0x142a74a50
-namespace ns_init_sSighting {
 class BSFixedString;
 
 extern BSFixedString sSighting;
@@ -700,7 +693,6 @@ void init_sSighting()
     BSFixedString_ctor_char(&sSighting, "CombatSighting");
     atexit_atonexit(atexit_sSighting);
 }
-}   // namespace ns_init_sSighting
 
 // @f4 0x142a74a80
 namespace ns_init_bhkConvert_vBS2HkScaleSC_VATSEmotions {
@@ -814,14 +806,12 @@ void atexit_mgr()
 }   // namespace ns_atexit_mgr
 
 // @f4 0x142bc6810
-namespace ns_atexit_sShooting {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sShooting;
 void BSFixedString_dtor(void *object);
 
 void atexit_sShooting() { BSFixedString_dtor(&sShooting); }
-}   // namespace ns_atexit_sShooting
 
 // @f4 0x142bc6820
 namespace ns_atexit_sSighting {

@@ -2583,13 +2583,11 @@ bool Scaleform_ConstructorMov_ID3D11Resource_IsMovable()
 }   // namespace ns_Scaleform_ConstructorMov_ID3D11Resource_IsMovable
 
 // @f4 0x1421443c0
-namespace ns_Scaleform_ConstructorMov_ID3D11View_IsMovable {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_ID3D11View_IsMovable()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_ID3D11View_IsMovable
 
 // @f4 0x1421443d0
 namespace ns_Scaleform_Render_D3D1x_Texture_IsValid {

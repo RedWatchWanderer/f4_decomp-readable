@@ -6,7 +6,6 @@
 #include <stdint.h>
 
 // @f4 0x141e03cd0
-namespace ns_finishLoadedObjecthknpBreakableConstraintData {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpBreakableConstraintData_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -16,7 +15,6 @@ void finishLoadedObjecthknpBreakableConstraintData(void* apThis)
 	if (apThis)
 		hknpBreakableConstraintData_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthknpBreakableConstraintData
 
 // @f4 0x141e03cf0
 namespace ns_cleanupLoadedObjecthknpBreakableConstraintData {
@@ -55,7 +53,6 @@ void* getVtablehknpBreakableConstraintData()
 }   // namespace ns_getVtablehknpBreakableConstraintData
 
 // @f4 0x142b0f900
-namespace ns_init_hknpBreakableConstraintDataClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -73,10 +70,8 @@ void init_hknpBreakableConstraintDataClass()
     hkClass_ctor(hknpBreakableConstraintDataClass, "hknpBreakableConstraintData", hkpWrappedConstraintDataClass, 40,
                   0, 0, 0, 0, hknpBreakableConstraintData_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpBreakableConstraintDataClass
 
 // @f4 0x142b0f970
-namespace ns_init_hknpBreakableConstraintDataTypeInfo {
 extern uint64_t hknpBreakableConstraintDataTypeInfo_m_size;
 extern const char* hknpBreakableConstraintDataTypeInfo;
 extern void* hknpBreakableConstraintDataTypeInfo_m_vtable;
@@ -99,4 +94,3 @@ void init_hknpBreakableConstraintDataTypeInfo()
     hknpBreakableConstraintDataTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpBreakableConstraintData;
     hknpBreakableConstraintDataTypeInfo_m_vtable = parent;
 }
-}   // namespace ns_init_hknpBreakableConstraintDataTypeInfo

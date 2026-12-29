@@ -6,7 +6,6 @@
 #include "shared/DispatchObject.h"
 
 // @f4 0x141739870
-namespace ns_BSIDirectAtModifierSingleton_ctor {
 extern const char BSIDirectAtModifierSingleton_vftable[];
 
 DispatchObject* BSIDirectAtModifierSingleton_ctor(DispatchObject* self)
@@ -14,7 +13,6 @@ DispatchObject* BSIDirectAtModifierSingleton_ctor(DispatchObject* self)
     self->dispatch = BSIDirectAtModifierSingleton_vftable;
     return self;
 }
-}   // namespace ns_BSIDirectAtModifierSingleton_ctor
 
 // @f4 0x141739890
 namespace ns_BSIDirectAtModifierSingleton_dtor {
@@ -32,7 +30,6 @@ void BSIDirectAtModifierSingleton_dtor(LocalC* self)
 }   // namespace ns_BSIDirectAtModifierSingleton_dtor
 
 // @f4 0x1417398a0
-namespace ns_BSIDirectAtModifierSingleton_scalar_deleting_dtor {
 void BSIDirectAtModifierSingleton_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -45,4 +42,3 @@ void* BSIDirectAtModifierSingleton_scalar_deleting_dtor(void* apArg1, int apArg2
     }
     return apArg1;
 }
-}   // namespace ns_BSIDirectAtModifierSingleton_scalar_deleting_dtor

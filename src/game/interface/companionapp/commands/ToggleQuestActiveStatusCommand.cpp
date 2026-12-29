@@ -216,7 +216,6 @@ void ToggleQuestActiveStatusCommand_DoExecute(Object* apThis)
 }   // namespace ns_ToggleQuestActiveStatusCommand_DoExecute
 
 // @f4 0x1409fb8d0
-namespace ns_ToggleQuestActiveStatusCommand_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void PipboyCommand_dtor(void*, int);
@@ -236,4 +235,3 @@ void* ToggleQuestActiveStatusCommand_scalar_deleting_dtor(void* apArg1, int apAr
     }
     return apArg1;
 }
-}   // namespace ns_ToggleQuestActiveStatusCommand_scalar_deleting_dtor

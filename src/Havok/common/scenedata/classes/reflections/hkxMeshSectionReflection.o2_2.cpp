@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x142ae8f90
-namespace ns_init_hkxMeshSectionClass {
 extern unsigned char hkxMeshSectionClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkxMeshSectionClass[];
@@ -14,10 +13,8 @@ void init_hkxMeshSectionClass()
 {
     hkClass_ctor(hkxMeshSectionClass, "hkxMeshSection", hkReferencedObjectClass_2, 112, 0, 0, 0, 0, hkxMeshSectionClass_Members, 7, 0, 0, 0, 5);
 }
-}   // namespace ns_init_hkxMeshSectionClass
 
 // @f4 0x142ae9000
-namespace ns_init_hkxMeshSectionTypeInfo {
 extern const char* hkxMeshSectionTypeInfo;
 extern const char* hkxMeshSectionTypeInfo_m_scopedName;
 extern void* hkxMeshSectionTypeInfo_m_finishLoadedObjectFunction;
@@ -38,4 +35,3 @@ void init_hkxMeshSectionTypeInfo()
 	hkxMeshSectionTypeInfo_m_vtable = pType;
 	hkxMeshSectionTypeInfo_m_size = 0x70;
 }
-}   // namespace ns_init_hkxMeshSectionTypeInfo

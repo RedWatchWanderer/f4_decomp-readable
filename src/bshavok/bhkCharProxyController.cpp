@@ -116,7 +116,6 @@ void bhkCharProxyControllerCinfo_SetContactAngleSensitivityImpl(void* self, floa
 }   // namespace ns_bhkCharProxyControllerCinfo_SetContactAngleSensitivityImpl
 
 // @f4 0x141dc28c0
-namespace ns_bhkCharProxyControllerCinfo_SetPositionImpl {
 class bhkCharProxyControllerCinfo;
 
 // src: RTTI (slot 1 of bhkCharProxyControllerCinfo's vtable); the function's name is not known. Stores the 16-byte
@@ -125,7 +124,6 @@ void bhkCharProxyControllerCinfo_SetPositionImpl(bhkCharProxyControllerCinfo* ob
 {
     *reinterpret_cast<__m128*>(reinterpret_cast<char*>(object) + 0xB0) = *value;
 }
-}   // namespace ns_bhkCharProxyControllerCinfo_SetPositionImpl
 
 // @f4 0x141dc28e0
 namespace ns_bhkCharProxyControllerCinfo_SetOrientationImpl {
@@ -1730,7 +1728,6 @@ uint32_t* bhkCharProxyController_GetBodyIdImpl(IndexedSource* self, uint32_t* re
 }   // namespace ns_bhkCharProxyController_GetBodyIdImpl
 
 // @f4 0x141dc54b0
-namespace ns_bhkCharProxyController_GetBodyImpl {
 void bhkNPCollisionObject_GetBody();
 
 void bhkCharProxyController_GetBodyImpl(void)
@@ -1738,7 +1735,6 @@ void bhkCharProxyController_GetBodyImpl(void)
     bhkNPCollisionObject_GetBody();
     return;
 }
-}   // namespace ns_bhkCharProxyController_GetBodyImpl
 
 // @f4 0x141dc54c0
 namespace ns_bhkCharProxyController_SetShapeImpl {
@@ -2408,7 +2404,6 @@ void bhkCharProxyController_RotateImpl(void)
 }   // namespace ns_bhkCharProxyController_RotateImpl
 
 // @f4 0x141dc6200
-namespace ns_bhkCharProxyController_SendEventOnNonSupportContactsImpl {
 void BSTEventSource_bhkNonSupportContactEvent_RegisterSink(char* controller, void* argument);
 void BSTEventSource_bhkNonSupportContactEvent_UnregisterSink(char* controller, void* argument);
 
@@ -2423,7 +2418,6 @@ void bhkCharProxyController_SendEventOnNonSupportContactsImpl(char* base, void* 
         BSTEventSource_bhkNonSupportContactEvent_UnregisterSink(controller, argument);
     }
 }
-}   // namespace ns_bhkCharProxyController_SendEventOnNonSupportContactsImpl
 
 // @f4 0x141dc6220
 namespace ns_bhkCharProxyController_ClearPreviousStepCachedDataImpl {
@@ -2898,7 +2892,6 @@ TargetObject* BSTSmallArray_bhkCharProxyController_20_ctor(TargetObject* self) {
 }   // namespace ns_BSTSmallArray_bhkCharProxyController_20_ctor
 
 // @f4 0x141dc6c30
-namespace ns_bhkCharacterProxy_ctor {
 extern uint8_t bhkCharacterProxy_vftable[];
 extern uint32_t bhkCharacterProxy_iCount;
 void NiObject_ctor();
@@ -2914,7 +2907,6 @@ uint64_t * bhkCharacterProxy_ctor(uint64_t *self)
   bhkCharacterProxy_iCount = bhkCharacterProxy_iCount + 1;
   return self;
 }
-}   // namespace ns_bhkCharacterProxy_ctor
 
 // @f4 0x141dc6ce0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -3280,7 +3272,6 @@ void* bhkCharProxyControllerCinfo_scalar_deleting_dtor(Object* apArg1, int apArg
 }   // namespace ns_bhkCharProxyControllerCinfo_scalar_deleting_dtor
 
 // @f4 0x141dc7320
-namespace ns_bhkCharacterProxy_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -3300,7 +3291,6 @@ void* bhkCharacterProxy_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_bhkCharacterProxy_scalar_deleting_dtor
 
 // @f4 0x141dc7380
 namespace ns_hknpCharacterProxyListener_scalar_deleting_dtor {
@@ -3725,7 +3715,6 @@ uint32_t BSTArray_AddUninitialized_DeferredHkObjectInteractionsCmd(char* self)
 }   // namespace ns_BSTArray_AddUninitialized_DeferredHkObjectInteractionsCmd
 
 // @f4 0x141dc7870
-namespace ns_BSTArray_AddUninitialized_bhkCharProxyManager_HandleBumpedCharacterCmd {
 uint32_t BSTArrayBase_AddUninitialized(char*, void*, uint32_t, uint32_t);
 extern char BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 
@@ -3743,7 +3732,6 @@ uint32_t BSTArray_AddUninitialized_bhkCharProxyManager_HandleBumpedCharacterCmd(
     uint32_t result2 = BSTArrayBase_AddUninitialized((self + 0x10), &out1, value1, 0x30);
     return result2;
 }
-}   // namespace ns_BSTArray_AddUninitialized_bhkCharProxyManager_HandleBumpedCharacterCmd
 
 // @f4 0x141dc78b0
 namespace ns_BSTArray_AddUninitialized_TriggerVolumeEventCmd {
@@ -3977,14 +3965,12 @@ Obj* bhkCharacterController_GetUp(Obj* self) { return (Obj*)((char*)self + 0x1d0
 }   // namespace ns_bhkCharacterController_GetUp
 
 // @f4 0x141dc7b00
-namespace ns_bhkCharacterProxy_Gethk {
 // mov rax, qword ptr [rcx + 0x10]. // src: reasoned name
 
 void* bhkCharacterProxy_Gethk(void* self, void* a2)
 {
     return *(void* *)&((fields::bhkCharacterProxy *)self)->spProxyNP_m_pntr;
 }
-}   // namespace ns_bhkCharacterProxy_Gethk
 
 // @f4 0x141dc7b10
 namespace ns_bhkCharacterProxy_GethkBodyId {
@@ -4790,11 +4776,9 @@ void hknpCharacterProxyListener_characterCallback() {
 }   // namespace ns_hknpCharacterProxyListener_characterCallback
 
 // @f4 0x141dc8c70
-namespace ns_hknpCharacterProxyListener_characterInteractionCallback {
 // Empty stub: returns immediately without touching any state.
 void hknpCharacterProxyListener_characterInteractionCallback() {
 }
-}   // namespace ns_hknpCharacterProxyListener_characterInteractionCallback
 
 // @f4 0x141dc8c80
 namespace ns_hknpBSCharacterProxy_clearManifold {
@@ -4968,11 +4952,9 @@ void hknpBSCharacterProxy_createConstraintsFromManifold(void* self, float value,
 }   // namespace ns_hknpBSCharacterProxy_createConstraintsFromManifold
 
 // @f4 0x141dc9000
-namespace ns_hknpCharacterProxyListener_objectInteractionCallback {
 // Empty stub: returns immediately without touching any state.
 void hknpCharacterProxyListener_objectInteractionCallback() {
 }
-}   // namespace ns_hknpCharacterProxyListener_objectInteractionCallback
 
 // @f4 0x141dc9010
 namespace ns_hknpCharacterProxyListener_processConstraintsCallback {
@@ -5585,7 +5567,6 @@ void hknpBSCharacterProxy::syncBody()
 }   // namespace ns_hknpBSCharacterProxy_syncBody
 
 // @f4 0x141dc9240
-namespace ns_hknpBSCharacterProxy_syncBodyTransform {
 extern uint64_t hknpCharacterProxy_getInternals(void);
 extern void hknpCharacterProxyInternals_updatePhantom(uint64_t);
 
@@ -5600,7 +5581,6 @@ void hknpBSCharacterProxy_syncBodyTransform(int64_t self)
   hknpCharacterProxyInternals_updatePhantom((uint64_t)(internals));
   return;
 }
-}   // namespace ns_hknpBSCharacterProxy_syncBodyTransform
 
 // @f4 0x141dc9270
 namespace ns_hknpCharacterProxyListener_triggerVolumeInteractionCallback {
@@ -5639,14 +5619,12 @@ int init_ProxyControllerA()
 }   // namespace ns_init_ProxyControllerA
 
 // @f4 0x142af8c30
-namespace ns_init_ProxyControllerALock {
 extern int ProxyControllerALock_uiLockCount;
 
 void init_ProxyControllerALock()
 {
     ProxyControllerALock_uiLockCount = 0;
 }
-}   // namespace ns_init_ProxyControllerALock
 
 // @f4 0x142af8c40
 namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharProxyController {

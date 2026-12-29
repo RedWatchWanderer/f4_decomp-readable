@@ -307,7 +307,6 @@ void* NavMeshSearchFlee_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_NavMeshSearchFlee_scalar_deleting_dtor
 
 // @f4 0x142a65c70
-namespace ns_init_DEG_15_NavMeshSearchFlee {
 extern float DEG_1_NavMeshSearchFlee;
 extern float DEG_15_NavMeshSearchFlee;
 
@@ -316,10 +315,8 @@ void init_DEG_15_NavMeshSearchFlee()
 {
     DEG_15_NavMeshSearchFlee = DEG_1_NavMeshSearchFlee * 15.0f;
 }
-}   // namespace ns_init_DEG_15_NavMeshSearchFlee
 
 // @f4 0x142a65c90
-namespace ns_init_DEG_1_NavMeshSearchFlee {
 extern float DEG_TO_RAD_NavMeshSearchFlee;
 extern float DEG_1_NavMeshSearchFlee;
 
@@ -327,10 +324,8 @@ void init_DEG_1_NavMeshSearchFlee()
 {
     DEG_1_NavMeshSearchFlee = DEG_TO_RAD_NavMeshSearchFlee;
 }
-}   // namespace ns_init_DEG_1_NavMeshSearchFlee
 
 // @f4 0x142a65cb0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_NavMeshSearchFlee {
 extern float DEG_15_NavMeshSearchFlee;
 extern float fMaxAngleToConsiderForwardC_NavMeshSearchFlee;
 
@@ -338,10 +333,8 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_NavMeshSearchFlee()
 {
     fMaxAngleToConsiderForwardC_NavMeshSearchFlee = DEG_15_NavMeshSearchFlee;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_NavMeshSearchFlee
 
 // @f4 0x142a65cd0
-namespace ns_init_Movement_Constants_fSmallAngleS_NavMeshSearchFlee {
 extern float DEG_1_NavMeshSearchFlee;
 extern float fSmallAngleS_NavMeshSearchFlee;
 
@@ -349,10 +342,8 @@ void init_Movement_Constants_fSmallAngleS_NavMeshSearchFlee()
 {
     fSmallAngleS_NavMeshSearchFlee = DEG_1_NavMeshSearchFlee;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_NavMeshSearchFlee
 
 // @f4 0x142a65cf0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_NavMeshSearchFlee {
 extern float DEG_1_NavMeshSearchFlee;
 extern float fSmallAngleSpeedS_NavMeshSearchFlee;
 
@@ -360,4 +351,3 @@ void init_Movement_Constants_fSmallAngleSpeedS_NavMeshSearchFlee()
 {
     fSmallAngleSpeedS_NavMeshSearchFlee = DEG_1_NavMeshSearchFlee;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_NavMeshSearchFlee

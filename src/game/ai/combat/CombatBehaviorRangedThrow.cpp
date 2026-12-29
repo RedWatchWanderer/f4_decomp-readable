@@ -1298,7 +1298,6 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorThrow_ctor(VtableObject
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorThrow_ctor
 
 // @f4 0x14089b240
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_ctor {
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_vftable;
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
@@ -1310,7 +1309,6 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_ctor(VtableOb
     object->vtable = &CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_vftable;
     return object;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_ctor
 
 // @f4 0x14089b270
 namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextThrow {
@@ -1697,12 +1695,10 @@ void CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextThro
 }   // namespace ns_CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextThrow
 
 // @f4 0x14089b8a0
-namespace ns_CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextThrow {
 // Does nothing (an empty override or callback).
 void CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextThrow()
 {
 }
-}   // namespace ns_CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextThrow
 
 // @f4 0x14089b8b0
 namespace ns_CombatBehaviorContext_CombatBehaviorContextThrow_Enter {
@@ -2596,10 +2592,8 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_Upda
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_Update
 
 // @f4 0x14089c4c0
-namespace ns_CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextThrow {
 extern __declspec(thread) void* volatile CombatBehaviorController_pCurrentThread;
 void CreateContextNode_Throw_SyncThreadSlot() { CombatBehaviorController_pCurrentThread = CombatBehaviorController_pCurrentThread; }
-}   // namespace ns_CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextThrow
 
 // @f4 0x14089c4f0
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextThrow {
@@ -2751,7 +2745,6 @@ void init_DEG_1_CombatBehaviorRangedThrow()
 }   // namespace ns_init_DEG_1_CombatBehaviorRangedThrow
 
 // @f4 0x142a71b20
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorRangedThrow {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorRangedThrow[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2759,7 +2752,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorRangedThrow()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorRangedThrow, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorRangedThrow
 
 // @f4 0x142a71b30
 namespace ns_init_ThrowTree {
@@ -2882,13 +2874,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedThrow
 
 // @f4 0x142bc55f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedThrow {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedThrow()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedThrow
 
 // @f4 0x142bc5600
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedThrow {

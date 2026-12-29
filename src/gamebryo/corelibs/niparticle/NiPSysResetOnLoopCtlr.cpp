@@ -4,7 +4,6 @@
 #include <float.h>
 
 // @f4 0x141c77d10
-namespace ns_NiPSysResetOnLoopCtlr_LoadBinary {
 void NiTimeController_LoadBinary();
 
 void NiPSysResetOnLoopCtlr_LoadBinary(void)
@@ -12,10 +11,8 @@ void NiPSysResetOnLoopCtlr_LoadBinary(void)
     NiTimeController_LoadBinary();
     return;
 }
-}   // namespace ns_NiPSysResetOnLoopCtlr_LoadBinary
 
 // @f4 0x141c77d20
-namespace ns_NiPSysResetOnLoopCtlr_LinkObject {
 void NiTimeController_LinkObject();
 
 void NiPSysResetOnLoopCtlr_LinkObject(void)
@@ -23,10 +20,8 @@ void NiPSysResetOnLoopCtlr_LinkObject(void)
     NiTimeController_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysResetOnLoopCtlr_LinkObject
 
 // @f4 0x141c77d30
-namespace ns_NiPSysResetOnLoopCtlr_RegisterStreamables {
 void NiTimeController_RegisterStreamables();
 
 void NiPSysResetOnLoopCtlr_RegisterStreamables(void)
@@ -34,10 +29,8 @@ void NiPSysResetOnLoopCtlr_RegisterStreamables(void)
     NiTimeController_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysResetOnLoopCtlr_RegisterStreamables
 
 // @f4 0x141c77d40
-namespace ns_NiPSysResetOnLoopCtlr_SaveBinary {
 void NiTimeController_SaveBinary();
 
 void NiPSysResetOnLoopCtlr_SaveBinary(void)
@@ -45,10 +38,8 @@ void NiPSysResetOnLoopCtlr_SaveBinary(void)
     NiTimeController_SaveBinary();
     return;
 }
-}   // namespace ns_NiPSysResetOnLoopCtlr_SaveBinary
 
 // @f4 0x141c77d50
-namespace ns_NiPSysResetOnLoopCtlr_IsEqual {
 void NiTimeController_IsEqual();
 
 void NiPSysResetOnLoopCtlr_IsEqual(void)
@@ -56,7 +47,6 @@ void NiPSysResetOnLoopCtlr_IsEqual(void)
     NiTimeController_IsEqual();
     return;
 }
-}   // namespace ns_NiPSysResetOnLoopCtlr_IsEqual
 
 // @f4 0x141c77d60
 namespace ns_NiPSysResetOnLoopCtlr_CreateObject {
@@ -194,7 +184,6 @@ bool NiPSysResetOnLoopCtlr_TargetIsRequiredType(Object* object)
 }   // namespace ns_NiPSysResetOnLoopCtlr_TargetIsRequiredType
 
 // @f4 0x141c77f00
-namespace ns_CreateNS_NiPSysResetOnLoopCtlr_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysResetOnLoopCtlr_CreateObject();
 
@@ -203,10 +192,8 @@ void CreateNS_NiPSysResetOnLoopCtlr_Create(void)
     NiPSysResetOnLoopCtlr_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysResetOnLoopCtlr_Create
 
 // @f4 0x141c77f20
-namespace ns_NiPSysResetOnLoopCtlr_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -226,7 +213,6 @@ void* NiPSysResetOnLoopCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysResetOnLoopCtlr_scalar_deleting_dtor
 
 // @f4 0x141c77f80
 namespace ns_NiPSysResetOnLoopCtlr_GetRTTI {
@@ -246,7 +232,6 @@ const NiRTTI* NiPSysResetOnLoopCtlr::GetRTTI() const
 }   // namespace ns_NiPSysResetOnLoopCtlr_GetRTTI
 
 // @f4 0x142af3be0
-namespace ns_init_NiPSysResetOnLoopCtlr_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysResetOnLoopCtlr_ms_RTTI;
@@ -258,4 +243,3 @@ void init_NiPSysResetOnLoopCtlr_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysResetOnLoopCtlr_ms_RTTI, "NiPSysResetOnLoopCtlr", &NiTimeController_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysResetOnLoopCtlr_ms_RTTI

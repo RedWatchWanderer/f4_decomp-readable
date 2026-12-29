@@ -119,7 +119,6 @@ void NiTransformData::LoadBinary(NiStream& stream)
 }   // namespace ns_NiTransformData_LoadBinary
 
 // @f4 0x141c2efe0
-namespace ns_NiTransformData_LinkObject {
 void NiObject_LinkObject();
 
 void NiTransformData_LinkObject(void)
@@ -127,10 +126,8 @@ void NiTransformData_LinkObject(void)
     NiObject_LinkObject();
     return;
 }
-}   // namespace ns_NiTransformData_LinkObject
 
 // @f4 0x141c2eff0
-namespace ns_NiTransformData_RegisterStreamables {
 void NiObject_RegisterStreamables();
 
 void NiTransformData_RegisterStreamables(void)
@@ -138,7 +135,6 @@ void NiTransformData_RegisterStreamables(void)
     NiObject_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiTransformData_RegisterStreamables
 
 // @f4 0x141c2f000
 namespace ns_NiTransformData_SaveBinary {
@@ -687,7 +683,6 @@ void NiTransformData::GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTim
 }   // namespace ns_NiTransformData_GuaranteeKeysAtStartAndEnd
 
 // @f4 0x141c2f840
-namespace ns_NiTransformData_GetSequenceData {
 // rewrite: frame (insights hand-0x142105bb0)
 
 // src: PC_PDB_2019 0x141c2f840 (declaration types; members are read and written at byte offsets)
@@ -778,7 +773,6 @@ void NiTransformData_GetSequenceData(uint8_t* self, float fStartTime, float fEnd
         v4 = (uint64_t)0;
     }
 }
-}   // namespace ns_NiTransformData_GetSequenceData
 
 // @f4 0x141c2fa20
 namespace ns_NiTransformData_CleanRotAnim {
@@ -808,7 +802,6 @@ void NiTransformData_CleanRotAnim(int64_t self,int64_t pkRotKeys,uint64_t uiRotK
 }   // namespace ns_NiTransformData_CleanRotAnim
 
 // @f4 0x141c2fa70
-namespace ns_CreateNS_NiTransformData_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiTransformData_CreateObject();
 
@@ -817,10 +810,8 @@ void CreateNS_NiTransformData_Create(void)
     NiTransformData_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiTransformData_Create
 
 // @f4 0x141c2fa80
-namespace ns_NiTransformData_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -840,7 +831,6 @@ void* NiTransformData_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiTransformData_scalar_deleting_dtor
 
 // @f4 0x141c2fb70
 namespace ns_NiTransformData_GetRTTI {
@@ -860,27 +850,22 @@ const NiRTTI* NiTransformData::GetRTTI() const
 }   // namespace ns_NiTransformData_GetRTTI
 
 // @f4 0x141c2fb80
-namespace ns_NiPosKey_GetSaveFunction {
 extern void* NiAnimationKey_ms_saves_6[];
 
 void* NiPosKey_GetSaveFunction(int32_t index)
 {
     return NiAnimationKey_ms_saves_6[index];
 }
-}   // namespace ns_NiPosKey_GetSaveFunction
 
 // @f4 0x141c2fb90
-namespace ns_NiRotKey_GetSaveFunction {
 extern void* NiAnimationKey_ms_saves_12[];
 
 void* NiRotKey_GetSaveFunction(int32_t index)
 {
     return NiAnimationKey_ms_saves_12[index];
 }
-}   // namespace ns_NiRotKey_GetSaveFunction
 
 // @f4 0x142af13c0
-namespace ns_init_NiTransformData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiTransformData_ms_RTTI;
@@ -892,4 +877,3 @@ void init_NiTransformData_ms_RTTI()
 {
     NiRTTI_ctor(&NiTransformData_ms_RTTI, "NiTransformData", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_NiTransformData_ms_RTTI

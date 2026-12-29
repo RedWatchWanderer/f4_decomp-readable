@@ -17,14 +17,11 @@ void* hkAabb16_staticClass()
 }   // namespace ns_hkAabb16_staticClass
 
 // @f4 0x141a89520
-namespace ns_cleanupLoadedObjecthkAabb16 {
 void cleanupLoadedObjecthkAabb16()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkAabb16
 
 // @f4 0x142ae9130
-namespace ns_init_hkAabb16Class {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -46,4 +43,3 @@ void hkClassInit_hkAabb16()
 {
     hkClass_ctor(&hkAabb16Class, "hkAabb16", 0, 0x10, 0, 0, 0, 0, hkAabb16Class_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkAabb16Class

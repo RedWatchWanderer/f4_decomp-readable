@@ -95,14 +95,12 @@ void* hkDisplaySerializeOStream_ctor_hkArray(Object* apArg1, void* apArg2)
 }   // namespace ns_hkDisplaySerializeOStream_ctor_hkArray
 
 // @f4 0x141a90e50
-namespace ns_hkDisplaySerializeOStream_writeQuadVector4 {
 void hkOArchive_writeArrayFloat32(void*, void*, int);
 
 void hkDisplaySerializeOStream_writeQuadVector4(void* apArg1, void* apArg2)
 {
     hkOArchive_writeArrayFloat32(apArg1, apArg2, 3);
 }
-}   // namespace ns_hkDisplaySerializeOStream_writeQuadVector4
 
 // @f4 0x141a90e70
 namespace ns_hkDisplaySerializeOStream_writeTransform {
@@ -484,7 +482,6 @@ void hkDisplaySerializeOStream_writeAabb(void* apArg1, Object* apArg2)
 }   // namespace ns_hkDisplaySerializeOStream_writeAabb
 
 // @f4 0x141a91420
-namespace ns_hkDisplaySerializeOStream_computeBytesRequired_hkGeometry {
 extern uint64_t hkDisplaySerializeOStream_computeBytesRequired_hkArrayBase(uint64_t);
 
 int hkDisplaySerializeOStream_computeBytesRequired_hkGeometry(int64_t g)
@@ -494,7 +491,6 @@ int hkDisplaySerializeOStream_computeBytesRequired_hkGeometry(int64_t g)
   hkArrayBase = (int)hkDisplaySerializeOStream_computeBytesRequired_hkArrayBase((uint64_t)(g + 0x10));
   return hkArrayBase + *(int *)(g + 0x28) * 0xc + 4;
 }
-}   // namespace ns_hkDisplaySerializeOStream_computeBytesRequired_hkGeometry
 
 // @f4 0x141a91450
 namespace ns_hkDisplaySerializeOStream_computeBytesRequired_hkArrayBase {
@@ -612,7 +608,6 @@ unsigned int hkDisplaySerializeOStream::computeBytesRequired(hkDisplayGeometry* 
 }   // namespace ns_hkDisplaySerializeOStream_computeBytesRequired_hkDisplayGeometry
 
 // @f4 0x141a91580
-namespace ns_hkDisplaySerializeOStream_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -626,7 +621,6 @@ void hkDisplaySerializeOStream_operator_delete(GameObject* object, uint64_t inde
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkDisplaySerializeOStream_operator_delete
 
 // @f4 0x141a915d0
 namespace ns_hkDisplaySerializeOStream_scalar_deleting_dtor {

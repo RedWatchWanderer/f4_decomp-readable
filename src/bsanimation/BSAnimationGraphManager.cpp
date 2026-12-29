@@ -463,7 +463,6 @@ bool BSAnimationGraphManager_RemoveDependentManager(Record* context, void* const
 }   // namespace ns_BSAnimationGraphManager_RemoveDependentManager
 
 // @f4 0x141609270
-namespace ns_BSAnimationGraphManager_ProcessEvent {
 struct BSAnimationGraphManager;
 
 void BSAnimationGraphManager_SendEventToSubManagers(BSAnimationGraphManager* self, void* data);
@@ -473,7 +472,6 @@ int BSAnimationGraphManager_ProcessEvent(BSAnimationGraphManager* self, char* da
     BSAnimationGraphManager_SendEventToSubManagers(self, data + 8);
     return false;
 }
-}   // namespace ns_BSAnimationGraphManager_ProcessEvent
 
 // @f4 0x141609290
 namespace ns_BSAnimationGraphManager_SendEventToSubManagers {
@@ -963,7 +961,6 @@ bool BSAnimationGraphManager_lambda_ed61ce55_operator_call(void* context, Entry*
 }   // namespace ns_BSAnimationGraphManager_lambda_ed61ce55_operator_call
 
 // @f4 0x141609890
-namespace ns_BSAnimationGraphManager_lambda_ed61ce55_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -980,7 +977,6 @@ bool BSAnimationGraphManager_lambda_ed61ce55_helper_func_cdecl(ManagedObject* co
     }
     return true;
 }
-}   // namespace ns_BSAnimationGraphManager_lambda_ed61ce55_helper_func_cdecl
 
 // @f4 0x141609c50
 namespace ns_AllocateSufficient_BSTTuple_BSFixedString_BSScrapArrayAllocator {
@@ -1485,7 +1481,6 @@ bool PointerTable::BSTScatterTableKernel_GetAt_BSAnimationGraphManager(PointerEn
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSAnimationGraphManager
 
 // @f4 0x14160a410
-namespace ns_IsInArray_BSAnimationGraphChannel {
 int Find_BSAnimationGraphChannel(void* a, void* b, void* c, void* d);
 
 // src: reasoned; true when Find_BSAnimationGraphChannel (with a null third argument) finds an index (not -1). Name unknown.
@@ -1493,7 +1488,6 @@ bool IsInArray_BSAnimationGraphChannel(void* a, void* b, void* d)
 {
     return Find_BSAnimationGraphChannel(a, b, 0, d) != -1;
 }
-}   // namespace ns_IsInArray_BSAnimationGraphChannel
 
 // @f4 0x14160a430
 namespace ns_BSTScatterTableBase_KillTable_BSAnimationGraphLoadScrapper {
@@ -1834,7 +1828,6 @@ void* BSTArray_ctor_BShkbAnimationGraph_8(void* apArg1)
 }   // namespace ns_BSTArray_ctor_BShkbAnimationGraph_8
 
 // @f4 0x14160bdc0
-namespace ns_BSTArray_ctor_BSAnimationGraphManager {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1847,7 +1840,6 @@ void* BSTArray_ctor_BSAnimationGraphManager(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ctor_BSAnimationGraphManager
 
 // @f4 0x14160bf10
 namespace ns_BSTSmallArray_ctor_BShkbAnimationGraph {
@@ -1862,7 +1854,6 @@ void* BSTSmallArray_ctor_BShkbAnimationGraph(void* apArg1)
 }   // namespace ns_BSTSmallArray_ctor_BShkbAnimationGraph
 
 // @f4 0x14160bf80
-namespace ns_BSTTuple_BSFixedString_BSFixedString_ctor_BSAnimationGraphManager {
 void BSFixedString_ctor_2(NiObject* object1, NiObject* object2);
 
 NiObject* BSTTuple_BSFixedString_BSFixedString_ctor_BSAnimationGraphManager(NiObject* object1, NiObject* object2)
@@ -1872,7 +1863,6 @@ NiObject* BSTTuple_BSFixedString_BSFixedString_ctor_BSAnimationGraphManager(NiOb
                    reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object2) + 8));
     return object1;
 }
-}   // namespace ns_BSTTuple_BSFixedString_BSFixedString_ctor_BSAnimationGraphManager
 
 // @f4 0x14160c050
 namespace ns_BSScrapArray_dtor_BSTObjectArena {
@@ -1902,7 +1892,6 @@ void BSScrapArray_dtor_BSTObjectArena(void* self)
 }   // namespace ns_BSScrapArray_dtor_BSTObjectArena
 
 // @f4 0x14160c0b0
-namespace ns_BSTArray_BSTTuple_BSFixedString_BSFixedString_BSScrapArrayAllocator_dtor {
 extern void BSTArrayBase_dtor(uint64_t);
 extern void BSScrapArrayAllocator_Deallocate(uint64_t);
 extern void BSFixedString_dtor(uint64_t);
@@ -1929,7 +1918,6 @@ void BSTArray_BSTTuple_BSFixedString_BSFixedString_BSScrapArrayAllocator_dtor(in
   BSTArrayBase_dtor((uint64_t)(self + 0x18));
   return;
 }
-}   // namespace ns_BSTArray_BSTTuple_BSFixedString_BSFixedString_BSScrapArrayAllocator_dtor
 
 // @f4 0x14160c120
 namespace ns_BSTArray_dtor_BSTObjectArena {
@@ -2141,7 +2129,6 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSAnimationGraphMana
 }   // namespace ns_BSTSmartPointer_operator_assign_BSAnimationGraphManager
 
 // @f4 0x14160c610
-namespace ns_BSTObjectArena_scalar_deleting_dtor_BSFixedString {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(void*, int);
@@ -2161,7 +2148,6 @@ void* BSTObjectArena_scalar_deleting_dtor_BSFixedString(void* apArg1, int apArg2
     }
     return apArg1;
 }
-}   // namespace ns_BSTObjectArena_scalar_deleting_dtor_BSFixedString
 
 // @f4 0x14160c670
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSAnimationGraphLoadScrapper {
@@ -2188,7 +2174,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSAnimationGraphLoadScrapper(voi
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSAnimationGraphLoadScrapper
 
 // @f4 0x14160c6d0
-namespace ns_BSAnimationGraphManager_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSAnimationGraphManager_dtor(void*, int);
@@ -2208,7 +2193,6 @@ void* BSAnimationGraphManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSAnimationGraphManager_scalar_deleting_dtor
 
 // @f4 0x14160c730
 namespace ns_BSAnimationGraphManager_DependentManagerSmartPtr_scalar_deleting_dtor {
@@ -2621,7 +2605,6 @@ void BSTEventSinkBSActiveGraphIfInactiveEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_Clear_BSActiveGraphIfInactiveEvent
 
 // @f4 0x14160cbf0
-namespace ns_BSTArray_Clear_BSTTuple_BSFixedString_BSScrapArrayAllocator {
 void BSFixedString_dtor(uint64_t);
 void BSScrapArrayAllocator_Deallocate(uint64_t);
 
@@ -2649,7 +2632,6 @@ void BSTArray_Clear_BSTTuple_BSFixedString(int64_t self,char abFreeMemory)
   }
   return;
 }
-}   // namespace ns_BSTArray_Clear_BSTTuple_BSFixedString_BSScrapArrayAllocator
 
 // @f4 0x14160cc70
 namespace ns_BSTArray_Clear_BSTObjectArena {
@@ -2870,7 +2852,6 @@ extern "C" void BSTArray_ConstructDefaultItems_BShkbAnimationGraph(void* self, u
 }   // namespace ns_BSTArray_ConstructDefaultItems_BShkbAnimationGraph
 
 // @f4 0x14160cea0
-namespace ns_BShkbAnimationGraph_Deactivate {
 void BShkbAnimationGraph_DeactivateImpl();
 
 void BShkbAnimationGraph_Deactivate(void)
@@ -2878,7 +2859,6 @@ void BShkbAnimationGraph_Deactivate(void)
     BShkbAnimationGraph_DeactivateImpl();
     return;
 }
-}   // namespace ns_BShkbAnimationGraph_Deactivate
 
 // @f4 0x14160ceb0
 namespace ns_StaticAllocator_Deallocate_BSAnimationGraphLoadScrapper {
@@ -3275,12 +3255,10 @@ void BSAnimationGraphManager_DependentManagerSmartPtrArray::MoveItems(uint32_t d
 }   // namespace ns_BSTArray_MoveItems_BSAnimationGraphManager
 
 // @f4 0x14160d3b0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSAnimationGraphLoadScrapper {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSAnimationGraphLoadScrapper()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSAnimationGraphLoadScrapper
 
 // @f4 0x14160d3c0
 namespace ns_BSTEventSource_BSActiveGraphIfInactiveEvent_Notify {
@@ -3855,7 +3833,6 @@ Cursor* BSTObjectArena_begin_BShkbAnimationGraph(Container* container, Cursor* r
 }   // namespace ns_BSTObjectArena_begin_BShkbAnimationGraph
 
 // @f4 0x142adfef0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationGraphManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationGraphManager();
 void atexit_atonexit(void (*cleanup)());
 
@@ -3864,7 +3841,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationGraphManager()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationGraphManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationGraphManager
 
 // @f4 0x142adff00
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSAnimationGraphManager {
@@ -3875,13 +3851,11 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSAnimationGraphManager() { Subgra
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSAnimationGraphManager
 
 // @f4 0x142bfc090
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationGraphManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationGraphManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationGraphManager
 
 // @f4 0x142bfc0a0
 namespace ns_atexit_BSTSingletonImplicit_instance_BSAnimationGraphLoadScrapper {

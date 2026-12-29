@@ -155,7 +155,6 @@ uint64_t Scaleform_Render_Matrix4x4Ref_float_ctor(uint64_t self)
 }   // namespace ns_Scaleform_Render_Matrix4x4Ref_float_ctor
 
 // @f4 0x1421cc650
-namespace ns_Scaleform_Ptr_Scaleform_Render_UserDataState_Data_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_UserDataState_Data_ctor(ObjectSlot* slot, void* replacement)
@@ -165,7 +164,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_UserDataState_Data_ctor(ObjectSlot* s
     slot->object = replacement;
     return slot;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_UserDataState_Data_ctor
 
 // @f4 0x1421cc7d0
 namespace ns_Scaleform_Render_UserDataState_Data_ctor {
@@ -524,7 +522,6 @@ Handle* Scaleform_Render_TreeNodeArray_ctor(Handle* dest, const Handle* src)
 }   // namespace ns_Scaleform_Render_TreeNodeArray_ctor
 
 // @f4 0x1421cca90
-namespace ns_Scaleform_Render_Matrix3x4Ref_float_dtor {
 void Scaleform_RefCountImplCore_dtor();
 
 void Scaleform_Render_Matrix3x4Ref_float_dtor(void)
@@ -532,10 +529,8 @@ void Scaleform_Render_Matrix3x4Ref_float_dtor(void)
     Scaleform_RefCountImplCore_dtor();
     return;
 }
-}   // namespace ns_Scaleform_Render_Matrix3x4Ref_float_dtor
 
 // @f4 0x1421ccaa0
-namespace ns_Scaleform_Render_Matrix4x4Ref_float_dtor {
 void Scaleform_RefCountImplCore_dtor();
 
 void Scaleform_Render_Matrix4x4Ref_float_dtor(void)
@@ -543,7 +538,6 @@ void Scaleform_Render_Matrix4x4Ref_float_dtor(void)
     Scaleform_RefCountImplCore_dtor();
     return;
 }
-}   // namespace ns_Scaleform_Render_Matrix4x4Ref_float_dtor
 
 // @f4 0x1421ccab0
 namespace ns_Scaleform_Ptr_Scaleform_Render_UserDataState_Data_dtor {
@@ -626,7 +620,6 @@ void Scaleform_Ptr_Scaleform_Render_RectRef_float_dtor(Holder* holder)
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_RectRef_float_dtor
 
 // @f4 0x1421ccb00
-namespace ns_Scaleform_Render_RectRef_float_dtor {
 void Scaleform_RefCountImplCore_dtor();
 
 void Scaleform_Render_RectRef_float_dtor(void)
@@ -634,10 +627,8 @@ void Scaleform_Render_RectRef_float_dtor(void)
     Scaleform_RefCountImplCore_dtor();
     return;
 }
-}   // namespace ns_Scaleform_Render_RectRef_float_dtor
 
 // @f4 0x1421ccb10
-namespace ns_Scaleform_RefCountBase_Scaleform_Render_UserDataState_Data_2_dtor {
 void Scaleform_RefCountImplCore_dtor();
 
 void Scaleform_RefCountBase_Scaleform_Render_UserDataState_Data_2_dtor(void)
@@ -645,10 +636,8 @@ void Scaleform_RefCountBase_Scaleform_Render_UserDataState_Data_2_dtor(void)
     Scaleform_RefCountImplCore_dtor();
     return;
 }
-}   // namespace ns_Scaleform_RefCountBase_Scaleform_Render_UserDataState_Data_2_dtor
 
 // @f4 0x1421ccb20
-namespace ns_Scaleform_RefCountBase_Scaleform_Render_Scale9GridRect_71_dtor {
 void Scaleform_RefCountImplCore_dtor();
 
 void Scaleform_RefCountBase_Scaleform_Render_Scale9GridRect_71_dtor(void)
@@ -656,10 +645,8 @@ void Scaleform_RefCountBase_Scaleform_Render_Scale9GridRect_71_dtor(void)
     Scaleform_RefCountImplCore_dtor();
     return;
 }
-}   // namespace ns_Scaleform_RefCountBase_Scaleform_Render_Scale9GridRect_71_dtor
 
 // @f4 0x1421ccb30
-namespace ns_Scaleform_RefCountBase_Scaleform_Render_Matrix3x4_float_2_dtor {
 void Scaleform_RefCountImplCore_dtor();
 
 void Scaleform_RefCountBase_Scaleform_Render_Matrix3x4_float_2_dtor(void)
@@ -667,10 +654,8 @@ void Scaleform_RefCountBase_Scaleform_Render_Matrix3x4_float_2_dtor(void)
     Scaleform_RefCountImplCore_dtor();
     return;
 }
-}   // namespace ns_Scaleform_RefCountBase_Scaleform_Render_Matrix3x4_float_2_dtor
 
 // @f4 0x1421ccb40
-namespace ns_Scaleform_RefCountBase_Scaleform_Render_Matrix4x4_float_2_dtor {
 void Scaleform_RefCountImplCore_dtor();
 
 void Scaleform_RefCountBase_Scaleform_Render_Matrix4x4_float_2_dtor(void)
@@ -678,10 +663,8 @@ void Scaleform_RefCountBase_Scaleform_Render_Matrix4x4_float_2_dtor(void)
     Scaleform_RefCountImplCore_dtor();
     return;
 }
-}   // namespace ns_Scaleform_RefCountBase_Scaleform_Render_Matrix4x4_float_2_dtor
 
 // @f4 0x1421ccb50
-namespace ns_Scaleform_RefCountBase_Scaleform_Render_Rect_float_2_dtor {
 void Scaleform_RefCountImplCore_dtor();
 
 void Scaleform_RefCountBase_Scaleform_Render_Rect_float_2_dtor(void)
@@ -689,7 +672,6 @@ void Scaleform_RefCountBase_Scaleform_Render_Rect_float_2_dtor(void)
     Scaleform_RefCountImplCore_dtor();
     return;
 }
-}   // namespace ns_Scaleform_RefCountBase_Scaleform_Render_Rect_float_2_dtor
 
 // @f4 0x1421ccb60
 namespace ns_Scaleform_Render_UserDataState_Data_dtor {
@@ -1380,7 +1362,6 @@ void* Scaleform_Render_TreeCacheContainer_scalar_deleting_dtor(void* apArg1, int
 }   // namespace ns_Scaleform_Render_TreeCacheContainer_scalar_deleting_dtor
 
 // @f4 0x1421cd450
-namespace ns_Scaleform_Render_TreeNode_ClearProjectionMatrix3D {
 extern uint64_t Scaleform_Render_ContextImpl_Entry_getWritableData(uint64_t, uint64_t);
 extern void Scaleform_Render_StateBag_RemoveState(uint64_t, uint64_t);
 
@@ -1393,10 +1374,8 @@ void Scaleform_Render_TreeNode_ClearProjectionMatrix3D(uint64_t self)
   *(uint16_t *)(writableData + 10) = *(uint16_t *)(writableData + 10) & 0xefff;
   return;
 }
-}   // namespace ns_Scaleform_Render_TreeNode_ClearProjectionMatrix3D
 
 // @f4 0x1421cd480
-namespace ns_Scaleform_Render_TreeNode_ClearViewMatrix3D {
 extern uint64_t Scaleform_Render_ContextImpl_Entry_getWritableData(uint64_t, uint64_t);
 extern void Scaleform_Render_StateBag_RemoveState(uint64_t, uint64_t);
 
@@ -1409,7 +1388,6 @@ void Scaleform_Render_TreeNode_ClearViewMatrix3D(uint64_t self)
   *(uint16_t *)(writableData + 10) = *(uint16_t *)(writableData + 10) & 0xf7ff;
   return;
 }
-}   // namespace ns_Scaleform_Render_TreeNode_ClearViewMatrix3D
 
 // @f4 0x1421cd4b0
 namespace ns_Scaleform_Render_TreeNode_Clone {
@@ -2392,7 +2370,6 @@ const char* TreeNode::GetRendererString() const {
 }   // namespace ns_Scaleform_Render_TreeNode_GetRendererString
 
 // @f4 0x1421ce100
-namespace ns_Scaleform_Render_TreeNode_GetState {
 extern void Scaleform_Render_StateBag_GetState(uint64_t, uint64_t);
 
 void Scaleform_Render_TreeNode_GetState(uint64_t self,uint32_t state)
@@ -2403,7 +2380,6 @@ void Scaleform_Render_TreeNode_GetState(uint64_t self,uint32_t state)
                  0xffffffffU) * 8) + 0x40), (uint64_t)(state));
   return;
 }
-}   // namespace ns_Scaleform_Render_TreeNode_GetState
 
 // @f4 0x1421ce150
 namespace ns_Scaleform_Render_StateData_Interface_GetType {
@@ -2457,50 +2433,40 @@ uint32_t Scaleform_Render_State_GetType(const uint64_t* holder)
 }   // namespace ns_Scaleform_Render_State_GetType
 
 // @f4 0x1421ce170
-namespace ns_Scaleform_Render_BlendState_GetType_Static {
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int Scaleform_Render_BlendState_GetType_Static()
 {
     return 1;
 }
-}   // namespace ns_Scaleform_Render_BlendState_GetType_Static
 
 // @f4 0x1421ce180
-namespace ns_Scaleform_Render_FilterState_GetType_Static {
 // src: RTTI, NiColorInterpolator, virtual function slot 63.
 int Scaleform_Render_FilterState_GetType_Static()
 {
     return 3;
 }
-}   // namespace ns_Scaleform_Render_FilterState_GetType_Static
 
 // @f4 0x1421ce190
-namespace ns_Scaleform_Render_MaskNodeState_GetType_Static {
 // Fixed result: always reports four.
 int Scaleform_Render_MaskNodeState_GetType_Static()
 {
     return 4;
 }
-}   // namespace ns_Scaleform_Render_MaskNodeState_GetType_Static
 
 // @f4 0x1421ce1a0
-namespace ns_Scaleform_Render_OrigNodeBoundsState_GetType_Static {
 // Returns the immutable state-type discriminator for the scale-9 state.
 // src: PC_PDB_2019 0x1421ce1a0
 int Scaleform_Render_OrigNodeBoundsState_GetType_Static()
 {
     return 10;
 }
-}   // namespace ns_Scaleform_Render_OrigNodeBoundsState_GetType_Static
 
 // @f4 0x1421ce1b0
-namespace ns_Scaleform_Render_ProjectionMatrix3DState_GetType_Static {
 // Returns the static StateType for ProjectionMatrix3DState.
 int Scaleform_Render_ProjectionMatrix3DState_GetType_Static()
 {
     return 6;
 }
-}   // namespace ns_Scaleform_Render_ProjectionMatrix3DState_GetType_Static
 
 // @f4 0x1421ce1c0
 namespace ns_Scaleform_Render_Scale9State_GetType_Static {
@@ -3722,7 +3688,6 @@ namespace Scaleform { namespace Render
 }   // namespace ns_Scaleform_Render_TreeNode_SetBlendMode
 
 // @f4 0x1421cee90
-namespace ns_Scaleform_Render_TreeNode_SetEdgeAAMode {
 extern uint64_t Scaleform_Render_ContextImpl_Entry_getWritableData(uint64_t, uint64_t);
 
 void Scaleform_Render_TreeNode_SetEdgeAAMode(uint64_t self,uint32_t edgeAA)
@@ -3740,7 +3705,6 @@ void Scaleform_Render_TreeNode_SetEdgeAAMode(uint64_t self,uint32_t edgeAA)
   }
   return;
 }
-}   // namespace ns_Scaleform_Render_TreeNode_SetEdgeAAMode
 
 // @f4 0x1421cf000
 namespace ns_Scaleform_Render_TreeNode_SetMaskNode {
@@ -4726,7 +4690,6 @@ void Scaleform_Render_TreeNodeArray_allocByCapacity(uint64_t self,int64_t capaci
 }   // namespace ns_Scaleform_Render_TreeNodeArray_allocByCapacity
 
 // @f4 0x1421cfc50
-namespace ns_Scaleform_Render_TreeNode_appendAncestorMatrices {
 extern void Scaleform_Render_Matrix2x4_float_Append(uint64_t, uint64_t);
 
 void Scaleform_Render_TreeNode_appendAncestorMatrices(int64_t self,uint64_t m)
@@ -4741,7 +4704,6 @@ void Scaleform_Render_TreeNode_appendAncestorMatrices(int64_t self,uint64_t m)
   }
   return;
 }
-}   // namespace ns_Scaleform_Render_TreeNode_appendAncestorMatrices
 
 // @f4 0x1421cfd30
 namespace ns_Scaleform_Render_TreeNode_NodeData_expandByFilterBounds_bool {
@@ -5030,7 +4992,6 @@ bool Scaleform_Render_TreeNode_removeThisAsMaskOwner(AllocContext* self)
 }   // namespace ns_Scaleform_Render_TreeNode_removeThisAsMaskOwner
 
 // @f4 0x1421d02c0
-namespace ns_Scaleform_Render_TreeNode_setThisAsMaskOwner {
 extern uint8_t Scaleform_Render_Internal_MaskOwnerState_InterfaceImpl[];
 extern uint64_t Scaleform_Render_ContextImpl_Entry_getWritableData(uint64_t, uint64_t);
 extern void Scaleform_Render_StateBag_SetStateVoid(uint64_t, uint64_t, uint64_t);
@@ -5046,7 +5007,6 @@ uint8_t Scaleform_Render_TreeNode_setThisAsMaskOwner(uint64_t self,int64_t thisD
   *(uint16_t *)(thisData + 10) = *(uint16_t *)(thisData + 10) | 0x10;
   return 1;
 }
-}   // namespace ns_Scaleform_Render_TreeNode_setThisAsMaskOwner
 
 // @f4 0x1421d0320
 namespace ns_Scaleform_Render_TreeContainer_NodeData_updateCache {

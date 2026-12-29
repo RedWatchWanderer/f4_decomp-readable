@@ -8,7 +8,6 @@
 #include <string.h>
 
 // @f4 0x1425f2290
-namespace ns_bnet_IHeap_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -19,4 +18,3 @@ void bnet_IHeap_dtor(void* self)
 {
     *(void**)self = bnet_IHeap_vftable;
 }
-}   // namespace ns_bnet_IHeap_dtor

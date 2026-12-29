@@ -640,7 +640,6 @@ void ReceiverData::UpdateStaticHandle(float afStaticLevel)
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
 // @f4 0x140cc44d0
-namespace ns_CanPipboyDetect {
 float BGSAudio_QPipboyRadioMinFrequency(); // minimum
 float BGSAudio_QPipboyRadioMaxFrequency(); // maximum
 
@@ -649,10 +648,8 @@ bool CanPipboyDetect(float value)
 {
     return value >= BGSAudio_QPipboyRadioMinFrequency() && value <= BGSAudio_QPipboyRadioMaxFrequency();
 }
-}   // namespace ns_CanPipboyDetect
 
 // @f4 0x140cc5dd0
-namespace ns_CalcSignalLevel {
 extern float real_3f800000;
 extern float fRadioMinSignalLevel_uValue_str;
 
@@ -679,7 +676,6 @@ float CalcSignalLevel(float x, float aInnerRad, float aOuterRad)
     }
     return result;
 }
-}   // namespace ns_CalcSignalLevel
 
 // @f4 0x140cc79a0
 namespace ns_RadioManager_lambda_5df70e84_operator_call {

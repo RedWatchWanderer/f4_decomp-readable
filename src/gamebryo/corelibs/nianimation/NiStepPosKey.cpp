@@ -285,7 +285,6 @@ void NiStepPosKey_FillDerivedVals()
 }   // namespace ns_NiStepPosKey_FillDerivedVals
 
 // @f4 0x142af2190
-namespace ns_init_theNiStepPosKeyautoloader {
 extern uint32_t NiStepPosKeyautoloaderresult;
 uint32_t NiStepPosKey_RegisterLoader();
 
@@ -293,4 +292,3 @@ void init_theNiStepPosKeyautoloader()
 {
     NiStepPosKeyautoloaderresult = NiStepPosKey_RegisterLoader();
 }
-}   // namespace ns_init_theNiStepPosKeyautoloader

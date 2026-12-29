@@ -180,7 +180,6 @@ void* hkRootLevelContainer::findObjectByName(const char* objectName, const void*
 }   // namespace ns_hkRootLevelContainer_findObjectByName
 
 // @f4 0x141749080
-namespace ns_hasRootLevelContainer {
 extern uint64_t hkClass_getName(uint64_t);
 extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 
@@ -193,7 +192,6 @@ bool hasRootLevelContainer(int64_t top)
   strCmp = (int)hkString_strCmp((uint64_t)(name), (uint64_t)("hkRootLevelContainer"));
   return strCmp == 0;
 }
-}   // namespace ns_hasRootLevelContainer
 
 // @f4 0x1417492a0
 namespace ns_hkRootLevelContainer_NamedVariant_dtor {
@@ -446,7 +444,6 @@ void hkRootLevelContainer_NamedVariant_set(Obj* self, void* a, void* b, void* c)
 }   // namespace ns_hkRootLevelContainer_NamedVariant_set_hkClass
 
 // @f4 0x142ae17f0
-namespace ns_init_register_hasRootLevelContainer {
 extern unsigned char register_hasRootLevelContainer[];
 void hasRootLevelContainer();
 void hkContentPredicate_ctor(void*, int, const char*, void (*)());
@@ -455,4 +452,3 @@ void init_register_hasRootLevelContainer()
 {
     hkContentPredicate_ctor(register_hasRootLevelContainer, 0x14, "hasRootLevelContainer", hasRootLevelContainer);
 }
-}   // namespace ns_init_register_hasRootLevelContainer

@@ -531,9 +531,7 @@ Object2* BGSPrimitiveSphere_MakeMultiBoundShape(BGSPrimitiveSphere* apThis)
 }   // namespace ns_BGSPrimitiveSphere_MakeMultiBoundShape
 
 // @f4 0x1401bcd10
-namespace ns_NiPointer_BSFadeNode_ctor {
 void* NiPointer_BSFadeNode_ctor(void** self) { *self = NULL; return self; }
-}   // namespace ns_NiPointer_BSFadeNode_ctor
 
 // @f4 0x1401bcd20
 namespace ns_NiPointer_BSPortalSharedNode_ctor {
@@ -674,7 +672,6 @@ extern "C" void BSPortal_dtor(Object* self)
 }   // namespace ns_BSPortal_dtor
 
 // @f4 0x1401bcf90
-namespace ns_BSOcclusionShape_operator_new {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
@@ -687,7 +684,6 @@ void* BSOcclusionShape_operator_new(uint64_t size)
     }
     return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 16, true);
 }
-}   // namespace ns_BSOcclusionShape_operator_new
 
 // @f4 0x1401bcfe0
 namespace ns_BSOcclusionShape_operator_delete {
@@ -1116,14 +1112,12 @@ const NiRTTI* BSPortal::GetRTTI() const
 }   // namespace ns_BSPortal_GetRTTI
 
 // @f4 0x1401bd440
-namespace ns_BGSPrimitive_MakeMultiBoundShape {
 class BGSPrimitive;
 
 int BGSPrimitive_MakeMultiBoundShape(const BGSPrimitive*)
 {
     return 0;
 }
-}   // namespace ns_BGSPrimitive_MakeMultiBoundShape
 
 // @f4 0x1401bd450
 namespace ns_BSMultiBoundSphere_QMultiBoundRadius {

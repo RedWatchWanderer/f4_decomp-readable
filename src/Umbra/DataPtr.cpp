@@ -45,7 +45,6 @@ bool Umbra_DataPtr_operator_not(Obj* self) { return self->m_value == 0; }
 }   // namespace ns_Umbra_DataPtr_operator_not
 
 // @f4 0x1428a3c90
-namespace ns_Umbra_DataPtr_getAddr {
 // Returns base + the offset at the start of the record, or null when the offset is 0.
 char* Umbra_DataPtr_getAddr(const uint32_t* record, char* base)
 {
@@ -55,10 +54,8 @@ char* Umbra_DataPtr_getAddr(const uint32_t* record, char* base)
     }
     return base + offset;
 }
-}   // namespace ns_Umbra_DataPtr_getAddr
 
 // @f4 0x1428a3ca0
-namespace ns_Umbra_DataPtr_getAddr_2 {
 // Returns base + the offset at the start of the record, or null when the offset is 0.
 char* Umbra_DataPtr_getAddr_2(const uint32_t* record, char* base)
 {
@@ -68,7 +65,6 @@ char* Umbra_DataPtr_getAddr_2(const uint32_t* record, char* base)
     }
     return base + offset;
 }
-}   // namespace ns_Umbra_DataPtr_getAddr_2
 
 // @f4 0x1428a3cb0
 namespace ns_Umbra_DataPtr_getAddrNoCheck {

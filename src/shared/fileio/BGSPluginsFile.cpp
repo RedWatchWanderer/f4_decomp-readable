@@ -418,7 +418,6 @@ uint32_t BSFixedStringArray::AddUninitialized()
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x140046b00
-namespace ns_BSSystemFile_Flush {
 extern "C" uint32_t BSSystemFile_DoFlush();
 
 void BSSystemFile_Flush(uint32_t* self)
@@ -426,10 +425,8 @@ void BSSystemFile_Flush(uint32_t* self)
     uint32_t v = BSSystemFile_DoFlush();
     *self = (*self & 0x80000000u) | v;
 }
-}   // namespace ns_BSSystemFile_Flush
 
 // @f4 0x140046b70
-namespace ns_BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF {
 class FixedStringBuffer260;
 int BSStringT_char_260_FixedLengthMemoryManagementPol_VSPrintF(FixedStringBuffer260* output, const char* format, va_list args);
 
@@ -442,7 +439,6 @@ int FormatFixedString260(FixedStringBuffer260* output, const char* format, ...)
     va_end(args);
     return length;
 }
-}   // namespace ns_BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF
 
 // @f4 0x140046bc0
 namespace ns_BSStringT_char_260_FixedLengthMemoryManagementPol_VSPrintF {
@@ -509,7 +505,6 @@ void BSSystemFile_Write(S* self)
 }   // namespace ns_BSSystemFile_Write
 
 // @f4 0x1429a2790
-namespace ns_init_strPluginsFileHeader {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -530,7 +525,6 @@ void InitINISetting_strPluginsFileHeader_General()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_strPluginsFileHeader);
 }
-}   // namespace ns_init_strPluginsFileHeader
 
 // @f4 0x142b52770
 namespace ns_atexit_strPluginsFileHeader {

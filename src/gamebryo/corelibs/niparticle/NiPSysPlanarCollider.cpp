@@ -115,7 +115,6 @@ struct Stream{void* NiStream_GetObjectFromLinkID();};struct Controller{void* fie
 }   // namespace ns_NiPSysPlanarCollider_LinkObject
 
 // @f4 0x141c75460
-namespace ns_NiPSysPlanarCollider_RegisterStreamables {
 void NiPSysCollider_RegisterStreamables();
 
 void NiPSysPlanarCollider_RegisterStreamables(void)
@@ -123,7 +122,6 @@ void NiPSysPlanarCollider_RegisterStreamables(void)
     NiPSysCollider_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysPlanarCollider_RegisterStreamables
 
 // @f4 0x141c75470
 namespace ns_NiPSysPlanarCollider_SaveBinary {
@@ -356,7 +354,6 @@ void NiPSysPlanarCollider_ProcessClone(Owner* self, NiCloningProcess* cloning)
 }   // namespace ns_NiPSysPlanarCollider_ProcessClone
 
 // @f4 0x141c76b40
-namespace ns_CreateNS_NiPSysPlanarCollider_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysPlanarCollider_CreateObject();
 
@@ -365,7 +362,6 @@ void CreateNS_NiPSysPlanarCollider_Create(void)
     NiPSysPlanarCollider_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysPlanarCollider_Create
 
 // @f4 0x141c76b50
 namespace ns_NiPSysCollider_dtor {
@@ -432,7 +428,6 @@ extern "C" void NiPSysPlanarCollider_dtor(NiRefObject* self)
 }   // namespace ns_NiPSysPlanarCollider_dtor
 
 // @f4 0x141c76bd0
-namespace ns_NiPSysPlanarCollider_operator_new {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -448,10 +443,8 @@ void* NiPSysPlanarCollider_operator_new(size_t bytes)
 
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 16, true);
 }
-}   // namespace ns_NiPSysPlanarCollider_operator_new
 
 // @f4 0x141c76c20
-namespace ns_NiPSysPlanarCollider_operator_delete {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -467,7 +460,6 @@ void NiPSysPlanarCollider_operator_delete(void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
 }
-}   // namespace ns_NiPSysPlanarCollider_operator_delete
 
 // @f4 0x141c76c60
 namespace ns_NiPSysPlanarCollider_scalar_deleting_dtor {
@@ -562,7 +554,6 @@ static_assert(offsetof(Unk, unk20) == 0x20, "field at 0x20");
 }   // namespace ns_NiPSysModifier_GetSystemPointer
 
 // @f4 0x142af3a90
-namespace ns_init_NiPSysPlanarCollider_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysPlanarCollider_ms_RTTI;
@@ -574,4 +565,3 @@ void init_NiPSysPlanarCollider_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysPlanarCollider_ms_RTTI, "NiPSysPlanarCollider", &NiPSysCollider_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysPlanarCollider_ms_RTTI

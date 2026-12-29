@@ -167,7 +167,6 @@ void Scaleform_Ptr_Scaleform_Render_DepthStencilSurface_dtor_Ptr::Scaleform_Ptr_
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_DepthStencilSurface_dtor
 
 // @f4 0x14233cdc0
-namespace ns_Scaleform_RefCountBase_Scaleform_Render_RenderBufferManager_72_dtor {
 void Scaleform_RefCountImplCore_dtor();
 
 void Scaleform_RefCountBase_Scaleform_Render_RenderBufferManager_72_dtor(void)
@@ -175,7 +174,6 @@ void Scaleform_RefCountBase_Scaleform_Render_RenderBufferManager_72_dtor(void)
     Scaleform_RefCountImplCore_dtor();
     return;
 }
-}   // namespace ns_Scaleform_RefCountBase_Scaleform_Render_RenderBufferManager_72_dtor
 
 // @f4 0x14233cdd0
 namespace ns_Scaleform_Render_RBGenericImpl_DepthStencilBuffer_dtor {
@@ -570,15 +568,12 @@ void Scaleform_Render_RBGenericImpl_RenderTarget_AddRef(Record* record)
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_AddRef
 
 // @f4 0x14233d130
-namespace ns_Scaleform_Render_Size_unsigned_long_Area {
 // src: REASONED returns the low 32 bits of the product of the two components.
 uint32_t MultiplyTwoComponents(const uint32_t* components) {
     return components[1] * components[0];
 }
-}   // namespace ns_Scaleform_Render_Size_unsigned_long_Area
 
 // @f4 0x14233d140
-namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_BeginFrame {
 void Scaleform_Render_RBGenericImpl_RenderBufferManager_evictOverReuseLimit(void*, int);
 
 void Scaleform_Render_RBGenericImpl_RenderBufferManager_BeginFrame(void* apArg1)
@@ -586,10 +581,8 @@ void Scaleform_Render_RBGenericImpl_RenderBufferManager_BeginFrame(void* apArg1)
     Scaleform_Render_RBGenericImpl_RenderBufferManager_evictOverReuseLimit(apArg1, 6);
     Scaleform_Render_RBGenericImpl_RenderBufferManager_evictOverReuseLimit(apArg1, 4);
 }
-}   // namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_BeginFrame
 
 // @f4 0x14233d180
-namespace ns_Scaleform_Ptr_Scaleform_Render_TextureManager_Clear {
 extern "C" {
     void Scaleform_RefCountImpl_Release(void* param);
 }
@@ -601,7 +594,6 @@ void Scaleform_Ptr_Scaleform_Render_TextureManager_Clear(void** param) {
     }
     *param = nullptr;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_TextureManager_Clear
 
 // @f4 0x14233d470
 namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_CreateRenderTarget {
@@ -1152,7 +1144,6 @@ void Scaleform_List_PushFront_RBGenericImpl_Node::Scaleform_List_PushFront_RBGen
 }   // namespace ns_Scaleform_List_PushFront_RBGenericImpl
 
 // @f4 0x14233d9a0
-namespace ns_Scaleform_List_PushListToFront {
 void Scaleform_List_PushListToFront(uint64_t self, uint64_t src)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(src + 0x8);
@@ -1168,7 +1159,6 @@ void Scaleform_List_PushListToFront(uint64_t self, uint64_t src)
         *reinterpret_cast<uint64_t*>(self + 0x8) = value1;
     }
 }
-}   // namespace ns_Scaleform_List_PushListToFront
 
 // @f4 0x14233d9d0
 namespace ns_Scaleform_Render_RBGenericImpl_DepthStencilBuffer_Release {
@@ -1628,7 +1618,6 @@ void Scaleform_ListNode_Scaleform_Render_RBGenericImpl_CacheData_RemoveNode(List
 }   // namespace ns_Scaleform_ListNode_Scaleform_Render_RBGenericImpl_CacheData_RemoveNode
 
 // @f4 0x14233db30
-namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_Reset {
 void Scaleform_Render_RBGenericImpl_RenderBufferManager_evictAll(void*, int);
 
 void Scaleform_Render_RBGenericImpl_RenderBufferManager_Reset(void* apArg1)
@@ -1639,7 +1628,6 @@ void Scaleform_Render_RBGenericImpl_RenderBufferManager_Reset(void* apArg1)
     Scaleform_Render_RBGenericImpl_RenderBufferManager_evictAll(apArg1, 5);
     Scaleform_Render_RBGenericImpl_RenderBufferManager_evictAll(apArg1, 6);
 }
-}   // namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_Reset
 
 // @f4 0x14233dbf0
 namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_SetInUse {
@@ -2433,7 +2421,6 @@ int Scaleform_Render_RBGenericImpl_RenderTarget_onEvict(Object* apArg1)
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_onEvict
 
 // @f4 0x14233e440
-namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_reserveSpace {
 bool Scaleform_Render_RBGenericImpl_RenderBufferManager_evictUntilAvailable(uint8_t *, uint32_t, uint64_t);
 uint8_t * Scaleform_Render_RBGenericImpl_RenderBufferManager_findMatch(uint8_t *, uint32_t, uint8_t *, uint32_t, uint32_t);
 
@@ -2484,4 +2471,3 @@ uint32_t Scaleform_Render_RBGenericImpl_RenderBufferManager_reserveSpace(uint8_t
     }
     return 0;
 }
-}   // namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_reserveSpace

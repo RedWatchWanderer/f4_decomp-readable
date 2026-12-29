@@ -44,7 +44,6 @@ void* Scaleform_GFx_Stream_ctor_File(Stream* apThis, void* pinput, void* pheap, 
 }   // namespace ns_Scaleform_GFx_Stream_ctor_File
 
 // @f4 0x1422f9df0
-namespace ns_Scaleform_GFx_Stream_ctor_uchar {
 // src: PC_PDB_2019 0x1422f9df0 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t Scaleform_GFx_Stream_vftable[];
@@ -94,7 +93,6 @@ uint8_t* Scaleform_GFx_Stream_ctor_uchar(uint8_t* self, uint64_t pbuffer, uint32
     *(uint32_t*)(self + 0x54) = t0;
     return self;
 }
-}   // namespace ns_Scaleform_GFx_Stream_ctor_uchar
 
 // @f4 0x1422f9f80
 namespace ns_Scaleform_GFx_Stream_dtor {
@@ -550,13 +548,11 @@ void Stream::Initialize(File* pinput, Log* plog, ParseControl* pparseControl)
 }   // namespace ns_Scaleform_GFx_Stream_Initialize
 
 // @f4 0x1422fa2f0
-namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_Stream_IsVerboseActionErrors {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_LogBase_Scaleform_GFx_Stream_IsVerboseActionErrors()
 {
     return true;
 }
-}   // namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_Stream_IsVerboseActionErrors
 
 // @f4 0x1422fa300
 namespace ns_Scaleform_GFx_Stream_IsVerboseParse {
@@ -868,14 +864,12 @@ int Stream::OpenTag() {
 }   // namespace ns_Scaleform_GFx_Stream_OpenTag
 
 // @f4 0x1422fa580
-namespace ns_Scaleform_GFx_Stream_PopulateBuffer1 {
 void Scaleform_GFx_Stream_PopulateBuffer(void*, int);
 
 void Scaleform_GFx_Stream_PopulateBuffer1(void* apArg1)
 {
     Scaleform_GFx_Stream_PopulateBuffer(apArg1, 1);
 }
-}   // namespace ns_Scaleform_GFx_Stream_PopulateBuffer1
 
 // @f4 0x1422fa6c0
 namespace ns_Scaleform_ArrayData_PushBack_char {
@@ -2047,7 +2041,6 @@ void Scaleform::GFx::Stream::ReadRect(Render::Rect<float>* pr)
 }   // namespace ns_Scaleform_GFx_Stream_ReadRect
 
 // @f4 0x1422fb440
-namespace ns_Scaleform_GFx_Stream_ReadRgb {
 extern void Scaleform_GFx_Stream_PopulateBuffer(uint64_t, uint64_t);
 
 void Scaleform_GFx_Stream_ReadRgb(int64_t self,uint8_t *pc)
@@ -2078,10 +2071,8 @@ void Scaleform_GFx_Stream_ReadRgb(int64_t self,uint8_t *pc)
   pc[3] = 0xff;
   return;
 }
-}   // namespace ns_Scaleform_GFx_Stream_ReadRgb
 
 // @f4 0x1422fb4f0
-namespace ns_Scaleform_GFx_Stream_ReadRgba {
 extern void Scaleform_GFx_Stream_PopulateBuffer(uint64_t, uint64_t);
 extern void Scaleform_GFx_Stream_ReadRgb(void);
 
@@ -2099,7 +2090,6 @@ void Scaleform_GFx_Stream_ReadRgba(int64_t self,int64_t pc)
   *(uint8_t *)(pc + 3) = value1;
   return;
 }
-}   // namespace ns_Scaleform_GFx_Stream_ReadRgba
 
 // @f4 0x1422fb540
 namespace ns_Scaleform_GFx_Stream_ReadS32 {
@@ -2186,7 +2176,6 @@ long Scaleform::GFx::Stream::ReadS32()
 }   // namespace ns_Scaleform_GFx_Stream_ReadS32
 
 // @f4 0x1422fb5b0
-namespace ns_Scaleform_GFx_Stream_ReadSInt {
 uint32_t Scaleform_GFx_Stream_ReadUInt();
 
 uint32_t Scaleform_GFx_Stream_ReadSInt(uint32_t unused, uint32_t bit)
@@ -2197,10 +2186,8 @@ uint32_t Scaleform_GFx_Stream_ReadSInt(uint32_t unused, uint32_t bit)
         mask |= 0xFFFFFFFFu << bit;
     return mask;
 }
-}   // namespace ns_Scaleform_GFx_Stream_ReadSInt
 
 // @f4 0x1422fb5e0
-namespace ns_Scaleform_GFx_StreamContext_ReadSInt {
 uint32_t Scaleform_GFx_StreamContext_ReadUInt();
 
 uint32_t Scaleform_GFx_StreamContext_ReadSInt(uint32_t unused, uint32_t bit)
@@ -2211,7 +2198,6 @@ uint32_t Scaleform_GFx_StreamContext_ReadSInt(uint32_t unused, uint32_t bit)
         mask |= 0xFFFFFFFFu << bit;
     return mask;
 }
-}   // namespace ns_Scaleform_GFx_StreamContext_ReadSInt
 
 // @f4 0x1422fb900
 namespace ns_Scaleform_GFx_Stream_ReadStringWithLength_MemoryHeap {
@@ -3065,7 +3051,6 @@ void ArrayDataBase<char, AllocatorGH<char, 2>, ArrayDefaultPolicy>::Reserve(cons
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_char
 
 // @f4 0x1422fc0c0
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_char {
 extern "C" void Scaleform_ArrayDataBase_Reserve_char(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -3078,7 +3063,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
     }
     self->size = newSize;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_char
 
 // @f4 0x1422fc120
 namespace ns_Scaleform_GFx_Stream_SetPosition {

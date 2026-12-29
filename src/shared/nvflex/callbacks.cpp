@@ -146,7 +146,6 @@ void init_NVFlex_default_collisionDistance_callbacks()
 }   // namespace ns_init_NVFlex_default_collisionDistance_callbacks
 
 // @f4 0x1429bd1b0
-namespace ns_init_NVFlex_default_gravity_callbacks {
 extern float fHk2BSScaleSC_callbacks;
 extern float real_c11cf5c3;
 extern float default_gravity_callbacks;
@@ -155,7 +154,6 @@ void init_NVFlex_default_gravity_callbacks()
 {
 	default_gravity_callbacks = real_c11cf5c3 * fHk2BSScaleSC_callbacks;
 }
-}   // namespace ns_init_NVFlex_default_gravity_callbacks
 
 // @f4 0x1429bd1d0
 namespace ns_init_NVFlex_default_maxSpeed_callbacks {
@@ -251,13 +249,11 @@ void init_bhkConvert_vHk2BSScaleSC_callbacks()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_callbacks
 
 // @f4 0x142b60b90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_callbacks {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_callbacks()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_callbacks
 
 // @f4 0x142b60ba0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_callbacks {

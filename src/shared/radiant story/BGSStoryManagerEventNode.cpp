@@ -357,7 +357,6 @@ void *FactoryStub::ConstructStoryManagerEventNodeFactory(unsigned int mode)
 }   // namespace ns_ConcreteObjectFormFactory_scalar_deleting_dtor_BGSStoryManagerEventNode
 
 // @f4 0x1407f1c60
-namespace ns_BGSStoryManagerEventNode_scalar_deleting_dtor {
 void BGSStoryManagerNodeBase_ClearData(void* object);
 extern const void* const BGSStoryManagerEventNode_vftable[];
 void BGSStoryManagerBranchNode_dtor(void* object);
@@ -379,7 +378,6 @@ void* DeleteBGSStoryManagerEventNode(void* object, uint32_t flags) {
     }
     return object;
 }
-}   // namespace ns_BGSStoryManagerEventNode_scalar_deleting_dtor
 
 // @f4 0x1407f1cd0
 namespace ns_ConcreteFormFactory_BGSStoryManagerEventNode_118_Create {

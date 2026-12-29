@@ -13586,14 +13586,12 @@ bool Cmd_GetVATSTargetLimbVisible_Eval(ConditionCheckParams& params, void* param
 }   // namespace ns_Script_GetVATSTargetLimbVisibleConditionFunction
 
 // @f4 0x1404d1550
-namespace ns_Script_GetXPForNextLevelConditionFunction {
 // Clears the result and returns true.
 bool Script_GetXPForNextLevelConditionFunction(void* unk1, void* unk2, void* unk3, float* result)
 {
     *result = 0.0f;
     return true;
 }
-}   // namespace ns_Script_GetXPForNextLevelConditionFunction
 
 // @f4 0x1404d1560
 namespace ns_Script_GetIgnoreCrimeConditionFunction {

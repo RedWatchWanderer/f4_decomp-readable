@@ -181,7 +181,6 @@ void BSEffectShaderPropertyFloatController_LinkObject(BSEffectShaderPropertyFloa
 }   // namespace ns_BSEffectShaderPropertyFloatController_LinkObject
 
 // @f4 0x1428c5cd0
-namespace ns_BSEffectShaderPropertyFloatController_RegisterStreamables {
 void NiFloatInterpController_RegisterStreamables();
 
 void BSEffectShaderPropertyFloatController_RegisterStreamables(void)
@@ -189,7 +188,6 @@ void BSEffectShaderPropertyFloatController_RegisterStreamables(void)
     NiFloatInterpController_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSEffectShaderPropertyFloatController_RegisterStreamables
 
 // @f4 0x1428c5ce0
 namespace ns_BSEffectShaderPropertyFloatController_SaveBinary {
@@ -470,7 +468,6 @@ bool Controller::BSEffectShaderPropertyFloatController_InterpTargetIsCorrectType
 }   // namespace ns_BSEffectShaderPropertyFloatController_InterpTargetIsCorrectType
 
 // @f4 0x1428c6000
-namespace ns_BSEffectShaderPropertyFloatController_GetTargetFloatValue {
 extern unsigned char BSEffectShaderPropertyFloatController_uiFloatOffsetTableA[];
 
 uint32_t BSEffectShaderPropertyFloatController_GetTargetFloatValue(uint64_t self, uint64_t fValue)
@@ -483,7 +480,6 @@ uint32_t BSEffectShaderPropertyFloatController_GetTargetFloatValue(uint64_t self
     *reinterpret_cast<uint32_t*>(fValue) = value5;
     return value5;
 }
-}   // namespace ns_BSEffectShaderPropertyFloatController_GetTargetFloatValue
 
 // @f4 0x1428c6030
 namespace ns_CreateNS_BSEffectShaderPropertyFloatController_Create {
@@ -674,7 +670,6 @@ void BSEffectShaderPropertyFloatController_SetType(UnkObject* self, int value) {
 }   // namespace ns_BSEffectShaderPropertyFloatController_SetType
 
 // @f4 0x142b4fbe0
-namespace ns_init_BSEffectShaderPropertyFloatController_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSEffectShaderPropertyFloatController_ms_RTTI;
@@ -686,4 +681,3 @@ void init_BSEffectShaderPropertyFloatController_ms_RTTI()
 {
     NiRTTI_ctor(&BSEffectShaderPropertyFloatController_ms_RTTI, "BSEffectShaderPropertyFloatController", &NiFloatInterpController_ms_RTTI);
 }
-}   // namespace ns_init_BSEffectShaderPropertyFloatController_ms_RTTI

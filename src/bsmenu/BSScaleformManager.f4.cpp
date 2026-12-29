@@ -786,11 +786,9 @@ SettingT<INISettingCollection> sFontConfigFile("sFontConfigFile:Fonts", "Interfa
 }   // namespace ns_init_sFontConfigFile
 
 // @f4 0x142c01220
-namespace ns_atexit_bFileUncacheOnMenuOpen {
 // src: PC_PDB_2019 0x142b15540: bFileUncacheOnMenuOpen. One definition, two functions: its dynamic initializer 0x142b15540 and its atexit
 // destructor 0x142c01220.
 SettingT<INISettingCollection> bFileUncacheOnMenuOpen("bFileUncacheOnMenuOpen:Interface", false);
-}   // namespace ns_atexit_bFileUncacheOnMenuOpen
 
 // @f4 0x142c01260
 namespace ns_atexit_fDebugFontSize {

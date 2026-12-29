@@ -752,14 +752,12 @@ void hkbEventProperty_setPayload(hkbEventProperty* self, hkbEventPayload* payloa
 }   // namespace ns_hkbEventProperty_setPayload
 
 // @f4 0x142a6c560
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSGamebryoSequenceGeneratorHolderSingle {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGamebryoSequenceGeneratorHolderSingle;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BGSGamebryoSequenceGeneratorHolderSingle(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGamebryoSequenceGeneratorHolderSingle);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSGamebryoSequenceGeneratorHolderSingle
 
 // @f4 0x142a6c570
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGamebryoSequenceGeneratorHolderSingle {

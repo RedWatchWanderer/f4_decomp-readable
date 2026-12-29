@@ -156,7 +156,6 @@ void hkCompressedMassProperties::unpack(hkDiagonalizedMassProperties* props) con
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x14174e830
-namespace ns_hkIntVector_setBroadcast_3 {
 // src: PC_PDB_2019 0x14174e830
 // The helper has no name in the development build's symbols; it stores the
 // fourth component of a four-float vector into every lane of another.
@@ -165,10 +164,8 @@ extern "C" void hkIntVector_setBroadcast_3(__m128i* out, const __m128i* a)
 {
     *out = _mm_shuffle_epi32(*a, 0xFF);
 }
-}   // namespace ns_hkIntVector_setBroadcast_3
 
 // @f4 0x14174e840
-namespace ns_hkMatrix3UtilImpl_float_getDiagonal {
 extern __declspec(align(16)) const float hkVector4fComparison_maskToComparison_8_hkCompressedInertiaTensor[4];
 extern __declspec(align(16)) const float hkVector4fComparison_maskToComparison_16_hkCompressedInertiaTensor[4];
 
@@ -189,7 +186,6 @@ void hkMatrix3UtilImpl_float_getDiagonal(const __m128* src, __m128* dst)
     v2 = _mm_or_ps(v2, mask1);
     dst[0] = v2;
 }
-}   // namespace ns_hkMatrix3UtilImpl_float_getDiagonal
 
 // @f4 0x14174e880
 namespace ns_hkIntVector_storeAsFloat32BitRepresentation {
@@ -209,7 +205,6 @@ void hkIntVector::storeAsFloat32BitRepresentation(hkVector4f& out) const
 }   // namespace ns_hkIntVector_storeAsFloat32BitRepresentation
 
 // @f4 0x14174e890
-namespace ns_hkPackedVector3_unpack {
 void hkPackedVector3_unpack(const void* src, __m128* out)
 {
     __m128i packed = _mm_castpd_si128(_mm_load_sd((const double*)src));
@@ -218,4 +213,3 @@ void hkPackedVector3_unpack(const void* src, __m128* out)
     __m128i last = _mm_shuffle_epi32(widened, 0xff);
     *out = _mm_mul_ps(_mm_castsi128_ps(last), floats);
 }
-}   // namespace ns_hkPackedVector3_unpack

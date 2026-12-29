@@ -7,7 +7,6 @@
 #include <windows.h>
 
 // @f4 0x141b3de10
-namespace ns_NiPath_IsUniqueAbsolute {
 extern "C" bool NiPath_IsRelative(void* self);
 extern "C" char* NiPath_StripAbsoluteBase_NiPath_Win32(void* self);
 extern "C" char str_empty_31;
@@ -25,10 +24,8 @@ extern "C" bool NiPath_IsUniqueAbsolute(void* self)
     strcpy_s(buffer, 0x104, s);
     return true;
 }
-}   // namespace ns_NiPath_IsUniqueAbsolute
 
 // @f4 0x141b3de80
-namespace ns_NiPath_ConvertToRelative {
 void NiPath_RemoveDotDots(char *path);
 char *NiPath_StripAbsoluteBase_NiPath_Win32(char *path);
 
@@ -81,10 +78,8 @@ size_t NiPath_ConvertToRelative(char *relative, size_t capacity, const char *pat
   strcat_s(relative, capacity, targetTail + prefix);
   return strlen(relative);
 }
-}   // namespace ns_NiPath_ConvertToRelative
 
 // @f4 0x141b3e0e0
-namespace ns_NiPath_ConvertToAbsolute {
 extern char str_empty_3[];
 void NiPath_RemoveDotDots(char *path);
 
@@ -117,10 +112,8 @@ size_t NiPath_ConvertToAbsolute(char *dst, size_t dstSize, const char *path)
     dst[0] = 0;
     return 0;
 }
-}   // namespace ns_NiPath_ConvertToAbsolute
 
 // @f4 0x141b3e1f0
-namespace ns_NiPath_ConvertToAbsolute_2 {
 // Fills the buffer with the caller's request.  src: reasoned name
 extern "C" bool NiPath_GetCurrentWorkingDirectory(char* aBuffer, unsigned int aSize);
 
@@ -135,7 +128,6 @@ int NiPath_ConvertToAbsolute_2(void* aArg1, void* aArg2)
         return 0;
     return NiPath_ConvertToAbsolute(aArg1, aArg2, buffer);
 }
-}   // namespace ns_NiPath_ConvertToAbsolute_2
 
 // @f4 0x141b3e250
 namespace ns_NiPath_ConvertToAbsolute_3 {
@@ -275,16 +267,13 @@ void RemoveDotDots(char* pcPath)
 }   // namespace ns_NiPath_RemoveDotDots
 
 // @f4 0x141b3e530
-namespace ns_NiPath_Standardize {
 // Always false (a trivial override).
 bool NiPath_Standardize()
 {
     return false;
 }
-}   // namespace ns_NiPath_Standardize
 
 // @f4 0x141b3e540
-namespace ns_NiPath_ReplaceInvalidFilenameCharacters {
 // Replaces every character that is not allowed in a file name with replacement.
 void NiPath_ReplaceInvalidFilenameCharacters(char* name, char replacement) {
     size_t length = strlen(name);
@@ -305,10 +294,8 @@ void NiPath_ReplaceInvalidFilenameCharacters(char* name, char replacement) {
         }
     }
 }
-}   // namespace ns_NiPath_ReplaceInvalidFilenameCharacters
 
 // @f4 0x141b3e610
-namespace ns_NiPath_StripAbsoluteBase {
 void NiPath_StripAbsoluteBase_NiPath_Win32();
 
 void NiPath_StripAbsoluteBase(void)
@@ -316,4 +303,3 @@ void NiPath_StripAbsoluteBase(void)
     NiPath_StripAbsoluteBase_NiPath_Win32();
     return;
 }
-}   // namespace ns_NiPath_StripAbsoluteBase

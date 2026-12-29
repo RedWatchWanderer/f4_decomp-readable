@@ -829,7 +829,6 @@ bool BGSStoryManagerQuestFinder_lambda_a67ec6ab_operator_call(void* context, Man
 }   // namespace ns_BGSStoryManagerQuestFinder_lambda_a67ec6ab_operator_call
 
 // @f4 0x1407f3830
-namespace ns_BGSStoryManagerQuestFinder_lambda_a67ec6ab_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -846,7 +845,6 @@ bool BGSStoryManagerQuestFinder_lambda_a67ec6ab_helper_func_cdecl(ManagedObject*
     }
     return true;
 }
-}   // namespace ns_BGSStoryManagerQuestFinder_lambda_a67ec6ab_helper_func_cdecl
 
 // @f4 0x1407f3890
 namespace ns_BSTArray_Add_BGSStoryManagerTreeForm {
@@ -1913,7 +1911,6 @@ bool BSTScatterTableKernel_SetAt_TESQuest_BSTSetKeyValuePolicy_BSTScatterTableHe
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESQuest_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
 // @f4 0x1407f4c30
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSStoryManagerQuestNode_uint_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSStoryManagerQuestNode_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSStoryManagerQuestNode(HashMap* map);
@@ -1927,7 +1924,6 @@ void BSTScatterTableBase_SetAtImpl_BGSStoryManagerQuestNode_uint_BSTScatterTable
     while (!BSTScatterTableKernel_SetAt_BGSStoryManagerQuestNode_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_BGSStoryManagerQuestNode(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSStoryManagerQuestNode_uint_BSTScatterTableHeapAllocator
 
 // @f4 0x1407f4cc0
 namespace ns_BSTScatterTableBase_SetAtImpl_TESQuest_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
@@ -2015,7 +2011,6 @@ void init_Movement_Constants_fSmallAngleS_BGSStoryManagerQuestFinder()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSStoryManagerQuestFinder
 
 // @f4 0x142a6b380
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSStoryManagerQuestFinder {
 extern float DEG_1_BGSStoryManagerQuestFinder;
 extern float fSmallAngleSpeedS_BGSStoryManagerQuestFinder;
 
@@ -2023,7 +2018,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSStoryManagerQuestFinder()
 {
     fSmallAngleSpeedS_BGSStoryManagerQuestFinder = DEG_1_BGSStoryManagerQuestFinder;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSStoryManagerQuestFinder
 
 // @f4 0x142a6b3a0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSStoryManagerQuestFinder {

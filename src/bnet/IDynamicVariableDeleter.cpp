@@ -8,7 +8,6 @@
 #include <cstring>
 
 // @f4 0x1425e9700
-namespace ns_bnet_IDynamicVariableDeleter_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -19,4 +18,3 @@ void bnet_IDynamicVariableDeleter_dtor(void* self)
 {
     *(void**)self = bnet_IDynamicVariableDeleter_vftable;
 }
-}   // namespace ns_bnet_IDynamicVariableDeleter_dtor

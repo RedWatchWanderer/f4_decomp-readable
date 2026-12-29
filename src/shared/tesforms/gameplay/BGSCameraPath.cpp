@@ -1404,7 +1404,6 @@ extern "C" void BGSCameraPath_RemoveChildAtIndex(Cls* self, uint32_t index)
 }   // namespace ns_BGSCameraPath_RemoveChildAtIndex
 
 // @f4 0x1404a09d0
-namespace ns_BGSCameraPath_RemoveChild {
 uint64_t NiFormArray_GetIndexForForm(uint64_t);
 uint64_t BGSCameraPath_RemoveChildAtIndex(uint64_t, uint32_t);
 
@@ -1418,7 +1417,6 @@ void BGSCameraPath_RemoveChild(uint64_t self, uint64_t apChild)
         }
     }
 }
-}   // namespace ns_BGSCameraPath_RemoveChild
 
 // @f4 0x1404a0a10
 namespace ns_BGSCameraPath_ContainsChild {
@@ -1704,7 +1702,6 @@ bool BGSCameraPath_lambda_7a185656_helper_func_cdecl(void* const& item)
 }   // namespace ns_BGSCameraPath_lambda_7a185656_helper_func_cdecl
 
 // @f4 0x1404a1020
-namespace ns_BSTScatterTableKernel_GetAt_BGSCameraPath {
 bool BSTScatterTableKernel_GetAt_BGSCameraPath(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -1730,7 +1727,6 @@ bool BSTScatterTableKernel_GetAt_BGSCameraPath(HashMapCtl* map, BucketNode** tab
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSCameraPath
 
 // @f4 0x1404a10c0
 namespace ns_ConcreteFormFactory_BGSCameraPath_100_ctor {
@@ -1995,7 +1991,6 @@ void* NiTLargePrimitiveArray_TESForm_scalar_deleting_dtor(void** self, uint32_t 
 }   // namespace ns_NiTLargePrimitiveArray_TESForm_scalar_deleting_dtor
 
 // @f4 0x1404a14b0
-namespace ns_BGSCameraPath_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -2016,7 +2011,6 @@ void* BGSCameraPath_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_BGSCameraPath_scalar_deleting_dtor
 
 // @f4 0x1404a1510
 namespace ns_NiFormArray_scalar_deleting_dtor {
@@ -2408,7 +2402,6 @@ void* BGSCameraPath_GetShotList(UnkObject* self) {
 }   // namespace ns_BGSCameraPath_GetShotList
 
 // @f4 0x1404a1930
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSCameraPath {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCameraPath(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -2419,7 +2412,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCameraPath(void* rcx, u
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSCameraPath
 
 // @f4 0x1404a1950
 namespace ns_BSSimpleList_BGSCameraShot_IsEmpty {

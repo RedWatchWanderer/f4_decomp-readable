@@ -130,7 +130,6 @@ void Owner::BSMultiBoundOBB_LoadBinary(Arg* arg)
 }   // namespace ns_BSMultiBoundOBB_LoadBinary
 
 // @f4 0x141cacb30
-namespace ns_BSMultiBoundOBB_LinkObject {
 void BSMultiBoundAABB_LinkObject();
 
 void BSMultiBoundOBB_LinkObject(void)
@@ -138,10 +137,8 @@ void BSMultiBoundOBB_LinkObject(void)
     BSMultiBoundAABB_LinkObject();
     return;
 }
-}   // namespace ns_BSMultiBoundOBB_LinkObject
 
 // @f4 0x141cacb40
-namespace ns_BSMultiBoundOBB_RegisterStreamables {
 unsigned char BSMultiBoundAABB_RegisterStreamables();
 
 bool BSMultiBoundOBB_RegisterStreamables()
@@ -149,7 +146,6 @@ bool BSMultiBoundOBB_RegisterStreamables()
     unsigned char result = BSMultiBoundAABB_RegisterStreamables();
     return result != 0;
 }
-}   // namespace ns_BSMultiBoundOBB_RegisterStreamables
 
 // @f4 0x141cacb60
 namespace ns_BSMultiBoundOBB_SaveBinary {
@@ -277,7 +273,6 @@ OrientedMultiBound* BSMultiBoundOBB_CreateObject()
 }   // namespace ns_BSMultiBoundOBB_CreateObject
 
 // @f4 0x141cacc50
-namespace ns_BSMultiBoundOBB_ctor {
 // Base constructor of the object.
 void BSMultiBoundAABB_ctor(ConstructedObject* object);
 
@@ -290,17 +285,14 @@ ConstructedObject* BSMultiBoundOBB_ctor(ConstructedObject* object)
     object->vtable = &BSMultiBoundOBB_vftable;
     return object;
 }
-}   // namespace ns_BSMultiBoundOBB_ctor
 
 // @f4 0x141cacc80
-namespace ns_BSMultiBoundOBB_QType {
 class BSMultiBoundOBB;
 
 unsigned int BSMultiBoundOBB_QType(const BSMultiBoundOBB*)
 {
     return 0x2u;
 }
-}   // namespace ns_BSMultiBoundOBB_QType
 
 // @f4 0x141cacc90
 namespace ns_BSMultiBoundOBB_GetVertices {
@@ -668,7 +660,6 @@ Result1* CreateNS_BSMultiBoundOBB_Create()
 }   // namespace ns_CreateNS_BSMultiBoundOBB_Create
 
 // @f4 0x142af4640
-namespace ns_init_BSMultiBoundOBB_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSMultiBoundOBB_ms_RTTI;
@@ -680,4 +671,3 @@ void init_BSMultiBoundOBB_ms_RTTI()
 {
     NiRTTI_ctor(&BSMultiBoundOBB_ms_RTTI, "BSMultiBoundOBB", &BSMultiBoundAABB_ms_RTTI);
 }
-}   // namespace ns_init_BSMultiBoundOBB_ms_RTTI

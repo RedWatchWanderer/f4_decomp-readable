@@ -1640,17 +1640,14 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_TreeState_hkContainerTempAllocator_clearAndDeallocate
 
 // @f4 0x14191ca90
-namespace ns_hknpHBPFinishUpdateTask_getName {
 void hkStringBuf_operator_assign_char(void*, const char*);
 
 void hknpHBPFinishUpdateTask_getName(void* apArg1, void* apArg2)
 {
     hkStringBuf_operator_assign_char(apArg2, "Broad phase: Export new pairs");
 }
-}   // namespace ns_hknpHBPFinishUpdateTask_getName
 
 // @f4 0x14191caa0
-namespace ns_hknpHBPTreeVsTreeTask_getName {
 extern void hkStringBuf_printf(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hknpHBPTreeVsTreeTask_getName(int64_t self,uint64_t nameOut)
@@ -1663,17 +1660,14 @@ void hknpHBPTreeVsTreeTask_getName(int64_t self,uint64_t nameOut)
   hkStringBuf_printf((uint64_t)(nameOut), (uint64_t)("Broad phase: Collide layers %i vs %i"), (uint64_t)(*(uint32_t *)(value1 + value2 * 4)), (uint64_t)(*(uint32_t *)(value1 + 4 + value2 * 4)));
   return;
 }
-}   // namespace ns_hknpHBPTreeVsTreeTask_getName
 
 // @f4 0x14191cad0
-namespace ns_hknpHBPUpdateDirtyBodiesTask_getName {
 void hkStringBuf_operator_assign_char(void*, const char*);
 
 void hknpHBPUpdateDirtyBodiesTask_getName(void* apArg1, void* apArg2)
 {
     hkStringBuf_operator_assign_char(apArg2, "Broad phase: Update dirty bodies");
 }
-}   // namespace ns_hknpHBPUpdateDirtyBodiesTask_getName
 
 // @f4 0x14191cae0
 namespace ns_hknpHBPUpdateTreeTask_getName {

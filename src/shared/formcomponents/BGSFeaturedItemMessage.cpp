@@ -49,12 +49,10 @@ void BGSFeaturedItemMessage_InitializeDataComponent(void* rcx)
 }   // namespace ns_BGSFeaturedItemMessage_InitializeDataComponent
 
 // @f4 0x140049b60
-namespace ns_BGSFeaturedItemMessage_ClearDataComponent {
 void BGSFeaturedItemMessage_ClearDataComponent(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
-}   // namespace ns_BGSFeaturedItemMessage_ClearDataComponent
 
 // @f4 0x140049b70
 namespace ns_BGSFeaturedItemMessage_CopyComponent {
@@ -99,7 +97,6 @@ void BGSFeaturedItemMessage_InitComponent(uint64_t self, uint64_t apOwner)
 }   // namespace ns_BGSFeaturedItemMessage_InitComponent
 
 // @f4 0x140049c00
-namespace ns_BGSFeaturedItemMessage_GetFeaturedItemMessage {
 extern "C" void* __RTDynamicCast(void* p, long off, void* src, void* dst, int flags);
 extern "C" char BGSFeaturedItemMessage_RTTI_Type_Descriptor;
 extern "C" char TESForm_RTTI_Type_Descriptor;
@@ -110,7 +107,6 @@ void* BGSFeaturedItemMessage_GetFeaturedItemMessage(void* p)
     if (r) return *(void**)((char*)r + 8);
     return nullptr;
 }
-}   // namespace ns_BGSFeaturedItemMessage_GetFeaturedItemMessage
 
 // @f4 0x140049c60
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")

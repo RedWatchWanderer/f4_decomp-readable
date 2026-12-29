@@ -2417,7 +2417,6 @@ int InventoryUserUIInterface_lambda_246f385a_operator_call(Target** slot)
 }   // namespace ns_InventoryUserUIInterface_lambda_246f385a_operator_call
 
 // @f4 0x140af16b0
-namespace ns_InventoryUserUIInterface_lambda_b2c7cb96_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
@@ -2427,7 +2426,6 @@ int InventoryUserUIInterface_lambda_b2c7cb96_operator_call(Target** slot)
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_InventoryUserUIInterface_lambda_b2c7cb96_operator_call
 
 // @f4 0x140af1700
 namespace ns_InitResistanceActorValuePointers {
@@ -4191,7 +4189,6 @@ bool InventoryUserUIInterface_lambda_d8cdd564_operator_call(void*, void** handle
 }   // namespace ns_InventoryUserUIInterface_lambda_d8cdd564_operator_call
 
 // @f4 0x140af32f0
-namespace ns_InventoryUserUIInterface_lambda_d8cdd564_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
@@ -4200,7 +4197,6 @@ bool InventoryUserUIInterface_lambda_d8cdd564_helper_func_cdecl(void* object) {
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_InventoryUserUIInterface_lambda_d8cdd564_helper_func_cdecl
 
 // @f4 0x140af3340
 namespace ns_InventoryUserUIInterface_lambda_2a80f929_operator_call {
@@ -4726,7 +4722,6 @@ uint32_t InventoryUserUIInterface_lambda_5ea149dd_operator_call(uint64_t self, u
 }   // namespace ns_InventoryUserUIInterface_lambda_5ea149dd_operator_call
 
 // @f4 0x140af3b20
-namespace ns_InventoryUserUIInterface_lambda_3e9f394c_operator_call {
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void* self, int mode);
 extern "C" int BGSInventoryItem_GetEquippedStackID(void* self);
 extern "C" void* BGSInventoryItem_GetStackAt(void* self, int index);
@@ -4746,7 +4741,6 @@ extern "C" int InventoryUserUIInterface_lambda_3e9f394c_operator_call(void* self
     }
     return 1;
 }
-}   // namespace ns_InventoryUserUIInterface_lambda_3e9f394c_operator_call
 
 // @f4 0x140af3b90
 namespace ns_InventoryUserUIInterface_lambda_356d7052_operator_call {
@@ -7745,7 +7739,6 @@ void NiCamera::BSTArray_Clear_BGSInventoryItem(bool enable)
 }   // namespace ns_BSTArray_Clear_BGSInventoryItem_uint
 
 // @f4 0x140af7c20
-namespace ns_BSTArray_Clear_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
@@ -7783,7 +7776,6 @@ void BSTArray_Clear_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllo
   }
   return;
 }
-}   // namespace ns_BSTArray_Clear_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator
 
 // @f4 0x140af7ce0
 namespace ns_BSTOptional_BGSObjectInstanceT_TESObjectWEAP_ClearValue {
@@ -8448,7 +8440,6 @@ void init_DEG_15_InventoryUserUIInterface()
 }   // namespace ns_init_DEG_15_InventoryUserUIInterface
 
 // @f4 0x142a82420
-namespace ns_init_DEG_1_InventoryUserUIInterface {
 extern float DEG_TO_RAD_InventoryUserUIInterface;
 extern float DEG_1_InventoryUserUIInterface;
 
@@ -8456,7 +8447,6 @@ void init_DEG_1_InventoryUserUIInterface()
 {
     DEG_1_InventoryUserUIInterface = DEG_TO_RAD_InventoryUserUIInterface;
 }
-}   // namespace ns_init_DEG_1_InventoryUserUIInterface
 
 // @f4 0x142a82440
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_InventoryUserUIInterface {
@@ -8753,7 +8743,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_InventoryUserUIInterface()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_InventoryUserUIInterface
 
 // @f4 0x142a82680
-namespace ns_init_bhkConvert_vBS2HkScaleSC_InventoryUserUIInterface {
 extern float fBS2HkScaleSC_InventoryUserUIInterface;
 extern float vBS2HkScaleSC_InventoryUserUIInterface;
 extern float vBS2HkScaleSC_m128_f32_1_InventoryUserUIInterface;
@@ -8766,7 +8755,6 @@ void init_bhkConvert_vBS2HkScaleSC_InventoryUserUIInterface()
     vBS2HkScaleSC_m128_f32_1_InventoryUserUIInterface = fBS2HkScaleSC_InventoryUserUIInterface;
     vBS2HkScaleSC_m128_f32_2_InventoryUserUIInterface = fBS2HkScaleSC_InventoryUserUIInterface;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_InventoryUserUIInterface
 
 // @f4 0x142a826b0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_InventoryUserUIInterface {

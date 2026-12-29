@@ -3,7 +3,6 @@
 #include <cmath>
 
 // @f4 0x142af91a0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSHavokPCH {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSHavokPCH;
@@ -18,10 +17,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSHavokPCH()
 
     ISQRT_ADDITIVE_CONSTANT_BSHavokPCH = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSHavokPCH
 
 // @f4 0x142af91c0
-namespace ns_init_ISQRT_FACTOR_BSHavokPCH {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -39,4 +36,3 @@ void init_ISQRT_FACTOR_BSHavokPCH()
 
     ISQRT_FACTOR_BSHavokPCH = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_BSHavokPCH

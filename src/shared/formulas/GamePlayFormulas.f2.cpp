@@ -61,7 +61,6 @@ float GamePlayFormulas::GetActorWalkSpeed(ActorValueOwner* apActor, float afEqui
 }   // namespace ns_GamePlayFormulas_GetActorWalkSpeed
 
 // @f4 0x140663f00
-namespace ns_GamePlayFormulas_CalculateEnchantmentCost {
 extern float fEnchantmentPointsMult_uValue_str;
 extern float fEnchantmentEffectPointsMult_uValue_str;
 
@@ -71,10 +70,8 @@ float GamePlayFormulas_CalculateEnchantmentCost(float first, float second, float
         return 0.0f;
     return fEnchantmentPointsMult_uValue_str * second + first + fEnchantmentEffectPointsMult_uValue_str * third;
 }
-}   // namespace ns_GamePlayFormulas_CalculateEnchantmentCost
 
 // @f4 0x140664840
-namespace ns_GamePlayFormulas_GetHackingWordCount {
 // addr: 0x140664840
 // src: public symbols, PC_PDB_2019 0x140664840 GamePlayFormulas::GetHackingWordCount
 extern uint32_t iHackingMaxWords_uValue_str;   // max hacking words setting
@@ -92,7 +89,6 @@ uint32_t GamePlayFormulas_GetHackingWordCount(float afPlayerIntelligence) {
     float rounded = (float)(whole + ((t - (float)whole) >= 0.5f));
     return (uint32_t)rounded + minWords;
 }
-}   // namespace ns_GamePlayFormulas_GetHackingWordCount
 
 // @f4 0x140664b80
 namespace ns_GamePlayFormulas_GetExperienceReward {

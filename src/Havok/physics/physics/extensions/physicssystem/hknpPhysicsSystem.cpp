@@ -387,7 +387,6 @@ void hknpPhysicsSystemData::removeMaterial(hknpMaterialId materialId)
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1414dca70
-namespace ns_hknpPhysicsSystemData_removeConstraint {
 
 static inline void HkRemoveReference(void* p)
 {
@@ -454,10 +453,8 @@ void hknpPhysicsSystemData_removeConstraint(void* self, int constraintIdx)
         Help_2(dst, arr2, r14, src);
     }
 }
-}   // namespace ns_hknpPhysicsSystemData_removeConstraint
 
 // @f4 0x1414de050
-namespace ns_hknpPhysicsSystemData_disableCollisionsBetweenConstraintBodies {
 extern void updateConstraintBodiesCollisionFilters(uint64_t, uint64_t, uint32_t, uint64_t);
 
 void hknpPhysicsSystemData_disableCollisionsBetweenConstraintBodies(int64_t self,uint32_t groupFilterSystemGroup)
@@ -480,7 +477,6 @@ void hknpPhysicsSystemData_disableCollisionsBetweenConstraintBodies(int64_t self
   }
   return;
 }
-}   // namespace ns_hknpPhysicsSystemData_disableCollisionsBetweenConstraintBodies
 
 // @f4 0x1414de140
 namespace ns_hknpPhysicsSystemData_addMotion {
@@ -2221,7 +2217,6 @@ void hknpPhysicsSystem::disableCollisionsBetweenConstraintBodies(int groupFilter
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1414df400
-namespace ns_updateConstraintBodiesCollisionFilters {
 static inline uint32_t getLayer(uint32_t info) { return info & 0x1f; }
 static inline uint32_t getSubSystemId(uint32_t info) { return (info >> 5) & 0x1f; }
 static inline uint32_t getSubSystemDontCollideWith(uint32_t info) { return (info >> 10) & 0x1f; }
@@ -2255,7 +2250,6 @@ void updateConstraintBodiesCollisionFilters(uint32_t& childCollisionFilterInfo, 
     childCollisionFilterInfo = calcFilterInfo(childLayer, groupFilterSystemGroup, childSubSystemId, childDontCollide);
     parentCollisionFilterInfoB = calcFilterInfo(parentLayer, groupFilterSystemGroup, parentSubSystemId, parentDontCollide);
 }
-}   // namespace ns_updateConstraintBodiesCollisionFilters
 
 // @f4 0x1414df520
 namespace ns_hkArrayUtil_construct_hknpMotionProperties {
@@ -2300,7 +2294,6 @@ template void hkArrayUtil::construct<hknpMotionProperties>(hknpMotionProperties*
 }   // namespace ns_hkArrayUtil_construct_hknpMotionProperties
 
 // @f4 0x1414df610
-namespace ns_hkArrayUtil_constructWithArray_hknpMaterial {
 void hknpMaterial_ctor_2(unsigned __int64, unsigned __int64);
 
 void hkArrayUtil_constructWithArray_hknpMaterial(unsigned __int64 apArg1, int apArg2, unsigned __int64 apArg3)
@@ -2320,7 +2313,6 @@ void hkArrayUtil_constructWithArray_hknpMaterial(unsigned __int64 apArg1, int ap
         } while ((cur2) != 0);
     }
 }
-}   // namespace ns_hkArrayUtil_constructWithArray_hknpMaterial
 
 // @f4 0x1414df830
 namespace ns_hkAllocateStack_int {
@@ -2882,7 +2874,6 @@ hkRefPtr::~hkRefPtr() {
 }   // namespace ns_hkRefPtr_hknpWorld_dtor
 
 // @f4 0x1414e0570
-namespace ns_hknpPhysicsSystem_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -2896,7 +2887,6 @@ void hknpPhysicsSystem_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpPhysicsSystem_operator_delete
 
 // @f4 0x1414e05c0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

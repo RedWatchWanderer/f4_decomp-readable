@@ -92,7 +92,6 @@ bool SpawnHazardEffect_lambda_2a064219_operator_call(unsigned int* apValue, void
 }   // namespace ns_SpawnHazardEffect_lambda_2a064219_operator_call
 
 // @f4 0x140d576f0
-namespace ns_SpawnHazardEffect_lambda_5dd25053_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
@@ -102,7 +101,6 @@ bool SpawnHazardEffect_lambda_5dd25053_operator_call(unsigned int* apValue, void
 		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_SpawnHazardEffect_lambda_5dd25053_operator_call
 
 // @f4 0x140d57780
 namespace ns_SpawnHazardEffect_lambda_e9183c9d_operator_call {
@@ -304,7 +302,6 @@ SpawnHazardEffect::SpawnHazardEffect(Actor* apCaster, MagicItem* apSpell, Effect
 }   // namespace ns_SpawnHazardEffect_ctor
 
 // @f4 0x140d57a50
-namespace ns_SpawnHazardEffect_dtor {
 void ActorCause_DecRefCount(char*);
 void ActiveEffect_dtor(char*);
 extern char SpawnHazardEffect_vftable[];
@@ -324,7 +321,6 @@ void SpawnHazardEffect_dtor(char* self)
     }
     ActiveEffect_dtor(self);
 }
-}   // namespace ns_SpawnHazardEffect_dtor
 
 // @f4 0x140d57aa0
 namespace ns_SpawnHazardEffect_scalar_deleting_dtor {
@@ -827,7 +823,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SpawnHazardEffect()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SpawnHazardEffect
 
 // @f4 0x142aa3c60
-namespace ns_init_bhkConvert_fBS2HkScaleSC_SpawnHazardEffect {
 extern float fHk2BSScaleSC_SpawnHazardEffect;
 extern float fBS2HkScaleSC_SpawnHazardEffect;
 
@@ -836,7 +831,6 @@ float init_bhkConvert_fBS2HkScaleSC_SpawnHazardEffect()
     fBS2HkScaleSC_SpawnHazardEffect = 1.0f / fHk2BSScaleSC_SpawnHazardEffect;
     return 1.0f / fHk2BSScaleSC_SpawnHazardEffect;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_SpawnHazardEffect
 
 // @f4 0x142aa3c80
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SpawnHazardEffect {
@@ -872,7 +866,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_SpawnHazardEffect()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SpawnHazardEffect
 
 // @f4 0x142aa3ce0
-namespace ns_init_spawnHazardRegistrar {
 extern unsigned char spawnHazardRegistrar[];
 
 void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, int64_t);
@@ -882,7 +875,6 @@ void init_spawnHazardRegistrar()
 {
     ActiveEffectFactory_AutoAERegistrar_ctor(spawnHazardRegistrar, 40, SpawnHazardEffect_Instantiate, 0, 0);
 }
-}   // namespace ns_init_spawnHazardRegistrar
 
 // @f4 0x142aa3d10
 namespace ns_init_bhkConvert_vBS2HkScaleSC_SpawnHazardEffect {

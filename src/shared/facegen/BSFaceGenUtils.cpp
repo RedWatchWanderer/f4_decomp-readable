@@ -2937,7 +2937,6 @@ int BSFaceGenUtils_lambda_c30c0002_operator_call(Target** slot)
 }   // namespace ns_BSFaceGenUtils_lambda_c30c0002_operator_call
 
 // @f4 0x14068e4e0
-namespace ns_BSFaceGenUtils_lambda_053b8356_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
@@ -2947,7 +2946,6 @@ int BSFaceGenUtils_lambda_053b8356_operator_call(Target** slot)
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_BSFaceGenUtils_lambda_053b8356_operator_call
 
 // @f4 0x14068e500
 namespace ns_FileShenanigans {
@@ -5003,7 +5001,6 @@ bool BSFaceGenUtils_lambda_855723b0_operator_call(uint32_t* key, uint64_t* value
 }   // namespace ns_BSFaceGenUtils_lambda_855723b0_operator_call
 
 // @f4 0x1406909e0
-namespace ns_BSFaceGenUtils_lambda_2d29e79c_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -5014,7 +5011,6 @@ bool BSFaceGenUtils_lambda_2d29e79c_operator_call(uint32_t* key, uint64_t* value
     }
     return false;
 }
-}   // namespace ns_BSFaceGenUtils_lambda_2d29e79c_operator_call
 
 // @f4 0x140690aa0
 namespace ns_BSFaceGenUtils_lambda_d4a4b0ac_operator_call {
@@ -6809,7 +6805,6 @@ void BSTScatterTableBase_ForEachImpl_lambda_47265ef1(Table* table, void* visitor
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_47265ef1
 
 // @f4 0x140692170
-namespace ns_QuickSort_BSFaceGenUtils {
 uint32_t ArrayPartitionRecursive_BSFaceGenUtils(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_BSFaceGenUtils(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -6828,7 +6823,6 @@ void QuickSort_BSFaceGenUtils(CountedList* list, void* key) {
         }
     }
 }
-}   // namespace ns_QuickSort_BSFaceGenUtils
 
 // @f4 0x1406921f0
 namespace ns_BSVisit_TraverseScenegraphAVObjectsPostOrder_BSFaceGenUtils {
@@ -7932,7 +7926,6 @@ RefCell42a* NiPointer_BSTextureArray_StaticTextureIndexed_operator_assign(RefCel
 }   // namespace ns_NiPointer_BSTextureArray_StaticTextureIndexed_operator_assign
 
 // @f4 0x140693120
-namespace ns_FR2MatrixVTC_float_operator_eq {
 uint64_t memcmp_2(uint64_t, uint64_t, uint64_t, uint32_t);
 
 bool FR2MatrixVTC_float_operator_eq(uint64_t self, uint64_t m)
@@ -7958,7 +7951,6 @@ bool FR2MatrixVTC_float_operator_eq(uint64_t self, uint64_t m)
     }
     return static_cast<bool>(0);
 }
-}   // namespace ns_FR2MatrixVTC_float_operator_eq
 
 // @f4 0x1406932b0
 namespace ns_FR2MatrixVTC_float_operator_mul_BSFaceGenUtils {
@@ -9131,7 +9123,6 @@ void init_DEG_1_BSFaceGenUtils()
 }   // namespace ns_init_DEG_1_BSFaceGenUtils
 
 // @f4 0x142a54360
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenUtils {
 extern unsigned char EmptyIdentifierSC_BSFaceGenUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -9139,7 +9130,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenUtils()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSFaceGenUtils, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenUtils
 
 // @f4 0x142a54370
 namespace ns_init_HeadNodeNameC {
@@ -9230,7 +9220,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSFaceGenUtils()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSFaceGenUtils
 
 // @f4 0x142a546a0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_BSFaceGenUtils {
 extern float fBS2HkScaleSC_BSFaceGenUtils;
 extern float vBS2HkScaleSC_BSFaceGenUtils;
 extern float vBS2HkScaleSC_m128_f32_1_BSFaceGenUtils;
@@ -9242,7 +9231,6 @@ void init_bhkConvert_vBS2HkScaleSC_BSFaceGenUtils()
 	vBS2HkScaleSC_m128_f32_1_BSFaceGenUtils = fBS2HkScaleSC_BSFaceGenUtils;
 	vBS2HkScaleSC_m128_f32_2_BSFaceGenUtils = fBS2HkScaleSC_BSFaceGenUtils;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BSFaceGenUtils
 
 // @f4 0x142a546d0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BSFaceGenUtils {

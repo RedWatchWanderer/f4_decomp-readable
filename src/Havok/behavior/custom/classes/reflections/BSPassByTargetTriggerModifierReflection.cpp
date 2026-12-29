@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x141df1e00
-namespace ns_finishLoadedObjectBSPassByTargetTriggerModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSPassByTargetTriggerModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +12,6 @@ void finishLoadedObjectBSPassByTargetTriggerModifier(void* apThis)
 	if (apThis)
 		BSPassByTargetTriggerModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSPassByTargetTriggerModifier
 
 // @f4 0x141df1e20
 namespace ns_cleanupLoadedObjectBSPassByTargetTriggerModifier {
@@ -60,7 +58,6 @@ void* getVtableBSPassByTargetTriggerModifier()
 }   // namespace ns_getVtableBSPassByTargetTriggerModifier
 
 // @f4 0x142b08000
-namespace ns_init_BSPassByTargetTriggerModifierClass {
 extern unsigned char BSPassByTargetTriggerModifier_Default[];
 extern unsigned char BSPassByTargetTriggerModifierClass_Members[];
 extern unsigned char hkbModifierClass[];
@@ -72,10 +69,8 @@ void init_BSPassByTargetTriggerModifierClass()
 {
     hkClass_ctor(BSPassByTargetTriggerModifierClass, "BSPassByTargetTriggerModifier", hkbModifierClass, 176, 0, 0, 0, 0, BSPassByTargetTriggerModifierClass_Members, 5, BSPassByTargetTriggerModifier_Default, 0, 0, 1);
 }
-}   // namespace ns_init_BSPassByTargetTriggerModifierClass
 
 // @f4 0x142b08070
-namespace ns_init_BSPassByTargetTriggerModifierTypeInfo {
 extern const void* BSPassByTargetTriggerModifierTypeInfo;
 extern const void* BSPassByTargetTriggerModifierTypeInfo_m_scopedName;
 extern void (*BSPassByTargetTriggerModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -98,4 +93,3 @@ void init_BSPassByTargetTriggerModifierTypeInfo()
 	BSPassByTargetTriggerModifierTypeInfo_m_vtable = pResult;
 	BSPassByTargetTriggerModifierTypeInfo_m_size = 0xb0;
 }
-}   // namespace ns_init_BSPassByTargetTriggerModifierTypeInfo

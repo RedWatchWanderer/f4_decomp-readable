@@ -57,7 +57,6 @@ void    ConvertVertexData_XY16i_XY32f(const VertexElement* psourceElement, const
 }   // namespace ns_Scaleform_Render_ConvertVertexData_XY16i_XY32f
 
 // @f4 0x14233e650
-namespace ns_Scaleform_Render_ConvertVertexData_XY16i_XYZ16i {
 // src: reasoned name (Scaleform vertex conversion helper shape: element descriptors, source/destination buffers with
 // stride and offset, vertex count). Copies a two-component 16-bit attribute into a three-component one, third
 // component zero.
@@ -74,10 +73,8 @@ void ConvertVertexU16x2ToU16x3(const void* srcFormat, const void* dstFormat, con
         d[2] = 0;
     }
 }
-}   // namespace ns_Scaleform_Render_ConvertVertexData_XY16i_XYZ16i
 
 // @f4 0x14233e6c0
-namespace ns_Scaleform_Render_ConvertVertexData_ARGB_RGBA {
 // src: PC_PDB_2019 0x14233e6c0
 
 struct VertexElement;
@@ -95,10 +92,8 @@ void Scaleform_Render_ConvertVertexData_ARGB_RGBA(const VertexElement* psourceEl
             ((*reinterpret_cast<uint32_t*>(psrc) & 0xFF) << 16) | psrc[2] | (*reinterpret_cast<uint32_t*>(psrc) & 0xFF00FF00);
     }
 }
-}   // namespace ns_Scaleform_Render_ConvertVertexData_ARGB_RGBA
 
 // @f4 0x14233e740
-namespace ns_Scaleform_Render_InitVertexData_U8 {
 // Writes one byte at offset within each of count records of the given stride.
 void Scaleform_Render_InitVertexData_U8(void* a, void* b, void* c, void* d, void* e, uint8_t* base, uint32_t stride, uint32_t offset, uint32_t count, const uint8_t* value)
 {
@@ -109,7 +104,6 @@ void Scaleform_Render_InitVertexData_U8(void* a, void* b, void* c, void* d, void
         p[offset] = v;
     }
 }
-}   // namespace ns_Scaleform_Render_InitVertexData_U8
 
 // @f4 0x14233e780
 namespace ns_Scaleform_Render_SystemVertexFormat_dtor {
@@ -123,16 +117,13 @@ void Scaleform_Render_SystemVertexFormat_dtor(Obj* self) { self->m_value = &Scal
 }   // namespace ns_Scaleform_Render_SystemVertexFormat_dtor
 
 // @f4 0x14233e790
-namespace ns_Scaleform_SIMD_SSE_InstructionSet_Add16 {
 // src: reasoned - adds corresponding packed 16-bit integer lanes.
 __m128i AddPackedWords(const __m128i* left, const __m128i* right)
 {
     return _mm_add_epi16(*left, *right);
 }
-}   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_Add16
 
 // @f4 0x14233e7a0
-namespace ns_Scaleform_Render_ConvertIndices {
 extern int Scaleform_SIMD_SSE_InstructionSet_SupportsIntegerIntrinsics_local_static_guard;
 extern uint8_t Scaleform_SIMD_SSE_InstructionSet_SupportsIntegerIntrinsics_HasSSE2;
 
@@ -156,10 +147,8 @@ void Scaleform_Render_ConvertIndices(unsigned short* pdest, unsigned short* psou
         Scaleform_Render_ConvertIndices_NonOpt(pdest, psource, count, delta);
     }
 }
-}   // namespace ns_Scaleform_Render_ConvertIndices
 
 // @f4 0x14233e7e0
-namespace ns_Scaleform_Render_ConvertIndices_NonOpt {
 void Scaleform_Render_ConvertIndices_NonOpt(uint16_t* dst, const uint16_t* src, uint32_t count, uint16_t add)
 {
     switch (count & 3)
@@ -182,10 +171,8 @@ void Scaleform_Render_ConvertIndices_NonOpt(uint16_t* dst, const uint16_t* src, 
         src += 4;
     }
 }
-}   // namespace ns_Scaleform_Render_ConvertIndices_NonOpt
 
 // @f4 0x14233e8a0
-namespace ns_Scaleform_Render_ConvertIndices_SIMD {
 // Scaleform_Render_ConvertIndices_SIMD: adds a 16-bit value element-wise to a 16-bit buffer.
 // src: reasoned name (vectorised element-wise add).
 void Scaleform_Render_ConvertIndices_NonOpt(unsigned short* dst, const unsigned short* src, uint32_t count, unsigned short addend);
@@ -220,7 +207,6 @@ void Scaleform_Render_ConvertIndices_SIMD(unsigned short* dst, const unsigned sh
     while (src < send)
         *dst++ = (unsigned short)(*src++ + addend);
 }
-}   // namespace ns_Scaleform_Render_ConvertIndices_SIMD
 
 // @f4 0x14233e950
 namespace ns_Scaleform_Render_ConvertVertices {
@@ -366,7 +352,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_ConvertVertices
 
 // @f4 0x14233ed50
-namespace ns_Scaleform_Render_ConvertVertices_Buffered_uchar {
 // Scaleform_Render_ConvertVertices_Buffered_uchar: 125 bytes.
 extern "C" void Scaleform_Render_ConvertVertices(void* a, uint64_t b, void* c, void* d, uint32_t e, void* f);
 
@@ -385,10 +370,8 @@ uint32_t Scaleform_Render_ConvertVertices_Buffered_uchar(uint32_t* sourceFormat,
     esi *= ebp;
     return esi;
 }
-}   // namespace ns_Scaleform_Render_ConvertVertices_Buffered_uchar
 
 // @f4 0x14233edd0
-namespace ns_Scaleform_Render_CopyVertexElements {
 void Scaleform_Render_CopyVertexElements(uint8_t* src, uint64_t srcStride, uint8_t* dest, uint64_t destStride, uint64_t count, uint64_t copySize)
 {
     uint8_t* srcCur = src;
@@ -437,7 +420,6 @@ void Scaleform_Render_CopyVertexElements(uint8_t* src, uint64_t srcStride, uint8
         break;
     }
 }
-}   // namespace ns_Scaleform_Render_CopyVertexElements
 
 // @f4 0x14233eec0
 namespace ns_Scaleform_Render_InitializeVertices {
@@ -500,7 +482,6 @@ void Scaleform::Render::InitializeVertices(const VertexFormat& format, void* pve
 }   // namespace ns_Scaleform_Render_InitializeVertices
 
 // @f4 0x142b24ad0
-namespace ns_init_Scaleform_Render_VertexXY16f_Format {
 void atexit_Scaleform_Render_VertexXY16f_Format();
 void atexit_atonexit(void (*cleanup)());
 
@@ -509,10 +490,8 @@ void init_Scaleform_Render_VertexXY16f_Format()
 {
     atexit_atonexit(atexit_Scaleform_Render_VertexXY16f_Format);
 }
-}   // namespace ns_init_Scaleform_Render_VertexXY16f_Format
 
 // @f4 0x142b24ae0
-namespace ns_init_Scaleform_Render_VertexXY16fAlpha_Format {
 void atexit_Scaleform_Render_VertexXY16fAlpha_Format();
 void atexit_atonexit(void (*cleanup)());
 
@@ -521,10 +500,8 @@ void init_Scaleform_Render_VertexXY16fAlpha_Format()
 {
     atexit_atonexit(atexit_Scaleform_Render_VertexXY16fAlpha_Format);
 }
-}   // namespace ns_init_Scaleform_Render_VertexXY16fAlpha_Format
 
 // @f4 0x142b24af0
-namespace ns_init_Scaleform_Render_VertexXY16i_Format {
 void atexit_Scaleform_Render_VertexXY16i_Format();
 void atexit_atonexit(void (*cleanup)());
 
@@ -533,10 +510,8 @@ void init_Scaleform_Render_VertexXY16i_Format()
 {
     atexit_atonexit(atexit_Scaleform_Render_VertexXY16i_Format);
 }
-}   // namespace ns_init_Scaleform_Render_VertexXY16i_Format
 
 // @f4 0x142b24b00
-namespace ns_init_Scaleform_Render_VertexXY16iAlpha_Format {
 void atexit_Scaleform_Render_VertexXY16iAlpha_Format();
 void atexit_atonexit(void (*cleanup)());
 
@@ -545,10 +520,8 @@ void init_Scaleform_Render_VertexXY16iAlpha_Format()
 {
     atexit_atonexit(atexit_Scaleform_Render_VertexXY16iAlpha_Format);
 }
-}   // namespace ns_init_Scaleform_Render_VertexXY16iAlpha_Format
 
 // @f4 0x142b24b10
-namespace ns_init_Scaleform_Render_VertexXY16iC32_Format {
 void atexit_Scaleform_Render_VertexXY16iC32_Format();
 void atexit_atonexit(void (*cleanup)());
 
@@ -557,10 +530,8 @@ void init_Scaleform_Render_VertexXY16iC32_Format()
 {
     atexit_atonexit(atexit_Scaleform_Render_VertexXY16iC32_Format);
 }
-}   // namespace ns_init_Scaleform_Render_VertexXY16iC32_Format
 
 // @f4 0x142b24b20
-namespace ns_init_Scaleform_Render_VertexXY16iCF32_Format {
 void atexit_Scaleform_Render_VertexXY16iCF32_Format();
 void atexit_atonexit(void (*cleanup)());
 
@@ -569,10 +540,8 @@ void init_Scaleform_Render_VertexXY16iCF32_Format()
 {
     atexit_atonexit(atexit_Scaleform_Render_VertexXY16iCF32_Format);
 }
-}   // namespace ns_init_Scaleform_Render_VertexXY16iCF32_Format
 
 // @f4 0x142b24b30
-namespace ns_init_Scaleform_Render_VertexXY16iInstance_Format {
 void atexit_Scaleform_Render_VertexXY16iInstance_Format();
 void atexit_atonexit(void (*cleanup)());
 
@@ -581,10 +550,8 @@ void init_Scaleform_Render_VertexXY16iInstance_Format()
 {
     atexit_atonexit(atexit_Scaleform_Render_VertexXY16iInstance_Format);
 }
-}   // namespace ns_init_Scaleform_Render_VertexXY16iInstance_Format
 
 // @f4 0x142b24b40
-namespace ns_init_Scaleform_Render_VertexXY16iUV_Format {
 void atexit_Scaleform_Render_VertexXY16iUV_Format();
 void atexit_atonexit(void (*cleanup)());
 
@@ -593,10 +560,8 @@ void init_Scaleform_Render_VertexXY16iUV_Format()
 {
     atexit_atonexit(atexit_Scaleform_Render_VertexXY16iUV_Format);
 }
-}   // namespace ns_init_Scaleform_Render_VertexXY16iUV_Format
 
 // @f4 0x142c01930
-namespace ns_atexit_Scaleform_Render_VertexXY16f_Format {
 // Same code as 0x1425b0830 (matched). Original name unknown.
 
 extern void* Scaleform_Render_VertexXY16f_Format_pSysFormat_pObject;
@@ -609,10 +574,8 @@ void atexit_Scaleform_Render_VertexXY16f_Format()
         Scaleform_RefCountImpl_Release(Scaleform_Render_VertexXY16f_Format_pSysFormat_pObject);
     }
 }
-}   // namespace ns_atexit_Scaleform_Render_VertexXY16f_Format
 
 // @f4 0x142c01950
-namespace ns_atexit_Scaleform_Render_VertexXY16fAlpha_Format {
 // Same code as 0x1425b0830 (matched). Original name unknown.
 
 extern void* Scaleform_Render_VertexXY16fAlpha_Format_pSysFormat_pObject;
@@ -625,10 +588,8 @@ void atexit_Scaleform_Render_VertexXY16fAlpha_Format()
         Scaleform_RefCountImpl_Release(Scaleform_Render_VertexXY16fAlpha_Format_pSysFormat_pObject);
     }
 }
-}   // namespace ns_atexit_Scaleform_Render_VertexXY16fAlpha_Format
 
 // @f4 0x142c01970
-namespace ns_atexit_Scaleform_Render_VertexXY16i_Format {
 // Same code as 0x1425b0830 (matched). Original name unknown.
 
 extern void* Scaleform_Render_VertexXY16i_Format_pSysFormat_pObject;
@@ -641,10 +602,8 @@ void atexit_Scaleform_Render_VertexXY16i_Format()
         Scaleform_RefCountImpl_Release(Scaleform_Render_VertexXY16i_Format_pSysFormat_pObject);
     }
 }
-}   // namespace ns_atexit_Scaleform_Render_VertexXY16i_Format
 
 // @f4 0x142c01990
-namespace ns_atexit_Scaleform_Render_VertexXY16iAlpha_Format {
 // Same code as 0x1425b0830 (matched). Original name unknown.
 
 extern void* Scaleform_Render_VertexXY16iAlpha_Format_pSysFormat_pObject;
@@ -657,10 +616,8 @@ void atexit_Scaleform_Render_VertexXY16iAlpha_Format()
         Scaleform_RefCountImpl_Release(Scaleform_Render_VertexXY16iAlpha_Format_pSysFormat_pObject);
     }
 }
-}   // namespace ns_atexit_Scaleform_Render_VertexXY16iAlpha_Format
 
 // @f4 0x142c019b0
-namespace ns_atexit_Scaleform_Render_VertexXY16iC32_Format {
 // Same code as 0x1425b0830 (matched). Original name unknown.
 
 extern void* Scaleform_Render_VertexXY16iC32_Format_pSysFormat_pObject;
@@ -673,10 +630,8 @@ void atexit_Scaleform_Render_VertexXY16iC32_Format()
         Scaleform_RefCountImpl_Release(Scaleform_Render_VertexXY16iC32_Format_pSysFormat_pObject);
     }
 }
-}   // namespace ns_atexit_Scaleform_Render_VertexXY16iC32_Format
 
 // @f4 0x142c019d0
-namespace ns_atexit_Scaleform_Render_VertexXY16iCF32_Format {
 // Same code as 0x1425b0830 (matched). Original name unknown.
 
 extern void* Scaleform_Render_VertexXY16iCF32_Format_pSysFormat_pObject;
@@ -689,10 +644,8 @@ void atexit_Scaleform_Render_VertexXY16iCF32_Format()
         Scaleform_RefCountImpl_Release(Scaleform_Render_VertexXY16iCF32_Format_pSysFormat_pObject);
     }
 }
-}   // namespace ns_atexit_Scaleform_Render_VertexXY16iCF32_Format
 
 // @f4 0x142c019f0
-namespace ns_atexit_Scaleform_Render_VertexXY16iInstance_Format {
 // Same code as 0x1425b0830 (matched). Original name unknown.
 
 extern void* Scaleform_Render_VertexXY16iInstance_Format_pSysFormat_pObject;
@@ -705,10 +658,8 @@ void atexit_Scaleform_Render_VertexXY16iInstance_Format()
         Scaleform_RefCountImpl_Release(Scaleform_Render_VertexXY16iInstance_Format_pSysFormat_pObject);
     }
 }
-}   // namespace ns_atexit_Scaleform_Render_VertexXY16iInstance_Format
 
 // @f4 0x142c01a10
-namespace ns_atexit_Scaleform_Render_VertexXY16iUV_Format {
 // Same code as 0x1425b0830 (matched). Original name unknown.
 
 extern void* Scaleform_Render_VertexXY16iUV_Format_pSysFormat_pObject;
@@ -721,4 +672,3 @@ void atexit_Scaleform_Render_VertexXY16iUV_Format()
         Scaleform_RefCountImpl_Release(Scaleform_Render_VertexXY16iUV_Format_pSysFormat_pObject);
     }
 }
-}   // namespace ns_atexit_Scaleform_Render_VertexXY16iUV_Format

@@ -45,14 +45,12 @@ void cleanupLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose(Object* 
 }   // namespace ns_cleanupLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose
 
 // @f4 0x141deeaf0
-namespace ns_getVtablehkbPoseStoringGeneratorOutputListenerStoredPose {
 extern unsigned char hkbPoseStoringGeneratorOutputListener_StoredPose_vftable[];
 
 void* getVtablehkbPoseStoringGeneratorOutputListenerStoredPose()
 {
     return hkbPoseStoringGeneratorOutputListener_StoredPose_vftable;
 }
-}   // namespace ns_getVtablehkbPoseStoringGeneratorOutputListenerStoredPose
 
 // @f4 0x141deeb00
 namespace ns_finishLoadedObjecthkbPoseStoringGeneratorOutputListener {
@@ -248,7 +246,6 @@ void* hkPointerMap_hkbNode_int_hkContainerHeapAllocator_operator_new()
 }   // namespace ns_hkPointerMap_hkbNode_int_hkContainerHeapAllocator_operator_new
 
 // @f4 0x141deed40
-namespace ns_hkbPoseStoringGeneratorOutputListener_StoredPose_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -262,7 +259,6 @@ void hkbPoseStoringGeneratorOutputListener_StoredPose_operator_delete(GameObject
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbPoseStoringGeneratorOutputListener_StoredPose_operator_delete
 
 // @f4 0x141deed90
 namespace ns_hkbGeneratorOutputListener_operator_delete {
@@ -282,7 +278,6 @@ void hkbGeneratorOutputListener_operator_delete(GameObject* object, uint64_t ind
 }   // namespace ns_hkbGeneratorOutputListener_operator_delete
 
 // @f4 0x141deede0
-namespace ns_hkbPoseStoringGeneratorOutputListener_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -296,7 +291,6 @@ void hkbPoseStoringGeneratorOutputListener_operator_delete(GameObject* object, u
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbPoseStoringGeneratorOutputListener_operator_delete
 
 // @f4 0x141deeed0
 namespace ns_hkbGeneratorOutputListener_scalar_deleting_dtor {
@@ -457,7 +451,6 @@ void init_hkbPoseStoringGeneratorOutputListenerClass()
 }   // namespace ns_init_hkbPoseStoringGeneratorOutputListenerClass
 
 // @f4 0x142b04f10
-namespace ns_init_hkbPoseStoringGeneratorOutputListenerStoredPoseClass {
 extern unsigned char hkbPoseStoringGeneratorOutputListener_StoredPoseClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbPoseStoringGeneratorOutputListenerStoredPoseClass[];
@@ -468,7 +461,6 @@ void init_hkbPoseStoringGeneratorOutputListenerStoredPoseClass()
 {
     hkClass_ctor(hkbPoseStoringGeneratorOutputListenerStoredPoseClass, "hkbPoseStoringGeneratorOutputListenerStoredPose", hkReferencedObjectClass_2, 112, 0, 0, 0, 0, hkbPoseStoringGeneratorOutputListener_StoredPoseClass_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbPoseStoringGeneratorOutputListenerStoredPoseClass
 
 // @f4 0x142b04f80
 namespace ns_init_hkbPoseStoringGeneratorOutputListenerStoredPoseTypeInfo {

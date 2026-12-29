@@ -568,11 +568,9 @@ SettingT<INIPrefSettingCollection> bShowQuestMarkers("bShowQuestMarkers:GamePlay
 }   // namespace ns_init_bShowQuestMarkers
 
 // @f4 0x142a8bb30
-namespace ns_init_fSpecularLODFadeMin {
 // src: PC_PDB_2019 0x142a8bb30: fSpecularLODFadeMin. One definition, two functions: its dynamic initializer 0x142a8bb30 and its atexit
 // destructor 0x142bd0a70.
 SettingT<INISettingCollection> fSpecularLODFadeMin("fSpecularLODFadeMin:LOD", 0.0f);
-}   // namespace ns_init_fSpecularLODFadeMin
 
 // @f4 0x142bd04b0
 namespace ns_atexit_bInvertMovementThumbstick {
@@ -624,11 +622,9 @@ SettingT<INIPrefSettingCollection> bShowQuestMarkers("bShowQuestMarkers:GamePlay
 }   // namespace ns_atexit_bShowQuestMarkers
 
 // @f4 0x142bd0670
-namespace ns_atexit_fActorLODMax {
 // src: PC_PDB_2019 0x142a8b3b0: fActorLODMax. One definition, two functions: its dynamic initializer 0x142a8b3b0 and its atexit
 // destructor 0x142bd0670.
 SettingT<INISettingCollection> fActorLODMax("fActorLODMax:LOD", 15.0f);
-}   // namespace ns_atexit_fActorLODMax
 
 // @f4 0x142bd06b0
 namespace ns_atexit_fActorLODMin {
@@ -680,11 +676,9 @@ SettingT<INISettingCollection> fLightLODFadeMin("fLightLODFadeMin:LOD", 0.0f);
 }   // namespace ns_atexit_fLightLODFadeMin
 
 // @f4 0x142bd08b0
-namespace ns_atexit_fMeshLODFadeScalarMax {
 // src: PC_PDB_2019 0x142a8b7e0: fMeshLODFadeScalarMax. One definition, two functions: its dynamic initializer 0x142a8b7e0 and its atexit
 // destructor 0x142bd08b0.
 SettingT<INISettingCollection> fMeshLODFadeScalarMax("fMeshLODFadeScalarMax:LOD", 3.0f);
-}   // namespace ns_atexit_fMeshLODFadeScalarMax
 
 // @f4 0x142bd08f0
 namespace ns_atexit_fMeshLODFadeScalarMin {

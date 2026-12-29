@@ -3,8 +3,6 @@
 #include "Setting.h"
 
 // @f4 0x142aaf550
-namespace ns_init_fMinStairSpeedSC {
 // src: PC_PDB_2019 0x142aaf550: fMinStairSpeedSC. One definition, two functions: its dynamic initializer 0x142aaf550 and its atexit
 // destructor 0x142be5460.
 SettingT<INISettingCollection> fMinStairSpeedSC("fMinStairSpeed:Pathfinding", 80.0f);
-}   // namespace ns_init_fMinStairSpeedSC

@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x140c835e0
-namespace ns_TimeNotAlreadySlowed {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_VATS;
 extern "C" int uiSlowTimeNoRecastReason;
 extern "C" char SlowTimeEffect_GetNoRecastString;
@@ -22,4 +21,3 @@ extern "C" bool TimeNotAlreadySlowed(void* a, void* b, void* c, int* out)
     *out = id;
     return false;
 }
-}   // namespace ns_TimeNotAlreadySlowed

@@ -92,7 +92,6 @@ void NiTriShapeData::LoadBinary(NiStream& stream)
 }   // namespace ns_NiTriShapeData_LoadBinary
 
 // @f4 0x141bd5d10
-namespace ns_NiTriShapeData_LinkObject {
 void NiTriBasedGeomData_LinkObject();
 
 void NiTriShapeData_LinkObject(void)
@@ -100,10 +99,8 @@ void NiTriShapeData_LinkObject(void)
     NiTriBasedGeomData_LinkObject();
     return;
 }
-}   // namespace ns_NiTriShapeData_LinkObject
 
 // @f4 0x141bd5d20
-namespace ns_NiTriShapeData_RegisterStreamables {
 void NiTriBasedGeomData_RegisterStreamables();
 
 void NiTriShapeData_RegisterStreamables(void)
@@ -111,7 +108,6 @@ void NiTriShapeData_RegisterStreamables(void)
     NiTriBasedGeomData_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiTriShapeData_RegisterStreamables
 
 // @f4 0x141bd5d30
 namespace ns_NiTriShapeData_SaveBinary {
@@ -735,7 +731,6 @@ Object* NiTriShapeData_ctor(Object* apThis)
 }   // namespace ns_NiTriShapeData_ctor
 
 // @f4 0x141bd6390
-namespace ns_NiTriShapeData_dtor {
 extern "C" void* NiTriShapeData_vftable;
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
 extern "C" void NiTriBasedGeomData_dtor(void* self);
@@ -750,7 +745,6 @@ extern "C" void NiTriShapeData_dtor(void* self)
     }
     NiTriBasedGeomData_dtor(self);
 }
-}   // namespace ns_NiTriShapeData_dtor
 
 // @f4 0x141bd63f0
 namespace ns_NiTriShapeData_GetTriangleIndices {
@@ -837,7 +831,6 @@ void NiTriShapeData::GetStripData(unsigned short& count, void** normals, void** 
 }   // namespace ns_NiTriShapeData_GetStripData
 
 // @f4 0x141bd64d0
-namespace ns_CreateNS_NiTriShapeData_Create {
 void NiTriShapeData_CreateObject();
 
 void CreateNS_NiTriShapeData_Create(void)
@@ -845,7 +838,6 @@ void CreateNS_NiTriShapeData_Create(void)
     NiTriShapeData_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiTriShapeData_Create
 
 // @f4 0x141bd64e0
 namespace ns_NiTriShapeData_scalar_deleting_dtor {
@@ -929,26 +921,21 @@ const NiRTTI* NiTriShapeData::GetRTTI() const
 }   // namespace ns_NiTriShapeData_GetRTTI
 
 // @f4 0x141bd6580
-namespace ns_NiTriShapeData_IsTriShapeData {
 class NiTriShapeData;
 
 NiTriShapeData* NiTriShapeData_IsTriShapeData(NiTriShapeData* self)
 {
     return self;
 }
-}   // namespace ns_NiTriShapeData_IsTriShapeData
 
 // @f4 0x141bd6590
-namespace ns_NiTriBasedGeomData_SetActiveTriangleCount {
 class NiTriShapeData;
 
 void NiTriBasedGeomData_SetActiveTriangleCount(NiTriShapeData*)
 {
 }
-}   // namespace ns_NiTriBasedGeomData_SetActiveTriangleCount
 
 // @f4 0x142af0170
-namespace ns_init_NiTriShapeData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiTriShapeData_ms_RTTI;
@@ -960,4 +947,3 @@ void init_NiTriShapeData_ms_RTTI()
 {
     NiRTTI_ctor(&NiTriShapeData_ms_RTTI, "NiTriShapeData", &NiTriBasedGeomData_ms_RTTI);
 }
-}   // namespace ns_init_NiTriShapeData_ms_RTTI

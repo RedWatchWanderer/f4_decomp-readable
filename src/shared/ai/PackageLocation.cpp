@@ -2404,7 +2404,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PackageLocation
 
 // @f4 0x142a63220
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PackageLocation {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PackageLocation();
 void atexit_atonexit(void (*cleanup)());
 
@@ -2413,7 +2412,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PackageLocati
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PackageLocation);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PackageLocation
 
 // @f4 0x142a63230
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PackageLocation {
@@ -2629,7 +2627,6 @@ void init_Movement_Constants_fSmallAngleS_PackageLocation()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_PackageLocation
 
 // @f4 0x142a633d0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PackageLocation {
 extern float DEG_1_PackageLocation;
 extern float fSmallAngleSpeedS_PackageLocation;
 
@@ -2637,7 +2634,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_PackageLocation()
 {
     fSmallAngleSpeedS_PackageLocation = DEG_1_PackageLocation;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PackageLocation
 
 // @f4 0x142a633f0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_PackageLocation {

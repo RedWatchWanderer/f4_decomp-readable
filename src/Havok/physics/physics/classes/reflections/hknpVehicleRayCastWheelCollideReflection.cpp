@@ -20,7 +20,6 @@ void* hknpVehicleRayCastWheelCollide_staticClass()
 }   // namespace ns_hknpVehicleRayCastWheelCollide_staticClass
 
 // @f4 0x141e09f80
-namespace ns_finishLoadedObjecthknpVehicleRayCastWheelCollide {
 extern uint8_t hknpVehicleWheelCollide_vftable[];
 extern uint8_t hknpVehicleRayCastWheelCollide_vftable[];
 
@@ -38,7 +37,6 @@ void finishLoadedObjecthknpVehicleRayCastWheelCollide(uint64_t *p,int finishing)
   }
   return;
 }
-}   // namespace ns_finishLoadedObjecthknpVehicleRayCastWheelCollide
 
 // @f4 0x141e09fc0
 namespace ns_cleanupLoadedObjecthknpVehicleRayCastWheelCollide {
@@ -67,7 +65,6 @@ void* getVtablehknpVehicleRayCastWheelCollide()
 }   // namespace ns_getVtablehknpVehicleRayCastWheelCollide
 
 // @f4 0x141e09fe0
-namespace ns_hknpVehicleRayCastWheelCollide_ctor {
 extern uint8_t hknpVehicleWheelCollide_vftable[];
 extern uint8_t hknpVehicleRayCastWheelCollide_vftable[];
 
@@ -83,7 +80,6 @@ uint64_t * hknpVehicleRayCastWheelCollide_ctor(uint64_t *self,int f)
   }
   return self;
 }
-}   // namespace ns_hknpVehicleRayCastWheelCollide_ctor
 
 // @f4 0x141e0a010
 namespace ns_hknpVehicleRayCastWheelCollide_operator_new {
@@ -146,7 +142,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hknpVehicleRayCastWheelCollide_scalar_deleting_dtor
 
 // @f4 0x142b12df0
-namespace ns_init_hknpVehicleRayCastWheelCollideClass {
 extern unsigned char hknpVehicleWheelCollideClass[];
 extern unsigned char hknpVehicleRayCastWheelCollideClass[];
 
@@ -156,7 +151,6 @@ void init_hknpVehicleRayCastWheelCollideClass()
 {
     hkClass_ctor(hknpVehicleRayCastWheelCollideClass, "hknpVehicleRayCastWheelCollide", hknpVehicleWheelCollideClass, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hknpVehicleRayCastWheelCollideClass
 
 // @f4 0x142b12e50
 namespace ns_init_hknpVehicleRayCastWheelCollideTypeInfo {

@@ -6,7 +6,6 @@
 #include "shared/hkObj.h"
 
 // @f4 0x141df2470
-namespace ns_finishLoadedObjecthkpLinearClearanceConstraintDataAtoms {
 void hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkpLinearClearanceConstraintDataAtoms(void* object)
@@ -14,17 +13,13 @@ void finishLoadedObjecthkpLinearClearanceConstraintDataAtoms(void* object)
     if (object != 0)
         hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthkpLinearClearanceConstraintDataAtoms
 
 // @f4 0x141df2490
-namespace ns_cleanupLoadedObjecthkpLinearClearanceConstraintDataAtoms {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpLinearClearanceConstraintDataAtoms() {
 }
-}   // namespace ns_cleanupLoadedObjecthkpLinearClearanceConstraintDataAtoms
 
 // @f4 0x141df24a0
-namespace ns_finishLoadedObjecthkpLinearClearanceConstraintData {
 extern uint8_t hkpLinearClearanceConstraintData_vftable[];
 extern void hkpConstraintData_ctor(void);
 extern void hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(uint64_t, uint64_t);
@@ -38,7 +33,6 @@ void finishLoadedObjecthkpLinearClearanceConstraintData(uint64_t *p,uint32_t fin
   }
   return;
 }
-}   // namespace ns_finishLoadedObjecthkpLinearClearanceConstraintData
 
 // @f4 0x141df24e0
 namespace ns_cleanupLoadedObjecthkpLinearClearanceConstraintData {
@@ -85,7 +79,6 @@ Obj* hkpLinearClearanceConstraintData_ctor_hkFinishLoadedObjectFlag(Obj* self, F
 }   // namespace ns_hkpLinearClearanceConstraintData_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141df2590
-namespace ns_hkpLinearClearanceConstraintData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -99,7 +92,6 @@ void hkpLinearClearanceConstraintData_operator_delete(GameObject* object, uint64
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkpLinearClearanceConstraintData_operator_delete
 
 // @f4 0x141df25e0
 namespace ns_hkpLinearClearanceConstraintData_scalar_deleting_dtor {
@@ -131,7 +123,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkpLinearClearanceConstraintData_scalar_deleting_dtor
 
 // @f4 0x142b08820
-namespace ns_init_hkpLinearClearanceConstraintDataAtomsClass {
 extern unsigned char hkpLinearClearanceConstraintDataAtomsEnums[];
 extern unsigned char hkpLinearClearanceConstraintData_AtomsClass_Members[];
 extern unsigned char hkpLinearClearanceConstraintDataAtomsClass[];
@@ -142,10 +133,8 @@ void init_hkpLinearClearanceConstraintDataAtomsClass()
 {
     hkClass_ctor(hkpLinearClearanceConstraintDataAtomsClass, "hkpLinearClearanceConstraintDataAtoms", 0, 288, 0, 0, hkpLinearClearanceConstraintDataAtomsEnums, 1, hkpLinearClearanceConstraintData_AtomsClass_Members, 9, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpLinearClearanceConstraintDataAtomsClass
 
 // @f4 0x142b08890
-namespace ns_init_hkpLinearClearanceConstraintDataClass {
 struct HavokClass;
 // The class, its parent class, enum and member tables.
 extern HavokClass hkpLinearClearanceConstraintDataClass;
@@ -164,10 +153,8 @@ void init_hkpLinearClearanceConstraintDataClass()
     hkClass_ctor(&hkpLinearClearanceConstraintDataClass, "hkpLinearClearanceConstraintData", &hkpConstraintDataClass, 0x140, NULL, 0,
                   hkpLinearClearanceConstraintDataEnums, 1, hkpLinearClearanceConstraintDataClass_Members, 1, NULL, NULL, 0, 0);
 }
-}   // namespace ns_init_hkpLinearClearanceConstraintDataClass
 
 // @f4 0x142b08900
-namespace ns_init_hkpLinearClearanceConstraintDataTypeInfo {
 extern const void* hkpLinearClearanceConstraintDataTypeInfo;
 extern const void* hkpLinearClearanceConstraintDataTypeInfo_m_scopedName;
 extern void (*hkpLinearClearanceConstraintDataTypeInfo_m_finishLoadedObjectFunction)();
@@ -190,4 +177,3 @@ void init_hkpLinearClearanceConstraintDataTypeInfo()
 	hkpLinearClearanceConstraintDataTypeInfo_m_vtable = pResult;
 	hkpLinearClearanceConstraintDataTypeInfo_m_size = 0x140;
 }
-}   // namespace ns_init_hkpLinearClearanceConstraintDataTypeInfo

@@ -169,7 +169,6 @@ OffsetAnimationGenerator* OffsetAnimationGenerator::BSOffsetAnimationGenerator_c
 }   // namespace ns_BSOffsetAnimationGenerator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f6fee0
-namespace ns_BSOffsetAnimationGenerator_activate {
 void BSOffsetAnimationGenerator_SetupOffset();
 
 void BSOffsetAnimationGenerator_activate(void)
@@ -177,17 +176,14 @@ void BSOffsetAnimationGenerator_activate(void)
     BSOffsetAnimationGenerator_SetupOffset();
     return;
 }
-}   // namespace ns_BSOffsetAnimationGenerator_activate
 
 // @f4 0x141f6fef0
-namespace ns_BSOffsetAnimationGenerator_deactivate {
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFieldsD0AndC0AndE1(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 208) = 0;
     *reinterpret_cast<uint32_t*>(fields + 192) = 0;
     fields[225] = 0;
 }
-}   // namespace ns_BSOffsetAnimationGenerator_deactivate
 
 // @f4 0x141f6ff10
 namespace ns_BSOffsetAnimationGenerator_cloneNode {
@@ -210,7 +206,6 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BSOffsetAnimationGenerator_cloneNode
 
 // @f4 0x141f6ff60
-namespace ns_BSOffsetAnimationGenerator_getMaxNumChildren {
 void GetNumberOfChildren();
 
 void BSOffsetAnimationGenerator_getMaxNumChildren(void)
@@ -218,7 +213,6 @@ void BSOffsetAnimationGenerator_getMaxNumChildren(void)
     GetNumberOfChildren();
     return;
 }
-}   // namespace ns_BSOffsetAnimationGenerator_getMaxNumChildren
 
 // @f4 0x141f6ff70
 namespace ns_BSOffsetAnimationGenerator_getChildren {
@@ -432,14 +426,12 @@ void BSOffsetAnimationGenerator_generate(Object4* apArg1, void* apArg2, Object3*
 }   // namespace ns_BSOffsetAnimationGenerator_generate
 
 // @f4 0x141f70260
-namespace ns_BSOffsetAnimationGenerator_canRecycleOutput {
 class BSOffsetAnimationGenerator;
 
 bool BSOffsetAnimationGenerator_canRecycleOutput(const BSOffsetAnimationGenerator*)
 {
     return true;
 }
-}   // namespace ns_BSOffsetAnimationGenerator_canRecycleOutput
 
 // @f4 0x141f70270
 namespace ns_BSOffsetAnimationGenerator_updateSync {
@@ -643,7 +635,6 @@ BSOffsetAnimationGenerator::BSOffsetAnimationGenerator(const BSOffsetAnimationGe
 }   // namespace ns_BSOffsetAnimationGenerator_ctor_2
 
 // @f4 0x141f70b60
-namespace ns_GetNumberOfChildren {
 // Returns 1 when the modifier's state (+0x42) is 2 or bit 0 of the flags is set, otherwise 2.
 int GetNumberOfChildren(const char* object, uint8_t flags)
 {
@@ -655,7 +646,6 @@ int GetNumberOfChildren(const char* object, uint8_t flags)
     }
     return 1;
 }
-}   // namespace ns_GetNumberOfChildren
 
 // @f4 0x141f70b80
 namespace ns_BSOffsetAnimationGenerator_dtor {

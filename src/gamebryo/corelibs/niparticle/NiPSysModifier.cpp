@@ -121,7 +121,6 @@ void NiPSysModifier_LoadBinary(NiPSysModifier* self, NiStream* stream)
 }   // namespace ns_NiPSysModifier_LoadBinary
 
 // @f4 0x141c64ee0
-namespace ns_NiPSysModifier_LinkObject {
 void NiObject_LinkObject(void*, void*);
 void NiStream_GetObjectFromLinkID(void*);
 
@@ -130,7 +129,6 @@ void NiPSysModifier_LinkObject(void* apArg1, void* apArg2)
     NiObject_LinkObject(apArg1, apArg2);
     NiStream_GetObjectFromLinkID(apArg2);
 }
-}   // namespace ns_NiPSysModifier_LinkObject
 
 // @f4 0x141c64f10
 namespace ns_NiPSysModifier_RegisterStreamables {
@@ -342,22 +340,18 @@ bool NiPSysModifier_IsEqual(NiPSysModifier* self, NiPSysModifier* other)
 }   // namespace ns_NiPSysModifier_IsEqual
 
 // @f4 0x141c65050
-namespace ns_NiPSysModifier_Initialize {
 class NiPSysMeshEmitter;
 
 void NiPSysModifier_Initialize(NiPSysMeshEmitter*)
 {
 }
-}   // namespace ns_NiPSysModifier_Initialize
 
 // @f4 0x141c65060
-namespace ns_NiPSysModifier_HandleReset {
 class NiPSysMeshEmitter;
 
 void NiPSysModifier_HandleReset(NiPSysMeshEmitter*)
 {
 }
-}   // namespace ns_NiPSysModifier_HandleReset
 
 // @f4 0x141c65070
 namespace ns_NiPSysModifier_SetSystemPointer {
@@ -575,7 +569,6 @@ ParticleModifier* ParticleModifier::NiPSysModifier_ctor_BSFixedString(const char
 }   // namespace ns_NiPSysModifier_ctor_BSFixedString
 
 // @f4 0x141c65250
-namespace ns_NiPSysModifier_dtor {
 uint64_t BSFixedString_dtor(uint64_t);
 
 extern unsigned char NiPSysModifier_vftable[];
@@ -590,7 +583,6 @@ uint64_t NiPSysModifier_dtor(uint64_t self)
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     return reinterpret_cast<uintptr_t>(NiRefObject_vftable);
 }
-}   // namespace ns_NiPSysModifier_dtor
 
 // @f4 0x141c65290
 namespace ns_NiPSysModifier_scalar_deleting_dtor {
@@ -667,7 +659,6 @@ void NiPSysModifier_SetName(Object* apArg1)
 }   // namespace ns_NiPSysModifier_SetName
 
 // @f4 0x142af2b90
-namespace ns_init_NiPSysModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysModifier_ms_RTTI;
@@ -679,4 +670,3 @@ void init_NiPSysModifier_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysModifier_ms_RTTI, "NiPSysModifier", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysModifier_ms_RTTI

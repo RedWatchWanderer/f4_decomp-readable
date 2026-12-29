@@ -134,7 +134,6 @@ void NiPSysTurbulenceFieldModifier_LoadBinary(NiPSysTurbulenceFieldModifier* sel
 }   // namespace ns_NiPSysTurbulenceFieldModifier_LoadBinary
 
 // @f4 0x141c7af10
-namespace ns_NiPSysTurbulenceFieldModifier_LinkObject {
 void NiPSysFieldModifier_LinkObject();
 
 void NiPSysTurbulenceFieldModifier_LinkObject(void)
@@ -142,10 +141,8 @@ void NiPSysTurbulenceFieldModifier_LinkObject(void)
     NiPSysFieldModifier_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysTurbulenceFieldModifier_LinkObject
 
 // @f4 0x141c7af20
-namespace ns_NiPSysTurbulenceFieldModifier_RegisterStreamables {
 void NiPSysFieldModifier_RegisterStreamables();
 
 void NiPSysTurbulenceFieldModifier_RegisterStreamables(void)
@@ -153,7 +150,6 @@ void NiPSysTurbulenceFieldModifier_RegisterStreamables(void)
     NiPSysFieldModifier_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysTurbulenceFieldModifier_RegisterStreamables
 
 // @f4 0x141c7af30
 namespace ns_NiPSysTurbulenceFieldModifier_SaveBinary {
@@ -256,7 +252,6 @@ NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier_CreateObject()
 }   // namespace ns_NiPSysTurbulenceFieldModifier_CreateObject
 
 // @f4 0x141c7b090
-namespace ns_NiPSysTurbulenceFieldModifier_ctor_char {
 uint64_t NiPSysFieldModifier_ctor_char(float, uint64_t, uint64_t, uint64_t, float, uint8_t, float);
 
 extern unsigned char NiPSysTurbulenceFieldModifier_vftable[];
@@ -276,7 +271,6 @@ uint64_t NiPSysTurbulenceFieldModifier_ctor_char(uint64_t self, uint64_t pcName,
     }
     return self;
 }
-}   // namespace ns_NiPSysTurbulenceFieldModifier_ctor_char
 
 // @f4 0x141c7b490
 namespace ns_NiPSysTurbulenceFieldModifier_ProcessClone {
@@ -689,7 +683,6 @@ void ApplyTurbulenceWithinRadius(const NiPSysTurbulenceFieldModifier &modifier,
 }   // namespace ns_NiPSysTurbulenceFieldModifier_UpateNoAttenuation
 
 // @f4 0x141c7ba30
-namespace ns_CreateNS_NiPSysTurbulenceFieldModifier_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysTurbulenceFieldModifier_CreateObject();
 
@@ -698,10 +691,8 @@ void CreateNS_NiPSysTurbulenceFieldModifier_Create(void)
     NiPSysTurbulenceFieldModifier_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysTurbulenceFieldModifier_Create
 
 // @f4 0x141c7ba50
-namespace ns_NiPSysTurbulenceFieldModifier_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -721,7 +712,6 @@ void* NiPSysTurbulenceFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysTurbulenceFieldModifier_scalar_deleting_dtor
 
 // @f4 0x141c7bab0
 namespace ns_NiPSysTurbulenceFieldModifier_GetRTTI {
@@ -741,7 +731,6 @@ const NiRTTI* NiPSysTurbulenceFieldModifier::GetRTTI() const
 }   // namespace ns_NiPSysTurbulenceFieldModifier_GetRTTI
 
 // @f4 0x141c7bac0
-namespace ns_NiPSysTurbulenceFieldModifier_SetFrequency {
 void NiPSysTurbulenceFieldModifier_SetFrequency(uint64_t self, float fFrequency)
 {
     const float value1 = 9.99999975e-05f;
@@ -753,10 +742,8 @@ void NiPSysTurbulenceFieldModifier_SetFrequency(uint64_t self, float fFrequency)
         *reinterpret_cast<float*>(self + 0x54) = (value221 / fFrequency);
     }
 }
-}   // namespace ns_NiPSysTurbulenceFieldModifier_SetFrequency
 
 // @f4 0x142af3e10
-namespace ns_init_NiPSysTurbulenceFieldModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysTurbulenceFieldModifier_ms_RTTI;
@@ -768,4 +755,3 @@ void init_NiPSysTurbulenceFieldModifier_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysTurbulenceFieldModifier_ms_RTTI, "NiPSysTurbulenceFieldModifier", &NiPSysFieldModifier_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysTurbulenceFieldModifier_ms_RTTI

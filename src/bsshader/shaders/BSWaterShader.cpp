@@ -1167,14 +1167,12 @@ int BSWaterShader_GetTechniqueCount(void* self) { return 106496; }
 }   // namespace ns_BSWaterShader_GetTechniqueCount
 
 // @f4 0x14288eba0
-namespace ns_BSWaterShader_lambda_a69708c8_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSWaterShader_lambda_a69708c8_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BSWaterShader_lambda_a69708c8_ctor
 
 // @f4 0x14288ebb0
 namespace ns_BSWaterShader_lambda_a69708c8_operator_call {
@@ -1190,7 +1188,6 @@ bool BSWaterShader_lambda_a69708c8_operator_call(unsigned int* apValue, void** a
 }   // namespace ns_BSWaterShader_lambda_a69708c8_operator_call
 
 // @f4 0x14288ec40
-namespace ns_BSWaterShader_lambda_e6b9693b_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -1200,7 +1197,6 @@ bool BSWaterShader_lambda_e6b9693b_operator_call(void*, void** handle)
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_BSWaterShader_lambda_e6b9693b_operator_call
 
 // @f4 0x14288ec60
 namespace ns_BSWaterShader_lambda_e6b9693b_helper_func_cdecl {
@@ -1252,7 +1248,6 @@ BSWaterShader* BSWaterShader_ScalarDeletingDestructor(BSWaterShader* object, uin
 }   // namespace ns_BSWaterShader_scalar_deleting_dtor
 
 // @f4 0x142b4e380
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSWaterShader {
 // src: reasoned name (thin registration thunk: forwards the address of a
 // callback object/function to a registrar)
 void atexit_atonexit(void (*callback)());
@@ -1262,7 +1257,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSWaterShader()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSWaterShader);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSWaterShader
 
 // @f4 0x142c0aeb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSWaterShader {

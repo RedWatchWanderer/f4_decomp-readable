@@ -38,7 +38,6 @@ NavMeshSearchHide* NavMeshSearchHide_ctor(NavMeshSearchHide* self, void* arReque
 }   // namespace ns_NavMeshSearchHide_ctor
 
 // @f4 0x14078a090
-namespace ns_NavMeshSearchHide_dtor {
 extern const char NavMeshSearchHide_vftable[];
 void BSNavmeshSearch_dtor(DispatchObject* self);
 
@@ -47,7 +46,6 @@ void NavMeshSearchHide_dtor(DispatchObject* self)
     self->dispatch = NavMeshSearchHide_vftable;
     BSNavmeshSearch_dtor(self);
 }
-}   // namespace ns_NavMeshSearchHide_dtor
 
 // @f4 0x14078a520
 namespace ns_BSNavmeshSearchHideFilter_ctor {
@@ -126,7 +124,6 @@ extern "C" void BSNavmeshSearchFilters_dtor(Cls* self)
 }   // namespace ns_BSNavmeshSearchFilters_dtor
 
 // @f4 0x14078a610
-namespace ns_BSNavmeshSearchHideFilter_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSNavmeshSearchFilters_dtor(void*, int);
@@ -146,7 +143,6 @@ void* BSNavmeshSearchHideFilter_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSNavmeshSearchHideFilter_scalar_deleting_dtor
 
 // @f4 0x14078a670
 namespace ns_NavMeshSearchHide_scalar_deleting_dtor {
@@ -188,7 +184,6 @@ NavMeshSearchHide* NavMeshSearchHide::NavMeshSearchHide_scalar_deleting_dtor(uin
 }   // namespace ns_NavMeshSearchHide_scalar_deleting_dtor
 
 // @f4 0x14078a6d0
-namespace ns_BSNavmeshSearchHideFilter_CanCrossEdge {
 // First-stage hide-filter test on the search object.
 extern bool BSNavmeshSearchFilters_CanCrossEdge(void* self, void* arg1, void* arg2);
 
@@ -202,10 +197,8 @@ bool BSNavmeshSearchHideFilter_CanCrossEdge(void* self, void* arTraversalData, v
             return true;
     return false;
 }
-}   // namespace ns_BSNavmeshSearchHideFilter_CanCrossEdge
 
 // @f4 0x142a65d10
-namespace ns_init_DEG_15_NavMeshSearchHide {
 extern float DEG_1_NavMeshSearchHide;
 extern float DEG_15_NavMeshSearchHide;
 
@@ -214,10 +207,8 @@ void init_DEG_15_NavMeshSearchHide()
 {
     DEG_15_NavMeshSearchHide = DEG_1_NavMeshSearchHide * 15.0f;
 }
-}   // namespace ns_init_DEG_15_NavMeshSearchHide
 
 // @f4 0x142a65d30
-namespace ns_init_DEG_1_NavMeshSearchHide {
 extern float DEG_TO_RAD_NavMeshSearchHide;
 extern float DEG_1_NavMeshSearchHide;
 
@@ -225,10 +216,8 @@ void init_DEG_1_NavMeshSearchHide()
 {
     DEG_1_NavMeshSearchHide = DEG_TO_RAD_NavMeshSearchHide;
 }
-}   // namespace ns_init_DEG_1_NavMeshSearchHide
 
 // @f4 0x142a65d50
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_NavMeshSearchHide {
 extern float DEG_15_NavMeshSearchHide;
 extern float fMaxAngleToConsiderForwardC_NavMeshSearchHide;
 
@@ -236,10 +225,8 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_NavMeshSearchHide()
 {
     fMaxAngleToConsiderForwardC_NavMeshSearchHide = DEG_15_NavMeshSearchHide;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_NavMeshSearchHide
 
 // @f4 0x142a65d70
-namespace ns_init_Movement_Constants_fSmallAngleS_NavMeshSearchHide {
 extern float DEG_1_NavMeshSearchHide;
 extern float fSmallAngleS_NavMeshSearchHide;
 
@@ -247,10 +234,8 @@ void init_Movement_Constants_fSmallAngleS_NavMeshSearchHide()
 {
     fSmallAngleS_NavMeshSearchHide = DEG_1_NavMeshSearchHide;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_NavMeshSearchHide
 
 // @f4 0x142a65d90
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_NavMeshSearchHide {
 extern float DEG_1_NavMeshSearchHide;
 extern float fSmallAngleSpeedS_NavMeshSearchHide;
 
@@ -258,4 +243,3 @@ void init_Movement_Constants_fSmallAngleSpeedS_NavMeshSearchHide()
 {
     fSmallAngleSpeedS_NavMeshSearchHide = DEG_1_NavMeshSearchHide;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_NavMeshSearchHide

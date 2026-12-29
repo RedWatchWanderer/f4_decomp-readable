@@ -174,7 +174,6 @@ void* hkaDirectionalReferenceFrame_dtor(Object* apArg1)
 }   // namespace ns_hkaDirectionalReferenceFrame_dtor
 
 // @f4 0x141f9fbd0
-namespace ns_hkaDirectionalReferenceFrame_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -188,4 +187,3 @@ void hkaDirectionalReferenceFrame_operator_delete(GameObject* object, uint64_t i
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkaDirectionalReferenceFrame_operator_delete

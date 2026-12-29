@@ -424,7 +424,6 @@ unsigned int GameScript_BindTESWeatherToScript_st_Weather_GetSkyMode_Weather_Get
 }   // namespace ns_GameScript_BindTESWeatherToScript_st_Weather_GetSkyMode_Weather_GetSkyMode
 
 // @f4 0x141450100
-namespace ns_GameScript_BindTESWeatherToScript_st_Weather_ReleaseOverride_Weather_ReleaseOverride {
 struct Arg;
 struct Result;
 Result* Sky_GetInstance(Arg* arg);
@@ -435,7 +434,6 @@ void GameScript_BindTESWeatherToScript_st_Weather_ReleaseOverride_Weather_Releas
 {
     Sky_ReleaseWeatherOverride(Sky_GetInstance(arg));
 }
-}   // namespace ns_GameScript_BindTESWeatherToScript_st_Weather_ReleaseOverride_Weather_ReleaseOverride
 
 // @f4 0x141450130
 namespace ns_BGSTESWeatherBindings_lambda_47ed4aaa_operator_call {
@@ -557,7 +555,6 @@ bool BGSTESWeatherBindings_lambda_b2c7a77a_operator_call(void*, void** handle)
 }   // namespace ns_BGSTESWeatherBindings_lambda_b2c7a77a_operator_call
 
 // @f4 0x141450330
-namespace ns_BGSTESWeatherBindings_lambda_b2c7a77a_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -569,7 +566,6 @@ bool BGSTESWeatherBindings_lambda_b2c7a77a_helper_func_cdecl(void* item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_BGSTESWeatherBindings_lambda_b2c7a77a_helper_func_cdecl
 
 // @f4 0x141450360
 namespace ns_BSScript_Internal_CreateVarFromValue_TESWeather {
@@ -1234,7 +1230,6 @@ void* BSScript_NativeFunction0_TESWeather_int_scalar_deleting_dtor(void* apArg1,
 }   // namespace ns_BSScript_NativeFunction0_TESWeather_int_scalar_deleting_dtor
 
 // @f4 0x141450c20
-namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_TESWeather {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1254,7 +1249,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_TESWeather(void* apArg1, int
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_TESWeather
 
 // @f4 0x141450c80
 namespace ns_BSScript_NativeFunction1_TESWeather_void_bool_scalar_deleting_dtor {
@@ -1583,7 +1577,6 @@ void* BSScript_TypeTraits_TESWeather_CreateVarFromValue(void* apThis)
 }   // namespace ns_BSScript_TypeTraits_TESWeather_CreateVarFromValue
 
 // @f4 0x141451150
-namespace ns_BSScript_TypeTraits_TESWeather_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
 extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
@@ -1616,7 +1609,6 @@ void* UnpackScriptForm(const void* var) {
     }
     return result;
 }
-}   // namespace ns_BSScript_TypeTraits_TESWeather_ExtractFromVariable
 
 // @f4 0x141451210
 namespace ns_BSScript_NativeFunction0_BSScript_StaticFunctionTag_unsigned_int_HasStub {
@@ -2268,7 +2260,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESWeatherBindings()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESWeatherBindings
 
 // @f4 0x142add390
-namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESWeatherBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESWeatherBindings[];
 void BSFixedString_ctor_char(void*, void*);
@@ -2280,7 +2271,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESWeatherBindings()
     BSFixedString_ctor_char(sEmptyStateNameC_BGSTESWeatherBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESWeatherBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESWeatherBindings
 
 // @f4 0x142add3c0
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESWeatherBindings {
@@ -2333,7 +2323,6 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWeatherBindings(
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWeatherBindings
 
 // @f4 0x142bfb1f0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTESWeatherBindings {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2348,7 +2337,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTESWeatherBindings
 
 // @f4 0x142bfb270
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESWeatherBindings {
@@ -2381,14 +2369,12 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESWeatherBindings() { BSFixedSt
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESWeatherBindings
 
 // @f4 0x142bfb2a0
-namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESWeatherBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sStateVarNameC_BGSTESWeatherBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sStateVarNameC_BGSTESWeatherBindings() { BSFixedString_dtor(&sStateVarNameC_BGSTESWeatherBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESWeatherBindings
 
 // @f4 0x142bfb2b0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWeatherBindings {

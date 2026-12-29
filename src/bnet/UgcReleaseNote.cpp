@@ -344,13 +344,11 @@ void* bnet_UgcReleaseNote_GetRefDescription(UnkObject* self) {
 }   // namespace ns_bnet_UgcReleaseNote_GetRefDescription
 
 // @f4 0x1426b0840
-namespace ns_bnet_UgcReleaseNote_GetRefId {
 // Returns its argument unchanged.
 void* bnet_UgcReleaseNote_GetRefId(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_UgcReleaseNote_GetRefId
 
 // @f4 0x1426b0880
 namespace ns_bnet_UgcReleaseNote_GetRefPlatform {

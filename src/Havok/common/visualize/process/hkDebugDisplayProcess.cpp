@@ -52,7 +52,6 @@ Object* hkDebugDisplayProcess_ctor(Object* object)
 }   // namespace ns_hkDebugDisplayProcess_ctor
 
 // @f4 0x1418e9f10
-namespace ns_hkDebugDisplayProcess_dtor {
 extern uint8_t hkBaseObject_vftable[];
 extern uint8_t hkDebugDisplayHandler_vftable[];
 extern uint8_t hkProcess_vftable[];
@@ -73,7 +72,6 @@ void hkDebugDisplayProcess_dtor(uint64_t *self)
   *self = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   return;
 }
-}   // namespace ns_hkDebugDisplayProcess_dtor
 
 // @f4 0x1418e9f80
 namespace ns_hkDebugDisplayProcess_create {
@@ -99,7 +97,6 @@ int64_t hkDebugDisplayProcess_create(void)
 }   // namespace ns_hkDebugDisplayProcess_create
 
 // @f4 0x1418e9fd0
-namespace ns_hkDebugDisplayProcess_registerProcess {
 extern int hkDebugDisplayProcess_m_tag;
 extern void* hkSingleton_hkProcessFactory_s_instance;
 void hkDebugDisplayProcess_create();
@@ -109,7 +106,6 @@ void hkDebugDisplayProcess_registerProcess()
 {
     hkDebugDisplayProcess_m_tag = hkProcessFactory_registerProcess(hkSingleton_hkProcessFactory_s_instance, "Debug Display", hkDebugDisplayProcess_create);
 }
-}   // namespace ns_hkDebugDisplayProcess_registerProcess
 
 // @f4 0x1418ea000
 namespace ns_hkDebugDisplayProcess_addGeometry {
@@ -1158,7 +1154,6 @@ void hkDebugDisplayProcess_operator_new(unsigned long long value)
 }   // namespace ns_hkDebugDisplayProcess_operator_new
 
 // @f4 0x1418ea700
-namespace ns_hkDebugDisplayProcess_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1172,7 +1167,6 @@ void hkDebugDisplayProcess_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkDebugDisplayProcess_operator_delete
 
 // @f4 0x1418ea750
 namespace ns_hkProcess_operator_delete {
@@ -1439,13 +1433,11 @@ Object* hkDebugDisplayHandler_displayBone(void* apArg1, Object* apArg2)
 }   // namespace ns_hkDebugDisplayHandler_displayBone
 
 // @f4 0x1418ea8d0
-namespace ns_hkDebugDisplayHandler_doesSupportHashes {
 unsigned char* hkDebugDisplayHandler_doesSupportHashes(const void* context, unsigned char* value)
 {
     *value = 0;
     return value;
 }
-}   // namespace ns_hkDebugDisplayHandler_doesSupportHashes
 
 // @f4 0x1418ea8e0
 namespace ns_hkProcess_getConsumableCommands {
@@ -1472,22 +1464,18 @@ int hkProcess_getConsumableCommands(void* apArg1, Object* apArg2, Object2* apArg
 }   // namespace ns_hkProcess_getConsumableCommands
 
 // @f4 0x1418ea8f0
-namespace ns_hkSingleton_hkProcessFactory_getInstance {
 extern void* hkSingleton_hkProcessFactory_s_instance;
 
 void* hkSingleton_hkProcessFactory_getInstance()
 {
     return hkSingleton_hkProcessFactory_s_instance;
 }
-}   // namespace ns_hkSingleton_hkProcessFactory_getInstance
 
 // @f4 0x1418ea900
-namespace ns_hkDebugDisplayProcess_getName {
 const char* hkDebugDisplayProcess_getName()
 {
     return "Debug Display";
 }
-}   // namespace ns_hkDebugDisplayProcess_getName
 
 // @f4 0x1418ea910
 namespace ns_hkDebugDisplayProcess_getProcessTag {
@@ -1509,13 +1497,11 @@ int hkDebugDisplayProcess::getProcessTag()
 }   // namespace ns_hkDebugDisplayProcess_getProcessTag
 
 // @f4 0x1418ea920
-namespace ns_hkProcess_getType {
 // src: PC_PDB_2019 0x1418ea920  virtual hkProcess::ProcessType hkProcess::getType() const
 int hkProcess_getType()
 {
     return -1;
 }
-}   // namespace ns_hkProcess_getType
 
 // @f4 0x1418ea930
 namespace ns_hkProcess_init {

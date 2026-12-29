@@ -457,7 +457,6 @@ void BSDynamicObjectQueryManager_SubmitJobs()
 }   // namespace ns_BSDynamicObjectQueryManager_SubmitJobs
 
 // @f4 0x14286ec70
-namespace ns_BSDynamicObjectQueryManager_WaitForJobs {
 extern "C" void* BSGraphics_gRenderer;
 extern "C" void* BSDynamicObjectQueryManager_FinishedEvent;
 extern "C" void* BSDynamicObjectQueryManager_pJobList;
@@ -475,7 +474,6 @@ extern "C" void BSDynamicObjectQueryManager_WaitForJobs()
         BSGraphics_Renderer_LockForDebugGeometry(&BSGraphics_gRenderer);
     }
 }
-}   // namespace ns_BSDynamicObjectQueryManager_WaitForJobs
 
 // @f4 0x14286ecd0
 namespace ns_BSDynamicObjectQueryManager_ProcessDeferredAddFadeNodeToLightTasks {
@@ -3252,7 +3250,6 @@ int init_BSDynamicObjectQueryManager_JobDataA()
 }   // namespace ns_init_BSDynamicObjectQueryManager_JobDataA
 
 // @f4 0x142b4d380
-namespace ns_init_BSDynamicObjectQueryManager_JobListNameC {
 class BSFixedString;
 
 extern BSFixedString JobListNameC_BSDynamicObjectQueryManager;
@@ -3266,7 +3263,6 @@ void InitializeBSDynamicObjectQueryManagerFixedString()
     BSFixedString_ctor_char(&JobListNameC_BSDynamicObjectQueryManager, "BSDynamicObjectQueryManager");
     atexit_atonexit(atexit_BSDynamicObjectQueryManager_JobListNameC);
 }
-}   // namespace ns_init_BSDynamicObjectQueryManager_JobListNameC
 
 // @f4 0x142b4d3b0
 namespace ns_init_BSDynamicObjectQueryManager_QueriesA {

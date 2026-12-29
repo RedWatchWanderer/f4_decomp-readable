@@ -136,7 +136,6 @@ int BSDirectAtCapturePoseModifier::activate()
 }   // namespace ns_BSDirectAtCapturePoseModifier_activate
 
 // @f4 0x141f652e0
-namespace ns_BSDirectAtCapturePoseModifier_getActiveEvents {
 class BSDirectAtCapturePoseModifier;
 
 extern char hkContainerHeapAllocator_s_alloc;  // the bone set
@@ -152,10 +151,8 @@ void BSDirectAtCapturePoseModifier_getActiveEvents(BSDirectAtCapturePoseModifier
         hkMapBase_insert_uint64(context, &hkContainerHeapAllocator_s_alloc, bone, 1);
     }
 }
-}   // namespace ns_BSDirectAtCapturePoseModifier_getActiveEvents
 
 // @f4 0x141f65310
-namespace ns_BSDirectAtCapturePoseModifier_handleEvent {
 class BSDirectAtCapturePoseModifier;
 
 extern uint8_t hkbContextConstants_cEventChangedNodeStateFlagC;  // the "pose captured" flag bits
@@ -171,7 +168,6 @@ void BSDirectAtCapturePoseModifier_handleEvent(BSDirectAtCapturePoseModifier* ob
         context[0x40] |= hkbContextConstants_cEventChangedNodeStateFlagC;
     }
 }
-}   // namespace ns_BSDirectAtCapturePoseModifier_handleEvent
 
 // @f4 0x141f656e0
 namespace ns_BSDirectAtCapturePoseModifier_ctor_2 {

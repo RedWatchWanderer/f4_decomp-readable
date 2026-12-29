@@ -907,7 +907,6 @@ extern "C" void PathingRequestClosePoint_SetValidateGoalFunctor(uint8_t* self, R
 }   // namespace ns_PathingRequestClosePoint_SetValidateGoalFunctor
 
 // @f4 0x142a65e50
-namespace ns_init_autoRegisterPathingRequestClosePoint {
 extern int icrc_PathingRequestClosePoint;
 extern unsigned char autoRegisterPathingRequestClosePoint[];
 void AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosePoint(void*, int);
@@ -924,7 +923,6 @@ void init_autoRegisterPathingRequestClosePoint()
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosePoint(autoRegisterPathingRequestClosePoint, icrc_PathingRequestClosePoint);
     atexit_atonexit(atexit_autoRegisterPathingRequestClosePoint);
 }
-}   // namespace ns_init_autoRegisterPathingRequestClosePoint
 
 // @f4 0x142bbe340
 namespace ns_atexit_autoRegisterPathingRequestClosePoint {

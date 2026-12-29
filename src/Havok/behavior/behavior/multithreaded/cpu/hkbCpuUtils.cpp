@@ -225,7 +225,6 @@ int hkbCpuUtils::computeSpuBytesForBehavior(hkbBehaviorGraph const& behavior)
 }   // namespace ns_hkbCpuUtils_computeSpuBytesForBehavior
 
 // @f4 0x142020df0
-namespace ns_hkbCpuUtils_computeSpuBytesForMirroredSkeleton {
 int64_t hkbCpuUtils_computeSpuBytesForMirroredSkeleton(int64_t animationSkeleton)
 {
   return (uint64_t)
@@ -233,7 +232,6 @@ int64_t hkbCpuUtils_computeSpuBytesForMirroredSkeleton(int64_t animationSkeleton
          ((*(int *)(animationSkeleton + 0x30) * 2 + 0x7fU & 0xffffff80) + 0x40) * 2) +
          ((uint64_t)*(uint32_t *)(animationSkeleton + 0x80) * 2 + 0x7f & 0xffffffffffffff80);
 }
-}   // namespace ns_hkbCpuUtils_computeSpuBytesForMirroredSkeleton
 
 // @f4 0x142020e30
 namespace ns_hkbCpuUtils_flattenModifiers {
@@ -320,7 +318,6 @@ void hkbCpuUtils_flattenModifiers(Object3* __restrict rootModifierClone, Behavio
 }   // namespace ns_hkbCpuUtils_flattenModifiers
 
 // @f4 0x142020f40
-namespace ns_getOutputIndexFromPool {
 // src: PC_PDB_2019 0x142020f40
 int _getOutputIndexFromPool(hkArray<int>& outputPoolIndices, hkArray<hkUint16>& outputPoolSizes, hkUint16 numBonesForGenerator)
 {
@@ -337,7 +334,6 @@ int _getOutputIndexFromPool(hkArray<int>& outputPoolIndices, hkArray<hkUint16>& 
     }
     return outputIndex;
 }
-}   // namespace ns_getOutputIndexFromPool
 
 // @f4 0x142020fe0
 #pragma push_macro("HK_NEXT_MULTIPLE_OF")
@@ -642,7 +638,6 @@ bool canRecycleOutput(const hkbNodeInfo& nodeInfo, const void* workingData, shor
 }   // namespace ns_canRecycleOutput
 
 // @f4 0x142021230
-namespace ns_hkbScriptGenerator_hasGenerateScript {
 int hkStringPtr_getLength(void* obj);
 
 float hkbScriptGenerator_hasGenerateScript(char* obj)
@@ -650,4 +645,3 @@ float hkbScriptGenerator_hasGenerateScript(char* obj)
     int result = hkStringPtr_getLength(obj + 0xa0);
     return (float)(result != 0);
 }
-}   // namespace ns_hkbScriptGenerator_hasGenerateScript

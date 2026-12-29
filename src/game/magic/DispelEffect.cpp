@@ -160,7 +160,6 @@ void* CreateEffect(void* a, void* b, void* c) {
 }   // namespace ns_DispelEffect_Instantiate
 
 // @f4 0x140c5c320
-namespace ns_CheckDispelEffectTarget {
 char* RTDynamicCast(char*, uint32_t, char*, char*, uint32_t);
 extern char Actor_RTTI_Type_Descriptor[];
 extern char MagicTarget_RTTI_Type_Descriptor[];
@@ -173,7 +172,6 @@ bool CheckDispelEffectTarget(char* arArgs)
     bool value3 = result2 != 0;
     return value3;
 }
-}   // namespace ns_CheckDispelEffectTarget
 
 // @f4 0x140c5c370
 namespace ns_DispelEffect_lambda_b78d31a6_operator_call {
@@ -215,7 +213,6 @@ bool DispelEffect_lambda_c7ca2996_operator_call(unsigned int* apValue, void** ap
 }   // namespace ns_DispelEffect_lambda_c7ca2996_operator_call
 
 // @f4 0x140c5c500
-namespace ns_DispelEffect_lambda_d985c95a_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -225,7 +222,6 @@ bool DispelEffect_lambda_d985c95a_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_DispelEffect_lambda_d985c95a_operator_call
 
 // @f4 0x140c5c520
 namespace ns_DispelEffect_lambda_d985c95a_helper_func_cdecl {
@@ -307,7 +303,6 @@ bool DispelEffect_lambda_d8870181_operator_call(void* context, ManagedObject* co
 }   // namespace ns_DispelEffect_lambda_d8870181_operator_call
 
 // @f4 0x140c5c670
-namespace ns_DispelEffect_lambda_d8870181_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -324,7 +319,6 @@ bool DispelEffect_lambda_d8870181_helper_func_cdecl(ManagedObject* const& object
     }
     return true;
 }
-}   // namespace ns_DispelEffect_lambda_d8870181_helper_func_cdecl
 
 // @f4 0x140c5c6d0
 namespace ns_BSTArray_ForEach_DispelAppropriateEffectsVisitor {
@@ -543,7 +537,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DispelEffect
 
 // @f4 0x142a95a40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DispelEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DispelEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -552,7 +545,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DispelEffect(
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DispelEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DispelEffect
 
 // @f4 0x142a95a50
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DispelEffect {
@@ -591,7 +583,6 @@ void init_DEG_15_DispelEffect()
 }   // namespace ns_init_DEG_15_DispelEffect
 
 // @f4 0x142a95a90
-namespace ns_init_DEG_1_DispelEffect {
 extern float DEG_TO_RAD_DispelEffect;
 extern float DEG_1_DispelEffect;
 
@@ -599,7 +590,6 @@ void init_DEG_1_DispelEffect()
 {
     DEG_1_DispelEffect = DEG_TO_RAD_DispelEffect;
 }
-}   // namespace ns_init_DEG_1_DispelEffect
 
 // @f4 0x142a95ab0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DispelEffect {
@@ -639,7 +629,6 @@ float init_bhkConvert_fBS2HkScaleSC_DispelEffect()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DispelEffect
 
 // @f4 0x142a95b10
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DispelEffect {
 extern float DEG_15_DispelEffect;
 extern float fMaxAngleToConsiderForwardC_DispelEffect;
 
@@ -647,7 +636,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_DispelEffect()
 {
     fMaxAngleToConsiderForwardC_DispelEffect = DEG_15_DispelEffect;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DispelEffect
 
 // @f4 0x142a95b30
 namespace ns_init_Movement_Constants_fSmallAngleS_DispelEffect {
@@ -687,7 +675,6 @@ void init_bhkConvert_vBS2HkScaleSC_DispelEffect()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_DispelEffect
 
 // @f4 0x142a95ba0
-namespace ns_init_bhkConvert_vHk2BSScaleSC_DispelEffect {
 extern float fHk2BSScaleSC_DispelEffect;
 extern float vHk2BSScaleSC_DispelEffect;
 extern float vHk2BSScaleSC_m128_f32_1_DispelEffect;
@@ -699,7 +686,6 @@ void init_bhkConvert_vHk2BSScaleSC_DispelEffect()
 	vHk2BSScaleSC_m128_f32_1_DispelEffect = fHk2BSScaleSC_DispelEffect;
 	vHk2BSScaleSC_m128_f32_2_DispelEffect = fHk2BSScaleSC_DispelEffect;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_DispelEffect
 
 // @f4 0x142bd4f60
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DispelEffect {
@@ -738,10 +724,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DispelEffect
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DispelEffect
 
 // @f4 0x142bd4fe0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DispelEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DispelEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DispelEffect

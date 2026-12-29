@@ -159,7 +159,6 @@ extern "C" Cls* Scaleform_Render_Rasterizer_scalar_deleting_dtor(Cls* self, uint
 }   // namespace ns_Scaleform_Render_Rasterizer_scalar_deleting_dtor
 
 // @f4 0x1424521b0
-namespace ns_Scaleform_Render_Rasterizer_AddVertex {
 void Scaleform_Render_Rasterizer_LineTo();
 
 void Scaleform_Render_Rasterizer_AddVertex(void)
@@ -167,7 +166,6 @@ void Scaleform_Render_Rasterizer_AddVertex(void)
     Scaleform_Render_Rasterizer_LineTo();
     return;
 }
-}   // namespace ns_Scaleform_Render_Rasterizer_AddVertex
 
 // @f4 0x1424521c0
 namespace ns_Scaleform_Render_Rasterizer_Clear {
@@ -260,12 +258,10 @@ extern "C" void Scaleform_Render_Rasterizer_ClosePath(Cls* self)
 }   // namespace ns_Scaleform_Render_Rasterizer_ClosePath
 
 // @f4 0x142452320
-namespace ns_Scaleform_Render_Rasterizer_FinalizePath {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_Rasterizer_FinalizePath()
 {
 }
-}   // namespace ns_Scaleform_Render_Rasterizer_FinalizePath
 
 // @f4 0x142452330
 namespace ns_Scaleform_Render_Rasterizer_GetLastX {
@@ -374,47 +370,37 @@ float Object::Scaleform_Render_Rasterizer_GetLastX() const
 }   // namespace ns_Scaleform_Render_Rasterizer_GetLastX
 
 // @f4 0x142452340
-namespace ns_Scaleform_Render_Rasterizer_GetLastY {
 float Scaleform_Render_Rasterizer_GetLastY(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x2cc);
 }
-}   // namespace ns_Scaleform_Render_Rasterizer_GetLastY
 
 // @f4 0x142452350
-namespace ns_Scaleform_Render_Rasterizer_GetMesh {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_Rasterizer_GetMesh()
 {
 }
-}   // namespace ns_Scaleform_Render_Rasterizer_GetMesh
 
 // @f4 0x142452360
-namespace ns_Scaleform_Render_Rasterizer_GetMeshCount {
 // Returns a null value for this interface slot.
 int Scaleform_Render_Rasterizer_GetMeshCount()
 {
     return 0;
 }
-}   // namespace ns_Scaleform_Render_Rasterizer_GetMeshCount
 
 // @f4 0x142452370
-namespace ns_Scaleform_Render_Rasterizer_GetMeshTriangleCount {
 // Returns a null value for this interface slot.
 int Scaleform_Render_Rasterizer_GetMeshTriangleCount()
 {
     return 0;
 }
-}   // namespace ns_Scaleform_Render_Rasterizer_GetMeshTriangleCount
 
 // @f4 0x142452380
-namespace ns_Scaleform_Render_Rasterizer_GetMeshVertexCount {
 // Returns a null value for this interface slot.
 int Scaleform_Render_Rasterizer_GetMeshVertexCount()
 {
     return 0;
 }
-}   // namespace ns_Scaleform_Render_Rasterizer_GetMeshVertexCount
 
 // @f4 0x142452390
 namespace ns_Scaleform_Alg_ArrayAdaptor_Scaleform_Render_Rasterizer_Cell_GetSize {
@@ -441,30 +427,24 @@ void* Scaleform_Render_ArrayPaged_GetSize_Rasterizer(UnkObject* self) {
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_Rasterizer
 
 // @f4 0x1424523b0
-namespace ns_Scaleform_Render_Rasterizer_GetTrianglesI16 {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_Rasterizer_GetTrianglesI16()
 {
 }
-}   // namespace ns_Scaleform_Render_Rasterizer_GetTrianglesI16
 
 // @f4 0x1424523c0
-namespace ns_Scaleform_Render_Rasterizer_GetVertexCount {
 // Returns a null value for this interface slot.
 int Scaleform_Render_Rasterizer_GetVertexCount()
 {
     return 0;
 }
-}   // namespace ns_Scaleform_Render_Rasterizer_GetVertexCount
 
 // @f4 0x1424523d0
-namespace ns_Scaleform_Render_Rasterizer_GetVertices {
 // Stub that always returns zero.
 int Scaleform_Render_Rasterizer_GetVertices()
 {
     return 0;
 }
-}   // namespace ns_Scaleform_Render_Rasterizer_GetVertices
 
 // @f4 0x1424523e0
 namespace ns_Scaleform_Render_Rasterizer_LineTo {
@@ -1181,15 +1161,12 @@ void Rasterizer::SweepScanlineThreshold(unsigned int scanline, unsigned char* pR
 }   // namespace ns_Scaleform_Render_Rasterizer_SweepScanlineThreshold
 
 // @f4 0x142452c30
-namespace ns_Scaleform_Render_Rasterizer_Transform {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_Rasterizer_Transform()
 {
 }
-}   // namespace ns_Scaleform_Render_Rasterizer_Transform
 
 // @f4 0x142452c40
-namespace ns_Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_SortedY_Zero {
 extern "C" {
     struct TargetObject {
         uint64_t unk00;
@@ -1208,10 +1185,8 @@ void Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_SortedY_Zero(Targe
 
     memset_2(rcx_val, (void*)edx, count);
 }
-}   // namespace ns_Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_SortedY_Zero
 
 // @f4 0x142452c60
-namespace ns_Scaleform_Render_ArrayPaged_allocPage_Rasterizer {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
@@ -1231,15 +1206,12 @@ void InsertArenaPointerTableBlockOfSize100(uintptr_t* fields, size_t index) {
     reinterpret_cast<void**>(fields[4])[index] = entry;
     ++fields[2];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Rasterizer
 
 // @f4 0x142452d90
-namespace ns_Scaleform_Render_Rasterizer_cellXLess {
 bool Scaleform_Render_Rasterizer_cellXLess(const int* left, const int* right)
 {
     return *left < *right;
 }
-}   // namespace ns_Scaleform_Render_Rasterizer_cellXLess
 
 // @f4 0x142452da0
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Rasterizer {

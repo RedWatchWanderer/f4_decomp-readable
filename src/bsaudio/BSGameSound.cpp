@@ -41,7 +41,6 @@ bool BSGameSound_OpenResult(Object* object, bool enable)
 }   // namespace ns_BSGameSound_OpenResult
 
 // @f4 0x141aeeb30
-namespace ns_BSGameSound_CalcEffectiveVolumeAmplitude {
 extern "C" float __cdecl powf(float base, float exponent);
 
 short BSGameSound_CalcEffectiveVolumeMillibels(void* object);
@@ -51,7 +50,6 @@ float BSGameSound_CalcEffectiveVolumeAmplitude(void* object)
 {
     return powf(10.0f, (float)BSGameSound_CalcEffectiveVolumeMillibels(object) * 0.0005f);
 }
-}   // namespace ns_BSGameSound_CalcEffectiveVolumeAmplitude
 
 // @f4 0x141aeeb70
 namespace ns_BSGameSound_CalcEffectiveVolumeMillibels {
@@ -235,7 +233,6 @@ float Holder::BSGameSound_UpdateFrequencyModifier() {
 }   // namespace ns_BSGameSound_UpdateFrequencyModifier
 
 // @f4 0x141aeefa0
-namespace ns_BSGameSound_CalcEnvFastSeekSample {
 __int64 FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator(__int64, __int64);
 
 int BSGameSound_CalcEnvFastSeekSample(int value, int value2, int value3, int value4, __int64 obj)
@@ -267,16 +264,13 @@ int BSGameSound_CalcEnvFastSeekSample(int value, int value2, int value3, int val
     }
     return result;
 }
-}   // namespace ns_BSGameSound_CalcEnvFastSeekSample
 
 // @f4 0x141aef030
-namespace ns_BSGameSound_OutputModelChangedImpl {
 class BSGameSound;
 
 void BSGameSound_OutputModelChangedImpl(BSGameSound*)
 {
 }
-}   // namespace ns_BSGameSound_OutputModelChangedImpl
 
 // @f4 0x141aef0a0
 namespace ns_BSGameSound_ctor {
@@ -1609,7 +1603,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSGameSound(RefObject* other)
 }   // namespace ns_BSTSmartPointer_operator_assign_BSGameSound
 
 // @f4 0x141aefc60
-namespace ns_BSGameSound_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSGameSound_dtor(void*, int);
@@ -1629,16 +1622,13 @@ void* BSGameSound_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSGameSound_scalar_deleting_dtor
 
 // @f4 0x141aefcd0
-namespace ns_BSGameSound_DoApplyFrequency {
 class BSGameSound;
 
 void BSGameSound_DoApplyFrequency(BSGameSound*)
 {
 }
-}   // namespace ns_BSGameSound_DoApplyFrequency
 
 // @f4 0x141aefce0
 namespace ns_BSISoundOutputModel_GetAttenuatesWithDistance {
@@ -1900,17 +1890,14 @@ void BSTSmartPointerIntrusiveRefCount_BSAudioDataSrcBase_Release(RefCounted* apO
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSAudioDataSrcBase_Release
 
 // @f4 0x141aefde0
-namespace ns_BSGameSound_SaveBackupPosition {
 // src: REASONED copies the observed fields in order.
 void CopyDword0To3CAnd4To40And8To44(uint32_t* dest, const uint32_t* src) {
     dest[15] = src[0];
     dest[16] = src[1];
     dest[17] = src[2];
 }
-}   // namespace ns_BSGameSound_SaveBackupPosition
 
 // @f4 0x141aefe00
-namespace ns_BSGameSound_SetInaudible {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt98Mask2000(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -1919,10 +1906,8 @@ void SetDwordBitAt98Mask2000(uint32_t* fields, bool enabled) {
         fields[38] &= ~0x2000;
     }
 }
-}   // namespace ns_BSGameSound_SetInaudible
 
 // @f4 0x141aefe20
-namespace ns_BSGameSound_SetOpened {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt98Mask4(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -1931,10 +1916,8 @@ void SetDwordBitAt98Mask4(uint32_t* fields, bool enabled) {
         fields[38] &= ~0x4;
     }
 }
-}   // namespace ns_BSGameSound_SetOpened
 
 // @f4 0x141aefe40
-namespace ns_BSGameSound_SetValid {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt98Mask8(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -1943,4 +1926,3 @@ void SetDwordBitAt98Mask8(uint32_t* fields, bool enabled) {
         fields[38] &= ~0x8;
     }
 }
-}   // namespace ns_BSGameSound_SetValid

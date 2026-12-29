@@ -74,7 +74,6 @@ bool BGSEnchantmentItemBindings_lambda_43758ad8_operator_call(void*, void** hand
 }   // namespace ns_BGSEnchantmentItemBindings_lambda_43758ad8_operator_call
 
 // @f4 0x1413bf670
-namespace ns_BGSEnchantmentItemBindings_lambda_43758ad8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -83,7 +82,6 @@ bool BGSEnchantmentItemBindings_lambda_43758ad8_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_BGSEnchantmentItemBindings_lambda_43758ad8_helper_func_cdecl
 
 // @f4 0x1413bf6a0
 namespace ns_BGSEnchantmentItemBindings_lambda_cfbc4ffc_operator_call {
@@ -294,7 +292,6 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_EnchantmentItem(LocalVariable
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_EnchantmentItem
 
 // @f4 0x1413bf900
-namespace ns_BSScript_TypeTraits_EnchantmentItem_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
 extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
@@ -327,7 +324,6 @@ void* BSScript_TypeTraits_EnchantmentItem_ExtractFromVariable(const void* var) {
     }
     return result;
 }
-}   // namespace ns_BSScript_TypeTraits_EnchantmentItem_ExtractFromVariable
 
 // @f4 0x1413bf9c0
 namespace ns_BSScript_NativeFunction0_EnchantmentItem_bool_HasStub {
@@ -504,7 +500,6 @@ void init_BSScript_Constants_sSelfVarNameC_BGSEnchantmentItemBindings()
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSEnchantmentItemBindings
 
 // @f4 0x142ad8c70
-namespace ns_init_BSScript_Constants_sStateVarNameC_BGSEnchantmentItemBindings {
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSEnchantmentItemBindings;
 
@@ -517,7 +512,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSEnchantmentItemBindings()
     BSFixedString_ctor_char(&sStateVarNameC_BGSEnchantmentItemBindings, "::State");
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSEnchantmentItemBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSEnchantmentItemBindings
 
 // @f4 0x142ad8ca0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSEnchantmentItemBindings {
@@ -555,14 +549,12 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSEnchantmentItemBindings() { B
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSEnchantmentItemBindings
 
 // @f4 0x142bf95d0
-namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSEnchantmentItemBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sSelfVarNameC_BGSEnchantmentItemBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sSelfVarNameC_BGSEnchantmentItemBindings() { BSFixedString_dtor(&sSelfVarNameC_BGSEnchantmentItemBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSEnchantmentItemBindings
 
 // @f4 0x142bf95e0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSEnchantmentItemBindings {

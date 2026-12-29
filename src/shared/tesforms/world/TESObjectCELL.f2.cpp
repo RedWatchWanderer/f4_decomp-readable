@@ -1209,7 +1209,6 @@ void TESObjectCELL_UpdateSeenDataForPlayerLoc(const NiPoint3 &position, TESObjec
 }   // namespace ns_TESObjectCELL_UpdateSeenDataForPlayerLoc
 
 // @f4 0x1403c8a90
-namespace ns_AttachToStaticOrActorNode {
 extern unsigned char fSmallObjectSize_uValue_str[];
 __int64 TESObjectCELL_QueueAttachChild(__int64, __int64, int);
 __int64 TESWorldSpace_GetPortalGraph(__int64);
@@ -1309,7 +1308,6 @@ __int64 AttachToStaticOrActorNode(__int64 apCell, __int64 apRef, __int64 apChild
     L1403c8bb4:;
     return (__int64)(v1015);
 }
-}   // namespace ns_AttachToStaticOrActorNode
 
 // @f4 0x1403d6950
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

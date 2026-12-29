@@ -626,7 +626,6 @@ bool BSPathingLOSMap::GetOffsetForNavMesh(unsigned meshID, unsigned& offset) {
 }   // namespace ns_BSPathingLOSMap_GetOffsetForNavMesh
 
 // @f4 0x14251ff00
-namespace ns_BSPathingLOSMap_ClearUnseenTriangles {
 // Raises every non-positive entry of the signed byte table at +0x30 (count at +0x50) to 127.
 void BSPathingLOSMap_ClearUnseenTriangles(char* object)
 {
@@ -636,7 +635,6 @@ void BSPathingLOSMap_ClearUnseenTriangles(char* object)
         }
     }
 }
-}   // namespace ns_BSPathingLOSMap_ClearUnseenTriangles
 
 // @f4 0x142520350
 namespace ns_BSPathingLOSMap_IsNavMeshInMap {

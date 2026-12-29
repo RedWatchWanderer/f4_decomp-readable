@@ -819,7 +819,6 @@ bool BGSBGSSoundDescriptorFormBindings_lambda_2a0b12d4_operator_call(void* conte
 }   // namespace ns_BGSBGSSoundDescriptorFormBindings_lambda_2a0b12d4_operator_call
 
 // @f4 0x14144de60
-namespace ns_BGSBGSSoundDescriptorFormBindings_lambda_2a0b12d4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -836,7 +835,6 @@ bool BGSBGSSoundDescriptorFormBindings_lambda_2a0b12d4_helper_func_cdecl(Managed
     }
     return true;
 }
-}   // namespace ns_BGSBGSSoundDescriptorFormBindings_lambda_2a0b12d4_helper_func_cdecl
 
 // @f4 0x14144dee0
 namespace ns_BGSBGSSoundDescriptorFormBindings_lambda_1265a8ba_operator_call {
@@ -1000,7 +998,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSSoundDescriptorForm_TESOb
 }   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSSoundDescriptorForm_TESObjectREFR
 
 // @f4 0x14144e2e0
-namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSSoundDescriptorForm_bool {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1020,7 +1017,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSSoundDescriptorForm_bool(
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSSoundDescriptorForm_bool
 
 // @f4 0x14144e340
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSBGSSoundDescriptorFormBindings {
@@ -1562,7 +1558,6 @@ bool BSScript::NativeFunction2<BSScript::StaticFunctionTag, void, unsigned int, 
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSBGSSoundDescriptorFormBindings
 
 // @f4 0x142adcfb0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSSoundDescriptorFormBindings {
 extern unsigned char EmptyIdentifierSC_BGSBGSSoundDescriptorFormBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1570,7 +1565,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSSoundDescriptorFormBindings(
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSBGSSoundDescriptorFormBindings, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSSoundDescriptorFormBindings
 
 // @f4 0x142adcfc0
 namespace ns_init_GameScript_bScriptSoundsEnabled {
@@ -1628,7 +1622,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundDescriptorFormBindings(
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundDescriptorFormBindings
 
 // @f4 0x142add080
-namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSSoundDescriptorFormBindings {
 class BSFixedString;
 
 extern BSFixedString sSelfVarNameC_BGSBGSSoundDescriptorFormBindings;
@@ -1641,7 +1634,6 @@ void init_BSScript_Constants_sSelfVarNameC_BGSBGSSoundDescriptorFormBindings()
     BSFixedString_ctor_char(&sSelfVarNameC_BGSBGSSoundDescriptorFormBindings, "self");
     atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSBGSSoundDescriptorFormBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSSoundDescriptorFormBindings
 
 // @f4 0x142add0b0
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSSoundDescriptorFormBindings {
@@ -1724,14 +1716,12 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundDescriptorFormBinding
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundDescriptorFormBindings
 
 // @f4 0x142bfb110
-namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundDescriptorFormBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sEmptyStateNameC_BGSBGSSoundDescriptorFormBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundDescriptorFormBindings() { BSFixedString_dtor(&sEmptyStateNameC_BGSBGSSoundDescriptorFormBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundDescriptorFormBindings
 
 // @f4 0x142bfb120
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSSoundDescriptorFormBindings {

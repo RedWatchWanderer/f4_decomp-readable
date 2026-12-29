@@ -67,7 +67,6 @@ void init_BSScript_Constants_sSelfVarNameC_BGSBGSImpactDataSetBindings()
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSImpactDataSetBindings
 
 // @f4 0x142ad6c80
-namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSImpactDataSetBindings {
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSBGSImpactDataSetBindings;
 
@@ -80,7 +79,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSImpactDataSetBindings()
     BSFixedString_ctor_char(&sStateVarNameC_BGSBGSImpactDataSetBindings, "::State");
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSImpactDataSetBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSImpactDataSetBindings
 
 // @f4 0x142ad6cb0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSImpactDataSetBindings {
@@ -118,14 +116,12 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSImpactDataSetBindings() { 
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSImpactDataSetBindings
 
 // @f4 0x142bf8940
-namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSImpactDataSetBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sSelfVarNameC_BGSBGSImpactDataSetBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSImpactDataSetBindings() { BSFixedString_dtor(&sSelfVarNameC_BGSBGSImpactDataSetBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSImpactDataSetBindings
 
 // @f4 0x142bf8950
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSImpactDataSetBindings {

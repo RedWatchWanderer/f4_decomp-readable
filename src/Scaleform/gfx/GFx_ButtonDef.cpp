@@ -8,7 +8,6 @@
 #include "shared/RefCounted.h"
 
 // @f4 0x14231e1d0
-namespace ns_Scaleform_Ptr_Scaleform_GFx_ButtonActionBase_ctor_GFx_ButtonDef {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ButtonActionBase_ctor_GFx_ButtonDef(ObjectSlot* destination, ObjectSlot* source)
@@ -19,10 +18,8 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ButtonActionBase_ctor_GFx_ButtonDef(Obje
     destination->object = source->object;
     return destination;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ButtonActionBase_ctor_GFx_ButtonDef
 
 // @f4 0x14231e210
-namespace ns_Scaleform_Ptr_Scaleform_GFx_ButtonActionBase_ctor_GFx_ButtonDef_2 {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ButtonActionBase_ctor_GFx_ButtonDef_2(ObjectSlot* slot, void* replacement)
@@ -32,7 +29,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ButtonActionBase_ctor_GFx_ButtonDef_2(Ob
     slot->object = replacement;
     return slot;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ButtonActionBase_ctor_GFx_ButtonDef_2
 
 // @f4 0x14231e250
 namespace ns_Scaleform_GFx_ButtonDef_ctor {
@@ -461,7 +457,6 @@ void Scaleform_GFx_ButtonDef_dtor(Object* obj)
 }   // namespace ns_Scaleform_GFx_ButtonDef_dtor
 
 // @f4 0x14231e680
-namespace ns_Scaleform_Ptr_Scaleform_GFx_ButtonActionBase_scalar_deleting_dtor {
 uint64_t operator_delete_BGSAIWorldLocation(uint64_t);
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
@@ -476,7 +471,6 @@ uint64_t Scaleform_Ptr_Scaleform_GFx_ButtonActionBase_scalar_deleting_dtor(uint6
     }
     return arg1;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ButtonActionBase_scalar_deleting_dtor
 
 // @f4 0x14231e6c0
 namespace ns_Scaleform_GFx_ButtonDef_scalar_deleting_dtor {
@@ -511,7 +505,6 @@ void* Scaleform_GFx_ButtonDef_scalar_deleting_dtor(void* apThis, unsigned int au
 }   // namespace ns_Scaleform_GFx_ButtonDef_scalar_deleting_dtor
 
 // @f4 0x14231e700
-namespace ns_Scaleform_GFx_ButtonRecord_scalar_deleting_dtor {
 uint64_t operator_delete_BGSAIWorldLocation(uint64_t);
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
@@ -526,7 +519,6 @@ uint64_t Scaleform_GFx_ButtonRecord_scalar_deleting_dtor(uint64_t arg1, uint32_t
     }
     return arg1;
 }
-}   // namespace ns_Scaleform_GFx_ButtonRecord_scalar_deleting_dtor
 
 // @f4 0x14231e740
 namespace ns_Scaleform_GFx_ButtonDef_AddButtonAction {
@@ -607,7 +599,6 @@ void Scaleform_ConstructorMov_Construct_ButtonActionBase(ReferenceHolder* object
 }   // namespace ns_Scaleform_ConstructorMov_Construct_ButtonActionBase
 
 // @f4 0x14231e910
-namespace ns_Scaleform_ConstructorMov_DestructArray_ButtonActionBase {
 void Scaleform_RefCountImpl_Release(void* p) throw();
 
 void Scaleform_ConstructorMov_DestructArray_ButtonActionBase(void** items, uint64_t count)
@@ -622,7 +613,6 @@ void Scaleform_ConstructorMov_DestructArray_ButtonActionBase(void** items, uint6
         --i;
     }
 }
-}   // namespace ns_Scaleform_ConstructorMov_DestructArray_ButtonActionBase
 
 // @f4 0x14231e960
 namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_ButtonRecord_DestructArray {
@@ -674,12 +664,10 @@ Object* Scaleform_GFx_ButtonDef_GetBoundsLocal(void* context, Object* object)
 }   // namespace ns_Scaleform_GFx_ButtonDef_GetBoundsLocal
 
 // @f4 0x14231e9c0
-namespace ns_Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase {
 uint64_t Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase
 
 // @f4 0x14231e9d0
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_ButtonRecord {
@@ -697,14 +685,10 @@ void* Scaleform_ArrayDataBase_GetCapacity_ButtonRecord(Unk* obj) {
 }   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_ButtonRecord
 
 // @f4 0x14231e9e0
-namespace ns_Scaleform_GFx_ButtonDef_GetResourceTypeCode {
 int Scaleform_GFx_ButtonDef_GetResourceTypeCode(void* self) { return 33024; }
-}   // namespace ns_Scaleform_GFx_ButtonDef_GetResourceTypeCode
 
 // @f4 0x14231e9f0
-namespace ns_Scaleform_GFx_ButtonDef_GetType {
 int Scaleform_GFx_ButtonDef_GetType(void* self) { return 6; }
-}   // namespace ns_Scaleform_GFx_ButtonDef_GetType
 
 // @f4 0x14231eae0
 namespace ns_Scaleform_ArrayBase_PushBack_ButtonActionBase {

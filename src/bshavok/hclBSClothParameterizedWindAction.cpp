@@ -36,7 +36,6 @@ Object* hclBSClothParameterizedWindAction_ctor(Object* apThis)
 }   // namespace ns_hclBSClothParameterizedWindAction_ctor
 
 // @f4 0x141dd6eb0
-namespace ns_hclBSClothParameterizedWindAction_step {
 struct LocalHclBSClothParameterizedWindAction;
 
 void hclBSClothParameterizedWindAction_updateAirVelocity(LocalHclBSClothParameterizedWindAction* action, float time);
@@ -53,7 +52,6 @@ void hclBSClothParameterizedWindAction_step(LocalHclBSClothParameterizedWindActi
         hclBSClothParameterizedWindAction_updateAirVelocity(action, time);
     }
 }
-}   // namespace ns_hclBSClothParameterizedWindAction_step
 
 // @f4 0x141dd6ed0
 namespace ns_hclBSClothParameterizedWindAction_updateAirVelocity {
@@ -84,7 +82,6 @@ void hclBSClothParameterizedWindAction::_updateAirVelocity() {
 }   // namespace ns_hclBSClothParameterizedWindAction_updateAirVelocity
 
 // @f4 0x141dd6f60
-namespace ns_goodNoiseFunction {
 extern float real_40490fdb;
 extern float real_40400000;
 extern float real_40000000;
@@ -96,10 +93,8 @@ float goodNoiseFunction(float angle)
     float fundamental = cosf(cosf(input) * real_40490fdb) * real_40000000;
     return thirdHarmonic - fundamental;
 }
-}   // namespace ns_goodNoiseFunction
 
 // @f4 0x141dd6fd0
-namespace ns_fastNoiseFunction {
 extern "C" float sinf(float value);
 extern "C" float cosf(float value);
 
@@ -109,7 +104,6 @@ float fastNoiseFunction(float x)
          - cosf(cosf(x) * 3.14159274f) * 2.0f
          + 1.0f;
 }
-}   // namespace ns_fastNoiseFunction
 
 // @f4 0x141dd7070
 namespace ns_hclSimpleWindAction_operator_delete {

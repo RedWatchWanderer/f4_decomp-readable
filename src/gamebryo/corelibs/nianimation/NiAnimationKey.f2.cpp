@@ -6,12 +6,10 @@
 #include "shared/NiQuaternion.h"
 
 // @f4 0x141c2c040
-namespace ns_NiAnimationKey_Equal {
 bool NiAnimationKey_Equal(float* a, float* b)
 {
     return *a == *b;
 }
-}   // namespace ns_NiAnimationKey_Equal
 
 // @f4 0x141c2c4b0
 namespace ns_NiAnimationKey_GuaranteeKeyAtStartAndEnd {
@@ -111,7 +109,6 @@ void NiAnimationKey::GuaranteeKeyAtStartAndEnd(KeyContent eContent, KeyType eTyp
 }   // namespace ns_NiAnimationKey_GuaranteeKeyAtStartAndEnd
 
 // @f4 0x142af1150
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiAnimationKey {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiAnimationKey;
@@ -126,10 +123,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiAnimationKey()
 
     ISQRT_ADDITIVE_CONSTANT_NiAnimationKey = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiAnimationKey
 
 // @f4 0x142af1170
-namespace ns_init_ISQRT_FACTOR_NiAnimationKey {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -147,4 +142,3 @@ void init_ISQRT_FACTOR_NiAnimationKey()
 
     ISQRT_FACTOR_NiAnimationKey = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiAnimationKey

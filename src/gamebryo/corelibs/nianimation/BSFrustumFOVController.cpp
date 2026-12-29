@@ -80,7 +80,6 @@ void BSFrustumFOVController::LoadBinary(NiStream& kStream)
 }   // namespace ns_BSFrustumFOVController_LoadBinary
 
 // @f4 0x141c4a810
-namespace ns_BSFrustumFOVController_LinkObject {
 void NiFloatInterpController_LinkObject();
 
 void BSFrustumFOVController_LinkObject(void)
@@ -88,10 +87,8 @@ void BSFrustumFOVController_LinkObject(void)
     NiFloatInterpController_LinkObject();
     return;
 }
-}   // namespace ns_BSFrustumFOVController_LinkObject
 
 // @f4 0x141c4a820
-namespace ns_BSFrustumFOVController_RegisterStreamables {
 void NiFloatInterpController_RegisterStreamables();
 
 void BSFrustumFOVController_RegisterStreamables(void)
@@ -99,10 +96,8 @@ void BSFrustumFOVController_RegisterStreamables(void)
     NiFloatInterpController_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSFrustumFOVController_RegisterStreamables
 
 // @f4 0x141c4a830
-namespace ns_BSFrustumFOVController_SaveBinary {
 void NiFloatInterpController_SaveBinary();
 
 void BSFrustumFOVController_SaveBinary(void)
@@ -110,10 +105,8 @@ void BSFrustumFOVController_SaveBinary(void)
     NiFloatInterpController_SaveBinary();
     return;
 }
-}   // namespace ns_BSFrustumFOVController_SaveBinary
 
 // @f4 0x141c4a840
-namespace ns_BSFrustumFOVController_IsEqual {
 void NiFloatInterpController_IsEqual();
 
 void BSFrustumFOVController_IsEqual(void)
@@ -121,7 +114,6 @@ void BSFrustumFOVController_IsEqual(void)
     NiFloatInterpController_IsEqual();
     return;
 }
-}   // namespace ns_BSFrustumFOVController_IsEqual
 
 // @f4 0x141c4a850
 namespace ns_BSFrustumFOVController_CreateObject {
@@ -313,7 +305,6 @@ void BSFrustumFOVController_GetTargetFloatValue(BSFrustumFOVController* self, fl
 }   // namespace ns_BSFrustumFOVController_GetTargetFloatValue
 
 // @f4 0x141c4ab00
-namespace ns_CreateNS_BSFrustumFOVController_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSFrustumFOVController_CreateObject();
 
@@ -322,7 +313,6 @@ void CreateNS_BSFrustumFOVController_Create(void)
     BSFrustumFOVController_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSFrustumFOVController_Create
 
 // @f4 0x141c4ab10
 namespace ns_BSFrustumFOVController_dtor {
@@ -415,7 +405,6 @@ const NiRTTI* BSFrustumFOVController::GetRTTI() const
 }   // namespace ns_BSFrustumFOVController_GetRTTI
 
 // @f4 0x142af1eb0
-namespace ns_init_BSFrustumFOVController_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSFrustumFOVController_ms_RTTI;
@@ -427,4 +416,3 @@ void init_BSFrustumFOVController_ms_RTTI()
 {
     NiRTTI_ctor(&BSFrustumFOVController_ms_RTTI, "BSFrustumFOVController", &NiFloatInterpController_ms_RTTI);
 }
-}   // namespace ns_init_BSFrustumFOVController_ms_RTTI

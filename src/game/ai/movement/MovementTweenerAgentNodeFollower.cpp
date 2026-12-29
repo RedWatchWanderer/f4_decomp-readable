@@ -291,7 +291,6 @@ void MovementTweenerAgentNodeFollower_UnregisterWithController(KeyedReleaseOwner
 }   // namespace ns_MovementTweenerAgentNodeFollower_UnregisterWithController
 
 // @f4 0x140f3f0c0
-namespace ns_MovementTweenerAgentNodeFollower_GetAgentType {
 extern int S2_MovementTweenerAgentNodeFollower;
 extern unsigned char typeString_MovementTweenerAgentNodeFollower[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -308,7 +307,6 @@ void* MovementTweenerAgentNodeFollower_GetAgentType()
     }
     return typeString_MovementTweenerAgentNodeFollower;
 }
-}   // namespace ns_MovementTweenerAgentNodeFollower_GetAgentType
 
 // @f4 0x140f3f120
 namespace ns_MovementTweenerAgentNodeFollower_QClassAgentType {
@@ -348,14 +346,12 @@ unsigned char MovementTweenerAgentNodeFollower_QClassAgentSaveType()
 }   // namespace ns_MovementTweenerAgentNodeFollower_QClassAgentSaveType
 
 // @f4 0x140f3f360
-namespace ns_MovementTweenerAgentNodeFollower_SaveGame {
 class MovementTweenerAgentNodeFollower;
 
 // src: RTTI (slot 11 of MovementTweenerAgentNodeFollower's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void MovementTweenerAgentNodeFollower_SaveGame(MovementTweenerAgentNodeFollower* object)
 {
 }
-}   // namespace ns_MovementTweenerAgentNodeFollower_SaveGame
 
 // @f4 0x140f3f370
 namespace ns_MovementTweenerAgentNodeFollower_LoadGame {
@@ -930,7 +926,6 @@ void* ITweenerNodeFollowerSetup::ITweenerNodeFollowerSetup_scalar_deleting_dtor(
 }   // namespace ns_ITweenerNodeFollowerSetup_scalar_deleting_dtor
 
 // @f4 0x140f3f900
-namespace ns_MovementTweenerAgentNodeFollower_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -953,7 +948,6 @@ void* ScalarDeletingDestructor(MovementTweenerAgentNodeFollower* object, unsigne
     }
     return object;
 }
-}   // namespace ns_MovementTweenerAgentNodeFollower_scalar_deleting_dtor
 
 // @f4 0x140f3f960
 namespace ns_BSTDerivedCreator_MovementTweenerAgentNodeFollower_MovementAgent_Create {
@@ -1080,7 +1074,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MovementTweenerAgentNodeFollower
 
 // @f4 0x142aafe30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementTweenerAgentNodeFollower {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementTweenerAgentNodeFollower();
 
@@ -1088,7 +1081,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementTween
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementTweenerAgentNodeFollower);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementTweenerAgentNodeFollower
 
 // @f4 0x142aafe40
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementTweenerAgentNodeFollower {
@@ -1130,7 +1122,6 @@ void InitializeITweenerNodeFollowerSetupFixedString()
 }   // namespace ns_init_ITweenerNodeFollowerSetup_TypeString
 
 // @f4 0x142aafe90
-namespace ns_init_DEG_15_MovementTweenerAgentNodeFollower {
 extern float DEG_1_MovementTweenerAgentNodeFollower;
 extern float real_41700000;
 extern float DEG_15_MovementTweenerAgentNodeFollower;
@@ -1139,7 +1130,6 @@ void init_DEG_15_MovementTweenerAgentNodeFollower()
 {
 	DEG_15_MovementTweenerAgentNodeFollower = real_41700000 * DEG_1_MovementTweenerAgentNodeFollower;
 }
-}   // namespace ns_init_DEG_15_MovementTweenerAgentNodeFollower
 
 // @f4 0x142aafeb0
 namespace ns_init_DEG_1_MovementTweenerAgentNodeFollower {
@@ -1176,7 +1166,6 @@ void init_bhkConvert_fBS2HkScaleSC_MovementTweenerAgentNodeFollower()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementTweenerAgentNodeFollower
 
 // @f4 0x142ab0020
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementTweenerAgentNodeFollower {
 extern float DEG_15_MovementTweenerAgentNodeFollower;
 extern float fMaxAngleToConsiderForwardC_MovementTweenerAgentNodeFollower;
 
@@ -1184,7 +1173,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementTweenerAgentNod
 {
     fMaxAngleToConsiderForwardC_MovementTweenerAgentNodeFollower = DEG_15_MovementTweenerAgentNodeFollower;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementTweenerAgentNodeFollower
 
 // @f4 0x142ab0040
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementTweenerAgentNodeFollower {
@@ -1225,7 +1213,6 @@ void init_bhkConvert_vBS2HkScaleSC_MovementTweenerAgentNodeFollower()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_MovementTweenerAgentNodeFollower
 
 // @f4 0x142ab00b0
-namespace ns_init_bhkConvert_vHk2BSScaleSC_MovementTweenerAgentNodeFollower {
 extern float fHk2BSScaleSC_MovementTweenerAgentNodeFollower;
 extern float vHk2BSScaleSC_MovementTweenerAgentNodeFollower;
 extern float vHk2BSScaleSC_m128_f32_1_MovementTweenerAgentNodeFollower;
@@ -1238,7 +1225,6 @@ void init_bhkConvert_vHk2BSScaleSC_MovementTweenerAgentNodeFollower()
     vHk2BSScaleSC_m128_f32_1_MovementTweenerAgentNodeFollower = fHk2BSScaleSC_MovementTweenerAgentNodeFollower;
     vHk2BSScaleSC_m128_f32_2_MovementTweenerAgentNodeFollower = fHk2BSScaleSC_MovementTweenerAgentNodeFollower;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MovementTweenerAgentNodeFollower
 
 // @f4 0x142be5720
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementTweenerAgentNodeFollower {
@@ -1299,14 +1285,12 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementTweenerAgent
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementTweenerAgentNodeFollower
 
 // @f4 0x142be57b0
-namespace ns_atexit_ITweenerNodeFollowerSetup_TypeString {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char ITweenerNodeFollowerSetup_TypeString;
 void BSFixedString_dtor(void *object);
 
 void atexit_ITweenerNodeFollowerSetup_TypeString() { BSFixedString_dtor(&ITweenerNodeFollowerSetup_TypeString); }
-}   // namespace ns_atexit_ITweenerNodeFollowerSetup_TypeString
 
 // @f4 0x142be57c0
 namespace ns_atexit_autoRegisterMovementTweenerAgentNodeFollower {

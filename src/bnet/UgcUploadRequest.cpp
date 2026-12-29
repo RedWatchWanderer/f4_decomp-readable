@@ -242,9 +242,7 @@ void* bnet_UgcUploadRequest_GetBody(Obj* self) { return self->m_value; }
 }   // namespace ns_bnet_UgcUploadRequest_GetBody
 
 // @f4 0x142628700
-namespace ns_bnet_UgcUploadRequest_GetBodySize {
 // src: REASONED combines the two unsigned fields with the observed arithmetic operation.
 uint64_t SubtractQwordFieldsAt22670And22668(const uint64_t* fields) {
     return fields[17614] - fields[17613];
 }
-}   // namespace ns_bnet_UgcUploadRequest_GetBodySize

@@ -1515,8 +1515,6 @@ SettingT<INISettingCollection> bAutoSizeQuickContainer("bAutoSizeQuickContainer:
 }   // namespace ns_init_bAutoSizeQuickContainer
 
 // @f4 0x142bcaa50
-namespace ns_atexit_bAutoSizeQuickContainer {
 // src: PC_PDB_2019 0x142a80940: bAutoSizeQuickContainer. One definition, two functions: its dynamic initializer 0x142a80940 and its atexit
 // destructor 0x142bcaa50.
 SettingT<INISettingCollection> bAutoSizeQuickContainer("bAutoSizeQuickContainer:Interface", false);
-}   // namespace ns_atexit_bAutoSizeQuickContainer

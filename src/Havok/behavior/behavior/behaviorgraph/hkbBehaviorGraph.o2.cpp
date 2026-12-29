@@ -904,7 +904,6 @@ void hkbBehaviorGraph::deleteNodeClone(hkbNode* nodeTemplate) const
 }   // namespace ns_hkbBehaviorGraph_deleteNodeClone
 
 // @f4 0x14173dbe0
-namespace ns_hkbBehaviorGraph_getNodeTemplate {
 int64_t hkbBehaviorGraph_getNodeTemplate(int64_t self,int64_t nodeClone)
 {
   if ((*(int64_t *)&((fields::hkbBehaviorGraph *)self)->m_nodeTemplateToCloneMap == 0) || (*(char *)&((fields::hkbNode *)nodeClone)->m_cloneState_m_storage == '\x01')) {
@@ -912,7 +911,6 @@ int64_t hkbBehaviorGraph_getNodeTemplate(int64_t self,int64_t nodeClone)
   }
   return **(int64_t * *)&((fields::hkbNode *)nodeClone)->m_nodeInfo;
 }
-}   // namespace ns_hkbBehaviorGraph_getNodeTemplate
 
 // @f4 0x14173de90
 namespace ns_hkbBehaviorGraph_setGlobalTransitionData {
@@ -1794,7 +1792,6 @@ bool hkbGeneratorPartitionInfo_isAllPartitions(Record* record)
 }   // namespace ns_hkbGeneratorPartitionInfo_isAllPartitions
 
 // @f4 0x141747e70
-namespace ns_hkStringMap_int_hkContainerHeapAllocator_isValid {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
 void* hkStringMap_int_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
@@ -1802,7 +1799,6 @@ void* hkStringMap_int_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_hkStringMap_int_hkContainerHeapAllocator_isValid
 
 // @f4 0x141747eb0
 namespace ns_hkArray_short_hkContainerHeapAllocator_pushBack {

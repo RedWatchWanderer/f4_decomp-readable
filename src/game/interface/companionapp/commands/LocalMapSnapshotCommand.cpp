@@ -250,7 +250,6 @@ void init_DEG_15_LocalMapSnapshotCommand()
 }   // namespace ns_init_DEG_15_LocalMapSnapshotCommand
 
 // @f4 0x142a76210
-namespace ns_init_DEG_1_LocalMapSnapshotCommand {
 extern float DEG_TO_RAD_LocalMapSnapshotCommand;
 extern float DEG_1_LocalMapSnapshotCommand;
 
@@ -258,7 +257,6 @@ void init_DEG_1_LocalMapSnapshotCommand()
 {
     DEG_1_LocalMapSnapshotCommand = DEG_TO_RAD_LocalMapSnapshotCommand;
 }
-}   // namespace ns_init_DEG_1_LocalMapSnapshotCommand
 
 // @f4 0x142a76230
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LocalMapSnapshotCommand {
@@ -295,7 +293,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_LocalMapSnapshotCommand
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_LocalMapSnapshotCommand
 
 // @f4 0x142a76280
-namespace ns_init_Movement_Constants_fSmallAngleS_LocalMapSnapshotCommand {
 extern float DEG_1_LocalMapSnapshotCommand;
 extern float fSmallAngleS_LocalMapSnapshotCommand;
 
@@ -303,7 +300,6 @@ void init_Movement_Constants_fSmallAngleS_LocalMapSnapshotCommand()
 {
     fSmallAngleS_LocalMapSnapshotCommand = DEG_1_LocalMapSnapshotCommand;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_LocalMapSnapshotCommand
 
 // @f4 0x142a762a0
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_LocalMapSnapshotCommand {
@@ -347,7 +343,6 @@ void init_bhkConvert_vHk2BSScaleSC_LocalMapSnapshotCommand()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_LocalMapSnapshotCommand
 
 // @f4 0x142bc73c0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LocalMapSnapshotCommand {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -362,4 +357,3 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LocalMapSnapshotCommand

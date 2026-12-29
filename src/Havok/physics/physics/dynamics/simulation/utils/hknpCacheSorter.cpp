@@ -908,7 +908,6 @@ void hkDeallocateStack_CacheInfo(void* a_block, int a_count)
 }   // namespace ns_hkDeallocateStack_CacheInfo
 
 // @f4 0x1418ee3a0
-namespace ns_hkAlgorithm_quickSort_CacheInfo_A0x00f55e97_CacheInfo_CompareBodyIds {
 // src: PC_PDB_2019 0x1418ee3a0
 // No name is bound to this address in the shared symbol map, so the entry keeps
 // its placeholder name.
@@ -926,7 +925,6 @@ void hkAlgorithm_quickSort_CacheInfo_A0x00f55e97_CacheInfo_CompareBodyIds(CacheI
     if (iSize > 1)
         hkAlgorithm_quickSortRecursive_CacheInfo(pArr, 0, iSize - 1, cmpLess);
 }
-}   // namespace ns_hkAlgorithm_quickSort_CacheInfo_A0x00f55e97_CacheInfo_CompareBodyIds
 
 // @f4 0x1418ee3c0
 namespace ns_hkAlgorithm_quickSort_CacheInfo_hkAlgorithm_less_CacheInfo {

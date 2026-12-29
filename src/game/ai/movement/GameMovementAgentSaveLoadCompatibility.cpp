@@ -844,14 +844,12 @@ void atexit_GameMovementAgentSaveLoadCompatibility_InitSDM_autoRegisterMovementP
 }   // namespace ns_atexit_GameMovementAgentSaveLoadCompatibility_InitSDM_autoRegisterMovementPlannerAgentKeepOffsetLoadScrapper
 
 // @f4 0x142bc61a0
-namespace ns_atexit_anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_typeString {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_typeString;
 void BSFixedString_dtor(void *object);
 
 void atexit_anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_typeString() { BSFixedString_dtor(&anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_typeString); }
-}   // namespace ns_atexit_anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_typeString
 
 // @f4 0x142bc61b0
 namespace ns_atexit_anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType_typeString {

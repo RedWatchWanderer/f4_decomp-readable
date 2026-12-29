@@ -41,14 +41,12 @@ void cleanupLoadedObjecthkbMoveCharacterModifierInternalState(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbMoveCharacterModifierInternalState
 
 // @f4 0x141de5b10
-namespace ns_getVtablehkbMoveCharacterModifierInternalState {
 extern unsigned char hkbMoveCharacterModifierInternalState_vftable[];
 
 void* getVtablehkbMoveCharacterModifierInternalState()
 {
     return hkbMoveCharacterModifierInternalState_vftable;
 }
-}   // namespace ns_getVtablehkbMoveCharacterModifierInternalState
 
 // @f4 0x141de5b20
 namespace ns_hkbMoveCharacterModifierInternalState_ctor_hkFinishLoadedObjectFlag {
@@ -146,7 +144,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbMoveCharacterModifierInternalState_scalar_deleting_dtor
 
 // @f4 0x142afe220
-namespace ns_init_hkbMoveCharacterModifierInternalStateClass {
 extern unsigned char hkbMoveCharacterModifierInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbMoveCharacterModifierInternalStateClass[];
@@ -157,7 +154,6 @@ void init_hkbMoveCharacterModifierInternalStateClass()
 {
     hkClass_ctor(hkbMoveCharacterModifierInternalStateClass, "hkbMoveCharacterModifierInternalState", hkReferencedObjectClass_2, 24, 0, 0, 0, 0, hkbMoveCharacterModifierInternalStateClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbMoveCharacterModifierInternalStateClass
 
 // @f4 0x142afe290
 namespace ns_init_hkbMoveCharacterModifierInternalStateTypeInfo {

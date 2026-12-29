@@ -453,7 +453,6 @@ bool WeaponAnimationGraphManagerHolder_lambda_a9dbbb9f_operator_call(void*, void
 }   // namespace ns_WeaponAnimationGraphManagerHolder_lambda_a9dbbb9f_operator_call
 
 // @f4 0x140822b20
-namespace ns_WeaponAnimationGraphManagerHolder_lambda_a9dbbb9f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -464,7 +463,6 @@ bool WeaponAnimationGraphManagerHolder_lambda_a9dbbb9f_helper_func_cdecl(void* c
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_WeaponAnimationGraphManagerHolder_lambda_a9dbbb9f_helper_func_cdecl
 
 // @f4 0x140822b60
 namespace ns_WeaponAnimationGraphManagerHolder_scalar_deleting_dtor {
@@ -571,13 +569,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WeaponAnima
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WeaponAnimationGraphManagerHolder
 
 // @f4 0x142bc2ba0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WeaponAnimationGraphManagerHolder {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WeaponAnimationGraphManagerHolder()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WeaponAnimationGraphManagerHolder
 
 // @f4 0x142bc2bb0
 namespace ns_atexit_UncullBoneTagC {

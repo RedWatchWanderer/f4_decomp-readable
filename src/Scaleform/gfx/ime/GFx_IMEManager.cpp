@@ -322,7 +322,6 @@ CopyTarget* Scaleform_HashsetCachedNodeEntry_ctor_GFx_Movie_Ptr_ASIMEManager(Cop
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_GFx_IMEManager
 
 // @f4 0x1422e2630
-namespace ns_Scaleform_Ptr_Scaleform_GFx_ASIMEManager_ctor_GFx_IMEManager {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_ctor_GFx_IMEManager(ObjectSlot* destination, ObjectSlot* source)
@@ -333,7 +332,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_ctor_GFx_IMEManager(ObjectS
     destination->object = source->object;
     return destination;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ASIMEManager_ctor_GFx_IMEManager
 
 // @f4 0x1422e27c0
 namespace ns_Scaleform_HashSetBase_dtor_Movie {
@@ -1330,11 +1328,9 @@ void Scaleform_GFx_IMEManagerBase_ClearActiveMovie(ResourceHolder* holder)
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_ClearActiveMovie
 
 // @f4 0x1422e2ff0
-namespace ns_Scaleform_GFx_IMEManagerBase_ClearCandidateListPath {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_IMEManagerBase_ClearCandidateListPath() {
 }
-}   // namespace ns_Scaleform_GFx_IMEManagerBase_ClearCandidateListPath
 
 // @f4 0x1422e3000
 namespace ns_Scaleform_GFx_IMEManagerBase_ClearComposition {
@@ -1775,7 +1771,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedNodeEntry
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_GetCachedHash_Movie
 
 // @f4 0x1422e3240
-namespace ns_Scaleform_GFx_IMEManagerBase_GetCandidateListErrorMsg {
 extern void Scaleform_String_operator_assign_SF_String(uint64_t, uint64_t);
 extern uint64_t Scaleform_String_GetLength(uint64_t);
 
@@ -1789,7 +1784,6 @@ bool Scaleform_GFx_IMEManagerBase_GetCandidateListErrorMsg(int64_t self,int64_t 
   length = Scaleform_String_GetLength((uint64_t)(*(int64_t *)(self + 0x18) + 0x18));
   return length != 0;
 }
-}   // namespace ns_Scaleform_GFx_IMEManagerBase_GetCandidateListErrorMsg
 
 // @f4 0x1422e3280
 namespace ns_Scaleform_GFx_IMEManagerBase_GetCandidateListStyle {
@@ -2000,24 +1994,19 @@ void* Scaleform_GFx_IMEManagerBase_GetCompositionString(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_GetCompositionString
 
 // @f4 0x1422e3380
-namespace ns_Scaleform_GFx_IMEManagerBase_GetConversionMode {
 const char* Scaleform_GFx_IMEManagerBase_GetConversionMode()
 {
     return "UNKNOWN";
 }
-}   // namespace ns_Scaleform_GFx_IMEManagerBase_GetConversionMode
 
 // @f4 0x1422e3390
-namespace ns_Scaleform_GFx_IMEManagerBase_GetEnabled {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_IMEManagerBase_GetEnabled()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_IMEManagerBase_GetEnabled
 
 // @f4 0x1422e33a0
-namespace ns_Scaleform_HashNode_GetHash_Movie {
 int64_t Scaleform_HashNode_GetHash_Movie(int64_t self)
 {
   int64_t value1;
@@ -2033,7 +2022,6 @@ int64_t Scaleform_HashNode_GetHash_Movie(int64_t self)
   } while (value3 != 0);
   return value2;
 }
-}   // namespace ns_Scaleform_HashNode_GetHash_Movie
 
 // @f4 0x1422e33d0
 namespace ns_Scaleform_HashNode_NodeRef_GetHash_Movie {
@@ -2082,7 +2070,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_HashNode_NodeRef_GetHash_Movie
 
 // @f4 0x1422e3400
-namespace ns_Scaleform_GFx_IMEManagerBase_GetInputLanguage {
 void Scaleform_String_ctor_char_SF_String_2(void*, const char*);
 
 void* Scaleform_GFx_IMEManagerBase_GetInputLanguage(void* apArg1, void* apArg2)
@@ -2090,10 +2077,8 @@ void* Scaleform_GFx_IMEManagerBase_GetInputLanguage(void* apArg1, void* apArg2)
     Scaleform_String_ctor_char_SF_String_2(apArg2, "UNKNOWN");
     return apArg2;
 }
-}   // namespace ns_Scaleform_GFx_IMEManagerBase_GetInputLanguage
 
 // @f4 0x1422e35c0
-namespace ns_Scaleform_GFx_IMEManagerBase_GetWindowsVersion {
 void Scaleform_String_ctor_char_SF_String_2(void*, const char*);
 
 void* Scaleform_GFx_IMEManagerBase_GetWindowsVersion(void* apArg1, void* apArg2)
@@ -2101,7 +2086,6 @@ void* Scaleform_GFx_IMEManagerBase_GetWindowsVersion(void* apArg1, void* apArg2)
     Scaleform_String_ctor_char_SF_String_2(apArg2, "Unknown");
     return apArg2;
 }
-}   // namespace ns_Scaleform_GFx_IMEManagerBase_GetWindowsVersion
 
 // @f4 0x1422e35f0
 namespace ns_Scaleform_GFx_IMEManagerBase_HandleIMEEvent {
@@ -2160,11 +2144,9 @@ void IMEManagerBase::HighlightText(unsigned __int64 pos, unsigned __int64 len, T
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_HighlightText
 
 // @f4 0x1422e3660
-namespace ns_Scaleform_GFx_IMEManagerBase_IMECommand {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_IMEManagerBase_IMECommand() {
 }
-}   // namespace ns_Scaleform_GFx_IMEManagerBase_IMECommand
 
 // @f4 0x1422e3670
 namespace ns_Scaleform_GFx_IMEManagerBase_Init {
@@ -2401,18 +2383,14 @@ bool Scaleform_GFx_IMEManagerBase_IsMovieActive(Object* apArg1, void* apArg2)
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_IsMovieActive
 
 // @f4 0x1422e3740
-namespace ns_Scaleform_GFx_IMEManagerBase_OnCandidateListLoaded {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_IMEManagerBase_OnCandidateListLoaded() {
 }
-}   // namespace ns_Scaleform_GFx_IMEManagerBase_OnCandidateListLoaded
 
 // @f4 0x1422e3750
-namespace ns_Scaleform_GFx_IMEManagerBase_OnCandidateListStyleChanged {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_IMEManagerBase_OnCandidateListStyleChanged() {
 }
-}   // namespace ns_Scaleform_GFx_IMEManagerBase_OnCandidateListStyleChanged
 
 // @f4 0x1422e3760
 namespace ns_Scaleform_GFx_IMEManagerBase_OnCandidateListStyleRequest {
@@ -2432,18 +2410,14 @@ void Scaleform_GFx_IMEManagerBase_OnCandidateListStyleRequest(Object* object)
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_OnCandidateListStyleRequest
 
 // @f4 0x1422e3770
-namespace ns_Scaleform_GFx_IMEManagerBase_OnEnableIME {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_IMEManagerBase_OnEnableIME() {
 }
-}   // namespace ns_Scaleform_GFx_IMEManagerBase_OnEnableIME
 
 // @f4 0x1422e3780
-namespace ns_Scaleform_GFx_IMEManagerBase_OnFinalize {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_IMEManagerBase_OnFinalize() {
 }
-}   // namespace ns_Scaleform_GFx_IMEManagerBase_OnFinalize
 
 // @f4 0x1422e3790
 namespace ns_Scaleform_GFx_IMEManagerBase_OnMouseDown {
@@ -2509,25 +2483,19 @@ void Scaleform_GFx_IMEManagerBase_OnMouseDown(Object* apArg1, void* apArg2, void
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_OnMouseDown
 
 // @f4 0x1422e37f0
-namespace ns_Scaleform_GFx_IMEManagerBase_OnMouseUp {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_IMEManagerBase_OnMouseUp() {
 }
-}   // namespace ns_Scaleform_GFx_IMEManagerBase_OnMouseUp
 
 // @f4 0x1422e3800
-namespace ns_Scaleform_GFx_IMEManagerBase_OnShutdown {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_IMEManagerBase_OnShutdown() {
 }
-}   // namespace ns_Scaleform_GFx_IMEManagerBase_OnShutdown
 
 // @f4 0x1422e3810
-namespace ns_Scaleform_GFx_IMEManagerBase_ProcessIMEMessage {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_IMEManagerBase_ProcessIMEMessage() {
 }
-}   // namespace ns_Scaleform_GFx_IMEManagerBase_ProcessIMEMessage
 
 // @f4 0x1422e3820
 namespace ns_Scaleform_GFx_IMEManagerBase_ReleaseComposition {
@@ -2547,7 +2515,6 @@ void Scaleform_GFx_IMEManagerBase_ReleaseComposition(Object* object)
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_ReleaseComposition
 
 // @f4 0x1422e3830
-namespace ns_Scaleform_Hash_Remove_GFx {
 void Scaleform_HashSetBase_RemoveAlt_Movie();
 
 void Scaleform_Hash_Remove_GFx(void)
@@ -2555,7 +2522,6 @@ void Scaleform_Hash_Remove_GFx(void)
     Scaleform_HashSetBase_RemoveAlt_Movie();
     return;
 }
-}   // namespace ns_Scaleform_Hash_Remove_GFx
 
 // @f4 0x1422e3840
 namespace ns_Scaleform_GFx_IMEManagerBase_Reset {
@@ -2584,11 +2550,9 @@ int Scaleform_GFx_IMEManagerBase_Reset(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_Reset
 
 // @f4 0x1422e38a0
-namespace ns_Scaleform_GFx_IMEManagerBase_SendLangBarMessage {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_IMEManagerBase_SendLangBarMessage() {
 }
-}   // namespace ns_Scaleform_GFx_IMEManagerBase_SendLangBarMessage
 
 // @f4 0x1422e38b0
 namespace ns_Scaleform_GFx_IMEManagerBase_SetActiveMovie {
@@ -3130,13 +3094,11 @@ void IMEManagerBase::SetCompositionPosition()
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_SetCompositionPosition
 
 // @f4 0x1422e3bf0
-namespace ns_Scaleform_GFx_IMEManagerBase_SetCompositionString {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_IMEManagerBase_SetCompositionString()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_IMEManagerBase_SetCompositionString
 
 // @f4 0x1422e3c00
 namespace ns_Scaleform_GFx_IMEManagerBase_SetCompositionText {
@@ -3167,13 +3129,11 @@ void IMEManagerBase::SetCompositionText(wchar_t const* pstr, unsigned __int64 le
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_SetCompositionText
 
 // @f4 0x1422e3c10
-namespace ns_Scaleform_GFx_IMEManagerBase_SetConversionMode {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_IMEManagerBase_SetConversionMode()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_IMEManagerBase_SetConversionMode
 
 // @f4 0x1422e3c20
 namespace ns_Scaleform_GFx_IMEManagerBase_SetCursorInComposition {
@@ -3193,13 +3153,11 @@ void Scaleform_GFx_IMEManagerBase_SetCursorInComposition(Object* object)
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_SetCursorInComposition
 
 // @f4 0x1422e3c30
-namespace ns_Scaleform_GFx_IMEManagerBase_SetEnabled {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_IMEManagerBase_SetEnabled()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_IMEManagerBase_SetEnabled
 
 // @f4 0x1422e3c40
 namespace ns_Scaleform_GFx_ASIMEManager_SetTextFieldPtr {

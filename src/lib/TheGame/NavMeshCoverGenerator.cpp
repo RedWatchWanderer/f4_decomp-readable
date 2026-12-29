@@ -126,7 +126,6 @@ bool NavMeshCoverGenerator_lambda_a517cd24_operator_call(void*, void* entry)
 }   // namespace ns_NavMeshCoverGenerator_lambda_a517cd24_operator_call
 
 // @f4 0x140286810
-namespace ns_NavMeshCoverGenerator_lambda_a517cd24_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -136,7 +135,6 @@ bool NavMeshCoverGenerator_lambda_a517cd24_helper_func_cdecl(void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_NavMeshCoverGenerator_lambda_a517cd24_helper_func_cdecl
 
 // @f4 0x1429bf230
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshCoverGenerator {
@@ -219,14 +217,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshCoverGen
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshCoverGenerator
 
 // @f4 0x1429bf2c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NavMeshCoverGenerator {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NavMeshCoverGenerator;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NavMeshCoverGenerator(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NavMeshCoverGenerator);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NavMeshCoverGenerator
 
 // @f4 0x1429bf2d0
 namespace ns_init_DEG_15_NavMeshCoverGenerator {
@@ -308,7 +304,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_NavMeshCoverGenerator()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_NavMeshCoverGenerator
 
 // @f4 0x1429bf3a0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_NavMeshCoverGenerator {
 extern "C" float fBS2HkScaleSC_NavMeshCoverGenerator;
 extern "C" float vBS2HkScaleSC_NavMeshCoverGenerator;
 extern "C" float vBS2HkScaleSC_m128_f32_1_NavMeshCoverGenerator;
@@ -322,7 +317,6 @@ void init_bhkConvert_vBS2HkScaleSC_NavMeshCoverGenerator()
     vBS2HkScaleSC_m128_f32_1_NavMeshCoverGenerator = v;
     vBS2HkScaleSC_m128_f32_2_NavMeshCoverGenerator = v;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_NavMeshCoverGenerator
 
 // @f4 0x1429bf3d0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_NavMeshCoverGenerator {

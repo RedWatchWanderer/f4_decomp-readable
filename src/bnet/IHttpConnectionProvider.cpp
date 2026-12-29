@@ -8,7 +8,6 @@
 #include <string.h>
 
 // @f4 0x1425f22a0
-namespace ns_bnet_IHttpConnectionProvider_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -19,4 +18,3 @@ void bnet_IHttpConnectionProvider_dtor(void* self)
 {
     *(void**)self = bnet_IHttpConnectionProvider_vftable;
 }
-}   // namespace ns_bnet_IHttpConnectionProvider_dtor

@@ -43,14 +43,12 @@ void cleanupLoadedObjecthkbGetUpModifierInternalState(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbGetUpModifierInternalState
 
 // @f4 0x141de42c0
-namespace ns_getVtablehkbGetUpModifierInternalState {
 extern unsigned char hkbGetUpModifierInternalState_vftable[];
 
 void* getVtablehkbGetUpModifierInternalState()
 {
     return hkbGetUpModifierInternalState_vftable;
 }
-}   // namespace ns_getVtablehkbGetUpModifierInternalState
 
 // @f4 0x141de42d0
 namespace ns_hkbGetUpModifierInternalState_ctor_hkFinishLoadedObjectFlag {
@@ -148,7 +146,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbGetUpModifierInternalState_scalar_deleting_dtor
 
 // @f4 0x142afcba0
-namespace ns_init_hkbGetUpModifierInternalStateClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -166,7 +163,6 @@ void init_hkbGetUpModifierInternalStateClass()
     hkClass_ctor(hkbGetUpModifierInternalStateClass, "hkbGetUpModifierInternalState", hkReferencedObjectClass_2, 32,
                   0, 0, 0, 0, hkbGetUpModifierInternalStateClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbGetUpModifierInternalStateClass
 
 // @f4 0x142afcc10
 namespace ns_init_hkbGetUpModifierInternalStateTypeInfo {

@@ -71,11 +71,9 @@ Arg1* Umbra_ImpTile_getBSPTriangles(Object* apThis, Arg1* apArg1)
 }   // namespace ns_Umbra_ImpTile_getBSPTriangles
 
 // @f4 0x1428e3c50
-namespace ns_Umbra_ImpTile_getBase {
 void* Umbra_ImpTile_getBase(void* self) {
     return self;
 }
-}   // namespace ns_Umbra_ImpTile_getBase
 
 // @f4 0x1428e3c60
 namespace ns_Umbra_ImpTile_getCellIndex {

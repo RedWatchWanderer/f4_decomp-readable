@@ -4,7 +4,6 @@
 #include "BSTArray.h"
 
 // @f4 0x140e25840
-namespace ns_Modifiers_operator_eq {
 bool Modifiers_operator_eq(const float* first, const float* second)
 {
     bool equal = true;
@@ -12,7 +11,6 @@ bool Modifiers_operator_eq(const float* first, const float* second)
         equal = (first[index] == second[index]);
     return equal;
 }
-}   // namespace ns_Modifiers_operator_eq
 
 // @f4 0x140e258a0
 namespace ns_Modifiers_GetAllZero {

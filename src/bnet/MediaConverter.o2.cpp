@@ -6,7 +6,6 @@
 #include <memory>
 
 // @f4 0x1426d6460
-namespace ns_bnet_MediaConverter_ConvertImageFile {
 extern uint8_t str_size;
 extern uint8_t str_url;
 uint64_t bnet_impl_StringUtil_CodePointLength_char(char *);
@@ -77,7 +76,6 @@ void bnet_MediaConverter_ConvertImageFile(int64_t a1,int64_t a2,uint64_t *a3,int
     }
     return;
 }
-}   // namespace ns_bnet_MediaConverter_ConvertImageFile
 
 // @f4 0x1426d6620
 namespace ns_bnet_MediaConverter_ConvertLink {

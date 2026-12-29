@@ -111,7 +111,6 @@ void InitINISetting_iDefaultRetryCount_Pathfinding()
 }   // namespace ns_init_iDefaultRetryCountC
 
 // @f4 0x142c04000
-namespace ns_atexit_fDefaultPreferredFactorC {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -128,7 +127,6 @@ void DestroyINISetting_fDefaultPreferredFactor_Pathfinding()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fDefaultPreferredFactorC));
 	Setting_dtor(&fDefaultPreferredFactorC);
 }
-}   // namespace ns_atexit_fDefaultPreferredFactorC
 
 // @f4 0x142c04080
 namespace ns_atexit_iDefaultRetryCountC {

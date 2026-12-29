@@ -565,7 +565,6 @@ uint64_t * BSTDerivedCreator_PathingRequestOptimalLocation_BSPathingRequest_Crea
 
 // @f4 0x140797ff0
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_PathingRequestOptimalLocation_BSPathingRequest_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
@@ -576,7 +575,6 @@ void BSTDerivedCreator_PathingRequestOptimalLocation_BSPathingRequest_Destroy(vo
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_PathingRequestOptimalLocation_BSPathingRequest_Destroy
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x140798010
@@ -607,13 +605,11 @@ float PathingRequestOptimalLocation_GetMaxDistance(void* object)
 }   // namespace ns_PathingRequestOptimalLocation_GetMaxDistance
 
 // @f4 0x140798040
-namespace ns_PathingRequestOptimalLocation_GetMinDistance {
 // src: reasoned name (a small helper whose real name is not known yet). Returns the float member at offset 0x140.
 float PathingRequestOptimalLocation_GetMinDistance(void* object)
 {
     return *reinterpret_cast<float*>(static_cast<char*>(object) + 0x140);
 }
-}   // namespace ns_PathingRequestOptimalLocation_GetMinDistance
 
 // @f4 0x140798050
 namespace ns_PathingRequestOptimalLocation_SetAbsoluteMaxDistance {
@@ -640,12 +636,10 @@ void PathingRequestOptimalLocation_SetMaxDistance(void* self, float value)
 }   // namespace ns_PathingRequestOptimalLocation_SetMaxDistance
 
 // @f4 0x140798080
-namespace ns_PathingRequestOptimalLocation_SetMinDistance {
 void PathingRequestOptimalLocation_SetMinDistance(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x140) = value;
 }
-}   // namespace ns_PathingRequestOptimalLocation_SetMinDistance
 
 // @f4 0x142a66500
 namespace ns_init_autoRegisterPathingRequestOptimalLocation {

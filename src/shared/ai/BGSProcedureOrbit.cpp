@@ -1474,7 +1474,6 @@ bool BGSProcedureOrbit_lambda_3f6bf5c7_operator_call(void* context, Entry** item
 }   // namespace ns_BGSProcedureOrbit_lambda_3f6bf5c7_operator_call
 
 // @f4 0x1406eb690
-namespace ns_BGSProcedureOrbit_lambda_3f6bf5c7_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1491,7 +1490,6 @@ bool BGSProcedureOrbit_lambda_3f6bf5c7_helper_func_cdecl(ManagedObject* const& o
     }
     return true;
 }
-}   // namespace ns_BGSProcedureOrbit_lambda_3f6bf5c7_helper_func_cdecl
 
 // @f4 0x1406eb710
 namespace ns_BGSProcedureOrbit_lambda_4406c47f_operator_call {
@@ -2016,14 +2014,12 @@ void BSTDerivedCreator_BGSProcedureOrbit_IProcedure_Destroy(void*, IProcedure* p
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406ebdc0
-namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureOrbitParamTypes {
 extern const BGSProcedureParamInfo kProcedureOrbitParamTypes_2[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureOrbitParamTypes(const void*, uint32_t index)
 {
     return kProcedureOrbitParamTypes_2[index].type;
 }
-}   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureOrbitParamTypes
 
 // @f4 0x1406ebde0
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureOrbitParamTypes {
@@ -2183,7 +2179,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureOrbit
 
 // @f4 0x142a5d920
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureOrbit {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureOrbit();
 void atexit_atonexit(void (*cleanup)());
 
@@ -2192,7 +2187,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureO
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureOrbit);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureOrbit
 
 // @f4 0x142a5d930
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureOrbit {
@@ -2287,7 +2281,6 @@ void init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeNam
 }   // namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureOrbit
 
 // @f4 0x142a5d9e0
-namespace ns_init_BGSTypedItem_BGSProcedureOrbitExecState_IProcedureTreeExecState_TypeName {
 extern unsigned char BGSTypedItem_BGSProcedureOrbitExecState_IProcedureTreeExecState_TypeName[];
 void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
@@ -2298,7 +2291,6 @@ void init_BGSTypedItem_BGSProcedureOrbitExecState_IProcedureTreeExecState_TypeNa
     BSFixedString_ctor(BGSTypedItem_BGSProcedureOrbitExecState_IProcedureTreeExecState_TypeName);
     atexit_atonexit(atexit_BGSTypedItem_BGSProcedureOrbitExecState_IProcedureTreeExecState_TypeName);
 }
-}   // namespace ns_init_BGSTypedItem_BGSProcedureOrbitExecState_IProcedureTreeExecState_TypeName
 
 // @f4 0x142a5da00
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureOrbit {
@@ -2399,7 +2391,6 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedu
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureOrbit
 
 // @f4 0x142a5dae0
-namespace ns_init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureOrbit {
 extern unsigned char BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName[];
 void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
@@ -2410,7 +2401,6 @@ void init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_B
     BSFixedString_ctor(BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName);
     atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureOrbit);
 }
-}   // namespace ns_init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureOrbit
 
 // @f4 0x142a5db00
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureOrbit {
@@ -2495,7 +2485,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureOrbit
 
 // @f4 0x142a5dbd0
-namespace ns_init_Movement_Constants_fSmallAngleS_BGSProcedureOrbit {
 extern float DEG_1_BGSProcedureOrbit;
 extern float fSmallAngleS_BGSProcedureOrbit;
 
@@ -2503,7 +2492,6 @@ void init_Movement_Constants_fSmallAngleS_BGSProcedureOrbit()
 {
     fSmallAngleS_BGSProcedureOrbit = DEG_1_BGSProcedureOrbit;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSProcedureOrbit
 
 // @f4 0x142a5dbf0
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSProcedureOrbit {
@@ -2658,13 +2646,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedure
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureOrbit
 
 // @f4 0x142bbb090
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureOrbit {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureOrbit()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureOrbit
 
 // @f4 0x142bbb0a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureOrbit {
@@ -2736,14 +2722,12 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureOrbit() 
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureOrbit
 
 // @f4 0x142bbb110
-namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureOrbit {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
 
 void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureOrbit() { BSFixedString_dtor(&BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName); }
-}   // namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureOrbit
 
 // @f4 0x142bbb120
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureOrbit {
@@ -2816,7 +2800,6 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureO
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureOrbit
 
 // @f4 0x142bbb190
-namespace ns_atexit_BGSProcedureOrbit_InitSDM_autoRegBGSProcedureOrbit {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_IProcedure_vftable;
@@ -2826,4 +2809,3 @@ void atexit_BGSProcedureOrbit_InitSDM_autoRegBGSProcedureOrbit()
 {
     autoRegBGSProcedureOrbit = &IBSTCreator_IProcedure_vftable;
 }
-}   // namespace ns_atexit_BGSProcedureOrbit_InitSDM_autoRegBGSProcedureOrbit

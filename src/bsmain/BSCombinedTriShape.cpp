@@ -322,14 +322,12 @@ void BSCombinedTriShape_SaveBinary(BSCombinedTriShape*)
 }   // namespace ns_BSCombinedTriShape_SaveBinary
 
 // @f4 0x141cffdb0
-namespace ns_BSCombinedTriShape_IsEqual {
 class BSCombinedTriShape;
 
 bool BSCombinedTriShape_IsEqual(const BSCombinedTriShape*)
 {
     return false;
 }
-}   // namespace ns_BSCombinedTriShape_IsEqual
 
 // @f4 0x141cffdc0
 namespace ns_BSCombinedTriShape_CreateObject {
@@ -835,7 +833,6 @@ bool BSCombinedTriShape_lambda_6c58e5f7_operator_call(void*, void** handle)
 }   // namespace ns_BSCombinedTriShape_lambda_6c58e5f7_operator_call
 
 // @f4 0x141d01100
-namespace ns_BSCombinedTriShape_lambda_6c58e5f7_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -844,7 +841,6 @@ bool BSCombinedTriShape_lambda_6c58e5f7_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_BSCombinedTriShape_lambda_6c58e5f7_helper_func_cdecl
 
 // @f4 0x141d01160
 namespace ns_BSTArray_ConstructItems_BSCombinedTriShape {
@@ -1372,7 +1368,6 @@ void** BSTSmartPointer_operator_assign_BSCombinedTriShape_2(void** self, long* r
 }   // namespace ns_BSTSmartPointer_operator_assign_BSCombinedTriShape_2
 
 // @f4 0x141d01a50
-namespace ns_NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1388,7 +1383,6 @@ OwnedRef** NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriS
     }
     return destination;
 }
-}   // namespace ns_NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape
 
 // @f4 0x141d01a90
 namespace ns_NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape_2 {
@@ -1541,12 +1535,10 @@ __int64 BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_mul(const __
 }   // namespace ns_BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_mul
 
 // @f4 0x141d01d90
-namespace ns_BSTArrayIterator_BSCombinedTriShape_WorldData_operator_mul {
 __int64 BSTArrayIterator_BSCombinedTriShape_WorldData_operator_mul(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayIterator_BSCombinedTriShape_WorldData_operator_mul
 
 // @f4 0x141d01da0
 namespace ns_BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_inc {
@@ -1822,12 +1814,10 @@ void BSTArray<BSCombinedTriShape::WorldData, BSTArrayHeapAllocator>::ConstructDe
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSCombinedTriShape
 
 // @f4 0x141d02170
-namespace ns_BSStaticArray_unsigned_int_ConstructElements {
 // Does nothing (an empty override or callback).
 void BSStaticArray_unsigned_int_ConstructElements()
 {
 }
-}   // namespace ns_BSStaticArray_unsigned_int_ConstructElements
 
 // @f4 0x141d02180
 namespace ns_BSStaticArray_unsigned_int_DeallocateElements {
@@ -2144,7 +2134,6 @@ template bool BSTArray<BSCombinedTriShape::WorldData, BSTArrayHeapAllocator>::Se
 }   // namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x142af5a50
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSCombinedTriShape {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSCombinedTriShape();
 void atexit_atonexit(void (*cleanup)());
 
@@ -2153,7 +2142,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSCombinedTriShape()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSCombinedTriShape);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSCombinedTriShape
 
 // @f4 0x142af5a60
 namespace ns_init_BSCombinedTriShape_ms_RTTI {

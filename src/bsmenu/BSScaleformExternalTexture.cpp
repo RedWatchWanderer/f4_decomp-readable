@@ -11,7 +11,6 @@
 #include "fields/BSScaleformManager.h"
 
 // @f4 0x142114320
-namespace ns_BSScaleformExternalTexture_ctor {
 void BSFixedString_ctor(void*);
 
 void* BSScaleformExternalTexture_ctor(void* apArg1)
@@ -21,7 +20,6 @@ void* BSScaleformExternalTexture_ctor(void* apArg1)
     BSFixedString_ctor((uint8_t*)apArg1 + 0x10);
     return apArg1;
 }
-}   // namespace ns_BSScaleformExternalTexture_ctor
 
 // @f4 0x142114350
 namespace ns_BSScaleformExternalTexture_dtor {
@@ -249,7 +247,6 @@ bool BSScaleformExternalTexture_SetTexture(Object* apArg1, Object4* apArg2)
 }   // namespace ns_BSScaleformExternalTexture_SetTexture
 
 // @f4 0x142114530
-namespace ns_BSScaleformExternalTexture_SetTextureRenderTarget {
 uint64_t BSFixedString_operator_assign(uint64_t);
 uint64_t BSScaleformImageLoader_AddTexture(uint64_t, uint64_t);
 
@@ -263,7 +260,6 @@ uint64_t BSScaleformExternalTexture_SetTextureRenderTarget(uint64_t self, uint64
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x28);
     return BSScaleformImageLoader_AddTexture(value4, self);
 }
-}   // namespace ns_BSScaleformExternalTexture_SetTextureRenderTarget
 
 // @f4 0x142114570
 namespace ns_BSScaleformExternalTexture_QGamebryoTexture {
@@ -349,7 +345,6 @@ bool BSScaleformExternalTexture::LoadPNG(BSFixedString const& arTexturePath)
 }   // namespace ns_BSScaleformExternalTexture_LoadPNG
 
 // @f4 0x142114620
-namespace ns_BSScaleformExternalTexture_GetTextureName {
 extern "C" {
     extern void BSFixedString_QString(void* rcx);
 }
@@ -369,14 +364,11 @@ extern "C" void BSScaleformExternalTexture_GetTextureName(void* rcx)
         BSFixedString_QString(fallback_ptr);
     }
 }
-}   // namespace ns_BSScaleformExternalTexture_GetTextureName
 
 // @f4 0x142114640
-namespace ns_BSScaleformManager_QImageLoader {
 // mov rax, qword ptr [rcx + 0x28]. // src: reasoned name
 
 void* BSScaleformManager_QImageLoader(void* self, void* a2)
 {
     return *(void* *)&((fields::BSScaleformManager *)self)->spImageLoader_pObject;
 }
-}   // namespace ns_BSScaleformManager_QImageLoader

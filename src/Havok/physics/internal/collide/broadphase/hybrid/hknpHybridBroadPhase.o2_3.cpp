@@ -477,7 +477,6 @@ Object* PointQueryVisitor_ctor(Object* __restrict apArg1, void* apArg2, void* ap
 }   // namespace ns_PointQueryVisitor_ctor
 
 // @f4 0x141798860
-namespace ns_RayCastVisitor_ctor {
 // src: PC_PDB_2019 0x141798860 (declaration types; members are read and written at byte offsets)
 
 void hknpInplaceTriangleShape_ctor(uint8_t*, float);
@@ -503,7 +502,6 @@ uint64_t RayCastVisitor_ctor(uint8_t* self, uint64_t query, uint64_t rayInTreeSp
     *(uint64_t*)(self + 0x1d0) = collector;
     return (uint64_t)self;
 }
-}   // namespace ns_RayCastVisitor_ctor
 
 // @f4 0x141798ac0
 namespace ns_UpdateHelper_ctor {

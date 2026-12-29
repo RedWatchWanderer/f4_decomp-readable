@@ -60,11 +60,9 @@ SettingT<INISettingCollection> fKeepAliveReceiveTimeoutMs("fKeepAliveReceiveTime
 }   // namespace ns_atexit_fKeepAliveReceiveTimeoutMs
 
 // @f4 0x142bfd1d0
-namespace ns_atexit_iKeepAliveSendDelayMs {
 // src: PC_PDB_2019 0x142aecaa0: iKeepAliveSendDelayMs. One definition, two functions: its dynamic initializer 0x142aecaa0 and its atexit
 // destructor 0x142bfd1d0.
 SettingT<INISettingCollection> iKeepAliveSendDelayMs("iKeepAliveSendDelayMs:Companion", 1000);
-}   // namespace ns_atexit_iKeepAliveSendDelayMs
 
 // @f4 0x142bfd210
 namespace ns_atexit_iMaxIncomingMessageSize {

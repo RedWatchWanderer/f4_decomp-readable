@@ -780,26 +780,21 @@ void hkThreadMemory::initLookupTables()
 }   // namespace ns_hkThreadMemory_initLookupTables
 
 // @f4 0x141e21990
-namespace ns_hkMath_min2_int_int_hkThreadMemory {
 // The smaller of two integers.
 int32_t hkMath_min2_int_int_hkThreadMemory(int32_t a, int32_t b)
 {
     return a < b ? a : b;
 }
-}   // namespace ns_hkMath_min2_int_int_hkThreadMemory
 
 // @f4 0x141e219a0
-namespace ns_hkThreadMemory_FreeList_ctor {
 void** hkThreadMemory_FreeList_ctor(void** apThis)
 {
 	apThis[0] = 0;
 	*reinterpret_cast<int*>(apThis + 1) = 0;
 	return apThis;
 }
-}   // namespace ns_hkThreadMemory_FreeList_ctor
 
 // @f4 0x141e219b0
-namespace ns_hkThreadMemory_constSizeToRow {
 // Reference: FNV hkpconstraintatomutil.cpp bucket thresholds. Target returns ordinal and breaks on unsupported size.
 int hkThreadMemory_constSizeToRow(int size){
 if(size<=16)return 1;
@@ -820,7 +815,6 @@ if(size<=4096)return 15;
 if(size<=8192)return 16;
 __debugbreak();return -1;
 }
-}   // namespace ns_hkThreadMemory_constSizeToRow
 
 // @f4 0x141e21a90
 namespace ns_hkThreadMemory_FreeList_get {

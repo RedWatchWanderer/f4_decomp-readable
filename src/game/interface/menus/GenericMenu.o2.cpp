@@ -53,7 +53,6 @@ bool GenericMenu_lambda_afc4d249_operator_call(void*, void** handle)
 }   // namespace ns_GenericMenu_lambda_afc4d249_operator_call
 
 // @f4 0x140b340a0
-namespace ns_GenericMenu_lambda_afc4d249_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
@@ -66,7 +65,6 @@ bool GenericMenu_lambda_afc4d249_helper_func_cdecl(EventSink* sink)
     BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, sink);
     return true;
 }
-}   // namespace ns_GenericMenu_lambda_afc4d249_helper_func_cdecl
 
 // @f4 0x140b340f0
 namespace ns_GenericMenu_lambda_ab8470f8_operator_call {
@@ -122,7 +120,6 @@ bool GenericMenu_lambda_1f5b64dd_operator_call(void*, void** handle)
 }   // namespace ns_GenericMenu_lambda_1f5b64dd_operator_call
 
 // @f4 0x140b341e0
-namespace ns_GenericMenu_lambda_1f5b64dd_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
@@ -135,7 +132,6 @@ bool GenericMenu_lambda_1f5b64dd_helper_func_cdecl(EventSink* sink)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_GenericMenu_lambda_1f5b64dd_helper_func_cdecl
 
 // @f4 0x140b34210
 namespace ns_TMenuFactory_GenericMenu_g_pGenericMenuNameA_ctor {
@@ -356,7 +352,6 @@ PipboyOpeningSequenceMenu* PipboyOpeningSequenceMenu_Create(UIMessage* message) 
 }   // namespace ns_TMenuFactory_CreateMenu_PipboyOpeningSequenceMenu
 
 // @f4 0x142a83f80
-namespace ns_init_GenericMenu_spPickRef {
 void atexit_atonexit(void (*)());
 void atexit_GenericMenu_spPickRef();
 
@@ -364,7 +359,6 @@ void init_GenericMenu_spPickRef()
 {
     atexit_atonexit(atexit_GenericMenu_spPickRef);
 }
-}   // namespace ns_init_GenericMenu_spPickRef
 
 // @f4 0x142a83f90
 namespace ns_init_GenericMenu_strAnim {
@@ -415,7 +409,6 @@ int init_GenericMenu_strPath()
 }   // namespace ns_init_GenericMenu_strPath
 
 // @f4 0x142a83ff0
-namespace ns_init_DEG_15_GenericMenu {
 extern float DEG_1_GenericMenu;
 extern float DEG_15_GenericMenu;
 
@@ -424,7 +417,6 @@ void init_DEG_15_GenericMenu()
 {
     DEG_15_GenericMenu = DEG_1_GenericMenu * 15.0f;
 }
-}   // namespace ns_init_DEG_15_GenericMenu
 
 // @f4 0x142a84010
 namespace ns_init_DEG_1_GenericMenu {
@@ -461,7 +453,6 @@ void init_bhkConvert_fBS2HkScaleSC_GenericMenu()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_GenericMenu
 
 // @f4 0x142a84060
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_GenericMenu {
 extern float DEG_15_GenericMenu;
 extern float fMaxAngleToConsiderForwardC_GenericMenu;
 
@@ -469,7 +460,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_GenericMenu()
 {
     fMaxAngleToConsiderForwardC_GenericMenu = DEG_15_GenericMenu;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_GenericMenu
 
 // @f4 0x142a84080
 namespace ns_init_Movement_Constants_fSmallAngleS_GenericMenu {
@@ -513,7 +503,6 @@ void init_g_GenericMenuFactory()
 }   // namespace ns_init_g_GenericMenuFactory
 
 // @f4 0x142a84100
-namespace ns_init_g_PipboyOpeningSequenceMenuFactory {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 extern "C" void* UI_ctor(void* p);
@@ -529,7 +518,6 @@ void init_g_PipboyOpeningSequenceMenuFactory()
     }
     UI_RegisterMenu(p, "PipboyOpeningSequenceMenu", TMenuFactory_CreateMenu_PipboyOpeningSequenceMenu, 0);
 }
-}   // namespace ns_init_g_PipboyOpeningSequenceMenuFactory
 
 // @f4 0x142a84140
 namespace ns_init_bhkConvert_vBS2HkScaleSC_GenericMenu {
@@ -629,14 +617,12 @@ void atexit_GenericMenu_strAnim() { BSFixedString_dtor(&GenericMenu_strAnim); }
 }   // namespace ns_atexit_GenericMenu_strAnim
 
 // @f4 0x142bcc470
-namespace ns_atexit_GenericMenu_strAnimClose {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char GenericMenu_strAnimClose;
 void BSFixedString_dtor(void *object);
 
 void atexit_GenericMenu_strAnimClose() { BSFixedString_dtor(&GenericMenu_strAnimClose); }
-}   // namespace ns_atexit_GenericMenu_strAnimClose
 
 // @f4 0x142bcc480
 namespace ns_atexit_GenericMenu_strPath {

@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142b0a6b0
-namespace ns_init_hclBoneSpaceMeshMeshDeformOperatorClass {
 extern unsigned char hclBoneSpaceMeshMeshDeformOperatorEnums[];
 extern unsigned char hclBoneSpaceMeshMeshDeformOperatorClass_Members[];
 extern unsigned char hclBoneSpaceMeshMeshDeformOperatorClass[];
@@ -14,10 +13,8 @@ void init_hclBoneSpaceMeshMeshDeformOperatorClass()
 {
     hkClass_ctor(hclBoneSpaceMeshMeshDeformOperatorClass, "hclBoneSpaceMeshMeshDeformOperator", hclOperatorClass, 152, 0, 0, hclBoneSpaceMeshMeshDeformOperatorEnums, 1, hclBoneSpaceMeshMeshDeformOperatorClass_Members, 5, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclBoneSpaceMeshMeshDeformOperatorClass
 
 // @f4 0x142b0a720
-namespace ns_init_hclBoneSpaceMeshMeshDeformOperatorClass_Members {
 extern uint64_t hclBoneSpaceMeshMeshDeformOperatorScaleNormalBehaviourEnum;
 extern uint64_t hclBoneSpaceMeshMeshDeformOperatorClass_Members_2_m_enum;
 
@@ -25,4 +22,3 @@ extern uint64_t hclBoneSpaceMeshMeshDeformOperatorClass_Members_2_m_enum;
 void init_hclBoneSpaceMeshMeshDeformOperatorClass_Members() {
     hclBoneSpaceMeshMeshDeformOperatorClass_Members_2_m_enum = hclBoneSpaceMeshMeshDeformOperatorScaleNormalBehaviourEnum;
 }
-}   // namespace ns_init_hclBoneSpaceMeshMeshDeformOperatorClass_Members

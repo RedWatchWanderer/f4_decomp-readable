@@ -3,11 +3,9 @@
 #include "shared/hkSubString.h"
 
 // @f4 0x141ac6270
-namespace ns_hkTrackerEnumLayoutHandler_getReferences {
 // Empty stub: returns immediately without touching any state.
 void hkTrackerEnumLayoutHandler_getReferences() {
 }
-}   // namespace ns_hkTrackerEnumLayoutHandler_getReferences
 
 // @f4 0x141ac6280
 namespace ns_hkTrackerEnumLayoutHandler_getSize {

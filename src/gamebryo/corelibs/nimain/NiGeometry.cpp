@@ -2024,7 +2024,6 @@ void* BSTScatterTableHeapAllocator_Allocate_NiGeometry(ArrayAllocator*, uint32_t
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiGeometry
 
 // @f4 0x141bc9280
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiGeometry {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -2039,7 +2038,6 @@ void BSTScatterTableHeapAllocator_Deallocate_NiGeometry(void*, void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiGeometry
 
 // @f4 0x141bc9370
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry_2 {
@@ -2392,12 +2390,10 @@ void* BSTScatterTableDefaultKVStorage_unsigned_int_NiGeometry_VertexDist_QKey(vo
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_NiGeometry_VertexDist_QKey
 
 // @f4 0x141bc9650
-namespace ns_BSTScatterTableEntry_QKey_NiGeometry {
 void* BSTScatterTableEntry_QKey_NiGeometry(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_NiGeometry
 
 // @f4 0x141bc9660
 namespace ns_NiGeometry_QNiShadeProperty {

@@ -2276,8 +2276,6 @@ SettingT<INISettingCollection> bTestLeftSideCameras("bTestLeftSideCameras:Camera
 }   // namespace ns_init_bTestLeftSideCameras
 
 // @f4 0x142b6c2b0
-namespace ns_atexit_bTestLeftSideCameras {
 // src: PC_PDB_2019 0x1429d0fe0: bTestLeftSideCameras. One definition, two functions: its dynamic initializer 0x1429d0fe0 and its atexit
 // destructor 0x142b6c2b0.
 SettingT<INISettingCollection> bTestLeftSideCameras("bTestLeftSideCameras:Camera", false);
-}   // namespace ns_atexit_bTestLeftSideCameras

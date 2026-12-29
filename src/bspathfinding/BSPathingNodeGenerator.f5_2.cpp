@@ -33,7 +33,6 @@ int init_fMaxDistanceFromNavmeshMultSC()
 }   // namespace ns_init_fMaxDistanceFromNavmeshMultSC
 
 // @f4 0x142b40100
-namespace ns_init_fSmoothingStepHeight {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -51,4 +50,3 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_fSmoothingStepHeight);
 }
-}   // namespace ns_init_fSmoothingStepHeight

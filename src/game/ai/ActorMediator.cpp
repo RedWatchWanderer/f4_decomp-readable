@@ -399,7 +399,6 @@ bool ActorMediator_lambda_7b8d9b5c_operator_call(void*, void** handle)
 }   // namespace ns_ActorMediator_lambda_7b8d9b5c_operator_call
 
 // @f4 0x140e21480
-namespace ns_ActorMediator_lambda_7b8d9b5c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -408,7 +407,6 @@ bool ActorMediator_lambda_7b8d9b5c_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_ActorMediator_lambda_7b8d9b5c_helper_func_cdecl
 
 // @f4 0x140e21550
 namespace ns_ActorMediator_scalar_deleting_dtor {

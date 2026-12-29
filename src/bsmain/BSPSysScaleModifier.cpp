@@ -115,7 +115,6 @@ void BSPSysScaleModifier_LoadBinary(Object* apArg1, void* apArg2)
 }   // namespace ns_BSPSysScaleModifier_LoadBinary
 
 // @f4 0x141cfe380
-namespace ns_BSPSysScaleModifier_LinkObject {
 void NiPSysModifier_LinkObject();
 
 void BSPSysScaleModifier_LinkObject(void)
@@ -123,10 +122,8 @@ void BSPSysScaleModifier_LinkObject(void)
     NiPSysModifier_LinkObject();
     return;
 }
-}   // namespace ns_BSPSysScaleModifier_LinkObject
 
 // @f4 0x141cfe390
-namespace ns_BSPSysScaleModifier_RegisterStreamables {
 void NiPSysModifier_RegisterStreamables();
 
 void BSPSysScaleModifier_RegisterStreamables(void)
@@ -134,7 +131,6 @@ void BSPSysScaleModifier_RegisterStreamables(void)
     NiPSysModifier_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSPSysScaleModifier_RegisterStreamables
 
 // @f4 0x141cfe3a0
 namespace ns_BSPSysScaleModifier_SaveBinary {
@@ -160,7 +156,6 @@ void InitializeScaleModifier(BSPSysScaleModifier* self, void* data)
 }   // namespace ns_BSPSysScaleModifier_SaveBinary
 
 // @f4 0x141cfe3e0
-namespace ns_BSPSysScaleModifier_IsEqual {
 extern uint64_t NiPSysModifier_IsEqual(void);
 
 uint8_t BSPSysScaleModifier_IsEqual(int64_t self,int64_t pkObject)
@@ -173,7 +168,6 @@ uint8_t BSPSysScaleModifier_IsEqual(int64_t self,int64_t pkObject)
   }
   return (*(int64_t *)(pkObject + 0x30) == *(int64_t *)&((fields::BSPSysScaleModifier *)self)->spTableCurve_m_pObject);
 }
-}   // namespace ns_BSPSysScaleModifier_IsEqual
 
 // @f4 0x141cfe420
 namespace ns_BSPSysScaleModifier_CreateObject {
@@ -228,7 +222,6 @@ void* BSPSysScaleModifier_CreateObject()
 }   // namespace ns_BSPSysScaleModifier_CreateObject
 
 // @f4 0x141cfe4e0
-namespace ns_BSPSysScaleModifier_ctor_char {
 extern uint8_t BSPSysScaleModifier_vftable[];
 uint64_t BSFixedString_ctor_char(uint64_t);
 void NiPSysModifier_ctor_BSFixedString(uint64_t, uint64_t, uint64_t);
@@ -250,7 +243,6 @@ uint64_t * BSPSysScaleModifier_ctor_char(uint64_t *self,uint64_t pcName,int64_t 
   }
   return self;
 }
-}   // namespace ns_BSPSysScaleModifier_ctor_char
 
 // @f4 0x141cfe540
 namespace ns_BSPSysScaleModifier_dtor {
@@ -394,7 +386,6 @@ Object* BSPSysScaleModifier_ctor(Object* apThis)
 }   // namespace ns_BSPSysScaleModifier_ctor
 
 // @f4 0x141cfe680
-namespace ns_CreateNS_BSPSysScaleModifier_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSPSysScaleModifier_CreateObject();
 
@@ -403,10 +394,8 @@ void CreateNS_BSPSysScaleModifier_Create(void)
     BSPSysScaleModifier_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSPSysScaleModifier_Create
 
 // @f4 0x141cfe6d0
-namespace ns_NiPointer_BSTableCurve_operator_assign_BSPSysScaleModifier {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSTableCurve_operator_assign_BSPSysScaleModifier(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -422,7 +411,6 @@ OwnedRef** NiPointer_BSTableCurve_operator_assign_BSPSysScaleModifier(OwnedRef**
     }
     return destination;
 }
-}   // namespace ns_NiPointer_BSTableCurve_operator_assign_BSPSysScaleModifier
 
 // @f4 0x141cfe710
 namespace ns_NiPointer_BSTableCurve_operator_assign_BSPSysScaleModifier_2 {
@@ -568,7 +556,6 @@ void Object::NiPointer_BSTableCurve_Release(Inner* a_object)
 }   // namespace ns_NiPointer_BSTableCurve_Release
 
 // @f4 0x142af59c0
-namespace ns_init_BSPSysScaleModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSPSysScaleModifier_ms_RTTI;
@@ -580,4 +567,3 @@ void init_BSPSysScaleModifier_ms_RTTI()
 {
     NiRTTI_ctor(&BSPSysScaleModifier_ms_RTTI, "BSPSysScaleModifier", &NiPSysModifier_ms_RTTI);
 }
-}   // namespace ns_init_BSPSysScaleModifier_ms_RTTI

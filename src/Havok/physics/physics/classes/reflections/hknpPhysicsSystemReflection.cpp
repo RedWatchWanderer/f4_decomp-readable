@@ -6,17 +6,14 @@
 #include <stdint.h>
 
 // @f4 0x1419b5f30
-namespace ns_hknpPhysicsSystemData_staticClass {
 extern unsigned char hknpPhysicsSystemDataClass[];
 
 void* hknpPhysicsSystemData_staticClass()
 {
     return hknpPhysicsSystemDataClass;
 }
-}   // namespace ns_hknpPhysicsSystemData_staticClass
 
 // @f4 0x1419b5f40
-namespace ns_finishLoadedObjecthknpPhysicsSystemData {
 void hknpPhysicsSystemData_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthknpPhysicsSystemData(void* object)
@@ -24,7 +21,6 @@ void finishLoadedObjecthknpPhysicsSystemData(void* object)
     if (object != 0)
         hknpPhysicsSystemData_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthknpPhysicsSystemData
 
 // @f4 0x1419b5f60
 namespace ns_cleanupLoadedObjecthknpPhysicsSystemData {
@@ -74,7 +70,6 @@ void* getVtablehknpPhysicsSystemData()
 }   // namespace ns_getVtablehknpPhysicsSystemData
 
 // @f4 0x142ae5840
-namespace ns_init_hknpPhysicsSystemDataClass {
 extern unsigned char hknpPhysicsSystemDataClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpPhysicsSystemDataClass[];
@@ -85,10 +80,8 @@ void init_hknpPhysicsSystemDataClass()
 {
     hkClass_ctor(hknpPhysicsSystemDataClass, "hknpPhysicsSystemData", hkReferencedObjectClass_2, 120, 0, 0, 0, 0, hknpPhysicsSystemDataClass_Members, 7, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpPhysicsSystemDataClass
 
 // @f4 0x142ae58b0
-namespace ns_init_hknpPhysicsSystemDataTypeInfo {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -113,4 +106,3 @@ void init_hknpPhysicsSystemDataTypeInfo()
     hknpPhysicsSystemDataTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpPhysicsSystemData;
     hknpPhysicsSystemDataTypeInfo_m_vtable = parent;
 }
-}   // namespace ns_init_hknpPhysicsSystemDataTypeInfo

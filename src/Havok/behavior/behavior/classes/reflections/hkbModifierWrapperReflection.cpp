@@ -11,7 +11,6 @@
 #include "havok_base.h"
 
 // @f4 0x141de5820
-namespace ns_finishLoadedObjecthkbModifierWrapper {
 extern uint8_t hkbModifierWrapper_vftable[];
 extern void hkbNode_ctor_hkFinishLoadedObjectFlag(void);
 
@@ -23,7 +22,6 @@ void finishLoadedObjecthkbModifierWrapper(uint64_t *p)
   }
   return;
 }
-}   // namespace ns_finishLoadedObjecthkbModifierWrapper
 
 // @f4 0x141de5850
 namespace ns_cleanupLoadedObjecthkbModifierWrapper {
@@ -111,7 +109,6 @@ template class hkRefPtr<hkbModifier>;
 }   // namespace ns_hkRefPtr_hkbModifier_dtor
 
 // @f4 0x141de5940
-namespace ns_hkbModifierWrapper_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -125,7 +122,6 @@ void hkbModifierWrapper_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbModifierWrapper_operator_delete
 
 // @f4 0x141de5990
 namespace ns_hkbModifierWrapper_scalar_deleting_dtor {
@@ -157,7 +153,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbModifierWrapper_scalar_deleting_dtor
 
 // @f4 0x142afdfb0
-namespace ns_init_hkbModifierWrapperClass {
 extern unsigned char hkbModifierWrapperClass_Members[];
 extern unsigned char hkbModifierClass[];
 extern unsigned char hkbModifierWrapperClass[];
@@ -168,7 +163,6 @@ void init_hkbModifierWrapperClass()
 {
     hkClass_ctor(hkbModifierWrapperClass, "hkbModifierWrapper", hkbModifierClass, 96, 0, 0, 0, 0, hkbModifierWrapperClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbModifierWrapperClass
 
 // @f4 0x142afe020
 namespace ns_init_hkbModifierWrapperTypeInfo {

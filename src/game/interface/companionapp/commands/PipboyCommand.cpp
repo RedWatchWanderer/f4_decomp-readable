@@ -279,7 +279,6 @@ bool PipboyCommand_lambda_58035552_operator_call(void* context, ManagedObject* c
 }   // namespace ns_PipboyCommand_lambda_58035552_operator_call
 
 // @f4 0x1409f98a0
-namespace ns_PipboyCommand_lambda_58035552_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -296,7 +295,6 @@ bool PipboyCommand_lambda_58035552_helper_func_cdecl(ManagedObject* const& objec
     }
     return true;
 }
-}   // namespace ns_PipboyCommand_lambda_58035552_helper_func_cdecl
 
 // @f4 0x1409f9900
 namespace ns_PipboyCommand_scalar_deleting_dtor {
@@ -439,7 +437,6 @@ void init_DEG_1_PipboyCommand()
 }   // namespace ns_init_DEG_1_PipboyCommand
 
 // @f4 0x142a763d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyCommand {
 extern unsigned char EmptyIdentifierSC_PipboyCommand[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -447,7 +444,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyCommand()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyCommand, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyCommand
 
 // @f4 0x142a763e0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyCommand {
@@ -543,13 +539,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyCommand
 
 // @f4 0x142bc74b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyCommand {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyCommand()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyCommand
 
 // @f4 0x142bc74c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyCommand {

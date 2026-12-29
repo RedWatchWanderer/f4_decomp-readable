@@ -71,19 +71,15 @@ SystemAllocator::~SystemAllocator()
 }   // namespace ns_Umbra_SystemAllocator_dtor
 
 // @f4 0x1428e39b0
-namespace ns_Umbra_SystemAllocator_allocate {
 // src: reasoned - allocates the requested number of bytes through malloc.
 void* AllocateBytes(const void*, size_t size)
 {
     return malloc(size);
 }
-}   // namespace ns_Umbra_SystemAllocator_allocate
 
 // @f4 0x1428e39c0
-namespace ns_Umbra_SystemAllocator_deallocate {
 // src: reasoned - releases the supplied allocation through free.
 void FreeAllocation(const void*, void* allocation)
 {
     free(allocation);
 }
-}   // namespace ns_Umbra_SystemAllocator_deallocate

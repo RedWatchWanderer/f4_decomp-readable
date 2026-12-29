@@ -7,7 +7,6 @@
 #include <stdint.h>
 
 // @f4 0x1418916b0
-namespace ns_finishLoadedObjecthknpDynamicCompoundShape {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpDynamicCompoundShape_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -17,7 +16,6 @@ void finishLoadedObjecthknpDynamicCompoundShape(void* apThis)
 	if (apThis)
 		hknpDynamicCompoundShape_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthknpDynamicCompoundShape
 
 // @f4 0x1418916d0
 namespace ns_cleanupLoadedObjecthknpDynamicCompoundShape {
@@ -64,7 +62,6 @@ void* getVtablehknpDynamicCompoundShape()
 }   // namespace ns_getVtablehknpDynamicCompoundShape
 
 // @f4 0x142ae20c0
-namespace ns_init_hknpDynamicCompoundShapeClass {
 struct HkClass;
 struct HkClassInterface;
 struct HkClassEnum;
@@ -88,10 +85,8 @@ void init_hknpDynamicCompoundShapeClass()
     hkClass_ctor(&hknpDynamicCompoundShapeClass, "hknpDynamicCompoundShape", &hknpCompoundShapeClass, 0xd0,
                   0, 0, 0, 0, &hknpDynamicCompoundShape_Members, 1, 0, &hknpDynamicCompoundShape_Attributes, 0, 1);
 }
-}   // namespace ns_init_hknpDynamicCompoundShapeClass
 
 // @f4 0x142ae2130
-namespace ns_init_hknpDynamicCompoundShapeTypeInfo {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -116,4 +111,3 @@ void init_hknpDynamicCompoundShapeTypeInfo()
     hknpDynamicCompoundShapeTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpDynamicCompoundShape;
     hknpDynamicCompoundShapeTypeInfo_m_vtable = parent;
 }
-}   // namespace ns_init_hknpDynamicCompoundShapeTypeInfo

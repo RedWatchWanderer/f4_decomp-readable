@@ -1142,7 +1142,6 @@ uint32_t SendEventForLoadedIdles(uint64_t arSendEventA)
 }   // namespace ns_SendEventForLoadedIdles
 
 // @f4 0x1416a7d00
-namespace ns_AnimationFileManagerSingleton_lambda_24438e4e_operator_call {
 uint64_t BShkbAnimationGraph_ReceiveRequestImpl(uint64_t, uint64_t, uint32_t);
 
 uint64_t AnimationFileManagerSingleton_lambda_24438e4e_operator_call(uint64_t self, uint64_t aspGraph)
@@ -1158,7 +1157,6 @@ uint64_t AnimationFileManagerSingleton_lambda_24438e4e_operator_call(uint64_t se
     *reinterpret_cast<uint8_t*>(value5) = static_cast<uint8_t>(callResult1);
     return callResult1;
 }
-}   // namespace ns_AnimationFileManagerSingleton_lambda_24438e4e_operator_call
 
 // @f4 0x1416a7df0
 namespace ns_AttachBindingAndTemplate {
@@ -1435,7 +1433,6 @@ bool AnimationFileManagerSingleton_lambda_b351af72_operator_call(void* context, 
 }   // namespace ns_AnimationFileManagerSingleton_lambda_b351af72_operator_call
 
 // @f4 0x1416a8950
-namespace ns_AnimationFileManagerSingleton_lambda_b351af72_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1452,7 +1449,6 @@ bool AnimationFileManagerSingleton_lambda_b351af72_helper_func_cdecl(ManagedObje
     }
     return true;
 }
-}   // namespace ns_AnimationFileManagerSingleton_lambda_b351af72_helper_func_cdecl
 
 // @f4 0x1416a89b0
 namespace ns_BSTArray_Add_LoadingIdleAnimData {
@@ -2051,7 +2047,6 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
 }   // namespace ns_hkRefPtr_hkbAnimationBindingWithTriggers_dtor
 
 // @f4 0x1416aa140
-namespace ns_LoadingHandleQueue_dtor {
 extern void LoadingIdleAnimData_dtor(void* elem);
 extern void BSTArrayBase_dtor(void* base);
 extern void BSTArrayHeapAllocator_dtor(void* alloc);
@@ -2075,7 +2070,6 @@ void LoadingHandleQueue_dtor(BSTArrayHeapAllocator* self)
     BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(self) + 0x10);
     BSTArrayHeapAllocator_dtor(self);
 }
-}   // namespace ns_LoadingHandleQueue_dtor
 
 // @f4 0x1416aa1b0
 namespace ns_LoadingIdleAnimData_dtor {
@@ -2473,7 +2467,6 @@ void* LoadedIdleAnimData_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_LoadedIdleAnimData_scalar_deleting_dtor
 
 // @f4 0x1416aa6f0
-namespace ns_LoadingIdleAnimData_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void LoadingIdleAnimData_dtor(void*, int);
@@ -2493,7 +2486,6 @@ void* LoadingIdleAnimData_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_LoadingIdleAnimData_scalar_deleting_dtor
 
 // @f4 0x1416aa750
 namespace ns_BSTArray_LoadingIdleAnimData_BSTArrayHeapAllocator_Add {
@@ -3295,7 +3287,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_AnimationFileManagerSingleton()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AnimationFileManagerSingleton
 
 // @f4 0x142ae09b0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationFileManagerSingleton {
 extern unsigned char EmptyIdentifierSC_AnimationFileManagerSingleton[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3303,7 +3294,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AnimationFileManagerSingleton()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AnimationFileManagerSingleton, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationFileManagerSingleton
 
 // @f4 0x142ae09c0
 namespace ns_init_LoadedHandleAndBindingA {
@@ -3351,7 +3341,6 @@ void init_LoadingQueue()
 }   // namespace ns_init_LoadingQueue
 
 // @f4 0x142ae0a30
-namespace ns_init_WaitingForEventSendAS {
 extern unsigned char WaitingForEventSendAS[];
 extern unsigned char WaitingForEventSendAS_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -3365,7 +3354,6 @@ void init_WaitingForEventSendAS()
     BSTArrayBase_ctor(WaitingForEventSendAS_iSize);
     atexit_atonexit(atexit_WaitingForEventSendAS);
 }
-}   // namespace ns_init_WaitingForEventSendAS
 
 // @f4 0x142bfc4b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationFileManagerSingleton {

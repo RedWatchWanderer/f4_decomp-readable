@@ -187,7 +187,6 @@ bnet::ConfigurationEntry* bnet::Configuration::FindEntry(const char* name)
 }   // namespace ns_bnet_Configuration_Find
 
 // @f4 0x1425ea490
-namespace ns_bnet_Configuration_GetInstance {
 extern "C" void* bnet_Configuration_m_instance;
 extern "C" const wchar_t str_src_configuration_Configuration[];
 extern "C" const wchar_t str_m_instance_nullptr_Config[];
@@ -202,7 +201,6 @@ extern "C" void* bnet_Configuration_GetInstance()
     }
     return result;
 }
-}   // namespace ns_bnet_Configuration_GetInstance
 
 // @f4 0x1425ea5f0
 namespace ns_bnet_Configuration_Initialize {
@@ -258,7 +256,6 @@ void Collector::bnet_Configuration_Insert(uint64_t value)
 }   // namespace ns_bnet_Configuration_Insert
 
 // @f4 0x1425ea6c0
-namespace ns_bnet_Configuration_IsSmallerFind {
 int bnet_impl_StringUtil_Compare_char(const void* first, const void* second);
 
 // Answers whether the object's value (+0x80) orders before the other value (bnet_impl_StringUtil_Compare_char is negative).
@@ -266,7 +263,6 @@ bool bnet_Configuration_IsSmallerFind(const char* object, const void* other)
 {
     return bnet_impl_StringUtil_Compare_char(*reinterpret_cast<void* const*>(object + 0x80), other) < 0;
 }
-}   // namespace ns_bnet_Configuration_IsSmallerFind
 
 // @f4 0x1425ea6e0
 namespace ns_bnet_Configuration_IsSmallerSort {

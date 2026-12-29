@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142aef6a0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSSegmentedTriShape {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSSegmentedTriShape;
@@ -19,10 +18,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSSegmentedTriShape()
 
     ISQRT_ADDITIVE_CONSTANT_BSSegmentedTriShape = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSSegmentedTriShape
 
 // @f4 0x142aef6c0
-namespace ns_init_ISQRT_FACTOR_BSSegmentedTriShape {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -40,4 +37,3 @@ void init_ISQRT_FACTOR_BSSegmentedTriShape()
 
     ISQRT_FACTOR_BSSegmentedTriShape = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_BSSegmentedTriShape

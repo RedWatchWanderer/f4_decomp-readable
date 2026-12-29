@@ -8,7 +8,6 @@
 #include "fields/hknpManifold.h"
 
 // @f4 0x1418f2370
-namespace ns_hkMath_quadReciprocalSquareRoot_hknpCollidePipeline {
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hknpCollidePipeline(const Vector4* vector)
 {
@@ -17,23 +16,18 @@ __m128 hkMath_quadReciprocalSquareRoot_hknpCollidePipeline(const Vector4* vector
     const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_hknpCollidePipeline
 
 // @f4 0x1418f23a0
-namespace ns_hkMath_prefetch128_hknpCollidePipeline {
 void hkMath_prefetch128_hknpCollidePipeline(const void* p)
 {
     _mm_prefetch((const char*)p, _MM_HINT_NTA);
 }
-}   // namespace ns_hkMath_prefetch128_hknpCollidePipeline
 
 // @f4 0x1418f23b0
-namespace ns_hkMath_min2_int_int_hknpCollidePipeline {
 int hkMath_min2_int_int_hknpCollidePipeline(int apArg1, int apArg2)
 {
     return (apArg1 < apArg2 ? apArg1 : apArg2);
 }
-}   // namespace ns_hkMath_min2_int_int_hknpCollidePipeline
 
 // @f4 0x1418f3330
 namespace ns_hknpCvxCvxCdDetector_buildJacobians {
@@ -106,7 +100,6 @@ void hknpJacobianConsumer_dtor(LocalPointerHolder* holder)
 }   // namespace ns_hknpJacobianConsumer_dtor
 
 // @f4 0x1418f3d10
-namespace ns_hknpCollidePipeline_exportActivePair {
 // src: PC_PDB_2019 0x1418f3d10 (declaration types; members are read and written at byte offsets)
 
 uint8_t* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(uint8_t*);
@@ -134,4 +127,3 @@ void hknpCollidePipeline_exportActivePair(uint64_t motionA, uint64_t motionB, ui
     ((uint32_t*)(v0))[0] = t3;
     *(uint32_t*)(v0 + 0x4) = *(uint32_t*)((uint8_t*)(uint8_t*)motionB + 0x2c);
 }
-}   // namespace ns_hknpCollidePipeline_exportActivePair

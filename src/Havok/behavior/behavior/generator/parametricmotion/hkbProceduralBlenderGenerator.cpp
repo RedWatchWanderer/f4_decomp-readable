@@ -512,7 +512,6 @@ void hkbProceduralBlenderGenerator::updateSync(hkbContext const& context)
 }   // namespace ns_hkbProceduralBlenderGenerator_updateSync
 
 // @f4 0x141a66780
-namespace ns_hkbProceduralBlenderGenerator_preUpdate {
 void hkbProceduralBlenderGenerator_updateWeights();
 
 void hkbProceduralBlenderGenerator_preUpdate(void)
@@ -520,10 +519,8 @@ void hkbProceduralBlenderGenerator_preUpdate(void)
     hkbProceduralBlenderGenerator_updateWeights();
     return;
 }
-}   // namespace ns_hkbProceduralBlenderGenerator_preUpdate
 
 // @f4 0x141a66790
-namespace ns_hkbProceduralBlenderGenerator_cleanup {
 void hkbProceduralBlenderGenerator_destroyBlender();
 
 void hkbProceduralBlenderGenerator_cleanup(void)
@@ -531,7 +528,6 @@ void hkbProceduralBlenderGenerator_cleanup(void)
     hkbProceduralBlenderGenerator_destroyBlender();
     return;
 }
-}   // namespace ns_hkbProceduralBlenderGenerator_cleanup
 
 // @f4 0x141a667a0
 namespace ns_hkbProceduralBlenderGenerator_getBlender {
@@ -677,7 +673,6 @@ hkRefPtr<hkbBlenderGenerator>::~hkRefPtr()
 }   // namespace ns_hkRefPtr_hkbBlenderGenerator_dtor
 
 // @f4 0x141a66df0
-namespace ns_hkbProceduralBlenderGenerator_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -691,7 +686,6 @@ void hkbProceduralBlenderGenerator_operator_delete(GameObject* object, uint64_t 
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbProceduralBlenderGenerator_operator_delete
 
 // @f4 0x141a66e40
 namespace ns_hkRefPtr_hkbBlenderGenerator_operator_assign {

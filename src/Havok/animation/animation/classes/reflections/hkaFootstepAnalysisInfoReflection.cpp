@@ -64,7 +64,6 @@ const void* getVtablehkaFootstepAnalysisInfo()
 }   // namespace ns_getVtablehkaFootstepAnalysisInfo
 
 // @f4 0x141e12bd0
-namespace ns_finishLoadedObjecthkaFootstepAnalysisInfoContainer {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
 extern uint8_t hkaFootstepAnalysisInfoContainer_vftable;
@@ -76,7 +75,6 @@ void finishLoadedObjecthkaFootstepAnalysisInfoContainer(void* p)
         *(void**)p = &hkaFootstepAnalysisInfoContainer_vftable;
     }
 }
-}   // namespace ns_finishLoadedObjecthkaFootstepAnalysisInfoContainer
 
 // @f4 0x141e12bf0
 namespace ns_cleanupLoadedObjecthkaFootstepAnalysisInfoContainer {
@@ -315,7 +313,6 @@ hkRefPtr::~hkRefPtr() {
 }   // namespace ns_hkRefPtr_hkaFootstepAnalysisInfo_dtor
 
 // @f4 0x141e12e30
-namespace ns_hkaFootstepAnalysisInfoContainer_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -329,7 +326,6 @@ void hkaFootstepAnalysisInfoContainer_operator_delete(GameObject* object, uint64
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkaFootstepAnalysisInfoContainer_operator_delete
 
 // @f4 0x141e12e80
 namespace ns_hkRefPtr_hkaFootstepAnalysisInfo_scalar_deleting_dtor {
@@ -592,7 +588,6 @@ void init_hkaFootstepAnalysisInfoClass()
 }   // namespace ns_init_hkaFootstepAnalysisInfoClass
 
 // @f4 0x142b13ff0
-namespace ns_init_hkaFootstepAnalysisInfoContainerClass {
 extern unsigned char hkaFootstepAnalysisInfoContainerClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkaFootstepAnalysisInfoContainerClass[];
@@ -603,7 +598,6 @@ void init_hkaFootstepAnalysisInfoContainerClass()
 {
     hkClass_ctor(hkaFootstepAnalysisInfoContainerClass, "hkaFootstepAnalysisInfoContainer", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkaFootstepAnalysisInfoContainerClass_Members, 1, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkaFootstepAnalysisInfoContainerClass
 
 // @f4 0x142b14060
 namespace ns_init_hkaFootstepAnalysisInfoContainerTypeInfo {
@@ -630,7 +624,6 @@ void init_hkaFootstepAnalysisInfoContainerTypeInfo()
 }   // namespace ns_init_hkaFootstepAnalysisInfoContainerTypeInfo
 
 // @f4 0x142b140c0
-namespace ns_init_hkaFootstepAnalysisInfoTypeInfo {
 extern const void* hkaFootstepAnalysisInfoTypeInfo;
 extern const void* hkaFootstepAnalysisInfoTypeInfo_m_scopedName;
 extern void (*hkaFootstepAnalysisInfoTypeInfo_m_finishLoadedObjectFunction)();
@@ -653,4 +646,3 @@ void init_hkaFootstepAnalysisInfoTypeInfo()
 	hkaFootstepAnalysisInfoTypeInfo_m_vtable = pResult;
 	hkaFootstepAnalysisInfoTypeInfo_m_size = 0xd0;
 }
-}   // namespace ns_init_hkaFootstepAnalysisInfoTypeInfo

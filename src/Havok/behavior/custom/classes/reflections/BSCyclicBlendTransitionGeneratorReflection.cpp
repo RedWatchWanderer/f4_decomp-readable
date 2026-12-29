@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 // @f4 0x141df0f60
-namespace ns_finishLoadedObjectBSCyclicBlendTransitionGenerator {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSCyclicBlendTransitionGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -14,7 +13,6 @@ void finishLoadedObjectBSCyclicBlendTransitionGenerator(void* apThis)
 	if (apThis)
 		BSCyclicBlendTransitionGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSCyclicBlendTransitionGenerator
 
 // @f4 0x141df0f80
 namespace ns_cleanupLoadedObjectBSCyclicBlendTransitionGenerator {
@@ -53,7 +51,6 @@ void* getVtableBSCyclicBlendTransitionGenerator()
 }   // namespace ns_getVtableBSCyclicBlendTransitionGenerator
 
 // @f4 0x142b069c0
-namespace ns_init_BSCyclicBlendTransitionGenerator_Members {
 extern void* hkbBlendCurveUtilsBlendCurveEnum;
 extern void* BSCyclicBlendTransitionGenerator_Members_7_m_enum;
 
@@ -62,10 +59,8 @@ void* init_BSCyclicBlendTransitionGenerator_Members()
     BSCyclicBlendTransitionGenerator_Members_7_m_enum = hkbBlendCurveUtilsBlendCurveEnum;
     return hkbBlendCurveUtilsBlendCurveEnum;
 }
-}   // namespace ns_init_BSCyclicBlendTransitionGenerator_Members
 
 // @f4 0x142b069d0
-namespace ns_init_BSCyclicBlendTransitionGeneratorClass {
 extern unsigned char BSCyclicBlendTransitionGeneratorEnums[];
 extern unsigned char BSCyclicBlendTransitionGenerator_Default[];
 extern unsigned char BSCyclicBlendTransitionGenerator_Members[];
@@ -78,10 +73,8 @@ void init_BSCyclicBlendTransitionGeneratorClass()
 {
     hkClass_ctor(BSCyclicBlendTransitionGeneratorClass, "BSCyclicBlendTransitionGenerator", hkbGeneratorClass, 288, 0, 0, BSCyclicBlendTransitionGeneratorEnums, 1, BSCyclicBlendTransitionGenerator_Members, 12, BSCyclicBlendTransitionGenerator_Default, 0, 0, 1);
 }
-}   // namespace ns_init_BSCyclicBlendTransitionGeneratorClass
 
 // @f4 0x142b06a50
-namespace ns_init_BSCyclicBlendTransitionGeneratorTypeInfo {
 extern const void* BSCyclicBlendTransitionGeneratorTypeInfo;
 extern const void* BSCyclicBlendTransitionGeneratorTypeInfo_m_scopedName;
 extern void (*BSCyclicBlendTransitionGeneratorTypeInfo_m_finishLoadedObjectFunction)();
@@ -104,4 +97,3 @@ void init_BSCyclicBlendTransitionGeneratorTypeInfo()
 	BSCyclicBlendTransitionGeneratorTypeInfo_m_vtable = pResult;
 	BSCyclicBlendTransitionGeneratorTypeInfo_m_size = 0x120;
 }
-}   // namespace ns_init_BSCyclicBlendTransitionGeneratorTypeInfo

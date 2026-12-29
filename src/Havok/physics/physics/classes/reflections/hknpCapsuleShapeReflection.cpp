@@ -6,17 +6,14 @@
 #include "shared/hkTypeInfo.h"
 
 // @f4 0x141dea060
-namespace ns_hknpCapsuleShape_staticClass {
 extern unsigned char hknpCapsuleShapeClass[];
 
 void* hknpCapsuleShape_staticClass()
 {
     return hknpCapsuleShapeClass;
 }
-}   // namespace ns_hknpCapsuleShape_staticClass
 
 // @f4 0x141dea070
-namespace ns_finishLoadedObjecthknpCapsuleShape {
 void hknpCapsuleShape_ctor(void* object);
 
 void finishLoadedObjecthknpCapsuleShape(void* object)
@@ -24,7 +21,6 @@ void finishLoadedObjecthknpCapsuleShape(void* object)
     if (object != 0)
         hknpCapsuleShape_ctor(object);
 }
-}   // namespace ns_finishLoadedObjecthknpCapsuleShape
 
 // @f4 0x141dea090
 namespace ns_cleanupLoadedObjecthknpCapsuleShape {
@@ -70,7 +66,6 @@ void* getVtablehknpCapsuleShape()
 }   // namespace ns_getVtablehknpCapsuleShape
 
 // @f4 0x142b01f00
-namespace ns_init_hknpCapsuleShapeClass {
 extern unsigned char hknpCapsuleShapeClass_Members[];
 extern unsigned char hknpConvexPolytopeShapeClass[];
 extern unsigned char hknpCapsuleShapeClass[];
@@ -81,10 +76,8 @@ void init_hknpCapsuleShapeClass()
 {
     hkClass_ctor(hknpCapsuleShapeClass, "hknpCapsuleShape", hknpConvexPolytopeShapeClass, 112, 0, 0, 0, 0, hknpCapsuleShapeClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpCapsuleShapeClass
 
 // @f4 0x142b01f70
-namespace ns_init_hknpCapsuleShapeTypeInfo {
 extern hkTypeInfo hknpCapsuleShapeTypeInfo;
 const void* getVtablehknpCapsuleShape();
 void finishLoadedObjecthknpCapsuleShape(void* object, int finishing);
@@ -101,4 +94,3 @@ void InitTypeInfo_hknpCapsuleShape()
     hknpCapsuleShapeTypeInfo.vtable = vtable;
     hknpCapsuleShapeTypeInfo.size = 0x70;
 }
-}   // namespace ns_init_hknpCapsuleShapeTypeInfo

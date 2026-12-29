@@ -389,7 +389,6 @@ void ControlMap::PushInputContext(UserEvents::INPUT_CONTEXT_ID aeNewActiveContex
 }   // namespace ns_ControlMap_PushInputContext
 
 // @f4 0x141b287b0
-namespace ns_ControlMap_SetInputContext {
 void ControlMap_PushInputContext(void* a, void* b);
 void ControlMap_PopInputContext(void* a, void* b);
 
@@ -402,7 +401,6 @@ void ControlMap_SetInputContext(void* a, void* b, bool flag)
         ControlMap_PopInputContext(a, b);
     }
 }
-}   // namespace ns_ControlMap_SetInputContext
 
 // @f4 0x141b287d0
 namespace ns_ControlMap_IsEventDefined {
@@ -784,7 +782,6 @@ void ControlMap::RefreshLinkedMappings() {
 }   // namespace ns_ControlMap_RefreshLinkedMappings
 
 // @f4 0x141b28e60
-namespace ns_ControlMap_ClearControlMap {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
@@ -834,7 +831,6 @@ void ControlMap_ClearControlMap(int64_t self)
   memset((void *)((int64_t *)(self + 8)), (int)(0), (size_t)(0x108));
   return;
 }
-}   // namespace ns_ControlMap_ClearControlMap
 
 // @f4 0x141b29a90
 namespace ns_ControlMap_IsValidUserEvent {
@@ -1551,7 +1547,6 @@ unsigned int FindFirstGreaterEqualSorted<ControlMap::UserEventMapping, UserEvent
 }   // namespace ns_FindFirstGreaterEqualSorted_ControlMap_UserEventMapping_int_bool
 
 // @f4 0x141b2ac00
-namespace ns_QuickSort_ControlMap {
 uint32_t ArrayPartitionRecursive_ControlMap(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_ControlMap(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -1570,7 +1565,6 @@ void QuickSort_ControlMap(CountedList* list, void* key) {
         }
     }
 }
-}   // namespace ns_QuickSort_ControlMap
 
 // @f4 0x141b2ac80
 namespace ns_SortedFind_ControlMap {
@@ -1656,7 +1650,6 @@ void* BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_ctor(void* array)
 }   // namespace ns_BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141b2ada0
-namespace ns_BSTArray_ControlMap_UserEventMapping_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1669,7 +1662,6 @@ void* BSTArray_ControlMap_UserEventMapping_BSTArrayHeapAllocator_ctor(void* arra
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ControlMap_UserEventMapping_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141b2adc0
 namespace ns_BSTArray_UserEvents_INPUT_CONTEXT_ID_BSTArrayHeapAllocator_ctor {
@@ -1822,7 +1814,6 @@ Self* ControlMap_UserEventMapping_ctor_2(Self* self)
 }   // namespace ns_ControlMap_UserEventMapping_ctor_2
 
 // @f4 0x141b2afb0
-namespace ns_BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_dtor {
 void BSFixedString_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
@@ -1852,7 +1843,6 @@ void BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_dtor(int64_t *self)
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
-}   // namespace ns_BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_dtor
 
 // @f4 0x141b2b020
 namespace ns_BSTArray_ControlMap_UserEventMapping_BSTArrayHeapAllocator_dtor {
@@ -2044,7 +2034,6 @@ void* ControlMap_InputContext_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_ControlMap_InputContext_scalar_deleting_dtor
 
 // @f4 0x141b2b360
-namespace ns_ControlMap_LinkedMapping_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2069,7 +2058,6 @@ void* ControlMap_LinkedMapping_scalar_deleting_dtor(uint8_t* self, uint32_t flag
     }
     return self;
 }
-}   // namespace ns_ControlMap_LinkedMapping_scalar_deleting_dtor
 
 // @f4 0x141b2b3d0
 namespace ns_ControlMap_UserEventMapping_scalar_deleting_dtor {
@@ -2675,7 +2663,6 @@ void BSTArrayInternal_SwapItems_ControlMap_UserEventMapping_24_Swap(void* apA, v
 }   // namespace ns_BSTArrayInternal_SwapItems_ControlMap_UserEventMapping_24_Swap
 
 // @f4 0x142aed270
-namespace ns_init_nsControlMap_ContextArrayLock {
 extern unsigned char nsControlMap_ContextArrayLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2683,7 +2670,6 @@ void init_nsControlMap_ContextArrayLock()
 {
     BSReadWriteLock_ctor(nsControlMap_ContextArrayLock);
 }
-}   // namespace ns_init_nsControlMap_ContextArrayLock
 
 // @f4 0x142aed280
 namespace ns_init_sControlsRemapFile {

@@ -55,7 +55,6 @@ NiObject* NiPSysEmitterSpeedCtlr_CreateClone(NiPSysEmitterSpeedCtlr* self, NiClo
 }   // namespace ns_NiPSysEmitterSpeedCtlr_CreateClone
 
 // @f4 0x141c71970
-namespace ns_NiPSysEmitterSpeedCtlr_LoadBinary {
 void NiPSysModifierFloatCtlr_LoadBinary();
 
 void NiPSysEmitterSpeedCtlr_LoadBinary(void)
@@ -63,10 +62,8 @@ void NiPSysEmitterSpeedCtlr_LoadBinary(void)
     NiPSysModifierFloatCtlr_LoadBinary();
     return;
 }
-}   // namespace ns_NiPSysEmitterSpeedCtlr_LoadBinary
 
 // @f4 0x141c71980
-namespace ns_NiPSysEmitterSpeedCtlr_LinkObject {
 void NiPSysModifierFloatCtlr_LinkObject();
 
 void NiPSysEmitterSpeedCtlr_LinkObject(void)
@@ -74,10 +71,8 @@ void NiPSysEmitterSpeedCtlr_LinkObject(void)
     NiPSysModifierFloatCtlr_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysEmitterSpeedCtlr_LinkObject
 
 // @f4 0x141c71990
-namespace ns_NiPSysEmitterSpeedCtlr_RegisterStreamables {
 void NiPSysModifierFloatCtlr_RegisterStreamables();
 
 void NiPSysEmitterSpeedCtlr_RegisterStreamables(void)
@@ -85,10 +80,8 @@ void NiPSysEmitterSpeedCtlr_RegisterStreamables(void)
     NiPSysModifierFloatCtlr_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysEmitterSpeedCtlr_RegisterStreamables
 
 // @f4 0x141c719a0
-namespace ns_NiPSysEmitterSpeedCtlr_SaveBinary {
 void NiPSysModifierFloatCtlr_SaveBinary();
 
 void NiPSysEmitterSpeedCtlr_SaveBinary(void)
@@ -96,10 +89,8 @@ void NiPSysEmitterSpeedCtlr_SaveBinary(void)
     NiPSysModifierFloatCtlr_SaveBinary();
     return;
 }
-}   // namespace ns_NiPSysEmitterSpeedCtlr_SaveBinary
 
 // @f4 0x141c719b0
-namespace ns_NiPSysEmitterSpeedCtlr_IsEqual {
 void NiPSysModifierFloatCtlr_IsEqual();
 
 void NiPSysEmitterSpeedCtlr_IsEqual(void)
@@ -107,10 +98,8 @@ void NiPSysEmitterSpeedCtlr_IsEqual(void)
     NiPSysModifierFloatCtlr_IsEqual();
     return;
 }
-}   // namespace ns_NiPSysEmitterSpeedCtlr_IsEqual
 
 // @f4 0x141c71a70
-namespace ns_NiPSysEmitterSpeedCtlr_ctor_char {
 extern const char NiPSysEmitterSpeedCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
 
@@ -120,10 +109,8 @@ DispatchObject* NiPSysEmitterSpeedCtlr_ctor_char(DispatchObject* self)
     self->dispatch = NiPSysEmitterSpeedCtlr_vftable;
     return self;
 }
-}   // namespace ns_NiPSysEmitterSpeedCtlr_ctor_char
 
 // @f4 0x141c71aa0
-namespace ns_NiPSysEmitterSpeedCtlr_ctor {
 extern const char NiPSysEmitterSpeedCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 
@@ -133,7 +120,6 @@ DispatchObject* NiPSysEmitterSpeedCtlr_ctor(DispatchObject* self)
     self->dispatch = NiPSysEmitterSpeedCtlr_vftable;
     return self;
 }
-}   // namespace ns_NiPSysEmitterSpeedCtlr_ctor
 
 // @f4 0x141c71ad0
 namespace ns_NiPSysEmitterSpeedCtlr_InterpTargetIsCorrectType {
@@ -253,7 +239,6 @@ void Object::NiPSysEmitterSpeedCtlr_SetTargetFloatValue(float a_value)
 }   // namespace ns_NiPSysEmitterSpeedCtlr_SetTargetFloatValue
 
 // @f4 0x141c71b90
-namespace ns_CreateNS_NiPSysEmitterSpeedCtlr_Create {
 void NiPSysEmitterSpeedCtlr_CreateObject();
 
 void CreateNS_NiPSysEmitterSpeedCtlr_Create(void)
@@ -261,10 +246,8 @@ void CreateNS_NiPSysEmitterSpeedCtlr_Create(void)
     NiPSysEmitterSpeedCtlr_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysEmitterSpeedCtlr_Create
 
 // @f4 0x141c71ba0
-namespace ns_NiPSysEmitterSpeedCtlr_dtor {
 void NiPSysModifierCtlr_dtor();
 
 void NiPSysEmitterSpeedCtlr_dtor(void)
@@ -272,10 +255,8 @@ void NiPSysEmitterSpeedCtlr_dtor(void)
     NiPSysModifierCtlr_dtor();
     return;
 }
-}   // namespace ns_NiPSysEmitterSpeedCtlr_dtor
 
 // @f4 0x141c71bb0
-namespace ns_NiPSysEmitterSpeedCtlr_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -295,7 +276,6 @@ void* NiPSysEmitterSpeedCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysEmitterSpeedCtlr_scalar_deleting_dtor
 
 // @f4 0x141c71c10
 namespace ns_NiPSysEmitterSpeedCtlr_GetRTTI {
@@ -337,17 +317,14 @@ float NiPSysEmitter_GetSpeed(C* self)
 }   // namespace ns_NiPSysEmitter_GetSpeed
 
 // @f4 0x141c71c30
-namespace ns_NiPSysEmitter_SetSpeed {
 // movss dword ptr [rcx + 0x34], xmm1. // src: reasoned name
 
 void NiPSysEmitter_SetSpeed(void* self, float fSpeed)
 {
     ((fields::NiPSysEmitter *)self)->m_fSpeed = fSpeed;
 }
-}   // namespace ns_NiPSysEmitter_SetSpeed
 
 // @f4 0x142af3550
-namespace ns_init_NiPSysEmitterSpeedCtlr_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysEmitterSpeedCtlr_ms_RTTI;
@@ -359,4 +336,3 @@ void init_NiPSysEmitterSpeedCtlr_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysEmitterSpeedCtlr_ms_RTTI, "NiPSysEmitterSpeedCtlr", &NiPSysModifierFloatCtlr_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysEmitterSpeedCtlr_ms_RTTI

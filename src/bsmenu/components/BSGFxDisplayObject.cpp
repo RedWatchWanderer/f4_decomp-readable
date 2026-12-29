@@ -364,7 +364,6 @@ BSGFxDisplayObject* BSGFxDisplayObject_ctor_DisplayObjectInit(BSGFxDisplayObject
 }   // namespace ns_BSGFxDisplayObject_ctor_DisplayObjectInit
 
 // @f4 0x14210d4d0
-namespace ns_BSGFxDisplayObject_CreateChildDisplayObject {
 // src: PC_PDB_2019 0x14210d4d0 (declaration types; members are read and written at byte offsets)
 
 bool Scaleform_GFx_Value_ObjectInterface_AttachMovie(uint8_t*, uint8_t*, uint8_t*, uint8_t*, uint8_t*, int32_t, uint8_t*);
@@ -396,7 +395,6 @@ uint8_t* BSGFxDisplayObject_CreateChildDisplayObject(uint8_t* a0, uint8_t* a1, u
     }
     return a0;
 }
-}   // namespace ns_BSGFxDisplayObject_CreateChildDisplayObject
 
 // @f4 0x14210d600
 namespace ns_BSGFxDisplayObject_GotoAndPlay {
@@ -611,7 +609,6 @@ void* Object::BSGFxDisplayObject_GetDisplayObject() const
 }   // namespace ns_BSGFxDisplayObject_GetDisplayObject
 
 // @f4 0x14210db60
-namespace ns_BSGFxDisplayObject_GetAlphaNormalized {
 uint64_t Scaleform_GFx_DisplayObjectBase_GetCxform(uint64_t, uint64_t, uint64_t, uint64_t);
 
 float BSGFxDisplayObject_GetAlphaNormalized(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
@@ -622,7 +619,6 @@ float BSGFxDisplayObject_GetAlphaNormalized(uint64_t self, uint64_t arg2, uint64
     const float value4 = *reinterpret_cast<const float*>(cxform + 0xc);
     return value4;
 }
-}   // namespace ns_BSGFxDisplayObject_GetAlphaNormalized
 
 // @f4 0x14210db90
 namespace ns_BSGFxDisplayObject_GetBlendedAlpha {
@@ -782,7 +778,6 @@ BSGFxDisplayObjectScopedUpdate::BSGFxDisplayObjectScopedUpdate(BSGFxDisplayObjec
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_ctor
 
 // @f4 0x14210dd70
-namespace ns_BSGFxDisplayObjectScopedUpdate_dtor {
 uint64_t Scaleform_GFx_Value_ObjectInterface_SetDisplayInfo(uint64_t, uint64_t, uint64_t);
 
 void BSGFxDisplayObjectScopedUpdate_dtor(uint64_t self)
@@ -797,7 +792,6 @@ void BSGFxDisplayObjectScopedUpdate_dtor(uint64_t self)
     Scaleform_GFx_Value_ObjectInterface_SetDisplayInfo(value4, value3, (self + 0xf0));
     return;
 }
-}   // namespace ns_BSGFxDisplayObjectScopedUpdate_dtor
 
 // @f4 0x14210de30
 namespace ns_BSGFxDisplayObjectScopedUpdate_SetRotation {

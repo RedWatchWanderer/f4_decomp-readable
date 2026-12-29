@@ -19,7 +19,6 @@
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkcdPointTriangleProject {
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
@@ -102,7 +101,6 @@ hkBool32  hkcdPointTriangleProject(	hkVector4Parameter x,
 
 	return isInside;
 }
-}   // namespace ns_hkcdPointTriangleProject
 #pragma pop_macro("HK_ASSERT")
 #pragma pop_macro("HK_ASSERT2")
 #pragma pop_macro("HK_ASSERT3")

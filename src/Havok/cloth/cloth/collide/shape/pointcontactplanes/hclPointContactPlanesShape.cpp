@@ -65,7 +65,6 @@ extern "C" hclShape* hclShape_ctor_hclShapeType(hclShape* self, uint32_t arg)
 }   // namespace ns_hclShape_ctor_hclShapeType
 
 // @f4 0x141ec38a0
-namespace ns_hclPointContactPlanesShape_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -76,7 +75,6 @@ void hclPointContactPlanesShape_dtor(void* self)
 {
     *(void**)self = hkBaseObject_vftable;
 }
-}   // namespace ns_hclPointContactPlanesShape_dtor
 
 // @f4 0x141ec38b0
 namespace ns_hclPointContactPlanesShape_operator_delete {
@@ -129,14 +127,12 @@ void* DeletehclPointContactPlanesShape(void* object, uint32_t flags) {
 }   // namespace ns_hclPointContactPlanesShape_scalar_deleting_dtor
 
 // @f4 0x141ec3970
-namespace ns_hclPointContactPlanesShape_createTransformedShapeVirtual {
 class hclPointContactPlanesShape;
 
 hclPointContactPlanesShape* hclPointContactPlanesShape_createTransformedShapeVirtual(hclPointContactPlanesShape* self)
 {
     return self;
 }
-}   // namespace ns_hclPointContactPlanesShape_createTransformedShapeVirtual
 
 // @f4 0x141ec3980
 namespace ns_hclPointContactPlanesShape_getClosestPoint4 {

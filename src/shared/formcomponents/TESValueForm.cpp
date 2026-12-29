@@ -352,7 +352,6 @@ extern "C" uint32_t TESValueForm_lambda_829165e5_operator_call(uint32_t** self, 
 }   // namespace ns_TESValueForm_lambda_829165e5_operator_call
 
 // @f4 0x140169db0
-namespace ns_TESValueForm_lambda_5005d6f1_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -365,7 +364,6 @@ bool TESValueForm_lambda_5005d6f1_operator_call(const uint32_t& key, void* const
     }
     return false;
 }
-}   // namespace ns_TESValueForm_lambda_5005d6f1_operator_call
 
 // @f4 0x140169e30
 namespace ns_TESValueForm_lambda_e6f4af5b_operator_call {
@@ -548,13 +546,11 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm(void) {
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm
 
 // @f4 0x142b584d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESValueForm {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESValueForm()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESValueForm
 
 // @f4 0x142b584e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm {

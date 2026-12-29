@@ -55,7 +55,6 @@ extern "C" bool BSResource_LooseFileLocation_FileExists(const char* name, uint32
 }   // namespace ns_BSResource_LooseFileLocation_FileExists
 
 // @f4 0x141b8f590
-namespace ns_BSResource_LooseFileLocation_DirectoryExists {
 bool BSResource_LooseFileLocation_DirectoryExists(LPCSTR fileName)
 {
     WIN32_FILE_ATTRIBUTE_DATA data;
@@ -67,4 +66,3 @@ bool BSResource_LooseFileLocation_DirectoryExists(LPCSTR fileName)
     }
     return isDirectory;
 }
-}   // namespace ns_BSResource_LooseFileLocation_DirectoryExists

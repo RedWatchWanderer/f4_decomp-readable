@@ -45,7 +45,6 @@ NiSearchPath::~NiSearchPath()
 }   // namespace ns_NiSearchPath_dtor
 
 // @f4 0x141b3fdc0
-namespace ns_NiSearchPath_SetFilePath {
 uint64_t NiPath_Standardize(uint64_t);
 
 void NiSearchPath_SetFilePath(uint64_t self, uint64_t pcFilePath)
@@ -63,7 +62,6 @@ void NiSearchPath_SetFilePath(uint64_t self, uint64_t pcFilePath)
     *reinterpret_cast<uint8_t*>(self + 0xc) = 0;
     return;
 }
-}   // namespace ns_NiSearchPath_SetFilePath
 
 // @f4 0x141b3fe10
 namespace ns_NiSearchPath_SetReferencePath {

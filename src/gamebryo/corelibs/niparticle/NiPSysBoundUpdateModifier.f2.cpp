@@ -752,7 +752,6 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysBoundUpdateModifier()
 }   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysBoundUpdateModifier
 
 // @f4 0x142af3030
-namespace ns_init_ISQRT_FACTOR_NiPSysBoundUpdateModifier {
 extern const float real_3f758559;
 extern const float real_bf000000;
 extern const float real_3f800a31;
@@ -763,4 +762,3 @@ void init_ISQRT_FACTOR_NiPSysBoundUpdateModifier()
 {
     ISQRT_FACTOR_NiPSysBoundUpdateModifier = real_bf000000 / (sqrtf(real_3f758559) * real_3f758559) * real_3f800a31;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysBoundUpdateModifier

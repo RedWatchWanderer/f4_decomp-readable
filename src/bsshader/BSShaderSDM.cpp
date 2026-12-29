@@ -76,7 +76,6 @@ bool BSShaderSDM_lambda_d7568ef4_operator_call(void*, void** handle)
 }   // namespace ns_BSShaderSDM_lambda_d7568ef4_operator_call
 
 // @f4 0x14289c520
-namespace ns_BSShaderSDM_lambda_d7568ef4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -85,7 +84,6 @@ bool BSShaderSDM_lambda_d7568ef4_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_BSShaderSDM_lambda_d7568ef4_helper_func_cdecl
 
 // @f4 0x14289c570
 namespace ns_BSShaderSDM_lambda_27d05ea5_operator_call {
@@ -131,7 +129,6 @@ void BSTSingletonSDM_BSMaterialManager_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }   // namespace ns_BSTSingletonSDM_BSMaterialManager_BSTSingletonSDMOpStaticBuffer_InitSDM
 
 // @f4 0x14289c600
-namespace ns_BSTSingletonSDMBase_InitSDM_BSMaterialManager {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSMaterialManager_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 void* BSMaterialManager_ctor(void*);
@@ -143,4 +140,3 @@ void BSTSingletonSDMBase_InitSDM_BSMaterialManager()
         BSTSingletonSDMBase_pinstanceS_BSMaterialManager = BSMaterialManager_ctor(BSTSingletonSDMOpStaticBuffer_BSMaterialManager_QBuffer_cBuffer);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSMaterialManager

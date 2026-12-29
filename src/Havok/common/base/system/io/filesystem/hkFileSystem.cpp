@@ -818,7 +818,6 @@ void hkArray_hkStringPtr_hkContainerHeapAllocator_pushBack(LocalObject* array, c
 }   // namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_pushBack
 
 // @f4 0x142ae0c60
-namespace ns_init_hkSingletonRegisterhkFileSystem {
 extern "C" {
     extern void* hkSingletonInitList_2;
     extern void* hkSingletonRegisterhkFileSystem_m_next;
@@ -830,4 +829,3 @@ void init_hkSingletonRegisterhkFileSystem() {
     hkSingletonRegisterhkFileSystem_m_next = temp;
     hkSingletonInitList_2 = (void*)&hkSingletonRegisterhkFileSystem;
 }
-}   // namespace ns_init_hkSingletonRegisterhkFileSystem

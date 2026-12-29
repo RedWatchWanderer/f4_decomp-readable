@@ -271,7 +271,6 @@ void init_nsSWFFunctionHandler_strCodeObjName()
 }   // namespace ns_init_nsSWFFunctionHandler_strCodeObjName
 
 // @f4 0x142b15470
-namespace ns_init_nsSWFFunctionHandler_strCreateFuncName {
 class BSFixedString;
 
 extern BSFixedString strCreateFuncName;
@@ -284,7 +283,6 @@ void init_nsSWFFunctionHandler_strCreateFuncName()
     BSFixedString_ctor_char(&strCreateFuncName, "onCodeObjCreate");
     atexit_atonexit(atexit_nsSWFFunctionHandler_strCreateFuncName);
 }
-}   // namespace ns_init_nsSWFFunctionHandler_strCreateFuncName
 
 // @f4 0x142c01180
 namespace ns_atexit_nsSWFFunctionHandler_CodeObj {

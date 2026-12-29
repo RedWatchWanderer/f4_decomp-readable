@@ -356,7 +356,6 @@ bool StatsMenuUtils_lambda_22e71a94_operator_call(void*, void** handle)
 }   // namespace ns_StatsMenuUtils_lambda_22e71a94_operator_call
 
 // @f4 0x140bc52c0
-namespace ns_StatsMenuUtils_lambda_22e71a94_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
@@ -369,7 +368,6 @@ bool StatsMenuUtils_lambda_22e71a94_helper_func_cdecl(EventSink* sink)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_StatsMenuUtils_lambda_22e71a94_helper_func_cdecl
 
 // @f4 0x140bc5310
 namespace ns_StatsMenuUtils_lambda_94b3dadf_operator_call {
@@ -661,7 +659,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StatsMenuUtils
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StatsMenuUtils
 
 // @f4 0x142a8bcb0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_StatsMenuUtils {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_StatsMenuUtils();
 
@@ -669,7 +666,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_StatsMenuUtils()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_StatsMenuUtils);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_StatsMenuUtils
 
 // @f4 0x142a8bcc0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_StatsMenuUtils {
@@ -751,7 +747,6 @@ void init_Movement_Constants_fSmallAngleS_StatsMenuUtils()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_StatsMenuUtils
 
 // @f4 0x142a8bd80
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_StatsMenuUtils {
 extern float DEG_1_StatsMenuUtils;
 extern float fSmallAngleSpeedS_StatsMenuUtils;
 
@@ -759,7 +754,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_StatsMenuUtils()
 {
     fSmallAngleSpeedS_StatsMenuUtils = DEG_1_StatsMenuUtils;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_StatsMenuUtils
 
 // @f4 0x142a8bda0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_StatsMenuUtils {

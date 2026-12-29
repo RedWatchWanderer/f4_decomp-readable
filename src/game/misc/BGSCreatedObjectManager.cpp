@@ -3100,7 +3100,6 @@ EventSink* BSTScatterTableEntry_scalar_deleting_dtor_MagicItem_BSTSetKeyValuePol
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MagicItem_BSTSetKeyValuePolicy
 
 // @f4 0x140d17ab0
-namespace ns_BGSCreatedObjectManager_BSTCreatedObjectSmartPointerPolicy_Acquire_AlchemyItem {
 extern "C" bool TESForm_IsCreated(void* self);
 extern "C" void BGSCreatedObjectManager_IncrementRef(void* self, void* arg);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
@@ -3116,7 +3115,6 @@ extern "C" void* BGSCreatedObjectManager_BSTCreatedObjectSmartPointerPolicy_Acqu
     }
     return self;
 }
-}   // namespace ns_BGSCreatedObjectManager_BSTCreatedObjectSmartPointerPolicy_Acquire_AlchemyItem
 
 // @f4 0x140d17b40
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSCreatedObjectManager {
@@ -3596,12 +3594,10 @@ void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* slot
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_MagicItem
 
 // @f4 0x140d18390
-namespace ns_BSTArray_MoveItems_BGSCreatedObjectManager {
 // src: REASONED moves the requested elements in the array’s allocated storage.
 void MoveHeapArrayItemsOfSize10(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
     reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, dest, source, count, 0x10);
 }
-}   // namespace ns_BSTArray_MoveItems_BGSCreatedObjectManager
 
 // @f4 0x140d183c0
 namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_MoveItems_BGSCreatedObjectManager {
@@ -3761,12 +3757,10 @@ void* BSTScatterTableEntry_MagicItem_MagicItem_BSTSetKeyValuePolicy_QValue(void*
 }   // namespace ns_BSTScatterTableEntry_MagicItem_MagicItem_BSTSetKeyValuePolicy_QValue
 
 // @f4 0x140d184c0
-namespace ns_BSTSetKeyValuePolicy_MagicItem_MagicItem_QValue {
 void* BSTSetKeyValuePolicy_MagicItem_MagicItem_QValue(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTSetKeyValuePolicy_MagicItem_MagicItem_QValue
 
 // @f4 0x140d184d0
 namespace ns_BSTScatterTableBase_Rehash_BGSCreatedObjectManager {
@@ -4401,7 +4395,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCreatedObj
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCreatedObjectManager
 
 // @f4 0x142a9e470
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSCreatedObjectManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSCreatedObjectManager();
 void atexit_atonexit(void (*cleanup)());
 
@@ -4410,7 +4403,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSCreatedObjectManage
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSCreatedObjectManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSCreatedObjectManager
 
 // @f4 0x142bd8e20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCreatedObjectManager {

@@ -7,7 +7,6 @@
 #include <memory>
 
 // @f4 0x1426123b0
-namespace ns_bnet_VCCS_Currency_Info_scalar_deleting_dtor {
 void bnet_VCCS_Currency_Info_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -20,4 +19,3 @@ void* bnet_VCCS_Currency_Info_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_bnet_VCCS_Currency_Info_scalar_deleting_dtor

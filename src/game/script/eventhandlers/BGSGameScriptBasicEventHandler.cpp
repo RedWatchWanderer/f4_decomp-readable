@@ -9868,13 +9868,11 @@ void std_Func_impl_Do_call_GameScript_SingleSimpleArgument(Object* apArg1)
 }   // namespace ns_std_Func_impl_Do_call_GameScript_SingleSimpleArgument
 
 // @f4 0x14146a630
-namespace ns_std_Callable_base_lambda_00842126_0_Get_BGSGameScriptBasicEventHandler {
 // Returns the object it is given. src: reasoned name (identity accessor)
 void* std_Callable_base_lambda_00842126_0_Get_BGSGameScriptBasicEventHandler(void* self)
 {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_00842126_0_Get_BGSGameScriptBasicEventHandler
 
 // @f4 0x14146a640
 namespace ns_std_Callable_base_lambda_00842126_0_Get_BGSGameScriptBasicEventHandler_2 {
@@ -10127,12 +10125,10 @@ void* std_Callable_base_lambda_ebeec7fc_0_Get_BGSGameScriptBasicEventHandler_2(v
 }   // namespace ns_std_Callable_base_lambda_ebeec7fc_0_Get_BGSGameScriptBasicEventHandler_2
 
 // @f4 0x14146a830
-namespace ns_std_Callable_base_lambda_eccc8916_0_Get_BGSGameScriptBasicEventHandler {
 void* std_Callable_base_lambda_eccc8916_0_Get_BGSGameScriptBasicEventHandler(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_eccc8916_0_Get_BGSGameScriptBasicEventHandler
 
 // @f4 0x14146a840
 namespace ns_std_Callable_base_lambda_eccc8916_0_Get_BGSGameScriptBasicEventHandler_2 {
@@ -11716,7 +11712,6 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_92df1e71(ScrapAllocator*, size_
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_92df1e71
 
 // @f4 0x14146b6d0
-namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_a7f34831 {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -11738,7 +11733,6 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_a7f34831(ScrapAllocator*, size_
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     return ScrapHeap_Allocate(heap, bytes, 8);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_a7f34831
 
 // @f4 0x14146b720
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_ba86ef1f {
@@ -12422,7 +12416,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSGameScriptBasicEvent
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSGameScriptBasicEventHandler
 
 // @f4 0x142add990
-namespace ns_init_Movement_Constants_fSmallAngleS_BGSGameScriptBasicEventHandler {
 extern float DEG_1_BGSGameScriptBasicEventHandler;
 extern float fSmallAngleS_BGSGameScriptBasicEventHandler;
 
@@ -12430,7 +12423,6 @@ void init_Movement_Constants_fSmallAngleS_BGSGameScriptBasicEventHandler()
 {
     fSmallAngleS_BGSGameScriptBasicEventHandler = DEG_1_BGSGameScriptBasicEventHandler;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSGameScriptBasicEventHandler
 
 // @f4 0x142add9b0
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSGameScriptBasicEventHandler {
@@ -12967,7 +12959,6 @@ void InitializeOnGrabFixedString()
 }   // namespace ns_init_sOnGrabEventC
 
 // @f4 0x142addfa0
-namespace ns_init_sOnKillEventC {
 class BSFixedString;
 extern BSFixedString sOnKillEventC;
 
@@ -12981,7 +12972,6 @@ void InitializeOnKillFixedString()
     BSFixedString_ctor_char(&sOnKillEventC, "OnKill");
     atexit_atonexit(atexit_sOnKillEventC);
 }
-}   // namespace ns_init_sOnKillEventC
 
 // @f4 0x142addfd0
 namespace ns_init_sOnLoadEventC {
@@ -13507,7 +13497,6 @@ void InitializeOnTranslationAlmostCompleteFixedString()
 }   // namespace ns_init_sOnTranslationAlmostCompleteEventC
 
 // @f4 0x142ade5a0
-namespace ns_init_sOnTranslationCompleteEventC {
 class BSFixedString;
 extern BSFixedString sOnTranslationCompleteEventC;
 
@@ -13521,7 +13510,6 @@ void InitializeOnTranslationCompleteFixedString()
     BSFixedString_ctor_char(&sOnTranslationCompleteEventC, "OnTranslationComplete");
     atexit_atonexit(atexit_sOnTranslationCompleteEventC);
 }
-}   // namespace ns_init_sOnTranslationCompleteEventC
 
 // @f4 0x142ade5d0
 namespace ns_init_sOnTranslationFailedEventC {

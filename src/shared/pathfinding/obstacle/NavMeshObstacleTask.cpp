@@ -438,7 +438,6 @@ bool NavMeshObstacleTask_lambda_3e3cb610_operator_call(void* context, ManagedObj
 }   // namespace ns_NavMeshObstacleTask_lambda_3e3cb610_operator_call
 
 // @f4 0x1407674b0
-namespace ns_NavMeshObstacleTask_lambda_3e3cb610_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -455,7 +454,6 @@ bool NavMeshObstacleTask_lambda_3e3cb610_helper_func_cdecl(ManagedObject* const&
     }
     return true;
 }
-}   // namespace ns_NavMeshObstacleTask_lambda_3e3cb610_helper_func_cdecl
 
 // @f4 0x140767530
 namespace ns_NavMeshObstacleTask_lambda_fb4f5246_operator_call {
@@ -867,7 +865,6 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_NavMeshObstacleTask(
 }   // namespace ns_BSTSmartPointer_operator_assign_NavMeshObstacleTask
 
 // @f4 0x140767a40
-namespace ns_ObstacleTaskData_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void ObstacleTaskData_dtor(void*, int);
@@ -887,7 +884,6 @@ void* ObstacleTaskData_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_ObstacleTaskData_scalar_deleting_dtor
 
 // @f4 0x140767aa0
 namespace ns_ObstacleTaskNavMeshOperation_scalar_deleting_dtor {
@@ -1267,7 +1263,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_N
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NavMeshObstacleTask
 
 // @f4 0x142a651e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleTask {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleTask();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1276,7 +1271,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstac
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleTask);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleTask
 
 // @f4 0x142a651f0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshObstacleTask {
@@ -1315,7 +1309,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshObstacleTask
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshObstacleTask
 
 // @f4 0x142a65220
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshObstacleTask {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshObstacleTask();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1324,7 +1317,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshObstacleT
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshObstacleTask);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMeshObstacleTask
 
 // @f4 0x142a65230
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshObstacleTask {
@@ -1366,7 +1358,6 @@ void init_bhkConvert_vBS2HkScaleSC_NavMeshObstacleTask()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_NavMeshObstacleTask
 
 // @f4 0x142a65290
-namespace ns_init_bhkConvert_vHk2BSScaleSC_NavMeshObstacleTask {
 extern float fHk2BSScaleSC_NavMeshObstacleTask;
 extern float vHk2BSScaleSC_NavMeshObstacleTask;
 extern float vHk2BSScaleSC_m128_f32_1_NavMeshObstacleTask;
@@ -1379,7 +1370,6 @@ void init_bhkConvert_vHk2BSScaleSC_NavMeshObstacleTask()
     vHk2BSScaleSC_m128_f32_1_NavMeshObstacleTask = initialValue;
     vHk2BSScaleSC_m128_f32_2_NavMeshObstacleTask = initialValue;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_NavMeshObstacleTask
 
 // @f4 0x142bbdeb0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshObstacleTask {
@@ -1418,13 +1408,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMe
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMeshObstacleTask
 
 // @f4 0x142bbdf30
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleTask {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleTask()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleTask
 
 // @f4 0x142bbdf40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMeshObstacleTask {

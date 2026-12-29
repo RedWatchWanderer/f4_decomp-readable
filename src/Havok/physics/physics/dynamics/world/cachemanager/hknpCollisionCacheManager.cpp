@@ -361,7 +361,6 @@ void hknpCollisionCacheManager_clear(Object* apArg1, void* apArg2)
 }   // namespace ns_hknpCollisionCacheManager_clear
 
 // @f4 0x14176ee40
-namespace ns_hknpCollisionCacheManager_dispatchBodyPairs {
 extern void hkBlockStreamBase_Writer_setToEndOfStream(uint64_t, uint64_t, uint64_t);
 extern void hkBlockStreamBase_Writer_finalize(uint64_t);
 extern void hknpCollisionDispatcher_dispatchBodyPairs(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
@@ -376,7 +375,6 @@ void hknpCollisionCacheManager_dispatchBodyPairs(int64_t self,int64_t world,uint
   hkBlockStreamBase_Writer_finalize((uint64_t)(buffer38));
   return;
 }
-}   // namespace ns_hknpCollisionCacheManager_dispatchBodyPairs
 
 // @f4 0x14176eeb0
 namespace ns_hknpCollisionCacheManager_sortNewCaches {

@@ -423,14 +423,12 @@ void hkpRagdollConstraintData_setMotor(void* apArg1, int apArg2, void* apArg3)
 }   // namespace ns_hkpRagdollConstraintData_setMotor
 
 // @f4 0x141930290
-namespace ns_hkpRagdollConstraintData_setTwistMotor {
 void hkpRagdollConstraintData_setMotor(void*, int, void*);
 
 void hkpRagdollConstraintData_setTwistMotor(void* apArg1, void* apArg2)
 {
     hkpRagdollConstraintData_setMotor(apArg1, 0, apArg2);
 }
-}   // namespace ns_hkpRagdollConstraintData_setTwistMotor
 
 // @f4 0x1419302a0
 namespace ns_hkpRagdollConstraintData_getTwistMotor {
@@ -450,14 +448,12 @@ void* hkpRagdollConstraintData_getTwistMotor(Object* apArg1)
 }   // namespace ns_hkpRagdollConstraintData_getTwistMotor
 
 // @f4 0x1419302b0
-namespace ns_hkpRagdollConstraintData_setPlaneMotor {
 void hkpRagdollConstraintData_setMotor(void*, int, void*);
 
 void hkpRagdollConstraintData_setPlaneMotor(void* apArg1, void* apArg2)
 {
     hkpRagdollConstraintData_setMotor(apArg1, 1, apArg2);
 }
-}   // namespace ns_hkpRagdollConstraintData_setPlaneMotor
 
 // @f4 0x1419302d0
 namespace ns_hkpRagdollConstraintData_getPlaneMotor {
@@ -477,14 +473,12 @@ void* hkpRagdollConstraintData_getPlaneMotor(Object* apArg1)
 }   // namespace ns_hkpRagdollConstraintData_getPlaneMotor
 
 // @f4 0x1419302e0
-namespace ns_hkpRagdollConstraintData_setConeMotor {
 void hkpRagdollConstraintData_setMotor(void*, int, void*);
 
 void hkpRagdollConstraintData_setConeMotor(void* apArg1, void* apArg2)
 {
     hkpRagdollConstraintData_setMotor(apArg1, 2, apArg2);
 }
-}   // namespace ns_hkpRagdollConstraintData_setConeMotor
 
 // @f4 0x141930300
 namespace ns_hkpRagdollConstraintData_getConeMotor {
@@ -1047,7 +1041,6 @@ hkpRagdollConstraintData::Atoms::Atoms()
 #pragma pop_macro("HK_REAL_MAX")
 
 // @f4 0x141930720
-namespace ns_hkpRagdollConstraintData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1061,7 +1054,6 @@ void hkpRagdollConstraintData_operator_delete(GameObject* object, uint64_t index
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkpRagdollConstraintData_operator_delete
 
 // @f4 0x141930770
 namespace ns_hkpRagdollConstraintData_scalar_deleting_dtor {

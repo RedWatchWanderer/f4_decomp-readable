@@ -651,7 +651,6 @@ float NiPathInterpolator::PathLength(int iI0, int iI1, float fTime) const
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x142af0b50
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPathInterpolator {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPathInterpolator;
@@ -666,10 +665,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPathInterpolator()
 
     ISQRT_ADDITIVE_CONSTANT_NiPathInterpolator = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPathInterpolator
 
 // @f4 0x142af0b70
-namespace ns_init_ISQRT_FACTOR_NiPathInterpolator {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -687,4 +684,3 @@ void init_ISQRT_FACTOR_NiPathInterpolator()
 
     ISQRT_FACTOR_NiPathInterpolator = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPathInterpolator

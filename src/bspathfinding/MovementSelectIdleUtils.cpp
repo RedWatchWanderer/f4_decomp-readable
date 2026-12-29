@@ -14,7 +14,6 @@
 #include "NiPoint3A.h"
 
 // @f4 0x1424f3b40
-namespace ns_IMovementPlayIdleResult_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -25,7 +24,6 @@ void IMovementPlayIdleResult_dtor(void* self)
 {
     *(void**)self = IMovementPlayIdleResult_vftable;
 }
-}   // namespace ns_IMovementPlayIdleResult_dtor
 
 // @f4 0x1424f3b60
 namespace ns_IMovementPlayIdleResult_SelectIdleResultIncRef {
@@ -43,17 +41,14 @@ void StubOwner::IMovementPlayIdleResult_SelectIdleResultIncRef(void* entry, int 
 }   // namespace ns_IMovementPlayIdleResult_SelectIdleResultIncRef
 
 // @f4 0x1424f3b70
-namespace ns_IMovementPlayIdleResult_SelectIdleResultDecRef {
 class IMovementPlayIdleResult;
 
 unsigned int IMovementPlayIdleResult_SelectIdleResultDecRef(const IMovementPlayIdleResult*)
 {
     return 1u;
 }
-}   // namespace ns_IMovementPlayIdleResult_SelectIdleResultDecRef
 
 // @f4 0x1424f3b80
-namespace ns_ISelectIdleFilter_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -64,7 +59,6 @@ void ISelectIdleFilter_dtor(void* self)
 {
     *(void**)self = ISelectIdleFilter_vftable;
 }
-}   // namespace ns_ISelectIdleFilter_dtor
 
 // @f4 0x1424f3ba0
 namespace ns_IMovementSelectIdle_PlayIdle {
@@ -1059,14 +1053,12 @@ bool IMovementQueryPathFollowing::FindPointOnPath(float afDistance, NiPoint3A& a
 }   // namespace ns_IMovementQueryPathFollowing_FindPointOnPath_MovementSelectIdleUtils
 
 // @f4 0x1424f5e30
-namespace ns_ISelectIdleFilter_QTweenabilityRequired {
 class ISelectIdleFilter;
 
 bool ISelectIdleFilter_QTweenabilityRequired(const ISelectIdleFilter*)
 {
     return true;
 }
-}   // namespace ns_ISelectIdleFilter_QTweenabilityRequired
 
 // @f4 0x1424f5e40
 namespace ns_MovementSelectIdleUtils_SelectClosestIdleToPath_QTweenabilityRequired {
@@ -1122,7 +1114,6 @@ Position PagedBuffer::BSTObjectArena_begin_IdleResultMovementData() const
 }   // namespace ns_BSTObjectArena_begin_IdleResultMovementData
 
 // @f4 0x142b39ae0
-namespace ns_init_DEG_15_MovementSelectIdleUtils {
 extern float DEG_1_MovementSelectIdleUtils;
 extern float real_41700000;
 extern float DEG_15_MovementSelectIdleUtils;
@@ -1131,10 +1122,8 @@ void init_DEG_15_MovementSelectIdleUtils()
 {
 	DEG_15_MovementSelectIdleUtils = real_41700000 * DEG_1_MovementSelectIdleUtils;
 }
-}   // namespace ns_init_DEG_15_MovementSelectIdleUtils
 
 // @f4 0x142b39b00
-namespace ns_init_DEG_1_MovementSelectIdleUtils {
 extern float DEG_TO_RAD_MovementSelectIdleUtils;
 extern float DEG_1_MovementSelectIdleUtils;
 
@@ -1142,10 +1131,8 @@ void init_DEG_1_MovementSelectIdleUtils()
 {
     DEG_1_MovementSelectIdleUtils = DEG_TO_RAD_MovementSelectIdleUtils;
 }
-}   // namespace ns_init_DEG_1_MovementSelectIdleUtils
 
 // @f4 0x142b39b20
-namespace ns_init_DEG_45_MovementSelectIdleUtils {
 extern float DEG_1_MovementSelectIdleUtils;
 extern float real_42340000;
 extern float DEG_45_MovementSelectIdleUtils;
@@ -1154,10 +1141,8 @@ void init_DEG_45_MovementSelectIdleUtils()
 {
 	DEG_45_MovementSelectIdleUtils = real_42340000 * DEG_1_MovementSelectIdleUtils;
 }
-}   // namespace ns_init_DEG_45_MovementSelectIdleUtils
 
 // @f4 0x142b39b40
-namespace ns_init_DEG_5_MovementSelectIdleUtils {
 extern float DEG_1_MovementSelectIdleUtils;
 extern float real_40a00000;
 extern float DEG_5_MovementSelectIdleUtils;
@@ -1166,10 +1151,8 @@ void init_DEG_5_MovementSelectIdleUtils()
 {
 	DEG_5_MovementSelectIdleUtils = real_40a00000 * DEG_1_MovementSelectIdleUtils;
 }
-}   // namespace ns_init_DEG_5_MovementSelectIdleUtils
 
 // @f4 0x142b39b60
-namespace ns_init_fIdleSelectMaxAngleDifferenceInPathSC {
 extern float DEG_5_MovementSelectIdleUtils;
 extern float fIdleSelectMaxAngleDifferenceInPathSC;
 
@@ -1177,10 +1160,8 @@ void init_fIdleSelectMaxAngleDifferenceInPathSC()
 {
     fIdleSelectMaxAngleDifferenceInPathSC = DEG_5_MovementSelectIdleUtils;
 }
-}   // namespace ns_init_fIdleSelectMaxAngleDifferenceInPathSC
 
 // @f4 0x142b39b80
-namespace ns_init_fIdleSelectMovementAngleMaxDifferenceSC {
 extern float DEG_45_MovementSelectIdleUtils;
 extern float fIdleSelectMovementAngleMaxDifferenceSC;
 
@@ -1188,10 +1169,8 @@ void init_fIdleSelectMovementAngleMaxDifferenceSC()
 {
     fIdleSelectMovementAngleMaxDifferenceSC = DEG_45_MovementSelectIdleUtils;
 }
-}   // namespace ns_init_fIdleSelectMovementAngleMaxDifferenceSC
 
 // @f4 0x142b39c80
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementSelectIdleUtils {
 extern float DEG_15_MovementSelectIdleUtils;
 extern float fMaxAngleToConsiderForwardC_MovementSelectIdleUtils;
 
@@ -1199,10 +1178,8 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementSelectIdleUtils
 {
     fMaxAngleToConsiderForwardC_MovementSelectIdleUtils = DEG_15_MovementSelectIdleUtils;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementSelectIdleUtils
 
 // @f4 0x142b39d80
-namespace ns_init_fPathSelectRotationAngleEpsilonSC {
 extern float DEG_15_MovementSelectIdleUtils;
 extern float fPathSelectRotationAngleEpsilonSC;
 
@@ -1210,10 +1187,8 @@ void init_fPathSelectRotationAngleEpsilonSC()
 {
     fPathSelectRotationAngleEpsilonSC = DEG_15_MovementSelectIdleUtils;
 }
-}   // namespace ns_init_fPathSelectRotationAngleEpsilonSC
 
 // @f4 0x142b39e10
-namespace ns_init_Movement_Constants_fSmallAngleS_MovementSelectIdleUtils {
 extern float DEG_1_MovementSelectIdleUtils;
 extern float fSmallAngleS_MovementSelectIdleUtils;
 
@@ -1221,10 +1196,8 @@ void init_Movement_Constants_fSmallAngleS_MovementSelectIdleUtils()
 {
     fSmallAngleS_MovementSelectIdleUtils = DEG_1_MovementSelectIdleUtils;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementSelectIdleUtils
 
 // @f4 0x142b39e30
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementSelectIdleUtils {
 extern float DEG_1_MovementSelectIdleUtils;
 extern float fSmallAngleSpeedS_MovementSelectIdleUtils;
 
@@ -1232,10 +1205,8 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementSelectIdleUtils()
 {
     fSmallAngleSpeedS_MovementSelectIdleUtils = DEG_1_MovementSelectIdleUtils;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementSelectIdleUtils
 
 // @f4 0x142c02360
-namespace ns_atexit_fMaxAcceptablePercentDesiredSpeedS {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -1252,10 +1223,8 @@ void DestroyINISetting_fMaxAcceptablePercentDesiredSpeed_Pathfinding()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fMaxAcceptablePercentDesiredSpeedS));
 	Setting_dtor(&fMaxAcceptablePercentDesiredSpeedS);
 }
-}   // namespace ns_atexit_fMaxAcceptablePercentDesiredSpeedS
 
 // @f4 0x142c023a0
-namespace ns_atexit_fMaxAcceptablePercentStartSpeedS {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -1272,10 +1241,8 @@ void DestroyINISetting_fMaxAcceptablePercentStartSpeed_Pathfinding()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fMaxAcceptablePercentStartSpeedS));
 	Setting_dtor(&fMaxAcceptablePercentStartSpeedS);
 }
-}   // namespace ns_atexit_fMaxAcceptablePercentStartSpeedS
 
 // @f4 0x142c023e0
-namespace ns_atexit_fMaxOffsetFromPathToIgnoreSqrSC {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -1292,10 +1259,8 @@ void DestroyINISetting_fMaxOffsetFromPathToIgnoreSqr_Pathfinding()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fMaxOffsetFromPathToIgnoreSqrSC));
 	Setting_dtor(&fMaxOffsetFromPathToIgnoreSqrSC);
 }
-}   // namespace ns_atexit_fMaxOffsetFromPathToIgnoreSqrSC
 
 // @f4 0x142c02420
-namespace ns_atexit_fMaxPercentDesiredOrientationAngleToTweenS {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -1312,10 +1277,8 @@ void DestroyINISetting_fMaxPercentDesiredOrientationAngleToTween_Pathfinding()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fMaxPercentDesiredOrientationAngleToTweenS));
 	Setting_dtor(&fMaxPercentDesiredOrientationAngleToTweenS);
 }
-}   // namespace ns_atexit_fMaxPercentDesiredOrientationAngleToTweenS
 
 // @f4 0x142c02460
-namespace ns_atexit_fPathToAnimLengthMaxMultiplierSC {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -1332,10 +1295,8 @@ void DestroyINISetting_fPathToAnimLengthMaxMultiplier_Pathfinding()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fPathToAnimLengthMaxMultiplierSC));
 	Setting_dtor(&fPathToAnimLengthMaxMultiplierSC);
 }
-}   // namespace ns_atexit_fPathToAnimLengthMaxMultiplierSC
 
 // @f4 0x142c024a0
-namespace ns_atexit_fWeightOfMovementAnglePercentageToTiesS {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -1352,10 +1313,8 @@ void DestroyINISetting_fWeightOfMovementAnglePercentageToTies_Pathfinding()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fWeightOfMovementAnglePercentageToTiesS));
 	Setting_dtor(&fWeightOfMovementAnglePercentageToTiesS);
 }
-}   // namespace ns_atexit_fWeightOfMovementAnglePercentageToTiesS
 
 // @f4 0x142c024e0
-namespace ns_atexit_fWeightOfOrientationPercentageToTiesS {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -1372,10 +1331,8 @@ void DestroyINISetting_fWeightOfOrientationPercentageToTies_Pathfinding()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fWeightOfOrientationPercentageToTiesS));
 	Setting_dtor(&fWeightOfOrientationPercentageToTiesS);
 }
-}   // namespace ns_atexit_fWeightOfOrientationPercentageToTiesS
 
 // @f4 0x142c02520
-namespace ns_atexit_fWeightOfSpeedPercentageToTiesS {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -1392,10 +1349,8 @@ void DestroyINISetting_fWeightOfSpeedPercentageToTies_Pathfinding()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fWeightOfSpeedPercentageToTiesS));
 	Setting_dtor(&fWeightOfSpeedPercentageToTiesS);
 }
-}   // namespace ns_atexit_fWeightOfSpeedPercentageToTiesS
 
 // @f4 0x142c02560
-namespace ns_atexit_fWrongRotationalDirectionAdditiveToTiesS {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -1412,4 +1367,3 @@ void DestroyINISetting_fWrongRotationalDirectionAdditiveToTies_Pathfinding()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fWrongRotationalDirectionAdditiveToTiesS));
 	Setting_dtor(&fWrongRotationalDirectionAdditiveToTiesS);
 }
-}   // namespace ns_atexit_fWrongRotationalDirectionAdditiveToTiesS

@@ -1062,7 +1062,6 @@ void* bhkNPCollisionProxyObject_scalar_deleting_dtor(void** self, uint32_t flags
 }   // namespace ns_bhkNPCollisionProxyObject_scalar_deleting_dtor
 
 // @f4 0x141d82f90
-namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkNPCollisionObjectUnlinked {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -1080,4 +1079,3 @@ void* BSTScatterTableHeapAllocator_Allocate_bhkNPCollisionObjectUnlinked(ArrayAl
     const size_t elementSize = 16;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkNPCollisionObjectUnlinked

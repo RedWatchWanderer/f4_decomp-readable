@@ -291,7 +291,6 @@ unsigned int BSTArray_Add_BSNavmeshObstacleCoverData(RefArray* array, RefCounted
 }   // namespace ns_BSTArray_Add_BSNavmeshObstacleCoverData
 
 // @f4 0x1402872e0
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager {
 void NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_NavMeshObstacleCoverManager(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
@@ -315,7 +314,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_N
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager
 
 // @f4 0x140287350
 namespace ns_BSTScatterTableBase_KillTable_BSNavmeshObstacleCoverDataArray {
@@ -1281,7 +1279,6 @@ void ScrapArr::BSTArray_Clear_BSNavmeshObstacleCoverData(bool freeMem) {
 }   // namespace ns_BSTArray_Clear_BSNavmeshObstacleCoverData
 
 // @f4 0x140288200
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSNavmeshObstacleCoverDataArray {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1297,7 +1294,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BSNavmeshObstacleCoverDataArray(voi
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSNavmeshObstacleCoverDataArray
 
 // @f4 0x140288240
 namespace ns_BSTArrayRefCounted_DecRefCount {
@@ -1616,14 +1612,12 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager_2
 
 // @f4 0x1429bf400
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager
 
 // @f4 0x1429bf410
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager {
@@ -1659,7 +1653,6 @@ float init_bhkConvert_fBS2HkScaleSC_NavMeshObstacleCoverManager()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_NavMeshObstacleCoverManager
 
 // @f4 0x1429bf450
-namespace ns_init_bhkConvert_vBS2HkScaleSC_NavMeshObstacleCoverManager {
 extern "C" float fBS2HkScaleSC_NavMeshObstacleCoverManager;
 extern "C" float vBS2HkScaleSC_NavMeshObstacleCoverManager;
 extern "C" float vBS2HkScaleSC_m128_f32_1_NavMeshObstacleCoverManager;
@@ -1673,7 +1666,6 @@ void init_bhkConvert_vBS2HkScaleSC_NavMeshObstacleCoverManager()
     vBS2HkScaleSC_m128_f32_1_NavMeshObstacleCoverManager = v;
     vBS2HkScaleSC_m128_f32_2_NavMeshObstacleCoverManager = v;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_NavMeshObstacleCoverManager
 
 // @f4 0x1429bf480
 namespace ns_init_bhkConvert_vHk2BSScaleSC_NavMeshObstacleCoverManager {

@@ -288,7 +288,6 @@ void Obj::bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_Destroy()
 }   // namespace ns_bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_Destroy
 
 // @f4 0x1425fcf20
-namespace ns_bnet_impl_Observable_StartDestruction {
 void bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_Destroy();
 
 void bnet_impl_Observable_StartDestruction(void)
@@ -296,4 +295,3 @@ void bnet_impl_Observable_StartDestruction(void)
     bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_Destroy();
     return;
 }
-}   // namespace ns_bnet_impl_Observable_StartDestruction

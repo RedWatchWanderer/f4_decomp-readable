@@ -87,7 +87,6 @@ void BGSInstancedQuestObjective_RefreshState(Outer579* p)
 }   // namespace ns_BGSInstancedQuestObjective_RefreshState
 
 // @f4 0x1405684f0
-namespace ns_BGSInstancedQuestObjective_GetDisplayText {
 uint64_t BGSLocalizedString_QString(uint64_t);
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 uint64_t BGSQuestInstanceText_ParseString(uint64_t, uint64_t, uint32_t);
@@ -103,7 +102,6 @@ void BGSInstancedQuestObjective_GetDisplayText(uint64_t self, uint64_t arReturnT
     BGSQuestInstanceText_ParseString(arReturnText, value6, value5);
     return;
 }
-}   // namespace ns_BGSInstancedQuestObjective_GetDisplayText
 
 // @f4 0x140568540
 namespace ns_BGSInstancedQuestObjective_SaveGame {
@@ -208,7 +206,6 @@ void BGSInstancedQuestObjective::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) c
 }   // namespace ns_BGSInstancedQuestObjective_SaveGame
 
 // @f4 0x1405685f0
-namespace ns_BGSInstancedQuestObjective_LoadGame {
 uint64_t BGSLoadGameBuffer_LoadFormID(uint64_t, uint64_t);
 uint64_t TESForm_GetFormByNumericID(uint32_t);
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
@@ -238,15 +235,12 @@ uint64_t BGSInstancedQuestObjective_LoadGame(uint64_t self, uint64_t apLoadGameB
     const uint64_t callResult1631 = BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0xc, 4, 4);
     return callResult1631;
 }
-}   // namespace ns_BGSInstancedQuestObjective_LoadGame
 
 // @f4 0x1405686b0
-namespace ns_BGSInstancedQuestObjective_IsValid {
 bool BGSInstancedQuestObjective_IsValid(void* const* block)
 {
     return block[0] != NULL;
 }
-}   // namespace ns_BGSInstancedQuestObjective_IsValid
 
 // @f4 0x1405686c0
 namespace ns_BGSInstancedQuestObjective_lambda_2a618bcc_operator_call {

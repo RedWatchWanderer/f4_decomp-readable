@@ -2583,7 +2583,6 @@ uint32_t AppendAlignedScrapEntryOfSize80(uint8_t* fields) {
 }   // namespace ns_BSTArray_AddUninitialized_MovementPlannerAgentReturnDataSmallDelta
 
 // @f4 0x14253e770
-namespace ns_BSTObjectArena_Begin_ObstacleMovingSphere {
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundary380(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
@@ -2609,7 +2608,6 @@ uint64_t* BuildChunkIteratorAtBoundary380(const uintptr_t* fields, uint64_t* res
     result[1] = selected[1];
     return result;
 }
-}   // namespace ns_BSTObjectArena_Begin_ObstacleMovingSphere
 
 // @f4 0x14253e7e0
 namespace ns_BSTObjectArena_Begin_ObstaclePolygon {
@@ -3551,7 +3549,6 @@ void init_DEG_90_MovementPlannerArbiter()
 }   // namespace ns_init_DEG_90_MovementPlannerArbiter
 
 // @f4 0x142b3cd90
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPlannerArbiter {
 extern float DEG_15_MovementPlannerArbiter;
 extern float fMaxAngleToConsiderForwardC_MovementPlannerArbiter;
 
@@ -3559,7 +3556,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPlannerArbiter(
 {
     fMaxAngleToConsiderForwardC_MovementPlannerArbiter = DEG_15_MovementPlannerArbiter;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPlannerArbiter
 
 // @f4 0x142b3cf00
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementPlannerArbiter {

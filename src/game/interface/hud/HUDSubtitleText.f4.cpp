@@ -1124,11 +1124,9 @@ SettingT<INISettingCollection> uMaxSubtitleFontSize("uMaxSubtitleFontSize:Interf
 }   // namespace ns_init_uMaxSubtitleFontSize
 
 // @f4 0x142a818a0
-namespace ns_init_uMidSubtitleFontSize {
 // src: PC_PDB_2019 0x142a818a0: uMidSubtitleFontSize. One definition, two functions: its dynamic initializer 0x142a818a0 and its atexit
 // destructor 0x142bcb1e0.
 SettingT<INISettingCollection> uMidSubtitleFontSize("uMidSubtitleFontSize:Interface", 21u);
-}   // namespace ns_init_uMidSubtitleFontSize
 
 // @f4 0x142a81900
 namespace ns_init_uMinSubtitleFontSize {
@@ -1138,11 +1136,9 @@ SettingT<INISettingCollection> uMinSubtitleFontSize("uMinSubtitleFontSize:Interf
 }   // namespace ns_init_uMinSubtitleFontSize
 
 // @f4 0x142a81960
-namespace ns_init_uSubtitleB {
 // src: PC_PDB_2019 0x142a81960: uSubtitleB. One definition, two functions: its dynamic initializer 0x142a81960 and its atexit
 // destructor 0x142bcb260.
 SettingT<INISettingCollection> uSubtitleB("uSubtitleB:Interface", 187u);
-}   // namespace ns_init_uSubtitleB
 
 // @f4 0x142a819c0
 namespace ns_init_uSubtitleG {
@@ -1152,11 +1148,9 @@ SettingT<INISettingCollection> uSubtitleG("uSubtitleG:Interface", 187u);
 }   // namespace ns_init_uSubtitleG
 
 // @f4 0x142a81a20
-namespace ns_init_uSubtitleR {
 // src: PC_PDB_2019 0x142a81a20: uSubtitleR. One definition, two functions: its dynamic initializer 0x142a81a20 and its atexit
 // destructor 0x142bcb2e0.
 SettingT<INISettingCollection> uSubtitleR("uSubtitleR:Interface", 187u);
-}   // namespace ns_init_uSubtitleR
 
 // @f4 0x142bcb160
 namespace ns_atexit_fMaxSubtitleWidth {
@@ -1166,11 +1160,9 @@ SettingT<INISettingCollection> fMaxSubtitleWidth("fMaxSubtitleWidth:Interface", 
 }   // namespace ns_atexit_fMaxSubtitleWidth
 
 // @f4 0x142bcb1a0
-namespace ns_atexit_uMaxSubtitleFontSize {
 // src: PC_PDB_2019 0x142a81840: uMaxSubtitleFontSize. One definition, two functions: its dynamic initializer 0x142a81840 and its atexit
 // destructor 0x142bcb1a0.
 SettingT<INISettingCollection> uMaxSubtitleFontSize("uMaxSubtitleFontSize:Interface", 21u);
-}   // namespace ns_atexit_uMaxSubtitleFontSize
 
 // @f4 0x142bcb1e0
 namespace ns_atexit_uMidSubtitleFontSize {
@@ -1180,11 +1172,9 @@ SettingT<INISettingCollection> uMidSubtitleFontSize("uMidSubtitleFontSize:Interf
 }   // namespace ns_atexit_uMidSubtitleFontSize
 
 // @f4 0x142bcb220
-namespace ns_atexit_uMinSubtitleFontSize {
 // src: PC_PDB_2019 0x142a81900: uMinSubtitleFontSize. One definition, two functions: its dynamic initializer 0x142a81900 and its atexit
 // destructor 0x142bcb220.
 SettingT<INISettingCollection> uMinSubtitleFontSize("uMinSubtitleFontSize:Interface", 12u);
-}   // namespace ns_atexit_uMinSubtitleFontSize
 
 // @f4 0x142bcb260
 namespace ns_atexit_uSubtitleB {
@@ -1194,11 +1184,9 @@ SettingT<INISettingCollection> uSubtitleB("uSubtitleB:Interface", 187u);
 }   // namespace ns_atexit_uSubtitleB
 
 // @f4 0x142bcb2a0
-namespace ns_atexit_uSubtitleG {
 // src: PC_PDB_2019 0x142a819c0: uSubtitleG. One definition, two functions: its dynamic initializer 0x142a819c0 and its atexit
 // destructor 0x142bcb2a0.
 SettingT<INISettingCollection> uSubtitleG("uSubtitleG:Interface", 187u);
-}   // namespace ns_atexit_uSubtitleG
 
 // @f4 0x142bcb2e0
 namespace ns_atexit_uSubtitleR {

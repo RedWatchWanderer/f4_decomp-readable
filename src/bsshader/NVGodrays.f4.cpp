@@ -17,11 +17,9 @@ SettingT<INIPrefSettingCollection> iNVGodraysQuality("iVolumetricLightingQuality
 }   // namespace ns_init_iNVGodraysQuality
 
 // @f4 0x142c0ab90
-namespace ns_atexit_bNVGodraysEnable {
 // src: PC_PDB_2019 0x142b4dde0: bNVGodraysEnable. One definition, two functions: its dynamic initializer 0x142b4dde0 and its atexit
 // destructor 0x142c0ab90.
 SettingT<INIPrefSettingCollection> bNVGodraysEnable("bVolumetricLightingEnable:Display", true);
-}   // namespace ns_atexit_bNVGodraysEnable
 
 // @f4 0x142c0abd0
 namespace ns_atexit_iNVGodraysQuality {

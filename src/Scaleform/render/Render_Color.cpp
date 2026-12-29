@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142365b10
-namespace ns_Scaleform_Render_Color_Blend {
 extern double real_3fe0000000000000;
 
 uint8_t * Scaleform_Render_Color_Blend(uint8_t *argument1,uint8_t *argument2,uint8_t *argument3,float argument4)
@@ -42,10 +41,8 @@ uint8_t * Scaleform_Render_Color_Blend(uint8_t *argument1,uint8_t *argument2,uin
   return argument1;
 
 }
-}   // namespace ns_Scaleform_Render_Color_Blend
 
 // @f4 0x142365bf0
-namespace ns_Scaleform_Render_Color_ConvertHSIToRGB {
 void Scaleform_Render_Color_ConvertHSIToRGB(double hue, double saturation, double intensity, double &red,
                    double &green, double &blue) {
   double r, g, b;
@@ -77,7 +74,6 @@ void Scaleform_Render_Color_ConvertHSIToRGB(double hue, double saturation, doubl
   green = g;
   blue = b;
 }
-}   // namespace ns_Scaleform_Render_Color_ConvertHSIToRGB
 
 // @f4 0x142365e10
 namespace ns_Scaleform_Render_Color_ConvertRGBToHSI {

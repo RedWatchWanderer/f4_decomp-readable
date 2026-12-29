@@ -61,7 +61,6 @@ FutErrorCodeE futGetLastError(std::string& txt)
 }   // namespace ns_futGetLastError
 
 // @f4 0x14292db60
-namespace ns_futGetLastErrorMessage {
 void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(void* message, const char* text, size_t length);
 void std_basic_string_char_std_char_traits_char_std_allocator_char_append_jsoncpp(void* message, const char* text, size_t length);
 
@@ -137,7 +136,6 @@ bool futGetLastErrorMessage(std::string& txt)  // src: PC_PDB_2019 0x14292db60
     }
     return false;
 }
-}   // namespace ns_futGetLastErrorMessage
 
 // @f4 0x14292dd50
 namespace ns_futPrintLastError {
@@ -249,7 +247,6 @@ void futAssertLastError()
 }   // namespace ns_futAssertLastError
 
 // @f4 0x142b50ae0
-namespace ns_init_std_Error_objects_int_Generic_object_lastError {
 void atexit_atonexit(void (*)());
 void atexit_std_Error_objects_int_Generic_object_lastError();
 
@@ -257,10 +254,8 @@ void init_std_Error_objects_int_Generic_object_lastError()
 {
     atexit_atonexit(atexit_std_Error_objects_int_Generic_object_lastError);
 }
-}   // namespace ns_init_std_Error_objects_int_Generic_object_lastError
 
 // @f4 0x142b50af0
-namespace ns_init_std_Error_objects_int_Iostream_object_lastError {
 void atexit_std_Error_objects_int_Iostream_object_lastError();
 void atexit_atonexit(void (*cleanup)());
 
@@ -269,10 +264,8 @@ void init_std_Error_objects_int_Iostream_object_lastError()
 {
     atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_lastError);
 }
-}   // namespace ns_init_std_Error_objects_int_Iostream_object_lastError
 
 // @f4 0x142b50b00
-namespace ns_init_std_Error_objects_int_System_object_lastError {
 void atexit_std_Error_objects_int_System_object_lastError();
 void atexit_atonexit(void (*cleanup)());
 
@@ -281,30 +274,24 @@ void init_std_Error_objects_int_System_object_lastError()
 {
     atexit_atonexit(atexit_std_Error_objects_int_System_object_lastError);
 }
-}   // namespace ns_init_std_Error_objects_int_System_object_lastError
 
 // @f4 0x142b50b10
-namespace ns_init_std_num_put_id_char_lastError {
 extern void* std_num_put_id_char;
 
 void init_std_num_put_id_char_lastError()
 {
     std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_char_lastError
 
 // @f4 0x142b50b20
-namespace ns_init_std_num_put_id_wchar_t_lastError {
 extern void* std_num_put_id_wchar_t;
 
 void init_std_num_put_id_wchar_t_lastError()
 {
     std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_wchar_t_lastError
 
 // @f4 0x142c0be50
-namespace ns_atexit_std_Error_objects_int_Generic_object_lastError {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char std_error_category_vftable;
@@ -314,10 +301,8 @@ void atexit_std_Error_objects_int_Generic_object_lastError()
 {
     std_Error_objects_int_Generic_object = &std_error_category_vftable;
 }
-}   // namespace ns_atexit_std_Error_objects_int_Generic_object_lastError
 
 // @f4 0x142c0be60
-namespace ns_atexit_std_Error_objects_int_Iostream_object_lastError {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char std_error_category_vftable;
@@ -327,10 +312,8 @@ void atexit_std_Error_objects_int_Iostream_object_lastError()
 {
     std_Error_objects_int_Iostream_object = &std_error_category_vftable;
 }
-}   // namespace ns_atexit_std_Error_objects_int_Iostream_object_lastError
 
 // @f4 0x142c0be70
-namespace ns_atexit_std_Error_objects_int_System_object_lastError {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char std_error_category_vftable;
@@ -340,4 +323,3 @@ void atexit_std_Error_objects_int_System_object_lastError()
 {
     std_Error_objects_int_System_object = &std_error_category_vftable;
 }
-}   // namespace ns_atexit_std_Error_objects_int_System_object_lastError

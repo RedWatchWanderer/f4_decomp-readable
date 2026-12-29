@@ -152,7 +152,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathBuilderHide()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathBuilderHide
 
 // @f4 0x142bbe7e0
-namespace ns_atexit_PathBuilderHide_autoRegisterPathBuilderHidePath {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IPathBuilderFactoryBase_vftable;
@@ -162,4 +161,3 @@ void atexit_PathBuilderHide_autoRegisterPathBuilderHidePath()
 {
     PathBuilderHide_autoRegisterPathBuilderHidePath = &IPathBuilderFactoryBase_vftable;
 }
-}   // namespace ns_atexit_PathBuilderHide_autoRegisterPathBuilderHidePath

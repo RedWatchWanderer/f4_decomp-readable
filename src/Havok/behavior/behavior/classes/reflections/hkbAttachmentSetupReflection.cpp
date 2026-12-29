@@ -43,14 +43,12 @@ void cleanupLoadedObjecthkbAttachmentSetup(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbAttachmentSetup
 
 // @f4 0x141ddfbd0
-namespace ns_getVtablehkbAttachmentSetup {
 extern unsigned char hkbAttachmentSetup_vftable[];
 
 void* getVtablehkbAttachmentSetup()
 {
     return hkbAttachmentSetup_vftable;
 }
-}   // namespace ns_getVtablehkbAttachmentSetup
 
 // @f4 0x141ddfbe0
 namespace ns_hkEnum_hkbAttachmentSetup_AttachmentType_signed_char_ctor {
@@ -111,7 +109,6 @@ void* hkbAttachmentSetup_operator_new_hkbAttachmentSetupReflection(unsigned __in
 }   // namespace ns_hkbAttachmentSetup_operator_new_hkbAttachmentSetupReflection
 
 // @f4 0x141ddfc20
-namespace ns_hkbAttachmentSetup_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -125,7 +122,6 @@ void hkbAttachmentSetup_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbAttachmentSetup_operator_delete
 
 // @f4 0x141ddfc70
 namespace ns_hkbAttachmentSetup_scalar_deleting_dtor {
@@ -173,7 +169,6 @@ void init_hkbAttachmentSetupClass()
 }   // namespace ns_init_hkbAttachmentSetupClass
 
 // @f4 0x142af9a40
-namespace ns_init_hkbAttachmentSetupClass_Members {
 extern uint64_t hkbAttachmentSetupAttachmentTypeEnum;
 extern uint64_t hkbAttachmentSetupClass_Members_7_m_enum;
 
@@ -181,7 +176,6 @@ void init_hkbAttachmentSetupClass_Members()
 {
     hkbAttachmentSetupClass_Members_7_m_enum = hkbAttachmentSetupAttachmentTypeEnum;
 }
-}   // namespace ns_init_hkbAttachmentSetupClass_Members
 
 // @f4 0x142af9a50
 namespace ns_init_hkbAttachmentSetupTypeInfo {

@@ -39,32 +39,24 @@ void* hknpVehicleRayCastWheelCollide_dtor(Object* apArg1)
 }   // namespace ns_hknpVehicleRayCastWheelCollide_dtor
 
 // @f4 0x141f9d300
-namespace ns_hknpVehicleRayCastWheelCollide_init {
 // Empty stub: returns immediately without touching any state.
 void hknpVehicleRayCastWheelCollide_init() {
 }
-}   // namespace ns_hknpVehicleRayCastWheelCollide_init
 
 // @f4 0x141f9d310
-namespace ns_hknpVehicleRayCastWheelCollide_updateBeforeCollisionDetection {
 // Empty stub: returns immediately without touching any state.
 void hknpVehicleRayCastWheelCollide_updateBeforeCollisionDetection() {
 }
-}   // namespace ns_hknpVehicleRayCastWheelCollide_updateBeforeCollisionDetection
 
 // @f4 0x141f9d320
-namespace ns_hknpVehicleRayCastWheelCollide_addToWorld {
 // Empty stub: returns immediately without touching any state.
 void hknpVehicleRayCastWheelCollide_addToWorld() {
 }
-}   // namespace ns_hknpVehicleRayCastWheelCollide_addToWorld
 
 // @f4 0x141f9d330
-namespace ns_hknpVehicleRayCastWheelCollide_removeFromWorld {
 // Empty stub: returns immediately without touching any state.
 void hknpVehicleRayCastWheelCollide_removeFromWorld() {
 }
-}   // namespace ns_hknpVehicleRayCastWheelCollide_removeFromWorld
 
 // @f4 0x141f9d340
 namespace ns_hknpVehicleRayCastWheelCollide_setCollisionFilterInfo {

@@ -54,15 +54,11 @@ bool BSResourceStreamParser::Begin() {
 }   // namespace ns_BSResourceStreamParser_Begin
 
 // @f4 0x1429771a0
-namespace ns_BSResourceStreamParser_End {
 class BSResourceStreamParser;
 
 void BSResourceStreamParser_End(BSResourceStreamParser*)
 {
 }
-}   // namespace ns_BSResourceStreamParser_End
 
 // @f4 0x1429771b0
-namespace ns_BSResourceStreamParser_GetStream {
 void *BSResourceStreamParser_GetStream(void *object) { return static_cast<char *>(object) - 0x30; }
-}   // namespace ns_BSResourceStreamParser_GetStream

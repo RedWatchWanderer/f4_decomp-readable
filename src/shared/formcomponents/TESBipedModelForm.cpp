@@ -30,7 +30,6 @@ bool TESBipedModelForm_lambda_3917b636_operator_call(const uint32_t& key, void* 
 }   // namespace ns_TESBipedModelForm_lambda_3917b636_operator_call
 
 // @f4 0x14014d420
-namespace ns_TESBipedModelForm_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -47,7 +46,6 @@ bool TESBipedModelForm_lambda_4b841932_operator_call(void* context, ManagedObjec
     }
     return true;
 }
-}   // namespace ns_TESBipedModelForm_lambda_4b841932_operator_call
 
 // @f4 0x14014d470
 namespace ns_TESBipedModelForm_ctor {
@@ -399,7 +397,6 @@ const char* TESBipedModelForm::GetMessageIcon(TESForm* apObj, TESObjectREFR* apR
 }   // namespace ns_TESBipedModelForm_GetMessageIcon_TESForm
 
 // @f4 0x14014da10
-namespace ns_TESBipedModelForm_GetWorldModel_TESForm {
 extern "C" void* RTDynamicCast(void* obj, void* type, void* srcType, void* targetType, int flags);
 extern "C" void* TESObjectREFR_GetOwnerAsNPC(void* self);
 extern "C" int TESActorBase_GetSex(void* self);
@@ -435,7 +432,6 @@ extern "C" void* TESBipedModelForm_GetWorldModel(void* self, void* apRef)
     void** vtbl = *reinterpret_cast<void***>(rcx);
     return reinterpret_cast<void*(*)(void*)>(vtbl[7])(rcx);
 }
-}   // namespace ns_TESBipedModelForm_GetWorldModel_TESForm
 
 // @f4 0x14014dad0
 namespace ns_TESBipedModelForm_GetWorldTESModel_TESForm {
@@ -540,7 +536,6 @@ const char* EntryTable::TESBipedModelForm_GetIcon_SEX( int32_t index ) const
 }   // namespace ns_TESBipedModelForm_GetIcon_SEX
 
 // @f4 0x14014dc30
-namespace ns_TESBipedModelForm_GetMessageIcon_SEX {
 extern uint32_t BSFixedString_QLength(const void *string);
 extern const char *BSFixedString_QString(const void *string);
 inline const void *PreferredTextSlot(const void *object, int32_t index) {
@@ -554,7 +549,6 @@ const char *GetPreferredSlotText(const void *object, int32_t index) {
     index = 0;
   return BSFixedString_QString(PreferredTextSlot(object, index));
 }
-}   // namespace ns_TESBipedModelForm_GetMessageIcon_SEX
 
 // @f4 0x14014dc90
 namespace ns_TESBipedModelForm_GetWorldModel_SEX {
@@ -718,7 +712,6 @@ bool TESBipedModelForm_lambda_8879e43f_operator_call(const uint32_t& key, void* 
 }   // namespace ns_TESBipedModelForm_lambda_8879e43f_operator_call
 
 // @f4 0x14014dec0
-namespace ns_TESBipedModelForm_lambda_c1a51818_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -731,7 +724,6 @@ bool TESBipedModelForm_lambda_c1a51818_operator_call(const uint32_t& key, void* 
     }
     return false;
 }
-}   // namespace ns_TESBipedModelForm_lambda_c1a51818_operator_call
 
 // @f4 0x14014df50
 namespace ns_TESBipedModelForm_lambda_eb766a53_operator_call {
@@ -748,7 +740,6 @@ bool TESBipedModelForm_lambda_eb766a53_operator_call(void* context, void* const&
 }   // namespace ns_TESBipedModelForm_lambda_eb766a53_operator_call
 
 // @f4 0x14014df70
-namespace ns_TESBipedModelForm_lambda_eb766a53_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -759,7 +750,6 @@ bool TESBipedModelForm_lambda_eb766a53_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_TESBipedModelForm_lambda_eb766a53_helper_func_cdecl
 
 // @f4 0x14014dfc0
 namespace ns_TESBipedModelForm_lambda_d640b726_operator_call {
@@ -782,7 +772,6 @@ bool TESBipedModelForm_lambda_d640b726_operator_call(void* context, ManagedObjec
 }   // namespace ns_TESBipedModelForm_lambda_d640b726_operator_call
 
 // @f4 0x14014e010
-namespace ns_TESBipedModelForm_lambda_d640b726_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -799,7 +788,6 @@ bool TESBipedModelForm_lambda_d640b726_helper_func_cdecl(ManagedObject* const& o
     }
     return true;
 }
-}   // namespace ns_TESBipedModelForm_lambda_d640b726_helper_func_cdecl
 
 // @f4 0x14014e070
 namespace ns_TESModelRDT_ctor {
@@ -817,7 +805,6 @@ VtableObject* TESModelRDT_ctor(VtableObject* object)
 }   // namespace ns_TESModelRDT_ctor
 
 // @f4 0x14014e0b0
-namespace ns_TESBipedModelForm_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -838,7 +825,6 @@ void* TESBipedModelForm_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_TESBipedModelForm_scalar_deleting_dtor
 
 // @f4 0x14014e110
 namespace ns_TESModelRDT_scalar_deleting_dtor {
@@ -865,7 +851,6 @@ void* TESModelRDT_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESModelRDT_scalar_deleting_dtor
 
 // @f4 0x14014e170
-namespace ns_TESModel_GetAsModelMaterialSwap {
 class TESModelRDT;
 class BGSModelMaterialSwap;
 
@@ -874,7 +859,6 @@ extern "C" BGSModelMaterialSwap* TESModel_GetAsModelMaterialSwap(TESModelRDT*)
 {
     return nullptr;
 }
-}   // namespace ns_TESModel_GetAsModelMaterialSwap
 
 // @f4 0x14014e180
 namespace ns_BGSMessageIcon_GetMessageIconTextureNameLength {
@@ -925,7 +909,6 @@ void init_DEG_15_TESBipedModelForm()
 }   // namespace ns_init_DEG_15_TESBipedModelForm
 
 // @f4 0x1429abae0
-namespace ns_init_DEG_1_TESBipedModelForm {
 extern float DEG_TO_RAD_TESBipedModelForm;
 extern float DEG_1_TESBipedModelForm;
 
@@ -933,7 +916,6 @@ void init_DEG_1_TESBipedModelForm()
 {
     DEG_1_TESBipedModelForm = DEG_TO_RAD_TESBipedModelForm;
 }
-}   // namespace ns_init_DEG_1_TESBipedModelForm
 
 // @f4 0x1429abb00
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESBipedModelForm {
@@ -947,7 +929,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESBipedModelForm()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESBipedModelForm
 
 // @f4 0x1429abb10
-namespace ns_init_bhkConvert_fBS2HkScaleSC_TESBipedModelForm {
 extern float fHk2BSScaleSC_TESBipedModelForm;
 extern float fBS2HkScaleSC_TESBipedModelForm;
 
@@ -956,7 +937,6 @@ void init_bhkConvert_fBS2HkScaleSC_TESBipedModelForm()
 {
     fBS2HkScaleSC_TESBipedModelForm = 1.0f / fHk2BSScaleSC_TESBipedModelForm;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESBipedModelForm
 
 // @f4 0x1429abb30
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESBipedModelForm {
@@ -970,7 +950,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESBipedModelForm()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESBipedModelForm
 
 // @f4 0x1429abb50
-namespace ns_init_Movement_Constants_fSmallAngleS_TESBipedModelForm {
 extern float DEG_1_TESBipedModelForm;
 extern float fSmallAngleS_TESBipedModelForm;
 
@@ -978,7 +957,6 @@ void init_Movement_Constants_fSmallAngleS_TESBipedModelForm()
 {
     fSmallAngleS_TESBipedModelForm = DEG_1_TESBipedModelForm;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_TESBipedModelForm
 
 // @f4 0x1429abb70
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESBipedModelForm {
@@ -992,7 +970,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESBipedModelForm()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESBipedModelForm
 
 // @f4 0x1429abb90
-namespace ns_init_bhkConvert_vBS2HkScaleSC_TESBipedModelForm {
 extern "C" float fBS2HkScaleSC_TESBipedModelForm;
 extern "C" float vBS2HkScaleSC_TESBipedModelForm;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESBipedModelForm;
@@ -1006,7 +983,6 @@ void init_bhkConvert_vBS2HkScaleSC_TESBipedModelForm()
     vBS2HkScaleSC_m128_f32_1_TESBipedModelForm = v;
     vBS2HkScaleSC_m128_f32_2_TESBipedModelForm = v;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESBipedModelForm
 
 // @f4 0x1429abbc0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TESBipedModelForm {

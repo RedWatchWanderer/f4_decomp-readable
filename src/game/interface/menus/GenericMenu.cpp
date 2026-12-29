@@ -49,7 +49,6 @@ bool GenericMenu_lambda_4b841932_operator_call(void* context, Entry** item)
 }   // namespace ns_GenericMenu_lambda_4b841932_operator_call
 
 // @f4 0x140b33420
-namespace ns_GenericMenu_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -84,7 +83,6 @@ void GenericMenu_dtor(char* self)
     }
     GameMenuBase_dtor(self);
 }
-}   // namespace ns_GenericMenu_dtor
 
 // @f4 0x140b335f0
 namespace ns_GenericMenu_MapCodeObjectFunctions {
@@ -99,7 +97,6 @@ void GenericMenu_MapCodeObjectFunctions(void* apArg1)
 }   // namespace ns_GenericMenu_MapCodeObjectFunctions
 
 // @f4 0x140b33710
-namespace ns_GenericMenu_PreDisplay {
 extern uint8_t GenericMenu_bRendersOnGeometry;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -113,7 +110,6 @@ void GenericMenu_PreDisplay(char* self)
         }
     }
 }
-}   // namespace ns_GenericMenu_PreDisplay
 
 // @f4 0x140b33740
 namespace ns_GenericMenu_HideGenericMenu {
@@ -196,7 +192,6 @@ uint64_t GenericMenu_ShowGenericMenu(uint64_t apFileName, uint64_t apAnimName)
 }   // namespace ns_GenericMenu_ShowGenericMenu
 
 // @f4 0x140b33ad0
-namespace ns_GenericMenu_ShowPipboyPlugin {
 extern uint32_t GenericMenu_uiOverrideFlags;
 
 void GenericMenu_ShowGenericMenu_uint(const char*, int, int, uint32_t, int, int64_t, int64_t, bool, uint8_t);
@@ -206,7 +201,6 @@ void GenericMenu_ShowPipboyPlugin()
     GenericMenu_ShowGenericMenu_uint("remoteaccess", 0, 0, 1, 0, 0, 0, true, 0);
     GenericMenu_uiOverrideFlags = 0x1300;
 }
-}   // namespace ns_GenericMenu_ShowPipboyPlugin
 
 // @f4 0x140b33b20
 namespace ns_GenericMenu_ShowPipboyBootSequence {
@@ -222,7 +216,6 @@ void GenericMenu_ShowPipboyBootSequence()
 }   // namespace ns_GenericMenu_ShowPipboyBootSequence
 
 // @f4 0x140b33b70
-namespace ns_GenericMenu_ProcessConsoleLog {
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 void* InterfaceStrings_QGenericMenu();
@@ -233,7 +226,6 @@ void GenericMenu_ProcessConsoleLog()
     void* value = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     UIMessageQueue_AddMessage(value, InterfaceStrings_QGenericMenu(), 0);
 }
-}   // namespace ns_GenericMenu_ProcessConsoleLog
 
 // @f4 0x140b33ba0
 namespace ns_GenericMenu_ExecuteCommand {
@@ -309,7 +301,6 @@ bool GenericMenu_lambda_57425a1d_operator_call(uint32_t* key, uint64_t* value) {
 }   // namespace ns_GenericMenu_lambda_57425a1d_operator_call
 
 // @f4 0x140b33d90
-namespace ns_GenericMenu_lambda_2dbc8b53_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
 
@@ -320,7 +311,6 @@ bool GenericMenu_lambda_2dbc8b53_operator_call(uint32_t* key, uint64_t* value) {
     }
     return false;
 }
-}   // namespace ns_GenericMenu_lambda_2dbc8b53_operator_call
 
 // @f4 0x140b33e10
 namespace ns_GenericMenu_lambda_30b4cc80_operator_call {
@@ -337,7 +327,6 @@ bool GenericMenu_lambda_30b4cc80_operator_call(uint32_t* key, uint64_t* value) {
 }   // namespace ns_GenericMenu_lambda_30b4cc80_operator_call
 
 // @f4 0x140b33e90
-namespace ns_GenericMenu_lambda_7485ae99_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -348,7 +337,6 @@ bool GenericMenu_lambda_7485ae99_operator_call(uint32_t* key, uint64_t* value) {
     }
     return false;
 }
-}   // namespace ns_GenericMenu_lambda_7485ae99_operator_call
 
 // @f4 0x140b33f10
 namespace ns_GenericMenu_lambda_0ed49d34_operator_call {
@@ -392,7 +380,6 @@ bool GenericMenu_lambda_656d89e1_operator_call(void* context, Entry** item)
 }   // namespace ns_GenericMenu_lambda_656d89e1_operator_call
 
 // @f4 0x140b33fd0
-namespace ns_GenericMenu_lambda_656d89e1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -409,4 +396,3 @@ bool GenericMenu_lambda_656d89e1_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_GenericMenu_lambda_656d89e1_helper_func_cdecl

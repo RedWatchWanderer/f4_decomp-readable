@@ -775,7 +775,6 @@ bool CombatMagicCasterCloak::CheckShouldEquip(
 }   // namespace ns_CombatMagicCasterCloak_CheckShouldEquip
 
 // @f4 0x141058840
-namespace ns_CombatMagicCasterTargetEffect_GetCategory {
 extern float fCombatMagicTacticalDuration_uValue_str;
 
 uint32_t CombatMagicCasterTargetEffect_GetCategory(uint64_t self)
@@ -793,7 +792,6 @@ uint32_t CombatMagicCasterTargetEffect_GetCategory(uint64_t self)
         }
     }
 }
-}   // namespace ns_CombatMagicCasterTargetEffect_GetCategory
 
 // @f4 0x1410599e0
 namespace ns_CombatMagicCasterScript_GetCategory {

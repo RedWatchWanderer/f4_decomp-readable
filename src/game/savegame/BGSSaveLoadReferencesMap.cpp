@@ -1328,7 +1328,6 @@ uint32_t BSContainer_HashMapDeleter_operator_call_BGSCellNumericIDArrayMap(char*
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_BGSCellNumericIDArrayMap
 
 // @f4 0x140cfe540
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_BSTScatterTableDefaultKVStorage {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -1347,7 +1346,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_BSTScatterTableDefaultK
     }
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_BSTScatterTableDefaultKVStorage
 
 // @f4 0x140cfe590
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSCellNumericIDArrayMap {
@@ -1767,12 +1765,10 @@ void* BSTScatterTableDefaultKVStorage_QKey_uint_BSTArray(void* value)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_uint_BSTArray
 
 // @f4 0x140cfeba0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSCellNumericIDArrayMap {
 void* BSTScatterTableDefaultKVStorage_QKey_BGSCellNumericIDArrayMap(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSCellNumericIDArrayMap
 
 // @f4 0x140cfebb0
 namespace ns_BSTScatterTableEntry_QKey_uint_BSTArray {
@@ -2327,13 +2323,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadRefer
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadReferencesMap
 
 // @f4 0x142bd8960
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadReferencesMap {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadReferencesMap()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadReferencesMap
 
 // @f4 0x142bd8970
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadReferencesMap {

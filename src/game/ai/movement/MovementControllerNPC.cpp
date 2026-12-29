@@ -2582,7 +2582,6 @@ uint64_t MovementControllerNPC_DoSetAnimationDrivenAllowDirectControlRotation(ui
 }   // namespace ns_MovementControllerNPC_DoSetAnimationDrivenAllowDirectControlRotation
 
 // @f4 0x140f2a9a0
-namespace ns_MovementControllerNPC_DoSetMotionDrivenLandLow {
 uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenLandLowActorDescription;
@@ -2597,7 +2596,6 @@ uint64_t MovementControllerNPC_DoSetMotionDrivenLandLow(uint64_t self)
     *reinterpret_cast<uint32_t*>(self + 0x198) = 10;
     return callResult1;
 }
-}   // namespace ns_MovementControllerNPC_DoSetMotionDrivenLandLow
 
 // @f4 0x140f2a9d0
 namespace ns_MovementControllerNPC_DoSetMotionDrivenFlightLow {
@@ -3904,7 +3902,6 @@ bool MovementControllerNPC_lambda_7a52ae4a_operator_call(void*, void** handle)
 }   // namespace ns_MovementControllerNPC_lambda_7a52ae4a_operator_call
 
 // @f4 0x140f2b540
-namespace ns_MovementControllerNPC_lambda_7a52ae4a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -3913,7 +3910,6 @@ bool MovementControllerNPC_lambda_7a52ae4a_helper_func_cdecl(void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_MovementControllerNPC_lambda_7a52ae4a_helper_func_cdecl
 
 // @f4 0x140f2b590
 namespace ns_MovementControllerNPC_lambda_b4f32f80_operator_call {
@@ -5411,7 +5407,6 @@ void BSScrapArray_OptWarpToMessage_dtor(Object* object)
 }   // namespace ns_BSScrapArray_OptWarpToMessage_dtor
 
 // @f4 0x140f2d160
-namespace ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_dtor {
 extern void BSPathingLocation_dtor(void* elem);
 extern void BSScrapArrayAllocator_Deallocate(void* self);
 extern void BSTArrayBase_dtor(void* base);
@@ -5435,7 +5430,6 @@ void BSTArray_OptWarpToMessage_BSScrapArrayAllocator_dtor(void* self)
     }
     BSTArrayBase_dtor(base + 0x18);
 }
-}   // namespace ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_dtor
 
 // @f4 0x140f2d1c0
 namespace ns_BSTArray_OptWarpToMessage_BSTArrayHeapAllocator_dtor {
@@ -6540,7 +6534,6 @@ void* IdleResultMovementData_scalar_deleting_dtor(DeletedObject* object, unsigne
 }   // namespace ns_IdleResultMovementData_scalar_deleting_dtor
 
 // @f4 0x140f2e430
-namespace ns_MovementControllerNPC_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6563,7 +6556,6 @@ void* ScalarDeletingDestructor(MovementControllerNPC* object, unsigned int flags
     }
     return object;
 }
-}   // namespace ns_MovementControllerNPC_scalar_deleting_dtor
 
 // @f4 0x140f2e490
 namespace ns_OptWarpToMessage_scalar_deleting_dtor {
@@ -7880,12 +7872,10 @@ void BSTSmartPointerMovementMessageBSTSmartPointerIntrusiveRefCountArray::MoveIt
 }   // namespace ns_BSTArray_MoveItems_BSTSmartPointer_MovementMessage
 
 // @f4 0x140f2f5c0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_MovementMessage {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_MovementMessage()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_MovementMessage
 
 // @f4 0x140f2f5d0
 namespace ns_BSTScatterTableKernel_NoOpFunctor_MovementArbiter {
@@ -9626,7 +9616,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MovementControllerN
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MovementControllerNPC
 
 // @f4 0x142aae840
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementControllerNPC {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementControllerNPC();
 
@@ -9634,7 +9623,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementControllerNPC(
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementControllerNPC);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementControllerNPC
 
 // @f4 0x142aae850
 namespace ns_init_IMovementDirectControl_TypeString {
@@ -9728,7 +9716,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementControllerNPC()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementControllerNPC
 
 // @f4 0x142aae940
-namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_MovementControllerNPC {
 extern float DEG_15_MovementControllerNPC;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_MovementControllerNPC;
 
@@ -9736,7 +9723,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 {
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_MovementControllerNPC = DEG_15_MovementControllerNPC;
 }
-}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_MovementControllerNPC
 
 // @f4 0x142aae960
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementControllerNPC {
@@ -9831,13 +9817,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementCont
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementControllerNPC
 
 // @f4 0x142be5110
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MovementControllerNPC {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MovementControllerNPC()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MovementControllerNPC
 
 // @f4 0x142be5120
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementControllerNPC {

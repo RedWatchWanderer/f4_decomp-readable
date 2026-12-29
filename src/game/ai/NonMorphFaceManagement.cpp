@@ -94,7 +94,6 @@ void NonMorphFaceManagement_InitSDM()
 }   // namespace ns_NonMorphFaceManagement_InitSDM
 
 // @f4 0x1409c4430
-namespace ns_NonMorphFaceManagement_KillSDM {
 extern BSSpinLock ProtectInternalDataLock_2;
 extern unsigned char bInitialized_3;
 extern unsigned char InternalStore;
@@ -122,7 +121,6 @@ void NonMorphFaceManagement_KillSDM()
     }
     ProtectInternalDataLock_2.Unlock();
 }
-}   // namespace ns_NonMorphFaceManagement_KillSDM
 
 // @f4 0x1409c44d0
 namespace ns_NonMorphFaceManagement_RequestInstanceHandle {
@@ -717,7 +715,6 @@ IntrusiveCountedPointer* BSTSmartPointer_scalar_deleting_dtor_BSAnimationGraphMa
 }   // namespace ns_BSTSmartPointer_scalar_deleting_dtor_BSAnimationGraphManager
 
 // @f4 0x1409c53a0
-namespace ns_NMFM_InternalInstanceData_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void NMFM_InternalInstanceData_dtor(void*, int);
@@ -737,7 +734,6 @@ void* NMFM_InternalInstanceData_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NMFM_InternalInstanceData_scalar_deleting_dtor
 
 // @f4 0x142a73d80
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NonMorphFaceManagement {
@@ -773,14 +769,12 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_NonMorphFaceManagement()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NonMorphFaceManagement
 
 // @f4 0x142a73db0
-namespace ns_init_ProtectInternalDataLock_NonMorphFaceManagement {
 extern int ProtectInternalDataLock_uiLockCount_NonMorphFaceManagement;
 
 void init_ProtectInternalDataLock_NonMorphFaceManagement()
 {
     ProtectInternalDataLock_uiLockCount_NonMorphFaceManagement = 0;
 }
-}   // namespace ns_init_ProtectInternalDataLock_NonMorphFaceManagement
 
 // @f4 0x142bc6250
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NonMorphFaceManagement {

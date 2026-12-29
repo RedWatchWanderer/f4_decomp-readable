@@ -77,14 +77,12 @@ void cleanupLoadedObjecthknpGroupCollisionFilterBasehknpGroupCollisionFilterType
 }   // namespace ns_cleanupLoadedObjecthknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516
 
 // @f4 0x141e06360
-namespace ns_getVtablehknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516 {
 extern unsigned char hknpGroupCollisionFilterBase_vftable[];
 
 void* getVtablehknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516()
 {
     return hknpGroupCollisionFilterBase_vftable;
 }
-}   // namespace ns_getVtablehknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516
 
 // @f4 0x141e06370
 namespace ns_hknpGroupCollisionFilterBase_ctor_hkFinishLoadedObjectFlag {
@@ -185,7 +183,6 @@ void init_hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516Ty
 }   // namespace ns_init_hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516TypeInfo
 
 // @f4 0x142b10e10
-namespace ns_init_hknpGroupCollisionFilterClass {
 extern unsigned char hknpGroupCollisionFilterClass[];
 extern unsigned char hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516Class[];
 
@@ -195,7 +192,6 @@ void init_hknpGroupCollisionFilterClass()
 {
     hkClass_ctor(hknpGroupCollisionFilterClass, "hknpGroupCollisionFilter", hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516Class, 176, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2);
 }
-}   // namespace ns_init_hknpGroupCollisionFilterClass
 
 // @f4 0x142b10e70
 namespace ns_init_hknpGroupCollisionFilterTypeInfo {

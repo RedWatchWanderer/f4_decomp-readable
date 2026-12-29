@@ -242,7 +242,6 @@ void hkQueue_hknpBodyId_operator_delete(void* p)
 }   // namespace ns_hkQueue_hknpBodyId_operator_delete
 
 // @f4 0x141f8b520
-namespace ns_hknpBallGun_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -256,7 +255,6 @@ void hknpBallGun_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpBallGun_operator_delete
 
 // @f4 0x141f8b590
 namespace ns_hkQueue_hknpBodyId_scalar_deleting_dtor {
@@ -520,8 +518,6 @@ void hkQueue_hknpBodyId_setCapacity(__int64 obj, int value)
 }   // namespace ns_hkQueue_hknpBodyId_setCapacity
 
 // @f4 0x141f8b890
-namespace ns_hknpFirstPersonGun_stepGun {
 // Empty stub: returns immediately without touching any state.
 void hknpFirstPersonGun_stepGun() {
 }
-}   // namespace ns_hknpFirstPersonGun_stepGun

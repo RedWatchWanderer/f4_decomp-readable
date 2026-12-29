@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142af1bf0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiRollController {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiRollController;
@@ -19,10 +18,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiRollController()
 
     ISQRT_ADDITIVE_CONSTANT_NiRollController = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiRollController
 
 // @f4 0x142af1c10
-namespace ns_init_ISQRT_FACTOR_NiRollController {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -40,4 +37,3 @@ void init_ISQRT_FACTOR_NiRollController()
 
     ISQRT_FACTOR_NiRollController = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiRollController

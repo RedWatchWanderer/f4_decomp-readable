@@ -768,7 +768,6 @@ uint32_t *BSImagespaceShaderLensFlare_lambda_35017239_ctor(uint32_t *destination
 }   // namespace ns_BSImagespaceShaderLensFlare_lambda_35017239_ctor
 
 // @f4 0x14281a4c0
-namespace ns_BSImagespaceShaderLensFlare_lambda_35017239_operator_call {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 void BSResource_Streamer_RescheduleEntry_NiTexture(__int64 aStreamer, __int64 aEntry, int aEntryId);  // src: PDB 1.10.155 (BSResource::Streamer<...>::RescheduleEntry)
@@ -785,7 +784,6 @@ bool BSImagespaceShaderLensFlare_lambda_35017239_operator_call(void* aHandle, vo
     }
     return false;
 }
-}   // namespace ns_BSImagespaceShaderLensFlare_lambda_35017239_operator_call
 
 // @f4 0x14281a550
 namespace ns_BSImagespaceShaderLensFlare_lambda_5e9e5dc8_operator_call {
@@ -1042,7 +1040,6 @@ void* BSLensFlareSpriteRenderData_GetLoadedTexture(Object* apArg1)
 }   // namespace ns_BSLensFlareSpriteRenderData_GetLoadedTexture
 
 // @f4 0x142b4b650
-namespace ns_init_BSImagespaceShaderLensFlare_SceneLights {
 extern unsigned char BSImagespaceShaderLensFlare_SceneLights[];
 extern unsigned char BSImagespaceShaderLensFlare_SceneLights_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -1056,7 +1053,6 @@ void init_BSImagespaceShaderLensFlare_SceneLights()
     BSTArrayBase_ctor(BSImagespaceShaderLensFlare_SceneLights_iSize);
     atexit_atonexit(atexit_BSImagespaceShaderLensFlare_SceneLights);
 }
-}   // namespace ns_init_BSImagespaceShaderLensFlare_SceneLights
 
 // @f4 0x142b4b680
 namespace ns_init_LightPosData {

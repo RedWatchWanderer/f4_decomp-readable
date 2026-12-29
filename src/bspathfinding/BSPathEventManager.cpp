@@ -570,7 +570,6 @@ void BSTScatterTableBase_SetAtImpl_BSPathingRequest_BSTArray_uint_BSTScatterTabl
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSPathingRequest_BSTArray_uint_BSTScatterTableKernel
 
 // @f4 0x142533500
-namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -583,7 +582,6 @@ void* BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x142533560
 namespace ns_BSTEventSource_BSPathEvent_ctor {
@@ -1052,12 +1050,10 @@ uint32_t BSTScatterTableDefaultHashPolicy_BSPathingRequest_Hash_BSPathEventManag
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BSPathingRequest_Hash_BSPathEventManager
 
 // @f4 0x142533e10
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPathingRequest_BSTArray {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSPathingRequest_BSTArray()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPathingRequest_BSTArray
 
 // @f4 0x142533e20
 namespace ns_BSTEventSource_BSPathEvent_Notify {
@@ -1375,7 +1371,6 @@ bool BSTScatterTableKernel_SetAt_BSPathingRequest_BSTArray_BSTScatterTableHeapAl
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSPathingRequest_BSTArray_BSTScatterTableHeapAllocator
 
 // @f4 0x1425344a0
-namespace ns_BSTScatterTableBase_SetAtImpl_BSPathingRequest_BSTArray_uint_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSPathingRequest_BSTArray_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSPathingRequest_BSTArray(HashMap* map);
@@ -1389,4 +1384,3 @@ void BSTScatterTableBase_SetAtImpl_BSPathingRequest_BSTArray_uint_BSTScatterTabl
     while (!BSTScatterTableKernel_SetAt_BSPathingRequest_BSTArray_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_BSPathingRequest_BSTArray(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSPathingRequest_BSTArray_uint_BSTScatterTableHeapAllocator

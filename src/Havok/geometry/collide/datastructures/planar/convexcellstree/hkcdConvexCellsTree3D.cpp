@@ -18,7 +18,6 @@
 #include "shared/hkArr.h"
 
 // @f4 0x141fd4f10
-namespace ns_hkInt64Vector4Impl_vec2x64_max_hkcdConvexCellsTree3D {
 // src: PC_PDB_2019 0x141ffccc0
 
 extern "C" __m128i hkInt64Vector4Impl_vec2x64_max_hkcdConvexCellsTree3D(__m128i a, __m128i b)
@@ -36,7 +35,6 @@ extern "C" __m128i hkInt64Vector4Impl_vec2x64_max_hkcdConvexCellsTree3D(__m128i 
     __m128i r1 = _mm_or_si128(t2, t1);
     return _mm_or_si128(_mm_andnot_si128(diffsign, r0), _mm_and_si128(r1, diffsign));
 }
-}   // namespace ns_hkInt64Vector4Impl_vec2x64_max_hkcdConvexCellsTree3D
 
 // @f4 0x141fd5650
 namespace ns_hkcdConvexCellsTree3D_ctor_hkcdPlanarGeometry_bool {
@@ -114,7 +112,6 @@ void* hkcdConvexCellsTree3D_ctor_hkcdConvexCellsCollection_hkcdPlanarGeometry(Ob
 }   // namespace ns_hkcdConvexCellsTree3D_ctor_hkcdConvexCellsCollection_hkcdPlanarGeometry
 
 // @f4 0x141fd5700
-namespace ns_hkcdConvexCellsTree3D_ctor_hkcdConvexCellsCollection_bool {
 extern uint8_t hkcdConvexCellsTree3D_vftable[];
 extern void hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D_2(void);
 
@@ -128,7 +125,6 @@ uint64_t * hkcdConvexCellsTree3D_ctor_hkcdConvexCellsCollection_bool(uint64_t *s
   self[7] = 0;
   return self;
 }
-}   // namespace ns_hkcdConvexCellsTree3D_ctor_hkcdConvexCellsCollection_bool
 
 // @f4 0x141fd5750
 namespace ns_hkcdConvexCellsTree3D_ctor {
@@ -1198,7 +1194,6 @@ void hkcdConvexCellsTree<hkcdConvexCellsCollection::Cell,
 }   // namespace ns_hkcdConvexCellsTree_operator_delete_hkcdConvexCellsCollection
 
 // @f4 0x141fdba10
-namespace ns_hkcdConvexCellsTree3D_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1212,7 +1207,6 @@ void hkcdConvexCellsTree3D_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkcdConvexCellsTree3D_operator_delete
 
 // @f4 0x141fdbac0
 namespace ns_hkArray_scalar_deleting_dtor_hkcdConvexCellsCollection {

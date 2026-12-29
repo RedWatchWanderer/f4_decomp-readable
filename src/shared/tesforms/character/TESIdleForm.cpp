@@ -1542,7 +1542,6 @@ void TESIdleForm_RemoveChildAtIndex(int64_t self,uint32_t aiIndex)
 }   // namespace ns_TESIdleForm_RemoveChildAtIndex
 
 // @f4 0x1405a9740
-namespace ns_TESIdleForm_RemoveChild {
 uint64_t NiFormArray_GetIndexForForm(uint64_t);
 uint64_t TESIdleForm_RemoveChildAtIndex(uint64_t, uint32_t);
 
@@ -1556,7 +1555,6 @@ void TESIdleForm_RemoveChild(uint64_t self, uint64_t apChild)
         }
     }
 }
-}   // namespace ns_TESIdleForm_RemoveChild
 
 // @f4 0x1405a9780
 namespace ns_TESIdleForm_ContainsChild {
@@ -1843,7 +1841,6 @@ ConcreteFormFactory<TESIdleForm, 81>::~ConcreteFormFactory()
 }   // namespace ns_ConcreteFormFactory_TESIdleForm_81_dtor
 
 // @f4 0x1405a9bc0
-namespace ns_ConcreteFormFactory_TESIdleForm_81_scalar_deleting_dtor {
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_TESIdleForm_81_vftable[];
 void IFormFactory_dtor(void* object);
@@ -1865,7 +1862,6 @@ void* DeleteConcreteFormFactoryOfTESIdleForm(void* object, uint32_t flags) {
     }
     return object;
 }
-}   // namespace ns_ConcreteFormFactory_TESIdleForm_81_scalar_deleting_dtor
 
 // @f4 0x1405a9c30
 namespace ns_TESIdleForm_scalar_deleting_dtor {
@@ -2157,7 +2153,6 @@ void TESIdleForm_SetFlag_Object::TESIdleForm_SetFlag(uint8_t mask, bool on)
 }   // namespace ns_TESIdleForm_SetFlag
 
 // @f4 0x1405a9e70
-namespace ns_TESIdleForm_SetLooseIdle {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetByteBitAt2AMask1(uint8_t* fields, bool enabled) {
     if (enabled) {
@@ -2166,7 +2161,6 @@ void SetByteBitAt2AMask1(uint8_t* fields, bool enabled) {
         fields[42] &= ~0x1;
     }
 }
-}   // namespace ns_TESIdleForm_SetLooseIdle
 
 // @f4 0x1405a9e80
 namespace ns_TESIdleForm_SetParentIdle {

@@ -37,14 +37,12 @@ void* hkVariableTweakingHelper_IntVariableInfo_staticClass()
 }   // namespace ns_hkVariableTweakingHelper_IntVariableInfo_staticClass
 
 // @f4 0x141def710
-namespace ns_hkVariableTweakingHelper_RealVariableInfo_staticClass {
 extern unsigned char hkVariableTweakingHelperRealVariableInfoClass[];
 
 void* hkVariableTweakingHelper_RealVariableInfo_staticClass()
 {
     return hkVariableTweakingHelperRealVariableInfoClass;
 }
-}   // namespace ns_hkVariableTweakingHelper_RealVariableInfo_staticClass
 
 // @f4 0x141def720
 namespace ns_hkVariableTweakingHelper_Vector4VariableInfo_staticClass {
@@ -79,7 +77,6 @@ void cleanupLoadedObjecthkVariableTweakingHelperBoolVariableInfo(void)
 }   // namespace ns_cleanupLoadedObjecthkVariableTweakingHelperBoolVariableInfo
 
 // @f4 0x141def760
-namespace ns_finishLoadedObjecthkVariableTweakingHelperIntVariableInfo {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkVariableTweakingHelperIntVariableInfo(void* object)
@@ -87,7 +84,6 @@ void finishLoadedObjecthkVariableTweakingHelperIntVariableInfo(void* object)
     if (object != 0)
         hkStringPtr_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthkVariableTweakingHelperIntVariableInfo
 
 // @f4 0x141def780
 namespace ns_cleanupLoadedObjecthkVariableTweakingHelperIntVariableInfo {
@@ -123,7 +119,6 @@ void cleanupLoadedObjecthkVariableTweakingHelperRealVariableInfo(void)
 }   // namespace ns_cleanupLoadedObjecthkVariableTweakingHelperRealVariableInfo
 
 // @f4 0x141def7c0
-namespace ns_finishLoadedObjecthkVariableTweakingHelperVector4VariableInfo {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkVariableTweakingHelperVector4VariableInfo(void* object)
@@ -131,7 +126,6 @@ void finishLoadedObjecthkVariableTweakingHelperVector4VariableInfo(void* object)
     if (object != 0)
         hkStringPtr_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthkVariableTweakingHelperVector4VariableInfo
 
 // @f4 0x141def7e0
 namespace ns_cleanupLoadedObjecthkVariableTweakingHelperVector4VariableInfo {
@@ -167,7 +161,6 @@ void cleanupLoadedObjecthkVariableTweakingHelper(void)
 }   // namespace ns_cleanupLoadedObjecthkVariableTweakingHelper
 
 // @f4 0x141def820
-namespace ns_hkVariableTweakingHelper_BoolVariableInfo_ctor_hkFinishLoadedObjectFlag {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
 void* hkVariableTweakingHelper_BoolVariableInfo_ctor_hkFinishLoadedObjectFlag(void* apArg1)
@@ -175,7 +168,6 @@ void* hkVariableTweakingHelper_BoolVariableInfo_ctor_hkFinishLoadedObjectFlag(vo
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkVariableTweakingHelper_BoolVariableInfo_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141def840
 namespace ns_hkVariableTweakingHelper_IntVariableInfo_ctor_hkFinishLoadedObjectFlag {
@@ -498,7 +490,6 @@ void* target(void* self, uint32_t flags) {
 }   // namespace ns_hkVariableTweakingHelper_scalar_deleting_dtor
 
 // @f4 0x142b05450
-namespace ns_init_hkVariableTweakingHelperBoolVariableInfoClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -521,7 +512,6 @@ void hkClassInit_hkVariableTweakingHelperBoolVariableInfo()
     hkClass_ctor(&hkVariableTweakingHelperBoolVariableInfoClass, "hkVariableTweakingHelperBoolVariableInfo", 0, 0x10,
                   0, 0, 0, 0, hkVariableTweakingHelper_BoolVariableInfoClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkVariableTweakingHelperBoolVariableInfoClass
 
 // @f4 0x142b054b0
 namespace ns_init_hkVariableTweakingHelperClass {
@@ -571,7 +561,6 @@ void init_hkVariableTweakingHelperRealVariableInfoClass()
 }   // namespace ns_init_hkVariableTweakingHelperRealVariableInfoClass
 
 // @f4 0x142b055d0
-namespace ns_init_hkVariableTweakingHelperVector4VariableInfoClass {
 extern unsigned char hkVariableTweakingHelper_Vector4VariableInfoClass_Members[];
 extern unsigned char hkVariableTweakingHelperVector4VariableInfoClass[];
 
@@ -581,4 +570,3 @@ void init_hkVariableTweakingHelperVector4VariableInfoClass()
 {
     hkClass_ctor(hkVariableTweakingHelperVector4VariableInfoClass, "hkVariableTweakingHelperVector4VariableInfo", 0, 32, 0, 0, 0, 0, hkVariableTweakingHelper_Vector4VariableInfoClass_Members, 6, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkVariableTweakingHelperVector4VariableInfoClass

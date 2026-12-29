@@ -101,7 +101,6 @@ Object* hclStaticShadowBuffer_ctor(Object* apThis, Arg1* apArg1)
 }   // namespace ns_hclStaticShadowBuffer_ctor
 
 // @f4 0x141fae340
-namespace ns_hclStaticShadowBuffer_dtor {
 extern const char hclStaticShadowBuffer_vftable[];
 void hclBuffer_dtor(DispatchObject* self);
 
@@ -110,7 +109,6 @@ void hclStaticShadowBuffer_dtor(DispatchObject* self)
     self->dispatch = hclStaticShadowBuffer_vftable;
     hclBuffer_dtor(self);
 }
-}   // namespace ns_hclStaticShadowBuffer_dtor
 
 // @f4 0x141fae350
 namespace ns_hclStaticShadowBuffer_operator_delete {

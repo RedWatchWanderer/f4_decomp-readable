@@ -191,7 +191,6 @@ template BSContainer::ForEachResult IndexArena::ForEach(
 }   // namespace ns_BSTObjectArena_ForEach_lambda_b81da4bb
 
 // @f4 0x142aeeb00
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSGeometrySegmentData {
 extern float real_3f758559;
 extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_BSGeometrySegmentData;
@@ -203,10 +202,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSGeometrySegmentData()
     float factor = real_3f800a31;
     ISQRT_ADDITIVE_CONSTANT_BSGeometrySegmentData = factor / sqrtf(divisor);
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSGeometrySegmentData
 
 // @f4 0x142aeeb20
-namespace ns_init_ISQRT_FACTOR_BSGeometrySegmentData {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -224,4 +221,3 @@ void init_ISQRT_FACTOR_BSGeometrySegmentData()
 
     ISQRT_FACTOR_BSGeometrySegmentData = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_BSGeometrySegmentData

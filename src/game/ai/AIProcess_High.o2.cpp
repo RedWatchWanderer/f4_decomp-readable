@@ -5214,7 +5214,6 @@ bool AIProcess_High_lambda_50a3e8bb_operator_call(void* context, Entry** item)
 }   // namespace ns_AIProcess_High_lambda_50a3e8bb_operator_call
 
 // @f4 0x140e65500
-namespace ns_AIProcess_High_lambda_50a3e8bb_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -5231,7 +5230,6 @@ bool AIProcess_High_lambda_50a3e8bb_helper_func_cdecl(ManagedObject* const& obje
     }
     return true;
 }
-}   // namespace ns_AIProcess_High_lambda_50a3e8bb_helper_func_cdecl
 
 // @f4 0x140e65580
 namespace ns_AIProcess_High_lambda_25962b32_operator_call {
@@ -9398,7 +9396,6 @@ void* AnimationSpeedInformationTypes_AnimationStateAdjustment_scalar_deleting_dt
 }   // namespace ns_AnimationSpeedInformationTypes_AnimationStateAdjustment_scalar_deleting_dtor
 
 // @f4 0x140e6b5a0
-namespace ns_CachedValues_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void CachedValues_dtor(void*, int);
@@ -9418,7 +9415,6 @@ void* CachedValues_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_CachedValues_scalar_deleting_dtor
 
 // @f4 0x140e6b600
 namespace ns_Crime_scalar_deleting_dtor {
@@ -11215,14 +11211,12 @@ uint32_t RandomDialogueStoryEventProcessor_ProcessEvent(uint64_t self, uint64_t 
 }   // namespace ns_RandomDialogueStoryEventProcessor_ProcessEvent
 
 // @f4 0x140e6d370
-namespace ns_ActorValue_QIDLE_CHATTER_TIME_MAX {
 extern const uint64_t* BSTSingletonImplicit_ActorValue_QInstance();
 
 // src: REASONED reads the requested slot from the shared object.
 uint64_t ReadSharedQwordSlotF0() {
     return BSTSingletonImplicit_ActorValue_QInstance()[30];
 }
-}   // namespace ns_ActorValue_QIDLE_CHATTER_TIME_MAX
 
 // @f4 0x140e6d390
 namespace ns_ActorValue_QIDLE_CHATTER_TIME_MIN {
@@ -12364,7 +12358,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AIProcess_High()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AIProcess_High
 
 // @f4 0x142aa8000
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_AIProcess_High {
 extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes[];
 void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
@@ -12375,7 +12368,6 @@ void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_AIProcess
     BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
     atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_AIProcess_High);
 }
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_AIProcess_High
 
 // @f4 0x142aa8020
 namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_AIProcess_High {
@@ -12583,7 +12575,6 @@ void init_DEG_1_AIProcess_High()
 }   // namespace ns_init_DEG_1_AIProcess_High
 
 // @f4 0x142aa81f0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AIProcess_High {
 extern unsigned char EmptyIdentifierSC_AIProcess_High[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -12591,7 +12582,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AIProcess_High()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AIProcess_High, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AIProcess_High
 
 // @f4 0x142aa8200
 namespace ns_init_PendingLock {
@@ -12837,13 +12827,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AIProcess_H
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AIProcess_High
 
 // @f4 0x142bdf4e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AIProcess_High {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AIProcess_High()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AIProcess_High
 
 // @f4 0x142bdf4f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AIProcess_High {
@@ -12992,14 +12980,12 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_AIProces
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_AIProcess_High
 
 // @f4 0x142bdf5e0
-namespace ns_atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_AIProcess_High {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
 
 void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_AIProcess_High() { BSFixedString_dtor(&BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName); }
-}   // namespace ns_atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_AIProcess_High
 
 // @f4 0x142bdf5f0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_AIProcess_High {

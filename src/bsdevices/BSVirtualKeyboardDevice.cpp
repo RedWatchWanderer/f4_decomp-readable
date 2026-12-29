@@ -4,7 +4,6 @@
 #include "shared/DispatchObject.h"
 
 // @f4 0x141b32460
-namespace ns_BSVirtualKeyboardDevice_ctor {
 extern const char BSVirtualKeyboardDevice_vftable[];
 void BSKeyboardDevice_ctor(DispatchObject* self);
 
@@ -14,7 +13,6 @@ DispatchObject* BSVirtualKeyboardDevice_ctor(DispatchObject* self)
     self->dispatch = BSVirtualKeyboardDevice_vftable;
     return self;
 }
-}   // namespace ns_BSVirtualKeyboardDevice_ctor
 
 // @f4 0x141b32490
 namespace ns_BSVirtualKeyboardDevice_scalar_deleting_dtor {

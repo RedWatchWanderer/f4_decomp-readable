@@ -63,10 +63,8 @@ ExtPortals* Umbra_MappedTome_getExtPortals(TomeSource* source, ExtPortals* resul
 }   // namespace ns_Umbra_MappedTome_getExtPortals
 
 // @f4 0x1428aedf0
-namespace ns_Umbra_MappedTome_getTome {
 // Returns the pointer stored at offset 0x10 of the object.
 uint64_t Umbra_MappedTome_getTome(uint64_t* self)
 {
     return self[2];
 }
-}   // namespace ns_Umbra_MappedTome_getTome

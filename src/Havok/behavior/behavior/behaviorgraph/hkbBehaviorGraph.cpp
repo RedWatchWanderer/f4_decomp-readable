@@ -91,7 +91,6 @@ void Object::hkbBehaviorGraph_dtor(){
 }   // namespace ns_hkbBehaviorGraph_dtor
 
 // @f4 0x14173e6f0
-namespace ns_hkbBehaviorGraph_requestUpdateActiveNodes {
 extern void hkbBehaviorGraph_requestUpdateActiveNodesInternal(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hkbSyncVariableSetup_setRootBehavior(uint64_t, uint64_t);
 extern void hkbSyncVariableSetup_setCurrentBehavior(uint64_t, uint64_t);
@@ -121,7 +120,6 @@ void hkbBehaviorGraph_requestUpdateActiveNodes(int64_t self,int64_t *context,uin
   }
   return;
 }
-}   // namespace ns_hkbBehaviorGraph_requestUpdateActiveNodes
 
 // @f4 0x14173e7a0
 namespace ns_hkbBehaviorGraph_computeCheckSumOfActiveNodeIds {
@@ -470,7 +468,6 @@ template class hkLocalBuffer<Elem>;
 }   // namespace ns_hkLocalBuffer_hkbGeneratorOutput_dtor
 
 // @f4 0x1417453a0
-namespace ns_hkPointerMap_dtor_short {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -480,10 +477,8 @@ void hkPointerMap_dtor_short(void* apArg1)
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_dtor_short
 
 // @f4 0x1417453d0
-namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -493,10 +488,8 @@ void hkPointerMap_int_short_hkContainerHeapAllocator_dtor(void* apArg1)
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_dtor
 
 // @f4 0x141745400
-namespace ns_hkPointerMap_dtor_hkbBehaviorGraph {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -506,10 +499,8 @@ void hkPointerMap_dtor_hkbBehaviorGraph(void* apArg1)
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_dtor_hkbBehaviorGraph
 
 // @f4 0x141745430
-namespace ns_hkPointerMap_hkbGenerator_int_hkContainerHeapAllocator_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -519,10 +510,8 @@ void hkPointerMap_hkbGenerator_int_hkContainerHeapAllocator_dtor(void* apArg1)
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_hkbGenerator_int_hkContainerHeapAllocator_dtor
 
 // @f4 0x141745460
-namespace ns_hkPointerMap_hkbNode_hkbNode_hkContainerHeapAllocator_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -532,10 +521,8 @@ void hkPointerMap_hkbNode_hkbNode_hkContainerHeapAllocator_dtor(void* apArg1)
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_hkbNode_hkbNode_hkContainerHeapAllocator_dtor
 
 // @f4 0x141745490
-namespace ns_hkPointerMap_hkbNode_hkbGeneratorOutput_hkContainerHeapAllocator_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -545,10 +532,8 @@ void hkPointerMap_hkbNode_hkbGeneratorOutput_hkContainerHeapAllocator_dtor(void*
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_hkbNode_hkbGeneratorOutput_hkContainerHeapAllocator_dtor
 
 // @f4 0x1417454c0
-namespace ns_hkPointerMap_dtor_hkbStateListener {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -558,10 +543,8 @@ void hkPointerMap_dtor_hkbStateListener(void* apArg1)
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_dtor_hkbStateListener
 
 // @f4 0x1417454f0
-namespace ns_hkPointerMap_void_void_hkContainerHeapAllocator_dtor_hkbBehaviorGraph {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -571,7 +554,6 @@ void hkPointerMap_void_void_hkContainerHeapAllocator_dtor_hkbBehaviorGraph(void*
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_void_void_hkContainerHeapAllocator_dtor_hkbBehaviorGraph
 
 // @f4 0x141745520
 namespace ns_hkRefPtr_hkbBehaviorGraphData_dtor {
@@ -726,7 +708,6 @@ hkRefPtr::~hkRefPtr() {
 }   // namespace ns_hkRefPtr_hkbReferencedGeneratorSyncInfo_dtor
 
 // @f4 0x1417456a0
-namespace ns_hkbBehaviorGraph_GenerateWorkingData_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -736,7 +717,6 @@ void hkbBehaviorGraph_GenerateWorkingData_dtor(void* apArg1)
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkbBehaviorGraph_GenerateWorkingData_dtor
 
 // @f4 0x1417456f0
 namespace ns_hkRefVariant_dtor {
@@ -1697,7 +1677,6 @@ void hkRefVariant_operator_delete(int64_t argument1)
 }   // namespace ns_hkRefVariant_operator_delete
 
 // @f4 0x141745d50
-namespace ns_hkbBehaviorGraph_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1711,10 +1690,8 @@ void hkbBehaviorGraph_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbBehaviorGraph_operator_delete
 
 // @f4 0x141745da0
-namespace ns_hkbNodeInternalStateInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1728,7 +1705,6 @@ void hkbNodeInternalStateInfo_operator_delete(GameObject* object, uint64_t index
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbNodeInternalStateInfo_operator_delete
 
 // @f4 0x141745df0
 namespace ns_hkbVariableValueSet_operator_delete {
@@ -3495,7 +3471,6 @@ void hkbBehaviorGraph_relinquishUniqueIdForTransitionEffect(Owner* owner, uint16
 }   // namespace ns_hkbBehaviorGraph_relinquishUniqueIdForTransitionEffect
 
 // @f4 0x1417481d0
-namespace ns_hkPointerMap_hkbNode_hkbNode_hkContainerHeapAllocator_remove {
 void hkMapBase_remove_uint64_hkMapOperations(void*, void*);
 
 void* hkPointerMap_hkbNode_hkbNode_hkContainerHeapAllocator_remove(void* apArg1, void* apArg2)
@@ -3503,10 +3478,8 @@ void* hkPointerMap_hkbNode_hkbNode_hkContainerHeapAllocator_remove(void* apArg1,
     hkMapBase_remove_uint64_hkMapOperations(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_hkPointerMap_hkbNode_hkbNode_hkContainerHeapAllocator_remove
 
 // @f4 0x1417481f0
-namespace ns_hkPointerMap_remove_hkbStateListener {
 void hkMapBase_remove_uint64_hkMapOperations(void*, void*);
 
 void* hkPointerMap_remove_hkbStateListener(void* apArg1, void* apArg2)
@@ -3514,7 +3487,6 @@ void* hkPointerMap_remove_hkbStateListener(void* apArg1, void* apArg2)
     hkMapBase_remove_uint64_hkMapOperations(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_hkPointerMap_remove_hkbStateListener
 
 // @f4 0x141748360
 namespace ns_hkRefPtr_hkbReferencedGeneratorSyncInfo_setAndDontIncrementRefCount {

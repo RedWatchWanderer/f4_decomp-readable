@@ -3,7 +3,6 @@
 #include "fields/hknpRagdollKeyFrameHierarchyController.h"
 
 // @f4 0x141a76a80
-namespace ns_hknpRagdollKeyFrameHierarchyController_driveToPose {
 extern void hknpRagdollKeyFrameHierarchyUtility_applyKeyFrame(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hknpRagdollKeyFrameHierarchyController_driveToPose(int64_t self)
@@ -18,4 +17,3 @@ void hknpRagdollKeyFrameHierarchyController_driveToPose(int64_t self)
   }
   return;
 }
-}   // namespace ns_hknpRagdollKeyFrameHierarchyController_driveToPose

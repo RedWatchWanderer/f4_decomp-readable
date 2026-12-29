@@ -87,7 +87,6 @@ void NiStringExtraData::NiStringExtraData_LoadBinary(NiStream& stream)
 }   // namespace ns_NiStringExtraData_LoadBinary
 
 // @f4 0x141ba9f50
-namespace ns_NiStringExtraData_LinkObject {
 void NiExtraData_LinkObject();
 
 void NiStringExtraData_LinkObject(void)
@@ -95,7 +94,6 @@ void NiStringExtraData_LinkObject(void)
     NiExtraData_LinkObject();
     return;
 }
-}   // namespace ns_NiStringExtraData_LinkObject
 
 // @f4 0x141ba9f60
 namespace ns_NiStringExtraData_RegisterStreamables {
@@ -180,7 +178,6 @@ bool NiStringExtraData::NiStringExtraData_RegisterStreamables(NiStream& stream)
 }   // namespace ns_NiStringExtraData_RegisterStreamables
 
 // @f4 0x141ba9fb0
-namespace ns_NiStringExtraData_SaveBinary {
 uint64_t NiExtraData_SaveBinary();
 uint64_t NiStream_SaveFixedString(uint64_t, uint64_t);
 
@@ -189,7 +186,6 @@ uint64_t NiStringExtraData_SaveBinary(uint64_t self, uint64_t stream)
     NiExtraData_SaveBinary();
     return NiStream_SaveFixedString(stream, self + 0x18);
 }
-}   // namespace ns_NiStringExtraData_SaveBinary
 
 // @f4 0x141ba9ff0
 namespace ns_NiStringExtraData_IsEqual {
@@ -356,7 +352,6 @@ const NiRTTI* NiStringExtraData::GetRTTI() const
 }   // namespace ns_NiStringExtraData_GetRTTI
 
 // @f4 0x142aeeee0
-namespace ns_init_NiStringExtraData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiStringExtraData_ms_RTTI;
@@ -368,4 +363,3 @@ void init_NiStringExtraData_ms_RTTI()
 {
     NiRTTI_ctor(&NiStringExtraData_ms_RTTI, "NiStringExtraData", &NiExtraData_ms_RTTI);
 }
-}   // namespace ns_init_NiStringExtraData_ms_RTTI

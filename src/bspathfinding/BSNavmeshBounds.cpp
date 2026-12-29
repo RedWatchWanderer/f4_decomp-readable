@@ -2040,7 +2040,6 @@ InitializedOwner* BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_cto
 }   // namespace ns_BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_ctor
 
 // @f4 0x142513840
-namespace ns_BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_ctor {
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_ctor(InitializedOwner* self)
@@ -2051,7 +2050,6 @@ InitializedOwner* BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_ctor(
     BSTArrayBase_ctor(&self->childStorage);
     return self;
 }
-}   // namespace ns_BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_ctor
 
 // @f4 0x142513880
 namespace ns_EditorNavMeshBoundsVertex_ctor {
@@ -2486,7 +2484,6 @@ bool BSPathingStream_Trait_BSNavmeshBounds_NavMeshBoundsTriangle_Read(Stream* st
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshBounds_NavMeshBoundsTriangle_Read
 
 // @f4 0x142513d90
-namespace ns_BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_RemoveFast {
 void BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_RemoveFast(void* self, uint32_t index, uint32_t count)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
@@ -2496,7 +2493,6 @@ void BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_RemoveFast(void*
     base->MoveItems(*reinterpret_cast<void**>(raw + 0x8), index, base->size - moveCount, moveCount, 0x8);
     base->size -= count;
 }
-}   // namespace ns_BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_RemoveFast
 
 // @f4 0x142513df0
 namespace ns_BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_RemoveFast {

@@ -114,8 +114,6 @@ SettingT<GameSettingCollection> sValidMidairFootsteps("sValidMidairFootsteps", "
 }   // namespace ns_init_sValidMidairFootsteps
 
 // @f4 0x142b6b9c0
-namespace ns_atexit_sValidMidairFootsteps {
 // src: PC_PDB_2019 0x1429cfc70: sValidMidairFootsteps. One definition, two functions: its dynamic initializer 0x1429cfc70 and its atexit
 // destructor 0x142b6b9c0.
 SettingT<GameSettingCollection> sValidMidairFootsteps("sValidMidairFootsteps", "JumpDown,JumpFall,JumpUp,PowerArmorHardLanding");
-}   // namespace ns_atexit_sValidMidairFootsteps

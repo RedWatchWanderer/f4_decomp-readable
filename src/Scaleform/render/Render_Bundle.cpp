@@ -9,12 +9,10 @@
 #include "shared/Matrix3x4.h"
 
 // @f4 0x14239bc70
-namespace ns_Scaleform_Ptr_Scaleform_Render_Bundle_operator_eq {
 // src: REASONED compares an unsigned field with the requested or fixed value.
 bool QwordAt0Equals(const uint64_t* fields, uint64_t expected) {
     return fields[0] == expected;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Bundle_operator_eq
 
 // @f4 0x14239bc80
 namespace ns_Scaleform_ArrayBase_Clear_BundleEntry {
@@ -1214,12 +1212,10 @@ void Bundle::UpdateChain(BundleEntry* pnewTop)
 }   // namespace ns_Scaleform_Render_Bundle_UpdateChain
 
 // @f4 0x14239c700
-namespace ns_Scaleform_Render_Bundle_UpdateMesh {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_Bundle_UpdateMesh()
 {
 }
-}   // namespace ns_Scaleform_Render_Bundle_UpdateMesh
 
 // @f4 0x14239c710
 namespace ns_Scaleform_Render_BundleEntryRange_VerifyValidChildDepth {
@@ -1252,7 +1248,6 @@ void Scaleform_Render_BundleEntryRange_VerifyValidChildDepth(Wrapper* wrapper)
 }   // namespace ns_Scaleform_Render_BundleEntryRange_VerifyValidChildDepth
 
 // @f4 0x14239c740
-namespace ns_Scaleform_Render_Bundle_findEntryIndex {
 // src: reasoned pointer lookup with a validated 16-bit cached index.
 bool FindCachedDisplayEntry(const void *collection, uint64_t *index,
                             void *entry) {
@@ -1282,7 +1277,6 @@ bool FindCachedDisplayEntry(const void *collection, uint64_t *index,
   }
   return false;
 }
-}   // namespace ns_Scaleform_Render_Bundle_findEntryIndex
 
 // @f4 0x14239c790
 namespace ns_Scaleform_Render_BundleEntryRangeMatcher_getLastEntry {
@@ -1342,7 +1336,6 @@ void Scaleform_Render_BundleEntryRangeMatcher_setLastEntry(SlotArray* array, uin
 }   // namespace ns_Scaleform_Render_BundleEntryRangeMatcher_setLastEntry
 
 // @f4 0x142b319f0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_Bundle {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -1353,10 +1346,8 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_Bundle
 
 // @f4 0x142b31a30
-namespace ns_init_Scaleform_Render_SortKeyInterface_NullInterface {
 void atexit_Scaleform_Render_SortKeyInterface_NullInterface();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1365,10 +1356,8 @@ void init_Scaleform_Render_SortKeyInterface_NullInterface()
 {
     atexit_atonexit(atexit_Scaleform_Render_SortKeyInterface_NullInterface);
 }
-}   // namespace ns_init_Scaleform_Render_SortKeyInterface_NullInterface
 
 // @f4 0x142c01b70
-namespace ns_atexit_Scaleform_Render_SortKeyInterface_NullInterface {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
@@ -1378,4 +1367,3 @@ void atexit_Scaleform_Render_SortKeyInterface_NullInterface()
 {
     Scaleform_Render_SortKeyInterface_NullInterface = &Scaleform_Render_SortKeyInterface_vftable;
 }
-}   // namespace ns_atexit_Scaleform_Render_SortKeyInterface_NullInterface

@@ -569,7 +569,6 @@ bool PipboySpecialData_lambda_4b061c22_operator_call(void* context, Entry** item
 }   // namespace ns_PipboySpecialData_lambda_4b061c22_operator_call
 
 // @f4 0x140c402c0
-namespace ns_PipboySpecialData_lambda_4b061c22_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -586,7 +585,6 @@ bool PipboySpecialData_lambda_4b061c22_helper_func_cdecl(ManagedObject* const& o
     }
     return true;
 }
-}   // namespace ns_PipboySpecialData_lambda_4b061c22_helper_func_cdecl
 
 // @f4 0x140c40320
 namespace ns_MainStatusHandler_ctor_PipboySpecialData {
@@ -750,7 +748,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboySpecialD
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboySpecialData
 
 // @f4 0x142a92e00
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboySpecialData {
 // Registers the static singleton at atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboySpecialData with its constructor routine.
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboySpecialData;
@@ -759,7 +756,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboySpecialData()
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboySpecialData);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboySpecialData
 
 // @f4 0x142a92e10
 namespace ns_init_PipboySpecialData_SpecialDescriptionKeySC {
@@ -880,7 +876,6 @@ void init_DEG_1_PipboySpecialData()
 }   // namespace ns_init_DEG_1_PipboySpecialData
 
 // @f4 0x142a92fa0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboySpecialData {
 extern unsigned char EmptyIdentifierSC_PipboySpecialData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -888,7 +883,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboySpecialData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboySpecialData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboySpecialData
 
 // @f4 0x142a92fb0
 namespace ns_init_StatusHandler_PipboySpecialData {
@@ -980,7 +974,6 @@ void init_bhkConvert_vHk2BSScaleSC_PipboySpecialData()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboySpecialData
 
 // @f4 0x142bd40a0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboySpecialData {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -999,7 +992,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboySpecialData
 
 // @f4 0x142bd4100
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboySpecialData {
@@ -1069,7 +1061,6 @@ void atexit_PipboySpecialData_SpecialValueKeySC() { BSFixedString_dtor(&PipboySp
 }   // namespace ns_atexit_PipboySpecialData_SpecialValueKeySC
 
 // @f4 0x142bd4170
-namespace ns_atexit_StatusHandler_PipboySpecialData {
 extern void* StatusHandler_2;
 extern void* MainStatusHandler_vftable_2[];
 extern void* BSTEventSink_MainStatus_StageEvent_vftable[];
@@ -1081,4 +1072,3 @@ void atexit_StatusHandler_PipboySpecialData()
 	MainStatus_UnregisterForStageEvents(&StatusHandler_2);
 	StatusHandler_2 = BSTEventSink_MainStatus_StageEvent_vftable;
 }
-}   // namespace ns_atexit_StatusHandler_PipboySpecialData

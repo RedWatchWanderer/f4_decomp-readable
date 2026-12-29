@@ -11,7 +11,6 @@
 #include <intrin.h>
 
 // @f4 0x141baaee0
-namespace ns_NiProperty_CopyMembers {
 void NiObjectNET_CopyMembers();
 
 void NiProperty_CopyMembers(void)
@@ -19,10 +18,8 @@ void NiProperty_CopyMembers(void)
     NiObjectNET_CopyMembers();
     return;
 }
-}   // namespace ns_NiProperty_CopyMembers
 
 // @f4 0x141baaef0
-namespace ns_NiProperty_LoadBinary {
 void NiObjectNET_LoadBinary();
 
 void NiProperty_LoadBinary(void)
@@ -30,10 +27,8 @@ void NiProperty_LoadBinary(void)
     NiObjectNET_LoadBinary();
     return;
 }
-}   // namespace ns_NiProperty_LoadBinary
 
 // @f4 0x141baaf00
-namespace ns_NiProperty_LinkObject {
 void NiObjectNET_LinkObject();
 
 void NiProperty_LinkObject(void)
@@ -41,10 +36,8 @@ void NiProperty_LinkObject(void)
     NiObjectNET_LinkObject();
     return;
 }
-}   // namespace ns_NiProperty_LinkObject
 
 // @f4 0x141baaf10
-namespace ns_NiProperty_RegisterStreamables {
 void NiObjectNET_RegisterStreamables();
 
 void NiProperty_RegisterStreamables(void)
@@ -52,10 +45,8 @@ void NiProperty_RegisterStreamables(void)
     NiObjectNET_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiProperty_RegisterStreamables
 
 // @f4 0x141baaf20
-namespace ns_NiProperty_SaveBinary {
 void NiObjectNET_SaveBinary();
 
 void NiProperty_SaveBinary(void)
@@ -63,10 +54,8 @@ void NiProperty_SaveBinary(void)
     NiObjectNET_SaveBinary();
     return;
 }
-}   // namespace ns_NiProperty_SaveBinary
 
 // @f4 0x141baaf30
-namespace ns_NiProperty_IsEqual {
 void NiObjectNET_IsEqual();
 
 void NiProperty_IsEqual(void)
@@ -74,7 +63,6 @@ void NiProperty_IsEqual(void)
     NiObjectNET_IsEqual();
     return;
 }
-}   // namespace ns_NiProperty_IsEqual
 
 // @f4 0x141baaf40
 namespace ns_NiProperty_Update {
@@ -113,7 +101,6 @@ extern "C" void NiProperty_Update(List* self, void* arg)
 }   // namespace ns_NiProperty_Update
 
 // @f4 0x142aeefa0
-namespace ns_init_NiProperty_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiProperty_ms_RTTI;
@@ -125,4 +112,3 @@ void init_NiProperty_ms_RTTI()
 {
     NiRTTI_ctor(&NiProperty_ms_RTTI, "NiProperty", &NiObjectNET_ms_RTTI);
 }
-}   // namespace ns_init_NiProperty_ms_RTTI

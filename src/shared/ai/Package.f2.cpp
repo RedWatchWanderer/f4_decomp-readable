@@ -978,7 +978,6 @@ bool TESPackage_FormMatchesPackageObjectType(const TESForm *form, PackageObjectT
 }   // namespace ns_TESPackage_FormMatchesPackageObjectType
 
 // @f4 0x14071ec30
-namespace ns_TestHour {
 // src: PC_PDB_2019 0x14071ec30
 bool TestHour(float startHour, int durationMinutes, float currentHour)
 {
@@ -995,4 +994,3 @@ bool TestHour(float startHour, int durationMinutes, float currentHour)
     }
     return false;
 }
-}   // namespace ns_TestHour

@@ -43,7 +43,6 @@ void hkMemoryStreamReader_dtor(Object* reader)
 }   // namespace ns_hkMemoryStreamReader_dtor
 
 // @f4 0x1419358f0
-namespace ns_hkMemoryStreamReader_read {
 extern void hkString_memCpy(uint64_t, uint64_t, uint32_t);
 
 int hkMemoryStreamReader_read(int64_t self,uint64_t buf,int nbytes)
@@ -63,7 +62,6 @@ int hkMemoryStreamReader_read(int64_t self,uint64_t buf,int nbytes)
   }
   return value2;
 }
-}   // namespace ns_hkMemoryStreamReader_read
 
 // @f4 0x141935960
 namespace ns_hkMemoryStreamReader_skip {
@@ -208,15 +206,12 @@ int hkMemoryStreamReader_tell::get() const
 }   // namespace ns_hkMemoryStreamReader_tell
 
 // @f4 0x141935a70
-namespace ns_hkMath_min2_int_int_hkMemoryStreamReader {
 int hkMath_min2_int_int_hkMemoryStreamReader(int apArg1, int apArg2)
 {
     return (apArg1 < apArg2 ? apArg1 : apArg2);
 }
-}   // namespace ns_hkMath_min2_int_int_hkMemoryStreamReader
 
 // @f4 0x141935a80
-namespace ns_hkMemoryStreamReader_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -230,7 +225,6 @@ void hkMemoryStreamReader_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkMemoryStreamReader_operator_delete
 
 // @f4 0x141935ad0
 namespace ns_hkMemoryStreamReader_scalar_deleting_dtor {

@@ -99,7 +99,6 @@ void NiBoxBV_LoadBinary(void* param, void* kStream) {
 }   // namespace ns_NiBoxBV_LoadBinary
 
 // @f4 0x141be2660
-namespace ns_NiBoxBV_SaveBinary {
 extern "C" {
     void NiBoundingVolume_SaveBinary(void* param);
     void NiBox_SaveBinary(void* param1, void* param2);
@@ -109,7 +108,6 @@ void NiBoxBV_SaveBinary(void* param, void* kStream) {
     NiBoundingVolume_SaveBinary(param);
     NiBox_SaveBinary((uint8_t*)param + 8, kStream);
 }
-}   // namespace ns_NiBoxBV_SaveBinary
 
 // @f4 0x141be26a0
 namespace ns_NiBoxBV_ctor_NiPoint3 {
@@ -243,7 +241,6 @@ void NiBoxBV::Copy(const NiBoundingVolume *other)
 }   // namespace ns_NiBoxBV_Copy
 
 // @f4 0x141be2a40
-namespace ns_NiBoxBV_Clone {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -261,7 +258,6 @@ void NiBoxBV_Clone(void* object)
         NiBoxBV_ctor(result, object);
     }
 }
-}   // namespace ns_NiBoxBV_Clone
 
 // @f4 0x141be2aa0
 namespace ns_NiBoxBV_operator_eq {
@@ -626,7 +622,6 @@ void NiBoxBV_dtor(void** apObject)
 }   // namespace ns_NiBoxBV_dtor
 
 // @f4 0x141bec610
-namespace ns_NiBoxCapsuleIntersector_dtor {
 void NiIntersector_dtor();
 
 void NiBoxCapsuleIntersector_dtor(void)
@@ -634,7 +629,6 @@ void NiBoxCapsuleIntersector_dtor(void)
     NiIntersector_dtor();
     return;
 }
-}   // namespace ns_NiBoxCapsuleIntersector_dtor
 
 // @f4 0x141bec620
 namespace ns_NiBoxSphereIntersector_dtor {
@@ -648,14 +642,12 @@ void NiBoxSphereIntersector_dtor(void)
 }   // namespace ns_NiBoxSphereIntersector_dtor
 
 // @f4 0x141bec630
-namespace ns_NiSphereBV_dtor {
 extern void* NiBoundingVolume_vftable[];
 
 void NiSphereBV_dtor(void** apObject)
 {
 	*apObject = NiBoundingVolume_vftable;
 }
-}   // namespace ns_NiSphereBV_dtor
 
 // @f4 0x141bec640
 namespace ns_NiBox_operator_assign {
@@ -869,12 +861,10 @@ NiBoundingVolume* NiBoxBV::Create() const
 }   // namespace ns_NiBoxBV_Create
 
 // @f4 0x141beca10
-namespace ns_NiBoundingVolume_Type {
 int NiBoundingVolume_Type()
 {
     return -1;
 }
-}   // namespace ns_NiBoundingVolume_Type
 
 // @f4 0x141beca20
 namespace ns_NiBoxBV_Type {
@@ -887,11 +877,9 @@ unsigned int NiBoxBV_Type(const NiBoxBV*)
 }   // namespace ns_NiBoxBV_Type
 
 // @f4 0x141beca30
-namespace ns_NiBoundingVolume_WhichObjectIntersect {
 class NiBoundingVolume;
 
 int NiBoundingVolume_WhichObjectIntersect(const NiBoundingVolume*)
 {
     return 0;
 }
-}   // namespace ns_NiBoundingVolume_WhichObjectIntersect

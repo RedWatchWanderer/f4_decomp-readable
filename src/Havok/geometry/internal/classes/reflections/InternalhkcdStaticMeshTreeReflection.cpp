@@ -37,14 +37,12 @@ void* hkcdStaticMeshTreeBase_Section_SharedVertices_staticClass()
 }   // namespace ns_hkcdStaticMeshTreeBase_Section_SharedVertices_staticClass
 
 // @f4 0x141dee370
-namespace ns_hkcdStaticMeshTreeBase_Section_Primitives_staticClass {
 extern unsigned char hkcdStaticMeshTreeBaseSectionPrimitivesClass[];
 
 void* hkcdStaticMeshTreeBase_Section_Primitives_staticClass()
 {
     return hkcdStaticMeshTreeBaseSectionPrimitivesClass;
 }
-}   // namespace ns_hkcdStaticMeshTreeBase_Section_Primitives_staticClass
 
 // @f4 0x141dee380
 namespace ns_hkcdStaticMeshTreeBase_Section_DataRuns_staticClass {
@@ -77,11 +75,9 @@ void* hkcdStaticMeshTreeDefaultDataRun_staticClass()
 }   // namespace ns_hkcdStaticMeshTreeDefaultDataRun_staticClass
 
 // @f4 0x141dee3b0
-namespace ns_cleanupLoadedObjecthkcdStaticMeshTreeBaseSectionSharedVertices {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdStaticMeshTreeBaseSectionSharedVertices() {
 }
-}   // namespace ns_cleanupLoadedObjecthkcdStaticMeshTreeBaseSectionSharedVertices
 
 // @f4 0x141dee3c0
 namespace ns_cleanupLoadedObjecthkcdStaticMeshTreeBaseSectionPrimitives {
@@ -127,11 +123,9 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdStaticMeshTreeBaseSection
 
 // @f4 0x141dee460
-namespace ns_cleanupLoadedObjecthkcdStaticMeshTreeBasePrimitive {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdStaticMeshTreeBasePrimitive() {
 }
-}   // namespace ns_cleanupLoadedObjecthkcdStaticMeshTreeBasePrimitive
 
 // @f4 0x141dee470
 namespace ns_finishLoadedObjecthkcdStaticMeshTreeBase {
@@ -163,11 +157,9 @@ void cleanupLoadedObjecthkcdStaticMeshTreeBasePrimitiveDataRunBaseunsignedshort(
 }   // namespace ns_cleanupLoadedObjecthkcdStaticMeshTreeBasePrimitiveDataRunBaseunsignedshort
 
 // @f4 0x141dee4b0
-namespace ns_cleanupLoadedObjecthkcdStaticMeshTreeDefaultDataRun {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdStaticMeshTreeDefaultDataRun() {
 }
-}   // namespace ns_cleanupLoadedObjecthkcdStaticMeshTreeDefaultDataRun
 
 // @f4 0x141dee4c0
 namespace ns_hkcdStaticMeshTreeBase_Section_ctor {
@@ -311,7 +303,6 @@ void init_hkcdStaticMeshTreeBasePrimitiveDataRunBaseunsignedshortClass()
 }   // namespace ns_init_hkcdStaticMeshTreeBasePrimitiveDataRunBaseunsignedshortClass
 
 // @f4 0x142b04890
-namespace ns_init_hkcdStaticMeshTreeBaseSectionClass {
 extern unsigned char hkcdStaticMeshTreeBaseSectionEnums[];
 extern unsigned char hkcdStaticMeshTreeBase_SectionClass_Members[];
 extern unsigned char hkcdStaticTreeTreehkcdStaticTreeDynamicStorage4Class[];
@@ -323,7 +314,6 @@ void init_hkcdStaticMeshTreeBaseSectionClass()
 {
     hkClass_ctor(hkcdStaticMeshTreeBaseSectionClass, "hkcdStaticMeshTreeBaseSection", hkcdStaticTreeTreehkcdStaticTreeDynamicStorage4Class, 96, 0, 0, hkcdStaticMeshTreeBaseSectionEnums, 1, hkcdStaticMeshTreeBase_SectionClass_Members, 12, 0, 0, 0, 3);
 }
-}   // namespace ns_init_hkcdStaticMeshTreeBaseSectionClass
 
 // @f4 0x142b04900
 namespace ns_init_hkcdStaticMeshTreeBaseSectionDataRunsClass {
@@ -375,7 +365,6 @@ void init_hkcdStaticMeshTreeBaseSectionSharedVerticesClass()
 }   // namespace ns_init_hkcdStaticMeshTreeBaseSectionSharedVerticesClass
 
 // @f4 0x142b04a20
-namespace ns_init_hkcdStaticMeshTreeDefaultDataRunClass {
 extern unsigned char hkcdStaticMeshTreeBasePrimitiveDataRunBaseunsignedshortClass[];
 extern unsigned char hkcdStaticMeshTreeDefaultDataRunClass[];
 
@@ -385,4 +374,3 @@ void init_hkcdStaticMeshTreeDefaultDataRunClass()
 {
     hkClass_ctor(hkcdStaticMeshTreeDefaultDataRunClass, "hkcdStaticMeshTreeDefaultDataRun", hkcdStaticMeshTreeBasePrimitiveDataRunBaseunsignedshortClass, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdStaticMeshTreeDefaultDataRunClass

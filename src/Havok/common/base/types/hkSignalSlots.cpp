@@ -157,7 +157,6 @@ TaggedNode* hkSignal_find(TaggedList* list, void* key, void* context, uint32_t f
 }   // namespace ns_hkSignal_find
 
 // @f4 0x1416a5430
-namespace ns_hkSignal_printReport {
 extern uint8_t str_empty_7[];
 extern uint8_t str_empty_9[];
 extern uint8_t str_Unnamed[];
@@ -201,10 +200,8 @@ void hkSignal_printReport(uint64_t *self)
   }
   return;
 }
-}   // namespace ns_hkSignal_printReport
 
 // @f4 0x1416a5580
-namespace ns_hkSignal_destroy {
 // Reads the current flag.  src: reasoned name
 extern "C" void* hkBaseSystem_isInitialized(void* aOut);
 
@@ -223,7 +220,6 @@ void hkSignal_destroy(void* self)
     }
     hkSignal_reset(self);
 }
-}   // namespace ns_hkSignal_destroy
 
 // @f4 0x1416a55c0
 namespace ns_hkSignal_reset {

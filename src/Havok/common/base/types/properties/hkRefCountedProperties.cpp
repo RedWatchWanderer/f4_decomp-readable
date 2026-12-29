@@ -64,13 +64,11 @@ Object* hkRefCountedProperties_ctor_2(Object* apThis, Arg1* apArg1)
 }   // namespace ns_hkRefCountedProperties_ctor_2
 
 // @f4 0x1414d73b0
-namespace ns_hkRefCountedProperties_ctor_hkFinishLoadedObjectFlag {
 // Same code as 0x1400d9fc0 (matched). Original name unknown.
 void* hkRefCountedProperties_ctor_hkFinishLoadedObjectFlag(void* value)
 {
     return value;
 }
-}   // namespace ns_hkRefCountedProperties_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x1414d73c0
 namespace ns_hkRefCountedProperties_dtor {

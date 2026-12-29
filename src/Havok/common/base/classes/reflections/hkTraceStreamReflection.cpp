@@ -3,24 +3,19 @@
 #include <cstdint>
 
 // @f4 0x141de8d60
-namespace ns_hkTraceStream_Title_staticClass {
 extern unsigned char hkTraceStreamTitleClass[];
 
 void* hkTraceStream_Title_staticClass()
 {
     return hkTraceStreamTitleClass;
 }
-}   // namespace ns_hkTraceStream_Title_staticClass
 
 // @f4 0x141de8d70
-namespace ns_cleanupLoadedObjecthkTraceStreamTitle {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkTraceStreamTitle() {
 }
-}   // namespace ns_cleanupLoadedObjecthkTraceStreamTitle
 
 // @f4 0x142b00ca0
-namespace ns_init_hkTraceStreamTitleClass {
 extern unsigned char hkTraceStream_TitleClass_Members[];
 extern unsigned char hkTraceStreamTitleClass[];
 
@@ -30,4 +25,3 @@ void init_hkTraceStreamTitleClass()
 {
     hkClass_ctor(hkTraceStreamTitleClass, "hkTraceStreamTitle", 0, 32, 0, 0, 0, 0, hkTraceStream_TitleClass_Members, 1, 0, 0, 1, 0);
 }
-}   // namespace ns_init_hkTraceStreamTitleClass

@@ -52,7 +52,6 @@ void LooksMenu::MoveAroundBody(float aDelta)
 }   // namespace ns_LooksMenu_MoveAroundBody
 
 // @f4 0x140b42890
-namespace ns_LooksMenu_MoveHead {
 extern float LooksMenuUtils_HeadTrackYaw;
 extern float LooksMenuUtils_HeadTrackPitch;
 extern float fLooksMenuHeadTrackYawMax_uValue_str;
@@ -78,4 +77,3 @@ void LooksMenu_MoveHead(void* self, float dx, float dy)
         LooksMenuUtils_HeadTrackPitch = fLooksMenuHeadTrackPitchMin_uValue_str;
     LooksMenu_UpdateLookTarget();
 }
-}   // namespace ns_LooksMenu_MoveHead

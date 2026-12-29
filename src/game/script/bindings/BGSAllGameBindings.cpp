@@ -338,7 +338,6 @@ void GameScript_SaveAllBindingData(void)
 }   // namespace ns_GameScript_SaveAllBindingData
 
 // @f4 0x1413e70a0
-namespace ns_GameScript_LoadAllBindingData {
 void GameScript_LoadTESObjectREFRBindingData();
 
 void GameScript_LoadAllBindingData(void)
@@ -346,7 +345,6 @@ void GameScript_LoadAllBindingData(void)
     GameScript_LoadTESObjectREFRBindingData();
     return;
 }
-}   // namespace ns_GameScript_LoadAllBindingData
 
 // @f4 0x142ad9bc0
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSAllGameBindings {
@@ -396,7 +394,6 @@ void init_BSScript_Constants_sSelfVarNameC_BGSAllGameBindings()
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSAllGameBindings
 
 // @f4 0x142ad9c50
-namespace ns_init_BSScript_Constants_sStateVarNameC_BGSAllGameBindings {
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSAllGameBindings;
 
@@ -409,7 +406,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSAllGameBindings()
     BSFixedString_ctor_char(&sStateVarNameC_BGSAllGameBindings, "::State");
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSAllGameBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSAllGameBindings
 
 // @f4 0x142ad9c80
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSAllGameBindings {
@@ -447,14 +443,12 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSAllGameBindings() { BSFixedSt
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSAllGameBindings
 
 // @f4 0x142bf9b80
-namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSAllGameBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sSelfVarNameC_BGSAllGameBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sSelfVarNameC_BGSAllGameBindings() { BSFixedString_dtor(&sSelfVarNameC_BGSAllGameBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSAllGameBindings
 
 // @f4 0x142bf9b90
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSAllGameBindings {

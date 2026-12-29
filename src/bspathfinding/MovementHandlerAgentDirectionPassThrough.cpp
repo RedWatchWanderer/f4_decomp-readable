@@ -73,10 +73,8 @@ void* MovementHandlerAgentDirectionPassThrough_QClassAgentType()
 }   // namespace ns_MovementHandlerAgentDirectionPassThrough_QClassAgentType
 
 // @f4 0x142548590
-namespace ns_MovementHandlerAgentDirectionPassThrough_GetAgentSaveType {
 // Returns a fixed byte-sized constant.
 unsigned char MovementHandlerAgentDirectionPassThrough_GetAgentSaveType() { return 5; }
-}   // namespace ns_MovementHandlerAgentDirectionPassThrough_GetAgentSaveType
 
 // @f4 0x1425485a0
 namespace ns_MovementHandlerAgentDirectionPassThrough_QClassAgentSaveType {
@@ -515,7 +513,6 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementHandlerAgentDirectionPassT
 }   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentDirectionPassThrough
 
 // @f4 0x1425489e0
-namespace ns_MovementHandlerAgentDirectionPassThrough_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -535,7 +532,6 @@ void* MovementHandlerAgentDirectionPassThrough_scalar_deleting_dtor(void* apArg1
     }
     return apArg1;
 }
-}   // namespace ns_MovementHandlerAgentDirectionPassThrough_scalar_deleting_dtor
 
 // @f4 0x142548a40
 namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentDirectionPassThrough {
@@ -616,7 +612,6 @@ void init_DEG_1_MovementHandlerAgentDirectionPassThrough()
 }   // namespace ns_init_DEG_1_MovementHandlerAgentDirectionPassThrough
 
 // @f4 0x142b3e6a0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentDirectionPassThrough {
 extern float DEG_15_MovementHandlerAgentDirectionPassThrough;
 extern float fMaxAngleToConsiderForwardC_MovementHandlerAgentDirectionPassThrough;
 
@@ -624,7 +619,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentDir
 {
     fMaxAngleToConsiderForwardC_MovementHandlerAgentDirectionPassThrough = DEG_15_MovementHandlerAgentDirectionPassThrough;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentDirectionPassThrough
 
 // @f4 0x142b3e6c0
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentDirectionPassThrough {
@@ -662,11 +656,9 @@ void atexit_autoRegisterMovementHandlerAgentDirectionPassThrough()
 }   // namespace ns_atexit_autoRegisterMovementHandlerAgentDirectionPassThrough
 
 // @f4 0x142c03a30
-namespace ns_atexit_MovementHandlerAgentDirectionPassThrough_QClassAgentType_typeString {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char typeString_MovementHandlerAgentDirectionPassThrough;
 void BSFixedString_dtor(void *object);
 
 void atexit_MovementHandlerAgentDirectionPassThrough_QClassAgentType_typeString() { BSFixedString_dtor(&typeString_MovementHandlerAgentDirectionPassThrough); }
-}   // namespace ns_atexit_MovementHandlerAgentDirectionPassThrough_QClassAgentType_typeString

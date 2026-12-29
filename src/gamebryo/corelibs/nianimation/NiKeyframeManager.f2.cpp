@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142af1830
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiKeyframeManager {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiKeyframeManager;
@@ -19,10 +18,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiKeyframeManager()
 
     ISQRT_ADDITIVE_CONSTANT_NiKeyframeManager = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiKeyframeManager
 
 // @f4 0x142af1850
-namespace ns_init_ISQRT_FACTOR_NiKeyframeManager {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -40,4 +37,3 @@ void init_ISQRT_FACTOR_NiKeyframeManager()
 
     ISQRT_FACTOR_NiKeyframeManager = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiKeyframeManager

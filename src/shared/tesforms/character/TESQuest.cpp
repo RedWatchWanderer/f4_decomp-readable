@@ -1115,7 +1115,6 @@ bool TESQuest::IsByteInSet(unsigned char value)
 }   // namespace ns_TESQuest_IsFormTypeChild
 
 // @f4 0x1405d5d00
-namespace ns_TESQuest_IsFormTypeQuestChild {
 // Reasoned: whether the character is one of 'N', 'O', 'w', '~'.
 bool TESQuest_IsFormTypeQuestChild(uint8_t c)
 {
@@ -1129,7 +1128,6 @@ bool TESQuest_IsFormTypeQuestChild(uint8_t c)
     }
     return false;
 }
-}   // namespace ns_TESQuest_IsFormTypeQuestChild
 
 // @f4 0x1405d5d30
 namespace ns_TESQuest_FindInFileFast {
@@ -4018,7 +4016,6 @@ void TESQuest::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }   // namespace ns_TESQuest_FinishLoadGame
 
 // @f4 0x1405d9420
-namespace ns_TESQuest_PostLoadGame {
 void TESQuest_ClearUnneededChildData();
 
 void TESQuest_PostLoadGame(void)
@@ -4026,7 +4023,6 @@ void TESQuest_PostLoadGame(void)
     TESQuest_ClearUnneededChildData();
     return;
 }
-}   // namespace ns_TESQuest_PostLoadGame
 
 // @f4 0x1405d9430
 namespace ns_TESQuest_ClearUnneededChildData {
@@ -8298,7 +8294,6 @@ FoundItem* TESQuest_GetContainsKeywordDialogue(ItemContainer* container, void* k
 }   // namespace ns_TESQuest_GetContainsKeywordDialogue
 
 // @f4 0x1405dffa0
-namespace ns_TESQuest_QCompletionXP {
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAtE0Offset30(const float* const* pointers) {
     const float* values = pointers[28];
@@ -8307,7 +8302,6 @@ float ReadOptionalFloatAtE0Offset30(const float* const* pointers) {
     }
     return 0.0f;
 }
-}   // namespace ns_TESQuest_QCompletionXP
 
 // @f4 0x1405dffc0
 namespace ns_TESQuest_ClearAliasFromRef {
@@ -10874,7 +10868,6 @@ unsigned int TESQuest_lambda_64fa20a5_helper_func_cdecl(Object* apThis)
 }   // namespace ns_TESQuest_lambda_64fa20a5_helper_func_cdecl
 
 // @f4 0x1405e45d0
-namespace ns_TESQuest_lambda_b1cbd501_operator_call {
 extern void* pSaveLoadGame;
 void BGSSaveLoadGame_UnloadForm(void*, void*, int);
 
@@ -10883,7 +10876,6 @@ int TESQuest_lambda_b1cbd501_operator_call(void* apArg1, void* apArg2)
     BGSSaveLoadGame_UnloadForm(pSaveLoadGame, apArg2, 0);
     return 1;
 }
-}   // namespace ns_TESQuest_lambda_b1cbd501_operator_call
 
 // @f4 0x1405e4600
 namespace ns_TESQuest_lambda_b1cbd501_helper_func_cdecl {
@@ -11187,7 +11179,6 @@ bool TESQuest_lambda_2969ffcb_operator_call(uint32_t* key, uint64_t* value) {
 }   // namespace ns_TESQuest_lambda_2969ffcb_operator_call
 
 // @f4 0x1405e4ab0
-namespace ns_TESQuest_lambda_a43c9fcf_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -11196,7 +11187,6 @@ bool TESQuest_lambda_a43c9fcf_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_TESQuest_lambda_a43c9fcf_operator_call
 
 // @f4 0x1405e4ad0
 namespace ns_TESQuest_lambda_a43c9fcf_helper_func_cdecl {
@@ -12192,7 +12182,6 @@ void ArrayQuickSortRecursive_TESQuest_QuestSorter_BSScrapArrayAllocator(Sorter* 
 }   // namespace ns_ArrayQuickSortRecursive_TESQuest_QuestSorter_BSScrapArrayAllocator
 
 // @f4 0x1405e5bc0
-namespace ns_ArrayQuickSortRecursive_lambda_f1dca098 {
 unsigned int ArrayPartitionRecursive_lambda_f1dca098(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_lambda_f1dca098(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -12208,7 +12197,6 @@ void ArrayQuickSortRecursive_lambda_f1dca098(SortedRange* range, void* items, un
         low = split + 1;
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_lambda_f1dca098
 
 // @f4 0x1405e5c50
 namespace ns_BSCRC32_CRC_BGSDialogueBranch_TESQuest {
@@ -20769,7 +20757,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTArray_NoOpPrev
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTArray_NoOpPreviousValueFunctor
 
 // @f4 0x1405ec6f0
-namespace ns_BSTScatterTableKernel_SetAt_TESQuest_TESFile_NoOpPreviousValueFunctor {
 
 
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESQuest_TESFile(HashTable* table, HashEntry* entries);
@@ -20826,7 +20813,6 @@ bool BSTScatterTableKernel_SetAt_TESQuest_TESFile_NoOpPreviousValueFunctor(HashT
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESQuest_TESFile_NoOpPreviousValueFunctor
 
 // @f4 0x1405ec870
 namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_TESQuest_NoOpFunctor {

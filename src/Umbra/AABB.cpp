@@ -77,11 +77,9 @@ void* Umbra_AABB_getMax(UnkObject* self) {
 }   // namespace ns_Umbra_AABB_getMax
 
 // @f4 0x1428a4250
-namespace ns_Umbra_AABB_getMin {
 void* Umbra_AABB_getMin(void* self) {
     return self;
 }
-}   // namespace ns_Umbra_AABB_getMin
 
 // @f4 0x1428a8ae0
 namespace ns_Umbra_AABB_operator_assign {
@@ -245,9 +243,7 @@ void UmbraAABBGetFaceCorners(const UmbraAABB* box, int face, UmbraVec3* out)
 }   // namespace ns_Umbra_AABB_getSideQuad
 
 // @f4 0x14291d860
-namespace ns_Umbra_AABB_validateBounds {
 // Does nothing (an empty override or callback).
 void Umbra_AABB_validateBounds()
 {
 }
-}   // namespace ns_Umbra_AABB_validateBounds

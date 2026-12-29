@@ -297,7 +297,6 @@ void GridArray::GridArray_Shift(int aiShiftX, int aiShiftY)
 }   // namespace ns_GridArray_Shift
 
 // @f4 0x1401d2a70
-namespace ns_GridArray_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -323,4 +322,3 @@ void* GridArray_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 
     return object;
 }
-}   // namespace ns_GridArray_scalar_deleting_dtor

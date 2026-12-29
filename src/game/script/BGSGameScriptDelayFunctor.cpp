@@ -293,7 +293,6 @@ extern "C" void GameScript_DelayFunctorFactory_RegisterFactory(int index, void* 
 }   // namespace ns_GameScript_DelayFunctorFactory_RegisterFactory
 
 // @f4 0x1412d4980
-namespace ns_GameScript_DelayFunctorFactory_UnregisterFactory {
 extern uint8_t GameScript_bDelayFunctorFactoriesInitialized;
 extern void* GameScript_pDelayFunctorFactoriesA[31];
 
@@ -308,7 +307,6 @@ void GameScript_DelayFunctorFactory_UnregisterFactory(int index)
     if (index < 0x1f)
         GameScript_pDelayFunctorFactoriesA[index] = 0;
 }
-}   // namespace ns_GameScript_DelayFunctorFactory_UnregisterFactory
 
 // @f4 0x1412d49d0
 namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptDelayFunctor {
@@ -444,7 +442,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptDelayFunctor()
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptDelayFunctor
 
 // @f4 0x142ad2540
-namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptDelayFunctor {
 struct BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSGameScriptDelayFunctor;
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
@@ -457,7 +454,6 @@ int init_BSScript_Constants_sSelfVarNameC_BGSGameScriptDelayFunctor()
     BSFixedString_ctor_char(&sSelfVarNameC_BGSGameScriptDelayFunctor, "self");
     return atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptDelayFunctor);
 }
-}   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptDelayFunctor
 
 // @f4 0x142ad2570
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptDelayFunctor {
@@ -501,14 +497,12 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptDelayFunctor() { BS
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptDelayFunctor
 
 // @f4 0x142bf6ea0
-namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptDelayFunctor {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sEmptyStateNameC_BGSGameScriptDelayFunctor;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptDelayFunctor() { BSFixedString_dtor(&sEmptyStateNameC_BGSGameScriptDelayFunctor); }
-}   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptDelayFunctor
 
 // @f4 0x142bf6eb0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptDelayFunctor {

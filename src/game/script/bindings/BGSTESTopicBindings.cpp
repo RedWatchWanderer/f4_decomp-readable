@@ -300,7 +300,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESTopicBindings()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESTopicBindings
 
 // @f4 0x142add140
-namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESTopicBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESTopicBindings[];
 void BSFixedString_ctor_char(void*, void*);
@@ -312,7 +311,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESTopicBindings()
     BSFixedString_ctor_char(sEmptyStateNameC_BGSTESTopicBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESTopicBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESTopicBindings
 
 // @f4 0x142add170
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESTopicBindings {
@@ -362,14 +360,12 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESTopicBindings()
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESTopicBindings
 
 // @f4 0x142bfb150
-namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESTopicBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sBaseObjectNameC_BGSTESTopicBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESTopicBindings() { BSFixedString_dtor(&sBaseObjectNameC_BGSTESTopicBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESTopicBindings
 
 // @f4 0x142bfb160
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESTopicBindings {
@@ -402,11 +398,9 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESTopicBindings() { BSFixedStr
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESTopicBindings
 
 // @f4 0x142bfb190
-namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESTopicBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sUngroupedPropertyGroupNameC_BGSTESTopicBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESTopicBindings() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BGSTESTopicBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESTopicBindings

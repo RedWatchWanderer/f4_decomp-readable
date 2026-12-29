@@ -1142,11 +1142,9 @@ SettingT<INISettingCollection> fLockCenterOffset("fLockCenterOffset:Interface", 
 }   // namespace ns_atexit_fLockCenterOffset
 
 // @f4 0x142bf4280
-namespace ns_atexit_fLockMaxAngle {
 // src: PC_PDB_2019 0x142acd060: fLockMaxAngle. One definition, two functions: its dynamic initializer 0x142acd060 and its atexit
 // destructor 0x142bf4280.
 SettingT<INISettingCollection> fLockMaxAngle("fLockMaxAngle:Interface", 90.0f);
-}   // namespace ns_atexit_fLockMaxAngle
 
 // @f4 0x142bf42c0
 namespace ns_atexit_fLockPositionX {
@@ -1170,11 +1168,9 @@ SettingT<INISettingCollection> fLockPositionYWide("fLockPositionYWide:Interface"
 }   // namespace ns_atexit_fLockPositionYWide
 
 // @f4 0x142bf4380
-namespace ns_atexit_fLockPositionZ {
 // src: PC_PDB_2019 0x142acd220: fLockPositionZ. One definition, two functions: its dynamic initializer 0x142acd220 and its atexit
 // destructor 0x142bf4380.
 SettingT<INISettingCollection> fLockPositionZ("fLockPositionZ:Interface", 1.0f);
-}   // namespace ns_atexit_fLockPositionZ
 
 // @f4 0x142bf43c0
 namespace ns_atexit_fLockRotCenterOffsetX {
@@ -1198,11 +1194,9 @@ SettingT<INISettingCollection> fLockRotationSpeed("fLockRotationSpeed:Interface"
 }   // namespace ns_atexit_fLockRotationSpeed
 
 // @f4 0x142bf4480
-namespace ns_atexit_fLockpickMenuLightDiffuseX {
 // src: PC_PDB_2019 0x142acd3e0: fLockpickMenuLightDiffuseX. One definition, two functions: its dynamic initializer 0x142acd3e0 and its atexit
 // destructor 0x142bf4480.
 SettingT<INISettingCollection> fLockpickMenuLightDiffuseX("fLockpickMenuLightDiffuseX:Interface", 0.95f);
-}   // namespace ns_atexit_fLockpickMenuLightDiffuseX
 
 // @f4 0x142bf44c0
 namespace ns_atexit_fLockpickMenuLightDiffuseY {
@@ -1226,11 +1220,9 @@ SettingT<INISettingCollection> fLockpickMenuLightPosX("fLockpickMenuLightPosX:In
 }   // namespace ns_atexit_fLockpickMenuLightPosX
 
 // @f4 0x142bf4580
-namespace ns_atexit_fLockpickMenuLightPosY {
 // src: PC_PDB_2019 0x142acd5a0: fLockpickMenuLightPosY. One definition, two functions: its dynamic initializer 0x142acd5a0 and its atexit
 // destructor 0x142bf4580.
 SettingT<INISettingCollection> fLockpickMenuLightPosY("fLockpickMenuLightPosY:Interface", -25.0f);
-}   // namespace ns_atexit_fLockpickMenuLightPosY
 
 // @f4 0x142bf45c0
 namespace ns_atexit_fLockpickMenuLightPosZ {
@@ -1254,11 +1246,9 @@ SettingT<GameSettingCollection> fPickMaxAngle("fPickMaxAngle", 90.0f);
 }   // namespace ns_atexit_fPickMaxAngle
 
 // @f4 0x142bf46c0
-namespace ns_atexit_fPickMouseRotationSpeed {
 // src: PC_PDB_2019 0x142acd7f0: fPickMouseRotationSpeed. One definition, two functions: its dynamic initializer 0x142acd7f0 and its atexit
 // destructor 0x142bf46c0.
 SettingT<INISettingCollection> fPickMouseRotationSpeed("fPickMouseRotationSpeed:Interface", 15.0f);
-}   // namespace ns_atexit_fPickMouseRotationSpeed
 
 // @f4 0x142bf4700
 namespace ns_atexit_fPickRotationSpeed {

@@ -4355,7 +4355,6 @@ bool BSShaderData_lambda_46d5e3f6_operator_call(unsigned int* apValue, void** ap
 }   // namespace ns_BSShaderData_lambda_46d5e3f6_operator_call
 
 // @f4 0x1427c9930
-namespace ns_BSShaderData_lambda_c5905188_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -4365,7 +4364,6 @@ bool BSShaderData_lambda_c5905188_operator_call(void*, void** handle)
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_BSShaderData_lambda_c5905188_operator_call
 
 // @f4 0x1427c9950
 namespace ns_BSShaderData_lambda_c5905188_helper_func_cdecl {
@@ -4708,7 +4706,6 @@ void* BSTArray_ctor_BSLightingShaderPropertyUShortController(void* array)
 }   // namespace ns_BSTArray_ctor_BSLightingShaderPropertyUShortController
 
 // @f4 0x1427c9d80
-namespace ns_BSLightingShaderMaterial_ctor {
 // Base constructor of the object.
 void BSLightingShaderMaterialBase_ctor(ConstructedObject* object);
 
@@ -4721,7 +4718,6 @@ ConstructedObject* BSLightingShaderMaterial_ctor(ConstructedObject* object)
     object->vtable = &BSLightingShaderMaterial_vftable;
     return object;
 }
-}   // namespace ns_BSLightingShaderMaterial_ctor
 
 // @f4 0x1427c9dd0
 namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_BSFixedString {
@@ -5625,7 +5621,6 @@ void Obj::BSLightingShaderProperty_SetWetnessControl_ScreenSpaceReflection(uint8
 }   // namespace ns_BSLightingShaderProperty_SetWetnessControl_ScreenSpaceReflection
 
 // @f4 0x142b49bf0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSShaderData {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSShaderData();
 
@@ -5633,7 +5628,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSShaderData()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSShaderData);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSShaderData
 
 // @f4 0x142b49c00
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSShaderData {

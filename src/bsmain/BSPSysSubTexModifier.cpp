@@ -92,7 +92,6 @@ extern "C" void BSPSysSubTexModifier_LoadBinary(Cls* self, Ctx* ctx)
 }   // namespace ns_BSPSysSubTexModifier_LoadBinary
 
 // @f4 0x141cfdc80
-namespace ns_BSPSysSubTexModifier_LinkObject {
 void NiPSysModifier_LinkObject();
 
 void BSPSysSubTexModifier_LinkObject(void)
@@ -100,14 +99,11 @@ void BSPSysSubTexModifier_LinkObject(void)
     NiPSysModifier_LinkObject();
     return;
 }
-}   // namespace ns_BSPSysSubTexModifier_LinkObject
 
 // @f4 0x141cfdc90
-namespace ns_BSPSysSubTexModifier_RegisterStreamables {
 extern "C" bool NiPSysModifier_RegisterStreamables(void* self, void* stream);
 // src: PC_PDB_2019 0x141cfdc90
 bool BSPSysSubTexModifier_RegisterStreamables(void* self, void* stream) { return NiPSysModifier_RegisterStreamables(self, stream); }
-}   // namespace ns_BSPSysSubTexModifier_RegisterStreamables
 
 // @f4 0x141cfdca0
 namespace ns_BSPSysSubTexModifier_SaveBinary {
@@ -285,7 +281,6 @@ CombatInventoryItem* CombatInventoryItem::BSPSysSubTexModifier_ctor()
 }   // namespace ns_BSPSysSubTexModifier_ctor
 
 // @f4 0x141cfe100
-namespace ns_CreateNS_BSPSysSubTexModifier_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSPSysSubTexModifier_CreateObject();
 
@@ -294,10 +289,8 @@ void CreateNS_BSPSysSubTexModifier_Create(void)
     BSPSysSubTexModifier_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSPSysSubTexModifier_Create
 
 // @f4 0x141cfe120
-namespace ns_BSPSysSubTexModifier_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -317,7 +310,6 @@ void* BSPSysSubTexModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSPSysSubTexModifier_scalar_deleting_dtor
 
 // @f4 0x141cfe180
 namespace ns_BSPSysSubTexModifier_GetRTTI {
@@ -337,7 +329,6 @@ const NiRTTI* BSPSysSubTexModifier::GetRTTI() const
 }   // namespace ns_BSPSysSubTexModifier_GetRTTI
 
 // @f4 0x142af59a0
-namespace ns_init_BSPSysSubTexModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSPSysSubTexModifier_ms_RTTI;
@@ -349,4 +340,3 @@ void init_BSPSysSubTexModifier_ms_RTTI()
 {
     NiRTTI_ctor(&BSPSysSubTexModifier_ms_RTTI, "BSPSysSubTexModifier", &NiPSysModifier_ms_RTTI);
 }
-}   // namespace ns_init_BSPSysSubTexModifier_ms_RTTI

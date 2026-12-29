@@ -258,7 +258,6 @@ bool TESRegionDataMap_Validate(const TESRegionDataMap*)
 }   // namespace ns_TESRegionDataMap_Validate
 
 // @f4 0x14028ea10
-namespace ns_TESRegionDataMap_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -285,7 +284,6 @@ void* TESRegionDataMap_scalar_deleting_dtor(void** self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_TESRegionDataMap_scalar_deleting_dtor
 
 // @f4 0x1429bf6e0
 namespace ns_init_strDefaultRegionName {

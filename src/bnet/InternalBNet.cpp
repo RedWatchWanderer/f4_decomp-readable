@@ -132,12 +132,10 @@ long bnet_InternalBNet_GetLanguage(Object* obj)
 }   // namespace ns_bnet_InternalBNet_GetLanguage
 
 // @f4 0x1425b0320
-namespace ns_bnet_InternalBNet_GetNetwork {
 void* bnet_InternalBNet_GetNetwork(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_InternalBNet_GetNetwork
 
 // @f4 0x1425de030
 namespace ns_bnet_InternalBNet_GetPlatform {
@@ -321,7 +319,6 @@ void WorldLoader::bnet_InternalBNet_Pump() {
 }   // namespace ns_bnet_InternalBNet_Pump
 
 // @f4 0x1425fb470
-namespace ns_bnet_InternalBNet_SetUserBUID {
 void bnet_impl_detail_FixedString_Append_char_40(void* __restrict apArg1) throw();
 void bnet_InternalBNet_SetUserBUID(void* apArg1)
 {
@@ -337,7 +334,6 @@ void bnet_InternalBNet_SetUserBUID(void* apArg1)
     *(void**)((char*)apArg1 + 8) = (*(void**)(t1));
     bnet_impl_detail_FixedString_Append_char_40(apArg1);
 }
-}   // namespace ns_bnet_InternalBNet_SetUserBUID
 
 // @f4 0x1425fb4b0
 namespace ns_bnet_InternalBNet_ShutdownQueueThreads {
@@ -358,7 +354,6 @@ void bnet_InternalBNet_ShutdownQueueThreads(Object* apArg1)
 }   // namespace ns_bnet_InternalBNet_ShutdownQueueThreads
 
 // @f4 0x1425fb4c0
-namespace ns_bnet_InternalBNet_State_Running {
 void bnet_Network_Pump();
 
 void bnet_InternalBNet_State_Running(void)
@@ -366,7 +361,6 @@ void bnet_InternalBNet_State_Running(void)
     bnet_Network_Pump();
     return;
 }
-}   // namespace ns_bnet_InternalBNet_State_Running
 
 // @f4 0x1425fb4d0
 namespace ns_bnet_InternalBNet_State_TerminatingJobQueue {
@@ -614,12 +608,10 @@ Obj* bnet_InternalBNet_GetUserQueue(Obj* self) { return (Obj*)((char*)self + 0x1
 }   // namespace ns_bnet_InternalBNet_GetUserQueue
 
 // @f4 0x14264bd40
-namespace ns_bnet_InternalBNet_HasDefaultLegalDocumentFormat {
 // src: REASONED compares the selected unsigned field with zero.
 bool IsQwordAt1B140Positive(const uint64_t* fields) {
     return fields[13864] > 0;
 }
-}   // namespace ns_bnet_InternalBNet_HasDefaultLegalDocumentFormat
 
 // @f4 0x14264bdb0
 namespace ns_bnet_InternalBNet_IsSystemActive {

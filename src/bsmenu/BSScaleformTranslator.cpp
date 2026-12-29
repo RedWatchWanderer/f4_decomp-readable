@@ -25,7 +25,6 @@ extern "C" void BSScaleformTranslator_dtor(BSScaleformTranslator* self)
 }   // namespace ns_BSScaleformTranslator_dtor
 
 // @f4 0x1422e77a0
-namespace ns_BSStringT_wchar_t_1_DynamicMemoryManagementPol_dtor {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
@@ -45,7 +44,6 @@ void BSStringT_wchar_t_1_DynamicMemoryManagementPol_dtor(int64_t *self)
   }
   return;
 }
-}   // namespace ns_BSStringT_wchar_t_1_DynamicMemoryManagementPol_dtor
 
 // @f4 0x1422e7870
 namespace ns_BSStreamParser_wchar_t_BufferStream {

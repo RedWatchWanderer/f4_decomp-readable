@@ -11,7 +11,6 @@
 #include "shared/BSTArrayIterator.h"
 
 // @f4 0x141b1afc0
-namespace ns_BSCore_InitSDM {
 extern unsigned char bCoreInitialized;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSTGlobalEvent_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
@@ -28,7 +27,6 @@ void BSCore_InitSDM()
         }
     }
 }
-}   // namespace ns_BSCore_InitSDM
 
 // @f4 0x141b1b000
 namespace ns_BSCore_KillSDM {
@@ -400,7 +398,6 @@ void BSTEventSinkBSTGlobalEvent_KillSDMEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_Clear_BSTGlobalEvent
 
 // @f4 0x141b1b4f0
-namespace ns_BSTSingletonSDM_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer_InitSDM {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSTGlobalEvent_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 void* BSTGlobalEvent_ctor(void*);
@@ -412,10 +409,8 @@ void BSTSingletonSDM_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer_InitSDM()
         BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer = BSTGlobalEvent_ctor(BSTSingletonSDMOpStaticBuffer_BSTGlobalEvent_QBuffer_cBuffer);
     }
 }
-}   // namespace ns_BSTSingletonSDM_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer_InitSDM
 
 // @f4 0x141b1b520
-namespace ns_BSTSingletonSDMBase_InitSDM_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSTGlobalEvent_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 void* BSTGlobalEvent_ctor(void*);
@@ -427,7 +422,6 @@ void BSTSingletonSDMBase_InitSDM_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer()
         BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer = BSTGlobalEvent_ctor(BSTSingletonSDMOpStaticBuffer_BSTGlobalEvent_QBuffer_cBuffer);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer
 
 // @f4 0x141b1b550
 namespace ns_BSTSingletonSDM_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer_KillSDM {

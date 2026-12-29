@@ -551,7 +551,6 @@ void MeshCache::MoveToCacheListFront(MeshCacheListType list, MeshCacheItem* p)
 }   // namespace ns_Scaleform_Render_MeshCache_MoveToCacheListFront
 
 // @f4 0x14243b150
-namespace ns_Scaleform_Render_Primitive_Prepare {
 extern uint64_t Scaleform_Render_PrimitivePrepareBuffer_ProcessPrimitive(uint64_t, uint64_t);
 extern void Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -568,7 +567,6 @@ uint64_t Scaleform_Render_Primitive_Prepare(int64_t self,int64_t item,uint64_t *
   processPrimitive = Scaleform_Render_PrimitivePrepareBuffer_ProcessPrimitive((uint64_t)(qp + 9), (uint64_t)(waitForCache));
   return processPrimitive;
 }
-}   // namespace ns_Scaleform_Render_Primitive_Prepare
 
 // @f4 0x14243b1c0
 namespace ns_Scaleform_Render_PrimitivePrepareBuffer_ProcessPrimitive {
@@ -2127,7 +2125,6 @@ void Scaleform_Render_Primitive_emitToHAL(Object* apThis, unsigned __int64 auiAr
 }   // namespace ns_Scaleform_Render_Primitive_emitToHAL
 
 // @f4 0x14243bbc0
-namespace ns_Scaleform_Render_Primitive_prepare {
 void Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive(uint64_t* out, uint64_t a2, void* a1, uint64_t a4, uint64_t a5, uint64_t a6);
 int Scaleform_Render_PrimitivePrepareBuffer_ProcessPrimitive(uint64_t* node, bool flag);
 
@@ -2138,10 +2135,8 @@ int Scaleform_Render_Primitive_prepare(void* self, uint64_t item, uint64_t* prep
     }
     return Scaleform_Render_PrimitivePrepareBuffer_ProcessPrimitive(prepareBuffer, waitForCache);
 }
-}   // namespace ns_Scaleform_Render_Primitive_prepare
 
 // @f4 0x142b37ee0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_PrimitiveProcessor {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -2152,4 +2147,3 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_PrimitiveProcessor

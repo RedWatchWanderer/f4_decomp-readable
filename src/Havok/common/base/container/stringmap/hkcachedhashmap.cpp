@@ -169,14 +169,12 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_clear(Owner*
 }   // namespace ns_hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_clear
 
 // @f4 0x1417c8ab0
-namespace ns_hkStringMapOperations_equal {
 int hkString_strCmp(void* a, void* b);
 
 int hkStringMapOperations_equal(void* unused, void* a, void* b)
 {
     return hkString_strCmp(a, b) == 0 ? 1 : 0;
 }
-}   // namespace ns_hkStringMapOperations_equal
 
 // @f4 0x1417c8ad0
 namespace ns_hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey {

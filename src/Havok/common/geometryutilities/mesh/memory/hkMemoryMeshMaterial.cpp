@@ -563,7 +563,6 @@ hkRefPtr::~hkRefPtr() {
 }   // namespace ns_hkRefPtr_hkMeshTexture_dtor
 
 // @f4 0x141f5a5e0
-namespace ns_hkMemoryMeshMaterial_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -577,10 +576,8 @@ void hkMemoryMeshMaterial_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkMemoryMeshMaterial_operator_delete
 
 // @f4 0x141f5a630
-namespace ns_hkMeshMaterial_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -594,7 +591,6 @@ void hkMeshMaterial_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkMeshMaterial_operator_delete
 
 // @f4 0x141f5a680
 namespace ns_hkRefPtr_hkMeshTexture_operator_assign {
@@ -1258,14 +1254,12 @@ void hkArray<hkRefPtr<hkMeshTexture>, hkContainerHeapAllocator>::clearAndDealloc
 }   // namespace ns_hkArray_clearAndDeallocate_hkMeshTexture
 
 // @f4 0x141f5b020
-namespace ns_hkMemoryMeshMaterial_getClassType {
 extern unsigned char hkMemoryMeshMaterialClass[];
 
 void* hkMemoryMeshMaterial_getClassType()
 {
     return hkMemoryMeshMaterialClass;
 }
-}   // namespace ns_hkMemoryMeshMaterial_getClassType
 
 // @f4 0x141f5b030
 namespace ns_hkMemoryMeshMaterial_getDisplacementAmount {
@@ -1378,7 +1372,6 @@ int BGSActionData::hkMeshMaterial_getUserData() {
 }   // namespace ns_hkMeshMaterial_getUserData
 
 // @f4 0x141f5b0a0
-namespace ns_hkArray_hkRefPtr_hkMeshTexture_hkContainerHeapAllocator_insertAt {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkArrayBase_hkRefPtr_hkMeshTexture_insertAt(void*, void*, int, void*);
 
@@ -1386,7 +1379,6 @@ void hkArray_hkRefPtr_hkMeshTexture_hkContainerHeapAllocator_insertAt(void* apAr
 {
     hkArrayBase_hkRefPtr_hkMeshTexture_insertAt(apArg1, hkContainerHeapAllocator_s_alloc, apArg2, apArg3);
 }
-}   // namespace ns_hkArray_hkRefPtr_hkMeshTexture_hkContainerHeapAllocator_insertAt
 
 // @f4 0x141f5b0c0
 namespace ns_hkMemoryMeshMaterial_setDisplacementAmount {
@@ -1396,11 +1388,9 @@ void hkMemoryMeshMaterial::setDisplacementAmount(float f) { displacementAmount =
 }   // namespace ns_hkMemoryMeshMaterial_setDisplacementAmount
 
 // @f4 0x141f5b0d0
-namespace ns_hkMeshMaterial_setDisplacementAmount {
 // Empty stub: returns immediately without touching any state.
 void hkMeshMaterial_setDisplacementAmount() {
 }
-}   // namespace ns_hkMeshMaterial_setDisplacementAmount
 
 // @f4 0x141f5b0e0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -1527,11 +1517,9 @@ void hkMemoryMeshMaterial::setTesselationFactor(float f)
 }   // namespace ns_hkMemoryMeshMaterial_setTesselationFactor
 
 // @f4 0x141f5b330
-namespace ns_hkMeshMaterial_setTesselationFactor {
 // Empty stub: returns immediately without touching any state.
 void hkMeshMaterial_setTesselationFactor() {
 }
-}   // namespace ns_hkMeshMaterial_setTesselationFactor
 
 // @f4 0x141f5b340
 namespace ns_hkMemoryMeshMaterial_setUserData {
@@ -1547,16 +1535,12 @@ void hkMemoryMeshMaterial::setUserData(unsigned __int64 value)
 }   // namespace ns_hkMemoryMeshMaterial_setUserData
 
 // @f4 0x141f5b350
-namespace ns_hkMeshMaterial_setUserData {
 // Empty stub: returns immediately without touching any state.
 void hkMeshMaterial_setUserData() {
 }
-}   // namespace ns_hkMeshMaterial_setUserData
 
 // @f4 0x141f5b360
-namespace ns_hkRefPtr_hkMeshTexture_val {
 __int64 hkRefPtr_hkMeshTexture_val(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_hkRefPtr_hkMeshTexture_val

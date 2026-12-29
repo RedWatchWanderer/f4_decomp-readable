@@ -39,7 +39,6 @@ State* hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_hkX
 }   // namespace ns_hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_hkXmlTagfileWriter
 
 // @f4 0x1417f1c80
-namespace ns_hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_hkXmlTagfileWriter_2 {
 void hkMapBase_hkDataObject_Handle_int_HandleOps_ctor(void*);
 
 void* hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_hkXmlTagfileWriter_2(void* apArg1)
@@ -47,7 +46,6 @@ void* hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_hkXm
     hkMapBase_hkDataObject_Handle_int_HandleOps_ctor(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_hkXmlTagfileWriter_2
 
 // @f4 0x1417f1cc0
 namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_ctor {

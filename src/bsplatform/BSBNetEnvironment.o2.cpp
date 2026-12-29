@@ -66,7 +66,6 @@ extern "C" void BSPlatform_BSBNetEnvironment_SetToTesting(Cls* self, bool flag)
 }   // namespace ns_BSPlatform_BSBNetEnvironment_SetToTesting
 
 // @f4 0x1425b2140
-namespace ns_BSPlatform_BSBNetEnvironment_SetToIntegration {
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 
 extern uint64_t szIntegrationClientKey;
@@ -106,10 +105,8 @@ uint64_t BSPlatform_BSBNetEnvironment_SetToIntegration(uint64_t self, uint64_t a
     const uint64_t value22 = szIntegrationModsURL;
     return BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x60, value22, 0);
 }
-}   // namespace ns_BSPlatform_BSBNetEnvironment_SetToIntegration
 
 // @f4 0x1425b2210
-namespace ns_BSPlatform_BSBNetEnvironment_SetToStaging {
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 
 extern uint64_t szStagingClientKey;
@@ -149,10 +146,8 @@ uint64_t BSPlatform_BSBNetEnvironment_SetToStaging(uint64_t self, uint8_t abEdit
     const uint64_t value22 = szStagingModsURL;
     return BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x60, value22, 0);
 }
-}   // namespace ns_BSPlatform_BSBNetEnvironment_SetToStaging
 
 // @f4 0x1425b22e0
-namespace ns_BSPlatform_BSBNetEnvironment_SetToCertification {
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 
 extern uint64_t szCertificationClientKey;
@@ -192,10 +187,8 @@ uint64_t BSPlatform_BSBNetEnvironment_SetToCertification(uint64_t self, uint8_t 
     const uint64_t value22 = szCertificationModsURL;
     return BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x60, value22, 0);
 }
-}   // namespace ns_BSPlatform_BSBNetEnvironment_SetToCertification
 
 // @f4 0x1425b23b0
-namespace ns_BSPlatform_BSBNetEnvironment_SetToProduction {
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 
 extern uint64_t szProductionClientKey;
@@ -235,7 +228,6 @@ uint64_t BSPlatform_BSBNetEnvironment_SetToProduction(uint64_t self, uint64_t ab
     const uint64_t value22 = szProductionModsURL;
     return BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x60, value22, 0);
 }
-}   // namespace ns_BSPlatform_BSBNetEnvironment_SetToProduction
 
 // @f4 0x1425b2480
 namespace ns_BSPlatform_BSBNetEnvironment_ApplyINIOverrides {

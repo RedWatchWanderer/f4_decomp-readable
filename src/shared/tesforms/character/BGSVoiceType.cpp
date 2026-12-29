@@ -121,7 +121,6 @@ bool Voice::BGSVoiceType_Load(PluginFile* file){
 }   // namespace ns_BGSVoiceType_Load
 
 // @f4 0x1405a1540
-namespace ns_BGSVoiceType_QDefaultVoiceType {
 extern "C" {
     extern void* DefaultFemaleVoice_pForm;
     extern void* DefaultMaleVoice_pForm;
@@ -138,7 +137,6 @@ extern "C" void* BGSVoiceType_QDefaultVoiceType(uint32_t input)
 
     return result;
 }
-}   // namespace ns_BGSVoiceType_QDefaultVoiceType
 
 // @f4 0x1405a1560
 namespace ns_ConcreteFormFactory_BGSVoiceType_101_ctor {
@@ -216,7 +214,6 @@ void* DeleteConcreteFormFactoryOfBGSVoiceType(void* object, uint32_t flags) {
 }   // namespace ns_ConcreteFormFactory_BGSVoiceType_101_scalar_deleting_dtor
 
 // @f4 0x1405a16a0
-namespace ns_ConcreteObjectFormFactory_BGSVoiceType_101_48_5_scalar_deleting_dtor {
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_BGSVoiceType_101_vftable[];
 void IFormFactory_dtor(void* object);
@@ -238,7 +235,6 @@ void* DeleteConcreteObjectFormFactoryOfBGSVoiceType(void* object, uint32_t flags
     }
     return object;
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSVoiceType_101_48_5_scalar_deleting_dtor
 
 // @f4 0x1405a1710
 namespace ns_BGSVoiceType_scalar_deleting_dtor {
@@ -348,7 +344,6 @@ const char* BGSVoiceType_GetFormEditorID_Object::BGSVoiceType_GetFormEditorID() 
 }   // namespace ns_BGSVoiceType_GetFormEditorID
 
 // @f4 0x1405a1810
-namespace ns_ConcreteFormFactory_BGSVoiceType_101_GetFormID {
 enum class ENUM_FORM_ID : int32_t;
 template <class Form, ENUM_FORM_ID ID>
 class ConcreteFormFactory;
@@ -361,7 +356,6 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSVoiceType, kVTYP>*)
 {
     return kVTYP;
 }
-}   // namespace ns_ConcreteFormFactory_BGSVoiceType_101_GetFormID
 
 // @f4 0x1405a1820
 namespace ns_ConcreteFormFactory_BGSVoiceType_101_GetFormName {
@@ -480,7 +474,6 @@ void init_DefaultFemaleVoice()
 }   // namespace ns_init_DefaultFemaleVoice
 
 // @f4 0x1429d56b0
-namespace ns_init_DefaultMaleVoice {
 extern unsigned char DefaultMaleVoice[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -491,7 +484,6 @@ void init_DefaultMaleVoice()
     BGSDefaultObject_ctor(DefaultMaleVoice, "DefaultMaleVoice_DO", 0x65, "Default male voice type.");
     atexit_atonexit(atexit_DefaultMaleVoice);
 }
-}   // namespace ns_init_DefaultMaleVoice
 
 // @f4 0x1429d56f0
 namespace ns_init_sVoiceTypeFactory {
@@ -510,14 +502,12 @@ void init_sVoiceTypeFactory()
 }   // namespace ns_init_sVoiceTypeFactory
 
 // @f4 0x142b6e100
-namespace ns_atexit_DefaultFemaleVoice {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char DefaultFemaleVoice;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_DefaultFemaleVoice() { BGSDefaultObject_dtor(&DefaultFemaleVoice); }
-}   // namespace ns_atexit_DefaultFemaleVoice
 
 // @f4 0x142b6e110
 namespace ns_atexit_DefaultMaleVoice {

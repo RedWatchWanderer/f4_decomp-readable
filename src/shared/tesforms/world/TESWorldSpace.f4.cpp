@@ -3403,11 +3403,9 @@ SettingT<GameSettingCollection> fDragonLandingZoneClearRadius("fDragonLandingZon
 }   // namespace ns_atexit_fDragonLandingZoneClearRadius
 
 // @f4 0x142b6af90
-namespace ns_atexit_iPrefetchCellBufferSize {
 // src: PC_PDB_2019 0x1429ced90: iPrefetchCellBufferSize. One definition, two functions: its dynamic initializer 0x1429ced90 and its atexit
 // destructor 0x142b6af90.
 SettingT<INISettingCollection> iPrefetchCellBufferSize("iPrefetchCellBufferSize:General", 65536);
-}   // namespace ns_atexit_iPrefetchCellBufferSize
 
 // @f4 0x142b6b000
 namespace ns_atexit_sWorldSpaceFactory {

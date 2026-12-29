@@ -15,7 +15,6 @@
 #include "fields/hkpLimitedHingeConstraintData.h"
 
 // @f4 0x14192a690
-namespace ns_hkMath_quadReciprocalSquareRoot_hkpLimitedHingeConstraintData {
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hkpLimitedHingeConstraintData(const Vector4* vector)
 {
@@ -24,7 +23,6 @@ __m128 hkMath_quadReciprocalSquareRoot_hkpLimitedHingeConstraintData(const Vecto
     const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_hkpLimitedHingeConstraintData
 
 // @f4 0x14192a6c0
 namespace ns_hkpLimitedHingeConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag {
@@ -252,7 +250,6 @@ void hkpLimitedHingeConstraintData_setMotor(Object* apArg1, void* apArg2)
 }   // namespace ns_hkpLimitedHingeConstraintData_setMotor
 
 // @f4 0x14192ad30
-namespace ns_hkpLimitedHingeConstraintData_setMotorEnabled {
 void hkpLimitedHingeConstraintData_setMotorEnabled(int64_t self,uint64_t *runtimeIn,char isEnabled)
 {
   ((fields::hkpLimitedHingeConstraintData *)self)->m_atoms_m_angMotor_m_isEnabled_m_bool = isEnabled;
@@ -265,7 +262,6 @@ void hkpLimitedHingeConstraintData_setMotorEnabled(int64_t self,uint64_t *runtim
   }
   return;
 }
-}   // namespace ns_hkpLimitedHingeConstraintData_setMotorEnabled
 
 // @f4 0x14192ad70
 namespace ns_hkpLimitedHingeConstraintData_getType {
@@ -634,14 +630,12 @@ void hkpLimitedHingeConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, Ob
 }   // namespace ns_hkpLimitedHingeConstraintData_getRuntimeInfo
 
 // @f4 0x14192af40
-namespace ns_hkEnum_hkpConstraintAtom_AtomType_unsigned_short_ctor_hkpLimitedHingeConstraintData {
 // Writes a 16-bit value through the given pointer and returns the pointer.
 uint16_t* hkEnum_hkpConstraintAtom_AtomType_unsigned_short_ctor_hkpLimitedHingeConstraintData(uint16_t* dst, uint16_t value)
 {
     *dst = value;
     return dst;
 }
-}   // namespace ns_hkEnum_hkpConstraintAtom_AtomType_unsigned_short_ctor_hkpLimitedHingeConstraintData
 
 // @f4 0x14192af50
 namespace ns_hkEnum_hkpConstraintAtom_AtomType_unsigned_short_ctor_hkpLimitedHingeConstraintData_2 {
@@ -894,7 +888,6 @@ void hkpConstraintData::operator delete(void* p, size_t nbytes) {
 }   // namespace ns_hkpConstraintData_operator_delete
 
 // @f4 0x14192b280
-namespace ns_hkpLimitedHingeConstraintData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -908,7 +901,6 @@ void hkpLimitedHingeConstraintData_operator_delete(GameObject* object, uint64_t 
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkpLimitedHingeConstraintData_operator_delete
 
 // @f4 0x14192b2f0
 namespace ns_hkpConstraintData_scalar_deleting_dtor {

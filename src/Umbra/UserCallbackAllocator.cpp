@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x1428a3220
-namespace ns_Umbra_UserCallbackAllocator_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -16,7 +15,6 @@ void Umbra_UserCallbackAllocator_dtor(void* self)
 {
     *(void**)self = Umbra_Allocator_vftable;
 }
-}   // namespace ns_Umbra_UserCallbackAllocator_dtor
 
 // @f4 0x1428a34a0
 namespace ns_Umbra_UserCallbackAllocator_allocate {

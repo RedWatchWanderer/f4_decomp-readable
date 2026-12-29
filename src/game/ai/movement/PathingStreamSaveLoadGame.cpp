@@ -177,7 +177,6 @@ bool LocalPathingStreamLoadGame::PathingStreamLoadGame_DoRead_uchar(void* buffer
 }   // namespace ns_PathingStreamLoadGame_DoRead_uchar
 
 // @f4 0x140f3fba0
-namespace ns_PathingStreamLoadGame_DoRead_short {
 extern void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
 // src: REASONED reads the fixed-width record from the bound stream and reports success.
@@ -185,7 +184,6 @@ bool Read2BytesFromBoundStream(void* const* stream, void* destination) {
     BGSLoadGameBuffer_LoadDataEndian(stream[1], destination, 2, 2);
     return true;
 }
-}   // namespace ns_PathingStreamLoadGame_DoRead_short
 
 // @f4 0x140f3fbd0
 namespace ns_PathingStreamLoadGame_DoRead_ushort {
@@ -221,7 +219,6 @@ bool Read4BytesFromBoundStream(void* const* stream, void* destination) {
 }   // namespace ns_PathingStreamLoadGame_DoRead_uint
 
 // @f4 0x140f3fc60
-namespace ns_PathingStreamLoadGame_DoRead_int64 {
 extern void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
 // src: REASONED reads the fixed-width record from the bound stream and reports success.
@@ -229,7 +226,6 @@ bool Read8BytesFromBoundStream(void* const* stream, void* destination) {
     BGSLoadGameBuffer_LoadDataEndian(stream[1], destination, 8, 8);
     return true;
 }
-}   // namespace ns_PathingStreamLoadGame_DoRead_int64
 
 // @f4 0x140f3fc90
 namespace ns_PathingStreamLoadGame_DoRead_uint64 {
@@ -442,7 +438,6 @@ void BSPathingStreamWrite::PathingStreamSaveGame_dtor()
 }   // namespace ns_PathingStreamSaveGame_dtor
 
 // @f4 0x140f3fe50
-namespace ns_PathingStreamSaveGame_GetType {
 extern int icrc_PathingStreamSaveLoadGame_2;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -454,7 +449,6 @@ int PathingStreamSaveGame_GetType()
     }
     return icrc_PathingStreamSaveLoadGame_2;
 }
-}   // namespace ns_PathingStreamSaveGame_GetType
 
 // @f4 0x140f3fe90
 namespace ns_PathingStreamSaveGame_GetClassType {
@@ -792,7 +786,6 @@ uint8_t PathingStreamSaveGame_DoWrite_BSFixedString(uint64_t self, uint64_t arTe
 }   // namespace ns_PathingStreamSaveGame_DoWrite_BSFixedString
 
 // @f4 0x140f40290
-namespace ns_PathingStreamSaveGame_DoWritePathingRequest {
 // The thread-local pathing object at .tls offset 0x8d8.  src: reasoned name
 extern "C" { extern __declspec(thread) void* PathingStreamScrapMaps_pInstance; }
 
@@ -806,7 +799,6 @@ void PathingStreamSaveGame_DoWritePathingRequest(void* pThis, void* pArg)
     void* pObject = PathingStreamScrapMaps_pInstance;
     BSTPathingSmartPointerMap_Write(pObject ? pObject : NULL, pThis, pArg);
 }
-}   // namespace ns_PathingStreamSaveGame_DoWritePathingRequest
 
 // @f4 0x140f402c0
 namespace ns_PathingStreamSaveGame_DoWritePathingSolution {
@@ -1662,7 +1654,6 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_PathingStreamSaveLoadGame_2(Ent
 }   // namespace ns_BSTScatterTableKernel_GetAt_PathingStreamSaveLoadGame_2
 
 // @f4 0x140f41210
-namespace ns_BSTScatterTableBase_GetAtImpl_BSPathingSolution {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 bool BSTScatterTableBase_GetAtImpl_BSPathingSolution(const void* table, const uint32_t* key, uint64_t* outValue)
@@ -1694,7 +1685,6 @@ bool BSTScatterTableBase_GetAtImpl_BSPathingSolution(const void* table, const ui
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSPathingSolution
 
 // @f4 0x140f412b0
 namespace ns_BSTFactoryManager_GetFactory_BSPathingSolution {
@@ -2383,7 +2373,6 @@ void init_DEG_1_PathingStreamSaveLoadGame()
 }   // namespace ns_init_DEG_1_PathingStreamSaveLoadGame
 
 // @f4 0x142ab0120
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathingStreamSaveLoadGame {
 extern float DEG_15_PathingStreamSaveLoadGame;
 extern float fMaxAngleToConsiderForwardC_PathingStreamSaveLoadGame;
 
@@ -2391,7 +2380,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PathingStreamSaveLoadGa
 {
     fMaxAngleToConsiderForwardC_PathingStreamSaveLoadGame = DEG_15_PathingStreamSaveLoadGame;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathingStreamSaveLoadGame
 
 // @f4 0x142ab0140
 namespace ns_init_Movement_Constants_fSmallAngleS_PathingStreamSaveLoadGame {

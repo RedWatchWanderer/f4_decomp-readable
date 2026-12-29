@@ -184,7 +184,6 @@ bool TESRegionGrassObject_lambda_ce8513ff_operator_call(void*, void* entry)
 }   // namespace ns_TESRegionGrassObject_lambda_ce8513ff_operator_call
 
 // @f4 0x1402913c0
-namespace ns_TESRegionGrassObject_lambda_ce8513ff_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -194,7 +193,6 @@ bool TESRegionGrassObject_lambda_ce8513ff_helper_func_cdecl(void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_TESRegionGrassObject_lambda_ce8513ff_helper_func_cdecl
 
 // @f4 0x140291450
 namespace ns_TESRegionGrassObject_scalar_deleting_dtor {
@@ -303,12 +301,10 @@ void TESRegionGrassObject_SetParentTexture(UnkObject* self, void* value) {
 }   // namespace ns_TESRegionGrassObject_SetParentTexture
 
 // @f4 0x140291530
-namespace ns_TESRegionPoint_SetX {
 void TESRegionPoint_SetX(float* value, float source)
 {
     *value = source;
 }
-}   // namespace ns_TESRegionPoint_SetX
 
 // @f4 0x140291540
 namespace ns_TESRegionPoint_SetY {

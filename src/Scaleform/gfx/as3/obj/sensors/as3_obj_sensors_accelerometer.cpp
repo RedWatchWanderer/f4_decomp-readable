@@ -187,7 +187,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_sensors_Accelerometer_0(void* 
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_sensors_Accelerometer
 
 // @f4 0x142418750
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_fl_sensors {
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
 void* Scaleform_GFx_AS3_Value_operator_assign_fl_sensors(void* apThis)
@@ -195,10 +194,8 @@ void* Scaleform_GFx_AS3_Value_operator_assign_fl_sensors(void* apThis)
 	Scaleform_GFx_AS3_Value_Pick_Object(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_fl_sensors
 
 // @f4 0x142418780
-namespace ns_Scaleform_GFx_AS3_Value_Pick_fl_sensors {
 // Scaleform_GFx_AS3_Value_Pick_fl_sensors: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
@@ -209,7 +206,6 @@ void Scaleform_GFx_AS3_Value_Pick_fl_sensors(void* a_first, void* a_last, Less a
 {
     Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_fl_sensors
 
 // @f4 0x1424187a0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_sensors_Accelerometer_ctor {
@@ -622,7 +618,6 @@ Object* Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_scalar_deleting_dto
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_scalar_deleting_dtor
 
 // @f4 0x142418b00
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_sensors_Accelerometer_MakeInstance {
 uint64_t Scaleform_GFx_AS3_Traits_Alloc(uint64_t);
 uint64_t Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(uint64_t, uint64_t);
 uint64_t Scaleform_GFx_AS3_MovieRoot_AddToAccelerometers(uint64_t, uint64_t);
@@ -653,7 +648,6 @@ uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_sensors_Accelerometer_MakeInstance(
     *reinterpret_cast<uint64_t*>(arg1) = 0;
     return arg1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_sensors_Accelerometer_MakeInstance
 
 // @f4 0x142418ba0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_sensors_Accelerometer_MakeObject {
@@ -762,7 +756,6 @@ void DisplayObject::Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_addEven
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_addEventListener
 
 // @f4 0x142418c90
-namespace ns_Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_isSupportedGet {
 uint64_t Scaleform_GFx_MovieImpl_IsAccelerometerSupported(uint64_t);
 
 uint64_t Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_isSupportedGet(uint64_t self, uint64_t result)
@@ -775,7 +768,6 @@ uint64_t Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_isSupportedGet(uint6
     *reinterpret_cast<uint8_t*>(result) = static_cast<uint8_t>(callResult1);
     return callResult1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_isSupportedGet
 
 // @f4 0x142418cc0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_mutedGet {
@@ -876,7 +868,6 @@ void Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_setRequestedUpdateInte
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_setRequestedUpdateInterval
 
 // @f4 0x142b37cf0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Sensors_All {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -887,7 +878,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Sensors_All
 
 // @f4 0x142b37d30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_sensors_Accelerometer {

@@ -954,8 +954,6 @@ SettingT<INISettingCollection> uPlayBinkMenuSkipWindow("uPlayBinkMenuSkipWindow:
 }   // namespace ns_init_uPlayBinkMenuSkipWindow
 
 // @f4 0x142bcfad0
-namespace ns_atexit_uPlayBinkMenuSkipWindow {
 // src: PC_PDB_2019 0x142a89e10: uPlayBinkMenuSkipWindow. One definition, two functions: its dynamic initializer 0x142a89e10 and its atexit
 // destructor 0x142bcfad0.
 SettingT<INISettingCollection> uPlayBinkMenuSkipWindow("uPlayBinkMenuSkipWindow:Interface", 3000u);
-}   // namespace ns_atexit_uPlayBinkMenuSkipWindow

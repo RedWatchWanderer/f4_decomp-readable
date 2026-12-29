@@ -933,7 +933,6 @@ extern "C" Obj* BSGraphics_Renderer_TextureDegrade(Obj* self, Obj* obj, uint32_t
 }   // namespace ns_BSGraphics_Renderer_TextureDegrade
 
 // @f4 0x141d365e0
-namespace ns_BSGraphics_BitsPerPixel {
 // Returns the number of bits per pixel of a DXGI format, or 0 for an unknown one.
 size_t BSGraphics_BitsPerPixel(int format)
 {
@@ -1056,7 +1055,6 @@ size_t BSGraphics_BitsPerPixel(int format)
         return 0;
     }
 }
-}   // namespace ns_BSGraphics_BitsPerPixel
 
 // @f4 0x141d366d0
 namespace ns_BSGraphics_GetMipSizes {
@@ -2505,7 +2503,6 @@ bool BSGraphicsRenderer_Resources_lambda_1191c119_operator_call(void* context, M
 }   // namespace ns_BSGraphicsRenderer_Resources_lambda_1191c119_operator_call
 
 // @f4 0x141d37e20
-namespace ns_BSGraphicsRenderer_Resources_lambda_1191c119_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSTextureDB(void* list, ManagedObject* object);
@@ -2522,7 +2519,6 @@ bool BSGraphicsRenderer_Resources_lambda_1191c119_helper_func_cdecl(ManagedObjec
     }
     return true;
 }
-}   // namespace ns_BSGraphicsRenderer_Resources_lambda_1191c119_helper_func_cdecl
 
 // @f4 0x141d37ee0
 namespace ns_DirectX_IsSRGB {

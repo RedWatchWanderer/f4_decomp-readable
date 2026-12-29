@@ -1555,8 +1555,6 @@ SettingT<INISettingCollection> iPostProcessMillisecondsLoadingQueuedPriority("iP
 }   // namespace ns_atexit_iPostProcessMillisecondsLoadingQueuedPriority
 
 // @f4 0x142bfe4a0
-namespace ns_atexit_iPostProcessTaskWarningMilliseconds {
 // src: PC_PDB_2019 0x142af4580: iPostProcessTaskWarningMilliseconds. One definition, two functions: its dynamic initializer 0x142af4580 and its atexit
 // destructor 0x142bfe4a0.
 SettingT<INISettingCollection> iPostProcessTaskWarningMilliseconds("iPostProcessTaskWarningMilliseconds:BackgroundLoad", 20);
-}   // namespace ns_atexit_iPostProcessTaskWarningMilliseconds

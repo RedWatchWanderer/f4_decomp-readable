@@ -398,14 +398,12 @@ void ImageSpaceEffectVLSLight_SetShadowLight(LightParameters *out, LightVolume *
 }   // namespace ns_ImageSpaceEffectVLSLight_SetShadowLight
 
 // @f4 0x1428d8870
-namespace ns_ImageSpaceEffectVLSLight_SetNewFrame {
 extern unsigned char ImageSpaceEffectVLSLight_bNewFrame;
 
 void ImageSpaceEffectVLSLight_SetNewFrame()
 {
     ImageSpaceEffectVLSLight_bNewFrame = 1;
 }
-}   // namespace ns_ImageSpaceEffectVLSLight_SetNewFrame
 
 // @f4 0x1428d8880
 namespace ns_ImageSpaceEffectVLS_ctor {
@@ -487,17 +485,14 @@ void DestroyImageSpaceEffectVLS(ImageSpaceEffectVLS_Object* effect)
 }   // namespace ns_ImageSpaceEffectVLS_dtor
 
 // @f4 0x1428d8930
-namespace ns_ImageSpaceEffectVLS_IsActive {
 extern uint8_t ImageSpaceEffectVLS_bEnable;
 
 uint32_t ImageSpaceEffectVLS_IsActive()
 {
     return ImageSpaceEffectVLS_bEnable;
 }
-}   // namespace ns_ImageSpaceEffectVLS_IsActive
 
 // @f4 0x1428d8940
-namespace ns_ImageSpaceEffectVLS_SetEnabled {
 extern uint8_t ImageSpaceEffectVLS_bEnable;
 
 uint32_t ImageSpaceEffectVLS_SetEnabled(uint8_t value)
@@ -506,10 +501,8 @@ uint32_t ImageSpaceEffectVLS_SetEnabled(uint8_t value)
     ImageSpaceEffectVLS_bEnable = value;
     return previous;
 }
-}   // namespace ns_ImageSpaceEffectVLS_SetEnabled
 
 // @f4 0x1428d8cc0
-namespace ns_ImageSpaceEffectVLS_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -529,10 +522,8 @@ void* ImageSpaceEffectVLS_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_ImageSpaceEffectVLS_scalar_deleting_dtor
 
 // @f4 0x1428d8d20
-namespace ns_ImageSpaceEffectVLSLight_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -552,4 +543,3 @@ void* ImageSpaceEffectVLSLight_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_ImageSpaceEffectVLSLight_scalar_deleting_dtor

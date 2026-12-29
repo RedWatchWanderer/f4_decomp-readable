@@ -230,8 +230,6 @@ SettingT<GameSettingCollection> fHitCasterSizeLarge("fHitCasterSizeLarge", 24.0f
 }   // namespace ns_atexit_fHitCasterSizeLarge
 
 // @f4 0x142b703b0
-namespace ns_atexit_fHitCasterSizeSmall {
 // src: PC_PDB_2019 0x1429d96a0: fHitCasterSizeSmall. One definition, two functions: its dynamic initializer 0x1429d96a0 and its atexit
 // destructor 0x142b703b0.
 SettingT<GameSettingCollection> fHitCasterSizeSmall("fHitCasterSizeSmall", 12.0f);
-}   // namespace ns_atexit_fHitCasterSizeSmall

@@ -385,7 +385,6 @@ void BSTreeNode::SaveBinary(NiStream* stream)
 }   // namespace ns_BSTreeNode_SaveBinary
 
 // @f4 0x1427d41c0
-namespace ns_BSTreeNode_IsEqual {
 void BSLeafAnimNode_IsEqual();
 
 void BSTreeNode_IsEqual(void)
@@ -393,7 +392,6 @@ void BSTreeNode_IsEqual(void)
     BSLeafAnimNode_IsEqual();
     return;
 }
-}   // namespace ns_BSTreeNode_IsEqual
 
 // @f4 0x1427d41d0
 namespace ns_BSTreeNode_CreateObject {
@@ -529,7 +527,6 @@ BSTreeNode::BSTreeNode() throw() : first(0), second(0)
 }   // namespace ns_BSTreeNode_ctor_NiNode
 
 // @f4 0x1427d44b0
-namespace ns_BSTreeNode_OnVisible {
 void BSLeafAnimNode_OnVisible();
 
 void BSTreeNode_OnVisible(void)
@@ -537,7 +534,6 @@ void BSTreeNode_OnVisible(void)
     BSLeafAnimNode_OnVisible();
     return;
 }
-}   // namespace ns_BSTreeNode_OnVisible
 
 // @f4 0x1427d44c0
 namespace ns_BSTreeNode_KillSkinnedTreeData {
@@ -764,7 +760,6 @@ void CreateNS_BSTreeNode_Create()
 }   // namespace ns_CreateNS_BSTreeNode_Create
 
 // @f4 0x1427d47b0
-namespace ns_FindFirstBoneWithCollision {
 void BSVisit_TraverseScenegraphNodes_DoFindBoneWithCollision(void* object, void*** slot);
 
 // Asks BSVisit_TraverseScenegraphNodes_DoFindBoneWithCollision for a pointer through a pointer to it, starting from null.
@@ -775,7 +770,6 @@ void* FindFirstBoneWithCollision(void* object)
     BSVisit_TraverseScenegraphNodes_DoFindBoneWithCollision(object, &slot);
     return value;
 }
-}   // namespace ns_FindFirstBoneWithCollision
 
 // @f4 0x1427d47e0
 namespace ns_BSTArray_CopyTo_NiAVObject {
@@ -1062,7 +1056,6 @@ int Owner::DoFindBones_operator_call(Node* node)
 }   // namespace ns_DoFindBones_operator_call
 
 // @f4 0x1427d4c80
-namespace ns_BSTreeNode_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, unsigned char);
@@ -1082,7 +1075,6 @@ void* BSTreeNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSTreeNode_scalar_deleting_dtor
 
 // @f4 0x1427d4ce0
 namespace ns_BSTreeNode_GetRTTI {
@@ -1184,7 +1176,6 @@ void* BSTArray_NiAVObject_BSTArrayHeapAllocator_begin_BSTreeNode(Source* self, v
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_begin_BSTreeNode
 
 // @f4 0x1427d4da0
-namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_end_BSTreeNode {
 extern "C" uint64_t* BSTArray_NiAVObject_BSTArrayHeapAllocator_end_BSTreeNode(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -1198,7 +1189,6 @@ extern "C" uint64_t* BSTArray_NiAVObject_BSTArrayHeapAllocator_end_BSTreeNode(So
 
     return dest;
 }
-}   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_end_BSTreeNode
 
 // @f4 0x142b4ad60
 namespace ns_init_BSTreeNode_ms_RTTI {
@@ -1216,7 +1206,6 @@ void init_BSTreeNode_ms_RTTI()
 }   // namespace ns_init_BSTreeNode_ms_RTTI
 
 // @f4 0x142c08990
-namespace ns_atexit_BSTreeNode_fLeafAnimDampenDistEnd {
 
 
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
@@ -1233,7 +1222,6 @@ void DestroyINIPrefSetting_fLeafAnimDampenDistEnd_Display()
 	SettingT_INIPrefSettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&BSTreeNode_fLeafAnimDampenDistEnd));
 	Setting_dtor(&BSTreeNode_fLeafAnimDampenDistEnd);
 }
-}   // namespace ns_atexit_BSTreeNode_fLeafAnimDampenDistEnd
 
 // @f4 0x142c089d0
 namespace ns_atexit_BSTreeNode_fLeafAnimDampenDistStart {

@@ -24,7 +24,6 @@ void bnet_impl_AsyncOperation_dtor(void* self)
 }   // namespace ns_bnet_impl_AsyncOperation_dtor
 
 // @f4 0x14264b970
-namespace ns_bnet_impl_AsyncOperation_ctor {
 extern unsigned char bnet_impl_AsyncOperation_vftable[];
 extern std::atomic<uint64_t> bnet_OperationIdProvider_s_nextId;
 
@@ -35,4 +34,3 @@ uint64_t bnet_impl_AsyncOperation_ctor(uint64_t arg1)
     *reinterpret_cast<uint64_t*>(arg1 + 0x8) = atomicValue2;
     return arg1;
 }
-}   // namespace ns_bnet_impl_AsyncOperation_ctor

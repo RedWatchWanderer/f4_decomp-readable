@@ -8,7 +8,6 @@
 #include <cstring>
 
 // @f4 0x1425e9710
-namespace ns_bnet_impl_IPool_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -19,4 +18,3 @@ void bnet_impl_IPool_dtor(void* self)
 {
     *(void**)self = bnet_impl_IPool_vftable;
 }
-}   // namespace ns_bnet_impl_IPool_dtor

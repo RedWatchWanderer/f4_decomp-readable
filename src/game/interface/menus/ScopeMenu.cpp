@@ -1344,7 +1344,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ScopeM
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ScopeMenu
 
 // @f4 0x142a8a5a0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ScopeMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1352,7 +1351,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ScopeMenu
 
 // @f4 0x142a8a5b0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ScopeMenu {
@@ -1438,7 +1436,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ScopeMenu()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ScopeMenu
 
 // @f4 0x142a8a680
-namespace ns_init_bhkConvert_fBS2HkScaleSC_ScopeMenu {
 extern float fHk2BSScaleSC_ScopeMenu;
 extern float fBS2HkScaleSC_ScopeMenu;
 
@@ -1447,7 +1444,6 @@ void init_bhkConvert_fBS2HkScaleSC_ScopeMenu()
 {
     fBS2HkScaleSC_ScopeMenu = 1.0f / fHk2BSScaleSC_ScopeMenu;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ScopeMenu
 
 // @f4 0x142a8a6a0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ScopeMenu {
@@ -1552,13 +1548,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ScopeMenu
 
 // @f4 0x142bcfe70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScopeMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScopeMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScopeMenu
 
 // @f4 0x142bcfe80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ScopeMenu {

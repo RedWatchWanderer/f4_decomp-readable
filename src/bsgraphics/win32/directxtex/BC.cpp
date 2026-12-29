@@ -6,7 +6,6 @@
 #include <windows.h>
 
 // @f4 0x141d55550
-namespace ns_DirectX_D3DXDecodeBC1 {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void DirectX_DecodeBC1();
 
@@ -15,7 +14,6 @@ void DirectX_D3DXDecodeBC1(void)
     DirectX_DecodeBC1();
     return;
 }
-}   // namespace ns_DirectX_D3DXDecodeBC1
 
 // @f4 0x141d559b0
 namespace ns_DirectX_D3DXEncodeBC1 {

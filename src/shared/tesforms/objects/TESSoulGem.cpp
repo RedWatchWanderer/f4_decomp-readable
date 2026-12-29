@@ -751,7 +751,6 @@ void* DeleteConcreteObjectFormFactoryOfTESSoulGem(void* object, uint32_t flags) 
 }   // namespace ns_ConcreteObjectFormFactory_TESSoulGem_54_97_9_scalar_deleting_dtor
 
 // @f4 0x14035be00
-namespace ns_TESSoulGem_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -772,7 +771,6 @@ void* TESSoulGem_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_TESSoulGem_scalar_deleting_dtor
 
 // @f4 0x14035be60
 namespace ns_ConcreteFormFactory_TESSoulGem_54_Create {
@@ -862,7 +860,6 @@ void* ConcreteObjectFormFactory_TESSoulGem_54_97_9_GetObjectName(UnkObject* self
 }   // namespace ns_ConcreteObjectFormFactory_TESSoulGem_54_97_9_GetObjectName
 
 // @f4 0x14035bef0
-namespace ns_ConcreteObjectFormFactory_TESSoulGem_54_97_9_GetObjectType {
 class TESSoulGem;
 
 template <class Form, unsigned FormType, unsigned ObjectType, unsigned ObjectCategory>
@@ -878,7 +875,6 @@ unsigned ConcreteObjectFormFactory<TESSoulGem, 54, 97, 9>::GetObjectType() const
 {
     return 97;
 }
-}   // namespace ns_ConcreteObjectFormFactory_TESSoulGem_54_97_9_GetObjectType
 
 // @f4 0x1429ca3d0
 namespace ns_init_TESSoulGem_iSoulLevelValueCommon {

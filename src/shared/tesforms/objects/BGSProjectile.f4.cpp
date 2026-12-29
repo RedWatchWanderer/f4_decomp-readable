@@ -325,11 +325,9 @@ SettingT<GameSettingCollection> fArrowWobbleCurve("fArrowWobbleCurve", 1.0f);
 }   // namespace ns_init_fArrowWobbleCurve
 
 // @f4 0x1429c2450
-namespace ns_init_fArrowWobbleDuration {
 // src: PC_PDB_2019 0x1429c2450: fArrowWobbleDuration. One definition, two functions: its dynamic initializer 0x1429c2450 and its atexit
 // destructor 0x142b63520.
 SettingT<GameSettingCollection> fArrowWobbleDuration("fArrowWobbleDuration", 1.0f);
-}   // namespace ns_init_fArrowWobbleDuration
 
 // @f4 0x1429c24c0
 namespace ns_init_fArrowWobblePeriod {
@@ -339,11 +337,9 @@ SettingT<GameSettingCollection> fArrowWobblePeriod("fArrowWobblePeriod", 0.05f);
 }   // namespace ns_init_fArrowWobblePeriod
 
 // @f4 0x1429c2550
-namespace ns_init_fDefaultRelaunchInterval {
 // src: PC_PDB_2019 0x1429c2550: fDefaultRelaunchInterval. One definition, two functions: its dynamic initializer 0x1429c2550 and its atexit
 // destructor 0x142b635a0.
 SettingT<GameSettingCollection> fDefaultRelaunchInterval("fDefaultRelaunchInterval", 0.25f);
-}   // namespace ns_init_fDefaultRelaunchInterval
 
 // @f4 0x142b634a0
 namespace ns_atexit_fArrowWobbleAmplitude {
@@ -353,11 +349,9 @@ SettingT<GameSettingCollection> fArrowWobbleAmplitude("fArrowWobbleAmplitude", 0
 }   // namespace ns_atexit_fArrowWobbleAmplitude
 
 // @f4 0x142b634e0
-namespace ns_atexit_fArrowWobbleCurve {
 // src: PC_PDB_2019 0x1429c23e0: fArrowWobbleCurve. One definition, two functions: its dynamic initializer 0x1429c23e0 and its atexit
 // destructor 0x142b634e0.
 SettingT<GameSettingCollection> fArrowWobbleCurve("fArrowWobbleCurve", 1.0f);
-}   // namespace ns_atexit_fArrowWobbleCurve
 
 // @f4 0x142b63520
 namespace ns_atexit_fArrowWobbleDuration {
@@ -367,11 +361,9 @@ SettingT<GameSettingCollection> fArrowWobbleDuration("fArrowWobbleDuration", 1.0
 }   // namespace ns_atexit_fArrowWobbleDuration
 
 // @f4 0x142b63560
-namespace ns_atexit_fArrowWobblePeriod {
 // src: PC_PDB_2019 0x1429c24c0: fArrowWobblePeriod. One definition, two functions: its dynamic initializer 0x1429c24c0 and its atexit
 // destructor 0x142b63560.
 SettingT<GameSettingCollection> fArrowWobblePeriod("fArrowWobblePeriod", 0.05f);
-}   // namespace ns_atexit_fArrowWobblePeriod
 
 // @f4 0x142b635a0
 namespace ns_atexit_fDefaultRelaunchInterval {

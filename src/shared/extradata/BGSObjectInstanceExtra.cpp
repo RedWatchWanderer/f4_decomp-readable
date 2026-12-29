@@ -1413,9 +1413,7 @@ int BGSObjectInstanceExtra_lambda_98c87c67_operator_call(uint32_t** reference, E
 }   // namespace ns_BGSObjectInstanceExtra_lambda_98c87c67_operator_call
 
 // @f4 0x14003dc70
-namespace ns_BGSObjectInstanceExtra_lambda_245b20c0_ctor {
 void* BGSObjectInstanceExtra_lambda_245b20c0_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BGSObjectInstanceExtra_lambda_245b20c0_ctor
 
 // @f4 0x14003dc80
 namespace ns_BGSObjectInstanceExtra_lambda_245b20c0_operator_call {
@@ -2822,7 +2820,6 @@ __int64 BGSObjectInstanceExtraVisitConnectPoint(VisitorState* state, ObjectNet* 
 }   // namespace ns_BGSObjectInstanceExtra_lambda_26eedc1a_operator_call
 
 // @f4 0x14003f040
-namespace ns_BGSObjectInstanceExtra_lambda_3b22b1ed_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -2835,7 +2832,6 @@ bool BGSObjectInstanceExtra_lambda_3b22b1ed_operator_call(const uint32_t& key, v
     }
     return false;
 }
-}   // namespace ns_BGSObjectInstanceExtra_lambda_3b22b1ed_operator_call
 
 // @f4 0x14003f0c0
 namespace ns_BGSObjectInstanceExtra_lambda_632b08b6_operator_call {
@@ -2962,7 +2958,6 @@ bool BGSObjectInstanceExtra_lambda_57746641_operator_call(void*, void* entry)
 }   // namespace ns_BGSObjectInstanceExtra_lambda_57746641_operator_call
 
 // @f4 0x14003f370
-namespace ns_BGSObjectInstanceExtra_lambda_57746641_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -2972,7 +2967,6 @@ bool BGSObjectInstanceExtra_lambda_57746641_helper_func_cdecl(void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_BGSObjectInstanceExtra_lambda_57746641_helper_func_cdecl
 
 // @f4 0x14003f3e0
 namespace ns_BGSObjectInstanceExtra_lambda_d8bea1b9_operator_call {
@@ -4578,7 +4572,6 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_124de6a3(Holder* holder, uint64_t 
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_124de6a3
 
 // @f4 0x140040690
-namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_2aa840da {
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_2ce7cdb6(void*, void*);
 
 // Second argument points at an 8-byte value the callee reads.
@@ -4589,7 +4582,6 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_2aa840da(void* owner, void* value)
     void* saved = value;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_5b40e9bd(owner, &saved);
 }
-}   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_2aa840da
 
 // @f4 0x1400406b0
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_5c8d6db0 {
@@ -4712,7 +4704,6 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_c05dacfe(void* object, void* value
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_c05dacfe
 
 // @f4 0x140040790
-namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_c56f24c2 {
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_01bd8345(void*, void*);
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_2ce7cdb6(void*, void*);
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_43a69a45(void*, void*);
@@ -4730,7 +4721,6 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_c56f24c2(void* owner, void* value)
     void* saved = value;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_16ba4b32(owner, &saved);
 }
-}   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_c56f24c2
 
 // @f4 0x1400407b0
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_d88ac1c4 {
@@ -7236,7 +7226,6 @@ TaggedScrapArray::TaggedScrapArray() : flags(0), tag(0), status(0)
 }   // namespace ns_INSTANCE_FILTER_ctor_BGSObjectInstanceExtra
 
 // @f4 0x140042530
-namespace ns_BGSMod_Attachment_LoadData_ctor {
 struct ReferenceRegistry;
 struct RegistrySharedState;
 extern ReferenceRegistry* BGSMod_Attachment_LoadDataT_100_ctor(ReferenceRegistry* registry, void* source,
@@ -7249,7 +7238,6 @@ ReferenceRegistry* InitializeReferenceRegistry(ReferenceRegistry* registry, void
     BGSMod_Attachment_LoadDataT_100_ctor(registry, source, shared, context, storage);
     return registry;
 }
-}   // namespace ns_BGSMod_Attachment_LoadData_ctor
 
 // @f4 0x1400425b0
 namespace ns_BSScrapArray_BGSKeyword_dtor_BGSObjectInstanceExtra {
@@ -7993,12 +7981,10 @@ Obj* BSTArrayIterator_ModDamageData_operator_inc(Obj* self) { self->m_value += 0
 }   // namespace ns_BSTArrayIterator_ModDamageData_operator_inc
 
 // @f4 0x140042c80
-namespace ns_ArrayEqualFunctor_BGSKeyword_BGSKeyword_operator_call_BGSObjectInstanceExtra {
 bool ArrayEqualFunctor_BGSKeyword_BGSKeyword_operator_call_BGSObjectInstanceExtra(void* apThis, void** appLeft, void** appRight)
 {
 	return *appLeft == *appRight;
 }
-}   // namespace ns_ArrayEqualFunctor_BGSKeyword_BGSKeyword_operator_call_BGSObjectInstanceExtra
 
 // @f4 0x140042c90
 namespace ns_ArrayEqualFunctor_operator_call_BGSMod {
@@ -8409,7 +8395,6 @@ int FormatTextBuffer(char* output, size_t capacity, const char* format, ...)
 }   // namespace ns_BSsprintf
 
 // @f4 0x140043210
-namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_Clear_BGSObjectInstanceExtra {
 extern "C" void BSScrapArrayAllocator_Deallocate(void* p);
 
 void BSTArray_BGSKeyword_BSScrapArrayAllocator_Clear_BGSObjectInstanceExtra(void* self, bool flag)
@@ -8419,7 +8404,6 @@ void BSTArray_BGSKeyword_BSScrapArrayAllocator_Clear_BGSObjectInstanceExtra(void
         *(uint32_t*)((char*)self + 0x18) = 0;
     }
 }
-}   // namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_Clear_BGSObjectInstanceExtra
 
 // @f4 0x140043240
 namespace ns_BSTArray_BGSMod_Container_BSScrapArrayAllocator_Clear {
@@ -8844,11 +8828,9 @@ unsigned Actor_IsPlayerTeammate(const Record* self)
 }   // namespace ns_Actor_IsPlayerTeammate
 
 // @f4 0x140043a30
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSKeyword_BGSAttachParentArray {
 void BSTScatterTableKernel_NoOpFunctor_BGSKeyword_BGSAttachParentArray()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSKeyword_BGSAttachParentArray
 
 // @f4 0x140043a40
 namespace ns_BGSMod_Container_PropertyMods {
@@ -9286,13 +9268,11 @@ void* BSTSingletonSDMBase_QInstancePtr_ProcessLists()
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_ProcessLists
 
 // @f4 0x140043c60
-namespace ns_BSTScatterTableDefaultKVStorage_BGSKeyword_BGSAttachParentArray_QKey {
 // Returns the given object unchanged.
 void* BSTScatterTableDefaultKVStorage_BGSKeyword_BGSAttachParentArray_QKey(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BGSKeyword_BGSAttachParentArray_QKey
 
 // @f4 0x140043c70
 namespace ns_BSTScatterTableEntry_QKey_BGSKeyword_BGSAttachParentArray {
@@ -9865,7 +9845,6 @@ bool BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra_2(HashTable* table, Hash
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra_2
 
 // @f4 0x140044370
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSObjectInstanceExtra_2 {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSKeyword_BGSAttachParentArray(HashMap* map);
@@ -9879,7 +9858,6 @@ void BSTScatterTableBase_SetAtImpl_BGSObjectInstanceExtra_2(HashMap* map, void**
     while (!BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_BGSKeyword_BGSAttachParentArray(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSObjectInstanceExtra_2
 
 // @f4 0x140044460
 namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_SetSize {
@@ -10133,7 +10111,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSObjectInstanceExtra
 
 // @f4 0x1429a26c0
-namespace ns_init_Movement_Constants_fSmallAngleS_BGSObjectInstanceExtra {
 extern float DEG_1_BGSObjectInstanceExtra;
 extern float fSmallAngleS_BGSObjectInstanceExtra;
 
@@ -10141,7 +10118,6 @@ void init_Movement_Constants_fSmallAngleS_BGSObjectInstanceExtra()
 {
     fSmallAngleS_BGSObjectInstanceExtra = DEG_1_BGSObjectInstanceExtra;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSObjectInstanceExtra
 
 // @f4 0x1429a26e0
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSObjectInstanceExtra {

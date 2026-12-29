@@ -1507,11 +1507,9 @@ SettingT<INISettingCollection> bDialogueActiveRefRequired("bDialogueActiveRefReq
 }   // namespace ns_init_bDialogueActiveRefRequired
 
 // @f4 0x142a9abd0
-namespace ns_init_bDialogueSwingCameraNewPlayerInput {
 // src: PC_PDB_2019 0x142a9abd0: bDialogueSwingCameraNewPlayerInput. One definition, two functions: its dynamic initializer 0x142a9abd0 and its atexit
 // destructor 0x142bd73a0.
 SettingT<INISettingCollection> bDialogueSwingCameraNewPlayerInput("bDialogueSwingCameraNewPlayerInput:Dialogue", false);
-}   // namespace ns_init_bDialogueSwingCameraNewPlayerInput
 
 // @f4 0x142a9ac30
 namespace ns_init_bDialogueUseFrustrumCheckNotPick {
@@ -1521,11 +1519,9 @@ SettingT<INISettingCollection> bDialogueUseFrustrumCheckNotPick("bDialogueUseFru
 }   // namespace ns_init_bDialogueUseFrustrumCheckNotPick
 
 // @f4 0x142bd7360
-namespace ns_atexit_bDialogueActiveRefRequired {
 // src: PC_PDB_2019 0x142a9ab70: bDialogueActiveRefRequired. One definition, two functions: its dynamic initializer 0x142a9ab70 and its atexit
 // destructor 0x142bd7360.
 SettingT<INISettingCollection> bDialogueActiveRefRequired("bDialogueActiveRefRequired:Dialogue", true);
-}   // namespace ns_atexit_bDialogueActiveRefRequired
 
 // @f4 0x142bd73a0
 namespace ns_atexit_bDialogueSwingCameraNewPlayerInput {
@@ -1535,8 +1531,6 @@ SettingT<INISettingCollection> bDialogueSwingCameraNewPlayerInput("bDialogueSwin
 }   // namespace ns_atexit_bDialogueSwingCameraNewPlayerInput
 
 // @f4 0x142bd73e0
-namespace ns_atexit_bDialogueUseFrustrumCheckNotPick {
 // src: PC_PDB_2019 0x142a9ac30: bDialogueUseFrustrumCheckNotPick. One definition, two functions: its dynamic initializer 0x142a9ac30 and its atexit
 // destructor 0x142bd73e0.
 SettingT<INISettingCollection> bDialogueUseFrustrumCheckNotPick("bDialogueUseFrustrumCheckNotPick:Dialogue", true);
-}   // namespace ns_atexit_bDialogueUseFrustrumCheckNotPick

@@ -162,7 +162,6 @@ bool FilePathUtilities::SplitExt(const char* apFilePath, BSStaticStringT<260>& a
 }   // namespace ns_FilePathUtilities_SplitExt
 
 // @f4 0x141b459d0
-namespace ns_FilePathUtilities_NormPath {
 extern char str_empty;
 
 void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void* dest, const char* src, int flags);
@@ -250,7 +249,6 @@ bool FilePathUtilities_NormPath(const char* path, void* dest, bool backslash)
     BSStringT_char_260_FixedLengthMemoryManagementPol_Set(dest, buffer, 0);
     return ok;
 }
-}   // namespace ns_FilePathUtilities_NormPath
 
 // @f4 0x141b45e10
 namespace ns_FindLastSlash {

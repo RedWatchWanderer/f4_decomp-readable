@@ -45,7 +45,6 @@ bool CombatAIFormulas_Ranged_lambda_3917b636_operator_call(unsigned int* apValue
 }   // namespace ns_CombatAIFormulas_Ranged_lambda_3917b636_operator_call
 
 // @f4 0x14123f520
-namespace ns_CombatAIFormulas_Ranged_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -62,7 +61,6 @@ bool CombatAIFormulas_Ranged_lambda_4b841932_operator_call(void* context, Manage
     }
     return true;
 }
-}   // namespace ns_CombatAIFormulas_Ranged_lambda_4b841932_operator_call
 
 // @f4 0x14123f610
 namespace ns_CombatAIFormulas_CalcRangedBowAttackChance {
@@ -1594,7 +1592,6 @@ float CombatAIFormulas::CalcRangedGunRecoil(Actor* actor, const BGSObjectInstanc
 }   // namespace ns_CombatAIFormulas_CalcRangedGunRecoil
 
 // @f4 0x141240610
-namespace ns_CombatAIFormulas_CalcRangedGunReloadBehindCoverChance {
 extern "C" float CombatAIFormulas_CalcModifiedDefensiveMultOffset();
 extern "C" void CombatAIFormulas_Interpolate_3(float, float, float, float);
 
@@ -1606,7 +1603,6 @@ void CombatAIFormulas_CalcRangedGunReloadBehindCoverChance()
 {
     CombatAIFormulas_Interpolate_3(CombatAIFormulas_CalcModifiedDefensiveMultOffset(), fCombatRangedGunReloadBehindCoverChanceMin_uValue_str, fCombatRangedGunReloadBehindCoverChanceMid_uValue_str, fCombatRangedGunReloadBehindCoverChanceMax_uValue_str);
 }
-}   // namespace ns_CombatAIFormulas_CalcRangedGunReloadBehindCoverChance
 
 // @f4 0x141240640
 namespace ns_CombatAIFormulas_CalcTimeUntilReload_CombatAIFormulas_Ranged {
@@ -1814,7 +1810,6 @@ float CombatAIFormulas_CalcRangedThrowChance()
 }   // namespace ns_CombatAIFormulas_CalcRangedThrowChance
 
 // @f4 0x141240a00
-namespace ns_CombatAIFormulas_CalcRangedGrenadeThrowChance {
 extern float fCombatRangedGrenadeThrowChanceMin_uValue_str;
 extern float fCombatRangedGrenadeThrowChanceMax_uValue_str;
 
@@ -1825,7 +1820,6 @@ float CombatAIFormulas_CalcRangedGrenadeThrowChance()
 {
     return LerpByFactor(CombatAIFormulas_CalcModifiedOffensiveMult(), fCombatRangedGrenadeThrowChanceMin_uValue_str, fCombatRangedGrenadeThrowChanceMax_uValue_str);
 }
-}   // namespace ns_CombatAIFormulas_CalcRangedGrenadeThrowChance
 
 // @f4 0x141240a40
 namespace ns_CombatAIFormulas_Ranged_lambda_9030f98b_operator_call {
@@ -1841,7 +1835,6 @@ int CombatAIFormulas_Ranged_lambda_9030f98b_operator_call(Target** slot)
 }   // namespace ns_CombatAIFormulas_Ranged_lambda_9030f98b_operator_call
 
 // @f4 0x141240a70
-namespace ns_CombatAIFormulas_Ranged_lambda_a298c9eb_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
@@ -1851,7 +1844,6 @@ int CombatAIFormulas_Ranged_lambda_a298c9eb_operator_call(Target** slot)
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_CombatAIFormulas_Ranged_lambda_a298c9eb_operator_call
 
 // @f4 0x141240a90
 namespace ns_ShouldUseBurstFire {
@@ -1915,7 +1907,6 @@ bool CombatAIFormulas_Ranged_lambda_8e161735_operator_call(HandleOwner* owner, v
 }   // namespace ns_CombatAIFormulas_Ranged_lambda_8e161735_operator_call
 
 // @f4 0x141240c00
-namespace ns_CombatAIFormulas_Ranged_lambda_30c6048b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -1925,7 +1916,6 @@ bool CombatAIFormulas_Ranged_lambda_30c6048b_operator_call(unsigned int* apValue
 		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_CombatAIFormulas_Ranged_lambda_30c6048b_operator_call
 
 // @f4 0x141240c90
 namespace ns_CombatAIFormulas_Ranged_lambda_c1c1bb87_operator_call {
@@ -1941,7 +1931,6 @@ bool CombatAIFormulas_Ranged_lambda_c1c1bb87_operator_call(void*, void** handle)
 }   // namespace ns_CombatAIFormulas_Ranged_lambda_c1c1bb87_operator_call
 
 // @f4 0x141240cb0
-namespace ns_CombatAIFormulas_Ranged_lambda_c1c1bb87_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -1950,7 +1939,6 @@ bool CombatAIFormulas_Ranged_lambda_c1c1bb87_helper_func_cdecl(void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_CombatAIFormulas_Ranged_lambda_c1c1bb87_helper_func_cdecl
 
 // @f4 0x141240d00
 namespace ns_CombatAIFormulas_Ranged_lambda_3f71f6ae_operator_call {
@@ -2000,7 +1988,6 @@ bool CombatAIFormulas_Ranged_lambda_3f71f6ae_helper_func_cdecl(ManagedObject* co
 }   // namespace ns_CombatAIFormulas_Ranged_lambda_3f71f6ae_helper_func_cdecl
 
 // @f4 0x141240df0
-namespace ns_CombatAIFormulas_Ranged_lambda_a7112686_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
 int CombatAIFormulas_Ranged_lambda_a7112686_operator_call(const EntryFilter* self, const void* const* entry)
@@ -2013,7 +2000,6 @@ int CombatAIFormulas_Ranged_lambda_a7112686_operator_call(const EntryFilter* sel
     }
     return 1;
 }
-}   // namespace ns_CombatAIFormulas_Ranged_lambda_a7112686_operator_call
 
 // @f4 0x141240e30
 namespace ns_CombatAIFormulas_Ranged_lambda_89926b15_operator_call {
@@ -2107,7 +2093,6 @@ ForEachResult FormTypeMinimumFunctor::operator()(FormEntry& entry)
 }   // namespace ns_CombatAIFormulas_Ranged_lambda_0ace15a6_operator_call
 
 // @f4 0x141241140
-namespace ns_AIProcess_ForEachEquippedWeapon_lambda_c794d273 {
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_4a42bf54(void* process, uint8_t listId, const void** callbackSlot);
 
@@ -2117,7 +2102,6 @@ int AIProcess_ForEachEquippedWeapon_lambda_c794d273(void* process, const void* c
     const void* slot = callback;
     return AIProcess_ForEachEquippedItem_lambda_4a42bf54(process, 0x2b, &slot);
 }
-}   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_c794d273
 
 // @f4 0x142ac22c0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Ranged {
@@ -2140,7 +2124,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Ranged
 
 // @f4 0x142ac22f0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatAIFormulas_Ranged {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2148,7 +2131,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatAIFormulas_Ranged
 
 // @f4 0x142ac2300
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Ranged {
@@ -2163,7 +2145,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormu
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Ranged
 
 // @f4 0x142ac2310
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Ranged {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Ranged();
 void atexit_atonexit(void (*cleanup)());
 
@@ -2172,7 +2153,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormul
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Ranged);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Ranged
 
 // @f4 0x142ac2320
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAIFormulas_Ranged {
@@ -2187,7 +2167,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAIFormulas_Ra
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAIFormulas_Ranged
 
 // @f4 0x142ac2330
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Ranged {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Ranged();
 void atexit_atonexit(void (*cleanup)());
 
@@ -2196,7 +2175,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Range
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Ranged);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Ranged
 
 // @f4 0x142ac2340
 namespace ns_init_DEG_15_CombatAIFormulas_Ranged {
@@ -2211,7 +2189,6 @@ void init_DEG_15_CombatAIFormulas_Ranged()
 }   // namespace ns_init_DEG_15_CombatAIFormulas_Ranged
 
 // @f4 0x142ac2360
-namespace ns_init_DEG_1_CombatAIFormulas_Ranged {
 extern float DEG_TO_RAD_CombatAIFormulas_Ranged;
 extern float DEG_1_CombatAIFormulas_Ranged;
 
@@ -2219,7 +2196,6 @@ void init_DEG_1_CombatAIFormulas_Ranged()
 {
     DEG_1_CombatAIFormulas_Ranged = DEG_TO_RAD_CombatAIFormulas_Ranged;
 }
-}   // namespace ns_init_DEG_1_CombatAIFormulas_Ranged
 
 // @f4 0x142ac2380
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_Ranged {
@@ -2233,7 +2209,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_Ranged()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_Ranged
 
 // @f4 0x142ac2390
-namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_Ranged {
 extern float fHk2BSScaleSC_CombatAIFormulas_Ranged;
 extern float fBS2HkScaleSC_CombatAIFormulas_Ranged;
 
@@ -2242,7 +2217,6 @@ float init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_Ranged()
     fBS2HkScaleSC_CombatAIFormulas_Ranged = 1.0f / fHk2BSScaleSC_CombatAIFormulas_Ranged;
     return 1.0f / fHk2BSScaleSC_CombatAIFormulas_Ranged;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_Ranged
 
 // @f4 0x142ac23b0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatAIFormulas_Ranged {
@@ -2256,7 +2230,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatAIFormulas_Ranged
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatAIFormulas_Ranged
 
 // @f4 0x142ac23d0
-namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatAIFormulas_Ranged {
 extern float DEG_15_CombatAIFormulas_Ranged;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatAIFormulas_Ranged;
 
@@ -2264,7 +2237,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 {
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatAIFormulas_Ranged = DEG_15_CombatAIFormulas_Ranged;
 }
-}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatAIFormulas_Ranged
 
 // @f4 0x142ac23f0
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatAIFormulas_Ranged {
@@ -2278,7 +2250,6 @@ void init_Movement_Constants_fSmallAngleS_CombatAIFormulas_Ranged()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatAIFormulas_Ranged
 
 // @f4 0x142ac2410
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatAIFormulas_Ranged {
 extern float DEG_1_CombatAIFormulas_Ranged;
 extern float fSmallAngleSpeedS_CombatAIFormulas_Ranged;
 
@@ -2286,7 +2257,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatAIFormulas_Ranged()
 {
     fSmallAngleSpeedS_CombatAIFormulas_Ranged = DEG_1_CombatAIFormulas_Ranged;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatAIFormulas_Ranged
 
 // @f4 0x142ac2430
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatAIFormulas_Ranged {
@@ -2304,7 +2274,6 @@ void init_bhkConvert_vBS2HkScaleSC_CombatAIFormulas_Ranged()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatAIFormulas_Ranged
 
 // @f4 0x142ac2460
-namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatAIFormulas_Ranged {
 extern float fHk2BSScaleSC_CombatAIFormulas_Ranged;
 extern float vHk2BSScaleSC_CombatAIFormulas_Ranged;
 extern float vHk2BSScaleSC_m128_f32_1_CombatAIFormulas_Ranged;
@@ -2316,7 +2285,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatAIFormulas_Ranged()
 	vHk2BSScaleSC_m128_f32_1_CombatAIFormulas_Ranged = fHk2BSScaleSC_CombatAIFormulas_Ranged;
 	vHk2BSScaleSC_m128_f32_2_CombatAIFormulas_Ranged = fHk2BSScaleSC_CombatAIFormulas_Ranged;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatAIFormulas_Ranged
 
 // @f4 0x142bee320
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Ranged {
@@ -2337,13 +2305,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Ranged
 
 // @f4 0x142bee380
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Ranged {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Ranged()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Ranged
 
 // @f4 0x142bee390
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Ranged {
@@ -2355,13 +2321,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIForm
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Ranged
 
 // @f4 0x142bee3a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAIFormulas_Ranged {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAIFormulas_Ranged()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAIFormulas_Ranged
 
 // @f4 0x142bee3b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Ranged {

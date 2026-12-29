@@ -2821,7 +2821,6 @@ void QueryStaticCompoundShapeInstances(hknpCollisionQueryContext* context, const
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_hknpHeightFieldShape
 
 // @f4 0x1414eaa80
-namespace ns_hknpClosestPointFuncs_compoundVsCompound_hknpHeightFieldShape {
 void hknpClosestPointFuncs_getClosestPointsFlipped_hknpHeightFieldShape(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_hknpHeightFieldShape(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -2832,7 +2831,6 @@ void hknpClosestPointFuncs_compoundVsCompound_hknpHeightFieldShape(void* object,
     else
         hknpClosestPointFuncs_compoundVsShape_hknpHeightFieldShape(object, source, count, context, value, index, flags, mode, data);
 }
-}   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_hknpHeightFieldShape
 
 // @f4 0x1414f69a0
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpHeightFieldShape {
@@ -5078,7 +5076,6 @@ void hknpMinMaxQuadTree::getMinMax(int level, int x, int z, hkVector4f* __restri
 }   // namespace ns_hknpMinMaxQuadTree_getMinMax
 
 // @f4 0x1414fdb00
-namespace ns_hkcdIntersectRayBundleAabb {
 
 extern const hkVector4f g_vectorfConstants_2_m128_f32_0;
 
@@ -5136,7 +5133,6 @@ int hkcdIntersectRayBundleAabb(const hkcdRay& ray, const hkAabb& aabb0, const hk
 
     return dNear0.lessEqual(dFar0).getMask();
 }
-}   // namespace ns_hkcdIntersectRayBundleAabb
 
 // @f4 0x1414fdcf0
 namespace ns_hkString_memSet16 {

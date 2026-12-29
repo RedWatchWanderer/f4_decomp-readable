@@ -9,7 +9,6 @@
 #include <cstdint>
 
 // @f4 0x141b1f5f0
-namespace ns_HeapBlock_Init {
 // src: REASONED initializes selected object fields from the argument and defaults.
 void InitializeFieldsFromArgumentAt0And10And18And8(uint8_t* fields, uint64_t value) {
     *reinterpret_cast<uint64_t*>(fields + 0) = value;
@@ -17,7 +16,6 @@ void InitializeFieldsFromArgumentAt0And10And18And8(uint8_t* fields, uint64_t val
     *reinterpret_cast<uint64_t*>(fields + 24) = 0;
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;
 }
-}   // namespace ns_HeapBlock_Init
 
 // @f4 0x141b1f610
 namespace ns_HeapBlock_InitAsFree {
@@ -39,13 +37,11 @@ void HeapBlock_InitAsFree(Slot* obj, uint64_t value)
 }   // namespace ns_HeapBlock_InitAsFree
 
 // @f4 0x141b1f640
-namespace ns_HeapBlock_VerifyMemoryCommitted {
 // Returns zero.
 int HeapBlock_VerifyMemoryCommitted()
 {
     return 0;
 }
-}   // namespace ns_HeapBlock_VerifyMemoryCommitted
 
 // @f4 0x141b1f650
 namespace ns_HeapBlockFreeHead_TreeInsert {
@@ -330,7 +326,6 @@ HeapBlockFreeHead* HeapBlockFreeHead::TreeSearch(HeapBlockFreeHead* node, uint64
 }   // namespace ns_HeapBlockFreeHead_TreeSearch
 
 // @f4 0x141b1fa50
-namespace ns_HeapBlockFreeHead_GetPredecessor {
 void Iterate_RightLeft();
 
 void HeapBlockFreeHead_GetPredecessor(void)
@@ -338,10 +333,8 @@ void HeapBlockFreeHead_GetPredecessor(void)
     Iterate_RightLeft();
     return;
 }
-}   // namespace ns_HeapBlockFreeHead_GetPredecessor
 
 // @f4 0x141b1fa60
-namespace ns_HeapBlockFreeHead_GetSuccessor {
 void Iterate_LeftRight();
 
 void HeapBlockFreeHead_GetSuccessor(void)
@@ -349,7 +342,6 @@ void HeapBlockFreeHead_GetSuccessor(void)
     Iterate_LeftRight();
     return;
 }
-}   // namespace ns_HeapBlockFreeHead_GetSuccessor
 
 // @f4 0x141b1fa70
 namespace ns_ReplaceTreeNode {
@@ -399,7 +391,6 @@ void ReplaceTreeNode(Tree_141b1fa70* tree, Node_141b1fa70* oldNode, Node_141b1fa
 }   // namespace ns_ReplaceTreeNode
 
 // @f4 0x141b1fb10
-namespace ns_BSSwap_HeapBlockFreeHead {
 // src: REASONED exchanges the selected fields after reading both values.
 void ExchangeQwordFieldsAt0And0_141b1fb10(uint64_t* a, uint64_t* b) {
     const uint64_t first = a[0];
@@ -407,10 +398,8 @@ void ExchangeQwordFieldsAt0And0_141b1fb10(uint64_t* a, uint64_t* b) {
     b[0] = first;
     a[0] = second;
 }
-}   // namespace ns_BSSwap_HeapBlockFreeHead
 
 // @f4 0x141b1fb20
-namespace ns_Iterate_LeftRight {
 // src: REASONED finds the neighboring node in tree order, ignoring the tagged parent color.
 const uintptr_t* FindNextTreeNodeWithParentTagAt20(const uintptr_t* node) {
     const uintptr_t* result = nullptr;
@@ -439,7 +428,6 @@ const uintptr_t* FindNextTreeNodeWithParentTagAt20(const uintptr_t* node) {
     }
     return result;
 }
-}   // namespace ns_Iterate_LeftRight
 
 // @f4 0x141b1fb90
 namespace ns_Iterate_RightLeft {

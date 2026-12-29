@@ -77,7 +77,6 @@ bool ExtraDataObjects_lambda_3917b636_operator_call(const uint32_t& key, void* c
 }   // namespace ns_ExtraDataObjects_lambda_3917b636_operator_call
 
 // @f4 0x1400b7090
-namespace ns_ExtraDataObjects_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -94,7 +93,6 @@ bool ExtraDataObjects_lambda_4b841932_operator_call(void* context, ManagedObject
     }
     return true;
 }
-}   // namespace ns_ExtraDataObjects_lambda_4b841932_operator_call
 
 // @f4 0x1400b7100
 namespace ns_ExtraDataObjects_lambda_b4f61d57_operator_call {
@@ -649,13 +647,11 @@ void ExtraCulledBone::RemoveCulledBone(const BSFixedString_0b7980& arCulledBoneC
 }   // namespace ns_ExtraCulledBone_RemoveCulledBone
 
 // @f4 0x1400b79e0
-namespace ns_ExtraCulledBone_RemoveCulledBonesForParent {
 extern "C" void BSTArray_ConditionalRemove_lambda_dcce5b1a(void* self, void* arg, bool flag);
 void ExtraCulledBone_RemoveCulledBonesForParent(void* self, void* arg) {
     void* local = arg;
     BSTArray_ConditionalRemove_lambda_dcce5b1a((char*)self + 0x18, &local, true);
 }
-}   // namespace ns_ExtraCulledBone_RemoveCulledBonesForParent
 
 // @f4 0x1400b7a10
 namespace ns_ExtraCulledBone_SaveGame {
@@ -700,7 +696,6 @@ void ExtraCulledBone_SaveGame(uint8_t* self, uint8_t* apSaveGameBuffer)
 }   // namespace ns_ExtraCulledBone_SaveGame
 
 // @f4 0x1400b7a90
-namespace ns_ExtraCulledBone_LoadGame {
 extern "C" {
 uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(void* reader);
 void BSTArray_SetSize_BSFixedString(BSTArrayHeapAllocator* allocator, uint32_t count);
@@ -724,7 +719,6 @@ void ReadArrayEntries(void* owner, void* reader)
         } while (--remaining != 0);
     }
 }
-}   // namespace ns_ExtraCulledBone_LoadGame
 
 // @f4 0x1400b7b10
 namespace ns_ExtraBiped_ctor {
@@ -1027,7 +1021,6 @@ void REFR_LOCK_SetLocked(LocalS* self, bool set)
 }   // namespace ns_REFR_LOCK_SetLocked
 
 // @f4 0x1400b7e90
-namespace ns_REFR_LOCK_IsInaccessible {
 bool REFR_LOCK_IsInaccessible(unsigned int x)
 {
     if (((x - 5u) & ~3u) == 0) {
@@ -1036,7 +1029,6 @@ bool REFR_LOCK_IsInaccessible(unsigned int x)
     }
     return false;
 }
-}   // namespace ns_REFR_LOCK_IsInaccessible
 
 // @f4 0x1400b7eb0
 namespace ns_REFR_LOCK_NumericValueToEnum {
@@ -1071,7 +1063,6 @@ int ClassifyLockLevel(int level)
 }   // namespace ns_REFR_LOCK_NumericValueToEnum
 
 // @f4 0x1400b7f30
-namespace ns_REFR_LOCK_EnumToNumericValue {
 extern uint8_t iLockLevelMaxEasy_uValue_str;
 extern uint8_t iLockLevelMaxAverage_uValue_str;
 extern uint8_t iLockLevelMaxHard_uValue_str;
@@ -1099,7 +1090,6 @@ uint8_t REFR_LOCK_EnumToNumericValue(int value)
     }
     return result;
 }
-}   // namespace ns_REFR_LOCK_EnumToNumericValue
 
 // @f4 0x1400b7fe0
 namespace ns_ExtraLock_ctor_REFR_LOCK {
@@ -1587,7 +1577,6 @@ bool ExtraOriginalReference_CompareImpl(char* apA, char* apB)
 }   // namespace ns_ExtraOriginalReference_CompareImpl
 
 // @f4 0x1400b84d0
-namespace ns_ExtraOwnership_Load {
 extern "C" void TESFile_GetChunkData_uint(void* reader, void* buffer, uint32_t size);
 
 // src: reasoned name
@@ -1605,7 +1594,6 @@ void ReadRecordFields(void* record, void* reader)
     *reinterpret_cast<uint32_t*>(destination + 0x20) = fields[1];
     destination[0x24] = reinterpret_cast<const uint8_t*>(fields)[8];
 }
-}   // namespace ns_ExtraOwnership_Load
 
 // @f4 0x1400b8520
 namespace ns_ExtraOwnership_SetOwner {
@@ -2761,7 +2749,6 @@ ExtraRagDollData* ExtraRagDollData_ctor(ExtraRagDollData* self) {
 }   // namespace ns_ExtraRagDollData_ctor
 
 // @f4 0x1400b9000
-namespace ns_ExtraRagDollData_CompareImpl {
 extern "C" bool RagDollData_Compare(const void* left, const void* right);
 
 // src: reasoned name
@@ -2778,7 +2765,6 @@ bool CompareOptionalEntries(const void* const* left, const void* const* right)
 
     return false;
 }
-}   // namespace ns_ExtraRagDollData_CompareImpl
 
 // @f4 0x1400b9040
 namespace ns_ExtraEncounterZone_ctor {
@@ -3488,12 +3474,10 @@ ExtraEnableStateChildren::~ExtraEnableStateChildren()
 }   // namespace ns_ExtraEnableStateChildren_dtor
 
 // @f4 0x1400b9cb0
-namespace ns_ExtraAttachRef_CompareImpl {
 bool ExtraAttachRef_CompareImpl(char* apA, char* apB)
 {
 	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
-}   // namespace ns_ExtraAttachRef_CompareImpl
 
 // @f4 0x1400b9cc0
 namespace ns_ExtraRandomTeleportMarker_ctor {
@@ -4057,7 +4041,6 @@ bool ExtraLinkedRef_IsTransientLinkedRefKeyword(void* p) {
 }   // namespace ns_ExtraLinkedRef_IsTransientLinkedRefKeyword
 
 // @f4 0x1400ba440
-namespace ns_ExtraLinkedRef_CompareImpl {
 extern "C" {
 void QuickSort_ExtraLinkedRef_LinkedRef_BSTSmallArrayHeapAllocator_16(void* data);
 bool CompareArrays_ExtraLinkedRef(void* lhs, void* rhs);
@@ -4076,7 +4059,6 @@ bool DifferInValueOrData(uint8_t* lhs, uint8_t* rhs)
     }
     return different;
 }
-}   // namespace ns_ExtraLinkedRef_CompareImpl
 
 // @f4 0x1400ba4a0
 namespace ns_ExtraLinkedRef_GetReferenceFromData {
@@ -4870,7 +4852,6 @@ void Owner::ExtraReflectorRefs_RemoveReference(Form* form)
 }   // namespace ns_ExtraReflectorRefs_RemoveReference
 
 // @f4 0x1400bb7c0
-namespace ns_ExtraReflectorRefs_CompareImpl {
 // src: reasoned name
 bool HaveDifferentArrayContents(const uint8_t* left, const uint8_t* right)
 {
@@ -4893,7 +4874,6 @@ bool HaveDifferentArrayContents(const uint8_t* left, const uint8_t* right)
 
     return !equal;
 }
-}   // namespace ns_ExtraReflectorRefs_CompareImpl
 
 // @f4 0x1400bb830
 namespace ns_ExtraWaterLightRefs_dtor {
@@ -5513,12 +5493,10 @@ int ExtraLevCreaModifier_GetAllBelowForce(Holder3b0* self) {
 }   // namespace ns_ExtraLevCreaModifier_GetAllBelowForce
 
 // @f4 0x1400bc3e0
-namespace ns_ExtraLevCreaModifier_CompareImpl {
 bool ExtraLevCreaModifier_CompareImpl(char* apA, char* apB)
 {
 	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
-}   // namespace ns_ExtraLevCreaModifier_CompareImpl
 
 // @f4 0x1400bc3f0
 namespace ns_ExtraPoison_dtor {
@@ -5690,7 +5668,6 @@ uint64_t ExtraLastFinishedSequence_ctor(uint64_t self)
 }   // namespace ns_ExtraLastFinishedSequence_ctor
 
 // @f4 0x1400bc5a0
-namespace ns_ExtraLastFinishedSequence_dtor {
 uint64_t BSFixedString_dtor(uint64_t);
 
 extern unsigned char ExtraLastFinishedSequence_vftable[];
@@ -5703,7 +5680,6 @@ uint64_t ExtraLastFinishedSequence_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSExtraData_vftable);
     return reinterpret_cast<uintptr_t>(BSExtraData_vftable);
 }
-}   // namespace ns_ExtraLastFinishedSequence_dtor
 
 // @f4 0x1400bc5e0
 namespace ns_ExtraLastFinishedSequence_ReplaceSequenceName {
@@ -5860,12 +5836,10 @@ void ConstructBSExtraData(BSExtraData* object)
 }   // namespace ns_ExtraAcousticParent_dtor
 
 // @f4 0x1400bc6c0
-namespace ns_ExtraAcousticParent_CompareImpl {
 bool ExtraAcousticParent_CompareImpl(char* apA, char* apB)
 {
 	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
-}   // namespace ns_ExtraAcousticParent_CompareImpl
 
 // @f4 0x1400bc6d0
 namespace ns_ExtraEmittanceSource_ctor {
@@ -6535,7 +6509,6 @@ void ExtraEditorRef3DData_dtor(uint8_t *self)
 }   // namespace ns_ExtraEditorRef3DData_dtor
 
 // @f4 0x1400bd080
-namespace ns_ExtraEditorRefMoveData_ctor {
 extern "C" const uint8_t ExtraEditorRefMoveData_vftable;
 
 // src: vtable identifies ExtraEditorRefMoveData.
@@ -6569,7 +6542,6 @@ void* InitializeExtraEditorRefMoveData(void* storage, const void* reference)
 
     return storage;
 }
-}   // namespace ns_ExtraEditorRefMoveData_ctor
 
 // @f4 0x1400bd100
 namespace ns_ExtraHasNoRumors_ctor {
@@ -6710,7 +6682,6 @@ void Object::ExtraCreatureAwakeSound_LoadGame(void* stream)
 }   // namespace ns_ExtraCreatureAwakeSound_LoadGame
 
 // @f4 0x1400bd260
-namespace ns_ExtraCreatureAwakeSound_CompareImpl {
 extern "C" float real_3a83126f;
 
 // src: reasoned name from the float tolerance and value comparison.
@@ -6732,7 +6703,6 @@ bool DifferInFloatOrValue(const void* left, const void* right)
 
     return true;
 }
-}   // namespace ns_ExtraCreatureAwakeSound_CompareImpl
 
 // @f4 0x1400bd2b0
 namespace ns_ExtraCreatureMovementSound_ctor {
@@ -7851,12 +7821,10 @@ bool ExtraPatrolRefInUseData::GetCanBeUsedBy(const TESObjectREFR* apPotentialUse
 }   // namespace ns_ExtraPatrolRefInUseData_GetCanBeUsedBy
 
 // @f4 0x1400bdea0
-namespace ns_ExtraPatrolRefInUseData_CompareImpl {
 bool ExtraPatrolRefInUseData_CompareImpl(char* apA, char* apB)
 {
 	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
-}   // namespace ns_ExtraPatrolRefInUseData_CompareImpl
 
 // @f4 0x1400bdeb0
 namespace ns_ExtraOcclusionPlaneRefData_CompareImpl {
@@ -8575,12 +8543,10 @@ void ExtraSayToTopicInfo_SetTopic(UnkObject* self, void* value) {
 }   // namespace ns_ExtraSayToTopicInfo_SetTopic
 
 // @f4 0x1400bea80
-namespace ns_ExtraSayToTopicInfo_SetVoiceDone {
 void ExtraSayToTopicInfo_SetVoiceDone(unsigned char* owner, unsigned char value)
 {
     owner[0x51] = value;
 }
-}   // namespace ns_ExtraSayToTopicInfo_SetVoiceDone
 
 // @f4 0x1400bea90
 namespace ns_ExtraIgnoredBySandbox_ctor {
@@ -8611,12 +8577,10 @@ void* ExtraFollowerSwimBreadcrumb_ctor(void* owner)
 }   // namespace ns_ExtraFollowerSwimBreadcrumb_ctor
 
 // @f4 0x1400bead0
-namespace ns_ExtraFollowerSwimBreadcrumb_dtor {
 // Does nothing (an empty override or callback).
 void ExtraFollowerSwimBreadcrumb_dtor()
 {
 }
-}   // namespace ns_ExtraFollowerSwimBreadcrumb_dtor
 
 // @f4 0x1400beae0
 namespace ns_ExtraFollowerSwimBreadcrumbs_ctor {
@@ -10172,7 +10136,6 @@ const BSFixedStringCS* __fastcall ExtraTextDisplayData_GetDisplayName(ExtraTextD
 }   // namespace ns_ExtraTextDisplayData_GetDisplayName
 
 // @f4 0x1400c0ad0
-namespace ns_ExtraTextDisplayData_ClearCachedName {
 extern "C" {
 extern uint64_t BSFixedStringCS_QEmptyString_empty;
 extern uint32_t BSFixedStringCS_QEmptyString_local_static_guard;
@@ -10195,7 +10158,6 @@ void AssignStaticFixedString(void* object)
 
     BSFixedStringCS_operator_assign(static_cast<uint8_t*>(object) + 0x18, &BSFixedStringCS_QEmptyString_empty);
 }
-}   // namespace ns_ExtraTextDisplayData_ClearCachedName
 
 // @f4 0x1400c0b30
 namespace ns_ExtraTextDisplayData_SetCustomName_char {
@@ -11868,12 +11830,10 @@ bool ExtraAlphaCutoff_CompareImpl(S_25d0* a, S_25d0* b)
 }   // namespace ns_ExtraAlphaCutoff_CompareImpl
 
 // @f4 0x1400c25f0
-namespace ns_ExtraHorse_CompareImpl {
 bool ExtraHorse_CompareImpl(char* apA, char* apB)
 {
 	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
-}   // namespace ns_ExtraHorse_CompareImpl
 
 // @f4 0x1400c2600
 namespace ns_ExtraForcedTarget_CompareImpl {
@@ -11884,12 +11844,10 @@ bool ExtraForcedTarget_CompareImpl(char* apA, char* apB)
 }   // namespace ns_ExtraForcedTarget_CompareImpl
 
 // @f4 0x1400c2610
-namespace ns_ExtraForcedLandingMarker_CompareImpl {
 bool ExtraForcedLandingMarker_CompareImpl(char* apA, char* apB)
 {
 	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
-}   // namespace ns_ExtraForcedLandingMarker_CompareImpl
 
 // @f4 0x1400c2620
 namespace ns_ExtraUniqueID_CompareImpl {
@@ -12340,7 +12298,6 @@ unsigned char ExtraInteraction_ShouldSave(Object* apThis, unsigned __int64 auiAr
 }   // namespace ns_ExtraInteraction_ShouldSave
 
 // @f4 0x1400c3d30
-namespace ns_ExtraInteraction_SaveGame {
 uint64_t RefrInteraction_SaveGame(uint64_t);
 
 void ExtraInteraction_SaveGame(uint64_t self)
@@ -12352,7 +12309,6 @@ void ExtraInteraction_SaveGame(uint64_t self)
         RefrInteraction_SaveGame(value101);
     }
 }
-}   // namespace ns_ExtraInteraction_SaveGame
 
 // @f4 0x1400c3d50
 namespace ns_ExtraInteraction_LoadGame {
@@ -12407,7 +12363,6 @@ void List::ExtraInteraction_FinishLoadGame(Context* context)
 }   // namespace ns_ExtraInteraction_FinishLoadGame
 
 // @f4 0x1400c3df0
-namespace ns_ExtraInteraction_CompareImpl {
 // src: reasoned name
 bool CompareArrayEntryMismatches(const uint8_t* left, const uint8_t* right)
 {
@@ -12435,7 +12390,6 @@ bool CompareArrayEntryMismatches(const uint8_t* left, const uint8_t* right)
 
     return false;
 }
-}   // namespace ns_ExtraInteraction_CompareImpl
 
 // @f4 0x1400c3e40
 namespace ns_ExtraWaterData_ctor {
@@ -12887,12 +12841,10 @@ void ExtraGroupConstraint::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 }   // namespace ns_ExtraGroupConstraint_SaveGame
 
 // @f4 0x1400c43c0
-namespace ns_ExtraGroupConstraint_FinishLoadGame {
 // Does nothing (an empty override or callback).
 void ExtraGroupConstraint_FinishLoadGame()
 {
 }
-}   // namespace ns_ExtraGroupConstraint_FinishLoadGame
 
 // @f4 0x1400c43d0
 namespace ns_ExtraGroupConstraint_Revert {
@@ -12903,12 +12855,10 @@ void ExtraGroupConstraint_Revert()
 }   // namespace ns_ExtraGroupConstraint_Revert
 
 // @f4 0x1400c43e0
-namespace ns_ExtraGroupConstraint_ConfigureConstraint {
 // Does nothing (an empty override or callback).
 void ExtraGroupConstraint_ConfigureConstraint()
 {
 }
-}   // namespace ns_ExtraGroupConstraint_ConfigureConstraint
 
 // @f4 0x1400c43f0
 namespace ns_ExtraScriptedAnimDependence_ctor {
@@ -13728,7 +13678,6 @@ ParamData_Untilv24::ParamData_Untilv24() : thickness(0), slack(10.0f), halfExten
 }   // namespace ns_ExtraBendableSplineParams_ParamData_Untilv24_ctor
 
 // @f4 0x1400c4d30
-namespace ns_ExtraBendableSplineParams_ParamData_ctor {
 extern "C" {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -13747,7 +13696,6 @@ void* InitializeDefaultParameters(void* parameters)
     fields[0x14] = 0;
     return parameters;
 }
-}   // namespace ns_ExtraBendableSplineParams_ParamData_ctor
 
 // @f4 0x1400c4d80
 namespace ns_ExtraBendableSplineParams_LoadGame {
@@ -14422,12 +14370,10 @@ void ExtraPowerArmor_LoadGame(ReferenceState* state, SaveReader* reader)
 }   // namespace ns_ExtraPowerArmor_LoadGame
 
 // @f4 0x1400c5e70
-namespace ns_ExtraPowerArmor_FinishLoadGame {
 // Does nothing (an empty override or callback).
 void ExtraPowerArmor_FinishLoadGame()
 {
 }
-}   // namespace ns_ExtraPowerArmor_FinishLoadGame
 
 // @f4 0x1400c5e80
 namespace ns_ExtraPowerArmorPreload_ctor {
@@ -15451,7 +15397,6 @@ void ExtraActorValueStorage_Revert(Object* apArg1)
 }   // namespace ns_ExtraActorValueStorage_Revert
 
 // @f4 0x1400c6970
-namespace ns_ExtraActorValueStorage_CompareImpl {
 // src: reasoned name
 
 void* ActorValueStorage_Compare(void*, void*);
@@ -15460,7 +15405,6 @@ void* ExtraActorValueStorage_CompareImpl(char* rcx, char* rdx)
 {
     return ActorValueStorage_Compare(rcx + 24, rdx + 24);
 }
-}   // namespace ns_ExtraActorValueStorage_CompareImpl
 
 // @f4 0x1400c6990
 namespace ns_BreakableFXManager_InitSDM {

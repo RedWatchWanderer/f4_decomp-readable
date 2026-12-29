@@ -3416,7 +3416,6 @@ namespace Json
 }   // namespace ns_Json_Reader_getStructuredErrors
 
 // @f4 0x141497590
-namespace ns_Json_getValidWriterKeys {
 extern uint8_t Nil_obj;
 
 void std_Tree_Erase_Tset_traits_basic_string(void*, void*);
@@ -3453,7 +3452,6 @@ void Json_getValidWriterKeys(std::set<std::string>* valid_keys)
         std_Tree_Insert_nohint_Tset_traits_basic_string(valid_keys, result, 0, &key, Nil_obj);
     }
 }
-}   // namespace ns_Json_getValidWriterKeys
 
 // @f4 0x1414978f0
 namespace ns_Json_StyledWriter_indent {

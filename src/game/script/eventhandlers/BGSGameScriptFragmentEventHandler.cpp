@@ -7788,12 +7788,10 @@ void* std_Callable_base_lambda_837b3483_0_Get_BGSGameScriptFragmentEventHandler(
 }   // namespace ns_std_Callable_base_lambda_837b3483_0_Get_BGSGameScriptFragmentEventHandler
 
 // @f4 0x141311340
-namespace ns_std_Callable_base_lambda_837b3483_0_Get_BGSGameScriptFragmentEventHandler_2 {
 void* std_Callable_base_lambda_837b3483_0_Get_BGSGameScriptFragmentEventHandler_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_837b3483_0_Get_BGSGameScriptFragmentEventHandler_2
 
 // @f4 0x141311350
 namespace ns_std_Callable_base_lambda_c7271046_0_Get_BGSGameScriptFragmentEventHandler {
@@ -9818,7 +9816,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScript
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptFragmentEventHandler
 
 // @f4 0x142ad2e40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptFragmentEventHandler {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptFragmentEventHandler();
 
@@ -9826,7 +9823,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptF
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptFragmentEventHandler);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptFragmentEventHandler
 
 // @f4 0x142ad2e50
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptFragmentEventHandler {

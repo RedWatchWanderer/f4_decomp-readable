@@ -1074,7 +1074,6 @@ bool LockpickingMenu_lambda_5e52271f_operator_call(unsigned int* apValue, void**
 }   // namespace ns_LockpickingMenu_lambda_5e52271f_operator_call
 
 // @f4 0x14129eeb0
-namespace ns_LockpickingMenu_lambda_3e70bee1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -1084,7 +1083,6 @@ bool LockpickingMenu_lambda_3e70bee1_operator_call(unsigned int* apValue, void**
 		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_LockpickingMenu_lambda_3e70bee1_operator_call
 
 // @f4 0x14129ef60
 namespace ns_LockpickingMenu_lambda_cea219aa_operator_call {
@@ -1730,7 +1728,6 @@ void BSTEventSource_LocksPicked_Event_RegisterSink(RegistrationLists* lists, voi
 }   // namespace ns_BSTEventSource_LocksPicked_Event_RegisterSink
 
 // @f4 0x14129fbb0
-namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1744,7 +1741,6 @@ void BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_RemoveFast(vo
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x14129fc30
 namespace ns_BSTEventSource_LocksPicked_Event_UnregisterSink {
@@ -1937,7 +1933,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LockpickingMenu(
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LockpickingMenu
 
 // @f4 0x142accf70
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LockpickingMenu {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LockpickingMenu();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1946,7 +1941,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LockpickingMenu()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LockpickingMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LockpickingMenu
 
 // @f4 0x142accf80
 namespace ns_init_DEG_15_LockpickingMenu {
@@ -2028,7 +2022,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_LockpickingMenu()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_LockpickingMenu
 
 // @f4 0x142acd980
-namespace ns_init_g_LockpickingMenuFactory {
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);
@@ -2044,7 +2037,6 @@ uint64_t init_g_LockpickingMenuFactory()
 
     return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "LockpickingMenu", (void*)&TMenuFactory_LockpickingMenu_g_pLockpickingMenuNameA_CreateMenu, 0);
 }
-}   // namespace ns_init_g_LockpickingMenuFactory
 
 // @f4 0x142acd9c0
 namespace ns_init_strDebugMode {
@@ -2159,13 +2151,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LockpickingMenu
 
 // @f4 0x142bf40f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockpickingMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockpickingMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockpickingMenu
 
 // @f4 0x142bf4100
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LockpickingMenu {
@@ -2277,14 +2267,12 @@ void atexit_strDebugMode() { BSFixedString_dtor(&strDebugMode); }
 }   // namespace ns_atexit_strDebugMode
 
 // @f4 0x142bf4790
-namespace ns_atexit_strForceLock {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char strForceLock;
 void BSFixedString_dtor(void *object);
 
 void atexit_strForceLock() { BSFixedString_dtor(&strForceLock); }
-}   // namespace ns_atexit_strForceLock
 
 // @f4 0x142bf47a0
 namespace ns_atexit_strRotateLock {

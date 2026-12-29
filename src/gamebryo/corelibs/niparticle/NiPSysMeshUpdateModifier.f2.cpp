@@ -185,7 +185,6 @@ bool NiPSysMeshUpdateModifier::Update(float, NiPSysData* pkData, NiPoint3* apVer
 }   // namespace ns_NiPSysMeshUpdateModifier_Update
 
 // @f4 0x142af2c20
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysMeshUpdateModifier {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysMeshUpdateModifier;
@@ -200,10 +199,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysMeshUpdateModifier()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysMeshUpdateModifier = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysMeshUpdateModifier
 
 // @f4 0x142af2c40
-namespace ns_init_ISQRT_FACTOR_NiPSysMeshUpdateModifier {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -221,4 +218,3 @@ void init_ISQRT_FACTOR_NiPSysMeshUpdateModifier()
 
     ISQRT_FACTOR_NiPSysMeshUpdateModifier = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysMeshUpdateModifier

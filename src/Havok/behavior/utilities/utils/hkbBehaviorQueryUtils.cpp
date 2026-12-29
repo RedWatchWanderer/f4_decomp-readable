@@ -733,7 +733,6 @@ void* hkbAssetBundleStringData_ctor_hkbBehaviorQueryUtils(Object* apArg1)
 }   // namespace ns_hkbAssetBundleStringData_ctor_hkbBehaviorQueryUtils
 
 // @f4 0x141a81570
-namespace ns_hkPointerMap_int_bool_hkContainerHeapAllocator_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -743,10 +742,8 @@ void hkPointerMap_int_bool_hkContainerHeapAllocator_dtor(void* apArg1)
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_int_bool_hkContainerHeapAllocator_dtor
 
 // @f4 0x141a815a0
-namespace ns_hkPointerMap_hkbNode_bool_hkContainerHeapAllocator_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -756,7 +753,6 @@ void hkPointerMap_hkbNode_bool_hkContainerHeapAllocator_dtor(void* apArg1)
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_hkbNode_bool_hkContainerHeapAllocator_dtor
 
 // @f4 0x141a81600
 namespace ns_hkArrayBase_hkbUtils_NodeBehaviorPair_expandOne {
@@ -1248,7 +1244,6 @@ Element* hkArray_hkbHandIkTransforms_hkContainerHeapAllocator_expandOne(LocalObj
 }   // namespace ns_hkArray_hkbHandIkTransforms_hkContainerHeapAllocator_expandOne
 
 // @f4 0x141a81d30
-namespace ns_hkStringMap_bool_hkContainerHeapAllocator_hasKey {
 extern uint64_t hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(uint64_t, uint64_t);
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(uint64_t, uint64_t, uint64_t);
 
@@ -1260,7 +1255,6 @@ uint64_t hkStringMap_bool_hkContainerHeapAllocator_hasKey(uint64_t argument1,uin
   hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(findKey));
   return argument2;
 }
-}   // namespace ns_hkStringMap_bool_hkContainerHeapAllocator_hasKey
 
 // @f4 0x141a81d80
 namespace ns_hkArray_pushBack_hkbBehaviorQueryUtils {

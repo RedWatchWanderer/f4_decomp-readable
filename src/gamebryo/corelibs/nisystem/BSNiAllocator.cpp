@@ -7,7 +7,6 @@
 #include "shared/DispatchObject.h"
 
 // @f4 0x141b3f430
-namespace ns_BSNiAllocator_ctor {
 extern const char BSNiAllocator_vftable[];
 
 DispatchObject* BSNiAllocator_ctor(DispatchObject* self)
@@ -15,7 +14,6 @@ DispatchObject* BSNiAllocator_ctor(DispatchObject* self)
     self->dispatch = BSNiAllocator_vftable;
     return self;
 }
-}   // namespace ns_BSNiAllocator_ctor
 
 // @f4 0x141b3f450
 namespace ns_BSNiAllocator_dtor {
@@ -207,7 +205,6 @@ void* BSNiAllocator::Reallocate(void* pvMemory, unsigned __int64& stSizeInBytes,
 }   // namespace ns_BSNiAllocator_Reallocate
 
 // @f4 0x141b3f610
-namespace ns_BSNiAllocator_AllocateExternal {
 // The engine memory manager and its one-time-init state.  src: reasoned name
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -240,7 +237,6 @@ void* BSNiAllocator_AllocateExternal(void* unused, size_t* pSize, uint32_t* pAli
     memset(memory, 0, *pSize);
     return memory;
 }
-}   // namespace ns_BSNiAllocator_AllocateExternal
 
 // @f4 0x141b3f6a0
 namespace ns_BSNiAllocator_DeallocateExternal {
@@ -315,35 +311,28 @@ void* BSNiAllocator::ReallocateExternal(void* pvMemory, unsigned __int64& stSize
 }   // namespace ns_BSNiAllocator_ReallocateExternal
 
 // @f4 0x141b3f7b0
-namespace ns_BSNiAllocator_Initialize {
 class BSNiAllocator;
 
 void BSNiAllocator_Initialize(BSNiAllocator*)
 {
 }
-}   // namespace ns_BSNiAllocator_Initialize
 
 // @f4 0x141b3f7c0
-namespace ns_BSNiAllocator_Shutdown {
 class BSNiAllocator;
 
 void BSNiAllocator_Shutdown(BSNiAllocator*)
 {
 }
-}   // namespace ns_BSNiAllocator_Shutdown
 
 // @f4 0x141b3f7d0
-namespace ns_BSNiAllocator_VerifyAddress {
 class BSNiAllocator;
 
 bool BSNiAllocator_VerifyAddress(const BSNiAllocator*)
 {
     return true;
 }
-}   // namespace ns_BSNiAllocator_VerifyAddress
 
 // @f4 0x141b3f7e0
-namespace ns_NiAllocator_ctor {
 extern const char NiAllocator_vftable[];
 
 DispatchObject* NiAllocator_ctor(DispatchObject* self)
@@ -351,7 +340,6 @@ DispatchObject* NiAllocator_ctor(DispatchObject* self)
     self->dispatch = NiAllocator_vftable;
     return self;
 }
-}   // namespace ns_NiAllocator_ctor
 
 // @f4 0x141b3f7f0
 namespace ns_NiAllocator_dtor {
@@ -435,11 +423,9 @@ void* ScalarDeletingDestructor(NiAllocator* object, unsigned int flags)
 }   // namespace ns_NiAllocator_scalar_deleting_dtor
 
 // @f4 0x141b3f8a0
-namespace ns_MemoryManager_ReallocateAligned {
 void MemoryManager_Reallocate_uint(void* first, void* second, void* third, void* fourth, uint8_t fifth);
 
 void MemoryManager_ReallocateAligned(void* first, void* second, void* third, void* fourth)
 {
     MemoryManager_Reallocate_uint(first, second, third, fourth, 1);
 }
-}   // namespace ns_MemoryManager_ReallocateAligned

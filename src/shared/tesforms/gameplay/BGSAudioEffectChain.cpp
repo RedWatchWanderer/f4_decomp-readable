@@ -1034,7 +1034,6 @@ uint32_t BSIAudioEffectParametersPtrArray::AddUninitialized()
 }   // namespace ns_BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x1402cacc0
-namespace ns_BSMemStorageScrapAllocator_Allocate {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1054,7 +1053,6 @@ void* BSMemStorageScrapAllocator_Allocate(size_t bytes)
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     return ScrapHeap_Allocate(heap, bytes, 8);
 }
-}   // namespace ns_BSMemStorageScrapAllocator_Allocate
 
 // @f4 0x1402cad10
 namespace ns_BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_Clear {
@@ -1348,7 +1346,6 @@ void* ConcreteFormFactory_BGSAudioEffectChain_149_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_BGSAudioEffectChain_149_GetFormName
 
 // @f4 0x1402cb0a0
-namespace ns_ConcreteObjectFormFactory_GetObjectCategory_BGSAudioEffectChain {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -1357,7 +1354,6 @@ OBJECT_CATEGORY_TYPE GetBGSAudioEffectChainFactoryObjectCategory(const IFormFact
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
 }
-}   // namespace ns_ConcreteObjectFormFactory_GetObjectCategory_BGSAudioEffectChain
 
 // @f4 0x1402cb0b0
 namespace ns_ConcreteObjectFormFactory_BGSAudioEffectChain_149_117_8_GetObjectName {
@@ -1407,12 +1403,10 @@ unsigned int BSTScatterTableKernel_HashToIndex_BSIAudioEffectParameters(unsigned
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_BSIAudioEffectParameters
 
 // @f4 0x1402cb100
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSIAudioEffectParameters {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSIAudioEffectParameters()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSIAudioEffectParameters
 
 // @f4 0x1402cb110
 namespace ns_BSMemStorage_QBuffer {

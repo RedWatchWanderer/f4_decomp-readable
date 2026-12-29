@@ -36,7 +36,6 @@ extern "C" void Scaleform_Render_VertexPath_AddVertex(Cls* self, float a, float 
 }   // namespace ns_Scaleform_Render_VertexPath_AddVertex
 
 // @f4 0x14242f9e0
-namespace ns_Scaleform_Render_VertexPath_Clear {
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFields20And18And10And28And48And40And38And50And58(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 32) = 0;
@@ -49,7 +48,6 @@ void InitializeFields20And18And10And28And48And40And38And50And58(uint8_t* fields)
     *reinterpret_cast<uint64_t*>(fields + 80) = 0;
     *reinterpret_cast<uint32_t*>(fields + 88) = 0;
 }
-}   // namespace ns_Scaleform_Render_VertexPath_Clear
 
 // @f4 0x14242fa10
 namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_PathBasic {
@@ -391,7 +389,6 @@ void BlockList::Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_Pu
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_PushBack
 
 // @f4 0x14242fca0
-namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_allocPage {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
@@ -411,10 +408,8 @@ void InsertArenaPointerTableBlockOfSize20(uintptr_t* fields, size_t index) {
     reinterpret_cast<void**>(fields[4])[index] = entry;
     ++fields[2];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_allocPage
 
 // @f4 0x14242fd40
-namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_allocPage {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
@@ -434,7 +429,6 @@ void InsertArenaPointerTableBlockOfSize80(uintptr_t* fields, size_t index) {
     reinterpret_cast<void**>(fields[4])[index] = entry;
     ++fields[2];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_allocPage
 
 // @f4 0x14242fde0
 namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_dataPtr {

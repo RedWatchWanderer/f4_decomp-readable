@@ -1287,7 +1287,6 @@ void printByType(hkOstream* os, const hkMonitorNode* root, float minPercent) {
 }   // namespace ns_printStatisticsByType
 
 // @f4 0x141aa4cc0
-namespace ns_drawNumber {
 extern const int* numbers[10];   // the 7-row bitmaps of the digits 0-9, 4 bits a column
 
 // drawDigit (0x141aa4bc0): plots one 8x7 digit into a 32-bit texture
@@ -1315,4 +1314,3 @@ void drawNumber(int nr, int currentY, int outputPixelWidth, int* texture)
         index += 7;
     }
 }
-}   // namespace ns_drawNumber

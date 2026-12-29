@@ -1339,8 +1339,6 @@ SettingT<INISettingCollection> bDebugCombatCoverReservations("bDebugCombatCoverR
 }   // namespace ns_init_bDebugCombatCoverReservations
 
 // @f4 0x142be9ff0
-namespace ns_atexit_bDebugCombatCoverReservations {
 // src: PC_PDB_2019 0x142ab7c70: bDebugCombatCoverReservations. One definition, two functions: its dynamic initializer 0x142ab7c70 and its atexit
 // destructor 0x142be9ff0.
 SettingT<INISettingCollection> bDebugCombatCoverReservations("bDebugCombatCoverReservations:Combat", false);
-}   // namespace ns_atexit_bDebugCombatCoverReservations

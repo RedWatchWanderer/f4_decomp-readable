@@ -7,7 +7,6 @@
 #include "shared/IMemoryStore.h"
 
 // @f4 0x141b13d90
-namespace ns_ScrapHeap_AllocateAlignImpl {
 void ScrapHeap_Allocate(void* a, void* b, uint64_t value);
 
 // Forwards with the value widened.
@@ -15,10 +14,8 @@ void ScrapHeap_AllocateAlignImpl(void* a, void* b, uint32_t value)
 {
     ScrapHeap_Allocate(a, b, value);
 }
-}   // namespace ns_ScrapHeap_AllocateAlignImpl
 
 // @f4 0x141b13da0
-namespace ns_ScrapHeap_DeallocateAlignImpl {
 void ScrapHeap_Deallocate(void* heap, void* memory);
 
 // src: modding community (ScrapHeap::Deallocate is ScrapHeap_Deallocate); frees *pointer from the heap and clears it.
@@ -27,7 +24,6 @@ void ScrapHeap_DeallocateAlignImpl(void* heap, void** pointer)
     ScrapHeap_Deallocate(heap, *pointer);
     *pointer = 0;
 }
-}   // namespace ns_ScrapHeap_DeallocateAlignImpl
 
 // @f4 0x141b13dd0
 namespace ns_ScrapHeap_ContainsBlockImpl {
@@ -112,7 +108,6 @@ ScrapHeap::ScrapHeap(size_t maxSize, size_t minCommitSize)
 }   // namespace ns_ScrapHeap_ctor
 
 // @f4 0x141b13f30
-namespace ns_ScrapHeap_dtor {
 extern "C" void* ScrapHeap_vftable;
 extern "C" void* imp_VirtualFree;
 extern "C" void IMemoryStore_dtor(void* self);
@@ -125,7 +120,6 @@ extern "C" void ScrapHeap_dtor(void* self)
     reinterpret_cast<void(__stdcall*)(void*, uint32_t, uint32_t)>(imp_VirtualFree)(block, 0, 0x8000);
     IMemoryStore_dtor(self);
 }
-}   // namespace ns_ScrapHeap_dtor
 
 // @f4 0x141b13f70
 namespace ns_ScrapHeap_Allocate {
@@ -472,22 +466,18 @@ extern "C" void ScrapHeap_Deallocate(Cls* self, void* ptr)
 }   // namespace ns_ScrapHeap_Deallocate
 
 // @f4 0x141b146d0
-namespace ns_ScrapHeap_GetMemoryStats {
 class ScrapHeap;
 
 void ScrapHeap_GetMemoryStats(ScrapHeap*)
 {
 }
-}   // namespace ns_ScrapHeap_GetMemoryStats
 
 // @f4 0x141b146e0
-namespace ns_ScrapHeap_Size {
 // src: reasoned; the 62-bit value of the word (the two top bits are flags). Name unknown.
 unsigned long long ScrapHeap_Size(void* unused, const unsigned long long* word)
 {
     return *word & 0x3fffffffffffffff;
 }
-}   // namespace ns_ScrapHeap_Size
 
 // @f4 0x141b14700
 namespace ns_ScrapHeap_IsHeapOf {
@@ -644,21 +634,17 @@ void Pool::ScrapHeap_Clean()
 }   // namespace ns_ScrapHeap_Clean
 
 // @f4 0x141b14810
-namespace ns_ScrapHeap_SetMaxMemory {
 // Does nothing (an empty override or callback).
 void ScrapHeap_SetMaxMemory()
 {
 }
-}   // namespace ns_ScrapHeap_SetMaxMemory
 
 // @f4 0x141b14820
-namespace ns_ScrapHeap_GetSmallBlockIndex {
 // src: reasoned; the number of 8-byte units needed for the size, minus one. Name unknown.
 unsigned long long ScrapHeap_GetSmallBlockIndex(unsigned long long size)
 {
     return ((size + 7) >> 3) - 1;
 }
-}   // namespace ns_ScrapHeap_GetSmallBlockIndex
 
 // @f4 0x141b14840
 namespace ns_ScrapHeap_GetSuccessor {
@@ -891,7 +877,6 @@ bool GetCanService(ScrapHeap::FreeBlock* apBlock, unsigned __int64 aSize, unsign
 }   // namespace ns_GetCanService
 
 // @f4 0x141b14be0
-namespace ns_BSTIntrusiveRBTree_Iterate_ScrapHeap {
 // src: REASONED finds the neighboring node in tree order, ignoring the tagged parent color.
 const uintptr_t* FindNextTreeNodeWithParentTagAt38(const uintptr_t* node) {
     const uintptr_t* result = nullptr;
@@ -920,7 +905,6 @@ const uintptr_t* FindNextTreeNodeWithParentTagAt38(const uintptr_t* node) {
     }
     return result;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Iterate_ScrapHeap
 
 // @f4 0x141b14c50
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight {
@@ -1427,12 +1411,10 @@ void BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_
 }   // namespace ns_BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft
 
 // @f4 0x141b15250
-namespace ns_std_move_ScrapHeap_FreeTreeNode {
 void* std_move_ScrapHeap_FreeTreeNode(void* value)
 {
     return value;
 }
-}   // namespace ns_std_move_ScrapHeap_FreeTreeNode
 
 // @f4 0x141b15260
 namespace ns_ScrapHeap_scalar_deleting_dtor {
@@ -1487,7 +1469,6 @@ void* ScrapHeap::ScrapHeap_scalar_deleting_dtor(uint32_t flags)
 }   // namespace ns_ScrapHeap_scalar_deleting_dtor
 
 // @f4 0x141b152e0
-namespace ns_BSPlatformVirtualCommit {
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* address, unsigned long long size, unsigned long allocationType, unsigned long protect);
 
 // src: Windows import (VirtualAlloc with MEM_COMMIT, PAGE_READWRITE); true when the pages were committed. Name unknown.
@@ -1495,10 +1476,8 @@ bool BSPlatformVirtualCommit(void* unused, void* address, unsigned long long siz
 {
     return VirtualAlloc(address, size, 0x1000, 4) != 0;
 }
-}   // namespace ns_BSPlatformVirtualCommit
 
 // @f4 0x141b15310
-namespace ns_BSPlatformVirtualDeCommit {
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* address, unsigned long long size, unsigned long freeType);
 
 // src: Windows import (VirtualFree with MEM_DECOMMIT); true when the pages were decommitted. Name unknown.
@@ -1506,7 +1485,6 @@ bool BSPlatformVirtualDeCommit(void* address, unsigned long long size)
 {
     return VirtualFree(address, size, 0x4000) == 1;
 }
-}   // namespace ns_BSPlatformVirtualDeCommit
 
 // @f4 0x141b15370
 namespace ns_BSTIntrusiveRBTree_Insert_ScrapHeap {

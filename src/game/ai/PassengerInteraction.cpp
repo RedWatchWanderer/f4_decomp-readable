@@ -3736,7 +3736,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PassengerInteractio
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PassengerInteraction
 
 // @f4 0x142a73e80
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PassengerInteraction {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PassengerInteraction;
 
@@ -3744,7 +3743,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PassengerInteraction()
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PassengerInteraction);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PassengerInteraction
 
 // @f4 0x142a73e90
 namespace ns_init_DEG_15_PassengerInteraction {
@@ -3971,14 +3969,12 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PassengerInteraction
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PassengerInteraction
 
 // @f4 0x142bc6310
-namespace ns_atexit_BSTSingletonImplicit_instance_RefrInteraction {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char instance_at_8_PassengerInteraction;
 void BSTScatterTableBase_dtor_RefrInteraction(void *object);
 
 void atexit_BSTSingletonImplicit_instance_RefrInteraction() { BSTScatterTableBase_dtor_RefrInteraction(&instance_at_8_PassengerInteraction); }
-}   // namespace ns_atexit_BSTSingletonImplicit_instance_RefrInteraction
 
 // @f4 0x142bc6320
 namespace ns_atexit_registerPassengerInteraction {

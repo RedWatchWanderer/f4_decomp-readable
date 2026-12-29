@@ -520,7 +520,6 @@ bool BGSMotorAction_lambda_0c283921_operator_call(void* context, ManagedObject* 
 }   // namespace ns_BGSMotorAction_lambda_0c283921_operator_call
 
 // @f4 0x14005a070
-namespace ns_BGSMotorAction_lambda_0c283921_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -537,7 +536,6 @@ bool BGSMotorAction_lambda_0c283921_helper_func_cdecl(ManagedObject* const& obje
     }
     return true;
 }
-}   // namespace ns_BGSMotorAction_lambda_0c283921_helper_func_cdecl
 
 // @f4 0x14005a0f0
 namespace ns_BGSMotorAction_lambda_5d2e33e9_operator_call {
@@ -588,7 +586,6 @@ const void** AutoRegisterCreator_BGSMotorActionFanMotor(const void** creator, co
 }   // namespace ns_AutoRegisterCreator_ctor_BGSMotorAction
 
 // @f4 0x14005a1b0
-namespace ns_AutoRegisterFactory_ctor_BGSMotorAction {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSMotorAction::FanMotor, InitActionI>, BSTCreateFactoryManager<unsigned int, InitActionI, 16>>
 extern const void* const AutoRegisterFactory_vftable_BGSMotorAction;
 
@@ -604,7 +601,6 @@ const void** AutoRegisterFactory_BGSMotorActionFanMotor(const void** creator, co
     BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSConveyorBelt_2(static_cast<char*>(BSTSingletonImplicit_QInstance_InitActionI()) + 8, key, &self);
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_BGSMotorAction
 
 // @f4 0x14005a2b0
 namespace ns_BGSMotorAction_FanMotor_ctor {
@@ -1431,11 +1427,9 @@ bool BGSMotorAction::Action::Detach(hknpBSWorld* apWorld)
 }   // namespace ns_BGSMotorAction_Action_Detach
 
 // @f4 0x14005ac00
-namespace ns_BGSMotorAction_FanMotor_GetType {
 // BGSMotorAction_FanMotor_GetType: returns the constant 1.
 // src: reasoned â€” immediate-return shape.
 int BGSMotorAction_FanMotor_GetType(void* self) { return 1; }
-}   // namespace ns_BGSMotorAction_FanMotor_GetType
 
 // @f4 0x14005ac10
 namespace ns_BGSMotorAction_FanMotor_LoadGame {
@@ -2186,13 +2180,11 @@ void* hkRefPtr_BGSMotorAction_Action_val(void** object)
 }   // namespace ns_hkRefPtr_BGSMotorAction_Action_val
 
 // @f4 0x14005b710
-namespace ns_hkHandle_unsigned_int_2147483647_hknpBodyIdBaseDiscriminant_value {
 // Reads the 32-bit value stored at the address passed in.
 int hkHandle_unsigned_int_2_hknpBodyIdBaseDiscriminant_value(int *pValue)
 {
     return *pValue;
 }
-}   // namespace ns_hkHandle_unsigned_int_2147483647_hknpBodyIdBaseDiscriminant_value
 
 // @f4 0x1429a2c50
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMotorAction {
@@ -2230,7 +2222,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSMotorAction()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSMotorAction
 
 // @f4 0x1429a2c80
-namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSMotorAction {
 extern float fHk2BSScaleSC_BGSMotorAction;
 extern float fBS2HkScaleSC_BGSMotorAction;
 
@@ -2239,7 +2230,6 @@ void init_bhkConvert_fBS2HkScaleSC_BGSMotorAction()
 {
     fBS2HkScaleSC_BGSMotorAction = 1.0f / fHk2BSScaleSC_BGSMotorAction;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSMotorAction
 
 // @f4 0x1429a2ca0
 namespace ns_init_BGSMotorAction_registerFanMotor {
@@ -2334,13 +2324,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMotorAct
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMotorAction
 
 // @f4 0x142b529f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMotorAction {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMotorAction()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMotorAction
 
 // @f4 0x142b52a00
 namespace ns_atexit_BGSMotorAction_registerFanMotor {

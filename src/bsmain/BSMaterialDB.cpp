@@ -55,13 +55,11 @@ void BSMaterialDB_DBTraits_Destroy(void** self) {
 }   // namespace ns_BSMaterialDB_DBTraits_Destroy
 
 // @f4 0x141c9cbe0
-namespace ns_BSMaterialDB_DBTraits_IsReleasable {
 // Always true (a trivial override).
 bool BSMaterialDB_DBTraits_IsReleasable()
 {
     return true;
 }
-}   // namespace ns_BSMaterialDB_DBTraits_IsReleasable
 
 // @f4 0x141c9cca0
 namespace ns_BSMaterialDB_KillSDM {
@@ -759,12 +757,10 @@ namespace BSMaterialDB
 }   // namespace ns_BSMaterialDB_QueuedHandles_AddRequest_BSResource
 
 // @f4 0x141c9d7c0
-namespace ns_BSMaterialDB_QueuedHandles_OnErrorImpl {
 // Does nothing (an empty override or callback).
 void BSMaterialDB_QueuedHandles_OnErrorImpl()
 {
 }
-}   // namespace ns_BSMaterialDB_QueuedHandles_OnErrorImpl
 
 // @f4 0x141c9d7d0
 namespace ns_BSMaterialDB_QueuedHandles_TryCompleteTask {
@@ -796,12 +792,10 @@ void* BSMaterialDB_NameContext_ctor(char* apThis, const char* apName)
 }   // namespace ns_BSMaterialDB_NameContext_ctor
 
 // @f4 0x141c9d840
-namespace ns_BSMaterialDB_NameContext_dtor {
 // Does nothing (an empty override or callback).
 void BSMaterialDB_NameContext_dtor()
 {
 }
-}   // namespace ns_BSMaterialDB_NameContext_dtor
 
 // @f4 0x141c9d850
 namespace ns_BSMaterialDB_lambda_f80d9ef2_ctor {
@@ -814,7 +808,6 @@ unsigned int* BSMaterialDB_lambda_f80d9ef2_ctor(unsigned int* self, const unsign
 }   // namespace ns_BSMaterialDB_lambda_f80d9ef2_ctor
 
 // @f4 0x141c9d860
-namespace ns_BSMaterialDB_lambda_f80d9ef2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
@@ -824,7 +817,6 @@ bool BSMaterialDB_lambda_f80d9ef2_operator_call(unsigned int* apValue, void** ap
 		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_BSMaterialDB_lambda_f80d9ef2_operator_call
 
 // @f4 0x141c9d8e0
 namespace ns_BSMaterialDB_lambda_25672203_operator_call {
@@ -840,7 +832,6 @@ bool BSMaterialDB_lambda_25672203_operator_call(unsigned int* apValue, void** ap
 }   // namespace ns_BSMaterialDB_lambda_25672203_operator_call
 
 // @f4 0x141c9d950
-namespace ns_BSMaterialDB_lambda_d3b361bb_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
@@ -850,7 +841,6 @@ bool BSMaterialDB_lambda_d3b361bb_operator_call(void*, void** handle)
     BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_BSMaterialDB_lambda_d3b361bb_operator_call
 
 // @f4 0x141c9d970
 namespace ns_BSMaterialDB_lambda_d3b361bb_helper_func_cdecl {
@@ -868,7 +858,6 @@ bool BSMaterialDB_lambda_d3b361bb_helper_func_cdecl(void* item)
 }   // namespace ns_BSMaterialDB_lambda_d3b361bb_helper_func_cdecl
 
 // @f4 0x141c9d9c0
-namespace ns_BSMaterialDB_lambda_a4564b34_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -878,7 +867,6 @@ bool BSMaterialDB_lambda_a4564b34_operator_call(void*, void** handle)
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_BSMaterialDB_lambda_a4564b34_operator_call
 
 // @f4 0x141c9d9e0
 namespace ns_BSMaterialDB_lambda_a4564b34_helper_func_cdecl {
@@ -1755,7 +1743,6 @@ BSResource::EntryDBBase<BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSReso
 }   // namespace ns_BSResource_EntryDBBase_ctor_BSMaterialDB
 
 // @f4 0x141c9e860
-namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BSShaderData {
 void BSTLocklessQueue_ObjQueueBase_ctor_BSShaderData(void* apThis);
 
 void* BSTLocklessQueue_ObjMultiProdCons_ctor_BSShaderData(void* apThis)
@@ -1763,7 +1750,6 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_BSShaderData(void* apThis)
 	BSTLocklessQueue_ObjQueueBase_ctor_BSShaderData(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BSShaderData
 
 // @f4 0x141c9e880
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSShaderData {
@@ -2089,7 +2075,6 @@ Owner::~Owner()
 }   // namespace ns_BSQueuedResourceCollection_dtor_BSMaterialDB_2
 
 // @f4 0x141c9ed90
-namespace ns_BSTArray_dtor_BSMaterialDB_48 {
 void BSTArray_Clear_BSMaterialDB_48(void*, unsigned char);
 void BSTArrayBase_dtor(void*);
 
@@ -2098,7 +2083,6 @@ void BSTArray_dtor_BSMaterialDB_48(void* apArg1)
     BSTArray_Clear_BSMaterialDB_48(apArg1, 1);
     BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x38));
 }
-}   // namespace ns_BSTArray_dtor_BSMaterialDB_48
 
 // @f4 0x141c9edb0
 namespace ns_BSTObjectArena_dtor_BSShaderData {
@@ -2581,7 +2565,6 @@ QueuedCollection* BSQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB_2
 }   // namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB_2
 
 // @f4 0x141c9f390
-namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -2601,7 +2584,6 @@ void* BSResource_EntryDB_BSMaterialDB_DBTraits_scalar_deleting_dtor(void* apArg1
     }
     return apArg1;
 }
-}   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_scalar_deleting_dtor
 
 // @f4 0x141c9f3f0
 namespace ns_BSShaderData_scalar_deleting_dtor {

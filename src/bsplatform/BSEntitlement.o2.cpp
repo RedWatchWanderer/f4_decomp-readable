@@ -2562,7 +2562,6 @@ int RegisterExitDestructor_std_Generic_error_category()
 }   // namespace ns_init_DEG_90_7
 
 // @f4 0x142b43ba0
-namespace ns_init_DEG_90_8 {
 void atexit_DEG_90_10();
 int atexit_atonexit(void (*fn)());
 
@@ -2572,7 +2571,6 @@ int RegisterExitDestructor_std_Iostream_error_category()
 {
     return atexit_atonexit(atexit_DEG_90_10);
 }
-}   // namespace ns_init_DEG_90_8
 
 // @f4 0x142b43bb0
 namespace ns_init_std_Error_objects_int_System_object_26 {
@@ -3314,7 +3312,6 @@ void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_38()
 }   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_38
 
 // @f4 0x142b43fa0
-namespace ns_init_std_Error_objects_int_Generic_object_35 {
 void atexit_std_Error_objects_int_Generic_object_35();
 int atexit_atonexit(void (*fn)());
 
@@ -3324,7 +3321,6 @@ int RegisterExitDestructor_std_Generic_error_category()
 {
     return atexit_atonexit(atexit_std_Error_objects_int_Generic_object_35);
 }
-}   // namespace ns_init_std_Error_objects_int_Generic_object_35
 
 // @f4 0x142b43fb0
 namespace ns_init_std_Error_objects_int_Iostream_object_35 {
@@ -4071,14 +4067,12 @@ void init_std_num_put_id_char_back_insert_iterator_basic_string_51()
 }   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_51
 
 // @f4 0x142b443a0
-namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_51 {
 extern void* std_num_put_id_wchar_t;
 
 void init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_51()
 {
     std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_51
 
 // @f4 0x142b443b0
 namespace ns_init_std_Error_objects_int_Generic_object_48 {
@@ -4828,14 +4822,12 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_64
 
 // @f4 0x142b447a0
-namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_64 {
 extern void* std_num_put_id_char;
 
 void init_std_num_put_id_char_back_insert_iterator_basic_string_64()
 {
     std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_char_back_insert_iterator_basic_string_64
 
 // @f4 0x142b447b0
 namespace ns_init_std_num_put_id_wchar_t_back_insert_iterator_basic_string_64 {
@@ -5582,7 +5574,6 @@ int RegisterExitDestructor_std_Iostream_error_category()
 }   // namespace ns_init_std_Error_objects_int_Iostream_object_73
 
 // @f4 0x142b44ba0
-namespace ns_init_std_Error_objects_int_System_object_77 {
 void atexit_std_Error_objects_int_System_object_78();
 int atexit_atonexit(void (*fn)());
 
@@ -5592,7 +5583,6 @@ int RegisterExitDestructor_std_System_error_category()
 {
     return atexit_atonexit(atexit_std_Error_objects_int_System_object_78);
 }
-}   // namespace ns_init_std_Error_objects_int_System_object_77
 
 // @f4 0x142b44bb0
 namespace ns_init_std_Error_objects_int_Generic_object_74 {

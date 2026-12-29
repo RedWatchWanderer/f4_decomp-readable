@@ -17,7 +17,6 @@
 #include "shared/hknpQueryFilterData.h"
 
 // @f4 0x141f92910
-namespace ns_hkMath_countBitsSet_hknpLodShape {
 extern "C" const volatile __m128i xmm_0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f;
 extern "C" const volatile __m128i xmm_33333333333333333333333333333333;
 extern "C" const volatile __m128i xmm_55555555555555555555555555555555;
@@ -47,15 +46,12 @@ int hkMath_countBitsSet_hknpLodShape(unsigned int value) {
     x = _mm_add_epi32(x, z);
     return _mm_cvtsi128_si32(x);
 }
-}   // namespace ns_hkMath_countBitsSet_hknpLodShape
 
 // @f4 0x141f92980
-namespace ns_hkMath_min2_int_int_hknpLodShape {
 int hkMath_min2_int_int_hknpLodShape(int apArg1, int apArg2)
 {
     return (apArg1 < apArg2 ? apArg1 : apArg2);
 }
-}   // namespace ns_hkMath_min2_int_int_hknpLodShape
 
 // @f4 0x141f92b10
 namespace ns_hknpLodShape_ctor_hkFinishLoadedObjectFlag {
@@ -870,7 +866,6 @@ void* hknpLodShape_buildSurfaceGeometry(Container* container, void* result, Rang
 }   // namespace ns_hknpLodShape_buildSurfaceGeometry
 
 // @f4 0x141f93230
-namespace ns_hknpLodShape_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -884,7 +879,6 @@ void hknpLodShape_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpLodShape_operator_delete
 
 // @f4 0x141f932a0
 namespace ns_hknpLodShape_scalar_deleting_dtor {

@@ -610,7 +610,6 @@ bool Sun_lambda_43c268cf_operator_call(void* unused, Record** recordSlot) {
 }   // namespace ns_Sun_lambda_43c268cf_operator_call
 
 // @f4 0x14065bd20
-namespace ns_Sun_lambda_43c268cf_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -627,7 +626,6 @@ bool Sun_lambda_43c268cf_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_Sun_lambda_43c268cf_helper_func_cdecl
 
 // @f4 0x14065bda0
 namespace ns_Sun_lambda_109c0dd0_operator_call {
@@ -717,7 +715,6 @@ void* Sun_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_Sun_scalar_deleting_dtor
 
 // @f4 0x1429dbaf0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_2 {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_2();
 int atexit_atonexit(void (*callback)());
@@ -734,7 +731,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_2() {
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_2);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_2
 
 // @f4 0x1429dbb20
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_2 {
@@ -767,14 +763,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sun(vo
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sun
 
 // @f4 0x1429dbb50
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sun {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sun;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sun(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sun);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sun
 
 // @f4 0x1429dbb60
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sun {
@@ -1213,13 +1207,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sun()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sun
 
 // @f4 0x142b717a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sun {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sun()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sun
 
 // @f4 0x142b717b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sun {

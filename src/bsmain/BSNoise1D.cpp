@@ -3,7 +3,6 @@
 #include <intrin.h>
 
 // @f4 0x141cd3650
-namespace ns_BSNoise1D_Noise {
 extern bool bready;
 extern int ipermutation[514];
 extern float fg1[514];
@@ -41,4 +40,3 @@ float BSNoise1D_Noise(float coordinate) {
     float blend = 6.0f*(fourth*t) - 15.0f*fourth + 10.0f*cube;
     return a + blend*(b-a);
 }
-}   // namespace ns_BSNoise1D_Noise

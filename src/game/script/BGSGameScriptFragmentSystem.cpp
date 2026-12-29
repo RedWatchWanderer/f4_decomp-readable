@@ -5519,7 +5519,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BSScript_BoundScript(ArrayAllocator*
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSScript_BoundScript
 
 // @f4 0x1412ddd40
-namespace ns_BSTScatterTableHeapAllocator_Allocate_Fragment {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -5537,7 +5536,6 @@ void* BSTScatterTableHeapAllocator_Allocate_Fragment(ArrayAllocator*, uint32_t c
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_Fragment
 
 // @f4 0x1412ddd90
 namespace ns_BSTScatterTableHeapAllocator_Allocate_PackageFragments {
@@ -6998,13 +6996,11 @@ UintBSTSmartPointerGameScript_FragmentSystem_TerminalFragmentsBSTSmartPointerInt
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TerminalFragments
 
 // @f4 0x1412df4d0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BeginEndFragments {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void BSTScatterTableKernel_NoOpFunctor_BeginEndFragments()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BeginEndFragments
 
 // @f4 0x1412df4e0
 namespace ns_BSTScatterTableKernel_NoOpFunctor_Fragment {
@@ -9170,7 +9166,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_15
 
 // @f4 0x1412e18f0
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_16 {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_6(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_QuestStageFragments(HashMap* map);
@@ -9191,7 +9186,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
         BSTScatterTableBase_Rehash_QuestStageFragments(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_16
 
 // @f4 0x1412e1980
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_17 {

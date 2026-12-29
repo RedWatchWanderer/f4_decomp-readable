@@ -4,14 +4,11 @@
 #include <stdint.h>
 
 // @f4 0x141de7870
-namespace ns_cleanupLoadedObjecthkFloat16Transform {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkFloat16Transform() {
 }
-}   // namespace ns_cleanupLoadedObjecthkFloat16Transform
 
 // @f4 0x142affdb0
-namespace ns_init_hkFloat16TransformClass {
 extern unsigned char hkFloat16Transform_Members[];
 extern unsigned char hkFloat16TransformClass[];
 
@@ -21,4 +18,3 @@ void init_hkFloat16TransformClass()
 {
     hkClass_ctor(hkFloat16TransformClass, "hkFloat16Transform", 0, 24, 0, 0, 0, 0, hkFloat16Transform_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkFloat16TransformClass

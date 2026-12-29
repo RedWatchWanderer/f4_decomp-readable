@@ -113,7 +113,6 @@ uint16_t* bnet_BaseFileDownloader_GetUrl(Owner* self)
 }   // namespace ns_bnet_BaseFileDownloader_GetUrl
 
 // @f4 0x142620190
-namespace ns_bnet_BaseFileDownloader_IsSslCertificateIgnored {
 uint32_t bnet_GlobalInfo_IsSslCertificateIgnored(uint32_t* out);
 
 // Reasoned: calls bnet_GlobalInfo_IsSslCertificateIgnored with a scratch output (its argument is not used).
@@ -122,7 +121,6 @@ uint32_t bnet_BaseFileDownloader_IsSslCertificateIgnored(void*)
     uint32_t scratch;
     return bnet_GlobalInfo_IsSslCertificateIgnored(&scratch);
 }
-}   // namespace ns_bnet_BaseFileDownloader_IsSslCertificateIgnored
 
 // @f4 0x1426201c0
 namespace ns_bnet_BaseFileDownloader_OnChunkReady {
@@ -353,7 +351,6 @@ void Job::bnet_BaseFileDownloader_OnFailure(void* apArg)
 }   // namespace ns_bnet_BaseFileDownloader_OnFailure
 
 // @f4 0x1426209b0
-namespace ns_bnet_BaseFileDownloader_SubstractBytesRead {
 extern unsigned char str_The_file_was_bigger_than_the_siz[];
 extern unsigned char bnet_BaseFileDownloader_UNKNOWN_SIZE[];
 extern unsigned char bnet_Logger_s_minSeverity[];
@@ -411,7 +408,6 @@ __int64 bnet_BaseFileDownloader_SubstractBytesRead(__int64 a0, __int64 a1)
     }
     return (__int64)(v1002);
 }
-}   // namespace ns_bnet_BaseFileDownloader_SubstractBytesRead
 
 // @f4 0x14269e430
 namespace ns_bnet_BaseFileDownloader_ctor {
@@ -688,7 +684,6 @@ BaseFileDownloader::~BaseFileDownloader() {
 }   // namespace ns_bnet_BaseFileDownloader_dtor
 
 // @f4 0x14269e8d0
-namespace ns_bnet_BaseFileDownloader_GetNextChunk {
 extern "C" void bnet_impl_Mutex_lock(void* self);
 extern "C" void bnet_impl_Mutex_unlock(void* self);
 
@@ -728,10 +723,8 @@ extern "C" uint64_t bnet_BaseFileDownloader_GetNextChunk(void* self, void* a, vo
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x248) = rsi;
     return reinterpret_cast<uint64_t(*)(uint8_t*)>(vtbl3[9])(base);
 }
-}   // namespace ns_bnet_BaseFileDownloader_GetNextChunk
 
 // @f4 0x14269e980
-namespace ns_bnet_BaseFileDownloader_GetProgress {
 // bnet::FileDownloader, virtual function slot 1: fraction of the download still outstanding.
 // src: RTTI
 float bnet_BaseFileDownloader_GetProgress(void* object)
@@ -750,7 +743,6 @@ float bnet_BaseFileDownloader_GetProgress(void* object)
     float receivedRate = (float)received;
     return 1.0f - totalRate / receivedRate;
 }
-}   // namespace ns_bnet_BaseFileDownloader_GetProgress
 
 // @f4 0x14269ea00
 namespace ns_bnet_BaseFileDownloader_OnChunkDestruction {

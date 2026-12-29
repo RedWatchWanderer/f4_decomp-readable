@@ -348,7 +348,6 @@ State* hkMap_ctor_hkDataObjectUtil_2(State* self, uint32_t length)
 }   // namespace ns_hkMap_ctor_hkDataObjectUtil_2
 
 // @f4 0x1417dc240
-namespace ns_hkMap_ctor_hkDataObjectUtil_3 {
 void hkMapBase_ctor_hkDataObjectUtil(void*);
 
 void* hkMap_ctor_hkDataObjectUtil_3(void* apArg1)
@@ -356,7 +355,6 @@ void* hkMap_ctor_hkDataObjectUtil_3(void* apArg1)
     hkMapBase_ctor_hkDataObjectUtil(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkMap_ctor_hkDataObjectUtil_3
 
 // @f4 0x1417dc270
 namespace ns_hkMap_ctor_Copier {
@@ -1416,7 +1414,6 @@ int64_t * hkDataObject_Value_asArray(uint64_t *argument1,int64_t *argument2)
 }   // namespace ns_hkDataObject_Value_asArray
 
 // @f4 0x1417dd200
-namespace ns_hkMapBase_clear_int {
 void hkMapBase_clear_int(int64_t *self)
 {
   int value1;
@@ -1436,7 +1433,6 @@ void hkMapBase_clear_int(int64_t *self)
   *(uint32_t *)(self + 1) = *(uint32_t *)(self + 1) & 0x80000000;
   return;
 }
-}   // namespace ns_hkMapBase_clear_int
 
 // @f4 0x1417dd230
 namespace ns_hkMapBase_clear_hkDataObject_Handle_hkMapOperations {
@@ -1462,7 +1458,6 @@ void hkMapBase_clear_hkDataObject_Handle_hkMapOperations(int64_t *self)
 }   // namespace ns_hkMapBase_clear_hkDataObject_Handle_hkMapOperations
 
 // @f4 0x1417dd260
-namespace ns_hkMapBase_clear_Copier {
 void hkMapBase_clear_Copier(int64_t *self)
 {
   int value1;
@@ -1482,7 +1477,6 @@ void hkMapBase_clear_Copier(int64_t *self)
   *(uint32_t *)(self + 1) = *(uint32_t *)(self + 1) & 0x80000000;
   return;
 }
-}   // namespace ns_hkMapBase_clear_Copier
 
 // @f4 0x1417dd290
 namespace ns_hkSerializeMultiMap_clear_hkDataObject_Handle {
@@ -3146,7 +3140,6 @@ template hkBool hkMapBase<hkDataObject_Handle, hkDataObject_Handle, hkMapOperati
 }   // namespace ns_hkMapBase_isOk_hkDataObject_Handle_hkMapOperations
 
 // @f4 0x1417de900
-namespace ns_Copier_isReferencedObject {
 extern uint8_t hkReferencedObjectClass_2[];
 extern uint64_t hkClass_isSuperClass(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkClass_hasVtable(uint64_t, uint64_t);
@@ -3166,7 +3159,6 @@ uint64_t Copier_isReferencedObject(uint64_t self,uint64_t klass)
   }
   return 0;
 }
-}   // namespace ns_Copier_isReferencedObject
 
 // @f4 0x1417dead0
 namespace ns_Copier_postFinishObjects {

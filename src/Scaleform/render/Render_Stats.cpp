@@ -6,15 +6,12 @@
 #include "shared/Matrix3x4.h"
 
 // @f4 0x14243e410
-namespace ns_Scaleform_Link_RenderStats {
 // Does nothing (an empty override or callback).
 void Scaleform_Link_RenderStats()
 {
 }
-}   // namespace ns_Scaleform_Link_RenderStats
 
 // @f4 0x142b37f60
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_Stats {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -25,4 +22,3 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_Stats

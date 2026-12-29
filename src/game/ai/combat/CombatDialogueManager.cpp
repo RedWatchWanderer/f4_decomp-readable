@@ -1711,7 +1711,6 @@ void init_bhkConvert_vBS2HkScaleSC_CombatDialogueManager()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatDialogueManager
 
 // @f4 0x142ab8cd0
-namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatDialogueManager {
 extern float fHk2BSScaleSC_CombatDialogueManager;
 extern float vHk2BSScaleSC_CombatDialogueManager;
 extern float vHk2BSScaleSC_m128_f32_1_CombatDialogueManager;
@@ -1723,7 +1722,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatDialogueManager()
 	vHk2BSScaleSC_m128_f32_1_CombatDialogueManager = fHk2BSScaleSC_CombatDialogueManager;
 	vHk2BSScaleSC_m128_f32_2_CombatDialogueManager = fHk2BSScaleSC_CombatDialogueManager;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatDialogueManager
 
 // @f4 0x142bea260
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatDialogueManager {
@@ -1884,14 +1882,12 @@ void atexit_DetectionDialogueEndTimerKey() { CombatBlackboardMemberBase_dtor(&De
 }   // namespace ns_atexit_DetectionDialogueEndTimerKey
 
 // @f4 0x142bea3a0
-namespace ns_atexit_DetectionDialogueIdleTimerKey {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char DetectionDialogueIdleTimerKey;
 void CombatBlackboardMemberBase_dtor(void *object);
 
 void atexit_DetectionDialogueIdleTimerKey() { CombatBlackboardMemberBase_dtor(&DetectionDialogueIdleTimerKey); }
-}   // namespace ns_atexit_DetectionDialogueIdleTimerKey
 
 // @f4 0x142bea3b0
 namespace ns_atexit_DetectionDialogueStartTimerKey {

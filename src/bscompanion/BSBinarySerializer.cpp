@@ -7,9 +7,7 @@
 #include <stdint.h>
 
 // @f4 0x141b0cad0
-namespace ns_BSBinarySerializer_ctor {
 void* BSBinarySerializer_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BSBinarySerializer_ctor
 
 // @f4 0x141b0cae0
 namespace ns_BSBinarySerializer_Serialize {

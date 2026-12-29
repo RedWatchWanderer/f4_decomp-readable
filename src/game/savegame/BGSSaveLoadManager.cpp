@@ -7958,7 +7958,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSLocation_BSTSetKeyValuePolicy(Arr
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSLocation_BSTSetKeyValuePolicy
 
 // @f4 0x140cf91a0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_uint64_BSFixedString {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -7976,7 +7975,6 @@ void* BSTScatterTableHeapAllocator_Allocate_uint64_BSFixedString(ArrayAllocator*
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_uint64_BSFixedString
 
 // @f4 0x140cf9230
 namespace ns_BSprintf {
@@ -10309,7 +10307,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BGSSaveLoadManager(
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BGSSaveLoadManager
 
 // @f4 0x142a9cf30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSaveLoadManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSaveLoadManager();
 void atexit_atonexit(void (*cleanup)());
 
@@ -10318,7 +10315,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSaveLoadManager(
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSaveLoadManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSaveLoadManager
 
 // @f4 0x142a9cf40
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadManager {
@@ -10737,14 +10733,12 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSSaveLoadManager() { BSFixedSt
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSSaveLoadManager
 
 // @f4 0x142bd88a0
-namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSSaveLoadManager {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sEmptyStateNameC_BGSSaveLoadManager;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sEmptyStateNameC_BGSSaveLoadManager() { BSFixedString_dtor(&sEmptyStateNameC_BGSSaveLoadManager); }
-}   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSSaveLoadManager
 
 // @f4 0x142bd8930
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSSaveLoadManager {

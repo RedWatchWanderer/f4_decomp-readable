@@ -66,7 +66,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_bne
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_Job
 
 // @f4 0x1425af1b0
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_EmptyTerminationCB {
 extern const char bnet_impl_Memory_Deleter_BNetError_HttpResponseInfo[];
 void bnet_UniquePtr_StaticCast_EmptyTerminationCB(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -75,7 +74,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_EmptyTerminationCB(void* self, void*
     bnet_UniquePtr_StaticCast_EmptyTerminationCB(self, input, bnet_impl_Memory_Deleter_BNetError_HttpResponseInfo, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_EmptyTerminationCB
 
 // @f4 0x1425de200
 namespace ns_bnet_impl_UniquePtrFactory_Create_lambda_bcae189c {
@@ -126,7 +124,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_bne
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_LogoutFlow
 
 // @f4 0x1425dea10
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_lambda_bcae189c {
 extern const char bnet_impl_Memory_Deleter_bnet_std_void_t[];
 void bnet_UniquePtr_StaticCast_lambda_bcae189c(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -135,10 +132,8 @@ void* bnet_impl_UniquePtrFactory_StaticCast_lambda_bcae189c(void* self, void* in
     bnet_UniquePtr_StaticCast_lambda_bcae189c(self, input, bnet_impl_Memory_Deleter_bnet_std_void_t, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_lambda_bcae189c
 
 // @f4 0x1425dea70
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_lambda_c211967a {
 extern const char bnet_impl_Memory_Deleter_bnet_std_void_t[];
 void bnet_UniquePtr_StaticCast_lambda_c211967a(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -147,7 +142,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_lambda_c211967a(void* self, void* in
     bnet_UniquePtr_StaticCast_lambda_c211967a(self, input, bnet_impl_Memory_Deleter_bnet_std_void_t, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_lambda_c211967a
 
 // @f4 0x1425e0700
 namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest {
@@ -310,7 +304,6 @@ Request* Request::bnet_impl_UniquePtrFactory_StaticCast_lambda_ede56f28(void* na
 }   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_lambda_ede56f28
 
 // @f4 0x1425fbba0
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t {
 extern const char bnet_impl_Memory_Deleter_bnet_BaseCallback_address[];
 void bnet_UniquePtr_StaticCast_bnet_std_void_t(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -319,7 +312,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(void* self, void* in
     bnet_UniquePtr_StaticCast_bnet_std_void_t(self, input, bnet_impl_Memory_Deleter_bnet_BaseCallback_address, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t
 
 // @f4 0x1425fd260
 namespace ns_bnet_impl_UniquePtrFactory_Create_lambda_4a6a5efa {
@@ -370,7 +362,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_lam
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_lambda_2a3d0974
 
 // @f4 0x1425fdd40
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_lambda_4a6a5efa {
 extern const char bnet_impl_Memory_Deleter_bnet_std_void_t_address[];
 void bnet_UniquePtr_StaticCast_lambda_4a6a5efa(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -379,7 +370,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_lambda_4a6a5efa(void* self, void* in
     bnet_UniquePtr_StaticCast_lambda_4a6a5efa(self, input, bnet_impl_Memory_Deleter_bnet_std_void_t_address, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_lambda_4a6a5efa
 
 // @f4 0x1425fdda0
 namespace ns_bnet_impl_UniquePtrFactory_StaticCast_lambda_934f5db8 {
@@ -402,7 +392,6 @@ Request* Request::bnet_impl_UniquePtrFactory_StaticCast_lambda_934f5db8(void* na
 }   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_lambda_934f5db8
 
 // @f4 0x1425fde00
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_lambda_2a3d0974 {
 extern const char bnet_impl_Memory_Deleter_SessionAuthResult_HttpResponseInfo_address[];
 void bnet_UniquePtr_StaticCast_lambda_2a3d0974(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -411,7 +400,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_lambda_2a3d0974(void* self, void* in
     bnet_UniquePtr_StaticCast_lambda_2a3d0974(self, input, bnet_impl_Memory_Deleter_SessionAuthResult_HttpResponseInfo_address, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_lambda_2a3d0974
 
 // @f4 0x142601620
 namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_AnonymousAuthenticationFlow {
@@ -633,7 +621,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_lam
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_lambda_cb01a838
 
 // @f4 0x142609260
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_lambda_761a9567 {
 extern const char bnet_impl_Memory_Deleter_bnet_std_void_t_address[];
 void bnet_UniquePtr_StaticCast_lambda_761a9567(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -642,7 +629,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_lambda_761a9567(void* self, void* in
     bnet_UniquePtr_StaticCast_lambda_761a9567(self, input, bnet_impl_Memory_Deleter_bnet_std_void_t_address, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_lambda_761a9567
 
 // @f4 0x1426092c0
 namespace ns_bnet_impl_UniquePtrFactory_StaticCast_lambda_b03e91aa {
@@ -797,7 +783,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_lam
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_lambda_52f20290
 
 // @f4 0x142614840
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_lambda_52f20290 {
 extern const char bnet_impl_Memory_Deleter_bnet_std_void_t[];
 void bnet_UniquePtr_StaticCast_lambda_52f20290(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -806,7 +791,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_lambda_52f20290(void* self, void* in
     bnet_UniquePtr_StaticCast_lambda_52f20290(self, input, bnet_impl_Memory_Deleter_bnet_std_void_t, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_lambda_52f20290
 
 // @f4 0x142615390
 namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_std_ChunkedUploadFlow {
@@ -877,7 +861,6 @@ Request* Request::bnet_impl_UniquePtrFactory_StaticCast_bnet_std_ChunkedUploadFl
 }   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_bnet_std_ChunkedUploadFlow
 
 // @f4 0x142616010
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_uint64_ChunkedUploadFlow {
 extern const char bnet_impl_Memory_Deleter_uint64_HttpResponseInfo[];
 void bnet_UniquePtr_StaticCast_uint64_ChunkedUploadFlow(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -886,10 +869,8 @@ void* bnet_impl_UniquePtrFactory_StaticCast_uint64_ChunkedUploadFlow(void* self,
     bnet_UniquePtr_StaticCast_uint64_ChunkedUploadFlow(self, input, bnet_impl_Memory_Deleter_uint64_HttpResponseInfo, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_uint64_ChunkedUploadFlow
 
 // @f4 0x142616070
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcChunkUploadResult {
 extern const char bnet_impl_Memory_Deleter_bnet_BaseCallback[];
 void bnet_UniquePtr_StaticCast_UgcChunkUploadResult_BaseCallback(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -898,7 +879,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcChunkUploadResult(vo
     bnet_UniquePtr_StaticCast_UgcChunkUploadResult_BaseCallback(self, input, bnet_impl_Memory_Deleter_bnet_BaseCallback, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcChunkUploadResult
 
 // @f4 0x142618df0
 namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_std_DownloadFlow {
@@ -981,7 +961,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_bne
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_FileChunk
 
 // @f4 0x142619e60
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_bnet_std_DownloadFlow {
 extern const char bnet_impl_Memory_Deleter_bnet_std_void_t[];
 void bnet_UniquePtr_StaticCast_bnet_std_DownloadFlow(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -990,7 +969,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_bnet_std_DownloadFlow(void* self, vo
     bnet_UniquePtr_StaticCast_bnet_std_DownloadFlow(self, input, bnet_impl_Memory_Deleter_bnet_std_void_t, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_bnet_std_DownloadFlow
 
 // @f4 0x142619ec0
 namespace ns_bnet_impl_UniquePtrFactory_StaticCast_CdpFileInfoResult_DownloadFlow {
@@ -1100,7 +1078,6 @@ CallbackRecordPtr bnet_impl_UniquePtrFactory_Create_bnet_UgcPagedContentListResu
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_UgcPagedContentListResult
 
 // @f4 0x142621030
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcPagedContentListResult {
 extern const char bnet_impl_Memory_Deleter_bnet_BaseCallback[];
 void bnet_UniquePtr_StaticCast_UgcPagedContentListResult_BaseCallback(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -1109,7 +1086,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcPagedContentListResu
     bnet_UniquePtr_StaticCast_UgcPagedContentListResult_BaseCallback(self, input, bnet_impl_Memory_Deleter_bnet_BaseCallback, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcPagedContentListResult
 
 // @f4 0x142624cb0
 namespace ns_bnet_impl_UniquePtrFactory_Create_Count {
@@ -1256,7 +1232,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_bne
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_UgcCreationResult
 
 // @f4 0x14262b9b0
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcCreationResult {
 extern const char bnet_impl_Memory_Deleter_bnet_BaseCallback[];
 void bnet_UniquePtr_StaticCast_UgcCreationResult_BaseCallback(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -1265,10 +1240,8 @@ void* bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcCreationResult(void*
     bnet_UniquePtr_StaticCast_UgcCreationResult_BaseCallback(self, input, bnet_impl_Memory_Deleter_bnet_BaseCallback, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcCreationResult
 
 // @f4 0x14262e440
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_FixedVector_UgcContent_25 {
 extern const char bnet_impl_Memory_Deleter_bnet_BaseCallback[];
 void bnet_UniquePtr_StaticCast_FixedVector_UgcContent_25(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -1277,7 +1250,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_FixedVector_UgcContent_25(void* self
     bnet_UniquePtr_StaticCast_FixedVector_UgcContent_25(self, input, bnet_impl_Memory_Deleter_bnet_BaseCallback, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_FixedVector_UgcContent_25
 
 // @f4 0x14262ed70
 namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_UgcListCategoriesResult {
@@ -1296,7 +1268,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_bne
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_UgcListCategoriesResult
 
 // @f4 0x14262f1a0
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcListCategoriesResult {
 extern const char bnet_impl_Memory_Deleter_bnet_BaseCallback[];
 void bnet_UniquePtr_StaticCast_UgcListCategoriesResult_BaseCallback(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -1305,7 +1276,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcListCategoriesResult
     bnet_UniquePtr_StaticCast_UgcListCategoriesResult_BaseCallback(self, input, bnet_impl_Memory_Deleter_bnet_BaseCallback, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcListCategoriesResult
 
 // @f4 0x142630fe0
 namespace ns_bnet_impl_UniquePtrFactory_Create_32_16 {
@@ -1324,7 +1294,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_32_
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_32_16
 
 // @f4 0x142631400
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_32_16 {
 extern const char bnet_impl_Memory_Deleter_bnet_BaseCallback[];
 void bnet_UniquePtr_StaticCast_32_16(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -1333,7 +1302,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_32_16(void* self, void* input, const
     bnet_UniquePtr_StaticCast_32_16(self, input, bnet_impl_Memory_Deleter_bnet_BaseCallback, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_32_16
 
 // @f4 0x142633310
 namespace ns_bnet_impl_UniquePtrFactory_Create_Platform {
@@ -1388,7 +1356,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_128
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_128_8
 
 // @f4 0x142634f60
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_128_8 {
 extern const char bnet_impl_Memory_Deleter_bnet_BaseCallback[];
 void bnet_UniquePtr_StaticCast_128_8(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -1397,7 +1364,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_128_8(void* self, void* input, const
     bnet_UniquePtr_StaticCast_128_8(self, input, bnet_impl_Memory_Deleter_bnet_BaseCallback, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_128_8
 
 // @f4 0x142636f60
 namespace ns_bnet_impl_UniquePtrFactory_Create_UgcAuthor {
@@ -1416,7 +1382,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_Ugc
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_UgcAuthor
 
 // @f4 0x142637140
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_UgcAuthor {
 extern const char bnet_impl_Memory_Deleter_bnet_BaseCallback[];
 void bnet_UniquePtr_StaticCast_UgcAuthor(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -1425,7 +1390,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_UgcAuthor(void* self, void* input, c
     bnet_UniquePtr_StaticCast_UgcAuthor(self, input, bnet_impl_Memory_Deleter_bnet_BaseCallback, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_UgcAuthor
 
 // @f4 0x142638220
 namespace ns_bnet_impl_UniquePtrFactory_Create_UgcNotification {
@@ -1444,7 +1408,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_Ugc
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_UgcNotification
 
 // @f4 0x1426383a0
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_UgcNotification {
 extern const char bnet_impl_Memory_Deleter_bnet_BaseCallback[];
 void bnet_UniquePtr_StaticCast_UgcNotification(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -1453,7 +1416,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_UgcNotification(void* self, void* in
     bnet_UniquePtr_StaticCast_UgcNotification(self, input, bnet_impl_Memory_Deleter_bnet_BaseCallback, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_UgcNotification
 
 // @f4 0x1426397a0
 namespace ns_bnet_impl_UniquePtrFactory_Create_FixedVector {
@@ -1492,7 +1454,6 @@ Request* Request::bnet_impl_UniquePtrFactory_StaticCast_BaseCallback(void* name,
 }   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback
 
 // @f4 0x14263e330
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_UgcReleaseNote {
 extern const char bnet_impl_Memory_Deleter_bnet_BaseCallback[];
 void bnet_UniquePtr_StaticCast_UgcReleaseNote(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -1501,7 +1462,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_UgcReleaseNote(void* self, void* inp
     bnet_UniquePtr_StaticCast_UgcReleaseNote(self, input, bnet_impl_Memory_Deleter_bnet_BaseCallback, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_UgcReleaseNote
 
 // @f4 0x142647be0
 namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_WinHttpTransport {
@@ -1688,7 +1648,6 @@ Request* Request::bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_5(void* na
 }   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_5
 
 // @f4 0x14264db30
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_bnet_Job_bnet_FileDownloader {
 extern const char bnet_impl_Memory_Deleter_bnet_Job[];
 void bnet_UniquePtr_StaticCast_FileDownloader(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -1697,7 +1656,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_bnet_Job_bnet_FileDownloader(void* s
     bnet_UniquePtr_StaticCast_FileDownloader(self, input, bnet_impl_Memory_Deleter_bnet_Job, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_bnet_Job_bnet_FileDownloader
 
 // @f4 0x14264fbb0
 namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_AccountLinkingResult {
@@ -1718,7 +1676,6 @@ BNetOwnedObjectPtr MakeBNetUniquePtr(BNetOwnedObject* object)
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_AccountLinkingResult
 
 // @f4 0x14264fd70
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_AccountLinkingResult {
 extern const char bnet_impl_Memory_Deleter_bnet_BaseCallback[];
 void bnet_UniquePtr_StaticCast_AccountLinkingResult_BaseCallback(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -1727,7 +1684,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_AccountLinkingResult(vo
     bnet_UniquePtr_StaticCast_AccountLinkingResult_BaseCallback(self, input, bnet_impl_Memory_Deleter_bnet_BaseCallback, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_AccountLinkingResult
 
 // @f4 0x1426512a0
 namespace ns_bnet_impl_UniquePtrFactory_Create_LegalDocument_AccountQuickCreateFlow {
@@ -1814,7 +1770,6 @@ Request* Request::bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_AccountQui
 }   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_AccountQuickCreateFlow
 
 // @f4 0x142651c70
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BeamUserData_AccountQuickCreateFlow {
 extern const char bnet_impl_Memory_Deleter_UniquePtr_BeamUserData_address[];
 void bnet_UniquePtr_StaticCast_BeamUserData_AccountQuickCreateFlow(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -1823,7 +1778,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_BeamUserData_AccountQuickCreateFlow(
     bnet_UniquePtr_StaticCast_BeamUserData_AccountQuickCreateFlow(self, input, bnet_impl_Memory_Deleter_UniquePtr_BeamUserData_address, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BeamUserData_AccountQuickCreateFlow
 
 // @f4 0x142653c30
 namespace ns_bnet_impl_UniquePtrFactory_Create_AnonymousAuthenticationFlow {
@@ -1914,7 +1868,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_Ses
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_SessionQuickCreateFlow
 
 // @f4 0x142655420
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_SessionQuickCreateFlow {
 extern const char bnet_impl_Memory_Deleter_SessionAuthResult_HttpResponseInfo[];
 void bnet_UniquePtr_StaticCast_SessionQuickCreateFlow(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -1923,7 +1876,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_SessionQuickCreateFlow(void* self, v
     bnet_UniquePtr_StaticCast_SessionQuickCreateFlow(self, input, bnet_impl_Memory_Deleter_SessionAuthResult_HttpResponseInfo, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_SessionQuickCreateFlow
 
 // @f4 0x142656510
 namespace ns_bnet_impl_UniquePtrFactory_Create_BeamAuthResult_UserCredentialsAuthenticationFlow {
@@ -1975,7 +1927,6 @@ Request* Request::bnet_impl_UniquePtrFactory_StaticCast_BeamAuthResult_UserCrede
 }   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BeamAuthResult_UserCredentialsAuthenticationFlow
 
 // @f4 0x142656d20
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_SessionAuthResult_UserCredentialsAuthenticationFlow {
 extern const char bnet_impl_Memory_Deleter_SessionAuthResult_HttpResponseInfo[];
 void bnet_UniquePtr_StaticCast_SessionAuthResult_UserCredentialsAuthenticationFlow(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -1984,7 +1935,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_SessionAuthResult_UserCredentialsAut
     bnet_UniquePtr_StaticCast_SessionAuthResult_UserCredentialsAuthenticationFlow(self, input, bnet_impl_Memory_Deleter_SessionAuthResult_HttpResponseInfo, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_SessionAuthResult_UserCredentialsAuthenticationFlow
 
 // @f4 0x142657e80
 namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_std_ExternalAuthenticationFlow {
@@ -2035,7 +1985,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_Ses
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_SessionAuthResult_ExternalAuthenticationFlow
 
 // @f4 0x142658960
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_bnet_std_ExternalAuthenticationFlow {
 extern const char bnet_impl_Memory_Deleter_bnet_std_void_t[];
 void bnet_UniquePtr_StaticCast_bnet_std_ExternalAuthenticationFlow(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -2044,7 +1993,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_bnet_std_ExternalAuthenticationFlow(
     bnet_UniquePtr_StaticCast_bnet_std_ExternalAuthenticationFlow(self, input, bnet_impl_Memory_Deleter_bnet_std_void_t, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_bnet_std_ExternalAuthenticationFlow
 
 // @f4 0x1426589c0
 namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BeamAuthResult_ExternalAuthenticationFlow {
@@ -2067,7 +2015,6 @@ Request* Request::bnet_impl_UniquePtrFactory_StaticCast_BeamAuthResult_ExternalA
 }   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BeamAuthResult_ExternalAuthenticationFlow
 
 // @f4 0x142658a20
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_SessionAuthResult_ExternalAuthenticationFlow {
 extern const char bnet_impl_Memory_Deleter_SessionAuthResult_HttpResponseInfo[];
 void bnet_UniquePtr_StaticCast_SessionAuthResult_ExternalAuthenticationFlow(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -2076,7 +2023,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_SessionAuthResult_ExternalAuthentica
     bnet_UniquePtr_StaticCast_SessionAuthResult_ExternalAuthenticationFlow(self, input, bnet_impl_Memory_Deleter_SessionAuthResult_HttpResponseInfo, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_SessionAuthResult_ExternalAuthenticationFlow
 
 // @f4 0x14265a190
 namespace ns_bnet_impl_UniquePtrFactory_Create_GameCodeAuthenticationFlow {
@@ -2095,7 +2041,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_Gam
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_GameCodeAuthenticationFlow
 
 // @f4 0x14265a560
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_GameCodeAuthenticationFlow {
 extern const char bnet_impl_Memory_Deleter_SessionAuthResult_HttpResponseInfo[];
 void bnet_UniquePtr_StaticCast_GameCodeAuthenticationFlow(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -2104,7 +2049,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_GameCodeAuthenticationFlow(void* sel
     bnet_UniquePtr_StaticCast_GameCodeAuthenticationFlow(self, input, bnet_impl_Memory_Deleter_SessionAuthResult_HttpResponseInfo, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_GameCodeAuthenticationFlow
 
 // @f4 0x14265ac70
 namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_std_UnlinkAccountFlow {
@@ -2139,7 +2083,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_Upg
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_UpgradeTokenResult
 
 // @f4 0x14265b3d0
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_bnet_std_UnlinkAccountFlow {
 extern const char bnet_impl_Memory_Deleter_bnet_std_void_t[];
 void bnet_UniquePtr_StaticCast_bnet_std_UnlinkAccountFlow(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -2148,7 +2091,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_bnet_std_UnlinkAccountFlow(void* sel
     bnet_UniquePtr_StaticCast_bnet_std_UnlinkAccountFlow(self, input, bnet_impl_Memory_Deleter_bnet_std_void_t, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_bnet_std_UnlinkAccountFlow
 
 // @f4 0x14265b430
 namespace ns_bnet_impl_UniquePtrFactory_StaticCast_UpgradeTokenResult_UnlinkAccountFlow {
@@ -2187,7 +2129,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_bne
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_TwitchAccountInfoResult
 
 // @f4 0x14265d950
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_TwitchAccountInfoResult {
 extern const char bnet_impl_Memory_Deleter_bnet_BaseCallback[];
 void bnet_UniquePtr_StaticCast_TwitchAccountInfoResult(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -2196,7 +2137,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_TwitchAccountInfoResult(void* self, 
     bnet_UniquePtr_StaticCast_TwitchAccountInfoResult(self, input, bnet_impl_Memory_Deleter_bnet_BaseCallback, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_TwitchAccountInfoResult
 
 // @f4 0x14265f250
 namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_SessionValidateResult {
@@ -2303,7 +2243,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_bne
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_RetrieveExternalAccountRequest
 
 // @f4 0x142661560
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_RetrieveExternalAccountJob {
 extern const char bnet_impl_Memory_Deleter_UniquePtr_ExternalAccountInfo_address[];
 void bnet_UniquePtr_StaticCast_RetrieveExternalAccountJob(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -2312,7 +2251,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_RetrieveExternalAccountJob(void* sel
     bnet_UniquePtr_StaticCast_RetrieveExternalAccountJob(self, input, bnet_impl_Memory_Deleter_UniquePtr_ExternalAccountInfo_address, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_RetrieveExternalAccountJob
 
 // @f4 0x142662b30
 namespace ns_bnet_impl_UniquePtrFactory_Create_ExternalIdAccountInfo {
@@ -2331,7 +2269,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_Ext
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_ExternalIdAccountInfo
 
 // @f4 0x142662fe0
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_ExternalIdAccountInfo {
 extern const char bnet_impl_Memory_Deleter_bnet_BaseCallback[];
 void bnet_UniquePtr_StaticCast_ExternalIdAccountInfo(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -2340,10 +2277,8 @@ void* bnet_impl_UniquePtrFactory_StaticCast_ExternalIdAccountInfo(void* self, vo
     bnet_UniquePtr_StaticCast_ExternalIdAccountInfo(self, input, bnet_impl_Memory_Deleter_bnet_BaseCallback, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_ExternalIdAccountInfo
 
 // @f4 0x142667730
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_FixedString_2000 {
 extern const char bnet_impl_Memory_Deleter_bnet_BaseCallback[];
 void bnet_UniquePtr_StaticCast_FixedString_2000(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -2352,7 +2287,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_FixedString_2000(void* self, void* i
     bnet_UniquePtr_StaticCast_FixedString_2000(self, input, bnet_impl_Memory_Deleter_bnet_BaseCallback, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_FixedString_2000
 
 // @f4 0x1426686a0
 namespace ns_bnet_impl_UniquePtrFactory_Create_GameAccountLinkFlow {
@@ -2407,7 +2341,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_Ses
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_SessionAuthResult_GameAccountLinkConflictResolveFlow
 
 // @f4 0x142669530
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_GameAccountLinkConflictResolveFlow {
 extern const char bnet_impl_Memory_Deleter_SessionAuthResult_HttpResponseInfo[];
 void bnet_UniquePtr_StaticCast_GameAccountLinkConflictResolveFlow(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -2416,7 +2349,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_GameAccountLinkConflictResolveFlow(v
     bnet_UniquePtr_StaticCast_GameAccountLinkConflictResolveFlow(self, input, bnet_impl_Memory_Deleter_SessionAuthResult_HttpResponseInfo, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_GameAccountLinkConflictResolveFlow
 
 // @f4 0x142669bd0
 namespace ns_bnet_impl_UniquePtrFactory_Create_SessionAuthResult_GameAccountExternalLinkConflictResolveFlow {
@@ -2435,7 +2367,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_Ses
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_SessionAuthResult_GameAccountExternalLinkConflictResolveFlow
 
 // @f4 0x142669fa0
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_GameAccountExternalLinkConflictResolveFlow {
 extern const char bnet_impl_Memory_Deleter_SessionAuthResult_HttpResponseInfo[];
 void bnet_UniquePtr_StaticCast_GameAccountExternalLinkConflictResolveFlow(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -2444,7 +2375,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_GameAccountExternalLinkConflictResol
     bnet_UniquePtr_StaticCast_GameAccountExternalLinkConflictResolveFlow(self, input, bnet_impl_Memory_Deleter_SessionAuthResult_HttpResponseInfo, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_GameAccountExternalLinkConflictResolveFlow
 
 // @f4 0x14266a650
 namespace ns_bnet_impl_UniquePtrFactory_Create_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow {
@@ -2499,7 +2429,6 @@ Request* Request::bnet_impl_UniquePtrFactory_StaticCast_BeamAuthResult_GameAccou
 }   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow
 
 // @f4 0x14266ad90
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow {
 extern const char bnet_impl_Memory_Deleter_SessionAuthResult_HttpResponseInfo[];
 void bnet_UniquePtr_StaticCast_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -2508,7 +2437,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_SessionAuthResult_GameAccountUserCre
     bnet_UniquePtr_StaticCast_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow(self, input, bnet_impl_Memory_Deleter_SessionAuthResult_HttpResponseInfo, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow
 
 // @f4 0x14266ba30
 namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_std_GameAccountExternalAuthenticationFlow {
@@ -2612,7 +2540,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_Gam
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_GameAccountExternalLinkFlow
 
 // @f4 0x14266d3b0
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_GameAccountExternalLinkFlow {
 extern const char bnet_impl_Memory_Deleter_SessionAuthResult_HttpResponseInfo[];
 void bnet_UniquePtr_StaticCast_GameAccountExternalLinkFlow(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -2621,7 +2548,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_GameAccountExternalLinkFlow(void* se
     bnet_UniquePtr_StaticCast_GameAccountExternalLinkFlow(self, input, bnet_impl_Memory_Deleter_SessionAuthResult_HttpResponseInfo, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_GameAccountExternalLinkFlow
 
 // @f4 0x14266daa0
 namespace ns_bnet_impl_UniquePtrFactory_Create_SessionAuthResult_GameAccountGameCodeAuthenticationFlow {
@@ -2640,7 +2566,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_Ses
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_SessionAuthResult_GameAccountGameCodeAuthenticationFlow
 
 // @f4 0x14266de70
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_GameAccountGameCodeAuthenticationFlow {
 extern const char bnet_impl_Memory_Deleter_SessionAuthResult_HttpResponseInfo[];
 void bnet_UniquePtr_StaticCast_GameAccountGameCodeAuthenticationFlow(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -2649,7 +2574,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_GameAccountGameCodeAuthenticationFlo
     bnet_UniquePtr_StaticCast_GameAccountGameCodeAuthenticationFlow(self, input, bnet_impl_Memory_Deleter_SessionAuthResult_HttpResponseInfo, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_GameAccountGameCodeAuthenticationFlow
 
 // @f4 0x14266e530
 namespace ns_bnet_impl_UniquePtrFactory_Create_SessionResumeFlow {
@@ -2810,7 +2734,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_bne
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_VCCS_Wallet_Balance
 
 // @f4 0x142684d70
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_VCCS_Wallet_Balance {
 extern const char bnet_impl_Memory_Deleter_bnet_BaseCallback[];
 void bnet_UniquePtr_StaticCast_VCCS_Wallet_Balance_BaseCallback(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -2819,7 +2742,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_VCCS_Wallet_Balance(voi
     bnet_UniquePtr_StaticCast_VCCS_Wallet_Balance_BaseCallback(self, input, bnet_impl_Memory_Deleter_bnet_BaseCallback, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_VCCS_Wallet_Balance
 
 // @f4 0x142685b60
 namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_VCCS_Wallet_PurchaseResult {
@@ -2838,7 +2760,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_bne
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_VCCS_Wallet_PurchaseResult
 
 // @f4 0x142685d60
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_VCCS_Wallet_PurchaseResult {
 extern const char bnet_impl_Memory_Deleter_bnet_BaseCallback[];
 void bnet_UniquePtr_StaticCast_VCCS_Wallet_PurchaseResult_BaseCallback(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -2847,7 +2768,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_VCCS_Wallet_PurchaseRes
     bnet_UniquePtr_StaticCast_VCCS_Wallet_PurchaseResult_BaseCallback(self, input, bnet_impl_Memory_Deleter_bnet_BaseCallback, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_VCCS_Wallet_PurchaseResult
 
 // @f4 0x142686ad0
 namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_std_UgcMtxPurchaseFlow {
@@ -2882,7 +2802,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_Pur
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_PurchaseResult_UgcMtxPurchaseFlow
 
 // @f4 0x142687270
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_bnet_std_UgcMtxPurchaseFlow {
 extern const char bnet_impl_Memory_Deleter_bnet_std_void_t[];
 void bnet_UniquePtr_StaticCast_bnet_std_UgcMtxPurchaseFlow(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -2891,7 +2810,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_bnet_std_UgcMtxPurchaseFlow(void* se
     bnet_UniquePtr_StaticCast_bnet_std_UgcMtxPurchaseFlow(self, input, bnet_impl_Memory_Deleter_bnet_std_void_t, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_bnet_std_UgcMtxPurchaseFlow
 
 // @f4 0x1426872d0
 namespace ns_bnet_impl_UniquePtrFactory_StaticCast_PurchaseResult_UgcMtxPurchaseFlow {
@@ -2930,7 +2848,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_bne
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_VCCS_Catalog_Item
 
 // @f4 0x14268af30
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_VCCS_Catalog_Item {
 extern const char bnet_impl_Memory_Deleter_bnet_BaseCallback[];
 void bnet_UniquePtr_StaticCast_VCCS_Catalog_Item_BaseCallback(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -2939,7 +2856,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_VCCS_Catalog_Item(void*
     bnet_UniquePtr_StaticCast_VCCS_Catalog_Item_BaseCallback(self, input, bnet_impl_Memory_Deleter_bnet_BaseCallback, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_VCCS_Catalog_Item
 
 // @f4 0x14268d510
 namespace ns_bnet_impl_UniquePtrFactory_Create_Vector_Catalog {
@@ -2960,7 +2876,6 @@ BNetOwnedObjectPtr MakeBNetUniquePtr(BNetOwnedObject* object)
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_Vector_Catalog
 
 // @f4 0x14268d910
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_ListItemsResult {
 extern const char bnet_impl_Memory_Deleter_bnet_BaseCallback[];
 void bnet_UniquePtr_StaticCast_ListItemsResult(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -2969,7 +2884,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_ListItemsResult(void* self, void* in
     bnet_UniquePtr_StaticCast_ListItemsResult(self, input, bnet_impl_Memory_Deleter_bnet_BaseCallback, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_ListItemsResult
 
 // @f4 0x1426929d0
 namespace ns_bnet_impl_UniquePtrFactory_Create_CMS_Message_5 {
@@ -3116,7 +3030,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_bne
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_CdpKeyResult
 
 // @f4 0x14269ce80
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_CdpKeyResult {
 extern const char bnet_impl_Memory_Deleter_bnet_BaseCallback[];
 void bnet_UniquePtr_StaticCast_CdpKeyResult_BaseCallback(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -3125,10 +3038,8 @@ void* bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_CdpKeyResult(void* self
     bnet_UniquePtr_StaticCast_CdpKeyResult_BaseCallback(self, input, bnet_impl_Memory_Deleter_bnet_BaseCallback, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_CdpKeyResult
 
 // @f4 0x1426b9a50
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_SessionAuthResult {
 extern const char bnet_impl_Memory_Deleter_bnet_BaseCallback[];
 void bnet_UniquePtr_StaticCast_SessionAuthResult_BaseCallback(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -3137,7 +3048,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_SessionAuthResult(void*
     bnet_UniquePtr_StaticCast_SessionAuthResult_BaseCallback(self, input, bnet_impl_Memory_Deleter_bnet_BaseCallback, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_SessionAuthResult
 
 // @f4 0x1426ba560
 namespace ns_bnet_impl_UniquePtrFactory_Create_FileChunk_LegalDocument {
@@ -3288,7 +3198,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_bne
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_ListRequiredLegalDocumentsRequest
 
 // @f4 0x1426bdba0
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_lambda_bfa368bf {
 extern const char bnet_impl_Memory_Deleter_bnet_std_void_t[];
 void bnet_UniquePtr_StaticCast_lambda_bfa368bf(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -3297,10 +3206,8 @@ void* bnet_impl_UniquePtrFactory_StaticCast_lambda_bfa368bf(void* self, void* in
     bnet_UniquePtr_StaticCast_lambda_bfa368bf(self, input, bnet_impl_Memory_Deleter_bnet_std_void_t, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_lambda_bfa368bf
 
 // @f4 0x1426bdc00
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_40_AuthenticationFlow {
 extern const char bnet_impl_Memory_Deleter_FixedString_40_address[];
 void bnet_UniquePtr_StaticCast_40_AuthenticationFlow(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -3309,7 +3216,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_40_AuthenticationFlow(void* self, vo
     bnet_UniquePtr_StaticCast_40_AuthenticationFlow(self, input, bnet_impl_Memory_Deleter_FixedString_40_address, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_40_AuthenticationFlow
 
 // @f4 0x1426bdc60
 namespace ns_bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_AuthenticationFlow {
@@ -3332,7 +3238,6 @@ Request* Request::bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_Authentica
 }   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_AuthenticationFlow
 
 // @f4 0x1426bdcc0
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_CdpAuthenticationResult_AuthenticationFlow {
 extern const char bnet_impl_Memory_Deleter_UniquePtr_CdpAuthenticationResult_address[];
 void bnet_UniquePtr_StaticCast_CdpAuthenticationResult_AuthenticationFlow(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -3341,7 +3246,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_CdpAuthenticationResult_Authenticati
     bnet_UniquePtr_StaticCast_CdpAuthenticationResult_AuthenticationFlow(self, input, bnet_impl_Memory_Deleter_UniquePtr_CdpAuthenticationResult_address, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_CdpAuthenticationResult_AuthenticationFlow
 
 // @f4 0x1426bdd20
 namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_AccountResult_AccountAuthenticationStatus {
@@ -3364,7 +3268,6 @@ Request* Request::bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_AccountResu
 }   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_AccountResult_AccountAuthenticationStatus
 
 // @f4 0x1426c1a20
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_BeamUserData {
 extern const char bnet_impl_Memory_Deleter_bnet_BaseCallback[];
 void bnet_UniquePtr_StaticCast_BeamUserData_BaseCallback(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -3373,7 +3276,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_BeamUserData(void* self
     bnet_UniquePtr_StaticCast_BeamUserData_BaseCallback(self, input, bnet_impl_Memory_Deleter_bnet_BaseCallback, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_BeamUserData
 
 // @f4 0x1426c2f20
 namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_BeamAuthResult {
@@ -3412,7 +3314,6 @@ std::unique_ptr<Object, void (*)(Object*)> bnet_impl_UniquePtrFactory_Create_bne
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_UpgradeTokenResult
 
 // @f4 0x1426c3db0
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UpgradeTokenResult {
 extern const char bnet_impl_Memory_Deleter_bnet_BaseCallback[];
 void bnet_UniquePtr_StaticCast_UpgradeTokenResult_BaseCallback(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -3421,7 +3322,6 @@ void* bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UpgradeTokenResult(void
     bnet_UniquePtr_StaticCast_UpgradeTokenResult_BaseCallback(self, input, bnet_impl_Memory_Deleter_bnet_BaseCallback, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UpgradeTokenResult
 
 // @f4 0x1426c5ef0
 namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_BeamUserData {
@@ -3546,7 +3446,6 @@ std::unique_ptr<BNetOwnedObject, void (*)(BNetOwnedObject*)> MakeBNetUniquePtr(B
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_User
 
 // @f4 0x1426dd570
-namespace ns_bnet_impl_UniquePtrFactory_StaticCast_FixedString_40 {
 extern const char bnet_impl_Memory_Deleter_bnet_BaseCallback[];
 void bnet_UniquePtr_StaticCast_FixedString_40(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -3555,4 +3454,3 @@ void* bnet_impl_UniquePtrFactory_StaticCast_FixedString_40(void* self, void* inp
     bnet_UniquePtr_StaticCast_FixedString_40(self, input, bnet_impl_Memory_Deleter_bnet_BaseCallback, key, 0);
     return self;
 }
-}   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_FixedString_40

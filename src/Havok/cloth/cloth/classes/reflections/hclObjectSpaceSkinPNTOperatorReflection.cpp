@@ -113,7 +113,6 @@ void* DeletehclObjectSpaceSkinPNTOperator(void* object, uint32_t flags) {
 }   // namespace ns_hclObjectSpaceSkinPNTOperator_scalar_deleting_dtor
 
 // @f4 0x142b0d4d0
-namespace ns_init_hclObjectSpaceSkinPNTOperatorClass {
 extern unsigned char hclObjectSpaceSkinPNTOperatorClass_Members[];
 extern unsigned char hclObjectSpaceSkinOperatorClass[];
 extern unsigned char hclObjectSpaceSkinPNTOperatorClass[];
@@ -124,10 +123,8 @@ void init_hclObjectSpaceSkinPNTOperatorClass()
 {
     hkClass_ctor(hclObjectSpaceSkinPNTOperatorClass, "hclObjectSpaceSkinPNTOperator", hclObjectSpaceSkinOperatorClass, 192, 0, 0, 0, 0, hclObjectSpaceSkinPNTOperatorClass_Members, 2, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hclObjectSpaceSkinPNTOperatorClass
 
 // @f4 0x142b0d540
-namespace ns_init_hclObjectSpaceSkinPNTOperatorTypeInfo {
 extern const void* hclObjectSpaceSkinPNTOperatorTypeInfo;
 extern const void* hclObjectSpaceSkinPNTOperatorTypeInfo_m_scopedName;
 extern void (*hclObjectSpaceSkinPNTOperatorTypeInfo_m_finishLoadedObjectFunction)();
@@ -150,4 +147,3 @@ void init_hclObjectSpaceSkinPNTOperatorTypeInfo()
 	hclObjectSpaceSkinPNTOperatorTypeInfo_m_vtable = pResult;
 	hclObjectSpaceSkinPNTOperatorTypeInfo_m_size = 0xc0;
 }
-}   // namespace ns_init_hclObjectSpaceSkinPNTOperatorTypeInfo

@@ -855,13 +855,11 @@ Obj* bnet_UgcContent_GetRefAuthorId(Obj* self) { return (Obj*)((char*)self + 0x2
 }   // namespace ns_bnet_UgcContent_GetRefAuthorId
 
 // @f4 0x1426b0710
-namespace ns_bnet_UgcContent_GetRefContentId {
 // Returns its argument unchanged.
 void* bnet_UgcContent_GetRefContentId(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_UgcContent_GetRefContentId
 
 // @f4 0x1426b0740
 namespace ns_bnet_UgcContent_GetRefDescription {
@@ -1045,12 +1043,10 @@ void bnet_UgcContent_SetProjectId(Obj* self, int v) { self->m_value = v; }
 }   // namespace ns_bnet_UgcContent_SetProjectId
 
 // @f4 0x1426b0ca0
-namespace ns_bnet_UgcContent_SetRating {
 void bnet_UgcContent_SetRating(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x231c) = value;
 }
-}   // namespace ns_bnet_UgcContent_SetRating
 
 // @f4 0x1426b0cb0
 namespace ns_bnet_UgcContent_SetRatingCount {

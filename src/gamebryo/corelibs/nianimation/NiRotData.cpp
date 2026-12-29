@@ -70,7 +70,6 @@ void NiRotData_LoadBinary(Value* self, Stream* stream)
 }   // namespace ns_NiRotData_LoadBinary
 
 // @f4 0x141c446d0
-namespace ns_NiRotData_LinkObject {
 void NiObject_LinkObject();
 
 void NiRotData_LinkObject(void)
@@ -78,10 +77,8 @@ void NiRotData_LinkObject(void)
     NiObject_LinkObject();
     return;
 }
-}   // namespace ns_NiRotData_LinkObject
 
 // @f4 0x141c446e0
-namespace ns_NiRotData_RegisterStreamables {
 void NiObject_RegisterStreamables();
 
 void NiRotData_RegisterStreamables(void)
@@ -89,7 +86,6 @@ void NiRotData_RegisterStreamables(void)
     NiObject_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiRotData_RegisterStreamables
 
 // @f4 0x141c446f0
 namespace ns_NiRotData_SaveBinary {
@@ -448,7 +444,6 @@ void NiRotData_GetSequenceData(Object2* apArg1, float apArg2, float apArg3, Obje
 }   // namespace ns_NiRotData_GetSequenceData
 
 // @f4 0x141c44be0
-namespace ns_CreateNS_NiRotData_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiRotData_CreateObject();
 
@@ -457,7 +452,6 @@ void CreateNS_NiRotData_Create(void)
     NiRotData_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiRotData_Create
 
 // @f4 0x141c44bf0
 namespace ns_NiRotData_scalar_deleting_dtor {
@@ -522,7 +516,6 @@ const NiRTTI* NiRotData::GetRTTI() const
 }   // namespace ns_NiRotData_GetRTTI
 
 // @f4 0x142af1c40
-namespace ns_init_NiRotData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiRotData_ms_RTTI;
@@ -534,4 +527,3 @@ void init_NiRotData_ms_RTTI()
 {
     NiRTTI_ctor(&NiRotData_ms_RTTI, "NiRotData", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_NiRotData_ms_RTTI

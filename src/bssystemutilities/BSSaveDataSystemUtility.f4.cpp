@@ -11,8 +11,6 @@ SettingT<INISettingCollection> iWarningMinimumDiskSpaceSize("iWarningMinimumDisk
 }   // namespace ns_init_iWarningMinimumDiskSpaceSize
 
 // @f4 0x142c0bd60
-namespace ns_atexit_iWarningMinimumDiskSpaceSize {
 // src: PC_PDB_2019 0x142b50850: iWarningMinimumDiskSpaceSize. One definition, two functions: its dynamic initializer 0x142b50850 and its atexit
 // destructor 0x142c0bd60.
 SettingT<INISettingCollection> iWarningMinimumDiskSpaceSize("iWarningMinimumDiskSpaceSize:SaveGame", 26214400);
-}   // namespace ns_atexit_iWarningMinimumDiskSpaceSize

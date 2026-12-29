@@ -692,7 +692,6 @@ void BSTArray<NiPoint3, BSTArrayHeapAllocator>::ConstructItems<const NiPoint3&>(
 
 // @f4 0x14027d6d0
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_KillTable_NiPoint3_uint {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
@@ -730,7 +729,6 @@ void BSTScatterTableBase_KillTable_NiPoint3_uint(unsigned char* table, void (*de
     counts.freeCount = counts.capacity;
     counts.freeOffset = counts.capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_NiPoint3_uint
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
 // @f4 0x14027d790
@@ -2872,7 +2870,6 @@ void init_DEG_1_utility()
 }   // namespace ns_init_DEG_1_utility
 
 // @f4 0x1429be670
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_utility {
 extern unsigned char EmptyIdentifierSC_utility[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2880,7 +2877,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_utility()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_utility, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_utility
 
 // @f4 0x1429be680
 namespace ns_init_bhkConvert_fBS2HkScaleSC_utility {

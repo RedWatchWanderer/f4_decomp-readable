@@ -15,7 +15,6 @@
 #include "fields/NiBlendInterpolator.h"
 
 // @f4 0x141c29d10
-namespace ns_NiBlendInterpolator_LinkObject {
 void NiInterpolator_LinkObject();
 
 void NiBlendInterpolator_LinkObject(void)
@@ -23,7 +22,6 @@ void NiBlendInterpolator_LinkObject(void)
     NiInterpolator_LinkObject();
     return;
 }
-}   // namespace ns_NiBlendInterpolator_LinkObject
 
 // @f4 0x141c29d20
 namespace ns_NiBlendInterpolator_RegisterStreamables {
@@ -107,7 +105,6 @@ bool RegisterStreamables(NiBlendInterpolator* interpolator, NiStream& stream)
 }   // namespace ns_NiBlendInterpolator_RegisterStreamables
 
 // @f4 0x141c29da0
-namespace ns_NiBlendInterpolator_SaveBinary {
 void NiBlendInterpolator_InterpArrayItem_SaveBinary(uint64_t, uint64_t);
 void NiInterpolator_SaveBinary(void);
 
@@ -159,7 +156,6 @@ void NiBlendInterpolator_SaveBinary(int64_t self,int64_t *kStream)
   }
   return;
 }
-}   // namespace ns_NiBlendInterpolator_SaveBinary
 
 // @f4 0x141c2a070
 namespace ns_NiBlendInterpolator_dtor {
@@ -1636,7 +1632,6 @@ void* NiBlendInterpolator_InterpArrayItem_vector_deleting_dtor(InterpArrayItem* 
 }   // namespace ns_NiBlendInterpolator_InterpArrayItem_vector_deleting_dtor
 
 // @f4 0x141c2b4d0
-namespace ns_NiBlendInterpolator_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1656,7 +1651,6 @@ void* NiBlendInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiBlendInterpolator_scalar_deleting_dtor
 
 // @f4 0x141c2b590
 namespace ns_NiBlendInterpolator_GetRTTI {
@@ -1676,23 +1670,18 @@ const NiRTTI* NiBlendInterpolator::GetRTTI() const
 }   // namespace ns_NiBlendInterpolator_GetRTTI
 
 // @f4 0x141c2b5a0
-namespace ns_std_numeric_limits_float_lowest {
 float std_numeric_limits_float_lowest()
 {
     return -3.402823466e+38f;
 }
-}   // namespace ns_std_numeric_limits_float_lowest
 
 // @f4 0x141c2b5b0
-namespace ns_std_numeric_limits_float_max {
 float std_numeric_limits_float_max()
 {
     return 3.402823466e+38f;
 }
-}   // namespace ns_std_numeric_limits_float_max
 
 // @f4 0x142af0fd0
-namespace ns_init_NiBlendInterpolator_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBlendInterpolator_ms_RTTI;
@@ -1704,4 +1693,3 @@ void init_NiBlendInterpolator_ms_RTTI()
 {
     NiRTTI_ctor(&NiBlendInterpolator_ms_RTTI, "NiBlendInterpolator", &NiInterpolator_ms_RTTI);
 }
-}   // namespace ns_init_NiBlendInterpolator_ms_RTTI

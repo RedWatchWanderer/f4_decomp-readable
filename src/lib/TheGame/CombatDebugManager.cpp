@@ -156,7 +156,6 @@ int CombatDebugManager_lambda_30a45caa_operator_call(Target** slot)
 }   // namespace ns_CombatDebugManager_lambda_30a45caa_operator_call
 
 // @f4 0x141022820
-namespace ns_CombatDebugManager_lambda_63e13f2d_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
@@ -166,7 +165,6 @@ int CombatDebugManager_lambda_63e13f2d_operator_call(Target** slot)
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_CombatDebugManager_lambda_63e13f2d_operator_call
 
 // @f4 0x141022850
 namespace ns_CombatDebugManager_lambda_9dbcc149_operator_call {
@@ -208,7 +206,6 @@ bool CombatDebugManager_lambda_43f0f261_operator_call(void*, void** handle)
 }   // namespace ns_CombatDebugManager_lambda_43f0f261_operator_call
 
 // @f4 0x141022980
-namespace ns_CombatDebugManager_lambda_43f0f261_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -217,7 +214,6 @@ bool CombatDebugManager_lambda_43f0f261_helper_func_cdecl(void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_CombatDebugManager_lambda_43f0f261_helper_func_cdecl
 
 // @f4 0x1410229d0
 namespace ns_CombatDebugManager_lambda_94641e86_operator_call {
@@ -276,7 +272,6 @@ int CombatDebugManager_lambda_c3e357c4_operator_call(const EntryFilter* self, co
 }   // namespace ns_CombatDebugManager_lambda_c3e357c4_operator_call
 
 // @f4 0x141022b40
-namespace ns_CombatDebugManager_lambda_89ddda00_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
 int CombatDebugManager_lambda_89ddda00_operator_call(void* apArg1)
@@ -285,7 +280,6 @@ int CombatDebugManager_lambda_89ddda00_operator_call(void* apArg1)
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_CombatDebugManager_lambda_89ddda00_operator_call
 
 // @f4 0x141022b80
 namespace ns_CombatDebugManager_lambda_6450b3a1_operator_call {
@@ -354,7 +348,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatDebugMa
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatDebugManager
 
 // @f4 0x142ab81f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatDebugManager {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatDebugManager();
 
@@ -362,7 +355,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatD
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatDebugManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatDebugManager
 
 // @f4 0x142ab8200
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatDebugManager {
@@ -398,7 +390,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatDebugManag
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatDebugManager
 
 // @f4 0x142ab8230
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatDebugManager {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatDebugManager();
 
@@ -406,7 +397,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatDebugManager()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatDebugManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatDebugManager
 
 // @f4 0x142ab8240
 namespace ns_init_BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_TypeName_CombatDebugManager {
@@ -453,7 +443,6 @@ void init_DEG_15_CombatDebugManager()
 }   // namespace ns_init_DEG_15_CombatDebugManager
 
 // @f4 0x142ab82a0
-namespace ns_init_DEG_1_CombatDebugManager {
 extern float DEG_TO_RAD_CombatDebugManager;
 extern float DEG_1_CombatDebugManager;
 
@@ -461,7 +450,6 @@ void init_DEG_1_CombatDebugManager()
 {
     DEG_1_CombatDebugManager = DEG_TO_RAD_CombatDebugManager;
 }
-}   // namespace ns_init_DEG_1_CombatDebugManager
 
 // @f4 0x142ab82c0
 namespace ns_init_DEG_360_CombatDebugManager {
@@ -499,7 +487,6 @@ void init_bhkConvert_fBS2HkScaleSC_CombatDebugManager()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatDebugManager
 
 // @f4 0x142ab8310
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatDebugManager {
 extern float DEG_15_CombatDebugManager;
 extern float fMaxAngleToConsiderForwardC_CombatDebugManager;
 
@@ -507,7 +494,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatDebugManager()
 {
     fMaxAngleToConsiderForwardC_CombatDebugManager = DEG_15_CombatDebugManager;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatDebugManager
 
 // @f4 0x142ab8330
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatDebugManager {
@@ -543,7 +529,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatDebugManager()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatDebugManager
 
 // @f4 0x142ab8390
-namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatDebugManager {
 extern float fBS2HkScaleSC_CombatDebugManager;
 extern float vBS2HkScaleSC_CombatDebugManager;
 extern float vBS2HkScaleSC_m128_f32_1_CombatDebugManager;
@@ -555,7 +540,6 @@ void init_bhkConvert_vBS2HkScaleSC_CombatDebugManager()
 	vBS2HkScaleSC_m128_f32_1_CombatDebugManager = fBS2HkScaleSC_CombatDebugManager;
 	vBS2HkScaleSC_m128_f32_2_CombatDebugManager = fBS2HkScaleSC_CombatDebugManager;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatDebugManager
 
 // @f4 0x142ab83c0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatDebugManager {
@@ -604,13 +588,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatDebug
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatDebugManager
 
 // @f4 0x142bea1f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatDebugManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatDebugManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatDebugManager
 
 // @f4 0x142bea200
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatDebugManager {
@@ -640,13 +622,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatDebugMan
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatDebugManager
 
 // @f4 0x142bea230
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatDebugManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatDebugManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatDebugManager
 
 // @f4 0x142bea240
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_TypeName_CombatDebugManager {

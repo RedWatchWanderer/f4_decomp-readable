@@ -25,7 +25,6 @@ extern "C" bool MultiBoundMarkerData_Compare(const FloatCompareStruct* self, con
 }   // namespace ns_MultiBoundMarkerData_Compare
 
 // @f4 0x1400dee70
-namespace ns_MultiBoundMarkerData_IsDefault {
 // The "not set" sentinel component, 100.0f.
 // src: reasoned name
 extern "C" const float MultiBoundMarkerData_DefHalfExtents;
@@ -40,4 +39,3 @@ bool Vector_IsUnset(const float* value)
            value[1] == MultiBoundMarkerData_DefHalfExtents_y &&
            value[2] == MultiBoundMarkerData_DefHalfExtents_z;
 }
-}   // namespace ns_MultiBoundMarkerData_IsDefault

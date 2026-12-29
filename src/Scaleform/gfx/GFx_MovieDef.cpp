@@ -12307,11 +12307,9 @@ void Scaleform_ConstructorMov_Scaleform_GFx_FontResource_Destruct() {
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_FontResource_Destruct
 
 // @f4 0x1421f85d0
-namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_TimelineDef_Frame_Destruct {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_ConstructorMov_Scaleform_GFx_TimelineDef_Frame_Destruct() {
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_TimelineDef_Frame_Destruct
 
 // @f4 0x1421f85e0
 namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_MovieDataDef_SceneInfo_Destruct {

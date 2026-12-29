@@ -410,7 +410,6 @@ void* TESImageSpaceModifier_GetPowerArmorHudRain()
 }   // namespace ns_TESImageSpaceModifier_GetPowerArmorHudRain
 
 // @f4 0x14039b630
-namespace ns_TESImageSpaceModifier_GetDialogueIMod {
 uint64_t BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 
@@ -435,7 +434,6 @@ uint64_t TESImageSpaceModifier_GetDialogueIMod()
     TESImageSpaceModifier_pDialogueIMod = callResult2;
     return callResult2;
 }
-}   // namespace ns_TESImageSpaceModifier_GetDialogueIMod
 
 // @f4 0x14039b690
 namespace ns_TESImageSpaceModifier_GetInspectIMod {
@@ -813,7 +811,6 @@ ConcreteFormFactory<TESImageSpaceModifier, 93>* ConcreteObjectFormFactory_scalar
 #pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
 
 // @f4 0x14039c090
-namespace ns_NiColorData_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -834,7 +831,6 @@ void* NiColorData_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_NiColorData_scalar_deleting_dtor
 
 // @f4 0x14039c0f0
 namespace ns_NiFloatData_scalar_deleting_dtor {
@@ -953,7 +949,6 @@ uint64_t TESImageSpaceModifier_GetFormEditorID(TargetStruct* self) {
 }   // namespace ns_TESImageSpaceModifier_GetFormEditorID
 
 // @f4 0x14039c250
-namespace ns_ConcreteFormFactory_TESImageSpaceModifier_93_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -962,7 +957,6 @@ ENUM_FORM_ID GetTESImageSpaceModifierFactoryFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x5d);
 }
-}   // namespace ns_ConcreteFormFactory_TESImageSpaceModifier_93_GetFormID
 
 // @f4 0x14039c260
 namespace ns_ConcreteFormFactory_TESImageSpaceModifier_93_GetFormName {
@@ -1162,7 +1156,6 @@ bool TESImageSpaceModifier::TESImageSpaceModifier_SetFormEditorID(const char* ed
 }   // namespace ns_TESImageSpaceModifier_SetFormEditorID
 
 // @f4 0x1429cb380
-namespace ns_init_TESImageSpaceModifier_sDefault {
 void TESImageSpaceModifier_ctor(void* object);
 void atexit_atonexit(void (*callback)());
 void atexit_TESImageSpaceModifier_sDefault();
@@ -1174,7 +1167,6 @@ void init_TESImageSpaceModifier_sDefault() {
     TESImageSpaceModifier_ctor(&TESImageSpaceModifier_sDefault);
     atexit_atonexit(atexit_TESImageSpaceModifier_sDefault);
 }
-}   // namespace ns_init_TESImageSpaceModifier_sDefault
 
 // @f4 0x1429cb3a0
 namespace ns_init_ConcussionEffect {
@@ -1219,7 +1211,6 @@ void init_InspectImageSpace_DO()
 }   // namespace ns_init_InspectImageSpace_DO
 
 // @f4 0x1429cb460
-namespace ns_init_PowerArmorHudRainEffect {
 extern unsigned char PowerArmorHudRainEffect[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -1230,7 +1221,6 @@ void init_PowerArmorHudRainEffect()
     BGSDefaultObject_ctor(PowerArmorHudRainEffect, "IMod_PowerArmorHudRain_DO", 0x5d, "Holds vignette blur data for the power armor HUD when in rain.");
     atexit_atonexit(atexit_PowerArmorHudRainEffect);
 }
-}   // namespace ns_init_PowerArmorHudRainEffect
 
 // @f4 0x1429cb500
 namespace ns_init_sImageSpaceModFactory {
@@ -1269,14 +1259,12 @@ void atexit_ConcussionEffect() { BGSDefaultObject_dtor(&ConcussionEffect); }
 }   // namespace ns_atexit_ConcussionEffect
 
 // @f4 0x142b688c0
-namespace ns_atexit_InspectImageSpacePowerArmor_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char InspectImageSpacePowerArmor_DO;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_InspectImageSpacePowerArmor_DO() { BGSDefaultObject_dtor(&InspectImageSpacePowerArmor_DO); }
-}   // namespace ns_atexit_InspectImageSpacePowerArmor_DO
 
 // @f4 0x142b688d0
 namespace ns_atexit_InspectImageSpace_DO {

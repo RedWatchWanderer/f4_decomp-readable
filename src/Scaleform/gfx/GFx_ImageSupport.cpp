@@ -84,7 +84,6 @@ Object* Scaleform_Render_ImageScanlineBuffer_2048_ctor(Object* apThis, unsigned 
 }   // namespace ns_Scaleform_Render_ImageScanlineBuffer_2048_ctor
 
 // @f4 0x142301cd0
-namespace ns_Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase_ctor_GFx_ImageSupport {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase_ctor_GFx_ImageSupport(ObjectSlot* slot, void* replacement)
@@ -94,7 +93,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase_ctor_GFx_ImageSupport(Ob
     slot->object = replacement;
     return slot;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase_ctor_GFx_ImageSupport
 
 // @f4 0x142301d10
 namespace ns_Scaleform_GFx_MemoryBufferZlibImage_ctor {
@@ -412,7 +410,6 @@ uint64_t Scaleform_GFx_MemoryBufferZlibImage_dtor(uint64_t self)
 }   // namespace ns_Scaleform_GFx_MemoryBufferZlibImage_dtor
 
 // @f4 0x142302140
-namespace ns_Scaleform_GFx_Params_dtor {
 uint64_t Scaleform_Render_ImageScanlineBufferImpl_dtor(uint64_t);
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
@@ -435,7 +432,6 @@ uint64_t Scaleform_GFx_Params_dtor(uint64_t self)
     Scaleform_Render_ImageScanlineBufferImpl_dtor(self + 0x840);
     return Scaleform_Render_ImageScanlineBufferImpl_dtor(self);
 }
-}   // namespace ns_Scaleform_GFx_Params_dtor
 
 // @f4 0x1423021c0
 namespace ns_Scaleform_GFx_ZlibImageSource_dtor {
@@ -718,28 +714,22 @@ bool ZlibImageSource::Decode(Render::ImageData* pdest, CopyScanline copyScanline
 }   // namespace ns_Scaleform_GFx_ZlibImageSource_Decode
 
 // @f4 0x1423026b0
-namespace ns_Scaleform_Render_FileImageSource_GetAsImage {
 // Returns zero.
 int Scaleform_Render_FileImageSource_GetAsImage() { return 0; }
-}   // namespace ns_Scaleform_Render_FileImageSource_GetAsImage
 
 // @f4 0x1423026c0
-namespace ns_Scaleform_Render_MemoryBufferImage_GetAsImage {
 // Returns its argument unchanged.
 void* Scaleform_Render_MemoryBufferImage_GetAsImage(void* object)
 {
     return object;
 }
-}   // namespace ns_Scaleform_Render_MemoryBufferImage_GetAsImage
 
 // @f4 0x1423026d0
-namespace ns_Scaleform_Render_MemoryBufferImage_GetAsMemoryImage {
 // Returns its argument unchanged.
 void* Scaleform_Render_MemoryBufferImage_GetAsMemoryImage(void* object)
 {
     return object;
 }
-}   // namespace ns_Scaleform_Render_MemoryBufferImage_GetAsMemoryImage
 
 // @f4 0x1423026e0
 namespace ns_Scaleform_Render_FileImageSource_GetFormat {
@@ -791,14 +781,10 @@ void* Scaleform_Render_ImageCreateArgs_GetHeap(Object* object)
 }   // namespace ns_Scaleform_Render_ImageCreateArgs_GetHeap
 
 // @f4 0x142302720
-namespace ns_Scaleform_Render_MemoryBufferImage_GetMipmapCount {
 int Scaleform_Render_MemoryBufferImage_GetMipmapCount(void* self) { return 1; }
-}   // namespace ns_Scaleform_Render_MemoryBufferImage_GetMipmapCount
 
 // @f4 0x142302730
-namespace ns_Scaleform_GFx_ZlibImageSource_GetMipmapCount {
 int Scaleform_GFx_ZlibImageSource_GetMipmapCount(void* self) { return 1; }
-}   // namespace ns_Scaleform_GFx_ZlibImageSource_GetMipmapCount
 
 // @f4 0x142302740
 namespace ns_Scaleform_Render_ImageScanlineBufferImpl_GetReadBuffer {
@@ -925,7 +911,6 @@ uint32_t Scaleform_Render_MemoryBufferImage_GetUse(const Object* object)
 }   // namespace ns_Scaleform_Render_MemoryBufferImage_GetUse
 
 // @f4 0x1423027b0
-namespace ns_Scaleform_GFx_UndoPremultiplyAlpha {
 extern const uint16_t GFx_UndoPremultiplyTable[256];
 
 void Scaleform_GFx_UndoPremultiplyAlpha(uint8_t* rgb, uint8_t alpha)
@@ -935,7 +920,6 @@ void Scaleform_GFx_UndoPremultiplyAlpha(uint8_t* rgb, uint8_t alpha)
     rgb[1] = static_cast<uint8_t>(((rgb[1] <= alpha ? rgb[1] : alpha) * scale) >> 8);
     rgb[2] = static_cast<uint8_t>(((rgb[2] <= alpha ? rgb[2] : alpha) * scale) >> 8);
 }
-}   // namespace ns_Scaleform_GFx_UndoPremultiplyAlpha
 
 // @f4 0x142302820
 namespace ns_Scaleform_GFx_UndoPremultiplyAlphaScanline {

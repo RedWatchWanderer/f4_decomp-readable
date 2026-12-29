@@ -910,8 +910,6 @@ SettingT<INISettingCollection> bBackgroundLoadVMData("bBackgroundLoadVMData:Gene
 }   // namespace ns_init_bBackgroundLoadVMData
 
 // @f4 0x142b57cd0
-namespace ns_atexit_bBackgroundLoadVMData {
 // src: PC_PDB_2019 0x1429abf20: bBackgroundLoadVMData. One definition, two functions: its dynamic initializer 0x1429abf20 and its atexit
 // destructor 0x142b57cd0.
 SettingT<INISettingCollection> bBackgroundLoadVMData("bBackgroundLoadVMData:General", true);
-}   // namespace ns_atexit_bBackgroundLoadVMData

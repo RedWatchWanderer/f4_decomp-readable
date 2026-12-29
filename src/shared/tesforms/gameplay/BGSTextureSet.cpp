@@ -551,7 +551,6 @@ void BGSTextureSet_UnClone3D(Form* form, Reference* reference)
 }   // namespace ns_BGSTextureSet_UnClone3D
 
 // @f4 0x1404c35b0
-namespace ns_BGSTextureSet_GetTESTexture {
 uint64_t BGSTextureSet_GetTESTexture(uint64_t self, uint64_t aeType)
 {
     if (!(static_cast<int32_t>(static_cast<uint32_t>(aeType)) >= static_cast<int32_t>(8))) {
@@ -559,7 +558,6 @@ uint64_t BGSTextureSet_GetTESTexture(uint64_t self, uint64_t aeType)
     }
     return static_cast<uint64_t>(0);
 }
-}   // namespace ns_BGSTextureSet_GetTESTexture
 
 // @f4 0x1404c35d0
 namespace ns_BGSTextureSet_GetBGSTextureFilename {
@@ -996,7 +994,6 @@ unsigned int* BGSTextureSet_lambda_247f27db_ctor(unsigned int* self, const unsig
 }   // namespace ns_BGSTextureSet_lambda_247f27db_ctor
 
 // @f4 0x1404c4140
-namespace ns_BGSTextureSet_lambda_247f27db_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -1009,7 +1006,6 @@ bool BGSTextureSet_lambda_247f27db_operator_call(const uint32_t& key, void* cons
     }
     return false;
 }
-}   // namespace ns_BGSTextureSet_lambda_247f27db_operator_call
 
 // @f4 0x1404c41c0
 namespace ns_BGSTextureSet_lambda_6b0a56a9_operator_call {
@@ -1088,7 +1084,6 @@ bool BGSTextureSet_lambda_d3f0b109_operator_call(void*, void* entry)
 }   // namespace ns_BGSTextureSet_lambda_d3f0b109_operator_call
 
 // @f4 0x1404c4340
-namespace ns_BGSTextureSet_lambda_d3f0b109_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -1099,7 +1094,6 @@ bool BGSTextureSet_lambda_d3f0b109_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_BGSTextureSet_lambda_d3f0b109_helper_func_cdecl
 
 // @f4 0x1404c4370
 namespace ns_ConcreteFormFactory_BGSTextureSet_9_ctor {
@@ -1426,7 +1420,6 @@ void* DecalData_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_DecalData_scalar_deleting_dtor
 
 // @f4 0x1404c47e0
-namespace ns_ConcreteFormFactory_BGSTextureSet_9_Create {
 struct MemoryManager;
 struct AllocatedObject;
 
@@ -1448,7 +1441,6 @@ AllocatedObject* ConcreteFormFactory_BGSTextureSet_9_Create()
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
     return memory ? BGSTextureSet_ctor(memory) : 0;
 }
-}   // namespace ns_ConcreteFormFactory_BGSTextureSet_9_Create
 
 // @f4 0x1404c4830
 namespace ns_ConcreteFormFactory_BGSTextureSet_9_GetFormID {
@@ -1528,7 +1520,6 @@ const NiRTTI* BSShaderTextureSet::GetRTTI() const
 }   // namespace ns_BSShaderTextureSet_GetRTTI
 
 // @f4 0x1404c4890
-namespace ns_BSTextureSet_GetRTTI {
 // src: reasoned name
 
 extern unsigned char BSTextureSet_ms_RTTI[];
@@ -1537,7 +1528,6 @@ void* BSTextureSet_GetRTTI()
 {
     return BSTextureSet_ms_RTTI;
 }
-}   // namespace ns_BSTextureSet_GetRTTI
 
 // @f4 0x1404c48a0
 namespace ns_BGSTextureSet_SetHasModelSpaceNormalMap {
@@ -1635,7 +1625,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTextureSet()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTextureSet
 
 // @f4 0x1429d0ba0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTextureSet {
 extern unsigned char EmptyIdentifierSC_BGSTextureSet[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1643,7 +1632,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSTextureSet()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSTextureSet, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTextureSet
 
 // @f4 0x1429d0bb0
 namespace ns_init_sTextureSetFactory {
@@ -1680,10 +1668,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTextureSe
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTextureSet
 
 // @f4 0x142b6c0b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTextureSet {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTextureSet()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTextureSet

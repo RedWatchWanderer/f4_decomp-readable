@@ -795,7 +795,6 @@ extern "C" float CombatAnimation_GetLength(Self* self)
 }   // namespace ns_CombatAnimation_GetLength
 
 // @f4 0x140ffa070
-namespace ns_CombatAnimation_FindAnimation {
 void CombatAnimation_FindAnimation_lambda_0dd91ace(__int64, __int64);
 
 void CombatAnimation_FindAnimation(__int64 self)
@@ -808,7 +807,6 @@ void CombatAnimation_FindAnimation(__int64 self)
     CombatAnimation_FindAnimation_lambda_0dd91ace((__int64)((__int64)(self)), (__int64)(v1001));
     return;
 }
-}   // namespace ns_CombatAnimation_FindAnimation
 
 // @f4 0x140ffa080
 namespace ns_CombatAnimation_FindAnimation_float {
@@ -1256,7 +1254,6 @@ void CombatAnimation_lambda_0dd91ace_operator_call(void*, void* value)
 }   // namespace ns_CombatAnimation_lambda_0dd91ace_operator_call
 
 // @f4 0x140ffaa80
-namespace ns_CombatAnimation_lambda_0dd91ace_helper_func_cdecl {
 void CombatAnimation_LoadClipData();
 
 void CombatAnimation_lambda_0dd91ace_helper_func_cdecl(void)
@@ -1264,7 +1261,6 @@ void CombatAnimation_lambda_0dd91ace_helper_func_cdecl(void)
     CombatAnimation_LoadClipData();
     return;
 }
-}   // namespace ns_CombatAnimation_lambda_0dd91ace_helper_func_cdecl
 
 // @f4 0x140ffaa90
 namespace ns_CombatAnimation_lambda_0dd91ace_operator_cast_bool_cdecl_CombatAnimation {
@@ -1297,7 +1293,6 @@ Object* CombatAnimation_lambda_a537aee3_ctor(Object* apThis, unsigned __int64 au
 }   // namespace ns_CombatAnimation_lambda_a537aee3_ctor
 
 // @f4 0x140ffaac0
-namespace ns_CombatAnimation_lambda_a537aee3_operator_call {
 extern "C" void CombatAnimation_CheckAnimation(void* self, float a, float b, float c, float d);
 
 extern "C" void CombatAnimation_lambda_a537aee3_operator_call(void* self, void* out)
@@ -1313,7 +1308,6 @@ extern "C" void CombatAnimation_lambda_a537aee3_operator_call(void* self, void* 
     float v0 = f0[0];
     CombatAnimation_CheckAnimation(out, v0, v1, v2, v3);
 }
-}   // namespace ns_CombatAnimation_lambda_a537aee3_operator_call
 
 // @f4 0x140ffab10
 namespace ns_CombatAnimation_lambda_628fd897_operator_call {
@@ -1329,7 +1323,6 @@ bool CombatAnimation_lambda_628fd897_operator_call(unsigned int* apValue, void**
 }   // namespace ns_CombatAnimation_lambda_628fd897_operator_call
 
 // @f4 0x140ffab90
-namespace ns_CombatAnimation_lambda_f7961602_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -1339,7 +1332,6 @@ bool CombatAnimation_lambda_f7961602_operator_call(unsigned int* apValue, void**
 		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_CombatAnimation_lambda_f7961602_operator_call
 
 // @f4 0x140ffac20
 namespace ns_CombatAnimation_lambda_57eace99_operator_call {
@@ -1355,7 +1347,6 @@ bool CombatAnimation_lambda_57eace99_operator_call(void*, void** handle)
 }   // namespace ns_CombatAnimation_lambda_57eace99_operator_call
 
 // @f4 0x140ffac40
-namespace ns_CombatAnimation_lambda_57eace99_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -1364,7 +1355,6 @@ bool CombatAnimation_lambda_57eace99_helper_func_cdecl(void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_CombatAnimation_lambda_57eace99_helper_func_cdecl
 
 // @f4 0x140ffac90
 namespace ns_CombatAnimation_lambda_316b6163_operator_call {
@@ -1651,7 +1641,6 @@ template void Shuffle<const TESIdleForm*, BSScrapArrayAllocator>(
 }   // namespace ns_Shuffle_TESIdleForm_BSScrapArrayAllocator
 
 // @f4 0x140ffb0d0
-namespace ns_BSScrapArray_TESIdleForm_ctor_CombatAnimation {
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_TESIdleForm_ctor_CombatAnimation(InitializedOwner* self)
@@ -1662,7 +1651,6 @@ InitializedOwner* BSScrapArray_TESIdleForm_ctor_CombatAnimation(InitializedOwner
     BSTArrayBase_ctor(&self->childStorage);
     return self;
 }
-}   // namespace ns_BSScrapArray_TESIdleForm_ctor_CombatAnimation
 
 // @f4 0x140ffb100
 namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_ctor_CombatAnimation {
@@ -1793,7 +1781,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAnimation
 
 // @f4 0x142ab7680
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatAnimation {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1801,7 +1788,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatAnimation
 
 // @f4 0x142ab7690
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAnimation {
@@ -1815,7 +1801,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAnimati
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAnimation
 
 // @f4 0x142ab76a0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAnimation {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAnimation();
 
@@ -1823,7 +1808,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAnimatio
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAnimation);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAnimation
 
 // @f4 0x142ab76b0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAnimation {
@@ -1837,7 +1821,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAnimation()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAnimation
 
 // @f4 0x142ab76c0
-namespace ns_init_DEG_15_CombatAnimation {
 extern float DEG_1_CombatAnimation;
 extern float DEG_15_CombatAnimation;
 
@@ -1846,7 +1829,6 @@ void init_DEG_15_CombatAnimation()
 {
     DEG_15_CombatAnimation = DEG_1_CombatAnimation * 15.0f;
 }
-}   // namespace ns_init_DEG_15_CombatAnimation
 
 // @f4 0x142ab76e0
 namespace ns_init_DEG_180_CombatAnimation {
@@ -1861,7 +1843,6 @@ void init_DEG_180_CombatAnimation()
 }   // namespace ns_init_DEG_180_CombatAnimation
 
 // @f4 0x142ab7700
-namespace ns_init_DEG_1_CombatAnimation {
 extern float DEG_TO_RAD_CombatAnimation;
 extern float DEG_1_CombatAnimation;
 
@@ -1869,7 +1850,6 @@ void init_DEG_1_CombatAnimation()
 {
     DEG_1_CombatAnimation = DEG_TO_RAD_CombatAnimation;
 }
-}   // namespace ns_init_DEG_1_CombatAnimation
 
 // @f4 0x142ab7720
 namespace ns_init_DEG_360_CombatAnimation {
@@ -1884,7 +1864,6 @@ void init_DEG_360_CombatAnimation()
 }   // namespace ns_init_DEG_360_CombatAnimation
 
 // @f4 0x142ab7740
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAnimation {
 extern unsigned char EmptyIdentifierSC_CombatAnimation[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1892,7 +1871,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatAnimation()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatAnimation, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAnimation
 
 // @f4 0x142ab7750
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatAnimation {
@@ -1907,7 +1885,6 @@ void init_bhkConvert_fBS2HkScaleSC_CombatAnimation()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatAnimation
 
 // @f4 0x142ab7770
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatAnimation {
 extern float DEG_15_CombatAnimation;
 extern float fMaxAngleToConsiderForwardC_CombatAnimation;
 
@@ -1915,7 +1892,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatAnimation()
 {
     fMaxAngleToConsiderForwardC_CombatAnimation = DEG_15_CombatAnimation;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatAnimation
 
 // @f4 0x142ab7790
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatAnimation {
@@ -1929,7 +1905,6 @@ void init_Movement_Constants_fSmallAngleS_CombatAnimation()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatAnimation
 
 // @f4 0x142ab77b0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatAnimation {
 extern float DEG_1_CombatAnimation;
 extern float fSmallAngleSpeedS_CombatAnimation;
 
@@ -1937,7 +1912,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatAnimation()
 {
     fSmallAngleSpeedS_CombatAnimation = DEG_1_CombatAnimation;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatAnimation
 
 // @f4 0x142ab77d0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatAnimation {
@@ -1955,7 +1929,6 @@ void init_bhkConvert_vBS2HkScaleSC_CombatAnimation()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatAnimation
 
 // @f4 0x142ab7800
-namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatAnimation {
 extern float fHk2BSScaleSC_CombatAnimation;
 extern float vHk2BSScaleSC_CombatAnimation;
 extern float vHk2BSScaleSC_m128_f32_1_CombatAnimation;
@@ -1967,7 +1940,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatAnimation()
 	vHk2BSScaleSC_m128_f32_1_CombatAnimation = fHk2BSScaleSC_CombatAnimation;
 	vHk2BSScaleSC_m128_f32_2_CombatAnimation = fHk2BSScaleSC_CombatAnimation;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatAnimation
 
 // @f4 0x142be9df0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAnimation {
@@ -1988,13 +1960,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAnimation
 
 // @f4 0x142be9e50
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAnimation {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAnimation()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAnimation
 
 // @f4 0x142be9e60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAnimation {
@@ -2006,10 +1976,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAnimat
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAnimation
 
 // @f4 0x142be9e70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAnimation {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAnimation()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAnimation

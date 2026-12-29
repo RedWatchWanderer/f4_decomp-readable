@@ -197,10 +197,8 @@ void Scaleform_GFx_ImageCreator_CreateImage(Holder* holder, SourceData* source, 
 }   // namespace ns_Scaleform_GFx_ImageCreator_CreateImage
 
 // @f4 0x1422fd360
-namespace ns_Scaleform_GFx_ImageCreator_LoadProtocolImage {
 // Name unknown; returns zero.
 int Scaleform_GFx_ImageCreator_LoadProtocolImage()
 {
     return 0;
 }
-}   // namespace ns_Scaleform_GFx_ImageCreator_LoadProtocolImage

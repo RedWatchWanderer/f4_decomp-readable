@@ -1959,7 +1959,6 @@ void hknpInternalMotionUtil::_integrateMotionTransform<1>(
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkMxQuaternionf_Implementation_setMulQH_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define hkSse_floatThree hkMath_hkSse_floatThree
@@ -1972,7 +1971,6 @@ void hkMxQuaternionf_Implementation_setMulQH_1(hkMxQuaternionf<1>* self, const h
 {
     self->setMulQ(p, q);
 }
-}   // namespace ns_hkMxQuaternionf_Implementation_setMulQH_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
@@ -2400,7 +2398,6 @@ int hknpSpaceSplitter::getCellIdx(hkVector4f const& pos) const
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkMxQuaternionf_1_setMulQ {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define hkSse_floatThree hkMath_hkSse_floatThree
@@ -2413,7 +2410,6 @@ void hkMxQuaternionf_1_setMulQ(hkMxQuaternionf<1>* self, const hkMxQuaternionf<1
 {
     self->setMulQ(p, q);
 }
-}   // namespace ns_hkMxQuaternionf_1_setMulQ
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")

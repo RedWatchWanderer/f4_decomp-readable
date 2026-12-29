@@ -64,7 +64,6 @@ PathFollowerStateTurnToAngle::PathFollowerStateTurnToAngle() throw()
 }   // namespace ns_PathFollowerStateTurnToAngle_ctor
 
 // @f4 0x142569fb0
-namespace ns_PathFollowerStateTurnToAngle_dtor {
 extern const char PathFollowerStateTurnToAngle_vftable[];
 void IPathFollowerState_dtor(DispatchObject* self);
 
@@ -73,10 +72,8 @@ void PathFollowerStateTurnToAngle_dtor(DispatchObject* self)
     self->dispatch = PathFollowerStateTurnToAngle_vftable;
     IPathFollowerState_dtor(self);
 }
-}   // namespace ns_PathFollowerStateTurnToAngle_dtor
 
 // @f4 0x142569fd0
-namespace ns_PathFollowerStateTurnToAngle_Init {
 // Copies the seven 32-bit values of the source record into the target from offset 0x8 on.
 void PathFollowerStateTurnToAngle_Init(char* target, const uint32_t* source)
 {
@@ -89,7 +86,6 @@ void PathFollowerStateTurnToAngle_Init(char* target, const uint32_t* source)
     fields[5] = source[5];
     fields[6] = source[6];
 }
-}   // namespace ns_PathFollowerStateTurnToAngle_Init
 
 // @f4 0x14256a000
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -306,7 +302,6 @@ void PathFollowerStateTurnToAngle_LoadGame(Object* apArg1)
 }   // namespace ns_PathFollowerStateTurnToAngle_LoadGame
 
 // @f4 0x14256a200
-namespace ns_BSPathingStreamRead_Read_BSPathingFaceTarget {
 // src: reasoned name
 
 void BSPathingFaceTarget_Read(void*, void*);
@@ -316,10 +311,8 @@ bool BSPathingStreamRead_Read_BSPathingFaceTarget(char* rcx, char* rdx)
     BSPathingFaceTarget_Read(rdx, rcx);
     return 1;
 }
-}   // namespace ns_BSPathingStreamRead_Read_BSPathingFaceTarget
 
 // @f4 0x14256a220
-namespace ns_BSPathingStreamWrite_Write_BSPathingFaceTarget {
 // src: reasoned name
 
 void BSPathingFaceTarget_Write(void*, void*);
@@ -329,7 +322,6 @@ bool BSPathingStreamWrite_Write_BSPathingFaceTarget(char* rcx, char* rdx)
     BSPathingFaceTarget_Write(rdx, rcx);
     return 1;
 }
-}   // namespace ns_BSPathingStreamWrite_Write_BSPathingFaceTarget
 
 // @f4 0x14256a240
 namespace ns_PathFollowerStateTurnToAngle_scalar_deleting_dtor {
@@ -365,7 +357,6 @@ void* PathFollowerStateTurnToAngle::PathFollowerStateTurnToAngle_scalar_deleting
 }   // namespace ns_PathFollowerStateTurnToAngle_scalar_deleting_dtor
 
 // @f4 0x14256a2a0
-namespace ns_BSPathingStream_Trait_BSPathingFaceTarget_Read {
 // src: reasoned name
 
 void BSPathingFaceTarget_Read(void*, void*);
@@ -375,10 +366,8 @@ bool BSPathingStream_Trait_BSPathingFaceTarget_Read(char* rcx, char* rdx)
     BSPathingFaceTarget_Read(rdx, rcx);
     return 1;
 }
-}   // namespace ns_BSPathingStream_Trait_BSPathingFaceTarget_Read
 
 // @f4 0x14256a2c0
-namespace ns_BSPathingStream_Trait_BSPathingFaceTarget_Write {
 // src: reasoned name
 
 void BSPathingFaceTarget_Write(void*, void*);
@@ -388,10 +377,8 @@ bool BSPathingStream_Trait_BSPathingFaceTarget_Write(char* rcx, char* rdx)
     BSPathingFaceTarget_Write(rdx, rcx);
     return 1;
 }
-}   // namespace ns_BSPathingStream_Trait_BSPathingFaceTarget_Write
 
 // @f4 0x142b40aa0
-namespace ns_init_DEG_15_PathFollowerStateTurnToAngle {
 extern float DEG_1_PathFollowerStateTurnToAngle;
 extern float DEG_15_PathFollowerStateTurnToAngle;
 
@@ -400,10 +387,8 @@ void init_DEG_15_PathFollowerStateTurnToAngle()
 {
     DEG_15_PathFollowerStateTurnToAngle = DEG_1_PathFollowerStateTurnToAngle * 15.0f;
 }
-}   // namespace ns_init_DEG_15_PathFollowerStateTurnToAngle
 
 // @f4 0x142b40ac0
-namespace ns_init_DEG_1_PathFollowerStateTurnToAngle {
 extern "C" float DEG_TO_RAD_PathFollowerStateTurnToAngle;
 extern "C" float DEG_1_PathFollowerStateTurnToAngle;
 
@@ -412,10 +397,8 @@ void init_DEG_1_PathFollowerStateTurnToAngle()
     float val = DEG_TO_RAD_PathFollowerStateTurnToAngle;
     DEG_1_PathFollowerStateTurnToAngle = val;
 }
-}   // namespace ns_init_DEG_1_PathFollowerStateTurnToAngle
 
 // @f4 0x142b40ae0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathFollowerStateTurnToAngle {
 extern float DEG_15_PathFollowerStateTurnToAngle;
 extern float fMaxAngleToConsiderForwardC_PathFollowerStateTurnToAngle;
 
@@ -423,10 +406,8 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PathFollowerStateTurnTo
 {
     fMaxAngleToConsiderForwardC_PathFollowerStateTurnToAngle = DEG_15_PathFollowerStateTurnToAngle;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathFollowerStateTurnToAngle
 
 // @f4 0x142b40b00
-namespace ns_init_Movement_Constants_fSmallAngleS_PathFollowerStateTurnToAngle {
 extern "C" float DEG_1_PathFollowerStateTurnToAngle;
 extern "C" float fSmallAngleS_PathFollowerStateTurnToAngle;
 
@@ -435,10 +416,8 @@ void init_Movement_Constants_fSmallAngleS_PathFollowerStateTurnToAngle()
     float val = DEG_1_PathFollowerStateTurnToAngle;
     fSmallAngleS_PathFollowerStateTurnToAngle = val;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_PathFollowerStateTurnToAngle
 
 // @f4 0x142b40b20
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathFollowerStateTurnToAngle {
 extern float DEG_1_PathFollowerStateTurnToAngle;
 extern float fSmallAngleSpeedS_PathFollowerStateTurnToAngle;
 
@@ -446,4 +425,3 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathFollowerStateTurnToAngle()
 {
     fSmallAngleSpeedS_PathFollowerStateTurnToAngle = DEG_1_PathFollowerStateTurnToAngle;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathFollowerStateTurnToAngle

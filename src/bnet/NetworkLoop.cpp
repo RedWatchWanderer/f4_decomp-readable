@@ -590,12 +590,10 @@ void bnet::NetworkLoop::DoPump()
 }   // namespace ns_bnet_NetworkLoop_DoPump
 
 // @f4 0x142646b50
-namespace ns_bnet_NetworkLoop_DoSetError {
 // Does nothing (an empty override or callback).
 void bnet_NetworkLoop_DoSetError()
 {
 }
-}   // namespace ns_bnet_NetworkLoop_DoSetError
 
 // @f4 0x142647040
 namespace ns_bnet_NetworkLoop_GetPlatformInfo {

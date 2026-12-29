@@ -293,12 +293,10 @@ int hkMath_clamp_int_int_int_hkaPredictiveCompressedAnimationCtor(int apArg1, in
 }   // namespace ns_hkMath_clamp_int_int_int_hkaPredictiveCompressedAnimationCtor
 
 // @f4 0x141fa5ee0
-namespace ns_hkMath_min2_int_int_hkaPredictiveCompressedAnimationCtor {
 int hkMath_min2_int_int_hkaPredictiveCompressedAnimationCtor(int apArg1, int apArg2)
 {
     return (apArg1 < apArg2 ? apArg1 : apArg2);
 }
-}   // namespace ns_hkMath_min2_int_int_hkaPredictiveCompressedAnimationCtor
 
 // @f4 0x141fa5ef0
 namespace ns_hkMemoryAllocator_bufAlloc_hkEnum {

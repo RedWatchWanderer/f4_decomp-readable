@@ -630,7 +630,6 @@ bool BSTScatterTableBase_GetAtImpl_PipboyValue(HashTable *table, const void **ke
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_PipboyValue
 
 // @f4 0x142a76e50
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ToggleRadioStationCommand {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ToggleRadioStationCommand();
 int atexit_atonexit(void (*callback)());
@@ -647,7 +646,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Toggle
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ToggleRadioStationCommand);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ToggleRadioStationCommand
 
 // @f4 0x142a76e80
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ToggleRadioStationCommand {
@@ -732,7 +730,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ToggleRadioS
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ToggleRadioStationCommand
 
 // @f4 0x142a76f30
-namespace ns_init_DEG_15_ToggleRadioStationCommand {
 extern float DEG_1_ToggleRadioStationCommand;
 extern float real_41700000;
 extern float DEG_15_ToggleRadioStationCommand;
@@ -741,7 +738,6 @@ void init_DEG_15_ToggleRadioStationCommand()
 {
 	DEG_15_ToggleRadioStationCommand = real_41700000 * DEG_1_ToggleRadioStationCommand;
 }
-}   // namespace ns_init_DEG_15_ToggleRadioStationCommand
 
 // @f4 0x142a76f50
 namespace ns_init_DEG_1_ToggleRadioStationCommand {
@@ -826,7 +822,6 @@ void init_bhkConvert_vBS2HkScaleSC_ToggleRadioStationCommand()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ToggleRadioStationCommand
 
 // @f4 0x142a77030
-namespace ns_init_bhkConvert_vHk2BSScaleSC_ToggleRadioStationCommand {
 extern float fHk2BSScaleSC_ToggleRadioStationCommand;
 extern float vHk2BSScaleSC_ToggleRadioStationCommand;
 extern float vHk2BSScaleSC_m128_f32_1_ToggleRadioStationCommand;
@@ -838,7 +833,6 @@ void init_bhkConvert_vHk2BSScaleSC_ToggleRadioStationCommand()
 	vHk2BSScaleSC_m128_f32_1_ToggleRadioStationCommand = fHk2BSScaleSC_ToggleRadioStationCommand;
 	vHk2BSScaleSC_m128_f32_2_ToggleRadioStationCommand = fHk2BSScaleSC_ToggleRadioStationCommand;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ToggleRadioStationCommand
 
 // @f4 0x142bc77f0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ToggleRadioStationCommand {

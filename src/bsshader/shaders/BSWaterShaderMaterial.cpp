@@ -347,24 +347,20 @@ BSWaterShaderMaterial_ctor_* BSWaterShaderMaterial_ctor_::BSWaterShaderMaterial_
 }   // namespace ns_BSWaterShaderMaterial_Create
 
 // @f4 0x14288a5a0
-namespace ns_BSWaterShaderMaterial_GetDefault {
 extern void* BSWaterShaderMaterial_pWaterDefault;
 
 void* BSWaterShaderMaterial_GetDefault()
 {
     return BSWaterShaderMaterial_pWaterDefault;
 }
-}   // namespace ns_BSWaterShaderMaterial_GetDefault
 
 // @f4 0x14288a5b0
-namespace ns_BSWaterShaderMaterial_GetType {
 class BSWaterShaderMaterial;
 
 unsigned int BSWaterShaderMaterial_GetType(const BSWaterShaderMaterial*)
 {
     return 3u;
 }
-}   // namespace ns_BSWaterShaderMaterial_GetType
 
 // @f4 0x14288a5c0
 namespace ns_BSWaterShaderMaterial_CreateDefault {
@@ -393,7 +389,6 @@ void BSWaterShaderMaterial_CreateDefault()
 }   // namespace ns_BSWaterShaderMaterial_CreateDefault
 
 // @f4 0x14288a620
-namespace ns_BSWaterShaderMaterial_DestroyDefault {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 extern void* BSWaterShaderMaterial_pWaterDefault;
 void BSMaterialManager_UnregisterMaterial(void*, void*);
@@ -403,7 +398,6 @@ void BSWaterShaderMaterial_DestroyDefault()
     BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, BSWaterShaderMaterial_pWaterDefault);
     BSWaterShaderMaterial_pWaterDefault = 0;
 }
-}   // namespace ns_BSWaterShaderMaterial_DestroyDefault
 
 // @f4 0x14288aa50
 namespace ns_BSCRC32_CRC_BSWaterShaderMaterial_ComputeCRC32_2_Databuffer {
@@ -425,7 +419,6 @@ uint32_t BSCRC32_CRC_BSWaterShaderMaterial_ComputeCRC32_2_Databuffer(Object* obj
 }   // namespace ns_BSCRC32_CRC_BSWaterShaderMaterial_ComputeCRC32_2_Databuffer
 
 // @f4 0x14288aa80
-namespace ns_BSCRC32_CRC_BSWaterShaderMaterial {
 void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
 
 // Returns the checksum of the 0xCC-byte object, continuing from seed.
@@ -435,7 +428,6 @@ uint32_t BSCRC32_CRC_BSWaterShaderMaterial(const void* object, uint32_t seed, vo
     BSCRC32_GenerateCRC(&result, object, 0xCC, seed);
     return result;
 }
-}   // namespace ns_BSCRC32_CRC_BSWaterShaderMaterial
 
 // @f4 0x14288aab0
 namespace ns_BSWaterShaderMaterial_ComputeCRC32_Databuffer_ctor {

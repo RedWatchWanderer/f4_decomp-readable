@@ -9,15 +9,12 @@
 #include <intrin.h>
 
 // @f4 0x1428a2d60
-namespace ns_Umbra_MemoryAccess_readElem_Umbra_AlignedPtr_Umbra_ImpTile {
 void Umbra_MemoryAccess_readElem_Umbra_AlignedPtr_Umbra_ImpTile(unsigned __int64* destination, const unsigned __int64* source)
 {
     *destination = *source;
 }
-}   // namespace ns_Umbra_MemoryAccess_readElem_Umbra_AlignedPtr_Umbra_ImpTile
 
 // @f4 0x1428a2d70
-namespace ns_Umbra_MemoryAccess_readElem_Umbra_LeafTileMatchData {
 // src: REASONED copies the observed fields in order.
 void CopyDword0To0And4To4And8To8AndCToC(uint32_t* dest, const uint32_t* src) {
     dest[0] = src[0];
@@ -25,7 +22,6 @@ void CopyDword0To0And4To4And8To8AndCToC(uint32_t* dest, const uint32_t* src) {
     dest[2] = src[2];
     dest[3] = src[3];
 }
-}   // namespace ns_Umbra_MemoryAccess_readElem_Umbra_LeafTileMatchData
 
 // @f4 0x1428a2d90
 namespace ns_Umbra_MemoryAccess_readElem_Umbra_ObjectBounds {
@@ -67,19 +63,15 @@ void Umbra_MemoryAccess_readElem_Umbra_ClusterNode(Value* destination, const Val
 }   // namespace ns_Umbra_MemoryAccess_readElem_Umbra_ClusterNode
 
 // @f4 0x1428a2e00
-namespace ns_Umbra_MemoryAccess_readElem_Umbra_DataPtr {
 void Umbra_MemoryAccess_readElem_Umbra_DataPtr(uint32_t *destination, const uint32_t *source)
 {
     *destination = *source;
 }
-}   // namespace ns_Umbra_MemoryAccess_readElem_Umbra_DataPtr
 
 // @f4 0x142905800
-namespace ns_Umbra_MemoryAccess_tagHead {
 // mov eax, 1. // src: reasoned name
 
 int Umbra_MemoryAccess_tagHead(void)
 {
     return 1;
 }
-}   // namespace ns_Umbra_MemoryAccess_tagHead

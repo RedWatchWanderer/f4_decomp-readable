@@ -11,7 +11,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141dee600
-namespace ns_finishLoadedObjecthkbHoldFromBlendingTransitionEffect {
 extern uint8_t hkbHoldFromBlendingTransitionEffect_vftable[];
 extern void hkbBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag(void);
 
@@ -23,7 +22,6 @@ void finishLoadedObjecthkbHoldFromBlendingTransitionEffect(uint64_t *p)
   }
   return;
 }
-}   // namespace ns_finishLoadedObjecthkbHoldFromBlendingTransitionEffect
 
 // @f4 0x141dee630
 namespace ns_cleanupLoadedObjecthkbHoldFromBlendingTransitionEffect {
@@ -97,7 +95,6 @@ void* hkbHoldFromBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag(Object* 
 }   // namespace ns_hkbHoldFromBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141dee6c0
-namespace ns_hkbHoldFromBlendingTransitionEffect_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -111,7 +108,6 @@ void hkbHoldFromBlendingTransitionEffect_operator_delete(GameObject* object, uin
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbHoldFromBlendingTransitionEffect_operator_delete
 
 // @f4 0x141dee710
 namespace ns_hkbHoldFromBlendingTransitionEffect_scalar_deleting_dtor {
@@ -143,7 +139,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbHoldFromBlendingTransitionEffect_scalar_deleting_dtor
 
 // @f4 0x142b04b50
-namespace ns_init_hkbHoldFromBlendingTransitionEffectClass {
 extern unsigned char hkbHoldFromBlendingTransitionEffect_Members[];
 extern unsigned char hkbHoldFromBlendingTransitionEffect_Default[];
 extern unsigned char hkbBlendingTransitionEffectClass[];
@@ -155,10 +150,8 @@ void init_hkbHoldFromBlendingTransitionEffectClass()
 {
     hkClass_ctor(hkbHoldFromBlendingTransitionEffectClass, "hkbHoldFromBlendingTransitionEffect", hkbBlendingTransitionEffectClass, 400, 0, 0, 0, 0, hkbHoldFromBlendingTransitionEffect_Members, 4, hkbHoldFromBlendingTransitionEffect_Default, 0, 0, 0);
 }
-}   // namespace ns_init_hkbHoldFromBlendingTransitionEffectClass
 
 // @f4 0x142b04bc0
-namespace ns_init_hkbHoldFromBlendingTransitionEffectTypeInfo {
 extern const void* hkbHoldFromBlendingTransitionEffectTypeInfo;
 extern const void* hkbHoldFromBlendingTransitionEffectTypeInfo_m_scopedName;
 extern void (*hkbHoldFromBlendingTransitionEffectTypeInfo_m_finishLoadedObjectFunction)();
@@ -181,4 +174,3 @@ void init_hkbHoldFromBlendingTransitionEffectTypeInfo()
 	hkbHoldFromBlendingTransitionEffectTypeInfo_m_vtable = pResult;
 	hkbHoldFromBlendingTransitionEffectTypeInfo_m_size = 0x190;
 }
-}   // namespace ns_init_hkbHoldFromBlendingTransitionEffectTypeInfo

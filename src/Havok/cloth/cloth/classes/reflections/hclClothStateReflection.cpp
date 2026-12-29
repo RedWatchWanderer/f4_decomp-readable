@@ -16,12 +16,10 @@ void cleanupLoadedObjecthclClothStateBufferAccess()
 }   // namespace ns_cleanupLoadedObjecthclClothStateBufferAccess
 
 // @f4 0x141df9810
-namespace ns_finishLoadedObjecthclClothStateTransformSetAccess {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthclClothStateTransformSetAccess()
 {
 }
-}   // namespace ns_finishLoadedObjecthclClothStateTransformSetAccess
 
 // @f4 0x141df9820
 namespace ns_cleanupLoadedObjecthclClothStateTransformSetAccess {
@@ -165,7 +163,6 @@ void Owner::hkArrayUtil_destruct_hclClothState_TransformSetAccess(int32_t count)
 }   // namespace ns_hkArrayUtil_destruct_hclClothState_TransformSetAccess
 
 // @f4 0x141df99e0
-namespace ns_hclClothState_ctor {
 extern void* hclClothState_vftable[];
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -175,7 +172,6 @@ void** hclClothState_ctor(void** apThis)
 	hkStringPtr_ctor_hkFinishLoadedObjectFlag(apThis + 2);
 	return apThis;
 }
-}   // namespace ns_hclClothState_ctor
 
 // @f4 0x141df9a20
 namespace ns_hkArray_hclClothState_BufferAccess_hkContainerHeapAllocator_dtor {
@@ -532,7 +528,6 @@ void init_hclClothStateBufferAccessClass()
 }   // namespace ns_init_hclClothStateBufferAccessClass
 
 // @f4 0x142b0be30
-namespace ns_init_hclClothStateClass {
 extern unsigned char hclClothStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hclClothStateClass[];
@@ -543,7 +538,6 @@ void init_hclClothStateClass()
 {
     hkClass_ctor(hclClothStateClass, "hclClothState", hkReferencedObjectClass_2, 88, 0, 0, 0, 0, hclClothStateClass_Members, 5, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hclClothStateClass
 
 // @f4 0x142b0bea0
 namespace ns_init_hclClothStateTransformSetAccessClass {
@@ -559,7 +553,6 @@ void init_hclClothStateTransformSetAccessClass()
 }   // namespace ns_init_hclClothStateTransformSetAccessClass
 
 // @f4 0x142b0bf00
-namespace ns_init_hclClothStateTypeInfo {
 extern const void* hclClothStateTypeInfo;
 extern const void* hclClothStateTypeInfo_m_scopedName;
 extern void (*hclClothStateTypeInfo_m_finishLoadedObjectFunction)();
@@ -582,4 +575,3 @@ void init_hclClothStateTypeInfo()
 	hclClothStateTypeInfo_m_vtable = pResult;
 	hclClothStateTypeInfo_m_size = 0x58;
 }
-}   // namespace ns_init_hclClothStateTypeInfo

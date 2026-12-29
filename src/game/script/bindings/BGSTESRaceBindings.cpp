@@ -66,7 +66,6 @@ unsigned int* BGSTESRaceBindings_lambda_062ac3ec_ctor(unsigned int* self, const 
 }   // namespace ns_BGSTESRaceBindings_lambda_062ac3ec_ctor
 
 // @f4 0x14144d2a0
-namespace ns_BGSTESRaceBindings_lambda_062ac3ec_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -76,7 +75,6 @@ bool BGSTESRaceBindings_lambda_062ac3ec_operator_call(unsigned int* apValue, voi
 		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_BGSTESRaceBindings_lambda_062ac3ec_operator_call
 
 // @f4 0x14144d330
 namespace ns_BGSTESRaceBindings_lambda_87349f49_operator_call {
@@ -130,7 +128,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTESRaceBind
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTESRaceBindings
 
 // @f4 0x142adcc00
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTESRaceBindings {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTESRaceBindings();
 
@@ -138,7 +135,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTESRaceBindings()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTESRaceBindings);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTESRaceBindings
 
 // @f4 0x142adcc10
 namespace ns_init_DEG_15_BGSTESRaceBindings {
@@ -174,7 +170,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESRaceBindings()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESRaceBindings
 
 // @f4 0x142adcc60
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSTESRaceBindings {
 extern float DEG_15_BGSTESRaceBindings;
 extern float fMaxAngleToConsiderForwardC_BGSTESRaceBindings;
 
@@ -182,7 +177,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSTESRaceBindings()
 {
     fMaxAngleToConsiderForwardC_BGSTESRaceBindings = DEG_15_BGSTESRaceBindings;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSTESRaceBindings
 
 // @f4 0x142adcc80
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSTESRaceBindings {
@@ -223,7 +217,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESRaceBindings()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESRaceBindings
 
 // @f4 0x142adccf0
-namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESRaceBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESRaceBindings[];
 void BSFixedString_ctor_char(void*, void*);
@@ -235,7 +228,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESRaceBindings()
     BSFixedString_ctor_char(sEmptyStateNameC_BGSTESRaceBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESRaceBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESRaceBindings
 
 // @f4 0x142adcd20
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESRaceBindings {
@@ -285,13 +277,11 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESRaceBindings()
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESRaceBindings
 
 // @f4 0x142bfaf90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTESRaceBindings {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTESRaceBindings()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTESRaceBindings
 
 // @f4 0x142bfafa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTESRaceBindings {
@@ -323,14 +313,12 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESRaceBindings() { BSFixedSt
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESRaceBindings
 
 // @f4 0x142bfafd0
-namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESRaceBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sSelfVarNameC_BGSTESRaceBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sSelfVarNameC_BGSTESRaceBindings() { BSFixedString_dtor(&sSelfVarNameC_BGSTESRaceBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESRaceBindings
 
 // @f4 0x142bfafe0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESRaceBindings {

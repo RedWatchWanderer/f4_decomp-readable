@@ -8,7 +8,6 @@
 #include "Actor.h"
 
 // @f4 0x14065c080
-namespace ns_AiFormulas_RandomHour {
 extern "C" float BSRandom_Float(float, float);
 extern "C" float real_41c00000;
 
@@ -25,7 +24,6 @@ extern "C" float AiFormulas_RandomHour(float a, float b)
     }
     return t;
 }
-}   // namespace ns_AiFormulas_RandomHour
 
 // @f4 0x14065c300
 namespace ns_AiFormulas_CalculateDetectionEventFormula {
@@ -408,7 +406,6 @@ float AiFormulas::CalculateSoundDetectionRange(DetectionFormulaData const& arDet
 }   // namespace ns_AiFormulas_CalculateSoundDetectionRange
 
 // @f4 0x14065d550
-namespace ns_AiFormulas_ComputeTimeTillNextIdle {
 // Maps an integer level to a 0..60 factor: scales and offsets it with three runtime settings, measures its
 // distance from 100 in hundredths, and returns 60 - 40 * distance (0 when the distance is zero or the result is
 // negative). Real name unknown.
@@ -428,7 +425,6 @@ float AiFormulas_ComputeTimeTillNextIdle(int level)
     }
     return 0.0f;
 }
-}   // namespace ns_AiFormulas_ComputeTimeTillNextIdle
 
 // @f4 0x14065d800
 namespace ns_AiFormulas_CalcBleedoutHealth {
@@ -552,7 +548,6 @@ ActorValueInfo* AiFormulas_DetermineStimpakTarget(void* arTarget)
 }   // namespace ns_AiFormulas_DetermineStimpakTarget
 
 // @f4 0x14065dcc0
-namespace ns_AiFormulas_AVDeriveRadHealthMax {
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" void BGSEntryPoint_HandleEntryPoint(int a, void* b, void* c);
 extern "C" float powf_2(float base, float exp);
@@ -583,7 +578,6 @@ extern "C" float AiFormulas_AVDeriveRadHealthMax(void* self)
     }
     return result;
 }
-}   // namespace ns_AiFormulas_AVDeriveRadHealthMax
 
 // @f4 0x14065e030
 namespace ns_AiFormulas_lambda_785c366e_operator_call {

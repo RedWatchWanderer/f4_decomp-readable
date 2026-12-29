@@ -374,7 +374,6 @@ Handle bnet_BNet_Resume(const ResumeFlowCallback& request)
 }   // namespace ns_bnet_BNet_Resume
 
 // @f4 0x1425b09a0
-namespace ns_bnet_BNet_SetConfiguration {
 extern "C" {
     void* bnet_Configuration_GetInstance(void* param_rcx);
     void bnet_Configuration_SetVariable(void* param_rcx, void* param_rdx, void* param_r8);
@@ -388,7 +387,6 @@ void bnet_BNet_SetConfiguration(void* param_rcx, void* param_rdx) {
 
     bnet_Configuration_SetVariable(arg_rcx, arg_rdx, arg_r8);
 }
-}   // namespace ns_bnet_BNet_SetConfiguration
 
 // @f4 0x1425b09d0
 namespace ns_bnet_BNet_SetConfiguration_int {
@@ -432,14 +430,12 @@ void bnet_BNet_SetConfiguration_int64(void* param_rcx, void* param_rdx) {
 }   // namespace ns_bnet_BNet_SetConfiguration_int64
 
 // @f4 0x1425b0a60
-namespace ns_bnet_BNet_SetConfiguration_bool {
 extern void *bnet_Configuration_GetInstance();
 extern void bnet_Configuration_SetVariable_bool(void *service, void *owner, uint8_t enabled);
 // src: reasoned forwarding of an owner and byte option through the active service.
 void ForwardOwnerOption(void *owner, uint8_t enabled) {
   bnet_Configuration_SetVariable_bool(bnet_Configuration_GetInstance(), owner, enabled);
 }
-}   // namespace ns_bnet_BNet_SetConfiguration_bool
 
 // @f4 0x1425b0ae0
 namespace ns_bnet_BNet_Suspend {

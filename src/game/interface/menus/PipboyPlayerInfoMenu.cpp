@@ -443,7 +443,6 @@ bool PipboyPlayerInfoMenu_lambda_6b9f353a_operator_call(void* context, ManagedOb
 }   // namespace ns_PipboyPlayerInfoMenu_lambda_6b9f353a_operator_call
 
 // @f4 0x140b9d750
-namespace ns_PipboyPlayerInfoMenu_lambda_6b9f353a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -460,7 +459,6 @@ bool PipboyPlayerInfoMenu_lambda_6b9f353a_helper_func_cdecl(ManagedObject* const
     }
     return true;
 }
-}   // namespace ns_PipboyPlayerInfoMenu_lambda_6b9f353a_helper_func_cdecl
 
 // @f4 0x140b9d7d0
 namespace ns_PipboyObject_GetPrimitiveMember_char {
@@ -652,7 +650,6 @@ int init_PipboyPlayerInfoMenu_ScaleformActionPointKeySC()
 }   // namespace ns_init_PipboyPlayerInfoMenu_ScaleformActionPointKeySC
 
 // @f4 0x142a88e80
-namespace ns_init_PipboyPlayerInfoMenu_ScaleformCurrentHPGainKeySC {
 struct BSFixedString;
 extern BSFixedString PipboyPlayerInfoMenu_ScaleformCurrentHPGainKeySC;
 void BSFixedStringCS_ctor_char(BSFixedString* string, const char* text);
@@ -665,7 +662,6 @@ int init_PipboyPlayerInfoMenu_ScaleformCurrentHPGainKeySC()
     BSFixedStringCS_ctor_char(&PipboyPlayerInfoMenu_ScaleformCurrentHPGainKeySC, "CurrentHPGain");
     return atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformCurrentHPGainKeySC);
 }
-}   // namespace ns_init_PipboyPlayerInfoMenu_ScaleformCurrentHPGainKeySC
 
 // @f4 0x142a88eb0
 namespace ns_init_PipboyPlayerInfoMenu_ScaleformCurrentHealthKeySC {
@@ -778,7 +774,6 @@ int init_PipboyPlayerInfoMenu_ScaleformGoldKeySC()
 }   // namespace ns_init_PipboyPlayerInfoMenu_ScaleformGoldKeySC
 
 // @f4 0x142a89000
-namespace ns_init_PipboyPlayerInfoMenu_ScaleformInventoryEncumbranceKeySC {
 struct BSFixedString;
 extern BSFixedString PipboyPlayerInfoMenu_ScaleformInventoryEncumbranceKeySC;
 void BSFixedStringCS_ctor_char(BSFixedString* string, const char* text);
@@ -791,7 +786,6 @@ int init_PipboyPlayerInfoMenu_ScaleformInventoryEncumbranceKeySC()
     BSFixedStringCS_ctor_char(&PipboyPlayerInfoMenu_ScaleformInventoryEncumbranceKeySC, "CurrWeight");
     return atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformInventoryEncumbranceKeySC);
 }
-}   // namespace ns_init_PipboyPlayerInfoMenu_ScaleformInventoryEncumbranceKeySC
 
 // @f4 0x142a89030
 namespace ns_init_PipboyPlayerInfoMenu_ScaleformLevelKeySC {
@@ -906,7 +900,6 @@ int init_PipboyPlayerInfoMenu_ScaleformPlayerNameKeySC()
 }   // namespace ns_init_PipboyPlayerInfoMenu_ScaleformPlayerNameKeySC
 
 // @f4 0x142a89180
-namespace ns_init_PipboyPlayerInfoMenu_ScaleformSlotResistKeySC {
 struct BSFixedString;
 extern BSFixedString PipboyPlayerInfoMenu_ScaleformSlotResistKeySC;
 void BSFixedStringCS_ctor_char(BSFixedString* string, const char* text);
@@ -919,7 +912,6 @@ int init_PipboyPlayerInfoMenu_ScaleformSlotResistKeySC()
     BSFixedStringCS_ctor_char(&PipboyPlayerInfoMenu_ScaleformSlotResistKeySC, "SlotResists");
     return atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformSlotResistKeySC);
 }
-}   // namespace ns_init_PipboyPlayerInfoMenu_ScaleformSlotResistKeySC
 
 // @f4 0x142a891b0
 namespace ns_init_PipboyPlayerInfoMenu_ScaleformStaminaKeySC {
@@ -1030,7 +1022,6 @@ void init_DEG_15_PipboyPlayerInfoMenu()
 }   // namespace ns_init_DEG_15_PipboyPlayerInfoMenu
 
 // @f4 0x142a892f0
-namespace ns_init_DEG_1_PipboyPlayerInfoMenu {
 extern float DEG_TO_RAD_PipboyPlayerInfoMenu;
 extern float DEG_1_PipboyPlayerInfoMenu;
 
@@ -1038,7 +1029,6 @@ void init_DEG_1_PipboyPlayerInfoMenu()
 {
     DEG_1_PipboyPlayerInfoMenu = DEG_TO_RAD_PipboyPlayerInfoMenu;
 }
-}   // namespace ns_init_DEG_1_PipboyPlayerInfoMenu
 
 // @f4 0x142a89310
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyPlayerInfoMenu {
@@ -1129,7 +1119,6 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyPlayerInfoMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyPlayerInfoMenu
 
 // @f4 0x142bcf590
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPlayerInfoMenu {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -1148,7 +1137,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPlayerInfoMenu
 
 // @f4 0x142bcf5f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyPlayerInfoMenu {
@@ -1218,14 +1206,12 @@ void atexit_PipboyPlayerInfoMenu_ScaleformDateDayKeySC() { BSFixedStringCS_dtor(
 }   // namespace ns_atexit_PipboyPlayerInfoMenu_ScaleformDateDayKeySC
 
 // @f4 0x142bcf660
-namespace ns_atexit_PipboyPlayerInfoMenu_ScaleformDateMonthKeySC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PipboyPlayerInfoMenu_ScaleformDateMonthKeySC;
 void BSFixedStringCS_dtor(void *object);
 
 void atexit_PipboyPlayerInfoMenu_ScaleformDateMonthKeySC() { BSFixedStringCS_dtor(&PipboyPlayerInfoMenu_ScaleformDateMonthKeySC); }
-}   // namespace ns_atexit_PipboyPlayerInfoMenu_ScaleformDateMonthKeySC
 
 // @f4 0x142bcf670
 namespace ns_atexit_PipboyPlayerInfoMenu_ScaleformDateYearKeySC {
@@ -1298,14 +1284,12 @@ void atexit_PipboyPlayerInfoMenu_ScaleformMaxActionPointKeySC() { BSFixedStringC
 }   // namespace ns_atexit_PipboyPlayerInfoMenu_ScaleformMaxActionPointKeySC
 
 // @f4 0x142bcf6e0
-namespace ns_atexit_PipboyPlayerInfoMenu_ScaleformMaxHealthKeySC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PipboyPlayerInfoMenu_ScaleformMaxHealthKeySC;
 void BSFixedStringCS_dtor(void *object);
 
 void atexit_PipboyPlayerInfoMenu_ScaleformMaxHealthKeySC() { BSFixedStringCS_dtor(&PipboyPlayerInfoMenu_ScaleformMaxHealthKeySC); }
-}   // namespace ns_atexit_PipboyPlayerInfoMenu_ScaleformMaxHealthKeySC
 
 // @f4 0x142bcf6f0
 namespace ns_atexit_PipboyPlayerInfoMenu_ScaleformMaxInventoryEncumbranceKeySC {
@@ -1378,14 +1362,12 @@ void atexit_PipboyPlayerInfoMenu_ScaleformTimeHourKeySC() { BSFixedStringCS_dtor
 }   // namespace ns_atexit_PipboyPlayerInfoMenu_ScaleformTimeHourKeySC
 
 // @f4 0x142bcf760
-namespace ns_atexit_PipboyPlayerInfoMenu_ScaleformTotalDamageKeySC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PipboyPlayerInfoMenu_ScaleformTotalDamageKeySC;
 void BSFixedStringCS_dtor(void *object);
 
 void atexit_PipboyPlayerInfoMenu_ScaleformTotalDamageKeySC() { BSFixedStringCS_dtor(&PipboyPlayerInfoMenu_ScaleformTotalDamageKeySC); }
-}   // namespace ns_atexit_PipboyPlayerInfoMenu_ScaleformTotalDamageKeySC
 
 // @f4 0x142bcf770
 namespace ns_atexit_PipboyPlayerInfoMenu_ScaleformTotalResistKeySC {

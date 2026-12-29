@@ -27,7 +27,6 @@
 #include "shared/hkSignal.h"
 
 // @f4 0x141a71080
-namespace ns_hkMath_quadCos_hknpCharacterRigidBody {
 extern __m128 hkMath_hkSse_signMask;
 extern __m128 hkMath_hkSse_fourOverPi;
 extern __m128 hkMath_hkSse_DP1;
@@ -84,7 +83,6 @@ __m128 hkMath_quadCos_hknpCharacterRigidBody(__m128 value)
     result = _mm_min_ps(result, hkMath_hkSse_floatOne);
     return _mm_xor_ps(result, _mm_castsi128_ps(sign));
 }
-}   // namespace ns_hkMath_quadCos_hknpCharacterRigidBody
 
 // @f4 0x141a711b0
 namespace ns_hkMath_cos_hknpCharacterRigidBody {
@@ -2688,7 +2686,6 @@ void hkArray_dtor_hknpCharacterRigidBody(PhysicsArrayStorage* array) {
 }   // namespace ns_hkArray_dtor_hknpCharacterRigidBody
 
 // @f4 0x141a73ab0
-namespace ns_hkRefPtr_hknpCharacterRigidBodyListener_dtor {
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hknpCharacterRigidBodyListener_dtor(SharedObject** slot)
@@ -2706,7 +2703,6 @@ void hkRefPtr_hknpCharacterRigidBodyListener_dtor(SharedObject** slot)
     }
     *slot = nullptr;
 }
-}   // namespace ns_hkRefPtr_hknpCharacterRigidBodyListener_dtor
 
 // @f4 0x141a73b20
 namespace ns_hkSignal2_MemberSlot_operator_new_hknpEventHandlerInput_hknpCharacterRigidBody {
@@ -3033,7 +3029,6 @@ void hknpCharacterRigidBody_operator_delete(hkReferencedHeader* object, size_t s
 }   // namespace ns_hknpCharacterRigidBody_operator_delete
 
 // @f4 0x141a73d80
-namespace ns_hkRefPtr_hknpCharacterRigidBodyListener_operator_assign {
 void hkRefPtr_hknpCharacterRigidBodyListener_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -3057,7 +3052,6 @@ void hkRefPtr_hknpCharacterRigidBodyListener_operator_assign(SharedObject** slot
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hknpCharacterRigidBodyListener_operator_assign
 
 // @f4 0x141a73e80
 namespace ns_hkSignal2_MemberSlot_scalar_deleting_dtor_hknpEventHandlerInput_hknpCharacterRigidBody {
@@ -3726,7 +3720,6 @@ void* hknpCharacterRigidBody_isActive(Object* apArg1, Object6* apArg2)
 }   // namespace ns_hknpCharacterRigidBody_isActive
 
 // @f4 0x141a74470
-namespace ns_hkSignal2_MemberSlot_matchMethod_hknpEventHandlerInput_hknpCharacterRigidBody {
 int hkSignal2_MemberSlot_matchMethod_hknpEventHandlerInput_hknpCharacterRigidBody(void* a, void* b, int c)
 {
     if (c == 8)
@@ -3739,10 +3732,8 @@ int hkSignal2_MemberSlot_matchMethod_hknpEventHandlerInput_hknpCharacterRigidBod
     }
     return 0;
 }
-}   // namespace ns_hkSignal2_MemberSlot_matchMethod_hknpEventHandlerInput_hknpCharacterRigidBody
 
 // @f4 0x141a74490
-namespace ns_hkSignal1_MemberSlot_matchMethod_hknpWorld_hknpCharacterRigidBody {
 int hkSignal1_MemberSlot_matchMethod_hknpWorld_hknpCharacterRigidBody(void* a, void* b, int c)
 {
     if (c == 8)
@@ -3755,10 +3746,8 @@ int hkSignal1_MemberSlot_matchMethod_hknpWorld_hknpCharacterRigidBody(void* a, v
     }
     return 0;
 }
-}   // namespace ns_hkSignal1_MemberSlot_matchMethod_hknpWorld_hknpCharacterRigidBody
 
 // @f4 0x141a744b0
-namespace ns_hkSignal2_MemberSlot_matchMethod_hknpStepInput_hknpCharacterRigidBody {
 int hkSignal2_MemberSlot_matchMethod_hknpStepInput_hknpCharacterRigidBody(void* a, void* b, int c)
 {
     if (c == 8)
@@ -3771,10 +3760,8 @@ int hkSignal2_MemberSlot_matchMethod_hknpStepInput_hknpCharacterRigidBody(void* 
     }
     return 0;
 }
-}   // namespace ns_hkSignal2_MemberSlot_matchMethod_hknpStepInput_hknpCharacterRigidBody
 
 // @f4 0x141a744d0
-namespace ns_hkSignal2_MemberSlot_matchMethod_hknpSolverData_hknpCharacterRigidBody {
 int hkSignal2_MemberSlot_matchMethod_hknpSolverData_hknpCharacterRigidBody(void* a, void* b, int c)
 {
     if (c == 8)
@@ -3787,7 +3774,6 @@ int hkSignal2_MemberSlot_matchMethod_hknpSolverData_hknpCharacterRigidBody(void*
     }
     return 0;
 }
-}   // namespace ns_hkSignal2_MemberSlot_matchMethod_hknpSolverData_hknpCharacterRigidBody
 
 // @f4 0x141a744f0
 namespace ns_hkArray_pushBack_hknpCharacterRigidBody {

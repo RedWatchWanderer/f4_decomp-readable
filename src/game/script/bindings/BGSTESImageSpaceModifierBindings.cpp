@@ -48,7 +48,6 @@ uint64_t GameScript_mem_ImageSpaceModifier_PopTo(uint64_t apVM, uint64_t auiStac
 }   // namespace ns_GameScript_mem_ImageSpaceModifier_PopTo
 
 // @f4 0x1413f1390
-namespace ns_GameScript_mem_ImageSpaceModifier_Remove {
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(void*, void*, void*);
@@ -57,7 +56,6 @@ void GameScript_mem_ImageSpaceModifier_Remove(void* apArg1, void* apArg2, void* 
 {
     ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(apArg3, apArg2, apArg3);
 }
-}   // namespace ns_GameScript_mem_ImageSpaceModifier_Remove
 
 // @f4 0x1413f13a0
 namespace ns_GameScript_BindTESImageSpaceModifierTypeToScript {
@@ -692,7 +690,6 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESImageSpaceModifier(ItemSou
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESImageSpaceModifier
 
 // @f4 0x1413f1dc0
-namespace ns_BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
 extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
@@ -725,7 +722,6 @@ void* UnpackScriptForm(const void* var) {
     }
     return result;
 }
-}   // namespace ns_BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable
 
 // @f4 0x1413f1e80
 namespace ns_BSScript_TypeTraits_TESImageSpaceModifier_GetFromStackFrame {
@@ -1132,7 +1128,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESImageSpaceModifierBindings()
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESImageSpaceModifierBindings
 
 // @f4 0x142adac60
-namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESImageSpaceModifierBindings {
 class BSFixedString;
 
 extern BSFixedString sSelfVarNameC_BGSTESImageSpaceModifierBindings;
@@ -1145,7 +1140,6 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESImageSpaceModifierBindings()
     BSFixedString_ctor_char(&sSelfVarNameC_BGSTESImageSpaceModifierBindings, "self");
     atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSTESImageSpaceModifierBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESImageSpaceModifierBindings
 
 // @f4 0x142adac90
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESImageSpaceModifierBindings {
@@ -1189,14 +1183,12 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESImageSpaceModifierBindings
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESImageSpaceModifierBindings
 
 // @f4 0x142bfa190
-namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESImageSpaceModifierBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sEmptyStateNameC_BGSTESImageSpaceModifierBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESImageSpaceModifierBindings() { BSFixedString_dtor(&sEmptyStateNameC_BGSTESImageSpaceModifierBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESImageSpaceModifierBindings
 
 // @f4 0x142bfa1a0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESImageSpaceModifierBindings {

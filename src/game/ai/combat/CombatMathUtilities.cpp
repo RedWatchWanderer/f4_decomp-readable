@@ -349,10 +349,8 @@ bool CombatMathUtilities_CheckIntersection_LineSegment_Sphere(const float* segme
 }   // namespace ns_CombatMathUtilities_CheckIntersection_LineSegment_Sphere
 
 // @f4 0x1408c51a0
-namespace ns_CombatMathUtilities_CheckIntersection_LineSegment_Box {
 void CombatMathUtilities_CalculateIntersection_LineSegment_Box(void* self, void* arg, float* a, float* b);
 void QueryPair(void* self, void* arg) { float a = 0.0f; float b = 0.0f; CombatMathUtilities_CalculateIntersection_LineSegment_Box(self, arg, &a, &b); }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_LineSegment_Box
 
 // @f4 0x1408c5320
 namespace ns_CombatMathUtilities_CheckIntersection_Capsule_Point {
@@ -544,7 +542,6 @@ bool CombatMathUtilities::CheckIntersection(const Cone& arCone, const Point& arP
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Cone_Point
 
 // @f4 0x1408c5550
-namespace ns_CombatMathUtilities_CheckIntersection_Cone_Sphere {
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
@@ -553,7 +550,6 @@ bool CombatMathUtilities_CheckIntersection_Cone_Sphere(const void* shape, Sphere
     float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(shape, sphere->center);
     return distanceSquared <= sphere->radius * sphere->radius;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_Cone_Sphere
 
 // @f4 0x1408c55c0
 namespace ns_CombatMathUtilities_CheckIntersection_AABB_Sphere {
@@ -1728,7 +1724,6 @@ void CombatMathUtilities_Shutdown()
 }   // namespace ns_CombatMathUtilities_Shutdown
 
 // @f4 0x1408cb7a0
-namespace ns_CombatMathUtilities_CalculateSupport_Point {
 // src: REASONED copies the observed fields in order.
 uint32_t* CopyDword4To0And8To4AndCTo8(uint32_t* dest, const uint32_t* src) {
     dest[0] = src[1];
@@ -1736,7 +1731,6 @@ uint32_t* CopyDword4To0And8To4AndCTo8(uint32_t* dest, const uint32_t* src) {
     dest[2] = src[3];
     return dest;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_Point
 
 // @f4 0x1408cc180
 namespace ns_CombatMathUtilities_UpdateSimplex {
@@ -2191,7 +2185,6 @@ bool CombatMathUtilities_lambda_52645c70_operator_call(void*, void* entry)
 }   // namespace ns_CombatMathUtilities_lambda_52645c70_operator_call
 
 // @f4 0x1408ce410
-namespace ns_CombatMathUtilities_lambda_52645c70_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
@@ -2200,7 +2193,6 @@ bool CombatMathUtilities_lambda_52645c70_helper_func_cdecl(void* object) {
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_CombatMathUtilities_lambda_52645c70_helper_func_cdecl
 
 // @f4 0x1408ce460
 namespace ns_CombatMathUtilities_lambda_026cca66_operator_call {
@@ -2795,7 +2787,6 @@ void CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Cone(void
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
 
 // @f4 0x14091d0b0
-namespace ns_CombatMathUtilities_CalculateLineIntersection_HalfSpace {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CalculateIntersection_Line_HalfSpace();
 
@@ -2804,7 +2795,6 @@ void CombatMathUtilities_CalculateLineIntersection_HalfSpace(void)
     CombatMathUtilities_CalculateIntersection_Line_HalfSpace();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CalculateLineIntersection_HalfSpace
 
 // @f4 0x14091d0c0
 #pragma push_macro("DISPATCH_TABLE_145A5CF48")
@@ -3205,7 +3195,6 @@ void CombatMathUtilities_CalculateSegmentIntersection_Point(void* context, const
 #pragma pop_macro("DISPATCH_TABLE_145A5CF48")
 
 // @f4 0x14091d350
-namespace ns_CombatMathUtilities_CalculateSegmentIntersection_Sphere {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void CombatMathUtilities_CalculateIntersection_LineSegment_Sphere();
 
@@ -3214,7 +3203,6 @@ void CombatMathUtilities_CalculateSegmentIntersection_Sphere(void)
     CombatMathUtilities_CalculateIntersection_LineSegment_Sphere();
     return;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSegmentIntersection_Sphere
 
 // @f4 0x14091d360
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB {
@@ -11281,7 +11269,6 @@ Vector3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_6(Object* f
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_6
 
 // @f4 0x14092e480
-namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_6 {
 struct Object;
 
 void CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(Vector3* result, Object* object, const Vector3* vector);
@@ -11298,7 +11285,6 @@ Vector3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_6(Object* firs
     Vector3 result = { base.x - offset.x, base.y - offset.y, base.z - offset.z };
     return result;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_6
 
 // @f4 0x14092e530
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_6 {
@@ -18751,7 +18737,6 @@ Vec3 CombatMathUtilities_CalculateSupport_Box_AABB(const void* shapeA, const Box
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Box_AABB
 
 // @f4 0x14093af50
-namespace ns_CombatMathUtilities_CalculateSupport_Box_Capsule {
 struct Object;
 
 void CombatMathUtilities_CalculateSupport_Box(Vector3* result, Object* object, const Vector3* vector);
@@ -18768,7 +18753,6 @@ Vector3 CombatMathUtilities_CalculateSupport_Box_Capsule(Object* first, Object* 
     Vector3 result = { base.x - offset.x, base.y - offset.y, base.z - offset.z };
     return result;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_Box_Capsule
 
 // @f4 0x14093b000
 namespace ns_CombatMathUtilities_CalculateSupport_Box_Cone {
@@ -19473,7 +19457,6 @@ Vec3 CombatMathUtilities_CalculateSupport_Capsule_AABB(const void* shapeA, const
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Capsule_AABB
 
 // @f4 0x14093c550
-namespace ns_CombatMathUtilities_CalculateSupport_Capsule_Box {
 struct Object;
 
 void CombatMathUtilities_CalculateSupport_Capsule(Vector3* result, Object* object, const Vector3* vector);
@@ -19490,7 +19473,6 @@ Vector3 CombatMathUtilities_CalculateSupport_Capsule_Box(Object* first, Object* 
     Vector3 result = { base.x - offset.x, base.y - offset.y, base.z - offset.z };
     return result;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_Capsule_Box
 
 // @f4 0x14093c600
 namespace ns_CombatMathUtilities_CalculateSupport_Capsule_Cone {
@@ -20278,7 +20260,6 @@ Vec3* CombatMathUtilities_CalculateSupport_Cone_Capsule(Vec3* result, void* a, v
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Cone_Capsule
 
 // @f4 0x14093dd70
-namespace ns_CombatMathUtilities_CalculateSupport_Cone_HalfSpace {
 struct Object;
 
 void CombatMathUtilities_CalculateSupport_Cone(Vector3* result, Object* object, const Vector3* vector);
@@ -20295,7 +20276,6 @@ Vector3 CombatMathUtilities_CalculateSupport_Cone_HalfSpace(Object* first, Objec
     Vector3 result = { base.x - offset.x, base.y - offset.y, base.z - offset.z };
     return result;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_Cone_HalfSpace
 
 // @f4 0x14093df20
 namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_HalfSpace {

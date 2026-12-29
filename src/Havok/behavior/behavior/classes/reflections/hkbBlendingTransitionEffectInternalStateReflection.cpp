@@ -127,7 +127,6 @@ void hkbBlendingTransitionEffectInternalState_operator_delete(GameObject* object
 }   // namespace ns_hkbBlendingTransitionEffectInternalState_operator_delete
 
 // @f4 0x142af9f70
-namespace ns_init_hkbBlendingTransitionEffectInternalStateClass {
 extern unsigned char hkbBlendingTransitionEffectInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbBlendingTransitionEffectInternalStateClass[];
@@ -138,7 +137,6 @@ void init_hkbBlendingTransitionEffectInternalStateClass()
 {
     hkClass_ctor(hkbBlendingTransitionEffectInternalStateClass, "hkbBlendingTransitionEffectInternalState", hkReferencedObjectClass_2, 144, 0, 0, 0, 0, hkbBlendingTransitionEffectInternalStateClass_Members, 13, 0, 0, 0, 2);
 }
-}   // namespace ns_init_hkbBlendingTransitionEffectInternalStateClass
 
 // @f4 0x142af9fe0
 namespace ns_init_hkbBlendingTransitionEffectInternalStateClass_Members {

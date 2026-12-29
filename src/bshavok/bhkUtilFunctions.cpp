@@ -333,7 +333,6 @@ void Owner::bhkUtilFunctions_SyncInstanceTo3d(Locked* item)
 }   // namespace ns_bhkUtilFunctions_SyncInstanceTo3d
 
 // @f4 0x141d8c5f0
-namespace ns_bhkUtilFunctions_GetAVObjectFromBodyID {
 void* bhkNPCollisionObject_Getbhk_hknpBSWorld(void* map, const uint32_t* key);
 
 // Looks the key up with bhkNPCollisionObject_Getbhk_hknpBSWorld and returns the found entry's value (+0x10), or null.
@@ -345,7 +344,6 @@ void* bhkUtilFunctions_GetAVObjectFromBodyID(void* map, uint32_t key)
     }
     return 0;
 }
-}   // namespace ns_bhkUtilFunctions_GetAVObjectFromBodyID
 
 // @f4 0x141d8c7a0
 namespace ns_bhkUtilFunctions_GenerateCombinedShape_hkLocalArray {
@@ -359,7 +357,6 @@ void bhkUtilFunctions_GenerateCombinedShape_hkLocalArray(void)
 }   // namespace ns_bhkUtilFunctions_GenerateCombinedShape_hkLocalArray
 
 // @f4 0x141d8c7b0
-namespace ns_bhkUtilFunctions_GenerateCombinedShape_BSTObjectArena {
 void TGenerateCombinedShape();
 
 void bhkUtilFunctions_GenerateCombinedShape_BSTObjectArena(void)
@@ -367,7 +364,6 @@ void bhkUtilFunctions_GenerateCombinedShape_BSTObjectArena(void)
     TGenerateCombinedShape();
     return;
 }
-}   // namespace ns_bhkUtilFunctions_GenerateCombinedShape_BSTObjectArena
 
 // @f4 0x141d8ce00
 namespace ns_bhkUtilFunctions_CalculateTotalCenterOfMass {
@@ -403,7 +399,6 @@ void bhkUtilFunctions_GatherBodies(void* owner, void* value)
 }   // namespace ns_bhkUtilFunctions_GatherBodies
 
 // @f4 0x141d8ce50
-namespace ns_bhkUtilFunctions_GatherNPCollisionObjects {
 // Second argument points at an 8-byte value the callee reads.
 void BSVisit_TraverseScenegraphNPCollision_lambda_9472f4b7(void* owner, void* value);
 
@@ -412,7 +407,6 @@ void bhkUtilFunctions_GatherNPCollisionObjects(void* owner, void* value)
     void* saved = value;
     BSVisit_TraverseScenegraphNPCollision_lambda_9472f4b7(owner, &saved);
 }
-}   // namespace ns_bhkUtilFunctions_GatherNPCollisionObjects
 
 // @f4 0x141d8ce70
 namespace ns_bhkUtilFunctions_FindFirstCollisionObject {
@@ -529,7 +523,6 @@ void bhkUtilFunctions_AddAngularVelocity_NiPoint3(void* object, Vector3* source,
 }   // namespace ns_bhkUtilFunctions_AddAngularVelocity_NiPoint3
 
 // @f4 0x141d8cff0
-namespace ns_bhkUtilFunctions_CheckForDynamicBody {
 void BSVisit_TraverseScenegraphNPCollision_lambda_b2064e20(void* apThis, bool** appResult);
 
 bool bhkUtilFunctions_CheckForDynamicBody(void* apThis)
@@ -539,7 +532,6 @@ bool bhkUtilFunctions_CheckForDynamicBody(void* apThis)
 	BSVisit_TraverseScenegraphNPCollision_lambda_b2064e20(apThis, &pResult);
 	return bResult;
 }
-}   // namespace ns_bhkUtilFunctions_CheckForDynamicBody
 
 // @f4 0x141d8d020
 namespace ns_bhkUtilFunctions_RemoveHavokFromSceneGraph {
@@ -1515,7 +1507,6 @@ bool IsShapecastResultBackfaceHit(const hknpShapeCastQueryResult &arResult,
 #pragma pop_macro("g_vectorfConstants")
 
 // @f4 0x141d8da30
-namespace ns_bhkUtilFunctions_SetLayer {
 void BSVisit_TraverseScenegraphNPCollision_lambda_93666d3a(void* object, const uint32_t* value);
 
 // Hands a local copy of the 32-bit value, by address, to BSVisit_TraverseScenegraphNPCollision_lambda_93666d3a.
@@ -1524,7 +1515,6 @@ void bhkUtilFunctions_SetLayer(void* object, uint32_t value)
     uint32_t copy = value;
     BSVisit_TraverseScenegraphNPCollision_lambda_93666d3a(object, &copy);
 }
-}   // namespace ns_bhkUtilFunctions_SetLayer
 
 // @f4 0x141d8da50
 namespace ns_bhkUtilFunctions_SetLayerAndGroup {
@@ -2043,14 +2033,12 @@ unsigned bhkUtilFunctions::GetTriangleCountOfShape(const hknpShape &arShape) {
 }   // namespace ns_bhkUtilFunctions_GetTriangleCountOfShape
 
 // @f4 0x141d8f640
-namespace ns_bhkUtilFunctions_SetCallbackIsStairs {
 extern void* pfGetMaterialStairCallback;
 
 void bhkUtilFunctions_SetCallbackIsStairs(void* rcx)
 {
     pfGetMaterialStairCallback = rcx;
 }
-}   // namespace ns_bhkUtilFunctions_SetCallbackIsStairs
 
 // @f4 0x141d8f650
 namespace ns_bhkUtilFunctions_GetMaterialIsStairs {
@@ -2410,7 +2398,6 @@ int Owner::bhkUtilFunctions_lambda_cbe814fe_operator_call(void* obj)
 }   // namespace ns_bhkUtilFunctions_lambda_cbe814fe_operator_call
 
 // @f4 0x141d8fab0
-namespace ns_bhkUtilFunctions_lambda_9472f4b7_operator_call {
 void** BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Reserve(void* table);
 
 // Stores the value into a new slot of the table (BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Reserve), when there is a value and a slot; returns 0.
@@ -2424,7 +2411,6 @@ int bhkUtilFunctions_lambda_9472f4b7_operator_call(void** table, void* value)
     }
     return 0;
 }
-}   // namespace ns_bhkUtilFunctions_lambda_9472f4b7_operator_call
 
 // @f4 0x141d8fb20
 namespace ns_bhkUtilFunctions_lambda_55b07c92_operator_call {
@@ -3285,7 +3271,6 @@ uint32_t AddUnique_bhkPhysicsSystem_BSScrapArrayAllocator(FunctorArray* array, S
 }   // namespace ns_AddUnique_bhkPhysicsSystem_BSScrapArrayAllocator
 
 // @f4 0x141d90ca0
-namespace ns_BSCRC32_CRC_MaterialData_bhkUtilFunctions {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -3297,7 +3282,6 @@ uint32_t BSCRC32_CRC_MaterialData_bhkUtilFunctions(uint64_t* value, uint32_t see
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_MaterialData_bhkUtilFunctions
 
 // @f4 0x141d90cc0
 namespace ns_BSCRC32_CRC_MaterialData_BSIntToType {
@@ -3365,7 +3349,6 @@ int Find_bhkPhysicsSystem_BSScrapArrayAllocator_bhkPhysicsSystem(PointerArray* a
 }   // namespace ns_Find_bhkPhysicsSystem_BSScrapArrayAllocator_bhkPhysicsSystem
 
 // @f4 0x141d90e00
-namespace ns_BSTScrapSet_unsigned_int_ForEach_lambda_352b0f28 {
 uint64_t bhkUtilFunctions_lambda_352b0f28_operator_call(uint64_t, uint32_t);
 uint64_t BSTBTreePolicy_IterateNode_lambda_352b0f28(uint64_t, uint64_t);
 
@@ -3436,7 +3419,6 @@ void BSTScrapSet_unsigned_int_ForEach_lambda_352b0f28(uint64_t self, uint64_t ar
         }
     }
 }
-}   // namespace ns_BSTScrapSet_unsigned_int_ForEach_lambda_352b0f28
 
 // @f4 0x141d90ea0
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_523791d3 {
@@ -4933,7 +4915,6 @@ BhkPhysicsSystemPtrScrapArray* BhkPhysicsSystemPtrScrapArray::BSScrapArray(uint3
 }   // namespace ns_BSScrapArray_bhkPhysicsSystem_ctor
 
 // @f4 0x141d93060
-namespace ns_BSScrapArray_AVLevel_ctor {
 void BSTArray_AVLevel_BSScrapArrayAllocator_ctor(void* apThis);
 
 void* BSScrapArray_AVLevel_ctor(void* apThis)
@@ -4941,7 +4922,6 @@ void* BSScrapArray_AVLevel_ctor(void* apThis)
 	BSTArray_AVLevel_BSScrapArrayAllocator_ctor(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScrapArray_AVLevel_ctor
 
 // @f4 0x141d93080
 namespace ns_BSTArray_bhkPhysicsSystem_BSScrapArrayAllocator_ctor {
@@ -5221,7 +5201,6 @@ Entry* BSTScatterTableBase_ctor_MaterialData(Entry* entry)
 }   // namespace ns_BSTScatterTableBase_ctor_MaterialData
 
 // @f4 0x141d93420
-namespace ns_BSTScatterTableScrapAllocator_ctor_MaterialData {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
@@ -5237,7 +5216,6 @@ void* BSTScatterTableScrapAllocator_ctor_MaterialData(void* apArg1)
     *reinterpret_cast<void**>(apArg1) = result;
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableScrapAllocator_ctor_MaterialData
 
 // @f4 0x141d93460
 namespace ns_BSTScrapHashMap_MaterialData_unsigned_short_ctor {
@@ -5902,7 +5880,6 @@ void hknpDefaultCompressedMeshShapeCinfo_operator_delete(void* p)
 }   // namespace ns_hknpDefaultCompressedMeshShapeCinfo_operator_delete
 
 // @f4 0x141d93cb0
-namespace ns_ScaleDynamicMassFunctor_operator_call {
 extern "C" void* bhkNPCollisionObject_GetbhkNPCollisionObject(void* self);
 extern "C" float bhkNPCollisionObject_GetMass(void* self);
 extern "C" bool bhkNPCollisionObject_IsBodyStaticOrKeyframed(void* self);
@@ -5919,7 +5896,6 @@ extern "C" int ScaleDynamicMassFunctor_operator_call(float* self, void* arg)
     }
     return 0;
 }
-}   // namespace ns_ScaleDynamicMassFunctor_operator_call
 
 // @f4 0x141d93d10
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MaterialData {
@@ -6166,7 +6142,6 @@ template uint32_t BSTArray<bhkPhysicsSystem*, BSScrapArrayAllocator>::Add(bhkPhy
 }   // namespace ns_BSTArray_bhkPhysicsSystem_BSScrapArrayAllocator_Add
 
 // @f4 0x141d93ea0
-namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Add {
 extern uint64_t BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Reserve(void);
 
 int BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Add(int64_t self,uint64_t *amValue)
@@ -6179,7 +6154,6 @@ int BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Add(int64_t self,uint64_
   }
   return *(int *)(self + 0x38) + -1;
 }
-}   // namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Add
 
 // @f4 0x141d949a0
 namespace ns_BSTArray_bhkPhysicsSystem_BSScrapArrayAllocator_AddUninitialized {
@@ -6756,11 +6730,9 @@ bool BSTArray_AVLevel_BSScrapArrayAllocator_InsertUninitialized(void* storage, u
 }   // namespace ns_BSTArray_AVLevel_BSScrapArrayAllocator_InsertUninitialized
 
 // @f4 0x141d95050
-namespace ns_BSTScatterTableKernel_NoOpFunctor_MaterialData {
 // Empty stub: returns immediately without touching any state.
 void BSTScatterTableKernel_NoOpFunctor_MaterialData() {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_MaterialData
 
 // @f4 0x141d95060
 namespace ns_BSTScatterTableDefaultKVStorage_MaterialData_unsigned_short_QKey {
@@ -7426,7 +7398,6 @@ void hkArray_hknpShapeInstance_hkContainerHeapAllocator_pushBack(CollisionEntrie
 }   // namespace ns_hkArray_hknpShapeInstance_hkContainerHeapAllocator_pushBack
 
 // @f4 0x142af7aa0
-namespace ns_init_bhkUtilFunctions_RagdollSkeletonData_sBonePrefixSC {
 class BSFixedString;
 
 extern BSFixedString bhkUtilFunctions_RagdollSkeletonData_sBonePrefixSC;
@@ -7440,7 +7411,6 @@ void InitializeNPCFixedString()
     BSFixedString_ctor_char(&bhkUtilFunctions_RagdollSkeletonData_sBonePrefixSC, "NPC");
     atexit_atonexit(atexit_bhkUtilFunctions_RagdollSkeletonData_sBonePrefixSC);
 }
-}   // namespace ns_init_bhkUtilFunctions_RagdollSkeletonData_sBonePrefixSC
 
 // @f4 0x142af7ad0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkUtilFunctions {
@@ -7455,7 +7425,6 @@ void init_bhkConvert_fBS2HkScaleSC_bhkUtilFunctions()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkUtilFunctions
 
 // @f4 0x142af7af0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkUtilFunctions {
 extern float fBS2HkScaleSC_bhkUtilFunctions;
 extern float vBS2HkScaleSC_bhkUtilFunctions;
 extern float vBS2HkScaleSC_m128_f32_1_bhkUtilFunctions;
@@ -7468,7 +7437,6 @@ void init_bhkConvert_vBS2HkScaleSC_bhkUtilFunctions()
     vBS2HkScaleSC_m128_f32_1_bhkUtilFunctions = initialValue;
     vBS2HkScaleSC_m128_f32_2_bhkUtilFunctions = initialValue;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkUtilFunctions
 
 // @f4 0x142bfff10
 namespace ns_atexit_bhkUtilFunctions_RagdollSkeletonData_sBonePrefixSC {

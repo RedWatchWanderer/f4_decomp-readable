@@ -1174,7 +1174,6 @@ uint64_t BSConnectPoint_ChildOrigin_dtor(uint64_t self)
 }   // namespace ns_BSConnectPoint_ChildOrigin_dtor
 
 // @f4 0x1401b22d0
-namespace ns_BGSKeywordFunc_KeywordFunctionParameters_dtor {
 extern void BSFixedString_dtor(void* elem);
 extern void BSScrapArrayAllocator_Deallocate(void* self);
 extern void BSTArrayBase_dtor(void* base);
@@ -1198,7 +1197,6 @@ void BGSKeywordFunc_KeywordFunctionParameters_dtor(void* self)
     }
     BSTArrayBase_dtor(base + 0x18);
 }
-}   // namespace ns_BGSKeywordFunc_KeywordFunctionParameters_dtor
 
 // @f4 0x1401b2330
 namespace ns_BSConnectPoint_Parent_dtor {
@@ -1251,7 +1249,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSKeywordFunc(void* apArg1, int
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSKeywordFunc
 
 // @f4 0x1401b2490
-namespace ns_BSConnectPoint_Parent_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1272,7 +1269,6 @@ void* BSConnectPoint_Parent_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSConnectPoint_Parent_scalar_deleting_dtor
 
 // @f4 0x1401b2510
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSKeywordFunc {
@@ -1571,11 +1567,9 @@ void BSTScatterTableKernel_InitializeTable_BGSKeywordFunc(ArrayObject* obj, void
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_BGSKeywordFunc
 
 // @f4 0x1401b2860
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSKeywordFunc {
 void BSTScatterTableKernel_NoOpFunctor_BGSKeywordFunc()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSKeywordFunc
 
 // @f4 0x1401b2870
 namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSKeywordFunc {
@@ -1584,10 +1578,8 @@ void* BSTScatterTableDefaultKVStorage_QKey_BGSKeywordFunc(void* self) { return s
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSKeywordFunc
 
 // @f4 0x1401b2880
-namespace ns_BSTScatterTableEntry_QKey_BGSKeywordFunc {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSKeywordFunc(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSKeywordFunc
 
 // @f4 0x1401b2890
 namespace ns_BSConnectPoint_Parent_QPos {
@@ -1747,7 +1739,6 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_BSConnectPoint_Parent_Release(C
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSConnectPoint_Parent_Release
 
 // @f4 0x1401b2a70
-namespace ns_BSTScatterTableKernel_SetAt_BGSKeywordFunc_2 {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSKeywordFunc(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -1782,7 +1773,6 @@ bool BSTScatterTableKernel_SetAt_BGSKeywordFunc_2(HashTable* table, HashEntry* e
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSKeywordFunc_2
 
 // @f4 0x1401b2bc0
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSKeywordFunc_2 {
@@ -1837,14 +1827,12 @@ void BSConnectPoint_ChildOrigin_SetOrigin(uint64_t self, uint64_t apOrigin, uint
 }   // namespace ns_BSConnectPoint_ChildOrigin_SetOrigin
 
 // @f4 0x1429af290
-namespace ns_init_BGSKeywordFunc_Process3DFunctionsM {
 extern uint8_t atexit_BGSKeywordFunc_Process3DFunctionsM;
 void* atexit_atonexit(void*);
 
 void* init_BGSKeywordFunc_Process3DFunctionsM(void) {
     return atexit_atonexit(&atexit_BGSKeywordFunc_Process3DFunctionsM);
 }
-}   // namespace ns_init_BGSKeywordFunc_Process3DFunctionsM
 
 // @f4 0x142b59800
 namespace ns_atexit_BGSKeywordFunc_Process3DFunctionsM {
@@ -1857,14 +1845,12 @@ void atexit_BGSKeywordFunc_Process3DFunctionsM() { BSTScatterTableBase_dtor_BGSK
 }   // namespace ns_atexit_BGSKeywordFunc_Process3DFunctionsM
 
 // @f4 0x142b59810
-namespace ns_atexit_BGSKeywordFunc_RemapNode_sDefaultRemapSource {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sDefaultRemapSource;
 void BSFixedString_dtor(void *object);
 
 void atexit_BGSKeywordFunc_RemapNode_sDefaultRemapSource() { BSFixedString_dtor(&sDefaultRemapSource); }
-}   // namespace ns_atexit_BGSKeywordFunc_RemapNode_sDefaultRemapSource
 
 // @f4 0x142b59820
 namespace ns_atexit_BGSKeywordFunc_RemapNode_sDefaultRemapTarget {

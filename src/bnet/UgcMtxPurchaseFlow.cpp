@@ -250,12 +250,10 @@ namespace bnet
 }   // namespace ns_bnet_UgcMtxPurchaseFlow_dtor
 
 // @f4 0x142689470
-namespace ns_bnet_UgcMtxPurchaseFlow_Cancel {
 // src: REASONED sets the field to the observed constant.
 void SetByteAt1B8To1(uint8_t* fields) {
     fields[440] = 0x1;
 }
-}   // namespace ns_bnet_UgcMtxPurchaseFlow_Cancel
 
 // @f4 0x1426896a0
 namespace ns_bnet_UgcMtxPurchaseFlow_DoPump {

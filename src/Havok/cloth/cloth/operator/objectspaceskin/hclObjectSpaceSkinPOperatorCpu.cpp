@@ -58,14 +58,12 @@ LocalOp::LocalOp() : Mid(0x16) {
 }   // namespace ns_hclObjectSpaceSkinPOperator_ctor_hclObjectSpaceSkinPOperatorCpu
 
 // @f4 0x141e848a0
-namespace ns_hclObjectSpaceSkinPOperator_spuElfsSupported {
 class hclObjectSpaceSkinPOperator;
 
 unsigned int hclObjectSpaceSkinPOperator_spuElfsSupported(const hclObjectSpaceSkinPOperator*)
 {
     return 0x1u;
 }
-}   // namespace ns_hclObjectSpaceSkinPOperator_spuElfsSupported
 
 // @f4 0x141e848b0
 namespace ns_hclObjectSpaceSkinPOperator_spuSupported {

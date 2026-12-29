@@ -2357,12 +2357,10 @@ void CombatObjectT_SaveGame_CombatObject()
 }   // namespace ns_CombatObjectT_SaveGame_CombatObject
 
 // @f4 0x14108be60
-namespace ns_CombatObjectT_SaveGame_CombatSharedObject {
 // Does nothing (an empty override or callback).
 void CombatObjectT_SaveGame_CombatSharedObject()
 {
 }
-}   // namespace ns_CombatObjectT_SaveGame_CombatSharedObject
 
 // @f4 0x14108be70
 namespace ns_CombatObjectT_SavePointer_CombatFormObject {

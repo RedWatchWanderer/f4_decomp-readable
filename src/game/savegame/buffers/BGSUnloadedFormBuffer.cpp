@@ -132,7 +132,6 @@ void BGSUnloadedFormBuffer_Load(Object3* buffer, Object* file)
 }   // namespace ns_BGSUnloadedFormBuffer_Load
 
 // @f4 0x140d0ab10
-namespace ns_BGSUnloadedFormBuffer_CopyData {
 uint32_t LoadGameSizeFromBuffer_char_uint(const uint8_t* data, uint32_t* out, uint32_t width);
 void BGSSaveLoadUtilities_DecompressBuffer(const uint8_t* src, uint32_t rawSize, void* dest, uint32_t size, bool flag);
 
@@ -156,10 +155,8 @@ uint32_t BGSUnloadedFormBuffer_CopyData(const uint8_t** cursor, void* dest, uint
     BGSSaveLoadUtilities_DecompressBuffer(p, rawSize, dest, size, true);
     return size;
 }
-}   // namespace ns_BGSUnloadedFormBuffer_CopyData
 
 // @f4 0x140d0afb0
-namespace ns_BGSUnloadedFormBuffer_GetDataSize {
 void LoadGameSizeFromBuffer_char_uint(char*, uint32_t*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -177,7 +174,6 @@ uint32_t BGSUnloadedFormBuffer_GetDataSize(char* self)
     uint32_t value5 = out1;
     return value5;
 }
-}   // namespace ns_BGSUnloadedFormBuffer_GetDataSize
 
 // @f4 0x140d0aff0
 namespace ns_BGSUnloadedFormBuffer_GetUncompressedSize {
@@ -212,7 +208,6 @@ int32_t BGSUnloadedFormBuffer_GetUncompressedSize(Reader* pReader)
 }   // namespace ns_BGSUnloadedFormBuffer_GetUncompressedSize
 
 // @f4 0x140d0b070
-namespace ns_BGSUnloadedFormBuffer_GetOverhead {
 uint64_t GetSizeTypeSize(uint32_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t BGSUnloadedFormBuffer_GetOverhead(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
@@ -222,15 +217,12 @@ uint64_t BGSUnloadedFormBuffer_GetOverhead(uint64_t self, uint64_t arg2, uint64_
     const uint64_t value3 = GetSizeTypeSize((static_cast<uint32_t>(value2) >> 6), arg2, arg3, arg4);
     return (static_cast<uint64_t>((static_cast<uint32_t>(value3) + static_cast<uint32_t>(value3))) + 9);
 }
-}   // namespace ns_BGSUnloadedFormBuffer_GetOverhead
 
 // @f4 0x140d0b0b0
-namespace ns_BGSUnloadedFormBuffer_QBufferOffset {
 int BGSUnloadedFormBuffer_QBufferOffset()
 {
     return -1;
 }
-}   // namespace ns_BGSUnloadedFormBuffer_QBufferOffset
 
 // @f4 0x140d0b0c0
 namespace ns_BGSSaveFormBuffer_GetFormType {
@@ -251,7 +243,6 @@ void BGSSaveFormBuffer_GetFormType(Object* apArg1)
 }   // namespace ns_BGSSaveFormBuffer_GetFormType
 
 // @f4 0x140d0b0d0
-namespace ns_BGSUnloadedFormBuffer_GetSizeType {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSUnloadedFormBuffer_GetSizeType(char* self)
 {
@@ -260,7 +251,6 @@ uint32_t BGSUnloadedFormBuffer_GetSizeType(char* self)
     uint32_t value3 = value2 >> 6;
     return value3;
 }
-}   // namespace ns_BGSUnloadedFormBuffer_GetSizeType
 
 // @f4 0x140d0b0e0
 namespace ns_BGSLoadGameBuffer_QBufferPtr {
@@ -275,9 +265,7 @@ void* BGSLoadGameBuffer_QBufferPtr(UnkObject* self) {
 }   // namespace ns_BGSLoadGameBuffer_QBufferPtr
 
 // @f4 0x140d0b0f0
-namespace ns_BGSSaveLoadScrapBuffer_QBufferPtr {
 __int64 BGSSaveLoadScrapBuffer_QBufferPtr(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BGSSaveLoadScrapBuffer_QBufferPtr

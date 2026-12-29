@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 // @f4 0x141df0230
-namespace ns_finishLoadedObjecthkMemoryMeshMaterial {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkMemoryMeshMaterial_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -14,7 +13,6 @@ void finishLoadedObjecthkMemoryMeshMaterial(void* apThis)
 	if (apThis)
 		hkMemoryMeshMaterial_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkMemoryMeshMaterial
 
 // @f4 0x141df0250
 namespace ns_cleanupLoadedObjecthkMemoryMeshMaterial {
@@ -65,7 +63,6 @@ void* getVtablehkMemoryMeshMaterial()
 }   // namespace ns_getVtablehkMemoryMeshMaterial
 
 // @f4 0x142b05d40
-namespace ns_init_hkMemoryMeshMaterialClass {
 extern unsigned char hkMemoryMeshMaterialClass_Members[];
 extern unsigned char hkMeshMaterialClass[];
 extern unsigned char hkMemoryMeshMaterialClass[];
@@ -76,10 +73,8 @@ void init_hkMemoryMeshMaterialClass()
 {
     hkClass_ctor(hkMemoryMeshMaterialClass, "hkMemoryMeshMaterial", hkMeshMaterialClass, 128, 0, 0, 0, 0, hkMemoryMeshMaterialClass_Members, 9, 0, 0, 0, 2);
 }
-}   // namespace ns_init_hkMemoryMeshMaterialClass
 
 // @f4 0x142b05db0
-namespace ns_init_hkMemoryMeshMaterialTypeInfo {
 extern const void* hkMemoryMeshMaterialTypeInfo;
 extern const void* hkMemoryMeshMaterialTypeInfo_m_scopedName;
 extern void (*hkMemoryMeshMaterialTypeInfo_m_finishLoadedObjectFunction)();
@@ -102,4 +97,3 @@ void init_hkMemoryMeshMaterialTypeInfo()
 	hkMemoryMeshMaterialTypeInfo_m_vtable = pResult;
 	hkMemoryMeshMaterialTypeInfo_m_size = 0x80;
 }
-}   // namespace ns_init_hkMemoryMeshMaterialTypeInfo

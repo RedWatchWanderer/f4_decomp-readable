@@ -454,7 +454,6 @@ void NiObjectNET_SetName_2(Object* apArg1)
 }   // namespace ns_NiObjectNET_SetName_2
 
 // @f4 0x141b97830
-namespace ns_NiObjectNET_AddExtraData_BSFixedString {
 struct NamedEntry;
 
 extern int BSFixedString_QLength(const char* const* name);
@@ -475,7 +474,6 @@ bool AddNamedEntry(void* registry, const char* const* name, NamedEntry* entry)
         return false;
     return NiObjectNET_InsertExtraData(registry, entry);
 }
-}   // namespace ns_NiObjectNET_AddExtraData_BSFixedString
 
 // @f4 0x141b978c0
 namespace ns_NiObjectNET_AddExtraData {
@@ -904,7 +902,6 @@ NiObject141b97e00* Chain141b97e00::NiObjectNET_GetController(const NiRTTI* a_typ
 }   // namespace ns_NiObjectNET_GetController
 
 // @f4 0x141b97e60
-namespace ns_NiObjectNET_PostLinkObject {
 void NiObject_PostLinkObject();
 
 void NiObjectNET_PostLinkObject(void)
@@ -912,7 +909,6 @@ void NiObjectNET_PostLinkObject(void)
     NiObject_PostLinkObject();
     return;
 }
-}   // namespace ns_NiObjectNET_PostLinkObject
 
 // @f4 0x141b97e70
 namespace ns_NiObjectNET_ProcessClone {
@@ -1043,7 +1039,6 @@ Object* NiObjectNET_ctor(Object* apThis)
 }   // namespace ns_NiObjectNET_ctor
 
 // @f4 0x141b97fe0
-namespace ns_BSStaticStringT_256_operator_add_assign {
 void BSStringT_char_256_FixedLengthMemoryManagementPol_operator_add_assign(void* apThis);
 
 void* BSStaticStringT_256_operator_add_assign(void* apThis)
@@ -1051,7 +1046,6 @@ void* BSStaticStringT_256_operator_add_assign(void* apThis)
 	BSStringT_char_256_FixedLengthMemoryManagementPol_operator_add_assign(apThis);
 	return apThis;
 }
-}   // namespace ns_BSStaticStringT_256_operator_add_assign
 
 // @f4 0x141b98000
 namespace ns_BSStringT_char_256_FixedLengthMemoryManagementPol_operator_add_assign {
@@ -1156,7 +1150,6 @@ uint64_t NameHolder::BSStringT_char_256_FixedLengthMemoryManagementPol_QLength()
 }   // namespace ns_BSStringT_char_256_FixedLengthMemoryManagementPol_QLength
 
 // @f4 0x142aee9f0
-namespace ns_init_NiObjectNET_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiObjectNET_ms_RTTI;
@@ -1168,4 +1161,3 @@ void init_NiObjectNET_ms_RTTI()
 {
     NiRTTI_ctor(&NiObjectNET_ms_RTTI, "NiObjectNET", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_NiObjectNET_ms_RTTI

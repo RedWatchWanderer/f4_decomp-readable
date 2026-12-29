@@ -16,12 +16,10 @@ void finishLoadedObjecthclSimClothDataLandscapeCollisionData()
 }   // namespace ns_finishLoadedObjecthclSimClothDataLandscapeCollisionData
 
 // @f4 0x141e000c0
-namespace ns_cleanupLoadedObjecthclSimClothDataLandscapeCollisionData {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclSimClothDataLandscapeCollisionData()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclSimClothDataLandscapeCollisionData
 
 // @f4 0x141e000d0
 namespace ns_finishLoadedObjecthclSimClothDataOverridableSimulationInfo {
@@ -32,12 +30,10 @@ void finishLoadedObjecthclSimClothDataOverridableSimulationInfo()
 }   // namespace ns_finishLoadedObjecthclSimClothDataOverridableSimulationInfo
 
 // @f4 0x141e000e0
-namespace ns_cleanupLoadedObjecthclSimClothDataOverridableSimulationInfo {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclSimClothDataOverridableSimulationInfo()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclSimClothDataOverridableSimulationInfo
 
 // @f4 0x141e000f0
 namespace ns_finishLoadedObjecthclSimClothDataParticleData {
@@ -48,12 +44,10 @@ void finishLoadedObjecthclSimClothDataParticleData()
 }   // namespace ns_finishLoadedObjecthclSimClothDataParticleData
 
 // @f4 0x141e00100
-namespace ns_cleanupLoadedObjecthclSimClothDataParticleData {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclSimClothDataParticleData()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclSimClothDataParticleData
 
 // @f4 0x141e00110
 namespace ns_finishLoadedObjecthclSimClothDataCollidableTransformMap {
@@ -64,7 +58,6 @@ void finishLoadedObjecthclSimClothDataCollidableTransformMap()
 }   // namespace ns_finishLoadedObjecthclSimClothDataCollidableTransformMap
 
 // @f4 0x141e00120
-namespace ns_cleanupLoadedObjecthclSimClothDataCollidableTransformMap {
 void hclSimClothData_CollidableTransformMap_dtor();
 
 void cleanupLoadedObjecthclSimClothDataCollidableTransformMap(void)
@@ -72,7 +65,6 @@ void cleanupLoadedObjecthclSimClothDataCollidableTransformMap(void)
     hclSimClothData_CollidableTransformMap_dtor();
     return;
 }
-}   // namespace ns_cleanupLoadedObjecthclSimClothDataCollidableTransformMap
 
 // @f4 0x141e00130
 namespace ns_cleanupLoadedObjecthclSimClothDataCollidablePinchingData {
@@ -83,12 +75,10 @@ void cleanupLoadedObjecthclSimClothDataCollidablePinchingData()
 }   // namespace ns_cleanupLoadedObjecthclSimClothDataCollidablePinchingData
 
 // @f4 0x141e00140
-namespace ns_finishLoadedObjecthclSimClothDataTransferMotionData {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthclSimClothDataTransferMotionData()
 {
 }
-}   // namespace ns_finishLoadedObjecthclSimClothDataTransferMotionData
 
 // @f4 0x141e00150
 namespace ns_cleanupLoadedObjecthclSimClothDataTransferMotionData {
@@ -99,7 +89,6 @@ void cleanupLoadedObjecthclSimClothDataTransferMotionData()
 }   // namespace ns_cleanupLoadedObjecthclSimClothDataTransferMotionData
 
 // @f4 0x141e00160
-namespace ns_finishLoadedObjecthclSimClothData {
 uint64_t hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
 
 extern unsigned char hclSimClothData_vftable[];
@@ -111,7 +100,6 @@ void finishLoadedObjecthclSimClothData(uint64_t p)
         hkStringPtr_ctor_hkFinishLoadedObjectFlag((p + 0x30));
     }
 }
-}   // namespace ns_finishLoadedObjecthclSimClothData
 
 // @f4 0x141e00190
 namespace ns_cleanupLoadedObjecthclSimClothData {
@@ -691,7 +679,6 @@ void init_hclSimClothDataClass()
 }   // namespace ns_init_hclSimClothDataClass
 
 // @f4 0x142b0ddf0
-namespace ns_init_hclSimClothDataCollidablePinchingDataClass {
 extern unsigned char hclSimClothData_CollidablePinchingDataClass_Members[];
 extern unsigned char hclSimClothDataCollidablePinchingDataClass[];
 
@@ -701,7 +688,6 @@ void init_hclSimClothDataCollidablePinchingDataClass()
 {
     hkClass_ctor(hclSimClothDataCollidablePinchingDataClass, "hclSimClothDataCollidablePinchingData", 0, 8, 0, 0, 0, 0, hclSimClothData_CollidablePinchingDataClass_Members, 3, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hclSimClothDataCollidablePinchingDataClass
 
 // @f4 0x142b0de60
 namespace ns_init_hclSimClothDataCollidableTransformMapClass {
@@ -718,7 +704,6 @@ void init_hclSimClothDataCollidableTransformMapClass()
 }   // namespace ns_init_hclSimClothDataCollidableTransformMapClass
 
 // @f4 0x142b0ded0
-namespace ns_init_hclSimClothDataLandscapeCollisionDataClass {
 extern unsigned char hclSimClothData_LandscapeCollisionDataClass_Members[];
 extern unsigned char hclSimClothDataLandscapeCollisionDataClass[];
 
@@ -728,7 +713,6 @@ void init_hclSimClothDataLandscapeCollisionDataClass()
 {
     hkClass_ctor(hclSimClothDataLandscapeCollisionDataClass, "hclSimClothDataLandscapeCollisionData", 0, 20, 0, 0, 0, 0, hclSimClothData_LandscapeCollisionDataClass_Members, 6, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclSimClothDataLandscapeCollisionDataClass
 
 // @f4 0x142b0df30
 namespace ns_init_hclSimClothDataOverridableSimulationInfoClass {
@@ -754,7 +738,6 @@ void init_hclSimClothDataOverridableSimulationInfoClass()
 }   // namespace ns_init_hclSimClothDataOverridableSimulationInfoClass
 
 // @f4 0x142b0dfa0
-namespace ns_init_hclSimClothDataParticleDataClass {
 extern unsigned char hclSimClothData_ParticleDataClass_Members[];
 extern unsigned char hclSimClothDataParticleDataClass[];
 
@@ -764,7 +747,6 @@ void init_hclSimClothDataParticleDataClass()
 {
     hkClass_ctor(hclSimClothDataParticleDataClass, "hclSimClothDataParticleData", 0, 16, 0, 0, 0, 0, hclSimClothData_ParticleDataClass_Members, 4, 0, 0, 0, 2);
 }
-}   // namespace ns_init_hclSimClothDataParticleDataClass
 
 // @f4 0x142b0e010
 namespace ns_init_hclSimClothDataTransferMotionDataClass {

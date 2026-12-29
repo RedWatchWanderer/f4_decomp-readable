@@ -188,7 +188,6 @@ uint32_t PathingLockData_GetType(void* unused)
 }   // namespace ns_PathingLockData_GetType
 
 // @f4 0x140779e20
-namespace ns_PathingLockData_GetClassType {
 uint64_t BSCRC32_GenerateCRC_char_ForceCaseMode(uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern unsigned char str_PathingLockData[];
@@ -200,7 +199,6 @@ uint32_t PathingLockData_GetClassType()
     const uint32_t value2 = outputValue1;
     return value2;
 }
-}   // namespace ns_PathingLockData_GetClassType
 
 // @f4 0x140779e50
 namespace ns_PathingLockData_Copy {
@@ -433,7 +431,6 @@ bool PathingLockData_lambda_c93e1ada_operator_call(void* context, ManagedObject*
 }   // namespace ns_PathingLockData_lambda_c93e1ada_operator_call
 
 // @f4 0x14077a460
-namespace ns_PathingLockData_lambda_c93e1ada_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -450,7 +447,6 @@ bool PathingLockData_lambda_c93e1ada_helper_func_cdecl(ManagedObject* const& obj
     }
     return true;
 }
-}   // namespace ns_PathingLockData_lambda_c93e1ada_helper_func_cdecl
 
 // @f4 0x14077a4e0
 namespace ns_PathingLockData_lambda_b8eaf45b_operator_call {
@@ -733,7 +729,6 @@ AutoRegisterFactory<BSTDerivedCreator<PathingLockData, BSPathingLockData >, BSTS
 }   // namespace ns_AutoRegisterFactory_ctor_PathingLockData
 
 // @f4 0x14077aa70
-namespace ns_BSTScatterTableBase_dtor_BSPathingLockData {
 void BSTScatterTableKernel_NoOpFunctor_BSPathingLockData(char* entry, void** value);
 
 // Destroys every occupied entry and resets the hash map to empty.
@@ -765,7 +760,6 @@ void BSTScatterTableBase_dtor_BSPathingLockData(char* map)
         *(unsigned int*)(map + 0xc) = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_BSPathingLockData
 
 // @f4 0x14077abb0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PathingLockData {
@@ -915,7 +909,6 @@ IBSTCreator<BSPathingLockData>* IBSTCreator_BSPathingLockData_ScalarDeletingDest
 }   // namespace ns_IBSTCreator_BSPathingLockData_scalar_deleting_dtor
 
 // @f4 0x14077ad40
-namespace ns_BSPathingLockData_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -941,7 +934,6 @@ void* BSPathingLockData_scalar_deleting_dtor(PolymorphicObject* object, uint32_t
 
     return object;
 }
-}   // namespace ns_BSPathingLockData_scalar_deleting_dtor
 
 // @f4 0x14077ad90
 namespace ns_PathingLockData_scalar_deleting_dtor {
@@ -1407,7 +1399,6 @@ bool BSTScatterTableBase::SetAtImpl(uint32_t* a_key, IBSTCreatorBase* const* a_v
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingLockData_2
 
 // @f4 0x142a65860
-namespace ns_init_DEG_15_PathingLockData {
 extern float DEG_1_PathingLockData;
 extern float DEG_15_PathingLockData;
 
@@ -1416,7 +1407,6 @@ void init_DEG_15_PathingLockData()
 {
     DEG_15_PathingLockData = DEG_1_PathingLockData * 15.0f;
 }
-}   // namespace ns_init_DEG_15_PathingLockData
 
 // @f4 0x142a65880
 namespace ns_init_DEG_1_PathingLockData {
@@ -1453,7 +1443,6 @@ void init_bhkConvert_fBS2HkScaleSC_PathingLockData()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PathingLockData
 
 // @f4 0x142a658d0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathingLockData {
 extern float DEG_15_PathingLockData;
 extern float fMaxAngleToConsiderForwardC_PathingLockData;
 
@@ -1461,7 +1450,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PathingLockData()
 {
     fMaxAngleToConsiderForwardC_PathingLockData = DEG_15_PathingLockData;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathingLockData
 
 // @f4 0x142a658f0
 namespace ns_init_Movement_Constants_fSmallAngleS_PathingLockData {
@@ -1561,7 +1549,6 @@ void init_bhkConvert_vBS2HkScaleSC_PathingLockData()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_PathingLockData
 
 // @f4 0x142a65a50
-namespace ns_init_bhkConvert_vHk2BSScaleSC_PathingLockData {
 extern float fHk2BSScaleSC_PathingLockData;
 extern float vHk2BSScaleSC_PathingLockData;
 extern float vHk2BSScaleSC_m128_f32_1_PathingLockData;
@@ -1574,7 +1561,6 @@ void init_bhkConvert_vHk2BSScaleSC_PathingLockData()
     vHk2BSScaleSC_m128_f32_1_PathingLockData = fHk2BSScaleSC_PathingLockData;
     vHk2BSScaleSC_m128_f32_2_PathingLockData = fHk2BSScaleSC_PathingLockData;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PathingLockData
 
 // @f4 0x142bbe170
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathingLockData {

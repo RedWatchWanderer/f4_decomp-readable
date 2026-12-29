@@ -16,7 +16,6 @@ void cleanupLoadedObjecthknpVehicleDefaultSuspensionWheelSpringSuspensionParamet
 }   // namespace ns_cleanupLoadedObjecthknpVehicleDefaultSuspensionWheelSpringSuspensionParameters
 
 // @f4 0x141e08e00
-namespace ns_finishLoadedObjecthknpVehicleDefaultSuspension {
 extern uint8_t hknpVehicleDefaultSuspension_vftable;
 
 void finishLoadedObjecthknpVehicleDefaultSuspension(void* p)
@@ -26,7 +25,6 @@ void finishLoadedObjecthknpVehicleDefaultSuspension(void* p)
         *(void**)p = &hknpVehicleDefaultSuspension_vftable;
     }
 }
-}   // namespace ns_finishLoadedObjecthknpVehicleDefaultSuspension
 
 // @f4 0x141e08e20
 namespace ns_cleanupLoadedObjecthknpVehicleDefaultSuspension {
@@ -55,11 +53,9 @@ void* getVtablehknpVehicleDefaultSuspension()
 }   // namespace ns_getVtablehknpVehicleDefaultSuspension
 
 // @f4 0x141e08e40
-namespace ns_hkArrayUtil_destruct_hknpVehicleSuspension_SuspensionWheelParameters {
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_destruct_hknpVehicleSuspension_SuspensionWheelParameters() {
 }
-}   // namespace ns_hkArrayUtil_destruct_hknpVehicleSuspension_SuspensionWheelParameters
 
 // @f4 0x141e08e50
 namespace ns_hkArrayUtil_destruct_hknpVehicleDefaultSuspension {
@@ -360,7 +356,6 @@ void hknpVehicleDefaultSuspension::operator delete(void* p, unsigned __int64 nby
 }   // namespace ns_hknpVehicleDefaultSuspension_operator_delete
 
 // @f4 0x141e09100
-namespace ns_hknpVehicleSuspension_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -374,7 +369,6 @@ void hknpVehicleSuspension_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpVehicleSuspension_operator_delete
 
 // @f4 0x141e09150
 namespace ns_hknpVehicleDefaultSuspension_scalar_deleting_dtor {
@@ -597,7 +591,6 @@ void init_hknpVehicleDefaultSuspensionTypeInfo()
 }   // namespace ns_init_hknpVehicleDefaultSuspensionTypeInfo
 
 // @f4 0x142b12990
-namespace ns_init_hknpVehicleDefaultSuspensionWheelSpringSuspensionParametersClass {
 extern unsigned char hknpVehicleDefaultSuspension_WheelSpringSuspensionParametersClass_Members[];
 extern unsigned char hknpVehicleDefaultSuspensionWheelSpringSuspensionParametersClass[];
 
@@ -607,4 +600,3 @@ void init_hknpVehicleDefaultSuspensionWheelSpringSuspensionParametersClass()
 {
     hkClass_ctor(hknpVehicleDefaultSuspensionWheelSpringSuspensionParametersClass, "hknpVehicleDefaultSuspensionWheelSpringSuspensionParameters", 0, 12, 0, 0, 0, 0, hknpVehicleDefaultSuspension_WheelSpringSuspensionParametersClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpVehicleDefaultSuspensionWheelSpringSuspensionParametersClass

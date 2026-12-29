@@ -131,14 +131,12 @@ int bhkQuadOrientationController::AdjustCastBasedOnSupportImpl(bhkCharacterContr
 }   // namespace ns_bhkQuadOrientationController_AdjustCastBasedOnSupportImpl
 
 // @f4 0x141e16b60
-namespace ns_bhkQuadOrientationController_AdjustMovingBumpedObjectImpl {
 class bhkQuadOrientationController;
 
 // src: RTTI (slot 5 of bhkQuadOrientationController's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void bhkQuadOrientationController_AdjustMovingBumpedObjectImpl(bhkQuadOrientationController* object)
 {
 }
-}   // namespace ns_bhkQuadOrientationController_AdjustMovingBumpedObjectImpl
 
 // @f4 0x141e16e70
 namespace ns_bhkQuadOrientationController_IsContactPointTooHighImpl {
@@ -255,7 +253,6 @@ void bhkQuadOrientationController::ClearSupportHeight()
 }   // namespace ns_bhkQuadOrientationController_ClearSupportHeight
 
 // @f4 0x141e170d0
-namespace ns_bhkQuadOrientationController_GetCachedSupportPointAvg {
 extern "C" float real_3f800000;
 
 extern "C" bool bhkQuadOrientationController_GetCachedSupportPointAvg(void* self, uint32_t index, __m128* out)
@@ -272,7 +269,6 @@ extern "C" bool bhkQuadOrientationController_GetCachedSupportPointAvg(void* self
     }
     return count != 0;
 }
-}   // namespace ns_bhkQuadOrientationController_GetCachedSupportPointAvg
 
 // @f4 0x141e17b00
 namespace ns_bhkQuadOrientationController_lambda_39e30753_operator_call {
@@ -470,7 +466,6 @@ void hknpBSQuadOrientationCollector_dtor(void* self)
 }   // namespace ns_hknpBSQuadOrientationCollector_dtor
 
 // @f4 0x141e17e30
-namespace ns_bhkQuadOrientationController_operator_delete {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -486,7 +481,6 @@ void bhkQuadOrientationController_operator_delete(void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
 }
-}   // namespace ns_bhkQuadOrientationController_operator_delete
 
 // @f4 0x141e17e70
 namespace ns_bhkQuadOrientationController_scalar_deleting_dtor {
@@ -729,7 +723,6 @@ void hknpBSQuadOrientationCollector::addHit(const hknpCollisionResult& arHit)
 #pragma pop_macro("hkSse_floatTwo")
 
 // @f4 0x142b149e0
-namespace ns_init_StabilityBackC {
 class BSFixedString;
 
 extern BSFixedString StabilityBackC;
@@ -742,7 +735,6 @@ void init_StabilityBackC()
     BSFixedString_ctor_char(&StabilityBackC, "P-CCStabilityBack");
     atexit_atonexit(atexit_StabilityBackC);
 }
-}   // namespace ns_init_StabilityBackC
 
 // @f4 0x142b14a10
 namespace ns_init_StabilityFrontC {
@@ -761,7 +753,6 @@ void init_StabilityFrontC()
 }   // namespace ns_init_StabilityFrontC
 
 // @f4 0x142b14a40
-namespace ns_init_StabilityLeftC {
 class BSFixedString;
 
 extern BSFixedString StabilityLeftC;
@@ -774,7 +765,6 @@ void init_StabilityLeftC()
     BSFixedString_ctor_char(&StabilityLeftC, "P-CCStabilityLeft");
     atexit_atonexit(atexit_StabilityLeftC);
 }
-}   // namespace ns_init_StabilityLeftC
 
 // @f4 0x142b14a70
 namespace ns_init_StabilityRightC {
@@ -793,7 +783,6 @@ void init_StabilityRightC()
 }   // namespace ns_init_StabilityRightC
 
 // @f4 0x142b14aa0
-namespace ns_init_bUseCastFromOffset {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -814,7 +803,6 @@ void InitINISetting_bUseCastFromOffset_Havok()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_bUseCastFromOffset);
 }
-}   // namespace ns_init_bUseCastFromOffset
 
 // @f4 0x142b14b00
 namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkQuadOrientationController {
@@ -829,7 +817,6 @@ void init_bhkConvert_fBS2HkScaleSC_bhkQuadOrientationController()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkQuadOrientationController
 
 // @f4 0x142b14b20
-namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkQuadOrientationController {
 extern float fBS2HkScaleSC_bhkQuadOrientationController;
 extern float vBS2HkScaleSC_bhkQuadOrientationController;
 extern float vBS2HkScaleSC_m128_f32_1_bhkQuadOrientationController;
@@ -841,7 +828,6 @@ void init_bhkConvert_vBS2HkScaleSC_bhkQuadOrientationController()
 	vBS2HkScaleSC_m128_f32_1_bhkQuadOrientationController = fBS2HkScaleSC_bhkQuadOrientationController;
 	vBS2HkScaleSC_m128_f32_2_bhkQuadOrientationController = fBS2HkScaleSC_bhkQuadOrientationController;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkQuadOrientationController
 
 // @f4 0x142c00a20
 namespace ns_atexit_StabilityBackC {
@@ -854,14 +840,12 @@ void atexit_StabilityBackC() { BSFixedString_dtor(&StabilityBackC); }
 }   // namespace ns_atexit_StabilityBackC
 
 // @f4 0x142c00a30
-namespace ns_atexit_StabilityFrontC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char StabilityFrontC;
 void BSFixedString_dtor(void *object);
 
 void atexit_StabilityFrontC() { BSFixedString_dtor(&StabilityFrontC); }
-}   // namespace ns_atexit_StabilityFrontC
 
 // @f4 0x142c00a40
 namespace ns_atexit_StabilityLeftC {
@@ -874,14 +858,12 @@ void atexit_StabilityLeftC() { BSFixedString_dtor(&StabilityLeftC); }
 }   // namespace ns_atexit_StabilityLeftC
 
 // @f4 0x142c00a50
-namespace ns_atexit_StabilityRightC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char StabilityRightC;
 void BSFixedString_dtor(void *object);
 
 void atexit_StabilityRightC() { BSFixedString_dtor(&StabilityRightC); }
-}   // namespace ns_atexit_StabilityRightC
 
 // @f4 0x142c00a60
 namespace ns_atexit_bUseCastFromOffset {

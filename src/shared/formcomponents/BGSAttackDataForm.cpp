@@ -28,7 +28,6 @@ bool BGSAttackDataForm_lambda_3917b636_operator_call(const uint32_t& key, void* 
 }   // namespace ns_BGSAttackDataForm_lambda_3917b636_operator_call
 
 // @f4 0x1401380a0
-namespace ns_BGSAttackDataForm_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -45,7 +44,6 @@ bool BGSAttackDataForm_lambda_4b841932_operator_call(void* context, ManagedObjec
     }
     return true;
 }
-}   // namespace ns_BGSAttackDataForm_lambda_4b841932_operator_call
 
 // @f4 0x1401380f0
 namespace ns_BGSAttackDataForm_ctor {
@@ -176,7 +174,6 @@ void BGSAttackDataForm_CopyComponent(AttackHolder* self, BaseFormComponent* comp
 }   // namespace ns_BGSAttackDataForm_CopyComponent
 
 // @f4 0x140138210
-namespace ns_BGSAttackDataForm_Load {
 extern "C" void BGSAttackDataForm_AllocateData(void* self);
 extern "C" void BGSAttackDataMap_Load(void* self, void* a, void* b);
 
@@ -188,7 +185,6 @@ extern "C" void BGSAttackDataForm_Load(void* self, void* a, void* b)
     BGSAttackDataForm_AllocateData(self);
     BGSAttackDataMap_Load(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 8), a, b);
 }
-}   // namespace ns_BGSAttackDataForm_Load
 
 // @f4 0x140138380
 namespace ns_BGSAttackDataForm_AllocateData {
@@ -280,7 +276,6 @@ unsigned int* BGSAttackDataForm_lambda_3cae48f0_ctor(unsigned int* self, const u
 }   // namespace ns_BGSAttackDataForm_lambda_3cae48f0_ctor
 
 // @f4 0x140138460
-namespace ns_BGSAttackDataForm_lambda_3cae48f0_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -293,7 +288,6 @@ bool BGSAttackDataForm_lambda_3cae48f0_operator_call(const uint32_t& key, void* 
     }
     return false;
 }
-}   // namespace ns_BGSAttackDataForm_lambda_3cae48f0_operator_call
 
 // @f4 0x1401384e0
 namespace ns_BGSAttackDataForm_lambda_e72898a3_operator_call {
@@ -312,7 +306,6 @@ bool BGSAttackDataForm_lambda_e72898a3_operator_call(const uint32_t& key, void* 
 }   // namespace ns_BGSAttackDataForm_lambda_e72898a3_operator_call
 
 // @f4 0x140138570
-namespace ns_BGSAttackDataForm_lambda_cc7662ce_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -321,7 +314,6 @@ bool BGSAttackDataForm_lambda_cc7662ce_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_BGSAttackDataForm_lambda_cc7662ce_operator_call
 
 // @f4 0x140138590
 namespace ns_BGSAttackDataForm_lambda_cc7662ce_helper_func_cdecl {
@@ -337,7 +329,6 @@ bool BGSAttackDataForm_lambda_cc7662ce_helper_func_cdecl(void** handle)
 }   // namespace ns_BGSAttackDataForm_lambda_cc7662ce_helper_func_cdecl
 
 // @f4 0x1401385e0
-namespace ns_BGSAttackDataForm_lambda_f6c4be98_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -354,7 +345,6 @@ bool BGSAttackDataForm_lambda_f6c4be98_operator_call(void* context, ManagedObjec
     }
     return true;
 }
-}   // namespace ns_BGSAttackDataForm_lambda_f6c4be98_operator_call
 
 // @f4 0x140138630
 namespace ns_BGSAttackDataForm_lambda_f6c4be98_helper_func_cdecl {
@@ -501,14 +491,12 @@ BGSAttackDataForm* BGSAttackDataForm_scalar_deleting_dtor(BGSAttackDataForm* for
 }   // namespace ns_BGSAttackDataForm_scalar_deleting_dtor
 
 // @f4 0x1429aa6e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDataForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDataForm;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDataForm(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDataForm);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDataForm
 
 // @f4 0x1429aa6f0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackDataForm {
@@ -521,14 +509,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackData
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackDataForm
 
 // @f4 0x1429aa700
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackDataForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackDataForm;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackDataForm(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackDataForm);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackDataForm
 
 // @f4 0x1429aa710
 namespace ns_init_DEG_15_BGSAttackDataForm {
@@ -543,7 +529,6 @@ void init_DEG_15_BGSAttackDataForm()
 }   // namespace ns_init_DEG_15_BGSAttackDataForm
 
 // @f4 0x1429aa730
-namespace ns_init_DEG_1_BGSAttackDataForm {
 extern float DEG_TO_RAD_BGSAttackDataForm;
 extern float DEG_1_BGSAttackDataForm;
 
@@ -551,7 +536,6 @@ void init_DEG_1_BGSAttackDataForm()
 {
     DEG_1_BGSAttackDataForm = DEG_TO_RAD_BGSAttackDataForm;
 }
-}   // namespace ns_init_DEG_1_BGSAttackDataForm
 
 // @f4 0x1429aa750
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAttackDataForm {
@@ -565,7 +549,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAttackDataForm()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAttackDataForm
 
 // @f4 0x1429aa760
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSAttackDataForm {
 extern float DEG_15_BGSAttackDataForm;
 extern float fMaxAngleToConsiderForwardC_BGSAttackDataForm;
 
@@ -573,7 +556,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSAttackDataForm()
 {
     fMaxAngleToConsiderForwardC_BGSAttackDataForm = DEG_15_BGSAttackDataForm;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSAttackDataForm
 
 // @f4 0x1429aa780
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSAttackDataForm {
@@ -587,7 +569,6 @@ void init_Movement_Constants_fSmallAngleS_BGSAttackDataForm()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSAttackDataForm
 
 // @f4 0x1429aa7a0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSAttackDataForm {
 extern float DEG_1_BGSAttackDataForm;
 extern float fSmallAngleSpeedS_BGSAttackDataForm;
 
@@ -595,7 +576,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSAttackDataForm()
 {
     fSmallAngleSpeedS_BGSAttackDataForm = DEG_1_BGSAttackDataForm;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSAttackDataForm
 
 // @f4 0x142b570e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDataForm {
@@ -607,13 +587,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDa
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDataForm
 
 // @f4 0x142b570f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackDataForm {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackDataForm()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackDataForm
 
 // @f4 0x142b57100
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackDataForm {

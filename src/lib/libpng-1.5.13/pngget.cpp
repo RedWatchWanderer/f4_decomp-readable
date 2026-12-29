@@ -185,7 +185,6 @@ unsigned char png_get_compression_type(unsigned __int64 auiArg0, Arg1* apArg1)
 }   // namespace ns_png_get_compression_type
 
 // @f4 0x1424657f0
-namespace ns_png_get_x_pixels_per_meter {
 uint32_t png_get_x_pixels_per_meter(uint64_t arg1, uint64_t arg2)
 {
     if (!(arg1 == 0)) {
@@ -205,10 +204,8 @@ uint32_t png_get_x_pixels_per_meter(uint64_t arg1, uint64_t arg2)
     }
     return 0;
 }
-}   // namespace ns_png_get_x_pixels_per_meter
 
 // @f4 0x142465820
-namespace ns_png_get_y_pixels_per_meter {
 uint32_t png_get_y_pixels_per_meter(uint64_t arg1, uint64_t arg2)
 {
     if (!(arg1 == 0)) {
@@ -228,10 +225,8 @@ uint32_t png_get_y_pixels_per_meter(uint64_t arg1, uint64_t arg2)
     }
     return 0;
 }
-}   // namespace ns_png_get_y_pixels_per_meter
 
 // @f4 0x142465850
-namespace ns_png_get_pixels_per_meter {
 int png_get_pixels_per_meter(int64_t argument1,int64_t argument2)
 
 {
@@ -251,7 +246,6 @@ int png_get_pixels_per_meter(int64_t argument1,int64_t argument2)
   return value1;
 
 }
-}   // namespace ns_png_get_pixels_per_meter
 
 // @f4 0x1424658c0
 namespace ns_png_get_pixel_aspect_ratio_fixed {
@@ -311,7 +305,6 @@ unsigned int png_get_pixel_aspect_ratio_fixed(unsigned __int64 auiArg0, Arg1* ap
 }   // namespace ns_png_get_pixel_aspect_ratio_fixed
 
 // @f4 0x1424659e0
-namespace ns_ppi_from_ppm {
 extern "C" int png_muldiv(uint32_t* out, uint32_t value, int a3, int a4);
 
 uint32_t ppi_from_ppm(uint32_t arg) {
@@ -320,10 +313,8 @@ uint32_t ppi_from_ppm(uint32_t arg) {
         return 0;
     return out;
 }
-}   // namespace ns_ppi_from_ppm
 
 // @f4 0x142465a20
-namespace ns_png_get_pixels_per_inch {
 int png_muldiv(__int64, int, int, int);
 
 int png_get_pixels_per_inch(__int64 value, __int64 obj)
@@ -345,7 +336,6 @@ int png_get_pixels_per_inch(__int64 value, __int64 obj)
     if ((unsigned int)png_muldiv((__int64)&value3, value2, 127, 5000) == 0) goto again;
     return (unsigned int)(int)value3;
 }
-}   // namespace ns_png_get_pixels_per_inch
 
 // @f4 0x142465a80
 namespace ns_png_get_x_pixels_per_inch {
@@ -389,7 +379,6 @@ fail:
 }   // namespace ns_png_get_x_pixels_per_inch
 
 // @f4 0x142465ae0
-namespace ns_png_get_y_pixels_per_inch {
 int png_muldiv(__int64, int, int, int);
 
 int png_get_y_pixels_per_inch(__int64 value, __int64 obj)
@@ -410,10 +399,8 @@ int png_get_y_pixels_per_inch(__int64 value, __int64 obj)
     if ((unsigned int)png_muldiv((__int64)&value3, value2, 127, 5000) == 0) goto again;
     return (unsigned int)(int)value3;
 }
-}   // namespace ns_png_get_y_pixels_per_inch
 
 // @f4 0x142466360
-namespace ns_png_get_gAMA {
 extern double real_3ee4f8b588e368f1;
 
 uint64_t png_get_gAMA(int64_t argument1,int64_t argument2,double *argument3)
@@ -424,7 +411,6 @@ uint64_t png_get_gAMA(int64_t argument1,int64_t argument2,double *argument3)
   *argument3 = (double)*(int *)(argument2 + 0x34) * real_3ee4f8b588e368f1;
   return 1;
 }
-}   // namespace ns_png_get_gAMA
 
 // @f4 0x142466390
 namespace ns_png_get_sRGB {
@@ -555,7 +541,6 @@ uint32_t png_get_sPLT(void* owner, UnkRecord* record, uint64_t* out)
 }   // namespace ns_png_get_sPLT
 
 // @f4 0x142466460
-namespace ns_png_get_hIST {
 uint32_t png_get_hIST(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     if (!(arg1 == 0)) {
@@ -575,7 +560,6 @@ uint32_t png_get_hIST(uint64_t arg1, uint64_t arg2, uint64_t arg3)
     }
     return 0;
 }
-}   // namespace ns_png_get_hIST
 
 // @f4 0x142466490
 namespace ns_png_get_IHDR {
@@ -708,7 +692,6 @@ uint32_t png_get_sCAL(void* context, NumericRangeInfo* info, uint32_t* rangeType
 }   // namespace ns_png_get_sCAL
 
 // @f4 0x1424668a0
-namespace ns_png_get_sBIT {
 uint32_t png_get_sBIT(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     if (!(arg1 == 0)) {
@@ -727,7 +710,6 @@ uint32_t png_get_sBIT(uint64_t arg1, uint64_t arg2, uint64_t arg3)
     }
     return 0;
 }
-}   // namespace ns_png_get_sBIT
 
 // @f4 0x1424668d0
 namespace ns_png_get_text {
@@ -782,7 +764,6 @@ unsigned int png_get_text(unsigned __int64 auiArg0, Arg1* apArg1, Arg2* apArg2, 
 }   // namespace ns_png_get_text
 
 // @f4 0x142466910
-namespace ns_png_get_tIME {
 uint32_t png_get_tIME(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     if (!(arg1 == 0)) {
@@ -801,7 +782,6 @@ uint32_t png_get_tIME(uint64_t arg1, uint64_t arg2, uint64_t arg3)
     }
     return 0;
 }
-}   // namespace ns_png_get_tIME
 
 // @f4 0x142466940
 namespace ns_png_get_tRNS {
@@ -846,7 +826,6 @@ uint32_t png_get_tRNS(void* context, Obj* obj, void** outFirst, uint32_t* outWor
 }   // namespace ns_png_get_tRNS
 
 // @f4 0x1424669c0
-namespace ns_png_get_unknown_chunks {
 uint32_t png_get_unknown_chunks(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     if (!(arg1 == 0)) {
@@ -863,7 +842,6 @@ uint32_t png_get_unknown_chunks(uint64_t arg1, uint64_t arg2, uint64_t arg3)
     }
     return 0;
 }
-}   // namespace ns_png_get_unknown_chunks
 
 // @f4 0x1424669f0
 namespace ns_png_get_rgb_to_gray_status {
@@ -886,7 +864,6 @@ unsigned char png_get_rgb_to_gray_status(Object* apThis)
 }   // namespace ns_png_get_rgb_to_gray_status
 
 // @f4 0x142466a00
-namespace ns_png_get_user_chunk_ptr {
 uint64_t png_get_user_chunk_ptr(uint64_t arg1)
 {
     if (!(arg1 == 0)) {
@@ -895,10 +872,8 @@ uint64_t png_get_user_chunk_ptr(uint64_t arg1)
     }
     return static_cast<uint64_t>(0);
 }
-}   // namespace ns_png_get_user_chunk_ptr
 
 // @f4 0x142466a10
-namespace ns_png_get_compression_buffer_size {
 // src: REASONED reads the selected field, or returns zero for a null pointer.
 uint32_t ReadDwordAt1C0OrZero(const uint32_t* fields) {
     if (fields) {
@@ -906,10 +881,8 @@ uint32_t ReadDwordAt1C0OrZero(const uint32_t* fields) {
     }
     return 0;
 }
-}   // namespace ns_png_get_compression_buffer_size
 
 // @f4 0x142466a20
-namespace ns_png_get_user_width_max {
 // src: REASONED reads the selected field, or returns zero for a null pointer.
 uint32_t ReadDwordAt46COrZero(const uint32_t* fields) {
     if (fields) {
@@ -917,10 +890,8 @@ uint32_t ReadDwordAt46COrZero(const uint32_t* fields) {
     }
     return 0;
 }
-}   // namespace ns_png_get_user_width_max
 
 // @f4 0x142466a30
-namespace ns_png_get_user_height_max {
 // src: REASONED reads the selected field, or returns zero for a null pointer.
 uint32_t ReadDwordAt470OrZero(const uint32_t* fields) {
     if (fields) {
@@ -928,10 +899,8 @@ uint32_t ReadDwordAt470OrZero(const uint32_t* fields) {
     }
     return 0;
 }
-}   // namespace ns_png_get_user_height_max
 
 // @f4 0x142466a40
-namespace ns_png_get_chunk_cache_max {
 // src: REASONED reads the selected field, or returns zero for a null pointer.
 uint32_t ReadDwordAt474OrZero(const uint32_t* fields) {
     if (fields) {
@@ -939,7 +908,6 @@ uint32_t ReadDwordAt474OrZero(const uint32_t* fields) {
     }
     return 0;
 }
-}   // namespace ns_png_get_chunk_cache_max
 
 // @f4 0x142466a50
 namespace ns_png_get_chunk_malloc_max {

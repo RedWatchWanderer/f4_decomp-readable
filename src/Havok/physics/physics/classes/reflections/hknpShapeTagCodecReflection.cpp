@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142b0e470
-namespace ns_init_hknpShapeTagCodecClass {
 extern unsigned char hknpShapeTagCodecEnums[];
 extern unsigned char hknpShapeTagCodecClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -14,10 +13,8 @@ void init_hknpShapeTagCodecClass()
 {
     hkClass_ctor(hknpShapeTagCodecClass, "hknpShapeTagCodec", hkReferencedObjectClass_2, 24, 0, 0, hknpShapeTagCodecEnums, 1, hknpShapeTagCodecClass_Members, 1, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hknpShapeTagCodecClass
 
 // @f4 0x142b0e4e0
-namespace ns_init_hknpShapeTagCodecClass_Members {
 extern uint64_t hknpShapeTagCodecTypeEnum;
 extern uint64_t hknpShapeTagCodecClass_Members_0_m_enum;
 
@@ -25,4 +22,3 @@ extern uint64_t hknpShapeTagCodecClass_Members_0_m_enum;
 void init_hknpShapeTagCodecClass_Members() {
     hknpShapeTagCodecClass_Members_0_m_enum = hknpShapeTagCodecTypeEnum;
 }
-}   // namespace ns_init_hknpShapeTagCodecClass_Members

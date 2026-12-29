@@ -6,21 +6,16 @@
 #include "shared/hkObj.h"
 
 // @f4 0x141df3150
-namespace ns_finishLoadedObjecthkpRotationalConstraintDataAtoms {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkpRotationalConstraintDataAtoms() {
 }
-}   // namespace ns_finishLoadedObjecthkpRotationalConstraintDataAtoms
 
 // @f4 0x141df3160
-namespace ns_cleanupLoadedObjecthkpRotationalConstraintDataAtoms {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpRotationalConstraintDataAtoms() {
 }
-}   // namespace ns_cleanupLoadedObjecthkpRotationalConstraintDataAtoms
 
 // @f4 0x141df3170
-namespace ns_finishLoadedObjecthkpRotationalConstraintData {
 extern uint8_t hkpRotationalConstraintData_vftable[];
 extern void hkpConstraintData_ctor(void);
 
@@ -32,7 +27,6 @@ void finishLoadedObjecthkpRotationalConstraintData(uint64_t *p)
   }
   return;
 }
-}   // namespace ns_finishLoadedObjecthkpRotationalConstraintData
 
 // @f4 0x141df31a0
 namespace ns_cleanupLoadedObjecthkpRotationalConstraintData {
@@ -104,7 +98,6 @@ void* hkpRotationalConstraintData_ctor(Object* apArg1)
 }   // namespace ns_hkpRotationalConstraintData_ctor
 
 // @f4 0x141df3250
-namespace ns_hkpRotationalConstraintData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -118,7 +111,6 @@ void hkpRotationalConstraintData_operator_delete(GameObject* object, uint64_t in
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkpRotationalConstraintData_operator_delete
 
 // @f4 0x141df32a0
 namespace ns_hkpRotationalConstraintData_scalar_deleting_dtor {
@@ -150,7 +142,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkpRotationalConstraintData_scalar_deleting_dtor
 
 // @f4 0x142b09470
-namespace ns_init_hkpRotationalConstraintDataAtomsClass {
 extern unsigned char hkpRotationalConstraintData_AtomsClass_Members[];
 extern unsigned char hkpRotationalConstraintDataAtomsClass[];
 
@@ -160,10 +151,8 @@ void init_hkpRotationalConstraintDataAtomsClass()
 {
     hkClass_ctor(hkpRotationalConstraintDataAtomsClass, "hkpRotationalConstraintDataAtoms", 0, 128, 0, 0, 0, 0, hkpRotationalConstraintData_AtomsClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpRotationalConstraintDataAtomsClass
 
 // @f4 0x142b094d0
-namespace ns_init_hkpRotationalConstraintDataClass {
 extern unsigned char hkpRotationalConstraintDataClass_Members[];
 extern unsigned char hkpConstraintDataClass[];
 extern unsigned char hkpRotationalConstraintDataClass[];
@@ -174,10 +163,8 @@ void init_hkpRotationalConstraintDataClass()
 {
     hkClass_ctor(hkpRotationalConstraintDataClass, "hkpRotationalConstraintData", hkpConstraintDataClass, 160, 0, 0, 0, 0, hkpRotationalConstraintDataClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpRotationalConstraintDataClass
 
 // @f4 0x142b09540
-namespace ns_init_hkpRotationalConstraintDataTypeInfo {
 extern const void* hkpRotationalConstraintDataTypeInfo;
 extern const void* hkpRotationalConstraintDataTypeInfo_m_scopedName;
 extern void (*hkpRotationalConstraintDataTypeInfo_m_finishLoadedObjectFunction)();
@@ -200,4 +187,3 @@ void init_hkpRotationalConstraintDataTypeInfo()
 	hkpRotationalConstraintDataTypeInfo_m_vtable = pResult;
 	hkpRotationalConstraintDataTypeInfo_m_size = 0xa0;
 }
-}   // namespace ns_init_hkpRotationalConstraintDataTypeInfo

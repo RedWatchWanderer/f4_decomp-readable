@@ -442,14 +442,12 @@ bool NiStandardAllocator_VerifyAddress(const NiStandardAllocator*)
 }   // namespace ns_NiStandardAllocator_VerifyAddress
 
 // @f4 0x141b40fb0
-namespace ns_NiStandardAllocator_GetSmallAllocator {
 extern void* NiStandardAllocator_ms_pkSmallAlloc;
 
 void* NiStandardAllocator_GetSmallAllocator()
 {
     return NiStandardAllocator_ms_pkSmallAlloc;
 }
-}   // namespace ns_NiStandardAllocator_GetSmallAllocator
 
 // @f4 0x141b40fc0
 namespace ns_NiStandardAllocator_GetSizeFromAddress {

@@ -62,7 +62,6 @@ __m128 hkMath_quadAsin_hkbUtils(const __m128* input) {
 }   // namespace ns_hkMath_quadAsin_hkbUtils
 
 // @f4 0x141881d50
-namespace ns_hkMath_quadAcos_hkbUtils {
 extern const __m128 hkMath_hkSse_floatOne;
 extern const __m128 hkMath_hkSse_signMask;
 extern const __m128 coeff4_hkbUtils;
@@ -95,7 +94,6 @@ __m128 hkMath_quadAcos_hkbUtils(__m128 value)
     __m128 selected = _mm_or_ps(_mm_andnot_ps(isSmall, folded), _mm_and_ps(isSmall, magnitude));
     return _mm_sub_ps(hkMath_hkSse_piOver2, _mm_xor_ps(selected, sign));
 }
-}   // namespace ns_hkMath_quadAcos_hkbUtils
 
 // @f4 0x141881e70
 namespace ns_hkMath_acos_hkbUtils {
@@ -776,7 +774,6 @@ void hkLocalBuffer_hkbEvent_dtor(ScrapRequest* request)
 }   // namespace ns_hkLocalBuffer_hkbEvent_dtor
 
 // @f4 0x141883a20
-namespace ns_hkPointerMap_int_hkbEventPayload_hkContainerHeapAllocator_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -786,7 +783,6 @@ void hkPointerMap_int_hkbEventPayload_hkContainerHeapAllocator_dtor(void* apArg1
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_int_hkbEventPayload_hkContainerHeapAllocator_dtor
 
 // @f4 0x141883a50
 namespace ns_hkPointerMap_hkbNode_int_hkContainerHeapAllocator_dtor {
@@ -830,7 +826,6 @@ extern "C" void hkArrayBase_hkbUtils_NodeBehaviorPair_pushBack(hkArrayBase_hkbUt
 }   // namespace ns_hkArrayBase_hkbUtils_NodeBehaviorPair_pushBack
 
 // @f4 0x141883b40
-namespace ns_hkArrayBase_short_reserveExactly {
 uint64_t hkArrayUtil_reserve(uint64_t, uint64_t, uint64_t, uint64_t, uint32_t);
 
 uint64_t hkArrayBase_short_reserveExactly(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
@@ -843,7 +838,6 @@ uint64_t hkArrayBase_short_reserveExactly(uint64_t arg1, uint64_t arg2, uint64_t
     *reinterpret_cast<uint32_t*>(arg2) = 0;
     return arg2;
 }
-}   // namespace ns_hkArrayBase_short_reserveExactly
 
 // @f4 0x141883e30
 namespace ns_hkArray_hkbNode_hkContainerTempAllocator_pushBack {

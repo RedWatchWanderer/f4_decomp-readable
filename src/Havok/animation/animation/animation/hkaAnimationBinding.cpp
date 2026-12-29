@@ -7,7 +7,6 @@
 #include "havok_base.h"
 
 // @f4 0x1419ab660
-namespace ns_hkaAnimationBinding_findTrackIndexFromBoneIndex {
 // src: PC_PDB_2019 0x1419ab660 (hkaAnimationBinding::findTrackIndexFromBoneIndex)
 // The track that drives boneIndex: the bone itself without a mapping, the same index when it maps to itself,
 // otherwise the first track mapped to it, or -1.
@@ -26,7 +25,6 @@ short hkaAnimationBinding_findTrackIndexFromBoneIndex(short boneIndex, int numTr
     }
     return -1;
 }
-}   // namespace ns_hkaAnimationBinding_findTrackIndexFromBoneIndex
 
 // @f4 0x1419ab6c0
 namespace ns_hkaAnimationBinding_isMonotonic {

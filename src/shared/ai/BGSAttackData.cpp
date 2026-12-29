@@ -808,7 +808,6 @@ bool BGSAttackData_lambda_c9ef81e3_operator_call(void*, void** handle)
 }   // namespace ns_BGSAttackData_lambda_c9ef81e3_operator_call
 
 // @f4 0x1406a4ec0
-namespace ns_BGSAttackData_lambda_c9ef81e3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -819,7 +818,6 @@ bool BGSAttackData_lambda_c9ef81e3_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_BGSAttackData_lambda_c9ef81e3_helper_func_cdecl
 
 // @f4 0x1406a4ef0
 namespace ns_BGSAttackData_lambda_884d6b3a_operator_call {
@@ -1748,7 +1746,6 @@ void target(Obj* self, void* a1, void* a2, Ref** a3) {
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSAttackData
 
 // @f4 0x1406a5fd0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSAttackData {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1764,7 +1761,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSAttackData(void*, void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSAttackData
 
 // @f4 0x1406a6010
 namespace ns_BSTScatterTableKernel_DestructEntry_BGSAttackData {
@@ -2346,7 +2342,6 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BGSAttackData() {
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSAttackData
 
 // @f4 0x1406a6700
-namespace ns_BSTHashMapBase_RemoveAt_BGSAttackData {
 void BSTScatterTableBase_RemoveAtImpl_BGSAttackData(void*, void*);
 
 void* BSTHashMapBase_RemoveAt_BGSAttackData(void* apArg1, void* apArg2)
@@ -2354,7 +2349,6 @@ void* BSTHashMapBase_RemoveAt_BGSAttackData(void* apArg1, void* apArg2)
     BSTScatterTableBase_RemoveAtImpl_BGSAttackData(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 8), apArg2);
     return apArg2;
 }
-}   // namespace ns_BSTHashMapBase_RemoveAt_BGSAttackData
 
 // @f4 0x1406a6720
 namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSAttackData {
@@ -2726,7 +2720,6 @@ void init_DEG_1_BGSAttackData()
 }   // namespace ns_init_DEG_1_BGSAttackData
 
 // @f4 0x142a56030
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAttackData {
 extern unsigned char EmptyIdentifierSC_BGSAttackData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2734,7 +2727,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAttackData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSAttackData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAttackData
 
 // @f4 0x142a56040
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSAttackData {

@@ -142,7 +142,6 @@ void hkbModifierWrapper_dtor(Object* apArg1)
 }   // namespace ns_hkbModifierWrapper_dtor
 
 // @f4 0x141ef10c0
-namespace ns_hkbModifierWrapper_isValid {
 extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 
 uint8_t hkbModifierWrapper_isValid(int64_t self,uint64_t character,uint64_t errorString)
@@ -153,7 +152,6 @@ uint8_t hkbModifierWrapper_isValid(int64_t self,uint64_t character,uint64_t erro
   }
   return 1;
 }
-}   // namespace ns_hkbModifierWrapper_isValid
 
 // @f4 0x141ef10f0
 namespace ns_hkbModifierWrapper_cloneNode {

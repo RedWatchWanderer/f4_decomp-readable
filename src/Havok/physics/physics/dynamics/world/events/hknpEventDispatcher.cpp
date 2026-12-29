@@ -2323,7 +2323,6 @@ void hknpEventDispatcher_Entry_operator_delete(void* p, uint64_t __formal)
 }   // namespace ns_hknpEventDispatcher_Entry_operator_delete
 
 // @f4 0x141773d40
-namespace ns_hknpEventDispatcher_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -2337,7 +2336,6 @@ void hknpEventDispatcher_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpEventDispatcher_operator_delete
 
 // @f4 0x141773db0
 namespace ns_hknpEventDispatcher_Entry_scalar_deleting_dtor {
@@ -3026,12 +3024,10 @@ bool hknpEvent_isUnaryEvent(Object* apArg1)
 }   // namespace ns_hknpEvent_isUnaryEvent
 
 // @f4 0x141774540
-namespace ns_hknpEmptyEvent_printCommand {
 // src: PC_PDB_2019 0x141774540
 extern "C" void hknpEmptyEvent_printCommand()
 {
 }
-}   // namespace ns_hknpEmptyEvent_printCommand
 
 // @f4 0x141774550
 namespace ns_hkArray_hknpEventDispatcher_Entry_hkContainerHeapAllocator_reserve {

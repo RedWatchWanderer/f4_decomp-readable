@@ -57,7 +57,6 @@ bool PrecomputedNavmeshInfoPath_lambda_bb642053_operator_call(uint32_t* key, uin
 }   // namespace ns_PrecomputedNavmeshInfoPath_lambda_bb642053_operator_call
 
 // @f4 0x140755410
-namespace ns_PrecomputedNavmeshInfoPath_lambda_dbf33b2a_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -68,7 +67,6 @@ bool PrecomputedNavmeshInfoPath_lambda_dbf33b2a_operator_call(uint32_t* key, uin
     }
     return false;
 }
-}   // namespace ns_PrecomputedNavmeshInfoPath_lambda_dbf33b2a_operator_call
 
 // @f4 0x1407554e0
 namespace ns_PrecomputedNavmeshInfoPath_lambda_de6c6672_operator_call {
@@ -174,7 +172,6 @@ uint32_t AddUnique_TESObjectREFR_BSTObjectArenaScrapAlloc_32_PrecomputedNavmeshI
 }   // namespace ns_AddUnique_TESObjectREFR_BSTObjectArenaScrapAlloc_32_PrecomputedNavmeshInfoPath
 
 // @f4 0x1407556b0
-namespace ns_Find_BSNavmeshInfo_PrecomputedNavmeshInfoPath {
 int32_t Find_BSNavmeshInfo_PrecomputedNavmeshInfoPath(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -188,7 +185,6 @@ int32_t Find_BSNavmeshInfo_PrecomputedNavmeshInfoPath(const void* self, const ui
     }
     return idx;
 }
-}   // namespace ns_Find_BSNavmeshInfo_PrecomputedNavmeshInfoPath
 
 // @f4 0x140755700
 namespace ns_Find_BSNavmeshInfo_BSScrapArrayAllocator_BSNavmeshInfo_PrecomputedNavmeshInfoPath {
@@ -1487,7 +1483,6 @@ bool ScrapPointerArray::BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_InitialRese
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_InitialReserve_PrecomputedNavmeshInfoPath
 
 // @f4 0x140756640
-namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_RemoveHeadPage_PrecomputedNavmeshInfoPath {
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -1519,7 +1514,6 @@ void BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_RemoveHeadPage_Pre
 		queue->freeList = reused;
 	}
 }
-}   // namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_RemoveHeadPage_PrecomputedNavmeshInfoPath
 
 // @f4 0x1407566c0
 namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_PrecomputedNavmeshInfoPath {

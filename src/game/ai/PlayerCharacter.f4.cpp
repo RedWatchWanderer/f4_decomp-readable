@@ -16080,11 +16080,9 @@ SettingT<INISettingCollection> bStroud("bStroud:Gameplay", true);
 }   // namespace ns_init_bStroud
 
 // @f4 0x142aaa540
-namespace ns_init_bTrackProgress {
 // src: PC_PDB_2019 0x142aaa540: bTrackProgress. One definition, two functions: its dynamic initializer 0x142aaa540 and its atexit
 // destructor 0x142be0880.
 SettingT<INISettingCollection> bTrackProgress("bTrackProgress:GamePlay", false);
-}   // namespace ns_init_bTrackProgress
 
 // @f4 0x142aaa5a0
 namespace ns_init_bUseCyclicControlInFirstPersonSC {
@@ -16192,11 +16190,9 @@ SettingT<INIPrefSettingCollection> bDialogueCameraEnable("bDialogueCameraEnable:
 }   // namespace ns_atexit_bDialogueCameraEnable
 
 // @f4 0x142be0540
-namespace ns_atexit_bDisablePlayerCollision {
 // src: PC_PDB_2019 0x142aaa060: bDisablePlayerCollision. One definition, two functions: its dynamic initializer 0x142aaa060 and its atexit
 // destructor 0x142be0540.
 SettingT<INISettingCollection> bDisablePlayerCollision("bDisablePlayerCollision:HAVOK", false);
-}   // namespace ns_atexit_bDisablePlayerCollision
 
 // @f4 0x142be0580
 namespace ns_atexit_bDisplayAutoLockpickHackingOdds {
@@ -16304,11 +16300,9 @@ SettingT<INISettingCollection> fDialogueRotationPitchOffset("fDialogueRotationPi
 }   // namespace ns_atexit_fDialogueRotationPitchOffset
 
 // @f4 0x142be2da0
-namespace ns_atexit_fDialogueRotationPitchOffsetFurniture {
 // src: PC_PDB_2019 0x142aaa7d0: fDialogueRotationPitchOffsetFurniture. One definition, two functions: its dynamic initializer 0x142aaa7d0 and its atexit
 // destructor 0x142be2da0.
 SettingT<INISettingCollection> fDialogueRotationPitchOffsetFurniture("fDialogueRotationPitchOffsetFurniture:Dialogue", 0.2f);
-}   // namespace ns_atexit_fDialogueRotationPitchOffsetFurniture
 
 // @f4 0x142be2de0
 namespace ns_atexit_fDialogueRotationSecs {
@@ -16416,11 +16410,9 @@ SettingT<GameSettingCollection> fPlayerVelocitySampleTime("fPlayerVelocitySample
 }   // namespace ns_atexit_fPlayerVelocitySampleTime
 
 // @f4 0x142be3660
-namespace ns_atexit_fSecondsToBlendOut1stPersonRotationOffset {
 // src: PC_PDB_2019 0x142aab760: fSecondsToBlendOut1stPersonRotationOffset. One definition, two functions: its dynamic initializer 0x142aab760 and its atexit
 // destructor 0x142be3660.
 SettingT<INISettingCollection> fSecondsToBlendOut1stPersonRotationOffset("fSecondsToBlendOut1stPersonRotationOffset", 0.6f);
-}   // namespace ns_atexit_fSecondsToBlendOut1stPersonRotationOffset
 
 // @f4 0x142be36a0
 namespace ns_atexit_fSprintStopDirectionThresholdDegrees_G {

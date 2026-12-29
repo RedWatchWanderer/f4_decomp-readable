@@ -1346,7 +1346,6 @@ void _neighborWeld(const hknpSimulationThreadContext &tl, const hknpSolverInfo *
 #pragma pop_macro("g_vectorfConstants")
 
 // @f4 0x141781f80
-namespace ns_hkDeallocateStack_hknpWeldingUtil_ManifoldData {
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int numBytes);
 
 
@@ -1361,7 +1360,6 @@ void hkDeallocateStack_hknpWeldingUtil_ManifoldData(hkbGeneratorOutput* ptr, int
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     stack->fastBlockFree((char*)ptr, bytes);
 }
-}   // namespace ns_hkDeallocateStack_hknpWeldingUtil_ManifoldData
 
 // @f4 0x141782000
 namespace ns_hkLocalBuffer_hknpWeldingUtil_ManifoldData_ctor {

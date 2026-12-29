@@ -9,7 +9,6 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x14174e8b0
-namespace ns_hkMath_quadReciprocal_hknpMotion {
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_hknpMotion(const __m128* values)
 {
@@ -17,10 +16,8 @@ __m128 hkMath_quadReciprocal_hknpMotion(const __m128* values)
     const __m128 product = _mm_mul_ps(*values, estimate);
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
-}   // namespace ns_hkMath_quadReciprocal_hknpMotion
 
 // @f4 0x14174e8d0
-namespace ns_hkMath_quadReciprocalSquareRoot_hknpMotion {
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hknpMotion(const Vector4* vector)
 {
@@ -29,7 +26,6 @@ __m128 hkMath_quadReciprocalSquareRoot_hknpMotion(const Vector4* vector)
     const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_hknpMotion
 
 // @f4 0x14174eb20
 namespace ns_hknpMotion_getInverseInertiaWorld {

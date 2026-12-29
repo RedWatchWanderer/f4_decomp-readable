@@ -1619,7 +1619,6 @@ void std_vector_Destroy_BaseCallback(void *owner, CallbackEntry *first, Callback
 }   // namespace ns_std_vector_Destroy_BaseCallback
 
 // @f4 0x1425f6390
-namespace ns_std_Ref_count_del_alloc_Get_deleter_SECURITY_FUNCTION_TABLE_A {
 extern "C" void* bnet_impl_MemoryDeleter_SECURITY_FUNCTION_TABLE_A_RTTI_Type_Descriptor;
 extern "C" bool (__fastcall* imp_8type_info_QEBA_NAEBV0_Z)(const void*, const void*);
 
@@ -1630,7 +1629,6 @@ extern "C" void* std_Ref_count_del_alloc_Get_deleter_SECURITY_FUNCTION_TABLE_A(v
     }
     return nullptr;
 }
-}   // namespace ns_std_Ref_count_del_alloc_Get_deleter_SECURITY_FUNCTION_TABLE_A
 
 // @f4 0x1425f63d0
 namespace ns_std_Ref_count_del_alloc_Get_deleter_HINSTANCE_MemoryDeleter {
@@ -1986,12 +1984,10 @@ void std_vector_Orphan_range_OneToManyObserver()
 }   // namespace ns_std_vector_Orphan_range_OneToManyObserver
 
 // @f4 0x1425f66e0
-namespace ns_std_vector_Orphan_range_UniquePtr {
 // Does nothing (an empty override or callback).
 void std_vector_Orphan_range_UniquePtr()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_UniquePtr
 
 // @f4 0x1425f66f0
 namespace ns_std_vector_Orphan_range_BNetErrorResult {

@@ -412,7 +412,6 @@ Value* BSScript_StructTypeInfo_AsThisType(Value* value)
 }   // namespace ns_BSScript_StructTypeInfo_AsThisType
 
 // @f4 0x142b47900
-namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptTypeInfo {
 class BSFixedString;
 
 extern BSFixedString sBaseObjectNameC_BSScriptTypeInfo;
@@ -425,7 +424,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptTypeInfo()
     BSFixedString_ctor_char(&sBaseObjectNameC_BSScriptTypeInfo, "ScriptObject");
     atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BSScriptTypeInfo);
 }
-}   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptTypeInfo
 
 // @f4 0x142b47930
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptTypeInfo {
@@ -520,14 +518,12 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptTypeInfo() { BSFixedString_
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptTypeInfo
 
 // @f4 0x142c07420
-namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptTypeInfo {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sStateVarNameC_BSScriptTypeInfo;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sStateVarNameC_BSScriptTypeInfo() { BSFixedString_dtor(&sStateVarNameC_BSScriptTypeInfo); }
-}   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptTypeInfo
 
 // @f4 0x142c07430
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptTypeInfo {

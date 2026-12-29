@@ -8,7 +8,6 @@
 #include "shared/DispatchObject.h"
 
 // @f4 0x141720f70
-namespace ns_BSILookAtModifierSingleton_ctor {
 extern const char BSILookAtModifierSingleton_vftable[];
 
 DispatchObject* BSILookAtModifierSingleton_ctor(DispatchObject* self)
@@ -16,7 +15,6 @@ DispatchObject* BSILookAtModifierSingleton_ctor(DispatchObject* self)
     self->dispatch = BSILookAtModifierSingleton_vftable;
     return self;
 }
-}   // namespace ns_BSILookAtModifierSingleton_ctor
 
 // @f4 0x141720f90
 namespace ns_BSILookAtModifierSingleton_dtor {
@@ -34,7 +32,6 @@ void BSILookAtModifierSingleton_dtor(LocalC* self)
 }   // namespace ns_BSILookAtModifierSingleton_dtor
 
 // @f4 0x141720fa0
-namespace ns_BSILookAtModifierSingleton_scalar_deleting_dtor {
 void BSILookAtModifierSingleton_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -47,4 +44,3 @@ void* BSILookAtModifierSingleton_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSILookAtModifierSingleton_scalar_deleting_dtor

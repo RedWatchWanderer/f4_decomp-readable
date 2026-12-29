@@ -1312,7 +1312,6 @@ void* DeleteConcreteObjectFormFactoryOfBGSMaterialType(void* object, uint32_t fl
 }   // namespace ns_ConcreteObjectFormFactory_BGSMaterialType_102_75_6_scalar_deleting_dtor
 
 // @f4 0x1404b3f80
-namespace ns_BGSMaterialType_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -1333,7 +1332,6 @@ void* BGSMaterialType_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_BGSMaterialType_scalar_deleting_dtor
 
 // @f4 0x1404b3fe0
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSMaterialType_BSTScatterTableDefaultKVStorage {
@@ -1591,7 +1589,6 @@ UintBGSMaterialTypeEntry* UintBGSMaterialTypeEntryKernel::BSTScatterTableKernel_
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BGSMaterialType
 
 // @f4 0x1404b4270
-namespace ns_ConcreteObjectFormFactory_BGSMaterialType_102_75_6_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -1600,7 +1597,6 @@ OBJECT_CATEGORY_TYPE GetBGSMaterialTypeFactoryObjectCategory(const IFormFactory*
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x6);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSMaterialType_102_75_6_GetObjectCategory
 
 // @f4 0x1404b4280
 namespace ns_ConcreteObjectFormFactory_BGSMaterialType_102_75_6_GetObjectName {
@@ -1704,11 +1700,9 @@ void BSTScatterTableKernel_InitializeTable_uint_BGSMaterialType(ArrayObject* obj
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_uint_BGSMaterialType
 
 // @f4 0x1404b4310
-namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BGSMaterialType {
 void BSTScatterTableKernel_NoOpFunctor_uint_BGSMaterialType()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BGSMaterialType
 
 // @f4 0x1404b4320
 namespace ns_BGSMaterialType_QIsStairs {
@@ -1938,7 +1932,6 @@ bool BSTHashMapBase_Remove_BGSMaterialType(UnkOwner* a_this, const uint32_t* a_k
 }   // namespace ns_BSTHashMapBase_Remove_BGSMaterialType
 
 // @f4 0x1404b44f0
-namespace ns_BSTScatterTableKernel_Remove_BGSMaterialType {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BGSMaterialType(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_BGSMaterialType(void* self, void* a, void* b, void* c)
@@ -1946,7 +1939,6 @@ uintptr_t BSTScatterTableKernel_Remove_BGSMaterialType(void* self, void* a, void
     uintptr_t scratch[1];
     return BSTScatterTableKernel_ConditionalRemoveAt_BGSMaterialType(self, a, b, c, scratch);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_BGSMaterialType
 
 // @f4 0x1404b4510
 namespace ns_BSTScatterTableBase_RemoveImpl_BGSMaterialType {
@@ -2077,11 +2069,9 @@ void init_sMaterialTypeFactory()
 }   // namespace ns_init_sMaterialTypeFactory
 
 // @f4 0x142b6bb70
-namespace ns_atexit_BGSMaterialType_MaterialIDMap {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BGSMaterialType_MaterialIDMap_at_8;
 void BSTScatterTableBase_dtor_uint_BGSMaterialType(void *object);
 
 void atexit_BGSMaterialType_MaterialIDMap() { BSTScatterTableBase_dtor_uint_BGSMaterialType(&BGSMaterialType_MaterialIDMap_at_8); }
-}   // namespace ns_atexit_BGSMaterialType_MaterialIDMap

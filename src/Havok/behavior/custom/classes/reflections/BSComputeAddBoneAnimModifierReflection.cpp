@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 // @f4 0x141df0e80
-namespace ns_finishLoadedObjectBSComputeAddBoneAnimModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSComputeAddBoneAnimModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -14,7 +13,6 @@ void finishLoadedObjectBSComputeAddBoneAnimModifier(void* apThis)
 	if (apThis)
 		BSComputeAddBoneAnimModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSComputeAddBoneAnimModifier
 
 // @f4 0x141df0ea0
 namespace ns_cleanupLoadedObjectBSComputeAddBoneAnimModifier {
@@ -53,7 +51,6 @@ void* getVtableBSComputeAddBoneAnimModifier()
 }   // namespace ns_getVtableBSComputeAddBoneAnimModifier
 
 // @f4 0x142b06820
-namespace ns_init_BSComputeAddBoneAnimModifierClass {
 extern unsigned char BSComputeAddBoneAnimModifier_Members[];
 extern unsigned char BSComputeAddBoneAnimModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -65,10 +62,8 @@ void init_BSComputeAddBoneAnimModifierClass()
 {
     hkClass_ctor(BSComputeAddBoneAnimModifierClass, "BSComputeAddBoneAnimModifier", hkbModifierClass, 160, 0, 0, 0, 0, BSComputeAddBoneAnimModifier_Members, 5, BSComputeAddBoneAnimModifier_Default, 0, 0, 1);
 }
-}   // namespace ns_init_BSComputeAddBoneAnimModifierClass
 
 // @f4 0x142b06890
-namespace ns_init_BSComputeAddBoneAnimModifierTypeInfo {
 extern const void* BSComputeAddBoneAnimModifierTypeInfo;
 extern const void* BSComputeAddBoneAnimModifierTypeInfo_m_scopedName;
 extern void (*BSComputeAddBoneAnimModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -91,4 +86,3 @@ void init_BSComputeAddBoneAnimModifierTypeInfo()
 	BSComputeAddBoneAnimModifierTypeInfo_m_vtable = pResult;
 	BSComputeAddBoneAnimModifierTypeInfo_m_size = 0xa0;
 }
-}   // namespace ns_init_BSComputeAddBoneAnimModifierTypeInfo

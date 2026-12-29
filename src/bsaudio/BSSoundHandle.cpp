@@ -449,7 +449,6 @@ bool BSSoundHandle_SetFrequency(const Handle* handle, float value)
 }   // namespace ns_BSSoundHandle_SetFrequency
 
 // @f4 0x141ac8560
-namespace ns_BSSoundHandle_SetFrequencyVariance {
 void* BSAudioManager_QInstance();
 void BSAudioManager_SetFrequencyVariance(void* manager, uint32_t id, bool flag);
 
@@ -463,7 +462,6 @@ bool BSSoundHandle_SetFrequencyVariance(const uint32_t* handle, bool flag)
     }
     return false;
 }
-}   // namespace ns_BSSoundHandle_SetFrequencyVariance
 
 // @f4 0x141ac85b0
 namespace ns_BSSoundHandle_SetStaticAttenuation {

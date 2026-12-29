@@ -440,8 +440,6 @@ SettingT<INISettingCollection> bINIGlobalNavMeshCheck("bGlobalNavMeshCheck:NavMe
 }   // namespace ns_atexit_bINIGlobalNavMeshCheck
 
 // @f4 0x142bbda70
-namespace ns_atexit_bINIGlobalNavMeshCheckDeleteWarningTriangles {
 // src: PC_PDB_2019 0x142a64a00: bINIGlobalNavMeshCheckDeleteWarningTriangles. One definition, two functions: its dynamic initializer 0x142a64a00 and its atexit
 // destructor 0x142bbda70.
 SettingT<INISettingCollection> bINIGlobalNavMeshCheckDeleteWarningTriangles("bGlobalNavMeshCheckDeleteWarningTriangles:NavMeshGeneration", false);
-}   // namespace ns_atexit_bINIGlobalNavMeshCheckDeleteWarningTriangles

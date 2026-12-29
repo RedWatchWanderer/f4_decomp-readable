@@ -697,7 +697,6 @@ void BSTSingletonSDM_InitSDM_AnimationFileListener(void)
 }   // namespace ns_BSTSingletonSDM_InitSDM_AnimationFileListener
 
 // @f4 0x1414af630
-namespace ns_BSTSingletonSDMBase_InitSDM_AnimationFileListener {
 struct Singleton;
 struct SingletonSource;
 extern Singleton* BSTSingletonSDMBase_pinstanceS_AnimationFileListener;
@@ -710,7 +709,6 @@ void BSTSingletonSDMBase_InitSDM_AnimationFileListener()
     if (!BSTSingletonSDMBase_pinstanceS_AnimationFileListener)
         BSTSingletonSDMBase_pinstanceS_AnimationFileListener = AnimationFileListener_ctor(&BSTSingletonSDMOpStaticBuffer_AnimationFileListener_QBuffer_cBuffer);
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_AnimationFileListener
 
 // @f4 0x1414af660
 namespace ns_BSTSingletonSDM_KillSDM_AnimationFileListener {
@@ -1159,7 +1157,6 @@ void init_DirectoryFileSC()
 }   // namespace ns_init_DirectoryFileSC
 
 // @f4 0x142adfc00
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSAnimationSystemUtils {
 extern unsigned char EmptyIdentifierSC_BSAnimationSystemUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1167,7 +1164,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSAnimationSystemUtils()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSAnimationSystemUtils, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSAnimationSystemUtils
 
 // @f4 0x142bfbfd0
 namespace ns_atexit_AnimationArchiveNameS {

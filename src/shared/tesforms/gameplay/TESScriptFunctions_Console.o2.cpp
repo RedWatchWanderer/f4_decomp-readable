@@ -16312,7 +16312,6 @@ uint32_t PrintGameTimeTimer(const void* context, const uint32_t& timerID, const 
 }   // namespace ns_std_Callable_obj_ApplyX_lambda_80b87164
 
 // @f4 0x140546730
-namespace ns_std_Callable_obj_ApplyX_lambda_a268fc89 {
 // console log the timer dump prints to
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // "\tReal-time timer %u expires in %.2f seconds"
@@ -16327,7 +16326,6 @@ uint32_t PrintRealTimeTimer(const void* context, const uint32_t& timerID, const 
     ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Real_time_timer_u_expires_in_2f_seconds, timerID, remaining);
     return 1;
 }
-}   // namespace ns_std_Callable_obj_ApplyX_lambda_a268fc89
 
 // @f4 0x140546770
 namespace ns_std_Callable_obj_ApplyX_lambda_beab7441 {

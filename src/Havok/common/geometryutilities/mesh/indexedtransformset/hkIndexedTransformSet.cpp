@@ -273,14 +273,11 @@ Object* hkIndexedTransformSet_ctor(Object* apArg1)
 }   // namespace ns_hkIndexedTransformSet_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141ab7d20
-namespace ns_hkArrayUtil_construct_hkMatrix4f {
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_construct_hkMatrix4f() {
 }
-}   // namespace ns_hkArrayUtil_construct_hkMatrix4f
 
 // @f4 0x141ab7f00
-namespace ns_hkIndexedTransformSet_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -294,7 +291,6 @@ void hkIndexedTransformSet_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkIndexedTransformSet_operator_delete
 
 // @f4 0x141ab7f60
 namespace ns_hkIndexedTransformSet_scalar_deleting_dtor {

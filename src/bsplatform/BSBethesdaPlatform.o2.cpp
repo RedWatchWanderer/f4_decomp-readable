@@ -3451,14 +3451,12 @@ void* BSPlatform_BSBethesdaPlatform_HandleFirstPartyUserSignedIn(void) {
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_HandleFirstPartyUserSignedIn
 
 // @f4 0x142576c30
-namespace ns_BSPlatform_BSBethesdaPlatform_HandleFirstPartyUserSignedOut {
 extern uint8_t str_BSPlatform_BSBethesdaPlatform_HandleFirs_2;
 void* BSPlatform_LogLocalOnlyMessage(void*);
 
 void* BSPlatform_BSBethesdaPlatform_HandleFirstPartyUserSignedOut(void) {
     return BSPlatform_LogLocalOnlyMessage(&str_BSPlatform_BSBethesdaPlatform_HandleFirs_2);
 }
-}   // namespace ns_BSPlatform_BSBethesdaPlatform_HandleFirstPartyUserSignedOut
 
 // @f4 0x142576c50
 namespace ns_BSPlatform_BSBethesdaPlatform_HandleAppConstrained {
@@ -3546,7 +3544,6 @@ void BSPlatform::BSBethesdaPlatform::LogClientErrorToBNet(Logger::ClientModule a
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_LogClientErrorToBNet
 
 // @f4 0x142576d70
-namespace ns_BSPlatform_BSBethesdaPlatform_GetBNetResultString {
 void BSPlatform_GetBNetResultString();
 
 void BSPlatform_BSBethesdaPlatform_GetBNetResultString(void)
@@ -3554,7 +3551,6 @@ void BSPlatform_BSBethesdaPlatform_GetBNetResultString(void)
     BSPlatform_GetBNetResultString();
     return;
 }
-}   // namespace ns_BSPlatform_BSBethesdaPlatform_GetBNetResultString
 
 // @f4 0x142576d80
 namespace ns_BSPlatform_BSBethesdaPlatform_GetBNetResultUserMessage {

@@ -137,7 +137,6 @@ Object2* hclBufferDefinition_checkBufferValidity(Object3* apArg1, Object2* __res
 }   // namespace ns_hclBufferDefinition_checkBufferValidity
 
 // @f4 0x141f80710
-namespace ns_getVectorBuffer {
 // Returns the part of the object for the slot: +0x38, +0x50 or +0x68 for slots 1 to 3, +0x10 for any other slot.
 char* getVectorBuffer(char* object, int slot)
 {
@@ -153,7 +152,6 @@ char* getVectorBuffer(char* object, int slot)
     }
     return object + 0x10;
 }
-}   // namespace ns_getVectorBuffer
 
 // @f4 0x141f80740
 namespace ns_buffersOverlap {
@@ -186,7 +184,6 @@ unsigned char buffersOverlap(Object* apThis, Arg1* apArg1)
 }   // namespace ns_buffersOverlap
 
 // @f4 0x141f80770
-namespace ns_hkMath_max2_unsigned_int_unsigned_int_hclBufferDefinition {
 // Returns the larger of two unsigned values.
 unsigned int hkMath_max2_unsigned_int_unsigned_int_hclBufferDefinition(unsigned int a, unsigned int b)
 {
@@ -195,15 +192,12 @@ unsigned int hkMath_max2_unsigned_int_unsigned_int_hclBufferDefinition(unsigned 
     }
     return b;
 }
-}   // namespace ns_hkMath_max2_unsigned_int_unsigned_int_hclBufferDefinition
 
 // @f4 0x141f80780
-namespace ns_hkEnum_operator_enum_hclBufferLayout_TriangleFormat {
 unsigned char hkEnum_operator_enum_hclBufferLayout_TriangleFormat(const unsigned char* value)
 {
     return *value;
 }
-}   // namespace ns_hkEnum_operator_enum_hclBufferLayout_TriangleFormat
 
 // @f4 0x141f80790
 namespace ns_hclBufferUsage_areTrianglesRead {

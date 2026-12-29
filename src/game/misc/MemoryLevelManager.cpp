@@ -1232,7 +1232,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_MemoryLeve
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_MemoryLevelManager
 
 // @f4 0x142aa33b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_MemoryLevelManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_MemoryLevelManager();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1241,7 +1240,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_MemoryLevelM
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_MemoryLevelManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_MemoryLevelManager
 
 // @f4 0x142aa33c0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_MemoryLevelManager {
@@ -1328,7 +1326,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MemoryLevelManag
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MemoryLevelManager
 
 // @f4 0x142aa3430
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MemoryLevelManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MemoryLevelManager();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1337,7 +1334,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MemoryLevelManager()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MemoryLevelManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MemoryLevelManager
 
 // @f4 0x142aa3440
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MemoryLevelManager {
@@ -1420,13 +1416,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_MemoryLeve
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_MemoryLevelManager
 
 // @f4 0x142bdc1b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_MemoryLevelManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_MemoryLevelManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_MemoryLevelManager
 
 // @f4 0x142bdc1c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MemoryLevelManager {

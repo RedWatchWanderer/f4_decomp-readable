@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x141de5df0
-namespace ns_finishLoadedObjecthkbReferencePoseGenerator {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbReferencePoseGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -15,7 +14,6 @@ void finishLoadedObjecthkbReferencePoseGenerator(void* apThis)
 	if (apThis)
 		hkbReferencePoseGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbReferencePoseGenerator
 
 // @f4 0x141de5e10
 namespace ns_cleanupLoadedObjecthkbReferencePoseGenerator {
@@ -66,7 +64,6 @@ void* getVtablehkbReferencePoseGenerator()
 }   // namespace ns_getVtablehkbReferencePoseGenerator
 
 // @f4 0x142afe6b0
-namespace ns_init_hkbReferencePoseGeneratorClass {
 extern unsigned char hkbReferencePoseGenerator_Members[];
 extern unsigned char hkbGeneratorClass[];
 extern unsigned char hkbReferencePoseGeneratorClass[];
@@ -77,10 +74,8 @@ void init_hkbReferencePoseGeneratorClass()
 {
     hkClass_ctor(hkbReferencePoseGeneratorClass, "hkbReferencePoseGenerator", hkbGeneratorClass, 144, 0, 0, 0, 0, hkbReferencePoseGenerator_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbReferencePoseGeneratorClass
 
 // @f4 0x142afe720
-namespace ns_init_hkbReferencePoseGeneratorTypeInfo {
 extern const void* hkbReferencePoseGeneratorTypeInfo;
 extern const void* hkbReferencePoseGeneratorTypeInfo_m_scopedName;
 extern void (*hkbReferencePoseGeneratorTypeInfo_m_finishLoadedObjectFunction)();
@@ -103,4 +98,3 @@ void init_hkbReferencePoseGeneratorTypeInfo()
 	hkbReferencePoseGeneratorTypeInfo_m_vtable = pResult;
 	hkbReferencePoseGeneratorTypeInfo_m_size = 0x90;
 }
-}   // namespace ns_init_hkbReferencePoseGeneratorTypeInfo

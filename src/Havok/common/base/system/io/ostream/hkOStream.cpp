@@ -498,7 +498,6 @@ ParserContext* hkOstream_operator_shl_uint(ParserContext* context, uint32_t valu
 }   // namespace ns_hkOstream_operator_shl_uint
 
 // @f4 0x14174d1a0
-namespace ns_hkOstream_operator_shl_float {
 extern const char str_f[];
 int hkString_snprintf(char*,int,const char*,...); void writeString_hkOStream(void*,void*);
 void* FUN(void* self, float val);
@@ -506,7 +505,6 @@ void* FUN(void* self, float val)
 {
     char buf[0x2730]; double d=val; hkString_snprintf(buf,0x2728,str_f,d); writeString_hkOStream(*(void**)((char*)self+0x10),buf); return self;
 }
-}   // namespace ns_hkOstream_operator_shl_float
 
 // @f4 0x14174d200
 namespace ns_hkOstream_operator_shl_hkSimdFloat32 {
@@ -982,14 +980,12 @@ void hkOstream::setStreamWriter(hkStreamWriter* newWriter)
 }   // namespace ns_hkOstream_setStreamWriter
 
 // @f4 0x14174d820
-namespace ns_hkOstream_getClassType {
 extern unsigned char hkOstreamClass[];
 
 void* hkOstream_getClassType()
 {
     return hkOstreamClass;
 }
-}   // namespace ns_hkOstream_getClassType
 
 // @f4 0x14174d830
 namespace ns_writeString {
@@ -1335,7 +1331,6 @@ void hkArrayBase_char_operator_delete(void* p, uint64_t __formal)
 }   // namespace ns_hkArrayBase_char_operator_delete
 
 // @f4 0x14174dbb0
-namespace ns_hkArrayStreamWriter_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1349,7 +1344,6 @@ void hkArrayStreamWriter_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkArrayStreamWriter_operator_delete
 
 // @f4 0x14174dc00
 namespace ns_hkMemoryTrack_operator_delete {
@@ -1370,7 +1364,6 @@ void hkMemoryTrack_operator_delete(int64_t argument1)
 }   // namespace ns_hkMemoryTrack_operator_delete
 
 // @f4 0x14174dc40
-namespace ns_hkMemoryTrackStreamWriter_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1384,10 +1377,8 @@ void hkMemoryTrackStreamWriter_operator_delete(GameObject* object, uint64_t inde
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkMemoryTrackStreamWriter_operator_delete
 
 // @f4 0x14174dc90
-namespace ns_hkOstream_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1401,7 +1392,6 @@ void hkOstream_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkOstream_operator_delete
 
 // @f4 0x14174dce0
 namespace ns_hkRefPtr_hkStreamWriter_operator_assign_hkOStream {
@@ -1611,32 +1601,26 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkOstream_scalar_deleting_dtor
 
 // @f4 0x14174dff0
-namespace ns_hkArrayStreamWriter_getClassType {
 extern unsigned char hkArrayStreamWriterClass[];
 
 void* hkArrayStreamWriter_getClassType()
 {
     return hkArrayStreamWriterClass;
 }
-}   // namespace ns_hkArrayStreamWriter_getClassType
 
 // @f4 0x14174e000
-namespace ns_hkMatrix3d_getColumn {
 uint8_t* hkMatrix3d_getColumn(uint8_t* base, int32_t index)
 {
     return base + (int64_t)index * 32;
 }
-}   // namespace ns_hkMatrix3d_getColumn
 
 // @f4 0x14174e010
-namespace ns_hkSingleton_hkFileSystem_getInstance {
 extern void* hkSingleton_hkFileSystem_s_instance;
 
 void* hkSingleton_hkFileSystem_getInstance()
 {
     return hkSingleton_hkFileSystem_s_instance;
 }
-}   // namespace ns_hkSingleton_hkFileSystem_getInstance
 
 // @f4 0x14174e020
 namespace ns_hkSimdDouble64_getReal {
@@ -1721,22 +1705,18 @@ class hkVector4d const & hkTransformd::getTranslation() const
 }   // namespace ns_hkTransformd_getTranslation
 
 // @f4 0x14174e070
-namespace ns_hkArrayStreamWriter_isOk {
 unsigned char* hkArrayStreamWriter_isOk(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hkArrayStreamWriter_isOk
 
 // @f4 0x14174e080
-namespace ns_hkMemoryTrackStreamWriter_isOk {
 unsigned char* hkMemoryTrackStreamWriter_isOk(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hkMemoryTrackStreamWriter_isOk
 
 // @f4 0x14174e090
 namespace ns_hkArrayStreamWriter_nullTerminate {
@@ -1799,22 +1779,18 @@ Object* hkMemoryTrackStreamWriter_seek(void* apArg1, Object* apArg2)
 }   // namespace ns_hkMemoryTrackStreamWriter_seek
 
 // @f4 0x14174e100
-namespace ns_hkArrayStreamWriter_seekTellSupported {
 unsigned char* hkArrayStreamWriter_seekTellSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hkArrayStreamWriter_seekTellSupported
 
 // @f4 0x14174e110
-namespace ns_hkMemoryTrackStreamWriter_seekTellSupported {
 unsigned char* hkMemoryTrackStreamWriter_seekTellSupported(const void* context, unsigned char* value)
 {
     *value = 0;
     return value;
 }
-}   // namespace ns_hkMemoryTrackStreamWriter_seekTellSupported
 
 // @f4 0x14174e120
 namespace ns_hkRefNew_hkStreamWriter_stealOwnership {
@@ -1897,7 +1873,6 @@ void* hkRefPtr::val() const
 }   // namespace ns_hkRefPtr_hkStreamWriter_val
 
 // @f4 0x142ae19c0
-namespace ns_init_hkOstreamClass {
 extern unsigned char hkOstreamClass[];
 
 void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, int64_t, int, int64_t, int64_t, int, int);
@@ -1906,4 +1881,3 @@ void init_hkOstreamClass()
 {
     hkClass_ctor(hkOstreamClass, "hkOstream", 0, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkOstreamClass

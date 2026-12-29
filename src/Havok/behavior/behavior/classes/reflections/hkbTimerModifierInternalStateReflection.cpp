@@ -40,14 +40,12 @@ void cleanupLoadedObjecthkbTimerModifierInternalState(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbTimerModifierInternalState
 
 // @f4 0x141de7950
-namespace ns_getVtablehkbTimerModifierInternalState {
 extern unsigned char hkbTimerModifierInternalState_vftable[];
 
 void* getVtablehkbTimerModifierInternalState()
 {
     return hkbTimerModifierInternalState_vftable;
 }
-}   // namespace ns_getVtablehkbTimerModifierInternalState
 
 // @f4 0x141de7960
 namespace ns_hkbTimerModifierInternalState_ctor_hkFinishLoadedObjectFlag {
@@ -145,7 +143,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbTimerModifierInternalState_scalar_deleting_dtor
 
 // @f4 0x142afff40
-namespace ns_init_hkbTimerModifierInternalStateClass {
 extern unsigned char hkbTimerModifierInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbTimerModifierInternalStateClass[];
@@ -156,7 +153,6 @@ void init_hkbTimerModifierInternalStateClass()
 {
     hkClass_ctor(hkbTimerModifierInternalStateClass, "hkbTimerModifierInternalState", hkReferencedObjectClass_2, 24, 0, 0, 0, 0, hkbTimerModifierInternalStateClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbTimerModifierInternalStateClass
 
 // @f4 0x142afffb0
 namespace ns_init_hkbTimerModifierInternalStateTypeInfo {

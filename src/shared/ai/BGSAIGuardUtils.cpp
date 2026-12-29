@@ -639,7 +639,6 @@ int BGSAIGuardUtils_lambda_6e249cc3_helper_func_cdecl(Closable221* self)
 }   // namespace ns_BGSAIGuardUtils_lambda_6e249cc3_helper_func_cdecl
 
 // @f4 0x1406a2810
-namespace ns_BGSAIGuardUtils_lambda_c90b8ee3_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -650,7 +649,6 @@ bool BGSAIGuardUtils_lambda_c90b8ee3_operator_call(uint32_t* key, uint64_t* valu
     }
     return false;
 }
-}   // namespace ns_BGSAIGuardUtils_lambda_c90b8ee3_operator_call
 
 // @f4 0x1406a2890
 namespace ns_BGSAIGuardUtils_lambda_5a74b067_operator_call {
@@ -721,7 +719,6 @@ bool BGSAIGuardUtils_lambda_707f830e_operator_call(void* unused, Record** record
 }   // namespace ns_BGSAIGuardUtils_lambda_707f830e_operator_call
 
 // @f4 0x1406a2a00
-namespace ns_BGSAIGuardUtils_lambda_707f830e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -738,7 +735,6 @@ bool BGSAIGuardUtils_lambda_707f830e_helper_func_cdecl(ManagedObject* const& obj
     }
     return true;
 }
-}   // namespace ns_BGSAIGuardUtils_lambda_707f830e_helper_func_cdecl
 
 // @f4 0x1406a2a80
 namespace ns_BGSAIGuardUtils_lambda_9a5e2330_operator_call {
@@ -859,14 +855,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAIG
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAIGuardUtils
 
 // @f4 0x142a55aa0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSAIGuardUtils {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSAIGuardUtils(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSAIGuardUtils
 
 // @f4 0x142a55ab0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIGuardUtils {
@@ -899,14 +893,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAIGuardUtils(vo
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAIGuardUtils
 
 // @f4 0x142a55ae0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAIGuardUtils {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAIGuardUtils;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAIGuardUtils(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAIGuardUtils);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAIGuardUtils
 
 // @f4 0x142a55af0
 namespace ns_init_DEG_15_BGSAIGuardUtils {
@@ -943,7 +935,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIGuardUtils()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIGuardUtils
 
 // @f4 0x142a55b40
-namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSAIGuardUtils {
 extern float fHk2BSScaleSC_BGSAIGuardUtils;
 extern float fBS2HkScaleSC_BGSAIGuardUtils;
 
@@ -952,7 +943,6 @@ void init_bhkConvert_fBS2HkScaleSC_BGSAIGuardUtils()
 {
     fBS2HkScaleSC_BGSAIGuardUtils = 1.0f / fHk2BSScaleSC_BGSAIGuardUtils;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSAIGuardUtils
 
 // @f4 0x142a55b60
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSAIGuardUtils {
@@ -988,7 +978,6 @@ void init_Movement_Constants_fSmallAngleS_BGSAIGuardUtils()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSAIGuardUtils
 
 // @f4 0x142a55bc0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSAIGuardUtils {
 extern float DEG_1_BGSAIGuardUtils;
 extern float fSmallAngleSpeedS_BGSAIGuardUtils;
 
@@ -996,7 +985,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSAIGuardUtils()
 {
     fSmallAngleSpeedS_BGSAIGuardUtils = DEG_1_BGSAIGuardUtils;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSAIGuardUtils
 
 // @f4 0x142a55be0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSAIGuardUtils {
@@ -1047,13 +1035,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAIGuardUtils
 
 // @f4 0x142bb81c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIGuardUtils {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIGuardUtils()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIGuardUtils
 
 // @f4 0x142bb81d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIGuardUtils {

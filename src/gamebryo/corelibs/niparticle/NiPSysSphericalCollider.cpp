@@ -89,7 +89,6 @@ struct Stream{void* NiStream_GetObjectFromLinkID();};struct Controller{void* fie
 }   // namespace ns_NiPSysSphericalCollider_LinkObject
 
 // @f4 0x141c79c90
-namespace ns_NiPSysSphericalCollider_RegisterStreamables {
 void NiPSysCollider_RegisterStreamables();
 
 void NiPSysSphericalCollider_RegisterStreamables(void)
@@ -97,7 +96,6 @@ void NiPSysSphericalCollider_RegisterStreamables(void)
     NiPSysCollider_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysSphericalCollider_RegisterStreamables
 
 // @f4 0x141c79ca0
 namespace ns_NiPSysSphericalCollider_SaveBinary {
@@ -654,7 +652,6 @@ void NiPSysSphericalCollider_ProcessClone(Owner* self, NiCloningProcess* cloning
 }   // namespace ns_NiPSysSphericalCollider_ProcessClone
 
 // @f4 0x141c7ac20
-namespace ns_CreateNS_NiPSysSphericalCollider_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysSphericalCollider_CreateObject();
 
@@ -663,7 +660,6 @@ void CreateNS_NiPSysSphericalCollider_Create(void)
     NiPSysSphericalCollider_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysSphericalCollider_Create
 
 // @f4 0x141c7ac30
 namespace ns_NiPSysSphericalCollider_dtor {
@@ -783,7 +779,6 @@ void NiPSysSphericalCollider_SetRadius(Object* object, float value)
 }   // namespace ns_NiPSysSphericalCollider_SetRadius
 
 // @f4 0x142af3da0
-namespace ns_init_NiPSysSphericalCollider_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysSphericalCollider_ms_RTTI;
@@ -795,4 +790,3 @@ void init_NiPSysSphericalCollider_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysSphericalCollider_ms_RTTI, "NiPSysSphericalCollider", &NiPSysCollider_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysSphericalCollider_ms_RTTI

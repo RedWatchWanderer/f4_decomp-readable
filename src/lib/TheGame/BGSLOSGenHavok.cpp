@@ -143,7 +143,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenHavok(
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenHavok
 
 // @f4 0x142a6b880
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSLOSGenHavok {
 extern unsigned char EmptyIdentifierSC_BGSLOSGenHavok[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -151,7 +150,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSLOSGenHavok()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSLOSGenHavok, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSLOSGenHavok
 
 // @f4 0x142a6b890
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSLOSGenHavok {

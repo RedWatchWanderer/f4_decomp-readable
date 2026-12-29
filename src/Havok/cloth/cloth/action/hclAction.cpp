@@ -26,20 +26,16 @@ Object* hclAction_ctor(Object* apThis)
 }   // namespace ns_hclAction_ctor
 
 // @f4 0x141f89db0
-namespace ns_hclAction_getSpuDispatchId {
 class hclAction;
 
 int hclAction_getSpuDispatchId(const hclAction*)
 {
     return 0;
 }
-}   // namespace ns_hclAction_getSpuDispatchId
 
 // @f4 0x141f89dc0
-namespace ns_hclAction_isActive {
 unsigned char* hclAction_isActive(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hclAction_isActive

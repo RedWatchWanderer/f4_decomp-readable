@@ -51,7 +51,6 @@ void NiPSysRadialFieldModifier_LoadBinary(NiPSysRadialFieldModifier* self, NiStr
 }   // namespace ns_NiPSysRadialFieldModifier_LoadBinary
 
 // @f4 0x141c771f0
-namespace ns_NiPSysRadialFieldModifier_LinkObject {
 void NiPSysFieldModifier_LinkObject();
 
 void NiPSysRadialFieldModifier_LinkObject(void)
@@ -59,10 +58,8 @@ void NiPSysRadialFieldModifier_LinkObject(void)
     NiPSysFieldModifier_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysRadialFieldModifier_LinkObject
 
 // @f4 0x141c77200
-namespace ns_NiPSysRadialFieldModifier_RegisterStreamables {
 void NiPSysFieldModifier_RegisterStreamables();
 
 void NiPSysRadialFieldModifier_RegisterStreamables(void)
@@ -70,7 +67,6 @@ void NiPSysRadialFieldModifier_RegisterStreamables(void)
     NiPSysFieldModifier_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysRadialFieldModifier_RegisterStreamables
 
 // @f4 0x141c77210
 namespace ns_NiPSysRadialFieldModifier_SaveBinary {
@@ -112,7 +108,6 @@ void Record::NiPSysRadialFieldModifier_SaveBinary(File* file)
 }   // namespace ns_NiPSysRadialFieldModifier_SaveBinary
 
 // @f4 0x141c77260
-namespace ns_NiPSysRadialFieldModifier_IsEqual {
 // NiPSysRadialFieldModifier::IsEqual (vtable slot 31): equal when the base
 // field-modifier data matches.
 
@@ -126,7 +121,6 @@ bool NiPSysRadialFieldModifier_IsEqual(NiPSysRadialFieldModifier* self, NiPSysRa
 		return false;
 	return true;
 }
-}   // namespace ns_NiPSysRadialFieldModifier_IsEqual
 
 // @f4 0x141c77760
 namespace ns_NiPSysRadialFieldModifier_ProcessClone {
@@ -241,7 +235,6 @@ NiPSysRadialFieldModifier::NiPSysRadialFieldModifier() : value(0)
 }   // namespace ns_NiPSysRadialFieldModifier_ctor
 
 // @f4 0x141c77b70
-namespace ns_CreateNS_NiPSysRadialFieldModifier_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysRadialFieldModifier_CreateObject();
 
@@ -250,10 +243,8 @@ void CreateNS_NiPSysRadialFieldModifier_Create(void)
     NiPSysRadialFieldModifier_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysRadialFieldModifier_Create
 
 // @f4 0x141c77b90
-namespace ns_NiPSysRadialFieldModifier_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -273,7 +264,6 @@ void* NiPSysRadialFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysRadialFieldModifier_scalar_deleting_dtor
 
 // @f4 0x141c77bf0
 namespace ns_NiPSysRadialFieldModifier_GetRTTI {
@@ -319,7 +309,6 @@ extern "C" void NiPSysRadialFieldModifier_SetRadialType(Cls* self, float v)
 }   // namespace ns_NiPSysRadialFieldModifier_SetRadialType
 
 // @f4 0x142af3b70
-namespace ns_init_NiPSysRadialFieldModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysRadialFieldModifier_ms_RTTI;
@@ -331,4 +320,3 @@ void init_NiPSysRadialFieldModifier_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysRadialFieldModifier_ms_RTTI, "NiPSysRadialFieldModifier", &NiPSysFieldModifier_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysRadialFieldModifier_ms_RTTI

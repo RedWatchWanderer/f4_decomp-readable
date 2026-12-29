@@ -656,7 +656,6 @@ void hkaSplineCompressedAnimation::deinterleaveTransform(
 }   // namespace ns_hkaSplineCompressedAnimation_deinterleaveTransform
 
 // @f4 0x141ec96d0
-namespace ns_hkaSplineCompressedAnimation_deinterleaveFloat {
 // Copies one track's channel out of interleaved frame data into the x lane of each output vector,
 // clearing the other lanes.
 void hkaSplineCompressedAnimation_deinterleaveFloat(const float* data, int numTracks, int numFrames, int offset, int track,
@@ -670,7 +669,6 @@ void hkaSplineCompressedAnimation_deinterleaveFloat(const float* data, int numTr
         out[frame].setComponent<0>(value);
     }
 }
-}   // namespace ns_hkaSplineCompressedAnimation_deinterleaveFloat
 
 // @f4 0x141ec9740
 namespace ns_hkaSplineCompressedAnimation_packQuantizationTypes {
@@ -787,7 +785,6 @@ hkUint16 hkaSplineCompressedAnimation::pack16( hkReal minp, hkReal maxp, hkReal 
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141ec9860
-namespace ns_hkaSplineCompressedAnimation_packQuaternion {
 void hkaSignedQuaternion_packSignedQuaternion32(void* a, void* b);
 void hkaSignedQuaternion_packSignedQuaternion40(void* a, void* b);
 void hkaSignedQuaternion_packSignedQuaternion48(void* a, void* b);
@@ -807,10 +804,8 @@ void hkaSplineCompressedAnimation_packQuaternion(int kind, void* a, void* b)
     case 5: hkaSignedQuaternion_packSignedQuaternion128(a, b); break;
     }
 }
-}   // namespace ns_hkaSplineCompressedAnimation_packQuaternion
 
 // @f4 0x141ec98f0
-namespace ns_hkaSplineCompressedAnimation_handleEndianQuaternion {
 void hkaSignedQuaternion_handleEndianSignedQuaternion32(void* arg);
 void hkaSignedQuaternion_handleEndianSignedQuaternion40(void* arg);
 void hkaSignedQuaternion_handleEndianSignedQuaternion48(void* arg);
@@ -830,7 +825,6 @@ void hkaSplineCompressedAnimation_handleEndianQuaternion(int index, void* arg)
     case 5: hkaSignedQuaternion_handleEndianSignedQuaternion128(arg); break;
     }
 }
-}   // namespace ns_hkaSplineCompressedAnimation_handleEndianQuaternion
 
 // @f4 0x141ec9960
 namespace ns_hkaSplineCompressedAnimation_isStatic {
@@ -937,7 +931,6 @@ hkVector4f hkaSplineCompressedAnimation::getMax(const hkArray<hkVector4f, hkCont
 }   // namespace ns_hkaSplineCompressedAnimation_getMax
 
 // @f4 0x141ec9b00
-namespace ns_hkaSplineCompressedAnimation_handleEndian {
 void hkaSplineCompressedAnimation_handleEndianScalar(uint8_t, uint32_t, uint8_t * *);
 void hkaSplineCompressedAnimation_handleEndianRotation(uint8_t, uint32_t, uint8_t * *);
 
@@ -961,7 +954,6 @@ void hkaSplineCompressedAnimation_handleEndian(uint8_t *self)
         *(uint32_t *)&((fields::hkaSplineCompressedAnimation *)self)->m_endian = 0;
     }
 }
-}   // namespace ns_hkaSplineCompressedAnimation_handleEndian
 
 // @f4 0x141ec9c40
 namespace ns_hkaSplineCompressedAnimation_reverseEndian {
@@ -989,7 +981,6 @@ void hkaSplineCompressedAnimation::reverseEndian(int bytes, unsigned char*& data
 }   // namespace ns_hkaSplineCompressedAnimation_reverseEndian
 
 // @f4 0x141ec9cf0
-namespace ns_hkaSplineCompressedAnimation_handleEndianScalar {
 int hkaSplineCompressedAnimation_handleEndianKnots(uint8_t flag, void* arg);
 void hkaSplineCompressedAnimation_handleEndianScalarControlPoints(uint8_t flag, int value, int count, void* out);
 
@@ -1003,10 +994,8 @@ void hkaSplineCompressedAnimation_handleEndianScalar(uint8_t flag, int count, ui
 
     *out = (*out + 3) & ~(uint64_t)3;
 }
-}   // namespace ns_hkaSplineCompressedAnimation_handleEndianScalar
 
 // @f4 0x141ec9d50
-namespace ns_hkaSplineCompressedAnimation_handleEndianRotation {
 int hkaSplineCompressedAnimation_handleEndianKnots(uint8_t flag, void* arg);
 void hkaSplineCompressedAnimation_handleEndianRotationControlPoints(uint8_t flag, int value, int count, void* out);
 
@@ -1020,7 +1009,6 @@ void hkaSplineCompressedAnimation_handleEndianRotation(uint8_t flag, int count, 
 
     *out = (*out + 3) & ~(uint64_t)3;
 }
-}   // namespace ns_hkaSplineCompressedAnimation_handleEndianRotation
 
 // @f4 0x141ec9db0
 namespace ns_hkaSplineCompressedAnimation_handleEndianKnots {

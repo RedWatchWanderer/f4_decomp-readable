@@ -258,7 +258,6 @@ void quadSinCos(__m128 inX, __m128& s, __m128& c) {
 }   // namespace ns_hkMath_quadSinCos_hkaLookAtIkSolver
 
 // @f4 0x142035ac0
-namespace ns_hkMath_quadAsin_hkaLookAtIkSolver {
 // src: hkMath_quadAsin_hkaLookAtIkSolver (248 B, weak-key family 6068755f4a10a7ec, 5 open members; members differ only in the
 // six polynomial constants, which sit in one 96-byte table per function).
 //
@@ -313,7 +312,6 @@ extern "C" __m128 hkMath_quadAsin_hkaLookAtIkSolver(const __m128* apIn)
 
     return _mm_xor_ps(vResult, vSign);
 }
-}   // namespace ns_hkMath_quadAsin_hkaLookAtIkSolver
 
 // @f4 0x142035bc0
 namespace ns_hkMath_quadAcos_hkaLookAtIkSolver {

@@ -889,11 +889,9 @@ SettingT<GameSettingCollection> sTerminalActivateText("sTerminalActivateText", "
 }   // namespace ns_atexit_sTerminalActivateText
 
 // @f4 0x142b63960
-namespace ns_atexit_sTerminalHeader {
 // src: PC_PDB_2019 0x1429c2df0: sTerminalHeader. One definition, two functions: its dynamic initializer 0x1429c2df0 and its atexit
 // destructor 0x142b63960.
 SettingT<GameSettingCollection> sTerminalHeader("sTerminalHeader", "Welcome to ROBCO Industries");
-}   // namespace ns_atexit_sTerminalHeader
 
 // @f4 0x142b639a0
 namespace ns_atexit_sTreeFactory_BGSTerminal {

@@ -252,8 +252,6 @@ SettingT<INISettingCollection> sSaveGameFaceScreenshotName("sSaveGameFaceScreens
 }   // namespace ns_atexit_sSaveGameFaceScreenshotName
 
 // @f4 0x142bd82a0
-namespace ns_atexit_sSaveGameScreenshotName {
 // src: PC_PDB_2019 0x142a9cb80: sSaveGameScreenshotName. One definition, two functions: its dynamic initializer 0x142a9cb80 and its atexit
 // destructor 0x142bd82a0.
 SettingT<INISettingCollection> sSaveGameScreenshotName("sSaveGameScreenshotName", "BGSSaveLoadHeader_Screenshot");
-}   // namespace ns_atexit_sSaveGameScreenshotName

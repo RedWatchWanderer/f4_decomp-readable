@@ -327,11 +327,9 @@ SettingT<INISettingCollection> fBackgroundScreenLight3Z("fBackgroundScreenLight3
 }   // namespace ns_init_fBackgroundScreenLight3Z
 
 // @f4 0x142bf5bc0
-namespace ns_atexit_fBackgroundScreenLight2DiffuseColorB {
 // src: PC_PDB_2019 0x142acfc00: fBackgroundScreenLight2DiffuseColorB. One definition, two functions: its dynamic initializer 0x142acfc00 and its atexit
 // destructor 0x142bf5bc0.
 SettingT<INISettingCollection> fBackgroundScreenLight2DiffuseColorB("fBackgroundScreenLight2DiffuseColorB:Interface", 0.8f);
-}   // namespace ns_atexit_fBackgroundScreenLight2DiffuseColorB
 
 // @f4 0x142bf5c00
 namespace ns_atexit_fBackgroundScreenLight2DiffuseColorG {
@@ -341,11 +339,9 @@ SettingT<INISettingCollection> fBackgroundScreenLight2DiffuseColorG("fBackground
 }   // namespace ns_atexit_fBackgroundScreenLight2DiffuseColorG
 
 // @f4 0x142bf5c40
-namespace ns_atexit_fBackgroundScreenLight2DiffuseColorR {
 // src: PC_PDB_2019 0x142acfce0: fBackgroundScreenLight2DiffuseColorR. One definition, two functions: its dynamic initializer 0x142acfce0 and its atexit
 // destructor 0x142bf5c40.
 SettingT<INISettingCollection> fBackgroundScreenLight2DiffuseColorR("fBackgroundScreenLight2DiffuseColorR:Interface", 0.7f);
-}   // namespace ns_atexit_fBackgroundScreenLight2DiffuseColorR
 
 // @f4 0x142bf5c80
 namespace ns_atexit_fBackgroundScreenLight2DimmerValue {
@@ -355,11 +351,9 @@ SettingT<INISettingCollection> fBackgroundScreenLight2DimmerValue("fBackgroundSc
 }   // namespace ns_atexit_fBackgroundScreenLight2DimmerValue
 
 // @f4 0x142bf5cc0
-namespace ns_atexit_fBackgroundScreenLight2Radius {
 // src: PC_PDB_2019 0x142acfdc0: fBackgroundScreenLight2Radius. One definition, two functions: its dynamic initializer 0x142acfdc0 and its atexit
 // destructor 0x142bf5cc0.
 SettingT<INISettingCollection> fBackgroundScreenLight2Radius("fBackgroundScreenLight2Radius:Interface", 1024.0f);
-}   // namespace ns_atexit_fBackgroundScreenLight2Radius
 
 // @f4 0x142bf5d00
 namespace ns_atexit_fBackgroundScreenLight2X {
@@ -369,11 +363,9 @@ SettingT<INISettingCollection> fBackgroundScreenLight2X("fBackgroundScreenLight2
 }   // namespace ns_atexit_fBackgroundScreenLight2X
 
 // @f4 0x142bf5d40
-namespace ns_atexit_fBackgroundScreenLight2Y {
 // src: PC_PDB_2019 0x142acfea0: fBackgroundScreenLight2Y. One definition, two functions: its dynamic initializer 0x142acfea0 and its atexit
 // destructor 0x142bf5d40.
 SettingT<INISettingCollection> fBackgroundScreenLight2Y("fBackgroundScreenLight2Y:Interface", 96.0f);
-}   // namespace ns_atexit_fBackgroundScreenLight2Y
 
 // @f4 0x142bf5d80
 namespace ns_atexit_fBackgroundScreenLight2Z {
@@ -383,11 +375,9 @@ SettingT<INISettingCollection> fBackgroundScreenLight2Z("fBackgroundScreenLight2
 }   // namespace ns_atexit_fBackgroundScreenLight2Z
 
 // @f4 0x142bf5dc0
-namespace ns_atexit_fBackgroundScreenLight3DiffuseColorB {
 // src: PC_PDB_2019 0x142acff80: fBackgroundScreenLight3DiffuseColorB. One definition, two functions: its dynamic initializer 0x142acff80 and its atexit
 // destructor 0x142bf5dc0.
 SettingT<INISettingCollection> fBackgroundScreenLight3DiffuseColorB("fBackgroundScreenLight3DiffuseColorB:Interface", 1.0f);
-}   // namespace ns_atexit_fBackgroundScreenLight3DiffuseColorB
 
 // @f4 0x142bf5e00
 namespace ns_atexit_fBackgroundScreenLight3DiffuseColorG {
@@ -397,11 +387,9 @@ SettingT<INISettingCollection> fBackgroundScreenLight3DiffuseColorG("fBackground
 }   // namespace ns_atexit_fBackgroundScreenLight3DiffuseColorG
 
 // @f4 0x142bf5e40
-namespace ns_atexit_fBackgroundScreenLight3DiffuseColorR {
 // src: PC_PDB_2019 0x142ad0060: fBackgroundScreenLight3DiffuseColorR. One definition, two functions: its dynamic initializer 0x142ad0060 and its atexit
 // destructor 0x142bf5e40.
 SettingT<INISettingCollection> fBackgroundScreenLight3DiffuseColorR("fBackgroundScreenLight3DiffuseColorR:Interface", 1.0f);
-}   // namespace ns_atexit_fBackgroundScreenLight3DiffuseColorR
 
 // @f4 0x142bf5e80
 namespace ns_atexit_fBackgroundScreenLight3DimmerValue {
@@ -411,11 +399,9 @@ SettingT<INISettingCollection> fBackgroundScreenLight3DimmerValue("fBackgroundSc
 }   // namespace ns_atexit_fBackgroundScreenLight3DimmerValue
 
 // @f4 0x142bf5ec0
-namespace ns_atexit_fBackgroundScreenLight3Radius {
 // src: PC_PDB_2019 0x142ad0140: fBackgroundScreenLight3Radius. One definition, two functions: its dynamic initializer 0x142ad0140 and its atexit
 // destructor 0x142bf5ec0.
 SettingT<INISettingCollection> fBackgroundScreenLight3Radius("fBackgroundScreenLight3Radius:Interface", 1024.0f);
-}   // namespace ns_atexit_fBackgroundScreenLight3Radius
 
 // @f4 0x142bf5f00
 namespace ns_atexit_fBackgroundScreenLight3X {
@@ -425,11 +411,9 @@ SettingT<INISettingCollection> fBackgroundScreenLight3X("fBackgroundScreenLight3
 }   // namespace ns_atexit_fBackgroundScreenLight3X
 
 // @f4 0x142bf5f40
-namespace ns_atexit_fBackgroundScreenLight3Y {
 // src: PC_PDB_2019 0x142ad0220: fBackgroundScreenLight3Y. One definition, two functions: its dynamic initializer 0x142ad0220 and its atexit
 // destructor 0x142bf5f40.
 SettingT<INISettingCollection> fBackgroundScreenLight3Y("fBackgroundScreenLight3Y:Interface", -160.0f);
-}   // namespace ns_atexit_fBackgroundScreenLight3Y
 
 // @f4 0x142bf5f80
 namespace ns_atexit_fBackgroundScreenLight3Z {
@@ -439,11 +423,9 @@ SettingT<INISettingCollection> fBackgroundScreenLight3Z("fBackgroundScreenLight3
 }   // namespace ns_atexit_fBackgroundScreenLight3Z
 
 // @f4 0x142bf5fc0
-namespace ns_atexit_fBackgroundScreenLightDiffuseColorB {
 // src: PC_PDB_2019 0x142ad0300: fBackgroundScreenLightDiffuseColorB. One definition, two functions: its dynamic initializer 0x142ad0300 and its atexit
 // destructor 0x142bf5fc0.
 SettingT<INISettingCollection> fBackgroundScreenLightDiffuseColorB("fBackgroundScreenLightDiffuseColorB:Interface", 0.82f);
-}   // namespace ns_atexit_fBackgroundScreenLightDiffuseColorB
 
 // @f4 0x142bf6000
 namespace ns_atexit_fBackgroundScreenLightDiffuseColorG {
@@ -453,11 +435,9 @@ SettingT<INISettingCollection> fBackgroundScreenLightDiffuseColorG("fBackgroundS
 }   // namespace ns_atexit_fBackgroundScreenLightDiffuseColorG
 
 // @f4 0x142bf6040
-namespace ns_atexit_fBackgroundScreenLightDiffuseColorR {
 // src: PC_PDB_2019 0x142ad03e0: fBackgroundScreenLightDiffuseColorR. One definition, two functions: its dynamic initializer 0x142ad03e0 and its atexit
 // destructor 0x142bf6040.
 SettingT<INISettingCollection> fBackgroundScreenLightDiffuseColorR("fBackgroundScreenLightDiffuseColorR:Interface", 0.96f);
-}   // namespace ns_atexit_fBackgroundScreenLightDiffuseColorR
 
 // @f4 0x142bf6080
 namespace ns_atexit_fBackgroundScreenLightDimmerValue {
@@ -467,11 +447,9 @@ SettingT<INISettingCollection> fBackgroundScreenLightDimmerValue("fBackgroundScr
 }   // namespace ns_atexit_fBackgroundScreenLightDimmerValue
 
 // @f4 0x142bf60c0
-namespace ns_atexit_fBackgroundScreenLightRadius {
 // src: PC_PDB_2019 0x142ad04c0: fBackgroundScreenLightRadius. One definition, two functions: its dynamic initializer 0x142ad04c0 and its atexit
 // destructor 0x142bf60c0.
 SettingT<INISettingCollection> fBackgroundScreenLightRadius("fBackgroundScreenLightRadius:Interface", 1500.0f);
-}   // namespace ns_atexit_fBackgroundScreenLightRadius
 
 // @f4 0x142bf6100
 namespace ns_atexit_fBackgroundScreenLightX {
@@ -481,11 +459,9 @@ SettingT<INISettingCollection> fBackgroundScreenLightX("fBackgroundScreenLightX:
 }   // namespace ns_atexit_fBackgroundScreenLightX
 
 // @f4 0x142bf6140
-namespace ns_atexit_fBackgroundScreenLightY {
 // src: PC_PDB_2019 0x142ad05a0: fBackgroundScreenLightY. One definition, two functions: its dynamic initializer 0x142ad05a0 and its atexit
 // destructor 0x142bf6140.
 SettingT<INISettingCollection> fBackgroundScreenLightY("fBackgroundScreenLightY:Interface", -160.0f);
-}   // namespace ns_atexit_fBackgroundScreenLightY
 
 // @f4 0x142bf6180
 namespace ns_atexit_fBackgroundScreenLightZ {
@@ -495,11 +471,9 @@ SettingT<INISettingCollection> fBackgroundScreenLightZ("fBackgroundScreenLightZ:
 }   // namespace ns_atexit_fBackgroundScreenLightZ
 
 // @f4 0x142bf61c0
-namespace ns_atexit_fLockpickLightDiffuseColorB {
 // src: PC_PDB_2019 0x142ad0680: fLockpickLightDiffuseColorB. One definition, two functions: its dynamic initializer 0x142ad0680 and its atexit
 // destructor 0x142bf61c0.
 SettingT<INISettingCollection> fLockpickLightDiffuseColorB("fLockpickLightDiffuseColorB:Interface", 0.83f);
-}   // namespace ns_atexit_fLockpickLightDiffuseColorB
 
 // @f4 0x142bf6200
 namespace ns_atexit_fLockpickLightDiffuseColorG {
@@ -509,11 +483,9 @@ SettingT<INISettingCollection> fLockpickLightDiffuseColorG("fLockpickLightDiffus
 }   // namespace ns_atexit_fLockpickLightDiffuseColorG
 
 // @f4 0x142bf6240
-namespace ns_atexit_fLockpickLightDiffuseColorR {
 // src: PC_PDB_2019 0x142ad0760: fLockpickLightDiffuseColorR. One definition, two functions: its dynamic initializer 0x142ad0760 and its atexit
 // destructor 0x142bf6240.
 SettingT<INISettingCollection> fLockpickLightDiffuseColorR("fLockpickLightDiffuseColorR:Interface", 0.98f);
-}   // namespace ns_atexit_fLockpickLightDiffuseColorR
 
 // @f4 0x142bf6280
 namespace ns_atexit_fLockpickLightDimmerValue {
@@ -523,11 +495,9 @@ SettingT<INISettingCollection> fLockpickLightDimmerValue("fLockpickLightDimmerVa
 }   // namespace ns_atexit_fLockpickLightDimmerValue
 
 // @f4 0x142bf62c0
-namespace ns_atexit_fLockpickLightRadius {
 // src: PC_PDB_2019 0x142ad0840: fLockpickLightRadius. One definition, two functions: its dynamic initializer 0x142ad0840 and its atexit
 // destructor 0x142bf62c0.
 SettingT<INISettingCollection> fLockpickLightRadius("fLockpickLightRadius:Interface", 400.0f);
-}   // namespace ns_atexit_fLockpickLightRadius
 
 // @f4 0x142bf6300
 namespace ns_atexit_fLockpickLightX {
@@ -537,11 +507,9 @@ SettingT<INISettingCollection> fLockpickLightX("fLockpickLightX:Interface", 100.
 }   // namespace ns_atexit_fLockpickLightX
 
 // @f4 0x142bf6340
-namespace ns_atexit_fLockpickLightY {
 // src: PC_PDB_2019 0x142ad0920: fLockpickLightY. One definition, two functions: its dynamic initializer 0x142ad0920 and its atexit
 // destructor 0x142bf6340.
 SettingT<INISettingCollection> fLockpickLightY("fLockpickLightY:Interface", 1000.0f);
-}   // namespace ns_atexit_fLockpickLightY
 
 // @f4 0x142bf6380
 namespace ns_atexit_fLockpickLightZ {
@@ -551,11 +519,9 @@ SettingT<INISettingCollection> fLockpickLightZ("fLockpickLightZ:Interface", 100.
 }   // namespace ns_atexit_fLockpickLightZ
 
 // @f4 0x142bf63c0
-namespace ns_atexit_fUIRaceSexLight2DiffuseColorB {
 // src: PC_PDB_2019 0x142ad0a00: fUIRaceSexLight2DiffuseColorB. One definition, two functions: its dynamic initializer 0x142ad0a00 and its atexit
 // destructor 0x142bf63c0.
 SettingT<INISettingCollection> fUIRaceSexLight2DiffuseColorB("fUIRaceSexLight2DiffuseColorB:Interface", 0.83f);
-}   // namespace ns_atexit_fUIRaceSexLight2DiffuseColorB
 
 // @f4 0x142bf6400
 namespace ns_atexit_fUIRaceSexLight2DiffuseColorG {
@@ -565,11 +531,9 @@ SettingT<INISettingCollection> fUIRaceSexLight2DiffuseColorG("fUIRaceSexLight2Di
 }   // namespace ns_atexit_fUIRaceSexLight2DiffuseColorG
 
 // @f4 0x142bf6440
-namespace ns_atexit_fUIRaceSexLight2DiffuseColorR {
 // src: PC_PDB_2019 0x142ad0ae0: fUIRaceSexLight2DiffuseColorR. One definition, two functions: its dynamic initializer 0x142ad0ae0 and its atexit
 // destructor 0x142bf6440.
 SettingT<INISettingCollection> fUIRaceSexLight2DiffuseColorR("fUIRaceSexLight2DiffuseColorR:Interface", 0.98f);
-}   // namespace ns_atexit_fUIRaceSexLight2DiffuseColorR
 
 // @f4 0x142bf6480
 namespace ns_atexit_fUIRaceSexLight2DimmerValue {
@@ -579,11 +543,9 @@ SettingT<INISettingCollection> fUIRaceSexLight2DimmerValue("fUIRaceSexLight2Dimm
 }   // namespace ns_atexit_fUIRaceSexLight2DimmerValue
 
 // @f4 0x142bf64c0
-namespace ns_atexit_fUIRaceSexLight2Radius {
 // src: PC_PDB_2019 0x142ad0bc0: fUIRaceSexLight2Radius. One definition, two functions: its dynamic initializer 0x142ad0bc0 and its atexit
 // destructor 0x142bf64c0.
 SettingT<INISettingCollection> fUIRaceSexLight2Radius("fUIRaceSexLight2Radius:Interface", 1400.0f);
-}   // namespace ns_atexit_fUIRaceSexLight2Radius
 
 // @f4 0x142bf6500
 namespace ns_atexit_fUIRaceSexLight2X {
@@ -593,11 +555,9 @@ SettingT<INISettingCollection> fUIRaceSexLight2X("fUIRaceSexLight2X:Interface", 
 }   // namespace ns_atexit_fUIRaceSexLight2X
 
 // @f4 0x142bf6540
-namespace ns_atexit_fUIRaceSexLight2Y {
 // src: PC_PDB_2019 0x142ad0ca0: fUIRaceSexLight2Y. One definition, two functions: its dynamic initializer 0x142ad0ca0 and its atexit
 // destructor 0x142bf6540.
 SettingT<INISettingCollection> fUIRaceSexLight2Y("fUIRaceSexLight2Y:Interface", 150.0f);
-}   // namespace ns_atexit_fUIRaceSexLight2Y
 
 // @f4 0x142bf6580
 namespace ns_atexit_fUIRaceSexLight2Z {
@@ -607,11 +567,9 @@ SettingT<INISettingCollection> fUIRaceSexLight2Z("fUIRaceSexLight2Z:Interface", 
 }   // namespace ns_atexit_fUIRaceSexLight2Z
 
 // @f4 0x142bf65c0
-namespace ns_atexit_fUIRaceSexLightDiffuseColorB {
 // src: PC_PDB_2019 0x142ad0d80: fUIRaceSexLightDiffuseColorB. One definition, two functions: its dynamic initializer 0x142ad0d80 and its atexit
 // destructor 0x142bf65c0.
 SettingT<INISettingCollection> fUIRaceSexLightDiffuseColorB("fUIRaceSexLightDiffuseColorB:Interface", 0.83f);
-}   // namespace ns_atexit_fUIRaceSexLightDiffuseColorB
 
 // @f4 0x142bf6600
 namespace ns_atexit_fUIRaceSexLightDiffuseColorG {
@@ -621,11 +579,9 @@ SettingT<INISettingCollection> fUIRaceSexLightDiffuseColorG("fUIRaceSexLightDiff
 }   // namespace ns_atexit_fUIRaceSexLightDiffuseColorG
 
 // @f4 0x142bf6640
-namespace ns_atexit_fUIRaceSexLightDiffuseColorR {
 // src: PC_PDB_2019 0x142ad0e60: fUIRaceSexLightDiffuseColorR. One definition, two functions: its dynamic initializer 0x142ad0e60 and its atexit
 // destructor 0x142bf6640.
 SettingT<INISettingCollection> fUIRaceSexLightDiffuseColorR("fUIRaceSexLightDiffuseColorR:Interface", 0.98f);
-}   // namespace ns_atexit_fUIRaceSexLightDiffuseColorR
 
 // @f4 0x142bf6680
 namespace ns_atexit_fUIRaceSexLightDimmerValue {
@@ -635,11 +591,9 @@ SettingT<INISettingCollection> fUIRaceSexLightDimmerValue("fUIRaceSexLightDimmer
 }   // namespace ns_atexit_fUIRaceSexLightDimmerValue
 
 // @f4 0x142bf66c0
-namespace ns_atexit_fUIRaceSexLightRadius {
 // src: PC_PDB_2019 0x142ad0f40: fUIRaceSexLightRadius. One definition, two functions: its dynamic initializer 0x142ad0f40 and its atexit
 // destructor 0x142bf66c0.
 SettingT<INISettingCollection> fUIRaceSexLightRadius("fUIRaceSexLightRadius:Interface", 1400.0f);
-}   // namespace ns_atexit_fUIRaceSexLightRadius
 
 // @f4 0x142bf6700
 namespace ns_atexit_fUIRaceSexLightX {
@@ -649,11 +603,9 @@ SettingT<INISettingCollection> fUIRaceSexLightX("fUIRaceSexLightX:Interface", 0.
 }   // namespace ns_atexit_fUIRaceSexLightX
 
 // @f4 0x142bf6740
-namespace ns_atexit_fUIRaceSexLightY {
 // src: PC_PDB_2019 0x142ad1020: fUIRaceSexLightY. One definition, two functions: its dynamic initializer 0x142ad1020 and its atexit
 // destructor 0x142bf6740.
 SettingT<INISettingCollection> fUIRaceSexLightY("fUIRaceSexLightY:Interface", 600.0f);
-}   // namespace ns_atexit_fUIRaceSexLightY
 
 // @f4 0x142bf6780
 namespace ns_atexit_fUIRaceSexLightZ {

@@ -78,12 +78,10 @@ void hkbRagdollModifierUtils::setRealTrackData(hkbGeneratorOutput& output, int t
 }   // namespace ns_hkbRagdollModifierUtils_setRealTrackData
 
 // @f4 0x141fcd350
-namespace ns_hkMath_min2_int_int_hkbRagdollModifierUtils {
 int hkMath_min2_int_int_hkbRagdollModifierUtils(int apArg1, int apArg2)
 {
     return (apArg1 < apArg2 ? apArg1 : apArg2);
 }
-}   // namespace ns_hkMath_min2_int_int_hkbRagdollModifierUtils
 
 // @f4 0x141fcd360
 namespace ns_hkEnum_hkbGeneratorOutput_TrackTypes_signed_char_ctor {
@@ -112,7 +110,6 @@ void* Obj::hkFlags_hkbGeneratorOutput_TrackFlags_signed_char_ctor()
 }   // namespace ns_hkFlags_hkbGeneratorOutput_TrackFlags_signed_char_ctor
 
 // @f4 0x141fcd380
-namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_ctor {
 void hkMapBase_ctor_uint64(void*);
 
 void* hkPointerMap_int_int_hkContainerHeapAllocator_ctor(void* apArg1)
@@ -120,10 +117,8 @@ void* hkPointerMap_int_int_hkContainerHeapAllocator_ctor(void* apArg1)
     hkMapBase_ctor_uint64(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_ctor
 
 // @f4 0x141fcd3b0
-namespace ns_hkbRealToIntMap_ctor {
 void hkMapBase_ctor_uint64(void*);
 
 void* hkbRealToIntMap_ctor(void* apArg1)
@@ -131,10 +126,8 @@ void* hkbRealToIntMap_ctor(void* apArg1)
     hkMapBase_ctor_uint64(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkbRealToIntMap_ctor
 
 // @f4 0x141fcd3d0
-namespace ns_hkbRealToIntMap_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -144,7 +137,6 @@ void hkbRealToIntMap_dtor(void* apArg1)
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkbRealToIntMap_dtor
 
 // @f4 0x141fcd460
 namespace ns_hkbRealToIntMap_hasKey {

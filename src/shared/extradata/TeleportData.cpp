@@ -1201,7 +1201,6 @@ void DoorTeleportData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }   // namespace ns_DoorTeleportData_SaveGame
 
 // @f4 0x1400e0840
-namespace ns_DoorTeleportData_LoadGame {
 extern void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* data, unsigned int size, unsigned int alignment);
 extern void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void* stream, void* reference);
 // src: reasoned name; streams two three-component vectors, a flag, and a reference.
@@ -1213,7 +1212,6 @@ void SerializeVectorPairRecord(void* record, void* stream)
     BGSLoadGameBuffer_LoadDataEndian(stream, state + 0x24, 1, 1);
     BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(stream, state + 8);
 }
-}   // namespace ns_DoorTeleportData_LoadGame
 
 // @f4 0x1400e08c0
 namespace ns_TeleportData_lambda_a911ac0a_operator_call {
@@ -1268,7 +1266,6 @@ bool TeleportData_lambda_a96b4eef_operator_call(void* context, ManagedObject* co
 }   // namespace ns_TeleportData_lambda_a96b4eef_operator_call
 
 // @f4 0x1400e0a20
-namespace ns_TeleportData_lambda_a96b4eef_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1285,7 +1282,6 @@ bool TeleportData_lambda_a96b4eef_helper_func_cdecl(ManagedObject* const& object
     }
     return true;
 }
-}   // namespace ns_TeleportData_lambda_a96b4eef_helper_func_cdecl
 
 // @f4 0x1400e0aa0
 namespace ns_TeleportData_lambda_71303cf9_operator_call {
@@ -1392,14 +1388,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Telepo
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TeleportData
 
 // @f4 0x1429a77a0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TeleportData {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TeleportData(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TeleportData
 
 // @f4 0x1429a77b0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportData {
@@ -1432,14 +1426,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportData(
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportData
 
 // @f4 0x1429a77e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TeleportData {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TeleportData;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TeleportData(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TeleportData);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TeleportData
 
 // @f4 0x1429a77f0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TeleportData {
@@ -1505,13 +1497,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportDat
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportData
 
 // @f4 0x142b552a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TeleportData {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TeleportData()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TeleportData
 
 // @f4 0x142b552b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportData {

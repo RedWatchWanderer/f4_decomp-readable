@@ -710,7 +710,6 @@ Object* Scaleform_Render_Text_Style_ctor(Object* apThis)
 }   // namespace ns_Scaleform_Render_Text_Style_ctor
 
 // @f4 0x1424541d0
-namespace ns_Scaleform_GFx_Text_StyleKey_ctor_Text_StyleSheet {
 void Scaleform_StringLH_CopyConstructHelper(uint32_t*, uint32_t*);
 
 void* Scaleform_GFx_Text_StyleKey_ctor_Text_StyleSheet(void* apArg1, void* apArg2)
@@ -721,10 +720,8 @@ void* Scaleform_GFx_Text_StyleKey_ctor_Text_StyleSheet(void* apArg1, void* apArg
     *(void**)((uint8_t*)apArg1 + 0x10) = *(void**)((uint8_t*)apArg2 + 0x10);
     return apArg1;
 }
-}   // namespace ns_Scaleform_GFx_Text_StyleKey_ctor_Text_StyleSheet
 
 // @f4 0x142454360
-namespace ns_Scaleform_Render_Text_Style_dtor {
 extern "C" {
     void Scaleform_Render_Text_ParagraphFormat_dtor(void* param);
     void Scaleform_Render_Text_TextFormat_dtor(void* param);
@@ -734,7 +731,6 @@ void Scaleform_Render_Text_Style_dtor(void* self) {
     Scaleform_Render_Text_ParagraphFormat_dtor((uint8_t*)self + 0x50);
     Scaleform_Render_Text_TextFormat_dtor(self);
 }
-}   // namespace ns_Scaleform_Render_Text_Style_dtor
 
 // @f4 0x142454380
 namespace ns_Scaleform_GFx_Text_StyleManager_dtor {
@@ -847,7 +843,6 @@ void Scaleform_HashNode_operator_assign_GFx_Text_StyleKey_Render_Style_StyleHash
 }   // namespace ns_Scaleform_HashNode_operator_assign_GFx_Text_StyleKey_Render_Style_StyleHashFunc_NodeRef
 
 // @f4 0x142454460
-namespace ns_Scaleform_GFx_Text_StyleKey_operator_assign {
 void Scaleform_String_operator_assign_SF_String(uint32_t*, uint32_t*);
 
 void* Scaleform_GFx_Text_StyleKey_operator_assign(void* apArg1, void* apArg2)
@@ -858,7 +853,6 @@ void* Scaleform_GFx_Text_StyleKey_operator_assign(void* apArg1, void* apArg2)
     *(void**)((uint8_t*)apArg1 + 0x10) = *(void**)((uint8_t*)apArg2 + 0x10);
     return apArg1;
 }
-}   // namespace ns_Scaleform_GFx_Text_StyleKey_operator_assign
 
 // @f4 0x142454570
 namespace ns_Scaleform_GFx_Text_CSSHandler_wchar_t_scalar_deleting_dtor {
@@ -881,7 +875,6 @@ UnkObject *Scaleform_GFx_Text_CSSHandler_wchar_t_scalar_deleting_dtor(UnkObject 
 }   // namespace ns_Scaleform_GFx_Text_CSSHandler_wchar_t_scalar_deleting_dtor
 
 // @f4 0x1424545a0
-namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_scalar_deleting_dtor {
 extern void* Scaleform_GFx_Text_CSSHandler_wchar_t_vftable[];
 void FreeDefaultAlignedAllocation(void* apMemory);
 
@@ -892,7 +885,6 @@ void** Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_scalar_deleting_dtor(vo
 		FreeDefaultAlignedAllocation(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_scalar_deleting_dtor
 
 // @f4 0x1424545d0
 namespace ns_Scaleform_Render_Text_Style_scalar_deleting_dtor {
@@ -921,7 +913,6 @@ extern "C" Cls* Scaleform_Render_Text_Style_scalar_deleting_dtor(Cls* self, uint
 }   // namespace ns_Scaleform_Render_Text_Style_scalar_deleting_dtor
 
 // @f4 0x142454620
-namespace ns_Scaleform_Hash_Add_Text {
 uint64_t Scaleform_HashSetBase_add_StyleKey(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t Scaleform_Hash_Add_Text(uint64_t self, uint64_t key, uint64_t value)
@@ -937,7 +928,6 @@ uint64_t Scaleform_Hash_Add_Text(uint64_t self, uint64_t key, uint64_t value)
     const uint64_t callResult1 = Scaleform_HashSetBase_add_StyleKey(self, self, reinterpret_cast<uintptr_t>(&localState1), value1);
     return callResult1;
 }
-}   // namespace ns_Scaleform_Hash_Add_Text
 
 // @f4 0x142454650
 namespace ns_Scaleform_GFx_Text_StyleManager_AddStyle {
@@ -3130,7 +3120,6 @@ void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleMarginRight(Callbac
 }   // namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleMarginRight
 
 // @f4 0x142455ec0
-namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleTextAlign {
 int Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(wchar_t *, char *, uint64_t);
 
 void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleTextAlign(uint8_t *self, uint8_t *styles,uint8_t *value)
@@ -3226,7 +3215,6 @@ void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleTextAlign(uint8_t *
     }
     return;
 }
-}   // namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleTextAlign
 
 // @f4 0x142456080
 namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleTextDecoration {
@@ -3431,7 +3419,6 @@ namespace Text {
 }   // namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleTextIndent
 
 // @f4 0x142456270
-namespace ns_Scaleform_GFx_Text_CSSTokenizer_wchar_t_IsAlpha {
 extern uint16_t Scaleform_UnicodeAlphaBits[];
 
 uint32_t Scaleform_GFx_Text_CSSTokenizer_wchar_t_IsAlpha(void* object, uint16_t value)
@@ -3446,10 +3433,8 @@ uint32_t Scaleform_GFx_Text_CSSTokenizer_wchar_t_IsAlpha(void* object, uint16_t 
     uint32_t bits = Scaleform_UnicodeAlphaBits[kind + field];
     return (bits & (1u << index)) != 0;
 }
-}   // namespace ns_Scaleform_GFx_Text_CSSTokenizer_wchar_t_IsAlpha
 
 // @f4 0x1424562c0
-namespace ns_Scaleform_GFx_Text_CSSTokenizer_wchar_t_IsDigit {
 extern uint16_t Scaleform_UnicodeDigitBits[];
 
 uint32_t Scaleform_GFx_Text_CSSTokenizer_wchar_t_IsDigit(void* object, uint16_t value)
@@ -3464,36 +3449,28 @@ uint32_t Scaleform_GFx_Text_CSSTokenizer_wchar_t_IsDigit(void* object, uint16_t 
     uint32_t bits = Scaleform_UnicodeDigitBits[kind + field];
     return (bits & (1u << index)) != 0;
 }
-}   // namespace ns_Scaleform_GFx_Text_CSSTokenizer_wchar_t_IsDigit
 
 // @f4 0x142456310
-namespace ns_Scaleform_HashsetNodeEntry_IsEndOfChain_Text {
 bool Scaleform_HashsetNodeEntry_IsEndOfChain_Text(const uint64_t* self)
 {
     return *self == 0xffffffffffffffffULL;
 }
-}   // namespace ns_Scaleform_HashsetNodeEntry_IsEndOfChain_Text
 
 // @f4 0x142456320
-namespace ns_Scaleform_ConstructorMov_Scaleform_Render_Text_Style_IsMovable {
 // Always true (a trivial override).
 bool Scaleform_ConstructorMov_Scaleform_Render_Text_Style_IsMovable()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_Text_Style_IsMovable
 
 // @f4 0x142456330
-namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_Text_CSSToken_wchar_t_IsMovable {
 // Always true (a trivial override).
 bool Scaleform_ConstructorMov_Scaleform_GFx_Text_CSSToken_wchar_t_IsMovable()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_Text_CSSToken_wchar_t_IsMovable
 
 // @f4 0x142456340
-namespace ns_Scaleform_GFx_Text_CSSTokenizer_wchar_t_IsSpace {
 // The two-level bit table.  src: reasoned name
 extern "C" uint16_t Scaleform_UnicodeSpaceBits[];
 
@@ -3512,10 +3489,8 @@ int Scaleform_GFx_Text_CSSTokenizer_wchar_t_IsSpace(void* unused, uint16_t value
 
     return 0;
 }
-}   // namespace ns_Scaleform_GFx_Text_CSSTokenizer_wchar_t_IsSpace
 
 // @f4 0x142456390
-namespace ns_Scaleform_GFx_Text_CSSTokenizer_wchar_t_IsXDigit {
 extern uint16_t Scaleform_UnicodeXDigitBits[];
 
 uint32_t Scaleform_GFx_Text_CSSTokenizer_wchar_t_IsXDigit(void* object, uint16_t value)
@@ -3530,7 +3505,6 @@ uint32_t Scaleform_GFx_Text_CSSTokenizer_wchar_t_IsXDigit(void* object, uint16_t
     uint32_t bits = Scaleform_UnicodeXDigitBits[kind + field];
     return (bits & (1u << index)) != 0;
 }
-}   // namespace ns_Scaleform_GFx_Text_CSSTokenizer_wchar_t_IsXDigit
 
 // @f4 0x142456600
 namespace ns_Scaleform_GFx_Text_CSSParser_wchar_t_Parse {
@@ -3888,7 +3862,6 @@ template bool CSSParser<wchar_t>::Parse(const wchar_t*, UPInt, CSSHandler<wchar_
 }   // namespace ns_Scaleform_GFx_Text_CSSParser_wchar_t_Parse
 
 // @f4 0x1424569b0
-namespace ns_Scaleform_GFx_Text_StyleManager_ParseCSS {
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 extern "C" void* Scaleform_UTF8Util_DecodeString(void* dst, const void* src, uint64_t count);
 extern "C" bool Scaleform_GFx_Text_StyleManager_ParseCSSImpl_wchar_t(void* self, void* a, void* b);
@@ -3905,7 +3878,6 @@ extern "C" bool Scaleform_GFx_Text_StyleManager_ParseCSS(void* self, const void*
     reinterpret_cast<void(*)(void*, void*)>(vtbl2[0x60 / 8])(mgr2, buf);
     return result;
 }
-}   // namespace ns_Scaleform_GFx_Text_StyleManager_ParseCSS
 
 // @f4 0x142456a60
 namespace ns_Scaleform_ArrayData_PushBack_Style {

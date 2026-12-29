@@ -238,7 +238,6 @@ void Umbra_KDTraversal_Umbra_TraverseFilter_Umbra_NoUserData_init(Object* object
 }   // namespace ns_Umbra_KDTraversal_Umbra_TraverseFilter_Umbra_NoUserData_init
 
 // @f4 0x142904b20
-namespace ns_Umbra_KDTraversal_MultiPointTraverse_init {
 uint64_t Umbra_KDTraverseStack_unsigned_int_init(uint64_t);
 
 uint64_t Umbra_KDTraversal_MultiPointTraverse_init(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
@@ -251,7 +250,6 @@ uint64_t Umbra_KDTraversal_MultiPointTraverse_init(uint64_t arg1, uint64_t arg2,
     *reinterpret_cast<uint8_t*>(arg1 + 0x688) = 1;
     return callResult1;
 }
-}   // namespace ns_Umbra_KDTraversal_MultiPointTraverse_init
 
 // @f4 0x1429051c0
 namespace ns_Umbra_KDTraversal_Umbra_TraverseFilter_Umbra_NoUserData_next {

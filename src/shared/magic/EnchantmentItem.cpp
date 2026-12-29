@@ -1029,7 +1029,6 @@ bool EnchantmentItem_lambda_50ad5b6c_operator_call(void* context, ManagedObject*
 }   // namespace ns_EnchantmentItem_lambda_50ad5b6c_operator_call
 
 // @f4 0x140074160
-namespace ns_EnchantmentItem_lambda_50ad5b6c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1046,7 +1045,6 @@ bool EnchantmentItem_lambda_50ad5b6c_helper_func_cdecl(ManagedObject* const& obj
     }
     return true;
 }
-}   // namespace ns_EnchantmentItem_lambda_50ad5b6c_helper_func_cdecl
 
 // @f4 0x1400742e0
 namespace ns_TESFile_GetChunkDataStructStream_EnchantmentItem_Data {
@@ -1824,13 +1822,11 @@ bool HasArchetypeCategory(const EffectSetting* setting)
 }   // namespace ns_EffectSetting_IsAssociatedFormUsed
 
 // @f4 0x140074c30
-namespace ns_MagicItem_IsMedicine {
 // Always false (a trivial override).
 bool MagicItem_IsMedicine()
 {
     return false;
 }
-}   // namespace ns_MagicItem_IsMedicine
 
 // @f4 0x140074c40
 namespace ns_MagicItem_IsPoison {
@@ -2253,10 +2249,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Enchantment
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnchantmentItem
 
 // @f4 0x142b53120
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnchantmentItem {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnchantmentItem()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnchantmentItem

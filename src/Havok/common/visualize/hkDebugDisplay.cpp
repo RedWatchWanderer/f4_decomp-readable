@@ -32,7 +32,6 @@ __m128 hkMath_quadReciprocalSquareRoot_hkDebugDisplay(const Vector4* vector)
 }   // namespace ns_hkMath_quadReciprocalSquareRoot_hkDebugDisplay
 
 // @f4 0x1418e7360
-namespace ns_hkMath_quadFabs_hkDebugDisplay {
 // src: REASONED: clears the sign bit of each of the four 32-bit lanes of a vector.
 
 __m128 hkMath_quadFabs_hkDebugDisplay(const __m128& v)
@@ -40,7 +39,6 @@ __m128 hkMath_quadFabs_hkDebugDisplay(const __m128& v)
     const __m128i shifted = _mm_slli_epi32(_mm_castps_si128(v), 1);
     return _mm_castsi128_ps(_mm_srli_epi32(shifted, 1));
 }
-}   // namespace ns_hkMath_quadFabs_hkDebugDisplay
 
 // @f4 0x1418e7380
 namespace ns_hkDebugDisplay_ctor {
@@ -2437,7 +2435,6 @@ void hkDebugDisplay_operator_new(unsigned long long value)
 }   // namespace ns_hkDebugDisplay_operator_new
 
 // @f4 0x1418e9b50
-namespace ns_hkDebugDisplay_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -2451,7 +2448,6 @@ void hkDebugDisplay_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkDebugDisplay_operator_delete
 
 // @f4 0x1418e9bb0
 namespace ns_hkDebugDisplay_scalar_deleting_dtor {

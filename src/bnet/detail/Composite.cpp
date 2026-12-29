@@ -403,7 +403,6 @@ bool Object::bnet_detail_Composite_DoIsCompleted()
 }   // namespace ns_bnet_detail_Composite_DoIsCompleted
 
 // @f4 0x1425ecc80
-namespace ns_bnet_detail_Composite_DoPump {
 void bnet_detail_Composite_AppendNewJobs();
 
 void bnet_detail_Composite_DoPump(void)
@@ -411,7 +410,6 @@ void bnet_detail_Composite_DoPump(void)
     bnet_detail_Composite_AppendNewJobs();
     return;
 }
-}   // namespace ns_bnet_detail_Composite_DoPump
 
 // @f4 0x1425ecc90
 namespace ns_bnet_detail_Composite_End {

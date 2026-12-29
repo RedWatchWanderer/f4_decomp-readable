@@ -2448,7 +2448,6 @@ int RegisterExitDestructor_CategoryPrefSettingApplier()
 }   // namespace ns_init_CatPrefApplier
 
 // @f4 0x142a997b0
-namespace ns_init_CellSpaceListener {
 void atexit_CellSpaceListener();
 int atexit_atonexit(void (*fn)());
 
@@ -2458,7 +2457,6 @@ int RegisterExitDestructor_CellAcousticSpaceListener()
 {
     return atexit_atonexit(atexit_CellSpaceListener);
 }
-}   // namespace ns_init_CellSpaceListener
 
 // @f4 0x142a997c0
 namespace ns_init_CurrentRegionSounds {
@@ -3115,7 +3113,6 @@ void InitINISetting_uAudioThreadSleepTimeGameMode_Audio()
 }   // namespace ns_init_uAudioThreadSleepTimeGameMode
 
 // @f4 0x142a9a6a0
-namespace ns_init_uAudioThreadSleepTimeMenuMode {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -3136,7 +3133,6 @@ void InitINISetting_uAudioThreadSleepTimeMenuMode_Audio()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_uAudioThreadSleepTimeMenuMode);
 }
-}   // namespace ns_init_uAudioThreadSleepTimeMenuMode
 
 // @f4 0x142a9a700
 namespace ns_init_uRegionSoundsAllowedPerUpdate {

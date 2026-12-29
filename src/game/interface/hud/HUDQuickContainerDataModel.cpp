@@ -2548,7 +2548,6 @@ extern "C" bool HUDQuickContainerDataModel_lambda_ed4f5924_operator_call(Cls* se
 }   // namespace ns_HUDQuickContainerDataModel_lambda_ed4f5924_operator_call
 
 // @f4 0x140a94240
-namespace ns_HUDQuickContainerDataModel_lambda_85629900_operator_call {
 extern "C" unsigned char HUDQuickContainerDataModel_lambda_c31f32b3_operator_call(void*);
 extern "C" unsigned char HUDQuickContainerDataModel_lambda_8bbd63e6_operator_call(void*);
 extern "C" unsigned char HUDQuickContainerDataModel_lambda_ed4f5924_operator_call(void*);
@@ -2570,7 +2569,6 @@ unsigned char HUDQuickContainerDataModel_lambda_85629900_operator_call(void* sel
     if (!target[1]) target[1] = 1;
     return target[0];
 }
-}   // namespace ns_HUDQuickContainerDataModel_lambda_85629900_operator_call
 
 // @f4 0x140a942e0
 namespace ns_HUDQuickContainerDataModel_lambda_9dd40702_operator_call {
@@ -4669,7 +4667,6 @@ bool HUDQuickContainerDataModel_lambda_aa231539_operator_call(uint32_t* key, uin
 }   // namespace ns_HUDQuickContainerDataModel_lambda_aa231539_operator_call
 
 // @f4 0x140a95c10
-namespace ns_HUDQuickContainerDataModel_lambda_a15344ec_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -4680,7 +4677,6 @@ bool HUDQuickContainerDataModel_lambda_a15344ec_operator_call(uint32_t* key, uin
     }
     return false;
 }
-}   // namespace ns_HUDQuickContainerDataModel_lambda_a15344ec_operator_call
 
 // @f4 0x140a95c90
 namespace ns_HUDQuickContainerDataModel_lambda_75442c76_operator_call {
@@ -4843,7 +4839,6 @@ bool HUDQuickContainerDataModel_lambda_127c4e59_operator_call(void*, void** hand
 }   // namespace ns_HUDQuickContainerDataModel_lambda_127c4e59_operator_call
 
 // @f4 0x140a95f90
-namespace ns_HUDQuickContainerDataModel_lambda_127c4e59_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* manager, void* object);
 
@@ -4852,7 +4847,6 @@ bool HUDQuickContainerDataModel_lambda_127c4e59_helper_func_cdecl(void* object) 
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, object);
     return true;
 }
-}   // namespace ns_HUDQuickContainerDataModel_lambda_127c4e59_helper_func_cdecl
 
 // @f4 0x140a95fc0
 namespace ns_HUDQuickContainerDataModel_lambda_c05f8b97_operator_call {
@@ -7038,7 +7032,6 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_IsPipboyActiveEvent(void* apAr
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_IsPipboyActiveEvent
 
 // @f4 0x140a98d80
-namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_RolloverSuppressedEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_RolloverSuppressedEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_RolloverSuppressedEvent;
 void* BSTGlobalEvent_EventSource_ctor_RolloverSuppressedEvent(void*, void*);
@@ -7050,7 +7043,6 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_RolloverSuppressedEvent(void* 
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_RolloverSuppressedEvent = BSTGlobalEvent_EventSource_ctor_RolloverSuppressedEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_RolloverSuppressedEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_RolloverSuppressedEvent
 
 // @f4 0x140a98db0
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_BlockPipboyOpeningEvent {
@@ -10792,7 +10784,6 @@ void BSTEventSource_RolloverSuppressedEvent_dtor(Object* object) {
 }   // namespace ns_BSTEventSource_RolloverSuppressedEvent_dtor
 
 // @f4 0x140a9d2e0
-namespace ns_BSTOptional_MultiActivateManager_ButtonInfo_dtor {
 extern "C" {
     void MultiActivateManager_ButtonInfo_dtor(void* param);
 }
@@ -10803,7 +10794,6 @@ void BSTOptional_MultiActivateManager_ButtonInfo_dtor(void* param) {
         ((uint8_t*)param)[0x20] = 0;
     }
 }
-}   // namespace ns_BSTOptional_MultiActivateManager_ButtonInfo_dtor
 
 // @f4 0x140a9d300
 namespace ns_BSTOptional_dtor {
@@ -12110,7 +12100,6 @@ bool& CachedCalculation1da150df81d4fdeeaf99c21bc593b428::BSTCachedCalculation_la
 }   // namespace ns_BSTCachedCalculation_lambda_1da150df_operator_call
 
 // @f4 0x140a9e710
-namespace ns_BSTCachedCalculation_lambda_1f69866f_operator_call {
 uint64_t InterfaceStrings_QSitWaitMenu();
 uint64_t UI_GetMenuOpen_BSFixedString(uint64_t, uint64_t);
 
@@ -12131,7 +12120,6 @@ uint64_t BSTCachedCalculation_lambda_1f69866f_operator_call(uint64_t self)
     }
     return self;
 }
-}   // namespace ns_BSTCachedCalculation_lambda_1f69866f_operator_call
 
 // @f4 0x140a9e760
 namespace ns_BSTCachedCalculation_lambda_2e7a72e8_operator_call {
@@ -14849,7 +14837,6 @@ void* BSTValueEventSource_BlockPipboyOpeningEvent_scalar_deleting_dtor(void* apA
 }   // namespace ns_BSTValueEventSource_BlockPipboyOpeningEvent_scalar_deleting_dtor
 
 // @f4 0x140a9fcd0
-namespace ns_BSTValueEventSource_QuickContainerStateEvent_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTValueEventSource_QuickContainerStateEvent_dtor(void*, int);
@@ -14869,7 +14856,6 @@ void* BSTValueEventSource_QuickContainerStateEvent_scalar_deleting_dtor(void* ap
     }
     return apArg1;
 }
-}   // namespace ns_BSTValueEventSource_QuickContainerStateEvent_scalar_deleting_dtor
 
 // @f4 0x140a9fd30
 namespace ns_BSTValueEventSource_RolloverSuppressedEvent_scalar_deleting_dtor {
@@ -15088,7 +15074,6 @@ void* DeleteEventSourceOfQuickContainerStateRequiresUpdate(void* object, uint32_
 }   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_QuickContainerStateRequiresUpdate
 
 // @f4 0x140aa00a0
-namespace ns_BSTGlobalEvent_EventSource_RolloverSuppressedEvent_scalar_deleting_dtor {
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_RolloverSuppressedEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_RolloverSuppressedEvent_dtor(void* object);
@@ -15110,7 +15095,6 @@ void* DeleteEventSourceOfRolloverSuppressedEvent(void* object, uint32_t flags) {
     }
     return object;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_RolloverSuppressedEvent_scalar_deleting_dtor
 
 // @f4 0x140aa0110
 namespace ns_MultiActivateManager_ButtonInfo_scalar_deleting_dtor {

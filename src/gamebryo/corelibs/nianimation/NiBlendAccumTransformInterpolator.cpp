@@ -154,7 +154,6 @@ void NiBlendAccumTransformInterpolator::LoadBinary(NiStream& kStream)
 }   // namespace ns_NiBlendAccumTransformInterpolator_LoadBinary
 
 // @f4 0x141c27af0
-namespace ns_NiBlendAccumTransformInterpolator_LinkObject {
 void NiBlendInterpolator_LinkObject();
 
 void NiBlendAccumTransformInterpolator_LinkObject(void)
@@ -162,10 +161,8 @@ void NiBlendAccumTransformInterpolator_LinkObject(void)
     NiBlendInterpolator_LinkObject();
     return;
 }
-}   // namespace ns_NiBlendAccumTransformInterpolator_LinkObject
 
 // @f4 0x141c27b00
-namespace ns_NiBlendAccumTransformInterpolator_RegisterStreamables {
 void NiBlendInterpolator_RegisterStreamables();
 
 void NiBlendAccumTransformInterpolator_RegisterStreamables(void)
@@ -173,7 +170,6 @@ void NiBlendAccumTransformInterpolator_RegisterStreamables(void)
     NiBlendInterpolator_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiBlendAccumTransformInterpolator_RegisterStreamables
 
 // @f4 0x141c27b10
 namespace ns_NiBlendAccumTransformInterpolator_SaveBinary {
@@ -298,14 +294,12 @@ void NiBlendAccumTransformInterpolator_dtor(Object* apThis)
 }   // namespace ns_NiBlendAccumTransformInterpolator_dtor
 
 // @f4 0x141c27eb0
-namespace ns_NiBlendAccumTransformInterpolator_IsTransformValueSupported {
 class NiBlendAccumTransformInterpolator;
 
 bool NiBlendAccumTransformInterpolator_IsTransformValueSupported(const NiBlendAccumTransformInterpolator*)
 {
     return true;
 }
-}   // namespace ns_NiBlendAccumTransformInterpolator_IsTransformValueSupported
 
 // @f4 0x141c28100
 namespace ns_NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType {
@@ -380,7 +374,6 @@ void Object::NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType(Inner* 
 }   // namespace ns_NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType
 
 // @f4 0x141c29680
-namespace ns_CreateNS_NiBlendAccumTransformInterpolator_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiBlendAccumTransformInterpolator_CreateObject();
 
@@ -389,10 +382,8 @@ void CreateNS_NiBlendAccumTransformInterpolator_Create(void)
     NiBlendAccumTransformInterpolator_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiBlendAccumTransformInterpolator_Create
 
 // @f4 0x141c29690
-namespace ns_NiBlendAccumTransformInterpolator_ctor {
 extern float NiQuatTransform_INVALID_SCALE;
 extern uint8_t NiBlendAccumTransformInterpolator_vftable[];
 extern float NiQuatTransform_INVALID_TRANSLATE;
@@ -420,7 +411,6 @@ uint64_t * NiBlendAccumTransformInterpolator_ctor(uint64_t *self)
   *(uint8_t *)(self + 0xe) = 0;
   return self;
 }
-}   // namespace ns_NiBlendAccumTransformInterpolator_ctor
 
 // @f4 0x141c29720
 namespace ns_NiBlendAccumTransformInterpolator_AccumArrayItem_operator_assign {
@@ -592,7 +582,6 @@ void NiBlendAccumTransformInterpolator_AccumArrayItem_LoadBinary(LoadTarget* sel
 }   // namespace ns_NiBlendAccumTransformInterpolator_AccumArrayItem_LoadBinary
 
 // @f4 0x141c29880
-namespace ns_NiBlendAccumTransformInterpolator_AccumArrayItem_SaveBinary {
 extern "C" void NiQuatTransform_SaveBinary(void* object, void* argument);
 extern "C" void NiMatrix3_SaveBinary(void* object, void* argument);
 
@@ -604,10 +593,8 @@ void NiBlendAccumTransformInterpolator_AccumArrayItem_SaveBinary(Container* self
     NiQuatTransform_SaveBinary((uint8_t*)self + 0x24, argument);
     NiMatrix3_SaveBinary((uint8_t*)self + 0x50, argument);
 }
-}   // namespace ns_NiBlendAccumTransformInterpolator_AccumArrayItem_SaveBinary
 
 // @f4 0x142af0f60
-namespace ns_init_NiBlendAccumTransformInterpolator_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBlendAccumTransformInterpolator_ms_RTTI;
@@ -619,4 +606,3 @@ void init_NiBlendAccumTransformInterpolator_ms_RTTI()
 {
     NiRTTI_ctor(&NiBlendAccumTransformInterpolator_ms_RTTI, "NiBlendAccumTransformInterpolator", &NiBlendInterpolator_ms_RTTI);
 }
-}   // namespace ns_init_NiBlendAccumTransformInterpolator_ms_RTTI

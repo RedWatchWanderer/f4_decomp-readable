@@ -171,7 +171,6 @@ void BGSStoryManagerBranchNode_ClearData(void)
 }   // namespace ns_BGSStoryManagerBranchNode_ClearData
 
 // @f4 0x1407f13b0
-namespace ns_BGSStoryManagerBranchNode_InitItemImpl {
 void TESForm_SetInitialized(void*, unsigned char);
 void BGSStoryManagerNodeBase_InitItemImpl(void*);
 
@@ -180,7 +179,6 @@ void BGSStoryManagerBranchNode_InitItemImpl(void* apArg1)
     BGSStoryManagerNodeBase_InitItemImpl(apArg1);
     TESForm_SetInitialized(apArg1, 1);
 }
-}   // namespace ns_BGSStoryManagerBranchNode_InitItemImpl
 
 // @f4 0x1407f13e0
 namespace ns_BGSStoryManagerBranchNode_AcceptVisitor {
@@ -375,7 +373,6 @@ uint32_t BGSStoryManagerNodeBasePtrArray::AddUninitialized()
 }   // namespace ns_BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x1407f16c0
-namespace ns_ConcreteFormFactory_BGSStoryManagerBranchNode_116_Create {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -393,7 +390,6 @@ void ConcreteFormFactory_BGSStoryManagerBranchNode_116_Create()
         BGSStoryManagerBranchNode_ctor(result);
     }
 }
-}   // namespace ns_ConcreteFormFactory_BGSStoryManagerBranchNode_116_Create
 
 // @f4 0x1407f1710
 namespace ns_ConcreteFormFactory_BGSStoryManagerBranchNode_116_GetFormID {
@@ -487,7 +483,6 @@ void BGSStoryManagerNodeBasePtrArray::MoveItems(uint32_t destIndex, uint32_t src
 }   // namespace ns_BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x1407f1810
-namespace ns_BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_Remove {
 void BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -505,7 +500,6 @@ void BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_Remove(void* storage
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BGSStoryManagerNodeBase_BSTArrayHeapAllocator_Remove
 
 // @f4 0x142a6b1f0
 namespace ns_init_sBranchNodeFactory {

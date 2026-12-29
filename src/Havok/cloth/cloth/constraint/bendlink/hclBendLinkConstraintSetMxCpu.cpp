@@ -40,23 +40,19 @@ hclBendLinkConstraintSetMx* hclBendLinkConstraintSetMx::hclBendLinkConstraintSet
 }   // namespace ns_hclBendLinkConstraintSetMx_ctor_hclBendLinkConstraintSetMxCpu
 
 // @f4 0x141f79c80
-namespace ns_hclBendLinkConstraintSetMx_spuSupported {
 unsigned char* hclBendLinkConstraintSetMx_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hclBendLinkConstraintSetMx_spuSupported
 
 // @f4 0x141f79c90
-namespace ns_hclBendLinkConstraintSetMx_spuElfsSupported {
 class hclBendLinkConstraintSetMx;
 
 unsigned int hclBendLinkConstraintSetMx_spuElfsSupported(const hclBendLinkConstraintSetMx*)
 {
     return 0x1u;
 }
-}   // namespace ns_hclBendLinkConstraintSetMx_spuElfsSupported
 
 // @f4 0x141f79ca0
 namespace ns_hclBendLinkConstraintSetMx_apply {

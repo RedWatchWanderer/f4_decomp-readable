@@ -1725,7 +1725,6 @@ void BSShaderUtil_RecursiveSetProjectedUVColor(void* owner, void* value)
 }   // namespace ns_BSShaderUtil_RecursiveSetProjectedUVColor
 
 // @f4 0x1428201b0
-namespace ns_BSShaderUtil_InvalidateRenderPasses {
 void DoInvalidateRenderPasses();
 void BSVisit_TraverseScenegraphGeometries_BSVisitControl(void*, void (*)());
 
@@ -1733,7 +1732,6 @@ void BSShaderUtil_InvalidateRenderPasses(void* apArg1)
 {
     BSVisit_TraverseScenegraphGeometries_BSVisitControl(apArg1, DoInvalidateRenderPasses);
 }
-}   // namespace ns_BSShaderUtil_InvalidateRenderPasses
 
 // @f4 0x1428201d0
 namespace ns_BSShaderUtil_ClearRenderPasses {
@@ -3395,7 +3393,6 @@ bool BSShaderUtil_lambda_99804d48_operator_call(void* context, ManagedObject* co
 }   // namespace ns_BSShaderUtil_lambda_99804d48_operator_call
 
 // @f4 0x1428231b0
-namespace ns_BSShaderUtil_lambda_99804d48_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3412,7 +3409,6 @@ bool BSShaderUtil_lambda_99804d48_helper_func_cdecl(ManagedObject* const& object
     }
     return true;
 }
-}   // namespace ns_BSShaderUtil_lambda_99804d48_helper_func_cdecl
 
 // @f4 0x142823210
 namespace ns_BSTObjectArena_ForEach_lambda_bebcec85 {
@@ -5732,13 +5728,11 @@ ResultPair* BSTObjectArena_End_BSShaderUtil(SourceObject* source, ResultPair* re
 }   // namespace ns_BSTObjectArena_End_BSShaderUtil
 
 // @f4 0x142824b10
-namespace ns_BSShaderManager_GetDebugMode {
 extern unsigned int BSShaderManager_St_usDebugMode;
 unsigned int BSShaderManager_GetDebugMode()
 {
     return BSShaderManager_St_usDebugMode;
 }
-}   // namespace ns_BSShaderManager_GetDebugMode
 
 // @f4 0x142824b20
 namespace ns_BSLightingShaderProperty_GetEmitColor {
@@ -6381,11 +6375,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSShaderUt
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSShaderUtil
 
 // @f4 0x142c09150
-namespace ns_atexit_UndoTintExtraTag {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char UndoTintExtraTag;
 void BSFixedString_dtor(void *object);
 
 void atexit_UndoTintExtraTag() { BSFixedString_dtor(&UndoTintExtraTag); }
-}   // namespace ns_atexit_UndoTintExtraTag

@@ -3150,7 +3150,6 @@ unsigned char bhkWorld_SaveSnapshot(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace ns_bhkWorld_SaveSnapshot
 
 // @f4 0x141d72080
-namespace ns_bhkWorld_SetPickCountOverride {
 // mov byte ptr [rip -> bhkWorld_bPickCountOverride], cl. // src: reasoned name
 
 extern "C" { extern unsigned char bhkWorld_bPickCountOverride; }
@@ -3159,7 +3158,6 @@ void bhkWorld_SetPickCountOverride(char v)
 {
     bhkWorld_bPickCountOverride = v;
 }
-}   // namespace ns_bhkWorld_SetPickCountOverride
 
 // @f4 0x141d722a0
 namespace ns_bhkWorld_RegisterCharacterForNextUpdate {
@@ -7308,7 +7306,6 @@ RecordArray* BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_ctor(RecordAr
 }   // namespace ns_BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141d765b0
-namespace ns_BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -7321,7 +7318,6 @@ void* BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_ctor(void* array
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141d765d0
 namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_ctor {
@@ -8719,7 +8715,6 @@ void BSTArray_dtor_hknpSetBodyMassCommand(void* array) {
 }   // namespace ns_BSTArray_dtor_hknpSetBodyMassCommand
 
 // @f4 0x141d77a30
-namespace ns_BSTArray_dtor_hknpSetBodyPositionCommand {
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* allocator);
@@ -8734,7 +8729,6 @@ void BSTArray_dtor_hknpSetBodyPositionCommand(void* array) {
     BSTArrayBase_dtor(bytes + 0x10);
     BSTAlignedHeapArrayAllocatorBase_dtor(array);
 }
-}   // namespace ns_BSTArray_dtor_hknpSetBodyPositionCommand
 
 // @f4 0x141d77a70
 namespace ns_BSTArray_dtor_hknpSetBodyTransformCommand {
@@ -10535,7 +10529,6 @@ void hkSignal3_Slot_operator_delete_hknpConstraintCinfo(void* p)
 }   // namespace ns_hkSignal3_Slot_operator_delete_hknpConstraintCinfo
 
 // @f4 0x141d79200
-namespace ns_bhkWorld_operator_delete {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -10551,7 +10544,6 @@ void bhkWorld_operator_delete(void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
 }
-}   // namespace ns_bhkWorld_operator_delete
 
 // @f4 0x141d79240
 namespace ns_hclWorld_operator_delete {
@@ -12135,7 +12127,6 @@ uint32_t AppendAlignedEntryOfSize40(uint8_t* fields) {
 }   // namespace ns_BSTArray_AddUninitialized_hknpSetBodyVelocityCommand
 
 // @f4 0x141d7a810
-namespace ns_BSTScatterTableHeapAllocator_Allocate_hknpBSWorld {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -12153,7 +12144,6 @@ void* BSTScatterTableHeapAllocator_Allocate_hknpBSWorld(ArrayAllocator*, uint32_
     const size_t elementSize = 16;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_hknpBSWorld
 
 // @f4 0x141d7a970
 namespace ns_BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_Clear {
@@ -13174,14 +13164,12 @@ const NiRTTI* bhkWorld_GetRTTI(const bhkWorld*)
 }   // namespace ns_bhkWorld_GetRTTI
 
 // @f4 0x141d7b810
-namespace ns_bhkWorld_GetRecFunction {
 extern void* bhkWorld_pRecFunctionA[];
 
 void* bhkWorld_GetRecFunction(int32_t index)
 {
     return bhkWorld_pRecFunctionA[index];
 }
-}   // namespace ns_bhkWorld_GetRecFunction
 
 // @f4 0x141d7b820
 namespace ns_bhkWorld_GethkOrigin {
@@ -15106,7 +15094,6 @@ int hkSignal2_GlobalSlot_matchMethod(void* a, void* b, int c)
 }   // namespace ns_hkSignal2_GlobalSlot_matchMethod_hknpWorld
 
 // @f4 0x141d7db30
-namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_matchMethod {
 int hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_matchMethod(void* a, void* b, int c)
 {
     if (c == 8)
@@ -15119,7 +15106,6 @@ int hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_matchMethod(void
     }
     return 0;
 }
-}   // namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_matchMethod
 
 // @f4 0x141d7db50
 namespace ns_hkSignal2_MemberSlot_matchMethod_bhkTrapListener {

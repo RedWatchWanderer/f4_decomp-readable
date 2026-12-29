@@ -5469,7 +5469,6 @@ void CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorMovementIdle_CombatBeh
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget
 
 // @f4 0x141193d00
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireOptimalRange_Abort {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -5492,7 +5491,6 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireOptima
 {
     CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireOptimalRange_Abort
 
 // @f4 0x141193d30
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_Abort {
@@ -7988,7 +7986,6 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCrouch(void* apThis
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCrouch
 
 // @f4 0x1411959e0
-namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget {
 uint64_t CombatBehaviorIdle_SaveGame(uint64_t, uint64_t);
 uint64_t AITimer_SaveGame(uint64_t, uint64_t);
 
@@ -7999,7 +7996,6 @@ uint64_t CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorMovementIdle_Co
     CombatBehaviorIdle_SaveGame((static_cast<uint64_t>(value1) + value2), apSaveGameBuffer);
     return AITimer_SaveGame((static_cast<uint64_t>(value1) + value2) + 0x8, apSaveGameBuffer);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget
 
 // @f4 0x141195a20
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorAcquireOptimalRange {
@@ -9313,13 +9309,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedMovement
 
 // @f4 0x142becfd0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedMovement {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedMovement()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedMovement
 
 // @f4 0x142becfe0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedMovement {

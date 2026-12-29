@@ -9,7 +9,6 @@
 #include "NiPointer.h"
 
 // @f4 0x141c1b5f0
-namespace ns_NiInterpController_CopyMembers {
 void NiTimeController_CopyMembers();
 
 void NiInterpController_CopyMembers(void)
@@ -17,10 +16,8 @@ void NiInterpController_CopyMembers(void)
     NiTimeController_CopyMembers();
     return;
 }
-}   // namespace ns_NiInterpController_CopyMembers
 
 // @f4 0x141c1b600
-namespace ns_NiInterpController_LoadBinary {
 void NiTimeController_LoadBinary();
 
 void NiInterpController_LoadBinary(void)
@@ -28,10 +25,8 @@ void NiInterpController_LoadBinary(void)
     NiTimeController_LoadBinary();
     return;
 }
-}   // namespace ns_NiInterpController_LoadBinary
 
 // @f4 0x141c1b610
-namespace ns_NiInterpController_LinkObject {
 void NiTimeController_LinkObject();
 
 void NiInterpController_LinkObject(void)
@@ -39,10 +34,8 @@ void NiInterpController_LinkObject(void)
     NiTimeController_LinkObject();
     return;
 }
-}   // namespace ns_NiInterpController_LinkObject
 
 // @f4 0x141c1b620
-namespace ns_NiInterpController_RegisterStreamables {
 void NiTimeController_RegisterStreamables();
 
 void NiInterpController_RegisterStreamables(void)
@@ -50,10 +43,8 @@ void NiInterpController_RegisterStreamables(void)
     NiTimeController_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiInterpController_RegisterStreamables
 
 // @f4 0x141c1b630
-namespace ns_NiInterpController_SaveBinary {
 void NiTimeController_SaveBinary();
 
 void NiInterpController_SaveBinary(void)
@@ -61,10 +52,8 @@ void NiInterpController_SaveBinary(void)
     NiTimeController_SaveBinary();
     return;
 }
-}   // namespace ns_NiInterpController_SaveBinary
 
 // @f4 0x141c1b640
-namespace ns_NiInterpController_IsEqual {
 void NiTimeController_IsEqual();
 
 void NiInterpController_IsEqual(void)
@@ -72,7 +61,6 @@ void NiInterpController_IsEqual(void)
     NiTimeController_IsEqual();
     return;
 }
-}   // namespace ns_NiInterpController_IsEqual
 
 // @f4 0x141c1b650
 namespace ns_NiInterpController_ResetTimeExtrema {
@@ -400,7 +388,6 @@ Object* NiInterpController_ctor(Object* apThis)
 }   // namespace ns_NiInterpController_ctor
 
 // @f4 0x141c1b850
-namespace ns_NiInterpController_scalar_deleting_dtor {
 // NiInterpController::`scalar deleting destructor'  // src: RTTI (NiInterpController vtable slot 0)
 // Destroys the controller and, when the low flag bit is set, returns its
 // memory to the shared memory manager pool.
@@ -429,7 +416,6 @@ void* NiInterpController_scalar_deleting_dtor(NiInterpController* self, unsigned
 
     return self;
 }
-}   // namespace ns_NiInterpController_scalar_deleting_dtor
 
 // @f4 0x141c1b8c0
 namespace ns_NiInterpController_GetRTTI {
@@ -449,15 +435,12 @@ const NiRTTI* NiInterpController::GetRTTI() const
 }   // namespace ns_NiInterpController_GetRTTI
 
 // @f4 0x141c1b8d0
-namespace ns_BSGeometry_QProperty {
 unsigned __int64 BSGeometry_QProperty(const unsigned __int64* values, unsigned int index)
 {
     return values[static_cast<unsigned __int64>(index) + 38];
 }
-}   // namespace ns_BSGeometry_QProperty
 
 // @f4 0x142af08c0
-namespace ns_init_NiInterpController_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiInterpController_ms_RTTI;
@@ -469,4 +452,3 @@ void init_NiInterpController_ms_RTTI()
 {
     NiRTTI_ctor(&NiInterpController_ms_RTTI, "NiInterpController", &NiTimeController_ms_RTTI);
 }
-}   // namespace ns_init_NiInterpController_ms_RTTI

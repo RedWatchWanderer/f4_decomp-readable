@@ -222,7 +222,6 @@ bool NiPSysDragModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *apVer
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x142af3240
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysDragModifier {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysDragModifier;
@@ -237,10 +236,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysDragModifier()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysDragModifier = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysDragModifier
 
 // @f4 0x142af3260
-namespace ns_init_ISQRT_FACTOR_NiPSysDragModifier {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -258,4 +255,3 @@ void init_ISQRT_FACTOR_NiPSysDragModifier()
 
     ISQRT_FACTOR_NiPSysDragModifier = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysDragModifier

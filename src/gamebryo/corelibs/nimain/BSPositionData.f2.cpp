@@ -4,7 +4,6 @@
 #include <cmath>
 
 // @f4 0x142aeef50
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSPositionData {
 extern float real_3f758559;
 extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_BSPositionData;
@@ -16,10 +15,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSPositionData()
     float factor = real_3f800a31;
     ISQRT_ADDITIVE_CONSTANT_BSPositionData = factor / sqrtf(divisor);
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSPositionData
 
 // @f4 0x142aeef70
-namespace ns_init_ISQRT_FACTOR_BSPositionData {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -37,4 +34,3 @@ void init_ISQRT_FACTOR_BSPositionData()
 
     ISQRT_FACTOR_BSPositionData = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_BSPositionData

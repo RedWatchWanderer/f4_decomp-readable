@@ -99,7 +99,6 @@ NiBoundingVolume* NiSphereBV::CreateFromStream(NiStream& kStream)
 }   // namespace ns_NiSphereBV_CreateFromStream
 
 // @f4 0x141bf0850
-namespace ns_NiSphereBV_LoadBinary {
 extern "C" {
     void NiBoundingVolume_LoadBinary(void* param);
     void NiSphere_LoadBinary(void* param1, void* param2);
@@ -109,10 +108,8 @@ void NiSphereBV_LoadBinary(void* param, void* kStream) {
     NiBoundingVolume_LoadBinary(param);
     NiSphere_LoadBinary((uint8_t*)param + 8, kStream);
 }
-}   // namespace ns_NiSphereBV_LoadBinary
 
 // @f4 0x141bf0890
-namespace ns_NiSphereBV_SaveBinary {
 extern "C" {
     void NiBoundingVolume_SaveBinary(void* param);
     void NiSphere_SaveBinary(void* param1, void* param2);
@@ -122,7 +119,6 @@ void NiSphereBV_SaveBinary(void* param, void* kStream) {
     NiBoundingVolume_SaveBinary(param);
     NiSphere_SaveBinary((uint8_t*)param + 8, kStream);
 }
-}   // namespace ns_NiSphereBV_SaveBinary
 
 // @f4 0x141bf08d0
 namespace ns_NiSphereBV_ctor {
@@ -352,7 +348,6 @@ void NiSphereBV::UpdateWorldData(const NiBoundingVolume& kModelABV, const NiTran
 }   // namespace ns_NiSphereBV_UpdateWorldData
 
 // @f4 0x141bf0b80
-namespace ns_NiSphereBV_Copy {
 // src: REASONED copies the observed fields in order.
 void CopyDword8To8AndCToCAnd10To10And14To14(uint32_t* dest, const uint32_t* src) {
     dest[2] = src[2];
@@ -360,7 +355,6 @@ void CopyDword8To8AndCToCAnd10To10And14To14(uint32_t* dest, const uint32_t* src)
     dest[4] = src[4];
     dest[5] = src[5];
 }
-}   // namespace ns_NiSphereBV_Copy
 
 // @f4 0x141bf0ba0
 namespace ns_NiSphereBV_Clone {
@@ -605,11 +599,9 @@ NiBoundingVolume* NiSphereBV::Create() const
 }   // namespace ns_NiSphereBV_Create
 
 // @f4 0x141bf1e80
-namespace ns_NiSphereBV_Type {
 class NiSphereBV;
 
 int NiSphereBV_Type(const NiSphereBV*)
 {
     return 0;
 }
-}   // namespace ns_NiSphereBV_Type

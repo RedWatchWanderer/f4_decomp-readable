@@ -505,7 +505,6 @@ BSContainer::ForEachResult lambda_3150f22aff2b49731c07ebebfc7ea952::operator()(T
 }   // namespace ns_ActorUtils_lambda_3150f22a_operator_call
 
 // @f4 0x140caa470
-namespace ns_NiASin {
 extern "C" float real_bf800000;
 extern "C" float real_3f800000;
 extern "C" float NI_HALF_PI_ActorUtils;
@@ -528,4 +527,3 @@ extern "C" float NiASin(float x)
 
     return -NI_HALF_PI_ActorUtils;
 }
-}   // namespace ns_NiASin

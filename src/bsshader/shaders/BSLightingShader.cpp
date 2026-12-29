@@ -923,13 +923,11 @@ void BSLightingShader::RestoreGeometry(LightingPass* pass)
 }   // namespace ns_BSLightingShader_RestoreGeometry
 
 // @f4 0x14289e6d0
-namespace ns_BSLightingShader_FindLoadedTechniqueID {
 int BSLightingShader_FindLoadedTechniqueID(int callerValue, int value)
 {
     (void)callerValue;
     return value;
 }
-}   // namespace ns_BSLightingShader_FindLoadedTechniqueID
 
 // @f4 0x14289e6e0
 namespace ns_BSLightingShader_IncrementFrameID {
@@ -2239,14 +2237,12 @@ void BSLightingShader::MaterialSetupMultiTextureLandscapeTextures(const BSLighti
 }   // namespace ns_BSLightingShader_MaterialSetupMultiTextureLandscapeTextures
 
 // @f4 0x1428a09e0
-namespace ns_BSLightingShader_GetBonesVertexConstant {
 class BSLightingShader;
 
 unsigned int BSLightingShader_GetBonesVertexConstant(const BSLightingShader*)
 {
     return 2u;
 }
-}   // namespace ns_BSLightingShader_GetBonesVertexConstant
 
 // @f4 0x1428a0ba0
 namespace ns_BSLightingShader_lambda_0b08dc26_operator_call {
@@ -2271,7 +2267,6 @@ bool BSLightingShader_lambda_0b08dc26_operator_call(HandleOwner* owner, void** h
 }   // namespace ns_BSLightingShader_lambda_0b08dc26_operator_call
 
 // @f4 0x1428a0c30
-namespace ns_BSLightingShader_lambda_1c0507eb_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -2281,7 +2276,6 @@ bool BSLightingShader_lambda_1c0507eb_operator_call(void*, void** handle)
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_BSLightingShader_lambda_1c0507eb_operator_call
 
 // @f4 0x1428a0c50
 namespace ns_BSLightingShader_lambda_1c0507eb_helper_func_cdecl {

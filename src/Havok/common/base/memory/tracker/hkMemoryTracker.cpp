@@ -65,7 +65,6 @@ int64_t hkMemoryTracker_findClassDefinition_char(int64_t *self)
 }   // namespace ns_hkMemoryTracker_findClassDefinition_char
 
 // @f4 0x141ac34b0
-namespace ns_hkMemoryTracker_getInstance {
 extern void* hkMemoryTracker_s_singleton;
 extern void* dummy;
 extern uint32_t S1_hkMemoryTracker;
@@ -89,7 +88,6 @@ void* hkMemoryTracker_getInstance()
     }
     return result;
 }
-}   // namespace ns_hkMemoryTracker_getInstance
 
 // @f4 0x141ac3560
 namespace ns_hkDummyMemoryTrackerImpl_scalar_deleting_dtor {
@@ -135,11 +133,9 @@ void hkDummyMemoryTrackerImpl_addTypeDefinition() {
 }   // namespace ns_hkDummyMemoryTrackerImpl_addTypeDefinition
 
 // @f4 0x141ac3590
-namespace ns_hkDummyMemoryTrackerImpl_clearTypeDefinitions {
 // Empty stub: returns immediately without touching any state.
 void hkDummyMemoryTrackerImpl_clearTypeDefinitions() {
 }
-}   // namespace ns_hkDummyMemoryTrackerImpl_clearTypeDefinitions
 
 // @f4 0x141ac35a0
 namespace ns_hkDummyMemoryTrackerImpl_findTypeDefinition {
@@ -188,11 +184,9 @@ void hkDummyMemoryTrackerImpl_onDeleteObject() {
 }   // namespace ns_hkDummyMemoryTrackerImpl_onDeleteObject
 
 // @f4 0x141ac35e0
-namespace ns_hkDummyMemoryTrackerImpl_onDeleteRaw {
 // Empty stub: returns immediately without touching any state.
 void hkDummyMemoryTrackerImpl_onDeleteRaw() {
 }
-}   // namespace ns_hkDummyMemoryTrackerImpl_onDeleteRaw
 
 // @f4 0x141ac35f0
 namespace ns_hkDummyMemoryTrackerImpl_onDeleteReferencedObject {
@@ -202,11 +196,9 @@ void hkDummyMemoryTrackerImpl_onDeleteReferencedObject() {
 }   // namespace ns_hkDummyMemoryTrackerImpl_onDeleteReferencedObject
 
 // @f4 0x141ac3600
-namespace ns_hkDummyMemoryTrackerImpl_onNewObject {
 // Empty stub: returns immediately without touching any state.
 void hkDummyMemoryTrackerImpl_onNewObject() {
 }
-}   // namespace ns_hkDummyMemoryTrackerImpl_onNewObject
 
 // @f4 0x141ac3610
 namespace ns_hkDummyMemoryTrackerImpl_onNewRaw {
@@ -216,11 +208,9 @@ void hkDummyMemoryTrackerImpl_onNewRaw() {
 }   // namespace ns_hkDummyMemoryTrackerImpl_onNewRaw
 
 // @f4 0x141ac3620
-namespace ns_hkDummyMemoryTrackerImpl_onNewReferencedObject {
 // Empty stub: returns immediately without touching any state.
 void hkDummyMemoryTrackerImpl_onNewReferencedObject() {
 }
-}   // namespace ns_hkDummyMemoryTrackerImpl_onNewReferencedObject
 
 // @f4 0x142bfcb40
 namespace ns_atexit_hkMemoryTracker_getInstance_dummy {

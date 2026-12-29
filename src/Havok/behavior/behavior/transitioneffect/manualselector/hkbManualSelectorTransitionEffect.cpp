@@ -451,7 +451,6 @@ void hkbManualSelectorTransitionEffect_cloneNode(uint64_t self)
 }   // namespace ns_hkbManualSelectorTransitionEffect_cloneNode
 
 // @f4 0x141eeeb60
-namespace ns_hkbManualSelectorTransitionEffect_generate {
 void hkbGeneratorOutputUtils_copyGeneratorOutput(void* a, void* b);
 
 void hkbManualSelectorTransitionEffect_generate(void* unused1, void* unused2, void** slot, void* value)
@@ -460,7 +459,6 @@ void hkbManualSelectorTransitionEffect_generate(void* unused1, void* unused2, vo
     if (value != current)
         hkbGeneratorOutputUtils_copyGeneratorOutput(current, value);
 }
-}   // namespace ns_hkbManualSelectorTransitionEffect_generate
 
 // @f4 0x141eeeb80
 namespace ns_hkbManualSelectorTransitionEffect_updateSync {
@@ -776,7 +774,6 @@ void hkbManualSelectorTransitionEffect_operator_new(unsigned long long value)
 }   // namespace ns_hkbManualSelectorTransitionEffect_operator_new
 
 // @f4 0x141eef010
-namespace ns_hkbManualSelectorTransitionEffect_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -790,7 +787,6 @@ void hkbManualSelectorTransitionEffect_operator_delete(GameObject* object, uint6
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbManualSelectorTransitionEffect_operator_delete
 
 // @f4 0x141eef060
 namespace ns_hkArray_hkbTransitionEffect_hkContainerHeapAllocator_operator_assign {
@@ -914,13 +910,11 @@ void hkArrayBase_hkbTransitionEffect_clearAndDeallocate(ValueBuffer* buffer, All
 }   // namespace ns_hkArrayBase_hkbTransitionEffect_clearAndDeallocate
 
 // @f4 0x141eef1f0
-namespace ns_hkbManualSelectorTransitionEffect_canRecycleOutput {
 // Constant affirmative answer for the interior-cell world location query.
 bool hkbManualSelectorTransitionEffect_canRecycleOutput()
 {
     return true;
 }
-}   // namespace ns_hkbManualSelectorTransitionEffect_canRecycleOutput
 
 // @f4 0x141eef200
 namespace ns_hkArrayBase_hkbTransitionEffect_clear {

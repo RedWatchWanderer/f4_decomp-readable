@@ -652,7 +652,6 @@ int Calendar::ComputeDaysbetween(int aiday, int aimonth, int aiyear) const
 }   // namespace ns_Calendar_ComputeDaysbetween
 
 // @f4 0x140d1e560
-namespace ns_Calendar_GetOrdinalSuffix {
 extern "C" void* sFirstOrdSuffix_uValue_str;
 extern "C" void* sSecondOrdSuffix_uValue_str;
 extern "C" void* sThirdOrdSuffix_uValue_str;
@@ -673,7 +672,6 @@ extern "C" void* Calendar_GetOrdinalSuffix(void* unused, int8_t value)
         return sDefaultOrdSuffix_uValue_str;
     }
 }
-}   // namespace ns_Calendar_GetOrdinalSuffix
 
 // @f4 0x140d1e620
 namespace ns_DaysPassed_QEventSource {
@@ -2234,7 +2232,6 @@ void InitializeMonthWordFixedString()
 }   // namespace ns_init_MonthWordSubTag
 
 // @f4 0x142a9eae0
-namespace ns_init_TimeSpanSubTag {
 class BSFixedString;
 
 extern BSFixedString TimeSpanSubTag;
@@ -2248,7 +2245,6 @@ void InitializeTimeSpanFixedString()
     BSFixedString_ctor_char(&TimeSpanSubTag, "TimeSpan");
     atexit_atonexit(atexit_TimeSpanSubTag);
 }
-}   // namespace ns_init_TimeSpanSubTag
 
 // @f4 0x142a9eb10
 namespace ns_init_TimerSubTag {
@@ -2342,14 +2338,12 @@ void atexit_MeridiemSubTag() { BSFixedString_dtor(&MeridiemSubTag); }
 }   // namespace ns_atexit_MeridiemSubTag
 
 // @f4 0x142bd91c0
-namespace ns_atexit_MinutesSubTag {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char MinutesSubTag;
 void BSFixedString_dtor(void *object);
 
 void atexit_MinutesSubTag() { BSFixedString_dtor(&MinutesSubTag); }
-}   // namespace ns_atexit_MinutesSubTag
 
 // @f4 0x142bd91d0
 namespace ns_atexit_MonthSubTag {

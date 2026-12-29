@@ -1518,14 +1518,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESSpe
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESSpellList
 
 // @f4 0x1429acd30
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESSpellList {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESSpellList(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESSpellList
 
 // @f4 0x1429acd40
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESSpellList {
@@ -1604,7 +1602,6 @@ void init_bhkConvert_fBS2HkScaleSC_TESSpellList()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESSpellList
 
 // @f4 0x1429acde0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESSpellList {
 extern float DEG_15_TESSpellList;
 extern float fMaxAngleToConsiderForwardC_TESSpellList;
 
@@ -1612,7 +1609,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESSpellList()
 {
     fMaxAngleToConsiderForwardC_TESSpellList = DEG_15_TESSpellList;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESSpellList
 
 // @f4 0x1429ace00
 namespace ns_init_Movement_Constants_fSmallAngleS_TESSpellList {
@@ -1706,10 +1702,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESSpellList
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESSpellList
 
 // @f4 0x142b584a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESSpellList {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESSpellList()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESSpellList

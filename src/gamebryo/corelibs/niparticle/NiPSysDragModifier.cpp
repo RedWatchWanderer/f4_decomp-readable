@@ -191,7 +191,6 @@ void NiPSysDragModifier_LinkObject(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace ns_NiPSysDragModifier_LinkObject
 
 // @f4 0x141c6f170
-namespace ns_NiPSysDragModifier_RegisterStreamables {
 void NiPSysModifier_RegisterStreamables();
 
 void NiPSysDragModifier_RegisterStreamables(void)
@@ -199,7 +198,6 @@ void NiPSysDragModifier_RegisterStreamables(void)
     NiPSysModifier_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysDragModifier_RegisterStreamables
 
 // @f4 0x141c6f180
 namespace ns_NiPSysDragModifier_SaveBinary {
@@ -438,7 +436,6 @@ NiPSysDragModifier* NiPSysDragModifier::NiPSysDragModifier_ctor()
 }   // namespace ns_NiPSysDragModifier_ctor
 
 // @f4 0x141c6fa30
-namespace ns_CreateNS_NiPSysDragModifier_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysDragModifier_CreateObject();
 
@@ -447,10 +444,8 @@ void CreateNS_NiPSysDragModifier_Create(void)
     NiPSysDragModifier_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysDragModifier_Create
 
 // @f4 0x141c6fa50
-namespace ns_NiPSysDragModifier_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -470,7 +465,6 @@ void* NiPSysDragModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysDragModifier_scalar_deleting_dtor
 
 // @f4 0x141c6fab0
 namespace ns_NiPSysDragModifier_GetRTTI {
@@ -490,7 +484,6 @@ const NiRTTI* NiPSysDragModifier::GetRTTI() const
 }   // namespace ns_NiPSysDragModifier_GetRTTI
 
 // @f4 0x142af3220
-namespace ns_init_NiPSysDragModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysDragModifier_ms_RTTI;
@@ -502,4 +495,3 @@ void init_NiPSysDragModifier_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysDragModifier_ms_RTTI, "NiPSysDragModifier", &NiPSysModifier_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysDragModifier_ms_RTTI

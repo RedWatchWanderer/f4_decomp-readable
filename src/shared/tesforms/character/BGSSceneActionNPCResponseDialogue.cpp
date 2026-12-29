@@ -433,14 +433,12 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneActionNPCResponseDialogue
 
 // @f4 0x1429c00b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionNPCResponseDialogue {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionNPCResponseDialogue;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionNPCResponseDialogue(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionNPCResponseDialogue);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionNPCResponseDialogue
 
 // @f4 0x1429c00c0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionNPCResponseDialogue {
@@ -519,7 +517,6 @@ float init_bhkConvert_fBS2HkScaleSC_BGSSceneActionNPCResponseDialogue()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSceneActionNPCResponseDialogue
 
 // @f4 0x1429c0160
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSceneActionNPCResponseDialogue {
 extern float DEG_15_BGSSceneActionNPCResponseDialogue;
 extern float fMaxAngleToConsiderForwardC_BGSSceneActionNPCResponseDialogue;
 
@@ -527,7 +524,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSceneActionNPCRespon
 {
     fMaxAngleToConsiderForwardC_BGSSceneActionNPCResponseDialogue = DEG_15_BGSSceneActionNPCResponseDialogue;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSceneActionNPCResponseDialogue
 
 // @f4 0x1429c0180
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSSceneActionNPCResp {
@@ -628,13 +624,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAct
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionNPCResponseDialogue
 
 // @f4 0x142b621f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionNPCResponseDialogue {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionNPCResponseDialogue()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionNPCResponseDialogue
 
 // @f4 0x142b62200
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionNPCResponseDialogue {

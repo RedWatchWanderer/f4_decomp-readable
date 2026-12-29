@@ -6,7 +6,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x141dedde0
-namespace ns_finishLoadedObjecthkbClientCharacterState {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbClientCharacterState_ctor(void* apThis);
@@ -16,7 +15,6 @@ void finishLoadedObjecthkbClientCharacterState(void* apThis)
 	if (apThis)
 		hkbClientCharacterState_ctor(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbClientCharacterState
 
 // @f4 0x141dede00
 namespace ns_cleanupLoadedObjecthkbClientCharacterState {
@@ -67,7 +65,6 @@ void* getVtablehkbClientCharacterState()
 }   // namespace ns_getVtablehkbClientCharacterState
 
 // @f4 0x142b03d40
-namespace ns_init_hkbClientCharacterStateClass {
 extern unsigned char hkbClientCharacterStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbClientCharacterStateClass[];
@@ -78,10 +75,8 @@ void init_hkbClientCharacterStateClass()
 {
     hkClass_ctor(hkbClientCharacterStateClass, "hkbClientCharacterState", hkReferencedObjectClass_2, 288, 0, 0, 0, 0, hkbClientCharacterStateClass_Members, 21, 0, 0, 0, 2);
 }
-}   // namespace ns_init_hkbClientCharacterStateClass
 
 // @f4 0x142b03db0
-namespace ns_init_hkbClientCharacterStateTypeInfo {
 extern const char* hkbClientCharacterStateTypeInfo;
 extern const char* hkbClientCharacterStateTypeInfo_m_scopedName;
 extern void* hkbClientCharacterStateTypeInfo_m_finishLoadedObjectFunction;
@@ -102,4 +97,3 @@ void init_hkbClientCharacterStateTypeInfo()
 	hkbClientCharacterStateTypeInfo_m_vtable = pType;
 	hkbClientCharacterStateTypeInfo_m_size = 0x120;
 }
-}   // namespace ns_init_hkbClientCharacterStateTypeInfo

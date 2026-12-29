@@ -4,14 +4,11 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141e0a150
-namespace ns_cleanupLoadedObjecthknpBodyQuality {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthknpBodyQuality() {
 }
-}   // namespace ns_cleanupLoadedObjecthknpBodyQuality
 
 // @f4 0x142b12f80
-namespace ns_init_hknpBodyQualityClass {
 extern unsigned char hknpBodyQualityEnums[];
 extern unsigned char hknpBodyQualityClass_Members[];
 extern unsigned char hknpBodyQualityClass[];
@@ -22,10 +19,8 @@ void init_hknpBodyQualityClass()
 {
     hkClass_ctor(hknpBodyQualityClass, "hknpBodyQuality", 0, 16, 0, 0, hknpBodyQualityEnums, 1, hknpBodyQualityClass_Members, 4, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hknpBodyQualityClass
 
 // @f4 0x142b12ff0
-namespace ns_init_hknpBodyQualityClass_Members {
 extern "C" uint64_t hknpBodyQualityFlagsEnumEnum;
 extern "C" uint64_t hknpBodyQualityClass_Members_1_m_enum;
 extern "C" uint64_t hknpBodyQualityClass_Members_2_m_enum;
@@ -36,4 +31,3 @@ extern "C" void init_hknpBodyQualityClass_Members()
     hknpBodyQualityClass_Members_1_m_enum = value;
     hknpBodyQualityClass_Members_2_m_enum = value;
 }
-}   // namespace ns_init_hknpBodyQualityClass_Members

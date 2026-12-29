@@ -153,14 +153,11 @@ void hkDisplayCylinder_buildGeometry(Object4* apArg1)
 }   // namespace ns_hkDisplayCylinder_buildGeometry
 
 // @f4 0x141aabe30
-namespace ns_hkDisplayCylinder_getWireframeGeometry {
 // Empty stub: returns immediately without touching any state.
 void hkDisplayCylinder_getWireframeGeometry() {
 }
-}   // namespace ns_hkDisplayCylinder_getWireframeGeometry
 
 // @f4 0x141aabe40
-namespace ns_hkDisplayCylinder_dtor {
 void hkDisplayGeometry_dtor();
 
 void hkDisplayCylinder_dtor(void)
@@ -168,10 +165,8 @@ void hkDisplayCylinder_dtor(void)
     hkDisplayGeometry_dtor();
     return;
 }
-}   // namespace ns_hkDisplayCylinder_dtor
 
 // @f4 0x141aabe50
-namespace ns_hkDisplayCylinder_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -185,7 +180,6 @@ void hkDisplayCylinder_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkDisplayCylinder_operator_delete
 
 // @f4 0x141aabea0
 namespace ns_hkDisplayCylinder_scalar_deleting_dtor {

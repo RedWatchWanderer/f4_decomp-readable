@@ -39,12 +39,10 @@ const void* BGSProcedureRangeExecState::hclBendLinkConstraintSet_Link_staticClas
 }   // namespace ns_hclBendLinkConstraintSet_Link_staticClass
 
 // @f4 0x141df43c0
-namespace ns_cleanupLoadedObjecthclBendLinkConstraintSetLink {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclBendLinkConstraintSetLink()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclBendLinkConstraintSetLink
 
 // @f4 0x141df4410
 namespace ns_cleanupLoadedObjecthclBendLinkConstraintSet {
@@ -278,7 +276,6 @@ void hkArray_clearAndDeallocate_hclBendLinkConstraintSet(hkArray48* self) {
 }   // namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSet
 
 // @f4 0x142b0abf0
-namespace ns_init_hclBendLinkConstraintSetClass {
 extern unsigned char hclBendLinkConstraintSetClass_Members[];
 extern unsigned char hclBendLinkConstraintSetClass[];
 extern unsigned char hclConstraintSetClass[];
@@ -289,10 +286,8 @@ void init_hclBendLinkConstraintSetClass()
 {
     hkClass_ctor(hclBendLinkConstraintSetClass, "hclBendLinkConstraintSet", hclConstraintSetClass, 48, 0, 0, 0, 0, hclBendLinkConstraintSetClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclBendLinkConstraintSetClass
 
 // @f4 0x142b0ac60
-namespace ns_init_hclBendLinkConstraintSetLinkClass {
 extern unsigned char hclBendLinkConstraintSet_LinkClass_Members[];
 extern unsigned char hclBendLinkConstraintSetLinkClass[];
 
@@ -302,10 +297,8 @@ void init_hclBendLinkConstraintSetLinkClass()
 {
     hkClass_ctor(hclBendLinkConstraintSetLinkClass, "hclBendLinkConstraintSetLink", 0, 20, 0, 0, 0, 0, hclBendLinkConstraintSet_LinkClass_Members, 6, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclBendLinkConstraintSetLinkClass
 
 // @f4 0x142b0acc0
-namespace ns_init_hclBendLinkConstraintSetTypeInfo {
 void finishLoadedObjecthclBendLinkConstraintSet(void* object, int finishing);
 void cleanupLoadedObjecthclBendLinkConstraintSet(void* object);
 const void* getVtablehclBendLinkConstraintSet();
@@ -327,4 +320,3 @@ void init_hclBendLinkConstraintSetTypeInfo()
     hclBendLinkConstraintSetTypeInfo_m_vtable = vtable;
     hclBendLinkConstraintSetTypeInfo_m_size = 48;
 }
-}   // namespace ns_init_hclBendLinkConstraintSetTypeInfo

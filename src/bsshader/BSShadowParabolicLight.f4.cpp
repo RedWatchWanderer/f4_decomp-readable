@@ -384,8 +384,6 @@ void BSShadowParabolicLight::Accumulate(BSCullingGroup*) {
 }   // namespace ns_BSShadowParabolicLight_Accumulate
 
 // @f4 0x142c0bbd0
-namespace ns_atexit_flocalShadowMapHalveEveryXUnit {
 // src: PC_PDB_2019 0x142b50240: flocalShadowMapHalveEveryXUnit. One definition, two functions: its dynamic initializer 0x142b50240 and its atexit
 // destructor 0x142c0bbd0.
 SettingT<INIPrefSettingCollection> flocalShadowMapHalveEveryXUnit("flocalShadowMapHalveEveryXUnit:Display", 750.0f);
-}   // namespace ns_atexit_flocalShadowMapHalveEveryXUnit

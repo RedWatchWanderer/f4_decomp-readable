@@ -621,7 +621,6 @@ TESCombatStyle* Actor::GetCombatStyle() const
 }   // namespace ns_Actor_GetCombatStyle
 
 // @f4 0x140dfcbb0
-namespace ns_Actor_SetCombatStyle {
 void ExtraDataList_SetCombatStyle(char*);
 void CombatController_UpdateCurrentCombatStyle(char*);
 
@@ -637,7 +636,6 @@ void Actor_SetCombatStyle(char* self)
         CombatController_UpdateCurrentCombatStyle(value5);
     }
 }
-}   // namespace ns_Actor_SetCombatStyle
 
 // @f4 0x140dfcd80
 namespace ns_Actor_AttachArrow {
@@ -2317,7 +2315,6 @@ char* Actor_GetUnarmedWeapon(char* arg0, char* arg1)
 }   // namespace ns_Actor_GetUnarmedWeapon
 
 // @f4 0x140e00030
-namespace ns_Actor_GetCurrentMeleeAttackEquipIndex {
 uint64_t AIProcess_ForEachEquippedItem_lambda_42b7009f(uint64_t, uint8_t, uint64_t);
 
 extern uint32_t BGSEquipIndex_INVALID;
@@ -2341,7 +2338,6 @@ uint64_t Actor_GetCurrentMeleeAttackEquipIndex(uint64_t arg1, uint64_t arg2)
     AIProcess_ForEachEquippedItem_lambda_42b7009f(value3, 0x2b, reinterpret_cast<uintptr_t>(&outputValue2));
     return arg2;
 }
-}   // namespace ns_Actor_GetCurrentMeleeAttackEquipIndex
 
 // @f4 0x140e00090
 namespace ns_Actor_GetAttackEquipIndex {
@@ -5717,7 +5713,6 @@ extern "C" void Actor_SetGunState(Cls* self)
 }   // namespace ns_Actor_SetGunState
 
 // @f4 0x140e04f60
-namespace ns_Actor_PerformAction_uint {
 extern "C" void* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(void* self);
 extern "C" void Actor_PerformAction_BGSAction(void* self, void* entry, void* arg);
 
@@ -5727,7 +5722,6 @@ extern "C" void Actor_PerformAction_uint(void* self, int32_t index, void* arg)
     void* entry = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(table) + 0x20 + static_cast<int64_t>(index) * 8);
     Actor_PerformAction_BGSAction(self, entry, arg);
 }
-}   // namespace ns_Actor_PerformAction_uint
 
 // @f4 0x140e05070
 namespace ns_Actor_CanUseGunState {
@@ -7296,7 +7290,6 @@ bool Actor_Combat_lambda_1d840745_operator_call(unsigned int* apValue, void** ap
 }   // namespace ns_Actor_Combat_lambda_1d840745_operator_call
 
 // @f4 0x140e08bd0
-namespace ns_Actor_Combat_lambda_863b2bcc_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -7306,7 +7299,6 @@ bool Actor_Combat_lambda_863b2bcc_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_Actor_Combat_lambda_863b2bcc_operator_call
 
 // @f4 0x140e08bf0
 namespace ns_Actor_Combat_lambda_863b2bcc_helper_func_cdecl {
@@ -7901,9 +7893,7 @@ BSContainer::ForEachResult EquippedAttackStateVisitor::operator()(const Equipped
 }   // namespace ns_Actor_Combat_lambda_747b3f9c_operator_call
 
 // @f4 0x140e098d0
-namespace ns_Actor_Combat_lambda_aacee7fb_ctor {
 void* Actor_Combat_lambda_aacee7fb_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_Actor_Combat_lambda_aacee7fb_ctor
 
 // @f4 0x140e098e0
 namespace ns_Actor_Combat_lambda_aacee7fb_operator_call {
@@ -10884,7 +10874,6 @@ unsigned __int64 BGSObjectInstanceT_TESObjectLIGH_ctor_BGSObjectInstance(unsigne
 }   // namespace ns_BGSObjectInstanceT_TESObjectLIGH_ctor_BGSObjectInstance
 
 // @f4 0x140e0cb20
-namespace ns_BGSObjectInstanceT_TESObjectLIGH_ctor_TBO_InstanceData {
 void BGSObjectInstance_ctor_TESForm(void* apThis);
 
 void* BGSObjectInstanceT_TESObjectLIGH_ctor_TBO_InstanceData(void* apThis)
@@ -10892,7 +10881,6 @@ void* BGSObjectInstanceT_TESObjectLIGH_ctor_TBO_InstanceData(void* apThis)
 	BGSObjectInstance_ctor_TESForm(apThis);
 	return apThis;
 }
-}   // namespace ns_BGSObjectInstanceT_TESObjectLIGH_ctor_TBO_InstanceData
 
 // @f4 0x140e0cb40
 namespace ns_BSTArray_BSTEventSink_Bleedout_Event_BSTArrayHeapAllocator_ctor {
@@ -13145,7 +13133,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_Combat()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_Combat
 
 // @f4 0x142aa6d20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor_Combat {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor_Combat();
 void atexit_atonexit(void (*cleanup)());
 
@@ -13154,7 +13141,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor_Combat()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor_Combat);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor_Combat
 
 // @f4 0x142aa6d30
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Actor_Combat {
@@ -13237,7 +13223,6 @@ void init_StartCombatSpinLock()
 }   // namespace ns_init_StartCombatSpinLock
 
 // @f4 0x142aa6e90
-namespace ns_init_bhkConvert_fBS2HkScaleSC_Actor_Combat {
 extern float fHk2BSScaleSC_Actor_Combat;
 extern float fBS2HkScaleSC_Actor_Combat;
 
@@ -13246,7 +13231,6 @@ float init_bhkConvert_fBS2HkScaleSC_Actor_Combat()
     fBS2HkScaleSC_Actor_Combat = 1.0f / fHk2BSScaleSC_Actor_Combat;
     return 1.0f / fHk2BSScaleSC_Actor_Combat;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Actor_Combat
 
 // @f4 0x142aa6eb0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Actor_Combat {
@@ -13345,13 +13329,11 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Combat
 
 // @f4 0x142bdea00
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_Combat {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_Combat()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_Combat
 
 // @f4 0x142bdea10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Actor_Combat {

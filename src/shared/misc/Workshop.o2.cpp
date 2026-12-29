@@ -12486,12 +12486,10 @@ void BSTArray_PowerUtils_GridConnection_BSScrapArrayAllocator_DestructItems()
 }   // namespace ns_BSTArray_PowerUtils_GridConnection_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x140241cb0
-namespace ns_BSTArray_PowerUtils_GridSaveLoadData_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_PowerUtils_GridSaveLoadData_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_PowerUtils_GridSaveLoadData_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140241cc0
 namespace ns_BSTArray_Workshop_MovingStackedItem_BSTArrayHeapAllocator_DestructItems {

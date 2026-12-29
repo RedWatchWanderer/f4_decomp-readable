@@ -104,7 +104,6 @@ UmbraBool4 UmbraBlockSpan::Umbra_DepthBuffer_BlockSpan_1_bitmaskTestAny16(const 
 }   // namespace ns_Umbra_DepthBuffer_BlockSpan_1_bitmaskTestAny16
 
 // @f4 0x142911ce0
-namespace ns_Umbra_DepthBuffer_BlockSpan_2_combineMin {
 // Lowers each component of the first quadruple block to the matching component
 // of the second block.  // src: reasoned name from the componentwise float min
 void Umbra_DepthBuffer_BlockSpan_2_combineMin(__m128** destOwner, __m128** sourceOwner)
@@ -121,4 +120,3 @@ void Umbra_DepthBuffer_BlockSpan_2_combineMin(__m128** destOwner, __m128** sourc
     dest[6] = _mm_min_ps(dest[6], source[6]);
     dest[7] = _mm_min_ps(dest[7], source[7]);
 }
-}   // namespace ns_Umbra_DepthBuffer_BlockSpan_2_combineMin

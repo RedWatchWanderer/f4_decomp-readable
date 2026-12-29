@@ -994,7 +994,6 @@ void DispatchDefaultObjectRequest(void *owner, void *object, uint16_t kind,
 }   // namespace ns_ExteriorCellLoader_QueueCellLoad
 
 // @f4 0x140392290
-namespace ns_ExteriorCellLoader_CancelAllCellLoads {
 void ExteriorCellLoader_ClearData();
 
 void ExteriorCellLoader_CancelAllCellLoads(void)
@@ -1002,7 +1001,6 @@ void ExteriorCellLoader_CancelAllCellLoads(void)
     ExteriorCellLoader_ClearData();
     return;
 }
-}   // namespace ns_ExteriorCellLoader_CancelAllCellLoads
 
 // @f4 0x140392ed0
 namespace ns_ExteriorCellLoader_TryCancelInterior {
@@ -1718,7 +1716,6 @@ extern "C" int ExteriorCellLoader_lambda_eac3d95a_operator_call(void** self, voi
 }   // namespace ns_ExteriorCellLoader_lambda_eac3d95a_operator_call
 
 // @f4 0x140393520
-namespace ns_ExteriorCellLoader_lambda_f57a1424_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -1731,7 +1728,6 @@ bool ExteriorCellLoader_lambda_f57a1424_operator_call(const uint32_t& key, void*
     }
     return false;
 }
-}   // namespace ns_ExteriorCellLoader_lambda_f57a1424_operator_call
 
 // @f4 0x1403935a0
 namespace ns_ExteriorCellLoader_lambda_7b22be9c_operator_call {
@@ -1778,7 +1774,6 @@ bool ExteriorCellLoader_lambda_17b00bed_operator_call(void*, void* entry)
 }   // namespace ns_ExteriorCellLoader_lambda_17b00bed_operator_call
 
 // @f4 0x1403936f0
-namespace ns_ExteriorCellLoader_lambda_17b00bed_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -1789,7 +1784,6 @@ bool ExteriorCellLoader_lambda_17b00bed_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_ExteriorCellLoader_lambda_17b00bed_helper_func_cdecl
 
 // @f4 0x140393740
 namespace ns_ExteriorCellLoader_lambda_89844855_operator_call {
@@ -2772,7 +2766,6 @@ void* BSTDefaultScatterTable_unsigned_int_NiPointer_CellLoaderTask_ctor(void* ap
 }   // namespace ns_BSTDefaultScatterTable_unsigned_int_NiPointer_CellLoaderTask_ctor
 
 // @f4 0x140394550
-namespace ns_BSTHashMap_ctor_NiPointer {
 void BSTScatterTableBase_ctor_CellLoaderTask(void*);
 
 void* BSTHashMap_ctor_NiPointer(void* apArg1)
@@ -2781,7 +2774,6 @@ void* BSTHashMap_ctor_NiPointer(void* apArg1)
     BSTScatterTableBase_ctor_CellLoaderTask(ptr);
     return apArg1;
 }
-}   // namespace ns_BSTHashMap_ctor_NiPointer
 
 // @f4 0x140394590
 namespace ns_BSTHashMapBase_ctor_CellLoaderTask {
@@ -3755,12 +3747,10 @@ UintNiPointerCellLoaderTaskEntry* UintNiPointerCellLoaderTaskEntryKernel::BSTSca
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_CellLoaderTask
 
 // @f4 0x140395730
-namespace ns_BSTScatterTableKernel_NoOpFunctor_CellLoaderTask {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_CellLoaderTask()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CellLoaderTask
 
 // @f4 0x140395740
 namespace ns_BSTObjectArena_PageEnd_CellLoaderTask {
@@ -3983,7 +3973,6 @@ uintptr_t BSTScatterTableKernel_Remove_CellLoaderTask(void* self, void* a, void*
 }   // namespace ns_BSTScatterTableKernel_Remove_CellLoaderTask
 
 // @f4 0x140395a90
-namespace ns_BSTHashMapBase_RemoveAt_NiPointer_CellLoaderTask_BSTScatterTableBase {
 void BSTScatterTableBase_RemoveAtImpl_NiPointer_CellLoaderTask_Iterator(void*, void*);
 
 void* BSTHashMapBase_RemoveAt_NiPointer_CellLoaderTask_BSTScatterTableBase(void* apArg1, void* apArg2)
@@ -3991,7 +3980,6 @@ void* BSTHashMapBase_RemoveAt_NiPointer_CellLoaderTask_BSTScatterTableBase(void*
     BSTScatterTableBase_RemoveAtImpl_NiPointer_CellLoaderTask_Iterator(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 8), apArg2);
     return apArg2;
 }
-}   // namespace ns_BSTHashMapBase_RemoveAt_NiPointer_CellLoaderTask_BSTScatterTableBase
 
 // @f4 0x140395ab0
 namespace ns_BSTHashMapBase_RemoveAt_uint_NiPointer_CellLoaderTask {
@@ -4460,7 +4448,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_E
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ExteriorCellLoader
 
 // @f4 0x1429cb1b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExteriorCellLoader {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExteriorCellLoader();
 void atexit_atonexit(void (*cleanup)());
 
@@ -4469,7 +4456,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExteriorCellL
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExteriorCellLoader);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExteriorCellLoader
 
 // @f4 0x1429cb1c0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExteriorCellLoader {
@@ -4508,7 +4494,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_E
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_ExteriorCellLoader
 
 // @f4 0x1429cb1f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_ExteriorCellLoader {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_ExteriorCellLoader();
 void atexit_atonexit(void (*cleanup)());
 
@@ -4517,7 +4502,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelD
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_ExteriorCellLoader);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_ExteriorCellLoader
 
 // @f4 0x1429cb200
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExteriorCellLoader {
@@ -4555,7 +4539,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ExteriorCellLoader()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ExteriorCellLoader
 
 // @f4 0x142b686a0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExteriorCellLoader {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -4570,7 +4553,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExteriorCellLoader
 
 // @f4 0x142b68700
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExteriorCellLoader {
@@ -4600,13 +4582,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExteriorCell
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExteriorCellLoader
 
 // @f4 0x142b68730
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_ExteriorCellLoader {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_ExteriorCellLoader()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_ExteriorCellLoader
 
 // @f4 0x142b68740
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_ExteriorCellLoader {

@@ -89,7 +89,6 @@ PipboyDataGroup::PipboyDataGroup(PipboyThrottleManager& throttleManager, PipboyV
 }   // namespace ns_PipboyDataGroup_ctor
 
 // @f4 0x140c050c0
-namespace ns_PipboyDataGroup_Clear {
 extern void* imp_LeaveCriticalSection;
 extern void* imp_EnterCriticalSection;
 
@@ -103,7 +102,6 @@ void PipboyDataGroup_Clear(char* self)
     (*reinterpret_cast<void (***)(char*)>(self))[2](self);
     reinterpret_cast<void (*)(char*)>(imp_LeaveCriticalSection)((self + 0x60));
 }
-}   // namespace ns_PipboyDataGroup_Clear
 
 // @f4 0x140c05110
 namespace ns_PipboyDataGroup_LockDataGroup {
@@ -391,7 +389,6 @@ void BSTEventSource_PipboyValueChangedEvent_dtor(Object* object) {
 }   // namespace ns_BSTEventSource_PipboyValueChangedEvent_dtor
 
 // @f4 0x140c054c0
-namespace ns_PipboyDataGroup_dtor {
 uint64_t BSTEventSource_PipboyValueChangedEvent_dtor(uint64_t);
 
 extern unsigned char PipboyDataGroup_vftable[];
@@ -402,7 +399,6 @@ uint64_t PipboyDataGroup_dtor(uint64_t self)
     DeleteCriticalSection(reinterpret_cast<CRITICAL_SECTION*>((self + 0x60)));
     return BSTEventSource_PipboyValueChangedEvent_dtor(self + 0x8);
 }
-}   // namespace ns_PipboyDataGroup_dtor
 
 // @f4 0x140c05540
 namespace ns_PipboyDataGroup_scalar_deleting_dtor {
@@ -662,7 +658,6 @@ void Unknown::BSTEventSource_PipboyValueChangedEvent_Notify(const UnknownEvent* 
 }   // namespace ns_BSTEventSource_PipboyValueChangedEvent_Notify
 
 // @f4 0x140c059c0
-namespace ns_BSTArray_RemoveFast_PipboyValueChangedEvent {
 void BSTArray_RemoveFast_PipboyValueChangedEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -676,4 +671,3 @@ void BSTArray_RemoveFast_PipboyValueChangedEvent(void* storage, uint32_t first, 
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_PipboyValueChangedEvent

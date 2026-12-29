@@ -526,7 +526,6 @@ int DynamicIdleDataSingletonLambda_b2734f835c468cebb533b29b4437f3ef::operator()(
 }   // namespace ns_DynamicIdleDataSingleton_lambda_b2734f83_operator_call
 
 // @f4 0x140037ce0
-namespace ns_DynamicIdleDataSingleton_lambda_d19a0fdd_operator_call {
 void BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BGSAnimationSubGraphDataSingleton(void* apObject);
 
 int DynamicIdleDataSingleton_lambda_d19a0fdd_operator_call(void** appObject)
@@ -534,7 +533,6 @@ int DynamicIdleDataSingleton_lambda_d19a0fdd_operator_call(void** appObject)
 	BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BGSAnimationSubGraphDataSingleton(*appObject);
 	return 1;
 }
-}   // namespace ns_DynamicIdleDataSingleton_lambda_d19a0fdd_operator_call
 
 // @f4 0x140037d30
 namespace ns_DynamicIdleDataSingleton_lambda_28326011_operator_call {
@@ -1854,7 +1852,6 @@ void* DynamicIdleDataSingletonHelper::DynamicIdleDataSingletonHelper_scalar_dele
 }   // namespace ns_DynamicIdleDataSingletonHelper_scalar_deleting_dtor
 
 // @f4 0x140039860
-namespace ns_DynamicIdleDataSingletonHelper_FileInfo_scalar_deleting_dtor {
 extern "C" {
     void BSFixedString_dtor(void* p);
     extern int MemoryManager_Instance_uiinitFence;
@@ -1874,7 +1871,6 @@ void* DynamicIdleDataSingletonHelper_FileInfo_scalar_deleting_dtor(void* self, u
     }
     return self;
 }
-}   // namespace ns_DynamicIdleDataSingletonHelper_FileInfo_scalar_deleting_dtor
 
 // @f4 0x1400398d0
 namespace ns_BSTArray_Add_DynamicIdleDataSingletonHelper {
@@ -3338,7 +3334,6 @@ int init_DefaultArchetypeFacePrefixSC()
 }   // namespace ns_init_DefaultArchetypeFacePrefixSC
 
 // @f4 0x1429a23a0
-namespace ns_init_DefaultArchetypeFlavorPrefixSC {
 struct BSFixedString;
 extern BSFixedString DefaultArchetypeFlavorPrefixSC;
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
@@ -3351,7 +3346,6 @@ int init_DefaultArchetypeFlavorPrefixSC()
     BSFixedString_ctor_char(&DefaultArchetypeFlavorPrefixSC, "AnimFlavor");
     return atexit_atonexit(atexit_DefaultArchetypeFlavorPrefixSC);
 }
-}   // namespace ns_init_DefaultArchetypeFlavorPrefixSC
 
 // @f4 0x1429a23d0
 namespace ns_init_DefaultArchetypeNameSC {
@@ -3545,14 +3539,12 @@ void atexit_DefaultArchetypePathDefaultSC() { BSFixedString_dtor(&DefaultArchety
 }   // namespace ns_atexit_DefaultArchetypePathDefaultSC
 
 // @f4 0x142b52610
-namespace ns_atexit_DefaultArchetypePrefixSC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char DefaultArchetypePrefixSC;
 void BSFixedString_dtor(void *object);
 
 void atexit_DefaultArchetypePrefixSC() { BSFixedString_dtor(&DefaultArchetypePrefixSC); }
-}   // namespace ns_atexit_DefaultArchetypePrefixSC
 
 // @f4 0x142b52620
 namespace ns_atexit_DefaultFlavorArchetypeNameSC {

@@ -687,7 +687,6 @@ void hkbBehaviorGraph::setNodeTouchedInternal(hkbNode *nodeClone, hkArray<hkbNod
 }   // namespace ns_hkbBehaviorGraph_setNodeTouchedInternal
 
 // @f4 0x1417426a0
-namespace ns_hkbBehaviorGraph_addRootNodeReference {
 extern void hkbBehaviorGraph_addNodeReference(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hkbSyncVariableSetup_setRootBehavior(uint64_t, uint64_t);
 extern void hkbSyncVariableSetup_setCurrentBehavior(uint64_t, uint64_t);
@@ -712,10 +711,8 @@ void hkbBehaviorGraph_addRootNodeReference(int64_t self,int64_t *context,uint64_
   context[2] = 0;
   return;
 }
-}   // namespace ns_hkbBehaviorGraph_addRootNodeReference
 
 // @f4 0x141742740
-namespace ns_hkbBehaviorGraph_removeRootNodeReference {
 extern void hkbBehaviorGraph_removeNodeReference(uint64_t, uint64_t, uint64_t);
 extern void hkbSyncVariableSetup_setRootBehavior(uint64_t, uint64_t);
 extern void hkbSyncVariableSetup_setCurrentBehavior(uint64_t, uint64_t);
@@ -740,7 +737,6 @@ void hkbBehaviorGraph_removeRootNodeReference(int64_t self,int64_t *context,uint
   context[2] = 0;
   return;
 }
-}   // namespace ns_hkbBehaviorGraph_removeRootNodeReference
 
 // @f4 0x141742cf0
 namespace ns_hkbBehaviorGraph_removeNodeReference {

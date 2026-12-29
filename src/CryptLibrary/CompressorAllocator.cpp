@@ -8,7 +8,6 @@
 #include <memory>
 
 // @f4 0x14264b820
-namespace ns_CryptLibrary_CompressorAllocator_zalloc {
 extern void* (*CryptLibrary_CryptLibrary_sAllocator)(size_t size);   // the library's allocation function
 
 // Allocation callback of the zlib stream (its zalloc member): room for "items" elements of "size" bytes.
@@ -16,10 +15,8 @@ void* CryptLibrary_CompressorAllocator_zalloc(void*, unsigned int items, unsigne
 {
     return CryptLibrary_CryptLibrary_sAllocator(items * size);
 }
-}   // namespace ns_CryptLibrary_CompressorAllocator_zalloc
 
 // @f4 0x14264b830
-namespace ns_CryptLibrary_CompressorAllocator_zfree {
 // Same code as 0x1426dd480 (matched). Original name unknown.
 
 extern void (*CryptLibrary_Hasher_256_dtor_data)(void* argument);
@@ -28,4 +25,3 @@ void CryptLibrary_CompressorAllocator_zfree(void* context, void* argument)
 {
     CryptLibrary_Hasher_256_dtor_data(argument);
 }
-}   // namespace ns_CryptLibrary_CompressorAllocator_zfree

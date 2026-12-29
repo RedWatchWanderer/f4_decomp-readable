@@ -618,7 +618,6 @@ const BGSCollisionLayer* BGSCollisionLayer::GetCollisionLayerFromIndex(unsigned 
 }   // namespace ns_BGSCollisionLayer_GetCollisionLayerFromIndex
 
 // @f4 0x1404a7390
-namespace ns_BSScrapArray_BGSCollisionLayer_ctor {
 void BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_ctor(void* apThis);
 
 void* BSScrapArray_BGSCollisionLayer_ctor(void* apThis)
@@ -626,7 +625,6 @@ void* BSScrapArray_BGSCollisionLayer_ctor(void* apThis)
 	BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_ctor(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScrapArray_BGSCollisionLayer_ctor
 
 // @f4 0x1404a73b0
 namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_ctor {
@@ -1546,7 +1544,6 @@ BGSCollisionLayer* ConcreteFormFactory<BGSCollisionLayer, static_cast<ENUM_FORM_
 }   // namespace ns_ConcreteFormFactory_BGSCollisionLayer_136_Create
 
 // @f4 0x1404a8070
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSCollisionLayer {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1562,7 +1559,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSCollisionLayer(void*, void* bloc
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSCollisionLayer
 
 // @f4 0x1404a80f0
 namespace ns_BSTScatterTableKernel_GetAt_BGSCollisionLayer_2 {
@@ -1706,7 +1702,6 @@ UintBGSCollisionLayerEntry* UintBGSCollisionLayerEntryKernel::BSTScatterTableKer
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSCollisionLayer
 
 // @f4 0x1404a8260
-namespace ns_ConcreteObjectFormFactory_BGSCollisionLayer_136_99_4_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -1715,7 +1710,6 @@ OBJECT_CATEGORY_TYPE GetBGSCollisionLayerFactoryObjectCategory(const IFormFactor
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSCollisionLayer_136_99_4_GetObjectCategory
 
 // @f4 0x1404a8270
 namespace ns_ConcreteObjectFormFactory_BGSCollisionLayer_136_99_4_GetObjectName {
@@ -1759,7 +1753,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCollisionLayer(void* rc
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSCollisionLayer
 
 // @f4 0x1404a82b0
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSCollisionLayer_2 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCollisionLayer_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -1770,7 +1763,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCollisionLayer_2(void* 
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSCollisionLayer_2
 
 // @f4 0x1404a82d0
 namespace ns_BSTScatterTableKernel_HashToIndex_BGSCollisionLayer {
@@ -1803,11 +1795,9 @@ bool ScrapPointerArray::BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_Initial
 }   // namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_InitialReserve
 
 // @f4 0x1404a8340
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSCollisionLayer {
 void BSTScatterTableKernel_NoOpFunctor_BGSCollisionLayer()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSCollisionLayer
 
 // @f4 0x1404a8350
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BGSCollisionLayer_QKey {
@@ -1816,10 +1806,8 @@ void* BSTScatterTableDefaultKVStorage_unsigned_int_BGSCollisionLayer_QKey(void* 
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BGSCollisionLayer_QKey
 
 // @f4 0x1404a8360
-namespace ns_BSTScatterTableEntry_QKey_BGSCollisionLayer {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSCollisionLayer(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSCollisionLayer
 
 // @f4 0x1404a8370
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSCollisionLayer {
@@ -1970,7 +1958,6 @@ bool BSTScatterTableKernel_SetAt_BGSCollisionLayer_BSTScatterTableHeapAllocator(
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSCollisionLayer_BSTScatterTableHeapAllocator
 
 // @f4 0x1404a8610
-namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSCollisionLayer_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSCollisionLayer_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_BGSCollisionLayer(HashMap* map);
@@ -1991,7 +1978,6 @@ void BSTScatterTableBase_SetAtImpl_uint_BGSCollisionLayer_BSTScatterTableHeapAll
         BSTScatterTableBase_Rehash_BGSCollisionLayer(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSCollisionLayer_BSTScatterTableHeapAllocator
 
 // @f4 0x1404a86a0
 namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_SetSize {
@@ -2043,7 +2029,6 @@ void init_CollisionLayerMap()
 }   // namespace ns_init_CollisionLayerMap
 
 // @f4 0x1429cfbe0
-namespace ns_init_sCollisionLayerFactory {
 extern void* sCollisionLayerFactory;
 extern void* ConcreteObjectFormFactory_BGSCollisionLayer_136_99_4_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -2056,7 +2041,6 @@ void init_sCollisionLayerFactory()
 	sCollisionLayerFactory = ConcreteObjectFormFactory_BGSCollisionLayer_136_99_4_vftable;
 	atexit_atonexit(atexit_sCollisionLayerFactory);
 }
-}   // namespace ns_init_sCollisionLayerFactory
 
 // @f4 0x142b6b830
 namespace ns_atexit_CollisionLayerMap {

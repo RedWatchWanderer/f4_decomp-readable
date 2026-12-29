@@ -6948,11 +6948,9 @@ SettingT<GameSettingCollection> fDestructionMassHealthMult("fDestructionMassHeal
 }   // namespace ns_init_fDestructionMassHealthMult
 
 // @f4 0x1429a6580
-namespace ns_init_fHealthDataValue1 {
 // src: PC_PDB_2019 0x1429a6580: fHealthDataValue1. One definition, two functions: its dynamic initializer 0x1429a6580 and its atexit
 // destructor 0x142b54700.
 SettingT<GameSettingCollection> fHealthDataValue1("fHealthDataValue1", 1.1f);
-}   // namespace ns_init_fHealthDataValue1
 
 // @f4 0x1429a65f0
 namespace ns_init_fHealthDataValue2 {
@@ -6962,11 +6960,9 @@ SettingT<GameSettingCollection> fHealthDataValue2("fHealthDataValue2", 1.2f);
 }   // namespace ns_init_fHealthDataValue2
 
 // @f4 0x1429a6660
-namespace ns_init_fHealthDataValue3 {
 // src: PC_PDB_2019 0x1429a6660: fHealthDataValue3. One definition, two functions: its dynamic initializer 0x1429a6660 and its atexit
 // destructor 0x142b54780.
 SettingT<GameSettingCollection> fHealthDataValue3("fHealthDataValue3", 1.3f);
-}   // namespace ns_init_fHealthDataValue3
 
 // @f4 0x1429a66d0
 namespace ns_init_fHealthDataValue4 {
@@ -6976,11 +6972,9 @@ SettingT<GameSettingCollection> fHealthDataValue4("fHealthDataValue4", 1.4f);
 }   // namespace ns_init_fHealthDataValue4
 
 // @f4 0x1429a6740
-namespace ns_init_fHealthDataValue5 {
 // src: PC_PDB_2019 0x1429a6740: fHealthDataValue5. One definition, two functions: its dynamic initializer 0x1429a6740 and its atexit
 // destructor 0x142b54800.
 SettingT<GameSettingCollection> fHealthDataValue5("fHealthDataValue5", 1.5f);
-}   // namespace ns_init_fHealthDataValue5
 
 // @f4 0x1429a67b0
 namespace ns_init_fHealthDataValue6 {
@@ -6990,11 +6984,9 @@ SettingT<GameSettingCollection> fHealthDataValue6("fHealthDataValue6", 1.6f);
 }   // namespace ns_init_fHealthDataValue6
 
 // @f4 0x1429a6820
-namespace ns_init_fLeveledActorMultEasy {
 // src: PC_PDB_2019 0x1429a6820: fLeveledActorMultEasy. One definition, two functions: its dynamic initializer 0x1429a6820 and its atexit
 // destructor 0x142b54880.
 SettingT<GameSettingCollection> fLeveledActorMultEasy("fLeveledActorMultEasy", 0.25f);
-}   // namespace ns_init_fLeveledActorMultEasy
 
 // @f4 0x1429a6890
 namespace ns_init_fLeveledActorMultHard {
@@ -7004,11 +6996,9 @@ SettingT<GameSettingCollection> fLeveledActorMultHard("fLeveledActorMultHard", 0
 }   // namespace ns_init_fLeveledActorMultHard
 
 // @f4 0x1429a6900
-namespace ns_init_fLeveledActorMultMedium {
 // src: PC_PDB_2019 0x1429a6900: fLeveledActorMultMedium. One definition, two functions: its dynamic initializer 0x1429a6900 and its atexit
 // destructor 0x142b54900.
 SettingT<GameSettingCollection> fLeveledActorMultMedium("fLeveledActorMultMedium", 0.5f);
-}   // namespace ns_init_fLeveledActorMultMedium
 
 // @f4 0x1429a6970
 namespace ns_init_fLeveledActorMultVeryHard {
@@ -7018,11 +7008,9 @@ SettingT<GameSettingCollection> fLeveledActorMultVeryHard("fLeveledActorMultVery
 }   // namespace ns_init_fLeveledActorMultVeryHard
 
 // @f4 0x1429a69e0
-namespace ns_init_fLeveledLockMult {
 // src: PC_PDB_2019 0x1429a69e0: fLeveledLockMult. One definition, two functions: its dynamic initializer 0x1429a69e0 and its atexit
 // destructor 0x142b54980.
 SettingT<GameSettingCollection> fLeveledLockMult("fLeveledLockMult", 1.5f);
-}   // namespace ns_init_fLeveledLockMult
 
 // @f4 0x1429a6a90
 namespace ns_init_fRefTranslationAlmostDonePercentSC {
@@ -7032,11 +7020,9 @@ SettingT<GameSettingCollection> fRefTranslationAlmostDonePercentSC("fRefTranslat
 }   // namespace ns_init_fRefTranslationAlmostDonePercentSC
 
 // @f4 0x1429a6b40
-namespace ns_init_iLockLevelMaxAverage {
 // src: PC_PDB_2019 0x1429a6b40: iLockLevelMaxAverage. One definition, two functions: its dynamic initializer 0x1429a6b40 and its atexit
 // destructor 0x142b54a00.
 SettingT<GameSettingCollection> iLockLevelMaxAverage("iLockLevelMaxAverage", 50);
-}   // namespace ns_init_iLockLevelMaxAverage
 
 // @f4 0x1429a6ba0
 namespace ns_init_iLockLevelMaxBarred {
@@ -7046,11 +7032,9 @@ SettingT<GameSettingCollection> iLockLevelMaxBarred("iLockLevelMaxBarred", 251);
 }   // namespace ns_init_iLockLevelMaxBarred
 
 // @f4 0x1429a6c00
-namespace ns_init_iLockLevelMaxChained {
 // src: PC_PDB_2019 0x1429a6c00: iLockLevelMaxChained. One definition, two functions: its dynamic initializer 0x1429a6c00 and its atexit
 // destructor 0x142b54a80.
 SettingT<GameSettingCollection> iLockLevelMaxChained("iLockLevelMaxChained", 252);
-}   // namespace ns_init_iLockLevelMaxChained
 
 // @f4 0x1429a6c60
 namespace ns_init_iLockLevelMaxEasy {
@@ -7060,11 +7044,9 @@ SettingT<GameSettingCollection> iLockLevelMaxEasy("iLockLevelMaxEasy", 25);
 }   // namespace ns_init_iLockLevelMaxEasy
 
 // @f4 0x1429a6cc0
-namespace ns_init_iLockLevelMaxHard {
 // src: PC_PDB_2019 0x1429a6cc0: iLockLevelMaxHard. One definition, two functions: its dynamic initializer 0x1429a6cc0 and its atexit
 // destructor 0x142b54b00.
 SettingT<GameSettingCollection> iLockLevelMaxHard("iLockLevelMaxHard", 75);
-}   // namespace ns_init_iLockLevelMaxHard
 
 // @f4 0x1429a6d20
 namespace ns_init_iLockLevelMaxImpossible {
@@ -7074,11 +7056,9 @@ SettingT<GameSettingCollection> iLockLevelMaxImpossible("iLockLevelMaxImpossible
 }   // namespace ns_init_iLockLevelMaxImpossible
 
 // @f4 0x1429a6d80
-namespace ns_init_iLockLevelMaxInaccessible {
 // src: PC_PDB_2019 0x1429a6d80: iLockLevelMaxInaccessible. One definition, two functions: its dynamic initializer 0x1429a6d80 and its atexit
 // destructor 0x142b54b80.
 SettingT<GameSettingCollection> iLockLevelMaxInaccessible("iLockLevelMaxInaccessible", 254);
-}   // namespace ns_init_iLockLevelMaxInaccessible
 
 // @f4 0x1429a6de0
 namespace ns_init_iLockLevelMaxTerminal {
@@ -7088,11 +7068,9 @@ SettingT<GameSettingCollection> iLockLevelMaxTerminal("iLockLevelMaxTerminal", 2
 }   // namespace ns_init_iLockLevelMaxTerminal
 
 // @f4 0x1429a6e40
-namespace ns_init_iLockLevelMaxVeryHard {
 // src: PC_PDB_2019 0x1429a6e40: iLockLevelMaxVeryHard. One definition, two functions: its dynamic initializer 0x1429a6e40 and its atexit
 // destructor 0x142b54c00.
 SettingT<GameSettingCollection> iLockLevelMaxVeryHard("iLockLevelMaxVeryHard", 100);
-}   // namespace ns_init_iLockLevelMaxVeryHard
 
 // @f4 0x1429a6ea0
 namespace ns_init_sHealthDataPrefixArmo1 {
@@ -7102,11 +7080,9 @@ SettingT<GameSettingCollection> sHealthDataPrefixArmo1("sHealthDataPrefixArmo1",
 }   // namespace ns_init_sHealthDataPrefixArmo1
 
 // @f4 0x1429a6f00
-namespace ns_init_sHealthDataPrefixArmo2 {
 // src: PC_PDB_2019 0x1429a6f00: sHealthDataPrefixArmo2. One definition, two functions: its dynamic initializer 0x1429a6f00 and its atexit
 // destructor 0x142b54c80.
 SettingT<GameSettingCollection> sHealthDataPrefixArmo2("sHealthDataPrefixArmo2", "Very Fine");
-}   // namespace ns_init_sHealthDataPrefixArmo2
 
 // @f4 0x1429a6f60
 namespace ns_init_sHealthDataPrefixArmo3 {
@@ -7116,11 +7092,9 @@ SettingT<GameSettingCollection> sHealthDataPrefixArmo3("sHealthDataPrefixArmo3",
 }   // namespace ns_init_sHealthDataPrefixArmo3
 
 // @f4 0x1429a6fc0
-namespace ns_init_sHealthDataPrefixArmo4 {
 // src: PC_PDB_2019 0x1429a6fc0: sHealthDataPrefixArmo4. One definition, two functions: its dynamic initializer 0x1429a6fc0 and its atexit
 // destructor 0x142b54d00.
 SettingT<GameSettingCollection> sHealthDataPrefixArmo4("sHealthDataPrefixArmo4", "Super Fine");
-}   // namespace ns_init_sHealthDataPrefixArmo4
 
 // @f4 0x1429a7020
 namespace ns_init_sHealthDataPrefixArmo5 {
@@ -7130,11 +7104,9 @@ SettingT<GameSettingCollection> sHealthDataPrefixArmo5("sHealthDataPrefixArmo5",
 }   // namespace ns_init_sHealthDataPrefixArmo5
 
 // @f4 0x1429a7080
-namespace ns_init_sHealthDataPrefixArmo6 {
 // src: PC_PDB_2019 0x1429a7080: sHealthDataPrefixArmo6. One definition, two functions: its dynamic initializer 0x1429a7080 and its atexit
 // destructor 0x142b54d80.
 SettingT<GameSettingCollection> sHealthDataPrefixArmo6("sHealthDataPrefixArmo6", "Ultra Fine");
-}   // namespace ns_init_sHealthDataPrefixArmo6
 
 // @f4 0x1429a70e0
 namespace ns_init_sHealthDataPrefixWeap1 {
@@ -7144,11 +7116,9 @@ SettingT<GameSettingCollection> sHealthDataPrefixWeap1("sHealthDataPrefixWeap1",
 }   // namespace ns_init_sHealthDataPrefixWeap1
 
 // @f4 0x1429a7140
-namespace ns_init_sHealthDataPrefixWeap2 {
 // src: PC_PDB_2019 0x1429a7140: sHealthDataPrefixWeap2. One definition, two functions: its dynamic initializer 0x1429a7140 and its atexit
 // destructor 0x142b54e00.
 SettingT<GameSettingCollection> sHealthDataPrefixWeap2("sHealthDataPrefixWeap2", "Very Fine");
-}   // namespace ns_init_sHealthDataPrefixWeap2
 
 // @f4 0x1429a71a0
 namespace ns_init_sHealthDataPrefixWeap3 {
@@ -7158,11 +7128,9 @@ SettingT<GameSettingCollection> sHealthDataPrefixWeap3("sHealthDataPrefixWeap3",
 }   // namespace ns_init_sHealthDataPrefixWeap3
 
 // @f4 0x1429a7200
-namespace ns_init_sHealthDataPrefixWeap4 {
 // src: PC_PDB_2019 0x1429a7200: sHealthDataPrefixWeap4. One definition, two functions: its dynamic initializer 0x1429a7200 and its atexit
 // destructor 0x142b54e80.
 SettingT<GameSettingCollection> sHealthDataPrefixWeap4("sHealthDataPrefixWeap4", "Super Fine");
-}   // namespace ns_init_sHealthDataPrefixWeap4
 
 // @f4 0x1429a7260
 namespace ns_init_sHealthDataPrefixWeap5 {
@@ -7172,11 +7140,9 @@ SettingT<GameSettingCollection> sHealthDataPrefixWeap5("sHealthDataPrefixWeap5",
 }   // namespace ns_init_sHealthDataPrefixWeap5
 
 // @f4 0x1429a72c0
-namespace ns_init_sHealthDataPrefixWeap6 {
 // src: PC_PDB_2019 0x1429a72c0: sHealthDataPrefixWeap6. One definition, two functions: its dynamic initializer 0x1429a72c0 and its atexit
 // destructor 0x142b54f00.
 SettingT<GameSettingCollection> sHealthDataPrefixWeap6("sHealthDataPrefixWeap6", "Ultra Fine");
-}   // namespace ns_init_sHealthDataPrefixWeap6
 
 // @f4 0x1429a7320
 namespace ns_init_sLockLevelNameAverage {
@@ -7186,11 +7152,9 @@ SettingT<GameSettingCollection> sLockLevelNameAverage("sLockLevelNameAverage", "
 }   // namespace ns_init_sLockLevelNameAverage
 
 // @f4 0x1429a7380
-namespace ns_init_sLockLevelNameBarred {
 // src: PC_PDB_2019 0x1429a7380: sLockLevelNameBarred. One definition, two functions: its dynamic initializer 0x1429a7380 and its atexit
 // destructor 0x142b54f80.
 SettingT<GameSettingCollection> sLockLevelNameBarred("sLockLevelNameBarred", "Barred");
-}   // namespace ns_init_sLockLevelNameBarred
 
 // @f4 0x1429a73e0
 namespace ns_init_sLockLevelNameChained {
@@ -7200,11 +7164,9 @@ SettingT<GameSettingCollection> sLockLevelNameChained("sLockLevelNameChained", "
 }   // namespace ns_init_sLockLevelNameChained
 
 // @f4 0x1429a7440
-namespace ns_init_sLockLevelNameEasy {
 // src: PC_PDB_2019 0x1429a7440: sLockLevelNameEasy. One definition, two functions: its dynamic initializer 0x1429a7440 and its atexit
 // destructor 0x142b55000.
 SettingT<GameSettingCollection> sLockLevelNameEasy("sLockLevelNameEasy", "Easy");
-}   // namespace ns_init_sLockLevelNameEasy
 
 // @f4 0x1429a74a0
 namespace ns_init_sLockLevelNameHard {
@@ -7214,11 +7176,9 @@ SettingT<GameSettingCollection> sLockLevelNameHard("sLockLevelNameHard", "Hard")
 }   // namespace ns_init_sLockLevelNameHard
 
 // @f4 0x1429a7500
-namespace ns_init_sLockLevelNameImpossible {
 // src: PC_PDB_2019 0x1429a7500: sLockLevelNameImpossible. One definition, two functions: its dynamic initializer 0x1429a7500 and its atexit
 // destructor 0x142b55080.
 SettingT<GameSettingCollection> sLockLevelNameImpossible("sLockLevelNameImpossible", "Requires Key");
-}   // namespace ns_init_sLockLevelNameImpossible
 
 // @f4 0x1429a7560
 namespace ns_init_sLockLevelNameInaccessible {
@@ -7228,11 +7188,9 @@ SettingT<GameSettingCollection> sLockLevelNameInaccessible("sLockLevelNameinacce
 }   // namespace ns_init_sLockLevelNameInaccessible
 
 // @f4 0x1429a75c0
-namespace ns_init_sLockLevelNameTerminal {
 // src: PC_PDB_2019 0x1429a75c0: sLockLevelNameTerminal. One definition, two functions: its dynamic initializer 0x1429a75c0 and its atexit
 // destructor 0x142b55100.
 SettingT<GameSettingCollection> sLockLevelNameTerminal("sLockLevelNameTerminal", "Requires Terminal");
-}   // namespace ns_init_sLockLevelNameTerminal
 
 // @f4 0x1429a7620
 namespace ns_init_sLockLevelNameVeryHard {
@@ -7242,11 +7200,9 @@ SettingT<GameSettingCollection> sLockLevelNameVeryHard("sLockLevelNameVeryHard",
 }   // namespace ns_init_sLockLevelNameVeryHard
 
 // @f4 0x142b546c0
-namespace ns_atexit_fDestructionMassHealthMult {
 // src: PC_PDB_2019 0x1429a6510: fDestructionMassHealthMult. One definition, two functions: its dynamic initializer 0x1429a6510 and its atexit
 // destructor 0x142b546c0.
 SettingT<GameSettingCollection> fDestructionMassHealthMult("fDestructionMassHealthMult", 4.0f);
-}   // namespace ns_atexit_fDestructionMassHealthMult
 
 // @f4 0x142b54700
 namespace ns_atexit_fHealthDataValue1 {
@@ -7256,11 +7212,9 @@ SettingT<GameSettingCollection> fHealthDataValue1("fHealthDataValue1", 1.1f);
 }   // namespace ns_atexit_fHealthDataValue1
 
 // @f4 0x142b54740
-namespace ns_atexit_fHealthDataValue2 {
 // src: PC_PDB_2019 0x1429a65f0: fHealthDataValue2. One definition, two functions: its dynamic initializer 0x1429a65f0 and its atexit
 // destructor 0x142b54740.
 SettingT<GameSettingCollection> fHealthDataValue2("fHealthDataValue2", 1.2f);
-}   // namespace ns_atexit_fHealthDataValue2
 
 // @f4 0x142b54780
 namespace ns_atexit_fHealthDataValue3 {
@@ -7270,11 +7224,9 @@ SettingT<GameSettingCollection> fHealthDataValue3("fHealthDataValue3", 1.3f);
 }   // namespace ns_atexit_fHealthDataValue3
 
 // @f4 0x142b547c0
-namespace ns_atexit_fHealthDataValue4 {
 // src: PC_PDB_2019 0x1429a66d0: fHealthDataValue4. One definition, two functions: its dynamic initializer 0x1429a66d0 and its atexit
 // destructor 0x142b547c0.
 SettingT<GameSettingCollection> fHealthDataValue4("fHealthDataValue4", 1.4f);
-}   // namespace ns_atexit_fHealthDataValue4
 
 // @f4 0x142b54800
 namespace ns_atexit_fHealthDataValue5 {
@@ -7284,11 +7236,9 @@ SettingT<GameSettingCollection> fHealthDataValue5("fHealthDataValue5", 1.5f);
 }   // namespace ns_atexit_fHealthDataValue5
 
 // @f4 0x142b54840
-namespace ns_atexit_fHealthDataValue6 {
 // src: PC_PDB_2019 0x1429a67b0: fHealthDataValue6. One definition, two functions: its dynamic initializer 0x1429a67b0 and its atexit
 // destructor 0x142b54840.
 SettingT<GameSettingCollection> fHealthDataValue6("fHealthDataValue6", 1.6f);
-}   // namespace ns_atexit_fHealthDataValue6
 
 // @f4 0x142b54880
 namespace ns_atexit_fLeveledActorMultEasy {
@@ -7298,11 +7248,9 @@ SettingT<GameSettingCollection> fLeveledActorMultEasy("fLeveledActorMultEasy", 0
 }   // namespace ns_atexit_fLeveledActorMultEasy
 
 // @f4 0x142b548c0
-namespace ns_atexit_fLeveledActorMultHard {
 // src: PC_PDB_2019 0x1429a6890: fLeveledActorMultHard. One definition, two functions: its dynamic initializer 0x1429a6890 and its atexit
 // destructor 0x142b548c0.
 SettingT<GameSettingCollection> fLeveledActorMultHard("fLeveledActorMultHard", 0.75f);
-}   // namespace ns_atexit_fLeveledActorMultHard
 
 // @f4 0x142b54900
 namespace ns_atexit_fLeveledActorMultMedium {
@@ -7312,11 +7260,9 @@ SettingT<GameSettingCollection> fLeveledActorMultMedium("fLeveledActorMultMedium
 }   // namespace ns_atexit_fLeveledActorMultMedium
 
 // @f4 0x142b54940
-namespace ns_atexit_fLeveledActorMultVeryHard {
 // src: PC_PDB_2019 0x1429a6970: fLeveledActorMultVeryHard. One definition, two functions: its dynamic initializer 0x1429a6970 and its atexit
 // destructor 0x142b54940.
 SettingT<GameSettingCollection> fLeveledActorMultVeryHard("fLeveledActorMultVeryHard", 1.0f);
-}   // namespace ns_atexit_fLeveledActorMultVeryHard
 
 // @f4 0x142b54980
 namespace ns_atexit_fLeveledLockMult {
@@ -7326,11 +7272,9 @@ SettingT<GameSettingCollection> fLeveledLockMult("fLeveledLockMult", 1.5f);
 }   // namespace ns_atexit_fLeveledLockMult
 
 // @f4 0x142b549c0
-namespace ns_atexit_fRefTranslationAlmostDonePercentSC {
 // src: PC_PDB_2019 0x1429a6a90: fRefTranslationAlmostDonePercentSC. One definition, two functions: its dynamic initializer 0x1429a6a90 and its atexit
 // destructor 0x142b549c0.
 SettingT<GameSettingCollection> fRefTranslationAlmostDonePercentSC("fRefTranslationAlmostDonePercent", 0.9f);
-}   // namespace ns_atexit_fRefTranslationAlmostDonePercentSC
 
 // @f4 0x142b54a00
 namespace ns_atexit_iLockLevelMaxAverage {
@@ -7340,11 +7284,9 @@ SettingT<GameSettingCollection> iLockLevelMaxAverage("iLockLevelMaxAverage", 50)
 }   // namespace ns_atexit_iLockLevelMaxAverage
 
 // @f4 0x142b54a40
-namespace ns_atexit_iLockLevelMaxBarred {
 // src: PC_PDB_2019 0x1429a6ba0: iLockLevelMaxBarred. One definition, two functions: its dynamic initializer 0x1429a6ba0 and its atexit
 // destructor 0x142b54a40.
 SettingT<GameSettingCollection> iLockLevelMaxBarred("iLockLevelMaxBarred", 251);
-}   // namespace ns_atexit_iLockLevelMaxBarred
 
 // @f4 0x142b54a80
 namespace ns_atexit_iLockLevelMaxChained {
@@ -7354,11 +7296,9 @@ SettingT<GameSettingCollection> iLockLevelMaxChained("iLockLevelMaxChained", 252
 }   // namespace ns_atexit_iLockLevelMaxChained
 
 // @f4 0x142b54ac0
-namespace ns_atexit_iLockLevelMaxEasy {
 // src: PC_PDB_2019 0x1429a6c60: iLockLevelMaxEasy. One definition, two functions: its dynamic initializer 0x1429a6c60 and its atexit
 // destructor 0x142b54ac0.
 SettingT<GameSettingCollection> iLockLevelMaxEasy("iLockLevelMaxEasy", 25);
-}   // namespace ns_atexit_iLockLevelMaxEasy
 
 // @f4 0x142b54b00
 namespace ns_atexit_iLockLevelMaxHard {
@@ -7368,11 +7308,9 @@ SettingT<GameSettingCollection> iLockLevelMaxHard("iLockLevelMaxHard", 75);
 }   // namespace ns_atexit_iLockLevelMaxHard
 
 // @f4 0x142b54b40
-namespace ns_atexit_iLockLevelMaxImpossible {
 // src: PC_PDB_2019 0x1429a6d20: iLockLevelMaxImpossible. One definition, two functions: its dynamic initializer 0x1429a6d20 and its atexit
 // destructor 0x142b54b40.
 SettingT<GameSettingCollection> iLockLevelMaxImpossible("iLockLevelMaxImpossible", 255);
-}   // namespace ns_atexit_iLockLevelMaxImpossible
 
 // @f4 0x142b54b80
 namespace ns_atexit_iLockLevelMaxInaccessible {
@@ -7382,11 +7320,9 @@ SettingT<GameSettingCollection> iLockLevelMaxInaccessible("iLockLevelMaxInaccess
 }   // namespace ns_atexit_iLockLevelMaxInaccessible
 
 // @f4 0x142b54bc0
-namespace ns_atexit_iLockLevelMaxTerminal {
 // src: PC_PDB_2019 0x1429a6de0: iLockLevelMaxTerminal. One definition, two functions: its dynamic initializer 0x1429a6de0 and its atexit
 // destructor 0x142b54bc0.
 SettingT<GameSettingCollection> iLockLevelMaxTerminal("iLockLevelMaxTerminal", 253);
-}   // namespace ns_atexit_iLockLevelMaxTerminal
 
 // @f4 0x142b54c00
 namespace ns_atexit_iLockLevelMaxVeryHard {
@@ -7396,11 +7332,9 @@ SettingT<GameSettingCollection> iLockLevelMaxVeryHard("iLockLevelMaxVeryHard", 1
 }   // namespace ns_atexit_iLockLevelMaxVeryHard
 
 // @f4 0x142b54c40
-namespace ns_atexit_sHealthDataPrefixArmo1 {
 // src: PC_PDB_2019 0x1429a6ea0: sHealthDataPrefixArmo1. One definition, two functions: its dynamic initializer 0x1429a6ea0 and its atexit
 // destructor 0x142b54c40.
 SettingT<GameSettingCollection> sHealthDataPrefixArmo1("sHealthDataPrefixArmo1", "Fine");
-}   // namespace ns_atexit_sHealthDataPrefixArmo1
 
 // @f4 0x142b54c80
 namespace ns_atexit_sHealthDataPrefixArmo2 {
@@ -7410,11 +7344,9 @@ SettingT<GameSettingCollection> sHealthDataPrefixArmo2("sHealthDataPrefixArmo2",
 }   // namespace ns_atexit_sHealthDataPrefixArmo2
 
 // @f4 0x142b54cc0
-namespace ns_atexit_sHealthDataPrefixArmo3 {
 // src: PC_PDB_2019 0x1429a6f60: sHealthDataPrefixArmo3. One definition, two functions: its dynamic initializer 0x1429a6f60 and its atexit
 // destructor 0x142b54cc0.
 SettingT<GameSettingCollection> sHealthDataPrefixArmo3("sHealthDataPrefixArmo3", "Extra Fine");
-}   // namespace ns_atexit_sHealthDataPrefixArmo3
 
 // @f4 0x142b54d00
 namespace ns_atexit_sHealthDataPrefixArmo4 {
@@ -7424,11 +7356,9 @@ SettingT<GameSettingCollection> sHealthDataPrefixArmo4("sHealthDataPrefixArmo4",
 }   // namespace ns_atexit_sHealthDataPrefixArmo4
 
 // @f4 0x142b54d40
-namespace ns_atexit_sHealthDataPrefixArmo5 {
 // src: PC_PDB_2019 0x1429a7020: sHealthDataPrefixArmo5. One definition, two functions: its dynamic initializer 0x1429a7020 and its atexit
 // destructor 0x142b54d40.
 SettingT<GameSettingCollection> sHealthDataPrefixArmo5("sHealthDataPrefixArmo5", "Super Duper Fine");
-}   // namespace ns_atexit_sHealthDataPrefixArmo5
 
 // @f4 0x142b54d80
 namespace ns_atexit_sHealthDataPrefixArmo6 {
@@ -7438,11 +7368,9 @@ SettingT<GameSettingCollection> sHealthDataPrefixArmo6("sHealthDataPrefixArmo6",
 }   // namespace ns_atexit_sHealthDataPrefixArmo6
 
 // @f4 0x142b54dc0
-namespace ns_atexit_sHealthDataPrefixWeap1 {
 // src: PC_PDB_2019 0x1429a70e0: sHealthDataPrefixWeap1. One definition, two functions: its dynamic initializer 0x1429a70e0 and its atexit
 // destructor 0x142b54dc0.
 SettingT<GameSettingCollection> sHealthDataPrefixWeap1("sHealthDataPrefixWeap1", "Fine");
-}   // namespace ns_atexit_sHealthDataPrefixWeap1
 
 // @f4 0x142b54e00
 namespace ns_atexit_sHealthDataPrefixWeap2 {
@@ -7452,11 +7380,9 @@ SettingT<GameSettingCollection> sHealthDataPrefixWeap2("sHealthDataPrefixWeap2",
 }   // namespace ns_atexit_sHealthDataPrefixWeap2
 
 // @f4 0x142b54e40
-namespace ns_atexit_sHealthDataPrefixWeap3 {
 // src: PC_PDB_2019 0x1429a71a0: sHealthDataPrefixWeap3. One definition, two functions: its dynamic initializer 0x1429a71a0 and its atexit
 // destructor 0x142b54e40.
 SettingT<GameSettingCollection> sHealthDataPrefixWeap3("sHealthDataPrefixWeap3", "Extra Fine");
-}   // namespace ns_atexit_sHealthDataPrefixWeap3
 
 // @f4 0x142b54e80
 namespace ns_atexit_sHealthDataPrefixWeap4 {
@@ -7466,11 +7392,9 @@ SettingT<GameSettingCollection> sHealthDataPrefixWeap4("sHealthDataPrefixWeap4",
 }   // namespace ns_atexit_sHealthDataPrefixWeap4
 
 // @f4 0x142b54ec0
-namespace ns_atexit_sHealthDataPrefixWeap5 {
 // src: PC_PDB_2019 0x1429a7260: sHealthDataPrefixWeap5. One definition, two functions: its dynamic initializer 0x1429a7260 and its atexit
 // destructor 0x142b54ec0.
 SettingT<GameSettingCollection> sHealthDataPrefixWeap5("sHealthDataPrefixWeap5", "Super Duper Fine");
-}   // namespace ns_atexit_sHealthDataPrefixWeap5
 
 // @f4 0x142b54f00
 namespace ns_atexit_sHealthDataPrefixWeap6 {
@@ -7480,11 +7404,9 @@ SettingT<GameSettingCollection> sHealthDataPrefixWeap6("sHealthDataPrefixWeap6",
 }   // namespace ns_atexit_sHealthDataPrefixWeap6
 
 // @f4 0x142b54f40
-namespace ns_atexit_sLockLevelNameAverage {
 // src: PC_PDB_2019 0x1429a7320: sLockLevelNameAverage. One definition, two functions: its dynamic initializer 0x1429a7320 and its atexit
 // destructor 0x142b54f40.
 SettingT<GameSettingCollection> sLockLevelNameAverage("sLockLevelNameAverage", "Average");
-}   // namespace ns_atexit_sLockLevelNameAverage
 
 // @f4 0x142b54f80
 namespace ns_atexit_sLockLevelNameBarred {
@@ -7494,11 +7416,9 @@ SettingT<GameSettingCollection> sLockLevelNameBarred("sLockLevelNameBarred", "Ba
 }   // namespace ns_atexit_sLockLevelNameBarred
 
 // @f4 0x142b54fc0
-namespace ns_atexit_sLockLevelNameChained {
 // src: PC_PDB_2019 0x1429a73e0: sLockLevelNameChained. One definition, two functions: its dynamic initializer 0x1429a73e0 and its atexit
 // destructor 0x142b54fc0.
 SettingT<GameSettingCollection> sLockLevelNameChained("sLockLevelNameChained", "Chained");
-}   // namespace ns_atexit_sLockLevelNameChained
 
 // @f4 0x142b55000
 namespace ns_atexit_sLockLevelNameEasy {
@@ -7508,11 +7428,9 @@ SettingT<GameSettingCollection> sLockLevelNameEasy("sLockLevelNameEasy", "Easy")
 }   // namespace ns_atexit_sLockLevelNameEasy
 
 // @f4 0x142b55040
-namespace ns_atexit_sLockLevelNameHard {
 // src: PC_PDB_2019 0x1429a74a0: sLockLevelNameHard. One definition, two functions: its dynamic initializer 0x1429a74a0 and its atexit
 // destructor 0x142b55040.
 SettingT<GameSettingCollection> sLockLevelNameHard("sLockLevelNameHard", "Hard");
-}   // namespace ns_atexit_sLockLevelNameHard
 
 // @f4 0x142b55080
 namespace ns_atexit_sLockLevelNameImpossible {
@@ -7522,11 +7440,9 @@ SettingT<GameSettingCollection> sLockLevelNameImpossible("sLockLevelNameImpossib
 }   // namespace ns_atexit_sLockLevelNameImpossible
 
 // @f4 0x142b550c0
-namespace ns_atexit_sLockLevelNameInaccessible {
 // src: PC_PDB_2019 0x1429a7560: sLockLevelNameInaccessible. One definition, two functions: its dynamic initializer 0x1429a7560 and its atexit
 // destructor 0x142b550c0.
 SettingT<GameSettingCollection> sLockLevelNameInaccessible("sLockLevelNameinaccessible", "Inaccessible");
-}   // namespace ns_atexit_sLockLevelNameInaccessible
 
 // @f4 0x142b55100
 namespace ns_atexit_sLockLevelNameTerminal {
@@ -7536,8 +7452,6 @@ SettingT<GameSettingCollection> sLockLevelNameTerminal("sLockLevelNameTerminal",
 }   // namespace ns_atexit_sLockLevelNameTerminal
 
 // @f4 0x142b55140
-namespace ns_atexit_sLockLevelNameVeryHard {
 // src: PC_PDB_2019 0x1429a7620: sLockLevelNameVeryHard. One definition, two functions: its dynamic initializer 0x1429a7620 and its atexit
 // destructor 0x142b55140.
 SettingT<GameSettingCollection> sLockLevelNameVeryHard("sLockLevelNameVeryHard", "Very Hard");
-}   // namespace ns_atexit_sLockLevelNameVeryHard

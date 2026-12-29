@@ -10,17 +10,14 @@
 #include <stddef.h>
 
 // @f4 0x141e05e80
-namespace ns_hknpDestructionShapeProperties_staticClass {
 extern unsigned char hknpDestructionShapePropertiesClass[];
 
 void* hknpDestructionShapeProperties_staticClass()
 {
     return hknpDestructionShapePropertiesClass;
 }
-}   // namespace ns_hknpDestructionShapeProperties_staticClass
 
 // @f4 0x141e05e90
-namespace ns_finishLoadedObjecthknpDestructionShapeProperties {
 void hknpDestructionShapeProperties_ctor(void* object);
 
 void finishLoadedObjecthknpDestructionShapeProperties(void* object)
@@ -28,7 +25,6 @@ void finishLoadedObjecthknpDestructionShapeProperties(void* object)
     if (object != 0)
         hknpDestructionShapeProperties_ctor(object);
 }
-}   // namespace ns_finishLoadedObjecthknpDestructionShapeProperties
 
 // @f4 0x141e05eb0
 namespace ns_cleanupLoadedObjecthknpDestructionShapeProperties {
@@ -59,7 +55,6 @@ void* getVtablehknpDestructionShapeProperties()
 }   // namespace ns_getVtablehknpDestructionShapeProperties
 
 // @f4 0x142b105d0
-namespace ns_init_hknpDestructionShapePropertiesClass {
 extern unsigned char hknpDestructionShapePropertiesClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpDestructionShapePropertiesClass[];
@@ -70,7 +65,6 @@ void init_hknpDestructionShapePropertiesClass()
 {
     hkClass_ctor(hknpDestructionShapePropertiesClass, "hknpDestructionShapeProperties", hkReferencedObjectClass_2, 96, 0, 0, 0, 0, hknpDestructionShapePropertiesClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpDestructionShapePropertiesClass
 
 // @f4 0x142b10640
 namespace ns_init_hknpDestructionShapePropertiesTypeInfo {

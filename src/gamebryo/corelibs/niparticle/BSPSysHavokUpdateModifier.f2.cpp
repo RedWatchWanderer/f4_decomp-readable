@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142af2610
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSPSysHavokUpdateModifier {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSPSysHavokUpdateModifier;
@@ -15,10 +14,8 @@ void UpdateLengthScale()
 {
     ISQRT_ADDITIVE_CONSTANT_BSPSysHavokUpdateModifier = real_3f800a31 / sqrtf(real_3f758559);
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSPSysHavokUpdateModifier
 
 // @f4 0x142af2630
-namespace ns_init_ISQRT_FACTOR_BSPSysHavokUpdateModifier {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -36,4 +33,3 @@ void init_ISQRT_FACTOR_BSPSysHavokUpdateModifier()
 
     ISQRT_FACTOR_BSPSysHavokUpdateModifier = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_BSPSysHavokUpdateModifier

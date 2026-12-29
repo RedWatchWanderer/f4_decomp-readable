@@ -65,7 +65,6 @@ int init_BSScript_Constants_sSelfVarNameC_BGSBGSCameraShot()
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSCameraShot
 
 // @f4 0x142ad1f10
-namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSCameraShot {
 struct BSFixedString;
 extern BSFixedString sStateVarNameC_BGSBGSCameraShot;
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
@@ -78,7 +77,6 @@ int init_BSScript_Constants_sStateVarNameC_BGSBGSCameraShot()
     BSFixedString_ctor_char(&sStateVarNameC_BGSBGSCameraShot, "::State");
     return atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSCameraShot);
 }
-}   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSCameraShot
 
 // @f4 0x142ad1f40
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSCameraShot {
@@ -116,14 +114,12 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSCameraShot() { BSFixedStri
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSCameraShot
 
 // @f4 0x142bf6c80
-namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSCameraShot {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sSelfVarNameC_BGSBGSCameraShot;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSCameraShot() { BSFixedString_dtor(&sSelfVarNameC_BGSBGSCameraShot); }
-}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSCameraShot
 
 // @f4 0x142bf6c90
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSCameraShot {

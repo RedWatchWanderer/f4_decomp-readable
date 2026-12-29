@@ -565,7 +565,6 @@ bool DebrisInstanceNode_lambda_78ff440d_operator_call(void*, void** handle)
 }   // namespace ns_DebrisInstanceNode_lambda_78ff440d_operator_call
 
 // @f4 0x142834e00
-namespace ns_DebrisInstanceNode_lambda_78ff440d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -574,7 +573,6 @@ bool DebrisInstanceNode_lambda_78ff440d_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_DebrisInstanceNode_lambda_78ff440d_helper_func_cdecl
 
 // @f4 0x142834e50
 namespace ns_NVFlex_DebrisInstanceNode_scalar_deleting_dtor {

@@ -4,12 +4,10 @@
 #include "havok_base.h"
 
 // @f4 0x141e04550
-namespace ns_cleanupLoadedObjecthclUpdateSomeVertexFramesOperatorTriangle {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclUpdateSomeVertexFramesOperatorTriangle()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclUpdateSomeVertexFramesOperatorTriangle
 
 // @f4 0x141e045a0
 namespace ns_cleanupLoadedObjecthclUpdateSomeVertexFramesOperator {
@@ -205,7 +203,6 @@ void hkArray_clearAndDeallocate_hclUpdateSomeVertexFramesOperator(hkArray48* sel
 }   // namespace ns_hkArray_clearAndDeallocate_hclUpdateSomeVertexFramesOperator
 
 // @f4 0x142b0fd80
-namespace ns_init_hclUpdateSomeVertexFramesOperatorClass {
 extern unsigned char hclUpdateSomeVertexFramesOperatorClass_Members[];
 extern unsigned char hclOperatorClass[];
 extern unsigned char hclUpdateSomeVertexFramesOperatorClass[];
@@ -216,10 +213,8 @@ void init_hclUpdateSomeVertexFramesOperatorClass()
 {
     hkClass_ctor(hclUpdateSomeVertexFramesOperatorClass, "hclUpdateSomeVertexFramesOperator", hclOperatorClass, 192, 0, 0, 0, 0, hclUpdateSomeVertexFramesOperatorClass_Members, 14, 0, 0, 0, 3);
 }
-}   // namespace ns_init_hclUpdateSomeVertexFramesOperatorClass
 
 // @f4 0x142b0fdf0
-namespace ns_init_hclUpdateSomeVertexFramesOperatorTriangleClass {
 extern unsigned char hclUpdateSomeVertexFramesOperator_TriangleClass_Members[];
 extern unsigned char hclUpdateSomeVertexFramesOperatorTriangleClass[];
 
@@ -229,10 +224,8 @@ void init_hclUpdateSomeVertexFramesOperatorTriangleClass()
 {
     hkClass_ctor(hclUpdateSomeVertexFramesOperatorTriangleClass, "hclUpdateSomeVertexFramesOperatorTriangle", 0, 6, 0, 0, 0, 0, hclUpdateSomeVertexFramesOperator_TriangleClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclUpdateSomeVertexFramesOperatorTriangleClass
 
 // @f4 0x142b0fe50
-namespace ns_init_hclUpdateSomeVertexFramesOperatorTypeInfo {
 extern const void* hclUpdateSomeVertexFramesOperatorTypeInfo;
 extern const void* hclUpdateSomeVertexFramesOperatorTypeInfo_m_scopedName;
 extern void (*hclUpdateSomeVertexFramesOperatorTypeInfo_m_finishLoadedObjectFunction)();
@@ -255,4 +248,3 @@ void init_hclUpdateSomeVertexFramesOperatorTypeInfo()
 	hclUpdateSomeVertexFramesOperatorTypeInfo_m_vtable = pResult;
 	hclUpdateSomeVertexFramesOperatorTypeInfo_m_size = 0xc0;
 }
-}   // namespace ns_init_hclUpdateSomeVertexFramesOperatorTypeInfo

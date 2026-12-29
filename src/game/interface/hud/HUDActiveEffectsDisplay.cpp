@@ -2602,7 +2602,6 @@ StaticObject* BSTSingletonSDMOpStaticBuffer_QBuffer_BSTGlobalEvent_EventSource()
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_QBuffer_BSTGlobalEvent_EventSource
 
 // @f4 0x140a09600
-namespace ns_BSTSingletonSDMOpStaticBuffer_QBuffer_BSTValueRequestEvent {
 struct StaticObject;
 
 extern StaticObject BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerActiveEffectIconsEvent;  // a static object
@@ -2612,7 +2611,6 @@ StaticObject* BSTSingletonSDMOpStaticBuffer_QBuffer_BSTValueRequestEvent()
 {
     return &BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerActiveEffectIconsEvent;
 }
-}   // namespace ns_BSTSingletonSDMOpStaticBuffer_QBuffer_BSTValueRequestEvent
 
 // @f4 0x140a09610
 namespace ns_BSTValueEventSink_BSTEventValueData_QEventReceived {
@@ -3044,7 +3042,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDAct
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActiveEffectsDisplay
 
 // @f4 0x142a77ea0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDActiveEffectsDisplay {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -3052,7 +3049,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDActiveEffectsDisplay
 
 // @f4 0x142a77eb0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDActiveEffectsDisplay {
@@ -3240,13 +3236,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDActiveEf
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDActiveEffectsDisplay
 
 // @f4 0x142bc7eb0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDActiveEffectsDisplay {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDActiveEffectsDisplay()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDActiveEffectsDisplay
 
 // @f4 0x142bc7ec0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDActiveEffectsDisplay {

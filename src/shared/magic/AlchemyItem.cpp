@@ -1359,14 +1359,12 @@ int TESBoundObject_GetBaseInstanceData()
 }   // namespace ns_TESBoundObject_GetBaseInstanceData
 
 // @f4 0x14006ac60
-namespace ns_AlchemyItem_GetCastingType {
 class AlchemyItem;
 
 unsigned int AlchemyItem_GetCastingType(const AlchemyItem*)
 {
     return 0x1u;
 }
-}   // namespace ns_AlchemyItem_GetCastingType
 
 // @f4 0x14006ac70
 namespace ns_MagicItem_GetChargeTime {
@@ -1618,13 +1616,11 @@ uint64_t ConcreteFormFactory_AlchemyItem_48_GetFormName(const Object* object)
 }   // namespace ns_ConcreteFormFactory_AlchemyItem_48_GetFormName
 
 // @f4 0x14006ada0
-namespace ns_TESForm_GetIgnoredBySandbox {
 // Always false (a trivial override).
 bool TESForm_GetIgnoredBySandbox()
 {
     return false;
 }
-}   // namespace ns_TESForm_GetIgnoredBySandbox
 
 // @f4 0x14006adb0
 namespace ns_TESForm_GetKnown {
@@ -1900,14 +1896,12 @@ unsigned int TESForm_GetSavedFormType(UnkObject* self) {
 }   // namespace ns_TESForm_GetSavedFormType
 
 // @f4 0x14006aec0
-namespace ns_AlchemyItem_GetSpellType {
 class AlchemyItem;
 
 unsigned int AlchemyItem_GetSpellType(const AlchemyItem*)
 {
     return 0x7u;
 }
-}   // namespace ns_AlchemyItem_GetSpellType
 
 // @f4 0x14006aed0
 namespace ns_TESObject_GetWaterType {
@@ -2082,13 +2076,11 @@ bool TESForm_IsHeadingMarker()
 }   // namespace ns_TESForm_IsHeadingMarker
 
 // @f4 0x14006b020
-namespace ns_TESForm_IsHeadtrackMarker {
 // Always false (a trivial override).
 bool TESForm_IsHeadtrackMarker()
 {
     return false;
 }
-}   // namespace ns_TESForm_IsHeadtrackMarker
 
 // @f4 0x14006b030
 namespace ns_MagicItem_IsMagicItem {
@@ -2377,12 +2369,10 @@ void TESBoundObject_OnCheckModels()
 }   // namespace ns_TESBoundObject_OnCheckModels
 
 // @f4 0x14006b130
-namespace ns_TESBoundObject_OnCopyReference {
 // Does nothing (an empty override or callback).
 void TESBoundObject_OnCopyReference()
 {
 }
-}   // namespace ns_TESBoundObject_OnCopyReference
 
 // @f4 0x14006b140
 namespace ns_TESBoundObject_OnFinishScale {
@@ -2586,13 +2576,11 @@ extern "C" BGSDefaultObjectManager* BSTSingletonImplicit_BGSDefaultObjectManager
 }   // namespace ns_BSTSingletonImplicit_BGSDefaultObjectManager_QInstance
 
 // @f4 0x14006b350
-namespace ns_TESForm_QIsLODLandObject {
 // Always false (a trivial override).
 bool TESForm_QIsLODLandObject()
 {
     return false;
 }
-}   // namespace ns_TESForm_QIsLODLandObject
 
 // @f4 0x14006b360
 namespace ns_TESBoundObject_QSupportsCountPerInstance {
@@ -2736,13 +2724,11 @@ bool TESForm_SetFormEditorID()
 }   // namespace ns_TESForm_SetFormEditorID
 
 // @f4 0x14006b430
-namespace ns_TESForm_SetFormType {
 // Stores a byte flag in the object's field at offset 0x1A.
 void TESForm_SetFormType(uint8_t* object, uint8_t value)
 {
     object[0x1A] = value;
 }
-}   // namespace ns_TESForm_SetFormType
 
 // @f4 0x14006b440
 namespace ns_BGSModelMaterialSwap_SetMaterialSwapForm {
@@ -2864,14 +2850,12 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem
 
 // @f4 0x142b52a80
-namespace ns_atexit_BSTSingletonImplicit_instance_ActorValue {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BSTSingletonImplicit_ActorValue_QInstance_instance;
 void ActorValue_dtor(void *object);
 
 void atexit_BSTSingletonImplicit_instance_ActorValue() { ActorValue_dtor(&BSTSingletonImplicit_ActorValue_QInstance_instance); }
-}   // namespace ns_atexit_BSTSingletonImplicit_instance_ActorValue
 
 // @f4 0x142b52a90
 namespace ns_atexit_BSTSingletonImplicit_instance_BGSDefaultObjectManager {

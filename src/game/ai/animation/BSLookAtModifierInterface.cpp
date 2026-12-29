@@ -306,7 +306,6 @@ BSLookAtModifierInterface *BSLookAtModifierInterface_scalar_deleting_dtor(BSLook
 }   // namespace ns_BSLookAtModifierInterface_scalar_deleting_dtor
 
 // @f4 0x142a6e300
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSLookAtModifierInterface {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSLookAtModifierInterface();
 int atexit_atonexit(void (*callback)());
@@ -323,7 +322,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSLook
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSLookAtModifierInterface);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSLookAtModifierInterface
 
 // @f4 0x142a6e330
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSLookAtModifierInterface {
@@ -356,14 +354,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSLookAtModif
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSLookAtModifierInterface
 
 // @f4 0x142a6e360
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSLookAtModifierInterface {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSLookAtModifierInterface;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSLookAtModifierInterface(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSLookAtModifierInterface);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSLookAtModifierInterface
 
 // @f4 0x142a6e370
 namespace ns_init_DEG_15_BSLookAtModifierInterface {
@@ -400,7 +396,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSLookAtModifierInterface()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSLookAtModifierInterface
 
 // @f4 0x142a6e3c0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_BSLookAtModifierInterface {
 extern float fHk2BSScaleSC_BSLookAtModifierInterface;
 extern float fBS2HkScaleSC_BSLookAtModifierInterface;
 
@@ -409,7 +404,6 @@ void init_bhkConvert_fBS2HkScaleSC_BSLookAtModifierInterface()
 {
     fBS2HkScaleSC_BSLookAtModifierInterface = 1.0f / fHk2BSScaleSC_BSLookAtModifierInterface;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSLookAtModifierInterface
 
 // @f4 0x142a6e3e0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSLookAtModifierInterface {
@@ -445,7 +439,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSLookAtModifierInterface()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSLookAtModifierInterface
 
 // @f4 0x142a6e440
-namespace ns_init_bhkConvert_vBS2HkScaleSC_BSLookAtModifierInterface {
 extern float fBS2HkScaleSC_BSLookAtModifierInterface;
 extern float vBS2HkScaleSC_BSLookAtModifierInterface;
 extern float vBS2HkScaleSC_m128_f32_1_BSLookAtModifierInterface;
@@ -458,7 +451,6 @@ void init_bhkConvert_vBS2HkScaleSC_BSLookAtModifierInterface()
     vBS2HkScaleSC_m128_f32_1_BSLookAtModifierInterface = fBS2HkScaleSC_BSLookAtModifierInterface;
     vBS2HkScaleSC_m128_f32_2_BSLookAtModifierInterface = fBS2HkScaleSC_BSLookAtModifierInterface;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BSLookAtModifierInterface
 
 // @f4 0x142a6e470
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BSLookAtModifierInterface {
@@ -504,13 +496,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSLookAtMod
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSLookAtModifierInterface
 
 // @f4 0x142bc3680
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSLookAtModifierInterface {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSLookAtModifierInterface()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSLookAtModifierInterface
 
 // @f4 0x142bc3690
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSLookAtModifierInterface {

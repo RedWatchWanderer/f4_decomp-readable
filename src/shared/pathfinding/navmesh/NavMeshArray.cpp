@@ -475,7 +475,6 @@ bool NavMeshArray_FindNavmeshAndTriangleForPoint(EntryArray* list, void* key, En
 }   // namespace ns_NavMeshArray_FindNavmeshAndTriangleForPoint
 
 // @f4 0x14074ba80
-namespace ns_NavMeshArray_FindClosestNavmeshForPoint {
 void NavMeshArray_FindClosestNavmeshAndTriangleForPoint(void* apA, void* apB, void* apC, void* apOut);
 
 void NavMeshArray_FindClosestNavmeshForPoint(void* apA, void* apB, void* apC)
@@ -483,7 +482,6 @@ void NavMeshArray_FindClosestNavmeshForPoint(void* apA, void* apB, void* apC)
 	char acBuffer[8];
 	NavMeshArray_FindClosestNavmeshAndTriangleForPoint(apA, apB, apC, acBuffer);
 }
-}   // namespace ns_NavMeshArray_FindClosestNavmeshForPoint
 
 // @f4 0x14074bcd0
 namespace ns_NavMeshArray_RemoveNavMeshByIndexInternal {

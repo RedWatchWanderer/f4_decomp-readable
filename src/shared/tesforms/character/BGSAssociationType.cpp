@@ -415,7 +415,6 @@ bool BGSAssociationType::Load(TESFile* file)
 }   // namespace ns_BGSAssociationType_Load
 
 // @f4 0x14055b480
-namespace ns_BGSAssociationType_GetAssociationLabel {
 uint64_t BSFixedStringCS_QString(uint64_t);
 
 void BGSAssociationType_GetAssociationLabel(int64_t self,int aeMember,int aeSex)
@@ -430,7 +429,6 @@ void BGSAssociationType_GetAssociationLabel(int64_t self,int aeMember,int aeSex)
   }
   return;
 }
-}   // namespace ns_BGSAssociationType_GetAssociationLabel
 
 // @f4 0x14055b4e0
 namespace ns_ConcreteFormFactory_BGSAssociationType_127_ctor {
@@ -617,7 +615,6 @@ AssocObj* BGSAssociationType_scalar_deleting_dtor(AssocObj* object, int flags)
 }   // namespace ns_BGSAssociationType_scalar_deleting_dtor
 
 // @f4 0x14055b730
-namespace ns_ConcreteFormFactory_BGSAssociationType_127_Create {
 class MemoryManager;
 class BGSAssociationType;
 enum class ENUM_FORM_ID : int;
@@ -653,10 +650,8 @@ BGSAssociationType* ConcreteFormFactory<BGSAssociationType, static_cast<ENUM_FOR
     }
     return nullptr;
 }
-}   // namespace ns_ConcreteFormFactory_BGSAssociationType_127_Create
 
 // @f4 0x14055b780
-namespace ns_ConcreteFormFactory_BGSAssociationType_127_GetFormID {
 enum class ENUM_FORM_ID : int32_t;
 template <class Form, ENUM_FORM_ID ID>
 class ConcreteFormFactory;
@@ -669,7 +664,6 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSAssociationType, kASTP>*)
 {
     return kASTP;
 }
-}   // namespace ns_ConcreteFormFactory_BGSAssociationType_127_GetFormID
 
 // @f4 0x14055b790
 namespace ns_ConcreteFormFactory_BGSAssociationType_127_GetFormName {
@@ -738,7 +732,6 @@ OBJECT_TYPE GetObjectType(const BGSAssociationTypeObjectFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSAssociationType_127_82_5_GetObjectType
 
 // @f4 0x1429d2aa0
-namespace ns_init_sFactory {
 extern void* sFactory;
 extern void* ConcreteObjectFormFactory_BGSAssociationType_127_82_5_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -751,4 +744,3 @@ void init_sFactory()
 	sFactory = ConcreteObjectFormFactory_BGSAssociationType_127_82_5_vftable;
 	atexit_atonexit(atexit_sFactory);
 }
-}   // namespace ns_init_sFactory

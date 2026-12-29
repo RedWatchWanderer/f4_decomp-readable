@@ -4,7 +4,6 @@
 #include <new>
 
 // @f4 0x14260e8a0
-namespace ns_bnet_EventLoggingLogT_GetName {
 // src: reasoned name
 
 extern unsigned char str_EventLogging[];
@@ -13,4 +12,3 @@ void* bnet_EventLoggingLogT_GetName()
 {
     return str_EventLogging;
 }
-}   // namespace ns_bnet_EventLoggingLogT_GetName

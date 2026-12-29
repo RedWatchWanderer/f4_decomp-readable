@@ -3,7 +3,6 @@
 #include "fields/TESObjectREFR.h"
 
 // @f4 0x140fc7b50
-namespace ns_MuzzleFlash_SpawnMuzzleFlash {
 extern __int64 BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern __int64 TESObjectREFR_pPlayerRefr;
 extern __int64 pPlayer_2;
@@ -40,4 +39,3 @@ void MuzzleFlash_SpawnMuzzleFlash(__int64 obj, __int64 value)
     }
     return;
 }
-}   // namespace ns_MuzzleFlash_SpawnMuzzleFlash

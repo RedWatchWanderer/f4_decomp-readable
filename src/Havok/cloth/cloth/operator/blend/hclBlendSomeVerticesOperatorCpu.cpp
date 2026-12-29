@@ -45,23 +45,19 @@ void* hclBlendSomeVerticesOperator_ctor(Object* apArg1)
 }   // namespace ns_hclBlendSomeVerticesOperator_ctor_hclBlendSomeVerticesOperatorCpu
 
 // @f4 0x141eb00d0
-namespace ns_hclBlendSomeVerticesOperator_spuElfsSupported {
 class hclBlendSomeVerticesOperator;
 
 unsigned int hclBlendSomeVerticesOperator_spuElfsSupported(const hclBlendSomeVerticesOperator*)
 {
     return 0x1u;
 }
-}   // namespace ns_hclBlendSomeVerticesOperator_spuElfsSupported
 
 // @f4 0x141eb00e0
-namespace ns_hclBlendSomeVerticesOperator_spuSupported {
 unsigned char* hclBlendSomeVerticesOperator_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hclBlendSomeVerticesOperator_spuSupported
 
 // @f4 0x141eb00f0
 namespace ns_hclBlendSomeVerticesOperator_getBufferUsage {
@@ -97,14 +93,12 @@ void hclBlendSomeVerticesOperator_getBufferUsage(Owner* owner, void* context)
 }   // namespace ns_hclBlendSomeVerticesOperator_getBufferUsage
 
 // @f4 0x141eb0190
-namespace ns_hclBlendSomeVerticesOperator_getTransformSetUsage {
 class hclBlendSomeVerticesOperator;
 
 // src: RTTI (slot 8 of hclBlendSomeVerticesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void hclBlendSomeVerticesOperator_getTransformSetUsage(hclBlendSomeVerticesOperator* object)
 {
 }
-}   // namespace ns_hclBlendSomeVerticesOperator_getTransformSetUsage
 
 // @f4 0x141eb01a0
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")

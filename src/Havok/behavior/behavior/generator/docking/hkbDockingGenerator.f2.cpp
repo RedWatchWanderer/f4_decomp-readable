@@ -3,7 +3,6 @@
 #include "fields/hkbDockingGenerator.h"
 
 // @f4 0x141ecfa50
-namespace ns_hkbDockingGenerator_update {
 extern float HK_INTERVAL_UNINITALIZED;
 extern void hkbDockingGenerator_intializeDockingInterval(void);
 
@@ -18,7 +17,6 @@ void hkbDockingGenerator_update(int64_t self,uint64_t context,float timestep)
   ((fields::hkbDockingGenerator *)self)->m_localTime = ((fields::hkbDockingGenerator *)self)->m_localTime + timestep;
   return;
 }
-}   // namespace ns_hkbDockingGenerator_update
 
 // @f4 0x141ed0150
 namespace ns_hkbDockingGenerator_intializeDockingInterval {

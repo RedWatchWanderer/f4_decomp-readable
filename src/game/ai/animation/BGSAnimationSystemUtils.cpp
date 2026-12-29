@@ -3852,7 +3852,6 @@ TargetObject* BSTTuple_BSFixedString_bool_ctor_BGSAnimationSystemUtils(TargetObj
 }   // namespace ns_BSTTuple_BSFixedString_bool_ctor_BGSAnimationSystemUtils
 
 // @f4 0x140f96b20
-namespace ns_BSTTuple_BSFixedString_bool_ctor_BGSAnimationSystemUtils_2 {
 uint64_t BSFixedString_ctor_2();
 
 uint64_t BSTTuple_BSFixedString_bool_ctor_BGSAnimationSystemUtils_2(uint64_t self, uint64_t arOtherPair)
@@ -3862,7 +3861,6 @@ uint64_t BSTTuple_BSFixedString_bool_ctor_BGSAnimationSystemUtils_2(uint64_t sel
     *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value2));
     return self;
 }
-}   // namespace ns_BSTTuple_BSFixedString_bool_ctor_BGSAnimationSystemUtils_2
 
 // @f4 0x140f96b50
 namespace ns_BSTTuple_BSFixedString_bool_ctor_BGSAnimationSystemUtils_3 {
@@ -5759,7 +5757,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_short_Hash(uint64_t self, uint64_t aKe
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_short_Hash
 
 // @f4 0x140f99060
-namespace ns_BSTSingletonSDM_InitSDM_BSTObjectDictionary {
 struct Singleton;
 struct SingletonSource;
 extern Singleton* BSTSingletonSDMBase_pinstanceS_BSResponse;
@@ -5772,7 +5769,6 @@ void BSTSingletonSDM_InitSDM_BSTObjectDictionary()
     if (!BSTSingletonSDMBase_pinstanceS_BSResponse)
         BSTSingletonSDMBase_pinstanceS_BSResponse = BSTObjectDictionary_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSResponse);
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSTObjectDictionary
 
 // @f4 0x140f990a0
 namespace ns_BSTSingletonSDM_InitSDM_AnimationFileManagerSingleton {
@@ -6060,7 +6056,6 @@ void BSTSingletonSDMBase_InitSDM_BSPassByTargetTriggerModifierInterface()
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSPassByTargetTriggerModifierInterface
 
 // @f4 0x140f99410
-namespace ns_BSTSingletonSDMBase_InitSDM_BSRagdollContactListenerModifierInterface {
 struct Singleton;
 struct SingletonSource;
 extern Singleton* BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface;
@@ -6073,7 +6068,6 @@ void BSTSingletonSDMBase_InitSDM_BSRagdollContactListenerModifierInterface()
     if (!BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface)
         BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface = BSRagdollContactListenerModifierInterface_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSRagdollContactListenerModifierInterface);
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSRagdollContactListenerModifierInterface
 
 // @f4 0x140f99440
 namespace ns_BSTSingletonSDMBase_InitSDM_BSRagdollDriverInterface {
@@ -7061,14 +7055,12 @@ void BSRagdollDriverInterface_TransformCharacterWorldSpacePoseToWorldSpaceImpl(v
 }   // namespace ns_BSRagdollDriverInterface_TransformCharacterWorldSpacePoseToWorldSpaceImpl
 
 // @f4 0x140f9a220
-namespace ns_BSRagdollDriverInterface_TransformWorldSpacePoseToCharacterWorldSpaceImpl {
 void BGSAnimationSystemUtils_TransformWorldSpacePoseToCharacterWorldSpace(unsigned __int64, unsigned __int64, unsigned int);
 
 void BSRagdollDriverInterface_TransformWorldSpacePoseToCharacterWorldSpaceImpl(void*, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3)
 {
 	BGSAnimationSystemUtils_TransformWorldSpacePoseToCharacterWorldSpace(auiArg1, auiArg2, (unsigned int)auiArg3);
 }
-}   // namespace ns_BSRagdollDriverInterface_TransformWorldSpacePoseToCharacterWorldSpaceImpl
 
 // @f4 0x140f9a240
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_begin {
@@ -7342,7 +7334,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSAnimationSystemUtils
 
 // @f4 0x142ab3d50
-namespace ns_init_Movement_Constants_fSmallAngleS_BGSAnimationSystemUtils {
 extern float DEG_1_BGSAnimationSystemUtils;
 extern float fSmallAngleS_BGSAnimationSystemUtils;
 
@@ -7350,7 +7341,6 @@ void init_Movement_Constants_fSmallAngleS_BGSAnimationSystemUtils()
 {
     fSmallAngleS_BGSAnimationSystemUtils = DEG_1_BGSAnimationSystemUtils;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSAnimationSystemUtils
 
 // @f4 0x142ab3d70
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSAnimationSystemUtils {

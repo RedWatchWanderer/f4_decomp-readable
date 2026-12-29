@@ -299,7 +299,6 @@ bool BGSRefCollectionAlias_lambda_a6711633_operator_call(void* context, ManagedO
 }   // namespace ns_BGSRefCollectionAlias_lambda_a6711633_operator_call
 
 // @f4 0x1402ac3f0
-namespace ns_BGSRefCollectionAlias_lambda_a6711633_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -316,7 +315,6 @@ bool BGSRefCollectionAlias_lambda_a6711633_helper_func_cdecl(ManagedObject* cons
     }
     return true;
 }
-}   // namespace ns_BGSRefCollectionAlias_lambda_a6711633_helper_func_cdecl
 
 // @f4 0x1402ac470
 namespace ns_BGSRefCollectionAlias_lambda_5d6c2aef_operator_call {
@@ -908,7 +906,6 @@ unsigned int BGSBaseAlias_QFillType(UnkObject* self) {
 }   // namespace ns_BGSBaseAlias_QFillType
 
 // @f4 0x1402aca50
-namespace ns_BGSRefAlias_QFromExternalFillData_BGSRefCollectionAlias {
 // src: REASONED returns the field address only when the tag has the expected value.
 uint16_t* GetOffset28IfWordAt20Equals5(uint16_t* fields) {
     if (fields[16] == 0x5) {
@@ -916,7 +913,6 @@ uint16_t* GetOffset28IfWordAt20Equals5(uint16_t* fields) {
     }
     return nullptr;
 }
-}   // namespace ns_BGSRefAlias_QFromExternalFillData_BGSRefCollectionAlias
 
 // @f4 0x1402aca60
 namespace ns_BGSRefAlias_QFromExternalFillData_BGSRefCollectionAlias_2 {
@@ -986,7 +982,6 @@ void init_BGSRefAlias_CollType()
 }   // namespace ns_init_BGSRefAlias_CollType
 
 // @f4 0x1429bfac0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSRefCollectionAlias {
 extern unsigned char EmptyIdentifierSC_BGSRefCollectionAlias[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -994,7 +989,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSRefCollectionAlias()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSRefCollectionAlias, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSRefCollectionAlias
 
 // @f4 0x142b61eb0
 namespace ns_atexit_BGSRefAlias_CollType {

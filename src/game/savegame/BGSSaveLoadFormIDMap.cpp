@@ -678,14 +678,12 @@ void BGSSaveLoadFormIDMap::Swap(BGSSaveLoadFormIDMap& arRhs) {
 }   // namespace ns_BGSSaveLoadFormIDMap_Swap
 
 // @f4 0x140cdb790
-namespace ns_BGSSaveLoadFormIDMap_lambda_7b450ed6_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSSaveLoadFormIDMap_lambda_7b450ed6_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BGSSaveLoadFormIDMap_lambda_7b450ed6_ctor
 
 // @f4 0x140cdb7a0
 namespace ns_BGSSaveLoadFormIDMap_lambda_7b450ed6_operator_call {
@@ -701,7 +699,6 @@ bool BGSSaveLoadFormIDMap_lambda_7b450ed6_operator_call(unsigned int* apValue, v
 }   // namespace ns_BGSSaveLoadFormIDMap_lambda_7b450ed6_operator_call
 
 // @f4 0x140cdb830
-namespace ns_BGSSaveLoadFormIDMap_lambda_06bb739e_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -711,7 +708,6 @@ bool BGSSaveLoadFormIDMap_lambda_06bb739e_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_BGSSaveLoadFormIDMap_lambda_06bb739e_operator_call
 
 // @f4 0x140cdb850
 namespace ns_BGSSaveLoadFormIDMap_lambda_06bb739e_helper_func_cdecl {
@@ -726,7 +722,6 @@ bool BGSSaveLoadFormIDMap_lambda_06bb739e_helper_func_cdecl(void* apArg)
 }   // namespace ns_BGSSaveLoadFormIDMap_lambda_06bb739e_helper_func_cdecl
 
 // @f4 0x142a9c350
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadFormIDMap {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadFormIDMap();
 void atexit_atonexit(void (*cleanup)());
 
@@ -735,7 +730,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadFormIDMap()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadFormIDMap);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadFormIDMap
 
 // @f4 0x142bd7f00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadFormIDMap {

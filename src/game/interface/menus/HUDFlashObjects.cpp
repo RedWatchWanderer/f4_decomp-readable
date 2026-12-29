@@ -168,7 +168,6 @@ LocalFlashLocationText* LocalFlashLocationText::FlashLocationText_ctor(const voi
 }   // namespace ns_FlashLocationText_ctor
 
 // @f4 0x140b34a40
-namespace ns_FlashLocationText_ShowLocationText {
 uint64_t BSFixedString_operator_shl(uint64_t);
 uint64_t BSGFxDisplayObject_SetText(uint64_t, uint64_t);
 uint64_t HUDComponentBase_EnableWidgetDisplay(uint64_t);
@@ -188,7 +187,6 @@ uint32_t FlashLocationText_ShowLocationText(uint64_t self, uint64_t apLocationTe
     *reinterpret_cast<float*>(self + 0xfc) = (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value4))) * value6);
     return value4;
 }
-}   // namespace ns_FlashLocationText_ShowLocationText
 
 // @f4 0x140b34ab0
 namespace ns_FlashVaultBoyCondition_ctor {
@@ -554,7 +552,6 @@ void FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_OnDirectionalHi
 }   // namespace ns_FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_OnDirectionalHitIndicatorActive
 
 // @f4 0x140b359f0
-namespace ns_FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_OnDirectionalHitIndicatorInactive {
 extern "C" void BSGFxDisplayObjectScopedUpdate_ctor(void* obj, void* arg);
 extern "C" void BSGFxDisplayObjectScopedUpdate_SetVisible(void* obj, uint32_t v);
 extern "C" void BSGFxDisplayObjectScopedUpdate_dtor(void* obj);
@@ -566,7 +563,6 @@ void FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_OnDirectionalHi
     BSGFxDisplayObjectScopedUpdate_SetVisible(buffer, 0);
     BSGFxDisplayObjectScopedUpdate_dtor(buffer);
 }
-}   // namespace ns_FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_OnDirectionalHitIndicatorInactive
 
 // @f4 0x140b35a40
 namespace ns_HUDFlashObjects_lambda_66738b21_operator_call {
@@ -617,7 +613,6 @@ bool HUDFlashObjects_lambda_ae37c29d_operator_call(void* context, ManagedObject*
 }   // namespace ns_HUDFlashObjects_lambda_ae37c29d_operator_call
 
 // @f4 0x140b35ba0
-namespace ns_HUDFlashObjects_lambda_ae37c29d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -634,7 +629,6 @@ bool HUDFlashObjects_lambda_ae37c29d_helper_func_cdecl(ManagedObject* const& obj
     }
     return true;
 }
-}   // namespace ns_HUDFlashObjects_lambda_ae37c29d_helper_func_cdecl
 
 // @f4 0x140b35c20
 namespace ns_HUDFlashObjects_lambda_0f50ef1f_operator_call {
@@ -2266,7 +2260,6 @@ void BSTValueEventSink_ConditionBoyEvent_OnEventReceived(Container* self, ValueR
 }   // namespace ns_BSTValueEventSink_ConditionBoyEvent_OnEventReceived
 
 // @f4 0x140b376b0
-namespace ns_BSTValueEventSink_ConditionBoyEvent_ProcessEvent {
 void BSTValueEventSink_ConditionBoyEvent_OnEventReceived();
 
 int BSTValueEventSink_ConditionBoyEvent_ProcessEvent()
@@ -2274,7 +2267,6 @@ int BSTValueEventSink_ConditionBoyEvent_ProcessEvent()
     BSTValueEventSink_ConditionBoyEvent_OnEventReceived();
     return 0;
 }
-}   // namespace ns_BSTValueEventSink_ConditionBoyEvent_ProcessEvent
 
 // @f4 0x140b37720
 namespace ns_BSTEventSource_ConditionBoyEvent_RegisterSink {
@@ -2538,7 +2530,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFlashObjec
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFlashObjects
 
 // @f4 0x142a84240
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFlashObjects {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFlashObjects();
 
@@ -2546,7 +2537,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFlashObject
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFlashObjects);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFlashObjects
 
 // @f4 0x142a84250
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDFlashObjects {
@@ -2608,7 +2598,6 @@ void InitINISetting_iMaxExplosiveIndicators_Interface()
 }   // namespace ns_init_HUDNamespace_iMaxExplosiveIndicators
 
 // @f4 0x142bcc490
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDFlashObjects {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -2627,7 +2616,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDFlashObjects
 
 // @f4 0x142bcc4f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFlashObjects {

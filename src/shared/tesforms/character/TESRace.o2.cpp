@@ -100,7 +100,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESRace()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESRace
 
 // @f4 0x1429d7c00
-namespace ns_init_bValidateStanceData {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -121,7 +120,6 @@ void InitINISetting_bValidateStanceData_Animation()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_bValidateStanceData);
 }
-}   // namespace ns_init_bValidateStanceData
 
 // @f4 0x1429d7c60
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESRace {
@@ -216,14 +214,12 @@ void init_bhkConvert_vHk2BSScaleSC_TESRace()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESRace
 
 // @f4 0x142b6f430
-namespace ns_atexit_TESRace_AllIdleChatterMinMaxMap {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char TESRace_AllIdleChatterMinMaxMap_at_8;
 void BSTScatterTableBase_dtor_TESRace(void *object);
 
 void atexit_TESRace_AllIdleChatterMinMaxMap() { BSTScatterTableBase_dtor_TESRace(&TESRace_AllIdleChatterMinMaxMap_at_8); }
-}   // namespace ns_atexit_TESRace_AllIdleChatterMinMaxMap
 
 // @f4 0x142b6f440
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESRace {
@@ -302,14 +298,12 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESRace()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESRace
 
 // @f4 0x142b6f500
-namespace ns_atexit_TESRace_strUnknownBipedObjectName {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char TESRace_strUnknownBipedObjectName;
 void BSFixedString_dtor(void *object);
 
 void atexit_TESRace_strUnknownBipedObjectName() { BSFixedString_dtor(&TESRace_strUnknownBipedObjectName); }
-}   // namespace ns_atexit_TESRace_strUnknownBipedObjectName
 
 // @f4 0x142b6f510
 namespace ns_atexit_ActorTypeCreatureDLC03_DO {

@@ -5,7 +5,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1419416c0
-namespace ns_hkSubString_operator_assign {
 extern uint64_t hkString_strLen(uint64_t);
 
 void hkSubString_operator_assign(int64_t *argument1,int64_t argument2)
@@ -17,7 +16,6 @@ void hkSubString_operator_assign(int64_t *argument1,int64_t argument2)
   argument1[1] = (int64_t)strLen + *argument1;
   return;
 }
-}   // namespace ns_hkSubString_operator_assign
 
 // @f4 0x1419416f0
 namespace ns_hkSubString_getInt {
@@ -103,7 +101,6 @@ hkBool hkSubString::operator==(const hkSubString& rhs) const
 }   // namespace ns_hkSubString_operator_eq
 
 // @f4 0x141941890
-namespace ns_operator_shl {
 extern void hkOstream_write(uint64_t, uint64_t, uint32_t);
 
 uint64_t operator_shl(uint64_t stream,int *text)
@@ -111,4 +108,3 @@ uint64_t operator_shl(uint64_t stream,int *text)
   hkOstream_write((uint64_t)(stream), (uint64_t)(*(uint64_t *)text), (uint32_t)(text[2] - *text));
   return stream;
 }
-}   // namespace ns_operator_shl

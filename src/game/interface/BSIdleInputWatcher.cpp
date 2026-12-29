@@ -748,7 +748,6 @@ void Unknown::BSTEventSource_IdleInputEvent_Notify(const UnknownEvent* event)
 }   // namespace ns_BSTEventSource_IdleInputEvent_Notify
 
 // @f4 0x1409e6c50
-namespace ns_BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -762,4 +761,3 @@ void BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_RemoveFast(void*
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_RemoveFast

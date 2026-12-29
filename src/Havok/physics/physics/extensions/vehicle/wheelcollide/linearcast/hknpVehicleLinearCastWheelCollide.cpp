@@ -139,7 +139,6 @@ void hknpVehicleLinearCastWheelCollide::setWheelShapes(hknpVehicleInstance const
 }   // namespace ns_hknpVehicleLinearCastWheelCollide_setWheelShapes
 
 // @f4 0x141f9c050
-namespace ns_hknpVehicleLinearCastWheelCollide_updateBeforeCollisionDetection {
 extern void hknpVehicleLinearCastWheelCollide_updateWheelState(uint64_t, uint64_t, uint64_t);
 
 void hknpVehicleLinearCastWheelCollide_updateBeforeCollisionDetection(int64_t self,uint64_t vehicle)
@@ -157,31 +156,23 @@ void hknpVehicleLinearCastWheelCollide_updateBeforeCollisionDetection(int64_t se
   }
   return;
 }
-}   // namespace ns_hknpVehicleLinearCastWheelCollide_updateBeforeCollisionDetection
 
 // @f4 0x141f9c0c0
-namespace ns_hknpVehicleLinearCastWheelCollide_addToWorld {
 // Empty stub: returns immediately without touching any state.
 void hknpVehicleLinearCastWheelCollide_addToWorld() {
 }
-}   // namespace ns_hknpVehicleLinearCastWheelCollide_addToWorld
 
 // @f4 0x141f9c0d0
-namespace ns_hknpVehicleLinearCastWheelCollide_removeFromWorld {
 // Empty stub: returns immediately without touching any state.
 void hknpVehicleLinearCastWheelCollide_removeFromWorld() {
 }
-}   // namespace ns_hknpVehicleLinearCastWheelCollide_removeFromWorld
 
 // @f4 0x141f9c0e0
-namespace ns_hknpVehicleLinearCastWheelCollide_setCollisionFilterInfo {
 // Empty stub: returns immediately without touching any state.
 void hknpVehicleLinearCastWheelCollide_setCollisionFilterInfo() {
 }
-}   // namespace ns_hknpVehicleLinearCastWheelCollide_setCollisionFilterInfo
 
 // @f4 0x141f9c0f0
-namespace ns_hknpVehicleLinearCastWheelCollide_wheelCollideCallback {
 void hknpVehicleLinearCastWheelCollide_centerWheelContactPoint();
 
 void hknpVehicleLinearCastWheelCollide_wheelCollideCallback(void)
@@ -189,7 +180,6 @@ void hknpVehicleLinearCastWheelCollide_wheelCollideCallback(void)
     hknpVehicleLinearCastWheelCollide_centerWheelContactPoint();
     return;
 }
-}   // namespace ns_hknpVehicleLinearCastWheelCollide_wheelCollideCallback
 
 // @f4 0x141f9c100
 namespace ns_hknpVehicleLinearCastWheelCollide_centerWheelContactPoint {

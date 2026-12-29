@@ -378,11 +378,9 @@ bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextFlankingMov
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextFlankingMovement
 
 // @f4 0x14113a4b0
-namespace ns_CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextFlankingMovement {
 // CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextFlankingMovement: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
 bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextFlankingMovement(void* self, void* other) { return *(int *)&((fields::CombatBehaviorTreeNode *)other)->uiChildCount == 1; }
-}   // namespace ns_CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextFlankingMovement
 
 // @f4 0x14113a4c0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_Validate {
@@ -402,7 +400,6 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_Validate(CombatBehavio
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_Validate
 
 // @f4 0x14113a4d0
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorDistract_Validate {
 class CombatBehaviorDistract;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
@@ -416,7 +413,6 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorDistract_Validate(CombatBeha
 {
     return CombatBehaviorAction_Validate(thread);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorDistract_Validate
 
 // @f4 0x14113a4e0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_Validate {
@@ -436,7 +432,6 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_Validate(CombatBehavio
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_Validate
 
 // @f4 0x14113a4f0
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlankDistant_Validate {
 class CombatBehaviorFlankDistant;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
@@ -450,7 +445,6 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlankDistant_Validate(Combat
 {
     return CombatBehaviorAction_Validate(thread);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlankDistant_Validate
 
 // @f4 0x14113a500
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_Validate {
@@ -470,7 +464,6 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_Validate(CombatBehavio
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_Validate
 
 // @f4 0x14113a510
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWatchTarget_Validate {
 class CombatBehaviorWatchTarget;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
@@ -484,7 +477,6 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorWatchTarget_Validate(CombatB
 {
     return CombatBehaviorAction_Validate(thread);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWatchTarget_Validate
 
 // @f4 0x142abd600
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlankingMovement {
@@ -507,7 +499,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlankingMovement
 
 // @f4 0x142abd630
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorFlankingMovement {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -515,7 +506,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorFlankingMovement
 
 // @f4 0x142abd640
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlankingMovement {
@@ -530,7 +520,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehavio
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlankingMovement
 
 // @f4 0x142abd650
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlankingMovement {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlankingMovement();
 
@@ -538,7 +527,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlankingMovement);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlankingMovement
 
 // @f4 0x142abd660
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlankingMovement {
@@ -552,7 +540,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlanking
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlankingMovement
 
 // @f4 0x142abd670
-namespace ns_init_DEG_15_CombatBehaviorFlankingMovement {
 extern float DEG_1_CombatBehaviorFlankingMovement;
 extern float DEG_15_CombatBehaviorFlankingMovement;
 
@@ -561,7 +548,6 @@ void init_DEG_15_CombatBehaviorFlankingMovement()
 {
     DEG_15_CombatBehaviorFlankingMovement = DEG_1_CombatBehaviorFlankingMovement * 15.0f;
 }
-}   // namespace ns_init_DEG_15_CombatBehaviorFlankingMovement
 
 // @f4 0x142abd690
 namespace ns_init_DEG_180_CombatBehaviorFlankingMovement {
@@ -576,7 +562,6 @@ void init_DEG_180_CombatBehaviorFlankingMovement()
 }   // namespace ns_init_DEG_180_CombatBehaviorFlankingMovement
 
 // @f4 0x142abd6b0
-namespace ns_init_DEG_1_CombatBehaviorFlankingMovement {
 extern float DEG_TO_RAD_CombatBehaviorFlankingMovement;
 extern float DEG_1_CombatBehaviorFlankingMovement;
 
@@ -584,7 +569,6 @@ void init_DEG_1_CombatBehaviorFlankingMovement()
 {
     DEG_1_CombatBehaviorFlankingMovement = DEG_TO_RAD_CombatBehaviorFlankingMovement;
 }
-}   // namespace ns_init_DEG_1_CombatBehaviorFlankingMovement
 
 // @f4 0x142abd6d0
 namespace ns_init_DEG_360_CombatBehaviorFlankingMovement {
@@ -599,7 +583,6 @@ void init_DEG_360_CombatBehaviorFlankingMovement()
 }   // namespace ns_init_DEG_360_CombatBehaviorFlankingMovement
 
 // @f4 0x142abd6f0
-namespace ns_init_DEG_45_CombatBehaviorFlankingMovement {
 extern float DEG_1_CombatBehaviorFlankingMovement;
 extern float DEG_45_CombatBehaviorFlankingMovement;
 
@@ -608,7 +591,6 @@ void init_DEG_45_CombatBehaviorFlankingMovement()
 {
     DEG_45_CombatBehaviorFlankingMovement = DEG_1_CombatBehaviorFlankingMovement * 45.0f;
 }
-}   // namespace ns_init_DEG_45_CombatBehaviorFlankingMovement
 
 // @f4 0x142abd710
 namespace ns_init_DEG_60_CombatBehaviorFlankingMovement {
@@ -623,7 +605,6 @@ void init_DEG_60_CombatBehaviorFlankingMovement()
 }   // namespace ns_init_DEG_60_CombatBehaviorFlankingMovement
 
 // @f4 0x142abd730
-namespace ns_init_DEG_90_CombatBehaviorFlankingMovement {
 extern float DEG_1_CombatBehaviorFlankingMovement;
 extern float DEG_90_CombatBehaviorFlankingMovement;
 
@@ -632,7 +613,6 @@ void init_DEG_90_CombatBehaviorFlankingMovement()
 {
     DEG_90_CombatBehaviorFlankingMovement = DEG_1_CombatBehaviorFlankingMovement * 90.0f;
 }
-}   // namespace ns_init_DEG_90_CombatBehaviorFlankingMovement
 
 // @f4 0x142abd750
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorFlankingMovement {
@@ -715,7 +695,6 @@ void init_autoRegisterCombatPathDistract() {
 }   // namespace ns_init_autoRegisterCombatPathDistract
 
 // @f4 0x142abd840
-namespace ns_init_autoRegisterCombatPathFlank {
 // Registers the combat-pathing request specialization whose goal/selection/destination
 // policies are all the flanking variants.  src: RTTI 0x1437d4f40
 
@@ -758,7 +737,6 @@ void init_autoRegisterCombatPathFlank()
 
     atexit_atonexit(&atexit_autoRegisterCombatPathFlank);
 }
-}   // namespace ns_init_autoRegisterCombatPathFlank
 
 // @f4 0x142abd8e0
 namespace ns_init_autoRegisterCombatPathingGoalPolicyFlankDistant {
@@ -815,7 +793,6 @@ void init_bhkConvert_fBS2HkScaleSC_CombatBehaviorFlankingMovement()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorFlankingMovement
 
 // @f4 0x142abd9a0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorFlankingMovement {
 extern float DEG_15_CombatBehaviorFlankingMovement;
 extern float fMaxAngleToConsiderForwardC_CombatBehaviorFlankingMovement;
 
@@ -823,7 +800,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorFlankingM
 {
     fMaxAngleToConsiderForwardC_CombatBehaviorFlankingMovement = DEG_15_CombatBehaviorFlankingMovement;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorFlankingMovement
 
 // @f4 0x142abd9c0
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorFlankingMovement {
@@ -837,7 +813,6 @@ void init_Movement_Constants_fSmallAngleS_CombatBehaviorFlankingMovement()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorFlankingMovement
 
 // @f4 0x142abd9e0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorFlankingMovement {
 extern float DEG_1_CombatBehaviorFlankingMovement;
 extern float fSmallAngleSpeedS_CombatBehaviorFlankingMovement;
 
@@ -845,7 +820,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorFlankingMovement()
 {
     fSmallAngleSpeedS_CombatBehaviorFlankingMovement = DEG_1_CombatBehaviorFlankingMovement;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorFlankingMovement
 
 // @f4 0x142abda00
 namespace ns_init_registerCombatFlankingSearchData {
@@ -864,7 +838,6 @@ int init_registerCombatFlankingSearchData()
 }   // namespace ns_init_registerCombatFlankingSearchData
 
 // @f4 0x142abda20
-namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatBehaviorFlankingMovement {
 extern float fBS2HkScaleSC_CombatBehaviorFlankingMovement;
 extern float vBS2HkScaleSC_CombatBehaviorFlankingMovement;
 extern float vBS2HkScaleSC_m128_f32_1_CombatBehaviorFlankingMovement;
@@ -876,7 +849,6 @@ void init_bhkConvert_vBS2HkScaleSC_CombatBehaviorFlankingMovement()
 	vBS2HkScaleSC_m128_f32_1_CombatBehaviorFlankingMovement = fBS2HkScaleSC_CombatBehaviorFlankingMovement;
 	vBS2HkScaleSC_m128_f32_2_CombatBehaviorFlankingMovement = fBS2HkScaleSC_CombatBehaviorFlankingMovement;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatBehaviorFlankingMovement
 
 // @f4 0x142abda50
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorFlankingMovement {
@@ -894,7 +866,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorFlankingMovement()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorFlankingMovement
 
 // @f4 0x142bec1a0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlankingMovement {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -913,7 +884,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlankingMovement
 
 // @f4 0x142bec200
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlankingMovement {
@@ -925,13 +895,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlankingMovement
 
 // @f4 0x142bec210
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlankingMovement {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlankingMovement()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlankingMovement
 
 // @f4 0x142bec220
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlankingMovement {
@@ -943,14 +911,12 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlanki
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlankingMovement
 
 // @f4 0x142bec230
-namespace ns_atexit_FlankingMovementTree {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char FlankingMovementTree;
 void CombatBehaviorTree_dtor(void *object);
 
 void atexit_FlankingMovementTree() { CombatBehaviorTree_dtor(&FlankingMovementTree); }
-}   // namespace ns_atexit_FlankingMovementTree
 
 // @f4 0x142bec240
 namespace ns_atexit_autoRegisterCombatPathDistract {
@@ -1083,14 +1049,12 @@ void atexit_registerCombatFlankingSearchData()
 }   // namespace ns_atexit_registerCombatFlankingSearchData
 
 // @f4 0x142bec370
-namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextFlankingMovement {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextFlankingMovement;
 void BSFixedString_dtor(void *object);
 
 void atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextFlankingMovement() { BSFixedString_dtor(&CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextFlankingMovement); }
-}   // namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextFlankingMovement
 
 // @f4 0x142bec380
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChase {
@@ -1103,14 +1067,12 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChase() { BSFixe
 }   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChase
 
 // @f4 0x142bec390
-namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorDistract {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorDistract;
 void BSFixedString_dtor(void *object);
 
 void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorDistract() { BSFixedString_dtor(&CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorDistract); }
-}   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorDistract
 
 // @f4 0x142bec3a0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFlank {
@@ -1123,14 +1085,12 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFlank() { BSFixe
 }   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFlank
 
 // @f4 0x142bec3b0
-namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFlankDistant {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFlankDistant;
 void BSFixedString_dtor(void *object);
 
 void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFlankDistant() { BSFixedString_dtor(&CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFlankDistant); }
-}   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFlankDistant
 
 // @f4 0x142bec3c0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorStalk {
@@ -1143,11 +1103,9 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorStalk() { BSFixe
 }   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorStalk
 
 // @f4 0x142bec3d0
-namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWatchTarget {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWatchTarget;
 void BSFixedString_dtor(void *object);
 
 void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWatchTarget() { BSFixedString_dtor(&CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWatchTarget); }
-}   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWatchTarget

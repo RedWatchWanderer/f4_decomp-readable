@@ -317,7 +317,6 @@ void NiFloatInterpolator_Collapse(Interpolator* self)
 }   // namespace ns_NiFloatInterpolator_Collapse
 
 // @f4 0x141c1e4d0
-namespace ns_NiInterpolator_TimeHasChanged {
 uint8_t NiInterpolator_TimeHasChanged(uint64_t self, float fTime)
 {
     const float value1 = *reinterpret_cast<const float*>(self + 0x10);
@@ -327,4 +326,3 @@ uint8_t NiInterpolator_TimeHasChanged(uint64_t self, float fTime)
         return 0;
     }
 }
-}   // namespace ns_NiInterpolator_TimeHasChanged

@@ -392,7 +392,6 @@ namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_debug_checkLineAndCountImpl
 
 // @f4 0x141a13530
-namespace ns_hkbInternal_hks_getPerfCounter {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 uint64_t hkbInternal_hks_getPerfCounter()
@@ -401,7 +400,6 @@ uint64_t hkbInternal_hks_getPerfCounter()
     QueryPerformanceCounter(&count);
     return count.QuadPart;
 }
-}   // namespace ns_hkbInternal_hks_getPerfCounter
 
 // @f4 0x141a13550
 namespace ns_hkbInternal_hks_getPerfCounterFreq {
@@ -1068,7 +1066,6 @@ namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_debuggerIndexMeta
 
 // @f4 0x141a14200
-namespace ns_hkbInternal_hks_netTransport_Create {
 void* hkbInternal_hks_Debugger_Allocate(void*, int, int, int);
 int hkbInternal_hks_netTransportTCPIP_ctor(void*, void*, int, int);
 
@@ -1081,7 +1078,6 @@ int hkbInternal_hks_netTransport_Create(void* apArg1, int apArg2, unsigned char 
     }
     return hkbInternal_hks_netTransportTCPIP_ctor(result, apArg1, apArg2, apArg3);
 }
-}   // namespace ns_hkbInternal_hks_netTransport_Create
 
 // @f4 0x141a14270
 namespace ns_hkbInternal_hks_netTransport_Destroy {
@@ -1613,7 +1609,6 @@ void hkbInternal_hks_netTransportTCPIP_resetSocket(Connection* connection)
 }   // namespace ns_hkbInternal_hks_netTransportTCPIP_resetSocket
 
 // @f4 0x141a14980
-namespace ns_hkbInternal_hks_netTransportTCPIP_getNetworkErrorCode {
 extern void (*imp_WSAGetLastError)(void);
 
 void hkbInternal_hks_netTransportTCPIP_getNetworkErrorCode(void)
@@ -1621,7 +1616,6 @@ void hkbInternal_hks_netTransportTCPIP_getNetworkErrorCode(void)
     imp_WSAGetLastError();
     return;
 }
-}   // namespace ns_hkbInternal_hks_netTransportTCPIP_getNetworkErrorCode
 
 // @f4 0x141a14990
 namespace ns_hkbInternal_hks_netTransportTCPIP_SetupListeningSocket {
@@ -1870,7 +1864,6 @@ int hkbInternal_setNoLingerImpl(SOCKET s)
 }   // namespace ns_hkbInternal_setNoLingerImpl
 
 // @f4 0x141a14bb0
-namespace ns_hkbInternal_LuaPlus_ReportBadArgument {
 extern void hkbInternal_lua_pushfstring(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkbInternal_hks_obj_tolstring(uint64_t, uint64_t, uint64_t);
 extern void hkbInternal_LuaPlus_ReportStackTrace(uint64_t, uint64_t);
@@ -1892,7 +1885,6 @@ void hkbInternal_LuaPlus_ReportBadArgument(int64_t L,uint32_t narg)
   *(int64_t *)(L + 0x48) = *(int64_t *)(L + 0x48) + -0x10;
   return;
 }
-}   // namespace ns_hkbInternal_LuaPlus_ReportBadArgument
 
 // @f4 0x141a14c10
 namespace ns_hkbInternal_LuaPlus_ReportStackTrace {
@@ -3408,7 +3400,6 @@ void hkbInternal_LuaPlus_LuaObject_AddToLinkedList(int64_t *self,int64_t state)
 }   // namespace ns_hkbInternal_LuaPlus_LuaObject_AddToLinkedList
 
 // @f4 0x141a16b50
-namespace ns_hkbInternal_LuaPlus_LuaObject_RemoveFromLinkedList {
 void hkbInternal_LuaPlus_LuaObject_RemoveFromLinkedList(int64_t *self)
 {
   if (*self != 0) {
@@ -3425,7 +3416,6 @@ void hkbInternal_LuaPlus_LuaObject_RemoveFromLinkedList(int64_t *self)
   }
   return;
 }
-}   // namespace ns_hkbInternal_LuaPlus_LuaObject_RemoveFromLinkedList
 
 // @f4 0x141a16ba0
 namespace ns_hkbInternal_LuaPlus_LuaObject_ChangeState {
@@ -3604,7 +3594,6 @@ int hksf_feof(HksFile* file)
 }   // namespace ns_hkbInternal_hksf_pclose
 
 // @f4 0x141a16d50
-namespace ns_hkbInternal_hksf_wrapFileHandle {
 extern uint64_t hkbInternal_allocateFile(uint64_t, uint64_t);
 
 void hkbInternal_hksf_wrapFileHandle(uint64_t file,uint64_t allocator,uint64_t allocatorUD)
@@ -3615,7 +3604,6 @@ void hkbInternal_hksf_wrapFileHandle(uint64_t file,uint64_t allocator,uint64_t a
   *value1 = file;
   return;
 }
-}   // namespace ns_hkbInternal_hksf_wrapFileHandle
 
 // @f4 0x141a16d80
 namespace ns_hkbInternal_hksf_feof {
@@ -3731,13 +3719,11 @@ int hkbInternal_hksf_ungetc(int c, FILE** stream)
 }   // namespace ns_hkbInternal_hksf_ungetc
 
 // @f4 0x141a16de0
-namespace ns_hkbInternal_hksf_fgets {
 // Reads a line into buf from the stream held by the given handle.
 char* hkbInternal_hksf_fgets(char* buf, int size, FILE** pfile)
 {
     return fgets(buf, size, *pfile);
 }
-}   // namespace ns_hkbInternal_hksf_fgets
 
 // @f4 0x141a16df0
 namespace ns_hkbInternal_hksf_readFloat {
@@ -3860,7 +3846,6 @@ void hkbInternal_hksf_remove(void)
 }   // namespace ns_hkbInternal_hksf_remove
 
 // @f4 0x141a16ef0
-namespace ns_hkbInternal_hksf_rename {
 extern void (*imp_rename)(void);
 
 void hkbInternal_hksf_rename(void)
@@ -3868,7 +3853,6 @@ void hkbInternal_hksf_rename(void)
     imp_rename();
     return;
 }
-}   // namespace ns_hkbInternal_hksf_rename
 
 // @f4 0x141a16f00
 namespace ns_hkbInternal_hksf_fileLength {
@@ -3886,13 +3870,11 @@ int64_t hkbInternal_hksf_fileLength(void** handle)
 }   // namespace ns_hkbInternal_hksf_fileLength
 
 // @f4 0x141a16f60
-namespace ns_hkbInternal_hksf_fwrite {
 size_t hkbInternal_hksf_fwrite(void* buffer, size_t size, size_t count, FILE** stream)
 {
     FILE* file = *stream;
     return fwrite(buffer, size, count, file);
 }
-}   // namespace ns_hkbInternal_hksf_fwrite
 
 // @f4 0x141a16f70
 namespace ns_hkbInternal_hksf_fread {
@@ -3950,7 +3932,6 @@ void hkbInternal_replace_with_slash(char *pname,char oldchar,char newchar)
 }   // namespace ns_hkbInternal_replace_with_slash
 
 // @f4 0x141a16fb0
-namespace ns_hkbInternal_hksf_mkdir {
 extern void (*imp_mkdir)(void);
 
 void hkbInternal_hksf_mkdir(void)
@@ -3958,7 +3939,6 @@ void hkbInternal_hksf_mkdir(void)
     imp_mkdir();
     return;
 }
-}   // namespace ns_hkbInternal_hksf_mkdir
 
 // @f4 0x141a16fc0
 namespace ns_hkbInternal_hksf_rmdir {
@@ -3972,7 +3952,6 @@ void hkbInternal_hksf_rmdir(void)
 }   // namespace ns_hkbInternal_hksf_rmdir
 
 // @f4 0x141a16fd0
-namespace ns_hkbInternal_hksf_debugprintf {
 void hkbInternal_hksf_debugvprintf(void* owner, void* args);
 
 void hkbInternal_hksf_debugprintf(void* owner, ...)
@@ -3980,7 +3959,6 @@ void hkbInternal_hksf_debugprintf(void* owner, ...)
     void* args = (char*)&owner + 8;
     hkbInternal_hksf_debugvprintf(owner, args);
 }
-}   // namespace ns_hkbInternal_hksf_debugprintf
 
 // @f4 0x141a17000
 namespace ns_hkbInternal_hksf_debugvprintf {
@@ -4356,7 +4334,6 @@ int hkbInternal_hksDefaultErrorFunction(void* a, int b, void* c, int e, void* f,
 }   // namespace ns_hkbInternal_hksDefaultErrorFunction
 
 // @f4 0x141a175b0
-namespace ns_hkbInternal_hks_defaultAllocator {
 void* hkbInternal_hks_defaultAllocator(void* unused, void* source, size_t size, size_t alignment)
 {
     void* result = 0;
@@ -4374,7 +4351,6 @@ void* hkbInternal_hks_defaultAllocator(void* unused, void* source, size_t size, 
 
     return result;
 }
-}   // namespace ns_hkbInternal_hks_defaultAllocator
 
 // @f4 0x141a17620
 namespace ns_hkbInternal_allocateFile {
@@ -5140,7 +5116,6 @@ void hks_mspace_free(void* msp, void* mem)
 #pragma pop_macro("treemap_is_marked")
 
 // @f4 0x141a17ef0
-namespace ns_hkbInternal_hks_dlmalloc_hks_mspace_realloc {
 void hkbInternal_hks_dlmalloc_hks_mspace_malloc(void* a, void* b);
 void hkbInternal_hks_dlmalloc_internal_realloc(void* a, void* b, void* c);
 
@@ -5150,7 +5125,6 @@ void hkbInternal_hks_dlmalloc_hks_mspace_realloc(void* a, void* b, void* c)
         return hkbInternal_hks_dlmalloc_hks_mspace_malloc(a, c);
     return hkbInternal_hks_dlmalloc_internal_realloc(a, b, c);
 }
-}   // namespace ns_hkbInternal_hks_dlmalloc_hks_mspace_realloc
 
 // @f4 0x141a17f10
 namespace ns_hkbInternal_hks_dlmalloc_hks_destroy_mspace {

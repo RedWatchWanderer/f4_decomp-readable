@@ -46,7 +46,6 @@ void* hkbPoseMatchingGenerator_createInternalState()
 }   // namespace ns_hkbPoseMatchingGenerator_createInternalState
 
 // @f4 0x1419bd9b0
-namespace ns_hkbPoseMatchingGenerator_getInternalState {
 void hkbPoseMatchingGenerator_getInternalState(int64_t self,int64_t internalStateOut)
 {
   *(uint32_t *)(internalStateOut + 0x10) = *(uint32_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_currentMatch;
@@ -56,10 +55,8 @@ void hkbPoseMatchingGenerator_getInternalState(int64_t self,int64_t internalStat
   *(uint8_t *)(internalStateOut + 0x20) = *(uint8_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_resetCurrentMatchLocalTime_m_bool;
   return;
 }
-}   // namespace ns_hkbPoseMatchingGenerator_getInternalState
 
 // @f4 0x1419bd9f0
-namespace ns_hkbPoseMatchingGenerator_setInternalState {
 void hkbPoseMatchingGenerator_setInternalState(int64_t self,int64_t internalStateIn)
 {
   *(uint32_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_currentMatch = *(uint32_t *)(internalStateIn + 0x10);
@@ -69,7 +66,6 @@ void hkbPoseMatchingGenerator_setInternalState(int64_t self,int64_t internalStat
   *(uint8_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_resetCurrentMatchLocalTime_m_bool = *(uint8_t *)(internalStateIn + 0x20);
   return;
 }
-}   // namespace ns_hkbPoseMatchingGenerator_setInternalState
 
 // @f4 0x1419bda20
 namespace ns_hkbPoseMatchingGeneratorInternalState_operator_new {

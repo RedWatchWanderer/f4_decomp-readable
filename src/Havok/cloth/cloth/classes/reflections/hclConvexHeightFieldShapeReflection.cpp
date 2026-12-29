@@ -99,12 +99,10 @@ hclConvexHeightFieldShape::hclConvexHeightFieldShape() : hclShape(5)
 }   // namespace ns_hclConvexHeightFieldShape_ctor
 
 // @f4 0x141dfb130
-namespace ns_hclConvexHeightFieldShape_operator_new {
 void* hclConvexHeightFieldShape_operator_new(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_hclConvexHeightFieldShape_operator_new
 
 // @f4 0x141dfb140
 namespace ns_hclConvexHeightFieldShape_operator_delete {
@@ -168,7 +166,6 @@ void hclConvexHeightFieldShape_createTransformedShapeVirtual(void)
 }   // namespace ns_hclConvexHeightFieldShape_createTransformedShapeVirtual
 
 // @f4 0x141dfb200
-namespace ns_hclConvexHeightFieldShape_getClosestPoint4Virtual {
 void hclConvexHeightFieldShape_getClosestPoint4();
 
 void hclConvexHeightFieldShape_getClosestPoint4Virtual(void)
@@ -176,7 +173,6 @@ void hclConvexHeightFieldShape_getClosestPoint4Virtual(void)
     hclConvexHeightFieldShape_getClosestPoint4();
     return;
 }
-}   // namespace ns_hclConvexHeightFieldShape_getClosestPoint4Virtual
 
 // @f4 0x141dfb210
 namespace ns_hclConvexHeightFieldShape_getClosestPointVirtual {
@@ -190,7 +186,6 @@ void hclConvexHeightFieldShape_getClosestPointVirtual(void)
 }   // namespace ns_hclConvexHeightFieldShape_getClosestPointVirtual
 
 // @f4 0x142b0c3c0
-namespace ns_init_hclConvexHeightFieldShapeClass {
 struct hkClass;
 struct hkClassMember;
 struct hkClassEnum;
@@ -212,7 +207,6 @@ void init_hclConvexHeightFieldShapeClass()
     hkClass_ctor(&hclConvexHeightFieldShapeClass, "hclConvexHeightFieldShape", &hclShapeClass, 0xb0, 0, 0, 0, 0,
         hclConvexHeightFieldShape_Members, 7, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hclConvexHeightFieldShapeClass
 
 // @f4 0x142b0c430
 namespace ns_init_hclConvexHeightFieldShapeTypeInfo {

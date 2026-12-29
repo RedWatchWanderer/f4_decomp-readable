@@ -12,11 +12,9 @@ void finishLoadedObjecthkpHingeConstraintDataAtoms() {
 }   // namespace ns_finishLoadedObjecthkpHingeConstraintDataAtoms
 
 // @f4 0x141de1150
-namespace ns_cleanupLoadedObjecthkpHingeConstraintDataAtoms {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpHingeConstraintDataAtoms() {
 }
-}   // namespace ns_cleanupLoadedObjecthkpHingeConstraintDataAtoms
 
 // @f4 0x141de1160
 namespace ns_finishLoadedObjecthkpHingeConstraintData {
@@ -85,7 +83,6 @@ const void* getVtablehkpHingeConstraintData()
 }   // namespace ns_getVtablehkpHingeConstraintData
 
 // @f4 0x141de11e0
-namespace ns_hkpHingeConstraintData_ctor_hkFinishLoadedObjectFlag {
 // Base constructor of the object.
 void hkpConstraintData_ctor(ConstructedObject* object);
 
@@ -98,7 +95,6 @@ ConstructedObject* hkpHingeConstraintData_ctor_hkFinishLoadedObjectFlag(Construc
     object->vtable = &hkpHingeConstraintData_vftable;
     return object;
 }
-}   // namespace ns_hkpHingeConstraintData_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x142afaa90
 namespace ns_init_hkpHingeConstraintDataAtomsClass {
@@ -115,7 +111,6 @@ void init_hkpHingeConstraintDataAtomsClass()
 }   // namespace ns_init_hkpHingeConstraintDataAtomsClass
 
 // @f4 0x142afab00
-namespace ns_init_hkpHingeConstraintDataClass {
 extern unsigned char hkpHingeConstraintDataClass_Members[];
 extern unsigned char hkpConstraintDataClass[];
 extern unsigned char hkpHingeConstraintDataClass[];
@@ -126,7 +121,6 @@ void init_hkpHingeConstraintDataClass()
 {
     hkClass_ctor(hkpHingeConstraintDataClass, "hkpHingeConstraintData", hkpConstraintDataClass, 224, 0, 0, 0, 0, hkpHingeConstraintDataClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpHingeConstraintDataClass
 
 // @f4 0x142afab70
 namespace ns_init_hkpHingeConstraintDataTypeInfo {

@@ -1378,7 +1378,6 @@ void* BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_InitSDM(char* 
 }   // namespace ns_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_InitSDM
 
 // @f4 0x1406bf050
-namespace ns_BGSTypedItem_InitSDM_BGSProcedureTreeStackedExecState {
 // src: reasoned name
 
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState[];
@@ -1388,7 +1387,6 @@ void* BGSTypedItem_InitSDM_BGSProcedureTreeStackedExecState(char* rcx)
 {
     return BSFixedString_operator_assign(BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState, rcx);
 }
-}   // namespace ns_BGSTypedItem_InitSDM_BGSProcedureTreeStackedExecState
 
 // @f4 0x1406bf060
 namespace ns_BGSTypedItem_InitSDM_BGSProcedureUseIdleMarkerExecState {
@@ -2589,7 +2587,6 @@ void* BGSTypedItem_QTypeS_BGSProcedureTreeSimultaneousExecState()
 }   // namespace ns_BGSTypedItem_QTypeS_BGSProcedureTreeSimultaneousExecState
 
 // @f4 0x1406bf6d0
-namespace ns_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_QTypeS {
 // src: reasoned name
 
 extern unsigned char BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName[];
@@ -2598,7 +2595,6 @@ void* BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_QTypeS()
 {
     return BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName;
 }
-}   // namespace ns_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_QTypeS
 
 // @f4 0x1406bf6e0
 namespace ns_BGSTypedItem_QTypeS_BGSProcedureTreeStackedExecState {
@@ -4196,7 +4192,6 @@ void init_BGSTypedItem_TypeName_BGSProcedureAcquireExecState_BGSPackageProcedure
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureAcquireExecState_BGSPackageProcedureSDM
 
 // @f4 0x142a573b0
-namespace ns_init_BGSTypedItem_TypeName_BGSProcedureActivateExecState_BGSPackageProcedureSDM {
 void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
 void atexit_BGSTypedItem_TypeName_BGSProcedureActivateExecState_BGSPackageProcedureSDM();
@@ -4208,7 +4203,6 @@ void init_BGSTypedItem_TypeName_BGSProcedureActivateExecState_BGSPackageProcedur
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureActivateExecState);
     atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureActivateExecState_BGSPackageProcedureSDM);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureActivateExecState_BGSPackageProcedureSDM
 
 // @f4 0x142a573d0
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureDialogueActivateExecState_BGSPackageProcedureSDM {
@@ -5091,14 +5085,12 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes_BGS
 }   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes_BGSPackageProcedureSDM
 
 // @f4 0x142bb8950
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes_BGSPackageProcedureSDM {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes;
 void BSFixedString_dtor(void *object);
 
 void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureForceGreetParamTypes_BGSPackageProcedureSDM
 
 // @f4 0x142bb8960
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureGuardAreaParamTypes_BGSPackageProcedureSDM {
@@ -5731,14 +5723,12 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSPackagePro
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSPackageProcedureSDM
 
 // @f4 0x142bb8d50
-namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState_BGSPackageProcedureSDM {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState;
 void BSFixedString_dtor(void *object);
 
 void atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState_BGSPackageProcedureSDM() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState_BGSPackageProcedureSDM
 
 // @f4 0x142bb8d60
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureUseMagicExecState_BGSPackageProcedureSDM {

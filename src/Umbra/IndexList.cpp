@@ -79,14 +79,12 @@ char* Umbra_IndexList_operator_assign(char* destination, char* source)
 }   // namespace ns_Umbra_IndexList_operator_assign
 
 // @f4 0x1428aeb10
-namespace ns_Umbra_IndexList_getPtr {
 // Reads the 8-byte value at the pointer rounded up to 8 bytes.
 void* Umbra_IndexList_getPtr(char* pointer)
 {
     void** slot = !pointer ? 0 : reinterpret_cast<void**>((reinterpret_cast<uintptr_t>(pointer) + 7) & ~static_cast<uintptr_t>(7));
     return *slot;
 }
-}   // namespace ns_Umbra_IndexList_getPtr
 
 // @f4 0x1428aed00
 namespace ns_Umbra_IndexList_getSize {

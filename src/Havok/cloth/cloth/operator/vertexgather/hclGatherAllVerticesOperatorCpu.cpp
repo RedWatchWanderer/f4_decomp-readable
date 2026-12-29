@@ -52,14 +52,12 @@ void* hclGatherAllVerticesOperator_ctor(Object* apArg1)
 }   // namespace ns_hclGatherAllVerticesOperator_ctor_hclGatherAllVerticesOperatorCpu
 
 // @f4 0x141e25dd0
-namespace ns_hclGatherAllVerticesOperator_spuElfsSupported {
 class hclGatherAllVerticesOperator;
 
 unsigned int hclGatherAllVerticesOperator_spuElfsSupported(const hclGatherAllVerticesOperator*)
 {
     return 0x1u;
 }
-}   // namespace ns_hclGatherAllVerticesOperator_spuElfsSupported
 
 // @f4 0x141e25de0
 namespace ns_hclGatherAllVerticesOperator_spuSupported {
@@ -122,14 +120,12 @@ extern "C" void hclGatherAllVerticesOperator_getBufferUsage(Cls* self, void* arg
 }   // namespace ns_hclGatherAllVerticesOperator_getBufferUsage
 
 // @f4 0x141e25eb0
-namespace ns_hclGatherAllVerticesOperator_getTransformSetUsage {
 class hclGatherAllVerticesOperator;
 
 // src: RTTI (slot 8 of hclGatherAllVerticesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void hclGatherAllVerticesOperator_getTransformSetUsage(hclGatherAllVerticesOperator* object)
 {
 }
-}   // namespace ns_hclGatherAllVerticesOperator_getTransformSetUsage
 
 // @f4 0x141e25ec0
 namespace ns_hclGatherAllVerticesOperator_executeCpu {

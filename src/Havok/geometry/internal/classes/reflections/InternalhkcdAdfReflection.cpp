@@ -7,14 +7,11 @@
 #include "havok_base.h"
 
 // @f4 0x141dea280
-namespace ns_finishLoadedObjecthkcdAdf {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkcdAdf() {
 }
-}   // namespace ns_finishLoadedObjecthkcdAdf
 
 // @f4 0x141dea290
-namespace ns_cleanupLoadedObjecthkcdAdf {
 void hkcdAdf_dtor();
 
 void cleanupLoadedObjecthkcdAdf(void)
@@ -22,7 +19,6 @@ void cleanupLoadedObjecthkcdAdf(void)
     hkcdAdf_dtor();
     return;
 }
-}   // namespace ns_cleanupLoadedObjecthkcdAdf
 
 // @f4 0x141dea2a0
 namespace ns_hkcdAdf_ctor {
@@ -81,7 +77,6 @@ void* target(void* self, uint32_t flags) {
 }   // namespace ns_hkcdAdf_scalar_deleting_dtor
 
 // @f4 0x142b022b0
-namespace ns_init_hkcdAdfClass {
 extern unsigned char hkcdAdfClass_Members[];
 extern unsigned char hkcdAdfClass[];
 
@@ -91,4 +86,3 @@ void init_hkcdAdfClass()
 {
     hkClass_ctor(hkcdAdfClass, "hkcdAdf", 0, 128, 0, 0, 0, 0, hkcdAdfClass_Members, 7, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdAdfClass

@@ -4,17 +4,14 @@
 #include <new>
 
 // @f4 0x1423e74b0
-namespace ns_Scaleform_Alg_LowerBound_HighlightDesc {
 void Scaleform_Alg_LowerBoundSliced_HighlightDesc(void* apThis, int aiA, void* apB, void* apC, void* apD);
 
 void Scaleform_Alg_LowerBound_HighlightDesc(void** apThis, void* apA, void* apB)
 {
 	Scaleform_Alg_LowerBoundSliced_HighlightDesc(apThis, 0, apThis[1], apA, apB);
 }
-}   // namespace ns_Scaleform_Alg_LowerBound_HighlightDesc
 
 // @f4 0x1423e74d0
-namespace ns_Scaleform_Alg_LowerBoundSliced_HighlightDesc {
 extern "C" void* Scaleform_Alg_LowerBoundSliced_HighlightDesc(void* self, int64_t first, int64_t last, int* value, int (*comp)(void*, int));
 
 extern "C" void* Scaleform_Alg_LowerBoundSliced_HighlightDesc(void* self, int64_t first, int64_t last, int* value, int (*comp)(void*, int))
@@ -35,10 +32,8 @@ extern "C" void* Scaleform_Alg_LowerBoundSliced_HighlightDesc(void* self, int64_
     }
     return reinterpret_cast<void*>(first);
 }
-}   // namespace ns_Scaleform_Alg_LowerBoundSliced_HighlightDesc
 
 // @f4 0x1423e76e0
-namespace ns_Scaleform_Render_Text_Highlighter_ctor {
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And10And18And20And28And30(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -50,7 +45,6 @@ uint8_t* InitializeFields0And8And10And18And20And28And30(uint8_t* fields) {
     *reinterpret_cast<uint16_t*>(fields + 48) = 0;
     return fields;
 }
-}   // namespace ns_Scaleform_Render_Text_Highlighter_ctor
 
 // @f4 0x1423e7700
 namespace ns_Scaleform_Render_Text_HighlighterPosIterator_ctor {
@@ -993,7 +987,6 @@ KeyedRecord* Scaleform_Render_Text_Highlighter_GetHighlighterPtr(KeyedRecordTabl
 }   // namespace ns_Scaleform_Render_Text_Highlighter_GetHighlighterPtr
 
 // @f4 0x1423e8090
-namespace ns_Scaleform_Render_Text_Highlighter_GetPosIterator {
 // permuter: matched under flags: /O2 /GS /MD /GR
 
 extern void Scaleform_Render_Text_HighlighterPosIterator_InitCurDesc(uint64_t);
@@ -1014,7 +1007,6 @@ uint64_t * Scaleform_Render_Text_Highlighter_GetPosIterator(uint64_t argument1,u
   Scaleform_Render_Text_HighlighterPosIterator_InitCurDesc((uint64_t)(argument2));
   return argument2;
 }
-}   // namespace ns_Scaleform_Render_Text_Highlighter_GetPosIterator
 
 // @f4 0x1423e80e0
 namespace ns_Scaleform_Render_Text_Highlighter_GetRangeIterator {
@@ -1118,12 +1110,10 @@ bool Highlighter::HasUnderlineHighlight() const
 }   // namespace ns_Scaleform_Render_Text_Highlighter_HasUnderlineHighlight
 
 // @f4 0x1423e8210
-namespace ns_Scaleform_Render_Text_HighlightInfo_HasUnderlineStyle {
 bool Scaleform_Render_Text_HighlightInfo_HasUnderlineStyle(const void* self)
 {
     return (*reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0xc) & 0x7u) != 0;
 }
-}   // namespace ns_Scaleform_Render_Text_HighlightInfo_HasUnderlineStyle
 
 // @f4 0x1423e8220
 namespace ns_Scaleform_Render_Text_HighlighterPosIterator_InitCurDesc {
@@ -1826,13 +1816,11 @@ bool Scaleform_Render_Text_HighlighterRangeIterator_IsFinished_Reader::Scaleform
 }   // namespace ns_Scaleform_Render_Text_HighlighterRangeIterator_IsFinished
 
 // @f4 0x1423e87d0
-namespace ns_Scaleform_ConstructorMov_Scaleform_Render_Text_HighlightDesc_IsMovable {
 // Always true (a trivial override).
 bool Scaleform_ConstructorMov_Scaleform_Render_Text_HighlightDesc_IsMovable()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_Text_HighlightDesc_IsMovable
 
 // @f4 0x1423e87e0
 namespace ns_Scaleform_Render_Text_IdComparator_Less {
@@ -1929,7 +1917,6 @@ void HighlightInfo::Prepend(const HighlightInfo& mergee)
 }   // namespace ns_Scaleform_Render_Text_HighlightInfo_Prepend
 
 // @f4 0x1423e8840
-namespace ns_Scaleform_ArrayBase_PushBack_HighlightDesc {
 void Scaleform_ArrayData_PushBack_HighlightDesc();
 
 void Scaleform_ArrayBase_PushBack_HighlightDesc(void)
@@ -1937,7 +1924,6 @@ void Scaleform_ArrayBase_PushBack_HighlightDesc(void)
     Scaleform_ArrayData_PushBack_HighlightDesc();
     return;
 }
-}   // namespace ns_Scaleform_ArrayBase_PushBack_HighlightDesc
 
 // @f4 0x1423e8850
 namespace ns_Scaleform_ArrayData_PushBack_HighlightDesc {
@@ -3042,7 +3028,6 @@ void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Text_HighlightDesc(v
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Text_HighlightDesc
 
 // @f4 0x1423e8de0
-namespace ns_Scaleform_Render_Text_Highlighter_SetHighlighter {
 // rewrite: w16 (insights R1880)
 
 // src: PC_PDB_2019 0x1423e8de0 (declaration types; members are read and written at byte offsets)
@@ -3064,7 +3049,6 @@ bool Scaleform_Render_Text_Highlighter_SetHighlighter(uint8_t* self, uint32_t id
         return false;
     }
 }
-}   // namespace ns_Scaleform_Render_Text_Highlighter_SetHighlighter
 
 // @f4 0x1423e8e30
 namespace ns_Scaleform_Render_Text_Highlighter_SetSelectColor {

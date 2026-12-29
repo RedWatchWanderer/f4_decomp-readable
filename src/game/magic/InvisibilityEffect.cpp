@@ -246,7 +246,6 @@ void InvisibilityEffect_Revert(void* self, void* apLoadGameBuffer)
 }   // namespace ns_InvisibilityEffect_Revert
 
 // @f4 0x140c60110
-namespace ns_InvisibilityEffect_Update {
 void ValueModifierEffect_Update();
 
 void InvisibilityEffect_Update(void)
@@ -254,7 +253,6 @@ void InvisibilityEffect_Update(void)
     ValueModifierEffect_Update();
     return;
 }
-}   // namespace ns_InvisibilityEffect_Update
 
 // @f4 0x140c60120
 namespace ns_InvisibilityEffect_Start {
@@ -368,7 +366,6 @@ bool InvisibilityEffect_lambda_c8101d81_operator_call(HandleOwner* owner, void**
 }   // namespace ns_InvisibilityEffect_lambda_c8101d81_operator_call
 
 // @f4 0x140c603b0
-namespace ns_InvisibilityEffect_lambda_e3971847_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -378,7 +375,6 @@ bool InvisibilityEffect_lambda_e3971847_operator_call(unsigned int* apValue, voi
 		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_InvisibilityEffect_lambda_e3971847_operator_call
 
 // @f4 0x140c60440
 namespace ns_InvisibilityEffect_lambda_778ffc26_operator_call {
@@ -394,7 +390,6 @@ bool InvisibilityEffect_lambda_778ffc26_operator_call(void*, void** handle)
 }   // namespace ns_InvisibilityEffect_lambda_778ffc26_operator_call
 
 // @f4 0x140c60460
-namespace ns_InvisibilityEffect_lambda_778ffc26_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
@@ -407,7 +402,6 @@ bool InvisibilityEffect_lambda_778ffc26_helper_func_cdecl(EventSink* sink)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_InvisibilityEffect_lambda_778ffc26_helper_func_cdecl
 
 // @f4 0x140c604b0
 namespace ns_InvisibilityEffect_lambda_f072ad22_operator_call {
@@ -457,7 +451,6 @@ bool InvisibilityEffect_lambda_f072ad22_helper_func_cdecl(ManagedObject* const& 
 }   // namespace ns_InvisibilityEffect_lambda_f072ad22_helper_func_cdecl
 
 // @f4 0x140c60570
-namespace ns_InvisibilityEffect_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -480,7 +473,6 @@ void* ScalarDeletingDestructor(InvisibilityEffect* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_InvisibilityEffect_scalar_deleting_dtor
 
 // @f4 0x142a96310
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InvisibilityEffect {
@@ -503,7 +495,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Invisi
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InvisibilityEffect
 
 // @f4 0x142a96340
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_InvisibilityEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -511,7 +502,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_I
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_InvisibilityEffect
 
 // @f4 0x142a96350
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_InvisibilityEffect {
@@ -526,7 +516,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_InvisibilityE
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_InvisibilityEffect
 
 // @f4 0x142a96360
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_InvisibilityEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_InvisibilityEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -535,7 +524,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_InvisibilityEf
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_InvisibilityEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_InvisibilityEffect
 
 // @f4 0x142a96370
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_InvisibilityEffect {
@@ -550,7 +538,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_InvisibilityEffect()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_InvisibilityEffect
 
 // @f4 0x142a96380
-namespace ns_init_DEG_15_InvisibilityEffect {
 extern float DEG_1_InvisibilityEffect;
 extern float real_41700000;
 extern float DEG_15_InvisibilityEffect;
@@ -559,7 +546,6 @@ void init_DEG_15_InvisibilityEffect()
 {
 	DEG_15_InvisibilityEffect = real_41700000 * DEG_1_InvisibilityEffect;
 }
-}   // namespace ns_init_DEG_15_InvisibilityEffect
 
 // @f4 0x142a963a0
 namespace ns_init_DEG_1_InvisibilityEffect {
@@ -573,7 +559,6 @@ void init_DEG_1_InvisibilityEffect()
 }   // namespace ns_init_DEG_1_InvisibilityEffect
 
 // @f4 0x142a963c0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_InvisibilityEffect {
 extern unsigned char EmptyIdentifierSC_InvisibilityEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -581,7 +566,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_InvisibilityEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_InvisibilityEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_InvisibilityEffect
 
 // @f4 0x142a963d0
 namespace ns_init_chameleonRegistrar {
@@ -598,7 +582,6 @@ void init_chameleonRegistrar()
 }   // namespace ns_init_chameleonRegistrar
 
 // @f4 0x142a96400
-namespace ns_init_bhkConvert_fBS2HkScaleSC_InvisibilityEffect {
 extern float fHk2BSScaleSC_InvisibilityEffect;
 extern float fBS2HkScaleSC_InvisibilityEffect;
 
@@ -607,7 +590,6 @@ float init_bhkConvert_fBS2HkScaleSC_InvisibilityEffect()
     fBS2HkScaleSC_InvisibilityEffect = 1.0f / fHk2BSScaleSC_InvisibilityEffect;
     return 1.0f / fHk2BSScaleSC_InvisibilityEffect;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_InvisibilityEffect
 
 // @f4 0x142a96420
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_InvisibilityEffect {
@@ -621,7 +603,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_InvisibilityEffect()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_InvisibilityEffect
 
 // @f4 0x142a96440
-namespace ns_init_Movement_Constants_fSmallAngleS_InvisibilityEffect {
 extern float DEG_1_InvisibilityEffect;
 extern float fSmallAngleS_InvisibilityEffect;
 
@@ -629,7 +610,6 @@ void init_Movement_Constants_fSmallAngleS_InvisibilityEffect()
 {
     fSmallAngleS_InvisibilityEffect = DEG_1_InvisibilityEffect;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_InvisibilityEffect
 
 // @f4 0x142a96460
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_InvisibilityEffect {
@@ -643,7 +623,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_InvisibilityEffect()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_InvisibilityEffect
 
 // @f4 0x142a96480
-namespace ns_init_invisibilityRegistrar {
 extern unsigned char invisibilityRegistrar[];
 
 void ActiveEffect_CheckTargetActorsOnly();
@@ -654,7 +633,6 @@ void init_invisibilityRegistrar()
 {
     ActiveEffectFactory_AutoAERegistrar_ctor(invisibilityRegistrar, 11, InvisibilityEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
 }
-}   // namespace ns_init_invisibilityRegistrar
 
 // @f4 0x142a964b0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_InvisibilityEffect {
@@ -672,7 +650,6 @@ void init_bhkConvert_vBS2HkScaleSC_InvisibilityEffect()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_InvisibilityEffect
 
 // @f4 0x142a964e0
-namespace ns_init_bhkConvert_vHk2BSScaleSC_InvisibilityEffect {
 extern float fHk2BSScaleSC_InvisibilityEffect;
 extern float vHk2BSScaleSC_InvisibilityEffect;
 extern float vHk2BSScaleSC_m128_f32_1_InvisibilityEffect;
@@ -684,7 +661,6 @@ void init_bhkConvert_vHk2BSScaleSC_InvisibilityEffect()
 	vHk2BSScaleSC_m128_f32_1_InvisibilityEffect = fHk2BSScaleSC_InvisibilityEffect;
 	vHk2BSScaleSC_m128_f32_2_InvisibilityEffect = fHk2BSScaleSC_InvisibilityEffect;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_InvisibilityEffect
 
 // @f4 0x142bd5230
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InvisibilityEffect {
@@ -705,13 +681,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InvisibilityEffect
 
 // @f4 0x142bd5290
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_InvisibilityEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_InvisibilityEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_InvisibilityEffect
 
 // @f4 0x142bd52a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_InvisibilityEffect {
@@ -723,10 +697,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Invisibility
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_InvisibilityEffect
 
 // @f4 0x142bd52b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_InvisibilityEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_InvisibilityEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_InvisibilityEffect

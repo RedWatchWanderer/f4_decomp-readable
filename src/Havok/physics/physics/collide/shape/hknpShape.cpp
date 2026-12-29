@@ -15,7 +15,6 @@
 #include "havok_base.h"
 
 // @f4 0x1414d8550
-namespace ns_hknpShape_ctor {
 extern const char hknpShape_vftable[];
 
 DispatchObject* hknpShape_ctor(DispatchObject* self)
@@ -23,7 +22,6 @@ DispatchObject* hknpShape_ctor(DispatchObject* self)
     self->dispatch = hknpShape_vftable;
     return self;
 }
-}   // namespace ns_hknpShape_ctor
 
 // @f4 0x1414d8570
 namespace ns_hknpShape_dtor {
@@ -223,7 +221,6 @@ hknpShapeSignals* hknpShape::getMutationSignals()
 }   // namespace ns_hknpShape_getMutationSignals
 
 // @f4 0x1414d8750
-namespace ns_hknpShape_getNumberOfSupportVertices {
 struct StringBuffer;
 
 extern const char str_Not_implemented[];
@@ -245,7 +242,6 @@ int hknpShape_getNumberOfSupportVertices()
     hkErrStream_dtor((StringBuffer*)buffer);
     return 0;
 }
-}   // namespace ns_hknpShape_getNumberOfSupportVertices
 
 // @f4 0x1414d87c0
 namespace ns_hknpShape_getSupportVertices {
@@ -280,7 +276,6 @@ int hknpShape_getSupportVertices()
 }   // namespace ns_hknpShape_getSupportVertices
 
 // @f4 0x1414d8830
-namespace ns_hknpShape_getSupportingVertex {
 struct StringBuffer;
 
 extern const char str_Not_implemented[];
@@ -303,7 +298,6 @@ void hknpShape_getSupportingVertex()
 
     hkErrStream_dtor((StringBuffer*)message);
 }
-}   // namespace ns_hknpShape_getSupportingVertex
 
 // @f4 0x1414d8910
 namespace ns_hknpShape_getNumberOfFaces {
@@ -346,7 +340,6 @@ int hknpShape_getNumberOfFaces()
 }   // namespace ns_hknpShape_getNumberOfFaces
 
 // @f4 0x1414d8980
-namespace ns_hknpShape_getFaceInfo {
 
 extern const char str_Not_implemented[];
 extern const char str_Collide_Shape_hknpShape_cpp[];
@@ -369,7 +362,6 @@ void hknpShape_getFaceInfo()
 
     hkErrStream_dtor(&buffer);
 }
-}   // namespace ns_hknpShape_getFaceInfo
 
 // @f4 0x1414d89f0
 namespace ns_hknpShape_getFaceVertices {
@@ -404,7 +396,6 @@ int hknpShape_getFaceVertices()
 }   // namespace ns_hknpShape_getFaceVertices
 
 // @f4 0x1414d8ad0
-namespace ns_hknpShape_calcMinAngleBetweenFaces {
 struct StringBuffer;
 
 extern const char str_Not_implemented[];
@@ -429,7 +420,6 @@ float hknpShape_calcMinAngleBetweenFaces()
 
     return 0.0f;
 }
-}   // namespace ns_hknpShape_calcMinAngleBetweenFaces
 
 // @f4 0x1414d8b40
 namespace ns_hknpShape_getSignedDistances {
@@ -534,7 +524,6 @@ void hknpShape_castRayImpl()
 }   // namespace ns_hknpShape_castRayImpl
 
 // @f4 0x1414d9540
-namespace ns_hknpShape_queryPointImpl {
 class HknpShape;
 class HknpCollisionQueryContext;
 class HknpPointQuery;
@@ -553,10 +542,8 @@ void hknpShape_queryPointImpl(const HknpShape* apShape, HknpCollisionQueryContex
 {
     hknpShapeUtil_queryPointUsingSphereShape(apQueryContext, arQuery, apShape, arTargetShapeFilterData, arTargetShapeInfo, apCollector);
 }
-}   // namespace ns_hknpShape_queryPointImpl
 
 // @f4 0x1414d9560
-namespace ns_hknpShape_queryAabbImpl_hkArray {
 struct StringBuffer;
 
 extern const char str_Not_implemented[];
@@ -579,7 +566,6 @@ void hknpShape_queryAabbImpl_hkArray()
 
     hkErrStream_dtor((StringBuffer*)context);
 }
-}   // namespace ns_hknpShape_queryAabbImpl_hkArray
 
 // @f4 0x1414d95d0
 namespace ns_hknpShape_queryAabbImpl_hknpCollisionQueryCollector {
@@ -936,7 +922,6 @@ void hkRefCountedProperties_operator_delete(void* p, uint64_t __formal)
 }   // namespace ns_hkRefCountedProperties_operator_delete
 
 // @f4 0x1414d9880
-namespace ns_hknpShapeMassProperties_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -950,7 +935,6 @@ void hknpShapeMassProperties_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpShapeMassProperties_operator_delete
 
 // @f4 0x1414d98e0
 namespace ns_hkRefCountedProperties_scalar_deleting_dtor {

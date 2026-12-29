@@ -377,7 +377,6 @@ bool BGSEquipType_lambda_3745ca94_operator_call(const uint32_t& key, void* const
 }   // namespace ns_BGSEquipType_lambda_3745ca94_operator_call
 
 // @f4 0x14013f950
-namespace ns_BGSEquipType_lambda_f06e84c7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
@@ -390,7 +389,6 @@ bool BGSEquipType_lambda_f06e84c7_operator_call(const uint32_t& key, void* const
     }
     return false;
 }
-}   // namespace ns_BGSEquipType_lambda_f06e84c7_operator_call
 
 // @f4 0x14013f9e0
 namespace ns_BGSEquipType_lambda_90d91ccb_operator_call {
@@ -438,7 +436,6 @@ bool BGSEquipType_lambda_4c29e649_operator_call(void* context, ManagedObject* co
 }   // namespace ns_BGSEquipType_lambda_4c29e649_operator_call
 
 // @f4 0x14013fa80
-namespace ns_BGSEquipType_lambda_4c29e649_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -455,7 +452,6 @@ bool BGSEquipType_lambda_4c29e649_helper_func_cdecl(ManagedObject* const& object
     }
     return true;
 }
-}   // namespace ns_BGSEquipType_lambda_4c29e649_helper_func_cdecl
 
 // @f4 0x14013fb80
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9d589d80 {
@@ -598,10 +594,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEquipTyp
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEquipType
 
 // @f4 0x142b572c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEquipType {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEquipType()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEquipType

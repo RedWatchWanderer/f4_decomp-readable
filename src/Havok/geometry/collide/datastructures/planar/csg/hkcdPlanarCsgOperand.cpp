@@ -115,7 +115,6 @@ hkcdPlanarCsgOperand::GeomSource::~GeomSource()
 }   // namespace ns_hkcdPlanarCsgOperand_GeomSource_dtor
 
 // @f4 0x141efb6e0
-namespace ns_hkcdPlanarCsgOperand_ctor {
 extern uint8_t hkcdPlanarCsgOperand_vftable[];
 
 uint64_t * hkcdPlanarCsgOperand_ctor(uint64_t *self)
@@ -131,7 +130,6 @@ uint64_t * hkcdPlanarCsgOperand_ctor(uint64_t *self)
   self[7] = 0;
   return self;
 }
-}   // namespace ns_hkcdPlanarCsgOperand_ctor
 
 // @f4 0x141efb720
 namespace ns_hkcdPlanarCsgOperand_ctor_hkFinishLoadedObjectFlag {
@@ -770,7 +768,6 @@ ArrayMgr* hkcdPlanarSolid_ArrayMgr_ctor(ArrayMgr* object)
 }   // namespace ns_hkcdPlanarSolid_ArrayMgr_ctor
 
 // @f4 0x141f00ed0
-namespace ns_hkcdConvexCellsCollection_ctor {
 extern uint8_t hkcdConvexCellsCollection_vftable[];
 extern void hkcdPlanarGeometryPrimitives_Collection_28_clear(void);
 
@@ -784,7 +781,6 @@ uint64_t * hkcdConvexCellsCollection_ctor(uint64_t *self)
   hkcdPlanarGeometryPrimitives_Collection_28_clear();
   return self;
 }
-}   // namespace ns_hkcdConvexCellsCollection_ctor
 
 // @f4 0x141f00f10
 namespace ns_hkArray_dtor_ArraySlot {
@@ -1836,7 +1832,6 @@ void hkArrayBase_operator_delete_hkcdPlanarGeometryPolygonCollection(void* p, ui
 }   // namespace ns_hkArrayBase_operator_delete_hkcdPlanarGeometryPolygonCollection
 
 // @f4 0x141f01bc0
-namespace ns_hkcdPlanarSolid_ArrayMgr_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1850,7 +1845,6 @@ void hkcdPlanarSolid_ArrayMgr_operator_delete(GameObject* object, uint64_t index
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkcdPlanarSolid_ArrayMgr_operator_delete
 
 // @f4 0x141f01c10
 namespace ns_hkcdConvexCellsCollection_operator_delete {
@@ -1895,7 +1889,6 @@ void hkcdConvexCellsCollection::operator delete(void* p, size_t nbytes)
 }   // namespace ns_hkcdConvexCellsCollection_operator_delete
 
 // @f4 0x141f01c60
-namespace ns_hkcdPlanarCsgOperand_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1909,7 +1902,6 @@ void hkcdPlanarCsgOperand_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkcdPlanarCsgOperand_operator_delete
 
 // @f4 0x141f01cd0
 namespace ns_hkRefPtr_hkcdPlanarSolid_ArrayMgr_operator_assign {

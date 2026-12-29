@@ -81,14 +81,12 @@ void hkTrackerQueueLayoutHandler::getReferences(
 }   // namespace ns_hkTrackerQueueLayoutHandler_getReferences
 
 // @f4 0x141ac56c0
-namespace ns_hkTrackerQueueLayoutHandler_getSize {
 // src: PC_PDB_2019 0x141ac56c0
 // hkTrackerQueueLayoutHandler::getSize(hkTrackerTypeTreeNode const*, hkTrackerLayoutCalculator*)
 unsigned __int64 hkTrackerQueueLayoutHandler_getSize(const void* node, void* calc)
 {
     return 24;
 }
-}   // namespace ns_hkTrackerQueueLayoutHandler_getSize
 
 // @f4 0x141ac56d0
 namespace ns_hkQueue_unsigned_char_getHead {

@@ -130,13 +130,11 @@ bool BSAttachTechniques_BSAttachTechnique_Detach()
 }   // namespace ns_BSAttachTechniques_BSAttachTechnique_Detach
 
 // @f4 0x141cc0b20
-namespace ns_BSAttachTechniques_BSAttachTechnique_Init {
 class BGSHavokGeometryAttach;
 
 void BSAttachTechniques_BSAttachTechnique_Init(BGSHavokGeometryAttach*)
 {
 }
-}   // namespace ns_BSAttachTechniques_BSAttachTechnique_Init
 
 // @f4 0x141cc0b30
 namespace ns_BSAttachTechniques_Register {
@@ -598,7 +596,6 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSAttachTechniques(ScatterEntry* 
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSAttachTechniques
 
 // @f4 0x141cc0f30
-namespace ns_BSTScatterTableBase_SetAtImpl_BSAttachTechniques {
 void BSTScatterTableBase_Rehash_BSAttachTechniques(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSAttachTechniques(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -613,7 +610,6 @@ void BSTScatterTableBase_SetAtImpl_BSAttachTechniques(ScatterTable* table, const
         BSTScatterTableBase_Rehash_BSAttachTechniques(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSAttachTechniques
 
 // @f4 0x141cc0fc0
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSAttachTechniques {
@@ -671,7 +667,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BSAttachTechniques(ArrayAllocator*, 
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSAttachTechniques
 
 // @f4 0x141cc10c0
-namespace ns_BSTScatterTableKernel_ConstructEntry_BSAttachTechniques {
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
@@ -683,7 +678,6 @@ void BSTScatterTableKernel_ConstructEntry_BSAttachTechniques(ChainTarget* target
     target->unk08 = *link;
     target->unk10 = payload;
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSAttachTechniques
 
 // @f4 0x141cc1120
 namespace ns_BSTScatterTableKernel_GetAt_BSAttachTechniques_2 {
@@ -982,11 +976,9 @@ void init_BSAttachTechniques_AttachTechniqueM()
 }   // namespace ns_init_BSAttachTechniques_AttachTechniqueM
 
 // @f4 0x142bfe520
-namespace ns_atexit_BSAttachTechniques_AttachTechniqueM {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char AttachTechniqueM_at_8_BSAttachTechniques;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
 
 void atexit_BSAttachTechniques_AttachTechniqueM() { BSTScatterTableBase_dtor_BSAttachTechniques(&AttachTechniqueM_at_8_BSAttachTechniques); }
-}   // namespace ns_atexit_BSAttachTechniques_AttachTechniqueM

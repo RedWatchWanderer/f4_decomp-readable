@@ -57,7 +57,6 @@ NiObject* NiPSysFieldMaxDistanceCtlr_CreateClone(NiPSysFieldMaxDistanceCtlr* sel
 }   // namespace ns_NiPSysFieldMaxDistanceCtlr_CreateClone
 
 // @f4 0x141c72480
-namespace ns_NiPSysFieldMaxDistanceCtlr_LoadBinary {
 void NiPSysModifierFloatCtlr_LoadBinary();
 
 void NiPSysFieldMaxDistanceCtlr_LoadBinary(void)
@@ -65,10 +64,8 @@ void NiPSysFieldMaxDistanceCtlr_LoadBinary(void)
     NiPSysModifierFloatCtlr_LoadBinary();
     return;
 }
-}   // namespace ns_NiPSysFieldMaxDistanceCtlr_LoadBinary
 
 // @f4 0x141c72490
-namespace ns_NiPSysFieldMaxDistanceCtlr_LinkObject {
 void NiPSysModifierFloatCtlr_LinkObject();
 
 void NiPSysFieldMaxDistanceCtlr_LinkObject(void)
@@ -76,10 +73,8 @@ void NiPSysFieldMaxDistanceCtlr_LinkObject(void)
     NiPSysModifierFloatCtlr_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysFieldMaxDistanceCtlr_LinkObject
 
 // @f4 0x141c724a0
-namespace ns_NiPSysFieldMaxDistanceCtlr_RegisterStreamables {
 void NiPSysModifierFloatCtlr_RegisterStreamables();
 
 void NiPSysFieldMaxDistanceCtlr_RegisterStreamables(void)
@@ -87,10 +82,8 @@ void NiPSysFieldMaxDistanceCtlr_RegisterStreamables(void)
     NiPSysModifierFloatCtlr_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysFieldMaxDistanceCtlr_RegisterStreamables
 
 // @f4 0x141c724b0
-namespace ns_NiPSysFieldMaxDistanceCtlr_SaveBinary {
 void NiPSysModifierFloatCtlr_SaveBinary();
 
 void NiPSysFieldMaxDistanceCtlr_SaveBinary(void)
@@ -98,10 +91,8 @@ void NiPSysFieldMaxDistanceCtlr_SaveBinary(void)
     NiPSysModifierFloatCtlr_SaveBinary();
     return;
 }
-}   // namespace ns_NiPSysFieldMaxDistanceCtlr_SaveBinary
 
 // @f4 0x141c724c0
-namespace ns_NiPSysFieldMaxDistanceCtlr_IsEqual {
 void NiPSysModifierFloatCtlr_IsEqual();
 
 void NiPSysFieldMaxDistanceCtlr_IsEqual(void)
@@ -109,10 +100,8 @@ void NiPSysFieldMaxDistanceCtlr_IsEqual(void)
     NiPSysModifierFloatCtlr_IsEqual();
     return;
 }
-}   // namespace ns_NiPSysFieldMaxDistanceCtlr_IsEqual
 
 // @f4 0x141c72580
-namespace ns_NiPSysFieldMaxDistanceCtlr_ctor_char {
 extern const char NiPSysFieldMaxDistanceCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
 
@@ -122,10 +111,8 @@ DispatchObject* NiPSysFieldMaxDistanceCtlr_ctor_char(DispatchObject* self)
     self->dispatch = NiPSysFieldMaxDistanceCtlr_vftable;
     return self;
 }
-}   // namespace ns_NiPSysFieldMaxDistanceCtlr_ctor_char
 
 // @f4 0x141c725b0
-namespace ns_NiPSysFieldMaxDistanceCtlr_ctor {
 extern const char NiPSysFieldMaxDistanceCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 
@@ -135,7 +122,6 @@ DispatchObject* NiPSysFieldMaxDistanceCtlr_ctor(DispatchObject* self)
     self->dispatch = NiPSysFieldMaxDistanceCtlr_vftable;
     return self;
 }
-}   // namespace ns_NiPSysFieldMaxDistanceCtlr_ctor
 
 // @f4 0x141c725e0
 namespace ns_NiPSysFieldMaxDistanceCtlr_InterpTargetIsCorrectType {
@@ -266,7 +252,6 @@ void NiPSysFieldMaxDistanceCtlr::SetTargetFloatValue(float value)
 }   // namespace ns_NiPSysFieldMaxDistanceCtlr_SetTargetFloatValue
 
 // @f4 0x141c726b0
-namespace ns_CreateNS_NiPSysFieldMaxDistanceCtlr_Create {
 void NiPSysFieldMaxDistanceCtlr_CreateObject();
 
 void CreateNS_NiPSysFieldMaxDistanceCtlr_Create(void)
@@ -274,10 +259,8 @@ void CreateNS_NiPSysFieldMaxDistanceCtlr_Create(void)
     NiPSysFieldMaxDistanceCtlr_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysFieldMaxDistanceCtlr_Create
 
 // @f4 0x141c726c0
-namespace ns_NiPSysFieldMaxDistanceCtlr_dtor {
 void NiPSysModifierCtlr_dtor();
 
 void NiPSysFieldMaxDistanceCtlr_dtor(void)
@@ -285,10 +268,8 @@ void NiPSysFieldMaxDistanceCtlr_dtor(void)
     NiPSysModifierCtlr_dtor();
     return;
 }
-}   // namespace ns_NiPSysFieldMaxDistanceCtlr_dtor
 
 // @f4 0x141c726d0
-namespace ns_NiPSysFieldMaxDistanceCtlr_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -308,7 +289,6 @@ void* NiPSysFieldMaxDistanceCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysFieldMaxDistanceCtlr_scalar_deleting_dtor
 
 // @f4 0x141c72740
 namespace ns_NiPSysFieldMaxDistanceCtlr_GetRTTI {
@@ -347,7 +327,6 @@ void NiPSysFieldModifier_SetMaxDistance(ValueCache* self, float value)
 }   // namespace ns_NiPSysFieldModifier_SetMaxDistance
 
 // @f4 0x142af36a0
-namespace ns_init_NiPSysFieldMaxDistanceCtlr_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysFieldMaxDistanceCtlr_ms_RTTI;
@@ -359,4 +338,3 @@ void init_NiPSysFieldMaxDistanceCtlr_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysFieldMaxDistanceCtlr_ms_RTTI, "NiPSysFieldMaxDistanceCtlr", &NiPSysModifierFloatCtlr_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysFieldMaxDistanceCtlr_ms_RTTI

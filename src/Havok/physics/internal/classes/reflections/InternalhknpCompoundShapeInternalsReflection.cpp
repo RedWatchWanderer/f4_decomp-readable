@@ -39,7 +39,6 @@ __m128 hkMath_quadReciprocal_InternalhknpCompoundShapeInternalsReflec(const __m1
 }   // namespace ns_hkMath_quadReciprocal_InternalhknpCompoundShapeInternalsReflec
 
 // @f4 0x141994e60
-namespace ns_hkMath_quadReciprocalSquareRoot_InternalhknpCompoundShapeInternalsReflec {
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_InternalhknpCompoundShapeInternalsReflec(const Vector4* vector)
 {
@@ -48,7 +47,6 @@ __m128 hkMath_quadReciprocalSquareRoot_InternalhknpCompoundShapeInternalsReflec(
     const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_InternalhknpCompoundShapeInternalsReflec
 
 // @f4 0x141994e90
 namespace ns_hkMath_quadFabs_InternalhknpCompoundShapeInternalsReflec {
@@ -791,7 +789,6 @@ void hknpClosestPointFuncs_compoundVsShape_InternalhknpCompoundShapeInternalsRef
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_InternalhknpCompoundShapeInternalsReflec
 
 // @f4 0x141995ed0
-namespace ns_hknpClosestPointFuncs_compoundVsCompound_InternalhknpCompoundShapeInternalsReflec {
 void hknpClosestPointFuncs_getClosestPointsFlipped_InternalhknpCompoundShapeInternalsReflec(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_InternalhknpCompoundShapeInternalsReflec(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -802,7 +799,6 @@ void hknpClosestPointFuncs_compoundVsCompound_InternalhknpCompoundShapeInternals
     else
         hknpClosestPointFuncs_compoundVsShape_InternalhknpCompoundShapeInternalsReflec(object, source, count, context, value, index, flags, mode, data);
 }
-}   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_InternalhknpCompoundShapeInternalsReflec
 
 // @f4 0x141995f40
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -1381,14 +1377,12 @@ void cleanupLoadedObjecthknpCompoundShapeInternalsKeyMask(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthknpCompoundShapeInternalsKeyMask
 
 // @f4 0x141996b90
-namespace ns_getVtablehknpCompoundShapeInternalsKeyMask {
 extern unsigned char hknpCompoundShapeInternalsKeyMask_vftable[];
 
 void* getVtablehknpCompoundShapeInternalsKeyMask()
 {
     return hknpCompoundShapeInternalsKeyMask_vftable;
 }
-}   // namespace ns_getVtablehknpCompoundShapeInternalsKeyMask
 
 // @f4 0x141996ba0
 namespace ns_finishLoadedObjecthknpDynamicCompoundShapeData {
@@ -1420,14 +1414,12 @@ void cleanupLoadedObjecthknpDynamicCompoundShapeData(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthknpDynamicCompoundShapeData
 
 // @f4 0x141996bd0
-namespace ns_getVtablehknpDynamicCompoundShapeData {
 extern unsigned char hknpDynamicCompoundShapeData_vftable[];
 
 void* getVtablehknpDynamicCompoundShapeData()
 {
     return hknpDynamicCompoundShapeData_vftable;
 }
-}   // namespace ns_getVtablehknpDynamicCompoundShapeData
 
 // @f4 0x141996be0
 namespace ns_finishLoadedObjecthknpDynamicCompoundShapeTree {
@@ -1913,7 +1905,6 @@ TripleBuffer* hknpStaticCompoundShapeTree_scalar_deleting_dtor(TripleBuffer* buf
 }   // namespace ns_hknpStaticCompoundShapeTree_scalar_deleting_dtor
 
 // @f4 0x142ae4420
-namespace ns_init_hknpCompoundShapeInternalsKeyMaskClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -1931,7 +1922,6 @@ void init_hknpCompoundShapeInternalsKeyMaskClass()
     hkClass_ctor(hknpCompoundShapeInternalsKeyMaskClass, "hknpCompoundShapeInternalsKeyMask", hknpCompoundShapeKeyMaskClass, 48,
                   0, 0, 0, 0, hknpCompoundShapeInternalsKeyMaskClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpCompoundShapeInternalsKeyMaskClass
 
 // @f4 0x142ae4490
 namespace ns_init_hknpCompoundShapeInternalsKeyMaskTypeInfo {
@@ -1958,7 +1948,6 @@ void init_hknpCompoundShapeInternalsKeyMaskTypeInfo()
 }   // namespace ns_init_hknpCompoundShapeInternalsKeyMaskTypeInfo
 
 // @f4 0x142ae44f0
-namespace ns_init_hknpDynamicCompoundShapeDataClass {
 extern unsigned char hknpDynamicCompoundShapeDataClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpDynamicCompoundShapeDataClass[];
@@ -1969,7 +1958,6 @@ void init_hknpDynamicCompoundShapeDataClass()
 {
     hkClass_ctor(hknpDynamicCompoundShapeDataClass, "hknpDynamicCompoundShapeData", hkReferencedObjectClass_2, 56, 0, 0, 0, 0, hknpDynamicCompoundShapeDataClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpDynamicCompoundShapeDataClass
 
 // @f4 0x142ae4560
 namespace ns_init_hknpDynamicCompoundShapeDataTypeInfo {
@@ -2000,7 +1988,6 @@ void init_hknpDynamicCompoundShapeDataTypeInfo()
 }   // namespace ns_init_hknpDynamicCompoundShapeDataTypeInfo
 
 // @f4 0x142ae45c0
-namespace ns_init_hknpDynamicCompoundShapeTreeClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -2017,7 +2004,6 @@ void init_hknpDynamicCompoundShapeTreeClass()
     hkClass_ctor(hknpDynamicCompoundShapeTreeClass, "hknpDynamicCompoundShapeTree", hkcdDynamicTreeDefaultTree32StorageClass, 0x28,
                   0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpDynamicCompoundShapeTreeClass
 
 // @f4 0x142ae4620
 namespace ns_init_hknpStaticCompoundShapeDataClass {

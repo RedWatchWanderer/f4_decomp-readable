@@ -25,7 +25,6 @@ void* hkxAttribute_ctor(Object* apArg1)
 }   // namespace ns_hkxAttribute_ctor
 
 // @f4 0x141ab84c0
-namespace ns_hkxAttribute_ctor_hkFinishLoadedObjectFlag {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
 void* hkxAttribute_ctor_hkFinishLoadedObjectFlag(void* apArg1)
@@ -33,4 +32,3 @@ void* hkxAttribute_ctor_hkFinishLoadedObjectFlag(void* apArg1)
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkxAttribute_ctor_hkFinishLoadedObjectFlag

@@ -1544,12 +1544,10 @@ void* BSTScatterTableDefaultKVStorage_QKey_SoundMgrInternal(void* value)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_SoundMgrInternal
 
 // @f4 0x141357870
-namespace ns_BSTScatterTableEntry_QKey_SoundMgrInternal {
 void* BSTScatterTableEntry_QKey_SoundMgrInternal(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_SoundMgrInternal
 
 // @f4 0x141357880
 namespace ns_BSTHashMapBase_QSize_SoundMgrInternal {
@@ -1939,7 +1937,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptSoundCallbackMgr()
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptSoundCallbackMgr
 
 // @f4 0x142ad4780
-namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptSoundCallbackMgr {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptSoundCallbackMgr[];
 void BSFixedString_ctor_char(void*, void*);
@@ -1951,7 +1948,6 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptSoundCall
     BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptSoundCallbackMgr, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptSoundCallbackMgr);
 }
-}   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptSoundCallbackMgr
 
 // @f4 0x142ad47b0
 namespace ns_init_ScriptShared_sUserFlagConditional_BGSGameScriptSoundCallbackMgr {

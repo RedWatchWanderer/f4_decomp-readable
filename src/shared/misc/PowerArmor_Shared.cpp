@@ -167,7 +167,6 @@ char* PowerArmor_GetArmorKeyword()
 }   // namespace ns_PowerArmor_GetArmorKeyword
 
 // @f4 0x1401e2a30
-namespace ns_PowerArmor_GetFrameKeyword {
 extern char* PowerArmor_FrameKeywordDO_SC_pForm;
 
 char* PowerArmor_GetFrameKeyword()
@@ -177,7 +176,6 @@ char* PowerArmor_GetFrameKeyword()
 		return pObject;
 	return 0;
 }
-}   // namespace ns_PowerArmor_GetFrameKeyword
 
 // @f4 0x1401e2a50
 namespace ns_PowerArmor_GetPreventCoreStealingKeyword {
@@ -290,7 +288,6 @@ char* PowerArmor_GetBatteryCriticalSound()
 }   // namespace ns_PowerArmor_GetBatteryCriticalSound
 
 // @f4 0x1401e2b50
-namespace ns_PowerArmor_GetBatteryRechargeSound {
 extern char* PowerArmor_BatteryRechargeSoundDO_SC_pForm;
 
 char* PowerArmor_GetBatteryRechargeSound()
@@ -300,7 +297,6 @@ char* PowerArmor_GetBatteryRechargeSound()
 		return pForm;
 	return 0;
 }
-}   // namespace ns_PowerArmor_GetBatteryRechargeSound
 
 // @f4 0x1401e2b70
 namespace ns_PowerArmor_GetBatteryDrainSound {
@@ -683,7 +679,6 @@ bool PowerArmor_Shared_lambda_892eecda_operator_call(const uint32_t& key, void* 
 }   // namespace ns_PowerArmor_Shared_lambda_892eecda_operator_call
 
 // @f4 0x1401e2de0
-namespace ns_PowerArmor_Shared_lambda_3d655005_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -696,7 +691,6 @@ bool PowerArmor_Shared_lambda_3d655005_operator_call(const uint32_t& key, void* 
     }
     return false;
 }
-}   // namespace ns_PowerArmor_Shared_lambda_3d655005_operator_call
 
 // @f4 0x1401e2e70
 namespace ns_PowerArmor_Shared_lambda_3c715dfc_operator_call {
@@ -794,7 +788,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PowerArmor_Shared(voi
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PowerArmor_Shared
 
 // @f4 0x1429b2f10
-namespace ns_init_PowerArmor_ArmorKeywordDO_SC {
 extern unsigned char PowerArmor_ArmorKeywordDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -805,7 +798,6 @@ void init_PowerArmor_ArmorKeywordDO_SC()
     BGSDefaultObject_ctor(PowerArmor_ArmorKeywordDO_SC, "PowerArmorArmorKeyword_DO", 4, "Keyword found on armor made to be worn over the power armor frame");
     atexit_atonexit(atexit_PowerArmor_ArmorKeywordDO_SC);
 }
-}   // namespace ns_init_PowerArmor_ArmorKeywordDO_SC
 
 // @f4 0x1429b2f50
 namespace ns_init_PowerArmor_BatteryAutoLoadSoundDO_SC {
@@ -911,7 +903,6 @@ void init_PowerArmor_BatteryMaximumSoundDO_SC()
 }   // namespace ns_init_PowerArmor_BatteryMaximumSoundDO_SC
 
 // @f4 0x1429b3110
-namespace ns_init_PowerArmor_BatteryRechargeSoundDO_SC {
 extern unsigned char PowerArmor_BatteryRechargeSoundDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -922,7 +913,6 @@ void init_PowerArmor_BatteryRechargeSoundDO_SC()
     BGSDefaultObject_ctor(PowerArmor_BatteryRechargeSoundDO_SC, "PowerArmorBatteryRechargeSound_DO", 0x84, "Sound played when the battery charge begins to recharge");
     atexit_atonexit(atexit_PowerArmor_BatteryRechargeSoundDO_SC);
 }
-}   // namespace ns_init_PowerArmor_BatteryRechargeSoundDO_SC
 
 // @f4 0x1429b3150
 namespace ns_init_PowerArmor_CombatStyleDO_SC {
@@ -1018,7 +1008,6 @@ void init_PowerArmor_DefaultBatteryObject_SC()
 }   // namespace ns_init_PowerArmor_DefaultBatteryObject_SC
 
 // @f4 0x1429b32d0
-namespace ns_init_PowerArmor_DefaultFrameDO_SC {
 extern unsigned char PowerArmor_DefaultFrameDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -1029,7 +1018,6 @@ void init_PowerArmor_DefaultFrameDO_SC()
     BGSDefaultObject_ctor(PowerArmor_DefaultFrameDO_SC, "PowerArmorDefaultFrameArmor_DO", 0x1d, "Default power armor frame armor object");
     atexit_atonexit(atexit_PowerArmor_DefaultFrameDO_SC);
 }
-}   // namespace ns_init_PowerArmor_DefaultFrameDO_SC
 
 // @f4 0x1429b3310
 namespace ns_init_PowerArmor_DefaultFrameFurnitureDO_SC {
@@ -1127,7 +1115,6 @@ void init_PowerArmor_InteriorHumSoundDO_SC()
 }   // namespace ns_init_PowerArmor_InteriorHumSoundDO_SC
 
 // @f4 0x1429b34a0
-namespace ns_init_PowerArmor_InteriorSoundCategorySnapshot {
 extern unsigned char PowerArmor_InteriorSoundCategorySnapshot[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -1138,7 +1125,6 @@ void init_PowerArmor_InteriorSoundCategorySnapshot()
     BGSDefaultObject_ctor(PowerArmor_InteriorSoundCategorySnapshot, "PowerArmorInteriorSoundCategorySnapshot_DO", 0x98, "Sound category snapshot applied when in 1st person in power armor");
     atexit_atonexit(atexit_PowerArmor_InteriorSoundCategorySnapshot);
 }
-}   // namespace ns_init_PowerArmor_InteriorSoundCategorySnapshot
 
 // @f4 0x1429b34e0
 namespace ns_init_PowerArmor_PipboyLightOverrideDO_SC {
@@ -1239,7 +1225,6 @@ void init_PowerArmor_PreventCoreStealingKeywordDO_SC()
 }   // namespace ns_init_PowerArmor_PreventCoreStealingKeywordDO_SC
 
 // @f4 0x1429b36a0
-namespace ns_init_PowerArmor_PreventExitTriggerKeywordDO_SC {
 extern unsigned char PowerArmor_PreventExitTriggerKeywordDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -1250,7 +1235,6 @@ void init_PowerArmor_PreventExitTriggerKeywordDO_SC()
     BGSDefaultObject_ctor(PowerArmor_PreventExitTriggerKeywordDO_SC, "PowerArmorPreventExitTriggerKeyword_DO", 4, "If this keyword is present on a trigger, nobody will be able to exit power armor inside the trigger");
     atexit_atonexit(atexit_PowerArmor_PreventExitTriggerKeywordDO_SC);
 }
-}   // namespace ns_init_PowerArmor_PreventExitTriggerKeywordDO_SC
 
 // @f4 0x1429b36e0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PowerArmor_Shared {
@@ -1323,14 +1307,12 @@ void atexit_PowerArmor_ArmorKeywordDO_SC() { BGSDefaultObject_dtor(&PowerArmor_A
 }   // namespace ns_atexit_PowerArmor_ArmorKeywordDO_SC
 
 // @f4 0x142b5b050
-namespace ns_atexit_PowerArmor_BatteryAutoLoadSoundDO_SC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PowerArmor_BatteryAutoLoadSoundDO_SC;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_PowerArmor_BatteryAutoLoadSoundDO_SC() { BGSDefaultObject_dtor(&PowerArmor_BatteryAutoLoadSoundDO_SC); }
-}   // namespace ns_atexit_PowerArmor_BatteryAutoLoadSoundDO_SC
 
 // @f4 0x142b5b060
 namespace ns_atexit_PowerArmor_BatteryCritcalSoundDO_SC {
@@ -1403,14 +1385,12 @@ void atexit_PowerArmor_BatteryRechargeSoundDO_SC() { BGSDefaultObject_dtor(&Powe
 }   // namespace ns_atexit_PowerArmor_BatteryRechargeSoundDO_SC
 
 // @f4 0x142b5b0d0
-namespace ns_atexit_PowerArmor_CombatStyleDO_SC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PowerArmor_CombatStyleDO_SC;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_PowerArmor_CombatStyleDO_SC() { BGSDefaultObject_dtor(&PowerArmor_CombatStyleDO_SC); }
-}   // namespace ns_atexit_PowerArmor_CombatStyleDO_SC
 
 // @f4 0x142b5b0e0
 namespace ns_atexit_PowerArmor_CoreEjectCountdownSoundDO_SC {
@@ -1483,14 +1463,12 @@ void atexit_PowerArmor_FrameKeywordDO_SC() { BGSDefaultObject_dtor(&PowerArmor_F
 }   // namespace ns_atexit_PowerArmor_FrameKeywordDO_SC
 
 // @f4 0x142b5b150
-namespace ns_atexit_PowerArmor_FurnitureKeywordDO_SC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PowerArmor_FurnitureKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_PowerArmor_FurnitureKeywordDO_SC() { BGSDefaultObject_dtor(&PowerArmor_FurnitureKeywordDO_SC); }
-}   // namespace ns_atexit_PowerArmor_FurnitureKeywordDO_SC
 
 // @f4 0x142b5b160
 namespace ns_atexit_PowerArmor_FusionCoreLaunchPerkDO_SC {
@@ -1563,14 +1541,12 @@ void atexit_PowerArmor_PowerArmorLinkedFurnitureKeywordDO_SC() { BGSDefaultObjec
 }   // namespace ns_atexit_PowerArmor_PowerArmorLinkedFurnitureKeywordDO_SC
 
 // @f4 0x142b5b1d0
-namespace ns_atexit_PowerArmor_PowerArmorRaceDO_SC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PowerArmor_PowerArmorRaceDO_SC;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_PowerArmor_PowerArmorRaceDO_SC() { BGSDefaultObject_dtor(&PowerArmor_PowerArmorRaceDO_SC); }
-}   // namespace ns_atexit_PowerArmor_PowerArmorRaceDO_SC
 
 // @f4 0x142b5b1e0
 namespace ns_atexit_PowerArmor_PowerDownSoundDO_SC {

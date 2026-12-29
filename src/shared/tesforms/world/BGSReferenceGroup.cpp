@@ -306,7 +306,6 @@ unsigned int* BGSReferenceGroup_lambda_88395aee_ctor(unsigned int* self, const u
 }   // namespace ns_BGSReferenceGroup_lambda_88395aee_ctor
 
 // @f4 0x14038e2e0
-namespace ns_BGSReferenceGroup_lambda_88395aee_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -319,7 +318,6 @@ bool BGSReferenceGroup_lambda_88395aee_operator_call(const uint32_t& key, void* 
     }
     return false;
 }
-}   // namespace ns_BGSReferenceGroup_lambda_88395aee_operator_call
 
 // @f4 0x14038e360
 namespace ns_BGSReferenceGroup_lambda_3a8eca26_operator_call {
@@ -366,7 +364,6 @@ bool BGSReferenceGroup_lambda_5e5eb0bb_operator_call(void* unused, Record** reco
 }   // namespace ns_BGSReferenceGroup_lambda_5e5eb0bb_operator_call
 
 // @f4 0x14038e440
-namespace ns_BGSReferenceGroup_lambda_5e5eb0bb_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -383,7 +380,6 @@ bool BGSReferenceGroup_lambda_5e5eb0bb_helper_func_cdecl(ManagedObject* const& o
     }
     return true;
 }
-}   // namespace ns_BGSReferenceGroup_lambda_5e5eb0bb_helper_func_cdecl
 
 // @f4 0x14038e4c0
 namespace ns_BGSReferenceGroup_lambda_8e2cf827_operator_call {
@@ -398,7 +394,6 @@ bool BGSReferenceGroup_lambda_8e2cf827_operator_call(void*, void* entry)
 }   // namespace ns_BGSReferenceGroup_lambda_8e2cf827_operator_call
 
 // @f4 0x14038e4e0
-namespace ns_BGSReferenceGroup_lambda_8e2cf827_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -409,7 +404,6 @@ bool BGSReferenceGroup_lambda_8e2cf827_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_BGSReferenceGroup_lambda_8e2cf827_helper_func_cdecl
 
 // @f4 0x14038e510
 namespace ns_ConcreteFormFactory_BGSReferenceGroup_140_ctor {
@@ -633,7 +627,6 @@ void* ConcreteFormFactory_BGSReferenceGroup_140_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_BGSReferenceGroup_140_GetFormName
 
 // @f4 0x14038e7b0
-namespace ns_ConcreteObjectFormFactory_BGSReferenceGroup_140_104_9_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -642,7 +635,6 @@ OBJECT_CATEGORY_TYPE GetBGSReferenceGroupFactoryObjectCategory(const IFormFactor
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x9);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSReferenceGroup_140_104_9_GetObjectCategory
 
 // @f4 0x14038e7c0
 namespace ns_ConcreteObjectFormFactory_BGSReferenceGroup_140_104_9_GetObjectName {
@@ -669,7 +661,6 @@ OBJECT_TYPE GetBGSReferenceGroupFactoryObjectType(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSReferenceGroup_140_104_9_GetObjectType
 
 // @f4 0x1429cb090
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSReferenceGroup {
 extern unsigned char EmptyIdentifierSC_BGSReferenceGroup[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -677,7 +668,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSReferenceGroup()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSReferenceGroup, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSReferenceGroup
 
 // @f4 0x1429cb0a0
 namespace ns_init_sReferenceGroupFactory {

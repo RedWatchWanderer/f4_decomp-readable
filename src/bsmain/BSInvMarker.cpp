@@ -325,7 +325,6 @@ void BSInvMarker_LinkObject(void)
 }   // namespace ns_BSInvMarker_LinkObject
 
 // @f4 0x141cfca20
-namespace ns_BSInvMarker_RegisterStreamables {
 void NiExtraData_RegisterStreamables();
 
 void BSInvMarker_RegisterStreamables(void)
@@ -333,7 +332,6 @@ void BSInvMarker_RegisterStreamables(void)
     NiExtraData_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSInvMarker_RegisterStreamables
 
 // @f4 0x141cfca30
 namespace ns_BSInvMarker_SaveBinary {
@@ -574,7 +572,6 @@ const void* BGSProcedureRangeExecState::BSInvMarker_Tag() const
 }   // namespace ns_BSInvMarker_Tag
 
 // @f4 0x142af58c0
-namespace ns_init_BSInvMarker_TagS {
 class BSFixedString;
 
 extern BSFixedString BSInvMarker_TagS;
@@ -588,7 +585,6 @@ void InitializeINVFixedString()
     BSFixedString_ctor_char(&BSInvMarker_TagS, "INV");
     atexit_atonexit(atexit_BSInvMarker_TagS);
 }
-}   // namespace ns_init_BSInvMarker_TagS
 
 // @f4 0x142af58f0
 namespace ns_init_BSInvMarker_ms_RTTI {

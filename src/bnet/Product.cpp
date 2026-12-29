@@ -20,12 +20,10 @@ Obj* bnet_Product_GetEventLoggingSecretKey(Obj* self) { return (Obj*)((char*)sel
 }   // namespace ns_bnet_Product_GetEventLoggingSecretKey
 
 // @f4 0x1425dfa90
-namespace ns_bnet_Product_IsAutomaticMetricsLoggingEnabled {
 uint32_t bnet_Product_IsAutomaticMetricsLoggingEnabled(const void* self)
 {
     return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x634);
 }
-}   // namespace ns_bnet_Product_IsAutomaticMetricsLoggingEnabled
 
 // @f4 0x1425f9ac0
 namespace ns_bnet_Product_ctor {
@@ -215,12 +213,10 @@ Product::Product(Object2* other)
 }   // namespace ns_bnet_Product_ctor
 
 // @f4 0x14260e8b0
-namespace ns_bnet_Product_GetName {
 void* bnet_Product_GetName(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_Product_GetName
 
 // @f4 0x14264bb00
 namespace ns_bnet_Product_GetBnetKey {

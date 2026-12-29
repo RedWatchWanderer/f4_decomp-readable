@@ -111,7 +111,6 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BSRandomAlarmModifier_cloneNode
 
 // @f4 0x141f72770
-namespace ns_BSRandomAlarmModifier_activate {
 class BSRandomAlarmModifier;
 
 float BSRandomAlarmModifier_ChooseNewRandomNumber(BSRandomAlarmModifier* object);
@@ -122,7 +121,6 @@ void BSRandomAlarmModifier_activate(BSRandomAlarmModifier* object)
 {
     *reinterpret_cast<float*>(reinterpret_cast<char*>(object) + 0x74) = BSRandomAlarmModifier_ChooseNewRandomNumber(object);
 }
-}   // namespace ns_BSRandomAlarmModifier_activate
 
 // @f4 0x141f72910
 namespace ns_BSRandomAlarmModifier_ctor_2 {

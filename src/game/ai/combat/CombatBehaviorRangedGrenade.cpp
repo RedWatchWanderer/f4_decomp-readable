@@ -4606,7 +4606,6 @@ void* CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorGrenadeFlu
 }   // namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorGrenadeFlushTarget
 
 // @f4 0x14088bee0
-namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorGrenadeThrow {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBehaviorTreeNode_dtor(void*, int);
@@ -4626,7 +4625,6 @@ void* CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorGrenadeThr
     }
     return apArg1;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorGrenadeThrow
 
 // @f4 0x14088bf40
 namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorGrenadeThrowAtGroup {
@@ -6784,7 +6782,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGrenadeThrow_LoadGame(void* 
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGrenadeThrow_LoadGame
 
 // @f4 0x14088d6b0
-namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGrenadeThrowAtGroup {
 void CombatBehaviorStack_CheckBuffer(void*, int);
 
 void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGrenadeThrowAtGroup(void* apArg1, void* apArg2)
@@ -6794,7 +6791,6 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGrenadeThrowAtGroup
     CombatBehaviorStack_CheckBuffer(apArg2, offset);
     *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize = offset;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGrenadeThrowAtGroup
 
 // @f4 0x14088d6e0
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextGrenade {
@@ -8075,7 +8071,6 @@ void init_bhkConvert_vBS2HkScaleSC_CombatBehaviorRangedGrenade()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatBehaviorRangedGrenade
 
 // @f4 0x142a71800
-namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorRangedGrenade {
 extern const float fHk2BSScaleSC_CombatBehaviorRangedGrenade;
 extern float vHk2BSScaleSC_CombatBehaviorRangedGrenade;
 extern float vHk2BSScaleSC_m128_f32_1_CombatBehaviorRangedGrenade;
@@ -8088,7 +8083,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorRangedGrenade()
     vHk2BSScaleSC_m128_f32_1_CombatBehaviorRangedGrenade = initialValue;
     vHk2BSScaleSC_m128_f32_2_CombatBehaviorRangedGrenade = initialValue;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorRangedGrenade
 
 // @f4 0x142bc5240
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedGrenade {

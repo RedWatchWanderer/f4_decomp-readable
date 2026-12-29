@@ -89,16 +89,13 @@ Object* hkbBlenderGeneratorChild_ctor(Object* apArg1)
 }   // namespace ns_hkbBlenderGeneratorChild_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141a6b730
-namespace ns_hkbBlenderGeneratorChild_operator_new_hkbBlenderGeneratorChildReflection {
 // src: PC_PDB_2019 0x141a6b730  static void* hkbBlenderGeneratorChild::operator new(unsigned __int64, void* p)
 void* hkbBlenderGeneratorChild_operator_new_hkbBlenderGeneratorChildReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbBlenderGeneratorChild_operator_new_hkbBlenderGeneratorChildReflection
 
 // @f4 0x142ae8570
-namespace ns_init_hkbBlenderGeneratorChildClass {
 extern unsigned char hkbBlenderGeneratorChild_Default[];
 extern unsigned char hkbBlenderGeneratorChildClass_Members[];
 extern unsigned char hkbBlenderGeneratorChildClass[];
@@ -110,7 +107,6 @@ void init_hkbBlenderGeneratorChildClass()
 {
     hkClass_ctor(hkbBlenderGeneratorChildClass, "hkbBlenderGeneratorChild", hkbBindableClass, 80, 0, 0, 0, 0, hkbBlenderGeneratorChildClass_Members, 4, hkbBlenderGeneratorChild_Default, 0, 0, 2);
 }
-}   // namespace ns_init_hkbBlenderGeneratorChildClass
 
 // @f4 0x142ae85e0
 namespace ns_init_hkbBlenderGeneratorChildTypeInfo {

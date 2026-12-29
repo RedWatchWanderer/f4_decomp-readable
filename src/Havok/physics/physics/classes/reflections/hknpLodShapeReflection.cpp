@@ -7,31 +7,25 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141e06420
-namespace ns_hknpLodShape_LevelOfDetailInfo_staticClass {
 extern unsigned char hknpLodShapeLevelOfDetailInfoClass[];
 
 void* hknpLodShape_LevelOfDetailInfo_staticClass()
 {
     return hknpLodShapeLevelOfDetailInfoClass;
 }
-}   // namespace ns_hknpLodShape_LevelOfDetailInfo_staticClass
 
 // @f4 0x141e06430
-namespace ns_hknpLodShape_staticClass {
 extern unsigned char hknpLodShapeClass[];
 
 void* hknpLodShape_staticClass()
 {
     return hknpLodShapeClass;
 }
-}   // namespace ns_hknpLodShape_staticClass
 
 // @f4 0x141e06440
-namespace ns_cleanupLoadedObjecthknpLodShapeLevelOfDetailInfo {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthknpLodShapeLevelOfDetailInfo() {
 }
-}   // namespace ns_cleanupLoadedObjecthknpLodShapeLevelOfDetailInfo
 
 // @f4 0x141e06450
 namespace ns_finishLoadedObjecthknpLodShape {
@@ -136,7 +130,6 @@ void* getVtablehknpLodShape()
 }   // namespace ns_getVtablehknpLodShape
 
 // @f4 0x142b10fc0
-namespace ns_init_hknpLodShapeClass {
 extern unsigned char hknpLodShapeClass_Members[];
 extern unsigned char hknpCompositeShapeClass[];
 extern unsigned char hknpLodShapeClass[];
@@ -147,10 +140,8 @@ void init_hknpLodShapeClass()
 {
     hkClass_ctor(hknpLodShapeClass, "hknpLodShape", hknpCompositeShapeClass, 320, 0, 0, 0, 0, hknpLodShapeClass_Members, 7, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hknpLodShapeClass
 
 // @f4 0x142b11030
-namespace ns_init_hknpLodShapeLevelOfDetailInfoClass {
 extern const char hknpLodShape_LevelOfDetailInfoClass_Members[];
 extern unsigned char hknpLodShapeLevelOfDetailInfoClass[];
 
@@ -160,10 +151,8 @@ void init_hknpLodShapeLevelOfDetailInfoClass()
 {
     hkClass_ctor(hknpLodShapeLevelOfDetailInfoClass, "hknpLodShapeLevelOfDetailInfo", 0, 8, 0, 0, 0, 0, hknpLodShape_LevelOfDetailInfoClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpLodShapeLevelOfDetailInfoClass
 
 // @f4 0x142b11090
-namespace ns_init_hknpLodShapeTypeInfo {
 extern const void* hknpLodShapeTypeInfo;
 extern const void* hknpLodShapeTypeInfo_m_scopedName;
 extern void (*hknpLodShapeTypeInfo_m_finishLoadedObjectFunction)();
@@ -186,4 +175,3 @@ void init_hknpLodShapeTypeInfo()
 	hknpLodShapeTypeInfo_m_vtable = pResult;
 	hknpLodShapeTypeInfo_m_size = 0x140;
 }
-}   // namespace ns_init_hknpLodShapeTypeInfo

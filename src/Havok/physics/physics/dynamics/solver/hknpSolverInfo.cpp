@@ -47,7 +47,6 @@ Object* hknpSolverInfo_ctor(Object* __restrict object)
 // @f4 0x141764970
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hknpSolverInfo_setStepInfo {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 
@@ -88,7 +87,6 @@ void hknpSolverInfo_setStepInfo(hknpSolverInfo* solverInfo, const hkVector4f& gr
     if (gravityLength.isEqualZero())
         solverInfo->m_nominalGravityLength = 9.81f;
 }
-}   // namespace ns_hknpSolverInfo_setStepInfo
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 

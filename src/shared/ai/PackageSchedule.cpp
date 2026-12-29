@@ -65,12 +65,10 @@ Object* PackageSchedule_ctor_PACK_SCHED_DATA(Object* apThis, Arg1* apArg1)
 }   // namespace ns_PackageSchedule_ctor_PACK_SCHED_DATA
 
 // @f4 0x140728ef0
-namespace ns_PackageSchedule_dtor {
 // Does nothing (an empty override or callback).
 void PackageSchedule_dtor()
 {
 }
-}   // namespace ns_PackageSchedule_dtor
 
 // @f4 0x140728f00
 namespace ns_PackageSchedule_GetPackageStartTime {
@@ -91,7 +89,6 @@ float PackageSchedule_GetPackageStartTime(PackageSchedule_GetPackageStartTime_St
 }   // namespace ns_PackageSchedule_GetPackageStartTime
 
 // @f4 0x140728f30
-namespace ns_PackageSchedule_Copy {
 void PackageSchedule_Copy(uint64_t self, uint64_t apCopy)
 {
     if (!(apCopy == 0)) {
@@ -109,7 +106,6 @@ void PackageSchedule_Copy(uint64_t self, uint64_t apCopy)
         *reinterpret_cast<uint32_t*>(self + 0x8) = value11;
     }
 }
-}   // namespace ns_PackageSchedule_Copy
 
 // @f4 0x140728f70
 namespace ns_PackageSchedule_Compare {
@@ -143,7 +139,6 @@ uint8_t PackageSchedule_Compare(Entry* first, Entry* second)
 }   // namespace ns_PackageSchedule_Compare
 
 // @f4 0x140728fc0
-namespace ns_PackageSchedule_GetDayOfWeekName {
 extern unsigned char str_Any[];
 extern unsigned char DayOfWeekNames[];
 
@@ -156,10 +151,8 @@ uint64_t PackageSchedule_GetDayOfWeekName(uint64_t self)
     }
     return reinterpret_cast<uintptr_t>(str_Any);
 }
-}   // namespace ns_PackageSchedule_GetDayOfWeekName
 
 // @f4 0x140728ff0
-namespace ns_PackageSchedule_GetMonthName {
 extern unsigned char str_Any[];
 extern unsigned char MonthNames[];
 
@@ -172,7 +165,6 @@ uint64_t PackageSchedule_GetMonthName(uint64_t self)
     }
     return reinterpret_cast<uintptr_t>(str_Any);
 }
-}   // namespace ns_PackageSchedule_GetMonthName
 
 // @f4 0x140729020
 namespace ns_PackageSchedule_QStartMins {
@@ -187,54 +179,44 @@ unsigned int PackageSchedule_QStartMins(UnkObject* self) {
 }   // namespace ns_PackageSchedule_QStartMins
 
 // @f4 0x140729030
-namespace ns_PackageSchedule_SetDuration {
 // Stores a 32-bit value at offset 8 of the object.
 // src: reasoned name from the stored field offset
 void PackageSchedule_SetDuration(int* object, int value)
 {
     object[2] = value;
 }
-}   // namespace ns_PackageSchedule_SetDuration
 
 // @f4 0x140729040
-namespace ns_PackageSchedule_SetStartDate {
 // Stores a byte at offset 2 of the object.
 // src: reasoned name from the stored field offset
 void PackageSchedule_SetStartDate(unsigned char* object, unsigned char value)
 {
     object[2] = value;
 }
-}   // namespace ns_PackageSchedule_SetStartDate
 
 // @f4 0x140729050
-namespace ns_PackageSchedule_SetStartDayOfWeek {
 // Stores a byte at offset 1 of the object.
 // src: reasoned name from the stored field offset
 void PackageSchedule_SetStartDayOfWeek(unsigned char* object, unsigned char value)
 {
     object[1] = value;
 }
-}   // namespace ns_PackageSchedule_SetStartDayOfWeek
 
 // @f4 0x140729060
-namespace ns_PackageSchedule_SetStartHour {
 // Stores a byte at offset 3 of the object.
 // src: reasoned name from the stored field offset
 void PackageSchedule_SetStartHour(unsigned char* object, unsigned char value)
 {
     object[3] = value;
 }
-}   // namespace ns_PackageSchedule_SetStartHour
 
 // @f4 0x140729070
-namespace ns_PackageSchedule_SetStartMins {
 // Stores a byte at offset 4 of the object.
 // src: reasoned name from the stored field offset
 void PackageSchedule_SetStartMins(unsigned char* object, unsigned char value)
 {
     object[4] = value;
 }
-}   // namespace ns_PackageSchedule_SetStartMins
 
 // @f4 0x140729080
 namespace ns_PackageSchedule_SetStartMonth {

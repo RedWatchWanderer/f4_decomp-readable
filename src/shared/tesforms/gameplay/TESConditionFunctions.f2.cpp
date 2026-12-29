@@ -616,7 +616,6 @@ bool Script_GetPCExpelledConditionFunction(TESObjectREFR* apRefObject, void* apP
 }   // namespace ns_Script_GetPCExpelledConditionFunction
 
 // @f4 0x1404cd8f0
-namespace ns_Script_GetPCFactionMurderConditionFunction {
 class TESObjectREFR;
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -654,7 +653,6 @@ bool Script_GetPCFactionMurderConditionFunction(TESObjectREFR* apRefObject, void
     }
     return true;
 }
-}   // namespace ns_Script_GetPCFactionMurderConditionFunction
 
 // @f4 0x1404cd960
 namespace ns_Script_GetPlayerEnemyofFactionConditionFunction {
@@ -906,7 +904,6 @@ bool Script::GetOffersServiceConditionFunction(ConditionCheckParams& arData, voi
 }   // namespace ns_Script_GetOffersServiceConditionFunction
 
 // @f4 0x1404ce6f0
-namespace ns_Script_IsTimePassingConditionFunction {
 class TESObjectREFR;
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -935,7 +932,6 @@ bool Script_IsTimePassingConditionFunction(TESObjectREFR* apRefObject, void* apP
     }
     return true;
 }
-}   // namespace ns_Script_IsTimePassingConditionFunction
 
 // @f4 0x1404ce760
 namespace ns_Script_GetOwnershipConditionFunction {
@@ -4408,7 +4404,6 @@ bool Sky_IsSnowing(RangeChecker* checker)
 }   // namespace ns_Sky_IsSnowing
 
 // @f4 0x1404de750
-namespace ns_NiACos {
 extern const float real_bf800000;
 extern const float real_3f800000;
 extern const float real_40490fdb;
@@ -4425,4 +4420,3 @@ float NiACos(float x)
     }
     return real_40490fdb;
 }
-}   // namespace ns_NiACos

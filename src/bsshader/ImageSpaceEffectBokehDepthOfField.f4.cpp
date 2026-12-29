@@ -91,8 +91,6 @@ SettingT<INIPrefSettingCollection> bScreenSpaceBokeh("bScreenSpaceBokeh:ImageSpa
 }   // namespace ns_init_bScreenSpaceBokeh
 
 // @f4 0x142c0a830
-namespace ns_atexit_bScreenSpaceBokeh {
 // src: PC_PDB_2019 0x142b4d820: bScreenSpaceBokeh. One definition, two functions: its dynamic initializer 0x142b4d820 and its atexit
 // destructor 0x142c0a830.
 SettingT<INIPrefSettingCollection> bScreenSpaceBokeh("bScreenSpaceBokeh:ImageSpace", true);
-}   // namespace ns_atexit_bScreenSpaceBokeh

@@ -3745,7 +3745,6 @@ extern "C" bool CombatInventoryResourceManager_CheckResource(Cls* self, Arg* arg
 }   // namespace ns_CombatInventoryResourceManager_CheckResource
 
 // @f4 0x141045550
-namespace ns_CombatInventory_lambda_dc6a94af_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
@@ -3755,7 +3754,6 @@ int CombatInventory_lambda_dc6a94af_operator_call(Target** slot)
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_CombatInventory_lambda_dc6a94af_operator_call
 
 // @f4 0x141045580
 namespace ns_CombatInventory_lambda_2ce9bbe4_operator_call {
@@ -4274,7 +4272,6 @@ bool CombatInventory_lambda_14e8ea6f_operator_call(unsigned int* apValue, void**
 }   // namespace ns_CombatInventory_lambda_14e8ea6f_operator_call
 
 // @f4 0x141046450
-namespace ns_CombatInventory_lambda_893f1f1f_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -4284,7 +4281,6 @@ bool CombatInventory_lambda_893f1f1f_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_CombatInventory_lambda_893f1f1f_operator_call
 
 // @f4 0x141046470
 namespace ns_CombatInventory_lambda_893f1f1f_helper_func_cdecl {
@@ -4758,7 +4754,6 @@ unsigned ArrayPartitionRecursive<ItemPtr, ItemOrder, BSTArrayHeapAllocator>(
 }   // namespace ns_ArrayPartitionRecursive_CombatInventoryItem
 
 // @f4 0x141046c50
-namespace ns_ArrayQuickSortRecursive_CombatInventoryItem {
 unsigned int ArrayPartitionRecursive_CombatInventoryItem(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_CombatInventoryItem(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -4774,7 +4769,6 @@ void ArrayQuickSortRecursive_CombatInventoryItem(SortedRange* range, void* items
         low = split + 1;
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_CombatInventoryItem
 
 // @f4 0x141046ce0
 namespace ns_BSCRC32_CRC_BGSObjectInstance {
@@ -7342,7 +7336,6 @@ InitializedOwner* BSScrapArray_BSTTuple_float_CombatInventoryItem_ctor(Initializ
 }   // namespace ns_BSScrapArray_BSTTuple_float_CombatInventoryItem_ctor
 
 // @f4 0x141049730
-namespace ns_BSScrapArray_CombatInventoryResourceManager_ActorValueEntry_ctor {
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_CombatInventoryResourceManager_ActorValueEntry_ctor(InitializedOwner* self)
@@ -7353,7 +7346,6 @@ InitializedOwner* BSScrapArray_CombatInventoryResourceManager_ActorValueEntry_ct
     BSTArrayBase_ctor(&self->childStorage);
     return self;
 }
-}   // namespace ns_BSScrapArray_CombatInventoryResourceManager_ActorValueEntry_ctor
 
 // @f4 0x141049760
 namespace ns_BSTArray_CombatInventoryItem_BSScrapArrayAllocator_ctor {
@@ -8598,13 +8590,11 @@ void ForEachFunctorAdapter_operator_call_lambda_7f2e9e90(Object* apArg1)
 }   // namespace ns_ForEachFunctorAdapter_operator_call_lambda_7f2e9e90
 
 // @f4 0x14104aa20
-namespace ns_BSTScatterTableKernel_AlwaysMatchFunctor_operator_call_BGSObjectInstance {
 // Always true (a trivial override).
 bool BSTScatterTableKernel_AlwaysMatchFunctor_operator_call_BGSObjectInstance()
 {
     return true;
 }
-}   // namespace ns_BSTScatterTableKernel_AlwaysMatchFunctor_operator_call_BGSObjectInstance
 
 // @f4 0x14104aa30
 namespace ns_CalculateCurrentEquipmentScoreFunctor_operator_call {
@@ -9362,7 +9352,6 @@ void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllo
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_2048_Deallocate
 
 // @f4 0x14104b460
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSObjectInstance_uint {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -9378,7 +9367,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSObjectInstance_uint(void*, void*
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSObjectInstance_uint
 
 // @f4 0x14104b4a0
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSObjectInstance_BSTSetKeyValuePolicy {
@@ -10487,12 +10475,10 @@ uint32_t CombatInventoryItem_QCategory(UnkObject* obj)
 }   // namespace ns_CombatInventoryItem_QCategory
 
 // @f4 0x14104c3a0
-namespace ns_CombatInventory_QCombatController {
 __int64 CombatInventory_QCombatController(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_CombatInventory_QCombatController
 
 // @f4 0x14104c3b0
 namespace ns_TESRace_QEquipSlotArray {
@@ -11609,7 +11595,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatInventor
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatInventory
 
 // @f4 0x142ab9070
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventory {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventory();
 
@@ -11617,7 +11602,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventory()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventory);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventory
 
 // @f4 0x142ab9080
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatInventory {
@@ -11699,7 +11683,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatInventory
 
 // @f4 0x142ab9140
-namespace ns_init_Movement_Constants_fSmallAngleS_CombatInventory {
 extern float DEG_1_CombatInventory;
 extern float fSmallAngleS_CombatInventory;
 
@@ -11707,7 +11690,6 @@ void init_Movement_Constants_fSmallAngleS_CombatInventory()
 {
     fSmallAngleS_CombatInventory = DEG_1_CombatInventory;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatInventory
 
 // @f4 0x142ab9160
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatInventory {
@@ -11800,10 +11782,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventory()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventory
 
 // @f4 0x142bea5a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatInventory {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatInventory()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatInventory

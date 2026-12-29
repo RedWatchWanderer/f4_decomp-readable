@@ -1339,8 +1339,6 @@ SettingT<INISettingCollection> uiMaxNumberFaceGenDetailsTextures("uiMaxNumberFac
 }   // namespace ns_init_uiMaxNumberFaceGenDetailsTextures
 
 // @f4 0x142bd75f0
-namespace ns_atexit_uiMaxNumberFaceGenDetailsTextures {
 // src: PC_PDB_2019 0x142a9b210: uiMaxNumberFaceGenDetailsTextures. One definition, two functions: its dynamic initializer 0x142a9b210 and its atexit
 // destructor 0x142bd75f0.
 SettingT<INISettingCollection> uiMaxNumberFaceGenDetailsTextures("uiMaxNumberFaceGenDetailsTextures:FaceGen", 128u);
-}   // namespace ns_atexit_uiMaxNumberFaceGenDetailsTextures

@@ -564,7 +564,6 @@ extern "C" void BSTSingletonSDM_InitSDM_BSCompanionAutodiscover()
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSCompanionAutodiscover
 
 // @f4 0x141b0a450
-namespace ns_BSTSingletonSDMBase_InitSDM_BSCompanionAutodiscover {
 extern "C" void* BSCompanionAutodiscover_vftable;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
 extern "C" void* BSTSingletonSDMOpStaticBuffer_BSCompanionAutodiscover_QBuffer_cBuffer;
@@ -587,7 +586,6 @@ extern "C" void BSTSingletonSDMBase_InitSDM_BSCompanionAutodiscover()
     BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover = rbx;
     cBuffer_120 = 0;
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSCompanionAutodiscover
 
 // @f4 0x141b0a4b0
 namespace ns_BSTSingletonSDM_KillSDM_BSCompanionAutodiscover {
@@ -677,11 +675,9 @@ void atexit_BSCompanionAutodiscover_IS_BUSY_KEY() { BSFixedString_dtor(&BSCompan
 }   // namespace ns_atexit_BSCompanionAutodiscover_IS_BUSY_KEY
 
 // @f4 0x142bfd140
-namespace ns_atexit_BSCompanionAutodiscover_MACHINE_TYPE_KEY {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BSCompanionAutodiscover_MACHINE_TYPE_KEY;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSCompanionAutodiscover_MACHINE_TYPE_KEY() { BSFixedString_dtor(&BSCompanionAutodiscover_MACHINE_TYPE_KEY); }
-}   // namespace ns_atexit_BSCompanionAutodiscover_MACHINE_TYPE_KEY

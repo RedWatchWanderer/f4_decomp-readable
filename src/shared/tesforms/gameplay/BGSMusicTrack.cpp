@@ -242,7 +242,6 @@ bool BGSMusicTrack_lambda_766b035d_operator_call(const uint32_t& key, void* cons
 }   // namespace ns_BGSMusicTrack_lambda_766b035d_operator_call
 
 // @f4 0x1404ba400
-namespace ns_BGSMusicTrack_lambda_7f5159c2_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -255,7 +254,6 @@ bool BGSMusicTrack_lambda_7f5159c2_operator_call(const uint32_t& key, void* cons
     }
     return false;
 }
-}   // namespace ns_BGSMusicTrack_lambda_7f5159c2_operator_call
 
 // @f4 0x1404ba490
 namespace ns_BGSMusicTrack_lambda_a4c23fed_operator_call {
@@ -385,14 +383,12 @@ void* BSIMusicTrack_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fla
 }   // namespace ns_BSIMusicTrack_scalar_deleting_dtor
 
 // @f4 0x1404ba690
-namespace ns_BSIMusicTrack_TestCanPlay {
 class BSIMusicTrack;
 
 bool BSIMusicTrack_TestCanPlay(const BSIMusicTrack*)
 {
     return true;
 }
-}   // namespace ns_BSIMusicTrack_TestCanPlay
 
 // @f4 0x1429d0500
 namespace ns_init_DEG_15_BGSMusicTrack {
@@ -429,7 +425,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSMusicTrack()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSMusicTrack
 
 // @f4 0x1429d0550
-namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSMusicTrack {
 extern float fHk2BSScaleSC_BGSMusicTrack;
 extern float fBS2HkScaleSC_BGSMusicTrack;
 
@@ -438,7 +433,6 @@ float init_bhkConvert_fBS2HkScaleSC_BGSMusicTrack()
     fBS2HkScaleSC_BGSMusicTrack = 1.0f / fHk2BSScaleSC_BGSMusicTrack;
     return 1.0f / fHk2BSScaleSC_BGSMusicTrack;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSMusicTrack
 
 // @f4 0x1429d0570
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSMusicTrack {
@@ -474,7 +468,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSMusicTrack()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSMusicTrack
 
 // @f4 0x1429d05d0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSMusicTrack {
 extern "C" float fBS2HkScaleSC_BGSMusicTrack;
 extern "C" float vBS2HkScaleSC_BGSMusicTrack;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSMusicTrack;
@@ -488,7 +481,6 @@ void init_bhkConvert_vBS2HkScaleSC_BGSMusicTrack()
     vBS2HkScaleSC_m128_f32_1_BGSMusicTrack = v;
     vBS2HkScaleSC_m128_f32_2_BGSMusicTrack = v;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSMusicTrack
 
 // @f4 0x1429d0600
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSMusicTrack {

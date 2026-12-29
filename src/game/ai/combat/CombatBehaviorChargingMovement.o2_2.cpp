@@ -4339,7 +4339,6 @@ uint32_t CombatChargingSearchData_GetClassType()
 }   // namespace ns_CombatChargingSearchData_GetClassType
 
 // @f4 0x1408721c0
-namespace ns_CombatCoveredPath_GetClassType {
 extern int32_t CombatCoveredPath_GetClassType_local_static_guard;
 extern int32_t CombatCoveredPath_GetClassType_uiclassType;
 
@@ -4358,7 +4357,6 @@ int32_t CombatCoveredPath_GetClassType()
     }
     return CombatCoveredPath_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatCoveredPath_GetClassType
 
 // @f4 0x140872200
 namespace ns_CombatFollowTargetPathController_GetClassType {
@@ -6977,7 +6975,6 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_GetType()
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_GetType
 
 // @f4 0x140876260
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSequence_GetType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorSequence;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorSequence[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -6994,7 +6991,6 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorSequence_GetType()
     }
     return CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorSequence;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSequence_GetType
 
 // @f4 0x1408762c0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSetBlackboardFlag_GetType {

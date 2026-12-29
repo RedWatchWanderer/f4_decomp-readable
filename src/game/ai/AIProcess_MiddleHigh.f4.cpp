@@ -11017,11 +11017,9 @@ SettingT<INISettingCollection> fApproximateDistanceToWalkSpeedFromStanding("fApp
 }   // namespace ns_init_fApproximateDistanceToWalkSpeedFromStanding
 
 // @f4 0x142aa8e70
-namespace ns_init_fBetaDeferredKillTimer {
 // src: PC_PDB_2019 0x142aa8e70: fBetaDeferredKillTimer. One definition, two functions: its dynamic initializer 0x142aa8e70 and its atexit
 // destructor 0x142bdfcd0.
 SettingT<INISettingCollection> fBetaDeferredKillTimer("fBetaDeferredKillTimer:General", 15.0f);
-}   // namespace ns_init_fBetaDeferredKillTimer
 
 // @f4 0x142aa8ee0
 namespace ns_init_fFurnitureAnimationStartTimeout {
@@ -11045,11 +11043,9 @@ SettingT<INISettingCollection> fAimDownDegrees("fAimDownDegrees:Combat", 90.0f);
 }   // namespace ns_atexit_fAimDownDegrees
 
 // @f4 0x142bdfc50
-namespace ns_atexit_fAimUpDegrees {
 // src: PC_PDB_2019 0x142aa8d70: fAimUpDegrees. One definition, two functions: its dynamic initializer 0x142aa8d70 and its atexit
 // destructor 0x142bdfc50.
 SettingT<INISettingCollection> fAimUpDegrees("fAimUpDegrees:Combat", 90.0f);
-}   // namespace ns_atexit_fAimUpDegrees
 
 // @f4 0x142bdfc90
 namespace ns_atexit_fApproximateDistanceToWalkSpeedFromStanding {
@@ -11073,11 +11069,9 @@ SettingT<INISettingCollection> fFurnitureAnimationStartTimeout("fFurnitureAnimat
 }   // namespace ns_atexit_fFurnitureAnimationStartTimeout
 
 // @f4 0x142bdfd50
-namespace ns_atexit_fFurnitureAnimationTimeout {
 // src: PC_PDB_2019 0x142aa8f50: fFurnitureAnimationTimeout. One definition, two functions: its dynamic initializer 0x142aa8f50 and its atexit
 // destructor 0x142bdfd50.
 SettingT<INISettingCollection> fFurnitureAnimationTimeout("fFurnitureAnimationTimeout:Animation", 24.0f);
-}   // namespace ns_atexit_fFurnitureAnimationTimeout
 
 // @f4 0x142bdfd90
 namespace ns_atexit_fFurnitureWalkingEntryMinAcceptableDistance {

@@ -331,7 +331,6 @@ void Obj::Calendar_SetRawDaysPassed()
 }   // namespace ns_Calendar_SetRawDaysPassed
 
 // @f4 0x140d1e7c0
-namespace ns_FindTimeSpanForHour {
 extern __int64 pGSTimeSpan_0_pStart;
 extern unsigned char pGSTimeSpan_0_pEnd[];
 extern __int64 pGSTimeSpan_2_pEnd;
@@ -388,4 +387,3 @@ int FindTimeSpanForHour(float x, __int64 unused, int value)
     }
     return result;
 }
-}   // namespace ns_FindTimeSpanForHour

@@ -8,14 +8,11 @@
 #include "BSSpinLock.h"
 
 // @f4 0x141935770
-namespace ns_cleanupLoadedObjecthkClassMember {
 void cleanupLoadedObjecthkClassMember()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkClassMember
 
 // @f4 0x142ae31a0
-namespace ns_init_hkClassMember_Members {
 extern void* hkClassMemberFlagValuesEnum;
 extern void* hkClassMemberTypeEnum;
 extern void* hkClassMember_Members_3_m_enum;
@@ -29,10 +26,8 @@ void* init_hkClassMember_Members()
     hkClassMember_Members_6_m_enum = hkClassMemberFlagValuesEnum;
     return hkClassMemberFlagValuesEnum;
 }
-}   // namespace ns_init_hkClassMember_Members
 
 // @f4 0x142ae31d0
-namespace ns_init_hkClassMemberClass {
 extern unsigned char hkClassMemberEnums[];
 extern unsigned char hkClassMember_Members[];
 extern unsigned char hkClassMemberClass_2[];
@@ -43,4 +38,3 @@ void init_hkClassMemberClass()
 {
     hkClass_ctor(hkClassMemberClass_2, "hkClassMember", 0, 40, 0, 0, hkClassMemberEnums, 3, hkClassMember_Members, 9, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkClassMemberClass

@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142af0380
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiAccumulator {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiAccumulator;
@@ -19,10 +18,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiAccumulator()
 
     ISQRT_ADDITIVE_CONSTANT_NiAccumulator = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiAccumulator
 
 // @f4 0x142af03a0
-namespace ns_init_ISQRT_FACTOR_NiAccumulator {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -40,4 +37,3 @@ void init_ISQRT_FACTOR_NiAccumulator()
 
     ISQRT_FACTOR_NiAccumulator = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiAccumulator

@@ -165,7 +165,6 @@ void String::AppendChar(unsigned long ch)
 }   // namespace ns_Scaleform_String_AppendChar
 
 // @f4 0x1421240c0
-namespace ns_Scaleform_StringBuffer_AppendChar {
 extern uint64_t security_cookie;
 extern void Scaleform_UTF8Util_EncodeChar(uint64_t, uint64_t, uint64_t);
 extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
@@ -186,7 +185,6 @@ void Scaleform_StringBuffer_AppendChar(int64_t *self,uint32_t ch)
   memcpy((void *)(*self + value1), (const void *)(buffer20), (size_t)(frame28));
   return;
 }
-}   // namespace ns_Scaleform_StringBuffer_AppendChar
 
 // @f4 0x1421253e0
 namespace ns_Scaleform_String_InsertCharAt {

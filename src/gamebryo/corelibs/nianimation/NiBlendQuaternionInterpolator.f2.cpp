@@ -350,7 +350,6 @@ bool NiBlendQuaternionInterpolator::BlendValues(float fTime, NiObjectNET* pkInte
 }   // namespace ns_NiBlendQuaternionInterpolator_BlendValues
 
 // @f4 0x142af1520
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiBlendQuaternionInterpolator {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiBlendQuaternionInterpolator;
@@ -365,10 +364,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiBlendQuaternionInterpolator()
 
     ISQRT_ADDITIVE_CONSTANT_NiBlendQuaternionInterpolator = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiBlendQuaternionInterpolator
 
 // @f4 0x142af1540
-namespace ns_init_ISQRT_FACTOR_NiBlendQuaternionInterpolator {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -386,4 +383,3 @@ void init_ISQRT_FACTOR_NiBlendQuaternionInterpolator()
 
     ISQRT_FACTOR_NiBlendQuaternionInterpolator = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiBlendQuaternionInterpolator

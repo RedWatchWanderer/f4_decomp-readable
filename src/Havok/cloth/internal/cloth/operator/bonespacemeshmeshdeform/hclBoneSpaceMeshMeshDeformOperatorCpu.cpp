@@ -228,14 +228,12 @@ uint8_t* hclBoneSpaceMeshMeshDeformOperator_spuSupported(Object* object, uint8_t
 }   // namespace ns_hclBoneSpaceMeshMeshDeformOperator_spuSupported
 
 // @f4 0x141f7f070
-namespace ns_hclBoneSpaceMeshMeshDeformOperator_getTransformSetUsage {
 class hclBoneSpaceMeshMeshDeformOperator;
 
 // src: RTTI (slot 8 of hclBoneSpaceMeshMeshDeformOperator's vtable, shared with 4 other vtables); the function's name is not known. It does nothing (an empty virtual function).
 void hclBoneSpaceMeshMeshDeformOperator_getTransformSetUsage(hclBoneSpaceMeshMeshDeformOperator* object)
 {
 }
-}   // namespace ns_hclBoneSpaceMeshMeshDeformOperator_getTransformSetUsage
 
 // @f4 0x141f7f080
 namespace ns_hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms {

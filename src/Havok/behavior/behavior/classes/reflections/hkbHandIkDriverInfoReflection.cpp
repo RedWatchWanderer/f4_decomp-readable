@@ -43,7 +43,6 @@ void cleanupLoadedObjecthkbHandIkDriverInfoHand(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbHandIkDriverInfoHand
 
 // @f4 0x1419b5860
-namespace ns_finishLoadedObjecthkbHandIkDriverInfo {
 extern uint8_t hkbHandIkDriverInfo_vftable;
 
 void finishLoadedObjecthkbHandIkDriverInfo(void* p)
@@ -53,7 +52,6 @@ void finishLoadedObjecthkbHandIkDriverInfo(void* p)
         *(void**)p = &hkbHandIkDriverInfo_vftable;
     }
 }
-}   // namespace ns_finishLoadedObjecthkbHandIkDriverInfo
 
 // @f4 0x1419b5880
 namespace ns_cleanupLoadedObjecthkbHandIkDriverInfo {
@@ -199,7 +197,6 @@ void hkbHandIkDriverInfo_Hand_operator_delete(int64_t argument1)
 }   // namespace ns_hkbHandIkDriverInfo_Hand_operator_delete
 
 // @f4 0x1419b5af0
-namespace ns_hkbHandIkDriverInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -213,7 +210,6 @@ void hkbHandIkDriverInfo_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbHandIkDriverInfo_operator_delete
 
 // @f4 0x1419b5b40
 namespace ns_hkbHandIkDriverInfo_Hand_scalar_deleting_dtor {
@@ -476,7 +472,6 @@ void hkClassInit_hkbHandIkDriverInfo()
 }   // namespace ns_init_hkbHandIkDriverInfoClass
 
 // @f4 0x142ae5690
-namespace ns_init_hkbHandIkDriverInfoClass_Members {
 extern uint64_t hkbBlendCurveUtilsBlendCurveEnum;
 extern uint64_t hkbHandIkDriverInfoClass_Members_1_m_enum;
 
@@ -484,7 +479,6 @@ void init_hkbHandIkDriverInfoClass_Members()
 {
     hkbHandIkDriverInfoClass_Members_1_m_enum = hkbBlendCurveUtilsBlendCurveEnum;
 }
-}   // namespace ns_init_hkbHandIkDriverInfoClass_Members
 
 // @f4 0x142ae56a0
 namespace ns_init_hkbHandIkDriverInfoHandClass {
@@ -501,7 +495,6 @@ void init_hkbHandIkDriverInfoHandClass()
 }   // namespace ns_init_hkbHandIkDriverInfoHandClass
 
 // @f4 0x142ae5710
-namespace ns_init_hkbHandIkDriverInfoTypeInfo {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -526,4 +519,3 @@ void init_hkbHandIkDriverInfoTypeInfo()
     hkbHandIkDriverInfoTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbHandIkDriverInfo;
     hkbHandIkDriverInfoTypeInfo_m_vtable = parent;
 }
-}   // namespace ns_init_hkbHandIkDriverInfoTypeInfo

@@ -43,7 +43,6 @@ void cleanupLoadedObjecthkxEnumItem(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkxEnumItem
 
 // @f4 0x141ab8a00
-namespace ns_finishLoadedObjecthkxEnum {
 extern uint8_t hkxEnum_vftable;
 
 void finishLoadedObjecthkxEnum(void* p)
@@ -53,7 +52,6 @@ void finishLoadedObjecthkxEnum(void* p)
         *(void**)p = &hkxEnum_vftable;
     }
 }
-}   // namespace ns_finishLoadedObjecthkxEnum
 
 // @f4 0x141ab8a20
 namespace ns_cleanupLoadedObjecthkxEnum {
@@ -82,7 +80,6 @@ void* getVtablehkxEnum()
 }   // namespace ns_getVtablehkxEnum
 
 // @f4 0x141ab8a40
-namespace ns_finishLoadedObjecthkxSparselyAnimatedEnum {
 extern uint8_t hkxSparselyAnimatedEnum_vftable;
 
 void finishLoadedObjecthkxSparselyAnimatedEnum(void* p)
@@ -92,7 +89,6 @@ void finishLoadedObjecthkxSparselyAnimatedEnum(void* p)
         *(void**)p = &hkxSparselyAnimatedEnum_vftable;
     }
 }
-}   // namespace ns_finishLoadedObjecthkxSparselyAnimatedEnum
 
 // @f4 0x141ab8a60
 namespace ns_cleanupLoadedObjecthkxSparselyAnimatedEnum {
@@ -315,7 +311,6 @@ void hkxEnum_Item_operator_delete(void* p, uint64_t __formal)
 }   // namespace ns_hkxEnum_Item_operator_delete
 
 // @f4 0x141ab8db0
-namespace ns_hkxEnum_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -329,7 +324,6 @@ void hkxEnum_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkxEnum_operator_delete
 
 // @f4 0x141ab8e00
 namespace ns_hkxSparselyAnimatedEnum_operator_delete {
@@ -665,7 +659,6 @@ template hkArray<hkxEnum::Item, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_hkxEnum_Item_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x142aea820
-namespace ns_init_hkxEnumClass {
 extern unsigned char hkxEnumClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkxEnumClass[];
@@ -676,7 +669,6 @@ void init_hkxEnumClass()
 {
     hkClass_ctor(hkxEnumClass, "hkxEnum", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkxEnumClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkxEnumClass
 
 // @f4 0x142aea890
 namespace ns_init_hkxEnumItemClass {
@@ -692,7 +684,6 @@ void init_hkxEnumItemClass()
 }   // namespace ns_init_hkxEnumItemClass
 
 // @f4 0x142aea8f0
-namespace ns_init_hkxEnumTypeInfo {
 extern const char* hkxEnumTypeInfo;
 extern const char* hkxEnumTypeInfo_m_scopedName;
 extern void* hkxEnumTypeInfo_m_finishLoadedObjectFunction;
@@ -713,7 +704,6 @@ void init_hkxEnumTypeInfo()
 	hkxEnumTypeInfo_m_vtable = pType;
 	hkxEnumTypeInfo_m_size = 0x20;
 }
-}   // namespace ns_init_hkxEnumTypeInfo
 
 // @f4 0x142aea950
 namespace ns_init_hkxSparselyAnimatedEnumClass {
@@ -730,7 +720,6 @@ void init_hkxSparselyAnimatedEnumClass()
 }   // namespace ns_init_hkxSparselyAnimatedEnumClass
 
 // @f4 0x142aea9c0
-namespace ns_init_hkxSparselyAnimatedEnumTypeInfo {
 extern const char* hkxSparselyAnimatedEnumTypeInfo;
 extern const char* hkxSparselyAnimatedEnumTypeInfo_m_scopedName;
 extern void* hkxSparselyAnimatedEnumTypeInfo_m_finishLoadedObjectFunction;
@@ -751,4 +740,3 @@ void init_hkxSparselyAnimatedEnumTypeInfo()
 	hkxSparselyAnimatedEnumTypeInfo_m_vtable = pType;
 	hkxSparselyAnimatedEnumTypeInfo_m_size = 0x38;
 }
-}   // namespace ns_init_hkxSparselyAnimatedEnumTypeInfo

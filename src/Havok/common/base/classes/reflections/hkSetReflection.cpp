@@ -66,11 +66,9 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkSetIntFloatPair
 
 // @f4 0x141de7b20
-namespace ns_finishLoadedObjecthkSetUint32 {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkSetUint32() {
 }
-}   // namespace ns_finishLoadedObjecthkSetUint32
 
 // @f4 0x141de7b30
 namespace ns_cleanupLoadedObjecthkSetUint32 {
@@ -246,11 +244,9 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkSetunsignedinthkContainerHeapAllocatorhkMapOperationsunsignedint
 
 // @f4 0x141de7d20
-namespace ns_finishLoadedObjecthkSetunsignedlonglonghkContainerHeapAllocatorhkMapOperationsunsignedlonglong {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkSetunsignedlonglonghkContainerHeapAllocatorhkMapOperationsunsignedlonglong() {
 }
-}   // namespace ns_finishLoadedObjecthkSetunsignedlonglonghkContainerHeapAllocatorhkMapOperationsunsignedlonglong
 
 // @f4 0x141de7d30
 namespace ns_cleanupLoadedObjecthkSetunsignedlonglonghkContainerHeapAllocatorhkMapOperationsunsignedlonglong {
@@ -1217,7 +1213,6 @@ void init_hkSetUint32Class()
 }   // namespace ns_init_hkSetUint32Class
 
 // @f4 0x142b00130
-namespace ns_init_hkSetUint64Class {
 extern unsigned char hkSetUint64Class[];
 extern unsigned char hkSetunsignedlonglonghkContainerHeapAllocatorhkMapOperationsunsignedlonglongClass[];
 
@@ -1227,7 +1222,6 @@ void init_hkSetUint64Class()
 {
     hkClass_ctor(hkSetUint64Class, "hkSetUint64", hkSetunsignedlonglonghkContainerHeapAllocatorhkMapOperationsunsignedlonglongClass, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkSetUint64Class
 
 // @f4 0x142b00190
 namespace ns_init_hkSethkIntRealPairhkContainerHeapAllocatorhkMapOperationshkIntRealPairClass {

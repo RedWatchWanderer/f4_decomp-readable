@@ -170,7 +170,6 @@ NiObject* BSPlayerDistanceCheckController::CreateClone(NiCloningProcess& kClonin
 }   // namespace ns_BSPlayerDistanceCheckController_CreateClone
 
 // @f4 0x140e91440
-namespace ns_BSPlayerDistanceCheckController_ctor {
 extern uint8_t BSPlayerDistanceCheckController_vftable[];
 void NiTimeController_ctor();
 
@@ -185,7 +184,6 @@ uint64_t * BSPlayerDistanceCheckController_ctor(uint64_t *self)
   *(uint16_t *)(self + 2) = *(uint16_t *)(self + 2) | 0x100;
   return self;
 }
-}   // namespace ns_BSPlayerDistanceCheckController_ctor
 
 // @f4 0x140e914d0
 namespace ns_BSPlayerDistanceCheckController_SetCheckDistance {
@@ -332,7 +330,6 @@ bool BSPlayerDistanceCheckController_lambda_9e6a1fb1_operator_call(void*, void* 
 }   // namespace ns_BSPlayerDistanceCheckController_lambda_9e6a1fb1_operator_call
 
 // @f4 0x140e91810
-namespace ns_BSPlayerDistanceCheckController_lambda_9e6a1fb1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -341,7 +338,6 @@ bool BSPlayerDistanceCheckController_lambda_9e6a1fb1_helper_func_cdecl(void* apA
 	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_BSPlayerDistanceCheckController_lambda_9e6a1fb1_helper_func_cdecl
 
 // @f4 0x140e91860
 namespace ns_BSPlayerDistanceCheckController_lambda_9ed24e1d_operator_call {
@@ -476,7 +472,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSPlay
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSPlayerDistanceCheckController
 
 // @f4 0x142aa94c0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSPlayerDistanceCheckController {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -484,7 +479,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSPlayerDistanceCheckController
 
 // @f4 0x142aa94d0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSPlayerDistanceCheckController {
@@ -523,7 +517,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSPlayerDistanceCheckC
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSPlayerDistanceCheckController
 
 // @f4 0x142aa9500
-namespace ns_init_BSPlayerDistanceCheckController_ms_RTTI {
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t BSPlayerDistanceCheckController_ms_RTTI;
@@ -535,7 +528,6 @@ void RegisterType_BSPlayerDistanceCheckController()
 {
     NiRTTI_ctor(&BSPlayerDistanceCheckController_ms_RTTI, "BSPlayerDistanceCheckController", &NiTimeController_ms_RTTI);
 }
-}   // namespace ns_init_BSPlayerDistanceCheckController_ms_RTTI
 
 // @f4 0x142aa9520
 namespace ns_init_DEG_15_BSPlayerDistanceCheckController {
@@ -572,7 +564,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSPlayerDistanceCheckController()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSPlayerDistanceCheckController
 
 // @f4 0x142aa9570
-namespace ns_init_bhkConvert_fBS2HkScaleSC_BSPlayerDistanceCheckController {
 extern float fHk2BSScaleSC_BSPlayerDistanceCheckController;
 extern float fBS2HkScaleSC_BSPlayerDistanceCheckController;
 
@@ -581,7 +572,6 @@ float init_bhkConvert_fBS2HkScaleSC_BSPlayerDistanceCheckController()
     fBS2HkScaleSC_BSPlayerDistanceCheckController = 1.0f / fHk2BSScaleSC_BSPlayerDistanceCheckController;
     return 1.0f / fHk2BSScaleSC_BSPlayerDistanceCheckController;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSPlayerDistanceCheckController
 
 // @f4 0x142aa9590
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPlayerDistanceCheckController {
@@ -617,7 +607,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSPlayerDistanceCheckController()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSPlayerDistanceCheckController
 
 // @f4 0x142aa95f0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_BSPlayerDistanceCheckController {
 extern float fBS2HkScaleSC_BSPlayerDistanceCheckController;
 extern float vBS2HkScaleSC_BSPlayerDistanceCheckController;
 extern float vBS2HkScaleSC_m128_f32_1_BSPlayerDistanceCheckController;
@@ -629,7 +618,6 @@ void init_bhkConvert_vBS2HkScaleSC_BSPlayerDistanceCheckController()
 	vBS2HkScaleSC_m128_f32_1_BSPlayerDistanceCheckController = fBS2HkScaleSC_BSPlayerDistanceCheckController;
 	vBS2HkScaleSC_m128_f32_2_BSPlayerDistanceCheckController = fBS2HkScaleSC_BSPlayerDistanceCheckController;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BSPlayerDistanceCheckController
 
 // @f4 0x142aa9620
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BSPlayerDistanceCheckController {
@@ -678,13 +666,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSPlayerDis
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSPlayerDistanceCheckController
 
 // @f4 0x142be0040
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSPlayerDistanceCheckController {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSPlayerDistanceCheckController()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSPlayerDistanceCheckController
 
 // @f4 0x142be0050
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSPlayerDistanceCheckController {

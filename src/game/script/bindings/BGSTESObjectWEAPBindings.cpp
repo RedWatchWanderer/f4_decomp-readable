@@ -1155,7 +1155,6 @@ void init_DEG_1_BGSTESObjectWEAPBindings()
 }   // namespace ns_init_DEG_1_BGSTESObjectWEAPBindings
 
 // @f4 0x142adc5e0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESObjectWEAPBindings {
 extern unsigned char EmptyIdentifierSC_BGSTESObjectWEAPBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1163,7 +1162,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESObjectWEAPBindings()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSTESObjectWEAPBindings, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESObjectWEAPBindings
 
 // @f4 0x142adc5f0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSTESObjectWEAPBindings {
@@ -1367,14 +1365,12 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESObjectWEAPBindings() { BSFixe
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESObjectWEAPBindings
 
 // @f4 0x142bfae10
-namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectWEAPBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sStateVarNameC_BGSTESObjectWEAPBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectWEAPBindings() { BSFixedString_dtor(&sStateVarNameC_BGSTESObjectWEAPBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectWEAPBindings
 
 // @f4 0x142bfae20
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectWEAPBindings {

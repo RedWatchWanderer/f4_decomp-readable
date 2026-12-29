@@ -300,11 +300,9 @@ SettingT<GameSettingCollection> iMessageBoxMaxItems("iMessageBoxMaxItems", 10);
 }   // namespace ns_init_iMessageBoxMaxItems
 
 // @f4 0x142b6bbe0
-namespace ns_atexit_iMessageBoxMaxItems {
 // src: PC_PDB_2019 0x1429cff40: iMessageBoxMaxItems. One definition, two functions: its dynamic initializer 0x1429cff40 and its atexit
 // destructor 0x142b6bbe0.
 SettingT<GameSettingCollection> iMessageBoxMaxItems("iMessageBoxMaxItems", 10);
-}   // namespace ns_atexit_iMessageBoxMaxItems
 
 // @f4 0x142b6bc20
 namespace ns_atexit_sMessageFactory {

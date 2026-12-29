@@ -217,14 +217,12 @@ void BGSKeyword::ClearData()
 }   // namespace ns_BGSKeyword_ClearData
 
 // @f4 0x140568cd0
-namespace ns_BGSKeyword_IsType {
 uint16_t BGSKeyword_GetIndexForTypedKeyword();
 
 bool BGSKeyword_IsType()
 {
     return BGSKeyword_GetIndexForTypedKeyword() != 0xffff;
 }
-}   // namespace ns_BGSKeyword_IsType
 
 // @f4 0x140568cf0
 namespace ns_BGSKeyword_InitItemImpl {
@@ -621,7 +619,6 @@ uint32_t BSCRC32_CRC_BGSKeyword(uint64_t* value, uint32_t seed)
 }   // namespace ns_BSCRC32_CRC_BGSKeyword
 
 // @f4 0x1405691b0
-namespace ns_BSCRC32_CRC_BGSKeyword_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
 uint32_t BSCRC32_CRC_BGSKeyword_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
@@ -630,7 +627,6 @@ uint32_t BSCRC32_CRC_BGSKeyword_BSIntToType(uint64_t* source, uint32_t scale, ui
     BSCRC32_GenerateCRC_uint64(&value, *source, scale);
     return value;
 }
-}   // namespace ns_BSCRC32_CRC_BGSKeyword_BSIntToType
 
 // @f4 0x1405691d0
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSAttractionRule {
@@ -1269,7 +1265,6 @@ uint32_t BSTArray_BGSKeyword_BSTArrayHeapAllocator_AddUninitialized(BGSKeywordAr
 }   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x140569e30
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSAttractionRule {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -1287,7 +1282,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSAttractionRule(ArrayAllocator*, u
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSAttractionRule
 
 // @f4 0x140569e80
 namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_Clear {
@@ -1635,7 +1629,6 @@ OBJECT_TYPE GetObjectType(const BGSKeywordObjectFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSKeyword_4_70_4_GetObjectType
 
 // @f4 0x14056a180
-namespace ns_BSTScatterTableDefaultHashPolicy_BGSKeyword_Hash {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 uint32_t BSTScatterTableDefaultHashPolicy_BGSKeyword_Hash(void* unused, const uint64_t* value)
@@ -1644,7 +1637,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_BGSKeyword_Hash(void* unused, const ui
     BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
     return hash;
 }
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSKeyword_Hash
 
 // @f4 0x14056a210
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSAttractionRule {
@@ -1667,7 +1659,6 @@ void* BSTScatterTableEntry_QKey_BGSAttractionRule(void* self) { return self; }
 }   // namespace ns_BSTScatterTableEntry_QKey_BGSAttractionRule
 
 // @f4 0x14056a240
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSAttractionRule {
 extern void* BSTScatterTableKernel_deadbeef_BGSAttractionRule;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x143713b98.
@@ -1675,7 +1666,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSAttractionRule()
 {
     return &BSTScatterTableKernel_deadbeef_BGSAttractionRule;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSAttractionRule
 
 // @f4 0x14056a250
 namespace ns_BSTScatterTableDefaultKVStorage_BGSKeyword_BGSAttractionRule_QValue {
@@ -1973,7 +1963,6 @@ void init_BGSKeyword_pTypedKeywordsA()
 }   // namespace ns_init_BGSKeyword_pTypedKeywordsA
 
 // @f4 0x1429d3c70
-namespace ns_init_KeywordToRuleMap {
 void atexit_KeywordToRuleMap();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1982,7 +1971,6 @@ void init_KeywordToRuleMap()
 {
     atexit_atonexit(atexit_KeywordToRuleMap);
 }
-}   // namespace ns_init_KeywordToRuleMap
 
 // @f4 0x1429d3c80
 namespace ns_init_sKeywordFactory {

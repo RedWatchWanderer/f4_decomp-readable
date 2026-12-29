@@ -3,7 +3,6 @@
 #include <cmath>
 
 // @f4 0x142b50500
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSSystemMonitor {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSSystemMonitor;
@@ -18,10 +17,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSSystemMonitor()
 
     ISQRT_ADDITIVE_CONSTANT_BSSystemMonitor = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSSystemMonitor
 
 // @f4 0x142b50520
-namespace ns_init_ISQRT_FACTOR_BSSystemMonitor {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -39,4 +36,3 @@ void init_ISQRT_FACTOR_BSSystemMonitor()
 
     ISQRT_FACTOR_BSSystemMonitor = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_BSSystemMonitor

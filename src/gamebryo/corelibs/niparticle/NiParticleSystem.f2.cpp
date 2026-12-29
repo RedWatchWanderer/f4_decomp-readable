@@ -378,7 +378,6 @@ void NiParticleSystem::FindMinBeginKeyTimeRecursive(NiAVObject* pkObject, float&
 }   // namespace ns_NiParticleSystem_FindMinBeginKeyTimeRecursive
 
 // @f4 0x142af23b0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiParticleSystem {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiParticleSystem;
@@ -393,10 +392,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiParticleSystem()
 
     ISQRT_ADDITIVE_CONSTANT_NiParticleSystem = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiParticleSystem
 
 // @f4 0x142af23d0
-namespace ns_init_ISQRT_FACTOR_NiParticleSystem {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -414,4 +411,3 @@ void init_ISQRT_FACTOR_NiParticleSystem()
 
     ISQRT_FACTOR_NiParticleSystem = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiParticleSystem

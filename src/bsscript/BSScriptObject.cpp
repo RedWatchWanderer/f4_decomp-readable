@@ -2238,7 +2238,6 @@ void std_Func_class_Tidy_bool_Object(OwnerBlock239D* self)
 }   // namespace ns_std_Func_class_Tidy_bool_Object
 
 // @f4 0x1426eece0
-namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_aa508c04 {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2260,7 +2259,6 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_aa508c04(ScrapAllocator*, size_
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     return ScrapHeap_Allocate(heap, bytes, 8);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_aa508c04
 
 // @f4 0x1426eed30
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_c4dfd8b8 {

@@ -20059,7 +20059,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_3176f3e9_ctor(CachedErrorM
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3176f3e9_ctor
 
 // @f4 0x1427595b0
-namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_37f8c676_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_37f8c676_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
 void BSFixedString_ctor(void* apMember);
@@ -20072,7 +20071,6 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_37f8c676_ctor(void** apTh
 	BSFixedString_ctor(apThis + 2);
 	return apThis;
 }
-}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_37f8c676_ctor
 
 // @f4 0x1427595f0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3a565003_ctor {

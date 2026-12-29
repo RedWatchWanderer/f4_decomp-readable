@@ -773,8 +773,6 @@ bool BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>::CopyTo<AvoidActorInfo, BSS
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x142c036c0
-namespace ns_atexit_fAvoidNodeCostSC {
 // src: PC_PDB_2019 0x142b3da10: fAvoidNodeCostSC. One definition, two functions: its dynamic initializer 0x142b3da10 and its atexit
 // destructor 0x142c036c0.
 SettingT<INISettingCollection> fAvoidNodeCostSC("fAvoidNodeCost:Pathfinding", 24.0f);
-}   // namespace ns_atexit_fAvoidNodeCostSC

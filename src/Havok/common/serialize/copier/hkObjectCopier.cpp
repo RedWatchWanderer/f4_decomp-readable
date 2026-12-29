@@ -13,7 +13,6 @@
 #include "fields/hkObjectCopier.h"
 
 // @f4 0x1419c8da0
-namespace ns_hkObjectCopier_ctor {
 extern uint8_t hkObjectCopier_vftable[];
 
 uint64_t * hkObjectCopier_ctor(uint64_t *self,uint32_t *layoutIn,uint32_t *layoutOut,uint32_t flags)
@@ -30,7 +29,6 @@ uint64_t * hkObjectCopier_ctor(uint64_t *self,uint32_t *layoutIn,uint32_t *layou
        *(char *)&((fields::hkObjectCopier *)self)->m_layoutIn_m_rules_m_littleEndian != *(char *)&((fields::hkObjectCopier *)self)->m_layoutOut_m_rules_m_littleEndian;
   return self;
 }
-}   // namespace ns_hkObjectCopier_ctor
 
 // @f4 0x1419c8de0
 namespace ns_hkObjectCopier_dtor {
@@ -51,7 +49,6 @@ void* hkObjectCopier_dtor(Object* apArg1)
 }   // namespace ns_hkObjectCopier_dtor
 
 // @f4 0x1419c91d0
-namespace ns_hkObjectCopier_areMembersCompatible {
 uint64_t hkObjectCopier_areMembersCompatible(uint64_t self,int64_t src,int64_t dst)
 {
   if ((*(char *)(src + 0x18) == *(char *)(dst + 0x18)) &&
@@ -61,10 +58,8 @@ uint64_t hkObjectCopier_areMembersCompatible(uint64_t self,int64_t src,int64_t d
   }
   return 0;
 }
-}   // namespace ns_hkObjectCopier_areMembersCompatible
 
 // @f4 0x1419cb090
-namespace ns_objectCopier_calcCArraySize {
 
 // src: PC_PDB_2019 0x1419cb090
 int objectCopier_calcCArraySize(const hkClassMember* member)
@@ -73,7 +68,6 @@ int objectCopier_calcCArraySize(const hkClassMember* member)
         return member->getCstyleArraySize();
     return 1;
 }
-}   // namespace ns_objectCopier_calcCArraySize
 
 // @f4 0x1419cb0c0
 namespace ns_writeZeros {
@@ -181,12 +175,10 @@ hkResult saveCstring(const char* dataIn, int klassMemOffset, int extrasStart, hk
 }   // namespace ns_saveCstring
 
 // @f4 0x1419cb600
-namespace ns_min2_int {
 int min2_int(int apArg1, int apArg2)
 {
     return (apArg1 < apArg2 ? apArg1 : apArg2);
 }
-}   // namespace ns_min2_int
 
 // @f4 0x1419cb610
 namespace ns_hkArray_RelArrayFixup_hkContainerTempAllocator_ctor {
@@ -278,7 +270,6 @@ void hkArray_RelArrayFixup_hkContainerTempAllocator_dtor(hkArray<RelArrayFixup, 
 }   // namespace ns_hkArray_RelArrayFixup_hkContainerTempAllocator_dtor
 
 // @f4 0x1419cb820
-namespace ns_hkObjectCopier_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -292,7 +283,6 @@ void hkObjectCopier_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkObjectCopier_operator_delete
 
 // @f4 0x1419cb880
 namespace ns_hkObjectCopier_scalar_deleting_dtor {
@@ -791,13 +781,11 @@ void hkArray_RelArrayFixup_hkContainerTempAllocator_clearAndDeallocate(hkArrayBa
 }   // namespace ns_hkArray_RelArrayFixup_hkContainerTempAllocator_clearAndDeallocate
 
 // @f4 0x1419cbc20
-namespace ns_hkObjectCopier_lookupClass {
 // src: PC_PDB_2019 0x1419cbc20  virtual hkClass const* hkObjectCopier::lookupClass(hkClass const& klass)
 void* hkObjectCopier_lookupClass(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkObjectCopier_lookupClass
 
 // @f4 0x1419cbc30
 namespace ns_hkArray_hkRelocationInfo_Finish_hkContainerHeapAllocator_pushBack {

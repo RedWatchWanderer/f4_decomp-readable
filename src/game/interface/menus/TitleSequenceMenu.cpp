@@ -64,7 +64,6 @@ TitleSequenceMenu::TitleSequenceMenu()
 }   // namespace ns_TitleSequenceMenu_ctor
 
 // @f4 0x1412b4f00
-namespace ns_TitleSequenceMenu_StartSequence {
 char* InterfaceStrings_QTitleSequenceMenu();
 void BSUIMessageData_SendUIStringMessage(char*, uint32_t, char*);
 extern __declspec(thread) uint32_t etMemContextS;
@@ -78,10 +77,8 @@ void TitleSequenceMenu_StartSequence(char* arSequenceName)
     BSUIMessageData_SendUIStringMessage(result2, 0, arSequenceName);
     etMemContextS = value1;
 }
-}   // namespace ns_TitleSequenceMenu_StartSequence
 
 // @f4 0x1412b5040
-namespace ns_TitleSequenceMenuUtils_StartSequence {
 char* InterfaceStrings_QTitleSequenceMenu();
 void BSUIMessageData_SendUIStringMessage(char*, uint32_t, char*);
 extern __declspec(thread) uint32_t etMemContextS;
@@ -95,10 +92,8 @@ void TitleSequenceMenuUtils_StartSequence(char* arString)
     BSUIMessageData_SendUIStringMessage(result2, 0, arString);
     etMemContextS = value1;
 }
-}   // namespace ns_TitleSequenceMenuUtils_StartSequence
 
 // @f4 0x1412b50a0
-namespace ns_TMenuFactory_TitleSequenceMenu_g_pTitleSequenceMenuNameA_ctor {
 struct UI;
 struct UIPool;
 struct Menu;
@@ -119,7 +114,6 @@ Registration* TMenuFactory_TitleSequenceMenu_g_pTitleSequenceMenuNameA_ctor(Regi
     UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "TitleSequenceMenu", TMenuFactory_TitleSequenceMenu_g_pTitleSequenceMenuNameA_CreateMenu, argument);
     return registration;
 }
-}   // namespace ns_TMenuFactory_TitleSequenceMenu_g_pTitleSequenceMenuNameA_ctor
 
 // @f4 0x1412b5110
 namespace ns_TitleSequenceMenu_scalar_deleting_dtor {

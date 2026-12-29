@@ -36,7 +36,6 @@ hkbGeneratorPartitionInfo::hkbGeneratorPartitionInfo()
 }   // namespace ns_hkbGeneratorPartitionInfo_ctor
 
 // @f4 0x1418724d0
-namespace ns_hkbGeneratorPartitionInfo_ctor_2 {
 extern void hkString_memCpy(uint64_t, uint64_t, uint64_t);
 
 int64_t hkbGeneratorPartitionInfo_ctor_2(int64_t self,int64_t partitionInfo)
@@ -47,7 +46,6 @@ int64_t hkbGeneratorPartitionInfo_ctor_2(int64_t self,int64_t partitionInfo)
   hkString_memCpy((uint64_t)(self), (uint64_t)(partitionInfo), (uint64_t)(0x20));
   return self;
 }
-}   // namespace ns_hkbGeneratorPartitionInfo_ctor_2
 
 // @f4 0x141872530
 namespace ns_hkbGeneratorPartitionInfo_initWithPartitionIndices {
@@ -318,7 +316,6 @@ void hkbGeneratorPartitionInfo::mirror(hkaSkeleton const & skeleton, hkaMirrored
 }   // namespace ns_hkbGeneratorPartitionInfo_mirror
 
 // @f4 0x1418728c0
-namespace ns_hkbGeneratorPartitionInfo_setNumLodBones {
 extern uint64_t hkBitFieldBase_countOnes(uint64_t, uint32_t);
 extern void hkbGeneratorPartitionInfo_truncateBoneMaskToNumBones(uint64_t, uint32_t);
 extern void hkbGeneratorPartitionInfo_truncatePartitionMaskToNumBones(uint64_t, uint64_t, uint32_t);
@@ -337,7 +334,6 @@ void hkbGeneratorPartitionInfo_setNumLodBones(int64_t self,uint64_t skeleton,sho
   }
   return;
 }
-}   // namespace ns_hkbGeneratorPartitionInfo_setNumLodBones
 
 // @f4 0x141872a00
 namespace ns_hkbGeneratorPartitionInfo_getBoneIndexFromTrackIdx {

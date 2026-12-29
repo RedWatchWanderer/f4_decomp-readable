@@ -804,7 +804,6 @@ const NiRTTI* NiPSysCollider::GetRTTI() const
 }   // namespace ns_NiPSysCollider_GetRTTI
 
 // @f4 0x142af41c0
-namespace ns_init_NiPSysCollider_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysCollider_ms_RTTI;
@@ -816,4 +815,3 @@ void init_NiPSysCollider_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysCollider_ms_RTTI, "NiPSysCollider", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysCollider_ms_RTTI

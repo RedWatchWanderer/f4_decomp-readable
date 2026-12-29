@@ -6,9 +6,7 @@
 #include "shared/BSSemaphore.h"
 
 // @f4 0x1428e0200
-namespace ns_BSDirectoryMonitor_ctor {
 void* BSDirectoryMonitor_ctor(void** self) { *self = NULL; return self; }
-}   // namespace ns_BSDirectoryMonitor_ctor
 
 // @f4 0x1428e0220
 namespace ns_BSDirectoryMonitor_dtor {
@@ -210,7 +208,6 @@ void* BSDirectoryMonitorThread_scalar_deleting_dtor(BSDirectoryMonitorThread* se
 }   // namespace ns_BSDirectoryMonitorThread_scalar_deleting_dtor
 
 // @f4 0x1428e04c0
-namespace ns_BSDirectoryMonitorThread_Init {
 void BSThread_Initialize(void* thread, uint32_t stackSize, const char* name);
 void BSThread_SetThreadPriority(void* thread, int32_t processor);
 void BSThread_SetName(void* thread, const char* name);
@@ -223,7 +220,6 @@ bool BSDirectoryMonitorThread_Init(void* thread)
     BSThread_SetName(thread, "Directory Monitor");
     return true;
 }
-}   // namespace ns_BSDirectoryMonitorThread_Init
 
 // @f4 0x1428e0520
 namespace ns_BSDirectoryMonitorThread_Suspend {

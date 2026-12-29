@@ -1687,7 +1687,6 @@ void Scaleform::GFx::AS3::Instances::fl::Date::GetCurrentTimeValue(double* timeV
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_GetCurrentTimeValue
 
 // @f4 0x142192780
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_Function_GetFunctionName {
 // src: PC_PDB_2019 0x142192780 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t Scaleform_String_InitStruct_vftable[];
@@ -1723,7 +1722,6 @@ uint8_t* Scaleform_GFx_AS3_InstanceTraits_Function_GetFunctionName(uint8_t* self
     Scaleform_Formatter_dtor(((uint8_t*)l78));
     return a1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_Function_GetFunctionName
 
 // @f4 0x142192b60
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_GetLocalTZA {
@@ -1933,7 +1931,6 @@ uint8_t* Scaleform_GFx_AS3_InstanceTraits_Thunk_GetThunkName(uint8_t* self, uint
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_Thunk_GetThunkName
 
 // @f4 0x1421945a0
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_ThunkFunction_GetThunkName {
 // src: PC_PDB_2019 0x1421945a0 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t Scaleform_String_InitStruct_vftable[];
@@ -1969,7 +1966,6 @@ uint8_t* Scaleform_GFx_AS3_InstanceTraits_ThunkFunction_GetThunkName(uint8_t* se
     Scaleform_Formatter_dtor(((uint8_t*)l78));
     return a1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_ThunkFunction_GetThunkName
 
 // @f4 0x1421a3ec0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_applyDateArg {

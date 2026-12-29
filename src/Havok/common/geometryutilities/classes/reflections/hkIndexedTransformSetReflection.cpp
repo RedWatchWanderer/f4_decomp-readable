@@ -6,7 +6,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141a99110
-namespace ns_finishLoadedObjecthkIndexedTransformSet {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkIndexedTransformSet_ctor(void* apThis);
@@ -16,7 +15,6 @@ void finishLoadedObjecthkIndexedTransformSet(void* apThis)
 	if (apThis)
 		hkIndexedTransformSet_ctor(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkIndexedTransformSet
 
 // @f4 0x141a99130
 namespace ns_cleanupLoadedObjecthkIndexedTransformSet {
@@ -63,11 +61,9 @@ void* getVtablehkIndexedTransformSet()
 }   // namespace ns_getVtablehkIndexedTransformSet
 
 // @f4 0x141a99170
-namespace ns_finishLoadedObjecthkMeshBoneIndexMapping {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkMeshBoneIndexMapping() {
 }
-}   // namespace ns_finishLoadedObjecthkMeshBoneIndexMapping
 
 // @f4 0x141a99180
 namespace ns_cleanupLoadedObjecthkMeshBoneIndexMapping {
@@ -131,7 +127,6 @@ template void hkArray<Unnamed, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_cleanupLoadedObjecthkMeshBoneIndexMapping
 
 // @f4 0x142aea040
-namespace ns_init_hkIndexedTransformSetClass {
 extern unsigned char hkIndexedTransformSetClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkIndexedTransformSetClass[];
@@ -142,10 +137,8 @@ void init_hkIndexedTransformSetClass()
 {
     hkClass_ctor(hkIndexedTransformSetClass, "hkIndexedTransformSet", hkReferencedObjectClass_2, 104, 0, 0, 0, 0, hkIndexedTransformSetClass_Members, 6, 0, 0, 0, 2);
 }
-}   // namespace ns_init_hkIndexedTransformSetClass
 
 // @f4 0x142aea0b0
-namespace ns_init_hkIndexedTransformSetTypeInfo {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -170,10 +163,8 @@ void init_hkIndexedTransformSetTypeInfo()
     hkIndexedTransformSetTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkIndexedTransformSet;
     hkIndexedTransformSetTypeInfo_m_vtable = parent;
 }
-}   // namespace ns_init_hkIndexedTransformSetTypeInfo
 
 // @f4 0x142aea110
-namespace ns_init_hkMeshBoneIndexMappingClass {
 extern unsigned char hkMeshBoneIndexMappingClass_Members[];
 extern unsigned char hkMeshBoneIndexMappingClass[];
 
@@ -183,4 +174,3 @@ void init_hkMeshBoneIndexMappingClass()
 {
     hkClass_ctor(hkMeshBoneIndexMappingClass, "hkMeshBoneIndexMapping", 0, 16, 0, 0, 0, 0, hkMeshBoneIndexMappingClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkMeshBoneIndexMappingClass

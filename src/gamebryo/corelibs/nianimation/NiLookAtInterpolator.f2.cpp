@@ -377,7 +377,6 @@ void NiLookAtInterpolator_GetActiveTimeRangeImpl(Owner* owner, float* minimum, f
 }   // namespace ns_NiLookAtInterpolator_GetActiveTimeRangeImpl
 
 // @f4 0x142af1a60
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiLookAtInterpolator {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiLookAtInterpolator;
@@ -392,10 +391,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiLookAtInterpolator()
 
     ISQRT_ADDITIVE_CONSTANT_NiLookAtInterpolator = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiLookAtInterpolator
 
 // @f4 0x142af1a80
-namespace ns_init_ISQRT_FACTOR_NiLookAtInterpolator {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -413,4 +410,3 @@ void init_ISQRT_FACTOR_NiLookAtInterpolator()
 
     ISQRT_FACTOR_NiLookAtInterpolator = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiLookAtInterpolator

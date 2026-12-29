@@ -108,7 +108,6 @@ void ByteLagCopy::Apply()
 }   // namespace ns_BSLookAtCapturePoseModifier_activate
 
 // @f4 0x141f6c270
-namespace ns_BSLookAtCapturePoseModifier_getActiveEvents {
 class BSLookAtCapturePoseModifier;
 
 extern char hkContainerHeapAllocator_s_alloc;  // the bone set
@@ -124,10 +123,8 @@ void BSLookAtCapturePoseModifier_getActiveEvents(BSLookAtCapturePoseModifier* ob
         hkMapBase_insert_uint64(context, &hkContainerHeapAllocator_s_alloc, bone, 1);
     }
 }
-}   // namespace ns_BSLookAtCapturePoseModifier_getActiveEvents
 
 // @f4 0x141f6c2a0
-namespace ns_BSLookAtCapturePoseModifier_handleEvent {
 class BSLookAtCapturePoseModifier;
 
 extern uint8_t hkbContextConstants_cEventChangedNodeStateFlagC;  // the "pose captured" flag bits
@@ -143,7 +140,6 @@ void BSLookAtCapturePoseModifier_handleEvent(BSLookAtCapturePoseModifier* object
         context[0x40] |= hkbContextConstants_cEventChangedNodeStateFlagC;
     }
 }
-}   // namespace ns_BSLookAtCapturePoseModifier_handleEvent
 
 // @f4 0x141f6c940
 namespace ns_BSLookAtCapturePoseModifier_ctor_2 {

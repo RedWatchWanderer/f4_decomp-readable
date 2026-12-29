@@ -20,7 +20,6 @@ Object* Scaleform_SysAllocPaged_ctor(Object* apArg1)
 }   // namespace ns_Scaleform_SysAllocPaged_ctor
 
 // @f4 0x14203aa50
-namespace ns_Scaleform_SysAllocStatic_ctor_HeapPT_SysAllocStatic {
 extern uint8_t Scaleform_SysAllocStatic_vftable[];
 extern void Scaleform_SysAllocStatic_AddMemSegment(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_HeapPT_AllocLite_ctor(uint64_t, uint64_t);
@@ -53,7 +52,6 @@ uint64_t * Scaleform_SysAllocStatic_ctor_HeapPT_SysAllocStatic(uint64_t *self,in
   }
   return self;
 }
-}   // namespace ns_Scaleform_SysAllocStatic_ctor_HeapPT_SysAllocStatic
 
 // @f4 0x14203ab20
 namespace ns_Scaleform_SysAllocStatic_ctor_HeapPT_SysAllocStatic_2 {
@@ -290,13 +288,11 @@ bool SysAllocStatic::Free(void* ptr, UPInt size, UPInt alignment)
 }   // namespace ns_Scaleform_SysAllocStatic_Free
 
 // @f4 0x14203ad00
-namespace ns_Scaleform_SysAllocPaged_FreeSysDirect {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_SysAllocPaged_FreeSysDirect()
 {
     return false;
 }
-}   // namespace ns_Scaleform_SysAllocPaged_FreeSysDirect
 
 // @f4 0x14203ad10
 namespace ns_Scaleform_SysAllocPaged_GetBase {
@@ -633,13 +629,11 @@ uint64_t Scaleform_SysAllocStatic_GetUsedSpace(UnkObject* obj)
 }   // namespace ns_Scaleform_SysAllocStatic_GetUsedSpace
 
 // @f4 0x14203ae70
-namespace ns_Scaleform_SysAllocPaged_ReallocInPlace {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_SysAllocPaged_ReallocInPlace()
 {
     return false;
 }
-}   // namespace ns_Scaleform_SysAllocPaged_ReallocInPlace
 
 // @f4 0x14203ae80
 namespace ns_Scaleform_SysAllocStatic_ReallocInPlace {
@@ -699,11 +693,9 @@ bool SysAllocStatic::ReallocInPlace(void* oldPtr, unsigned __int64 oldSize, unsi
 }   // namespace ns_Scaleform_SysAllocStatic_ReallocInPlace
 
 // @f4 0x14203af20
-namespace ns_Scaleform_SysAllocPaged_VisitMem {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_SysAllocPaged_VisitMem() {
 }
-}   // namespace ns_Scaleform_SysAllocPaged_VisitMem
 
 // @f4 0x14203af30
 namespace ns_Scaleform_SysAllocStatic_VisitMem {
@@ -724,8 +716,6 @@ void Scaleform_SysAllocStatic_VisitMem(Object* apArg1, void* apArg2)
 }   // namespace ns_Scaleform_SysAllocStatic_VisitMem
 
 // @f4 0x14203af40
-namespace ns_Scaleform_SysAllocPaged_VisitSegments {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_SysAllocPaged_VisitSegments() {
 }
-}   // namespace ns_Scaleform_SysAllocPaged_VisitSegments

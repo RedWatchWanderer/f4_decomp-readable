@@ -163,7 +163,6 @@ void* DeletehclSimulateOperator(void* object, uint32_t flags) {
 }   // namespace ns_hclSimulateOperator_scalar_deleting_dtor
 
 // @f4 0x142b0e620
-namespace ns_init_hclSimulateOperatorClass {
 extern unsigned char hclSimulateOperatorClass_Members[];
 extern unsigned char hclOperatorClass[];
 extern unsigned char hclSimulateOperatorClass[];
@@ -174,10 +173,8 @@ void init_hclSimulateOperatorClass()
 {
     hkClass_ctor(hclSimulateOperatorClass, "hclSimulateOperator", hclOperatorClass, 72, 0, 0, 0, 0, hclSimulateOperatorClass_Members, 5, 0, 0, 0, 3);
 }
-}   // namespace ns_init_hclSimulateOperatorClass
 
 // @f4 0x142b0e690
-namespace ns_init_hclSimulateOperatorTypeInfo {
 extern const void* hclSimulateOperatorTypeInfo;
 extern const void* hclSimulateOperatorTypeInfo_m_scopedName;
 extern void (*hclSimulateOperatorTypeInfo_m_finishLoadedObjectFunction)();
@@ -200,4 +197,3 @@ void init_hclSimulateOperatorTypeInfo()
 	hclSimulateOperatorTypeInfo_m_vtable = pResult;
 	hclSimulateOperatorTypeInfo_m_size = 0x48;
 }
-}   // namespace ns_init_hclSimulateOperatorTypeInfo

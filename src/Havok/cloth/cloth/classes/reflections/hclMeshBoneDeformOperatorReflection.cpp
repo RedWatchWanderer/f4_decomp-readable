@@ -7,12 +7,10 @@
 #include "havok_base.h"
 
 // @f4 0x141dfc310
-namespace ns_cleanupLoadedObjecthclMeshBoneDeformOperatorTriangleBonePair {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclMeshBoneDeformOperatorTriangleBonePair()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclMeshBoneDeformOperatorTriangleBonePair
 
 // @f4 0x141dfc360
 namespace ns_cleanupLoadedObjecthclMeshBoneDeformOperator {
@@ -270,7 +268,6 @@ void hkArray_Destroy(hkArray<hkArrayElement>* array)
 }   // namespace ns_hkArray_clearAndDeallocate_hclMeshBoneDeformOperator
 
 // @f4 0x142b0ca40
-namespace ns_init_hclMeshBoneDeformOperatorClass {
 extern unsigned char hclMeshBoneDeformOperatorClass_Members[];
 extern unsigned char hclOperatorClass[];
 extern unsigned char hclMeshBoneDeformOperatorClass[];
@@ -281,10 +278,8 @@ void init_hclMeshBoneDeformOperatorClass()
 {
     hkClass_ctor(hclMeshBoneDeformOperatorClass, "hclMeshBoneDeformOperator", hclOperatorClass, 72, 0, 0, 0, 0, hclMeshBoneDeformOperatorClass_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclMeshBoneDeformOperatorClass
 
 // @f4 0x142b0cab0
-namespace ns_init_hclMeshBoneDeformOperatorTriangleBonePairClass {
 extern unsigned char hclMeshBoneDeformOperator_TriangleBonePairClass_Members[];
 extern unsigned char hclMeshBoneDeformOperatorTriangleBonePairClass[];
 
@@ -294,7 +289,6 @@ void init_hclMeshBoneDeformOperatorTriangleBonePairClass()
 {
     hkClass_ctor(hclMeshBoneDeformOperatorTriangleBonePairClass, "hclMeshBoneDeformOperatorTriangleBonePair", 0, 80, 0, 0, 0, 0, hclMeshBoneDeformOperator_TriangleBonePairClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclMeshBoneDeformOperatorTriangleBonePairClass
 
 // @f4 0x142b0cb10
 namespace ns_init_hclMeshBoneDeformOperatorTypeInfo {

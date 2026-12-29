@@ -4,7 +4,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141ffe7c0
-namespace ns_hkMeshPrimitiveUtil_calculateNumIndices {
 int hkMeshPrimitiveUtil_calculateNumIndices(int kind, int value)
 {
     switch (kind)
@@ -21,10 +20,8 @@ int hkMeshPrimitiveUtil_calculateNumIndices(int kind, int value)
         return 0;
     }
 }
-}   // namespace ns_hkMeshPrimitiveUtil_calculateNumIndices
 
 // @f4 0x141ffe7f0
-namespace ns_hkMeshPrimitiveUtil_calculateNumPrimitives {
 int32_t hkMeshPrimitiveUtil_calculateNumPrimitives(uint32_t op, int32_t value)
 {
     switch (op)
@@ -41,7 +38,6 @@ int32_t hkMeshPrimitiveUtil_calculateNumPrimitives(uint32_t op, int32_t value)
         return 0;
     }
 }
-}   // namespace ns_hkMeshPrimitiveUtil_calculateNumPrimitives
 
 // @f4 0x141ffe830
 namespace ns_hkMeshPrimitiveUtil_appendTriangleIndices_hkArrayBase {

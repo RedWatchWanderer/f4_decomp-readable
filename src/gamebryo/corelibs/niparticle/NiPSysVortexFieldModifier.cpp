@@ -72,7 +72,6 @@ NiObject* NiPSysVortexFieldModifier_CreateClone(NiPSysVortexFieldModifier* self,
 }   // namespace ns_NiPSysVortexFieldModifier_CreateClone
 
 // @f4 0x141c7bc00
-namespace ns_NiPSysVortexFieldModifier_CopyMembers {
 extern "C" void NiPSysFieldModifier_CopyMembers(void* self, void* other);
 
 extern "C" void NiPSysVortexFieldModifier_CopyMembers(void* self, void* other)
@@ -84,7 +83,6 @@ extern "C" void NiPSysVortexFieldModifier_CopyMembers(void* self, void* other)
     *reinterpret_cast<uint32_t*>(dst + 0x54) = *reinterpret_cast<uint32_t*>(src + 0x54);
     *reinterpret_cast<uint32_t*>(dst + 0x58) = *reinterpret_cast<uint32_t*>(src + 0x58);
 }
-}   // namespace ns_NiPSysVortexFieldModifier_CopyMembers
 
 // @f4 0x141c7bc40
 namespace ns_NiPSysVortexFieldModifier_LoadBinary {
@@ -110,7 +108,6 @@ void NiPSysVortexFieldModifier_LoadBinary(NiPSysVortexFieldModifier* self, NiStr
 }   // namespace ns_NiPSysVortexFieldModifier_LoadBinary
 
 // @f4 0x141c7bc80
-namespace ns_NiPSysVortexFieldModifier_LinkObject {
 void NiPSysFieldModifier_LinkObject();
 
 void NiPSysVortexFieldModifier_LinkObject(void)
@@ -118,10 +115,8 @@ void NiPSysVortexFieldModifier_LinkObject(void)
     NiPSysFieldModifier_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysVortexFieldModifier_LinkObject
 
 // @f4 0x141c7bc90
-namespace ns_NiPSysVortexFieldModifier_RegisterStreamables {
 void NiPSysFieldModifier_RegisterStreamables();
 
 void NiPSysVortexFieldModifier_RegisterStreamables(void)
@@ -129,7 +124,6 @@ void NiPSysVortexFieldModifier_RegisterStreamables(void)
     NiPSysFieldModifier_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysVortexFieldModifier_RegisterStreamables
 
 // @f4 0x141c7bca0
 namespace ns_NiPSysVortexFieldModifier_SaveBinary {
@@ -251,7 +245,6 @@ void NiPSysVortexFieldModifier_ProcessClone(NiPSysVortexFieldModifier* self, NiC
 }   // namespace ns_NiPSysVortexFieldModifier_ProcessClone
 
 // @f4 0x141c7c4c0
-namespace ns_NiPSysVortexFieldModifier_ctor {
 uint64_t NiPSysFieldModifier_ctor();
 
 extern unsigned char NiPSysVortexFieldModifier_vftable[];
@@ -271,10 +264,8 @@ uint64_t NiPSysVortexFieldModifier_ctor(uint64_t self)
     *reinterpret_cast<float*>(self + 0x58) = value7;
     return self;
 }
-}   // namespace ns_NiPSysVortexFieldModifier_ctor
 
 // @f4 0x141c7cef0
-namespace ns_CreateNS_NiPSysVortexFieldModifier_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysVortexFieldModifier_CreateObject();
 
@@ -283,10 +274,8 @@ void CreateNS_NiPSysVortexFieldModifier_Create(void)
     NiPSysVortexFieldModifier_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysVortexFieldModifier_Create
 
 // @f4 0x141c7cf10
-namespace ns_NiPSysVortexFieldModifier_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -306,7 +295,6 @@ void* NiPSysVortexFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysVortexFieldModifier_scalar_deleting_dtor
 
 // @f4 0x141c7cf70
 namespace ns_NiPSysVortexFieldModifier_GetRTTI {
@@ -326,7 +314,6 @@ const NiRTTI* NiPSysVortexFieldModifier::GetRTTI() const
 }   // namespace ns_NiPSysVortexFieldModifier_GetRTTI
 
 // @f4 0x142af3e80
-namespace ns_init_NiPSysVortexFieldModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysVortexFieldModifier_ms_RTTI;
@@ -338,4 +325,3 @@ void init_NiPSysVortexFieldModifier_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysVortexFieldModifier_ms_RTTI, "NiPSysVortexFieldModifier", &NiPSysFieldModifier_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysVortexFieldModifier_ms_RTTI

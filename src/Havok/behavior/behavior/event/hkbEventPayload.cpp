@@ -9,7 +9,6 @@
 #include "shared/ValueBuffer.h"
 
 // @f4 0x1418720e0
-namespace ns_hkbStringEventPayload_getClassType {
 void hkbStringEventPayload_staticClass();
 
 void hkbStringEventPayload_getClassType(void)
@@ -17,7 +16,6 @@ void hkbStringEventPayload_getClassType(void)
     hkbStringEventPayload_staticClass();
     return;
 }
-}   // namespace ns_hkbStringEventPayload_getClassType
 
 // @f4 0x1418721e0
 namespace ns_hkArray_hkbEventPayload_hkContainerHeapAllocator_dtor {
@@ -51,7 +49,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbEventPayload_hkContainerHeapAllocator_dtor
 
 // @f4 0x141872250
-namespace ns_hkbEventPayloadList_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -65,7 +62,6 @@ void hkbEventPayloadList_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbEventPayloadList_operator_delete
 
 // @f4 0x1418722b0
 namespace ns_hkbEventPayloadList_scalar_deleting_dtor {

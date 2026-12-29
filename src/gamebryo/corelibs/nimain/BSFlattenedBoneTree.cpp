@@ -571,7 +571,6 @@ int BSFlattenedBoneTree::GetBoneIndex(BSFixedString const& arBoneName) const {
 }   // namespace ns_BSFlattenedBoneTree_GetBoneIndex
 
 // @f4 0x141ba1bc0
-namespace ns_BSFlattenedBoneTree_GetOrCreateBoneNode_BSFixedString {
 extern "C" int BSFlattenedBoneTree_GetBoneIndex(void* self);
 extern "C" void* BSFlattenedBoneTree_GetOrCreateBoneNode_int(void* self, uint32_t index, void* out);
 
@@ -583,7 +582,6 @@ extern "C" void* BSFlattenedBoneTree_GetOrCreateBoneNode_BSFixedString(void* sel
     }
     return nullptr;
 }
-}   // namespace ns_BSFlattenedBoneTree_GetOrCreateBoneNode_BSFixedString
 
 // @f4 0x141ba1c10
 namespace ns_BSFlattenedBoneTree_GetBoneNode_int {
@@ -652,7 +650,6 @@ void* Owner::BSFlattenedBoneTree_GetBoneNode_BSFixedString()
 }   // namespace ns_BSFlattenedBoneTree_GetBoneNode_BSFixedString
 
 // @f4 0x141ba1d10
-namespace ns_BSFlattenedBoneTree_UpdateDownwardPass {
 void NiNode_UpdateDownwardPass(void*, void*, int);
 void BSFlattenedBoneTree_UpdateBoneArray(void*);
 void BSFlattenedBoneTree_AttachDeferredNodes(void*, void*, int);
@@ -663,7 +660,6 @@ void BSFlattenedBoneTree_UpdateDownwardPass(void* apArg1, void* apArg2, int apAr
     NiNode_UpdateDownwardPass(apArg1, apArg2, apArg3);
     BSFlattenedBoneTree_UpdateBoneArray(apArg1);
 }
-}   // namespace ns_BSFlattenedBoneTree_UpdateDownwardPass
 
 // @f4 0x141ba1d60
 namespace ns_BSFlattenedBoneTree_UpdateSelectedDownwardPass {
@@ -691,7 +687,6 @@ void BSFlattenedBoneTree_UpdateSelectedDownwardPass(unsigned __int64 auiArg0, Ar
 }   // namespace ns_BSFlattenedBoneTree_UpdateSelectedDownwardPass
 
 // @f4 0x141ba1dc0
-namespace ns_BSFlattenedBoneTree_UpdateRigidDownwardPass {
 void NiNode_UpdateRigidDownwardPass(void*, void*, int);
 void BSFlattenedBoneTree_UpdateBoneArray(void*);
 void BSFlattenedBoneTree_AttachDeferredNodes(void*, void*, int);
@@ -702,10 +697,8 @@ void BSFlattenedBoneTree_UpdateRigidDownwardPass(void* apArg1, void* apArg2, int
     NiNode_UpdateRigidDownwardPass(apArg1, apArg2, apArg3);
     BSFlattenedBoneTree_UpdateBoneArray(apArg1);
 }
-}   // namespace ns_BSFlattenedBoneTree_UpdateRigidDownwardPass
 
 // @f4 0x141ba1e10
-namespace ns_BSFlattenedBoneTree_UpdateTransformAndBounds {
 void NiNode_UpdateTransformAndBounds(void*, void*);
 void BSFlattenedBoneTree_AttachDeferredNodes(void*, void*);
 
@@ -714,7 +707,6 @@ void BSFlattenedBoneTree_UpdateTransformAndBounds(void* apArg1, void* apArg2)
     BSFlattenedBoneTree_AttachDeferredNodes(apArg1, apArg2);
     NiNode_UpdateTransformAndBounds(apArg1, apArg2);
 }
-}   // namespace ns_BSFlattenedBoneTree_UpdateTransformAndBounds
 
 // @f4 0x141ba1e40
 namespace ns_BSFlattenedBoneTree_GetObjectByName {
@@ -1700,7 +1692,6 @@ void BSTScatterTableBase_ForEachImpl_int_BSTDefaultScatterTable(HashTable* table
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_int_BSTDefaultScatterTable
 
 // @f4 0x141ba2cc0
-namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_0a73bcf7 {
 struct TraversalVisitor;
 
 int BSFlattenedBoneTree_lambda_0a73bcf7_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -1727,10 +1718,8 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_0a73bcf7(TraversalNode* node, Tra
     }
     return result;
 }
-}   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_0a73bcf7
 
 // @f4 0x141ba2d90
-namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_697500f7 {
 struct TraversalVisitor;
 
 int BSFlattenedBoneTree_lambda_697500f7_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -1757,7 +1746,6 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_697500f7(TraversalNode* node, Tra
     }
     return result;
 }
-}   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_697500f7
 
 // @f4 0x141ba2e60
 namespace ns_BSScrapArray_ChildBoneAccum_ctor {
@@ -1818,7 +1806,6 @@ Anonymous_namespace_ChildBoneAccumScrapBSTArray* Anonymous_namespace_ChildBoneAc
 }   // namespace ns_BSTArray_ChildBoneAccum_BSScrapArrayAllocator_ctor
 
 // @f4 0x141ba2f80
-namespace ns_BSFlattenedBoneTree_FlattenedBone_ctor {
 void BSFixedString_ctor(void*);
 
 void* BSFlattenedBoneTree_FlattenedBone_ctor(void* apArg1)
@@ -1833,7 +1820,6 @@ void* BSFlattenedBoneTree_FlattenedBone_ctor(void* apArg1)
     BSFixedString_ctor(pThis);
     return apArg1;
 }
-}   // namespace ns_BSFlattenedBoneTree_FlattenedBone_ctor
 
 // @f4 0x141ba2fc0
 namespace ns_BSScrapArray_ChildBoneAccum_dtor {
@@ -1981,7 +1967,6 @@ BSFlattenedBoneTree::FlattenedBone& BSFlattenedBoneTree::FlattenedBone::operator
 }   // namespace ns_BSFlattenedBoneTree_FlattenedBone_operator_assign
 
 // @f4 0x141ba3200
-namespace ns_BSTHashMapBase_CopyKV_operator_call_int {
 void BSTScatterTableBase_SetAtImpl_BSFixedString_int_BSTScatterTableHeapAllocator(void*);
 
 int BSTHashMapBase_CopyKV_operator_call_int(void* apArg1)
@@ -1991,10 +1976,8 @@ int BSTHashMapBase_CopyKV_operator_call_int(void* apArg1)
     BSTScatterTableBase_SetAtImpl_BSFixedString_int_BSTScatterTableHeapAllocator(v1);
     return 1;
 }
-}   // namespace ns_BSTHashMapBase_CopyKV_operator_call_int
 
 // @f4 0x141ba3230
-namespace ns_BSFlattenedBoneTree_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, unsigned char);
@@ -2014,7 +1997,6 @@ void* BSFlattenedBoneTree_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSFlattenedBoneTree_scalar_deleting_dtor
 
 // @f4 0x141ba3290
 namespace ns_BSFlattenedBoneTree_FlattenedBone_scalar_deleting_dtor {
@@ -2363,7 +2345,6 @@ void Table_141ba3660::BSTScatterTableBase_RemoveAtImpl_BSFixedString_int(void* c
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSFixedString_int
 
 // @f4 0x142aeeb50
-namespace ns_init_BSFlattenedBoneTree_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSFlattenedBoneTree_ms_RTTI;
@@ -2375,4 +2356,3 @@ void init_BSFlattenedBoneTree_ms_RTTI()
 {
     NiRTTI_ctor(&BSFlattenedBoneTree_ms_RTTI, "BSFlattenedBoneTree", &NiNode_ms_RTTI);
 }
-}   // namespace ns_init_BSFlattenedBoneTree_ms_RTTI

@@ -672,7 +672,6 @@ void hkbAttachmentSetup_operator_new_hkbAttachmentModifier(unsigned long long va
 }   // namespace ns_hkbAttachmentSetup_operator_new_hkbAttachmentModifier
 
 // @f4 0x141ecbaa0
-namespace ns_hkbAttachmentModifier_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -686,7 +685,6 @@ void hkbAttachmentModifier_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbAttachmentModifier_operator_delete
 
 // @f4 0x141ecbb00
 namespace ns_hkRefPtr_hkbAttachmentSetup_operator_assign {

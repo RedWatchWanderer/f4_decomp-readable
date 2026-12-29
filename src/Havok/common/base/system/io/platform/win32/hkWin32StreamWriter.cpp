@@ -296,10 +296,8 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkWin32StreamWriter_scalar_deleting_dtor
 
 // @f4 0x141897160
-namespace ns_hkWin32StreamWriter_seekTellSupported {
 unsigned char* hkWin32StreamWriter_seekTellSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hkWin32StreamWriter_seekTellSupported

@@ -88,7 +88,6 @@ void hkcdSimdTree_treeOverlaps(void* apArg1, void* apArg2, void* apArg3, void* a
 }   // namespace ns_hkcdSimdTree_treeOverlaps
 
 // @f4 0x14184bf30
-namespace ns_hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_TransposedAabb {
 void hkcdSimdTreeUtils_aabbOverlaps_Trampoline_LeafCollectorQuery();
 
 void hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_TransposedAabb(void)
@@ -96,7 +95,6 @@ void hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_TransposedAa
     hkcdSimdTreeUtils_aabbOverlaps_Trampoline_LeafCollectorQuery();
     return;
 }
-}   // namespace ns_hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_TransposedAabb
 
 // @f4 0x14184bf40
 namespace ns_hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_hkAabb {

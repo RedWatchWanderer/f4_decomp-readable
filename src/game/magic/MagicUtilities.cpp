@@ -1343,7 +1343,6 @@ bool MagicUtilities_lambda_c8e41c59_operator_call(void* context, ManagedObject* 
 }   // namespace ns_MagicUtilities_lambda_c8e41c59_operator_call
 
 // @f4 0x140c741d0
-namespace ns_MagicUtilities_lambda_c8e41c59_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1360,7 +1359,6 @@ bool MagicUtilities_lambda_c8e41c59_helper_func_cdecl(ManagedObject* const& obje
     }
     return true;
 }
-}   // namespace ns_MagicUtilities_lambda_c8e41c59_helper_func_cdecl
 
 // @f4 0x140c74250
 namespace ns_MagicUtilities_lambda_1ff44199_operator_call {
@@ -1861,7 +1859,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MagicUtilities
 
 // @f4 0x142a96fb0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicUtilities {
 extern "C" void atexit_atonexit(void *callback);
 extern "C" char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicUtilities;
 
@@ -1870,7 +1867,6 @@ void RegisterStaticCallback()
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicUtilities);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicUtilities
 
 // @f4 0x142a96fc0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicUtilities {
@@ -1954,7 +1950,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MagicUtilities()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MagicUtilities
 
 // @f4 0x142a97070
-namespace ns_init_Movement_Constants_fSmallAngleS_MagicUtilities {
 extern float DEG_1_MagicUtilities;
 extern float fSmallAngleS_MagicUtilities;
 
@@ -1962,7 +1957,6 @@ void init_Movement_Constants_fSmallAngleS_MagicUtilities()
 {
     fSmallAngleS_MagicUtilities = DEG_1_MagicUtilities;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_MagicUtilities
 
 // @f4 0x142a97090
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MagicUtilities {

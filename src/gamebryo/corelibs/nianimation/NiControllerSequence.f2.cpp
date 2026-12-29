@@ -195,7 +195,6 @@ bool NiControllerSequence::IsEqual(NiObject* pkObject)
 }   // namespace ns_NiControllerSequence_IsEqual
 
 // @f4 0x141c14630
-namespace ns_NiControllerSequence_GetKeyTimeAtDivFreq {
 float NiControllerSequence_GetKeyTimeAt_BSFixedString();
 
 extern float real_ff7fffff;
@@ -211,7 +210,6 @@ float NiControllerSequence_GetKeyTimeAtDivFreq(uint64_t self)
         return (callResult91 / value361);
     }
 }
-}   // namespace ns_NiControllerSequence_GetKeyTimeAtDivFreq
 
 // @f4 0x141c14c80
 namespace ns_NiControllerSequence_Update {
@@ -755,7 +753,6 @@ float NiControllerSequence::ComputeScaledTime(float fTime, bool bStoreLastTime)
 }   // namespace ns_NiControllerSequence_ComputeScaledTime
 
 // @f4 0x142af0800
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiControllerSequence {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiControllerSequence;
@@ -770,10 +767,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiControllerSequence()
 
     ISQRT_ADDITIVE_CONSTANT_NiControllerSequence = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiControllerSequence
 
 // @f4 0x142af0820
-namespace ns_init_ISQRT_FACTOR_NiControllerSequence {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -791,4 +786,3 @@ void init_ISQRT_FACTOR_NiControllerSequence()
 
     ISQRT_FACTOR_NiControllerSequence = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiControllerSequence

@@ -1860,7 +1860,6 @@ bool CombatBehaviorThread_lambda_4e988318_operator_call(unsigned int* apValue, v
 }   // namespace ns_CombatBehaviorThread_lambda_4e988318_operator_call
 
 // @f4 0x1410c87c0
-namespace ns_CombatBehaviorThread_lambda_77098651_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -1870,7 +1869,6 @@ bool CombatBehaviorThread_lambda_77098651_operator_call(unsigned int* apValue, v
 		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_CombatBehaviorThread_lambda_77098651_operator_call
 
 // @f4 0x1410c8850
 namespace ns_CombatBehaviorThread_lambda_647756bc_operator_call {
@@ -2576,14 +2574,12 @@ void SmallArray::BSTArray_Clear_CombatBehaviorTreeNode(bool a_freeMemory)
 }   // namespace ns_BSTArray_Clear_CombatBehaviorTreeNode
 
 // @f4 0x1410c9160
-namespace ns_BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_MoveItems {
 // src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
 void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
         ? array + 8 : *reinterpret_cast<void**>(array + 8);
     reinterpret_cast<BSTArrayBase*>(array + 0x28)->MoveItems(items, dest, source, count, 0x8);
 }
-}   // namespace ns_BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_MoveItems
 
 // @f4 0x1410c9230
 namespace ns_BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_Remove {
@@ -2684,7 +2680,6 @@ void init_DEG_15_CombatBehaviorThread()
 }   // namespace ns_init_DEG_15_CombatBehaviorThread
 
 // @f4 0x142abbf20
-namespace ns_init_DEG_1_CombatBehaviorThread {
 extern float DEG_TO_RAD_CombatBehaviorThread;
 extern float DEG_1_CombatBehaviorThread;
 
@@ -2692,7 +2687,6 @@ void init_DEG_1_CombatBehaviorThread()
 {
     DEG_1_CombatBehaviorThread = DEG_TO_RAD_CombatBehaviorThread;
 }
-}   // namespace ns_init_DEG_1_CombatBehaviorThread
 
 // @f4 0x142abbf40
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorThread {
@@ -2781,7 +2775,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorThread()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorThread
 
 // @f4 0x142beb510
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorThread {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -2800,7 +2793,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorThread
 
 // @f4 0x142beb570
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorThread {

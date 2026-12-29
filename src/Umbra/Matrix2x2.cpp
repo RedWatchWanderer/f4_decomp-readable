@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x1428f94a0
-namespace ns_Umbra_Matrix2x2_getScale {
 // Computes the two 2D lengths of the two halves of a 4-float vector.  src: reasoned name
 float* Umbra_Matrix2x2_getScale(const float* values, float* result)
 {
@@ -15,7 +14,6 @@ float* Umbra_Matrix2x2_getScale(const float* values, float* result)
     result[1] = sqrtf(w * w + y * y);
     return result;
 }
-}   // namespace ns_Umbra_Matrix2x2_getScale
 
 // @f4 0x1428f9930
 namespace ns_Umbra_Matrix2x2_invert {

@@ -1455,16 +1455,13 @@ bool bhkNPCollisionObject::IsPendingAddToWorld() const
 }   // namespace ns_bhkNPCollisionObject_IsPendingAddToWorld
 
 // @f4 0x141d83040
-namespace ns_NiCollisionObject_Convert {
 class bhkNPCollisionObjectBase;
 
 void NiCollisionObject_Convert(bhkNPCollisionObjectBase*)
 {
 }
-}   // namespace ns_NiCollisionObject_Convert
 
 // @f4 0x141d83050
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_bhkNPCollisionObjectUnlinked {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1480,7 +1477,6 @@ void BSTScatterTableHeapAllocator_Deallocate_bhkNPCollisionObjectUnlinked(void*,
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_bhkNPCollisionObjectUnlinked
 
 // @f4 0x141d830e0
 namespace ns_BSTScatterTableKernel_GetNewEntry_bhkNPCollisionObjectUnlinked {
@@ -1542,7 +1538,6 @@ Entry* BSTScatterTableKernel_GetOccupied_bhkNPCollisionObjectUnlinked(Entry* a_b
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_bhkNPCollisionObjectUnlinked
 
 // @f4 0x141d83150
-namespace ns_bhkNPCollisionObject_GetRTTI {
 class NiRTTI;
 class bhkNPCollisionObject;
 extern const NiRTTI bhkNPCollisionObject_ms_RTTI;
@@ -1552,10 +1547,8 @@ const NiRTTI* bhkNPCollisionObject_GetRTTI(const bhkNPCollisionObject*)
 {
     return &bhkNPCollisionObject_ms_RTTI;
 }
-}   // namespace ns_bhkNPCollisionObject_GetRTTI
 
 // @f4 0x141d83160
-namespace ns_bhkNPCollisionObjectBase_GetRTTI {
 class NiRTTI;
 class bhkNPCollisionObjectBase;
 extern const NiRTTI bhkNPCollisionObjectBase_ms_RTTI;
@@ -1565,7 +1558,6 @@ const NiRTTI* bhkNPCollisionObjectBase_GetRTTI(const bhkNPCollisionObjectBase*)
 {
     return &bhkNPCollisionObjectBase_ms_RTTI;
 }
-}   // namespace ns_bhkNPCollisionObjectBase_GetRTTI
 
 // @f4 0x141d83170
 namespace ns_bhkNPCollisionObjectUnlinked_GetRTTI {
@@ -1584,7 +1576,6 @@ const void* BGSProcedureRangeExecState::bhkNPCollisionObjectUnlinked_GetRTTI() c
 }   // namespace ns_bhkNPCollisionObjectUnlinked_GetRTTI
 
 // @f4 0x141d83180
-namespace ns_bhkNPCollisionProxyObject_GetRTTI {
 class NiRTTI;
 class bhkNPCollisionProxyObject;
 extern const NiRTTI bhkNPCollisionProxyObject_ms_RTTI;
@@ -1594,10 +1585,8 @@ const NiRTTI* bhkNPCollisionProxyObject_GetRTTI(const bhkNPCollisionProxyObject*
 {
     return &bhkNPCollisionProxyObject_ms_RTTI;
 }
-}   // namespace ns_bhkNPCollisionProxyObject_GetRTTI
 
 // @f4 0x141d83190
-namespace ns_BSTScatterTableDefaultHashPolicy_Hash_NiPointer {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 uint32_t BSTScatterTableDefaultHashPolicy_Hash_NiPointer(void* unused, const uint64_t* value)
@@ -1606,16 +1595,13 @@ uint32_t BSTScatterTableDefaultHashPolicy_Hash_NiPointer(void* unused, const uin
     BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
     return hash;
 }
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_Hash_NiPointer
 
 // @f4 0x141d831e0
-namespace ns_NiCollisionObject_Initialize {
 class bhkNPCollisionObjectBase;
 
 void NiCollisionObject_Initialize(bhkNPCollisionObjectBase*)
 {
 }
-}   // namespace ns_NiCollisionObject_Initialize
 
 // @f4 0x141d831f0
 namespace ns_BSTScatterTableKernel_InitializeTable_bhkNPCollisionObjectUnlinked {
@@ -1711,15 +1697,12 @@ void bhkNPCollisionObjectBase_LockMotion(Object* apArg1)
 }   // namespace ns_bhkNPCollisionObjectBase_LockMotion
 
 // @f4 0x141d83220
-namespace ns_BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObjectUnlinked {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObjectUnlinked()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObjectUnlinked
 
 // @f4 0x141d83230
-namespace ns_bhkNPCollisionObjectBase_NotifyTransChange {
 extern "C" {
     extern void* bhkNPCollisionObjectBase_pTransChangeFunc;
 }
@@ -1734,24 +1717,19 @@ extern "C" void bhkNPCollisionObjectBase_NotifyTransChange()
         target_func();
     }
 }
-}   // namespace ns_bhkNPCollisionObjectBase_NotifyTransChange
 
 // @f4 0x141d83250
-namespace ns_BSTScatterTableEntry_QKey_bhkNPCollisionObjectUnlinked {
 // Returns its argument unchanged.
 void* BSTScatterTableEntry_QKey_bhkNPCollisionObjectUnlinked(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_bhkNPCollisionObjectUnlinked
 
 // @f4 0x141d83260
-namespace ns_BSTSetKeyValuePolicy_QKey_bhkNPCollisionObjectUnlinked {
 void* BSTSetKeyValuePolicy_QKey_bhkNPCollisionObjectUnlinked(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTSetKeyValuePolicy_QKey_bhkNPCollisionObjectUnlinked
 
 // @f4 0x141d83270
 namespace ns_BSTSetBase_QSize_NiPointer {
@@ -1794,20 +1772,16 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_bh
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_bhkNPCollisionObjectUnlinked
 
 // @f4 0x141d832a0
-namespace ns_BSTScatterTableEntry_QValue_bhkNPCollisionObjectUnlinked {
 void* BSTScatterTableEntry_QValue_bhkNPCollisionObjectUnlinked(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_bhkNPCollisionObjectUnlinked
 
 // @f4 0x141d832b0
-namespace ns_BSTSetKeyValuePolicy_QValue_bhkNPCollisionObjectUnlinked {
 void* BSTSetKeyValuePolicy_QValue_bhkNPCollisionObjectUnlinked(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTSetKeyValuePolicy_QValue_bhkNPCollisionObjectUnlinked
 
 // @f4 0x141d832c0
 namespace ns_BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked {
@@ -1887,7 +1861,6 @@ void BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked(Table_BSTScatterTab
 }   // namespace ns_BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked
 
 // @f4 0x141d833f0
-namespace ns_BSTScatterTableKernel_Remove_bhkNPCollisionObjectUnlinked {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_bhkNPCollisionObjectUnlinked(void* self, void* a, void* b, void* c)
@@ -1895,7 +1868,6 @@ uintptr_t BSTScatterTableKernel_Remove_bhkNPCollisionObjectUnlinked(void* self, 
     uintptr_t scratch[1];
     return BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked(self, a, b, c, scratch);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_bhkNPCollisionObjectUnlinked
 
 // @f4 0x141d83410
 namespace ns_BSTSetBase_RemoveElement_NiPointer {
@@ -2030,7 +2002,6 @@ bool BSTScatterTableKernel_SetAt_bhkNPCollisionObject_2(SetTable* table, SetEntr
 }   // namespace ns_BSTScatterTableKernel_SetAt_bhkNPCollisionObject_2
 
 // @f4 0x141d83650
-namespace ns_BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_2 {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_bhkNPCollisionObject(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked(HashMap* map);
@@ -2044,4 +2015,3 @@ void BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_2(HashMap* map, void** k
     while (!BSTScatterTableKernel_SetAt_bhkNPCollisionObject(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_2

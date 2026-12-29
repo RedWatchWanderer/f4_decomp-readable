@@ -1123,7 +1123,6 @@ PointerHolder* PointerHolder::BSTScatterTableEntry_scalar_deleting_dtor_StaticAv
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_StaticAvoidNodeArray
 
 // @f4 0x140f4f050
-namespace ns_IStaticAvoidNodeManager_scalar_deleting_dtor {
 struct MenuShaderTarget;
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1144,7 +1143,6 @@ MenuShaderTarget* IStaticAvoidNodeManager_scalar_deleting_dtor(MenuShaderTarget*
     }
     return target;
 }
-}   // namespace ns_IStaticAvoidNodeManager_scalar_deleting_dtor
 
 // @f4 0x140f4f0b0
 namespace ns_StaticAvoidNodeArray_scalar_deleting_dtor {
@@ -1583,12 +1581,10 @@ void MoveHeapArrayItemsOfSize14(uint8_t* array, uint32_t dest, uint32_t source, 
 }   // namespace ns_BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140f4f860
-namespace ns_BSTScatterTableKernel_NoOpFunctor_StaticAvoidNodeArray {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_StaticAvoidNodeArray()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_StaticAvoidNodeArray
 
 // @f4 0x140f4f870
 namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_QAllocSize {
@@ -1962,7 +1958,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_StaticA
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_StaticAvoidNodeManager
 
 // @f4 0x142ab16d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_StaticAvoidNodeManager {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_StaticAvoidNodeManager();
 
@@ -1970,7 +1965,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_StaticAvoidNodeM
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_StaticAvoidNodeManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_StaticAvoidNodeManager
 
 // @f4 0x142be6530
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_StaticAvoidNodeManager {

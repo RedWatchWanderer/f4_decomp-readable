@@ -845,7 +845,6 @@ namespace BSTIOStream
 }   // namespace ns_BSTIOStream_TOStream_BSIOStreamTraits_scalar_deleting_dtor
 
 // @f4 0x141cc6530
-namespace ns_BSIStream_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -865,10 +864,8 @@ void* BSIStream_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSIStream_scalar_deleting_dtor
 
 // @f4 0x141cc6590
-namespace ns_BSOStream_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -888,4 +885,3 @@ void* BSOStream_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSOStream_scalar_deleting_dtor

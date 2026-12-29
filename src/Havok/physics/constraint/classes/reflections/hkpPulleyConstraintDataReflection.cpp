@@ -2,21 +2,16 @@
 #include "f4_common.h"
 
 // @f4 0x141df2c90
-namespace ns_finishLoadedObjecthkpPulleyConstraintDataAtoms {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkpPulleyConstraintDataAtoms() {
 }
-}   // namespace ns_finishLoadedObjecthkpPulleyConstraintDataAtoms
 
 // @f4 0x141df2ca0
-namespace ns_cleanupLoadedObjecthkpPulleyConstraintDataAtoms {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpPulleyConstraintDataAtoms() {
 }
-}   // namespace ns_cleanupLoadedObjecthkpPulleyConstraintDataAtoms
 
 // @f4 0x141df2cb0
-namespace ns_finishLoadedObjecthkpPulleyConstraintData {
 extern uint8_t hkpPulleyConstraintData_vftable[];
 extern void hkpConstraintData_ctor(void);
 
@@ -28,7 +23,6 @@ void finishLoadedObjecthkpPulleyConstraintData(uint64_t *p)
   }
   return;
 }
-}   // namespace ns_finishLoadedObjecthkpPulleyConstraintData
 
 // @f4 0x141df2ce0
 namespace ns_cleanupLoadedObjecthkpPulleyConstraintData {
@@ -100,7 +94,6 @@ void* hkpPulleyConstraintData_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 }   // namespace ns_hkpPulleyConstraintData_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x142b09000
-namespace ns_init_hkpPulleyConstraintDataAtomsClass {
 extern unsigned char hkpPulleyConstraintData_AtomsClass_Members[];
 extern unsigned char hkpPulleyConstraintDataAtomsClass[];
 
@@ -110,10 +103,8 @@ void init_hkpPulleyConstraintDataAtomsClass()
 {
     hkClass_ctor(hkpPulleyConstraintDataAtomsClass, "hkpPulleyConstraintDataAtoms", 0, 112, 0, 0, 0, 0, hkpPulleyConstraintData_AtomsClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpPulleyConstraintDataAtomsClass
 
 // @f4 0x142b09060
-namespace ns_init_hkpPulleyConstraintDataClass {
 extern unsigned char hkpPulleyConstraintDataClass_Members[];
 extern unsigned char hkpConstraintDataClass[];
 extern unsigned char hkpPulleyConstraintDataClass[];
@@ -124,10 +115,8 @@ void init_hkpPulleyConstraintDataClass()
 {
     hkClass_ctor(hkpPulleyConstraintDataClass, "hkpPulleyConstraintData", hkpConstraintDataClass, 144, 0, 0, 0, 0, hkpPulleyConstraintDataClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpPulleyConstraintDataClass
 
 // @f4 0x142b090d0
-namespace ns_init_hkpPulleyConstraintDataTypeInfo {
 extern const void* hkpPulleyConstraintDataTypeInfo;
 extern const void* hkpPulleyConstraintDataTypeInfo_m_scopedName;
 extern void (*hkpPulleyConstraintDataTypeInfo_m_finishLoadedObjectFunction)();
@@ -150,4 +139,3 @@ void init_hkpPulleyConstraintDataTypeInfo()
 	hkpPulleyConstraintDataTypeInfo_m_vtable = pResult;
 	hkpPulleyConstraintDataTypeInfo_m_size = 0x90;
 }
-}   // namespace ns_init_hkpPulleyConstraintDataTypeInfo

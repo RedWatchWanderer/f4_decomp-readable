@@ -108,11 +108,9 @@ void atexit_PipboyCommandResult_CommandIdKeySC() { BSFixedStringCS_dtor(&PipboyC
 }   // namespace ns_atexit_PipboyCommandResult_CommandIdKeySC
 
 // @f4 0x142bc74f0
-namespace ns_atexit_PipboyCommandResult_CommandSuccessKeySC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PipboyCommandResult_CommandSuccessKeySC;
 void BSFixedStringCS_dtor(void *object);
 
 void atexit_PipboyCommandResult_CommandSuccessKeySC() { BSFixedStringCS_dtor(&PipboyCommandResult_CommandSuccessKeySC); }
-}   // namespace ns_atexit_PipboyCommandResult_CommandSuccessKeySC

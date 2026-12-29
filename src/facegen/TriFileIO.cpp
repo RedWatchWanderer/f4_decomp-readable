@@ -850,7 +850,6 @@ bool fffReadTriFile(FutBinaryFileC& file, FffTriFileDataS& triData, unsigned aui
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1429359e0
-namespace ns_BSScrapArray_char_ctor_TriFileIO {
 void BSTArray_char_BSScrapArrayAllocator_ctor_TriFileIO(void* apThis);
 
 void* BSScrapArray_char_ctor_TriFileIO(void* apThis)
@@ -858,10 +857,8 @@ void* BSScrapArray_char_ctor_TriFileIO(void* apThis)
 	BSTArray_char_BSScrapArrayAllocator_ctor_TriFileIO(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScrapArray_char_ctor_TriFileIO
 
 // @f4 0x142935a00
-namespace ns_BSScrapArray_ShortVert_ctor {
 void BSTArray_ShortVert_BSScrapArrayAllocator_ctor(void* apThis);
 
 void* BSScrapArray_ShortVert_ctor(void* apThis)
@@ -869,7 +866,6 @@ void* BSScrapArray_ShortVert_ctor(void* apThis)
 	BSTArray_ShortVert_BSScrapArrayAllocator_ctor(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScrapArray_ShortVert_ctor
 
 // @f4 0x142935a20
 namespace ns_BSScrapArray_FR2Vect3TC_float_ctor {
@@ -1716,7 +1712,6 @@ bool Arr::SetSize(uint32_t auiNewSize) {
 }   // namespace ns_BSTArray_FR2Vect3TC_float_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x142b50f90
-namespace ns_init_std_Error_objects_int_Generic_object_TriFileIO {
 void atexit_std_Error_objects_int_Generic_object_TriFileIO();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1725,10 +1720,8 @@ void init_std_Error_objects_int_Generic_object_TriFileIO()
 {
     atexit_atonexit(atexit_std_Error_objects_int_Generic_object_TriFileIO);
 }
-}   // namespace ns_init_std_Error_objects_int_Generic_object_TriFileIO
 
 // @f4 0x142b50fa0
-namespace ns_init_std_Error_objects_int_Iostream_object_TriFileIO {
 void atexit_std_Error_objects_int_Iostream_object_TriFileIO();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1737,10 +1730,8 @@ void init_std_Error_objects_int_Iostream_object_TriFileIO()
 {
     atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_TriFileIO);
 }
-}   // namespace ns_init_std_Error_objects_int_Iostream_object_TriFileIO
 
 // @f4 0x142b50fb0
-namespace ns_init_std_Error_objects_int_System_object_TriFileIO {
 void atexit_std_Error_objects_int_System_object_TriFileIO();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1749,30 +1740,24 @@ void init_std_Error_objects_int_System_object_TriFileIO()
 {
     atexit_atonexit(atexit_std_Error_objects_int_System_object_TriFileIO);
 }
-}   // namespace ns_init_std_Error_objects_int_System_object_TriFileIO
 
 // @f4 0x142b50fc0
-namespace ns_init_std_num_put_id_char_TriFileIO {
 extern __int64 std_num_put_id_char;
 
 void init_std_num_put_id_char_TriFileIO()
 {
 	std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_char_TriFileIO
 
 // @f4 0x142b50fd0
-namespace ns_init_std_num_put_id_wchar_t_TriFileIO {
 extern __int64 std_num_put_id_wchar_t;
 
 void init_std_num_put_id_wchar_t_TriFileIO()
 {
 	std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_wchar_t_TriFileIO
 
 // @f4 0x142b50fe0
-namespace ns_init_DEG_10_TriFileIO {
 extern float DEG_1_TriFileIO;
 extern float real_41200000;
 extern float DEG_10_TriFileIO;
@@ -1781,10 +1766,8 @@ void init_DEG_10_TriFileIO()
 {
 	DEG_10_TriFileIO = real_41200000 * DEG_1_TriFileIO;
 }
-}   // namespace ns_init_DEG_10_TriFileIO
 
 // @f4 0x142b51000
-namespace ns_init_DEG_120_TriFileIO {
 extern float DEG_1_TriFileIO;
 extern float real_42f00000;
 extern float DEG_120_TriFileIO;
@@ -1793,10 +1776,8 @@ void init_DEG_120_TriFileIO()
 {
 	DEG_120_TriFileIO = real_42f00000 * DEG_1_TriFileIO;
 }
-}   // namespace ns_init_DEG_120_TriFileIO
 
 // @f4 0x142b51020
-namespace ns_init_DEG_135_TriFileIO {
 extern float DEG_1_TriFileIO;
 extern float real_43070000;
 extern float DEG_135_TriFileIO;
@@ -1805,10 +1786,8 @@ void init_DEG_135_TriFileIO()
 {
 	DEG_135_TriFileIO = real_43070000 * DEG_1_TriFileIO;
 }
-}   // namespace ns_init_DEG_135_TriFileIO
 
 // @f4 0x142b51040
-namespace ns_init_DEG_150_TriFileIO {
 extern float DEG_1_TriFileIO;
 extern float real_43160000;
 extern float DEG_150_TriFileIO;
@@ -1817,10 +1796,8 @@ void init_DEG_150_TriFileIO()
 {
 	DEG_150_TriFileIO = real_43160000 * DEG_1_TriFileIO;
 }
-}   // namespace ns_init_DEG_150_TriFileIO
 
 // @f4 0x142b51060
-namespace ns_init_DEG_15_TriFileIO {
 extern float DEG_1_TriFileIO;
 extern float real_41700000;
 extern float DEG_15_TriFileIO;
@@ -1829,10 +1806,8 @@ void init_DEG_15_TriFileIO()
 {
 	DEG_15_TriFileIO = real_41700000 * DEG_1_TriFileIO;
 }
-}   // namespace ns_init_DEG_15_TriFileIO
 
 // @f4 0x142b51080
-namespace ns_init_DEG_180_TriFileIO {
 extern float DEG_1_TriFileIO;
 extern float real_43340000;
 extern float DEG_180_TriFileIO;
@@ -1841,10 +1816,8 @@ void init_DEG_180_TriFileIO()
 {
 	DEG_180_TriFileIO = real_43340000 * DEG_1_TriFileIO;
 }
-}   // namespace ns_init_DEG_180_TriFileIO
 
 // @f4 0x142b510a0
-namespace ns_init_DEG_1_TriFileIO {
 extern float DEG_TO_RAD_TriFileIO;
 extern float DEG_1_TriFileIO;
 
@@ -1852,10 +1825,8 @@ void init_DEG_1_TriFileIO()
 {
     DEG_1_TriFileIO = DEG_TO_RAD_TriFileIO;
 }
-}   // namespace ns_init_DEG_1_TriFileIO
 
 // @f4 0x142b510c0
-namespace ns_init_DEG_270_TriFileIO {
 extern float DEG_1_TriFileIO;
 extern float real_43870000;
 extern float DEG_270_TriFileIO;
@@ -1864,10 +1835,8 @@ void init_DEG_270_TriFileIO()
 {
 	DEG_270_TriFileIO = real_43870000 * DEG_1_TriFileIO;
 }
-}   // namespace ns_init_DEG_270_TriFileIO
 
 // @f4 0x142b510e0
-namespace ns_init_DEG_30_TriFileIO {
 extern float DEG_1_TriFileIO;
 extern float real_41f00000;
 extern float DEG_30_TriFileIO;
@@ -1876,10 +1845,8 @@ void init_DEG_30_TriFileIO()
 {
 	DEG_30_TriFileIO = real_41f00000 * DEG_1_TriFileIO;
 }
-}   // namespace ns_init_DEG_30_TriFileIO
 
 // @f4 0x142b51100
-namespace ns_init_DEG_360_TriFileIO {
 extern float DEG_1_TriFileIO;
 extern float real_43b40000;
 extern float DEG_360_TriFileIO;
@@ -1888,10 +1855,8 @@ void init_DEG_360_TriFileIO()
 {
 	DEG_360_TriFileIO = real_43b40000 * DEG_1_TriFileIO;
 }
-}   // namespace ns_init_DEG_360_TriFileIO
 
 // @f4 0x142b51120
-namespace ns_init_DEG_45_TriFileIO {
 extern float DEG_1_TriFileIO;
 extern float real_42340000;
 extern float DEG_45_TriFileIO;
@@ -1900,10 +1865,8 @@ void init_DEG_45_TriFileIO()
 {
 	DEG_45_TriFileIO = real_42340000 * DEG_1_TriFileIO;
 }
-}   // namespace ns_init_DEG_45_TriFileIO
 
 // @f4 0x142b51140
-namespace ns_init_DEG_5_TriFileIO {
 extern float DEG_1_TriFileIO;
 extern float real_40a00000;
 extern float DEG_5_TriFileIO;
@@ -1912,10 +1875,8 @@ void init_DEG_5_TriFileIO()
 {
 	DEG_5_TriFileIO = real_40a00000 * DEG_1_TriFileIO;
 }
-}   // namespace ns_init_DEG_5_TriFileIO
 
 // @f4 0x142b51160
-namespace ns_init_DEG_60_TriFileIO {
 extern float DEG_1_TriFileIO;
 extern float real_42700000;
 extern float DEG_60_TriFileIO;
@@ -1924,10 +1885,8 @@ void init_DEG_60_TriFileIO()
 {
 	DEG_60_TriFileIO = real_42700000 * DEG_1_TriFileIO;
 }
-}   // namespace ns_init_DEG_60_TriFileIO
 
 // @f4 0x142b51180
-namespace ns_init_DEG_75_TriFileIO {
 extern float DEG_1_TriFileIO;
 extern float real_42960000;
 extern float DEG_75_TriFileIO;
@@ -1936,10 +1895,8 @@ void init_DEG_75_TriFileIO()
 {
 	DEG_75_TriFileIO = real_42960000 * DEG_1_TriFileIO;
 }
-}   // namespace ns_init_DEG_75_TriFileIO
 
 // @f4 0x142b511a0
-namespace ns_init_DEG_90_TriFileIO {
 extern float DEG_1_TriFileIO;
 extern float real_42b40000;
 extern float DEG_90_TriFileIO;
@@ -1948,10 +1905,8 @@ void init_DEG_90_TriFileIO()
 {
 	DEG_90_TriFileIO = real_42b40000 * DEG_1_TriFileIO;
 }
-}   // namespace ns_init_DEG_90_TriFileIO
 
 // @f4 0x142c0bee0
-namespace ns_atexit_std_Error_objects_int_Generic_object_TriFileIO {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char std_error_category_vftable;
@@ -1961,10 +1916,8 @@ void atexit_std_Error_objects_int_Generic_object_TriFileIO()
 {
     std_Error_objects_int_Generic_object = &std_error_category_vftable;
 }
-}   // namespace ns_atexit_std_Error_objects_int_Generic_object_TriFileIO
 
 // @f4 0x142c0bef0
-namespace ns_atexit_std_Error_objects_int_Iostream_object_TriFileIO {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char std_error_category_vftable;
@@ -1974,10 +1927,8 @@ void atexit_std_Error_objects_int_Iostream_object_TriFileIO()
 {
     std_Error_objects_int_Iostream_object = &std_error_category_vftable;
 }
-}   // namespace ns_atexit_std_Error_objects_int_Iostream_object_TriFileIO
 
 // @f4 0x142c0bf00
-namespace ns_atexit_std_Error_objects_int_System_object_TriFileIO {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char std_error_category_vftable;
@@ -1987,4 +1938,3 @@ void atexit_std_Error_objects_int_System_object_TriFileIO()
 {
     std_Error_objects_int_System_object = &std_error_category_vftable;
 }
-}   // namespace ns_atexit_std_Error_objects_int_System_object_TriFileIO

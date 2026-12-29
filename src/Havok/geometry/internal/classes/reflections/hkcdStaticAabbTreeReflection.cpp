@@ -6,7 +6,6 @@
 #include "shared/hkTypeInfo.h"
 
 // @f4 0x141dea140
-namespace ns_finishLoadedObjecthkcdStaticAabbTree {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkcdStaticAabbTree_ctor(void* apThis);
@@ -16,7 +15,6 @@ void finishLoadedObjecthkcdStaticAabbTree(void* apThis)
 	if (apThis)
 		hkcdStaticAabbTree_ctor(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkcdStaticAabbTree
 
 // @f4 0x141dea160
 namespace ns_cleanupLoadedObjecthkcdStaticAabbTree {
@@ -62,7 +60,6 @@ void* getVtablehkcdStaticAabbTree()
 }   // namespace ns_getVtablehkcdStaticAabbTree
 
 // @f4 0x142b020a0
-namespace ns_init_hkcdStaticAabbTreeClass {
 extern const char hkcdStaticAabbTree_Members[];
 extern unsigned char hkcdStaticAabbTreeClass[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -73,7 +70,6 @@ void init_hkcdStaticAabbTreeClass()
 {
     hkClass_ctor(hkcdStaticAabbTreeClass, "hkcdStaticAabbTree", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkcdStaticAabbTree_Members, 2, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkcdStaticAabbTreeClass
 
 // @f4 0x142b02110
 namespace ns_init_hkcdStaticAabbTreeTypeInfo {

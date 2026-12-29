@@ -18,12 +18,10 @@
 #include "shared/hknpQueryFilterData.h"
 
 // @f4 0x1418ebb10
-namespace ns_hkMath_max2_int_int_hknpPairCollisionFilter {
 int hkMath_max2_int_int_hknpPairCollisionFilter(int apArg1, int apArg2)
 {
     return (apArg1 > apArg2 ? apArg1 : apArg2);
 }
-}   // namespace ns_hkMath_max2_int_int_hknpPairCollisionFilter
 
 // @f4 0x1418ebb20
 namespace ns_hknpPairCollisionFilter_ctor_hknpCollisionFilter {
@@ -742,7 +740,6 @@ State* hkMap_ctor_hknpPairCollisionFilter(State* self, uint32_t length)
 }   // namespace ns_hkMap_ctor_hknpPairCollisionFilter
 
 // @f4 0x1418ec060
-namespace ns_hkMapBase_ctor_hknpPairCollisionFilter {
 void hkMapBase_init_hknpPairCollisionFilter(void*);
 
 void* hkMapBase_ctor_hknpPairCollisionFilter(void* apArg1)
@@ -750,7 +747,6 @@ void* hkMapBase_ctor_hknpPairCollisionFilter(void* apArg1)
     hkMapBase_init_hknpPairCollisionFilter(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkMapBase_ctor_hknpPairCollisionFilter
 
 // @f4 0x1418ec120
 namespace ns_hkMapBase_dtor_hknpPairCollisionFilter {
@@ -833,7 +829,6 @@ void hkMapBase_operator_delete_hknpPairCollisionFilter(void* p, uint64_t __forma
 }   // namespace ns_hkMapBase_operator_delete_hknpPairCollisionFilter
 
 // @f4 0x1418ec1c0
-namespace ns_hknpPairCollisionFilter_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -847,7 +842,6 @@ void hknpPairCollisionFilter_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpPairCollisionFilter_operator_delete
 
 // @f4 0x1418ec240
 namespace ns_hknpPairCollisionFilter_scalar_deleting_dtor {

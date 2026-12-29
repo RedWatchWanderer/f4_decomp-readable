@@ -170,7 +170,6 @@ void hkStringObject::operator delete(void* p, unsigned __int64 nbytes)
 }   // namespace ns_hkStringObject_operator_delete
 
 // @f4 0x142afe780
-namespace ns_init_hkStringObjectClass {
 extern unsigned char hkStringObjectClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkStringObjectClass[];
@@ -181,7 +180,6 @@ void init_hkStringObjectClass()
 {
     hkClass_ctor(hkStringObjectClass, "hkStringObject", hkReferencedObjectClass_2, 24, 0, 0, 0, 0, hkStringObjectClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkStringObjectClass
 
 // @f4 0x142afe7f0
 namespace ns_init_hkStringObjectTypeInfo {

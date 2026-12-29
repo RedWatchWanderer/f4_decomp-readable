@@ -4,7 +4,6 @@
 #include <cmath>
 
 // @f4 0x142aeedd0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiSwitchNode {
 extern float real_3f758559;
 extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_NiSwitchNode;
@@ -16,10 +15,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiSwitchNode()
     float factor = real_3f800a31;
     ISQRT_ADDITIVE_CONSTANT_NiSwitchNode = factor / sqrtf(divisor);
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiSwitchNode
 
 // @f4 0x142aeedf0
-namespace ns_init_ISQRT_FACTOR_NiSwitchNode {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -37,4 +34,3 @@ void init_ISQRT_FACTOR_NiSwitchNode()
 
     ISQRT_FACTOR_NiSwitchNode = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiSwitchNode

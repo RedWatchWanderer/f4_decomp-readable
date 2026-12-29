@@ -1048,7 +1048,6 @@ uint32_t NiPointerNiPropertyArray::AddUninitialized()
 }   // namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x1404b2b80
-namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Clear {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
@@ -1083,7 +1082,6 @@ void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Clear(int64_t *s
   }
   return;
 }
-}   // namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1404b2c20
 namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Clear {

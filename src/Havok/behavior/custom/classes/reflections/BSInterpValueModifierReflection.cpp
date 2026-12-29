@@ -4,7 +4,6 @@
 #include "shared/hkTypeInfo.h"
 
 // @f4 0x141df1640
-namespace ns_finishLoadedObjectBSInterpValueModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSInterpValueModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -14,7 +13,6 @@ void finishLoadedObjectBSInterpValueModifier(void* apThis)
 	if (apThis)
 		BSInterpValueModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSInterpValueModifier
 
 // @f4 0x141df1660
 namespace ns_cleanupLoadedObjectBSInterpValueModifier {
@@ -53,7 +51,6 @@ void* getVtableBSInterpValueModifier()
 }   // namespace ns_getVtableBSInterpValueModifier
 
 // @f4 0x142b07580
-namespace ns_init_BSInterpValueModifierClass {
 extern unsigned char BSInterpValueModifierClass_Members[];
 extern unsigned char BSInterpValueModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -65,10 +62,8 @@ void init_BSInterpValueModifierClass()
 {
     hkClass_ctor(BSInterpValueModifierClass, "BSInterpValueModifier", hkbModifierClass, 112, 0, 0, 0, 0, BSInterpValueModifierClass_Members, 5, BSInterpValueModifier_Default, 0, 0, 0);
 }
-}   // namespace ns_init_BSInterpValueModifierClass
 
 // @f4 0x142b075f0
-namespace ns_init_BSInterpValueModifierTypeInfo {
 extern hkTypeInfo BSInterpValueModifierTypeInfo;
 const void* getVtableBSInterpValueModifier();
 void finishLoadedObjectBSInterpValueModifier(void* object, int finishing);
@@ -85,4 +80,3 @@ void InitTypeInfo_BSInterpValueModifier()
     BSInterpValueModifierTypeInfo.vtable = vtable;
     BSInterpValueModifierTypeInfo.size = 0x70;
 }
-}   // namespace ns_init_BSInterpValueModifierTypeInfo

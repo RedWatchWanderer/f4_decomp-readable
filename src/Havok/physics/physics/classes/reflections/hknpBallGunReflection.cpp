@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141e02ab0
-namespace ns_finishLoadedObjecthknpBallGun {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpBallGun_ctor(void* apThis);
@@ -13,7 +12,6 @@ void finishLoadedObjecthknpBallGun(void* apThis)
 	if (apThis)
 		hknpBallGun_ctor(apThis);
 }
-}   // namespace ns_finishLoadedObjecthknpBallGun
 
 // @f4 0x141e02ad0
 namespace ns_cleanupLoadedObjecthknpBallGun {
@@ -52,7 +50,6 @@ void* getVtablehknpBallGun()
 }   // namespace ns_getVtablehknpBallGun
 
 // @f4 0x142b0efa0
-namespace ns_init_hknpBallGunClass {
 extern unsigned char hknpBallGun_Members[];
 extern const char hknpBallGun_Default[];
 extern unsigned char hknpBallGunClass[];
@@ -64,7 +61,6 @@ void init_hknpBallGunClass()
 {
     hkClass_ctor(hknpBallGunClass, "hknpBallGun", hknpFirstPersonGunClass, 144, 0, 0, 0, 0, hknpBallGun_Members, 11, hknpBallGun_Default, 0, 0, 0);
 }
-}   // namespace ns_init_hknpBallGunClass
 
 // @f4 0x142b0f010
 namespace ns_init_hknpBallGunTypeInfo {

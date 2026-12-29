@@ -828,7 +828,6 @@ bool SoulTrapEffect_lambda_6d1ff493_helper_func_cdecl(EventSink* sink)
 }   // namespace ns_SoulTrapEffect_lambda_6d1ff493_helper_func_cdecl
 
 // @f4 0x140c83fd0
-namespace ns_SoulTrapEffect_ctor {
 // Base constructor of the object.
 void ActiveEffect_ctor(ConstructedObject* object);
 
@@ -841,7 +840,6 @@ ConstructedObject* SoulTrapEffect_ctor(ConstructedObject* object)
     object->vtable = &SoulTrapEffect_vftable;
     return object;
 }
-}   // namespace ns_SoulTrapEffect_ctor
 
 // @f4 0x140c84010
 namespace ns_SoulTrapEffect_scalar_deleting_dtor {
@@ -901,7 +899,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SoulTrapEffect
 
 // @f4 0x142a98740
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SoulTrapEffect {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SoulTrapEffect();
 
@@ -909,7 +906,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SoulTrapEffec
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SoulTrapEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SoulTrapEffect
 
 // @f4 0x142a98750
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SoulTrapEffect {
@@ -946,7 +942,6 @@ void init_DEG_15_SoulTrapEffect()
 }   // namespace ns_init_DEG_15_SoulTrapEffect
 
 // @f4 0x142a98790
-namespace ns_init_DEG_1_SoulTrapEffect {
 extern float DEG_TO_RAD_SoulTrapEffect;
 extern float DEG_1_SoulTrapEffect;
 
@@ -954,7 +949,6 @@ void init_DEG_1_SoulTrapEffect()
 {
     DEG_1_SoulTrapEffect = DEG_TO_RAD_SoulTrapEffect;
 }
-}   // namespace ns_init_DEG_1_SoulTrapEffect
 
 // @f4 0x142a987b0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SoulTrapEffect {
@@ -991,7 +985,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_SoulTrapEffect()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SoulTrapEffect
 
 // @f4 0x142a98800
-namespace ns_init_Movement_Constants_fSmallAngleS_SoulTrapEffect {
 extern float DEG_1_SoulTrapEffect;
 extern float fSmallAngleS_SoulTrapEffect;
 
@@ -999,7 +992,6 @@ void init_Movement_Constants_fSmallAngleS_SoulTrapEffect()
 {
     fSmallAngleS_SoulTrapEffect = DEG_1_SoulTrapEffect;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_SoulTrapEffect
 
 // @f4 0x142a98820
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SoulTrapEffect {
@@ -1042,7 +1034,6 @@ void init_bhkConvert_vBS2HkScaleSC_SoulTrapEffect()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_SoulTrapEffect
 
 // @f4 0x142a988a0
-namespace ns_init_bhkConvert_vHk2BSScaleSC_SoulTrapEffect {
 extern float fHk2BSScaleSC_SoulTrapEffect;
 extern float vHk2BSScaleSC_SoulTrapEffect;
 extern float vHk2BSScaleSC_m128_f32_1_SoulTrapEffect;
@@ -1054,7 +1045,6 @@ void init_bhkConvert_vHk2BSScaleSC_SoulTrapEffect()
 	vHk2BSScaleSC_m128_f32_1_SoulTrapEffect = fHk2BSScaleSC_SoulTrapEffect;
 	vHk2BSScaleSC_m128_f32_2_SoulTrapEffect = fHk2BSScaleSC_SoulTrapEffect;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_SoulTrapEffect
 
 // @f4 0x142bd6080
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SoulTrapEffect {
@@ -1093,10 +1083,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SoulTrapEffe
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SoulTrapEffect
 
 // @f4 0x142bd6100
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SoulTrapEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SoulTrapEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SoulTrapEffect

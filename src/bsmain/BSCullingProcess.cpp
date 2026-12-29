@@ -1283,7 +1283,6 @@ void BSCullingGroup_Reset(CullingQueues* queues) {
 }   // namespace ns_BSCullingGroup_Reset
 
 // @f4 0x141ccda60
-namespace ns_BSCullingGroup_InitSDM {
 void CullingJob_InitSDM();
 
 void BSCullingGroup_InitSDM(void)
@@ -1291,7 +1290,6 @@ void BSCullingGroup_InitSDM(void)
     CullingJob_InitSDM();
     return;
 }
-}   // namespace ns_BSCullingGroup_InitSDM
 
 // @f4 0x141ccda70
 namespace ns_BSCullingGroup_KillSDM {
@@ -3001,7 +2999,6 @@ bool BSTScatterTableKernel_SetAt_NiAVObject_bool_NoOpPreviousValueFunctor(HashTa
 }   // namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_bool_NoOpPreviousValueFunctor
 
 // @f4 0x141ccf860
-namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_bool_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_NiAVObject_bool(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_NiAVObject_bool_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -3016,7 +3013,6 @@ void BSTScatterTableBase_SetAtImpl_NiAVObject_bool_BSTScatterTableKernel(Scatter
         BSTScatterTableBase_Rehash_NiAVObject_bool(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_bool_BSTScatterTableKernel
 
 // @f4 0x141ccf8f0
 namespace ns_BSTArray_CullingJob_BatchCull_BatchParam_BSTArrayHeapAllocator_ctor {
@@ -3703,7 +3699,6 @@ Singleton* Singleton::CullerArenaScrapHeap_scalar_deleting_dtor(uint32_t a_flags
 }   // namespace ns_CullerArenaScrapHeap_scalar_deleting_dtor
 
 // @f4 0x141cd0730
-namespace ns_CullingJob_SubGroupScrapHeap_scalar_deleting_dtor {
 extern "C" void ScrapHeap_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -3723,7 +3718,6 @@ extern "C" void* CullingJob_SubGroupScrapHeap_scalar_deleting_dtor(void* self, u
     }
     return self;
 }
-}   // namespace ns_CullingJob_SubGroupScrapHeap_scalar_deleting_dtor
 
 // @f4 0x141cd07b0
 namespace ns_BSTArray_CullingJob_BatchCull_BatchParam_BSTArrayHeapAllocator_Add {
@@ -5393,7 +5387,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAV
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess
 
 // @f4 0x141cd26f0
-namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess_2 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -5404,7 +5397,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAV
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess_2
 
 // @f4 0x141cd2710
 namespace ns_BSTScatterTableKernel_HashToIndex_NiAVObject_bool {
@@ -5570,7 +5562,6 @@ void Array::BSTArray_InitialReserve_CullParam(uint32_t count)
 }   // namespace ns_BSTArray_InitialReserve_CullParam
 
 // @f4 0x141cd29d0
-namespace ns_BSTSingletonSDM_KillSDM_BatchCull {
 extern void* BSTSingletonSDMBase_pinstanceS_BatchCull;
 void CullingJob_BatchCull_dtor(void*);
 
@@ -5582,7 +5573,6 @@ void BSTSingletonSDM_KillSDM_BatchCull()
         BSTSingletonSDMBase_pinstanceS_BatchCull = 0;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_BatchCull
 
 // @f4 0x141cd2a00
 namespace ns_BSTSingletonSDM_KillSDM_CullerArenaScrapHeap {
@@ -5710,12 +5700,10 @@ Obj* BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEnd(Obj* self) { ret
 }   // namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEnd
 
 // @f4 0x141cd2b20
-namespace ns_BSTObjectArena_PageEndT_CullingJob {
 void* BSTObjectArena_PageEndT_CullingJob(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x400);
 }
-}   // namespace ns_BSTObjectArena_PageEndT_CullingJob
 
 // @f4 0x141cd2b30
 namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_PageEndT {
@@ -5977,14 +5965,12 @@ void* BSTSingletonSDMBase_QInstance_BatchCull()
 }   // namespace ns_BSTSingletonSDMBase_QInstance_BatchCull
 
 // @f4 0x141cd2c60
-namespace ns_BSTSingletonSDMBase_QInstance_CullerArenaScrapHeap {
 extern void* BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
 
 void* BSTSingletonSDMBase_QInstance_CullerArenaScrapHeap()
 {
     return BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstance_CullerArenaScrapHeap
 
 // @f4 0x141cd2c70
 namespace ns_BSTSingletonSDMBase_QInstance_SubGroupScrapHeap {
@@ -6291,7 +6277,6 @@ void BSTScatterTableBase_Rehash_NiAVObject_bool(ScatterTable* table)
 }   // namespace ns_BSTScatterTableBase_Rehash_NiAVObject_bool
 
 // @f4 0x141cd2ec0
-namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage {
 uint64_t CullingJob_SubGroupScrapHeap_Deallocate(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
@@ -6325,7 +6310,6 @@ uint64_t BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(uint6
     }
     return result;
 }
-}   // namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage
 
 // @f4 0x141cd2f40
 namespace ns_BSTObjectArena_Reserve_CullingJob {

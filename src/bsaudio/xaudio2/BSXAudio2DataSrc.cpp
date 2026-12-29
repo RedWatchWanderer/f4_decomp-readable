@@ -3535,12 +3535,10 @@ void BSTScatterTableHeapAllocator_Deallocate_BSXAudio2DataSrc(void*, void* block
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSXAudio2DataSrc
 
 // @f4 0x141af9870
-namespace ns_BSTArray_DestructItems_BSXAudio2DataSrc_StreamPacket_32 {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSXAudio2DataSrc_StreamPacket_32()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_BSXAudio2DataSrc_StreamPacket_32
 
 // @f4 0x141af9880
 namespace ns_BSTArray_DestructItems_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator {
@@ -4555,7 +4553,6 @@ void atexit_BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA()
 }   // namespace ns_atexit_BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA
 
 // @f4 0x142bfcf70
-namespace ns_atexit_PacketPool {
 extern uint32_t PacketPool;
 extern uint64_t PacketPool_ExtendedBuffer_Core_Buffer_InternalA_0;
 extern uint32_t PacketPool_iSize;
@@ -4574,7 +4571,6 @@ void atexit_PacketPool()
     }
     BSTArrayBase_dtor(&PacketPool_iSize);
 }
-}   // namespace ns_atexit_PacketPool
 
 // @f4 0x142bfcfd0
 namespace ns_atexit_TailReadMap {

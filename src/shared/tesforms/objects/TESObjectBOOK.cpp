@@ -3515,7 +3515,6 @@ void init_DEG_1_TESObjectBOOK()
 }   // namespace ns_init_DEG_1_TESObjectBOOK
 
 // @f4 0x1429c5910
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectBOOK {
 extern unsigned char EmptyIdentifierSC_TESObjectBOOK[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3523,7 +3522,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectBOOK()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESObjectBOOK, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectBOOK
 
 // @f4 0x1429c5920
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectBOOK {

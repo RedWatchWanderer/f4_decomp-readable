@@ -61,7 +61,6 @@ extern "C" void* getVtablehclSimClothPose()
 }   // namespace ns_getVtablehclSimClothPose
 
 // @f4 0x141e00ba0
-namespace ns_hclSimClothPose_ctor {
 extern void* hclSimClothPose_vftable[];
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -71,7 +70,6 @@ void** hclSimClothPose_ctor(void** apThis)
 	hkStringPtr_ctor_hkFinishLoadedObjectFlag(apThis + 2);
 	return apThis;
 }
-}   // namespace ns_hclSimClothPose_ctor
 
 // @f4 0x141e00bd0
 namespace ns_hclSimClothPose_dtor {

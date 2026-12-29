@@ -165,7 +165,6 @@ ConcreteFormFactory<BGSLocationRefType, 5>* ConcreteObjectFormFactory_BGSLocatio
 #pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
 
 // @f4 0x14038d540
-namespace ns_BGSLocationRefType_scalar_deleting_dtor {
 void BGSKeyword_ClearData(void* object);
 extern const void* const BGSLocationRefType_vftable[];
 void BGSKeyword_dtor(void* object);
@@ -187,7 +186,6 @@ void* DeleteBGSLocationRefType(void* object, uint32_t flags) {
     }
     return object;
 }
-}   // namespace ns_BGSLocationRefType_scalar_deleting_dtor
 
 // @f4 0x14038d5b0
 namespace ns_ConcreteFormFactory_BGSLocationRefType_5_Create {
@@ -285,7 +283,6 @@ void* ConcreteFormFactory_BGSLocationRefType_5_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_BGSLocationRefType_5_GetFormName
 
 // @f4 0x14038d650
-namespace ns_ConcreteObjectFormFactory_BGSLocationRefType_5_72_7_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -294,7 +291,6 @@ OBJECT_CATEGORY_TYPE GetBGSLocationRefTypeFactoryObjectCategory(const IFormFacto
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x7);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSLocationRefType_5_72_7_GetObjectCategory
 
 // @f4 0x14038d660
 namespace ns_ConcreteObjectFormFactory_BGSLocationRefType_5_72_7_GetObjectName {
@@ -321,7 +317,6 @@ OBJECT_TYPE GetBGSLocationRefTypeFactoryObjectType(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSLocationRefType_5_72_7_GetObjectType
 
 // @f4 0x1429cb000
-namespace ns_init_sLocationRefTypeFactory {
 extern void* sLocationRefTypeFactory;
 extern void* ConcreteObjectFormFactory_BGSLocationRefType_5_72_7_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -334,7 +329,6 @@ void init_sLocationRefTypeFactory()
 	sLocationRefTypeFactory = ConcreteObjectFormFactory_BGSLocationRefType_5_72_7_vftable;
 	atexit_atonexit(atexit_sLocationRefTypeFactory);
 }
-}   // namespace ns_init_sLocationRefTypeFactory
 
 // @f4 0x142b68580
 namespace ns_atexit_sLocationRefTypeFactory {

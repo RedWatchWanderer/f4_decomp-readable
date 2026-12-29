@@ -384,14 +384,12 @@ void BSBehaviorGraphSwapGenerator_generate(Generator* generator, void* unused, v
 }   // namespace ns_BSBehaviorGraphSwapGenerator_generate
 
 // @f4 0x1418a4b30
-namespace ns_BSBehaviorGraphSwapGenerator_canRecycleOutput {
 class BSBehaviorGraphSwapGenerator;
 
 bool BSBehaviorGraphSwapGenerator_canRecycleOutput(const BSBehaviorGraphSwapGenerator*)
 {
     return true;
 }
-}   // namespace ns_BSBehaviorGraphSwapGenerator_canRecycleOutput
 
 // @f4 0x1418a4b40
 namespace ns_BSBehaviorGraphSwapGenerator_updateSync {

@@ -109,7 +109,6 @@ extern "C" void bnet_ConfigurationEntryString_dtor(ConfigurationEntry* self)
 }   // namespace ns_bnet_ConfigurationEntryString_dtor
 
 // @f4 0x1425ea5b0
-namespace ns_bnet_ConfigurationEntryString_GetStringValue {
 class ConfigurationEntryString;
 
 // src: RTTI (slot 10 of bnet::ConfigurationEntryString's vtable); the function's name is not known. Reports that the
@@ -124,7 +123,6 @@ const char* bnet_ConfigurationEntryString_GetStringValue(ConfigurationEntryStrin
     }
     return text;
 }
-}   // namespace ns_bnet_ConfigurationEntryString_GetStringValue
 
 // @f4 0x1425eac50
 namespace ns_bnet_ConfigurationEntryString_SetValue {

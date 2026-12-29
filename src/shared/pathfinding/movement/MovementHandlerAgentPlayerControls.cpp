@@ -442,10 +442,8 @@ unsigned char MovementHandlerAgentPlayerControls_GetAgentSaveType()
 }   // namespace ns_MovementHandlerAgentPlayerControls_GetAgentSaveType
 
 // @f4 0x140283af0
-namespace ns_MovementHandlerAgentPlayerControls_QClassAgentSaveType {
 // MovementHandlerAgentPlayerControls_QClassAgentSaveType: 3 bytes.
 unsigned char MovementHandlerAgentPlayerControls_QClassAgentSaveType() { return 0x80; }
-}   // namespace ns_MovementHandlerAgentPlayerControls_QClassAgentSaveType
 
 // @f4 0x1402845b0
 namespace ns_MovementHandlerAgentPlayerControls_UpdateLargeDelta {
@@ -919,7 +917,6 @@ const void** AutoRegisterCreator_MovementHandlerAgentPlayerControls(const void**
 }   // namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentPlayerControls
 
 // @f4 0x140285000
-namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentPlayerControls {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
 extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentPlayerControls;
 
@@ -937,7 +934,6 @@ const void** AutoRegisterFactory_MovementHandlerAgentPlayerControls(const void**
     BSTScatterTableBase_SetAtImpl_MovementAgent(static_cast<char*>(BSTSingletonImplicit_QInstance_MovementAgent()) + 8, key, &self);
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentPlayerControls
 
 // @f4 0x140285050
 namespace ns_AutoRegisterMovementAgentCreator_MovementHandlerAgentPlayerControls_ctor {
@@ -1200,7 +1196,6 @@ void* IMovementInterface_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_IMovementInterface_scalar_deleting_dtor
 
 // @f4 0x140285700
-namespace ns_IMovementQueryDesiredDeltas_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -1221,7 +1216,6 @@ void* IMovementQueryDesiredDeltas_scalar_deleting_dtor(void* object, uint32_t fl
     }
     return object;
 }
-}   // namespace ns_IMovementQueryDesiredDeltas_scalar_deleting_dtor
 
 // @f4 0x140285760
 namespace ns_IMovementSetPlayerControls_scalar_deleting_dtor {
@@ -1471,7 +1465,6 @@ void IMovementState_GetSprinting(Object* apArg1)
 }   // namespace ns_IMovementState_GetSprinting
 
 // @f4 0x1402859e0
-namespace ns_IMovementMessageInterface_QClassType {
 // src: reasoned name
 
 extern unsigned char IMovementMessageInterface_TypeString[];
@@ -1480,7 +1473,6 @@ void* IMovementMessageInterface_QClassType()
 {
     return IMovementMessageInterface_TypeString;
 }
-}   // namespace ns_IMovementMessageInterface_QClassType
 
 // @f4 0x1402859f0
 namespace ns_IMovementPlayerControls_QClassType {
@@ -1519,7 +1511,6 @@ void* IMovementQueryDesiredDeltas_QClassType()
 }   // namespace ns_IMovementQueryDesiredDeltas_QClassType
 
 // @f4 0x140285a20
-namespace ns_IMovementSelectIdle_QClassType {
 // src: reasoned name
 
 extern unsigned char IMovementSelectIdle_TypeString[];
@@ -1528,7 +1519,6 @@ void* IMovementSelectIdle_QClassType()
 {
     return IMovementSelectIdle_TypeString;
 }
-}   // namespace ns_IMovementSelectIdle_QClassType
 
 // @f4 0x140285a30
 namespace ns_IMovementSetPlayerControls_QClassType {
@@ -1614,7 +1604,6 @@ void BSPathingStream_Trait_bool_Read(__int64 arStream)
 }   // namespace ns_BSPathingStream_Trait_bool_Read
 
 // @f4 0x1429beba0
-namespace ns_init_IMovementPlayerControls_TypeString {
 class BSFixedString;
 
 extern BSFixedString IMovementPlayerControls_TypeString;
@@ -1627,7 +1616,6 @@ void init_IMovementPlayerControls_TypeString()
     BSFixedString_ctor_char(&IMovementPlayerControls_TypeString, "IMovementPlayerControls");
     atexit_atonexit(atexit_IMovementPlayerControls_TypeString);
 }
-}   // namespace ns_init_IMovementPlayerControls_TypeString
 
 // @f4 0x1429bebd0
 namespace ns_init_IMovementPlayerControlsFilter_TypeString {
@@ -1673,7 +1661,6 @@ void init_DEG_15_MovementHandlerAgentPlayerControls()
 }   // namespace ns_init_DEG_15_MovementHandlerAgentPlayerControls
 
 // @f4 0x1429bec50
-namespace ns_init_DEG_1_MovementHandlerAgentPlayerControls {
 extern float DEG_TO_RAD_MovementHandlerAgentPlayerControls;
 extern float DEG_1_MovementHandlerAgentPlayerControls;
 
@@ -1681,7 +1668,6 @@ void init_DEG_1_MovementHandlerAgentPlayerControls()
 {
     DEG_1_MovementHandlerAgentPlayerControls = DEG_TO_RAD_MovementHandlerAgentPlayerControls;
 }
-}   // namespace ns_init_DEG_1_MovementHandlerAgentPlayerControls
 
 // @f4 0x1429bec70
 namespace ns_init_ThirdPersonAngularAccelerationMultSC {
@@ -1989,7 +1975,6 @@ void init_Movement_Constants_fSmallAngleS_MovementHandlerAgentPlayerControls()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentPlayerControls
 
 // @f4 0x1429bf140
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentPlayerControls {
 extern float DEG_1_MovementHandlerAgentPlayerControls;
 extern float fSmallAngleSpeedS_MovementHandlerAgentPlayerControls;
 
@@ -1997,7 +1982,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentPlayerControl
 {
     fSmallAngleSpeedS_MovementHandlerAgentPlayerControls = DEG_1_MovementHandlerAgentPlayerControls;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentPlayerControls
 
 // @f4 0x142b618b0
 namespace ns_atexit_IMovementPlayerControls_TypeString {
@@ -2126,7 +2110,6 @@ void DestroyINISetting_fThirdPersonTransitionExtraAngularSpeed()
 }   // namespace ns_atexit_ThirdPersonTransitionExtraAngularSpeed
 
 // @f4 0x142b61960
-namespace ns_atexit_autoRegisterMovementHandlerAgentPlayerControls {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_MovementAgent_vftable;
@@ -2136,7 +2119,6 @@ void atexit_autoRegisterMovementHandlerAgentPlayerControls()
 {
     autoRegisterMovementHandlerAgentPlayerControls = &IBSTCreator_MovementAgent_vftable;
 }
-}   // namespace ns_atexit_autoRegisterMovementHandlerAgentPlayerControls
 
 // @f4 0x142b61970
 namespace ns_atexit_bDoPlayerControlsPickIdleSC {

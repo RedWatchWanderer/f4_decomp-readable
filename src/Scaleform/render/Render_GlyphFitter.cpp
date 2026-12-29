@@ -119,14 +119,12 @@ QueueSlot* Scaleform_Render_ArrayPaged_operator_index_ContourType(BlockedQueue* 
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_ContourType
 
 // @f4 0x1424765c0
-namespace ns_Scaleform_Render_ArrayPaged_operator_index_GlyphFitter_VertexType {
 uint64_t Scaleform_Render_ArrayPaged_operator_index_GlyphFitter_VertexType(uint64_t self, uint64_t i)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + ((i >> 4) * 8));
     return value2 + (static_cast<uint64_t>((static_cast<uint32_t>(i) & 15)) * 4);
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_GlyphFitter_VertexType
 
 // @f4 0x1424765e0
 namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_char_operator_index {
@@ -144,7 +142,6 @@ uint64_t Scaleform_Render_ArrayUnsafe_unsigned_char_operator_index(UnkRecord* re
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_char_operator_index
 
 // @f4 0x1424765f0
-namespace ns_Scaleform_Render_GlyphFitter_scalar_deleting_dtor {
 extern uint8_t Scaleform_Render_TessBase_vftable[];
 void Scaleform_Render_LinearHeap_ClearAndRelease(uint64_t);
 void operator_delete_BGSAIWorldLocation(uint64_t);
@@ -159,10 +156,8 @@ uint64_t * Scaleform_Render_GlyphFitter_scalar_deleting_dtor(uint64_t *argument1
   }
   return argument1;
 }
-}   // namespace ns_Scaleform_Render_GlyphFitter_scalar_deleting_dtor
 
 // @f4 0x142476630
-namespace ns_Scaleform_Render_GlyphFitter_AddVertex {
 void Scaleform_Render_GlyphFitter_LineTo();
 
 void Scaleform_Render_GlyphFitter_AddVertex(void)
@@ -170,7 +165,6 @@ void Scaleform_Render_GlyphFitter_AddVertex(void)
     Scaleform_Render_GlyphFitter_LineTo();
     return;
 }
-}   // namespace ns_Scaleform_Render_GlyphFitter_AddVertex
 
 // @f4 0x142476640
 namespace ns_Scaleform_Render_ArrayPaged_Back_ContourType {
@@ -210,12 +204,10 @@ uint32_t* Scaleform_Render_ArrayPaged_Back_VertexType(SegmentedStack* stack)
 }   // namespace ns_Scaleform_Render_ArrayPaged_Back_VertexType
 
 // @f4 0x142476680
-namespace ns_Scaleform_Render_ArrayPaged_Clear {
 void Scaleform_Render_ArrayPaged_Clear(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_Clear
 
 // @f4 0x142476690
 namespace ns_Scaleform_Render_GlyphFitter_Clear {
@@ -345,12 +337,10 @@ void Sizer::Scaleform_Render_GlyphFitter_ClosePath() {
 }   // namespace ns_Scaleform_Render_GlyphFitter_ClosePath
 
 // @f4 0x1424767b0
-namespace ns_Scaleform_Render_GlyphFitter_FinalizePath {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_GlyphFitter_FinalizePath()
 {
 }
-}   // namespace ns_Scaleform_Render_GlyphFitter_FinalizePath
 
 // @f4 0x142476920
 namespace ns_Scaleform_Render_GlyphFitter_GetLastX {
@@ -419,38 +409,30 @@ float Object::Scaleform_Render_GlyphFitter_GetLastY()
 }   // namespace ns_Scaleform_Render_GlyphFitter_GetLastY
 
 // @f4 0x142476940
-namespace ns_Scaleform_Render_GlyphFitter_GetMesh {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_GlyphFitter_GetMesh()
 {
 }
-}   // namespace ns_Scaleform_Render_GlyphFitter_GetMesh
 
 // @f4 0x142476950
-namespace ns_Scaleform_Render_GlyphFitter_GetMeshCount {
 // Returns a null value for this interface slot.
 int Scaleform_Render_GlyphFitter_GetMeshCount()
 {
     return 0;
 }
-}   // namespace ns_Scaleform_Render_GlyphFitter_GetMeshCount
 
 // @f4 0x142476960
-namespace ns_Scaleform_Render_GlyphFitter_GetMeshTriangleCount {
 // Scaleform_Render_GlyphFitter_GetMeshTriangleCount: returns zero; no arguments, no calls.
 int Scaleform_Render_GlyphFitter_GetMeshTriangleCount()
 {
     return 0;
 }
-}   // namespace ns_Scaleform_Render_GlyphFitter_GetMeshTriangleCount
 
 // @f4 0x142476970
-namespace ns_Scaleform_Render_GlyphFitter_GetMeshVertexCount {
 int Scaleform_Render_GlyphFitter_GetMeshVertexCount()
 {
     return 0;
 }
-}   // namespace ns_Scaleform_Render_GlyphFitter_GetMeshVertexCount
 
 // @f4 0x142476980
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_GlyphFitter_VertexType {
@@ -477,24 +459,18 @@ void* Scaleform_Render_ArrayUnsafe_unsigned_char_GetSize(UnkObject* self) {
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_char_GetSize
 
 // @f4 0x1424769a0
-namespace ns_Scaleform_Render_GlyphFitter_GetTrianglesI16 {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_GlyphFitter_GetTrianglesI16()
 {
 }
-}   // namespace ns_Scaleform_Render_GlyphFitter_GetTrianglesI16
 
 // @f4 0x1424769b0
-namespace ns_Scaleform_Render_GlyphFitter_GetVertexCount {
 // Name unknown: trivial zero-returning leaf.
 int Scaleform_Render_GlyphFitter_GetVertexCount() { return 0; }
-}   // namespace ns_Scaleform_Render_GlyphFitter_GetVertexCount
 
 // @f4 0x1424769c0
-namespace ns_Scaleform_Render_GlyphFitter_GetVertices {
 // Returns zero.
 int Scaleform_Render_GlyphFitter_GetVertices() { return 0; }
-}   // namespace ns_Scaleform_Render_GlyphFitter_GetVertices
 
 // @f4 0x1424769d0
 namespace ns_Scaleform_Render_GlyphFitter_LineTo {
@@ -692,7 +668,6 @@ void Scaleform_Render_ArrayPaged_PushBack_ContourType(Object* object, uint64_t* 
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_ContourType
 
 // @f4 0x142476c20
-namespace ns_Scaleform_Render_ArrayPaged_PushBack_GlyphFitter_VertexType {
 uint64_t Scaleform_Render_ArrayPaged_allocPage_GlyphFitter_VertexType(uint64_t, uint64_t);
 
 uint32_t Scaleform_Render_ArrayPaged_PushBack_GlyphFitter_VertexType(uint64_t self, uint64_t val)
@@ -710,7 +685,6 @@ uint32_t Scaleform_Render_ArrayPaged_PushBack_GlyphFitter_VertexType(uint64_t se
     *reinterpret_cast<uint64_t*>(self + 0x8) = (*reinterpret_cast<const uint64_t*>(self + 0x8) + 1);
     return value501;
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_GlyphFitter_VertexType
 
 // @f4 0x142476c80
 namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_char_Resize {
@@ -809,12 +783,10 @@ Arg1* Scaleform_Render_GlyphFitter_StretchTo(void*, Arg1* apArg1)
 }   // namespace ns_Scaleform_Render_GlyphFitter_StretchTo
 
 // @f4 0x142476db0
-namespace ns_Scaleform_Render_GlyphFitter_Transform {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_GlyphFitter_Transform()
 {
 }
-}   // namespace ns_Scaleform_Render_GlyphFitter_Transform
 
 // @f4 0x142476dc0
 namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_char_Zero {

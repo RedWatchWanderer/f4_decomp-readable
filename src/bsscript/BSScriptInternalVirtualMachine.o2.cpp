@@ -472,12 +472,10 @@ void BSTScatterTableKernel_NoOpFunctor_ScriptNode()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ScriptNode
 
 // @f4 0x142767bf0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSScript_StructTypeInfo_BSTSmartPointerIntrusiveRefCount {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSScript_StructTypeInfo_BSTSmartPointerIntrusiveRefCount()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSScript_StructTypeInfo_BSTSmartPointerIntrusiveRefCount
 
 // @f4 0x142767c00
 namespace ns_BSTScatterTableKernel_NoOpFunctor_TargetList {
@@ -699,7 +697,6 @@ bool Queue::BSTCommonMessageQueue_BSScript_Internal_FunctionMessage_Pop(void* ou
 }   // namespace ns_BSTCommonMessageQueue_BSScript_Internal_FunctionMessage_Pop
 
 // @f4 0x142767fe0
-namespace ns_BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_Pop {
 void BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_TryPop();
 
 void BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_Pop(void)
@@ -707,7 +704,6 @@ void BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_Pop(void)
     BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_TryPop();
     return;
 }
-}   // namespace ns_BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_Pop
 
 // @f4 0x142767ff0
 namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_BSScript {
@@ -994,13 +990,11 @@ void* BSTScatterTableDefaultKVStorage_QKey_TargetList(void* object)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_TargetList
 
 // @f4 0x142768340
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_VirtualMachine {
 // Returns its argument unchanged.
 void* BSTScatterTableDefaultKVStorage_QKey_VirtualMachine(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_VirtualMachine
 
 // @f4 0x142768350
 namespace ns_BSTScatterTableDefaultKVStorage_QKey_AttachedScript {
@@ -1067,13 +1061,11 @@ void* BSTScatterTableEntry_QKey_ScriptNode(void* object)
 }   // namespace ns_BSTScatterTableEntry_QKey_ScriptNode
 
 // @f4 0x1427683c0
-namespace ns_BSTScatterTableEntry_QKey_TargetList {
 // Returns its argument unchanged.
 void* BSTScatterTableEntry_QKey_TargetList(void* object)
 {
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_TargetList
 
 // @f4 0x1427683d0
 namespace ns_BSTScatterTableEntry_QKey_VirtualMachine {
@@ -1163,12 +1155,10 @@ int BSScript_Internal_AttachedScript_QLoadedFromDisk(LocalS* self) { return self
 }   // namespace ns_BSScript_Internal_AttachedScript_QLoadedFromDisk
 
 // @f4 0x142768460
-namespace ns_BSScript_Object_QLockedForRunning {
 bool BSScript_Object_QLockedForRunning(const void* self)
 {
     return (*reinterpret_cast<const uint64_t*>(static_cast<const unsigned char*>(self) + 0x18) & 0xfffffffffffffffeULL) != 0;
 }
-}   // namespace ns_BSScript_Object_QLockedForRunning
 
 // @f4 0x142768470
 namespace ns_BSScript_Internal_PreSaveFunctor_QObjectCount {
@@ -1279,13 +1269,11 @@ int BSTHashMapBase_QSize_BSScript_StructTypeInfo(const int* bounds)
 }   // namespace ns_BSTHashMapBase_QSize_BSScript_StructTypeInfo
 
 // @f4 0x142768510
-namespace ns_BSTHashMapBase_QSize_TargetList {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTHashMapBase_QSize_TargetList(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTHashMapBase_QSize_TargetList
 
 // @f4 0x142768520
 namespace ns_BSTHashMapBase_QSize_BSTSmallSharedArray {
@@ -1393,12 +1381,10 @@ uint32_t Object::BSTScatterTableBase_QSizeImpl_BSTSmallSharedArray() const
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_BSTSmallSharedArray
 
 // @f4 0x1427685c0
-namespace ns_BSTScatterTableBase_QSizeImpl_uint64_EventRelay {
 // src: REASONED combines the two unsigned fields with the observed arithmetic operation.
 uint32_t SubtractDwordFieldsAt4And8(const uint32_t* fields) {
     return fields[1] - fields[2];
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_uint64_EventRelay
 
 // @f4 0x1427685d0
 namespace ns_BSScript_Stack_QStackType {
@@ -3944,7 +3930,6 @@ Iterator EntryArray::BSTArray_RemoveFast_BSScript_Internal_SuspendedStack_BSTArr
 }   // namespace ns_BSTArray_RemoveFast_BSScript_Internal_SuspendedStack_BSTArrayIterator
 
 // @f4 0x14276a220
-namespace ns_BSTArray_RemoveFast_BSScript_Internal_SuspendedStack_uint {
 extern void BSTArray_DestructItems_BSScript(void* self, uint32_t index, uint32_t count);
 
 void BSTArray_RemoveFast_BSScript_Internal_SuspendedStack_uint(void* self, uint32_t index, uint32_t count)
@@ -3957,7 +3942,6 @@ void BSTArray_RemoveFast_BSScript_Internal_SuspendedStack_uint(void* self, uint3
     base->MoveItems(*reinterpret_cast<void**>(raw), index, base->size - moveCount, moveCount, 0x10);
     base->size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSScript_Internal_SuspendedStack_uint
 
 // @f4 0x14276a2a0
 namespace ns_BSTArray_RemoveFast_Array {
@@ -5132,7 +5116,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BS
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BSScriptInternalVirtualMachine_3
 
 // @f4 0x14276bc00
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BSScriptInternalVirtualMachine_4 {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_2(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_BSScript_Stack_BSTScatterTableScrapAllocator(HashMap* map);
@@ -5153,7 +5136,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BS
         BSTScatterTableBase_Rehash_BSScript_Stack_BSTScatterTableScrapAllocator(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BSScriptInternalVirtualMachine_4
 
 // @f4 0x14276bc90
 namespace ns_BSTScatterTableBase_SetAtImpl_BSScriptInternalVirtualMachine_3 {
@@ -6035,13 +6017,11 @@ bool NiRefObject::std_Func_class_Empty_BSTSmartPointer()
 }   // namespace ns_std_Func_class_Empty_BSTSmartPointer
 
 // @f4 0x14276cd20
-namespace ns_std_Callable_base_lambda_b16391e4_0_Get_BSScriptInternalVirtualMachine {
 // Returns the object it is given.
 void* std_Callable_base_lambda_b16391e4_0_Get_BSScriptInternalVirtualMachine(void* object)
 {
     return object;
 }
-}   // namespace ns_std_Callable_base_lambda_b16391e4_0_Get_BSScriptInternalVirtualMachine
 
 // @f4 0x14276cd30
 namespace ns_std_Callable_base_lambda_b16391e4_0_Get_BSScriptInternalVirtualMachine_2 {
@@ -6234,7 +6214,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalVirtualMachine()
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalVirtualMachine
 
 // @f4 0x142b48de0
-namespace ns_init_BSScript_Internal_sOnInitEventNameC {
 class BSFixedString;
 
 extern BSFixedString sOnInitEventNameC;
@@ -6248,7 +6227,6 @@ void InitializeOnInitFixedString()
     BSFixedString_ctor_char(&sOnInitEventNameC, "OnInit");
     atexit_atonexit(atexit_BSScript_Internal_sOnInitEventNameC);
 }
-}   // namespace ns_init_BSScript_Internal_sOnInitEventNameC
 
 // @f4 0x142b48e10
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptInternalVirtualMachine {
@@ -6338,14 +6316,12 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptInternalVirtualMachine() { 
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptInternalVirtualMachine
 
 // @f4 0x142c07a80
-namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptInternalVirtualMachine {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sStateVarNameC_BSScriptInternalVirtualMachine;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sStateVarNameC_BSScriptInternalVirtualMachine() { BSFixedString_dtor(&sStateVarNameC_BSScriptInternalVirtualMachine); }
-}   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptInternalVirtualMachine
 
 // @f4 0x142c07a90
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalVirtualMachine {

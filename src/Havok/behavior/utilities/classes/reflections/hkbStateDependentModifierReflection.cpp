@@ -5,7 +5,6 @@
 #include <windows.h>
 
 // @f4 0x141def4a0
-namespace ns_finishLoadedObjecthkbStateDependentModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbStateDependentModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -15,7 +14,6 @@ void finishLoadedObjecthkbStateDependentModifier(void* apThis)
 	if (apThis)
 		hkbStateDependentModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbStateDependentModifier
 
 // @f4 0x141def4c0
 namespace ns_cleanupLoadedObjecthkbStateDependentModifier {
@@ -62,7 +60,6 @@ void* getVtablehkbStateDependentModifier()
 }   // namespace ns_getVtablehkbStateDependentModifier
 
 // @f4 0x142b052b0
-namespace ns_init_hkbStateDependentModifierClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -83,10 +80,8 @@ void init_hkbStateDependentModifierClass()
     hkClass_ctor(&hkbStateDependentModifierClass, "hkbStateDependentModifier", &hkbModifierClass, 0x88,
         0, 0, 0, 0, hkbStateDependentModifier_Members, 5, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbStateDependentModifierClass
 
 // @f4 0x142b05320
-namespace ns_init_hkbStateDependentModifierTypeInfo {
 extern const void* hkbStateDependentModifierTypeInfo;
 extern const void* hkbStateDependentModifierTypeInfo_m_scopedName;
 extern void (*hkbStateDependentModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -109,4 +104,3 @@ void init_hkbStateDependentModifierTypeInfo()
 	hkbStateDependentModifierTypeInfo_m_vtable = pResult;
 	hkbStateDependentModifierTypeInfo_m_size = 0x88;
 }
-}   // namespace ns_init_hkbStateDependentModifierTypeInfo

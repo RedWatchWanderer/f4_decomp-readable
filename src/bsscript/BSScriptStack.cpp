@@ -2227,7 +2227,6 @@ void BSTScatterTableBase_dtor_BSFixedString_uint_BSTScatterTableScrapAllocator(C
 }   // namespace ns_BSTScatterTableBase_dtor_BSFixedString_uint_BSTScatterTableScrapAllocator
 
 // @f4 0x142708810
-namespace ns_BSTSmallArray_BSScript_Stack_MemoryPageData_3_dtor {
 void BSTArray_Clear_Stack(void*, unsigned char);
 void BSTArrayBase_dtor(void*);
 
@@ -2236,7 +2235,6 @@ void BSTSmallArray_BSScript_Stack_MemoryPageData_3_dtor(void* apArg1)
     BSTArray_Clear_Stack(apArg1, 1);
     BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x38));
 }
-}   // namespace ns_BSTSmallArray_BSScript_Stack_MemoryPageData_3_dtor
 
 // @f4 0x142708850
 namespace ns_BSTSmartPointer_BSScript_MemoryPage_BSTSmartPointerAutoPtr_dtor {
@@ -3832,7 +3830,6 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_95c1f664(ScrapAllocator*, size_
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_95c1f664
 
 // @f4 0x14270a000
-namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_07eb95b2 {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3853,7 +3850,6 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_07eb95b2(ScrapAllocator*, void
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     ScrapHeap_Deallocate(heap, block);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_07eb95b2
 
 // @f4 0x14270a050
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_299489c7 {
@@ -4074,14 +4070,12 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptStack() { BSFixedString_dto
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptStack
 
 // @f4 0x142c07540
-namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptStack {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sStateVarNameC_BSScriptStack;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sStateVarNameC_BSScriptStack() { BSFixedString_dtor(&sStateVarNameC_BSScriptStack); }
-}   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptStack
 
 // @f4 0x142c07550
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptStack {

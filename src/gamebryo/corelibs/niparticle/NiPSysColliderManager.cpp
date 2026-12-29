@@ -90,7 +90,6 @@ uint64_t NiPSysColliderManager_CopyMembers(uint64_t self, uint64_t pkDest, uint6
 }   // namespace ns_NiPSysColliderManager_CopyMembers
 
 // @f4 0x141c6d240
-namespace ns_NiPSysColliderManager_LoadBinary {
 // NiPSysColliderManager::LoadBinary (vtable slot 27): loads the base modifier data, then reads
 // the link id of the first collider.
 
@@ -105,7 +104,6 @@ void NiPSysColliderManager_LoadBinary(NiPSysColliderManager* self, NiStream* str
 	NiPSysModifier_LoadBinary(self, stream);
 	NiStream_ReadLinkID(stream);
 }
-}   // namespace ns_NiPSysColliderManager_LoadBinary
 
 // @f4 0x141c6d270
 namespace ns_NiPSysColliderManager_LinkObject {
@@ -294,7 +292,6 @@ NiPSysColliderManager* NiPSysColliderManager_CreateObject()
 }   // namespace ns_NiPSysColliderManager_CreateObject
 
 // @f4 0x141c6d490
-namespace ns_NiPSysColliderManager_ctor_char {
 extern uint8_t NiPSysColliderManager_vftable[];
 uint64_t BSFixedString_ctor_char(uint64_t);
 void NiPSysModifier_ctor_BSFixedString(uint64_t, uint64_t, uint64_t);
@@ -316,7 +313,6 @@ uint64_t * NiPSysColliderManager_ctor_char(uint64_t *self,uint64_t pcName,int64_
   }
   return self;
 }
-}   // namespace ns_NiPSysColliderManager_ctor_char
 
 // @f4 0x141c6d4f0
 namespace ns_NiPSysColliderManager_Update {
@@ -520,7 +516,6 @@ Object* NiPSysColliderManager_ctor(Object* apThis)
 }   // namespace ns_NiPSysColliderManager_ctor
 
 // @f4 0x141c6d730
-namespace ns_CreateNS_NiPSysColliderManager_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysColliderManager_CreateObject();
 
@@ -529,7 +524,6 @@ void CreateNS_NiPSysColliderManager_Create(void)
     NiPSysColliderManager_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysColliderManager_Create
 
 // @f4 0x141c6d780
 namespace ns_NiPSysColliderManager_dtor {
@@ -742,7 +736,6 @@ void NiPSysCollider_SetNext(Object* object, RefCounted* source)
 }   // namespace ns_NiPSysCollider_SetNext
 
 // @f4 0x142af30d0
-namespace ns_init_NiPSysColliderManager_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysColliderManager_ms_RTTI;
@@ -754,4 +747,3 @@ void init_NiPSysColliderManager_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysColliderManager_ms_RTTI, "NiPSysColliderManager", &NiPSysModifier_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysColliderManager_ms_RTTI

@@ -147,18 +147,14 @@ hkDisplayMesh::hkDisplayMesh(hkMeshBody* mesh)
 }   // namespace ns_hkDisplayMesh_ctor
 
 // @f4 0x141aaacf0
-namespace ns_hkDisplayMesh_buildGeometry {
 // Empty stub: returns immediately without touching any state.
 void hkDisplayMesh_buildGeometry() {
 }
-}   // namespace ns_hkDisplayMesh_buildGeometry
 
 // @f4 0x141aaad00
-namespace ns_hkDisplayMesh_getWireframeGeometry {
 // Empty stub: returns immediately without touching any state.
 void hkDisplayMesh_getWireframeGeometry() {
 }
-}   // namespace ns_hkDisplayMesh_getWireframeGeometry
 
 // @f4 0x141aaae70
 namespace ns_hkDisplayMesh_freeSerializedMeshData {

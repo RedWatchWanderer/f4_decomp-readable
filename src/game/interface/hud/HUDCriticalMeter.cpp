@@ -167,7 +167,6 @@ bool HUDCriticalMeter_lambda_194182d8_operator_call(void* context, Entry** item)
 }   // namespace ns_HUDCriticalMeter_lambda_194182d8_operator_call
 
 // @f4 0x140a23680
-namespace ns_HUDCriticalMeter_lambda_194182d8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -184,7 +183,6 @@ bool HUDCriticalMeter_lambda_194182d8_helper_func_cdecl(ManagedObject* const& ob
     }
     return true;
 }
-}   // namespace ns_HUDCriticalMeter_lambda_194182d8_helper_func_cdecl
 
 // @f4 0x140a23700
 namespace ns_HUDCriticalMeter_lambda_2fb4387f_operator_call {
@@ -300,7 +298,6 @@ void init_DEG_15_HUDCriticalMeter()
 }   // namespace ns_init_DEG_15_HUDCriticalMeter
 
 // @f4 0x142a79510
-namespace ns_init_DEG_1_HUDCriticalMeter {
 extern float DEG_TO_RAD_HUDCriticalMeter;
 extern float DEG_1_HUDCriticalMeter;
 
@@ -308,7 +305,6 @@ void init_DEG_1_HUDCriticalMeter()
 {
     DEG_1_HUDCriticalMeter = DEG_TO_RAD_HUDCriticalMeter;
 }
-}   // namespace ns_init_DEG_1_HUDCriticalMeter
 
 // @f4 0x142a79530
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDCriticalMeter {
@@ -345,7 +341,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDCriticalMeter()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDCriticalMeter
 
 // @f4 0x142a79580
-namespace ns_init_Movement_Constants_fSmallAngleS_HUDCriticalMeter {
 extern float DEG_1_HUDCriticalMeter;
 extern float fSmallAngleS_HUDCriticalMeter;
 
@@ -353,7 +348,6 @@ void init_Movement_Constants_fSmallAngleS_HUDCriticalMeter()
 {
     fSmallAngleS_HUDCriticalMeter = DEG_1_HUDCriticalMeter;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_HUDCriticalMeter
 
 // @f4 0x142a795a0
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDCriticalMeter {
@@ -397,7 +391,6 @@ void InitUniformPointGlobal()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDCriticalMeter
 
 // @f4 0x142bc85e0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCriticalMeter {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -412,4 +405,3 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCriticalMeter

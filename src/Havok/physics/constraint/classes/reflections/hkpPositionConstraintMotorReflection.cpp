@@ -22,7 +22,6 @@ void* hkpPositionConstraintMotor_staticClass()
 }   // namespace ns_hkpPositionConstraintMotor_staticClass
 
 // @f4 0x141ddf590
-namespace ns_finishLoadedObjecthkpPositionConstraintMotor {
 extern uint8_t hkpPositionConstraintMotor_vftable;
 
 void finishLoadedObjecthkpPositionConstraintMotor(void* p)
@@ -32,7 +31,6 @@ void finishLoadedObjecthkpPositionConstraintMotor(void* p)
         *(void**)p = &hkpPositionConstraintMotor_vftable;
     }
 }
-}   // namespace ns_finishLoadedObjecthkpPositionConstraintMotor
 
 // @f4 0x141ddf5b0
 namespace ns_cleanupLoadedObjecthkpPositionConstraintMotor {
@@ -182,13 +180,11 @@ void* hkpPositionConstraintMotor_dtor(Object* apArg1)
 }   // namespace ns_hkpPositionConstraintMotor_dtor
 
 // @f4 0x141ddf640
-namespace ns_hkpPositionConstraintMotor_operator_new_hkpPositionConstraintMotorReflection {
 // src: PC_PDB_2019 0x141ddf640  static void* hkpPositionConstraintMotor::operator new(unsigned __int64, void* p)
 void* hkpPositionConstraintMotor_operator_new_hkpPositionConstraintMotorReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkpPositionConstraintMotor_operator_new_hkpPositionConstraintMotorReflection
 
 // @f4 0x141ddf650
 namespace ns_hkpConstraintMotor_operator_delete {
@@ -208,7 +204,6 @@ void hkpConstraintMotor_operator_delete(GameObject* object, uint64_t index)
 }   // namespace ns_hkpConstraintMotor_operator_delete
 
 // @f4 0x141ddf6a0
-namespace ns_hkpLimitedForceConstraintMotor_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -222,7 +217,6 @@ void hkpLimitedForceConstraintMotor_operator_delete(GameObject* object, uint64_t
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkpLimitedForceConstraintMotor_operator_delete
 
 // @f4 0x141ddf6f0
 namespace ns_hkpPositionConstraintMotor_operator_delete {
@@ -344,7 +338,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkpPositionConstraintMotor_scalar_deleting_dtor
 
 // @f4 0x142af95c0
-namespace ns_init_hkpPositionConstraintMotorClass {
 extern unsigned char hkpPositionConstraintMotorClass_Members[];
 extern unsigned char hkpLimitedForceConstraintMotorClass[];
 extern unsigned char hkpPositionConstraintMotorClass[];
@@ -355,7 +348,6 @@ void init_hkpPositionConstraintMotorClass()
 {
     hkClass_ctor(hkpPositionConstraintMotorClass, "hkpPositionConstraintMotor", hkpLimitedForceConstraintMotorClass, 48, 0, 0, 0, 0, hkpPositionConstraintMotorClass_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpPositionConstraintMotorClass
 
 // @f4 0x142af9630
 namespace ns_init_hkpPositionConstraintMotorTypeInfo {

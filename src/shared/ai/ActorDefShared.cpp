@@ -110,7 +110,6 @@ void init_KeywordActorTypeDogDO_SC()
 }   // namespace ns_init_KeywordActorTypeDogDO_SC
 
 // @f4 0x142a55750
-namespace ns_init_KeywordPlayerCanStimpak {
 extern unsigned char KeywordPlayerCanStimpak[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -121,7 +120,6 @@ void init_KeywordPlayerCanStimpak()
     BGSDefaultObject_ctor(KeywordPlayerCanStimpak, "KeywordPlayerCanStimpak", 4, "This identifies an actor that can get a stimpak from the player when in bleedout.");
     atexit_atonexit(atexit_KeywordPlayerCanStimpak);
 }
-}   // namespace ns_init_KeywordPlayerCanStimpak
 
 // @f4 0x142a55790
 namespace ns_init_KeywordRoboticsExpertCommandMode {
@@ -210,14 +208,12 @@ void atexit_ActionSwimStop() { BGSDefaultObject_dtor(&ActionSwimStop); }
 }   // namespace ns_atexit_ActionSwimStop
 
 // @f4 0x142bb8010
-namespace ns_atexit_Chargen3rdPersonCamera {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char Chargen3rdPersonCamera;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_Chargen3rdPersonCamera() { BGSDefaultObject_dtor(&Chargen3rdPersonCamera); }
-}   // namespace ns_atexit_Chargen3rdPersonCamera
 
 // @f4 0x142bb8020
 namespace ns_atexit_JumpHeightModifyingActorValueDO {

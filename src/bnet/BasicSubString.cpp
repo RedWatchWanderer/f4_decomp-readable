@@ -103,7 +103,6 @@ bool StringView::bnet_BasicSubString_char_operator_eq_2(const char* str) const
 }   // namespace ns_bnet_BasicSubString_char_operator_eq_2
 
 // @f4 0x1426821f0
-namespace ns_bnet_BasicSubString_char_operator_lt {
 int32_t bnet_BasicSubString_char_Compare(void* a, void* b, void* c, void* d);
 
 // True when bnet_BasicSubString_char_Compare returns a negative value.
@@ -111,7 +110,6 @@ bool bnet_BasicSubString_char_operator_lt(void* a, void* b, void* c, void* d)
 {
     return bnet_BasicSubString_char_Compare(a, b, c, d) < 0;
 }
-}   // namespace ns_bnet_BasicSubString_char_operator_lt
 
 // @f4 0x142682210
 namespace ns_bnet_BasicSubString_char_operator_lt_2 {
@@ -149,7 +147,6 @@ bool bnet_BasicSubString_char_operator_lt_2(const SubString* a1, const char* a2)
 }   // namespace ns_bnet_BasicSubString_char_operator_lt_2
 
 // @f4 0x142682470
-namespace ns_bnet_BasicSubString_char_Compare {
 int bnet_impl_StringUtil_Compare_char_uint64(const void* a, const void* b, size_t count);
 
 static const size_t& Min(const size_t& a, const size_t& b)
@@ -166,7 +163,6 @@ int bnet_BasicSubString_char_Compare(const StringView* a, const StringView* b)
         result = a->length > b->length ? 1 : -1;
     return result;
 }
-}   // namespace ns_bnet_BasicSubString_char_Compare
 
 // @f4 0x142682e90
 namespace ns_bnet_BasicSubString_char_LTrim {
@@ -419,7 +415,6 @@ TrimmedString* bnet_BasicSubString_char_RTrim_lambda_0c139dae(TrimmedString* str
 }   // namespace ns_bnet_BasicSubString_char_RTrim_lambda_0c139dae
 
 // @f4 0x1426ca070
-namespace ns_bnet_BasicSubString_char_RTrim_lambda_5e995de1 {
 
 StringView* bnet_BasicSubString_char_RTrim_lambda_5e995de1(StringView* text)
 {
@@ -435,10 +430,8 @@ StringView* bnet_BasicSubString_char_RTrim_lambda_5e995de1(StringView* text)
     text->length = index + 1;
     return text;
 }
-}   // namespace ns_bnet_BasicSubString_char_RTrim_lambda_5e995de1
 
 // @f4 0x1426ca0d0
-namespace ns_bnet_BasicSubString_char_RTrim_lambda_7322c27f {
 
 StringView* bnet_BasicSubString_char_RTrim_lambda_7322c27f(StringView* text)
 {
@@ -454,7 +447,6 @@ StringView* bnet_BasicSubString_char_RTrim_lambda_7322c27f(StringView* text)
     text->length = index + 1;
     return text;
 }
-}   // namespace ns_bnet_BasicSubString_char_RTrim_lambda_7322c27f
 
 // @f4 0x1426ca130
 namespace ns_bnet_BasicSubString_char_Trim_lambda_0c139dae {

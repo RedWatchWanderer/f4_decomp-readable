@@ -107,7 +107,6 @@ uint64_t NiFloatInterpolator_LoadBinary(uint64_t self, uint64_t kStream)
 }   // namespace ns_NiFloatInterpolator_LoadBinary
 
 // @f4 0x141c1dcd0
-namespace ns_NiFloatInterpolator_LinkObject {
 void NiKeyBasedInterpolator_LinkObject();
 
 void NiFloatInterpolator_LinkObject(void)
@@ -115,7 +114,6 @@ void NiFloatInterpolator_LinkObject(void)
     NiKeyBasedInterpolator_LinkObject();
     return;
 }
-}   // namespace ns_NiFloatInterpolator_LinkObject
 
 // @f4 0x141c1dce0
 namespace ns_NiFloatInterpolator_RegisterStreamables {
@@ -413,13 +411,11 @@ Object* NiFloatInterpolator_ctor_float(Object* apThis, float afArg1)
 }   // namespace ns_NiFloatInterpolator_ctor_float
 
 // @f4 0x141c1e030
-namespace ns_NiFloatInterpolator_IsFloatValueSupported {
 // Always true (a trivial override).
 bool NiFloatInterpolator_IsFloatValueSupported()
 {
     return true;
 }
-}   // namespace ns_NiFloatInterpolator_IsFloatValueSupported
 
 // @f4 0x141c1e040
 namespace ns_NiFloatInterpolator_SetPoseValue {
@@ -456,13 +452,11 @@ void NiFloatInterpolator_SetPoseValue(FloatHolder_141c1e040* self, float value)
 }   // namespace ns_NiFloatInterpolator_SetPoseValue
 
 // @f4 0x141c1e090
-namespace ns_NiFloatInterpolator_GetKeyChannelCount {
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int NiFloatInterpolator_GetKeyChannelCount()
 {
     return 1;
 }
-}   // namespace ns_NiFloatInterpolator_GetKeyChannelCount
 
 // @f4 0x141c1e0a0
 namespace ns_NiFloatInterpolator_GetKeyCount {
@@ -539,13 +533,11 @@ uint32_t NiFloatInterpolator::NiFloatInterpolator_GetKeyType(uint16_t channel) c
 }   // namespace ns_NiFloatInterpolator_GetKeyType
 
 // @f4 0x141c1e0e0
-namespace ns_NiFloatInterpolator_GetKeyContent {
 // Virtual function slot 63 of the NiFloatInterpolator vtable (RTTI): returns zero.
 int NiFloatInterpolator_GetKeyContent()
 {
     return 0;
 }
-}   // namespace ns_NiFloatInterpolator_GetKeyContent
 
 // @f4 0x141c1e0f0
 namespace ns_NiFloatInterpolator_GetKeyArray {
@@ -724,7 +716,6 @@ NiInterpolator* NiFloatInterpolator::GetSequenceInterpolator(float aStartTime, f
 }   // namespace ns_NiFloatInterpolator_GetSequenceInterpolator
 
 // @f4 0x141c1e320
-namespace ns_CreateNS_NiFloatInterpolator_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiFloatInterpolator_CreateObject();
 
@@ -733,7 +724,6 @@ void CreateNS_NiFloatInterpolator_Create(void)
     NiFloatInterpolator_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiFloatInterpolator_Create
 
 // @f4 0x141c1e330
 namespace ns_NiFloatInterpolator_dtor {
@@ -858,13 +848,11 @@ const NiRTTI* NiFloatInterpolator::GetRTTI() const
 }   // namespace ns_NiFloatInterpolator_GetRTTI
 
 // @f4 0x141c1e490
-namespace ns_NiInterpolator_IsNiBoolInterpolator {
 // NiFloatInterpolator virtual slot 58: returns zero.
 int NiInterpolator_IsNiBoolInterpolator()
 {
     return 0;
 }
-}   // namespace ns_NiInterpolator_IsNiBoolInterpolator
 
 // @f4 0x141c1e4a0
 namespace ns_NiFloatInterpolator_SetFloatData {
@@ -902,7 +890,6 @@ void NiFloatInterpolator_SetFloatData(Holder* holder, RefCounted* object)
 }   // namespace ns_NiFloatInterpolator_SetFloatData
 
 // @f4 0x141c1e4e0
-namespace ns_NiFloatInterpolator_Update_NiColorA {
 void NiInterpolator_Update_NiColorA();
 
 void NiFloatInterpolator_Update_NiColorA(void)
@@ -910,10 +897,8 @@ void NiFloatInterpolator_Update_NiColorA(void)
     NiInterpolator_Update_NiColorA();
     return;
 }
-}   // namespace ns_NiFloatInterpolator_Update_NiColorA
 
 // @f4 0x141c1e4f0
-namespace ns_NiFloatInterpolator_Update_NiPoint3 {
 void NiInterpolator_Update_NiPoint3();
 
 void NiFloatInterpolator_Update_NiPoint3(void)
@@ -921,10 +906,8 @@ void NiFloatInterpolator_Update_NiPoint3(void)
     NiInterpolator_Update_NiPoint3();
     return;
 }
-}   // namespace ns_NiFloatInterpolator_Update_NiPoint3
 
 // @f4 0x141c1e500
-namespace ns_NiFloatInterpolator_Update_NiQuatTransform {
 void NiInterpolator_Update_NiQuatTransform();
 
 void NiFloatInterpolator_Update_NiQuatTransform(void)
@@ -932,10 +915,8 @@ void NiFloatInterpolator_Update_NiQuatTransform(void)
     NiInterpolator_Update_NiQuatTransform();
     return;
 }
-}   // namespace ns_NiFloatInterpolator_Update_NiQuatTransform
 
 // @f4 0x141c1e510
-namespace ns_NiFloatInterpolator_Update_NiQuaternion {
 void NiInterpolator_Update_NiQuaternion();
 
 void NiFloatInterpolator_Update_NiQuaternion(void)
@@ -943,10 +924,8 @@ void NiFloatInterpolator_Update_NiQuaternion(void)
     NiInterpolator_Update_NiQuaternion();
     return;
 }
-}   // namespace ns_NiFloatInterpolator_Update_NiQuaternion
 
 // @f4 0x141c1e520
-namespace ns_NiFloatInterpolator_Update_bool {
 void NiInterpolator_Update_bool();
 
 void NiFloatInterpolator_Update_bool(void)
@@ -954,10 +933,8 @@ void NiFloatInterpolator_Update_bool(void)
     NiInterpolator_Update_bool();
     return;
 }
-}   // namespace ns_NiFloatInterpolator_Update_bool
 
 // @f4 0x142af0a40
-namespace ns_init_NiFloatInterpolator_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiFloatInterpolator_ms_RTTI;
@@ -969,4 +946,3 @@ void init_NiFloatInterpolator_ms_RTTI()
 {
     NiRTTI_ctor(&NiFloatInterpolator_ms_RTTI, "NiFloatInterpolator", &NiKeyBasedInterpolator_ms_RTTI);
 }
-}   // namespace ns_init_NiFloatInterpolator_ms_RTTI

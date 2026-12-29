@@ -7,21 +7,16 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141de3400
-namespace ns_finishLoadedObjecthkpStiffSpringConstraintDataAtoms {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkpStiffSpringConstraintDataAtoms() {
 }
-}   // namespace ns_finishLoadedObjecthkpStiffSpringConstraintDataAtoms
 
 // @f4 0x141de3410
-namespace ns_cleanupLoadedObjecthkpStiffSpringConstraintDataAtoms {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpStiffSpringConstraintDataAtoms() {
 }
-}   // namespace ns_cleanupLoadedObjecthkpStiffSpringConstraintDataAtoms
 
 // @f4 0x141de3420
-namespace ns_finishLoadedObjecthkpStiffSpringConstraintData {
 extern uint8_t hkpStiffSpringConstraintData_vftable[];
 extern void hkpConstraintData_ctor(void);
 
@@ -33,7 +28,6 @@ void finishLoadedObjecthkpStiffSpringConstraintData(uint64_t *p)
   }
   return;
 }
-}   // namespace ns_finishLoadedObjecthkpStiffSpringConstraintData
 
 // @f4 0x141de3450
 namespace ns_cleanupLoadedObjecthkpStiffSpringConstraintData {
@@ -105,7 +99,6 @@ void* hkpStiffSpringConstraintData_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 }   // namespace ns_hkpStiffSpringConstraintData_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x142afc030
-namespace ns_init_hkpStiffSpringConstraintDataAtomsClass {
 extern unsigned char hkpStiffSpringConstraintData_AtomsClass_Members[];
 extern unsigned char hkpStiffSpringConstraintDataAtomsClass[];
 
@@ -115,10 +108,8 @@ void init_hkpStiffSpringConstraintDataAtomsClass()
 {
     hkClass_ctor(hkpStiffSpringConstraintDataAtomsClass, "hkpStiffSpringConstraintDataAtoms", 0, 80, 0, 0, 0, 0, hkpStiffSpringConstraintData_AtomsClass_Members, 3, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkpStiffSpringConstraintDataAtomsClass
 
 // @f4 0x142afc0a0
-namespace ns_init_hkpStiffSpringConstraintDataClass {
 extern unsigned char hkpStiffSpringConstraintDataClass_Members[];
 extern unsigned char hkpConstraintDataClass[];
 extern unsigned char hkpStiffSpringConstraintDataClass[];
@@ -129,7 +120,6 @@ void init_hkpStiffSpringConstraintDataClass()
 {
     hkClass_ctor(hkpStiffSpringConstraintDataClass, "hkpStiffSpringConstraintData", hkpConstraintDataClass, 112, 0, 0, 0, 0, hkpStiffSpringConstraintDataClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpStiffSpringConstraintDataClass
 
 // @f4 0x142afc110
 namespace ns_init_hkpStiffSpringConstraintDataTypeInfo {

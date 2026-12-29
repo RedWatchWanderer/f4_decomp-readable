@@ -3754,7 +3754,6 @@ bool CombatThreatMap_lambda_367007b3_operator_call(void* context, Entry** item)
 }   // namespace ns_CombatThreatMap_lambda_367007b3_operator_call
 
 // @f4 0x1410aa180
-namespace ns_CombatThreatMap_lambda_367007b3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3771,7 +3770,6 @@ bool CombatThreatMap_lambda_367007b3_helper_func_cdecl(ManagedObject* const& obj
     }
     return true;
 }
-}   // namespace ns_CombatThreatMap_lambda_367007b3_helper_func_cdecl
 
 // @f4 0x1410aa200
 namespace ns_CombatThreatMap_lambda_50354582_operator_call {
@@ -7630,7 +7628,6 @@ void BSTDerivedCreator_CombatThreatExplosion_CombatObjectBase_Destroy(void*, Com
 
 // @f4 0x1410ad2e0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_CombatThreatLOF_CombatObjectBase_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
@@ -7641,7 +7638,6 @@ void BSTDerivedCreator_CombatThreatLOF_CombatObjectBase_Destroy(void*, CombatObj
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_CombatThreatLOF_CombatObjectBase_Destroy
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1410ad300
@@ -8055,7 +8051,6 @@ uint32_t CombatThreatExplosion_GetObjectType() {
 }   // namespace ns_CombatThreatExplosion_GetObjectType
 
 // @f4 0x1410ad6a0
-namespace ns_CombatThreatLOF_GetObjectType {
 extern uint32_t CombatThreatLOF_GetClassType_local_static_guard, CombatThreatLOF_GetClassType_uiclassType;
 extern const char str_CombatThreatLOF[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -8068,7 +8063,6 @@ uint32_t CombatThreatLOF_GetObjectType() {
     }
     return CombatThreatLOF_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatThreatLOF_GetObjectType
 
 // @f4 0x1410ad6e0
 namespace ns_CombatThreatMelee_GetObjectType {
@@ -8680,7 +8674,6 @@ bool BSTScatterTableKernel_SetAt_NiPointer_CombatThreat_BSTScatterTableHeapAlloc
 }   // namespace ns_BSTScatterTableKernel_SetAt_NiPointer_CombatThreat_BSTScatterTableHeapAllocator
 
 // @f4 0x1410adf30
-namespace ns_BSTScatterTableBase_SetAtImpl_uint_NiPointer_CombatThreat_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_NiPointer_CombatThreat_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_CombatThreat(HashMap* map);
@@ -8701,7 +8694,6 @@ void BSTScatterTableBase_SetAtImpl_uint_NiPointer_CombatThreat_BSTScatterTableHe
         BSTScatterTableBase_Rehash_CombatThreat(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_NiPointer_CombatThreat_BSTScatterTableHeapAllocator
 
 // @f4 0x142abb000
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatThreatMap {
@@ -8787,7 +8779,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatThreatMap()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatThreatMap
 
 // @f4 0x142abb090
-namespace ns_init_DEG_15_CombatThreatMap {
 extern float DEG_1_CombatThreatMap;
 extern float DEG_15_CombatThreatMap;
 
@@ -8796,7 +8787,6 @@ void init_DEG_15_CombatThreatMap()
 {
     DEG_15_CombatThreatMap = DEG_1_CombatThreatMap * 15.0f;
 }
-}   // namespace ns_init_DEG_15_CombatThreatMap
 
 // @f4 0x142abb0b0
 namespace ns_init_DEG_1_CombatThreatMap {
@@ -8882,7 +8872,6 @@ int init_registerCombatThreatExplosion()
 }   // namespace ns_init_registerCombatThreatExplosion
 
 // @f4 0x142abb1e0
-namespace ns_init_registerCombatThreatLOF {
 struct GlobalObject;
 extern GlobalObject registerCombatThreatLOF;
 void AutoRegisterCombatObject_CombatThreatLOF_ctor(GlobalObject* object);
@@ -8895,7 +8884,6 @@ int init_registerCombatThreatLOF()
     AutoRegisterCombatObject_CombatThreatLOF_ctor(&registerCombatThreatLOF);
     return atexit_atonexit(atexit_registerCombatThreatLOF);
 }
-}   // namespace ns_init_registerCombatThreatLOF
 
 // @f4 0x142abb200
 namespace ns_init_registerCombatThreatMelee {
@@ -9000,13 +8988,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Comba
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatThreatMap
 
 // @f4 0x142beaf80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatThreatMap {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatThreatMap()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatThreatMap
 
 // @f4 0x142beaf90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatThreatMap {

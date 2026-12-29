@@ -3,12 +3,10 @@
 #include "shared/CriticalSection.h"
 
 // @f4 0x141b15970
-namespace ns_SetThreadName {
 // Does nothing (an empty override or callback).
 void SetThreadName_ulong_char()
 {
 }
-}   // namespace ns_SetThreadName
 
 // @f4 0x141b15980
 namespace ns_BSThread_ctor {
@@ -173,7 +171,6 @@ void LockedHandle_Close(LockedHandle* self)
 }   // namespace ns_BSThread_Close
 
 // @f4 0x141b15b70
-namespace ns_BSThread_Exit {
 extern "C" __declspec(dllimport) __declspec(noreturn) void __stdcall ExitThread(unsigned long exitCode);
 
 // src: Windows import (ExitThread); ends the calling thread with the code. Name unknown.
@@ -181,15 +178,12 @@ void BSThread_Exit(void* unused, unsigned long exitCode)
 {
     ExitThread(exitCode);
 }
-}   // namespace ns_BSThread_Exit
 
 // @f4 0x141b15b90
-namespace ns_BSThread_SetThreadProcessor {
 // Does nothing (an empty override or callback).
 void BSThread_SetThreadProcessor()
 {
 }
-}   // namespace ns_BSThread_SetThreadProcessor
 
 // @f4 0x141b15ba0
 namespace ns_BSThread_SetThreadPriority {
@@ -212,15 +206,12 @@ void BSThread_SetThreadPriority(const Thread* thread, int priority)
 }   // namespace ns_BSThread_SetThreadPriority
 
 // @f4 0x141b15bc0
-namespace ns_BSThread_SetName {
 // Does nothing (an empty override or callback).
 void BSThread_SetName()
 {
 }
-}   // namespace ns_BSThread_SetName
 
 // @f4 0x141b15bd0
-namespace ns_cThreadProc {
 void BSThread_CallThreadProc();
 
 void cThreadProc(void)
@@ -228,7 +219,6 @@ void cThreadProc(void)
     BSThread_CallThreadProc();
     return;
 }
-}   // namespace ns_cThreadProc
 
 // @f4 0x141b15be0
 namespace ns_BSThread_scalar_deleting_dtor {

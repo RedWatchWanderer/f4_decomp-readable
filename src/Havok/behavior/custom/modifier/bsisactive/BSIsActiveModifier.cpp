@@ -132,7 +132,6 @@ void BSIsActiveModifier_update(Actor* actor)
 }   // namespace ns_BSIsActiveModifier_update
 
 // @f4 0x141f68bc0
-namespace ns_BSIsActiveModifier_deactivate {
 class BSIsActiveModifier;
 
 // src: RTTI (slot 10 of BSIsActiveModifier's vtable); the function's name is not known. While the modifier is enabled
@@ -148,7 +147,6 @@ void BSIsActiveModifier_deactivate(BSIsActiveModifier* object)
         bytes[0x60] = bytes[0x61];
     }
 }
-}   // namespace ns_BSIsActiveModifier_deactivate
 
 // @f4 0x141f68c00
 namespace ns_BSIsActiveModifier_cloneNode {
@@ -171,14 +169,12 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BSIsActiveModifier_cloneNode
 
 // @f4 0x141f68c50
-namespace ns_BSIsActiveModifier_isValid {
 class BSIsActiveModifier;
 
 bool BSIsActiveModifier_isValid(const BSIsActiveModifier*)
 {
     return true;
 }
-}   // namespace ns_BSIsActiveModifier_isValid
 
 // @f4 0x141f68c60
 namespace ns_BSIsActiveModifier_ctor_2 {

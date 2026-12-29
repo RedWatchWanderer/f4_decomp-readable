@@ -39,7 +39,6 @@ bool Perks_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* c
 }   // namespace ns_Perks_lambda_3917b636_operator_call
 
 // @f4 0x1409c8830
-namespace ns_Perks_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -56,7 +55,6 @@ bool Perks_lambda_4b841932_operator_call(void* context, ManagedObject* const& ob
     }
     return true;
 }
-}   // namespace ns_Perks_lambda_4b841932_operator_call
 
 // @f4 0x1409c8880
 namespace ns_Perks_dtor {
@@ -352,7 +350,6 @@ void Perks::AddTemporaryPerk(Actor& arOwner, BGSPerk* apPerk) {
 }   // namespace ns_Perks_AddTemporaryPerk
 
 // @f4 0x1409c8cf0
-namespace ns_Perks_RemoveTemporaryPerk {
 class EventSource;
 class EventSink;
 class EventManager;
@@ -368,7 +365,6 @@ void Perks_RemoveTemporaryPerk(void* unused, EventSource* source, EventSink* sin
         TaskQueueInterface_QueueRemovePerk(TaskQueueInterface_pInstance, source, sink, true);
     }
 }
-}   // namespace ns_Perks_RemoveTemporaryPerk
 
 // @f4 0x1409c8d10
 namespace ns_Perks_ForEachPerk {
@@ -1068,12 +1064,10 @@ void Perks::RemovePerkImpl(Actor& arOwner, BGSPerk* apPerk)
 }   // namespace ns_Perks_RemovePerkImpl
 
 // @f4 0x1409c98c0
-namespace ns_FindReferenceCountedPerk {
 bool FindReferenceCountedPerk(void** slot, void* value)
 {
     return *slot == value;
 }
-}   // namespace ns_FindReferenceCountedPerk
 
 // @f4 0x1409c98d0
 namespace ns_Perks_lambda_fd7265fe_ctor {
@@ -1113,7 +1107,6 @@ bool Perks_lambda_fd7265fe_operator_call(const RegistryKey* key, RegistryItem* c
 }   // namespace ns_Perks_lambda_fd7265fe_operator_call
 
 // @f4 0x1409c9960
-namespace ns_Perks_lambda_32fe06de_operator_call {
 class RegistryItem;
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
@@ -1130,7 +1123,6 @@ bool Perks_lambda_32fe06de_operator_call(const RegistryKey* key, RegistryItem* c
     }
     return false;
 }
-}   // namespace ns_Perks_lambda_32fe06de_operator_call
 
 // @f4 0x1409c99f0
 namespace ns_Perks_lambda_b94a1f94_operator_call {
@@ -1146,7 +1138,6 @@ bool Perks_lambda_b94a1f94_operator_call(void*, void** handle)
 }   // namespace ns_Perks_lambda_b94a1f94_operator_call
 
 // @f4 0x1409c9a10
-namespace ns_Perks_lambda_b94a1f94_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
@@ -1155,7 +1146,6 @@ bool Perks_lambda_b94a1f94_helper_func_cdecl(void* object) {
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_Perks_lambda_b94a1f94_helper_func_cdecl
 
 // @f4 0x1409c9a60
 namespace ns_Perks_lambda_57839150_operator_call {
@@ -1241,7 +1231,6 @@ unsigned int BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_Add_BGSPerk(Obj
 }   // namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_Add_BGSPerk
 
 // @f4 0x1409c9b70
-namespace ns_CheckAllocArray_PerkRankData {
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
@@ -1265,7 +1254,6 @@ unsigned __int64 CheckAllocArray_PerkRankData(unsigned __int64 auiArg0, unsigned
 	}
 	return auiArg0;
 }
-}   // namespace ns_CheckAllocArray_PerkRankData
 
 // @f4 0x1409c9be0
 namespace ns_CheckAllocArray_BGSPerk {
@@ -1292,7 +1280,6 @@ void* GetOrCreateTypeHandler(void* existing, int value) {
 }   // namespace ns_CheckAllocArray_BGSPerk
 
 // @f4 0x1409c9c50
-namespace ns_CheckAllocArray_ReferenceCountedPerk {
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
@@ -1316,7 +1303,6 @@ unsigned __int64 CheckAllocArray_ReferenceCountedPerk(unsigned __int64 auiArg0, 
 	}
 	return auiArg0;
 }
-}   // namespace ns_CheckAllocArray_ReferenceCountedPerk
 
 // @f4 0x1409c9d50
 namespace ns_Find_PerkRankData {
@@ -2086,7 +2072,6 @@ void BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_MoveItems(HeapArray10* 
 }   // namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x1409cac60
-namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_Remove {
 void BSTArray_PerkRankData_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2104,7 +2089,6 @@ void BSTArray_PerkRankData_BSTArrayHeapAllocator_Remove(void* storage, uint32_t 
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1409cacc0
 namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_RemoveFast {
@@ -2124,7 +2108,6 @@ void BSTArray_BGSPerk_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t f
 }   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x1409cad20
-namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2138,7 +2121,6 @@ void BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_RemoveFast(void* storag
                               moved, 16);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x1409cad80
 namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_SetSize {
@@ -2316,7 +2298,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Perks(
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Perks
 
 // @f4 0x142a740d0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Perks {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -2324,7 +2305,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Perks
 
 // @f4 0x142a740e0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Perks {
@@ -2338,7 +2318,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Perks()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Perks
 
 // @f4 0x142a740f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Perks {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Perks;
 
@@ -2346,7 +2325,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Perks()
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Perks);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Perks
 
 // @f4 0x142a74100
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Perks {
@@ -2360,7 +2338,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Perks()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Perks
 
 // @f4 0x142a74110
-namespace ns_init_DEG_15_Perks {
 extern float DEG_1_Perks;
 extern float real_41700000;
 extern float DEG_15_Perks;
@@ -2369,7 +2346,6 @@ void init_DEG_15_Perks()
 {
 	DEG_15_Perks = real_41700000 * DEG_1_Perks;
 }
-}   // namespace ns_init_DEG_15_Perks
 
 // @f4 0x142a74130
 namespace ns_init_DEG_1_Perks {
@@ -2383,7 +2359,6 @@ void init_DEG_1_Perks()
 }   // namespace ns_init_DEG_1_Perks
 
 // @f4 0x142a74150
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Perks {
 extern unsigned char EmptyIdentifierSC_Perks[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2391,7 +2366,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Perks()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Perks, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Perks
 
 // @f4 0x142a74160
 namespace ns_init_bhkConvert_fBS2HkScaleSC_Perks {
@@ -2406,7 +2380,6 @@ float init_bhkConvert_fBS2HkScaleSC_Perks()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Perks
 
 // @f4 0x142a74180
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Perks {
 extern float DEG_15_Perks;
 extern float fMaxAngleToConsiderForwardC_Perks;
 
@@ -2414,7 +2387,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_Perks()
 {
     fMaxAngleToConsiderForwardC_Perks = DEG_15_Perks;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Perks
 
 // @f4 0x142a741a0
 namespace ns_init_Movement_Constants_fSmallAngleS_Perks {
@@ -2428,7 +2400,6 @@ void init_Movement_Constants_fSmallAngleS_Perks()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_Perks
 
 // @f4 0x142a741c0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Perks {
 extern float DEG_1_Perks;
 extern float fSmallAngleSpeedS_Perks;
 
@@ -2436,7 +2407,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_Perks()
 {
     fSmallAngleSpeedS_Perks = DEG_1_Perks;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Perks
 
 // @f4 0x142a741e0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_Perks {
@@ -2454,7 +2424,6 @@ void init_bhkConvert_vBS2HkScaleSC_Perks()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_Perks
 
 // @f4 0x142a74210
-namespace ns_init_bhkConvert_vHk2BSScaleSC_Perks {
 extern float fHk2BSScaleSC_Perks;
 extern float vHk2BSScaleSC_Perks;
 extern float vHk2BSScaleSC_m128_f32_1_Perks;
@@ -2466,7 +2435,6 @@ void init_bhkConvert_vHk2BSScaleSC_Perks()
 	vHk2BSScaleSC_m128_f32_1_Perks = fHk2BSScaleSC_Perks;
 	vHk2BSScaleSC_m128_f32_2_Perks = fHk2BSScaleSC_Perks;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_Perks
 
 // @f4 0x142bc6330
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Perks {
@@ -2491,13 +2459,11 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Per
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Perks
 
 // @f4 0x142bc6390
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Perks {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Perks()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Perks
 
 // @f4 0x142bc63a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Perks {
@@ -2509,10 +2475,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Perks()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Perks
 
 // @f4 0x142bc63b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Perks {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Perks()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Perks

@@ -287,7 +287,6 @@ NiPoint3 CombatUtilities::GetProjectedPointForTarget(NiPoint3 aStartLocation, Ni
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1410afa50
-namespace ns_CombatUtilities_FindAngleOfProjectile {
 extern const float DEG_45_CombatUtilities;
 
 // addr: 0x1410afa50
@@ -313,7 +312,6 @@ float CombatUtilities_FindAngleOfProjectile(float afDeltaXY, float afDeltaZ, flo
     }
     return DEG_45_CombatUtilities;
 }
-}   // namespace ns_CombatUtilities_FindAngleOfProjectile
 
 // @f4 0x1410afb10
 namespace ns_CombatUtilities_FindAngleOfProjectile_NiPoint3 {
@@ -2519,7 +2517,6 @@ float AngleBetween2D(const NiPoint2& origin, const NiPoint2& first, const NiPoin
 }   // namespace ns_CombatUtilities_CalculateMovementAngle
 
 // @f4 0x1410b8770
-namespace ns_CombatUtilities_CheckMovementAngle {
 extern "C" {
     extern float DEG_90_CombatUtilities;
     extern float real_40490fdb;
@@ -2553,7 +2550,6 @@ extern "C" bool CombatUtilities_CheckMovementAngle(float val1, float val2)
         }
     }
 }
-}   // namespace ns_CombatUtilities_CheckMovementAngle
 
 // @f4 0x1410b8990
 namespace ns_CombatUtilities_GetAimAnglesFromVector {

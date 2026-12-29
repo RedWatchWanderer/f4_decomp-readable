@@ -39,14 +39,12 @@ void cleanupLoadedObjecthkbDampingModifierInternalState(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbDampingModifierInternalState
 
 // @f4 0x141de1750
-namespace ns_getVtablehkbDampingModifierInternalState {
 extern unsigned char hkbDampingModifierInternalState_vftable[];
 
 void* getVtablehkbDampingModifierInternalState()
 {
     return hkbDampingModifierInternalState_vftable;
 }
-}   // namespace ns_getVtablehkbDampingModifierInternalState
 
 // @f4 0x141de1760
 namespace ns_hkbDampingModifierInternalState_ctor_hkFinishLoadedObjectFlag {
@@ -144,7 +142,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbDampingModifierInternalState_scalar_deleting_dtor
 
 // @f4 0x142afb0b0
-namespace ns_init_hkbDampingModifierInternalStateClass {
 extern unsigned char hkbDampingModifierInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbDampingModifierInternalStateClass[];
@@ -155,7 +152,6 @@ void init_hkbDampingModifierInternalStateClass()
 {
     hkClass_ctor(hkbDampingModifierInternalStateClass, "hkbDampingModifierInternalState", hkReferencedObjectClass_2, 80, 0, 0, 0, 0, hkbDampingModifierInternalStateClass_Members, 6, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbDampingModifierInternalStateClass
 
 // @f4 0x142afb120
 namespace ns_init_hkbDampingModifierInternalStateTypeInfo {

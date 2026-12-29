@@ -542,7 +542,6 @@ void TESLevCharacter_Revert(void* apArg1, void* apArg2)
 }   // namespace ns_TESLevCharacter_Revert
 
 // @f4 0x14031bfd0
-namespace ns_TESLevCharacter_lambda_8bd7cb81_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -555,7 +554,6 @@ bool TESLevCharacter_lambda_8bd7cb81_operator_call(const uint32_t& key, void* co
     }
     return false;
 }
-}   // namespace ns_TESLevCharacter_lambda_8bd7cb81_operator_call
 
 // @f4 0x14031c050
 namespace ns_TESLevCharacter_lambda_7d23d084_operator_call {
@@ -879,13 +877,11 @@ void* ConcreteFormFactory_TESLevCharacter_46_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_TESLevCharacter_46_GetFormName
 
 // @f4 0x14031c600
-namespace ns_ConcreteObjectFormFactory_TESLevCharacter_46_14_0_GetObjectCategory {
 // src: RTTI, virtual slot 6 of the ConcreteObjectFormFactory<VTESLevCharacter> vtable; a no-op stub that always returns zero.
 int ConcreteObjectFormFactory_TESLevCharacter_46_14_0_GetObjectCategory()
 {
     return 0;
 }
-}   // namespace ns_ConcreteObjectFormFactory_TESLevCharacter_46_14_0_GetObjectCategory
 
 // @f4 0x14031c610
 namespace ns_ConcreteObjectFormFactory_TESLevCharacter_46_14_0_GetObjectName {
@@ -1005,7 +1001,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESLevCharacter()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESLevCharacter
 
 // @f4 0x1429c3f90
-namespace ns_init_sLeveledCharacterFactory {
 extern void* sLeveledCharacterFactory;
 extern void* ConcreteObjectFormFactory_TESLevCharacter_46_14_0_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -1018,7 +1013,6 @@ void init_sLeveledCharacterFactory()
 	sLeveledCharacterFactory = ConcreteObjectFormFactory_TESLevCharacter_46_14_0_vftable;
 	atexit_atonexit(atexit_sLeveledCharacterFactory);
 }
-}   // namespace ns_init_sLeveledCharacterFactory
 
 // @f4 0x142b64160
 namespace ns_atexit_TESLevCharacter_iLevCharLevelDifferenceMax {

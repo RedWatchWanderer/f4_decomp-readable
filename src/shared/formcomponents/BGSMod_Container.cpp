@@ -586,7 +586,6 @@ void BGSMod::Container::CollectAttachments(
 }   // namespace ns_BGSMod_Container_CollectAttachments
 
 // @f4 0x14004b000
-namespace ns_BGSMod_Container_Compare {
 uint64_t BGSMod_Container_GetData(uint64_t, uint64_t);
 uint64_t BGSMod_Container_Data_Compare(uint64_t, uint64_t);
 
@@ -615,7 +614,6 @@ uint64_t BGSMod_Container_Compare(uint64_t self, uint64_t arComp)
     const uint64_t callResult3 = BGSMod_Container_Data_Compare(callResult2, callResult1);
     return callResult3;
 }
-}   // namespace ns_BGSMod_Container_Compare
 
 // @f4 0x14004b070
 namespace ns_BGSMod_Container_SaveMods {
@@ -1076,7 +1074,6 @@ void BGSMod::Container::Init(TESForm* apOwner) {
 }   // namespace ns_BGSMod_Container_Init
 
 // @f4 0x14004b460
-namespace ns_BGSMod_Container_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
@@ -1089,10 +1086,8 @@ bool BGSMod_Container_lambda_3917b636_operator_call(const uint32_t& key, void* c
     }
     return false;
 }
-}   // namespace ns_BGSMod_Container_lambda_3917b636_operator_call
 
 // @f4 0x14004b4b0
-namespace ns_BGSMod_Container_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1109,7 +1104,6 @@ bool BGSMod_Container_lambda_4b841932_operator_call(void* context, ManagedObject
     }
     return true;
 }
-}   // namespace ns_BGSMod_Container_lambda_4b841932_operator_call
 
 // @f4 0x14004b520
 namespace ns_BGSMod_Container_lambda_b4f61d57_operator_call {
@@ -1142,7 +1136,6 @@ int BGSMod_Container_lambda_8070c6ed_operator_call(S* self, void* a, void* b) {
 }   // namespace ns_BGSMod_Container_lambda_8070c6ed_operator_call
 
 // @f4 0x14004b860
-namespace ns_BGSMod_Container_lambda_cb3a2497_operator_call {
 // src: PC_PDB_2019 0x14004b860 (declaration types; members are read and written at byte offsets)
 
 uint32_t BGSMod_Attachment_Mod_Data_GetSaveSize(uint8_t*);
@@ -1180,10 +1173,8 @@ uint32_t BGSMod_Container_lambda_cb3a2497_operator_call(uint64_t self, uint8_t* 
     }
     return 1;
 }
-}   // namespace ns_BGSMod_Container_lambda_cb3a2497_operator_call
 
 // @f4 0x14004b930
-namespace ns_BGSMod_Container_lambda_06da87d9_operator_call {
 extern void BGSMod_Attachment_Instance_Save(void*, void*);
 
 int BGSMod_Container_lambda_06da87d9_operator_call(void** pp, void* b)
@@ -1191,10 +1182,8 @@ int BGSMod_Container_lambda_06da87d9_operator_call(void** pp, void* b)
     BGSMod_Attachment_Instance_Save(b, *pp);
     return 1;
 }
-}   // namespace ns_BGSMod_Container_lambda_06da87d9_operator_call
 
 // @f4 0x14004b970
-namespace ns_BGSMod_Container_lambda_a328e4c7_operator_call {
 extern void BGSMod_Property_Mod_Save(void*, void*);
 
 int BGSMod_Container_lambda_a328e4c7_operator_call(void** pp, void* b)
@@ -1202,10 +1191,8 @@ int BGSMod_Container_lambda_a328e4c7_operator_call(void** pp, void* b)
     BGSMod_Property_Mod_Save(b, *pp);
     return 1;
 }
-}   // namespace ns_BGSMod_Container_lambda_a328e4c7_operator_call
 
 // @f4 0x14004b9b0
-namespace ns_BGSMod_Container_lambda_81a3423c_operator_call {
 void BGSMod_Attachment_Instance_Load(void*, void*);
 
 int BGSMod_Container_lambda_81a3423c_operator_call(void* apArg1, void* apArg2)
@@ -1213,10 +1200,8 @@ int BGSMod_Container_lambda_81a3423c_operator_call(void* apArg1, void* apArg2)
     BGSMod_Attachment_Instance_Load(apArg2, *(void**)apArg1);
     return 1;
 }
-}   // namespace ns_BGSMod_Container_lambda_81a3423c_operator_call
 
 // @f4 0x14004b9f0
-namespace ns_BGSMod_Container_lambda_95fc2f7a_operator_call {
 void BGSMod_Property_Mod_Load(void*, void*);
 
 int BGSMod_Container_lambda_95fc2f7a_operator_call(void* apArg1, void* apArg2)
@@ -1224,7 +1209,6 @@ int BGSMod_Container_lambda_95fc2f7a_operator_call(void* apArg1, void* apArg2)
     BGSMod_Property_Mod_Load(apArg2, *(void**)apArg1);
     return 1;
 }
-}   // namespace ns_BGSMod_Container_lambda_95fc2f7a_operator_call
 
 // @f4 0x14004ba30
 namespace ns_BGSMod_Container_lambda_4ee126a6_operator_call {
@@ -1258,7 +1242,6 @@ __int64 BGSMod_Container_lambda_4ee126a6_operator_call(BGSMod::Attachment::Insta
 }   // namespace ns_BGSMod_Container_lambda_4ee126a6_operator_call
 
 // @f4 0x14004ba70
-namespace ns_BGSMod_Container_lambda_37a9abd6_operator_call {
 extern void BGSMod_Property_Mod_Init(void*, void*);
 
 int BGSMod_Container_lambda_37a9abd6_operator_call(void*** pp, void* b)
@@ -1266,7 +1249,6 @@ int BGSMod_Container_lambda_37a9abd6_operator_call(void*** pp, void* b)
     BGSMod_Property_Mod_Init(b, **pp);
     return 1;
 }
-}   // namespace ns_BGSMod_Container_lambda_37a9abd6_operator_call
 
 // @f4 0x14004c2a0
 namespace ns_BGSMod_Container_lambda_4067664c_operator_call {
@@ -1319,7 +1301,6 @@ int RemovePointerFromCollection(ScrapPointerArray* const& entries, void* entry)
 }   // namespace ns_BGSMod_Container_lambda_d8d906d4_operator_call
 
 // @f4 0x14004c5b0
-namespace ns_BGSMod_Container_lambda_8b4cec35_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -1332,10 +1313,8 @@ bool BGSMod_Container_lambda_8b4cec35_operator_call(const uint32_t& key, void* c
     }
     return false;
 }
-}   // namespace ns_BGSMod_Container_lambda_8b4cec35_operator_call
 
 // @f4 0x14004c630
-namespace ns_BGSMod_Container_lambda_91d20124_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -1348,10 +1327,8 @@ bool BGSMod_Container_lambda_91d20124_operator_call(const uint32_t& key, void* c
     }
     return false;
 }
-}   // namespace ns_BGSMod_Container_lambda_91d20124_operator_call
 
 // @f4 0x14004c6c0
-namespace ns_BGSMod_Container_lambda_b9324350_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1368,10 +1345,8 @@ bool BGSMod_Container_lambda_b9324350_operator_call(void* context, ManagedObject
     }
     return true;
 }
-}   // namespace ns_BGSMod_Container_lambda_b9324350_operator_call
 
 // @f4 0x14004c710
-namespace ns_BGSMod_Container_lambda_b9324350_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1388,10 +1363,8 @@ bool BGSMod_Container_lambda_b9324350_helper_func_cdecl(ManagedObject* const& ob
     }
     return true;
 }
-}   // namespace ns_BGSMod_Container_lambda_b9324350_helper_func_cdecl
 
 // @f4 0x14004c790
-namespace ns_BGSMod_Container_lambda_205a75fc_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -1402,10 +1375,8 @@ bool BGSMod_Container_lambda_205a75fc_operator_call(void* context, void* const& 
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_BGSMod_Container_lambda_205a75fc_operator_call
 
 // @f4 0x14004c7b0
-namespace ns_BGSMod_Container_lambda_205a75fc_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -1416,7 +1387,6 @@ bool BGSMod_Container_lambda_205a75fc_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_BGSMod_Container_lambda_205a75fc_helper_func_cdecl
 
 // @f4 0x14004c8a0
 namespace ns_AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container {
@@ -3657,7 +3627,6 @@ void BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_Clear_BGSMo
 }   // namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_Clear_BGSMod_Container
 
 // @f4 0x14004e3c0
-namespace ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Clear {
 extern "C" void BSScrapArrayAllocator_Deallocate(void* a);
 
 void BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Clear(char* self, bool b)
@@ -3668,7 +3637,6 @@ void BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Clear(char* self,
         *(uint32_t*)(self + 0x18) = 0;
     }
 }
-}   // namespace ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Clear
 
 // @f4 0x14004e3f0
 namespace ns_BSTObjectArena_Clear_Instance {
@@ -3913,7 +3881,6 @@ Data& LocalContainer::BGSMod_Container_GetData(Data& arDest) const
 }   // namespace ns_BGSMod_Container_GetData
 
 // @f4 0x14004e770
-namespace ns_BGSMod_Attachment_Mod_GetData {
 uint64_t BGSMod_Container_GetData(uint64_t);
 
 uint64_t BGSMod_Attachment_Mod_GetData(uint64_t self, uint64_t arDest)
@@ -3931,7 +3898,6 @@ uint64_t BGSMod_Attachment_Mod_GetData(uint64_t self, uint64_t arDest)
     BGSMod_Container_GetData((self + 0x88));
     return arDest;
 }
-}   // namespace ns_BGSMod_Attachment_Mod_GetData
 
 // @f4 0x14004e7f0
 namespace ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_MoveItems {
@@ -4099,7 +4065,6 @@ void* PoolAlloc(Pool* pool)
 }   // namespace ns_BSTObjectArena_Reserve_Instance
 
 // @f4 0x14004ea50
-namespace ns_BSTDataBuffer_2_BSDataBufferHeapAllocator_SetSize {
 extern "C" void BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(void* a);
 
 bool BSTDataBuffer_2_BSDataBufferHeapAllocator_SetSize(uint32_t* self)
@@ -4109,7 +4074,6 @@ bool BSTDataBuffer_2_BSDataBufferHeapAllocator_SetSize(uint32_t* self)
         BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(self);
     return empty;
 }
-}   // namespace ns_BSTDataBuffer_2_BSDataBufferHeapAllocator_SetSize
 
 // @f4 0x14004eaa0
 namespace ns_BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBlock {
@@ -4220,7 +4184,6 @@ void BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(Buffer* buffer, ui
 }   // namespace ns_BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer
 
 // @f4 0x1429a2800
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMod_Container {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMod_Container();
 int atexit_atonexit(void (*fn)());
 
@@ -4229,10 +4192,8 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMod_Contain
 {
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMod_Container);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMod_Container
 
 // @f4 0x1429a2810
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMod_Container {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMod_Container();
 int atexit_atonexit(void (*fn)());
 
@@ -4241,10 +4202,8 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMod_Containe
 {
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMod_Container);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMod_Container
 
 // @f4 0x1429a2820
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMod_Container {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMod_Container();
 int atexit_atonexit(void (*fn)());
 
@@ -4253,10 +4212,8 @@ int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMod_Container()
 {
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMod_Container);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMod_Container
 
 // @f4 0x1429a2830
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSMod_Container {
 extern unsigned char EmptyIdentifierSC_BGSMod_Container[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4264,7 +4221,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSMod_Container()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSMod_Container, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSMod_Container
 
 // @f4 0x1429a2840
 namespace ns_init_iLootJoyEpicCollectionLevelsAllowedBelow {
@@ -4293,31 +4249,25 @@ int RegisterILootJoyEpicCollectionLevelsAllowedBelow() {
 }   // namespace ns_init_iLootJoyEpicCollectionLevelsAllowedBelow
 
 // @f4 0x142b527c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMod_Container {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMod_Container()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMod_Container
 
 // @f4 0x142b527d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMod_Container {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMod_Container()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMod_Container
 
 // @f4 0x142b527e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMod_Container {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMod_Container()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMod_Container
 
 // @f4 0x142b527f0
 namespace ns_atexit_iLootJoyEpicCollectionLevelsAllowedBelow {

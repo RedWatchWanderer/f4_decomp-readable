@@ -145,7 +145,6 @@ void init_hclUpdateAllVertexFramesOperatorClass()
 }   // namespace ns_init_hclUpdateAllVertexFramesOperatorClass
 
 // @f4 0x142b0fc50
-namespace ns_init_hclUpdateAllVertexFramesOperatorTypeInfo {
 extern const void* hclUpdateAllVertexFramesOperatorTypeInfo;
 extern const void* hclUpdateAllVertexFramesOperatorTypeInfo_m_scopedName;
 extern void (*hclUpdateAllVertexFramesOperatorTypeInfo_m_finishLoadedObjectFunction)();
@@ -168,4 +167,3 @@ void init_hclUpdateAllVertexFramesOperatorTypeInfo()
 	hclUpdateAllVertexFramesOperatorTypeInfo_m_vtable = pResult;
 	hclUpdateAllVertexFramesOperatorTypeInfo_m_size = 0x90;
 }
-}   // namespace ns_init_hclUpdateAllVertexFramesOperatorTypeInfo

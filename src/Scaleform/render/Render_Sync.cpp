@@ -11,7 +11,6 @@
 #include "shared/TwoPointers.h"
 
 // @f4 0x1423265a0
-namespace ns_Scaleform_ArrayBase_ctor_Fence {
 extern "C" TargetStruct* Scaleform_ArrayBase_ctor_Fence(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -20,19 +19,15 @@ extern "C" TargetStruct* Scaleform_ArrayBase_ctor_Fence(TargetStruct* self)
 
     return self;
 }
-}   // namespace ns_Scaleform_ArrayBase_ctor_Fence
 
 // @f4 0x1423265c0
-namespace ns_Scaleform_ArrayConstPolicy_128_64_1_ctor {
 Pointer* Scaleform_ArrayConstPolicy_128_64_1_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_Scaleform_ArrayConstPolicy_128_64_1_ctor
 
 // @f4 0x1423265d0
-namespace ns_Scaleform_ArrayData_ctor_Fence {
 extern "C" TargetStruct* Scaleform_ArrayData_ctor_Fence(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -41,10 +36,8 @@ extern "C" TargetStruct* Scaleform_ArrayData_ctor_Fence(TargetStruct* self)
 
     return self;
 }
-}   // namespace ns_Scaleform_ArrayData_ctor_Fence
 
 // @f4 0x1423265f0
-namespace ns_Scaleform_ArrayDataBase_ctor_Ptr {
 extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_Ptr(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -53,10 +46,8 @@ extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_Ptr(TargetStruct* self)
 
     return self;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ctor_Ptr
 
 // @f4 0x142326610
-namespace ns_Scaleform_ArrayLH_ctor_Fence {
 extern "C" TargetStruct* Scaleform_ArrayLH_ctor_Fence(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -65,12 +56,9 @@ extern "C" TargetStruct* Scaleform_ArrayLH_ctor_Fence(TargetStruct* self)
 
     return self;
 }
-}   // namespace ns_Scaleform_ArrayLH_ctor_Fence
 
 // @f4 0x142326630
-namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync {
 void* Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync
 
 // @f4 0x142326640
 namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2 {
@@ -116,7 +104,6 @@ Object* Scaleform_Render_Fence_ctor(Object* apThis)
 }   // namespace ns_Scaleform_Render_Fence_ctor
 
 // @f4 0x142326680
-namespace ns_Scaleform_Render_FenceFrame_ctor {
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And10And18And20And28And30And38(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -129,7 +116,6 @@ uint8_t* InitializeFields0And8And10And18And20And28And30And38(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 56) = 0;
     return fields;
 }
-}   // namespace ns_Scaleform_Render_FenceFrame_ctor
 
 // @f4 0x1423266b0
 namespace ns_Scaleform_Render_FenceImpl_ctor_RenderSync {
@@ -174,14 +160,12 @@ extern "C" TargetStruct* Scaleform_Render_FenceImpl_ctor_Render_Sync(TargetStruc
 }   // namespace ns_Scaleform_Render_FenceImpl_ctor_Render_Sync
 
 // @f4 0x1423266f0
-namespace ns_Scaleform_ArrayBase_Iterator_ctor {
 TwoPointers* Scaleform_ArrayBase_Iterator_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
     ptr->second = second;
     return ptr;
 }
-}   // namespace ns_Scaleform_ArrayBase_Iterator_ctor
 
 // @f4 0x142326700
 namespace ns_Scaleform_ArrayBase_dtor_Fence {
@@ -577,7 +561,6 @@ void* Scaleform_Render_FenceFrame_scalar_deleting_dtor(void* apThis, unsigned in
 }   // namespace ns_Scaleform_Render_FenceFrame_scalar_deleting_dtor
 
 // @f4 0x142326ab0
-namespace ns_Scaleform_ListAllocBase_Alloc_Fence {
 uint64_t Scaleform_ListAllocBase_allocate_Fence();
 
 void Scaleform_ListAllocBase_Alloc_Fence()
@@ -591,10 +574,8 @@ void Scaleform_ListAllocBase_Alloc_Fence()
     *reinterpret_cast<uint16_t*>(callResult1 + 0x8) = static_cast<uint16_t>(1);
     return;
 }
-}   // namespace ns_Scaleform_ListAllocBase_Alloc_Fence
 
 // @f4 0x142326ae0
-namespace ns_Scaleform_ListAllocBase_Alloc_FenceFrame {
 extern "C" void* Scaleform_ListAllocBase_allocate_FenceFrame();
 
 extern "C" void* Scaleform_ListAllocBase_Alloc_FenceFrame()
@@ -613,7 +594,6 @@ extern "C" void* Scaleform_ListAllocBase_Alloc_FenceFrame()
     }
     return result;
 }
-}   // namespace ns_Scaleform_ListAllocBase_Alloc_FenceFrame
 
 // @f4 0x142326b40
 namespace ns_Scaleform_Render_RenderSync_BeginFrame {
@@ -1017,7 +997,6 @@ bool Scaleform::Render::RenderSync::EndFrame()
 }   // namespace ns_Scaleform_Render_RenderSync_EndFrame
 
 // @f4 0x142326f00
-namespace ns_Scaleform_ListAllocBase_Free {
 uint64_t Scaleform_Render_FenceFrame_dtor(uint64_t);
 
 uint64_t Scaleform_ListAllocBase_Free(uint64_t self, uint64_t element)
@@ -1028,7 +1007,6 @@ uint64_t Scaleform_ListAllocBase_Free(uint64_t self, uint64_t element)
     *reinterpret_cast<uint64_t*>(self + 0x18) = element;
     return value2;
 }
-}   // namespace ns_Scaleform_ListAllocBase_Free
 
 // @f4 0x1423270f0
 namespace ns_Scaleform_Render_FenceImpl_IsPending {
@@ -1061,13 +1039,11 @@ bool Scaleform_Render_FenceImpl_IsPending_Owner::Scaleform_Render_FenceImpl_IsPe
 }   // namespace ns_Scaleform_Render_FenceImpl_IsPending
 
 // @f4 0x142327110
-namespace ns_Scaleform_ArrayConstPolicy_128_64_1_NeverShrinking {
 // Always true (a trivial override).
 bool Scaleform_ArrayConstPolicy_128_64_1_NeverShrinking()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ArrayConstPolicy_128_64_1_NeverShrinking
 
 // @f4 0x142327120
 namespace ns_Scaleform_ArrayBase_PushBack_Fence {
@@ -1386,7 +1362,6 @@ void Scaleform_ArrayData_Resize_Fence(Object* object, uint64_t count)
 }   // namespace ns_Scaleform_ArrayData_Resize_Fence
 
 // @f4 0x142327430
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Fence {
 uint64_t Scaleform_ArrayDataBase_Reserve_Fence(uint64_t, uint64_t, uint64_t);
 uint64_t Scaleform_ConstructorMov_DestructArray_Fence(uint64_t, uint64_t);
 
@@ -1414,7 +1389,6 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(uint64_t self, uint64_t phe
     *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
     return;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Fence
 
 // @f4 0x1423274e0
 namespace ns_Scaleform_Render_FenceImpl_WaitFence {

@@ -337,7 +337,6 @@ void Movie::AppendSuffixToFilename(char* const apPath, size_t aPathSize, const c
 }   // namespace ns_Movie_AppendSuffixToFilename
 
 // @f4 0x142483ac0
-namespace ns_Movie_SelectSoundTrack {
 // Sets the Bink sound track list.  src: symbol (__imp_BinkSetSoundTrack)
 extern "C" __declspec(dllimport) void BinkSetSoundTrack(unsigned int aCount, unsigned int* aTracks);
 
@@ -349,7 +348,6 @@ void Movie_SelectSoundTrack(unsigned int aTrack, unsigned int* aFlags)
     unsigned int track = aTrack;
     BinkSetSoundTrack(1, &track);
 }
-}   // namespace ns_Movie_SelectSoundTrack
 
 // @f4 0x142483af0
 namespace ns_Movie_GetPreloadSizeLimit {
@@ -1149,7 +1147,6 @@ void* AudioMemoryAllocate(uint32_t size)
 }   // namespace ns_BinkAlloc
 
 // @f4 0x142484a00
-namespace ns_BinkFree {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1165,7 +1162,6 @@ void BinkFree(void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BinkFree
 
 // @f4 0x142484a40
 namespace ns_BSTGlobalEvent_Notify_BinkMovieStoppedPlayingEvent {

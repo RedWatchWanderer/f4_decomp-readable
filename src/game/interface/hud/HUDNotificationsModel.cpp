@@ -4711,7 +4711,6 @@ DispatchObject* BSTEventSink_BSTValueRequestEvent_HUDNotificationDisplayEvent_ct
 }   // namespace ns_BSTEventSink_BSTValueRequestEvent_HUDNotificationDisplayEvent_ctor
 
 // @f4 0x140a6a680
-namespace ns_BSTEventSink_BSTValueRequestEvent_HUDObjectiveDisplayEvent_ctor {
 extern const char BSTEventSink_BSTValueRequestEvent_HUDObjectiveDisplayEvent_vftable[];
 
 DispatchObject* BSTEventSink_BSTValueRequestEvent_HUDObjectiveDisplayEvent_ctor(DispatchObject* self)
@@ -4719,7 +4718,6 @@ DispatchObject* BSTEventSink_BSTValueRequestEvent_HUDObjectiveDisplayEvent_ctor(
     self->dispatch = BSTEventSink_BSTValueRequestEvent_HUDObjectiveDisplayEvent_vftable;
     return self;
 }
-}   // namespace ns_BSTEventSink_BSTValueRequestEvent_HUDObjectiveDisplayEvent_ctor
 
 // @f4 0x140a6a690
 namespace ns_BSTEventSink_BSTValueRequestEvent_HUDQuestVaultBoySwfName_ctor {
@@ -8800,7 +8798,6 @@ void* DeleteEventSourceOfHUDTutorialTextEvent(void* object, uint32_t flags) {
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDTutorialTextEvent_scalar_deleting_dtor
 
 // @f4 0x140a6ede0
-namespace ns_BSTGlobalEvent_EventSource_ShowingExperienceEvent_scalar_deleting_dtor {
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingExperienceEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_ShowingExperienceEvent_dtor(void* object);
@@ -8822,7 +8819,6 @@ void* DeleteEventSourceOfShowingExperienceEvent(void* object, uint32_t flags) {
     }
     return object;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ShowingExperienceEvent_scalar_deleting_dtor
 
 // @f4 0x140a6ee50
 namespace ns_HUDNotificationDisplayData_scalar_deleting_dtor {

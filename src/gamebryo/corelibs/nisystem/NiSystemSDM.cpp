@@ -21,7 +21,6 @@ void NiSystemSDM_Init()
 }   // namespace ns_NiSystemSDM_Init
 
 // @f4 0x141b411d0
-namespace ns_NiSystemSDM_Shutdown {
 extern uint8_t NiSystemSDM_ms_bInitialized;
 
 void NiMemManager_SDMShutdown();
@@ -35,4 +34,3 @@ void NiSystemSDM_Shutdown()
         NiMemManager_SDMShutdown();
     }
 }
-}   // namespace ns_NiSystemSDM_Shutdown

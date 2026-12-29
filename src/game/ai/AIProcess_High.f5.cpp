@@ -3,46 +3,34 @@
 #include "Setting.h"
 
 // @f4 0x142aa8380
-namespace ns_init_fDeathForceCleared {
 // src: PC_PDB_2019 0x142aa8380: fDeathForceCleared. One definition, two functions: its dynamic initializer 0x142aa8380 and its atexit
 // destructor 0x142bdf6b0.
 SettingT<INISettingCollection> fDeathForceCleared("fDeathForceCleared:Combat", 1.0f);
-}   // namespace ns_init_fDeathForceCleared
 
 // @f4 0x142aa8470
-namespace ns_init_fINIDetectDoorsForPathingTime {
 // src: PC_PDB_2019 0x142aa8470: fINIDetectDoorsForPathingTime. One definition, two functions: its dynamic initializer 0x142aa8470 and its atexit
 // destructor 0x142bdf730.
 SettingT<INISettingCollection> fINIDetectDoorsForPathingTime("fINIDetectDoorsForPathingTime:Pathing", 0.5f);
-}   // namespace ns_init_fINIDetectDoorsForPathingTime
 
 // @f4 0x142aa8520
-namespace ns_init_fMotionFeedbackMinAngleDelta {
 // src: PC_PDB_2019 0x142aa8520: fMotionFeedbackMinAngleDelta. One definition, two functions: its dynamic initializer 0x142aa8520 and its atexit
 // destructor 0x142bdf770.
 SettingT<INISettingCollection> fMotionFeedbackMinAngleDelta("fMotionFeedbackMinAngleDelta:Animation", 20.0f);
-}   // namespace ns_init_fMotionFeedbackMinAngleDelta
 
 // @f4 0x142aa8590
-namespace ns_init_fMotionFeedbackMinSpeed {
 // src: PC_PDB_2019 0x142aa8590: fMotionFeedbackMinSpeed. One definition, two functions: its dynamic initializer 0x142aa8590 and its atexit
 // destructor 0x142bdf7b0.
 SettingT<INISettingCollection> fMotionFeedbackMinSpeed("fMotionFeedbackMinSpeed:Animation", 5.0f);
-}   // namespace ns_init_fMotionFeedbackMinSpeed
 
 // @f4 0x142aa8600
-namespace ns_init_fMotionFeedbackMinSpeedDelta {
 // src: PC_PDB_2019 0x142aa8600: fMotionFeedbackMinSpeedDelta. One definition, two functions: its dynamic initializer 0x142aa8600 and its atexit
 // destructor 0x142bdf7f0.
 SettingT<INISettingCollection> fMotionFeedbackMinSpeedDelta("fMotionFeedbackMinSpeedDelta:Animation", 25.0f);
-}   // namespace ns_init_fMotionFeedbackMinSpeedDelta
 
 // @f4 0x142aa8670
-namespace ns_init_fMotionFeedbackMinTime {
 // src: PC_PDB_2019 0x142aa8670: fMotionFeedbackMinTime. One definition, two functions: its dynamic initializer 0x142aa8670 and its atexit
 // destructor 0x142bdf830.
 SettingT<INISettingCollection> fMotionFeedbackMinTime("fMotionFeedbackMinTime:Animation", 0.5f);
-}   // namespace ns_init_fMotionFeedbackMinTime
 
 // @f4 0x142aa8720
 namespace ns_init_fSpecialIdlePickTime {

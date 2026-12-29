@@ -1012,7 +1012,6 @@ void ArrayStaticBuffPOD::PushBack(const Elem& val) {
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_PushBack_Math2D
 
 // @f4 0x142397ac0
-namespace ns_Scaleform_Render_Math2D_QuadCurvePath_QuadTo {
 uint64_t Scaleform_ArrayStaticBuffPOD_PushBack_Math2D(float, uint64_t);
 
 uint64_t Scaleform_Render_Math2D_QuadCurvePath_QuadTo(uint64_t self, float cx, float cy, float ax, float ay)
@@ -1031,4 +1030,3 @@ uint64_t Scaleform_Render_Math2D_QuadCurvePath_QuadTo(uint64_t self, float cx, f
     const uint64_t callResult1 = Scaleform_ArrayStaticBuffPOD_PushBack_Math2D(ay, reinterpret_cast<uintptr_t>(&localState1));
     return callResult1;
 }
-}   // namespace ns_Scaleform_Render_Math2D_QuadCurvePath_QuadTo

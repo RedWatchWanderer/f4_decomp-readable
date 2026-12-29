@@ -301,7 +301,6 @@ float CombatFormulas::CalcResistedPercentage(const ActorValueInfo& arResistance,
 }   // namespace ns_CombatFormulas_CalcResistedPercentage
 
 // @f4 0x1406606a0
-namespace ns_CombatFormulas_GetRandomBetween {
 float BSRandom_Float(float, float);
 
 float CombatFormulas_GetRandomBetween(float first, float second)
@@ -313,7 +312,6 @@ float CombatFormulas_GetRandomBetween(float first, float second)
     }
     return low;
 }
-}   // namespace ns_CombatFormulas_GetRandomBetween
 
 // @f4 0x140660850
 namespace ns_CombatFormulas_GetDeathForce {
@@ -421,7 +419,6 @@ void CombatFormulas_CheckDismemberOrExplode(void* unused, R09C0Context* context,
 }   // namespace ns_CombatFormulas_CheckDismemberOrExplode
 
 // @f4 0x140660b30
-namespace ns_CombatFormulas_CalcExplosionPowerDistance {
 extern float real_3f800000;
 
 float CombatFormulas_CalcExplosionPowerDistance(float first, float second, float third)
@@ -431,10 +428,8 @@ float CombatFormulas_CalcExplosionPowerDistance(float first, float second, float
         return 0.0f;
     return sqrtf(difference) * (second - first) + first;
 }
-}   // namespace ns_CombatFormulas_CalcExplosionPowerDistance
 
 // @f4 0x140660b60
-namespace ns_CombatFormulas_CalcExplosionDamageDistance {
 // Eases from start to end by the square root of the remaining fraction; 0 once past the end.
 float CombatFormulas_CalcExplosionDamageDistance(float start, float end, float duration, float elapsed)
 {
@@ -450,7 +445,6 @@ float CombatFormulas_CalcExplosionDamageDistance(float start, float end, float d
     }
     return sqrtf(remaining) * (end - start) + start;
 }
-}   // namespace ns_CombatFormulas_CalcExplosionDamageDistance
 
 // @f4 0x140660be0
 namespace ns_CombatFormulas_GetVATSKillCamera {

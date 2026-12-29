@@ -521,7 +521,6 @@ Obj* BSInputDevice_scalar_deleting_dtor(Obj* self, uint32_t flags) {
 }   // namespace ns_BSInputDevice_scalar_deleting_dtor
 
 // @f4 0x141b2ee20
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSInputDevice {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -537,7 +536,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BSInputDevice(void*, void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSInputDevice
 
 // @f4 0x141b2ee60
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_uint {
@@ -629,12 +627,10 @@ void* BSTScatterTableDefaultKVStorage_QKey_BSInputDevice(void* value)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSInputDevice
 
 // @f4 0x141b2ef40
-namespace ns_BSTScatterTableDefaultKVStorage_BSFixedStringCS_unsigned_int_QKey {
 void* BSTScatterTableDefaultKVStorage_BSFixedStringCS_unsigned_int_QKey(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedStringCS_unsigned_int_QKey
 
 // @f4 0x141b2ef50
 namespace ns_BSTScatterTableEntry_QKey_BSInputDevice {

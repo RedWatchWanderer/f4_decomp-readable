@@ -60,7 +60,6 @@ void png_default_read_data(Object* apArg1, void* apArg2, void* apArg3)
 }   // namespace ns_png_default_read_data
 
 // @f4 0x142465660
-namespace ns_png_set_read_fn {
 uint64_t png_warning(uint64_t, uint64_t);
 
 extern unsigned char png_default_read_data_address[];
@@ -79,4 +78,3 @@ void png_set_read_fn(uint64_t arg1, uint64_t arg2, uint64_t arg3)
         *reinterpret_cast<uint64_t*>(arg1 + 0x2a0) = 0;
     }
 }
-}   // namespace ns_png_set_read_fn

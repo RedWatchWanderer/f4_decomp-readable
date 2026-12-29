@@ -3313,7 +3313,6 @@ void* TESQuest::TESQuest_scalar_deleting_dtor(uint32_t flags)
 }   // namespace ns_TESQuest_scalar_deleting_dtor
 
 // @f4 0x1405f13a0
-namespace ns_TESQuestStage_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -3334,7 +3333,6 @@ void* TESQuestStage_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_TESQuestStage_scalar_deleting_dtor
 
 // @f4 0x1405f1410
 namespace ns_BSTArray_SharedConditionCache_BSTArrayHeapAllocator_Add {
@@ -5918,12 +5916,10 @@ void BSTArray_SharedConditionCache_BSTArrayHeapAllocator_DestructItems()
 }   // namespace ns_BSTArray_SharedConditionCache_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1405f3680
-namespace ns_BSTArray_DestructItems_QuestStatus {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_QuestStatus()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_QuestStatus
 
 // @f4 0x1405f3690
 namespace ns_BSTArray_DestructItems_TESQuestEvent {
@@ -8013,12 +8009,10 @@ unsigned int BSTArray_QAllocSize_BSTSmallArrayHeapAllocator(const unsigned int* 
 }   // namespace ns_BSTArray_QAllocSize_BSTSmallArrayHeapAllocator
 
 // @f4 0x1405f56a0
-namespace ns_BSTSmallArrayHeapAllocator_4_QAllocSize {
 unsigned int BSTSmallArrayHeapAllocator_4_QAllocSize(const unsigned int* value)
 {
     return *value & 0x7fffffff;
 }
-}   // namespace ns_BSTSmallArrayHeapAllocator_4_QAllocSize
 
 // @f4 0x1405f56b0
 namespace ns_BGSBaseAlias_QAllowCleared {
@@ -9654,7 +9648,6 @@ void BSTArray_UNLOADED_NPC_DATA_BSTArrayHeapAllocator_RemoveFast(void* storage, 
 }   // namespace ns_BSTArray_UNLOADED_NPC_DATA_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x1405f6e40
-namespace ns_BSTArray_RemoveFast_TESObjectREFR_4 {
 // src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
 void EraseInlineRangeByMovingTailOfItemSize4(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
@@ -9667,7 +9660,6 @@ void EraseInlineRangeByMovingTailOfItemSize4(uint8_t* fields, uint32_t first, ui
     entries->MoveItems(items, first, from, moved, 0x4);
     entries->size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_TESObjectREFR_4
 
 // @f4 0x1405f6ea0
 namespace ns_BSTArray_RemoveFast_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator {
@@ -11136,14 +11128,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuest(voi
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuest
 
 // @f4 0x1429d70d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESQuest {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESQuest;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESQuest(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESQuest);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESQuest
 
 // @f4 0x1429d70e0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuest {
@@ -11348,14 +11338,12 @@ void anonymous_namespace_dynamic_initializer_for_LocalStateData()
 }   // namespace ns_init_LocalStateData
 
 // @f4 0x1429d7300
-namespace ns_init_PartialQuestDataFileMap {
 extern uint8_t atexit_PartialQuestDataFileMap;
 void* atexit_atonexit(void*);
 
 void* init_PartialQuestDataFileMap(void) {
     return atexit_atonexit(&atexit_PartialQuestDataFileMap);
 }
-}   // namespace ns_init_PartialQuestDataFileMap
 
 // @f4 0x1429d7310
 namespace ns_init_TimedStateData {
@@ -11584,14 +11572,12 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuest()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuest
 
 // @f4 0x142b6ef00
-namespace ns_atexit_TESQuest_ReservedFormMap {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char TESQuest_ReservedFormMap_at_8;
 void BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(void *object);
 
 void atexit_TESQuest_ReservedFormMap() { BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(&TESQuest_ReservedFormMap_at_8); }
-}   // namespace ns_atexit_TESQuest_ReservedFormMap
 
 // @f4 0x142b6ef10
 namespace ns_atexit_TESQuest_pLocationsTestCharacter {

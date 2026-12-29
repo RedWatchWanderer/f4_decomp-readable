@@ -48,14 +48,12 @@ void* hclGatherSomeVerticesOperator_ctor_hclGatherSomeVerticesOperatorCpu(Object
 }   // namespace ns_hclGatherSomeVerticesOperator_ctor_hclGatherSomeVerticesOperatorCpu
 
 // @f4 0x141e26830
-namespace ns_hclGatherSomeVerticesOperator_spuElfsSupported {
 class hclGatherSomeVerticesOperator;
 
 unsigned int hclGatherSomeVerticesOperator_spuElfsSupported(const hclGatherSomeVerticesOperator*)
 {
     return 0x1u;
 }
-}   // namespace ns_hclGatherSomeVerticesOperator_spuElfsSupported
 
 // @f4 0x141e26840
 namespace ns_hclGatherSomeVerticesOperator_spuSupported {
@@ -119,14 +117,12 @@ void hclGatherSomeVerticesOperator::getBufferUsage(hclBufferUsageTracker& tracke
 }   // namespace ns_hclGatherSomeVerticesOperator_getBufferUsage
 
 // @f4 0x141e26910
-namespace ns_hclGatherSomeVerticesOperator_getTransformSetUsage {
 class hclGatherSomeVerticesOperator;
 
 // src: RTTI (slot 8 of hclGatherSomeVerticesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void hclGatherSomeVerticesOperator_getTransformSetUsage(hclGatherSomeVerticesOperator* object)
 {
 }
-}   // namespace ns_hclGatherSomeVerticesOperator_getTransformSetUsage
 
 // @f4 0x141e26920
 namespace ns_hclGatherSomeVerticesOperator_executeCpu {

@@ -101,7 +101,6 @@ uint32_t BSTArrayBase_AddUninitialized(uint64_t self, uint64_t arFunctor, uint32
 }   // namespace ns_BSTArrayBase_AddUninitialized
 
 // @f4 0x141b10f40
-namespace ns_BSTArrayBase_SetAllocSize {
 bool BSTArrayBase_SetAllocSize(BSTArrayBase* apArray, BSTArrayBase::IAllocatorFunctor& arFunctor, uint32_t auiAllocSize, uint32_t auiNewAllocSize, uint32_t auiElemSize)
 {
     bool bResult = true;
@@ -132,7 +131,6 @@ bool BSTArrayBase_SetAllocSize(BSTArrayBase* apArray, BSTArrayBase::IAllocatorFu
 
     return bResult;
 }
-}   // namespace ns_BSTArrayBase_SetAllocSize
 
 // @f4 0x141b10fc0
 namespace ns_BSTArrayBase_dtor {
@@ -143,14 +141,12 @@ void BSTArrayBase_dtor()
 }   // namespace ns_BSTArrayBase_dtor
 
 // @f4 0x141b10fd0
-namespace ns_BSTArrayHeapAllocator_ctor {
 void** BSTArrayHeapAllocator_ctor(void** apThis)
 {
 	apThis[0] = 0;
 	*reinterpret_cast<int*>(apThis + 1) = 0;
 	return apThis;
 }
-}   // namespace ns_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141b10ff0
 namespace ns_BSTArrayHeapAllocator_Allocate {
@@ -203,12 +199,10 @@ void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* allocator)
 }   // namespace ns_BSTArrayHeapAllocator_Deallocate
 
 // @f4 0x141b11250
-namespace ns_BSTArrayHeapAllocator_dtor {
 // Does nothing (an empty override or callback).
 void BSTArrayHeapAllocator_dtor()
 {
 }
-}   // namespace ns_BSTArrayHeapAllocator_dtor
 
 // @f4 0x141b11260
 namespace ns_BSTArrayInternal_SwapElements {
@@ -287,14 +281,12 @@ void BSScrapArrayAllocator::Deallocate()
 }   // namespace ns_BSScrapArrayAllocator_Deallocate
 
 // @f4 0x141b114f0
-namespace ns_BSTAlignedHeapArrayAllocatorBase_ctor {
 void** BSTAlignedHeapArrayAllocatorBase_ctor(void** apThis)
 {
 	apThis[0] = 0;
 	*reinterpret_cast<int*>(apThis + 1) = 0;
 	return apThis;
 }
-}   // namespace ns_BSTAlignedHeapArrayAllocatorBase_ctor
 
 // @f4 0x141b11510
 namespace ns_BSTAlignedHeapArrayAllocatorBase_Allocate {
@@ -424,12 +416,10 @@ void BSTAlignedHeapArrayAllocatorBase_Deallocate(Object* apThis)
 }   // namespace ns_BSTAlignedHeapArrayAllocatorBase_Deallocate
 
 // @f4 0x141b11790
-namespace ns_BSTAlignedHeapArrayAllocatorBase_dtor {
 // Does nothing (an empty override or callback).
 void BSTAlignedHeapArrayAllocatorBase_dtor()
 {
 }
-}   // namespace ns_BSTAlignedHeapArrayAllocatorBase_dtor
 
 // @f4 0x141b117a0
 namespace ns_BSTAlignedScrapArrayAllocatorBase_ctor {
@@ -560,9 +550,7 @@ void BSTAlignedScrapArrayAllocatorBase_Deallocate(Object* apThis)
 }   // namespace ns_BSTAlignedScrapArrayAllocatorBase_Deallocate
 
 // @f4 0x141b11990
-namespace ns_BSTAlignedScrapArrayAllocatorBase_dtor {
 // Does nothing (an empty override or callback).
 void BSTAlignedScrapArrayAllocatorBase_dtor()
 {
 }
-}   // namespace ns_BSTAlignedScrapArrayAllocatorBase_dtor

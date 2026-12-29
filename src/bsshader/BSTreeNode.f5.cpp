@@ -33,7 +33,6 @@ int init_BSTreeNode_fLeafAnimDampenDistEnd()
 }   // namespace ns_init_BSTreeNode_fLeafAnimDampenDistEnd
 
 // @f4 0x142b4acf0
-namespace ns_init_BSTreeNode_fLeafAnimDampenDistStart {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INIPrefSettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -51,4 +50,3 @@ void RegisterINIPrefSetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_BSTreeNode_fLeafAnimDampenDistStart);
 }
-}   // namespace ns_init_BSTreeNode_fLeafAnimDampenDistStart

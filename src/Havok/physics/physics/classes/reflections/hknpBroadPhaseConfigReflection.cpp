@@ -9,15 +9,12 @@
 #include <atomic>
 
 // @f4 0x141dfffc0
-namespace ns_cleanupLoadedObjecthknpBroadPhaseConfigLayer {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthknpBroadPhaseConfigLayer()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthknpBroadPhaseConfigLayer
 
 // @f4 0x141dfffd0
-namespace ns_finishLoadedObjecthknpDefaultBroadPhaseConfig {
 void hknpDefaultBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag(void* object);
 
 // Hands the object to hknpDefaultBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag unless it is null.
@@ -27,7 +24,6 @@ void finishLoadedObjecthknpDefaultBroadPhaseConfig(void* object)
         hknpDefaultBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag(object);
     }
 }
-}   // namespace ns_finishLoadedObjecthknpDefaultBroadPhaseConfig
 
 // @f4 0x141dffff0
 namespace ns_cleanupLoadedObjecthknpDefaultBroadPhaseConfig {
@@ -65,7 +61,6 @@ void* getVtablehknpDefaultBroadPhaseConfig()
 }   // namespace ns_getVtablehknpDefaultBroadPhaseConfig
 
 // @f4 0x142b0db70
-namespace ns_init_hknpBroadPhaseConfigClass {
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpBroadPhaseConfigClass[];
 
@@ -75,10 +70,8 @@ void init_hknpBroadPhaseConfigClass()
 {
     hkClass_ctor(hknpBroadPhaseConfigClass, "hknpBroadPhaseConfig", hkReferencedObjectClass_2, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpBroadPhaseConfigClass
 
 // @f4 0x142b0dbd0
-namespace ns_init_hknpBroadPhaseConfigLayerClass {
 extern const char hknpBroadPhaseConfig_LayerClass_Members[];
 extern unsigned char hknpBroadPhaseConfigLayerClass[];
 
@@ -88,10 +81,8 @@ void init_hknpBroadPhaseConfigLayerClass()
 {
     hkClass_ctor(hknpBroadPhaseConfigLayerClass, "hknpBroadPhaseConfigLayer", 0, 8, 0, 0, 0, 0, hknpBroadPhaseConfig_LayerClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpBroadPhaseConfigLayerClass
 
 // @f4 0x142b0dc30
-namespace ns_init_hknpDefaultBroadPhaseConfigClass {
 extern unsigned char hknpDefaultBroadPhaseConfig_Members[];
 extern unsigned char hknpDefaultBroadPhaseConfigClass[];
 extern unsigned char hknpBroadPhaseConfigClass[];
@@ -102,10 +93,8 @@ void init_hknpDefaultBroadPhaseConfigClass()
 {
     hkClass_ctor(hknpDefaultBroadPhaseConfigClass, "hknpDefaultBroadPhaseConfig", hknpBroadPhaseConfigClass, 48, 0, 0, 0, 0, hknpDefaultBroadPhaseConfig_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpDefaultBroadPhaseConfigClass
 
 // @f4 0x142b0dca0
-namespace ns_init_hknpDefaultBroadPhaseConfigTypeInfo {
 extern const char* hknpDefaultBroadPhaseConfigTypeInfo;
 extern const char* hknpDefaultBroadPhaseConfigTypeInfo_m_scopedName;
 extern void* hknpDefaultBroadPhaseConfigTypeInfo_m_finishLoadedObjectFunction;
@@ -126,4 +115,3 @@ void init_hknpDefaultBroadPhaseConfigTypeInfo()
 	hknpDefaultBroadPhaseConfigTypeInfo_m_vtable = pType;
 	hknpDefaultBroadPhaseConfigTypeInfo_m_size = 0x30;
 }
-}   // namespace ns_init_hknpDefaultBroadPhaseConfigTypeInfo

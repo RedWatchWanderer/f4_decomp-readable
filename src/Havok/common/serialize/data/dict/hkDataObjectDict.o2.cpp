@@ -168,7 +168,6 @@ void hkStringMap_char_hkContainerHeapAllocator_getValue(void)
 }   // namespace ns_hkStringMap_char_hkContainerHeapAllocator_getValue
 
 // @f4 0x1417d4d20
-namespace ns_hkStringMap_InternedStringRefCounted_hkContainerHeapAllocator_getValue {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue();
 
 void hkStringMap_InternedStringRefCounted_hkContainerHeapAllocator_getValue(void)
@@ -176,7 +175,6 @@ void hkStringMap_InternedStringRefCounted_hkContainerHeapAllocator_getValue(void
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue();
     return;
 }
-}   // namespace ns_hkStringMap_InternedStringRefCounted_hkContainerHeapAllocator_getValue
 
 // @f4 0x1417d4d30
 namespace ns_hkStringMap_hkDataClassDict_hkContainerHeapAllocator_getValue {
@@ -231,7 +229,6 @@ int hkDataClassDict_getVersion::get() const
 }   // namespace ns_hkDataClassDict_getVersion
 
 // @f4 0x1417d4d60
-namespace ns_hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_getWithDefault {
 void hkMapBase_getWithDefault_uint64(void* a, void* b, int64_t value);
 
 // Forwards with the value widened.
@@ -239,7 +236,6 @@ void hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_getWithDefault(vo
 {
     hkMapBase_getWithDefault_uint64(a, b, value);
 }
-}   // namespace ns_hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_getWithDefault
 
 // @f4 0x1417d4d70
 namespace ns_hkPointerMap_getWithDefault_hkDataClassDict {
@@ -253,7 +249,6 @@ void hkPointerMap_getWithDefault_hkDataClassDict(void)
 }   // namespace ns_hkPointerMap_getWithDefault_hkDataClassDict
 
 // @f4 0x1417d4d80
-namespace ns_hkStringMap_char_hkContainerHeapAllocator_getWithDefault {
 void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator();
 
 void hkStringMap_char_hkContainerHeapAllocator_getWithDefault(void)
@@ -261,7 +256,6 @@ void hkStringMap_char_hkContainerHeapAllocator_getWithDefault(void)
     hkCachedHashMap_getWithDefault_hkContainerHeapAllocator();
     return;
 }
-}   // namespace ns_hkStringMap_char_hkContainerHeapAllocator_getWithDefault
 
 // @f4 0x1417d4d90
 namespace ns_hkStringMap_getWithDefault {
@@ -489,12 +483,10 @@ void Object::ArrayOfTuplesImplementation_View_getWorld()
 }   // namespace ns_ArrayOfTuplesImplementation_View_getWorld
 
 // @f4 0x1417d4e60
-namespace ns_hkDataClassDict_getWorld {
 uint64_t hkDataClassDict_getWorld(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_hkDataClassDict_getWorld
 
 // @f4 0x1417d4e70
 namespace ns_hkStringMap_hkDataClassDict_hkContainerHeapAllocator_hasKey {
@@ -1260,7 +1252,6 @@ hkBool hkDataClassDict::isSuperClass(const hkDataClassImpl* k) const
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1417d55b0
-namespace ns_hkStringMap_char_hkContainerHeapAllocator_isValid {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
 void* hkStringMap_char_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
@@ -1268,7 +1259,6 @@ void* hkStringMap_char_hkContainerHeapAllocator_isValid(void* apArg1, void* apAr
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_hkStringMap_char_hkContainerHeapAllocator_isValid
 
 // @f4 0x1417d55d0
 namespace ns_hkStringMap_InternedStringRefCounted_hkContainerHeapAllocator_isValid {
@@ -1282,7 +1272,6 @@ void* hkStringMap_InternedStringRefCounted_hkContainerHeapAllocator_isValid(void
 }   // namespace ns_hkStringMap_InternedStringRefCounted_hkContainerHeapAllocator_isValid
 
 // @f4 0x1417d55f0
-namespace ns_hkStringMap_hkDataClassDict_hkContainerHeapAllocator_isValid {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
 void* hkStringMap_hkDataClassDict_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
@@ -1290,7 +1279,6 @@ void* hkStringMap_hkDataClassDict_hkContainerHeapAllocator_isValid(void* apArg1,
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_hkStringMap_hkDataClassDict_hkContainerHeapAllocator_isValid
 
 // @f4 0x1417d5610
 namespace ns_StructArrayImplementation_Object_isValid {
@@ -1558,7 +1546,6 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkDataObjectImpl_hkContainerTempAllocator_pushBack
 
 // @f4 0x1417d57a0
-namespace ns_hkPointerMap_hkDataArrayImpl_int_hkContainerHeapAllocator_remove {
 void hkMapBase_remove_uint64_hkMapOperations(void*, void*);
 
 void* hkPointerMap_hkDataArrayImpl_int_hkContainerHeapAllocator_remove(void* apArg1, void* apArg2)
@@ -1566,7 +1553,6 @@ void* hkPointerMap_hkDataArrayImpl_int_hkContainerHeapAllocator_remove(void* apA
     hkMapBase_remove_uint64_hkMapOperations(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_hkPointerMap_hkDataArrayImpl_int_hkContainerHeapAllocator_remove
 
 // @f4 0x1417d57d0
 namespace ns_hkStringMap_InternedStringRefCounted_hkContainerHeapAllocator_remove {
@@ -1580,7 +1566,6 @@ void* hkStringMap_InternedStringRefCounted_hkContainerHeapAllocator_remove(void*
 }   // namespace ns_hkStringMap_InternedStringRefCounted_hkContainerHeapAllocator_remove
 
 // @f4 0x1417d57f0
-namespace ns_hkStringMap_hkDataClassDict_hkContainerHeapAllocator_remove {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_uint64(void*, void*);
 
 void* hkStringMap_hkDataClassDict_hkContainerHeapAllocator_remove(void* apArg1, void* apArg2)
@@ -1588,7 +1573,6 @@ void* hkStringMap_hkDataClassDict_hkContainerHeapAllocator_remove(void* apArg1, 
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_uint64(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_hkStringMap_hkDataClassDict_hkContainerHeapAllocator_remove
 
 // @f4 0x1417d5900
 namespace ns_hkSerializeMultiMap_removeByIndex_hkDataObjectDict_2 {
@@ -2877,12 +2861,10 @@ void VecArrayImplementation::reserve(int n)
 }   // namespace ns_VecArrayImplementation_reserve
 
 // @f4 0x1417d6750
-namespace ns_ArrayOfTuplesImplementation_View_reserve {
 // Does nothing (an empty override or callback).
 void ArrayOfTuplesImplementation_View_reserve()
 {
 }
-}   // namespace ns_ArrayOfTuplesImplementation_View_reserve
 
 // @f4 0x1417d6760
 namespace ns_hkDataWorldDict_ObjectTracker_retrackDerivedClass {
@@ -4142,13 +4124,11 @@ void VariableIntArrayImplementation_setAll_uint64(Object* apArg1)
 }   // namespace ns_VariableIntArrayImplementation_setAll_uint64
 
 // @f4 0x1417d7030
-namespace ns_VecArrayImplementation_setAll_signed {
 class VecArrayImplementation;
 
 void VecArrayImplementation_setAll_signed(VecArrayImplementation*)
 {
 }
-}   // namespace ns_VecArrayImplementation_setAll_signed
 
 // @f4 0x1417d7040
 namespace ns_VecArrayImplementation_setAll_char {
@@ -4160,13 +4140,11 @@ void VecArrayImplementation_setAll_char(VecArrayImplementation*)
 }   // namespace ns_VecArrayImplementation_setAll_char
 
 // @f4 0x1417d7050
-namespace ns_VecArrayImplementation_setAll_uchar {
 class VecArrayImplementation;
 
 void VecArrayImplementation_setAll_uchar(VecArrayImplementation*)
 {
 }
-}   // namespace ns_VecArrayImplementation_setAll_uchar
 
 // @f4 0x1417d7060
 namespace ns_VecArrayImplementation_setAll_short {
@@ -4178,13 +4156,11 @@ void VecArrayImplementation_setAll_short(VecArrayImplementation*)
 }   // namespace ns_VecArrayImplementation_setAll_short
 
 // @f4 0x1417d7070
-namespace ns_VecArrayImplementation_setAll_ushort {
 class VecArrayImplementation;
 
 void VecArrayImplementation_setAll_ushort(VecArrayImplementation*)
 {
 }
-}   // namespace ns_VecArrayImplementation_setAll_ushort
 
 // @f4 0x1417d7080
 namespace ns_VecArrayImplementation_setAll_hkDataObjectDict {
@@ -4196,13 +4172,11 @@ void VecArrayImplementation_setAll_hkDataObjectDict(VecArrayImplementation*)
 }   // namespace ns_VecArrayImplementation_setAll_hkDataObjectDict
 
 // @f4 0x1417d7090
-namespace ns_VecArrayImplementation_setAll_uint {
 class VecArrayImplementation;
 
 void VecArrayImplementation_setAll_uint(VecArrayImplementation*)
 {
 }
-}   // namespace ns_VecArrayImplementation_setAll_uint
 
 // @f4 0x1417d70a0
 namespace ns_VecArrayImplementation_setAll_float {
@@ -4279,13 +4253,11 @@ void VecArrayImplementation_setAll_hkBool(VecArrayImplementation*)
 }   // namespace ns_VecArrayImplementation_setAll_hkBool
 
 // @f4 0x1417d7160
-namespace ns_VecArrayImplementation_setAll_hkHalf {
 class VecArrayImplementation;
 
 void VecArrayImplementation_setAll_hkHalf(VecArrayImplementation*)
 {
 }
-}   // namespace ns_VecArrayImplementation_setAll_hkHalf
 
 // @f4 0x1417d7170
 namespace ns_VecArrayImplementation_setAll_int64 {
@@ -4297,13 +4269,11 @@ void VecArrayImplementation_setAll_int64(VecArrayImplementation*)
 }   // namespace ns_VecArrayImplementation_setAll_int64
 
 // @f4 0x1417d7180
-namespace ns_VecArrayImplementation_setAll_uint64 {
 class VecArrayImplementation;
 
 void VecArrayImplementation_setAll_uint64(VecArrayImplementation*)
 {
 }
-}   // namespace ns_VecArrayImplementation_setAll_uint64
 
 // @f4 0x1417d7190
 namespace ns_ArrayOfTuplesImplementation_View_setAll_uchar {
@@ -6140,12 +6110,10 @@ void VecArrayImplementation::setSize(int n)
 }   // namespace ns_VecArrayImplementation_setSize
 
 // @f4 0x1417d7fb0
-namespace ns_ArrayOfTuplesImplementation_View_setSize {
 // Does nothing (an empty override or callback).
 void ArrayOfTuplesImplementation_View_setSize()
 {
 }
-}   // namespace ns_ArrayOfTuplesImplementation_View_setSize
 
 // @f4 0x1417d7fc0
 namespace ns_CstringArrayImplementation_setString {
@@ -6750,7 +6718,6 @@ void hkDataWorldDict_ObjectTracker_untrackStructArray(Owner* self, Keyed* obj)
 }   // namespace ns_hkDataWorldDict_ObjectTracker_untrackStructArray
 
 // @f4 0x142ae1e10
-namespace ns_init_InternedNullRefCounted {
 extern uint32_t InternedNullRefCounted_m_memSizeAndRefCount;
 extern uint8_t atexit_InternedNullRefCounted;
 void atexit_atonexit(uint32_t*);
@@ -6764,7 +6731,6 @@ void init_InternedNullRefCounted()
 
     atexit_atonexit((uint32_t*)&atexit_InternedNullRefCounted);
 }
-}   // namespace ns_init_InternedNullRefCounted
 
 // @f4 0x142bfca90
 namespace ns_atexit_InternedNullRefCounted {

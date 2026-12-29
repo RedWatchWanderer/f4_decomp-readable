@@ -324,7 +324,6 @@ void* BSNavmeshObstacleCoverData_scalar_deleting_dtor(Object* apArg1, int apArg2
 }   // namespace ns_BSNavmeshObstacleCoverData_scalar_deleting_dtor
 
 // @f4 0x1424fb460
-namespace ns_BSNavmeshObstacleData_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, unsigned char);
@@ -344,7 +343,6 @@ void* BSNavmeshObstacleData_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSNavmeshObstacleData_scalar_deleting_dtor
 
 // @f4 0x142b3a5f0
 namespace ns_init_DEG_1_BSNavmeshObstacleData {
@@ -358,7 +356,6 @@ void init_DEG_1_BSNavmeshObstacleData()
 }   // namespace ns_init_DEG_1_BSNavmeshObstacleData
 
 // @f4 0x142b3a610
-namespace ns_init_OBSTACLE_MIN_ANGLE_DELTA {
 extern float DEG_1_BSNavmeshObstacleData;
 extern float real_40a00000;
 extern float OBSTACLE_MIN_ANGLE_DELTA;
@@ -367,7 +364,6 @@ void init_OBSTACLE_MIN_ANGLE_DELTA()
 {
 	OBSTACLE_MIN_ANGLE_DELTA = real_40a00000 * DEG_1_BSNavmeshObstacleData;
 }
-}   // namespace ns_init_OBSTACLE_MIN_ANGLE_DELTA
 
 // @f4 0x142b3a630
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BSNavmeshObstacleData {
@@ -382,7 +378,6 @@ void init_bhkConvert_fBS2HkScaleSC_BSNavmeshObstacleData()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSNavmeshObstacleData
 
 // @f4 0x142b3a650
-namespace ns_init_bhkConvert_vBS2HkScaleSC_BSNavmeshObstacleData {
 extern float fBS2HkScaleSC_BSNavmeshObstacleData;
 extern float vBS2HkScaleSC_BSNavmeshObstacleData;
 extern float vBS2HkScaleSC_m128_f32_1_BSNavmeshObstacleData;
@@ -394,7 +389,6 @@ void init_bhkConvert_vBS2HkScaleSC_BSNavmeshObstacleData()
 	vBS2HkScaleSC_m128_f32_1_BSNavmeshObstacleData = fBS2HkScaleSC_BSNavmeshObstacleData;
 	vBS2HkScaleSC_m128_f32_2_BSNavmeshObstacleData = fBS2HkScaleSC_BSNavmeshObstacleData;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BSNavmeshObstacleData
 
 // @f4 0x142b3a680
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BSNavmeshObstacleData {

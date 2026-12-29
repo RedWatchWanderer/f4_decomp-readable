@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x142aeaee0
-namespace ns_init_hkMeshBodyClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -26,4 +25,3 @@ void hkClassInit_hkMeshBody()
 {
     hkClass_ctor(&hkMeshBodyClass, "hkMeshBody", &hkReferencedObjectClass_2, 0x10, 0, 0, hkMeshBodyEnums, 1, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkMeshBodyClass

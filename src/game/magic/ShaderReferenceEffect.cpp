@@ -1931,7 +1931,6 @@ extern "C" bool CombinedNodeFilterFunction(void* self)
 }   // namespace ns_CombinedNodeFilterFunction
 
 // @f4 0x140c81f90
-namespace ns_ShaderReferenceEffect_lambda_ac39cb0b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -1941,7 +1940,6 @@ bool ShaderReferenceEffect_lambda_ac39cb0b_operator_call(unsigned int* apValue, 
 		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_ShaderReferenceEffect_lambda_ac39cb0b_operator_call
 
 // @f4 0x140c82010
 namespace ns_ShaderReferenceEffect_lambda_8a093397_operator_call {
@@ -2069,7 +2067,6 @@ bool ShaderReferenceEffect_lambda_f48876d2_operator_call(void* context, ManagedO
 }   // namespace ns_ShaderReferenceEffect_lambda_f48876d2_operator_call
 
 // @f4 0x140c822d0
-namespace ns_ShaderReferenceEffect_lambda_f48876d2_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2086,7 +2083,6 @@ bool ShaderReferenceEffect_lambda_f48876d2_helper_func_cdecl(ManagedObject* cons
     }
     return true;
 }
-}   // namespace ns_ShaderReferenceEffect_lambda_f48876d2_helper_func_cdecl
 
 // @f4 0x140c82330
 namespace ns_BSTArray_ConditionalRemove_BSResource {
@@ -2950,7 +2946,6 @@ void* BSTArray_begin_RHandleType(Owner* self, void** dst)
 }   // namespace ns_BSTArray_begin_RHandleType
 
 // @f4 0x140c82f50
-namespace ns_BSTArray_end_RHandleType {
 extern "C" uint64_t* BSTArray_end_RHandleType(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -2963,7 +2958,6 @@ extern "C" uint64_t* BSTArray_end_RHandleType(SourceStruct* self, uint64_t* dest
 
     return dest;
 }
-}   // namespace ns_BSTArray_end_RHandleType
 
 // @f4 0x142a982c0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ShaderReferenceEffect {
@@ -3052,7 +3046,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ShaderReferenceEffect(
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ShaderReferenceEffect
 
 // @f4 0x142a98350
-namespace ns_init_ShaderReferenceEffect_ms_RTTI {
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t ShaderReferenceEffect_ms_RTTI;
@@ -3064,7 +3057,6 @@ void RegisterType_ShaderReferenceEffect()
 {
     NiRTTI_ctor(&ShaderReferenceEffect_ms_RTTI, "ShaderReferenceEffect", &ReferenceEffect_ms_RTTI);
 }
-}   // namespace ns_init_ShaderReferenceEffect_ms_RTTI
 
 // @f4 0x142a98370
 namespace ns_init_DEG_15_ShaderReferenceEffect {
@@ -3146,7 +3138,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_ShaderReferenceEffect()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ShaderReferenceEffect
 
 // @f4 0x142a98440
-namespace ns_init_sDefaultMagicShaderEffectFactory {
 extern unsigned char sDefaultMagicShaderEffectFactory[];
 void ITempEffectFactory_RegisterFactory(unsigned char, void*);
 void atexit_atonexit(void (*)());
@@ -3157,7 +3148,6 @@ void init_sDefaultMagicShaderEffectFactory()
     ITempEffectFactory_RegisterFactory(0xa, sDefaultMagicShaderEffectFactory);
     atexit_atonexit(atexit_sDefaultMagicShaderEffectFactory);
 }
-}   // namespace ns_init_sDefaultMagicShaderEffectFactory
 
 // @f4 0x142a98470
 namespace ns_init_bhkConvert_vBS2HkScaleSC_ShaderReferenceEffect {
@@ -3244,13 +3234,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ShaderReferenc
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ShaderReferenceEffect
 
 // @f4 0x142bd5fb0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ShaderReferenceEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ShaderReferenceEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ShaderReferenceEffect
 
 // @f4 0x142bd5fc0
 namespace ns_atexit_sDefaultMagicShaderEffectFactory {

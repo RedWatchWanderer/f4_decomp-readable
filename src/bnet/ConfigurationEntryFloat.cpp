@@ -52,7 +52,6 @@ bnet::ConfigurationEntryFloat::ConfigurationEntryFloat(
 }   // namespace ns_bnet_ConfigurationEntryFloat_ctor
 
 // @f4 0x1425e9680
-namespace ns_bnet_ConfigurationEntryFloat_dtor {
 extern const char bnet_ConfigurationEntry_vftable[];
 void bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_dtor(DispatchObject* self);
 
@@ -61,7 +60,6 @@ void bnet_ConfigurationEntryFloat_dtor(DispatchObject* self)
     self->dispatch = bnet_ConfigurationEntry_vftable;
     bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_dtor(self);
 }
-}   // namespace ns_bnet_ConfigurationEntryFloat_dtor
 
 // @f4 0x1425ea460
 namespace ns_bnet_ConfigurationEntryFloat_GetFloatValue {

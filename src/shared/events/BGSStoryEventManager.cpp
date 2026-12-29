@@ -1080,7 +1080,6 @@ BGSRegisteredStoryEvent::BGSRegisteredStoryEvent(BGSRegisteredStoryEvent& other)
 }   // namespace ns_BGSRegisteredStoryEvent_ctor_BGSStoryEventManager
 
 // @f4 0x1407edd30
-namespace ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_dtor {
 void BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_Clear(void*, unsigned char);
 void BSTArrayBase_dtor(unsigned char*);
 void BSTArrayHeapAllocator_dtor(void*);
@@ -1091,7 +1090,6 @@ void BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_dtor(void* apArg1)
     BSTArrayBase_dtor(reinterpret_cast<unsigned char*>(apArg1) + 0x10);
     BSTArrayHeapAllocator_dtor(apArg1);
 }
-}   // namespace ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_dtor
 
 // @f4 0x1407edd60
 namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_dtor {
@@ -1446,10 +1444,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEve
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEventManager
 
 // @f4 0x142bc1f30
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryEventManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryEventManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryEventManager

@@ -61,14 +61,12 @@ void hknpPrepare2ndRoundNarrowPhaseTask::setOutputTasks(class hknpNarrowPhaseTas
 }   // namespace ns_hknpPrepare2ndRoundNarrowPhaseTask_setOutputTasks
 
 // @f4 0x1418fd100
-namespace ns_hknpPrepare2ndRoundNarrowPhaseTask_getName {
 void hkStringBuf_operator_assign_char(void*, const char*);
 
 void hknpPrepare2ndRoundNarrowPhaseTask_getName(void* apArg1, void* apArg2)
 {
     hkStringBuf_operator_assign_char(apArg2, "Prepare Narrow Phase 2");
 }
-}   // namespace ns_hknpPrepare2ndRoundNarrowPhaseTask_getName
 
 // @f4 0x1418fd110
 namespace ns_hkArrayUtil_construct_hknpNarrowPhaseTask_NewPairSubTask {

@@ -117,7 +117,6 @@ bool BGSTransform_lambda_ae0c2dea_operator_call(const uint32_t& key, void* const
 }   // namespace ns_BGSTransform_lambda_ae0c2dea_operator_call
 
 // @f4 0x1402e0e40
-namespace ns_BGSTransform_lambda_ba6c15d3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -126,7 +125,6 @@ bool BGSTransform_lambda_ba6c15d3_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_BGSTransform_lambda_ba6c15d3_operator_call
 
 // @f4 0x1402e0e60
 namespace ns_BGSTransform_lambda_ba6c15d3_helper_func_cdecl {
@@ -268,7 +266,6 @@ ConcreteFormFactory<BGSTransform, 7>* ConcreteObjectFormFactory_BGSTransform_7_1
 #pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
 
 // @f4 0x1402e10d0
-namespace ns_BGSTransform_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -289,7 +286,6 @@ void* BGSTransform_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_BGSTransform_scalar_deleting_dtor
 
 // @f4 0x1402e1130
 namespace ns_ConcreteFormFactory_BGSTransform_7_Create {
@@ -331,7 +327,6 @@ BGSTransform* ConcreteFormFactory<BGSTransform, static_cast<ENUM_FORM_ID>(7)>::D
 }   // namespace ns_ConcreteFormFactory_BGSTransform_7_Create
 
 // @f4 0x1402e1180
-namespace ns_ConcreteFormFactory_BGSTransform_7_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -340,7 +335,6 @@ ENUM_FORM_ID GetBGSTransformFactoryFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x7);
 }
-}   // namespace ns_ConcreteFormFactory_BGSTransform_7_GetFormID
 
 // @f4 0x1402e1190
 namespace ns_ConcreteFormFactory_BGSTransform_7_GetFormName {
@@ -382,7 +376,6 @@ void* ConcreteObjectFormFactory_BGSTransform_7_112_4_GetObjectName(UnkObject* se
 }   // namespace ns_ConcreteObjectFormFactory_BGSTransform_7_112_4_GetObjectName
 
 // @f4 0x1402e11c0
-namespace ns_ConcreteObjectFormFactory_BGSTransform_7_112_4_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -391,7 +384,6 @@ OBJECT_TYPE GetBGSTransformFactoryObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x70);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSTransform_7_112_4_GetObjectType
 
 // @f4 0x1429c0e40
 namespace ns_init_sTransformFactory {

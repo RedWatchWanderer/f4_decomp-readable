@@ -2130,7 +2130,6 @@ void init_DEG_15_BSTerrainEffect()
 }   // namespace ns_init_DEG_15_BSTerrainEffect
 
 // @f4 0x142a64540
-namespace ns_init_DEG_1_BSTerrainEffect {
 extern float DEG_TO_RAD_BSTerrainEffect;
 extern float DEG_1_BSTerrainEffect;
 
@@ -2138,7 +2137,6 @@ void init_DEG_1_BSTerrainEffect()
 {
     DEG_1_BSTerrainEffect = DEG_TO_RAD_BSTerrainEffect;
 }
-}   // namespace ns_init_DEG_1_BSTerrainEffect
 
 // @f4 0x142a64560
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSTerrainEffect {
@@ -2227,7 +2225,6 @@ void init_bhkConvert_vBS2HkScaleSC_BSTerrainEffect()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BSTerrainEffect
 
 // @f4 0x142a64650
-namespace ns_init_bhkConvert_vHk2BSScaleSC_BSTerrainEffect {
 extern float fHk2BSScaleSC_BSTerrainEffect;
 extern float vHk2BSScaleSC_BSTerrainEffect;
 extern float vHk2BSScaleSC_m128_f32_1_BSTerrainEffect;
@@ -2240,7 +2237,6 @@ void init_bhkConvert_vHk2BSScaleSC_BSTerrainEffect()
     vHk2BSScaleSC_m128_f32_1_BSTerrainEffect = fHk2BSScaleSC_BSTerrainEffect;
     vHk2BSScaleSC_m128_f32_2_BSTerrainEffect = fHk2BSScaleSC_BSTerrainEffect;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BSTerrainEffect
 
 // @f4 0x142bbd6f0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTerrainEffect {

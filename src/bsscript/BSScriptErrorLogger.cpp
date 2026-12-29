@@ -2857,7 +2857,6 @@ void init_BSScript_sEmptyStackTraceC_BSScriptErrorLogger()
 }   // namespace ns_init_BSScript_sEmptyStackTraceC_BSScriptErrorLogger
 
 // @f4 0x142b47d80
-namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptErrorLogger {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptErrorLogger[];
 void BSFixedString_ctor_char(void*, void*);
@@ -2869,7 +2868,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BSScriptErrorLogger()
     BSFixedString_ctor_char(sEmptyStateNameC_BSScriptErrorLogger, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptErrorLogger);
 }
-}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptErrorLogger
 
 // @f4 0x142b47db0
 namespace ns_init_BSScript_sErrorSeverityC {
@@ -3073,14 +3071,12 @@ void atexit_BSScript_sInvalidSeverityC() { BSFixedString_dtor(&sInvalidSeverityC
 }   // namespace ns_atexit_BSScript_sInvalidSeverityC
 
 // @f4 0x142c075d0
-namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptErrorLogger {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sSelfVarNameC_BSScriptErrorLogger;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sSelfVarNameC_BSScriptErrorLogger() { BSFixedString_dtor(&sSelfVarNameC_BSScriptErrorLogger); }
-}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptErrorLogger
 
 // @f4 0x142c075e0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptErrorLogger {

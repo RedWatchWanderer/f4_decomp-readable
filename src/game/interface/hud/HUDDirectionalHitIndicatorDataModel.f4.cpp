@@ -787,8 +787,6 @@ SettingT<GameSettingCollection> uDirectionalHitIndicatorLifespan("uDirectionalHi
 }   // namespace ns_init_uDirectionalHitIndicatorLifespan
 
 // @f4 0x142bc8830
-namespace ns_atexit_uDirectionalHitIndicatorLifespan {
 // src: PC_PDB_2019 0x142a79a10: uDirectionalHitIndicatorLifespan. One definition, two functions: its dynamic initializer 0x142a79a10 and its atexit
 // destructor 0x142bc8830.
 SettingT<GameSettingCollection> uDirectionalHitIndicatorLifespan("uDirectionalHitIndicatorLifespan", 1000u);
-}   // namespace ns_atexit_uDirectionalHitIndicatorLifespan

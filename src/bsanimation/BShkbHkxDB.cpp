@@ -3219,7 +3219,6 @@ MoveNode* BSQueuedResourceCollection_HandleEntry_ctor_BShkbHkxDB_2(MoveNode* dst
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BShkbHkxDB_2
 
 // @f4 0x1414a9b60
-namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSAnimationDBData {
 void BSFixedString_ctor_3(void* apThis, void* apArg);
 
 void** BSQueuedResourceCollection_HandleEntry_ctor_BSAnimationDBData(void** apThis, void** apOther, void* apArg)
@@ -3230,7 +3229,6 @@ void** BSQueuedResourceCollection_HandleEntry_ctor_BSAnimationDBData(void** apTh
 	*reinterpret_cast<int*>(apThis + 2) = -1;
 	return apThis;
 }
-}   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSAnimationDBData
 
 // @f4 0x1414a9bf0
 namespace ns_BShkbHkxDB_StreamAdaptor_ctor {
@@ -5740,12 +5738,10 @@ void BSTScatterTableKernel_NoOpFunctor_hkbStateMachine()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_hkbStateMachine
 
 // @f4 0x1414ac950
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_int {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSFixedString_int()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_int
 
 // @f4 0x1414ac960
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSAnimationDBData {

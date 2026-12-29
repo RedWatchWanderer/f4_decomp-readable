@@ -9,7 +9,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x141f89e30
-namespace ns_hkMath_quadReciprocalSquareRoot_hclStandardLinkConstraintSet {
 extern "C" {
     extern __m128 hkMath_hkSse_floatThree;
     extern __m128 hkMath_hkSse_floatHalf;
@@ -35,7 +34,6 @@ __m128 hkMath_quadReciprocalSquareRoot_hclStandardLinkConstraintSet(__m128 input
 
     return result;
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_hclStandardLinkConstraintSet
 
 // @f4 0x141f89e60
 namespace ns_hclStandardLinkConstraintSet_ctor {
@@ -56,23 +54,19 @@ hclStandardLinkConstraintSet* hclStandardLinkConstraintSet::hclStandardLinkConst
 }   // namespace ns_hclStandardLinkConstraintSet_ctor
 
 // @f4 0x141f89ea0
-namespace ns_hclStandardLinkConstraintSet_spuSupported {
 unsigned char* hclStandardLinkConstraintSet_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hclStandardLinkConstraintSet_spuSupported
 
 // @f4 0x141f89eb0
-namespace ns_hclStandardLinkConstraintSet_spuElfsSupported {
 class hclStandardLinkConstraintSet;
 
 unsigned int hclStandardLinkConstraintSet_spuElfsSupported(const hclStandardLinkConstraintSet*)
 {
     return 1u;
 }
-}   // namespace ns_hclStandardLinkConstraintSet_spuElfsSupported
 
 // @f4 0x141f89ec0
 namespace ns_hclStandardLinkConstraintSet_apply {

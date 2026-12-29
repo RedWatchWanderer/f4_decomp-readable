@@ -1267,7 +1267,6 @@ void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* apRef)
 }   // namespace ns_BGSDestructibleObjectForm_ClearDestruction
 
 // @f4 0x14013e930
-namespace ns_FloatCeil {
 // src: rounds a fractional value up from its integer part.
 float RoundUpToWholeFloat(float value)
 {
@@ -1276,4 +1275,3 @@ float RoundUpToWholeFloat(float value)
         whole += 1.0f;
     return whole;
 }
-}   // namespace ns_FloatCeil

@@ -367,7 +367,6 @@ int BGSCompoundSoundDef_DoGetType()
 }   // namespace ns_BGSCompoundSoundDef_DoGetType
 
 // @f4 0x1402ce4a0
-namespace ns_BGSCompoundSoundDef_DoAudibilityTest {
 uint64_t BSTScatterTableBase_ForEachImpl_AudibilityTestFunctor(uint64_t, uint64_t);
 
 uint32_t BGSCompoundSoundDef_DoAudibilityTest(uint64_t self, float afDistance)
@@ -385,7 +384,6 @@ uint32_t BGSCompoundSoundDef_DoAudibilityTest(uint64_t self, float afDistance)
     const uint8_t value22 = localState1.value2;
     return static_cast<uint32_t>(value22);
 }
-}   // namespace ns_BGSCompoundSoundDef_DoAudibilityTest
 
 // @f4 0x1402ce4e0
 namespace ns_BGSCompoundSoundDef_DoResolve {
@@ -1038,7 +1036,6 @@ uint32_t BSCRC32_CRC_BGSSoundDescriptorForm_BGSCompoundSoundDef(const uint64_t* 
 }   // namespace ns_BSCRC32_CRC_BGSSoundDescriptorForm_BGSCompoundSoundDef
 
 // @f4 0x1402ced60
-namespace ns_BSCRC32_CRC_BGSSoundDescriptorForm_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
 // Scales the value the source points at and returns the result.
@@ -1048,7 +1045,6 @@ uint32_t BSCRC32_CRC_BGSSoundDescriptorForm_BSIntToType(uint64_t* source, uint32
     BSCRC32_GenerateCRC_uint64(&value, *source, scale);
     return value;
 }
-}   // namespace ns_BSCRC32_CRC_BGSSoundDescriptorForm_BSIntToType
 
 // @f4 0x1402cedc0
 namespace ns_BSTArray_CopyTo_BSAudioMonitor {
@@ -1294,7 +1290,6 @@ void BSTSetBase_ForEach_HasChildFormFunctor(void* self, void* value)
 }   // namespace ns_BSTSetBase_ForEach_HasChildFormFunctor
 
 // @f4 0x1402cf0e0
-namespace ns_BSTSetBase_ForEach_MaxAudibleDistanceFunctor {
 void BSTScatterTableBase_ForEachImpl_MaxAudibleDistanceFunctor(void* self, void** value);
 
 void BSTSetBase_ForEach_MaxAudibleDistanceFunctor(void* self, void* value)
@@ -1302,7 +1297,6 @@ void BSTSetBase_ForEach_MaxAudibleDistanceFunctor(void* self, void* value)
     void* saved = value;
     BSTScatterTableBase_ForEachImpl_MaxAudibleDistanceFunctor((uint8_t*)self + 8, &saved);
 }
-}   // namespace ns_BSTSetBase_ForEach_MaxAudibleDistanceFunctor
 
 // @f4 0x1402cf100
 namespace ns_BSTSetBase_ForEach_ResolveDescriptorFormsFunctor {
@@ -2584,7 +2578,6 @@ SetForEachShimFunctor<HasChildFormFunctor>::operator()(BGSSoundDescriptorForm* c
 }   // namespace ns_BSTSetBase_SetForEachShimFunctor_HasChildFormFunctor_operator_call
 
 // @f4 0x1402cfef0
-namespace ns_BSTSetBase_SetForEachShimFunctor_MaxAudibleDistanceFunctor_operator_call {
 extern "C" float BGSSoundDescriptorForm_GetMaxAudibleDistance(void* self);
 
 extern "C" int BSTSetBase_SetForEachShimFunctor_MaxAudibleDistanceFunctor_operator_call(void** self, void** param)
@@ -2601,7 +2594,6 @@ extern "C" int BSTSetBase_SetForEachShimFunctor_MaxAudibleDistanceFunctor_operat
     }
     return 1;
 }
-}   // namespace ns_BSTSetBase_SetForEachShimFunctor_MaxAudibleDistanceFunctor_operator_call
 
 // @f4 0x1402cff40
 namespace ns_AudibilityTestFunctor_operator_call {
@@ -2985,7 +2977,6 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_Allocate(Obj* self, 
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_Allocate
 
 // @f4 0x1402d03b0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSSoundDescriptorForm_BSTSetKeyValuePolicy {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
@@ -2998,7 +2989,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSSoundDescriptorForm_BSTSetKeyValu
     }
     return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, static_cast<uint64_t>(count) * 16, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSSoundDescriptorForm_BSTSetKeyValuePolicy
 
 // @f4 0x1402d0450
 namespace ns_BSTArray_ConstructDefaultItems_BSAudioMonitor {
@@ -3381,11 +3371,9 @@ uint32_t BSTScatterTableDefaultHashPolicy_BGSSoundDescriptorForm_Hash(void* unus
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSSoundDescriptorForm_Hash
 
 // @f4 0x1402d0730
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSSoundDescriptorForm_BSTSetKeyValuePolicy {
 void BSTScatterTableKernel_NoOpFunctor_BGSSoundDescriptorForm_BSTSetKeyValuePolicy()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSSoundDescriptorForm_BSTSetKeyValuePolicy
 
 // @f4 0x1402d0740
 namespace ns_BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_QAllocSize {
@@ -3456,10 +3444,8 @@ void* BSTScatterTableEntry_QKey_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(void
 }   // namespace ns_BSTScatterTableEntry_QKey_BGSSoundDescriptorForm_BSTSetKeyValuePolicy
 
 // @f4 0x1402d07b0
-namespace ns_BSTSetKeyValuePolicy_BGSSoundDescriptorForm_BGSSoundDescriptorForm_QKey {
 // Returns the object itself.
 void* BSTSetKeyValuePolicy_BGSSoundDescriptorForm_BGSSoundDescriptorForm_QKey(void* self) { return self; }
-}   // namespace ns_BSTSetKeyValuePolicy_BGSSoundDescriptorForm_BGSSoundDescriptorForm_QKey
 
 // @f4 0x1402d07c0
 namespace ns_MaxAudibleDistanceFunctor_QMaxDistance {
@@ -3514,10 +3500,8 @@ void* BSTScatterTableEntry_QValue_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(vo
 }   // namespace ns_BSTScatterTableEntry_QValue_BGSSoundDescriptorForm_BSTSetKeyValuePolicy
 
 // @f4 0x1402d0810
-namespace ns_BSTSetKeyValuePolicy_QValue_BGSSoundDescriptorForm {
 // Returns the object itself.
 void* BSTSetKeyValuePolicy_QValue_BGSSoundDescriptorForm(void* self) { return self; }
-}   // namespace ns_BSTSetKeyValuePolicy_QValue_BGSSoundDescriptorForm
 
 // @f4 0x1402d0880
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")

@@ -89,7 +89,6 @@ void Seek(NiFileSeekView* file, int64_t offset, int whence)
 }   // namespace ns_NiFile_Seek_int
 
 // @f4 0x141b3ea00
-namespace ns_NiFile_GetFileSize {
 uint64_t BSSystemFile_DoGetSize(uint64_t, uint64_t);
 
 uint64_t NiFile_GetFileSize(uint64_t self)
@@ -101,7 +100,6 @@ uint64_t NiFile_GetFileSize(uint64_t self)
     const uint64_t value4 = outputValue1;
     return value4;
 }
-}   // namespace ns_NiFile_GetFileSize
 
 // @f4 0x141b3ea30
 namespace ns_NiFile_DoRead {
@@ -222,7 +220,6 @@ unsigned __int64 NiFile::DoWrite(void const* pBuffer, unsigned __int64 uiBytes)
 }   // namespace ns_NiFile_DoWrite
 
 // @f4 0x141b3ec10
-namespace ns_NiFile_DiskRead {
 uint64_t BSSystemFile_DoRead(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t NiFile_DiskRead(uint64_t self, uint64_t pBuffer, uint64_t auiBytes)
@@ -236,10 +233,8 @@ uint64_t NiFile_DiskRead(uint64_t self, uint64_t pBuffer, uint64_t auiBytes)
     *reinterpret_cast<uint64_t*>(self + 0x28) = (*reinterpret_cast<const uint64_t*>(self + 0x28) + static_cast<uint64_t>(static_cast<uint32_t>(value5)));
     return value5;
 }
-}   // namespace ns_NiFile_DiskRead
 
 // @f4 0x141b3ec60
-namespace ns_NiFile_GetActualFilePosition {
 extern "C" uint32_t BSSystemFile_DoSeek(void* self, uint32_t a, uint32_t b, void* out);
 
 extern "C" uint64_t NiFile_GetActualFilePosition(void* self)
@@ -250,7 +245,6 @@ extern "C" uint64_t NiFile_GetActualFilePosition(void* self)
     *field = (*field & 0x80000000U) | result;
     return out;
 }
-}   // namespace ns_NiFile_GetActualFilePosition
 
 // @f4 0x141b3eca0
 namespace ns_NiFile_ctor_NiFile_Win32 {
@@ -344,7 +338,6 @@ bool NiFile::Flush()
 }   // namespace ns_NiFile_Flush
 
 // @f4 0x141b3ed80
-namespace ns_NiFile_DiskWrite {
 uint64_t BSSystemFile_DoWrite(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t NiFile_DiskWrite(uint64_t self, uint64_t pBuffer, uint64_t auiBytes)
@@ -357,13 +350,10 @@ uint64_t NiFile_DiskWrite(uint64_t self, uint64_t pBuffer, uint64_t auiBytes)
     const uint64_t value5 = outputValue1;
     return value5;
 }
-}   // namespace ns_NiFile_DiskWrite
 
 // @f4 0x141b3edc0
-namespace ns_NiFile_DefaultCreateDirectoryFunc {
 extern "C" int BSSystemDir_MakeDir();
 bool NiFile_DefaultCreateDirectoryFunc() { return BSSystemDir_MakeDir() == 0; }
-}   // namespace ns_NiFile_DefaultCreateDirectoryFunc
 
 // @f4 0x141b3ede0
 namespace ns_NiFile_DefaultDirectoryExistsFunc {

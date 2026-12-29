@@ -96,7 +96,6 @@ void* hkbCombineTransformsModifierInternalState_operator_new(unsigned __int64 si
 }   // namespace ns_hkbCombineTransformsModifierInternalState_operator_new
 
 // @f4 0x141de0dc0
-namespace ns_hkbCombineTransformsModifierInternalState_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -110,7 +109,6 @@ void hkbCombineTransformsModifierInternalState_operator_delete(GameObject* objec
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbCombineTransformsModifierInternalState_operator_delete
 
 // @f4 0x141de0e10
 namespace ns_hkbCombineTransformsModifierInternalState_scalar_deleting_dtor {

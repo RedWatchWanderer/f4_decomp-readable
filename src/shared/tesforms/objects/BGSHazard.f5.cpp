@@ -3,8 +3,6 @@
 #include "Setting.h"
 
 // @f4 0x1429c16a0
-namespace ns_init_fHazardDefaultTargetInterval {
 // src: PC_PDB_2019 0x1429c16a0: fHazardDefaultTargetInterval. One definition, two functions: its dynamic initializer 0x1429c16a0 and its atexit
 // destructor 0x142b62c60.
 SettingT<GameSettingCollection> fHazardDefaultTargetInterval("fHazardDefaultTargetInterval", 0.25f);
-}   // namespace ns_init_fHazardDefaultTargetInterval

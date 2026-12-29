@@ -4934,7 +4934,6 @@ void BGSTypedItem_dtor(ImplObject* object) {
 }   // namespace ns_BGSTypedItem_dtor
 
 // @f4 0x140708c50
-namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureTreeProcedure {
 extern const void* const BGSProcedureTreeConditionalItem_vftable[];
 void TESCondition_dtor(void* subobject);
 extern const void* const IProcedureTreeItem_vftable[];
@@ -4956,7 +4955,6 @@ void* DeleteBGSTypedItemOfBGSProcedureTreeProcedure(void* object, uint32_t flags
     }
     return object;
 }
-}   // namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureTreeProcedure
 
 // @f4 0x140708cc0
 namespace ns_BGSProcedureTreeProcedure_scalar_deleting_dtor {
@@ -5637,7 +5635,6 @@ int init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureTree(
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureTree
 
 // @f4 0x142a60540
-namespace ns_init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_2 {
 struct GlobalObject;
 extern GlobalObject BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_ctor(GlobalObject* object);
@@ -5650,7 +5647,6 @@ int init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_2
     BSFixedString_ctor(&BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName);
     return atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_2);
 }
-}   // namespace ns_init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_2
 
 // @f4 0x142a60560
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureTree {
@@ -5855,7 +5851,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureTree()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSProcedureTree
 
 // @f4 0x142bbbd90
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureTree {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -5874,7 +5869,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureTree
 
 // @f4 0x142bbbdf0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureTree {

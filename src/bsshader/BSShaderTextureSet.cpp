@@ -45,7 +45,6 @@ void BSTextureSet_RegisterStreamables(void)
 }   // namespace ns_BSTextureSet_RegisterStreamables
 
 // @f4 0x1427bcd80
-namespace ns_BSTextureSet_SaveBinary {
 void NiObject_SaveBinary();
 
 void BSTextureSet_SaveBinary(void)
@@ -53,7 +52,6 @@ void BSTextureSet_SaveBinary(void)
     NiObject_SaveBinary();
     return;
 }
-}   // namespace ns_BSTextureSet_SaveBinary
 
 // @f4 0x1427bcd90
 namespace ns_BSTextureSet_IsEqual {
@@ -516,14 +514,12 @@ void SaveBinary(BSShaderTextureSetView* set, TextureSetStream& stream)
 }   // namespace ns_BSShaderTextureSet_SaveBinary
 
 // @f4 0x1427bd1c0
-namespace ns_BSShaderTextureSet_IsEqual {
 class BSShaderTextureSet;
 
 bool BSShaderTextureSet_IsEqual(const BSShaderTextureSet*)
 {
     return false;
 }
-}   // namespace ns_BSShaderTextureSet_IsEqual
 
 // @f4 0x1427bd2b0
 namespace ns_BSShaderTextureSet_GetTextureFilenameFS {
@@ -749,7 +745,6 @@ unsigned int* BSShaderTextureSet_lambda_5536399b_ctor(unsigned int* self, const 
 }   // namespace ns_BSShaderTextureSet_lambda_5536399b_ctor
 
 // @f4 0x1427bd4f0
-namespace ns_BSShaderTextureSet_lambda_5536399b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
@@ -759,7 +754,6 @@ bool BSShaderTextureSet_lambda_5536399b_operator_call(unsigned int* apValue, voi
 		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_BSShaderTextureSet_lambda_5536399b_operator_call
 
 // @f4 0x1427bd580
 namespace ns_BSShaderTextureSet_lambda_1db17da3_operator_call {
@@ -893,7 +887,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderTextureSet()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderTextureSet
 
 // @f4 0x142b49bb0
-namespace ns_init_BSShaderTextureSet_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSShaderTextureSet_ms_RTTI;
@@ -905,7 +898,6 @@ void init_BSShaderTextureSet_ms_RTTI()
 {
     NiRTTI_ctor(&BSShaderTextureSet_ms_RTTI, "BSShaderTextureSet", &BSTextureSet_ms_RTTI);
 }
-}   // namespace ns_init_BSShaderTextureSet_ms_RTTI
 
 // @f4 0x142b49bd0
 namespace ns_init_BSTextureSet_ms_RTTI {

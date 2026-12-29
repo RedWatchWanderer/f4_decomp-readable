@@ -19,11 +19,9 @@ void finishLoadedObjecthkbEvaluateExpressionModifierInternalExpressionData() {
 }   // namespace ns_finishLoadedObjecthkbEvaluateExpressionModifierInternalExpressionData
 
 // @f4 0x141de1d70
-namespace ns_cleanupLoadedObjecthkbEvaluateExpressionModifierInternalExpressionData {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbEvaluateExpressionModifierInternalExpressionData() {
 }
-}   // namespace ns_cleanupLoadedObjecthkbEvaluateExpressionModifierInternalExpressionData
 
 // @f4 0x141de1da0
 namespace ns_cleanupLoadedObjecthkbEvaluateExpressionModifier {
@@ -81,7 +79,6 @@ void cleanupLoadedObjecthkbExpressionData(void)
 }   // namespace ns_cleanupLoadedObjecthkbExpressionData
 
 // @f4 0x141de1e10
-namespace ns_finishLoadedObjecthkbExpressionDataArray {
 extern uint8_t hkbExpressionDataArray_vftable;
 
 void finishLoadedObjecthkbExpressionDataArray(void* p)
@@ -91,7 +88,6 @@ void finishLoadedObjecthkbExpressionDataArray(void* p)
         *(void**)p = &hkbExpressionDataArray_vftable;
     }
 }
-}   // namespace ns_finishLoadedObjecthkbExpressionDataArray
 
 // @f4 0x141de1e30
 namespace ns_cleanupLoadedObjecthkbExpressionDataArray {
@@ -141,7 +137,6 @@ void hkArrayUtil_destruct_hkbExpressionData(Table* table, int count)
 }   // namespace ns_hkArrayUtil_destruct_hkbExpressionData
 
 // @f4 0x141de1ed0
-namespace ns_hkbExpressionData_ctor_hkFinishLoadedObjectFlag {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
 void* hkbExpressionData_ctor_hkFinishLoadedObjectFlag(void* apArg1)
@@ -149,7 +144,6 @@ void* hkbExpressionData_ctor_hkFinishLoadedObjectFlag(void* apArg1)
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkbExpressionData_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141de1f00
 namespace ns_hkArray_hkbExpressionData_hkContainerHeapAllocator_dtor {
@@ -320,7 +314,6 @@ void hkbExpressionData_operator_delete(void* p)
 }   // namespace ns_hkbExpressionData_operator_delete
 
 // @f4 0x141de20b0
-namespace ns_hkbExpressionDataArray_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -334,7 +327,6 @@ void hkbExpressionDataArray_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbExpressionDataArray_operator_delete
 
 // @f4 0x141de2100
 namespace ns_hkbExpressionData_scalar_deleting_dtor {
@@ -557,7 +549,6 @@ void init_hkbEvaluateExpressionModifierClass()
 }   // namespace ns_init_hkbEvaluateExpressionModifierClass
 
 // @f4 0x142afb700
-namespace ns_init_hkbEvaluateExpressionModifierInternalExpressionDataClass {
 extern unsigned char hkbEvaluateExpressionModifier_InternalExpressionDataClass_Members[];
 extern unsigned char hkbEvaluateExpressionModifierInternalExpressionDataClass[];
 
@@ -567,7 +558,6 @@ void init_hkbEvaluateExpressionModifierInternalExpressionDataClass()
 {
     hkClass_ctor(hkbEvaluateExpressionModifierInternalExpressionDataClass, "hkbEvaluateExpressionModifierInternalExpressionData", 0, 2, 0, 0, 0, 0, hkbEvaluateExpressionModifier_InternalExpressionDataClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbEvaluateExpressionModifierInternalExpressionDataClass
 
 // @f4 0x142afb760
 namespace ns_init_hkbEvaluateExpressionModifierTypeInfo {
@@ -624,7 +614,6 @@ void init_hkbExpressionDataArrayClass()
 }   // namespace ns_init_hkbExpressionDataArrayClass
 
 // @f4 0x142afb830
-namespace ns_init_hkbExpressionDataArrayTypeInfo {
 extern const char* hkbExpressionDataArrayTypeInfo;
 extern const char* hkbExpressionDataArrayTypeInfo_m_scopedName;
 extern void* hkbExpressionDataArrayTypeInfo_m_finishLoadedObjectFunction;
@@ -645,7 +634,6 @@ void init_hkbExpressionDataArrayTypeInfo()
 	hkbExpressionDataArrayTypeInfo_m_vtable = pType;
 	hkbExpressionDataArrayTypeInfo_m_size = 0x20;
 }
-}   // namespace ns_init_hkbExpressionDataArrayTypeInfo
 
 // @f4 0x142afb890
 namespace ns_init_hkbExpressionDataClass {
@@ -663,7 +651,6 @@ void init_hkbExpressionDataClass()
 }   // namespace ns_init_hkbExpressionDataClass
 
 // @f4 0x142afb900
-namespace ns_init_hkbExpressionDataClass_Members {
 extern uint64_t hkbExpressionDataExpressionEventModeEnum;
 extern uint64_t hkbExpressionDataClass_Members_3_m_enum;
 
@@ -671,4 +658,3 @@ void init_hkbExpressionDataClass_Members()
 {
     hkbExpressionDataClass_Members_3_m_enum = hkbExpressionDataExpressionEventModeEnum;
 }
-}   // namespace ns_init_hkbExpressionDataClass_Members

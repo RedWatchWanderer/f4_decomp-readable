@@ -639,14 +639,12 @@ void BSMultiBoundNode::BSMultiBoundNode_UpdateUpwardPass(NiUpdateData& data)
 }   // namespace ns_BSMultiBoundNode_UpdateUpwardPass
 
 // @f4 0x141cd8d40
-namespace ns_BSMultiBoundNode_GetMultiBoundRoom {
 class BSMultiBoundNode;
 
 int BSMultiBoundNode_GetMultiBoundRoom(const BSMultiBoundNode*)
 {
     return 0;
 }
-}   // namespace ns_BSMultiBoundNode_GetMultiBoundRoom
 
 // @f4 0x141cd8d50
 namespace ns_BSMultiBoundNode_FindMultiboundNode {
@@ -1100,7 +1098,6 @@ void* BSMultiBoundNode_scalar_deleting_dtor(NodeObject_141cd8ee0* object, uint32
 }   // namespace ns_BSMultiBoundNode_scalar_deleting_dtor
 
 // @f4 0x141cd8fa0
-namespace ns_BSMultiBoundNode_GetRTTI {
 class NiRTTI;
 class BSMultiBoundNode;
 extern const NiRTTI BSMultiBoundNode_ms_RTTI;
@@ -1110,7 +1107,6 @@ const NiRTTI* BSMultiBoundNode_GetRTTI(const BSMultiBoundNode*)
 {
     return &BSMultiBoundNode_ms_RTTI;
 }
-}   // namespace ns_BSMultiBoundNode_GetRTTI
 
 // @f4 0x141cd8fb0
 namespace ns_BSMultiBoundNode_QCullingMode {

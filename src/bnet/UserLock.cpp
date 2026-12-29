@@ -56,7 +56,6 @@ bool NiObject::IsValid()
 }   // namespace ns_bnet_UserLock_IsValid
 
 // @f4 0x14264bf50
-namespace ns_bnet_UserLock_ctor {
 void std_weak_ptr_bnet_InternalUser_lock(void*, void*);
 
 void* bnet_UserLock_ctor(void* object, void* object2)
@@ -64,4 +63,3 @@ void* bnet_UserLock_ctor(void* object, void* object2)
     std_weak_ptr_bnet_InternalUser_lock(object2, object);
     return object;
 }
-}   // namespace ns_bnet_UserLock_ctor

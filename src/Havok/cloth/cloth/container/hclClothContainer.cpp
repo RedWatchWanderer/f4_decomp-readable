@@ -44,7 +44,6 @@ hclClothContainer::hclClothContainer()
 }   // namespace ns_hclClothContainer_ctor
 
 // @f4 0x141f808f0
-namespace ns_hclClothContainer_ctor_hkFinishLoadedObjectFlag {
 extern const char hclClothContainer_vftable[];
 
 DispatchObject* hclClothContainer_ctor(DispatchObject* self)
@@ -52,7 +51,6 @@ DispatchObject* hclClothContainer_ctor(DispatchObject* self)
     self->dispatch = hclClothContainer_vftable;
     return self;
 }
-}   // namespace ns_hclClothContainer_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f80900
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hclClothData {
@@ -268,7 +266,6 @@ void hkArray_hkRefPtr_hclCollidable_hkContainerHeapAllocator_dtor(PointerArray* 
 }   // namespace ns_hkArray_hkRefPtr_hclCollidable_hkContainerHeapAllocator_dtor
 
 // @f4 0x141f80c80
-namespace ns_hkRefPtr_hclCollidable_dtor {
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hclCollidable_dtor(SharedObject** slot)
@@ -286,7 +283,6 @@ void hkRefPtr_hclCollidable_dtor(SharedObject** slot)
     }
     *slot = nullptr;
 }
-}   // namespace ns_hkRefPtr_hclCollidable_dtor
 
 // @f4 0x141f80e60
 namespace ns_hclClothContainer_operator_delete {

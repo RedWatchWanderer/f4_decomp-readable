@@ -739,9 +739,7 @@ void BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor()
 }   // namespace ns_BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor
 
 // @f4 0x14018cb50
-namespace ns_BGSDynamicPersistenceManager_lambda_8f7f5810_ctor {
 void* BGSDynamicPersistenceManager_lambda_8f7f5810_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BGSDynamicPersistenceManager_lambda_8f7f5810_ctor
 
 // @f4 0x14018cb60
 namespace ns_BGSDynamicPersistenceManager_lambda_8f7f5810_operator_call {
@@ -854,7 +852,6 @@ bool BGSDynamicPersistenceManager_lambda_b2c00633_operator_call(void*, void* ent
 }   // namespace ns_BGSDynamicPersistenceManager_lambda_b2c00633_operator_call
 
 // @f4 0x14018d0a0
-namespace ns_BGSDynamicPersistenceManager_lambda_b2c00633_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -865,7 +862,6 @@ bool BGSDynamicPersistenceManager_lambda_b2c00633_helper_func_cdecl(void* const&
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_BGSDynamicPersistenceManager_lambda_b2c00633_helper_func_cdecl
 
 // @f4 0x14018d150
 namespace ns_BGSDynamicPersistenceManager_lambda_94d1aa38_operator_call {
@@ -2150,7 +2146,6 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_BGSDynamicPersistenceManager(void* 
 }   // namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_BGSDynamicPersistenceManager
 
 // @f4 0x14018e620
-namespace ns_QueuedPromoteReferencesTask_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -2171,7 +2166,6 @@ void* QueuedPromoteReferencesTask_scalar_deleting_dtor(void* object, uint32_t fl
     }
     return object;
 }
-}   // namespace ns_QueuedPromoteReferencesTask_scalar_deleting_dtor
 
 // @f4 0x14018e690
 namespace ns_BSTArray_UnloadedRefData_BSTArrayHeapAllocator_Add {
@@ -3340,7 +3334,6 @@ Iterator Container::BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_b
 }   // namespace ns_BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_begin
 
 // @f4 0x1429ae0e0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDynamicPersistenceManager {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDynamicPersistenceManager();
 int atexit_atonexit(void (*callback)());
@@ -3357,7 +3350,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDyn
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDynamicPersistenceManager);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDynamicPersistenceManager
 
 // @f4 0x1429ae110
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSDynamicPersistenceManager {
@@ -3430,7 +3422,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDynamicPersistence
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDynamicPersistenceManager
 
 // @f4 0x1429ae180
-namespace ns_init_DEG_15_BGSDynamicPersistenceManager {
 extern float DEG_1_BGSDynamicPersistenceManager;
 extern float DEG_15_BGSDynamicPersistenceManager;
 
@@ -3439,7 +3430,6 @@ void init_DEG_15_BGSDynamicPersistenceManager()
 {
     DEG_15_BGSDynamicPersistenceManager = DEG_1_BGSDynamicPersistenceManager * 15.0f;
 }
-}   // namespace ns_init_DEG_15_BGSDynamicPersistenceManager
 
 // @f4 0x1429ae1a0
 namespace ns_init_DEG_1_BGSDynamicPersistenceManager {
@@ -3529,7 +3519,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSDynamicPersistenceManager
 
 // @f4 0x1429ae270
-namespace ns_init_Movement_Constants_fSmallAngleS_BGSDynamicPersistenceManager {
 extern float DEG_1_BGSDynamicPersistenceManager;
 extern float fSmallAngleS_BGSDynamicPersistenceManager;
 
@@ -3537,7 +3526,6 @@ void init_Movement_Constants_fSmallAngleS_BGSDynamicPersistenceManager()
 {
     fSmallAngleS_BGSDynamicPersistenceManager = DEG_1_BGSDynamicPersistenceManager;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSDynamicPersistenceManager
 
 // @f4 0x1429ae290
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSDynamicPersistenceManager {
@@ -3654,13 +3642,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSDynamicPersist
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSDynamicPersistenceManager
 
 // @f4 0x142b58e90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDynamicPersistenceManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDynamicPersistenceManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDynamicPersistenceManager
 
 // @f4 0x142b58ea0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDynamicPersistenceManager {

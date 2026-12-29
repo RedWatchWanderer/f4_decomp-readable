@@ -295,10 +295,8 @@ Obj* bnet_UgcComment_GetRefUpdated(Obj* self) { return (Obj*)((char*)self + 0x45
 }   // namespace ns_bnet_UgcComment_GetRefUpdated
 
 // @f4 0x1426b0990
-namespace ns_bnet_UgcComment_GetRefUsername {
 // Returns its argument unchanged.
 void* bnet_UgcComment_GetRefUsername(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_UgcComment_GetRefUsername

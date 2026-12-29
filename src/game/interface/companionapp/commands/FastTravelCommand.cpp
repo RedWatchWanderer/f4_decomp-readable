@@ -365,7 +365,6 @@ void* FastTravelCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_FastTravelCommand_scalar_deleting_dtor
 
 // @f4 0x142a75f80
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FastTravelCommand {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FastTravelCommand();
 int atexit_atonexit(void (*callback)());
@@ -382,7 +381,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FastTr
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FastTravelCommand);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FastTravelCommand
 
 // @f4 0x142a75fb0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FastTravelCommand {
@@ -418,7 +416,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FastTravelComm
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FastTravelCommand
 
 // @f4 0x142a75fe0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FastTravelCommand {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FastTravelCommand;
 
@@ -426,7 +423,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FastTravelCommand()
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FastTravelCommand);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FastTravelCommand
 
 // @f4 0x142a75ff0
 namespace ns_init_DEG_15_FastTravelCommand {
@@ -463,7 +459,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_FastTravelCommand()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FastTravelCommand
 
 // @f4 0x142a76040
-namespace ns_init_bhkConvert_fBS2HkScaleSC_FastTravelCommand {
 extern float fHk2BSScaleSC_FastTravelCommand;
 extern float fBS2HkScaleSC_FastTravelCommand;
 
@@ -472,7 +467,6 @@ float init_bhkConvert_fBS2HkScaleSC_FastTravelCommand()
     fBS2HkScaleSC_FastTravelCommand = 1.0f / fHk2BSScaleSC_FastTravelCommand;
     return 1.0f / fHk2BSScaleSC_FastTravelCommand;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_FastTravelCommand
 
 // @f4 0x142a76060
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_FastTravelCommand {
@@ -508,7 +502,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_FastTravelCommand()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_FastTravelCommand
 
 // @f4 0x142a760c0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_FastTravelCommand {
 // Fills a three-float global (x, y, z) with one value from another global.
 // src: reasoned name unknown; kept as the placeholder.
 
@@ -524,7 +517,6 @@ void init_bhkConvert_vBS2HkScaleSC_FastTravelCommand()
     vBS2HkScaleSC_m128_f32_1_FastTravelCommand = value;
     vBS2HkScaleSC_m128_f32_2_FastTravelCommand = value;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_FastTravelCommand
 
 // @f4 0x142a760f0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_FastTravelCommand {
@@ -573,13 +565,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FastTravelC
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FastTravelCommand
 
 // @f4 0x142bc7380
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FastTravelCommand {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FastTravelCommand()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FastTravelCommand
 
 // @f4 0x142bc7390
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FastTravelCommand {

@@ -1125,15 +1125,12 @@ ActionEntry const* ActionQueueIterator::getNext() // src: PC_PDB_2019 0x1420ee4c
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_ActionQueueIterator_getNext
 
 // @f4 0x1420ee610
-namespace ns_Scaleform_GFx_AS3_Class_lengthGet {
 void Scaleform_GFx_AS3_Class_lengthGet(void*, unsigned* result)
 {
     *result = 1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Class_lengthGet
 
 // @f4 0x1420ee620
-namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_lengthSet_AS3_All {
 extern int v_AS3_All;
 extern int S9_AS3_All;
 extern void* v_Bonus_pWeakProxy_AS3_All;
@@ -1152,10 +1149,8 @@ void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_lengthSet_AS3_All(void* apAr
     }
     Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_lengthSet_Value(apArg1, &v_AS3_All, apArg2);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_lengthSet_AS3_All
 
 // @f4 0x1420ee680
-namespace ns_Scaleform_GFx_AS3_Class_prototypeGet {
 void Scaleform_GFx_AS3_Value_Assign_Object(void*, void*);
 void* Scaleform_GFx_AS3_Class_GetPrototype();
 
@@ -1163,7 +1158,6 @@ void Scaleform_GFx_AS3_Class_prototypeGet(void*, void* object)
 {
     Scaleform_GFx_AS3_Value_Assign_Object(object, Scaleform_GFx_AS3_Class_GetPrototype());
 }
-}   // namespace ns_Scaleform_GFx_AS3_Class_prototypeGet
 
 // @f4 0x1420ee870
 namespace ns_Scaleform_HashSetBase_setRawCapacity_Function {

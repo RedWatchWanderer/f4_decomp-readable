@@ -14312,7 +14312,6 @@ void ThreadGroup::BSWin32TaskletManager_ShutdownAllTasks()
 }   // namespace ns_BSWin32TaskletManager_ShutdownAllTasks
 
 // @f4 0x141b6bd70
-namespace ns_BSWin32TaskletManager_QWin32Instance {
 void BSTaskletManager_QInstance();
 
 void BSWin32TaskletManager_QWin32Instance(void)
@@ -14320,7 +14319,6 @@ void BSWin32TaskletManager_QWin32Instance(void)
     BSTaskletManager_QInstance();
     return;
 }
-}   // namespace ns_BSWin32TaskletManager_QWin32Instance
 
 // @f4 0x141b6bd80
 namespace ns_BSWin32TaskletManager_ProcessTasklet {
@@ -14444,7 +14442,6 @@ bool BSWin32TaskletManager_IsTaskletThread_Object::BSWin32TaskletManager_IsTaskl
 }   // namespace ns_BSWin32TaskletManager_IsTaskletThread
 
 // @f4 0x141b6bef0
-namespace ns_BSWin32TaskletManager_CreateTaskGroupData {
 class MemoryManager;
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -14467,7 +14464,6 @@ bool BSWin32TaskletManager_CreateTaskGroupData(BSWin32TaskletManager* manager, B
     *result = tasklet;
     return tasklet != 0;
 }
-}   // namespace ns_BSWin32TaskletManager_CreateTaskGroupData
 
 // @f4 0x141b6bf60
 namespace ns_BSWin32TaskletManager_OpenTaskGroupData {
@@ -14830,7 +14826,6 @@ void BSWin32TaskletManager_ThreadInitProc(ThreadStarter* self)
 }   // namespace ns_BSWin32TaskletManager_ThreadInitProc
 
 // @f4 0x141b6c3f0
-namespace ns_BSWin32TaskletManager_ThreadProc {
 extern "C" __declspec(dllimport) __declspec(noreturn) void __stdcall ExitThread(unsigned long exitCode);
 
 void BSTaskletManager_OnStartup(void* worker);
@@ -14845,7 +14840,6 @@ void BSWin32TaskletManager_ThreadProc(void* worker)
     BSTaskletManager_OnExit(worker);
     ExitThread(0);
 }
-}   // namespace ns_BSWin32TaskletManager_ThreadProc
 
 // @f4 0x141b6c420
 namespace ns_BSCountedSemaphore_ctor {
@@ -14911,7 +14905,6 @@ BSTaskletManager* BSTaskletManager_ctor(BSTaskletManager* apThis)
 }   // namespace ns_BSTaskletManager_ctor
 
 // @f4 0x141b6c4c0
-namespace ns_BSTaskletManager_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14934,7 +14927,6 @@ void* ScalarDeletingDestructor(BSTaskletManager* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_BSTaskletManager_scalar_deleting_dtor
 
 // @f4 0x141b6c520
 namespace ns_BSWin32TaskletManager_scalar_deleting_dtor {

@@ -135,7 +135,6 @@ void* init_hclBoneSpaceSkinPNTOperatorClass()
 }   // namespace ns_init_hclBoneSpaceSkinPNTOperatorClass
 
 // @f4 0x142b0b930
-namespace ns_init_hclBoneSpaceSkinPNTOperatorTypeInfo {
 extern const void* hclBoneSpaceSkinPNTOperatorTypeInfo;
 extern const void* hclBoneSpaceSkinPNTOperatorTypeInfo_m_scopedName;
 extern void (*hclBoneSpaceSkinPNTOperatorTypeInfo_m_finishLoadedObjectFunction)();
@@ -158,4 +157,3 @@ void init_hclBoneSpaceSkinPNTOperatorTypeInfo()
 	hclBoneSpaceSkinPNTOperatorTypeInfo_m_vtable = pResult;
 	hclBoneSpaceSkinPNTOperatorTypeInfo_m_size = 0xb0;
 }
-}   // namespace ns_init_hclBoneSpaceSkinPNTOperatorTypeInfo

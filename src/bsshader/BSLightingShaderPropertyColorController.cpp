@@ -475,7 +475,6 @@ void BSLightingShaderPropertyColorController::GetTargetPoint3Value(ShaderColor& 
 }   // namespace ns_BSLightingShaderPropertyColorController_GetTargetPoint3Value
 
 // @f4 0x1428c5920
-namespace ns_CreateNS_BSLightingShaderPropertyColorController_Create {
 void BSLightingShaderPropertyColorController_CreateObject();
 
 void CreateNS_BSLightingShaderPropertyColorController_Create(void)
@@ -483,7 +482,6 @@ void CreateNS_BSLightingShaderPropertyColorController_Create(void)
     BSLightingShaderPropertyColorController_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSLightingShaderPropertyColorController_Create
 
 // @f4 0x1428c5930
 namespace ns_BSLightingShaderPropertyColorController_lambda_147a0f58_ctor {
@@ -522,7 +520,6 @@ bool BSLightingShaderPropertyColorController_lambda_8a775754_operator_call(void*
 }   // namespace ns_BSLightingShaderPropertyColorController_lambda_8a775754_operator_call
 
 // @f4 0x1428c59f0
-namespace ns_BSLightingShaderPropertyColorController_lambda_8a775754_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -531,7 +528,6 @@ bool BSLightingShaderPropertyColorController_lambda_8a775754_helper_func_cdecl(v
 	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_BSLightingShaderPropertyColorController_lambda_8a775754_helper_func_cdecl
 
 // @f4 0x1428c5a20
 namespace ns_BSLightingShaderPropertyColorController_dtor {
@@ -726,10 +722,8 @@ void init_BSLightingShaderPropertyColorController_ms_RTTI()
 }   // namespace ns_init_BSLightingShaderPropertyColorController_ms_RTTI
 
 // @f4 0x142c0b870
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSLightingShaderPropertyColorController {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSLightingShaderPropertyColorController()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSLightingShaderPropertyColorController

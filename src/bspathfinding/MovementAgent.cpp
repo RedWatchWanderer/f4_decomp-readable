@@ -117,13 +117,11 @@ void MovementAgent_Deactivate(MovementHandlerAgentPlayerControls*)
 }   // namespace ns_MovementAgent_Deactivate
 
 // @f4 0x1424e6d80
-namespace ns_MovementAgent_UnregisterWithController {
 class MovementAgent;
 
 void MovementAgent_UnregisterWithController(MovementAgent*)
 {
 }
-}   // namespace ns_MovementAgent_UnregisterWithController
 
 // @f4 0x1424e6d90
 namespace ns_MovementAgent_SaveGame {
@@ -900,7 +898,6 @@ UcharBSFixedStringEntry* UcharBSFixedStringEntryKernel::GetNewEntry(UcharBSFixed
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uchar_64
 
 // @f4 0x1424e78b0
-namespace ns_BSTScatterTableDefaultHashPolicy_unsigned_char_Hash {
 void BSCRC32_GenerateCRC(uint32_t* result, void* source, uint32_t first, uint32_t second);
 
 // Runs BSCRC32_GenerateCRC on the source with the arguments 1 and 0 and returns the 32-bit result it writes.
@@ -910,7 +907,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_unsigned_char_Hash(void* object, void*
     BSCRC32_GenerateCRC(&result, source, 1, 0);
     return result;
 }
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_unsigned_char_Hash
 
 // @f4 0x1424e7940
 namespace ns_BSTScatterTableKernel_NoOpFunctor_uchar_64 {

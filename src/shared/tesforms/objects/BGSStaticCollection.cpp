@@ -5496,7 +5496,6 @@ uint32_t Array::BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_Add(
 }   // namespace ns_BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_Add
 
 // @f4 0x140303cc0
-namespace ns_BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_Add {
 void* BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_Reserve(void*, void*);
 
 int BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_Add(void* apArg1, void* apArg2)
@@ -5510,7 +5509,6 @@ int BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_Add(void* apArg1, void*
     value--;
     return value;
 }
-}   // namespace ns_BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_Add
 
 // @f4 0x140303cf0
 namespace ns_BGSStaticCollection_RootFacade_HandleArray_AddHandle {
@@ -7870,7 +7868,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSStaticCollection()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSStaticCollection
 
 // @f4 0x1429c2710
-namespace ns_init_bCombineStaticCollectionArtOnClone {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -7891,7 +7888,6 @@ void InitINISetting_bCombineStaticCollectionArtOnClone_General()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_bCombineStaticCollectionArtOnClone);
 }
-}   // namespace ns_init_bCombineStaticCollectionArtOnClone
 
 // @f4 0x1429c2770
 namespace ns_init_bMergeSCOLHavokShapes {

@@ -96,14 +96,12 @@ __fastcall BSTweenerModifier::BSTweenerModifier(hkFinishLoadedObjectFlag flag) {
 }   // namespace ns_BSTweenerModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f763a0
-namespace ns_BSTweenerModifier_isValid {
 class BSTweenerModifier;
 
 bool BSTweenerModifier_isValid(const BSTweenerModifier*)
 {
     return true;
 }
-}   // namespace ns_BSTweenerModifier_isValid
 
 // @f4 0x141f763b0
 namespace ns_BSTweenerModifier_cloneNode {
@@ -166,12 +164,10 @@ extern "C" void BSTweenerModifier_activate(void* self, BSTweenerModifier_activat
 }   // namespace ns_BSTweenerModifier_activate
 
 // @f4 0x141f76450
-namespace ns_BSTweenerModifier_update {
 // Adds the delta to the float stored at offset 0xC0 of the modifier.
 void BSTweenerModifier_update(uint8_t* self, int unused, float delta) {
     ((fields::BSTweenerModifier *)self)->m_time = delta + ((fields::BSTweenerModifier *)self)->m_time;
 }
-}   // namespace ns_BSTweenerModifier_update
 
 // @f4 0x141f765f0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

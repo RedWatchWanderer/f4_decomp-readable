@@ -1153,14 +1153,12 @@ void WorkbenchMenuBase_UpdateOptimizedAutoBuildInv(Object* self)
 }   // namespace ns_WorkbenchMenuBase_UpdateOptimizedAutoBuildInv
 
 // @f4 0x140bec2f0
-namespace ns_WorkbenchMenuBase_BuildCanceled {
 class CookingMenu;
 
 // src: RTTI (slot 22 of CookingMenu's vtable, shared with 3 other vtables); the function's name is not known. It does nothing (an empty virtual function).
 void WorkbenchMenuBase_BuildCanceled(CookingMenu* object)
 {
 }
-}   // namespace ns_WorkbenchMenuBase_BuildCanceled
 
 // @f4 0x140bec300
 namespace ns_WorkbenchMenuBase_GetWorkbenchHasInventory {
@@ -1490,7 +1488,6 @@ bool WorkbenchMenuBase_lambda_c47276b8_operator_call(void* context, Entry** item
 }   // namespace ns_WorkbenchMenuBase_lambda_c47276b8_operator_call
 
 // @f4 0x140bec9c0
-namespace ns_WorkbenchMenuBase_lambda_c47276b8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1507,7 +1504,6 @@ bool WorkbenchMenuBase_lambda_c47276b8_helper_func_cdecl(ManagedObject* const& o
     }
     return true;
 }
-}   // namespace ns_WorkbenchMenuBase_lambda_c47276b8_helper_func_cdecl
 
 // @f4 0x140beca20
 namespace ns_WorkbenchMenuBase_lambda_7f2f6d94_operator_call {
@@ -1621,7 +1617,6 @@ bool WorkbenchMenuBase_lambda_a3da316f_operator_call(void*, void** handle)
 }   // namespace ns_WorkbenchMenuBase_lambda_a3da316f_operator_call
 
 // @f4 0x140becbb0
-namespace ns_WorkbenchMenuBase_lambda_a3da316f_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
@@ -1634,7 +1629,6 @@ bool WorkbenchMenuBase_lambda_a3da316f_helper_func_cdecl(EventSink* sink)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_WorkbenchMenuBase_lambda_a3da316f_helper_func_cdecl
 
 // @f4 0x140becc20
 namespace ns_BSTArray_Add_NiPointer_TESObjectREFR_PlayerCharacter {

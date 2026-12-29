@@ -1616,12 +1616,10 @@ void std_Func_impl_Do_call_lambda_d82ec403(Object* apArg1)
 }   // namespace ns_std_Func_impl_Do_call_lambda_d82ec403
 
 // @f4 0x141445ac0
-namespace ns_std_Callable_base_lambda_2836ae45_0_Get_BGSTESObjectREFRBindings {
 void* std_Callable_base_lambda_2836ae45_0_Get_BGSTESObjectREFRBindings(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_2836ae45_0_Get_BGSTESObjectREFRBindings
 
 // @f4 0x141445ad0
 namespace ns_std_Callable_base_lambda_2836ae45_0_Get_BGSTESObjectREFRBindings_2 {
@@ -1680,12 +1678,10 @@ void* std_Callable_base_lambda_d82ec403_0_Get_BGSTESObjectREFRBindings_2(void* v
 }   // namespace ns_std_Callable_base_lambda_d82ec403_0_Get_BGSTESObjectREFRBindings_2
 
 // @f4 0x141445b40
-namespace ns_std_Callable_base_lambda_cb557151_0_Get_BGSTESObjectREFRBindings {
 void* std_Callable_base_lambda_cb557151_0_Get_BGSTESObjectREFRBindings(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_cb557151_0_Get_BGSTESObjectREFRBindings
 
 // @f4 0x141445b50
 namespace ns_std_Callable_base_lambda_cb557151_0_Get_BGSTESObjectREFRBindings_2 {
@@ -2273,7 +2269,6 @@ void MovableFunction::std_Func_class_Resetm_ExtraDataList(MovableFunction&& sour
 }   // namespace ns_std_Func_class_Resetm_ExtraDataList
 
 // @f4 0x141446100
-namespace ns_std_Func_impl_Target_type_lambda_08aeb2b6 {
 // src: reasoned name
 
 extern unsigned char lambda_08aeb2b6_RTTI_Type_Descriptor[];
@@ -2282,7 +2277,6 @@ void* std_Func_impl_Target_type_lambda_08aeb2b6()
 {
     return lambda_08aeb2b6_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_08aeb2b6
 
 // @f4 0x141446110
 namespace ns_std_Func_impl_Target_type_lambda_2836ae45 {
@@ -2402,7 +2396,6 @@ void std_Func_class_Tidy_ExtraDataList(OwnerBlock239D* self)
 }   // namespace ns_std_Func_class_Tidy_ExtraDataList
 
 // @f4 0x1414461b0
-namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_2836ae45 {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2424,7 +2417,6 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_2836ae45(ScrapAllocator*, size_
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     return ScrapHeap_Allocate(heap, bytes, 8);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_2836ae45
 
 // @f4 0x141446200
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_ad0c2d3e {
@@ -2628,7 +2620,6 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_2836ae45(ScrapAllocator*, void
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_2836ae45
 
 // @f4 0x1414464c0
-namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_ad0c2d3e {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2649,7 +2640,6 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_ad0c2d3e(ScrapAllocator*, void
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     ScrapHeap_Deallocate(heap, block);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_ad0c2d3e
 
 // @f4 0x141446510
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_454aa4e7 {
@@ -2808,7 +2798,6 @@ void init_DEG_15_BGSTESObjectREFRBindings()
 }   // namespace ns_init_DEG_15_BGSTESObjectREFRBindings
 
 // @f4 0x142adbcf0
-namespace ns_init_DEG_1_BGSTESObjectREFRBindings {
 extern float DEG_TO_RAD_BGSTESObjectREFRBindings;
 extern float DEG_1_BGSTESObjectREFRBindings;
 
@@ -2816,7 +2805,6 @@ void init_DEG_1_BGSTESObjectREFRBindings()
 {
     DEG_1_BGSTESObjectREFRBindings = DEG_TO_RAD_BGSTESObjectREFRBindings;
 }
-}   // namespace ns_init_DEG_1_BGSTESObjectREFRBindings
 
 // @f4 0x142adbd10
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESObjectREFRBindings {
@@ -2897,7 +2885,6 @@ void init_GameScript_kFadeStatusLock()
 }   // namespace ns_init_GameScript_kFadeStatusLock
 
 // @f4 0x142adbe40
-namespace ns_init_GameScript_kItemsFading {
 extern unsigned char kItemsFading[];
 extern unsigned char kItemsFading_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -2911,7 +2898,6 @@ void init_GameScript_kItemsFading()
     BSTArrayBase_ctor(kItemsFading_iSize);
     atexit_atonexit(atexit_GameScript_kItemsFading);
 }
-}   // namespace ns_init_GameScript_kItemsFading
 
 // @f4 0x142adbe70
 namespace ns_init_GameScript_sAddItemFunctorFactory {
@@ -3014,7 +3000,6 @@ void init_GameScript_sDisableFunctorFactory()
 }   // namespace ns_init_GameScript_sDisableFunctorFactory
 
 // @f4 0x142adbfc0
-namespace ns_init_GameScript_sDropObjectFunctorFactory {
 extern unsigned char sDropObjectFunctorFactory[];
 void GameScript_DelayFunctorFactory_RegisterFactory(int, void*);
 void atexit_atonexit(void (*)());
@@ -3025,7 +3010,6 @@ void init_GameScript_sDropObjectFunctorFactory()
     GameScript_DelayFunctorFactory_RegisterFactory(0xc, sDropObjectFunctorFactory);
     atexit_atonexit(atexit_GameScript_sDropObjectFunctorFactory);
 }
-}   // namespace ns_init_GameScript_sDropObjectFunctorFactory
 
 // @f4 0x142adbff0
 namespace ns_init_GameScript_sDropRefFunctorFactory {
@@ -3128,7 +3112,6 @@ void init_GameScript_sMoveToOwnEditorLocFunctorFactory()
 }   // namespace ns_init_GameScript_sMoveToOwnEditorLocFunctorFactory
 
 // @f4 0x142adc140
-namespace ns_init_GameScript_sNonLatentDeleteFunctorFactory {
 extern unsigned char sNonLatentDeleteFunctorFactory[];
 void GameScript_DelayFunctorFactory_RegisterFactory(int, void*);
 void atexit_atonexit(void (*)());
@@ -3139,7 +3122,6 @@ void init_GameScript_sNonLatentDeleteFunctorFactory()
     GameScript_DelayFunctorFactory_RegisterFactory(9, sNonLatentDeleteFunctorFactory);
     atexit_atonexit(atexit_GameScript_sNonLatentDeleteFunctorFactory);
 }
-}   // namespace ns_init_GameScript_sNonLatentDeleteFunctorFactory
 
 // @f4 0x142adc170
 namespace ns_init_GameScript_sRemoveComponentFunctorFactory {
@@ -3242,7 +3224,6 @@ void init_GameScript_sSetPositionFunctorFactory()
 }   // namespace ns_init_GameScript_sSetPositionFunctorFactory
 
 // @f4 0x142adc2c0
-namespace ns_init_GameScript_sSetScaleFunctorFactory {
 extern unsigned char sSetScaleFunctorFactory[];
 void GameScript_DelayFunctorFactory_RegisterFactory(int, void*);
 void atexit_atonexit(void (*)());
@@ -3253,7 +3234,6 @@ void init_GameScript_sSetScaleFunctorFactory()
     GameScript_DelayFunctorFactory_RegisterFactory(0xb, sSetScaleFunctorFactory);
     atexit_atonexit(atexit_GameScript_sSetScaleFunctorFactory);
 }
-}   // namespace ns_init_GameScript_sSetScaleFunctorFactory
 
 // @f4 0x142adc2f0
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESObjectREFRBindings {
@@ -3361,7 +3341,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSTESObjectREFRBindings()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSTESObjectREFRBindings
 
 // @f4 0x142bfa6f0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTESObjectREFRBindings {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -3376,7 +3355,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTESObjectREFRBindings
 
 // @f4 0x142bfa7b0
 namespace ns_atexit_fMinPlayerMoveToDistForLoadScreen {
@@ -3936,14 +3914,12 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectREFRBindings() { BSFix
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectREFRBindings
 
 // @f4 0x142bfac80
-namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectREFRBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sUngroupedPropertyGroupNameC_BGSTESObjectREFRBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectREFRBindings() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BGSTESObjectREFRBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectREFRBindings
 
 // @f4 0x142bfac90
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSTESObjectREFRBindings {

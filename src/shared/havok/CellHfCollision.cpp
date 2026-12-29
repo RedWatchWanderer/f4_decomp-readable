@@ -2469,7 +2469,6 @@ void HavokReferenceOwner::Release()
 }   // namespace ns_hknpBodyCinfo_dtor
 
 // @f4 0x14005e930
-namespace ns_hknpCompositeShape_dtor {
 extern "C" {
     void hknpSparseCompactMap_unsigned_short_dtor(void* a);
     void* hknpShape_dtor(void* a);
@@ -2480,7 +2479,6 @@ void* hknpCompositeShape_dtor(char* self)
     hknpSparseCompactMap_unsigned_short_dtor(self + 0x30);
     return hknpShape_dtor(self);
 }
-}   // namespace ns_hknpCompositeShape_dtor
 
 // @f4 0x14005e950
 namespace ns_hknpConstraintCinfo_dtor {
@@ -2889,7 +2887,6 @@ LocalHkRefPtr& LocalHkRefPtr::Clear()
 }   // namespace ns_hkRefPtr_hkReferencedObject_scalar_deleting_dtor_CellHfCollision
 
 // @f4 0x14005ef20
-namespace ns_CellHfCollision_scalar_deleting_dtor {
 extern "C" {
 extern const uint8_t CellHfCollision_vftable;
 extern const uint8_t NiRefObject_vftable;
@@ -2920,7 +2917,6 @@ void* DestroyCellHfCollision(void* object, uint32_t flags)
 
     return object;
 }
-}   // namespace ns_CellHfCollision_scalar_deleting_dtor
 
 // @f4 0x14005efa0
 namespace ns_hknpMinMaxQuadTree_MinMaxLevel_scalar_deleting_dtor {

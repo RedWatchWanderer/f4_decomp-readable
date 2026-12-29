@@ -582,7 +582,6 @@ NiNode* BSConnectPoint::FindOrCreateNode(NiNode* apRoot, const BSFixedString& ar
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
 // @f4 0x141d68010
-namespace ns_BSConnectPoint_GetNewName {
 // BSConnectPoint::GetNewName  src: PDB 1.10.155
 
 
@@ -611,7 +610,6 @@ bool BSConnectPoint_GetNewName(const BSFixedString& base, const char* name, BSFi
     }
     return ok;
 }
-}   // namespace ns_BSConnectPoint_GetNewName
 
 // @f4 0x141d69ba0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")

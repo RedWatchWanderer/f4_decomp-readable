@@ -773,14 +773,12 @@ void CalmEffect_Start(CalmEffectView* effect)
 }   // namespace ns_CalmEffect_Start
 
 // @f4 0x140c883a0
-namespace ns_FrenzyEffect_GetTargetValue {
 extern float real_40400000;
 
 float FrenzyEffect_GetTargetValue()
 {
     return real_40400000;
 }
-}   // namespace ns_FrenzyEffect_GetTargetValue
 
 // @f4 0x140c883b0
 namespace ns_FrenzyEffect_Start {
@@ -1806,7 +1804,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TargetValueMo
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TargetValueModifierEffect
 
 // @f4 0x142a98f60
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TargetValueModifierEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TargetValueModifierEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1815,7 +1812,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TargetValueMod
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TargetValueModifierEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TargetValueModifierEffect
 
 // @f4 0x142a98f70
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TargetValueModifierEffect {
@@ -1922,7 +1918,6 @@ void init_demoralizeRegistrar()
 }   // namespace ns_init_demoralizeRegistrar
 
 // @f4 0x142a99070
-namespace ns_init_bhkConvert_fBS2HkScaleSC_TargetValueModifierEffect {
 extern float fHk2BSScaleSC_TargetValueModifierEffect;
 extern float fBS2HkScaleSC_TargetValueModifierEffect;
 
@@ -1931,7 +1926,6 @@ float init_bhkConvert_fBS2HkScaleSC_TargetValueModifierEffect()
     fBS2HkScaleSC_TargetValueModifierEffect = 1.0f / fHk2BSScaleSC_TargetValueModifierEffect;
     return 1.0f / fHk2BSScaleSC_TargetValueModifierEffect;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TargetValueModifierEffect
 
 // @f4 0x142a99090
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TargetValueModifierEffect {
@@ -2020,7 +2014,6 @@ void init_turnUndeadRegistrar()
 }   // namespace ns_init_turnUndeadRegistrar
 
 // @f4 0x142a991a0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_TargetValueModifierEffect {
 extern float fBS2HkScaleSC_TargetValueModifierEffect;
 extern float vBS2HkScaleSC_TargetValueModifierEffect;
 extern float vBS2HkScaleSC_m128_f32_1_TargetValueModifierEffect;
@@ -2032,7 +2025,6 @@ void init_bhkConvert_vBS2HkScaleSC_TargetValueModifierEffect()
 	vBS2HkScaleSC_m128_f32_1_TargetValueModifierEffect = fBS2HkScaleSC_TargetValueModifierEffect;
 	vBS2HkScaleSC_m128_f32_2_TargetValueModifierEffect = fBS2HkScaleSC_TargetValueModifierEffect;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TargetValueModifierEffect
 
 // @f4 0x142a991d0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TargetValueModifierEffect {

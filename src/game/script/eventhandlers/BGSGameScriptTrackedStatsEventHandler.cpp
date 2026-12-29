@@ -4833,7 +4833,6 @@ void init_bhkConvert_fBS2HkScaleSC_BGSGameScriptTrackedStatsEventHandler()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSGameScriptTrackedStatsEventHandler
 
 // @f4 0x142adedf0
-namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptTrackedStatsEventHandler {
 class BSFixedString;
 
 extern BSFixedString sBaseObjectNameC_BGSGameScriptTrackedStatsEventHandler;
@@ -4846,7 +4845,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptTrackedStatsEventHand
     BSFixedString_ctor_char(&sBaseObjectNameC_BGSGameScriptTrackedStatsEventHandler, "ScriptObject");
     atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptTrackedStatsEventHandler);
 }
-}   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptTrackedStatsEventHandler
 
 // @f4 0x142adee20
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptTrackedStatsEventHandler {

@@ -492,11 +492,9 @@ SettingT<INISettingCollection> bDebugCameraPathSelection("bDebugCameraPathSelect
 }   // namespace ns_init_bDebugCameraPathSelection
 
 // @f4 0x142b6b4f0
-namespace ns_atexit_bDebugCameraPathSelection {
 // src: PC_PDB_2019 0x1429cf5e0: bDebugCameraPathSelection. One definition, two functions: its dynamic initializer 0x1429cf5e0 and its atexit
 // destructor 0x142b6b4f0.
 SettingT<INISettingCollection> bDebugCameraPathSelection("bDebugCameraPathSelection:Camera", false);
-}   // namespace ns_atexit_bDebugCameraPathSelection
 
 // @f4 0x142b6b530
 namespace ns_atexit_sCameraPathFactory {

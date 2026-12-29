@@ -759,7 +759,6 @@ Object* BSTArray_BSPathingSolution_BSScrapArrayAllocator_ctor(Object* object, ui
 }   // namespace ns_BSTArray_BSPathingSolution_BSScrapArrayAllocator_ctor
 
 // @f4 0x140790000
-namespace ns_BSScrapArray_BSPathingSolution_dtor {
 extern void BSPathingSolution_dtor(void* elem);
 extern void BSScrapArrayAllocator_Deallocate(void* self);
 extern void BSTArrayBase_dtor(void* base);
@@ -783,7 +782,6 @@ void BSScrapArray_BSPathingSolution_dtor(void* self)
     }
     BSTArrayBase_dtor(base + 0x18);
 }
-}   // namespace ns_BSScrapArray_BSPathingSolution_dtor
 
 // @f4 0x140790060
 namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_dtor {
@@ -1577,7 +1575,6 @@ uint8_t BSPathingStream_Trait_Write_BSPathingLocation(void* dst, uint8_t* arr)
 }   // namespace ns_BSPathingStream_Trait_Write_BSPathingLocation
 
 // @f4 0x142a65ea0
-namespace ns_init_DEG_15_PathingRequestClosestGoal {
 extern float DEG_1_PathingRequestClosestGoal;
 extern float DEG_15_PathingRequestClosestGoal;
 
@@ -1586,7 +1583,6 @@ void init_DEG_15_PathingRequestClosestGoal()
 {
     DEG_15_PathingRequestClosestGoal = DEG_1_PathingRequestClosestGoal * 15.0f;
 }
-}   // namespace ns_init_DEG_15_PathingRequestClosestGoal
 
 // @f4 0x142a65ec0
 namespace ns_init_DEG_1_PathingRequestClosestGoal {
@@ -1640,7 +1636,6 @@ void init_autoRegisterPathingRequestClosestGoal()
 }   // namespace ns_init_autoRegisterPathingRequestClosestGoal
 
 // @f4 0x142a65f80
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathingRequestClosestGoal {
 extern float DEG_15_PathingRequestClosestGoal;
 extern float fMaxAngleToConsiderForwardC_PathingRequestClosestGoal;
 
@@ -1648,7 +1643,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PathingRequestClosestGo
 {
     fMaxAngleToConsiderForwardC_PathingRequestClosestGoal = DEG_15_PathingRequestClosestGoal;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathingRequestClosestGoal
 
 // @f4 0x142a65fa0
 namespace ns_init_Movement_Constants_fSmallAngleS_PathingRequestClosestGoal {
@@ -1686,7 +1680,6 @@ void atexit_autoRegisterPathBuilderClosestGoal()
 }   // namespace ns_atexit_autoRegisterPathBuilderClosestGoal
 
 // @f4 0x142bbe360
-namespace ns_atexit_autoRegisterPathingRequestClosestGoal {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_BSPathingRequest_vftable;
@@ -1696,4 +1689,3 @@ void atexit_autoRegisterPathingRequestClosestGoal()
 {
     autoRegisterPathingRequestClosestGoal = &IBSTCreator_BSPathingRequest_vftable;
 }
-}   // namespace ns_atexit_autoRegisterPathingRequestClosestGoal

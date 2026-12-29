@@ -142,7 +142,6 @@ void FOIslandActivationListener_AddToWorld(bhkWorld* apWorld)
 }   // namespace ns_FOIslandActivationListener_AddToWorld
 
 // @f4 0x1406322d0
-namespace ns_FOIslandActivationListener_lambda_c8eeca76_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* apObject);
 
 int FOIslandActivationListener_lambda_c8eeca76_operator_call(void** appObject)
@@ -150,7 +149,6 @@ int FOIslandActivationListener_lambda_c8eeca76_operator_call(void** appObject)
 	BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*appObject);
 	return 1;
 }
-}   // namespace ns_FOIslandActivationListener_lambda_c8eeca76_operator_call
 
 // @f4 0x140632300
 namespace ns_FOIslandActivationListener_lambda_b2d8878c_operator_call {
@@ -698,7 +696,6 @@ namespace FOIslandActivationListener
 }   // namespace ns_FOIslandActivationListener_ReferenceDeactivated
 
 // @f4 0x1406329a0
-namespace ns_FOIslandActivationListener_lambda_6675c7e1_operator_call {
 uint64_t bhkNPCollisionObject_IsActive(uint64_t);
 
 bool FOIslandActivationListener_lambda_6675c7e1_operator_call(uint64_t self, uint64_t apColObj)
@@ -710,7 +707,6 @@ bool FOIslandActivationListener_lambda_6675c7e1_operator_call(uint64_t self, uin
     const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value4);
     return value5 == static_cast<uint8_t>(0);
 }
-}   // namespace ns_FOIslandActivationListener_lambda_6675c7e1_operator_call
 
 // @f4 0x1406329f0
 namespace ns_FOIslandActivationListener_lambda_719bdeb7_operator_call {
@@ -727,7 +723,6 @@ bool FOIslandActivationListener_lambda_719bdeb7_operator_call(uint32_t* key, uin
 }   // namespace ns_FOIslandActivationListener_lambda_719bdeb7_operator_call
 
 // @f4 0x140632a70
-namespace ns_FOIslandActivationListener_lambda_b3e6d007_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -740,7 +735,6 @@ bool FOIslandActivationListener_lambda_b3e6d007_operator_call(const uint32_t& ke
     }
     return false;
 }
-}   // namespace ns_FOIslandActivationListener_lambda_b3e6d007_operator_call
 
 // @f4 0x140632b40
 namespace ns_FOIslandActivationListener_lambda_83319cae_operator_call {
@@ -791,7 +785,6 @@ bool FOIslandActivationListener_lambda_83319cae_helper_func_cdecl(ManagedObject*
 }   // namespace ns_FOIslandActivationListener_lambda_83319cae_helper_func_cdecl
 
 // @f4 0x140632c10
-namespace ns_FOIslandActivationListener_lambda_bd5e99aa_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -800,7 +793,6 @@ bool FOIslandActivationListener_lambda_bd5e99aa_operator_call(void*, void* entry
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_FOIslandActivationListener_lambda_bd5e99aa_operator_call
 
 // @f4 0x140632c30
 namespace ns_FOIslandActivationListener_lambda_bd5e99aa_helper_func_cdecl {
@@ -817,7 +809,6 @@ bool FOIslandActivationListener_lambda_bd5e99aa_helper_func_cdecl(void* const& i
 }   // namespace ns_FOIslandActivationListener_lambda_bd5e99aa_helper_func_cdecl
 
 // @f4 0x140632ca0
-namespace ns_FOIslandActivationListener_lambda_5de84b91_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -830,7 +821,6 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry
     }
     return 1;
 }
-}   // namespace ns_FOIslandActivationListener_lambda_5de84b91_operator_call
 
 // @f4 0x140632ce0
 namespace ns_FOIslandActivationListener_lambda_e1f805ad_operator_call {
@@ -1089,7 +1079,6 @@ hkSignal2<hknpWorld*, hknpBodyId>::Slot* hkSignal2<hknpWorld*, hknpBodyId>::subs
 }   // namespace ns_hkSignal2_hknpWorld_hknpBodyId_subscribe_void_cdecl_hknpWorld_hknpBodyId
 
 // @f4 0x140632f00
-namespace ns_hkSignal2_unsubscribe_hknpEventHandlerInput_hknpEvent {
 void hkSignal_unsubscribeInternal(void* object, void* result, void* context, uint64_t* value, int count);
 
 void* hkSignal2_unsubscribe_hknpEventHandlerInput_hknpEvent(void* object, void* result, uint64_t value)
@@ -1097,7 +1086,6 @@ void* hkSignal2_unsubscribe_hknpEventHandlerInput_hknpEvent(void* object, void* 
     hkSignal_unsubscribeInternal(object, result, 0, &value, 8);
     return result;
 }
-}   // namespace ns_hkSignal2_unsubscribe_hknpEventHandlerInput_hknpEvent
 
 // @f4 0x140632f30
 namespace ns_hkSignal2_unsubscribe_hknpWorld {
@@ -1359,7 +1347,6 @@ int hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyId_matchMethod(Object* obj
 }   // namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyId_matchMethod
 
 // @f4 0x1429d9200
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOIslandActivationListener {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOIslandActivationListener();
 int atexit_atonexit(void (*callback)());
@@ -1376,7 +1363,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOIsla
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOIslandActivationListener);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOIslandActivationListener
 
 // @f4 0x1429d9230
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FOIslandActivationListener {
@@ -1389,14 +1375,12 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FOIslandActivationListener
 
 // @f4 0x1429d9240
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOIslandActivationListener {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOIslandActivationListener;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOIslandActivationListener(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOIslandActivationListener);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOIslandActivationListener
 
 // @f4 0x1429d9250
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FOIslandActivationListener {
@@ -1409,14 +1393,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FOIsla
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FOIslandActivationListener
 
 // @f4 0x1429d9260
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOIslandActivationListener {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOIslandActivationListener;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOIslandActivationListener(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOIslandActivationListener);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOIslandActivationListener
 
 // @f4 0x1429d9270
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FOIslandActivationListener {
@@ -1429,14 +1411,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FOIslandActivation
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FOIslandActivationListener
 
 // @f4 0x1429d9280
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FOIslandActivationListener {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FOIslandActivationListener;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FOIslandActivationListener(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FOIslandActivationListener);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FOIslandActivationListener
 
 // @f4 0x1429d9290
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOIslandActivationListener {
@@ -1449,7 +1429,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOIslandActivationLis
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOIslandActivationListener
 
 // @f4 0x1429d92a0
-namespace ns_init_DEG_15_FOIslandActivationListener {
 extern float DEG_1_FOIslandActivationListener;
 extern float real_41700000;
 extern float DEG_15_FOIslandActivationListener;
@@ -1458,7 +1437,6 @@ void init_DEG_15_FOIslandActivationListener()
 {
     DEG_15_FOIslandActivationListener = real_41700000 * DEG_1_FOIslandActivationListener;
 }
-}   // namespace ns_init_DEG_15_FOIslandActivationListener
 
 // @f4 0x1429d92c0
 namespace ns_init_DEG_1_FOIslandActivationListener {
@@ -1472,7 +1450,6 @@ void init_DEG_1_FOIslandActivationListener()
 }   // namespace ns_init_DEG_1_FOIslandActivationListener
 
 // @f4 0x1429d92e0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FOIslandActivationListener {
 extern unsigned char EmptyIdentifierSC_FOIslandActivationListener[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1480,7 +1457,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_FOIslandActivationListener()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_FOIslandActivationListener, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FOIslandActivationListener
 
 // @f4 0x1429d92f0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_FOIslandActivationListener {
@@ -1495,7 +1471,6 @@ float init_bhkConvert_fBS2HkScaleSC_FOIslandActivationListener()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_FOIslandActivationListener
 
 // @f4 0x1429d9310
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_FOIslandActivationListener {
 extern float DEG_15_FOIslandActivationListener;
 extern float fMaxAngleToConsiderForwardC_FOIslandActivationListener;
 
@@ -1503,7 +1478,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_FOIslandActivationListe
 {
     fMaxAngleToConsiderForwardC_FOIslandActivationListener = DEG_15_FOIslandActivationListener;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_FOIslandActivationListener
 
 // @f4 0x1429d9330
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_FOIslandActivationListener {
@@ -1517,7 +1491,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_FOIslandActivationListener
 
 // @f4 0x1429d9350
-namespace ns_init_Movement_Constants_fSmallAngleS_FOIslandActivationListener {
 extern float DEG_1_FOIslandActivationListener;
 extern float fSmallAngleS_FOIslandActivationListener;
 
@@ -1525,7 +1498,6 @@ void init_Movement_Constants_fSmallAngleS_FOIslandActivationListener()
 {
     fSmallAngleS_FOIslandActivationListener = DEG_1_FOIslandActivationListener;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_FOIslandActivationListener
 
 // @f4 0x1429d9370
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_FOIslandActivationListener {
@@ -1539,7 +1511,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_FOIslandActivationListener()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_FOIslandActivationListener
 
 // @f4 0x1429d9390
-namespace ns_init_bhkConvert_vBS2HkScaleSC_FOIslandActivationListener {
 extern float fBS2HkScaleSC_FOIslandActivationListener;
 extern float vBS2HkScaleSC_FOIslandActivationListener;
 extern float vBS2HkScaleSC_m128_f32_1_FOIslandActivationListener;
@@ -1551,7 +1522,6 @@ void init_bhkConvert_vBS2HkScaleSC_FOIslandActivationListener()
 	vBS2HkScaleSC_m128_f32_1_FOIslandActivationListener = fBS2HkScaleSC_FOIslandActivationListener;
 	vBS2HkScaleSC_m128_f32_2_FOIslandActivationListener = fBS2HkScaleSC_FOIslandActivationListener;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_FOIslandActivationListener
 
 // @f4 0x1429d93c0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_FOIslandActivationListener {
@@ -1569,7 +1539,6 @@ void init_bhkConvert_vHk2BSScaleSC_FOIslandActivationListener()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_FOIslandActivationListener
 
 // @f4 0x142b70190
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOIslandActivationListener {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1584,7 +1553,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOIslandActivationListener
 
 // @f4 0x142b701f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOIslandActivationListener {
@@ -1596,13 +1564,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOIslandAct
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOIslandActivationListener
 
 // @f4 0x142b70200
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FOIslandActivationListener {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FOIslandActivationListener()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FOIslandActivationListener
 
 // @f4 0x142b70210
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOIslandActivationListener {
@@ -1614,13 +1580,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOIslandActi
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOIslandActivationListener
 
 // @f4 0x142b70220
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FOIslandActivationListener {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FOIslandActivationListener()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FOIslandActivationListener
 
 // @f4 0x142b70230
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FOIslandActivationListener {
@@ -1632,10 +1596,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FOIslandActiva
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FOIslandActivationListener
 
 // @f4 0x142b70240
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOIslandActivationListener {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOIslandActivationListener()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOIslandActivationListener

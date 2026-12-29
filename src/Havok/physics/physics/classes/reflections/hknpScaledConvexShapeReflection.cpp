@@ -67,7 +67,6 @@ void* getVtablehknpScaledConvexShape()
 }   // namespace ns_getVtablehknpScaledConvexShape
 
 // @f4 0x141defc80
-namespace ns_finishLoadedObjecthknpScaledConvexShapeBase {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpScaledConvexShapeBase_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -77,7 +76,6 @@ void finishLoadedObjecthknpScaledConvexShapeBase(void* apThis)
 	if (apThis)
 		hknpScaledConvexShapeBase_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthknpScaledConvexShapeBase
 
 // @f4 0x141defca0
 namespace ns_cleanupLoadedObjecthknpScaledConvexShapeBase {
@@ -138,7 +136,6 @@ void init_hknpScaledConvexShapeBaseClass()
 }   // namespace ns_init_hknpScaledConvexShapeBaseClass
 
 // @f4 0x142b056a0
-namespace ns_init_hknpScaledConvexShapeBaseTypeInfo {
 extern const char* hknpScaledConvexShapeBaseTypeInfo;
 extern const char* hknpScaledConvexShapeBaseTypeInfo_m_scopedName;
 extern void* hknpScaledConvexShapeBaseTypeInfo_m_finishLoadedObjectFunction;
@@ -159,7 +156,6 @@ void init_hknpScaledConvexShapeBaseTypeInfo()
 	hknpScaledConvexShapeBaseTypeInfo_m_vtable = pType;
 	hknpScaledConvexShapeBaseTypeInfo_m_size = 0x60;
 }
-}   // namespace ns_init_hknpScaledConvexShapeBaseTypeInfo
 
 // @f4 0x142b05700
 namespace ns_init_hknpScaledConvexShapeClass {
@@ -187,7 +183,6 @@ void init_hknpScaledConvexShapeClass()
 }   // namespace ns_init_hknpScaledConvexShapeClass
 
 // @f4 0x142b05770
-namespace ns_init_hknpScaledConvexShapeTypeInfo {
 extern hkTypeInfo hknpScaledConvexShapeTypeInfo;
 const void* getVtablehknpScaledConvexShape();
 void finishLoadedObjecthknpScaledConvexShape(void* object, int finishing);
@@ -204,4 +199,3 @@ void InitTypeInfo_hknpScaledConvexShape()
     hknpScaledConvexShapeTypeInfo.vtable = vtable;
     hknpScaledConvexShapeTypeInfo.size = 0x70;
 }
-}   // namespace ns_init_hknpScaledConvexShapeTypeInfo

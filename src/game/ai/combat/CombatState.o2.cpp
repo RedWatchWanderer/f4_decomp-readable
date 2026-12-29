@@ -37,7 +37,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatState
 
 // @f4 0x142aba780
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatState {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatState();
 
@@ -45,7 +44,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatState()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatState
 
 // @f4 0x142aba790
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatState {
@@ -59,7 +57,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatState()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatState
 
 // @f4 0x142aba7a0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatState {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatState();
 
@@ -67,7 +64,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatState()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatState
 
 // @f4 0x142aba7b0
 namespace ns_init_CombatEventT_CombatNewThreatEvent_uiEventID_CombatState {
@@ -86,7 +82,6 @@ extern "C" uint32_t init_CombatEventT_CombatNewThreatEvent_uiEventID_CombatState
 }   // namespace ns_init_CombatEventT_CombatNewThreatEvent_uiEventID_CombatState
 
 // @f4 0x142aba7d0
-namespace ns_init_CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID_CombatState {
 extern "C" uint32_t CombatEvent_GenerateEventID_uiEventTypeCounter;
 extern "C" uint32_t CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;
 
@@ -99,7 +94,6 @@ extern "C" uint32_t init_CombatEventT_CombatUnreachableTargetAddedEvent_uiEventI
 
     return value;
 }
-}   // namespace ns_init_CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID_CombatState
 
 // @f4 0x142aba7f0
 namespace ns_init_CombatDisarmedTimeStampKey {
@@ -129,7 +123,6 @@ int init_CombatDisarmedTimeStampKey() {
 }   // namespace ns_init_CombatDisarmedTimeStampKey
 
 // @f4 0x142aba870
-namespace ns_init_DEG_15_CombatState {
 extern float DEG_1_CombatState;
 extern float DEG_15_CombatState;
 
@@ -138,7 +131,6 @@ void init_DEG_15_CombatState()
 {
     DEG_15_CombatState = DEG_1_CombatState * 15.0f;
 }
-}   // namespace ns_init_DEG_15_CombatState
 
 // @f4 0x142aba890
 namespace ns_init_DEG_1_CombatState {
@@ -152,7 +144,6 @@ void init_DEG_1_CombatState()
 }   // namespace ns_init_DEG_1_CombatState
 
 // @f4 0x142aba8b0
-namespace ns_init_DEG_45_CombatState {
 extern float DEG_1_CombatState;
 extern float DEG_45_CombatState;
 
@@ -161,7 +152,6 @@ void init_DEG_45_CombatState()
 {
     DEG_45_CombatState = DEG_1_CombatState * 45.0f;
 }
-}   // namespace ns_init_DEG_45_CombatState
 
 // @f4 0x142aba8d0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatState {
@@ -175,7 +165,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatState()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatState
 
 // @f4 0x142aba8e0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatState {
 extern float fHk2BSScaleSC_CombatState;
 extern float fBS2HkScaleSC_CombatState;
 
@@ -184,7 +173,6 @@ void init_bhkConvert_fBS2HkScaleSC_CombatState()
 {
     fBS2HkScaleSC_CombatState = 1.0f / fHk2BSScaleSC_CombatState;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatState
 
 // @f4 0x142aba900
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatState {
@@ -198,7 +186,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatState()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatState
 
 // @f4 0x142aba920
-namespace ns_init_Movement_Constants_fSmallAngleS_CombatState {
 extern float DEG_1_CombatState;
 extern float fSmallAngleS_CombatState;
 
@@ -206,7 +193,6 @@ void init_Movement_Constants_fSmallAngleS_CombatState()
 {
     fSmallAngleS_CombatState = DEG_1_CombatState;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatState
 
 // @f4 0x142aba940
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatState {
@@ -220,7 +206,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatState()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatState
 
 // @f4 0x142aba960
-namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatState {
 extern float fBS2HkScaleSC_CombatState;
 extern float vBS2HkScaleSC_CombatState;
 extern float vBS2HkScaleSC_m128_f32_1_CombatState;
@@ -232,7 +217,6 @@ void init_bhkConvert_vBS2HkScaleSC_CombatState()
 	vBS2HkScaleSC_m128_f32_1_CombatState = fBS2HkScaleSC_CombatState;
 	vBS2HkScaleSC_m128_f32_2_CombatState = fBS2HkScaleSC_CombatState;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatState
 
 // @f4 0x142aba990
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatState {
@@ -250,7 +234,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatState()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatState
 
 // @f4 0x142beac10
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatState {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -265,7 +248,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatState
 
 // @f4 0x142beac70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatState {
@@ -277,13 +259,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatState
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatState
 
 // @f4 0x142beac80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatState {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatState()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatState
 
 // @f4 0x142beac90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatState {
@@ -295,11 +275,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatState()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatState
 
 // @f4 0x142beaca0
-namespace ns_atexit_CombatDisarmedTimeStampKey {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char CombatDisarmedTimeStampKey;
 void CombatBlackboardMemberBase_dtor(void *object);
 
 void atexit_CombatDisarmedTimeStampKey() { CombatBlackboardMemberBase_dtor(&CombatDisarmedTimeStampKey); }
-}   // namespace ns_atexit_CombatDisarmedTimeStampKey

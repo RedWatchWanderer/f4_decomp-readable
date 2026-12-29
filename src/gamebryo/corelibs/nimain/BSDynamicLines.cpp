@@ -168,7 +168,6 @@ void BSDynamicLines_LinkObject(void)
 }   // namespace ns_BSDynamicLines_LinkObject
 
 // @f4 0x142976b00
-namespace ns_BSDynamicLines_RegisterStreamables {
 void BSGeometry_RegisterStreamables();
 
 void BSDynamicLines_RegisterStreamables(void)
@@ -176,7 +175,6 @@ void BSDynamicLines_RegisterStreamables(void)
     BSGeometry_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSDynamicLines_RegisterStreamables
 
 // @f4 0x142976b10
 namespace ns_BSDynamicLines_SaveBinary {
@@ -572,7 +570,6 @@ BSDynamicLines* BSDynamicLines::BSDynamicLines_scalar_deleting_dtor(unsigned fla
 }   // namespace ns_BSDynamicLines_scalar_deleting_dtor
 
 // @f4 0x142977140
-namespace ns_BSDynamicLines_GetRTTI {
 class NiRTTI;
 class BSDynamicLines;
 extern const NiRTTI BSDynamicLines_ms_RTTI;
@@ -582,7 +579,6 @@ const NiRTTI* BSDynamicLines_GetRTTI(const BSDynamicLines*)
 {
     return &BSDynamicLines_ms_RTTI;
 }
-}   // namespace ns_BSDynamicLines_GetRTTI
 
 // @f4 0x142b514e0
 namespace ns_init_BSDynamicLines_ms_RTTI {

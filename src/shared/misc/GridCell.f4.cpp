@@ -425,11 +425,9 @@ SettingT<INISettingCollection> bProgressiveCellAttach("bProgressiveCellAttach:Ge
 }   // namespace ns_init_bProgressiveCellAttach
 
 // @f4 0x1429b21f0
-namespace ns_init_bProgressiveCellDetach {
 // src: PC_PDB_2019 0x1429b21f0: bProgressiveCellDetach. One definition, two functions: its dynamic initializer 0x1429b21f0 and its atexit
 // destructor 0x142b5a970.
 SettingT<INISettingCollection> bProgressiveCellDetach("bProgressiveCellDetach:General", false);
-}   // namespace ns_init_bProgressiveCellDetach
 
 // @f4 0x1429b22d0
 namespace ns_init_uGridsToLoad {
@@ -439,11 +437,9 @@ SettingT<INIPrefSettingCollection> uGridsToLoad("uGridsToLoad:General", 5u);
 }   // namespace ns_init_uGridsToLoad
 
 // @f4 0x142b5a930
-namespace ns_atexit_bProgressiveCellAttach {
 // src: PC_PDB_2019 0x1429b2190: bProgressiveCellAttach. One definition, two functions: its dynamic initializer 0x1429b2190 and its atexit
 // destructor 0x142b5a930.
 SettingT<INISettingCollection> bProgressiveCellAttach("bProgressiveCellAttach:General", false);
-}   // namespace ns_atexit_bProgressiveCellAttach
 
 // @f4 0x142b5a970
 namespace ns_atexit_bProgressiveCellDetach {
@@ -453,8 +449,6 @@ SettingT<INISettingCollection> bProgressiveCellDetach("bProgressiveCellDetach:Ge
 }   // namespace ns_atexit_bProgressiveCellDetach
 
 // @f4 0x142b5a9f0
-namespace ns_atexit_uGridsToLoad {
 // src: PC_PDB_2019 0x1429b22d0: uGridsToLoad. One definition, two functions: its dynamic initializer 0x1429b22d0 and its atexit
 // destructor 0x142b5a9f0.
 SettingT<INIPrefSettingCollection> uGridsToLoad("uGridsToLoad:General", 5u);
-}   // namespace ns_atexit_uGridsToLoad

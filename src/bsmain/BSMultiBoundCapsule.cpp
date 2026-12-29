@@ -144,7 +144,6 @@ void BSMultiBoundCapsule_LinkObject(void)
 }   // namespace ns_BSMultiBoundCapsule_LinkObject
 
 // @f4 0x141cfd1e0
-namespace ns_BSMultiBoundCapsule_RegisterStreamables {
 unsigned char BSMultiBoundShape_RegisterStreamables();
 
 bool BSMultiBoundCapsule_RegisterStreamables()
@@ -152,7 +151,6 @@ bool BSMultiBoundCapsule_RegisterStreamables()
     unsigned char result = BSMultiBoundShape_RegisterStreamables();
     return result != 0;
 }
-}   // namespace ns_BSMultiBoundCapsule_RegisterStreamables
 
 // @f4 0x141cfd200
 namespace ns_BSMultiBoundCapsule_SaveBinary {
@@ -230,14 +228,12 @@ ConstructedObject* BSMultiBoundCapsule_ctor(ConstructedObject* object)
 }   // namespace ns_BSMultiBoundCapsule_ctor
 
 // @f4 0x141cfd390
-namespace ns_BSMultiBoundCapsule_QType {
 class BSMultiBoundCapsule;
 
 unsigned int BSMultiBoundCapsule_QType(const BSMultiBoundCapsule*)
 {
     return 0x4u;
 }
-}   // namespace ns_BSMultiBoundCapsule_QType
 
 // @f4 0x141cfd3a0
 namespace ns_BSMultiBoundCapsule_CheckBound_NiBound {
@@ -310,14 +306,12 @@ int BSMultiBoundCapsule_CheckBound_BSMultiBound(void* unused, const Object* obje
 }   // namespace ns_BSMultiBoundCapsule_CheckBound_BSMultiBound
 
 // @f4 0x141cfd3d0
-namespace ns_BSMultiBoundCapsule_WithinFrustum {
 class BSMultiBoundCapsule;
 
 bool BSMultiBoundCapsule_WithinFrustum(const BSMultiBoundCapsule*)
 {
     return false;
 }
-}   // namespace ns_BSMultiBoundCapsule_WithinFrustum
 
 // @f4 0x141cfd3e0
 namespace ns_BSMultiBoundCapsule_CompletelyWithinFrustum {
@@ -330,13 +324,11 @@ bool BSMultiBoundCapsule_CompletelyWithinFrustum(const BSMultiBoundCapsule*)
 }   // namespace ns_BSMultiBoundCapsule_CompletelyWithinFrustum
 
 // @f4 0x141cfd3f0
-namespace ns_BSMultiBoundCapsule_GetNiBound {
 class BSMultiBoundCapsule;
 
 void BSMultiBoundCapsule_GetNiBound(BSMultiBoundCapsule*)
 {
 }
-}   // namespace ns_BSMultiBoundCapsule_GetNiBound
 
 // @f4 0x141cfd400
 namespace ns_CreateNS_BSMultiBoundCapsule_Create {
@@ -394,7 +386,6 @@ void* DeleteBSMultiBoundCapsule(void* object, uint32_t flags) {
 }   // namespace ns_BSMultiBoundCapsule_scalar_deleting_dtor
 
 // @f4 0x141cfd4f0
-namespace ns_BSMultiBoundCapsule_GetRTTI {
 class NiRTTI;
 class BSMultiBoundCapsule;
 extern const NiRTTI BSMultiBoundCapsule_ms_RTTI;
@@ -404,7 +395,6 @@ const NiRTTI* BSMultiBoundCapsule_GetRTTI(const BSMultiBoundCapsule*)
 {
     return &BSMultiBoundCapsule_ms_RTTI;
 }
-}   // namespace ns_BSMultiBoundCapsule_GetRTTI
 
 // @f4 0x141cfd500
 namespace ns_BSMultiBoundCapsule_QMultiBoundRadius {
@@ -417,14 +407,12 @@ float BSMultiBoundCapsule_QMultiBoundRadius(void* self, void* a2)
 }   // namespace ns_BSMultiBoundCapsule_QMultiBoundRadius
 
 // @f4 0x141cfd510
-namespace ns_BSMultiBoundCapsule_QPointA {
 // lea rax, [rcx + 0x18]. // src: reasoned name
 
 void* BSMultiBoundCapsule_QPointA(void* self)
 {
     return (char*)self + 0x18;
 }
-}   // namespace ns_BSMultiBoundCapsule_QPointA
 
 // @f4 0x141cfd520
 namespace ns_BSMultiBoundCapsule_QPointB {
@@ -437,14 +425,12 @@ void* BSMultiBoundCapsule_QPointB(void* self)
 }   // namespace ns_BSMultiBoundCapsule_QPointB
 
 // @f4 0x141cfd530
-namespace ns_BSMultiBoundCapsule_QRadius {
 // movss xmm0, dword ptr [rcx + 0x30]. // src: reasoned name
 
 float BSMultiBoundCapsule_QRadius(void* self, void* a2)
 {
     return ((fields::BSMultiBoundCapsule *)self)->Radius;
 }
-}   // namespace ns_BSMultiBoundCapsule_QRadius
 
 // @f4 0x141cfd540
 namespace ns_BSMultiBoundCapsule_SetPointA {
@@ -490,14 +476,12 @@ void BSMultiBoundCapsule_SetPointB(void* self, const void* src)
 }   // namespace ns_BSMultiBoundCapsule_SetPointB
 
 // @f4 0x141cfd580
-namespace ns_BSMultiBoundCapsule_SetRadius {
 // movss dword ptr [rcx + 0x30], xmm1. // src: reasoned name
 
 void BSMultiBoundCapsule_SetRadius(void* self, float afRadius)
 {
     ((fields::BSMultiBoundCapsule *)self)->Radius = afRadius;
 }
-}   // namespace ns_BSMultiBoundCapsule_SetRadius
 
 // @f4 0x142af5960
 namespace ns_init_BSMultiBoundCapsule_ms_RTTI {

@@ -40,7 +40,6 @@ extern "C" void GetSinAndReciprocalFromSetting(void* self, float* outSin, float*
 }   // namespace ns_GetSinAndReciprocalFromSetting
 
 // @f4 0x1409bdfd0
-namespace ns_UpdateEyeUpMaximumAngleConstants {
 extern "C" float sinf_2(float x);
 
 extern "C" float DEG_TO_RAD_EyeTracking;
@@ -59,7 +58,6 @@ extern "C" void UpdateEyeUpMaximumAngleConstants(void* self)
         fSinEyeUpMaximumAngleRecip = 0.0f;
     }
 }
-}   // namespace ns_UpdateEyeUpMaximumAngleConstants
 
 // @f4 0x1409be030
 namespace ns_UpdateEyeDownMaximumAngleConstants {

@@ -7,7 +7,6 @@
 #include <cstdint>
 
 // @f4 0x141de9810
-namespace ns_finishLoadedObjecthkcdPlanarGeometryPolygonCollection {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkcdPlanarGeometryPolygonCollection_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -17,7 +16,6 @@ void finishLoadedObjecthkcdPlanarGeometryPolygonCollection(void* apThis)
 	if (apThis)
 		hkcdPlanarGeometryPolygonCollection_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkcdPlanarGeometryPolygonCollection
 
 // @f4 0x141de9830
 namespace ns_cleanupLoadedObjecthkcdPlanarGeometryPolygonCollection {
@@ -49,7 +47,6 @@ void* getVtablehkcdPlanarGeometryPolygonCollection()
 }   // namespace ns_getVtablehkcdPlanarGeometryPolygonCollection
 
 // @f4 0x142b01830
-namespace ns_init_hkcdPlanarGeometryPolygonCollectionClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -69,7 +66,6 @@ void init_hkcdPlanarGeometryPolygonCollectionClass()
     hkClass_ctor(&hkcdPlanarGeometryPolygonCollectionClass, "hkcdPlanarGeometryPolygonCollection", &hkcdPlanarGeometryPrimitivesCollection28Class, 0xd90,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdPlanarGeometryPolygonCollectionClass
 
 // @f4 0x142b01890
 namespace ns_init_hkcdPlanarGeometryPolygonCollectionTypeInfo {

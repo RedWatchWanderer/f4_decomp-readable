@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x142ae7e90
-namespace ns_init_hkaAnimatedReferenceFrameClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -22,4 +21,3 @@ void init_hkaAnimatedReferenceFrameClass()
     hkClass_ctor(hkaAnimatedReferenceFrameClass, "hkaAnimatedReferenceFrame", hkReferencedObjectClass_2, 24,
                   0, 0, hkaAnimatedReferenceFrameEnums, 1, hkaAnimatedReferenceFrameClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkaAnimatedReferenceFrameClass

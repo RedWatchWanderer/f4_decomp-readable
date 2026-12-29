@@ -195,7 +195,6 @@ void* BSAssignVariablesModifier_cloneNode(const LocalBSAssignVariablesModifier* 
 }   // namespace ns_BSAssignVariablesModifier_cloneNode
 
 // @f4 0x141f5cf90
-namespace ns_BSAssignVariablesModifier_activate {
 void BSAssignVariablesModifier_activate(int64_t self)
 
 {
@@ -255,10 +254,8 @@ void BSAssignVariablesModifier_activate(int64_t self)
   return;
 
 }
-}   // namespace ns_BSAssignVariablesModifier_activate
 
 // @f4 0x141f5d0b0
-namespace ns_BSAssignVariablesModifier_ctor_2 {
 extern uint8_t hkbModifier_vftable[];
 extern uint8_t BSAssignVariablesModifier_vftable[];
 void hkbNode_ctor();
@@ -320,7 +317,6 @@ uint64_t * BSAssignVariablesModifier_ctor_2(uint64_t *self,int64_t arCopy)
   *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_intValue4 = *(uint32_t *)(arCopy + 0x114);
   return self;
 }
-}   // namespace ns_BSAssignVariablesModifier_ctor_2
 
 // @f4 0x141f5d310
 namespace ns_BSAssignVariablesModifier_operator_new {

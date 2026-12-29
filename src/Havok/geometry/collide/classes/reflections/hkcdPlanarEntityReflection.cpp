@@ -199,7 +199,6 @@ void* hkcdPlanarEntity_dtor(Object* apArg1)
 }   // namespace ns_hkcdPlanarEntity_dtor
 
 // @f4 0x141de9570
-namespace ns_hkcdPlanarEntity_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -213,7 +212,6 @@ void hkcdPlanarEntity_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkcdPlanarEntity_operator_delete
 
 // @f4 0x141de95c0
 namespace ns_hkcdPlanarEntity_scalar_deleting_dtor {
@@ -287,14 +285,11 @@ void* call(Wrapper* w, uint32_t flags) {
 }   // namespace ns_hkcdPlanarEntity_scalar_deleting_dtor
 
 // @f4 0x141de9670
-namespace ns_hkcdPlanarEntity_extractGeometry {
 // Empty stub: returns immediately without touching any state.
 void hkcdPlanarEntity_extractGeometry() {
 }
-}   // namespace ns_hkcdPlanarEntity_extractGeometry
 
 // @f4 0x142b014e0
-namespace ns_init_hkcdPlanarEntityClass {
 extern unsigned char hkcdPlanarEntity_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkcdPlanarEntityClass[];
@@ -305,7 +300,6 @@ void init_hkcdPlanarEntityClass()
 {
     hkClass_ctor(hkcdPlanarEntityClass, "hkcdPlanarEntity", hkReferencedObjectClass_2, 24, 0, 0, 0, 0, hkcdPlanarEntity_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdPlanarEntityClass
 
 // @f4 0x142b01550
 namespace ns_init_hkcdPlanarEntityTypeInfo {

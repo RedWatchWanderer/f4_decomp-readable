@@ -942,7 +942,6 @@ void EffectValues::EffectItem_Initialize(EffectSetting* effect, float newMagnitu
 }   // namespace ns_EffectItem_Initialize
 
 // @f4 0x14006d670
-namespace ns_EffectItem_lambda_916c2b9f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -955,7 +954,6 @@ bool EffectItem_lambda_916c2b9f_operator_call(const uint32_t& key, void* const& 
     }
     return false;
 }
-}   // namespace ns_EffectItem_lambda_916c2b9f_operator_call
 
 // @f4 0x14006d6f0
 namespace ns_EffectItem_lambda_3e75b246_operator_call {
@@ -1075,7 +1073,6 @@ bool EffectItem_lambda_04fde7f1_operator_call(void* context, ManagedObject* cons
 }   // namespace ns_EffectItem_lambda_04fde7f1_operator_call
 
 // @f4 0x14006d970
-namespace ns_EffectItem_lambda_04fde7f1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1092,7 +1089,6 @@ bool EffectItem_lambda_04fde7f1_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_EffectItem_lambda_04fde7f1_helper_func_cdecl
 
 // @f4 0x14006d9f0
 namespace ns_BGSLoadGameBuffer_LoadFormID_EffectSetting {
@@ -1619,7 +1615,6 @@ void init_bhkConvert_fBS2HkScaleSC_EffectItem()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_EffectItem
 
 // @f4 0x1429a3980
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_EffectItem {
 extern float DEG_15_EffectItem;
 extern float fMaxAngleToConsiderForwardC_EffectItem;
 
@@ -1627,7 +1622,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_EffectItem()
 {
     fMaxAngleToConsiderForwardC_EffectItem = DEG_15_EffectItem;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_EffectItem
 
 // @f4 0x1429a39a0
 namespace ns_init_Movement_Constants_fSmallAngleS_EffectItem {

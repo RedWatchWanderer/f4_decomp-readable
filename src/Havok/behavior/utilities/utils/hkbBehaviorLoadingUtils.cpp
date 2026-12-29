@@ -175,7 +175,6 @@ void __fastcall hkArrayBase_hkRefPtr_hkaSkeletonMapper_pushBack(
 }   // namespace ns_hkArrayBase_hkRefPtr_hkaSkeletonMapper_pushBack
 
 // @f4 0x1418b8a20
-namespace ns_hkStringMap_int_hkContainerHeapAllocator_hasKey {
 extern uint64_t hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(uint64_t, uint64_t);
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(uint64_t, uint64_t, uint64_t);
 
@@ -187,10 +186,8 @@ uint64_t hkStringMap_int_hkContainerHeapAllocator_hasKey(uint64_t argument1,uint
   hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(findKey));
   return argument2;
 }
-}   // namespace ns_hkStringMap_int_hkContainerHeapAllocator_hasKey
 
 // @f4 0x1418b8a60
-namespace ns_hkStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_hasKey {
 extern uint64_t hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(uint64_t, uint64_t);
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(uint64_t, uint64_t, uint64_t);
 
@@ -202,7 +199,6 @@ uint64_t hkStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_hasKey(uint64_t a
   hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(findKey));
   return argument2;
 }
-}   // namespace ns_hkStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_hasKey
 
 // @f4 0x1418b8ad0
 namespace ns_hkArray_hkRefPtr_hkaSkeletonMapper_hkContainerHeapAllocator_pushBack {
@@ -272,7 +268,6 @@ template class hkArray<hkRefPtr<Unnamed>, hkContainerHeapAllocator>;
 }   // namespace ns_hkArray_hkRefPtr_hkaSkeletonMapper_hkContainerHeapAllocator_pushBack
 
 // @f4 0x1418b8b60
-namespace ns_hkPointerMap_void_int_hkContainerHeapAllocator_remove {
 void hkMapBase_remove_uint64_hkMapOperations(void*, void*);
 
 void* hkPointerMap_void_int_hkContainerHeapAllocator_remove(void* apArg1, void* apArg2)
@@ -280,7 +275,6 @@ void* hkPointerMap_void_int_hkContainerHeapAllocator_remove(void* apArg1, void* 
     hkMapBase_remove_uint64_hkMapOperations(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_hkPointerMap_void_int_hkContainerHeapAllocator_remove
 
 // @f4 0x1418b8b90
 namespace ns_hkRefPtr_hkbAssetBundle_setAndDontIncrementRefCount {

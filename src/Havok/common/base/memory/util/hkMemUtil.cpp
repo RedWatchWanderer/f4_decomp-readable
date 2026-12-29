@@ -88,7 +88,6 @@ void hkMemUtil::memCpyBackwards(void* dst, const void* src, int nbytes)
 }   // namespace ns_hkMemUtil_memCpyBackwards
 
 // @f4 0x1417c61e0
-namespace ns_hkMemUtil_memMove {
 void hkMemUtil_memCpyBackwards(void* dest, void* src, int size);
 
 void hkMemUtil_memMove(void* dest, void* src, int size)
@@ -98,19 +97,15 @@ void hkMemUtil_memMove(void* dest, void* src, int size)
     if (dest < src)
         memmove(dest, src, size);
 }
-}   // namespace ns_hkMemUtil_memMove
 
 // @f4 0x1417c6200
-namespace ns_hkMemUtil_memSet {
 void memset_2(void*, void*, uint64_t) throw();
 void hkMemUtil_memSet(void* apArg1, void* apArg2, uint32_t apArg3)
 {
     memset_2(apArg1, apArg2, apArg3);
 }
-}   // namespace ns_hkMemUtil_memSet
 
 // @f4 0x1417c6210
-namespace ns_memCopyBackwards_8 {
 void memCopyBackwards_8(uint64_t* dest, const uint64_t* src, int32_t byteCount)
 {
     size_t n = byteCount;
@@ -127,10 +122,8 @@ void memCopyBackwards_8(uint64_t* dest, const uint64_t* src, int32_t byteCount)
         --index;
     } while (--count != 0);
 }
-}   // namespace ns_memCopyBackwards_8
 
 // @f4 0x1417c6250
-namespace ns_memCopyBackwards_4 {
 void memCopyBackwards_4(uint32_t* dest, const uint32_t* src, int count)
 {
     uint32_t index = (uint32_t)(((uint64_t)count >> 2) - 1);
@@ -142,10 +135,8 @@ void memCopyBackwards_4(uint32_t* dest, const uint32_t* src, int count)
         --index;
     } while (--remaining != 0);
 }
-}   // namespace ns_memCopyBackwards_4
 
 // @f4 0x1417c6290
-namespace ns_memCopyBackwards_2 {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 void memCopyBackwards_2(void* dst, const void* src, int nbytes)
@@ -162,10 +153,8 @@ void memCopyBackwards_2(void* dst, const void* src, int nbytes)
         --index;
     } while (--count != 0);
 }
-}   // namespace ns_memCopyBackwards_2
 
 // @f4 0x1417c62d0
-namespace ns_memCopyBackwards_1 {
 // src: PC_PDB_2019 0x1417c62d0
 template <int N>
 void memCopyBackwards(unsigned char* dst, unsigned char* src, unsigned int nbytes)
@@ -184,4 +173,3 @@ void memCopyBackwards(unsigned char* dst, unsigned char* src, unsigned int nbyte
 }
 
 template void memCopyBackwards<1>(unsigned char*, unsigned char*, unsigned int);
-}   // namespace ns_memCopyBackwards_1

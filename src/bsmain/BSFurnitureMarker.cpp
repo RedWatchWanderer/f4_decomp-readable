@@ -218,7 +218,6 @@ void BSFurnitureMarkerNode_LoadBinary(ExtraData_141cc6980* self, Stream_141cc698
 }   // namespace ns_BSFurnitureMarkerNode_LoadBinary
 
 // @f4 0x141cc6af0
-namespace ns_BSFurnitureMarkerNode_LinkObject {
 void NiExtraData_LinkObject();
 
 void BSFurnitureMarkerNode_LinkObject(void)
@@ -226,7 +225,6 @@ void BSFurnitureMarkerNode_LinkObject(void)
     NiExtraData_LinkObject();
     return;
 }
-}   // namespace ns_BSFurnitureMarkerNode_LinkObject
 
 // @f4 0x141cc6b00
 namespace ns_BSFurnitureMarkerNode_RegisterStreamables {
@@ -674,7 +672,6 @@ void Array::BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetAllocSize(uint32
 }   // namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetAllocSize
 
 // @f4 0x142af4a10
-namespace ns_init_BSFurnitureMarkerNode_TagS {
 class BSFixedString;
 
 extern BSFixedString BSFurnitureMarkerNode_TagS;
@@ -688,7 +685,6 @@ void InitializeFRNFixedString()
     BSFixedString_ctor_char(&BSFurnitureMarkerNode_TagS, "FRN");
     atexit_atonexit(atexit_BSFurnitureMarkerNode_TagS);
 }
-}   // namespace ns_init_BSFurnitureMarkerNode_TagS
 
 // @f4 0x142af4a40
 namespace ns_init_BSFurnitureMarkerNode_ms_RTTI {
@@ -736,7 +732,6 @@ void atexit_BSFurnitureMarkerNode_TagS() { BSFixedString_dtor(&BSFurnitureMarker
 }   // namespace ns_atexit_BSFurnitureMarkerNode_TagS
 
 // @f4 0x142bfe5e0
-namespace ns_atexit_BSFurnitureMarkerUtils_FurnitureAnimationFilterNames {
 extern StringHandle BSFurnitureMarkerUtils_FurnitureAnimationFilterNames[5];
 void BSFixedString_dtor(StringHandle* string);  // releases a string
 
@@ -750,4 +745,3 @@ void atexit_BSFurnitureMarkerUtils_FurnitureAnimationFilterNames()
         BSFixedString_dtor(string);
     } while (--count >= 0);
 }
-}   // namespace ns_atexit_BSFurnitureMarkerUtils_FurnitureAnimationFilterNames

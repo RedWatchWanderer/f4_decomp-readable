@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142b0a810
-namespace ns_init_hclObjectSpaceMeshMeshDeformOperatorClass {
 extern unsigned char hclObjectSpaceMeshMeshDeformOperatorEnums[];
 extern unsigned char hclObjectSpaceMeshMeshDeformOperatorClass_Members[];
 extern unsigned char hclObjectSpaceMeshMeshDeformOperatorClass[];
@@ -14,10 +13,8 @@ void init_hclObjectSpaceMeshMeshDeformOperatorClass()
 {
     hkClass_ctor(hclObjectSpaceMeshMeshDeformOperatorClass, "hclObjectSpaceMeshMeshDeformOperator", hclOperatorClass, 168, 0, 0, hclObjectSpaceMeshMeshDeformOperatorEnums, 1, hclObjectSpaceMeshMeshDeformOperatorClass_Members, 6, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclObjectSpaceMeshMeshDeformOperatorClass
 
 // @f4 0x142b0a880
-namespace ns_init_hclObjectSpaceMeshMeshDeformOperatorClass_Members {
 extern uint64_t hclObjectSpaceMeshMeshDeformOperatorScaleNormalBehaviourEnum;
 extern uint64_t hclObjectSpaceMeshMeshDeformOperatorClass_Members_2_m_enum;
 
@@ -25,4 +22,3 @@ extern uint64_t hclObjectSpaceMeshMeshDeformOperatorClass_Members_2_m_enum;
 void init_hclObjectSpaceMeshMeshDeformOperatorClass_Members() {
     hclObjectSpaceMeshMeshDeformOperatorClass_Members_2_m_enum = hclObjectSpaceMeshMeshDeformOperatorScaleNormalBehaviourEnum;
 }
-}   // namespace ns_init_hclObjectSpaceMeshMeshDeformOperatorClass_Members

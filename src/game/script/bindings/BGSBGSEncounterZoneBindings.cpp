@@ -1550,7 +1550,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSEncounterZoneBindings()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSEncounterZoneBindings
 
 // @f4 0x142ad68f0
-namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSEncounterZoneBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSEncounterZoneBindings[];
 void BSFixedString_ctor_char(void*, void*);
@@ -1562,7 +1561,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSBGSEncounterZoneBindings()
     BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSEncounterZoneBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSEncounterZoneBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSEncounterZoneBindings
 
 // @f4 0x142ad6920
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSEncounterZoneBindings {

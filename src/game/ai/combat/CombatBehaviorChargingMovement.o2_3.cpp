@@ -1778,7 +1778,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmallArray_Comb
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmallArray_CombatBehaviorChargingMovement_2
 
 // @f4 0x14087d810
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_CombatBehaviorChargingMovement_2 {
 struct Cache;
 struct Engine;
 
@@ -1803,7 +1802,6 @@ void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(Engine* self, const uint
         } while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(self, CacheOf(self), key, id, extra, &result));
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_CombatBehaviorChargingMovement_2
 
 // @f4 0x14087d8a0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTTuple_CombatBehaviorChargingMovement_2 {
@@ -2132,12 +2130,10 @@ void CombatPathT_SetupRequest_CombatSharedPathT_CombatPath_CombatPathRequestGene
 }   // namespace ns_CombatPathT_SetupRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
 // @f4 0x14087e000
-namespace ns_CombatPathT_SetupRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 // Does nothing (an empty override or callback).
 void CombatPathT_SetupRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw()
 {
 }
-}   // namespace ns_CombatPathT_SetupRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
 // @f4 0x14087e010
 namespace ns_CombatPathT_SetupRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
@@ -3183,14 +3179,12 @@ void FallbackSelector::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorFal
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorFallbackSelector_NextChildSelector
 
 // @f4 0x14087f220
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_Update {
 void CombatBehaviorAOEAttack_Update(unsigned char* apData);
 
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_Update(void* apUnused, unsigned char** appBase)
 {
 	CombatBehaviorAOEAttack_Update(*appBase + ((fields::CombatBehaviorThread *)appBase)->uiStackPosition);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_Update
 
 // @f4 0x14087f230
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_Update {
@@ -4104,14 +4098,12 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_Validate(void*, void
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_Validate
 
 // @f4 0x140882110
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChargePast_Validate {
 extern void CombatBehaviorAction_Validate(void* value);
 
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorChargePast_Validate(void*, void* value)
 {
     CombatBehaviorAction_Validate(value);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChargePast_Validate
 
 // @f4 0x140882120
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_Validate {
@@ -4423,7 +4415,6 @@ extern "C" void** BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_end(
 }   // namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_end
 
 // @f4 0x140882310
-namespace ns_BSTArray_end_CombatMathUtilities {
 extern "C" void* BSTArray_end_CombatMathUtilities(void* self, void** out)
 {
     uint32_t count = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x148);
@@ -4441,7 +4432,6 @@ extern "C" void* BSTArray_end_CombatMathUtilities(void* self, void** out)
     *out = data + offset;
     return out;
 }
-}   // namespace ns_BSTArray_end_CombatMathUtilities
 
 // @f4 0x140882350
 namespace ns_BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_end {
@@ -4693,7 +4683,6 @@ void init_DEG_360_CombatBehaviorChargingMovement()
 }   // namespace ns_init_DEG_360_CombatBehaviorChargingMovement
 
 // @f4 0x142a710e0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorChargingMovement {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorChargingMovement[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4701,7 +4690,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorChargingMovement()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorChargingMovement, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorChargingMovement
 
 // @f4 0x142a710f0
 namespace ns_init_InitialFlourishBlackboardFlag {
@@ -4964,14 +4952,12 @@ void atexit_ChargingCloseMovementTree() { CombatBehaviorTree_dtor(&ChargingClose
 }   // namespace ns_atexit_ChargingCloseMovementTree
 
 // @f4 0x142bc4dd0
-namespace ns_atexit_ChargingMovementTree {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char ChargingMovementTree;
 void CombatBehaviorTree_dtor(void *object);
 
 void atexit_ChargingMovementTree() { CombatBehaviorTree_dtor(&ChargingMovementTree); }
-}   // namespace ns_atexit_ChargingMovementTree
 
 // @f4 0x142bc4de0
 namespace ns_atexit_InitialFlourishBlackboardFlag {
@@ -5218,14 +5204,12 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAnimate() { BSFi
 }   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAnimate
 
 // @f4 0x142bc4fb0
-namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBackoff {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_GetClassType_type;
 void BSFixedString_dtor(void *object);
 
 void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBackoff() { BSFixedString_dtor(&CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_GetClassType_type); }
-}   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBackoff
 
 // @f4 0x142bc4fc0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChargePast {
@@ -5378,14 +5362,12 @@ void atexit_CombatBehaviorTreeValueNode_type_uint_CombatBehaviorChargingMovement
 }   // namespace ns_atexit_CombatBehaviorTreeValueNode_type_uint_CombatBehaviorChargingMovement
 
 // @f4 0x142bc50b0
-namespace ns_atexit_CombatBehaviorTreeValueNode_type_float_CombatBehaviorChargingMovement {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char CombatBehaviorTreeValueNode_float_GetClassType_type;
 void BSFixedString_dtor(void *object);
 
 void atexit_CombatBehaviorTreeValueNode_type_float_CombatBehaviorChargingMovement() { BSFixedString_dtor(&CombatBehaviorTreeValueNode_float_GetClassType_type); }
-}   // namespace ns_atexit_CombatBehaviorTreeValueNode_type_float_CombatBehaviorChargingMovement
 
 // @f4 0x142bc50c0
 namespace ns_atexit_CombatBehaviorTreeCreateContextNodeBase_GetClassType_type {

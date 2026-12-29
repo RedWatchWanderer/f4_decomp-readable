@@ -71,7 +71,6 @@ extern "C" void DetectionLevels_SaveGame(uint16_t* src, Cls* dst)
 }   // namespace ns_DetectionLevels_SaveGame
 
 // @f4 0x140f5f520
-namespace ns_DetectionLevels_LoadGame {
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, const void* src, uint32_t a, uint32_t b);
 
 extern "C" void DetectionLevels_LoadGame(void* self, void* dst)
@@ -79,10 +78,8 @@ extern "C" void DetectionLevels_LoadGame(void* self, void* dst)
     BGSLoadGameBuffer_LoadDataEndian(dst, self, 2, 2);
     BGSLoadGameBuffer_LoadDataEndian(dst, static_cast<uint8_t*>(self) + 2, 2, 2);
 }
-}   // namespace ns_DetectionLevels_LoadGame
 
 // @f4 0x140f5f570
-namespace ns_DetectionFormulaData_ctor {
 uint32_t * DetectionFormulaData_ctor(uint32_t *self)
 
 {
@@ -122,7 +119,6 @@ uint32_t * DetectionFormulaData_ctor(uint32_t *self)
   return self;
 
 }
-}   // namespace ns_DetectionFormulaData_ctor
 
 // @f4 0x140f5f5d0
 namespace ns_DetectionData_ctor_DetectionDefs {

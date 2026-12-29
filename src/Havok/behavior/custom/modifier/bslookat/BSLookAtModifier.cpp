@@ -104,7 +104,6 @@ BSLookAtModifier::BSLookAtModifier(hkFinishLoadedObjectFlag flag)
 }   // namespace ns_BSLookAtModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f6d050
-namespace ns_BSLookAtModifier_deactivate {
 class BSLookAtModifier;
 
 // src: RTTI (slot 10 of BSLookAtModifier's vtable); the function's name is not known. Clears the modifier's state flags
@@ -117,7 +116,6 @@ void BSLookAtModifier_deactivate(BSLookAtModifier* object)
     bytes[0x2EC] = 0;
     bytes[0x2ED] = 0;
 }
-}   // namespace ns_BSLookAtModifier_deactivate
 
 // @f4 0x141f6d070
 namespace ns_BSLookAtModifier_isValid {
@@ -833,12 +831,10 @@ Item* hkArrayBase_BSLookAtModifierBoneData_operator_index(Item** array, int inde
 }   // namespace ns_hkArrayBase_BSLookAtModifierBoneData_operator_index
 
 // @f4 0x141f6ed10
-namespace ns_hkEnum_operator_enum_BSLookAtModifier_TARGET {
 int hkEnum_operator_enum_BSLookAtModifier_TARGET(const signed char* value)
 {
     return *value;
 }
-}   // namespace ns_hkEnum_operator_enum_BSLookAtModifier_TARGET
 
 // @f4 0x141f6ed20
 namespace ns_BSLookAtModifier_scalar_deleting_dtor {

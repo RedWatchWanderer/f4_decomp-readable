@@ -444,7 +444,6 @@ void init_bhkCharacterProxy_ms_RTTI()
 }   // namespace ns_init_bhkCharacterProxy_ms_RTTI
 
 // @f4 0x142b14d00
-namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharacterProxy {
 extern float fHk2BSScaleSC_bhkCharacterProxy;
 extern float fBS2HkScaleSC_bhkCharacterProxy;
 
@@ -453,10 +452,8 @@ void init_bhkConvert_fBS2HkScaleSC_bhkCharacterProxy()
 {
     fBS2HkScaleSC_bhkCharacterProxy = 1.0f / fHk2BSScaleSC_bhkCharacterProxy;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharacterProxy
 
 // @f4 0x142b14d20
-namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkCharacterProxy {
 extern float fBS2HkScaleSC_bhkCharacterProxy;
 extern float vBS2HkScaleSC_bhkCharacterProxy;
 extern float vBS2HkScaleSC_m128_f32_1_bhkCharacterProxy;
@@ -468,4 +465,3 @@ void init_bhkConvert_vBS2HkScaleSC_bhkCharacterProxy()
 	vBS2HkScaleSC_m128_f32_1_bhkCharacterProxy = fBS2HkScaleSC_bhkCharacterProxy;
 	vBS2HkScaleSC_m128_f32_2_bhkCharacterProxy = fBS2HkScaleSC_bhkCharacterProxy;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkCharacterProxy

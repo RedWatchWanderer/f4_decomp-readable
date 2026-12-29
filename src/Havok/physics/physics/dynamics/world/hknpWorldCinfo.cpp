@@ -246,12 +246,10 @@ PhysicsConfiguration* PhysicsConfiguration::hknpWorldCinfo_ctor_2(const PhysicsC
 }   // namespace ns_hknpWorldCinfo_ctor_2
 
 // @f4 0x1416a3fb0
-namespace ns_hknpWorldCinfo_ctor_hkFinishLoadedObjectFlag {
 void* hknpWorldCinfo_ctor_hkFinishLoadedObjectFlag(void* value)
 {
     return value;
 }
-}   // namespace ns_hknpWorldCinfo_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x1416a3fc0
 namespace ns_hknpWorldCinfo_dtor {
@@ -386,70 +384,54 @@ void hknpWorldCinfo_setSolverType(QualitySettings* settings, int level)
 }   // namespace ns_hknpWorldCinfo_setSolverType
 
 // @f4 0x1416a4680
-namespace ns_hkRefPtr_hknpBodyQualityLibrary_ctor {
 void* hkRefPtr_hknpBodyQualityLibrary_ctor(void* value)
 {
     return value;
 }
-}   // namespace ns_hkRefPtr_hknpBodyQualityLibrary_ctor
 
 // @f4 0x1416a4690
-namespace ns_hkRefPtr_hknpBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag {
 void* hkRefPtr_hknpBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag(void* value)
 {
     return value;
 }
-}   // namespace ns_hkRefPtr_hknpBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x1416a46a0
-namespace ns_hkRefPtr_hknpBroadPhaseConfig_ctor_hknpWorldCinfo {
 Pointer* hkRefPtr_hknpBroadPhaseConfig_ctor_hknpWorldCinfo(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_hkRefPtr_hknpBroadPhaseConfig_ctor_hknpWorldCinfo
 
 // @f4 0x1416a46b0
-namespace ns_hkRefPtr_hknpCollisionFilter_ctor_hkFinishLoadedObjectFlag {
 void* hkRefPtr_hknpCollisionFilter_ctor_hkFinishLoadedObjectFlag(void* value)
 {
     return value;
 }
-}   // namespace ns_hkRefPtr_hknpCollisionFilter_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x1416a46c0
-namespace ns_hkRefPtr_hknpCollisionFilter_ctor_hknpWorldCinfo {
 Pointer* hkRefPtr_hknpCollisionFilter_ctor_hknpWorldCinfo(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_hkRefPtr_hknpCollisionFilter_ctor_hknpWorldCinfo
 
 // @f4 0x1416a46d0
-namespace ns_hkRefPtr_hknpMaterialLibrary_ctor {
 void* hkRefPtr_hknpMaterialLibrary_ctor(void* value)
 {
     return value;
 }
-}   // namespace ns_hkRefPtr_hknpMaterialLibrary_ctor
 
 // @f4 0x1416a46e0
-namespace ns_hkRefPtr_hknpMotionPropertiesLibrary_ctor {
 void* hkRefPtr_hknpMotionPropertiesLibrary_ctor(void* value)
 {
     return value;
 }
-}   // namespace ns_hkRefPtr_hknpMotionPropertiesLibrary_ctor
 
 // @f4 0x1416a46f0
-namespace ns_hkRefPtr_hknpShapeTagCodec_ctor {
 void* hkRefPtr_hknpShapeTagCodec_ctor(void* value)
 {
     return value;
 }
-}   // namespace ns_hkRefPtr_hknpShapeTagCodec_ctor
 
 // @f4 0x1416a4700
 namespace ns_hkRefPtr_hknpBroadPhaseConfig_dtor_hknpWorldCinfo {
@@ -538,7 +520,6 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
 }   // namespace ns_hkRefPtr_hknpCollisionFilter_dtor_hknpWorldCinfo
 
 // @f4 0x1416a47e0
-namespace ns_hkRefPtr_hknpBodyQualityLibrary_operator_assign_hknpWorldCinfo {
 void hkRefPtr_hknpBodyQualityLibrary_operator_assign_hknpWorldCinfo(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -562,7 +543,6 @@ void hkRefPtr_hknpBodyQualityLibrary_operator_assign_hknpWorldCinfo(SharedObject
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hknpBodyQualityLibrary_operator_assign_hknpWorldCinfo
 
 // @f4 0x1416a4870
 namespace ns_hkRefPtr_hknpBroadPhaseConfig_operator_assign_hknpWorldCinfo {
@@ -739,7 +719,6 @@ void PackedRefPointer::hkRefPtr_hknpCollisionFilter_operator_assign_hknpWorldCin
 }   // namespace ns_hkRefPtr_hknpCollisionFilter_operator_assign_hknpWorldCinfo
 
 // @f4 0x1416a4a40
-namespace ns_hkRefPtr_hknpMaterialLibrary_operator_assign_hknpWorldCinfo {
 void hkRefPtr_hknpMaterialLibrary_operator_assign_hknpWorldCinfo(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -763,10 +742,8 @@ void hkRefPtr_hknpMaterialLibrary_operator_assign_hknpWorldCinfo(SharedObject** 
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hknpMaterialLibrary_operator_assign_hknpWorldCinfo
 
 // @f4 0x1416a4ad0
-namespace ns_hkRefPtr_hknpMotionPropertiesLibrary_operator_assign_hknpWorldCinfo {
 void hkRefPtr_hknpMotionPropertiesLibrary_operator_assign_hknpWorldCinfo(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -790,4 +767,3 @@ void hkRefPtr_hknpMotionPropertiesLibrary_operator_assign_hknpWorldCinfo(SharedO
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hknpMotionPropertiesLibrary_operator_assign_hknpWorldCinfo

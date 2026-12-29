@@ -825,7 +825,6 @@ void Scaleform_HeapPT_SysAllocGranulator_GetSize(Object* apArg1)
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetSize
 
 // @f4 0x1422f43e0
-namespace ns_Scaleform_HeapPT_HeapRoot_GetSysAlloc {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(uint8_t *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(uint8_t *);
 
@@ -841,7 +840,6 @@ uint8_t * Scaleform_HeapPT_HeapRoot_GetSysAlloc(uint8_t *self,uint64_t arena)
     LeaveCriticalSection(w_lpCriticalSection.v);
     return (uint8_t *)self;
 }
-}   // namespace ns_Scaleform_HeapPT_HeapRoot_GetSysAlloc
 
 // @f4 0x1422f44c0
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetUsedSpace {

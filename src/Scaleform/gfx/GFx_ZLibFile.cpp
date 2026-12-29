@@ -335,13 +335,11 @@ extern "C" int32_t Scaleform_GFx_ZLibFile_BytesAvailable(Cls* self)
 }   // namespace ns_Scaleform_GFx_ZLibFile_BytesAvailable
 
 // @f4 0x1423ffeb0
-namespace ns_Scaleform_GFx_ZLibFile_ChangeSize {
 // Always false (a trivial override).
 bool Scaleform_GFx_ZLibFile_ChangeSize()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_ZLibFile_ChangeSize
 
 // @f4 0x1423ffec0
 namespace ns_Scaleform_GFx_ZLibFile_Close {
@@ -393,19 +391,15 @@ extern "C" bool Scaleform_GFx_ZLibFile_Close(Cls* self)
 }   // namespace ns_Scaleform_GFx_ZLibFile_Close
 
 // @f4 0x1423fff70
-namespace ns_Scaleform_GFx_ZLibFile_CopyFromStream {
 // Returns zero.
 int Scaleform_GFx_ZLibFile_CopyFromStream() { return 0; }
-}   // namespace ns_Scaleform_GFx_ZLibFile_CopyFromStream
 
 // @f4 0x1423fff80
-namespace ns_Scaleform_GFx_ZLibFile_Flush {
 // Always true (a trivial override).
 bool Scaleform_GFx_ZLibFile_Flush()
 {
     return true;
 }
-}   // namespace ns_Scaleform_GFx_ZLibFile_Flush
 
 // @f4 0x1423fff90
 namespace ns_Scaleform_GFx_ZLibFile_GetErrorCode {
@@ -709,13 +703,11 @@ bool Object::Scaleform_GFx_ZLibFile_IsValid() const
 }   // namespace ns_Scaleform_GFx_ZLibFile_IsValid
 
 // @f4 0x1424002e0
-namespace ns_Scaleform_GFx_ZLibFile_IsWritable {
 // Always false (a trivial override).
 bool Scaleform_GFx_ZLibFile_IsWritable()
 {
     return false;
 }
-}   // namespace ns_Scaleform_GFx_ZLibFile_IsWritable
 
 // @f4 0x1424002f0
 namespace ns_Scaleform_GFx_ZLibFile_LGetLength {
@@ -979,10 +971,8 @@ int Holder::Scaleform_GFx_ZLibFile_Tell()
 }   // namespace ns_Scaleform_GFx_ZLibFile_Tell
 
 // @f4 0x142400590
-namespace ns_Scaleform_GFx_ZLibFile_Write {
 // Returns zero.
 int Scaleform_GFx_ZLibFile_Write() { return 0; }
-}   // namespace ns_Scaleform_GFx_ZLibFile_Write
 
 // @f4 0x1424005a0
 namespace ns_Scaleform_GFx_ZLibAllocFunc {

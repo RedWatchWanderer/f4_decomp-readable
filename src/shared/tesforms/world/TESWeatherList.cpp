@@ -29,7 +29,6 @@ TargetObject* TESWeatherList_ctor(TargetObject* self) {
 }   // namespace ns_TESWeatherList_ctor
 
 // @f4 0x14048f3f0
-namespace ns_TESWeatherList_dtor {
 void BSSimpleList_WeatherEntry_dtor(void*);
 void TESWeatherList_FlushList(void*);
 
@@ -38,7 +37,6 @@ void TESWeatherList_dtor(void* apArg1)
     TESWeatherList_FlushList(apArg1);
     BSSimpleList_WeatherEntry_dtor(apArg1);
 }
-}   // namespace ns_TESWeatherList_dtor
 
 // @f4 0x14048f660
 namespace ns_TESWeatherList_GetRandomWeather {
@@ -435,7 +433,6 @@ void ListNode::BSSimpleList_WeatherEntry_AddTail(void* const& value, ListNode* (
 }   // namespace ns_BSSimpleList_WeatherEntry_AddTail
 
 // @f4 0x14048fc90
-namespace ns_BSSimpleList_WeatherEntry_BubbleSort {
 struct WeatherEntry;
 
 // Real name: BSSimpleList<WeatherEntry*>::BubbleSort(int (*)(WeatherEntry*, WeatherEntry*)), a private member
@@ -479,10 +476,8 @@ void BSSimpleList_WeatherEntry_BubbleSort(BSSimpleList<WeatherEntry*>* apThis, i
         --uiCount;
     }
 }
-}   // namespace ns_BSSimpleList_WeatherEntry_BubbleSort
 
 // @f4 0x14048fdc0
-namespace ns_BSSimpleList_WeatherEntry_ShellSort {
 // src: PC_PDB_2019 0x14048fdc0
 struct WeatherEntry;
 
@@ -504,7 +499,6 @@ void BSSimpleList_WeatherEntry_ShellSort(void* self, WeatherEntry** apArray, int
         }
     }
 }
-}   // namespace ns_BSSimpleList_WeatherEntry_ShellSort
 
 // @f4 0x14048ff30
 namespace ns_BSSimpleList_WeatherEntry_Sort {

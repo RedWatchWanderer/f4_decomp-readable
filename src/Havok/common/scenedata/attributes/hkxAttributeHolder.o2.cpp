@@ -6,7 +6,6 @@
 #include "fields/hkxAttributeHolder.h"
 
 // @f4 0x141a87980
-namespace ns_hkxAttributeHolder_findAttributeGroupByName {
 extern uint64_t hkString_strCasecmp(uint64_t, uint64_t);
 
 uint64_t * hkxAttributeHolder_findAttributeGroupByName(int64_t self,int64_t name)
@@ -35,7 +34,6 @@ uint64_t * hkxAttributeHolder_findAttributeGroupByName(int64_t self,int64_t name
   }
   return (uint64_t *)0x0;
 }
-}   // namespace ns_hkxAttributeHolder_findAttributeGroupByName
 
 // @f4 0x141a87cc0
 namespace ns_hkxAttributeGroup_ctor_hkxAttributeHolder {
@@ -150,7 +148,6 @@ LocalHashSlot* hkArrayBase_hkxAttributeGroup_reserve(LocalHashTable* table, Loca
 }   // namespace ns_hkArrayBase_hkxAttributeGroup_reserve
 
 // @f4 0x141a87ea0
-namespace ns_hkArrayBase_hkxAttributeGroup_copy {
 void hkxAttributeGroup_operator_assign(unsigned __int64, unsigned __int64);
 
 void hkArrayBase_hkxAttributeGroup_copy(unsigned __int64 apArg1, unsigned __int64 apArg2, int apArg3)
@@ -167,4 +164,3 @@ void hkArrayBase_hkxAttributeGroup_copy(unsigned __int64 apArg1, unsigned __int6
         } while ((cur2) != 0);
     }
 }
-}   // namespace ns_hkArrayBase_hkxAttributeGroup_copy

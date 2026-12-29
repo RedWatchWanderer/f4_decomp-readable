@@ -1064,7 +1064,6 @@ uint32_t Workshop_CaravanMenu_lambda_e7c2bb6b_operator_call(char* self, char* ap
 }   // namespace ns_Workshop_CaravanMenu_lambda_e7c2bb6b_operator_call
 
 // @f4 0x140c03000
-namespace ns_Workshop_CaravanMenu_lambda_b032e544_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Workshop_CaravanMenu_lambda_b032e544_operator_call(char* self, char* apForm)
 {
@@ -1081,7 +1080,6 @@ uint32_t Workshop_CaravanMenu_lambda_b032e544_operator_call(char* self, char* ap
     bool value9 = value8 == 0;
     return value9;
 }
-}   // namespace ns_Workshop_CaravanMenu_lambda_b032e544_operator_call
 
 // @f4 0x140c03260
 namespace ns_std_unique_ptr_operator_assign_Workshop_CaravanMenu {
@@ -2231,7 +2229,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Workshop_CaravanMenu()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Workshop_CaravanMenu
 
 // @f4 0x142a8e6d0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_Workshop_CaravanMenu {
 extern float fHk2BSScaleSC_Workshop_CaravanMenu;
 extern float fBS2HkScaleSC_Workshop_CaravanMenu;
 
@@ -2240,7 +2237,6 @@ void init_bhkConvert_fBS2HkScaleSC_Workshop_CaravanMenu()
 {
     fBS2HkScaleSC_Workshop_CaravanMenu = 1.0f / fHk2BSScaleSC_Workshop_CaravanMenu;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Workshop_CaravanMenu
 
 // @f4 0x142a8e6f0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Workshop_CaravanMenu {
@@ -2458,13 +2454,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Workshop_Car
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Workshop_CaravanMenu
 
 // @f4 0x142bd23a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Workshop_CaravanMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Workshop_CaravanMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Workshop_CaravanMenu
 
 // @f4 0x142bd23b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Workshop_CaravanMenu {

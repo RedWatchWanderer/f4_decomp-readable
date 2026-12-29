@@ -570,7 +570,6 @@ uint64_t BGSVisitProceduresGetSandboxExecState_Visit(uint64_t self, uint64_t apP
 }   // namespace ns_BGSVisitProceduresGetSandboxExecState_Visit
 
 // @f4 0x140717160
-namespace ns_BGSProcessContext_lambda_91f793ca_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -581,7 +580,6 @@ bool BGSProcessContext_lambda_91f793ca_operator_call(uint32_t* key, uint64_t* va
     }
     return false;
 }
-}   // namespace ns_BGSProcessContext_lambda_91f793ca_operator_call
 
 // @f4 0x1407171e0
 namespace ns_BGSProcessContext_lambda_713c5051_operator_call {
@@ -652,7 +650,6 @@ bool BGSProcessContext_lambda_476cef33_operator_call(void* context, Entry** item
 }   // namespace ns_BGSProcessContext_lambda_476cef33_operator_call
 
 // @f4 0x140717330
-namespace ns_BGSProcessContext_lambda_476cef33_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -669,7 +666,6 @@ bool BGSProcessContext_lambda_476cef33_helper_func_cdecl(ManagedObject* const& o
     }
     return true;
 }
-}   // namespace ns_BGSProcessContext_lambda_476cef33_helper_func_cdecl
 
 // @f4 0x1407173a0
 namespace ns_BGSVisitProceduresCheckGuardWarnTarget_scalar_deleting_dtor {
@@ -744,7 +740,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcessContext
 
 // @f4 0x142a62560
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcessContext {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -752,7 +747,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcessContext
 
 // @f4 0x142a62570
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcessContext {
@@ -791,7 +785,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcessContext()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcessContext
 
 // @f4 0x142a625a0
-namespace ns_init_DEG_15_BGSProcessContext {
 extern float DEG_1_BGSProcessContext;
 extern float DEG_15_BGSProcessContext;
 
@@ -800,7 +793,6 @@ void init_DEG_15_BGSProcessContext()
 {
     DEG_15_BGSProcessContext = DEG_1_BGSProcessContext * 15.0f;
 }
-}   // namespace ns_init_DEG_15_BGSProcessContext
 
 // @f4 0x142a625c0
 namespace ns_init_DEG_1_BGSProcessContext {
@@ -837,7 +829,6 @@ void init_bhkConvert_fBS2HkScaleSC_BGSProcessContext()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcessContext
 
 // @f4 0x142a62610
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcessContext {
 extern float DEG_15_BGSProcessContext;
 extern float fMaxAngleToConsiderForwardC_BGSProcessContext;
 
@@ -845,7 +836,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcessContext()
 {
     fMaxAngleToConsiderForwardC_BGSProcessContext = DEG_15_BGSProcessContext;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcessContext
 
 // @f4 0x142a62630
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSProcessContext {
@@ -886,7 +876,6 @@ void init_bhkConvert_vBS2HkScaleSC_BGSProcessContext()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSProcessContext
 
 // @f4 0x142a626a0
-namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSProcessContext {
 extern float fHk2BSScaleSC_BGSProcessContext;
 extern float vHk2BSScaleSC_BGSProcessContext;
 extern float vHk2BSScaleSC_m128_f32_1_BGSProcessContext;
@@ -899,7 +888,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcessContext()
     vHk2BSScaleSC_m128_f32_1_BGSProcessContext = fHk2BSScaleSC_BGSProcessContext;
     vHk2BSScaleSC_m128_f32_2_BGSProcessContext = fHk2BSScaleSC_BGSProcessContext;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSProcessContext
 
 // @f4 0x142bbc720
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcessContext {

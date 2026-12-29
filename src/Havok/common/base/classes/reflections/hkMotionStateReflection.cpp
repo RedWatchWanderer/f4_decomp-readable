@@ -3,14 +3,11 @@
 #include <cstdint>
 
 // @f4 0x141de8a30
-namespace ns_cleanupLoadedObjecthkMotionState {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkMotionState() {
 }
-}   // namespace ns_cleanupLoadedObjecthkMotionState
 
 // @f4 0x142b00690
-namespace ns_init_hkMotionStateClass {
 extern unsigned char hkMotionState_Members[];
 extern unsigned char hkMotionStateClass[];
 
@@ -20,4 +17,3 @@ void init_hkMotionStateClass()
 {
     hkClass_ctor(hkMotionStateClass, "hkMotionState", 0, 176, 0, 0, 0, 0, hkMotionState_Members, 10, 0, 0, 0, 3);
 }
-}   // namespace ns_init_hkMotionStateClass

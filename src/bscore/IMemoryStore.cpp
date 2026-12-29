@@ -12,7 +12,6 @@
 #include "shared/DispatchObject.h"
 
 // @f4 0x141b1df80
-namespace ns_IMemoryStoreBase_ctor {
 extern const char IMemoryStoreBase_vftable[];
 
 DispatchObject* IMemoryStoreBase_ctor(DispatchObject* self)
@@ -20,7 +19,6 @@ DispatchObject* IMemoryStoreBase_ctor(DispatchObject* self)
     self->dispatch = IMemoryStoreBase_vftable;
     return self;
 }
-}   // namespace ns_IMemoryStoreBase_ctor
 
 // @f4 0x141b1dfa0
 namespace ns_IMemoryStoreBase_dtor {
@@ -38,7 +36,6 @@ IMemoryStoreBase::~IMemoryStoreBase()
 }   // namespace ns_IMemoryStoreBase_dtor
 
 // @f4 0x141b1dfc0
-namespace ns_IMemoryStore_ctor {
 extern const char IMemoryStore_vftable[];
 
 DispatchObject* IMemoryStore_ctor(DispatchObject* self)
@@ -46,7 +43,6 @@ DispatchObject* IMemoryStore_ctor(DispatchObject* self)
     self->dispatch = IMemoryStore_vftable;
     return self;
 }
-}   // namespace ns_IMemoryStore_ctor
 
 // @f4 0x141b1dfe0
 namespace ns_IMemoryStore_dtor {
@@ -68,14 +64,12 @@ void IMemoryStoreBase::IMemoryStore_dtor()
 }   // namespace ns_IMemoryStore_dtor
 
 // @f4 0x141b1e000
-namespace ns_IMemoryStore_TryAllocateImpl {
 class ScrapHeap;
 
 int IMemoryStore_TryAllocateImpl(const ScrapHeap*)
 {
     return 0;
 }
-}   // namespace ns_IMemoryStore_TryAllocateImpl
 
 // @f4 0x141b1e010
 namespace ns_IMemoryStore_scalar_deleting_dtor {

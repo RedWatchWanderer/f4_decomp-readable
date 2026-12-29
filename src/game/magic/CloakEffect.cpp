@@ -253,7 +253,6 @@ bool CloakEffect_lambda_77f1fb54_operator_call(void* context, Entry** item)
 }   // namespace ns_CloakEffect_lambda_77f1fb54_operator_call
 
 // @f4 0x140c578e0
-namespace ns_CloakEffect_lambda_77f1fb54_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -270,7 +269,6 @@ bool CloakEffect_lambda_77f1fb54_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_CloakEffect_lambda_77f1fb54_helper_func_cdecl
 
 // @f4 0x140c57940
 namespace ns_CloakEffect_lambda_27489beb_operator_call {
@@ -659,7 +657,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CloakE
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CloakEffect
 
 // @f4 0x142a94910
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CloakEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -667,7 +664,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CloakEffect
 
 // @f4 0x142a94920
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CloakEffect {
@@ -753,7 +749,6 @@ void init_cloakRegistrar()
 }   // namespace ns_init_cloakRegistrar
 
 // @f4 0x142a949d0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_CloakEffect {
 extern float fHk2BSScaleSC_CloakEffect;
 extern float fBS2HkScaleSC_CloakEffect;
 
@@ -762,7 +757,6 @@ float init_bhkConvert_fBS2HkScaleSC_CloakEffect()
     fBS2HkScaleSC_CloakEffect = 1.0f / fHk2BSScaleSC_CloakEffect;
     return 1.0f / fHk2BSScaleSC_CloakEffect;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CloakEffect
 
 // @f4 0x142a94a60
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CloakEffect {
@@ -859,13 +853,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CloakEffect
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CloakEffect
 
 // @f4 0x142bd4a80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CloakEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CloakEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CloakEffect
 
 // @f4 0x142bd4a90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CloakEffect {

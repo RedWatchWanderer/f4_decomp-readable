@@ -262,12 +262,10 @@ Block* BSTSingletonSDMBase_ctor_BufferDesc(Block* block)
 }   // namespace ns_BSTSingletonSDMBase_ctor_BufferDesc
 
 // @f4 0x141b8f0a0
-namespace ns_BSTSingletonSDMOpStaticBuffer_BufferDesc_ctor {
 void* BSTSingletonSDMOpStaticBuffer_BufferDesc_ctor(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTSingletonSDMOpStaticBuffer_BufferDesc_ctor
 
 // @f4 0x141b8f0b0
 namespace ns_BufferDesc_ctor {
@@ -424,7 +422,6 @@ void BSTSingletonSDM_BufferDesc_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }   // namespace ns_BSTSingletonSDM_BufferDesc_BSTSingletonSDMOpStaticBuffer_InitSDM
 
 // @f4 0x141b8f3b0
-namespace ns_BSTSingletonSDMBase_InitSDM_BufferDesc {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BufferDesc_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BufferDesc;
 void* BufferDesc_ctor(void*);
@@ -436,7 +433,6 @@ void BSTSingletonSDMBase_InitSDM_BufferDesc()
         BSTSingletonSDMBase_pinstanceS_BufferDesc = BufferDesc_ctor(BSTSingletonSDMOpStaticBuffer_BufferDesc_QBuffer_cBuffer);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_BufferDesc
 
 // @f4 0x141b8f3e0
 namespace ns_BSTSingletonSDM_BufferDesc_BSTSingletonSDMOpStaticBuffer_KillSDM {

@@ -660,7 +660,6 @@ void* ConcreteObjectFormFactory_BGSBendableSpline_53_105_4_GetObjectName(UnkObje
 }   // namespace ns_ConcreteObjectFormFactory_BGSBendableSpline_53_105_4_GetObjectName
 
 // @f4 0x1402e74b0
-namespace ns_ConcreteObjectFormFactory_BGSBendableSpline_53_105_4_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -669,7 +668,6 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSBendableSpline_53_105_4_GetO
 {
     return static_cast<OBJECT_TYPE>(105);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSBendableSpline_53_105_4_GetObjectType
 
 // @f4 0x1429c11b0
 namespace ns_init_sBendableSplineFactory {

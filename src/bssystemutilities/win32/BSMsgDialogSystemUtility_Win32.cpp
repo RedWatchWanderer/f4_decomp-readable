@@ -29,11 +29,9 @@ void* BSMsgDialogSystemUtility_QInstance()
 }   // namespace ns_BSMsgDialogSystemUtility_QInstance
 
 // @f4 0x142c0bde0
-namespace ns_atexit_BSMsgDialogSystemUtility_QInstance_stmsgDialogSystemUtility {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char stmsgDialogSystemUtility;
 void BSMsgDialogSystemUtility_dtor(void *object);
 
 void atexit_BSMsgDialogSystemUtility_QInstance_stmsgDialogSystemUtility() { BSMsgDialogSystemUtility_dtor(&stmsgDialogSystemUtility); }
-}   // namespace ns_atexit_BSMsgDialogSystemUtility_QInstance_stmsgDialogSystemUtility

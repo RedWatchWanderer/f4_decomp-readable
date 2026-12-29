@@ -14,7 +14,6 @@
 #include "fields/hkcdBspBooleanImpl.h"
 
 // @f4 0x141fe97b0
-namespace ns_hkMath_countBitsSet_hkcdPlanarGeometryBooleanUtil {
 extern "C" const volatile __m128i xmm_0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f;
 extern "C" const volatile __m128i xmm_33333333333333333333333333333333;
 extern "C" const volatile __m128i xmm_55555555555555555555555555555555;
@@ -44,7 +43,6 @@ int hkMath_countBitsSet_hkcdPlanarGeometryBooleanUtil(unsigned int value) {
     x = _mm_add_epi32(x, z);
     return _mm_cvtsi128_si32(x);
 }
-}   // namespace ns_hkMath_countBitsSet_hkcdPlanarGeometryBooleanUtil
 
 // @f4 0x141fe98e0
 namespace ns_hkcdPlanarGeometryBooleanUtil_mergeInPlace {

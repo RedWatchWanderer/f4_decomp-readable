@@ -39,14 +39,12 @@ void cleanupLoadedObjecthkbBlenderGeneratorInternalState(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbBlenderGeneratorInternalState
 
 // @f4 0x141de0500
-namespace ns_getVtablehkbBlenderGeneratorInternalState {
 extern unsigned char hkbBlenderGeneratorInternalState_vftable[];
 
 void* getVtablehkbBlenderGeneratorInternalState()
 {
     return hkbBlenderGeneratorInternalState_vftable;
 }
-}   // namespace ns_getVtablehkbBlenderGeneratorInternalState
 
 // @f4 0x141de0510
 namespace ns_hkArray_ctor_hkbBlenderGenerator {
@@ -102,7 +100,6 @@ void* hkbBlenderGeneratorInternalState_operator_new_hkbBlenderGeneratorInternalS
 }   // namespace ns_hkbBlenderGeneratorInternalState_operator_new_hkbBlenderGeneratorInternalStateReflecti
 
 // @f4 0x142af9d90
-namespace ns_init_hkbBlenderGeneratorInternalStateClass {
 extern unsigned char hkbBlenderGeneratorInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbBlenderGeneratorInternalStateClass[];
@@ -113,7 +110,6 @@ void init_hkbBlenderGeneratorInternalStateClass()
 {
     hkClass_ctor(hkbBlenderGeneratorInternalStateClass, "hkbBlenderGeneratorInternalState", hkReferencedObjectClass_2, 64, 0, 0, 0, 0, hkbBlenderGeneratorInternalStateClass_Members, 8, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbBlenderGeneratorInternalStateClass
 
 // @f4 0x142af9e00
 namespace ns_init_hkbBlenderGeneratorInternalStateTypeInfo {

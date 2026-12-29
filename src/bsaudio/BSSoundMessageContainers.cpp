@@ -8,7 +8,6 @@
 #include "NiPointer.h"
 
 // @f4 0x141aee560
-namespace ns_SoundMessageList_dtor {
 void SoundMessageList_Clear();
 
 void SoundMessageList_dtor(void)
@@ -16,7 +15,6 @@ void SoundMessageList_dtor(void)
     SoundMessageList_Clear();
     return;
 }
-}   // namespace ns_SoundMessageList_dtor
 
 // @f4 0x141aee570
 namespace ns_SoundMessageList_RemoveHead {
@@ -180,7 +178,6 @@ void RenderCommandList::PushBack(RenderCommand* command)
 }   // namespace ns_SoundMessageList_AddTail
 
 // @f4 0x141aee690
-namespace ns_SoundMessageList_SwapContents {
 // src: REASONED exchanges the two corresponding fields in each record.
 void ExchangeQwordPairsAt0And8With0And8(uint64_t* first, uint64_t* second) {
     const uint64_t savedFirst = second[0];
@@ -190,10 +187,8 @@ void ExchangeQwordPairsAt0And8With0And8(uint64_t* first, uint64_t* second) {
     first[0] = savedFirst;
     first[1] = savedSecond;
 }
-}   // namespace ns_SoundMessageList_SwapContents
 
 // @f4 0x141aee7c0
-namespace ns_SoundMessageStack_dtor {
 void SoundMessageStack_Clear();
 
 void SoundMessageStack_dtor(void)
@@ -201,7 +196,6 @@ void SoundMessageStack_dtor(void)
     SoundMessageStack_Clear();
     return;
 }
-}   // namespace ns_SoundMessageStack_dtor
 
 // @f4 0x141aee7d0
 namespace ns_SoundMessageStack_Push {
@@ -434,7 +428,6 @@ void SoundMessageStack_Clear(Owner* self)
 }   // namespace ns_SoundMessageStack_Clear
 
 // @f4 0x141aeea60
-namespace ns_BSSoundMessage_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSSoundMessage_dtor(void*, int);
@@ -454,4 +447,3 @@ void* BSSoundMessage_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSSoundMessage_scalar_deleting_dtor

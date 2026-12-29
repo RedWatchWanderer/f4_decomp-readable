@@ -9,11 +9,7 @@
 #include <stdlib.h>
 
 // @f4 0x1428a2e10
-namespace ns_Umbra_AlignedPtr_Umbra_ImpTile_ctor {
 void* Umbra_AlignedPtr_Umbra_ImpTile_ctor(void** self) { *self = NULL; return self; }
-}   // namespace ns_Umbra_AlignedPtr_Umbra_ImpTile_ctor
 
 // @f4 0x1428a3230
-namespace ns_Umbra_AlignedPtr_Umbra_ImpTile_operator_assign {
 void* Umbra_AlignedPtr_Umbra_ImpTile_operator_assign(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_Umbra_AlignedPtr_Umbra_ImpTile_operator_assign

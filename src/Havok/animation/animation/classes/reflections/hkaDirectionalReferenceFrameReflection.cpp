@@ -8,7 +8,6 @@
 #include "shared/hkTypeInfo.h"
 
 // @f4 0x141e12af0
-namespace ns_finishLoadedObjecthkaDirectionalReferenceFrame {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkaDirectionalReferenceFrame_ctor(void* apThis);
@@ -18,7 +17,6 @@ void finishLoadedObjecthkaDirectionalReferenceFrame(void* apThis)
 	if (apThis)
 		hkaDirectionalReferenceFrame_ctor(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkaDirectionalReferenceFrame
 
 // @f4 0x141e12b10
 namespace ns_cleanupLoadedObjecthkaDirectionalReferenceFrame {
@@ -69,7 +67,6 @@ void* getVtablehkaDirectionalReferenceFrame()
 }   // namespace ns_getVtablehkaDirectionalReferenceFrame
 
 // @f4 0x142b13eb0
-namespace ns_init_hkaDirectionalReferenceFrameClass {
 extern unsigned char hkaDirectionalReferenceFrameClass_Members[];
 extern unsigned char hkaParameterizedReferenceFrameClass[];
 extern unsigned char hkaDirectionalReferenceFrameClass[];
@@ -80,10 +77,8 @@ void init_hkaDirectionalReferenceFrameClass()
 {
     hkClass_ctor(hkaDirectionalReferenceFrameClass, "hkaDirectionalReferenceFrame", hkaParameterizedReferenceFrameClass, 112, 0, 0, 0, 0, hkaDirectionalReferenceFrameClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkaDirectionalReferenceFrameClass
 
 // @f4 0x142b13f20
-namespace ns_init_hkaDirectionalReferenceFrameTypeInfo {
 extern hkTypeInfo hkaDirectionalReferenceFrameTypeInfo;
 const void* getVtablehkaDirectionalReferenceFrame();
 void finishLoadedObjecthkaDirectionalReferenceFrame(void* object, int finishing);
@@ -100,4 +95,3 @@ void InitTypeInfo_hkaDirectionalReferenceFrame()
     hkaDirectionalReferenceFrameTypeInfo.vtable = vtable;
     hkaDirectionalReferenceFrameTypeInfo.size = 0x70;
 }
-}   // namespace ns_init_hkaDirectionalReferenceFrameTypeInfo

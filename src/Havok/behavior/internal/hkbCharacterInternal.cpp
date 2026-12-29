@@ -190,7 +190,6 @@ bool hkbCharacter_isLuaDebuggerConnected(LocalObject* object)
 }   // namespace ns_hkbCharacter_isLuaDebuggerConnected
 
 // @f4 0x14198cd20
-namespace ns_hkbCharacter_getFilenameFromFunction {
 extern uint8_t str_empty[];
 extern void hkStringPtr_ctor(uint64_t);
 extern void hkStringPtr_ctor_char(uint64_t, uint64_t);
@@ -216,7 +215,6 @@ uint64_t hkbCharacter_getFilenameFromFunction(int64_t argument1,uint64_t argumen
   hkStringPtr_ctor_char((uint64_t)(argument2), (uint64_t)(str_empty));
   return argument2;
 }
-}   // namespace ns_hkbCharacter_getFilenameFromFunction
 
 // @f4 0x14198cdd0
 namespace ns_hkbCharacter_getLineNumberFromFunction {
@@ -438,7 +436,6 @@ bool hkbCharacter_hasScriptConditional(ElementOwner* owner)
 }   // namespace ns_hkbCharacter_hasScriptConditional
 
 // @f4 0x14198d2d0
-namespace ns_hkbLuaBase_LuaFileInfo_ctor {
 void hkStringPtr_ctor(void*);
 
 void* hkbLuaBase_LuaFileInfo_ctor(void* apArg1)
@@ -446,10 +443,8 @@ void* hkbLuaBase_LuaFileInfo_ctor(void* apArg1)
     hkStringPtr_ctor(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkbLuaBase_LuaFileInfo_ctor
 
 // @f4 0x14198d340
-namespace ns_hkStringMap_hasKey {
 extern uint64_t hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(uint64_t, uint64_t);
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(uint64_t, uint64_t, uint64_t);
 
@@ -461,4 +456,3 @@ uint64_t hkStringMap_hasKey(uint64_t argument1,uint64_t argument2,uint64_t argum
   hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(findKey));
   return argument2;
 }
-}   // namespace ns_hkStringMap_hasKey

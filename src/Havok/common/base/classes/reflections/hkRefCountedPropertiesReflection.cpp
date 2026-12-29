@@ -7,32 +7,26 @@
 #include <stdint.h>
 
 // @f4 0x1417b9d90
-namespace ns_hkRefCountedProperties_staticClass {
 extern unsigned char hkRefCountedPropertiesClass[];
 
 void* hkRefCountedProperties_staticClass()
 {
     return hkRefCountedPropertiesClass;
 }
-}   // namespace ns_hkRefCountedProperties_staticClass
 
 // @f4 0x1417b9da0
-namespace ns_hkRefCountedProperties_Entry_staticClass {
 extern unsigned char hkRefCountedPropertiesEntryClass[];
 
 void* hkRefCountedProperties_Entry_staticClass()
 {
     return hkRefCountedPropertiesEntryClass;
 }
-}   // namespace ns_hkRefCountedProperties_Entry_staticClass
 
 // @f4 0x1417b9db0
-namespace ns_finishLoadedObjecthkRefCountedPropertiesEntry {
 // src: PC_PDB_2019 0x1417b9db0
 extern "C" void finishLoadedObjecthkRefCountedPropertiesEntry(void* p, bool finishing)
 {
 }
-}   // namespace ns_finishLoadedObjecthkRefCountedPropertiesEntry
 
 // @f4 0x1417b9dc0
 namespace ns_cleanupLoadedObjecthkRefCountedPropertiesEntry {
@@ -73,7 +67,6 @@ hkRefPtr::~hkRefPtr() {
 }   // namespace ns_cleanupLoadedObjecthkRefCountedPropertiesEntry
 
 // @f4 0x1417b9e30
-namespace ns_finishLoadedObjecthkRefCountedProperties {
 void hkRefCountedProperties_ctor_hkFinishLoadedObjectFlag(void* param);
 
 void finishLoadedObjecthkRefCountedProperties(void* param)
@@ -83,10 +76,8 @@ void finishLoadedObjecthkRefCountedProperties(void* param)
         hkRefCountedProperties_ctor_hkFinishLoadedObjectFlag(param);
     }
 }
-}   // namespace ns_finishLoadedObjecthkRefCountedProperties
 
 // @f4 0x1417b9e50
-namespace ns_cleanupLoadedObjecthkRefCountedProperties {
 void hkRefCountedProperties_dtor();
 
 void cleanupLoadedObjecthkRefCountedProperties(void)
@@ -94,7 +85,6 @@ void cleanupLoadedObjecthkRefCountedProperties(void)
     hkRefCountedProperties_dtor();
     return;
 }
-}   // namespace ns_cleanupLoadedObjecthkRefCountedProperties
 
 // @f4 0x1417b9e60
 namespace ns_hkRefCountedProperties_Entry_ctor {
@@ -110,25 +100,20 @@ hkRefCountedProperties_Entry_ctor::hkRefCountedProperties_Entry_ctor()
 }   // namespace ns_hkRefCountedProperties_Entry_ctor
 
 // @f4 0x1417b9e70
-namespace ns_hkRefCountedProperties_Entry_operator_new {
 // src: PC_PDB_2019 0x1417b9e70  static void* hkRefCountedProperties::Entry::operator new(unsigned __int64, void* p)
 void* hkRefCountedProperties_Entry_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkRefCountedProperties_Entry_operator_new
 
 // @f4 0x1417b9e80
-namespace ns_hkRefCountedProperties_operator_new_hkRefCountedPropertiesReflection {
 // src: PC_PDB_2019 0x1417b9e80  static void* hkRefCountedProperties::operator new(unsigned __int64, void* p)
 void* hkRefCountedProperties_operator_new_hkRefCountedPropertiesReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkRefCountedProperties_operator_new_hkRefCountedPropertiesReflection
 
 // @f4 0x142ae1bb0
-namespace ns_init_hkRefCountedPropertiesClass {
 extern unsigned char hkRefCountedProperties_Members[];
 extern unsigned char hkRefCountedPropertiesEnums[];
 extern unsigned char hkRefCountedPropertiesClass[];
@@ -139,7 +124,6 @@ void init_hkRefCountedPropertiesClass()
 {
     hkClass_ctor(hkRefCountedPropertiesClass, "hkRefCountedProperties", 0, 16, 0, 0, hkRefCountedPropertiesEnums, 1, hkRefCountedProperties_Members, 1, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkRefCountedPropertiesClass
 
 // @f4 0x142ae1c20
 namespace ns_init_hkRefCountedPropertiesEntryClass {

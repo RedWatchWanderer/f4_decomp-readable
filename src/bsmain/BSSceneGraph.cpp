@@ -238,7 +238,6 @@ float BSSceneGraph_GetNearDistance()
 }   // namespace ns_BSSceneGraph_GetNearDistance
 
 // @f4 0x141cde9b0
-namespace ns_BSSceneGraph_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, unsigned char);
@@ -258,7 +257,6 @@ void* BSSceneGraph_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSSceneGraph_scalar_deleting_dtor
 
 // @f4 0x141cdea10
 namespace ns_NiVisibleArray_scalar_deleting_dtor {
@@ -306,7 +304,6 @@ const NiRTTI* BSSceneGraph_GetRTTI(const BSSceneGraph*)
 }   // namespace ns_BSSceneGraph_GetRTTI
 
 // @f4 0x142af5260
-namespace ns_init_BSSceneGraph_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSSceneGraph_ms_RTTI;
@@ -318,7 +315,6 @@ void init_BSSceneGraph_ms_RTTI()
 {
     NiRTTI_ctor(&BSSceneGraph_ms_RTTI, "BSSceneGraph", &NiNode_ms_RTTI);
 }
-}   // namespace ns_init_BSSceneGraph_ms_RTTI
 
 // @f4 0x142bfe7e0
 namespace ns_atexit_BSSceneGraph_fDefault1stPersonFOV {
@@ -341,7 +337,6 @@ void DestroyINISetting_fDefault1stPersonFOV_Display()
 }   // namespace ns_atexit_BSSceneGraph_fDefault1stPersonFOV
 
 // @f4 0x142bfe820
-namespace ns_atexit_BSSceneGraph_fDefaultWorldFOV {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -358,7 +353,6 @@ void DestroyINISetting_fDefaultWorldFOV_Display()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&BSSceneGraph_fDefaultWorldFOV));
 	Setting_dtor(&BSSceneGraph_fDefaultWorldFOV);
 }
-}   // namespace ns_atexit_BSSceneGraph_fDefaultWorldFOV
 
 // @f4 0x142bfe860
 namespace ns_atexit_BSSceneGraph_fNear1stPersonDistance {
@@ -381,7 +375,6 @@ void DestroyINISetting_fNear1stPersonDistance_Display()
 }   // namespace ns_atexit_BSSceneGraph_fNear1stPersonDistance
 
 // @f4 0x142bfe8a0
-namespace ns_atexit_BSSceneGraph_fNearDistance {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -398,7 +391,6 @@ void DestroyINISetting_fNearDistance_Display()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&BSSceneGraph_fNearDistance));
 	Setting_dtor(&BSSceneGraph_fNearDistance);
 }
-}   // namespace ns_atexit_BSSceneGraph_fNearDistance
 
 // @f4 0x142bfe8e0
 namespace ns_atexit_BSSceneGraph_fNoLODFarDistanceMax {
@@ -421,7 +413,6 @@ void DestroyINISetting_fNoLODFarDistanceMax_Display()
 }   // namespace ns_atexit_BSSceneGraph_fNoLODFarDistanceMax
 
 // @f4 0x142bfe920
-namespace ns_atexit_BSSceneGraph_fNoLODFarDistanceMin {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -438,7 +429,6 @@ void DestroyINISetting_fNoLODFarDistanceMin_Display()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&BSSceneGraph_fNoLODFarDistanceMin));
 	Setting_dtor(&BSSceneGraph_fNoLODFarDistanceMin);
 }
-}   // namespace ns_atexit_BSSceneGraph_fNoLODFarDistanceMin
 
 // @f4 0x142bfe960
 namespace ns_atexit_BSSceneGraph_fNoLODFarDistancePct {

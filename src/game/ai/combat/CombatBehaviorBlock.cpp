@@ -1141,7 +1141,6 @@ extern "C" void CombatBehaviorFunc1_operator_cast_bool_bool_CombatBehaviorFunc2(
 }   // namespace ns_CombatBehaviorFunc1_operator_cast_bool_bool_CombatBehaviorFunc2
 
 // @f4 0x1410f46d0
-namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorContextBlock {
 void CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextBlock(void* apThis);
 
 void* CombatBehaviorTree_AddValueNode_CombatBehaviorContextBlock(void* apThis)
@@ -1149,7 +1148,6 @@ void* CombatBehaviorTree_AddValueNode_CombatBehaviorContextBlock(void* apThis)
 	CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextBlock(apThis);
 	return apThis;
 }
-}   // namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorContextBlock
 
 // @f4 0x1410f46f0
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextBlock {
@@ -2769,7 +2767,6 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeValueNodeT<unsigned int, Combat
 }   // namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorContextBlock
 
 // @f4 0x1410f5d60
-namespace ns_CombatBehaviorContextBlock_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBehaviorContextMelee_dtor(void*, int);
@@ -2789,7 +2786,6 @@ void* CombatBehaviorContextBlock_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_CombatBehaviorContextBlock_scalar_deleting_dtor
 
 // @f4 0x1410f5dc0
 namespace ns_CombatBehaviorContext_CombatBehaviorContextMelee_Abort {
@@ -3969,7 +3965,6 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockThreat_GetType()
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockThreat_GetType
 
 // @f4 0x1410f6b40
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_GetType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorParry;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_GetClassType_type[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -3986,7 +3981,6 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_GetType()
     }
     return CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_GetClassType_type;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_GetType
 
 // @f4 0x1410f6ba0
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorContextBlock {
@@ -4568,7 +4562,6 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockThreat_Validate(CombatB
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockThreat_Validate
 
 // @f4 0x1410f7190
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_Validate {
 class CombatBehaviorParry;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
@@ -4582,7 +4575,6 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_Validate(CombatBehavio
 {
     return CombatBehaviorAction_Validate(thread);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_Validate
 
 // @f4 0x142abccf0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorBlock {
@@ -4797,7 +4789,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorBlock()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorBlock
 
 // @f4 0x142bebce0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorBlock {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -4816,7 +4807,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorBlock
 
 // @f4 0x142bebd40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorBlock {

@@ -6,16 +6,13 @@
 #include <intrin.h>
 
 // @f4 0x141932670
-namespace ns_hkGetSystemTime {
 // src: PC_PDB_2019 0x141932670
 extern "C" unsigned __int64 hkGetSystemTime()
 {
     return (unsigned __int64)_time64(0);
 }
-}   // namespace ns_hkGetSystemTime
 
 // @f4 0x141932680
-namespace ns_time_hkSystemTime {
 extern void (*imp_time64)(void);
 
 void time_hkSystemTime(void)
@@ -23,4 +20,3 @@ void time_hkSystemTime(void)
     imp_time64();
     return;
 }
-}   // namespace ns_time_hkSystemTime

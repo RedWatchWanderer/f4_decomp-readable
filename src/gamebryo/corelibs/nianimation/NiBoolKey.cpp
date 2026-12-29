@@ -139,13 +139,11 @@ void NiBoolKey_LoadBinary(uint64_t self, uint64_t stream)
 }   // namespace ns_NiBoolKey_LoadBinary
 
 // @f4 0x141c4d120
-namespace ns_NiBoolKey_SaveToStream {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiBoolKey_SaveToStream()
 {
 }
-}   // namespace ns_NiBoolKey_SaveToStream
 
 // @f4 0x141c4d130
 namespace ns_NiBoolKey_SaveBinary {
@@ -254,13 +252,11 @@ void* NiBoolKeyautoloader_ctor(void* apArg1)
 }   // namespace ns_NiBoolKeyautoloader_ctor
 
 // @f4 0x141c4d440
-namespace ns_NiBoolKey_ComputeMaxCurvature {
 // Same code as 0x14104dbb0 (matched). Original name unknown.
 float NiBoolKey_ComputeMaxCurvature()
 {
     return 0.0f;
 }
-}   // namespace ns_NiBoolKey_ComputeMaxCurvature
 
 // @f4 0x141c4d450
 namespace ns_NiBoolKey_Copy {
@@ -272,13 +268,11 @@ void NiBoolKey_Copy()
 }   // namespace ns_NiBoolKey_Copy
 
 // @f4 0x141c4d460
-namespace ns_NiBoolKey_CreateArray {
 // Same code as 0x1416dcfd0 (matched). Original name unknown.
 int NiBoolKey_CreateArray()
 {
     return 0;
 }
-}   // namespace ns_NiBoolKey_CreateArray
 
 // @f4 0x141c4d470
 namespace ns_NiBoolKey_DeleteArray {
@@ -290,13 +284,11 @@ void NiBoolKey_DeleteArray()
 }   // namespace ns_NiBoolKey_DeleteArray
 
 // @f4 0x141c4d480
-namespace ns_NiBoolKey_FillDerivedVals {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiBoolKey_FillDerivedVals()
 {
 }
-}   // namespace ns_NiBoolKey_FillDerivedVals
 
 // @f4 0x141c4d4a0
 namespace ns_NiBoolKey_Interpolate {
@@ -309,14 +301,12 @@ void NiBoolKey_Interpolate(void*, void*, void*, unsigned char* result)
 }   // namespace ns_NiBoolKey_Interpolate
 
 // @f4 0x141c4d4b0
-namespace ns_NiBoolKey_InterpolateD1 {
 extern unsigned char NiBoolKey_ms_bDefault;
 
 void NiBoolKey_InterpolateD1(void*, void*, void*, unsigned char* result)
 {
     *result = NiBoolKey_ms_bDefault;
 }
-}   // namespace ns_NiBoolKey_InterpolateD1
 
 // @f4 0x141c4d4c0
 namespace ns_NiBoolKey_InterpolateD2 {
@@ -329,7 +319,6 @@ void NiBoolKey_InterpolateD2(void*, void*, void*, unsigned char* result)
 }   // namespace ns_NiBoolKey_InterpolateD2
 
 // @f4 0x142af1fd0
-namespace ns_init_theNiBoolKeyautoloader {
 extern uint32_t NiBoolKeyautoloaderresult;
 uint32_t NiBoolKey_RegisterLoader();
 
@@ -337,4 +326,3 @@ void init_theNiBoolKeyautoloader()
 {
     NiBoolKeyautoloaderresult = NiBoolKey_RegisterLoader();
 }
-}   // namespace ns_init_theNiBoolKeyautoloader

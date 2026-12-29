@@ -1276,7 +1276,6 @@ void ThirdPersonState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }   // namespace ns_ThirdPersonState_SaveGame
 
 // @f4 0x1412529a0
-namespace ns_ThirdPersonState_LoadGame {
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t BGSLoadGameBuffer_LoadStringA_BSFixedString(uint64_t, uint64_t);
 
@@ -1298,7 +1297,6 @@ uint64_t ThirdPersonState_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, self + 0xc8);
     return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x12f, 1, 1);
 }
-}   // namespace ns_ThirdPersonState_LoadGame
 
 // @f4 0x141252a90
 namespace ns_ThirdPersonState_Revert {
@@ -1821,7 +1819,6 @@ bool ThirdPersonState_lambda_9929b121_operator_call(void* context, ManagedObject
 }   // namespace ns_ThirdPersonState_lambda_9929b121_operator_call
 
 // @f4 0x141255b80
-namespace ns_ThirdPersonState_lambda_9929b121_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1838,7 +1835,6 @@ bool ThirdPersonState_lambda_9929b121_helper_func_cdecl(ManagedObject* const& ob
     }
     return true;
 }
-}   // namespace ns_ThirdPersonState_lambda_9929b121_helper_func_cdecl
 
 // @f4 0x141255c40
 namespace ns_ThirdPersonState_lambda_993b9039_operator_call {
@@ -1982,7 +1978,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ThirdPersonState()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ThirdPersonState
 
 // @f4 0x142ac4f40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ThirdPersonState {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ThirdPersonState();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1991,7 +1986,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ThirdPersonState
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ThirdPersonState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ThirdPersonState
 
 // @f4 0x142ac4f50
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ThirdPersonState {
@@ -2076,7 +2070,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ThirdPersonState()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ThirdPersonState
 
 // @f4 0x142ac5300
-namespace ns_init_bhkConvert_fBS2HkScaleSC_ThirdPersonState {
 extern float fHk2BSScaleSC_ThirdPersonState;
 extern float fBS2HkScaleSC_ThirdPersonState;
 
@@ -2085,7 +2078,6 @@ float init_bhkConvert_fBS2HkScaleSC_ThirdPersonState()
     fBS2HkScaleSC_ThirdPersonState = 1.0f / fHk2BSScaleSC_ThirdPersonState;
     return 1.0f / fHk2BSScaleSC_ThirdPersonState;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ThirdPersonState
 
 // @f4 0x142ac55c0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ThirdPersonState {
@@ -2182,13 +2174,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ThirdPersonState
 
 // @f4 0x142bef870
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ThirdPersonState {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ThirdPersonState()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ThirdPersonState
 
 // @f4 0x142bef880
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ThirdPersonState {

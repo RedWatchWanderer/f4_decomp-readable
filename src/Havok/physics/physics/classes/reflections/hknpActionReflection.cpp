@@ -123,7 +123,6 @@ void init_hknpBinaryActionClass()
 }   // namespace ns_init_hknpBinaryActionClass
 
 // @f4 0x142b0d960
-namespace ns_init_hknpUnaryActionClass {
 extern unsigned char hknpUnaryActionClass_Members[];
 extern unsigned char hknpActionClass[];
 extern unsigned char hknpUnaryActionClass[];
@@ -134,4 +133,3 @@ void init_hknpUnaryActionClass()
 {
     hkClass_ctor(hknpUnaryActionClass, "hknpUnaryAction", hknpActionClass, 32, 0, 0, 0, 0, hknpUnaryActionClass_Members, 1, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hknpUnaryActionClass

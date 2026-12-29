@@ -722,7 +722,6 @@ NiPoint3 NiPSysVortexFieldModifier::VortexDirection(NiPoint3& kVortexPos, NiPoin
 }   // namespace ns_NiPSysVortexFieldModifier_VortexDirection
 
 // @f4 0x142af3ea0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysVortexFieldModifier {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysVortexFieldModifier;
@@ -737,10 +736,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysVortexFieldModifier()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysVortexFieldModifier = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysVortexFieldModifier
 
 // @f4 0x142af3ec0
-namespace ns_init_ISQRT_FACTOR_NiPSysVortexFieldModifier {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -758,4 +755,3 @@ void init_ISQRT_FACTOR_NiPSysVortexFieldModifier()
 
     ISQRT_FACTOR_NiPSysVortexFieldModifier = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysVortexFieldModifier

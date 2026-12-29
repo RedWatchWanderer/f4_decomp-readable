@@ -66,7 +66,6 @@ extern "C" TargetStruct* bnet_ConversionUtil_ConvertUnsignedInteger64T_ctor(Targ
 }   // namespace ns_bnet_ConversionUtil_ConvertUnsignedInteger64T_ctor
 
 // @f4 0x1426e1b10
-namespace ns_bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call {
 void* bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_bool(void* a, void* b, void* c, void* d, bool flag);
 
 // Calls bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_bool with a null fourth argument and the flag clear.
@@ -74,4 +73,3 @@ void* bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call(void* a, void*
 {
     return bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_bool(a, b, c, 0, false);
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call

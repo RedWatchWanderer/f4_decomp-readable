@@ -9,7 +9,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x141cc2bb0
-namespace ns_BSMultiBoundShape_LoadBinary {
 void NiObject_LoadBinary();
 
 void BSMultiBoundShape_LoadBinary(void)
@@ -17,10 +16,8 @@ void BSMultiBoundShape_LoadBinary(void)
     NiObject_LoadBinary();
     return;
 }
-}   // namespace ns_BSMultiBoundShape_LoadBinary
 
 // @f4 0x141cc2bc0
-namespace ns_BSMultiBoundShape_LinkObject {
 void NiObject_LinkObject();
 
 void BSMultiBoundShape_LinkObject(void)
@@ -28,7 +25,6 @@ void BSMultiBoundShape_LinkObject(void)
     NiObject_LinkObject();
     return;
 }
-}   // namespace ns_BSMultiBoundShape_LinkObject
 
 // @f4 0x141cc2bd0
 namespace ns_BSMultiBoundShape_RegisterStreamables {
@@ -46,7 +42,6 @@ bool Object::BSMultiBoundShape_RegisterStreamables()
 }   // namespace ns_BSMultiBoundShape_RegisterStreamables
 
 // @f4 0x141cc2bf0
-namespace ns_BSMultiBoundShape_SaveBinary {
 void NiObject_SaveBinary();
 
 void BSMultiBoundShape_SaveBinary(void)
@@ -54,10 +49,8 @@ void BSMultiBoundShape_SaveBinary(void)
     NiObject_SaveBinary();
     return;
 }
-}   // namespace ns_BSMultiBoundShape_SaveBinary
 
 // @f4 0x141cc2c00
-namespace ns_BSMultiBoundShape_IsEqual {
 void NiObject_IsEqual();
 
 void BSMultiBoundShape_IsEqual(void)
@@ -65,17 +58,14 @@ void BSMultiBoundShape_IsEqual(void)
     NiObject_IsEqual();
     return;
 }
-}   // namespace ns_BSMultiBoundShape_IsEqual
 
 // @f4 0x141cc2c10
-namespace ns_BSMultiBoundShape_CreateClone {
 class BSMultiBoundShape;
 
 BSMultiBoundShape* BSMultiBoundShape_CreateClone(BSMultiBoundShape* self)
 {
     return self;
 }
-}   // namespace ns_BSMultiBoundShape_CreateClone
 
 // @f4 0x141cc2c20
 namespace ns_BSMultiBoundShape_CopyMembers {
@@ -136,33 +126,27 @@ BSMultiBoundShape::BSMultiBoundShape() : value(0)
 }   // namespace ns_BSMultiBoundShape_ctor
 
 // @f4 0x141cc2c80
-namespace ns_BSMultiBoundShape_GetPointWithin {
 class BSMultiBoundShape;
 
 bool BSMultiBoundShape_GetPointWithin(const BSMultiBoundShape*)
 {
     return false;
 }
-}   // namespace ns_BSMultiBoundShape_GetPointWithin
 
 // @f4 0x141cc2c90
-namespace ns_BSMultiBoundShape_SetCenter {
 class BSMultiBoundShape;
 
 void BSMultiBoundShape_SetCenter(BSMultiBoundShape*)
 {
 }
-}   // namespace ns_BSMultiBoundShape_SetCenter
 
 // @f4 0x141cc2ca0
-namespace ns_BSMultiBoundShape_MoveToWorld {
 class BSMultiBoundShape;
 
 bool BSMultiBoundShape_MoveToWorld(const BSMultiBoundShape*)
 {
     return true;
 }
-}   // namespace ns_BSMultiBoundShape_MoveToWorld
 
 // @f4 0x141cc2cb0
 namespace ns_BSMultiBoundShape_VisibleAgainstActiveOccluders {
@@ -419,7 +403,6 @@ int BSOcclusionShape_QCullResult(const UnknownRecord* record)
 }   // namespace ns_BSOcclusionShape_QCullResult
 
 // @f4 0x142af4960
-namespace ns_init_BSMultiBoundShape_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSMultiBoundShape_ms_RTTI;
@@ -431,4 +414,3 @@ void init_BSMultiBoundShape_ms_RTTI()
 {
     NiRTTI_ctor(&BSMultiBoundShape_ms_RTTI, "BSMultiBoundShape", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_BSMultiBoundShape_ms_RTTI

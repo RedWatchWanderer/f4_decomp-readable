@@ -3236,7 +3236,6 @@ Object2* hkpPrismaticConstraintData_Atoms_operator_assign(Object2* apArg1, Objec
 }   // namespace ns_hkpPrismaticConstraintData_Atoms_operator_assign
 
 // @f4 0x1417c1e80
-namespace ns_hkpRagdollConstraintData_Atoms_operator_assign {
 // The game's name for this row is hkpRagdollConstraintData::Atoms::operator= (src: PDB 1.10.155).
 uint16_t * hkpRagdollConstraintData_Atoms_operator_assign(uint16_t *argument1,uint16_t *argument2)
 {
@@ -3297,7 +3296,6 @@ uint16_t * hkpRagdollConstraintData_Atoms_operator_assign(uint16_t *argument1,ui
   *(uint32_t *)(argument1 + 0xbe) = *(uint32_t *)(argument2 + 0xbe);
   return argument1;
 }
-}   // namespace ns_hkpRagdollConstraintData_Atoms_operator_assign
 
 // @f4 0x1417c2110
 namespace ns_hkpRagdollMotorConstraintAtom_operator_assign {

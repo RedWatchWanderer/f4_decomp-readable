@@ -844,7 +844,6 @@ void TESObjectCONT_HandleOpenFinish(void* unused, void* first, void* second)
 }   // namespace ns_TESObjectCONT_HandleOpenFinish
 
 // @f4 0x14033a1c0
-namespace ns_TESObjectCONT_lambda_0326e7bb_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
@@ -854,7 +853,6 @@ int TESObjectCONT_lambda_0326e7bb_operator_call(Target** slot)
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_TESObjectCONT_lambda_0326e7bb_operator_call
 
 // @f4 0x14033a1f0
 namespace ns_TESObjectCONT_lambda_86400717_operator_call {
@@ -1103,7 +1101,6 @@ bool TESObjectCONT_lambda_acfab972_helper_func_cdecl(ManagedObject* const& objec
 }   // namespace ns_TESObjectCONT_lambda_acfab972_helper_func_cdecl
 
 // @f4 0x14033a600
-namespace ns_TESObjectCONT_lambda_2370a67e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -1112,7 +1109,6 @@ bool TESObjectCONT_lambda_2370a67e_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_TESObjectCONT_lambda_2370a67e_operator_call
 
 // @f4 0x14033a620
 namespace ns_TESObjectCONT_lambda_2370a67e_helper_func_cdecl {
@@ -1244,7 +1240,6 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry
 }   // namespace ns_TESObjectCONT_lambda_a5be97c7_operator_call
 
 // @f4 0x14033a800
-namespace ns_TESObjectCONT_lambda_9ffe05d8_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
 int TESObjectCONT_lambda_9ffe05d8_operator_call(void* apArg1)
@@ -1253,7 +1248,6 @@ int TESObjectCONT_lambda_9ffe05d8_operator_call(void* apArg1)
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_TESObjectCONT_lambda_9ffe05d8_operator_call
 
 // @f4 0x14033a840
 namespace ns_TESObjectCONT_lambda_ab97484f_operator_call {
@@ -1640,7 +1634,6 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectCONT
 
 // @f4 0x1429c5a70
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESObjectCONT {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1653,7 +1646,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESObjectCONT
 
 // @f4 0x1429c5ac0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectCONT {
@@ -1728,7 +1720,6 @@ void init_CONTregister()
 }   // namespace ns_init_CONTregister
 
 // @f4 0x1429c5b40
-namespace ns_init_DEG_15_TESObjectCONT {
 extern float DEG_1_TESObjectCONT;
 extern float real_41700000;
 extern float DEG_15_TESObjectCONT;
@@ -1737,7 +1728,6 @@ void init_DEG_15_TESObjectCONT()
 {
 	DEG_15_TESObjectCONT = real_41700000 * DEG_1_TESObjectCONT;
 }
-}   // namespace ns_init_DEG_15_TESObjectCONT
 
 // @f4 0x1429c5b60
 namespace ns_init_DEG_1_TESObjectCONT {
@@ -1824,7 +1814,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESObjectCONT
 
 // @f4 0x1429c5c70
-namespace ns_init_Movement_Constants_fSmallAngleS_TESObjectCONT {
 extern float DEG_1_TESObjectCONT;
 extern float fSmallAngleS_TESObjectCONT;
 
@@ -1832,7 +1821,6 @@ void init_Movement_Constants_fSmallAngleS_TESObjectCONT()
 {
     fSmallAngleS_TESObjectCONT = DEG_1_TESObjectCONT;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_TESObjectCONT
 
 // @f4 0x1429c5c90
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESObjectCONT {
@@ -1932,13 +1920,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectCON
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectCONT
 
 // @f4 0x142b650c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESObjectCONT {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESObjectCONT()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESObjectCONT
 
 // @f4 0x142b650d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectCONT {

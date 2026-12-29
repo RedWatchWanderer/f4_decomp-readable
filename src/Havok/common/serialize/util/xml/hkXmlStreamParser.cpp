@@ -401,14 +401,12 @@ unsigned char* hkXmlStreamParser_hasAttribute(void* parser, unsigned char* out, 
 }   // namespace ns_hkXmlStreamParser_hasAttribute
 
 // @f4 0x141942230
-namespace ns_hkXmlStreamParser_getLexeme {
 int64_t * hkXmlStreamParser_getLexeme(int64_t argument1,int64_t *argument2)
 {
   *argument2 = (int64_t)*(int *)(argument1 + 0x6c) + *(int64_t *)(argument1 + 0x78);
   argument2[1] = *(int64_t *)(argument1 + 0x70);
   return argument2;
 }
-}   // namespace ns_hkXmlStreamParser_getLexeme
 
 // @f4 0x141942250
 namespace ns_hkXmlStreamParser_dumpParse {
@@ -1201,7 +1199,6 @@ hkXmlStreamParser::Token hkXmlStreamParser::_advance()
 }   // namespace ns_hkXmlStreamParser_advance_2
 
 // @f4 0x141942ed0
-namespace ns_dumpAttributes {
 extern uint8_t str_empty_8[];
 extern uint8_t str_empty_11[];
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
@@ -1238,10 +1235,8 @@ void dumpAttributes(int64_t argument1,uint64_t argument2)
   }
   return;
 }
-}   // namespace ns_dumpAttributes
 
 // @f4 0x141943000
-namespace ns_hkXmlStreamParser_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1255,7 +1250,6 @@ void hkXmlStreamParser_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkXmlStreamParser_operator_delete
 
 // @f4 0x141943080
 namespace ns_hkXmlStreamParser_scalar_deleting_dtor {

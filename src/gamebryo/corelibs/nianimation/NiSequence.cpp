@@ -283,7 +283,6 @@ void NiSequence_RegisterStreamables(void)
 }   // namespace ns_NiSequence_RegisterStreamables
 
 // @f4 0x141c44f30
-namespace ns_NiSequence_SaveBinary {
 void NiObject_SaveBinary();
 
 void NiSequence_SaveBinary(void)
@@ -291,7 +290,6 @@ void NiSequence_SaveBinary(void)
     NiObject_SaveBinary();
     return;
 }
-}   // namespace ns_NiSequence_SaveBinary
 
 // @f4 0x141c44f40
 namespace ns_NiSequence_IsEqual {
@@ -305,7 +303,6 @@ void NiSequence_IsEqual(void)
 }   // namespace ns_NiSequence_IsEqual
 
 // @f4 0x141c44f50
-namespace ns_NiSequence_CreateObject {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -323,7 +320,6 @@ void NiSequence_CreateObject()
         NiSequence_ctor(result, 0, 12, 12);
     }
 }
-}   // namespace ns_NiSequence_CreateObject
 
 // @f4 0x141c45150
 namespace ns_NiSequence_CreateFromKFFile {
@@ -734,7 +730,6 @@ NiTPrimitiveArray_char* ConstructNiTPrimitiveArray_char(NiTPrimitiveArray_char* 
 }   // namespace ns_NiTPrimitiveArray_char_ctor
 
 // @f4 0x141c457e0
-namespace ns_NiPointer_NiTransformController_operator_assign_NiSequence {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiTransformController_operator_assign_NiSequence(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -750,7 +745,6 @@ OwnedRef** NiPointer_NiTransformController_operator_assign_NiSequence(OwnedRef**
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiTransformController_operator_assign_NiSequence
 
 // @f4 0x141c45840
 namespace ns_NiPointer_NiTransformController_vector_deleting_dtor {
@@ -1420,7 +1414,6 @@ void NiTArray_char_NiTMallocInterface_char_SetSize(PointerArray* array, uint16_t
 }   // namespace ns_NiTArray_char_NiTMallocInterface_char_SetSize
 
 // @f4 0x142af1cb0
-namespace ns_init_NiSequence_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiSequence_ms_RTTI;
@@ -1432,7 +1425,6 @@ void init_NiSequence_ms_RTTI()
 {
     NiRTTI_ctor(&NiSequence_ms_RTTI, "NiSequence", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_NiSequence_ms_RTTI
 
 // @f4 0x142bfe220
 namespace ns_atexit_NiTArray_tcmp_NiTransformController {

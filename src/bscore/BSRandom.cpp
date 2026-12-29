@@ -153,7 +153,6 @@ float BSRandom_Float0To1() {
 }   // namespace ns_BSRandom_Float0To1
 
 // @f4 0x141b12f10
-namespace ns_BSRandom_Float0To1Seed {
 // src: reasoned name — indexed float table lookup, target index masked to 9 bits.
 extern "C" {
     extern float Float0To1DistA[];
@@ -163,7 +162,6 @@ float BSRandom_Float0To1Seed(int index)
 {
     return Float0To1DistA[index & 0x1ff];
 }
-}   // namespace ns_BSRandom_Float0To1Seed
 
 // @f4 0x141b12f30
 namespace ns_BSRandom_FloatNeg1To1 {
@@ -474,7 +472,6 @@ float init_Float2PIDist()
 }   // namespace ns_init_Float2PIDist
 
 // @f4 0x142aecd60
-namespace ns_init_Generator {
 extern uint32_t Generator_2;
 extern uint32_t Generator_Ax_1[];
 extern uint32_t Generator_Ax_624;
@@ -498,4 +495,3 @@ void GeneratorDynamicInitializer()
 
     Generator_2 = 0x270;
 }
-}   // namespace ns_init_Generator

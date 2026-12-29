@@ -845,7 +845,6 @@ bool MovementAvoidanceManager_lambda_17be0609_operator_call(void* context, Entry
 }   // namespace ns_MovementAvoidanceManager_lambda_17be0609_operator_call
 
 // @f4 0x140f258c0
-namespace ns_MovementAvoidanceManager_lambda_17be0609_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -862,7 +861,6 @@ bool MovementAvoidanceManager_lambda_17be0609_helper_func_cdecl(ManagedObject* c
     }
     return true;
 }
-}   // namespace ns_MovementAvoidanceManager_lambda_17be0609_helper_func_cdecl
 
 // @f4 0x140f25920
 namespace ns_BSTArray_Add_BSTTuple_IMovementAvoidanceManager_AvoidanceData {
@@ -2175,7 +2173,6 @@ void BSTArrayInternal_SwapItems_Swap_IMovementAvoidanceManager(void* first, void
 }   // namespace ns_BSTArrayInternal_SwapItems_Swap_IMovementAvoidanceManager
 
 // @f4 0x142aae5c0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementAvoidanceManager {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementAvoidanceManager();
 int atexit_atonexit(void (*callback)());
@@ -2192,7 +2189,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Moveme
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementAvoidanceManager);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementAvoidanceManager
 
 // @f4 0x142aae5f0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MovementAvoidanceManager {
@@ -2273,7 +2269,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MovementAvoidanceManager()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementAvoidanceManager
 
 // @f4 0x142aae6f0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementAvoidanceManager {
 extern float fHk2BSScaleSC_MovementAvoidanceManager;
 extern float fBS2HkScaleSC_MovementAvoidanceManager;
 
@@ -2282,7 +2277,6 @@ float init_bhkConvert_fBS2HkScaleSC_MovementAvoidanceManager()
     fBS2HkScaleSC_MovementAvoidanceManager = 1.0f / fHk2BSScaleSC_MovementAvoidanceManager;
     return 1.0f / fHk2BSScaleSC_MovementAvoidanceManager;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementAvoidanceManager
 
 // @f4 0x142aae710
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementAvoidanceManager {
@@ -2375,13 +2369,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementAvo
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementAvoidanceManager
 
 // @f4 0x142be5030
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementAvoidanceManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementAvoidanceManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementAvoidanceManager
 
 // @f4 0x142be5040
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementAvoidanceManager {

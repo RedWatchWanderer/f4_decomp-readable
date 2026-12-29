@@ -354,7 +354,6 @@ const NiRTTI* NiBoolInterpController::GetRTTI() const
 }   // namespace ns_NiBoolInterpController_GetRTTI
 
 // @f4 0x142af22f0
-namespace ns_init_NiBoolInterpController_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBoolInterpController_ms_RTTI;
@@ -366,4 +365,3 @@ void init_NiBoolInterpController_ms_RTTI()
 {
     NiRTTI_ctor(&NiBoolInterpController_ms_RTTI, "NiBoolInterpController", &NiSingleInterpController_ms_RTTI);
 }
-}   // namespace ns_init_NiBoolInterpController_ms_RTTI

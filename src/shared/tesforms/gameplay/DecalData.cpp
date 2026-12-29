@@ -42,15 +42,12 @@ Set* DecalData_ctor(Set* self)
 }   // namespace ns_DecalData_ctor
 
 // @f4 0x1404c4910
-namespace ns_DecalData_dtor {
 // Does nothing (an empty override or callback).
 void DecalData_dtor()
 {
 }
-}   // namespace ns_DecalData_dtor
 
 // @f4 0x1404c4920
-namespace ns_DecalData_Copy {
 void DecalData_Copy(uint64_t self, uint64_t apCopy)
 {
     if (!(apCopy == 0)) {
@@ -66,10 +63,8 @@ void DecalData_Copy(uint64_t self, uint64_t apCopy)
         *reinterpret_cast<uint32_t*>(self + 0x20) = value9;
     }
 }
-}   // namespace ns_DecalData_Copy
 
 // @f4 0x1404c4960
-namespace ns_DecalData_Load {
 class DecalData;
 class TESFile;
 bool TESFile_GetChunkData_uint(TESFile* file, void* destination, uint32_t maxSize);
@@ -80,10 +75,8 @@ bool LoadDecalData(DecalData& decal, TESFile* file)
     const uint32_t decalDataSize = 36;
     return TESFile_GetChunkData_uint(file, &decal, decalDataSize);
 }
-}   // namespace ns_DecalData_Load
 
 // @f4 0x1429d0be0
-namespace ns_init_DecalData_DefaultDecalData {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -94,13 +87,10 @@ void init_DecalData_DefaultDecalData()
 {
     atexit_atonexit(atexit_DecalData_DefaultDecalData);
 }
-}   // namespace ns_init_DecalData_DefaultDecalData
 
 // @f4 0x142b6c0f0
-namespace ns_atexit_DecalData_DefaultDecalData {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_DecalData_DefaultDecalData()
 {
 }
-}   // namespace ns_atexit_DecalData_DefaultDecalData

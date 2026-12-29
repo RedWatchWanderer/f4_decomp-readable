@@ -84,12 +84,10 @@ void InitActionI::InitActionI_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) cons
 }   // namespace ns_InitActionI_SaveGame
 
 // @f4 0x140044960
-namespace ns_InitActionI_OnFinishLoadGame {
 // Does nothing (an empty override or callback).
 void InitActionI_OnFinishLoadGame()
 {
 }
-}   // namespace ns_InitActionI_OnFinishLoadGame
 
 // @f4 0x140044a40
 namespace ns_InitActionI_Prepend {
@@ -661,7 +659,6 @@ void ExtraInitActions::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }   // namespace ns_ExtraInitActions_LoadGame
 
 // @f4 0x1400450a0
-namespace ns_ExtraInitActions_lambda_71855aa1_operator_call {
 bool ExtraInitActions_lambda_71855aa1_operator_call(void* a, void* b) {
     void** vt = *(void***)b;
     void* self = b;
@@ -669,10 +666,8 @@ bool ExtraInitActions_lambda_71855aa1_operator_call(void* a, void* b) {
     ((void(*)(void*, void*))vt[1])(self, arg);
     return true;
 }
-}   // namespace ns_ExtraInitActions_lambda_71855aa1_operator_call
 
 // @f4 0x1400450d0
-namespace ns_ExtraInitActions_lambda_6bf93371_operator_call {
 bool ExtraInitActions_lambda_6bf93371_operator_call(void* a, void* b) {
     void** vt = *(void***)b;
     void* self = b;
@@ -680,10 +675,8 @@ bool ExtraInitActions_lambda_6bf93371_operator_call(void* a, void* b) {
     ((void(*)(void*, void*))vt[2])(self, arg);
     return true;
 }
-}   // namespace ns_ExtraInitActions_lambda_6bf93371_operator_call
 
 // @f4 0x140045100
-namespace ns_ExtraInitActions_lambda_1cdaeed7_operator_call {
 bool ExtraInitActions_lambda_1cdaeed7_operator_call(void* a, void* b) {
     void** vt = *(void***)b;
     void* self = b;
@@ -691,7 +684,6 @@ bool ExtraInitActions_lambda_1cdaeed7_operator_call(void* a, void* b) {
     ((void(*)(void*, void*))vt[5])(self, arg);
     return true;
 }
-}   // namespace ns_ExtraInitActions_lambda_1cdaeed7_operator_call
 
 // @f4 0x140045130
 namespace ns_ExtraInitActions_lambda_0d0705f6_operator_call {
@@ -838,7 +830,6 @@ bool ExtraInitActions_lambda_6acc13bd_operator_call(Holder* a, I* b)
 }   // namespace ns_ExtraInitActions_lambda_6acc13bd_operator_call
 
 // @f4 0x140045320
-namespace ns_ExtraInitActions_lambda_b222343c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -851,10 +842,8 @@ bool ExtraInitActions_lambda_b222343c_operator_call(const uint32_t& key, void* c
     }
     return false;
 }
-}   // namespace ns_ExtraInitActions_lambda_b222343c_operator_call
 
 // @f4 0x1400453a0
-namespace ns_ExtraInitActions_lambda_bb11393c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -867,10 +856,8 @@ bool ExtraInitActions_lambda_bb11393c_operator_call(const uint32_t& key, void* c
     }
     return false;
 }
-}   // namespace ns_ExtraInitActions_lambda_bb11393c_operator_call
 
 // @f4 0x140045430
-namespace ns_ExtraInitActions_lambda_d1e6bd98_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -887,10 +874,8 @@ bool ExtraInitActions_lambda_d1e6bd98_operator_call(void* context, ManagedObject
     }
     return true;
 }
-}   // namespace ns_ExtraInitActions_lambda_d1e6bd98_operator_call
 
 // @f4 0x140045480
-namespace ns_ExtraInitActions_lambda_d1e6bd98_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -907,10 +892,8 @@ bool ExtraInitActions_lambda_d1e6bd98_helper_func_cdecl(ManagedObject* const& ob
     }
     return true;
 }
-}   // namespace ns_ExtraInitActions_lambda_d1e6bd98_helper_func_cdecl
 
 // @f4 0x140045500
-namespace ns_ExtraInitActions_lambda_17289d9e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -921,10 +904,8 @@ bool ExtraInitActions_lambda_17289d9e_operator_call(void* context, void* const& 
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_ExtraInitActions_lambda_17289d9e_operator_call
 
 // @f4 0x140045520
-namespace ns_ExtraInitActions_lambda_17289d9e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -935,7 +916,6 @@ bool ExtraInitActions_lambda_17289d9e_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_ExtraInitActions_lambda_17289d9e_helper_func_cdecl
 
 // @f4 0x1400455e0
 namespace ns_InitActionI_ForEach_lambda_363e0d7d {
@@ -1293,7 +1273,6 @@ ExtraInitActions* ExtraInitActions::ExtraInitActions_scalar_deleting_dtor(uint32
 }   // namespace ns_ExtraInitActions_scalar_deleting_dtor
 
 // @f4 0x140045d70
-namespace ns_BSTCreateFactoryManager_unsigned_int_InitActionI_16_Create {
 class BSFixedString;
 class FactoryManager;
 
@@ -1309,7 +1288,6 @@ void* CreateByName(const BSFixedString& name)
         result = creator->Create();
     return result;
 }
-}   // namespace ns_BSTCreateFactoryManager_unsigned_int_InitActionI_16_Create
 
 // @f4 0x140045de0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_ExtraInitActions_2 {
@@ -1446,12 +1424,10 @@ void* ScatterTableFindValue(Owner* table, const uint32_t& key)
 }   // namespace ns_BSTFactoryManager_GetFactory_InitActionI
 
 // @f4 0x140046000
-namespace ns_BSTScatterTableKernel_NoOpFunctor_InitActionI {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_InitActionI()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_InitActionI
 
 // @f4 0x140046010
 namespace ns_ExtraInitActions_QEmpty {
@@ -1620,7 +1596,6 @@ void std_unique_ptr_InitActionI_std_default_delete_InitActionI_reset(VirtualObje
 }   // namespace ns_std_unique_ptr_InitActionI_std_default_delete_InitActionI_reset
 
 // @f4 0x1429a2760
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraInitActions {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraInitActions();
 int atexit_atonexit(void (*fn)());
 
@@ -1629,10 +1604,8 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraInitActio
 {
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraInitActions);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraInitActions
 
 // @f4 0x1429a2770
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraInitActions {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraInitActions();
 int atexit_atonexit(void (*fn)());
 
@@ -1641,10 +1614,8 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraInitAction
 {
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraInitActions);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraInitActions
 
 // @f4 0x1429a2780
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ExtraInitActions {
 extern unsigned char EmptyIdentifierSC_ExtraInitActions[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1652,32 +1623,25 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ExtraInitActions()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ExtraInitActions, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ExtraInitActions
 
 // @f4 0x142b52740
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraInitActions {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraInitActions()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraInitActions
 
 // @f4 0x142b52750
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraInitActions {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraInitActions()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraInitActions
 
 // @f4 0x142b52760
-namespace ns_atexit_BSTSingletonImplicit_instance_InitActionI {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char instance_at_8_ExtraInitActions;
 void BSTScatterTableBase_dtor_InitActionI(void *object);
 
 void atexit_BSTSingletonImplicit_instance_InitActionI() { BSTScatterTableBase_dtor_InitActionI(&instance_at_8_ExtraInitActions); }
-}   // namespace ns_atexit_BSTSingletonImplicit_instance_InitActionI

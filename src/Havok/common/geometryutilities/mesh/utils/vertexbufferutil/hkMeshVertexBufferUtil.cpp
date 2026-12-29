@@ -249,7 +249,6 @@ hkResult hkMeshVertexBufferUtil::getIndexedElementVectorArray(
 }   // namespace ns_hkMeshVertexBufferUtil_getIndexedElementVectorArray
 
 // @f4 0x142000820
-namespace ns_hkMeshVertexBufferUtil_getElementVectorArray_LockedVertices_float {
 extern void hkMeshVertexBufferUtil_getElementVectorArray_Buffer(uint64_t, uint64_t, uint64_t, uint32_t);
 
 uint64_t hkMeshVertexBufferUtil_getElementVectorArray(uint64_t argument1,int64_t argument2,int argument3,uint64_t argument4)
@@ -258,7 +257,6 @@ uint64_t hkMeshVertexBufferUtil_getElementVectorArray(uint64_t argument1,int64_t
   ;
   return argument1;
 }
-}   // namespace ns_hkMeshVertexBufferUtil_getElementVectorArray_LockedVertices_float
 
 // @f4 0x142000860
 namespace ns_hkMeshVertexBufferUtil_getElementVectorArray_hkBitField {
@@ -356,7 +354,6 @@ hkResult __cdecl hkMeshVertexBufferUtil::getElementVectorArray(const LockedVerti
 }   // namespace ns_hkMeshVertexBufferUtil_getElementVectorArray_hkBitField
 
 // @f4 0x142000950
-namespace ns_hkMeshVertexBufferUtil_setElementVectorArray_Buffer {
 void hkMeshVertexBufferUtil_stridedZero(void*, int, int, int);
 void hkMeshVertexBufferUtil_stridedCopy(void const*, int, void*, int, int, int);
 
@@ -403,10 +400,8 @@ __int64 hkMeshVertexBufferUtil_setElementVectorArray_Buffer(__int64 obj, __int64
     *(int*)obj = 0;
     return obj;
 }
-}   // namespace ns_hkMeshVertexBufferUtil_setElementVectorArray_Buffer
 
 // @f4 0x142000aa0
-namespace ns_hkMeshVertexBufferUtil_setElementVectorArray {
 extern void hkMeshVertexBufferUtil_setElementVectorArray_Buffer(uint64_t, uint64_t, uint64_t, uint32_t);
 
 uint64_t hkMeshVertexBufferUtil_setElementVectorArray(uint64_t argument1,int64_t argument2,int argument3,uint64_t argument4)
@@ -415,7 +410,6 @@ uint64_t hkMeshVertexBufferUtil_setElementVectorArray(uint64_t argument1,int64_t
   ;
   return argument1;
 }
-}   // namespace ns_hkMeshVertexBufferUtil_setElementVectorArray
 
 // @f4 0x142000ae0
 namespace ns_hkMeshVertexBufferUtil_setElementVectorArray_2 {
@@ -1969,7 +1963,6 @@ void hkMeshVertexBufferUtil::mergeVertexFormat(hkVertexFormat& dstFmt, const hkV
 }   // namespace ns_hkMeshVertexBufferUtil_mergeVertexFormat
 
 // @f4 0x1420033f0
-namespace ns_hkMeshVertexBufferUtil_computeMostFittingVertexFormat {
 extern void hkMeshVertexBufferUtil_mergeVertexFormat(uint64_t, uint64_t);
 
 void hkMeshVertexBufferUtil_computeMostFittingVertexFormat(int64_t dstFormat,int64_t srcFormats,uint32_t numSourceFormats)
@@ -1987,7 +1980,6 @@ void hkMeshVertexBufferUtil_computeMostFittingVertexFormat(int64_t dstFormat,int
   }
   return;
 }
-}   // namespace ns_hkMeshVertexBufferUtil_computeMostFittingVertexFormat
 
 // @f4 0x142003450
 namespace ns_hkMeshVertexBufferUtil_cloneBuffer {
@@ -3542,14 +3534,12 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hkMeshVertexBuffer
 
 // @f4 0x142005150
-namespace ns_hkVertexFormat_operator_ne {
 unsigned char hkVertexFormat_operator_eq();
 
 bool hkVertexFormat_operator_ne()
 {
     return (hkVertexFormat_operator_eq() == 0);
 }
-}   // namespace ns_hkVertexFormat_operator_ne
 
 // @f4 0x142005180
 namespace ns_hkArrayBase_hkMeshVertexBuffer_LockedVertices_Buffer_clearAndDeallocate {
@@ -3611,9 +3601,7 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkMeshVertexBuffer
 
 // @f4 0x1420052b0
-namespace ns_hkMeshVertexBufferUtil_orderBuffers {
 bool hkMeshVertexBufferUtil_orderBuffers(const uint64_t* left, const uint64_t* right)
 {
     return *left < *right;
 }
-}   // namespace ns_hkMeshVertexBufferUtil_orderBuffers

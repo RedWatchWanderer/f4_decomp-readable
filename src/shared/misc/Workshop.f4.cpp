@@ -13507,11 +13507,9 @@ SettingT<INISettingCollection> uWorkshopSnapTargetOnlyThreshold("uWorkshopSnapTa
 }   // namespace ns_init_uWorkshopSnapTargetOnlyThreshold
 
 // @f4 0x142b5f430
-namespace ns_atexit_bWorkshopEnableGridBasedSnapping {
 // src: PC_PDB_2019 0x1429bad30: bWorkshopEnableGridBasedSnapping. One definition, two functions: its dynamic initializer 0x1429bad30 and its atexit
 // destructor 0x142b5f430.
 SettingT<INISettingCollection> bWorkshopEnableGridBasedSnapping("bWorkshopEnableGridBasedSnapping:Workshop", false);
-}   // namespace ns_atexit_bWorkshopEnableGridBasedSnapping
 
 // @f4 0x142b5f4b0
 namespace ns_atexit_bWorkshopItemCastSphere {

@@ -131,7 +131,6 @@ bool operator_eq_BSSystemFile(const Handle* a, const Handle* b)
 }   // namespace ns_operator_eq_BSSystemFile
 
 // @f4 0x141b474c0
-namespace ns_BSSystemFile_DeleteFileA {
 extern "C" __declspec(dllimport) int __stdcall DeleteFileA(const char* fileName);
 
 // src: Windows import (DeleteFileA); 0 when the file was deleted, else error 6. Name unknown.
@@ -139,10 +138,8 @@ int BSSystemFile_DeleteFileA(const char* fileName)
 {
     return DeleteFileA(fileName) ? 0 : 6;
 }
-}   // namespace ns_BSSystemFile_DeleteFileA
 
 // @f4 0x141b474f0
-namespace ns_BSSystemFile_CopyFileA {
 extern "C" __declspec(dllimport) int __stdcall CopyFileA(const char* from, const char* to, int failIfExists);
 
 // src: Windows import (CopyFileA); 0 when the file was copied, else error 6. Name unknown.
@@ -150,10 +147,8 @@ int BSSystemFile_CopyFileA(const char* from, const char* to, bool failIfExists)
 {
     return CopyFileA(from, to, failIfExists) ? 0 : 6;
 }
-}   // namespace ns_BSSystemFile_CopyFileA
 
 // @f4 0x141b47520
-namespace ns_BSSystemFile_RenameFile {
 extern unsigned char imp_DeleteFileA[];
 extern unsigned char imp_MoveFileA[];
 extern unsigned char imp_GetLastError[];
@@ -215,7 +210,6 @@ int BSSystemFile_RenameFile(__int64 apcOldPath, __int64 apcNewPath, unsigned cha
     exit_p2:
     return ret_p2;
 }
-}   // namespace ns_BSSystemFile_RenameFile
 
 // @f4 0x141b475d0
 namespace ns_BSSystemFile_SetTime {
@@ -780,12 +774,10 @@ int BSSystemFile_DoClose(const File* file)
 }   // namespace ns_BSSystemFile_DoClose
 
 // @f4 0x141b47d80
-namespace ns_BSSystemFile_InvalidateFile {
 // src: REASONED sets the field to the observed constant.
 void SetQwordAt8ToFFFFFFFFFFFFFFFF(uint64_t* fields) {
     fields[1] = 0xffffffffffffffff;
 }
-}   // namespace ns_BSSystemFile_InvalidateFile
 
 // @f4 0x141b47d90
 namespace ns_BSSystemFileAsyncFunctor_ExecuteUserCB {

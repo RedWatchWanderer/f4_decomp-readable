@@ -145,7 +145,6 @@ bool ActorPackageData_lambda_7a6b16ce_operator_call(unsigned int* apValue, void*
 }   // namespace ns_ActorPackageData_lambda_7a6b16ce_operator_call
 
 // @f4 0x140e22c40
-namespace ns_ActorPackageData_lambda_e6d13d00_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -155,7 +154,6 @@ bool ActorPackageData_lambda_e6d13d00_operator_call(unsigned int* apValue, void*
 		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_ActorPackageData_lambda_e6d13d00_operator_call
 
 // @f4 0x140e22cd0
 namespace ns_ActorPackageData_lambda_d90f4651_operator_call {
@@ -243,7 +241,6 @@ bool ActorPackageData_lambda_52b5ca24_helper_func_cdecl(const ResourceHandle& ha
 }   // namespace ns_ActorPackageData_lambda_52b5ca24_helper_func_cdecl
 
 // @f4 0x142aa7890
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackageData {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackageData();
 int atexit_atonexit(void (*callback)());
@@ -260,7 +257,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorP
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackageData);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackageData
 
 // @f4 0x142aa78c0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorPackageData {
@@ -298,7 +294,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorPackageDa
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorPackageData
 
 // @f4 0x142aa78f0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorPackageData {
 extern unsigned char EmptyIdentifierSC_ActorPackageData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -306,7 +301,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActorPackageData()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ActorPackageData, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorPackageData
 
 // @f4 0x142bdf1e0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackageData {

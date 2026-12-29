@@ -68,7 +68,6 @@ Object* CryptLibrary_Hasher_224_ctor(Object* object)
 }   // namespace ns_CryptLibrary_Hasher_224_ctor
 
 // @f4 0x1425e6db0
-namespace ns_CryptLibrary_Hasher_160_dtor {
 extern void (*CryptLibrary_Hasher_256_dtor_data)(void* object);  // the registered release function
 
 // Releases the object the holder points to through the registered function CryptLibrary_Hasher_256_dtor_data.
@@ -76,7 +75,6 @@ void CryptLibrary_Hasher_160_dtor(void** holder)
 {
     CryptLibrary_Hasher_256_dtor_data(*holder);
 }
-}   // namespace ns_CryptLibrary_Hasher_160_dtor
 
 // @f4 0x1425e6dc0
 namespace ns_CryptLibrary_Hasher_224_dtor {
@@ -96,31 +94,25 @@ void CryptLibrary_Hasher_224_dtor_Wrapper::CryptLibrary_Hasher_224_dtor()
 }   // namespace ns_CryptLibrary_Hasher_224_dtor
 
 // @f4 0x1425e6dd0
-namespace ns_CryptLibrary_Hasher_256_AddData {
 void sha256_process(void*);
 
 void CryptLibrary_Hasher_256_AddData(void* apArg1)
 {
     sha256_process(*(void**)apArg1);
 }
-}   // namespace ns_CryptLibrary_Hasher_256_AddData
 
 // @f4 0x1425e6de0
-namespace ns_CryptLibrary_Hasher_160_AddData {
 void sha1_process(void*);
 
 void CryptLibrary_Hasher_160_AddData(void* apArg1)
 {
     sha1_process(*(void**)apArg1);
 }
-}   // namespace ns_CryptLibrary_Hasher_160_AddData
 
 // @f4 0x1425e6df0
-namespace ns_CryptLibrary_Hasher_224_AddData {
 void sha256_process(void*);
 
 void CryptLibrary_Hasher_224_AddData(void* apArg1)
 {
     sha256_process(*(void**)apArg1);
 }
-}   // namespace ns_CryptLibrary_Hasher_224_AddData

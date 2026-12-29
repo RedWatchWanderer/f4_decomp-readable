@@ -14,7 +14,6 @@
 #include "shared/HeapAllocator.h"
 
 // @f4 0x141837e30
-namespace ns_hkMath_pow {
 void powf_2();
 
 void hkMath_pow(void)
@@ -22,7 +21,6 @@ void hkMath_pow(void)
     powf_2();
     return;
 }
-}   // namespace ns_hkMath_pow
 
 // @f4 0x141837e40
 namespace ns_hkcdSimdTree_ctor_hkFinishLoadedObjectFlag {
@@ -6139,11 +6137,9 @@ LocalHashSlot* hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_reserve(LocalH
 }   // namespace ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_reserve
 
 // @f4 0x14184aa20
-namespace ns_hkcdSimdTreeUtils_Build_EmptyRunnable_run {
 void hkcdSimdTreeUtils_Build_EmptyRunnable_run()
 {
 }
-}   // namespace ns_hkcdSimdTreeUtils_Build_EmptyRunnable_run
 
 // @f4 0x14184b140
 namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_setSize {

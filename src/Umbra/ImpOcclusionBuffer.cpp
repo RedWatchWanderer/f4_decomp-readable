@@ -114,21 +114,16 @@ ImpOcclusionBuffer& ImpOcclusionBuffer::operator=(const ImpOcclusionBuffer& othe
 }   // namespace ns_Umbra_ImpOcclusionBuffer_operator_assign
 
 // @f4 0x1428aee10
-namespace ns_Umbra_ImpOcclusionBuffer_getTransformer {
 void* Umbra_ImpOcclusionBuffer_getTransformer(void* self) {
     return self;
 }
-}   // namespace ns_Umbra_ImpOcclusionBuffer_getTransformer
 
 // @f4 0x1428aee20
-namespace ns_Umbra_ImpOcclusionBuffer_getTransformer_2 {
 void* Umbra_ImpOcclusionBuffer_getTransformer_2(void* self) {
     return self;
 }
-}   // namespace ns_Umbra_ImpOcclusionBuffer_getTransformer_2
 
 // @f4 0x1428b89c0
-namespace ns_Umbra_ImpOcclusionBuffer_setTransformer {
 void Umbra_Transformer_operator_assign();
 
 void Umbra_ImpOcclusionBuffer_setTransformer(void)
@@ -136,7 +131,6 @@ void Umbra_ImpOcclusionBuffer_setTransformer(void)
     Umbra_Transformer_operator_assign();
     return;
 }
-}   // namespace ns_Umbra_ImpOcclusionBuffer_setTransformer
 
 // @f4 0x1428ffaa0
 namespace ns_Umbra_ImpOcclusionBuffer_dumpDebugBuffer {

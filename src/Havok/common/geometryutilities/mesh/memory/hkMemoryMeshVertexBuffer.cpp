@@ -388,7 +388,6 @@ void hkMemoryMeshVertexBuffer_unlock(Object* apArg1)
 }   // namespace ns_hkMemoryMeshVertexBuffer_unlock
 
 // @f4 0x141f5de90
-namespace ns_hkMemoryMeshVertexBuffer_getLockedVerticesBuffer {
 void hkMemoryMeshVertexBuffer_getLockedVerticesBuffer(int64_t self,int elementIndex,int64_t *buffer)
 {
   *buffer = (int64_t)*(int *)(self + 0x114 + (int64_t)elementIndex * 4) +
@@ -398,7 +397,6 @@ void hkMemoryMeshVertexBuffer_getLockedVerticesBuffer(int64_t self,int elementIn
   ;
   return;
 }
-}   // namespace ns_hkMemoryMeshVertexBuffer_getLockedVerticesBuffer
 
 // @f4 0x141f5dec0
 namespace ns_hkMemoryMeshVertexBuffer_getLockedVertices {
@@ -460,7 +458,6 @@ void hkMemoryMeshVertexBuffer::hkMemoryMeshVertexBuffer_getLockedVertices(int st
 }   // namespace ns_hkMemoryMeshVertexBuffer_getLockedVertices
 
 // @f4 0x141f5df60
-namespace ns_hkMemoryMeshVertexBuffer_setVertexFormat {
 extern void hkVertexFormat_operator_assign(uint64_t);
 extern uint64_t hkVertexFormat_calculateSharingType(uint64_t);
 extern uint64_t hkMemoryMeshVertexBuffer_calculateElementOffsets(uint64_t, uint64_t);
@@ -478,7 +475,6 @@ void hkMemoryMeshVertexBuffer_setVertexFormat(int64_t self,uint64_t format)
   *(bool *)&((fields::hkMemoryMeshVertexBuffer *)self)->m_isSharable_m_bool = calculateSharingType == 0;
   return;
 }
-}   // namespace ns_hkMemoryMeshVertexBuffer_setVertexFormat
 
 // @f4 0x141f5dfc0
 namespace ns_hkMemoryMeshVertexBuffer_setNumVerticesAndZero {
@@ -887,7 +883,6 @@ void hkMemoryMeshVertexBuffer_operator_new(unsigned long long value)
 }   // namespace ns_hkMemoryMeshVertexBuffer_operator_new
 
 // @f4 0x141f5e470
-namespace ns_hkMemoryMeshVertexBuffer_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -901,7 +896,6 @@ void hkMemoryMeshVertexBuffer_operator_delete(GameObject* object, uint64_t index
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkMemoryMeshVertexBuffer_operator_delete
 
 // @f4 0x141f5e4c0
 namespace ns_hkMeshVertexBuffer_operator_delete {

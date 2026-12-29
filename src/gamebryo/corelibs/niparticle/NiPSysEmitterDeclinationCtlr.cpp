@@ -54,7 +54,6 @@ NiObject* NiPSysEmitterDeclinationCtlr_CreateClone(NiPSysEmitterDeclinationCtlr*
 }   // namespace ns_NiPSysEmitterDeclinationCtlr_CreateClone
 
 // @f4 0x141c70370
-namespace ns_NiPSysEmitterDeclinationCtlr_LoadBinary {
 void NiPSysModifierFloatCtlr_LoadBinary();
 
 void NiPSysEmitterDeclinationCtlr_LoadBinary(void)
@@ -62,10 +61,8 @@ void NiPSysEmitterDeclinationCtlr_LoadBinary(void)
     NiPSysModifierFloatCtlr_LoadBinary();
     return;
 }
-}   // namespace ns_NiPSysEmitterDeclinationCtlr_LoadBinary
 
 // @f4 0x141c70380
-namespace ns_NiPSysEmitterDeclinationCtlr_LinkObject {
 void NiPSysModifierFloatCtlr_LinkObject();
 
 void NiPSysEmitterDeclinationCtlr_LinkObject(void)
@@ -73,7 +70,6 @@ void NiPSysEmitterDeclinationCtlr_LinkObject(void)
     NiPSysModifierFloatCtlr_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysEmitterDeclinationCtlr_LinkObject
 
 // @f4 0x141c70390
 namespace ns_NiPSysEmitterDeclinationCtlr_RegisterStreamables {
@@ -101,7 +97,6 @@ bool NiPSysEmitterDeclinationCtlr::NiPSysModifierFloatCtlr_RegisterStreamables(N
 }   // namespace ns_NiPSysEmitterDeclinationCtlr_RegisterStreamables
 
 // @f4 0x141c703a0
-namespace ns_NiPSysEmitterDeclinationCtlr_SaveBinary {
 void NiPSysModifierFloatCtlr_SaveBinary();
 
 void NiPSysEmitterDeclinationCtlr_SaveBinary(void)
@@ -109,10 +104,8 @@ void NiPSysEmitterDeclinationCtlr_SaveBinary(void)
     NiPSysModifierFloatCtlr_SaveBinary();
     return;
 }
-}   // namespace ns_NiPSysEmitterDeclinationCtlr_SaveBinary
 
 // @f4 0x141c703b0
-namespace ns_NiPSysEmitterDeclinationCtlr_IsEqual {
 void NiPSysModifierFloatCtlr_IsEqual();
 
 void NiPSysEmitterDeclinationCtlr_IsEqual(void)
@@ -120,7 +113,6 @@ void NiPSysEmitterDeclinationCtlr_IsEqual(void)
     NiPSysModifierFloatCtlr_IsEqual();
     return;
 }
-}   // namespace ns_NiPSysEmitterDeclinationCtlr_IsEqual
 
 // @f4 0x141c70470
 namespace ns_NiPSysEmitterDeclinationCtlr_ctor_char {
@@ -375,7 +367,6 @@ void Object::NiPSysEmitterDeclinationCtlr_SetTargetFloatValue(float a_value)
 }   // namespace ns_NiPSysEmitterDeclinationCtlr_SetTargetFloatValue
 
 // @f4 0x141c70590
-namespace ns_CreateNS_NiPSysEmitterDeclinationCtlr_Create {
 void NiPSysEmitterDeclinationCtlr_CreateObject();
 
 void CreateNS_NiPSysEmitterDeclinationCtlr_Create(void)
@@ -383,10 +374,8 @@ void CreateNS_NiPSysEmitterDeclinationCtlr_Create(void)
     NiPSysEmitterDeclinationCtlr_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysEmitterDeclinationCtlr_Create
 
 // @f4 0x141c705a0
-namespace ns_NiPSysEmitterDeclinationCtlr_dtor {
 void NiPSysModifierCtlr_dtor();
 
 void NiPSysEmitterDeclinationCtlr_dtor(void)
@@ -394,10 +383,8 @@ void NiPSysEmitterDeclinationCtlr_dtor(void)
     NiPSysModifierCtlr_dtor();
     return;
 }
-}   // namespace ns_NiPSysEmitterDeclinationCtlr_dtor
 
 // @f4 0x141c705b0
-namespace ns_NiPSysEmitterDeclinationCtlr_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -417,7 +404,6 @@ void* NiPSysEmitterDeclinationCtlr_scalar_deleting_dtor(void* apArg1, int apArg2
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysEmitterDeclinationCtlr_scalar_deleting_dtor
 
 // @f4 0x141c70620
 namespace ns_NiPSysEmitterDeclinationCtlr_GetRTTI {
@@ -451,7 +437,6 @@ void NiPSysEmitter_SetDeclination(Self* self, float value)
 }   // namespace ns_NiPSysEmitter_SetDeclination
 
 // @f4 0x142af32b0
-namespace ns_init_NiPSysEmitterDeclinationCtlr_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysEmitterDeclinationCtlr_ms_RTTI;
@@ -463,4 +448,3 @@ void init_NiPSysEmitterDeclinationCtlr_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysEmitterDeclinationCtlr_ms_RTTI, "NiPSysEmitterDeclinationCtlr", &NiPSysModifierFloatCtlr_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysEmitterDeclinationCtlr_ms_RTTI

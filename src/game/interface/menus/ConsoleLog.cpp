@@ -230,7 +230,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ConsoleLog()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ConsoleLog
 
 // @f4 0x142ac7730
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ConsoleLog {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ConsoleLog();
 void atexit_atonexit(void (*cleanup)());
 
@@ -239,7 +238,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ConsoleLog()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ConsoleLog);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ConsoleLog
 
 // @f4 0x142ac7740
 namespace ns_init_AddStringLock {

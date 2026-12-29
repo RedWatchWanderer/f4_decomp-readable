@@ -32,14 +32,12 @@ int32_t CXAPOBase_GetRegistrationProperties(Object* self, RegistrationProperties
 }   // namespace ns_CXAPOBase_GetRegistrationProperties
 
 // @f4 0x141b00fe8
-namespace ns_NORMANG {
 extern "C" float (__stdcall *imp_floorf)(float);
 
 float NORMANG(float angle)
 {
     return angle - imp_floorf(angle / 360.0f) * 360.0f;
 }
-}   // namespace ns_NORMANG
 
 // @f4 0x141b01690
 namespace ns_CXAPOParametersBase_dtor {

@@ -58,11 +58,9 @@ void BSResource_CacheDrive_Message()
 }   // namespace ns_BSResource_CacheDrive_Message
 
 // @f4 0x141b886c0
-namespace ns_BSResource_CacheDrive_VMessage {
 void BSResource_CacheDrive_VMessage(const char* apFormat, ...)
 {
 }
-}   // namespace ns_BSResource_CacheDrive_VMessage
 
 // @f4 0x141b886e0
 namespace ns_BSResource_CacheDrive_ctor_BSResourceCacheDrive {
@@ -847,12 +845,10 @@ void BSResource_CacheDrive_Task_InitialCachingComplete(Object* object)
 }   // namespace ns_BSResource_CacheDrive_Task_InitialCachingComplete
 
 // @f4 0x141b89b70
-namespace ns_BSResource_CacheDrive_Task_OnAccumulateTotalsComplete {
 // Does nothing (an empty override or callback).
 void BSResource_CacheDrive_Task_OnAccumulateTotalsComplete()
 {
 }
-}   // namespace ns_BSResource_CacheDrive_Task_OnAccumulateTotalsComplete
 
 // @f4 0x141b89b80
 namespace ns_BSResource_CacheDrive_Task_OnValidateFilesComplete {
@@ -863,12 +859,10 @@ void BSResource_CacheDrive_Task_OnValidateFilesComplete()
 }   // namespace ns_BSResource_CacheDrive_Task_OnValidateFilesComplete
 
 // @f4 0x141b89b90
-namespace ns_BSResource_CacheDrive_Task_OnValidateSpaceComplete {
 // Does nothing (an empty override or callback).
 void BSResource_CacheDrive_Task_OnValidateSpaceComplete()
 {
 }
-}   // namespace ns_BSResource_CacheDrive_Task_OnValidateSpaceComplete
 
 // @f4 0x141b89ba0
 namespace ns_BSResource_CacheDrive_Task_OnUpdateTotalProcessed {
@@ -879,12 +873,10 @@ void BSResource_CacheDrive_Task_OnUpdateTotalProcessed()
 }   // namespace ns_BSResource_CacheDrive_Task_OnUpdateTotalProcessed
 
 // @f4 0x141b89bb0
-namespace ns_BSResource_CacheDrive_Task_OnBeginCaching {
 // Does nothing (an empty override or callback).
 void BSResource_CacheDrive_Task_OnBeginCaching()
 {
 }
-}   // namespace ns_BSResource_CacheDrive_Task_OnBeginCaching
 
 // @f4 0x141b89bc0
 namespace ns_BSResource_CacheDrive_Task_OnInitialCachingComplete {
@@ -1860,7 +1852,6 @@ unsigned ArrayPartitionRecursive(OpArray& arArray, const OpOrder& arFunctor,
 }   // namespace ns_ArrayPartitionRecursive_BSResource
 
 // @f4 0x141b8a8d0
-namespace ns_ArrayQuickSortRecursive_BSResource {
 unsigned int ArrayPartitionRecursive_BSResource(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_BSResource(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -1876,7 +1867,6 @@ void ArrayQuickSortRecursive_BSResource(SortedRange* range, void* items, unsigne
         low = split + 1;
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_BSResource
 
 // @f4 0x141b8a9a0
 namespace ns_BSResource_CacheDrive_Task_CopyStream_BSResource_AsyncFunctor {
@@ -2750,7 +2740,6 @@ RecordArray* BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_c
 }   // namespace ns_BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141b8b050
-namespace ns_BSTArray_ctor_CacheDrive {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -2763,7 +2752,6 @@ void* BSTArray_ctor_CacheDrive(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ctor_CacheDrive
 
 // @f4 0x141b8b0d0
 namespace ns_BSTEventSource_BSResource_CacheEvent_ctor {
@@ -3446,7 +3434,6 @@ void* ScalarDeletingDestructor(BSResource::ICacheDriveOp* object, unsigned int f
 }   // namespace ns_BSResource_ICacheDriveOp_scalar_deleting_dtor
 
 // @f4 0x141b8bd80
-namespace ns_BSResource_CacheDrive_Impl_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -3466,7 +3453,6 @@ void* BSResource_CacheDrive_Impl_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSResource_CacheDrive_Impl_scalar_deleting_dtor
 
 // @f4 0x141b8bde0
 namespace ns_BSResource_CacheDrive_Task_scalar_deleting_dtor {
@@ -4608,7 +4594,6 @@ int StreamCursor::Read(uint64_t* size)
 }   // namespace ns_BSResource_AsyncFunctor_Wait
 
 // @f4 0x142aee5b0
-namespace ns_init_BSResource_AllocNameC {
 class BSFixedString;
 
 extern BSFixedString AllocNameC_BSResourceCacheDrive;
@@ -4622,7 +4607,6 @@ void InitializeCacheBufferFixedString()
     BSFixedString_ctor_char(&AllocNameC_BSResourceCacheDrive, "CacheBuffer");
     atexit_atonexit(atexit_BSResource_AllocNameC);
 }
-}   // namespace ns_init_BSResource_AllocNameC
 
 // @f4 0x142aee5e0
 namespace ns_init_BSResource_CacheEventSource {
@@ -4683,11 +4667,9 @@ void atexit_BSResource_AllocNameC() { BSFixedString_dtor(&AllocNameC_BSResourceC
 }   // namespace ns_atexit_BSResource_AllocNameC
 
 // @f4 0x142bfdf70
-namespace ns_atexit_BSResource_CacheEventSource {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BSResource_CacheEventSource;
 void BSTEventSource_BSResource_CacheEvent_dtor(void *object);
 
 void atexit_BSResource_CacheEventSource() { BSTEventSource_BSResource_CacheEvent_dtor(&BSResource_CacheEventSource); }
-}   // namespace ns_atexit_BSResource_CacheEventSource

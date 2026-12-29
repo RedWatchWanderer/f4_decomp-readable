@@ -311,12 +311,10 @@ void BSPathingRequest_InitSDM()
 }   // namespace ns_BSPathingRequest_InitSDM
 
 // @f4 0x1424c2220
-namespace ns_BSPathingRequest_KillSDM {
 // Does nothing (an empty override or callback).
 void BSPathingRequest_KillSDM()
 {
 }
-}   // namespace ns_BSPathingRequest_KillSDM
 
 // @f4 0x1424c2230
 namespace ns_BSPathingRequest_GetType {
@@ -334,7 +332,6 @@ int BSPathingRequest_GetType()
 }   // namespace ns_BSPathingRequest_GetType
 
 // @f4 0x1424c2270
-namespace ns_BSPathingRequest_GetClassType {
 extern int icrc_BSPathingRequest;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -346,7 +343,6 @@ int BSPathingRequest_GetClassType()
     }
     return icrc_BSPathingRequest;
 }
-}   // namespace ns_BSPathingRequest_GetClassType
 
 // @f4 0x1424c22b0
 namespace ns_BSPathingRequest_CopyTo {
@@ -888,7 +884,6 @@ Obj* BSPathingRequest_QActorAvoidanceParameters(Obj* self) { return (Obj*)((char
 }   // namespace ns_BSPathingRequest_QActorAvoidanceParameters
 
 // @f4 0x1424c28b0
-namespace ns_BSPathingRequest_SetActorAvoidanceParametersAllActors {
 int MovementActorAvoidanceParameters_SetActorAvoidanceType(void* self, unsigned int value);
 
 // src: reasoned - advances self by 0xe0 and tail-calls MovementActorAvoidanceParameters_SetActorAvoidanceType with 0
@@ -896,7 +891,6 @@ int BSPathingRequest_SetActorAvoidanceParametersAllActors(void* self)
 {
     return MovementActorAvoidanceParameters_SetActorAvoidanceType((char*)self + 0xe0, 0);
 }
-}   // namespace ns_BSPathingRequest_SetActorAvoidanceParametersAllActors
 
 // @f4 0x1424c28d0
 namespace ns_BSPathingRequest_SetActorAvoidanceParametersNoActor {
@@ -910,7 +904,6 @@ void BSPathingRequest_SetActorAvoidanceParametersNoActor(char* object)
 }   // namespace ns_BSPathingRequest_SetActorAvoidanceParametersNoActor
 
 // @f4 0x1424c28f0
-namespace ns_BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor {
 void MovementActorAvoidanceParameters_SetActorAvoidanceType(void* member, int mode);
 void MovementActorAvoidanceParameters_AddActor(void* member, uint32_t value);
 
@@ -921,7 +914,6 @@ void BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(char* object, ui
     MovementActorAvoidanceParameters_SetActorAvoidanceType(member, 3);
     MovementActorAvoidanceParameters_AddActor(member, value);
 }
-}   // namespace ns_BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor
 
 // @f4 0x1424c2930
 namespace ns_BSPathingRequest_PrintDebugText {
@@ -1157,7 +1149,6 @@ void BSPathingRequest_AddOptionalStart(Owner* self, const void* source, bool act
 }   // namespace ns_BSPathingRequest_AddOptionalStart
 
 // @f4 0x1424c2be0
-namespace ns_BSPathingRequest_UpdateRequest {
 class QuestPathingRequest;
 
 // src: RTTI (slot 7 of QuestPathingRequest's vtable, shared with 22 other vtables); the function's name is not known. It returns true.
@@ -1165,7 +1156,6 @@ bool BSPathingRequest_UpdateRequest(QuestPathingRequest* object)
 {
     return true;
 }
-}   // namespace ns_BSPathingRequest_UpdateRequest
 
 // @f4 0x1424c2bf0
 namespace ns_BSPathingRequest_lambda_6dea40eb_ctor {
@@ -1173,14 +1163,12 @@ void* BSPathingRequest_lambda_6dea40eb_ctor(void** self, void* value) { *self = 
 }   // namespace ns_BSPathingRequest_lambda_6dea40eb_ctor
 
 // @f4 0x1424c2c00
-namespace ns_BSPathingRequest_lambda_6dea40eb_operator_call {
 // Stores into *result whether the 32-bit id at +0x20 of the entry equals the id the key points to; always returns 1.
 unsigned int BSPathingRequest_lambda_6dea40eb_operator_call(const unsigned int** key, const char* entry, bool* result)
 {
     *result = *reinterpret_cast<const unsigned int*>(entry + 0x20) == **key;
     return 1;
 }
-}   // namespace ns_BSPathingRequest_lambda_6dea40eb_operator_call
 
 // @f4 0x1424c2db0
 namespace ns_BSTArray_ConstructItems_BSPathingStart {
@@ -1569,7 +1557,6 @@ char* BSPathingStart_ctor_START_TANGENT_TYPE_float(char* object, uint32_t flags,
 }   // namespace ns_BSPathingStart_ctor_START_TANGENT_TYPE_float
 
 // @f4 0x1424c3360
-namespace ns_BSTArray_BSPathingStart_BSTArrayHeapAllocator_dtor {
 extern void BSPathingLocation_dtor(void* elem);
 extern void BSTArrayBase_dtor(void* base);
 extern void BSTArrayHeapAllocator_dtor(void* alloc);
@@ -1593,7 +1580,6 @@ void BSTArray_BSPathingStart_BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* s
     BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(self) + 0x10);
     BSTArrayHeapAllocator_dtor(self);
 }
-}   // namespace ns_BSTArray_BSPathingStart_BSTArrayHeapAllocator_dtor
 
 // @f4 0x1424c3460
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest {
@@ -1906,7 +1892,6 @@ void* BSPathingRequest_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BSPathingRequest_scalar_deleting_dtor
 
 // @f4 0x1424c37c0
-namespace ns_IPathBuilderTracker_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1926,7 +1911,6 @@ void* IPathBuilderTracker_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_IPathBuilderTracker_scalar_deleting_dtor
 
 // @f4 0x1424c3820
 namespace ns_NullPathBuilderTracker_scalar_deleting_dtor {
@@ -2119,7 +2103,6 @@ void BSTArray_BSPathingStart_BSTArrayHeapAllocator_ConstructDefaultItems(PathArr
 }   // namespace ns_BSTArray_BSPathingStart_BSTArrayHeapAllocator_ConstructDefaultItems
 
 // @f4 0x1424c3a40
-namespace ns_BSTCreateFactoryManager_unsigned_int_IMovementParameters_64_Create {
 class BSFixedString;
 class FactoryManager;
 
@@ -2135,7 +2118,6 @@ void* CreateByName(const BSFixedString& name)
         result = creator->Create();
     return result;
 }
-}   // namespace ns_BSTCreateFactoryManager_unsigned_int_IMovementParameters_64_Create
 
 // @f4 0x1424c3a80
 namespace ns_BSTDerivedCreator_BSPathingRequest_BSPathingRequest_Create {
@@ -2167,7 +2149,6 @@ BSPathingRequest* Create(BSTDerivedCreator<BSPathingRequest, BSPathingRequest>* 
 
 // @f4 0x1424c3ad0
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BSPathingRequest_BSPathingRequest_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
@@ -2178,7 +2159,6 @@ void BSTDerivedCreator_BSPathingRequest_BSPathingRequest_Destroy(void*, BSPathin
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BSPathingRequest_BSPathingRequest_Destroy
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x1424c3af0
@@ -2519,7 +2499,6 @@ bool LocalRead(BSStream* stream, SmartPtr& outPtr) {
 }   // namespace ns_BSTPathingFactoryManager_Read_IMovementParameters
 
 // @f4 0x1424c3f20
-namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Remove {
 void BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2537,7 +2516,6 @@ void BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Remove(void* storage, uin
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1424c3f80
 namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_RemoveAt {
@@ -2793,7 +2771,6 @@ void init_DEG_15_BSPathingRequest()
 }   // namespace ns_init_DEG_15_BSPathingRequest
 
 // @f4 0x142b39010
-namespace ns_init_DEG_1_BSPathingRequest {
 extern float DEG_TO_RAD_BSPathingRequest;
 extern float DEG_1_BSPathingRequest;
 
@@ -2801,7 +2778,6 @@ void init_DEG_1_BSPathingRequest()
 {
     DEG_1_BSPathingRequest = DEG_TO_RAD_BSPathingRequest;
 }
-}   // namespace ns_init_DEG_1_BSPathingRequest
 
 // @f4 0x142b39030
 namespace ns_init_autoRegisterBSPathingRequest {
@@ -2824,7 +2800,6 @@ void init_autoRegisterBSPathingRequest()
 }   // namespace ns_init_autoRegisterBSPathingRequest
 
 // @f4 0x142b39080
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathingRequest {
 extern float DEG_15_BSPathingRequest;
 extern float fMaxAngleToConsiderForwardC_BSPathingRequest;
 
@@ -2832,7 +2807,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathingRequest()
 {
     fMaxAngleToConsiderForwardC_BSPathingRequest = DEG_15_BSPathingRequest;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathingRequest
 
 // @f4 0x142b390a0
 namespace ns_init_Movement_Constants_fSmallAngleS_BSPathingRequest {
@@ -2846,7 +2820,6 @@ void init_Movement_Constants_fSmallAngleS_BSPathingRequest()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BSPathingRequest
 
 // @f4 0x142b390c0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSPathingRequest {
 extern float DEG_1_BSPathingRequest;
 extern float fSmallAngleSpeedS_BSPathingRequest;
 
@@ -2854,7 +2827,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSPathingRequest()
 {
     fSmallAngleSpeedS_BSPathingRequest = DEG_1_BSPathingRequest;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSPathingRequest
 
 // @f4 0x142c021a0
 namespace ns_atexit_autoRegisterBSPathingRequest {
@@ -2870,11 +2842,9 @@ void atexit_autoRegisterBSPathingRequest()
 }   // namespace ns_atexit_autoRegisterBSPathingRequest
 
 // @f4 0x142c021b0
-namespace ns_atexit_BSTSingletonImplicit_instance_NullPathBuilderTracker {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BSTSingletonImplicit_NullPathBuilderTracker_QInstance_instance;
 void NullPathBuilderTracker_dtor(void *object);
 
 void atexit_BSTSingletonImplicit_instance_NullPathBuilderTracker() { NullPathBuilderTracker_dtor(&BSTSingletonImplicit_NullPathBuilderTracker_QInstance_instance); }
-}   // namespace ns_atexit_BSTSingletonImplicit_instance_NullPathBuilderTracker

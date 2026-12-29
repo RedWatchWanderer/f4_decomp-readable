@@ -17,12 +17,10 @@
 #include "havok_base.h"
 
 // @f4 0x141e253d0
-namespace ns_hkMath_min2_int_int_hknpExternMeshShape {
 int hkMath_min2_int_int_hknpExternMeshShape(int apArg1, int apArg2)
 {
     return (apArg1 < apArg2 ? apArg1 : apArg2);
 }
-}   // namespace ns_hkMath_min2_int_int_hknpExternMeshShape
 
 // @f4 0x141e25480
 namespace ns_hknpExternMeshShape_ctor_hknpExternMeshShapeData {
@@ -186,7 +184,6 @@ bool hknpExternMeshShape::isEmpty() const
 }   // namespace ns_hknpExternMeshShape_isEmpty
 
 // @f4 0x141e25630
-namespace ns_hknpExternMeshShape_calcAabb {
 extern void hknpExternMeshShape_getAabb(uint64_t, uint64_t);
 extern void hkAabbUtil_calcAabb_hkTransformf(uint64_t, uint64_t, uint64_t);
 
@@ -198,7 +195,6 @@ void hknpExternMeshShape_calcAabb(uint64_t self,uint64_t transform,uint64_t aabb
   hkAabbUtil_calcAabb_hkTransformf((uint64_t)(transform), (uint64_t)(buffer28), (uint64_t)(aabbOut));
   return;
 }
-}   // namespace ns_hknpExternMeshShape_calcAabb
 
 // @f4 0x141e25670
 namespace ns_hknpExternMeshShape_calcSize {
@@ -501,7 +497,6 @@ void hknpExternMeshShape::init(const hknpExternMeshShapeGeometry* geometry, cons
 }   // namespace ns_hknpExternMeshShape_init
 
 // @f4 0x141e25a20
-namespace ns_hknpExternMeshShape_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -515,7 +510,6 @@ void hknpExternMeshShape_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpExternMeshShape_operator_delete
 
 // @f4 0x141e25a70
 namespace ns_hknpExternMeshShape_scalar_deleting_dtor {
@@ -579,11 +573,9 @@ void* hknpExternMeshShape::hknpExternMeshShape_scalar_deleting_dtor(unsigned int
 }   // namespace ns_hknpExternMeshShape_scalar_deleting_dtor
 
 // @f4 0x141e25ad0
-namespace ns_hknpExternMeshShape_getType {
 // hknpExternMeshShape::getType: reports the shape type enum value used by extern meshes.
 // Source: Havok/Physics/Physics/Collide/Shape/Composite/Mesh/Extern/hknpExternMeshShape.cpp
 int hknpExternMeshShape_getType()
 {
     return 6;
 }
-}   // namespace ns_hknpExternMeshShape_getType

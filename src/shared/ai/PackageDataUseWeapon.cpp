@@ -480,7 +480,6 @@ Object* UseWeaponActorPackageData_ctor(Object* apThis)
 }   // namespace ns_UseWeaponActorPackageData_ctor
 
 // @f4 0x140724b40
-namespace ns_UseWeaponActorPackageData_dtor {
 extern const char UseWeaponActorPackageData_vftable[];
 void ActorPackageData_dtor(DispatchObject* self);
 
@@ -489,7 +488,6 @@ void UseWeaponActorPackageData_dtor(DispatchObject* self)
     self->dispatch = UseWeaponActorPackageData_vftable;
     ActorPackageData_dtor(self);
 }
-}   // namespace ns_UseWeaponActorPackageData_dtor
 
 // @f4 0x140724b60
 namespace ns_UseWeaponActorPackageData_HandleDeletedReference {
@@ -618,7 +616,6 @@ bool PackageDataUseWeapon_lambda_dccd8acd_operator_call(uint32_t* key, uint64_t*
 }   // namespace ns_PackageDataUseWeapon_lambda_dccd8acd_operator_call
 
 // @f4 0x140724c90
-namespace ns_PackageDataUseWeapon_lambda_9aa8a799_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -629,7 +626,6 @@ bool PackageDataUseWeapon_lambda_9aa8a799_operator_call(uint32_t* key, uint64_t*
     }
     return false;
 }
-}   // namespace ns_PackageDataUseWeapon_lambda_9aa8a799_operator_call
 
 // @f4 0x140724d40
 namespace ns_PackageDataUseWeapon_lambda_8dac12c0_operator_call {
@@ -727,7 +723,6 @@ int PackageDataUseWeapon_lambda_f5cd2171_operator_call(TypeMatcher* matcher, For
 }   // namespace ns_PackageDataUseWeapon_lambda_f5cd2171_operator_call
 
 // @f4 0x140724ec0
-namespace ns_PackageDataUseWeapon_lambda_54e3f174_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
 int PackageDataUseWeapon_lambda_54e3f174_operator_call(void* apArg1)
@@ -736,7 +731,6 @@ int PackageDataUseWeapon_lambda_54e3f174_operator_call(void* apArg1)
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_PackageDataUseWeapon_lambda_54e3f174_operator_call
 
 // @f4 0x140724f00
 namespace ns_PackageDataUseWeapon_lambda_4a7745f2_operator_call {
@@ -892,14 +886,12 @@ uint32_t UseWeaponActorPackageData::GetPackageType()
 }   // namespace ns_UseWeaponActorPackageData_GetPackageType
 
 // @f4 0x1407250e0
-namespace ns_ActorPackageData_GetProcedureExecState {
 class ActorPackageData;
 
 int ActorPackageData_GetProcedureExecState(const ActorPackageData*)
 {
     return 0;
 }
-}   // namespace ns_ActorPackageData_GetProcedureExecState
 
 // @f4 0x1407250f0
 namespace ns_ActorPackageData_InitLoadGame {
@@ -999,7 +991,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PackageDataUs
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PackageDataUseWeapon
 
 // @f4 0x142a63140
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PackageDataUseWeapon {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PackageDataUseWeapon();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1008,7 +999,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PackageDataUse
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PackageDataUseWeapon);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PackageDataUseWeapon
 
 // @f4 0x142a63150
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PackageDataUseWeapon {
@@ -1047,7 +1037,6 @@ void init_DEG_15_PackageDataUseWeapon()
 }   // namespace ns_init_DEG_15_PackageDataUseWeapon
 
 // @f4 0x142a63190
-namespace ns_init_DEG_1_PackageDataUseWeapon {
 extern float DEG_TO_RAD_PackageDataUseWeapon;
 extern float DEG_1_PackageDataUseWeapon;
 
@@ -1055,7 +1044,6 @@ void init_DEG_1_PackageDataUseWeapon()
 {
     DEG_1_PackageDataUseWeapon = DEG_TO_RAD_PackageDataUseWeapon;
 }
-}   // namespace ns_init_DEG_1_PackageDataUseWeapon
 
 // @f4 0x142a631b0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PackageDataUseWeapon {
@@ -1095,13 +1083,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageDataUseWeapon
 
 // @f4 0x142bbcd30
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PackageDataUseWeapon {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PackageDataUseWeapon()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PackageDataUseWeapon
 
 // @f4 0x142bbcd40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PackageDataUseWeapon {

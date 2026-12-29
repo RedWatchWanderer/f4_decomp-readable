@@ -2849,11 +2849,9 @@ SettingT<INISettingCollection> uiLocalMapRenderDelay("uiLocalMapRenderDelay:MapM
 }   // namespace ns_init_uiLocalMapRenderDelay
 
 // @f4 0x142bcea30
-namespace ns_atexit_fLocalCompanionMapLoadedAreaRadius {
 // src: PC_PDB_2019 0x142a87260: fLocalCompanionMapLoadedAreaRadius. One definition, two functions: its dynamic initializer 0x142a87260 and its atexit
 // destructor 0x142bcea30.
 SettingT<INISettingCollection> fLocalCompanionMapLoadedAreaRadius("fLocalCompanionMapLoadedAreaRadius:MapMenu", 4096.0f);
-}   // namespace ns_atexit_fLocalCompanionMapLoadedAreaRadius
 
 // @f4 0x142bcea70
 namespace ns_atexit_fLocalCompanionMapLoadedAreaRadius_Interior {
@@ -2863,11 +2861,9 @@ SettingT<INISettingCollection> fLocalCompanionMapLoadedAreaRadius_Interior("fLoc
 }   // namespace ns_atexit_fLocalCompanionMapLoadedAreaRadius_Interior
 
 // @f4 0x142bceab0
-namespace ns_atexit_fLocalCompanionMapMinFrustumWidth_G {
 // src: PC_PDB_2019 0x142a87340: fLocalCompanionMapMinFrustumWidth_G. One definition, two functions: its dynamic initializer 0x142a87340 and its atexit
 // destructor 0x142bceab0.
 SettingT<INISettingCollection> fLocalCompanionMapMinFrustumWidth_G("fLocalCompanionMapMinFrustumWidth:MapMenu", 4096.0f);
-}   // namespace ns_atexit_fLocalCompanionMapMinFrustumWidth_G
 
 // @f4 0x142bceaf0
 namespace ns_atexit_fLocalCompanionMapMinFrustumWidth_Interior_G {
@@ -2877,11 +2873,9 @@ SettingT<INISettingCollection> fLocalCompanionMapMinFrustumWidth_Interior_G("fLo
 }   // namespace ns_atexit_fLocalCompanionMapMinFrustumWidth_Interior_G
 
 // @f4 0x142bceb30
-namespace ns_atexit_fLocalCompanionMapRatio {
 // src: PC_PDB_2019 0x142a87420: fLocalCompanionMapRatio. One definition, two functions: its dynamic initializer 0x142a87420 and its atexit
 // destructor 0x142bceb30.
 SettingT<INISettingCollection> fLocalCompanionMapRatio("fLocalCompanionMapRatio:MapMenu", 0.63f);
-}   // namespace ns_atexit_fLocalCompanionMapRatio
 
 // @f4 0x142bceb70
 namespace ns_atexit_fLocalMapLoadedAreaRadius {
@@ -2891,11 +2885,9 @@ SettingT<INISettingCollection> fLocalMapLoadedAreaRadius("fLocalMapLoadedAreaRad
 }   // namespace ns_atexit_fLocalMapLoadedAreaRadius
 
 // @f4 0x142bcebb0
-namespace ns_atexit_fLocalMapLoadedAreaRadius_Interior {
 // src: PC_PDB_2019 0x142a87500: fLocalMapLoadedAreaRadius_Interior. One definition, two functions: its dynamic initializer 0x142a87500 and its atexit
 // destructor 0x142bcebb0.
 SettingT<INISettingCollection> fLocalMapLoadedAreaRadius_Interior("fLocalMapLoadedAreaRadius_Interior:MapMenu", 4096.0f);
-}   // namespace ns_atexit_fLocalMapLoadedAreaRadius_Interior
 
 // @f4 0x142bcebf0
 namespace ns_atexit_fLocalMapMinFrustumWidth_G {
@@ -2905,11 +2897,9 @@ SettingT<INISettingCollection> fLocalMapMinFrustumWidth_G("fLocalMapMinFrustumWi
 }   // namespace ns_atexit_fLocalMapMinFrustumWidth_G
 
 // @f4 0x142bcec30
-namespace ns_atexit_fLocalMapMinFrustumWidth_Interior_G {
 // src: PC_PDB_2019 0x142a875e0: fLocalMapMinFrustumWidth_Interior_G. One definition, two functions: its dynamic initializer 0x142a875e0 and its atexit
 // destructor 0x142bcec30.
 SettingT<INISettingCollection> fLocalMapMinFrustumWidth_Interior_G("fLocalMapMinFrustumWidth_Interior:MapMenu", 4096.0f);
-}   // namespace ns_atexit_fLocalMapMinFrustumWidth_Interior_G
 
 // @f4 0x142bcec70
 namespace ns_atexit_fMapMoveSpeedMult_G {
@@ -2919,8 +2909,6 @@ SettingT<INISettingCollection> fMapMoveSpeedMult_G("fMapMoveSpeedMult_G:MapMenu"
 }   // namespace ns_atexit_fMapMoveSpeedMult_G
 
 // @f4 0x142bcecc0
-namespace ns_atexit_uiLocalMapRenderDelay {
 // src: PC_PDB_2019 0x142a87720: uiLocalMapRenderDelay. One definition, two functions: its dynamic initializer 0x142a87720 and its atexit
 // destructor 0x142bcecc0.
 SettingT<INISettingCollection> uiLocalMapRenderDelay("uiLocalMapRenderDelay:MapMenu", 4u);
-}   // namespace ns_atexit_uiLocalMapRenderDelay

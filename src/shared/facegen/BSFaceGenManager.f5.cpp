@@ -32,7 +32,6 @@ int init_BSFaceGenManager_fLodDistance()
 }   // namespace ns_init_BSFaceGenManager_fLodDistance
 
 // @f4 0x142a536f0
-namespace ns_init_BSFaceGenManager_fTalkingDistance {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -50,4 +49,3 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_BSFaceGenManager_fTalkingDistance);
 }
-}   // namespace ns_init_BSFaceGenManager_fTalkingDistance

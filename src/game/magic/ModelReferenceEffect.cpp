@@ -1901,7 +1901,6 @@ void ModelReferenceEffect_RestoreLoadedAnimationData(Owner* owner)
 }   // namespace ns_ModelReferenceEffect_RestoreLoadedAnimationData
 
 // @f4 0x140c76600
-namespace ns_ModelReferenceEffect_FinishArtReady {
 uint8_t ModelReferenceEffect_AttachHitEffectArt();
 void ModelReferenceEffect_RestoreLoadedAnimationData(char*);
 void SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask(char*);
@@ -1924,7 +1923,6 @@ void ModelReferenceEffect_FinishArtReady(char* self)
     SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask((self + 0x48));
     *reinterpret_cast<uint32_t*>((self + 0xD0)) |= 0x10;
 }
-}   // namespace ns_ModelReferenceEffect_FinishArtReady
 
 // @f4 0x140c76670
 namespace ns_ModelReferenceEffect_lambda_4f218f1b_operator_call {
@@ -2021,7 +2019,6 @@ bool ModelReferenceEffect_lambda_0ce778e0_helper_func_cdecl(ManagedObject* const
 }   // namespace ns_ModelReferenceEffect_lambda_0ce778e0_helper_func_cdecl
 
 // @f4 0x140c768d0
-namespace ns_ModelReferenceEffect_lambda_ecf1c6c7_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -2031,7 +2028,6 @@ bool ModelReferenceEffect_lambda_ecf1c6c7_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_ModelReferenceEffect_lambda_ecf1c6c7_operator_call
 
 // @f4 0x140c768f0
 namespace ns_ModelReferenceEffect_lambda_ecf1c6c7_helper_func_cdecl {
@@ -2162,7 +2158,6 @@ void** ConcreteTempEffectFactory_ModelReferenceEffect_9_ctor(void** object)
 }   // namespace ns_ConcreteTempEffectFactory_ModelReferenceEffect_9_ctor
 
 // @f4 0x140c76b10
-namespace ns_ConcreteTempEffectFactory_ModelReferenceEffect_9_dtor {
 uint64_t ITempEffectFactory_UnregisterFactory(uint8_t);
 
 extern unsigned char ConcreteTempEffectFactory_ModelReferenceEffect_9_vftable[];
@@ -2175,7 +2170,6 @@ uint64_t ConcreteTempEffectFactory_ModelReferenceEffect_9_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ITempEffectFactory_vftable);
     return reinterpret_cast<uintptr_t>(ITempEffectFactory_vftable);
 }
-}   // namespace ns_ConcreteTempEffectFactory_ModelReferenceEffect_9_dtor
 
 // @f4 0x140c76b68
 namespace ns_ModelReferenceEffect_vector_deleting_dtor {
@@ -2352,7 +2346,6 @@ bool ReferenceEffect_GetClearWhenCellIsUnloaded(char* self)
 }   // namespace ns_ReferenceEffect_GetClearWhenCellIsUnloaded
 
 // @f4 0x140c76cd0
-namespace ns_ReferenceEffect_GetManagerHandlesSaveLoad {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool ReferenceEffect_GetManagerHandlesSaveLoad(char* self)
 {
@@ -2363,7 +2356,6 @@ bool ReferenceEffect_GetManagerHandlesSaveLoad(char* self)
     }
     return true;
 }
-}   // namespace ns_ReferenceEffect_GetManagerHandlesSaveLoad
 
 // @f4 0x140c76cf0
 namespace ns_ModelReferenceEffect_GetRTTI {
@@ -2522,7 +2514,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ModelR
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ModelReferenceEffect
 
 // @f4 0x142a97140
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ModelReferenceEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2530,7 +2521,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ModelReferenceEffect
 
 // @f4 0x142a97150
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ModelReferenceEffect {
@@ -2569,7 +2559,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ModelReference
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ModelReferenceEffect
 
 // @f4 0x142a97180
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ModelReferenceEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ModelReferenceEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -2578,7 +2567,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ModelReferenceEf
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ModelReferenceEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ModelReferenceEffect
 
 // @f4 0x142a97190
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ModelReferenceEffect {
@@ -2620,7 +2608,6 @@ void init_BSAttachTechniques_AttachTechniqueM_ModelReferenceEffect()
 }   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_ModelReferenceEffect
 
 // @f4 0x142a971d0
-namespace ns_init_DEG_15_ModelReferenceEffect {
 extern float DEG_1_ModelReferenceEffect;
 extern float real_41700000;
 extern float DEG_15_ModelReferenceEffect;
@@ -2629,7 +2616,6 @@ void init_DEG_15_ModelReferenceEffect()
 {
 	DEG_15_ModelReferenceEffect = real_41700000 * DEG_1_ModelReferenceEffect;
 }
-}   // namespace ns_init_DEG_15_ModelReferenceEffect
 
 // @f4 0x142a971f0
 namespace ns_init_DEG_1_ModelReferenceEffect {
@@ -2665,7 +2651,6 @@ void init_bhkConvert_fBS2HkScaleSC_ModelReferenceEffect()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ModelReferenceEffect
 
 // @f4 0x142a97240
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ModelReferenceEffect {
 extern float DEG_15_ModelReferenceEffect;
 extern float fMaxAngleToConsiderForwardC_ModelReferenceEffect;
 
@@ -2673,7 +2658,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ModelReferenceEffect()
 {
     fMaxAngleToConsiderForwardC_ModelReferenceEffect = DEG_15_ModelReferenceEffect;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ModelReferenceEffect
 
 // @f4 0x142a97260
 namespace ns_init_Movement_Constants_fSmallAngleS_ModelReferenceEffect {
@@ -2712,7 +2696,6 @@ void init_sDefaultMagicModelEffectFactory()
 }   // namespace ns_init_sDefaultMagicModelEffectFactory
 
 // @f4 0x142a972d0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_ModelReferenceEffect {
 extern float fBS2HkScaleSC_ModelReferenceEffect;
 extern float vBS2HkScaleSC_ModelReferenceEffect;
 extern float vBS2HkScaleSC_m128_f32_1_ModelReferenceEffect;
@@ -2724,7 +2707,6 @@ void init_bhkConvert_vBS2HkScaleSC_ModelReferenceEffect()
 	vBS2HkScaleSC_m128_f32_1_ModelReferenceEffect = fBS2HkScaleSC_ModelReferenceEffect;
 	vBS2HkScaleSC_m128_f32_2_ModelReferenceEffect = fBS2HkScaleSC_ModelReferenceEffect;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ModelReferenceEffect
 
 // @f4 0x142a97300
 namespace ns_init_bhkConvert_vHk2BSScaleSC_ModelReferenceEffect {
@@ -2769,13 +2751,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ModelRefere
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ModelReferenceEffect
 
 // @f4 0x142bd5830
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ModelReferenceEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ModelReferenceEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ModelReferenceEffect
 
 // @f4 0x142bd5840
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ModelReferenceEffect {
@@ -2805,14 +2785,12 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ModelReferenceEffect
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ModelReferenceEffect
 
 // @f4 0x142bd5870
-namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_ModelReferenceEffect {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char AttachTechniqueM_at_8_ModelReferenceEffect;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
 
 void atexit_BSAttachTechniques_AttachTechniqueM_ModelReferenceEffect() { BSTScatterTableBase_dtor_BSAttachTechniques(&AttachTechniqueM_at_8_ModelReferenceEffect); }
-}   // namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_ModelReferenceEffect
 
 // @f4 0x142bd5880
 namespace ns_atexit_ModelReferenceEffect_Update_name {

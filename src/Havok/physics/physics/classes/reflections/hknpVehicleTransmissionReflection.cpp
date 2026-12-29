@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142b0ece0
-namespace ns_init_hknpVehicleTransmissionClass {
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpVehicleTransmissionClass[];
 
@@ -12,4 +11,3 @@ void init_hknpVehicleTransmissionClass()
 {
     hkClass_ctor(hknpVehicleTransmissionClass, "hknpVehicleTransmission", hkReferencedObjectClass_2, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpVehicleTransmissionClass

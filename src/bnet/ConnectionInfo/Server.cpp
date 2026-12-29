@@ -66,20 +66,16 @@ extern "C" void bnet_ConnectionInfo_Server_dtor(bnet_ConnectionInfo_Server_dtor_
 }   // namespace ns_bnet_ConnectionInfo_Server_dtor
 
 // @f4 0x142620150
-namespace ns_bnet_ConnectionInfo_Server_GetUrl {
 void* bnet_ConnectionInfo_Server_GetUrl(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_ConnectionInfo_Server_GetUrl
 
 // @f4 0x142620180
-namespace ns_bnet_ConnectionInfo_Server_IsSecure {
 uint32_t bnet_ConnectionInfo_Server_IsSecure(const void* self)
 {
     return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x242);
 }
-}   // namespace ns_bnet_ConnectionInfo_Server_IsSecure
 
 // @f4 0x142643f80
 namespace ns_bnet_ConnectionInfo_Server_ctor {

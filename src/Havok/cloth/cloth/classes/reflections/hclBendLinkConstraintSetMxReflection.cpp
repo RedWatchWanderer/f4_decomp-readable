@@ -8,20 +8,16 @@
 #include "havok_base.h"
 
 // @f4 0x141df4790
-namespace ns_cleanupLoadedObjecthclBendLinkConstraintSetMxBatch {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclBendLinkConstraintSetMxBatch()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclBendLinkConstraintSetMxBatch
 
 // @f4 0x141df47a0
-namespace ns_cleanupLoadedObjecthclBendLinkConstraintSetMxSingle {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclBendLinkConstraintSetMxSingle()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclBendLinkConstraintSetMxSingle
 
 // @f4 0x141df47f0
 namespace ns_cleanupLoadedObjecthclBendLinkConstraintSetMx {
@@ -356,7 +352,6 @@ void hkArray_clearAndDeallocate_hclBendLinkConstraintSetMx(hkArray48* self) {
 }   // namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSetMx_Single
 
 // @f4 0x142b0ad20
-namespace ns_init_hclBendLinkConstraintSetMxBatchClass {
 extern unsigned char hclBendLinkConstraintSetMx_BatchClass_Members[];
 extern unsigned char hclBendLinkConstraintSetMxBatchClass[];
 
@@ -366,10 +361,8 @@ void init_hclBendLinkConstraintSetMxBatchClass()
 {
     hkClass_ctor(hclBendLinkConstraintSetMxBatchClass, "hclBendLinkConstraintSetMxBatch", 0, 448, 0, 0, 0, 0, hclBendLinkConstraintSetMx_BatchClass_Members, 8, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclBendLinkConstraintSetMxBatchClass
 
 // @f4 0x142b0ad80
-namespace ns_init_hclBendLinkConstraintSetMxClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -391,10 +384,8 @@ void InitHclBendLinkConstraintSetMxClass()
     hkClass_ctor(&hclBendLinkConstraintSetMxClass, "hclBendLinkConstraintSetMx", &hclConstraintSetClass, 0x40, 0, 0, 0, 0, hclBendLinkConstraintSetMxClass_Members, 2, 0,
                   0, 0, 0);
 }
-}   // namespace ns_init_hclBendLinkConstraintSetMxClass
 
 // @f4 0x142b0adf0
-namespace ns_init_hclBendLinkConstraintSetMxSingleClass {
 extern unsigned char hclBendLinkConstraintSetMx_SingleClass_Members[];
 extern unsigned char hclBendLinkConstraintSetMxSingleClass[];
 
@@ -404,7 +395,6 @@ void init_hclBendLinkConstraintSetMxSingleClass()
 {
     hkClass_ctor(hclBendLinkConstraintSetMxSingleClass, "hclBendLinkConstraintSetMxSingle", 0, 28, 0, 0, 0, 0, hclBendLinkConstraintSetMx_SingleClass_Members, 8, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclBendLinkConstraintSetMxSingleClass
 
 // @f4 0x142b0ae50
 namespace ns_init_hclBendLinkConstraintSetMxTypeInfo {

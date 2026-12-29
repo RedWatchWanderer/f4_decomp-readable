@@ -95,7 +95,6 @@ unsigned int hkColor::getRandomColor(hkPseudoRandomGenerator& rand)
 }   // namespace ns_hkColor_getRandomColor
 
 // @f4 0x1419cf560
-namespace ns_hkPseudoRandomGenerator_getRandRange {
 float hkPseudoRandomGenerator_getRandReal01();
 
 float hkPseudoRandomGenerator_getRandRange(float a, float b, float c)
@@ -103,4 +102,3 @@ float hkPseudoRandomGenerator_getRandRange(float a, float b, float c)
     float t = hkPseudoRandomGenerator_getRandReal01();
     return b + t * (c - b);
 }
-}   // namespace ns_hkPseudoRandomGenerator_getRandRange

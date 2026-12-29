@@ -1052,17 +1052,14 @@ PointerAndPair* PointerAndPair::Scaleform_GFx_FontCompactor_GlyphKeyType_ctor_ul
 }   // namespace ns_Scaleform_GFx_FontCompactor_GlyphKeyType_ctor_ulong
 
 // @f4 0x142424d80
-namespace ns_Scaleform_GFx_FontCompactor_GlyphKeyType_ctor {
 TwoPointers* Scaleform_GFx_FontCompactor_GlyphKeyType_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;
     ptr->second = nullptr;
     return ptr;
 }
-}   // namespace ns_Scaleform_GFx_FontCompactor_GlyphKeyType_ctor
 
 // @f4 0x142424d90
-namespace ns_Scaleform_ArrayPagedBase_dtor_ContourType {
 void Scaleform_ArrayPagedBase_ClearAndRelease_ContourType();
 
 void Scaleform_ArrayPagedBase_dtor_ContourType(void)
@@ -1070,10 +1067,8 @@ void Scaleform_ArrayPagedBase_dtor_ContourType(void)
     Scaleform_ArrayPagedBase_ClearAndRelease_ContourType();
     return;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_dtor_ContourType
 
 // @f4 0x142424da0
-namespace ns_Scaleform_ArrayPagedBase_dtor_GlyphInfoType {
 void Scaleform_ArrayPagedBase_ClearAndRelease_GlyphInfoType();
 
 void Scaleform_ArrayPagedBase_dtor_GlyphInfoType(void)
@@ -1081,10 +1076,8 @@ void Scaleform_ArrayPagedBase_dtor_GlyphInfoType(void)
     Scaleform_ArrayPagedBase_ClearAndRelease_GlyphInfoType();
     return;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_dtor_GlyphInfoType
 
 // @f4 0x142424db0
-namespace ns_Scaleform_ArrayPagedBase_dtor_KerningPairType {
 void Scaleform_ArrayPagedBase_ClearAndRelease_KerningPairType();
 
 void Scaleform_ArrayPagedBase_dtor_KerningPairType(void)
@@ -1092,10 +1085,8 @@ void Scaleform_ArrayPagedBase_dtor_KerningPairType(void)
     Scaleform_ArrayPagedBase_ClearAndRelease_KerningPairType();
     return;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_dtor_KerningPairType
 
 // @f4 0x142424dc0
-namespace ns_Scaleform_ArrayPagedBase_dtor_VertexType {
 void Scaleform_ArrayPagedBase_ClearAndRelease_VertexType();
 
 void Scaleform_ArrayPagedBase_dtor_VertexType(void)
@@ -1103,10 +1094,8 @@ void Scaleform_ArrayPagedBase_dtor_VertexType(void)
     Scaleform_ArrayPagedBase_ClearAndRelease_VertexType();
     return;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_dtor_VertexType
 
 // @f4 0x142424dd0
-namespace ns_Scaleform_ArrayPagedPOD_dtor_ContourType {
 void Scaleform_ArrayPagedBase_ClearAndRelease_ContourType();
 
 void Scaleform_ArrayPagedPOD_dtor_ContourType(void)
@@ -1114,10 +1103,8 @@ void Scaleform_ArrayPagedPOD_dtor_ContourType(void)
     Scaleform_ArrayPagedBase_ClearAndRelease_ContourType();
     return;
 }
-}   // namespace ns_Scaleform_ArrayPagedPOD_dtor_ContourType
 
 // @f4 0x142424de0
-namespace ns_Scaleform_ArrayPagedPOD_dtor_GlyphInfoType {
 void Scaleform_ArrayPagedBase_ClearAndRelease_GlyphInfoType();
 
 void Scaleform_ArrayPagedPOD_dtor_GlyphInfoType(void)
@@ -1125,10 +1112,8 @@ void Scaleform_ArrayPagedPOD_dtor_GlyphInfoType(void)
     Scaleform_ArrayPagedBase_ClearAndRelease_GlyphInfoType();
     return;
 }
-}   // namespace ns_Scaleform_ArrayPagedPOD_dtor_GlyphInfoType
 
 // @f4 0x142424df0
-namespace ns_Scaleform_ArrayPagedPOD_dtor_KerningPairType {
 void Scaleform_ArrayPagedBase_ClearAndRelease_KerningPairType();
 
 void Scaleform_ArrayPagedPOD_dtor_KerningPairType(void)
@@ -1136,10 +1121,8 @@ void Scaleform_ArrayPagedPOD_dtor_KerningPairType(void)
     Scaleform_ArrayPagedBase_ClearAndRelease_KerningPairType();
     return;
 }
-}   // namespace ns_Scaleform_ArrayPagedPOD_dtor_KerningPairType
 
 // @f4 0x142424e00
-namespace ns_Scaleform_ArrayPagedPOD_dtor_VertexType {
 void Scaleform_ArrayPagedBase_ClearAndRelease_VertexType();
 
 void Scaleform_ArrayPagedPOD_dtor_VertexType(void)
@@ -1147,7 +1130,6 @@ void Scaleform_ArrayPagedPOD_dtor_VertexType(void)
     Scaleform_ArrayPagedBase_ClearAndRelease_VertexType();
     return;
 }
-}   // namespace ns_Scaleform_ArrayPagedPOD_dtor_VertexType
 
 // @f4 0x142424e10
 namespace ns_Scaleform_HashSet_dtor_ushort_FixedSizeHash {
@@ -1650,7 +1632,6 @@ void Scaleform_GFx_FontCompactor_dtor(Object* object)
 }   // namespace ns_Scaleform_GFx_FontCompactor_dtor
 
 // @f4 0x1424252d0
-namespace ns_Scaleform_FixedSizeHash_unsigned_short_operator_call {
 int64_t Scaleform_FixedSizeHash_unsigned_short_operator_call(uint64_t self,int64_t data)
 
 {
@@ -1678,7 +1659,6 @@ int64_t Scaleform_FixedSizeHash_unsigned_short_operator_call(uint64_t self,int64
   return value2;
 
 }
-}   // namespace ns_Scaleform_FixedSizeHash_unsigned_short_operator_call
 
 // @f4 0x142425300
 namespace ns_Scaleform_GFx_FontCompactor_ContourKeyType_operator_call {
@@ -2022,7 +2002,6 @@ uint64_t Scaleform_AllocatorBaseGH_261_Alloc(uint64_t arg1, uint64_t size, uint6
 }   // namespace ns_Scaleform_AllocatorBaseGH_261_Alloc
 
 // @f4 0x1424255a0
-namespace ns_Scaleform_GFx_FontCompactor_AssignGlyphAdvance {
 void Scaleform_GFx_FontCompactor_AssignGlyphAdvance(uint64_t self, uint64_t glyphIndex, uint64_t advanceX)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xb8);
@@ -2032,7 +2011,6 @@ void Scaleform_GFx_FontCompactor_AssignGlyphAdvance(uint64_t self, uint64_t glyp
         *reinterpret_cast<uint16_t*>(value3 + (static_cast<uint64_t>((static_cast<uint32_t>(glyphIndex) & 0x3f)) * 8) + 0x2) = static_cast<uint16_t>(advanceX);
     }
 }
-}   // namespace ns_Scaleform_GFx_FontCompactor_AssignGlyphAdvance
 
 // @f4 0x1424255d0
 namespace ns_Scaleform_GFx_FontCompactor_AssignGlyphCode {
@@ -4036,7 +4014,6 @@ void FontCompactor::UpdateMetrics(int self, int ascent, int descent) {
 }   // namespace ns_Scaleform_GFx_FontCompactor_UpdateMetrics
 
 // @f4 0x142427590
-namespace ns_Scaleform_GFx_PathDataEncoder_UpdateUInt32fixlen {
 void Scaleform_GFx_PathDataEncoder_UpdateUInt32fixlen(uint64_t self, uint32_t pos, uint32_t v)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
@@ -4057,7 +4034,6 @@ void Scaleform_GFx_PathDataEncoder_UpdateUInt32fixlen(uint64_t self, uint32_t po
     *reinterpret_cast<uint8_t*>(static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(pos) + 0x3) & 0xfff)) + value15) = static_cast<uint8_t>((v >> 0x18));
     return;
 }
-}   // namespace ns_Scaleform_GFx_PathDataEncoder_UpdateUInt32fixlen
 
 // @f4 0x142427650
 namespace ns_Scaleform_GFx_PathDataEncoder_WriteChar {

@@ -8,7 +8,6 @@
 #include "shared/hkObj.h"
 
 // @f4 0x141df0690
-namespace ns_finishLoadedObjecthkMemoryMeshTexture {
 // Same code as 0x141df8ec0 (matched). Original name unknown.
 
 uint64_t hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
@@ -22,7 +21,6 @@ void finishLoadedObjecthkMemoryMeshTexture(uint64_t p)
         hkStringPtr_ctor_hkFinishLoadedObjectFlag((p + 16));
     }
 }
-}   // namespace ns_finishLoadedObjecthkMemoryMeshTexture
 
 // @f4 0x141df06c0
 namespace ns_cleanupLoadedObjecthkMemoryMeshTexture {
@@ -118,7 +116,6 @@ void hkMemoryMeshTexture_dtor(BufferEntry* object)
 }   // namespace ns_hkMemoryMeshTexture_dtor
 
 // @f4 0x141df07f0
-namespace ns_hkMemoryMeshTexture_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -132,10 +129,8 @@ void hkMemoryMeshTexture_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkMemoryMeshTexture_operator_delete
 
 // @f4 0x141df0840
-namespace ns_hkMeshTexture_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -149,7 +144,6 @@ void hkMeshTexture_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkMeshTexture_operator_delete
 
 // @f4 0x141df0940
 namespace ns_hkMeshTexture_scalar_deleting_dtor {
@@ -181,16 +175,13 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkMeshTexture_scalar_deleting_dtor
 
 // @f4 0x141df09a0
-namespace ns_hkMemoryMeshTexture_isReadOnly {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool hkMemoryMeshTexture_isReadOnly()
 {
     return false;
 }
-}   // namespace ns_hkMemoryMeshTexture_isReadOnly
 
 // @f4 0x142b06120
-namespace ns_init_hkMemoryMeshTexture_Members {
 extern void* hkMeshTextureFormatEnum;
 extern void* hkMeshTextureFilterModeEnum;
 extern void* hkMeshTextureTextureUsageTypeEnum;
@@ -205,10 +196,8 @@ void* init_hkMemoryMeshTexture_Members()
     hkMemoryMeshTexture_Members_5_m_enum = hkMeshTextureTextureUsageTypeEnum;
     return hkMeshTextureTextureUsageTypeEnum;
 }
-}   // namespace ns_init_hkMemoryMeshTexture_Members
 
 // @f4 0x142b06150
-namespace ns_init_hkMemoryMeshTextureClass {
 extern unsigned char hkMemoryMeshTexture_Members[];
 extern unsigned char hkMeshTextureClass[];
 extern unsigned char hkMemoryMeshTextureClass[];
@@ -219,7 +208,6 @@ void init_hkMemoryMeshTextureClass()
 {
     hkClass_ctor(hkMemoryMeshTextureClass, "hkMemoryMeshTexture", hkMeshTextureClass, 48, 0, 0, 0, 0, hkMemoryMeshTexture_Members, 7, 0, 0, 0, 2);
 }
-}   // namespace ns_init_hkMemoryMeshTextureClass
 
 // @f4 0x142b061c0
 namespace ns_init_hkMemoryMeshTextureTypeInfo {

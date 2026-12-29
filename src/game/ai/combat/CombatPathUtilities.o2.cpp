@@ -298,7 +298,6 @@ CombatPathT* __fastcall CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_Com
 }   // namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor
 
 // @f4 0x14120a180
-namespace ns_CombatPathT_ctor_CombatPathUtilities_10 {
 extern char CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation;
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -318,7 +317,6 @@ void* CombatPathT_ctor_CombatPathUtilities_8(void* apArg1)
     ((void**)apArg1)[0] = (void*)&CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation;
     return apArg1;
 }
-}   // namespace ns_CombatPathT_ctor_CombatPathUtilities_10
 
 // @f4 0x14120a200
 namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor {
@@ -454,7 +452,6 @@ char* CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStra
 }   // namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor
 
 // @f4 0x14120a3b0
-namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath_CombatPathUtilities {
 extern char CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath;
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -474,7 +471,6 @@ void* CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStra
     ((void**)apArg1)[0] = (void*)&CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath;
     return apArg1;
 }
-}   // namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath_CombatPathUtilities
 
 // @f4 0x14120a430
 namespace ns_CombatPathT_ctor_CombatPathUtilities_12 {
@@ -1437,7 +1433,6 @@ FlyingAttackPath* FlyingAttackPath_Ctor(FlyingAttackPath* self, void* arg2,
 }   // namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone_Actor
 
 // @f4 0x14120abd0
-namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack_CombatPathUtilities {
 void CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(void* object);
 void CombatPathRequestFlyingAttack_ctor(void* member);
 extern char CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack[];
@@ -1451,7 +1446,6 @@ void** CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAtta
     object[0] = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack;
     return object;
 }
-}   // namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack_CombatPathUtilities
 
 // @f4 0x14120ac00
 namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone_Actor {
@@ -1476,7 +1470,6 @@ char* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestHover_Comba
 }   // namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone_Actor
 
 // @f4 0x14120ac60
-namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathUtilities {
 void CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(void* object);
 void CombatPathRequestHover_ctor(void* member);
 extern char CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone[];
@@ -1490,7 +1483,6 @@ void** CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestHover_Comb
     object[0] = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone;
     return object;
 }
-}   // namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathUtilities
 
 // @f4 0x14120ac90
 namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation_Actor {
@@ -1796,7 +1788,6 @@ template CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestMultiGoal,
 }   // namespace ns_CombatPathT_ctor_CombatPathUtilities_18
 
 // @f4 0x14120ae60
-namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor {
 void CombatSharedPathT_CombatPath_ctor_Actor(char*, void*, void*);
 void CombatPathDestinationRefs_ctor_CombatPathUtilities(char*, void*);
 extern char CombatPathT_vftable_57[];
@@ -1812,7 +1803,6 @@ char* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_C
     *reinterpret_cast<char**>((self + 0x98)) = CombatPathT_vftable_58;
     return self;
 }
-}   // namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor
 
 // @f4 0x14120aed0
 namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_CombatPathUtilities {
@@ -2091,7 +2081,6 @@ CombatPath* InitCombatPathOrbit(CombatPath* self)
 }   // namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestOrbit_CombatPathUtilities
 
 // @f4 0x14120b030
-namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor {
 void CombatSharedPathT_CombatPath_ctor_Actor(char*, void*, void*);
 extern char CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath[];
 
@@ -2113,7 +2102,6 @@ char* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath_
     *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath;
     return self;
 }
-}   // namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor
 
 // @f4 0x14120b0a0
 namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath_CombatPathUtilities {
@@ -2270,7 +2258,6 @@ CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestStandard, CombatPath
 }   // namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor_CombatPathUtilities
 
 // @f4 0x14120b280
-namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor {
 void CombatSharedPathT_CombatPath_ctor_Actor(char*, void*, void*);
 extern char CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation[];
 
@@ -2292,7 +2279,6 @@ char* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStandard_Co
     *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation;
     return self;
 }
-}   // namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor
 
 // @f4 0x14120b2f0
 namespace ns_CombatPathT_ctor_CombatPathUtilities_19 {
@@ -2494,7 +2480,6 @@ char* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStraightPat
 }   // namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor
 
 // @f4 0x14120b520
-namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath_CombatPathUtilities {
 extern char CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath;
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -2514,7 +2499,6 @@ void* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStraightPat
     ((void**)apArg1)[0] = (void*)&CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath;
     return apArg1;
 }
-}   // namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath_CombatPathUtilities
 
 // @f4 0x14120b5a0
 namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations_Actor {
@@ -3456,7 +3440,6 @@ CombatPathObject* ConstructFlyingAttackCombatPath(CombatPathObject* self, void* 
 }   // namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone_Actor
 
 // @f4 0x14120bd30
-namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestFlyingAttack {
 void CombatCoveredPath_ctor(void* object);
 void CombatPathRequestFlyingAttack_ctor(void* member);
 extern char CombatPathT_vftable_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone[];
@@ -3470,7 +3453,6 @@ void** CombatPathT_ctor_CombatCoveredPath_CombatPathRequestFlyingAttack(void** o
     object[0] = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone;
     return object;
 }
-}   // namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestFlyingAttack
 
 // @f4 0x14120bd60
 namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone_Actor {
@@ -3850,7 +3832,6 @@ CombatPathT<CombatCoveredPath, CombatPathRequestMultiGoal, CombatPathDestination
 }   // namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
 
 // @f4 0x14120bfc0
-namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor {
 void CombatCoveredPath_ctor_Actor(char*, void*, void*);
 void CombatPathDestinationRefs_ctor_CombatPathUtilities(char*, void*);
 extern char CombatPathT_vftable_55[];
@@ -3866,7 +3847,6 @@ char* CombatPathT_ctor_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDe
     *reinterpret_cast<char**>((self + 0x78)) = CombatPathT_vftable_56;
     return self;
 }
-}   // namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor
 
 // @f4 0x14120c020
 namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
@@ -4325,7 +4305,6 @@ CombatPathT<CombatCoveredPath, CombatPathRequestStandard, CombatPathDestinationA
 }   // namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor
 
 // @f4 0x14120c3b0
-namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor {
 void CombatCoveredPath_ctor_Actor(char*, void*, void*);
 extern char CombatPathT_vftable_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation[];
 
@@ -4347,7 +4326,6 @@ char* CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDes
     *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation;
     return self;
 }
-}   // namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor
 
 // @f4 0x14120c420
 namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation {
@@ -5483,7 +5461,6 @@ CombatPathFlyingAttackNone* CombatPathFlyingAttackNone::CombatPathT_ctor_CombatP
 }   // namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestFlyingAttack
 
 // @f4 0x14120cf10
-namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestHover_CombatPathDestinationNone_Actor {
 void CombatPath_ctor(char*, void*, void*);
 void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover(char*, char*);
 extern char CombatPathT_vftable_CombatPath_CombatPathRequestHover_CombatPathDestinationNone[];
@@ -5502,7 +5479,6 @@ char* CombatPathT_ctor_CombatPath_CombatPathRequestHover_CombatPathDestinationNo
     *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatPath_CombatPathRequestHover_CombatPathDestinationNone;
     return self;
 }
-}   // namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestHover_CombatPathDestinationNone_Actor
 
 // @f4 0x14120cf60
 namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestHover {
@@ -5889,7 +5865,6 @@ template CombatPathT<CombatPath, CombatPathRequestMultiGoal, CombatPathDestinati
 }   // namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
 
 // @f4 0x14120d1f0
-namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor {
 void CombatPath_ctor(char*, void*, void*);
 void CombatPathDestinationRefs_ctor_CombatPathUtilities(char*, void*);
 extern char CombatPathT_vftable_53[];
@@ -5905,7 +5880,6 @@ char* CombatPathT_ctor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinati
     *reinterpret_cast<char**>((self + 0x40)) = CombatPathT_vftable_54;
     return self;
 }
-}   // namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor
 
 // @f4 0x14120d250
 namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
@@ -6316,7 +6290,6 @@ CombatPathT<CombatPath, CombatPathRequestStandard, CombatPathDestinationActor>::
 }   // namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor
 
 // @f4 0x14120d660
-namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor {
 void CombatPath_ctor(char*, void*, void*);
 extern char CombatPathT_vftable_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation[];
 
@@ -6338,7 +6311,6 @@ char* CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinatio
     *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation;
     return self;
 }
-}   // namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor
 
 // @f4 0x14120d750
 namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor {
@@ -7050,7 +7022,6 @@ CombatPathingRequestGeneric<CombatPathingGoalPolicyFollow, CombatPathingSearchPo
 }   // namespace ns_CombatPathingRequestGeneric_ctor_CombatPathUtilities_2
 
 // @f4 0x14120dca0
-namespace ns_BSPathingStart_ctor_BSPathingLocation {
 extern "C" void BSPathingLocation_ctor_2(void* self);
 
 extern "C" void* BSPathingStart_ctor_BSPathingLocation(void* self, void* unused, uint32_t flags, float value)
@@ -7061,7 +7032,6 @@ extern "C" void* BSPathingStart_ctor_BSPathingLocation(void* self, void* unused,
     p[0x2B] = static_cast<uint8_t>((p[0x2B] & 0xFC) | (flags & 0xFF));
     return self;
 }
-}   // namespace ns_BSPathingStart_ctor_BSPathingLocation
 
 // @f4 0x14120dd20
 namespace ns_CombatPathDestinationFollowActor_ctor_CombatPathUtilities {
@@ -7185,7 +7155,6 @@ void* CombatPathDestinationLocations_ctor_CombatPathUtilities(void* apThis)
 }   // namespace ns_CombatPathDestinationLocations_ctor_CombatPathUtilities
 
 // @f4 0x14120de10
-namespace ns_CombatPathDestinationLocations_ctor_BSScrapArray {
 void BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_BSScrapArrayAllocator(void* apThis);
 
 void* CombatPathDestinationLocations_ctor_BSScrapArray(void* apThis)
@@ -7193,7 +7162,6 @@ void* CombatPathDestinationLocations_ctor_BSScrapArray(void* apThis)
 	BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_BSScrapArrayAllocator(apThis);
 	return apThis;
 }
-}   // namespace ns_CombatPathDestinationLocations_ctor_BSScrapArray
 
 // @f4 0x14120de30
 namespace ns_CombatPathDestinationLocations_ctor_CombatPathUtilities_2 {
@@ -7334,7 +7302,6 @@ DestinationRefs* CombatPathDestinationRefs_ctor_CombatPathUtilities_2(Destinatio
 }   // namespace ns_CombatPathDestinationRefs_ctor_CombatPathUtilities_2
 
 // @f4 0x14120dff0
-namespace ns_CombatPathRequestHover_ctor_CombatPathUtilities {
 extern "C" void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover(void* dest, void* src);
 
 extern "C" void* CombatPathRequestHover_ctor_CombatPathUtilities(void* dest, void* src)
@@ -7349,7 +7316,6 @@ extern "C" void* CombatPathRequestHover_ctor_CombatPathUtilities(void* dest, voi
     BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover(reinterpret_cast<uint8_t*>(dest) + 8, reinterpret_cast<uint8_t*>(src) + 8);
     return dest;
 }
-}   // namespace ns_CombatPathRequestHover_ctor_CombatPathUtilities
 
 // @f4 0x14120e0d0
 namespace ns_CombatPathRequestWeightedMultiGoal_ctor_CombatPathUtilities {
@@ -7370,7 +7336,6 @@ extern "C" void* CombatPathRequestWeightedMultiGoal_ctor_CombatPathUtilities(voi
 }   // namespace ns_CombatPathRequestWeightedMultiGoal_ctor_CombatPathUtilities
 
 // @f4 0x14120e110
-namespace ns_CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities {
 void BSTArray_ctor_BSTTuple3_uint_float_CombatPathUtilities(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -7411,7 +7376,6 @@ char* CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(char* self, char* a
     *reinterpret_cast<uint32_t*>((self + 0x60)) = value17;
     return self;
 }
-}   // namespace ns_CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities
 
 // @f4 0x14120e1b0
 namespace ns_CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities_2 {
@@ -7521,7 +7485,6 @@ void CombatNavmeshSearchT_dtor_CombatPathingGoalPolicyFollow_CombatPathingSearch
 }   // namespace ns_CombatNavmeshSearchT_dtor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel
 
 // @f4 0x14120fa50
-namespace ns_CombatNavmeshSearchT_dtor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard {
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowControlsRotationActorDescription;
 
 void CombatPathingGoalPolicyFollow_dtor(void*);
@@ -7533,7 +7496,6 @@ void CombatNavmeshSearchT_dtor_CombatPathingGoalPolicyFollow_CombatPathingSearch
     CombatPathingGoalPolicyFollow_dtor(adjustedPtr);
     CombatNavmeshSearch_dtor(apArg1);
 }
-}   // namespace ns_CombatNavmeshSearchT_dtor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard
 
 // @f4 0x14120fa80
 namespace ns_CombatNavmeshSearchTunnel_dtor_CombatPathingGoalPolicyFollow {

@@ -4839,7 +4839,6 @@ void atexit_bDrawVDBContactResults()
 }   // namespace ns_atexit_bDrawVDBContactResults
 
 // @f4 0x142c00680
-namespace ns_atexit_bDrawVDBRaycastResults {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -4856,7 +4855,6 @@ void DestroyINISetting_bDrawVDBRaycastResults_CollisionQuery()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bDrawVDBRaycastResults));
 	Setting_dtor(&bDrawVDBRaycastResults);
 }
-}   // namespace ns_atexit_bDrawVDBRaycastResults
 
 // @f4 0x142c006c0
 namespace ns_atexit_bForceToPPU {

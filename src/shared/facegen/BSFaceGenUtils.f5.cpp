@@ -54,7 +54,6 @@ int init_BSFaceGenUtils_fGeneticBlendFactorFacialBoneRegions()
 }   // namespace ns_init_BSFaceGenUtils_fGeneticBlendFactorFacialBoneRegions
 
 // @f4 0x142a544d0
-namespace ns_init_BSFaceGenUtils_fGeneticBlendFactorMorphSliders {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -72,7 +71,6 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_BSFaceGenUtils_fGeneticBlendFactorMorphSliders);
 }
-}   // namespace ns_init_BSFaceGenUtils_fGeneticBlendFactorMorphSliders
 
 // @f4 0x142a54540
 namespace ns_init_BSFaceGenUtils_fGeneticBlendFactorSkinTone {

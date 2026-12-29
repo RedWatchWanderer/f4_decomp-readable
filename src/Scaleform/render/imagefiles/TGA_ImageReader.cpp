@@ -169,7 +169,6 @@ void** Scaleform_Render_TGA_FileReader_scalar_deleting_dtor(void** apThis, unsig
 }   // namespace ns_Scaleform_Render_TGA_FileReader_scalar_deleting_dtor
 
 // @f4 0x14241fcc0
-namespace ns_Scaleform_Render_ImageFileHandler_scalar_deleting_dtor {
 extern void* Scaleform_Render_ImageFileHandler_vftable[];
 void FreeDefaultAlignedAllocation(void* apMemory);
 
@@ -180,7 +179,6 @@ void** Scaleform_Render_ImageFileHandler_scalar_deleting_dtor(void** apThis, uns
 		FreeDefaultAlignedAllocation(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_Render_ImageFileHandler_scalar_deleting_dtor
 
 // @f4 0x14241fcf0
 namespace ns_Scaleform_Render_ImageFileReader_scalar_deleting_dtor {
@@ -305,13 +303,11 @@ TgaVTableFn g_pTgaVTable = &ForceTgaVTable;
 }   // namespace ns_Scaleform_Render_TGA_TGAFileImageSource_scalar_deleting_dtor
 
 // @f4 0x14241ff60
-namespace ns_Scaleform_Render_TGA_FileReader_GetFormat {
 // Returns the fixed value 0x5; what the value means is not known yet.
 int Scaleform_Render_TGA_FileReader_GetFormat()
 {
     return 0x5;
 }
-}   // namespace ns_Scaleform_Render_TGA_FileReader_GetFormat
 
 // @f4 0x14241ff70
 namespace ns_Scaleform_Render_ImageFileHandler_GetFormat {
@@ -323,14 +319,12 @@ int Scaleform_Render_ImageFileHandler_GetFormat()
 }   // namespace ns_Scaleform_Render_ImageFileHandler_GetFormat
 
 // @f4 0x14241ff80
-namespace ns_Scaleform_Render_TGA_TGAFileImageSource_GetMipmapCount {
 // Returns a constant nonzero status value.
 // src: reasoned name -- unconditional "true"/success predicate.
 int AlwaysTrue()
 {
     return 1;
 }
-}   // namespace ns_Scaleform_Render_TGA_TGAFileImageSource_GetMipmapCount
 
 // @f4 0x14241ff90
 namespace ns_Scaleform_Render_ImageFileHandler_IsReader {
@@ -342,13 +336,11 @@ bool Scaleform_Render_ImageFileHandler_IsReader()
 }   // namespace ns_Scaleform_Render_ImageFileHandler_IsReader
 
 // @f4 0x14241ffa0
-namespace ns_Scaleform_Render_ImageFileReader_IsReader {
 // Always true (a trivial override).
 bool Scaleform_Render_ImageFileReader_IsReader()
 {
     return true;
 }
-}   // namespace ns_Scaleform_Render_ImageFileReader_IsReader
 
 // @f4 0x14241ffb0
 namespace ns_Scaleform_Render_ImageScanlineBufferImpl_IsValid {
@@ -1003,7 +995,6 @@ __int64 Scaleform_Render_TGA_FileReader_ReadImageSource(__int64 self, __int64 fi
 }   // namespace ns_Scaleform_Render_TGA_FileReader_ReadImageSource
 
 // @f4 0x142b37e00
-namespace ns_init_Scaleform_Render_TGA_FileReader_Instance {
 void atexit_Scaleform_Render_TGA_FileReader_Instance();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1012,7 +1003,6 @@ void init_Scaleform_Render_TGA_FileReader_Instance()
 {
     atexit_atonexit(atexit_Scaleform_Render_TGA_FileReader_Instance);
 }
-}   // namespace ns_init_Scaleform_Render_TGA_FileReader_Instance
 
 // @f4 0x142c01b90
 namespace ns_atexit_Scaleform_Render_TGA_FileReader_Instance {

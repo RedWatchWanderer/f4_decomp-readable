@@ -56,7 +56,6 @@ __m128 hkMath::LocalQuadAsin(__m128 xx)
 }   // namespace ns_hkMath_quadAsin_hkbComputeDirectionModifierUtils
 
 // @f4 0x141fca5a0
-namespace ns_hkMath_asin_hkbComputeDirectionModifierUtils {
 extern const __m128 hkMath_hkSse_floatOne;
 extern const __m128 hkMath_hkSse_floatHalf;
 extern const __m128 hkMath_hkSse_signMask;
@@ -98,4 +97,3 @@ float hkMath_asin_hkbComputeDirectionModifierUtils(float r)
     res = _mm_or_ps(_mm_and_ps(small, a), _mm_andnot_ps(small, res));
     return _mm_cvtss_f32(_mm_xor_ps(res, sign));
 }
-}   // namespace ns_hkMath_asin_hkbComputeDirectionModifierUtils

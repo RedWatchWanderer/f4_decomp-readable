@@ -4497,7 +4497,6 @@ void init_Movement_Constants_fSmallAngleS_ActorValue()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_ActorValue
 
 // @f4 0x142a559b0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActorValue {
 extern float DEG_1_ActorValue;
 extern float fSmallAngleSpeedS_ActorValue;
 
@@ -4505,7 +4504,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_ActorValue()
 {
     fSmallAngleSpeedS_ActorValue = DEG_1_ActorValue;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActorValue
 
 // @f4 0x142a559d0
 namespace ns_init_sActorValueFormFactory {

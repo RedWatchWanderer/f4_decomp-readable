@@ -596,7 +596,6 @@ void* Scaleform_HeapPT_AllocEngine_GetFootprint(Object* apArg1)
 }   // namespace ns_Scaleform_HeapPT_AllocEngine_GetFootprint
 
 // @f4 0x1422f4f80
-namespace ns_Scaleform_HeapPT_AllocEngine_GetHeapOtherStats {
 extern uint64_t Scaleform_HeapPT_AllocEngine_calcDynaSize(void);
 
 void Scaleform_HeapPT_AllocEngine_GetHeapOtherStats(int64_t self,int64_t *otherStats)
@@ -618,7 +617,6 @@ void Scaleform_HeapPT_AllocEngine_GetHeapOtherStats(int64_t self,int64_t *otherS
   }
   return;
 }
-}   // namespace ns_Scaleform_HeapPT_AllocEngine_GetHeapOtherStats
 
 // @f4 0x1422f5010
 namespace ns_Scaleform_HeapPT_AllocEngine_GetUsableSize_Heap {
@@ -808,7 +806,6 @@ void Scaleform_List_PushBack_HeapPT(ListNode* node, ListNode* other)
 }   // namespace ns_Scaleform_List_PushBack_HeapPT
 
 // @f4 0x1422f5140
-namespace ns_Scaleform_List_PushFront_Heap {
 void Scaleform_List_PushFront_Heap(int64_t self,int64_t *p)
 {
   int64_t value1;
@@ -820,10 +817,8 @@ void Scaleform_List_PushFront_Heap(int64_t self,int64_t *p)
   *(int64_t **)(self + 8) = p;
   return;
 }
-}   // namespace ns_Scaleform_List_PushFront_Heap
 
 // @f4 0x1422f5160
-namespace ns_Scaleform_List_PushFront_HeapPT {
 void Scaleform_List_PushFront_HeapPT(int64_t self,int64_t *p)
 {
   int64_t value1;
@@ -835,7 +830,6 @@ void Scaleform_List_PushFront_HeapPT(int64_t self,int64_t *p)
   *(int64_t **)(self + 8) = p;
   return;
 }
-}   // namespace ns_Scaleform_List_PushFront_HeapPT
 
 // @f4 0x1422f5180
 namespace ns_Scaleform_HeapPT_AllocEngine_Realloc_Heap {
@@ -1016,7 +1010,6 @@ int Scaleform_HeapPT_AllocEngine_ReleaseCachedMem(Object* apArg1)
 }   // namespace ns_Scaleform_HeapPT_AllocEngine_ReleaseCachedMem
 
 // @f4 0x1422f53e0
-namespace ns_Scaleform_HeapPT_AllocEngine_SetLimit {
 extern uint64_t Scaleform_HeapPT_AllocEngine_calcDynaSize(void);
 
 uint64_t Scaleform_HeapPT_AllocEngine_SetLimit(int64_t self,int64_t lim)
@@ -1026,7 +1019,6 @@ uint64_t Scaleform_HeapPT_AllocEngine_SetLimit(int64_t self,int64_t lim)
   calcDynaSize = Scaleform_HeapPT_AllocEngine_calcDynaSize();
   return *(uint64_t *)(self + 0x740) = ((lim + -1 + calcDynaSize) / calcDynaSize) * calcDynaSize;
 }
-}   // namespace ns_Scaleform_HeapPT_AllocEngine_SetLimit
 
 // @f4 0x1422f5430
 namespace ns_Scaleform_HeapPT_AllocEngine_VisitMem {
@@ -1346,7 +1338,6 @@ void* AllocEngine::allocBitSet(unsigned __int64 size, unsigned __int64 alignSize
 }   // namespace ns_Scaleform_HeapPT_AllocEngine_allocBitSet
 
 // @f4 0x1422f5750
-namespace ns_Scaleform_HeapPT_AllocEngine_allocBitSet_2 {
 int64_t Scaleform_HeapPT_AllocBitSet2_Alloc(uint64_t *a1, uint64_t a2, int64_t *a3);
 uint64_t Scaleform_HeapPT_AllocEngine_calcDynaSize(int64_t a1);
 int64_t Scaleform_HeapPT_AllocEngine_allocSegmentBitSet(int64_t a1, int64_t a2, uint64_t a3, uint64_t a4, char *a5);
@@ -1373,7 +1364,6 @@ int64_t Scaleform_HeapPT_AllocEngine_allocBitSet_2(int64_t self, uint64_t size)
   } while (ok[0] != '\0');
   return 0;
 }
-}   // namespace ns_Scaleform_HeapPT_AllocEngine_allocBitSet_2
 
 // @f4 0x1422f59e0
 namespace ns_Scaleform_HeapPT_AllocEngine_allocSegmentBitSet {
@@ -2165,7 +2155,6 @@ void AllocEngine::freeSegmentBitSet(Heap::HeapSegment* seg) throw()
 }   // namespace ns_Scaleform_HeapPT_AllocEngine_freeSegmentBitSet
 
 // @f4 0x1422f63b0
-namespace ns_Scaleform_HeapPT_AllocEngine_freeSegmentLocked {
 extern uint64_t Scaleform_HeapPT_GlobalRoot;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
@@ -2181,10 +2170,8 @@ void Scaleform_HeapPT_AllocEngine_freeSegmentLocked(uint64_t self,uint64_t seg)
                      LeaveCriticalSection((void *)(value1 + 0x888));
   return;
 }
-}   // namespace ns_Scaleform_HeapPT_AllocEngine_freeSegmentLocked
 
 // @f4 0x1422f6520
-namespace ns_Scaleform_HeapPT_AllocEngine_reallocGeneral {
 void* Scaleform_HeapPT_AllocEngine_Alloc(void* allocator, size_t count, size_t flags);
 void Scaleform_HeapPT_AllocEngine_Free(void* allocator, void* destination, const void* source);
 
@@ -2199,7 +2186,6 @@ void* Scaleform_HeapPT_AllocEngine_reallocGeneral(void* allocator, void* destina
     }
     return result;
 }
-}   // namespace ns_Scaleform_HeapPT_AllocEngine_reallocGeneral
 
 // @f4 0x1422f6820
 namespace ns_Scaleform_HeapPT_AllocEngine_releaseSegmentTiny {

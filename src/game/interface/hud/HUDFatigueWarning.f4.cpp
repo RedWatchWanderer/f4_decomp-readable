@@ -515,8 +515,6 @@ SettingT<INISettingCollection> uFatigueWarningDisplayDurationMS("uFatigueWarning
 }   // namespace ns_init_uFatigueWarningDisplayDurationMS
 
 // @f4 0x142bc8cd0
-namespace ns_atexit_uFatigueWarningDisplayDurationMS {
 // src: PC_PDB_2019 0x142a7a3e0: uFatigueWarningDisplayDurationMS. One definition, two functions: its dynamic initializer 0x142a7a3e0 and its atexit
 // destructor 0x142bc8cd0.
 SettingT<INISettingCollection> uFatigueWarningDisplayDurationMS("uFatigueWarningDisplayDurationMS:Interface", 1000u);
-}   // namespace ns_atexit_uFatigueWarningDisplayDurationMS

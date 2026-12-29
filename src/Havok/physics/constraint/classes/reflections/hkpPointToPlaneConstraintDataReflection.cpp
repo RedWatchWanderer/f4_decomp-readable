@@ -3,21 +3,16 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141df2aa0
-namespace ns_finishLoadedObjecthkpPointToPlaneConstraintDataAtoms {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkpPointToPlaneConstraintDataAtoms() {
 }
-}   // namespace ns_finishLoadedObjecthkpPointToPlaneConstraintDataAtoms
 
 // @f4 0x141df2ab0
-namespace ns_cleanupLoadedObjecthkpPointToPlaneConstraintDataAtoms {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpPointToPlaneConstraintDataAtoms() {
 }
-}   // namespace ns_cleanupLoadedObjecthkpPointToPlaneConstraintDataAtoms
 
 // @f4 0x141df2ac0
-namespace ns_finishLoadedObjecthkpPointToPlaneConstraintData {
 extern uint8_t hkpPointToPlaneConstraintData_vftable[];
 extern void hkpConstraintData_ctor(void);
 
@@ -29,7 +24,6 @@ void finishLoadedObjecthkpPointToPlaneConstraintData(uint64_t *p)
   }
   return;
 }
-}   // namespace ns_finishLoadedObjecthkpPointToPlaneConstraintData
 
 // @f4 0x141df2af0
 namespace ns_cleanupLoadedObjecthkpPointToPlaneConstraintData {
@@ -103,7 +97,6 @@ void* hkpPointToPlaneConstraintData_ctor_hkFinishLoadedObjectFlag(Object* apArg1
 }   // namespace ns_hkpPointToPlaneConstraintData_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x142b08d30
-namespace ns_init_hkpPointToPlaneConstraintDataAtomsClass {
 extern unsigned char hkpPointToPlaneConstraintData_AtomsClass_Members[];
 extern unsigned char hkpPointToPlaneConstraintDataAtomsClass[];
 
@@ -113,10 +106,8 @@ void init_hkpPointToPlaneConstraintDataAtomsClass()
 {
     hkClass_ctor(hkpPointToPlaneConstraintDataAtomsClass, "hkpPointToPlaneConstraintDataAtoms", 0, 160, 0, 0, 0, 0, hkpPointToPlaneConstraintData_AtomsClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpPointToPlaneConstraintDataAtomsClass
 
 // @f4 0x142b08d90
-namespace ns_init_hkpPointToPlaneConstraintDataClass {
 extern unsigned char hkpPointToPlaneConstraintDataClass_Members[];
 extern unsigned char hkpConstraintDataClass[];
 extern unsigned char hkpPointToPlaneConstraintDataClass[];
@@ -127,10 +118,8 @@ void init_hkpPointToPlaneConstraintDataClass()
 {
     hkClass_ctor(hkpPointToPlaneConstraintDataClass, "hkpPointToPlaneConstraintData", hkpConstraintDataClass, 192, 0, 0, 0, 0, hkpPointToPlaneConstraintDataClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpPointToPlaneConstraintDataClass
 
 // @f4 0x142b08e00
-namespace ns_init_hkpPointToPlaneConstraintDataTypeInfo {
 extern const void* hkpPointToPlaneConstraintDataTypeInfo;
 extern const void* hkpPointToPlaneConstraintDataTypeInfo_m_scopedName;
 extern void (*hkpPointToPlaneConstraintDataTypeInfo_m_finishLoadedObjectFunction)();
@@ -153,4 +142,3 @@ void init_hkpPointToPlaneConstraintDataTypeInfo()
 	hkpPointToPlaneConstraintDataTypeInfo_m_vtable = pResult;
 	hkpPointToPlaneConstraintDataTypeInfo_m_size = 0xc0;
 }
-}   // namespace ns_init_hkpPointToPlaneConstraintDataTypeInfo

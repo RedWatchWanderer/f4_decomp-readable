@@ -1250,7 +1250,6 @@ uint32_t BSTEventSinkBSPathEventPtrArray::AddUninitialized()
 }   // namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x141341650
-namespace ns_BSTScatterTableHeapAllocator_Allocate_LatentPathingCallback {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -1268,7 +1267,6 @@ void* BSTScatterTableHeapAllocator_Allocate_LatentPathingCallback(ArrayAllocator
     const size_t elementSize = 32;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_LatentPathingCallback
 
 // @f4 0x141341740
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_LatentPathingCallback {
@@ -1450,13 +1448,11 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_Game
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_GameScript_Internal_BGSGameScriptPathingCallbackMgr_2
 
 // @f4 0x1413419a0
-namespace ns_BSTScatterTableKernel_HashToIndex_GameScript {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_GameScript(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_GameScript
 
 // @f4 0x1413419b0
 namespace ns_BSTScatterTableKernel_InitializeTable_GameScript {
@@ -1499,14 +1495,12 @@ void BSTScatterTableKernel_NoOpFunctor_LatentPathingCallback()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_LatentPathingCallback
 
 // @f4 0x141341a10
-namespace ns_BSTSingletonSDMBase_QInitialized_BSPathEventManager {
 extern void* BSTSingletonSDMBase_pinstanceS_BSPathEventManager;
 
 bool BSTSingletonSDMBase_QInitialized_BSPathEventManager()
 {
     return BSTSingletonSDMBase_pinstanceS_BSPathEventManager != 0;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInitialized_BSPathEventManager
 
 // @f4 0x141341a20
 namespace ns_BSTSingletonSDMBase_QInstancePtr_PathingCallbackMgr {
@@ -1533,12 +1527,10 @@ void* BSTScatterTableDefaultKVStorage_QKey_LatentPathingCallback(void* value)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_LatentPathingCallback
 
 // @f4 0x141341a40
-namespace ns_BSTScatterTableEntry_QKey_LatentPathingCallback {
 void* BSTScatterTableEntry_QKey_LatentPathingCallback(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_LatentPathingCallback
 
 // @f4 0x141341a50
 namespace ns_BSTHashMapBase_QSize_LatentPathingCallback {
@@ -1818,7 +1810,6 @@ bool BSTHashMapBase_Remove_LatentPathingCallback(UnkOwner* a_this, const uint32_
 }   // namespace ns_BSTHashMapBase_Remove_LatentPathingCallback
 
 // @f4 0x141341dc0
-namespace ns_BSTScatterTableKernel_Remove_LatentPathingCallback {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_LatentPathingCallback(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_LatentPathingCallback(void* self, void* a, void* b, void* c)
@@ -1826,7 +1817,6 @@ uintptr_t BSTScatterTableKernel_Remove_LatentPathingCallback(void* self, void* a
     uintptr_t scratch[1];
     return BSTScatterTableKernel_ConditionalRemoveAt_LatentPathingCallback(self, a, b, c, scratch);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_LatentPathingCallback
 
 // @f4 0x141341de0
 namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_RemoveFast {
@@ -1939,7 +1929,6 @@ bool BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_BSTSc
 }   // namespace ns_BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_BSTScatterTableHeapAllocator
 
 // @f4 0x141342030
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_GameScript_BGSGameScriptPathingCallbackMgr_2 {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_LatentPathingCallback(HashMap* map);
@@ -1960,7 +1949,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_GameScript_BGSGame
         BSTScatterTableBase_Rehash_LatentPathingCallback(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_GameScript_BGSGameScriptPathingCallbackMgr_2
 
 // @f4 0x141342150
 namespace ns_BSTEventSource_BSPathEvent_UnregisterSink {
@@ -2063,7 +2051,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptPathingCallbackMgr()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptPathingCallbackMgr
 
 // @f4 0x142ad3f60
-namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptPathingCallbackMgr {
 extern BSFixedString sEmptyStateNameC_BGSGameScriptPathingCallbackMgr;
 extern const char str_empty[];  // ""
 
@@ -2077,7 +2064,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptPathingCallbackMgr()
     BSFixedString_ctor_char(&sEmptyStateNameC_BGSGameScriptPathingCallbackMgr, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptPathingCallbackMgr);
 }
-}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptPathingCallbackMgr
 
 // @f4 0x142ad3f90
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptPathingCallbackMgr {
@@ -2096,7 +2082,6 @@ void init_BSScript_Constants_sSelfVarNameC_BGSGameScriptPathingCallbackMgr()
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptPathingCallbackMgr
 
 // @f4 0x142ad3fc0
-namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptPathingCallbackMgr {
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSGameScriptPathingCallbackMgr;
 
@@ -2109,7 +2094,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptPathingCallbackMgr()
     BSFixedString_ctor_char(&sStateVarNameC_BGSGameScriptPathingCallbackMgr, "::State");
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptPathingCallbackMgr);
 }
-}   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptPathingCallbackMgr
 
 // @f4 0x142ad3ff0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptPathingCallbackMgr {
@@ -2127,7 +2111,6 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptPathingCa
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptPathingCallbackMgr
 
 // @f4 0x142bf7830
-namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptPathingCallbackMgr {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSGameScriptPathingCallbackMgr;
 void BSFixedString_dtor(BSFixedString* string);
@@ -2137,7 +2120,6 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptPathingCallbackMgr(
 {
     BSFixedString_dtor(&sBaseObjectNameC_BGSGameScriptPathingCallbackMgr);
 }
-}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptPathingCallbackMgr
 
 // @f4 0x142bf7840
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptPathingCallbackMgr {
@@ -2151,7 +2133,6 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptPathingCallbackMgr(
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptPathingCallbackMgr
 
 // @f4 0x142bf7850
-namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptPathingCallbackMgr {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSGameScriptPathingCallbackMgr;
 void BSFixedString_dtor(BSFixedString* string);
@@ -2161,7 +2142,6 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptPathingCallbackMgr()
 {
     BSFixedString_dtor(&sSelfVarNameC_BGSGameScriptPathingCallbackMgr);
 }
-}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptPathingCallbackMgr
 
 // @f4 0x142bf7860
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptPathingCallbackMgr {
@@ -2177,7 +2157,6 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptPathingCallbackMgr()
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptPathingCallbackMgr
 
 // @f4 0x142bf7870
-namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptPathingCallbackMgr {
 void BSFixedString_dtor(void* object);
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptPathingCallbackMgr;
 
@@ -2185,4 +2164,3 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptPathing
 {
     BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BGSGameScriptPathingCallbackMgr);
 }
-}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptPathingCallbackMgr

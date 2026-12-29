@@ -38,7 +38,6 @@ Object* BSNavmeshSearch_ctor(Object* apThis)
 }   // namespace ns_BSNavmeshSearch_ctor
 
 // @f4 0x14251a5e0
-namespace ns_BSNavmeshSearch_dtor {
 extern const char BSNavmeshSearch_vftable[];
 void AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(DispatchObject* self);
 
@@ -47,10 +46,8 @@ void BSNavmeshSearch_dtor(DispatchObject* self)
     self->dispatch = BSNavmeshSearch_vftable;
     AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(self);
 }
-}   // namespace ns_BSNavmeshSearch_dtor
 
 // @f4 0x14251adb0
-namespace ns_BSNavmeshSearch_IsGoalNode {
 class BSNavmeshSearch;
 
 // src: RTTI (slot 2 of BSNavmeshSearch's vtable); the function's name is not known. Accepts an entry whose navmesh
@@ -64,7 +61,6 @@ bool BSNavmeshSearch_IsGoalNode(BSNavmeshSearch* object, const char* entry)
     }
     return false;
 }
-}   // namespace ns_BSNavmeshSearch_IsGoalNode
 
 // @f4 0x14251ade0
 namespace ns_BSNavmeshSearch_GetSearchedTriangles {
@@ -461,7 +457,6 @@ void Array::BSTArray_BSFastNavmeshTriHandle_BSScrapArrayAllocator_SetAllocSize(u
 }   // namespace ns_BSTArray_BSFastNavmeshTriHandle_BSScrapArrayAllocator_SetAllocSize
 
 // @f4 0x142b3b7d0
-namespace ns_init_DEG_15_BSNavmeshSearch {
 extern float DEG_1_BSNavmeshSearch;
 extern float real_41700000;
 extern float DEG_15_BSNavmeshSearch;
@@ -470,10 +465,8 @@ void init_DEG_15_BSNavmeshSearch()
 {
 	DEG_15_BSNavmeshSearch = real_41700000 * DEG_1_BSNavmeshSearch;
 }
-}   // namespace ns_init_DEG_15_BSNavmeshSearch
 
 // @f4 0x142b3b7f0
-namespace ns_init_DEG_1_BSNavmeshSearch {
 extern float DEG_TO_RAD_BSNavmeshSearch;
 extern float DEG_1_BSNavmeshSearch;
 
@@ -481,10 +474,8 @@ void init_DEG_1_BSNavmeshSearch()
 {
     DEG_1_BSNavmeshSearch = DEG_TO_RAD_BSNavmeshSearch;
 }
-}   // namespace ns_init_DEG_1_BSNavmeshSearch
 
 // @f4 0x142b3b810
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSNavmeshSearch {
 extern float DEG_15_BSNavmeshSearch;
 extern float fMaxAngleToConsiderForwardC_BSNavmeshSearch;
 
@@ -492,10 +483,8 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSNavmeshSearch()
 {
     fMaxAngleToConsiderForwardC_BSNavmeshSearch = DEG_15_BSNavmeshSearch;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSNavmeshSearch
 
 // @f4 0x142b3b8a0
-namespace ns_init_Movement_Constants_fSmallAngleS_BSNavmeshSearch {
 extern float DEG_1_BSNavmeshSearch;
 extern float fSmallAngleS_BSNavmeshSearch;
 
@@ -503,10 +492,8 @@ void init_Movement_Constants_fSmallAngleS_BSNavmeshSearch()
 {
     fSmallAngleS_BSNavmeshSearch = DEG_1_BSNavmeshSearch;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_BSNavmeshSearch
 
 // @f4 0x142b3b8c0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSNavmeshSearch {
 extern float DEG_1_BSNavmeshSearch;
 extern float fSmallAngleSpeedS_BSNavmeshSearch;
 
@@ -514,4 +501,3 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSNavmeshSearch()
 {
     fSmallAngleSpeedS_BSNavmeshSearch = DEG_1_BSNavmeshSearch;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSNavmeshSearch

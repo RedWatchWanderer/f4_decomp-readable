@@ -83,7 +83,6 @@ void NiBoolData::LoadBinary(NiStream& kStream)
 }   // namespace ns_NiBoolData_LoadBinary
 
 // @f4 0x141c335e0
-namespace ns_NiBoolData_LinkObject {
 void NiObject_LinkObject();
 
 void NiBoolData_LinkObject(void)
@@ -91,7 +90,6 @@ void NiBoolData_LinkObject(void)
     NiObject_LinkObject();
     return;
 }
-}   // namespace ns_NiBoolData_LinkObject
 
 // @f4 0x141c335f0
 namespace ns_NiBoolData_RegisterStreamables {
@@ -284,7 +282,6 @@ typedef void(*DeleteKeys)(void*);extern DeleteKeys NiAnimationKey_ms_deletes_30[
 }   // namespace ns_NiBoolData_ReplaceAnim
 
 // @f4 0x141c33960
-namespace ns_NiBoolData_GuaranteeKeysAtStartAndEnd {
 uint64_t NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t, uint32_t, uint64_t, uint64_t, float, float);
 
 void NiBoolData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, float fEndTime)
@@ -302,7 +299,6 @@ void NiBoolData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, floa
     *reinterpret_cast<uint64_t*>(self + 0x18) = value6;
     return;
 }
-}   // namespace ns_NiBoolData_GuaranteeKeysAtStartAndEnd
 
 // @f4 0x141c339b0
 namespace ns_NiBoolData_GetSequenceData {
@@ -411,7 +407,6 @@ void NiBoolData_GetSequenceData(Object2* apArg1, float apArg2, float apArg3, Obj
 }   // namespace ns_NiBoolData_GetSequenceData
 
 // @f4 0x141c33ae0
-namespace ns_CreateNS_NiBoolData_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiBoolData_CreateObject();
 
@@ -420,7 +415,6 @@ void CreateNS_NiBoolData_Create(void)
     NiBoolData_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiBoolData_Create
 
 // @f4 0x141c33b10
 namespace ns_NiBoolData_ctor {
@@ -450,7 +444,6 @@ NiBoolData::NiBoolData() throw()
 }   // namespace ns_NiBoolData_ctor
 
 // @f4 0x141c33b70
-namespace ns_NiPointer_NiBoolData_operator_assign {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiBoolData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -466,10 +459,8 @@ OwnedRef** NiPointer_NiBoolData_operator_assign(OwnedRef** destination, OwnedRef
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiBoolData_operator_assign
 
 // @f4 0x141c33bc0
-namespace ns_NiBoolKey_vector_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -499,10 +490,8 @@ void* NiBoolKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiBoolKey_vector_deleting_dtor
 
 // @f4 0x141c33c50
-namespace ns_NiBoolData_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -522,7 +511,6 @@ void* NiBoolData_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiBoolData_scalar_deleting_dtor
 
 // @f4 0x141c33d20
 namespace ns_NiBoolData_GetRTTI {
@@ -542,14 +530,12 @@ const NiRTTI* NiBoolData::GetRTTI() const
 }   // namespace ns_NiBoolData_GetRTTI
 
 // @f4 0x141c33d30
-namespace ns_NiBoolKey_GetSaveFunction {
 extern void* NiAnimationKey_ms_saves_30[];
 
 void* NiBoolKey_GetSaveFunction(int32_t index)
 {
     return NiAnimationKey_ms_saves_30[index];
 }
-}   // namespace ns_NiBoolKey_GetSaveFunction
 
 // @f4 0x141c33d40
 namespace ns_NiPointer_NiBoolData_Release {
@@ -579,7 +565,6 @@ void Object::NiPointer_NiBoolData_Release(Inner* a_object)
 }   // namespace ns_NiPointer_NiBoolData_Release
 
 // @f4 0x142af1570
-namespace ns_init_NiBoolData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBoolData_ms_RTTI;
@@ -591,4 +576,3 @@ void init_NiBoolData_ms_RTTI()
 {
     NiRTTI_ctor(&NiBoolData_ms_RTTI, "NiBoolData", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_NiBoolData_ms_RTTI

@@ -10,7 +10,6 @@
 #include "Setting.h"
 
 // @f4 0x141e14dd0
-namespace ns_hkMath_quadReciprocalSquareRoot_bhkCharacterStateInAir {
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_bhkCharacterStateInAir(const Vector4* vector)
 {
@@ -19,7 +18,6 @@ __m128 hkMath_quadReciprocalSquareRoot_bhkCharacterStateInAir(const Vector4* vec
     const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_bhkCharacterStateInAir
 
 // @f4 0x141e14e00
 namespace ns_bhkCharacterStateInAir_ctor {
@@ -42,14 +40,12 @@ Object* bhkCharacterStateInAir_ctor(Object* apThis)
 }   // namespace ns_bhkCharacterStateInAir_ctor
 
 // @f4 0x141e14e30
-namespace ns_bhkCharacterStateInAir_getType {
 class bhkCharacterStateInAir;
 
 unsigned int bhkCharacterStateInAir_getType(const bhkCharacterStateInAir*)
 {
     return 0x2u;
 }
-}   // namespace ns_bhkCharacterStateInAir_getType
 
 // @f4 0x141e15420
 namespace ns_bhkCharacterStateInAir_scalar_deleting_dtor {
@@ -74,7 +70,6 @@ void* DeletebhkCharacterStateInAir(void* object, uint32_t flags) {
 }   // namespace ns_bhkCharacterStateInAir_scalar_deleting_dtor
 
 // @f4 0x142b146f0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharacterStateInAir {
 extern float fHk2BSScaleSC_bhkCharacterStateInAir;
 extern float fBS2HkScaleSC_bhkCharacterStateInAir;
 
@@ -83,10 +78,8 @@ void init_bhkConvert_fBS2HkScaleSC_bhkCharacterStateInAir()
 {
     fBS2HkScaleSC_bhkCharacterStateInAir = 1.0f / fHk2BSScaleSC_bhkCharacterStateInAir;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharacterStateInAir
 
 // @f4 0x142b14780
-namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkCharacterStateInAir {
 extern float fBS2HkScaleSC_bhkCharacterStateInAir;
 extern float vBS2HkScaleSC_bhkCharacterStateInAir;
 extern float vBS2HkScaleSC_m128_f32_1_bhkCharacterStateInAir;
@@ -98,10 +91,8 @@ void init_bhkConvert_vBS2HkScaleSC_bhkCharacterStateInAir()
 	vBS2HkScaleSC_m128_f32_1_bhkCharacterStateInAir = fBS2HkScaleSC_bhkCharacterStateInAir;
 	vBS2HkScaleSC_m128_f32_2_bhkCharacterStateInAir = fBS2HkScaleSC_bhkCharacterStateInAir;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkCharacterStateInAir
 
 // @f4 0x142c00920
-namespace ns_atexit_fInAirFallingCharGravityMult {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -118,4 +109,3 @@ void DestroyINISetting_fInAirFallingCharGravityMult_Havok()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fInAirFallingCharGravityMult));
 	Setting_dtor(&fInAirFallingCharGravityMult);
 }
-}   // namespace ns_atexit_fInAirFallingCharGravityMult

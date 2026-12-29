@@ -322,7 +322,6 @@ void* ScalarDeletingDestructor(PipboyWorkshopMenu* object, unsigned int flags)
 }   // namespace ns_PipboyWorkshopMenu_scalar_deleting_dtor
 
 // @f4 0x142a899d0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyWorkshopMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyWorkshopMenu();
 int atexit_atonexit(void (*callback)());
@@ -339,7 +338,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyWorkshopMenu);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyWorkshopMenu
 
 // @f4 0x142a89a00
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyWorkshopMenu {
@@ -471,7 +469,6 @@ int init_PipboyWorkshopMenu_ScaleformRatingKeySC()
 }   // namespace ns_init_PipboyWorkshopMenu_ScaleformRatingKeySC
 
 // @f4 0x142a89b20
-namespace ns_init_PipboyWorkshopMenu_ScaleformRootObjKeySC {
 struct BSFixedString;
 extern BSFixedString PipboyWorkshopMenu_ScaleformRootObjKeySC;
 void BSFixedStringCS_ctor_char(BSFixedString* string, const char* text);
@@ -484,7 +481,6 @@ int init_PipboyWorkshopMenu_ScaleformRootObjKeySC()
     BSFixedStringCS_ctor_char(&PipboyWorkshopMenu_ScaleformRootObjKeySC, "WorkshopsList");
     return atexit_atonexit(atexit_PipboyWorkshopMenu_ScaleformRootObjKeySC);
 }
-}   // namespace ns_init_PipboyWorkshopMenu_ScaleformRootObjKeySC
 
 // @f4 0x142a89b50
 namespace ns_init_PipboyWorkshopMenu_ScaleformSanctuaryInfoListKeySC {
@@ -581,7 +577,6 @@ void init_bhkConvert_fBS2HkScaleSC_PipboyWorkshopMenu()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyWorkshopMenu
 
 // @f4 0x142a89c50
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboyWorkshopMenu {
 extern float DEG_15_PipboyWorkshopMenu;
 extern float fMaxAngleToConsiderForwardC_PipboyWorkshopMenu;
 
@@ -589,7 +584,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboyWorkshopMenu()
 {
     fMaxAngleToConsiderForwardC_PipboyWorkshopMenu = DEG_15_PipboyWorkshopMenu;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboyWorkshopMenu
 
 // @f4 0x142a89c70
 namespace ns_init_Movement_Constants_fSmallAngleS_PipboyWorkshopMenu {
@@ -684,13 +678,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyWorksh
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyWorkshopMenu
 
 // @f4 0x142bcf9d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyWorkshopMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyWorkshopMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyWorkshopMenu
 
 // @f4 0x142bcf9e0
 namespace ns_atexit_PipboyWorkshopMenu_ScaleformMapMarkerIDKeySC {

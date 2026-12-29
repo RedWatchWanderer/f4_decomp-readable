@@ -165,7 +165,6 @@ void* hkHardwareInfocreate()
 }   // namespace ns_hkHardwareInfocreate
 
 // @f4 0x141891b40
-namespace ns_get_cpuid {
 int get_cpuid(int leaf, unsigned int* eaxOut, unsigned int* ebxOut, unsigned int* ecxOut, unsigned int* edxOut)
 {
     int cpuInfo[4];
@@ -177,7 +176,6 @@ int get_cpuid(int leaf, unsigned int* eaxOut, unsigned int* ebxOut, unsigned int
     *edxOut = cpuInfo[3];
     return cpuInfo[0];
 }
-}   // namespace ns_get_cpuid
 
 // @f4 0x141891bb0
 namespace ns_hkHardwareInfo_operator_new {
@@ -210,7 +208,6 @@ void hkHardwareInfo_operator_new(unsigned long long value)
 }   // namespace ns_hkHardwareInfo_operator_new
 
 // @f4 0x141891be0
-namespace ns_hkHardwareInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -224,7 +221,6 @@ void hkHardwareInfo_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkHardwareInfo_operator_delete
 
 // @f4 0x141891c30
 namespace ns_hkHardwareInfo_scalar_deleting_dtor {
@@ -256,7 +252,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkHardwareInfo_scalar_deleting_dtor
 
 // @f4 0x142ae2190
-namespace ns_init_hkSingletonRegisterhkHardwareInfo {
 extern "C" {
     extern void* hkSingletonInitList_2;
     extern void* hkSingletonRegisterhkHardwareInfo_m_next;
@@ -268,4 +263,3 @@ void init_hkSingletonRegisterhkHardwareInfo() {
     hkSingletonRegisterhkHardwareInfo_m_next = temp;
     hkSingletonInitList_2 = (void*)&hkSingletonRegisterhkHardwareInfo;
 }
-}   // namespace ns_init_hkSingletonRegisterhkHardwareInfo

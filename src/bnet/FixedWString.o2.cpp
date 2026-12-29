@@ -42,7 +42,6 @@ Object* bnet_impl_FixedWString_40_0_0_bnet_impl_StdAllocator_wchar_t_ctor(Object
 }   // namespace ns_bnet_impl_FixedWString_40_0_0_bnet_impl_StdAllocator_wchar_t_ctor
 
 // @f4 0x1425a7180
-namespace ns_bnet_impl_FixedWString_operator_assign_40_0 {
 struct Object;
 
 uint64_t bnet_impl_StringUtil_CodePointLength_char(const char* source);
@@ -54,10 +53,8 @@ Object* bnet_impl_FixedWString_operator_assign_40_0(Object* object, const char* 
     bnet_impl_FixedWString_40_0_0_bnet_impl_StdAllocator_wchar_t_Set_uint64(object, source, count + 1);
     return object;
 }
-}   // namespace ns_bnet_impl_FixedWString_operator_assign_40_0
 
 // @f4 0x1425a75a0
-namespace ns_bnet_impl_FixedWString_40_0_0_bnet_impl_StdAllocator_wchar_t_Set {
 uint64_t bnet_impl_StringUtil_CodePointLength_char(void* source);
 uint64_t bnet_impl_FixedWString_40_0_0_bnet_impl_StdAllocator_wchar_t_Set_uint64(void* object, void* source, uint64_t count);
 
@@ -66,4 +63,3 @@ uint64_t bnet_impl_FixedWString_40_0_0_bnet_impl_StdAllocator_wchar_t_Set(void* 
     uint64_t count = bnet_impl_StringUtil_CodePointLength_char(source);
     return bnet_impl_FixedWString_40_0_0_bnet_impl_StdAllocator_wchar_t_Set_uint64(object, source, count + 1);
 }
-}   // namespace ns_bnet_impl_FixedWString_40_0_0_bnet_impl_StdAllocator_wchar_t_Set

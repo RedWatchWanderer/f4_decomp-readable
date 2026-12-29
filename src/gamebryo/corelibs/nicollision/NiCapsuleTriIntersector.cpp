@@ -339,7 +339,6 @@ void NiCapsuleTriIntersector::ComputeContactInformation(const NiPoint3&, const N
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x141bff400
-namespace ns_NiCapsuleTriIntersector_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -362,4 +361,3 @@ void* ScalarDeletingDestructor(NiCapsuleTriIntersector* object, unsigned int fla
     }
     return object;
 }
-}   // namespace ns_NiCapsuleTriIntersector_scalar_deleting_dtor

@@ -153,40 +153,32 @@ void* BSAudio_GetListenerTop(Holder* holder)
 }   // namespace ns_BSAudio_GetListenerTop
 
 // @f4 0x141aee470
-namespace ns_BSAudio_ApplyReverbType {
 class BSNullImplAudio;
 
 void BSAudio_ApplyReverbType(BSNullImplAudio*)
 {
 }
-}   // namespace ns_BSAudio_ApplyReverbType
 
 // @f4 0x141aee480
-namespace ns_BSAudio_SetSpeedOfSound {
 class BSNullImplAudio;
 
 void BSAudio_SetSpeedOfSound(BSNullImplAudio*)
 {
 }
-}   // namespace ns_BSAudio_SetSpeedOfSound
 
 // @f4 0x141aee490
-namespace ns_BSAudio_PostGameSoundUpdates {
 class BSNullImplAudio;
 
 void BSAudio_PostGameSoundUpdates(BSNullImplAudio*)
 {
 }
-}   // namespace ns_BSAudio_PostGameSoundUpdates
 
 // @f4 0x141aee4a0
-namespace ns_BSAudio_GetDeviceInfo {
 class BSNullImplAudio;
 
 void BSAudio_GetDeviceInfo(BSNullImplAudio*)
 {
 }
-}   // namespace ns_BSAudio_GetDeviceInfo
 
 // @f4 0x141aee4b0
 namespace ns_BSAudio_ctor {
@@ -210,13 +202,11 @@ Object* BSAudio_ctor(Object* apThis)
 }   // namespace ns_BSAudio_ctor
 
 // @f4 0x141aee4d0
-namespace ns_BSAudioMonitor_Receiver_ctor {
 unsigned __int64* BSAudioMonitor_Receiver_ctor(unsigned __int64* destination, unsigned __int64 value)
 {
     *destination = value;
     return destination;
 }
-}   // namespace ns_BSAudioMonitor_Receiver_ctor
 
 // @f4 0x141aee4e0
 namespace ns_BSAudio_scalar_deleting_dtor {

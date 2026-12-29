@@ -1778,7 +1778,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_11(void* unused, Source* source
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_11
 
 // @f4 0x1423a3b00
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_StyleSheet_1 {
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_StyleSheet_1_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_StyleSheet_1)(void*, void*);
 
@@ -1786,7 +1785,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_StyleSheet_1(void* apA, void* apB, char* 
 {
 	Scaleform_GFx_AS3_ThunkFunc0_Method_StyleSheet_1(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_StyleSheet_1_at_8, apD);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_StyleSheet_1
 
 // @f4 0x1423a3b20
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_28_Array {
@@ -5900,7 +5898,6 @@ Pickable<ClassTraits::fl_text::TextFormatAlign> ClassTraits::fl_text::TextFormat
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextFormatAlign_MakeClassTraits
 
 // @f4 0x1423a8c50
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_16 {
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_16_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_16)(void *adjusted, void *value);
 
@@ -5909,7 +5906,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_16(void *, void *, void *conte
   char *base = *reinterpret_cast<char *const *>(bytes + 0x10);
   Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_16(base + Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_16_at_8, value);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_16
 
 // @f4 0x1423a8df0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_41 {
@@ -6115,7 +6111,6 @@ Object* Object::Scaleform_GFx_AS3_Value_operator_assign_TextSnapshot()
 }   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_TextSnapshot
 
 // @f4 0x1423a9040
-namespace ns_Scaleform_GFx_AS3_VM_ConstructBuiltinObject_fl_text {
 void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 
 unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_fl_text(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
@@ -6123,7 +6118,6 @@ unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_fl_text(unsigned __
 	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
 	return auiArg1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VM_ConstructBuiltinObject_fl_text
 
 // @f4 0x1423a90a0
 namespace ns_Scaleform_GFx_AS3_Convert_StyleSheet {
@@ -9584,7 +9578,6 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_te
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_StaticText_ctor
 
 // @f4 0x1423ab690
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StaticText_ctor {
 // The base-class constructor allocates and initialises the Scaleform ref-count object.
 extern "C" void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(void* object);
 
@@ -9600,7 +9593,6 @@ void* ConstructScaleformRefCountObject(void* object)
     *(char**)object = &Scaleform_GFx_AS3_Instances_fl_text_StaticText_vftable;
     return object;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StaticText_ctor
 
 // @f4 0x1423ab6c0
 namespace ns_Scaleform_GFx_Text_StyleKey_ctor_AS3_Obj_Text_All {
@@ -13515,7 +13507,6 @@ void* Scaleform_GFx_Text_StyleManager_scalar_deleting_dtor(void* apArg1, int apA
 }   // namespace ns_Scaleform_GFx_Text_StyleManager_scalar_deleting_dtor
 
 // @f4 0x1423ae620
-namespace ns_Scaleform_Render_Text_StyleManagerBase_scalar_deleting_dtor {
 extern void* Scaleform_Render_Text_StyleManagerBase_vftable[];
 void FreeDefaultAlignedAllocation(void* apMemory);
 
@@ -13526,7 +13517,6 @@ void** Scaleform_Render_Text_StyleManagerBase_scalar_deleting_dtor(void** apThis
 		FreeDefaultAlignedAllocation(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_Render_Text_StyleManagerBase_scalar_deleting_dtor
 
 // @f4 0x1423ae650
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_StyleSheet_scalar_deleting_dtor {
@@ -16563,7 +16553,6 @@ void InstanceTraits::Scaleform_GFx_AS3_InstanceTraits_fl_text_CSMSettings_MakeOb
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_CSMSettings_MakeObject
 
 // @f4 0x1423b0d10
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_Font_MakeObject {
 void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_text_Font_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
@@ -16575,7 +16564,6 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_text_Font_MakeObject(void* object, voi
         found = Scaleform_GFx_AS3_Instances_fl_text_Font_ctor(found, source);
     return Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_Font_MakeObject
 
 // @f4 0x1423b0d50
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_StaticText_MakeObject {

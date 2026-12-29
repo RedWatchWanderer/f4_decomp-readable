@@ -29,7 +29,6 @@ extern "C" void NiDirectionalLight_CopyMembers(Object* self, Object* other)
 }   // namespace ns_NiDirectionalLight_CopyMembers
 
 // @f4 0x141bc2c50
-namespace ns_NiDirectionalLight_LoadBinary {
 void NiLight_LoadBinary();
 
 void NiDirectionalLight_LoadBinary(void)
@@ -37,10 +36,8 @@ void NiDirectionalLight_LoadBinary(void)
     NiLight_LoadBinary();
     return;
 }
-}   // namespace ns_NiDirectionalLight_LoadBinary
 
 // @f4 0x141bc2c60
-namespace ns_NiDirectionalLight_LinkObject {
 void NiLight_LinkObject();
 
 void NiDirectionalLight_LinkObject(void)
@@ -48,10 +45,8 @@ void NiDirectionalLight_LinkObject(void)
     NiLight_LinkObject();
     return;
 }
-}   // namespace ns_NiDirectionalLight_LinkObject
 
 // @f4 0x141bc2c70
-namespace ns_NiDirectionalLight_RegisterStreamables {
 void NiLight_RegisterStreamables();
 
 void NiDirectionalLight_RegisterStreamables(void)
@@ -59,10 +54,8 @@ void NiDirectionalLight_RegisterStreamables(void)
     NiLight_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiDirectionalLight_RegisterStreamables
 
 // @f4 0x141bc2c80
-namespace ns_NiDirectionalLight_SaveBinary {
 void NiLight_SaveBinary();
 
 void NiDirectionalLight_SaveBinary(void)
@@ -70,10 +63,8 @@ void NiDirectionalLight_SaveBinary(void)
     NiLight_SaveBinary();
     return;
 }
-}   // namespace ns_NiDirectionalLight_SaveBinary
 
 // @f4 0x141bc2c90
-namespace ns_NiDirectionalLight_IsEqual {
 void NiLight_IsEqual();
 
 void NiDirectionalLight_IsEqual(void)
@@ -81,7 +72,6 @@ void NiDirectionalLight_IsEqual(void)
     NiLight_IsEqual();
     return;
 }
-}   // namespace ns_NiDirectionalLight_IsEqual
 
 // @f4 0x141bc2d70
 namespace ns_NiDirectionalLight_ctor {
@@ -167,7 +157,6 @@ void NiDirectionalLight::UpdateWorldData(NiUpdateData* data)
 }   // namespace ns_NiDirectionalLight_UpdateWorldData
 
 // @f4 0x141bc2e20
-namespace ns_NiDirectionalLight_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, unsigned char);
@@ -187,7 +176,6 @@ void* NiDirectionalLight_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiDirectionalLight_scalar_deleting_dtor
 
 // @f4 0x141bc2e80
 namespace ns_NiDirectionalLight_GetRTTI {
@@ -207,7 +195,6 @@ const NiRTTI* NiDirectionalLight::GetRTTI() const
 }   // namespace ns_NiDirectionalLight_GetRTTI
 
 // @f4 0x142aef510
-namespace ns_init_NiDirectionalLight_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiDirectionalLight_ms_RTTI;
@@ -219,4 +206,3 @@ void init_NiDirectionalLight_ms_RTTI()
 {
     NiRTTI_ctor(&NiDirectionalLight_ms_RTTI, "NiDirectionalLight", &NiLight_ms_RTTI);
 }
-}   // namespace ns_init_NiDirectionalLight_ms_RTTI

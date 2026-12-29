@@ -5106,11 +5106,9 @@ SettingT<INISettingCollection> fUIHUDGlass_TranslateY("fUIHUDGlass_TranslateY:In
 }   // namespace ns_init_fUIHUDGlass_TranslateY
 
 // @f4 0x142a83210
-namespace ns_init_sHUDGlassMesh_Shadow {
 // src: PC_PDB_2019 0x142a83210: sHUDGlassMesh_Shadow. One definition, two functions: its dynamic initializer 0x142a83210 and its atexit
 // destructor 0x142bcbdd0.
 SettingT<INISettingCollection> sHUDGlassMesh_Shadow("sHUDGlassMesh_Shadow:Interface", "HUDShadow");
-}   // namespace ns_init_sHUDGlassMesh_Shadow
 
 // @f4 0x142a83270
 namespace ns_init_sHUDGlassNif {
@@ -5120,11 +5118,9 @@ SettingT<INISettingCollection> sHUDGlassNif("sHUDGlassNif:Interface", "Interface
 }   // namespace ns_init_sHUDGlassNif
 
 // @f4 0x142bcbb90
-namespace ns_atexit_fContainer3DItemScreenPosX {
 // src: PC_PDB_2019 0x142a82da0: fContainer3DItemScreenPosX. One definition, two functions: its dynamic initializer 0x142a82da0 and its atexit
 // destructor 0x142bcbb90.
 SettingT<INISettingCollection> fContainer3DItemScreenPosX("fContainer3DItemScreenPosX:Interface", 0.5f);
-}   // namespace ns_atexit_fContainer3DItemScreenPosX
 
 // @f4 0x142bcbbd0
 namespace ns_atexit_fContainer3DItemScreenPosY {
@@ -5134,11 +5130,9 @@ SettingT<INISettingCollection> fContainer3DItemScreenPosY("fContainer3DItemScree
 }   // namespace ns_atexit_fContainer3DItemScreenPosY
 
 // @f4 0x142bcbc10
-namespace ns_atexit_fContainerMenu_MaxZoomDistance {
 // src: PC_PDB_2019 0x142a82e80: fContainerMenu_MaxZoomDistance. One definition, two functions: its dynamic initializer 0x142a82e80 and its atexit
 // destructor 0x142bcbc10.
 SettingT<INISettingCollection> fContainerMenu_MaxZoomDistance("fContainerMenu_MaxZoomDistance:Interface", 40.0f);
-}   // namespace ns_atexit_fContainerMenu_MaxZoomDistance
 
 // @f4 0x142bcbc50
 namespace ns_atexit_fContainerMenu_MinZoomDistance {
@@ -5148,11 +5142,9 @@ SettingT<INISettingCollection> fContainerMenu_MinZoomDistance("fContainerMenu_Mi
 }   // namespace ns_atexit_fContainerMenu_MinZoomDistance
 
 // @f4 0x142bcbc90
-namespace ns_atexit_fContainerMenu_ThumbstickAxisMin {
 // src: PC_PDB_2019 0x142a82f60: fContainerMenu_ThumbstickAxisMin. One definition, two functions: its dynamic initializer 0x142a82f60 and its atexit
 // destructor 0x142bcbc90.
 SettingT<INISettingCollection> fContainerMenu_ThumbstickAxisMin("fContainerMenu_ThumbstickMin:Interface", 0.35f);
-}   // namespace ns_atexit_fContainerMenu_ThumbstickAxisMin
 
 // @f4 0x142bcbcd0
 namespace ns_atexit_fContainerMenu_ThumbstickToZoomSpeed {
@@ -5162,11 +5154,9 @@ SettingT<INISettingCollection> fContainerMenu_ThumbstickToZoomSpeed("fContainerM
 }   // namespace ns_atexit_fContainerMenu_ThumbstickToZoomSpeed
 
 // @f4 0x142bcbd10
-namespace ns_atexit_fUIHUDGlass_TranslateX {
 // src: PC_PDB_2019 0x142a830c0: fUIHUDGlass_TranslateX. One definition, two functions: its dynamic initializer 0x142a830c0 and its atexit
 // destructor 0x142bcbd10.
 SettingT<INISettingCollection> fUIHUDGlass_TranslateX("fUIHUDGlass_TranslateX:Interface", 0.0f);
-}   // namespace ns_atexit_fUIHUDGlass_TranslateX
 
 // @f4 0x142bcbd50
 namespace ns_atexit_fUIHUDGlass_TranslateY {
@@ -5176,11 +5166,9 @@ SettingT<INISettingCollection> fUIHUDGlass_TranslateY("fUIHUDGlass_TranslateY:In
 }   // namespace ns_atexit_fUIHUDGlass_TranslateY
 
 // @f4 0x142bcbd90
-namespace ns_atexit_fUIHUDGlass_TranslateZ {
 // src: PC_PDB_2019 0x142a831a0: fUIHUDGlass_TranslateZ. One definition, two functions: its dynamic initializer 0x142a831a0 and its atexit
 // destructor 0x142bcbd90.
 SettingT<INISettingCollection> fUIHUDGlass_TranslateZ("fUIHUDGlass_TranslateZ:Interface", 0.0f);
-}   // namespace ns_atexit_fUIHUDGlass_TranslateZ
 
 // @f4 0x142bcbdd0
 namespace ns_atexit_sHUDGlassMesh_Shadow {
@@ -5190,8 +5178,6 @@ SettingT<INISettingCollection> sHUDGlassMesh_Shadow("sHUDGlassMesh_Shadow:Interf
 }   // namespace ns_atexit_sHUDGlassMesh_Shadow
 
 // @f4 0x142bcbe10
-namespace ns_atexit_sHUDGlassNif {
 // src: PC_PDB_2019 0x142a83270: sHUDGlassNif. One definition, two functions: its dynamic initializer 0x142a83270 and its atexit
 // destructor 0x142bcbe10.
 SettingT<INISettingCollection> sHUDGlassNif("sHUDGlassNif:Interface", "Interface/Objects/HUDGlassFlat.nif");
-}   // namespace ns_atexit_sHUDGlassNif

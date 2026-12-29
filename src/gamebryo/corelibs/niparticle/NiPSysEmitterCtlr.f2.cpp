@@ -930,16 +930,13 @@ void NiPSysEmitterCtlr::Update(NiUpdateData& UpdateData)
 }   // namespace ns_NiPSysEmitterCtlr_Update
 
 // @f4 0x141c5eb60
-namespace ns_NiFloor {
 // src: PC_PDB_2019 0x141c5eb60
 float NiFloor(float value)
 {
     return floorf(value);
 }
-}   // namespace ns_NiFloor
 
 // @f4 0x142af2500
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysEmitterCtlr {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysEmitterCtlr;
@@ -954,10 +951,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysEmitterCtlr()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysEmitterCtlr = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysEmitterCtlr
 
 // @f4 0x142af2520
-namespace ns_init_ISQRT_FACTOR_NiPSysEmitterCtlr {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -975,4 +970,3 @@ void init_ISQRT_FACTOR_NiPSysEmitterCtlr()
 
     ISQRT_FACTOR_NiPSysEmitterCtlr = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysEmitterCtlr

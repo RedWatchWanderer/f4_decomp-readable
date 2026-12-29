@@ -66,7 +66,6 @@ void BSOrderedNode_LinkObject(void)
 }   // namespace ns_BSOrderedNode_LinkObject
 
 // @f4 0x1428be800
-namespace ns_BSOrderedNode_RegisterStreamables {
 unsigned char NiNode_RegisterStreamables();
 
 bool BSOrderedNode_RegisterStreamables()
@@ -74,7 +73,6 @@ bool BSOrderedNode_RegisterStreamables()
     unsigned char result = NiNode_RegisterStreamables();
     return result != 0;
 }
-}   // namespace ns_BSOrderedNode_RegisterStreamables
 
 // @f4 0x1428be820
 namespace ns_BSOrderedNode_SaveBinary {
@@ -222,7 +220,6 @@ void BSOrderedNode_UpdateDownwardPass(void* apArg1)
 }   // namespace ns_BSOrderedNode_UpdateDownwardPass
 
 // @f4 0x1428bec60
-namespace ns_BSOrderedNode_UpdateSelectedDownwardPass {
 void NiNode_UpdateSelectedDownwardPass(void*);
 void BSOrderedNode_UpdateOrderedBound(void*);
 
@@ -231,7 +228,6 @@ void BSOrderedNode_UpdateSelectedDownwardPass(void* apArg1)
     NiNode_UpdateSelectedDownwardPass(apArg1);
     BSOrderedNode_UpdateOrderedBound(apArg1);
 }
-}   // namespace ns_BSOrderedNode_UpdateSelectedDownwardPass
 
 // @f4 0x1428bec90
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -362,7 +358,6 @@ void CreateNS_BSOrderedNode_Create(void)
 }   // namespace ns_CreateNS_BSOrderedNode_Create
 
 // @f4 0x1428bedf0
-namespace ns_BSOrderedNode_scalar_deleting_dtor {
 extern const void* const BSOrderedNode_vftable[];
 void BSNiNode_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -382,7 +377,6 @@ void* DeleteBSOrderedNode(void* object, uint32_t flags) {
     }
     return object;
 }
-}   // namespace ns_BSOrderedNode_scalar_deleting_dtor
 
 // @f4 0x1428bee50
 namespace ns_BSOrderedNode_GetRTTI {
@@ -420,7 +414,6 @@ void BSGeometryListCullingProcess_StartGroupingAlphas(Object* apThis, unsigned _
 }   // namespace ns_BSGeometryListCullingProcess_StartGroupingAlphas
 
 // @f4 0x142b4fa60
-namespace ns_init_BSOrderedNode_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSOrderedNode_ms_RTTI;
@@ -432,4 +425,3 @@ void init_BSOrderedNode_ms_RTTI()
 {
     NiRTTI_ctor(&BSOrderedNode_ms_RTTI, "BSOrderedNode", &BSNiNode_ms_RTTI);
 }
-}   // namespace ns_init_BSOrderedNode_ms_RTTI

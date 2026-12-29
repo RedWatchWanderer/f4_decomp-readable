@@ -1125,7 +1125,6 @@ void QueryStaticCompoundShapeInstances(hknpCollisionQueryContext* context, const
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_hknpWorldQueries
 
 // @f4 0x141521040
-namespace ns_hknpClosestPointFuncs_compoundVsCompound_hknpWorldQueries {
 void hknpClosestPointFuncs_getClosestPointsFlipped_hknpWorldQueries(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_hknpWorldQueries(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -1136,7 +1135,6 @@ void hknpClosestPointFuncs_compoundVsCompound_hknpWorldQueries(void* object, Dis
     else
         hknpClosestPointFuncs_compoundVsShape_hknpWorldQueries(object, source, count, context, value, index, flags, mode, data);
 }
-}   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_hknpWorldQueries
 
 // @f4 0x1415210b0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

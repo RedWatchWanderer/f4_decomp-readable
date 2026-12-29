@@ -895,7 +895,6 @@ void* ScalarDeletingDestructor(ParalysisEffect* object, unsigned int flags)
 }   // namespace ns_ParalysisEffect_scalar_deleting_dtor
 
 // @f4 0x142a977e0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ParalysisEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ParalysisEffect();
 int atexit_atonexit(void (*callback)());
@@ -912,7 +911,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Paraly
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ParalysisEffect);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ParalysisEffect
 
 // @f4 0x142a97810
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ParalysisEffect {
@@ -997,7 +995,6 @@ void init_DEG_1_ParalysisEffect()
 }   // namespace ns_init_DEG_1_ParalysisEffect
 
 // @f4 0x142a978a0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ParalysisEffect {
 extern unsigned char EmptyIdentifierSC_ParalysisEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1005,7 +1002,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ParalysisEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ParalysisEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ParalysisEffect
 
 // @f4 0x142a978b0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ParalysisEffect {
@@ -1093,7 +1089,6 @@ void init_bhkConvert_vBS2HkScaleSC_ParalysisEffect()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ParalysisEffect
 
 // @f4 0x142a979b0
-namespace ns_init_bhkConvert_vHk2BSScaleSC_ParalysisEffect {
 extern float fHk2BSScaleSC_ParalysisEffect;
 extern float vHk2BSScaleSC_ParalysisEffect;
 extern float vHk2BSScaleSC_m128_f32_1_ParalysisEffect;
@@ -1105,7 +1100,6 @@ void init_bhkConvert_vHk2BSScaleSC_ParalysisEffect()
 	vHk2BSScaleSC_m128_f32_1_ParalysisEffect = fHk2BSScaleSC_ParalysisEffect;
 	vHk2BSScaleSC_m128_f32_2_ParalysisEffect = fHk2BSScaleSC_ParalysisEffect;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ParalysisEffect
 
 // @f4 0x142bd5b10
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ParalysisEffect {

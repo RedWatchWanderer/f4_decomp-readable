@@ -83,7 +83,6 @@ int PathingRequestRotate_GetType()
 }   // namespace ns_PathingRequestRotate_GetType
 
 // @f4 0x140798180
-namespace ns_PathingRequestRotate_GetClassType {
 extern int icrc_PathingRequestRotate;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -95,7 +94,6 @@ int PathingRequestRotate_GetClassType()
     }
     return icrc_PathingRequestRotate;
 }
-}   // namespace ns_PathingRequestRotate_GetClassType
 
 // @f4 0x1407981c0
 namespace ns_AutoRegisterCreator_ctor_PathingRequestRotate {
@@ -381,7 +379,6 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestRotate_ScalarDele
 }   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PathingRequestRotate
 
 // @f4 0x1407984c0
-namespace ns_PathingRequestRotate_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void PathingRequest_dtor(void*, int);
@@ -401,7 +398,6 @@ void* PathingRequestRotate_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_PathingRequestRotate_scalar_deleting_dtor
 
 // @f4 0x140798520
 namespace ns_BSTDerivedCreator_PathingRequestRotate_BSPathingRequest_Create {
@@ -461,7 +457,6 @@ void SetDwordBitAt18Mask200(uint32_t* fields, bool enabled) {
 }   // namespace ns_BSPathingActorAttributes_SetSkipRepathRestrictions
 
 // @f4 0x1407985d0
-namespace ns_BSPathingRequest_SetSkipRepathRestrictions {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAtD8Mask200(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -470,7 +465,6 @@ void SetDwordBitAtD8Mask200(uint32_t* fields, bool enabled) {
         fields[54] &= ~0x200;
     }
 }
-}   // namespace ns_BSPathingRequest_SetSkipRepathRestrictions
 
 // @f4 0x142a66550
 namespace ns_init_autoRegisterPathingRequestRotate {

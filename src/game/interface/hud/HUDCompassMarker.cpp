@@ -360,7 +360,6 @@ bool HUDCompassMarker_lambda_3b02fd82_operator_call(void*, void** handle)
 }   // namespace ns_HUDCompassMarker_lambda_3b02fd82_operator_call
 
 // @f4 0x140a21fb0
-namespace ns_HUDCompassMarker_lambda_3b02fd82_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
@@ -369,7 +368,6 @@ bool HUDCompassMarker_lambda_3b02fd82_helper_func_cdecl(void* object) {
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_HUDCompassMarker_lambda_3b02fd82_helper_func_cdecl
 
 // @f4 0x140a22000
 namespace ns_UIUtils_IfDifferentThenUpdate_BSFixedStringCS {
@@ -1172,7 +1170,6 @@ void std_unique_ptr_reset_BSGFxDisplayObject(Deletable** apThis, Deletable* apOb
 }   // namespace ns_std_unique_ptr_reset_BSGFxDisplayObject
 
 // @f4 0x142a78b30
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCompassMarker {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCompassMarker();
 int atexit_atonexit(void (*callback)());
@@ -1189,7 +1186,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCom
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCompassMarker);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCompassMarker
 
 // @f4 0x142a78b60
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDCompassMarker {
@@ -1276,7 +1272,6 @@ void init_DEG_180_HUDCompassMarker()
 }   // namespace ns_init_DEG_180_HUDCompassMarker
 
 // @f4 0x142a78c30
-namespace ns_init_DEG_1_HUDCompassMarker {
 extern float DEG_TO_RAD_HUDCompassMarker;
 extern float DEG_1_HUDCompassMarker;
 
@@ -1284,7 +1279,6 @@ void init_DEG_1_HUDCompassMarker()
 {
     DEG_1_HUDCompassMarker = DEG_TO_RAD_HUDCompassMarker;
 }
-}   // namespace ns_init_DEG_1_HUDCompassMarker
 
 // @f4 0x142a78c50
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDCompassMarker {
@@ -1374,7 +1368,6 @@ void InitializeUniformFloatComponents()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDCompassMarker
 
 // @f4 0x142bc82c0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCompassMarker {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1389,7 +1382,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCompassMarker
 
 // @f4 0x142bc8320
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCompassMarker {

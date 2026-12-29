@@ -513,7 +513,6 @@ void hkUuidPseudoRandomGenerator_operator_new(unsigned long long value)
 }   // namespace ns_hkUuidPseudoRandomGenerator_operator_new
 
 // @f4 0x141ef7620
-namespace ns_hkUuidPseudoRandomGenerator_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -527,7 +526,6 @@ void hkUuidPseudoRandomGenerator_operator_delete(GameObject* object, uint64_t in
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkUuidPseudoRandomGenerator_operator_delete
 
 // @f4 0x142b14e00
 namespace ns_init_hkSingletonRegisterhkUuidPseudoRandomGenerator {
@@ -545,7 +543,6 @@ void init_hkSingletonRegisterhkUuidPseudoRandomGenerator() {
 }   // namespace ns_init_hkSingletonRegisterhkUuidPseudoRandomGenerator
 
 // @f4 0x142b14e20
-namespace ns_init_s_nilUuid {
 
 extern "C" Quad* hkUuid_ctor_uint(Quad* self, int32_t first, int32_t second, int32_t third,
                                int32_t fourth);
@@ -556,4 +553,3 @@ void ResetQuad()
 {
     hkUuid_ctor_uint(&s_nilUuid, 0, 0, 0, 0);
 }
-}   // namespace ns_init_s_nilUuid

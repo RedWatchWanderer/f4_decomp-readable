@@ -9,14 +9,12 @@
 #include "BSTSingletonImplicit.h"
 
 // @f4 0x1407ee320
-namespace ns_BGSStoryEventScriptFunctions_QFunctionName {
 extern void* pEventDataFunctionNames[];
 
 void* BGSStoryEventScriptFunctions_QFunctionName(int32_t index)
 {
     return pEventDataFunctionNames[index];
 }
-}   // namespace ns_BGSStoryEventScriptFunctions_QFunctionName
 
 // @f4 0x1407ee340
 namespace ns_BGSStoryEventScriptFunctions_GetEventData {

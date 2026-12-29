@@ -18,7 +18,6 @@ void BSFadeNodeCuller_Process(UnkObject* self, void* value) {
 }   // namespace ns_BSFadeNodeCuller_Process_NiCamera
 
 // @f4 0x142b4e210
-namespace ns_init_BSFadeNodeCuller_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSFadeNodeCuller_ms_RTTI;
@@ -30,4 +29,3 @@ void init_BSFadeNodeCuller_ms_RTTI()
 {
     NiRTTI_ctor(&BSFadeNodeCuller_ms_RTTI, "BSFadeNodeCuller", &NiCullingProcess_ms_RTTI);
 }
-}   // namespace ns_init_BSFadeNodeCuller_ms_RTTI

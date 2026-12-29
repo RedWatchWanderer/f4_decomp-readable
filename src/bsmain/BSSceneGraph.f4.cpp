@@ -283,8 +283,6 @@ SettingT<INISettingCollection> iAutoViewLowFrameRate("iAutoViewLowFrameRate:Disp
 }   // namespace ns_atexit_iAutoViewLowFrameRate
 
 // @f4 0x142bfea60
-namespace ns_atexit_iAutoViewMinDistance {
 // src: PC_PDB_2019 0x142af53a0: iAutoViewMinDistance. One definition, two functions: its dynamic initializer 0x142af53a0 and its atexit
 // destructor 0x142bfea60.
 SettingT<INISettingCollection> iAutoViewMinDistance("iAutoViewMinDistance:Display", 2000);
-}   // namespace ns_atexit_iAutoViewMinDistance

@@ -85,7 +85,6 @@ Object* Scaleform_Render_MatrixPoolImpl_MatrixPool_ctor(Object* apArg1, void* ap
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_ctor
 
 // @f4 0x14233f1c0
-namespace ns_Scaleform_RefCountBase_dtor {
 void Scaleform_RefCountImplCore_dtor();
 
 void Scaleform_RefCountBase_dtor(void)
@@ -93,10 +92,8 @@ void Scaleform_RefCountBase_dtor(void)
     Scaleform_RefCountImplCore_dtor();
     return;
 }
-}   // namespace ns_Scaleform_RefCountBase_dtor
 
 // @f4 0x14233f1d0
-namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_73_dtor {
 void Scaleform_RefCountImplCore_dtor();
 
 void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_73_dtor(void)
@@ -104,15 +101,12 @@ void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_73_dtor(void)
     Scaleform_RefCountImplCore_dtor();
     return;
 }
-}   // namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_73_dtor
 
 // @f4 0x14233f1e0
-namespace ns_Scaleform_Render_MatrixPoolImpl_EntryHandleTable_dtor {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_MatrixPoolImpl_EntryHandleTable_dtor()
 {
 }
-}   // namespace ns_Scaleform_Render_MatrixPoolImpl_EntryHandleTable_dtor
 
 // @f4 0x14233f1f0
 namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_dtor {
@@ -277,7 +271,6 @@ void SharedHandle::Scaleform_Render_MatrixPoolImpl_HMatrix_operator_assign(const
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_operator_assign
 
 // @f4 0x14233f370
-namespace ns_Scaleform_Render_operator_eq_Matrix2x4 {
 extern "C" {
     int32_t memcmp_2(const void* param1, const void* param2, size_t param3);
 }
@@ -289,10 +282,8 @@ bool Scaleform_Render_operator_eq_Matrix2x4(const void* param_rdi, const void* p
 
     return (result == 0);
 }
-}   // namespace ns_Scaleform_Render_operator_eq_Matrix2x4
 
 // @f4 0x14233f390
-namespace ns_Scaleform_Render_operator_eq_Matrix3x4 {
 extern "C" {
     int32_t memcmp_2(const void* param1, const void* param2, size_t param3);
 }
@@ -304,7 +295,6 @@ bool Scaleform_Render_operator_eq_Matrix3x4(const void* param_rdi, const void* p
 
     return (result == 0);
 }
-}   // namespace ns_Scaleform_Render_operator_eq_Matrix3x4
 
 // @f4 0x14233f3b0
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_MatrixPoolImpl {

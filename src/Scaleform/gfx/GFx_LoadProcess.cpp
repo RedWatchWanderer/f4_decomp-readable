@@ -2612,14 +2612,12 @@ void LoadProcess::AddImportData(ImportData* pnode)
 }   // namespace ns_Scaleform_GFx_LoadProcess_AddImportData
 
 // @f4 0x1422024b0
-namespace ns_Scaleform_GFx_ResourceData_DataInterface_AddRef {
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 
 void Scaleform_GFx_ResourceData_DataInterface_AddRef(void* apArg1, void* apArg2)
 {
     Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
 }
-}   // namespace ns_Scaleform_GFx_ResourceData_DataInterface_AddRef
 
 // @f4 0x1422024c0
 namespace ns_Scaleform_GFx_LoadProcess_BeginSWFLoading {
@@ -3533,7 +3531,6 @@ ChildObject* Scaleform_Render_WrapperImageSource_CreateCompatibleImage(MainObjec
 }   // namespace ns_Scaleform_Render_WrapperImageSource_CreateCompatibleImage
 
 // @f4 0x142202ce0
-namespace ns_Scaleform_GFx_LoadProcess_CreateFrameBindData {
 extern uint64_t Scaleform_GFx_MovieDataDef_LoadTaskData_AllocMovieDefClass(uint64_t);
 
 int64_t Scaleform_GFx_LoadProcess_CreateFrameBindData(int64_t self)
@@ -3556,7 +3553,6 @@ int64_t Scaleform_GFx_LoadProcess_CreateFrameBindData(int64_t self)
   }
   return allocMovieDefClass;
 }
-}   // namespace ns_Scaleform_GFx_LoadProcess_CreateFrameBindData
 
 // @f4 0x142202d70
 namespace ns_Scaleform_GFx_ImageFileResourceCreator_CreateImageFileResourceData {
@@ -3760,12 +3756,10 @@ void Scaleform_GFx_LoadProcess_Execute(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_LoadProcess_Execute
 
 // @f4 0x1422038b0
-namespace ns_Scaleform_Render_WrapperImageSource_GetAsImage {
 uint64_t Scaleform_Render_WrapperImageSource_GetAsImage(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_Scaleform_Render_WrapperImageSource_GetAsImage
 
 // @f4 0x1422038c0
 namespace ns_Scaleform_GFx_SubImageResource_GetBaseImageId {
@@ -4077,16 +4071,13 @@ void* Scaleform_GFx_StateBag_GetZlibSupport(Object* apArg1, Object2* apArg2)
 }   // namespace ns_Scaleform_GFx_StateBag_GetZlibSupport
 
 // @f4 0x142203a00
-namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_IsVerboseActionErrors {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_IsVerboseActionErrors()
 {
     return true;
 }
-}   // namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_IsVerboseActionErrors
 
 // @f4 0x142203a10
-namespace ns_Scaleform_GFx_LoadProcess_OnAbandon {
 extern void Scaleform_GFx_MovieDataDef_LoadTaskData_OnMovieDataDefRelease(uint64_t);
 extern void Scaleform_GFx_MovieDefImpl_BindTaskData_SetBindState(uint64_t, uint64_t);
 
@@ -4103,7 +4094,6 @@ void Scaleform_GFx_LoadProcess_OnAbandon(int64_t self,char started)
   }
   return;
 }
-}   // namespace ns_Scaleform_GFx_LoadProcess_OnAbandon
 
 // @f4 0x142203a60
 namespace ns_Scaleform_GFx_LoadStates_OpenFile {
@@ -4259,14 +4249,12 @@ void LoadProcess::ReadRgbaTag(Render::Color* pc, TagType tagType)
 }   // namespace ns_Scaleform_GFx_LoadProcess_ReadRgbaTag
 
 // @f4 0x142203b30
-namespace ns_Scaleform_GFx_ResourceData_DataInterface_Release {
 void Scaleform_RefCountImpl_Release(void*, void*);
 
 void Scaleform_GFx_ResourceData_DataInterface_Release(void* apArg1, void* apArg2)
 {
     Scaleform_RefCountImpl_Release(apArg2, apArg2);
 }
-}   // namespace ns_Scaleform_GFx_ResourceData_DataInterface_Release
 
 // @f4 0x142203b40
 namespace ns_Scaleform_ArrayData_Resize_ExecuteTag {
@@ -4419,7 +4407,6 @@ void ArrayData<Scaleform::GFx::ExecuteTag*, AllocatorGH<Scaleform::GFx::ExecuteT
 }   // namespace ns_Scaleform_ArrayData_Resize_ExecuteTag
 
 // @f4 0x142203bc0
-namespace ns_Scaleform_GFx_LoadStates_SetRelativePathForDataDef {
 extern uint64_t Scaleform_GFx_URLBuilder_ExtractFilePath(uint64_t);
 extern void Scaleform_String_operator_assign_char(uint64_t, uint64_t);
 extern void Scaleform_String_Clear(uint64_t);
@@ -4438,7 +4425,6 @@ void Scaleform_GFx_LoadStates_SetRelativePathForDataDef(int64_t self,int64_t pde
   }
   return;
 }
-}   // namespace ns_Scaleform_GFx_LoadStates_SetRelativePathForDataDef
 
 // @f4 0x142203c80
 namespace ns_Scaleform_GFx_LoadStates_SubmitBackgroundTask {
@@ -4582,7 +4568,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_GFx_LoadProcess()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_LoadProcess
 
 // @f4 0x142b1b030
-namespace ns_init_Scaleform_GFx_static_inst {
 void atexit_Scaleform_GFx_static_inst();
 void atexit_atonexit(void (*cleanup)());
 
@@ -4591,10 +4576,8 @@ void init_Scaleform_GFx_static_inst()
 {
     atexit_atonexit(atexit_Scaleform_GFx_static_inst);
 }
-}   // namespace ns_init_Scaleform_GFx_static_inst
 
 // @f4 0x142c01720
-namespace ns_atexit_Scaleform_GFx_ImageFileResourceCreator_CreateImageFileResourceData_inst {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char Scaleform_GFx_ResourceData_DataInterface_vftable;
@@ -4604,10 +4587,8 @@ void atexit_Scaleform_GFx_ImageFileResourceCreator_CreateImageFileResourceData_i
 {
     inst_GFx_LoadProcess = &Scaleform_GFx_ResourceData_DataInterface_vftable;
 }
-}   // namespace ns_atexit_Scaleform_GFx_ImageFileResourceCreator_CreateImageFileResourceData_inst
 
 // @f4 0x142c01730
-namespace ns_atexit_Scaleform_GFx_ImageResourceCreator_CreateImageResourceData_inst {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char Scaleform_GFx_ResourceData_DataInterface_vftable;
@@ -4617,10 +4598,8 @@ void atexit_Scaleform_GFx_ImageResourceCreator_CreateImageResourceData_inst()
 {
     inst_GFx_LoadProcess_2 = &Scaleform_GFx_ResourceData_DataInterface_vftable;
 }
-}   // namespace ns_atexit_Scaleform_GFx_ImageResourceCreator_CreateImageResourceData_inst
 
 // @f4 0x142c01740
-namespace ns_atexit_Scaleform_GFx_SubImageResourceCreator_CreateSubImageResourceData_inst {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char Scaleform_GFx_ResourceData_DataInterface_vftable;
@@ -4630,10 +4609,8 @@ void atexit_Scaleform_GFx_SubImageResourceCreator_CreateSubImageResourceData_ins
 {
     inst_GFx_LoadProcess_3 = &Scaleform_GFx_ResourceData_DataInterface_vftable;
 }
-}   // namespace ns_atexit_Scaleform_GFx_SubImageResourceCreator_CreateSubImageResourceData_inst
 
 // @f4 0x142c01750
-namespace ns_atexit_Scaleform_GFx_static_inst {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char Scaleform_GFx_ResourceData_DataInterface_vftable;
@@ -4643,4 +4620,3 @@ void atexit_Scaleform_GFx_static_inst()
 {
     static_inst = &Scaleform_GFx_ResourceData_DataInterface_vftable;
 }
-}   // namespace ns_atexit_Scaleform_GFx_static_inst

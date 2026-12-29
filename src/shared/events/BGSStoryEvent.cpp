@@ -626,7 +626,6 @@ bool BGSStoryEvent_lambda_28310e12_operator_call(uint32_t* key, uint64_t* value)
 }   // namespace ns_BGSStoryEvent_lambda_28310e12_operator_call
 
 // @f4 0x1407ecc90
-namespace ns_BGSStoryEvent_lambda_6b3a5d69_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -637,7 +636,6 @@ bool BGSStoryEvent_lambda_6b3a5d69_operator_call(uint32_t* key, uint64_t* value)
     }
     return false;
 }
-}   // namespace ns_BGSStoryEvent_lambda_6b3a5d69_operator_call
 
 // @f4 0x1407ecd20
 namespace ns_BGSStoryEvent_lambda_1f1a354c_operator_call {
@@ -714,7 +712,6 @@ bool BGSStoryEvent_lambda_b7632754_helper_func_cdecl(void* const& item)
 }   // namespace ns_BGSStoryEvent_lambda_b7632754_helper_func_cdecl
 
 // @f4 0x142a6af20
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSStoryEvent {
 extern unsigned char EmptyIdentifierSC_BGSStoryEvent[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -722,7 +719,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSStoryEvent()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSStoryEvent, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSStoryEvent
 
 // @f4 0x142bc1e40
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStoryEvent {

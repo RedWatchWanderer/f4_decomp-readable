@@ -278,7 +278,6 @@ void NiParticlesData_SortData_QuickSort(IndexSorter* sorter, int begin, int end)
 }   // namespace ns_NiParticlesData_SortData_QuickSort
 
 // @f4 0x142aeff90
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiParticlesData {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiParticlesData;
@@ -293,10 +292,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiParticlesData()
 
     ISQRT_ADDITIVE_CONSTANT_NiParticlesData = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiParticlesData
 
 // @f4 0x142aeffb0
-namespace ns_init_ISQRT_FACTOR_NiParticlesData {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -314,4 +311,3 @@ void init_ISQRT_FACTOR_NiParticlesData()
 
     ISQRT_FACTOR_NiParticlesData = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiParticlesData

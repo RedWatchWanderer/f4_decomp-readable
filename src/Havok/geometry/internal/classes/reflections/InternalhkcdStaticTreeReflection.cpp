@@ -5,11 +5,9 @@
 #include "shared/ValueBuffer.h"
 
 // @f4 0x141a5f780
-namespace ns_finishLoadedObjecthkcdStaticTreeDefaultTreeStorage32 {
 void finishLoadedObjecthkcdStaticTreeDefaultTreeStorage32()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdStaticTreeDefaultTreeStorage32
 
 // @f4 0x141a5f790
 namespace ns_cleanupLoadedObjecthkcdStaticTreeDefaultTreeStorage32 {
@@ -141,11 +139,9 @@ void cleanupLoadedObjecthkcdStaticTreeDefaultTreeStorage5(Buffer* buffer)
 }   // namespace ns_cleanupLoadedObjecthkcdStaticTreeDefaultTreeStorage5
 
 // @f4 0x141a5f900
-namespace ns_finishLoadedObjecthkcdStaticTreeDefaultTreeStorage6 {
 void finishLoadedObjecthkcdStaticTreeDefaultTreeStorage6()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdStaticTreeDefaultTreeStorage6
 
 // @f4 0x141a5f910
 namespace ns_cleanupLoadedObjecthkcdStaticTreeDefaultTreeStorage6 {
@@ -215,11 +211,9 @@ template void hkArray<Element6>::cleanupLoadedObjecthkcdStaticTreeDefaultTreeSto
 }   // namespace ns_cleanupLoadedObjecthkcdStaticTreeDefaultTreeStorage6
 
 // @f4 0x141a5f980
-namespace ns_finishLoadedObjecthkcdStaticTreeTreehkcdStaticTreeDynamicStorage32 {
 void finishLoadedObjecthkcdStaticTreeTreehkcdStaticTreeDynamicStorage32()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdStaticTreeTreehkcdStaticTreeDynamicStorage32
 
 // @f4 0x141a5f990
 namespace ns_cleanupLoadedObjecthkcdStaticTreeTreehkcdStaticTreeDynamicStorage32 {
@@ -260,11 +254,9 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdStaticTreeTreehkcdStaticTreeDynamicStorage32
 
 // @f4 0x141a5fa00
-namespace ns_finishLoadedObjecthkcdStaticTreeTreehkcdStaticTreeDynamicStorage4 {
 void finishLoadedObjecthkcdStaticTreeTreehkcdStaticTreeDynamicStorage4()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdStaticTreeTreehkcdStaticTreeDynamicStorage4
 
 // @f4 0x141a5fa10
 namespace ns_cleanupLoadedObjecthkcdStaticTreeTreehkcdStaticTreeDynamicStorage4 {
@@ -305,11 +297,9 @@ template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdStaticTreeTreehkcdStaticTreeDynamicStorage4
 
 // @f4 0x141a5fa80
-namespace ns_finishLoadedObjecthkcdStaticTreeTreehkcdStaticTreeDynamicStorage5 {
 void finishLoadedObjecthkcdStaticTreeTreehkcdStaticTreeDynamicStorage5()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdStaticTreeTreehkcdStaticTreeDynamicStorage5
 
 // @f4 0x141a5fa90
 namespace ns_cleanupLoadedObjecthkcdStaticTreeTreehkcdStaticTreeDynamicStorage5 {
@@ -349,11 +339,9 @@ void cleanupLoadedObjecthkcdStaticTreeTreehkcdStaticTreeDynamicStorage5(Buffer* 
 }   // namespace ns_cleanupLoadedObjecthkcdStaticTreeTreehkcdStaticTreeDynamicStorage5
 
 // @f4 0x141a5fb00
-namespace ns_finishLoadedObjecthkcdStaticTreeTreehkcdStaticTreeDynamicStorage6 {
 void finishLoadedObjecthkcdStaticTreeTreehkcdStaticTreeDynamicStorage6()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdStaticTreeTreehkcdStaticTreeDynamicStorage6
 
 // @f4 0x141a5fb10
 namespace ns_cleanupLoadedObjecthkcdStaticTreeTreehkcdStaticTreeDynamicStorage6 {

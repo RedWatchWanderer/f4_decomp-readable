@@ -259,7 +259,6 @@ bool bnet_ConversionUtil_ConvertStringT_Convert_32(void** self, void* key, void*
 }   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_32
 
 // @f4 0x1426c5e10
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_64 {
 extern int bnet_ElementNode_GetString(void* obj, void* arg, uint64_t* out);
 extern void bnet_JsonSubString_CopyTo_64_1(uint64_t* in, void* out);
 
@@ -274,7 +273,6 @@ bool bnet_ConversionUtil_ConvertStringT_Convert_64(const void* self, void* arg, 
     }
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_64
 
 // @f4 0x1426c5e60
 namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_96_0 {
@@ -413,7 +411,6 @@ bool LookupTable::bnet_ConversionUtil_ConvertStringT_operator_call_80_OptionalT(
 }   // namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_80_OptionalT
 
 // @f4 0x1426c9200
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_256_0 {
 uint64_t bnet_ElementNode_GetString(uint64_t, uint64_t, uint64_t);
 uint64_t bnet_JsonSubString_CopyTo_256_0(uint64_t, uint64_t);
 
@@ -434,10 +431,8 @@ uint8_t bnet_ConversionUtil_ConvertStringT_Convert_256_0(uint64_t arg1, uint64_t
     }
     return 0;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_256_0
 
 // @f4 0x1426c9250
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_33 {
 extern int bnet_ElementNode_GetString(void* obj, void* arg, uint64_t* out);
 extern void bnet_JsonSubString_CopyTo_33_1(uint64_t* in, void* out);
 
@@ -452,7 +447,6 @@ bool bnet_ConversionUtil_ConvertStringT_Convert_33(const void* self, void* arg, 
     }
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_33
 
 // @f4 0x1426c92a0
 namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_33_0 {
@@ -754,7 +748,6 @@ bool bnet_ConversionUtil_ConvertStringT_Convert_80_0(JsonReader* self, const cha
 }   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_80_0
 
 // @f4 0x1426d0630
-namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_300_OptionalT {
 extern int bnet_ElementNode_GetString(void* obj, void* arg, uint64_t* out);
 extern void bnet_JsonSubString_CopyTo_300_1(uint64_t* in, void* out);
 
@@ -769,10 +762,8 @@ bool bnet_ConversionUtil_ConvertStringT_operator_call_300_OptionalT(const void* 
     }
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_300_OptionalT
 
 // @f4 0x1426d0680
-namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_40_OptionalT {
 extern int bnet_ElementNode_GetString(void* obj, void* arg, uint64_t* out);
 extern void bnet_JsonSubString_CopyTo_40_1(uint64_t* in, void* out);
 
@@ -787,10 +778,8 @@ bool bnet_ConversionUtil_ConvertStringT_operator_call_40_OptionalT(const void* s
     }
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_40_OptionalT
 
 // @f4 0x1426d06d0
-namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_200_OptionalT {
 extern int bnet_ElementNode_GetString(void* obj, void* arg, uint64_t* out);
 extern void bnet_JsonSubString_CopyTo_200_1(uint64_t* in, void* out);
 
@@ -805,10 +794,8 @@ bool bnet_ConversionUtil_ConvertStringT_operator_call_200_OptionalT(const void* 
     }
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_operator_call_200_OptionalT
 
 // @f4 0x1426d0cf0
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_300 {
 extern int bnet_ElementNode_GetString(void* obj, void* arg, uint64_t* out);
 extern void bnet_JsonSubString_CopyTo_300_1(uint64_t* in, void* out);
 
@@ -823,7 +810,6 @@ bool bnet_ConversionUtil_ConvertStringT_Convert_300(const void* self, void* arg,
     }
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_300
 
 // @f4 0x1426d0d40
 namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_300_0 {
@@ -871,7 +857,6 @@ bool bnet_ConversionUtil_ConvertStringT_Convert_300_0(JsonReader* reader, const 
 }   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_300_0
 
 // @f4 0x1426d0dd0
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_40 {
 extern int bnet_ElementNode_GetString(void* obj, void* arg, uint64_t* out);
 extern void bnet_JsonSubString_CopyTo_40_1(uint64_t* in, void* out);
 
@@ -886,10 +871,8 @@ bool bnet_ConversionUtil_ConvertStringT_Convert_40(const void* self, void* arg, 
     }
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_40
 
 // @f4 0x1426d0e20
-namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_200 {
 extern int bnet_ElementNode_GetString(void* obj, void* arg, uint64_t* out);
 extern void bnet_JsonSubString_CopyTo_200_1(uint64_t* in, void* out);
 
@@ -904,7 +887,6 @@ bool bnet_ConversionUtil_ConvertStringT_Convert_200(const void* self, void* arg,
     }
     return false;
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_200
 
 // @f4 0x1426d3890
 namespace ns_bnet_ConversionUtil_ConvertStringT_Convert_10_0 {

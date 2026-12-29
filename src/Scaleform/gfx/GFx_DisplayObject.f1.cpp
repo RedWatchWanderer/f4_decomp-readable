@@ -2780,7 +2780,6 @@ Render::Point<float> DisplayObjectBase::Local3DToGlobal(const Render::Point3<flo
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_Local3DToGlobal
 
 // @f4 0x1421e7b50
-namespace ns_Scaleform_Render_Matrix3x4_float_Prepend_Matrix2x4 {
 extern uint64_t security_cookie;
 extern void Scaleform_Render_Matrix3x4_float_MultiplyMatrix_Matrix2x4(uint64_t, uint64_t, uint64_t);
 
@@ -2806,7 +2805,6 @@ void Scaleform_Render_Matrix3x4_float_Prepend_Matrix2x4(uint32_t *self,uint64_t 
   Scaleform_Render_Matrix3x4_float_MultiplyMatrix_Matrix2x4((uint64_t)(self), (uint64_t)(frame48), (uint64_t)(matrixA));
   return;
 }
-}   // namespace ns_Scaleform_Render_Matrix3x4_float_Prepend_Matrix2x4
 
 // @f4 0x1421e87f0
 namespace ns_Scaleform_GFx_DisplayObjectBase_SetHeight {

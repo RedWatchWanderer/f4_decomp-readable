@@ -162,7 +162,6 @@ NiNode *BSFlattenedBoneTree::GetOrCreateBoneNode(int aiBone, bool &arDefer) {
 }   // namespace ns_BSFlattenedBoneTree_GetOrCreateBoneNode_int
 
 // @f4 0x142aeeb70
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSFlattenedBoneTree {
 extern float real_3f758559;
 extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_BSFlattenedBoneTree;
@@ -174,10 +173,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSFlattenedBoneTree()
     float factor = real_3f800a31;
     ISQRT_ADDITIVE_CONSTANT_BSFlattenedBoneTree = factor / sqrtf(divisor);
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSFlattenedBoneTree
 
 // @f4 0x142aeeb90
-namespace ns_init_ISQRT_FACTOR_BSFlattenedBoneTree {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -195,4 +192,3 @@ void init_ISQRT_FACTOR_BSFlattenedBoneTree()
 
     ISQRT_FACTOR_BSFlattenedBoneTree = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_BSFlattenedBoneTree

@@ -328,11 +328,9 @@ SettingT<GameSettingCollection> fLevelScalingMult("fLevelScalingMult", 0.6f);
 }   // namespace ns_init_fLevelScalingMult
 
 // @f4 0x142b67f90
-namespace ns_atexit_fLevelScalingMult {
 // src: PC_PDB_2019 0x1429ca9b0: fLevelScalingMult. One definition, two functions: its dynamic initializer 0x1429ca9b0 and its atexit
 // destructor 0x142b67f90.
 SettingT<GameSettingCollection> fLevelScalingMult("fLevelScalingMult", 0.6f);
-}   // namespace ns_atexit_fLevelScalingMult
 
 // @f4 0x142b67fd0
 namespace ns_atexit_sEncounterZoneFactory {

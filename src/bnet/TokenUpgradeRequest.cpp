@@ -105,7 +105,6 @@ HttpRequest::~HttpRequest() {
 }   // namespace ns_bnet_TokenUpgradeRequest_dtor
 
 // @f4 0x1426c4700
-namespace ns_bnet_TokenUpgradeRequest_GetAdditionalInfo {
 const char* bnet_BaseHttpRequest_GetAdditionalInfo(void*, int, void*);
 
 const void* bnet_TokenUpgradeRequest_GetAdditionalInfo(void* apArg1, int apArg2, void* apArg3)
@@ -136,10 +135,8 @@ const void* bnet_TokenUpgradeRequest_GetAdditionalInfo(void* apArg1, int apArg2,
     }
     return bnet_BaseHttpRequest_GetAdditionalInfo(apArg1, apArg2, apArg3);
 }
-}   // namespace ns_bnet_TokenUpgradeRequest_GetAdditionalInfo
 
 // @f4 0x1426c47c0
-namespace ns_bnet_TokenUpgradeRequest_GetTokenTypeName {
 extern const char str_otp[];
 extern const char str_empty[];
 
@@ -157,4 +154,3 @@ const char* bnet_TokenUpgradeRequest_GetTokenTypeName(int32_t securityType)
     default: return str_empty;
     }
 }
-}   // namespace ns_bnet_TokenUpgradeRequest_GetTokenTypeName

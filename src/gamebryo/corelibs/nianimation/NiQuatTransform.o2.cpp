@@ -81,7 +81,6 @@ void NiQuatTransform_SaveBinary(Transform* transform, LoadContext* context)
 }   // namespace ns_NiQuatTransform_SaveBinary
 
 // @f4 0x142af0930
-namespace ns_init_NiQuatTransform_INVALID_ROTATE {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -95,4 +94,3 @@ void init_NiQuatTransform_INVALID_ROTATE()
     float value = real_ff7fffff;
     NiQuaternion_ctor(NiQuatTransform_INVALID_ROTATE, value, value, value, value);
 }
-}   // namespace ns_init_NiQuatTransform_INVALID_ROTATE

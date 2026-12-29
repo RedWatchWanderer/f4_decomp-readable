@@ -161,7 +161,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbParticleSystemEventPayload_scalar_deleting_dtor
 
 // @f4 0x142b04ce0
-namespace ns_init_hkbParticleSystemEventPayloadClass {
 extern unsigned char hkbParticleSystemEventPayloadEnums[];
 extern unsigned char hkbParticleSystemEventPayload_Default[];
 extern unsigned char hkbParticleSystemEventPayloadClass_Members[];
@@ -174,7 +173,6 @@ void init_hkbParticleSystemEventPayloadClass()
 {
     hkClass_ctor(hkbParticleSystemEventPayloadClass, "hkbParticleSystemEventPayload", hkbEventPayloadClass, 80, 0, 0, hkbParticleSystemEventPayloadEnums, 1, hkbParticleSystemEventPayloadClass_Members, 6, hkbParticleSystemEventPayload_Default, 0, 0, 0);
 }
-}   // namespace ns_init_hkbParticleSystemEventPayloadClass
 
 // @f4 0x142b04d60
 namespace ns_init_hkbParticleSystemEventPayloadClass_Members {

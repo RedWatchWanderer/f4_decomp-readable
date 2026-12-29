@@ -39,14 +39,12 @@ void cleanupLoadedObjecthkbStateListener(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbStateListener
 
 // @f4 0x1419b6fa0
-namespace ns_getVtablehkbStateListener {
 extern unsigned char hkbStateListener_vftable[];
 
 void* getVtablehkbStateListener()
 {
     return hkbStateListener_vftable;
 }
-}   // namespace ns_getVtablehkbStateListener
 
 // @f4 0x1419b6fb0
 namespace ns_hkbStateListener_operator_new {
@@ -58,7 +56,6 @@ void* hkbStateListener_operator_new(unsigned __int64 size, void* p)
 }   // namespace ns_hkbStateListener_operator_new
 
 // @f4 0x142ae5910
-namespace ns_init_hkbStateListenerClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -80,7 +77,6 @@ void hkClassInit_hkbStateListener()
 {
     hkClass_ctor(&hkbStateListenerClass, "hkbStateListener", &hkReferencedObjectClass_2, 0x10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbStateListenerClass
 
 // @f4 0x142ae5970
 namespace ns_init_hkbStateListenerTypeInfo {

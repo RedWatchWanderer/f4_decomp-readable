@@ -500,13 +500,11 @@ void* BGSSoundDescriptorForm_InitSDM(void) {
 }   // namespace ns_BGSSoundDescriptorForm_InitSDM
 
 // @f4 0x1404bf050
-namespace ns_BGSSoundDescriptorForm_GetClassFormType {
 // Returns the fixed size of the buffer this class family allocates.
 int32_t BGSSoundDescriptorForm_GetClassFormType()
 {
     return 0x84;
 }
-}   // namespace ns_BGSSoundDescriptorForm_GetClassFormType
 
 // @f4 0x1404bf060
 namespace ns_BGSSoundDescriptorForm_GetMaxAudibleDistance {
@@ -801,7 +799,6 @@ uint32_t BGSSoundDescriptorForm_lambda_68d59e00_helper_func_cdecl()
 }   // namespace ns_BGSSoundDescriptorForm_lambda_68d59e00_helper_func_cdecl
 
 // @f4 0x1404bf290
-namespace ns_BSTSetBase_ForEach_lambda_68d59e00 {
 void BSTScatterTableBase_ForEachImpl_lambda_68d59e00(void* self, void** value);
 
 void BSTSetBase_ForEach_lambda_68d59e00(void* self, void* value)
@@ -809,7 +806,6 @@ void BSTSetBase_ForEach_lambda_68d59e00(void* self, void* value)
     void* saved = value;
     BSTScatterTableBase_ForEachImpl_lambda_68d59e00((uint8_t*)self + 8, &saved);
 }
-}   // namespace ns_BSTSetBase_ForEach_lambda_68d59e00
 
 // @f4 0x1404bf2b0
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_68d59e00 {
@@ -1046,7 +1042,6 @@ void* DeleteConcreteObjectFormFactoryOfBGSSoundDescriptorForm(void* object, uint
 }   // namespace ns_ConcreteObjectFormFactory_scalar_deleting_dtor_BGSSoundDescriptorForm
 
 // @f4 0x1404bf630
-namespace ns_AlternatesInitializer_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -1072,7 +1067,6 @@ void* AlternatesInitializer_scalar_deleting_dtor(PolymorphicObject* object, uint
 
     return object;
 }
-}   // namespace ns_AlternatesInitializer_scalar_deleting_dtor
 
 // @f4 0x1404bf680
 namespace ns_BGSSoundDescriptorForm_scalar_deleting_dtor {
@@ -1289,7 +1283,6 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm_2(Entry*
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm_2
 
 // @f4 0x1404bf870
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSSoundDescriptor {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 bool BSTScatterTableBase_GetAtImpl_BGSSoundDescriptor(const void* table, const uint32_t* key, uint64_t* outValue)
@@ -1321,7 +1314,6 @@ bool BSTScatterTableBase_GetAtImpl_BGSSoundDescriptor(const void* table, const u
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSSoundDescriptor
 
 // @f4 0x1404bf910
 namespace ns_BSTFactoryManager_GetFactory_BGSSoundDescriptor {
@@ -1462,7 +1454,6 @@ void BSISoundDescriptor_GetMultiResolves(__int64 self)
 }   // namespace ns_BSISoundDescriptor_GetMultiResolves
 
 // @f4 0x1404bf9f0
-namespace ns_ConcreteObjectFormFactory_GetObjectCategory_BGSSoundDescriptorForm {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -1471,7 +1462,6 @@ OBJECT_CATEGORY_TYPE GetBGSSoundDescriptorFormFactoryObjectCategory(const IFormF
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
 }
-}   // namespace ns_ConcreteObjectFormFactory_GetObjectCategory_BGSSoundDescriptorForm
 
 // @f4 0x1404bfa00
 namespace ns_ConcreteObjectFormFactory_BGSSoundDescriptorForm_132_94_8_GetObjectName {
@@ -1552,7 +1542,6 @@ void BGSSoundDescriptor_HasChildForm(__int64 self)
 }   // namespace ns_BGSSoundDescriptor_HasChildForm
 
 // @f4 0x1404bfa40
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSSoundDescriptor {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundDescriptor(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -1563,7 +1552,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundDescriptor(void* r
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSSoundDescriptor
 
 // @f4 0x1404bfa60
 namespace ns_BSISoundDescriptor_MultiResolve {
@@ -1755,7 +1743,6 @@ void init_AlternatesA()
 }   // namespace ns_init_AlternatesA
 
 // @f4 0x1429d0840
-namespace ns_init_sSoundDescriptorFactory {
 extern void* sSoundDescriptorFactory;
 extern void* ConcreteObjectFormFactory_BGSSoundDescriptorForm_132_94_8_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -1768,7 +1755,6 @@ void init_sSoundDescriptorFactory()
 	sSoundDescriptorFactory = ConcreteObjectFormFactory_BGSSoundDescriptorForm_132_94_8_vftable;
 	atexit_atonexit(atexit_sSoundDescriptorFactory);
 }
-}   // namespace ns_init_sSoundDescriptorFactory
 
 // @f4 0x1429d0870
 namespace ns_init_s_AltsIniter {
@@ -1784,14 +1770,12 @@ int RegisterExitDestructor_AlternatesInitializer()
 }   // namespace ns_init_s_AltsIniter
 
 // @f4 0x142b6bf70
-namespace ns_atexit_AlternatesA {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char AlternatesA_at_8;
 void BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(void *object);
 
 void atexit_AlternatesA() { BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(&AlternatesA_at_8); }
-}   // namespace ns_atexit_AlternatesA
 
 // @f4 0x142b6bfb0
 namespace ns_atexit_s_AltsIniter {

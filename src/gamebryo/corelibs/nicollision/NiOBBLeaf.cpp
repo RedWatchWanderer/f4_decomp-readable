@@ -518,7 +518,6 @@ int NiOBBLeaf::FaceFaceCollision(NiOBBLeaf* pTestLeaf, NiAVObject* pkRoot0, NiAV
 }   // namespace ns_NiOBBLeaf_FaceFaceCollision
 
 // @f4 0x141c07570
-namespace ns_NiOBBLeaf_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -538,17 +537,14 @@ void* NiOBBLeaf_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiOBBLeaf_scalar_deleting_dtor
 
 // @f4 0x141c07630
-namespace ns_NiOBBLeaf_IsLeaf {
 class NiOBBLeaf;
 
 bool NiOBBLeaf_IsLeaf(const NiOBBLeaf*)
 {
     return true;
 }
-}   // namespace ns_NiOBBLeaf_IsLeaf
 
 // @f4 0x141c07640
 namespace ns_NiPick_Record_SetNormal {

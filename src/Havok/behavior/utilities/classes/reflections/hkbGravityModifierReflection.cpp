@@ -63,7 +63,6 @@ void* getVtablehkbGravityModifier()
 }   // namespace ns_getVtablehkbGravityModifier
 
 // @f4 0x142b04a80
-namespace ns_init_hkbGravityModifierClass {
 // hkClass constructor used by the Havok reflection registration.
 extern void* hkClass_ctor(void* self, const char* className, const void* parentClass, int objectSize,
                            const void* arg5, int arg6, const void* arg7, int arg8,
@@ -85,7 +84,6 @@ void init_hkbGravityModifierClass()
 	hkClass_ctor(hkbGravityModifierClass, str_hkbGravityModifier, hkbModifierClass, 160, nullptr, 0, nullptr, 0, hkbGravityModifier_Members, 4,
 	              hkbGravityModifier_Default, nullptr, 0, 0);
 }
-}   // namespace ns_init_hkbGravityModifierClass
 
 // @f4 0x142b04af0
 namespace ns_init_hkbGravityModifierTypeInfo {

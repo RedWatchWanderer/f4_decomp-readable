@@ -3,20 +3,16 @@
 #include "havok_base.h"
 
 // @f4 0x141df50f0
-namespace ns_cleanupLoadedObjecthclBendStiffnessConstraintSetMxBatch {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclBendStiffnessConstraintSetMxBatch()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclBendStiffnessConstraintSetMxBatch
 
 // @f4 0x141df5100
-namespace ns_cleanupLoadedObjecthclBendStiffnessConstraintSetMxSingle {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclBendStiffnessConstraintSetMxSingle()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclBendStiffnessConstraintSetMxSingle
 
 // @f4 0x141df5150
 namespace ns_cleanupLoadedObjecthclBendStiffnessConstraintSetMx {
@@ -359,7 +355,6 @@ void hkArray_clearAndDeallocate_hclBendStiffnessConstraintSetMx_Single(hkArray48
 }   // namespace ns_hkArray_clearAndDeallocate_hclBendStiffnessConstraintSetMx_Single
 
 // @f4 0x142b0aff0
-namespace ns_init_hclBendStiffnessConstraintSetMxBatchClass {
 extern unsigned char hclBendStiffnessConstraintSetMx_BatchClass_Members[];
 extern unsigned char hclBendStiffnessConstraintSetMxBatchClass[];
 
@@ -369,10 +364,8 @@ void init_hclBendStiffnessConstraintSetMxBatchClass()
 {
     hkClass_ctor(hclBendStiffnessConstraintSetMxBatchClass, "hclBendStiffnessConstraintSetMxBatch", 0, 768, 0, 0, 0, 0, hclBendStiffnessConstraintSetMx_BatchClass_Members, 14, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclBendStiffnessConstraintSetMxBatchClass
 
 // @f4 0x142b0b050
-namespace ns_init_hclBendStiffnessConstraintSetMxClass {
 extern unsigned char hclBendStiffnessConstraintSetMxClass_Members[];
 extern unsigned char hclConstraintSetClass[];
 extern unsigned char hclBendStiffnessConstraintSetMxClass[];
@@ -383,10 +376,8 @@ void init_hclBendStiffnessConstraintSetMxClass()
 {
     hkClass_ctor(hclBendStiffnessConstraintSetMxClass, "hclBendStiffnessConstraintSetMx", hclConstraintSetClass, 72, 0, 0, 0, 0, hclBendStiffnessConstraintSetMxClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclBendStiffnessConstraintSetMxClass
 
 // @f4 0x142b0b0c0
-namespace ns_init_hclBendStiffnessConstraintSetMxSingleClass {
 extern unsigned char hclBendStiffnessConstraintSetMx_SingleClass_Members[];
 extern unsigned char hclBendStiffnessConstraintSetMxSingleClass[];
 
@@ -396,10 +387,8 @@ void init_hclBendStiffnessConstraintSetMxSingleClass()
 {
     hkClass_ctor(hclBendStiffnessConstraintSetMxSingleClass, "hclBendStiffnessConstraintSetMxSingle", 0, 48, 0, 0, 0, 0, hclBendStiffnessConstraintSetMx_SingleClass_Members, 14, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclBendStiffnessConstraintSetMxSingleClass
 
 // @f4 0x142b0b120
-namespace ns_init_hclBendStiffnessConstraintSetMxTypeInfo {
 extern const void* hclBendStiffnessConstraintSetMxTypeInfo;
 extern const void* hclBendStiffnessConstraintSetMxTypeInfo_m_scopedName;
 extern void (*hclBendStiffnessConstraintSetMxTypeInfo_m_finishLoadedObjectFunction)();
@@ -422,4 +411,3 @@ void init_hclBendStiffnessConstraintSetMxTypeInfo()
 	hclBendStiffnessConstraintSetMxTypeInfo_m_vtable = pResult;
 	hclBendStiffnessConstraintSetMxTypeInfo_m_size = 0x48;
 }
-}   // namespace ns_init_hclBendStiffnessConstraintSetMxTypeInfo

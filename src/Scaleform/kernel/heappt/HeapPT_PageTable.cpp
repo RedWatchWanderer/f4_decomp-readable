@@ -98,7 +98,6 @@ bool Scaleform_HeapPT_HeapHeader_AddRef_4096_HeapPT_PageTable_2(BufferHolder* ho
 }   // namespace ns_Scaleform_HeapPT_HeapHeader_AddRef_4096_HeapPT_PageTable_2
 
 // @f4 0x1422f1540
-namespace ns_Scaleform_HeapPT_PageTable_Init {
 extern uint64_t Scaleform_HeapPT_PageTableMem;
 extern uint64_t Scaleform_HeapPT_PageTableMem_1[];
 extern void* Scaleform_HeapPT_GlobalPageTable;
@@ -119,7 +118,6 @@ void* Scaleform_HeapPT_PageTable_Init()
     Scaleform_HeapPT_GlobalPageTable = &Scaleform_HeapPT_PageTableMem;
     return &Scaleform_HeapPT_PageTableMem;
 }
-}   // namespace ns_Scaleform_HeapPT_PageTable_Init
 
 // @f4 0x1422f1580
 #pragma push_macro("Heap_Lv3_PageMask")
@@ -309,7 +307,6 @@ void Scaleform_HeapPT_HeapHeader_Scaleform_HeapPT_HeapHeader1_256_Release(RefHol
 }   // namespace ns_Scaleform_HeapPT_HeapHeader_Scaleform_HeapPT_HeapHeader1_256_Release
 
 // @f4 0x1422f19d0
-namespace ns_Scaleform_HeapPT_HeapHeader_Release_HeapPT_PageTable {
 extern void Scaleform_HeapPT_Starter_Free(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void Scaleform_HeapPT_HeapHeader_Release_HeapPT_PageTable(uint64_t *self,uint64_t starter)
@@ -324,7 +321,6 @@ void Scaleform_HeapPT_HeapHeader_Release_HeapPT_PageTable(uint64_t *self,uint64_
   }
   return;
 }
-}   // namespace ns_Scaleform_HeapPT_HeapHeader_Release_HeapPT_PageTable
 
 // @f4 0x1422f1a10
 namespace ns_Scaleform_HeapPT_HeapHeader_Release_4096_HeapPT_PageTable {

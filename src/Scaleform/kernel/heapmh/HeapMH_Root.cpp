@@ -29,16 +29,13 @@ Object* Object::Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_c
 }   // namespace ns_Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_ctor
 
 // @f4 0x14211e380
-namespace ns_Scaleform_RadixTree_ctor_HeapMH {
 Pointer* Scaleform_RadixTree_ctor_HeapMH(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_Scaleform_RadixTree_ctor_HeapMH
 
 // @f4 0x14211e390
-namespace ns_Scaleform_LockSafe_ctor {
 void Scaleform_Lock_ctor(void* apThis);
 
 void* Scaleform_LockSafe_ctor(void* apThis)
@@ -46,7 +43,6 @@ void* Scaleform_LockSafe_ctor(void* apThis)
 	Scaleform_Lock_ctor(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_LockSafe_ctor
 
 // @f4 0x14211e3b0
 namespace ns_Scaleform_HeapMH_RootMH_ctor {
@@ -667,13 +663,11 @@ bool Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_IsEmpty(Self
 }   // namespace ns_Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_IsEmpty
 
 // @f4 0x14211e970
-namespace ns_Scaleform_HeapMH_AllocEngineMH_IsValid {
 // Always true (a trivial override).
 bool Scaleform_HeapMH_AllocEngineMH_IsValid()
 {
     return true;
 }
-}   // namespace ns_Scaleform_HeapMH_AllocEngineMH_IsValid
 
 // @f4 0x14211e980
 namespace ns_Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_PushBack {
@@ -696,7 +690,6 @@ void Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_PushBack(Lis
 }   // namespace ns_Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_PushBack
 
 // @f4 0x14211e9a0
-namespace ns_Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_Remove {
 void Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_Remove(uint64_t p)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(p);
@@ -706,7 +699,6 @@ void Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_Remove(uint6
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(p);
     *reinterpret_cast<uint64_t*>(value4) = value5;
 }
-}   // namespace ns_Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_Remove
 
 // @f4 0x14211e9c0
 namespace ns_Scaleform_HeapMH_RootMH_ResolveAddress {

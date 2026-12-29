@@ -285,13 +285,11 @@ Object* ErrorCommandDispatcher_ctor(Object* apThis)
 }   // namespace ns_ErrorCommandDispatcher_ctor
 
 // @f4 0x141769a40
-namespace ns_hkBlockStream_Writer_ctor {
 Pointer* hkBlockStream_Writer_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_hkBlockStream_Writer_ctor
 
 // @f4 0x141769a50
 namespace ns_ErrorCommandDispatcher_dtor {
@@ -309,12 +307,10 @@ void ErrorCommandDispatcher_dtor(LocalC* self)
 }   // namespace ns_ErrorCommandDispatcher_dtor
 
 // @f4 0x141769a60
-namespace ns_hkBlockStream_Writer_dtor {
 // Does nothing (an empty override or callback).
 void hkBlockStream_Writer_dtor()
 {
 }
-}   // namespace ns_hkBlockStream_Writer_dtor
 
 // @f4 0x141769a70
 namespace ns_hkBlockStreamCommandWriter_dtor {
@@ -415,22 +411,18 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkBlockStreamCommandWriter_scalar_deleting_dtor
 
 // @f4 0x141769bb0
-namespace ns_ErrorCommandDispatcher_exec {
 class ErrorCommandDispatcher;
 
 void ErrorCommandDispatcher_exec(ErrorCommandDispatcher*)
 {
 }
-}   // namespace ns_ErrorCommandDispatcher_exec
 
 // @f4 0x141769bc0
-namespace ns_ErrorCommandDispatcher_print {
 class ErrorCommandDispatcher;
 
 void ErrorCommandDispatcher_print(ErrorCommandDispatcher*)
 {
 }
-}   // namespace ns_ErrorCommandDispatcher_print
 
 // @f4 0x141769bd0
 namespace ns_hkBlockStream_Writer_reserve {
@@ -454,7 +446,6 @@ void* hkBlockStream_Writer_reserve(Buffer* buffer, int size)
 }   // namespace ns_hkBlockStream_Writer_reserve
 
 // @f4 0x142ae1a40
-namespace ns_init_g_errorDispatcher {
 void atexit_g_errorDispatcher();
 int atexit_atonexit(void (*fn)());
 
@@ -464,10 +455,8 @@ int RegisterExitDestructor_ErrorCommandDispatcher()
 {
     return atexit_atonexit(atexit_g_errorDispatcher);
 }
-}   // namespace ns_init_g_errorDispatcher
 
 // @f4 0x142bfca80
-namespace ns_atexit_g_errorDispatcher {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char hkBaseObject_vftable;
@@ -477,4 +466,3 @@ void atexit_g_errorDispatcher()
 {
     g_errorDispatcher = &hkBaseObject_vftable;
 }
-}   // namespace ns_atexit_g_errorDispatcher

@@ -2946,12 +2946,10 @@ void Scaleform_Render_SKI_ComplexPrimitive_AddRef_Owner::Scaleform_Render_SKI_Co
 }   // namespace ns_Scaleform_Render_SKI_ComplexPrimitive_AddRef
 
 // @f4 0x14239a070
-namespace ns_Scaleform_Render_SortKeyInterface_AddRef {
 // Does nothing (an empty override or callback).
 void Scaleform_Render_SortKeyInterface_AddRef()
 {
 }
-}   // namespace ns_Scaleform_Render_SortKeyInterface_AddRef
 
 // @f4 0x14239a080
 namespace ns_Scaleform_Render_SortKeyInterface_RefCountImpl_AddRef {
@@ -6827,7 +6825,6 @@ void init_Scaleform_Render_SKI_MaskStart_Combinable_Instance()
 }   // namespace ns_init_Scaleform_Render_SKI_MaskStart_Combinable_Instance
 
 // @f4 0x142b318a0
-namespace ns_init_Scaleform_Render_SKI_BlendMode_End_Instance {
 void atexit_Scaleform_Render_SKI_BlendMode_End_Instance();
 void atexit_atonexit(void (*cleanup)());
 
@@ -6836,7 +6833,6 @@ void init_Scaleform_Render_SKI_BlendMode_End_Instance()
 {
     atexit_atonexit(atexit_Scaleform_Render_SKI_BlendMode_End_Instance);
 }
-}   // namespace ns_init_Scaleform_Render_SKI_BlendMode_End_Instance
 
 // @f4 0x142b318b0
 namespace ns_init_Scaleform_Render_SKI_Filter_End_Instance {
@@ -7021,7 +7017,6 @@ void init_Scaleform_Render_SKI_ProjectionMatrix3D_Start_Instance()
 }   // namespace ns_init_Scaleform_Render_SKI_ProjectionMatrix3D_Start_Instance
 
 // @f4 0x142b319d0
-namespace ns_init_Scaleform_Render_SKI_UserData_Start_Instance {
 void atexit_Scaleform_Render_SKI_UserData_Start_Instance();
 void atexit_atonexit(void (*cleanup)());
 
@@ -7030,7 +7025,6 @@ void init_Scaleform_Render_SKI_UserData_Start_Instance()
 {
     atexit_atonexit(atexit_Scaleform_Render_SKI_UserData_Start_Instance);
 }
-}   // namespace ns_init_Scaleform_Render_SKI_UserData_Start_Instance
 
 // @f4 0x142b319e0
 namespace ns_init_Scaleform_Render_SKI_ViewMatrix3D_Start_Instance {
@@ -7227,7 +7221,6 @@ void atexit_Scaleform_Render_SKI_BlendMode_Start_Instance()
 }   // namespace ns_atexit_Scaleform_Render_SKI_BlendMode_Start_Instance
 
 // @f4 0x142c01b30
-namespace ns_atexit_Scaleform_Render_SKI_Filter_Start_Instance {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
@@ -7237,7 +7230,6 @@ void atexit_Scaleform_Render_SKI_Filter_Start_Instance()
 {
     Scaleform_Render_SKI_Filter_Start_Instance = &Scaleform_Render_SortKeyInterface_vftable;
 }
-}   // namespace ns_atexit_Scaleform_Render_SKI_Filter_Start_Instance
 
 // @f4 0x142c01b40
 namespace ns_atexit_Scaleform_Render_SKI_ProjectionMatrix3D_Start_Instance {

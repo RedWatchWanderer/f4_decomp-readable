@@ -10,11 +10,9 @@ void finishLoadedObjecthkpDeformableFixedConstraintDataAtoms() {
 }   // namespace ns_finishLoadedObjecthkpDeformableFixedConstraintDataAtoms
 
 // @f4 0x141df1e90
-namespace ns_cleanupLoadedObjecthkpDeformableFixedConstraintDataAtoms {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpDeformableFixedConstraintDataAtoms() {
 }
-}   // namespace ns_cleanupLoadedObjecthkpDeformableFixedConstraintDataAtoms
 
 // @f4 0x141df1ea0
 namespace ns_finishLoadedObjecthkpDeformableFixedConstraintData {
@@ -94,7 +92,6 @@ void* hkpDeformableFixedConstraintData_ctor_hkFinishLoadedObjectFlag(Object* apA
 }   // namespace ns_hkpDeformableFixedConstraintData_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x142b080d0
-namespace ns_init_hkpDeformableFixedConstraintDataAtomsClass {
 extern unsigned char hkpDeformableFixedConstraintData_AtomsClass_Members[];
 extern unsigned char hkpDeformableFixedConstraintDataAtomsClass[];
 
@@ -104,7 +101,6 @@ void init_hkpDeformableFixedConstraintDataAtomsClass()
 {
     hkClass_ctor(hkpDeformableFixedConstraintDataAtomsClass, "hkpDeformableFixedConstraintDataAtoms", 0, 336, 0, 0, 0, 0, hkpDeformableFixedConstraintData_AtomsClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpDeformableFixedConstraintDataAtomsClass
 
 // @f4 0x142b08130
 namespace ns_init_hkpDeformableFixedConstraintDataClass {
@@ -137,7 +133,6 @@ void hkpDeformableFixedConstraintData_RegisterClass()
 }   // namespace ns_init_hkpDeformableFixedConstraintDataClass
 
 // @f4 0x142b081a0
-namespace ns_init_hkpDeformableFixedConstraintDataTypeInfo {
 extern const char* hkpDeformableFixedConstraintDataTypeInfo;
 extern const char* hkpDeformableFixedConstraintDataTypeInfo_m_scopedName;
 extern void* hkpDeformableFixedConstraintDataTypeInfo_m_finishLoadedObjectFunction;
@@ -158,4 +153,3 @@ void init_hkpDeformableFixedConstraintDataTypeInfo()
 	hkpDeformableFixedConstraintDataTypeInfo_m_vtable = pType;
 	hkpDeformableFixedConstraintDataTypeInfo_m_size = 0x170;
 }
-}   // namespace ns_init_hkpDeformableFixedConstraintDataTypeInfo

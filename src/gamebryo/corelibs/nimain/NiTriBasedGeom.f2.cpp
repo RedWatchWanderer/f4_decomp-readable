@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142aefb10
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiTriBasedGeom {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiTriBasedGeom;
@@ -19,10 +18,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiTriBasedGeom()
 
     ISQRT_ADDITIVE_CONSTANT_NiTriBasedGeom = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiTriBasedGeom
 
 // @f4 0x142aefb30
-namespace ns_init_ISQRT_FACTOR_NiTriBasedGeom {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -40,4 +37,3 @@ void init_ISQRT_FACTOR_NiTriBasedGeom()
 
     ISQRT_FACTOR_NiTriBasedGeom = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiTriBasedGeom

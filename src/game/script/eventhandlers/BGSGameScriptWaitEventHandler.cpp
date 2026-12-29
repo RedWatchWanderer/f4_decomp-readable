@@ -1003,12 +1003,10 @@ void* std_Callable_base_lambda_4d6e63e2_0_Get_BGSGameScriptWaitEventHandler(void
 }   // namespace ns_std_Callable_base_lambda_4d6e63e2_0_Get_BGSGameScriptWaitEventHandler
 
 // @f4 0x141481140
-namespace ns_std_Callable_base_lambda_4d6e63e2_0_Get_BGSGameScriptWaitEventHandler_2 {
 void* std_Callable_base_lambda_4d6e63e2_0_Get_BGSGameScriptWaitEventHandler_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_4d6e63e2_0_Get_BGSGameScriptWaitEventHandler_2
 
 // @f4 0x141481150
 namespace ns_std_Func_impl_Get_lambda_4c3a9600 {
@@ -1272,7 +1270,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptWaitEventHandler()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptWaitEventHandler
 
 // @f4 0x142adf280
-namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSGameScriptWaitEventHandler {
 extern float fHk2BSScaleSC_BGSGameScriptWaitEventHandler;
 extern float fBS2HkScaleSC_BGSGameScriptWaitEventHandler;
 
@@ -1281,7 +1278,6 @@ void init_bhkConvert_fBS2HkScaleSC_BGSGameScriptWaitEventHandler()
 {
     fBS2HkScaleSC_BGSGameScriptWaitEventHandler = 1.0f / fHk2BSScaleSC_BGSGameScriptWaitEventHandler;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSGameScriptWaitEventHandler
 
 // @f4 0x142adf2a0
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptWaitEventHandler {
@@ -1396,7 +1392,6 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptWaitEvent
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptWaitEventHandler
 
 // @f4 0x142adf3f0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSGameScriptWaitEventHandler {
 extern float fBS2HkScaleSC_BGSGameScriptWaitEventHandler;
 extern float vBS2HkScaleSC_BGSGameScriptWaitEventHandler;
 extern float vBS2HkScaleSC_m128_f32_1_BGSGameScriptWaitEventHandler;
@@ -1408,7 +1403,6 @@ void init_bhkConvert_vBS2HkScaleSC_BGSGameScriptWaitEventHandler()
 	vBS2HkScaleSC_m128_f32_1_BGSGameScriptWaitEventHandler = fBS2HkScaleSC_BGSGameScriptWaitEventHandler;
 	vBS2HkScaleSC_m128_f32_2_BGSGameScriptWaitEventHandler = fBS2HkScaleSC_BGSGameScriptWaitEventHandler;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSGameScriptWaitEventHandler
 
 // @f4 0x142adf420
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSGameScriptWaitEventHandler {
@@ -1486,11 +1480,9 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptWaitEventHandler() { 
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptWaitEventHandler
 
 // @f4 0x142bfbdd0
-namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptWaitEventHandler {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptWaitEventHandler;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptWaitEventHandler() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BGSGameScriptWaitEventHandler); }
-}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptWaitEventHandler

@@ -9430,7 +9430,6 @@ void bnet_impl_Memory_Deleter_lambda_588386b9(RuntimeObjectForRelease* object) {
 }   // namespace ns_bnet_impl_Memory_Deleter_lambda_588386b9
 
 // @f4 0x142649d80
-namespace ns_bnet_impl_Memory_New_CallbackWrapper_Callback_SessionAuthResult_3 {
 extern "C" __declspec(dllimport) void* __stdcall bnet_impl_Memory_s_allocator(int);
 
 void bnet_CallbackWrapper_ctor_5(void*, void*);
@@ -9443,7 +9442,6 @@ void bnet_impl_Memory_New_lambda_588386b9(void* apArg1)
         bnet_CallbackWrapper_ctor_5(result, apArg1);
     }
 }
-}   // namespace ns_bnet_impl_Memory_New_CallbackWrapper_Callback_SessionAuthResult_3
 
 // @f4 0x142649db0
 namespace ns_bnet_impl_Memory_New_CallbackWrapper_Callback_SessionAuthResult_4 {

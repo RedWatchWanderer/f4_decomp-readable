@@ -31,11 +31,9 @@ SettingT<INISettingCollection> iUpdateDetectionsAllowedPerFrame("iUpdateDetectio
 }   // namespace ns_init_iUpdateDetectionsAllowedPerFrame
 
 // @f4 0x142bb8290
-namespace ns_atexit_iEnumRefsAllowedPerFrame {
 // src: PC_PDB_2019 0x142a55d80: iEnumRefsAllowedPerFrame. One definition, two functions: its dynamic initializer 0x142a55d80 and its atexit
 // destructor 0x142bb8290.
 SettingT<INISettingCollection> iEnumRefsAllowedPerFrame("iEnumRefsAllowedPerFrame:General", 1);
-}   // namespace ns_atexit_iEnumRefsAllowedPerFrame
 
 // @f4 0x142bb82d0
 namespace ns_atexit_iMaxPathRequestsPerFrameTracked {

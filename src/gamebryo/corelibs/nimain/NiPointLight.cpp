@@ -242,7 +242,6 @@ void NiPointLight_AppendParameters(NiPointLight* self, LightingContext* context)
 }   // namespace ns_NiPointLight_LoadBinary
 
 // @f4 0x141ba85c0
-namespace ns_NiPointLight_LinkObject {
 void NiLight_LinkObject();
 
 void NiPointLight_LinkObject(void)
@@ -250,10 +249,8 @@ void NiPointLight_LinkObject(void)
     NiLight_LinkObject();
     return;
 }
-}   // namespace ns_NiPointLight_LinkObject
 
 // @f4 0x141ba85d0
-namespace ns_NiPointLight_RegisterStreamables {
 void NiLight_RegisterStreamables();
 
 void NiPointLight_RegisterStreamables(void)
@@ -261,7 +258,6 @@ void NiPointLight_RegisterStreamables(void)
     NiLight_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPointLight_RegisterStreamables
 
 // @f4 0x141ba85e0
 namespace ns_NiPointLight_SaveBinary {
@@ -486,7 +482,6 @@ Object* NiPointLight_ctor(Object* apThis)
 }   // namespace ns_NiPointLight_ctor
 
 // @f4 0x141ba8830
-namespace ns_NiPointLight_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, unsigned char);
@@ -506,7 +501,6 @@ void* NiPointLight_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiPointLight_scalar_deleting_dtor
 
 // @f4 0x141ba8890
 namespace ns_NiPointLight_GetRTTI {
@@ -526,7 +520,6 @@ const NiRTTI* NiPointLight::GetRTTI() const
 }   // namespace ns_NiPointLight_GetRTTI
 
 // @f4 0x142aeee20
-namespace ns_init_NiPointLight_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPointLight_ms_RTTI;
@@ -538,4 +531,3 @@ void init_NiPointLight_ms_RTTI()
 {
     NiRTTI_ctor(&NiPointLight_ms_RTTI, "NiPointLight", &NiLight_ms_RTTI);
 }
-}   // namespace ns_init_NiPointLight_ms_RTTI

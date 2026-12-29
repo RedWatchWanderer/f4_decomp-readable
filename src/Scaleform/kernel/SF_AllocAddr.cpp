@@ -27,34 +27,27 @@ Object* Object::Scaleform_List_Scaleform_AllocAddrNode_Scaleform_AllocAddrNode_c
 }   // namespace ns_Scaleform_List_Scaleform_AllocAddrNode_Scaleform_AllocAddrNode_ctor
 
 // @f4 0x14243e430
-namespace ns_Scaleform_RadixTree_ctor_AllocAddrNode_AllocAddr_AddrAccessor {
 Pointer* Scaleform_RadixTree_ctor_AllocAddrNode_AllocAddr_AddrAccessor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_Scaleform_RadixTree_ctor_AllocAddrNode_AllocAddr_AddrAccessor
 
 // @f4 0x14243e440
-namespace ns_Scaleform_RadixTree_ctor_AllocAddrNode_AllocAddr_SizeAccessor {
 Pointer* Scaleform_RadixTree_ctor_AllocAddrNode_AllocAddr_SizeAccessor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_Scaleform_RadixTree_ctor_AllocAddrNode_AllocAddr_SizeAccessor
 
 // @f4 0x14243e450
-namespace ns_Scaleform_RadixTreeMulti_ctor_AllocAddrNode {
 Pointer* Scaleform_RadixTreeMulti_ctor_AllocAddrNode(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_Scaleform_RadixTreeMulti_ctor_AllocAddrNode
 
 // @f4 0x14243e460
-namespace ns_Scaleform_AllocAddr_ctor_SF_AllocAddr {
 // src: REASONED initializes selected object fields from the argument and defaults.
 uint8_t* InitializeFieldsFromArgumentAt0And8And10(uint8_t* fields, uint64_t value) {
     *reinterpret_cast<uint64_t*>(fields + 0) = value;
@@ -62,7 +55,6 @@ uint8_t* InitializeFieldsFromArgumentAt0And8And10(uint8_t* fields, uint64_t valu
     *reinterpret_cast<uint64_t*>(fields + 16) = 0;
     return fields;
 }
-}   // namespace ns_Scaleform_AllocAddr_ctor_SF_AllocAddr
 
 // @f4 0x14243e480
 namespace ns_Scaleform_AllocAddr_ctor_uint64 {
@@ -107,7 +99,6 @@ AllocAddr::AllocAddr(MemoryHeap* nodeHeap, uint64_t start, uint64_t size)
 }   // namespace ns_Scaleform_AllocAddr_ctor_uint64
 
 // @f4 0x14243e4e0
-namespace ns_Scaleform_AllocAddr_dtor {
 void Scaleform_AllocAddr_destroyAll();
 
 void Scaleform_AllocAddr_dtor(void)
@@ -115,10 +106,8 @@ void Scaleform_AllocAddr_dtor(void)
     Scaleform_AllocAddr_destroyAll();
     return;
 }
-}   // namespace ns_Scaleform_AllocAddr_dtor
 
 // @f4 0x14243e4f0
-namespace ns_Scaleform_AllocAddr_AddSegment {
 void Scaleform_AllocAddr_Free();
 
 void Scaleform_AllocAddr_AddSegment(void)
@@ -126,7 +115,6 @@ void Scaleform_AllocAddr_AddSegment(void)
     Scaleform_AllocAddr_Free();
     return;
 }
-}   // namespace ns_Scaleform_AllocAddr_AddSegment
 
 // @f4 0x14243e500
 namespace ns_Scaleform_AllocAddr_Alloc_SF_AllocAddr {
@@ -251,7 +239,6 @@ UPInt AllocAddr::Alloc(UPInt size, UPInt align)
 }   // namespace ns_Scaleform_AllocAddr_Alloc_SF_AllocAddr
 
 // @f4 0x14243e670
-namespace ns_Scaleform_AllocAddr_Alloc_SF_AllocAddr_2 {
 uint64_t Scaleform_RadixTree_FindGrEq_AllocAddrNode_AllocAddr(uint64_t);
 void Scaleform_RadixTreeMulti_Remove_AllocAddrNode(uint64_t, uint64_t);
 void Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_AddrAccessor(uint64_t, uint64_t);
@@ -276,7 +263,6 @@ uint64_t Scaleform_AllocAddr_Alloc(int64_t self,uint64_t size)
   }
   return 0xffffffffffffffff;
 }
-}   // namespace ns_Scaleform_AllocAddr_Alloc_SF_AllocAddr_2
 
 // @f4 0x14243e740
 namespace ns_Scaleform_RadixTree_FindGrEq_AllocAddrNode_AllocAddr_AddrAccessor {
@@ -979,7 +965,6 @@ void Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_SizeAccessor(BoundsTree*
 }   // namespace ns_Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_SizeAccessor
 
 // @f4 0x14243ef30
-namespace ns_Scaleform_RadixTreeMulti_Remove_AllocAddrNode {
 uint64_t Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_SizeAccessor(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_RadixTreeMulti_Remove_AllocAddrNode(uint64_t self, uint64_t node)
@@ -1017,7 +1002,6 @@ void Scaleform_RadixTreeMulti_Remove_AllocAddrNode(uint64_t self, uint64_t node)
         Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_SizeAccessor(self, node, value1);
     }
 }
-}   // namespace ns_Scaleform_RadixTreeMulti_Remove_AllocAddrNode
 
 // @f4 0x14243efa0
 namespace ns_Scaleform_AllocAddr_RemoveSegment {
@@ -1620,7 +1604,6 @@ void AllocAddr::splitNode(AllocAddrNode* node, uint64_t addr, uint64_t size)
 }   // namespace ns_Scaleform_AllocAddr_splitNode
 
 // @f4 0x142440140
-namespace ns_SwapByteOrder {
 // Reverses the byte order of a 16-bit value when size is 2, and of a 32-bit value otherwise.  src: reasoned name
 unsigned int SwapByteOrder(unsigned int value, int size)
 {
@@ -1629,7 +1612,6 @@ unsigned int SwapByteOrder(unsigned int value, int size)
     }
     return ((value & 0xFF0000 | value >> 16) >> 8) | ((value & 0xFF00 | value << 16) << 8);
 }
-}   // namespace ns_SwapByteOrder
 
 // @f4 0x142440330
 namespace f4m_142440330 {
@@ -1667,7 +1649,6 @@ int utf8_isNmstrt3(const struct encoding* enc, const char* p)
 }   // namespace f4m_1424403f0
 
 // @f4 0x142443f00
-namespace ns_little2_toUtf16 {
 void little2_toUtf16(void* self, const uint8_t** fromNext, const uint8_t* fromEnd, char** toNext, char* toEnd)
 {
     const uint8_t* from = *fromNext;
@@ -1690,4 +1671,3 @@ void little2_toUtf16(void* self, const uint8_t** fromNext, const uint8_t* fromEn
         } while (*fromNext != fromEnd);
     }
 }
-}   // namespace ns_little2_toUtf16

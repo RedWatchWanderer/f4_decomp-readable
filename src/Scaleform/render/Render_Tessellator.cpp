@@ -938,7 +938,6 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Tessellator_Inters
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_IntersectionType
 
 // @f4 0x142372040
-namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoChainType {
 extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoChainType(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint64_t* array = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(rcx) + 0x20);
@@ -949,7 +948,6 @@ extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoC
 
     return base_val + (static_cast<uint64_t>(offset_bits) * 0x2C);
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoChainType
 
 // @f4 0x142372060
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoVertexType_16_Render_Tessellator {
@@ -1229,7 +1227,6 @@ extern "C" uint64_t Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_op
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_operator_index_Render_Tessellator
 
 // @f4 0x142372240
-namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_operator_index_Render_Tessellator_2 {
 extern "C" uint64_t Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_operator_index_Render_Tessellator_2(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint64_t* array = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(rcx) + 0x20);
@@ -1241,7 +1238,6 @@ extern "C" uint64_t Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_op
 
     return base_val + (static_cast<uint64_t>(element_offset) * 0x1C);
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_operator_index_Render_Tessellator_2
 
 // @f4 0x142372260
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_TessVertex_16_Render_Tessellator {
@@ -5988,7 +5984,6 @@ void InsertArenaPointerTableBlockOfSize20(uintptr_t* fields, size_t index) {
 }   // namespace ns_Scaleform_Render_ArrayPaged_unsigned_int_3_4_allocPage
 
 // @f4 0x142376130
-namespace ns_Scaleform_Render_ArrayPaged_unsigned_int_4_16_allocPage {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
@@ -6008,7 +6003,6 @@ void InsertArenaPointerTableBlockOfSize40(uintptr_t* fields, size_t index) {
     reinterpret_cast<void**>(fields[4])[index] = entry;
     ++fields[2];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_unsigned_int_4_16_allocPage
 
 // @f4 0x1423761d0
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoChainType_8 {
@@ -6241,7 +6235,6 @@ void PageTable::Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoVertexType
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoVertexType
 
 // @f4 0x142376770
-namespace ns_Scaleform_Render_ArrayPaged_allocPage_MonotoneType {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
@@ -6261,7 +6254,6 @@ void InsertArenaPointerTableBlockOfSize200(uintptr_t* fields, size_t index) {
     reinterpret_cast<void**>(fields[4])[index] = entry;
     ++fields[2];
 }
-}   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_MonotoneType
 
 // @f4 0x142376810
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_OuterEdgeType {
@@ -7124,7 +7116,6 @@ bool Scaleform_Render_Tessellator_cmpMonoChains(const PositionedItem* first, con
 }   // namespace ns_Scaleform_Render_Tessellator_cmpMonoChains
 
 // @f4 0x142377490
-namespace ns_Scaleform_Render_Tessellator_cmpOuterEdges {
 bool Scaleform_Render_Tessellator_cmpOuterEdges(uint64_t a, uint64_t b)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(a);
@@ -7138,7 +7129,6 @@ bool Scaleform_Render_Tessellator_cmpOuterEdges(uint64_t a, uint64_t b)
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
     return value6 < value5;
 }
-}   // namespace ns_Scaleform_Render_Tessellator_cmpOuterEdges
 
 // @f4 0x1423774b0
 namespace ns_Scaleform_Render_Tessellator_cmpStrokerEdges {

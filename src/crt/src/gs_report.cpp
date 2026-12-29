@@ -6,7 +6,6 @@
 #include <stdint.h>
 
 // @f4 0x142937370
-namespace ns_raise_securityfailure {
 extern "C" void __cdecl __crt_debugger_hook(int reserved);
 extern "C" LONG __cdecl __crtUnhandledException(EXCEPTION_POINTERS* pointers);
 extern "C" void __cdecl __crtTerminateProcess(UINT code);
@@ -23,7 +22,6 @@ void raise_securityfailure(EXCEPTION_POINTERS* pointers)
     }
     __crtTerminateProcess(0xC0000409);
 }
-}   // namespace ns_raise_securityfailure
 
 // @f4 0x142937490
 namespace ns_report_rangecheckfailure {

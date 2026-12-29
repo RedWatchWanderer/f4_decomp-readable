@@ -1326,7 +1326,6 @@ uint32_t BSCRC32_CRC_CombatPositionMap_Key(uint64_t* value, uint32_t seed)
 }   // namespace ns_BSCRC32_CRC_CombatPositionMap_Key
 
 // @f4 0x1408c2760
-namespace ns_BSCRC32_CRC_CombatPositionMap_Key_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
 uint32_t BSCRC32_CRC_CombatPositionMap_Key_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
@@ -1335,7 +1334,6 @@ uint32_t BSCRC32_CRC_CombatPositionMap_Key_BSIntToType(uint64_t* source, uint32_
     BSCRC32_GenerateCRC_uint64(&value, *source, scale);
     return value;
 }
-}   // namespace ns_BSCRC32_CRC_CombatPositionMap_Key_BSIntToType
 
 // @f4 0x1408c2780
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CombatPositionMap {
@@ -2917,7 +2915,6 @@ bool BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_BSTScatter
 }   // namespace ns_BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_BSTScatterTableHeapAllocator
 
 // @f4 0x1408c4330
-namespace ns_BSTScatterTableBase_SetAtImpl_CombatPositionMap_Key_CombatPosition_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_CombatPositionMap(HashMap* map);
@@ -2931,7 +2928,6 @@ void BSTScatterTableBase_SetAtImpl_CombatPositionMap_Key_CombatPosition_BSTScatt
     while (!BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_CombatPositionMap(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_CombatPositionMap_Key_CombatPosition_BSTScatterTableHeapAllocator
 
 // @f4 0x142a727f0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPositionMap {
@@ -3117,7 +3113,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatPositionMap()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatPositionMap
 
 // @f4 0x142a729f0
-namespace ns_init_Movement_Constants_fSmallAngleS_CombatPositionMap {
 extern float DEG_1_CombatPositionMap;
 extern float fSmallAngleS_CombatPositionMap;
 
@@ -3125,7 +3120,6 @@ void init_Movement_Constants_fSmallAngleS_CombatPositionMap()
 {
     fSmallAngleS_CombatPositionMap = DEG_1_CombatPositionMap;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatPositionMap
 
 // @f4 0x142a72a10
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatPositionMap {

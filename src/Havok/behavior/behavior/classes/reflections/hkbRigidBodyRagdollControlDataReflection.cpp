@@ -7,52 +7,40 @@
 #include <cstdint>
 
 // @f4 0x141de9680
-namespace ns_hkbKeyFrameControlData_staticClass {
 extern unsigned char hkbKeyFrameControlDataClass[];
 
 void* hkbKeyFrameControlData_staticClass()
 {
     return hkbKeyFrameControlDataClass;
 }
-}   // namespace ns_hkbKeyFrameControlData_staticClass
 
 // @f4 0x141de9690
-namespace ns_hkbRigidBodyRagdollControlData_staticClass {
 extern unsigned char hkbRigidBodyRagdollControlDataClass[];
 
 void* hkbRigidBodyRagdollControlData_staticClass()
 {
     return hkbRigidBodyRagdollControlDataClass;
 }
-}   // namespace ns_hkbRigidBodyRagdollControlData_staticClass
 
 // @f4 0x141de96a0
-namespace ns_finishLoadedObjecthkbKeyFrameControlData {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbKeyFrameControlData() {
 }
-}   // namespace ns_finishLoadedObjecthkbKeyFrameControlData
 
 // @f4 0x141de96b0
-namespace ns_cleanupLoadedObjecthkbKeyFrameControlData {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbKeyFrameControlData() {
 }
-}   // namespace ns_cleanupLoadedObjecthkbKeyFrameControlData
 
 // @f4 0x141de96c0
-namespace ns_finishLoadedObjecthkbRigidBodyRagdollControlData {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbRigidBodyRagdollControlData() {
 }
-}   // namespace ns_finishLoadedObjecthkbRigidBodyRagdollControlData
 
 // @f4 0x141de96d0
-namespace ns_cleanupLoadedObjecthkbRigidBodyRagdollControlData {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbRigidBodyRagdollControlData() {
 }
-}   // namespace ns_cleanupLoadedObjecthkbRigidBodyRagdollControlData
 
 // @f4 0x141de96e0
 namespace ns_hkbKeyFrameControlData_ctor {
@@ -94,15 +82,12 @@ void * hkbRigidBodyRagdollControlData::operator new(unsigned __int64, void * arg
 }   // namespace ns_hkbKeyFrameControlData_operator_new
 
 // @f4 0x141de9710
-namespace ns_hkbRigidBodyRagdollControlData_operator_new {
 void* hkbRigidBodyRagdollControlData_operator_new(__int64, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbRigidBodyRagdollControlData_operator_new
 
 // @f4 0x142b015b0
-namespace ns_init_hkbKeyFrameControlDataClass {
 extern unsigned char hkbKeyFrameControlDataClass_Members[];
 extern const char hkbKeyFrameControlData_Default[];
 extern unsigned char hkbKeyFrameControlDataClass[];
@@ -113,10 +98,8 @@ void init_hkbKeyFrameControlDataClass()
 {
     hkClass_ctor(hkbKeyFrameControlDataClass, "hkbKeyFrameControlData", 0, 48, 0, 0, 0, 0, hkbKeyFrameControlDataClass_Members, 12, hkbKeyFrameControlData_Default, 0, 0, 0);
 }
-}   // namespace ns_init_hkbKeyFrameControlDataClass
 
 // @f4 0x142b01620
-namespace ns_init_hkbRigidBodyRagdollControlDataClass {
 extern unsigned char hkbRigidBodyRagdollControlData_Default[];
 extern unsigned char hkbRigidBodyRagdollControlDataClass_Members[];
 extern unsigned char hkbRigidBodyRagdollControlDataClass[];
@@ -127,4 +110,3 @@ void init_hkbRigidBodyRagdollControlDataClass()
 {
     hkClass_ctor(hkbRigidBodyRagdollControlDataClass, "hkbRigidBodyRagdollControlData", 0, 64, 0, 0, 0, 0, hkbRigidBodyRagdollControlDataClass_Members, 2, hkbRigidBodyRagdollControlData_Default, 0, 0, 2);
 }
-}   // namespace ns_init_hkbRigidBodyRagdollControlDataClass

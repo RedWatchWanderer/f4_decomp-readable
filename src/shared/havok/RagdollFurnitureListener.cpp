@@ -95,7 +95,6 @@ void RagdollFurnitureModifier::manifoldProcessCallback(const hknpSimulationThrea
 }   // namespace ns_RagdollFurnitureModifier_manifoldProcessCallback
 
 // @f4 0x14063aff0
-namespace ns_RagdollFurnitureModifier_SetRagdollInFurnitureForScene {
 void BSVisit_TraverseScenegraphNPCollision_lambda_cf1d6310(void* b, const bool* flag);
 
 void RagdollFurnitureModifier_SetRagdollInFurnitureForScene(void* unused, void* b, bool flag)
@@ -103,7 +102,6 @@ void RagdollFurnitureModifier_SetRagdollInFurnitureForScene(void* unused, void* 
     bool copy = flag;
     BSVisit_TraverseScenegraphNPCollision_lambda_cf1d6310(b, &copy);
 }
-}   // namespace ns_RagdollFurnitureModifier_SetRagdollInFurnitureForScene
 
 // @f4 0x14063b030
 namespace ns_RagdollFurnitureListener_lambda_cf1d6310_operator_call {

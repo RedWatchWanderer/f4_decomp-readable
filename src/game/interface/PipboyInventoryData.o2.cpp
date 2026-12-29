@@ -5,31 +5,25 @@
 #include "BSSpinLock.h"
 
 // @f4 0x142bd2900
-namespace ns_atexit_PipboyInventoryData_ValueKeySC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PipboyInventoryData_ValueKeySC;
 void BSFixedString_dtor(void *object);
 
 void atexit_PipboyInventoryData_ValueKeySC() { BSFixedString_dtor(&PipboyInventoryData_ValueKeySC); }
-}   // namespace ns_atexit_PipboyInventoryData_ValueKeySC
 
 // @f4 0x142bd2910
-namespace ns_atexit_PipboyInventoryData_ValueTypeKeySC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PipboyInventoryData_ValueTypeKeySC;
 void BSFixedString_dtor(void *object);
 
 void atexit_PipboyInventoryData_ValueTypeKeySC() { BSFixedString_dtor(&PipboyInventoryData_ValueTypeKeySC); }
-}   // namespace ns_atexit_PipboyInventoryData_ValueTypeKeySC
 
 // @f4 0x142bd2920
-namespace ns_atexit_PipboyInventoryData_VersionKeySC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PipboyInventoryData_VersionKeySC;
 void BSFixedString_dtor(void *object);
 
 void atexit_PipboyInventoryData_VersionKeySC() { BSFixedString_dtor(&PipboyInventoryData_VersionKeySC); }
-}   // namespace ns_atexit_PipboyInventoryData_VersionKeySC

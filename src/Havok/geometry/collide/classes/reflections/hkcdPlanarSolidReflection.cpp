@@ -22,14 +22,12 @@ void* hkcdPlanarSolid_staticClass()
 }   // namespace ns_hkcdPlanarSolid_staticClass
 
 // @f4 0x141de9b00
-namespace ns_hkcdPlanarSolid_NodeStorage_staticClass {
 extern unsigned char hkcdPlanarSolidNodeStorageClass[];
 
 void* hkcdPlanarSolid_NodeStorage_staticClass()
 {
     return hkcdPlanarSolidNodeStorageClass;
 }
-}   // namespace ns_hkcdPlanarSolid_NodeStorage_staticClass
 
 // @f4 0x141de9b10
 namespace ns_hkcdPlanarSolid_Node_staticClass {
@@ -42,7 +40,6 @@ void* hkcdPlanarSolid_Node_staticClass()
 }   // namespace ns_hkcdPlanarSolid_Node_staticClass
 
 // @f4 0x141de9b20
-namespace ns_finishLoadedObjecthkcdPlanarSolidNodeStorage {
 extern uint8_t hkcdPlanarSolid_NodeStorage_vftable;
 
 void finishLoadedObjecthkcdPlanarSolidNodeStorage(void* p)
@@ -52,7 +49,6 @@ void finishLoadedObjecthkcdPlanarSolidNodeStorage(void* p)
         *(void**)p = &hkcdPlanarSolid_NodeStorage_vftable;
     }
 }
-}   // namespace ns_finishLoadedObjecthkcdPlanarSolidNodeStorage
 
 // @f4 0x141de9b40
 namespace ns_cleanupLoadedObjecthkcdPlanarSolidNodeStorage {
@@ -81,11 +77,9 @@ void* getVtablehkcdPlanarSolidNodeStorage()
 }   // namespace ns_getVtablehkcdPlanarSolidNodeStorage
 
 // @f4 0x141de9b60
-namespace ns_finishLoadedObjecthkcdPlanarSolidNode {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkcdPlanarSolidNode() {
 }
-}   // namespace ns_finishLoadedObjecthkcdPlanarSolidNode
 
 // @f4 0x141de9b70
 namespace ns_cleanupLoadedObjecthkcdPlanarSolidNode {
@@ -95,7 +89,6 @@ void cleanupLoadedObjecthkcdPlanarSolidNode() {
 }   // namespace ns_cleanupLoadedObjecthkcdPlanarSolidNode
 
 // @f4 0x141de9b80
-namespace ns_finishLoadedObjecthkcdPlanarSolid {
 void hkcdPlanarSolid_ctor(void* object);
 
 void finishLoadedObjecthkcdPlanarSolid(void* object)
@@ -103,7 +96,6 @@ void finishLoadedObjecthkcdPlanarSolid(void* object)
     if (object != 0)
         hkcdPlanarSolid_ctor(object);
 }
-}   // namespace ns_finishLoadedObjecthkcdPlanarSolid
 
 // @f4 0x141de9ba0
 namespace ns_cleanupLoadedObjecthkcdPlanarSolid {
@@ -434,7 +426,6 @@ template void hkArray<hkcdPlanarSolid::Node, hkContainerHeapAllocator>::clearAnd
 }   // namespace ns_hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x142b01a90
-namespace ns_init_hkcdPlanarSolidClass {
 extern unsigned char hkcdPlanarSolidEnums[];
 extern unsigned char hkcdPlanarSolid_Members[];
 extern unsigned char hkcdPlanarEntityClass[];
@@ -446,7 +437,6 @@ void init_hkcdPlanarSolidClass()
 {
     hkClass_ctor(hkcdPlanarSolidClass, "hkcdPlanarSolid", hkcdPlanarEntityClass, 48, 0, 0, hkcdPlanarSolidEnums, 1, hkcdPlanarSolid_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdPlanarSolidClass
 
 // @f4 0x142b01b00
 namespace ns_init_hkcdPlanarSolidNodeClass {
@@ -462,7 +452,6 @@ void init_hkcdPlanarSolidNodeClass()
 }   // namespace ns_init_hkcdPlanarSolidNodeClass
 
 // @f4 0x142b01b60
-namespace ns_init_hkcdPlanarSolidNodeStorageClass {
 extern unsigned char hkcdPlanarSolid_NodeStorage_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkcdPlanarSolidNodeStorageClass[];
@@ -473,7 +462,6 @@ void init_hkcdPlanarSolidNodeStorageClass()
 {
     hkClass_ctor(hkcdPlanarSolidNodeStorageClass, "hkcdPlanarSolidNodeStorage", hkReferencedObjectClass_2, 40, 0, 0, 0, 0, hkcdPlanarSolid_NodeStorage_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdPlanarSolidNodeStorageClass
 
 // @f4 0x142b01bd0
 namespace ns_init_hkcdPlanarSolidNodeStorageTypeInfo {

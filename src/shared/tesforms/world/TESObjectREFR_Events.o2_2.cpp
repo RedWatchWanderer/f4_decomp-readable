@@ -1942,7 +1942,6 @@ uint64_t HolotapeChatterEvent_ctor(uint64_t self, uint64_t aspRef, uint64_t aspT
 }   // namespace ns_HolotapeChatterEvent_ctor
 
 // @f4 0x1404488b0
-namespace ns_TESHitEvent_ctor_NiPointer {
 void HitData_ctor();
 void BSFixedString_ctor_2(uint64_t, uint64_t);
 
@@ -1971,7 +1970,6 @@ int64_t TESHitEvent_ctor(int64_t self,int64_t *aspTarget,int64_t *aspCause,uint3
   *(uint8_t *)&((fields::TESHitEvent *)self)->bUsesHitData = 0;
   return self;
 }
-}   // namespace ns_TESHitEvent_ctor_NiPointer
 
 // @f4 0x140448950
 namespace ns_TESHitEvent_ctor_HitData {
@@ -9704,7 +9702,6 @@ REFREventCallbacks::IEventCallback* REFREventCallbacks::IEventCallback::REFREven
 }   // namespace ns_REFREventCallbacks_IEventCallback_scalar_deleting_dtor
 
 // @f4 0x140450f30
-namespace ns_REFREventCallbacks_IEventCallbackFactory_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -9731,7 +9728,6 @@ void* REFREventCallbacks_IEventCallbackFactory_scalar_deleting_dtor(PolymorphicO
     return object;
 }
 
-}   // namespace ns_REFREventCallbacks_IEventCallbackFactory_scalar_deleting_dtor
 
 // @f4 0x140450f90
 namespace ns_BSTArray_BSTEventSink_BGSEventProcessedEvent_BSTArrayHeapAllocator_Add {

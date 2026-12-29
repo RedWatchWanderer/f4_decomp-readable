@@ -869,7 +869,6 @@ int32_t BGSRelationship_GetRelationshipLevel_TESNPC(TESNPC* first, TESNPC* secon
 }   // namespace ns_BGSRelationship_GetRelationshipLevel_TESNPC
 
 // @f4 0x140588c50
-namespace ns_BGSRelationship_GetRelationshipLevelValue {
 extern "C" void* BGSRelationship_GetRelationship();
 extern "C" void* RelationshipValue_4;
 extern "C" void* RelationshipValue;
@@ -886,7 +885,6 @@ extern "C" uint32_t BGSRelationship_GetRelationshipLevelValue()
     }
     return saved;
 }
-}   // namespace ns_BGSRelationship_GetRelationshipLevelValue
 
 // @f4 0x140588ca0
 namespace ns_BGSRelationship_GetRelationshipFavorPointsValue {
@@ -1226,7 +1224,6 @@ bool BGSRelationship_lambda_d6f5579a_operator_call(uint32_t* key, uint64_t* valu
 }   // namespace ns_BGSRelationship_lambda_d6f5579a_operator_call
 
 // @f4 0x1405893b0
-namespace ns_BGSRelationship_lambda_a46d01c5_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -1235,7 +1232,6 @@ bool BGSRelationship_lambda_a46d01c5_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_BGSRelationship_lambda_a46d01c5_operator_call
 
 // @f4 0x1405893d0
 namespace ns_BGSRelationship_lambda_a46d01c5_helper_func_cdecl {
@@ -1476,7 +1472,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_uint64_BGSRelationship_NoOpPre
 }   // namespace ns_BSTScatterTableKernel_SetAt_uint64_BGSRelationship_NoOpPreviousValueFunctor
 
 // @f4 0x1405897f0
-namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BGSRelationship_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_BGSRelationship(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_uint64_BGSRelationship_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1491,7 +1486,6 @@ void BSTScatterTableBase_SetAtImpl_uint64_BGSRelationship_BSTScatterTableKernel(
         BSTScatterTableBase_Rehash_BGSRelationship(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BGSRelationship_BSTScatterTableKernel
 
 // @f4 0x140589990
 namespace ns_ConcreteFormFactory_BGSRelationship_125_ctor {
@@ -1671,7 +1665,6 @@ void* BGSRelationship_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_BGSRelationship_scalar_deleting_dtor
 
 // @f4 0x140589ce0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSRelationship {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -1689,7 +1682,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSRelationship(ArrayAllocator*, uin
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSRelationship
 
 // @f4 0x140589d50
 namespace ns_ConcreteFormFactory_BGSRelationship_125_Create {
@@ -1982,7 +1974,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship
 
 // @f4 0x140589fd0
-namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship_2 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -1993,7 +1984,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship_2
 
 // @f4 0x140589ff0
 namespace ns_BSTScatterTableKernel_HashToIndex_BGSRelationship {
@@ -2237,7 +2227,6 @@ void InsertHashedName(HashedNameTable* table, const char** name)
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSRelationship
 
 // @f4 0x14058a220
-namespace ns_BSTScatterTableKernel_SetAt_uint64_BGSRelationship_BSTScatterTableHeapAllocator {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSRelationship(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -2272,7 +2261,6 @@ bool BSTScatterTableKernel_SetAt_uint64_BGSRelationship_BSTScatterTableHeapAlloc
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_uint64_BGSRelationship_BSTScatterTableHeapAllocator
 
 // @f4 0x14058a370
 namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BGSRelationship_BSTScatterTableHeapAllocator {
@@ -2322,14 +2310,12 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSRelationship
 
 // @f4 0x1429d49c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRelationship {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRelationship;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRelationship(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRelationship);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRelationship
 
 // @f4 0x1429d49d0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRelationship {
@@ -2362,7 +2348,6 @@ void* init_BGSRelationship_RelationshipMap(void) {
 }   // namespace ns_init_BGSRelationship_RelationshipMap
 
 // @f4 0x1429d4a00
-namespace ns_init_DEG_15_BGSRelationship {
 extern float DEG_1_BGSRelationship;
 extern float real_41700000;
 extern float DEG_15_BGSRelationship;
@@ -2371,7 +2356,6 @@ void init_DEG_15_BGSRelationship()
 {
 	DEG_15_BGSRelationship = real_41700000 * DEG_1_BGSRelationship;
 }
-}   // namespace ns_init_DEG_15_BGSRelationship
 
 // @f4 0x1429d4a20
 namespace ns_init_DEG_1_BGSRelationship {
@@ -2408,7 +2392,6 @@ float init_bhkConvert_fBS2HkScaleSC_BGSRelationship()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSRelationship
 
 // @f4 0x1429d4a70
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSRelationship {
 extern float DEG_15_BGSRelationship;
 extern float fMaxAngleToConsiderForwardC_BGSRelationship;
 
@@ -2416,7 +2399,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSRelationship()
 {
     fMaxAngleToConsiderForwardC_BGSRelationship = DEG_15_BGSRelationship;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSRelationship
 
 // @f4 0x1429d4a90
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSRelationship {
@@ -2457,7 +2439,6 @@ void init_sRelationshipFactory()
 }   // namespace ns_init_sRelationshipFactory
 
 // @f4 0x1429d4b00
-namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSRelationship {
 extern float fBS2HkScaleSC_BGSRelationship;
 extern float vBS2HkScaleSC_BGSRelationship;
 extern float vBS2HkScaleSC_m128_f32_1_BGSRelationship;
@@ -2469,7 +2450,6 @@ void init_bhkConvert_vBS2HkScaleSC_BGSRelationship()
 	vBS2HkScaleSC_m128_f32_1_BGSRelationship = fBS2HkScaleSC_BGSRelationship;
 	vBS2HkScaleSC_m128_f32_2_BGSRelationship = fBS2HkScaleSC_BGSRelationship;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSRelationship
 
 // @f4 0x1429d4b30
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSRelationship {
@@ -2514,13 +2494,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRelation
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRelationship
 
 // @f4 0x142b6dc60
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRelationship {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRelationship()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRelationship
 
 // @f4 0x142b6dc70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSRelationship {

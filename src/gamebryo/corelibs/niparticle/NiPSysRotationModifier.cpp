@@ -145,7 +145,6 @@ void NiPSysRotationModifier::LoadBinary(NiStream* stream)
 }   // namespace ns_NiPSysRotationModifier_LoadBinary
 
 // @f4 0x141c78250
-namespace ns_NiPSysRotationModifier_LinkObject {
 void NiPSysModifier_LinkObject();
 
 void NiPSysRotationModifier_LinkObject(void)
@@ -153,10 +152,8 @@ void NiPSysRotationModifier_LinkObject(void)
     NiPSysModifier_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysRotationModifier_LinkObject
 
 // @f4 0x141c78260
-namespace ns_NiPSysRotationModifier_RegisterStreamables {
 void NiPSysModifier_RegisterStreamables();
 
 void NiPSysRotationModifier_RegisterStreamables(void)
@@ -164,7 +161,6 @@ void NiPSysRotationModifier_RegisterStreamables(void)
     NiPSysModifier_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysRotationModifier_RegisterStreamables
 
 // @f4 0x141c78270
 namespace ns_NiPSysRotationModifier_SaveBinary {
@@ -483,7 +479,6 @@ NiPSysRotationModifier::NiPSysRotationModifier()
 }   // namespace ns_NiPSysRotationModifier_ctor
 
 // @f4 0x141c78c30
-namespace ns_CreateNS_NiPSysRotationModifier_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysRotationModifier_CreateObject();
 
@@ -492,7 +487,6 @@ void CreateNS_NiPSysRotationModifier_Create(void)
     NiPSysRotationModifier_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysRotationModifier_Create
 
 // @f4 0x141c78c50
 namespace ns_NiPSysRotationModifier_scalar_deleting_dtor {
@@ -540,7 +534,6 @@ const NiRTTI* NiPSysRotationModifier::GetRTTI() const
 }   // namespace ns_NiPSysRotationModifier_GetRTTI
 
 // @f4 0x142af3c50
-namespace ns_init_NiPSysRotationModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysRotationModifier_ms_RTTI;
@@ -552,4 +545,3 @@ void init_NiPSysRotationModifier_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysRotationModifier_ms_RTTI, "NiPSysRotationModifier", &NiPSysModifier_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysRotationModifier_ms_RTTI

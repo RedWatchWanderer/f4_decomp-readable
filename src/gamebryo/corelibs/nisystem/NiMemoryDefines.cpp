@@ -1153,7 +1153,6 @@ uint64_t std_char_traits_wchar_t_length(const uint16_t* text)
 }   // namespace ns_std_char_traits_wchar_t_length
 
 // @f4 0x141b3c0c0
-namespace ns_std_Tree_lower_bound_wchar_t {
 void* std_Tree_Lbound_wchar_t(void* object, void* key);
 
 // src: reasoned; stores std_Tree_Lbound_wchar_t's result in *result and returns result. Name unknown.
@@ -1162,7 +1161,6 @@ void** std_Tree_lower_bound_wchar_t(void* object, void** result, void* key)
     *result = std_Tree_Lbound_wchar_t(object, key);
     return result;
 }
-}   // namespace ns_std_Tree_lower_bound_wchar_t
 
 // @f4 0x141b3c1c0
 namespace ns_SleepWithTimerPeriod {
@@ -1667,7 +1665,6 @@ void StartAddress_helper_16(Object* apThis, Arg1* apArg1)
 }   // namespace ns_StartAddress_helper_16
 
 // @f4 0x141b3c810
-namespace ns_libpadDeviceLock_caller_2 {
 uint32_t libpadDeviceLock();
 void libpadDeviceUnlock();
 void StartAddress_helper_16(void*, void*);
@@ -1679,7 +1676,6 @@ void libpadDeviceLock_caller_2(void* object, void* object2)
         libpadDeviceUnlock();
     }
 }
-}   // namespace ns_libpadDeviceLock_caller_2
 
 // @f4 0x141b3c850
 namespace ns_setTimerResolution {

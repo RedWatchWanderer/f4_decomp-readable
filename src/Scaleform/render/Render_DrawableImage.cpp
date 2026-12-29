@@ -1572,7 +1572,6 @@ bool Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_HitTest(Render::DI
 }   // namespace ns_Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_HitTest
 
 // @f4 0x1422d1820
-namespace ns_Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_Merge {
 // src: PC_PDB_2019 0x1422d1820 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t Scaleform_Render_DICommand_Merge_vftable[];
@@ -1594,7 +1593,6 @@ bool Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_Merge(uint8_t* sel
         return allocCommandFromPage != 0;
     }
 }
-}   // namespace ns_Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_Merge
 
 // @f4 0x1422d1890
 namespace ns_Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_Noise {
@@ -5827,7 +5825,6 @@ template class DICommand_SourceRectImpl<DICommand_Threshold>;
 }   // namespace ns_Scaleform_Render_DICommand_SourceRectImpl_ctor_DICommand_Threshold_DrawableImage
 
 // @f4 0x1422d3a50
-namespace ns_Scaleform_Ptr_Scaleform_Render_DICommandQueue_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_DICommandQueue_ctor(ObjectSlot* slot, void* replacement)
@@ -5837,7 +5834,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_DICommandQueue_ctor(ObjectSlot* slot,
     slot->object = replacement;
     return slot;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_DICommandQueue_ctor
 
 // @f4 0x1422d3ab0
 namespace ns_Scaleform_Ptr_Scaleform_Render_DrawableImage_ctor {
@@ -5883,7 +5879,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_DrawableImage_ctor_2(ObjectSlot* slot
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_DrawableImage_ctor_2
 
 // @f4 0x1422d3b60
-namespace ns_Scaleform_Ptr_Scaleform_Render_Filter_ctor_Render_DrawableImage {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_Filter_ctor_Render_DrawableImage(ObjectSlot* destination, ObjectSlot* source)
@@ -5894,10 +5889,8 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_Filter_ctor_Render_DrawableImage(Obje
     destination->object = source->object;
     return destination;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Filter_ctor_Render_DrawableImage
 
 // @f4 0x1422d3ba0
-namespace ns_Scaleform_Ptr_Scaleform_Render_Filter_ctor_Render_DrawableImage_2 {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_Filter_ctor_Render_DrawableImage_2(ObjectSlot* slot, void* replacement)
@@ -5907,7 +5900,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_Filter_ctor_Render_DrawableImage_2(Ob
     slot->object = replacement;
     return slot;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Filter_ctor_Render_DrawableImage_2
 
 // @f4 0x1422d3be0
 namespace ns_Scaleform_Ptr_Scaleform_Render_ImageBase_ctor_Render_DrawableImage_2 {
@@ -9387,7 +9379,6 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_DrawableImageContext(void* apA
 }   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_DrawableImageContext
 
 // @f4 0x1422d7500
-namespace ns_Scaleform_Render_ContextImpl_Context_scalar_deleting_dtor {
 void operator_delete_BGSAIWorldLocation(void*);
 void Scaleform_Render_ContextImpl_Context_dtor(void*, int);
 
@@ -9400,7 +9391,6 @@ void* Scaleform_Render_ContextImpl_Context_scalar_deleting_dtor(void* apArg1, in
     }
     return apArg1;
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_Context_scalar_deleting_dtor
 
 // @f4 0x1422d7530
 namespace ns_Scaleform_Render_DICommand_scalar_deleting_dtor {
@@ -9959,7 +9949,6 @@ void* Scaleform_Render_DICommand_Noise_scalar_deleting_dtor(Object* apArg1, int 
 }   // namespace ns_Scaleform_Render_DICommand_Noise_scalar_deleting_dtor
 
 // @f4 0x1422d7b70
-namespace ns_Scaleform_Render_DICommand_PaletteMap_scalar_deleting_dtor {
 void operator_delete_BGSAIWorldLocation(void*);
 void Scaleform_Render_DICommand_PaletteMap_dtor(void*, int);
 
@@ -9972,7 +9961,6 @@ void* Scaleform_Render_DICommand_PaletteMap_scalar_deleting_dtor(void* apArg1, i
     }
     return apArg1;
 }
-}   // namespace ns_Scaleform_Render_DICommand_PaletteMap_scalar_deleting_dtor
 
 // @f4 0x1422d7ba0
 namespace ns_Scaleform_Render_DICommand_PerlinNoise_scalar_deleting_dtor {
@@ -10361,34 +10349,26 @@ void Scaleform_Ptr_Scaleform_Render_ImageBase_Clear(Object* apArg1)
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_ImageBase_Clear
 
 // @f4 0x1422d8a60
-namespace ns_Scaleform_Render_DrawableImage_Decode {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_DrawableImage_Decode()
 {
     return false;
 }
-}   // namespace ns_Scaleform_Render_DrawableImage_Decode
 
 // @f4 0x1422d8a70
-namespace ns_Scaleform_ConstructorMov_Scaleform_Render_TreeRoot_Destruct {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_ConstructorMov_Scaleform_Render_TreeRoot_Destruct() {
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_TreeRoot_Destruct
 
 // @f4 0x1422d8a80
-namespace ns_Scaleform_ConstructorMov_Scaleform_Render_TreeRoot_DestructArray {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_ConstructorMov_Scaleform_Render_TreeRoot_DestructArray() {
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_TreeRoot_DestructArray
 
 // @f4 0x1422d9190
-namespace ns_Scaleform_Render_DICommand_CopyPixels_Execute {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_DICommand_CopyPixels_Execute() {
 }
-}   // namespace ns_Scaleform_Render_DICommand_CopyPixels_Execute
 
 // @f4 0x1422d91a0
 namespace ns_Scaleform_Render_DestroyDrawableImageThreadCommand_Execute {
@@ -10422,81 +10402,59 @@ void Scaleform_Render_DestroyDrawableImageThreadCommand_Execute(Scaleform::Rende
 }   // namespace ns_Scaleform_Render_DestroyDrawableImageThreadCommand_Execute
 
 // @f4 0x1422d91c0
-namespace ns_Scaleform_Render_DICommand_ExecuteDiscard {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_DICommand_ExecuteDiscard() {
 }
-}   // namespace ns_Scaleform_Render_DICommand_ExecuteDiscard
 
 // @f4 0x1422d91d0
-namespace ns_Scaleform_Render_DICommand_ExecuteHW {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_DICommand_ExecuteHW() {
 }
-}   // namespace ns_Scaleform_Render_DICommand_ExecuteHW
 
 // @f4 0x1422d91e0
-namespace ns_Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWCopyAction_DICommand_ApplyFilter {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWCopyAction_DICommand_ApplyFilter() {
 }
-}   // namespace ns_Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWCopyAction_DICommand_ApplyFilter
 
 // @f4 0x1422d91f0
-namespace ns_Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWCopyAction_DICommand_ColorTransform {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWCopyAction_DICommand_ColorTransform() {
 }
-}   // namespace ns_Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWCopyAction_DICommand_ColorTransform
 
 // @f4 0x1422d9200
-namespace ns_Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWCopyAction_DICommand_Compare {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWCopyAction_DICommand_Compare() {
 }
-}   // namespace ns_Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWCopyAction_DICommand_Compare
 
 // @f4 0x1422d9210
-namespace ns_Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWCopyAction_DICommand_CopyChannel {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWCopyAction_DICommand_CopyChannel() {
 }
-}   // namespace ns_Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWCopyAction_DICommand_CopyChannel
 
 // @f4 0x1422d9220
-namespace ns_Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWCopyAction_DICommand_CopyPixels {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWCopyAction_DICommand_CopyPixels() {
 }
-}   // namespace ns_Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWCopyAction_DICommand_CopyPixels
 
 // @f4 0x1422d9230
-namespace ns_Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWCopyAction_DICommand_Merge {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWCopyAction_DICommand_Merge() {
 }
-}   // namespace ns_Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWCopyAction_DICommand_Merge
 
 // @f4 0x1422d9240
-namespace ns_Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWCopyAction_DICommand_PaletteMap {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWCopyAction_DICommand_PaletteMap() {
 }
-}   // namespace ns_Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWCopyAction_DICommand_PaletteMap
 
 // @f4 0x1422d9250
-namespace ns_Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWCopyAction_DICommand_Scroll {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWCopyAction_DICommand_Scroll() {
 }
-}   // namespace ns_Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWCopyAction_DICommand_Scroll
 
 // @f4 0x1422d9260
-namespace ns_Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWCopyAction_DICommand_Threshold {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWCopyAction_DICommand_Threshold() {
 }
-}   // namespace ns_Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWCopyAction_DICommand_Threshold
 
 // @f4 0x1422d9270
 namespace ns_Scaleform_Render_DICommand_SourceRectImpl_ExecuteHWGetImages_DICommand_ApplyFilter {
@@ -11450,19 +11408,15 @@ void Scaleform_Render_DrawableImageContext_ExecuteNextCapture(Holder* holder, vo
 }   // namespace ns_Scaleform_Render_DrawableImageContext_ExecuteNextCapture
 
 // @f4 0x1422d97a0
-namespace ns_Scaleform_Render_DICommand_ExecuteSW {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_DICommand_ExecuteSW() {
 }
-}   // namespace ns_Scaleform_Render_DICommand_ExecuteSW
 
 // @f4 0x1422d9a30
-namespace ns_Scaleform_Render_DrawableImage_GetAsImage {
 void* Scaleform_Render_DrawableImage_GetAsImage(void* value)
 {
     return value;
 }
-}   // namespace ns_Scaleform_Render_DrawableImage_GetAsImage
 
 // @f4 0x1422d9a40
 namespace ns_Scaleform_Render_DICommand_ApplyFilter_GetCPUCaps {
@@ -11478,13 +11432,11 @@ int BGSActionData::Scaleform_Render_DICommand_ApplyFilter_GetCPUCaps() {
 }   // namespace ns_Scaleform_Render_DICommand_ApplyFilter_GetCPUCaps
 
 // @f4 0x1422d9a50
-namespace ns_Scaleform_Render_DICommand_Clear_GetCPUCaps {
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int Scaleform_Render_DICommand_Clear_GetCPUCaps()
 {
     return 1;
 }
-}   // namespace ns_Scaleform_Render_DICommand_Clear_GetCPUCaps
 
 // @f4 0x1422d9a60
 namespace ns_Scaleform_Render_DICommand_ColorTransform_GetCPUCaps {
@@ -11513,31 +11465,25 @@ unsigned Scaleform::Render::DICommand_ColorTransform::GetCPUCaps() const {
 }   // namespace ns_Scaleform_Render_DICommand_ColorTransform_GetCPUCaps
 
 // @f4 0x1422d9a70
-namespace ns_Scaleform_Render_DICommand_Compare_GetCPUCaps {
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int Scaleform_Render_DICommand_Compare_GetCPUCaps()
 {
     return 1;
 }
-}   // namespace ns_Scaleform_Render_DICommand_Compare_GetCPUCaps
 
 // @f4 0x1422d9a80
-namespace ns_Scaleform_Render_DICommand_CopyChannel_GetCPUCaps {
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int Scaleform_Render_DICommand_CopyChannel_GetCPUCaps()
 {
     return 1;
 }
-}   // namespace ns_Scaleform_Render_DICommand_CopyChannel_GetCPUCaps
 
 // @f4 0x1422d9a90
-namespace ns_Scaleform_Render_DICommand_CopyPixels_GetCPUCaps {
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int Scaleform_Render_DICommand_CopyPixels_GetCPUCaps()
 {
     return 1;
 }
-}   // namespace ns_Scaleform_Render_DICommand_CopyPixels_GetCPUCaps
 
 // @f4 0x1422d9aa0
 namespace ns_Scaleform_Render_DICommand_CreateTexture_GetCPUCaps {
@@ -11566,22 +11512,18 @@ int BGSActionData::Scaleform_Render_DICommand_Draw_GetCPUCaps() {
 }   // namespace ns_Scaleform_Render_DICommand_Draw_GetCPUCaps
 
 // @f4 0x1422d9ac0
-namespace ns_Scaleform_Render_DICommand_FillRect_GetCPUCaps {
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int Scaleform_Render_DICommand_FillRect_GetCPUCaps()
 {
     return 1;
 }
-}   // namespace ns_Scaleform_Render_DICommand_FillRect_GetCPUCaps
 
 // @f4 0x1422d9ad0
-namespace ns_Scaleform_Render_DICommand_FloodFill_GetCPUCaps {
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int Scaleform_Render_DICommand_FloodFill_GetCPUCaps()
 {
     return 1;
 }
-}   // namespace ns_Scaleform_Render_DICommand_FloodFill_GetCPUCaps
 
 // @f4 0x1422d9ae0
 namespace ns_Scaleform_Render_DICommand_GetColorBoundsRect_GetCPUCaps {
@@ -11625,115 +11567,91 @@ unsigned int Scaleform::Render::DICommand_HitTest::GetCPUCaps() const
 }   // namespace ns_Scaleform_Render_DICommand_GetPixels_GetCPUCaps
 
 // @f4 0x1422d9b10
-namespace ns_Scaleform_Render_DICommand_Histogram_GetCPUCaps {
 // src: PC_PDB_2019 0x1422d9b10
 // Returns the CPU capability mask (constant for this build).
 unsigned int Scaleform_Render_DICommand_Histogram_GetCPUCaps()
 {
     return 0x31u;
 }
-}   // namespace ns_Scaleform_Render_DICommand_Histogram_GetCPUCaps
 
 // @f4 0x1422d9b20
-namespace ns_Scaleform_Render_DICommand_HitTest_GetCPUCaps {
 // src: PC_PDB_2019 0x1422d9b20
 // Scaleform::Render::DICommand_Noise::GetCPUCaps() const
 unsigned int Scaleform_Render_DICommand_HitTest_GetCPUCaps()
 {
     return 0x31u;
 }
-}   // namespace ns_Scaleform_Render_DICommand_HitTest_GetCPUCaps
 
 // @f4 0x1422d9b30
-namespace ns_Scaleform_Render_DICommand_Merge_GetCPUCaps {
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int Scaleform_Render_DICommand_Merge_GetCPUCaps()
 {
     return 1;
 }
-}   // namespace ns_Scaleform_Render_DICommand_Merge_GetCPUCaps
 
 // @f4 0x1422d9b40
-namespace ns_Scaleform_Render_DICommand_Noise_GetCPUCaps {
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int Scaleform_Render_DICommand_Noise_GetCPUCaps()
 {
     return 1;
 }
-}   // namespace ns_Scaleform_Render_DICommand_Noise_GetCPUCaps
 
 // @f4 0x1422d9b50
-namespace ns_Scaleform_Render_DICommand_PaletteMap_GetCPUCaps {
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int Scaleform_Render_DICommand_PaletteMap_GetCPUCaps()
 {
     return 1;
 }
-}   // namespace ns_Scaleform_Render_DICommand_PaletteMap_GetCPUCaps
 
 // @f4 0x1422d9b60
-namespace ns_Scaleform_Render_DICommand_PerlinNoise_GetCPUCaps {
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int Scaleform_Render_DICommand_PerlinNoise_GetCPUCaps()
 {
     return 1;
 }
-}   // namespace ns_Scaleform_Render_DICommand_PerlinNoise_GetCPUCaps
 
 // @f4 0x1422d9b70
-namespace ns_Scaleform_Render_DICommand_PixelDissolve_GetCPUCaps {
 // src: PC_PDB_2019 0x1422d9b70
 // Returns the CPU capability mask reported by the pixel-dissolve draw command.
 unsigned int Scaleform_Render_DICommand_PixelDissolve_GetCPUCaps()
 {
     return 0x11u;
 }
-}   // namespace ns_Scaleform_Render_DICommand_PixelDissolve_GetCPUCaps
 
 // @f4 0x1422d9b80
-namespace ns_Scaleform_Render_DICommand_Scroll_GetCPUCaps {
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int Scaleform_Render_DICommand_Scroll_GetCPUCaps()
 {
     return 1;
 }
-}   // namespace ns_Scaleform_Render_DICommand_Scroll_GetCPUCaps
 
 // @f4 0x1422d9b90
-namespace ns_Scaleform_Render_DICommand_SetPixel32_GetCPUCaps {
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int Scaleform_Render_DICommand_SetPixel32_GetCPUCaps()
 {
     return 1;
 }
-}   // namespace ns_Scaleform_Render_DICommand_SetPixel32_GetCPUCaps
 
 // @f4 0x1422d9ba0
-namespace ns_Scaleform_Render_DICommand_SetPixels_GetCPUCaps {
 // Scaleform::Render::DICommand_Threshold::GetCPUCaps
 // Returns the CPU capability mask reported to the Scaleform renderer.
 unsigned int Scaleform_Render_DICommand_SetPixels_GetCPUCaps() // src: PC_PDB_2019 0x1422d9ba0
 {
     return 0x11;
 }
-}   // namespace ns_Scaleform_Render_DICommand_SetPixels_GetCPUCaps
 
 // @f4 0x1422d9bb0
-namespace ns_Scaleform_Render_DICommand_Threshold_GetCPUCaps {
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int Scaleform_Render_DICommand_Threshold_GetCPUCaps()
 {
     return 1;
 }
-}   // namespace ns_Scaleform_Render_DICommand_Threshold_GetCPUCaps
 
 // @f4 0x1422d9bc0
-namespace ns_Scaleform_ArrayDataBase_GetCapacity_TreeRoot {
 uint64_t Scaleform_ArrayDataBase_GetCapacity_TreeRoot(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_TreeRoot
 
 // @f4 0x1422d9d40
 namespace ns_Scaleform_Render_DrawableImage_GetFormat {
@@ -11794,13 +11712,11 @@ unsigned int DrawableImage::GetMipmapCount() const
 }   // namespace ns_Scaleform_Render_DrawableImage_GetImageType
 
 // @f4 0x1422d9d70
-namespace ns_Scaleform_Render_DrawableImage_GetMipmapCount {
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int Scaleform_Render_DrawableImage_GetMipmapCount()
 {
     return 1;
 }
-}   // namespace ns_Scaleform_Render_DrawableImage_GetMipmapCount
 
 // @f4 0x1422d9ef0
 namespace ns_Scaleform_Render_DrawableImage_GetPixel {
@@ -11880,103 +11796,81 @@ void* Scaleform_Render_DrawableImage_GetRenderTarget(Object* apArg1)
 }   // namespace ns_Scaleform_Render_DrawableImage_GetRenderTarget
 
 // @f4 0x1422da150
-namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_ApplyFilter {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_ApplyFilter()
 {
     return false;
 }
-}   // namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_ApplyFilter
 
 // @f4 0x1422da160
-namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_ColorTransform {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_ColorTransform()
 {
     return false;
 }
-}   // namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_ColorTransform
 
 // @f4 0x1422da170
-namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_Compare {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_Compare()
 {
     return false;
 }
-}   // namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_Compare
 
 // @f4 0x1422da180
-namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_CopyChannel {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_CopyChannel()
 {
     return false;
 }
-}   // namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_CopyChannel
 
 // @f4 0x1422da190
-namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_CopyPixels {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_CopyPixels()
 {
     return false;
 }
-}   // namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_CopyPixels
 
 // @f4 0x1422da1a0
-namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_Merge {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_Merge()
 {
     return false;
 }
-}   // namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_Merge
 
 // @f4 0x1422da1b0
-namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_PaletteMap {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_PaletteMap()
 {
     return false;
 }
-}   // namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_PaletteMap
 
 // @f4 0x1422da1c0
-namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_Scroll {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_Scroll()
 {
     return false;
 }
-}   // namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_Scroll
 
 // @f4 0x1422da1d0
-namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_Threshold {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_Threshold()
 {
     return false;
 }
-}   // namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_Threshold
 
 // @f4 0x1422da1e0
-namespace ns_Scaleform_Render_DICommand_ApplyFilter_GetRequireSourceRead {
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_DICommand_ApplyFilter_GetRequireSourceRead()
 {
     return false;
 }
-}   // namespace ns_Scaleform_Render_DICommand_ApplyFilter_GetRequireSourceRead
 
 // @f4 0x1422da1f0
-namespace ns_Scaleform_Render_DICommand_ColorTransform_GetRequireSourceRead {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_Render_DICommand_ColorTransform_GetRequireSourceRead()
 {
     return true;
 }
-}   // namespace ns_Scaleform_Render_DICommand_ColorTransform_GetRequireSourceRead
 
 // @f4 0x1422da200
 namespace ns_Scaleform_Render_DICommand_Compare_GetRequireSourceRead {
@@ -12038,31 +11932,25 @@ bool DICommand_Compare::GetRequireSourceRead() const
 }   // namespace ns_Scaleform_Render_DICommand_Compare_GetRequireSourceRead
 
 // @f4 0x1422da220
-namespace ns_Scaleform_Render_DICommand_CopyChannel_GetRequireSourceRead {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_Render_DICommand_CopyChannel_GetRequireSourceRead()
 {
     return true;
 }
-}   // namespace ns_Scaleform_Render_DICommand_CopyChannel_GetRequireSourceRead
 
 // @f4 0x1422da230
-namespace ns_Scaleform_Render_DICommand_CopyPixels_GetRequireSourceRead {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_Render_DICommand_CopyPixels_GetRequireSourceRead()
 {
     return true;
 }
-}   // namespace ns_Scaleform_Render_DICommand_CopyPixels_GetRequireSourceRead
 
 // @f4 0x1422da240
-namespace ns_Scaleform_Render_DICommand_Merge_GetRequireSourceRead {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_Render_DICommand_Merge_GetRequireSourceRead()
 {
     return true;
 }
-}   // namespace ns_Scaleform_Render_DICommand_Merge_GetRequireSourceRead
 
 // @f4 0x1422da250
 namespace ns_Scaleform_Render_DICommand_PaletteMap_GetRequireSourceRead {
@@ -12083,13 +11971,11 @@ bool Scaleform_Render_DICommand_PaletteMap_GetRequireSourceRead(Object* apArg1)
 }   // namespace ns_Scaleform_Render_DICommand_PaletteMap_GetRequireSourceRead
 
 // @f4 0x1422da260
-namespace ns_Scaleform_Render_DICommand_Scroll_GetRequireSourceRead {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_Render_DICommand_Scroll_GetRequireSourceRead()
 {
     return true;
 }
-}   // namespace ns_Scaleform_Render_DICommand_Scroll_GetRequireSourceRead
 
 // @f4 0x1422da270
 namespace ns_Scaleform_Render_DICommand_Threshold_GetRequireSourceRead {
@@ -12210,13 +12096,11 @@ template<> unsigned int DICommandImpl<DICommand_FillRect,DICommand>::GetSize() c
 }   // namespace ns_Scaleform_Render_DICommandImpl_GetSize_DICommand_FillRect
 
 // @f4 0x1422da2d0
-namespace ns_Scaleform_Render_DICommandImpl_GetSize_DICommand_FloodFill {
 // Size in bytes of a DICommand_GetPixel32 command record.
 unsigned int Scaleform_Render_DICommandImpl_GetSize_DICommand_FloodFill()
 {
     return 0x20u;
 }
-}   // namespace ns_Scaleform_Render_DICommandImpl_GetSize_DICommand_FloodFill
 
 // @f4 0x1422da2e0
 namespace ns_Scaleform_Render_DICommandImpl_GetSize_DICommand_GetColorBoundsRect {
@@ -12229,25 +12113,20 @@ template<> unsigned int DICommandImpl<DICommand_GetColorBoundsRect,DICommand>::G
 }   // namespace ns_Scaleform_Render_DICommandImpl_GetSize_DICommand_GetColorBoundsRect
 
 // @f4 0x1422da2f0
-namespace ns_Scaleform_Render_DICommandImpl_GetSize_DICommand_GetPixel32 {
 // Scaleform_Render_DICommandImpl_GetSize_DICommand_GetPixel32: returns the fixed size of the command record.
 // src: PC_PDB_2019 0x1422da2f0
 unsigned int Scaleform_Render_DICommandImpl_GetSize_DICommand_GetPixel32()
 {
     return 0x20;
 }
-}   // namespace ns_Scaleform_Render_DICommandImpl_GetSize_DICommand_GetPixel32
 
 // @f4 0x1422da300
-namespace ns_Scaleform_Render_DICommandImpl_GetSize_DICommand_GetPixels {
 unsigned int Scaleform_Render_DICommandImpl_GetSize_DICommand_GetPixels()
 {
     return 0x30u;
 }
-}   // namespace ns_Scaleform_Render_DICommandImpl_GetSize_DICommand_GetPixels
 
 // @f4 0x1422da310
-namespace ns_Scaleform_Render_DICommandImpl_GetSize_DICommand_Histogram {
 // Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_Noise,
 // Scaleform::Render::DICommand>::GetSize() const
 // Returns the fixed command size (0x28 bytes).
@@ -12256,24 +12135,19 @@ unsigned int Scaleform_Render_DICommandImpl_GetSize_DICommand_Histogram()
 {
     return 40u;
 }
-}   // namespace ns_Scaleform_Render_DICommandImpl_GetSize_DICommand_Histogram
 
 // @f4 0x1422da320
-namespace ns_Scaleform_Render_DICommandImpl_GetSize_DICommand_HitTest {
 unsigned int Scaleform_Render_DICommandImpl_GetSize_DICommand_HitTest()
 {
     return 0x48u;
 }
-}   // namespace ns_Scaleform_Render_DICommandImpl_GetSize_DICommand_HitTest
 
 // @f4 0x1422da330
-namespace ns_Scaleform_Render_DICommandImpl_GetSize_DICommand_Noise {
 // 6 bytes: mov eax, 0x28; ret. Returns the fixed command size.
 unsigned int Scaleform_Render_DICommandImpl_GetSize_DICommand_Noise()
 {
     return 40u;
 }
-}   // namespace ns_Scaleform_Render_DICommandImpl_GetSize_DICommand_Noise
 
 // @f4 0x1422da340
 namespace ns_Scaleform_Render_DICommandImpl_GetSize_DICommand_PerlinNoise {
@@ -12315,14 +12189,12 @@ unsigned int Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_SetPi
 }   // namespace ns_Scaleform_Render_DICommandImpl_GetSize_DICommand_PixelDissolve
 
 // @f4 0x1422da360
-namespace ns_Scaleform_Render_DICommandImpl_GetSize_DICommand_SetPixel32 {
 // src: PC_PDB_2019 0x1422da360
 // Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_SetPixel32,Scaleform::Render::DICommand>::GetSize() const
 unsigned int Scaleform_Render_DICommandImpl_GetSize_DICommand_SetPixel32()
 {
     return 32u;
 }
-}   // namespace ns_Scaleform_Render_DICommandImpl_GetSize_DICommand_SetPixel32
 
 // @f4 0x1422da370
 namespace ns_Scaleform_Render_DICommandImpl_GetSize_DICommand_SetPixels {
@@ -12335,13 +12207,11 @@ template<> unsigned int DICommand_SourceRectImpl<DICommand_ColorTransform>::GetS
 }   // namespace ns_Scaleform_Render_DICommandImpl_GetSize_DICommand_SetPixels
 
 // @f4 0x1422da380
-namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetSize_DICommand_ApplyFilter {
 // Returns the size reported by the source-rectangle command.
 unsigned int Scaleform_Render_DICommand_SourceRectImpl_GetSize_DICommand_ApplyFilter()
 {
     return 0x38;
 }
-}   // namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetSize_DICommand_ApplyFilter
 
 // @f4 0x1422da390
 namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetSize_DICommand_ColorTransform {
@@ -12365,14 +12235,12 @@ unsigned int DICommand_SourceRectImpl<DICommand_CopyChannel>::GetSize() const {
 }   // namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetSize_DICommand_ColorTransform
 
 // @f4 0x1422da3a0
-namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetSize_DICommand_Compare {
 // Scaleform_Render_DICommand_SourceRectImpl_GetSize_DICommand_Compare: returns the size of a DICommand_SourceRectImpl draw command.
 // src: PC_PDB_2019 0x1422da3a0
 unsigned int Scaleform_Render_DICommand_SourceRectImpl_GetSize_DICommand_Compare()
 {
     return 0x38;
 }
-}   // namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetSize_DICommand_Compare
 
 // @f4 0x1422da3b0
 namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetSize_DICommand_CopyChannel {
@@ -12385,7 +12253,6 @@ template<> unsigned int DICommand_SourceRectImpl<DICommand_Merge>::GetSize() con
 }   // namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetSize_DICommand_CopyChannel
 
 // @f4 0x1422da3c0
-namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetSize_DICommand_CopyPixels {
 // Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_CopyPixels>::GetSize
 // Returns the fixed byte size of this draw-image command (0x48).
 // src: PC_PDB_2019 0x1422da3c0
@@ -12393,7 +12260,6 @@ unsigned int Scaleform_Render_DICommand_SourceRectImpl_GetSize_DICommand_CopyPix
 {
     return 0x48u;
 }
-}   // namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetSize_DICommand_CopyPixels
 
 // @f4 0x1422da3d0
 namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetSize_DICommand_Merge {
@@ -12422,7 +12288,6 @@ template unsigned int DICommand_SourceRectImpl<DICommand_Scroll>::GetSize() cons
 }   // namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetSize_DICommand_Merge
 
 // @f4 0x1422da3e0
-namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetSize_DICommand_PaletteMap {
 // src: PC_PDB_2019 0x1422da3e0
 // Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_PaletteMap>::GetSize() const
 // Virtual accessor returning the (constant) command size.
@@ -12430,7 +12295,6 @@ unsigned int Scaleform_Render_DICommand_SourceRectImpl_GetSize_DICommand_Palette
 {
     return 0x40;
 }
-}   // namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetSize_DICommand_PaletteMap
 
 // @f4 0x1422da3f0
 namespace ns_Scaleform_Render_DICommand_SourceRectImpl_GetSize_DICommand_Scroll {
@@ -12749,44 +12613,35 @@ Scaleform::Render::Texture* Scaleform_Render_DrawableImage_GetTexture(Scaleform:
 }   // namespace ns_Scaleform_Render_DrawableImage_GetTexture
 
 // @f4 0x1422da520
-namespace ns_Scaleform_Render_DICommand_ApplyFilter_GetType {
 // Fixed result: always reports four.
 int Scaleform_Render_DICommand_ApplyFilter_GetType()
 {
     return 4;
 }
-}   // namespace ns_Scaleform_Render_DICommand_ApplyFilter_GetType
 
 // @f4 0x1422da530
-namespace ns_Scaleform_Render_DICommand_Clear_GetType {
 // src: RTTI, NiColorInterpolator, virtual function slot 63.
 int Scaleform_Render_DICommand_Clear_GetType()
 {
     return 3;
 }
-}   // namespace ns_Scaleform_Render_DICommand_Clear_GetType
 
 // @f4 0x1422da540
-namespace ns_Scaleform_Render_DICommand_ColorTransform_GetType {
 // Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
 // a constant accessor returning 8.
 int Scaleform_Render_DICommand_ColorTransform_GetType()
 {
     return 8;
 }
-}   // namespace ns_Scaleform_Render_DICommand_ColorTransform_GetType
 
 // @f4 0x1422da550
-namespace ns_Scaleform_Render_DICommand_Compare_GetType {
 // Returns the command type of a compare command.
 int Scaleform_Render_DICommand_Compare_GetType()
 {
     return 9;
 }
-}   // namespace ns_Scaleform_Render_DICommand_Compare_GetType
 
 // @f4 0x1422da560
-namespace ns_Scaleform_Render_DICommand_CopyChannel_GetType {
 // src: PC_PDB_2019 0x1422da560
 // Scaleform::Render::DICommand_CreateTexture::GetType() const
 // Returns the DICommandType constant for a texture-creation command.
@@ -12794,7 +12649,6 @@ unsigned int Scaleform_Render_DICommand_CopyChannel_GetType()
 {
     return 6u;
 }
-}   // namespace ns_Scaleform_Render_DICommand_CopyChannel_GetType
 
 // @f4 0x1422da570
 namespace ns_Scaleform_Render_DICommand_CopyPixels_GetType {
@@ -12807,7 +12661,6 @@ DICommandType DICommand_CopyPixels::GetType() const { return CopyPixels; }
 }   // namespace ns_Scaleform_Render_DICommand_CopyPixels_GetType
 
 // @f4 0x1422da580
-namespace ns_Scaleform_Render_DICommand_CreateTexture_GetType {
 // Scaleform_Render_DICommand_CreateTexture_GetType: 6 bytes, original name
 // Scaleform::Render::DICommand_FillRect::GetType (PC_PDB_2019 0x1422da580).
 // Returns the DICommandType enum value for a filled-rectangle command.
@@ -12815,7 +12668,6 @@ int Scaleform_Render_DICommand_CreateTexture_GetType()
 {
     return 2;
 }
-}   // namespace ns_Scaleform_Render_DICommand_CreateTexture_GetType
 
 // @f4 0x1422da590
 namespace ns_Scaleform_Render_DICommand_Draw_GetType {
@@ -12866,14 +12718,12 @@ DICommandType DICommand_GetColorBoundsRect::GetType() const
 }   // namespace ns_Scaleform_Render_DICommand_FillRect_GetType
 
 // @f4 0x1422da5b0
-namespace ns_Scaleform_Render_DICommand_FloodFill_GetType {
 // Scaleform_Render_DICommand_FloodFill_GetType: virtual getter returning the FloodFill command type constant.
 // src: PC_PDB_2019 0x1422da5b0
 int Scaleform_Render_DICommand_FloodFill_GetType()
 {
     return 0xb;
 }
-}   // namespace ns_Scaleform_Render_DICommand_FloodFill_GetType
 
 // @f4 0x1422da5c0
 namespace ns_Scaleform_Render_DICommand_GetColorBoundsRect_GetType {
@@ -12896,16 +12746,13 @@ DICommandType DICommand_GetPixel32::GetType() const { return GetPixel32; }
 }   // namespace ns_Scaleform_Render_DICommand_GetPixel32_GetType
 
 // @f4 0x1422da5e0
-namespace ns_Scaleform_Render_DICommand_GetPixels_GetType {
 // Returns the DICommandType value 14 (DICommand_HitTest's command type).
 int Scaleform_Render_DICommand_GetPixels_GetType()
 {
     return 14;
 }
-}   // namespace ns_Scaleform_Render_DICommand_GetPixels_GetType
 
 // @f4 0x1422da5f0
-namespace ns_Scaleform_Render_DICommand_Histogram_GetType {
 // Scaleform::Render::DICommand_Histogram::GetType
 // Returns the Histogram command type (DICommandType value 15).
 // src: PC_PDB_2019 0x1422da5f0
@@ -12913,17 +12760,14 @@ int Scaleform_Render_DICommand_Histogram_GetType()
 {
     return 15;
 }
-}   // namespace ns_Scaleform_Render_DICommand_Histogram_GetType
 
 // @f4 0x1422da600
-namespace ns_Scaleform_Render_DICommand_HitTest_GetType {
 // Scaleform::Render::DICommand_Noise::GetType returns the DICommandType
 // constant for the noise draw command (value 0x10).
 int Scaleform_Render_DICommand_HitTest_GetType()
 {
     return 0x10;
 }
-}   // namespace ns_Scaleform_Render_DICommand_HitTest_GetType
 
 // @f4 0x1422da610
 namespace ns_Scaleform_Render_DICommand_Merge_GetType {
@@ -13668,7 +13512,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_ArrayData_Resize_TreeRoot
 
 // @f4 0x1422db9b0
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TreeRoot {
 extern "C" void Scaleform_ArrayDataBase_Reserve_TreeRoot(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -13681,7 +13524,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
     }
     self->size = newSize;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TreeRoot
 
 // @f4 0x1422dc0f0
 namespace ns_Scaleform_Render_DrawableImage_TextureLost {
@@ -14080,7 +13922,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_Render_DrawableImage()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_DrawableImage
 
 // @f4 0x142b24170
-namespace ns_init_Scaleform_Render_Matrix4x4_float_Identity_Render_DrawableImage {
 extern Matrix Scaleform_Render_Matrix4x4_float_Identity;
 
 // Sets the global matrix at 0x1465819b0 to the identity.
@@ -14092,4 +13933,3 @@ void init_Scaleform_Render_Matrix4x4_float_Identity_Render_DrawableImage()
     Scaleform_Render_Matrix4x4_float_Identity.m[2][2] = 1.0f;
     Scaleform_Render_Matrix4x4_float_Identity.m[3][3] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix4x4_float_Identity_Render_DrawableImage

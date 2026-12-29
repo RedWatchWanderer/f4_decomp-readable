@@ -272,7 +272,6 @@ void MovementErrorTracker_Read(int64_t *self,int64_t *arStream)
 }   // namespace ns_MovementErrorTracker_Read
 
 // @f4 0x14256ae30
-namespace ns_MovementErrorTracker_IncrementCurrentIndex {
 // Advances the 16-bit counter at +0x32; when it reaches the limit at +0x30 it wraps to 0 and sets the flag at +0x34.
 void MovementErrorTracker_IncrementCurrentIndex(char* object)
 {
@@ -283,7 +282,6 @@ void MovementErrorTracker_IncrementCurrentIndex(char* object)
         counter = 0;
     }
 }
-}   // namespace ns_MovementErrorTracker_IncrementCurrentIndex
 
 // @f4 0x14256ae50
 namespace ns_MovementErrorTracker_WriteFrameBuffer {
@@ -573,7 +571,6 @@ uint32_t BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_Add(Item34Array* arra
 }   // namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_Add
 
 // @f4 0x14256b760
-namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_Add_2 {
 extern void BSTArray_ConstructItems_MovementErrorFrame(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
@@ -587,7 +584,6 @@ uint32_t InsertHeapArrayValueOfSize34(uint8_t* fields, const void* value) {
     }
     return index;
 }
-}   // namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_Add_2
 
 // @f4 0x14256b7d0
 namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_AddUninitialized {
@@ -662,12 +658,10 @@ void BSTArray<MovementErrorFrame, BSTArrayHeapAllocator>::ConstructDefaultItems(
 }   // namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_ConstructDefaultItems
 
 // @f4 0x14256b920
-namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x14256b9a0
 namespace ns_MovementErrorFrame_GetErrorDelta {
@@ -694,7 +688,6 @@ extern "C" void MovementErrorFrame_GetErrorDelta(Src* self, Vec3* out)
 }   // namespace ns_MovementErrorFrame_GetErrorDelta
 
 // @f4 0x14256b9e0
-namespace ns_BSPathingStream_Trait_MovementErrorFrame_Read {
 // src: reasoned name
 
 void MovementErrorFrame_Read(void*, void*);
@@ -704,7 +697,6 @@ bool BSPathingStream_Trait_MovementErrorFrame_Read(char* rcx, char* rdx)
     MovementErrorFrame_Read(rdx, rcx);
     return 1;
 }
-}   // namespace ns_BSPathingStream_Trait_MovementErrorFrame_Read
 
 // @f4 0x14256ba00
 namespace ns_BSPathingStream_Trait_Read_MovementErrorFrame {
@@ -805,7 +797,6 @@ bool MovementErrorFrameArray::SetSize(uint32_t newSize)
 }   // namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x14256bb40
-namespace ns_BSPathingStream_Trait_MovementErrorFrame_Write {
 // src: reasoned name
 
 void MovementErrorFrame_Write(void*, void*);
@@ -815,7 +806,6 @@ bool BSPathingStream_Trait_MovementErrorFrame_Write(char* rcx, char* rdx)
     MovementErrorFrame_Write(rdx, rcx);
     return 1;
 }
-}   // namespace ns_BSPathingStream_Trait_MovementErrorFrame_Write
 
 // @f4 0x14256bb60
 namespace ns_BSPathingStream_Trait_Write_MovementErrorFrame {

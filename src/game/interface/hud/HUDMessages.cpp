@@ -1040,7 +1040,6 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDQuestVaultBoySwfName(LazyArgument
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDQuestVaultBoySwfName
 
 // @f4 0x140a3f0a0
-namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_HasHUDMessagesEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
@@ -1058,7 +1057,6 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HasHUDMessagesEvent(LazyArgument* ar
         BSTSingletonSDMBase_pinstanceS_EventSource_HasHUDMessagesEvent = BSTGlobalEvent_EventSource_HasHUDMessagesEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HasHUDMessagesEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_HasHUDMessagesEvent
 
 // @f4 0x140a3f0d0
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingFeaturedItemVaultBoyEvent {
@@ -4095,7 +4093,6 @@ void BSTGlobalEvent_EventSource_dtor_HUDMessageDisplayDataEvent(RegisteredObject
 }   // namespace ns_BSTGlobalEvent_EventSource_dtor_HUDMessageDisplayDataEvent
 
 // @f4 0x140a428f0
-namespace ns_BSTGlobalEvent_EventSource_dtor_HUDQuestVaultBoySwfName {
 void BSTEventSource_BSTValueRequestEvent_HUDQuestVaultBoySwfName_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDQuestVaultBoySwfName;
@@ -4106,7 +4103,6 @@ void BSTGlobalEvent_EventSource_dtor_HUDQuestVaultBoySwfName(RegisteredObject* s
     self->dispatch = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDQuestVaultBoySwfName = nullptr;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_dtor_HUDQuestVaultBoySwfName
 
 // @f4 0x140a42920
 namespace ns_BSTGlobalEvent_EventSource_BSTValueRequestEvent_HasHUDMessagesEvent_dtor {
@@ -5131,7 +5127,6 @@ OwnedObjectHolder* std_unique_ptr_scalar_deleting_dtor_BSGFxFunctionBase(OwnedOb
 }   // namespace ns_std_unique_ptr_scalar_deleting_dtor_BSGFxFunctionBase
 
 // @f4 0x140a438e0
-namespace ns_HUDMessages_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDMessages_dtor(void*, int);
@@ -5151,7 +5146,6 @@ void* HUDMessages_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_HUDMessages_scalar_deleting_dtor
 
 // @f4 0x140a43940
 namespace ns_ShowHUDMessageEvent_scalar_deleting_dtor {
@@ -10163,7 +10157,6 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 }   // namespace ns_BSTEventSource_ShowingFeaturedItemVaultBoyEvent_UnregisterSink
 
 // @f4 0x142a7aae0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMessages {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMessages();
 int atexit_atonexit(void (*callback)());
@@ -10180,7 +10173,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMes
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMessages);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMessages
 
 // @f4 0x142a7ab10
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDMessages {

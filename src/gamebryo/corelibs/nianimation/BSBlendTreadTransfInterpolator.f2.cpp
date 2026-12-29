@@ -176,7 +176,6 @@ bool BSBlendTreadTransfInterpolator::BlendValues(float fTime, NiObjectNET *pkInt
 #pragma pop_macro("VF")
 
 // @f4 0x142af1060
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSBlendTreadTransfInterpolator {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSBlendTreadTransfInterpolator;
@@ -191,10 +190,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSBlendTreadTransfInterpolator()
 
     ISQRT_ADDITIVE_CONSTANT_BSBlendTreadTransfInterpolator = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSBlendTreadTransfInterpolator
 
 // @f4 0x142af1080
-namespace ns_init_ISQRT_FACTOR_BSBlendTreadTransfInterpolator {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -212,4 +209,3 @@ void init_ISQRT_FACTOR_BSBlendTreadTransfInterpolator()
 
     ISQRT_FACTOR_BSBlendTreadTransfInterpolator = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_BSBlendTreadTransfInterpolator

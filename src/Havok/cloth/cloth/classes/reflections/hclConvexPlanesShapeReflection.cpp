@@ -287,7 +287,6 @@ void init_hclConvexPlanesShapeClass()
 }   // namespace ns_init_hclConvexPlanesShapeClass
 
 // @f4 0x142b0c500
-namespace ns_init_hclConvexPlanesShapeTypeInfo {
 extern const void* hclConvexPlanesShapeTypeInfo;
 extern const void* hclConvexPlanesShapeTypeInfo_m_scopedName;
 extern void (*hclConvexPlanesShapeTypeInfo_m_finishLoadedObjectFunction)();
@@ -310,4 +309,3 @@ void init_hclConvexPlanesShapeTypeInfo()
 	hclConvexPlanesShapeTypeInfo_m_vtable = pResult;
 	hclConvexPlanesShapeTypeInfo_m_size = 0xe0;
 }
-}   // namespace ns_init_hclConvexPlanesShapeTypeInfo

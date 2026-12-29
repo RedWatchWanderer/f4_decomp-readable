@@ -269,7 +269,6 @@ void MovementPlannerAgentNavmeshBounds_Activate(MovementPlannerAgentNavmeshBound
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_Activate
 
 // @f4 0x142549290
-namespace ns_MovementPlannerAgentNavmeshBounds_GetAgentType {
 extern int S4_MovementPlannerAgentNavmeshBounds;
 extern unsigned char typeString_MovementPlannerAgentNavmeshBounds[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -286,7 +285,6 @@ void* MovementPlannerAgentNavmeshBounds_GetAgentType()
     }
     return typeString_MovementPlannerAgentNavmeshBounds;
 }
-}   // namespace ns_MovementPlannerAgentNavmeshBounds_GetAgentType
 
 // @f4 0x1425492f0
 namespace ns_MovementPlannerAgentNavmeshBounds_QClassAgentType {
@@ -309,10 +307,8 @@ void* MovementPlannerAgentNavmeshBounds_QClassAgentType()
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_QClassAgentType
 
 // @f4 0x142549350
-namespace ns_MovementPlannerAgentNavmeshBounds_GetAgentSaveType {
 // Returns a fixed byte-sized constant.
 unsigned char MovementPlannerAgentNavmeshBounds_GetAgentSaveType() { return 15; }
-}   // namespace ns_MovementPlannerAgentNavmeshBounds_GetAgentSaveType
 
 // @f4 0x142549360
 namespace ns_MovementPlannerAgentNavmeshBounds_QClassAgentSaveType {
@@ -394,13 +390,11 @@ void MovementPlannerAgentNavmeshBounds_UpdateSmallDelta(char* base, void* unused
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_UpdateSmallDelta
 
 // @f4 0x1425493f0
-namespace ns_MovementPlannerAgentNavmeshBounds_UpdateLargeDelta {
 class MovementPlannerAgentNavmeshBounds;
 
 void MovementPlannerAgentNavmeshBounds_UpdateLargeDelta(MovementPlannerAgentNavmeshBounds*)
 {
 }
-}   // namespace ns_MovementPlannerAgentNavmeshBounds_UpdateLargeDelta
 
 // @f4 0x142549400
 namespace ns_MovementPlannerAgentNavmeshBounds_SetNewPath {
@@ -922,7 +916,6 @@ void BSTSmallArray_VelocityObstacle_ObstaclePolygon_4_Adopt_4(ResourceDescriptor
 }   // namespace ns_BSTSmallArray_VelocityObstacle_ObstaclePolygon_4_Adopt_4
 
 // @f4 0x142549ec0
-namespace ns_BSTSmallArrayHeapAllocator_672_Adopt_672 {
 void BSTSmallArrayHeapAllocatorCore_Adopt(void* target, void* source, uint32_t first, uint32_t second, uint32_t itemSize);
 
 // Calls the shared small-array copy BSTSmallArrayHeapAllocatorCore_Adopt for 0x2A0-byte items, with every other argument passed through.
@@ -930,7 +923,6 @@ void BSTSmallArrayHeapAllocator_672_Adopt_672(void* target, void* source, uint32
 {
     BSTSmallArrayHeapAllocatorCore_Adopt(target, source, first, second, 0x2A0);
 }
-}   // namespace ns_BSTSmallArrayHeapAllocator_672_Adopt_672
 
 // @f4 0x142549ee0
 namespace ns_BSTArray_AppendTo_VelocityObstacle {
@@ -1376,7 +1368,6 @@ NiPoint3AScrapBSTArray* NiPoint3AScrapBSTArray::BSTArray(uint32_t count)
 }   // namespace ns_BSTArray_NiPoint3A_BSScrapArrayAllocator_ctor
 
 // @f4 0x14254a410
-namespace ns_BSTArray_ctor_VelocityObstacle {
 void BSTArrayBase_ctor(void* array);  // the array base's constructor
 
 // Sets the first field to 0x80000000 and constructs the array at +0x2A8; returns the object.
@@ -1386,7 +1377,6 @@ char* BSTArray_ctor_VelocityObstacle(char* object)
     BSTArrayBase_ctor(object + 0x2A8);
     return object;
 }
-}   // namespace ns_BSTArray_ctor_VelocityObstacle
 
 // @f4 0x14254a460
 namespace ns_BSTSmallArray_VelocityObstacle_ObstaclePolygon_4_ctor {
@@ -1598,12 +1588,10 @@ Item* BSTArray_operator_index_MovementPlannerAgentNavmeshBounds_2(Array* array, 
 }   // namespace ns_BSTArray_operator_index_MovementPlannerAgentNavmeshBounds_2
 
 // @f4 0x14254a890
-namespace ns_BSTArrayConstIterator_VelocityObstacle_ObstaclePolygon_operator_mul {
 __int64 BSTArrayConstIterator_VelocityObstacle_ObstaclePolygon_operator_mul(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_BSTArrayConstIterator_VelocityObstacle_ObstaclePolygon_operator_mul
 
 // @f4 0x14254a8a0
 namespace ns_BSTArrayConstIterator_VelocityObstacle_ObstaclePolygon_operator_inc {
@@ -1961,7 +1949,6 @@ void SlotSmallArray::BSTArray_ConstructDefaultItems_VelocityObstacle_672(uint32_
 }   // namespace ns_BSTArray_ConstructDefaultItems_VelocityObstacle_672
 
 // @f4 0x14254acf0
-namespace ns_BSTDerivedCreator_MovementPlannerAgentNavmeshBounds_MovementAgent_Create {
 // src: reasoned name unknown; kept as the placeholder.
 // Creator slot that allocates a 0x318-byte MovementPlannerAgentNavmeshBounds and constructs it.
 
@@ -1981,7 +1968,6 @@ void* BSTDerivedCreator_MovementPlannerAgentNavmeshBounds_MovementAgent_Create()
         return MovementPlannerAgentNavmeshBounds_ctor(mem);
     return nullptr;
 }
-}   // namespace ns_BSTDerivedCreator_MovementPlannerAgentNavmeshBounds_MovementAgent_Create
 
 // @f4 0x14254ad40
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
@@ -2000,12 +1986,10 @@ void BSTDerivedCreator_Destroy_MovementPlannerAgentNavmeshBounds(void*, Movement
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x14254ad60
-namespace ns_BSTArray_NiPoint3A_BSScrapArrayAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_NiPoint3A_BSScrapArrayAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_NiPoint3A_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x14254ad70
 namespace ns_BSTArray_NiPoint3A_BSScrapArrayAllocator_InitialReserve {
@@ -2269,7 +2253,6 @@ bool BSPathingStream_Trait_Write_VelocityObstacle(BSPathingStreamWrite& arStream
 }   // namespace ns_BSPathingStream_Trait_Write_VelocityObstacle
 
 // @f4 0x14254b170
-namespace ns_BSPathingStream_Trait_VelocityObstacle_ObstaclePolygon_Write {
 // src: reasoned name
 
 void VelocityObstacle_ObstaclePolygon_Write(void*, void*);
@@ -2279,7 +2262,6 @@ bool BSPathingStream_Trait_VelocityObstacle_ObstaclePolygon_Write(char* rcx, cha
     VelocityObstacle_ObstaclePolygon_Write(rdx, rcx);
     return 1;
 }
-}   // namespace ns_BSPathingStream_Trait_VelocityObstacle_ObstaclePolygon_Write
 
 // @f4 0x142b3e820
 namespace ns_init_DEG_15_MovementPlannerAgentNavmeshBounds {
@@ -2294,7 +2276,6 @@ void init_DEG_15_MovementPlannerAgentNavmeshBounds()
 }   // namespace ns_init_DEG_15_MovementPlannerAgentNavmeshBounds
 
 // @f4 0x142b3e840
-namespace ns_init_DEG_1_MovementPlannerAgentNavmeshBounds {
 extern float DEG_TO_RAD_MovementPlannerAgentNavmeshBounds;
 extern float DEG_1_MovementPlannerAgentNavmeshBounds;
 
@@ -2302,7 +2283,6 @@ void init_DEG_1_MovementPlannerAgentNavmeshBounds()
 {
     DEG_1_MovementPlannerAgentNavmeshBounds = DEG_TO_RAD_MovementPlannerAgentNavmeshBounds;
 }
-}   // namespace ns_init_DEG_1_MovementPlannerAgentNavmeshBounds
 
 // @f4 0x142b3e860
 namespace ns_init_DEG_360_MovementPlannerAgentNavmeshBounds {
@@ -2317,7 +2297,6 @@ void init_DEG_360_MovementPlannerAgentNavmeshBounds()
 }   // namespace ns_init_DEG_360_MovementPlannerAgentNavmeshBounds
 
 // @f4 0x142b3e9a0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPlannerAgentNavmeshBounds {
 extern float DEG_15_MovementPlannerAgentNavmeshBounds;
 extern float fMaxAngleToConsiderForwardC_MovementPlannerAgentNavmeshBounds;
 
@@ -2325,7 +2304,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPlannerAgentNav
 {
     fMaxAngleToConsiderForwardC_MovementPlannerAgentNavmeshBounds = DEG_15_MovementPlannerAgentNavmeshBounds;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPlannerAgentNavmeshBounds
 
 // @f4 0x142b3eaa0
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementPlannerAgentNavmeshBounds {
@@ -2339,7 +2317,6 @@ void init_Movement_Constants_fSmallAngleS_MovementPlannerAgentNavmeshBounds()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementPlannerAgentNavmeshBounds
 
 // @f4 0x142b3eac0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementPlannerAgentNavmeshBounds {
 extern float DEG_1_MovementPlannerAgentNavmeshBounds;
 extern float fSmallAngleSpeedS_MovementPlannerAgentNavmeshBounds;
 
@@ -2347,7 +2324,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementPlannerAgentNavmeshBounds
 {
     fSmallAngleSpeedS_MovementPlannerAgentNavmeshBounds = DEG_1_MovementPlannerAgentNavmeshBounds;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementPlannerAgentNavmeshBounds
 
 // @f4 0x142c03a60
 namespace ns_atexit_autoRegisterMovementPlannerAgentNavmeshBounds {
@@ -2363,7 +2339,6 @@ void atexit_autoRegisterMovementPlannerAgentNavmeshBounds()
 }   // namespace ns_atexit_autoRegisterMovementPlannerAgentNavmeshBounds
 
 // @f4 0x142c03a70
-namespace ns_atexit_fNavmeshBoundsActorRadiusMultiplierSC {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2380,7 +2355,6 @@ void DestroyINISetting_fNavmeshBoundsActorRadiusMultiplier_Pathfinding()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fNavmeshBoundsActorRadiusMultiplierSC));
 	Setting_dtor(&fNavmeshBoundsActorRadiusMultiplierSC);
 }
-}   // namespace ns_atexit_fNavmeshBoundsActorRadiusMultiplierSC
 
 // @f4 0x142c03af0
 namespace ns_atexit_MovementPlannerAgentNavmeshBounds_QClassAgentType_typeString {

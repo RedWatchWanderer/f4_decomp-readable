@@ -41,14 +41,12 @@ void cleanupLoadedObjecthkbManualSelectorTransitionEffectInternalState(Object* a
 }   // namespace ns_cleanupLoadedObjecthkbManualSelectorTransitionEffectInternalState
 
 // @f4 0x141de55d0
-namespace ns_getVtablehkbManualSelectorTransitionEffectInternalState {
 extern unsigned char hkbManualSelectorTransitionEffectInternalState_vftable[];
 
 void* getVtablehkbManualSelectorTransitionEffectInternalState()
 {
     return hkbManualSelectorTransitionEffectInternalState_vftable;
 }
-}   // namespace ns_getVtablehkbManualSelectorTransitionEffectInternalState
 
 // @f4 0x141de55e0
 namespace ns_hkbManualSelectorTransitionEffectInternalState_ctor_hkFinishLoadedObjectFlag {
@@ -146,7 +144,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbManualSelectorTransitionEffectInternalState_scalar_deleting_dtor
 
 // @f4 0x142afdc70
-namespace ns_init_hkbManualSelectorTransitionEffectInternalStateClass {
 void hkClass_ctor(void* record, const char* name, void* parent, uint32_t size, void* first, int firstCount, void* second, int secondCount, void* third, int thirdCount, void* fourth, void* fifth, int sixthCount, int flags);
 
 extern char hkbManualSelectorTransitionEffectInternalStateClass;
@@ -158,7 +155,6 @@ void init_hkbManualSelectorTransitionEffectInternalStateClass()
 {
     hkClass_ctor(&hkbManualSelectorTransitionEffectInternalStateClass, "hkbManualSelectorTransitionEffectInternalState", &hkReferencedObjectClass_2, 0x18, 0, 0, 0, 0, &hkbManualSelectorTransitionEffectInternalStateClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbManualSelectorTransitionEffectInternalStateClass
 
 // @f4 0x142afdce0
 namespace ns_init_hkbManualSelectorTransitionEffectInternalStateTypeInfo {

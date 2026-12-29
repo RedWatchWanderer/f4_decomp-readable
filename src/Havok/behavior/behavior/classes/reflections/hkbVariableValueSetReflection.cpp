@@ -37,14 +37,12 @@ void cleanupLoadedObjecthkbVariableValueSet(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbVariableValueSet
 
 // @f4 0x1419b4430
-namespace ns_getVtablehkbVariableValueSet {
 extern unsigned char hkbVariableValueSet_vftable[];
 
 void* getVtablehkbVariableValueSet()
 {
     return hkbVariableValueSet_vftable;
 }
-}   // namespace ns_getVtablehkbVariableValueSet
 
 // @f4 0x1419b4440
 namespace ns_hkArray_hkbVariableValue_hkContainerHeapAllocator_ctor {
@@ -100,7 +98,6 @@ void* hkbVariableValueSet_operator_new_hkbVariableValueSetReflection(unsigned __
 }   // namespace ns_hkbVariableValueSet_operator_new_hkbVariableValueSetReflection
 
 // @f4 0x142ae51c0
-namespace ns_init_hkbVariableValueSetClass {
 extern unsigned char hkbVariableValueSet_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbVariableValueSetClass[];
@@ -111,4 +108,3 @@ void init_hkbVariableValueSetClass()
 {
     hkClass_ctor(hkbVariableValueSetClass, "hkbVariableValueSet", hkReferencedObjectClass_2, 64, 0, 0, 0, 0, hkbVariableValueSet_Members, 3, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkbVariableValueSetClass

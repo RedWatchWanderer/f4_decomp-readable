@@ -204,7 +204,6 @@ void BSLODTriShape::LoadBinary(Stream* stream) {
 }   // namespace ns_BSLODTriShape_LoadBinary
 
 // @f4 0x141bd8990
-namespace ns_BSLODTriShape_LinkObject {
 void NiTriShape_LinkObject();
 
 void BSLODTriShape_LinkObject(void)
@@ -212,10 +211,8 @@ void BSLODTriShape_LinkObject(void)
     NiTriShape_LinkObject();
     return;
 }
-}   // namespace ns_BSLODTriShape_LinkObject
 
 // @f4 0x141bd89a0
-namespace ns_BSLODTriShape_RegisterStreamables {
 void NiTriShape_RegisterStreamables();
 
 void BSLODTriShape_RegisterStreamables(void)
@@ -223,7 +220,6 @@ void BSLODTriShape_RegisterStreamables(void)
     NiTriShape_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSLODTriShape_RegisterStreamables
 
 // @f4 0x141bd89b0
 namespace ns_BSLODTriShape_SaveBinary {
@@ -407,7 +403,6 @@ void BSLODTriShape::SaveBinary(Stream* stream) {
 }   // namespace ns_BSLODTriShape_SaveBinary
 
 // @f4 0x141bd8a00
-namespace ns_BSLODTriShape_IsEqual {
 void NiTriShape_IsEqual();
 
 void BSLODTriShape_IsEqual(void)
@@ -415,7 +410,6 @@ void BSLODTriShape_IsEqual(void)
     NiTriShape_IsEqual();
     return;
 }
-}   // namespace ns_BSLODTriShape_IsEqual
 
 // @f4 0x141bd8a10
 namespace ns_BSLODTriShape_CreateObject {
@@ -536,7 +530,6 @@ int BSLODTriShape_GetStartIndex(const ValueTable* table, uint32_t flags)
 }   // namespace ns_BSLODTriShape_GetStartIndex
 
 // @f4 0x141bd8bd0
-namespace ns_BSLODTriShape_GetRenderableTris {
 void BSLODTriShape_GetNumPrimitivesAtLodMode();
 
 void BSLODTriShape_GetRenderableTris(void)
@@ -544,7 +537,6 @@ void BSLODTriShape_GetRenderableTris(void)
     BSLODTriShape_GetNumPrimitivesAtLodMode();
     return;
 }
-}   // namespace ns_BSLODTriShape_GetRenderableTris
 
 // @f4 0x141bd8be0
 namespace ns_BSLODTriShape_GetRenderable {
@@ -627,7 +619,6 @@ unsigned int BSLODTriShape::GetNumPrimitivesAtLodMode(unsigned int mode) const {
 }   // namespace ns_BSLODTriShape_GetNumPrimitivesAtLodMode
 
 // @f4 0x141bd8d70
-namespace ns_BSLODTriShape_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, unsigned char);
@@ -647,7 +638,6 @@ void* BSLODTriShape_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSLODTriShape_scalar_deleting_dtor
 
 // @f4 0x141bd8dd0
 namespace ns_BSLODTriShape_GetRTTI {
@@ -667,7 +657,6 @@ const NiRTTI* BSLODTriShape::GetRTTI() const
 }   // namespace ns_BSLODTriShape_GetRTTI
 
 // @f4 0x142af0280
-namespace ns_init_BSLODTriShape_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSLODTriShape_ms_RTTI;
@@ -679,4 +668,3 @@ void init_BSLODTriShape_ms_RTTI()
 {
     NiRTTI_ctor(&BSLODTriShape_ms_RTTI, "BSLODTriShape", &NiTriShape_ms_RTTI);
 }
-}   // namespace ns_init_BSLODTriShape_ms_RTTI

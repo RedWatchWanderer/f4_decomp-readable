@@ -349,7 +349,6 @@ int32_t PipboyRadioData::ProcessEvent(const PipboyRadioTuningEvent& event, void*
 }   // namespace ns_PipboyRadioData_ProcessEvent_PipboyRadioTuningEvent
 
 // @f4 0x140c4bee0
-namespace ns_PipboyRadioData_AddStation {
 extern unsigned char PipboyPrimitiveValue_bool_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
@@ -511,4 +510,3 @@ void PipboyRadioData_AddStation(__int64 self, float afFrequency)
     }
     return;
 }
-}   // namespace ns_PipboyRadioData_AddStation

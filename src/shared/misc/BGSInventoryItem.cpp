@@ -802,7 +802,6 @@ BGSInventoryItem::Stack& BGSInventoryItem::Stack::BGSInventoryItem_Stack_operato
 }   // namespace ns_BGSInventoryItem_Stack_operator_assign
 
 // @f4 0x1401a5e80
-namespace ns_BGSInventoryItem_ctor_Stack {
 uint64_t BGSInventoryItem_Stack_MakeDeepCopy(uint64_t, uint64_t);
 
 uint64_t BGSInventoryItem_ctor_Stack(uint64_t self, uint64_t apObject, uint64_t arStack)
@@ -812,7 +811,6 @@ uint64_t BGSInventoryItem_ctor_Stack(uint64_t self, uint64_t apObject, uint64_t 
     BGSInventoryItem_Stack_MakeDeepCopy(arStack, self + 0x8);
     return self;
 }
-}   // namespace ns_BGSInventoryItem_ctor_Stack
 
 // @f4 0x1401a5eb0
 namespace ns_BGSInventoryItem_ctor {
@@ -2199,7 +2197,6 @@ unsigned int BGSInventoryItem::GetEquippedCount() const
 }   // namespace ns_BGSInventoryItem_GetEquippedCount
 
 // @f4 0x1401a6ca0
-namespace ns_BGSInventoryItem_GetEquippedSlots {
 uint64_t BGSInventoryItem_ForEachStack_lambda_5cf4822e(uint64_t, uint64_t);
 
 uint32_t BGSInventoryItem_GetEquippedSlots(uint64_t self, uint64_t arEquipSlotArray)
@@ -2215,7 +2212,6 @@ uint32_t BGSInventoryItem_GetEquippedSlots(uint64_t self, uint64_t arEquipSlotAr
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arEquipSlotArray + 0x18);
     return value4;
 }
-}   // namespace ns_BGSInventoryItem_GetEquippedSlots
 
 // @f4 0x1401a6cd0
 namespace ns_BGSInventoryItem_GetEquippedStackID {
@@ -4309,7 +4305,6 @@ void BGSInventoryItemEvent_RegisterSink(Object* object)
 }   // namespace ns_BGSInventoryItemEvent_RegisterSink
 
 // @f4 0x1401a8a30
-namespace ns_BGSInventoryItemEvent_UnregisterSink {
 struct Object;
 struct Owner;
 Owner* BGSInventoryItemEvent_QEventSource(Object* object);
@@ -4320,7 +4315,6 @@ void BGSInventoryItemEvent_UnregisterSink(Object* object)
 {
     BSTEventSource_BGSInventoryItemEvent_Event_UnregisterSink(BGSInventoryItemEvent_QEventSource(object), object);
 }
-}   // namespace ns_BGSInventoryItemEvent_UnregisterSink
 
 // @f4 0x1401a8a60
 namespace ns_BGSInventoryItemEvent_NotifyOfItemStackUpdated {
@@ -4636,7 +4630,6 @@ bool BGSInventoryItem_lambda_062a408e_operator_call(const uint32_t& key, void* c
 }   // namespace ns_BGSInventoryItem_lambda_062a408e_operator_call
 
 // @f4 0x1401a8f40
-namespace ns_BGSInventoryItem_lambda_d810e933_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
@@ -4649,7 +4642,6 @@ bool BGSInventoryItem_lambda_d810e933_operator_call(const uint32_t& key, void* c
     }
     return false;
 }
-}   // namespace ns_BGSInventoryItem_lambda_d810e933_operator_call
 
 // @f4 0x1401a8fd0
 namespace ns_BGSInventoryItem_lambda_b047d18e_operator_call {
@@ -4697,7 +4689,6 @@ bool BGSInventoryItem_lambda_508a807f_operator_call(void* context, ManagedObject
 }   // namespace ns_BGSInventoryItem_lambda_508a807f_operator_call
 
 // @f4 0x1401a90b0
-namespace ns_BGSInventoryItem_lambda_508a807f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4714,7 +4705,6 @@ bool BGSInventoryItem_lambda_508a807f_helper_func_cdecl(ManagedObject* const& ob
     }
     return true;
 }
-}   // namespace ns_BGSInventoryItem_lambda_508a807f_helper_func_cdecl
 
 // @f4 0x1401a9110
 namespace ns_BGSInventoryItem_lambda_c3acce02_operator_call {
@@ -5827,7 +5817,6 @@ int GetWeightFunctor_operator_call(Self* self, Some* a2)
 }   // namespace ns_GetWeightFunctor_operator_call
 
 // @f4 0x1401aa2c0
-namespace ns_BGSInventoryItem_Stack_scalar_deleting_dtor {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
@@ -5850,7 +5839,6 @@ void* BGSInventoryItem_Stack_scalar_deleting_dtor(void* thisPtr, unsigned int fl
     }
     return thisPtr;
 }
-}   // namespace ns_BGSInventoryItem_Stack_scalar_deleting_dtor
 
 // @f4 0x1401aa330
 namespace ns_BSTArray_Add_BGSInventoryItemEvent {
@@ -6679,7 +6667,6 @@ void* BSTArray_begin_BGSInventoryItemEvent(Owner_1401aaf40* self, void** dst)
 }   // namespace ns_BSTArray_begin_BGSInventoryItemEvent
 
 // @f4 0x1401aaf90
-namespace ns_BSTArray_end_BGSInventoryItemEvent {
 extern "C" uint64_t* BSTArray_end_BGSInventoryItemEvent(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -6693,7 +6680,6 @@ extern "C" uint64_t* BSTArray_end_BGSInventoryItemEvent(SourceStruct* self, uint
 
     return dest;
 }
-}   // namespace ns_BSTArray_end_BGSInventoryItemEvent
 
 // @f4 0x1401aafc0
 namespace ns_std_numeric_limits_unsigned_int_max {
@@ -6729,7 +6715,6 @@ void init_DEG_15_BGSInventoryItem()
 }   // namespace ns_init_DEG_15_BGSInventoryItem
 
 // @f4 0x1429aefd0
-namespace ns_init_DEG_1_BGSInventoryItem {
 extern float DEG_TO_RAD_BGSInventoryItem;
 extern float DEG_1_BGSInventoryItem;
 
@@ -6737,7 +6722,6 @@ void init_DEG_1_BGSInventoryItem()
 {
     DEG_1_BGSInventoryItem = DEG_TO_RAD_BGSInventoryItem;
 }
-}   // namespace ns_init_DEG_1_BGSInventoryItem
 
 // @f4 0x1429aeff0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSInventoryItem {
@@ -6774,7 +6758,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSInventoryItem()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSInventoryItem
 
 // @f4 0x1429af040
-namespace ns_init_Movement_Constants_fSmallAngleS_BGSInventoryItem {
 extern float DEG_1_BGSInventoryItem;
 extern float fSmallAngleS_BGSInventoryItem;
 
@@ -6782,7 +6765,6 @@ void init_Movement_Constants_fSmallAngleS_BGSInventoryItem()
 {
     fSmallAngleS_BGSInventoryItem = DEG_1_BGSInventoryItem;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSInventoryItem
 
 // @f4 0x1429af060
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSInventoryItem {
@@ -6863,7 +6845,6 @@ void ReleaseObjectHandleTable()
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSInventoryItem
 
 // @f4 0x142b59620
-namespace ns_atexit_BGSInventoryItem_InventoryCS {
 struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(_RTL_CRITICAL_SECTION*);
 extern _RTL_CRITICAL_SECTION BGSInventoryItem_InventoryCS;
@@ -6872,7 +6853,6 @@ void atexit_BGSInventoryItem_InventoryCS()
 {
     DeleteCriticalSection(&BGSInventoryItem_InventoryCS);
 }
-}   // namespace ns_atexit_BGSInventoryItem_InventoryCS
 
 // @f4 0x142b59670
 namespace ns_atexit_BGSInventoryItemEvent_anonymous_namespace_QEventSource_evtSource {

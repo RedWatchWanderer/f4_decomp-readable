@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x1428d6360
-namespace ns_ImageSpaceEffectNoise_Gain {
 // src: reasoned name — evaluates the transfer curve.
 float ImageSpaceEffectNoise_Gain(void* unused, float x, float value)
 {
@@ -24,4 +23,3 @@ float ImageSpaceEffectNoise_Gain(void* unused, float x, float value)
     float base = (1.0f - x) * 2.0f;
     return 1.0f - powf(base, exponent) * 0.5f;
 }
-}   // namespace ns_ImageSpaceEffectNoise_Gain

@@ -3417,8 +3417,6 @@ SettingT<INISettingCollection> iSurvivalBumpDownMessageDelayCount("iSurvivalBump
 }   // namespace ns_atexit_iSurvivalBumpDownMessageDelayCount
 
 // @f4 0x142bca230
-namespace ns_atexit_uSaveLoadMessageMinDuration {
 // src: PC_PDB_2019 0x142a7fbe0: uSaveLoadMessageMinDuration. One definition, two functions: its dynamic initializer 0x142a7fbe0 and its atexit
 // destructor 0x142bca230.
 SettingT<INISettingCollection> uSaveLoadMessageMinDuration("uSaveLoadMessageMinDuration:Interface", 1500u);
-}   // namespace ns_atexit_uSaveLoadMessageMinDuration

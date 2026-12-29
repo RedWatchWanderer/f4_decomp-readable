@@ -1328,220 +1328,172 @@ void DynArray::MigrateToDynamic(size_t newCap) {
 }   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_UgcReleaseNote
 
 // @f4 0x1426b0760
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_10 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_10(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_10
 
 // @f4 0x1426b0770
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_10_2 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_10_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_10_2
 
 // @f4 0x1426b0780
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_16 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_16(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_16
 
 // @f4 0x1426b0790
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_16_2 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_16_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_16_2
 
 // @f4 0x1426b07a0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_20 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_20(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_20
 
 // @f4 0x1426b07b0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_20_2 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_20_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_20_2
 
 // @f4 0x1426b07c0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_25 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_25(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_25
 
 // @f4 0x1426b07d0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_25_2 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_25_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_ElementNode_25_2
 
 // @f4 0x1426b07e0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_JsonSubString_10 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_JsonSubString_10(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_JsonSubString_10
 
 // @f4 0x1426b07f0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_JsonSubString_10_2 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_JsonSubString_10_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_JsonSubString_10_2
 
 // @f4 0x1426b0800
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_UgcComment_20 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_UgcComment_20(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_UgcComment_20
 
 // @f4 0x1426b0810
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_UgcComment_20_2 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_UgcComment_20_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_UgcComment_20_2
 
 // @f4 0x1426b09f0
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_ElementNode_10 {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_ElementNode_10()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_ElementNode_10
 
 // @f4 0x1426b0a00
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_ElementNode_16 {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_ElementNode_16()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_ElementNode_16
 
 // @f4 0x1426b0a10
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_ElementNode_20 {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_ElementNode_20()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_ElementNode_20
 
 // @f4 0x1426b0a20
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_ElementNode_25 {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_ElementNode_25()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_ElementNode_25
 
 // @f4 0x1426b0a30
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_FixedString_128 {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_FixedString_128()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_FixedString_128
 
 // @f4 0x1426b0a40
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_JsonSubString_10 {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_JsonSubString_10()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_JsonSubString_10
 
 // @f4 0x1426b0a50
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_VCCS {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_VCCS()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_VCCS
 
 // @f4 0x1426b0a60
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_UgcAuthor {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_UgcAuthor()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_UgcAuthor
 
 // @f4 0x1426b0a70
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_UgcComment {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_UgcComment()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_UgcComment
 
 // @f4 0x1426b0a80
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_UgcContent {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_UgcContent()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_UgcContent
 
 // @f4 0x1426b0a90
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_UgcNotification {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_UgcNotification()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_UgcNotification
 
 // @f4 0x1426b0aa0
-namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_UgcReleaseNote {
 // Always true (a trivial override).
 bool bnet_impl_FixedVector_IsOverflowEnabled_UgcReleaseNote()
 {
     return true;
 }
-}   // namespace ns_bnet_impl_FixedVector_IsOverflowEnabled_UgcReleaseNote
 
 // @f4 0x1426b0ac0
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_10 {
@@ -1640,141 +1592,109 @@ bool TESForm::IsInitialized()
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_UgcComment
 
 // @f4 0x1426b0b20
-namespace ns_bnet_impl_FixedVector_MoveDynamicBuffer_FixedString_16 {
 // Returns the record unchanged; no field is read.
 void* bnet_impl_FixedVector_MoveDynamicBuffer_FixedString_16(void* self)
 {
     return self;
 }
-}   // namespace ns_bnet_impl_FixedVector_MoveDynamicBuffer_FixedString_16
 
 // @f4 0x1426b0b30
-namespace ns_bnet_impl_FixedVector_MoveDynamicBuffer_64_40 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_MoveDynamicBuffer_64_40(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_MoveDynamicBuffer_64_40
 
 // @f4 0x1426b0b40
-namespace ns_bnet_impl_FixedVector_MoveDynamicBuffer_128_16 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_MoveDynamicBuffer_128_16(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_MoveDynamicBuffer_128_16
 
 // @f4 0x1426b0b50
-namespace ns_bnet_impl_FixedVector_MoveDynamicBuffer_MediaImage {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_MoveDynamicBuffer_MediaImage(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_MoveDynamicBuffer_MediaImage
 
 // @f4 0x1426b0b60
-namespace ns_bnet_impl_FixedVector_MoveDynamicBuffer_MediaImageFile {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_MoveDynamicBuffer_MediaImageFile(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_MoveDynamicBuffer_MediaImageFile
 
 // @f4 0x1426b0b70
-namespace ns_bnet_impl_FixedVector_MoveDynamicBuffer_MediaLink {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_MoveDynamicBuffer_MediaLink(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_MoveDynamicBuffer_MediaLink
 
 // @f4 0x1426b0b80
-namespace ns_bnet_impl_FixedVector_MoveDynamicBuffer_VCCS {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_MoveDynamicBuffer_VCCS(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_MoveDynamicBuffer_VCCS
 
 // @f4 0x1426b0b90
-namespace ns_bnet_impl_FixedVector_MoveDynamicBuffer_UgcReleaseNote {
 // Returns the record unchanged; no field is read.
 void* bnet_impl_FixedVector_MoveDynamicBuffer_UgcReleaseNote(void* self)
 {
     return self;
 }
-}   // namespace ns_bnet_impl_FixedVector_MoveDynamicBuffer_UgcReleaseNote
 
 // @f4 0x1426b0ba0
-namespace ns_bnet_impl_FixedVector_MoveDynamicBuffer_Platform {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_MoveDynamicBuffer_Platform(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_MoveDynamicBuffer_Platform
 
 // @f4 0x1426b0d10
-namespace ns_bnet_impl_FixedVector_StaticBuffer_ElementNode_10_1 {
 uintptr_t bnet_impl_FixedVector_StaticBuffer_ElementNode_10_1(uintptr_t rcx, uintptr_t rdx)
 {
     return rcx + (rdx + 4) * 8;
 }
-}   // namespace ns_bnet_impl_FixedVector_StaticBuffer_ElementNode_10_1
 
 // @f4 0x1426b0d20
-namespace ns_bnet_impl_FixedVector_StaticBuffer_ElementNode_10_1_2 {
 uintptr_t bnet_impl_FixedVector_StaticBuffer_ElementNode_10_1_2(uintptr_t rcx, uintptr_t rdx)
 {
     return rcx + (rdx + 4) * 8;
 }
-}   // namespace ns_bnet_impl_FixedVector_StaticBuffer_ElementNode_10_1_2
 
 // @f4 0x1426b0d30
-namespace ns_bnet_impl_FixedVector_StaticBuffer_ElementNode_16 {
 uintptr_t bnet_impl_FixedVector_StaticBuffer_ElementNode_16(uintptr_t rcx, uintptr_t rdx)
 {
     return rcx + (rdx + 4) * 8;
 }
-}   // namespace ns_bnet_impl_FixedVector_StaticBuffer_ElementNode_16
 
 // @f4 0x1426b0d40
-namespace ns_bnet_impl_FixedVector_StaticBuffer_ElementNode_20_1 {
 uintptr_t bnet_impl_FixedVector_StaticBuffer_ElementNode_20_1(uintptr_t rcx, uintptr_t rdx)
 {
     return rcx + (rdx + 4) * 8;
 }
-}   // namespace ns_bnet_impl_FixedVector_StaticBuffer_ElementNode_20_1
 
 // @f4 0x1426b0d50
-namespace ns_bnet_impl_FixedVector_StaticBuffer_ElementNode_20_1_2 {
 uintptr_t bnet_impl_FixedVector_StaticBuffer_ElementNode_20_1_2(uintptr_t rcx, uintptr_t rdx)
 {
     return rcx + (rdx + 4) * 8;
 }
-}   // namespace ns_bnet_impl_FixedVector_StaticBuffer_ElementNode_20_1_2
 
 // @f4 0x1426b0d60
-namespace ns_bnet_impl_FixedVector_StaticBuffer_ElementNode_25_1 {
 uintptr_t bnet_impl_FixedVector_StaticBuffer_ElementNode_25_1(uintptr_t rcx, uintptr_t rdx)
 {
     return rcx + (rdx + 4) * 8;
 }
-}   // namespace ns_bnet_impl_FixedVector_StaticBuffer_ElementNode_25_1
 
 // @f4 0x1426b0d70
-namespace ns_bnet_impl_FixedVector_StaticBuffer_ElementNode_25_1_2 {
 uintptr_t bnet_impl_FixedVector_StaticBuffer_ElementNode_25_1_2(uintptr_t rcx, uintptr_t rdx)
 {
     return rcx + (rdx + 4) * 8;
 }
-}   // namespace ns_bnet_impl_FixedVector_StaticBuffer_ElementNode_25_1_2
 
 // @f4 0x1426b0d80
 namespace ns_bnet_impl_FixedVector_StaticBuffer_JsonSubString_10_1 {
@@ -1827,7 +1747,6 @@ void* bnet_impl_FixedVector_StaticBuffer_UgcComment(Obj* self, __int64 i) { retu
 }   // namespace ns_bnet_impl_FixedVector_StaticBuffer_UgcComment
 
 // @f4 0x1426b2420
-namespace ns_bnet_impl_FixedVector_back_Price {
 // src: REASONED returns the last slot address using external storage or the buffer embedded in the object.
 uintptr_t LastSlotAddressStride710(const uintptr_t* fields) {
     const uintptr_t offset = fields[3] * 0x710;
@@ -1837,7 +1756,6 @@ uintptr_t LastSlotAddressStride710(const uintptr_t* fields) {
     }
     return offset - 0x6f0 + reinterpret_cast<uintptr_t>(fields);
 }
-}   // namespace ns_bnet_impl_FixedVector_back_Price
 
 // @f4 0x1426b2450
 namespace ns_bnet_impl_FixedVector_back_UgcAuthor {
@@ -1867,7 +1785,6 @@ bnet_impl_FixedVector_back_UgcAuthor_Element* bnet_impl_FixedVector_back_UgcAuth
 }   // namespace ns_bnet_impl_FixedVector_back_UgcAuthor
 
 // @f4 0x1426b2480
-namespace ns_bnet_impl_FixedVector_back_UgcComment {
 // src: REASONED returns the last slot address using external storage or the buffer embedded in the object.
 uintptr_t LastSlotAddressStride4A0(const uintptr_t* fields) {
     const uintptr_t offset = fields[3] * 0x4a0;
@@ -1877,10 +1794,8 @@ uintptr_t LastSlotAddressStride4A0(const uintptr_t* fields) {
     }
     return offset - 0x480 + reinterpret_cast<uintptr_t>(fields);
 }
-}   // namespace ns_bnet_impl_FixedVector_back_UgcComment
 
 // @f4 0x1426b24b0
-namespace ns_bnet_impl_FixedVector_back_UgcContent {
 // src: REASONED returns the last slot address using external storage or the buffer embedded in the object.
 uintptr_t LastSlotAddressStrideBFE0(const uintptr_t* fields) {
     const uintptr_t offset = fields[3] * 0xbfe0;
@@ -1890,7 +1805,6 @@ uintptr_t LastSlotAddressStrideBFE0(const uintptr_t* fields) {
     }
     return offset - 0xbfc0 + reinterpret_cast<uintptr_t>(fields);
 }
-}   // namespace ns_bnet_impl_FixedVector_back_UgcContent
 
 // @f4 0x1426b24e0
 namespace ns_bnet_impl_FixedVector_back_UgcNotification {
@@ -1918,7 +1832,6 @@ Entry* bnet_impl_FixedVector_back_UgcNotification(Object* object)
 }   // namespace ns_bnet_impl_FixedVector_back_UgcNotification
 
 // @f4 0x1426b2510
-namespace ns_bnet_impl_FixedVector_back_UgcReleaseNote {
 // src: REASONED returns the last slot address using external storage or the buffer embedded in the object.
 uintptr_t LastSlotAddressStride330(const uintptr_t* fields) {
     const uintptr_t offset = fields[3] * 0x330;
@@ -1928,7 +1841,6 @@ uintptr_t LastSlotAddressStride330(const uintptr_t* fields) {
     }
     return offset - 0x310 + reinterpret_cast<uintptr_t>(fields);
 }
-}   // namespace ns_bnet_impl_FixedVector_back_UgcReleaseNote
 
 // @f4 0x1426b25d0
 namespace ns_bnet_impl_FixedVector_begin_ElementNode_16 {
@@ -2544,7 +2456,6 @@ extern "C" uint64_t bnet_impl_FixedVector_end_ElementNode(TargetStruct* self)
 }   // namespace ns_bnet_impl_FixedVector_end_ElementNode
 
 // @f4 0x1426b3660
-namespace ns_bnet_impl_FixedVector_push_back_ElementNode_10 {
 extern void bnet_impl_FixedVector_CopyStaticToDynamic_ElementNode_10(void* self, uint64_t newCap);
 extern void std_vector_push_back_ElementNode(void* self, const uint64_t* val);
 
@@ -2572,10 +2483,8 @@ void bnet_impl_FixedVector_push_back_ElementNode_10(void* self, const uint64_t* 
     *reinterpret_cast<int64_t*>(base + 0x18) =
         *reinterpret_cast<uint64_t**>(base + 8) - *reinterpret_cast<uint64_t**>(base);
 }
-}   // namespace ns_bnet_impl_FixedVector_push_back_ElementNode_10
 
 // @f4 0x1426b36e0
-namespace ns_bnet_impl_FixedVector_push_back_ElementNode_16 {
 extern void bnet_impl_FixedVector_CopyStaticToDynamic_ElementNode_16(void* self, uint64_t newCap);
 extern void std_vector_push_back_ElementNode(void* self, const uint64_t* val);
 
@@ -2603,10 +2512,8 @@ void bnet_impl_FixedVector_push_back_ElementNode_16(void* self, const uint64_t* 
     *reinterpret_cast<int64_t*>(base + 0x18) =
         *reinterpret_cast<uint64_t**>(base + 8) - *reinterpret_cast<uint64_t**>(base);
 }
-}   // namespace ns_bnet_impl_FixedVector_push_back_ElementNode_16
 
 // @f4 0x1426b3760
-namespace ns_bnet_impl_FixedVector_push_back_ElementNode_20 {
 extern void bnet_impl_FixedVector_CopyStaticToDynamic_ElementNode_20(void* self, uint64_t newCap);
 extern void std_vector_push_back_ElementNode(void* self, const uint64_t* val);
 
@@ -2634,7 +2541,6 @@ void bnet_impl_FixedVector_push_back_ElementNode_20(void* self, const uint64_t* 
     *reinterpret_cast<int64_t*>(base + 0x18) =
         *reinterpret_cast<uint64_t**>(base + 8) - *reinterpret_cast<uint64_t**>(base);
 }
-}   // namespace ns_bnet_impl_FixedVector_push_back_ElementNode_20
 
 // @f4 0x1426b37e0
 namespace ns_bnet_impl_FixedVector_push_back_ElementNode_25 {
@@ -3706,7 +3612,6 @@ void bnet_impl_FixedVector_push_back_uchar_4000(CharBuffer* buffer, const char* 
 }   // namespace ns_bnet_impl_FixedVector_push_back_uchar_4000
 
 // @f4 0x1426b91b0
-namespace ns_bnet_impl_FixedVector_push_back_wchar_t_3_1_2 {
 extern void bnet_impl_FixedVector_CopyStaticToDynamic_wchar_t(void* self, uint64_t newCap);
 extern void std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_push_back(void* self, const uint64_t* val);
 
@@ -3734,7 +3639,6 @@ void bnet_impl_FixedVector_push_back_wchar_t_3_1_2(void* self, const uint64_t* v
     *reinterpret_cast<int64_t*>(base + 0x18) =
         *reinterpret_cast<uint64_t**>(base + 8) - *reinterpret_cast<uint64_t**>(base);
 }
-}   // namespace ns_bnet_impl_FixedVector_push_back_wchar_t_3_1_2
 
 // @f4 0x1426b9400
 namespace ns_bnet_impl_FixedVector_char_4000_1_bnet_impl_StdAllocator_char_resize {
@@ -4277,7 +4181,6 @@ uint32_t* SmallIndexVector::bnet_impl_FixedVector_int_8_1_bnet_impl_StdAllocator
 }   // namespace ns_bnet_impl_FixedVector_int_8_1_bnet_impl_StdAllocator_int_emplace_back
 
 // @f4 0x1426cc4f0
-namespace ns_bnet_impl_FixedVector_push_back_ElementNode_8 {
 extern void bnet_impl_FixedVector_CopyStaticToDynamic_ElementNode_8(void* self, uint64_t newCap);
 extern void std_vector_push_back_ElementNode(void* self, const uint64_t* val);
 
@@ -4305,7 +4208,6 @@ void bnet_impl_FixedVector_push_back_ElementNode_8(void* self, const uint64_t* v
     *reinterpret_cast<int64_t*>(base + 0x18) =
         *reinterpret_cast<uint64_t**>(base + 8) - *reinterpret_cast<uint64_t**>(base);
 }
-}   // namespace ns_bnet_impl_FixedVector_push_back_ElementNode_8
 
 // @f4 0x1426cc570
 namespace ns_bnet_impl_FixedVector_push_back_Platform_8 {
@@ -4543,7 +4445,6 @@ void DynArray::MigrateToDynamic(size_t newCap) {
 }   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_Entitlements
 
 // @f4 0x1426cfff0
-namespace ns_bnet_impl_FixedVector_back_Entitlements {
 // src: REASONED returns the last slot address using external storage or the buffer embedded in the object.
 uintptr_t LastSlotAddressStride730(const uintptr_t* fields) {
     const uintptr_t offset = fields[3] * 0x730;
@@ -4553,7 +4454,6 @@ uintptr_t LastSlotAddressStride730(const uintptr_t* fields) {
     }
     return offset - 0x710 + reinterpret_cast<uintptr_t>(fields);
 }
-}   // namespace ns_bnet_impl_FixedVector_back_Entitlements
 
 // @f4 0x1426d0050
 namespace ns_bnet_impl_FixedVector_capacity_Entitlements {
@@ -4802,7 +4702,6 @@ void DynArray::MigrateToDynamic(size_t newCap) {
 }   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_Fulfillment
 
 // @f4 0x1426d2c20
-namespace ns_bnet_impl_FixedVector_back_AssociatedMedia {
 // src: REASONED returns the last slot address using external storage or the buffer embedded in the object.
 uintptr_t LastSlotAddressStride4F8(const uintptr_t* fields) {
     const uintptr_t offset = fields[3] * 0x4f8;
@@ -4812,10 +4711,8 @@ uintptr_t LastSlotAddressStride4F8(const uintptr_t* fields) {
     }
     return offset - 0x4d8 + reinterpret_cast<uintptr_t>(fields);
 }
-}   // namespace ns_bnet_impl_FixedVector_back_AssociatedMedia
 
 // @f4 0x1426d2c50
-namespace ns_bnet_impl_FixedVector_back_Fulfillment {
 // src: REASONED returns the last slot address using external storage or the buffer embedded in the object.
 uintptr_t LastSlotAddressStride298(const uintptr_t* fields) {
     const uintptr_t offset = fields[3] * 0x298;
@@ -4825,7 +4722,6 @@ uintptr_t LastSlotAddressStride298(const uintptr_t* fields) {
     }
     return offset - 0x278 + reinterpret_cast<uintptr_t>(fields);
 }
-}   // namespace ns_bnet_impl_FixedVector_back_Fulfillment
 
 // @f4 0x1426d2cb0
 namespace ns_bnet_impl_FixedVector_capacity_AssociatedMedia {
@@ -5174,7 +5070,6 @@ void DynArray::MigrateToDynamic(size_t newCap) {
 }   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_MediaImageFile
 
 // @f4 0x1426d7280
-namespace ns_bnet_impl_FixedVector_back_MediaImage {
 // src: REASONED returns the last slot address using external storage or the buffer embedded in the object.
 uintptr_t LastSlotAddressStride4F0(const uintptr_t* fields) {
     const uintptr_t offset = fields[3] * 0x4f0;
@@ -5184,10 +5079,8 @@ uintptr_t LastSlotAddressStride4F0(const uintptr_t* fields) {
     }
     return offset - 0x4d0 + reinterpret_cast<uintptr_t>(fields);
 }
-}   // namespace ns_bnet_impl_FixedVector_back_MediaImage
 
 // @f4 0x1426d72b0
-namespace ns_bnet_impl_FixedVector_back_MediaImageFile {
 // src: REASONED returns the last slot address using external storage or the buffer embedded in the object.
 uintptr_t LastSlotAddressStride178(const uintptr_t* fields) {
     const uintptr_t offset = fields[3] * 0x178;
@@ -5197,10 +5090,8 @@ uintptr_t LastSlotAddressStride178(const uintptr_t* fields) {
     }
     return offset - 0x158 + reinterpret_cast<uintptr_t>(fields);
 }
-}   // namespace ns_bnet_impl_FixedVector_back_MediaImageFile
 
 // @f4 0x1426d72e0
-namespace ns_bnet_impl_FixedVector_back_MediaLink {
 // src: REASONED returns the last slot address using external storage or the buffer embedded in the object.
 uintptr_t LastSlotAddressStride1C0(const uintptr_t* fields) {
     const uintptr_t offset = fields[3] * 0x1c0;
@@ -5210,7 +5101,6 @@ uintptr_t LastSlotAddressStride1C0(const uintptr_t* fields) {
     }
     return offset - 0x1a0 + reinterpret_cast<uintptr_t>(fields);
 }
-}   // namespace ns_bnet_impl_FixedVector_back_MediaLink
 
 // @f4 0x1426d7310
 namespace ns_bnet_impl_FixedVector_capacity_MediaImage {

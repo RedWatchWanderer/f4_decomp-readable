@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x141c2c970
-namespace ns_NiKeyBasedInterpolator_CopyMembers {
 void NiInterpolator_CopyMembers();
 
 void NiKeyBasedInterpolator_CopyMembers(void)
@@ -11,10 +10,8 @@ void NiKeyBasedInterpolator_CopyMembers(void)
     NiInterpolator_CopyMembers();
     return;
 }
-}   // namespace ns_NiKeyBasedInterpolator_CopyMembers
 
 // @f4 0x141c2c980
-namespace ns_NiKeyBasedInterpolator_LoadBinary {
 void NiInterpolator_LoadBinary();
 
 void NiKeyBasedInterpolator_LoadBinary(void)
@@ -22,7 +19,6 @@ void NiKeyBasedInterpolator_LoadBinary(void)
     NiInterpolator_LoadBinary();
     return;
 }
-}   // namespace ns_NiKeyBasedInterpolator_LoadBinary
 
 // @f4 0x141c2c990
 namespace ns_NiKeyBasedInterpolator_LinkObject {
@@ -50,7 +46,6 @@ void NiKeyBasedInterpolator::LinkObject(NiStream& kStream)
 }   // namespace ns_NiKeyBasedInterpolator_LinkObject
 
 // @f4 0x141c2c9a0
-namespace ns_NiKeyBasedInterpolator_RegisterStreamables {
 void NiInterpolator_RegisterStreamables();
 
 void NiKeyBasedInterpolator_RegisterStreamables(void)
@@ -58,10 +53,8 @@ void NiKeyBasedInterpolator_RegisterStreamables(void)
     NiInterpolator_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiKeyBasedInterpolator_RegisterStreamables
 
 // @f4 0x141c2c9b0
-namespace ns_NiKeyBasedInterpolator_SaveBinary {
 void NiInterpolator_SaveBinary();
 
 void NiKeyBasedInterpolator_SaveBinary(void)
@@ -69,10 +62,8 @@ void NiKeyBasedInterpolator_SaveBinary(void)
     NiInterpolator_SaveBinary();
     return;
 }
-}   // namespace ns_NiKeyBasedInterpolator_SaveBinary
 
 // @f4 0x141c2c9c0
-namespace ns_NiKeyBasedInterpolator_IsEqual {
 void NiInterpolator_IsEqual();
 
 void NiKeyBasedInterpolator_IsEqual(void)
@@ -80,7 +71,6 @@ void NiKeyBasedInterpolator_IsEqual(void)
     NiInterpolator_IsEqual();
     return;
 }
-}   // namespace ns_NiKeyBasedInterpolator_IsEqual
 
 // @f4 0x141c2c9d0
 namespace ns_NiKeyBasedInterpolator_dtor {
@@ -585,7 +575,6 @@ const NiRTTI* NiKeyBasedInterpolator::GetRTTI() const
 }   // namespace ns_NiKeyBasedInterpolator_GetRTTI
 
 // @f4 0x142af11a0
-namespace ns_init_NiKeyBasedInterpolator_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiKeyBasedInterpolator_ms_RTTI;
@@ -597,4 +586,3 @@ void init_NiKeyBasedInterpolator_ms_RTTI()
 {
     NiRTTI_ctor(&NiKeyBasedInterpolator_ms_RTTI, "NiKeyBasedInterpolator", &NiInterpolator_ms_RTTI);
 }
-}   // namespace ns_init_NiKeyBasedInterpolator_ms_RTTI

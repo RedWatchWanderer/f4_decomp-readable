@@ -11,14 +11,12 @@
 #include "havok_base.h"
 
 // @f4 0x141994780
-namespace ns_hknpShapeSignals_staticClass {
 extern unsigned char hknpShapeSignalsClass[];
 
 void* hknpShapeSignals_staticClass()
 {
     return hknpShapeSignalsClass;
 }
-}   // namespace ns_hknpShapeSignals_staticClass
 
 // @f4 0x141994790
 namespace ns_cleanupLoadedObjecthknpShapeSignals {
@@ -117,7 +115,6 @@ void* hknpShapeSignals_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_hknpShapeSignals_scalar_deleting_dtor
 
 // @f4 0x142ae3c90
-namespace ns_init_hknpShapeSignalsClass {
 extern unsigned char hknpShapeSignalsEnums[];
 extern unsigned char hknpShapeSignalsClass_Members[];
 extern unsigned char hknpShapeSignalsClass[];
@@ -128,4 +125,3 @@ void init_hknpShapeSignalsClass()
 {
     hkClass_ctor(hknpShapeSignalsClass, "hknpShapeSignals", 0, 16, 0, 0, hknpShapeSignalsEnums, 1, hknpShapeSignalsClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpShapeSignalsClass

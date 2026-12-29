@@ -33,14 +33,12 @@ void hknpBSMaterialProperties_postFinish(int64_t data)
 }   // namespace ns_hknpBSMaterialProperties_postFinish
 
 // @f4 0x141e12570
-namespace ns_hknpBSMaterial_staticClass {
 extern unsigned char hknpBSMaterialClass[];
 
 void* hknpBSMaterial_staticClass()
 {
     return hknpBSMaterialClass;
 }
-}   // namespace ns_hknpBSMaterial_staticClass
 
 // @f4 0x141e12580
 namespace ns_hknpBSMaterialProperties_staticClass {
@@ -53,7 +51,6 @@ void* hknpBSMaterialProperties_staticClass()
 }   // namespace ns_hknpBSMaterialProperties_staticClass
 
 // @f4 0x141e12590
-namespace ns_finishLoadedObjecthknpBSMaterial {
 extern uint8_t hknpBSMaterial_vftable;
 
 void finishLoadedObjecthknpBSMaterial(void* p)
@@ -63,7 +60,6 @@ void finishLoadedObjecthknpBSMaterial(void* p)
         *(void**)p = &hknpBSMaterial_vftable;
     }
 }
-}   // namespace ns_finishLoadedObjecthknpBSMaterial
 
 // @f4 0x141e125b0
 namespace ns_cleanupLoadedObjecthknpBSMaterial {
@@ -92,7 +88,6 @@ void* getVtablehknpBSMaterial()
 }   // namespace ns_getVtablehknpBSMaterial
 
 // @f4 0x141e125d0
-namespace ns_finishLoadedObjecthknpBSMaterialProperties {
 extern uint8_t hknpBSMaterialProperties_vftable;
 
 void finishLoadedObjecthknpBSMaterialProperties(void* p)
@@ -102,7 +97,6 @@ void finishLoadedObjecthknpBSMaterialProperties(void* p)
         *(void**)p = &hknpBSMaterialProperties_vftable;
     }
 }
-}   // namespace ns_finishLoadedObjecthknpBSMaterialProperties
 
 // @f4 0x141e125f0
 namespace ns_cleanupLoadedObjecthknpBSMaterialProperties {
@@ -207,12 +201,10 @@ void * hknpBSMaterialProperties::operator new(unsigned __int64, void * arg1)
 }   // namespace ns_hknpBSMaterial_operator_new
 
 // @f4 0x141e12660
-namespace ns_hknpBSMaterialProperties_operator_new_hknpBSMaterialReflection {
 void* hknpBSMaterialProperties_operator_new_hknpBSMaterialReflection(__int64, void* p)
 {
     return p;
 }
-}   // namespace ns_hknpBSMaterialProperties_operator_new_hknpBSMaterialReflection
 
 // @f4 0x142b139d0
 namespace ns_init_hknpBSMaterialClass {
@@ -235,7 +227,6 @@ void hknpBSMaterial_RegisterClass()
 }   // namespace ns_init_hknpBSMaterialClass
 
 // @f4 0x142b13a40
-namespace ns_init_hknpBSMaterialPropertiesClass {
 extern unsigned char hknpBSMaterialProperties_Attributes[];
 extern unsigned char hknpBSMaterialPropertiesClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -247,7 +238,6 @@ void init_hknpBSMaterialPropertiesClass()
 {
     hkClass_ctor(hknpBSMaterialPropertiesClass, "hknpBSMaterialProperties", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hknpBSMaterialPropertiesClass_Members, 1, 0, hknpBSMaterialProperties_Attributes, 0, 0);
 }
-}   // namespace ns_init_hknpBSMaterialPropertiesClass
 
 // @f4 0x142b13ab0
 namespace ns_init_hknpBSMaterialPropertiesTypeInfo {

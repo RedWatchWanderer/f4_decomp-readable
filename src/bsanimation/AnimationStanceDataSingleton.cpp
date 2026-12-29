@@ -665,7 +665,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
 }   // namespace ns_BSTScatterTableKernel_SetAt_AnimationStanceDataSingleton
 
 // @f4 0x1416abe30
-namespace ns_BSTScatterTableBase_SetAtImpl_AnimationStanceDataSingleton {
 void BSTScatterTableBase_Rehash_SubgraphIdentifier_IAnimationStanceData(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_AnimationStanceDataSingleton(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -680,7 +679,6 @@ void BSTScatterTableBase_SetAtImpl_AnimationStanceDataSingleton(ScatterTable* ta
         BSTScatterTableBase_Rehash_SubgraphIdentifier_IAnimationStanceData(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_AnimationStanceDataSingleton
 
 // @f4 0x1416abec0
 namespace ns_AutoRegisterCreator_ctor_AnimationStanceDataSingletonDBData {
@@ -1759,7 +1757,6 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_SubgraphIdentifier_IAnimationStanceData
 
 // @f4 0x1416ad1e0
-namespace ns_BSTSingletonSDM_InitSDM_AnimationStanceDataHelperSingleton {
 struct Singleton;
 struct SingletonSource;
 extern Singleton* BSTSingletonSDMBase_pinstanceS_AnimationStanceDataHelperSingleton;
@@ -1772,7 +1769,6 @@ void BSTSingletonSDM_InitSDM_AnimationStanceDataHelperSingleton()
     if (!BSTSingletonSDMBase_pinstanceS_AnimationStanceDataHelperSingleton)
         BSTSingletonSDMBase_pinstanceS_AnimationStanceDataHelperSingleton = AnimationStanceDataHelperSingleton_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationStanceDataHelperSingleton);
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_AnimationStanceDataHelperSingleton
 
 // @f4 0x1416ad210
 namespace ns_BSTSingletonSDMBase_InitSDM_AnimationStanceDataHelperSingleton {
@@ -2607,7 +2603,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AnimationStanceDataSingleton()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationStanceDataSingleton
 
 // @f4 0x142ae0af0
-namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationStanceDataSingleton {
 extern float DEG_15_AnimationStanceDataSingleton;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationStanceDataSingleton;
 
@@ -2615,7 +2610,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 {
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationStanceDataSingleton = DEG_15_AnimationStanceDataSingleton;
 }
-}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationStanceDataSingleton
 
 // @f4 0x142ae0b10
 namespace ns_init_registerAnimationStanceDataSingletonDBData {

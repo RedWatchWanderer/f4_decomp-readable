@@ -2716,7 +2716,6 @@ void Array::BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_SetAllocSize(uin
 }   // namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_SetAllocSize
 
 // @f4 0x1429c2ae0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTerminal {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTerminal();
 int atexit_atonexit(void (*callback)());
@@ -2733,7 +2732,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTer
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTerminal);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTerminal
 
 // @f4 0x1429c2b10
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSTerminal {
@@ -2904,7 +2902,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSTerminal()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSTerminal
 
 // @f4 0x1429c2e50
-namespace ns_init_sTreeFactory_BGSTerminal {
 extern void* sTreeFactory_BGSTerminal;
 extern void* ConcreteObjectFormFactory_BGSTerminal_55_116_3_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -2917,7 +2914,6 @@ void init_sTreeFactory_BGSTerminal()
 	sTreeFactory_BGSTerminal = ConcreteObjectFormFactory_BGSTerminal_55_116_3_vftable;
 	atexit_atonexit(atexit_sTreeFactory_BGSTerminal);
 }
-}   // namespace ns_init_sTreeFactory_BGSTerminal
 
 // @f4 0x1429c2e80
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSTerminal {

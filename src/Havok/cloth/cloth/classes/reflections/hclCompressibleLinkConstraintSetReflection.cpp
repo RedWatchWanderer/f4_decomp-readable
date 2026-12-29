@@ -7,12 +7,10 @@
 #include "havok_base.h"
 
 // @f4 0x141dfa3a0
-namespace ns_cleanupLoadedObjecthclCompressibleLinkConstraintSetLink {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclCompressibleLinkConstraintSetLink()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclCompressibleLinkConstraintSetLink
 
 // @f4 0x141dfa3f0
 namespace ns_cleanupLoadedObjecthclCompressibleLinkConstraintSet {
@@ -241,7 +239,6 @@ void hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSet(InlineArrayStor
 }   // namespace ns_hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSet
 
 // @f4 0x142b0c030
-namespace ns_init_hclCompressibleLinkConstraintSetClass {
 extern unsigned char hclCompressibleLinkConstraintSetClass_Members[];
 extern unsigned char hclCompressibleLinkConstraintSetClass[];
 extern unsigned char hclConstraintSetClass[];
@@ -252,10 +249,8 @@ void init_hclCompressibleLinkConstraintSetClass()
 {
     hkClass_ctor(hclCompressibleLinkConstraintSetClass, "hclCompressibleLinkConstraintSet", hclConstraintSetClass, 48, 0, 0, 0, 0, hclCompressibleLinkConstraintSetClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclCompressibleLinkConstraintSetClass
 
 // @f4 0x142b0c0a0
-namespace ns_init_hclCompressibleLinkConstraintSetLinkClass {
 extern unsigned char hclCompressibleLinkConstraintSet_LinkClass_Members[];
 extern unsigned char hclCompressibleLinkConstraintSetLinkClass[];
 
@@ -265,10 +260,8 @@ void init_hclCompressibleLinkConstraintSetLinkClass()
 {
     hkClass_ctor(hclCompressibleLinkConstraintSetLinkClass, "hclCompressibleLinkConstraintSetLink", 0, 16, 0, 0, 0, 0, hclCompressibleLinkConstraintSet_LinkClass_Members, 5, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclCompressibleLinkConstraintSetLinkClass
 
 // @f4 0x142b0c100
-namespace ns_init_hclCompressibleLinkConstraintSetTypeInfo {
 extern const char* hclCompressibleLinkConstraintSetTypeInfo;
 extern const char* hclCompressibleLinkConstraintSetTypeInfo_m_scopedName;
 extern void* hclCompressibleLinkConstraintSetTypeInfo_m_finishLoadedObjectFunction;
@@ -289,4 +282,3 @@ void init_hclCompressibleLinkConstraintSetTypeInfo()
 	hclCompressibleLinkConstraintSetTypeInfo_m_vtable = pType;
 	hclCompressibleLinkConstraintSetTypeInfo_m_size = 0x30;
 }
-}   // namespace ns_init_hclCompressibleLinkConstraintSetTypeInfo

@@ -152,7 +152,6 @@ void NiFrustumPlanes::Set(const NiFrustum& frustum, const NiTransform& world)
 }   // namespace ns_NiFrustumPlanes_Set_NiFrustum
 
 // @f4 0x142aeeff0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiFrustumPlanes {
 extern float real_3f758559;
 extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_NiFrustumPlanes;
@@ -164,10 +163,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiFrustumPlanes()
     float factor = real_3f800a31;
     ISQRT_ADDITIVE_CONSTANT_NiFrustumPlanes = factor / sqrtf(divisor);
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiFrustumPlanes
 
 // @f4 0x142aef010
-namespace ns_init_ISQRT_FACTOR_NiFrustumPlanes {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -185,4 +182,3 @@ void init_ISQRT_FACTOR_NiFrustumPlanes()
 
     ISQRT_FACTOR_NiFrustumPlanes = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiFrustumPlanes

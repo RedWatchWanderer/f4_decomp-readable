@@ -634,7 +634,6 @@ bool BSFaceGenModel_lambda_d5d73ef8_operator_call(void* unused, Record** recordS
 }   // namespace ns_BSFaceGenModel_lambda_d5d73ef8_operator_call
 
 // @f4 0x14067f670
-namespace ns_BSFaceGenModel_lambda_d5d73ef8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, ManagedObject* object);
@@ -651,7 +650,6 @@ bool BSFaceGenModel_lambda_d5d73ef8_helper_func_cdecl(ManagedObject* const& obje
     }
     return true;
 }
-}   // namespace ns_BSFaceGenModel_lambda_d5d73ef8_helper_func_cdecl
 
 // @f4 0x14067f750
 namespace ns_BSFaceGenDB_TRI_DBTraits_ArgsType_ctor_bool {
@@ -1245,7 +1243,6 @@ void* init_BSFaceGenModelExtraData_ms_RTTI()
 }   // namespace ns_init_BSFaceGenModelExtraData_ms_RTTI
 
 // @f4 0x142a53ab0
-namespace ns_init_BSFaceGenModelExtraData_sTag {
 void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
 void atexit_BSFaceGenModelExtraData_sTag();
@@ -1257,7 +1254,6 @@ void init_BSFaceGenModelExtraData_sTag() {
     BSFixedString_ctor(&BSFaceGenModelExtraData_sTag);
     atexit_atonexit(atexit_BSFaceGenModelExtraData_sTag);
 }
-}   // namespace ns_init_BSFaceGenModelExtraData_sTag
 
 // @f4 0x142bb7400
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_BSFaceGenModel {

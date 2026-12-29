@@ -2237,7 +2237,6 @@ uint32_t ScrapArray::BSTArray_BSTTuple_TESQuest_unsigned_int_BSScrapArrayAllocat
 }   // namespace ns_BSTArray_BSTTuple_TESQuest_unsigned_int_BSScrapArrayAllocator_Add
 
 // @f4 0x140c39e50
-namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Add {
 void** BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
@@ -2248,7 +2247,6 @@ uint32_t BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Add(PointerBloc
         *slot = *value;
     return pool->count - 1;
 }
-}   // namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Add
 
 // @f4 0x140c39e80
 namespace ns_BSTArray_AddUninitialized_TESQuest {
@@ -3375,7 +3373,6 @@ void InitializeFailedFixedString()
 }   // namespace ns_init_PipboyQuestData_FailedKeySC
 
 // @f4 0x142a921a0
-namespace ns_init_PipboyQuestData_FormIDKeySC {
 class BSFixedString;
 
 extern BSFixedString PipboyQuestData_FormIDKeySC;
@@ -3388,7 +3385,6 @@ void init_PipboyQuestData_FormIDKeySC()
     BSFixedString_ctor_char(&PipboyQuestData_FormIDKeySC, "formID");
     atexit_atonexit(atexit_PipboyQuestData_FormIDKeySC);
 }
-}   // namespace ns_init_PipboyQuestData_FormIDKeySC
 
 // @f4 0x142a92210
 namespace ns_init_PipboyQuestData_InstanceKeySC {
@@ -3603,7 +3599,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_PipboyQuestData()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PipboyQuestData
 
 // @f4 0x142a92490
-namespace ns_init_bhkConvert_vBS2HkScaleSC_PipboyQuestData {
 extern float fBS2HkScaleSC_PipboyQuestData;
 extern float vBS2HkScaleSC_PipboyQuestData;
 extern float vBS2HkScaleSC_m128_f32_1_PipboyQuestData;
@@ -3615,7 +3610,6 @@ void init_bhkConvert_vBS2HkScaleSC_PipboyQuestData()
 	vBS2HkScaleSC_m128_f32_1_PipboyQuestData = fBS2HkScaleSC_PipboyQuestData;
 	vBS2HkScaleSC_m128_f32_2_PipboyQuestData = fBS2HkScaleSC_PipboyQuestData;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_PipboyQuestData
 
 // @f4 0x142a924c0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyQuestData {
@@ -3785,11 +3779,9 @@ void atexit_PipboyQuestData_TextKeySC() { BSFixedString_dtor(&PipboyQuestData_Te
 }   // namespace ns_atexit_PipboyQuestData_TextKeySC
 
 // @f4 0x142bd3d90
-namespace ns_atexit_PipboyQuestData_TypeKeySC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PipboyQuestData_TypeKeySC;
 void BSFixedString_dtor(void *object);
 
 void atexit_PipboyQuestData_TypeKeySC() { BSFixedString_dtor(&PipboyQuestData_TypeKeySC); }
-}   // namespace ns_atexit_PipboyQuestData_TypeKeySC

@@ -18,11 +18,9 @@ Log::~Log() { if (this == Scaleform_SF_GlobalLog) Scaleform_SF_GlobalLog = 0; Sc
 }   // namespace ns_Scaleform_Log_dtor
 
 // @f4 0x1421af920
-namespace ns_Scaleform_Log_DefaultLogMessageVarg {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Log_DefaultLogMessageVarg() {
 }
-}   // namespace ns_Scaleform_Log_DefaultLogMessageVarg
 
 // @f4 0x1421af930
 #pragma push_macro("_TRUNCATE")
@@ -178,14 +176,12 @@ Log* Log::GetDefaultLog()
 }   // namespace ns_Scaleform_Log_GetDefaultLog
 
 // @f4 0x1421afab0
-namespace ns_Scaleform_Log_GetGlobalLog {
 extern void* Scaleform_SF_GlobalLog;
 
 void* Scaleform_Log_GetGlobalLog()
 {
     return Scaleform_SF_GlobalLog;
 }
-}   // namespace ns_Scaleform_Log_GetGlobalLog
 
 // @f4 0x1421afac0
 namespace ns_Scaleform_LogMessageId_GetMessageType {
@@ -230,14 +226,11 @@ void Log::LogMessageById(const LogMessageId* id, const char* pfmt, ...)
 }   // namespace ns_Scaleform_Log_LogMessageById
 
 // @f4 0x1421afb00
-namespace ns_Scaleform_Log_LogMessageVarg {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Log_LogMessageVarg() {
 }
-}   // namespace ns_Scaleform_Log_LogMessageVarg
 
 // @f4 0x1421afb10
-namespace ns_Scaleform_SFstrcat {
 void strcat_s_2(void*);
 
 void* Scaleform_SFstrcat(void* apArg1)
@@ -245,10 +238,8 @@ void* Scaleform_SFstrcat(void* apArg1)
     strcat_s_2(apArg1);
     return apArg1;
 }
-}   // namespace ns_Scaleform_SFstrcat
 
 // @f4 0x1421afb30
-namespace ns_Scaleform_SFvsprintf {
 extern "C" int _vsnprintf_s(char* buffer, uint64_t size, uint64_t count, char const* format, char* args);
 
 uint64_t Scaleform_SFvsprintf(char* buffer, uint64_t count, char const* format, char* args)
@@ -262,7 +253,6 @@ uint64_t Scaleform_SFvsprintf(char* buffer, uint64_t count, char const* format, 
     }
     return (uint64_t)(int64_t)result;
 }
-}   // namespace ns_Scaleform_SFvsprintf
 
 // @f4 0x142c016c0
 namespace ns_atexit_Scaleform_Log_GetDefaultLog_defaultLog {

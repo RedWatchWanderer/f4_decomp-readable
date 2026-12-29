@@ -442,7 +442,6 @@ void hkbManualSelectorGenerator::setInternalStateUser(
 }   // namespace ns_hkbManualSelectorGenerator_setInternalStateUser
 
 // @f4 0x141eedcf0
-namespace ns_hkbManualSelectorGenerator_generate {
 void hkbGeneratorOutputUtils_copyGeneratorOutput(void* a, void* b);
 
 void hkbManualSelectorGenerator_generate(void* unused1, void* unused2, void** slot, void* value)
@@ -451,16 +450,13 @@ void hkbManualSelectorGenerator_generate(void* unused1, void* unused2, void** sl
     if (value != current)
         hkbGeneratorOutputUtils_copyGeneratorOutput(current, value);
 }
-}   // namespace ns_hkbManualSelectorGenerator_generate
 
 // @f4 0x141eedd10
-namespace ns_hkbManualSelectorGenerator_canRecycleOutput {
 // Constant affirmative answer for the interior-cell world location query.
 bool hkbManualSelectorGenerator_canRecycleOutput()
 {
     return true;
 }
-}   // namespace ns_hkbManualSelectorGenerator_canRecycleOutput
 
 // @f4 0x141eedd20
 namespace ns_hkbManualSelectorGenerator_updateSync {
@@ -832,7 +828,6 @@ void *hkbManualSelectorGenerator::operator new(unsigned __int64 nbytes)
 }   // namespace ns_hkbManualSelectorGenerator_operator_new
 
 // @f4 0x141eee0a0
-namespace ns_hkbManualSelectorGenerator_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -846,7 +841,6 @@ void hkbManualSelectorGenerator_operator_delete(GameObject* object, uint64_t ind
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbManualSelectorGenerator_operator_delete
 
 // @f4 0x141eee0f0
 namespace ns_hkArray_hkbGenerator_hkContainerHeapAllocator_operator_assign {

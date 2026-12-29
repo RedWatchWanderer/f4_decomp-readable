@@ -34,23 +34,19 @@ hclCompressibleLinkConstraintSet* hclCompressibleLinkConstraintSet_ctor(hclCompr
 }   // namespace ns_hclCompressibleLinkConstraintSet_ctor
 
 // @f4 0x141f814b0
-namespace ns_hclCompressibleLinkConstraintSet_spuSupported {
 unsigned char* hclCompressibleLinkConstraintSet_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hclCompressibleLinkConstraintSet_spuSupported
 
 // @f4 0x141f814c0
-namespace ns_hclCompressibleLinkConstraintSet_spuElfsSupported {
 class hclCompressibleLinkConstraintSet;
 
 unsigned int hclCompressibleLinkConstraintSet_spuElfsSupported(const hclCompressibleLinkConstraintSet*)
 {
     return 0x1u;
 }
-}   // namespace ns_hclCompressibleLinkConstraintSet_spuElfsSupported
 
 // @f4 0x141f815c0
 namespace ns_solveCompressibleLinkBatch {

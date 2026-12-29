@@ -15,7 +15,6 @@ void cleanupLoadedObjecthknpVehicleDefaultBrakeWheelBrakingProperties() {
 }   // namespace ns_cleanupLoadedObjecthknpVehicleDefaultBrakeWheelBrakingProperties
 
 // @f4 0x141e08300
-namespace ns_finishLoadedObjecthknpVehicleDefaultBrake {
 extern uint8_t hknpVehicleDefaultBrake_vftable;
 
 void finishLoadedObjecthknpVehicleDefaultBrake(void* p)
@@ -25,7 +24,6 @@ void finishLoadedObjecthknpVehicleDefaultBrake(void* p)
         *(void**)p = &hknpVehicleDefaultBrake_vftable;
     }
 }
-}   // namespace ns_finishLoadedObjecthknpVehicleDefaultBrake
 
 // @f4 0x141e08320
 namespace ns_cleanupLoadedObjecthknpVehicleDefaultBrake {
@@ -54,11 +52,9 @@ void* getVtablehknpVehicleDefaultBrake()
 }   // namespace ns_getVtablehknpVehicleDefaultBrake
 
 // @f4 0x141e08340
-namespace ns_hkArrayUtil_destruct_hknpVehicleDefaultBrake_WheelBrakingProperties {
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_destruct_hknpVehicleDefaultBrake_WheelBrakingProperties() {
 }
-}   // namespace ns_hkArrayUtil_destruct_hknpVehicleDefaultBrake_WheelBrakingProperties
 
 // @f4 0x141e08350
 namespace ns_hkArray_ctor_hknpVehicleDefaultBrake {
@@ -219,7 +215,6 @@ void hknpVehicleBrake_operator_delete(GameObject* object, uint64_t index)
 }   // namespace ns_hknpVehicleBrake_operator_delete
 
 // @f4 0x141e084d0
-namespace ns_hknpVehicleDefaultBrake_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -233,7 +228,6 @@ void hknpVehicleDefaultBrake_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpVehicleDefaultBrake_operator_delete
 
 // @f4 0x141e08520
 namespace ns_hknpVehicleBrake_scalar_deleting_dtor {
@@ -392,7 +386,6 @@ void init_hknpVehicleDefaultBrakeTypeInfo()
 }   // namespace ns_init_hknpVehicleDefaultBrakeTypeInfo
 
 // @f4 0x142b121d0
-namespace ns_init_hknpVehicleDefaultBrakeWheelBrakingPropertiesClass {
 extern unsigned char hknpVehicleDefaultBrake_WheelBrakingPropertiesClass_Members[];
 extern unsigned char hknpVehicleDefaultBrakeWheelBrakingPropertiesClass[];
 
@@ -402,4 +395,3 @@ void init_hknpVehicleDefaultBrakeWheelBrakingPropertiesClass()
 {
     hkClass_ctor(hknpVehicleDefaultBrakeWheelBrakingPropertiesClass, "hknpVehicleDefaultBrakeWheelBrakingProperties", 0, 12, 0, 0, 0, 0, hknpVehicleDefaultBrake_WheelBrakingPropertiesClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpVehicleDefaultBrakeWheelBrakingPropertiesClass

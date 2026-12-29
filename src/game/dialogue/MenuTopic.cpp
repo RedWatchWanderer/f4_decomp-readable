@@ -911,12 +911,10 @@ void MenuTopicManager_UpdateOutofDialogueMenuTimer(Object* apThis)
 }   // namespace ns_MenuTopicManager_UpdateOutofDialogueMenuTimer
 
 // @f4 0x140ca30f0
-namespace ns_MenuTopicManager_StartCamera {
 // Does nothing (an empty override or callback).
 void MenuTopicManager_StartCamera()
 {
 }
-}   // namespace ns_MenuTopicManager_StartCamera
 
 // @f4 0x140ca3100
 namespace ns_MenuTopicManager_StopCamera {
@@ -1430,7 +1428,6 @@ int MenuTopic_lambda_8d1841b5_helper_func_cdecl(Closable221* self)
 }   // namespace ns_MenuTopic_lambda_8d1841b5_helper_func_cdecl
 
 // @f4 0x140ca4880
-namespace ns_MenuTopic_lambda_f4daca99_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
@@ -1440,7 +1437,6 @@ int MenuTopic_lambda_f4daca99_operator_call(Target** slot)
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_MenuTopic_lambda_f4daca99_operator_call
 
 // @f4 0x140ca48b0
 namespace ns_MenuTopic_lambda_2ed9bd8a_operator_call {
@@ -1604,7 +1600,6 @@ bool MenuTopic_lambda_5b75cdc1_operator_call(unsigned int* apValue, void** appOb
 }   // namespace ns_MenuTopic_lambda_5b75cdc1_operator_call
 
 // @f4 0x140ca4b60
-namespace ns_MenuTopic_lambda_58e1c74f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -1614,7 +1609,6 @@ bool MenuTopic_lambda_58e1c74f_operator_call(unsigned int* apValue, void** appOb
 		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_MenuTopic_lambda_58e1c74f_operator_call
 
 // @f4 0x140ca4bf0
 namespace ns_MenuTopic_lambda_32d471e4_operator_call {
@@ -1670,7 +1664,6 @@ bool MenuTopic_lambda_01d302f4_operator_call(void*, void** handle)
 }   // namespace ns_MenuTopic_lambda_01d302f4_operator_call
 
 // @f4 0x140ca4ce0
-namespace ns_MenuTopic_lambda_01d302f4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -1679,7 +1672,6 @@ bool MenuTopic_lambda_01d302f4_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_MenuTopic_lambda_01d302f4_helper_func_cdecl
 
 // @f4 0x140ca4d30
 namespace ns_MenuTopic_lambda_09abf3ec_operator_call {
@@ -1735,7 +1727,6 @@ bool MenuTopic_lambda_7cb67293_operator_call(void*, void** handle)
 }   // namespace ns_MenuTopic_lambda_7cb67293_operator_call
 
 // @f4 0x140ca4e00
-namespace ns_MenuTopic_lambda_7cb67293_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -1744,7 +1735,6 @@ bool MenuTopic_lambda_7cb67293_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_MenuTopic_lambda_7cb67293_helper_func_cdecl
 
 // @f4 0x140ca4e30
 namespace ns_MenuTopic_lambda_b661747a_operator_call {
@@ -1870,7 +1860,6 @@ extern "C" void BSInputEnableManager_DebugNameFunctor_lambda_0183a108_operator_c
 }   // namespace ns_BSInputEnableManager_DebugNameFunctor_lambda_0183a108_operator_call
 
 // @f4 0x140ca50c0
-namespace ns_BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor_lambda_0183a108 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1893,7 +1882,6 @@ void* BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor_lambda_0183a108
     }
     return self;
 }
-}   // namespace ns_BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor_lambda_0183a108
 
 // @f4 0x140ca5110
 namespace ns_MenuTopicManager_scalar_deleting_dtor {
@@ -1953,7 +1941,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MenuTopic
 
 // @f4 0x142a9aa70
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_MenuTopic {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1966,7 +1953,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_MenuTopic
 
 // @f4 0x142a9aac0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MenuTopic {
@@ -2005,7 +1991,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_MenuTopic()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_MenuTopic
 
 // @f4 0x142a9aaf0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MenuTopic {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MenuTopic();
 void atexit_atonexit(void (*cleanup)());
 
@@ -2014,7 +1999,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MenuTopic()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MenuTopic);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MenuTopic
 
 // @f4 0x142a9ab00
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_MenuTopic {
@@ -2053,7 +2037,6 @@ void init_DEG_15_MenuTopic()
 }   // namespace ns_init_DEG_15_MenuTopic
 
 // @f4 0x142a9ab40
-namespace ns_init_DEG_1_MenuTopic {
 extern float DEG_TO_RAD_MenuTopic;
 extern float DEG_1_MenuTopic;
 
@@ -2061,7 +2044,6 @@ void init_DEG_1_MenuTopic()
 {
     DEG_1_MenuTopic = DEG_TO_RAD_MenuTopic;
 }
-}   // namespace ns_init_DEG_1_MenuTopic
 
 // @f4 0x142a9ab60
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MenuTopic {
@@ -2098,7 +2080,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MenuTopic()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MenuTopic
 
 // @f4 0x142a9acd0
-namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_MenuTopic {
 extern float DEG_15_MenuTopic;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_MenuTopic;
 
@@ -2106,7 +2087,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 {
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_MenuTopic = DEG_15_MenuTopic;
 }
-}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_MenuTopic
 
 // @f4 0x142a9acf0
 namespace ns_init_Movement_Constants_fSmallAngleS_MenuTopic {
@@ -2146,7 +2126,6 @@ void init_bhkConvert_vBS2HkScaleSC_MenuTopic()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_MenuTopic
 
 // @f4 0x142a9ad60
-namespace ns_init_bhkConvert_vHk2BSScaleSC_MenuTopic {
 extern float fHk2BSScaleSC_MenuTopic;
 extern float vHk2BSScaleSC_MenuTopic;
 extern float vHk2BSScaleSC_m128_f32_1_MenuTopic;
@@ -2158,7 +2137,6 @@ void init_bhkConvert_vHk2BSScaleSC_MenuTopic()
 	vHk2BSScaleSC_m128_f32_1_MenuTopic = fHk2BSScaleSC_MenuTopic;
 	vHk2BSScaleSC_m128_f32_2_MenuTopic = fHk2BSScaleSC_MenuTopic;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MenuTopic
 
 // @f4 0x142bd72a0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuTopic {
@@ -2197,13 +2175,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MenuTopic()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MenuTopic
 
 // @f4 0x142bd7320
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_MenuTopic {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_MenuTopic()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_MenuTopic
 
 // @f4 0x142bd7330
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MenuTopic {

@@ -7,7 +7,6 @@
 #include "BSFixedString.h"
 
 // @f4 0x141c56140
-namespace ns_NiPoint3InterpController_CopyMembers {
 void NiSingleInterpController_CopyMembers();
 
 void NiPoint3InterpController_CopyMembers(void)
@@ -15,10 +14,8 @@ void NiPoint3InterpController_CopyMembers(void)
     NiSingleInterpController_CopyMembers();
     return;
 }
-}   // namespace ns_NiPoint3InterpController_CopyMembers
 
 // @f4 0x141c56150
-namespace ns_NiPoint3InterpController_LoadBinary {
 void NiSingleInterpController_LoadBinary();
 
 void NiPoint3InterpController_LoadBinary(void)
@@ -26,10 +23,8 @@ void NiPoint3InterpController_LoadBinary(void)
     NiSingleInterpController_LoadBinary();
     return;
 }
-}   // namespace ns_NiPoint3InterpController_LoadBinary
 
 // @f4 0x141c56160
-namespace ns_NiPoint3InterpController_LinkObject {
 void NiSingleInterpController_LinkObject();
 
 void NiPoint3InterpController_LinkObject(void)
@@ -37,10 +32,8 @@ void NiPoint3InterpController_LinkObject(void)
     NiSingleInterpController_LinkObject();
     return;
 }
-}   // namespace ns_NiPoint3InterpController_LinkObject
 
 // @f4 0x141c56170
-namespace ns_NiPoint3InterpController_RegisterStreamables {
 void NiSingleInterpController_RegisterStreamables();
 
 void NiPoint3InterpController_RegisterStreamables(void)
@@ -48,10 +41,8 @@ void NiPoint3InterpController_RegisterStreamables(void)
     NiSingleInterpController_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPoint3InterpController_RegisterStreamables
 
 // @f4 0x141c56180
-namespace ns_NiPoint3InterpController_SaveBinary {
 void NiSingleInterpController_SaveBinary();
 
 void NiPoint3InterpController_SaveBinary(void)
@@ -59,10 +50,8 @@ void NiPoint3InterpController_SaveBinary(void)
     NiSingleInterpController_SaveBinary();
     return;
 }
-}   // namespace ns_NiPoint3InterpController_SaveBinary
 
 // @f4 0x141c56190
-namespace ns_NiPoint3InterpController_IsEqual {
 void NiSingleInterpController_IsEqual();
 
 void NiPoint3InterpController_IsEqual(void)
@@ -70,7 +59,6 @@ void NiPoint3InterpController_IsEqual(void)
     NiSingleInterpController_IsEqual();
     return;
 }
-}   // namespace ns_NiPoint3InterpController_IsEqual
 
 // @f4 0x141c561a0
 namespace ns_NiPoint3InterpController_CreatePoseInterpolator {
@@ -544,7 +532,6 @@ const NiRTTI* NiPoint3InterpController::GetRTTI() const
 }   // namespace ns_NiPoint3InterpController_GetRTTI
 
 // @f4 0x142af2330
-namespace ns_init_NiPoint3InterpController_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPoint3InterpController_ms_RTTI;
@@ -556,4 +543,3 @@ void init_NiPoint3InterpController_ms_RTTI()
 {
     NiRTTI_ctor(&NiPoint3InterpController_ms_RTTI, "NiPoint3InterpController", &NiSingleInterpController_ms_RTTI);
 }
-}   // namespace ns_init_NiPoint3InterpController_ms_RTTI

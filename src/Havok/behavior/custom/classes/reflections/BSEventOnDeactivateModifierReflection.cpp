@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x141df1250
-namespace ns_finishLoadedObjectBSEventOnDeactivateModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSEventOnDeactivateModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +12,6 @@ void finishLoadedObjectBSEventOnDeactivateModifier(void* apThis)
 	if (apThis)
 		BSEventOnDeactivateModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSEventOnDeactivateModifier
 
 // @f4 0x141df1270
 namespace ns_cleanupLoadedObjectBSEventOnDeactivateModifier {
@@ -52,7 +50,6 @@ void* getVtableBSEventOnDeactivateModifier()
 }   // namespace ns_getVtableBSEventOnDeactivateModifier
 
 // @f4 0x142b06f60
-namespace ns_init_BSEventOnDeactivateModifierClass {
 extern unsigned char BSEventOnDeactivateModifierClass_Members[];
 extern unsigned char hkbModifierClass[];
 extern unsigned char BSEventOnDeactivateModifierClass[];
@@ -63,10 +60,8 @@ void init_BSEventOnDeactivateModifierClass()
 {
     hkClass_ctor(BSEventOnDeactivateModifierClass, "BSEventOnDeactivateModifier", hkbModifierClass, 104, 0, 0, 0, 0, BSEventOnDeactivateModifierClass_Members, 1, 0, 0, 0, 1);
 }
-}   // namespace ns_init_BSEventOnDeactivateModifierClass
 
 // @f4 0x142b06fd0
-namespace ns_init_BSEventOnDeactivateModifierTypeInfo {
 extern const void* BSEventOnDeactivateModifierTypeInfo;
 extern const void* BSEventOnDeactivateModifierTypeInfo_m_scopedName;
 extern void (*BSEventOnDeactivateModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -89,4 +84,3 @@ void init_BSEventOnDeactivateModifierTypeInfo()
 	BSEventOnDeactivateModifierTypeInfo_m_vtable = pResult;
 	BSEventOnDeactivateModifierTypeInfo_m_size = 0x68;
 }
-}   // namespace ns_init_BSEventOnDeactivateModifierTypeInfo

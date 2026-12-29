@@ -89,9 +89,7 @@ int CameraCaster_GetCollisionGroup()
 }   // namespace ns_CameraCaster_GetCollisionGroup
 
 // @f4 0x1408245c0
-namespace ns_CameraCollisionRig_ctor {
 void* CameraCollisionRig_ctor(void** self) { *self = NULL; return self; }
-}   // namespace ns_CameraCollisionRig_ctor
 
 // @f4 0x1408245e0
 namespace ns_CameraCollisionRig_dtor {
@@ -283,12 +281,10 @@ void nopClosestPoints_CameraCaster()
 }   // namespace ns_nopClosestPoints_CameraCaster
 
 // @f4 0x1408247a0
-namespace ns_notImplementedShapeCast_CameraCaster {
 // Does nothing (an empty override or callback).
 void notImplementedShapeCast_CameraCaster()
 {
 }
-}   // namespace ns_notImplementedShapeCast_CameraCaster
 
 // @f4 0x1408247b0
 namespace ns_nopShapeCast_CameraCaster {
@@ -714,7 +710,6 @@ void hknpClosestPointFuncs_convexVsExternMesh_CameraCaster(void* apA, void* apB,
 }   // namespace ns_hknpClosestPointFuncs_convexVsExternMesh_CameraCaster
 
 // @f4 0x140825160
-namespace ns_hknpClosestPointFuncs_convexVsHeightField_CameraCaster {
 // Same code as 0x1414c2f30 (matched). Original name unknown.
 
 void hknpHeightFieldShape_getClosestPointsImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
@@ -723,7 +718,6 @@ void hknpClosestPointFuncs_convexVsHeightField_CameraCaster(void* apA, void* apB
 {
 	hknpHeightFieldShape_getClosestPointsImpl(apA, apB, apC, apD, apE, apF, apG, abH);
 }
-}   // namespace ns_hknpClosestPointFuncs_convexVsHeightField_CameraCaster
 
 // @f4 0x140825180
 namespace ns_hknpClosestPointFuncs_convexVsStaticCompound_CameraCaster {
@@ -762,7 +756,6 @@ void hknpClosestPointFuncs_compressedMeshVsCompressedMesh_CameraCaster(void* apA
 }   // namespace ns_hknpClosestPointFuncs_compressedMeshVsCompressedMesh_CameraCaster
 
 // @f4 0x1408251e0
-namespace ns_hknpClosestPointFuncs_heightFieldVsCompressedMesh_CameraCaster {
 // Same code as 0x1414c2f30 (matched). Original name unknown.
 
 void hknpCompressedMeshShapeUtil_getClosestPointsToHeightfield(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
@@ -771,7 +764,6 @@ void hknpClosestPointFuncs_heightFieldVsCompressedMesh_CameraCaster(void* apA, v
 {
 	hknpCompressedMeshShapeUtil_getClosestPointsToHeightfield(apA, apB, apC, apD, apE, apF, apG, abH);
 }
-}   // namespace ns_hknpClosestPointFuncs_heightFieldVsCompressedMesh_CameraCaster
 
 // @f4 0x140825200
 namespace ns_hknpClosestPointFuncs_heightFieldVsHeightfield_CameraCaster {
@@ -1678,7 +1670,6 @@ uint32_t CameraCaster_lambda_4f119525_operator_call(VisitedItem* const& item)
 }   // namespace ns_CameraCaster_lambda_4f119525_operator_call
 
 // @f4 0x140826420
-namespace ns_CameraCaster_lambda_218c895b_operator_call {
 class VisitedItem;
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // handles one item
@@ -1689,7 +1680,6 @@ uint32_t CameraCaster_lambda_218c895b_operator_call(VisitedItem* const& item)
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(item);
     return 1;
 }
-}   // namespace ns_CameraCaster_lambda_218c895b_operator_call
 
 // @f4 0x140826440
 namespace ns_IsValidCollision {
@@ -2056,7 +2046,6 @@ bool CameraCaster_lambda_6da7e401_operator_call(void*, void* entry)
 }   // namespace ns_CameraCaster_lambda_6da7e401_operator_call
 
 // @f4 0x140826a20
-namespace ns_CameraCaster_lambda_6da7e401_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -2067,7 +2056,6 @@ bool CameraCaster_lambda_6da7e401_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_CameraCaster_lambda_6da7e401_helper_func_cdecl
 
 // @f4 0x140826a70
 namespace ns_CameraCaster_lambda_346b8658_operator_call {
@@ -2349,7 +2337,6 @@ unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_CameraCaster(Object* a
 }   // namespace ns_isCollisionEnabled_4_hknpClosestPointsQuery_CameraCaster
 
 // @f4 0x140826dd0
-namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_CameraCaster {
 void hknpCompressedMeshShape_castShapeImpl(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, bool a8, void* a9, void* a10);  // the call forwarded to
 
 // src: reasoned name. Forwards the call, leaving out the seventh argument this overload does not use.
@@ -2358,7 +2345,6 @@ void hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_CameraCaster(void*
 {
     hknpCompressedMeshShape_castShapeImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryAndTargetSwapped, collector, startCollector);
 }
-}   // namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_CameraCaster
 
 // @f4 0x140826e20
 namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpDynamicCompoundShape_CameraCaster {
@@ -2397,7 +2383,6 @@ void hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_CameraCaster(void* qu
 }   // namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_CameraCaster
 
 // @f4 0x140826f10
-namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_CameraCaster {
 void hknpStaticCompoundShape_castShapeImpl(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, bool a8, void* a9, void* a10);  // the call forwarded to
 
 // src: reasoned name. Forwards the call, leaving out the seventh argument this overload does not use.
@@ -2406,7 +2391,6 @@ void hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_CameraCaster(void*
 {
     hknpStaticCompoundShape_castShapeImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryAndTargetSwapped, collector, startCollector);
 }
-}   // namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_CameraCaster
 
 // @f4 0x140826f60
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_CameraCaster {
@@ -6717,7 +6701,6 @@ float init_CameraCollisionRigImpl_fStartColOffsetRad()
 }   // namespace ns_init_CameraCollisionRigImpl_fStartColOffsetRad
 
 // @f4 0x142a6cc40
-namespace ns_init_CameraCollisionRigImpl_fStartRowOffsetRad {
 extern float CameraCollisionRigImpl_fRowSpreadRad;
 extern float CameraCollisionRigImpl_fStartRowOffsetRad;
 
@@ -6726,7 +6709,6 @@ float init_CameraCollisionRigImpl_fStartRowOffsetRad()
     CameraCollisionRigImpl_fStartRowOffsetRad = CameraCollisionRigImpl_fRowSpreadRad * 3.0f * -0.5f;
     return CameraCollisionRigImpl_fRowSpreadRad * 3.0f * -0.5f;
 }
-}   // namespace ns_init_CameraCollisionRigImpl_fStartRowOffsetRad
 
 // @f4 0x142a6cc70
 namespace ns_init_DEG_15_CameraCaster {
@@ -6763,7 +6745,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CameraCaster()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CameraCaster
 
 // @f4 0x142a6cda0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_CameraCaster {
 extern float fHk2BSScaleSC_CameraCaster; // game units per metre (69.99125)
 extern float fBS2HkScaleSC_CameraCaster; // metres per game unit
 
@@ -6772,7 +6753,6 @@ void init_bhkConvert_fBS2HkScaleSC_CameraCaster()
 {
     fBS2HkScaleSC_CameraCaster = 1.0f / fHk2BSScaleSC_CameraCaster;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CameraCaster
 
 // @f4 0x142a6cf80
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CameraCaster {
@@ -6808,7 +6788,6 @@ void init_Movement_Constants_fSmallAngleS_CameraCaster()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CameraCaster
 
 // @f4 0x142a6cfe0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CameraCaster {
 extern float DEG_1_CameraCaster;
 extern float fSmallAngleSpeedS_CameraCaster;
 
@@ -6816,7 +6795,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_CameraCaster()
 {
     fSmallAngleSpeedS_CameraCaster = DEG_1_CameraCaster;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CameraCaster
 
 // @f4 0x142a6d000
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CameraCaster {

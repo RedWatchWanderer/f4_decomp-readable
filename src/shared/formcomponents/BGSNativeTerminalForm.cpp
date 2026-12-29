@@ -305,14 +305,12 @@ BaseFormComponent* BGSNativeTerminalForm_scalar_deleting_dtor(BaseFormComponent*
 #pragma pop_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 
 // @f4 0x1400549d0
-namespace ns_BGSNativeTerminalForm_GetFormComponentType {
 class BGSNativeTerminalForm;
 
 unsigned int BGSNativeTerminalForm_GetFormComponentType(const BGSNativeTerminalForm*)
 {
     return 0x52544e43u;
 }
-}   // namespace ns_BGSNativeTerminalForm_GetFormComponentType
 
 // @f4 0x1429a29f0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSNativeTerminalForm {

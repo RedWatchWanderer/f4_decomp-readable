@@ -28,12 +28,10 @@ void BGSDecalNode_CreateClone()
 }   // namespace ns_BGSDecalNode_CreateClone
 
 // @f4 0x14018a5f0
-namespace ns_BGSDecalNode_CopyMembers {
 // Does nothing (an empty override or callback).
 void BGSDecalNode_CopyMembers()
 {
 }
-}   // namespace ns_BGSDecalNode_CopyMembers
 
 // @f4 0x14018a8e0
 namespace ns_BGSDecalNode_AttachChildEffect {
@@ -392,12 +390,10 @@ void BGSDecalNode_OnVisible(uint8_t* self, uint8_t* arCuller)
 }   // namespace ns_BGSDecalNode_OnVisible
 
 // @f4 0x14018aba0
-namespace ns_BGSDecalNode_ProcessClone {
 // Does nothing (an empty override or callback).
 void BGSDecalNode_ProcessClone()
 {
 }
-}   // namespace ns_BGSDecalNode_ProcessClone
 
 // @f4 0x14018abb0
 namespace ns_BGSDecalNode_AddDecal {
@@ -919,7 +915,6 @@ int RemoveTempDecalFunctor_operator_call(__int64 obj, __int64 obj2, __int64 obj3
 }   // namespace ns_RemoveTempDecalFunctor_operator_call
 
 // @f4 0x14018b2a0
-namespace ns_BGSDecalNode_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSDecalNode_dtor(void*, int);
@@ -939,7 +934,6 @@ void* BGSDecalNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BGSDecalNode_scalar_deleting_dtor
 
 // @f4 0x14018b300
 namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_Add_BGSDecalNode {
@@ -987,14 +981,12 @@ unsigned char BSTempEffectGeometryDecal_IsFading(void* self, void* a2)
 }   // namespace ns_BSTempEffectGeometryDecal_IsFading
 
 // @f4 0x14018b390
-namespace ns_NiNode_IsNode_BGSDecalNode {
 class BGSDecalNode;
 
 BGSDecalNode* NiNode_IsNode_BGSDecalNode(BGSDecalNode* self)
 {
     return self;
 }
-}   // namespace ns_NiNode_IsNode_BGSDecalNode
 
 // @f4 0x14018b3a0
 namespace ns_NiNode_IsNode_BGSDecalNode_2 {
@@ -1077,7 +1069,6 @@ void UintArray::BSTArray_unsigned_int_BSTArrayHeapAllocator_RemoveFast(uint32_t 
 }   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_RemoveFast_BGSDecalNode
 
 // @f4 0x1429ae0c0
-namespace ns_init_BGSDecalNode_ms_RTTI {
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t BGSDecalNode_ms_RTTI;
@@ -1089,4 +1080,3 @@ void RegisterType_BGSDecalNode()
 {
     NiRTTI_ctor(&BGSDecalNode_ms_RTTI, "BGSDecalNode", &NiNode_ms_RTTI);
 }
-}   // namespace ns_init_BGSDecalNode_ms_RTTI

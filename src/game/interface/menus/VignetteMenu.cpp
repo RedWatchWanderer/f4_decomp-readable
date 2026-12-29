@@ -201,7 +201,6 @@ UI_MESSAGE_RESULTS VignetteMenu::ProcessMessage(UIMessage& arMessage)
 }   // namespace ns_VignetteMenu_ProcessMessage
 
 // @f4 0x140be9de0
-namespace ns_VignetteMenu_MapCodeObjectFunctions {
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void* target, const char* name, int argument);
 
 // Calls SWFToCodeFunctionHandler_MapCodeMethodToASFunction on target with the name "OnAnimateOutComplete" and 0.  src: STRING "OnAnimateOutComplete"
@@ -209,10 +208,8 @@ void CallOnAnimateOutComplete(void* target)
 {
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(target, "OnAnimateOutComplete", 0);
 }
-}   // namespace ns_VignetteMenu_MapCodeObjectFunctions
 
 // @f4 0x140be9e00
-namespace ns_VignetteMenu_Call {
 char* InterfaceStrings_QVignetteMenu();
 void UIMessageQueue_AddMessage(char*, char*, uint32_t);
 extern char* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
@@ -227,10 +224,8 @@ void VignetteMenu_Call(char* self, char* arParams)
         UIMessageQueue_AddMessage(value2, result3, 3);
     }
 }
-}   // namespace ns_VignetteMenu_Call
 
 // @f4 0x140be9e40
-namespace ns_TMenuFactory_VignetteMenu_g_pVignetteMenuNameA_ctor {
 extern unsigned char g_pVignetteMenuNameA[];
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer[];
@@ -247,7 +242,6 @@ void* TMenuFactory_VignetteMenu_g_pVignetteMenuNameA_ctor(void* object, void* ob
     UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, g_pVignetteMenuNameA, TMenuFactory_VignetteMenu_g_pVignetteMenuNameA_CreateMenu, object2);
     return object;
 }
-}   // namespace ns_TMenuFactory_VignetteMenu_g_pVignetteMenuNameA_ctor
 
 // @f4 0x140be9eb0
 namespace ns_VignetteMenu_scalar_deleting_dtor {

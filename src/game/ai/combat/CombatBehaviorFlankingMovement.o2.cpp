@@ -2441,12 +2441,10 @@ void BSTDerivedCreator_CombatFlankingSearchData_CombatObjectBase_Destroy(void*, 
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14112e230
-namespace ns_CombatBehaviorContext_CombatBehaviorContextFlankingMovement_Enter {
 // Does nothing (an empty override or callback).
 void CombatBehaviorContext_CombatBehaviorContextFlankingMovement_Enter()
 {
 }
-}   // namespace ns_CombatBehaviorContext_CombatBehaviorContextFlankingMovement_Enter
 
 // @f4 0x14112e240
 namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextFlankingMovement {
@@ -4585,7 +4583,6 @@ uint32_t CombatFlankingSearchData_GetClassType()
 }   // namespace ns_CombatFlankingSearchData_GetClassType
 
 // @f4 0x14112fe50
-namespace ns_CombatPathingGoalPolicyDistract_GetClassType {
 extern uint32_t CombatPathingGoalPolicyDistract_GetClassType_local_static_guard;
 extern uint32_t CombatPathingGoalPolicyDistract_GetClassType_uiclassType;
 
@@ -4603,7 +4600,6 @@ uint32_t CombatPathingGoalPolicyDistract_GetClassType()
     }
     return CombatPathingGoalPolicyDistract_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatPathingGoalPolicyDistract_GetClassType
 
 // @f4 0x14112fea0
 namespace ns_CombatPathingGoalPolicyFlank_GetClassType {
@@ -5286,7 +5282,6 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_
 }   // namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract
 
 // @f4 0x141133550
-namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank {
 extern int CombatPathDestinationActor_GetClassType_local_static_guard;
 extern int CombatPathDestinationActor_GetClassType_uiclassType;
 int CombatObjectBase_GenerateClassType(const char*);
@@ -5306,7 +5301,6 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_
     }
     return nullptr;
 }
-}   // namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank
 
 // @f4 0x1411335c0
 namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant {
@@ -6184,7 +6178,6 @@ void CombatPathT_GetRequestType_CombatBehaviorFlankingMovement(void)
 }   // namespace ns_CombatPathT_GetRequestType_CombatBehaviorFlankingMovement
 
 // @f4 0x141133e70
-namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract {
 void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyDistract();
 
 void CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract(void)
@@ -6192,7 +6185,6 @@ void CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestGe
     CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyDistract();
     return;
 }
-}   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract
 
 // @f4 0x141133e80
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank {
@@ -12441,7 +12433,6 @@ void* CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathReques
 }   // namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank
 
 // @f4 0x141139870
-namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant {
 // src: reasoned name
 
 void* CombatPathDestinationLocation_SetupRequest(void*, void*);
@@ -12450,7 +12441,6 @@ void* CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathReques
 {
     return CombatPathDestinationLocation_SetupRequest(rcx + 224, rcx);
 }
-}   // namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant
 
 // @f4 0x141139880
 namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract {
@@ -13262,10 +13252,8 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorWatchTarge
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWatchTarget_Update
 
 // @f4 0x14113a130
-namespace ns_CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextFlankingMovement {
 extern __declspec(thread) void* volatile CombatBehaviorController_pCurrentThread;
 void CreateContextNode_FlankingMovement_SyncThreadSlot() { CombatBehaviorController_pCurrentThread = CombatBehaviorController_pCurrentThread; }
-}   // namespace ns_CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextFlankingMovement
 
 // @f4 0x14113a160
 namespace ns_CombatPathT_UpdateDestination_CombatBehaviorFlankingMovement {

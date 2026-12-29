@@ -295,7 +295,6 @@ void hkbBehaviorReferenceGenerator::getChildren(int flags, hkbNode::ChildrenInfo
 }   // namespace ns_hkbBehaviorReferenceGenerator_getChildren
 
 // @f4 0x1418a9c70
-namespace ns_hkbBehaviorReferenceGenerator_isValid {
 extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 
 uint8_t hkbBehaviorReferenceGenerator_isValid(int64_t self,uint64_t character,uint64_t errorString)
@@ -306,7 +305,6 @@ uint8_t hkbBehaviorReferenceGenerator_isValid(int64_t self,uint64_t character,ui
   }
   return 1;
 }
-}   // namespace ns_hkbBehaviorReferenceGenerator_isValid
 
 // @f4 0x1418a9cb0
 namespace ns_hkbBehaviorReferenceGenerator_cloneNode {
@@ -533,7 +531,6 @@ void hkbBehaviorReferenceGenerator_operator_new(unsigned long long value)
 }   // namespace ns_hkbBehaviorReferenceGenerator_operator_new
 
 // @f4 0x1418a9e90
-namespace ns_hkbBehaviorReferenceGenerator_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -547,7 +544,6 @@ void hkbBehaviorReferenceGenerator_operator_delete(GameObject* object, uint64_t 
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbBehaviorReferenceGenerator_operator_delete
 
 // @f4 0x1418a9ee0
 namespace ns_hkbBehaviorReferenceGenerator_scalar_deleting_dtor {

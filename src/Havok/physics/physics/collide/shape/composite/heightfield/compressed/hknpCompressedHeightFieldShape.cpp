@@ -300,7 +300,6 @@ void hknpCompressedHeightFieldShape_dtor(Object* apArg1)
 }   // namespace ns_hknpCompressedHeightFieldShape_dtor
 
 // @f4 0x1414feda0
-namespace ns_hknpCompressedHeightFieldShape_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -314,7 +313,6 @@ void hknpCompressedHeightFieldShape_operator_delete(GameObject* object, uint64_t
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpCompressedHeightFieldShape_operator_delete
 
 // @f4 0x1414fedf0
 namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_operator_assign {

@@ -574,7 +574,6 @@ bool NiBlendTransformInterpolator::BlendValues(float fTime, NiObjectNET* pkInter
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
 // @f4 0x141c25010
-namespace ns_NiBlendInterpolator_GetSingleUpdateTime {
 extern float NiBlendInterpolator_INVALID_TIME;
 
 uint8_t NiBlendInterpolator_GetSingleUpdateTime(uint64_t self, uint64_t fTime)
@@ -592,10 +591,8 @@ uint8_t NiBlendInterpolator_GetSingleUpdateTime(uint64_t self, uint64_t fTime)
         return 1;
     }
 }
-}   // namespace ns_NiBlendInterpolator_GetSingleUpdateTime
 
 // @f4 0x141c25030
-namespace ns_NiBlendInterpolator_GetUpdateTimeForItem {
 extern float NiBlendInterpolator_INVALID_TIME;
 
 uint8_t NiBlendInterpolator_GetUpdateTimeForItem(uint64_t self, uint64_t fTime, uint64_t kItem)
@@ -623,10 +620,8 @@ uint8_t NiBlendInterpolator_GetUpdateTimeForItem(uint64_t self, uint64_t fTime, 
         return 0;
     }
 }
-}   // namespace ns_NiBlendInterpolator_GetUpdateTimeForItem
 
 // @f4 0x142af0bc0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiBlendTransformInterpolator {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiBlendTransformInterpolator;
@@ -641,10 +636,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiBlendTransformInterpolator()
 
     ISQRT_ADDITIVE_CONSTANT_NiBlendTransformInterpolator = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiBlendTransformInterpolator
 
 // @f4 0x142af0be0
-namespace ns_init_ISQRT_FACTOR_NiBlendTransformInterpolator {
 extern float real_3f758559;
 extern float real_bf000000;
 extern float real_3f800a31;
@@ -657,4 +650,3 @@ void init_ISQRT_FACTOR_NiBlendTransformInterpolator()
     float denominator = sqrtf(value) * value;
     ISQRT_FACTOR_NiBlendTransformInterpolator = (numerator / denominator) * real_3f800a31;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiBlendTransformInterpolator

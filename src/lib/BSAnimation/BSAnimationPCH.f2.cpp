@@ -4,7 +4,6 @@
 #include <cmath>
 
 // @f4 0x142ae1720
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSAnimationPCH {
 extern float real_3f758559;
 extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_BSAnimationPCH;
@@ -16,10 +15,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSAnimationPCH()
     float factor = real_3f800a31;
     ISQRT_ADDITIVE_CONSTANT_BSAnimationPCH = factor / sqrtf(divisor);
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSAnimationPCH
 
 // @f4 0x142ae1740
-namespace ns_init_ISQRT_FACTOR_BSAnimationPCH {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -37,4 +34,3 @@ void init_ISQRT_FACTOR_BSAnimationPCH()
 
     ISQRT_FACTOR_BSAnimationPCH = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_BSAnimationPCH

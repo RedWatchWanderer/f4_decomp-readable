@@ -35,7 +35,6 @@ LockGuard* bnet_impl_ConstLockedPtr_ctor(LockGuard* self, void* object, LockOwne
 }   // namespace ns_bnet_impl_ConstLockedPtr_ctor
 
 // @f4 0x1425adb00
-namespace ns_bnet_impl_ConstLockedPtr_dtor {
 extern "C" {
     extern void bnet_impl_Mutex_unlock(void* rcx);
 }
@@ -50,4 +49,3 @@ extern "C" void bnet_impl_ConstLockedPtr_dtor(void* rcx)
         bnet_impl_Mutex_unlock(adjusted_ptr);
     }
 }
-}   // namespace ns_bnet_impl_ConstLockedPtr_dtor

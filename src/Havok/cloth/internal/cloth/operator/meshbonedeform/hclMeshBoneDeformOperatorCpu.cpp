@@ -49,14 +49,12 @@ void* hclMeshBoneDeformOperator_ctor(Object* apArg1)
 }   // namespace ns_hclMeshBoneDeformOperator_ctor_hclMeshBoneDeformOperatorCpu
 
 // @f4 0x141ebbcc0
-namespace ns_hclMeshBoneDeformOperator_spuElfsSupported {
 class hclMeshBoneDeformOperator;
 
 unsigned int hclMeshBoneDeformOperator_spuElfsSupported(const hclMeshBoneDeformOperator*)
 {
     return 0x1u;
 }
-}   // namespace ns_hclMeshBoneDeformOperator_spuElfsSupported
 
 // @f4 0x141ebbcd0
 namespace ns_hclMeshBoneDeformOperator_spuSupported {

@@ -287,7 +287,6 @@ void Reader::NiStreamSaveBinary_float(void* buffer)
 }   // namespace ns_NiStreamSaveBinary_float_NiPoint3
 
 // @f4 0x142aee890
-namespace ns_init_DEG_1_NiPoint3 {
 extern float DEG_TO_RAD_NiPoint3;
 extern float DEG_1_NiPoint3;
 
@@ -295,10 +294,8 @@ void init_DEG_1_NiPoint3()
 {
     DEG_1_NiPoint3 = DEG_TO_RAD_NiPoint3;
 }
-}   // namespace ns_init_DEG_1_NiPoint3
 
 // @f4 0x142aee8b0
-namespace ns_init_DEG_360_NiPoint3 {
 extern float DEG_1_NiPoint3;
 extern float DEG_360_NiPoint3;
 
@@ -307,10 +304,8 @@ void init_DEG_360_NiPoint3()
 {
     DEG_360_NiPoint3 = DEG_1_NiPoint3 * 360.0f;
 }
-}   // namespace ns_init_DEG_360_NiPoint3
 
 // @f4 0x142aee8d0
-namespace ns_init_DEG_90_NiPoint3 {
 extern float DEG_1_NiPoint3;
 extern float DEG_90_NiPoint3;
 
@@ -319,4 +314,3 @@ void init_DEG_90_NiPoint3()
 {
     DEG_90_NiPoint3 = DEG_1_NiPoint3 * 90.0f;
 }
-}   // namespace ns_init_DEG_90_NiPoint3

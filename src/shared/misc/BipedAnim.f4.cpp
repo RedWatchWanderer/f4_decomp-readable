@@ -8252,11 +8252,9 @@ SettingT<GameSettingCollection> sHandToHandIcon("sHandToHandIcon", "Icons\\Weapo
 }   // namespace ns_init_sHandToHandIcon
 
 // @f4 0x142b59ae0
-namespace ns_atexit_fBodyMorphWeaponAdjustMult {
 // src: PC_PDB_2019 0x1429af720: fBodyMorphWeaponAdjustMult. One definition, two functions: its dynamic initializer 0x1429af720 and its atexit
 // destructor 0x142b59ae0.
 SettingT<GameSettingCollection> fBodyMorphWeaponAdjustMult("fBodyMorphWeaponAdjustMult", 0.5f);
-}   // namespace ns_atexit_fBodyMorphWeaponAdjustMult
 
 // @f4 0x142b59b20
 namespace ns_atexit_sHandToHandIcon {

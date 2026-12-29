@@ -1122,7 +1122,6 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 }   // namespace ns_bnet_VCCS_Catalog_GetItemRequest_scalar_deleting_dtor
 
 // @f4 0x14268c350
-namespace ns_bnet_VCCS_Catalog_Item_scalar_deleting_dtor {
 void bnet_VCCS_Catalog_Item_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -1135,7 +1134,6 @@ void* bnet_VCCS_Catalog_Item_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_bnet_VCCS_Catalog_Item_scalar_deleting_dtor
 
 // @f4 0x14268c820
 namespace ns_bnet_VCCS_Catalog_BuildUrl {

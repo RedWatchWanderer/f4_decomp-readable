@@ -296,7 +296,6 @@ bool NavMeshSearchClosePoint::IsGoalNode(const Node *apNode) {
 }   // namespace ns_NavMeshSearchClosePoint_IsGoalNode
 
 // @f4 0x140782000
-namespace ns_AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_DefaultConstructNodeHelper {
 unsigned char BSTBTreePolicy_GetAtImpl_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(__int64, __int64, __int64);
 __int64 BSTObjectArena_Reserve_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(__int64);
 void BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchClosePoint_2(__int64, __int64, __int64);
@@ -352,7 +351,6 @@ int AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeH
     done:
     return result;
 }
-}   // namespace ns_AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_DefaultConstructNodeHelper
 
 // @f4 0x140784410
 namespace ns_AStarSearch_BuildPathStep_BSFastNavmeshTriLocation {

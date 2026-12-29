@@ -804,7 +804,6 @@ bool TESRegionList_lambda_278cbd02_operator_call(void*, void* entry)
 }   // namespace ns_TESRegionList_lambda_278cbd02_operator_call
 
 // @f4 0x140292e80
-namespace ns_TESRegionList_lambda_278cbd02_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -814,7 +813,6 @@ bool TESRegionList_lambda_278cbd02_helper_func_cdecl(void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_TESRegionList_lambda_278cbd02_helper_func_cdecl
 
 // @f4 0x140292ec0
 namespace ns_BSSimpleList_TESRegion_dtor {

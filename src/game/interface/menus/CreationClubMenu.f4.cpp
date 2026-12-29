@@ -8565,11 +8565,9 @@ SettingT<INISettingCollection> fSteamPollInterval("fSteamPollInterval:Bethesda.n
 }   // namespace ns_init_fSteamPollInterval
 
 // @f4 0x142a85c60
-namespace ns_init_sCClubCancelSoundFile {
 // src: PC_PDB_2019 0x142a85c60: sCClubCancelSoundFile. One definition, two functions: its dynamic initializer 0x142a85c60 and its atexit
 // destructor 0x142bcd5d0.
 SettingT<INISettingCollection> sCClubCancelSoundFile("sCClubCancelSoundFile:General", "UIMenuCancel");
-}   // namespace ns_init_sCClubCancelSoundFile
 
 // @f4 0x142a85cc0
 namespace ns_init_sCClubFocusSoundFile {
@@ -8579,11 +8577,9 @@ SettingT<INISettingCollection> sCClubFocusSoundFile("sCClubFocusSoundFile:Genera
 }   // namespace ns_init_sCClubFocusSoundFile
 
 // @f4 0x142a85d20
-namespace ns_init_sCClubOKSoundFile {
 // src: PC_PDB_2019 0x142a85d20: sCClubOKSoundFile. One definition, two functions: its dynamic initializer 0x142a85d20 and its atexit
 // destructor 0x142bcd650.
 SettingT<INISettingCollection> sCClubOKSoundFile("sCClubOKSoundFile:General", "UIMenuOK");
-}   // namespace ns_init_sCClubOKSoundFile
 
 // @f4 0x142a85d80
 namespace ns_init_sCClubPopupSoundFile {
@@ -8593,11 +8589,9 @@ SettingT<INISettingCollection> sCClubPopupSoundFile("sCClubPopupSoundFile:Genera
 }   // namespace ns_init_sCClubPopupSoundFile
 
 // @f4 0x142a85de0
-namespace ns_init_sCClubPurchaseSoundFile {
 // src: PC_PDB_2019 0x142a85de0: sCClubPurchaseSoundFile. One definition, two functions: its dynamic initializer 0x142a85de0 and its atexit
 // destructor 0x142bcd6d0.
 SettingT<INISettingCollection> sCClubPurchaseSoundFile("sCClubPurchaseSoundFile:General", "UILevelUpTextPerkIcon");
-}   // namespace ns_init_sCClubPurchaseSoundFile
 
 // @f4 0x142a85e40
 namespace ns_init_sCClubTabLeftSoundFile {
@@ -8607,11 +8601,9 @@ SettingT<INISettingCollection> sCClubTabLeftSoundFile("sCClubTabLeftSoundFile:Ge
 }   // namespace ns_init_sCClubTabLeftSoundFile
 
 // @f4 0x142a85ea0
-namespace ns_init_sCClubTabRightSoundFile {
 // src: PC_PDB_2019 0x142a85ea0: sCClubTabRightSoundFile. One definition, two functions: its dynamic initializer 0x142a85ea0 and its atexit
 // destructor 0x142bcd750.
 SettingT<INISettingCollection> sCClubTabRightSoundFile("sCClubTabRightSoundFile:General", "UIPipBoyRotaryHorizontalRight");
-}   // namespace ns_init_sCClubTabRightSoundFile
 
 // @f4 0x142a85f00
 namespace ns_init_sCreationsDownloadDirectory {
@@ -8621,11 +8613,9 @@ SettingT<INISettingCollection> sCreationsDownloadDirectory("sCreationsDownloadDi
 }   // namespace ns_init_sCreationsDownloadDirectory
 
 // @f4 0x142a85f60
-namespace ns_init_sCreationsInstallDirectory {
 // src: PC_PDB_2019 0x142a85f60: sCreationsInstallDirectory. One definition, two functions: its dynamic initializer 0x142a85f60 and its atexit
 // destructor 0x142bcd7d0.
 SettingT<INISettingCollection> sCreationsInstallDirectory("sCreationsInstallDirectory:Bethesda.net", "");
-}   // namespace ns_init_sCreationsInstallDirectory
 
 // @f4 0x142bcd550
 namespace ns_atexit_fSteamPollDuration {
@@ -8635,11 +8625,9 @@ SettingT<INISettingCollection> fSteamPollDuration("fSteamPollDuration:Bethesda.n
 }   // namespace ns_atexit_fSteamPollDuration
 
 // @f4 0x142bcd590
-namespace ns_atexit_fSteamPollInterval {
 // src: PC_PDB_2019 0x142a85bb0: fSteamPollInterval. One definition, two functions: its dynamic initializer 0x142a85bb0 and its atexit
 // destructor 0x142bcd590.
 SettingT<INISettingCollection> fSteamPollInterval("fSteamPollInterval:Bethesda.net", 10.0f);
-}   // namespace ns_atexit_fSteamPollInterval
 
 // @f4 0x142bcd5d0
 namespace ns_atexit_sCClubCancelSoundFile {
@@ -8649,11 +8637,9 @@ SettingT<INISettingCollection> sCClubCancelSoundFile("sCClubCancelSoundFile:Gene
 }   // namespace ns_atexit_sCClubCancelSoundFile
 
 // @f4 0x142bcd610
-namespace ns_atexit_sCClubFocusSoundFile {
 // src: PC_PDB_2019 0x142a85cc0: sCClubFocusSoundFile. One definition, two functions: its dynamic initializer 0x142a85cc0 and its atexit
 // destructor 0x142bcd610.
 SettingT<INISettingCollection> sCClubFocusSoundFile("sCClubFocusSoundFile:General", "UIMenuFocus");
-}   // namespace ns_atexit_sCClubFocusSoundFile
 
 // @f4 0x142bcd650
 namespace ns_atexit_sCClubOKSoundFile {
@@ -8663,11 +8649,9 @@ SettingT<INISettingCollection> sCClubOKSoundFile("sCClubOKSoundFile:General", "U
 }   // namespace ns_atexit_sCClubOKSoundFile
 
 // @f4 0x142bcd690
-namespace ns_atexit_sCClubPopupSoundFile {
 // src: PC_PDB_2019 0x142a85d80: sCClubPopupSoundFile. One definition, two functions: its dynamic initializer 0x142a85d80 and its atexit
 // destructor 0x142bcd690.
 SettingT<INISettingCollection> sCClubPopupSoundFile("sCClubPopupSoundFile:General", "UIMenuPopUpGeneric");
-}   // namespace ns_atexit_sCClubPopupSoundFile
 
 // @f4 0x142bcd6d0
 namespace ns_atexit_sCClubPurchaseSoundFile {
@@ -8677,11 +8661,9 @@ SettingT<INISettingCollection> sCClubPurchaseSoundFile("sCClubPurchaseSoundFile:
 }   // namespace ns_atexit_sCClubPurchaseSoundFile
 
 // @f4 0x142bcd710
-namespace ns_atexit_sCClubTabLeftSoundFile {
 // src: PC_PDB_2019 0x142a85e40: sCClubTabLeftSoundFile. One definition, two functions: its dynamic initializer 0x142a85e40 and its atexit
 // destructor 0x142bcd710.
 SettingT<INISettingCollection> sCClubTabLeftSoundFile("sCClubTabLeftSoundFile:General", "UIPipBoyRotaryHorizontalLeft");
-}   // namespace ns_atexit_sCClubTabLeftSoundFile
 
 // @f4 0x142bcd750
 namespace ns_atexit_sCClubTabRightSoundFile {
@@ -8691,11 +8673,9 @@ SettingT<INISettingCollection> sCClubTabRightSoundFile("sCClubTabRightSoundFile:
 }   // namespace ns_atexit_sCClubTabRightSoundFile
 
 // @f4 0x142bcd790
-namespace ns_atexit_sCreationsDownloadDirectory {
 // src: PC_PDB_2019 0x142a85f00: sCreationsDownloadDirectory. One definition, two functions: its dynamic initializer 0x142a85f00 and its atexit
 // destructor 0x142bcd790.
 SettingT<INISettingCollection> sCreationsDownloadDirectory("sCreationsDownloadDirectory:Bethesda.net", "Creations");
-}   // namespace ns_atexit_sCreationsDownloadDirectory
 
 // @f4 0x142bcd7d0
 namespace ns_atexit_sCreationsInstallDirectory {

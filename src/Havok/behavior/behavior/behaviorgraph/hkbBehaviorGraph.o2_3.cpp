@@ -292,7 +292,6 @@ Result* hkDisableError_ctor(Result* result, unsigned int id)
 }   // namespace ns_hkDisableError_ctor
 
 // @f4 0x1417449c0
-namespace ns_hkbNodeInternalStateInfo_ctor_hkbBehaviorGraph {
 extern uint8_t hkbNodeInternalStateInfo_vftable[];
 extern void hkStringPtr_ctor(uint64_t);
 
@@ -305,7 +304,6 @@ uint64_t * hkbNodeInternalStateInfo_ctor(uint64_t *self)
   self[4] = 0;
   return self;
 }
-}   // namespace ns_hkbNodeInternalStateInfo_ctor_hkbBehaviorGraph
 
 // @f4 0x141744a50
 namespace ns_hkArray_hkbNodeInfo_hkContainerHeapAllocator_dtor {

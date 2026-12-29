@@ -460,7 +460,6 @@ void PlayerCharacter_ModStealWarning(void *object) {
 }   // namespace ns_PlayerCharacter_ModStealWarning
 
 // @f4 0x140eb1d00
-namespace ns_PlayerCharacter_ModPickPocketWarning {
 extern float real_bf800000;
 extern float fWarningTimer_uValue_str;
 
@@ -477,7 +476,6 @@ float PlayerCharacter_ModPickPocketWarning(uint64_t self)
         return value231;
     }
 }
-}   // namespace ns_PlayerCharacter_ModPickPocketWarning
 
 // @f4 0x140eb1d30
 namespace ns_PlayerCharacter_QWarnToLeave {
@@ -1072,7 +1070,6 @@ void PlayerCharacter_LockOutOfTerminal(Entity* entity, uint32_t* input)
 }   // namespace ns_PlayerCharacter_LockOutOfTerminal
 
 // @f4 0x140ebd2f0
-namespace ns_PlayerCharacter_UpdateTimers {
 // src: PC_PDB_2019 0x140ebd2f0 (declaration types; members are read and written at byte offsets)
 
 extern float real_3fc00000;
@@ -1281,7 +1278,6 @@ void PlayerCharacter_UpdateTimers(uint8_t* self, float afDelta)
         v12 = t23;
     }
 }
-}   // namespace ns_PlayerCharacter_UpdateTimers
 
 // @f4 0x140ebdf00
 namespace ns_PlayerCharacter_UpdateNearbyMapMarkers {

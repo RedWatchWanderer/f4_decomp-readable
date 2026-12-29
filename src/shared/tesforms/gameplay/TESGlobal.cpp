@@ -459,7 +459,6 @@ TESGlobalFormFactory* TESGlobalFormFactory_DeletingDestructor(TESGlobalFormFacto
 }   // namespace ns_ConcreteFormFactory_TESGlobal_11_scalar_deleting_dtor
 
 // @f4 0x1404df4f0
-namespace ns_ConcreteObjectFormFactory_TESGlobal_11_58_4_scalar_deleting_dtor {
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_TESGlobal_11_vftable[];
 void IFormFactory_dtor(void* object);
@@ -481,7 +480,6 @@ void* DeleteConcreteObjectFormFactoryOfTESGlobal(void* object, uint32_t flags) {
     }
     return object;
 }
-}   // namespace ns_ConcreteObjectFormFactory_TESGlobal_11_58_4_scalar_deleting_dtor
 
 // @f4 0x1404df560
 namespace ns_TESGlobal_scalar_deleting_dtor {
@@ -585,7 +583,6 @@ const char* TESGlobal_GetFormEditorID(TESGlobal_Stub* self) { return (unsigned l
 }   // namespace ns_TESGlobal_GetFormEditorID
 
 // @f4 0x1404df660
-namespace ns_ConcreteFormFactory_TESGlobal_11_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -594,7 +591,6 @@ ENUM_FORM_ID GetTESGlobalFactoryFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0xb);
 }
-}   // namespace ns_ConcreteFormFactory_TESGlobal_11_GetFormID
 
 // @f4 0x1404df670
 namespace ns_ConcreteFormFactory_TESGlobal_11_GetFormName {
@@ -631,7 +627,6 @@ void *ConcreteObjectFormFactory_TESGlobal_11_58_4_GetObjectName(ObjectWithPointe
 }   // namespace ns_ConcreteObjectFormFactory_TESGlobal_11_58_4_GetObjectName
 
 // @f4 0x1404df6a0
-namespace ns_ConcreteObjectFormFactory_TESGlobal_11_58_4_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -640,7 +635,6 @@ OBJECT_TYPE GetTESGlobalFactoryObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x3a);
 }
-}   // namespace ns_ConcreteObjectFormFactory_TESGlobal_11_58_4_GetObjectType
 
 // @f4 0x1404df6b0
 namespace ns_TESGlobal_SetFormEditorID {
@@ -695,7 +689,6 @@ void init_ValueIntSubTag()
 }   // namespace ns_init_ValueIntSubTag
 
 // @f4 0x1429d1290
-namespace ns_init_ValueSubTag {
 class BSFixedString;
 
 extern BSFixedString ValueSubTag;
@@ -708,7 +701,6 @@ void init_ValueSubTag()
     BSFixedString_ctor_char(&ValueSubTag, "Value");
     atexit_atonexit(atexit_ValueSubTag);
 }
-}   // namespace ns_init_ValueSubTag
 
 // @f4 0x1429d12c0
 namespace ns_init_sGlobalFactory {
@@ -727,14 +719,12 @@ void init_sGlobalFactory()
 }   // namespace ns_init_sGlobalFactory
 
 // @f4 0x142b6c370
-namespace ns_atexit_ValueIntSubTag {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char ValueIntSubTag;
 void BSFixedString_dtor(void *object);
 
 void atexit_ValueIntSubTag() { BSFixedString_dtor(&ValueIntSubTag); }
-}   // namespace ns_atexit_ValueIntSubTag
 
 // @f4 0x142b6c380
 namespace ns_atexit_ValueSubTag {

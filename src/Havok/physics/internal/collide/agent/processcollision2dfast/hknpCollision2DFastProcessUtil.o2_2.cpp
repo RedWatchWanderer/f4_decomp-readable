@@ -4,7 +4,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x1419134d0
-namespace ns_computeMinMax {
 // src: PC_PDB_2019 0x1419134d0
 void computeMinMax(hk4xVector2f const& vertsA, hk4xVector2f const& vertsB, hk4xVector2f const& edgeDirectionsA4, hk4xVector2f const& edgeDirectionsB4, hk4xVector2f const& edgeDirectionsB4normalized, hkVector4f& mins, hkVector4f& maxs, hkVector4f& distAToB)
 {
@@ -33,4 +32,3 @@ void computeMinMax(hk4xVector2f const& vertsA, hk4xVector2f const& vertsB, hk4xV
 	mins.zeroIfTrue(less0);
 	maxs.setSelect(less0, fractions, hkVector4f::getConstant<HK_QUADREAL_1>());
 }
-}   // namespace ns_computeMinMax

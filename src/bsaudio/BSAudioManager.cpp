@@ -5848,7 +5848,6 @@ void ClearArray_BSTSmallArray_unsigned_int_2_BSTArrayHeapAllocator(RecordArray* 
 }   // namespace ns_ClearArray_BSTSmallArray_unsigned_int_2_BSTArrayHeapAllocator
 
 // @f4 0x141ad5760
-namespace ns_BSTBTreePolicy_ClearEachImpl_BSGameSound {
 extern void BSTBTreePolicy_ClearNode_BSGameSound(void* self, void* a2, void* arg, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
@@ -5865,7 +5864,6 @@ void BSTBTreePolicy_ClearEachImpl_BSGameSound(void* self, void* arg, bool freeNo
     }
     *reinterpret_cast<uint32_t*>(base + 0x8) = 0;
 }
-}   // namespace ns_BSTBTreePolicy_ClearEachImpl_BSGameSound
 
 // @f4 0x141ad5830
 namespace ns_BSTBTreePolicy_ClearNode_BSGameSound {
@@ -14782,12 +14780,10 @@ void BSTScatterTableKernel_dtor_VolumeFadeDesc()
 }   // namespace ns_BSTScatterTableKernel_dtor_VolumeFadeDesc
 
 // @f4 0x141adec70
-namespace ns_BSTScatterTableKernel_dtor_NiPointer_NiAVObject {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_dtor_NiPointer_NiAVObject()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_dtor_NiPointer_NiAVObject
 
 // @f4 0x141adec80
 namespace ns_BSTScatterTableKernel_dtor_BSISoundCategory {
@@ -17741,7 +17737,6 @@ void* BSTScatterTableHeapAllocator_Allocate_SndCallbackEntry(ArrayAllocator*, ui
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_SndCallbackEntry
 
 // @f4 0x141ae1920
-namespace ns_BSTScatterTableHeapAllocator_Allocate_CategoryChangeCrossfade {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -17759,7 +17754,6 @@ void* BSTScatterTableHeapAllocator_Allocate_CategoryChangeCrossfade(ArrayAllocat
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CategoryChangeCrossfade
 
 // @f4 0x141ae1970
 namespace ns_BSTScatterTableHeapAllocator_Allocate_SyncedSeekInfo {

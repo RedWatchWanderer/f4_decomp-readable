@@ -38,7 +38,6 @@ bool Matrix3::hkMatrix3f_isApproximatelyEqual(const Matrix3& other, float tolera
 }   // namespace ns_hkMatrix3f_isApproximatelyEqual
 
 // @f4 0x14169c4c0
-namespace ns_hkMatrix3f_isApproximatelyEqualSimd {
 extern "C" uint8_t hkMatrix3f_isApproximatelyEqualSimd(const void* a, const void* b, const void* c)
 {
     const __m128* pa = static_cast<const __m128*>(a);
@@ -56,7 +55,6 @@ extern "C" uint8_t hkMatrix3f_isApproximatelyEqualSimd(const void* a, const void
     int mask = _mm_movemask_ps(cmp) & 7;
     return mask == 7;
 }
-}   // namespace ns_hkMatrix3f_isApproximatelyEqualSimd
 
 // @f4 0x14169c520
 namespace ns_hkMatrix3f_isSymmetric {
@@ -250,7 +248,6 @@ void AccumulateScaledPackedVector3(PackedVector3* sum, const __m128* scale, cons
 }   // namespace ns_hkMatrix3f_addMul
 
 // @f4 0x14169cda0
-namespace ns_hkMatrix3f_changeBasis {
 extern "C" void hkMatrix3f_setMulInverse(void* self, void* a, void* b);
 extern "C" void hkMatrix3f_setMul(void* self, void* a, void* b);
 
@@ -260,7 +257,6 @@ extern "C" void hkMatrix3f_changeBasis(void* self, void* a)
     hkMatrix3f_setMulInverse(buf, self, a);
     hkMatrix3f_setMul(self, a, buf);
 }
-}   // namespace ns_hkMatrix3f_changeBasis
 
 // @f4 0x14169cdf0
 namespace ns_hkMatrix3f_add {
@@ -353,7 +349,6 @@ bool hkMatrix3f_isOk(const Matrix* m)
 }   // namespace ns_hkMatrix3f_isOk
 
 // @f4 0x14169cf10
-namespace ns_hkMatrix3f_getDeterminant {
 __m128* hkMatrix3f_getDeterminant(const __m128* input, __m128* output)
 {
     __m128* result = output;
@@ -386,7 +381,6 @@ __m128* hkMatrix3f_getDeterminant(const __m128* input, __m128* output)
     *result = xmm1;
     return result;
 }
-}   // namespace ns_hkMatrix3f_getDeterminant
 
 // @f4 0x14169dc40
 namespace ns_hkMatrix3f_setMulMat3Mat3 {
@@ -419,7 +413,6 @@ void Matrix::hkMatrix3f_setMulMat3Mat3_2(const Matrix& left, const Matrix& right
 }   // namespace ns_hkMatrix3f_setMulMat3Mat3
 
 // @f4 0x14169dca0
-namespace ns_hkMatrix3f_invertSymmetric_2 {
 void hkMatrix3f_invertSymmetric_2();
 
 void hkMatrix3f_invertSymmetric_3(void)
@@ -427,7 +420,6 @@ void hkMatrix3f_invertSymmetric_3(void)
     hkMatrix3f_invertSymmetric_2();
     return;
 }
-}   // namespace ns_hkMatrix3f_invertSymmetric_2
 
 // @f4 0x14169dd70
 namespace ns_constructSchurMatrixUnchecked_hkMatrix3f {
@@ -474,7 +466,6 @@ void constructSchurMatrixUnchecked_hkMatrix3f(const hkMatrix3f& M, int p, int q,
 }   // namespace ns_constructSchurMatrixUnchecked_hkMatrix3f
 
 // @f4 0x14169de20
-namespace ns_frobeniusNormSqr_hkMatrix3f {
 uint64_t frobeniusNormSqr_hkMatrix3f(uint64_t arg1, uint64_t arg2)
 {
     const __m128 value1 = _mm_load_ps(reinterpret_cast<const float*>(arg2));
@@ -483,7 +474,6 @@ uint64_t frobeniusNormSqr_hkMatrix3f(uint64_t arg1, uint64_t arg2)
     _mm_store_ps(reinterpret_cast<float*>(arg1), _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_shuffle_ps(_mm_mul_ps(value1, value1), _mm_mul_ps(value1, value1), 85), _mm_shuffle_ps(_mm_mul_ps(value1, value1), _mm_mul_ps(value1, value1), 0)), _mm_shuffle_ps(_mm_mul_ps(value1, value1), _mm_mul_ps(value1, value1), 170)), _mm_add_ps(_mm_add_ps(_mm_shuffle_ps(_mm_mul_ps(value2, value2), _mm_mul_ps(value2, value2), 85), _mm_shuffle_ps(_mm_mul_ps(value2, value2), _mm_mul_ps(value2, value2), 0)), _mm_shuffle_ps(_mm_mul_ps(value2, value2), _mm_mul_ps(value2, value2), 170))), _mm_add_ps(_mm_add_ps(_mm_shuffle_ps(_mm_mul_ps(value3, value3), _mm_mul_ps(value3, value3), 85), _mm_shuffle_ps(_mm_mul_ps(value3, value3), _mm_mul_ps(value3, value3), 0)), _mm_shuffle_ps(_mm_mul_ps(value3, value3), _mm_mul_ps(value3, value3), 170))));
     return arg1;
 }
-}   // namespace ns_frobeniusNormSqr_hkMatrix3f
 
 // @f4 0x14169de90
 namespace ns_offDiagNormSqr {
@@ -769,13 +759,11 @@ Vector Matrix::hkMatrix3f_getElement_0_0() const
 }   // namespace ns_hkMatrix3f_getElement_0_0
 
 // @f4 0x14169e0c0
-namespace ns_hkSimdFloat32_operator_le {
 // src: reasoned - compares the low vector component using the unordered less-or-equal scalar intrinsic.
 bool IsLowComponentLessOrEqual(const __m128* left, const __m128* right)
 {
     return _mm_ucomile_ss(*left, *right) != 0;
 }
-}   // namespace ns_hkSimdFloat32_operator_le
 
 // @f4 0x14169e0d0
 namespace ns_hkMatrix3f_addMul_2 {
@@ -824,7 +812,6 @@ void hkMatrix3UtilImpl<hkFloat32>::_computeTransposeMul(const hkRealTypes<hkFloa
 // @f4 0x14169e280
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_hkMatrix3f_setInverseSymmetric {
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #undef hkSse_floatTwo
@@ -869,6 +856,5 @@ void hkMatrix3f_setInverseSymmetric(hkMatrix3f* matrix, const hkMatrix3f& src)
     matrix->getColumn<1>().setMul(cofactor1, inverseDeterminant);
     matrix->getColumn<2>().setMul(cofactor2, inverseDeterminant);
 }
-}   // namespace ns_hkMatrix3f_setInverseSymmetric
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")

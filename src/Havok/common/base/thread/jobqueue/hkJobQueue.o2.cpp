@@ -658,7 +658,6 @@ int hkJobQueue_findNextJob(JobQueue* queue, void* jobOut, DynamicData* data)
 }   // namespace ns_hkJobQueue_findNextJob
 
 // @f4 0x142ae30c0
-namespace ns_init_hkThreadNumber {
 extern uint32_t hkThreadNumber;
 extern uint32_t atexit_hkThreadNumber;
 
@@ -670,4 +669,3 @@ void init_hkThreadNumber()
     hkThreadNumber = key;
     atexit_atonexit(&atexit_hkThreadNumber);
 }
-}   // namespace ns_init_hkThreadNumber

@@ -156,7 +156,6 @@ hkResult hkServerDebugDisplayHandler::addGeometry(const hkArrayBase<hkDisplayGeo
 }   // namespace ns_hkServerDebugDisplayHandler_addGeometry
 
 // @f4 0x141a924f0
-namespace ns_hkServerDebugDisplayHandler_addGeometryInstance {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -193,7 +192,6 @@ finish:
   *originalInstanceID = (uint32_t)!value1;
   return originalInstanceID;
 }
-}   // namespace ns_hkServerDebugDisplayHandler_addGeometryInstance
 
 // @f4 0x141a925c0
 namespace ns_hkServerDebugDisplayHandler_setGeometryPickable {
@@ -301,7 +299,6 @@ hkResult hkServerDebugDisplayHandler::setGeometryPickable(hkBool isPickable, hkU
 }   // namespace ns_hkServerDebugDisplayHandler_setGeometryPickable
 
 // @f4 0x141a92680
-namespace ns_hkServerDebugDisplayHandler_setGeometryColor {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -337,7 +334,6 @@ finish:
   *argument2 = (uint32_t)!value1;
   return argument2;
 }
-}   // namespace ns_hkServerDebugDisplayHandler_setGeometryColor
 
 // @f4 0x141a92740
 namespace ns_hkServerDebugDisplayHandler_setGeometryTransparency {
@@ -417,7 +413,6 @@ void* hkServerDebugDisplayHandler_setGeometryTransparency(Object* apArg1, Object
 }   // namespace ns_hkServerDebugDisplayHandler_setGeometryTransparency
 
 // @f4 0x141a92800
-namespace ns_hkServerDebugDisplayHandler_updateGeometry_hkTransformf {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -456,10 +451,8 @@ finish:
   *argument2 = (uint32_t)!value2;
   return argument2;
 }
-}   // namespace ns_hkServerDebugDisplayHandler_updateGeometry_hkTransformf
 
 // @f4 0x141a928c0
-namespace ns_hkServerDebugDisplayHandler_updateGeometry_hkMatrix4f {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -496,10 +489,8 @@ finish:
   *argument2 = (uint32_t)!value1;
   return argument2;
 }
-}   // namespace ns_hkServerDebugDisplayHandler_updateGeometry_hkMatrix4f
 
 // @f4 0x141a92990
-namespace ns_hkServerDebugDisplayHandler_updateGeometries {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -545,10 +536,8 @@ uint32_t * hkServerDebugDisplayHandler_updateGeometries(int64_t argument1,uint32
   *argument2 = (uint32_t)!value3;
   return argument2;
 }
-}   // namespace ns_hkServerDebugDisplayHandler_updateGeometries
 
 // @f4 0x141a92a90
-namespace ns_hkServerDebugDisplayHandler_updateGeometryVerts {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -589,7 +578,6 @@ uint32_t * hkServerDebugDisplayHandler_updateGeometryVerts(int64_t argument1,uin
   *argument2 = (uint32_t)!value1;
   return argument2;
 }
-}   // namespace ns_hkServerDebugDisplayHandler_updateGeometryVerts
 
 // @f4 0x141a92b80
 #pragma push_macro("HK_MONITOR_ADD_VALUE")
@@ -802,7 +790,6 @@ hkResult hkServerDebugDisplayHandler::skinGeometry(hkUlong* ids, int numIds, con
 #pragma pop_macro("HK_TIMER_INTERN")
 
 // @f4 0x141a92d70
-namespace ns_hkServerDebugDisplayHandler_removeGeometry {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -837,7 +824,6 @@ finish:
   *id = (uint32_t)!value1;
   return id;
 }
-}   // namespace ns_hkServerDebugDisplayHandler_removeGeometry
 
 // @f4 0x141a92e30
 namespace ns_hkServerDebugDisplayHandler_updateCamera {
@@ -919,7 +905,6 @@ hkResult hkServerDebugDisplayHandler::updateCamera(const hkVector4f& from, const
 }   // namespace ns_hkServerDebugDisplayHandler_updateCamera
 
 // @f4 0x141a92f50
-namespace ns_hkServerDebugDisplayHandler_displayPoint {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -957,10 +942,8 @@ finish:
   *argument2 = (uint32_t)!value1;
   return argument2;
 }
-}   // namespace ns_hkServerDebugDisplayHandler_displayPoint
 
 // @f4 0x141a93020
-namespace ns_hkServerDebugDisplayHandler_displayLine {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -999,7 +982,6 @@ finish:
   *argument2 = (uint32_t)!value1;
   return argument2;
 }
-}   // namespace ns_hkServerDebugDisplayHandler_displayLine
 
 // @f4 0x141a93100
 namespace ns_hkServerDebugDisplayHandler_displayTriangle {
@@ -1126,7 +1108,6 @@ void* hkServerDebugDisplayHandler::displayTriangle(Object6* a, Object2* b, Objec
 }   // namespace ns_hkServerDebugDisplayHandler_displayTriangle
 
 // @f4 0x141a93250
-namespace ns_hkServerDebugDisplayHandler_displayText {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern uint64_t hkString_strLen(uint64_t);
@@ -1174,7 +1155,6 @@ finish:
   *argument2 = (uint32_t)!value1;
   return argument2;
 }
-}   // namespace ns_hkServerDebugDisplayHandler_displayText
 
 // @f4 0x141a93340
 namespace ns_hkServerDebugDisplayHandler_display3dText {
@@ -1341,7 +1321,6 @@ Object* hkServerDebugDisplayHandler_displayText2d(void* apArg1, Object* apArg2)
 }   // namespace ns_hkServerDebugDisplayHandler_displayText2d
 
 // @f4 0x141a934a0
-namespace ns_hkServerDebugDisplayHandler_displayAnnotation {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern uint64_t hkString_strLen(uint64_t);
@@ -1388,10 +1367,8 @@ finish:
   *argument2 = (uint32_t)!value1;
   return argument2;
 }
-}   // namespace ns_hkServerDebugDisplayHandler_displayAnnotation
 
 // @f4 0x141a93580
-namespace ns_hkServerDebugDisplayHandler_displayBone {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -1430,10 +1407,8 @@ finish:
   *argument2 = (uint32_t)!value1;
   return argument2;
 }
-}   // namespace ns_hkServerDebugDisplayHandler_displayBone
 
 // @f4 0x141a93660
-namespace ns_hkServerDebugDisplayHandler_displayGeometry_hkTransformf {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -1476,10 +1451,8 @@ finish:
   *argument2 = (uint32_t)!value1;
   return argument2;
 }
-}   // namespace ns_hkServerDebugDisplayHandler_displayGeometry_hkTransformf
 
 // @f4 0x141a93750
-namespace ns_hkServerDebugDisplayHandler_displayGeometry {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -1520,10 +1493,8 @@ finish:
   *argument2 = (uint32_t)!value1;
   return argument2;
 }
-}   // namespace ns_hkServerDebugDisplayHandler_displayGeometry
 
 // @f4 0x141a93830
-namespace ns_hkServerDebugDisplayHandler_sendMemStatsDump {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -1558,10 +1529,8 @@ finish:
   *argument2 = (uint32_t)!value1;
   return argument2;
 }
-}   // namespace ns_hkServerDebugDisplayHandler_sendMemStatsDump
 
 // @f4 0x141a938f0
-namespace ns_hkServerDebugDisplayHandler_holdImmediate {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -1592,7 +1561,6 @@ finish:
   *argument2 = (uint32_t)!value1;
   return argument2;
 }
-}   // namespace ns_hkServerDebugDisplayHandler_holdImmediate
 
 // @f4 0x141a93980
 namespace ns_hkServerDebugDisplayHandler_getConsumableCommands {
@@ -1642,7 +1610,6 @@ void hkServerDebugDisplayHandler::step(float frameTimeInMs) {
 }   // namespace ns_hkServerDebugDisplayHandler_step
 
 // @f4 0x141a93aa0
-namespace ns_hkServerDebugDisplayHandler_sendGeometryData {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write32(uint64_t, uint32_t);
@@ -1667,7 +1634,6 @@ void hkServerDebugDisplayHandler_sendGeometryData(int64_t self,int64_t *geometri
                      LeaveCriticalSection((void *)(*(uint64_t *)&((fields::hkServerDebugDisplayHandler *)self)->m_outstreamLock));
   return;
 }
-}   // namespace ns_hkServerDebugDisplayHandler_sendGeometryData
 
 // @f4 0x141a93b20
 namespace ns_hkServerDebugDisplayHandler_addGeometryLazily {
@@ -2084,7 +2050,6 @@ void hkServerDebugDisplayHandler::processGeometryWithHashNotRequested(const hkUi
 }   // namespace ns_hkServerDebugDisplayHandler_processGeometryWithHashNotRequested
 
 // @f4 0x141a94760
-namespace ns_hkServerDebugDisplayHandler_useGeometryForHash {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -2122,7 +2087,6 @@ finish:
   *argument2 = (uint32_t)!value1;
   return argument2;
 }
-}   // namespace ns_hkServerDebugDisplayHandler_useGeometryForHash
 
 // @f4 0x141a94830
 namespace ns_hkServerDebugDisplayHandler_findIndexForGeometryAwaitingRequest {
@@ -2175,7 +2139,6 @@ int getGeometryByteSize(EntryList* list)
 }   // namespace ns_getGeometryByteSize
 
 // @f4 0x141a948e0
-namespace ns_updateGeometry {
 void hkOArchive_write8u(void*, unsigned char);
 void hkOArchive_write32(void*, int);
 void hkOArchive_write32u(void*, int, void*, int);
@@ -2190,7 +2153,6 @@ void updateGeometry(void* apArg1, void* apArg2, void* apArg3, int apArg4)
     hkOArchive_write64u(apArg1, apArg3);
     hkOArchive_write32(apArg1, apArg4);
 }
-}   // namespace ns_updateGeometry
 
 // @f4 0x141a94a00
 namespace ns_hkArray_dtor_hkServerDebugDisplayHandler {
@@ -2224,7 +2186,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hkServerDebugDisplayHandler
 
 // @f4 0x141a94a70
-namespace ns_hkServerDebugDisplayHandler_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -2238,7 +2199,6 @@ void hkServerDebugDisplayHandler_operator_delete(GameObject* object, uint64_t in
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkServerDebugDisplayHandler_operator_delete
 
 // @f4 0x141a94af0
 namespace ns_hkServerDebugDisplayHandler_vector_deleting_dtor {
@@ -2476,13 +2436,11 @@ hkServerDebugDisplayHandler::UnbuiltGeometryInfo& hkArray<hkServerDebugDisplayHa
 }   // namespace ns_hkArray_expandOne_hkServerDebugDisplayHandler
 
 // @f4 0x141a94d20
-namespace ns_hkServerDebugDisplayHandler_getProcessTag {
 // src: PC_PDB_2019 0x141a94d20
 int hkServerDebugDisplayHandler_getProcessTag()
 {
     return -1;
 }
-}   // namespace ns_hkServerDebugDisplayHandler_getProcessTag
 
 // @f4 0x141a94d30
 namespace ns_hkArrayBase_hkServerDebugDisplayHandler_UnbuiltGeometryInfo_getSize {
@@ -2546,7 +2504,6 @@ template class hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>;
 }   // namespace ns_hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_getValue
 
 // @f4 0x141a94d50
-namespace ns_hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_remove_Dummy {
 void hkMapBase_remove_uint64_Dummy();
 
 void hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_remove_Dummy(void)
@@ -2554,7 +2511,6 @@ void hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_remove_Dummy(void)
     hkMapBase_remove_uint64_Dummy();
     return;
 }
-}   // namespace ns_hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_remove_Dummy
 
 // @f4 0x141a94e10
 namespace ns_hkServerDebugDisplayHandler_setGeometryVisibility {

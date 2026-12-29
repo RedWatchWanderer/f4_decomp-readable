@@ -94,14 +94,12 @@ void hkbKeyframeBonesModifier_cloneNode(uint64_t self)
 }   // namespace ns_hkbKeyframeBonesModifier_cloneNode
 
 // @f4 0x141ee93f0
-namespace ns_hkbKeyframeBonesModifier_modify {
 void hkbRagdollModifierUtils_keyframeBonesModifierModify(void*, void*, void*);
 
 void hkbKeyframeBonesModifier_modify(void* apArg1, void* apArg2, void* apArg3)
 {
     hkbRagdollModifierUtils_keyframeBonesModifierModify(apArg1, apArg3, apArg3);
 }
-}   // namespace ns_hkbKeyframeBonesModifier_modify
 
 // @f4 0x141ee9400
 namespace ns_hkbKeyframeBonesModifier_setKeyframedBone {
@@ -269,7 +267,6 @@ void hkbKeyframeBonesModifier_operator_new(unsigned long long value)
 }   // namespace ns_hkbKeyframeBonesModifier_operator_new
 
 // @f4 0x141ee9730
-namespace ns_hkbKeyframeBonesModifier_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -283,7 +280,6 @@ void hkbKeyframeBonesModifier_operator_delete(GameObject* object, uint64_t index
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbKeyframeBonesModifier_operator_delete
 
 // @f4 0x141ee9780
 namespace ns_hkArray_operator_assign_hkbKeyframeBonesModifier {

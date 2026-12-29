@@ -216,7 +216,6 @@ extern "C" void NiTransform_SaveBinary(Target* self, Arg* arg)
 }   // namespace ns_NiTransform_SaveBinary
 
 // @f4 0x142aee8f0
-namespace ns_init_NiTransform_IDENTITY {
 extern __m128 xmm_00000000000000003f80000000000000;
 extern __m128 xmm_000000003f8000000000000000000000;
 extern __m128 xmm_0000000000000000000000003f800000;
@@ -234,10 +233,8 @@ __m128 init_NiTransform_IDENTITY()
     NiTransform_IDENTITY_m_Rotate_m_pEntry_2_v_x = xmm_000000003f8000000000000000000000;
     return xmm_3f800000000000000000000000000000;
 }
-}   // namespace ns_init_NiTransform_IDENTITY
 
 // @f4 0x142aee930
-namespace ns_init_NiTransform_PlayerAdjust {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -251,10 +248,8 @@ void init_NiTransform_PlayerAdjust()
     NiTransform_PlayerAdjust_y = NiPoint3_ZERO_y;
     NiTransform_PlayerAdjust_z = NiPoint3_ZERO_z;
 }
-}   // namespace ns_init_NiTransform_PlayerAdjust
 
 // @f4 0x142aee970
-namespace ns_init_NiTransform_ZERO {
 extern __declspec(align(16)) unsigned char NiTransform_ZERO[];
 extern __declspec(align(16)) unsigned char NiTransform_ZERO_m_Rotate_m_pEntry_1_v_x[];
 extern __declspec(align(16)) unsigned char NiTransform_ZERO_m_Rotate_m_pEntry_2_v_x[];
@@ -273,4 +268,3 @@ float init_NiTransform_ZERO(void)
     *(__m128*)NiTransform_ZERO_m_Translate_x = zA;
     return _mm_cvtss_f32(zA);
 }
-}   // namespace ns_init_NiTransform_ZERO

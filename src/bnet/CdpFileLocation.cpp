@@ -109,7 +109,6 @@ BnetRecordEntry::BnetRecordEntry(const char* apText, uint32_t auiFirstValue, uin
 }   // namespace ns_bnet_CdpFileLocation_ctor_char
 
 // @f4 0x1425e29f0
-namespace ns_bnet_CdpFileLocation_dtor {
 extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper)(uint64_t);
 
 void bnet_CdpFileLocation_dtor(uint64_t arg1)
@@ -136,7 +135,6 @@ void bnet_CdpFileLocation_dtor(uint64_t arg1)
         *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
     }
 }
-}   // namespace ns_bnet_CdpFileLocation_dtor
 
 // @f4 0x14261b0e0
 namespace ns_bnet_CdpFileLocation_ctor {

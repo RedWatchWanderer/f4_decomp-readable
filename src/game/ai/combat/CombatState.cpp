@@ -1331,7 +1331,6 @@ void CombatState_AddUnreachableLocation(Owner* self, const InputBlock* input) {
 }   // namespace ns_CombatState_AddUnreachableLocation
 
 // @f4 0x14108e1f0
-namespace ns_CombatState_BoostConfidence {
 float TESAIForm_GetConfidenceLevel_uchar(uint8_t);
 
 extern float real_42c80000;
@@ -1352,7 +1351,6 @@ uint8_t CombatState_BoostConfidence(uint64_t self)
         return 0;
     }
 }
-}   // namespace ns_CombatState_BoostConfidence
 
 // @f4 0x14108e370
 namespace ns_CombatState_GetContinuousDamageTaken {
@@ -2358,7 +2356,6 @@ bool CombatState_lambda_1f5af60d_operator_call(void* context, ManagedObject* con
 }   // namespace ns_CombatState_lambda_1f5af60d_operator_call
 
 // @f4 0x14108f930
-namespace ns_CombatState_lambda_1f5af60d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2375,7 +2372,6 @@ bool CombatState_lambda_1f5af60d_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_CombatState_lambda_1f5af60d_helper_func_cdecl
 
 // @f4 0x14108f990
 namespace ns_BSTArray_Add_CombatUnreachableTarget {

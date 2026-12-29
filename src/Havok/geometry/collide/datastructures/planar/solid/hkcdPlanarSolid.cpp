@@ -1638,7 +1638,6 @@ void hkArrayBase_operator_delete_hkcdPlanarGeometryPrimitives(void* p, uint64_t 
 }   // namespace ns_hkArrayBase_operator_delete_hkcdPlanarGeometryPrimitives
 
 // @f4 0x141f325b0
-namespace ns_hkcdPlanarSolid_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1652,7 +1651,6 @@ void hkcdPlanarSolid_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkcdPlanarSolid_operator_delete
 
 // @f4 0x141f32620
 namespace ns_hkRefPtr_hkcdPlanarGeometryPlanesCollection_operator_assign_hkcdPlanarSolid {
@@ -3998,12 +3996,10 @@ template void hkFreeListArray<hkcdPlanarSolid::ArraySlot, hkHandle<uint32_t, 0xF
 }   // namespace ns_hkFreeListArray_grow_hkcdPlanarSolid
 
 // @f4 0x141f33e90
-namespace ns_hkcdBspImpl_MatPoly_less {
 int hkcdBspImpl_MatPoly_less(const unsigned* left, const unsigned* right)
 {
     return *left < *right;
 }
-}   // namespace ns_hkcdBspImpl_MatPoly_less
 
 // @f4 0x141f33ea0
 namespace ns_hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_optimizeCapacity {
@@ -4544,7 +4540,6 @@ void hkArray<Elem, LocalAlloc>::setSize(int n) {
 }   // namespace ns_hkArray_hkcdBspImpl_MatPoly_hkContainerHeapAllocator_setSize
 
 // @f4 0x141f346f0
-namespace ns_hkArray_swap_uint {
 void hkArray_swap_uint(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -4561,10 +4556,8 @@ void hkArray_swap_uint(uint64_t *self,uint64_t *a)
   *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
-}   // namespace ns_hkArray_swap_uint
 
 // @f4 0x141f34720
-namespace ns_hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_swap {
 void hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -4581,7 +4574,6 @@ void hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_swap(uint64_t *self,u
   *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
-}   // namespace ns_hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_swap
 
 // @f4 0x141f34750
 namespace ns_hkcdPlanarSolid_NodeStorage_swapStorage {

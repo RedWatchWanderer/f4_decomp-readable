@@ -1376,10 +1376,8 @@ void BGSWaterCollisionManager::bhkWaterfall::Update(float afDeltaTime) {
 }   // namespace ns_BGSWaterCollisionManager_bhkWaterfall_Update
 
 // @f4 0x1407d8930
-namespace ns_BGSWaterCollisionManager_bhkWaterfall_ResetAllWaterRefData {
 // Empty stub: performs no work and returns to the caller.
 void __stdcall BGSWaterCollisionManager_bhkWaterfall_ResetAllWaterRefData() {}
-}   // namespace ns_BGSWaterCollisionManager_bhkWaterfall_ResetAllWaterRefData
 
 // @f4 0x1407d8940
 namespace ns_BGSWaterCollisionManager_bhkWaterfall_GetIsSwimmable {
@@ -1650,7 +1648,6 @@ bool BGSWaterCollisionManager_lambda_32451c1f_operator_call(void*, void** handle
 }   // namespace ns_BGSWaterCollisionManager_lambda_32451c1f_operator_call
 
 // @f4 0x1407d9700
-namespace ns_BGSWaterCollisionManager_lambda_32451c1f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -1661,7 +1658,6 @@ bool BGSWaterCollisionManager_lambda_32451c1f_helper_func_cdecl(void* const& ite
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_BGSWaterCollisionManager_lambda_32451c1f_helper_func_cdecl
 
 // @f4 0x1407d9830
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId {
@@ -3116,7 +3112,6 @@ void BGSWaterCollisionManager_RefInWaterPtrArray::MoveItems(uint32_t destIndex, 
 }   // namespace ns_BSTArray_MoveItems_BGSWaterCollisionManager
 
 // @f4 0x1407dabb0
-namespace ns_BSTScatterTableKernel_Remove_hknpBodyId {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
@@ -3128,7 +3123,6 @@ bool BSTScatterTableKernel_Remove_hknpBodyId(ScatterTable64* table, ScatterTable
     RemovedEntry removed;
     return BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId(table, entries, count, key, &removed);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_hknpBodyId
 
 // @f4 0x1407dabd0
 namespace ns_BGSWaterCollisionManager_RefInWater_Remove {
@@ -3744,14 +3738,12 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSWaterCollisionManager()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSWaterCollisionManager
 
 // @f4 0x142a682b0
-namespace ns_init_BGSWaterCollisionManager_FrameProcessedBodySet {
 extern uint8_t atexit_BGSWaterCollisionManager_FrameProcessedBodySet;
 void* atexit_atonexit(void*);
 
 void* init_BGSWaterCollisionManager_FrameProcessedBodySet(void) {
     return atexit_atonexit(&atexit_BGSWaterCollisionManager_FrameProcessedBodySet);
 }
-}   // namespace ns_init_BGSWaterCollisionManager_FrameProcessedBodySet
 
 // @f4 0x142a682c0
 namespace ns_init_BGSWaterCollisionManager_UnderwaterBodySet {
@@ -3841,7 +3833,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSWaterCollisionManager()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSWaterCollisionManager
 
 // @f4 0x142bbf4e0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSWaterCollisionManager {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -3856,7 +3847,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSWaterCollisionManager
 
 // @f4 0x142bbf590
 namespace ns_atexit_BGSWaterCollisionManager_FrameProcessedBodySet {

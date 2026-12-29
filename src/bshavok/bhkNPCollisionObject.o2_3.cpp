@@ -16,7 +16,6 @@
 #include "NiExtraData.h"
 
 // @f4 0x141d810a0
-namespace ns_bhkNPCollisionObject_HasInstance {
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalQwordAt20Offset18(const uint64_t* const* fields) {
     const uint64_t* values = fields[4];
@@ -25,7 +24,6 @@ bool HasOptionalQwordAt20Offset18(const uint64_t* const* fields) {
     }
     return false;
 }
-}   // namespace ns_bhkNPCollisionObject_HasInstance
 
 // @f4 0x141d810c0
 namespace ns_bhkNPCollisionObject_GetAabb {
@@ -705,7 +703,6 @@ void bhkNPCollisionProxyObject::LockMotionImpl() {
 }   // namespace ns_bhkNPCollisionProxyObject_LockMotionImpl
 
 // @f4 0x141d81f90
-namespace ns_CreateNS_bhkNPCollisionObject_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void bhkNPCollisionObject_CreateObject();
 
@@ -714,7 +711,6 @@ void CreateNS_bhkNPCollisionObject_Create(void)
     bhkNPCollisionObject_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_bhkNPCollisionObject_Create
 
 // @f4 0x141d81ff0
 namespace ns_bhkNPCollisionObject_lambda_d0384080_operator_call {

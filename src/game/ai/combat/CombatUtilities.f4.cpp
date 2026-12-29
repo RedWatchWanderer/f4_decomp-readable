@@ -1856,11 +1856,9 @@ SettingT<INISettingCollection> bDebugCombatLOS("bDebugCombatLOS:Combat", false);
 }   // namespace ns_init_bDebugCombatLOS
 
 // @f4 0x142abb490
-namespace ns_init_bDebugCombatProjectileLOS {
 // src: PC_PDB_2019 0x142abb490: bDebugCombatProjectileLOS. One definition, two functions: its dynamic initializer 0x142abb490 and its atexit
 // destructor 0x142beb130.
 SettingT<INISettingCollection> bDebugCombatProjectileLOS("bDebugCombatProjectileLOS:Combat", false);
-}   // namespace ns_init_bDebugCombatProjectileLOS
 
 // @f4 0x142abb4f0
 namespace ns_init_bDebugCombatTextColorDark {
@@ -1870,11 +1868,9 @@ SettingT<INISettingCollection> bDebugCombatTextColorDark("bDebugCombatTextColorD
 }   // namespace ns_init_bDebugCombatTextColorDark
 
 // @f4 0x142abb570
-namespace ns_init_fDebugCombatProjectileLOSTime {
 // src: PC_PDB_2019 0x142abb570: fDebugCombatProjectileLOSTime. One definition, two functions: its dynamic initializer 0x142abb570 and its atexit
 // destructor 0x142beb1b0.
 SettingT<INISettingCollection> fDebugCombatProjectileLOSTime("fDebugCombatProjectileLOSTime:Combat", 5.0f);
-}   // namespace ns_init_fDebugCombatProjectileLOSTime
 
 // @f4 0x142abb700
 namespace ns_init_fMountedAttackRangeMultiplier {
@@ -1884,11 +1880,9 @@ SettingT<INISettingCollection> fMountedAttackRangeMultiplier("fMountedAttackRang
 }   // namespace ns_init_fMountedAttackRangeMultiplier
 
 // @f4 0x142beb0f0
-namespace ns_atexit_bDebugCombatLOS {
 // src: PC_PDB_2019 0x142abb430: bDebugCombatLOS. One definition, two functions: its dynamic initializer 0x142abb430 and its atexit
 // destructor 0x142beb0f0.
 SettingT<INISettingCollection> bDebugCombatLOS("bDebugCombatLOS:Combat", false);
-}   // namespace ns_atexit_bDebugCombatLOS
 
 // @f4 0x142beb130
 namespace ns_atexit_bDebugCombatProjectileLOS {
@@ -1898,11 +1892,9 @@ SettingT<INISettingCollection> bDebugCombatProjectileLOS("bDebugCombatProjectile
 }   // namespace ns_atexit_bDebugCombatProjectileLOS
 
 // @f4 0x142beb170
-namespace ns_atexit_bDebugCombatTextColorDark {
 // src: PC_PDB_2019 0x142abb4f0: bDebugCombatTextColorDark. One definition, two functions: its dynamic initializer 0x142abb4f0 and its atexit
 // destructor 0x142beb170.
 SettingT<INISettingCollection> bDebugCombatTextColorDark("bDebugCombatTextColorDark:Combat", false);
-}   // namespace ns_atexit_bDebugCombatTextColorDark
 
 // @f4 0x142beb1b0
 namespace ns_atexit_fDebugCombatProjectileLOSTime {
@@ -1912,11 +1904,9 @@ SettingT<INISettingCollection> fDebugCombatProjectileLOSTime("fDebugCombatProjec
 }   // namespace ns_atexit_fDebugCombatProjectileLOSTime
 
 // @f4 0x142beb1f0
-namespace ns_atexit_fDebugCombatTextSize {
 // src: PC_PDB_2019 0x142abb5e0: fDebugCombatTextSize. One definition, two functions: its dynamic initializer 0x142abb5e0 and its atexit
 // destructor 0x142beb1f0.
 SettingT<INISettingCollection> fDebugCombatTextSize("fDebugCombatTextSize:Combat", 0.5f);
-}   // namespace ns_atexit_fDebugCombatTextSize
 
 // @f4 0x142beb230
 namespace ns_atexit_fLowPerfCombatantVoiceDistance {
@@ -1926,8 +1916,6 @@ SettingT<INISettingCollection> fLowPerfCombatantVoiceDistance("fLowPerfCombatant
 }   // namespace ns_atexit_fLowPerfCombatantVoiceDistance
 
 // @f4 0x142beb270
-namespace ns_atexit_fMountedAttackRangeMultiplier {
 // src: PC_PDB_2019 0x142abb700: fMountedAttackRangeMultiplier. One definition, two functions: its dynamic initializer 0x142abb700 and its atexit
 // destructor 0x142beb270.
 SettingT<INISettingCollection> fMountedAttackRangeMultiplier("fMountedAttackRangeMultiplier:Combat", 1.1f);
-}   // namespace ns_atexit_fMountedAttackRangeMultiplier

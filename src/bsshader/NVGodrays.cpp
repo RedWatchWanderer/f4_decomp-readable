@@ -114,7 +114,6 @@ bool NVGodrays_IsEnabled()
 }   // namespace ns_NVGodrays_IsEnabled
 
 // @f4 0x1428785a0
-namespace ns_NVGodrays_GetBufferProperties {
 extern uint64_t NVGodrays_quality_settings;
 
 void NVGodrays_GetBufferProperties(uint64_t out_downsampleSteps, uint64_t out_msaaSamples)
@@ -139,7 +138,6 @@ void NVGodrays_GetBufferProperties(uint64_t out_downsampleSteps, uint64_t out_ms
     }
     return;
 }
-}   // namespace ns_NVGodrays_GetBufferProperties
 
 // @f4 0x142878dc0
 namespace ns_NVGodrays_SetupDepthPass {
@@ -546,7 +544,6 @@ bool NVGodrays_lambda_5b7e26c9_operator_call(unsigned int* apValue, void** appOb
 }   // namespace ns_NVGodrays_lambda_5b7e26c9_operator_call
 
 // @f4 0x14287aa70
-namespace ns_NVGodrays_lambda_5e0ff5a4_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -556,7 +553,6 @@ bool NVGodrays_lambda_5e0ff5a4_operator_call(void*, void** handle)
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_NVGodrays_lambda_5e0ff5a4_operator_call
 
 // @f4 0x14287aa90
 namespace ns_NVGodrays_lambda_5e0ff5a4_helper_func_cdecl {
@@ -571,7 +567,6 @@ bool NVGodrays_lambda_5e0ff5a4_helper_func_cdecl(void* apArg)
 }   // namespace ns_NVGodrays_lambda_5e0ff5a4_helper_func_cdecl
 
 // @f4 0x142b4ddd0
-namespace ns_init_NVGodrays_absorption_color {
 extern unsigned char NVGodrays_absorption_color[];
 void BSTPoint3_float_BSTPointDefaultOps_float_ctor(void*);
 
@@ -579,4 +574,3 @@ void init_NVGodrays_absorption_color()
 {
     BSTPoint3_float_BSTPointDefaultOps_float_ctor(NVGodrays_absorption_color);
 }
-}   // namespace ns_init_NVGodrays_absorption_color

@@ -848,14 +848,12 @@ void bhkMemorySystem_printStatistics(bhkMemorySystem* object)
 }   // namespace ns_bhkMemorySystem_printStatistics
 
 // @f4 0x141dd6b80
-namespace ns_bhkMemorySystem_getMemoryStatistics {
 class bhkMemorySystem;
 
 // src: RTTI (slot 10 of bhkMemorySystem's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void bhkMemorySystem_getMemoryStatistics(bhkMemorySystem* object)
 {
 }
-}   // namespace ns_bhkMemorySystem_getMemoryStatistics
 
 // @f4 0x141dd6b90
 namespace ns_bhkMemorySystem_getUncachedLockedHeapAllocator {
@@ -956,7 +954,6 @@ DispatchObject* bhkLifoAllocator_ctor(DispatchObject* self)
 }   // namespace ns_bhkLifoAllocator_ctor
 
 // @f4 0x141dd6c10
-namespace ns_hkMemorySystem_ctor {
 extern const char hkMemorySystem_vftable[];
 
 DispatchObject* hkMemorySystem_ctor(DispatchObject* self)
@@ -964,7 +961,6 @@ DispatchObject* hkMemorySystem_ctor(DispatchObject* self)
     self->dispatch = hkMemorySystem_vftable;
     return self;
 }
-}   // namespace ns_hkMemorySystem_ctor
 
 // @f4 0x141dd6c20
 namespace ns_bhkLifoAllocator_dtor {
@@ -1006,7 +1002,6 @@ void** bhkLifoAllocator_scalar_deleting_dtor(void** apThis)
 }   // namespace ns_bhkLifoAllocator_scalar_deleting_dtor
 
 // @f4 0x141dd6ca0
-namespace ns_bhkMemorySystem_scalar_deleting_dtor {
 void bhkMemorySystem_dtor(void* apThis);
 
 void* bhkMemorySystem_scalar_deleting_dtor(void* apThis)
@@ -1014,7 +1009,6 @@ void* bhkMemorySystem_scalar_deleting_dtor(void* apThis)
 	bhkMemorySystem_dtor(apThis);
 	return apThis;
 }
-}   // namespace ns_bhkMemorySystem_scalar_deleting_dtor
 
 // @f4 0x141dd6cc0
 namespace ns_hkThreadMemory_scalar_deleting_dtor {
@@ -1123,14 +1117,12 @@ void* hkMemoryRouter_getUserData(void* self, void* a2)
 }   // namespace ns_hkMemoryRouter_getUserData
 
 // @f4 0x141dd6e20
-namespace ns_hkMemoryRouter_setDebug {
 // mov qword ptr [rcx + 0x60], rdx. // src: reasoned name
 
 void hkMemoryRouter_setDebug(void* self, void* a, void* a3, void* a4)
 {
     *(void* *)&((fields::hkMemoryRouter *)self)->m_debug = a;
 }
-}   // namespace ns_hkMemoryRouter_setDebug
 
 // @f4 0x141dd6e30
 namespace ns_hkMemoryRouter_setHeap {
@@ -1212,7 +1204,6 @@ void init_bhkThreadMemoryRouter_LockS()
 }   // namespace ns_init_bhkThreadMemoryRouter_LockS
 
 // @f4 0x142af9340
-namespace ns_init_AllocNameC_bhkMemory {
 class BSFixedString;
 
 extern BSFixedString AllocNameC_bhkMemory;
@@ -1226,7 +1217,6 @@ void InitializeBhkMemorySystemFixedString()
     BSFixedString_ctor_char(&AllocNameC_bhkMemory, "bhkMemorySystem");
     atexit_atonexit(atexit_AllocNameC_bhkMemory);
 }
-}   // namespace ns_init_AllocNameC_bhkMemory
 
 // @f4 0x142af9370
 namespace ns_init_tempAlloc {

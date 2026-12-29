@@ -1692,7 +1692,6 @@ void* hkAllocateStack_hkcdStaticTree(int count)
 }   // namespace ns_hkAllocateStack_hkcdStaticTree
 
 // @f4 0x141f3f290
-namespace ns_hkDeallocateStack_DefaultTreeStorage6 {
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int numBytes);
 
 
@@ -1707,7 +1706,6 @@ void hkDeallocateStack_DefaultTreeStorage6(hkbGeneratorOutput* ptr, int n) {
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     stack->fastBlockFree((char*)ptr, bytes);
 }
-}   // namespace ns_hkDeallocateStack_DefaultTreeStorage6
 
 // @f4 0x141f3f300
 namespace ns_hkcdAabbTree_castRay_hkcdStaticTree_DefaultTreeStorage6 {
@@ -1859,7 +1857,6 @@ unsigned int hkcdAabbTree_castSphere<hkcdStaticTree::DefaultTreeStorage6>(
 #pragma pop_macro("hkSse_floatTwo")
 
 // @f4 0x141f3f4b0
-namespace ns_hkcdAabbTree_getAllPairs_hkcdStaticTree_DefaultTreeStorage6_hkcdStaticAabbTree {
 void hkcdTreeQueries_allPairs_hkcdStaticTree(void* owner, void* value, void* valuePtr);
 
 void hkcdAabbTree_getAllPairs_hkcdStaticTree_DefaultTreeStorage6(void* owner, void* value, void* third)
@@ -1868,7 +1865,6 @@ void hkcdAabbTree_getAllPairs_hkcdStaticTree_DefaultTreeStorage6(void* owner, vo
     saved = third;
     hkcdTreeQueries_allPairs_hkcdStaticTree(owner, value, &saved);
 }
-}   // namespace ns_hkcdAabbTree_getAllPairs_hkcdStaticTree_DefaultTreeStorage6_hkcdStaticAabbTree
 
 // @f4 0x141f3f4d0
 namespace ns_hkcdAabbTree_getAllPairs_hkcdStaticTree_DefaultTreeStorage6_hkcdStaticAabbTree_2 {
@@ -7487,7 +7483,6 @@ void* DefaultTreeStorage6::operator new(unsigned __int64 nbytes) {
 }   // namespace ns_hkcdStaticTree_DefaultTreeStorage6_operator_new
 
 // @f4 0x141f42510
-namespace ns_hkcdStaticAabbTree_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -7501,7 +7496,6 @@ void hkcdStaticAabbTree_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkcdStaticAabbTree_operator_delete
 
 // @f4 0x141f425a0
 namespace ns_hkcdStaticAabbTree_scalar_deleting_dtor {

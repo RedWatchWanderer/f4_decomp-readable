@@ -1076,8 +1076,6 @@ SettingT<INISettingCollection> bAnimateDoorPhysics("bAnimateDoorPhysics:General"
 }   // namespace ns_atexit_bAnimateDoorPhysics
 
 // @f4 0x142b57500
-namespace ns_atexit_fAutoCloseDelay {
 // src: PC_PDB_2019 0x1429ab040: fAutoCloseDelay. One definition, two functions: its dynamic initializer 0x1429ab040 and its atexit
 // destructor 0x142b57500.
 SettingT<INISettingCollection> fAutoCloseDelay("fAutoCloseDelay:General", 0.5f);
-}   // namespace ns_atexit_fAutoCloseDelay

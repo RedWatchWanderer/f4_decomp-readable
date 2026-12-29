@@ -145,7 +145,6 @@ void NiPSysBoundUpdateModifier_LoadBinary(NiPSysBoundUpdateModifier* self, NiStr
 }   // namespace ns_NiPSysBoundUpdateModifier_LoadBinary
 
 // @f4 0x141c6b700
-namespace ns_NiPSysBoundUpdateModifier_LinkObject {
 void NiPSysModifier_LinkObject();
 
 void NiPSysBoundUpdateModifier_LinkObject(void)
@@ -153,7 +152,6 @@ void NiPSysBoundUpdateModifier_LinkObject(void)
     NiPSysModifier_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysBoundUpdateModifier_LinkObject
 
 // @f4 0x141c6b710
 namespace ns_NiPSysBoundUpdateModifier_RegisterStreamables {
@@ -427,7 +425,6 @@ Object* NiPSysBoundUpdateModifier_ctor(Object* apThis)
 }   // namespace ns_NiPSysBoundUpdateModifier_ctor
 
 // @f4 0x141c6c5c0
-namespace ns_CreateNS_NiPSysBoundUpdateModifier_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysBoundUpdateModifier_CreateObject();
 
@@ -436,7 +433,6 @@ void CreateNS_NiPSysBoundUpdateModifier_Create(void)
     NiPSysBoundUpdateModifier_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysBoundUpdateModifier_Create
 
 // @f4 0x141c6c5d0
 namespace ns_NiPSysBoundUpdateModifier_scalar_deleting_dtor {
@@ -532,13 +528,11 @@ int WrappedRange_Next(const WrappedRange* range, int index)
 }   // namespace ns_BSStripPSysData_StripData_NextIndex
 
 // @f4 0x141c6c6f0
-namespace ns_NiMin_int {
 // Returns the smaller of two signed values.
 int NiMin(int a, int b)
 {
     return a < b ? a : b;
 }
-}   // namespace ns_NiMin_int
 
 // @f4 0x141c6c700
 namespace ns_BSStripPSysData_StripData_NormalizeIndex {
@@ -641,7 +635,6 @@ void NiPSysBoundUpdateModifier_SetUpdateSkip(NiPSysBoundUpdateModifier* modifier
 }   // namespace ns_NiPSysBoundUpdateModifier_SetUpdateSkip
 
 // @f4 0x142af2ff0
-namespace ns_init_NiPSysBoundUpdateModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysBoundUpdateModifier_ms_RTTI;
@@ -653,4 +646,3 @@ void init_NiPSysBoundUpdateModifier_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysBoundUpdateModifier_ms_RTTI, "NiPSysBoundUpdateModifier", &NiPSysModifier_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysBoundUpdateModifier_ms_RTTI

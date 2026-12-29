@@ -2712,7 +2712,6 @@ void init_bhkConvert_vBS2HkScaleSC_BGSProjectile()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSProjectile
 
 // @f4 0x1429c2680
-namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSProjectile {
 extern "C" float fHk2BSScaleSC_BGSProjectile;
 extern "C" float vHk2BSScaleSC_BGSProjectile;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSProjectile;
@@ -2726,7 +2725,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProjectile()
     vHk2BSScaleSC_m128_f32_1_BGSProjectile = v;
     vHk2BSScaleSC_m128_f32_2_BGSProjectile = v;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSProjectile
 
 // @f4 0x142b63400
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProjectile {

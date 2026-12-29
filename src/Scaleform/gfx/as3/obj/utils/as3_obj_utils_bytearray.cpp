@@ -2248,7 +2248,6 @@ Value* Scaleform_GFx_AS3_Value_ctor_HashFunctor(Value* dest, Value* src)
 }   // namespace ns_Scaleform_GFx_AS3_Value_ctor_HashFunctor
 
 // @f4 0x14229dd90
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_ByteArray {
 void Scaleform_GFx_AS3_Value_Pick_Object(void*);
 
 void* Scaleform_GFx_AS3_Value_operator_assign_ByteArray(void* apArg1)
@@ -2256,10 +2255,8 @@ void* Scaleform_GFx_AS3_Value_operator_assign_ByteArray(void* apArg1)
     Scaleform_GFx_AS3_Value_Pick_Object(apArg1);
     return apArg1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_ByteArray
 
 // @f4 0x14229ddb0
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Dictionary {
 void Scaleform_GFx_AS3_Value_Pick_Object(void*);
 
 void* Scaleform_GFx_AS3_Value_operator_assign_Dictionary(void* apArg1)
@@ -2267,10 +2264,8 @@ void* Scaleform_GFx_AS3_Value_operator_assign_Dictionary(void* apArg1)
     Scaleform_GFx_AS3_Value_Pick_Object(apArg1);
     return apArg1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Dictionary
 
 // @f4 0x14229ddd0
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Proxy {
 void Scaleform_GFx_AS3_Value_Pick_Object(void*);
 
 void* Scaleform_GFx_AS3_Value_operator_assign_Proxy(void* apArg1)
@@ -2278,10 +2273,8 @@ void* Scaleform_GFx_AS3_Value_operator_assign_Proxy(void* apArg1)
     Scaleform_GFx_AS3_Value_Pick_Object(apArg1);
     return apArg1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Proxy
 
 // @f4 0x14229ddf0
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Timer {
 void Scaleform_GFx_AS3_Value_Pick_Object(void*);
 
 void* Scaleform_GFx_AS3_Value_operator_assign_Timer(void* apArg1)
@@ -2289,7 +2282,6 @@ void* Scaleform_GFx_AS3_Value_operator_assign_Timer(void* apArg1)
     Scaleform_GFx_AS3_Value_Pick_Object(apArg1);
     return apArg1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Timer
 
 // @f4 0x14229de10
 namespace ns_Scaleform_HashNode_operator_eq_AS3 {
@@ -4381,7 +4373,6 @@ template class HashsetCachedNodeEntry<AS3HashNode, AS3HashNode::NodeHashF>;
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_AS3_Obj_Utils_All
 
 // @f4 0x14229f060
-namespace ns_Scaleform_Ptr_Scaleform_GFx_AS3_IntervalTimer_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_AS3_IntervalTimer_ctor(ObjectSlot* slot, void* replacement)
@@ -4391,7 +4382,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_AS3_IntervalTimer_ctor(ObjectSlot* slot,
     slot->object = replacement;
     return slot;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_AS3_IntervalTimer_ctor
 
 // @f4 0x14229f0e0
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_long_long_ctor {
@@ -4469,7 +4459,6 @@ UnboxArgV1::UnboxArgV1(void* vm, Value& result, unsigned int argc,
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_long_ctor_AS3_Obj_Utils_All
 
 // @f4 0x14229f220
-namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_utils_ByteArray_ctor {
 // Base constructor of the object.
 void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(ConstructedObject* object);
 
@@ -4482,7 +4471,6 @@ ConstructedObject* Scaleform_GFx_AS3_ClassTraits_fl_utils_ByteArray_ctor(Constru
     object->vtable = &Scaleform_GFx_AS3_ClassTraits_fl_utils_ByteArray_vftable;
     return object;
 }
-}   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_utils_ByteArray_ctor
 
 // @f4 0x14229f250
 namespace ns_Scaleform_GFx_AS3_Classes_fl_utils_ByteArray_ctor {
@@ -4508,7 +4496,6 @@ void* Scaleform_GFx_AS3_Classes_fl_utils_ByteArray_ctor(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_utils_ByteArray_ctor
 
 // @f4 0x14229f280
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_utils_ByteArray_ctor {
 extern uint8_t Scaleform_GFx_AS3_InstanceTraits_fl_utils_ByteArray_vftable[];
 extern void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(void);
 
@@ -4519,7 +4506,6 @@ uint64_t * Scaleform_GFx_AS3_InstanceTraits_fl_utils_ByteArray_ctor(uint64_t *se
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_InstanceTraits_fl_utils_ByteArray_vftable);
   return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_utils_ByteArray_ctor
 
 // @f4 0x14229f2b0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_ctor_AS3_Obj_Utils_All {
@@ -4640,7 +4626,6 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_utils_Dictionary_ctor(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_utils_Dictionary_ctor
 
 // @f4 0x14229f3a0
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_utils_Dictionary_ctor {
 extern uint8_t Scaleform_GFx_AS3_InstanceTraits_fl_utils_Dictionary_vftable[];
 extern void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(void);
 
@@ -4652,7 +4637,6 @@ uint64_t * Scaleform_GFx_AS3_InstanceTraits_fl_utils_Dictionary_ctor(uint64_t *s
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_InstanceTraits_fl_utils_Dictionary_vftable);
   return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_utils_Dictionary_ctor
 
 // @f4 0x14229f3d0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_ctor {
@@ -4701,7 +4685,6 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_utils_Endian_ctor(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_utils_Endian_ctor
 
 // @f4 0x14229f430
-namespace ns_Scaleform_GFx_AS3_Classes_fl_utils_Endian_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_utils_Endian_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
@@ -4713,7 +4696,6 @@ uint64_t * Scaleform_GFx_AS3_Classes_fl_utils_Endian_ctor(uint64_t *self)
   self[0xb] = (uint64_t)"littleEndian";
   return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Classes_fl_utils_Endian_ctor
 
 // @f4 0x14229f470
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_utils_IDataInput_ctor {
@@ -6564,7 +6546,6 @@ void* Scaleform_GFx_AS3_Instances_fl_utils_Timer_scalar_deleting_dtor(Object* ap
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Timer_scalar_deleting_dtor
 
 // @f4 0x1422a0610
-namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_AS3Constructor {
 extern uint64_t Scaleform_GFx_AS3_Value_Convert2Boolean(uint64_t);
 
 void Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_AS3Constructor(int64_t self,int argc,uint64_t argv)
@@ -6576,7 +6557,6 @@ void Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_AS3Constructor(int64_t self
   }
   return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_AS3Constructor
 
 // @f4 0x1422a0640
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Timer_AS3Constructor {
@@ -8805,7 +8785,6 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_MakeObject(void* apArg1, vo
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_MakeObject
 
 // @f4 0x1422a4210
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_utils_Timer_MakeObject {
 extern void* Scaleform_GFx_AS3_Instances_fl_utils_Timer_vftable;
 
 void* Scaleform_GFx_AS3_Traits_Alloc(void* arg);
@@ -8829,7 +8808,6 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_utils_Timer_MakeObject(void* target, vo
     }
     Scaleform_GFx_AS3_Value_Pick_Object(arg, object);
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_utils_Timer_MakeObject
 
 // @f4 0x1422a4280
 namespace ns_Scaleform_GFx_AS3_SPtr_Pick_fl_utils {
@@ -11461,14 +11439,12 @@ void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_lengthGet(const Record* self
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_lengthGet
 
 // @f4 0x1422a5620
-namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_lengthSet_Value {
 void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_Resize(void*, int, int);
 
 void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_lengthSet_Value(void* apArg1, void* apArg2, int apArg3)
 {
     Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_Resize(apArg1, apArg3, apArg3);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_lengthSet_Value
 
 // @f4 0x1422a5630
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_objectEncodingGet {
@@ -12309,7 +12285,6 @@ void ByteArray::readUTF(Scaleform::GFx::ASString& result)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_readUTF
 
 // @f4 0x1422a5fa0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_readUTFBytes {
 void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_ReadUTFBytes(void*, void*, void*, int);
 
 void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_readUTFBytes(void* apArg1, void* apArg2, int apArg3)
@@ -12317,7 +12292,6 @@ void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_readUTFBytes(void* apArg1, v
     __int64 tmp;
     Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_ReadUTFBytes(apArg1, &tmp, apArg2, apArg3);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_readUTFBytes
 
 // @f4 0x1422a5fc0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_readUnsignedByte {
@@ -15029,7 +15003,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_fl_utils_15()
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_fl_utils_15
 
 // @f4 0x142b21fd0
-namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti {
 extern void* Scaleform_GFx_AS3_NS_flash_proxy;
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti_0_NamespaceName;
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti_1_NamespaceName;
@@ -15056,4 +15029,3 @@ void* init_Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti()
     Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti_9_NamespaceName = Scaleform_GFx_AS3_NS_flash_proxy;
     return Scaleform_GFx_AS3_NS_flash_proxy;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_ti

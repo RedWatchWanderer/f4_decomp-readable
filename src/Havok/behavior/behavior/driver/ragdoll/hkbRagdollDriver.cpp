@@ -1179,13 +1179,11 @@ void BSIRagdollDriverSingleton::BSIRagdollDriverSingleton_dtor()
 }   // namespace ns_BSIRagdollDriverSingleton_dtor
 
 // @f4 0x141701a80
-namespace ns_hkMath_min2_int_int_hkbRagdollDriver {
 // Returns the smaller of two signed integers.
 int hkMath_min2_int_int_hkbRagdollDriver(int a_left, int a_right)
 {
 	return a_left < a_right ? a_left : a_right;
 }
-}   // namespace ns_hkMath_min2_int_int_hkbRagdollDriver
 
 // @f4 0x141701a90
 namespace ns_hkPointerMap_LoadCast_hkReferencedObject {
@@ -1214,12 +1212,10 @@ void* hkPointerMap_StoreCast_hkReferencedObject_uint_hkbRagdollDriver_2(void* ob
 }   // namespace ns_hkPointerMap_StoreCast_hkReferencedObject_uint_hkbRagdollDriver_2
 
 // @f4 0x141701ac0
-namespace ns_hkArrayUtil_destruct_hkaPoseMatchingUtility_CandidatePoseInfo {
 // Does nothing (an empty override or callback).
 void hkArrayUtil_destruct_hkaPoseMatchingUtility_CandidatePoseInfo()
 {
 }
-}   // namespace ns_hkArrayUtil_destruct_hkaPoseMatchingUtility_CandidatePoseInfo
 
 // @f4 0x141701ad0
 namespace ns_hkAllocate_hkQsTransformf {
@@ -2600,7 +2596,6 @@ void hkbRagdollInterface::setPoseModelSpace(hkQsTransformf* poseModelSpaceIn,
 }   // namespace ns_hkbRagdollInterface_setPoseModelSpace
 
 // @f4 0x142ae1010
-namespace ns_init_hkbRagdollDriver_m_fAnimationToPhysicsScaleS {
 extern float hkbRagdollDriver_m_fPhysicsToAnimationScaleS;
 extern float hkbRagdollDriver_m_fAnimationToPhysicsScaleS;
 
@@ -2609,4 +2604,3 @@ void init_hkbRagdollDriver_m_fAnimationToPhysicsScaleS()
 {
     hkbRagdollDriver_m_fAnimationToPhysicsScaleS = 1.0f / hkbRagdollDriver_m_fPhysicsToAnimationScaleS;
 }
-}   // namespace ns_init_hkbRagdollDriver_m_fAnimationToPhysicsScaleS

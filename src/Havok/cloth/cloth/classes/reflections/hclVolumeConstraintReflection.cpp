@@ -4,20 +4,16 @@
 #include "havok_base.h"
 
 // @f4 0x141e04ae0
-namespace ns_cleanupLoadedObjecthclVolumeConstraintFrameData {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclVolumeConstraintFrameData()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclVolumeConstraintFrameData
 
 // @f4 0x141e04af0
-namespace ns_cleanupLoadedObjecthclVolumeConstraintApplyData {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclVolumeConstraintApplyData()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclVolumeConstraintApplyData
 
 // @f4 0x141e04b40
 namespace ns_cleanupLoadedObjecthclVolumeConstraint {
@@ -306,7 +302,6 @@ void hkArray_clearAndDeallocate_FrameData(PhysicsArrayStorage* array) {
 }   // namespace ns_hkArray_clearAndDeallocate_FrameData
 
 // @f4 0x142b0feb0
-namespace ns_init_hclVolumeConstraintApplyDataClass {
 extern unsigned char hclVolumeConstraint_ApplyDataClass_Members[];
 extern unsigned char hclVolumeConstraintApplyDataClass[];
 
@@ -316,10 +311,8 @@ void init_hclVolumeConstraintApplyDataClass()
 {
     hkClass_ctor(hclVolumeConstraintApplyDataClass, "hclVolumeConstraintApplyData", 0, 32, 0, 0, 0, 0, hclVolumeConstraint_ApplyDataClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclVolumeConstraintApplyDataClass
 
 // @f4 0x142b0ff10
-namespace ns_init_hclVolumeConstraintClass {
 extern unsigned char hclVolumeConstraintClass_Members[];
 extern unsigned char hclConstraintSetClass[];
 extern unsigned char hclVolumeConstraintClass[];
@@ -330,10 +323,8 @@ void init_hclVolumeConstraintClass()
 {
     hkClass_ctor(hclVolumeConstraintClass, "hclVolumeConstraint", hclConstraintSetClass, 64, 0, 0, 0, 0, hclVolumeConstraintClass_Members, 2, 0, 0, 0, 2);
 }
-}   // namespace ns_init_hclVolumeConstraintClass
 
 // @f4 0x142b0ff80
-namespace ns_init_hclVolumeConstraintFrameDataClass {
 extern unsigned char hclVolumeConstraint_FrameDataClass_Members[];
 extern unsigned char hclVolumeConstraintFrameDataClass[];
 
@@ -343,10 +334,8 @@ void init_hclVolumeConstraintFrameDataClass()
 {
     hkClass_ctor(hclVolumeConstraintFrameDataClass, "hclVolumeConstraintFrameData", 0, 32, 0, 0, 0, 0, hclVolumeConstraint_FrameDataClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclVolumeConstraintFrameDataClass
 
 // @f4 0x142b0ffe0
-namespace ns_init_hclVolumeConstraintTypeInfo {
 extern const char* hclVolumeConstraintTypeInfo;
 extern const char* hclVolumeConstraintTypeInfo_m_scopedName;
 extern void* hclVolumeConstraintTypeInfo_m_finishLoadedObjectFunction;
@@ -367,4 +356,3 @@ void init_hclVolumeConstraintTypeInfo()
 	hclVolumeConstraintTypeInfo_m_vtable = pType;
 	hclVolumeConstraintTypeInfo_m_size = 0x40;
 }
-}   // namespace ns_init_hclVolumeConstraintTypeInfo

@@ -8307,7 +8307,6 @@ void hkGeometryProcessing_HashTable_dtor_hkgpMeshInternals(ListArray* array)
 }   // namespace ns_hkGeometryProcessing_HashTable_dtor_hkgpMeshInternals
 
 // @f4 0x141960f20
-namespace ns_hkgpAbstractMeshDefinitions_List_dtor_hkgpMesh {
 void hkGeometryProcessing_PoolAllocator_dtor_hkgpMesh(void*);
 void hkgpAbstractMeshDefinitions_List_reset_hkgpMesh(void*);
 
@@ -8316,7 +8315,6 @@ void hkgpAbstractMeshDefinitions_List_dtor_hkgpMesh(void* apArg1)
     hkgpAbstractMeshDefinitions_List_reset_hkgpMesh(apArg1);
     hkGeometryProcessing_PoolAllocator_dtor_hkgpMesh(apArg1);
 }
-}   // namespace ns_hkgpAbstractMeshDefinitions_List_dtor_hkgpMesh
 
 // @f4 0x141960f40
 namespace ns_hkgpAbstractMeshDefinitions_List_dtor_hkgpMeshBase_Triangle_BaseVertex {
@@ -10119,7 +10117,6 @@ void hkPointerMap_operator_delete_hkgpMeshBase(void* p, uint64_t __formal)
 }   // namespace ns_hkPointerMap_operator_delete_hkgpMeshBase
 
 // @f4 0x1419628c0
-namespace ns_hkgpAbstractMesh_operator_delete_hkgpTriangulatorType {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -10133,7 +10130,6 @@ void hkgpAbstractMesh_operator_delete_hkgpTriangulatorType(GameObject* object, u
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkgpAbstractMesh_operator_delete_hkgpTriangulatorType
 
 // @f4 0x141962910
 namespace ns_hkgpAbstractMesh_operator_delete_hkgpMeshBase {
@@ -13816,7 +13812,6 @@ PooledNode* hkgpAbstractMeshDefinitions_List_allocate_hkgpMeshBase_BaseVertex_hk
 }   // namespace ns_hkgpAbstractMeshDefinitions_List_allocate_hkgpMeshBase_BaseVertex_hkgpMesh_2
 
 // @f4 0x141965af0
-namespace ns_hkGeometryProcessing_PoolAllocator_allocate_hkgpTriangulatorBase_DefaultEdgeData {
 uint64_t hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpTriangulatorBase_DefaultEdgeData();
 
 int64_t * hkGeometryProcessing_PoolAllocator_allocate_hkgpTriangulatorBase_DefaultEdgeData(int64_t *self)
@@ -13858,7 +13853,6 @@ int64_t * hkGeometryProcessing_PoolAllocator_allocate_hkgpTriangulatorBase_Defau
   return (int64_t *)0x0;
 
 }
-}   // namespace ns_hkGeometryProcessing_PoolAllocator_allocate_hkgpTriangulatorBase_DefaultEdgeData
 
 // @f4 0x141965b50
 namespace ns_hkGeometryProcessing_PoolAllocator_allocate_hkgpMesh {
@@ -20138,7 +20132,6 @@ bool hkgpTopology::Edge<hkgpMeshBase::Edge, hkgpMeshBase::Vertex, hkgpMeshBase::
 }   // namespace ns_hkgpTopology_Edge_tryBind
 
 // @f4 0x142ae3480
-namespace ns_init_gIConvexOverlapImpl {
 void atexit_gIConvexOverlapImpl();
 int atexit_atonexit(void (*fn)());
 
@@ -20148,4 +20141,3 @@ int RegisterExitDestructor_IConvexOverlapImpl()
 {
     return atexit_atonexit(atexit_gIConvexOverlapImpl);
 }
-}   // namespace ns_init_gIConvexOverlapImpl

@@ -93,7 +93,6 @@ void* ScalarDeletingDestructor(BGSGameWarningsHandler::GameWarningsSink* object,
 }   // namespace ns_BGSGameWarningsHandler_GameWarningsSink_scalar_deleting_dtor
 
 // @f4 0x140caae00
-namespace ns_BGSGameWarningsHandler_GameWarningsSink_ProcessEvent {
 void BGSMessageBox_ctor(uint32_t, char*, const char*);
 extern uint8_t bBlockMessageBoxes_uValue_str;
 
@@ -115,10 +114,8 @@ uint32_t BGSGameWarningsHandler_GameWarningsSink_ProcessEvent(char* self, char* 
     }
     return 0;
 }
-}   // namespace ns_BGSGameWarningsHandler_GameWarningsSink_ProcessEvent
 
 // @f4 0x142a9b040
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BGSMessageBox {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -131,10 +128,8 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BGSMessageBox
 
 // @f4 0x142a9b090
-namespace ns_init_BGSGameWarningsHandler_GWSInstance {
 void atexit_BGSGameWarningsHandler_GWSInstance();
 int atexit_atonexit(void (*fn)());
 
@@ -144,10 +139,8 @@ int RegisterExitDestructor_BGSGameWarningsHandler_GameWarningsSink()
 {
     return atexit_atonexit(atexit_BGSGameWarningsHandler_GWSInstance);
 }
-}   // namespace ns_init_BGSGameWarningsHandler_GWSInstance
 
 // @f4 0x142bd7540
-namespace ns_atexit_BGSGameWarningsHandler_GWSInstance {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char BSTEventSink_BSCoreMessage_Event_vftable;
@@ -157,4 +150,3 @@ void atexit_BGSGameWarningsHandler_GWSInstance()
 {
     BGSGameWarningsHandler_GWSInstance = &BSTEventSink_BSCoreMessage_Event_vftable;
 }
-}   // namespace ns_atexit_BGSGameWarningsHandler_GWSInstance

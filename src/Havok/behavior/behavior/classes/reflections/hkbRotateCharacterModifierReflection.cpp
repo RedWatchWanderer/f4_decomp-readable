@@ -5,7 +5,6 @@
 #include <intrin.h>
 
 // @f4 0x141de61a0
-namespace ns_finishLoadedObjecthkbRotateCharacterModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbRotateCharacterModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -15,7 +14,6 @@ void finishLoadedObjecthkbRotateCharacterModifier(void* apThis)
 	if (apThis)
 		hkbRotateCharacterModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbRotateCharacterModifier
 
 // @f4 0x141de61c0
 namespace ns_cleanupLoadedObjecthkbRotateCharacterModifier {
@@ -66,7 +64,6 @@ void* getVtablehkbRotateCharacterModifier()
 }   // namespace ns_getVtablehkbRotateCharacterModifier
 
 // @f4 0x142afeb20
-namespace ns_init_hkbRotateCharacterModifierClass {
 extern unsigned char hkbRotateCharacterModifier_Members[];
 extern unsigned char hkbRotateCharacterModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -78,10 +75,8 @@ void init_hkbRotateCharacterModifierClass()
 {
     hkClass_ctor(hkbRotateCharacterModifierClass, "hkbRotateCharacterModifier", hkbModifierClass, 128, 0, 0, 0, 0, hkbRotateCharacterModifier_Members, 4, hkbRotateCharacterModifier_Default, 0, 0, 1);
 }
-}   // namespace ns_init_hkbRotateCharacterModifierClass
 
 // @f4 0x142afeb90
-namespace ns_init_hkbRotateCharacterModifierTypeInfo {
 extern const void* hkbRotateCharacterModifierTypeInfo;
 extern const void* hkbRotateCharacterModifierTypeInfo_m_scopedName;
 extern void (*hkbRotateCharacterModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -104,4 +99,3 @@ void init_hkbRotateCharacterModifierTypeInfo()
 	hkbRotateCharacterModifierTypeInfo_m_vtable = pResult;
 	hkbRotateCharacterModifierTypeInfo_m_size = 0x80;
 }
-}   // namespace ns_init_hkbRotateCharacterModifierTypeInfo

@@ -378,7 +378,6 @@ void ImageSpaceEffectGetHit_BorrowTextures(Object* apArg1)
 }   // namespace ns_ImageSpaceEffectGetHit_BorrowTextures
 
 // @f4 0x142899bd0
-namespace ns_ImageSpaceEffectGetHit_ReturnTextures {
 uint64_t ImageSpaceEffectGetHit_ReturnTextures(uint64_t self)
 {
     uint64_t result;
@@ -411,7 +410,6 @@ uint64_t ImageSpaceEffectGetHit_ReturnTextures(uint64_t self)
     }
     return result;
 }
-}   // namespace ns_ImageSpaceEffectGetHit_ReturnTextures
 
 // @f4 0x142899c70
 namespace ns_ImageSpaceEffectGetHit_UpdateParams {
@@ -479,7 +477,6 @@ bool ImageSpaceEffectGetHit::UpdateParams(ImageSpaceEffectParam*)
 }   // namespace ns_ImageSpaceEffectGetHit_UpdateParams
 
 // @f4 0x142899d60
-namespace ns_ImageSpaceEffectGetHit_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -499,4 +496,3 @@ void* ImageSpaceEffectGetHit_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_ImageSpaceEffectGetHit_scalar_deleting_dtor

@@ -225,13 +225,11 @@ void BSBNetAccountInfo::Clear()
 }   // namespace ns_BSPlatform_BSBNetAccountInfo_Clear
 
 // @f4 0x14256bf00
-namespace ns_BSPlatform_BSBNetAccountInfo_ValidForQuickCreate {
 // Answers whether the 16-bit count at offset 0x8 is non-zero and the flag at offset 0x21 is set.
 bool BSPlatform_BSBNetAccountInfo_ValidForQuickCreate(const char* object)
 {
     return *reinterpret_cast<const unsigned short*>(object + 0x8) != 0 && object[0x21] != 0;
 }
-}   // namespace ns_BSPlatform_BSBNetAccountInfo_ValidForQuickCreate
 
 // @f4 0x14256c130
 namespace ns_BSTArray_int_BSTArrayHeapAllocator_InitialReserve {
@@ -341,7 +339,6 @@ extern "C" uint64_t* BSTArray_int_BSTArrayHeapAllocator_end(SourceStruct* self, 
 }   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_end
 
 // @f4 0x142b40be0
-namespace ns_init_DEG_10_BSBNetAccountInfo {
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_10_BSBNetAccountInfo;
 
@@ -350,10 +347,8 @@ void init_DEG_10_BSBNetAccountInfo()
 {
     DEG_10_BSBNetAccountInfo = DEG_1_BSBNetAccountInfo * 10.0f;
 }
-}   // namespace ns_init_DEG_10_BSBNetAccountInfo
 
 // @f4 0x142b40c00
-namespace ns_init_DEG_120_BSBNetAccountInfo {
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_120_BSBNetAccountInfo;
 
@@ -362,10 +357,8 @@ void init_DEG_120_BSBNetAccountInfo()
 {
     DEG_120_BSBNetAccountInfo = DEG_1_BSBNetAccountInfo * 120.0f;
 }
-}   // namespace ns_init_DEG_120_BSBNetAccountInfo
 
 // @f4 0x142b40c20
-namespace ns_init_DEG_135_BSBNetAccountInfo {
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_135_BSBNetAccountInfo;
 
@@ -374,10 +367,8 @@ void init_DEG_135_BSBNetAccountInfo()
 {
     DEG_135_BSBNetAccountInfo = DEG_1_BSBNetAccountInfo * 135.0f;
 }
-}   // namespace ns_init_DEG_135_BSBNetAccountInfo
 
 // @f4 0x142b40c40
-namespace ns_init_DEG_150_BSBNetAccountInfo {
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_150_BSBNetAccountInfo;
 
@@ -386,10 +377,8 @@ void init_DEG_150_BSBNetAccountInfo()
 {
     DEG_150_BSBNetAccountInfo = DEG_1_BSBNetAccountInfo * 150.0f;
 }
-}   // namespace ns_init_DEG_150_BSBNetAccountInfo
 
 // @f4 0x142b40c60
-namespace ns_init_DEG_15_BSBNetAccountInfo {
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_15_BSBNetAccountInfo;
 
@@ -398,10 +387,8 @@ void init_DEG_15_BSBNetAccountInfo()
 {
     DEG_15_BSBNetAccountInfo = DEG_1_BSBNetAccountInfo * 15.0f;
 }
-}   // namespace ns_init_DEG_15_BSBNetAccountInfo
 
 // @f4 0x142b40c80
-namespace ns_init_DEG_180_BSBNetAccountInfo {
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_180_BSBNetAccountInfo;
 
@@ -410,10 +397,8 @@ void init_DEG_180_BSBNetAccountInfo()
 {
     DEG_180_BSBNetAccountInfo = DEG_1_BSBNetAccountInfo * 180.0f;
 }
-}   // namespace ns_init_DEG_180_BSBNetAccountInfo
 
 // @f4 0x142b40ca0
-namespace ns_init_DEG_1_BSBNetAccountInfo {
 extern float DEG_TO_RAD_BSBNetAccountInfo;
 extern float DEG_1_BSBNetAccountInfo;
 
@@ -421,10 +406,8 @@ void init_DEG_1_BSBNetAccountInfo()
 {
     DEG_1_BSBNetAccountInfo = DEG_TO_RAD_BSBNetAccountInfo;
 }
-}   // namespace ns_init_DEG_1_BSBNetAccountInfo
 
 // @f4 0x142b40cc0
-namespace ns_init_DEG_270_BSBNetAccountInfo {
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_270_BSBNetAccountInfo;
 
@@ -433,10 +416,8 @@ void init_DEG_270_BSBNetAccountInfo()
 {
     DEG_270_BSBNetAccountInfo = DEG_1_BSBNetAccountInfo * 270.0f;
 }
-}   // namespace ns_init_DEG_270_BSBNetAccountInfo
 
 // @f4 0x142b40ce0
-namespace ns_init_DEG_30_BSBNetAccountInfo {
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_30_BSBNetAccountInfo;
 
@@ -445,10 +426,8 @@ void init_DEG_30_BSBNetAccountInfo()
 {
     DEG_30_BSBNetAccountInfo = DEG_1_BSBNetAccountInfo * 30.0f;
 }
-}   // namespace ns_init_DEG_30_BSBNetAccountInfo
 
 // @f4 0x142b40d00
-namespace ns_init_DEG_360_BSBNetAccountInfo {
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_360_BSBNetAccountInfo;
 
@@ -457,10 +436,8 @@ void init_DEG_360_BSBNetAccountInfo()
 {
     DEG_360_BSBNetAccountInfo = DEG_1_BSBNetAccountInfo * 360.0f;
 }
-}   // namespace ns_init_DEG_360_BSBNetAccountInfo
 
 // @f4 0x142b40d20
-namespace ns_init_DEG_45_BSBNetAccountInfo {
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_45_BSBNetAccountInfo;
 
@@ -469,10 +446,8 @@ void init_DEG_45_BSBNetAccountInfo()
 {
     DEG_45_BSBNetAccountInfo = DEG_1_BSBNetAccountInfo * 45.0f;
 }
-}   // namespace ns_init_DEG_45_BSBNetAccountInfo
 
 // @f4 0x142b40d40
-namespace ns_init_DEG_5_BSBNetAccountInfo {
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_5_BSBNetAccountInfo;
 
@@ -481,10 +456,8 @@ void init_DEG_5_BSBNetAccountInfo()
 {
     DEG_5_BSBNetAccountInfo = DEG_1_BSBNetAccountInfo * 5.0f;
 }
-}   // namespace ns_init_DEG_5_BSBNetAccountInfo
 
 // @f4 0x142b40d60
-namespace ns_init_DEG_60_BSBNetAccountInfo {
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_60_BSBNetAccountInfo;
 
@@ -493,10 +466,8 @@ void init_DEG_60_BSBNetAccountInfo()
 {
     DEG_60_BSBNetAccountInfo = DEG_1_BSBNetAccountInfo * 60.0f;
 }
-}   // namespace ns_init_DEG_60_BSBNetAccountInfo
 
 // @f4 0x142b40d80
-namespace ns_init_DEG_75_BSBNetAccountInfo {
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_75_BSBNetAccountInfo;
 
@@ -505,10 +476,8 @@ void init_DEG_75_BSBNetAccountInfo()
 {
     DEG_75_BSBNetAccountInfo = DEG_1_BSBNetAccountInfo * 75.0f;
 }
-}   // namespace ns_init_DEG_75_BSBNetAccountInfo
 
 // @f4 0x142b40da0
-namespace ns_init_DEG_90_BSBNetAccountInfo {
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_90_BSBNetAccountInfo;
 
@@ -517,4 +486,3 @@ void init_DEG_90_BSBNetAccountInfo()
 {
     DEG_90_BSBNetAccountInfo = DEG_1_BSBNetAccountInfo * 90.0f;
 }
-}   // namespace ns_init_DEG_90_BSBNetAccountInfo

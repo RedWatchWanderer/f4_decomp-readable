@@ -740,7 +740,6 @@ void hkaAnnotationTrack_Annotation_operator_delete(void* p, uint64_t __formal)
 }   // namespace ns_hkaAnnotationTrack_Annotation_operator_delete
 
 // @f4 0x1419aee80
-namespace ns_hkaAnimation_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -754,7 +753,6 @@ void hkaAnimation_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkaAnimation_operator_delete
 
 // @f4 0x1419aeed0
 namespace ns_hkaAnnotationTrack_operator_delete {
@@ -776,7 +774,6 @@ void hkaAnnotationTrack_operator_delete(void* p)
 }   // namespace ns_hkaAnnotationTrack_operator_delete
 
 // @f4 0x1419aef10
-namespace ns_hkaReferencePoseAnimation_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -790,7 +787,6 @@ void hkaReferencePoseAnimation_operator_delete(GameObject* object, uint64_t inde
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkaReferencePoseAnimation_operator_delete
 
 // @f4 0x1419aef70
 namespace ns_hkRefPtr_hkaAnimatedReferenceFrame_operator_assign_hkaReferencePoseAnimation {

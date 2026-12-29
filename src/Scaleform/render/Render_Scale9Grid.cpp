@@ -1242,12 +1242,10 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_Scale9GridTess_addVertices
 
 // @f4 0x14236d0a0
-namespace ns_Scaleform_Render_Scale9GridTess_cmpCodes {
 bool Scaleform_Render_Scale9GridTess_cmpCodes(const unsigned* left, const unsigned* right)
 {
     return *left < *right;
 }
-}   // namespace ns_Scaleform_Render_Scale9GridTess_cmpCodes
 
 // @f4 0x14236d0b0
 namespace ns_Scaleform_Render_Scale9GridTess_cmpSlopes {
@@ -1452,7 +1450,6 @@ void Scale9GridTess::transformVertex(const Scale9GridInfo& s9g, Image9GridVertex
 }   // namespace ns_Scaleform_Render_Scale9GridTess_transformVertex
 
 // @f4 0x142b31800
-namespace ns_init_Scaleform_Render_Image9GridVertex_Format {
 void atexit_Scaleform_Render_Image9GridVertex_Format();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1461,10 +1458,8 @@ void init_Scaleform_Render_Image9GridVertex_Format()
 {
     atexit_atonexit(atexit_Scaleform_Render_Image9GridVertex_Format);
 }
-}   // namespace ns_init_Scaleform_Render_Image9GridVertex_Format
 
 // @f4 0x142b31810
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_Scale9Grid {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -1475,10 +1470,8 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_Scale9Grid
 
 // @f4 0x142c01a30
-namespace ns_atexit_Scaleform_Render_Image9GridVertex_Format {
 // Same code as 0x1425b0830 (matched). Original name unknown.
 
 extern void* Scaleform_Render_Image9GridVertex_Format_pSysFormat_pObject;
@@ -1491,4 +1484,3 @@ void atexit_Scaleform_Render_Image9GridVertex_Format()
         Scaleform_RefCountImpl_Release(Scaleform_Render_Image9GridVertex_Format_pSysFormat_pObject);
     }
 }
-}   // namespace ns_atexit_Scaleform_Render_Image9GridVertex_Format

@@ -1595,7 +1595,6 @@ const BSFixedString& BGSProcedureTyped<BGSProcedureBase, kProcedureHoldPositionP
 }   // namespace ns_BGSProcedureTyped_QType_kProcedureHoldPositionParamTypes
 
 // @f4 0x1406e5050
-namespace ns_BGSProcedureTyped_QTypeS_kProcedureHoldPositionParamTypes {
 // Returns the address of the static data object bound at this address.
 extern "C" const char BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes;
 
@@ -1603,7 +1602,6 @@ const char* BGSProcedureTyped_QTypeS_kProcedureHoldPositionParamTypes()
 {
     return &BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes;
 }
-}   // namespace ns_BGSProcedureTyped_QTypeS_kProcedureHoldPositionParamTypes
 
 // @f4 0x142a5c720
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureHoldPosition {
@@ -1824,7 +1822,6 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureHoldPos
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureHoldPosition
 
 // @f4 0x142a5c8e0
-namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureHoldPosition {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState[];
 void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
@@ -1835,7 +1832,6 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedu
     BSFixedString_ctor(BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState);
     atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureHoldPosition);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureHoldPosition
 
 // @f4 0x142a5c900
 namespace ns_init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureHoldPosition {
@@ -2064,13 +2060,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedur
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureHoldPosition
 
 // @f4 0x142bbaa10
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureHoldPosition {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureHoldPosition()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureHoldPosition
 
 // @f4 0x142bbaa20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureHoldPosition {
@@ -2221,7 +2215,6 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureH
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureHoldPosition
 
 // @f4 0x142bbab10
-namespace ns_atexit_BGSProcedureHoldPosition_InitSDM_autoRegBGSProcedureHoldPosition {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_IProcedure_vftable;
@@ -2231,4 +2224,3 @@ void atexit_BGSProcedureHoldPosition_InitSDM_autoRegBGSProcedureHoldPosition()
 {
     autoRegBGSProcedureHoldPosition = &IBSTCreator_IProcedure_vftable;
 }
-}   // namespace ns_atexit_BGSProcedureHoldPosition_InitSDM_autoRegBGSProcedureHoldPosition

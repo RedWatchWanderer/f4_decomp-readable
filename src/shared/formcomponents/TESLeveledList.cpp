@@ -49,7 +49,6 @@ bool TESLeveledList_lambda_3917b636_operator_call(const uint32_t& key, void* con
 }   // namespace ns_TESLeveledList_lambda_3917b636_operator_call
 
 // @f4 0x14015b1c0
-namespace ns_TESLeveledList_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -66,7 +65,6 @@ bool TESLeveledList_lambda_4b841932_operator_call(void* context, ManagedObject* 
     }
     return true;
 }
-}   // namespace ns_TESLeveledList_lambda_4b841932_operator_call
 
 // @f4 0x14015b230
 namespace ns_TESLeveledList_lambda_b4f61d57_operator_call {
@@ -485,7 +483,6 @@ void TESLeveledList_dtor(void** apThis)
 }   // namespace ns_TESLeveledList_dtor
 
 // @f4 0x14015b670
-namespace ns_TESLeveledList_InitializeDataComponent {
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFields18And28And2CAnd20And8And10(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 24) = 0;
@@ -495,7 +492,6 @@ void InitializeFields18And28And2CAnd20And8And10(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;
     *reinterpret_cast<uint64_t*>(fields + 16) = 0;
 }
-}   // namespace ns_TESLeveledList_InitializeDataComponent
 
 // @f4 0x14015b690
 namespace ns_TESLeveledList_ClearDataComponent {
@@ -692,7 +688,6 @@ bool TESLeveledList::GetMultCalc() const
 }   // namespace ns_TESLeveledList_GetMultCalc
 
 // @f4 0x14015b7e0
-namespace ns_TESLeveledList_SetMultCalc {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetByteBitAt2BMask2(uint8_t* fields, bool enabled) {
     if (enabled) {
@@ -701,7 +696,6 @@ void SetByteBitAt2BMask2(uint8_t* fields, bool enabled) {
         fields[43] &= ~0x2;
     }
 }
-}   // namespace ns_TESLeveledList_SetMultCalc
 
 // @f4 0x14015b800
 namespace ns_TESLeveledList_GetUseAll {
@@ -1010,7 +1004,6 @@ void TESLeveledList::SetSpecialGlobal(TESGlobal* apGlobal)
 }   // namespace ns_TESLeveledList_SetSpecialGlobal
 
 // @f4 0x14015ba20
-namespace ns_TESLeveledList_AddKeywordChancesToInstanceFilter {
 uint64_t BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(uint64_t, uint64_t);
 
 uint64_t TESLeveledList_AddKeywordChancesToInstanceFilter(uint64_t self, uint64_t arFilter)
@@ -1021,7 +1014,6 @@ uint64_t TESLeveledList_AddKeywordChancesToInstanceFilter(uint64_t self, uint64_
     const uint64_t callResult1 = BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(reinterpret_cast<uintptr_t>(&outputValue1), value2);
     return callResult1;
 }
-}   // namespace ns_TESLeveledList_AddKeywordChancesToInstanceFilter
 
 // @f4 0x14015c850
 namespace ns_TESLeveledList_AppendPointerToScriptAddedList {
@@ -1467,7 +1459,6 @@ bool TESLeveledList_lambda_880c9dca_operator_call(const uint32_t& key, void* con
 }   // namespace ns_TESLeveledList_lambda_880c9dca_operator_call
 
 // @f4 0x14015dce0
-namespace ns_TESLeveledList_lambda_f93723b7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -1480,7 +1471,6 @@ bool TESLeveledList_lambda_f93723b7_operator_call(const uint32_t& key, void* con
     }
     return false;
 }
-}   // namespace ns_TESLeveledList_lambda_f93723b7_operator_call
 
 // @f4 0x14015dd70
 namespace ns_TESLeveledList_lambda_17daca21_operator_call {
@@ -1503,7 +1493,6 @@ bool TESLeveledList_lambda_17daca21_operator_call(void* context, ManagedObject* 
 }   // namespace ns_TESLeveledList_lambda_17daca21_operator_call
 
 // @f4 0x14015ddc0
-namespace ns_TESLeveledList_lambda_17daca21_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1520,7 +1509,6 @@ bool TESLeveledList_lambda_17daca21_helper_func_cdecl(ManagedObject* const& obje
     }
     return true;
 }
-}   // namespace ns_TESLeveledList_lambda_17daca21_helper_func_cdecl
 
 // @f4 0x14015de40
 namespace ns_TESLeveledList_lambda_eeb6b8a8_operator_call {
@@ -1537,7 +1525,6 @@ bool TESLeveledList_lambda_eeb6b8a8_operator_call(void* context, void* const& it
 }   // namespace ns_TESLeveledList_lambda_eeb6b8a8_operator_call
 
 // @f4 0x14015de60
-namespace ns_TESLeveledList_lambda_eeb6b8a8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -1548,7 +1535,6 @@ bool TESLeveledList_lambda_eeb6b8a8_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_TESLeveledList_lambda_eeb6b8a8_helper_func_cdecl
 
 // @f4 0x14015deb0
 namespace ns_BSTArray_Add_BSTTuple_BGSKeyword_uint_BSScrapArrayAllocator {
@@ -1605,7 +1591,6 @@ uint32_t BSCRC32_CRC_TESLeveledList(uint64_t* value, uint32_t seed)
 }   // namespace ns_BSCRC32_CRC_TESLeveledList
 
 // @f4 0x14015df50
-namespace ns_BSCRC32_CRC_TESLeveledList_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
 uint32_t BSCRC32_CRC_TESLeveledList_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
@@ -1614,7 +1599,6 @@ uint32_t BSCRC32_CRC_TESLeveledList_BSIntToType(uint64_t* source, uint32_t scale
     BSCRC32_GenerateCRC_uint64(&value, *source, scale);
     return value;
 }
-}   // namespace ns_BSCRC32_CRC_TESLeveledList_BSIntToType
 
 // @f4 0x14015df70
 namespace ns_CompareArrays_BSTTuple_BGSKeyword_uint_ArrayEqualFunctor {
@@ -2043,7 +2027,6 @@ bool IsInArray_uchar(uint8_t* arr, const uint8_t* key)
 }   // namespace ns_IsInArray_uchar
 
 // @f4 0x14015e660
-namespace ns_IsInArray_unsigned_char_BSScrapArrayAllocator_unsigned_char {
 bool IsInArray_unsigned_char_BSScrapArrayAllocator_unsigned_char(uint8_t* arr, const uint8_t* key)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 24);
@@ -2056,7 +2039,6 @@ bool IsInArray_unsigned_char_BSScrapArrayAllocator_unsigned_char(uint8_t* arr, c
     }
     return idx != static_cast<uint32_t>(-1);
 }
-}   // namespace ns_IsInArray_unsigned_char_BSScrapArrayAllocator_unsigned_char
 
 // @f4 0x14015e6c0
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
@@ -2177,7 +2159,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESLeveledList_TESGlobal_NoOpP
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESLeveledList_TESGlobal_NoOpPreviousValueFunctor
 
 // @f4 0x14015e8f0
-namespace ns_BSTScatterTableBase_SetAtImpl_TESLeveledList_TESGlobal_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_TESLeveledList(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TESLeveledList_TESGlobal_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -2192,7 +2173,6 @@ void BSTScatterTableBase_SetAtImpl_TESLeveledList_TESGlobal_BSTScatterTableKerne
         BSTScatterTableBase_Rehash_TESLeveledList(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESLeveledList_TESGlobal_BSTScatterTableKernel
 
 // @f4 0x14015e980
 namespace ns_BSScrapArray_unsigned_char_ctor {
@@ -2357,7 +2337,6 @@ Unknown* Unknown::BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocato
 }   // namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_ctor_TESLeveledList
 
 // @f4 0x14015ec30
-namespace ns_CALCED_OBJECT_ctor_CALCED_OBJECT {
 uint64_t ContainerItemExtra_ctor(uint64_t);
 uint64_t BSTArrayBase_ctor(uint64_t);
 uint64_t ContainerItemExtra_Copy(uint64_t, uint64_t);
@@ -2391,7 +2370,6 @@ uint64_t CALCED_OBJECT_ctor(uint64_t self, uint64_t arCopy)
     *reinterpret_cast<uint8_t*>(self + 0x36) = static_cast<uint8_t>(static_cast<uint32_t>(value23));
     return self;
 }
-}   // namespace ns_CALCED_OBJECT_ctor_CALCED_OBJECT
 
 // @f4 0x14015ece0
 namespace ns_CALCED_OBJECT_ctor_TESLeveledList {
@@ -2992,12 +2970,10 @@ bool BSTScatterTableBase_GetAtImpl_TESLeveledList(HashMap* map, const uint64_t* 
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_TESLeveledList
 
 // @f4 0x14015f4f0
-namespace ns_TESLeveledList_GetMaxLevelDifference {
 int TESLeveledList_GetMaxLevelDifference()
 {
     return 0;
 }
-}   // namespace ns_TESLeveledList_GetMaxLevelDifference
 
 // @f4 0x14015f500
 namespace ns_BSTScatterTableKernel_GetNewEntry_TESLeveledList {
@@ -3047,7 +3023,6 @@ int TESLeveledList_GetOverrideName()
 }   // namespace ns_TESLeveledList_GetOverrideName
 
 // @f4 0x14015f570
-namespace ns_BSTScatterTableDefaultHashPolicy_TESLeveledList_Hash {
 // Hashes one 64-bit value and stores the result through the first pointer.
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
@@ -3058,7 +3033,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESLeveledList_Hash(void* unused, cons
     BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
     return hash;
 }
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_TESLeveledList_Hash
 
 // @f4 0x14015f5e0
 namespace ns_BSTArray_InitialReserve_TESLeveledList {
@@ -3073,11 +3047,9 @@ void BSTArray_InitialReserve_TESLeveledList(void* self, uint32_t index)
 }   // namespace ns_BSTArray_InitialReserve_TESLeveledList
 
 // @f4 0x14015f640
-namespace ns_BSTScatterTableKernel_NoOpFunctor_TESLeveledList {
 void BSTScatterTableKernel_NoOpFunctor_TESLeveledList()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESLeveledList
 
 // @f4 0x14015f650
 namespace ns_TESObjectWEAP_QAddAmmoList {
@@ -3123,10 +3095,8 @@ void* BSTScatterTableDefaultKVStorage_TESLeveledList_TESGlobal_QKey(void* self) 
 }   // namespace ns_BSTScatterTableDefaultKVStorage_TESLeveledList_TESGlobal_QKey
 
 // @f4 0x14015f690
-namespace ns_BSTScatterTableEntry_QKey_TESLeveledList {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_TESLeveledList(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_TESLeveledList
 
 // @f4 0x14015f6a0
 namespace ns_TESLeveledList_QKeywordChanceData {
@@ -3184,7 +3154,6 @@ unsigned int TESLeveledList_QScriptAddedListSize(UnkObject* self) {
 }   // namespace ns_TESLeveledList_QScriptAddedListSize
 
 // @f4 0x14015f6e0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESLeveledList {
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_TESLeveledList[];
@@ -3193,7 +3162,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_TESLeveledList()
 {
     return BSTScatterTableKernel_deadbeef_TESLeveledList;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESLeveledList
 
 // @f4 0x14015f6f0
 namespace ns_BSTScatterTableDefaultKVStorage_TESLeveledList_TESGlobal_QValue {
@@ -3470,7 +3438,6 @@ void Array::BSTArray_SetAllocSize_BSTTuple_BGSKeyword_BSScrapArrayAllocator(uint
 }   // namespace ns_BSTArray_SetAllocSize_BSTTuple_BGSKeyword_BSScrapArrayAllocator
 
 // @f4 0x14015f990
-namespace ns_BSTScatterTableKernel_SetAt_TESLeveledList_TESGlobal_BSTScatterTableHeapAllocator {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESLeveledList(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -3505,7 +3472,6 @@ bool BSTScatterTableKernel_SetAt_TESLeveledList_TESGlobal_BSTScatterTableHeapAll
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESLeveledList_TESGlobal_BSTScatterTableHeapAllocator
 
 // @f4 0x14015fae0
 namespace ns_BSTScatterTableBase_SetAtImpl_TESLeveledList_TESGlobal_BSTScatterTableHeapAllocator {
@@ -3565,7 +3531,6 @@ bool BSTTupleBGSKeywordUintArrayScrap::SetSize(uint32_t newSize)
 }   // namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_SetSize
 
 // @f4 0x1429ac170
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLeveledList {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLeveledList();
 int atexit_atonexit(void (*callback)());
@@ -3582,7 +3547,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLev
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLeveledList);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLeveledList
 
 // @f4 0x1429ac1a0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESLeveledList {
@@ -3595,14 +3559,12 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESLeveledList
 
 // @f4 0x1429ac1b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledList {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledList;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledList(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledList);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledList
 
 // @f4 0x1429ac1c0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledList {
@@ -3615,14 +3577,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledLis
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledList
 
 // @f4 0x1429ac1d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList
 
 // @f4 0x1429ac1e0
 namespace ns_init_AllSpecialChanceGlobalsMap {
@@ -3635,7 +3595,6 @@ void* init_AllSpecialChanceGlobalsMap(void) {
 }   // namespace ns_init_AllSpecialChanceGlobalsMap
 
 // @f4 0x1429ac1f0
-namespace ns_init_DEG_15_TESLeveledList {
 extern float DEG_1_TESLeveledList;
 extern float DEG_15_TESLeveledList;
 
@@ -3644,7 +3603,6 @@ void init_DEG_15_TESLeveledList()
 {
     DEG_15_TESLeveledList = DEG_1_TESLeveledList * 15.0f;
 }
-}   // namespace ns_init_DEG_15_TESLeveledList
 
 // @f4 0x1429ac210
 namespace ns_init_DEG_1_TESLeveledList {
@@ -3658,7 +3616,6 @@ void init_DEG_1_TESLeveledList()
 }   // namespace ns_init_DEG_1_TESLeveledList
 
 // @f4 0x1429ac230
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESLeveledList {
 extern unsigned char EmptyIdentifierSC_TESLeveledList[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3666,7 +3623,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESLeveledList()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESLeveledList, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESLeveledList
 
 // @f4 0x1429ac240
 namespace ns_init_EpicLootEpicKeyword {
@@ -3688,7 +3644,6 @@ void init_EpicLootEpicKeyword()
 }   // namespace ns_init_EpicLootEpicKeyword
 
 // @f4 0x1429ac280
-namespace ns_init_bShowLLRandomRolls {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -3709,7 +3664,6 @@ void InitINISetting_bShowLLRandomRolls_Debug()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_bShowLLRandomRolls);
 }
-}   // namespace ns_init_bShowLLRandomRolls
 
 // @f4 0x1429ac2e0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESLeveledList {
@@ -3724,7 +3678,6 @@ void init_bhkConvert_fBS2HkScaleSC_TESLeveledList()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESLeveledList
 
 // @f4 0x1429ac300
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESLeveledList {
 extern float DEG_15_TESLeveledList;
 extern float fMaxAngleToConsiderForwardC_TESLeveledList;
 
@@ -3732,7 +3685,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESLeveledList()
 {
     fMaxAngleToConsiderForwardC_TESLeveledList = DEG_15_TESLeveledList;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESLeveledList
 
 // @f4 0x1429ac320
 namespace ns_init_Movement_Constants_fSmallAngleS_TESLeveledList {
@@ -3746,7 +3698,6 @@ void init_Movement_Constants_fSmallAngleS_TESLeveledList()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESLeveledList
 
 // @f4 0x1429ac340
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESLeveledList {
 extern float DEG_1_TESLeveledList;
 extern float fSmallAngleSpeedS_TESLeveledList;
 
@@ -3754,7 +3705,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESLeveledList()
 {
     fSmallAngleSpeedS_TESLeveledList = DEG_1_TESLeveledList;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESLeveledList
 
 // @f4 0x1429ac810
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESLeveledList {
@@ -3774,7 +3724,6 @@ void init_bhkConvert_vBS2HkScaleSC_TESLeveledList()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESLeveledList
 
 // @f4 0x1429ac840
-namespace ns_init_bhkConvert_vHk2BSScaleSC_TESLeveledList {
 extern "C" float fHk2BSScaleSC_TESLeveledList;
 extern "C" float vHk2BSScaleSC_TESLeveledList;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESLeveledList;
@@ -3788,7 +3737,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESLeveledList()
     vHk2BSScaleSC_m128_f32_1_TESLeveledList = v;
     vHk2BSScaleSC_m128_f32_2_TESLeveledList = v;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESLeveledList
 
 // @f4 0x142b57d90
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLeveledList {
@@ -3838,13 +3786,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledL
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledList
 
 // @f4 0x142b57e00
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledList {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledList()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledList
 
 // @f4 0x142b57e10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList {
@@ -3856,14 +3802,12 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList
 
 // @f4 0x142b57e20
-namespace ns_atexit_AllSpecialChanceGlobalsMap {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char AllSpecialChanceGlobalsMap_at_8;
 void BSTScatterTableBase_dtor_TESLeveledList(void *object);
 
 void atexit_AllSpecialChanceGlobalsMap() { BSTScatterTableBase_dtor_TESLeveledList(&AllSpecialChanceGlobalsMap_at_8); }
-}   // namespace ns_atexit_AllSpecialChanceGlobalsMap
 
 // @f4 0x142b57e30
 namespace ns_atexit_EpicLootEpicKeyword {

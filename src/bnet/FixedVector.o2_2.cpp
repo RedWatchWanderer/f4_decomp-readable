@@ -152,55 +152,43 @@ void bnet_impl_FixedVector_dtor_uint64_4(ArrayBuffer* buffer)
 }   // namespace ns_bnet_impl_FixedVector_dtor_uint64_4
 
 // @f4 0x1425f45f0
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_int_4 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_int_4(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_int_4
 
 // @f4 0x1425f4600
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_int_4_2 {
 // Returns the value it is given unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_int_4_2(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_int_4_2
 
 // @f4 0x1425f4610
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_BNetErrorResult_3 {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_BNetErrorResult_3(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_BNetErrorResult_3
 
 // @f4 0x1425f4620
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_BNetErrorResult_3_2 {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_BNetErrorResult_3_2(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_BNetErrorResult_3_2
 
 // @f4 0x1425f4630
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_uint64_4 {
 // Returns its argument unchanged.
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_uint64_4(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_uint64_4
 
 // @f4 0x1425f4640
-namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_uint64_4_2 {
 void* bnet_impl_FixedVector_GetRefDynamicBuffer_uint64_4_2(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_uint64_4_2
 
 // @f4 0x1425f4ab0
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_int_4 {

@@ -539,7 +539,6 @@ uint64_t* hkbFootIkDriver_getInternalLegData(FunHost* host) {
 }   // namespace ns_hkbFootIkDriver_getInternalLegData
 
 // @f4 0x141726410
-namespace ns_hkbFootIkDriver_disableFootIk {
 void hkbFootIkDriver_reset();
 
 void hkbFootIkDriver_disableFootIk(void)
@@ -547,7 +546,6 @@ void hkbFootIkDriver_disableFootIk(void)
     hkbFootIkDriver_reset();
     return;
 }
-}   // namespace ns_hkbFootIkDriver_disableFootIk
 
 // @f4 0x141728c20
 namespace ns_hkbFootIkDriver_calcCentroid {
@@ -789,7 +787,6 @@ void* hkMatrixfNm_ctor(Object* apArg1)
 }   // namespace ns_hkMatrixfNm_ctor_int
 
 // @f4 0x1417293d0
-namespace ns_hkQuaternionf_ctor_hkVector4f {
 void hkQuaternionf_setAxisAngle_float(void*);
 
 void* hkQuaternionf_ctor_hkVector4f(void* apArg1)
@@ -797,7 +794,6 @@ void* hkQuaternionf_ctor_hkVector4f(void* apArg1)
     hkQuaternionf_setAxisAngle_float(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkQuaternionf_ctor_hkVector4f
 
 // @f4 0x1417294d0
 namespace ns_hkArray_hkbFootIkDriver_InternalLegData_hkContainerHeapAllocator_dtor {
@@ -969,7 +965,6 @@ void hkaFootPlacementIkSolver_operator_new(unsigned long long value)
 }   // namespace ns_hkaFootPlacementIkSolver_operator_new
 
 // @f4 0x1417297b0
-namespace ns_hkbFootIkDriver_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -983,7 +978,6 @@ void hkbFootIkDriver_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbFootIkDriver_operator_delete
 
 // @f4 0x141729890
 namespace ns_hkbFootIkDriver_scalar_deleting_dtor {

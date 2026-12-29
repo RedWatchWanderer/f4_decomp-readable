@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142aefb80
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiTriShape {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiTriShape;
@@ -19,10 +18,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiTriShape()
 
     ISQRT_ADDITIVE_CONSTANT_NiTriShape = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiTriShape
 
 // @f4 0x142aefba0
-namespace ns_init_ISQRT_FACTOR_NiTriShape {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -40,4 +37,3 @@ void init_ISQRT_FACTOR_NiTriShape()
 
     ISQRT_FACTOR_NiTriShape = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiTriShape

@@ -2190,7 +2190,6 @@ void NoExitSaveQuitConfirmCallBack_operator_call(uint64_t arg1, uint64_t arg2)
 }   // namespace ns_NoExitSaveQuitConfirmCallBack_operator_call
 
 // @f4 0x140b815b0
-namespace ns_NoExitSaveQuitToDesktopConfirmCallBack_operator_call {
 extern int QQuitToDesktop_local_static_guard;
 extern unsigned char bQuitConfirmed;
 extern unsigned char QQuitToDesktop_QuitToDesktopStr[];
@@ -2216,7 +2215,6 @@ void NoExitSaveQuitToDesktopConfirmCallBack_operator_call(void* apArg1, unsigned
     }
     bQuitConfirmed = (apArg2 == 1 ? 0 : bQuitConfirmed);
 }
-}   // namespace ns_NoExitSaveQuitToDesktopConfirmCallBack_operator_call
 
 // @f4 0x140b81630
 namespace ns_nsPauseMenu_PopulateHelpFunctor_operator_call {
@@ -2753,7 +2751,6 @@ void init_bhkConvert_fBS2HkScaleSC_PauseMenu()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PauseMenu
 
 // @f4 0x142a86b10
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PauseMenu {
 extern float DEG_15_PauseMenu;
 extern float fMaxAngleToConsiderForwardC_PauseMenu;
 
@@ -2761,7 +2758,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PauseMenu()
 {
     fMaxAngleToConsiderForwardC_PauseMenu = DEG_15_PauseMenu;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PauseMenu
 
 // @f4 0x142a86b30
 namespace ns_init_Movement_Constants_fSmallAngleS_PauseMenu {

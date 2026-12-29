@@ -720,13 +720,11 @@ ARCHIVE_TYPE ArchiveManager::GetArchiveTypeFromFileExtension(const char* apExten
 }   // namespace ns_ArchiveManager_GetArchiveTypeFromFileExtension
 
 // @f4 0x141b5ca80
-namespace ns_ArchiveManager_OutputProfileStats {
 // Always false (a trivial override).
 bool ArchiveManager_OutputProfileStats()
 {
     return false;
 }
-}   // namespace ns_ArchiveManager_OutputProfileStats
 
 // @f4 0x141b5ca90
 namespace ns_ArchiveManager_CleanupArchiveStringsAfterStartup {
@@ -2944,7 +2942,6 @@ int CompressedArchiveFile_ReadString_char(const CompressedArchiveFile*)
 }   // namespace ns_CompressedArchiveFile_ReadString_char
 
 // @f4 0x141b5f600
-namespace ns_CompressedArchiveFile_DoRead {
 void CompressedArchiveFile_StandardReadF();
 
 void CompressedArchiveFile_DoRead(void)
@@ -2952,7 +2949,6 @@ void CompressedArchiveFile_DoRead(void)
     CompressedArchiveFile_StandardReadF();
     return;
 }
-}   // namespace ns_CompressedArchiveFile_DoRead
 
 // @f4 0x141b5f610
 namespace ns_CompressedArchiveFile_DoWrite {
@@ -3551,7 +3547,6 @@ void* ScalarDeletingDestructor(ArchiveFile* object, unsigned int flags)
 }   // namespace ns_ArchiveFile_scalar_deleting_dtor
 
 // @f4 0x141b5ff80
-namespace ns_CompressedArchiveFile_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3574,7 +3569,6 @@ void* ScalarDeletingDestructor(CompressedArchiveFile* object, unsigned int flags
     }
     return object;
 }
-}   // namespace ns_CompressedArchiveFile_scalar_deleting_dtor
 
 // @f4 0x141b60000
 namespace ns_BSTArray_BSHash_BSTArrayHeapAllocator_Add {
@@ -4166,7 +4160,6 @@ void init_ArchiveManager_spLastArchive()
 }   // namespace ns_init_ArchiveManager_spLastArchive
 
 // @f4 0x142aee370
-namespace ns_init_ArchiveManager_spMasterArchives {
 void atexit_ArchiveManager_spMasterArchives();
 void atexit_atonexit(void (*cleanup)());
 
@@ -4175,7 +4168,6 @@ void init_ArchiveManager_spMasterArchives()
 {
     atexit_atonexit(atexit_ArchiveManager_spMasterArchives);
 }
-}   // namespace ns_init_ArchiveManager_spMasterArchives
 
 // @f4 0x142bfde70
 #pragma push_macro("NIREFOBJECTDECREF_SPECIAL_MEMBERS")

@@ -51,7 +51,6 @@ void* getVtablehkbnpPhysicsInterface()
 }   // namespace ns_getVtablehkbnpPhysicsInterface
 
 // @f4 0x142b097d0
-namespace ns_init_hkbnpPhysicsInterfaceClass {
 extern unsigned char hkbnpPhysicsInterface_Members[];
 extern unsigned char hkbPhysicsInterfaceClass[];
 extern unsigned char hkbnpPhysicsInterfaceClass[];
@@ -62,7 +61,6 @@ void init_hkbnpPhysicsInterfaceClass()
 {
     hkClass_ctor(hkbnpPhysicsInterfaceClass, "hkbnpPhysicsInterface", hkbPhysicsInterfaceClass, 160, 0, 0, 0, 0, hkbnpPhysicsInterface_Members, 11, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbnpPhysicsInterfaceClass
 
 // @f4 0x142b09840
 namespace ns_init_hkbnpPhysicsInterfaceTypeInfo {

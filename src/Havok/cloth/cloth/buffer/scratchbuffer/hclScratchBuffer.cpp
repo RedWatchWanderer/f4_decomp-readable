@@ -199,7 +199,6 @@ hclScratchBuffer::~hclScratchBuffer()
 }   // namespace ns_hclScratchBuffer_dtor
 
 // @f4 0x141fade60
-namespace ns_hclScratchBuffer_getRuntimeBufferSize {
 class hclScratchBuffer;
 
 // src: RTTI (slot 4 of hclScratchBuffer's vtable); the function's name is not known. Returns the buffer's size in bytes:
@@ -210,7 +209,6 @@ int hclScratchBuffer_getRuntimeBufferSize(hclScratchBuffer* object)
     uint8_t channels = (definition[0x59] ? 2 : 0) + ((definition[0x58] != 0) + 1);
     return channels * ((*reinterpret_cast<const int*>(definition + 0x20) * 16 + 0x7F) & ~0x7F);
 }
-}   // namespace ns_hclScratchBuffer_getRuntimeBufferSize
 
 // @f4 0x141fadea0
 namespace ns_hclScratchBuffer_prepareRuntimeBuffers {

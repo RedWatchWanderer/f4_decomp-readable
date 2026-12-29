@@ -91,7 +91,6 @@ UniquePtr<void> bnet_UniquePtr_StaticCast_EmptyTerminationCB(UniquePtr<void>&& p
 }   // namespace ns_bnet_UniquePtr_StaticCast_EmptyTerminationCB
 
 // @f4 0x1425af8f0
-namespace ns_bnet_UniquePtr_bnet_EmptyTerminationCB_dtor {
 void bnet_UniquePtr_bnet_EmptyTerminationCB_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -99,10 +98,8 @@ void bnet_UniquePtr_bnet_EmptyTerminationCB_dtor(CallbackSlot* slot) {
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_EmptyTerminationCB_dtor
 
 // @f4 0x1425af930
-namespace ns_bnet_UniquePtr_bnet_Job_dtor {
 void bnet_UniquePtr_bnet_Job_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -110,7 +107,6 @@ void bnet_UniquePtr_bnet_Job_dtor(CallbackSlot* slot) {
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_Job_dtor
 
 // @f4 0x1425afd70
 namespace ns_bnet_UniquePtr_operator_assign_BNetErrorResult {
@@ -175,7 +171,6 @@ CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination
 }   // namespace ns_bnet_UniquePtr_operator_assign_BNetError
 
 // @f4 0x1425b0ec0
-namespace ns_bnet_UniquePtr_bnet_EmptyTerminationCB_reset {
 void bnet_UniquePtr_bnet_EmptyTerminationCB_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -183,10 +178,8 @@ void bnet_UniquePtr_bnet_EmptyTerminationCB_reset(CallbackSlot* slot) {
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_EmptyTerminationCB_reset
 
 // @f4 0x1425b0f00
-namespace ns_bnet_UniquePtr_bnet_Job_reset {
 void bnet_UniquePtr_bnet_Job_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -194,7 +187,6 @@ void bnet_UniquePtr_bnet_Job_reset(CallbackSlot* slot) {
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_Job_reset
 
 // @f4 0x1425de9e0
 namespace ns_bnet_UniquePtr_StaticCast_lambda_bcae189c {
@@ -3567,12 +3559,10 @@ void bnet_UniquePtr_dtor_UgcType(OwnerSlot58A* self)
 }   // namespace ns_bnet_UniquePtr_dtor_UgcType
 
 // @f4 0x142628bd0
-namespace ns_bnet_UniquePtr_get_UgcType {
 __int64 bnet_UniquePtr_get_UgcType(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_bnet_UniquePtr_get_UgcType
 
 // @f4 0x142628bf0
 namespace ns_bnet_UniquePtr_reset_UgcType {
@@ -3643,12 +3633,10 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_UgcContent_BaseCallb
 }   // namespace ns_bnet_UniquePtr_StaticCast_UgcContent_BaseCallback
 
 // @f4 0x14262a2d0
-namespace ns_bnet_UniquePtr_get_Callback_UgcContent {
 __int64 bnet_UniquePtr_get_Callback_UgcContent(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_bnet_UniquePtr_get_Callback_UgcContent
 
 // @f4 0x14262a420
 namespace ns_bnet_UniquePtr_StaticCast_UgcUploadDetails {
@@ -3907,12 +3895,10 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_FixedVector_UgcConte
 }   // namespace ns_bnet_UniquePtr_StaticCast_FixedVector_UgcContent_25
 
 // @f4 0x14262ed40
-namespace ns_bnet_UniquePtr_get_UgcContent_25 {
 __int64 bnet_UniquePtr_get_UgcContent_25(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_bnet_UniquePtr_get_UgcContent_25
 
 // @f4 0x14262f170
 namespace ns_bnet_UniquePtr_StaticCast_UgcListCategoriesResult_BaseCallback {
@@ -4942,12 +4928,10 @@ void OwnedResource::bnet_UniquePtr_dtor_UgcReleaseNote()
 }   // namespace ns_bnet_UniquePtr_dtor_UgcReleaseNote
 
 // @f4 0x14263f510
-namespace ns_bnet_UniquePtr_get_UgcReleaseNote {
 __int64 bnet_UniquePtr_get_UgcReleaseNote(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_bnet_UniquePtr_get_UgcReleaseNote
 
 // @f4 0x14263f530
 namespace ns_bnet_UniquePtr_reset_UgcReleaseNote {

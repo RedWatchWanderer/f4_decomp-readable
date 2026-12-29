@@ -581,7 +581,6 @@ void hknpCollision2DFastProcessUtil_faceFaceIntersect(hknpManifoldUtilVertices* 
 
 // @f4 0x141913110
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_computeMinMax4 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // @f4-second-body 0x1419134d0
@@ -646,7 +645,6 @@ void computeMinMax4(const hk4xVector2f& verticesA, const hk4xVector2f& vertsB, c
 		minDistA.setPermutation<hkVectorPermutation::YZWX>(minDistA);
 	}
 }
-}   // namespace ns_computeMinMax4
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141913a90
@@ -1049,7 +1047,6 @@ void hknpFullManifoldUtil::faceFaceIntersect_2D_4(hknpManifoldUtilVertices* __re
 
 // @f4 0x141914f40
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_findBestQuad {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 
@@ -1142,7 +1139,6 @@ int findBestQuad(unsigned char* __restrict selectedVertices, int numSelectedVert
         (1 << selectedVertices[2]) | (1 << selectedVertices[1]);
     return startPointIndex;
 }
-}   // namespace ns_findBestQuad
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1419152c0
@@ -1194,7 +1190,6 @@ void hknpConvexShapeUtil::getSupportingFace(const hkVector4f* __restrict planeA,
 }   // namespace ns_hknpConvexShapeUtil_getSupportingFace
 
 // @f4 0x1419154f0
-namespace ns_hknpCollision2DFastProcessUtil_checkIfBestQuadIsStillValid {
 
 
 
@@ -1284,7 +1279,6 @@ unsigned int hknpCollision2DFastProcessUtil_checkIfBestQuadIsStillValid(const hk
     closestPointisStillClosest = closestManifoldDistance.isLess(collisionAccuracy + closestActiveDistance);
     return closestPointisStillClosest;
 }
-}   // namespace ns_hknpCollision2DFastProcessUtil_checkIfBestQuadIsStillValid
 
 // @f4 0x141915740
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

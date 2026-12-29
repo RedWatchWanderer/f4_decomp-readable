@@ -74,13 +74,11 @@ int MovementArbiter_GetDebugRenderingInterface(const MovementHandlerArbiter*)
 }   // namespace ns_MovementArbiter_GetDebugRenderingInterface
 
 // @f4 0x14253a330
-namespace ns_MovementArbiter_Activate {
 class MovementPostUpdateArbiter;
 
 void MovementArbiter_Activate(MovementPostUpdateArbiter*)
 {
 }
-}   // namespace ns_MovementArbiter_Activate
 
 // @f4 0x14253a340
 namespace ns_MovementArbiter_Init {
@@ -110,13 +108,11 @@ void MovementArbiter_Deactivate(MovementHandlerArbiter*)
 }   // namespace ns_MovementArbiter_Deactivate
 
 // @f4 0x14253a370
-namespace ns_MovementArbiter_UnregisterWithController {
 class MovementArbiter;
 
 void MovementArbiter_UnregisterWithController(MovementArbiter*)
 {
 }
-}   // namespace ns_MovementArbiter_UnregisterWithController
 
 // @f4 0x14253a380
 namespace ns_MovementArbiter_SaveGame {
@@ -147,14 +143,12 @@ bool MovementArbiter_AddAgent(const MovementPostUpdateArbiter*)
 }   // namespace ns_MovementArbiter_AddAgent
 
 // @f4 0x14253a3b0
-namespace ns_MovementArbiter_RemoveAgent {
 class MovementPostUpdateArbiter;
 
 bool MovementArbiter_RemoveAgent(const MovementPostUpdateArbiter*)
 {
     return false;
 }
-}   // namespace ns_MovementArbiter_RemoveAgent
 
 // @f4 0x14253a3c0
 namespace ns_MovementArbiter_RemoveAllAgents {
@@ -222,7 +216,6 @@ void MovementArbiter_GetTypeFromSaveType(char apArg1, void* apArg2)
 }   // namespace ns_MovementArbiter_GetTypeFromSaveType
 
 // @f4 0x14253a4b0
-namespace ns_QRegisteredArbiterTypesMap {
 extern uint32_t S4_MovementArbiter;
 extern uint64_t kRegisteredTypes_uiSize_MovementArbiter;
 extern uint32_t kRegisteredTypes_uiLastFree_MovementArbiter;
@@ -247,7 +240,6 @@ void* QRegisteredArbiterTypesMap()
     }
     return &kRegisteredTypes_MovementArbiter;
 }
-}   // namespace ns_QRegisteredArbiterTypesMap
 
 // @f4 0x14253a510
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter {

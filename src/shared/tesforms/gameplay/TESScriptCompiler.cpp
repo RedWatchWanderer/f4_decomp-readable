@@ -513,12 +513,10 @@ void* ScriptCompiler_ctor(void* self) { return self; }
 }   // namespace ns_ScriptCompiler_ctor
 
 // @f4 0x1404e7ca0
-namespace ns_ScriptCompiler_dtor {
 // Does nothing (an empty override or callback).
 void ScriptCompiler_dtor()
 {
 }
-}   // namespace ns_ScriptCompiler_dtor
 
 // @f4 0x1404e7cb0
 namespace ns_ScriptCompiler_CompilePartialScript {
@@ -2251,7 +2249,6 @@ void ScriptCompiler::ScriptError(ScriptCompileData* apCompileData, const char* t
 }   // namespace ns_ScriptCompiler_ScriptError
 
 // @f4 0x1404eb800
-namespace ns_ScriptCompiler_GetFunctionDef {
 struct RecordDescriptor;
 
 extern RecordDescriptor scriptConsole[];
@@ -2265,7 +2262,6 @@ RecordDescriptor* ScriptCompiler_GetFunctionDef(int32_t recordId)
         return reinterpret_cast<RecordDescriptor*>(reinterpret_cast<char*>(scriptFunctions_2) + static_cast<int64_t>(recordId - 0x1000) * 0x50);
     return 0;
 }
-}   // namespace ns_ScriptCompiler_GetFunctionDef
 
 // @f4 0x1404eb860
 namespace ns_ScriptCompiler_Compile {
@@ -3557,7 +3553,6 @@ int TESScriptCompiler_lambda_0da86e2f_helper_func_cdecl(Closable221* self)
 }   // namespace ns_TESScriptCompiler_lambda_0da86e2f_helper_func_cdecl
 
 // @f4 0x1404edb50
-namespace ns_axtoi {
 // src: PC_PDB_2019 0x1404edb50
 int axtoi(char* hexStg)
 {
@@ -3590,7 +3585,6 @@ int axtoi(char* hexStg)
 	}
 	return intValue;
 }
-}   // namespace ns_axtoi
 
 // @f4 0x1404edc00
 namespace ns_TESScriptCompiler_lambda_70a65a26_operator_call {
@@ -3637,7 +3631,6 @@ bool TESScriptCompiler_lambda_b2238477_operator_call(uint32_t* key, uint64_t* va
 }   // namespace ns_TESScriptCompiler_lambda_b2238477_operator_call
 
 // @f4 0x1404edd90
-namespace ns_TESScriptCompiler_lambda_cb9107cb_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -3646,7 +3639,6 @@ bool TESScriptCompiler_lambda_cb9107cb_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_TESScriptCompiler_lambda_cb9107cb_operator_call
 
 // @f4 0x1404eddb0
 namespace ns_TESScriptCompiler_lambda_cb9107cb_helper_func_cdecl {
@@ -3759,7 +3751,6 @@ bool TESScriptCompiler_lambda_8189c6e1_helper_func_cdecl(ManagedObject* const& o
 }   // namespace ns_TESScriptCompiler_lambda_8189c6e1_helper_func_cdecl
 
 // @f4 0x1404ee030
-namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_579124e7 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_88fa2f79_lambda_0eb64fde(void* element, void* first, void* second);
 
@@ -3773,7 +3764,6 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_579124e7(PointerL
     }
     return result;
 }
-}   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_579124e7
 
 // @f4 0x1404ee0b0
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_88fa2f79_lambda_0eb64fde {
@@ -4036,7 +4026,6 @@ MovementIdleEnumHelper* MovementIdleEnumHelper::FindMovementIdleEnumHelper_scala
 }   // namespace ns_FindMovementIdleEnumHelper_scalar_deleting_dtor
 
 // @f4 0x1404ee510
-namespace ns_FindObjectTypeHelper_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -4057,7 +4046,6 @@ void* FindObjectTypeHelper_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_FindObjectTypeHelper_scalar_deleting_dtor
 
 // @f4 0x1404ee570
 namespace ns_MovementLargeDelta_IEnumVisitor_scalar_deleting_dtor {
@@ -4308,7 +4296,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESScriptCompiler
 
 // @f4 0x1429d1820
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptCompiler {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptCompiler();
 void atexit_atonexit(void (*cleanup)());
 
@@ -4317,7 +4304,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptComp
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptCompiler);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptCompiler
 
 // @f4 0x1429d1830
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptCompiler {
@@ -4356,7 +4342,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptCompile
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptCompiler
 
 // @f4 0x1429d1860
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESScriptCompiler {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESScriptCompiler();
 void atexit_atonexit(void (*cleanup)());
 
@@ -4365,7 +4350,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESScriptCompiler()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESScriptCompiler);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESScriptCompiler
 
 // @f4 0x1429d1870
 namespace ns_init_DEG_15_TESScriptCompiler {
@@ -4402,7 +4386,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESScriptCompiler()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESScriptCompiler
 
 // @f4 0x1429d18c0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_TESScriptCompiler {
 extern float fHk2BSScaleSC_TESScriptCompiler;
 extern float fBS2HkScaleSC_TESScriptCompiler;
 
@@ -4411,7 +4394,6 @@ float init_bhkConvert_fBS2HkScaleSC_TESScriptCompiler()
     fBS2HkScaleSC_TESScriptCompiler = 1.0f / fHk2BSScaleSC_TESScriptCompiler;
     return 1.0f / fHk2BSScaleSC_TESScriptCompiler;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESScriptCompiler
 
 // @f4 0x1429d18e0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESScriptCompiler {
@@ -4447,7 +4429,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESScriptCompiler()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESScriptCompiler
 
 // @f4 0x1429d1940
-namespace ns_init_bhkConvert_vBS2HkScaleSC_TESScriptCompiler {
 extern "C" float fBS2HkScaleSC_TESScriptCompiler;
 extern "C" float vBS2HkScaleSC_TESScriptCompiler;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESScriptCompiler;
@@ -4461,7 +4442,6 @@ void init_bhkConvert_vBS2HkScaleSC_TESScriptCompiler()
     vBS2HkScaleSC_m128_f32_1_TESScriptCompiler = v;
     vBS2HkScaleSC_m128_f32_2_TESScriptCompiler = v;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESScriptCompiler
 
 // @f4 0x1429d1970
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TESScriptCompiler {
@@ -4512,13 +4492,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptCo
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptCompiler
 
 // @f4 0x142b6c660
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptCompiler {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptCompiler()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptCompiler
 
 // @f4 0x142b6c670
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptCompiler {

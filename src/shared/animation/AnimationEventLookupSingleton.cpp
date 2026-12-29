@@ -208,13 +208,11 @@ void AnimationEventLookupSingleton_ForEachImportantEventData(void* apArg1, void*
 }   // namespace ns_AnimationEventLookupSingleton_ForEachImportantEventData
 
 // @f4 0x14002af00
-namespace ns_AnimationEventLookupSingleton_GetDataRelativePathForFiles {
 // src: the AnimEventInfoDirectory string literal returned by this getter.
 const char* GetAnimEventInfoDirectory()
 {
     return "Meshes/AnimTextData/AnimEventInfo/";
 }
-}   // namespace ns_AnimationEventLookupSingleton_GetDataRelativePathForFiles
 
 // @f4 0x14002af10
 namespace ns_BehaviorNameRemappingSingleton_GetRemappedBehaviorName {
@@ -2496,10 +2494,8 @@ void* BSTScatterTableEntry_ctor_BehaviorGraphSpecificData(void* self, void* apNe
 }   // namespace ns_BSTScatterTableEntry_ctor_BehaviorGraphSpecificData
 
 // @f4 0x14002d400
-namespace ns_BSTSmallArray_BSFixedString_1_ctor_AnimationEventLookupSingleton {
 extern "C" void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_AnimationEventLookupSingleton(void* self);
 void* BSTSmallArray_BSFixedString_1_ctor_AnimationEventLookupSingleton(void* self) { BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_AnimationEventLookupSingleton(self); return self; }
-}   // namespace ns_BSTSmallArray_BSFixedString_1_ctor_AnimationEventLookupSingleton
 
 // @f4 0x14002d420
 namespace ns_BSTSmallArray_BSFixedString_1_ctor_AnimationEventLookupSingleton_2 {
@@ -3152,7 +3148,6 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
 }   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_AnimationDataCleanupEvent
 
 // @f4 0x14002e050
-namespace ns_BSTGlobalEvent_EventSource_AnimationDataSetupEvent_scalar_deleting_dtor {
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent;
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -3177,7 +3172,6 @@ void* BSTGlobalEvent_EventSource_AnimationDataSetupEvent_scalar_deleting_dtor(Ev
     }
     return object;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_AnimationDataSetupEvent_scalar_deleting_dtor
 
 // @f4 0x14002e0c0
 namespace ns_BSFixedString_scalar_deleting_dtor {
@@ -4123,12 +4117,10 @@ void BSTEventSinkBSTGlobalEvent_KillSDMEventPtrArray::MoveItems(uint32_t destInd
 }   // namespace ns_BSTArray_MoveItems_BSTGlobalEvent
 
 // @f4 0x14002ee70
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BehaviorGraphSpecificData {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BehaviorGraphSpecificData()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BehaviorGraphSpecificData
 
 // @f4 0x14002ee80
 namespace ns_BSTGlobalEvent_EventSource_AnimationDataCleanupEvent_ProcessEvent {

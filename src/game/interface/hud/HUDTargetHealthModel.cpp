@@ -4164,7 +4164,6 @@ bool HUDTargetHealthModel_lambda_ddfaa0c1_helper_func_cdecl(QueuedForm** formRef
 }   // namespace ns_HUDTargetHealthModel_lambda_ddfaa0c1_helper_func_cdecl
 
 // @f4 0x140adc950
-namespace ns_HUDTargetHealthModel_lambda_23cc784d_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -4174,7 +4173,6 @@ bool HUDTargetHealthModel_lambda_23cc784d_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_HUDTargetHealthModel_lambda_23cc784d_operator_call
 
 // @f4 0x140adc970
 namespace ns_HUDTargetHealthModel_lambda_23cc784d_helper_func_cdecl {
@@ -7441,7 +7439,6 @@ void init_DEG_15_HUDTargetHealthModel()
 }   // namespace ns_init_DEG_15_HUDTargetHealthModel
 
 // @f4 0x142a81b70
-namespace ns_init_DEG_1_HUDTargetHealthModel {
 extern float DEG_TO_RAD_HUDTargetHealthModel;
 extern float DEG_1_HUDTargetHealthModel;
 
@@ -7449,7 +7446,6 @@ void init_DEG_1_HUDTargetHealthModel()
 {
     DEG_1_HUDTargetHealthModel = DEG_TO_RAD_HUDTargetHealthModel;
 }
-}   // namespace ns_init_DEG_1_HUDTargetHealthModel
 
 // @f4 0x142a81b90
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDTargetHealthModel {
@@ -7540,7 +7536,6 @@ void init_bhkConvert_vHk2BSScaleSC_HUDTargetHealthModel()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDTargetHealthModel
 
 // @f4 0x142bcb320
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDTargetHealthModel {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -7555,4 +7550,3 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDTargetHealthModel

@@ -2672,7 +2672,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_RefrInteraction()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_RefrInteraction
 
 // @f4 0x142aadd50
-namespace ns_init_bhkConvert_fBS2HkScaleSC_RefrInteraction {
 extern float fHk2BSScaleSC_RefrInteraction;
 extern float fBS2HkScaleSC_RefrInteraction;
 
@@ -2681,7 +2680,6 @@ float init_bhkConvert_fBS2HkScaleSC_RefrInteraction()
     fBS2HkScaleSC_RefrInteraction = 1.0f / fHk2BSScaleSC_RefrInteraction;
     return 1.0f / fHk2BSScaleSC_RefrInteraction;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_RefrInteraction
 
 // @f4 0x142aadd70
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_RefrInteraction {

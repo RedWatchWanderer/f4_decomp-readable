@@ -100,7 +100,6 @@ void Object::hknpGunProjectile_setHitListening(void* context, bool enable)
 }   // namespace ns_hknpGunProjectile_setHitListening
 
 // @f4 0x141f8c740
-namespace ns_hknpGunProjectile_addToWorld {
 void* hknpWorld_enableBodyFlags(void* block, uint32_t size, uint32_t alignment, uint32_t flags);
 
 // When bit 2 of the flags at +0x10 is set, runs hknpWorld_enableBodyFlags on the block (the object's size at +0x14, alignment
@@ -112,7 +111,6 @@ void* hknpGunProjectile_addToWorld(const char* object, void* block)
     }
     return block;
 }
-}   // namespace ns_hknpGunProjectile_addToWorld
 
 // @f4 0x141f8c770
 namespace ns_hknpGunProjectile_removeFromWorld {
@@ -457,7 +455,6 @@ void hknpProjectileGun_fireGun(int64_t *self)
 }   // namespace ns_hknpProjectileGun_fireGun
 
 // @f4 0x141f8cc90
-namespace ns_hknpProjectileGun_reset {
 void hknpProjectileGun_clearProjectiles();
 
 void hknpProjectileGun_reset(void)
@@ -465,7 +462,6 @@ void hknpProjectileGun_reset(void)
     hknpProjectileGun_clearProjectiles();
     return;
 }
-}   // namespace ns_hknpProjectileGun_reset
 
 // @f4 0x141f8cca0
 namespace ns_hknpProjectileGun_onUpdate {
@@ -869,7 +865,6 @@ void hknpProjectileGun_clearHitProjectiles(const char* object)
 }   // namespace ns_hknpProjectileGun_clearHitProjectiles
 
 // @f4 0x141f8cfd0
-namespace ns_hknpProjectileGun_getFirstActiveProjectile {
 // Returns the first operator in the object's list (+0x50, count at +0x58) that is not disabled (bit 0 of +0x10), or null.
 char* hknpProjectileGun_getFirstActiveProjectile(const char* object)
 {
@@ -882,7 +877,6 @@ char* hknpProjectileGun_getFirstActiveProjectile(const char* object)
     }
     return 0;
 }
-}   // namespace ns_hknpProjectileGun_getFirstActiveProjectile
 
 // @f4 0x141f8d010
 namespace ns_hknpProjectileGun_addProjectile {
@@ -1379,7 +1373,6 @@ void hkArray_hknpGunProjectile_hkContainerHeapAllocator_clearAndDeallocate(Physi
 }   // namespace ns_hkArray_hknpGunProjectile_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x141f8d6b0
-namespace ns_hkSignal2_MemberSlot_matchMethod_hknpProjectileGun {
 int hkSignal2_MemberSlot_matchMethod_hknpProjectileGun(void* a, void* b, int c)
 {
     if (c == 8)
@@ -1392,7 +1385,6 @@ int hkSignal2_MemberSlot_matchMethod_hknpProjectileGun(void* a, void* b, int c)
     }
     return 0;
 }
-}   // namespace ns_hkSignal2_MemberSlot_matchMethod_hknpProjectileGun
 
 // @f4 0x141f8d6d0
 namespace ns_hknpProjectileGun_onGunFired {
@@ -1408,11 +1400,9 @@ void Obj::hknpGunProjectile_onHit(void*, const void*) { f |= 2; }
 }   // namespace ns_hknpGunProjectile_onHit
 
 // @f4 0x141f8d6f0
-namespace ns_hknpGunProjectile_onUpdate {
 // Empty stub: returns immediately without touching any state.
 void hknpGunProjectile_onUpdate() {
 }
-}   // namespace ns_hknpGunProjectile_onUpdate
 
 // @f4 0x141f8d700
 namespace ns_hkFlags_hknpGunProjectile_Flags_unsigned_char_orWith {

@@ -259,7 +259,6 @@ void* BGSLensFlareSprite::DeletingDestructor(uint32_t flags)
 }   // namespace ns_BGSLensFlareSprite_scalar_deleting_dtor
 
 // @f4 0x1402f0860
-namespace ns_BSLensFlareSpriteRenderData_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -280,4 +279,3 @@ void* BSLensFlareSpriteRenderData_scalar_deleting_dtor(void* object, uint32_t fl
     }
     return object;
 }
-}   // namespace ns_BSLensFlareSpriteRenderData_scalar_deleting_dtor

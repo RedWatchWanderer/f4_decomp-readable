@@ -5,14 +5,11 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141df0320
-namespace ns_finishLoadedObjecthkMemoryMeshShapeSection {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkMemoryMeshShapeSection() {
 }
-}   // namespace ns_finishLoadedObjecthkMemoryMeshShapeSection
 
 // @f4 0x141df0330
-namespace ns_cleanupLoadedObjecthkMemoryMeshShapeSection {
 void hkMemoryMeshShape_Section_dtor();
 
 void cleanupLoadedObjecthkMemoryMeshShapeSection(void)
@@ -20,10 +17,8 @@ void cleanupLoadedObjecthkMemoryMeshShapeSection(void)
     hkMemoryMeshShape_Section_dtor();
     return;
 }
-}   // namespace ns_cleanupLoadedObjecthkMemoryMeshShapeSection
 
 // @f4 0x141df0340
-namespace ns_finishLoadedObjecthkMemoryMeshShape {
 void hkMemoryMeshShape_ctor(void* object);
 
 void finishLoadedObjecthkMemoryMeshShape(void* object)
@@ -31,7 +26,6 @@ void finishLoadedObjecthkMemoryMeshShape(void* object)
     if (object != 0)
         hkMemoryMeshShape_ctor(object);
 }
-}   // namespace ns_finishLoadedObjecthkMemoryMeshShape
 
 // @f4 0x141df0360
 namespace ns_cleanupLoadedObjecthkMemoryMeshShape {
@@ -280,7 +274,6 @@ void* target(void* self, uint32_t flags) {
 }   // namespace ns_hkMemoryMeshShape_Section_scalar_deleting_dtor
 
 // @f4 0x142b05f00
-namespace ns_init_hkMemoryMeshShapeClass {
 extern unsigned char hkMemoryMeshShape_Members[];
 extern unsigned char hkMeshShapeClass[];
 extern unsigned char hkMemoryMeshShapeClass[];
@@ -291,10 +284,8 @@ void init_hkMemoryMeshShapeClass()
 {
     hkClass_ctor(hkMemoryMeshShapeClass, "hkMemoryMeshShape", hkMeshShapeClass, 72, 0, 0, 0, 0, hkMemoryMeshShape_Members, 4, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkMemoryMeshShapeClass
 
 // @f4 0x142b05f70
-namespace ns_init_hkMemoryMeshShapeSectionClass {
 extern unsigned char hkMemoryMeshShape_SectionClass_Members[];
 extern unsigned char hkMemoryMeshShapeSectionClass[];
 
@@ -304,10 +295,8 @@ void init_hkMemoryMeshShapeSectionClass()
 {
     hkClass_ctor(hkMemoryMeshShapeSectionClass, "hkMemoryMeshShapeSection", 0, 56, 0, 0, 0, 0, hkMemoryMeshShape_SectionClass_Members, 9, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkMemoryMeshShapeSectionClass
 
 // @f4 0x142b05fd0
-namespace ns_init_hkMemoryMeshShapeTypeInfo {
 extern const void* hkMemoryMeshShapeTypeInfo;
 extern const void* hkMemoryMeshShapeTypeInfo_m_scopedName;
 extern void (*hkMemoryMeshShapeTypeInfo_m_finishLoadedObjectFunction)();
@@ -330,10 +319,8 @@ void init_hkMemoryMeshShapeTypeInfo()
 	hkMemoryMeshShapeTypeInfo_m_vtable = pResult;
 	hkMemoryMeshShapeTypeInfo_m_size = 0x48;
 }
-}   // namespace ns_init_hkMemoryMeshShapeTypeInfo
 
 // @f4 0x142b06030
-namespace ns_init_hkMemoryMeshShape_SectionClass_Members {
 extern uint64_t hkMeshSectionPrimitiveTypeEnum;
 extern uint64_t hkMemoryMeshShape_SectionClass_Members_3_m_enum;
 extern uint64_t hkMeshSectionMeshSectionIndexTypeEnum;
@@ -344,4 +331,3 @@ void init_hkMemoryMeshShape_SectionClass_Members() {
     hkMemoryMeshShape_SectionClass_Members_3_m_enum = hkMeshSectionPrimitiveTypeEnum;
     hkMemoryMeshShape_SectionClass_Members_5_m_enum = hkMeshSectionMeshSectionIndexTypeEnum;
 }
-}   // namespace ns_init_hkMemoryMeshShape_SectionClass_Members

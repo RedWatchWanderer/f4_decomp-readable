@@ -200,7 +200,6 @@ bool HUDEvents_lambda_0bec3b8c_helper_func_cdecl(ManagedObject* const& object)
 }   // namespace ns_HUDEvents_lambda_0bec3b8c_helper_func_cdecl
 
 // @f4 0x140a2e1f0
-namespace ns_HUDEvents_lambda_897fbd0c_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -210,7 +209,6 @@ bool HUDEvents_lambda_897fbd0c_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_HUDEvents_lambda_897fbd0c_operator_call
 
 // @f4 0x140a2e210
 namespace ns_HUDEvents_lambda_897fbd0c_helper_func_cdecl {

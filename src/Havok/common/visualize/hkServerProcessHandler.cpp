@@ -227,7 +227,6 @@ hkResult hkServerProcessHandler::registerProcess(const char* name, int id)
 }   // namespace ns_hkServerProcessHandler_registerProcess
 
 // @f4 0x141a778d0
-namespace ns_hkServerProcessHandler_selectProcess {
 extern void hkOArchive_write8u(uint64_t, uint8_t);
 extern void hkOArchive_write32(uint64_t, uint64_t);
 
@@ -239,7 +238,6 @@ uint32_t * hkServerProcessHandler_selectProcess(int64_t argument1,uint32_t *argu
   *argument2 = 0;
   return argument2;
 }
-}   // namespace ns_hkServerProcessHandler_selectProcess
 
 // @f4 0x141a77930
 namespace ns_hkServerProcessHandler_createProcess {
@@ -732,7 +730,6 @@ void* hkMemoryAllocator_bufAlloc_hkProcessContext(Allocator* allocator, uint32_t
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkProcessContext
 
 // @f4 0x141a77e00
-namespace ns_hkPointerMultiMap_unsigned_char_hkProcess_ctor {
 void hkMultiMap_ctor_uint64_hkMultiMapOperations(void*);
 
 void* hkPointerMultiMap_unsigned_char_hkProcess_ctor(void* apArg1)
@@ -740,7 +737,6 @@ void* hkPointerMultiMap_unsigned_char_hkProcess_ctor(void* apArg1)
     hkMultiMap_ctor_uint64_hkMultiMapOperations(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkPointerMultiMap_unsigned_char_hkProcess_ctor
 
 // @f4 0x141a77e20
 namespace ns_hkCommandRouter_ctor {
@@ -869,7 +865,6 @@ void hkServerDebugDisplayHandler_operator_new(unsigned long long value)
 }   // namespace ns_hkServerDebugDisplayHandler_operator_new
 
 // @f4 0x141a77f40
-namespace ns_hkCommandRouter_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -883,10 +878,8 @@ void hkCommandRouter_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkCommandRouter_operator_delete
 
 // @f4 0x141a77f90
-namespace ns_hkServerProcessHandler_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -900,7 +893,6 @@ void hkServerProcessHandler_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkServerProcessHandler_operator_delete
 
 // @f4 0x141a77fe0
 namespace ns_hkArray_hkProcessContext_hkContainerHeapAllocator_operator_assign {
@@ -1128,7 +1120,6 @@ hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBa
 }   // namespace ns_hkArrayBase_hkProcessContext_copyFromArray
 
 // @f4 0x141a78300
-namespace ns_hkServerProcessHandler_getProcessId {
 extern void* hkSingleton_hkProcessFactory_s_instance;
 void hkProcessFactory_getProcessId(void*);
 
@@ -1136,10 +1127,8 @@ void hkServerProcessHandler_getProcessId()
 {
     hkProcessFactory_getProcessId(hkSingleton_hkProcessFactory_s_instance);
 }
-}   // namespace ns_hkServerProcessHandler_getProcessId
 
 // @f4 0x141a78310
-namespace ns_hkServerProcessHandler_getProcessName {
 extern void* hkSingleton_hkProcessFactory_s_instance;
 void hkProcessFactory_getProcessName(void*);
 
@@ -1147,7 +1136,6 @@ void hkServerProcessHandler_getProcessName()
 {
     hkProcessFactory_getProcessName(hkSingleton_hkProcessFactory_s_instance);
 }
-}   // namespace ns_hkServerProcessHandler_getProcessName
 
 // @f4 0x141a78320
 namespace ns_hkServerProcessHandler_getProcessTag {

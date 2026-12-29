@@ -25,7 +25,6 @@
 #include "shared/hknpShapeQueryInfo.h"
 
 // @f4 0x141e10610
-namespace ns_hkMath_quadReciprocal_InternalhkcdStaticMeshTreeReflection {
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_InternalhkcdStaticMeshTreeReflection(const __m128* values)
 {
@@ -33,10 +32,8 @@ __m128 hkMath_quadReciprocal_InternalhkcdStaticMeshTreeReflection(const __m128* 
     const __m128 product = _mm_mul_ps(*values, estimate);
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
-}   // namespace ns_hkMath_quadReciprocal_InternalhkcdStaticMeshTreeReflection
 
 // @f4 0x141e10630
-namespace ns_hkMath_quadReciprocalSquareRoot_InternalhkcdStaticMeshTreeReflection {
 extern __m128 hkMath_hkSse_floatThree;
 extern __m128 hkMath_hkSse_floatHalf;
 
@@ -49,10 +46,8 @@ __m128 hkMath_quadReciprocalSquareRoot_InternalhkcdStaticMeshTreeReflection(cons
     __m128 scaledE = _mm_mul_ps(hkMath_hkSse_floatHalf, e);
     return _mm_mul_ps(ree, scaledE);
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_InternalhkcdStaticMeshTreeReflection
 
 // @f4 0x141e10660
-namespace ns_hkMath_quadFabs_InternalhkcdStaticMeshTreeReflection {
 // src: REASONED: clears the sign bit of each of the four 32-bit lanes of a vector.
 
 __m128 hkMath_quadFabs_InternalhkcdStaticMeshTreeReflection(const __m128& v)
@@ -60,35 +55,26 @@ __m128 hkMath_quadFabs_InternalhkcdStaticMeshTreeReflection(const __m128& v)
     const __m128i shifted = _mm_slli_epi32(_mm_castps_si128(v), 1);
     return _mm_castsi128_ps(_mm_srli_epi32(shifted, 1));
 }
-}   // namespace ns_hkMath_quadFabs_InternalhkcdStaticMeshTreeReflection
 
 // @f4 0x141e10680
-namespace ns_notImplementedClosestPoints_InternalhkcdStaticMeshTreeReflection {
 // Empty stub: returns immediately without touching any state.
 void notImplementedClosestPoints_InternalhkcdStaticMeshTreeReflection() {
 }
-}   // namespace ns_notImplementedClosestPoints_InternalhkcdStaticMeshTreeReflection
 
 // @f4 0x141e10690
-namespace ns_nopClosestPoints_InternalhkcdStaticMeshTreeReflection {
 // Empty stub: returns immediately without touching any state.
 void nopClosestPoints_InternalhkcdStaticMeshTreeReflection() {
 }
-}   // namespace ns_nopClosestPoints_InternalhkcdStaticMeshTreeReflection
 
 // @f4 0x141e106a0
-namespace ns_notImplementedShapeCast_InternalhkcdStaticMeshTreeReflection {
 // Empty stub: returns immediately without touching any state.
 void notImplementedShapeCast_InternalhkcdStaticMeshTreeReflection() {
 }
-}   // namespace ns_notImplementedShapeCast_InternalhkcdStaticMeshTreeReflection
 
 // @f4 0x141e106b0
-namespace ns_nopShapeCast_InternalhkcdStaticMeshTreeReflection {
 // Empty stub: returns immediately without touching any state.
 void nopShapeCast_InternalhkcdStaticMeshTreeReflection() {
 }
-}   // namespace ns_nopShapeCast_InternalhkcdStaticMeshTreeReflection
 
 // @f4 0x141e106c0
 namespace ns_hknpClosestPointFuncs_convexVsConvex_InternalhkcdStaticMeshTreeReflection {
@@ -771,7 +757,6 @@ void hknpClosestPointFuncs_compoundVsShape_InternalhkcdStaticMeshTreeReflection(
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_InternalhkcdStaticMeshTreeReflection
 
 // @f4 0x141e116a0
-namespace ns_hknpClosestPointFuncs_compoundVsCompound_InternalhkcdStaticMeshTreeReflection {
 void hknpClosestPointFuncs_getClosestPointsFlipped_InternalhkcdStaticMeshTreeReflection(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_InternalhkcdStaticMeshTreeReflection(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -782,7 +767,6 @@ void hknpClosestPointFuncs_compoundVsCompound_InternalhkcdStaticMeshTreeReflecti
     else
         hknpClosestPointFuncs_compoundVsShape_InternalhkcdStaticMeshTreeReflection(object, source, count, context, value, index, flags, mode, data);
 }
-}   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_InternalhkcdStaticMeshTreeReflection
 
 // @f4 0x141e11710
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -1329,14 +1313,11 @@ void hknpCastShapeFuncs_castShapeConvex_InternalhkcdStaticMeshTreeReflection(
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141e122e0
-namespace ns_cleanupLoadedObjecthkcdStaticMeshTreeBasePrimitiveDataRunBasehknpCompressedMeshShapeTreeDataRunData {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdStaticMeshTreeBasePrimitiveDataRunBasehknpCompressedMeshShapeTreeDataRunData() {
 }
-}   // namespace ns_cleanupLoadedObjecthkcdStaticMeshTreeBasePrimitiveDataRunBasehknpCompressedMeshShapeTreeDataRunData
 
 // @f4 0x141e122f0
-namespace ns_finishLoadedObjecthkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedintunsignedlonglong1121hkn {
 void hkcdStaticMeshTreeBase_ctor(void* object);
 
 void finishLoadedObjecthkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedintunsignedlonglong1121hkn(void* object)
@@ -1344,10 +1325,8 @@ void finishLoadedObjecthkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedi
     if (object != 0)
         hkcdStaticMeshTreeBase_ctor(object);
 }
-}   // namespace ns_finishLoadedObjecthkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedintunsignedlonglong1121hkn
 
 // @f4 0x141e12310
-namespace ns_cleanupLoadedObjecthkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedintunsignedlonglong1121hk {
 void hkcdStaticMeshTree_dtor();
 
 void cleanupLoadedObjecthkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedintunsignedlonglong1121hk(void)
@@ -1355,7 +1334,6 @@ void cleanupLoadedObjecthkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsigned
     hkcdStaticMeshTree_dtor();
     return;
 }
-}   // namespace ns_cleanupLoadedObjecthkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedintunsignedlonglong1121hk
 
 // @f4 0x141e12320
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_InternalhkcdStaticMeshTreeReflection {
@@ -1568,7 +1546,6 @@ void* target(void* self, uint32_t flags) {
 }   // namespace ns_hkcdStaticMeshTree_scalar_deleting_dtor
 
 // @f4 0x142b13900
-namespace ns_init_hkcdStaticMeshTreeBasePrimitiveDataRunBasehknpCompressedMeshShapeTreeDataRunDataClass {
 // Havok reflection metadata objects, declared as opaque types here.
 struct hkClass;
 struct hkClassMember;
@@ -1616,10 +1593,8 @@ void init_hkcdStaticMeshTreeBasePrimitiveDataRunBasehknpCompressedMeshShapeTreeD
 		0,
 		0);
 }
-}   // namespace ns_init_hkcdStaticMeshTreeBasePrimitiveDataRunBasehknpCompressedMeshShapeTreeDataRunDataClass
 
 // @f4 0x142b13960
-namespace ns_init_hkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedintunsignedlonglong1121hknpCompressedMeshSha {
 extern unsigned char hkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedintunsignedlonglong1121hknpCompres_InternalhkcdStaticM[];
 extern unsigned char hkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedintunsignedlonglong1121hknpCompres_InternalhkcdStaticM_2[];
 extern unsigned char hkcdStaticMeshTreeBaseClass[];
@@ -1631,4 +1606,3 @@ void init_hkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedintunsignedlon
 {
     hkClass_ctor(hkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedintunsignedlonglong1121hknpCompres, "hkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedintunsignedlonglong1121hknpCompressedMeshShapeTreeDataRun", hkcdStaticMeshTreeBaseClass, 160, 0, 0, hkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedintunsignedlonglong1121hknpCompres_InternalhkcdStaticM, 1, hkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedintunsignedlonglong1121hknpCompres_InternalhkcdStaticM_2, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedintunsignedlonglong1121hknpCompressedMeshSha

@@ -100,7 +100,6 @@ float NiPoint3::GetUnclampedZAngleFromVector() const
 }   // namespace ns_NiPoint3_GetUnclampedZAngleFromVector
 
 // @f4 0x141b8fa80
-namespace ns_NiPoint3_InitSqrtTable {
 extern void* NiMalloc_uint64(size_t bytes);
 
 unsigned* NiPoint3_InitSqrtTable()
@@ -119,4 +118,3 @@ unsigned* NiPoint3_InitSqrtTable()
     }
     return table;
 }
-}   // namespace ns_NiPoint3_InitSqrtTable

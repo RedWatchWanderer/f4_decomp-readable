@@ -432,7 +432,6 @@ void *BSDistantTreeShaderProperty_GetBaseTexture(const BSDistantTreeShaderProper
 }   // namespace ns_BSDistantTreeShaderProperty_GetBaseTexture
 
 // @f4 0x142889350
-namespace ns_BSDistantTreeShaderProperty_GetRTTI {
 class NiRTTI;
 class BSDistantTreeShaderProperty;
 extern const NiRTTI BSDistantTreeShaderProperty_ms_RTTI;
@@ -442,7 +441,6 @@ const NiRTTI* BSDistantTreeShaderProperty_GetRTTI(const BSDistantTreeShaderPrope
 {
     return &BSDistantTreeShaderProperty_ms_RTTI;
 }
-}   // namespace ns_BSDistantTreeShaderProperty_GetRTTI
 
 // @f4 0x142889360
 namespace ns_BSDistantTreeShaderProperty_GetTexture {

@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142af3500
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysEmitterPlanarAngleVarCtlr {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysEmitterPlanarAngleVarCtlr;
@@ -19,10 +18,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysEmitterPlanarAngleVarCtlr()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysEmitterPlanarAngleVarCtlr = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysEmitterPlanarAngleVarCtlr
 
 // @f4 0x142af3520
-namespace ns_init_ISQRT_FACTOR_NiPSysEmitterPlanarAngleVarCtlr {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -40,4 +37,3 @@ void init_ISQRT_FACTOR_NiPSysEmitterPlanarAngleVarCtlr()
 
     ISQRT_FACTOR_NiPSysEmitterPlanarAngleVarCtlr = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysEmitterPlanarAngleVarCtlr

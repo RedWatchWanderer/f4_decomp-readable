@@ -636,7 +636,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkaDefaultAnimationControlListener_hkContainerHeapAllocator_dtor
 
 // @f4 0x1418e0570
-namespace ns_hkaDefaultAnimationControl_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -650,10 +649,8 @@ void hkaDefaultAnimationControl_operator_delete(GameObject* object, uint64_t ind
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkaDefaultAnimationControl_operator_delete
 
 // @f4 0x1418e05c0
-namespace ns_hkaDefaultAnimationControlMapperData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -667,7 +664,6 @@ void hkaDefaultAnimationControlMapperData_operator_delete(GameObject* object, ui
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkaDefaultAnimationControlMapperData_operator_delete
 
 // @f4 0x1418e0610
 namespace ns_hkRefPtr_hkaAnimationBinding_operator_assign_hkaDefaultAnimationControl {

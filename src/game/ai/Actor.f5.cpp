@@ -24,11 +24,9 @@ void RegisterINISetting() {
 }   // namespace ns_init_fDecapInitialSpeed
 
 // @f4 0x142aa5aa0
-namespace ns_init_fElevatorFadeStartTime {
 // src: PC_PDB_2019 0x142aa5aa0: fElevatorFadeStartTime. One definition, two functions: its dynamic initializer 0x142aa5aa0 and its atexit
 // destructor 0x142bdded0.
 SettingT<INISettingCollection> fElevatorFadeStartTime("fElevatorFadeStartTime:General", 4.0f);
-}   // namespace ns_init_fElevatorFadeStartTime
 
 // @f4 0x142aa5b10
 namespace ns_init_fFXPickMaxDistance {
@@ -82,11 +80,9 @@ int init_fFollowerTeleportOffsetFudgeSC()
 }   // namespace ns_init_fFollowerTeleportOffsetFudgeSC
 
 // @f4 0x142aa5bf0
-namespace ns_init_fFootIKDistance {
 // src: PC_PDB_2019 0x142aa5bf0: fFootIKDistance. One definition, two functions: its dynamic initializer 0x142aa5bf0 and its atexit
 // destructor 0x142bddf90.
 SettingT<INISettingCollection> fFootIKDistance("fFootIKDistance:GamePlay", 1024.0f);
-}   // namespace ns_init_fFootIKDistance
 
 // @f4 0x142aa5c60
 namespace ns_init_fHardLandingDamageThreshold {
@@ -96,11 +92,9 @@ SettingT<INISettingCollection> fHardLandingDamageThreshold("fHardLandingDamageTh
 }   // namespace ns_init_fHardLandingDamageThreshold
 
 // @f4 0x142aa5cd0
-namespace ns_init_fHitEffectThresholdMod {
 // src: PC_PDB_2019 0x142aa5cd0: fHitEffectThresholdMod. One definition, two functions: its dynamic initializer 0x142aa5cd0 and its atexit
 // destructor 0x142bde010.
 SettingT<INISettingCollection> fHitEffectThresholdMod("fHitEffectThresholdMod:Combat", 0.04f);
-}   // namespace ns_init_fHitEffectThresholdMod
 
 // @f4 0x142aa5d40
 namespace ns_init_fHitEffectThresholdSevere {
@@ -110,11 +104,9 @@ SettingT<INISettingCollection> fHitEffectThresholdSevere("fHitEffectThresholdSev
 }   // namespace ns_init_fHitEffectThresholdSevere
 
 // @f4 0x142aa5db0
-namespace ns_init_fHitVectorDelay {
 // src: PC_PDB_2019 0x142aa5db0: fHitVectorDelay. One definition, two functions: its dynamic initializer 0x142aa5db0 and its atexit
 // destructor 0x142bde090.
 SettingT<INISettingCollection> fHitVectorDelay("fHitVectorDelay:Combat", 0.4f);
-}   // namespace ns_init_fHitVectorDelay
 
 // @f4 0x142aa5e20
 namespace ns_init_fJumpAnimDelay {
@@ -124,11 +116,9 @@ SettingT<INISettingCollection> fJumpAnimDelay("fJumpAnimDelay:HAVOK", 0.75f);
 }   // namespace ns_init_fJumpAnimDelay
 
 // @f4 0x142aa5e90
-namespace ns_init_fLookAtPointZOffsetS {
 // src: PC_PDB_2019 0x142aa5e90: fLookAtPointZOffsetS. One definition, two functions: its dynamic initializer 0x142aa5e90 and its atexit
 // destructor 0x142bde110.
 SettingT<INISettingCollection> fLookAtPointZOffsetS("fLookAtPointZOffset:Pathfinding", 30.0f);
-}   // namespace ns_init_fLookAtPointZOffsetS
 
 // @f4 0x142aa5f40
 namespace ns_init_fMaxFrameCounterDifferenceToConsiderVisibleS {
@@ -138,11 +128,9 @@ SettingT<INISettingCollection> fMaxFrameCounterDifferenceToConsiderVisibleS("fMa
 }   // namespace ns_init_fMaxFrameCounterDifferenceToConsiderVisibleS
 
 // @f4 0x142aa5fb0
-namespace ns_init_fMaxPathLookAtPointDistSC {
 // src: PC_PDB_2019 0x142aa5fb0: fMaxPathLookAtPointDistSC. One definition, two functions: its dynamic initializer 0x142aa5fb0 and its atexit
 // destructor 0x142bde190.
 SettingT<INISettingCollection> fMaxPathLookAtPointDistSC("fMaxPathLookAtPointDist:HeadTracking", 512.0f);
-}   // namespace ns_init_fMaxPathLookAtPointDistSC
 
 // @f4 0x142aa6020
 namespace ns_init_fMaxSpeedPercentageDifferenceToAttemptFootSyncS {
@@ -152,11 +140,9 @@ SettingT<INISettingCollection> fMaxSpeedPercentageDifferenceToAttemptFootSyncS("
 }   // namespace ns_init_fMaxSpeedPercentageDifferenceToAttemptFootSyncS
 
 // @f4 0x142aa6090
-namespace ns_init_fMinBloodDamage {
 // src: PC_PDB_2019 0x142aa6090: fMinBloodDamage. One definition, two functions: its dynamic initializer 0x142aa6090 and its atexit
 // destructor 0x142bde210.
 SettingT<INISettingCollection> fMinBloodDamage("fMinBloodDamage:Combat", 1.0f);
-}   // namespace ns_init_fMinBloodDamage
 
 // @f4 0x142aa6100
 namespace ns_init_fMinPathLookAtPointDistSC {
@@ -196,11 +182,9 @@ int init_NavMeshMovement_fNotVisibleNavmeshMoveDist()
 }   // namespace ns_init_NavMeshMovement_fNotVisibleNavmeshMoveDist
 
 // @f4 0x142aa61e0
-namespace ns_init_fPathLookAtPointTimeSC {
 // src: PC_PDB_2019 0x142aa61e0: fPathLookAtPointTimeSC. One definition, two functions: its dynamic initializer 0x142aa61e0 and its atexit
 // destructor 0x142bde2d0.
 SettingT<INISettingCollection> fPathLookAtPointTimeSC("fPathLookAtPointTime:HeadTracking", 2.0f);
-}   // namespace ns_init_fPathLookAtPointTimeSC
 
 // @f4 0x142aa6250
 namespace ns_init_fPlayerFlyingMountBaseTargetSpeed {
@@ -210,11 +194,9 @@ SettingT<INISettingCollection> fPlayerFlyingMountBaseTargetSpeed("fPlayerFlyingM
 }   // namespace ns_init_fPlayerFlyingMountBaseTargetSpeed
 
 // @f4 0x142aa62c0
-namespace ns_init_fPlayerMaxLookDown {
 // src: PC_PDB_2019 0x142aa62c0: fPlayerMaxLookDown. One definition, two functions: its dynamic initializer 0x142aa62c0 and its atexit
 // destructor 0x142bde350.
 SettingT<INISettingCollection> fPlayerMaxLookDown("fPlayerMaxLookDown:Controls", -80.0f);
-}   // namespace ns_init_fPlayerMaxLookDown
 
 // @f4 0x142aa6330
 namespace ns_init_fPlayerMaxLookUp {
@@ -224,11 +206,9 @@ SettingT<INISettingCollection> fPlayerMaxLookUp("fPlayerMaxLookUp:Controls", 80.
 }   // namespace ns_init_fPlayerMaxLookUp
 
 // @f4 0x142aa63a0
-namespace ns_init_fQuadrupedPitchMult {
 // src: PC_PDB_2019 0x142aa63a0: fQuadrupedPitchMult. One definition, two functions: its dynamic initializer 0x142aa63a0 and its atexit
 // destructor 0x142bde3d0.
 SettingT<INISettingCollection> fQuadrupedPitchMult("fQuadrupedPitchMult:HAVOK", 5.7f);
-}   // namespace ns_init_fQuadrupedPitchMult
 
 // @f4 0x142aa6410
 namespace ns_init_fRotSpeedCondScaleMinSC {
@@ -238,11 +218,9 @@ SettingT<INISettingCollection> fRotSpeedCondScaleMinSC("fRotSpeedCondScaleMin:Pa
 }   // namespace ns_init_fRotSpeedCondScaleMinSC
 
 // @f4 0x142aa64c0
-namespace ns_init_fUpdateDelaySecondsMax {
 // src: PC_PDB_2019 0x142aa64c0: fUpdateDelaySecondsMax. One definition, two functions: its dynamic initializer 0x142aa64c0 and its atexit
 // destructor 0x142bde450.
 SettingT<INISettingCollection> fUpdateDelaySecondsMax("fUpdateDelaySecondsMax:HeadTracking", 1.5f);
-}   // namespace ns_init_fUpdateDelaySecondsMax
 
 // @f4 0x142aa6530
 namespace ns_init_fUpdateDelaySecondsMin {
@@ -266,7 +244,6 @@ void RegisterINISetting() {
 }   // namespace ns_init_fUpdateDelaySecondsMin
 
 // @f4 0x142aa65a0
-namespace ns_init_NavMeshMovement_fVisibleNavmeshMoveDist {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -284,4 +261,3 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_NavMeshMovement_fVisibleNavmeshMoveDist);
 }
-}   // namespace ns_init_NavMeshMovement_fVisibleNavmeshMoveDist

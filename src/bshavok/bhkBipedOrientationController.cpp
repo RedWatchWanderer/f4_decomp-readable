@@ -59,33 +59,27 @@ void bhkBipedOrientationController_dtor(Object* apThis)
 }   // namespace ns_bhkBipedOrientationController_dtor
 
 // @f4 0x141dd5e30
-namespace ns_bhkBipedOrientationController_UpdateSupportQueryLocationsImpl {
 class bhkBipedOrientationController;
 
 // src: RTTI (slot 2 of bhkBipedOrientationController's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void bhkBipedOrientationController_UpdateSupportQueryLocationsImpl(bhkBipedOrientationController* object)
 {
 }
-}   // namespace ns_bhkBipedOrientationController_UpdateSupportQueryLocationsImpl
 
 // @f4 0x141dd5e40
-namespace ns_bhkBipedOrientationController_AddToClosestSupportImpl {
 class bhkBipedOrientationController;
 
 // src: RTTI (slot 3 of bhkBipedOrientationController's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void bhkBipedOrientationController_AddToClosestSupportImpl(bhkBipedOrientationController* object)
 {
 }
-}   // namespace ns_bhkBipedOrientationController_AddToClosestSupportImpl
 
 // @f4 0x141dd5e50
-namespace ns_bhkBipedOrientationController_AdjustCastBasedOnSupportImpl {
 // Always returns -1.
 int32_t bhkBipedOrientationController_AdjustCastBasedOnSupportImpl()
 {
     return -1;
 }
-}   // namespace ns_bhkBipedOrientationController_AdjustCastBasedOnSupportImpl
 
 // @f4 0x141dd5e60
 namespace ns_bhkBipedOrientationController_AdjustMovingBumpedObjectImpl {
@@ -219,44 +213,36 @@ void bhkBipedOrientationController::AdjustMovingBumpedObjectImpl(bhkCharacterCon
 }   // namespace ns_bhkBipedOrientationController_AdjustMovingBumpedObjectImpl
 
 // @f4 0x141dd5f30
-namespace ns_bhkBipedOrientationController_ApplyRotationForBumpedCharacterImpl {
 class bhkBipedOrientationController;
 
 // src: RTTI (slot 6 of bhkBipedOrientationController's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void bhkBipedOrientationController_ApplyRotationForBumpedCharacterImpl(bhkBipedOrientationController* object)
 {
 }
-}   // namespace ns_bhkBipedOrientationController_ApplyRotationForBumpedCharacterImpl
 
 // @f4 0x141dd5f40
-namespace ns_bhkBipedOrientationController_IsContactPointTooHighImpl {
 class bhkBipedOrientationController;
 
 bool bhkBipedOrientationController_IsContactPointTooHighImpl(const bhkBipedOrientationController*)
 {
     return true;
 }
-}   // namespace ns_bhkBipedOrientationController_IsContactPointTooHighImpl
 
 // @f4 0x141dd60f0
-namespace ns_bhkBipedOrientationController_ResetSupportImpl {
 class bhkBipedOrientationController;
 
 // src: RTTI (slot 9 of bhkBipedOrientationController's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void bhkBipedOrientationController_ResetSupportImpl(bhkBipedOrientationController* object)
 {
 }
-}   // namespace ns_bhkBipedOrientationController_ResetSupportImpl
 
 // @f4 0x141dd6100
-namespace ns_bhkBipedOrientationController_IsReleasableImpl {
 class bhkBipedOrientationController;
 
 bool bhkBipedOrientationController_IsReleasableImpl(const bhkBipedOrientationController*)
 {
     return false;
 }
-}   // namespace ns_bhkBipedOrientationController_IsReleasableImpl
 
 // @f4 0x141dd6110
 namespace ns_BSTSingletonSDM_ctor {
@@ -307,15 +293,12 @@ Interface* BSTSingletonSDMBase_ctor_bhkBipedOrientationController(Interface* obj
 }   // namespace ns_BSTSingletonSDMBase_ctor_bhkBipedOrientationController
 
 // @f4 0x141dd6170
-namespace ns_BSTSingletonSDMOpStaticBuffer_bhkBipedOrientationController_ctor {
 void* BSTSingletonSDMOpStaticBuffer_bhkBipedOrientationController_ctor(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTSingletonSDMOpStaticBuffer_bhkBipedOrientationController_ctor
 
 // @f4 0x141dd6180
-namespace ns_bhkICharOrientationController_ctor {
 extern const char bhkICharOrientationController_vftable[];
 
 DispatchObject* bhkICharOrientationController_ctor(DispatchObject* self)
@@ -323,38 +306,30 @@ DispatchObject* bhkICharOrientationController_ctor(DispatchObject* self)
     self->dispatch = bhkICharOrientationController_vftable;
     return self;
 }
-}   // namespace ns_bhkICharOrientationController_ctor
 
 // @f4 0x141dd6190
-namespace ns_BSTSingletonSDM_dtor_bhkBipedOrientationController {
 extern void* BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController;
 
 void BSTSingletonSDM_dtor_bhkBipedOrientationController()
 {
     BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController = 0;
 }
-}   // namespace ns_BSTSingletonSDM_dtor_bhkBipedOrientationController
 
 // @f4 0x141dd61a0
-namespace ns_BSTSingletonSDMBase_dtor_bhkBipedOrientationController {
 extern void* BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController;
 
 void BSTSingletonSDMBase_dtor_bhkBipedOrientationController()
 {
     BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController = 0;
 }
-}   // namespace ns_BSTSingletonSDMBase_dtor_bhkBipedOrientationController
 
 // @f4 0x141dd61b0
-namespace ns_BSTSingletonSDMOpStaticBuffer_bhkBipedOrientationController_dtor {
 // Does nothing (an empty override or callback).
 void BSTSingletonSDMOpStaticBuffer_bhkBipedOrientationController_dtor()
 {
 }
-}   // namespace ns_BSTSingletonSDMOpStaticBuffer_bhkBipedOrientationController_dtor
 
 // @f4 0x141dd61c0
-namespace ns_bhkBipedOrientationController_scalar_deleting_dtor {
 extern void* BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController;
 extern const void* const bhkBipedOrientationController_vftable[];
 void bhkICharOrientationController_dtor(void* object);
@@ -376,4 +351,3 @@ void* DeletebhkBipedOrientationController(void* object, uint32_t flags) {
     }
     return object;
 }
-}   // namespace ns_bhkBipedOrientationController_scalar_deleting_dtor

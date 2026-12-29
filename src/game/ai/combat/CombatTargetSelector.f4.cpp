@@ -1358,8 +1358,6 @@ SettingT<INISettingCollection> bEncounterZoneTargetRestrict("bEncounterZoneTarge
 }   // namespace ns_init_bEncounterZoneTargetRestrict
 
 // @f4 0x142beae80
-namespace ns_atexit_bEncounterZoneTargetRestrict {
 // src: PC_PDB_2019 0x142abae40: bEncounterZoneTargetRestrict. One definition, two functions: its dynamic initializer 0x142abae40 and its atexit
 // destructor 0x142beae80.
 SettingT<INISettingCollection> bEncounterZoneTargetRestrict("bEncounterZoneTargetRestrict:Combat", true);
-}   // namespace ns_atexit_bEncounterZoneTargetRestrict

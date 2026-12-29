@@ -6,7 +6,6 @@
 #include "shared/hkTypeInfo.h"
 
 // @f4 0x141de0970
-namespace ns_finishLoadedObjecthkbCharacter {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbCharacter_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -16,7 +15,6 @@ void finishLoadedObjecthkbCharacter(void* apThis)
 	if (apThis)
 		hkbCharacter_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbCharacter
 
 // @f4 0x141de0990
 namespace ns_cleanupLoadedObjecthkbCharacter {
@@ -63,7 +61,6 @@ void* getVtablehkbCharacter()
 }   // namespace ns_getVtablehkbCharacter
 
 // @f4 0x142afa120
-namespace ns_init_hkbCharacterClass {
 extern unsigned char hkbCharacter_Members[];
 extern unsigned char hkbCharacterEnums[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -75,10 +72,8 @@ void init_hkbCharacterClass()
 {
     hkClass_ctor(hkbCharacterClass, "hkbCharacter", hkReferencedObjectClass_2, 216, 0, 0, hkbCharacterEnums, 1, hkbCharacter_Members, 25, 0, 0, 0, 4);
 }
-}   // namespace ns_init_hkbCharacterClass
 
 // @f4 0x142afa1a0
-namespace ns_init_hkbCharacterTypeInfo {
 
 extern hkTypeInfo hkbCharacterTypeInfo; // hkbCharacterTypeInfo
 
@@ -97,4 +92,3 @@ void init_hkbCharacterTypeInfo()
     hkbCharacterTypeInfo.vtable = vtable;
     hkbCharacterTypeInfo.size = 0xD8;
 }
-}   // namespace ns_init_hkbCharacterTypeInfo

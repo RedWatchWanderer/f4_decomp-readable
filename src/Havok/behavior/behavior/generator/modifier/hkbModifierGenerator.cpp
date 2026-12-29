@@ -227,7 +227,6 @@ void hkbModifierGenerator::getChildren(int flags, ChildrenInfo &childrenInfo) {
 }   // namespace ns_hkbModifierGenerator_getChildren
 
 // @f4 0x141eefb00
-namespace ns_hkbModifierGenerator_isValid {
 extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 
 uint8_t hkbModifierGenerator_isValid(int64_t self,uint64_t character,uint64_t errorString)
@@ -242,7 +241,6 @@ uint8_t hkbModifierGenerator_isValid(int64_t self,uint64_t character,uint64_t er
   }
   return 1;
 }
-}   // namespace ns_hkbModifierGenerator_isValid
 
 // @f4 0x141eefb60
 namespace ns_hkbModifierGenerator_cloneNode {
@@ -714,13 +712,11 @@ void hkbModifierGenerator_computePartitionInfo(Object2* apArg1, Object* apArg2, 
 }   // namespace ns_hkbModifierGenerator_computePartitionInfo
 
 // @f4 0x141eeff90
-namespace ns_hkbModifierGenerator_canRecycleOutput {
 // Constant affirmative answer for the interior-cell world location query.
 bool hkbModifierGenerator_canRecycleOutput()
 {
     return true;
 }
-}   // namespace ns_hkbModifierGenerator_canRecycleOutput
 
 // @f4 0x141eeffa0
 namespace ns_hkbModifierGenerator_setModifier {
@@ -870,7 +866,6 @@ void hkbModifierGenerator_operator_new(unsigned long long value)
 }   // namespace ns_hkbModifierGenerator_operator_new
 
 // @f4 0x141ef01e0
-namespace ns_hkbModifierGenerator_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -884,7 +879,6 @@ void hkbModifierGenerator_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbModifierGenerator_operator_delete
 
 // @f4 0x141ef0230
 namespace ns_hkRefPtr_hkbModifier_operator_assign_hkbModifierGenerator {

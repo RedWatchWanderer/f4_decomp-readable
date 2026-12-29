@@ -8,7 +8,6 @@
 #include "shared/Member8_Object.h"
 
 // @f4 0x141b0cb80
-namespace ns_BSCompanionDirectListener_dtor {
 uint64_t BSSocket_Disconnect(uint64_t);
 uint64_t BSSocket_Close(uint64_t);
 uint64_t BSFixedString_dtor(uint64_t);
@@ -24,7 +23,6 @@ uint64_t BSCompanionDirectListener_dtor(uint64_t self)
     BSFixedString_dtor(self + 0x18);
     return BSCompanionIListener_dtor(self);
 }
-}   // namespace ns_BSCompanionDirectListener_dtor
 
 // @f4 0x141b0cbd0
 namespace ns_BSCompanionDirectListener_Accept {

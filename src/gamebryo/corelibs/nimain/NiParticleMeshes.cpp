@@ -77,7 +77,6 @@ NiObject* NiParticleMeshes::CreateClone(NiCloningProcess& kCloning)
 }   // namespace ns_NiParticleMeshes_CreateClone
 
 // @f4 0x141bd41a0
-namespace ns_NiParticleMeshes_LoadBinary {
 void NiParticles_LoadBinary();
 
 void NiParticleMeshes_LoadBinary(void)
@@ -85,10 +84,8 @@ void NiParticleMeshes_LoadBinary(void)
     NiParticles_LoadBinary();
     return;
 }
-}   // namespace ns_NiParticleMeshes_LoadBinary
 
 // @f4 0x141bd41b0
-namespace ns_NiParticleMeshes_LinkObject {
 void NiParticles_LinkObject();
 
 void NiParticleMeshes_LinkObject(void)
@@ -96,10 +93,8 @@ void NiParticleMeshes_LinkObject(void)
     NiParticles_LinkObject();
     return;
 }
-}   // namespace ns_NiParticleMeshes_LinkObject
 
 // @f4 0x141bd41c0
-namespace ns_NiParticleMeshes_RegisterStreamables {
 void NiParticles_RegisterStreamables();
 
 void NiParticleMeshes_RegisterStreamables(void)
@@ -107,10 +102,8 @@ void NiParticleMeshes_RegisterStreamables(void)
     NiParticles_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiParticleMeshes_RegisterStreamables
 
 // @f4 0x141bd41d0
-namespace ns_NiParticleMeshes_SaveBinary {
 void NiParticles_SaveBinary();
 
 void NiParticleMeshes_SaveBinary(void)
@@ -118,10 +111,8 @@ void NiParticleMeshes_SaveBinary(void)
     NiParticles_SaveBinary();
     return;
 }
-}   // namespace ns_NiParticleMeshes_SaveBinary
 
 // @f4 0x141bd41e0
-namespace ns_NiParticleMeshes_IsEqual {
 void NiParticles_IsEqual();
 
 void NiParticleMeshes_IsEqual(void)
@@ -129,7 +120,6 @@ void NiParticleMeshes_IsEqual(void)
     NiParticles_IsEqual();
     return;
 }
-}   // namespace ns_NiParticleMeshes_IsEqual
 
 // @f4 0x141bd42b0
 namespace ns_NiParticleMeshes_ctor_NiParticleMeshesData {
@@ -193,7 +183,6 @@ void NiParticleMeshes_UpdateSelectedDownwardPass(Mesh* object, const uint32_t& f
 }   // namespace ns_NiParticleMeshes_UpdateSelectedDownwardPass
 
 // @f4 0x141bd4330
-namespace ns_NiParticleMeshes_UpdateRigidDownwardPass {
 void BSGeometry_UpdateRigidDownwardPass(void *object);
 
 void NiParticleMeshes_UpdateRigidDownwardPass(void *object, const uint32_t *source) {
@@ -201,7 +190,6 @@ void NiParticleMeshes_UpdateRigidDownwardPass(void *object, const uint32_t *sour
   *reinterpret_cast<uint32_t *>(static_cast<char *>(object) + 0x170) = value;
   BSGeometry_UpdateRigidDownwardPass(object);
 }
-}   // namespace ns_NiParticleMeshes_UpdateRigidDownwardPass
 
 // @f4 0x141bd4350
 namespace ns_NiParticleMeshes_UpdateWorldData {
@@ -567,7 +555,6 @@ extern "C" NiParticleMeshes* NiParticleMeshes_ctor(NiParticleMeshes* self)
 }   // namespace ns_NiParticleMeshes_ctor
 
 // @f4 0x141bd4560
-namespace ns_NiParticleMeshes_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, unsigned char);
@@ -587,7 +574,6 @@ void* NiParticleMeshes_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiParticleMeshes_scalar_deleting_dtor
 
 // @f4 0x141bd45d0
 namespace ns_NiParticleMeshes_GetRTTI {
@@ -607,15 +593,12 @@ const NiRTTI* NiParticleMeshes::GetRTTI() const
 }   // namespace ns_NiParticleMeshes_GetRTTI
 
 // @f4 0x141bd45e0
-namespace ns_NiPointer_NiParticlesData_getPtr {
 __int64 NiPointer_NiParticlesData_getPtr(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_NiPointer_NiParticlesData_getPtr
 
 // @f4 0x142af0050
-namespace ns_init_NiParticleMeshes_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiParticleMeshes_ms_RTTI;
@@ -627,4 +610,3 @@ void init_NiParticleMeshes_ms_RTTI()
 {
     NiRTTI_ctor(&NiParticleMeshes_ms_RTTI, "NiParticleMeshes", &NiParticles_ms_RTTI);
 }
-}   // namespace ns_init_NiParticleMeshes_ms_RTTI

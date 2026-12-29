@@ -211,7 +211,6 @@ void FontCacheHandleManager::fontLost(FontCacheHandleRef* href)
 }   // namespace ns_Scaleform_Render_FontCacheHandleManager_fontLost
 
 // @f4 0x142423d50
-namespace ns_Scaleform_Render_FontCacheHandleRef_releaseFont {
 void Scaleform_Render_FontCacheHandleManager_fontLost(void *old, void *slot);
 void Scaleform_RefCountImpl_Release(void *old);
 
@@ -222,10 +221,8 @@ void Scaleform_Render_FontCacheHandleRef_releaseFont(void *object) {
     Scaleform_RefCountImpl_Release(reinterpret_cast<void *>(old));
   }
 }
-}   // namespace ns_Scaleform_Render_FontCacheHandleRef_releaseFont
 
 // @f4 0x142b37e50
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_FontCacheHandle {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -236,4 +233,3 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_FontCacheHandle

@@ -35,11 +35,9 @@ void* hkaSkeleton_Partition_staticClass()
 }   // namespace ns_hkaSkeleton_Partition_staticClass
 
 // @f4 0x1419b3bf0
-namespace ns_finishLoadedObjecthkaSkeletonLocalFrameOnBone {
 void finishLoadedObjecthkaSkeletonLocalFrameOnBone()
 {
 }
-}   // namespace ns_finishLoadedObjecthkaSkeletonLocalFrameOnBone
 
 // @f4 0x1419b3c00
 namespace ns_cleanupLoadedObjecthkaSkeletonLocalFrameOnBone {
@@ -160,7 +158,6 @@ void* getVtablehkaSkeleton()
 }   // namespace ns_getVtablehkaSkeleton
 
 // @f4 0x1419b3dd0
-namespace ns_hkaSkeleton_Partition_ctor_hkFinishLoadedObjectFlag {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
 void* hkaSkeleton_Partition_ctor_hkFinishLoadedObjectFlag(void* apArg1)
@@ -168,7 +165,6 @@ void* hkaSkeleton_Partition_ctor_hkFinishLoadedObjectFlag(void* apArg1)
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkaSkeleton_Partition_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x142ae4be0
 namespace ns_init_hkaSkeletonClass {
@@ -223,7 +219,6 @@ void init_hkaSkeletonPartitionClass()
 }   // namespace ns_init_hkaSkeletonPartitionClass
 
 // @f4 0x142ae4d20
-namespace ns_init_hkaSkeletonTypeInfo {
 extern const char* hkaSkeletonTypeInfo;
 extern const char* hkaSkeletonTypeInfo_m_scopedName;
 extern void* hkaSkeletonTypeInfo_m_finishLoadedObjectFunction;
@@ -244,4 +239,3 @@ void init_hkaSkeletonTypeInfo()
 	hkaSkeletonTypeInfo_m_vtable = pType;
 	hkaSkeletonTypeInfo_m_size = 0x88;
 }
-}   // namespace ns_init_hkaSkeletonTypeInfo

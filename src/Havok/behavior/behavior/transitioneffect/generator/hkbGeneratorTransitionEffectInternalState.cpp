@@ -49,7 +49,6 @@ void* hkbGeneratorTransitionEffect_createInternalState()
 }   // namespace ns_hkbGeneratorTransitionEffect_createInternalState
 
 // @f4 0x1419be910
-namespace ns_hkbGeneratorTransitionEffect_getInternalState {
 void hkbGeneratorTransitionEffect_getInternalState(int64_t self,int64_t internalStateOut)
 {
   *(uint32_t *)(internalStateOut + 0x10) = *(uint32_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_timeInTransition;
@@ -64,10 +63,8 @@ void hkbGeneratorTransitionEffect_getInternalState(int64_t self,int64_t internal
   *(uint8_t *)(internalStateOut + 0x25) = *(uint8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_stage_m_storage;
   return;
 }
-}   // namespace ns_hkbGeneratorTransitionEffect_getInternalState
 
 // @f4 0x1419be980
-namespace ns_hkbGeneratorTransitionEffect_setInternalState {
 void hkbGeneratorTransitionEffect_setInternalState(int64_t self,int64_t internalStateIn)
 {
   *(uint32_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_timeInTransition = *(uint32_t *)(internalStateIn + 0x10);
@@ -82,7 +79,6 @@ void hkbGeneratorTransitionEffect_setInternalState(int64_t self,int64_t internal
   *(uint8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_stage_m_storage = *(uint8_t *)(internalStateIn + 0x25);
   return;
 }
-}   // namespace ns_hkbGeneratorTransitionEffect_setInternalState
 
 // @f4 0x1419be9f0
 namespace ns_hkbGeneratorTransitionEffectInternalState_ctor {
@@ -153,7 +149,6 @@ void hkbGeneratorTransitionEffectInternalState_operator_new(unsigned long long v
 }   // namespace ns_hkbGeneratorTransitionEffectInternalState_operator_new
 
 // @f4 0x1419bea50
-namespace ns_hkbGeneratorTransitionEffectInternalState_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -167,7 +162,6 @@ void hkbGeneratorTransitionEffectInternalState_operator_delete(GameObject* objec
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbGeneratorTransitionEffectInternalState_operator_delete
 
 // @f4 0x1419beaa0
 namespace ns_hkbGeneratorTransitionEffectInternalState_scalar_deleting_dtor {

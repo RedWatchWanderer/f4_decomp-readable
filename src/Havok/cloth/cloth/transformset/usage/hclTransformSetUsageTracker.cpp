@@ -119,7 +119,6 @@ void BitTableHolder::hclTransformSetUsageTracker_flagTransformRead(int x, int bi
 }   // namespace ns_hclTransformSetUsageTracker_flagTransformRead
 
 // @f4 0x141fb1680
-namespace ns_hclTransformSetUsageTracker_flagTransformWritten {
 void hclTransformSetUsageTracker_flagTransformWritten(int64_t self,int transformSetIndex,int transformIndex,int component)
 {
   uint32_t *value1;
@@ -131,15 +130,12 @@ void hclTransformSetUsageTracker_flagTransformWritten(int64_t self,int transform
   *value1 = *value1 | 1 << (transformIndex & 0x1f);
   return;
 }
-}   // namespace ns_hclTransformSetUsageTracker_flagTransformWritten
 
 // @f4 0x141fb16c0
-namespace ns_hclTransformSetUsageTracker_getClothData {
 __int64 hclTransformSetUsageTracker_getClothData(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_hclTransformSetUsageTracker_getClothData
 
 // @f4 0x141fb18d0
 namespace ns_hclTransformSetUsageTracker_getTransformSetUsageResult {
@@ -618,7 +614,6 @@ hkResult hkArrayBase<hclTransformSetUsageTracker::ComponentTransformTrackers>::_
 }   // namespace ns_hkArrayBase_reserve_hclTransformSetUsageTracker
 
 // @f4 0x141fb23d0
-namespace ns_hclTransformSetUsage_TransformTracker_setNumberOfTransforms {
 void hkBitFieldBase_setSizeAndFill(void* array, int value, int count, int flags);
 
 // Sets up the object's three 0x18-byte arrays (hkBitFieldBase_setSizeAndFill) for `count` entries each.
@@ -628,4 +623,3 @@ void hclTransformSetUsage_TransformTracker_setNumberOfTransforms(char* object, i
     hkBitFieldBase_setSizeAndFill(object + 0x18, 0, count, 0);
     hkBitFieldBase_setSizeAndFill(object + 0x30, 0, count, 0);
 }
-}   // namespace ns_hclTransformSetUsage_TransformTracker_setNumberOfTransforms

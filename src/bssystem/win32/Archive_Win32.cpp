@@ -7,7 +7,6 @@
 #include <windows.h>
 
 // @f4 0x141b69ae0
-namespace ns_ArchiveManager_TrimFileName {
 const char* ArchiveManager_TrimFileName(const char* path)
 {
     if (*path == '\\')
@@ -17,7 +16,6 @@ const char* ArchiveManager_TrimFileName(const char* path)
         ? path + 5
         : path;
 }
-}   // namespace ns_ArchiveManager_TrimFileName
 
 // @f4 0x141b69b40
 namespace ns_Archive_InvalidateOlderFilesByPath {
@@ -84,7 +82,6 @@ unsigned int Archive_InvalidateOlderFilesByPath(Object* archive, const char* roo
 }   // namespace ns_Archive_InvalidateOlderFilesByPath
 
 // @f4 0x141b69d40
-namespace ns_Archive_PlatformGetLastWriteTime {
 extern "C" void* imp_FindFirstFileA;
 extern "C" void* imp_FindClose;
 
@@ -99,7 +96,6 @@ extern "C" bool Archive_PlatformGetLastWriteTime(void* self)
     reinterpret_cast<int(__stdcall*)(void*)>(imp_FindClose)(handle);
     return true;
 }
-}   // namespace ns_Archive_PlatformGetLastWriteTime
 
 // @f4 0x141b69d80
 namespace ns_ArchiveFile_ReadFromBuffer {
@@ -2112,7 +2108,6 @@ inline void copy_block(deflate_state *s, charf *buf, unsigned len, int header)
 #pragma pop_macro("zmemzero")
 
 // @f4 0x141b69f80
-namespace ns_tr_flush_bits {
 void bi_flush_2();
 
 void tr_flush_bits(void)
@@ -2120,7 +2115,6 @@ void tr_flush_bits(void)
     bi_flush_2();
     return;
 }
-}   // namespace ns_tr_flush_bits
 
 // @f4 0x141b69f90
 #pragma push_macro("BL_CODES")
@@ -3353,9 +3347,7 @@ void bi_flush_2(BitWriter* writer)
 }   // namespace ns_bi_flush
 
 // @f4 0x141b6a450
-namespace ns_bi_reverse {
 unsigned int bi_reverse_2(unsigned int code,int length) { unsigned int result=0; do { result |= code & 1; code >>=1; result <<=1; } while(--length>0); return result>>1; }
-}   // namespace ns_bi_reverse
 
 // @f4 0x141b6a470
 namespace ns_bi_windup {

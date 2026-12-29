@@ -11277,11 +11277,9 @@ SettingT<INISettingCollection> bAllowQueuedEventsSentS("bAllowQueuedEventsSent:A
 }   // namespace ns_init_bAllowQueuedEventsSentS
 
 // @f4 0x142aa82f0
-namespace ns_init_fActivateDoorFailedTimer {
 // src: PC_PDB_2019 0x142aa82f0: fActivateDoorFailedTimer. One definition, two functions: its dynamic initializer 0x142aa82f0 and its atexit
 // destructor 0x142bdf670.
 SettingT<INISettingCollection> fActivateDoorFailedTimer("fActivateDoorFailedTimer:Pathing", 5.0f);
-}   // namespace ns_init_fActivateDoorFailedTimer
 
 // @f4 0x142aa87a0
 namespace ns_init_iFlightLandingSearchMaxAttempts {
@@ -11291,11 +11289,9 @@ SettingT<INISettingCollection> iFlightLandingSearchMaxAttempts("iFlightLandingSe
 }   // namespace ns_init_iFlightLandingSearchMaxAttempts
 
 // @f4 0x142bdf620
-namespace ns_atexit_bAllowQueuedEventsSentS {
 // src: PC_PDB_2019 0x142aa8280: bAllowQueuedEventsSentS. One definition, two functions: its dynamic initializer 0x142aa8280 and its atexit
 // destructor 0x142bdf620.
 SettingT<INISettingCollection> bAllowQueuedEventsSentS("bAllowQueuedEventsSent:Animation", true);
-}   // namespace ns_atexit_bAllowQueuedEventsSentS
 
 // @f4 0x142bdf670
 namespace ns_atexit_fActivateDoorFailedTimer {
@@ -11305,11 +11301,9 @@ SettingT<INISettingCollection> fActivateDoorFailedTimer("fActivateDoorFailedTime
 }   // namespace ns_atexit_fActivateDoorFailedTimer
 
 // @f4 0x142bdf6b0
-namespace ns_atexit_fDeathForceCleared {
 // src: PC_PDB_2019 0x142aa8380: fDeathForceCleared. One definition, two functions: its dynamic initializer 0x142aa8380 and its atexit
 // destructor 0x142bdf6b0.
 SettingT<INISettingCollection> fDeathForceCleared("fDeathForceCleared:Combat", 1.0f);
-}   // namespace ns_atexit_fDeathForceCleared
 
 // @f4 0x142bdf730
 namespace ns_atexit_fINIDetectDoorsForPathingTime {
@@ -11319,11 +11313,9 @@ SettingT<INISettingCollection> fINIDetectDoorsForPathingTime("fINIDetectDoorsFor
 }   // namespace ns_atexit_fINIDetectDoorsForPathingTime
 
 // @f4 0x142bdf770
-namespace ns_atexit_fMotionFeedbackMinAngleDelta {
 // src: PC_PDB_2019 0x142aa8520: fMotionFeedbackMinAngleDelta. One definition, two functions: its dynamic initializer 0x142aa8520 and its atexit
 // destructor 0x142bdf770.
 SettingT<INISettingCollection> fMotionFeedbackMinAngleDelta("fMotionFeedbackMinAngleDelta:Animation", 20.0f);
-}   // namespace ns_atexit_fMotionFeedbackMinAngleDelta
 
 // @f4 0x142bdf7b0
 namespace ns_atexit_fMotionFeedbackMinSpeed {
@@ -11333,11 +11325,9 @@ SettingT<INISettingCollection> fMotionFeedbackMinSpeed("fMotionFeedbackMinSpeed:
 }   // namespace ns_atexit_fMotionFeedbackMinSpeed
 
 // @f4 0x142bdf7f0
-namespace ns_atexit_fMotionFeedbackMinSpeedDelta {
 // src: PC_PDB_2019 0x142aa8600: fMotionFeedbackMinSpeedDelta. One definition, two functions: its dynamic initializer 0x142aa8600 and its atexit
 // destructor 0x142bdf7f0.
 SettingT<INISettingCollection> fMotionFeedbackMinSpeedDelta("fMotionFeedbackMinSpeedDelta:Animation", 25.0f);
-}   // namespace ns_atexit_fMotionFeedbackMinSpeedDelta
 
 // @f4 0x142bdf830
 namespace ns_atexit_fMotionFeedbackMinTime {
@@ -11347,8 +11337,6 @@ SettingT<INISettingCollection> fMotionFeedbackMinTime("fMotionFeedbackMinTime:An
 }   // namespace ns_atexit_fMotionFeedbackMinTime
 
 // @f4 0x142bdf910
-namespace ns_atexit_iFlightLandingSearchMaxAttempts {
 // src: PC_PDB_2019 0x142aa87a0: iFlightLandingSearchMaxAttempts. One definition, two functions: its dynamic initializer 0x142aa87a0 and its atexit
 // destructor 0x142bdf910.
 SettingT<INISettingCollection> iFlightLandingSearchMaxAttempts("iFlightLandingSearchMaxAttempts:Pathfinding", 5);
-}   // namespace ns_atexit_iFlightLandingSearchMaxAttempts

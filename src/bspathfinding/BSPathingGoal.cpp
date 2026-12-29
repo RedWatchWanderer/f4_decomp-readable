@@ -5,7 +5,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x1425035e0
-namespace ns_BSPathingGoal_SetFaceTarget {
 float BSPathingGoal_SetFaceTarget(uint64_t self, uint64_t arTarget)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arTarget);
@@ -40,7 +39,6 @@ float BSPathingGoal_SetFaceTarget(uint64_t self, uint64_t arTarget)
     }
     return value891;
 }
-}   // namespace ns_BSPathingGoal_SetFaceTarget
 
 // @f4 0x1425038b0
 namespace ns_BSPathingGoal_ExtractFaceTarget {

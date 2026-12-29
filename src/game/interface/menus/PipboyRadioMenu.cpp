@@ -136,7 +136,6 @@ bool PipboyRadioMenu_lambda_53472681_operator_call(void*, void** handle)
 }   // namespace ns_PipboyRadioMenu_lambda_53472681_operator_call
 
 // @f4 0x140b9b910
-namespace ns_PipboyRadioMenu_lambda_53472681_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
@@ -149,7 +148,6 @@ bool PipboyRadioMenu_lambda_53472681_helper_func_cdecl(EventSink* sink)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_PipboyRadioMenu_lambda_53472681_helper_func_cdecl
 
 // @f4 0x140b9b960
 namespace ns_PipboyRadioMenu_lambda_b9cfeb5f_operator_call {
@@ -390,7 +388,6 @@ void* ScalarDeletingDestructor(PipboyRadioMenu* object, unsigned int flags)
 }   // namespace ns_PipboyRadioMenu_scalar_deleting_dtor
 
 // @f4 0x142a88b80
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyRadioMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyRadioMenu();
 int atexit_atonexit(void (*callback)());
@@ -407,7 +404,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyRadioMenu);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyRadioMenu
 
 // @f4 0x142a88bb0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyRadioMenu {
@@ -492,7 +488,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyRadioM
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyRadioMenu
 
 // @f4 0x142a88c60
-namespace ns_init_DEG_15_PipboyRadioMenu {
 extern float DEG_1_PipboyRadioMenu;
 extern float DEG_15_PipboyRadioMenu;
 
@@ -501,7 +496,6 @@ void init_DEG_15_PipboyRadioMenu()
 {
     DEG_15_PipboyRadioMenu = DEG_1_PipboyRadioMenu * 15.0f;
 }
-}   // namespace ns_init_DEG_15_PipboyRadioMenu
 
 // @f4 0x142a88c80
 namespace ns_init_DEG_1_PipboyRadioMenu {
@@ -587,7 +581,6 @@ void init_bhkConvert_vBS2HkScaleSC_PipboyRadioMenu()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_PipboyRadioMenu
 
 // @f4 0x142a88d60
-namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyRadioMenu {
 extern float fHk2BSScaleSC_PipboyRadioMenu;
 extern float vHk2BSScaleSC_PipboyRadioMenu;
 extern float vHk2BSScaleSC_m128_f32_1_PipboyRadioMenu;
@@ -600,7 +593,6 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyRadioMenu()
     vHk2BSScaleSC_m128_f32_1_PipboyRadioMenu = fHk2BSScaleSC_PipboyRadioMenu;
     vHk2BSScaleSC_m128_f32_2_PipboyRadioMenu = fHk2BSScaleSC_PipboyRadioMenu;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyRadioMenu
 
 // @f4 0x142bcf4e0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyRadioMenu {

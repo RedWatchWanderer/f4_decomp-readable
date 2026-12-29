@@ -179,7 +179,6 @@ Object* hclBufferDefinition_scalar_deleting_dtor(Object* apThis, unsigned int au
 }   // namespace ns_hclBufferDefinition_scalar_deleting_dtor
 
 // @f4 0x142b0ba60
-namespace ns_init_hclBufferDefinitionClass {
 extern const char str_hclBufferDefinition[];          // "hclBufferDefinition"
 extern const unsigned char hclBufferDefinitionClass_Members[]; // member descriptions
 extern unsigned char hkReferencedObjectClass_2[];       // hkReferencedObjectClass
@@ -196,7 +195,6 @@ void* init_hclBufferDefinitionClass() // src: PDB 1.10.155 dynamic initializer f
                          nullptr, 0, nullptr, 0, hclBufferDefinitionClass_Members, 6,
                          nullptr, nullptr, 0, 1u);
 }
-}   // namespace ns_init_hclBufferDefinitionClass
 
 // @f4 0x142b0bad0
 namespace ns_init_hclBufferDefinitionTypeInfo {

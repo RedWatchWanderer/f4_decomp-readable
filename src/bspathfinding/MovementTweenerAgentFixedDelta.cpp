@@ -275,7 +275,6 @@ extern "C" void MovementTweenerAgentFixedDelta_UnregisterWithController(Movement
 }   // namespace ns_MovementTweenerAgentFixedDelta_UnregisterWithController
 
 // @f4 0x1424f8300
-namespace ns_MovementTweenerAgentFixedDelta_GetAgentType {
 extern int S4_MovementTweenerAgentFixedDelta;
 extern unsigned char typeString_MovementTweenerAgentFixedDelta[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -292,7 +291,6 @@ void* MovementTweenerAgentFixedDelta_GetAgentType()
     }
     return typeString_MovementTweenerAgentFixedDelta;
 }
-}   // namespace ns_MovementTweenerAgentFixedDelta_GetAgentType
 
 // @f4 0x1424f8360
 namespace ns_MovementTweenerAgentFixedDelta_QClassAgentType {
@@ -552,7 +550,6 @@ extern "C" void MovementTweenerAgentFixedDelta_SetCorrectionData(void* thisPtr, 
 }   // namespace ns_MovementTweenerAgentFixedDelta_SetCorrectionData
 
 // @f4 0x1424f8a80
-namespace ns_MovementTweenerAgentFixedDelta_GetTweenerTimeRemaining {
 class MovementTweenerAgentFixedDelta;
 
 // src: RTTI (slot 2 of MovementTweenerAgentFixedDelta's vtable); the function's name is not known. Returns how far the
@@ -569,7 +566,6 @@ float MovementTweenerAgentFixedDelta_GetTweenerTimeRemaining(MovementTweenerAgen
     }
     return 0.0f;
 }
-}   // namespace ns_MovementTweenerAgentFixedDelta_GetTweenerTimeRemaining
 
 // @f4 0x1424f8e70
 namespace ns_AutoRegisterCreator_ctor_MovementTweenerAgentFixedDelta {
@@ -955,7 +951,6 @@ MovementAgent* Create(BSTDerivedCreator<MovementTweenerAgentFixedDelta, Movement
 
 // @f4 0x1424f92d0
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_MovementTweenerAgentFixedDelta_MovementAgent_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
@@ -966,7 +961,6 @@ void BSTDerivedCreator_MovementTweenerAgentFixedDelta_MovementAgent_Destroy(void
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_MovementTweenerAgentFixedDelta_MovementAgent_Destroy
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x1424f92f0
@@ -1023,7 +1017,6 @@ void init_DEG_15_MovementTweenerAgentFixedDelta()
 }   // namespace ns_init_DEG_15_MovementTweenerAgentFixedDelta
 
 // @f4 0x142b3a360
-namespace ns_init_DEG_1_MovementTweenerAgentFixedDelta {
 extern float DEG_TO_RAD_MovementTweenerAgentFixedDelta;
 extern float DEG_1_MovementTweenerAgentFixedDelta;
 
@@ -1031,7 +1024,6 @@ void init_DEG_1_MovementTweenerAgentFixedDelta()
 {
     DEG_1_MovementTweenerAgentFixedDelta = DEG_TO_RAD_MovementTweenerAgentFixedDelta;
 }
-}   // namespace ns_init_DEG_1_MovementTweenerAgentFixedDelta
 
 // @f4 0x142b3a4a0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementTweenerAgentFixedDelta {
@@ -1067,14 +1059,12 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementTweenerAgentFixedDelta()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementTweenerAgentFixedDelta
 
 // @f4 0x142c02640
-namespace ns_atexit_IMovementQueryTweenerState_TypeString {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char IMovementQueryTweenerState_TypeString;
 void BSFixedString_dtor(void *object);
 
 void atexit_IMovementQueryTweenerState_TypeString() { BSFixedString_dtor(&IMovementQueryTweenerState_TypeString); }
-}   // namespace ns_atexit_IMovementQueryTweenerState_TypeString
 
 // @f4 0x142c02650
 namespace ns_atexit_IMovementSetCorrectionData_TypeString {

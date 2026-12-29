@@ -5,7 +5,6 @@
 #include <xmmintrin.h>
 
 // @f4 0x1428f8ea0
-namespace ns_Umbra_MatrixFactory_frustum {
 extern float real_3f800000;
 void Umbra_MatrixFactory_frustum_2(void* result, float a, float b, float c, float d);
 
@@ -15,7 +14,6 @@ void* Umbra_MatrixFactory_frustum(void* result, float a, float b, float d)
     Umbra_MatrixFactory_frustum_2(result, a, real_3f800000, b, d);
     return result;
 }
-}   // namespace ns_Umbra_MatrixFactory_frustum
 
 // @f4 0x1428f8ed0
 namespace ns_Umbra_MatrixFactory_frustum_2 {

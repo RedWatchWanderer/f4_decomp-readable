@@ -1334,7 +1334,6 @@ bool ScrapPointerArray::BSTArray_InitialReserve_HUDFloatingQuestMarkers(uint32_t
 }   // namespace ns_BSTArray_InitialReserve_HUDFloatingQuestMarkers
 
 // @f4 0x142a7a500
-namespace ns_init_DEG_15_HUDFloatingQuestMarkers {
 extern float DEG_1_HUDFloatingQuestMarkers;
 extern float real_41700000;
 extern float DEG_15_HUDFloatingQuestMarkers;
@@ -1343,7 +1342,6 @@ void init_DEG_15_HUDFloatingQuestMarkers()
 {
 	DEG_15_HUDFloatingQuestMarkers = real_41700000 * DEG_1_HUDFloatingQuestMarkers;
 }
-}   // namespace ns_init_DEG_15_HUDFloatingQuestMarkers
 
 // @f4 0x142a7a520
 namespace ns_init_DEG_1_HUDFloatingQuestMarkers {
@@ -1380,7 +1378,6 @@ float init_bhkConvert_fBS2HkScaleSC_HUDFloatingQuestMarkers()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDFloatingQuestMarkers
 
 // @f4 0x142a7a570
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDFloatingQuestMarkers {
 extern float DEG_15_HUDFloatingQuestMarkers;
 extern float fMaxAngleToConsiderForwardC_HUDFloatingQuestMarkers;
 
@@ -1388,7 +1385,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDFloatingQuestMarkers
 {
     fMaxAngleToConsiderForwardC_HUDFloatingQuestMarkers = DEG_15_HUDFloatingQuestMarkers;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDFloatingQuestMarkers
 
 // @f4 0x142a7a590
 namespace ns_init_Movement_Constants_fSmallAngleS_HUDFloatingQuestMarkers {
@@ -1428,7 +1424,6 @@ void init_bhkConvert_vBS2HkScaleSC_HUDFloatingQuestMarkers()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDFloatingQuestMarkers
 
 // @f4 0x142a7a600
-namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDFloatingQuestMarkers {
 extern float fHk2BSScaleSC_HUDFloatingQuestMarkers;
 extern float vHk2BSScaleSC_HUDFloatingQuestMarkers;
 extern float vHk2BSScaleSC_m128_f32_1_HUDFloatingQuestMarkers;
@@ -1440,7 +1435,6 @@ void init_bhkConvert_vHk2BSScaleSC_HUDFloatingQuestMarkers()
 	vHk2BSScaleSC_m128_f32_1_HUDFloatingQuestMarkers = fHk2BSScaleSC_HUDFloatingQuestMarkers;
 	vHk2BSScaleSC_m128_f32_2_HUDFloatingQuestMarkers = fHk2BSScaleSC_HUDFloatingQuestMarkers;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDFloatingQuestMarkers
 
 // @f4 0x142bc8d10
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDFloatingQuestMarkers {

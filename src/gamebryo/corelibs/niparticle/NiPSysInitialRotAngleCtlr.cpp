@@ -62,7 +62,6 @@ NiPSysInitialRotAngleCtlr* NiPSysInitialRotAngleCtlr::CreateClone(NiCloningProce
 }   // namespace ns_NiPSysInitialRotAngleCtlr_CreateClone
 
 // @f4 0x141c74020
-namespace ns_NiPSysInitialRotAngleCtlr_LoadBinary {
 void NiPSysModifierFloatCtlr_LoadBinary();
 
 void NiPSysInitialRotAngleCtlr_LoadBinary(void)
@@ -70,10 +69,8 @@ void NiPSysInitialRotAngleCtlr_LoadBinary(void)
     NiPSysModifierFloatCtlr_LoadBinary();
     return;
 }
-}   // namespace ns_NiPSysInitialRotAngleCtlr_LoadBinary
 
 // @f4 0x141c74030
-namespace ns_NiPSysInitialRotAngleCtlr_LinkObject {
 void NiPSysModifierFloatCtlr_LinkObject();
 
 void NiPSysInitialRotAngleCtlr_LinkObject(void)
@@ -81,10 +78,8 @@ void NiPSysInitialRotAngleCtlr_LinkObject(void)
     NiPSysModifierFloatCtlr_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysInitialRotAngleCtlr_LinkObject
 
 // @f4 0x141c74040
-namespace ns_NiPSysInitialRotAngleCtlr_RegisterStreamables {
 void NiPSysModifierFloatCtlr_RegisterStreamables();
 
 void NiPSysInitialRotAngleCtlr_RegisterStreamables(void)
@@ -92,10 +87,8 @@ void NiPSysInitialRotAngleCtlr_RegisterStreamables(void)
     NiPSysModifierFloatCtlr_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysInitialRotAngleCtlr_RegisterStreamables
 
 // @f4 0x141c74050
-namespace ns_NiPSysInitialRotAngleCtlr_SaveBinary {
 void NiPSysModifierFloatCtlr_SaveBinary();
 
 void NiPSysInitialRotAngleCtlr_SaveBinary(void)
@@ -103,10 +96,8 @@ void NiPSysInitialRotAngleCtlr_SaveBinary(void)
     NiPSysModifierFloatCtlr_SaveBinary();
     return;
 }
-}   // namespace ns_NiPSysInitialRotAngleCtlr_SaveBinary
 
 // @f4 0x141c74060
-namespace ns_NiPSysInitialRotAngleCtlr_IsEqual {
 void NiPSysModifierFloatCtlr_IsEqual();
 
 void NiPSysInitialRotAngleCtlr_IsEqual(void)
@@ -114,10 +105,8 @@ void NiPSysInitialRotAngleCtlr_IsEqual(void)
     NiPSysModifierFloatCtlr_IsEqual();
     return;
 }
-}   // namespace ns_NiPSysInitialRotAngleCtlr_IsEqual
 
 // @f4 0x141c74120
-namespace ns_NiPSysInitialRotAngleCtlr_ctor_char {
 extern const char NiPSysInitialRotAngleCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
 
@@ -127,10 +116,8 @@ DispatchObject* NiPSysInitialRotAngleCtlr_ctor_char(DispatchObject* self)
     self->dispatch = NiPSysInitialRotAngleCtlr_vftable;
     return self;
 }
-}   // namespace ns_NiPSysInitialRotAngleCtlr_ctor_char
 
 // @f4 0x141c74150
-namespace ns_NiPSysInitialRotAngleCtlr_ctor {
 extern const char NiPSysInitialRotAngleCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 
@@ -140,7 +127,6 @@ DispatchObject* NiPSysInitialRotAngleCtlr_ctor(DispatchObject* self)
     self->dispatch = NiPSysInitialRotAngleCtlr_vftable;
     return self;
 }
-}   // namespace ns_NiPSysInitialRotAngleCtlr_ctor
 
 // @f4 0x141c74180
 namespace ns_NiPSysInitialRotAngleCtlr_InterpTargetIsCorrectType {
@@ -260,7 +246,6 @@ void Object::NiPSysInitialRotAngleCtlr_SetTargetFloatValue(float a_value)
 }   // namespace ns_NiPSysInitialRotAngleCtlr_SetTargetFloatValue
 
 // @f4 0x141c74240
-namespace ns_CreateNS_NiPSysInitialRotAngleCtlr_Create {
 void NiPSysInitialRotAngleCtlr_CreateObject();
 
 void CreateNS_NiPSysInitialRotAngleCtlr_Create(void)
@@ -268,10 +253,8 @@ void CreateNS_NiPSysInitialRotAngleCtlr_Create(void)
     NiPSysInitialRotAngleCtlr_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysInitialRotAngleCtlr_Create
 
 // @f4 0x141c74250
-namespace ns_NiPSysInitialRotAngleCtlr_dtor {
 void NiPSysModifierCtlr_dtor();
 
 void NiPSysInitialRotAngleCtlr_dtor(void)
@@ -279,10 +262,8 @@ void NiPSysInitialRotAngleCtlr_dtor(void)
     NiPSysModifierCtlr_dtor();
     return;
 }
-}   // namespace ns_NiPSysInitialRotAngleCtlr_dtor
 
 // @f4 0x141c74260
-namespace ns_NiPSysInitialRotAngleCtlr_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -302,7 +283,6 @@ void* NiPSysInitialRotAngleCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysInitialRotAngleCtlr_scalar_deleting_dtor
 
 // @f4 0x141c742d0
 namespace ns_NiPSysInitialRotAngleCtlr_GetRTTI {
@@ -336,7 +316,6 @@ void NiPSysRotationModifier_SetInitialRotAngle(Self* self, float value)
 }   // namespace ns_NiPSysRotationModifier_SetInitialRotAngle
 
 // @f4 0x142af3860
-namespace ns_init_NiPSysInitialRotAngleCtlr_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysInitialRotAngleCtlr_ms_RTTI;
@@ -348,4 +327,3 @@ void init_NiPSysInitialRotAngleCtlr_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysInitialRotAngleCtlr_ms_RTTI, "NiPSysInitialRotAngleCtlr", &NiPSysModifierFloatCtlr_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysInitialRotAngleCtlr_ms_RTTI

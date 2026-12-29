@@ -30,7 +30,6 @@ bool AreDirectionsCloseEnough(const float direction1, const float direction2)
 }   // namespace ns_AreDirectionsCloseEnough
 
 // @f4 0x1416ec020
-namespace ns_AreDirectionsAligned {
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInformation;
 
 bool AreDirectionsAligned(float angle, float reference)
@@ -49,7 +48,6 @@ bool AreDirectionsAligned(float angle, float reference)
     }
     return fabsf(difference) < fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInformation;
 }
-}   // namespace ns_AreDirectionsAligned
 
 // @f4 0x1416ec720
 namespace ns_ArrayPartitionRecursive_AnimationSpeedInformationTypes {

@@ -43,7 +43,6 @@ Scaleform::Render::Cxform::Cxform()
 }   // namespace ns_Scaleform_Render_Cxform_ctor
 
 // @f4 0x1421ad9c0
-namespace ns_Scaleform_Render_Cxform_operator_eq {
 uint8_t Scaleform_Render_Cxform_operator_eq(float *argument1,float *argument2)
 {
   if (((((*argument1 == *argument2) && (argument1[1] == argument2[1])) && (argument1[2] == argument2[2])) &&
@@ -53,7 +52,6 @@ uint8_t Scaleform_Render_Cxform_operator_eq(float *argument1,float *argument2)
   }
   return 0;
 }
-}   // namespace ns_Scaleform_Render_Cxform_operator_eq
 
 // @f4 0x1421ada30
 namespace ns_Scaleform_Render_Cxform_operator_ne {
@@ -271,7 +269,6 @@ int Scaleform_Render_Cxform_GetAsFloat2x4Aligned_NonOpt(Object* __restrict apArg
 }   // namespace ns_Scaleform_Render_Cxform_GetAsFloat2x4Aligned_NonOpt
 
 // @f4 0x1421adbd0
-namespace ns_Scaleform_Render_Cxform_IsIdentity {
 extern float real_3f800000;
 
 uint8_t Scaleform_Render_Cxform_IsIdentity(float *self)
@@ -283,10 +280,8 @@ uint8_t Scaleform_Render_Cxform_IsIdentity(float *self)
   }
   return 0;
 }
-}   // namespace ns_Scaleform_Render_Cxform_IsIdentity
 
 // @f4 0x1421adc40
-namespace ns_Scaleform_Render_Cxform_Normalize {
 extern __m128 tffinv;
 
 void Scaleform_Render_Cxform_Normalize(uint8_t* object)
@@ -294,7 +289,6 @@ void Scaleform_Render_Cxform_Normalize(uint8_t* object)
     __m128* field = (__m128*)(object + 0x10);
     *field = _mm_mul_ps(*field, tffinv);
 }
-}   // namespace ns_Scaleform_Render_Cxform_Normalize
 
 // @f4 0x1421adc50
 namespace ns_Scaleform_Render_Cxform_Normalize_NonOpt {
@@ -463,7 +457,6 @@ void Scaleform_Render_Cxform_SetToAppend(Matrix4* result, const Matrix4* a, cons
 }   // namespace ns_Scaleform_Render_Cxform_SetToAppend
 
 // @f4 0x1421adda0
-namespace ns_Scaleform_Render_Cxform_SetToAppend_NonOpt {
 void Scaleform_Render_Cxform_SetToAppend_NonOpt(float *self,float *c0,float *c1)
 {
   self[4] = c0[4] * *c1 + c1[4];
@@ -476,7 +469,6 @@ void Scaleform_Render_Cxform_SetToAppend_NonOpt(float *self,float *c0,float *c1)
   self[3] = c0[3] * c1[3];
   return;
 }
-}   // namespace ns_Scaleform_Render_Cxform_SetToAppend_NonOpt
 
 // @f4 0x1421ade40
 namespace ns_Scaleform_Render_Cxform_Transform {

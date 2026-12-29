@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142aef5a0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSDynamicTriShape {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSDynamicTriShape;
@@ -19,10 +18,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSDynamicTriShape()
 
     ISQRT_ADDITIVE_CONSTANT_BSDynamicTriShape = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSDynamicTriShape
 
 // @f4 0x142aef5c0
-namespace ns_init_ISQRT_FACTOR_BSDynamicTriShape {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -40,4 +37,3 @@ void init_ISQRT_FACTOR_BSDynamicTriShape()
 
     ISQRT_FACTOR_BSDynamicTriShape = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_BSDynamicTriShape

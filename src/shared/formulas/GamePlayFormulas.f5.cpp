@@ -220,11 +220,9 @@ SettingT<GameSettingCollection> fConeProjectileForceBase("fConeProjectileForceBa
 }   // namespace ns_init_fConeProjectileForceBase
 
 // @f4 0x142a2aba0
-namespace ns_init_fConeProjectileForceMult {
 // src: PC_PDB_2019 0x142a2aba0: fConeProjectileForceMult. One definition, two functions: its dynamic initializer 0x142a2aba0 and its atexit
 // destructor 0x142b9ecf0.
 SettingT<GameSettingCollection> fConeProjectileForceMult("fConeProjectileForceMult", 1.0f);
-}   // namespace ns_init_fConeProjectileForceMult
 
 // @f4 0x142a2ac10
 namespace ns_init_fConeProjectileForceMultAngular {
@@ -444,11 +442,9 @@ SettingT<GameSettingCollection> fDiffMultEffectDuration_H("fDiffMultEffectDurati
 }   // namespace ns_init_fDiffMultEffectDuration_H
 
 // @f4 0x142a2b9a0
-namespace ns_init_fDiffMultEffectDuration_N {
 // src: PC_PDB_2019 0x142a2b9a0: fDiffMultEffectDuration_N. One definition, two functions: its dynamic initializer 0x142a2b9a0 and its atexit
 // destructor 0x142b9f4f0.
 SettingT<GameSettingCollection> fDiffMultEffectDuration_N("fDiffMultEffectDuration_N", 1.0f);
-}   // namespace ns_init_fDiffMultEffectDuration_N
 
 // @f4 0x142a2ba10
 namespace ns_init_fDiffMultEffectDuration_SV {
@@ -668,11 +664,9 @@ SettingT<GameSettingCollection> fDiffMultLegendaryChance_VE("fDiffMultLegendaryC
 }   // namespace ns_init_fDiffMultLegendaryChance_VE
 
 // @f4 0x142a2c7a0
-namespace ns_init_fDiffMultLegendaryChance_VH {
 // src: PC_PDB_2019 0x142a2c7a0: fDiffMultLegendaryChance_VH. One definition, two functions: its dynamic initializer 0x142a2c7a0 and its atexit
 // destructor 0x142b9fcf0.
 SettingT<GameSettingCollection> fDiffMultLegendaryChance_VH("fDiffMultLegendaryChance_VH", 10.0f);
-}   // namespace ns_init_fDiffMultLegendaryChance_VH
 
 // @f4 0x142a2c810
 namespace ns_init_fDiffMultLegendaryRarity_E {
@@ -892,11 +886,9 @@ SettingT<GameSettingCollection> fExplosionDecalMinObjectSize("fExplosionDecalMin
 }   // namespace ns_init_fExplosionDecalMinObjectSize
 
 // @f4 0x142a2d610
-namespace ns_init_fExplosionForceClutterUpBias {
 // src: PC_PDB_2019 0x142a2d610: fExplosionForceClutterUpBias. One definition, two functions: its dynamic initializer 0x142a2d610 and its atexit
 // destructor 0x142ba0530.
 SettingT<GameSettingCollection> fExplosionForceClutterUpBias("fExplosionForceClutterUpBias", 0.5f);
-}   // namespace ns_init_fExplosionForceClutterUpBias
 
 // @f4 0x142a2d680
 namespace ns_init_fExplosionForceKnockdownMinimum {
@@ -1116,11 +1108,9 @@ SettingT<GameSettingCollection> fHackingExperienceBase("fHackingExperienceBase",
 }   // namespace ns_init_fHackingExperienceBase
 
 // @f4 0x142a2e410
-namespace ns_init_fHazardDropMaxDistance {
 // src: PC_PDB_2019 0x142a2e410: fHazardDropMaxDistance. One definition, two functions: its dynamic initializer 0x142a2e410 and its atexit
 // destructor 0x142ba0d30.
 SettingT<GameSettingCollection> fHazardDropMaxDistance("fHazardDropMaxDistance", 1024.0f);
-}   // namespace ns_init_fHazardDropMaxDistance
 
 // @f4 0x142a2e480
 namespace ns_init_fHorseMountOffsetX {
@@ -1340,11 +1330,9 @@ SettingT<GameSettingCollection> fLockpickBreakAdept("fLockpickBreakAdept", 0.75f
 }   // namespace ns_init_fLockpickBreakAdept
 
 // @f4 0x142a2f210
-namespace ns_init_fLockpickBreakApprentice {
 // src: PC_PDB_2019 0x142a2f210: fLockpickBreakApprentice. One definition, two functions: its dynamic initializer 0x142a2f210 and its atexit
 // destructor 0x142ba1530.
 SettingT<GameSettingCollection> fLockpickBreakApprentice("fLockpickBreakApprentice", 1.0f);
-}   // namespace ns_init_fLockpickBreakApprentice
 
 // @f4 0x142a2f280
 namespace ns_init_fLockpickBreakExpert {
@@ -1564,7 +1552,6 @@ SettingT<GameSettingCollection> fNecksUnderwaterThreshold("fNeckUnderwaterThresh
 }   // namespace ns_init_fNecksUnderwaterThreshold
 
 // @f4 0x142a300a0
-namespace ns_init_PowerArmor_fNewBatteryCapacity {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -1582,7 +1569,6 @@ void RegisterGameSetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_PowerArmor_fNewBatteryCapacity);
 }
-}   // namespace ns_init_PowerArmor_fNewBatteryCapacity
 
 // @f4 0x142a30110
 namespace ns_init_fObjectHitH2HReach {
@@ -1802,11 +1788,9 @@ SettingT<GameSettingCollection> fPersBullyEner("fPersBullyEner", 1.0f);
 }   // namespace ns_init_fPersBullyEner
 
 // @f4 0x142a313e0
-namespace ns_init_fPersBullyIntel {
 // src: PC_PDB_2019 0x142a313e0: fPersBullyIntel. One definition, two functions: its dynamic initializer 0x142a313e0 and its atexit
 // destructor 0x142ba2870.
 SettingT<GameSettingCollection> fPersBullyIntel("fPersBullyIntel", -1.0f);
-}   // namespace ns_init_fPersBullyIntel
 
 // @f4 0x142a316f0
 namespace ns_init_fPersJokeEner {
@@ -2026,11 +2010,9 @@ SettingT<GameSettingCollection> fPlayerMaxBlockResistance("fPlayerMaxBlockResist
 }   // namespace ns_init_fPlayerMaxBlockResistance
 
 // @f4 0x142a324f0
-namespace ns_init_fPotionGoldValueMult {
 // src: PC_PDB_2019 0x142a324f0: fPotionGoldValueMult. One definition, two functions: its dynamic initializer 0x142a324f0 and its atexit
 // destructor 0x142ba3230.
 SettingT<GameSettingCollection> fPotionGoldValueMult("fPotionGoldValueMult", 1.0f);
-}   // namespace ns_init_fPotionGoldValueMult
 
 // @f4 0x142a32560
 namespace ns_init_fPotionMortPestleMult {
@@ -2308,11 +2290,9 @@ SettingT<GameSettingCollection> fRumbleBlockStrength("fRumbleBlockStrength", 0.5
 }   // namespace ns_init_fRumbleBlockStrength
 
 // @f4 0x142a33360
-namespace ns_init_fRumbleBlockTime {
 // src: PC_PDB_2019 0x142a33360: fRumbleBlockTime. One definition, two functions: its dynamic initializer 0x142a33360 and its atexit
 // destructor 0x142ba3a70.
 SettingT<GameSettingCollection> fRumbleBlockTime("fRumbleBlockTime", 0.3f);
-}   // namespace ns_init_fRumbleBlockTime
 
 // @f4 0x142a333d0
 namespace ns_init_fRumbleHitBlockedStrength {
@@ -2532,11 +2512,9 @@ SettingT<GameSettingCollection> fSprintActionPointsDrainMult("fSprintActionPoint
 }   // namespace ns_init_fSprintActionPointsDrainMult
 
 // @f4 0x142a342f0
-namespace ns_init_fSprintActionPointsEndBase {
 // src: PC_PDB_2019 0x142a342f0: fSprintActionPointsEndBase. One definition, two functions: its dynamic initializer 0x142a342f0 and its atexit
 // destructor 0x142ba4330.
 SettingT<GameSettingCollection> fSprintActionPointsEndBase("fSprintActionPointsEndBase", 1.0f);
-}   // namespace ns_init_fSprintActionPointsEndBase
 
 // @f4 0x142a34360
 namespace ns_init_fSprintActionPointsEndMult {
@@ -2756,11 +2734,9 @@ SettingT<GameSettingCollection> fZKeyComplexHelperWeightMin("fZKeyComplexHelperW
 }   // namespace ns_init_fZKeyComplexHelperWeightMin
 
 // @f4 0x142a35400
-namespace ns_init_fZKeyHeavyWeight {
 // src: PC_PDB_2019 0x142a35400: fZKeyHeavyWeight. One definition, two functions: its dynamic initializer 0x142a35400 and its atexit
 // destructor 0x142ba4cf0.
 SettingT<GameSettingCollection> fZKeyHeavyWeight("fZKeyHeavyWeight", 75.0f);
-}   // namespace ns_init_fZKeyHeavyWeight
 
 // @f4 0x142a35470
 namespace ns_init_fZKeyMaxContactDistance {

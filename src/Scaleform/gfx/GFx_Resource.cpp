@@ -9,7 +9,6 @@
 #include "shared/RefCounted.h"
 
 // @f4 0x142126560
-namespace ns_Scaleform_HashSet_Add_ResourceWeakLib {
 uint64_t Scaleform_GFx_ResourceWeakLib_ResourceNode_HashOp_operator_call(void*, void*);
 void Scaleform_HashSetBase_add_ResourceWeakLib(void*, void*, void*, uint64_t);
 
@@ -22,7 +21,6 @@ void Scaleform_HashSet_Add_ResourceWeakLib(void* apArg1, void* apArg2)
     }
     return Scaleform_HashSetBase_add_ResourceWeakLib(apArg1, apArg1, apArg2, result);
 }
-}   // namespace ns_Scaleform_HashSet_Add_ResourceWeakLib
 
 // @f4 0x1421265a0
 namespace ns_Scaleform_HashSetBase_Add_ResourceWeakLib {
@@ -2833,13 +2831,11 @@ void* Scaleform_GFx_ResourceWeakLib_scalar_deleting_dtor(void* apArg1, int apArg
 }   // namespace ns_Scaleform_GFx_ResourceWeakLib_scalar_deleting_dtor
 
 // @f4 0x1421281b0
-namespace ns_Scaleform_GFx_Resource_AddRef {
 
 int Scaleform_GFx_Resource_AddRef(RefCounted* object)
 {
     return _InterlockedIncrement(&object->refCount) - 1;
 }
-}   // namespace ns_Scaleform_GFx_Resource_AddRef
 
 // @f4 0x1421281c0
 namespace ns_Scaleform_GFx_Resource_AddRef_NotZero {
@@ -3363,7 +3359,6 @@ uint64_t Scaleform_GFx_ResourceLib_ResourceSlot_GetError(UnkObject* obj)
 }   // namespace ns_Scaleform_GFx_ResourceLib_ResourceSlot_GetError
 
 // @f4 0x142128870
-namespace ns_Scaleform_GFx_ResourceFileInfo_GetHashCode {
 extern uint64_t Scaleform_String_BernsteinHashFunction(uint64_t, uint64_t, uint64_t);
 
 uint64_t Scaleform_GFx_ResourceFileInfo_GetHashCode(int64_t self)
@@ -3375,7 +3370,6 @@ uint64_t Scaleform_GFx_ResourceFileInfo_GetHashCode(int64_t self)
   bernsteinHashFunction = Scaleform_String_BernsteinHashFunction((uint64_t)((int64_t)value2 + 0xc), (uint64_t)(*value2 & 0x7fffffffffffffff), (uint64_t)(0x1505));
   return bernsteinHashFunction ^ (int64_t)*(int *)(self + 0x10);
 }
-}   // namespace ns_Scaleform_GFx_ResourceFileInfo_GetHashCode
 
 // @f4 0x142128bd0
 namespace ns_Scaleform_GFx_ResourceWeakLib_IsPinned {
@@ -3562,7 +3556,6 @@ bool Scaleform::GFx::ResourceLib::ResourceSlot::IsResolved() const
 }   // namespace ns_Scaleform_GFx_ResourceLib_ResourceSlot_IsResolved
 
 // @f4 0x142128d60
-namespace ns_Scaleform_ArrayBase_PushBack_Resource {
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Resource(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_ArrayBase_PushBack_Resource(int64_t *self,int64_t *val)
@@ -3581,10 +3574,8 @@ _InterlockedExchangeAdd((long *)(value1), 1);
   }
   return;
 }
-}   // namespace ns_Scaleform_ArrayBase_PushBack_Resource
 
 // @f4 0x142128dc0
-namespace ns_Scaleform_ArrayData_PushBack_Resource {
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Resource(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_ArrayData_PushBack_Resource(int64_t *self,int64_t *val)
@@ -3603,7 +3594,6 @@ _InterlockedExchangeAdd((long *)(value1), 1);
   }
   return;
 }
-}   // namespace ns_Scaleform_ArrayData_PushBack_Resource
 
 // @f4 0x142128e20
 namespace ns_Scaleform_GFx_Resource_Release {

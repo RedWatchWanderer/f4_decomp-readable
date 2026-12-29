@@ -42,7 +42,6 @@ uint64_t UIBlurManager_dtor(uint64_t self)
 }   // namespace ns_UIBlurManager_dtor
 
 // @f4 0x1412b8360
-namespace ns_UIBlurManager_ProcessEvent_DefaultObjectsReadyEvent {
 char* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -53,7 +52,6 @@ uint32_t UIBlurManager_ProcessEvent(char* self)
     *reinterpret_cast<char**>((self + 0x18)) = v2;
     return 0;
 }
-}   // namespace ns_UIBlurManager_ProcessEvent_DefaultObjectsReadyEvent
 
 // @f4 0x1412b8390
 namespace ns_UIBlurManager_ProcessEvent_BlurEvent {
@@ -229,7 +227,6 @@ void BSTSingletonSDM_InitSDM_BlurEvent(void* apArg1)
 }   // namespace ns_BSTSingletonSDM_InitSDM_BlurEvent
 
 // @f4 0x1412b85a0
-namespace ns_BSTSingletonSDMBase_InitSDM_BlurEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BlurEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BlurEvent;
 void* BSTGlobalEvent_EventSource_BlurEvent_ctor(void*, void*);
@@ -241,7 +238,6 @@ void BSTSingletonSDMBase_InitSDM_BlurEvent(void* apArg1)
         BSTSingletonSDMBase_pinstanceS_BlurEvent = BSTGlobalEvent_EventSource_BlurEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BlurEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_BlurEvent
 
 // @f4 0x1412b85d0
 namespace ns_IsInArray_BlurEvent_ArrayEqualFunctor {
@@ -556,7 +552,6 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_BlurEvent_scalar_
 }   // namespace ns_BSTGlobalEvent_EventSource_BlurEvent_scalar_deleting_dtor
 
 // @f4 0x1412b8c10
-namespace ns_UIBlurManager_scalar_deleting_dtor {
 class UIBlurManager;
 struct MemoryManager;
 
@@ -578,7 +573,6 @@ UIBlurManager* UIBlurManager_scalar_deleting_dtor(UIBlurManager* manager, uint32
     }
     return manager;
 }
-}   // namespace ns_UIBlurManager_scalar_deleting_dtor
 
 // @f4 0x1412b8c70
 namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_Add {

@@ -262,7 +262,6 @@ void ActorEquipManager_UnequipItem(unsigned __int64 auiArg0, unsigned __int64 au
 }   // namespace ns_ActorEquipManager_UnequipItem
 
 // @f4 0x140e1c650
-namespace ns_ActorEquipManager_UnequipItems {
 extern "C" void BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_3a54c598(void* self, void* args);
 
 extern "C" void ActorEquipManager_UnequipItems(void* self, void* apActor, void* arEquippedItemArray, uint8_t abQueueEquip)
@@ -273,7 +272,6 @@ extern "C" void ActorEquipManager_UnequipItems(void* self, void* apActor, void* 
     args[2] = &abQueueEquip;
     BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_3a54c598(arEquippedItemArray, args);
 }
-}   // namespace ns_ActorEquipManager_UnequipItems
 
 // @f4 0x140e1cbc0
 namespace ns_ActorEquipManager_ToggleEquipSpell {
@@ -1200,7 +1198,6 @@ int ActorEquipManager_lambda_78001456_operator_call(Target** slot)
 }   // namespace ns_ActorEquipManager_lambda_78001456_operator_call
 
 // @f4 0x140e1d3a0
-namespace ns_ActorEquipManager_lambda_3de4ed3c_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
@@ -1210,7 +1207,6 @@ int ActorEquipManager_lambda_3de4ed3c_operator_call(Target** slot)
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_ActorEquipManager_lambda_3de4ed3c_operator_call
 
 // @f4 0x140e1d410
 namespace ns_ActorEquipManager_lambda_cc268e97_operator_call {
@@ -1531,7 +1527,6 @@ bool ActorEquipManager_lambda_6bb8fcea_operator_call(unsigned int* apValue, void
 }   // namespace ns_ActorEquipManager_lambda_6bb8fcea_operator_call
 
 // @f4 0x140e1d9b0
-namespace ns_ActorEquipManager_lambda_657411ee_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -1541,7 +1536,6 @@ bool ActorEquipManager_lambda_657411ee_operator_call(unsigned int* apValue, void
 		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_ActorEquipManager_lambda_657411ee_operator_call
 
 // @f4 0x140e1da30
 namespace ns_ActorEquipManager_lambda_84eab142_operator_call {
@@ -1608,7 +1602,6 @@ bool ActorEquipManager_lambda_0d679f4f_operator_call(void*, void** handle)
 }   // namespace ns_ActorEquipManager_lambda_0d679f4f_operator_call
 
 // @f4 0x140e1dc00
-namespace ns_ActorEquipManager_lambda_0d679f4f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -1617,7 +1610,6 @@ bool ActorEquipManager_lambda_0d679f4f_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_ActorEquipManager_lambda_0d679f4f_helper_func_cdecl
 
 // @f4 0x140e1dc50
 namespace ns_ActorEquipManager_lambda_3fd66d13_operator_call {
@@ -1680,7 +1672,6 @@ bool ActorEquipManager_lambda_90722ac7_operator_call(void* context, ManagedObjec
 }   // namespace ns_ActorEquipManager_lambda_90722ac7_operator_call
 
 // @f4 0x140e1dd90
-namespace ns_ActorEquipManager_lambda_90722ac7_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1697,7 +1688,6 @@ bool ActorEquipManager_lambda_90722ac7_helper_func_cdecl(ManagedObject* const& o
     }
     return true;
 }
-}   // namespace ns_ActorEquipManager_lambda_90722ac7_helper_func_cdecl
 
 // @f4 0x140e1ddf0
 namespace ns_ActorEquipManager_lambda_b258a645_operator_call {
@@ -1738,7 +1728,6 @@ bool ActorEquipManager_lambda_2c431e29_operator_call(void*, void** handle)
 }   // namespace ns_ActorEquipManager_lambda_2c431e29_operator_call
 
 // @f4 0x140e1de60
-namespace ns_ActorEquipManager_lambda_2c431e29_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -1747,7 +1736,6 @@ bool ActorEquipManager_lambda_2c431e29_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, apArg);
 	return true;
 }
-}   // namespace ns_ActorEquipManager_lambda_2c431e29_helper_func_cdecl
 
 // @f4 0x140e1deb0
 namespace ns_ActorEquipManager_lambda_b97f6098_operator_call {
@@ -2106,7 +2094,6 @@ int Closure::ActorEquipManager_lambda_910ab8cb_operator_call(Event* event)
 }   // namespace ns_ActorEquipManager_lambda_910ab8cb_operator_call
 
 // @f4 0x140e1e270
-namespace ns_ActorEquipManager_lambda_59e4fc32_operator_call {
 extern void* pPlayer_2;
 void PlayerCharacter_AddLastOneHandItem(void*);
 
@@ -2115,7 +2102,6 @@ int ActorEquipManager_lambda_59e4fc32_operator_call()
     PlayerCharacter_AddLastOneHandItem(pPlayer_2);
     return 1;
 }
-}   // namespace ns_ActorEquipManager_lambda_59e4fc32_operator_call
 
 // @f4 0x140e1e290
 namespace ns_ActorEquipManager_lambda_59e4fc32_helper_func_cdecl {
@@ -2359,7 +2345,6 @@ int Array::BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_3a54c598(c
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_3a54c598
 
 // @f4 0x140e1f3a0
-namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_55d3c39f {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_b46c7991_lambda_5a997000(void* element, void* first, void* second);
 
@@ -2373,7 +2358,6 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_55d3c39f(PointerL
     }
     return result;
 }
-}   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_55d3c39f
 
 // @f4 0x140e1f420
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_59e4fc32 {
@@ -3714,7 +3698,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorEquipManager
 
 // @f4 0x142aa7430
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorEquipManager {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -3722,7 +3705,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorEquipManager
 
 // @f4 0x142aa7440
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ActorEquipManager {
@@ -3765,7 +3747,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ActorEq
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ActorEquipManager
 
 // @f4 0x142aa74b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorEquipManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorEquipManager();
 void atexit_atonexit(void (*cleanup)());
 
@@ -3774,7 +3755,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorEquipMana
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorEquipManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorEquipManager
 
 // @f4 0x142aa74c0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_ActorEquipManager {
@@ -3813,7 +3793,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ActorEquipManage
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ActorEquipManager
 
 // @f4 0x142aa74f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ActorEquipManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ActorEquipManager();
 void atexit_atonexit(void (*cleanup)());
 
@@ -3822,7 +3801,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ActorEquipManag
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ActorEquipManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ActorEquipManager
 
 // @f4 0x142aa7500
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ActorEquipManager {
@@ -3860,7 +3838,6 @@ void init_DEG_1_ActorEquipManager()
 }   // namespace ns_init_DEG_1_ActorEquipManager
 
 // @f4 0x142aa7550
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorEquipManager {
 extern unsigned char EmptyIdentifierSC_ActorEquipManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3868,7 +3845,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActorEquipManager()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ActorEquipManager, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorEquipManager
 
 // @f4 0x142aa7560
 namespace ns_init_EquipLock {
@@ -3904,7 +3880,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorEquipManager()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorEquipManager
 
 // @f4 0x142aa75b0
-namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ActorEquipManager {
 extern float DEG_15_ActorEquipManager;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_ActorEquipManager;
 
@@ -3912,7 +3887,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 {
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_ActorEquipManager = DEG_15_ActorEquipManager;
 }
-}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ActorEquipManager
 
 // @f4 0x142aa75d0
 namespace ns_init_Movement_Constants_fSmallAngleS_ActorEquipManager {
@@ -3952,7 +3926,6 @@ void init_bhkConvert_vBS2HkScaleSC_ActorEquipManager()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ActorEquipManager
 
 // @f4 0x142aa7640
-namespace ns_init_bhkConvert_vHk2BSScaleSC_ActorEquipManager {
 extern float fHk2BSScaleSC_ActorEquipManager;
 extern NiPoint3 vHk2BSScaleSC_ActorEquipManager;
 
@@ -3964,7 +3937,6 @@ void init_bhkConvert_vHk2BSScaleSC_ActorEquipManager()
     vHk2BSScaleSC_ActorEquipManager.y = value;
     vHk2BSScaleSC_ActorEquipManager.z = value;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ActorEquipManager
 
 // @f4 0x142bdf020
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorEquipManager {
@@ -4003,13 +3975,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Actor
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ActorEquipManager
 
 // @f4 0x142bdf0a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorEquipManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorEquipManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorEquipManager
 
 // @f4 0x142bdf0b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_ActorEquipManager {
@@ -4039,13 +4009,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ActorEquipMana
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ActorEquipManager
 
 // @f4 0x142bdf0e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ActorEquipManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ActorEquipManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ActorEquipManager
 
 // @f4 0x142bdf0f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ActorEquipManager {

@@ -2189,7 +2189,6 @@ template class function<void (BSPlatform::BNetResult, unsigned __int64, const ch
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_ctor_BSBethesdaPlatform
 
 // @f4 0x142578d30
-namespace ns_std_map_ctor_uint64 {
 void* std_Tree_alloc_Buyheadnode_uint64(void*);
 
 void* std_map_ctor_uint64(void* apArg1)
@@ -2200,7 +2199,6 @@ void* std_map_ctor_uint64(void* apArg1)
     *(void**)apArg1 = result;
     return apArg1;
 }
-}   // namespace ns_std_map_ctor_uint64
 
 // @f4 0x142578d80
 namespace ns_bnet_BNetErrorResult_ctor_BSBethesdaPlatform {
@@ -2509,7 +2507,6 @@ void bnet_detail_Optional_bnet_ServerInfo_Protocol_dtor(StandInStruct* obj)
 }   // namespace ns_bnet_detail_Optional_bnet_ServerInfo_Protocol_dtor
 
 // @f4 0x142579150
-namespace ns_bnet_UniquePtr_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_dtor {
 void bnet_UniquePtr_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -2517,7 +2514,6 @@ void bnet_UniquePtr_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_dtor(Cal
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_dtor
 
 // @f4 0x142579190
 namespace ns_bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_dtor {
@@ -3410,7 +3406,6 @@ namespace BSPlatform
 }   // namespace ns_BSPlatform_BSBizIntEventManager_dtor
 
 // @f4 0x1425799b0
-namespace ns_bnet_BaseCallback_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -3421,7 +3416,6 @@ void bnet_BaseCallback_dtor(void* self)
 {
     *(void**)self = bnet_BaseCallback_vftable;
 }
-}   // namespace ns_bnet_BaseCallback_dtor
 
 // @f4 0x1425799c0
 namespace ns_bnet_ServerInfo_dtor {
@@ -3938,7 +3932,6 @@ void* BSPlatform_BSCreationClubManager_scalar_deleting_dtor(void* apArg1, int ap
 }   // namespace ns_BSPlatform_BSCreationClubManager_scalar_deleting_dtor
 
 // @f4 0x14257a0a0
-namespace ns_BSPlatform_BSModsManager_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -3958,7 +3951,6 @@ void* BSPlatform_BSModsManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSPlatform_BSModsManager_scalar_deleting_dtor
 
 // @f4 0x14257a100
 namespace ns_BSPlatform_BSTerminatedCallback_scalar_deleting_dtor {
@@ -4392,12 +4384,10 @@ void bnet_impl_FixedVector_ClearStaticBuffer_int()
 }   // namespace ns_bnet_impl_FixedVector_ClearStaticBuffer_int
 
 // @f4 0x14257aa00
-namespace ns_bnet_impl_FixedVector_ClearStaticBuffer_uint64 {
 // Does nothing (an empty override or callback).
 void bnet_impl_FixedVector_ClearStaticBuffer_uint64()
 {
 }
-}   // namespace ns_bnet_impl_FixedVector_ClearStaticBuffer_uint64
 
 // @f4 0x14257aa10
 namespace ns_bnet_CallbackWrapper_Clone_BNetErrorResult {
@@ -6792,7 +6782,6 @@ void bnet_UniquePtr_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_reset(Ca
 }   // namespace ns_bnet_UniquePtr_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_reset
 
 // @f4 0x14257ca40
-namespace ns_bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_reset {
 void bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -6800,7 +6789,6 @@ void bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_reset(Cal
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_reset
 
 // @f4 0x14257ca80
 namespace ns_bnet_UniquePtr_reset_BNetErrorResult {
@@ -6885,7 +6873,6 @@ void init_DEG_135_BSBethesdaPlatform()
 }   // namespace ns_init_DEG_135_BSBethesdaPlatform
 
 // @f4 0x142b411f0
-namespace ns_init_DEG_150_BSBethesdaPlatform {
 extern float DEG_1_BSBethesdaPlatform;
 extern float DEG_150_BSBethesdaPlatform;
 
@@ -6894,7 +6881,6 @@ void init_DEG_150_BSBethesdaPlatform()
 {
     DEG_150_BSBethesdaPlatform = DEG_1_BSBethesdaPlatform * 150.0f;
 }
-}   // namespace ns_init_DEG_150_BSBethesdaPlatform
 
 // @f4 0x142b41210
 namespace ns_init_DEG_15_BSBethesdaPlatform {
@@ -6980,7 +6966,6 @@ void init_DEG_45_BSBethesdaPlatform()
 }   // namespace ns_init_DEG_45_BSBethesdaPlatform
 
 // @f4 0x142b412f0
-namespace ns_init_DEG_5_BSBethesdaPlatform {
 extern float DEG_1_BSBethesdaPlatform;
 extern float DEG_5_BSBethesdaPlatform;
 
@@ -6989,7 +6974,6 @@ void init_DEG_5_BSBethesdaPlatform()
 {
     DEG_5_BSBethesdaPlatform = DEG_1_BSBethesdaPlatform * 5.0f;
 }
-}   // namespace ns_init_DEG_5_BSBethesdaPlatform
 
 // @f4 0x142b41310
 namespace ns_init_DEG_60_BSBethesdaPlatform {

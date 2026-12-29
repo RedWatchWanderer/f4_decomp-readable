@@ -1438,12 +1438,10 @@ void BSTArray_DestructItems_QuickContainerStateRequiresUpdate()
 }   // namespace ns_BSTArray_DestructItems_QuickContainerStateRequiresUpdate
 
 // @f4 0x140aa1b30
-namespace ns_BSTArray_DestructItems_BSTEventSink_RolloverSuppressedEvent {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSTEventSink_RolloverSuppressedEvent()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_BSTEventSink_RolloverSuppressedEvent
 
 // @f4 0x140aa1b40
 namespace ns_BSTArray_DestructItems_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_HUDQuickContainerDataModel {
@@ -5070,7 +5068,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_IsPipboyActiveEvent(void* storage,
 }   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_IsPipboyActiveEvent
 
 // @f4 0x140aa58e0
-namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_RolloverSuppressedEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_RolloverSuppressedEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5084,7 +5081,6 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_RolloverSuppressedEvent(void* stor
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_RolloverSuppressedEvent
 
 // @f4 0x140aa5940
 namespace ns_BSTArray_RemoveFast_BSTEventSink_BlockPipboyOpeningEvent {
@@ -6419,7 +6415,6 @@ void init_DEG_15_HUDQuickContainerDataModel()
 }   // namespace ns_init_DEG_15_HUDQuickContainerDataModel
 
 // @f4 0x142a80b90
-namespace ns_init_DEG_1_HUDQuickContainerDataModel {
 extern float DEG_TO_RAD_HUDQuickContainerDataModel;
 extern float DEG_1_HUDQuickContainerDataModel;
 
@@ -6427,7 +6422,6 @@ void init_DEG_1_HUDQuickContainerDataModel()
 {
     DEG_1_HUDQuickContainerDataModel = DEG_TO_RAD_HUDQuickContainerDataModel;
 }
-}   // namespace ns_init_DEG_1_HUDQuickContainerDataModel
 
 // @f4 0x142a80bb0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDQuickContainerDataModel {
@@ -6641,13 +6635,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickCon
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickContainerDataModel
 
 // @f4 0x142bcab00
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuickContainerDataModel {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuickContainerDataModel()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuickContainerDataModel
 
 // @f4 0x142bcab10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_HUDQuickContainerDataModel {

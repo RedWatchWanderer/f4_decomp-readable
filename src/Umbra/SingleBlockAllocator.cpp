@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x1428a31b0
-namespace ns_Umbra_SingleBlockAllocator_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -16,7 +15,6 @@ void Umbra_SingleBlockAllocator_dtor(void* self)
 {
     *(void**)self = Umbra_Allocator_vftable;
 }
-}   // namespace ns_Umbra_SingleBlockAllocator_dtor
 
 // @f4 0x1428a3480
 namespace ns_Umbra_SingleBlockAllocator_allocate {

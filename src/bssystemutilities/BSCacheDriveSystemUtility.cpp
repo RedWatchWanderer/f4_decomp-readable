@@ -9,7 +9,6 @@
 #include <stdlib.h>
 
 // @f4 0x14292d320
-namespace ns_BSCacheDriveSystemUtility_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -20,7 +19,6 @@ void BSCacheDriveSystemUtility_dtor(void* self)
 {
     *(void**)self = BSCacheDriveSystemUtility_vftable;
 }
-}   // namespace ns_BSCacheDriveSystemUtility_dtor
 
 // @f4 0x14292d340
 namespace ns_BSCacheDriveSystemUtility_Initialize {
@@ -69,7 +67,6 @@ void BSCacheDriveSystemUtility_Destroy(__int64 self)
 }   // namespace ns_BSCacheDriveSystemUtility_Destroy
 
 // @f4 0x14292d3b0
-namespace ns_BSCacheDriveSystemUtility_QPartitionPrefix {
 void *BSCacheDriveSystemUtility_QPartitionPrefix(const void *object, uint32_t index) {
   const char *bytes = static_cast<const char *>(object);
   void *const *entries = *reinterpret_cast<void *const *const *>(bytes + 8);
@@ -78,7 +75,6 @@ void *BSCacheDriveSystemUtility_QPartitionPrefix(const void *object, uint32_t in
   }
   return nullptr;
 }
-}   // namespace ns_BSCacheDriveSystemUtility_QPartitionPrefix
 
 // @f4 0x14292d3d0
 namespace ns_BSCacheDriveSystemUtility_ctor {
@@ -134,28 +130,22 @@ void* BSCacheDriveSystemUtility::BSCacheDriveSystemUtility_scalar_deleting_dtor(
 }   // namespace ns_BSCacheDriveSystemUtility_scalar_deleting_dtor
 
 // @f4 0x14292d440
-namespace ns_BSCacheDriveSystemUtility_DoDestroy {
 class BSCacheDriveSystemUtility;
 
 void BSCacheDriveSystemUtility_DoDestroy(BSCacheDriveSystemUtility*)
 {
 }
-}   // namespace ns_BSCacheDriveSystemUtility_DoDestroy
 
 // @f4 0x14292d450
-namespace ns_BSCacheDriveSystemUtility_DoFlush {
 class BSCacheDriveSystemUtility;
 
 void BSCacheDriveSystemUtility_DoFlush(BSCacheDriveSystemUtility*)
 {
 }
-}   // namespace ns_BSCacheDriveSystemUtility_DoFlush
 
 // @f4 0x14292d460
-namespace ns_BSCacheDriveSystemUtility_DoInitialize {
 class BSCacheDriveSystemUtility;
 
 void BSCacheDriveSystemUtility_DoInitialize(BSCacheDriveSystemUtility*)
 {
 }
-}   // namespace ns_BSCacheDriveSystemUtility_DoInitialize

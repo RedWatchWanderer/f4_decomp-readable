@@ -2687,7 +2687,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSLog_BSTScatterTableDefaultKVSt
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSLog_BSTScatterTableDefaultKVStorage
 
 // @f4 0x1413470b0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BSLog {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -2708,7 +2707,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BSLog(void* apArg1
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BSLog
 
 // @f4 0x141347110
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_uint64_BSLog {
@@ -3628,7 +3626,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSGameScriptProfiler(void
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSGameScriptProfiler
 
 // @f4 0x141347f70
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSGameScriptProfiler_2 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSGameScriptProfiler_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -3639,7 +3636,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSGameScriptProfiler_2(vo
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSGameScriptProfiler_2
 
 // @f4 0x141347f90
 namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_BSLog_BGSGameScriptProfiler {
@@ -4497,7 +4493,6 @@ bool BSTScatterTableKernel_Remove_BSLog_BSTScatterTableDefaultKVStorage(ScatterT
 }   // namespace ns_BSTScatterTableKernel_Remove_BSLog_BSTScatterTableDefaultKVStorage
 
 // @f4 0x1413487a0
-namespace ns_BSTScatterTableKernel_Remove_BSFixedString_BSLog {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_BSLog(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_BSFixedString_BSLog(void* self, void* a, void* b, void* c)
@@ -4505,7 +4500,6 @@ uintptr_t BSTScatterTableKernel_Remove_BSFixedString_BSLog(void* self, void* a, 
     uintptr_t scratch[1];
     return BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_BSLog(self, a, b, c, scratch);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_BSFixedString_BSLog
 
 // @f4 0x1413487c0
 namespace ns_BSTScatterTableKernel_Remove_uint64_BSLog {
@@ -5255,7 +5249,6 @@ void init_GameScript_sUninitializedC()
 }   // namespace ns_init_GameScript_sUninitializedC
 
 // @f4 0x142ad4170
-namespace ns_init_GameScript_sUnknownStateC {
 class BSFixedString;
 extern BSFixedString sUnknownStateC;
 
@@ -5268,7 +5261,6 @@ void init_GameScript_sUnknownStateC()
     BSFixedString_ctor_char(&sUnknownStateC, "??");
     atexit_atonexit(atexit_GameScript_sUnknownStateC);
 }
-}   // namespace ns_init_GameScript_sUnknownStateC
 
 // @f4 0x142bf7880
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptProfiler {

@@ -797,11 +797,9 @@ SettingT<INISettingCollection> iMaxViewCasterPicksFuzzy("iMaxViewCasterPicksFuzz
 }   // namespace ns_init_iMaxViewCasterPicksFuzzy
 
 // @f4 0x142a751c0
-namespace ns_init_iMaxViewCasterPicksGamebryo {
 // src: PC_PDB_2019 0x142a751c0: iMaxViewCasterPicksGamebryo. One definition, two functions: its dynamic initializer 0x142a751c0 and its atexit
 // destructor 0x142bc6bb0.
 SettingT<INISettingCollection> iMaxViewCasterPicksGamebryo("iMaxViewCasterPicksGamebryo:Interface", 10);
-}   // namespace ns_init_iMaxViewCasterPicksGamebryo
 
 // @f4 0x142a75220
 namespace ns_init_iMaxViewCasterPicksHavok {
@@ -825,11 +823,9 @@ SettingT<INISettingCollection> f3rdPersonCameraBoneHeightMult_G("f3rdPersonCamer
 }   // namespace ns_atexit_f3rdPersonCameraBoneHeightMult_G
 
 // @f4 0x142bc6970
-namespace ns_atexit_f3rdPersonCameraPickBoost_G {
 // src: PC_PDB_2019 0x142a74d10: f3rdPersonCameraPickBoost_G. One definition, two functions: its dynamic initializer 0x142a74d10 and its atexit
 // destructor 0x142bc6970.
 SettingT<INISettingCollection> f3rdPersonCameraPickBoost_G("f3rdPersonCameraPickBoost:Interface", 20.0f);
-}   // namespace ns_atexit_f3rdPersonCameraPickBoost_G
 
 // @f4 0x142bc69b0
 namespace ns_atexit_fActivatePickLength_G {
@@ -853,11 +849,9 @@ SettingT<INISettingCollection> fCommandActivatePickRadius_G("fCommandActivatePic
 }   // namespace ns_atexit_fCommandActivatePickRadius_G
 
 // @f4 0x142bc6a70
-namespace ns_atexit_fLargeActivatePickLength_G {
 // src: PC_PDB_2019 0x142a74ef0: fLargeActivatePickLength_G. One definition, two functions: its dynamic initializer 0x142a74ef0 and its atexit
 // destructor 0x142bc6a70.
 SettingT<INISettingCollection> fLargeActivatePickLength_G("fLargeActivatePickLength_G:Interface", 500.0f);
-}   // namespace ns_atexit_fLargeActivatePickLength_G
 
 // @f4 0x142bc6b30
 namespace ns_atexit_fTeammateCommandMenuDegrees {
@@ -881,8 +875,6 @@ SettingT<INISettingCollection> iMaxViewCasterPicksGamebryo("iMaxViewCasterPicksG
 }   // namespace ns_atexit_iMaxViewCasterPicksGamebryo
 
 // @f4 0x142bc6bf0
-namespace ns_atexit_iMaxViewCasterPicksHavok {
 // src: PC_PDB_2019 0x142a75220: iMaxViewCasterPicksHavok. One definition, two functions: its dynamic initializer 0x142a75220 and its atexit
 // destructor 0x142bc6bf0.
 SettingT<INISettingCollection> iMaxViewCasterPicksHavok("iMaxViewCasterPicksHavok:Interface", 10);
-}   // namespace ns_atexit_iMaxViewCasterPicksHavok

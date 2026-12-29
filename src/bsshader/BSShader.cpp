@@ -1950,7 +1950,6 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 }   // namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_DomainShader_BSShader
 
 // @f4 0x142892450
-namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSShader {
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1987,7 +1986,6 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSShader
 
 // @f4 0x142892510
 namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSShader {
@@ -3882,7 +3880,6 @@ int BSGraphics_Renderer_GetShaderID_HullShader(void* self, int* value)
 }   // namespace ns_BSGraphics_Renderer_GetShaderID_HullShader
 
 // @f4 0x142894ac0
-namespace ns_BSShader_GetTechniqueName {
 void BSsprintf_char_uint64(void* buffer, uint32_t size, const char* format, uint32_t value);
 
 // Writes "BSShader - Unspecified: <value>" into the buffer.
@@ -3890,7 +3887,6 @@ void BSShader_GetTechniqueName(void* unused, uint32_t value, void* buffer, uint3
 {
     BSsprintf_char_uint64(buffer, size, "BSShader - Unspecified: %u", value);
 }
-}   // namespace ns_BSShader_GetTechniqueName
 
 // @f4 0x142894ae0
 namespace ns_BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader {
@@ -4215,11 +4211,9 @@ void* BSTScatterTableDefaultKVStorage_QKey_BSGraphics(void* self)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSGraphics
 
 // @f4 0x142894d10
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BSGraphics_HullShader_QKey {
 void* BSTScatterTableDefaultKVStorage_unsigned_int_BSGraphics_HullShader_QKey(void* self) {
     return self;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BSGraphics_HullShader_QKey
 
 // @f4 0x142894d20
 namespace ns_BSTScatterTableEntry_QKey_ComputeShader {

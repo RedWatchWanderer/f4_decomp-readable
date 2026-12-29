@@ -1255,7 +1255,6 @@ void BSCompanionService_PipboyCompanionService_CloseConnections(Container* conta
 }   // namespace ns_BSCompanionService_PipboyCompanionService_CloseConnections
 
 // @f4 0x1409feae0
-namespace ns_BSTSingletonSDM_InitSDM_PipboyCompanionService {
 struct LazyStatic;
 struct LazyResult;
 
@@ -1271,7 +1270,6 @@ void BSTSingletonSDM_InitSDM_PipboyCompanionService()
         BSTSingletonSDMBase_pinstanceS_PipboyCompanionService = PipboyCompanionService_ctor(&BSTSingletonSDMOpStaticBuffer_PipboyCompanionService_QBuffer_cBuffer);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_PipboyCompanionService
 
 // @f4 0x1409feb10
 namespace ns_BSTSingletonSDMBase_InitSDM_PipboyCompanionService {
@@ -1617,7 +1615,6 @@ void init_PipboyCompanionService_CommandIdKeySC()
 }   // namespace ns_init_PipboyCompanionService_CommandIdKeySC
 
 // @f4 0x142a772d0
-namespace ns_init_PipboyCompanionService_CommandTypeKeySC {
 class BSFixedString;
 
 extern BSFixedString PipboyCompanionService_CommandTypeKeySC;
@@ -1630,7 +1627,6 @@ void init_PipboyCompanionService_CommandTypeKeySC()
     BSFixedStringCS_ctor_char(&PipboyCompanionService_CommandTypeKeySC, "type");
     atexit_atonexit(atexit_PipboyCompanionService_CommandTypeKeySC);
 }
-}   // namespace ns_init_PipboyCompanionService_CommandTypeKeySC
 
 // @f4 0x142a773c0
 namespace ns_init_PipboyCompanionService_SettingsLangKeySC {
@@ -1722,7 +1718,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboyCompanionService(
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboyCompanionService
 
 // @f4 0x142a774b0
-namespace ns_init_Movement_Constants_fSmallAngleS_PipboyCompanionService {
 extern float DEG_1_PipboyCompanionService;
 extern float fSmallAngleS_PipboyCompanionService;
 
@@ -1730,7 +1725,6 @@ void init_Movement_Constants_fSmallAngleS_PipboyCompanionService()
 {
     fSmallAngleS_PipboyCompanionService = DEG_1_PipboyCompanionService;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_PipboyCompanionService
 
 // @f4 0x142a774d0
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PipboyCompanionService {
@@ -1822,14 +1816,12 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyCompanionService
 
 // @f4 0x142bc7a10
-namespace ns_atexit_PipboyCompanionService_SettingsLangKeySC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PipboyCompanionService_SettingsLangKeySC;
 void BSFixedStringCS_dtor(void *object);
 
 void atexit_PipboyCompanionService_SettingsLangKeySC() { BSFixedStringCS_dtor(&PipboyCompanionService_SettingsLangKeySC); }
-}   // namespace ns_atexit_PipboyCompanionService_SettingsLangKeySC
 
 // @f4 0x142bc7a20
 namespace ns_atexit_PipboyCompanionService_SettingsVersionKeySC {

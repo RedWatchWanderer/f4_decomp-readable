@@ -146,12 +146,10 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::hkClassMember_getClass()
 }   // namespace ns_hkClassMember_getClass
 
 // @f4 0x1417c4cd0
-namespace ns_hkClassMember_getEnumClass {
 uint64_t hkClassMember_getEnumClass(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_hkClassMember_getEnumClass
 
 // @f4 0x1417c4ce0
 namespace ns_hkClassMember_getCstyleArraySize {
@@ -180,12 +178,10 @@ int hkClassMember::getCstyleArraySize() const { return m_cArraySize; }
 }   // namespace ns_hkClassMember_getCstyleArraySize
 
 // @f4 0x1417c4cf0
-namespace ns_hkClassMember_getEnumType {
 uint64_t hkClassMember_getEnumType(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_hkClassMember_getEnumType
 
 // @f4 0x1417c4d00
 namespace ns_hkClassMember_getEnumValue {
@@ -228,7 +224,6 @@ void hkClassMember_getEnumValue(FlagPair* self, void* arg)
 }   // namespace ns_hkClassMember_getEnumValue
 
 // @f4 0x1417c4d20
-namespace ns_hkClassMember_setEnumValue {
 extern void hkVariantDataUtil_setInt_2(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hkClassMember_setEnumValue(int64_t self,uint64_t memberAddress,int value)
@@ -236,7 +231,6 @@ void hkClassMember_setEnumValue(int64_t self,uint64_t memberAddress,int value)
   hkVariantDataUtil_setInt_2((uint64_t)(((fields::hkClassMember *)self)->m_type_m_storage), (uint64_t)(((fields::hkClassMember *)self)->m_subtype_m_storage), (uint64_t)(memberAddress), (uint64_t)((int64_t)value));
   return;
 }
-}   // namespace ns_hkClassMember_setEnumValue
 
 // @f4 0x1417c4d40
 namespace ns_hkClassMember_getAttribute {
@@ -300,7 +294,6 @@ hkClassMember::TypeProperties const& hkClassMember::getClassMemberTypeProperties
 }   // namespace ns_hkClassMember_getClassMemberTypeProperties
 
 // @f4 0x1417c51a0
-namespace ns_isSimpleType {
 // src: PC_PDB_2019 0x1417c51a0
 bool isSimpleType(int type)
 {
@@ -310,10 +303,8 @@ bool isSimpleType(int type)
            type == 15 || type == 16 || type == 17 || type == 18 || type == 19 ||
            type == 28 || type == 29 || type == 30 || type == 32 || type == 33;
 }
-}   // namespace ns_isSimpleType
 
 // @f4 0x1417c51d0
-namespace ns_getSimpleTypeName {
 extern void* ClassMemberProperties;
 void hkStringBuf_operator_assign_char(void* buffer, void* name);
 void hkStringBuf_printf(void* buffer, const char* format, void* name, int index);
@@ -329,7 +320,6 @@ void getSimpleTypeName(int index, int kind, void* buffer)
     void* name = ((void**)&ClassMemberProperties)[index * 3 + 1];
     return hkStringBuf_printf(buffer, "%s[%i]", name, kind);
 }
-}   // namespace ns_getSimpleTypeName
 
 // @f4 0x1417c5220
 namespace ns_hkEnum_hkClassMember_Type_unsigned_char_ctor {
@@ -369,13 +359,11 @@ bool hkFlags_hkClassMember_FlagValues_unsigned_short_allAreSet(const Flags* obje
 }   // namespace ns_hkFlags_hkClassMember_FlagValues_unsigned_short_allAreSet
 
 // @f4 0x1417c5240
-namespace ns_hkFlags_hkClassMember_FlagValues_unsigned_short_anyIsSet {
 // Tests a 16-bit flag word against a mask: returns the bits of aMask that are set.
 uint32_t hkFlags_hkClassMember_FlagValues_unsigned_short_anyIsSet(const uint16_t* apFlags, uint16_t aMask)
 {
     return *apFlags & aMask;
 }
-}   // namespace ns_hkFlags_hkClassMember_FlagValues_unsigned_short_anyIsSet
 
 // @f4 0x1417c5250
 namespace ns_hkClassMember_getFlags {

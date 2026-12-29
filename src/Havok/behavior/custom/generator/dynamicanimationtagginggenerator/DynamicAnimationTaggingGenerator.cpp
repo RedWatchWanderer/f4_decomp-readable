@@ -273,14 +273,12 @@ void DynamicAnimationTaggingGenerator::generate(const hkbContext&, const hkbGene
 }   // namespace ns_DynamicAnimationTaggingGenerator_generate
 
 // @f4 0x141f773a0
-namespace ns_DynamicAnimationTaggingGenerator_canRecycleOutput {
 class DynamicAnimationTaggingGenerator;
 
 bool DynamicAnimationTaggingGenerator_canRecycleOutput(const DynamicAnimationTaggingGenerator*)
 {
     return true;
 }
-}   // namespace ns_DynamicAnimationTaggingGenerator_canRecycleOutput
 
 // @f4 0x141f773b0
 namespace ns_DynamicAnimationTaggingGenerator_updateSync {

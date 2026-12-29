@@ -12,7 +12,6 @@
 #include "shared/BSIMusicTrack.h"
 
 // @f4 0x1404b88d0
-namespace ns_BGSMusicSilenceTrack_GetTrackTypeS {
 extern int uiSilenceClassKey;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -24,7 +23,6 @@ int BGSMusicSilenceTrack_GetTrackTypeS()
     }
     return uiSilenceClassKey;
 }
-}   // namespace ns_BGSMusicSilenceTrack_GetTrackTypeS
 
 // @f4 0x1404b8910
 namespace ns_BGSMusicSilenceTrack_Load {
@@ -227,7 +225,6 @@ void Object_1404b8a90::BGSMusicSilenceTrack_DoFinish()
 }   // namespace ns_BGSMusicSilenceTrack_DoFinish
 
 // @f4 0x1404b8aa0
-namespace ns_AutoRegisterCreator_ctor_BGSMusicSilenceTrack {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSMusicSilenceTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
 extern const void* const AutoRegisterFactory_vftable_BGSMusicSilenceTrack;
 // vtable of AutoRegisterCreator<BGSMusicSilenceTrack, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
@@ -247,10 +244,8 @@ const void** AutoRegisterCreator_BGSMusicSilenceTrack(const void** creator, cons
     *creator = &AutoRegisterCreator_vftable_BGSMusicSilenceTrack;
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_BGSMusicSilenceTrack
 
 // @f4 0x1404b8af0
-namespace ns_AutoRegisterFactory_ctor_BGSMusicSilenceTrack {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSMusicSilenceTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
 extern const void* const AutoRegisterFactory_vftable_BGSMusicSilenceTrack;
 
@@ -266,7 +261,6 @@ const void** AutoRegisterFactory_BGSMusicSilenceTrack(const void** creator, cons
     BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(static_cast<char*>(BSTSingletonImplicit_QInstance_BSIMusicTrack()) + 8, key, &self);
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_BGSMusicSilenceTrack
 
 // @f4 0x1404b8b50
 namespace ns_BGSMusicSilenceTrack_ctor {
@@ -395,7 +389,6 @@ IBSTCreator<BSIMusicTrack>* BSTDerivedCreator_scalar_deleting_dtor_BGSMusicSilen
 }   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSMusicSilenceTrack
 
 // @f4 0x1404b8cb0
-namespace ns_BGSMusicSilenceTrack_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -416,7 +409,6 @@ void* BGSMusicSilenceTrack_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_BGSMusicSilenceTrack_scalar_deleting_dtor
 
 // @f4 0x1404b8d10
 namespace ns_BSTDerivedCreator_BGSMusicSilenceTrack_BSIMusicTrack_Create {
@@ -471,7 +463,6 @@ BSIMusicTrack* BSTDerivedCreator<BGSMusicSilenceTrack, BSIMusicTrack>::BSTDerive
 
 // @f4 0x1404b8d80
 #pragma push_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSMusicSilenceTrack_BSIMusicTrack_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSIMusicTrack_DESTRUCTOR_DECLARED
@@ -482,7 +473,6 @@ void BSTDerivedCreator_BGSMusicSilenceTrack_BSIMusicTrack_Destroy(void*, BSIMusi
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSMusicSilenceTrack_BSIMusicTrack_Destroy
 #pragma pop_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
 
 // @f4 0x1404b8da0
@@ -501,7 +491,6 @@ float BGSMusicSilenceTrack_GetDurationImpl(C* self)
 }   // namespace ns_BGSMusicSilenceTrack_GetDurationImpl
 
 // @f4 0x1404b8db0
-namespace ns_BGSMusicSilenceTrack_GetType {
 extern int uiSilenceClassKey;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -513,7 +502,6 @@ int BGSMusicSilenceTrack_GetType()
     }
     return uiSilenceClassKey;
 }
-}   // namespace ns_BGSMusicSilenceTrack_GetType
 
 // @f4 0x1429d00d0
 namespace ns_init_registerBGSMusicSilenceTrack {
@@ -559,7 +547,6 @@ int init_registerBGSMusicSilenceTrack() {
 }   // namespace ns_init_registerBGSMusicSilenceTrack
 
 // @f4 0x142b6bc70
-namespace ns_atexit_registerBGSMusicSilenceTrack {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_BSIMusicTrack_vftable;
@@ -569,4 +556,3 @@ void atexit_registerBGSMusicSilenceTrack()
 {
     registerBGSMusicSilenceTrack = &IBSTCreator_BSIMusicTrack_vftable;
 }
-}   // namespace ns_atexit_registerBGSMusicSilenceTrack

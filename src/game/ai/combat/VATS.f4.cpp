@@ -6494,11 +6494,9 @@ SettingT<INISettingCollection> fVatsLightColorB("fVatsLightColorB:VATS", 0.7f);
 }   // namespace ns_init_fVatsLightColorB
 
 // @f4 0x142ab7240
-namespace ns_init_fVatsLightColorG {
 // src: PC_PDB_2019 0x142ab7240: fVatsLightColorG. One definition, two functions: its dynamic initializer 0x142ab7240 and its atexit
 // destructor 0x142be9a80.
 SettingT<INISettingCollection> fVatsLightColorG("fVatsLightColorG:VATS", 0.7f);
-}   // namespace ns_init_fVatsLightColorG
 
 // @f4 0x142be9340
 namespace ns_atexit_bVATSAllowNoKill {
@@ -6606,11 +6604,9 @@ SettingT<INISettingCollection> fVATSLightElevation("fVATSLightElevation:VATS", 1
 }   // namespace ns_atexit_fVATSLightElevation
 
 // @f4 0x142be9700
-namespace ns_atexit_fVATSLightLevelMax {
 // src: PC_PDB_2019 0x142ab6c20: fVATSLightLevelMax. One definition, two functions: its dynamic initializer 0x142ab6c20 and its atexit
 // destructor 0x142be9700.
 SettingT<INISettingCollection> fVATSLightLevelMax("fVATSLightLevelMax:VATS", 400.0f);
-}   // namespace ns_atexit_fVATSLightLevelMax
 
 // @f4 0x142be9740
 namespace ns_atexit_fVATSLightLevelMin {

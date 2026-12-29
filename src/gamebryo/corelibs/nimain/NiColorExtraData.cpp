@@ -49,7 +49,6 @@ void NiColorExtraData_CopyMembers(Object* apThis, Arg1* apArg1)
 }   // namespace ns_NiColorExtraData_CopyMembers
 
 // @f4 0x141bd0ec0
-namespace ns_NiColorExtraData_LoadBinary {
 extern "C" {
     void NiExtraData_LoadBinary(void* self, void* stream);
     void NiColorA_LoadBinary(void* param1, void* param2);
@@ -60,10 +59,8 @@ void NiColorExtraData_LoadBinary(NiExtraData* self, void* stream) {
     NiExtraData_LoadBinary(self, stream);
     NiColorA_LoadBinary((uint8_t*)self + 0x18, stream);
 }
-}   // namespace ns_NiColorExtraData_LoadBinary
 
 // @f4 0x141bd0f00
-namespace ns_NiColorExtraData_LinkObject {
 void NiExtraData_LinkObject();
 
 void NiColorExtraData_LinkObject(void)
@@ -71,10 +68,8 @@ void NiColorExtraData_LinkObject(void)
     NiExtraData_LinkObject();
     return;
 }
-}   // namespace ns_NiColorExtraData_LinkObject
 
 // @f4 0x141bd0f10
-namespace ns_NiColorExtraData_RegisterStreamables {
 void NiExtraData_RegisterStreamables();
 
 void NiColorExtraData_RegisterStreamables(void)
@@ -82,7 +77,6 @@ void NiColorExtraData_RegisterStreamables(void)
     NiExtraData_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiColorExtraData_RegisterStreamables
 
 // @f4 0x141bd0f20
 namespace ns_NiColorExtraData_SaveBinary {
@@ -208,7 +202,6 @@ NiColorExtraData::NiColorExtraData(NiColor kColor)
 }   // namespace ns_NiColorExtraData_ctor_NiColor
 
 // @f4 0x141bd1150
-namespace ns_NiColorExtraData_SetValue_NiColorA {
 // src: REASONED copies the observed fields in order.
 void CopyDword0To18And4To1CAnd8To20AndCTo24(uint32_t* dest, const uint32_t* src) {
     dest[6] = src[0];
@@ -216,7 +209,6 @@ void CopyDword0To18And4To1CAnd8To20AndCTo24(uint32_t* dest, const uint32_t* src)
     dest[8] = src[2];
     dest[9] = src[3];
 }
-}   // namespace ns_NiColorExtraData_SetValue_NiColorA
 
 // @f4 0x141bd1170
 namespace ns_NiColorExtraData_SetValue_NiColor {
@@ -249,7 +241,6 @@ extern "C" void NiColorExtraData_SetValue_NiColor(TargetStruct* dest, SourceStru
 }   // namespace ns_NiColorExtraData_SetValue_NiColor
 
 // @f4 0x141bd1190
-namespace ns_CreateNS_NiColorExtraData_Create {
 void NiColorExtraData_CreateObject();
 
 void CreateNS_NiColorExtraData_Create(void)
@@ -257,10 +248,8 @@ void CreateNS_NiColorExtraData_Create(void)
     NiColorExtraData_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiColorExtraData_Create
 
 // @f4 0x141bd11a0
-namespace ns_NiColorExtraData_ctor {
 uint64_t NiExtraData_ctor();
 
 extern unsigned char NiColorExtraData_vftable[];
@@ -285,7 +274,6 @@ uint64_t NiColorExtraData_ctor(uint64_t self)
     *reinterpret_cast<uint32_t*>(self + 0x24) = value11;
     return self;
 }
-}   // namespace ns_NiColorExtraData_ctor
 
 // @f4 0x141bd1200
 namespace ns_NiColorExtraData_scalar_deleting_dtor {
@@ -338,7 +326,6 @@ const NiRTTI* NiColorExtraData::GetRTTI() const
 }   // namespace ns_NiColorExtraData_GetRTTI
 
 // @f4 0x142aefee0
-namespace ns_init_NiColorExtraData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiColorExtraData_ms_RTTI;
@@ -350,4 +337,3 @@ void init_NiColorExtraData_ms_RTTI()
 {
     NiRTTI_ctor(&NiColorExtraData_ms_RTTI, "NiColorExtraData", &NiExtraData_ms_RTTI);
 }
-}   // namespace ns_init_NiColorExtraData_ms_RTTI

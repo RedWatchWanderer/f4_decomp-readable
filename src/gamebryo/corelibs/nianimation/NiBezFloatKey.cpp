@@ -268,13 +268,11 @@ float NiBezFloatKey_Interpolate(float scale, const Float4 *a, const Float4 *b, f
 }   // namespace ns_NiBezFloatKey_Interpolate
 
 // @f4 0x141c4b450
-namespace ns_NiBezFloatKey_FillDerivedVals {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiBezFloatKey_FillDerivedVals()
 {
 }
-}   // namespace ns_NiBezFloatKey_FillDerivedVals
 
 // @f4 0x141c4b470
 namespace ns_NiBezFloatKeyautoloader_ctor {
@@ -289,7 +287,6 @@ void* NiBezFloatKeyautoloader_ctor(void* apArg1)
 }   // namespace ns_NiBezFloatKeyautoloader_ctor
 
 // @f4 0x141c4b4a0
-namespace ns_NiBezFloatKey_vector_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -319,7 +316,6 @@ void* NiBezFloatKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiBezFloatKey_vector_deleting_dtor
 
 // @f4 0x142af1f20
 namespace ns_init_theNiBezFloatKeyautoloader {

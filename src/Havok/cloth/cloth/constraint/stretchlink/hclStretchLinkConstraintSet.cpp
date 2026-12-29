@@ -8,7 +8,6 @@
 #include "shared/Vector4.h"
 
 // @f4 0x141f8c380
-namespace ns_hkMath_quadReciprocalSquareRoot_hclStretchLinkConstraintSet {
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hclStretchLinkConstraintSet(const Vector4* vector)
 {
@@ -17,7 +16,6 @@ __m128 hkMath_quadReciprocalSquareRoot_hclStretchLinkConstraintSet(const Vector4
     const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_hclStretchLinkConstraintSet
 
 // @f4 0x141f8c3b0
 namespace ns_hclStretchLinkConstraintSet_ctor {
@@ -49,23 +47,19 @@ hclStretchLinkConstraintSet* hclStretchLinkConstraintSet_ctor(hclStretchLinkCons
 }   // namespace ns_hclStretchLinkConstraintSet_ctor
 
 // @f4 0x141f8c3f0
-namespace ns_hclStretchLinkConstraintSet_spuSupported {
 unsigned char* hclStretchLinkConstraintSet_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hclStretchLinkConstraintSet_spuSupported
 
 // @f4 0x141f8c400
-namespace ns_hclStretchLinkConstraintSet_spuElfsSupported {
 class hclStretchLinkConstraintSet;
 
 unsigned int hclStretchLinkConstraintSet_spuElfsSupported(const hclStretchLinkConstraintSet*)
 {
     return 0x1u;
 }
-}   // namespace ns_hclStretchLinkConstraintSet_spuElfsSupported
 
 // @f4 0x141f8c500
 namespace ns_solveStretchLinkBatch {

@@ -162,7 +162,6 @@ int* hkxAttributeGroup_getMatrixValue(void* group, int* result, const char* name
 }   // namespace ns_hkxAttributeGroup_getMatrixValue
 
 // @f4 0x141a99b30
-namespace ns_hkxAttributeGroup_findBoolAttributeByName {
 extern unsigned char hkxSparselyAnimatedBoolClass[];
 void hkxAttributeGroup_findAttributeObjectByName(void*, void*, void*);
 
@@ -170,10 +169,8 @@ void hkxAttributeGroup_findBoolAttributeByName(void* apArg1, void* apArg2)
 {
     hkxAttributeGroup_findAttributeObjectByName(apArg1, apArg2, hkxSparselyAnimatedBoolClass);
 }
-}   // namespace ns_hkxAttributeGroup_findBoolAttributeByName
 
 // @f4 0x141a99b50
-namespace ns_hkxAttributeGroup_findIntAttributeByName {
 extern unsigned char hkxSparselyAnimatedIntClass[];
 void hkxAttributeGroup_findAttributeObjectByName(void*, void*, void*);
 
@@ -181,10 +178,8 @@ void hkxAttributeGroup_findIntAttributeByName(void* apArg1, void* apArg2)
 {
     hkxAttributeGroup_findAttributeObjectByName(apArg1, apArg2, hkxSparselyAnimatedIntClass);
 }
-}   // namespace ns_hkxAttributeGroup_findIntAttributeByName
 
 // @f4 0x141a99b70
-namespace ns_hkxAttributeGroup_findEnumAttributeByName {
 extern unsigned char hkxSparselyAnimatedEnumClass[];
 void hkxAttributeGroup_findAttributeObjectByName(void*, void*, void*);
 
@@ -192,10 +187,8 @@ void hkxAttributeGroup_findEnumAttributeByName(void* apArg1, void* apArg2)
 {
     hkxAttributeGroup_findAttributeObjectByName(apArg1, apArg2, hkxSparselyAnimatedEnumClass);
 }
-}   // namespace ns_hkxAttributeGroup_findEnumAttributeByName
 
 // @f4 0x141a99b90
-namespace ns_hkxAttributeGroup_findStringAttributeByName {
 extern unsigned char hkxSparselyAnimatedStringClass[];
 void hkxAttributeGroup_findAttributeObjectByName(void*, void*, void*);
 
@@ -203,10 +196,8 @@ void hkxAttributeGroup_findStringAttributeByName(void* apArg1, void* apArg2)
 {
     hkxAttributeGroup_findAttributeObjectByName(apArg1, apArg2, hkxSparselyAnimatedStringClass);
 }
-}   // namespace ns_hkxAttributeGroup_findStringAttributeByName
 
 // @f4 0x141a99bb0
-namespace ns_hkxAttributeGroup_findFloatAttributeByName {
 extern unsigned char hkxAnimatedFloatClass[];
 void hkxAttributeGroup_findAttributeObjectByName(void*, void*, void*);
 
@@ -214,10 +205,8 @@ void hkxAttributeGroup_findFloatAttributeByName(void* apArg1, void* apArg2)
 {
     hkxAttributeGroup_findAttributeObjectByName(apArg1, apArg2, hkxAnimatedFloatClass);
 }
-}   // namespace ns_hkxAttributeGroup_findFloatAttributeByName
 
 // @f4 0x141a99bd0
-namespace ns_hkxAttributeGroup_findVectorAttributeByName {
 extern unsigned char hkxAnimatedVectorClass[];
 void hkxAttributeGroup_findAttributeObjectByName(void*, void*, void*);
 
@@ -225,10 +214,8 @@ void hkxAttributeGroup_findVectorAttributeByName(void* apArg1, void* apArg2)
 {
     hkxAttributeGroup_findAttributeObjectByName(apArg1, apArg2, hkxAnimatedVectorClass);
 }
-}   // namespace ns_hkxAttributeGroup_findVectorAttributeByName
 
 // @f4 0x141a99bf0
-namespace ns_hkxAttributeGroup_findQuaternionAttributeByName {
 extern unsigned char hkxAnimatedQuaternionClass[];
 void hkxAttributeGroup_findAttributeObjectByName(void*, void*, void*);
 
@@ -236,10 +223,8 @@ void hkxAttributeGroup_findQuaternionAttributeByName(void* apArg1, void* apArg2)
 {
     hkxAttributeGroup_findAttributeObjectByName(apArg1, apArg2, hkxAnimatedQuaternionClass);
 }
-}   // namespace ns_hkxAttributeGroup_findQuaternionAttributeByName
 
 // @f4 0x141a99c10
-namespace ns_hkxAttributeGroup_findMatrixAttributeByName {
 extern unsigned char hkxAnimatedMatrixClass[];
 void hkxAttributeGroup_findAttributeObjectByName(void*, void*, void*);
 
@@ -247,10 +232,8 @@ void hkxAttributeGroup_findMatrixAttributeByName(void* apArg1, void* apArg2)
 {
     hkxAttributeGroup_findAttributeObjectByName(apArg1, apArg2, hkxAnimatedMatrixClass);
 }
-}   // namespace ns_hkxAttributeGroup_findMatrixAttributeByName
 
 // @f4 0x141a99c30
-namespace ns_hkxAttributeGroup_findAttributeIndexByName {
 extern uint64_t hkString_strCasecmp(uint64_t, uint64_t);
 
 int hkxAttributeGroup_findAttributeIndexByName(int64_t self,uint64_t name)
@@ -273,7 +256,6 @@ int hkxAttributeGroup_findAttributeIndexByName(int64_t self,uint64_t name)
   }
   return -1;
 }
-}   // namespace ns_hkxAttributeGroup_findAttributeIndexByName
 
 // @f4 0x141a99ef0
 namespace ns_hkArrayUtil_construct_hkxAttribute {

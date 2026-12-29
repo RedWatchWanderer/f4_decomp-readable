@@ -4092,14 +4092,12 @@ Object* Object::std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSG
 }   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_22
 
 // @f4 0x1413609c0
-namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_24 {
 void BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_17();
 
 void *BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_24(void *object) {
   BSCore_CreateThreadScrapFunction_bool_BSScrapArray_BSScript_BGSGameScriptUtils_17();
   return object;
 }
-}   // namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_24
 
 // @f4 0x141360ac0
 namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_25 {
@@ -10750,7 +10748,6 @@ void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArgum
 }   // namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_17
 
 // @f4 0x14136bb50
-namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_18 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -10773,7 +10770,6 @@ void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArgum
     }
     return self;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_18
 
 // @f4 0x14136bba0
 namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_19 {
@@ -13875,12 +13871,10 @@ void* std_Callable_base_Get_BGSGameScriptUtils_7(void* value)
 }   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_7
 
 // @f4 0x14136e420
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_8 {
 void* std_Callable_base_Get_BGSGameScriptUtils_8(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_8
 
 // @f4 0x14136e430
 namespace ns_std_Callable_base_Get_BGSGameScriptUtils_9 {
@@ -14003,13 +13997,11 @@ void* std_Callable_base_Get_BGSGameScriptUtils_23(void* value)
 }   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_23
 
 // @f4 0x14136e520
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_24 {
 // Returns the given pointer unchanged.
 void* std_Callable_base_Get_BGSGameScriptUtils_24(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_24
 
 // @f4 0x14136e530
 namespace ns_std_Callable_base_Get_BGSGameScriptUtils_25 {
@@ -14133,12 +14125,10 @@ void* std_Callable_base_Get_BGSGameScriptUtils_39(void* value)
 }   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_39
 
 // @f4 0x14136e620
-namespace ns_std_Callable_base_Get_BGSGameScriptUtils_40 {
 void* std_Callable_base_Get_BGSGameScriptUtils_40(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_Get_BGSGameScriptUtils_40
 
 // @f4 0x14136e630
 namespace ns_std_Callable_base_Get_BGSGameScriptUtils_41 {
@@ -15183,7 +15173,6 @@ void* std_Func_impl_Target_type_LocationStoryEventArgConverter_EmptyStoryEventAr
 }   // namespace ns_std_Func_impl_Target_type_LocationStoryEventArgConverter_EmptyStoryEventArgConverter
 
 // @f4 0x14136f860
-namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils {
 // src: reasoned name
 
 extern unsigned char GameScript_StoryEventArguments_LocationStoryEventArgConverter_FormStoryEventArgConverter_EmptyStoryEventArgConverter[];
@@ -15192,7 +15181,6 @@ void* std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSG
 {
     return GameScript_StoryEventArguments_LocationStoryEventArgConverter_FormStoryEventArgConverter_EmptyStoryEventArgConverter;
 }
-}   // namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils
 
 // @f4 0x14136f870
 namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_2 {

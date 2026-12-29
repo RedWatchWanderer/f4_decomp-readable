@@ -755,7 +755,6 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESPackageBindings()
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESPackageBindings
 
 // @f4 0x142adc8d0
-namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESPackageBindings {
 class BSFixedString;
 
 extern BSFixedString sStateVarNameC_BGSTESPackageBindings;
@@ -768,7 +767,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESPackageBindings()
     BSFixedString_ctor_char(&sStateVarNameC_BGSTESPackageBindings, "::State");
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSTESPackageBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESPackageBindings
 
 // @f4 0x142adc900
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESPackageBindings {

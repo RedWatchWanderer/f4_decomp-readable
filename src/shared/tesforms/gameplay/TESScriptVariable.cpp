@@ -73,7 +73,6 @@ Dest* ScriptVariable_ctor_TESScriptVariable_2(Dest* dest, const Src* src) {
 }   // namespace ns_ScriptVariable_ctor_TESScriptVariable_2
 
 // @f4 0x140558220
-namespace ns_ScriptVariable_Load {
 uint32_t TESFile_GetTESChunk(void*);
 void TESFile_GetChunkData_uint(void*, void*, uint32_t);
 
@@ -85,10 +84,8 @@ void ScriptVariable_Load(void* object, void* object2)
         }
     }
 }
-}   // namespace ns_ScriptVariable_Load
 
 // @f4 0x140558280
-namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_eq_TESScriptVariable {
 // Compares two nullable text pointers without regard to case. A null right-hand text
 // matches only a null left-hand text; an empty right-hand text matches any left-hand text.
 // src: reasoned name (no RTTI, symbol or string in the executable names this helper)
@@ -105,7 +102,6 @@ bool CompareNullableTextEqual(const char* const* lhs, const char* const* rhs)
 {
     return CompareNullableText(lhs, *rhs ? *rhs : "") == 0;
 }
-}   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_eq_TESScriptVariable
 
 // @f4 0x1405582e0
 namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_TESScriptVariable {

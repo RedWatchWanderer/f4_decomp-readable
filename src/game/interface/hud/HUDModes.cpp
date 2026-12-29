@@ -2213,7 +2213,6 @@ void init_pDefaultModesA()
 }   // namespace ns_init_pDefaultModesA
 
 // @f4 0x142a7bda0
-namespace ns_init_pDirectionalHitIndicatorsModesA {
 extern int S2_HUDModes;
 extern int S3_HUDModes;
 extern int S16_HUDModes;
@@ -2278,7 +2277,6 @@ void init_pDirectionalHitIndicatorsModesA()
     BSFixedString_ctor_2(pDirectionalHitIndicatorsModesA_4_ModeString_pData, ScopeMenuMode);
     atexit_atonexit(atexit_pDirectionalHitIndicatorsModesA);
 }
-}   // namespace ns_init_pDirectionalHitIndicatorsModesA
 
 // @f4 0x142a7bf10
 namespace ns_init_pEnemyHealthMeterModesA {
@@ -4917,7 +4915,6 @@ void atexit_pDefaultModesA() { BSFixedString_dtor(&pDefaultModesA); }
 }   // namespace ns_atexit_pDefaultModesA
 
 // @f4 0x142bc9be0
-namespace ns_atexit_pDirectionalHitIndicatorsModesA {
 struct FixedStringHandle;
 
 struct LocalFixedStringHandle;
@@ -4935,7 +4932,6 @@ void atexit_pDirectionalHitIndicatorsModesA()
         --i;
     } while (i >= 0);
 }
-}   // namespace ns_atexit_pDirectionalHitIndicatorsModesA
 
 // @f4 0x142bc9c20
 namespace ns_atexit_pEnemyHealthMeterModesA {

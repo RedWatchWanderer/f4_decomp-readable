@@ -804,7 +804,6 @@ bool BGSTESFormBindings_lambda_4a03e9ba_operator_call(void*, void** handle)
 }   // namespace ns_BGSTESFormBindings_lambda_4a03e9ba_operator_call
 
 // @f4 0x1413eeb00
-namespace ns_BGSTESFormBindings_lambda_4a03e9ba_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -813,7 +812,6 @@ bool BGSTESFormBindings_lambda_4a03e9ba_helper_func_cdecl(void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_BGSTESFormBindings_lambda_4a03e9ba_helper_func_cdecl
 
 // @f4 0x1413eeb30
 namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Add_BGSKeyword {
@@ -1303,7 +1301,6 @@ void* BSScript_NativeFunction1_TESForm_bool_BGSKeyword_scalar_deleting_dtor(void
 }   // namespace ns_BSScript_NativeFunction1_TESForm_bool_BGSKeyword_scalar_deleting_dtor
 
 // @f4 0x1413ef500
-namespace ns_BSScript_NativeFunction1_TESForm_bool_BGSListForm_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1323,7 +1320,6 @@ void* BSScript_NativeFunction1_TESForm_bool_BGSListForm_scalar_deleting_dtor(voi
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction1_TESForm_bool_BGSListForm_scalar_deleting_dtor
 
 // @f4 0x1413ef560
 namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Add {
@@ -2518,7 +2514,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESFormBindings()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESFormBindings
 
 // @f4 0x142ada870
-namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESFormBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESFormBindings[];
 void BSFixedString_ctor_char(void*, void*);
@@ -2530,7 +2525,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESFormBindings()
     BSFixedString_ctor_char(sEmptyStateNameC_BGSTESFormBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESFormBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESFormBindings
 
 // @f4 0x142ada8a0
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESFormBindings {
@@ -2620,11 +2614,9 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESFormBindings() { BSFixedStri
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESFormBindings
 
 // @f4 0x142bfa080
-namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFormBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sUngroupedPropertyGroupNameC_BGSTESFormBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFormBindings() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BGSTESFormBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFormBindings

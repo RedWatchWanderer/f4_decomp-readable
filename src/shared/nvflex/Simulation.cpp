@@ -2200,7 +2200,6 @@ uint32_t NVFlex_Simulation_ExplosionArray::AddUninitialized()
 }   // namespace ns_BSTArray_AddUninitialized_Simulation_Explosion
 
 // @f4 0x14026fc00
-namespace ns_BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_AddUninitialized {
 uint64_t BSTArrayBase_AddUninitialized(uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern unsigned char BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable[];
@@ -2218,7 +2217,6 @@ uint64_t BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_AddUninitialized
     const uint64_t callResult1 = BSTArrayBase_AddUninitialized((self + 16), reinterpret_cast<uintptr_t>(&localState1), value1, 0x2c);
     return callResult1;
 }
-}   // namespace ns_BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_AddUninitialized
 
 // @f4 0x14026fc40
 namespace ns_BSTArray_AddUninitialized_Simulation_Instance {
@@ -2617,12 +2615,10 @@ void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAll
 }   // namespace ns_BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_Deallocate
 
 // @f4 0x1402700c0
-namespace ns_BSTArray_int_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_int_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1402700d0
 namespace ns_BSTArray_float_NVFlex_PinnedArrayAllocator_DestructItems {
@@ -2737,7 +2733,6 @@ bool ReservePinnedArrayForCByteEntries(uint8_t* fields, uint32_t count) {
 }   // namespace ns_BSTArray_NVFlex_Triangle_NVFlex_PinnedArrayAllocator_InitialReserve
 
 // @f4 0x140270290
-namespace ns_BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_InitialReserve {
 uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern unsigned char BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable[];
@@ -2754,7 +2749,6 @@ uint64_t BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_InitialReserve(uint64_t s
     const uint64_t callResult1 = BSTArrayBase_InitialReserve((self + 16), reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(aiReserveSize), 12);
     return callResult1;
 }
-}   // namespace ns_BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_InitialReserve
 
 // @f4 0x1402702d0
 namespace ns_BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_InitialReserve {
@@ -2868,7 +2862,6 @@ char *BSTScatterTableKernel_QTerminatorAddr_ShapeRef() { return &BSTScatterTable
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_ShapeRef
 
 // @f4 0x140270440
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_hknpBodyId_uint {
 extern void* BSTScatterTableKernel_deadbeef_hknpBodyId_uint;
 
 // Returns the address of the global slot BSTScatterTableKernel_deadbeef_hknpBodyId_uint.
@@ -2876,7 +2869,6 @@ void** BSTScatterTableKernel_QTerminatorAddr_hknpBodyId_uint()
 {
     return &BSTScatterTableKernel_deadbeef_hknpBodyId_uint;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_hknpBodyId_uint
 
 // @f4 0x140270450
 namespace ns_BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_Reallocate {
@@ -3373,14 +3365,12 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Simulation
 
 // @f4 0x1429bdd40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Simulation {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Simulation;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Simulation(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Simulation);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Simulation
 
 // @f4 0x1429bdd50
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Simulation {
@@ -3413,14 +3403,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Simulation(void
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Simulation
 
 // @f4 0x1429bdd80
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Simulation {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Simulation;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Simulation(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Simulation);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Simulation
 
 // @f4 0x1429bdd90
 namespace ns_init_DEG_15_Simulation {
@@ -3457,7 +3445,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Simulation()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Simulation
 
 // @f4 0x1429bdde0
-namespace ns_init_NVFlex_default_collisionDistance_Simulation {
 extern float default_radius_Simulation;
 extern float real_3f000000;
 extern float default_collisionDistance_Simulation;
@@ -3466,7 +3453,6 @@ void init_NVFlex_default_collisionDistance_Simulation()
 {
 	default_collisionDistance_Simulation = real_3f000000 * default_radius_Simulation;
 }
-}   // namespace ns_init_NVFlex_default_collisionDistance_Simulation
 
 // @f4 0x1429bde00
 namespace ns_init_NVFlex_default_gravity_Simulation {
@@ -3505,7 +3491,6 @@ void init_NVFlex_default_radius_Simulation()
 }   // namespace ns_init_NVFlex_default_radius_Simulation
 
 // @f4 0x1429bde60
-namespace ns_init_NVFlex_default_sleepThreshold_Simulation {
 extern float default_radius_Simulation;
 extern float real_3e99999a;
 extern float default_sleepThreshold_Simulation;
@@ -3514,7 +3499,6 @@ void init_NVFlex_default_sleepThreshold_Simulation()
 {
 	default_sleepThreshold_Simulation = real_3e99999a * default_radius_Simulation;
 }
-}   // namespace ns_init_NVFlex_default_sleepThreshold_Simulation
 
 // @f4 0x1429bde80
 namespace ns_init_NVFlex_default_solidRestDistance_Simulation {
@@ -3662,7 +3646,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_Simulation()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Simulation
 
 // @f4 0x1429be030
-namespace ns_init_Movement_Constants_fSmallAngleS_Simulation {
 extern float DEG_1_Simulation;
 extern float fSmallAngleS_Simulation;
 
@@ -3670,7 +3653,6 @@ void init_Movement_Constants_fSmallAngleS_Simulation()
 {
     fSmallAngleS_Simulation = DEG_1_Simulation;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_Simulation
 
 // @f4 0x1429be050
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Simulation {
@@ -3732,7 +3714,6 @@ void InitINIPrefSetting_iMaxNeighbors1_NVFlex()
 }   // namespace ns_init_NVFlex_iMaxNeighbors1
 
 // @f4 0x1429be130
-namespace ns_init_NVFlex_iMaxNeighbors2 {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -3753,7 +3734,6 @@ void InitINIPrefSetting_iMaxNeighbors2_NVFlex()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_NVFlex_iMaxNeighbors2);
 }
-}   // namespace ns_init_NVFlex_iMaxNeighbors2
 
 // @f4 0x1429be190
 namespace ns_init_NVFlex_iMaxParticles0 {
@@ -3828,7 +3808,6 @@ void InitINIPrefSetting_iMaxParticles2_NVFlex()
 }   // namespace ns_init_NVFlex_iMaxParticles2
 
 // @f4 0x1429be2b0
-namespace ns_init_NVFlex_iQuality {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -3849,7 +3828,6 @@ void InitINIPrefSetting_iQuality_NVFlex()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_NVFlex_iQuality);
 }
-}   // namespace ns_init_NVFlex_iQuality
 
 // @f4 0x1429be310
 namespace ns_init_bhkConvert_vBS2HkScaleSC_Simulation {
@@ -3928,13 +3906,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Simulation(
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Simulation
 
 // @f4 0x142b61100
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Simulation {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Simulation()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Simulation
 
 // @f4 0x142b61110
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Simulation {

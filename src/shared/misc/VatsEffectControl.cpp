@@ -4948,7 +4948,6 @@ void BSTArray_DestructItems_NiAVObject(SmallRefArray* a_array, unsigned int a_in
 }   // namespace ns_BSTArray_DestructItems_NiAVObject
 
 // @f4 0x1401ed2c0
-namespace ns_BSGeometrySegmentFlagData_GetEnabled {
 extern unsigned char BSGeometrySegmentFlagData_SegmentBoneDisabledC[];
 
 void operator_ne_BSFixedString_char(void*, void*);
@@ -4958,7 +4957,6 @@ void BSGeometrySegmentFlagData_GetEnabled()
 {
     operator_ne_BSFixedString_char(BSGeometrySegmentFlagData_SegmentBoneDisabledC, BSGeometrySegmentFlagData_GetSegmentBoneName());
 }
-}   // namespace ns_BSGeometrySegmentFlagData_GetEnabled
 
 // @f4 0x1401ed300
 namespace ns_VatsEffectTarget_HighlightPart_VatsEffectControl {
@@ -5692,7 +5690,6 @@ void* init_spCustomCamera(void) {
 }   // namespace ns_init_spCustomCamera
 
 // @f4 0x1429b92c0
-namespace ns_init_strLimbNodeName {
 class BSFixedString;
 
 extern BSFixedString strLimbNodeName;
@@ -5705,7 +5702,6 @@ void init_strLimbNodeName()
     BSFixedString_ctor_char(&strLimbNodeName, "Severed Limbs");
     atexit_atonexit(atexit_strLimbNodeName);
 }
-}   // namespace ns_init_strLimbNodeName
 
 // @f4 0x142b5e2c0
 namespace ns_atexit_VatsEffectControl_EffectOccluders {

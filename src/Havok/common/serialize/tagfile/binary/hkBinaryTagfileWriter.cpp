@@ -72,7 +72,6 @@ void* hkMap_ctor_hkDataObject_Handle_Writer_HandleOps_hkBinaryTagfileWriter_2(vo
 }   // namespace ns_hkMap_ctor_hkDataObject_Handle_Writer_HandleOps_hkBinaryTagfileWriter_2
 
 // @f4 0x1417e8720
-namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_ctor {
 void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_init(void*);
 
 void* hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_ctor(void* apArg1)
@@ -80,7 +79,6 @@ void* hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_ctor(void* apArg1)
     hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_init(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_ctor
 
 // @f4 0x1417e8a70
 namespace ns_hkArray_hkDataObject_hkContainerTempAllocator_dtor {
@@ -1947,7 +1945,6 @@ hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
 }   // namespace ns_hkArray_Writer_TodoItem_hkContainerTempAllocator_reserve
 
 // @f4 0x1417eb0a0
-namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_reserve {
 void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_resizeTable(void* owner, uint32_t* result, void* arg, int32_t capacity);
 
 void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_reserve(void* owner, void* arg, int32_t count)
@@ -1960,7 +1957,6 @@ void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_reserve(void* owner, voi
     uint32_t result;
     hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_resizeTable(owner, &result, arg, capacity);
 }
-}   // namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_reserve
 
 // @f4 0x1417ebea0
 namespace ns_hkArray_unsigned_char_hkContainerTempAllocator_setSize_hkBinaryTagfileWriter {
@@ -2228,7 +2224,6 @@ void Writer_writeHeader(int64_t self)
 }   // namespace ns_Writer_writeHeader
 
 // @f4 0x1417ec890
-namespace ns_Writer_writeInt {
 void hkOArchive_write8u(void* writer, uint8_t byte);
 
 void Writer_writeInt(void* writer, int64_t value)
@@ -2256,7 +2251,6 @@ void Writer_writeInt(void* writer, int64_t value)
     }
     hkOArchive_write8u(writer, byte);
 }
-}   // namespace ns_Writer_writeInt
 
 // @f4 0x1417ec920
 namespace ns_Writer_writeObjectReal {

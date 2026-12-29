@@ -38,14 +38,12 @@ void cleanupLoadedObjecthkbClipGeneratorInternalState(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbClipGeneratorInternalState
 
 // @f4 0x141de0c80
-namespace ns_getVtablehkbClipGeneratorInternalState {
 extern unsigned char hkbClipGeneratorInternalState_vftable[];
 
 void* getVtablehkbClipGeneratorInternalState()
 {
     return hkbClipGeneratorInternalState_vftable;
 }
-}   // namespace ns_getVtablehkbClipGeneratorInternalState
 
 // @f4 0x141de0c90
 namespace ns_hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_ctor {
@@ -101,7 +99,6 @@ void* hkbClipGeneratorInternalState_operator_new_hkbClipGeneratorInternalStateRe
 }   // namespace ns_hkbClipGeneratorInternalState_operator_new_hkbClipGeneratorInternalStateReflection
 
 // @f4 0x142afa510
-namespace ns_init_hkbClipGeneratorInternalStateClass {
 extern unsigned char hkbClipGeneratorInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbClipGeneratorInternalStateClass[];
@@ -112,7 +109,6 @@ void init_hkbClipGeneratorInternalStateClass()
 {
     hkClass_ctor(hkbClipGeneratorInternalStateClass, "hkbClipGeneratorInternalState", hkReferencedObjectClass_2, 112, 0, 0, 0, 0, hkbClipGeneratorInternalStateClass_Members, 9, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbClipGeneratorInternalStateClass
 
 // @f4 0x142afa580
 namespace ns_init_hkbClipGeneratorInternalStateTypeInfo {

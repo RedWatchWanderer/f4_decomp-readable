@@ -5586,12 +5586,10 @@ void BSTArray_IPathingNodeGenerator_BSScrapArrayAllocator_DestructItems()
 }   // namespace ns_BSTArray_IPathingNodeGenerator_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x14249b2f0
-namespace ns_BSTArray_ISmoothingRayValidator_BSScrapArrayAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_ISmoothingRayValidator_BSScrapArrayAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_ISmoothingRayValidator_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x14249b300
 namespace ns_BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_DestructItems {

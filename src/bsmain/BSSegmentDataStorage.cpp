@@ -20,12 +20,10 @@ BSSegmentDataStorage* BSSegmentDataStorage_CreateClone(BSSegmentDataStorage* sel
 }   // namespace ns_BSSegmentDataStorage_CreateClone
 
 // @f4 0x141cf9bf0
-namespace ns_BSSegmentDataStorage_CopyMembers {
 // Does nothing (an empty override or callback).
 void BSSegmentDataStorage_CopyMembers()
 {
 }
-}   // namespace ns_BSSegmentDataStorage_CopyMembers
 
 // @f4 0x141cf9c00
 namespace ns_BSSegmentDataStorage_ApplyTo {
@@ -126,7 +124,6 @@ extern "C" void BSSegmentDataStorage_Restore(void* self)
 }   // namespace ns_BSSegmentDataStorage_Restore
 
 // @f4 0x141cf9c60
-namespace ns_BSSegmentDataStorage_HasExtra {
 extern char BSSegmentDataStorage_TagS;
 
 void* NiObjectNET_GetExtraData(void* object, void* table);
@@ -136,7 +133,6 @@ bool BSSegmentDataStorage_HasExtra(void* object)
 {
     return NiObjectNET_GetExtraData(object, &BSSegmentDataStorage_TagS) != 0;
 }
-}   // namespace ns_BSSegmentDataStorage_HasExtra
 
 // @f4 0x142af57f0
 namespace ns_init_BSSegmentDataStorage_TagS {
@@ -156,7 +152,6 @@ void InitializeSEGDATAFixedString()
 }   // namespace ns_init_BSSegmentDataStorage_TagS
 
 // @f4 0x142af5820
-namespace ns_init_BSSegmentDataStorage_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSSegmentDataStorage_ms_RTTI;
@@ -168,7 +163,6 @@ void init_BSSegmentDataStorage_ms_RTTI()
 {
     NiRTTI_ctor(&BSSegmentDataStorage_ms_RTTI, "BSSegmentDataStorage", &NiExtraData_ms_RTTI);
 }
-}   // namespace ns_init_BSSegmentDataStorage_ms_RTTI
 
 // @f4 0x142bfec20
 namespace ns_atexit_BSSegmentDataStorage_TagS {

@@ -130,7 +130,6 @@ void* hkbExtrapolatingTransitionEffectInternalState_dtor(Object* apArg1)
 }   // namespace ns_hkbExtrapolatingTransitionEffectInternalState_dtor
 
 // @f4 0x141de3a90
-namespace ns_hkbExtrapolatingTransitionEffectInternalState_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -144,7 +143,6 @@ void hkbExtrapolatingTransitionEffectInternalState_operator_delete(GameObject* o
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbExtrapolatingTransitionEffectInternalState_operator_delete
 
 // @f4 0x141de3ae0
 namespace ns_hkbExtrapolatingTransitionEffectInternalState_scalar_deleting_dtor {
@@ -190,7 +188,6 @@ void init_hkbExtrapolatingTransitionEffectInternalStateClass()
 }   // namespace ns_init_hkbExtrapolatingTransitionEffectInternalStateClass
 
 // @f4 0x142afc380
-namespace ns_init_hkbExtrapolatingTransitionEffectInternalStateTypeInfo {
 extern const char* hkbExtrapolatingTransitionEffectInternalStateTypeInfo;
 extern const char* hkbExtrapolatingTransitionEffectInternalStateTypeInfo_m_scopedName;
 extern void* hkbExtrapolatingTransitionEffectInternalStateTypeInfo_m_finishLoadedObjectFunction;
@@ -211,4 +208,3 @@ void init_hkbExtrapolatingTransitionEffectInternalStateTypeInfo()
 	hkbExtrapolatingTransitionEffectInternalStateTypeInfo_m_vtable = pType;
 	hkbExtrapolatingTransitionEffectInternalStateTypeInfo_m_size = 0x180;
 }
-}   // namespace ns_init_hkbExtrapolatingTransitionEffectInternalStateTypeInfo

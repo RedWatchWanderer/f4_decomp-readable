@@ -139,7 +139,6 @@ void NiPSysGravityFieldModifier_LoadBinary(NiPSysGravityFieldModifier* self, NiS
 }   // namespace ns_NiPSysGravityFieldModifier_LoadBinary
 
 // @f4 0x141c728c0
-namespace ns_NiPSysGravityFieldModifier_LinkObject {
 void NiPSysFieldModifier_LinkObject();
 
 void NiPSysGravityFieldModifier_LinkObject(void)
@@ -147,10 +146,8 @@ void NiPSysGravityFieldModifier_LinkObject(void)
     NiPSysFieldModifier_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysGravityFieldModifier_LinkObject
 
 // @f4 0x141c728d0
-namespace ns_NiPSysGravityFieldModifier_RegisterStreamables {
 void NiPSysFieldModifier_RegisterStreamables();
 
 void NiPSysGravityFieldModifier_RegisterStreamables(void)
@@ -158,7 +155,6 @@ void NiPSysGravityFieldModifier_RegisterStreamables(void)
     NiPSysFieldModifier_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysGravityFieldModifier_RegisterStreamables
 
 // @f4 0x141c728e0
 namespace ns_NiPSysGravityFieldModifier_SaveBinary {
@@ -206,7 +202,6 @@ void NiPSysGravityFieldModifier::SaveBinary(NiStream& stream)
 }   // namespace ns_NiPSysGravityFieldModifier_SaveBinary
 
 // @f4 0x141c72a10
-namespace ns_NiPSysGravityFieldModifier_ctor_char {
 // The virtual table of NiPSysGravityFieldModifier, written into the object before the derived members.
 // src: RTTI
 extern "C" uint8_t NiPSysGravityFieldModifier_vftable[];
@@ -223,7 +218,6 @@ void* NiPSysGravityFieldModifier_Init(void* self, void* pcName, void* pkFieldObj
     NiPSysGravityFieldModifier_SetDirection(self, vector);
     return self;
 }
-}   // namespace ns_NiPSysGravityFieldModifier_ctor_char
 
 // @f4 0x141c72e60
 namespace ns_NiPSysGravityFieldModifier_ProcessClone {
@@ -298,7 +292,6 @@ void NiPSysGravityFieldModifier_ProcessClone(NiPSysGravityFieldModifier* self, N
 }   // namespace ns_NiPSysGravityFieldModifier_ProcessClone
 
 // @f4 0x141c733e0
-namespace ns_CreateNS_NiPSysGravityFieldModifier_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysGravityFieldModifier_CreateObject();
 
@@ -307,10 +300,8 @@ void CreateNS_NiPSysGravityFieldModifier_Create(void)
     NiPSysGravityFieldModifier_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysGravityFieldModifier_Create
 
 // @f4 0x141c73400
-namespace ns_NiPSysGravityFieldModifier_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -330,7 +321,6 @@ void* NiPSysGravityFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysGravityFieldModifier_scalar_deleting_dtor
 
 // @f4 0x141c73460
 namespace ns_NiPSysGravityFieldModifier_GetRTTI {
@@ -350,7 +340,6 @@ const NiRTTI* NiPSysGravityFieldModifier::GetRTTI() const
 }   // namespace ns_NiPSysGravityFieldModifier_GetRTTI
 
 // @f4 0x142af3710
-namespace ns_init_NiPSysGravityFieldModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysGravityFieldModifier_ms_RTTI;
@@ -362,4 +351,3 @@ void init_NiPSysGravityFieldModifier_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysGravityFieldModifier_ms_RTTI, "NiPSysGravityFieldModifier", &NiPSysFieldModifier_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysGravityFieldModifier_ms_RTTI

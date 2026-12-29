@@ -55,7 +55,6 @@ NiObject* NiPSysFieldAttenuationCtlr_CreateClone(NiPSysFieldAttenuationCtlr* sel
 }   // namespace ns_NiPSysFieldAttenuationCtlr_CreateClone
 
 // @f4 0x141c71d20
-namespace ns_NiPSysFieldAttenuationCtlr_LoadBinary {
 void NiPSysModifierFloatCtlr_LoadBinary();
 
 void NiPSysFieldAttenuationCtlr_LoadBinary(void)
@@ -63,10 +62,8 @@ void NiPSysFieldAttenuationCtlr_LoadBinary(void)
     NiPSysModifierFloatCtlr_LoadBinary();
     return;
 }
-}   // namespace ns_NiPSysFieldAttenuationCtlr_LoadBinary
 
 // @f4 0x141c71d30
-namespace ns_NiPSysFieldAttenuationCtlr_LinkObject {
 void NiPSysModifierFloatCtlr_LinkObject();
 
 void NiPSysFieldAttenuationCtlr_LinkObject(void)
@@ -74,7 +71,6 @@ void NiPSysFieldAttenuationCtlr_LinkObject(void)
     NiPSysModifierFloatCtlr_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysFieldAttenuationCtlr_LinkObject
 
 // @f4 0x141c71d40
 namespace ns_NiPSysFieldAttenuationCtlr_RegisterStreamables {
@@ -102,7 +98,6 @@ bool NiPSysFieldAttenuationCtlr::RegisterStreamables(NiStream& kStream)
 }   // namespace ns_NiPSysFieldAttenuationCtlr_RegisterStreamables
 
 // @f4 0x141c71d50
-namespace ns_NiPSysFieldAttenuationCtlr_SaveBinary {
 void NiPSysModifierFloatCtlr_SaveBinary();
 
 void NiPSysFieldAttenuationCtlr_SaveBinary(void)
@@ -110,10 +105,8 @@ void NiPSysFieldAttenuationCtlr_SaveBinary(void)
     NiPSysModifierFloatCtlr_SaveBinary();
     return;
 }
-}   // namespace ns_NiPSysFieldAttenuationCtlr_SaveBinary
 
 // @f4 0x141c71d60
-namespace ns_NiPSysFieldAttenuationCtlr_IsEqual {
 void NiPSysModifierFloatCtlr_IsEqual();
 
 void NiPSysFieldAttenuationCtlr_IsEqual(void)
@@ -121,7 +114,6 @@ void NiPSysFieldAttenuationCtlr_IsEqual(void)
     NiPSysModifierFloatCtlr_IsEqual();
     return;
 }
-}   // namespace ns_NiPSysFieldAttenuationCtlr_IsEqual
 
 // @f4 0x141c71e20
 namespace ns_NiPSysFieldAttenuationCtlr_ctor_char {
@@ -146,7 +138,6 @@ CombatInventoryItem* CombatInventoryItem::NiPSysFieldAttenuationCtlr_ctor_char()
 }   // namespace ns_NiPSysFieldAttenuationCtlr_ctor_char
 
 // @f4 0x141c71e50
-namespace ns_NiPSysFieldAttenuationCtlr_ctor {
 extern const char NiPSysFieldAttenuationCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 
@@ -156,7 +147,6 @@ DispatchObject* NiPSysFieldAttenuationCtlr_ctor(DispatchObject* self)
     self->dispatch = NiPSysFieldAttenuationCtlr_vftable;
     return self;
 }
-}   // namespace ns_NiPSysFieldAttenuationCtlr_ctor
 
 // @f4 0x141c71e80
 namespace ns_NiPSysFieldAttenuationCtlr_InterpTargetIsCorrectType {
@@ -277,7 +267,6 @@ void Object::NiPSysFieldAttenuationCtlr_SetTargetFloatValue(float a_value)
 }   // namespace ns_NiPSysFieldAttenuationCtlr_SetTargetFloatValue
 
 // @f4 0x141c71f40
-namespace ns_CreateNS_NiPSysFieldAttenuationCtlr_Create {
 void NiPSysFieldAttenuationCtlr_CreateObject();
 
 void CreateNS_NiPSysFieldAttenuationCtlr_Create(void)
@@ -285,10 +274,8 @@ void CreateNS_NiPSysFieldAttenuationCtlr_Create(void)
     NiPSysFieldAttenuationCtlr_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysFieldAttenuationCtlr_Create
 
 // @f4 0x141c71f50
-namespace ns_NiPSysFieldAttenuationCtlr_dtor {
 void NiPSysModifierCtlr_dtor();
 
 void NiPSysFieldAttenuationCtlr_dtor(void)
@@ -296,10 +283,8 @@ void NiPSysFieldAttenuationCtlr_dtor(void)
     NiPSysModifierCtlr_dtor();
     return;
 }
-}   // namespace ns_NiPSysFieldAttenuationCtlr_dtor
 
 // @f4 0x141c71f60
-namespace ns_NiPSysFieldAttenuationCtlr_scalar_deleting_dtor {
 class NiPSysFieldAttenuationCtlr;
 struct MemoryManager;
 
@@ -320,7 +305,6 @@ NiPSysFieldAttenuationCtlr* NiPSysFieldAttenuationCtlr_scalar_deleting_dtor(NiPS
     }
     return controller;
 }
-}   // namespace ns_NiPSysFieldAttenuationCtlr_scalar_deleting_dtor
 
 // @f4 0x141c71fd0
 namespace ns_NiPSysFieldAttenuationCtlr_GetRTTI {
@@ -340,17 +324,14 @@ const NiRTTI* NiPSysFieldAttenuationCtlr::GetRTTI() const
 }   // namespace ns_NiPSysFieldAttenuationCtlr_GetRTTI
 
 // @f4 0x141c71fe0
-namespace ns_NiPSysFieldModifier_SetAttenuation {
 // movss dword ptr [rcx + 0x3c], xmm1. // src: reasoned name
 
 void NiPSysFieldModifier_SetAttenuation(void* self, float fAttenuation)
 {
     ((fields::NiPSysFieldModifier *)self)->m_fAttenuation = fAttenuation;
 }
-}   // namespace ns_NiPSysFieldModifier_SetAttenuation
 
 // @f4 0x142af35c0
-namespace ns_init_NiPSysFieldAttenuationCtlr_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysFieldAttenuationCtlr_ms_RTTI;
@@ -362,4 +343,3 @@ void init_NiPSysFieldAttenuationCtlr_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysFieldAttenuationCtlr_ms_RTTI, "NiPSysFieldAttenuationCtlr", &NiPSysModifierFloatCtlr_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysFieldAttenuationCtlr_ms_RTTI

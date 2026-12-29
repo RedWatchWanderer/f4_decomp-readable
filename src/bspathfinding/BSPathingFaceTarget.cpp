@@ -187,7 +187,6 @@ void BSPathingFaceTarget_ComputeTargetAngle_IMovementState(void* result, Source*
 }   // namespace ns_BSPathingFaceTarget_ComputeTargetAngle_IMovementState
 
 // @f4 0x142b3c2b0
-namespace ns_init_DEG_15_BSPathingFaceTarget {
 extern float DEG_1_BSPathingFaceTarget;
 extern float real_41700000;
 extern float DEG_15_BSPathingFaceTarget;
@@ -196,10 +195,8 @@ void init_DEG_15_BSPathingFaceTarget()
 {
 	DEG_15_BSPathingFaceTarget = real_41700000 * DEG_1_BSPathingFaceTarget;
 }
-}   // namespace ns_init_DEG_15_BSPathingFaceTarget
 
 // @f4 0x142b3c2d0
-namespace ns_init_DEG_1_BSPathingFaceTarget {
 extern float DEG_TO_RAD_BSPathingFaceTarget;
 extern float DEG_1_BSPathingFaceTarget;
 
@@ -207,10 +204,8 @@ void init_DEG_1_BSPathingFaceTarget()
 {
     DEG_1_BSPathingFaceTarget = DEG_TO_RAD_BSPathingFaceTarget;
 }
-}   // namespace ns_init_DEG_1_BSPathingFaceTarget
 
 // @f4 0x142b3c2f0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathingFaceTarget {
 extern float DEG_15_BSPathingFaceTarget;
 extern float fMaxAngleToConsiderForwardC_BSPathingFaceTarget;
 
@@ -218,10 +213,8 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathingFaceTarget()
 {
     fMaxAngleToConsiderForwardC_BSPathingFaceTarget = DEG_15_BSPathingFaceTarget;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathingFaceTarget
 
 // @f4 0x142b3c380
-namespace ns_init_Movement_Constants_fSmallAngleS_BSPathingFaceTarget {
 extern float DEG_1_BSPathingFaceTarget;
 extern float fSmallAngleS_BSPathingFaceTarget;
 
@@ -229,10 +222,8 @@ void init_Movement_Constants_fSmallAngleS_BSPathingFaceTarget()
 {
     fSmallAngleS_BSPathingFaceTarget = DEG_1_BSPathingFaceTarget;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_BSPathingFaceTarget
 
 // @f4 0x142b3c3a0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSPathingFaceTarget {
 extern float DEG_1_BSPathingFaceTarget;
 extern float fSmallAngleSpeedS_BSPathingFaceTarget;
 
@@ -240,4 +231,3 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSPathingFaceTarget()
 {
     fSmallAngleSpeedS_BSPathingFaceTarget = DEG_1_BSPathingFaceTarget;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSPathingFaceTarget

@@ -915,24 +915,20 @@ void Scaleform_Render_Text_SGMLParser_wchar_t_AppendCharToBuf(Buffer* buffer, ui
 }   // namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_AppendCharToBuf
 
 // @f4 0x1423e3470
-namespace ns_Scaleform_Render_Text_StyledText_AppendString_char_TextFormat {
 void Scaleform_Render_Text_StyledText_AppendString_char_NewLinePolicy_TextFormat(unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
 
 void Scaleform_Render_Text_StyledText_AppendString_char_TextFormat(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
 	Scaleform_Render_Text_StyledText_AppendString_char_NewLinePolicy_TextFormat(auiArg0, auiArg1, auiArg2, 1, auiArg3, auiArg4);
 }
-}   // namespace ns_Scaleform_Render_Text_StyledText_AppendString_char_TextFormat
 
 // @f4 0x1423e34a0
-namespace ns_Scaleform_Render_Text_StyledText_AppendString_wchar_t_TextFormat {
 void Scaleform_Render_Text_StyledText_AppendString_wchar_t_NewLinePolicy(unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
 
 void Scaleform_Render_Text_StyledText_AppendString_wchar_t_TextFormat(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
 	Scaleform_Render_Text_StyledText_AppendString_wchar_t_NewLinePolicy(auiArg0, auiArg1, auiArg2, 1, auiArg3, auiArg4);
 }
-}   // namespace ns_Scaleform_Render_Text_StyledText_AppendString_wchar_t_TextFormat
 
 // @f4 0x1423e34d0
 namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_AppendToBuf {
@@ -1902,7 +1898,6 @@ template bool SGMLParser<wchar_t>::GetNextAttributeValue(const wchar_t** value, 
 }   // namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_GetNextAttributeValue
 
 // @f4 0x1423e4360
-namespace ns_Scaleform_Render_Text_SGMLCharIter_wchar_t_IsDigit {
 // The C runtime's isdigit, called through its import thunk.
 extern "C" int __cdecl isdigit(int character);
 
@@ -1911,7 +1906,6 @@ bool Scaleform_Render_Text_SGMLCharIter_wchar_t_IsDigit(int character)
 {
     return isdigit(character) != 0;
 }
-}   // namespace ns_Scaleform_Render_Text_SGMLCharIter_wchar_t_IsDigit
 
 // @f4 0x1423e43d0
 namespace ns_Scaleform_Render_Text_SGMLCharIter_wchar_t_IsSpace {
@@ -1944,13 +1938,11 @@ template<> bool SGMLCharIter<wchar_t>::IsSpace(unsigned long code)
 }   // namespace ns_Scaleform_Render_Text_SGMLCharIter_wchar_t_IsSpace
 
 // @f4 0x1423e4430
-namespace ns_Scaleform_Render_Text_SGMLCharIter_wchar_t_IsXDigit {
 extern "C" int isxdigit(int);
 bool Scaleform_Render_Text_SGMLCharIter_wchar_t_IsXDigit(int ch)
 {
     return isxdigit(ch) != 0;
 }
-}   // namespace ns_Scaleform_Render_Text_SGMLCharIter_wchar_t_IsXDigit
 
 // @f4 0x1423e4450
 namespace ns_Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Less {
@@ -2343,7 +2335,6 @@ bool Scaleform::Render::Text::StyledText::ParseHtml(const char* phtml, size_t ht
 }   // namespace ns_Scaleform_Render_Text_StyledText_ParseHtml_char
 
 // @f4 0x1423e4af0
-namespace ns_Scaleform_Render_Text_StyledText_ParseHtml_wchar_t {
 void Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t(void* a, void* b, void* c, void* d, bool e, bool f);
 
 // Reasoned: forwards to Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t.
@@ -2351,10 +2342,8 @@ void Scaleform_Render_Text_StyledText_ParseHtml_wchar_t(void* a, void* b, void* 
 {
     Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t(a, b, c, d, e, f);
 }
-}   // namespace ns_Scaleform_Render_Text_StyledText_ParseHtml_wchar_t
 
 // @f4 0x1423e4b10
-namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_ParseInt {
 extern "C" int isdigit(int c);
 
 // Parses an optionally signed decimal number from a wide string of the given length.
@@ -2387,7 +2376,6 @@ bool Scaleform_Render_Text_SGMLParser_wchar_t_ParseInt(int32_t* out, const wchar
     *out = sign * value;
     return true;
 }
-}   // namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_ParseInt
 
 // @f4 0x1423e4bc0
 namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_ParseName {
@@ -3109,7 +3097,6 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_SGMLStackElemDesc(ScaleformArrayD
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_SGMLStackElemDesc
 
 // @f4 0x1423e5260
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_HTMLImageTagInfo {
 uint64_t Scaleform_ArrayDataBase_Reserve_StyledText(uint64_t, uint64_t, uint64_t);
 uint64_t Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo(uint64_t, uint64_t);
 
@@ -3137,10 +3124,8 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_HTMLImageTagInfo(uint64_t self, u
     *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
     return;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_HTMLImageTagInfo
 
 // @f4 0x1423e5300
-namespace ns_Scaleform_SFiswalnum {
 // Character class table: one entry per high byte (0 = none, 1 = all, else index of 16 bitmap rows).
 extern const uint16_t Scaleform_UnicodeAlnumBits[];
 
@@ -3154,7 +3139,6 @@ int Scaleform_SFiswalnum(wchar_t ch)
         return page;
     return (Scaleform_UnicodeAlnumBits[page + ((ch >> 4) & 0xf)] & (1 << (ch & 0xf))) != 0;
 }
-}   // namespace ns_Scaleform_SFiswalnum
 
 // @f4 0x1423e5350
 namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_SetCondenseWhite {

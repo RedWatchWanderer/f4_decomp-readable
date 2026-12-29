@@ -33,7 +33,6 @@ void NiSkinData_LinkObject(void)
 }   // namespace ns_NiSkinData_LinkObject
 
 // @f4 0x141bccb20
-namespace ns_NiSkinData_RegisterStreamables {
 unsigned char NiObject_RegisterStreamables();
 
 bool NiSkinData_RegisterStreamables()
@@ -41,7 +40,6 @@ bool NiSkinData_RegisterStreamables()
     unsigned char result = NiObject_RegisterStreamables();
     return result != 0;
 }
-}   // namespace ns_NiSkinData_RegisterStreamables
 
 // @f4 0x141bccb40
 namespace ns_NiSkinData_SaveBinary {
@@ -874,7 +872,6 @@ void* NiSkinData_operator_new(size_t bytes)
 }   // namespace ns_NiSkinData_operator_new
 
 // @f4 0x141bcd9a0
-namespace ns_NiSkinData_operator_delete {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -890,7 +887,6 @@ void NiSkinData_operator_delete(void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
 }
-}   // namespace ns_NiSkinData_operator_delete
 
 // @f4 0x141bcd9e0
 namespace ns_NiSkinData_scalar_deleting_dtor {
@@ -950,7 +946,6 @@ uint64_t NiMessageBox()
 }   // namespace ns_NiMessageBox
 
 // @f4 0x142aefc40
-namespace ns_init_NiSkinData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiSkinData_ms_RTTI;
@@ -962,4 +957,3 @@ void init_NiSkinData_ms_RTTI()
 {
     NiRTTI_ctor(&NiSkinData_ms_RTTI, "NiSkinData", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_NiSkinData_ms_RTTI

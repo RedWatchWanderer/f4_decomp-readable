@@ -14,7 +14,6 @@
 #include "BSSimpleList.h"
 
 // @f4 0x14083a850
-namespace ns_DialogueCameraState_HandleEvent_ButtonEvent {
 extern unsigned char atexit_UserEvents_QForward_ForwardStr[];
 extern unsigned char atexit_UserEvents_QTogglePOV_TogglePOVStr[];
 extern unsigned char fDialogueCameraPlayerControlsTimer_uValue_str[];
@@ -189,7 +188,6 @@ void DialogueCameraState_HandleEvent_ButtonEvent(__int64 self, __int64 apEvent)
     ThirdPersonState_HandleEvent((__int64)(v1238), (__int64)(v1237));
     return;
 }
-}   // namespace ns_DialogueCameraState_HandleEvent_ButtonEvent
 
 // @f4 0x14083aa30
 namespace ns_DialogueCameraState_HandleEvent_ThumbstickEvent {

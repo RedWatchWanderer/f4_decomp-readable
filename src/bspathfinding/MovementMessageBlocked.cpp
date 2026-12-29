@@ -48,7 +48,6 @@ int MovementMessageBlocked_GetType()
 }   // namespace ns_MovementMessageBlocked_GetType
 
 // @f4 0x1425368e0
-namespace ns_MovementMessageBlocked_GetClassType {
 extern int icrc_MovementMessageBlocked;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -60,7 +59,6 @@ int MovementMessageBlocked_GetClassType()
     }
     return icrc_MovementMessageBlocked;
 }
-}   // namespace ns_MovementMessageBlocked_GetClassType
 
 // @f4 0x142536920
 namespace ns_MovementMessageBlocked_Write {
@@ -369,7 +367,6 @@ void* MovementMessageBlocked::MovementMessageBlocked_scalar_deleting_dtor(unsign
 }   // namespace ns_MovementMessageBlocked_scalar_deleting_dtor
 
 // @f4 0x142536ca0
-namespace ns_BSTDerivedCreator_MovementMessageBlocked_MovementMessage_Create {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -394,7 +391,6 @@ void* BSTDerivedCreator_MovementMessageBlocked_MovementMessage_Create(void) {
     }
     return nullptr;
 }
-}   // namespace ns_BSTDerivedCreator_MovementMessageBlocked_MovementMessage_Create
 
 // @f4 0x142536d00
 #pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")

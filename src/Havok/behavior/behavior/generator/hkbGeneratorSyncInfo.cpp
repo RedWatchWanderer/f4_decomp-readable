@@ -12,7 +12,6 @@
 #include "fields/hkbGeneratorSyncInfo.h"
 
 // @f4 0x1418bba60
-namespace ns_hkbGeneratorSyncInfo_ctor {
 extern void hkbGeneratorSyncInfo_ActiveInterval_ctor(uint64_t);
 
 int64_t hkbGeneratorSyncInfo_ctor(int64_t self)
@@ -31,7 +30,6 @@ int64_t hkbGeneratorSyncInfo_ctor(int64_t self)
   } while (index < 0x10);
   return self;
 }
-}   // namespace ns_hkbGeneratorSyncInfo_ctor
 
 // @f4 0x1418bbad0
 namespace ns_hkbGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag {
@@ -314,7 +312,6 @@ void* hkbGeneratorSyncInfo_ctor_2(Object* apArg1, void* apArg2)
 }   // namespace ns_hkbGeneratorSyncInfo_ctor_2
 
 // @f4 0x1418bc5e0
-namespace ns_hkbReferencedGeneratorSyncInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -328,7 +325,6 @@ void hkbReferencedGeneratorSyncInfo_operator_delete(GameObject* object, uint64_t
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbReferencedGeneratorSyncInfo_operator_delete
 
 // @f4 0x1418bc630
 namespace ns_hkbReferencedGeneratorSyncInfo_scalar_deleting_dtor {

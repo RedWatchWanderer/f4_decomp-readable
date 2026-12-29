@@ -17,14 +17,12 @@ void* hknpBody_staticClass()
 }   // namespace ns_hknpBody_staticClass
 
 // @f4 0x141a6a5a0
-namespace ns_hknpBodyCinfo_staticClass {
 extern unsigned char hknpBodyCinfoClass[];
 
 void* hknpBodyCinfo_staticClass()
 {
     return hknpBodyCinfoClass;
 }
-}   // namespace ns_hknpBodyCinfo_staticClass
 
 // @f4 0x141a6a5b0
 namespace ns_cleanupLoadedObjecthknpBody {
@@ -34,7 +32,6 @@ void cleanupLoadedObjecthknpBody()
 }   // namespace ns_cleanupLoadedObjecthknpBody
 
 // @f4 0x141a6a5c0
-namespace ns_finishLoadedObjecthknpBodyCinfo {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* ptr);
 
 void finishLoadedObjecthknpBodyCinfo(void* object)
@@ -42,7 +39,6 @@ void finishLoadedObjecthknpBodyCinfo(void* object)
     if (object != 0)
         hkStringPtr_ctor_hkFinishLoadedObjectFlag((uint8_t*)object + 0x20);
 }
-}   // namespace ns_finishLoadedObjecthknpBodyCinfo
 
 // @f4 0x141a6a5e0
 namespace ns_cleanupLoadedObjecthknpBodyCinfo {
@@ -119,7 +115,6 @@ void init_hknpBody_Members()
 }   // namespace ns_init_hknpBody_Members
 
 // @f4 0x142ae8380
-namespace ns_init_hknpBodyCinfoClass {
 extern unsigned char hknpBodyCinfo_Default[];
 extern unsigned char hknpBodyCinfoClass_Members[];
 extern unsigned char hknpBodyCinfoClass[];
@@ -130,7 +125,6 @@ void init_hknpBodyCinfoClass()
 {
     hkClass_ctor(hknpBodyCinfoClass, "hknpBodyCinfo", 0, 96, 0, 0, 0, 0, hknpBodyCinfoClass_Members, 14, hknpBodyCinfo_Default, 0, 0, 2);
 }
-}   // namespace ns_init_hknpBodyCinfoClass
 
 // @f4 0x142ae83f0
 namespace ns_init_hknpBodyCinfoClass_Members {
@@ -144,7 +138,6 @@ void init_hknpBodyCinfoClass_Members()
 }   // namespace ns_init_hknpBodyCinfoClass_Members
 
 // @f4 0x142ae8400
-namespace ns_init_hknpBodyClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -167,4 +160,3 @@ void InitHknpBodyClass()
     hkClass_ctor(&hknpBodyClass, "hknpBody", 0, 0x90, 0, 0, hknpBodyEnums, 2, hknpBody_Members, 0x14, hknpBody_Default, 0,
                   0, 1);
 }
-}   // namespace ns_init_hknpBodyClass

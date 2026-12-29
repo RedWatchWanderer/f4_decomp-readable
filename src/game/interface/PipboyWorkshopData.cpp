@@ -2242,7 +2242,6 @@ void init_PipboyWorkshopData_TextKeySC()
 }   // namespace ns_init_PipboyWorkshopData_TextKeySC
 
 // @f4 0x142a93ca0
-namespace ns_init_PipboyWorkshopData_ValueKeySC {
 class BSFixedString;
 
 extern BSFixedString PipboyWorkshopData_ValueKeySC;
@@ -2255,7 +2254,6 @@ void init_PipboyWorkshopData_ValueKeySC()
     BSFixedString_ctor_char(&PipboyWorkshopData_ValueKeySC, "value");
     atexit_atonexit(atexit_PipboyWorkshopData_ValueKeySC);
 }
-}   // namespace ns_init_PipboyWorkshopData_ValueKeySC
 
 // @f4 0x142a93cd0
 namespace ns_init_PipboyWorkshopData_WorkshopDataListKeySC {

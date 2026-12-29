@@ -54,7 +54,6 @@ void* CreateGuardedProperty(void* self, void* arg) {
 }   // namespace ns_NiVisController_CreateClone
 
 // @f4 0x141c25e20
-namespace ns_NiVisController_LoadBinary {
 void NiBoolInterpController_LoadBinary();
 
 void NiVisController_LoadBinary(void)
@@ -62,10 +61,8 @@ void NiVisController_LoadBinary(void)
     NiBoolInterpController_LoadBinary();
     return;
 }
-}   // namespace ns_NiVisController_LoadBinary
 
 // @f4 0x141c25e30
-namespace ns_NiVisController_LinkObject {
 void NiBoolInterpController_LinkObject();
 
 void NiVisController_LinkObject(void)
@@ -73,10 +70,8 @@ void NiVisController_LinkObject(void)
     NiBoolInterpController_LinkObject();
     return;
 }
-}   // namespace ns_NiVisController_LinkObject
 
 // @f4 0x141c25e40
-namespace ns_NiVisController_RegisterStreamables {
 void NiBoolInterpController_RegisterStreamables();
 
 void NiVisController_RegisterStreamables(void)
@@ -84,10 +79,8 @@ void NiVisController_RegisterStreamables(void)
     NiBoolInterpController_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiVisController_RegisterStreamables
 
 // @f4 0x141c25e50
-namespace ns_NiVisController_SaveBinary {
 void NiBoolInterpController_SaveBinary();
 
 void NiVisController_SaveBinary(void)
@@ -95,10 +88,8 @@ void NiVisController_SaveBinary(void)
     NiBoolInterpController_SaveBinary();
     return;
 }
-}   // namespace ns_NiVisController_SaveBinary
 
 // @f4 0x141c25e60
-namespace ns_NiVisController_IsEqual {
 void NiBoolInterpController_IsEqual();
 
 void NiVisController_IsEqual(void)
@@ -106,7 +97,6 @@ void NiVisController_IsEqual(void)
     NiBoolInterpController_IsEqual();
     return;
 }
-}   // namespace ns_NiVisController_IsEqual
 
 // @f4 0x141c25e70
 namespace ns_NiVisController_CreateObject {
@@ -439,7 +429,6 @@ void NiVisController_GetTargetBoolValue(const Node* node, uint8_t* out)
 }   // namespace ns_NiVisController_GetTargetBoolValue
 
 // @f4 0x141c26080
-namespace ns_CreateNS_NiVisController_Create {
 void NiVisController_CreateObject();
 
 void CreateNS_NiVisController_Create(void)
@@ -447,7 +436,6 @@ void CreateNS_NiVisController_Create(void)
     NiVisController_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiVisController_Create
 
 // @f4 0x141c26090
 namespace ns_NiBoolInterpController_dtor {
@@ -560,7 +548,6 @@ const NiRTTI* NiVisController::GetRTTI() const
 }   // namespace ns_NiVisController_GetRTTI
 
 // @f4 0x142af0c50
-namespace ns_init_NiVisController_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiVisController_ms_RTTI;
@@ -572,4 +559,3 @@ void init_NiVisController_ms_RTTI()
 {
     NiRTTI_ctor(&NiVisController_ms_RTTI, "NiVisController", &NiBoolInterpController_ms_RTTI);
 }
-}   // namespace ns_init_NiVisController_ms_RTTI

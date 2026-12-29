@@ -11,7 +11,6 @@
 #include "shared/hclConstraintSet.h"
 
 // @f4 0x141f78360
-namespace ns_hkMath_quadReciprocalSquareRoot_hclAntiPinchConstraintSetCpu {
 extern "C" {
     extern __m128 hkMath_hkSse_floatThree;
     extern __m128 hkMath_hkSse_floatHalf;
@@ -37,7 +36,6 @@ __m128 hkMath_quadReciprocalSquareRoot_hclAntiPinchConstraintSetCpu(__m128 input
 
     return result;
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_hclAntiPinchConstraintSetCpu
 
 // @f4 0x141f78520
 namespace ns_hclAntiPinchConstraintInstanceData_step {
@@ -133,13 +131,11 @@ hclAntiPinchConstraintSetInstance* hclAntiPinchConstraintSet::hclAntiPinchConstr
 }   // namespace ns_hclAntiPinchConstraintSet_createInstanceData
 
 // @f4 0x141f786c0
-namespace ns_hclAntiPinchConstraintSet_spuSupported {
 unsigned char* hclAntiPinchConstraintSet_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hclAntiPinchConstraintSet_spuSupported
 
 // @f4 0x141f786d0
 namespace ns_hclAntiPinchConstraintSet_spuElfsSupported {

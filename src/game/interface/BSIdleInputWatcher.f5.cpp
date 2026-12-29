@@ -3,8 +3,6 @@
 #include "Setting.h"
 
 // @f4 0x142a756f0
-namespace ns_init_fSecsBeforeIdle {
 // src: PC_PDB_2019 0x142a756f0: fSecsBeforeIdle. One definition, two functions: its dynamic initializer 0x142a756f0 and its atexit
 // destructor 0x142bc6d90.
 SettingT<INISettingCollection> fSecsBeforeIdle("fSecsBeforeIdle:General", 120.0f);
-}   // namespace ns_init_fSecsBeforeIdle

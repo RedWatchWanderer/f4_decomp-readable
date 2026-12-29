@@ -134,7 +134,6 @@ int init_fPowerArmorLimbDamageFactor()
 }   // namespace ns_init_fPowerArmorLimbDamageFactor
 
 // @f4 0x142a74720
-namespace ns_init_fPowerArmorLimbMaxDamageReduction {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -152,7 +151,6 @@ void RegisterGameSetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_fPowerArmorLimbMaxDamageReduction);
 }
-}   // namespace ns_init_fPowerArmorLimbMaxDamageReduction
 
 // @f4 0x142a74790
 namespace ns_init_fPowerArmorLimbMinDamageReduction {

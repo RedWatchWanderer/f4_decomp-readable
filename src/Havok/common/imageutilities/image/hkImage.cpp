@@ -130,7 +130,6 @@ bool hkImage::Descriptor::isInterleaved() const
 }   // namespace ns_hkImage_Descriptor_isInterleaved
 
 // @f4 0x142038750
-namespace ns_hkImage_Descriptor_getNumBitsPerPixel {
 extern uint64_t hkImage_Descriptor_isInterleaved(void);
 extern uint64_t hkImage_getSizeOf(uint64_t);
 
@@ -159,7 +158,6 @@ int hkImage_Descriptor_getNumBitsPerPixel(int64_t self)
   }
   return index * 8;
 }
-}   // namespace ns_hkImage_Descriptor_getNumBitsPerPixel
 
 // @f4 0x1420387c0
 namespace ns_hkImage_dtor {
@@ -201,7 +199,6 @@ void hkImage_createImage(uint64_t imageInfo)
 }   // namespace ns_hkImage_createImage
 
 // @f4 0x142038830
-namespace ns_hkImage_getSizeOf {
 int hkImage_getSizeOf(int mode)
 {
     switch (mode)
@@ -213,7 +210,6 @@ int hkImage_getSizeOf(int mode)
     default: return -1;
     }
 }
-}   // namespace ns_hkImage_getSizeOf
 
 // @f4 0x142038860
 namespace ns_hkDefaultImage_ctor {
@@ -325,20 +321,16 @@ void hkDefaultImage_getDescriptor(Object* apArg1, void* apArg2)
 }   // namespace ns_hkDefaultImage_getDescriptor
 
 // @f4 0x142038950
-namespace ns_hkDefaultImage_accessData {
 uint64_t hkDefaultImage_accessData(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_hkDefaultImage_accessData
 
 // @f4 0x142038960
-namespace ns_hkMath_max2_int_int_hkImage {
 int hkMath_max2_int_int_hkImage(int apArg1, int apArg2)
 {
     return (apArg1 > apArg2 ? apArg1 : apArg2);
 }
-}   // namespace ns_hkMath_max2_int_int_hkImage
 
 // @f4 0x142038970
 namespace ns_hkArrayUtil_constructWithArray_hkImage_ChannelInfo {
@@ -525,7 +517,6 @@ void hkDefaultImage_operator_new(unsigned long long value)
 }   // namespace ns_hkDefaultImage_operator_new
 
 // @f4 0x142038ad0
-namespace ns_hkDefaultImage_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -539,10 +530,8 @@ void hkDefaultImage_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkDefaultImage_operator_delete
 
 // @f4 0x142038b20
-namespace ns_hkImage_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -556,7 +545,6 @@ void hkImage_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkImage_operator_delete
 
 // @f4 0x142038b70
 #pragma push_macro("s_alloc")

@@ -7,7 +7,6 @@
 #include <stdint.h>
 
 // @f4 0x141de4650
-namespace ns_finishLoadedObjecthkbHandIkModifierHand {
 // addr: 0x1419b5830
 // src: RTTI
 
@@ -18,7 +17,6 @@ void finishLoadedObjecthkbHandIkModifierHand(void* obj)
     if (obj != 0)
         hkStringPtr_ctor_hkFinishLoadedObjectFlag((uint8_t*)obj + 0x58);
 }
-}   // namespace ns_finishLoadedObjecthkbHandIkModifierHand
 
 // @f4 0x141de4670
 namespace ns_cleanupLoadedObjecthkbHandIkModifierHand {
@@ -39,7 +37,6 @@ void cleanupLoadedObjecthkbHandIkModifierHand(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbHandIkModifierHand
 
 // @f4 0x141de4680
-namespace ns_finishLoadedObjecthkbHandIkModifier {
 void hkbHandIkModifier_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbHandIkModifier(void* object)
@@ -47,7 +44,6 @@ void finishLoadedObjecthkbHandIkModifier(void* object)
     if (object != 0)
         hkbHandIkModifier_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthkbHandIkModifier
 
 // @f4 0x141de46a0
 namespace ns_cleanupLoadedObjecthkbHandIkModifier {
@@ -193,7 +189,6 @@ TaskData* hkbHandIkModifier_Hand_scalar_deleting_dtor(TaskData* task, uint32_t f
 }   // namespace ns_hkbHandIkModifier_Hand_scalar_deleting_dtor
 
 // @f4 0x142afcf50
-namespace ns_init_hkbHandIkModifier_Members {
 extern uint64_t hkbBlendCurveUtilsBlendCurveEnum;
 extern uint64_t hkbHandIkModifier_Members_1_m_enum;
 
@@ -201,10 +196,8 @@ void init_hkbHandIkModifier_Members()
 {
     hkbHandIkModifier_Members_1_m_enum = hkbBlendCurveUtilsBlendCurveEnum;
 }
-}   // namespace ns_init_hkbHandIkModifier_Members
 
 // @f4 0x142afcf60
-namespace ns_init_hkbHandIkModifierClass {
 extern unsigned char hkbHandIkModifier_Default[];
 extern unsigned char hkbHandIkModifier_Members[];
 extern unsigned char hkbModifierClass[];
@@ -216,10 +209,8 @@ void init_hkbHandIkModifierClass()
 {
     hkClass_ctor(hkbHandIkModifierClass, "hkbHandIkModifier", hkbModifierClass, 128, 0, 0, 0, 0, hkbHandIkModifier_Members, 3, hkbHandIkModifier_Default, 0, 0, 0);
 }
-}   // namespace ns_init_hkbHandIkModifierClass
 
 // @f4 0x142afcfd0
-namespace ns_init_hkbHandIkModifierHandClass {
 extern unsigned char hkbHandIkModifier_HandClass_Members[];
 extern const char hkbHandIkModifierHand_Default[];
 extern unsigned char hkbHandIkModifierHandClass[];
@@ -230,10 +221,8 @@ void init_hkbHandIkModifierHandClass()
 {
     hkClass_ctor(hkbHandIkModifierHandClass, "hkbHandIkModifierHand", 0, 96, 0, 0, 0, 0, hkbHandIkModifier_HandClass_Members, 14, hkbHandIkModifierHand_Default, 0, 0, 4);
 }
-}   // namespace ns_init_hkbHandIkModifierHandClass
 
 // @f4 0x142afd040
-namespace ns_init_hkbHandIkModifierTypeInfo {
 extern const void* hkbHandIkModifierTypeInfo;
 extern const void* hkbHandIkModifierTypeInfo_m_scopedName;
 extern void (*hkbHandIkModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -256,4 +245,3 @@ void init_hkbHandIkModifierTypeInfo()
 	hkbHandIkModifierTypeInfo_m_vtable = pResult;
 	hkbHandIkModifierTypeInfo_m_size = 0x80;
 }
-}   // namespace ns_init_hkbHandIkModifierTypeInfo

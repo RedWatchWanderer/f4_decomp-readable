@@ -38,7 +38,6 @@ void* NiBSScrapAdapter_AllocateFromBSScrap(uint32_t a_size)
 }   // namespace ns_NiBSScrapAdapter_AllocateFromBSScrap
 
 // @f4 0x142971bc0
-namespace ns_NiBSScrapAdapter_DeallocateFromScrap {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -58,4 +57,3 @@ void NiBSScrapAdapter_DeallocateFromScrap(void* object)
         }
     }
 }
-}   // namespace ns_NiBSScrapAdapter_DeallocateFromScrap

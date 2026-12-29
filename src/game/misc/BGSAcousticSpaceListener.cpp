@@ -706,7 +706,6 @@ bool BGSAcousticSpaceListener_lambda_b8c850b6_helper_func_cdecl(ManagedObject* c
 }   // namespace ns_BGSAcousticSpaceListener_lambda_b8c850b6_helper_func_cdecl
 
 // @f4 0x140d12e60
-namespace ns_BGSAcousticSpaceListener_lambda_8a0574a3_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -716,7 +715,6 @@ bool BGSAcousticSpaceListener_lambda_8a0574a3_operator_call(void*, void** handle
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_BGSAcousticSpaceListener_lambda_8a0574a3_operator_call
 
 // @f4 0x140d12e80
 namespace ns_BGSAcousticSpaceListener_lambda_8a0574a3_helper_func_cdecl {
@@ -1461,7 +1459,6 @@ bool BSTArray<RefHandle, BSScrapArrayAllocator>::SetSize(uint32_t aiNewSize)
 }   // namespace ns_BSTArray_SetSize_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator
 
 // @f4 0x142a9e270
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAcousticSpaceListener {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAcousticSpaceListener();
 int atexit_atonexit(void (*callback)());
@@ -1478,7 +1475,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAco
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAcousticSpaceListener);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAcousticSpaceListener
 
 // @f4 0x142a9e2a0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSAcousticSpaceListener {
@@ -1564,7 +1560,6 @@ void init_DEG_15_BGSAcousticSpaceListener()
 }   // namespace ns_init_DEG_15_BGSAcousticSpaceListener
 
 // @f4 0x142a9e320
-namespace ns_init_DEG_1_BGSAcousticSpaceListener {
 extern float DEG_TO_RAD_BGSAcousticSpaceListener;
 extern float DEG_1_BGSAcousticSpaceListener;
 
@@ -1572,7 +1567,6 @@ void init_DEG_1_BGSAcousticSpaceListener()
 {
     DEG_1_BGSAcousticSpaceListener = DEG_TO_RAD_BGSAcousticSpaceListener;
 }
-}   // namespace ns_init_DEG_1_BGSAcousticSpaceListener
 
 // @f4 0x142a9e340
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAcousticSpaceListener {
@@ -1655,7 +1649,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSAcousticSpaceListener()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSAcousticSpaceListener
 
 // @f4 0x142a9e400
-namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSAcousticSpaceListener {
 extern float fBS2HkScaleSC_BGSAcousticSpaceListener;
 extern float vBS2HkScaleSC_BGSAcousticSpaceListener;
 extern float vBS2HkScaleSC_m128_f32_1_BGSAcousticSpaceListener;
@@ -1667,7 +1660,6 @@ void init_bhkConvert_vBS2HkScaleSC_BGSAcousticSpaceListener()
 	vBS2HkScaleSC_m128_f32_1_BGSAcousticSpaceListener = fBS2HkScaleSC_BGSAcousticSpaceListener;
 	vBS2HkScaleSC_m128_f32_2_BGSAcousticSpaceListener = fBS2HkScaleSC_BGSAcousticSpaceListener;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSAcousticSpaceListener
 
 // @f4 0x142a9e430
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSAcousticSpaceListener {
@@ -1752,7 +1744,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAcousticSpaceList
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAcousticSpaceListener
 
 // @f4 0x142bd8dc0
-namespace ns_atexit_SpaceStack {
 extern uint32_t SpaceStack;
 extern uint64_t SpaceStack_ExtendedBuffer_Core_Buffer_InternalA_0;
 extern uint32_t SpaceStack_iSize;
@@ -1771,4 +1762,3 @@ void atexit_SpaceStack()
     }
     BSTArrayBase_dtor(&SpaceStack_iSize);
 }
-}   // namespace ns_atexit_SpaceStack

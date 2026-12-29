@@ -2292,7 +2292,6 @@ void init_DEG_1_PathBuilderFlight()
 }   // namespace ns_init_DEG_1_PathBuilderFlight
 
 // @f4 0x142a669f0
-namespace ns_init_DEG_360_PathBuilderFlight {
 extern float DEG_1_PathBuilderFlight;
 extern float DEG_360_PathBuilderFlight;
 
@@ -2301,7 +2300,6 @@ void init_DEG_360_PathBuilderFlight()
 {
     DEG_360_PathBuilderFlight = DEG_1_PathBuilderFlight * 360.0f;
 }
-}   // namespace ns_init_DEG_360_PathBuilderFlight
 
 // @f4 0x142a66a10
 namespace ns_init_DEG_90_PathBuilderFlight {

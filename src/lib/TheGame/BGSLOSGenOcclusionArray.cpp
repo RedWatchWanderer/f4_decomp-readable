@@ -25,7 +25,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenOcclus
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenOcclusionArray
 
 // @f4 0x142a6b950
-namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSLOSGenOcclusionArray {
 extern float fHk2BSScaleSC_BGSLOSGenOcclusionArray;
 extern float fBS2HkScaleSC_BGSLOSGenOcclusionArray;
 
@@ -34,7 +33,6 @@ void init_bhkConvert_fBS2HkScaleSC_BGSLOSGenOcclusionArray()
 {
     fBS2HkScaleSC_BGSLOSGenOcclusionArray = 1.0f / fHk2BSScaleSC_BGSLOSGenOcclusionArray;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSLOSGenOcclusionArray
 
 // @f4 0x142a6b970
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSLOSGenOcclusionArray {
@@ -53,7 +51,6 @@ void init_bhkConvert_vBS2HkScaleSC_BGSLOSGenOcclusionArray()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSLOSGenOcclusionArray
 
 // @f4 0x142a6b9a0
-namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSLOSGenOcclusionArray {
 extern float fHk2BSScaleSC_BGSLOSGenOcclusionArray;
 extern float vHk2BSScaleSC_BGSLOSGenOcclusionArray;
 extern float vHk2BSScaleSC_m128_f32_1_BGSLOSGenOcclusionArray;
@@ -66,7 +63,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSLOSGenOcclusionArray()
     vHk2BSScaleSC_m128_f32_1_BGSLOSGenOcclusionArray = fHk2BSScaleSC_BGSLOSGenOcclusionArray;
     vHk2BSScaleSC_m128_f32_2_BGSLOSGenOcclusionArray = fHk2BSScaleSC_BGSLOSGenOcclusionArray;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSLOSGenOcclusionArray
 
 // @f4 0x142bc2380
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenOcclusionArray {
@@ -78,10 +74,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLO
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenOcclusionArray
 
 // @f4 0x142bc2390
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenOcclusionArray {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenOcclusionArray()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenOcclusionArray

@@ -1157,7 +1157,6 @@ void GeometryCollector::NiPSysMeshEmitter_dtor() {
 }   // namespace ns_NiPSysMeshEmitter_dtor
 
 // @f4 0x141c5b380
-namespace ns_NiPSysMeshEmitter_operator_new {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1173,7 +1172,6 @@ void* NiPSysMeshEmitter_operator_new(size_t bytes)
 
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 16, true);
 }
-}   // namespace ns_NiPSysMeshEmitter_operator_new
 
 // @f4 0x141c5b3d0
 namespace ns_NiPSysMeshEmitter_operator_delete {
@@ -1818,7 +1816,6 @@ void ArraySlotArray::ConstructRange(uint32_t index, uint32_t count) { ArraySlot2
 }   // namespace ns_BSTArray_ConstructDefaultItems_float
 
 // @f4 0x141c5bd80
-namespace ns_ConvertHALFToNiPoint3 {
 float DirectX_PackedVector_XMConvertHalfToFloat(uint32_t);
 
 float ConvertHALFToNiPoint3(uint64_t aPoint, uint64_t apHalfs)
@@ -1834,7 +1831,6 @@ float ConvertHALFToNiPoint3(uint64_t aPoint, uint64_t apHalfs)
     *reinterpret_cast<float*>(aPoint + 0x8) = callResult3;
     return callResult3;
 }
-}   // namespace ns_ConvertHALFToNiPoint3
 
 // @f4 0x141c5bdd0
 namespace ns_NiTNewInterface_NiPointer_BSTriShape_Deallocate {

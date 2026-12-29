@@ -69,7 +69,6 @@ void NiStringPalette::LoadBinary(NiStream* stream)
 }   // namespace ns_NiStringPalette_LoadBinary
 
 // @f4 0x141c464a0
-namespace ns_NiStringPalette_LinkObject {
 void NiObject_LinkObject();
 
 void NiStringPalette_LinkObject(void)
@@ -77,10 +76,8 @@ void NiStringPalette_LinkObject(void)
     NiObject_LinkObject();
     return;
 }
-}   // namespace ns_NiStringPalette_LinkObject
 
 // @f4 0x141c464b0
-namespace ns_NiStringPalette_RegisterStreamables {
 void NiObject_RegisterStreamables();
 
 void NiStringPalette_RegisterStreamables(void)
@@ -88,7 +85,6 @@ void NiStringPalette_RegisterStreamables(void)
     NiObject_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiStringPalette_RegisterStreamables
 
 // @f4 0x141c464c0
 namespace ns_NiStringPalette_SaveBinary {
@@ -238,7 +234,6 @@ NiStringPalette* NiStringPalette_CreateObject()
 }   // namespace ns_NiStringPalette_CreateObject
 
 // @f4 0x141c466a0
-namespace ns_CreateNS_NiStringPalette_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiStringPalette_CreateObject();
 
@@ -247,7 +242,6 @@ void CreateNS_NiStringPalette_Create(void)
     NiStringPalette_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiStringPalette_Create
 
 // @f4 0x141c466b0
 namespace ns_NiStringPalette_ctor {
@@ -272,7 +266,6 @@ Object* NiStringPalette_ctor(Object* apThis)
 }   // namespace ns_NiStringPalette_ctor
 
 // @f4 0x141c466e0
-namespace ns_NiStringPalette_dtor {
 uint64_t NiFree_NiMemoryDefines(uint64_t);
 
 extern unsigned char NiStringPalette_vftable[];
@@ -288,7 +281,6 @@ uint64_t NiStringPalette_dtor(uint64_t self)
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     return reinterpret_cast<uintptr_t>(NiRefObject_vftable);
 }
-}   // namespace ns_NiStringPalette_dtor
 
 // @f4 0x141c46720
 namespace ns_NiStringPalette_scalar_deleting_dtor {
@@ -347,7 +339,6 @@ const NiRTTI* NiStringPalette::GetRTTI() const
 }   // namespace ns_NiStringPalette_GetRTTI
 
 // @f4 0x142af1cf0
-namespace ns_init_NiStringPalette_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiStringPalette_ms_RTTI;
@@ -359,4 +350,3 @@ void init_NiStringPalette_ms_RTTI()
 {
     NiRTTI_ctor(&NiStringPalette_ms_RTTI, "NiStringPalette", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_NiStringPalette_ms_RTTI

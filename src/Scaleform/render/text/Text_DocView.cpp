@@ -154,7 +154,6 @@ LoadedNode* HashSetBase<LoadedNode, LoadedNode::NodeHashF, LoadedNode::NodeAltHa
 }   // namespace ns_Scaleform_HashSetBase_GetAlt_TextFormat
 
 // @f4 0x142281610
-namespace ns_Scaleform_Alg_LowerBound_DocView {
 extern void Scaleform_Alg_LowerBoundSliced_DocView(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void Scaleform_Alg_LowerBound_DocView(int64_t arr,uint64_t val,uint64_t less)
@@ -162,7 +161,6 @@ void Scaleform_Alg_LowerBound_DocView(int64_t arr,uint64_t val,uint64_t less)
   Scaleform_Alg_LowerBoundSliced_DocView((uint64_t)(arr), (uint64_t)(0), (uint64_t)(*(uint64_t *)(arr + 8)), (uint64_t)(val), (uint64_t)(less));
   return;
 }
-}   // namespace ns_Scaleform_Alg_LowerBound_DocView
 
 // @f4 0x142281630
 namespace ns_Scaleform_Alg_LowerBoundSliced_DocView {
@@ -612,7 +610,6 @@ ObjectSlotPair* Scaleform_HashsetNodeEntry_ctor_Text_DocView(ObjectSlotPair* des
 }   // namespace ns_Scaleform_HashsetNodeEntry_ctor_Text_DocView
 
 // @f4 0x142281e80
-namespace ns_Scaleform_Ptr_Scaleform_Render_Text_FontManagerBase_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_Text_FontManagerBase_ctor(ObjectSlot* slot, void* replacement)
@@ -622,7 +619,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_Text_FontManagerBase_ctor(ObjectSlot*
     slot->object = replacement;
     return slot;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_FontManagerBase_ctor
 
 // @f4 0x142282100
 namespace ns_Scaleform_Render_Text_DocView_DocumentText_ctor {
@@ -841,7 +837,6 @@ void* Scaleform_Render_Text_GFxLineCursor_ctor_DocView(Object* apArg1, void* apA
 }   // namespace ns_Scaleform_Render_Text_GFxLineCursor_ctor_DocView
 
 // @f4 0x142282340
-namespace ns_Scaleform_Render_Text_GFxLineCursor_ctor_Text_DocView {
 inline void ClearRange2(uint64_t *p)
 {
     p[0] = 0;
@@ -902,7 +897,6 @@ uint64_t * Scaleform_Render_Text_GFxLineCursor_ctor_Text_DocView(uint64_t *self)
     *(uint8_t *)(self + 0x2a) = 0;
     return self;
 }
-}   // namespace ns_Scaleform_Render_Text_GFxLineCursor_ctor_Text_DocView
 
 // @f4 0x142282460
 namespace ns_Scaleform_Render_Text_LineBuffer_GlyphEntry_ctor {
@@ -1209,7 +1203,6 @@ void* Scaleform_Render_Text_ParagraphFormatter_ctor(Object* apArg1, Object2* apA
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormatter_ctor
 
 // @f4 0x142282830
-namespace ns_Scaleform_Render_Text_TextFilter_ctor {
 // src: PC_PDB_2019 0x142282830 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t Scaleform_Render_Text_TextFilter_vftable[];
@@ -1232,7 +1225,6 @@ uint64_t Scaleform_Render_Text_TextFilter_ctor(uint8_t* self)
     Scaleform_Render_Text_TextFilter_SetDefaultShadow(self);
     return (uint64_t)self;
 }
-}   // namespace ns_Scaleform_Render_Text_TextFilter_ctor
 
 // @f4 0x142282950
 namespace ns_Scaleform_HashSetBase_dtor_FontHandle {
@@ -3505,11 +3497,9 @@ void Scaleform_HashSetBase_CheckExpand_TextFormat(Container* object, void* conte
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_TextFormat
 
 // @f4 0x1422843f0
-namespace ns_Scaleform_Render_Text_LineBuffer_CheckIntegrity {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_Text_LineBuffer_CheckIntegrity() {
 }
-}   // namespace ns_Scaleform_Render_Text_LineBuffer_CheckIntegrity
 
 // @f4 0x142284660
 namespace ns_Scaleform_HashSetBase_Clear_FontHandle {
@@ -4023,24 +4013,20 @@ template Rect<float>& Rect<float>::Contract(float l, float t, float r, float b);
 }   // namespace ns_Scaleform_Render_Rect_float_Contract_Text_DocView_2
 
 // @f4 0x142284a50
-namespace ns_Scaleform_ConstructorMov_CopyArrayBackward_Render {
 void* memmove_2(void* dest, const void* src, size_t count);
 
 void* Scaleform_ConstructorMov_CopyArrayBackward_Render(void* dest, const void* src, size_t count)
 {
     return memmove_2(dest, src, count * 0x38);
 }
-}   // namespace ns_Scaleform_ConstructorMov_CopyArrayBackward_Render
 
 // @f4 0x142284a60
-namespace ns_Scaleform_ConstructorMov_CopyArrayForward_Render {
 void* memmove_2(void* dest, const void* src, size_t count);
 
 void* Scaleform_ConstructorMov_CopyArrayForward_Render(void* dest, const void* src, size_t count)
 {
     return memmove_2(dest, src, count * 0x38);
 }
-}   // namespace ns_Scaleform_ConstructorMov_CopyArrayForward_Render
 
 // @f4 0x142284a70
 namespace ns_Scaleform_Render_Text_FontManagerBase_CreateFontHandle {
@@ -4904,12 +4890,10 @@ float Scaleform_Render_Text_LineBuffer_LineData8_GetBaseLineOffset(Rec1422887d0_
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_LineData8_GetBaseLineOffset
 
 // @f4 0x1422887e0
-namespace ns_Scaleform_Render_Text_ImageDesc_GetBaseLineX {
 float Scaleform_Render_Text_ImageDesc_GetBaseLineX(float* param)
 {
 	return param[6];
 }
-}   // namespace ns_Scaleform_Render_Text_ImageDesc_GetBaseLineX
 
 // @f4 0x1422887f0
 namespace ns_Scaleform_Render_Text_ImageDesc_GetBaseLineY {
@@ -5985,7 +5969,6 @@ unsigned int Scaleform::Render::Text::DocView::GetLinesCount(void)
 }   // namespace ns_Scaleform_Render_Text_DocView_GetLinesCount
 
 // @f4 0x142289ed0
-namespace ns_Scaleform_Render_Text_DocView_GetMaxHScroll {
 extern void Scaleform_Render_Text_DocView_Format(void);
 extern void Scaleform_Render_Text_DocView_GetMaxHScrollValue(uint64_t);
 
@@ -5998,7 +5981,6 @@ void Scaleform_Render_Text_DocView_GetMaxHScroll(int64_t self)
   Scaleform_Render_Text_DocView_GetMaxHScrollValue((uint64_t)(self));
   return;
 }
-}   // namespace ns_Scaleform_Render_Text_DocView_GetMaxHScroll
 
 // @f4 0x142289f00
 namespace ns_Scaleform_Render_Text_DocView_GetMaxHScrollValue {
@@ -6965,14 +6947,12 @@ uint32_t Scaleform_Render_Text_LineBuffer_Line_GetNumGlyphs(const Value* value)
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_Line_GetNumGlyphs
 
 // @f4 0x14228a1e0
-namespace ns_Scaleform_Render_Text_LineBuffer_LineData32_GetNumGlyphs {
 // Scaleform_Render_Text_LineBuffer_LineData32_GetNumGlyphs: reads a 32-bit value at the object's first field and
 // returns it.
 int Scaleform_Render_Text_LineBuffer_LineData32_GetNumGlyphs(int* self)
 {
     return *self;
 }
-}   // namespace ns_Scaleform_Render_Text_LineBuffer_LineData32_GetNumGlyphs
 
 // @f4 0x14228a1f0
 namespace ns_Scaleform_Render_Text_LineBuffer_LineData8_GetNumGlyphs {
@@ -7190,14 +7170,12 @@ unsigned int Scaleform::Render::Text::LineBuffer::LineData32::GetParagraphId() c
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_LineData32_GetParagraphId
 
 // @f4 0x14228a2c0
-namespace ns_Scaleform_Render_Text_LineBuffer_LineData8_GetParagraphId {
 // Scaleform_Render_Text_LineBuffer_LineData8_GetParagraphId: reads a 32-bit value at the object's first field and
 // returns it.
 int Scaleform_Render_Text_LineBuffer_LineData8_GetParagraphId(int* self)
 {
     return *self;
 }
-}   // namespace ns_Scaleform_Render_Text_LineBuffer_LineData8_GetParagraphId
 
 // @f4 0x14228a2d0
 namespace ns_Scaleform_Render_Text_DocView_GetParagraphLength {
@@ -7606,7 +7584,6 @@ Color HighlightInfo::GetTextColor() const
 }   // namespace ns_Scaleform_Render_Text_HighlightInfo_GetTextColor
 
 // @f4 0x14228a6d0
-namespace ns_Scaleform_Render_Text_DocView_GetTextHeight {
 extern void Scaleform_Render_Text_DocView_Format(void);
 
 float Scaleform_Render_Text_DocView_GetTextHeight(int64_t self)
@@ -7623,10 +7600,8 @@ float Scaleform_Render_Text_DocView_GetTextHeight(int64_t self)
   }
   return value1;
 }
-}   // namespace ns_Scaleform_Render_Text_DocView_GetTextHeight
 
 // @f4 0x14228a7b0
-namespace ns_Scaleform_Render_Text_DocView_GetTextWidth {
 extern void Scaleform_Render_Text_DocView_Format(void);
 
 float Scaleform_Render_Text_DocView_GetTextWidth(int64_t self)
@@ -7643,7 +7618,6 @@ float Scaleform_Render_Text_DocView_GetTextWidth(int64_t self)
   }
   return value1;
 }
-}   // namespace ns_Scaleform_Render_Text_DocView_GetTextWidth
 
 // @f4 0x14228a800
 namespace ns_Scaleform_Render_Text_DocView_GetVScrollOffset {
@@ -9005,7 +8979,6 @@ bool ParagraphFormat::IsCenterAlignment() const {
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_IsCenterAlignment
 
 // @f4 0x14228bcf0
-namespace ns_Scaleform_Render_Text_DocView_IsCompleteReformatReq {
 class ScaleformDocView;
 
 // Reads the RTFlags byte of the document view; bit 1 requests a complete reformat.
@@ -9014,7 +8987,6 @@ bool Scaleform_Render_Text_DocView_IsCompleteReformatReq(const ScaleformDocView*
 {
     return (*((const unsigned char*)apView + 0x14b) >> 1) & 1;
 }
-}   // namespace ns_Scaleform_Render_Text_DocView_IsCompleteReformatReq
 
 // @f4 0x14228bd00
 namespace ns_Scaleform_Render_Text_LineBuffer_Line_IsData8 {
@@ -10813,7 +10785,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Hash_Set_Text
 
 // @f4 0x14228d020
-namespace ns_Scaleform_Render_Text_DocView_SetAutoSizeX {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
 
@@ -10826,7 +10797,6 @@ void Scaleform_Render_Text_DocView_SetAutoSizeX(uint8_t* object)
         object[0x14b] |= 2;
     }
 }
-}   // namespace ns_Scaleform_Render_Text_DocView_SetAutoSizeX
 
 // @f4 0x14228d040
 namespace ns_Scaleform_Render_Text_DocView_SetAutoSizeY {

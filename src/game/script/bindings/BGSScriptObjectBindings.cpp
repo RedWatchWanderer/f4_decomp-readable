@@ -4509,7 +4509,6 @@ CachedErrorMessageImpl_ef55d7a0* CachedErrorMessageImpl_ef55d7a0::ScalarDeleting
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_ef55d7a0
 
 // @f4 0x1413e0cf0
-namespace ns_BSScript_NativeFunction0_BSScript_Object_void_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -4529,7 +4528,6 @@ void* BSScript_NativeFunction0_BSScript_Object_void_scalar_deleting_dtor(void* a
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction0_BSScript_Object_void_scalar_deleting_dtor
 
 // @f4 0x1413e0d50
 namespace ns_BSScript_NativeFunction0_BSScript_Object_bool_scalar_deleting_dtor {
@@ -4877,7 +4875,6 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_Object_TESObjectREFR_BSFixed
 }   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_Object_TESObjectREFR_BSFixedString
 
 // @f4 0x1413e12f0
-namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_Object_TESObjectREFR {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -4897,7 +4894,6 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_Object_TESObjectREFR(void* a
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_Object_TESObjectREFR
 
 // @f4 0x1413e1350
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_Object_bool_BSFixedString_ArrayWrapper {
@@ -6496,7 +6492,6 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_87513c01_GetErrorMsg(Cached
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_87513c01_GetErrorMsg
 
 // @f4 0x1413e32b0
-namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_9581e4b0_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -6520,7 +6515,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_9581e4b0_GetErrorMsg(Messa
     }
     return BSFixedString_operator_assign(destination, &object->name);
 }
-}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_9581e4b0_GetErrorMsg
 
 // @f4 0x1413e3330
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ef55d7a0_GetErrorMsg {
@@ -9463,7 +9457,6 @@ void init_Movement_Constants_fSmallAngleS_BGSScriptObjectBindings()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSScriptObjectBindings
 
 // @f4 0x142ad9730
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSScriptObjectBindings {
 extern float DEG_1_BGSScriptObjectBindings;
 extern float fSmallAngleSpeedS_BGSScriptObjectBindings;
 
@@ -9471,7 +9464,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSScriptObjectBindings()
 {
     fSmallAngleSpeedS_BGSScriptObjectBindings = DEG_1_BGSScriptObjectBindings;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSScriptObjectBindings
 
 // @f4 0x142ad9750
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSScriptObjectBindings {

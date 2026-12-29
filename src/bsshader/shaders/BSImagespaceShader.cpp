@@ -622,7 +622,6 @@ void BSImagespaceShader::SetupComputeShaderResources(bool aUpdateConstantBuffers
 }   // namespace ns_BSImagespaceShader_SetupComputeShaderResources
 
 // @f4 0x1428c8b00
-namespace ns_BSImagespaceShader_ReloadShaders {
 void BSShader_ReloadShaders();
 
 void BSImagespaceShader_ReloadShaders(void)
@@ -630,7 +629,6 @@ void BSImagespaceShader_ReloadShaders(void)
     BSShader_ReloadShaders();
     return;
 }
-}   // namespace ns_BSImagespaceShader_ReloadShaders
 
 // @f4 0x1428c8b10
 namespace ns_BSImagespaceShader_GetTechniqueName {
@@ -759,7 +757,6 @@ void BSImagespaceShader_Dispatch(RenderTargetSet* self, RenderView* view, void* 
 }   // namespace ns_BSImagespaceShader_Dispatch
 
 // @f4 0x1428c8fb0
-namespace ns_BSImagespaceShader_Initialize {
 extern void* BSImagespaceShader_pLoadStream;
 void BSShader_Load(void*, void*);
 
@@ -767,7 +764,6 @@ void BSImagespaceShader_Initialize(void* apArg1)
 {
     BSShader_Load(apArg1, BSImagespaceShader_pLoadStream);
 }
-}   // namespace ns_BSImagespaceShader_Initialize
 
 // @f4 0x1428c8fd0
 namespace ns_BSImagespaceShader_Shutdown {
@@ -1041,7 +1037,6 @@ Result1* BSGraphics_Renderer_GetShaderConstantGroup_ComputeShader(void*, unsigne
 }   // namespace ns_BSGraphics_Renderer_GetShaderConstantGroup_ComputeShader
 
 // @f4 0x142b4fc80
-namespace ns_init_BSImagespaceShader_DefaultParam {
 struct GlobalObject;
 extern GlobalObject BSImagespaceShader_DefaultParam;
 void ImageSpaceShaderParam_ctor(GlobalObject* object);
@@ -1054,7 +1049,6 @@ int init_BSImagespaceShader_DefaultParam()
     ImageSpaceShaderParam_ctor(&BSImagespaceShader_DefaultParam);
     return atexit_atonexit(atexit_BSImagespaceShader_DefaultParam);
 }
-}   // namespace ns_init_BSImagespaceShader_DefaultParam
 
 // @f4 0x142c0b880
 namespace ns_atexit_BSImagespaceShader_DefaultParam {

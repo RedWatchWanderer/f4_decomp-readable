@@ -14910,11 +14910,9 @@ SettingT<INISettingCollection> bPreventHavokAddClutter("bPreventHavokAddClutter:
 }   // namespace ns_init_bPreventHavokAddClutter
 
 // @f4 0x1429cd790
-namespace ns_init_fDogmeatAttachWEAPRotX {
 // src: PC_PDB_2019 0x1429cd790: fDogmeatAttachWEAPRotX. One definition, two functions: its dynamic initializer 0x1429cd790 and its atexit
 // destructor 0x142b69e20.
 SettingT<GameSettingCollection> fDogmeatAttachWEAPRotX("fDogmeatAttachWEAPRotX", 0.0f);
-}   // namespace ns_init_fDogmeatAttachWEAPRotX
 
 // @f4 0x1429cd800
 namespace ns_init_fDogmeatAttachWEAPRotY {
@@ -14938,11 +14936,9 @@ SettingT<INISettingCollection> fPrimitiveAlphaAcousticSpace("fPrimitiveAlphaAcou
 }   // namespace ns_init_fPrimitiveAlphaAcousticSpace
 
 // @f4 0x1429cd990
-namespace ns_init_fPrimitiveAlphaActivator {
 // src: PC_PDB_2019 0x1429cd990: fPrimitiveAlphaActivator. One definition, two functions: its dynamic initializer 0x1429cd990 and its atexit
 // destructor 0x142b69f20.
 SettingT<INISettingCollection> fPrimitiveAlphaActivator("fPrimitiveAlphaActivator:Graphics", 0.15f);
-}   // namespace ns_init_fPrimitiveAlphaActivator
 
 // @f4 0x1429cda00
 namespace ns_init_fPrimitiveAlphaCollision {
@@ -14966,11 +14962,9 @@ SettingT<INISettingCollection> fPrimitiveAlphaDecalVolume("fPrimitiveAlphaDecalV
 }   // namespace ns_init_fPrimitiveAlphaDecalVolume
 
 // @f4 0x1429cdb50
-namespace ns_init_fPrimitiveAlphaLODClipVolume {
 // src: PC_PDB_2019 0x1429cdb50: fPrimitiveAlphaLODClipVolume. One definition, two functions: its dynamic initializer 0x1429cdb50 and its atexit
 // destructor 0x142b6a020.
 SettingT<INISettingCollection> fPrimitiveAlphaLODClipVolume("fPrimitiveAlphaLODClipVolume:Graphics", 0.2f);
-}   // namespace ns_init_fPrimitiveAlphaLODClipVolume
 
 // @f4 0x1429cdbc0
 namespace ns_init_fPrimitiveAlphaLight {
@@ -14994,11 +14988,9 @@ SettingT<INISettingCollection> fPrimitiveAlphaMultiplier("fPrimitiveAlphaMultipl
 }   // namespace ns_init_fPrimitiveAlphaMultiplier
 
 // @f4 0x1429cdd10
-namespace ns_init_fPrimitiveAlphaOcclusion {
 // src: PC_PDB_2019 0x1429cdd10: fPrimitiveAlphaOcclusion. One definition, two functions: its dynamic initializer 0x1429cdd10 and its atexit
 // destructor 0x142b6a120.
 SettingT<INISettingCollection> fPrimitiveAlphaOcclusion("fPrimitiveAlphaOcclusion:Graphics", 0.15f);
-}   // namespace ns_init_fPrimitiveAlphaOcclusion
 
 // @f4 0x1429cdd80
 namespace ns_init_fPrimitiveAlphaPortal {
@@ -15022,11 +15014,9 @@ SettingT<INISettingCollection> bLeveledCreaturesAreMarkers("bLeveledCreaturesAre
 }   // namespace ns_atexit_bLeveledCreaturesAreMarkers
 
 // @f4 0x142b69c60
-namespace ns_atexit_bPreventHavokAddAll {
 // src: PC_PDB_2019 0x1429cd610: bPreventHavokAddAll. One definition, two functions: its dynamic initializer 0x1429cd610 and its atexit
 // destructor 0x142b69c60.
 SettingT<INISettingCollection> bPreventHavokAddAll("bPreventHavokAddAll:HAVOK", false);
-}   // namespace ns_atexit_bPreventHavokAddAll
 
 // @f4 0x142b69ca0
 namespace ns_atexit_bPreventHavokAddClutter {
@@ -15050,11 +15040,9 @@ SettingT<GameSettingCollection> fDogmeatAttachWEAPRotY("fDogmeatAttachWEAPRotY",
 }   // namespace ns_atexit_fDogmeatAttachWEAPRotY
 
 // @f4 0x142b69ea0
-namespace ns_atexit_fDogmeatAttachWEAPRotZ {
 // src: PC_PDB_2019 0x1429cd870: fDogmeatAttachWEAPRotZ. One definition, two functions: its dynamic initializer 0x1429cd870 and its atexit
 // destructor 0x142b69ea0.
 SettingT<GameSettingCollection> fDogmeatAttachWEAPRotZ("fDogmeatAttachWEAPRotZ", 90.0f);
-}   // namespace ns_atexit_fDogmeatAttachWEAPRotZ
 
 // @f4 0x142b69ee0
 namespace ns_atexit_fPrimitiveAlphaAcousticSpace {
@@ -15078,11 +15066,9 @@ SettingT<INISettingCollection> fPrimitiveAlphaCollision("fPrimitiveAlphaCollisio
 }   // namespace ns_atexit_fPrimitiveAlphaCollision
 
 // @f4 0x142b69fa0
-namespace ns_atexit_fPrimitiveAlphaCurrent {
 // src: PC_PDB_2019 0x1429cda70: fPrimitiveAlphaCurrent. One definition, two functions: its dynamic initializer 0x1429cda70 and its atexit
 // destructor 0x142b69fa0.
 SettingT<INISettingCollection> fPrimitiveAlphaCurrent("fPrimitiveAlphaCurrent:Graphics", 0.2f);
-}   // namespace ns_atexit_fPrimitiveAlphaCurrent
 
 // @f4 0x142b69fe0
 namespace ns_atexit_fPrimitiveAlphaDecalVolume {
@@ -15106,11 +15092,9 @@ SettingT<INISettingCollection> fPrimitiveAlphaLight("fPrimitiveAlphaLight:Graphi
 }   // namespace ns_atexit_fPrimitiveAlphaLight
 
 // @f4 0x142b6a0a0
-namespace ns_atexit_fPrimitiveAlphaMultibound {
 // src: PC_PDB_2019 0x1429cdc30: fPrimitiveAlphaMultibound. One definition, two functions: its dynamic initializer 0x1429cdc30 and its atexit
 // destructor 0x142b6a0a0.
 SettingT<INISettingCollection> fPrimitiveAlphaMultibound("fPrimitiveAlphaMultibound:Graphics", 0.15f);
-}   // namespace ns_atexit_fPrimitiveAlphaMultibound
 
 // @f4 0x142b6a0e0
 namespace ns_atexit_fPrimitiveAlphaMultiplier {
@@ -15134,11 +15118,9 @@ SettingT<INISettingCollection> fPrimitiveAlphaPortal("fPrimitiveAlphaPortal:Grap
 }   // namespace ns_atexit_fPrimitiveAlphaPortal
 
 // @f4 0x142b6a1a0
-namespace ns_atexit_fPrimitiveAlphaRoom {
 // src: PC_PDB_2019 0x1429cddf0: fPrimitiveAlphaRoom. One definition, two functions: its dynamic initializer 0x1429cddf0 and its atexit
 // destructor 0x142b6a1a0.
 SettingT<INISettingCollection> fPrimitiveAlphaRoom("fPrimitiveAlphaRoom:Graphics", 0.2f);
-}   // namespace ns_atexit_fPrimitiveAlphaRoom
 
 // @f4 0x142b6a1e0
 namespace ns_atexit_fPrimitiveAlphaSoundEmitter {

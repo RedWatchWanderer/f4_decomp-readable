@@ -64,7 +64,6 @@ uint32_t DebugTextMods_lambda_41013dad_operator_call(VisitedItem* const& item)
 }   // namespace ns_DebugTextMods_lambda_41013dad_operator_call
 
 // @f4 0x1409e54d0
-namespace ns_DebugTextMods_lambda_bd8106b1_operator_call {
 class VisitedItem;
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // handles one item
@@ -75,7 +74,6 @@ uint32_t DebugTextMods_lambda_bd8106b1_operator_call(VisitedItem* const& item)
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(item);
     return 1;
 }
-}   // namespace ns_DebugTextMods_lambda_bd8106b1_operator_call
 
 // @f4 0x1409e5500
 namespace ns_DebugTextMods_lambda_39d3af80_operator_call {
@@ -138,7 +136,6 @@ bool DebugTextMods_lambda_c6d309c4_operator_call(const RegistryKey* key, Registr
 }   // namespace ns_DebugTextMods_lambda_c6d309c4_operator_call
 
 // @f4 0x1409e56b0
-namespace ns_DebugTextMods_lambda_32344c8a_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -148,7 +145,6 @@ bool DebugTextMods_lambda_32344c8a_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_DebugTextMods_lambda_32344c8a_operator_call
 
 // @f4 0x1409e56d0
 namespace ns_DebugTextMods_lambda_32344c8a_helper_func_cdecl {
@@ -242,7 +238,6 @@ bool DebugTextMods_lambda_30ffdf90_operator_call(void* context, ManagedObject* c
 }   // namespace ns_DebugTextMods_lambda_30ffdf90_operator_call
 
 // @f4 0x1409e5820
-namespace ns_DebugTextMods_lambda_30ffdf90_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -259,7 +254,6 @@ bool DebugTextMods_lambda_30ffdf90_helper_func_cdecl(ManagedObject* const& objec
     }
     return true;
 }
-}   // namespace ns_DebugTextMods_lambda_30ffdf90_helper_func_cdecl
 
 // @f4 0x1409e58a0
 namespace ns_DebugTextMods_lambda_73eab10f_operator_call {
@@ -350,7 +344,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DebugTextMods
 
 // @f4 0x142a75320
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebugTextMods {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebugTextMods;
 
@@ -358,7 +351,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebugTextMods
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebugTextMods);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebugTextMods
 
 // @f4 0x142a75330
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebugTextMods {
@@ -394,7 +386,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DebugTextMods()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DebugTextMods
 
 // @f4 0x142a75360
-namespace ns_init_DEG_15_DebugTextMods {
 extern float DEG_1_DebugTextMods;
 extern float real_41700000;
 extern float DEG_15_DebugTextMods;
@@ -403,7 +394,6 @@ void init_DEG_15_DebugTextMods()
 {
 	DEG_15_DebugTextMods = real_41700000 * DEG_1_DebugTextMods;
 }
-}   // namespace ns_init_DEG_15_DebugTextMods
 
 // @f4 0x142a75380
 namespace ns_init_DEG_1_DebugTextMods {
@@ -440,7 +430,6 @@ float init_bhkConvert_fBS2HkScaleSC_DebugTextMods()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DebugTextMods
 
 // @f4 0x142a753d0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DebugTextMods {
 extern float DEG_15_DebugTextMods;
 extern float fMaxAngleToConsiderForwardC_DebugTextMods;
 
@@ -448,7 +437,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_DebugTextMods()
 {
     fMaxAngleToConsiderForwardC_DebugTextMods = DEG_15_DebugTextMods;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DebugTextMods
 
 // @f4 0x142a753f0
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_DebugTextMods {
@@ -484,7 +472,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_DebugTextMods()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DebugTextMods
 
 // @f4 0x142a75450
-namespace ns_init_bhkConvert_vBS2HkScaleSC_DebugTextMods {
 extern float fBS2HkScaleSC_DebugTextMods;
 extern float vBS2HkScaleSC_DebugTextMods;
 extern float vBS2HkScaleSC_m128_f32_1_DebugTextMods;
@@ -496,7 +483,6 @@ void init_bhkConvert_vBS2HkScaleSC_DebugTextMods()
 	vBS2HkScaleSC_m128_f32_1_DebugTextMods = fBS2HkScaleSC_DebugTextMods;
 	vBS2HkScaleSC_m128_f32_2_DebugTextMods = fBS2HkScaleSC_DebugTextMods;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_DebugTextMods
 
 // @f4 0x142a75480
 namespace ns_init_bhkConvert_vHk2BSScaleSC_DebugTextMods {
@@ -541,13 +527,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebugTextMo
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebugTextMods
 
 // @f4 0x142bc6ca0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebugTextMods {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebugTextMods()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebugTextMods
 
 // @f4 0x142bc6cb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DebugTextMods {

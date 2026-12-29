@@ -9,7 +9,6 @@
 #include "shared/SettingLifetime.h"
 
 // @f4 0x1425b1cf0
-namespace ns_BSPlatform_BSBNetEnvironment_ctor {
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And10And18And20And28And30And38And40And44And48And4CAnd50And58And60And68(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 0) = 0;
@@ -30,10 +29,8 @@ uint8_t* InitializeFields0And8And10And18And20And28And30And38And40And44And48And4C
     *reinterpret_cast<uint32_t*>(fields + 104) = 0;
     return fields;
 }
-}   // namespace ns_BSPlatform_BSBNetEnvironment_ctor
 
 // @f4 0x1425b1d40
-namespace ns_BSPlatform_BSBNetEnvironment_SetEnvironment {
 struct ServiceConfiguration;
 void BSPlatform_BSBNetEnvironment_SetToProduction(ServiceConfiguration *, bool);
 void BSPlatform_BSBNetEnvironment_SetToDevelopment(ServiceConfiguration *, bool);
@@ -67,16 +64,13 @@ void BSPlatform_BSBNetEnvironment_SetEnvironment(ServiceConfiguration *configura
   if (refresh)
     BSPlatform_BSBNetEnvironment_ApplyINIOverrides(configuration);
 }
-}   // namespace ns_BSPlatform_BSBNetEnvironment_SetEnvironment
 
 // @f4 0x1425b1f90
-namespace ns_BSPlatform_BSBNetEnvironment_QMinHttpResonseStatusToLog {
 // Returns the fixed value 0x190; what the value means is not known yet.
 int BSPlatform_BSBNetEnvironment_QMinHttpResonseStatusToLog()
 {
     return 0x190;
 }
-}   // namespace ns_BSPlatform_BSBNetEnvironment_QMinHttpResonseStatusToLog
 
 // @f4 0x1425b1fa0
 namespace ns_BSPlatform_BSBNetEnvironment_SetToDevelopment {
@@ -140,7 +134,6 @@ void BSPlatform_BSBNetEnvironment_SetToDevelopment_Settings::BSPlatform_BSBNetEn
 }   // namespace ns_BSPlatform_BSBNetEnvironment_SetToDevelopment
 
 // @f4 0x142b421b0
-namespace ns_init_DEG_10_BSBNetEnvironment {
 extern float DEG_1_BSBNetEnvironment;
 extern float real_41200000;
 extern float DEG_10_BSBNetEnvironment;
@@ -149,10 +142,8 @@ void init_DEG_10_BSBNetEnvironment()
 {
 	DEG_10_BSBNetEnvironment = real_41200000 * DEG_1_BSBNetEnvironment;
 }
-}   // namespace ns_init_DEG_10_BSBNetEnvironment
 
 // @f4 0x142b421d0
-namespace ns_init_DEG_120_BSBNetEnvironment {
 extern float DEG_1_BSBNetEnvironment;
 extern float real_42f00000;
 extern float DEG_120_BSBNetEnvironment;
@@ -161,10 +152,8 @@ void init_DEG_120_BSBNetEnvironment()
 {
 	DEG_120_BSBNetEnvironment = real_42f00000 * DEG_1_BSBNetEnvironment;
 }
-}   // namespace ns_init_DEG_120_BSBNetEnvironment
 
 // @f4 0x142b421f0
-namespace ns_init_DEG_135_BSBNetEnvironment {
 extern float DEG_1_BSBNetEnvironment;
 extern float real_43070000;
 extern float DEG_135_BSBNetEnvironment;
@@ -173,10 +162,8 @@ void init_DEG_135_BSBNetEnvironment()
 {
 	DEG_135_BSBNetEnvironment = real_43070000 * DEG_1_BSBNetEnvironment;
 }
-}   // namespace ns_init_DEG_135_BSBNetEnvironment
 
 // @f4 0x142b42210
-namespace ns_init_DEG_150_BSBNetEnvironment {
 extern float DEG_1_BSBNetEnvironment;
 extern float real_43160000;
 extern float DEG_150_BSBNetEnvironment;
@@ -185,10 +172,8 @@ void init_DEG_150_BSBNetEnvironment()
 {
 	DEG_150_BSBNetEnvironment = real_43160000 * DEG_1_BSBNetEnvironment;
 }
-}   // namespace ns_init_DEG_150_BSBNetEnvironment
 
 // @f4 0x142b42230
-namespace ns_init_DEG_15_BSBNetEnvironment {
 extern float DEG_1_BSBNetEnvironment;
 extern float real_41700000;
 extern float DEG_15_BSBNetEnvironment;
@@ -197,10 +182,8 @@ void init_DEG_15_BSBNetEnvironment()
 {
 	DEG_15_BSBNetEnvironment = real_41700000 * DEG_1_BSBNetEnvironment;
 }
-}   // namespace ns_init_DEG_15_BSBNetEnvironment
 
 // @f4 0x142b42250
-namespace ns_init_DEG_180_BSBNetEnvironment {
 extern float DEG_1_BSBNetEnvironment;
 extern float real_43340000;
 extern float DEG_180_BSBNetEnvironment;
@@ -209,10 +192,8 @@ void init_DEG_180_BSBNetEnvironment()
 {
 	DEG_180_BSBNetEnvironment = real_43340000 * DEG_1_BSBNetEnvironment;
 }
-}   // namespace ns_init_DEG_180_BSBNetEnvironment
 
 // @f4 0x142b42270
-namespace ns_init_DEG_1_BSBNetEnvironment {
 extern float DEG_TO_RAD_BSBNetEnvironment;
 extern float DEG_1_BSBNetEnvironment;
 
@@ -220,10 +201,8 @@ void init_DEG_1_BSBNetEnvironment()
 {
     DEG_1_BSBNetEnvironment = DEG_TO_RAD_BSBNetEnvironment;
 }
-}   // namespace ns_init_DEG_1_BSBNetEnvironment
 
 // @f4 0x142b42290
-namespace ns_init_DEG_270_BSBNetEnvironment {
 extern float DEG_1_BSBNetEnvironment;
 extern float real_43870000;
 extern float DEG_270_BSBNetEnvironment;
@@ -232,10 +211,8 @@ void init_DEG_270_BSBNetEnvironment()
 {
 	DEG_270_BSBNetEnvironment = real_43870000 * DEG_1_BSBNetEnvironment;
 }
-}   // namespace ns_init_DEG_270_BSBNetEnvironment
 
 // @f4 0x142b422b0
-namespace ns_init_DEG_30_BSBNetEnvironment {
 extern float DEG_1_BSBNetEnvironment;
 extern float real_41f00000;
 extern float DEG_30_BSBNetEnvironment;
@@ -244,10 +221,8 @@ void init_DEG_30_BSBNetEnvironment()
 {
 	DEG_30_BSBNetEnvironment = real_41f00000 * DEG_1_BSBNetEnvironment;
 }
-}   // namespace ns_init_DEG_30_BSBNetEnvironment
 
 // @f4 0x142b422d0
-namespace ns_init_DEG_360_BSBNetEnvironment {
 extern float DEG_1_BSBNetEnvironment;
 extern float real_43b40000;
 extern float DEG_360_BSBNetEnvironment;
@@ -256,10 +231,8 @@ void init_DEG_360_BSBNetEnvironment()
 {
 	DEG_360_BSBNetEnvironment = real_43b40000 * DEG_1_BSBNetEnvironment;
 }
-}   // namespace ns_init_DEG_360_BSBNetEnvironment
 
 // @f4 0x142b422f0
-namespace ns_init_DEG_45_BSBNetEnvironment {
 extern float DEG_1_BSBNetEnvironment;
 extern float real_42340000;
 extern float DEG_45_BSBNetEnvironment;
@@ -268,10 +241,8 @@ void init_DEG_45_BSBNetEnvironment()
 {
 	DEG_45_BSBNetEnvironment = real_42340000 * DEG_1_BSBNetEnvironment;
 }
-}   // namespace ns_init_DEG_45_BSBNetEnvironment
 
 // @f4 0x142b42310
-namespace ns_init_DEG_5_BSBNetEnvironment {
 extern float DEG_1_BSBNetEnvironment;
 extern float real_40a00000;
 extern float DEG_5_BSBNetEnvironment;
@@ -280,10 +251,8 @@ void init_DEG_5_BSBNetEnvironment()
 {
 	DEG_5_BSBNetEnvironment = real_40a00000 * DEG_1_BSBNetEnvironment;
 }
-}   // namespace ns_init_DEG_5_BSBNetEnvironment
 
 // @f4 0x142b42330
-namespace ns_init_DEG_60_BSBNetEnvironment {
 extern float DEG_1_BSBNetEnvironment;
 extern float real_42700000;
 extern float DEG_60_BSBNetEnvironment;
@@ -292,10 +261,8 @@ void init_DEG_60_BSBNetEnvironment()
 {
 	DEG_60_BSBNetEnvironment = real_42700000 * DEG_1_BSBNetEnvironment;
 }
-}   // namespace ns_init_DEG_60_BSBNetEnvironment
 
 // @f4 0x142b42350
-namespace ns_init_DEG_75_BSBNetEnvironment {
 extern float DEG_1_BSBNetEnvironment;
 extern float real_42960000;
 extern float DEG_75_BSBNetEnvironment;
@@ -304,10 +271,8 @@ void init_DEG_75_BSBNetEnvironment()
 {
 	DEG_75_BSBNetEnvironment = real_42960000 * DEG_1_BSBNetEnvironment;
 }
-}   // namespace ns_init_DEG_75_BSBNetEnvironment
 
 // @f4 0x142b42370
-namespace ns_init_DEG_90_BSBNetEnvironment {
 extern float DEG_1_BSBNetEnvironment;
 extern float real_42b40000;
 extern float DEG_90_BSBNetEnvironment;
@@ -316,7 +281,6 @@ void init_DEG_90_BSBNetEnvironment()
 {
 	DEG_90_BSBNetEnvironment = real_42b40000 * DEG_1_BSBNetEnvironment;
 }
-}   // namespace ns_init_DEG_90_BSBNetEnvironment
 
 // @f4 0x142b42390
 namespace ns_init_iBethesdaEntitlementsProductId {
@@ -763,7 +727,6 @@ int init_sModsURL()
 }   // namespace ns_init_sModsURL
 
 // @f4 0x142c04750
-namespace ns_atexit_iBethesdaEntitlementsProductId {
 // `dynamic atexit destructor for 'iBethesdaEntitlementsProductId'' (BSModsManager.cpp)
 // src: PC_PDB_2019 0x142c04750
 // The object (key "iBethesdaEntitlementsProductId:Bethesda.net") is not in the shared symbol map yet, so it is referenced by address.
@@ -773,10 +736,8 @@ void atexit_iBethesdaEntitlementsProductId()
 {
     iBethesdaEntitlementsProductId.~SettingT<INISettingCollection>();
 }
-}   // namespace ns_atexit_iBethesdaEntitlementsProductId
 
 // @f4 0x142c047a0
-namespace ns_atexit_iBethesdaLoggingProductId {
 // `dynamic atexit destructor for 'iBethesdaLoggingProductId'' (BSModsManager.cpp)
 // src: PC_PDB_2019 0x142c047a0
 // The object (key "iBethesdaLoggingProductId:Bethesda.net") is not in the shared symbol map yet, so it is referenced by address.
@@ -786,30 +747,24 @@ void atexit_iBethesdaLoggingProductId()
 {
     iBethesdaLoggingProductId.~SettingT<INISettingCollection>();
 }
-}   // namespace ns_atexit_iBethesdaLoggingProductId
 
 // @f4 0x142c047f0
-namespace ns_atexit_iBethesdaMotdProductId {
 extern SettingT<INISettingCollection> iBethesdaMotdProductId;
 
 void atexit_iBethesdaMotdProductId()
 {
     iBethesdaMotdProductId.~SettingT();
 }
-}   // namespace ns_atexit_iBethesdaMotdProductId
 
 // @f4 0x142c04840
-namespace ns_atexit_iEnableEventLogging {
 extern SettingT<INISettingCollection> iEnableEventLogging;
 
 // src: PC_PDB_2019 0x142c04840
 void atexit_iEnableEventLogging() {
     iEnableEventLogging.SettingT<INISettingCollection>::~SettingT();
 }
-}   // namespace ns_atexit_iEnableEventLogging
 
 // @f4 0x142c04890
-namespace ns_atexit_iEnableLogging {
 // `dynamic atexit destructor for 'iEnableLogging'' (BSModsManager.cpp)
 // src: PC_PDB_2019 0x142c04890
 // The object (key "iEnableLogging:Bethesda.net") is not in the shared symbol map yet, so it is referenced by address.
@@ -819,10 +774,8 @@ void atexit_iEnableLogging()
 {
     iEnableLogging.~SettingT<INISettingCollection>();
 }
-}   // namespace ns_atexit_iEnableLogging
 
 // @f4 0x142c048e0
-namespace ns_atexit_iIsLiveEventLogging {
 // `dynamic atexit destructor for 'iIsLiveEventLogging'' (BSModsManager.cpp)
 // src: PC_PDB_2019 0x142c048e0
 // The object (key "iIsLiveEventLogging:Bethesda.net") is not in the shared symbol map yet, so it is referenced by address.
@@ -832,10 +785,8 @@ void atexit_iIsLiveEventLogging()
 {
     iIsLiveEventLogging.~SettingT<INISettingCollection>();
 }
-}   // namespace ns_atexit_iIsLiveEventLogging
 
 // @f4 0x142c04930
-namespace ns_atexit_iMinHttpResonseStatusToLog {
 extern SettingT<INISettingCollection> iMinHttpResonseStatusToLog_2;
 
 // Atexit destructor of the INI setting iMinHttpResonseStatusToLog (BSBNetEnvironment.cpp).
@@ -844,10 +795,8 @@ void atexit_iMinHttpResonseStatusToLog()
 {
     iMinHttpResonseStatusToLog_2.~SettingT();
 }
-}   // namespace ns_atexit_iMinHttpResonseStatusToLog
 
 // @f4 0x142c04980
-namespace ns_atexit_sAccountsURL {
 // `dynamic atexit destructor for 'sAccountsURL'' (BSModsManager.cpp)
 // src: PC_PDB_2019 0x142c04980
 // The object (key "sAccountsURL:Bethesda.net") is not in the shared symbol map yet, so it is referenced by address.
@@ -857,10 +806,8 @@ void atexit_sAccountsURL()
 {
     sAccountsURL_2.~SettingT<INISettingCollection>();
 }
-}   // namespace ns_atexit_sAccountsURL
 
 // @f4 0x142c049d0
-namespace ns_atexit_sBethesdaBeamKey {
 // `dynamic atexit destructor for 'sBethesdaBeamKey'' (BSModsManager.cpp)
 // src: PC_PDB_2019 0x142c049d0
 // The object (key "sBethesdaBeamKey:Bethesda.net") is not in the shared symbol map yet, so it is referenced by address.
@@ -870,10 +817,8 @@ void atexit_sBethesdaBeamKey()
 {
     sBethesdaBeamKey.~SettingT<INISettingCollection>();
 }
-}   // namespace ns_atexit_sBethesdaBeamKey
 
 // @f4 0x142c04a20
-namespace ns_atexit_sBethesdaLoggingKey {
 // `dynamic atexit destructor for 'sBethesdaLoggingKey'' (BSModsManager.cpp)
 // src: PC_PDB_2019 0x142c04a20
 // The object (key "sBethesdaLoggingKey:Bethesda.net") is not in the shared symbol map yet, so it is referenced by address.
@@ -883,10 +828,8 @@ void atexit_sBethesdaLoggingKey()
 {
     sBethesdaLoggingKey.~SettingT<INISettingCollection>();
 }
-}   // namespace ns_atexit_sBethesdaLoggingKey
 
 // @f4 0x142c04a70
-namespace ns_atexit_sBethesdaOAuthId {
 // `dynamic atexit destructor for 'sBethesdaOAuthId'' (BSModsManager.cpp)
 // src: PC_PDB_2019 0x142c04a70
 // The object (key "sBethesdaOAuthId:Bethesda.net") is not in the shared symbol map yet, so it is referenced by address.
@@ -896,10 +839,8 @@ void atexit_sBethesdaOAuthId()
 {
     sBethesdaOAuthId.~SettingT<INISettingCollection>();
 }
-}   // namespace ns_atexit_sBethesdaOAuthId
 
 // @f4 0x142c04ac0
-namespace ns_atexit_sModsURL {
 // `dynamic atexit destructor for 'sModsURL'' (BSModsManager.cpp)
 // src: PC_PDB_2019 0x142c04ac0
 // The object (key "sModsURL:Bethesda.net") is not in the shared symbol map yet, so it is referenced by address.
@@ -909,4 +850,3 @@ void atexit_sModsURL()
 {
     sModsURL_2.~SettingT<INISettingCollection>();
 }
-}   // namespace ns_atexit_sModsURL

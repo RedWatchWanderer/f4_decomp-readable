@@ -392,12 +392,10 @@ extern "C" void Scaleform_HeapMH_AllocEngineMH_Free(void* self, void* a, uint8_t
 }   // namespace ns_Scaleform_HeapMH_AllocEngineMH_Free
 
 // @f4 0x14211f1a0
-namespace ns_Scaleform_HeapMH_AllocEngineMH_FreeAll {
 // Does nothing (an empty override or callback).
 void Scaleform_HeapMH_AllocEngineMH_FreeAll()
 {
 }
-}   // namespace ns_Scaleform_HeapMH_AllocEngineMH_FreeAll
 
 // @f4 0x14211f1b0
 namespace ns_Scaleform_HeapMH_NodeMH_GetAlign {
@@ -448,7 +446,6 @@ uint64_t* Object::Scaleform_HeapMH_TreeNodeAccessor_GetChildPtr(uint64_t index)
 }   // namespace ns_Scaleform_HeapMH_TreeNodeAccessor_GetChildPtr
 
 // @f4 0x14211f200
-namespace ns_Scaleform_HeapMH_NodeMH_GetNodeSize {
 extern "C" uint32_t Scaleform_HeapMH_NodeMH_GetNodeSize(uint64_t unk_rcx)
 {
     uint32_t result = 0x28;
@@ -458,7 +455,6 @@ extern "C" uint32_t Scaleform_HeapMH_NodeMH_GetNodeSize(uint64_t unk_rcx)
     }
     return result;
 }
-}   // namespace ns_Scaleform_HeapMH_NodeMH_GetNodeSize
 
 // @f4 0x14211f220
 namespace ns_Scaleform_HeapMH_AllocEngineMH_GetPageInfo_NodeMH {

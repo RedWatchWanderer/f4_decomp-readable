@@ -2039,8 +2039,6 @@ SettingT<INISettingCollection> fTrapHitEventDelayMS("fTrapHitEventDelayMS:Havok"
 }   // namespace ns_atexit_fTrapHitEventDelayMS
 
 // @f4 0x142b707a0
-namespace ns_atexit_fTriggerEventDelayMS {
 // src: PC_PDB_2019 0x1429d9fa0: fTriggerEventDelayMS. One definition, two functions: its dynamic initializer 0x1429d9fa0 and its atexit
 // destructor 0x142b707a0.
 SettingT<INISettingCollection> fTriggerEventDelayMS("fTriggerEventDelayMS:Havok", 500.0f);
-}   // namespace ns_atexit_fTriggerEventDelayMS

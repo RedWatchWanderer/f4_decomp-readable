@@ -10,35 +10,28 @@
 #include "shared/hkbVariableBindingSet.h"
 
 // @f4 0x141f739c0
-namespace ns_hkMath_sqrt_BSReverseSpineTwistModifier {
 // Returns the square root of the value (a scalar SSE square root).
 float hkMath_sqrt_BSReverseSpineTwistModifier(float value)
 {
     return _mm_cvtss_f32(_mm_sqrt_ss(_mm_load_ss(&value)));
 }
-}   // namespace ns_hkMath_sqrt_BSReverseSpineTwistModifier
 
 // @f4 0x141f739e0
-namespace ns_hkMath_quadFabs_BSReverseSpineTwistModifier {
 // Clears the sign bit of each of the four lanes (absolute value of four floats held as integers).
 __m128i hkMath_quadFabs_BSReverseSpineTwistModifier(__m128i a_value)
 {
 	return _mm_srli_epi32(_mm_slli_epi32(a_value, 1), 1);
 }
-}   // namespace ns_hkMath_quadFabs_BSReverseSpineTwistModifier
 
 // @f4 0x141f73a00
-namespace ns_hkMath_fabs_BSReverseSpineTwistModifier {
 // Returns the absolute value of the float (its sign bit cleared with SSE integer shifts).
 float hkMath_fabs_BSReverseSpineTwistModifier(float value)
 {
     __m128i bits = _mm_castps_si128(_mm_load_ss(&value));
     return _mm_cvtss_f32(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(bits, 1), 1)));
 }
-}   // namespace ns_hkMath_fabs_BSReverseSpineTwistModifier
 
 // @f4 0x141f73a20
-namespace ns_BSSpringState_ctor_BSReverseSpineTwistModifier {
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And10(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0x41200000;
@@ -46,16 +39,13 @@ uint8_t* InitializeFields0And8And10(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 16) = 0;
     return fields;
 }
-}   // namespace ns_BSSpringState_ctor_BSReverseSpineTwistModifier
 
 // @f4 0x141f73a40
-namespace ns_BSSpringState_ctor_hkFinishLoadedObjectFlag {
 // Returns its argument unchanged.
 void* BSSpringState_ctor_hkFinishLoadedObjectFlag(void* object)
 {
     return object;
 }
-}   // namespace ns_BSSpringState_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f73a50
 namespace ns_BSSpringState_Update {
@@ -170,12 +160,10 @@ Object* BSReverseSpineTwistModifier_ctor(Object* apThis, Arg1* apArg1)
 }   // namespace ns_BSReverseSpineTwistModifier_ctor_2
 
 // @f4 0x141f73f10
-namespace ns_BSReverseSpineTwistModifier_deactivate {
 void BSReverseSpineTwistModifier_deactivate(void* self)
 {
     *reinterpret_cast<uint32_t*>(static_cast<unsigned char*>(self) + 0xf0) = 0;
 }
-}   // namespace ns_BSReverseSpineTwistModifier_deactivate
 
 // @f4 0x141f73f30
 namespace ns_BSReverseSpineTwistModifier_isValid {

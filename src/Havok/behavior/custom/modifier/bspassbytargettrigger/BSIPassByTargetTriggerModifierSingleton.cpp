@@ -6,7 +6,6 @@
 #include "shared/DispatchObject.h"
 
 // @f4 0x1417398d0
-namespace ns_BSIPassByTargetTriggerModifierSingleton_ctor {
 extern const char BSIPassByTargetTriggerModifierSingleton_vftable[];
 
 DispatchObject* BSIPassByTargetTriggerModifierSingleton_ctor(DispatchObject* self)
@@ -14,7 +13,6 @@ DispatchObject* BSIPassByTargetTriggerModifierSingleton_ctor(DispatchObject* sel
     self->dispatch = BSIPassByTargetTriggerModifierSingleton_vftable;
     return self;
 }
-}   // namespace ns_BSIPassByTargetTriggerModifierSingleton_ctor
 
 // @f4 0x1417398f0
 namespace ns_BSIPassByTargetTriggerModifierSingleton_dtor {
@@ -32,7 +30,6 @@ void BSIPassByTargetTriggerModifierSingleton_dtor(LocalC* self)
 }   // namespace ns_BSIPassByTargetTriggerModifierSingleton_dtor
 
 // @f4 0x141739900
-namespace ns_BSIPassByTargetTriggerModifierSingleton_scalar_deleting_dtor {
 void BSIPassByTargetTriggerModifierSingleton_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -45,4 +42,3 @@ void* BSIPassByTargetTriggerModifierSingleton_scalar_deleting_dtor(void* apArg1,
     }
     return apArg1;
 }
-}   // namespace ns_BSIPassByTargetTriggerModifierSingleton_scalar_deleting_dtor

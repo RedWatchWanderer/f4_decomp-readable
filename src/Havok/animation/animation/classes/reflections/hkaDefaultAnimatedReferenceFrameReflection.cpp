@@ -65,13 +65,11 @@ void* getVtablehkaDefaultAnimatedReferenceFrame()
 }   // namespace ns_getVtablehkaDefaultAnimatedReferenceFrame
 
 // @f4 0x141e12870
-namespace ns_hkEnum_ctor {
 unsigned char* hkEnum_ctor(unsigned char* destination, unsigned char value)
 {
     *destination = value;
     return destination;
 }
-}   // namespace ns_hkEnum_ctor
 
 // @f4 0x141e12880
 namespace ns_hkaAnimatedReferenceFrame_ctor {
@@ -190,7 +188,6 @@ void hkaDefaultAnimatedReferenceFrame_dtor(Object* buffer)
 }   // namespace ns_hkaDefaultAnimatedReferenceFrame_dtor
 
 // @f4 0x141e12940
-namespace ns_hkaAnimatedReferenceFrame_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -204,10 +201,8 @@ void hkaAnimatedReferenceFrame_operator_delete(GameObject* object, uint64_t inde
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkaAnimatedReferenceFrame_operator_delete
 
 // @f4 0x141e12990
-namespace ns_hkaDefaultAnimatedReferenceFrame_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -221,7 +216,6 @@ void hkaDefaultAnimatedReferenceFrame_operator_delete(GameObject* object, uint64
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkaDefaultAnimatedReferenceFrame_operator_delete
 
 // @f4 0x141e129e0
 namespace ns_hkaAnimatedReferenceFrame_scalar_deleting_dtor {
@@ -253,7 +247,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkaAnimatedReferenceFrame_scalar_deleting_dtor
 
 // @f4 0x142b13de0
-namespace ns_init_hkaDefaultAnimatedReferenceFrameClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -271,7 +264,6 @@ void init_hkaDefaultAnimatedReferenceFrameClass()
     hkClass_ctor(hkaDefaultAnimatedReferenceFrameClass, "hkaDefaultAnimatedReferenceFrame", hkaAnimatedReferenceFrameClass, 96,
                   0, 0, 0, 0, hkaDefaultAnimatedReferenceFrameClass_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkaDefaultAnimatedReferenceFrameClass
 
 // @f4 0x142b13e50
 namespace ns_init_hkaDefaultAnimatedReferenceFrameTypeInfo {

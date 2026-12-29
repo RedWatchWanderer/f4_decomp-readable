@@ -1734,7 +1734,6 @@ void DICommandQueue::OnCapture()
 }   // namespace ns_Scaleform_Render_DICommandQueue_OnCapture
 
 // @f4 0x1423f5d80
-namespace ns_Scaleform_Render_DICommandQueue_OnNextCapture {
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 void Scaleform_Render_DICommandQueue_ExecuteNextCapture(void*, void*);
@@ -1747,7 +1746,6 @@ void Scaleform_Render_DICommandQueue_OnNextCapture(void* apArg1, void* apArg2)
     Scaleform_Render_DICommandQueue_ExecuteNextCapture(apArg1, apArg2);
     Scaleform_RefCountImpl_Release(apArg1);
 }
-}   // namespace ns_Scaleform_Render_DICommandQueue_OnNextCapture
 
 // @f4 0x1423f5dd0
 namespace ns_Scaleform_Render_ExecuteCommandsRTSceneManagement_OpenScene {
@@ -2455,7 +2453,6 @@ void DICommandQueue::popCommandSet(DICommandSet* cmdSet, DICommandSetType type)
 }   // namespace ns_Scaleform_Render_DICommandQueue_popCommandSet
 
 // @f4 0x142b36530
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_DrawableImage_Queue {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -2466,4 +2463,3 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_DrawableImage_Queue

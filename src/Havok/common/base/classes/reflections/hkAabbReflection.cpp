@@ -24,7 +24,6 @@ void cleanupLoadedObjecthkAabbUint32()
 }   // namespace ns_cleanupLoadedObjecthkAabbUint32
 
 // @f4 0x142ae3bd0
-namespace ns_init_hkAabbClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -41,7 +40,6 @@ void init_hkAabbClass()
     hkClass_ctor(hkAabbClass_2, "hkAabb", 0, 32,
                   0, 0, 0, 0, hkAabbClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkAabbClass
 
 // @f4 0x142ae3c30
 namespace ns_init_hkAabbUint32Class {

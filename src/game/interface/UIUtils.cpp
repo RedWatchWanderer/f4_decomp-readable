@@ -1106,7 +1106,6 @@ void UIUtils_UpdateGamepadDependentButtonCodes(bool alternate) {
 }   // namespace ns_UIUtils_UpdateGamepadDependentButtonCodes
 
 // @f4 0x1412c0af0
-namespace ns_UIUtils_GetAllButtonsForUserEvent {
 extern uint64_t BSTSingletonSDMBase_pinstanceS_ControlMap;
 uint64_t ControlMap_GetButtonNameFromUserEvent(uint64_t, uint64_t, uint64_t, uint32_t, uint64_t);
 
@@ -1122,7 +1121,6 @@ void UIUtils_GetAllButtonsForUserEvent(uint64_t arEventName,uint64_t arOutPCKey,
   ControlMap_GetButtonNameFromUserEvent((uint64_t)(BSTSingletonSDMBase_pinstanceS_ControlMap),(uint64_t)(arEventName),(uint64_t)(2),(uint32_t)(0xffffffff),(uint64_t)(arOutGamepadButton));
   return;
 }
-}   // namespace ns_UIUtils_GetAllButtonsForUserEvent
 
 // @f4 0x1412c0b80
 namespace ns_UIUtils_KillScreenEffects {
@@ -1369,7 +1367,6 @@ float UIUtils::GetPlayerHPGain()
 }   // namespace ns_UIUtils_GetPlayerHPGain
 
 // @f4 0x1412c1780
-namespace ns_UIUtils_GetMouseScreenPos {
 extern void* UIUtils_pScreenTarget;
 extern void* BSTSingletonSDMBase_pinstanceS_MenuCursor;
 extern uint8_t UIUtils_bMouseOverScreen;
@@ -1390,7 +1387,6 @@ uint8_t UIUtils_GetMouseScreenPos(uint32_t* a, uint32_t* b) {
     }
     return 0;
 }
-}   // namespace ns_UIUtils_GetMouseScreenPos
 
 // @f4 0x1412c17d0
 namespace ns_UIUtils_GetRefractionOffset {
@@ -1601,7 +1597,6 @@ bool PlayerHasWeapons(void* param)
 }   // namespace ns_PlayerHasWeapons
 
 // @f4 0x1412c2240
-namespace ns_UIUtils_lambda_d5ef2ffd_operator_call {
 uint64_t TESForm_GetFormComponent_2(uint64_t, uint32_t, bool);
 uint64_t HasNullMods(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -1642,7 +1637,6 @@ bool UIUtils_lambda_d5ef2ffd_operator_call(uint64_t self, uint64_t arItem)
     result = value1131 == static_cast<uint8_t>(0);
     return result;
 }
-}   // namespace ns_UIUtils_lambda_d5ef2ffd_operator_call
 
 // @f4 0x1412c22d0
 namespace ns_ReferenceHasArmor {
@@ -2367,7 +2361,6 @@ bool UIUtils_lambda_5574676c_operator_call(unsigned int* apValue, void** appObje
 }   // namespace ns_UIUtils_lambda_5574676c_operator_call
 
 // @f4 0x1412c2c30
-namespace ns_UIUtils_lambda_0e71b73a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
@@ -2377,7 +2370,6 @@ bool UIUtils_lambda_0e71b73a_operator_call(unsigned int* apValue, void** appObje
 		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_UIUtils_lambda_0e71b73a_operator_call
 
 // @f4 0x1412c2cb0
 namespace ns_UIUtils_lambda_10caed8b_operator_call {
@@ -2418,7 +2410,6 @@ bool UIUtils_lambda_7404a474_operator_call(void*, void* entry)
 }   // namespace ns_UIUtils_lambda_7404a474_operator_call
 
 // @f4 0x1412c2de0
-namespace ns_UIUtils_lambda_7404a474_helper_func_cdecl {
 struct UIUtils_lambda_7404a474_helper_func_cdecl_Target;
 struct UIUtils_lambda_7404a474_helper_func_cdecl_Manager;
 
@@ -2432,7 +2423,6 @@ bool UIUtils_lambda_7404a474_helper_func_cdecl(UIUtils_lambda_7404a474_helper_fu
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, target);
     return true;
 }
-}   // namespace ns_UIUtils_lambda_7404a474_helper_func_cdecl
 
 // @f4 0x1412c2e30
 namespace ns_UIUtils_lambda_0726dc07_operator_call {
@@ -3472,7 +3462,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const KeyObj* key
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor
 
 // @f4 0x1412c3e90
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedStringCS_char_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_BSFixedStringCS_char(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -3487,7 +3476,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedStringCS_char_BSTScatterTableKernel(Sc
         BSTScatterTableBase_Rehash_BSFixedStringCS_char(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedStringCS_char_BSTScatterTableKernel
 
 // @f4 0x1412c3f20
 namespace ns_BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_ctor {
@@ -3771,7 +3759,6 @@ void BSTScatterTableBase_dtor_BSFixedStringCS_char(EntryTable* table)
 }   // namespace ns_BSTScatterTableBase_dtor_BSFixedStringCS_char
 
 // @f4 0x1412c4330
-namespace ns_MainStatusHandler_dtor_UIUtils {
 extern void* MainStatusHandler_vftable_3[];
 extern void* BSTEventSink_MainStatus_StageEvent_vftable[];
 void MainStatus_UnregisterForStageEvents(void* apThis);
@@ -3782,7 +3769,6 @@ void MainStatusHandler_dtor_UIUtils(void** apThis)
 	MainStatus_UnregisterForStageEvents(apThis);
 	*apThis = BSTEventSink_MainStatus_StageEvent_vftable;
 }
-}   // namespace ns_MainStatusHandler_dtor_UIUtils
 
 // @f4 0x1412c4360
 namespace ns_RobotSelectionCallback_dtor {
@@ -4396,7 +4382,6 @@ void BSTScatterTableBase_Rehash_BSFixedStringCS_char(ScatterTable* table)
 }   // namespace ns_BSTScatterTableBase_Rehash_BSFixedStringCS_char
 
 // @f4 0x1412c52d0
-namespace ns_BSTScatterTableKernel_SetAt_BSFixedStringCS_char_BSTScatterTableHeapAllocator {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_char(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -4431,7 +4416,6 @@ bool BSTScatterTableKernel_SetAt_BSFixedStringCS_char_BSTScatterTableHeapAllocat
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedStringCS_char_BSTScatterTableHeapAllocator
 
 // @f4 0x1412c5420
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedStringCS_char_BSTScatterTableHeapAllocator {
@@ -4519,7 +4503,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UIUtil
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UIUtils
 
 // @f4 0x142ad16c0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_UIUtils {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -4527,7 +4510,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_U
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_UIUtils
 
 // @f4 0x142ad16d0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_UIUtils {
@@ -4568,7 +4550,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_UIUtils
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_UIUtils
 
 // @f4 0x142ad1740
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UIUtils {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UIUtils();
 
@@ -4576,7 +4557,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UIUtils()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UIUtils);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UIUtils
 
 // @f4 0x142ad1750
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_UIUtils {
@@ -4612,7 +4592,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_UIUtils()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_UIUtils
 
 // @f4 0x142ad1780
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UIUtils {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UIUtils();
 
@@ -4620,7 +4599,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UIUtils()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UIUtils);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UIUtils
 
 // @f4 0x142ad1790
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_UIUtils {
@@ -4657,7 +4635,6 @@ void init_DEG_15_UIUtils()
 }   // namespace ns_init_DEG_15_UIUtils
 
 // @f4 0x142ad17d0
-namespace ns_init_DEG_1_UIUtils {
 extern float DEG_TO_RAD_UIUtils;
 extern float DEG_1_UIUtils;
 
@@ -4665,7 +4642,6 @@ void init_DEG_1_UIUtils()
 {
     DEG_1_UIUtils = DEG_TO_RAD_UIUtils;
 }
-}   // namespace ns_init_DEG_1_UIUtils
 
 // @f4 0x142ad17f0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_UIUtils {
@@ -4712,7 +4688,6 @@ void init_UIUtils_boundMax()
 }   // namespace ns_init_UIUtils_boundMax
 
 // @f4 0x142ad1860
-namespace ns_init_UIUtils_boundMin {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -4726,7 +4701,6 @@ void init_UIUtils_boundMin()
     UIUtils_boundMin_y = NiPoint3_ZERO_y;
     UIUtils_boundMin_z = NiPoint3_ZERO_z;
 }
-}   // namespace ns_init_UIUtils_boundMin
 
 // @f4 0x142ad18a0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_UIUtils {
@@ -4763,7 +4737,6 @@ void init_Movement_Constants_fSmallAngleS_UIUtils()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_UIUtils
 
 // @f4 0x142ad1900
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_UIUtils {
 extern float DEG_1_UIUtils;
 extern float fSmallAngleSpeedS_UIUtils;
 
@@ -4771,7 +4744,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_UIUtils()
 {
     fSmallAngleSpeedS_UIUtils = DEG_1_UIUtils;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_UIUtils
 
 // @f4 0x142ad1920
 namespace ns_init_UIUtils_hitPos {
@@ -4918,7 +4890,6 @@ void init_bhkConvert_vHk2BSScaleSC_UIUtils()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_UIUtils
 
 // @f4 0x142bf69e0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UIUtils {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -4933,7 +4904,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UIUtils
 
 // @f4 0x142bf6a40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UIUtils {
@@ -4963,13 +4933,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UIUtils()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UIUtils
 
 // @f4 0x142bf6a70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_UIUtils {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_UIUtils()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_UIUtils
 
 // @f4 0x142bf6a80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_UIUtils {
@@ -4999,13 +4967,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UIUtils()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UIUtils
 
 // @f4 0x142bf6ab0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_UIUtils {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_UIUtils()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_UIUtils
 
 // @f4 0x142bf6ac0
 namespace ns_atexit_UIUtils_ButtonCodeToCharMap {

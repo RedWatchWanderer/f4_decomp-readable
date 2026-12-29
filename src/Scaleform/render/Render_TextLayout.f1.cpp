@@ -59,7 +59,6 @@ void TextLayout::Builder::AddCursor(const Rect<float>& r, unsigned long color)
 }   // namespace ns_Scaleform_Render_TextLayout_Builder_AddCursor
 
 // @f4 0x1423e63f0
-namespace ns_Scaleform_Render_TextLayout_Builder_AddSelection {
 // src: PC_PDB_2019 0x1423e63f0 (declaration types; members are read and written at byte offsets)
 
 void Scaleform_ArrayStaticBuffPOD_unsigned_char_1024_2_PushBack(uint8_t*, uint8_t*);
@@ -91,7 +90,6 @@ void Scaleform_Render_TextLayout_Builder_AddSelection(uint8_t* self, uint8_t* r,
         v1 = (v1 - 1);
     } while ((v1 != 0));
 }
-}   // namespace ns_Scaleform_Render_TextLayout_Builder_AddSelection
 
 // @f4 0x1423e6530
 namespace ns_Scaleform_Render_TextLayout_Builder_AddUnderline {

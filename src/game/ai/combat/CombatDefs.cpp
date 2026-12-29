@@ -242,7 +242,6 @@ void CombatFlagsT_short_LoadGame(void* apArg1, void* apArg2)
 }   // namespace ns_CombatFlagsT_short_LoadGame
 
 // @f4 0x1408ab020
-namespace ns_CombatFlagsT_int_LoadGame {
 class DataStream;
 
 // Reads size bytes with the given alignment from the stream into the buffer.
@@ -253,7 +252,6 @@ void CombatFlagsT_int_LoadGame(uint32_t* value, DataStream* stream)
 {
     BGSLoadGameBuffer_LoadDataEndian(stream, value, 4, 4);
 }
-}   // namespace ns_CombatFlagsT_int_LoadGame
 
 // @f4 0x1408ab040
 namespace ns_CombatFlagsT_short_QFlags {
@@ -400,7 +398,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatDefs()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatDefs
 
 // @f4 0x142a721e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatDefs {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatDefs;
 
@@ -408,7 +405,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatDefs()
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatDefs);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatDefs
 
 // @f4 0x142a721f0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatDefs {
@@ -445,7 +441,6 @@ void init_DEG_1_CombatDefs()
 }   // namespace ns_init_DEG_1_CombatDefs
 
 // @f4 0x142a72240
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatDefs {
 extern unsigned char EmptyIdentifierSC_CombatDefs[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -453,7 +448,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatDefs()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatDefs, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatDefs
 
 // @f4 0x142a72250
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatDefs {
@@ -490,7 +484,6 @@ void init_Movement_Constants_fSmallAngleS_CombatDefs()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatDefs
 
 // @f4 0x142a722b0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatDefs {
 extern float DEG_1_CombatDefs;
 extern float fSmallAngleSpeedS_CombatDefs;
 
@@ -498,7 +491,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatDefs()
 {
     fSmallAngleSpeedS_CombatDefs = DEG_1_CombatDefs;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatDefs
 
 // @f4 0x142a722d0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatDefs {
@@ -549,13 +541,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatDefs
 
 // @f4 0x142bc59a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatDefs {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatDefs()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatDefs
 
 // @f4 0x142bc59b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatDefs {

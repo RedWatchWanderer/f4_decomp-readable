@@ -14880,7 +14880,6 @@ void* BSImagespaceShaderBlurY13_270CS_scalar_deleting_dtor(void* apArg1, int apA
 }   // namespace ns_BSImagespaceShaderBlurY13_270CS_scalar_deleting_dtor
 
 // @f4 0x1427fe5c0
-namespace ns_BSImagespaceShaderBlurY15_270CS_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -14900,7 +14899,6 @@ void* BSImagespaceShaderBlurY15_270CS_scalar_deleting_dtor(void* apArg1, int apA
     }
     return apArg1;
 }
-}   // namespace ns_BSImagespaceShaderBlurY15_270CS_scalar_deleting_dtor
 
 // @f4 0x1427fe620
 namespace ns_BSImagespaceShaderBlurY3_270CS_scalar_deleting_dtor {
@@ -15654,7 +15652,6 @@ void* BSImagespaceShaderCopyWaterMask_scalar_deleting_dtor(void* apArg1, int apA
 }   // namespace ns_BSImagespaceShaderCopyWaterMask_scalar_deleting_dtor
 
 // @f4 0x1427ff220
-namespace ns_BSImagespaceShaderDepthOfField_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -15674,7 +15671,6 @@ void* BSImagespaceShaderDepthOfField_scalar_deleting_dtor(void* apArg1, int apAr
     }
     return apArg1;
 }
-}   // namespace ns_BSImagespaceShaderDepthOfField_scalar_deleting_dtor
 
 // @f4 0x1427ff280
 namespace ns_BSImagespaceShaderDepthOfFieldFogged_scalar_deleting_dtor {
@@ -16493,7 +16489,6 @@ void* BSImagespaceShaderHUDGlassBlurY_scalar_deleting_dtor(void* apArg1, int apA
 }   // namespace ns_BSImagespaceShaderHUDGlassBlurY_scalar_deleting_dtor
 
 // @f4 0x1427fff50
-namespace ns_BSImagespaceShaderHUDGlassClear_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -16513,7 +16508,6 @@ void* BSImagespaceShaderHUDGlassClear_scalar_deleting_dtor(void* apArg1, int apA
     }
     return apArg1;
 }
-}   // namespace ns_BSImagespaceShaderHUDGlassClear_scalar_deleting_dtor
 
 // @f4 0x1427fffb0
 namespace ns_BSImagespaceShaderHUDGlassCopy_scalar_deleting_dtor {
@@ -17302,7 +17296,6 @@ void* BSImagespaceShaderSAOCameraZCS_scalar_deleting_dtor(void* apArg1, int apAr
 }   // namespace ns_BSImagespaceShaderSAOCameraZCS_scalar_deleting_dtor
 
 // @f4 0x142800c10
-namespace ns_BSImagespaceShaderSAOMinify_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -17322,7 +17315,6 @@ void* BSImagespaceShaderSAOMinify_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSImagespaceShaderSAOMinify_scalar_deleting_dtor
 
 // @f4 0x142800c70
 namespace ns_BSImagespaceShaderSAOMinifyCS_scalar_deleting_dtor {
@@ -18088,7 +18080,6 @@ void* BSImagespaceShaderWaterDisplacementWadingRipple_scalar_deleting_dtor(void*
 }   // namespace ns_BSImagespaceShaderWaterDisplacementWadingRipple_scalar_deleting_dtor
 
 // @f4 0x142801870
-namespace ns_BSImagespaceShaderWaterRainHeightmap_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -18108,7 +18099,6 @@ void* BSImagespaceShaderWaterRainHeightmap_scalar_deleting_dtor(void* apArg1, in
     }
     return apArg1;
 }
-}   // namespace ns_BSImagespaceShaderWaterRainHeightmap_scalar_deleting_dtor
 
 // @f4 0x1428018d0
 namespace ns_BSImagespaceShaderWaterSmoothHeightmap_scalar_deleting_dtor {
@@ -20035,7 +20025,6 @@ Descriptor* BSImagespaceShaderGreyScale_GetImagespaceFXMacros(Describer* describ
 }   // namespace ns_BSImagespaceShaderGreyScale_GetImagespaceFXMacros
 
 // @f4 0x142802d20
-namespace ns_BSImagespaceShaderHDRBlurX15_1024CS_GetImagespaceFXMacros {
 extern const char str_TEXTAP[];
 extern const char str_15[];
 extern const char str_GRIDSIZE_X[];
@@ -20055,7 +20044,6 @@ const char** BuildStringDescriptor(const void*, const char** fields) {
     fields[7] = nullptr;
     return fields;
 }
-}   // namespace ns_BSImagespaceShaderHDRBlurX15_1024CS_GetImagespaceFXMacros
 
 // @f4 0x142802d70
 namespace ns_BSImagespaceShaderHDRBlurX15_320CS_GetImagespaceFXMacros {

@@ -375,7 +375,6 @@ void* BSFixedString_ctor_3(void* rcx, void* rdx)
 }   // namespace ns_BSFixedString_ctor_3
 
 // @f4 0x141b41e60
-namespace ns_BSFixedString_dtor {
 void BSStringPool_Entry_Release();
 
 void BSFixedString_dtor(void)
@@ -383,7 +382,6 @@ void BSFixedString_dtor(void)
     BSStringPool_Entry_Release();
     return;
 }
-}   // namespace ns_BSFixedString_dtor
 
 // @f4 0x141b41e70
 namespace ns_BSFixedString_operator_shl {
@@ -613,7 +611,6 @@ bool operator_ne_BSFixedString_char()
 }   // namespace ns_operator_ne_BSFixedString_char
 
 // @f4 0x141b42120
-namespace ns_operator_eq_char_BSFixedString {
 // src: reasoned name
 
 void* operator_eq_BSFixedString_char(void*, void*);
@@ -622,7 +619,6 @@ void* operator_eq_char_BSFixedString(char* rcx, char* rdx)
 {
     return operator_eq_BSFixedString_char(rdx, rcx);
 }
-}   // namespace ns_operator_eq_char_BSFixedString
 
 // @f4 0x141b42140
 namespace ns_operator_ne_char_BSFixedString {
@@ -946,14 +942,12 @@ bool operator_ne_BSFixedStringW_wchar_t()
 }   // namespace ns_operator_ne_BSFixedStringW_wchar_t
 
 // @f4 0x141b42640
-namespace ns_operator_ne_wchar_t_BSFixedStringW {
 uint8_t operator_eq_BSFixedStringW(void*, void*);
 
 bool operator_ne_wchar_t_BSFixedStringW(void* object, void* object2)
 {
     return operator_eq_BSFixedStringW(object2, object) == 0;
 }
-}   // namespace ns_operator_ne_wchar_t_BSFixedStringW
 
 // @f4 0x141b426a0
 namespace ns_BSFixedStringCS_ctor {
@@ -1150,7 +1144,6 @@ LocalRefCountedNode** BSFixedStringCS_operator_assign(LocalRefCountedNode** hand
 }   // namespace ns_BSFixedStringCS_operator_assign
 
 // @f4 0x141b428c0
-namespace ns_BSFixedStringCS_operator_assign_2 {
 extern "C" void BSStringPool_Entry_Release(void* self);
 
 extern "C" void* BSFixedStringCS_operator_assign_2(void* self, void** other)
@@ -1163,7 +1156,6 @@ extern "C" void* BSFixedStringCS_operator_assign_2(void* self, void** other)
     }
     return self;
 }
-}   // namespace ns_BSFixedStringCS_operator_assign_2
 
 // @f4 0x141b42900
 namespace ns_BSFixedStringCS_QString {
@@ -1444,7 +1436,6 @@ BSFixedStringWCS::BSFixedStringWCS(const BSFixedStringWCS& aRhs)
 }   // namespace ns_BSFixedStringWCS_ctor_2
 
 // @f4 0x141b42be0
-namespace ns_BSFixedStringWCS_ctor_3 {
 extern "C" void* BSFixedStringWCS_ctor_3(void* dest, void* src)
 {
     *(uint64_t*)dest = *(uint64_t*)src;
@@ -1452,7 +1443,6 @@ extern "C" void* BSFixedStringWCS_ctor_3(void* dest, void* src)
 
     return dest;
 }
-}   // namespace ns_BSFixedStringWCS_ctor_3
 
 // @f4 0x141b42c00
 namespace ns_BSFixedStringWCS_dtor {
@@ -1670,14 +1660,12 @@ bool operator_ne_BSFixedStringWCS_wchar_t()
 }   // namespace ns_operator_ne_BSFixedStringWCS_wchar_t
 
 // @f4 0x141b42e80
-namespace ns_operator_ne_wchar_t_BSFixedStringWCS {
 uint8_t operator_eq_BSFixedStringWCS(void*, void*);
 
 bool operator_ne_wchar_t_BSFixedStringWCS(void* object, void* object2)
 {
     return operator_eq_BSFixedStringWCS(object2, object) == 0;
 }
-}   // namespace ns_operator_ne_wchar_t_BSFixedStringWCS
 
 // @f4 0x141b42eb0
 namespace ns_BSFixedStringWCS_QLength {
@@ -2117,7 +2105,6 @@ unsigned int GenerateCaseSensitiveCRC_char(unsigned short& ausCRC, const char* a
 }   // namespace ns_GenerateCaseSensitiveCRC_char
 
 // @f4 0x141b43670
-namespace ns_GenerateCaseInsensitiveCRC_wchar_t {
 extern "C" {
 __declspec(dllimport) unsigned short towlower(unsigned short aChar); // msvcr110.dll!towlower
 }
@@ -2154,7 +2141,6 @@ unsigned int GenerateCaseInsensitiveCRC_wchar_t(unsigned short* ausCRC, const wc
     }
     return length;
 }
-}   // namespace ns_GenerateCaseInsensitiveCRC_wchar_t
 
 // @f4 0x141b43720
 namespace ns_GenerateCaseSensitiveCRC_wchar_t {
@@ -2935,12 +2921,10 @@ StringPool* StringPool::BucketTable_ctor()
 }   // namespace ns_BucketTable_ctor
 
 // @f4 0x141b45160
-namespace ns_BucketTable_dtor {
 // Does nothing (an empty override or callback).
 void BucketTable_dtor()
 {
 }
-}   // namespace ns_BucketTable_dtor
 
 // @f4 0x141b45170
 namespace ns_BSFixedStringW_operator_cast_wchar_t {
@@ -3325,7 +3309,6 @@ void* BSFixedStringW_QEmptyString()
 }   // namespace ns_BSFixedStringW_QEmptyString
 
 // @f4 0x141b45560
-namespace ns_BSFixedStringWCS_QEmptyString {
 extern int BSFixedStringWCS_QEmptyString_local_static_guard;
 extern unsigned char str_empty_69[];
 extern void* BSFixedStringWCS_QEmptyString_empty;
@@ -3344,7 +3327,6 @@ void* BSFixedStringWCS_QEmptyString()
     }
     return &BSFixedStringWCS_QEmptyString_empty;
 }
-}   // namespace ns_BSFixedStringWCS_QEmptyString
 
 // @f4 0x142bfdd20
 namespace ns_atexit_BSFixedStringW_QEmptyString_empty {

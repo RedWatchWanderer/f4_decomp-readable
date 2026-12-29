@@ -22,7 +22,6 @@ BSEyeCenterExtraData* BSEyeCenterExtraData_CreateClone(BSEyeCenterExtraData* sel
 }   // namespace ns_BSEyeCenterExtraData_CreateClone
 
 // @f4 0x1428a2900
-namespace ns_BSEyeCenterExtraData_CopyMembers {
 void NiFloatsExtraData_CopyMembers();
 
 void BSEyeCenterExtraData_CopyMembers(void)
@@ -30,7 +29,6 @@ void BSEyeCenterExtraData_CopyMembers(void)
     NiFloatsExtraData_CopyMembers();
     return;
 }
-}   // namespace ns_BSEyeCenterExtraData_CopyMembers
 
 // @f4 0x1428a2910
 namespace ns_BSEyeCenterExtraData_LoadBinary {
@@ -44,7 +42,6 @@ void BSEyeCenterExtraData_LoadBinary(void)
 }   // namespace ns_BSEyeCenterExtraData_LoadBinary
 
 // @f4 0x1428a2920
-namespace ns_BSEyeCenterExtraData_LinkObject {
 void NiFloatsExtraData_LinkObject();
 
 void BSEyeCenterExtraData_LinkObject(void)
@@ -52,7 +49,6 @@ void BSEyeCenterExtraData_LinkObject(void)
     NiFloatsExtraData_LinkObject();
     return;
 }
-}   // namespace ns_BSEyeCenterExtraData_LinkObject
 
 // @f4 0x1428a2930
 namespace ns_BSEyeCenterExtraData_RegisterStreamables {
@@ -66,7 +62,6 @@ void BSEyeCenterExtraData_RegisterStreamables(void)
 }   // namespace ns_BSEyeCenterExtraData_RegisterStreamables
 
 // @f4 0x1428a2940
-namespace ns_BSEyeCenterExtraData_SaveBinary {
 void NiFloatsExtraData_SaveBinary();
 
 void BSEyeCenterExtraData_SaveBinary(void)
@@ -74,7 +69,6 @@ void BSEyeCenterExtraData_SaveBinary(void)
     NiFloatsExtraData_SaveBinary();
     return;
 }
-}   // namespace ns_BSEyeCenterExtraData_SaveBinary
 
 // @f4 0x1428a2950
 namespace ns_BSEyeCenterExtraData_IsEqual {
@@ -233,7 +227,6 @@ Object* BSEyeCenterExtraData_ctor(Object* apThis)
 }   // namespace ns_BSEyeCenterExtraData_ctor
 
 // @f4 0x1428a2b00
-namespace ns_BSEyeCenterExtraData_dtor {
 uint64_t NiFree_NiMemoryDefines(uint64_t);
 uint64_t NiExtraData_dtor(uint64_t);
 
@@ -247,7 +240,6 @@ uint64_t BSEyeCenterExtraData_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self + 0x20) = 0;
     return NiExtraData_dtor(self);
 }
-}   // namespace ns_BSEyeCenterExtraData_dtor
 
 // @f4 0x1428a2b40
 namespace ns_BSEyeCenterExtraData_scalar_deleting_dtor {
@@ -300,14 +292,12 @@ const NiRTTI* BSEyeCenterExtraData_GetRTTI(const BSEyeCenterExtraData*)
 }   // namespace ns_BSEyeCenterExtraData_GetRTTI
 
 // @f4 0x1428a2bd0
-namespace ns_BSEyeCenterExtraData_KeepForExport {
 class BSEyeCenterExtraData;
 
 bool BSEyeCenterExtraData_KeepForExport(const BSEyeCenterExtraData*)
 {
     return true;
 }
-}   // namespace ns_BSEyeCenterExtraData_KeepForExport
 
 // @f4 0x1428a2be0
 namespace ns_AlignPointer8 {
@@ -322,7 +312,6 @@ void* AlignPointer8(char* pointer)
 }   // namespace ns_AlignPointer8
 
 // @f4 0x1428a2c00
-namespace ns_AlignAddress8 {
 extern "C" uintptr_t AlignAddress8(void* self)
 {
     if (self == nullptr)
@@ -335,7 +324,6 @@ extern "C" uintptr_t AlignAddress8(void* self)
 
     return addr;
 }
-}   // namespace ns_AlignAddress8
 
 // @f4 0x1428a2d50
 namespace ns_MinIntRef {
@@ -347,13 +335,11 @@ const int32_t* MinIntRef(const int32_t* a, const int32_t* b)
 }   // namespace ns_MinIntRef
 
 // @f4 0x1428a34b0
-namespace ns_ReturnFalse {
 // Always false (a trivial override).
 bool ReturnFalse()
 {
     return false;
 }
-}   // namespace ns_ReturnFalse
 
 // @f4 0x1428a34c0
 namespace ns_FindLastNotGreater {
@@ -730,14 +716,12 @@ __m128 MaxLanesOfTwo(const __m128* a, const __m128* b)
 }   // namespace ns_MaxLanesOfTwo
 
 // @f4 0x1428ac050
-namespace ns_MinLanesOfTwo {
 // The minimum of the x and y components of two vectors, in the low lane.
 __m128 MinLanesOfTwo(const __m128* a, const __m128* b)
 {
     __m128 v = _mm_min_ps(_mm_unpacklo_ps(*a, *b), _mm_unpackhi_ps(*a, *b));
     return _mm_min_ps(v, _mm_movehl_ps(v, v));
 }
-}   // namespace ns_MinLanesOfTwo
 
 // @f4 0x1428ac070
 namespace f4m_1428ac070 {
@@ -775,7 +759,6 @@ void InitializeECEDFixedString()
 }   // namespace ns_init_BSEyeCenterExtraData_Key
 
 // @f4 0x142b4f690
-namespace ns_init_BSEyeCenterExtraData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSEyeCenterExtraData_ms_RTTI;
@@ -787,7 +770,6 @@ void init_BSEyeCenterExtraData_ms_RTTI()
 {
     NiRTTI_ctor(&BSEyeCenterExtraData_ms_RTTI, "BSEyeCenterExtraData", &NiFloatsExtraData_ms_RTTI);
 }
-}   // namespace ns_init_BSEyeCenterExtraData_ms_RTTI
 
 // @f4 0x142c0b6d0
 namespace ns_atexit_BSEyeCenterExtraData_Key {

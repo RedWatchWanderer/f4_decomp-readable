@@ -31,11 +31,9 @@ SettingT<GameSettingCollection> sDaySunday("sDaySunday", "Sundas");
 }   // namespace ns_init_sDaySunday
 
 // @f4 0x1429b43b0
-namespace ns_init_sDayThursday {
 // src: PC_PDB_2019 0x1429b43b0: sDayThursday. One definition, two functions: its dynamic initializer 0x1429b43b0 and its atexit
 // destructor 0x142b5b920.
 SettingT<GameSettingCollection> sDayThursday("sDayThursday", "Turdas");
-}   // namespace ns_init_sDayThursday
 
 // @f4 0x1429b4410
 namespace ns_init_sDayTuesday {
@@ -59,11 +57,9 @@ SettingT<GameSettingCollection> sDefaultOrdSuffix("sDefaultOrdSuffix", "th");
 }   // namespace ns_init_sDefaultOrdSuffix
 
 // @f4 0x1429b4530
-namespace ns_init_sFirstOrdSuffix {
 // src: PC_PDB_2019 0x1429b4530: sFirstOrdSuffix. One definition, two functions: its dynamic initializer 0x1429b4530 and its atexit
 // destructor 0x142b5ba20.
 SettingT<GameSettingCollection> sFirstOrdSuffix("sFirstOrdSuffix", "st");
-}   // namespace ns_init_sFirstOrdSuffix
 
 // @f4 0x1429b4590
 namespace ns_init_sHolidayEmperorsBirthday {
@@ -87,11 +83,9 @@ SettingT<GameSettingCollection> sHolidayHarvestsEnd("sHolidayHarvestsEnd", "Harv
 }   // namespace ns_init_sHolidayHarvestsEnd
 
 // @f4 0x1429b46b0
-namespace ns_init_sHolidayJestersDay {
 // src: PC_PDB_2019 0x1429b46b0: sHolidayJestersDay. One definition, two functions: its dynamic initializer 0x1429b46b0 and its atexit
 // destructor 0x142b5bb20.
 SettingT<GameSettingCollection> sHolidayJestersDay("sHolidayJestersDay", "Jester's Day");
-}   // namespace ns_init_sHolidayJestersDay
 
 // @f4 0x1429b4710
 namespace ns_init_sHolidayMerchantsFestival {
@@ -115,11 +109,9 @@ SettingT<GameSettingCollection> sHolidayNewLifeFestival("sHolidayNewLifeFestival
 }   // namespace ns_init_sHolidayNewLifeFestival
 
 // @f4 0x1429b4830
-namespace ns_init_sHolidayNorthWindsPrayer {
 // src: PC_PDB_2019 0x1429b4830: sHolidayNorthWindsPrayer. One definition, two functions: its dynamic initializer 0x1429b4830 and its atexit
 // destructor 0x142b5bc20.
 SettingT<GameSettingCollection> sHolidayNorthWindsPrayer("sHolidayNorthWindsPrayer", "North Wind's Prayer");
-}   // namespace ns_init_sHolidayNorthWindsPrayer
 
 // @f4 0x1429b4890
 namespace ns_init_sHolidayOldLifeFestival {
@@ -143,11 +135,9 @@ SettingT<GameSettingCollection> sHolidaySouthWindsPrayer("sHolidaySouthWindsPray
 }   // namespace ns_init_sHolidaySouthWindsPrayer
 
 // @f4 0x1429b49b0
-namespace ns_init_sHolidaySunsRest {
 // src: PC_PDB_2019 0x1429b49b0: sHolidaySunsRest. One definition, two functions: its dynamic initializer 0x1429b49b0 and its atexit
 // destructor 0x142b5bd20.
 SettingT<GameSettingCollection> sHolidaySunsRest("sHolidaySunsRest", "Sun's Rest");
-}   // namespace ns_init_sHolidaySunsRest
 
 // @f4 0x1429b4a10
 namespace ns_init_sHolidayTalesAndTallows {
@@ -171,11 +161,9 @@ SettingT<GameSettingCollection> sHolidayWitchesFestival("sHolidayWitchesFestival
 }   // namespace ns_init_sHolidayWitchesFestival
 
 // @f4 0x1429b4b30
-namespace ns_init_sMonthApril {
 // src: PC_PDB_2019 0x1429b4b30: sMonthApril. One definition, two functions: its dynamic initializer 0x1429b4b30 and its atexit
 // destructor 0x142b5be20.
 SettingT<GameSettingCollection> sMonthApril("sMonthApril", "Rains Hand");
-}   // namespace ns_init_sMonthApril
 
 // @f4 0x1429b4b90
 namespace ns_init_sMonthAugust {
@@ -199,11 +187,9 @@ SettingT<GameSettingCollection> sMonthFebruary("sMonthFebruary", "Sun's Dawn");
 }   // namespace ns_init_sMonthFebruary
 
 // @f4 0x1429b4cb0
-namespace ns_init_sMonthJanuary {
 // src: PC_PDB_2019 0x1429b4cb0: sMonthJanuary. One definition, two functions: its dynamic initializer 0x1429b4cb0 and its atexit
 // destructor 0x142b5bf20.
 SettingT<GameSettingCollection> sMonthJanuary("sMonthJanuary", "Morning Star");
-}   // namespace ns_init_sMonthJanuary
 
 // @f4 0x1429b4d10
 namespace ns_init_sMonthJuly {
@@ -227,11 +213,9 @@ SettingT<GameSettingCollection> sMonthMarch("sMonthMarch", "First Seed");
 }   // namespace ns_init_sMonthMarch
 
 // @f4 0x1429b4e30
-namespace ns_init_sMonthMay {
 // src: PC_PDB_2019 0x1429b4e30: sMonthMay. One definition, two functions: its dynamic initializer 0x1429b4e30 and its atexit
 // destructor 0x142b5c020.
 SettingT<GameSettingCollection> sMonthMay("sMonthMay", "Second Seed");
-}   // namespace ns_init_sMonthMay
 
 // @f4 0x1429b4e90
 namespace ns_init_sMonthNovember {
@@ -255,11 +239,9 @@ SettingT<GameSettingCollection> sMonthSeptember("sMonthSeptember", "Heart Fire")
 }   // namespace ns_init_sMonthSeptember
 
 // @f4 0x1429b4fb0
-namespace ns_init_sSeasonFall {
 // src: PC_PDB_2019 0x1429b4fb0: sSeasonFall. One definition, two functions: its dynamic initializer 0x1429b4fb0 and its atexit
 // destructor 0x142b5c120.
 SettingT<GameSettingCollection> sSeasonFall("sSeasonFall", "Fall");
-}   // namespace ns_init_sSeasonFall
 
 // @f4 0x1429b5010
 namespace ns_init_sSeasonSpring {
@@ -283,11 +265,9 @@ SettingT<GameSettingCollection> sSeasonWinter("sSeasonWinter", "Winter");
 }   // namespace ns_init_sSeasonWinter
 
 // @f4 0x1429b5130
-namespace ns_init_sSecondOrdSuffix {
 // src: PC_PDB_2019 0x1429b5130: sSecondOrdSuffix. One definition, two functions: its dynamic initializer 0x1429b5130 and its atexit
 // destructor 0x142b5c220.
 SettingT<GameSettingCollection> sSecondOrdSuffix("sSecondOrdSuffix", "nd");
-}   // namespace ns_init_sSecondOrdSuffix
 
 // @f4 0x1429b5190
 namespace ns_init_sThirdOrdSuffix {
@@ -311,11 +291,9 @@ SettingT<GameSettingCollection> sTimeHours("sTimeHours", "Hours");
 }   // namespace ns_init_sTimeHours
 
 // @f4 0x1429b52b0
-namespace ns_init_sTimeMinutes {
 // src: PC_PDB_2019 0x1429b52b0: sTimeMinutes. One definition, two functions: its dynamic initializer 0x1429b52b0 and its atexit
 // destructor 0x142b5c320.
 SettingT<GameSettingCollection> sTimeMinutes("sTimeMinutes", "Minutes");
-}   // namespace ns_init_sTimeMinutes
 
 // @f4 0x1429b5310
 namespace ns_init_sTimePM {
@@ -339,11 +317,9 @@ SettingT<GameSettingCollection> sTimeSpanEvening("sTimeSpanEvening", "evening");
 }   // namespace ns_init_sTimeSpanEvening
 
 // @f4 0x1429b5430
-namespace ns_init_sTimeSpanMidnight {
 // src: PC_PDB_2019 0x1429b5430: sTimeSpanMidnight. One definition, two functions: its dynamic initializer 0x1429b5430 and its atexit
 // destructor 0x142b5c420.
 SettingT<GameSettingCollection> sTimeSpanMidnight("sTimeSpanMidnight", "midnight");
-}   // namespace ns_init_sTimeSpanMidnight
 
 // @f4 0x1429b5490
 namespace ns_init_sTimeSpanMorning {
@@ -367,11 +343,9 @@ SettingT<GameSettingCollection> sTimeSpanSunrise("sTimeSpanSunrise", "sunrise");
 }   // namespace ns_init_sTimeSpanSunrise
 
 // @f4 0x142b5b4a0
-namespace ns_atexit_fTimeSpanAfternoonEnd {
 // src: PC_PDB_2019 0x1429b3c10: fTimeSpanAfternoonEnd. One definition, two functions: its dynamic initializer 0x1429b3c10 and its atexit
 // destructor 0x142b5b4a0.
 SettingT<GameSettingCollection> fTimeSpanAfternoonEnd("fTimeSpanAfternoonEnd", 16.0f);
-}   // namespace ns_atexit_fTimeSpanAfternoonEnd
 
 // @f4 0x142b5b4e0
 namespace ns_atexit_fTimeSpanAfternoonStart {
@@ -395,11 +369,9 @@ SettingT<GameSettingCollection> fTimeSpanEveningStart("fTimeSpanEveningStart", 1
 }   // namespace ns_atexit_fTimeSpanEveningStart
 
 // @f4 0x142b5b5a0
-namespace ns_atexit_fTimeSpanMidnightEnd {
 // src: PC_PDB_2019 0x1429b3dd0: fTimeSpanMidnightEnd. One definition, two functions: its dynamic initializer 0x1429b3dd0 and its atexit
 // destructor 0x142b5b5a0.
 SettingT<GameSettingCollection> fTimeSpanMidnightEnd("fTimeSpanMidnightEnd", 6.0f);
-}   // namespace ns_atexit_fTimeSpanMidnightEnd
 
 // @f4 0x142b5b5e0
 namespace ns_atexit_fTimeSpanMidnightStart {
@@ -423,11 +395,9 @@ SettingT<GameSettingCollection> fTimeSpanMorningStart("fTimeSpanMorningStart", 9
 }   // namespace ns_atexit_fTimeSpanMorningStart
 
 // @f4 0x142b5b6a0
-namespace ns_atexit_fTimeSpanNightEnd {
 // src: PC_PDB_2019 0x1429b3f90: fTimeSpanNightEnd. One definition, two functions: its dynamic initializer 0x1429b3f90 and its atexit
 // destructor 0x142b5b6a0.
 SettingT<GameSettingCollection> fTimeSpanNightEnd("fTimeSpanNightEnd", 0.0f);
-}   // namespace ns_atexit_fTimeSpanNightEnd
 
 // @f4 0x142b5b6e0
 namespace ns_atexit_fTimeSpanNightStart {
@@ -451,11 +421,9 @@ SettingT<GameSettingCollection> fTimeSpanSunriseStart("fTimeSpanSunriseStart", 6
 }   // namespace ns_atexit_fTimeSpanSunriseStart
 
 // @f4 0x142b5b7a0
-namespace ns_atexit_fTimeSpanSunsetEnd {
 // src: PC_PDB_2019 0x1429b4150: fTimeSpanSunsetEnd. One definition, two functions: its dynamic initializer 0x1429b4150 and its atexit
 // destructor 0x142b5b7a0.
 SettingT<GameSettingCollection> fTimeSpanSunsetEnd("fTimeSpanSunsetEnd", 21.0f);
-}   // namespace ns_atexit_fTimeSpanSunsetEnd
 
 // @f4 0x142b5b7e0
 namespace ns_atexit_fTimeSpanSunsetStart {
@@ -479,11 +447,9 @@ SettingT<GameSettingCollection> sDayMonday("sDayMonday", "Morndas");
 }   // namespace ns_atexit_sDayMonday
 
 // @f4 0x142b5b8a0
-namespace ns_atexit_sDaySaturday {
 // src: PC_PDB_2019 0x1429b42f0: sDaySaturday. One definition, two functions: its dynamic initializer 0x1429b42f0 and its atexit
 // destructor 0x142b5b8a0.
 SettingT<GameSettingCollection> sDaySaturday("sDaySaturday", "Loredas");
-}   // namespace ns_atexit_sDaySaturday
 
 // @f4 0x142b5b8e0
 namespace ns_atexit_sDaySunday {
@@ -507,11 +473,9 @@ SettingT<GameSettingCollection> sDayTuesday("sDayTuesday", "Tirdas");
 }   // namespace ns_atexit_sDayTuesday
 
 // @f4 0x142b5b9a0
-namespace ns_atexit_sDayWednesday {
 // src: PC_PDB_2019 0x1429b4470: sDayWednesday. One definition, two functions: its dynamic initializer 0x1429b4470 and its atexit
 // destructor 0x142b5b9a0.
 SettingT<GameSettingCollection> sDayWednesday("sDayWednesday", "Middas");
-}   // namespace ns_atexit_sDayWednesday
 
 // @f4 0x142b5b9e0
 namespace ns_atexit_sDefaultOrdSuffix {
@@ -535,11 +499,9 @@ SettingT<GameSettingCollection> sHolidayEmperorsBirthday("sHolidayEmperorsBirthd
 }   // namespace ns_atexit_sHolidayEmperorsBirthday
 
 // @f4 0x142b5baa0
-namespace ns_atexit_sHolidayFirstPlanting {
 // src: PC_PDB_2019 0x1429b45f0: sHolidayFirstPlanting. One definition, two functions: its dynamic initializer 0x1429b45f0 and its atexit
 // destructor 0x142b5baa0.
 SettingT<GameSettingCollection> sHolidayFirstPlanting("sHolidayFirstPlanting", "First Planting");
-}   // namespace ns_atexit_sHolidayFirstPlanting
 
 // @f4 0x142b5bae0
 namespace ns_atexit_sHolidayHarvestsEnd {
@@ -563,11 +525,9 @@ SettingT<GameSettingCollection> sHolidayMerchantsFestival("sHolidayMerchantsFest
 }   // namespace ns_atexit_sHolidayMerchantsFestival
 
 // @f4 0x142b5bba0
-namespace ns_atexit_sHolidayMidYearCelebration {
 // src: PC_PDB_2019 0x1429b4770: sHolidayMidYearCelebration. One definition, two functions: its dynamic initializer 0x1429b4770 and its atexit
 // destructor 0x142b5bba0.
 SettingT<GameSettingCollection> sHolidayMidYearCelebration("sHolidayMidYearCelebration", "Mid Year Celebration");
-}   // namespace ns_atexit_sHolidayMidYearCelebration
 
 // @f4 0x142b5bbe0
 namespace ns_atexit_sHolidayNewLifeFestival {
@@ -591,11 +551,9 @@ SettingT<GameSettingCollection> sHolidayOldLifeFestival("sHolidayOldLifeFestival
 }   // namespace ns_atexit_sHolidayOldLifeFestival
 
 // @f4 0x142b5bca0
-namespace ns_atexit_sHolidaySecondPlanting {
 // src: PC_PDB_2019 0x1429b48f0: sHolidaySecondPlanting. One definition, two functions: its dynamic initializer 0x1429b48f0 and its atexit
 // destructor 0x142b5bca0.
 SettingT<GameSettingCollection> sHolidaySecondPlanting("sHolidaySecondPlanting", "Second Planting");
-}   // namespace ns_atexit_sHolidaySecondPlanting
 
 // @f4 0x142b5bce0
 namespace ns_atexit_sHolidaySouthWindsPrayer {
@@ -619,11 +577,9 @@ SettingT<GameSettingCollection> sHolidayTalesAndTallows("sHolidayTalesAndTallows
 }   // namespace ns_atexit_sHolidayTalesAndTallows
 
 // @f4 0x142b5bda0
-namespace ns_atexit_sHolidayWarriorsFestival {
 // src: PC_PDB_2019 0x1429b4a70: sHolidayWarriorsFestival. One definition, two functions: its dynamic initializer 0x1429b4a70 and its atexit
 // destructor 0x142b5bda0.
 SettingT<GameSettingCollection> sHolidayWarriorsFestival("sHolidayWarriorsFestival", "Warrior's Festival");
-}   // namespace ns_atexit_sHolidayWarriorsFestival
 
 // @f4 0x142b5bde0
 namespace ns_atexit_sHolidayWitchesFestival {
@@ -647,11 +603,9 @@ SettingT<GameSettingCollection> sMonthAugust("sMonthAugust", "Last Seed");
 }   // namespace ns_atexit_sMonthAugust
 
 // @f4 0x142b5bea0
-namespace ns_atexit_sMonthDecember {
 // src: PC_PDB_2019 0x1429b4bf0: sMonthDecember. One definition, two functions: its dynamic initializer 0x1429b4bf0 and its atexit
 // destructor 0x142b5bea0.
 SettingT<GameSettingCollection> sMonthDecember("sMonthDecember", "Evening Star");
-}   // namespace ns_atexit_sMonthDecember
 
 // @f4 0x142b5bee0
 namespace ns_atexit_sMonthFebruary {
@@ -675,11 +629,9 @@ SettingT<GameSettingCollection> sMonthJuly("sMonthJuly", "Sun's Height");
 }   // namespace ns_atexit_sMonthJuly
 
 // @f4 0x142b5bfa0
-namespace ns_atexit_sMonthJune {
 // src: PC_PDB_2019 0x1429b4d70: sMonthJune. One definition, two functions: its dynamic initializer 0x1429b4d70 and its atexit
 // destructor 0x142b5bfa0.
 SettingT<GameSettingCollection> sMonthJune("sMonthJune", "Mid Year");
-}   // namespace ns_atexit_sMonthJune
 
 // @f4 0x142b5bfe0
 namespace ns_atexit_sMonthMarch {
@@ -703,11 +655,9 @@ SettingT<GameSettingCollection> sMonthNovember("sMonthNovember", "Sun's Dusk");
 }   // namespace ns_atexit_sMonthNovember
 
 // @f4 0x142b5c0a0
-namespace ns_atexit_sMonthOctober {
 // src: PC_PDB_2019 0x1429b4ef0: sMonthOctober. One definition, two functions: its dynamic initializer 0x1429b4ef0 and its atexit
 // destructor 0x142b5c0a0.
 SettingT<GameSettingCollection> sMonthOctober("sMonthOctober", "Frost Fall");
-}   // namespace ns_atexit_sMonthOctober
 
 // @f4 0x142b5c0e0
 namespace ns_atexit_sMonthSeptember {
@@ -731,11 +681,9 @@ SettingT<GameSettingCollection> sSeasonSpring("sSeasonSpring", "Spring");
 }   // namespace ns_atexit_sSeasonSpring
 
 // @f4 0x142b5c1a0
-namespace ns_atexit_sSeasonSummer {
 // src: PC_PDB_2019 0x1429b5070: sSeasonSummer. One definition, two functions: its dynamic initializer 0x1429b5070 and its atexit
 // destructor 0x142b5c1a0.
 SettingT<GameSettingCollection> sSeasonSummer("sSeasonSummer", "Summer");
-}   // namespace ns_atexit_sSeasonSummer
 
 // @f4 0x142b5c1e0
 namespace ns_atexit_sSeasonWinter {
@@ -759,11 +707,9 @@ SettingT<GameSettingCollection> sThirdOrdSuffix("sThirdOrdSuffix", "rd");
 }   // namespace ns_atexit_sThirdOrdSuffix
 
 // @f4 0x142b5c2a0
-namespace ns_atexit_sTimeAM {
 // src: PC_PDB_2019 0x1429b51f0: sTimeAM. One definition, two functions: its dynamic initializer 0x1429b51f0 and its atexit
 // destructor 0x142b5c2a0.
 SettingT<GameSettingCollection> sTimeAM("sTimeAM", "AM");
-}   // namespace ns_atexit_sTimeAM
 
 // @f4 0x142b5c2e0
 namespace ns_atexit_sTimeHours {
@@ -787,11 +733,9 @@ SettingT<GameSettingCollection> sTimePM("sTimePM", "PM");
 }   // namespace ns_atexit_sTimePM
 
 // @f4 0x142b5c3a0
-namespace ns_atexit_sTimeSpanAfternoon {
 // src: PC_PDB_2019 0x1429b5370: sTimeSpanAfternoon. One definition, two functions: its dynamic initializer 0x1429b5370 and its atexit
 // destructor 0x142b5c3a0.
 SettingT<GameSettingCollection> sTimeSpanAfternoon("sTimeSpanAfternoon", "afternoon");
-}   // namespace ns_atexit_sTimeSpanAfternoon
 
 // @f4 0x142b5c3e0
 namespace ns_atexit_sTimeSpanEvening {
@@ -815,11 +759,9 @@ SettingT<GameSettingCollection> sTimeSpanMorning("sTimeSpanMorning", "morning");
 }   // namespace ns_atexit_sTimeSpanMorning
 
 // @f4 0x142b5c4a0
-namespace ns_atexit_sTimeSpanNight {
 // src: PC_PDB_2019 0x1429b54f0: sTimeSpanNight. One definition, two functions: its dynamic initializer 0x1429b54f0 and its atexit
 // destructor 0x142b5c4a0.
 SettingT<GameSettingCollection> sTimeSpanNight("sTimeSpanNight", "night");
-}   // namespace ns_atexit_sTimeSpanNight
 
 // @f4 0x142b5c4e0
 namespace ns_atexit_sTimeSpanSunrise {

@@ -56,7 +56,6 @@ void* getVtablehclClothContainer()
 }   // namespace ns_getVtablehclClothContainer
 
 // @f4 0x142b0bc00
-namespace ns_init_hclClothContainerClass {
 extern unsigned char hclClothContainerClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hclClothContainerClass[];
@@ -67,7 +66,6 @@ void init_hclClothContainerClass()
 {
     hkClass_ctor(hclClothContainerClass, "hclClothContainer", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hclClothContainerClass_Members, 2, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hclClothContainerClass
 
 // @f4 0x142b0bc70
 namespace ns_init_hclClothContainerTypeInfo {

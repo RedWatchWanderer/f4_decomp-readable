@@ -3,7 +3,6 @@
 #include <math.h>
 
 // @f4 0x14125a1c0
-namespace ns_LocationRotationInterpolator_GetPercent {
 extern unsigned __int64 appTimer_uiLastTime;
 extern const float real_3f800000;
 // src: reasoned name; evaluates a timed sine or cosine easing curve and records expiration.
@@ -30,4 +29,3 @@ float EvaluateTimedEasingCurve(void* object)
     }
     return maximum;
 }
-}   // namespace ns_LocationRotationInterpolator_GetPercent

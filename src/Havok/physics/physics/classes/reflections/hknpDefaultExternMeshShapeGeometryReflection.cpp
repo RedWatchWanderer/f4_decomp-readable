@@ -67,7 +67,6 @@ void* hkRefPtr_hkGeometry_ctor(void* value)
 }   // namespace ns_hkRefPtr_hkGeometry_ctor
 
 // @f4 0x141e05b20
-namespace ns_hknpDefaultExternMeshShapeGeometry_ctor_hkFinishLoadedObjectFlag {
 extern const char hknpDefaultExternMeshShapeGeometry_vftable[];
 
 DispatchObject* hknpDefaultExternMeshShapeGeometry_ctor(DispatchObject* self)
@@ -75,7 +74,6 @@ DispatchObject* hknpDefaultExternMeshShapeGeometry_ctor(DispatchObject* self)
     self->dispatch = hknpDefaultExternMeshShapeGeometry_vftable;
     return self;
 }
-}   // namespace ns_hknpDefaultExternMeshShapeGeometry_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e05b30
 namespace ns_hknpExternMeshShapeGeometry_ctor {
@@ -534,7 +532,6 @@ void init_hknpDefaultExternMeshShapeGeometryClass()
 }   // namespace ns_init_hknpDefaultExternMeshShapeGeometryClass
 
 // @f4 0x142b10570
-namespace ns_init_hknpDefaultExternMeshShapeGeometryTypeInfo {
 extern const char* hknpDefaultExternMeshShapeGeometryTypeInfo;
 extern const char* hknpDefaultExternMeshShapeGeometryTypeInfo_m_scopedName;
 extern void* hknpDefaultExternMeshShapeGeometryTypeInfo_m_finishLoadedObjectFunction;
@@ -555,4 +552,3 @@ void init_hknpDefaultExternMeshShapeGeometryTypeInfo()
 	hknpDefaultExternMeshShapeGeometryTypeInfo_m_vtable = pType;
 	hknpDefaultExternMeshShapeGeometryTypeInfo_m_size = 0x20;
 }
-}   // namespace ns_init_hknpDefaultExternMeshShapeGeometryTypeInfo

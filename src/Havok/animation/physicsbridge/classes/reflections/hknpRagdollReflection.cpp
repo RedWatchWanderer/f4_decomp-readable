@@ -5,17 +5,14 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1418baa30
-namespace ns_hknpRagdollData_staticClass {
 extern unsigned char hknpRagdollDataClass[];
 
 void* hknpRagdollData_staticClass()
 {
     return hknpRagdollDataClass;
 }
-}   // namespace ns_hknpRagdollData_staticClass
 
 // @f4 0x1418baa40
-namespace ns_finishLoadedObjecthknpRagdollData {
 void hknpRagdollData_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthknpRagdollData(void* object)
@@ -23,7 +20,6 @@ void finishLoadedObjecthknpRagdollData(void* object)
     if (object != 0)
         hknpRagdollData_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthknpRagdollData
 
 // @f4 0x1418baa60
 namespace ns_cleanupLoadedObjecthknpRagdollData {
@@ -67,7 +63,6 @@ const void* getVtablehknpRagdollData()
 }   // namespace ns_getVtablehknpRagdollData
 
 // @f4 0x142ae26a0
-namespace ns_init_hknpRagdollDataClass {
 extern unsigned char hknpRagdollDataClass_Members[];
 extern unsigned char hknpRagdollDataClass[];
 extern unsigned char hknpPhysicsSystemDataClass[];
@@ -78,10 +73,8 @@ void init_hknpRagdollDataClass()
 {
     hkClass_ctor(hknpRagdollDataClass, "hknpRagdollData", hknpPhysicsSystemDataClass, 144, 0, 0, 0, 0, hknpRagdollDataClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpRagdollDataClass
 
 // @f4 0x142ae2710
-namespace ns_init_hknpRagdollDataTypeInfo {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -106,4 +99,3 @@ void init_hknpRagdollDataTypeInfo()
     hknpRagdollDataTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpRagdollData;
     hknpRagdollDataTypeInfo_m_vtable = parent;
 }
-}   // namespace ns_init_hknpRagdollDataTypeInfo

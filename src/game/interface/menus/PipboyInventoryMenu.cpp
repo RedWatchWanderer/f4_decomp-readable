@@ -2904,7 +2904,6 @@ int init_PipboyInventoryMenu_ScaleformFavoriteItemsKeySC()
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformFavoriteItemsKeySC
 
 // @f4 0x142a87b70
-namespace ns_init_PipboyInventoryMenu_ScaleformFavoriteKeySC {
 struct BSFixedString;
 extern BSFixedString PipboyInventoryMenu_ScaleformFavoriteKeySC;
 void BSFixedStringCS_ctor_char(BSFixedString* string, const char* text);
@@ -2917,7 +2916,6 @@ int init_PipboyInventoryMenu_ScaleformFavoriteKeySC()
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformFavoriteKeySC, "favorite");
     return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformFavoriteKeySC);
 }
-}   // namespace ns_init_PipboyInventoryMenu_ScaleformFavoriteKeySC
 
 // @f4 0x142a87ba0
 namespace ns_init_PipboyInventoryMenu_ScaleformFilterFlagKeySC {
@@ -3415,7 +3413,6 @@ int init_PipboyInventoryMenu_ScaleformValueKeySC()
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformValueKeySC
 
 // @f4 0x142a88170
-namespace ns_init_DEG_15_PipboyInventoryMenu {
 extern float DEG_1_PipboyInventoryMenu;
 extern float DEG_15_PipboyInventoryMenu;
 
@@ -3424,7 +3421,6 @@ void init_DEG_15_PipboyInventoryMenu()
 {
     DEG_15_PipboyInventoryMenu = DEG_1_PipboyInventoryMenu * 15.0f;
 }
-}   // namespace ns_init_DEG_15_PipboyInventoryMenu
 
 // @f4 0x142a88190
 namespace ns_init_DEG_1_PipboyInventoryMenu {
@@ -3782,14 +3778,12 @@ void atexit_PipboyInventoryMenu_ScaleformFilterFlagKeySC() { BSFixedStringCS_dto
 }   // namespace ns_atexit_PipboyInventoryMenu_ScaleformFilterFlagKeySC
 
 // @f4 0x142bceed0
-namespace ns_atexit_PipboyInventoryMenu_ScaleformFormIDKeySC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PipboyInventoryMenu_ScaleformFormIDKeySC;
 void BSFixedStringCS_dtor(void *object);
 
 void atexit_PipboyInventoryMenu_ScaleformFormIDKeySC() { BSFixedStringCS_dtor(&PipboyInventoryMenu_ScaleformFormIDKeySC); }
-}   // namespace ns_atexit_PipboyInventoryMenu_ScaleformFormIDKeySC
 
 // @f4 0x142bceee0
 namespace ns_atexit_PipboyInventoryMenu_ScaleformHPGainKeySC {

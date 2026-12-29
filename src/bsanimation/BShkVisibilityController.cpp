@@ -12,12 +12,10 @@
 #include "BSFixedString.h"
 
 // @f4 0x14171c1b0
-namespace ns_BShkVisibilityControllerForceRef {
 // Does nothing (an empty override or callback).
 void BShkVisibilityControllerForceRef()
 {
 }
-}   // namespace ns_BShkVisibilityControllerForceRef
 
 // @f4 0x14171c1c0
 namespace ns_AutoRegisterCreator_ctor_BShkVisibilityController {
@@ -408,7 +406,6 @@ template class BSTDerivedCreator<BShkVisibilityController, BShkNonTransformContr
 
 // @f4 0x14171c4b0
 #pragma push_macro("BShkNonTransformController_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BShkVisibilityController {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BShkNonTransformController_DESTRUCTOR_DECLARED
@@ -419,7 +416,6 @@ void BSTDerivedCreator_Destroy_BShkVisibilityController(void*, BShkNonTransformC
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BShkVisibilityController
 #pragma pop_macro("BShkNonTransformController_DESTRUCTOR_DECLARED")
 
 // @f4 0x14171c4d0
@@ -473,7 +469,6 @@ void init_registerVisController()
 }   // namespace ns_init_registerVisController
 
 // @f4 0x142bfc9c0
-namespace ns_atexit_registerVisController {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_BShkNonTransformController_vftable;
@@ -483,4 +478,3 @@ void atexit_registerVisController()
 {
     registerVisController = &IBSTCreator_BShkNonTransformController_vftable;
 }
-}   // namespace ns_atexit_registerVisController

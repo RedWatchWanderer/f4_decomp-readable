@@ -1653,7 +1653,6 @@ void* TESRegion_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESRegion_scalar_deleting_dtor
 
 // @f4 0x14028bf60
-namespace ns_TESRegionDataList_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -1674,7 +1673,6 @@ void* TESRegionDataList_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_TESRegionDataList_scalar_deleting_dtor
 
 // @f4 0x14028bfc0
 namespace ns_TESRegionPointList_scalar_deleting_dtor {
@@ -1819,10 +1817,8 @@ void* BSSimpleList_TESRegionData_GetItem(void* self) { return self; }
 }   // namespace ns_BSSimpleList_TESRegionData_GetItem
 
 // @f4 0x14028c180
-namespace ns_BSSimpleList_TESRegionPointList_GetItem {
 // Returns the object itself.
 void* BSSimpleList_TESRegionPointList_GetItem(void* self) { return self; }
-}   // namespace ns_BSSimpleList_TESRegionPointList_GetItem
 
 // @f4 0x14028c190
 namespace ns_BSSimpleList_TESRegionData_GetNext {
@@ -2121,14 +2117,12 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESRegion
 
 // @f4 0x1429bf630
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRegion {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRegion;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRegion(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRegion);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRegion
 
 // @f4 0x1429bf640
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESRegion {
@@ -2161,7 +2155,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESRegion(void)
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESRegion
 
 // @f4 0x1429bf670
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESRegion {
 extern unsigned char EmptyIdentifierSC_TESRegion[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2169,7 +2162,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESRegion()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESRegion, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESRegion
 
 // @f4 0x1429bf680
 namespace ns_init_sRegionFactory {
@@ -2237,13 +2229,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESRe
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESRegion
 
 // @f4 0x142b61cc0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRegion {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRegion()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRegion
 
 // @f4 0x142b61cd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESRegion {

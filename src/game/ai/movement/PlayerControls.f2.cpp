@@ -2491,7 +2491,6 @@ void RunHandler_HandleEvent(Self* self, Arg* arg) {
 }   // namespace ns_RunHandler_HandleEvent
 
 // @f4 0x140f4a200
-namespace ns_SprintHandler_HandleEvent {
 extern uint64_t pPlayer_2;
 extern void Actor_StopSneaking(uint64_t);
 extern uint32_t Actor_GetWantSprinting(uint64_t);
@@ -2517,7 +2516,6 @@ finish:
   *(uint32_t *)&((fields::ButtonEvent *)apEvent)->eHandled = 2;
   return;
 }
-}   // namespace ns_SprintHandler_HandleEvent
 
 // @f4 0x140f4a270
 namespace ns_TogglePOVHandler_HandleEvent {
@@ -2701,7 +2699,6 @@ void TogglePOVHandler_HandleEvent(TogglePOVHandler* self, ButtonEvent* apEvent)
 }   // namespace ns_TogglePOVHandler_HandleEvent
 
 // @f4 0x140f4a510
-namespace ns_ToggleRunHandler_HandleEvent {
 __m128 ToggleRunHandler_HandleEvent(uint64_t self, uint64_t apEvent)
 {
     const float value31 = *reinterpret_cast<const float*>(apEvent + 0x38);
@@ -2716,7 +2713,6 @@ __m128 ToggleRunHandler_HandleEvent(uint64_t self, uint64_t apEvent)
     *reinterpret_cast<uint32_t*>(apEvent + 0x24) = 2;
     return _mm_setzero_ps();
 }
-}   // namespace ns_ToggleRunHandler_HandleEvent
 
 // @f4 0x140f4a540
 namespace ns_AttackBlockHandler_HandleLeftAttackEvent {

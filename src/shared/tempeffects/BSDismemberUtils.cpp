@@ -2263,7 +2263,6 @@ bool BSDismemberUtils_lambda_a509bc0d_operator_call(void*, void* entry)
 }   // namespace ns_BSDismemberUtils_lambda_a509bc0d_operator_call
 
 // @f4 0x14029e1a0
-namespace ns_BSDismemberUtils_lambda_a509bc0d_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -2273,7 +2272,6 @@ bool BSDismemberUtils_lambda_a509bc0d_helper_func_cdecl(void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_BSDismemberUtils_lambda_a509bc0d_helper_func_cdecl
 
 // @f4 0x14029e1f0
 namespace ns_BSDismemberUtils_lambda_388f7aff_operator_call {
@@ -3862,7 +3860,6 @@ void* BSTObjectArena_ctor_BSDismember(void* apArg1)
 }   // namespace ns_BSTObjectArena_ctor_BSDismember
 
 // @f4 0x14029f8f0
-namespace ns_BSTObjectArenaScrapAlignAlloc_16_ctor {
 void BSTObjectArenaScrapAllocBase_ctor(void* apThis);
 
 void* BSTObjectArenaScrapAlignAlloc_16_ctor(void* apThis)
@@ -3870,7 +3867,6 @@ void* BSTObjectArenaScrapAlignAlloc_16_ctor(void* apThis)
 	BSTObjectArenaScrapAllocBase_ctor(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTObjectArenaScrapAlignAlloc_16_ctor
 
 // @f4 0x14029f920
 namespace ns_NiPointer_BSSubIndexTriShape_ctor {
@@ -4424,7 +4420,6 @@ void BSStringT_char_4096_FixedLengthMemoryManagementPol_dtor(LocalS* self)
 }   // namespace ns_BSStringT_char_4096_FixedLengthMemoryManagementPol_dtor
 
 // @f4 0x14029ff90
-namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_dtor {
 extern void BSTArrayBase_dtor(uint64_t);
 extern void BSScrapArrayAllocator_Deallocate(uint64_t);
 
@@ -4453,7 +4448,6 @@ void BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_dtor(int64_t self)
   BSTArrayBase_dtor((uint64_t)(self + 0x18));
   return;
 }
-}   // namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_dtor
 
 // @f4 0x1402a0010
 namespace ns_BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_dtor {
@@ -6120,12 +6114,10 @@ Obj* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd(Obj
 }   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd
 
 // @f4 0x1402a1860
-namespace ns_BSTObjectArena_PageEnd_BSSubIndexTriShape {
 void* BSTObjectArena_PageEnd_BSSubIndexTriShape(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x100);
 }
-}   // namespace ns_BSTObjectArena_PageEnd_BSSubIndexTriShape
 
 // @f4 0x1402a1870
 namespace ns_BSTObjectArena_PageEnd_BSDismember {
@@ -7238,7 +7230,6 @@ void** BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_begin(LocalS* sel
 }   // namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_begin
 
 // @f4 0x1402a2520
-namespace ns_std_allocator_deallocate_BSFlattenedBoneTree {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -7254,7 +7245,6 @@ void std_allocator_deallocate_BSFlattenedBoneTree(void*, void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_std_allocator_deallocate_BSFlattenedBoneTree
 
 // @f4 0x1402a2560
 namespace ns_BSTArray_NiTransform_BSTArrayHeapAllocator_end {
@@ -7379,7 +7369,6 @@ void init_DEG_1_BSDismemberUtils()
 }   // namespace ns_init_DEG_1_BSDismemberUtils
 
 // @f4 0x1429bf850
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSDismemberUtils {
 extern unsigned char EmptyIdentifierSC_BSDismemberUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -7387,7 +7376,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSDismemberUtils()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSDismemberUtils, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSDismemberUtils
 
 // @f4 0x1429bf860
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BSDismemberUtils {
@@ -7511,13 +7499,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismember
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismemberUtils
 
 // @f4 0x142b61e40
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismemberUtils {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismemberUtils()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismemberUtils
 
 // @f4 0x142b61e50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismemberUtils {

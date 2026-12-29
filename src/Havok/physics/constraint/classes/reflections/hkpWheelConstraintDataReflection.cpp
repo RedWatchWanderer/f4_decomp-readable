@@ -14,11 +14,9 @@ void finishLoadedObjecthkpWheelConstraintDataAtoms() {
 }   // namespace ns_finishLoadedObjecthkpWheelConstraintDataAtoms
 
 // @f4 0x141dedac0
-namespace ns_cleanupLoadedObjecthkpWheelConstraintDataAtoms {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpWheelConstraintDataAtoms() {
 }
-}   // namespace ns_cleanupLoadedObjecthkpWheelConstraintDataAtoms
 
 // @f4 0x141dedad0
 namespace ns_finishLoadedObjecthkpWheelConstraintData {
@@ -107,7 +105,6 @@ void* hkpWheelConstraintData_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 }   // namespace ns_hkpWheelConstraintData_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x142b03970
-namespace ns_init_hkpWheelConstraintDataAtomsClass {
 extern unsigned char hkpWheelConstraintDataAtomsEnums[];
 extern unsigned char hkpWheelConstraintData_AtomsClass_Members[];
 extern unsigned char hkpWheelConstraintDataAtomsClass[];
@@ -118,7 +115,6 @@ void init_hkpWheelConstraintDataAtomsClass()
 {
     hkClass_ctor(hkpWheelConstraintDataAtomsClass, "hkpWheelConstraintDataAtoms", 0, 336, 0, 0, hkpWheelConstraintDataAtomsEnums, 1, hkpWheelConstraintData_AtomsClass_Members, 7, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpWheelConstraintDataAtomsClass
 
 // @f4 0x142b039e0
 namespace ns_init_hkpWheelConstraintDataClass {
@@ -136,7 +132,6 @@ void RegisterWheelConstraintDataType()
 }   // namespace ns_init_hkpWheelConstraintDataClass
 
 // @f4 0x142b03a50
-namespace ns_init_hkpWheelConstraintDataTypeInfo {
 extern const char* hkpWheelConstraintDataTypeInfo;
 extern const char* hkpWheelConstraintDataTypeInfo_m_scopedName;
 extern void* hkpWheelConstraintDataTypeInfo_m_finishLoadedObjectFunction;
@@ -157,4 +152,3 @@ void init_hkpWheelConstraintDataTypeInfo()
 	hkpWheelConstraintDataTypeInfo_m_vtable = pType;
 	hkpWheelConstraintDataTypeInfo_m_size = 0x190;
 }
-}   // namespace ns_init_hkpWheelConstraintDataTypeInfo

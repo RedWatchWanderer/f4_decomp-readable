@@ -140,7 +140,6 @@ Object* BSNiNode_ctor(Object* apThis)
 }   // namespace ns_BSNiNode_ctor
 
 // @f4 0x141cd4a20
-namespace ns_BSNiNode_dtor {
 extern const char BSNiNode_vftable[];
 void NiNode_dtor(DispatchObject* self);
 
@@ -149,7 +148,6 @@ void BSNiNode_dtor(DispatchObject* self)
     self->dispatch = BSNiNode_vftable;
     NiNode_dtor(self);
 }
-}   // namespace ns_BSNiNode_dtor
 
 // @f4 0x141cd4a40
 namespace ns_BSNiNode_SetNewName {
@@ -216,7 +214,6 @@ const NiRTTI* BSNiNode::GetRTTI() const
 }   // namespace ns_BSNiNode_GetRTTI
 
 // @f4 0x142af4ce0
-namespace ns_init_BSNiNode_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSNiNode_ms_RTTI;
@@ -228,4 +225,3 @@ void init_BSNiNode_ms_RTTI()
 {
     NiRTTI_ctor(&BSNiNode_ms_RTTI, "BSNiNode", &NiNode_ms_RTTI);
 }
-}   // namespace ns_init_BSNiNode_ms_RTTI

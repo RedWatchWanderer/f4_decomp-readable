@@ -19,7 +19,6 @@ DispatchObject142567810* IPathFollowerState_ctor(DispatchObject142567810* self)
 }   // namespace ns_IPathFollowerState_ctor
 
 // @f4 0x142567830
-namespace ns_IPathFollowerState_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -30,7 +29,6 @@ void IPathFollowerState_dtor(void* self)
 {
     *(void**)self = IPathFollowerState_vftable;
 }
-}   // namespace ns_IPathFollowerState_dtor
 
 // @f4 0x142567850
 namespace ns_PathFollowerStateUpdateData_ctor {
@@ -131,7 +129,6 @@ DispatchObject1425678e0* ICheckEndReachedFunctor_ctor(DispatchObject1425678e0* s
 }   // namespace ns_ICheckEndReachedFunctor_ctor
 
 // @f4 0x142567900
-namespace ns_ICheckEndReachedFunctor_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -142,30 +139,24 @@ void ICheckEndReachedFunctor_dtor(void* self)
 {
     *(void**)self = ICheckEndReachedFunctor_vftable;
 }
-}   // namespace ns_ICheckEndReachedFunctor_dtor
 
 // @f4 0x142567920
-namespace ns_ICheckEndReachedFunctor_SaveGame {
 struct CheckStoppedMovingFunctor;
 
 // src: RTTI (slot 2 of CheckStoppedMovingFunctor's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
 void ICheckEndReachedFunctor_SaveGame(CheckStoppedMovingFunctor* object)
 {
 }
-}   // namespace ns_ICheckEndReachedFunctor_SaveGame
 
 // @f4 0x142567930
-namespace ns_ICheckEndReachedFunctor_LoadGame {
 struct CheckStoppedMovingFunctor;
 
 // src: RTTI (slot 3 of CheckStoppedMovingFunctor's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
 void ICheckEndReachedFunctor_LoadGame(CheckStoppedMovingFunctor* object)
 {
 }
-}   // namespace ns_ICheckEndReachedFunctor_LoadGame
 
 // @f4 0x142567940
-namespace ns_ICheckEndReachedFunctorMapper_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -176,7 +167,6 @@ void ICheckEndReachedFunctorMapper_dtor(void* self)
 {
     *(void**)self = ICheckEndReachedFunctorMapper_vftable;
 }
-}   // namespace ns_ICheckEndReachedFunctorMapper_dtor
 
 // @f4 0x1425679a0
 namespace ns_ICheckEndReachedFunctor_scalar_deleting_dtor {
@@ -238,7 +228,6 @@ void* IPathFollowerState::IPathFollowerState_scalar_deleting_dtor(unsigned int f
 }   // namespace ns_IPathFollowerState_scalar_deleting_dtor
 
 // @f4 0x142b40610
-namespace ns_init_DEG_15_IPathFollowerState {
 extern float DEG_1_IPathFollowerState;
 extern float DEG_15_IPathFollowerState;
 
@@ -247,10 +236,8 @@ void init_DEG_15_IPathFollowerState()
 {
     DEG_15_IPathFollowerState = DEG_1_IPathFollowerState * 15.0f;
 }
-}   // namespace ns_init_DEG_15_IPathFollowerState
 
 // @f4 0x142b40630
-namespace ns_init_DEG_1_IPathFollowerState {
 extern float DEG_TO_RAD_IPathFollowerState;
 extern float DEG_1_IPathFollowerState;
 
@@ -258,10 +245,8 @@ void init_DEG_1_IPathFollowerState()
 {
     DEG_1_IPathFollowerState = DEG_TO_RAD_IPathFollowerState;
 }
-}   // namespace ns_init_DEG_1_IPathFollowerState
 
 // @f4 0x142b40650
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_IPathFollowerState {
 extern float DEG_15_IPathFollowerState;
 extern float fMaxAngleToConsiderForwardC_IPathFollowerState;
 
@@ -269,10 +254,8 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_IPathFollowerState()
 {
     fMaxAngleToConsiderForwardC_IPathFollowerState = DEG_15_IPathFollowerState;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_IPathFollowerState
 
 // @f4 0x142b40670
-namespace ns_init_Movement_Constants_fSmallAngleS_IPathFollowerState {
 extern float DEG_1_IPathFollowerState;
 extern float fSmallAngleS_IPathFollowerState;
 
@@ -280,10 +263,8 @@ void init_Movement_Constants_fSmallAngleS_IPathFollowerState()
 {
     fSmallAngleS_IPathFollowerState = DEG_1_IPathFollowerState;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_IPathFollowerState
 
 // @f4 0x142b40690
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_IPathFollowerState {
 extern float DEG_1_IPathFollowerState;
 extern float fSmallAngleSpeedS_IPathFollowerState;
 
@@ -291,4 +272,3 @@ void init_Movement_Constants_fSmallAngleSpeedS_IPathFollowerState()
 {
     fSmallAngleSpeedS_IPathFollowerState = DEG_1_IPathFollowerState;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_IPathFollowerState

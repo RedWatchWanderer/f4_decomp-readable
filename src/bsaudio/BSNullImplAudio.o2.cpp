@@ -61,11 +61,9 @@ void init_NullAudioName()
 }   // namespace ns_init_NullAudioName
 
 // @f4 0x142bfcdf0
-namespace ns_atexit_NullAudioName {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char NullAudioName;
 void BSFixedString_dtor(void *object);
 
 void atexit_NullAudioName() { BSFixedString_dtor(&NullAudioName); }
-}   // namespace ns_atexit_NullAudioName

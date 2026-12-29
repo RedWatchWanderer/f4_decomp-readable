@@ -32,7 +32,6 @@ Object* hkContentPredicate_ctor(Object* apArg1, unsigned short apArg2, void* apA
 }   // namespace ns_hkContentPredicate_ctor
 
 // @f4 0x1417facb0
-namespace ns_hkContentPredicate_findPredicate {
 extern uint64_t hkContentPredicate_m_head;
 
 short * hkContentPredicate_findPredicate(short id)
@@ -49,7 +48,6 @@ short * hkContentPredicate_findPredicate(short id)
   }
   return value1;
 }
-}   // namespace ns_hkContentPredicate_findPredicate
 
 // @f4 0x1417face0
 namespace ns_hkContentPredicate_mergePredicateList {

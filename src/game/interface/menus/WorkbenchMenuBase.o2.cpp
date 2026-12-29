@@ -32,7 +32,6 @@ void init_DEG_1_WorkbenchMenuBase()
 }   // namespace ns_init_DEG_1_WorkbenchMenuBase
 
 // @f4 0x142a8d850
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_WorkbenchMenuBase {
 extern unsigned char EmptyIdentifierSC_WorkbenchMenuBase[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -40,7 +39,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_WorkbenchMenuBase()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_WorkbenchMenuBase, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_WorkbenchMenuBase
 
 // @f4 0x142a8d860
 namespace ns_init_bhkConvert_fBS2HkScaleSC_WorkbenchMenuBase {
@@ -55,7 +53,6 @@ void init_bhkConvert_fBS2HkScaleSC_WorkbenchMenuBase()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_WorkbenchMenuBase
 
 // @f4 0x142a8d9d0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_WorkbenchMenuBase {
 extern float DEG_15_WorkbenchMenuBase;
 extern float fMaxAngleToConsiderForwardC_WorkbenchMenuBase;
 
@@ -63,7 +60,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_WorkbenchMenuBase()
 {
     fMaxAngleToConsiderForwardC_WorkbenchMenuBase = DEG_15_WorkbenchMenuBase;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_WorkbenchMenuBase
 
 // @f4 0x142a8d9f0
 namespace ns_init_Movement_Constants_fSmallAngleS_WorkbenchMenuBase {
@@ -77,7 +73,6 @@ void init_Movement_Constants_fSmallAngleS_WorkbenchMenuBase()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_WorkbenchMenuBase
 
 // @f4 0x142a8da10
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_WorkbenchMenuBase {
 extern float DEG_1_WorkbenchMenuBase;
 extern float fSmallAngleSpeedS_WorkbenchMenuBase;
 
@@ -85,7 +80,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_WorkbenchMenuBase()
 {
     fSmallAngleSpeedS_WorkbenchMenuBase = DEG_1_WorkbenchMenuBase;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_WorkbenchMenuBase
 
 // @f4 0x142a8daa0
 namespace ns_init_strWorkbenchItem3D {
@@ -105,7 +99,6 @@ void InitializeWorkbenchItem3DFixedString()
 }   // namespace ns_init_strWorkbenchItem3D
 
 // @f4 0x142a8db30
-namespace ns_init_bhkConvert_vBS2HkScaleSC_WorkbenchMenuBase {
 extern float fBS2HkScaleSC_WorkbenchMenuBase;
 extern float vBS2HkScaleSC_WorkbenchMenuBase;
 extern float vBS2HkScaleSC_m128_f32_1_WorkbenchMenuBase;
@@ -118,7 +111,6 @@ void init_bhkConvert_vBS2HkScaleSC_WorkbenchMenuBase()
     vBS2HkScaleSC_m128_f32_1_WorkbenchMenuBase = fBS2HkScaleSC_WorkbenchMenuBase;
     vBS2HkScaleSC_m128_f32_2_WorkbenchMenuBase = fBS2HkScaleSC_WorkbenchMenuBase;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_WorkbenchMenuBase
 
 // @f4 0x142a8db60
 namespace ns_init_bhkConvert_vHk2BSScaleSC_WorkbenchMenuBase {
@@ -137,7 +129,6 @@ void init_bhkConvert_vHk2BSScaleSC_WorkbenchMenuBase()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_WorkbenchMenuBase
 
 // @f4 0x142bd1b60
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorkbenchMenuBase {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -152,7 +143,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorkbenchMenuBase
 
 // @f4 0x142bd1c30
 namespace ns_atexit_InterfaceStrings_QRobotModMenu_RobotModMenuStr {
@@ -165,11 +155,9 @@ void atexit_InterfaceStrings_QRobotModMenu_RobotModMenuStr() { BSFixedString_dto
 }   // namespace ns_atexit_InterfaceStrings_QRobotModMenu_RobotModMenuStr
 
 // @f4 0x142bd1d40
-namespace ns_atexit_strWorkbenchItem3D {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char strWorkbenchItem3D;
 void BSFixedString_dtor(void *object);
 
 void atexit_strWorkbenchItem3D() { BSFixedString_dtor(&strWorkbenchItem3D); }
-}   // namespace ns_atexit_strWorkbenchItem3D

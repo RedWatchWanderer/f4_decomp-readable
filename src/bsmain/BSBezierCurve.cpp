@@ -233,7 +233,6 @@ float BSBezierCurve_QApproximateLength(BSBezierCurve* curve)
 }   // namespace ns_BSBezierCurve_QApproximateLength
 
 // @f4 0x141cf8980
-namespace ns_BSTArray_BSBezierCurve_Sample_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -246,7 +245,6 @@ void* BSTArray_BSBezierCurve_Sample_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSBezierCurve_Sample_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141cf8a00
 namespace ns_BSTArray_BSBezierCurve_Sample_BSTArrayHeapAllocator_Add {
@@ -343,24 +341,20 @@ void BSTArray_ConstructDefaultItems_BSBezierCurve(BSTArrayHeapAllocator* pArray,
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSBezierCurve
 
 // @f4 0x141cf8b10
-namespace ns_BSBezierCurve_Sample_SetApproximateDistance {
 // movss dword ptr [rcx + 0xc], xmm1. // src: reasoned name
 
 void BSBezierCurve_Sample_SetApproximateDistance(void* self, float afApprox)
 {
     *(float*)((char*)self + 0xc) = afApprox;
 }
-}   // namespace ns_BSBezierCurve_Sample_SetApproximateDistance
 
 // @f4 0x141cf8b20
-namespace ns_BSBezierCurve_Sample_SetPosition {
 // src: REASONED copies the observed fields in order.
 void CopyDword0To0And4To4And8To8(uint32_t* dest, const uint32_t* src) {
     dest[0] = src[0];
     dest[1] = src[1];
     dest[2] = src[2];
 }
-}   // namespace ns_BSBezierCurve_Sample_SetPosition
 
 // @f4 0x141cf8b40
 namespace ns_BSTArray_BSBezierCurve_Sample_BSTArrayHeapAllocator_SetSize {

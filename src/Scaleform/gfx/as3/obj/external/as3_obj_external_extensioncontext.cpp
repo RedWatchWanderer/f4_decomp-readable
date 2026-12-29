@@ -194,7 +194,6 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_ExtensionContext(uint64_t first, uint64_t
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_external_ExtensionContext_2
 
 // @f4 0x142400920
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExtensionContext_3 {
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_3_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_3)(void*, void*);
 
@@ -202,7 +201,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExtensionContext(void* apA, v
 {
 	Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_3(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_3_at_8, apD);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExtensionContext_3
 
 // @f4 0x142400bb0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_external_ExternalInterface_MakeClassTraits {
@@ -662,7 +660,6 @@ Entry* Scaleform_GFx_AS3_Impl_GetMethodDefArg_ExternalInterface(Entry* object) {
 }   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_ExternalInterface
 
 // @f4 0x142401260
-namespace ns_Scaleform_GFx_AS3_Value_Pick_fl_external {
 // Scaleform_GFx_AS3_Value_Pick_fl_external: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
@@ -673,7 +670,6 @@ void Scaleform_GFx_AS3_Value_Pick_fl_external(void* a_first, void* a_last, Less 
 {
     Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_fl_external
 
 // @f4 0x142401270
 namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_fl_external {
@@ -933,7 +929,6 @@ Scaleform::GFx::AS3::UnboxArgV2<
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_external
 
 // @f4 0x142401530
-namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_external_ExtensionContext_ctor {
 // Base constructor of the object.
 void Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(ConstructedObject* object);
 
@@ -946,7 +941,6 @@ ConstructedObject* Scaleform_GFx_AS3_ClassTraits_fl_external_ExtensionContext_ct
     object->vtable = &Scaleform_GFx_AS3_ClassTraits_fl_external_ExtensionContext_vftable;
     return object;
 }
-}   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_external_ExtensionContext_ctor
 
 // @f4 0x142401560
 namespace ns_Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_ctor {
@@ -1779,22 +1773,18 @@ Pickable<Instances::fl_external::ExtensionContext> ExtensionContext::MakeInstanc
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_external_ExtensionContext_MakeInstance
 
 // @f4 0x142401d60
-namespace ns_Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_actionScriptDataGet {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_actionScriptDataGet()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_actionScriptDataGet
 
 // @f4 0x142401d70
-namespace ns_Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_actionScriptDataSet {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_actionScriptDataSet()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_actionScriptDataSet
 
 // @f4 0x142401d80
 namespace ns_Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_addCallback {
@@ -1913,40 +1903,32 @@ void ExternalInterface::availableGet(bool& result)
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_availableGet
 
 // @f4 0x142401dd0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_call {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_call()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_call
 
 // @f4 0x142401ff0
-namespace ns_Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_createExtensionContext {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_createExtensionContext()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_createExtensionContext
 
 // @f4 0x142402000
-namespace ns_Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_dispose {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_dispose()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_dispose
 
 // @f4 0x142402010
-namespace ns_Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_getExtensionDirectory {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_getExtensionDirectory()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_getExtensionDirectory
 
 // @f4 0x142402020
 namespace ns_Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_marshallExceptionsGet {
@@ -2234,7 +2216,6 @@ void ExternalInterface::objectIDGet(ASString& result)
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_objectIDGet
 
 // @f4 0x142b36630
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_External_All {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -2245,7 +2226,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_External_All
 
 // @f4 0x142b36670
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_3 {

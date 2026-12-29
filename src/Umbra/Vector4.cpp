@@ -11,7 +11,6 @@
 #include "shared/TwoPointers.h"
 
 // @f4 0x1428a8850
-namespace ns_Umbra_Vector4_ctor {
 // Same code as 0x140185cb0 (matched). Original name unknown.
 
 TwoPointers* Umbra_Vector4_ctor(TwoPointers* ptr)
@@ -20,7 +19,6 @@ TwoPointers* Umbra_Vector4_ctor(TwoPointers* ptr)
     ptr->second = nullptr;
     return ptr;
 }
-}   // namespace ns_Umbra_Vector4_ctor
 
 // @f4 0x1428fbd60
 namespace ns_Umbra_Vector4_operator_mul_assign {

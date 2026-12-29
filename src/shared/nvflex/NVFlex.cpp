@@ -1891,7 +1891,6 @@ void init_NVFlex_debrisEvents()
 }   // namespace ns_init_NVFlex_debrisEvents
 
 // @f4 0x1429bda20
-namespace ns_init_NVFlex_default_collisionDistance {
 extern float default_radius_NVFlex;
 extern float real_3f000000;
 extern float default_collisionDistance_NVFlex;
@@ -1900,7 +1899,6 @@ void init_NVFlex_default_collisionDistance()
 {
 	default_collisionDistance_NVFlex = real_3f000000 * default_radius_NVFlex;
 }
-}   // namespace ns_init_NVFlex_default_collisionDistance
 
 // @f4 0x1429bda40
 namespace ns_init_NVFlex_default_gravity {

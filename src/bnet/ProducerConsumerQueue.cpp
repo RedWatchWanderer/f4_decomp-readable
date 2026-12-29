@@ -1055,7 +1055,6 @@ bnet_ProducerConsumerQueue_GetProducerQueue_NonThreadSafe_Entry* bnet_ProducerCo
 }   // namespace ns_bnet_ProducerConsumerQueue_GetProducerQueue_NonThreadSafe
 
 // @f4 0x1425fcb90
-namespace ns_bnet_ProducerConsumerQueue_IsEmpty_NonThreadSafe {
 // Answers whether both of the queue's lists are empty (+0x10 equals +0x18 and +0x28 equals +0x30).
 bool bnet_ProducerConsumerQueue_IsEmpty_NonThreadSafe(const char* queue)
 {
@@ -1065,7 +1064,6 @@ bool bnet_ProducerConsumerQueue_IsEmpty_NonThreadSafe(const char* queue)
     }
     return false;
 }
-}   // namespace ns_bnet_ProducerConsumerQueue_IsEmpty_NonThreadSafe
 
 // @f4 0x1425fcef0
 namespace ns_bnet_ProducerConsumerQueue_Size_NonThreadSafe {
@@ -1107,7 +1105,6 @@ void bnet_ProducerConsumerQueue_Swap_NonThreadSafe(void* self) {
 }   // namespace ns_bnet_ProducerConsumerQueue_Swap_NonThreadSafe
 
 // @f4 0x1425fcf60
-namespace ns_bnet_ProducerConsumerQueue_SwapInternal_NonThreadSafe {
 extern "C" {
     struct VTable {
         void* unk_0x00;
@@ -1122,4 +1119,3 @@ void bnet_ProducerConsumerQueue_SwapInternal_NonThreadSafe(void* self) {
     int32_t* field_ptr = (int32_t*)((uint8_t*)self + 8);
     *field_ptr ^= 1;
 }
-}   // namespace ns_bnet_ProducerConsumerQueue_SwapInternal_NonThreadSafe

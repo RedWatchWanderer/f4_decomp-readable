@@ -6,7 +6,6 @@
 #include "shared/HandleRefObject.h"
 
 // @f4 0x142bfba60
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptTimerEventHandler {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -25,74 +24,59 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptTimerEventHandler
 
 // @f4 0x142bfbaf0
-namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptTimerEventHandler {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sBaseObjectNameC_BGSGameScriptTimerEventHandler;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptTimerEventHandler() { BSFixedString_dtor(&sBaseObjectNameC_BGSGameScriptTimerEventHandler); }
-}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptTimerEventHandler
 
 // @f4 0x142bfbb00
-namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptTimerEventHandler {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sEmptyStateNameC_BGSGameScriptTimerEventHandler;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptTimerEventHandler() { BSFixedString_dtor(&sEmptyStateNameC_BGSGameScriptTimerEventHandler); }
-}   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptTimerEventHandler
 
 // @f4 0x142bfbb10
-namespace ns_atexit_sOnTimerEventC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sOnTimerEventC;
 void BSFixedString_dtor(void *object);
 
 void atexit_sOnTimerEventC() { BSFixedString_dtor(&sOnTimerEventC); }
-}   // namespace ns_atexit_sOnTimerEventC
 
 // @f4 0x142bfbb20
-namespace ns_atexit_sOnTimerGameTimeEventC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sOnTimerGameTimeEventC;
 void BSFixedString_dtor(void *object);
 
 void atexit_sOnTimerGameTimeEventC() { BSFixedString_dtor(&sOnTimerGameTimeEventC); }
-}   // namespace ns_atexit_sOnTimerGameTimeEventC
 
 // @f4 0x142bfbb30
-namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptTimerEventHandler {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sSelfVarNameC_BGSGameScriptTimerEventHandler;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptTimerEventHandler() { BSFixedString_dtor(&sSelfVarNameC_BGSGameScriptTimerEventHandler); }
-}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptTimerEventHandler
 
 // @f4 0x142bfbb40
-namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptTimerEventHandler {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sStateVarNameC_BGSGameScriptTimerEventHandler;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptTimerEventHandler() { BSFixedString_dtor(&sStateVarNameC_BGSGameScriptTimerEventHandler); }
-}   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptTimerEventHandler
 
 // @f4 0x142bfbb50
-namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptTimerEventHandler {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptTimerEventHandler;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptTimerEventHandler() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BGSGameScriptTimerEventHandler); }
-}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptTimerEventHandler

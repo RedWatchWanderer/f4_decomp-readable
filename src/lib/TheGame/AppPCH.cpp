@@ -424,7 +424,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_AppPCH()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_AppPCH
 
 // @f4 0x142a9de20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_AppPCH {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_AppPCH();
 void atexit_atonexit(void (*cleanup)());
 
@@ -433,7 +432,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_AppPCH()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_AppPCH);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_AppPCH
 
 // @f4 0x142a9de30
 namespace ns_init_std_Error_objects_int_Generic_object_AppPCH {
@@ -526,7 +524,6 @@ void init_DEG_135_AppPCH()
 }   // namespace ns_init_DEG_135_AppPCH
 
 // @f4 0x142a9dee0
-namespace ns_init_DEG_150_AppPCH {
 extern float DEG_1_AppPCH;
 extern float real_43160000;
 extern float DEG_150_AppPCH;
@@ -535,7 +532,6 @@ void init_DEG_150_AppPCH()
 {
 	DEG_150_AppPCH = real_43160000 * DEG_1_AppPCH;
 }
-}   // namespace ns_init_DEG_150_AppPCH
 
 // @f4 0x142a9df00
 namespace ns_init_DEG_15_AppPCH {
@@ -621,7 +617,6 @@ void init_DEG_45_AppPCH()
 }   // namespace ns_init_DEG_45_AppPCH
 
 // @f4 0x142a9dfe0
-namespace ns_init_DEG_5_AppPCH {
 extern float DEG_1_AppPCH;
 extern float real_40a00000;
 extern float DEG_5_AppPCH;
@@ -630,7 +625,6 @@ void init_DEG_5_AppPCH()
 {
 	DEG_5_AppPCH = real_40a00000 * DEG_1_AppPCH;
 }
-}   // namespace ns_init_DEG_5_AppPCH
 
 // @f4 0x142a9e000
 namespace ns_init_DEG_60_AppPCH {
@@ -709,7 +703,6 @@ void atexit_std_Error_objects_int_Generic_object_AppPCH()
 }   // namespace ns_atexit_std_Error_objects_int_Generic_object_AppPCH
 
 // @f4 0x142bd8c20
-namespace ns_atexit_std_Error_objects_int_Iostream_object_AppPCH {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char std_error_category_vftable;
@@ -719,7 +712,6 @@ void atexit_std_Error_objects_int_Iostream_object_AppPCH()
 {
     std_Error_objects_int_Iostream_object = &std_error_category_vftable;
 }
-}   // namespace ns_atexit_std_Error_objects_int_Iostream_object_AppPCH
 
 // @f4 0x142bd8c30
 namespace ns_atexit_std_Error_objects_int_System_object_AppPCH {

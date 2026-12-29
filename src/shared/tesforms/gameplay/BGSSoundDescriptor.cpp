@@ -23,7 +23,6 @@ BSISoundDescriptor::~BSISoundDescriptor()
 }   // namespace ns_BGSSoundDescriptor_dtor
 
 // @f4 0x1404be990
-namespace ns_BGSSoundDescriptor_InitItem {
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
 uint64_t TESForm_GetFormByNumericID(uint32_t);
@@ -48,7 +47,6 @@ void BGSSoundDescriptor_InitItem(uint64_t self, uint64_t apOwner)
         }
     }
 }
-}   // namespace ns_BGSSoundDescriptor_InitItem
 
 // @f4 0x1404bea00
 namespace ns_BGSSoundDescriptor_Load {
@@ -86,11 +84,9 @@ void MovementSettings::BGSSoundDescriptor_Load(RecordReader* reader)
 }   // namespace ns_BGSSoundDescriptor_Load
 
 // @f4 0x1404bea80
-namespace ns_BGSSoundDescriptor_DoHasChildForm {
 class BGSSoundDescriptor;
 
 bool BGSSoundDescriptor_DoHasChildForm(const BGSSoundDescriptor*)
 {
     return false;
 }
-}   // namespace ns_BGSSoundDescriptor_DoHasChildForm

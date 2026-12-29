@@ -166,7 +166,6 @@ bool CharacterCollisionHandler_lambda_96ac7c3f_operator_call(void* context, Mana
 }   // namespace ns_CharacterCollisionHandler_lambda_96ac7c3f_operator_call
 
 // @f4 0x140f24900
-namespace ns_CharacterCollisionHandler_lambda_96ac7c3f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -183,7 +182,6 @@ bool CharacterCollisionHandler_lambda_96ac7c3f_helper_func_cdecl(ManagedObject* 
     }
     return true;
 }
-}   // namespace ns_CharacterCollisionHandler_lambda_96ac7c3f_helper_func_cdecl
 
 // @f4 0x140f24b00
 namespace ns_CharacterCollisionHandler_scalar_deleting_dtor {
@@ -322,7 +320,6 @@ void init_DEG_15_CharacterCollisionHandler()
 }   // namespace ns_init_DEG_15_CharacterCollisionHandler
 
 // @f4 0x142aae4b0
-namespace ns_init_DEG_1_CharacterCollisionHandler {
 extern float DEG_TO_RAD_CharacterCollisionHandler;
 extern float DEG_1_CharacterCollisionHandler;
 
@@ -330,7 +327,6 @@ void init_DEG_1_CharacterCollisionHandler()
 {
     DEG_1_CharacterCollisionHandler = DEG_TO_RAD_CharacterCollisionHandler;
 }
-}   // namespace ns_init_DEG_1_CharacterCollisionHandler
 
 // @f4 0x142aae4d0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CharacterCollisionHandler {
@@ -419,7 +415,6 @@ void init_bhkConvert_vHk2BSScaleSC_CharacterCollisionHandler()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CharacterCollisionHandler
 
 // @f4 0x142be4f30
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CharacterCollisionHandler {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -438,7 +433,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Cha
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CharacterCollisionHandler
 
 // @f4 0x142be4f90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CharacterCollisionHandler {

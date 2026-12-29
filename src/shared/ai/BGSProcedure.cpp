@@ -1398,7 +1398,6 @@ AutoRegisterCreator<BGSProcedureDone, ProcedureFactoryManager>::AutoRegisterCrea
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureDone
 
 // @f4 0x1406c1390
-namespace ns_AutoRegisterFactory_ctor_BGSProcedureDone {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
 // Returns the object.
@@ -1415,7 +1414,6 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureDone(AutoRegisterFacto
     BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, manager, &self);
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureDone
 
 // @f4 0x1406c13e0
 namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureDoneParamTypes_ctor {
@@ -2047,7 +2045,6 @@ void init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeNam
 }   // namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName
 
 // @f4 0x142a57aa0
-namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedure {
 void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
 void atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedure();
@@ -2059,7 +2056,6 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedure() {
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeProcedure);
     atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedure);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedure
 
 // @f4 0x142a57ac0
 namespace ns_init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName {
@@ -2261,7 +2257,6 @@ void init_Movement_Constants_fSmallAngleS_BGSProcedure()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSProcedure
 
 // @f4 0x142a57c90
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSProcedure {
 extern float DEG_1_BGSProcedure;
 extern float fSmallAngleSpeedS_BGSProcedure;
 
@@ -2269,7 +2264,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSProcedure()
 {
     fSmallAngleSpeedS_BGSProcedure = DEG_1_BGSProcedure;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSProcedure
 
 // @f4 0x142a57cb0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSProcedure {
@@ -2436,14 +2430,12 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedure() { 
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedure
 
 // @f4 0x142bb91a0
-namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedure {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState;
 void BSFixedString_dtor(void *object);
 
 void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedure() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedure
 
 // @f4 0x142bb91b0
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName {

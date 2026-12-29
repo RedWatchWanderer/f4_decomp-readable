@@ -980,8 +980,6 @@ SettingT<INISettingCollection> bCloseMenu("bCloseMenu:Interface", true);
 }   // namespace ns_init_bCloseMenu
 
 // @f4 0x142bf1810
-namespace ns_atexit_bCloseMenu {
 // src: PC_PDB_2019 0x142ac8920: bCloseMenu. One definition, two functions: its dynamic initializer 0x142ac8920 and its atexit
 // destructor 0x142bf1810.
 SettingT<INISettingCollection> bCloseMenu("bCloseMenu:Interface", true);
-}   // namespace ns_atexit_bCloseMenu

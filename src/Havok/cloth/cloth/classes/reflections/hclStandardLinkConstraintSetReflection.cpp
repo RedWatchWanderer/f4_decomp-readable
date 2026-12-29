@@ -36,12 +36,10 @@ const void* BGSProcedureRangeExecState::hclStandardLinkConstraintSet_Link_static
 }   // namespace ns_hclStandardLinkConstraintSet_Link_staticClass
 
 // @f4 0x141e02170
-namespace ns_cleanupLoadedObjecthclStandardLinkConstraintSetLink {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclStandardLinkConstraintSetLink()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclStandardLinkConstraintSetLink
 
 // @f4 0x141e021c0
 namespace ns_cleanupLoadedObjecthclStandardLinkConstraintSet {
@@ -263,7 +261,6 @@ void Element12Array::hkArray_clearAndDeallocate_hclStandardLinkConstraintSet()
 }   // namespace ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSet
 
 // @f4 0x142b0ebb0
-namespace ns_init_hclStandardLinkConstraintSetClass {
 extern unsigned char hclStandardLinkConstraintSetClass_Members[];
 extern unsigned char hclStandardLinkConstraintSetClass[];
 extern unsigned char hclConstraintSetClass[];
@@ -274,10 +271,8 @@ void init_hclStandardLinkConstraintSetClass()
 {
     hkClass_ctor(hclStandardLinkConstraintSetClass, "hclStandardLinkConstraintSet", hclConstraintSetClass, 48, 0, 0, 0, 0, hclStandardLinkConstraintSetClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclStandardLinkConstraintSetClass
 
 // @f4 0x142b0ec20
-namespace ns_init_hclStandardLinkConstraintSetLinkClass {
 extern unsigned char hclStandardLinkConstraintSet_LinkClass_Members[];
 extern unsigned char hclStandardLinkConstraintSetLinkClass[];
 
@@ -287,10 +282,8 @@ void init_hclStandardLinkConstraintSetLinkClass()
 {
     hkClass_ctor(hclStandardLinkConstraintSetLinkClass, "hclStandardLinkConstraintSetLink", 0, 12, 0, 0, 0, 0, hclStandardLinkConstraintSet_LinkClass_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclStandardLinkConstraintSetLinkClass
 
 // @f4 0x142b0ec80
-namespace ns_init_hclStandardLinkConstraintSetTypeInfo {
 extern const char* hclStandardLinkConstraintSetTypeInfo;
 extern const char* hclStandardLinkConstraintSetTypeInfo_m_scopedName;
 extern void* hclStandardLinkConstraintSetTypeInfo_m_finishLoadedObjectFunction;
@@ -311,4 +304,3 @@ void init_hclStandardLinkConstraintSetTypeInfo()
 	hclStandardLinkConstraintSetTypeInfo_m_vtable = pType;
 	hclStandardLinkConstraintSetTypeInfo_m_size = 0x30;
 }
-}   // namespace ns_init_hclStandardLinkConstraintSetTypeInfo

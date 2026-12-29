@@ -2704,7 +2704,6 @@ void* BGSProcedureUseMagicExecState_scalar_deleting_dtor(Object* apArg1, int apA
 
 // @f4 0x14070eb80
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSProcedureUseMagic_IProcedure_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
@@ -2715,7 +2714,6 @@ void BSTDerivedCreator_BGSProcedureUseMagic_IProcedure_Destroy(void*, IProcedure
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_BGSProcedureUseMagic_IProcedure_Destroy
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x14070eba0
@@ -3073,7 +3071,6 @@ int init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName
 }   // namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureUseMagic
 
 // @f4 0x142a60c10
-namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTravelExecState_BGSProcedureUseMagic {
 struct GlobalObject;
 extern GlobalObject BGSTypedItem_TypeName_BGSProcedureTravelExecState;
 void BSFixedString_ctor(GlobalObject* object);
@@ -3086,7 +3083,6 @@ int init_BGSTypedItem_TypeName_BGSProcedureTravelExecState_BGSProcedureUseMagic(
     BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTravelExecState);
     return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTravelExecState_BGSProcedureUseMagic);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTravelExecState_BGSProcedureUseMagic
 
 // @f4 0x142a60c30
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureUseMagic {
@@ -3307,7 +3303,6 @@ void init_bhkConvert_fBS2HkScaleSC_BGSProcedureUseMagic()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureUseMagic
 
 // @f4 0x142a60df0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcedureUseMagic {
 extern float DEG_15_BGSProcedureUseMagic;
 extern float fMaxAngleToConsiderForwardC_BGSProcedureUseMagic;
 
@@ -3315,7 +3310,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcedureUseMagic()
 {
     fMaxAngleToConsiderForwardC_BGSProcedureUseMagic = DEG_15_BGSProcedureUseMagic;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcedureUseMagic
 
 // @f4 0x142a60e10
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureUseMagic {
@@ -3654,14 +3648,12 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTravelExecState_BGSProcedureUseMag
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTravelExecState_BGSProcedureUseMagic
 
 // @f4 0x142bbc150
-namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureUseMagic {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeProcedure;
 void BSFixedString_dtor(void *object);
 
 void atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureUseMagic() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeProcedure); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureUseMagic
 
 // @f4 0x142bbc160
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureUseMagic {

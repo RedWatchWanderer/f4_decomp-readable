@@ -8123,7 +8123,6 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelec
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_WeightedRandomChildSelector
 
 // @f4 0x1411593a0
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorDiveBomb_Abort {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8146,7 +8145,6 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorDiveBomb>* no
 {
     CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorDiveBomb_Abort
 
 // @f4 0x1411593d0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlyingAttack_Abort {
@@ -10433,7 +10431,6 @@ const FixedString* CombatBehaviorTreeNodeObjectBase_CombatBehaviorGroundAttack_G
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGroundAttack_GetType
 
 // @f4 0x14115aac0
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_GetType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorHover;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_GetClassType_type[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -10450,7 +10447,6 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_GetType()
     }
     return CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_GetClassType_type;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_GetType
 
 // @f4 0x14115ab20
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorLand_GetType {
@@ -12324,7 +12320,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorFligh
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorFlight
 
 // @f4 0x142abde90
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatBehaviorFlight {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatBehaviorFlight();
 
@@ -12332,7 +12327,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatBehaviorFl
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatBehaviorFlight);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatBehaviorFlight
 
 // @f4 0x142abdea0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlight {
@@ -12767,7 +12761,6 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorOrbitDistant()
 }   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorOrbitDistant
 
 // @f4 0x142bec800
-namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPerchAttack {
 void BSFixedString_dtor(void* object);
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPerchAttack;
 
@@ -12775,7 +12768,6 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPerchAttack()
 {
     BSFixedString_dtor(&CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPerchAttack);
 }
-}   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPerchAttack
 
 // @f4 0x142bec810
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorTakeoff {

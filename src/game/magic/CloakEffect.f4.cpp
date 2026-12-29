@@ -437,8 +437,6 @@ SettingT<INISettingCollection> fCloakEffectUpdateInterval("fCloakEffectUpdateInt
 }   // namespace ns_init_fCloakEffectUpdateInterval
 
 // @f4 0x142bd4aa0
-namespace ns_atexit_fCloakEffectUpdateInterval {
 // src: PC_PDB_2019 0x142a949f0: fCloakEffectUpdateInterval. One definition, two functions: its dynamic initializer 0x142a949f0 and its atexit
 // destructor 0x142bd4aa0.
 SettingT<INISettingCollection> fCloakEffectUpdateInterval("fCloakEffectUpdateInterval:General", 0.5f);
-}   // namespace ns_atexit_fCloakEffectUpdateInterval

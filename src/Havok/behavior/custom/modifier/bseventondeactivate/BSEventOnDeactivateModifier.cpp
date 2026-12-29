@@ -111,7 +111,6 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BSEventOnDeactivateModifier_cloneNode
 
 // @f4 0x141f670f0
-namespace ns_BSEventOnDeactivateModifier_isValid {
 class BSEventOnDeactivateModifier;
 
 void hkStringPtr_operator_assign_char(void* report, const char* message);
@@ -126,7 +125,6 @@ bool BSEventOnDeactivateModifier_isValid(BSEventOnDeactivateModifier* object, vo
     }
     return *event != -1;
 }
-}   // namespace ns_BSEventOnDeactivateModifier_isValid
 
 // @f4 0x141f671f0
 namespace ns_BSEventOnDeactivateModifier_dtor {

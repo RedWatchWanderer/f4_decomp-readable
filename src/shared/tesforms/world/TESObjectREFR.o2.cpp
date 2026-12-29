@@ -953,7 +953,6 @@ char TESObjectREFR_lambda_5e79b155_operator_call(const BSTObjectArena** a_arenaR
 }   // namespace ns_TESObjectREFR_lambda_5e79b155_operator_call
 
 // @f4 0x140415340
-namespace ns_TESObjectREFR_lambda_df62b8da_operator_call {
 extern uint8_t IAnimationGraphManagerHolder_HasAnimationGraphManager(void *component);
 // src: reasoned — stores an object's component query result and returns its
 // truth value.
@@ -961,7 +960,6 @@ uint32_t StoreComponentQueryResult(uint8_t **output, void *object) {
   **output = IAnimationGraphManagerHolder_HasAnimationGraphManager(static_cast<uint8_t *>(object) + 0x48);
   return **output != 0;
 }
-}   // namespace ns_TESObjectREFR_lambda_df62b8da_operator_call
 
 // @f4 0x140415390
 namespace ns_TESObjectREFR_lambda_175eca6d_operator_call {
@@ -2585,7 +2583,6 @@ extern "C" int TESObjectREFR_lambda_4bdac7d4_operator_call(Callback* self, bhkNP
 }   // namespace ns_TESObjectREFR_lambda_4bdac7d4_operator_call
 
 // @f4 0x140416710
-namespace ns_TESObjectREFR_lambda_d7f8d49d_operator_call {
 // src: PC_PDB_2019 0x140416710 (declaration types; members are read and written at byte offsets)
 
 extern uint64_t BSShaderManager_St;
@@ -2627,7 +2624,6 @@ uint32_t TESObjectREFR_lambda_d7f8d49d_operator_call(uint64_t self, uint8_t* apO
         return 0;
     }
 }
-}   // namespace ns_TESObjectREFR_lambda_d7f8d49d_operator_call
 
 // @f4 0x1404167b0
 namespace ns_TESObjectREFR_lambda_5c5ea8f4_operator_call {
@@ -4063,7 +4059,6 @@ storeResult:
 }   // namespace ns_TESObjectREFR_lambda_ba60dd45_operator_call
 
 // @f4 0x140417710
-namespace ns_TESObjectREFR_lambda_d3abe230_operator_call {
 extern "C" void BSGeometrySegmentData_EnableAllSegments(void* self);
 
 extern "C" int TESObjectREFR_lambda_d3abe230_operator_call(void* self, void* obj)
@@ -4077,7 +4072,6 @@ extern "C" int TESObjectREFR_lambda_d3abe230_operator_call(void* self, void* obj
     }
     return 1;
 }
-}   // namespace ns_TESObjectREFR_lambda_d3abe230_operator_call
 
 // @f4 0x140417750
 namespace ns_TESObjectREFR_lambda_d3abe230_helper_func_cdecl {
@@ -5710,7 +5704,6 @@ bool TESObjectREFR_lambda_e1433b15_operator_call(const uint32_t& key, void* cons
 }   // namespace ns_TESObjectREFR_lambda_e1433b15_operator_call
 
 // @f4 0x1404187e0
-namespace ns_TESObjectREFR_lambda_c964a0fa_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -5723,7 +5716,6 @@ bool TESObjectREFR_lambda_c964a0fa_operator_call(const uint32_t& key, void* cons
     }
     return false;
 }
-}   // namespace ns_TESObjectREFR_lambda_c964a0fa_operator_call
 
 // @f4 0x140418860
 namespace ns_TESObjectREFR_lambda_a4709694_operator_call {
@@ -5802,7 +5794,6 @@ bool TESObjectREFR_lambda_d1e38f93_operator_call(void* unused, Record** recordSl
 }   // namespace ns_TESObjectREFR_lambda_d1e38f93_operator_call
 
 // @f4 0x140418a40
-namespace ns_TESObjectREFR_lambda_d1e38f93_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -5819,7 +5810,6 @@ bool TESObjectREFR_lambda_d1e38f93_helper_func_cdecl(ManagedObject* const& objec
     }
     return true;
 }
-}   // namespace ns_TESObjectREFR_lambda_d1e38f93_helper_func_cdecl
 
 // @f4 0x140418ac0
 namespace ns_TESObjectREFR_lambda_c40806e9_operator_call {
@@ -5896,7 +5886,6 @@ bool TESObjectREFR_lambda_705518d7_helper_func_cdecl(ManagedObject* const& objec
 }   // namespace ns_TESObjectREFR_lambda_705518d7_helper_func_cdecl
 
 // @f4 0x140418c20
-namespace ns_TESObjectREFR_lambda_93352f54_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -5906,7 +5895,6 @@ bool TESObjectREFR_lambda_93352f54_operator_call(void*, void** handle)
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_TESObjectREFR_lambda_93352f54_operator_call
 
 // @f4 0x140418c40
 namespace ns_TESObjectREFR_lambda_93352f54_helper_func_cdecl {
@@ -5946,7 +5934,6 @@ bool TESObjectREFR_lambda_670e8130_helper_func_cdecl(void* object) {
 }   // namespace ns_TESObjectREFR_lambda_670e8130_helper_func_cdecl
 
 // @f4 0x140418d30
-namespace ns_TESObjectREFR_lambda_efe21f52_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -5959,7 +5946,6 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry
     }
     return 1;
 }
-}   // namespace ns_TESObjectREFR_lambda_efe21f52_operator_call
 
 // @f4 0x140418d70
 namespace ns_TESObjectREFR_lambda_c7f26deb_operator_call {
@@ -6085,7 +6071,6 @@ BSXFlags* TESObjectREFR_lambda_be24b7a4_helper_func_cdecl()
 }   // namespace ns_TESObjectREFR_lambda_be24b7a4_helper_func_cdecl
 
 // @f4 0x140418f70
-namespace ns_TESObjectREFR_lambda_78193e8b_operator_call {
 extern "C" uint8_t BGSInventoryItem_ForEachExtraList_FindOutfitFunctor(int64_t a1, int64_t *a2);
 
 static inline void Help_1(uint64_t * slot, uint64_t form, uint32_t count, uint32_t result)
@@ -6122,7 +6107,6 @@ uint32_t TESObjectREFR_lambda_78193e8b_operator_call(int64_t *self, int *apContO
     }
     return result;
 }
-}   // namespace ns_TESObjectREFR_lambda_78193e8b_operator_call
 
 // @f4 0x140419010
 namespace ns_TESObjectREFR_lambda_d0eca752_operator_call {
@@ -7799,7 +7783,6 @@ uint32_t Find_BSTEventSink_Activation_Event(BSTEventSinkActivation_EventPtrArray
 }   // namespace ns_Find_BSTEventSink_Activation_Event
 
 // @f4 0x14041af00
-namespace ns_Find_TBO_InstanceData {
 uint32_t Find_TBO_InstanceData(uint8_t* arr, const uint64_t* key, uint32_t start)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 520);
@@ -7814,7 +7797,6 @@ uint32_t Find_TBO_InstanceData(uint8_t* arr, const uint64_t* key, uint32_t start
     }
     return idx;
 }
-}   // namespace ns_Find_TBO_InstanceData
 
 // @f4 0x14041af60
 namespace ns_Find_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_TBO_InstanceData {
@@ -18173,7 +18155,6 @@ bool BSTScatterTableKernel_GetAt_RefrAudioUtils_RefrLoopingSoundEntry_NoOpPrevio
 }   // namespace ns_BSTScatterTableKernel_GetAt_RefrAudioUtils_RefrLoopingSoundEntry_NoOpPreviousValueFunctor
 
 // @f4 0x140421d40
-namespace ns_AnimationSystemUtils_GetEventSourcePointersFromGraph_BSAnimationGraphEvent_BSTSmartPointer {
 // AnimationSystemUtils::GetEventSourcePointersFromGraph<BSAnimationGraphEvent> // src: PDB 1.10.155
 
 extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_BSAnimationGraphEvent(void* pGraphManager, void* pFunctor);
@@ -18193,7 +18174,6 @@ bool AnimationSystemUtils_GetEventSourcePointersFromGraph_BSAnimationGraphEvent_
     }
     return false;
 }
-}   // namespace ns_AnimationSystemUtils_GetEventSourcePointersFromGraph_BSAnimationGraphEvent_BSTSmartPointer
 
 // @f4 0x140421f00
 namespace ns_NiObjectNET_GetOrCreateExtraData_lambda_4a6cf03d {
@@ -19392,7 +19372,6 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_5ec7cd0a(Object* object, void* vi
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_5ec7cd0a
 
 // @f4 0x1404233e0
-namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_6436565b {
 struct TraversalVisitor;
 
 int TESObjectREFR_lambda_6436565b_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -19419,7 +19398,6 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_6436565b(TraversalNode* node, Tra
     }
     return result;
 }
-}   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_6436565b
 
 // @f4 0x1404234b0
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_6ff0289a {
@@ -20994,14 +20972,12 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_TESObjectREFR(CollisionDetect
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_TESObjectREFR
 
 // @f4 0x1404246e0
-namespace ns_hkSignal2_hasSubscription {
 void* hkSignal_find(void* a, void* b, const void* data, uint32_t size);
 
 bool hkSignal2_hasSubscription(void* a, void* b, void* value)
 {
     return hkSignal_find(a, b, &value, sizeof(value)) != NULL;
 }
-}   // namespace ns_hkSignal2_hasSubscription
 
 // @f4 0x140424750
 namespace ns_hkSignal2_subscribe_hknpEventHandlerInput_hknpEvent {
@@ -22497,7 +22473,6 @@ OwnedController::OwnedController(TESObjectREFR* apTarget, TESEffectShader* apSha
 }   // namespace ns_OwnedController_ctor_TESEffectShader
 
 // @f4 0x140426010
-namespace ns_RemoveOutfitItemsFunctor_ctor {
 extern char RemoveOutfitItemsFunctor_vftable;
 
 void TESObjectREFR_HandleOutfitItemsFunctor_ctor(VtableObject* object);
@@ -22509,7 +22484,6 @@ VtableObject* RemoveOutfitItemsFunctor_ctor(VtableObject* object)
     object->vtable = &RemoveOutfitItemsFunctor_vftable;
     return object;
 }
-}   // namespace ns_RemoveOutfitItemsFunctor_ctor
 
 // @f4 0x140426050
 namespace ns_TESObjectREFRFactory_ctor {

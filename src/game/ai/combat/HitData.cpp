@@ -2405,7 +2405,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HitData()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HitData
 
 // @f4 0x142ab5600
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HitData {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HitData();
 
@@ -2413,7 +2412,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HitData()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HitData);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HitData
 
 // @f4 0x142ab5610
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HitData {
@@ -2495,7 +2493,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HitData()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HitData
 
 // @f4 0x142ab56c0
-namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_HitData {
 extern float DEG_15_HitData;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_HitData;
 
@@ -2503,7 +2500,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 {
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_HitData = DEG_15_HitData;
 }
-}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_HitData
 
 // @f4 0x142ab56e0
 namespace ns_init_Movement_Constants_fSmallAngleS_HitData {
@@ -2596,13 +2592,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HitData()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HitData
 
 // @f4 0x142be8a10
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HitData {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HitData()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HitData
 
 // @f4 0x142be8a20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HitData {

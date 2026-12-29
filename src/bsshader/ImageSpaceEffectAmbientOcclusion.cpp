@@ -385,7 +385,6 @@ bool ImageSpaceEffectAmbientOcclusion_lambda_d3cb5cbc_operator_call(void*, void*
 }   // namespace ns_ImageSpaceEffectAmbientOcclusion_lambda_d3cb5cbc_operator_call
 
 // @f4 0x14286af90
-namespace ns_ImageSpaceEffectAmbientOcclusion_lambda_d3cb5cbc_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -394,7 +393,6 @@ bool ImageSpaceEffectAmbientOcclusion_lambda_d3cb5cbc_helper_func_cdecl(void* ap
 	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_ImageSpaceEffectAmbientOcclusion_lambda_d3cb5cbc_helper_func_cdecl
 
 // @f4 0x14286afc0
 namespace ns_ImageSpaceEffectAmbientOcclusion_scalar_deleting_dtor {

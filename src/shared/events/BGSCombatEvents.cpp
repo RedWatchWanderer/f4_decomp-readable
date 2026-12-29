@@ -362,7 +362,6 @@ void* RegisterManagedEntry(void* result, void* first, void* second, bool flag)
 }   // namespace ns_BGSStoryEventAutoRegister_BGSAssualtActorEvent_ctor
 
 // @f4 0x1407e68b0
-namespace ns_BGSStoryEventAutoRegister_BGSKillActorEvent_ctor {
 extern __declspec(thread) int etMemContextS;
 extern int BGSKillActorEvent_uiIndex;
 extern char BGSKillActorEvent_MemberArray;
@@ -381,7 +380,6 @@ void* BGSStoryEventAutoRegister_BGSKillActorEvent_ctor(void* result, void* first
     etMemContextS = previous;
     return result;
 }
-}   // namespace ns_BGSStoryEventAutoRegister_BGSKillActorEvent_ctor
 
 // @f4 0x1407e6950
 namespace ns_BGSStoryEventAutoRegister_BGSTriggerMineExplosionEvent_ctor {
@@ -718,7 +716,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEven
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents
 
 // @f4 0x142a69680
-namespace ns_init_BGSAssualtActorEvent_MemberArray {
 extern unsigned char BGSAssualtActorEvent_MemberArray[];
 extern unsigned char BGSAssualtActorEvent_MemberArray_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -732,7 +729,6 @@ void init_BGSAssualtActorEvent_MemberArray()
     BSTArrayBase_ctor(BGSAssualtActorEvent_MemberArray_iSize);
     atexit_atonexit(atexit_BGSAssualtActorEvent_MemberArray);
 }
-}   // namespace ns_init_BGSAssualtActorEvent_MemberArray
 
 // @f4 0x142a696b0
 namespace ns_init_BGSKillActorEvent_MemberArray {

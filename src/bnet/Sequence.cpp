@@ -15,7 +15,6 @@
 #include <memory>
 
 // @f4 0x1425fbd80
-namespace ns_bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_ctor {
 extern void* bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_Job[];
 extern void* bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_IJobCollection[];
 void bnet_Composite_bnet_ta_NonThreadSafe_ctor(void* apThis);
@@ -27,7 +26,6 @@ void** bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_ctor(void** 
 	apThis[3] = bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_IJobCollection;
 	return apThis;
 }
-}   // namespace ns_bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_ctor
 
 // @f4 0x1425fc720
 namespace ns_bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_DoPump {
@@ -151,7 +149,6 @@ void bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_OnError(bnet::
 }   // namespace ns_bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_OnError
 
 // @f4 0x1426165c0
-namespace ns_bnet_Sequence_bnet_ta_ThreadSafe_bnet_ta_ErrorPropagation_ctor {
 extern void* bnet_Sequence_bnet_ta_ThreadSafe_bnet_ta_ErrorPropagation_vftable_Job[];
 extern void* bnet_Sequence_bnet_ta_ThreadSafe_bnet_ta_ErrorPropagation_vftable_IJobCollection[];
 void bnet_Composite_bnet_ta_ThreadSafe_ctor(void* apThis);
@@ -163,7 +160,6 @@ void** bnet_Sequence_bnet_ta_ThreadSafe_bnet_ta_ErrorPropagation_ctor(void** apT
 	apThis[3] = bnet_Sequence_bnet_ta_ThreadSafe_bnet_ta_ErrorPropagation_vftable_IJobCollection;
 	return apThis;
 }
-}   // namespace ns_bnet_Sequence_bnet_ta_ThreadSafe_bnet_ta_ErrorPropagation_ctor
 
 // @f4 0x142616b50
 namespace ns_bnet_Sequence_bnet_ta_ThreadSafe_bnet_ta_ErrorPropagation_dtor {

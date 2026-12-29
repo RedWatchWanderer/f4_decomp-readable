@@ -18,7 +18,6 @@ void hkBaseObject::cleanupLoadedObjecthkbRoleAttribute() {}
 }   // namespace ns_cleanupLoadedObjecthkbRoleAttribute
 
 // @f4 0x142ae59d0
-namespace ns_init_hkbRoleAttributeClass {
 extern unsigned char hkbRoleAttributeEnums[];
 extern unsigned char hkbRoleAttributeClass_Members[];
 extern unsigned char hkbRoleAttributeClass[];
@@ -29,10 +28,8 @@ void init_hkbRoleAttributeClass()
 {
     hkClass_ctor(hkbRoleAttributeClass, "hkbRoleAttribute", 0, 4, 0, 0, hkbRoleAttributeEnums, 2, hkbRoleAttributeClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbRoleAttributeClass
 
 // @f4 0x142ae5a40
-namespace ns_init_hkbRoleAttributeClass_Members {
 extern uint64_t hkbRoleAttributeRoleEnum;
 extern uint64_t hkbRoleAttributeClass_Members_0_m_enum;
 extern uint64_t hkbRoleAttributeRoleFlagsEnum;
@@ -43,4 +40,3 @@ void init_hkbRoleAttributeClass_Members() {
     hkbRoleAttributeClass_Members_0_m_enum = hkbRoleAttributeRoleEnum;
     hkbRoleAttributeClass_Members_1_m_enum = hkbRoleAttributeRoleFlagsEnum;
 }
-}   // namespace ns_init_hkbRoleAttributeClass_Members

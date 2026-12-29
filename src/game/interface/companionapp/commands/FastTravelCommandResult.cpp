@@ -149,7 +149,6 @@ void init_FastTravelCommandResult_FailureMessageKeySC()
 }   // namespace ns_init_FastTravelCommandResult_FailureMessageKeySC
 
 // @f4 0x142a76150
-namespace ns_init_FastTravelCommandResult_FastTravelAllowedKeySC {
 class BSFixedString;
 
 extern BSFixedString FastTravelCommandResult_FastTravelAllowedKeySC;
@@ -162,7 +161,6 @@ void init_FastTravelCommandResult_FastTravelAllowedKeySC()
     BSFixedStringCS_ctor_char(&FastTravelCommandResult_FastTravelAllowedKeySC, "allowed");
     atexit_atonexit(atexit_FastTravelCommandResult_FastTravelAllowedKeySC);
 }
-}   // namespace ns_init_FastTravelCommandResult_FastTravelAllowedKeySC
 
 // @f4 0x142bc73a0
 namespace ns_atexit_FastTravelCommandResult_FailureMessageKeySC {

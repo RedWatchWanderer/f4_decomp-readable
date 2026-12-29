@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142af2c90
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiMeshPSysData {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiMeshPSysData;
@@ -19,10 +18,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiMeshPSysData()
 
     ISQRT_ADDITIVE_CONSTANT_NiMeshPSysData = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiMeshPSysData
 
 // @f4 0x142af2cb0
-namespace ns_init_ISQRT_FACTOR_NiMeshPSysData {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -40,4 +37,3 @@ void init_ISQRT_FACTOR_NiMeshPSysData()
 
     ISQRT_FACTOR_NiMeshPSysData = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiMeshPSysData

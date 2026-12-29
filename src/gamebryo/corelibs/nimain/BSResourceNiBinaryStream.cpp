@@ -539,7 +539,6 @@ extern "C" void BSResourceNiBinaryStream_BufferType_dtor(Sub* self)
 }   // namespace ns_BSResourceNiBinaryStream_BufferType_dtor
 
 // @f4 0x141b93f20
-namespace ns_BSResourceNiBinaryStream_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -562,7 +561,6 @@ void* ScalarDeletingDestructor(BSResourceNiBinaryStream* object, unsigned int fl
     }
     return object;
 }
-}   // namespace ns_BSResourceNiBinaryStream_scalar_deleting_dtor
 
 // @f4 0x141b93f80
 namespace ns_BSResourceNiBinaryStream_BufferType_scalar_deleting_dtor {

@@ -1055,7 +1055,6 @@ int32_t TESObjectCELL_GetGroupSubBlockKey(TESForm* form)
 }   // namespace ns_TESObjectCELL_GetGroupSubBlockKey
 
 // @f4 0x1403ae840
-namespace ns_TESObjectCELL_CalcExtGroupBlockKey {
 // src: groups signed cell coordinates in 32-cell intervals and packs the resulting pair.
 uint32_t PackCellBlockCoordinates(int x, int y)
 {
@@ -1063,7 +1062,6 @@ uint32_t PackCellBlockCoordinates(int x, int y)
     uint16_t row = static_cast<uint16_t>(y >> 5);
     return (static_cast<uint32_t>(column) << 16) | row;
 }
-}   // namespace ns_TESObjectCELL_CalcExtGroupBlockKey
 
 // @f4 0x1403ae860
 namespace ns_TESObjectCELL_CalcExtGroupSubBlockKey {
@@ -2085,7 +2083,6 @@ void TESObjectCELL::GetFormDetailedString(char* buffer, unsigned int capacity) c
 }   // namespace ns_TESObjectCELL_GetFormDetailedString
 
 // @f4 0x1403afeb0
-namespace ns_TESObjectCELL_GetExteriorData {
 uint64_t TESObjectCELL_GetExteriorData(uint64_t self)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x40);
@@ -2095,7 +2092,6 @@ uint64_t TESObjectCELL_GetExteriorData(uint64_t self)
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     return value2;
 }
-}   // namespace ns_TESObjectCELL_GetExteriorData
 
 // @f4 0x1403afed0
 namespace ns_TESObjectCELL_GetInteriorData {
@@ -3804,7 +3800,6 @@ extern "C" void TESObjectCELL_SetDataLightFadeStart(TESObjectCELL_SetDataLightFa
 }   // namespace ns_TESObjectCELL_SetDataLightFadeStart
 
 // @f4 0x1403b0fd0
-namespace ns_TESObjectCELL_GetDataLightFadeEnd {
 extern float BGSLightingTemplate_GetDataLightFadeEnd(const void *owner);
 // src: reasoned lookup of a captured value with an optional owner override.
 float GetCapturedOverrideWeight(const void *capture) {
@@ -3822,7 +3817,6 @@ float GetCapturedOverrideWeight(const void *capture) {
   }
   return 0;
 }
-}   // namespace ns_TESObjectCELL_GetDataLightFadeEnd
 
 // @f4 0x1403b1010
 namespace ns_TESObjectCELL_SetDataLightFadeEnd {
@@ -5814,7 +5808,6 @@ bool TESObjectCELL_HasLoadedCombinedObjects(Self* self)
 }   // namespace ns_TESObjectCELL_HasLoadedCombinedObjects
 
 // @f4 0x1403b3870
-namespace ns_TESObjectCELL_HasAttachedCombinedObjects {
 // src: reasoned — tests a count in an optional object state block.
 uint32_t HasObjectStateCount(const void *object) {
   const void *state = *reinterpret_cast<void *const *>(
@@ -5826,7 +5819,6 @@ uint32_t HasObjectStateCount(const void *object) {
   }
   return result;
 }
-}   // namespace ns_TESObjectCELL_HasAttachedCombinedObjects
 
 // @f4 0x1403b3890
 namespace ns_TESObjectCELL_GetHasLockList {
@@ -8058,7 +8050,6 @@ bool TESObjectCELL::GetOffLimits()
 }   // namespace ns_TESObjectCELL_GetOffLimits
 
 // @f4 0x1403b5670
-namespace ns_TESObjectCELL_SetOffLimits {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt10Mask20000(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -8067,7 +8058,6 @@ void SetDwordBitAt10Mask20000(uint32_t* fields, bool enabled) {
         fields[4] &= ~0x20000;
     }
 }
-}   // namespace ns_TESObjectCELL_SetOffLimits
 
 // @f4 0x1403b5690
 namespace ns_TESObjectCELL_GetCantWaitHere {
@@ -9314,7 +9304,6 @@ void TESObjectCELL_AddObstaclesAndDoors(void* selfRaw)
 }   // namespace ns_TESObjectCELL_AddObstaclesAndDoors
 
 // @f4 0x1403b85e0
-namespace ns_TESObjectCELL_ChangeProcessLevel {
 uint64_t ProcessLists_ChangeProcessLevel(uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -9333,7 +9322,6 @@ uint64_t TESObjectCELL_ChangeProcessLevel(uint64_t self, uint64_t abChangeLevel,
     }
     return value1;
 }
-}   // namespace ns_TESObjectCELL_ChangeProcessLevel
 
 // @f4 0x1403b8620
 namespace ns_TESObjectCELL_ProcessActorsAnimPose {
@@ -10570,7 +10558,6 @@ uint32_t TESObjectCELL_GetHoursToClearCorpses()
 }   // namespace ns_TESObjectCELL_GetHoursToClearCorpses
 
 // @f4 0x1403bc440
-namespace ns_TESObjectCELL_GetHoursToRespawnCell {
 extern uint64_t HoursToRespawnCellMult_DO_pForm;
 extern uint32_t TESObjectCELL_iHoursToRespawnCell_uValue_str;
 
@@ -10584,7 +10571,6 @@ uint32_t TESObjectCELL_GetHoursToRespawnCell()
     const float value3 = *reinterpret_cast<const float*>(value1 + 0x30);
     return static_cast<uint32_t>(static_cast<int64_t>((static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value2))) * value3)));
 }
-}   // namespace ns_TESObjectCELL_GetHoursToRespawnCell
 
 // @f4 0x1403bc470
 namespace ns_TESObjectCELL_GetHoursToRespawnCellCleared {
@@ -11732,13 +11718,11 @@ void TESObjectCELL::FillLootBag(TESObjectREFR* apBagRef)
 }   // namespace ns_TESObjectCELL_FillLootBag
 
 // @f4 0x1403bd5e0
-namespace ns_TESObjectCELL_CheckNeedLootBag {
 // Always false (a trivial override).
 bool TESObjectCELL_CheckNeedLootBag()
 {
     return false;
 }
-}   // namespace ns_TESObjectCELL_CheckNeedLootBag
 
 // @f4 0x1403bd5f0
 namespace ns_TESObjectCELL_FindInFileFast {
@@ -13378,7 +13362,6 @@ bool TESObjectCELL_IsRefListLocked_Object::TESObjectCELL_IsRefListLocked() const
 }   // namespace ns_TESObjectCELL_IsRefListLocked
 
 // @f4 0x1403c2010
-namespace ns_TESObjectCELL_UpdateAllRefsLoaded {
 void TESObjectREFR_Events_SendCellFullyLoaded();
 void TESObjectREFR_Events_SendCellReadyToApplyDecals(uint64_t);
 
@@ -13429,7 +13412,6 @@ void TESObjectCELL_UpdateAllRefsLoaded(int64_t self)
   return;
 
 }
-}   // namespace ns_TESObjectCELL_UpdateAllRefsLoaded
 
 // @f4 0x1403c20f0
 namespace ns_TESObjectCELL_SetAllRefsLoaded {
@@ -17801,7 +17783,6 @@ void CELLJobs_QueuePostRenderUpdate(unsigned __int64 auiArg0, Arg1* apArg1)
 }   // namespace ns_CELLJobs_QueuePostRenderUpdate
 
 // @f4 0x1403c8330
-namespace ns_CELLJobs_Init {
 // addr: 0x1403c8330
 // src: reasoned from BSTArray layout and TLS memory context save/restore
 
@@ -17818,7 +17799,6 @@ void CELLJobs_Init()
     BSTArrayBase_SetAllocSize(&CELLJobs_AnimatedRefJobDataA_iSize, functor, CELLJobs_AnimatedRefJobDataA.capacity, 0x400, 0x18);
     etMemContextS = saved;
 }
-}   // namespace ns_CELLJobs_Init
 
 // @f4 0x1403c83b0
 namespace ns_TESObjectCELL_lambda_e6907606_operator_call {
@@ -17871,7 +17851,6 @@ uint32_t TESObjectCELL_lambda_5848695d_operator_call(uint64_t self, uint64_t ars
 }   // namespace ns_TESObjectCELL_lambda_5848695d_operator_call
 
 // @f4 0x1403c8460
-namespace ns_TESObjectCELL_lambda_5848695d_helper_func_cdecl {
 uint64_t BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
@@ -17886,7 +17865,6 @@ uint32_t TESObjectCELL_lambda_5848695d_helper_func_cdecl(uint64_t arspNode)
     BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(value2, value1);
     return 1;
 }
-}   // namespace ns_TESObjectCELL_lambda_5848695d_helper_func_cdecl
 
 // @f4 0x1403c84b0
 namespace ns_TESObjectCELL_lambda_5939b18c_operator_call {
@@ -18464,7 +18442,6 @@ bool AttemptPortalListAttach(TESObjectCELL* const apCell, TESObjectREFR* const a
 }   // namespace ns_AttemptPortalListAttach
 
 // @f4 0x1403c8df0
-namespace ns_TESObjectCELL_lambda_d93f6496_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
 void DynamicNavmesh_ApplyActivePrecutsToNavmesh(void*);
 
@@ -18473,7 +18450,6 @@ int TESObjectCELL_lambda_d93f6496_operator_call()
     DynamicNavmesh_ApplyActivePrecutsToNavmesh(BSTSingletonSDMBase_pinstanceS_DynamicNavmesh);
     return 1;
 }
-}   // namespace ns_TESObjectCELL_lambda_d93f6496_operator_call
 
 // @f4 0x1403c8e10
 namespace ns_TESObjectCELL_lambda_d93f6496_helper_func_cdecl {
@@ -19615,7 +19591,6 @@ uint32_t SkipVisibleDistantFadeFunc(const ReferenceVisit* visit)
 }   // namespace ns_SkipVisibleDistantFadeFunc
 
 // @f4 0x1403ca270
-namespace ns_TESObjectCELL_lambda_2057632d_operator_call {
 struct Target;
 void BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(Target* target, uint8_t key);
 
@@ -19625,7 +19600,6 @@ int TESObjectCELL_lambda_2057632d_operator_call(const uint8_t* key, Target* cons
     BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(*target, *key);
     return 1;
 }
-}   // namespace ns_TESObjectCELL_lambda_2057632d_operator_call
 
 // @f4 0x1403ca490
 namespace ns_TESObjectCELL_lambda_b622a7c2_operator_call {
@@ -19663,7 +19637,6 @@ int TESObjectCELL_lambda_d5143600_operator_call(void* apArg1, void* apArg2)
 }   // namespace ns_TESObjectCELL_lambda_d5143600_operator_call
 
 // @f4 0x1403ca520
-namespace ns_TESObjectCELL_lambda_d5143600_helper_func_cdecl {
 void bhkNPCollisionObject_ReleaseSystemInstance();
 
 int TESObjectCELL_lambda_d5143600_helper_func_cdecl()
@@ -19671,7 +19644,6 @@ int TESObjectCELL_lambda_d5143600_helper_func_cdecl()
     bhkNPCollisionObject_ReleaseSystemInstance();
     return 0;
 }
-}   // namespace ns_TESObjectCELL_lambda_d5143600_helper_func_cdecl
 
 // @f4 0x1403ca550
 namespace ns_TESObjectCELL_lambda_82343323_operator_call {
@@ -19708,7 +19680,6 @@ uint32_t TESObjectCELL_lambda_30bdec80_operator_call(void*, void* object)
 }   // namespace ns_TESObjectCELL_lambda_30bdec80_operator_call
 
 // @f4 0x1403ca5d0
-namespace ns_TESObjectCELL_lambda_30bdec80_helper_func_cdecl {
 void* BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance(void*);
 void BGSObjectVisibilityManager_RemoveReference(void*, void*);
 
@@ -19717,7 +19688,6 @@ uint32_t TESObjectCELL_lambda_30bdec80_helper_func_cdecl(void* object)
     BGSObjectVisibilityManager_RemoveReference(BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance(object), object);
     return 1;
 }
-}   // namespace ns_TESObjectCELL_lambda_30bdec80_helper_func_cdecl
 
 // @f4 0x1403ca610
 namespace ns_TESObjectCELL_lambda_2f03e60b_operator_call {
@@ -20512,7 +20482,6 @@ bool TESObjectCELL_lambda_59306e80_operator_call(const uint32_t& key, void* cons
 }   // namespace ns_TESObjectCELL_lambda_59306e80_operator_call
 
 // @f4 0x1403ccb30
-namespace ns_TESObjectCELL_lambda_3919f954_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 void BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(void* list, void* item, uint32_t key);
@@ -20525,7 +20494,6 @@ bool TESObjectCELL_lambda_3919f954_operator_call(const uint32_t& key, void* cons
     }
     return false;
 }
-}   // namespace ns_TESObjectCELL_lambda_3919f954_operator_call
 
 // @f4 0x1403ccbb0
 namespace ns_TESObjectCELL_lambda_ab960232_operator_call {
@@ -20572,7 +20540,6 @@ bool TESObjectCELL_lambda_879e4fc7_operator_call(void*, void* entry)
 }   // namespace ns_TESObjectCELL_lambda_879e4fc7_operator_call
 
 // @f4 0x1403ccd20
-namespace ns_TESObjectCELL_lambda_879e4fc7_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -20583,7 +20550,6 @@ bool TESObjectCELL_lambda_879e4fc7_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_TESObjectCELL_lambda_879e4fc7_helper_func_cdecl
 
 // @f4 0x1403ccd70
 namespace ns_TESObjectCELL_lambda_2d4f3138_operator_call {
@@ -20730,7 +20696,6 @@ bool TESObjectCELL_lambda_c78ea2bf_helper_func_cdecl(ManagedObject* const& objec
 }   // namespace ns_TESObjectCELL_lambda_c78ea2bf_helper_func_cdecl
 
 // @f4 0x1403ccff0
-namespace ns_TESObjectCELL_lambda_bb39035f_operator_call {
 void* BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance();
 void BGSObjectVisibilityManager_AddReference(void*, void*);
 
@@ -20739,7 +20704,6 @@ uint32_t TESObjectCELL_lambda_bb39035f_operator_call(void*, void* object)
     BGSObjectVisibilityManager_AddReference(BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance(), object);
     return 1;
 }
-}   // namespace ns_TESObjectCELL_lambda_bb39035f_operator_call
 
 // @f4 0x1403cd030
 namespace ns_TESObjectCELL_lambda_27a055d1_operator_call {
@@ -21123,7 +21087,6 @@ extern "C" uint32_t BSTObjectArena_Add_TESObjectREFR_NiPointer(Cls* self, void**
 }   // namespace ns_BSTObjectArena_Add_TESObjectREFR_NiPointer
 
 // @f4 0x1403cd600
-namespace ns_BSCRC32_CRC_NiNode_TESObjectCELL {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -21135,7 +21098,6 @@ uint32_t BSCRC32_CRC_NiNode_TESObjectCELL(uint64_t* value, uint32_t seed)
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_NiNode_TESObjectCELL
 
 // @f4 0x1403cd620
 namespace ns_BSCRC32_CRC_NiNode_BSIntToType {
@@ -21178,7 +21140,6 @@ uint32_t BSCRC32_CRC_bhkPhysicsSystem_BSIntToType(uint64_t* source, uint32_t sca
 }   // namespace ns_BSCRC32_CRC_bhkPhysicsSystem_BSIntToType
 
 // @f4 0x1403cd680
-namespace ns_BSCRC32_CRC_TESObjectCELL {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -21190,7 +21151,6 @@ uint32_t BSCRC32_CRC_TESObjectCELL(uint64_t* value, uint32_t seed)
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_TESObjectCELL
 
 // @f4 0x1403cd6a0
 namespace ns_BSCRC32_CRC_BSTSmartPointer_BGSWaterCollisionManager_BGSWaterUpdateI_BSTSmartPointerIntrusiveRefCount_uint_BSIntToType {
@@ -22580,7 +22540,6 @@ void NavMeshArray_ForEach_lambda_d93f6496(EntryArray* entries) {
 }   // namespace ns_NavMeshArray_ForEach_lambda_d93f6496
 
 // @f4 0x1403ced00
-namespace ns_BSTSetBase_ForEach_lambda_e6907606 {
 void BSTScatterTableBase_ForEachImpl_lambda_e6907606(void* self, void** value);
 
 void BSTSetBase_ForEach_lambda_e6907606(void* self, void* value)
@@ -22588,7 +22547,6 @@ void BSTSetBase_ForEach_lambda_e6907606(void* self, void* value)
     void* saved = value;
     BSTScatterTableBase_ForEachImpl_lambda_e6907606((uint8_t*)self + 8, &saved);
 }
-}   // namespace ns_BSTSetBase_ForEach_lambda_e6907606
 
 // @f4 0x1403cedd0
 namespace ns_GridCellArray_ForEachAttachedCell_lambda_9d229b4f {

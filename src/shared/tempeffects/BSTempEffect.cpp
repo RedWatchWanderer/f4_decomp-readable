@@ -456,9 +456,7 @@ void BSTempEffect_HandleDeferredDelete(Object* apThis)
 }   // namespace ns_BSTempEffect_HandleDeferredDelete
 
 // @f4 0x14072e8a0
-namespace ns_BSTempEffect_lambda_36026d71_ctor {
 void* BSTempEffect_lambda_36026d71_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BSTempEffect_lambda_36026d71_ctor
 
 // @f4 0x14072e8b0
 namespace ns_BSTempEffect_lambda_36026d71_operator_call {
@@ -1214,7 +1212,6 @@ void init_sDefaultTempEffectFactory()
 }   // namespace ns_init_sDefaultTempEffectFactory
 
 // @f4 0x142a63c80
-namespace ns_init_sParticleTempEffectFactory {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -1236,7 +1233,6 @@ void init_sParticleTempEffectFactory()
     pTempEffectFactoriesA_4 = sParticleTempEffectFactory;
     atexit_atonexit(atexit_sParticleTempEffectFactory);
 }
-}   // namespace ns_init_sParticleTempEffectFactory
 
 // @f4 0x142a63cd0
 namespace ns_init_sWeaponBloodTempEffectFactory {

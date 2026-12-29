@@ -2305,7 +2305,6 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_PipboyValue_NoOpPre
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_PipboyValue_NoOpPreviousValueFunctor
 
 // @f4 0x140c32550
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_PipboyValue_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_PipboyValue(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedString_PipboyValue_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -2320,7 +2319,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_PipboyValue_BSTScatterTableKern
         BSTScatterTableBase_Rehash_PipboyValue(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_PipboyValue_BSTScatterTableKernel
 
 // @f4 0x140c32680
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_PipboyValue_ctor {
@@ -2476,7 +2474,6 @@ void* ScalarDeletingDestructor(PipboyObject* object, unsigned int flags)
 }   // namespace ns_PipboyObject_scalar_deleting_dtor
 
 // @f4 0x140c329f0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_PipboyValue {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -2494,7 +2491,6 @@ void* BSTScatterTableHeapAllocator_Allocate_PipboyValue(ArrayAllocator*, uint32_
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PipboyValue
 
 // @f4 0x140c32b70
 namespace ns_BSTScatterTableKernel_ConstructEntry_PipboyValue {
@@ -2611,7 +2607,6 @@ void BSTScatterTableBase_GetValueImpl_PipboyValue(uint64_t* a, StandInStruct* b,
 }   // namespace ns_BSTScatterTableBase_GetValueImpl_PipboyValue
 
 // @f4 0x140c32de0
-namespace ns_BSTScatterTableKernel_HashToEntry_PipboyValue {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_PipboyValue(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -2622,7 +2617,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_PipboyValue(void* rcx, uin
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_PipboyValue
 
 // @f4 0x140c32e00
 namespace ns_BSTScatterTableKernel_InitializeTable_PipboyValue {

@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142af39d0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysInitialRotSpeedVarCtlr {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysInitialRotSpeedVarCtlr;
@@ -19,10 +18,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysInitialRotSpeedVarCtlr()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysInitialRotSpeedVarCtlr = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysInitialRotSpeedVarCtlr
 
 // @f4 0x142af39f0
-namespace ns_init_ISQRT_FACTOR_NiPSysInitialRotSpeedVarCtlr {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -40,4 +37,3 @@ void init_ISQRT_FACTOR_NiPSysInitialRotSpeedVarCtlr()
 
     ISQRT_FACTOR_NiPSysInitialRotSpeedVarCtlr = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysInitialRotSpeedVarCtlr

@@ -495,7 +495,6 @@ bool ImageSpaceEffectScalableAmbientObscurance_IsActive(Object* object)
 }   // namespace ns_ImageSpaceEffectScalableAmbientObscurance_IsActive
 
 // @f4 0x142873570
-namespace ns_ImageSpaceEffectScalableAmbientObscurance_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -515,4 +514,3 @@ void* ImageSpaceEffectScalableAmbientObscurance_scalar_deleting_dtor(void* apArg
     }
     return apArg1;
 }
-}   // namespace ns_ImageSpaceEffectScalableAmbientObscurance_scalar_deleting_dtor

@@ -219,7 +219,6 @@ void BGSProcedureUseIdleMarkerExecState::ProcessLow(BGSProcessContext& context) 
 }   // namespace ns_BGSProcedureUseIdleMarkerExecState_ProcessLow
 
 // @f4 0x14070b530
-namespace ns_BSAngleWrapAndAbs {
 extern "C" float real_40490fdb;   // pi
 extern "C" float real_c0490fdb;   // -pi
 extern "C" float real_40c90fdb;   // 2*pi
@@ -241,4 +240,3 @@ float BSAngleWrapAndAbs(float angle)
     }
     return fabsf(angle);
 }
-}   // namespace ns_BSAngleWrapAndAbs

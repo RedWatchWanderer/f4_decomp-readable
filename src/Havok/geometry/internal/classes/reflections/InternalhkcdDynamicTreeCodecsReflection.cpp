@@ -13,11 +13,9 @@ void finishLoadedObjecthkcdDynamicTreeCodec18()
 }   // namespace ns_finishLoadedObjecthkcdDynamicTreeCodec18
 
 // @f4 0x141a97400
-namespace ns_cleanupLoadedObjecthkcdDynamicTreeCodec18 {
 void cleanupLoadedObjecthkcdDynamicTreeCodec18()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeCodec18
 
 // @f4 0x141a97410
 namespace ns_finishLoadedObjecthkcdDynamicTreeCodec32 {
@@ -27,11 +25,9 @@ void finishLoadedObjecthkcdDynamicTreeCodec32()
 }   // namespace ns_finishLoadedObjecthkcdDynamicTreeCodec32
 
 // @f4 0x141a97420
-namespace ns_cleanupLoadedObjecthkcdDynamicTreeCodec32 {
 void cleanupLoadedObjecthkcdDynamicTreeCodec32()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeCodec32
 
 // @f4 0x141a97430
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeCodecInt16IntAabb {
@@ -41,11 +37,9 @@ void cleanupLoadedObjecthkcdDynamicTreeCodecInt16IntAabb()
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeCodecInt16IntAabb
 
 // @f4 0x141a97440
-namespace ns_finishLoadedObjecthkcdDynamicTreeCodecInt16 {
 void finishLoadedObjecthkcdDynamicTreeCodecInt16()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdDynamicTreeCodecInt16
 
 // @f4 0x141a97450
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeCodecInt16 {
@@ -55,11 +49,9 @@ void cleanupLoadedObjecthkcdDynamicTreeCodecInt16()
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeCodecInt16
 
 // @f4 0x141a97460
-namespace ns_finishLoadedObjecthkcdDynamicTreeCodecRawUint {
 void finishLoadedObjecthkcdDynamicTreeCodecRawUint()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdDynamicTreeCodecRawUint
 
 // @f4 0x141a97470
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeCodecRawUint {
@@ -69,11 +61,9 @@ void cleanupLoadedObjecthkcdDynamicTreeCodecRawUint()
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeCodecRawUint
 
 // @f4 0x141a97480
-namespace ns_finishLoadedObjecthkcdDynamicTreeCodecRawUlong {
 void finishLoadedObjecthkcdDynamicTreeCodecRawUlong()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdDynamicTreeCodecRawUlong
 
 // @f4 0x141a97490
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeCodecRawUlong {
@@ -83,11 +73,9 @@ void cleanupLoadedObjecthkcdDynamicTreeCodecRawUlong()
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeCodecRawUlong
 
 // @f4 0x141a974a0
-namespace ns_finishLoadedObjecthkcdDynamicTreeCodecRawunsignedint {
 void finishLoadedObjecthkcdDynamicTreeCodecRawunsignedint()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdDynamicTreeCodecRawunsignedint
 
 // @f4 0x141a974b0
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeCodecRawunsignedint {
@@ -97,11 +85,9 @@ void cleanupLoadedObjecthkcdDynamicTreeCodecRawunsignedint()
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeCodecRawunsignedint
 
 // @f4 0x141a974c0
-namespace ns_finishLoadedObjecthkcdDynamicTreeCodecRawunsignedlong {
 void finishLoadedObjecthkcdDynamicTreeCodecRawunsignedlong()
 {
 }
-}   // namespace ns_finishLoadedObjecthkcdDynamicTreeCodecRawunsignedlong
 
 // @f4 0x141a974d0
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeCodecRawunsignedlong {
@@ -202,13 +188,11 @@ hkcdDynamicTree_CodecRawUlong_ctor::hkcdDynamicTree_CodecRawUlong_ctor()
 }   // namespace ns_hkcdDynamicTree_CodecRawUlong_ctor
 
 // @f4 0x141a97550
-namespace ns_hkcdDynamicTree_CodecRaw_unsigned_int_operator_new {
 // src: PC_PDB_2019 0x141a97550  static void* hkcdDynamicTree::CodecRaw<unsigned int>::operator new(unsigned __int64 n, void* p)
 void* hkcdDynamicTree_CodecRaw_unsigned_int_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkcdDynamicTree_CodecRaw_unsigned_int_operator_new
 
 // @f4 0x141a97560
 namespace ns_hkcdDynamicTree_CodecRaw_unsigned_int64_operator_new {
@@ -220,13 +204,11 @@ void* hkcdDynamicTree_CodecRaw_unsigned_int64_operator_new(unsigned __int64 size
 }   // namespace ns_hkcdDynamicTree_CodecRaw_unsigned_int64_operator_new
 
 // @f4 0x141a97570
-namespace ns_hkcdDynamicTree_Codec18_operator_new {
 // src: PC_PDB_2019 0x141a97570  static void* hkcdDynamicTree::Codec18::operator new(unsigned __int64 n, void* p)
 void* hkcdDynamicTree_Codec18_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkcdDynamicTree_Codec18_operator_new
 
 // @f4 0x141a97580
 namespace ns_hkcdDynamicTree_Codec32_operator_new {
@@ -238,13 +220,11 @@ void* hkcdDynamicTree_Codec32_operator_new(unsigned __int64 size, void* p)
 }   // namespace ns_hkcdDynamicTree_Codec32_operator_new
 
 // @f4 0x141a97590
-namespace ns_hkcdDynamicTree_CodecInt16_operator_new {
 // src: PC_PDB_2019 0x141a97590  static void* hkcdDynamicTree::CodecInt16::operator new(unsigned __int64 n, void* p)
 void* hkcdDynamicTree_CodecInt16_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkcdDynamicTree_CodecInt16_operator_new
 
 // @f4 0x141a975a0
 namespace ns_hkcdDynamicTree_CodecRawUint_operator_new {
@@ -256,13 +236,11 @@ void* hkcdDynamicTree_CodecRawUint_operator_new(unsigned __int64 size, void* p)
 }   // namespace ns_hkcdDynamicTree_CodecRawUint_operator_new
 
 // @f4 0x141a975b0
-namespace ns_hkcdDynamicTree_CodecRawUlong_operator_new {
 // src: PC_PDB_2019 0x141a975b0  static void* hkcdDynamicTree::CodecRawUlong::operator new(unsigned __int64 n, void* p)
 void* hkcdDynamicTree_CodecRawUlong_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkcdDynamicTree_CodecRawUlong_operator_new
 
 // @f4 0x142ae94d0
 namespace ns_init_hkcdDynamicTreeCodec18Class {
@@ -278,7 +256,6 @@ void init_hkcdDynamicTreeCodec18Class()
 }   // namespace ns_init_hkcdDynamicTreeCodec18Class
 
 // @f4 0x142ae9530
-namespace ns_init_hkcdDynamicTreeCodec32Class {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -299,7 +276,6 @@ void init_hkcdDynamicTreeCodec32Class()
     hkClass_ctor(&hkcdDynamicTreeCodec32Class, "hkcdDynamicTreeCodec32", 0, 32,
         0, 0, 0, 0, &hkcdDynamicTree_Codec32_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdDynamicTreeCodec32Class
 
 // @f4 0x142ae9590
 namespace ns_init_hkcdDynamicTreeCodecInt16Class {
@@ -315,7 +291,6 @@ void init_hkcdDynamicTreeCodecInt16Class()
 }   // namespace ns_init_hkcdDynamicTreeCodecInt16Class
 
 // @f4 0x142ae95f0
-namespace ns_init_hkcdDynamicTreeCodecInt16IntAabbClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -338,7 +313,6 @@ void hkClassInit_hkcdDynamicTreeCodecInt16IntAabb()
     hkClass_ctor(&hkcdDynamicTreeCodecInt16IntAabbClass, "hkcdDynamicTreeCodecInt16IntAabb", &hkAabb16Class, 0x10, 0, 0,
                   0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdDynamicTreeCodecInt16IntAabbClass
 
 // @f4 0x142ae9650
 namespace ns_init_hkcdDynamicTreeCodecRawUintClass {
@@ -366,7 +340,6 @@ void hkClassInit_hkcdDynamicTreeCodecRawUint()
 }   // namespace ns_init_hkcdDynamicTreeCodecRawUintClass
 
 // @f4 0x142ae96b0
-namespace ns_init_hkcdDynamicTreeCodecRawUlongClass {
 extern unsigned char hkcdDynamicTreeCodecRawUlongClass[];
 extern unsigned char hkcdDynamicTreeCodecRawunsignedlongClass[];
 
@@ -376,7 +349,6 @@ void init_hkcdDynamicTreeCodecRawUlongClass()
 {
     hkClass_ctor(hkcdDynamicTreeCodecRawUlongClass, "hkcdDynamicTreeCodecRawUlong", hkcdDynamicTreeCodecRawunsignedlongClass, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdDynamicTreeCodecRawUlongClass
 
 // @f4 0x142ae9710
 namespace ns_init_hkcdDynamicTreeCodecRawunsignedintClass {
@@ -392,7 +364,6 @@ void init_hkcdDynamicTreeCodecRawunsignedintClass()
 }   // namespace ns_init_hkcdDynamicTreeCodecRawunsignedintClass
 
 // @f4 0x142ae9770
-namespace ns_init_hkcdDynamicTreeCodecRawunsignedlongClass {
 extern unsigned char hkcdDynamicTree_CodecRaw_unsigned_int64_Members[];
 extern unsigned char hkcdDynamicTreeCodecRawunsignedlongClass[];
 
@@ -402,4 +373,3 @@ void init_hkcdDynamicTreeCodecRawunsignedlongClass()
 {
     hkClass_ctor(hkcdDynamicTreeCodecRawunsignedlongClass, "hkcdDynamicTreeCodecRawunsignedlong", 0, 64, 0, 0, 0, 0, hkcdDynamicTree_CodecRaw_unsigned_int64_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdDynamicTreeCodecRawunsignedlongClass

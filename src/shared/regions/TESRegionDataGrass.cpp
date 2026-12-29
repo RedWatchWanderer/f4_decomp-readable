@@ -206,14 +206,12 @@ Object* TESRegionDataGrass_Blend(Object* object, void* source)
 }   // namespace ns_TESRegionDataGrass_Blend
 
 // @f4 0x14028cba0
-namespace ns_TESRegionDataGrass_Validate {
 class TESRegionDataGrass;
 
 bool TESRegionDataGrass_Validate(const TESRegionDataGrass*)
 {
     return true;
 }
-}   // namespace ns_TESRegionDataGrass_Validate
 
 // @f4 0x14028cbb0
 namespace ns_TESRegionDataGrass_scalar_deleting_dtor {
@@ -251,14 +249,12 @@ extern "C" void* TESRegionDataGrass_scalar_deleting_dtor(TESRegionDataGrass* sel
 }   // namespace ns_TESRegionDataGrass_scalar_deleting_dtor
 
 // @f4 0x14028cc30
-namespace ns_TESRegionDataGrass_GetID {
 class TESRegionDataGrass;
 
 unsigned int TESRegionDataGrass_GetID(const TESRegionDataGrass*)
 {
     return 0x6u;
 }
-}   // namespace ns_TESRegionDataGrass_GetID
 
 // @f4 0x14028cc40
 namespace ns_TESRegionDataGrass_GetObjectList {

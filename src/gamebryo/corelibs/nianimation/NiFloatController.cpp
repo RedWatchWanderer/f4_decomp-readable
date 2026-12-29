@@ -85,7 +85,6 @@ uint64_t NiFloatController_CopyMembers(uint64_t self, uint64_t pDest, uint64_t k
 }   // namespace ns_NiFloatController_CopyMembers
 
 // @f4 0x141c56710
-namespace ns_NiFloatController_LoadBinary {
 void NiTimeController_LoadBinary(void*, void*);
 void NiStream_ReadLinkID(void*);
 
@@ -94,7 +93,6 @@ void NiFloatController_LoadBinary(void* apArg1, void* apArg2)
     NiTimeController_LoadBinary(apArg1, apArg2);
     NiStream_ReadLinkID(apArg2);
 }
-}   // namespace ns_NiFloatController_LoadBinary
 
 // @f4 0x141c56740
 namespace ns_NiFloatController_LinkObject {
@@ -369,7 +367,6 @@ void* NiFloatController::NiFloatController_dtor()
 }   // namespace ns_NiFloatController_dtor
 
 // @f4 0x141c568f0
-namespace ns_NiFloatController_GetAnim {
 uint64_t NiFloatController_GetAnim(uint64_t self, uint64_t uiNumKeys, uint64_t eType, uint64_t ucSize)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x50);
@@ -388,7 +385,6 @@ uint64_t NiFloatController_GetAnim(uint64_t self, uint64_t uiNumKeys, uint64_t e
     *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(value1);
     return value1;
 }
-}   // namespace ns_NiFloatController_GetAnim
 
 // @f4 0x141c56920
 namespace ns_NiFloatController_ReplaceAnim {
@@ -541,7 +537,6 @@ void NiFloatController::ProcessClone(ControllerContext* context)
 }   // namespace ns_NiFloatController_ProcessClone
 
 // @f4 0x142af2370
-namespace ns_init_NiFloatController_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiFloatController_ms_RTTI;
@@ -553,4 +548,3 @@ void init_NiFloatController_ms_RTTI()
 {
     NiRTTI_ctor(&NiFloatController_ms_RTTI, "NiFloatController", &NiTimeController_ms_RTTI);
 }
-}   // namespace ns_init_NiFloatController_ms_RTTI

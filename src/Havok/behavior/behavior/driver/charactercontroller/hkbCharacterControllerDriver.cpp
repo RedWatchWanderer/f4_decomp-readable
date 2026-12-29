@@ -437,7 +437,6 @@ hkRefPtr::~hkRefPtr() {
 }   // namespace ns_hkRefPtr_hkbCharacterController_dtor
 
 // @f4 0x14198c700
-namespace ns_hkbCharacterControllerDriver_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -451,7 +450,6 @@ void hkbCharacterControllerDriver_operator_delete(GameObject* object, uint64_t i
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbCharacterControllerDriver_operator_delete
 
 // @f4 0x14198c750
 namespace ns_hkRefPtr_hkbCharacterController_operator_assign {

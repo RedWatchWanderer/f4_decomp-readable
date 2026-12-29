@@ -6108,11 +6108,9 @@ SettingT<INISettingCollection> bDebugCombatAttackRange("bDebugCombatAttackRange:
 }   // namespace ns_init_bDebugCombatAttackRange
 
 // @f4 0x142a71f70
-namespace ns_init_bDebugCombatTargets {
 // src: PC_PDB_2019 0x142a71f70: bDebugCombatTargets. One definition, two functions: its dynamic initializer 0x142a71f70 and its atexit
 // destructor 0x142bc5840.
 SettingT<INISettingCollection> bDebugCombatTargets("bDebugCombatTargets:Combat", false);
-}   // namespace ns_init_bDebugCombatTargets
 
 // @f4 0x142a71fd0
 namespace ns_init_bDebugCombatUnreachableLocations {
@@ -6136,11 +6134,9 @@ SettingT<INISettingCollection> bDebugCombatAimLocations("bDebugCombatAimLocation
 }   // namespace ns_atexit_bDebugCombatAimLocations
 
 // @f4 0x142bc57c0
-namespace ns_atexit_bDebugCombatArea {
 // src: PC_PDB_2019 0x142a71eb0: bDebugCombatArea. One definition, two functions: its dynamic initializer 0x142a71eb0 and its atexit
 // destructor 0x142bc57c0.
 SettingT<INISettingCollection> bDebugCombatArea("bDebugCombatArea:Combat", false);
-}   // namespace ns_atexit_bDebugCombatArea
 
 // @f4 0x142bc5800
 namespace ns_atexit_bDebugCombatAttackRange {
@@ -6164,8 +6160,6 @@ SettingT<INISettingCollection> bDebugCombatUnreachableLocations("bDebugCombatUnr
 }   // namespace ns_atexit_bDebugCombatUnreachableLocations
 
 // @f4 0x142bc58c0
-namespace ns_atexit_bDebugCombatViewLocations {
 // src: PC_PDB_2019 0x142a72030: bDebugCombatViewLocations. One definition, two functions: its dynamic initializer 0x142a72030 and its atexit
 // destructor 0x142bc58c0.
 SettingT<INISettingCollection> bDebugCombatViewLocations("bDebugCombatViewLocations:Combat", false);
-}   // namespace ns_atexit_bDebugCombatViewLocations

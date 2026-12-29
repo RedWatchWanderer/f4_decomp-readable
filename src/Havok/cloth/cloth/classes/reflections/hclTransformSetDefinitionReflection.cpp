@@ -9,7 +9,6 @@
 #include "havok_base.h"
 
 // @f4 0x141e03b20
-namespace ns_finishLoadedObjecthclTransformSetDefinition {
 // Same code as 0x141df8ec0 (matched). Original name unknown.
 
 uint64_t hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
@@ -23,7 +22,6 @@ void finishLoadedObjecthclTransformSetDefinition(uint64_t p)
         hkStringPtr_ctor_hkFinishLoadedObjectFlag((p + 16));
     }
 }
-}   // namespace ns_finishLoadedObjecthclTransformSetDefinition
 
 // @f4 0x141e03b50
 namespace ns_cleanupLoadedObjecthclTransformSetDefinition {
@@ -170,7 +168,6 @@ Object* hclTransformSetDefinition_scalar_deleting_dtor(Object* apThis, unsigned 
 }   // namespace ns_hclTransformSetDefinition_scalar_deleting_dtor
 
 // @f4 0x142b0f830
-namespace ns_init_hclTransformSetDefinitionClass {
 extern unsigned char hclTransformSetDefinitionClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hclTransformSetDefinitionClass[];
@@ -181,7 +178,6 @@ void init_hclTransformSetDefinitionClass()
 {
     hkClass_ctor(hclTransformSetDefinitionClass, "hclTransformSetDefinition", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hclTransformSetDefinitionClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclTransformSetDefinitionClass
 
 // @f4 0x142b0f8a0
 namespace ns_init_hclTransformSetDefinitionTypeInfo {

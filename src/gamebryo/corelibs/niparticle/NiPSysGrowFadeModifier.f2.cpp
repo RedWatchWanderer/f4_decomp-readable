@@ -140,7 +140,6 @@ bool Modifier::NiPSysGrowFadeModifier_Update(unsigned int, Data* data)
 }   // namespace ns_NiPSysGrowFadeModifier_Update
 
 // @f4 0x142af3810
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysGrowFadeModifier {
 extern float real_3f758559;
 extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_NiPSysGrowFadeModifier;
@@ -152,10 +151,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysGrowFadeModifier()
     float factor = real_3f800a31;
     ISQRT_ADDITIVE_CONSTANT_NiPSysGrowFadeModifier = factor / sqrtf(divisor);
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysGrowFadeModifier
 
 // @f4 0x142af3830
-namespace ns_init_ISQRT_FACTOR_NiPSysGrowFadeModifier {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -173,4 +170,3 @@ void init_ISQRT_FACTOR_NiPSysGrowFadeModifier()
 
     ISQRT_FACTOR_NiPSysGrowFadeModifier = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysGrowFadeModifier

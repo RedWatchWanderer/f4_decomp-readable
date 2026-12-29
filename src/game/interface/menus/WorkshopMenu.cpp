@@ -6324,7 +6324,6 @@ extern "C" Obj* DisplayItemModel_ctor(Obj* self, Obj* other)
 }   // namespace ns_DisplayItemModel_ctor_WorkshopMenu
 
 // @f4 0x140bfe740
-namespace ns_HappinessBarData_ctor {
 uint32_t Workshop_GetGeneratedPower(char*);
 uint32_t Workshop_GetFood(char*);
 uint32_t Workshop_GetWater(char*);
@@ -6367,7 +6366,6 @@ char* HappinessBarData_ctor(char* self, char* arWorkshop)
     *reinterpret_cast<uint32_t*>((self + 0x28)) = result12;
     return self;
 }
-}   // namespace ns_HappinessBarData_ctor
 
 // @f4 0x140bfe820
 namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_ctor {
@@ -8779,7 +8777,6 @@ void InitializeItemScrappedFixedString()
 }   // namespace ns_init_nsWorkshopMenu_strItemScrapped
 
 // @f4 0x142a8e4b0
-namespace ns_init_nsWorkshopMenu_strPlacementStatusChanged {
 class BSFixedString;
 
 extern BSFixedString strPlacementStatusChanged;
@@ -8793,7 +8790,6 @@ void InitializePlacementStatusChangedFixedString()
     BSFixedString_ctor_char(&strPlacementStatusChanged, "PlacementStatusChanged");
     atexit_atonexit(atexit_nsWorkshopMenu_strPlacementStatusChanged);
 }
-}   // namespace ns_init_nsWorkshopMenu_strPlacementStatusChanged
 
 // @f4 0x142a8e4e0
 namespace ns_init_nsWorkshopMenu_strUpdateButtons {

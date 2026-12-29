@@ -14,7 +14,6 @@
 #include "BSTArray_inst.h"
 
 // @f4 0x1425b2790
-namespace ns_BSPlatform_BSBNetAccountManager_ctor {
 // src: REASONED initializes selected object fields from the argument and defaults.
 uint8_t* InitializeFieldsFromArgumentAt0And8And10And18(uint8_t* fields, uint64_t value) {
     *reinterpret_cast<uint64_t*>(fields + 0) = value;
@@ -23,7 +22,6 @@ uint8_t* InitializeFieldsFromArgumentAt0And8And10And18(uint8_t* fields, uint64_t
     *reinterpret_cast<uint64_t*>(fields + 24) = 0;
     return fields;
 }
-}   // namespace ns_BSPlatform_BSBNetAccountManager_ctor
 
 // @f4 0x1425b27b0
 namespace ns_BSPlatform_BSBNetAccountManager_dtor {
@@ -130,12 +128,10 @@ void BSPlatform_BSBNetAccountManager_Shutdown(CallbackHolder* holder)
 }   // namespace ns_BSPlatform_BSBNetAccountManager_Shutdown
 
 // @f4 0x1425b28a0
-namespace ns_BSPlatform_BSBNetAccountManager_Update {
 // Does nothing (an empty override or callback).
 void BSPlatform_BSBNetAccountManager_Update()
 {
 }
-}   // namespace ns_BSPlatform_BSBNetAccountManager_Update
 
 // @f4 0x1425b28b0
 namespace ns_BSPlatform_BSBNetAccountManager_IsPlatformInitialized {
@@ -3036,7 +3032,6 @@ uint64_t BSBNetAccountManager::GetEntitlementsListAsync(Fn_t aCallback) {
 #pragma pop_macro("_VARIADIC_MAX")
 
 // @f4 0x1425b64d0
-namespace ns_BSPlatform_BSBNetAccountManager_IsValidUsernameCharacters {
 bool BSPlatform_BSBNetAccountManager_IsValidUsernameCharacters(void* unused, const unsigned char* s)
 {
     if (s && *s)
@@ -3073,7 +3068,6 @@ bool BSPlatform_BSBNetAccountManager_IsValidUsernameCharacters(void* unused, con
     }
     return false;
 }
-}   // namespace ns_BSPlatform_BSBNetAccountManager_IsValidUsernameCharacters
 
 // @f4 0x1425b6570
 namespace ns_BSPlatform_BSBNetAccountManager_IsValidPasswordCharacters {

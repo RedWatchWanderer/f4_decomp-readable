@@ -206,7 +206,6 @@ bool BGSTESEffectShaderBindings_lambda_0bc39e61_operator_call(unsigned int* apVa
 }   // namespace ns_BGSTESEffectShaderBindings_lambda_0bc39e61_operator_call
 
 // @f4 0x1413e9490
-namespace ns_BGSTESEffectShaderBindings_lambda_405d0fc3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -223,7 +222,6 @@ bool BGSTESEffectShaderBindings_lambda_405d0fc3_operator_call(void* context, Man
     }
     return true;
 }
-}   // namespace ns_BGSTESEffectShaderBindings_lambda_405d0fc3_operator_call
 
 // @f4 0x1413e94e0
 namespace ns_BGSTESEffectShaderBindings_lambda_405d0fc3_helper_func_cdecl {
@@ -325,7 +323,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_TESEffectShader(void* apArg1
 }   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_TESEffectShader
 
 // @f4 0x1413e9850
-namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_TESEffectShader {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -345,7 +342,6 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_TESEffectShader(void* apArg1
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_TESEffectShader
 
 // @f4 0x1413e98b0
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESEffectShader {
@@ -831,7 +827,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESEffectShaderBindings()
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESEffectShaderBindings
 
 // @f4 0x142ada340
-namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESEffectShaderBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSTESEffectShaderBindings;
 
@@ -844,7 +839,6 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESEffectShaderBindings()
     BSFixedString_ctor_char(&sSelfVarNameC_BGSTESEffectShaderBindings, "self");
     atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSTESEffectShaderBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESEffectShaderBindings
 
 // @f4 0x142ada370
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESEffectShaderBindings {
@@ -894,7 +888,6 @@ void init_ScriptShared_sUserFlagConditional_BGSTESEffectShaderBindings()
 }   // namespace ns_init_ScriptShared_sUserFlagConditional_BGSTESEffectShaderBindings
 
 // @f4 0x142bf9dc0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTESEffectShaderBindings {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -913,7 +906,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTESEffectShaderBindings
 
 // @f4 0x142bf9e40
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESEffectShaderBindings {
@@ -946,14 +938,12 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESEffectShaderBindings() { BSFi
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESEffectShaderBindings
 
 // @f4 0x142bf9e70
-namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESEffectShaderBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sStateVarNameC_BGSTESEffectShaderBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sStateVarNameC_BGSTESEffectShaderBindings() { BSFixedString_dtor(&sStateVarNameC_BGSTESEffectShaderBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESEffectShaderBindings
 
 // @f4 0x142bf9e80
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESEffectShaderBindings {

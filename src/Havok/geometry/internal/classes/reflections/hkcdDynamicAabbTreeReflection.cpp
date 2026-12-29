@@ -5,7 +5,6 @@
 #include <intrin.h>
 
 // @f4 0x141dea0d0
-namespace ns_finishLoadedObjecthkcdDynamicAabbTree {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkcdDynamicAabbTree_ctor(void* apThis);
@@ -15,7 +14,6 @@ void finishLoadedObjecthkcdDynamicAabbTree(void* apThis)
 	if (apThis)
 		hkcdDynamicAabbTree_ctor(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkcdDynamicAabbTree
 
 // @f4 0x141dea0f0
 namespace ns_cleanupLoadedObjecthkcdDynamicAabbTree {
@@ -61,7 +59,6 @@ void* getVtablehkcdDynamicAabbTree()
 }   // namespace ns_getVtablehkcdDynamicAabbTree
 
 // @f4 0x142b01fd0
-namespace ns_init_hkcdDynamicAabbTreeClass {
 // Havok reflection descriptors.
 struct hkClass;
 struct hkClassEnum;
@@ -83,10 +80,8 @@ void init_hkcdDynamicAabbTreeClass()
 {
     hkClass_ctor(&hkcdDynamicAabbTreeClass, "hkcdDynamicAabbTree", &hkReferencedObjectClass_2, 0x20, 0, 0, 0, 0, &hkcdDynamicAabbTree_Members, 2, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkcdDynamicAabbTreeClass
 
 // @f4 0x142b02040
-namespace ns_init_hkcdDynamicAabbTreeTypeInfo {
 extern const char* hkcdDynamicAabbTreeTypeInfo;
 extern const char* hkcdDynamicAabbTreeTypeInfo_m_scopedName;
 extern void* hkcdDynamicAabbTreeTypeInfo_m_finishLoadedObjectFunction;
@@ -107,4 +102,3 @@ void init_hkcdDynamicAabbTreeTypeInfo()
 	hkcdDynamicAabbTreeTypeInfo_m_vtable = pType;
 	hkcdDynamicAabbTreeTypeInfo_m_size = 0x20;
 }
-}   // namespace ns_init_hkcdDynamicAabbTreeTypeInfo

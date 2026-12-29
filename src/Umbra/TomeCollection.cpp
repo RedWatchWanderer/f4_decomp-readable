@@ -194,7 +194,6 @@ TomeCollection::~TomeCollection()
 }   // namespace ns_Umbra_TomeCollection_dtor
 
 // @f4 0x1428a3520
-namespace ns_Umbra_TomeCollection_build_Vector3 {
 int Umbra_ImpTomeCollection_build(uint64_t a, void* b, void* c, float* values, void* d, uint64_t e);
 
 // Compares two boxes and forwards the segment test with the aligned sizes.  src: reasoned name
@@ -224,7 +223,6 @@ int Umbra_TomeCollection_build_Vector3(uint64_t size, void* arg2, void* arg3, co
 
     return Umbra_ImpTomeCollection_build(size, arg2, arg3, values, arg6, otherSize);
 }
-}   // namespace ns_Umbra_TomeCollection_build_Vector3
 
 // @f4 0x1428a35e0
 namespace ns_Umbra_TomeCollection_build {
@@ -252,7 +250,6 @@ void Umbra_TomeCollection_build(void* a, void* b, void* c, void* d, void* e)
 }   // namespace ns_Umbra_TomeCollection_build
 
 // @f4 0x1428a37e0
-namespace ns_Umbra_TomeCollection_deserialize {
 extern "C" {
     extern void Umbra_ImpTomeCollection_deserialize(void* rcx);
 }
@@ -269,7 +266,6 @@ extern "C" void Umbra_TomeCollection_deserialize(void* rcx)
     addr &= ~0x7ULL;
     Umbra_ImpTomeCollection_deserialize(reinterpret_cast<void*>(addr));
 }
-}   // namespace ns_Umbra_TomeCollection_deserialize
 
 // @f4 0x1428a3800
 namespace ns_Umbra_TomeCollection_findClusterIndex {
@@ -786,7 +782,6 @@ uint32_t Umbra_TomeCollection_getObjectCount(void* storage)
 }   // namespace ns_Umbra_TomeCollection_getObjectCount
 
 // @f4 0x1428a4620
-namespace ns_Umbra_TomeCollection_getObjectUserID {
 extern "C" int32_t Umbra_TomeCollection_getObjectUserID(void* self, int32_t index)
 {
     uint64_t base = 0;
@@ -810,7 +805,6 @@ extern "C" int32_t Umbra_TomeCollection_getObjectUserID(void* self, int32_t inde
     }
     return *reinterpret_cast<int32_t*>(table + static_cast<int64_t>(index) * 4);
 }
-}   // namespace ns_Umbra_TomeCollection_getObjectUserID
 
 // @f4 0x1428a4800
 namespace ns_Umbra_TomeCollection_getSize {

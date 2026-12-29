@@ -750,7 +750,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FlameProjecti
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FlameProjectile
 
 // @f4 0x142ab5050
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FlameProjectile {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FlameProjectile();
 
@@ -758,7 +757,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FlamePr
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FlameProjectile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FlameProjectile
 
 // @f4 0x142ab5060
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FlameProjectile {
@@ -840,7 +838,6 @@ void init_bhkConvert_fBS2HkScaleSC_FlameProjectile()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_FlameProjectile
 
 // @f4 0x142ab5100
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_FlameProjectile {
 extern float DEG_15_FlameProjectile;
 extern float fMaxAngleToConsiderForwardC_FlameProjectile;
 
@@ -848,7 +845,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_FlameProjectile()
 {
     fMaxAngleToConsiderForwardC_FlameProjectile = DEG_15_FlameProjectile;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_FlameProjectile
 
 // @f4 0x142ab5120
 namespace ns_init_Movement_Constants_fSmallAngleS_FlameProjectile {
@@ -941,13 +937,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Flame
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FlameProjectile
 
 // @f4 0x142be87b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FlameProjectile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FlameProjectile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FlameProjectile
 
 // @f4 0x142be87c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FlameProjectile {

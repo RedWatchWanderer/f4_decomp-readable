@@ -102,7 +102,6 @@ bnet_impl_JsonBuilder_ctor_char::bnet_impl_JsonBuilder_ctor_char(const char* str
 }   // namespace ns_bnet_impl_JsonBuilder_ctor_char
 
 // @f4 0x142674c80
-namespace ns_bnet_impl_JsonBuilder_ctor {
 uint64_t * bnet_impl_JsonBuilder_ctor(uint64_t *argument1)
 {
   uint64_t *tail = argument1;
@@ -118,10 +117,8 @@ uint64_t * bnet_impl_JsonBuilder_ctor(uint64_t *argument1)
   tail[0x207] = 0;
   return argument1;
 }
-}   // namespace ns_bnet_impl_JsonBuilder_ctor
 
 // @f4 0x142675300
-namespace ns_bnet_impl_JsonBuilder_AddKey {
 extern const char str_empty_42[];
 extern const char str_empty_76[];
 
@@ -135,10 +132,8 @@ void bnet_impl_JsonBuilder_AddKey(void* object, void* object2)
     bnet_impl_detail_FixedString_Append_char_4096(object, object2);
     bnet_impl_detail_FixedString_Append_4096_uint64(object, str_empty_76, bnet_impl_StringUtil_CodePointLength_char(str_empty_76));
 }
-}   // namespace ns_bnet_impl_JsonBuilder_AddKey
 
 // @f4 0x142675370
-namespace ns_bnet_impl_JsonBuilder_AddKeyObject {
 extern const char str_empty_42[];
 extern const char str_empty_76[];
 
@@ -155,7 +150,6 @@ void bnet_impl_JsonBuilder_AddKeyObject(void* object, void* object2, void* objec
     bnet_impl_detail_FixedString_Append_4096_uint64(object, str_empty_76, bnet_impl_StringUtil_CodePointLength_char(str_empty_76));
     bnet_impl_detail_FixedString_Append_char_4096(object, object3);
 }
-}   // namespace ns_bnet_impl_JsonBuilder_AddKeyObject
 
 // @f4 0x1426753f0
 namespace ns_bnet_impl_JsonBuilder_AddKeyValue {

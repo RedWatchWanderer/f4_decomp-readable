@@ -88,7 +88,6 @@ void hknpNarrowPhaseTask::ThreadOutput::init(const hknpSimulationThreadContext& 
 }   // namespace ns_hknpNarrowPhaseTask_ThreadOutput_init
 
 // @f4 0x1418f9d40
-namespace ns_hknpNarrowPhaseTask_ThreadOutput_clear {
 extern void hkBlockStreamBase_Stream_clear(uint64_t, uint64_t);
 
 void hknpNarrowPhaseTask_ThreadOutput_clear(int64_t self,int64_t threadContext,int inputType)
@@ -104,7 +103,6 @@ void hknpNarrowPhaseTask_ThreadOutput_clear(int64_t self,int64_t threadContext,i
   }
   return;
 }
-}   // namespace ns_hknpNarrowPhaseTask_ThreadOutput_clear
 
 // @f4 0x1418fb1d0
 namespace ns_hknpNarrowPhaseTask_getName {
@@ -124,7 +122,6 @@ void hknpNarrowPhaseTask_getName(Object* self, void* target)
 }   // namespace ns_hknpNarrowPhaseTask_getName
 
 // @f4 0x1418fb200
-namespace ns_hkArrayUtil_construct_hknpNarrowPhaseTask_ExistingPairsSubTask {
 void hkArrayUtil_construct_hknpNarrowPhaseTask_ExistingPairsSubTask(int64_t t,int n)
 {
   int64_t value1;
@@ -141,7 +138,6 @@ void hkArrayUtil_construct_hknpNarrowPhaseTask_ExistingPairsSubTask(int64_t t,in
   }
   return;
 }
-}   // namespace ns_hkArrayUtil_construct_hknpNarrowPhaseTask_ExistingPairsSubTask
 
 // @f4 0x1418fb230
 namespace ns_hkArrayUtil_construct_hknpNarrowPhaseTask_ThreadOutput {

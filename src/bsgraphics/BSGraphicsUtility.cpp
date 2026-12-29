@@ -5061,7 +5061,6 @@ int BSGraphicsUtility_lambda_18debf14_helper_func_cdecl(Object* object)
 }   // namespace ns_BSGraphicsUtility_lambda_18debf14_helper_func_cdecl
 
 // @f4 0x141d2e5e0
-namespace ns_BSGraphicsUtility_lambda_89f7b3f9_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -5080,7 +5079,6 @@ bool BSGraphicsUtility_lambda_89f7b3f9_operator_call(HandleOwner* owner, void** 
     }
     return false;
 }
-}   // namespace ns_BSGraphicsUtility_lambda_89f7b3f9_operator_call
 
 // @f4 0x141d2e670
 namespace ns_BSGraphicsUtility_lambda_ce115d5e_operator_call {
@@ -6327,7 +6325,6 @@ void SlotPool::BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_ClearFront(
 }   // namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_ClearFront
 
 // @f4 0x141d2fec0
-namespace ns_BSGraphics_Utility_IntersectTriangle {
 extern const __m128 DirectX_g_XMMask3;
 
 inline __m128 cross3(__m128 lhs, __m128 rhs)
@@ -6407,7 +6404,6 @@ bool BSGraphics_Utility_IntersectTriangle(const __m128& origin, const __m128& di
     hit = _mm_add_ps(_mm_mul_ps(direction, _mm_shuffle_ps(t, t, 0)), origin);
     return true;
 }
-}   // namespace ns_BSGraphics_Utility_IntersectTriangle
 
 // @f4 0x141d30380
 namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
@@ -7246,14 +7242,12 @@ void InitializeCustomizationRemapNewBonesDataFixedString()
 }   // namespace ns_init_BSGraphics_Utility_CustomizationRemapNewBonesExtraDataKey
 
 // @f4 0x142bff6c0
-namespace ns_atexit_BSGraphics_Utility_CustomizationRemapExtraDataKey {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char CustomizationRemapExtraDataKey;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSGraphics_Utility_CustomizationRemapExtraDataKey() { BSFixedString_dtor(&CustomizationRemapExtraDataKey); }
-}   // namespace ns_atexit_BSGraphics_Utility_CustomizationRemapExtraDataKey
 
 // @f4 0x142bff6d0
 namespace ns_atexit_BSGraphics_Utility_CustomizationRemapNewBonesExtraDataKey {

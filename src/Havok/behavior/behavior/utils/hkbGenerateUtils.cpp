@@ -272,7 +272,6 @@ void* hkAllocateStack_hkbBehaviorGraph_GenerateWorkingData(int count)
 }   // namespace ns_hkAllocateStack_hkbBehaviorGraph_GenerateWorkingData
 
 // @f4 0x1419b7d60
-namespace ns_hkDeallocateStack_hkbBehaviorGraph_GenerateWorkingData {
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int numBytes);
 
 
@@ -287,7 +286,6 @@ void hkDeallocateStack_hkbBehaviorGraph_GenerateWorkingData(hkbGeneratorOutput* 
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     stack->fastBlockFree((char*)ptr, bytes);
 }
-}   // namespace ns_hkDeallocateStack_hkbBehaviorGraph_GenerateWorkingData
 
 // @f4 0x1419b7e20
 namespace ns_hkLocalBuffer_hkbBehaviorGraph_GenerateWorkingData_ctor {

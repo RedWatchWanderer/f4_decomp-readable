@@ -5,7 +5,6 @@
 #include "BSTArray.h"
 
 // @f4 0x14256a2e0
-namespace ns_MovementArbitrationVectorAdd_ctor {
 extern void* MovementArbitrationVectorAdd_vftable[];
 
 void** MovementArbitrationVectorAdd_ctor(void** apThis)
@@ -14,10 +13,8 @@ void** MovementArbitrationVectorAdd_ctor(void** apThis)
 	*apThis = MovementArbitrationVectorAdd_vftable;
 	return apThis;
 }
-}   // namespace ns_MovementArbitrationVectorAdd_ctor
 
 // @f4 0x14256a300
-namespace ns_MovementArbitrationVectorAdd_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -28,7 +25,6 @@ void MovementArbitrationVectorAdd_dtor(void* self)
 {
     *(void**)self = MovementArbitrationScheme_MovementVector_vftable;
 }
-}   // namespace ns_MovementArbitrationVectorAdd_dtor
 
 // @f4 0x14256a520
 namespace ns_MovementArbitrationScheme_MovementVector_scalar_deleting_dtor {
@@ -164,7 +160,6 @@ template bool MovementArbitrationMaxWeight<MovementVector>::DoArbitrate(Weighted
 }   // namespace ns_MovementArbitrationMaxWeight_MovementVector_DoArbitrate
 
 // @f4 0x142b40b40
-namespace ns_init_DEG_15_MovementArbitrationVectorAdd {
 extern float DEG_1_MovementArbitrationVectorAdd;
 extern float DEG_15_MovementArbitrationVectorAdd;
 
@@ -173,10 +168,8 @@ void init_DEG_15_MovementArbitrationVectorAdd()
 {
     DEG_15_MovementArbitrationVectorAdd = DEG_1_MovementArbitrationVectorAdd * 15.0f;
 }
-}   // namespace ns_init_DEG_15_MovementArbitrationVectorAdd
 
 // @f4 0x142b40b60
-namespace ns_init_DEG_1_MovementArbitrationVectorAdd {
 extern float DEG_TO_RAD_MovementArbitrationVectorAdd;
 extern float DEG_1_MovementArbitrationVectorAdd;
 
@@ -184,10 +177,8 @@ void init_DEG_1_MovementArbitrationVectorAdd()
 {
     DEG_1_MovementArbitrationVectorAdd = DEG_TO_RAD_MovementArbitrationVectorAdd;
 }
-}   // namespace ns_init_DEG_1_MovementArbitrationVectorAdd
 
 // @f4 0x142b40b80
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementArbitrationVectorAdd {
 extern float DEG_15_MovementArbitrationVectorAdd;
 extern float fMaxAngleToConsiderForwardC_MovementArbitrationVectorAdd;
 
@@ -195,10 +186,8 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementArbitrationVect
 {
     fMaxAngleToConsiderForwardC_MovementArbitrationVectorAdd = DEG_15_MovementArbitrationVectorAdd;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementArbitrationVectorAdd
 
 // @f4 0x142b40ba0
-namespace ns_init_Movement_Constants_fSmallAngleS_MovementArbitrationVectorAdd {
 extern float DEG_1_MovementArbitrationVectorAdd;
 extern float fSmallAngleS_MovementArbitrationVectorAdd;
 
@@ -206,10 +195,8 @@ void init_Movement_Constants_fSmallAngleS_MovementArbitrationVectorAdd()
 {
     fSmallAngleS_MovementArbitrationVectorAdd = DEG_1_MovementArbitrationVectorAdd;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementArbitrationVectorAdd
 
 // @f4 0x142b40bc0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementArbitrationVectorAdd {
 extern float DEG_1_MovementArbitrationVectorAdd;
 extern float fSmallAngleSpeedS_MovementArbitrationVectorAdd;
 
@@ -217,4 +204,3 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementArbitrationVectorAdd()
 {
     fSmallAngleSpeedS_MovementArbitrationVectorAdd = DEG_1_MovementArbitrationVectorAdd;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementArbitrationVectorAdd

@@ -8,7 +8,6 @@
 #include "shared/DispatchObject.h"
 
 // @f4 0x141b1e0b0
-namespace ns_IMemoryHeap_dtor {
 extern const char IMemoryHeap_vftable[];
 void IMemoryStore_dtor(DispatchObject* self);
 
@@ -17,7 +16,6 @@ void IMemoryHeap_dtor(DispatchObject* self)
     self->dispatch = IMemoryHeap_vftable;
     IMemoryStore_dtor(self);
 }
-}   // namespace ns_IMemoryHeap_dtor
 
 // @f4 0x141b1e0d0
 namespace ns_IMemoryHeap_AllocateAlignImpl {

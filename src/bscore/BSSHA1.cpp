@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x14296e990
-namespace ns_BSSHA1_Value_ctor_uint64 {
 void BSSHA1_Generate(void* apThis);
 
 void* BSSHA1_Value_ctor_uint64(void* apThis)
@@ -13,10 +12,8 @@ void* BSSHA1_Value_ctor_uint64(void* apThis)
 	BSSHA1_Generate(apThis);
 	return apThis;
 }
-}   // namespace ns_BSSHA1_Value_ctor_uint64
 
 // @f4 0x14296e9b0
-namespace ns_BSSHA1_Generate {
 void BSSHA1_Generate(unsigned char *digest, const unsigned char *input, size_t length) {
     unsigned state[5] = {0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0};
     unsigned __int64 bitLength = 0;
@@ -88,4 +85,3 @@ void BSSHA1_Generate(unsigned char *digest, const unsigned char *input, size_t l
         *digest++ = (unsigned char)word;
     }
 }
-}   // namespace ns_BSSHA1_Generate

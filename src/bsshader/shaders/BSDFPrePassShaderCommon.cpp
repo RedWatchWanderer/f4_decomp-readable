@@ -275,7 +275,6 @@ ShaderDefine* BSDFPrePassShaderMacros_Get(uint32_t technique, ShaderDefine* defi
 }   // namespace ns_BSDFPrePassShaderMacros_Get
 
 // @f4 0x1428de4c0
-namespace ns_BSDFPrePassShaderMacros_GetVertexShaderID {
 uint32_t BSDFPrePassShaderMacros_GetVertexShaderID(uint32_t flags)
 {
     flags &= 0xffff2fff;
@@ -283,10 +282,8 @@ uint32_t BSDFPrePassShaderMacros_GetVertexShaderID(uint32_t flags)
         flags &= 0xfffef7ff;
     return flags;
 }
-}   // namespace ns_BSDFPrePassShaderMacros_GetVertexShaderID
 
 // @f4 0x1428de4f0
-namespace ns_BSDFPrePassShaderMacros_GetHullShaderID {
 uint32_t BSDFPrePassShaderMacros_GetHullShaderID(uint32_t flags)
 {
     if ((flags & 0x10000) && (flags & 0x800))
@@ -295,10 +292,8 @@ uint32_t BSDFPrePassShaderMacros_GetHullShaderID(uint32_t flags)
         return flags;
     return 0;
 }
-}   // namespace ns_BSDFPrePassShaderMacros_GetHullShaderID
 
 // @f4 0x1428de520
-namespace ns_BSDFPrePassShaderMacros_GetDomainShaderID {
 uint32_t BSDFPrePassShaderMacros_GetDomainShaderID(uint32_t flags)
 {
     if ((flags & 0x10000) && (flags & 0x800))
@@ -307,28 +302,22 @@ uint32_t BSDFPrePassShaderMacros_GetDomainShaderID(uint32_t flags)
         return flags;
     return 0;
 }
-}   // namespace ns_BSDFPrePassShaderMacros_GetDomainShaderID
 
 // @f4 0x1428de550
-namespace ns_BSDFPrePassShaderMacros_GetPixelShaderID {
 uint32_t BSDFPrePassShaderMacros_GetPixelShaderID(uint32_t value)
 {
     return value & 0xffffefe7;
 }
-}   // namespace ns_BSDFPrePassShaderMacros_GetPixelShaderID
 
 // @f4 0x1428de560
-namespace ns_BSDFPrePassShaderMacros_GetShaderVersion {
 // Reports a zero result for a lookup that found nothing.
 int BSDFPrePassShaderMacros_GetShaderVersion(int handle)
 {
     (void)handle;
     return 0;
 }
-}   // namespace ns_BSDFPrePassShaderMacros_GetShaderVersion
 
 // @f4 0x1428de570
-namespace ns_BSDFPrePassShaderCommon_lambda_6a812fae_operator_call {
 extern unsigned char buffer_BSDFPrePassShaderCommon[];
 void snprintf_s_20(void*, int, const char*, int);
 
@@ -337,10 +326,8 @@ void* BSDFPrePassShaderCommon_lambda_6a812fae_operator_call()
     snprintf_s_20(buffer_BSDFPrePassShaderCommon, 0x14, "%u", 0x1c7);
     return buffer_BSDFPrePassShaderCommon;
 }
-}   // namespace ns_BSDFPrePassShaderCommon_lambda_6a812fae_operator_call
 
 // @f4 0x1428de5b0
-namespace ns_BSDFPrePassShaderCommon_lambda_6a812fae_helper_func_cdecl {
 extern unsigned char buffer_BSDFPrePassShaderCommon[];
 void snprintf_s_20(void*, int, const char*, int);
 
@@ -349,10 +336,8 @@ void* BSDFPrePassShaderCommon_lambda_6a812fae_helper_func_cdecl()
     snprintf_s_20(buffer_BSDFPrePassShaderCommon, 0x14, "%u", 0x1c7);
     return buffer_BSDFPrePassShaderCommon;
 }
-}   // namespace ns_BSDFPrePassShaderCommon_lambda_6a812fae_helper_func_cdecl
 
 // @f4 0x1428de600
-namespace ns_snprintf_s_20 {
 // Formats into a 20-character buffer.
 int snprintf_s_20(char* buffer, size_t count, const char* format, ...)
 {
@@ -360,4 +345,3 @@ int snprintf_s_20(char* buffer, size_t count, const char* format, ...)
     va_start(args, format);
     return _vsnprintf_s(buffer, 0x14, count, format, args);
 }
-}   // namespace ns_snprintf_s_20

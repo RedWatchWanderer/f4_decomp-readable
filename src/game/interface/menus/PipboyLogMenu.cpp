@@ -299,7 +299,6 @@ void* ScatterTableFindValue(Owner* self, const uint64_t& key)
 }   // namespace ns_PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyLogMenu
 
 // @f4 0x140b85840
-namespace ns_PipboyPrimitiveValue_BSFixedStringCS_operator_cast_BSFixedStringCS {
 void BSFixedStringCS_ctor_2(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -308,7 +307,6 @@ char* PipboyPrimitiveValue_BSFixedStringCS_operator_cast_BSFixedStringCS(char* a
     BSFixedStringCS_ctor_2(arg1, (arg0 + 0x18));
     return arg1;
 }
-}   // namespace ns_PipboyPrimitiveValue_BSFixedStringCS_operator_cast_BSFixedStringCS
 
 // @f4 0x140b85860
 namespace ns_BSTEventSink_PipboyValueChangedEvent_scalar_deleting_dtor {
@@ -420,7 +418,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyLogMenu
 
 // @f4 0x142a86f40
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyLogMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -433,7 +430,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyLogMenu
 
 // @f4 0x142a86f90
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyLogMenu {
@@ -469,7 +465,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyLogMenu()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyLogMenu
 
 // @f4 0x142a86fc0
-namespace ns_init_DEG_15_PipboyLogMenu {
 extern float DEG_1_PipboyLogMenu;
 extern float DEG_15_PipboyLogMenu;
 
@@ -478,7 +473,6 @@ void init_DEG_15_PipboyLogMenu()
 {
     DEG_15_PipboyLogMenu = DEG_1_PipboyLogMenu * 15.0f;
 }
-}   // namespace ns_init_DEG_15_PipboyLogMenu
 
 // @f4 0x142a86fe0
 namespace ns_init_DEG_1_PipboyLogMenu {
@@ -512,7 +506,6 @@ void init_bhkConvert_fBS2HkScaleSC_PipboyLogMenu()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyLogMenu
 
 // @f4 0x142a87030
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboyLogMenu {
 extern float DEG_15_PipboyLogMenu;
 extern float fMaxAngleToConsiderForwardC_PipboyLogMenu;
 
@@ -520,7 +513,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboyLogMenu()
 {
     fMaxAngleToConsiderForwardC_PipboyLogMenu = DEG_15_PipboyLogMenu;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboyLogMenu
 
 // @f4 0x142a87050
 namespace ns_init_Movement_Constants_fSmallAngleS_PipboyLogMenu {
@@ -561,7 +553,6 @@ void init_bhkConvert_vBS2HkScaleSC_PipboyLogMenu()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_PipboyLogMenu
 
 // @f4 0x142a870c0
-namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyLogMenu {
 extern float fHk2BSScaleSC_PipboyLogMenu;
 extern float vHk2BSScaleSC_PipboyLogMenu;
 extern float vHk2BSScaleSC_m128_f32_1_PipboyLogMenu;
@@ -574,7 +565,6 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyLogMenu()
     vHk2BSScaleSC_m128_f32_1_PipboyLogMenu = fHk2BSScaleSC_PipboyLogMenu;
     vHk2BSScaleSC_m128_f32_2_PipboyLogMenu = fHk2BSScaleSC_PipboyLogMenu;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyLogMenu
 
 // @f4 0x142bce610
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyLogMenu {
@@ -613,10 +603,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyLogMen
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyLogMenu
 
 // @f4 0x142bce690
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyLogMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyLogMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyLogMenu

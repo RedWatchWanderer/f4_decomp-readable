@@ -960,7 +960,6 @@ extern "C" void* FindAttachNode(void* self, void* arg)
 }   // namespace ns_FindAttachNode
 
 // @f4 0x140c62110
-namespace ns_LightEffect_lambda_1045ff09_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -970,7 +969,6 @@ bool LightEffect_lambda_1045ff09_operator_call(unsigned int* apValue, void** app
 		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_LightEffect_lambda_1045ff09_operator_call
 
 // @f4 0x140c62190
 namespace ns_LightEffect_lambda_30441d57_operator_call {
@@ -1046,7 +1044,6 @@ bool LightEffect_lambda_c4bf84cf_helper_func_cdecl(ManagedObject* const& object)
 }   // namespace ns_LightEffect_lambda_c4bf84cf_helper_func_cdecl
 
 // @f4 0x140c62370
-namespace ns_LightEffect_lambda_9b38825c_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -1056,7 +1053,6 @@ bool LightEffect_lambda_9b38825c_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_LightEffect_lambda_9b38825c_operator_call
 
 // @f4 0x140c62390
 namespace ns_LightEffect_lambda_9b38825c_helper_func_cdecl {
@@ -1428,7 +1424,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LightE
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LightEffect
 
 // @f4 0x142a96760
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_LightEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1436,7 +1431,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_L
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_LightEffect
 
 // @f4 0x142a96770
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LightEffect {
@@ -1475,7 +1469,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LightEffect()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LightEffect
 
 // @f4 0x142a967a0
-namespace ns_init_DEG_15_LightEffect {
 extern float DEG_1_LightEffect;
 extern float real_41700000;
 extern float DEG_15_LightEffect;
@@ -1484,7 +1477,6 @@ void init_DEG_15_LightEffect()
 {
 	DEG_15_LightEffect = real_41700000 * DEG_1_LightEffect;
 }
-}   // namespace ns_init_DEG_15_LightEffect
 
 // @f4 0x142a967c0
 namespace ns_init_DEG_1_LightEffect {
@@ -1521,7 +1513,6 @@ float init_bhkConvert_fBS2HkScaleSC_LightEffect()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_LightEffect
 
 // @f4 0x142a96810
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_LightEffect {
 extern float DEG_15_LightEffect;
 extern float fMaxAngleToConsiderForwardC_LightEffect;
 
@@ -1529,7 +1520,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_LightEffect()
 {
     fMaxAngleToConsiderForwardC_LightEffect = DEG_15_LightEffect;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_LightEffect
 
 // @f4 0x142a96830
 namespace ns_init_Movement_Constants_fSmallAngleS_LightEffect {
@@ -1568,7 +1558,6 @@ void init_lightRegistrar()
 }   // namespace ns_init_lightRegistrar
 
 // @f4 0x142a968a0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_LightEffect {
 extern float fBS2HkScaleSC_LightEffect;
 extern float vBS2HkScaleSC_LightEffect;
 extern float vBS2HkScaleSC_m128_f32_1_LightEffect;
@@ -1580,7 +1569,6 @@ void init_bhkConvert_vBS2HkScaleSC_LightEffect()
 	vBS2HkScaleSC_m128_f32_1_LightEffect = fBS2HkScaleSC_LightEffect;
 	vBS2HkScaleSC_m128_f32_2_LightEffect = fBS2HkScaleSC_LightEffect;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_LightEffect
 
 // @f4 0x142a968d0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_LightEffect {
@@ -1625,13 +1613,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LightEffect
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LightEffect
 
 // @f4 0x142bd53c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LightEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LightEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LightEffect
 
 // @f4 0x142bd53d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LightEffect {

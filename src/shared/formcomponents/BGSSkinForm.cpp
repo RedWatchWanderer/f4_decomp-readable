@@ -6,7 +6,6 @@
 #include "BaseFormComponent.h"
 
 // @f4 0x1401471d0
-namespace ns_BGSSkinForm_ctor {
 extern void* BGSSkinForm_vftable[];
 
 void** BGSSkinForm_ctor(void** apThis)
@@ -15,7 +14,6 @@ void** BGSSkinForm_ctor(void** apThis)
 	*apThis = BGSSkinForm_vftable;
 	return apThis;
 }
-}   // namespace ns_BGSSkinForm_ctor
 
 // @f4 0x1401471f0
 namespace ns_BGSSkinForm_InitializeDataComponent {
@@ -32,12 +30,10 @@ void BGSSkinForm_InitializeDataComponent(Self* self)
 }   // namespace ns_BGSSkinForm_InitializeDataComponent
 
 // @f4 0x140147200
-namespace ns_BGSSkinForm_ClearDataComponent {
 // Does nothing (an empty override or callback).
 void BGSSkinForm_ClearDataComponent()
 {
 }
-}   // namespace ns_BGSSkinForm_ClearDataComponent
 
 // @f4 0x140147210
 namespace ns_BGSSkinForm_CopyComponent {
@@ -79,7 +75,6 @@ void BGSSkinForm_InitComponent(uint64_t self, uint64_t apOwner)
 }   // namespace ns_BGSSkinForm_InitComponent
 
 // @f4 0x140147320
-namespace ns_BGSSkinForm_QFormSkin {
 extern "C" void* BGSSkinForm_RTTI_Type_Descriptor;
 extern "C" void* TESForm_RTTI_Type_Descriptor;
 extern "C" void* RTDynamicCast(void* obj, void* type, void* srcType, void* dstType, int flag);
@@ -92,7 +87,6 @@ extern "C" void* BGSSkinForm_QFormSkin(void* self)
     }
     return nullptr;
 }
-}   // namespace ns_BGSSkinForm_QFormSkin
 
 // @f4 0x140147360
 namespace ns_BGSSkinForm_GetFormSkinEditorID {

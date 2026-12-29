@@ -12,67 +12,53 @@
 #include "shared/StaticDispatchReceiver_Target.h"
 
 // @f4 0x1421cb5d0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_writeBoolean {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeBoolean()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_writeBoolean
 
 // @f4 0x1421cb5e0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_writeByte {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeByte()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_writeByte
 
 // @f4 0x1421cb5f0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_writeBytes {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeBytes()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_writeBytes
 
 // @f4 0x1421cb600
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_writeDouble {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeDouble()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_writeDouble
 
 // @f4 0x1421cb610
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_writeFloat {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeFloat()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_writeFloat
 
 // @f4 0x1421cb620
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_writeInt {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeInt()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_writeInt
 
 // @f4 0x1421cb630
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_writeMultiByte {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeMultiByte()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_writeMultiByte
 
 // @f4 0x1421cb640
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_writeObject {
@@ -135,40 +121,32 @@ void Socket::writeObject(const Value&, const Value&)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_writeObject
 
 // @f4 0x1421cb670
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_writeShort {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeShort()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_writeShort
 
 // @f4 0x1421cb680
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_writeUTF {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeUTF()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_writeUTF
 
 // @f4 0x1421cb690
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_writeUTFBytes {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeUTFBytes()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_writeUTFBytes
 
 // @f4 0x1421cb6a0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_writeUnsignedInt {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeUnsignedInt()
 {
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_writeUnsignedInt
 
 // @f4 0x142b19ab0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Net_All {

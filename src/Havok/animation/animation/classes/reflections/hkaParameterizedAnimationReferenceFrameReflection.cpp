@@ -146,7 +146,6 @@ void* hkaParameterizedAnimationReferenceFrame_dtor(Object* apArg1)
 }   // namespace ns_hkaParameterizedAnimationReferenceFrame_dtor
 
 // @f4 0x141e13890
-namespace ns_hkaParameterizedAnimationReferenceFrame_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -160,7 +159,6 @@ void hkaParameterizedAnimationReferenceFrame_operator_delete(GameObject* object,
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkaParameterizedAnimationReferenceFrame_operator_delete
 
 // @f4 0x141e138e0
 namespace ns_hkaParameterizedAnimationReferenceFrame_scalar_deleting_dtor {
@@ -192,7 +190,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkaParameterizedAnimationReferenceFrame_scalar_deleting_dtor
 
 // @f4 0x142b142c0
-namespace ns_init_hkaParameterizedAnimationReferenceFrameClass {
 extern unsigned char hkaParameterizedAnimationReferenceFrameEnums[];
 extern unsigned char hkaParameterizedAnimationReferenceFrameClass_Members[];
 extern unsigned char hkaDefaultAnimatedReferenceFrameClass[];
@@ -204,7 +201,6 @@ void init_hkaParameterizedAnimationReferenceFrameClass()
 {
     hkClass_ctor(hkaParameterizedAnimationReferenceFrameClass, "hkaParameterizedAnimationReferenceFrame", hkaDefaultAnimatedReferenceFrameClass, 128, 0, 0, hkaParameterizedAnimationReferenceFrameEnums, 1, hkaParameterizedAnimationReferenceFrameClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkaParameterizedAnimationReferenceFrameClass
 
 // @f4 0x142b14330
 namespace ns_init_hkaParameterizedAnimationReferenceFrameTypeInfo {

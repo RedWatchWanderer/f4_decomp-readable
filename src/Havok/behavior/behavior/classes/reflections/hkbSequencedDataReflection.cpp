@@ -115,11 +115,9 @@ void* getVtablehkbEventSequencedData()
 }   // namespace ns_getVtablehkbEventSequencedData
 
 // @f4 0x1419cc120
-namespace ns_cleanupLoadedObjecthkbIntVariableSequencedDataSample {
 void cleanupLoadedObjecthkbIntVariableSequencedDataSample()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkbIntVariableSequencedDataSample
 
 // @f4 0x1419cc130
 namespace ns_finishLoadedObjecthkbIntVariableSequencedData {
@@ -268,14 +266,12 @@ template void hkArrayUtil::destruct<hkbEventSequencedData::SequencedEvent>(hkbEv
 }   // namespace ns_hkArrayUtil_destruct_hkbRealVariableSequencedData_Sample
 
 // @f4 0x1419cc200
-namespace ns_hkArrayUtil_destruct_hkbEventSequencedData_SequencedEvent {
 // The duplicate entry of hkArrayUtil::destruct<hkbEventSequencedData::SequencedEvent>:
 // the real decorated name belongs to 0x1419cc1f0, so this copy keeps its own name.
 // src: PC_PDB_2019 0x1419cc200
 extern "C" void hkArrayUtil_destruct_hkbEventSequencedData_SequencedEvent()
 {
 }
-}   // namespace ns_hkArrayUtil_destruct_hkbEventSequencedData_SequencedEvent
 
 // @f4 0x1419cc210
 namespace ns_hkArray_ctor_hkbBoolVariableSequencedData {
@@ -1503,7 +1499,6 @@ void hkClassInit_hkbEventSequencedData()
 }   // namespace ns_init_hkbEventSequencedDataClass
 
 // @f4 0x142ae6360
-namespace ns_init_hkbEventSequencedDataSequencedEventClass {
 extern unsigned char hkbEventSequencedDataSequencedEvent_Default[];
 extern unsigned char hkbEventSequencedData_SequencedEventClass_Members[];
 extern unsigned char hkbEventSequencedDataSequencedEventClass[];
@@ -1514,7 +1509,6 @@ void init_hkbEventSequencedDataSequencedEventClass()
 {
     hkClass_ctor(hkbEventSequencedDataSequencedEventClass, "hkbEventSequencedDataSequencedEvent", 0, 32, 0, 0, 0, 0, hkbEventSequencedData_SequencedEventClass_Members, 2, hkbEventSequencedDataSequencedEvent_Default, 0, 0, 0);
 }
-}   // namespace ns_init_hkbEventSequencedDataSequencedEventClass
 
 // @f4 0x142ae63d0
 namespace ns_init_hkbEventSequencedDataTypeInfo {
@@ -1731,7 +1725,6 @@ void init_hkbRealVariableSequencedDataTypeInfo()
 }   // namespace ns_init_hkbRealVariableSequencedDataTypeInfo
 
 // @f4 0x142ae66b0
-namespace ns_init_hkbSequencedDataClass {
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbSequencedDataClass[];
 
@@ -1741,4 +1734,3 @@ void init_hkbSequencedDataClass()
 {
     hkClass_ctor(hkbSequencedDataClass, "hkbSequencedData", hkReferencedObjectClass_2, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbSequencedDataClass

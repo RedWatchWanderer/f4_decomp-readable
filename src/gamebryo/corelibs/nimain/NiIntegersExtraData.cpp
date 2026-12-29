@@ -109,7 +109,6 @@ void LoadBinary(NiIntegersExtraDataLoadView* data, PairStream& stream)
 }   // namespace ns_NiIntegersExtraData_LoadBinary
 
 // @f4 0x141bc45d0
-namespace ns_NiIntegersExtraData_LinkObject {
 void NiExtraData_LinkObject();
 
 void NiIntegersExtraData_LinkObject(void)
@@ -117,10 +116,8 @@ void NiIntegersExtraData_LinkObject(void)
     NiExtraData_LinkObject();
     return;
 }
-}   // namespace ns_NiIntegersExtraData_LinkObject
 
 // @f4 0x141bc45e0
-namespace ns_NiIntegersExtraData_RegisterStreamables {
 void NiExtraData_RegisterStreamables();
 
 void NiIntegersExtraData_RegisterStreamables(void)
@@ -128,7 +125,6 @@ void NiIntegersExtraData_RegisterStreamables(void)
     NiExtraData_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiIntegersExtraData_RegisterStreamables
 
 // @f4 0x141bc45f0
 namespace ns_NiIntegersExtraData_SaveBinary {
@@ -504,7 +500,6 @@ extern void* NiIntegersExtraData_vftable[];struct Object{void* vtable;void* fiel
 }   // namespace ns_NiIntegersExtraData_ctor
 
 // @f4 0x141bc4970
-namespace ns_NiIntegersExtraData_dtor {
 extern "C" void* NiIntegersExtraData_vftable;
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
 extern "C" void NiExtraData_dtor(void* self);
@@ -516,10 +511,8 @@ extern "C" void NiIntegersExtraData_dtor(NiIntegersExtraData* self)
     self->unk20 = nullptr;
     NiExtraData_dtor(self);
 }
-}   // namespace ns_NiIntegersExtraData_dtor
 
 // @f4 0x141bc49b0
-namespace ns_NiIntegersExtraData_scalar_deleting_dtor {
 extern "C" void* NiIntegersExtraData_vftable;
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
 extern "C" void NiExtraData_dtor(void* self);
@@ -542,7 +535,6 @@ extern "C" NiIntegersExtraData* NiIntegersExtraData_scalar_deleting_dtor(NiInteg
     }
     return self;
 }
-}   // namespace ns_NiIntegersExtraData_scalar_deleting_dtor
 
 // @f4 0x141bc4a30
 namespace ns_NiIntegersExtraData_GetRTTI {
@@ -562,7 +554,6 @@ const NiRTTI* NiIntegersExtraData::GetRTTI() const
 }   // namespace ns_NiIntegersExtraData_GetRTTI
 
 // @f4 0x142aef5f0
-namespace ns_init_NiIntegersExtraData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiIntegersExtraData_ms_RTTI;
@@ -574,4 +565,3 @@ void init_NiIntegersExtraData_ms_RTTI()
 {
     NiRTTI_ctor(&NiIntegersExtraData_ms_RTTI, "NiIntegersExtraData", &NiExtraData_ms_RTTI);
 }
-}   // namespace ns_init_NiIntegersExtraData_ms_RTTI

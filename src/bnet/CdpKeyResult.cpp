@@ -25,12 +25,10 @@ void* bnet_CdpKeyResult_GetIV(UnkObject* self) {
 }   // namespace ns_bnet_CdpKeyResult_GetIV
 
 // @f4 0x14261d320
-namespace ns_bnet_CdpKeyResult_GetKey {
 void* bnet_CdpKeyResult_GetKey(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_CdpKeyResult_GetKey
 
 // @f4 0x14269d340
 namespace ns_bnet_CdpKeyResult_dtor {

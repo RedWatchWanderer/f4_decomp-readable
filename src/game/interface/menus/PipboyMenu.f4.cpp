@@ -582,11 +582,9 @@ SettingT<INISettingCollection> iPipboyColorR("iPipboyColorR", 20);
 }   // namespace ns_init_iPipboyColorR
 
 // @f4 0x142bcf1d0
-namespace ns_atexit_fGamepadCursorSpeedPipboy_G {
 // src: PC_PDB_2019 0x142a88420: fGamepadCursorSpeedPipboy_G. One definition, two functions: its dynamic initializer 0x142a88420 and its atexit
 // destructor 0x142bcf1d0.
 SettingT<INISettingCollection> fGamepadCursorSpeedPipboy_G("fGamepadCursorSpeed:Pipboy", 500.0f);
-}   // namespace ns_atexit_fGamepadCursorSpeedPipboy_G
 
 // @f4 0x142bcf210
 namespace ns_atexit_fPipboyDeadZone {
@@ -610,11 +608,9 @@ SettingT<INISettingCollection> iPipboyColorB("iPipboyColorB", 23);
 }   // namespace ns_atexit_iPipboyColorB
 
 // @f4 0x142bcf2d0
-namespace ns_atexit_iPipboyColorG {
 // src: PC_PDB_2019 0x142a88670: iPipboyColorG. One definition, two functions: its dynamic initializer 0x142a88670 and its atexit
 // destructor 0x142bcf2d0.
 SettingT<INISettingCollection> iPipboyColorG("iPipboyColorG", 255);
-}   // namespace ns_atexit_iPipboyColorG
 
 // @f4 0x142bcf310
 namespace ns_atexit_iPipboyColorR {

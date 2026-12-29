@@ -402,7 +402,6 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQueryFn(void)
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQueryFn
 
 // @f4 0x1427afe70
-namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_LaunchShadowQueryFn {
 extern "C" void Umbra_QueryExt_queryStaticShadowCasters(void* self, void* a2, void* a3, uint32_t a4, uint32_t a5, uint32_t a6, uint64_t a7);
 
 extern "C" void BSPrecomputedVisibility_MultiCellVisibilityData_LaunchShadowQueryFn(void* self)
@@ -412,7 +411,6 @@ extern "C" void BSPrecomputedVisibility_MultiCellVisibilityData_LaunchShadowQuer
     void* q = *reinterpret_cast<void**>(p + 0x19000);
     Umbra_QueryExt_queryStaticShadowCasters(self, q, p + 0x19008, 0, v, 5, 0);
 }
-}   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_LaunchShadowQueryFn
 
 // @f4 0x1427afeb0
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_SubmitTomeCollectionBuildJob {
@@ -1943,7 +1941,6 @@ bool BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTOb
 }   // namespace ns_BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTObjectArena
 
 // @f4 0x1427b19f0
-namespace ns_Find_Umbra {
 int32_t Find_Umbra(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -1957,7 +1954,6 @@ int32_t Find_Umbra(const void* self, const uint64_t* val, uint32_t startIdx) {
     }
     return idx;
 }
-}   // namespace ns_Find_Umbra
 
 // @f4 0x1427b1a40
 namespace ns_Find_Umbra_Tome_BSScrapArrayAllocator_Umbra_Tome {
@@ -3603,7 +3599,6 @@ void* BSPrecomputedVisibility_BackgroundQuery_vector_deleting_dtor(Object* objec
 }   // namespace ns_BSPrecomputedVisibility_BackgroundQuery_vector_deleting_dtor
 
 // @f4 0x1427b47c0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_BSTSetKeyValuePolicy {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3625,7 +3620,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_BSTSetKeyValuePolicy(
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_BSTSetKeyValuePolicy
 
 // @f4 0x1427b4810
 namespace ns_BSPrecomputedVisibility_CellVisibilityDataRecord_scalar_deleting_dtor {
@@ -4648,13 +4642,11 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTSetKeyValuePolicy(Has
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTSetKeyValuePolicy
 
 // @f4 0x1427b5740
-namespace ns_BSPrecomputedVisibility_GetOcclusionObjectID {
 // Keeps the low 24 bits and sets the top seven.
 uint32_t BSPrecomputedVisibility_GetOcclusionObjectID(uint32_t value)
 {
     return (value & 0xFFFFFF) | 0xFE000000;
 }
-}   // namespace ns_BSPrecomputedVisibility_GetOcclusionObjectID
 
 // @f4 0x1427b5750
 namespace ns_BSTScatterTableKernel_GetOccupied_NiAVObject_BSTSetKeyValuePolicy {
@@ -4794,7 +4786,6 @@ void BSTSingletonSDM_KillSDM_BSPrecomputedVisibility()
 }   // namespace ns_BSTSingletonSDM_KillSDM_MultiCellVisibilityData
 
 // @f4 0x1427b58c0
-namespace ns_BSTSingletonSDMBase_KillSDM_MultiCellVisibilityData {
 extern void* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 void BSPrecomputedVisibility_MultiCellVisibilityData_dtor(void*);
 
@@ -4806,7 +4797,6 @@ void BSTSingletonSDMBase_KillSDM_BSPrecomputedVisibility()
         BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData = 0;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_MultiCellVisibilityData
 
 // @f4 0x1427b58f0
 namespace ns_BSTArray_MoveItems_BSPrecomputedVisibility {
@@ -5396,7 +5386,6 @@ void init_BSPrecomputedVisibility_DoorStateData_ClosedDoorSet()
 }   // namespace ns_init_BSPrecomputedVisibility_DoorStateData_ClosedDoorSet
 
 // @f4 0x142b49930
-namespace ns_init_BSPrecomputedVisibility_DoMultithreadedVisQuery {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -5417,7 +5406,6 @@ void InitINISetting_bDoMultithreadedVisQuery_General()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_BSPrecomputedVisibility_DoMultithreadedVisQuery);
 }
-}   // namespace ns_init_BSPrecomputedVisibility_DoMultithreadedVisQuery
 
 // @f4 0x142b49990
 namespace ns_init_BSPrecomputedVisibility_bPreCulledObjectsEnabled {

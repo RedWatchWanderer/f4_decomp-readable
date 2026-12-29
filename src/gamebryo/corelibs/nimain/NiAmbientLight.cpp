@@ -62,7 +62,6 @@ NiAmbientLight* NiAmbientLight_CreateClone(ObjectStream* stream, void* arg)
 }   // namespace ns_NiAmbientLight_CreateClone
 
 // @f4 0x141bcfbc0
-namespace ns_NiAmbientLight_LoadBinary {
 void NiLight_LoadBinary();
 
 void NiAmbientLight_LoadBinary(void)
@@ -70,10 +69,8 @@ void NiAmbientLight_LoadBinary(void)
     NiLight_LoadBinary();
     return;
 }
-}   // namespace ns_NiAmbientLight_LoadBinary
 
 // @f4 0x141bcfbd0
-namespace ns_NiAmbientLight_LinkObject {
 void NiLight_LinkObject();
 
 void NiAmbientLight_LinkObject(void)
@@ -81,10 +78,8 @@ void NiAmbientLight_LinkObject(void)
     NiLight_LinkObject();
     return;
 }
-}   // namespace ns_NiAmbientLight_LinkObject
 
 // @f4 0x141bcfbe0
-namespace ns_NiAmbientLight_RegisterStreamables {
 void NiLight_RegisterStreamables();
 
 void NiAmbientLight_RegisterStreamables(void)
@@ -92,10 +87,8 @@ void NiAmbientLight_RegisterStreamables(void)
     NiLight_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiAmbientLight_RegisterStreamables
 
 // @f4 0x141bcfbf0
-namespace ns_NiAmbientLight_SaveBinary {
 void NiLight_SaveBinary();
 
 void NiAmbientLight_SaveBinary(void)
@@ -103,10 +96,8 @@ void NiAmbientLight_SaveBinary(void)
     NiLight_SaveBinary();
     return;
 }
-}   // namespace ns_NiAmbientLight_SaveBinary
 
 // @f4 0x141bcfc00
-namespace ns_NiAmbientLight_IsEqual {
 void NiLight_IsEqual();
 
 void NiAmbientLight_IsEqual(void)
@@ -114,7 +105,6 @@ void NiAmbientLight_IsEqual(void)
     NiLight_IsEqual();
     return;
 }
-}   // namespace ns_NiAmbientLight_IsEqual
 
 // @f4 0x141bcfc10
 namespace ns_NiAmbientLight_CreateObject {
@@ -190,7 +180,6 @@ CombatInventoryItem* CombatInventoryItem::NiAmbientLight_ctor()
 }   // namespace ns_NiAmbientLight_ctor
 
 // @f4 0x141bcfd10
-namespace ns_NiAmbientLight_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, unsigned char);
@@ -210,7 +199,6 @@ void* NiAmbientLight_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiAmbientLight_scalar_deleting_dtor
 
 // @f4 0x141bcfd70
 namespace ns_NiAmbientLight_GetRTTI {
@@ -230,7 +218,6 @@ const NiRTTI* NiAmbientLight::GetRTTI() const
 }   // namespace ns_NiAmbientLight_GetRTTI
 
 // @f4 0x142aefdc0
-namespace ns_init_NiAmbientLight_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiAmbientLight_ms_RTTI;
@@ -242,4 +229,3 @@ void init_NiAmbientLight_ms_RTTI()
 {
     NiRTTI_ctor(&NiAmbientLight_ms_RTTI, "NiAmbientLight", &NiLight_ms_RTTI);
 }
-}   // namespace ns_init_NiAmbientLight_ms_RTTI

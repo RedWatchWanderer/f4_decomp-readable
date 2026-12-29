@@ -922,8 +922,6 @@ void BSShaderUtil::AddNoLightingPropertyRecurse(NiAVObject* apObject)
 }   // namespace ns_BSShaderUtil_AddNoLightingPropertyRecurse
 
 // @f4 0x142c09160
-namespace ns_atexit_fDefaultFOV {
 // src: PC_PDB_2019 0x142b4b7e0: fDefaultFOV. One definition, two functions: its dynamic initializer 0x142b4b7e0 and its atexit
 // destructor 0x142c09160.
 SettingT<INISettingCollection> fDefaultFOV("fDefaultFOV:Display", 80.0f);
-}   // namespace ns_atexit_fDefaultFOV

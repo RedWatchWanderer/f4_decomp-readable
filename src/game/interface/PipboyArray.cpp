@@ -960,7 +960,6 @@ void PipboyArray::RecordRemovedElement(unsigned id)
 }   // namespace ns_PipboyArray_RecordRemovedElement
 
 // @f4 0x140c04cb0
-namespace ns_BSBinarySerializer_Serialize_unsigned_short {
 void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 
 // src: reasoned name (passes the object held at offset 0 and its argument to BSByteBuffer_Write with mode 2, then answers 2).
@@ -969,10 +968,8 @@ uint32_t BSBinarySerializer_Serialize_unsigned_short(void** holder, void* argume
     BSByteBuffer_Write(*holder, argument, 2);
     return 2;
 }
-}   // namespace ns_BSBinarySerializer_Serialize_unsigned_short
 
 // @f4 0x140c04cd0
-namespace ns_BSBinarySerializer_Serialize_unsigned_int {
 void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 
 // src: reasoned name (passes the object held at offset 0 and its argument to BSByteBuffer_Write with mode 4, then answers 4).
@@ -981,7 +978,6 @@ uint32_t BSBinarySerializer_Serialize_unsigned_int(void** holder, void* argument
     BSByteBuffer_Write(*holder, argument, 4);
     return 4;
 }
-}   // namespace ns_BSBinarySerializer_Serialize_unsigned_int
 
 // @f4 0x140c04cf0
 namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_ctor {
@@ -1015,7 +1011,6 @@ void BSTArray_PipboyValue_BSTArrayHeapAllocator_dtor(Arr* self)
 }   // namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140c04d50
-namespace ns_PipboyArray_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1038,7 +1033,6 @@ void* ScalarDeletingDestructor(PipboyArray* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_PipboyArray_scalar_deleting_dtor
 
 // @f4 0x140c04db0
 namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_Add {
@@ -1116,21 +1110,17 @@ void PipboyValue_ClearDirtyToGame(UnkObject* self) {
 }   // namespace ns_PipboyValue_ClearDirtyToGame
 
 // @f4 0x140c04ea0
-namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_PipboyValue_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140c04eb0
-namespace ns_PipboyArray_GetType {
 // Returns the constant byte value.
 uint8_t PipboyArray_GetType()
 {
     return 7;
 }
-}   // namespace ns_PipboyArray_GetType
 
 // @f4 0x140c04ec0
 namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_Insert {
@@ -1193,7 +1183,6 @@ void PipboyValuePtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint3
 }   // namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140c04fb0
-namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_Remove {
 void BSTArray_PipboyValue_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1211,4 +1200,3 @@ void BSTArray_PipboyValue_BSTArrayHeapAllocator_Remove(void* storage, uint32_t f
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_Remove

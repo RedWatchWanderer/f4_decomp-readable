@@ -208,7 +208,6 @@ bool GuideEffect_lambda_c81bac20_operator_call(const void*, Asset* const& entry)
 }   // namespace ns_GuideEffect_lambda_c81bac20_operator_call
 
 // @f4 0x140c5dea0
-namespace ns_GuideEffect_lambda_c81bac20_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -225,7 +224,6 @@ bool GuideEffect_lambda_c81bac20_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_GuideEffect_lambda_c81bac20_helper_func_cdecl
 
 // @f4 0x140c5df00
 namespace ns_GuideEffect_lambda_b27ff77c_operator_call {
@@ -1345,7 +1343,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GuideEffect()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GuideEffect
 
 // @f4 0x142a95fc0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GuideEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GuideEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1354,7 +1351,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GuideEffect()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GuideEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GuideEffect
 
 // @f4 0x142a95fd0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GuideEffect {
@@ -1437,7 +1433,6 @@ void init_Movement_Constants_fSmallAngleS_GuideEffect()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_GuideEffect
 
 // @f4 0x142a96090
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_GuideEffect {
 extern float DEG_1_GuideEffect;
 extern float fSmallAngleSpeedS_GuideEffect;
 
@@ -1445,7 +1440,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_GuideEffect()
 {
     fSmallAngleSpeedS_GuideEffect = DEG_1_GuideEffect;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_GuideEffect
 
 // @f4 0x142a960b0
 namespace ns_init_guideRegistrar {

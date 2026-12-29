@@ -103,7 +103,6 @@ void* BSShaderResourceManager_DecRefTriShape(void) {
 }   // namespace ns_BSShaderResourceManager_DecRefTriShape
 
 // @f4 0x1428e09d0
-namespace ns_BSShaderResourceManager_CreateDynamicTriShape {
 class BSShaderResourceManager;
 
 void* BSGraphics_Utility_CreateDynamicTriShape(uint32_t a, uint32_t b, void* c, void* d, void* e, void* f, void* g, void* h, void* i, void* j, void* k,
@@ -115,7 +114,6 @@ void* BSShaderResourceManager_CreateDynamicTriShape(BSShaderResourceManager* man
 {
     return BSGraphics_Utility_CreateDynamicTriShape(a, b, c, d, e, f, 0, 0, 0, 0, k, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_BSShaderResourceManager_CreateDynamicTriShape
 
 // @f4 0x1428e0a60
 namespace ns_BSShaderResourceManager_CreateDynamicTriShape_uchar {
@@ -271,13 +269,11 @@ void BSShaderResourceManager_IncRefParticleShape(BSShaderResourceManager*)
 }   // namespace ns_BSShaderResourceManager_IncRefParticleShape
 
 // @f4 0x1428e0c90
-namespace ns_BSShaderResourceManager_DecRefParticleShape {
 class BSShaderResourceManager;
 
 void BSShaderResourceManager_DecRefParticleShape(BSShaderResourceManager*)
 {
 }
-}   // namespace ns_BSShaderResourceManager_DecRefParticleShape
 
 // @f4 0x1428e0ca0
 namespace ns_BSShaderResourceManager_CreateLineShape {
@@ -369,14 +365,12 @@ void* BSShaderResourceManager_IncRefDynamicLines(void) {
 }   // namespace ns_BSShaderResourceManager_IncRefDynamicLines
 
 // @f4 0x1428e0f50
-namespace ns_BSShaderResourceManager_DecRefDynamicLines {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_DecRef_DynamicLineShape(void*);
 
 void* BSShaderResourceManager_DecRefDynamicLines(void) {
     return BSGraphics_Renderer_DecRef_DynamicLineShape(&BSGraphics_gRenderer);
 }
-}   // namespace ns_BSShaderResourceManager_DecRefDynamicLines
 
 // @f4 0x1428e0f70
 namespace ns_BSShaderResourceManager_LoadTexture {
@@ -1235,14 +1229,12 @@ void* BSShaderResourceManager::CreateTangentSpace(uint32_t a_first, void* a_seco
 }   // namespace ns_BSShaderResourceManager_CreateTangentSpace
 
 // @f4 0x1428e1890
-namespace ns_BSShaderResourceManager_UpdateIndexBufferForInstancing {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_UpdateIndexBufferForInstancing(void*);
 
 void* BSShaderResourceManager_UpdateIndexBufferForInstancing(void) {
     return BSGraphics_Renderer_UpdateIndexBufferForInstancing(&BSGraphics_gRenderer);
 }
-}   // namespace ns_BSShaderResourceManager_UpdateIndexBufferForInstancing
 
 // @f4 0x1428e18b0
 namespace ns_BSShaderResourceManager_FindIntersectionsTriShapeFastPath {
@@ -1561,7 +1553,6 @@ BSMeshLODTriShape::BSMeshLODTriShape(void* apRendererData, unsigned __int64 auiV
 }   // namespace ns_BSMeshLODTriShape_ctor_uint64
 
 // @f4 0x1428e1c50
-namespace ns_BSShaderResourceManager_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1581,7 +1572,6 @@ void* BSShaderResourceManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSShaderResourceManager_scalar_deleting_dtor
 
 // @f4 0x1428e20f0
 namespace ns_ClearBitRange {
@@ -1907,13 +1897,11 @@ const int32_t* MinIntRefQuad(const int32_t* a, const int32_t* b)
 }   // namespace ns_MinIntRefQuad
 
 // @f4 0x1428fbbe0
-namespace ns_MinFloatRef {
 // Returns the one of the two with the smaller value (the first on a tie).
 const float* MinFloatRef(const float* a, const float* b)
 {
     return *b >= *a ? a : b;
 }
-}   // namespace ns_MinFloatRef
 
 // @f4 0x1428fc7f0
 namespace ns_FindSmallestGrid {
@@ -2041,7 +2029,6 @@ void init_Umbra_shrinkBoxMask_y()
 }   // namespace ns_init_Umbra_shrinkBoxMask_y
 
 // @f4 0x142b50380
-namespace ns_init_Umbra_shrinkBoxMask_yz {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 // init_Umbra_shrinkBoxMask_yz: sets a static 16-byte SIMD value to a constant lane mask; the value is a placeholder
@@ -2053,7 +2040,6 @@ void init_Umbra_shrinkBoxMask_yz()
 {
     Umbra_Transformer_frustumShrinkBox_data_3 = _mm_castsi128_ps(_mm_set_epi32(0, -1, -1, 0));
 }
-}   // namespace ns_init_Umbra_shrinkBoxMask_yz
 
 // @f4 0x142b50390
 namespace ns_init_Umbra_shrinkBoxMask_x {

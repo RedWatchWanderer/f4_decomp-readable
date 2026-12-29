@@ -854,7 +854,6 @@ bool DialogueItem_lambda_fef9c23c_operator_call(unsigned int* apValue, void** ap
 }   // namespace ns_DialogueItem_lambda_fef9c23c_operator_call
 
 // @f4 0x140ca1260
-namespace ns_DialogueItem_lambda_73dfd410_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -873,7 +872,6 @@ bool DialogueItem_lambda_73dfd410_operator_call(HandleOwner* owner, void** handl
     }
     return false;
 }
-}   // namespace ns_DialogueItem_lambda_73dfd410_operator_call
 
 // @f4 0x140ca12f0
 namespace ns_DialogueItem_lambda_792f130f_operator_call {
@@ -1092,7 +1090,6 @@ void DialogueResponsePtrArray::BSTArray_DialogueResponse_BSTArrayHeapAllocator_d
 }   // namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140ca1740
-namespace ns_DialogueResponse_dtor {
 extern "C" {
     void BSFixedString_dtor(void* param);
     void BSFixedStringCS_dtor(void* param);
@@ -1102,7 +1099,6 @@ void DialogueResponse_dtor(void* param) {
     BSFixedString_dtor((uint8_t*)param + 0x18);
     BSFixedStringCS_dtor(param);
 }
-}   // namespace ns_DialogueResponse_dtor
 
 // @f4 0x140ca17b0
 namespace ns_BSContainer_ArrayElementDeleter_DialogueResponse_operator_call {
@@ -1276,7 +1272,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Dialog
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueItem
 
 // @f4 0x142a9a850
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DialogueItem {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1284,7 +1279,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DialogueItem
 
 // @f4 0x142a9a860
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueItem {
@@ -1322,7 +1316,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DialogueItem()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DialogueItem
 
 // @f4 0x142bd7190
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueItem {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1337,7 +1330,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueItem
 
 // @f4 0x142bd71f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueItem {

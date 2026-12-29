@@ -1797,14 +1797,12 @@ XMVECTOR XMConvertVectorFloatToUInt(FXMVECTOR VFloat, uint32_t MulExponent)
 }   // namespace ns_DirectX_XMConvertVectorFloatToUInt
 
 // @f4 0x141d45af0
-namespace ns_DirectX_XMConvertVectorIntToFloat {
 // Reasoned: four fixed-point integers to floats, scaled by 2^-shift (the scale built from its float bits).
 __m128 DirectX_XMConvertVectorIntToFloat(const __m128i& value, int32_t shift)
 {
     __m128 scale = _mm_castsi128_ps(_mm_set1_epi32(0x3F800000 - (shift << 23)));
     return _mm_mul_ps(scale, _mm_cvtepi32_ps(value));
 }
-}   // namespace ns_DirectX_XMConvertVectorIntToFloat
 
 // @f4 0x141d45b10
 namespace ns_DirectX_PackedVector_XMLoadByte2 {

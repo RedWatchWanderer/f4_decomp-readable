@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x142af9690
-namespace ns_init_hkbCustomIdSelectorClass {
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbCustomIdSelectorClass[];
 
@@ -15,4 +14,3 @@ void init_hkbCustomIdSelectorClass()
 {
     hkClass_ctor(hkbCustomIdSelectorClass, "hkbCustomIdSelector", hkReferencedObjectClass_2, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbCustomIdSelectorClass

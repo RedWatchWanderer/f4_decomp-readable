@@ -126,7 +126,6 @@ bool StartMenu_Settings_lambda_2ded6589_operator_call(void* context, ManagedObje
 }   // namespace ns_StartMenu_Settings_lambda_2ded6589_operator_call
 
 // @f4 0x140bc43b0
-namespace ns_StartMenu_Settings_lambda_2ded6589_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -143,7 +142,6 @@ bool StartMenu_Settings_lambda_2ded6589_helper_func_cdecl(ManagedObject* const& 
     }
     return true;
 }
-}   // namespace ns_StartMenu_Settings_lambda_2ded6589_helper_func_cdecl
 
 // @f4 0x140bc4430
 namespace ns_TESDataHandler_ForEachFormOfType_nsStartMenu_Settings_MarkAsShownFunctor {
@@ -263,7 +261,6 @@ void init_DEG_15_StartMenu_Settings()
 }   // namespace ns_init_DEG_15_StartMenu_Settings
 
 // @f4 0x142a8b080
-namespace ns_init_DEG_1_StartMenu_Settings {
 extern float DEG_TO_RAD_StartMenu_Settings;
 extern float DEG_1_StartMenu_Settings;
 
@@ -271,7 +268,6 @@ void init_DEG_1_StartMenu_Settings()
 {
     DEG_1_StartMenu_Settings = DEG_TO_RAD_StartMenu_Settings;
 }
-}   // namespace ns_init_DEG_1_StartMenu_Settings
 
 // @f4 0x142a8b0a0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_StartMenu_Settings {
@@ -370,7 +366,6 @@ void init_bhkConvert_vBS2HkScaleSC_StartMenu_Settings()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_StartMenu_Settings
 
 // @f4 0x142a8bbd0
-namespace ns_init_bhkConvert_vHk2BSScaleSC_StartMenu_Settings {
 extern float fHk2BSScaleSC_StartMenu_Settings;
 extern float vHk2BSScaleSC_StartMenu_Settings;
 extern float vHk2BSScaleSC_m128_f32_1_StartMenu_Settings;
@@ -383,7 +378,6 @@ void init_bhkConvert_vHk2BSScaleSC_StartMenu_Settings()
     vHk2BSScaleSC_m128_f32_1_StartMenu_Settings = fHk2BSScaleSC_StartMenu_Settings;
     vHk2BSScaleSC_m128_f32_2_StartMenu_Settings = fHk2BSScaleSC_StartMenu_Settings;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_StartMenu_Settings
 
 // @f4 0x142bd03e0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StartMenu_Settings {

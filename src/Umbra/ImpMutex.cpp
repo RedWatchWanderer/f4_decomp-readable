@@ -22,10 +22,8 @@ MutexContainer* Umbra_ImpMutex_ctor(MutexContainer* self) {
 }   // namespace ns_Umbra_ImpMutex_ctor
 
 // @f4 0x14291cca0
-namespace ns_Umbra_ImpMutex_tryLock {
 // True when the event the holder points to is signalled (waits for it).
 bool Umbra_ImpMutex_tryLock(HANDLE* handle, DWORD timeout)
 {
     return WaitForSingleObject(*handle, timeout) == WAIT_OBJECT_0;
 }
-}   // namespace ns_Umbra_ImpMutex_tryLock

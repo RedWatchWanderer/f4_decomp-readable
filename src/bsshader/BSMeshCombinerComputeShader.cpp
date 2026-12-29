@@ -9,7 +9,6 @@
 #include <new>
 
 // @f4 0x14286df30
-namespace ns_BSMeshCombinerComputeShader_InitSDM {
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 BSMeshCombinerComputeShader_pMeshCombinerCS;
@@ -87,10 +86,8 @@ void BSMeshCombinerComputeShader_InitSDM(unsigned __int64 auiArg0)
 	BSComputeShader_LoadTechniquesFromStream(BSMeshCombinerComputeShader_pIndexBufferOffsetCS, auiArg0);
 	BSComputeShader_LoadTechniquesFromStream(BSMeshCombinerComputeShader_pMergeInstancedVertexBufferCopyCS, auiArg0);
 }
-}   // namespace ns_BSMeshCombinerComputeShader_InitSDM
 
 // @f4 0x14286e0f0
-namespace ns_BSMeshCombinerComputeShader_ReloadShaders {
 void BSMeshCombinerComputeShader_ClearShaders();
 
 void BSMeshCombinerComputeShader_ReloadShaders(void)
@@ -98,10 +95,8 @@ void BSMeshCombinerComputeShader_ReloadShaders(void)
     BSMeshCombinerComputeShader_ClearShaders();
     return;
 }
-}   // namespace ns_BSMeshCombinerComputeShader_ReloadShaders
 
 // @f4 0x14286e100
-namespace ns_BSMeshCombinerComputeShader_KillSDM {
 void BSMeshCombinerComputeShader_ClearShaders();
 
 void BSMeshCombinerComputeShader_KillSDM(void)
@@ -109,7 +104,6 @@ void BSMeshCombinerComputeShader_KillSDM(void)
     BSMeshCombinerComputeShader_ClearShaders();
     return;
 }
-}   // namespace ns_BSMeshCombinerComputeShader_KillSDM
 
 // @f4 0x14286e110
 namespace ns_BSMeshCombinerComputeShader_ClearShaders {
@@ -154,7 +148,6 @@ void BSMeshCombinerComputeShader::ClearShaders()
 }   // namespace ns_BSMeshCombinerComputeShader_ClearShaders
 
 // @f4 0x14286e190
-namespace ns_BSMeshCombinerComputeShader_SetThreadsPerGroup {
 extern uint32_t BSMeshCombinerComputeShader_Threads2ExponentS;
 void BSMeshCombinerComputeShader_ClearShaders();
 
@@ -164,7 +157,6 @@ void BSMeshCombinerComputeShader_SetThreadsPerGroup(uint32_t value)
     BSMeshCombinerComputeShader_Threads2ExponentS = value;
     BSMeshCombinerComputeShader_ClearShaders();
 }
-}   // namespace ns_BSMeshCombinerComputeShader_SetThreadsPerGroup
 
 // @f4 0x14286e1b0
 namespace ns_BSMeshCombinerComputeShader_PrepareMeshCombinerMacros {

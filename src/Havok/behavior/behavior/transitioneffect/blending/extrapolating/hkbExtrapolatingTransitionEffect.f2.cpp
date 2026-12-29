@@ -185,7 +185,6 @@ bool hkbExtrapolatingTransitionEffect::isSyncable(hkbBehaviorGraph& behaviorGrap
 }   // namespace ns_hkbExtrapolatingTransitionEffect_isSyncable
 
 // @f4 0x141ed6c60
-namespace ns_hkbExtrapolatingTransitionEffect_hasToGeneratorBeenActivatedInThisFrame {
 uint8_t hkbExtrapolatingTransitionEffect_hasToGeneratorBeenActivatedInThisFrame(int64_t self)
 {
   if (((((fields::hkbExtrapolatingTransitionEffect *)self)->m_timeInTransition == 0.0) || (((fields::hkbExtrapolatingTransitionEffect *)self)->m_additivePose_m_size == 0)) &&
@@ -194,10 +193,8 @@ uint8_t hkbExtrapolatingTransitionEffect_hasToGeneratorBeenActivatedInThisFrame(
   }
   return 0;
 }
-}   // namespace ns_hkbExtrapolatingTransitionEffect_hasToGeneratorBeenActivatedInThisFrame
 
 // @f4 0x141ed6c90
-namespace ns_hkbExtrapolatingTransitionEffect_useFromGeneratorToSyncOnly {
 uint8_t hkbExtrapolatingTransitionEffect_useFromGeneratorToSyncOnly(int64_t self)
 {
   if (((((fields::hkbExtrapolatingTransitionEffect *)self)->m_isFromGeneratorActive_m_bool == '\0') && (((fields::hkbExtrapolatingTransitionEffect *)self)->m_timeInTransition != 0.0)) &&
@@ -206,4 +203,3 @@ uint8_t hkbExtrapolatingTransitionEffect_useFromGeneratorToSyncOnly(int64_t self
   }
   return 1;
 }
-}   // namespace ns_hkbExtrapolatingTransitionEffect_useFromGeneratorToSyncOnly

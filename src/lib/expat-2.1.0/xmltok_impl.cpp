@@ -4,7 +4,6 @@
 // @f4 0x142440800
 #pragma push_macro("XML_TOK_PI")
 #pragma push_macro("XML_TOK_XML_DECL")
-namespace ns_checkPiTarget {
 #define XML_TOK_PI 11
 #define XML_TOK_XML_DECL 12
 
@@ -49,12 +48,10 @@ int checkPiTarget(const char *ptr, const char *end, int *tokPtr)
     *tokPtr = XML_TOK_XML_DECL;
     return 1;
 }
-}   // namespace ns_checkPiTarget
 #pragma pop_macro("XML_TOK_PI")
 #pragma pop_macro("XML_TOK_XML_DECL")
 
 // @f4 0x142440c50
-namespace ns_normal_scanCdataSection {
 int normal_scanCdataSection(const char* rcx, const char* __restrict rdx, const char** r8)
 {
     int ret_p2;
@@ -80,7 +77,6 @@ int normal_scanCdataSection(const char* rcx, const char* __restrict rdx, const c
     exit_p2:
     return ret_p2;
 }
-}   // namespace ns_normal_scanCdataSection
 
 // @f4 0x142441220
 namespace ns_normal_scanCharRef {
@@ -227,7 +223,6 @@ int normal_isPublicId_2(const ENCODING* enc, const char* ptr, const char* end, c
 }   // namespace ns_normal_isPublicId
 
 // @f4 0x142443720
-namespace ns_normal_predefinedEntityName {
 // Decodes one of the five predefined XML entity names in [begin, end); 0 when it is not one of them.
 int32_t normal_predefinedEntityName_2(void* parser, const char* begin, const char* end) {
     switch (end - begin) {
@@ -263,10 +258,8 @@ int32_t normal_predefinedEntityName_2(void* parser, const char* begin, const cha
     }
     return 0;
 }
-}   // namespace ns_normal_predefinedEntityName
 
 // @f4 0x1424438c0
-namespace ns_normal_nameMatchesAscii {
 int normal_nameMatchesAscii_2(void* context, const uint8_t* first, const uint8_t* last, const uint8_t* source)
 {
     while (*source != 0)
@@ -280,7 +273,6 @@ int normal_nameMatchesAscii_2(void* context, const uint8_t* first, const uint8_t
     }
     return first == last;
 }
-}   // namespace ns_normal_nameMatchesAscii
 
 // @f4 0x142443900
 namespace ns_normal_nameLength {

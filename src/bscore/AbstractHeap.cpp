@@ -68,7 +68,6 @@ Heap* AbstractHeap_ctor(Heap* self, uint64_t aiSize, uint64_t aiInitialSize, uin
 }   // namespace ns_AbstractHeap_ctor
 
 // @f4 0x141b1e1e0
-namespace ns_AbstractHeap_dtor {
 uint64_t IMemoryHeap_dtor(uint64_t);
 
 extern unsigned char AbstractHeap_vftable[];
@@ -79,7 +78,6 @@ uint64_t AbstractHeap_dtor(uint64_t self)
     DeleteCriticalSection(reinterpret_cast<CRITICAL_SECTION*>((self + 8)));
     return IMemoryHeap_dtor(self);
 }
-}   // namespace ns_AbstractHeap_dtor
 
 // @f4 0x141b1e220
 namespace ns_AbstractHeap_GetName {
@@ -232,14 +230,12 @@ void AbstractHeap_GetMemoryStats(const Heap* heap, Stats* stats)
 }   // namespace ns_AbstractHeap_GetMemoryStats
 
 // @f4 0x141b1e3f0
-namespace ns_AbstractHeap_ShouldTrySmallBlockPools {
 class MemoryHeap;
 
 bool AbstractHeap_ShouldTrySmallBlockPools(const MemoryHeap*)
 {
     return true;
 }
-}   // namespace ns_AbstractHeap_ShouldTrySmallBlockPools
 
 // @f4 0x141b1e400
 namespace ns_AbstractHeap_GetPageSize {
@@ -425,42 +421,34 @@ void AbstractHeap::BaseFree(void * apPointer)
 }   // namespace ns_AbstractHeap_BaseFree
 
 // @f4 0x141b1eeb0
-namespace ns_AbstractHeap_CreateMorePages {
 class AbstractHeap;
 
 int AbstractHeap_CreateMorePages(const AbstractHeap*)
 {
     return 0;
 }
-}   // namespace ns_AbstractHeap_CreateMorePages
 
 // @f4 0x141b1eec0
-namespace ns_AbstractHeap_CleanExtraPages {
 class AbstractHeap;
 
 int AbstractHeap_CleanExtraPages(const AbstractHeap*)
 {
     return 0;
 }
-}   // namespace ns_AbstractHeap_CleanExtraPages
 
 // @f4 0x141b1eed0
-namespace ns_AbstractHeap_DecommitPages {
 class AbstractHeap;
 
 void AbstractHeap_DecommitPages(AbstractHeap*)
 {
 }
-}   // namespace ns_AbstractHeap_DecommitPages
 
 // @f4 0x141b1eee0
-namespace ns_AbstractHeap_CommitPages {
 class MemoryHeap;
 
 void AbstractHeap_CommitPages(MemoryHeap*)
 {
 }
-}   // namespace ns_AbstractHeap_CommitPages
 
 // @f4 0x141b1eef0
 namespace ns_AbstractHeap_MergeFreeBlocks {
@@ -520,7 +508,6 @@ void AbstractHeap::MergeFreeBlocks(HeapBlock* apFree1, HeapBlock* apFree2)
 }   // namespace ns_AbstractHeap_MergeFreeBlocks
 
 // @f4 0x141b1efb0
-namespace ns_AbstractHeap_TryAndDefragment {
 __int64 AbstractHeap_MergeFreeBlocks(__int64, __int64, __int64);
 void AbstractHeap_CleanEnd(__int64);
 void AbstractHeap_AddBlockToFreeList(__int64, __int64);
@@ -570,7 +557,6 @@ void AbstractHeap_TryAndDefragment(__int64 obj, __int64 obj2)
     }
     AbstractHeap_CleanEnd(obj);
 }
-}   // namespace ns_AbstractHeap_TryAndDefragment
 
 // @f4 0x141b1f110
 namespace ns_AbstractHeap_CleanEnd {
@@ -798,7 +784,6 @@ extern "C" void AbstractHeap_RemoveBlockFromFreeList(Cls_141b1f330* self, Node_1
 }   // namespace ns_AbstractHeap_RemoveBlockFromFreeList
 
 // @f4 0x141b1f3e0
-namespace ns_AbstractHeap_GetLargeFreeTreeForSize {
 // src: reasoned; the index of the highest set bit of the size in KB (rounded up), a size class. Name unknown.
 unsigned long AbstractHeap_GetLargeFreeTreeForSize(unsigned long long size)
 {
@@ -806,7 +791,6 @@ unsigned long AbstractHeap_GetLargeFreeTreeForSize(unsigned long long size)
     _BitScanReverse64(&index, (size + 0x3ff) >> 10);
     return index;
 }
-}   // namespace ns_AbstractHeap_GetLargeFreeTreeForSize
 
 // @f4 0x141b1f400
 namespace ns_AbstractHeap_AllocateAlignImpl {
@@ -847,7 +831,6 @@ void* AbstractHeap::AbstractHeap_AllocateAlignImpl(size_t size, uint32_t alignme
 }   // namespace ns_AbstractHeap_AllocateAlignImpl
 
 // @f4 0x141b1f420
-namespace ns_AbstractHeap_TryAllocateImpl {
 void* AbstractHeap_BaseAllocate(void* heap, void* memory, unsigned long long size, bool flag);
 
 // src: reasoned; AbstractHeap_BaseAllocate with the 32-bit size widened and the flag clear. Name unknown.
@@ -855,7 +838,6 @@ void* AbstractHeap_TryAllocateImpl(void* heap, void* memory, unsigned int size)
 {
     return AbstractHeap_BaseAllocate(heap, memory, size, false);
 }
-}   // namespace ns_AbstractHeap_TryAllocateImpl
 
 // @f4 0x141b1f430
 namespace ns_AbstractHeap_scalar_deleting_dtor {

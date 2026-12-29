@@ -1756,7 +1756,6 @@ Object* BSBTreeFile_PageCache_16_ctor(Object* apThis, unsigned __int64 auiArg1, 
 }   // namespace ns_BSBTreeFile_PageCache_16_ctor
 
 // @f4 0x141b561d0
-namespace ns_BSStringT_wchar_t_1_DynamicMemoryManagementPol_operator_assign {
 void BSStringT_wchar_t_1_DynamicMemoryManagementPol_Set(void*, void*, int);
 
 void* BSStringT_wchar_t_1_DynamicMemoryManagementPol_operator_assign(void* apArg1, void* apArg2)
@@ -1764,7 +1763,6 @@ void* BSStringT_wchar_t_1_DynamicMemoryManagementPol_operator_assign(void* apArg
     BSStringT_wchar_t_1_DynamicMemoryManagementPol_Set(apArg1, apArg2, 0);
     return apArg1;
 }
-}   // namespace ns_BSStringT_wchar_t_1_DynamicMemoryManagementPol_operator_assign
 
 // @f4 0x141b561f0
 namespace ns_BSTSmartPointer_operator_assign_BSFile {
@@ -1923,7 +1921,6 @@ namespace BSFile
 }   // namespace ns_BSFile_PageCache_PhysReadType_scalar_deleting_dtor
 
 // @f4 0x141b56510
-namespace ns_BSBTreeFile_PageCache_16_Acquire {
 uint64_t BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 int64_t BSBTreeFile_PageCache_16_Acquire(int64_t self,uint64_t auiPageIndex,uint64_t aruiDirtyIndex,uint64_t aruiCached,
@@ -1941,7 +1938,6 @@ int64_t BSBTreeFile_PageCache_16_Acquire(int64_t self,uint64_t auiPageIndex,uint
   }
   return 0;
 }
-}   // namespace ns_BSBTreeFile_PageCache_16_Acquire
 
 // @f4 0x141b56580
 namespace ns_DynamicMemoryManagementPol_wchar_t_1_Allocate {

@@ -55,11 +55,9 @@ void cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockPNT() {
 }   // namespace ns_cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockPNT
 
 // @f4 0x141e061d0
-namespace ns_cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockPNTB {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockPNTB() {
 }
-}   // namespace ns_cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockPNTB
 
 // @f4 0x141e061e0
 namespace ns_cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockUnpackedP {
@@ -193,7 +191,6 @@ void init_hclBoneSpaceDeformerClass()
 }   // namespace ns_init_hclBoneSpaceDeformerClass
 
 // @f4 0x142b108a0
-namespace ns_init_hclBoneSpaceDeformerFourBlendEntryBlockClass {
 extern unsigned char hclBoneSpaceDeformer_FourBlendEntryBlockClass_Members[];
 extern unsigned char hclBoneSpaceDeformerFourBlendEntryBlockClass[];
 
@@ -203,7 +200,6 @@ void init_hclBoneSpaceDeformerFourBlendEntryBlockClass()
 {
     hkClass_ctor(hclBoneSpaceDeformerFourBlendEntryBlockClass, "hclBoneSpaceDeformerFourBlendEntryBlock", 0, 48, 0, 0, 0, 0, hclBoneSpaceDeformer_FourBlendEntryBlockClass_Members, 3, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hclBoneSpaceDeformerFourBlendEntryBlockClass
 
 // @f4 0x142b10910
 namespace ns_init_hclBoneSpaceDeformerLocalBlockPClass {
@@ -345,7 +341,6 @@ void init_hclBoneSpaceDeformerLocalBlockUnpackedPNTClass()
 }   // namespace ns_init_hclBoneSpaceDeformerLocalBlockUnpackedPNTClass
 
 // @f4 0x142b10c10
-namespace ns_init_hclBoneSpaceDeformerOneBlendEntryBlockClass {
 extern unsigned char hclBoneSpaceDeformer_OneBlendEntryBlockClass_Members[];
 extern unsigned char hclBoneSpaceDeformerOneBlendEntryBlockClass[];
 
@@ -355,7 +350,6 @@ void init_hclBoneSpaceDeformerOneBlendEntryBlockClass()
 {
     hkClass_ctor(hclBoneSpaceDeformerOneBlendEntryBlockClass, "hclBoneSpaceDeformerOneBlendEntryBlock", 0, 64, 0, 0, 0, 0, hclBoneSpaceDeformer_OneBlendEntryBlockClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclBoneSpaceDeformerOneBlendEntryBlockClass
 
 // @f4 0x142b10c70
 namespace ns_init_hclBoneSpaceDeformerThreeBlendEntryBlockClass {

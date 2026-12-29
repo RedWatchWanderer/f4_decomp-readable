@@ -5,7 +5,6 @@
 #include "shared/VtableObject.h"
 
 // @f4 0x14015aed0
-namespace ns_TESIcon_ctor {
 extern char TESIcon_vftable;
 
 void TESTexture_ctor(VtableObject* object);
@@ -17,10 +16,8 @@ VtableObject* TESIcon_ctor(VtableObject* object)
     object->vtable = &TESIcon_vftable;
     return object;
 }
-}   // namespace ns_TESIcon_ctor
 
 // @f4 0x14015af00
-namespace ns_TESIcon_GetDefaultPath {
 class TESIcon;
 
 // src: TESIcon vtable slot 9 and its default texture directory literal.
@@ -28,10 +25,8 @@ const char* GetIconDefaultPath(const TESIcon*)
 {
     return "Textures";
 }
-}   // namespace ns_TESIcon_GetDefaultPath
 
 // @f4 0x14015af10
-namespace ns_TESIcon_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -52,4 +47,3 @@ void* TESIcon_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_TESIcon_scalar_deleting_dtor

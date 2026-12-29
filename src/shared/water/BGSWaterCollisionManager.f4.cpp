@@ -1280,36 +1280,26 @@ unsigned int WaterCollisionCleanup::operator()(RefInWater* apRefInWater) const
 }   // namespace ns_BGSWaterCollisionManager_lambda_7caa45bb_operator_call
 
 // @f4 0x142bbf5b0
-namespace ns_atexit_fFloatingObjectBobbingForceMultiplier {
 // src: PC_PDB_2019 0x142a682f0: fFloatingObjectBobbingForceMultiplier. One definition, two functions: its dynamic initializer 0x142a682f0 and its atexit
 // destructor 0x142bbf5b0.
 SettingT<INISettingCollection> fFloatingObjectBobbingForceMultiplier("fFloatingObjectBobbingForceMultiplier:Havok", 0.1f);
-}   // namespace ns_atexit_fFloatingObjectBobbingForceMultiplier
 
 // @f4 0x142bbf5f0
-namespace ns_atexit_fFloatingObjectClampOffsetForceDistanceFromCenter {
 // src: PC_PDB_2019 0x142a68360: fFloatingObjectClampOffsetForceDistanceFromCenter. One definition, two functions: its dynamic initializer 0x142a68360 and its atexit
 // destructor 0x142bbf5f0.
 SettingT<INISettingCollection> fFloatingObjectClampOffsetForceDistanceFromCenter("fFloatingObjectClampOffsetForceDistanceFromCenter:Havok", 0.1f);
-}   // namespace ns_atexit_fFloatingObjectClampOffsetForceDistanceFromCenter
 
 // @f4 0x142bbf630
-namespace ns_atexit_fFloatingObjectFlattenedPrecisionMod {
 // src: PC_PDB_2019 0x142a683d0: fFloatingObjectFlattenedPrecisionMod. One definition, two functions: its dynamic initializer 0x142a683d0 and its atexit
 // destructor 0x142bbf630.
 SettingT<INISettingCollection> fFloatingObjectFlattenedPrecisionMod("fFloatingObjectFlattenedPrecisionMod:Havok", 0.01f);
-}   // namespace ns_atexit_fFloatingObjectFlattenedPrecisionMod
 
 // @f4 0x142bbf670
-namespace ns_atexit_fFloatingObjectStartBobAtSubmergedPercent {
 // src: PC_PDB_2019 0x142a68440: fFloatingObjectStartBobAtSubmergedPercent. One definition, two functions: its dynamic initializer 0x142a68440 and its atexit
 // destructor 0x142bbf670.
 SettingT<INISettingCollection> fFloatingObjectStartBobAtSubmergedPercent("fFloatingObjectStartBobAtSubmergedPercent:Havok", 0.25f);
-}   // namespace ns_atexit_fFloatingObjectStartBobAtSubmergedPercent
 
 // @f4 0x142bbf6b0
-namespace ns_atexit_fWaterGravityFactor {
 // src: PC_PDB_2019 0x142a68510: fWaterGravityFactor. One definition, two functions: its dynamic initializer 0x142a68510 and its atexit
 // destructor 0x142bbf6b0.
 SettingT<INISettingCollection> fWaterGravityFactor("fWaterGravityFactor:Havok", 0.1f);
-}   // namespace ns_atexit_fWaterGravityFactor

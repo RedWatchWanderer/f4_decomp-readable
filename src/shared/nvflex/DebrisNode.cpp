@@ -149,7 +149,6 @@ namespace NVFlex
 }   // namespace ns_NVFlex_DebrisNode_AttachRigidBody
 
 // @f4 0x140265d90
-namespace ns_NVFlex_DebrisNode_DetachRigidBody {
 uint64_t NVFlex_DebrisInstanceManager_RemoveDebrisInstance(uint64_t);
 uint64_t TaskQueueInterface_QueueNodeDetach(uint64_t, uint64_t);
 
@@ -164,7 +163,6 @@ void NVFlex_DebrisNode_DetachRigidBody(uint64_t self, uint64_t node)
         TaskQueueInterface_QueueNodeDetach(value251, node);
     }
 }
-}   // namespace ns_NVFlex_DebrisNode_DetachRigidBody
 
 // @f4 0x140265de0
 namespace ns_DebrisNode_lambda_e306b361_operator_call {
@@ -405,7 +403,6 @@ template BSVisitControl TraverseScenegraphGeometries<DebrisGeometryVisitor>(NiAV
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_16cc9d12
 
 // @f4 0x1402660a0
-namespace ns_NVFlex_DebrisNode_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void NVFlex_DebrisNode_dtor(void*, int);
@@ -425,7 +422,6 @@ void* NVFlex_DebrisNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NVFlex_DebrisNode_scalar_deleting_dtor
 
 // @f4 0x140266110
 namespace ns_NVFlex_DebrisNode_GetRTTI {
@@ -442,14 +438,12 @@ extern "C" const NiRTTI* NVFlex_DebrisNode_GetRTTI(const NiObject*)
 }   // namespace ns_NVFlex_DebrisNode_GetRTTI
 
 // @f4 0x140266120
-namespace ns_BSTSingletonSDM_QInstance_NVFlex {
 extern void* BSTSingletonSDMBase_pinstanceS_NVFlex;
 
 void* BSTSingletonSDM_QInstance_NVFlex()
 {
     return BSTSingletonSDMBase_pinstanceS_NVFlex;
 }
-}   // namespace ns_BSTSingletonSDM_QInstance_NVFlex
 
 // @f4 0x140266130
 namespace ns_BSTSingletonSDMBase_QInstance_NVFlex {
@@ -491,14 +485,12 @@ void Object::NiPointer_NVFlex_DebrisInstanceManager_Release(Inner* a_object)
 }   // namespace ns_NiPointer_NVFlex_DebrisInstanceManager_Release
 
 // @f4 0x1429bd590
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisNode {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisNode;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisNode(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisNode);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisNode
 
 // @f4 0x1429bd5a0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisNode {
@@ -511,7 +503,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisNode(void
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisNode
 
 // @f4 0x1429bd5b0
-namespace ns_init_NVFlex_DebrisNode_ms_RTTI {
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t NVFlex_DebrisNode_ms_RTTI;
@@ -523,7 +514,6 @@ void RegisterType_DebrisNode()
 {
     NiRTTI_ctor(&NVFlex_DebrisNode_ms_RTTI, "DebrisNode", &BSNiNode_ms_RTTI);
 }
-}   // namespace ns_init_NVFlex_DebrisNode_ms_RTTI
 
 // @f4 0x142b60cd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisNode {
@@ -535,10 +525,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Debri
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisNode
 
 // @f4 0x142b60ce0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisNode {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisNode()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisNode

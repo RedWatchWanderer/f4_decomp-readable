@@ -9,7 +9,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x141b16930
-namespace ns_BSCoreUtils_StackTrace_SetCaptureDepth {
 extern unsigned int BSCoreUtils_StackTrace_uiFramesS;
 
 // src: reasoned; stores the value, capped at 64. Name unknown.
@@ -17,4 +16,3 @@ void BSCoreUtils_StackTrace_SetCaptureDepth(unsigned int value)
 {
     BSCoreUtils_StackTrace_uiFramesS = value < 0x40 ? value : 0x40;
 }
-}   // namespace ns_BSCoreUtils_StackTrace_SetCaptureDepth

@@ -1850,7 +1850,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPlannerAgentWar
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPlannerAgentWarp
 
 // @f4 0x142aafba0
-namespace ns_init_Movement_Constants_fSmallAngleS_MovementPlannerAgentWarp {
 extern float DEG_1_MovementPlannerAgentWarp;
 extern float fSmallAngleS_MovementPlannerAgentWarp;
 
@@ -1858,7 +1857,6 @@ void init_Movement_Constants_fSmallAngleS_MovementPlannerAgentWarp()
 {
     fSmallAngleS_MovementPlannerAgentWarp = DEG_1_MovementPlannerAgentWarp;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementPlannerAgentWarp
 
 // @f4 0x142aafbc0
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementPlannerAgentWarp {
@@ -2094,7 +2092,6 @@ void DestroyINISetting_fWarpRequestActorRadius_Pathfinding()
 }   // namespace ns_atexit_fWarpRequestActorRadiusSC
 
 // @f4 0x142be56d0
-namespace ns_atexit_iWarpMaxPathFailureCountSC {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2111,7 +2108,6 @@ void DestroyINISetting_iWarpMaxPathFailureCount_Pathfinding()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&iWarpMaxPathFailureCountSC));
 	Setting_dtor(&iWarpMaxPathFailureCountSC);
 }
-}   // namespace ns_atexit_iWarpMaxPathFailureCountSC
 
 // @f4 0x142be5710
 namespace ns_atexit_MovementPlannerAgentWarp_QClassAgentType_typeString {

@@ -978,7 +978,6 @@ void init_sAimModelFactory()
 }   // namespace ns_init_sAimModelFactory
 
 // @f4 0x142b627b0
-namespace ns_atexit_sAimModelFactory {
 // Global singleton storage and its vftable.  src: RTTI / vtable in the executable
 extern "C" {
     extern unsigned char ConcreteFormFactory_BGSAimModel_141_vftable[];
@@ -993,4 +992,3 @@ void atexit_sAimModelFactory()
     IFormFactory_UnregisterFormFactory(0x8d);
     IFormFactory_dtor(&sAimModelFactory);
 }
-}   // namespace ns_atexit_sAimModelFactory

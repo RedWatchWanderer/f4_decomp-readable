@@ -20,7 +20,6 @@
 #include "MemoryManager.h"
 
 // @f4 0x1406a6b70
-namespace ns_BGSPackageDataList_ctor {
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And10And12(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -29,10 +28,8 @@ uint8_t* InitializeFields0And8And10And12(uint8_t* fields) {
     fields[18] = 0;
     return fields;
 }
-}   // namespace ns_BGSPackageDataList_ctor
 
 // @f4 0x1406a6b90
-namespace ns_BGSPackageDataList_dtor {
 void BGSPackageDataList_DeleteData();
 
 void BGSPackageDataList_dtor(void)
@@ -40,7 +37,6 @@ void BGSPackageDataList_dtor(void)
     BGSPackageDataList_DeleteData();
     return;
 }
-}   // namespace ns_BGSPackageDataList_dtor
 
 // @f4 0x1406a6f30
 namespace ns_BGSPackageDataList_InitItems {
@@ -1638,7 +1634,6 @@ void NamedTable::BSTScatterTableBase_dtor_IPackageData() {
 }   // namespace ns_BSTScatterTableBase_dtor_IPackageData
 
 // @f4 0x1406a89d0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_IPackageData {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1659,7 +1654,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_IPackageData(void* apArg1, int a
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_IPackageData
 
 // @f4 0x1406a8a30
 namespace ns_BGSPackageDataNameMap_NameMapData_scalar_deleting_dtor {
@@ -1953,7 +1947,6 @@ void BSTArray<BGSPackageDataNameMap::NameMapData, BSTArrayHeapAllocator>::Constr
 }   // namespace ns_BSTArray_ConstructDefaultItems_BGSPackageDataNameMap
 
 // @f4 0x1406a8da0
-namespace ns_BSTCreateFactoryManager_BSFixedString_IPackageData_256_Create {
 class BSFixedString;
 class FactoryManager;
 
@@ -1969,7 +1962,6 @@ void* CreateByName(const BSFixedString& name)
         result = creator->Create();
     return result;
 }
-}   // namespace ns_BSTCreateFactoryManager_BSFixedString_IPackageData_256_Create
 
 // @f4 0x1406a8e10
 namespace ns_BSTArray_DestructItems_BGSPackageDataNameMap {
@@ -2158,7 +2150,6 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& key)
 }   // namespace ns_BSTFactoryManager_GetFactory_IPackageData
 
 // @f4 0x1406a9030
-namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_InitialReserve {
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -2167,7 +2158,6 @@ void BSTArray_IPackageData_BSScrapArrayAllocator_InitialReserve(void* self, uint
     DispatchView view = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, self };
     BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, index, 8);
 }
-}   // namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_InitialReserve
 
 // @f4 0x1406a9070
 namespace ns_BSTArray_MoveItems_BGSPackageDataNameMap {
@@ -2186,12 +2176,10 @@ void BGSPackageDataNameMap_NameMapDataArray::MoveItems(uint32_t destIndex, uint3
 }   // namespace ns_BSTArray_MoveItems_BGSPackageDataNameMap
 
 // @f4 0x1406a90a0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_IPackageData {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_IPackageData()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_IPackageData
 
 // @f4 0x1406a90b0
 namespace ns_BSTSingletonImplicit_QInstance_IPackageData {
@@ -2362,11 +2350,9 @@ void Array::BSTArray_SetAllocSize_BGSPackageDataNameMap(uint32_t count)
 }   // namespace ns_BSTArray_SetAllocSize_BGSPackageDataNameMap
 
 // @f4 0x142bb8420
-namespace ns_atexit_BSTSingletonImplicit_instance_IPackageData {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char instance_at_8_BGSNamedPackageData;
 void BSTScatterTableBase_dtor_IPackageData(void *object);
 
 void atexit_BSTSingletonImplicit_instance_IPackageData() { BSTScatterTableBase_dtor_IPackageData(&instance_at_8_BGSNamedPackageData); }
-}   // namespace ns_atexit_BSTSingletonImplicit_instance_IPackageData

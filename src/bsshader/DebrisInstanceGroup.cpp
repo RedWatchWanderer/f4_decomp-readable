@@ -2099,7 +2099,6 @@ void* std_Func_base_scalar_deleting_dtor_DebrisInstanceNode(void** self, uint32_
 }   // namespace ns_std_Func_base_scalar_deleting_dtor_DebrisInstanceNode
 
 // @f4 0x142838810
-namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_0130c5f5 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2122,7 +2121,6 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_0130c5f5(void** self, uint32_t f
     }
     return self;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_0130c5f5
 
 // @f4 0x142838860
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_0f372fe2 {
@@ -3462,11 +3460,9 @@ void* std_Callable_base_lambda_2e935399_0_Get_DebrisInstanceGroup(void* self) {
 }   // namespace ns_std_Callable_base_lambda_2e935399_0_Get_DebrisInstanceGroup
 
 // @f4 0x1428396e0
-namespace ns_std_Callable_base_lambda_2e935399_0_Get_DebrisInstanceGroup_2 {
 void* std_Callable_base_lambda_2e935399_0_Get_DebrisInstanceGroup_2(void* self) {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_2e935399_0_Get_DebrisInstanceGroup_2
 
 // @f4 0x1428396f0
 namespace ns_std_Callable_base_lambda_2f6d6b02_0_Get_DebrisInstanceGroup {
@@ -4070,7 +4066,6 @@ void* std_Func_impl_Target_type_lambda_8e243b3f()
 }   // namespace ns_std_Func_impl_Target_type_lambda_8e243b3f
 
 // @f4 0x142839cb0
-namespace ns_std_Func_impl_Target_type_lambda_caa16e10 {
 // src: reasoned name
 
 extern unsigned char lambda_caa16e10_RTTI_Type_Descriptor[];
@@ -4079,7 +4074,6 @@ void* std_Func_impl_Target_type_lambda_caa16e10()
 {
     return lambda_caa16e10_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_lambda_caa16e10
 
 // @f4 0x142839cc0
 namespace ns_std_Func_impl_Target_type_lambda_cc5f5a55 {

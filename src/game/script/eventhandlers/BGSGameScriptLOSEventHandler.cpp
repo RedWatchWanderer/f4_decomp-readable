@@ -1585,7 +1585,6 @@ uint32_t BGSGameScriptLOSEventHandler_lambda_2dc86873_operator_call(uint64_t sel
 }   // namespace ns_BGSGameScriptLOSEventHandler_lambda_2dc86873_operator_call
 
 // @f4 0x141332c10
-namespace ns_BGSGameScriptLOSEventHandler_lambda_5d1cd3e5_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -1604,7 +1603,6 @@ bool BGSGameScriptLOSEventHandler_lambda_5d1cd3e5_operator_call(HandleOwner* own
     }
     return false;
 }
-}   // namespace ns_BGSGameScriptLOSEventHandler_lambda_5d1cd3e5_operator_call
 
 // @f4 0x141332c90
 namespace ns_BGSGameScriptLOSEventHandler_lambda_8a37982f_operator_call {
@@ -3007,7 +3005,6 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_148b56cf_dtor(void* object)
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_148b56cf_dtor
 
 // @f4 0x141334be0
-namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_30da130d_dtor {
 void BSFixedString_dtor(void* object);
 void BSScript_ICachedErrorMessage_dtor(void* object);
 
@@ -3016,7 +3013,6 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_30da130d_dtor(void* object)
     BSFixedString_dtor(static_cast<unsigned char*>(object) + 0x10);
     BSScript_ICachedErrorMessage_dtor(object);
 }
-}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_30da130d_dtor
 
 // @f4 0x141334c00
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4713f507_dtor {
@@ -3667,7 +3663,6 @@ void* GameScript_Internal_LOSDirectEventData_scalar_deleting_dtor(Object* apArg1
 }   // namespace ns_GameScript_Internal_LOSDirectEventData_scalar_deleting_dtor
 
 // @f4 0x141335440
-namespace ns_GameScript_Internal_LOSEventData_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void GameScript_Internal_LOSEventData_dtor(void*, int);
@@ -3687,7 +3682,6 @@ void* GameScript_Internal_LOSEventData_scalar_deleting_dtor(void* apArg1, int ap
     }
     return apArg1;
 }
-}   // namespace ns_GameScript_Internal_LOSEventData_scalar_deleting_dtor
 
 // @f4 0x1413354a0
 namespace ns_GameScript_LOSEventHandler_scalar_deleting_dtor {
@@ -4751,12 +4745,10 @@ void* std_Callable_base_lambda_ec6ecb62_0_Get_BGSGameScriptLOSEventHandler(void*
 }   // namespace ns_std_Callable_base_lambda_ec6ecb62_0_Get_BGSGameScriptLOSEventHandler
 
 // @f4 0x141336160
-namespace ns_std_Callable_base_lambda_ec6ecb62_0_Get_BGSGameScriptLOSEventHandler_2 {
 void* std_Callable_base_lambda_ec6ecb62_0_Get_BGSGameScriptLOSEventHandler_2(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_ec6ecb62_0_Get_BGSGameScriptLOSEventHandler_2
 
 // @f4 0x141336170
 namespace ns_std_Func_impl_Get_lambda_5016f41b {
@@ -5079,7 +5071,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGam
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptLOSEventHandler
 
 // @f4 0x142ad3980
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSGameScriptLOSEventHandler {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -5087,7 +5078,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSGameScriptLOSEventHandler
 
 // @f4 0x142ad3990
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptLOSEventHandler {
@@ -5166,7 +5156,6 @@ void init_bhkConvert_fBS2HkScaleSC_BGSGameScriptLOSEventHandler()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSGameScriptLOSEventHandler
 
 // @f4 0x142ad3a30
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSGameScriptLOSEventHandler {
 extern float DEG_15_BGSGameScriptLOSEventHandler;
 extern float fMaxAngleToConsiderForwardC_BGSGameScriptLOSEventHandler;
 
@@ -5174,7 +5163,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSGameScriptLOSEventHa
 {
     fMaxAngleToConsiderForwardC_BGSGameScriptLOSEventHandler = DEG_15_BGSGameScriptLOSEventHandler;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSGameScriptLOSEventHandler
 
 // @f4 0x142ad3a50
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSGameScriptLOSEventHandler {
@@ -5278,7 +5266,6 @@ void init_BSScript_Constants_sSelfVarNameC_BGSGameScriptLOSEventHandler()
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptLOSEventHandler
 
 // @f4 0x142ad3b80
-namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptLOSEventHandler {
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSGameScriptLOSEventHandler;
 
@@ -5291,7 +5278,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptLOSEventHandler()
     BSFixedString_ctor_char(&sStateVarNameC_BGSGameScriptLOSEventHandler, "::State");
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptLOSEventHandler);
 }
-}   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptLOSEventHandler
 
 // @f4 0x142ad3bb0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptLOSEventHandler {
@@ -5395,13 +5381,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScrip
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptLOSEventHandler
 
 // @f4 0x142bf76e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptLOSEventHandler {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptLOSEventHandler()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptLOSEventHandler
 
 // @f4 0x142bf76f0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptLOSEventHandler {
@@ -5488,7 +5472,6 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptLOSEven
 }   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptLOSEventHandler
 
 // @f4 0x142bf7760
-namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSGameScriptLOSEventHandler {
 class BSFixedString;
 extern BSFixedString sUserFlagConditional_BGSGameScriptLOSEventHandler;
 void BSFixedString_dtor(BSFixedString* string);
@@ -5498,4 +5481,3 @@ void atexit_ScriptShared_sUserFlagConditional_BGSGameScriptLOSEventHandler()
 {
     BSFixedString_dtor(&sUserFlagConditional_BGSGameScriptLOSEventHandler);
 }
-}   // namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSGameScriptLOSEventHandler

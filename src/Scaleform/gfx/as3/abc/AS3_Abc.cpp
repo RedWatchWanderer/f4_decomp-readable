@@ -4099,7 +4099,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_NamespaceInfo
 
 // @f4 0x1421aacc0
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_NamespaceSetInfo {
 extern "C" void Scaleform_ArrayDataBase_Reserve_NamespaceSetInfo(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -4112,7 +4111,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
     }
     self->size = newSize;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_NamespaceSetInfo
 
 // @f4 0x1421aad20
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_StringView {

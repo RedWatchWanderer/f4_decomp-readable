@@ -249,7 +249,6 @@ void NiSphereTriIntersector::ComputeContactInformation(const NiPoint3& kV0, cons
 }   // namespace ns_NiSphereTriIntersector_ComputeContactInformation
 
 // @f4 0x141c02ae0
-namespace ns_NiSphereTriIntersector_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -272,4 +271,3 @@ void* ScalarDeletingDestructor(NiSphereTriIntersector* object, unsigned int flag
     }
     return object;
 }
-}   // namespace ns_NiSphereTriIntersector_scalar_deleting_dtor

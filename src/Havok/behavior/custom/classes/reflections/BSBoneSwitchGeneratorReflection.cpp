@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 // @f4 0x141df0aa0
-namespace ns_finishLoadedObjectBSBoneSwitchGenerator {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSBoneSwitchGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -14,7 +13,6 @@ void finishLoadedObjectBSBoneSwitchGenerator(void* apThis)
 	if (apThis)
 		BSBoneSwitchGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSBoneSwitchGenerator
 
 // @f4 0x141df0ac0
 namespace ns_cleanupLoadedObjectBSBoneSwitchGenerator {
@@ -53,7 +51,6 @@ void* getVtableBSBoneSwitchGenerator()
 }   // namespace ns_getVtableBSBoneSwitchGenerator
 
 // @f4 0x142b063c0
-namespace ns_init_BSBoneSwitchGeneratorClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -71,10 +68,8 @@ void init_BSBoneSwitchGeneratorClass()
     hkClass_ctor(BSBoneSwitchGeneratorClass, "BSBoneSwitchGenerator", hkbGeneratorClass, 0xb0,
                   0, 0, 0, 0, BSBoneSwitchGeneratorClass_Members, 2, 0, 0, 0, 1);
 }
-}   // namespace ns_init_BSBoneSwitchGeneratorClass
 
 // @f4 0x142b06430
-namespace ns_init_BSBoneSwitchGeneratorTypeInfo {
 extern const void* BSBoneSwitchGeneratorTypeInfo;
 extern const void* BSBoneSwitchGeneratorTypeInfo_m_scopedName;
 extern void (*BSBoneSwitchGeneratorTypeInfo_m_finishLoadedObjectFunction)();
@@ -97,4 +92,3 @@ void init_BSBoneSwitchGeneratorTypeInfo()
 	BSBoneSwitchGeneratorTypeInfo_m_vtable = pResult;
 	BSBoneSwitchGeneratorTypeInfo_m_size = 0xb0;
 }
-}   // namespace ns_init_BSBoneSwitchGeneratorTypeInfo

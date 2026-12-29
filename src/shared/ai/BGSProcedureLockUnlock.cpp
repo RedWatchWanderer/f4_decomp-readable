@@ -2505,7 +2505,6 @@ const BSFixedString& BGSProcedureTyped<BGSProcedureBase, kProcedureUnlockParamTy
 }   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureUnlockParamTypes_QType
 
 // @f4 0x1406ea0c0
-namespace ns_BGSTypedItem_QType_BGSProcedureLockUnlockExecState {
 class BSFixedString;
 extern BSFixedString BGSTypedItem_TypeName_BGSProcedureLockUnlockExecState;
 
@@ -2525,7 +2524,6 @@ const BSFixedString& BGSTypedItem<BGSProcedureLockUnlockExecState, IProcedureTre
 {
     return BGSTypedItem_TypeName_BGSProcedureLockUnlockExecState;
 }
-}   // namespace ns_BGSTypedItem_QType_BGSProcedureLockUnlockExecState
 
 // @f4 0x1406ea0d0
 namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureLockParamTypes_QTypeS {
@@ -2947,7 +2945,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureLockUnlock
 
 // @f4 0x142a5d750
-namespace ns_init_Movement_Constants_fSmallAngleS_BGSProcedureLockUnlock {
 extern float DEG_1_BGSProcedureLockUnlock;
 extern float fSmallAngleS_BGSProcedureLockUnlock;
 
@@ -2955,7 +2952,6 @@ void init_Movement_Constants_fSmallAngleS_BGSProcedureLockUnlock()
 {
     fSmallAngleS_BGSProcedureLockUnlock = DEG_1_BGSProcedureLockUnlock;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSProcedureLockUnlock
 
 // @f4 0x142a5d770
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSProcedureLockUnlock {

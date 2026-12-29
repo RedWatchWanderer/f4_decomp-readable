@@ -9,7 +9,6 @@
 #include "fields/hclOutputConvertOperator.h"
 
 // @f4 0x141ec0f70
-namespace ns_hclOutputConvertOperator_ctor_hclOutputConvertOperatorCpu {
 // src: PC_PDB_2019 0x141ec0f70 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t hclOperator_vftable[];
@@ -29,7 +28,6 @@ uint64_t hclOutputConvertOperator_ctor(uint8_t* self)
     hkStringPtr_operator_assign_char((self + 0x10), str_Convert_Output_Operator);
     return (uint64_t)self;
 }
-}   // namespace ns_hclOutputConvertOperator_ctor_hclOutputConvertOperatorCpu
 
 // @f4 0x141ec0fe0
 namespace ns_hclOutputConvertOperator_dtor {
@@ -57,14 +55,12 @@ void hclOutputConvertOperator_dtor(Object* apThis)
 }   // namespace ns_hclOutputConvertOperator_dtor
 
 // @f4 0x141ec1020
-namespace ns_hclOutputConvertOperator_spuElfsSupported {
 class hclOutputConvertOperator;
 
 unsigned int hclOutputConvertOperator_spuElfsSupported(const hclOutputConvertOperator*)
 {
     return 1u;
 }
-}   // namespace ns_hclOutputConvertOperator_spuElfsSupported
 
 // @f4 0x141ec1030
 namespace ns_hclOutputConvertOperator_spuSupported {
@@ -108,24 +104,20 @@ hkBool hclInputConvertOperator::hclOutputConvertOperator_spuSupported() const {
 }   // namespace ns_hclOutputConvertOperator_spuSupported
 
 // @f4 0x141ec1080
-namespace ns_hclOutputConvertOperator_getBufferUsage {
 class hclOutputConvertOperator;
 
 // src: RTTI (slot 7 of hclOutputConvertOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void hclOutputConvertOperator_getBufferUsage(hclOutputConvertOperator* object)
 {
 }
-}   // namespace ns_hclOutputConvertOperator_getBufferUsage
 
 // @f4 0x141ec1090
-namespace ns_hclOutputConvertOperator_getTransformSetUsage {
 class hclOutputConvertOperator;
 
 // src: RTTI (slot 8 of hclOutputConvertOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void hclOutputConvertOperator_getTransformSetUsage(hclOutputConvertOperator* object)
 {
 }
-}   // namespace ns_hclOutputConvertOperator_getTransformSetUsage
 
 // @f4 0x141ec10a0
 namespace ns_hclOutputConvertOperator_executeCpu {

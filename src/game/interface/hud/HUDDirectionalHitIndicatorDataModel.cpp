@@ -3869,7 +3869,6 @@ float init_bhkConvert_fBS2HkScaleSC_HUDDirectionalHitIndicatorDataModel()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDDirectionalHitIndicatorDataModel
 
 // @f4 0x142a799b0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDDirectionalHitIndicatorDataModel {
 extern float DEG_15_HUDDirectionalHitIndicatorDataModel;
 extern float fMaxAngleToConsiderForwardC_HUDDirectionalHitIndicatorDataModel;
 
@@ -3877,7 +3876,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDDirectionalHitIndica
 {
     fMaxAngleToConsiderForwardC_HUDDirectionalHitIndicatorDataModel = DEG_15_HUDDirectionalHitIndicatorDataModel;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDDirectionalHitIndicatorDataModel
 
 // @f4 0x142a799d0
 namespace ns_init_Movement_Constants_fSmallAngleS_HUDDirectionalHitIndicatorDataModel {

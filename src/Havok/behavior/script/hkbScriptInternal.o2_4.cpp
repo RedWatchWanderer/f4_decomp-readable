@@ -4337,7 +4337,6 @@ int hkbInternal_hks_HksDynamicVector_hkbInternal_hks_Method_8_2_push(int64_t sel
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_hkbInternal_hks_Method_8_2_push
 
 // @f4 0x141a5c2e0
-namespace ns_hkbInternal_hks_HksDynamicVector_push_Preprocessor {
 extern void hkbInternal_hks_HksDynamicVector_increment_Action(void);
 
 int hkbInternal_hks_HksDynamicVector_push_Preprocessor(int64_t self,uint64_t *obj)
@@ -4354,7 +4353,6 @@ int hkbInternal_hks_HksDynamicVector_push_Preprocessor(int64_t self,uint64_t *ob
   hkbInternal_hks_HksDynamicVector_increment_Action();
   return *(int *)(self + 0x640) + -1;
 }
-}   // namespace ns_hkbInternal_hks_HksDynamicVector_push_Preprocessor
 
 // @f4 0x141a5c340
 namespace ns_hkbInternal_hks_HksDynamicVector_hkbInternal_HksObject_32_2_push {

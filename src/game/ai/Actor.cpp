@@ -94,7 +94,6 @@ bool Actor_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject
 }   // namespace ns_Actor_lambda_3917b636_operator_call
 
 // @f4 0x140d6d980
-namespace ns_Actor_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -111,7 +110,6 @@ bool Actor_lambda_4b841932_operator_call(void* context, ManagedObject* const& ob
     }
     return true;
 }
-}   // namespace ns_Actor_lambda_4b841932_operator_call
 
 // @f4 0x140d6d9d0
 namespace ns_ActorItemEquipped_RegisterSink {
@@ -128,7 +126,6 @@ void ActorItemEquipped_RegisterSink(ObjectReference* reference)
 }   // namespace ns_ActorItemEquipped_RegisterSink
 
 // @f4 0x140d6da00
-namespace ns_ActorItemEquipped_UnregisterSink {
 struct Object;
 struct Owner;
 Owner* ActorItemEquipped_QEventSource(Object* object);
@@ -139,7 +136,6 @@ void ActorItemEquipped_UnregisterSink(Object* object)
 {
     BSTEventSource_ActorItemEquipped_Event_UnregisterSink(ActorItemEquipped_QEventSource(object), object);
 }
-}   // namespace ns_ActorItemEquipped_UnregisterSink
 
 // @f4 0x140d6da30
 namespace ns_ActorKill_RegisterSink {
@@ -156,7 +152,6 @@ void ActorKill_RegisterSink(Object* object)
 }   // namespace ns_ActorKill_RegisterSink
 
 // @f4 0x140d6da60
-namespace ns_ActorKill_UnregisterSink {
 struct Object;
 struct Owner;
 Owner* ActorKill_QEventSource(Object* object);
@@ -167,7 +162,6 @@ void ActorKill_UnregisterSink(Object* object)
 {
     BSTEventSource_ActorKill_Event_UnregisterSink(ActorKill_QEventSource(object), object);
 }
-}   // namespace ns_ActorKill_UnregisterSink
 
 // @f4 0x140d6da90
 namespace ns_AssaultCrime_RegisterSink {
@@ -184,7 +178,6 @@ void AssaultCrime_RegisterSink(Object* object)
 }   // namespace ns_AssaultCrime_RegisterSink
 
 // @f4 0x140d6dac0
-namespace ns_AssaultCrime_UnregisterSink {
 struct Object;
 struct Owner;
 Owner* AssaultCrime_QEventSource(Object* object);
@@ -195,7 +188,6 @@ void AssaultCrime_UnregisterSink(Object* object)
 {
     BSTEventSource_AssaultCrime_Event_UnregisterSink(AssaultCrime_QEventSource(object), object);
 }
-}   // namespace ns_AssaultCrime_UnregisterSink
 
 // @f4 0x140d6daf0
 namespace ns_MurderCrime_RegisterSink {
@@ -212,7 +204,6 @@ void MurderCrime_RegisterSink(Object* object)
 }   // namespace ns_MurderCrime_RegisterSink
 
 // @f4 0x140d6db20
-namespace ns_MurderCrime_UnregisterSink {
 struct Object;
 struct Owner;
 Owner* MurderCrime_QEventSource(Object* object);
@@ -223,7 +214,6 @@ void MurderCrime_UnregisterSink(Object* object)
 {
     BSTEventSource_MurderCrime_Event_UnregisterSink(MurderCrime_QEventSource(object), object);
 }
-}   // namespace ns_MurderCrime_UnregisterSink
 
 // @f4 0x140d6db50
 namespace ns_GrandTheftHorse_RegisterSink {
@@ -240,7 +230,6 @@ void GrandTheftHorse_RegisterSink(Object* object)
 }   // namespace ns_GrandTheftHorse_RegisterSink
 
 // @f4 0x140d6db80
-namespace ns_GrandTheftHorse_UnregisterSink {
 struct Object;
 struct Owner;
 Owner* GrandTheftHorse_QEventSource(Object* object);
@@ -251,7 +240,6 @@ void GrandTheftHorse_UnregisterSink(Object* object)
 {
     BSTEventSource_GrandTheftHorse_Event_UnregisterSink(GrandTheftHorse_QEventSource(object), object);
 }
-}   // namespace ns_GrandTheftHorse_UnregisterSink
 
 // @f4 0x140d6dbb0
 namespace ns_DisarmedEvent_RegisterSink {
@@ -268,7 +256,6 @@ void DisarmedEvent_RegisterSink(Object* object)
 }   // namespace ns_DisarmedEvent_RegisterSink
 
 // @f4 0x140d6dbe0
-namespace ns_DisarmedEvent_UnregisterSink {
 struct Object;
 struct Owner;
 Owner* DisarmedEvent_QEventSource(Object* object);
@@ -279,7 +266,6 @@ void DisarmedEvent_UnregisterSink(Object* object)
 {
     BSTEventSource_DisarmedEvent_Event_UnregisterSink(DisarmedEvent_QEventSource(object), object);
 }
-}   // namespace ns_DisarmedEvent_UnregisterSink
 
 // @f4 0x140d6dc10
 namespace ns_FactionRankChange_RegisterSink {
@@ -296,7 +282,6 @@ void FactionRankChange_RegisterSink(Object* object)
 }   // namespace ns_FactionRankChange_RegisterSink
 
 // @f4 0x140d6dc40
-namespace ns_FactionRankChange_UnregisterSink {
 struct Object;
 struct Owner;
 Owner* FactionRankChange_QEventSource(Object* object);
@@ -307,7 +292,6 @@ void FactionRankChange_UnregisterSink(Object* object)
 {
     BSTEventSource_FactionRankChange_Event_UnregisterSink(FactionRankChange_QEventSource(object), object);
 }
-}   // namespace ns_FactionRankChange_UnregisterSink
 
 // @f4 0x140d6dc70
 namespace ns_WeaponHandlerHelper_WeaponDrawHandler {
@@ -481,7 +465,6 @@ void* AttachReference_RegisterSink(char* rcx)
 }   // namespace ns_AttachReference_RegisterSink
 
 // @f4 0x140d6df30
-namespace ns_AttachReference_UnregisterSink {
 extern char AttachReference_BGSAttachReferenceEventSource;
 void BSTEventSource_AttachReference_Event_UnregisterSink(void *registry, void *object);
 
@@ -489,7 +472,6 @@ void AttachReference_UnregisterSink(void *object)
 {
     BSTEventSource_AttachReference_Event_UnregisterSink(&AttachReference_BGSAttachReferenceEventSource, object);
 }
-}   // namespace ns_AttachReference_UnregisterSink
 
 // @f4 0x140d6df50
 namespace ns_AttachReference_SendEvent {
@@ -1012,7 +994,6 @@ void ActorSounds_StopAllLoopingFireSounds(Self* self)
 }   // namespace ns_ActorSounds_StopAllLoopingFireSounds
 
 // @f4 0x140d6e580
-namespace ns_ActorSounds_PauseAwakeSound {
 // rewrite: w16 (insights R1880)
 
 // src: PC_PDB_2019 0x140d6e580 (declaration types; members are read and written at byte offsets)
@@ -1047,7 +1028,6 @@ void ActorSounds_PauseAwakeSound(uint8_t* arActor)
     ((void (*)(uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x68))(arActor, 0x80000000u);
     ExtraDataList_SetCreatureAwakeSound((uint8_t*)*(uint64_t*)(arActor + 0x100), ((uint8_t*)l28));
 }
-}   // namespace ns_ActorSounds_PauseAwakeSound
 
 // @f4 0x140d6e610
 namespace ns_ActorSounds_StopAwakeSound {
@@ -3849,7 +3829,6 @@ void LocalActor::Actor_OffsetLocationByWaterLevel(LocalNiPoint3& arLocation) con
 }   // namespace ns_Actor_OffsetLocationByWaterLevel
 
 // @f4 0x140d705e0
-namespace ns_Actor_GetActorTransform {
 void Actor_GetActorRotation(char*, void*);
 void NiMatrix3_FromEulerAnglesZXY(char*, float, float, float);
 float TESObjectREFR_GetScale(char*);
@@ -3878,7 +3857,6 @@ float Actor_GetActorTransform(char* self, char* arOutTransform)
     *reinterpret_cast<float*>((arOutTransform + 0x3C)) = result9;
     return result9;
 }
-}   // namespace ns_Actor_GetActorTransform
 
 // @f4 0x140d70650
 namespace ns_Actor_GetActorRotation {
@@ -4827,7 +4805,6 @@ int Owner::Actor_GetReplayDelayArray()
 }   // namespace ns_Actor_GetReplayDelayArray
 
 // @f4 0x140d714f0
-namespace ns_Actor_UpdateAnimation_ReplayDelays {
 void BSTArray_ConditionalRemove_IDLE_REPLAY_DELAY(__int64, __int64, int);
 __int64 AIProcess_GetReplayDelayArray(__int64);
 
@@ -4851,7 +4828,6 @@ void Actor_UpdateAnimation_ReplayDelays(void* self)
         }
     }
 }
-}   // namespace ns_Actor_UpdateAnimation_ReplayDelays
 
 // @f4 0x140d71530
 namespace ns_Actor_GetHeading {
@@ -5767,7 +5743,6 @@ unsigned char Actor::GetTraversalFlags() const
 }   // namespace ns_Actor_GetTraversalFlags
 
 // @f4 0x140d71c30
-namespace ns_Actor_IsQuadruped {
 extern "C" void* AIProcess_GetCharController(void* self);
 
 extern "C" bool Actor_IsQuadruped(void* self)
@@ -5783,7 +5758,6 @@ extern "C" bool Actor_IsQuadruped(void* self)
     }
     return false;
 }
-}   // namespace ns_Actor_IsQuadruped
 
 // @f4 0x140d71c70
 namespace ns_Actor_CanFly {
@@ -5945,7 +5919,6 @@ bool Actor_GetInjured(SettingOwner* self)
 }   // namespace ns_Actor_GetInjured
 
 // @f4 0x140d71d80
-namespace ns_Actor_SetInjured {
 extern "C" {
     extern uint8_t FixedStrings_strInjured;
     extern void IAnimationGraphManagerHolder_SetGraphVariable_bool(void* rcx, void* rdx, uint32_t r8, uint64_t r9);
@@ -5958,7 +5931,6 @@ extern "C" void Actor_SetInjured(void* rcx, uint8_t rdx_in, uint32_t r8_in, uint
 
     IAnimationGraphManagerHolder_SetGraphVariable_bool(rcx_target, rdx_target, r8_val, r9_in);
 }
-}   // namespace ns_Actor_SetInjured
 
 // @f4 0x140d71da0
 namespace ns_Actor_GetRequiresIdleStop {
@@ -7399,7 +7371,6 @@ void* Actor_GetCurrentScene_Object::Actor_GetCurrentScene()
 }   // namespace ns_Actor_GetCurrentScene
 
 // @f4 0x140d73610
-namespace ns_Actor_GetIntimidatedbyPlayer {
 uint64_t AIProcess_GetPackedDate();
 
 uint8_t Actor_GetIntimidatedbyPlayer(uint64_t self)
@@ -7420,7 +7391,6 @@ uint8_t Actor_GetIntimidatedbyPlayer(uint64_t self)
     }
     return 0;
 }
-}   // namespace ns_Actor_GetIntimidatedbyPlayer
 
 // @f4 0x140d73660
 namespace ns_Actor_SetIntimidatedbyPlayer {
@@ -7449,7 +7419,6 @@ extern "C" void Actor_SetIntimidatedbyPlayer(void* self, uint8_t flag)
 }   // namespace ns_Actor_SetIntimidatedbyPlayer
 
 // @f4 0x140d736b0
-namespace ns_Actor_GetBribedbyPlayer {
 uint64_t AIProcess_GetPackedDate();
 
 uint8_t Actor_GetBribedbyPlayer(uint64_t self)
@@ -7471,7 +7440,6 @@ uint8_t Actor_GetBribedbyPlayer(uint64_t self)
     }
     return 0;
 }
-}   // namespace ns_Actor_GetBribedbyPlayer
 
 // @f4 0x140d73710
 namespace ns_Actor_SetBribedbyPlayer {
@@ -7862,7 +7830,6 @@ void Actor_StartFloating(char* self)
 }   // namespace ns_Actor_StartFloating
 
 // @f4 0x140d73b80
-namespace ns_Actor_StopFloating {
 extern "C" void* AIProcess_GetCharController(void* self);
 extern "C" uint32_t GetCCWantState(void* self);
 extern "C" void bhkCharacterController_SetTrueState(void* self, uint32_t value);
@@ -7878,7 +7845,6 @@ extern "C" void Actor_StopFloating(void* self)
         }
     }
 }
-}   // namespace ns_Actor_StopFloating
 
 // @f4 0x140d73bd0
 namespace ns_Actor_GetRagdollPenetrationUtil {
@@ -8003,7 +7969,6 @@ unsigned char Actor_IsTalking(Object* apThis)
 }   // namespace ns_Actor_IsTalking
 
 // @f4 0x140d73d80
-namespace ns_Actor_Disable {
 extern "C" void* TESObjectREFR_pPlayerRefr;
 extern "C" void* TaskQueueInterface_pInstance;
 extern "C" void TaskQueueInterface_QueueDisableReference(void* self, void* obj);
@@ -8021,7 +7986,6 @@ extern "C" void Actor_Disable(void* self)
     TaskQueueInterface_QueueDisableReference(TaskQueueInterface_pInstance, self);
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x440) |= 0x400;
 }
-}   // namespace ns_Actor_Disable
 
 // @f4 0x140d73dd0
 namespace ns_Actor_GetCurrentProcessType {
@@ -8439,7 +8403,6 @@ void Actor_UpdateCombatData(Object* apArg1)
 }   // namespace ns_Actor_UpdateCombatData
 
 // @f4 0x140d73f20
-namespace ns_Actor_StopAlarmOnActor {
 uint64_t Actor_EndInterruptPackage(uint64_t, uint32_t);
 uint64_t AIProcess_ClearActionHeadTrackTarget(uint64_t, uint64_t, uint8_t);
 
@@ -8449,7 +8412,6 @@ uint64_t Actor_StopAlarmOnActor(uint64_t self)
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x300);
     return AIProcess_ClearActionHeadTrackTarget(value2, self, 1);
 }
-}   // namespace ns_Actor_StopAlarmOnActor
 
 // @f4 0x140d73f50
 namespace ns_Actor_GetGhost {
@@ -9654,7 +9616,6 @@ bool Actor::UpdateSkyCellSkin() {
 }   // namespace ns_Actor_UpdateSkyCellSkin
 
 // @f4 0x140d74cb0
-namespace ns_Actor_DoMoveToHigh {
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 void Actor_MovetoHigh(void*);
 void ProcessLists_RemoveActorFromTempChangeList(void*, void*);
@@ -9664,7 +9625,6 @@ void Actor_DoMoveToHigh(void* apArg1)
     Actor_MovetoHigh(apArg1);
     ProcessLists_RemoveActorFromTempChangeList(BSTSingletonSDMBase_pinstanceS_ProcessLists, apArg1);
 }
-}   // namespace ns_Actor_DoMoveToHigh
 
 // @f4 0x140d74ce0
 namespace ns_Actor_SaveGameTest {
@@ -10323,7 +10283,6 @@ uint64_t Actor_GetClassFullName(uint64_t self)
 }   // namespace ns_Actor_GetClassFullName
 
 // @f4 0x140d75410
-namespace ns_Actor_GetRaceFullName {
 extern char str_empty[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -10341,7 +10300,6 @@ char* Actor_GetRaceFullName(char* self)
     }
     return str_empty;
 }
-}   // namespace ns_Actor_GetRaceFullName
 
 // @f4 0x140d75460
 namespace ns_Actor_ForceEditorLocation {
@@ -10561,7 +10519,6 @@ bool Actor::GetEditorLocation(NiPoint3& position, NiPoint3& rotation, TESForm*& 
 }   // namespace ns_Actor_GetEditorLocation_NiPoint3
 
 // @f4 0x140d759b0
-namespace ns_Actor_DetachCharController {
 char* AIProcess_GetCharController(char*);
 void bhkCharacterController_SetWorld(char*, uint32_t);
 
@@ -10579,7 +10536,6 @@ bool Actor_DetachCharController(char* self)
     }
     return false;
 }
-}   // namespace ns_Actor_DetachCharController
 
 // @f4 0x140d77810
 namespace ns_Actor_GetLinearVelocity {
@@ -11773,7 +11729,6 @@ void Actor::ResetInventory(bool abLeveledOnly)
 }   // namespace ns_Actor_ResetInventory
 
 // @f4 0x140d79250
-namespace ns_Actor_RecalcLeveledActor {
 __int64 ExtraDataList_GetLevCreaOriginalBase(__int64);
 unsigned char TESActorBaseData_GetUsesLeveledTemplate(__int64, int);
 unsigned char TESActorBaseData_CalcTemplateForRef(__int64, __int64, int);
@@ -11892,7 +11847,6 @@ unsigned char Actor_RecalcLeveledActor(__int64 self, int auiCurrentTime)
     LCopy:;
     return (unsigned char)(v1175);
 }
-}   // namespace ns_Actor_RecalcLeveledActor
 
 // @f4 0x140d79360
 namespace ns_Actor_PutActorInChairBedQuick {
@@ -12334,7 +12288,6 @@ unsigned char Actor_EnterFurniture(Object* apThis)
 }   // namespace ns_Actor_EnterFurniture
 
 // @f4 0x140d79e90
-namespace ns_Actor_GetLevel {
 extern "C" {
     extern void TESActorBaseData_GetLevel(void* rcx);
 }
@@ -12345,7 +12298,6 @@ void Actor_GetLevel(void* rcx) {
 
     TESActorBaseData_GetLevel(target_rcx);
 }
-}   // namespace ns_Actor_GetLevel
 
 // @f4 0x140d79eb0
 namespace ns_Actor_DoDamage {
@@ -13422,7 +13374,6 @@ void Actor_ProcessMovementControllerMessages(char* self)
 }   // namespace ns_Actor_ProcessMovementControllerMessages
 
 // @f4 0x140d7d510
-namespace ns_Actor_UpdateMovement_ResetBumpTimer {
 uint32_t AIProcess_GetBumped(char*);
 void AIProcess_EndBumpTimer(char*);
 
@@ -13436,7 +13387,6 @@ void Actor_UpdateMovement_ResetBumpTimer(char* self)
         AIProcess_EndBumpTimer(value3);
     }
 }
-}   // namespace ns_Actor_UpdateMovement_ResetBumpTimer
 
 // @f4 0x140d7d550
 namespace ns_Actor_UpdateCharacterControllerSimulationSettings {
@@ -14137,7 +14087,6 @@ void Actor::ClearAttackStates()
 }   // namespace ns_Actor_ClearAttackStates
 
 // @f4 0x140d7e5d0
-namespace ns_Actor_ResetGreetingTimer {
 void AIProcess_SetGreetingTimer(char*, float, void*, void*);
 extern float fAIGreetingTimer_uValue_str;
 
@@ -14148,7 +14097,6 @@ void Actor_ResetGreetingTimer(char* self, void* arg1, void* arg2, void* arg3)
     float value2 = fAIGreetingTimer_uValue_str;
     AIProcess_SetGreetingTimer(value1, value2, arg2, arg3);
 }
-}   // namespace ns_Actor_ResetGreetingTimer
 
 // @f4 0x140d7e5f0
 namespace ns_Actor_SayCrimeDialogue {
@@ -14545,7 +14493,6 @@ uint8_t Actor_UpdateQueuedScenegraph(uint64_t self)
 }   // namespace ns_Actor_UpdateQueuedScenegraph
 
 // @f4 0x140d7e860
-namespace ns_Actor_ClearFromEquippedItems {
 void AIProcess_ClearEquippedItem(char*, char*, char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -14556,7 +14503,6 @@ void Actor_ClearFromEquippedItems(char* self, char* apForm)
         AIProcess_ClearEquippedItem(value1, self, apForm, 0);
     }
 }
-}   // namespace ns_Actor_ClearFromEquippedItems
 
 // @f4 0x140d7ec20
 namespace ns_Actor_ReparentWeapon {
@@ -14574,7 +14520,6 @@ void Actor_ReparentWeapon(char* self, char* apWeapon, uint32_t aEquipIndex, uint
 }   // namespace ns_Actor_ReparentWeapon
 
 // @f4 0x140d7ec50
-namespace ns_Actor_SetCrimeGoldValue {
 void TESFaction_SetCrimeGoldValue(char*, char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -14585,7 +14530,6 @@ void Actor_SetCrimeGoldValue(char* self, char* apFaction, char* arg2, uint32_t a
         TESFaction_SetCrimeGoldValue(apFaction, value1, aiValue);
     }
 }
-}   // namespace ns_Actor_SetCrimeGoldValue
 
 // @f4 0x140d7ec80
 namespace ns_Actor_ModCrimeGoldValue {
@@ -14603,7 +14547,6 @@ uint32_t Actor_ModCrimeGoldValue(char* self, char* apFaction, char* arg2, uint32
 }   // namespace ns_Actor_ModCrimeGoldValue
 
 // @f4 0x140d7ecc0
-namespace ns_Actor_RemoveCrimeGoldValue {
 void TESFaction_ModCrimeGoldValue(char*, char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -14614,7 +14557,6 @@ void Actor_RemoveCrimeGoldValue(char* self, char* apFaction, char* arg2, uint32_
         TESFaction_ModCrimeGoldValue(apFaction, value1, aiValue);
     }
 }
-}   // namespace ns_Actor_RemoveCrimeGoldValue
 
 // @f4 0x140d7ecf0
 namespace ns_Actor_GetCrimeGoldValue {
@@ -15345,7 +15287,6 @@ BSEventNotifyControl Actor_MediatorCallback(const AnimationNotification& notific
 }   // namespace ns_Actor_MediatorCallback
 
 // @f4 0x140d7f570
-namespace ns_Actor_GetCurrentPackageCoordinate {
 void AIProcess_GetCurrentPackageLocation(char*, char*, char*);
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -15367,7 +15308,6 @@ char* Actor_GetCurrentPackageCoordinate(char* arg0, char* arg1)
     *reinterpret_cast<float*>((arg1 + 0x8)) = value4;
     return arg1;
 }
-}   // namespace ns_Actor_GetCurrentPackageCoordinate
 
 // @f4 0x140d7f620
 namespace ns_Actor_GetCurrentPackageLocation {
@@ -15691,7 +15631,6 @@ BSPointerHandle Actor::GetCurrentTarget()
 }   // namespace ns_Actor_GetCurrentTarget
 
 // @f4 0x140d7f6f0
-namespace ns_Actor_SetCurrentTarget {
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*);
 void AIProcess_SetTarget(char*, char*, uint32_t*);
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -15719,7 +15658,6 @@ void Actor_SetCurrentTarget(char* self, char* apRef)
         AIProcess_SetTarget(value9, self, &out1);
     }
 }
-}   // namespace ns_Actor_SetCurrentTarget
 
 // @f4 0x140d7f750
 namespace ns_Actor_GetCurrentPackageTarget {
@@ -16874,7 +16812,6 @@ void Actor_ClearProcessAcquireList(Owner* owner)
 }   // namespace ns_Actor_ClearProcessAcquireList
 
 // @f4 0x140d84fe0
-namespace ns_Actor_IsPlayerResistingArrest {
 void* Actor_GetCrimeTrackingFaction(void);
 void TESFaction_IsPlayerResistingArrest(void*);
 
@@ -16886,7 +16823,6 @@ void Actor_IsPlayerResistingArrest(void)
         TESFaction_IsPlayerResistingArrest(result);
     }
 }
-}   // namespace ns_Actor_IsPlayerResistingArrest
 
 // @f4 0x140d85010
 namespace ns_Actor_SetPlayerResistingArrest {
@@ -17421,7 +17357,6 @@ bool Actor_CanSneak(Object* apArg1)
 }   // namespace ns_Actor_CanSneak
 
 // @f4 0x140d86f00
-namespace ns_Actor_IsPointSubmergedMoreThan {
 float Actor_IsPointDeepUnderWater(uint64_t, uint64_t, uint64_t, uint32_t);
 
 bool Actor_IsPointSubmergedMoreThan(uint64_t self, uint64_t aPoint, uint64_t apCell, float afHeight)
@@ -17429,7 +17364,6 @@ bool Actor_IsPointSubmergedMoreThan(uint64_t self, uint64_t aPoint, uint64_t apC
     const float callResult151 = Actor_IsPointDeepUnderWater(self, aPoint, apCell, 0);
     return callResult151 >= afHeight;
 }
-}   // namespace ns_Actor_IsPointSubmergedMoreThan
 
 // @f4 0x140d86fd0
 namespace ns_Actor_GetTurningSpeed {
@@ -18687,14 +18621,12 @@ extern "C" uint8_t Actor_CanTalk(Actor* self)
 }   // namespace ns_Actor_CanTalk
 
 // @f4 0x140d88a40
-namespace ns_Actor_InitPackageLocations {
 void Actor_InitPackageLocations_BSTSmartPointer(void*, void*, int);
 
 void Actor_InitPackageLocations(void* apArg1, void* apArg2)
 {
     Actor_InitPackageLocations_BSTSmartPointer(apArg1, apArg2, 0);
 }
-}   // namespace ns_Actor_InitPackageLocations
 
 // @f4 0x140d89200
 namespace ns_Actor_FinalizeInitPackageLocationsFromPathing {
@@ -20558,7 +20490,6 @@ uint32_t Actor_SetRestrained(char* self, uint8_t abFlag)
 }   // namespace ns_Actor_SetRestrained
 
 // @f4 0x140d8a130
-namespace ns_Actor_SetReanimated {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_SetReanimated(char* self, uint8_t abFlag)
 {
@@ -20568,7 +20499,6 @@ uint32_t Actor_SetReanimated(char* self, uint8_t abFlag)
     }
     return (*reinterpret_cast<uint32_t (***)(char*, uint32_t)>(self))[261](self, 0);
 }
-}   // namespace ns_Actor_SetReanimated
 
 // @f4 0x140d8a160
 namespace ns_Actor_ShouldBeRagdolled {
@@ -20921,7 +20851,6 @@ bool Owner::Actor_GetCommandWorkshopState()
 }   // namespace ns_Actor_GetCommandWorkshopState
 
 // @f4 0x140d8a650
-namespace ns_Actor_WouldDoPlayerAFavor {
 uint32_t TESObjectREFR_CalculateWouldDoFavor(void*, void*);
 
 bool Actor_WouldDoPlayerAFavor(void* object, void* object2)
@@ -20933,7 +20862,6 @@ bool Actor_WouldDoPlayerAFavor(void* object, void* object2)
     }
     return true;
 }
-}   // namespace ns_Actor_WouldDoPlayerAFavor
 
 // @f4 0x140d8a680
 namespace ns_Actor_GetDogNose {
@@ -21614,7 +21542,6 @@ void Actor::GetMissedPacks(BSScrapArray<TESPackage *> &arMissedA) const
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140d8cd20
-namespace ns_Actor_DifficultyLevelAdjustHealthModifier {
 extern "C" void* TESObjectREFR_pPlayerRefr;
 extern "C" void* pPlayer_2;
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance(void* self);
@@ -21630,7 +21557,6 @@ extern "C" float Actor_DifficultyLevelAdjustHealthModifier(void* self, float sca
     float result = GamePlayFormulas_GetDifficultyMultiplier(v, p, flag);
     return result * scale;
 }
-}   // namespace ns_Actor_DifficultyLevelAdjustHealthModifier
 
 // @f4 0x140d8dd00
 namespace ns_Actor_DoTrap_TrapData {
@@ -24075,7 +24001,6 @@ void Actor_HeavyBreath(Object* self, uint32_t arg, bool flag)
 }   // namespace ns_Actor_HeavyBreath
 
 // @f4 0x140d94650
-namespace ns_Actor_SetChaseBip {
 extern "C" void* AIProcess_GetCharController(void* self);
 
 extern "C" void Actor_SetChaseBip(void* self, uint8_t flag)
@@ -24095,7 +24020,6 @@ extern "C" void Actor_SetChaseBip(void* self, uint8_t flag)
         *field &= 0xFFFFF7FFU;
     }
 }
-}   // namespace ns_Actor_SetChaseBip
 
 // @f4 0x140d946a0
 namespace ns_Actor_EndDialogue {
@@ -24910,7 +24834,6 @@ CFilter Actor::GetCollisionFilter() const
 }   // namespace ns_Actor_GetCollisionFilter
 
 // @f4 0x140d96210
-namespace ns_Actor_GetCollisionObjectFilter {
 extern void *TESObjectREFR_Get3D(void *source);
 extern void *bhkUtilFunctions_FindFirstCollisionObject(void *handle);
 extern uint32_t *bhkNPCollisionObject_GetCollisionFilterInfo(void *provider, uint32_t *temporary);
@@ -24929,7 +24852,6 @@ uint32_t *ResolveServiceWord(void *source, uint32_t *output) {
   *output = *ResolveProviderWordOrZero(provider, &temporary);
   return output;
 }
-}   // namespace ns_Actor_GetCollisionObjectFilter
 
 // @f4 0x140d96270
 namespace ns_Actor_GetCurrentCollisionGroup {
@@ -25022,7 +24944,6 @@ void Actor_DeleteCurrentProcess(char* self)
 }   // namespace ns_Actor_DeleteCurrentProcess
 
 // @f4 0x140d964b0
-namespace ns_Actor_SetDelete {
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 void TESObjectREFR_SetDelete(void*);
@@ -25035,7 +24956,6 @@ void Actor_SetDelete(void* object, uint8_t value)
         ProcessLists_AddActorToTempChangeList(BSTSingletonSDMBase_pinstanceS_ProcessLists, object);
     }
 }
-}   // namespace ns_Actor_SetDelete
 
 // @f4 0x140d964f0
 namespace ns_Actor_GetSequencer {
@@ -25502,7 +25422,6 @@ void Actor_FadeIn(char* self)
 }   // namespace ns_Actor_FadeIn
 
 // @f4 0x140d96ff0
-namespace ns_Actor_FadeOut {
 void AIProcess_FadeOut(char*, char*, uint32_t, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -25513,7 +25432,6 @@ void Actor_FadeOut(char* self)
         AIProcess_FadeOut(value1, self, 0, 0);
     }
 }
-}   // namespace ns_Actor_FadeOut
 
 // @f4 0x140d97020
 namespace ns_Actor_GetFadePercent {
@@ -26586,7 +26504,6 @@ ValueCell* Actor::GetStartingAngle(ValueCell* value)
 }   // namespace ns_Actor_GetStartingAngle
 
 // @f4 0x140d98200
-namespace ns_Actor_GetStartingLocation {
 // src: REASONED copies the observed fields in order.
 uint32_t* CopyDword2D8To0And2DCTo4And2E0To8(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[182];
@@ -26594,7 +26511,6 @@ uint32_t* CopyDword2D8To0And2DCTo4And2E0To8(const uint32_t* src, uint32_t* dest)
     dest[2] = src[184];
     return dest;
 }
-}   // namespace ns_Actor_GetStartingLocation
 
 // @f4 0x140d98230
 namespace ns_Actor_SetActorStartingPosition {
@@ -26673,12 +26589,10 @@ void Actor_ModLooking(Object* apThis, float afArg1)
 }   // namespace ns_Actor_ModLooking
 
 // @f4 0x140d984c0
-namespace ns_Actor_GetBanking {
 float Actor_GetBanking(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xc4);
 }
-}   // namespace ns_Actor_GetBanking
 
 // @f4 0x140d98c60
 namespace ns_Actor_SetEssentialDown {
@@ -26912,7 +26826,6 @@ void Actor_SetIsContinuingPackage(Owner* owner)
 }   // namespace ns_Actor_SetIsContinuingPackage
 
 // @f4 0x140d9a150
-namespace ns_Actor_RemoveMiddleHighExtra {
 void ExtraDataList_SetBoneScaleMap(void*, uint32_t);
 
 // src: reasoned name (a forwarding stub: it rearranges its arguments and tail-calls ExtraDataList_SetBoneScaleMap).
@@ -26920,7 +26833,6 @@ void Actor_RemoveMiddleHighExtra(void* self)
 {
     ExtraDataList_SetBoneScaleMap(*reinterpret_cast<void**>(static_cast<char*>(self) + 0x100), 0);
 }
-}   // namespace ns_Actor_RemoveMiddleHighExtra
 
 // @f4 0x140d9c1c0
 namespace ns_Actor_IsCloseToGround {
@@ -29376,7 +29288,6 @@ extern "C" void Actor_OnArchetypeChanged(Actor_OnArchetypeChanged_Object* rcx, v
 }   // namespace ns_Actor_OnArchetypeChanged
 
 // @f4 0x140da2350
-namespace ns_Actor_TriggerPain {
 extern void* TaskQueueInterface_pInstance;
 
 void TaskQueueInterface_QueueActorTriggerPain(void*, void*, uint32_t, uint32_t);
@@ -29385,7 +29296,6 @@ void Actor_TriggerPain(void* object, uint8_t value, uint8_t value2)
 {
     TaskQueueInterface_QueueActorTriggerPain(TaskQueueInterface_pInstance, object, value, value2);
 }
-}   // namespace ns_Actor_TriggerPain
 
 // @f4 0x140da2610
 namespace ns_Actor_GetCommandingActor {
@@ -30246,7 +30156,6 @@ int Actor_GetFactionRank(int64_t self,uint64_t apFaction,uint8_t abPC)
 }   // namespace ns_Actor_GetFactionRank
 
 // @f4 0x140da3d60
-namespace ns_Actor_ModFactionRank {
 extern uint32_t Actor_GetFactionRank(uint64_t, uint64_t, uint64_t);
 extern void Actor_SetFactionRank(uint64_t, uint64_t, uint32_t);
 
@@ -30263,7 +30172,6 @@ void Actor_ModFactionRank(uint64_t self,int64_t apFaction,char acModify,uint8_t 
   }
   return;
 }
-}   // namespace ns_Actor_ModFactionRank
 
 // @f4 0x140da4260
 namespace ns_Actor_AddBackCrime {
@@ -31623,7 +31531,6 @@ void Target::Actor_RemoveTemporaryPerk(void* self) {
 }   // namespace ns_Actor_RemoveTemporaryPerk
 
 // @f4 0x140da6600
-namespace ns_Actor_GetPerkRank {
 uint64_t AIProcess_GetPerkRank(uint64_t, uint64_t, uint64_t);
 
 uint64_t Actor_GetPerkRank(uint64_t self, uint64_t apPerk)
@@ -31635,7 +31542,6 @@ uint64_t Actor_GetPerkRank(uint64_t self, uint64_t apPerk)
     }
     return value1;
 }
-}   // namespace ns_Actor_GetPerkRank
 
 // @f4 0x140da6640
 namespace ns_Actor_AddPerkEntry {

@@ -56,7 +56,6 @@ Object* bnet_HttpConnection_ctor(Object* apThis, Arg1* apArg1)
 }   // namespace ns_bnet_HttpConnection_ctor
 
 // @f4 0x14267d1c0
-namespace ns_bnet_HttpConnection_ctor_2 {
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And10(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -64,7 +63,6 @@ uint8_t* InitializeFields0And8And10(uint8_t* fields) {
     fields[16] = 0;
     return fields;
 }
-}   // namespace ns_bnet_HttpConnection_ctor_2
 
 // @f4 0x14267d1d0
 namespace ns_bnet_HttpConnection_dtor {

@@ -474,7 +474,6 @@ void Children::SaveBinary(NiStream& stream)
 }   // namespace ns_BSConnectPoint_Children_SaveBinary
 
 // @f4 0x141d66960
-namespace ns_BSConnectPoint_Children_IsEqual {
 void NiExtraData_IsEqual();
 
 void BSConnectPoint_Children_IsEqual(void)
@@ -482,7 +481,6 @@ void BSConnectPoint_Children_IsEqual(void)
     NiExtraData_IsEqual();
     return;
 }
-}   // namespace ns_BSConnectPoint_Children_IsEqual
 
 // @f4 0x141d66970
 namespace ns_BSConnectPoint_Children_CreateObject {
@@ -1058,7 +1056,6 @@ void NamedEntryData::BSConnectPoint_Parents_SaveBinary(NiStream& stream) {
 }   // namespace ns_BSConnectPoint_Parents_SaveBinary
 
 // @f4 0x141d67790
-namespace ns_BSConnectPoint_Parents_IsEqual {
 void NiExtraData_IsEqual();
 
 void BSConnectPoint_Parents_IsEqual(void)
@@ -1066,7 +1063,6 @@ void BSConnectPoint_Parents_IsEqual(void)
     NiExtraData_IsEqual();
     return;
 }
-}   // namespace ns_BSConnectPoint_Parents_IsEqual
 
 // @f4 0x141d67870
 namespace ns_BSConnectPoint_Parents_ctor {
@@ -2414,7 +2410,6 @@ void BSConnectPoint_RegisterLoaders()
 }   // namespace ns_BSConnectPoint_RegisterLoaders
 
 // @f4 0x141d693a0
-namespace ns_BSConnectPoint_UnregisterLoaders {
 void NiStream_UnregisterLoader(const char*);
 
 void BSConnectPoint_UnregisterLoaders()
@@ -2424,7 +2419,6 @@ void BSConnectPoint_UnregisterLoaders()
     NiStream_UnregisterLoader("BSConnectPoints");
     NiStream_UnregisterLoader("BSConnectParents");
 }
-}   // namespace ns_BSConnectPoint_UnregisterLoaders
 
 // @f4 0x141d693f0
 namespace ns_BSConnectPoint_lambda_439febf3_operator_call {
@@ -5743,7 +5737,6 @@ void NiCamera::BSTArray_BSGeometry_BSScrapArrayAllocator_Clear(bool enable)
 }   // namespace ns_BSTArray_BSGeometry_BSScrapArrayAllocator_Clear
 
 // @f4 0x141d6b550
-namespace ns_BSTScatterTableKernel_ConstructEntry_BSFlattenedBoneRef {
 void BSTScatterTableKernel_ConstructEntry_BSFlattenedBoneRef(int64_t *apEntry,int64_t apNext,int64_t *aKey,int64_t *aValue)
 
 {
@@ -5767,7 +5760,6 @@ void BSTScatterTableKernel_ConstructEntry_BSFlattenedBoneRef(int64_t *apEntry,in
   }
   return;
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFlattenedBoneRef
 
 // @f4 0x141d6b590
 namespace ns_StaticAllocator_Deallocate_NiPointer {
@@ -6101,13 +6093,11 @@ bool BSConnectPoint_Children_KeepForExport()
 }   // namespace ns_BSConnectPoint_Children_KeepForExport
 
 // @f4 0x141d6b940
-namespace ns_BSConnectPoint_Parents_KeepForExport {
 // Always true (a trivial override).
 bool BSConnectPoint_Parents_KeepForExport()
 {
     return true;
 }
-}   // namespace ns_BSConnectPoint_Parents_KeepForExport
 
 // @f4 0x141d6bb30
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFlattenedBoneRef {
@@ -7790,7 +7780,6 @@ void PointerWithValue6c420::BSTScatterTableEntry_SetValue_NiAVObject(const Point
 }   // namespace ns_BSTScatterTableEntry_SetValue_NiAVObject
 
 // @f4 0x141d6c480
-namespace ns_BSConnectPoint_ConnectPointName_SuffixEqual {
 struct NamedObject;
 
 // Returns the name stored inside object.
@@ -7809,7 +7798,6 @@ bool BSConnectPoint_ConnectPointName_SuffixEqual(const NamedObject* first, const
     }
     return true;
 }
-}   // namespace ns_BSConnectPoint_ConnectPointName_SuffixEqual
 
 // @f4 0x142af7300
 namespace ns_init_BSConnectPoint_ChildOrigin_TagS {
@@ -7863,7 +7851,6 @@ void InitializeCPAFixedString()
 }   // namespace ns_init_BSConnectPoint_Parents_TagS
 
 // @f4 0x142af7390
-namespace ns_init_BSConnectPoint_ChildOrigin_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSConnectPoint_ChildOrigin_ms_RTTI;
@@ -7875,7 +7862,6 @@ void init_BSConnectPoint_ChildOrigin_ms_RTTI()
 {
     NiRTTI_ctor(&BSConnectPoint_ChildOrigin_ms_RTTI, "BSConnectPoint::ChildOrigin", &NiExtraData_ms_RTTI);
 }
-}   // namespace ns_init_BSConnectPoint_ChildOrigin_ms_RTTI
 
 // @f4 0x142af73b0
 namespace ns_init_BSConnectPoint_Children_ms_RTTI {
@@ -7918,14 +7904,12 @@ void atexit_BSConnectPoint_ChildOrigin_TagS() { BSFixedString_dtor(&BSConnectPoi
 }   // namespace ns_atexit_BSConnectPoint_ChildOrigin_TagS
 
 // @f4 0x142bff9c0
-namespace ns_atexit_BSConnectPoint_Children_TagS {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BSConnectPoint_Children_TagS;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSConnectPoint_Children_TagS() { BSFixedString_dtor(&BSConnectPoint_Children_TagS); }
-}   // namespace ns_atexit_BSConnectPoint_Children_TagS
 
 // @f4 0x142bff9d0
 namespace ns_atexit_BSConnectPoint_Parents_TagS {

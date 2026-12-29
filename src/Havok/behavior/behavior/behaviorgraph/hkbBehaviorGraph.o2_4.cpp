@@ -416,7 +416,6 @@ void* hkbBehaviorGraph_cloneNode(Object3* apArg1, void* apArg2)
 }   // namespace ns_hkbBehaviorGraph_cloneNode
 
 // @f4 0x14173bc20
-namespace ns_hkbBehaviorGraph_generate {
 void hkbGeneratorOutputUtils_copyGeneratorOutput(void* a, void* b);
 
 void hkbBehaviorGraph_generate(void* unused1, void* unused2, void** slot, void* value)
@@ -425,7 +424,6 @@ void hkbBehaviorGraph_generate(void* unused1, void* unused2, void** slot, void* 
     if (value != current)
         hkbGeneratorOutputUtils_copyGeneratorOutput(current, value);
 }
-}   // namespace ns_hkbBehaviorGraph_generate
 
 // @f4 0x14173bc40
 namespace ns_hkbBehaviorGraph_canRecycleOutput {

@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 // @f4 0x141df02a0
-namespace ns_finishLoadedObjectBSAlignBoneModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSAlignBoneModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -14,7 +13,6 @@ void finishLoadedObjectBSAlignBoneModifier(void* apThis)
 	if (apThis)
 		BSAlignBoneModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSAlignBoneModifier
 
 // @f4 0x141df02c0
 namespace ns_cleanupLoadedObjectBSAlignBoneModifier {
@@ -61,7 +59,6 @@ void *getVtableBSAlignBoneModifier()
 }   // namespace ns_getVtableBSAlignBoneModifier
 
 // @f4 0x142b05e10
-namespace ns_init_BSAlignBoneModifier_Members {
 extern void* BSAlignBoneModifierCONTEXTEnum;
 extern void* BSAlignBoneModifier_Members_0_m_enum;
 
@@ -70,10 +67,8 @@ void* init_BSAlignBoneModifier_Members()
     BSAlignBoneModifier_Members_0_m_enum = BSAlignBoneModifierCONTEXTEnum;
     return BSAlignBoneModifierCONTEXTEnum;
 }
-}   // namespace ns_init_BSAlignBoneModifier_Members
 
 // @f4 0x142b05e20
-namespace ns_init_BSAlignBoneModifierClass {
 extern unsigned char BSAlignBoneModifierEnums[];
 extern unsigned char BSAlignBoneModifier_Default[];
 extern unsigned char BSAlignBoneModifier_Members[];
@@ -86,10 +81,8 @@ void init_BSAlignBoneModifierClass()
 {
     hkClass_ctor(BSAlignBoneModifierClass, "BSAlignBoneModifier", hkbModifierClass, 224, 0, 0, BSAlignBoneModifierEnums, 1, BSAlignBoneModifier_Members, 14, BSAlignBoneModifier_Default, 0, 0, 1);
 }
-}   // namespace ns_init_BSAlignBoneModifierClass
 
 // @f4 0x142b05ea0
-namespace ns_init_BSAlignBoneModifierTypeInfo {
 extern const void* BSAlignBoneModifierTypeInfo;
 extern const void* BSAlignBoneModifierTypeInfo_m_scopedName;
 extern void (*BSAlignBoneModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -112,4 +105,3 @@ void init_BSAlignBoneModifierTypeInfo()
 	BSAlignBoneModifierTypeInfo_m_vtable = pResult;
 	BSAlignBoneModifierTypeInfo_m_size = 0xe0;
 }
-}   // namespace ns_init_BSAlignBoneModifierTypeInfo

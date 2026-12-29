@@ -54,14 +54,12 @@ hclMeshMeshDeformOperator::hclMeshMeshDeformOperator(int copyTag) : hclOperator(
 }   // namespace ns_hclMeshMeshDeformOperator_ctor_hclMeshMeshDeformOperatorCpu
 
 // @f4 0x141eb2130
-namespace ns_hclMeshMeshDeformOperator_spuElfsSupported {
 class hclMeshMeshDeformOperator;
 
 unsigned int hclMeshMeshDeformOperator_spuElfsSupported(const hclMeshMeshDeformOperator*)
 {
     return 0x1u;
 }
-}   // namespace ns_hclMeshMeshDeformOperator_spuElfsSupported
 
 // @f4 0x141eb2140
 namespace ns_hclMeshMeshDeformOperator_spuSupported {
@@ -156,14 +154,12 @@ void hclMeshMeshDeformOperator::getBufferUsage(Context* context)
 }   // namespace ns_hclMeshMeshDeformOperator_getBufferUsage
 
 // @f4 0x141eb2260
-namespace ns_hclMeshMeshDeformOperator_getTransformSetUsage {
 class hclMeshMeshDeformOperator;
 
 // src: RTTI (slot 8 of hclMeshMeshDeformOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void hclMeshMeshDeformOperator_getTransformSetUsage(hclMeshMeshDeformOperator* object)
 {
 }
-}   // namespace ns_hclMeshMeshDeformOperator_getTransformSetUsage
 
 // @f4 0x141eb2840
 namespace ns_hclMeshMeshDeformOperator_calculateTriangleTransform {
@@ -245,7 +241,6 @@ void hclMeshMeshDeformOperator::_calculateTriangleTransform(const hkVector4f& a,
 
 // @f4 0x141eb2a40
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_calculateTriangleTransform_MethodIGNORE_hclMeshMeshDeformOperatorCpu {
 // twin propagate: copied from matched 0x141f7f4f0 (byte-identical normalised body), references renamed positionally
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -275,7 +270,6 @@ void calculateTriangleTransform_MethodIGNORE_hclMeshMeshDeformOperatorCpu(hkVect
 
     matrixOut.set(t);
 }
-}   // namespace ns_calculateTriangleTransform_MethodIGNORE_hclMeshMeshDeformOperatorCpu
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141eb2b30

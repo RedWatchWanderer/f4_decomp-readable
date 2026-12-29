@@ -8,21 +8,16 @@
 #include "shared/hkTypeInfo.h"
 
 // @f4 0x141de4c20
-namespace ns_finishLoadedObjecthkbKeyframeBonesModifierKeyframeInfo {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbKeyframeBonesModifierKeyframeInfo() {
 }
-}   // namespace ns_finishLoadedObjecthkbKeyframeBonesModifierKeyframeInfo
 
 // @f4 0x141de4c30
-namespace ns_cleanupLoadedObjecthkbKeyframeBonesModifierKeyframeInfo {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbKeyframeBonesModifierKeyframeInfo() {
 }
-}   // namespace ns_cleanupLoadedObjecthkbKeyframeBonesModifierKeyframeInfo
 
 // @f4 0x141de4c40
-namespace ns_finishLoadedObjecthkbKeyframeBonesModifier {
 void hkbKeyframeBonesModifier_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbKeyframeBonesModifier(void* object)
@@ -30,7 +25,6 @@ void finishLoadedObjecthkbKeyframeBonesModifier(void* object)
     if (object != 0)
         hkbKeyframeBonesModifier_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthkbKeyframeBonesModifier
 
 // @f4 0x141de4c60
 namespace ns_cleanupLoadedObjecthkbKeyframeBonesModifier {
@@ -76,7 +70,6 @@ void* getVtablehkbKeyframeBonesModifier()
 }   // namespace ns_getVtablehkbKeyframeBonesModifier
 
 // @f4 0x142afd400
-namespace ns_init_hkbKeyframeBonesModifierClass {
 extern unsigned char hkbKeyframeBonesModifierClass_Members[];
 extern unsigned char hkbModifierClass[];
 extern unsigned char hkbKeyframeBonesModifierClass[];
@@ -87,10 +80,8 @@ void init_hkbKeyframeBonesModifierClass()
 {
     hkClass_ctor(hkbKeyframeBonesModifierClass, "hkbKeyframeBonesModifier", hkbModifierClass, 112, 0, 0, 0, 0, hkbKeyframeBonesModifierClass_Members, 2, 0, 0, 0, 3);
 }
-}   // namespace ns_init_hkbKeyframeBonesModifierClass
 
 // @f4 0x142afd470
-namespace ns_init_hkbKeyframeBonesModifierKeyframeInfoClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -114,10 +105,8 @@ void hkClassInit_hkbKeyframeBonesModifierKeyframeInfo()
     hkClass_ctor(&hkbKeyframeBonesModifierKeyframeInfoClass, "hkbKeyframeBonesModifierKeyframeInfo", 0, 0x30, 0, 0,
                   0, 0, hkbKeyframeBonesModifier_KeyframeInfoClass_Members, 4, hkbKeyframeBonesModifierKeyframeInfo_Default, 0, 0, 0);
 }
-}   // namespace ns_init_hkbKeyframeBonesModifierKeyframeInfoClass
 
 // @f4 0x142afd4e0
-namespace ns_init_hkbKeyframeBonesModifierTypeInfo {
 extern hkTypeInfo hkbKeyframeBonesModifierTypeInfo;
 const void* getVtablehkbKeyframeBonesModifier();
 void finishLoadedObjecthkbKeyframeBonesModifier(void* object, int finishing);
@@ -134,4 +123,3 @@ void InitTypeInfo_hkbKeyframeBonesModifier()
     hkbKeyframeBonesModifierTypeInfo.vtable = vtable;
     hkbKeyframeBonesModifierTypeInfo.size = 0x70;
 }
-}   // namespace ns_init_hkbKeyframeBonesModifierTypeInfo

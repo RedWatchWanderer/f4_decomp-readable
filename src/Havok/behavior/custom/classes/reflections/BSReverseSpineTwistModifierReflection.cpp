@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141df2660
-namespace ns_finishLoadedObjectBSReverseSpineTwistModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSReverseSpineTwistModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -12,7 +11,6 @@ void finishLoadedObjectBSReverseSpineTwistModifier(void* apThis)
 	if (apThis)
 		BSReverseSpineTwistModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSReverseSpineTwistModifier
 
 // @f4 0x141df2680
 namespace ns_cleanupLoadedObjectBSReverseSpineTwistModifier {
@@ -59,7 +57,6 @@ void* getVtableBSReverseSpineTwistModifier()
 }   // namespace ns_getVtableBSReverseSpineTwistModifier
 
 // @f4 0x141df26c0
-namespace ns_finishLoadedObjectBSSpringState {
 class BSSpringState;
 
 // The state's finish-loading entry (no name in the shared symbol map).
@@ -72,14 +69,11 @@ void finishLoadedObjectBSSpringState(BSSpringState* p, bool finishing)
     if (p)
         BSSpringState_ctor_hkFinishLoadedObjectFlag(p, finishing);
 }
-}   // namespace ns_finishLoadedObjectBSSpringState
 
 // @f4 0x141df26e0
-namespace ns_cleanupLoadedObjectBSSpringState {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjectBSSpringState() {
 }
-}   // namespace ns_cleanupLoadedObjectBSSpringState
 
 // @f4 0x141df26f0
 namespace ns_BSReverseSpineTwistModifier_operator_new_BSReverseSpineTwistModifierReflection {
@@ -96,15 +90,12 @@ void * BSSpringState::operator new(unsigned __int64, void * arg1)
 }   // namespace ns_BSReverseSpineTwistModifier_operator_new_BSReverseSpineTwistModifierReflection
 
 // @f4 0x141df2700
-namespace ns_BSSpringState_operator_new {
 void* BSSpringState_operator_new(__int64, void* p)
 {
     return p;
 }
-}   // namespace ns_BSSpringState_operator_new
 
 // @f4 0x142b08960
-namespace ns_init_BSReverseSpineTwistModifierClass {
 extern const char BSReverseSpineTwistModifier_Default[];
 extern unsigned char BSReverseSpineTwistModifier_Members[];
 extern unsigned char hkbModifierClass[];
@@ -116,10 +107,8 @@ void init_BSReverseSpineTwistModifierClass()
 {
     hkClass_ctor(BSReverseSpineTwistModifierClass, "BSReverseSpineTwistModifier", hkbModifierClass, 256, 0, 0, 0, 0, BSReverseSpineTwistModifier_Members, 18, BSReverseSpineTwistModifier_Default, 0, 0, 2);
 }
-}   // namespace ns_init_BSReverseSpineTwistModifierClass
 
 // @f4 0x142b089d0
-namespace ns_init_BSReverseSpineTwistModifierTypeInfo {
 extern const void* BSReverseSpineTwistModifierTypeInfo;
 extern const void* BSReverseSpineTwistModifierTypeInfo_m_scopedName;
 extern void (*BSReverseSpineTwistModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -142,10 +131,8 @@ void init_BSReverseSpineTwistModifierTypeInfo()
 	BSReverseSpineTwistModifierTypeInfo_m_vtable = pResult;
 	BSReverseSpineTwistModifierTypeInfo_m_size = 0x100;
 }
-}   // namespace ns_init_BSReverseSpineTwistModifierTypeInfo
 
 // @f4 0x142b08a30
-namespace ns_init_BSSpringStateClass {
 extern uint8_t       BSSpringStateClass; // src: reasoned
 extern const uint8_t BSSpringStateClass_Members; // src: reasoned
 extern const uint8_t BSSpringState_Default; // src: reasoned
@@ -185,4 +172,3 @@ void init_BSSpringStateClass() // src: reasoned
         0,
         2 );
 }
-}   // namespace ns_init_BSSpringStateClass

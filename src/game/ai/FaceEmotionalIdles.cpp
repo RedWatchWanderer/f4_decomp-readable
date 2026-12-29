@@ -75,7 +75,6 @@ HeldHandle* FaceEmotionalIdles_InstanceData_operator_assign(HeldHandle* held, He
 }   // namespace ns_FaceEmotionalIdles_InstanceData_operator_assign
 
 // @f4 0x1409c10b0
-namespace ns_FaceEmotionalIdles_RequestInstanceHandle {
 void ReleaseInternalHandle_uint(uint32_t id);  // releases the old id
 uint32_t RetrieveInternalHandle_FaceEmotionalIdles();         // takes a new id
 
@@ -87,7 +86,6 @@ int32_t FaceEmotionalIdles_RequestInstanceHandle(uint32_t* id)
     *id = fresh;
     return (fresh != 0xffffffff) - 1;
 }
-}   // namespace ns_FaceEmotionalIdles_RequestInstanceHandle
 
 // @f4 0x1409c10e0
 namespace ns_FaceEmotionalIdles_TransitionToState {
@@ -1139,7 +1137,6 @@ void __fastcall ReleaseInternalHandle_uint(uint32_t idx) {
 }   // namespace ns_ReleaseInternalHandle_uint
 
 // @f4 0x1409c27e0
-namespace ns_FreeRawData {
 extern "C" void MemoryManager_UpdateInitState(void* lock, void* arg);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void BSFixedString_dtor(void* self);
@@ -1188,7 +1185,6 @@ extern "C" void FreeRawData()
     state_pTransitionOffsetsPerStateA = nullptr;
     state_pTransitionData = nullptr;
 }
-}   // namespace ns_FreeRawData
 
 // @f4 0x1409c28e0
 namespace ns_FaceEmotionalIdles_ReplaceStateValues {

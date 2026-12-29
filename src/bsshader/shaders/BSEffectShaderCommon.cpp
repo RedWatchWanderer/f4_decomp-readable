@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x1428df120
-namespace ns_BSEffectShaderVertexConstants_GetString {
 extern uint8_t str_World[];
 extern uint8_t str_WorldViewProj[];
 extern uint8_t str_Bones[];
@@ -80,10 +79,8 @@ uint8_t * BSEffectShaderVertexConstants_GetString(uint32_t auiIndex)
     return str_Add_your_constant_to_BSXShaderVertexCons;
   }
 }
-}   // namespace ns_BSEffectShaderVertexConstants_GetString
 
 // @f4 0x1428df260
-namespace ns_BSEffectShaderVertexConstants_GetPerGeometryRegisterCount {
 int BSEffectShaderVertexConstants_GetPerGeometryRegisterCount(uint32_t type) {
     switch (type) {
     case 0: return 4;
@@ -96,7 +93,6 @@ int BSEffectShaderVertexConstants_GetPerGeometryRegisterCount(uint32_t type) {
     default: return 0;
     }
 }
-}   // namespace ns_BSEffectShaderVertexConstants_GetPerGeometryRegisterCount
 
 // @f4 0x1428df2f0
 namespace ns_BSEffectShaderPixelConstants_GetString {
@@ -169,7 +165,6 @@ const char* GetString(unsigned int auiIndex)
 }   // namespace ns_BSEffectShaderPixelConstants_GetString
 
 // @f4 0x1428df470
-namespace ns_BSEffectShaderPixelConstants_GetSize {
 uint32_t BSEffectShaderPixelConstants_GetSize(uint32_t index)
 {
     switch (index)
@@ -199,10 +194,8 @@ uint32_t BSEffectShaderPixelConstants_GetSize(uint32_t index)
     default: return 0;
     }
 }
-}   // namespace ns_BSEffectShaderPixelConstants_GetSize
 
 // @f4 0x1428df510
-namespace ns_BSEffectShaderSamplers_GetString {
 extern const char str_Add_your_constant_to_BSXShaderSamplers_G[];
 
 const char* BSEffectShaderSamplers_GetString(uint32_t index)
@@ -221,7 +214,6 @@ const char* BSEffectShaderSamplers_GetString(uint32_t index)
     default: return str_Add_your_constant_to_BSXShaderSamplers_G;
     }
 }
-}   // namespace ns_BSEffectShaderSamplers_GetString
 
 // @f4 0x1428df5b0
 namespace ns_BSEffectShaderMacros_Get {
@@ -395,24 +387,18 @@ ShaderMacro* BSEffectShaderMacros_Get(unsigned flags, ShaderMacro* macros)
 }   // namespace ns_BSEffectShaderMacros_Get
 
 // @f4 0x1428df990
-namespace ns_BSEffectShaderMacros_GetVertexShaderID {
 uint32_t BSEffectShaderMacros_GetVertexShaderID(uint32_t value)
 {
     return value & 0xb7ff1fff;
 }
-}   // namespace ns_BSEffectShaderMacros_GetVertexShaderID
 
 // @f4 0x1428df9a0
-namespace ns_BSEffectShaderMacros_GetPixelShaderID {
 uint32_t BSEffectShaderMacros_GetPixelShaderID(uint32_t flags)
 {
     if ((flags & 0x200) == 0)
         flags &= 0xfffffffd;
     return flags & 0xdffbffff;
 }
-}   // namespace ns_BSEffectShaderMacros_GetPixelShaderID
 
 // @f4 0x1428df9c0
-namespace ns_BSEffectShaderMacros_GetShaderVersion {
 int BSEffectShaderMacros_GetShaderVersion(void* self) { return 27; }
-}   // namespace ns_BSEffectShaderMacros_GetShaderVersion

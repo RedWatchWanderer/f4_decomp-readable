@@ -1810,7 +1810,6 @@ bool SpectatorPackage_lambda_614ed734_operator_call(unsigned int* apValue, void*
 }   // namespace ns_SpectatorPackage_lambda_614ed734_operator_call
 
 // @f4 0x140f5b050
-namespace ns_SpectatorPackage_lambda_77a797ea_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -1820,7 +1819,6 @@ bool SpectatorPackage_lambda_77a797ea_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_SpectatorPackage_lambda_77a797ea_operator_call
 
 // @f4 0x140f5b070
 namespace ns_SpectatorPackage_lambda_77a797ea_helper_func_cdecl {
@@ -2258,7 +2256,6 @@ void SpectatorThreatInfoArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, 
 }   // namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140f5b8c0
-namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_RemoveFast {
 extern void BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_DestructItems(void* self, uint32_t index, uint32_t count);
 
 void BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_RemoveFast(void* self, uint32_t index, uint32_t count)
@@ -2271,7 +2268,6 @@ void BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_RemoveFast(void* self, u
     base->MoveItems(*reinterpret_cast<void**>(raw), index, base->size - moveCount, moveCount, 0x40);
     base->size -= count;
 }
-}   // namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140f5b940
 namespace ns_BSTArray_Actor_BSScrapArrayAllocator_SetAllocSize {
@@ -2596,7 +2592,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SpectatorPackage
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SpectatorPackage
 
 // @f4 0x142ab22f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SpectatorPackage {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SpectatorPackage();
 
@@ -2604,7 +2599,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SpectatorPackage()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SpectatorPackage);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SpectatorPackage
 
 // @f4 0x142ab2300
 namespace ns_init_DEG_15_SpectatorPackage {
@@ -2686,7 +2680,6 @@ void init_Movement_Constants_fSmallAngleS_SpectatorPackage()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_SpectatorPackage
 
 // @f4 0x142ab2430
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SpectatorPackage {
 extern float DEG_1_SpectatorPackage;
 extern float fSmallAngleSpeedS_SpectatorPackage;
 
@@ -2694,7 +2687,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_SpectatorPackage()
 {
     fSmallAngleSpeedS_SpectatorPackage = DEG_1_SpectatorPackage;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SpectatorPackage
 
 // @f4 0x142ab2450
 namespace ns_init_bhkConvert_vBS2HkScaleSC_SpectatorPackage {
@@ -2787,13 +2779,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SpectatorPackage(
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SpectatorPackage
 
 // @f4 0x142be6a30
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SpectatorPackage {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SpectatorPackage()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SpectatorPackage
 
 // @f4 0x142be6a40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SpectatorPackage {

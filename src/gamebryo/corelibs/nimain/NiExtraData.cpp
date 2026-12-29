@@ -76,13 +76,11 @@ void NiExtraData::LoadBinary(NiStream& stream)
 }   // namespace ns_NiExtraData_LoadBinary
 
 // @f4 0x141b96440
-namespace ns_NiExtraData_LinkObject {
 class BGSRetargetOnDeleteExtraData;
 
 void NiExtraData_LinkObject(BGSRetargetOnDeleteExtraData*)
 {
 }
-}   // namespace ns_NiExtraData_LinkObject
 
 // @f4 0x141b96450
 namespace ns_NiExtraData_RegisterStreamables {
@@ -460,12 +458,10 @@ bool NiExtraData_IsCloneable(const BSConnectPoint::ChildOrigin*)
 }   // namespace ns_NiExtraData_IsCloneable
 
 // @f4 0x141b966f0
-namespace ns_NiExtraData_ClearName {
 void NiExtraData_ClearName(void* rcx)
 {
     *(void* *)&((fields::NiExtraData *)rcx)->m_kName_pData = nullptr;
 }
-}   // namespace ns_NiExtraData_ClearName
 
 // @f4 0x141b96910
 namespace ns_NiExtraDataContainer_ProcessClone {
@@ -737,15 +733,12 @@ void MessageListenerRegistry::NiExtraDataContainer_RegisterStreamables(void* mes
 }   // namespace ns_NiExtraDataContainer_RegisterStreamables
 
 // @f4 0x141b96e80
-namespace ns_NiExtraDataContainer_CheckLargeSize {
 // Does nothing (an empty override or callback).
 void NiExtraDataContainer_CheckLargeSize()
 {
 }
-}   // namespace ns_NiExtraDataContainer_CheckLargeSize
 
 // @f4 0x141b96e90
-namespace ns_CreateNS_NiExtraData_Create {
 void NiExtraData_CreateObject();
 
 void CreateNS_NiExtraData_Create(void)
@@ -753,7 +746,6 @@ void CreateNS_NiExtraData_Create(void)
     NiExtraData_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiExtraData_Create
 
 // @f4 0x141b970b0
 namespace ns_NiExtraData_scalar_deleting_dtor {
@@ -883,7 +875,6 @@ void Array::BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_SetAllocSize(ui
 }   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_SetAllocSize
 
 // @f4 0x142aee9d0
-namespace ns_init_NiExtraData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiExtraData_ms_RTTI;
@@ -895,4 +886,3 @@ void init_NiExtraData_ms_RTTI()
 {
     NiRTTI_ctor(&NiExtraData_ms_RTTI, "NiExtraData", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_NiExtraData_ms_RTTI

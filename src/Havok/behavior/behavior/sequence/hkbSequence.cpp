@@ -760,7 +760,6 @@ void hkbSequence_operator_new(unsigned long long value)
 }   // namespace ns_hkbSequence_operator_new
 
 // @f4 0x1419ce640
-namespace ns_hkbModifier_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -774,10 +773,8 @@ void hkbModifier_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbModifier_operator_delete
 
 // @f4 0x1419ce690
-namespace ns_hkbSequence_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -791,7 +788,6 @@ void hkbSequence_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbSequence_operator_delete
 
 // @f4 0x1419ce760
 namespace ns_hkbModifier_scalar_deleting_dtor {
@@ -1310,7 +1306,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkbRealVariableSequencedData_hkContainerHeapAllocator
 
 // @f4 0x1419ced20
-namespace ns_initArray {
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
 // src: PC_PDB_2019 0x1419ced20
@@ -1320,7 +1315,6 @@ void initArray(hkArray<int, hkContainerHeapAllocator>& a, int size)
     a._setSize(hkContainerHeapAllocator_s_alloc, size);
     hkString::memSet4(a.begin(), 0, size);
 }
-}   // namespace ns_initArray
 
 // @f4 0x1419cedb0
 namespace ns_hkbModifier_modify {
@@ -1378,14 +1372,12 @@ void hkbModifier::modifySyncInfo(const hkbContext& context, hkbGeneratorSyncInfo
 }   // namespace ns_hkbModifier_modifySyncInfo
 
 // @f4 0x1419cede0
-namespace ns_hkbModifier_predictiveModify {
 // The duplicate entry of hkbModifier::predictiveModify: the real decorated name
 // belongs to 0x1419cedc0, so this copy keeps its own name.
 // src: PC_PDB_2019 0x1419cede0
 extern "C" void hkbModifier_predictiveModify()
 {
 }
-}   // namespace ns_hkbModifier_predictiveModify
 
 // @f4 0x1419cedf0
 namespace ns_hkArray_hkbBoolVariableSequencedData_hkContainerHeapAllocator_pushBack {

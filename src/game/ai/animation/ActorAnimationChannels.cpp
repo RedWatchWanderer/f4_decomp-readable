@@ -706,7 +706,6 @@ Arg4* ActorWantBlockChannel_Actor_int_operator_call(void*, void*, void*, Arg3* a
 }   // namespace ns_ActorWantBlockChannel_Actor_int_operator_call
 
 // @f4 0x140f63260
-namespace ns_ActorTimeDeltaChannel_Actor_float_operator_call {
 float VATS_GetUpdateMult(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_VATS;
@@ -720,7 +719,6 @@ uint64_t ActorTimeDeltaChannel_Actor_float_operator_call(uint64_t self, uint64_t
     *reinterpret_cast<float*>(arfVal) = (callResult271 * value191);
     return arfVal;
 }
-}   // namespace ns_ActorTimeDeltaChannel_Actor_float_operator_call
 
 // @f4 0x140f632a0
 namespace ns_ActorWardHealthChannel_Actor_float_operator_call {
@@ -1231,7 +1229,6 @@ void ConstructActorMovementDeltaSmoothedChannel_Actor_float(ActorMovementDeltaSm
 }   // namespace ns_PlayerPitchDeltaSmoothedChannel_Actor_float_dtor
 
 // @f4 0x140f639c0
-namespace ns_PlayerPitchDeltaSmoothedChannel_Actor_float_GetCurrentMovementDelta {
 extern float RAD_TO_DEG_ActorAnimationChannels;  // the scale
 
 float Actor_GetPitchSpeed(void* object);  // the measured value
@@ -1241,7 +1238,6 @@ float PlayerPitchDeltaSmoothedChannel_Actor_float_GetCurrentMovementDelta(void* 
 {
     return Actor_GetPitchSpeed(object) * RAD_TO_DEG_ActorAnimationChannels;
 }
-}   // namespace ns_PlayerPitchDeltaSmoothedChannel_Actor_float_GetCurrentMovementDelta
 
 // @f4 0x140f639e0
 namespace ns_PlayerDirectionSmoothedChannel_Actor_float_ctor {
@@ -2113,7 +2109,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorAnimation
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorAnimationChannels
 
 // @f4 0x142ab2af0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorAnimationChannels {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorAnimationChannels();
 
@@ -2121,7 +2116,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorAnimationChann
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorAnimationChannels);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorAnimationChannels
 
 // @f4 0x142ab2b00
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorAnimationChannels {
@@ -2277,7 +2271,6 @@ void InitINISetting_fRotationSpeedDeltaSmoothedMaxAcceleration_Animation()
 }   // namespace ns_init_fRotationSpeedDeltaSmoothedMaxAccelerationSC
 
 // @f4 0x142ab32c0
-namespace ns_init_Movement_Constants_fSmallAngleS_ActorAnimationChannels {
 extern float DEG_1_ActorAnimationChannels;
 extern float fSmallAngleS_ActorAnimationChannels;
 
@@ -2285,7 +2278,6 @@ void init_Movement_Constants_fSmallAngleS_ActorAnimationChannels()
 {
     fSmallAngleS_ActorAnimationChannels = DEG_1_ActorAnimationChannels;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_ActorAnimationChannels
 
 // @f4 0x142ab32e0
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActorAnimationChannels {
@@ -2437,7 +2429,6 @@ void atexit_fControllerIronSightMultSC()
 }   // namespace ns_atexit_fControllerIronSightMultSC
 
 // @f4 0x142be6f20
-namespace ns_atexit_fControllerXMaxSC {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2454,7 +2445,6 @@ void DestroyINISetting_fControllerXMax_Animation()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fControllerXMaxSC));
 	Setting_dtor(&fControllerXMaxSC);
 }
-}   // namespace ns_atexit_fControllerXMaxSC
 
 // @f4 0x142be6f60
 namespace ns_atexit_fControllerXOffsetSC {
@@ -2630,7 +2620,6 @@ void atexit_fDirectionSmoothedMaxSpeedSC()
 }   // namespace ns_atexit_fDirectionSmoothedMaxSpeedSC
 
 // @f4 0x142be7160
-namespace ns_atexit_fPlayerFirstSpeedBlendOutTimeSC {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -2647,7 +2636,6 @@ void DestroyINISetting_fPlayerFirstSpeedBlendOutTime_Animation()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fPlayerFirstSpeedBlendOutTimeSC));
 	Setting_dtor(&fPlayerFirstSpeedBlendOutTimeSC);
 }
-}   // namespace ns_atexit_fPlayerFirstSpeedBlendOutTimeSC
 
 // @f4 0x142be71a0
 namespace ns_atexit_fPlayerFirstSpeedDeltaSmoothedMaxAccelerationSC {

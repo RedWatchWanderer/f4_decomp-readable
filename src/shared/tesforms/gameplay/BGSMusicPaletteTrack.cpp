@@ -849,7 +849,6 @@ void ScatterTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBST
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack
 
 // @f4 0x1404b7680
-namespace ns_AutoRegisterCreator_ctor_BGSMusicPaletteTrack {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSMusicPaletteTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
 extern const void* const AutoRegisterFactory_vftable_BGSMusicPaletteTrack;
 // vtable of AutoRegisterCreator<BGSMusicPaletteTrack, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
@@ -869,7 +868,6 @@ const void** AutoRegisterCreator_BGSMusicPaletteTrack(const void** creator, cons
     *creator = &AutoRegisterCreator_vftable_BGSMusicPaletteTrack;
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_BGSMusicPaletteTrack
 
 // @f4 0x1404b76d0
 namespace ns_AutoRegisterFactory_ctor_BGSMusicPaletteTrack {
@@ -1421,7 +1419,6 @@ void BSIMusicTrackPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1404b7f70
-namespace ns_BSTDerivedCreator_BGSMusicPaletteTrack_BSIMusicTrack_Create {
 class MemoryManager;
 class BGSMusicPaletteTrack;
 class BSIMusicTrack;
@@ -1457,7 +1454,6 @@ BGSMusicPaletteTrack* BSTDerivedCreator<BGSMusicPaletteTrack, BSIMusicTrack>::Cr
     }
     return nullptr;
 }
-}   // namespace ns_BSTDerivedCreator_BGSMusicPaletteTrack_BSIMusicTrack_Create
 
 // @f4 0x1404b7fd0
 #pragma push_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
@@ -1476,12 +1472,10 @@ void BSTDerivedCreator_BGSMusicPaletteTrack_BSIMusicTrack_Destroy(void*, BSIMusi
 #pragma pop_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
 
 // @f4 0x1404b7ff0
-namespace ns_BSTScatterTableKernel_DestructEntry_BSIMusicTrack {
 void BSTScatterTableKernel_DestructEntry_BSIMusicTrack(void* rcx)
 {
     *(void**)((char*)rcx + 0x10) = nullptr;
 }
-}   // namespace ns_BSTScatterTableKernel_DestructEntry_BSIMusicTrack
 
 // @f4 0x1404b8000
 namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_DestructItems {
@@ -1492,12 +1486,10 @@ void BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_DestructItems()
 }   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1404b8010
-namespace ns_BSIMusicTrack_DoClearDucking {
 // Does nothing (an empty override or callback).
 void BSIMusicTrack_DoClearDucking()
 {
 }
-}   // namespace ns_BSIMusicTrack_DoClearDucking
 
 // @f4 0x1404b8020
 namespace ns_BSIMusicTrack_DoSetDuckingAttenuation {
@@ -1565,14 +1557,12 @@ float BGSMusicPaletteTrack::GetDuration()
 }   // namespace ns_BGSMusicPaletteTrack_GetDurationImpl
 
 // @f4 0x1404b8050
-namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_GetIndex {
 int64_t BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
 {
     int64_t a = *reinterpret_cast<int64_t*>(rdx);
     int64_t b = *reinterpret_cast<int64_t*>(rcx);
     return (a - b) >> 3;
 }
-}   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_GetIndex
 
 // @f4 0x1404b8060
 namespace ns_BSIMusicTrack_GetMusicStatus {
@@ -1752,12 +1742,10 @@ void BSIMusicTrackPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uin
 }   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x1404b8220
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSIMusicTrack {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSIMusicTrack()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSIMusicTrack
 
 // @f4 0x1404b8230
 namespace ns_BSIMusicTrack_Pause {
@@ -1957,7 +1945,6 @@ void BSTScatterTableBase_Rehash_BSIMusicTrack(void* self)
 }   // namespace ns_BSTScatterTableBase_Rehash_BSIMusicTrack
 
 // @f4 0x1404b8450
-namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_Remove {
 void BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1975,7 +1962,6 @@ void BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_Remove(void* storage, uint32_t
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1404b84b0
 namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveAt {
@@ -2221,7 +2207,6 @@ void atexit_BSTSingletonImplicit_instance_BSIMusicTrack() { BSTScatterTableBase_
 }   // namespace ns_atexit_BSTSingletonImplicit_instance_BSIMusicTrack
 
 // @f4 0x142b6bc60
-namespace ns_atexit_registerBGSMusicPaletteTrack {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_BSIMusicTrack_vftable;
@@ -2231,4 +2216,3 @@ void atexit_registerBGSMusicPaletteTrack()
 {
     registerBGSMusicPaletteTrack = &IBSTCreator_BSIMusicTrack_vftable;
 }
-}   // namespace ns_atexit_registerBGSMusicPaletteTrack

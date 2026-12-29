@@ -6,7 +6,6 @@
 #include <stdint.h>
 
 // @f4 0x142937c20
-namespace ns_CxxUnhandledExceptionFilter {
 __declspec(noreturn) void terminate_2();
 
 // Terminates (terminate_2) on a C++ exception (magic 0x19930520..22 or 0x1994000); otherwise 0.
@@ -21,10 +20,8 @@ LONG __CxxUnhandledExceptionFilter(EXCEPTION_POINTERS* pointers)
     }
     return 0;
 }
-}   // namespace ns_CxxUnhandledExceptionFilter
 
 // @f4 0x142937c58
-namespace ns_CxxSetUnhandledExceptionFilter {
 uint64_t crtSetUnhandledExceptionFilter(uint64_t);
 
 extern unsigned char CxxUnhandledExceptionFilter[];
@@ -34,4 +31,3 @@ uint32_t CxxSetUnhandledExceptionFilter()
     crtSetUnhandledExceptionFilter(reinterpret_cast<uintptr_t>(CxxUnhandledExceptionFilter));
     return 0;
 }
-}   // namespace ns_CxxSetUnhandledExceptionFilter

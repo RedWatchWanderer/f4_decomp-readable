@@ -8,7 +8,6 @@
 #include "shared/ConstructedObject.h"
 
 // @f4 0x141af5010
-namespace ns_BSNullImplAudioListener_ctor {
 // Base constructor of the object.
 void BSAudioListener_ctor(ConstructedObject* object);
 
@@ -21,17 +20,14 @@ ConstructedObject* BSNullImplAudioListener_ctor(ConstructedObject* object)
     object->vtable = &BSNullImplAudioListener_vftable;
     return object;
 }
-}   // namespace ns_BSNullImplAudioListener_ctor
 
 // @f4 0x141af5040
-namespace ns_BSNullImplAudioListener_SetPosition {
 // src: REASONED copies the observed fields in order.
 void CopyDword0To8And4ToCAnd8To10(uint32_t* dest, const uint32_t* src) {
     dest[2] = src[0];
     dest[3] = src[1];
     dest[4] = src[2];
 }
-}   // namespace ns_BSNullImplAudioListener_SetPosition
 
 // @f4 0x141af5060
 namespace ns_BSNullImplAudioListener_SetOrientation {

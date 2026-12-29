@@ -422,11 +422,9 @@ __int64 CombatPathRequest_GetRequest_CombatPathingGoalPolicyFindCover(const __in
 }   // namespace ns_CombatPathRequest_GetRequest_CombatPathingGoalPolicyFindCover
 
 // @f4 0x14101f930
-namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
 // CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover: qword getter at far offset 0xd0.
 // src: reasoned â€” far-offset getter via byte arithmetic (Q4).
 long long CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void* self) { return *(long long*)((char*)self + 0xd0); }
-}   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
 // @f4 0x14101f940
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
@@ -1580,13 +1578,11 @@ const NiPoint3* MovementState::CombatCoverLocation_QCurrentCoverLocation() const
 }   // namespace ns_CombatCoverLocation_QCurrentCoverLocation
 
 // @f4 0x141020820
-namespace ns_CombatCoverSearch_QCurrentDistance {
 // src: reasoned - float at offset 0x164
 float CombatCoverSearch_QCurrentDistance(void* self)
 {
     return ((fields::CombatCoverSearch *)self)->fCurrentDistance;
 }
-}   // namespace ns_CombatCoverSearch_QCurrentDistance
 
 // @f4 0x141020830
 namespace ns_CombatCoverSearch_QCurrentLocation {
@@ -2268,11 +2264,9 @@ extern "C" void* CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyFindC
 }   // namespace ns_CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyFindCover
 
 // @f4 0x141020b60
-namespace ns_CombatPathingRequestGeneric_QSearchPolicy_CombatPathingGoalPolicyFindCover {
 // CombatPathingRequestGeneric_QSearchPolicy_CombatPathingGoalPolicyFindCover: returns address 0x178 into self.
 // src: reasoned â€” sub-object address via byte arithmetic (Q4).
 void* CombatPathingRequestGeneric_QSearchPolicy_CombatPathingGoalPolicyFindCover(void* self) { return (char*)self + 0x178; }
-}   // namespace ns_CombatPathingRequestGeneric_QSearchPolicy_CombatPathingGoalPolicyFindCover
 
 // @f4 0x141020b70
 namespace ns_CombatCoverSearchData_QSecondaryThreatArray {
@@ -3761,7 +3755,6 @@ void* CombatPathT_StartRequest_CombatSharedPathT_CombatCoveredPath_CombatPathReq
 }   // namespace ns_CombatPathT_StartRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
 // @f4 0x141022070
-namespace ns_CombatPathT_StartRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
 // src: reasoned name
 
 void* CombatPathRequest_Start_CombatPathingGoalPolicyFindCover(void*, void*);
@@ -3770,7 +3763,6 @@ void* CombatPathT_StartRequest_CombatSharedPathT_CombatPath_CombatPathRequestGen
 {
     return CombatPathRequest_Start_CombatPathingGoalPolicyFindCover(rcx + 152, rcx);
 }
-}   // namespace ns_CombatPathT_StartRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
 // @f4 0x141022080
 namespace ns_CombatPathT_StartRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
@@ -4421,7 +4413,6 @@ void init_autoRegisterCombatPathingRequestFindCover() {
 }   // namespace ns_init_autoRegisterCombatPathingRequestFindCover
 
 // @f4 0x142ab8000
-namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatCoverUtilities {
 extern float fHk2BSScaleSC_CombatCoverUtilities;
 extern float fBS2HkScaleSC_CombatCoverUtilities;
 
@@ -4430,7 +4421,6 @@ void init_bhkConvert_fBS2HkScaleSC_CombatCoverUtilities()
 {
     fBS2HkScaleSC_CombatCoverUtilities = 1.0f / fHk2BSScaleSC_CombatCoverUtilities;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatCoverUtilities
 
 // @f4 0x142ab8020
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatCoverUtilities {
@@ -4663,14 +4653,12 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatCoverUtilities
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatCoverUtilities
 
 // @f4 0x142bea0d0
-namespace ns_atexit_CombatCurrentCoverLocationKey {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char CombatCurrentCoverLocationKey;
 void CombatBlackboardMemberBase_dtor(void *object);
 
 void atexit_CombatCurrentCoverLocationKey() { CombatBlackboardMemberBase_dtor(&CombatCurrentCoverLocationKey); }
-}   // namespace ns_atexit_CombatCurrentCoverLocationKey
 
 // @f4 0x142bea0e0
 namespace ns_atexit_autoRegisterCombatPathingRequestFindCover {

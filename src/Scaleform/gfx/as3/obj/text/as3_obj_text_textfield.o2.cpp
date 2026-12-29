@@ -378,7 +378,6 @@ void TextFormat::fontSet(const Value&, const ASString& value)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_fontSet
 
 // @f4 0x1423b4500
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_AS3_Obj_Text_All {
 void Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_SPtr(void* context, uint64_t* result);
 
 uint64_t* Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_AS3_Obj_Text_All(void* context, uint64_t* result)
@@ -387,7 +386,6 @@ uint64_t* Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_AS3_Ob
     Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_SPtr(context, result);
     return result;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_AS3_Obj_Text_All
 
 // @f4 0x1423b4730
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharIndexAtPoint {
@@ -546,7 +544,6 @@ void TextField::getLineIndexAtPoint(long& result, double x, double y)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineIndexAtPoint
 
 // @f4 0x1423b4880
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineIndexOfChar {
 extern "C" int32_t Scaleform_Render_Text_DocView_GetLineIndexOfChar(void* self, uint32_t index);
 
 extern "C" void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineIndexOfChar(void* self, uint32_t* out, int32_t index)
@@ -564,10 +561,8 @@ extern "C" void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineIndexOfChar
     }
     *out = v;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineIndexOfChar
 
 // @f4 0x1423b48c0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineLength {
 extern "C" uint64_t Scaleform_Render_Text_DocView_GetLineLength(void* self, uint32_t index, uint32_t unused);
 
 extern "C" void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineLength(void* self, uint32_t* out, int32_t index)
@@ -581,10 +576,8 @@ extern "C" void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineLength(void
     uint64_t result = Scaleform_Render_Text_DocView_GetLineLength(target, static_cast<uint32_t>(index), 0);
     *out = (result != 0xFFFFFFFFFFFFFFFFULL) ? static_cast<uint32_t>(result) : 0xFFFFFFFF;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineLength
 
 // @f4 0x1423b4910
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_AS3_Obj_Text_All {
 struct Self;
 struct Result;
 void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_SPtr(Self* self, Result** out);
@@ -596,10 +589,8 @@ Result** Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_AS3_Obj_Te
     Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_SPtr(self, out);
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_AS3_Obj_Text_All
 
 // @f4 0x1423b4c40
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineOffset {
 extern "C" uint64_t Scaleform_Render_Text_DocView_GetLineOffset(void* self, uint32_t index);
 
 extern "C" void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineOffset(void* self, uint32_t* out, int32_t index)
@@ -617,10 +608,8 @@ extern "C" void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineOffset(void
     }
     *out = v;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineOffset
 
 // @f4 0x1423b4dd0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getParagraphLength {
 uint64_t Scaleform_Render_Text_DocView_GetParagraphLength(uint64_t, int64_t);
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_text_TextField_getParagraphLength(uint64_t self, uint64_t result, uint64_t charIndex)
@@ -631,7 +620,6 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_text_TextField_getParagraphLength(uint64
     *reinterpret_cast<uint32_t*>(result) = static_cast<uint32_t>(callResult1);
     return callResult1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getParagraphLength
 
 // @f4 0x1423b4e00
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getSelected {
@@ -839,7 +827,6 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getText(Context* context, 
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getText
 
 // @f4 0x1423b63c0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_AS3_Obj_Text_All {
 struct Self;
 struct Result;
 void Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_SPtr(Self* self, Result** out);
@@ -851,10 +838,8 @@ Result** Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_AS3_Obj_Tex
     Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_SPtr(self, out);
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_AS3_Obj_Text_All
 
 // @f4 0x1423b6570
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_AS3_Obj_Text_All {
 struct Self;
 struct Result;
 void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_SPtr(Self* self, Result** out);
@@ -866,7 +851,6 @@ Result** Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_AS3_Obj
     Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_SPtr(self, out);
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_AS3_Obj_Text_All
 
 // @f4 0x1423b66c0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_gridFitTypeGet {
@@ -1525,7 +1509,6 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextField_maxCharsSet(Object* apArg1, v
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_maxCharsSet
 
 // @f4 0x1423b6a20
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_maxScrollHGet {
 uint64_t Scaleform_Render_Text_DocView_GetMaxHScroll(uint64_t);
 
 extern double real_3fa999999999999a;
@@ -1539,7 +1522,6 @@ int32_t Scaleform_GFx_AS3_Instances_fl_text_TextField_maxScrollHGet(uint64_t sel
     *reinterpret_cast<uint32_t*>(result) = static_cast<uint32_t>(static_cast<int32_t>((static_cast<double>(static_cast<int64_t>(static_cast<uint64_t>(static_cast<uint32_t>(callResult1)))) * value4)));
     return static_cast<int32_t>((static_cast<double>(static_cast<int64_t>(static_cast<uint64_t>(static_cast<uint32_t>(callResult1)))) * value4));
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_maxScrollHGet
 
 // @f4 0x1423b6a60
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_maxScrollVGet {
@@ -1720,7 +1702,6 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextField_multilineSet(uint8_t* self, u
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_multilineSet
 
 // @f4 0x1423b6b50
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_numLinesGet {
 uint64_t Scaleform_Render_Text_DocView_GetLinesCount(uint64_t);
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_text_TextField_numLinesGet(uint64_t self, uint64_t result)
@@ -1731,10 +1712,8 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_text_TextField_numLinesGet(uint64_t self
     *reinterpret_cast<uint32_t*>(result) = static_cast<uint32_t>(callResult1);
     return callResult1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_numLinesGet
 
 // @f4 0x1423b6b80
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_parseCSS {
 uint64_t Scaleform_GFx_Text_StyleManager_ParseCSS(uint64_t, uint64_t, uint32_t);
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_parseCSS(uint64_t self, uint64_t result, uint64_t CSSText)
@@ -1755,7 +1734,6 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_parseCSS(uint64_t self, 
     *reinterpret_cast<uint32_t*>(self + 0x80) = 3;
     return callResult1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_parseCSS
 
 // @f4 0x1423b6e70
 namespace ns_Scaleform_GFx_AS3_CSSTextFormatLoader_processSub {
@@ -2064,7 +2042,6 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_rightMarginSet(Binding* self
 #pragma pop_macro("AS3_VALUE_ASSIGN_DECL")
 
 // @f4 0x1423b7b70
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollHGet {
 uint64_t Scaleform_Render_Text_DocView_GetHScrollOffset(uint64_t);
 
 extern double real_3fa999999999999a;
@@ -2078,7 +2055,6 @@ int32_t Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollHGet(uint64_t self, 
     *reinterpret_cast<uint32_t*>(result) = static_cast<uint32_t>(static_cast<int32_t>((static_cast<double>(static_cast<int64_t>(static_cast<uint64_t>(static_cast<uint32_t>(callResult1)))) * value4)));
     return static_cast<int32_t>((static_cast<double>(static_cast<int64_t>(static_cast<uint64_t>(static_cast<uint32_t>(callResult1)))) * value4));
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollHGet
 
 // @f4 0x1423b7bb0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollHSet {
@@ -2144,7 +2120,6 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollVGet(TargetObject* self
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollVGet
 
 // @f4 0x1423b7c30
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollVSet {
 extern "C" void Scaleform_Render_Text_DocView_SetVScrollOffset(void* self, int index);
 extern "C" void Scaleform_GFx_TextField_SetDirtyFlag(void* self);
 
@@ -2158,7 +2133,6 @@ extern "C" void Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollVSet(void* s
     Scaleform_Render_Text_DocView_SetVScrollOffset(target, count - 1);
     Scaleform_GFx_TextField_SetDirtyFlag(obj);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollVSet
 
 // @f4 0x1423b7c70
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_selectableGet {
@@ -2287,7 +2261,6 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextField_selectionEndIndexGet(TargetOb
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_selectionEndIndexGet
 
 // @f4 0x1423b7ce0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_setSelectColor {
 void Scaleform_GFx_StaticTextSnapshotData_SetSelectColor(void*, void*);
 
 void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_setSelectColor(void* obj, void* unused, uint32_t value)
@@ -2296,7 +2269,6 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_setSelectColor(void* obj, 
     ((uint8_t*)&temp)[3] = 0xff;
     Scaleform_GFx_StaticTextSnapshotData_SetSelectColor((uint8_t*)obj + 0x40, &temp);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_setSelectColor
 
 // @f4 0x1423b7d10
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_setSelected {
@@ -2440,7 +2412,6 @@ void MemberWriter::Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_setStyle(const
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_setStyle
 
 // @f4 0x1423b7e80
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_setTextFormat {
 // src: PC_PDB_2019 0x1423b7e80 (declaration types; members are read and written at byte offsets)
 
 void Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(uint8_t*, uint8_t*);
@@ -2491,7 +2462,6 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextField_setTextFormat(uint8_t* self, 
         return;
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_setTextFormat
 
 // @f4 0x1423b7fb0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_sharpnessGet {
@@ -2582,7 +2552,6 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_sizeSet(Binding* self, void*
 #pragma pop_macro("AS3_VALUE_ASSIGN_DECL")
 
 // @f4 0x1423b8040
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_styleNamesGet_AS3_Obj_Text_All {
 struct Self;
 struct Result;
 void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_styleNamesGet_SPtr(Self* self, Result** out);
@@ -2594,7 +2563,6 @@ Result** Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_styleNamesGet_AS3_Obj_Te
     Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_styleNamesGet_SPtr(self, out);
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_styleNamesGet_AS3_Obj_Text_All
 
 // @f4 0x1423b82d0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetGet_AS3_Obj_Text_All {
@@ -2992,7 +2960,6 @@ void TextField::styleSheetSet(const Value&, StyleSheet* styleSheet)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetSet
 
 // @f4 0x1423b8500
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_AS3_Obj_Text_All {
 struct Self;
 struct Result;
 void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_SPtr(Self* self, Result** out);
@@ -3004,7 +2971,6 @@ Result** Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_AS3_Obj_Text
     Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_SPtr(self, out);
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_AS3_Obj_Text_All
 
 // @f4 0x1423b8520
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_SPtr {
@@ -3783,7 +3749,6 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextField_thicknessSet(const Binding* b
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_thicknessSet
 
 // @f4 0x1423b88e0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_AS3_Obj_Text_All {
 struct Self;
 struct Result;
 void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_SPtr(Self* self, Result** out);
@@ -3795,7 +3760,6 @@ Result** Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_AS3_Obj_Text_A
     Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_SPtr(self, out);
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_AS3_Obj_Text_All
 
 // @f4 0x1423b8900
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_SPtr {
@@ -4451,7 +4415,6 @@ void TextField::wordWrapGet(bool& result)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_wordWrapGet
 
 // @f4 0x1423b8c90
-namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_wordWrapSet {
 uint64_t Scaleform_GFx_TextField_SetDirtyFlag(uint64_t);
 uint64_t Scaleform_Render_Text_DocView_ClearWordWrap(uint64_t);
 uint64_t Scaleform_GFx_AS3_Instances_fl_text_TextField_UpdateAutosizeSettings(uint64_t);
@@ -4474,10 +4437,8 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_text_TextField_wordWrapSet(uint64_t self
     }
     return Scaleform_GFx_TextField_SetDirtyFlag(value1);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_wordWrapSet
 
 // @f4 0x142b31ad0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Text_All {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -4488,7 +4449,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Text_All
 
 // @f4 0x142b31b10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Font_1 {

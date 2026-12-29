@@ -2403,8 +2403,6 @@ SettingT<INISettingCollection> bBackgroundCellLoads("bBackgroundCellLoads:Backgr
 }   // namespace ns_init_bBackgroundCellLoads
 
 // @f4 0x142b68770
-namespace ns_atexit_bBackgroundCellLoads {
 // src: PC_PDB_2019 0x1429cb230: bBackgroundCellLoads. One definition, two functions: its dynamic initializer 0x1429cb230 and its atexit
 // destructor 0x142b68770.
 SettingT<INISettingCollection> bBackgroundCellLoads("bBackgroundCellLoads:BackgroundLoad", true);
-}   // namespace ns_atexit_bBackgroundCellLoads

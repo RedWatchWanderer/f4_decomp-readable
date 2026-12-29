@@ -544,11 +544,9 @@ SettingT<INIPrefSettingCollection> bScreenSpaceReflections("bScreenSpaceReflecti
 }   // namespace ns_atexit_bScreenSpaceReflections
 
 // @f4 0x142c080b0
-namespace ns_atexit_bScreenSpaceSubsurfaceScattering {
 // src: PC_PDB_2019 0x142b49d30: bScreenSpaceSubsurfaceScattering. One definition, two functions: its dynamic initializer 0x142b49d30 and its atexit
 // destructor 0x142c080b0.
 SettingT<INIPrefSettingCollection> bScreenSpaceSubsurfaceScattering("bScreenSpaceSubsurfaceScattering:LightingShader", true);
-}   // namespace ns_atexit_bScreenSpaceSubsurfaceScattering
 
 // @f4 0x142c080f0
 namespace ns_atexit_fDefaultDecalLODFadeEnd {
@@ -572,11 +570,9 @@ SettingT<INISettingCollection> fDefaultEnvmapLODFadeEnd("fEnvmapLODFadeEnd:Light
 }   // namespace ns_atexit_fDefaultEnvmapLODFadeEnd
 
 // @f4 0x142c081b0
-namespace ns_atexit_fDefaultEnvmapLODFadeStart {
 // src: PC_PDB_2019 0x142b49ee0: fDefaultEnvmapLODFadeStart. One definition, two functions: its dynamic initializer 0x142b49ee0 and its atexit
 // destructor 0x142c081b0.
 SettingT<INISettingCollection> fDefaultEnvmapLODFadeStart("fEnvmapLODFadeStart:LightingShader", 0.09f);
-}   // namespace ns_atexit_fDefaultEnvmapLODFadeStart
 
 // @f4 0x142c081f0
 namespace ns_atexit_fDefaultEyeEnvmapLODEnd {
@@ -600,11 +596,9 @@ SettingT<INISettingCollection> fDefaultRefractionLODFadeStart("fRefractionLODFad
 }   // namespace ns_atexit_fDefaultRefractionLODFadeStart
 
 // @f4 0x142c082b0
-namespace ns_atexit_fDefaultSpecularLODFadeEnd {
 // src: PC_PDB_2019 0x142b4a0a0: fDefaultSpecularLODFadeEnd. One definition, two functions: its dynamic initializer 0x142b4a0a0 and its atexit
 // destructor 0x142c082b0.
 SettingT<INISettingCollection> fDefaultSpecularLODFadeEnd("fSpecularLODFadeEnd:LightingShader", 0.1f);
-}   // namespace ns_atexit_fDefaultSpecularLODFadeEnd
 
 // @f4 0x142c082f0
 namespace ns_atexit_fDefaultSpecularLODFadeStart {
@@ -628,11 +622,9 @@ SettingT<INISettingCollection> fHairPrimSpecPow("fHairPrimSpecPow:HairLighting",
 }   // namespace ns_atexit_fHairPrimSpecPow
 
 // @f4 0x142c083b0
-namespace ns_atexit_fHairPrimSpecScale {
 // src: PC_PDB_2019 0x142b4a260: fHairPrimSpecScale. One definition, two functions: its dynamic initializer 0x142b4a260 and its atexit
 // destructor 0x142c083b0.
 SettingT<INISettingCollection> fHairPrimSpecScale("fHairPrimSpecScale:HairLighting", 0.02f);
-}   // namespace ns_atexit_fHairPrimSpecScale
 
 // @f4 0x142c083f0
 namespace ns_atexit_fHairPrimSpecShift {
@@ -656,11 +648,9 @@ SettingT<INISettingCollection> fHairSecSpecScale("fHairSecSpecScale:HairLighting
 }   // namespace ns_atexit_fHairSecSpecScale
 
 // @f4 0x142c084b0
-namespace ns_atexit_fHairSecSpecShift {
 // src: PC_PDB_2019 0x142b4a420: fHairSecSpecShift. One definition, two functions: its dynamic initializer 0x142b4a420 and its atexit
 // destructor 0x142c084b0.
 SettingT<INISettingCollection> fHairSecSpecShift("fHairSecSpecShift:HairLighting", -0.4f);
-}   // namespace ns_atexit_fHairSecSpecShift
 
 // @f4 0x142c084f0
 namespace ns_atexit_fWetSpeed {

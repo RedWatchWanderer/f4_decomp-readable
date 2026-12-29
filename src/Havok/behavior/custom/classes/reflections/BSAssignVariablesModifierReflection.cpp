@@ -5,7 +5,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141df0620
-namespace ns_finishLoadedObjectBSAssignVariablesModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSAssignVariablesModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -15,7 +14,6 @@ void finishLoadedObjectBSAssignVariablesModifier(void* apThis)
 	if (apThis)
 		BSAssignVariablesModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSAssignVariablesModifier
 
 // @f4 0x141df0640
 namespace ns_cleanupLoadedObjectBSAssignVariablesModifier {
@@ -56,7 +54,6 @@ const void* getVtableBSAssignVariablesModifier()
 }   // namespace ns_getVtableBSAssignVariablesModifier
 
 // @f4 0x142b06050
-namespace ns_init_BSAssignVariablesModifierClass {
 extern unsigned char BSAssignVariablesModifierClass_Members[];
 extern unsigned char BSAssignVariablesModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -68,10 +65,8 @@ void init_BSAssignVariablesModifierClass()
 {
     hkClass_ctor(BSAssignVariablesModifierClass, "BSAssignVariablesModifier", hkbModifierClass, 280, 0, 0, 0, 0, BSAssignVariablesModifierClass_Members, 48, BSAssignVariablesModifier_Default, 0, 0, 1);
 }
-}   // namespace ns_init_BSAssignVariablesModifierClass
 
 // @f4 0x142b060c0
-namespace ns_init_BSAssignVariablesModifierTypeInfo {
 extern const char* BSAssignVariablesModifierTypeInfo;
 extern const char* BSAssignVariablesModifierTypeInfo_m_scopedName;
 extern void* BSAssignVariablesModifierTypeInfo_m_finishLoadedObjectFunction;
@@ -92,4 +87,3 @@ void init_BSAssignVariablesModifierTypeInfo()
 	BSAssignVariablesModifierTypeInfo_m_vtable = pType;
 	BSAssignVariablesModifierTypeInfo_m_size = 0x118;
 }
-}   // namespace ns_init_BSAssignVariablesModifierTypeInfo

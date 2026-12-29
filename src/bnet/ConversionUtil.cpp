@@ -10,7 +10,6 @@
 #include <stdio.h>
 
 // @f4 0x14267fb40
-namespace ns_bnet_ConversionUtil_Base64DecodedSize {
 uint64_t base64_decode_bhvr(uint64_t, uint32_t, uint64_t, uint64_t);
 
 uint64_t bnet_ConversionUtil_Base64DecodedSize(uint64_t arg1, uint64_t arg2)
@@ -20,10 +19,8 @@ uint64_t bnet_ConversionUtil_Base64DecodedSize(uint64_t arg1, uint64_t arg2)
     const uint64_t callResult1 = base64_decode_bhvr(arg1, 0, arg2, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
-}   // namespace ns_bnet_ConversionUtil_Base64DecodedSize
 
 // @f4 0x14267fcb0
-namespace ns_bnet_ConversionUtil_DecodeFromBase64 {
 extern "C" void *base64_decode_bhvr(void *a1, void *p, void *a2, unsigned int *out);
 extern "C" void bnet_impl_FixedVector_resize_uchar_1000(void *a3, void *r);
 
@@ -42,7 +39,6 @@ bool LookupFoundSlot(void *a1, void *a2, void *a3)
     base64_decode_bhvr(a1, p, a2, &local50);
     return local50 != 0;
 }
-}   // namespace ns_bnet_ConversionUtil_DecodeFromBase64
 
 // @f4 0x14267fd20
 namespace ns_bnet_ConversionUtil_EncodeToBase64 {
@@ -74,7 +70,6 @@ bool bnet_ConversionUtil_EncodeToBase64(void* obj, size_t size, BufferBlock* blo
 }   // namespace ns_bnet_ConversionUtil_EncodeToBase64
 
 // @f4 0x14267feb0
-namespace ns_bnet_ConversionUtil_ToInt_char {
 extern void (*imp_atoi)(void);
 
 void bnet_ConversionUtil_ToInt(void)
@@ -82,19 +77,15 @@ void bnet_ConversionUtil_ToInt(void)
     imp_atoi();
     return;
 }
-}   // namespace ns_bnet_ConversionUtil_ToInt_char
 
 // @f4 0x14267fec0
-namespace ns_bnet_ConversionUtil_ToInt_wchar_t {
 // src: reasoned tail-call wrapper for _wtoi
 int __cdecl WtoiThunk(const wchar_t* str)
 {
     return _wtoi(str);
 }
-}   // namespace ns_bnet_ConversionUtil_ToInt_wchar_t
 
 // @f4 0x14267fed0
-namespace ns_bnet_ConversionUtil_ToSizeType_char {
 extern const char str_Iu[];
 
 uint64_t bnet_ConversionUtil_ToSizeType_char(const char* source)
@@ -103,10 +94,8 @@ uint64_t bnet_ConversionUtil_ToSizeType_char(const char* source)
     sscanf_s(source, str_Iu, &value);
     return value;
 }
-}   // namespace ns_bnet_ConversionUtil_ToSizeType_char
 
 // @f4 0x14267fef0
-namespace ns_bnet_ConversionUtil_ToSizeType_wchar_t {
 extern const wchar_t str_Iu_2[];
 
 // Reasoned: parses a 64-bit value from the text.
@@ -116,4 +105,3 @@ uint64_t bnet_ConversionUtil_ToSizeType_wchar_t(const wchar_t* text)
     swscanf_s(text, str_Iu_2, &value);
     return value;
 }
-}   // namespace ns_bnet_ConversionUtil_ToSizeType_wchar_t

@@ -66,7 +66,6 @@ void* getVtablehkbnpRagdollInterface()
 }   // namespace ns_getVtablehkbnpRagdollInterface
 
 // @f4 0x142b0a580
-namespace ns_init_hkbnpRagdollInterfaceClass {
 extern unsigned char hkbnpRagdollInterface_Members[];
 extern unsigned char hkbRagdollInterfaceClass[];
 extern unsigned char hkbnpRagdollInterfaceClass[];
@@ -77,7 +76,6 @@ void init_hkbnpRagdollInterfaceClass()
 {
     hkClass_ctor(hkbnpRagdollInterfaceClass, "hkbnpRagdollInterface", hkbRagdollInterfaceClass, 96, 0, 0, 0, 0, hkbnpRagdollInterface_Members, 5, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbnpRagdollInterfaceClass
 
 // @f4 0x142b0a5f0
 namespace ns_init_hkbnpRagdollInterfaceTypeInfo {

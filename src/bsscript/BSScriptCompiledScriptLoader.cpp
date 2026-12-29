@@ -10004,12 +10004,10 @@ void BSTScatterTableKernel_NoOpFunctor_UnlinkedTypes_Function()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_UnlinkedTypes_Function
 
 // @f4 0x14272ded0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_ObjVariable {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_ObjVariable()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ObjVariable
 
 // @f4 0x14272dee0
 namespace ns_BSTScatterTableKernel_NoOpFunctor_ByteCode {

@@ -7,7 +7,6 @@
 #include "shared/hkTypeInfo.h"
 
 // @f4 0x141de26e0
-namespace ns_finishLoadedObjecthkbEventDrivenModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbEventDrivenModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -17,7 +16,6 @@ void finishLoadedObjecthkbEventDrivenModifier(void* apThis)
 	if (apThis)
 		hkbEventDrivenModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbEventDrivenModifier
 
 // @f4 0x141de2700
 namespace ns_cleanupLoadedObjecthkbEventDrivenModifier {
@@ -73,7 +71,6 @@ void* getVtablehkbEventDrivenModifier()
 }   // namespace ns_getVtablehkbEventDrivenModifier
 
 // @f4 0x142afbad0
-namespace ns_init_hkbEventDrivenModifierClass {
 extern unsigned char hkbEventDrivenModifier_Members[];
 extern unsigned char hkbEventDrivenModifier_Default[];
 extern unsigned char hkbEventDrivenModifierClass[];
@@ -85,10 +82,8 @@ void init_hkbEventDrivenModifierClass()
 {
     hkClass_ctor(hkbEventDrivenModifierClass, "hkbEventDrivenModifier", hkbModifierWrapperClass, 112, 0, 0, 0, 0, hkbEventDrivenModifier_Members, 4, hkbEventDrivenModifier_Default, 0, 0, 0);
 }
-}   // namespace ns_init_hkbEventDrivenModifierClass
 
 // @f4 0x142afbb40
-namespace ns_init_hkbEventDrivenModifierTypeInfo {
 extern hkTypeInfo hkbEventDrivenModifierTypeInfo;
 const void* getVtablehkbEventDrivenModifier();
 void finishLoadedObjecthkbEventDrivenModifier(void* object, int finishing);
@@ -105,4 +100,3 @@ void InitTypeInfo_hkbEventDrivenModifier()
     hkbEventDrivenModifierTypeInfo.vtable = vtable;
     hkbEventDrivenModifierTypeInfo.size = 0x70;
 }
-}   // namespace ns_init_hkbEventDrivenModifierTypeInfo

@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142af3160
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysColorModifier {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysColorModifier;
@@ -19,10 +18,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysColorModifier()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysColorModifier = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysColorModifier
 
 // @f4 0x142af3180
-namespace ns_init_ISQRT_FACTOR_NiPSysColorModifier {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -40,4 +37,3 @@ void init_ISQRT_FACTOR_NiPSysColorModifier()
 
     ISQRT_FACTOR_NiPSysColorModifier = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysColorModifier

@@ -24,14 +24,12 @@ unsigned int RoundUpToPowerOfTwo(unsigned int value)
 }   // namespace ns_BSTSmallIndexScatterTableUtil_RoundUp
 
 // @f4 0x141b16980
-namespace ns_BSTSmallIndexScatterTableUtil_InitializeToUnoccupied {
 // Reasoned: fills a run of 32-bit values with -1.
 void BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(uint32_t* values, uint32_t count)
 {
     for (uint32_t i = 0; i < count; ++i)
         values[i] = 0xFFFFFFFF;
 }
-}   // namespace ns_BSTSmallIndexScatterTableUtil_InitializeToUnoccupied
 
 // @f4 0x141b169b0
 namespace ns_BSTSmallIndexScatterTableUtil_ResizeTable {
@@ -121,7 +119,6 @@ uint32_t* BSTSmallIndexScatterTableUtil_NewTable(uint32_t count)
 }   // namespace ns_BSTSmallIndexScatterTableUtil_NewTable
 
 // @f4 0x141b16b20
-namespace ns_BSTSmallIndexScatterTableUtil_DeleteTable {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -138,4 +135,3 @@ extern "C" void BSTSmallIndexScatterTableUtil_DeleteTable(void* self)
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
 }
-}   // namespace ns_BSTSmallIndexScatterTableUtil_DeleteTable

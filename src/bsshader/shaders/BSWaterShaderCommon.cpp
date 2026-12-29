@@ -39,7 +39,6 @@ namespace BSWaterShaderVertexConstants
 }   // namespace ns_BSWaterShaderVertexConstants_GetString
 
 // @f4 0x1428dfc40
-namespace ns_BSWaterShaderVertexConstants_GetPerGeometryRegisterCount {
 int BSWaterShaderVertexConstants_GetPerGeometryRegisterCount(unsigned int code)
 {
     switch (code)
@@ -64,10 +63,8 @@ int BSWaterShaderVertexConstants_GetPerGeometryRegisterCount(unsigned int code)
         return 0;
     }
 }
-}   // namespace ns_BSWaterShaderVertexConstants_GetPerGeometryRegisterCount
 
 // @f4 0x1428dfca0
-namespace ns_BSWaterShaderPixelConstants_GetString {
 extern uint8_t str_SSLRParams0[];
 extern uint8_t str_SSLRParams1[];
 extern uint8_t str_VPOSOffset[];
@@ -156,10 +153,8 @@ uint8_t * BSWaterShaderPixelConstants_GetString(uint32_t auiIndex)
     return str_Add_your_constant_to_BSWaterShaderPixelC;
   }
 }
-}   // namespace ns_BSWaterShaderPixelConstants_GetString
 
 // @f4 0x1428dfe10
-namespace ns_BSWaterShaderPixelConstants_GetSize {
 // BSWaterShaderPixelConstants_GetSize (src: reasoned from jump-table dispatch in the executable).
 // Returns a small category code for an unsigned selector.
 int BSWaterShaderPixelConstants_GetSize(unsigned int x)
@@ -195,10 +190,8 @@ int BSWaterShaderPixelConstants_GetSize(unsigned int x)
     default: return 0;
     }
 }
-}   // namespace ns_BSWaterShaderPixelConstants_GetSize
 
 // @f4 0x1428dfeb0
-namespace ns_BSWaterShaderSamplers_GetString {
 extern "C" char str_Add_your_constant_to_BSWaterShaderSample[];
 
 // BSWaterShaderSamplers_GetString (src: reasoned from the sampler-name jump table in the executable).
@@ -221,7 +214,6 @@ char const* BSWaterShaderSamplers_GetString(unsigned int x)
     default: return (char const*)str_Add_your_constant_to_BSWaterShaderSample;
     }
 }
-}   // namespace ns_BSWaterShaderSamplers_GetString
 
 // @f4 0x1428dff70
 namespace ns_BSWaterShaderMacros_Get {
@@ -352,13 +344,10 @@ ShaderMacro* BSWaterShaderMacros_Get(unsigned flags, ShaderMacro* macros)
 }   // namespace ns_BSWaterShaderMacros_Get
 
 // @f4 0x1428e01c0
-namespace ns_BSWaterShaderMacros_GetVertexShaderID {
 // Returns argument 1 unchanged.
 int BSWaterShaderMacros_GetVertexShaderID(int value) { return value; }
-}   // namespace ns_BSWaterShaderMacros_GetVertexShaderID
 
 // @f4 0x1428e01d0
-namespace ns_BSWaterShaderMacros_GetPixelShaderID {
 // Keeps only the 4-bit field at bit 13 when it is 9 or 10; other values pass unchanged.
 uint32_t BSWaterShaderMacros_GetPixelShaderID(uint32_t flags)
 {
@@ -368,9 +357,6 @@ uint32_t BSWaterShaderMacros_GetPixelShaderID(uint32_t flags)
     }
     return flags;
 }
-}   // namespace ns_BSWaterShaderMacros_GetPixelShaderID
 
 // @f4 0x1428e01f0
-namespace ns_BSWaterShaderMacros_GetShaderVersion {
 int BSWaterShaderMacros_GetShaderVersion(void* self) { return 26; }
-}   // namespace ns_BSWaterShaderMacros_GetShaderVersion

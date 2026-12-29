@@ -31,14 +31,12 @@ bool BSSearchPath_GetNextSearchPath(Lookup* lookup, char* destination)
 }   // namespace ns_BSSearchPath_GetNextSearchPath
 
 // @f4 0x141b67290
-namespace ns_BSSearchPath_Access {
 class BSSearchPath;
 
 bool BSSearchPath_Access(const BSSearchPath*)
 {
     return true;
 }
-}   // namespace ns_BSSearchPath_Access
 
 // @f4 0x141b672a0
 namespace ns_BSSearchPath_GetBSSearchPath {
@@ -77,7 +75,6 @@ SearchPath* BSSearchPath_GetBSSearchPath()
 }   // namespace ns_BSSearchPath_GetBSSearchPath
 
 // @f4 0x141b67310
-namespace ns_BSSearchPath_ctor {
 // Base constructor of the object.
 void NiSearchPath_ctor(ConstructedObject* object);
 
@@ -90,10 +87,8 @@ ConstructedObject* BSSearchPath_ctor(ConstructedObject* object)
     object->vtable = &BSSearchPath_vftable;
     return object;
 }
-}   // namespace ns_BSSearchPath_ctor
 
 // @f4 0x141b67350
-namespace ns_BSSearchPath_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -116,4 +111,3 @@ void* ScalarDeletingDestructor(BSSearchPath* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_BSSearchPath_scalar_deleting_dtor

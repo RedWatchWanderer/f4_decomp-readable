@@ -686,7 +686,6 @@ void* ManagedResource::bnet_VCCS_Wallet_PurchaseResult_scalar_deleting_dtor(uint
 }   // namespace ns_bnet_VCCS_Wallet_PurchaseResult_scalar_deleting_dtor
 
 // @f4 0x142686730
-namespace ns_bnet_VCCS_Wallet_FillBody {
 void bnet_impl_JsonBuilder_AddKeyValue_char(void*, const char*, void*);
 void bnet_impl_JsonBuilder_AddKeyValue_bnet_VCCS_Price_Id(void*, const char*, int);
 
@@ -695,4 +694,3 @@ void bnet_VCCS_Wallet_FillBody(void* apArg1, int apArg2, void* apArg3)
     bnet_impl_JsonBuilder_AddKeyValue_bnet_VCCS_Price_Id(apArg1, "price_id", apArg2);
     bnet_impl_JsonBuilder_AddKeyValue_char(apArg1, "annotation", apArg3);
 }
-}   // namespace ns_bnet_VCCS_Wallet_FillBody

@@ -57,7 +57,6 @@ int NiStepColorKey_RegisterLoader()
 }   // namespace ns_NiStepColorKey_RegisterLoader
 
 // @f4 0x141c50630
-namespace ns_NiStepColorKey_RegisterSupportedFunctions {
 extern void* NiAnimationKey_ms_interps[];
 extern char NiStepColorKey_Interpolate[];
 extern unsigned __int64 NiAnimationKey_ms_curves[];
@@ -79,7 +78,6 @@ void NiStepColorKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned in
 	NiAnimationKey_ms_fillderived[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
 	NiAnimationKey_ms_inserts[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = (void*)NiStepColorKey_Insert;
 }
-}   // namespace ns_NiStepColorKey_RegisterSupportedFunctions
 
 // @f4 0x141c507b0
 namespace ns_NiStepColorKey_SaveToStream {
@@ -134,7 +132,6 @@ void NiStepColorKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
 }   // namespace ns_NiStepColorKey_Copy
 
 // @f4 0x141c50900
-namespace ns_NiStepColorKey_DeleteArray {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -152,7 +149,6 @@ void NiStepColorKey_DeleteArray(void* apArg1)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
     }
 }
-}   // namespace ns_NiStepColorKey_DeleteArray
 
 // @f4 0x141c50bb0
 namespace ns_NiStepColorKeyautoloader_ctor {
@@ -167,7 +163,6 @@ void* NiStepColorKeyautoloader_ctor(void* apArg1)
 }   // namespace ns_NiStepColorKeyautoloader_ctor
 
 // @f4 0x141c50be0
-namespace ns_NiStepColorKey_vector_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -197,7 +192,6 @@ void* NiStepColorKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiStepColorKey_vector_deleting_dtor
 
 // @f4 0x141c50c70
 namespace ns_NiStepColorKey_Equal {
@@ -212,7 +206,6 @@ void NiStepColorKey_Equal(void)
 }   // namespace ns_NiStepColorKey_Equal
 
 // @f4 0x142af2150
-namespace ns_init_theNiStepColorKeyautoloader {
 extern uint32_t NiStepColorKeyautoloaderresult;
 uint32_t NiStepColorKey_RegisterLoader();
 
@@ -220,4 +213,3 @@ void init_theNiStepColorKeyautoloader()
 {
     NiStepColorKeyautoloaderresult = NiStepColorKey_RegisterLoader();
 }
-}   // namespace ns_init_theNiStepColorKeyautoloader

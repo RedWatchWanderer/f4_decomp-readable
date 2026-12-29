@@ -2339,11 +2339,9 @@ SettingT<INISettingCollection> bAllowCreateGrass("bAllowCreateGrass:Grass", true
 }   // namespace ns_init_bAllowCreateGrass
 
 // @f4 0x1429ae440
-namespace ns_init_bAllowLoadGrass {
 // src: PC_PDB_2019 0x1429ae440: bAllowLoadGrass. One definition, two functions: its dynamic initializer 0x1429ae440 and its atexit
 // destructor 0x142b59010.
 SettingT<INISettingCollection> bAllowLoadGrass("bAllowLoadGrass:Grass", false);
-}   // namespace ns_init_bAllowLoadGrass
 
 // @f4 0x1429ae4a0
 namespace ns_init_bDrawShaderGrass {
@@ -2353,11 +2351,9 @@ SettingT<INISettingCollection> bDrawShaderGrass("bDrawShaderGrass:Grass", true);
 }   // namespace ns_init_bDrawShaderGrass
 
 // @f4 0x1429ae500
-namespace ns_init_bGenerateGrassDataFiles {
 // src: PC_PDB_2019 0x1429ae500: bGenerateGrassDataFiles. One definition, two functions: its dynamic initializer 0x1429ae500 and its atexit
 // destructor 0x142b59090.
 SettingT<INISettingCollection> bGenerateGrassDataFiles("bGenerateGrassDataFiles:Grass", false);
-}   // namespace ns_init_bGenerateGrassDataFiles
 
 // @f4 0x1429ae560
 namespace ns_init_bGrassPointLighting {
@@ -2367,11 +2363,9 @@ SettingT<INISettingCollection> bGrassPointLighting("bGrassPointLighting:Grass", 
 }   // namespace ns_init_bGrassPointLighting
 
 // @f4 0x1429ae5c0
-namespace ns_init_fGrassDefaultStartFadeDistance {
 // src: PC_PDB_2019 0x1429ae5c0: fGrassDefaultStartFadeDistance. One definition, two functions: its dynamic initializer 0x1429ae5c0 and its atexit
 // destructor 0x142b59120.
 SettingT<INISettingCollection> fGrassDefaultStartFadeDistance("fGrassDefaultStartFadeDistance:Grass", 3500.0f);
-}   // namespace ns_init_fGrassDefaultStartFadeDistance
 
 // @f4 0x1429ae630
 namespace ns_init_fGrassFadeRange {
@@ -2381,11 +2375,9 @@ SettingT<INISettingCollection> fGrassFadeRange("fGrassFadeRange:Grass", 1000.0f)
 }   // namespace ns_init_fGrassFadeRange
 
 // @f4 0x1429ae6a0
-namespace ns_init_fGrassMaxStartFadeDistance {
 // src: PC_PDB_2019 0x1429ae6a0: fGrassMaxStartFadeDistance. One definition, two functions: its dynamic initializer 0x1429ae6a0 and its atexit
 // destructor 0x142b591a0.
 SettingT<INIPrefSettingCollection> fGrassMaxStartFadeDistance("fGrassMaxStartFadeDistance:Grass", 7000.0f);
-}   // namespace ns_init_fGrassMaxStartFadeDistance
 
 // @f4 0x1429ae710
 namespace ns_init_fGrassMinStartFadeDistance {
@@ -2395,11 +2387,9 @@ SettingT<INIPrefSettingCollection> fGrassMinStartFadeDistance("fGrassMinStartFad
 }   // namespace ns_init_fGrassMinStartFadeDistance
 
 // @f4 0x1429ae800
-namespace ns_init_fGrassWindMagnitudeMax {
 // src: PC_PDB_2019 0x1429ae800: fGrassWindMagnitudeMax. One definition, two functions: its dynamic initializer 0x1429ae800 and its atexit
 // destructor 0x142b59260.
 SettingT<INISettingCollection> fGrassWindMagnitudeMax("fGrassWindMagnitudeMax:Grass", 125.0f);
-}   // namespace ns_init_fGrassWindMagnitudeMax
 
 // @f4 0x1429ae870
 namespace ns_init_fGrassWindMagnitudeMin {
@@ -2409,11 +2399,9 @@ SettingT<INISettingCollection> fGrassWindMagnitudeMin("fGrassWindMagnitudeMin:Gr
 }   // namespace ns_init_fGrassWindMagnitudeMin
 
 // @f4 0x1429ae8e0
-namespace ns_init_iGrassCellRadiusINI {
 // src: PC_PDB_2019 0x1429ae8e0: iGrassCellRadiusINI. One definition, two functions: its dynamic initializer 0x1429ae8e0 and its atexit
 // destructor 0x142b592e0.
 SettingT<INISettingCollection> iGrassCellRadiusINI("iGrassCellRadius:Grass", 2);
-}   // namespace ns_init_iGrassCellRadiusINI
 
 // @f4 0x1429ae940
 namespace ns_init_iMinGrassSize {
@@ -2423,11 +2411,9 @@ SettingT<INISettingCollection> iMinGrassSize("iMinGrassSize:Grass", 20);
 }   // namespace ns_init_iMinGrassSize
 
 // @f4 0x142b58fd0
-namespace ns_atexit_bAllowCreateGrass {
 // src: PC_PDB_2019 0x1429ae3e0: bAllowCreateGrass. One definition, two functions: its dynamic initializer 0x1429ae3e0 and its atexit
 // destructor 0x142b58fd0.
 SettingT<INISettingCollection> bAllowCreateGrass("bAllowCreateGrass:Grass", true);
-}   // namespace ns_atexit_bAllowCreateGrass
 
 // @f4 0x142b59010
 namespace ns_atexit_bAllowLoadGrass {
@@ -2437,11 +2423,9 @@ SettingT<INISettingCollection> bAllowLoadGrass("bAllowLoadGrass:Grass", false);
 }   // namespace ns_atexit_bAllowLoadGrass
 
 // @f4 0x142b59050
-namespace ns_atexit_bDrawShaderGrass {
 // src: PC_PDB_2019 0x1429ae4a0: bDrawShaderGrass. One definition, two functions: its dynamic initializer 0x1429ae4a0 and its atexit
 // destructor 0x142b59050.
 SettingT<INISettingCollection> bDrawShaderGrass("bDrawShaderGrass:Grass", true);
-}   // namespace ns_atexit_bDrawShaderGrass
 
 // @f4 0x142b59090
 namespace ns_atexit_bGenerateGrassDataFiles {
@@ -2451,11 +2435,9 @@ SettingT<INISettingCollection> bGenerateGrassDataFiles("bGenerateGrassDataFiles:
 }   // namespace ns_atexit_bGenerateGrassDataFiles
 
 // @f4 0x142b590d0
-namespace ns_atexit_bGrassPointLighting {
 // src: PC_PDB_2019 0x1429ae560: bGrassPointLighting. One definition, two functions: its dynamic initializer 0x1429ae560 and its atexit
 // destructor 0x142b590d0.
 SettingT<INISettingCollection> bGrassPointLighting("bGrassPointLighting:Grass", false);
-}   // namespace ns_atexit_bGrassPointLighting
 
 // @f4 0x142b59120
 namespace ns_atexit_fGrassDefaultStartFadeDistance {
@@ -2465,11 +2447,9 @@ SettingT<INISettingCollection> fGrassDefaultStartFadeDistance("fGrassDefaultStar
 }   // namespace ns_atexit_fGrassDefaultStartFadeDistance
 
 // @f4 0x142b59160
-namespace ns_atexit_fGrassFadeRange {
 // src: PC_PDB_2019 0x1429ae630: fGrassFadeRange. One definition, two functions: its dynamic initializer 0x1429ae630 and its atexit
 // destructor 0x142b59160.
 SettingT<INISettingCollection> fGrassFadeRange("fGrassFadeRange:Grass", 1000.0f);
-}   // namespace ns_atexit_fGrassFadeRange
 
 // @f4 0x142b591a0
 namespace ns_atexit_fGrassMaxStartFadeDistance {
@@ -2479,11 +2459,9 @@ SettingT<INIPrefSettingCollection> fGrassMaxStartFadeDistance("fGrassMaxStartFad
 }   // namespace ns_atexit_fGrassMaxStartFadeDistance
 
 // @f4 0x142b591e0
-namespace ns_atexit_fGrassMinStartFadeDistance {
 // src: PC_PDB_2019 0x1429ae710: fGrassMinStartFadeDistance. One definition, two functions: its dynamic initializer 0x1429ae710 and its atexit
 // destructor 0x142b591e0.
 SettingT<INIPrefSettingCollection> fGrassMinStartFadeDistance("fGrassMinStartFadeDistance:Grass", 1000.0f);
-}   // namespace ns_atexit_fGrassMinStartFadeDistance
 
 // @f4 0x142b59260
 namespace ns_atexit_fGrassWindMagnitudeMax {
@@ -2493,11 +2471,9 @@ SettingT<INISettingCollection> fGrassWindMagnitudeMax("fGrassWindMagnitudeMax:Gr
 }   // namespace ns_atexit_fGrassWindMagnitudeMax
 
 // @f4 0x142b592a0
-namespace ns_atexit_fGrassWindMagnitudeMin {
 // src: PC_PDB_2019 0x1429ae870: fGrassWindMagnitudeMin. One definition, two functions: its dynamic initializer 0x1429ae870 and its atexit
 // destructor 0x142b592a0.
 SettingT<INISettingCollection> fGrassWindMagnitudeMin("fGrassWindMagnitudeMin:Grass", 5.0f);
-}   // namespace ns_atexit_fGrassWindMagnitudeMin
 
 // @f4 0x142b592e0
 namespace ns_atexit_iGrassCellRadiusINI {
@@ -2507,8 +2483,6 @@ SettingT<INISettingCollection> iGrassCellRadiusINI("iGrassCellRadius:Grass", 2);
 }   // namespace ns_atexit_iGrassCellRadiusINI
 
 // @f4 0x142b59320
-namespace ns_atexit_iMinGrassSize {
 // src: PC_PDB_2019 0x1429ae940: iMinGrassSize. One definition, two functions: its dynamic initializer 0x1429ae940 and its atexit
 // destructor 0x142b59320.
 SettingT<INISettingCollection> iMinGrassSize("iMinGrassSize:Grass", 20);
-}   // namespace ns_atexit_iMinGrassSize

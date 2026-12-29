@@ -52,11 +52,9 @@ bool UserEvents_FlagToString(int aeFlag, void* arsString)
 }   // namespace ns_UserEvents_FlagToString
 
 // @f4 0x142bfd6e0
-namespace ns_atexit_UserEvents_FlagToString_sUnknownFlagC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sUnknownFlagC_UserEventDefines;
 void BSFixedString_dtor(void *object);
 
 void atexit_UserEvents_FlagToString_sUnknownFlagC() { BSFixedString_dtor(&sUnknownFlagC_UserEventDefines); }
-}   // namespace ns_atexit_UserEvents_FlagToString_sUnknownFlagC

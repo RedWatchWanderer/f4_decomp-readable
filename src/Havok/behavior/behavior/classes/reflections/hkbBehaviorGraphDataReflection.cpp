@@ -38,14 +38,12 @@ void cleanupLoadedObjecthkbBehaviorGraphData(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbBehaviorGraphData
 
 // @f4 0x1419b3fd0
-namespace ns_getVtablehkbBehaviorGraphData {
 extern unsigned char hkbBehaviorGraphData_vftable[];
 
 void* getVtablehkbBehaviorGraphData()
 {
     return hkbBehaviorGraphData_vftable;
 }
-}   // namespace ns_getVtablehkbBehaviorGraphData
 
 // @f4 0x1419b3fe0
 namespace ns_hkArray_hkbVariableBounds_hkContainerHeapAllocator_ctor {
@@ -140,7 +138,6 @@ void* hkbBehaviorGraphData_operator_new_hkbBehaviorGraphDataReflection(unsigned 
 }   // namespace ns_hkbBehaviorGraphData_operator_new_hkbBehaviorGraphDataReflection
 
 // @f4 0x142ae4f30
-namespace ns_init_hkbBehaviorGraphDataClass {
 extern unsigned char hkbBehaviorGraphData_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbBehaviorGraphDataClass[];
@@ -151,7 +148,6 @@ void init_hkbBehaviorGraphDataClass()
 {
     hkClass_ctor(hkbBehaviorGraphDataClass, "hkbBehaviorGraphData", hkReferencedObjectClass_2, 112, 0, 0, 0, 0, hkbBehaviorGraphData_Members, 7, 0, 0, 0, 3);
 }
-}   // namespace ns_init_hkbBehaviorGraphDataClass
 
 // @f4 0x142ae4fa0
 namespace ns_init_hkbBehaviorGraphDataTypeInfo {

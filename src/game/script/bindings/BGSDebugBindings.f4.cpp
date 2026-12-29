@@ -4104,8 +4104,6 @@ SettingT<INISettingCollection> bVMEnableTrace("bEnableTrace:Papyrus", false);
 }   // namespace ns_init_bVMEnableTrace
 
 // @f4 0x142bf9440
-namespace ns_atexit_bVMEnableTrace {
 // src: PC_PDB_2019 0x142ad8850: bVMEnableTrace. One definition, two functions: its dynamic initializer 0x142ad8850 and its atexit
 // destructor 0x142bf9440.
 SettingT<INISettingCollection> bVMEnableTrace("bEnableTrace:Papyrus", false);
-}   // namespace ns_atexit_bVMEnableTrace

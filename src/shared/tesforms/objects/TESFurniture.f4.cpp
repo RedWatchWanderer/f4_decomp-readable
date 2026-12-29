@@ -2557,11 +2557,9 @@ SettingT<INISettingCollection> bShowFurnitureEntryMarker("bShowFurnitureEntryMar
 }   // namespace ns_init_bShowFurnitureEntryMarker
 
 // @f4 0x1429c3b60
-namespace ns_init_bShowFurnitureExitMarker {
 // src: PC_PDB_2019 0x1429c3b60: bShowFurnitureExitMarker. One definition, two functions: its dynamic initializer 0x1429c3b60 and its atexit
 // destructor 0x142b63fc0.
 SettingT<INISettingCollection> bShowFurnitureExitMarker("bShowFurnitureExitMarkers:AI", true);
-}   // namespace ns_init_bShowFurnitureExitMarker
 
 // @f4 0x1429c3bc0
 namespace ns_init_bSkipFurnitureMarkerVisualization {
@@ -2571,11 +2569,9 @@ SettingT<INISettingCollection> bSkipFurnitureMarkerVisualization("bSkipFurniture
 }   // namespace ns_init_bSkipFurnitureMarkerVisualization
 
 // @f4 0x142b63f80
-namespace ns_atexit_bShowFurnitureEntryMarker {
 // src: PC_PDB_2019 0x1429c3b00: bShowFurnitureEntryMarker. One definition, two functions: its dynamic initializer 0x1429c3b00 and its atexit
 // destructor 0x142b63f80.
 SettingT<INISettingCollection> bShowFurnitureEntryMarker("bShowFurnitureEntryMarkers:AI", true);
-}   // namespace ns_atexit_bShowFurnitureEntryMarker
 
 // @f4 0x142b63fc0
 namespace ns_atexit_bShowFurnitureExitMarker {
@@ -2585,11 +2581,9 @@ SettingT<INISettingCollection> bShowFurnitureExitMarker("bShowFurnitureExitMarke
 }   // namespace ns_atexit_bShowFurnitureExitMarker
 
 // @f4 0x142b64000
-namespace ns_atexit_bSkipFurnitureMarkerVisualization {
 // src: PC_PDB_2019 0x1429c3bc0: bSkipFurnitureMarkerVisualization. One definition, two functions: its dynamic initializer 0x1429c3bc0 and its atexit
 // destructor 0x142b64000.
 SettingT<INISettingCollection> bSkipFurnitureMarkerVisualization("bSkipFurnitureMarkerVisualization", false);
-}   // namespace ns_atexit_bSkipFurnitureMarkerVisualization
 
 // @f4 0x142b64040
 namespace ns_atexit_sFurnitureFactory {

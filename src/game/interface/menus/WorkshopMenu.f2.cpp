@@ -785,7 +785,6 @@ bool WorkshopMenuEntryTest::WorkshopMenu_lambda_75145c06_operator_call(BaseLoade
 }   // namespace ns_WorkshopMenu_lambda_75145c06_operator_call
 
 // @f4 0x140bff3a0
-namespace ns_EaseOutInterpolator_operator_call {
 float EaseOutInterpolator_operator_call(uint8_t *self,float a1)
 {
     float v1;
@@ -798,4 +797,3 @@ float EaseOutInterpolator_operator_call(uint8_t *self,float a1)
     }
     return v2;
 }
-}   // namespace ns_EaseOutInterpolator_operator_call

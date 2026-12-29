@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 // @f4 0x141df0e10
-namespace ns_finishLoadedObjecthkSkinBinding {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkSkinBinding_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -14,7 +13,6 @@ void finishLoadedObjecthkSkinBinding(void* apThis)
 	if (apThis)
 		hkSkinBinding_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkSkinBinding
 
 // @f4 0x141df0e30
 namespace ns_cleanupLoadedObjecthkSkinBinding {
@@ -53,7 +51,6 @@ void* getVtablehkSkinBinding()
 }   // namespace ns_getVtablehkSkinBinding
 
 // @f4 0x142b06750
-namespace ns_init_hkSkinBindingClass {
 extern unsigned char hkSkinBinding_Members[];
 extern unsigned char hkMeshShapeClass[];
 extern unsigned char hkSkinBindingClass[];
@@ -64,10 +61,8 @@ void init_hkSkinBindingClass()
 {
     hkClass_ctor(hkSkinBindingClass, "hkSkinBinding", hkMeshShapeClass, 56, 0, 0, 0, 0, hkSkinBinding_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkSkinBindingClass
 
 // @f4 0x142b067c0
-namespace ns_init_hkSkinBindingTypeInfo {
 extern const void* hkSkinBindingTypeInfo;
 extern const void* hkSkinBindingTypeInfo_m_scopedName;
 extern void (*hkSkinBindingTypeInfo_m_finishLoadedObjectFunction)();
@@ -90,4 +85,3 @@ void init_hkSkinBindingTypeInfo()
 	hkSkinBindingTypeInfo_m_vtable = pResult;
 	hkSkinBindingTypeInfo_m_size = 0x38;
 }
-}   // namespace ns_init_hkSkinBindingTypeInfo

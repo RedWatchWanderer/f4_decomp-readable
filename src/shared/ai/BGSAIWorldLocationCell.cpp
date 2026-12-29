@@ -289,12 +289,10 @@ void BGSAIWorldLocationInteriorCell::LoadGame(void* stream)
 }   // namespace ns_BGSAIWorldLocationInteriorCell_LoadGame
 
 // @f4 0x140007530
-namespace ns_BGSAIWorldLocationInteriorCell_InitLoadGame {
 // Empty function: does nothing and returns.
 void BGSAIWorldLocationInteriorCell_InitLoadGame()
 {
 }
-}   // namespace ns_BGSAIWorldLocationInteriorCell_InitLoadGame
 
 // @f4 0x140007540
 namespace ns_BGSAIWorldLocationInteriorCell_Allocate {
@@ -382,7 +380,6 @@ bool BGSAIWorldLocationCell_lambda_63166a71_operator_call(void* context, Managed
 }   // namespace ns_BGSAIWorldLocationCell_lambda_63166a71_operator_call
 
 // @f4 0x140007740
-namespace ns_BGSAIWorldLocationCell_lambda_63166a71_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -399,7 +396,6 @@ bool BGSAIWorldLocationCell_lambda_63166a71_helper_func_cdecl(ManagedObject* con
     }
     return true;
 }
-}   // namespace ns_BGSAIWorldLocationCell_lambda_63166a71_helper_func_cdecl
 
 // @f4 0x1400077c0
 namespace ns_BGSAIWorldLocationCell_lambda_99506523_operator_call {
@@ -570,7 +566,6 @@ void* NiPoint3_ctor(void* value)
 }   // namespace ns_NiPoint3_ctor_BGSAIWorldLocationCell_2
 
 // @f4 0x140007980
-namespace ns_BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_dtor {
 extern "C" void BGSAIWorldLocation_dtor(void* self);
 
 // src: PC_PDB_2019 0x140007980
@@ -578,7 +573,6 @@ void BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_dtor(void* s
 {
     BGSAIWorldLocation_dtor(self);
 }
-}   // namespace ns_BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_dtor
 
 // @f4 0x140007990
 namespace ns_AutoMemContext_dtor {
@@ -697,7 +691,6 @@ void* BGSAIWorldLocation_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_BGSAIWorldLocation_scalar_deleting_dtor
 
 // @f4 0x140007ac0
-namespace ns_BGSAIWorldLocationInteriorCell_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -718,7 +711,6 @@ void* BGSAIWorldLocationInteriorCell_scalar_deleting_dtor(void* object, uint32_t
     }
     return object;
 }
-}   // namespace ns_BGSAIWorldLocationInteriorCell_scalar_deleting_dtor
 
 // @f4 0x140007b50
 namespace ns_BGSAIWorldLocationInteriorCell_GetLocationCoord {
@@ -776,12 +768,10 @@ bool BGSAIWorldLocationInteriorCell_GetPathingShouldOrientAtEnd()
 }   // namespace ns_BGSAIWorldLocationInteriorCell_GetPathingShouldOrientAtEnd
 
 // @f4 0x140007ba0
-namespace ns_BGSAIWorldLocationInteriorCell_GetRadius {
 float BGSAIWorldLocationInteriorCell_GetRadius()
 {
     return 2.2e+09f;
 }
-}   // namespace ns_BGSAIWorldLocationInteriorCell_GetRadius
 
 // @f4 0x140007bb0
 namespace ns_BGSAIWorldLocationInteriorCell_GetWorldSpace {
@@ -844,14 +834,12 @@ int QMemContext(void)
 }   // namespace ns_QMemContext
 
 // @f4 0x140007c20
-namespace ns_BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_QType {
 extern unsigned char BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeName[];
 
 void* BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_QType()
 {
     return BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeName;
 }
-}   // namespace ns_BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_QType
 
 // @f4 0x140007c30
 namespace ns_BGSSaveGameBuffer_SaveData_NiPoint3 {
@@ -913,7 +901,6 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIWor
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIWorldLocationCell
 
 // @f4 0x14299fe10
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocationCell {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocationCell();
 int atexit_atonexit(void (*fn)());
 
@@ -922,7 +909,6 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocat
 {
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocationCell);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocationCell
 
 // @f4 0x14299fe20
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocationCell {
@@ -966,12 +952,10 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIWorldLocationCell()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIWorldLocationCell
 
 // @f4 0x142b515e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationCell {
 // Does nothing (an empty override or callback).
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationCell()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationCell
 
 // @f4 0x142b515f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIWorldLocationCell {
@@ -998,7 +982,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLoca
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocationCell
 
 // @f4 0x142b51620
-namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeName_BGSAIWorldLocationCell {
 extern unsigned char BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeName[];
 void BSFixedString_dtor(void*);
 
@@ -1006,4 +989,3 @@ void atexit_BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeN
 {
     BSFixedString_dtor(BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeName);
 }
-}   // namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeName_BGSAIWorldLocationCell

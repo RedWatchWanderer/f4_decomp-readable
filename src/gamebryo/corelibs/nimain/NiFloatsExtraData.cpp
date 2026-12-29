@@ -127,7 +127,6 @@ void LoadBinary(NiFloatsExtraDataLoadView* data, PairStream& stream)
 }   // namespace ns_NiFloatsExtraData_LoadBinary
 
 // @f4 0x141bd17e0
-namespace ns_NiFloatsExtraData_LinkObject {
 void NiExtraData_LinkObject();
 
 void NiFloatsExtraData_LinkObject(void)
@@ -135,10 +134,8 @@ void NiFloatsExtraData_LinkObject(void)
     NiExtraData_LinkObject();
     return;
 }
-}   // namespace ns_NiFloatsExtraData_LinkObject
 
 // @f4 0x141bd17f0
-namespace ns_NiFloatsExtraData_RegisterStreamables {
 void NiExtraData_RegisterStreamables();
 
 void NiFloatsExtraData_RegisterStreamables(void)
@@ -146,7 +143,6 @@ void NiFloatsExtraData_RegisterStreamables(void)
     NiExtraData_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiFloatsExtraData_RegisterStreamables
 
 // @f4 0x141bd1800
 namespace ns_NiFloatsExtraData_SaveBinary {
@@ -369,7 +365,6 @@ float NiFloatsExtraData_GetValue(const Array* array, unsigned int i)
 }   // namespace ns_NiFloatsExtraData_GetValue
 
 // @f4 0x141bd1b90
-namespace ns_CreateNS_NiFloatsExtraData_Create {
 void NiFloatsExtraData_CreateObject();
 
 void CreateNS_NiFloatsExtraData_Create(void)
@@ -377,7 +372,6 @@ void CreateNS_NiFloatsExtraData_Create(void)
     NiFloatsExtraData_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiFloatsExtraData_Create
 
 // @f4 0x141bd1ba0
 namespace ns_NiFloatsExtraData_ctor {
@@ -385,7 +379,6 @@ extern void* NiFloatsExtraData_vftable[];struct Object{void* vtable;void* field8
 }   // namespace ns_NiFloatsExtraData_ctor
 
 // @f4 0x141bd1bd0
-namespace ns_NiFloatsExtraData_dtor {
 uint64_t NiFree_NiMemoryDefines(uint64_t);
 uint64_t NiExtraData_dtor(uint64_t);
 
@@ -399,7 +392,6 @@ uint64_t NiFloatsExtraData_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self + 0x20) = 0;
     return NiExtraData_dtor(self);
 }
-}   // namespace ns_NiFloatsExtraData_dtor
 
 // @f4 0x141bd1c10
 namespace ns_NiFloatsExtraData_scalar_deleting_dtor {
@@ -456,7 +448,6 @@ const NiRTTI* NiFloatsExtraData::GetRTTI() const
 }   // namespace ns_NiFloatsExtraData_GetRTTI
 
 // @f4 0x142aeff20
-namespace ns_init_NiFloatsExtraData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiFloatsExtraData_ms_RTTI;
@@ -468,4 +459,3 @@ void init_NiFloatsExtraData_ms_RTTI()
 {
     NiRTTI_ctor(&NiFloatsExtraData_ms_RTTI, "NiFloatsExtraData", &NiExtraData_ms_RTTI);
 }
-}   // namespace ns_init_NiFloatsExtraData_ms_RTTI

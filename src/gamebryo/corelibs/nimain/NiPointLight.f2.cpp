@@ -79,7 +79,6 @@ bool IsEqual(NiPointLight* light, NiPointLight* other)
 }   // namespace ns_NiPointLight_IsEqual
 
 // @f4 0x142aeee40
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPointLight {
 extern float real_3f758559;
 extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_NiPointLight;
@@ -91,10 +90,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPointLight()
     float factor = real_3f800a31;
     ISQRT_ADDITIVE_CONSTANT_NiPointLight = factor / sqrtf(divisor);
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPointLight
 
 // @f4 0x142aeee60
-namespace ns_init_ISQRT_FACTOR_NiPointLight {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -112,4 +109,3 @@ void init_ISQRT_FACTOR_NiPointLight()
 
     ISQRT_FACTOR_NiPointLight = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPointLight

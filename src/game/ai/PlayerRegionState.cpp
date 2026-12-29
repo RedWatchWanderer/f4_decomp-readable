@@ -588,7 +588,6 @@ bool BSTArray_TESRegionSound_BSTArrayHeapAllocator_SetSize(PointerArray* array, 
 }   // namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x142aacf60
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerRegionState {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerRegionState();
 int atexit_atonexit(void (*callback)());
@@ -605,7 +604,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Player
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerRegionState);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerRegionState
 
 // @f4 0x142aacf90
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PlayerRegionState {
@@ -686,7 +684,6 @@ void init_DEG_15_PlayerRegionState()
 }   // namespace ns_init_DEG_15_PlayerRegionState
 
 // @f4 0x142aad010
-namespace ns_init_DEG_1_PlayerRegionState {
 extern float DEG_TO_RAD_PlayerRegionState;
 extern float DEG_1_PlayerRegionState;
 
@@ -694,7 +691,6 @@ void init_DEG_1_PlayerRegionState()
 {
     DEG_1_PlayerRegionState = DEG_TO_RAD_PlayerRegionState;
 }
-}   // namespace ns_init_DEG_1_PlayerRegionState
 
 // @f4 0x142aad030
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PlayerRegionState {
@@ -783,7 +779,6 @@ void init_bhkConvert_vHk2BSScaleSC_PlayerRegionState()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PlayerRegionState
 
 // @f4 0x142be4400
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerRegionState {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -798,7 +793,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerRegionState
 
 // @f4 0x142be4460
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerRegionState {

@@ -2175,7 +2175,6 @@ char* BSTScatterTableEntry_ctor_EventRelay(char* self, char* apNext, char* aKey,
 }   // namespace ns_BSTScatterTableEntry_ctor_EventRelay
 
 // @f4 0x142797e50
-namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
 void BSFixedString_ctor(void* apMember);
@@ -2188,7 +2187,6 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_ctor(void** apTh
 	BSFixedString_ctor(apThis + 2);
 	return apThis;
 }
-}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_ctor
 
 // @f4 0x142797f70
 namespace ns_BSScript_Internal_EventRelay_RemoveObjectFunctor_ctor {
@@ -3213,14 +3211,12 @@ void std_Func_impl_Do_call_lambda_52f4adbe(Object* apArg1)
 }   // namespace ns_std_Func_impl_Do_call_lambda_52f4adbe
 
 // @f4 0x142799000
-namespace ns_std_Callable_base_lambda_52f4adbe_0_Get_BSScriptInternalEventRelay {
 struct Holder;
 
 Holder* std_Callable_base_lambda_52f4adbe_0_Get_BSScriptInternalEventRelay(Holder* self)
 {
     return self;
 }
-}   // namespace ns_std_Callable_base_lambda_52f4adbe_0_Get_BSScriptInternalEventRelay
 
 // @f4 0x142799010
 namespace ns_std_Callable_base_lambda_52f4adbe_0_Get_BSScriptInternalEventRelay_2 {
@@ -3408,7 +3404,6 @@ void init_BSScript_Constants_sSelfVarNameC_BSScriptInternalEventRelay()
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptInternalEventRelay
 
 // @f4 0x142b49550
-namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptInternalEventRelay {
 class BSFixedString;
 
 extern BSFixedString sStateVarNameC_BSScriptInternalEventRelay;
@@ -3421,7 +3416,6 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptInternalEventRelay()
     BSFixedString_ctor_char(&sStateVarNameC_BSScriptInternalEventRelay, "::State");
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BSScriptInternalEventRelay);
 }
-}   // namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptInternalEventRelay
 
 // @f4 0x142b49580
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalEventRelay {

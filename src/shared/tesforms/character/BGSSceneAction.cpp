@@ -459,14 +459,12 @@ void BGSSceneAction::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }   // namespace ns_BGSSceneAction_SaveGame
 
 // @f4 0x1405978d0
-namespace ns_BGSSceneAction_Revert {
 // BGSSceneAction virtual slot 13: clears two flag bits. // src: RTTI (owner in pack.json)
 
 void BGSSceneAction_Revert(void* self)
 {
     *(unsigned char*)((char*)self + 0x14) &= 0xfc;
 }
-}   // namespace ns_BGSSceneAction_Revert
 
 // @f4 0x1405978e0
 namespace ns_BGSSceneAction_InitLoadGame {
@@ -741,7 +739,6 @@ bool BGSSceneAction_lambda_45f1d5bf_operator_call(void* unused, Record** recordS
 }   // namespace ns_BGSSceneAction_lambda_45f1d5bf_operator_call
 
 // @f4 0x140597b70
-namespace ns_BGSSceneAction_lambda_45f1d5bf_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -758,7 +755,6 @@ bool BGSSceneAction_lambda_45f1d5bf_helper_func_cdecl(ManagedObject* const& obje
     }
     return true;
 }
-}   // namespace ns_BGSSceneAction_lambda_45f1d5bf_helper_func_cdecl
 
 // @f4 0x140597bf0
 namespace ns_BGSSceneAction_lambda_933c79b9_operator_call {
@@ -913,7 +909,6 @@ VtableObject* BGSSceneActionNPCResponseDialogue_ctor(VtableObject* object)
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_ctor
 
 // @f4 0x140597e90
-namespace ns_BGSSceneActionDialogue_dtor {
 // src: PC_PDB_2019 0x140597e90 (declaration types; members are read and written at byte offsets)
 
 extern uint32_t BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_uiSize;
@@ -1038,7 +1033,6 @@ void BGSSceneActionDialogue_dtor(uint8_t* self)
     BSTArrayHeapAllocator_dtor((self + 0x30));
     *(uint64_t*)(self) = (uint64_t)BGSSceneAction_vftable;
 }
-}   // namespace ns_BGSSceneActionDialogue_dtor
 
 // @f4 0x140597fc0
 namespace ns_BGSSceneActionNPCResponseDialogue_dtor {
@@ -1348,14 +1342,12 @@ bool BSTScatterTableBase_RemoveImpl_BGSSceneActionDialogue(HashMap_140598340* a_
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSSceneActionDialogue
 
 // @f4 0x1429d4eb0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAction {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAction;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAction(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAction);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAction
 
 // @f4 0x1429d4ec0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneAction {
@@ -1388,10 +1380,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAct
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAction
 
 // @f4 0x142b6de50
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneAction {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneAction()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneAction

@@ -252,7 +252,6 @@ Object* hclSimClothData_CollidableTransformMap_ctor(Object* apThis)
 }   // namespace ns_hclSimClothData_CollidableTransformMap_ctor
 
 // @f4 0x141ec2bd0
-namespace ns_hclSimClothData_TransferMotionData_ctor {
 // Fills the record with its defaults (two scales of 1, everything else cleared) and returns it.
 char* hclSimClothData_TransferMotionData_ctor(char* record)
 {
@@ -268,7 +267,6 @@ char* hclSimClothData_TransferMotionData_ctor(char* record)
     *reinterpret_cast<float*>(record + 0x2C) = 1.0f;
     return record;
 }
-}   // namespace ns_hclSimClothData_TransferMotionData_ctor
 
 // @f4 0x141ec2c10
 namespace ns_hclSimClothData_enableTransferMotion {
@@ -311,7 +309,6 @@ void Object::hclSimClothData_disableTransferMotion()
 }   // namespace ns_hclSimClothData_disableTransferMotion
 
 // @f4 0x141ec2ca0
-namespace ns_hkArrayUtil_construct_hclSimClothData_ParticleData {
 void hclSimClothData_ParticleData_ctor(uint64_t);
 
 void hkArrayUtil_construct_hclSimClothData_ParticleData(int64_t t,uint32_t n)
@@ -343,7 +340,6 @@ void hkArrayUtil_construct_hclSimClothData_ParticleData(int64_t t,uint32_t n)
   return;
 
 }
-}   // namespace ns_hkArrayUtil_construct_hclSimClothData_ParticleData
 
 // @f4 0x141ec2e20
 namespace ns_hclSimClothInstance_operator_new {

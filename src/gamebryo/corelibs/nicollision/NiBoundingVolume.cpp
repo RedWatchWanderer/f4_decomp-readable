@@ -59,13 +59,11 @@ NiObject* NiStream::NiBoundingVolume_CreateFromStream()
 }   // namespace ns_NiBoundingVolume_CreateFromStream
 
 // @f4 0x141bf3570
-namespace ns_NiBoundingVolume_LoadBinary {
 class NiBoundingVolume;
 
 void NiBoundingVolume_LoadBinary(NiBoundingVolume*)
 {
 }
-}   // namespace ns_NiBoundingVolume_LoadBinary
 
 // @f4 0x141bf3580
 namespace ns_NiBoundingVolume_SaveBinary {
@@ -259,7 +257,6 @@ void NiBoundingVolume_ConvertToSphereBV_Safe(Event* event)
 }   // namespace ns_NiBoundingVolume_ConvertToSphereBV_Safe
 
 // @f4 0x141bf3910
-namespace ns_NiBoundingVolume_ConvertToBoxBV {
 extern "C" {
     extern void* NiBoundingVolume_ms_pfnConvertToBoxBV;
 }
@@ -274,7 +271,6 @@ extern "C" void NiBoundingVolume_ConvertToBoxBV()
         target_func();
     }
 }
-}   // namespace ns_NiBoundingVolume_ConvertToBoxBV
 
 // @f4 0x141bf3930
 namespace ns_NiBinaryStreamLoadEnum_int {

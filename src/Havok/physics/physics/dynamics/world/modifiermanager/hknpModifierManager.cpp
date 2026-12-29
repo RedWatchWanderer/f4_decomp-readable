@@ -10,7 +10,6 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x1416a4b90
-namespace ns_hknpModifierManager_ModifierEntries_ctor {
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And18And28And38And48And58And68And78(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -24,7 +23,6 @@ uint8_t* InitializeFields0And8And18And28And38And48And58And68And78(uint8_t* field
     *reinterpret_cast<uint32_t*>(fields + 120) = 0;
     return fields;
 }
-}   // namespace ns_hknpModifierManager_ModifierEntries_ctor
 
 // @f4 0x1416a4bc0
 namespace ns_hknpModifierManager_ctor {

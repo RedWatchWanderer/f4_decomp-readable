@@ -594,7 +594,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyPerksMenu()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyPerksMenu
 
 // @f4 0x142a88860
-namespace ns_init_DEG_15_PipboyPerksMenu {
 extern float DEG_1_PipboyPerksMenu;
 extern float DEG_15_PipboyPerksMenu;
 
@@ -603,7 +602,6 @@ void init_DEG_15_PipboyPerksMenu()
 {
     DEG_15_PipboyPerksMenu = DEG_1_PipboyPerksMenu * 15.0f;
 }
-}   // namespace ns_init_DEG_15_PipboyPerksMenu
 
 // @f4 0x142a88880
 namespace ns_init_DEG_1_PipboyPerksMenu {
@@ -689,7 +687,6 @@ void init_bhkConvert_vBS2HkScaleSC_PipboyPerksMenu()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_PipboyPerksMenu
 
 // @f4 0x142a88960
-namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyPerksMenu {
 extern float fHk2BSScaleSC_PipboyPerksMenu;
 extern float vHk2BSScaleSC_PipboyPerksMenu;
 extern float vHk2BSScaleSC_m128_f32_1_PipboyPerksMenu;
@@ -702,7 +699,6 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyPerksMenu()
     vHk2BSScaleSC_m128_f32_1_PipboyPerksMenu = fHk2BSScaleSC_PipboyPerksMenu;
     vHk2BSScaleSC_m128_f32_2_PipboyPerksMenu = fHk2BSScaleSC_PipboyPerksMenu;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyPerksMenu
 
 // @f4 0x142bcf3c0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPerksMenu {

@@ -95,7 +95,6 @@ extern "C" void BSQueuedResourceCollectionBase_Cancel(Cls* self, uint32_t a, voi
 }   // namespace ns_BSQueuedResourceCollectionBase_Cancel
 
 // @f4 0x141ca8960
-namespace ns_BSQueuedResourceCollectionBase_Requeue {
 void QueuedFile_Requeue();
 
 void BSQueuedResourceCollectionBase_Requeue(void)
@@ -103,10 +102,8 @@ void BSQueuedResourceCollectionBase_Requeue(void)
     QueuedFile_Requeue();
     return;
 }
-}   // namespace ns_BSQueuedResourceCollectionBase_Requeue
 
 // @f4 0x141ca8970
-namespace ns_BSQueuedResourceCollectionBase_GetDescription {
 extern int (__cdecl* imp_strncpy_s)(char* destination, unsigned long long size, const char* source, unsigned long long count);  // the strncpy_s import slot
 
 extern const char str_Queued_resource_collection[];  // "Queued resource collection"
@@ -117,7 +114,6 @@ bool BSQueuedResourceCollectionBase_GetDescription(void* object, char* buffer, u
     imp_strncpy_s(buffer, (unsigned long long)size + 1, str_Queued_resource_collection, size);
     return false;
 }
-}   // namespace ns_BSQueuedResourceCollectionBase_GetDescription
 
 // @f4 0x141ca89a0
 namespace ns_BSQueuedResourceCollectionBase_DoOnQueueMe {
@@ -174,16 +170,13 @@ extern "C" void BSQueuedResourceCollectionBase_DoOnQueueMe(BSQueuedResourceColle
 }   // namespace ns_BSQueuedResourceCollectionBase_DoOnQueueMe
 
 // @f4 0x141ca89f0
-namespace ns_BSQueuedResourceCollectionBase_DoOnCanceled {
 class BGSArtObjectCloneTask;
 
 void BSQueuedResourceCollectionBase_DoOnCanceled(BGSArtObjectCloneTask*)
 {
 }
-}   // namespace ns_BSQueuedResourceCollectionBase_DoOnCanceled
 
 // @f4 0x141ca8a00
-namespace ns_BSQueuedResourceCollectionBase_DoOnChildrenFinished {
 uint64_t IOManager_RemoveTask(uint64_t, uint64_t, uint32_t);
 
 extern uint64_t pIOManager_2;
@@ -213,7 +206,6 @@ void BSQueuedResourceCollectionBase_DoOnChildrenFinished(uint64_t self)
     }
     return;
 }
-}   // namespace ns_BSQueuedResourceCollectionBase_DoOnChildrenFinished
 
 // @f4 0x141ca8a50
 namespace ns_BSQueuedResourceCollectionBase_DoOnNotify {
@@ -423,22 +415,18 @@ void BSQueuedResourceCollectionBase_DoOnTaskFinished(__int64 self)
 }   // namespace ns_BSQueuedResourceCollectionBase_DoOnTaskFinished
 
 // @f4 0x141ca8b90
-namespace ns_BSQueuedResourceCollectionBase_DoOnCollectionFinished {
 class BGSQueuedGrassModelHandles;
 
 void BSQueuedResourceCollectionBase_DoOnCollectionFinished(BGSQueuedGrassModelHandles*)
 {
 }
-}   // namespace ns_BSQueuedResourceCollectionBase_DoOnCollectionFinished
 
 // @f4 0x141ca8ba0
-namespace ns_BSQueuedResourceCollectionBase_DoRequestHandles {
 class BGSQueuedGrassModelHandles;
 
 void BSQueuedResourceCollectionBase_DoRequestHandles(BGSQueuedGrassModelHandles*)
 {
 }
-}   // namespace ns_BSQueuedResourceCollectionBase_DoRequestHandles
 
 // @f4 0x141ca8bb0
 namespace ns_BSQueuedResourceCollectionBase_RunRequeueOrPoll {
@@ -641,7 +629,6 @@ bool Owner::BSQueuedResourceCollection_lambda_4ac561ea_operator_call() const
 }   // namespace ns_BSQueuedResourceCollection_lambda_4ac561ea_operator_call
 
 // @f4 0x141ca8d30
-namespace ns_BSQueuedResourceCollectionBase_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -666,4 +653,3 @@ void* BSQueuedResourceCollectionBase_scalar_deleting_dtor(uint8_t* self, uint32_
     }
     return self;
 }
-}   // namespace ns_BSQueuedResourceCollectionBase_scalar_deleting_dtor

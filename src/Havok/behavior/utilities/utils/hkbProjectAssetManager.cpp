@@ -1252,7 +1252,6 @@ void hkbProjectAssetManager_getAnimationBindingSetInfo(Object* apArg1, void* apA
 }   // namespace ns_hkbProjectAssetManager_getAnimationBindingSetInfo
 
 // @f4 0x141993210
-namespace ns_hkbProjectAssetManager_unlinkBehavior {
 extern void hkbBehaviorLinkingUtils_unlinkBehavior(uint64_t);
 
 void hkbProjectAssetManager_unlinkBehavior(uint64_t self,int64_t rootBehaviorTemplate)
@@ -1263,7 +1262,6 @@ void hkbProjectAssetManager_unlinkBehavior(uint64_t self,int64_t rootBehaviorTem
   hkbBehaviorLinkingUtils_unlinkBehavior((uint64_t)(rootBehaviorTemplate));
   return;
 }
-}   // namespace ns_hkbProjectAssetManager_unlinkBehavior
 
 // @f4 0x141993230
 namespace ns_hkMath_max2_int_int_hkbProjectAssetManager {
@@ -1614,7 +1612,6 @@ template class hkStringMap<hkbProjectData *, hkContainerHeapAllocator>;
 }   // namespace ns_hkStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_ctor
 
 // @f4 0x141993450
-namespace ns_hkStringMap_hkbProjectData_hkContainerHeapAllocator_ctor {
 
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(void* pThis, hkStringMapOperations operations);
 
@@ -1623,7 +1620,6 @@ void* hkStringMap_hkbProjectData_hkContainerHeapAllocator_ctor(void* pThis)
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(pThis, hkStringMapOperations());
     return pThis;
 }
-}   // namespace ns_hkStringMap_hkbProjectData_hkContainerHeapAllocator_ctor
 
 // @f4 0x1419934b0
 namespace ns_hkPointerMap_dtor_hkbAnimationBindingSet {
@@ -1739,7 +1735,6 @@ void hkStorageStringMap_dtor_ProjectDependencies(void* apArg1)
 }   // namespace ns_hkStorageStringMap_dtor_ProjectDependencies
 
 // @f4 0x1419935e0
-namespace ns_hkStorageStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_dtor {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void*);
 void hkStorageStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_clear(void*);
 
@@ -1748,7 +1743,6 @@ void hkStorageStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_dtor(void* apA
     hkStorageStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_clear(apArg1);
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(apArg1);
 }
-}   // namespace ns_hkStorageStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_dtor
 
 // @f4 0x141993600
 namespace ns_hkStorageStringMap_hkbProjectData_hkContainerHeapAllocator_dtor {
@@ -2008,7 +2002,6 @@ void hkbProjectAssetManager_ProjectDependencies_operator_delete(void* p, uint64_
 }   // namespace ns_hkbProjectAssetManager_ProjectDependencies_operator_delete
 
 // @f4 0x1419939a0
-namespace ns_hkbProjectAssetManager_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -2022,7 +2015,6 @@ void hkbProjectAssetManager_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbProjectAssetManager_operator_delete
 
 // @f4 0x141993a00
 namespace ns_hkRefPtr_hkbAssetLoader_operator_assign {
@@ -2751,7 +2743,6 @@ void* hkStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_isValid(void* apArg1
 }   // namespace ns_hkStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_isValid
 
 // @f4 0x141994550
-namespace ns_hkStringMap_hkbProjectData_hkContainerHeapAllocator_isValid {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
 void* hkStringMap_hkbProjectData_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
@@ -2759,7 +2750,6 @@ void* hkStringMap_hkbProjectData_hkContainerHeapAllocator_isValid(void* apArg1, 
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_hkStringMap_hkbProjectData_hkContainerHeapAllocator_isValid
 
 // @f4 0x141994570
 namespace ns_hkPointerMap_remove_hkbAnimationBindingSet {

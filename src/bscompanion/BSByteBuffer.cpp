@@ -103,12 +103,10 @@ uint32_t BSByteBuffer_Write(uint64_t self, uint64_t apSource, uint64_t aSize)
 }   // namespace ns_BSByteBuffer_Write
 
 // @f4 0x141b0a790
-namespace ns_BSByteBuffer_Clear {
 void BSByteBuffer_Clear(void* self)
 {
     *reinterpret_cast<uint64_t*>(static_cast<unsigned char*>(self) + 0x28) = 0;
 }
-}   // namespace ns_BSByteBuffer_Clear
 
 // @f4 0x141b0a7a0
 namespace ns_BSByteBuffer_CopyDataTo {
@@ -230,7 +228,6 @@ void ObjectStub::std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_i
 }   // namespace ns_std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int64_dtor
 
 // @f4 0x141b0a9f0
-namespace ns_std_Func_class_operator_call_uchar_uint64 {
 // Invokes the stored callable with the two values.
 // src: reasoned name
 void std_Func_class_operator_call_uchar_uint64(std::function<void(void* const&, void* const&)>* handler,
@@ -238,7 +235,6 @@ void std_Func_class_operator_call_uchar_uint64(std::function<void(void* const&, 
 {
     (*handler)(aFirst, aSecond);
 }
-}   // namespace ns_std_Func_class_operator_call_uchar_uint64
 
 // @f4 0x141b0aa30
 namespace ns_BSByteBuffer_scalar_deleting_dtor {
@@ -331,11 +327,9 @@ void init_BSByteBuffer_DEFAULT_NAME()
 }   // namespace ns_init_BSByteBuffer_DEFAULT_NAME
 
 // @f4 0x142bfd150
-namespace ns_atexit_BSByteBuffer_DEFAULT_NAME {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BSByteBuffer_DEFAULT_NAME;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSByteBuffer_DEFAULT_NAME() { BSFixedString_dtor(&BSByteBuffer_DEFAULT_NAME); }
-}   // namespace ns_atexit_BSByteBuffer_DEFAULT_NAME

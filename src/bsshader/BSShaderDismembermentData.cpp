@@ -227,7 +227,6 @@ bool BSShaderDismembermentData_lambda_b4b30a1e_operator_call(void*, void** handl
 }   // namespace ns_BSShaderDismembermentData_lambda_b4b30a1e_operator_call
 
 // @f4 0x14283a6a0
-namespace ns_BSShaderDismembermentData_lambda_b4b30a1e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -236,7 +235,6 @@ bool BSShaderDismembermentData_lambda_b4b30a1e_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_BSShaderDismembermentData_lambda_b4b30a1e_helper_func_cdecl
 
 // @f4 0x14283a6d0
 namespace ns_BSTArray_ConstructItems_Blade {
@@ -422,7 +420,6 @@ const void* BGSProcedureRangeExecState::BSDismember_BSShaderDismembermentExtraDa
 }   // namespace ns_BSDismember_BSShaderDismembermentExtraData_GetRTTI
 
 // @f4 0x142b4bdc0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderDismembermentData {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderDismembermentData();
 
@@ -430,7 +427,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderDismembermentData()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderDismembermentData);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderDismembermentData
 
 // @f4 0x142b4bdd0
 namespace ns_init_BSDismember_BSShaderDismembermentExtraData_ms_RTTI {
@@ -474,11 +470,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderDismembermentData()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderDismembermentData
 
 // @f4 0x142c094a0
-namespace ns_atexit_BSDismember_BSShaderDismembermentExtraData_sTag {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BSDismember_BSShaderDismembermentExtraData_sTag;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSDismember_BSShaderDismembermentExtraData_sTag() { BSFixedString_dtor(&BSDismember_BSShaderDismembermentExtraData_sTag); }
-}   // namespace ns_atexit_BSDismember_BSShaderDismembermentExtraData_sTag

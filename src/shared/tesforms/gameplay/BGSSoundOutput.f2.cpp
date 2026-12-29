@@ -265,7 +265,6 @@ void SetupDoubleFade(DynamicAttenuationCharacteristicsDataType& arNewData, float
 }   // namespace ns_SetupDoubleFade
 
 // @f4 0x1404c17e0
-namespace ns_BGSSoundOutput_DynamicAttenuationCharacteristics_QUsesFadeInCurve {
 uint8_t BGSSoundOutput_DynamicAttenuationCharacteristics_QUsesFadeInCurve(uint64_t self)
 {
     const float value31 = *reinterpret_cast<const float*>(self + 0xc);
@@ -275,4 +274,3 @@ uint8_t BGSSoundOutput_DynamicAttenuationCharacteristics_QUsesFadeInCurve(uint64
         return 0;
     }
 }
-}   // namespace ns_BGSSoundOutput_DynamicAttenuationCharacteristics_QUsesFadeInCurve

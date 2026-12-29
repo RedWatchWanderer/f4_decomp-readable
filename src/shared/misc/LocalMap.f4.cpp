@@ -1295,11 +1295,9 @@ SettingT<INISettingCollection> bCullLocalMap("bCullLocalMap:MapMenu", true);
 }   // namespace ns_init_bCullLocalMap
 
 // @f4 0x1429b2c70
-namespace ns_init_fMapLocalHeight_G {
 // src: PC_PDB_2019 0x1429b2c70: fMapLocalHeight_G. One definition, two functions: its dynamic initializer 0x1429b2c70 and its atexit
 // destructor 0x142b5aef0.
 SettingT<INISettingCollection> fMapLocalHeight_G("fMapLocalHeight:MapMenu", 15000.0f);
-}   // namespace ns_init_fMapLocalHeight_G
 
 // @f4 0x1429b2d40
 namespace ns_init_uiCompanionLocalMapMaxCells {
@@ -1309,11 +1307,9 @@ SettingT<INISettingCollection> uiCompanionLocalMapMaxCells("uiCompanionLocalMapM
 }   // namespace ns_init_uiCompanionLocalMapMaxCells
 
 // @f4 0x142b5aeb0
-namespace ns_atexit_bCullLocalMap {
 // src: PC_PDB_2019 0x1429b2bd0: bCullLocalMap. One definition, two functions: its dynamic initializer 0x1429b2bd0 and its atexit
 // destructor 0x142b5aeb0.
 SettingT<INISettingCollection> bCullLocalMap("bCullLocalMap:MapMenu", true);
-}   // namespace ns_atexit_bCullLocalMap
 
 // @f4 0x142b5aef0
 namespace ns_atexit_fMapLocalHeight_G {
@@ -1323,8 +1319,6 @@ SettingT<INISettingCollection> fMapLocalHeight_G("fMapLocalHeight:MapMenu", 1500
 }   // namespace ns_atexit_fMapLocalHeight_G
 
 // @f4 0x142b5af30
-namespace ns_atexit_uiCompanionLocalMapMaxCells {
 // src: PC_PDB_2019 0x1429b2d40: uiCompanionLocalMapMaxCells. One definition, two functions: its dynamic initializer 0x1429b2d40 and its atexit
 // destructor 0x142b5af30.
 SettingT<INISettingCollection> uiCompanionLocalMapMaxCells("uiCompanionLocalMapMaxCells:MapMenu", 5u);
-}   // namespace ns_atexit_uiCompanionLocalMapMaxCells

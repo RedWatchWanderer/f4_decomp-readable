@@ -3,21 +3,16 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141df2020
-namespace ns_finishLoadedObjecthkpFixedConstraintDataAtoms {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkpFixedConstraintDataAtoms() {
 }
-}   // namespace ns_finishLoadedObjecthkpFixedConstraintDataAtoms
 
 // @f4 0x141df2030
-namespace ns_cleanupLoadedObjecthkpFixedConstraintDataAtoms {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpFixedConstraintDataAtoms() {
 }
-}   // namespace ns_cleanupLoadedObjecthkpFixedConstraintDataAtoms
 
 // @f4 0x141df2040
-namespace ns_finishLoadedObjecthkpFixedConstraintData {
 extern uint8_t hkpFixedConstraintData_vftable[];
 extern void hkpConstraintData_ctor(void);
 
@@ -29,7 +24,6 @@ void finishLoadedObjecthkpFixedConstraintData(uint64_t *p)
   }
   return;
 }
-}   // namespace ns_finishLoadedObjecthkpFixedConstraintData
 
 // @f4 0x141df2070
 namespace ns_cleanupLoadedObjecthkpFixedConstraintData {
@@ -103,7 +97,6 @@ void* hkpFixedConstraintData_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 }   // namespace ns_hkpFixedConstraintData_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x142b082d0
-namespace ns_init_hkpFixedConstraintDataAtomsClass {
 extern unsigned char hkpFixedConstraintData_AtomsClass_Members[];
 extern unsigned char hkpFixedConstraintDataAtomsClass[];
 
@@ -113,10 +106,8 @@ void init_hkpFixedConstraintDataAtomsClass()
 {
     hkClass_ctor(hkpFixedConstraintDataAtomsClass, "hkpFixedConstraintDataAtoms", 0, 192, 0, 0, 0, 0, hkpFixedConstraintData_AtomsClass_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpFixedConstraintDataAtomsClass
 
 // @f4 0x142b08330
-namespace ns_init_hkpFixedConstraintDataClass {
 extern unsigned char hkpFixedConstraintDataClass_Members[];
 extern unsigned char hkpConstraintDataClass[];
 extern unsigned char hkpFixedConstraintDataClass[];
@@ -127,7 +118,6 @@ void init_hkpFixedConstraintDataClass()
 {
     hkClass_ctor(hkpFixedConstraintDataClass, "hkpFixedConstraintData", hkpConstraintDataClass, 224, 0, 0, 0, 0, hkpFixedConstraintDataClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpFixedConstraintDataClass
 
 // @f4 0x142b083a0
 namespace ns_init_hkpFixedConstraintDataTypeInfo {

@@ -115,20 +115,16 @@ void bnet_detail_Optional_unsigned_long_dtor(StandInStruct* obj)
 }   // namespace ns_bnet_detail_Optional_unsigned_long_dtor
 
 // @f4 0x1425f45d0
-namespace ns_bnet_detail_Optional_unsigned_long_GetRefData {
 void* bnet_detail_Optional_unsigned_long_GetRefData(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_detail_Optional_unsigned_long_GetRefData
 
 // @f4 0x1425f45e0
-namespace ns_bnet_detail_Optional_unsigned_long_GetRefData_2 {
 void* bnet_detail_Optional_unsigned_long_GetRefData_2(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_detail_Optional_unsigned_long_GetRefData_2
 
 // @f4 0x1425fee60
 namespace ns_bnet_detail_Optional_bnet_SessionAuthType_dtor {
@@ -147,21 +143,17 @@ void bnet_detail_Optional_bnet_SessionAuthType_dtor(StandInStruct* obj)
 }   // namespace ns_bnet_detail_Optional_bnet_SessionAuthType_dtor
 
 // @f4 0x1426000d0
-namespace ns_bnet_detail_Optional_bnet_SessionAuthType_GetRefData {
 void* bnet_detail_Optional_bnet_SessionAuthType_GetRefData(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_detail_Optional_bnet_SessionAuthType_GetRefData
 
 // @f4 0x1426000e0
-namespace ns_bnet_detail_Optional_bnet_SessionAuthType_GetRefData_2 {
 // Returns its argument unchanged.
 void* bnet_detail_Optional_bnet_SessionAuthType_GetRefData_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_detail_Optional_bnet_SessionAuthType_GetRefData_2
 
 // @f4 0x142600100
 namespace ns_bnet_detail_Optional_bnet_SessionAuthType_HasData {
@@ -239,7 +231,6 @@ void bnet_detail_Optional_bnet_BNetServer_dtor(StandInStruct* obj)
 }   // namespace ns_bnet_detail_Optional_bnet_BNetServer_dtor
 
 // @f4 0x14260e2e0
-namespace ns_bnet_detail_Optional_DestroyData_FixedString {
 extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper)(uint64_t);
 
 void bnet_detail_Optional_DestroyData_FixedString(uint64_t arg1)
@@ -256,49 +247,38 @@ void bnet_detail_Optional_DestroyData_FixedString(uint64_t arg1)
     *reinterpret_cast<uint8_t*>(arg1 + 0xa0) = 0;
     return;
 }
-}   // namespace ns_bnet_detail_Optional_DestroyData_FixedString
 
 // @f4 0x14260e8d0
-namespace ns_bnet_detail_Optional_GetRefData_FixedString_128_char {
 // Returns the value it is given unchanged.
 void* bnet_detail_Optional_GetRefData_FixedString_128_char(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_detail_Optional_GetRefData_FixedString_128_char
 
 // @f4 0x14260e8e0
-namespace ns_bnet_detail_Optional_GetRefData_FixedString_128_char_2 {
 // Returns the value it is given unchanged.
 void* bnet_detail_Optional_GetRefData_FixedString_128_char_2(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_detail_Optional_GetRefData_FixedString_128_char_2
 
 // @f4 0x14260e8f0
-namespace ns_bnet_detail_Optional_bnet_BNetServer_GetRefData {
 void* bnet_detail_Optional_bnet_BNetServer_GetRefData(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_detail_Optional_bnet_BNetServer_GetRefData
 
 // @f4 0x14260e900
-namespace ns_bnet_detail_Optional_bnet_BNetServer_GetRefData_2 {
 void* bnet_detail_Optional_bnet_BNetServer_GetRefData_2(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_detail_Optional_bnet_BNetServer_GetRefData_2
 
 // @f4 0x14260ea50
-namespace ns_bnet_detail_Optional_HasData {
 uint32_t bnet_detail_Optional_HasData(const void* self)
 {
     return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0xa0);
 }
-}   // namespace ns_bnet_detail_Optional_HasData
 
 // @f4 0x14260ea60
 namespace ns_bnet_detail_Optional_bnet_BNetServer_HasData {
@@ -352,13 +332,11 @@ void Object::bnet_detail_Optional_bnet_VCCS_Currency_Info_DestroyData()
 }   // namespace ns_bnet_detail_Optional_bnet_VCCS_Currency_Info_DestroyData
 
 // @f4 0x142623a10
-namespace ns_bnet_detail_Optional_bnet_VCCS_Currency_Info_GetRefData {
 // Returns the value it is given unchanged.
 void* bnet_detail_Optional_bnet_VCCS_Currency_Info_GetRefData(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_detail_Optional_bnet_VCCS_Currency_Info_GetRefData
 
 // @f4 0x14262b4f0
 namespace ns_bnet_detail_Optional_bnet_Ugc_CreationClubAuthorData_ctor {
@@ -418,28 +396,22 @@ uint32_t bnet_detail_Optional_bool_GetData(const Object* object)
 }   // namespace ns_bnet_detail_Optional_bool_GetData
 
 // @f4 0x14262d0a0
-namespace ns_bnet_detail_Optional_bnet_Ugc_CreationClubAuthorData_GetRefData {
 void* bnet_detail_Optional_bnet_Ugc_CreationClubAuthorData_GetRefData(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_detail_Optional_bnet_Ugc_CreationClubAuthorData_GetRefData
 
 // @f4 0x14262d0b0
-namespace ns_bnet_detail_Optional_bnet_Ugc_CreationClubAuthorData_GetRefData_2 {
 void* bnet_detail_Optional_bnet_Ugc_CreationClubAuthorData_GetRefData_2(void* value)
 {
     return value;
 }
-}   // namespace ns_bnet_detail_Optional_bnet_Ugc_CreationClubAuthorData_GetRefData_2
 
 // @f4 0x14262d0d0
-namespace ns_bnet_detail_Optional_bnet_Ugc_CreationClubAuthorData_HasData {
 uint32_t bnet_detail_Optional_bnet_Ugc_CreationClubAuthorData_HasData(const void* self)
 {
     return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x128);
 }
-}   // namespace ns_bnet_detail_Optional_bnet_Ugc_CreationClubAuthorData_HasData
 
 // @f4 0x1426597d0
 namespace ns_bnet_detail_Optional_bnet_Language_dtor {
@@ -559,40 +531,32 @@ Optional::Optional(const char* const& value, void* unused)
 }   // namespace ns_bnet_detail_Optional_ctor
 
 // @f4 0x14267f490
-namespace ns_bnet_detail_Optional_GetData {
 // Returns its argument unchanged.
 void* bnet_detail_Optional_GetData(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_detail_Optional_GetData
 
 // @f4 0x14267f4a0
-namespace ns_bnet_detail_Optional_GetData_2 {
 // Returns its argument unchanged.
 void* bnet_detail_Optional_GetData_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_detail_Optional_GetData_2
 
 // @f4 0x14267f4b0
-namespace ns_bnet_detail_Optional_bnet_BNetServer_GetData {
 // Returns its argument unchanged.
 void* bnet_detail_Optional_bnet_BNetServer_GetData(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_detail_Optional_bnet_BNetServer_GetData
 
 // @f4 0x14267f4c0
-namespace ns_bnet_detail_Optional_bnet_BNetServer_GetData_2 {
 // Returns its argument unchanged.
 void* bnet_detail_Optional_bnet_BNetServer_GetData_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_detail_Optional_bnet_BNetServer_GetData_2
 
 // @f4 0x14268bed0
 namespace ns_bnet_detail_Optional_bnet_VCCS_Catalog_IncludeFulfillmentsT_dtor {
@@ -631,49 +595,39 @@ void Object::bnet_detail_Optional_unsigned_int64_dtor()
 }   // namespace ns_bnet_detail_Optional_unsigned_int64_dtor
 
 // @f4 0x14268ca60
-namespace ns_bnet_detail_Optional_bnet_VCCS_Catalog_IncludeFulfillmentsT_GetData {
 // Returns its argument unchanged.
 void* bnet_detail_Optional_bnet_VCCS_Catalog_IncludeFulfillmentsT_GetData(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_detail_Optional_bnet_VCCS_Catalog_IncludeFulfillmentsT_GetData
 
 // @f4 0x14268ca80
-namespace ns_bnet_detail_Optional_bnet_VCCS_Catalog_IncludeFulfillmentsT_GetRefData {
 // Returns its argument unchanged.
 void* bnet_detail_Optional_bnet_VCCS_Catalog_IncludeFulfillmentsT_GetRefData(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_detail_Optional_bnet_VCCS_Catalog_IncludeFulfillmentsT_GetRefData
 
 // @f4 0x14268ca90
-namespace ns_bnet_detail_Optional_bnet_VCCS_Catalog_IncludeFulfillmentsT_GetRefData_2 {
 // Returns its argument unchanged.
 void* bnet_detail_Optional_bnet_VCCS_Catalog_IncludeFulfillmentsT_GetRefData_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_detail_Optional_bnet_VCCS_Catalog_IncludeFulfillmentsT_GetRefData_2
 
 // @f4 0x14268caa0
-namespace ns_bnet_detail_Optional_unsigned_int64_GetRefData {
 // Returns its argument unchanged.
 void* bnet_detail_Optional_unsigned_int64_GetRefData(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_detail_Optional_unsigned_int64_GetRefData
 
 // @f4 0x14268cab0
-namespace ns_bnet_detail_Optional_unsigned_int64_GetRefData_2 {
 // Returns its argument unchanged.
 void* bnet_detail_Optional_unsigned_int64_GetRefData_2(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_detail_Optional_unsigned_int64_GetRefData_2
 
 // @f4 0x14268cb00
 namespace ns_bnet_detail_Optional_bnet_VCCS_Catalog_IncludeFulfillmentsT_HasData {
@@ -770,13 +724,11 @@ OptionalRecord& OptionalRecord::bnet_detail_Optional_bnet_VCCS_Currency_Info_ope
 }   // namespace ns_bnet_detail_Optional_bnet_VCCS_Currency_Info_operator_assign
 
 // @f4 0x142698070
-namespace ns_bnet_detail_Optional_bnet_Platform_GetData {
 // Returns its argument unchanged.
 void* bnet_detail_Optional_bnet_Platform_GetData(void* object)
 {
     return object;
 }
-}   // namespace ns_bnet_detail_Optional_bnet_Platform_GetData
 
 // @f4 0x1426b6650
 namespace ns_bnet_detail_Optional_unsigned_long_operator_assign {

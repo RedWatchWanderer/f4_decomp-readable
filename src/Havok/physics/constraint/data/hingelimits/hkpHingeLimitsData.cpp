@@ -400,7 +400,6 @@ void hkpHingeLimitsData_getRuntimeInfo(void* apArg1, void* apArg2, Object* apArg
 }   // namespace ns_hkpHingeLimitsData_getRuntimeInfo
 
 // @f4 0x14192d060
-namespace ns_hkpHingeLimitsData_Atoms_ctor {
 uint16_t * hkpHingeLimitsData_Atoms_ctor(uint16_t *self)
 {
   *self = 4;
@@ -409,7 +408,6 @@ uint16_t * hkpHingeLimitsData_Atoms_ctor(uint16_t *self)
   self[0x40] = 0xc;
   return self;
 }
-}   // namespace ns_hkpHingeLimitsData_Atoms_ctor
 
 // @f4 0x14192d090
 namespace ns_hkpHingeLimitsData_dtor {
@@ -430,7 +428,6 @@ void* hkpHingeLimitsData_dtor(Object* apArg1)
 }   // namespace ns_hkpHingeLimitsData_dtor
 
 // @f4 0x14192d0a0
-namespace ns_hkpHingeLimitsData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -444,7 +441,6 @@ void hkpHingeLimitsData_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkpHingeLimitsData_operator_delete
 
 // @f4 0x14192d0f0
 namespace ns_hkpHingeLimitsData_scalar_deleting_dtor {

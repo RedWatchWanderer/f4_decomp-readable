@@ -141,7 +141,6 @@ hkResult hkDataObjectToNative::fillNativeEnumMember(void* address, hkClassMember
 }   // namespace ns_hkDataObjectToNative_fillNativeEnumMember
 
 // @f4 0x14193b3f0
-namespace ns_canFastCopy {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 uint32_t canFastCopy(uint32_t type)
@@ -151,7 +150,6 @@ uint32_t canFastCopy(uint32_t type)
         return 1;
     return 0;
 }
-}   // namespace ns_canFastCopy
 
 // @f4 0x14193b410
 namespace ns_hkMemoryAllocator_blockAlloc_char {
@@ -226,7 +224,6 @@ void* hkMemoryAllocator_bufAlloc_void(Allocator* allocator, uint32_t* size)
 }   // namespace ns_hkMemoryAllocator_bufAlloc_void
 
 // @f4 0x14193b4d0
-namespace ns_hkMemoryAllocator_bufAlloc_hkVariant {
 // src: PC_PDB_2019 0x14193b4d0
 // hkMemoryAllocator::_bufAlloc<hkVariant>: asks the allocator's virtual slot 3 for room for the requested number of
 // 16-byte elements and writes back how many fit.
@@ -238,7 +235,6 @@ void* hkMemoryAllocator_bufAlloc_hkVariant(void* self, int& reqNumInOut)
     reqNumInOut = n / 16;
     return p;
 }
-}   // namespace ns_hkMemoryAllocator_bufAlloc_hkVariant
 
 // @f4 0x14193b510
 namespace ns_hkMemoryAllocator_bufAlloc_hkBool {
@@ -761,7 +757,6 @@ unsigned int* hkMemHeapBufAlloc<unsigned int>(int& reqInOut)
 }   // namespace ns_hkMemHeapBufAlloc_unsigned_int
 
 // @f4 0x14193c2c0
-namespace ns_hkMemHeapBufAlloc_float {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_memoryRouter (TLS index)
@@ -781,7 +776,6 @@ float* hkMemHeapBufAlloc<float>(int& reqInOut)
     reqInOut = numBytes / (int)sizeof(float);
     return (float*)p;
 }
-}   // namespace ns_hkMemHeapBufAlloc_float
 
 // @f4 0x14193c310
 namespace ns_hkMemHeapBufAlloc_char_hkDataObjectToNative_2 {

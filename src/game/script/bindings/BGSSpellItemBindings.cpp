@@ -1771,7 +1771,6 @@ bool BSScript::NativeFunction3<SpellItem, bool, TESObjectREFR*, Actor*, TESObjec
 }   // namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_SpellItem
 
 // @f4 0x142ad9d20
-namespace ns_init_DEG_15_BGSSpellItemBindings {
 extern float DEG_1_BGSSpellItemBindings;
 extern float DEG_15_BGSSpellItemBindings;
 
@@ -1780,7 +1779,6 @@ void init_DEG_15_BGSSpellItemBindings()
 {
     DEG_15_BGSSpellItemBindings = DEG_1_BGSSpellItemBindings * 15.0f;
 }
-}   // namespace ns_init_DEG_15_BGSSpellItemBindings
 
 // @f4 0x142ad9d40
 namespace ns_init_DEG_1_BGSSpellItemBindings {
@@ -1866,7 +1864,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSSpellItemBindings()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSSpellItemBindings
 
 // @f4 0x142ad9e20
-namespace ns_init_GameScript_sCastFunctorFactory {
 // GameScript::`anonymous namespace'::`dynamic initializer for 'sCastFunctorFactory' // src: PDB 1.10.155
 
 extern unsigned char sCastFunctorFactory[];                       // sCastFunctorFactory
@@ -1879,7 +1876,6 @@ __int64 init_GameScript_sCastFunctorFactory()
     GameScript_DelayFunctorFactory_RegisterFactory(0x15, (__int64)sCastFunctorFactory);
     return atexit_atonexit((__int64)&atexit_GameScript_sCastFunctorFactory);
 }
-}   // namespace ns_init_GameScript_sCastFunctorFactory
 
 // @f4 0x142ad9e50
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSSpellItemBindings {
@@ -1990,7 +1986,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSpellItemBindings()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSSpellItemBindings
 
 // @f4 0x142bf9bb0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSpellItemBindings {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2005,7 +2000,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSpellItemBindings
 
 // @f4 0x142bf9c40
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSSpellItemBindings {

@@ -309,7 +309,6 @@ void InitINISetting_bScreenshotToFile_Display()
 }   // namespace ns_init_ScreenShot_bScreenshotToFile
 
 // @f4 0x142aa3a40
-namespace ns_init_ScreenShot_iiniIndex {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -330,7 +329,6 @@ void InitINIPrefSetting_iScreenShotIndex_Display()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_ScreenShot_iiniIndex);
 }
-}   // namespace ns_init_ScreenShot_iiniIndex
 
 // @f4 0x142aa3aa0
 namespace ns_init_ScreenShot_siniBaseName {

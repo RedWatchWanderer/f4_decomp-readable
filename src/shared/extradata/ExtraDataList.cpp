@@ -2731,7 +2731,6 @@ void ExtraDataList::RemoveFollower(BSPointerHandle<Actor, BSUntypedPointerHandle
 }   // namespace ns_ExtraDataList_RemoveFollower
 
 // @f4 0x1400892e0
-namespace ns_ExtraDataList_GetTextData {
 class ExtraDataList;
 class BSExtraData;
 
@@ -2743,7 +2742,6 @@ BSExtraData* GetTextDisplayDataExtraData(const ExtraDataList* list)
     const unsigned char textDisplayDataType = 0x99;
     return ExtraDataList_GetExtraData(list, textDisplayDataType);
 }
-}   // namespace ns_ExtraDataList_GetTextData
 
 // @f4 0x1400892f0
 namespace ns_ExtraDataList_UnlinkTextData {
@@ -4099,10 +4097,8 @@ void* ExtraDataList_GetOwnerNPC(void* a) { void* r = ExtraDataList_GetExtraData(
 }   // namespace ns_ExtraDataList_GetOwnerNPC
 
 // @f4 0x14008af70
-namespace ns_ExtraDataList_GetOwnerFaction {
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
 void* ExtraDataList_GetOwnerFaction(void* a) { void* r = ExtraDataList_GetExtraData(a, 0x21); if (r) { void* p = *(void**)((char*)r + 0x18); if (p) { if (*(uint8_t*)((char*)p + 0x1a) == 0xe) return p; } } return nullptr; }
-}   // namespace ns_ExtraDataList_GetOwnerFaction
 
 // @f4 0x14008afa0
 namespace ns_ExtraDataList_GetOwner {
@@ -4371,14 +4367,12 @@ float ExtraDataList_GetCached3DScale(void* unused)
 }   // namespace ns_ExtraDataList_GetCached3DScale
 
 // @f4 0x14008b440
-namespace ns_ExtraDataList_GetCachedRefScale {
 extern "C" { void* ExtraDataList_GetExtraData(void* a, uint8_t id); extern float real_3f800000; }
 float ExtraDataList_GetCachedRefScale(void* unused)
 {
     void* p = ExtraDataList_GetExtraData(unused, 0xb0);
     return p ? *(float*)((char*)p + 0x1c) : real_3f800000;
 }
-}   // namespace ns_ExtraDataList_GetCachedRefScale
 
 // @f4 0x14008b470
 namespace ns_ExtraDataList_GetScale {
@@ -5295,7 +5289,6 @@ uint32_t* ExtraDataList_GetEnableStateParent(GameForm* form, uint32_t* __restric
 }   // namespace ns_ExtraDataList_GetEnableStateParent
 
 // @f4 0x14008c080
-namespace ns_ExtraDataList_IsEnableStateInverse {
 extern void* ExtraDataList_GetExtraData(void*, uint8_t);
 
 uint8_t ExtraDataList_IsEnableStateInverse(void* self)
@@ -5308,7 +5301,6 @@ uint8_t ExtraDataList_IsEnableStateInverse(void* self)
     }
     return result;
 }
-}   // namespace ns_ExtraDataList_IsEnableStateInverse
 
 // @f4 0x14008c0b0
 namespace ns_ExtraDataList_SetEnableStateInverse {
@@ -6727,7 +6719,6 @@ Ref* ExtraDataList_GetLinkedRef(Ref* self, Ref* key, bool flag)
 }   // namespace ns_ExtraDataList_GetLinkedRef
 
 // @f4 0x14008dd20
-namespace ns_ExtraDataList_GetIsLinkedTo {
 uint64_t ExtraDataList_GetExtraData(uint64_t, uint8_t);
 uint64_t BSTArray_ForEach_lambda_348cf5da(uint64_t, uint64_t);
 
@@ -6764,7 +6755,6 @@ uint32_t ExtraDataList_GetIsLinkedTo(uint64_t self, uint64_t apRef, uint64_t app
     const uint8_t value11 = localState4;
     return static_cast<uint32_t>(value11);
 }
-}   // namespace ns_ExtraDataList_GetIsLinkedTo
 
 // @f4 0x14008df50
 namespace ns_ExtraDataList_RemoveLinkedRefChild {
@@ -8093,7 +8083,6 @@ void Table::ExtraDataList_SetDetachTime(uint32_t value) throw()
 }   // namespace ns_ExtraDataList_SetDetachTime
 
 // @f4 0x14008fb90
-namespace ns_ExtraDataList_GetSceneExtra {
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
 void* ExtraDataList_GetSceneExtra(void* a)
 {
@@ -8101,7 +8090,6 @@ void* ExtraDataList_GetSceneExtra(void* a)
     if (r) return *(void**)((char*)r + 0x18);
     return nullptr;
 }
-}   // namespace ns_ExtraDataList_GetSceneExtra
 
 // @f4 0x14008fbc0
 namespace ns_ExtraDataList_AddBadPositionExtra {
@@ -8734,7 +8722,6 @@ uint32_t* ExtraDataList_GetLinkedPlaneRef(void* self, uint32_t* out, int idx)
 }   // namespace ns_ExtraDataList_GetLinkedPlaneRef
 
 // @f4 0x1400911f0
-namespace ns_ExtraDataList_GetOcclusionPlaneLinkedRefData {
 void* ExtraDataList_GetExtraData(void*, uint8_t);
 
 void* ExtraDataList_GetOcclusionPlaneLinkedRefData(void* arg)
@@ -8744,7 +8731,6 @@ void* ExtraDataList_GetOcclusionPlaneLinkedRefData(void* arg)
         return *(void**)((char*)p + 0x18);
     return 0;
 }
-}   // namespace ns_ExtraDataList_GetOcclusionPlaneLinkedRefData
 
 // @f4 0x140091330
 namespace ns_ExtraDataList_GetPortalLinkedRoomRef {
@@ -9135,7 +9121,6 @@ float ExtraDataList_GetLightSpotNearClip(void* self)
 }   // namespace ns_ExtraDataList_GetLightSpotNearClip
 
 // @f4 0x140092f20
-namespace ns_ExtraDataList_GetLightVolumetricIntensity {
 void* ExtraDataList_GetExtraData(void*, uint8_t);
 float ExtraDataList_GetLightVolumetricIntensity(void* self)
 {
@@ -9144,7 +9129,6 @@ float ExtraDataList_GetLightVolumetricIntensity(void* self)
         return *(float*)((char*)p + 0x2c);
     return 0.0f;
 }
-}   // namespace ns_ExtraDataList_GetLightVolumetricIntensity
 
 // @f4 0x140092f50
 namespace ns_ExtraDataList_GetReflectedRefs {
@@ -9876,7 +9860,6 @@ bool RemoveMagicLightExtraData(ExtraDataList* list)
 }   // namespace ns_ExtraDataList_RemoveSpellEffectLightPtr
 
 // @f4 0x140094830
-namespace ns_ExtraDataList_RemoveLockPtr {
 class ExtraDataList;
 
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
@@ -9887,7 +9870,6 @@ bool RemoveLockExtraData(ExtraDataList* list)
     const unsigned char lockType = 0x2a;
     return ExtraDataList_RemoveExtra_uchar(list, lockType);
 }
-}   // namespace ns_ExtraDataList_RemoveLockPtr
 
 // @f4 0x140094840
 namespace ns_ExtraDataList_RemoveTeleportPtr {
@@ -10350,7 +10332,6 @@ bool RemoveOutfitItemExtraData(ExtraDataList* list)
 }   // namespace ns_ExtraDataList_RemoveOutfitItemExtra
 
 // @f4 0x140094c50
-namespace ns_ExtraDataList_RemoveExtraRunOncePackageList {
 class ExtraDataList;
 
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
@@ -10361,7 +10342,6 @@ bool RemoveRunOncePackagesExtraData(ExtraDataList* list)
     const unsigned char runOncePackagesType = 0x1b;
     return ExtraDataList_RemoveExtra_uchar(list, runOncePackagesType);
 }
-}   // namespace ns_ExtraDataList_RemoveExtraRunOncePackageList
 
 // @f4 0x140094c60
 namespace ns_ExtraDataList_RemoveCannotWearExtra {
@@ -11008,7 +10988,6 @@ bool ExtraDataList::RestoreSavedAnimation(TESObjectREFR* apRef)
 }   // namespace ns_ExtraDataList_RestoreSavedAnimation
 
 // @f4 0x140095c80
-namespace ns_ExtraDataList_RemoveSavedAnimation {
 class ExtraDataList;
 
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
@@ -11019,7 +10998,6 @@ bool RemoveSavedAnimationExtraData(ExtraDataList* list)
     const unsigned char savedAnimationType = 0x41;
     return ExtraDataList_RemoveExtra_uchar(list, savedAnimationType);
 }
-}   // namespace ns_ExtraDataList_RemoveSavedAnimation
 
 // @f4 0x140095c90
 namespace ns_ExtraDataList_SetSavedHavokData {
@@ -11963,7 +11941,6 @@ BSExtraData* GetFactionChangesExtraData(const ExtraDataList* list)
 }   // namespace ns_ExtraDataList_GetFactionChangesExtra
 
 // @f4 0x140096dc0
-namespace ns_ExtraDataList_RemoveFactionChangesExtra {
 class ExtraDataList;
 
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
@@ -11974,7 +11951,6 @@ bool RemoveFactionChangesExtraData(ExtraDataList* list)
     const unsigned char factionChangesType = 0x5b;
     return ExtraDataList_RemoveExtra_uchar(list, factionChangesType);
 }
-}   // namespace ns_ExtraDataList_RemoveFactionChangesExtra
 
 // @f4 0x140096eb0
 namespace ns_ExtraDataList_AddOverrideRangeExtra {
@@ -12797,7 +12773,6 @@ uint8_t ExtraDataList_GetAlphaCutoff(void* a)
 }   // namespace ns_ExtraDataList_GetAlphaCutoff
 
 // @f4 0x140098380
-namespace ns_ExtraDataList_GetAlphaCutoffOriginal {
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t type);
 
 uint8_t ExtraDataList_GetAlphaCutoffOriginal(void* a)
@@ -12807,7 +12782,6 @@ uint8_t ExtraDataList_GetAlphaCutoffOriginal(void* a)
         return *(uint8_t*)((char*)p + 0x19);
     return 0;
 }
-}   // namespace ns_ExtraDataList_GetAlphaCutoffOriginal
 
 // @f4 0x140098530
 namespace ns_ExtraDataList_GetExtraFlag {
@@ -13798,14 +13772,12 @@ bool ExtraDataList_GetPowerArmorHandle(void* self, int* out)
 }   // namespace ns_ExtraDataList_GetPowerArmorHandle
 
 // @f4 0x140099bd0
-namespace ns_ExtraDataList_SetPowerArmorCollisionGroup {
 extern "C" { void* ExtraDataList_GetExtraData(void* a1, uint8_t type); }
 void ExtraDataList_SetPowerArmorCollisionGroup(void* self, uint32_t v)
 {
     void* p = ExtraDataList_GetExtraData(self, 0xbb);
     if (p) *(uint32_t*)((char*)p + 0x1c) = v;
 }
-}   // namespace ns_ExtraDataList_SetPowerArmorCollisionGroup
 
 // @f4 0x140099c00
 namespace ns_ExtraDataList_GetPowerArmorCollisionGroup {

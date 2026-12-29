@@ -22,7 +22,6 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysEmitterPlanarAngleCtlr()
 }   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysEmitterPlanarAngleCtlr
 
 // @f4 0x142af34b0
-namespace ns_init_ISQRT_FACTOR_NiPSysEmitterPlanarAngleCtlr {
 extern const float real_3f758559;
 extern const float real_bf000000;
 extern const float real_3f800a31;
@@ -34,4 +33,3 @@ void init_ISQRT_FACTOR_NiPSysEmitterPlanarAngleCtlr()
     float value = real_3f758559;
     ISQRT_FACTOR_NiPSysEmitterPlanarAngleCtlr = real_bf000000 / (sqrtf(value) * value) * real_3f800a31;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysEmitterPlanarAngleCtlr

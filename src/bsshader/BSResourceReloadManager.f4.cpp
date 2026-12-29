@@ -602,8 +602,6 @@ SettingT<INISettingCollection> bAllowResourceReloading("bAllowResourceReloading:
 }   // namespace ns_init_bAllowResourceReloading
 
 // @f4 0x142c0b610
-namespace ns_atexit_bAllowResourceReloading {
 // src: PC_PDB_2019 0x142b4f540: bAllowResourceReloading. One definition, two functions: its dynamic initializer 0x142b4f540 and its atexit
 // destructor 0x142c0b610.
 SettingT<INISettingCollection> bAllowResourceReloading("bAllowResourceReloading:General", true);
-}   // namespace ns_atexit_bAllowResourceReloading

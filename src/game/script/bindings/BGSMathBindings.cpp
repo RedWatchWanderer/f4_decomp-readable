@@ -482,7 +482,6 @@ NativeFunction* BSScript_NativeFunction2_ctor_BGSMathBindings(NativeFunction* ap
 }   // namespace ns_BSScript_NativeFunction2_ctor_BGSMathBindings
 
 // @f4 0x1413d6020
-namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_int_float {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -502,7 +501,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_int_float(void* apArg1, int 
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_int_float
 
 // @f4 0x1413d6080
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSMathBindings {
@@ -1083,7 +1081,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSMathBindings()
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSMathBindings
 
 // @f4 0x142ad9580
-namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSMathBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSMathBindings;
 
@@ -1096,7 +1093,6 @@ void init_BSScript_Constants_sSelfVarNameC_BGSMathBindings()
     BSFixedString_ctor_char(&sSelfVarNameC_BGSMathBindings, "self");
     atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSMathBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSMathBindings
 
 // @f4 0x142ad95b0
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSMathBindings {
@@ -1140,14 +1136,12 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSMathBindings() { BSFixedStrin
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSMathBindings
 
 // @f4 0x142bf9910
-namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSMathBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sEmptyStateNameC_BGSMathBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sEmptyStateNameC_BGSMathBindings() { BSFixedString_dtor(&sEmptyStateNameC_BGSMathBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSMathBindings
 
 // @f4 0x142bf9920
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSMathBindings {

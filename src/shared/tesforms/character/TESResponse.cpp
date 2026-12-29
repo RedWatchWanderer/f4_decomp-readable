@@ -4669,7 +4669,6 @@ void* BSTScatterTableHeapAllocator_Allocate_TESIdleForm(ArrayAllocator*, uint32_
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESIdleForm
 
 // @f4 0x1406164d0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_TESResponse_bool {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -4687,7 +4686,6 @@ void* BSTScatterTableHeapAllocator_Allocate_TESResponse_bool(ArrayAllocator*, ui
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESResponse_bool
 
 // @f4 0x1406166c0
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESResponse_uint {
@@ -6386,7 +6384,6 @@ uintptr_t BSTScatterTableKernel_Remove_TESResponse_bool(void* self, void* a, voi
 }   // namespace ns_BSTScatterTableKernel_Remove_TESResponse_bool
 
 // @f4 0x140617b80
-namespace ns_BSTScatterTableBase_RemoveImpl_TESResponse_uint {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_AlwaysMatchFunctor(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -6397,7 +6394,6 @@ bool BSTScatterTableBase_RemoveImpl_TESResponse_uint(HashMap* a_map, void** a_ke
 	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
 	return BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_AlwaysMatchFunctor(a_map, a_map->entries, hash, a_key, &result);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_TESResponse_uint
 
 // @f4 0x140617bd0
 namespace ns_BSTScatterTableBase_RemoveImpl_BGSCameraPath {
@@ -7093,14 +7089,12 @@ void* init_CamTargetMapLock(void) {
 }   // namespace ns_init_CamTargetMapLock
 
 // @f4 0x1429d8270
-namespace ns_init_CameraPathMapLock {
 extern uint8_t CameraPathMapLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_CameraPathMapLock(void) {
     return BSReadWriteLock_ctor(&CameraPathMapLock);
 }
-}   // namespace ns_init_CameraPathMapLock
 
 // @f4 0x1429d8280
 namespace ns_init_DEG_15_TESResponse {

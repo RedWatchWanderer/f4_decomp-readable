@@ -307,7 +307,6 @@ Vector3 CombatMathUtilities_CalculateSupport_HalfSpace_Capsule(Object* first, Ob
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_Capsule
 
 // @f4 0x14093f430
-namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_Cone {
 struct Object;
 
 void CombatMathUtilities_CalculateSupport_HalfSpace(Vector3* result, Object* object, const Vector3* vector);
@@ -324,7 +323,6 @@ Vector3 CombatMathUtilities_CalculateSupport_HalfSpace_Cone(Object* first, Objec
     Vector3 result = { base.x - offset.x, base.y - offset.y, base.z - offset.z };
     return result;
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_Cone
 
 // @f4 0x14093f4e0
 namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_Point {
@@ -24597,7 +24595,6 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_AABB_HalfSpace_2()
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_HalfSpace_2
 
 // @f4 0x1409815f0
-namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Point_2 {
 // Installs six function pointers into two dispatch tables. // src: reasoned name
 
 extern "C" {
@@ -24624,7 +24621,6 @@ void InstallHandlers()
     CombatMathUtilities_pCalculateDistanceFunctionArray[CombatMathUtilities_ShapeT_uiShapeType_AABB][CombatMathUtilities_ShapeT_uiShapeType_Point] = CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Point_5;
     CombatMathUtilities_pCalculateDistanceFunctionArray[CombatMathUtilities_ShapeT_uiShapeType_AABB][CombatMathUtilities_ShapeT_uiShapeType_Point_2] = CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Point_4;
 }
-}   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Point_2
 
 // @f4 0x1409816c0
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Sphere_2 {
@@ -26129,7 +26125,6 @@ void CombatMathUtilities_InitDispatchTable_AABB_Sphere()
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_AABB_Sphere
 
 // @f4 0x140983fd0
-namespace ns_CombatMathUtilities_InitDispatchTable_Box {
 // Registers class dispatch entries on two per-index tables.  The three data symbols are vtable/record pointers
 // stored at the slots named by the two size indices.
 extern "C" {
@@ -26155,7 +26150,6 @@ void CombatMathUtilities_InitDispatchTable_Box()
     CombatMathUtilities_pCalculateDistanceFunctionArray[CombatMathUtilities_ShapeT_CombatMathUtilities_Box_uiShapeType][CombatMathUtilities_ShapeT_uiShapeType_Box_2] = &CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape_2;
     CombatMathUtilities_pCalculateDistanceFunctionArray[CombatMathUtilities_ShapeT_CombatMathUtilities_Box_uiShapeType][CombatMathUtilities_ShapeT_uiShapeType_Box] = &CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape;
 }
-}   // namespace ns_CombatMathUtilities_InitDispatchTable_Box
 
 // @f4 0x1409840b0
 namespace ns_CombatMathUtilities_InitDispatchTable_Box_AABB {

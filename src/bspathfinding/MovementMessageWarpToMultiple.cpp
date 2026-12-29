@@ -96,7 +96,6 @@ int MovementMessageWarpToMultiple_GetType()
 }   // namespace ns_MovementMessageWarpToMultiple_GetType
 
 // @f4 0x142535e20
-namespace ns_MovementMessageWarpToMultiple_GetClassType {
 extern int icrc_MovementMessageWarpToMultiple;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -108,7 +107,6 @@ int MovementMessageWarpToMultiple_GetClassType()
     }
     return icrc_MovementMessageWarpToMultiple;
 }
-}   // namespace ns_MovementMessageWarpToMultiple_GetClassType
 
 // @f4 0x142535e70
 namespace ns_MovementMessageWarpToMultiple_Write {
@@ -319,7 +317,6 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Mov
 }   // namespace ns_AutoRegisterCreator_ctor_MovementMessageWarpToMultiple
 
 // @f4 0x1425360d0
-namespace ns_AutoRegisterFactory_ctor_MovementMessageWarpToMultiple {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<MovementMessageWarpToMultiple, MovementMessage>,
 // BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>
 extern const void* const AutoRegisterFactory_vftable_MovementMessageWarpToMultiple;
@@ -338,7 +335,6 @@ const void** AutoRegisterFactory_MovementMessageWarpToMultiple(const void** crea
     BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(static_cast<char*>(BSTSingletonImplicit_QInstance_MovementMessage()) + 8, name, &self);
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_MovementMessageWarpToMultiple
 
 // @f4 0x142536120
 namespace ns_AutoRegisterPathing_ctor_MovementMessageWarpToMultiple {
@@ -570,7 +566,6 @@ IBSTCreator<MovementMessage>* BSTDerivedCreator_MovementMessageWarpToMultiple_Mo
 }   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessageWarpToMultiple
 
 // @f4 0x142536410
-namespace ns_MovementMessageWarpToMultiple_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -597,7 +592,6 @@ void* MovementMessageWarpToMultiple_scalar_deleting_dtor(void** self, uint32_t f
     }
     return self;
 }
-}   // namespace ns_MovementMessageWarpToMultiple_scalar_deleting_dtor
 
 // @f4 0x142536480
 namespace ns_BSTArray_AddUninitialized_MovementMessageWarpToLocation {
@@ -930,7 +924,6 @@ bool BSPathingStream_Trait_MovementMessageWarpToLocation_Write(void* object, Vis
 }   // namespace ns_BSPathingStream_Trait_MovementMessageWarpToLocation_Write
 
 // @f4 0x142b3c500
-namespace ns_init_autoRegisterMovementMessageWarpToMultiple {
 extern int icrc_MovementMessageWarpToMultiple;
 extern unsigned char autoRegisterMovementMessageWarpToMultiple[];
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -947,7 +940,6 @@ void init_autoRegisterMovementMessageWarpToMultiple()
     AutoRegisterPathing_ctor_MovementMessageWarpToMultiple(autoRegisterMovementMessageWarpToMultiple, icrc_MovementMessageWarpToMultiple);
     atexit_atonexit(atexit_autoRegisterMovementMessageWarpToMultiple);
 }
-}   // namespace ns_init_autoRegisterMovementMessageWarpToMultiple
 
 // @f4 0x142c03180
 namespace ns_atexit_autoRegisterMovementMessageWarpToMultiple {

@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x141e06d50
-namespace ns_finishLoadedObjecthknpMotionPropertiesLibrary {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpMotionPropertiesLibrary_ctor(void* apThis);
@@ -15,7 +14,6 @@ void finishLoadedObjecthknpMotionPropertiesLibrary(void* apThis)
 	if (apThis)
 		hknpMotionPropertiesLibrary_ctor(apThis);
 }
-}   // namespace ns_finishLoadedObjecthknpMotionPropertiesLibrary
 
 // @f4 0x141e06d70
 namespace ns_cleanupLoadedObjecthknpMotionPropertiesLibrary {
@@ -69,7 +67,6 @@ void* getVtablehknpMotionPropertiesLibrary()
 }   // namespace ns_getVtablehknpMotionPropertiesLibrary
 
 // @f4 0x142b11570
-namespace ns_init_hknpMotionPropertiesLibraryClass {
 extern unsigned char hknpMotionPropertiesLibrary_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpMotionPropertiesLibraryClass[];
@@ -80,10 +77,8 @@ void init_hknpMotionPropertiesLibraryClass()
 {
     hkClass_ctor(hknpMotionPropertiesLibraryClass, "hknpMotionPropertiesLibrary", hkReferencedObjectClass_2, 64, 0, 0, 0, 0, hknpMotionPropertiesLibrary_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpMotionPropertiesLibraryClass
 
 // @f4 0x142b115e0
-namespace ns_init_hknpMotionPropertiesLibraryTypeInfo {
 extern const char* hknpMotionPropertiesLibraryTypeInfo;
 extern const char* hknpMotionPropertiesLibraryTypeInfo_m_scopedName;
 extern void* hknpMotionPropertiesLibraryTypeInfo_m_finishLoadedObjectFunction;
@@ -104,4 +99,3 @@ void init_hknpMotionPropertiesLibraryTypeInfo()
 	hknpMotionPropertiesLibraryTypeInfo_m_vtable = pType;
 	hknpMotionPropertiesLibraryTypeInfo_m_size = 0x40;
 }
-}   // namespace ns_init_hknpMotionPropertiesLibraryTypeInfo

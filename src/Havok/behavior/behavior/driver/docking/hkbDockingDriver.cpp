@@ -8,7 +8,6 @@
 #include "shared/Vector4.h"
 
 // @f4 0x141a6a750
-namespace ns_hkMath_quadReciprocal_hkbDockingDriver {
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_hkbDockingDriver(const __m128* values)
 {
@@ -16,10 +15,8 @@ __m128 hkMath_quadReciprocal_hkbDockingDriver(const __m128* values)
     const __m128 product = _mm_mul_ps(*values, estimate);
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
-}   // namespace ns_hkMath_quadReciprocal_hkbDockingDriver
 
 // @f4 0x141a6a770
-namespace ns_hkMath_quadReciprocalSquareRoot_hkbDockingDriver {
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hkbDockingDriver(const Vector4* vector)
 {
@@ -28,7 +25,6 @@ __m128 hkMath_quadReciprocalSquareRoot_hkbDockingDriver(const Vector4* vector)
     const __m128 residual = _mm_sub_ps(_mm_set1_ps(3.0f), squared);
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_hkbDockingDriver
 
 // @f4 0x141a6b510
 namespace ns_hkbDockingDriver_getError {

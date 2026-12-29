@@ -337,7 +337,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESFurnitureBindings()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESFurnitureBindings
 
 // @f4 0x142ada960
-namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESFurnitureBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESFurnitureBindings[];
 void BSFixedString_ctor_char(void*, void*);
@@ -349,7 +348,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESFurnitureBindings()
     BSFixedString_ctor_char(sEmptyStateNameC_BGSTESFurnitureBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESFurnitureBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESFurnitureBindings
 
 // @f4 0x142ada990
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESFurnitureBindings {
@@ -399,14 +397,12 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFurnitureBinding
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFurnitureBindings
 
 // @f4 0x142bfa090
-namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESFurnitureBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sBaseObjectNameC_BGSTESFurnitureBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESFurnitureBindings() { BSFixedString_dtor(&sBaseObjectNameC_BGSTESFurnitureBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESFurnitureBindings
 
 // @f4 0x142bfa0a0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESFurnitureBindings {
@@ -439,11 +435,9 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESFurnitureBindings() { BSFixe
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESFurnitureBindings
 
 // @f4 0x142bfa0d0
-namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFurnitureBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sUngroupedPropertyGroupNameC_BGSTESFurnitureBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFurnitureBindings() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BGSTESFurnitureBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFurnitureBindings

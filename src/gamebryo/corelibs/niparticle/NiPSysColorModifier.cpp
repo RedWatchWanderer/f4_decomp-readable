@@ -155,7 +155,6 @@ void NiPSysColorModifier_CopyMembers(NiPSysColorModifier* self, NiPSysColorModif
 }   // namespace ns_NiPSysColorModifier_CopyMembers
 
 // @f4 0x141c6da80
-namespace ns_NiPSysColorModifier_LoadBinary {
 // NiPSysColorModifier::LoadBinary (vtable slot 27): loads the base modifier data, then reads
 // the link id of the color data.
 
@@ -170,7 +169,6 @@ void NiPSysColorModifier_LoadBinary(NiPSysColorModifier* self, NiStream* stream)
 	NiPSysModifier_LoadBinary(self, stream);
 	NiStream_ReadLinkID(stream);
 }
-}   // namespace ns_NiPSysColorModifier_LoadBinary
 
 // @f4 0x141c6dab0
 namespace ns_NiPSysColorModifier_LinkObject {
@@ -678,7 +676,6 @@ Object* NiPSysColorModifier_ctor(Object* apThis)
 }   // namespace ns_NiPSysColorModifier_ctor
 
 // @f4 0x141c6df60
-namespace ns_CreateNS_NiPSysColorModifier_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysColorModifier_CreateObject();
 
@@ -687,7 +684,6 @@ void CreateNS_NiPSysColorModifier_Create(void)
     NiPSysColorModifier_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysColorModifier_Create
 
 // @f4 0x141c6df80
 namespace ns_NiPSysColorModifier_dtor {
@@ -835,7 +831,6 @@ void NiPSysColorModifier_SetColorData(NiPSysColorModifier_SetColorData_Object *s
 }   // namespace ns_NiPSysColorModifier_SetColorData
 
 // @f4 0x142af3140
-namespace ns_init_NiPSysColorModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysColorModifier_ms_RTTI;
@@ -847,4 +842,3 @@ void init_NiPSysColorModifier_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysColorModifier_ms_RTTI, "NiPSysColorModifier", &NiPSysModifier_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysColorModifier_ms_RTTI

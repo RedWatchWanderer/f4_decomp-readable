@@ -177,7 +177,6 @@ void NiFogProperty_LoadBinary(NiFogProperty* self, FogLoadSource* source)
 }   // namespace ns_NiFogProperty_LoadBinary
 
 // @f4 0x141bd1e60
-namespace ns_NiFogProperty_LinkObject {
 void NiProperty_LinkObject();
 
 void NiFogProperty_LinkObject(void)
@@ -185,10 +184,8 @@ void NiFogProperty_LinkObject(void)
     NiProperty_LinkObject();
     return;
 }
-}   // namespace ns_NiFogProperty_LinkObject
 
 // @f4 0x141bd1e70
-namespace ns_NiFogProperty_RegisterStreamables {
 void NiProperty_RegisterStreamables();
 
 void NiFogProperty_RegisterStreamables(void)
@@ -196,7 +193,6 @@ void NiFogProperty_RegisterStreamables(void)
     NiProperty_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiFogProperty_RegisterStreamables
 
 // @f4 0x141bd1e80
 namespace ns_NiFogProperty_SaveBinary {
@@ -237,7 +233,6 @@ uint64_t NiFogProperty_SaveBinary(uint64_t self, uint64_t kStream)
 }   // namespace ns_NiFogProperty_SaveBinary
 
 // @f4 0x141bd2030
-namespace ns_NiFogProperty_SDMInit {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -260,7 +255,6 @@ void NiFogProperty_SDMInit() {
     NiRefObject* object = memory ? NiFogProperty_ctor(memory) : 0;
     NiFogProperty_ms_spDefault = object;
 }
-}   // namespace ns_NiFogProperty_SDMInit
 
 // @f4 0x141bd20b0
 namespace ns_NiFogProperty_SDMShutdown {
@@ -286,7 +280,6 @@ void NiFogProperty_SDMShutdown()
 }   // namespace ns_NiFogProperty_SDMShutdown
 
 // @f4 0x141bd20e0
-namespace ns_CreateNS_NiFogProperty_Create {
 void NiFogProperty_CreateObject();
 
 void CreateNS_NiFogProperty_Create(void)
@@ -294,7 +287,6 @@ void CreateNS_NiFogProperty_Create(void)
     NiFogProperty_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiFogProperty_Create
 
 // @f4 0x141bd20f0
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiFogProperty {
@@ -525,7 +517,6 @@ RefCell42a* NiPointer_NiFogProperty_operator_assign(RefCell42a* self, RefCounted
 }   // namespace ns_NiPointer_NiFogProperty_operator_assign
 
 // @f4 0x141bd22b0
-namespace ns_NiFogProperty_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -548,7 +539,6 @@ void* ScalarDeletingDestructor(NiFogProperty* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_NiFogProperty_scalar_deleting_dtor
 
 // @f4 0x141bd2380
 namespace ns_NiFogProperty_GetRTTI {
@@ -648,17 +638,14 @@ void NiFogProperty_SetFogFunction(Object* object, unsigned short value)
 }   // namespace ns_NiFogProperty_SetFogFunction
 
 // @f4 0x141bd2410
-namespace ns_NiFogProperty_Type {
 class NiFogProperty;
 
 unsigned int NiFogProperty_Type(const NiFogProperty*)
 {
     return 0x4u;
 }
-}   // namespace ns_NiFogProperty_Type
 
 // @f4 0x142aeff40
-namespace ns_init_NiFogProperty_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiFogProperty_ms_RTTI;
@@ -670,10 +657,8 @@ void init_NiFogProperty_ms_RTTI()
 {
     NiRTTI_ctor(&NiFogProperty_ms_RTTI, "NiFogProperty", &NiProperty_ms_RTTI);
 }
-}   // namespace ns_init_NiFogProperty_ms_RTTI
 
 // @f4 0x142aeff60
-namespace ns_init_NiFogProperty_ms_spDefault {
 void atexit_NiFogProperty_ms_spDefault();
 void atexit_atonexit(void (*cleanup)());
 
@@ -682,7 +667,6 @@ void init_NiFogProperty_ms_spDefault()
 {
     atexit_atonexit(atexit_NiFogProperty_ms_spDefault);
 }
-}   // namespace ns_init_NiFogProperty_ms_spDefault
 
 // @f4 0x142bfe100
 namespace ns_atexit_NiFogProperty_ms_spDefault {

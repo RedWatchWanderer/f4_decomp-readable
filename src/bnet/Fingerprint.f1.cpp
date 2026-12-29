@@ -69,7 +69,6 @@ Fingerprint::Fingerprint()
 }   // namespace ns_bnet_Fingerprint_ctor_2
 
 // @f4 0x142648e10
-namespace ns_bnet_Fingerprint_closeSha {
 extern uint64_t security_cookie;
 extern uint64_t bnet_impl_StringUtil_CodePointLength_char(uint64_t);
 extern void CryptLibrary_Hasher_160_EndDataAndGetHashString(uint64_t, uint64_t, uint64_t);
@@ -88,7 +87,6 @@ void bnet_Fingerprint_closeSha(int64_t argument1)
   bnet_impl_FixedWString_49_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64((uint64_t)(argument1 + 0x20), (uint64_t)(buffer48), (uint64_t)(value1 + 1));
   return;
 }
-}   // namespace ns_bnet_Fingerprint_closeSha
 
 // @f4 0x142649010
 namespace ns_bnet_Fingerprint_handleWMIQueryResult {
@@ -219,7 +217,6 @@ bool Fingerprint::AddWmiProperty(const wchar_t* pClass, const wchar_t* pProperty
 }   // namespace ns_bnet_Fingerprint_handleWMIQueryResult
 
 // @f4 0x142649780
-namespace ns_bnet_Fingerprint_retrieveDeviceInformationFallback {
 extern "C" void* (*bnet_impl_Memory_s_allocator)(unsigned __int64);
 extern "C" void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 extern "C" void CryptLibrary_Hasher_160_AddData(void* a, void* b, unsigned int c);
@@ -248,7 +245,6 @@ extern "C" bool bnet_Fingerprint_retrieveDeviceInformationFallback(void* pThis)
     }
     return true;
 }
-}   // namespace ns_bnet_Fingerprint_retrieveDeviceInformationFallback
 
 // @f4 0x142649970
 #pragma push_macro("ERROR_SUCCESS")

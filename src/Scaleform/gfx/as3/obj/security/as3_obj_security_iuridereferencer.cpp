@@ -161,7 +161,6 @@ MovieInstance* MovieInstance::Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDere
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_MakeClassTraits
 
 // @f4 0x1424175b0
-namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_ctor {
 // Base constructor of the object.
 void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(ConstructedObject* object);
 
@@ -174,7 +173,6 @@ ConstructedObject* Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_ct
     object->vtable = &Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_vftable;
     return object;
 }
-}   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_ctor
 
 // @f4 0x1424175e0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_ctor {
@@ -381,7 +379,6 @@ Object* Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_scalar_d
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_scalar_deleting_dtor
 
 // @f4 0x142b37cb0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Security_All {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -392,4 +389,3 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Security_All

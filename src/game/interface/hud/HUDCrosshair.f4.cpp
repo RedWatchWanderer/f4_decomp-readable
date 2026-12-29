@@ -683,8 +683,6 @@ SettingT<INISettingCollection> fCrosshairAlphaPercent("fCrosshairAlphaPercent:In
 }   // namespace ns_init_fCrosshairAlphaPercent
 
 // @f4 0x142bc8750
-namespace ns_atexit_fCrosshairAlphaPercent {
 // src: PC_PDB_2019 0x142a79750: fCrosshairAlphaPercent. One definition, two functions: its dynamic initializer 0x142a79750 and its atexit
 // destructor 0x142bc8750.
 SettingT<INISettingCollection> fCrosshairAlphaPercent("fCrosshairAlphaPercent:Interface", 100.0f);
-}   // namespace ns_atexit_fCrosshairAlphaPercent

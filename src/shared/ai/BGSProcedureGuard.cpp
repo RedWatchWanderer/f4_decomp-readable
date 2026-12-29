@@ -3290,7 +3290,6 @@ void* BGSProcedureTyped_BGSProcedureBase_kProcedureGuardAreaParamTypes_QTypeS()
 }   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureGuardAreaParamTypes_QTypeS
 
 // @f4 0x1406e3da0
-namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureGuardParamTypes_QTypeS {
 // src: reasoned name
 
 extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureGuardParamTypes[];
@@ -3299,7 +3298,6 @@ void* BGSProcedureTyped_BGSProcedureBase_kProcedureGuardParamTypes_QTypeS()
 {
     return BGSProcedureTyped_ProcedureTypeName_kProcedureGuardParamTypes;
 }
-}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureGuardParamTypes_QTypeS
 
 // @f4 0x1406e3db0
 namespace ns_BGSProcedureGuardExecState_QWarnAndAttackArea {
@@ -3718,7 +3716,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSProcedureGuard()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSProcedureGuard
 
 // @f4 0x142a5c3b0
-namespace ns_init_kProcedureGuardAreaParamTypes {
 extern const char* kProcedureGuardAreaParamTypes_1_pParamName;
 extern const char* kProcedureGuardAreaParamTypes_2_pParamName;
 extern const char* kProcedureGuardAreaParamTypes_3_pParamName;
@@ -3790,7 +3787,6 @@ void init_kProcedureGuardAreaParamTypes()
     kProcedureGuardAreaParamTypes_4_pTypeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation;
     kProcedureGuardAreaParamTypes_4_bRequired = 0;
 }
-}   // namespace ns_init_kProcedureGuardAreaParamTypes
 
 // @f4 0x142a5c530
 namespace ns_init_kProcedureGuardParamTypes {

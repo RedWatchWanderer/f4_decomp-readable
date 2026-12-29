@@ -154,7 +154,6 @@ extern "C" void GameMenuBase_SetMenuHUDMode(Cls* self, void* other)
 }   // namespace ns_GameMenuBase_SetMenuHUDMode
 
 // @f4 0x140b32820
-namespace ns_GameMenuBase_ClearMenuHUDMode {
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t SendHUDMessage_PopHudMode(uint64_t);
 
@@ -173,7 +172,6 @@ void GameMenuBase_ClearMenuHUDMode(uint64_t self)
         *reinterpret_cast<uint8_t*>(self + 0xd8) = 0;
     }
 }
-}   // namespace ns_GameMenuBase_ClearMenuHUDMode
 
 // @f4 0x140b32900
 namespace ns_GameMenuBase_TransferCachedShaderFXQuadsForRenderer {
@@ -594,7 +592,6 @@ Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
 }   // namespace ns_std_unique_ptr_operator_assign_ButtonHintBar
 
 // @f4 0x140b32e40
-namespace ns_HUDModeType_operator_assign {
 void BSFixedString_operator_assign(void*, void*);
 
 void* HUDModeType_operator_assign(void* apArg1, void* apArg2)
@@ -605,7 +602,6 @@ void* HUDModeType_operator_assign(void* apArg1, void* apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_HUDModeType_operator_assign
 
 // @f4 0x140b32ec8
 namespace ns_GameMenuBase_vector_deleting_dtor {
@@ -694,7 +690,6 @@ void BSTOptional_HUDModeType_ClearValue(NiAVObject* apArg1)
 }   // namespace ns_BSTOptional_HUDModeType_ClearValue
 
 // @f4 0x140b32f70
-namespace ns_BSTOptional_HUDModeType_Create {
 extern "C" {
     void BSFixedString_ctor_2(void* param);
 }
@@ -705,7 +700,6 @@ void BSTOptional_HUDModeType_Create(void* param) {
     }
     ((uint8_t*)param)[8] = 1;
 }
-}   // namespace ns_BSTOptional_HUDModeType_Create
 
 // @f4 0x140b32fb0
 namespace ns_BSTOptional_HUDModeType_DestructValue {
@@ -728,7 +722,6 @@ void Object::BSTOptional_HUDModeType_DestructValue()
 }   // namespace ns_BSTOptional_HUDModeType_DestructValue
 
 // @f4 0x140b33060
-namespace ns_BSTOptional_HUDModeType_SetValue {
 void BSFixedString_ctor_2();
 void BSFixedString_operator_assign();
 
@@ -745,7 +738,6 @@ void BSTOptional_HUDModeType_SetValue(char* self, char* arValue)
     BSFixedString_ctor_2();
     *reinterpret_cast<uint8_t*>((self + 0x8)) = 1;
 }
-}   // namespace ns_BSTOptional_HUDModeType_SetValue
 
 // @f4 0x140b33130
 namespace ns_std_unique_ptr_ButtonHintBar_std_default_delete_ButtonHintBar_reset {
@@ -766,7 +758,6 @@ void std_unique_ptr_ButtonHintBar_std_default_delete_ButtonHintBar_reset(Deletab
 }   // namespace ns_std_unique_ptr_ButtonHintBar_std_default_delete_ButtonHintBar_reset
 
 // @f4 0x142a83df0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GameMenuBase {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -779,4 +770,3 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GameMenuBase

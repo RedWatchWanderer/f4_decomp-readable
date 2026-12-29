@@ -661,7 +661,6 @@ bool Map::BSTScatterTableKernel_GetAt_Setting(Node* buckets, uint32_t hash, cons
 }   // namespace ns_BSTScatterTableKernel_GetAt_Setting
 
 // @f4 0x141c925a0
-namespace ns_BSTScatterTableBase_KillTable_Setting_BSTScatterTableHeapAllocator {
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -698,7 +697,6 @@ void BSTScatterTableBase_KillTable_Setting_BSTScatterTableHeapAllocator(PoolOwne
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_Setting_BSTScatterTableHeapAllocator
 
 // @f4 0x141c92660
 namespace ns_BSTScatterTableKernel_SetAt_Setting_NoOpPreviousValueFunctor {
@@ -1070,12 +1068,10 @@ void* BSTScatterTableDefaultKVStorage_Setting_void_cdecl_Setting_QKey(void* obje
 }   // namespace ns_BSTScatterTableDefaultKVStorage_Setting_void_cdecl_Setting_QKey
 
 // @f4 0x141c92df0
-namespace ns_BSTScatterTableEntry_QKey_Setting {
 void* BSTScatterTableEntry_QKey_Setting(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_Setting
 
 // @f4 0x141c92e00
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_Setting {
@@ -1215,7 +1211,6 @@ void BSTHashMapBase_Remove_Setting(UnkOwner* owner, uint64_t* key)
 }   // namespace ns_BSTHashMapBase_Remove_Setting
 
 // @f4 0x141c92f90
-namespace ns_BSTScatterTableKernel_Remove_Setting {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_Setting_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_Setting(void* self, void* a, void* b, void* c)
@@ -1223,7 +1218,6 @@ uintptr_t BSTScatterTableKernel_Remove_Setting(void* self, void* a, void* b, voi
     uintptr_t scratch[1];
     return BSTScatterTableKernel_ConditionalRemoveAt_Setting_AlwaysMatchFunctor(self, a, b, c, scratch);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_Setting
 
 // @f4 0x141c92fb0
 namespace ns_BSTScatterTableBase_RemoveImpl_Setting {

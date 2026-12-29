@@ -1449,11 +1449,9 @@ void* getVtablehkbSimulationStateInfo()
 }   // namespace ns_getVtablehkbSimulationStateInfo
 
 // @f4 0x141deae20
-namespace ns_cleanupLoadedObjecthkbToolNodeType {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbToolNodeType() {
 }
-}   // namespace ns_cleanupLoadedObjecthkbToolNodeType
 
 // @f4 0x141deae30
 namespace ns_hkArrayUtil_destruct_hkbBehaviorInfo_IdToNamePair {
@@ -4572,7 +4570,6 @@ void init_hkbSetBehaviorCommandTypeInfo()
 }   // namespace ns_init_hkbSetBehaviorCommandTypeInfo
 
 // @f4 0x142b03400
-namespace ns_init_hkbSetLocalTimeOfClipGeneratorCommandClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -4595,7 +4592,6 @@ void init_hkbSetLocalTimeOfClipGeneratorCommandClass()
     hkClass_ctor(&hkbSetLocalTimeOfClipGeneratorCommandClass, "hkbSetLocalTimeOfClipGeneratorCommand", &hkReferencedObjectClass_2, 0x20,
                   0, 0, 0, 0, hkbSetLocalTimeOfClipGeneratorCommandClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbSetLocalTimeOfClipGeneratorCommandClass
 
 // @f4 0x142b03470
 namespace ns_init_hkbSetLocalTimeOfClipGeneratorCommandTypeInfo {

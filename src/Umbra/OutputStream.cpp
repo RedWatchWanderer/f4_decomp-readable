@@ -6,7 +6,6 @@
 #include <string.h>
 
 // @f4 0x1428f6c80
-namespace ns_Umbra_OutputStream_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -17,4 +16,3 @@ void Umbra_OutputStream_dtor(void* self)
 {
     *(void**)self = Umbra_OutputStream_vftable;
 }
-}   // namespace ns_Umbra_OutputStream_dtor

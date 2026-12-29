@@ -1337,7 +1337,6 @@ bool CombatBehaviorAcquire_lambda_b1b0eda0_operator_call(void* context, ManagedO
 }   // namespace ns_CombatBehaviorAcquire_lambda_b1b0eda0_operator_call
 
 // @f4 0x1410d2730
-namespace ns_CombatBehaviorAcquire_lambda_b1b0eda0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1354,7 +1353,6 @@ bool CombatBehaviorAcquire_lambda_b1b0eda0_helper_func_cdecl(ManagedObject* cons
     }
     return true;
 }
-}   // namespace ns_CombatBehaviorAcquire_lambda_b1b0eda0_helper_func_cdecl
 
 // @f4 0x1410d27b0
 namespace ns_CombatBehaviorAcquire_lambda_bb0e0f4f_operator_call {
@@ -4119,7 +4117,6 @@ void** CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorAcquireFurniture(void** 
 }   // namespace ns_CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorAcquireFurniture
 
 // @f4 0x1410d53c0
-namespace ns_CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorAcquireItem {
 extern void* CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorAcquireItem[];
 void CombatBehaviorTreeNode_ctor(void* apThis);
 
@@ -4130,7 +4127,6 @@ void** CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorAcquireItem(void** apThi
 	apThis[5] = *apFunc;
 	return apThis;
 }
-}   // namespace ns_CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorAcquireItem
 
 // @f4 0x1410d5400
 namespace ns_CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorFollowPath {
@@ -6956,7 +6952,6 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFollowPath>* 
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFollowPath_Abort
 
 // @f4 0x1410d7170
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_Abort {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6979,7 +6974,6 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorUseTurret>* n
 {
     CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_Abort
 
 // @f4 0x1410d71a0
 namespace ns_BSTArray_float_BSScrapArrayAllocator_Add_CombatBehaviorAcquire {
@@ -8453,7 +8447,6 @@ void* CombatBehaviorTreeConditionalNode_GetType_AIProcess()
 }   // namespace ns_CombatBehaviorTreeConditionalNode_GetType_AIProcess
 
 // @f4 0x1410d8530
-namespace ns_CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorContextAcquireObject {
 extern int CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextAcquireObject;
 extern unsigned char CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextAcquireObject[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -8470,7 +8463,6 @@ void* CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorContextAcquireObje
     }
     return CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextAcquireObject;
 }
-}   // namespace ns_CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorContextAcquireObject
 
 // @f4 0x1410d8590
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_GetType {
@@ -9459,7 +9451,6 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_Validate(Co
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_Validate
 
 // @f4 0x1410d9550
-namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireItem_Validate {
 class CombatBehaviorAcquireItem;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
@@ -9473,7 +9464,6 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireItem_Validate(CombatB
 {
     return CombatBehaviorAction_Validate(thread);
 }
-}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireItem_Validate
 
 // @f4 0x1410d9560
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindObject_Validate {
@@ -9713,7 +9703,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorAcquire()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorAcquire
 
 // @f4 0x142abc720
-namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatBehaviorAcquire {
 extern float DEG_15_CombatBehaviorAcquire;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatBehaviorAcquire;
 
@@ -9721,7 +9710,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 {
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatBehaviorAcquire = DEG_15_CombatBehaviorAcquire;
 }
-}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatBehaviorAcquire
 
 // @f4 0x142abc740
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorAcquire {
@@ -9926,14 +9914,12 @@ void atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextAcquireO
 }   // namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextAcquireObject
 
 // @f4 0x142beb8e0
-namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireFurniture {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireFurniture;
 void BSFixedString_dtor(void *object);
 
 void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireFurniture() { BSFixedString_dtor(&CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireFurniture); }
-}   // namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireFurniture
 
 // @f4 0x142beb8f0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireItem {

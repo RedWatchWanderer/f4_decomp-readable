@@ -4473,7 +4473,6 @@ bool BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_SetSize(SandboxFurnitur
 }   // namespace ns_BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x142a5e940
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureSandbox {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureSandbox();
 int atexit_atonexit(void (*callback)());
@@ -4490,7 +4489,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureSandbox);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureSandbox
 
 // @f4 0x142a5e970
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureSandbox {
@@ -4915,7 +4913,6 @@ int init_BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState_BGSProcedureSa
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState_BGSProcedureSandbox
 
 // @f4 0x142a5ed10
-namespace ns_init_BGSTypedItem_TypeName_BGSProcedureWanderExecState_BGSProcedureSandbox {
 // dynamic initializer for 'BGSTypedItem<BGSProcedureWanderExecState,IProcedureTreeExecState>::TypeName'  // src: PDB 1.10.155
 
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureWanderExecState[];                 // TypeName fixed string
@@ -4929,7 +4926,6 @@ __int64 init_BGSTypedItem_TypeName_BGSProcedureWanderExecState_BGSProcedureSandb
     BSFixedString_ctor(BGSTypedItem_TypeName_BGSProcedureWanderExecState);
     return atexit_atonexit((__int64)atexit_BGSTypedItem_TypeName_BGSProcedureWanderExecState_BGSProcedureSandbox);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureWanderExecState_BGSProcedureSandbox
 
 // @f4 0x142a5ed30
 namespace ns_init_DEG_15_BGSProcedureSandbox {
@@ -5410,14 +5406,12 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureSandbox(
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureSandbox
 
 // @f4 0x142bbb6e0
-namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureSandbox {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
 
 void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureSandbox() { BSFixedString_dtor(&BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName); }
-}   // namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureSandbox
 
 // @f4 0x142bbb6f0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureSandbox {

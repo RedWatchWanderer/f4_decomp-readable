@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142936bf8
-namespace ns_type_info_vector_deleting_dtor {
 // type_info::_type_info_dtor_internal_method (the destructor's body)
 void type_info_dtor(void* apThis);
 // eh vector destructor iterator
@@ -24,4 +23,3 @@ void* type_info_vector_deleting_dtor(void* apThis, unsigned int auiFlags)
         operator delete(apThis);
     return apThis;
 }
-}   // namespace ns_type_info_vector_deleting_dtor

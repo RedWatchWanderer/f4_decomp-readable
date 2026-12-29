@@ -7136,7 +7136,6 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_ce7b2ef8(ScrapAllocator*, void
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_ce7b2ef8
 
 // @f4 0x14132fba0
-namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_fde5815b {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -7157,7 +7156,6 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_fde5815b(ScrapAllocator*, void
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     ScrapHeap_Deallocate(heap, block);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_fde5815b
 
 // @f4 0x14132fbf0
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_Bind {

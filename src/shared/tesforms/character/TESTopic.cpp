@@ -3149,7 +3149,6 @@ void ConcreteFormFactory_TESTopic_78_Create()
 }   // namespace ns_ConcreteFormFactory_TESTopic_78_Create
 
 // @f4 0x14061e020
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESTopic_uint {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3165,7 +3164,6 @@ void BSTScatterTableHeapAllocator_Deallocate_TESTopic_uint(void*, void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESTopic_uint
 
 // @f4 0x14061e0c0
 namespace ns_BSTScatterTableKernel_GetAt_TESTopic_2 {
@@ -4385,14 +4383,12 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESTopic()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESTopic
 
 // @f4 0x1429d84e0
-namespace ns_init_OldFileFormIDMap {
 extern uint8_t atexit_OldFileFormIDMap;
 void* atexit_atonexit(void*);
 
 void* init_OldFileFormIDMap(void) {
     return atexit_atonexit(&atexit_OldFileFormIDMap);
 }
-}   // namespace ns_init_OldFileFormIDMap
 
 // @f4 0x1429d8550
 namespace ns_init_cResult {

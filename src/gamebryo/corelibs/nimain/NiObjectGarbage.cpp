@@ -382,7 +382,6 @@ bool NiObjectGarbage_IsEmpty()
 }   // namespace ns_NiObjectGarbage_IsEmpty
 
 // @f4 0x141ba5df0
-namespace ns_NiObjectGarbage_GetCount {
 // mov eax, dword ptr [rip -> NiObjectGarbage_ObjectGarbageA_Size]. // src: reasoned name
 
 extern "C" { extern int NiObjectGarbage_ObjectGarbageA_Size; }
@@ -391,7 +390,6 @@ int NiObjectGarbage_GetCount(void)
 {
     return NiObjectGarbage_ObjectGarbageA_Size;
 }
-}   // namespace ns_NiObjectGarbage_GetCount
 
 // @f4 0x141ba5e00
 namespace ns_BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_ctor {
@@ -843,7 +841,6 @@ void init_NiObjectGarbage_CritSec()
 }   // namespace ns_init_NiObjectGarbage_CritSec
 
 // @f4 0x142aeed30
-namespace ns_init_NiObjectGarbage_ObjectGarbageA {
 void atexit_NiObjectGarbage_ObjectGarbageA();
 void atexit_atonexit(void (*cleanup)());
 
@@ -852,7 +849,6 @@ void init_NiObjectGarbage_ObjectGarbageA()
 {
     atexit_atonexit(atexit_NiObjectGarbage_ObjectGarbageA);
 }
-}   // namespace ns_init_NiObjectGarbage_ObjectGarbageA
 
 // @f4 0x142bfe040
 namespace ns_atexit_NiObjectGarbage_ObjectGarbageA {

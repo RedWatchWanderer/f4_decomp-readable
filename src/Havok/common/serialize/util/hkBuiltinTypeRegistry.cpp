@@ -470,7 +470,6 @@ void hkClassNameRegistry_operator_delete(GameObject* object, uint64_t index)
 }   // namespace ns_hkClassNameRegistry_operator_delete
 
 // @f4 0x141505b10
-namespace ns_hkDefaultClassNameRegistry_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -484,7 +483,6 @@ void hkDefaultClassNameRegistry_operator_delete(GameObject* object, uint64_t ind
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkDefaultClassNameRegistry_operator_delete
 
 // @f4 0x141505b60
 namespace ns_hkDynamicClassNameRegistry_operator_delete {
@@ -1099,12 +1097,10 @@ void hkVtableClassRegistry::getClasses(hkArray<const hkClass*>& classes) const
 }   // namespace ns_hkVtableClassRegistry_getClasses
 
 // @f4 0x141506330
-namespace ns_hkDynamicClassNameRegistry_getName {
 uint64_t hkDynamicClassNameRegistry_getName(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_hkDynamicClassNameRegistry_getName
 
 // @f4 0x141506340
 namespace ns_hkMapBase_getNext {
@@ -1304,14 +1300,12 @@ void * Object20::hkTypeInfo_getVtable()
 }   // namespace ns_hkTypeInfo_getVtable
 
 // @f4 0x141506430
-namespace ns_hkDefaultBuiltinTypeRegistry_getVtableClassRegistry {
 extern void* hkSingleton_hkVtableClassRegistry_s_instance;
 
 void* hkDefaultBuiltinTypeRegistry_getVtableClassRegistry()
 {
     return hkSingleton_hkVtableClassRegistry_s_instance;
 }
-}   // namespace ns_hkDefaultBuiltinTypeRegistry_getVtableClassRegistry
 
 // @f4 0x141506440
 namespace ns_hkPointerMap_void_hkClass_hkContainerHeapAllocator_getWithDefault {
@@ -1770,7 +1764,6 @@ void hkDynamicClassNameRegistry::setName(char const * value)
 }   // namespace ns_hkDynamicClassNameRegistry_setName
 
 // @f4 0x142adfe90
-namespace ns_init_hkHavokCurrentClasses_hkHavokDefaultClassRegistry {
 extern unsigned char hkBuiltinTypeRegistry_StaticLinkedClasses[];
 extern unsigned char hkHavokCurrentClasses_hkHavokDefaultClassRegistry[];
 
@@ -1783,7 +1776,6 @@ void init_hkHavokCurrentClasses_hkHavokDefaultClassRegistry(void*, void*, uint32
     hkStaticClassNameRegistry_ctor(hkHavokCurrentClasses_hkHavokDefaultClassRegistry, hkBuiltinTypeRegistry_StaticLinkedClasses, value3 | 0xffffffff, "hk_2014.1.0-r1");
     atexit_atonexit(atexit_hkHavokCurrentClasses_hkHavokDefaultClassRegistry);
 }
-}   // namespace ns_init_hkHavokCurrentClasses_hkHavokDefaultClassRegistry
 
 // @f4 0x142adfed0
 namespace ns_init_hkSingletonRegisterhkBuiltinTypeRegistry {

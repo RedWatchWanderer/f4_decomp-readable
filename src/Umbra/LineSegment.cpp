@@ -48,7 +48,6 @@ Object* Umbra_LineSegment_ctor_Vector3(Object* apThis, Arg1* apArg1, Arg2* apArg
 }   // namespace ns_Umbra_LineSegment_ctor_Vector3
 
 // @f4 0x14291da40
-namespace ns_Umbra_LineSegment_ctor {
 extern "C" TargetStruct* Umbra_LineSegment_ctor(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -57,4 +56,3 @@ extern "C" TargetStruct* Umbra_LineSegment_ctor(TargetStruct* self)
 
     return self;
 }
-}   // namespace ns_Umbra_LineSegment_ctor

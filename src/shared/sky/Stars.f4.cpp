@@ -192,8 +192,6 @@ SettingT<GameSettingCollection> fStarsRotateYAxis("fStarsRotateYAxis", 0.0f);
 }   // namespace ns_atexit_fStarsRotateYAxis
 
 // @f4 0x142b71690
-namespace ns_atexit_fStarsRotateZAxis {
 // src: PC_PDB_2019 0x1429dba70: fStarsRotateZAxis. One definition, two functions: its dynamic initializer 0x1429dba70 and its atexit
 // destructor 0x142b71690.
 SettingT<GameSettingCollection> fStarsRotateZAxis("fStarsRotateZAxis", 1.0f);
-}   // namespace ns_atexit_fStarsRotateZAxis

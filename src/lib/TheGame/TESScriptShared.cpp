@@ -31,7 +31,6 @@ bool TESScriptShared_lambda_ce517557_operator_call(uint32_t* key, uint64_t* valu
 }   // namespace ns_TESScriptShared_lambda_ce517557_operator_call
 
 // @f4 0x140557fa0
-namespace ns_TESScriptShared_lambda_68e0a1e7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -44,7 +43,6 @@ bool TESScriptShared_lambda_68e0a1e7_operator_call(const uint32_t& key, void* co
     }
     return false;
 }
-}   // namespace ns_TESScriptShared_lambda_68e0a1e7_operator_call
 
 // @f4 0x140558030
 namespace ns_TESScriptShared_lambda_613eabce_operator_call {
@@ -95,7 +93,6 @@ bool TESScriptShared_lambda_613eabce_helper_func_cdecl(ManagedObject* const& obj
 }   // namespace ns_TESScriptShared_lambda_613eabce_helper_func_cdecl
 
 // @f4 0x140558100
-namespace ns_TESScriptShared_lambda_1807e903_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -104,7 +101,6 @@ bool TESScriptShared_lambda_1807e903_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_TESScriptShared_lambda_1807e903_operator_call
 
 // @f4 0x140558120
 namespace ns_TESScriptShared_lambda_1807e903_helper_func_cdecl {
@@ -121,7 +117,6 @@ bool TESScriptShared_lambda_1807e903_helper_func_cdecl(void* const& item)
 }   // namespace ns_TESScriptShared_lambda_1807e903_helper_func_cdecl
 
 // @f4 0x1429d2420
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptShared {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptShared();
 void atexit_atonexit(void (*cleanup)());
 
@@ -130,7 +125,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptShar
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptShared);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptShared
 
 // @f4 0x1429d2430
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptShared {
@@ -145,7 +139,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptShare
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptShared
 
 // @f4 0x1429d2440
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESScriptShared {
 extern unsigned char EmptyIdentifierSC_TESScriptShared[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -153,7 +146,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESScriptShared()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESScriptShared, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESScriptShared
 
 // @f4 0x142b6cc20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptShared {
@@ -165,10 +157,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptSh
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptShared
 
 // @f4 0x142b6cc30
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptShared {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptShared()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptShared

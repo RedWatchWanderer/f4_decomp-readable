@@ -3548,11 +3548,9 @@ SettingT<INISettingCollection> uVATSMouseLimbPickEdgeSwitch("uVATSMouseLimbPickE
 }   // namespace ns_init_uVATSMouseLimbPickEdgeSwitch
 
 // @f4 0x142a8d2a0
-namespace ns_init_uVATSNumAutoMeleeHits {
 // src: PC_PDB_2019 0x142a8d2a0: uVATSNumAutoMeleeHits. One definition, two functions: its dynamic initializer 0x142a8d2a0 and its atexit
 // destructor 0x142bd1a00.
 SettingT<INISettingCollection> uVATSNumAutoMeleeHits("uVATSNumAutoMeleeHits:VATS", 7u);
-}   // namespace ns_init_uVATSNumAutoMeleeHits
 
 // @f4 0x142a8d300
 namespace ns_init_uVATSNumAutoShots {
@@ -3562,11 +3560,9 @@ SettingT<INISettingCollection> uVATSNumAutoShots("uVATSNumAutoShots:VATS", 3u);
 }   // namespace ns_init_uVATSNumAutoShots
 
 // @f4 0x142a8d360
-namespace ns_init_uVATSNumLongBurstShots {
 // src: PC_PDB_2019 0x142a8d360: uVATSNumLongBurstShots. One definition, two functions: its dynamic initializer 0x142a8d360 and its atexit
 // destructor 0x142bd1a80.
 SettingT<INISettingCollection> uVATSNumLongBurstShots("uVATSNumLongBurstShots:VATS", 10u);
-}   // namespace ns_init_uVATSNumLongBurstShots
 
 // @f4 0x142bd1440
 namespace ns_atexit_fVATSAPCostStimpak {
@@ -3576,11 +3572,9 @@ SettingT<GameSettingCollection> fVATSAPCostStimpak("fVATSAPCostStimpak", 20.0f);
 }   // namespace ns_atexit_fVATSAPCostStimpak
 
 // @f4 0x142bd14c0
-namespace ns_atexit_fVATSBackgroundRectScale {
 // src: PC_PDB_2019 0x142a8c980: fVATSBackgroundRectScale. One definition, two functions: its dynamic initializer 0x142a8c980 and its atexit
 // destructor 0x142bd14c0.
 SettingT<INISettingCollection> fVATSBackgroundRectScale("fVATSBackgroundRectScale:Interface", 1.0f);
-}   // namespace ns_atexit_fVATSBackgroundRectScale
 
 // @f4 0x142bd1500
 namespace ns_atexit_fVATSEnterSec {
@@ -3590,11 +3584,9 @@ SettingT<INISettingCollection> fVATSEnterSec("fVATSEnterSec:VATS", 0.0f);
 }   // namespace ns_atexit_fVATSEnterSec
 
 // @f4 0x142bd1540
-namespace ns_atexit_fVATSExitSec {
 // src: PC_PDB_2019 0x142a8ca60: fVATSExitSec. One definition, two functions: its dynamic initializer 0x142a8ca60 and its atexit
 // destructor 0x142bd1540.
 SettingT<INISettingCollection> fVATSExitSec("fVATSExitSec:VATS", 0.0f);
-}   // namespace ns_atexit_fVATSExitSec
 
 // @f4 0x142bd1580
 namespace ns_atexit_fVATSFreeLookFOVPercent {
@@ -3604,11 +3596,9 @@ SettingT<INISettingCollection> fVATSFreeLookFOVPercent("fVATSFreeLookFOVPercent:
 }   // namespace ns_atexit_fVATSFreeLookFOVPercent
 
 // @f4 0x142bd15c0
-namespace ns_atexit_fVATSInitialTargetAngleWeight {
 // src: PC_PDB_2019 0x142a8cb40: fVATSInitialTargetAngleWeight. One definition, two functions: its dynamic initializer 0x142a8cb40 and its atexit
 // destructor 0x142bd15c0.
 SettingT<INISettingCollection> fVATSInitialTargetAngleWeight("fVATSInitialTargetAngleWeight:VATS", 10.0f);
-}   // namespace ns_atexit_fVATSInitialTargetAngleWeight
 
 // @f4 0x142bd1600
 namespace ns_atexit_fVATSInputFreeLookDelay {
@@ -3618,11 +3608,9 @@ SettingT<INISettingCollection> fVATSInputFreeLookDelay("fVATSInputFreeLookDelay:
 }   // namespace ns_atexit_fVATSInputFreeLookDelay
 
 // @f4 0x142bd1640
-namespace ns_atexit_fVATSLongBurstFakeShotFreq {
 // src: PC_PDB_2019 0x142a8cc20: fVATSLongBurstFakeShotFreq. One definition, two functions: its dynamic initializer 0x142a8cc20 and its atexit
 // destructor 0x142bd1640.
 SettingT<INISettingCollection> fVATSLongBurstFakeShotFreq("fVATSLongBurstFakeShotFreq:VATS", 0.5f);
-}   // namespace ns_atexit_fVATSLongBurstFakeShotFreq
 
 // @f4 0x142bd1680
 namespace ns_atexit_fVATSMouseLimbPickMinimumPrecision {
@@ -3632,11 +3620,9 @@ SettingT<INISettingCollection> fVATSMouseLimbPickMinimumPrecision("fVATSMouseLim
 }   // namespace ns_atexit_fVATSMouseLimbPickMinimumPrecision
 
 // @f4 0x142bd16c0
-namespace ns_atexit_fVATSOcclusionQueryIssueSec {
 // src: PC_PDB_2019 0x142a8cd00: fVATSOcclusionQueryIssueSec. One definition, two functions: its dynamic initializer 0x142a8cd00 and its atexit
 // destructor 0x142bd16c0.
 SettingT<INISettingCollection> fVATSOcclusionQueryIssueSec("fVATSOcclusionQueryIssueSec:VATS", 0.5f);
-}   // namespace ns_atexit_fVATSOcclusionQueryIssueSec
 
 // @f4 0x142bd1700
 namespace ns_atexit_fVATSOffscreenPartFocusDelay {
@@ -3646,11 +3632,9 @@ SettingT<INISettingCollection> fVATSOffscreenPartFocusDelay("fVATSOffscreenPartF
 }   // namespace ns_atexit_fVATSOffscreenPartFocusDelay
 
 // @f4 0x142bd1740
-namespace ns_atexit_fVATSPartChanceUpdateSec {
 // src: PC_PDB_2019 0x142a8cde0: fVATSPartChanceUpdateSec. One definition, two functions: its dynamic initializer 0x142a8cde0 and its atexit
 // destructor 0x142bd1740.
 SettingT<INISettingCollection> fVATSPartChanceUpdateSec("fVATSPartChanceUpdateSec:VATS", 2.0f);
-}   // namespace ns_atexit_fVATSPartChanceUpdateSec
 
 // @f4 0x142bd1780
 namespace ns_atexit_fVATSPartSelectDistanceWeight {
@@ -3660,11 +3644,9 @@ SettingT<INISettingCollection> fVATSPartSelectDistanceWeight("fVATSPartSelectDis
 }   // namespace ns_atexit_fVATSPartSelectDistanceWeight
 
 // @f4 0x142bd17c0
-namespace ns_atexit_fVATSPlayerCachedNavmeshLocationMaxDistance {
 // src: PC_PDB_2019 0x142a8cec0: fVATSPlayerCachedNavmeshLocationMaxDistance. One definition, two functions: its dynamic initializer 0x142a8cec0 and its atexit
 // destructor 0x142bd17c0.
 SettingT<INISettingCollection> fVATSPlayerCachedNavmeshLocationMaxDistance("fVATSPlayerCachedNavmeshLocationMaxDistance:VATS", 100.0f);
-}   // namespace ns_atexit_fVATSPlayerCachedNavmeshLocationMaxDistance
 
 // @f4 0x142bd1800
 namespace ns_atexit_fVATSPotentialTargetRaycastDist {
@@ -3674,11 +3656,9 @@ SettingT<INISettingCollection> fVATSPotentialTargetRaycastDist("fVATSPotentialTa
 }   // namespace ns_atexit_fVATSPotentialTargetRaycastDist
 
 // @f4 0x142bd1840
-namespace ns_atexit_fVATSTargetSelectSec {
 // src: PC_PDB_2019 0x142a8cfa0: fVATSTargetSelectSec. One definition, two functions: its dynamic initializer 0x142a8cfa0 and its atexit
 // destructor 0x142bd1840.
 SettingT<INISettingCollection> fVATSTargetSelectSec("fVATSTargetSelectSec:VATS", 0.5f);
-}   // namespace ns_atexit_fVATSTargetSelectSec
 
 // @f4 0x142bd1880
 namespace ns_atexit_fVATSTargetUpdateSec {
@@ -3688,11 +3668,9 @@ SettingT<INISettingCollection> fVATSTargetUpdateSec("fVATSTargetUpdateSec:VATS",
 }   // namespace ns_atexit_fVATSTargetUpdateSec
 
 // @f4 0x142bd18c0
-namespace ns_atexit_fVATSThumbstickSelectionAngle {
 // src: PC_PDB_2019 0x142a8d080: fVATSThumbstickSelectionAngle. One definition, two functions: its dynamic initializer 0x142a8d080 and its atexit
 // destructor 0x142bd18c0.
 SettingT<INISettingCollection> fVATSThumbstickSelectionAngle("fVATSThumbstickSelectionAngle:VATS", 80.0f);
-}   // namespace ns_atexit_fVATSThumbstickSelectionAngle
 
 // @f4 0x142bd1900
 namespace ns_atexit_fVATSThumbstickSelectionAnglePower {
@@ -3702,11 +3680,9 @@ SettingT<INISettingCollection> fVATSThumbstickSelectionAnglePower("fVATSThumbsti
 }   // namespace ns_atexit_fVATSThumbstickSelectionAnglePower
 
 // @f4 0x142bd1940
-namespace ns_atexit_fVATSWaitIntroDelay {
 // src: PC_PDB_2019 0x142a8d160: fVATSWaitIntroDelay. One definition, two functions: its dynamic initializer 0x142a8d160 and its atexit
 // destructor 0x142bd1940.
 SettingT<INISettingCollection> fVATSWaitIntroDelay("fVATSWaitIntroDelay:VATS", 0.1f);
-}   // namespace ns_atexit_fVATSWaitIntroDelay
 
 // @f4 0x142bd1980
 namespace ns_atexit_fVATSWaitWeaponSightedRelease {
@@ -3716,11 +3692,9 @@ SettingT<INISettingCollection> fVATSWaitWeaponSightedRelease("fVATSWaitWeaponSig
 }   // namespace ns_atexit_fVATSWaitWeaponSightedRelease
 
 // @f4 0x142bd19c0
-namespace ns_atexit_uVATSMouseLimbPickEdgeSwitch {
 // src: PC_PDB_2019 0x142a8d240: uVATSMouseLimbPickEdgeSwitch. One definition, two functions: its dynamic initializer 0x142a8d240 and its atexit
 // destructor 0x142bd19c0.
 SettingT<INISettingCollection> uVATSMouseLimbPickEdgeSwitch("uVATSMouseLimbPickEdgeSwitch:Interface", 20u);
-}   // namespace ns_atexit_uVATSMouseLimbPickEdgeSwitch
 
 // @f4 0x142bd1a00
 namespace ns_atexit_uVATSNumAutoMeleeHits {
@@ -3730,11 +3704,9 @@ SettingT<INISettingCollection> uVATSNumAutoMeleeHits("uVATSNumAutoMeleeHits:VATS
 }   // namespace ns_atexit_uVATSNumAutoMeleeHits
 
 // @f4 0x142bd1a40
-namespace ns_atexit_uVATSNumAutoShots {
 // src: PC_PDB_2019 0x142a8d300: uVATSNumAutoShots. One definition, two functions: its dynamic initializer 0x142a8d300 and its atexit
 // destructor 0x142bd1a40.
 SettingT<INISettingCollection> uVATSNumAutoShots("uVATSNumAutoShots:VATS", 3u);
-}   // namespace ns_atexit_uVATSNumAutoShots
 
 // @f4 0x142bd1a80
 namespace ns_atexit_uVATSNumLongBurstShots {

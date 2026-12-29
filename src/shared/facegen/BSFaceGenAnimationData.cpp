@@ -876,7 +876,6 @@ UpdateFromLipResult UpdateChannelsFromLip(UpdateChannelsFromLipFile &arData,
 }   // namespace ns_BSFaceGenAnimationUtils_UpdateChannelsFromLip
 
 // @f4 0x140669490
-namespace ns_BSFaceGenAnimationData_lambda_5e1bb7e9_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
@@ -886,7 +885,6 @@ int BSFaceGenAnimationData_lambda_5e1bb7e9_operator_call(Target** slot)
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_BSFaceGenAnimationData_lambda_5e1bb7e9_operator_call
 
 // @f4 0x1406694c0
 namespace ns_BSFaceGenAnimationData_lambda_7e4e145a_operator_call {
@@ -964,7 +962,6 @@ bool BSFaceGenAnimationData_lambda_e76ed0ee_operator_call(uint32_t* key, uint64_
 }   // namespace ns_BSFaceGenAnimationData_lambda_e76ed0ee_operator_call
 
 // @f4 0x1406699b0
-namespace ns_BSFaceGenAnimationData_lambda_1000518a_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -975,7 +972,6 @@ bool BSFaceGenAnimationData_lambda_1000518a_operator_call(uint32_t* key, uint64_
     }
     return false;
 }
-}   // namespace ns_BSFaceGenAnimationData_lambda_1000518a_operator_call
 
 // @f4 0x140669a60
 namespace ns_BSFaceGenAnimationData_lambda_b6d06c61_operator_call {
@@ -1052,7 +1048,6 @@ bool BSFaceGenAnimationData_lambda_10572e4a_helper_func_cdecl(ManagedObject* con
 }   // namespace ns_BSFaceGenAnimationData_lambda_10572e4a_helper_func_cdecl
 
 // @f4 0x140669ba0
-namespace ns_BSFaceGenAnimationData_lambda_178738e0_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -1065,7 +1060,6 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry
     }
     return 1;
 }
-}   // namespace ns_BSFaceGenAnimationData_lambda_178738e0_operator_call
 
 // @f4 0x140669be0
 namespace ns_BSFaceGenAnimationData_lambda_0aceac51_operator_call {
@@ -1170,7 +1164,6 @@ uint8_t BSFaceGenManager_QUseProceduralEyeBlinking(void* object)
 }   // namespace ns_BSFaceGenManager_QUseProceduralEyeBlinking
 
 // @f4 0x142a51ab0
-namespace ns_init_BSFaceGenAnimationData_ms_RTTI {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -1182,7 +1175,6 @@ void init_BSFaceGenAnimationData_ms_RTTI()
 {
     NiRTTI_ctor(BSFaceGenAnimationData_ms_RTTI, "BSFaceGenAnimationData", NiExtraData_ms_RTTI);
 }
-}   // namespace ns_init_BSFaceGenAnimationData_ms_RTTI
 
 // @f4 0x142a51ad0
 namespace ns_init_DEG_15_BSFaceGenAnimationData {
@@ -1219,7 +1211,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenAnimationData()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenAnimationData
 
 // @f4 0x142a51b20
-namespace ns_init_bAllowBlinksDuringSpeech {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -1240,7 +1231,6 @@ void InitGameSetting_bAllowBlinksDuringSpeech()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_bAllowBlinksDuringSpeech);
 }
-}   // namespace ns_init_bAllowBlinksDuringSpeech
 
 // @f4 0x142a51c50
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BSFaceGenAnimationData {
@@ -1277,7 +1267,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BSFaceGenAnimationData
 
 // @f4 0x142a52f10
-namespace ns_init_Movement_Constants_fSmallAngleS_BSFaceGenAnimationData {
 extern float DEG_1_BSFaceGenAnimationData;
 extern float fSmallAngleS_BSFaceGenAnimationData;
 
@@ -1285,7 +1274,6 @@ void init_Movement_Constants_fSmallAngleS_BSFaceGenAnimationData()
 {
     fSmallAngleS_BSFaceGenAnimationData = DEG_1_BSFaceGenAnimationData;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_BSFaceGenAnimationData
 
 // @f4 0x142a52f30
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSFaceGenAnimationData {
@@ -1347,7 +1335,6 @@ void InitGameSetting_uFGBlinkLeftEyeMorphIndex()
 }   // namespace ns_init_uFGBlinkLeftEyeMorphIndex
 
 // @f4 0x142a53160
-namespace ns_init_uFGBlinkRightEyeMorphIndex {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -1368,7 +1355,6 @@ void InitGameSetting_uFGBlinkRightEyeMorphIndex()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_uFGBlinkRightEyeMorphIndex);
 }
-}   // namespace ns_init_uFGBlinkRightEyeMorphIndex
 
 // @f4 0x142a531c0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BSFaceGenAnimationData {
@@ -2316,14 +2302,12 @@ void DestroyGameSetting_sDefaultEmotionalState()
 }   // namespace ns_atexit_sNeutralEmotionalState
 
 // @f4 0x142bb6e90
-namespace ns_atexit_BSFaceGenAnimationData_Tag_tag {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char tag_BSFaceGenAnimationData;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSFaceGenAnimationData_Tag_tag() { BSFixedString_dtor(&tag_BSFaceGenAnimationData); }
-}   // namespace ns_atexit_BSFaceGenAnimationData_Tag_tag
 
 // @f4 0x142bb6ea0
 namespace ns_atexit_uFGBlinkLeftEyeMorphIndex {

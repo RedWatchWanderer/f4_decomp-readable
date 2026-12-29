@@ -1329,12 +1329,10 @@ void World::hknpBodyManager_resetPreviousAabbsAndFlagsOfStaticBodies()
 }   // namespace ns_hknpBodyManager_resetPreviousAabbsAndFlagsOfStaticBodies
 
 // @f4 0x1416e4db0
-namespace ns_hknpBodyManager_checkConsistency {
 // Does nothing (an empty override or callback).
 void hknpBodyManager_checkConsistency()
 {
 }
-}   // namespace ns_hknpBodyManager_checkConsistency
 
 // @f4 0x1416e4dc0
 namespace ns_hknpBodyManager_ScheduledBodyChange_clear {
@@ -1955,12 +1953,10 @@ int MaximumSignedInt(int a, int b) {
 }   // namespace ns_hkMath_max2_int_int_hknpBodyManager
 
 // @f4 0x1416e52c0
-namespace ns_hkMath_min2_int_int_hknpBodyManager {
 // src: REASONED returns the smaller of two signed integers.
 int MinimumSignedInt(int a, int b) {
     return a < b ? a : b;
 }
-}   // namespace ns_hkMath_min2_int_int_hknpBodyManager
 
 // @f4 0x1416e52d0
 namespace ns_hkMath_min2_unsigned_int_unsigned_int_hknpBodyManager {
@@ -1971,12 +1967,10 @@ unsigned MinimumUnsignedInt(unsigned a, unsigned b) {
 }   // namespace ns_hkMath_min2_unsigned_int_unsigned_int_hknpBodyManager
 
 // @f4 0x1416e52e0
-namespace ns_hkMath_max2_unsigned_int_unsigned_int_hknpBodyManager {
 // src: REASONED returns the larger of two unsigned integers.
 unsigned MaximumUnsignedInt(unsigned a, unsigned b) {
     return a > b ? a : b;
 }
-}   // namespace ns_hkMath_max2_unsigned_int_unsigned_int_hknpBodyManager
 
 // @f4 0x1416e52f0
 namespace ns_hkMemoryAllocator_blockAlloc_unsigned_char {
@@ -2056,12 +2050,10 @@ void hkBitFieldBase_copy(Dst* dst, Src* src)
 }   // namespace ns_hkBitFieldBase_copy_hknpBodyManager
 
 // @f4 0x1416e5360
-namespace ns_hkArrayUtil_destruct_hknpBodyManager_ScheduledBodyChange {
 // Does nothing (an empty override or callback).
 void hkArrayUtil_destruct_hknpBodyManager_ScheduledBodyChange()
 {
 }
-}   // namespace ns_hkArrayUtil_destruct_hknpBodyManager_ScheduledBodyChange
 
 // @f4 0x1416e5370
 namespace ns_hkArrayUtil_destruct_hkAabb16 {
@@ -2072,12 +2064,10 @@ void hkArrayUtil_destruct_hkAabb16()
 }   // namespace ns_hkArrayUtil_destruct_hkAabb16
 
 // @f4 0x1416e5380
-namespace ns_hkArrayUtil_destruct_hknpBody {
 // Does nothing (an empty override or callback).
 void hkArrayUtil_destruct_hknpBody()
 {
 }
-}   // namespace ns_hkArrayUtil_destruct_hknpBody
 
 // @f4 0x1416e5390
 namespace ns_hkAlignedAllocate_hknpBody {
@@ -2444,7 +2434,6 @@ void hkArrayBase_hkAabb16_setSize(hkArray16* self, void* alloc, int numElem) {
 }   // namespace ns_hkArrayBase_hkAabb16_setSize
 
 // @f4 0x1416e5b50
-namespace ns_hkMapBase_clear_ushort {
 void hkMapBase_clear_ushort(int64_t *self)
 
 {
@@ -2480,7 +2469,6 @@ void hkMapBase_clear_ushort(int64_t *self)
   return;
 
 }
-}   // namespace ns_hkMapBase_clear_ushort
 
 // @f4 0x1416e5b90
 namespace ns_hkArray_clearAndDeallocate_hknpBodyManager {
@@ -3087,7 +3075,6 @@ int32_t* hkArray_hknpBodyId_hkContainerHeapAllocator_reserve(hkArray32* self, in
 }   // namespace ns_hkArray_hknpBodyId_hkContainerHeapAllocator_reserve
 
 // @f4 0x1416e6520
-namespace ns_hkMapBase_reserve_ushort {
 void* hkMapBase_resizeTable_ushort(void* a1, int* out, void* a2, int cap);
 
 void* hkMapBase_reserve_ushort(void* self, void* alloc, int numElements)
@@ -3099,7 +3086,6 @@ void* hkMapBase_reserve_ushort(void* self, void* alloc, int numElements)
     int out;
     return hkMapBase_resizeTable_ushort(self, &out, alloc, cap);
 }
-}   // namespace ns_hkMapBase_reserve_ushort
 
 // @f4 0x1416e6550
 namespace ns_hkMapBase_resizeTable_ushort {

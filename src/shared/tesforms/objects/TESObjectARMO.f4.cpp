@@ -990,11 +990,9 @@ SettingT<GameSettingCollection> fPropModScaleArmofColorRemappingIndex("fPropModS
 }   // namespace ns_init_fPropModScaleArmofColorRemappingIndex
 
 // @f4 0x1429c52a0
-namespace ns_init_fPropModScaleArmofWeight {
 // src: PC_PDB_2019 0x1429c52a0: fPropModScaleArmofWeight. One definition, two functions: its dynamic initializer 0x1429c52a0 and its atexit
 // destructor 0x142b64b60.
 SettingT<GameSettingCollection> fPropModScaleArmofWeight("fPropModScaleArmofWeight", 1.0f);
-}   // namespace ns_init_fPropModScaleArmofWeight
 
 // @f4 0x1429c5310
 namespace ns_init_fPropModScaleArmouiHealth {
@@ -1004,11 +1002,9 @@ SettingT<GameSettingCollection> fPropModScaleArmouiHealth("fPropModScaleArmouiHe
 }   // namespace ns_init_fPropModScaleArmouiHealth
 
 // @f4 0x1429c5380
-namespace ns_init_fPropModScaleArmouiValue {
 // src: PC_PDB_2019 0x1429c5380: fPropModScaleArmouiValue. One definition, two functions: its dynamic initializer 0x1429c5380 and its atexit
 // destructor 0x142b64be0.
 SettingT<GameSettingCollection> fPropModScaleArmouiValue("fPropModScaleArmouiValue", 1.0f);
-}   // namespace ns_init_fPropModScaleArmouiValue
 
 // @f4 0x1429c53f0
 namespace ns_init_fPropModScaleArmousIndex {
@@ -1018,11 +1014,9 @@ SettingT<GameSettingCollection> fPropModScaleArmousIndex("fPropModScaleArmousInd
 }   // namespace ns_init_fPropModScaleArmousIndex
 
 // @f4 0x1429c5460
-namespace ns_init_fPropModScaleArmousRating {
 // src: PC_PDB_2019 0x1429c5460: fPropModScaleArmousRating. One definition, two functions: its dynamic initializer 0x1429c5460 and its atexit
 // destructor 0x142b64c60.
 SettingT<GameSettingCollection> fPropModScaleArmousRating("fPropModScaleArmousRating", 1.0f);
-}   // namespace ns_init_fPropModScaleArmousRating
 
 // @f4 0x1429c5550
 namespace ns_init_sPropModNameArmoEnchantment {
@@ -1032,11 +1026,9 @@ SettingT<GameSettingCollection> sPropModNameArmoEnchantment("sPropModNameArmoEnc
 }   // namespace ns_init_sPropModNameArmoEnchantment
 
 // @f4 0x1429c55b0
-namespace ns_init_sPropModNameArmofColorRemappingIndex {
 // src: PC_PDB_2019 0x1429c55b0: sPropModNameArmofColorRemappingIndex. One definition, two functions: its dynamic initializer 0x1429c55b0 and its atexit
 // destructor 0x142b64d10.
 SettingT<GameSettingCollection> sPropModNameArmofColorRemappingIndex("sPropModNameArmofColorRemappingIndex", "fColorRemappingIndex");
-}   // namespace ns_init_sPropModNameArmofColorRemappingIndex
 
 // @f4 0x1429c5610
 namespace ns_init_sPropModNameArmofWeight {
@@ -1046,11 +1038,9 @@ SettingT<GameSettingCollection> sPropModNameArmofWeight("sPropModNameArmofWeight
 }   // namespace ns_init_sPropModNameArmofWeight
 
 // @f4 0x1429c5670
-namespace ns_init_sPropModNameArmouiHealth {
 // src: PC_PDB_2019 0x1429c5670: sPropModNameArmouiHealth. One definition, two functions: its dynamic initializer 0x1429c5670 and its atexit
 // destructor 0x142b64d90.
 SettingT<GameSettingCollection> sPropModNameArmouiHealth("sPropModNameArmouiHealth", "uiHealth");
-}   // namespace ns_init_sPropModNameArmouiHealth
 
 // @f4 0x1429c56d0
 namespace ns_init_sPropModNameArmouiValue {
@@ -1060,11 +1050,9 @@ SettingT<GameSettingCollection> sPropModNameArmouiValue("sPropModNameArmouiValue
 }   // namespace ns_init_sPropModNameArmouiValue
 
 // @f4 0x1429c5730
-namespace ns_init_sPropModNameArmousIndex {
 // src: PC_PDB_2019 0x1429c5730: sPropModNameArmousIndex. One definition, two functions: its dynamic initializer 0x1429c5730 and its atexit
 // destructor 0x142b64e10.
 SettingT<GameSettingCollection> sPropModNameArmousIndex("sPropModNameArmousIndex", "usIndex");
-}   // namespace ns_init_sPropModNameArmousIndex
 
 // @f4 0x1429c5790
 namespace ns_init_sPropModNameArmousRating {
@@ -1074,11 +1062,9 @@ SettingT<GameSettingCollection> sPropModNameArmousRating("sPropModNameArmousRati
 }   // namespace ns_init_sPropModNameArmousRating
 
 // @f4 0x142b64b20
-namespace ns_atexit_fPropModScaleArmofColorRemappingIndex {
 // src: PC_PDB_2019 0x1429c5230: fPropModScaleArmofColorRemappingIndex. One definition, two functions: its dynamic initializer 0x1429c5230 and its atexit
 // destructor 0x142b64b20.
 SettingT<GameSettingCollection> fPropModScaleArmofColorRemappingIndex("fPropModScaleArmofColorRemappingIndex", 1.0f);
-}   // namespace ns_atexit_fPropModScaleArmofColorRemappingIndex
 
 // @f4 0x142b64b60
 namespace ns_atexit_fPropModScaleArmofWeight {
@@ -1088,11 +1074,9 @@ SettingT<GameSettingCollection> fPropModScaleArmofWeight("fPropModScaleArmofWeig
 }   // namespace ns_atexit_fPropModScaleArmofWeight
 
 // @f4 0x142b64ba0
-namespace ns_atexit_fPropModScaleArmouiHealth {
 // src: PC_PDB_2019 0x1429c5310: fPropModScaleArmouiHealth. One definition, two functions: its dynamic initializer 0x1429c5310 and its atexit
 // destructor 0x142b64ba0.
 SettingT<GameSettingCollection> fPropModScaleArmouiHealth("fPropModScaleArmouiHealth", 1.0f);
-}   // namespace ns_atexit_fPropModScaleArmouiHealth
 
 // @f4 0x142b64be0
 namespace ns_atexit_fPropModScaleArmouiValue {
@@ -1102,11 +1086,9 @@ SettingT<GameSettingCollection> fPropModScaleArmouiValue("fPropModScaleArmouiVal
 }   // namespace ns_atexit_fPropModScaleArmouiValue
 
 // @f4 0x142b64c20
-namespace ns_atexit_fPropModScaleArmousIndex {
 // src: PC_PDB_2019 0x1429c53f0: fPropModScaleArmousIndex. One definition, two functions: its dynamic initializer 0x1429c53f0 and its atexit
 // destructor 0x142b64c20.
 SettingT<GameSettingCollection> fPropModScaleArmousIndex("fPropModScaleArmousIndex", 1.0f);
-}   // namespace ns_atexit_fPropModScaleArmousIndex
 
 // @f4 0x142b64c60
 namespace ns_atexit_fPropModScaleArmousRating {
@@ -1148,11 +1130,9 @@ void atexit_sArmorFactory()
 }   // namespace ns_atexit_sArmorFactory
 
 // @f4 0x142b64cd0
-namespace ns_atexit_sPropModNameArmoEnchantment {
 // src: PC_PDB_2019 0x1429c5550: sPropModNameArmoEnchantment. One definition, two functions: its dynamic initializer 0x1429c5550 and its atexit
 // destructor 0x142b64cd0.
 SettingT<GameSettingCollection> sPropModNameArmoEnchantment("sPropModNameArmoEnchantment", "Enchantment");
-}   // namespace ns_atexit_sPropModNameArmoEnchantment
 
 // @f4 0x142b64d10
 namespace ns_atexit_sPropModNameArmofColorRemappingIndex {
@@ -1162,11 +1142,9 @@ SettingT<GameSettingCollection> sPropModNameArmofColorRemappingIndex("sPropModNa
 }   // namespace ns_atexit_sPropModNameArmofColorRemappingIndex
 
 // @f4 0x142b64d50
-namespace ns_atexit_sPropModNameArmofWeight {
 // src: PC_PDB_2019 0x1429c5610: sPropModNameArmofWeight. One definition, two functions: its dynamic initializer 0x1429c5610 and its atexit
 // destructor 0x142b64d50.
 SettingT<GameSettingCollection> sPropModNameArmofWeight("sPropModNameArmofWeight", "fWeight");
-}   // namespace ns_atexit_sPropModNameArmofWeight
 
 // @f4 0x142b64d90
 namespace ns_atexit_sPropModNameArmouiHealth {
@@ -1176,11 +1154,9 @@ SettingT<GameSettingCollection> sPropModNameArmouiHealth("sPropModNameArmouiHeal
 }   // namespace ns_atexit_sPropModNameArmouiHealth
 
 // @f4 0x142b64dd0
-namespace ns_atexit_sPropModNameArmouiValue {
 // src: PC_PDB_2019 0x1429c56d0: sPropModNameArmouiValue. One definition, two functions: its dynamic initializer 0x1429c56d0 and its atexit
 // destructor 0x142b64dd0.
 SettingT<GameSettingCollection> sPropModNameArmouiValue("sPropModNameArmouiValue", "uiValue");
-}   // namespace ns_atexit_sPropModNameArmouiValue
 
 // @f4 0x142b64e10
 namespace ns_atexit_sPropModNameArmousIndex {
@@ -1190,8 +1166,6 @@ SettingT<GameSettingCollection> sPropModNameArmousIndex("sPropModNameArmousIndex
 }   // namespace ns_atexit_sPropModNameArmousIndex
 
 // @f4 0x142b64e50
-namespace ns_atexit_sPropModNameArmousRating {
 // src: PC_PDB_2019 0x1429c5790: sPropModNameArmousRating. One definition, two functions: its dynamic initializer 0x1429c5790 and its atexit
 // destructor 0x142b64e50.
 SettingT<GameSettingCollection> sPropModNameArmousRating("sPropModNameArmousRating", "usRating");
-}   // namespace ns_atexit_sPropModNameArmousRating

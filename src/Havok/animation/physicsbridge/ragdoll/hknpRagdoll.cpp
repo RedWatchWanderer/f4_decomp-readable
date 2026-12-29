@@ -39,7 +39,6 @@ uint64_t * hknpRagdollData_ctor(uint64_t *self)
 }   // namespace ns_hknpRagdollData_ctor
 
 // @f4 0x1418db250
-namespace ns_hknpRagdollData_ctor_hkFinishLoadedObjectFlag {
 // Base constructor of the object.
 void hknpPhysicsSystemData_ctor_hkFinishLoadedObjectFlag(ConstructedObject* object);
 
@@ -52,7 +51,6 @@ ConstructedObject* hknpRagdollData_ctor_hkFinishLoadedObjectFlag(ConstructedObje
     object->vtable = &hknpRagdollData_vftable;
     return object;
 }
-}   // namespace ns_hknpRagdollData_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x1418db280
 namespace ns_hknpRagdollData_ctor_hknpPhysicsSystemData_hkaSkeleton {
@@ -719,7 +717,6 @@ void hknpRagdollData_dtor(Object* apArg1)
 }   // namespace ns_hknpRagdollData_dtor
 
 // @f4 0x1418dd3c0
-namespace ns_hknpRagdoll_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -733,7 +730,6 @@ void hknpRagdoll_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpRagdoll_operator_delete
 
 // @f4 0x1418dd410
 namespace ns_hknpRagdollData_operator_delete {

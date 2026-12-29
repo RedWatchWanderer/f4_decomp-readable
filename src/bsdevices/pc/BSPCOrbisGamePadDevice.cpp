@@ -2787,7 +2787,6 @@ TableEntry* getDeviceByHandle(int aId, bool aOnlyEnabled)
 }   // namespace ns_getDeviceByHandle
 
 // @f4 0x141b354e0
-namespace ns_GetPlayerLightBarColor {
 // src: reasoned color lookup
 extern const unsigned char PlayerLightBarColors[][3];
 int GetPlayerLightBarColor(int kind, unsigned char* r, unsigned char* g, unsigned char* b)
@@ -2806,7 +2805,6 @@ int GetPlayerLightBarColor(int kind, unsigned char* r, unsigned char* g, unsigne
   *b = PlayerLightBarColors[i][2];
   return 0;
 }
-}   // namespace ns_GetPlayerLightBarColor
 
 // @f4 0x141b35540
 namespace ns_isClone {
@@ -3167,13 +3165,11 @@ void libpadResetAccl_Object::libpadResetAccl()
 }   // namespace ns_libpadResetAccl
 
 // @f4 0x141b35a10
-namespace ns_libpadResetAngvel {
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFields0And8(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
     *reinterpret_cast<uint32_t*>(fields + 8) = 0;
 }
-}   // namespace ns_libpadResetAngvel
 
 // @f4 0x141b35a20
 namespace ns_libpadResetIdentity {

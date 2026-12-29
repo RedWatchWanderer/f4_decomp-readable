@@ -254,7 +254,6 @@ hkResult* hkBaseSystem_quit(hkResult* __restrict result)  // src: PC_PDB_2019 0x
 }   // namespace ns_hkBaseSystem_quit
 
 // @f4 0x141893c00
-namespace ns_hkBaseSystem_isInitialized {
 extern uint8_t hkBaseSystemIsInitialized;
 
 uint8_t* hkBaseSystem_isInitialized(uint8_t* dest)
@@ -262,7 +261,6 @@ uint8_t* hkBaseSystem_isInitialized(uint8_t* dest)
     *dest = hkBaseSystemIsInitialized;
     return dest;
 }
-}   // namespace ns_hkBaseSystem_isInitialized
 
 // @f4 0x141893f00
 namespace ns_hkDummySingletoncreate {
@@ -622,14 +620,12 @@ int hkArrayBase_hkSingletonInitNode_getCapacity(Object* apArg1)
 }   // namespace ns_hkArrayBase_hkSingletonInitNode_getCapacity
 
 // @f4 0x1418943d0
-namespace ns_hkSingleton_hkDummySingleton_getInstance {
 extern void* hkSingleton_hkDummySingleton_s_instance;
 
 void* hkSingleton_hkDummySingleton_getInstance()
 {
     return hkSingleton_hkDummySingleton_s_instance;
 }
-}   // namespace ns_hkSingleton_hkDummySingleton_getInstance
 
 // @f4 0x1418943e0
 namespace ns_hkArrayBase_hkSingletonInitNode_getSize {
@@ -776,7 +772,6 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkSingletonInitNode_hkContainerTempAllocator_pushBack
 
 // @f4 0x142ae21b0
-namespace ns_init_hkSingletonRegisterhkDummySingleton {
 extern "C" {
     extern void* hkSingletonInitList_2;
     extern void* hkSingletonRegisterhkDummySingleton_m_next;
@@ -788,4 +783,3 @@ void init_hkSingletonRegisterhkDummySingleton() {
     hkSingletonRegisterhkDummySingleton_m_next = temp;
     hkSingletonInitList_2 = (void*)&hkSingletonRegisterhkDummySingleton;
 }
-}   // namespace ns_init_hkSingletonRegisterhkDummySingleton

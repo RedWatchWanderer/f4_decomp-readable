@@ -18,7 +18,6 @@ void ArrayOwner::hclConvexGeometryShape_dtor(){vtable=hclConvexGeometryShape_vft
 }   // namespace ns_hclConvexGeometryShape_dtor
 
 // @f4 0x141f82a00
-namespace ns_hclConvexGeometryShape_createConvexGeometry {
 extern "C" void hkgpConvexHull_ctor(void* self);
 extern "C" void createConvexGeometry(void* self, void* a, void* b, uint8_t c);
 extern "C" void hkgpConvexHull_dtor(void* self);
@@ -30,7 +29,6 @@ extern "C" void hclConvexGeometryShape_createConvexGeometry(void* a, void* b, ui
     createConvexGeometry(buf, a, b, c);
     hkgpConvexHull_dtor(buf);
 }
-}   // namespace ns_hclConvexGeometryShape_createConvexGeometry
 
 // @f4 0x141f82a60
 namespace ns_hclConvexGeometryShape_createConvexGeometry_hkArray {
@@ -148,7 +146,6 @@ void hclConvexGeometryShape_getClosestPoint(ClipVolume* volume, const float* ori
 }   // namespace ns_hclConvexGeometryShape_getClosestPoint
 
 // @f4 0x141f82e80
-namespace ns_overlapBoxTetrahdron {
 int hkcdIntersectAabbTriangle(const __m128* point, const __m128* a, const __m128* b, const __m128* c);
 
 // True when the point transformed by the matrix has no positive component.
@@ -179,12 +176,10 @@ bool overlapBoxTetrahdron(const __m128* point, const __m128* a, const __m128* b,
         return true;
     return IsTransformedNonPositive(point, matrix);
 }
-}   // namespace ns_overlapBoxTetrahdron
 
 // @f4 0x141f82f60
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_getPlaneEquation {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf  hkMath_hkSse_floatHalf
 
@@ -236,12 +231,10 @@ void _getPlaneEquation(
     hkSimdFloat32 dist = planeEquation->dot4xyz1(*inPoint);
     planeEquation->setFlipSign(*planeEquation, -dist);
 }
-}   // namespace ns_getPlaneEquation
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x141f83080
-namespace ns_intersectPlanes_hclConvexGeometryShape {
 // src: PC_PDB_2019 0x141f83080
 void _intersectPlanes(hkVector4fParameter plane0, hkVector4fParameter plane1, hkVector4fParameter plane2, hkVector4f& intersectPoint)
 {
@@ -255,7 +248,6 @@ void _intersectPlanes(hkVector4fParameter plane0, hkVector4fParameter plane1, hk
         intersectPoint._setRotatedDir(A, b);
     }
 }
-}   // namespace ns_intersectPlanes_hclConvexGeometryShape
 
 // @f4 0x141f83180
 namespace ns_createConvexGeometry {

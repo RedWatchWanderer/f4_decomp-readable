@@ -7,7 +7,6 @@
 #include "shared/TargetStruct.h"
 
 // @f4 0x1425a7e40
-namespace ns_bnet_Allocator_ctor {
 
 extern "C" TargetStruct* bnet_Allocator_ctor(TargetStruct* self, TargetStruct* source)
 {
@@ -16,7 +15,6 @@ extern "C" TargetStruct* bnet_Allocator_ctor(TargetStruct* self, TargetStruct* s
 
     return self;
 }
-}   // namespace ns_bnet_Allocator_ctor
 
 // @f4 0x1425a7e60
 namespace ns_bnet_Allocator_ctor_uint64 {
@@ -55,7 +53,6 @@ CallbackHolder* bnet_Allocator_ctor_2(CallbackHolder* self) {
 }   // namespace ns_bnet_Allocator_ctor_2
 
 // @f4 0x1425a7e90
-namespace ns_bnet_Allocator_operator_assign {
 
 extern "C" TargetStruct* bnet_Allocator_operator_assign(TargetStruct* self, TargetStruct* source)
 {
@@ -64,7 +61,6 @@ extern "C" TargetStruct* bnet_Allocator_operator_assign(TargetStruct* self, Targ
 
     return self;
 }
-}   // namespace ns_bnet_Allocator_operator_assign
 
 // @f4 0x1425a7eb0
 namespace ns_bnet_Allocator_operator_eq {

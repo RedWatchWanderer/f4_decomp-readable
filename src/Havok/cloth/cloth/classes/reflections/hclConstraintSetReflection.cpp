@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142b0a7a0
-namespace ns_init_hclConstraintSetClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -24,4 +23,3 @@ void init_hclConstraintSetClass()
     hkClass_ctor(&hclConstraintSetClass, "hclConstraintSet", &hkReferencedObjectClass_2,
                   0x20, 0, 0, &hclConstraintSetEnums, 1, &hclConstraintSet_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclConstraintSetClass

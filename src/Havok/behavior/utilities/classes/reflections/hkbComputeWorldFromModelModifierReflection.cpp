@@ -6,7 +6,6 @@
 #include "BSSpinLock.h"
 
 // @f4 0x141dede50
-namespace ns_finishLoadedObjecthkbComputeWorldFromModelModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbComputeWorldFromModelModifier_ctor(void* apThis);
@@ -16,7 +15,6 @@ void finishLoadedObjecthkbComputeWorldFromModelModifier(void* apThis)
 	if (apThis)
 		hkbComputeWorldFromModelModifier_ctor(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbComputeWorldFromModelModifier
 
 // @f4 0x141dede70
 namespace ns_cleanupLoadedObjecthkbComputeWorldFromModelModifier {
@@ -63,7 +61,6 @@ void* getVtablehkbComputeWorldFromModelModifier()
 }   // namespace ns_getVtablehkbComputeWorldFromModelModifier
 
 // @f4 0x142b03e10
-namespace ns_init_hkbComputeWorldFromModelModifierClass {
 extern unsigned char hkbComputeWorldFromModelModifierClass_Members[];
 extern unsigned char hkbComputeWorldFromModelModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -75,10 +72,8 @@ void init_hkbComputeWorldFromModelModifierClass()
 {
     hkClass_ctor(hkbComputeWorldFromModelModifierClass, "hkbComputeWorldFromModelModifier", hkbModifierClass, 96, 0, 0, 0, 0, hkbComputeWorldFromModelModifierClass_Members, 3, hkbComputeWorldFromModelModifier_Default, 0, 0, 0);
 }
-}   // namespace ns_init_hkbComputeWorldFromModelModifierClass
 
 // @f4 0x142b03e80
-namespace ns_init_hkbComputeWorldFromModelModifierTypeInfo {
 extern const char* hkbComputeWorldFromModelModifierTypeInfo;
 extern const char* hkbComputeWorldFromModelModifierTypeInfo_m_scopedName;
 extern void* hkbComputeWorldFromModelModifierTypeInfo_m_finishLoadedObjectFunction;
@@ -99,4 +94,3 @@ void init_hkbComputeWorldFromModelModifierTypeInfo()
 	hkbComputeWorldFromModelModifierTypeInfo_m_vtable = pType;
 	hkbComputeWorldFromModelModifierTypeInfo_m_size = 0x60;
 }
-}   // namespace ns_init_hkbComputeWorldFromModelModifierTypeInfo

@@ -4439,7 +4439,6 @@ bool TESWater_lambda_28d4abf1_helper_func_cdecl(ManagedObject* const& object)
 }   // namespace ns_TESWater_lambda_28d4abf1_helper_func_cdecl
 
 // @f4 0x1407e2fb0
-namespace ns_TESWater_lambda_8ae627fd_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -4449,7 +4448,6 @@ bool TESWater_lambda_8ae627fd_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_TESWater_lambda_8ae627fd_operator_call
 
 // @f4 0x1407e2fd0
 namespace ns_TESWater_lambda_8ae627fd_helper_func_cdecl {
@@ -6490,14 +6488,12 @@ void __stdcall NiTMapBase_ClearValue_Actor() {}
 }   // namespace ns_NiTMapBase_ClearValue_Actor
 
 // @f4 0x1407e4f50
-namespace ns_BSTSingletonSDMOpStaticBuffer_BGSWaterAudio_Create {
 extern uint8_t BSTSingletonSDMOpStaticBuffer_BGSWaterAudio_QBuffer_cBuffer;
 void* BGSWaterAudio_ctor(void*);
 
 void* BSTSingletonSDMOpStaticBuffer_BGSWaterAudio_Create(void) {
     return BGSWaterAudio_ctor(&BSTSingletonSDMOpStaticBuffer_BGSWaterAudio_QBuffer_cBuffer);
 }
-}   // namespace ns_BSTSingletonSDMOpStaticBuffer_BGSWaterAudio_Create
 
 // @f4 0x1407e4f60
 namespace ns_NiTPointerListBase_DeleteItem_BSPointerHandle {
@@ -8525,7 +8521,6 @@ void NiTMapBaseWadingWaterData::NiTMapBase_SetValue_Actor(WadingWaterMapEntry* e
 }   // namespace ns_NiTMapBase_SetValue_Actor
 
 // @f4 0x1407e61b0
-namespace ns_BSSpinLock_TryLock {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 // BSSpinLock::try_lock: takes the lock without waiting; the owning thread may take it again.  src: CommonLibF4 (BSLock.h)
@@ -8543,7 +8538,6 @@ bool BSSpinLock_TryLock(BSSpinLock* lock)
     }
     return locked;
 }
-}   // namespace ns_BSSpinLock_TryLock
 
 // @f4 0x142a685e0
 namespace ns_init_TESWaterReflections_ExplosionsList {
@@ -9301,7 +9295,6 @@ void init_DEG_15_TESWater()
 }   // namespace ns_init_DEG_15_TESWater
 
 // @f4 0x142a69430
-namespace ns_init_DEG_1_TESWater {
 extern float DEG_TO_RAD_TESWater;
 extern float DEG_1_TESWater;
 
@@ -9309,7 +9302,6 @@ void init_DEG_1_TESWater()
 {
     DEG_1_TESWater = DEG_TO_RAD_TESWater;
 }
-}   // namespace ns_init_DEG_1_TESWater
 
 // @f4 0x142a69450
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESWater {

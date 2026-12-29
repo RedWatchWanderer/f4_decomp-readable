@@ -5464,7 +5464,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PipboyMapMenu()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PipboyMapMenu
 
 // @f4 0x142a871d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyMapMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyMapMenu();
 
@@ -5472,7 +5471,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyMapMenu()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyMapMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyMapMenu
 
 // @f4 0x142a871e0
 namespace ns_init_DEG_15_PipboyMapMenu {
@@ -5651,13 +5649,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyMapMenu()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyMapMenu
 
 // @f4 0x142bce740
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PipboyMapMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PipboyMapMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PipboyMapMenu
 
 // @f4 0x142bce750
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyMapMenu {

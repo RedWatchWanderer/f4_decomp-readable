@@ -1882,7 +1882,6 @@ BlockTree* BSTHashMapBase_ctor_BSScriptBoundScript(BlockTree* tree)
 }   // namespace ns_BSTHashMapBase_ctor_BSScriptBoundScript
 
 // @f4 0x142700930
-namespace ns_BSTScrapSet_BSFixedString_ctor_BSScriptBoundScript {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -1900,7 +1899,6 @@ BlockTree* BSTScrapSet_BSFixedString_ctor_BSScriptBoundScript(BlockTree* tree)
 	tree->root = root;
 	return tree;
 }
-}   // namespace ns_BSTScrapSet_BSFixedString_ctor_BSScriptBoundScript
 
 // @f4 0x142700990
 namespace ns_BSTScrapSet_Entry_ctor_BSFixedString_BSScriptBoundScript {
@@ -2488,7 +2486,6 @@ void* BSScript_StructElement_vector_deleting_dtor(Element* data, int flags)
 }   // namespace ns_BSScript_StructElement_vector_deleting_dtor
 
 // @f4 0x1427010b0
-namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_BSFixedString {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -2508,7 +2505,6 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_BSFixedString(void* apArg1, int apA
     }
     return apArg1;
 }
-}   // namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_BSFixedString
 
 // @f4 0x142701110
 namespace ns_BSScript_BoundScript_PropertySetting_scalar_deleting_dtor {
@@ -3018,7 +3014,6 @@ void BlockMap::BSTBTreePolicy_SetAtImpl_BSFixedString_BSTScrapSet(void* key, voi
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_BSFixedString_BSTScrapSet
 
 // @f4 0x1427018e0
-namespace ns_BSTBTreePolicy_Node_SetFromAccum_BSFixedString_BSTScrapSet {
 void BSFixedString_ctor_2(uint64_t, uint64_t);
 
 void BSTBTreePolicy_Node_SetFromAccum_BSFixedString_BSTScrapSet(int64_t self,uint32_t auiIndex,int64_t arAccum)
@@ -3033,7 +3028,6 @@ void BSTBTreePolicy_Node_SetFromAccum_BSFixedString_BSTScrapSet(int64_t self,uin
   *(uint64_t *)(self + 0x30 + (uint64_t)(auiIndex + 1) * 8) = *(uint64_t *)(arAccum + 8);
   return;
 }
-}   // namespace ns_BSTBTreePolicy_Node_SetFromAccum_BSFixedString_BSTScrapSet
 
 // @f4 0x142701960
 namespace ns_BSTBTreePolicy_ShiftRight_BSFixedString_BSTScrapSet {
@@ -3138,14 +3132,12 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptBoundScript() { BSFixedS
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptBoundScript
 
 // @f4 0x142c074a0
-namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptBoundScript {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sEmptyStateNameC_BSScriptBoundScript;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptBoundScript() { BSFixedString_dtor(&sEmptyStateNameC_BSScriptBoundScript); }
-}   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptBoundScript
 
 // @f4 0x142c074b0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptBoundScript {

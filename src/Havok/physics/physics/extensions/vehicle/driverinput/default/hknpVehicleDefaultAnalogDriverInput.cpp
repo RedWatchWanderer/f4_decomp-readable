@@ -42,7 +42,6 @@ hkQuad hkMath::quadFabs(const hkQuad& q)
 }   // namespace ns_hkMath_quadFabs_hknpVehicleDefaultAnalogDriverInput
 
 // @f4 0x141f95ac0
-namespace ns_hkMath_fabs_hknpVehicleDefaultAnalogDriverInput {
 float hkMath_fabs_hknpVehicleDefaultAnalogDriverInput(float value)
 {
     float stored = value;
@@ -50,7 +49,6 @@ float hkMath_fabs_hknpVehicleDefaultAnalogDriverInput(float value)
     bits = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(bits), 1), 1));
     return _mm_cvtss_f32(bits);
 }
-}   // namespace ns_hkMath_fabs_hknpVehicleDefaultAnalogDriverInput
 
 // @f4 0x141f95ae0
 namespace ns_hknpVehicleDriverInputAnalogStatus_clone {

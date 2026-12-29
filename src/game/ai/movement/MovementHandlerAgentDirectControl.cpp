@@ -214,12 +214,10 @@ uint8_t MovementHandlerAgentDirectControl_GetAgentSaveType()
 }   // namespace ns_MovementHandlerAgentDirectControl_GetAgentSaveType
 
 // @f4 0x140f37e50
-namespace ns_MovementHandlerAgentDirectControl_QClassAgentSaveType {
 uint8_t MovementHandlerAgentDirectControl_QClassAgentSaveType()
 {
     return 0x84;
 }
-}   // namespace ns_MovementHandlerAgentDirectControl_QClassAgentSaveType
 
 // @f4 0x140f38090
 namespace ns_MovementHandlerAgentDirectControl_UpdateLargeDelta {
@@ -1054,7 +1052,6 @@ Object* MovementHandlerAgentDirectControl_scalar_deleting_dtor(Object* apArg1, i
 }   // namespace ns_MovementHandlerAgentDirectControl_scalar_deleting_dtor
 
 // @f4 0x140f38b80
-namespace ns_BSTDerivedCreator_MovementHandlerAgentDirectControl_MovementAgent_Create {
 class MemoryManager;
 class MovementHandlerAgentDirectControl;
 class MovementAgent;
@@ -1090,7 +1087,6 @@ MovementHandlerAgentDirectControl* BSTDerivedCreator<MovementHandlerAgentDirectC
     }
     return nullptr;
 }
-}   // namespace ns_BSTDerivedCreator_MovementHandlerAgentDirectControl_MovementAgent_Create
 
 // @f4 0x140f38bd0
 namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentDirectControl {
@@ -1195,7 +1191,6 @@ void init_autoRegisterMovementHandlerAgentAngleGain()
 }   // namespace ns_init_autoRegisterMovementHandlerAgentDirectControl
 
 // @f4 0x142aaec00
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentDirectControl {
 extern float DEG_15_MovementHandlerAgentDirectControl;
 extern float fMaxAngleToConsiderForwardC_MovementHandlerAgentDirectControl;
 
@@ -1203,7 +1198,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentDir
 {
     fMaxAngleToConsiderForwardC_MovementHandlerAgentDirectControl = DEG_15_MovementHandlerAgentDirectControl;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentDirectControl
 
 // @f4 0x142aaec20
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentDirectControl {
@@ -1241,11 +1235,9 @@ void atexit_autoRegisterMovementHandlerAgentDirectControl()
 }   // namespace ns_atexit_autoRegisterMovementHandlerAgentDirectControl
 
 // @f4 0x142be5190
-namespace ns_atexit_MovementHandlerAgentDirectControl_QClassAgentType_typeString {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char typeString_MovementHandlerAgentDirectControl;
 void BSFixedString_dtor(void *object);
 
 void atexit_MovementHandlerAgentDirectControl_QClassAgentType_typeString() { BSFixedString_dtor(&typeString_MovementHandlerAgentDirectControl); }
-}   // namespace ns_atexit_MovementHandlerAgentDirectControl_QClassAgentType_typeString

@@ -7,7 +7,6 @@
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hkcdIntersectAabbTriangle {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #define g_vectorfConstants g_vectorfConstants_2
@@ -66,7 +65,6 @@ unsigned hkcdIntersectAabbTriangle(const hkAabb &aabb, const hkVector4f &triA,
   plane.setAbs(plane);
   return plane.getComponent<3>() <= plane.dot<3>(half);
 }
-}   // namespace ns_hkcdIntersectAabbTriangle
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

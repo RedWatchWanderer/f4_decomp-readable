@@ -11,7 +11,6 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x141997c10
-namespace ns_hkMath_quadReciprocalSquareRoot_hknpMxContactJacobianUtil {
 extern __m128 hkMath_hkSse_floatThree;
 extern __m128 hkMath_hkSse_floatHalf;
 
@@ -24,10 +23,8 @@ __m128 hkMath_quadReciprocalSquareRoot_hknpMxContactJacobianUtil(const __m128& r
     __m128 scaledE = _mm_mul_ps(hkMath_hkSse_floatHalf, e);
     return _mm_mul_ps(ree, scaledE);
 }
-}   // namespace ns_hkMath_quadReciprocalSquareRoot_hknpMxContactJacobianUtil
 
 // @f4 0x141997c40
-namespace ns_hkHalf8Util_unpackInterleaved_hknpMxContactJacobianUtil {
 
 // addr: 0x141997c40
 // src: reasoned from instruction sequence matching
@@ -38,10 +35,8 @@ void hkHalf8Util_unpackInterleaved_hknpMxContactJacobianUtil(const hkIntVector& 
     lo.m_quad = _mm_castsi128_ps(t0);
     hi.m_quad = _mm_castsi128_ps(t1);
 }
-}   // namespace ns_hkHalf8Util_unpackInterleaved_hknpMxContactJacobianUtil
 
 // @f4 0x141997c70
-namespace ns_hkHalf8Util_unpackFirstInterleaved_hknpMxContactJacobianUtil {
 void hkHalf8Util_unpackFirstInterleaved_hknpMxContactJacobianUtil(const __m128i* src, __m128i* dst)
 {
     __m128i value = _mm_load_si128(src);
@@ -49,7 +44,6 @@ void hkHalf8Util_unpackFirstInterleaved_hknpMxContactJacobianUtil(const __m128i*
     value = _mm_slli_epi32(value, 16);
     _mm_store_ps((float*)dst, _mm_castsi128_ps(value));
 }
-}   // namespace ns_hkHalf8Util_unpackFirstInterleaved_hknpMxContactJacobianUtil
 
 // @f4 0x141997c90
 namespace ns_hkHalf8Util_unpackSecondInterleaved_hknpMxContactJacobianUtil {
@@ -68,7 +62,6 @@ void hkHalf8Util::unpackSecondInterleaved(const __m128& packedHalf8, __m128& v1)
 }   // namespace ns_hkHalf8Util_unpackSecondInterleaved_hknpMxContactJacobianUtil
 
 // @f4 0x141997cb0
-namespace ns_hknpMxContactJacobianUtil_disableContacts {
 void hknpMxContactJacobianUtil_disableContacts(int64_t mxJac,int mxIdx)
 {
   int64_t value1;
@@ -81,7 +74,6 @@ void hknpMxContactJacobianUtil_disableContacts(int64_t mxJac,int mxIdx)
   *(uint32_t *)(value1 * 0x70 + 0xfc + mxJac) = 0;
   return;
 }
-}   // namespace ns_hknpMxContactJacobianUtil_disableContacts
 
 // @f4 0x141997ce0
 namespace ns_hknpMxContactJacobianUtil_setMaxImpulse {
@@ -654,7 +646,6 @@ void hknpMxContactJacobianUtil::calculateContactPointsPosition(
 #pragma pop_macro("HK_SIMDFLOAT32_MEMBER_COMPARISONS")
 
 // @f4 0x141998a40
-namespace ns_hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirH_1 {
 extern const __m128 g_vectorfConstants_18_m128_f32_0;
 
 void hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirH_1(const __m128* a, const __m128* b, __m128* out)
@@ -690,10 +681,8 @@ void hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirH_1(const __m128* a,
 
     *out = prodHi;
 }
-}   // namespace ns_hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirH_1
 
 // @f4 0x141998ac0
-namespace ns_hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirH_2 {
 // src: PC_PDB_2019 0x141998ac0
 // hkMxVectorUtil::hkMxVectorfUtil_Implementation::rotateDirH<2>: rotate two directions by two quaternions
 // (v' = 2 * ((q.v . d) q.v + (w*w - 1/2) d + w (q.v x d))).
@@ -722,7 +711,6 @@ void hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirH_2(const hkQuaterni
 	vOut[0].m_quad = RotateDirection(mat[0].m_vec.m_quad, vIn[0].m_quad);
 	vOut[1].m_quad = RotateDirection(mat[1].m_vec.m_quad, vIn[1].m_quad);
 }
-}   // namespace ns_hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirH_2
 
 // @f4 0x141998ed0
 namespace ns_hkMxVectorUtil_rotateDirection_4_hkMxQuaternionf {

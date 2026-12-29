@@ -159,7 +159,6 @@ unsigned char PromptMenu_ShouldHandleEvent(Object* apThis, Arg1* apArg1)
 }   // namespace ns_PromptMenu_ShouldHandleEvent
 
 // @f4 0x140ba9500
-namespace ns_PromptMenu_ProcessEvent {
 extern "C" void* InterfaceStrings_QPromptMenu(void* self);
 extern "C" void PromptMenu_UpdateVisibility(void* self);
 
@@ -172,7 +171,6 @@ extern "C" int PromptMenu_ProcessEvent(void* self, void** other)
     }
     return 0;
 }
-}   // namespace ns_PromptMenu_ProcessEvent
 
 // @f4 0x140ba9610
 namespace ns_PromptMenu_lambda_4bc8a9b2_operator_call {
@@ -221,7 +219,6 @@ bool PromptMenu_lambda_a1cf9fd7_operator_call(void* context, ManagedObject* cons
 }   // namespace ns_PromptMenu_lambda_a1cf9fd7_operator_call
 
 // @f4 0x140ba9770
-namespace ns_PromptMenu_lambda_a1cf9fd7_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -238,7 +235,6 @@ bool PromptMenu_lambda_a1cf9fd7_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_PromptMenu_lambda_a1cf9fd7_helper_func_cdecl
 
 // @f4 0x140ba97f0
 namespace ns_PromptMenu_lambda_cb9a9228_operator_call {
@@ -336,7 +332,6 @@ Registration* TMenuFactory_PromptMenu_g_pPromptMenuNameA_ctor(Registration* regi
 }   // namespace ns_TMenuFactory_PromptMenu_g_pPromptMenuNameA_ctor
 
 // @f4 0x140ba9aa0
-namespace ns_PromptMenuData_ctor {
 extern uint8_t PromptMenuData_vftable[];
 void UIMessage_ctor();
 
@@ -351,7 +346,6 @@ uint64_t * PromptMenuData_ctor(uint64_t *self,int64_t apRequestObj)
   }
   return self;
 }
-}   // namespace ns_PromptMenuData_ctor
 
 // @f4 0x140ba9b00
 namespace ns_PromptMenuData_dtor {
@@ -641,7 +635,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PromptMenu
 
 // @f4 0x142a8a100
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PromptMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -654,7 +647,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PromptMenu
 
 // @f4 0x142a8a150
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PromptMenu {
@@ -715,7 +707,6 @@ void init_g_PromptMenuFactory()
 }   // namespace ns_init_g_PromptMenuFactory
 
 // @f4 0x142bcfbc0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PromptMenu {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -734,7 +725,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pro
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PromptMenu
 
 // @f4 0x142bcfc20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PromptMenu {

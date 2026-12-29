@@ -638,11 +638,9 @@ SettingT<GameSettingCollection> fAlignMaxKarma("fAlignMaxKarma", 1000.0f);
 }   // namespace ns_init_fAlignMaxKarma
 
 // @f4 0x1429ab600
-namespace ns_init_fAlignMinKarma {
 // src: PC_PDB_2019 0x1429ab600: fAlignMinKarma. One definition, two functions: its dynamic initializer 0x1429ab600 and its atexit
 // destructor 0x142b57810.
 SettingT<GameSettingCollection> fAlignMinKarma("fAlignMinKarma", -1000.0f);
-}   // namespace ns_init_fAlignMinKarma
 
 // @f4 0x1429ab6f0
 namespace ns_init_uLegendaryRarity {
@@ -652,11 +650,9 @@ SettingT<GameSettingCollection> uLegendaryRarity("uLegendaryRarity", 200u);
 }   // namespace ns_init_uLegendaryRarity
 
 // @f4 0x142b577d0
-namespace ns_atexit_fAlignMaxKarma {
 // src: PC_PDB_2019 0x1429ab590: fAlignMaxKarma. One definition, two functions: its dynamic initializer 0x1429ab590 and its atexit
 // destructor 0x142b577d0.
 SettingT<GameSettingCollection> fAlignMaxKarma("fAlignMaxKarma", 1000.0f);
-}   // namespace ns_atexit_fAlignMaxKarma
 
 // @f4 0x142b57810
 namespace ns_atexit_fAlignMinKarma {
@@ -666,8 +662,6 @@ SettingT<GameSettingCollection> fAlignMinKarma("fAlignMinKarma", -1000.0f);
 }   // namespace ns_atexit_fAlignMinKarma
 
 // @f4 0x142b57850
-namespace ns_atexit_uLegendaryRarity {
 // src: PC_PDB_2019 0x1429ab6f0: uLegendaryRarity. One definition, two functions: its dynamic initializer 0x1429ab6f0 and its atexit
 // destructor 0x142b57850.
 SettingT<GameSettingCollection> uLegendaryRarity("uLegendaryRarity", 200u);
-}   // namespace ns_atexit_uLegendaryRarity

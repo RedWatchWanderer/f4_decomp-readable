@@ -54,7 +54,6 @@ void NiPSysResetOnLoopCtlr_Update(Controller* self, float* time)
 }   // namespace ns_NiPSysResetOnLoopCtlr_Update
 
 // @f4 0x142af3c00
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysResetOnLoopCtlr {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysResetOnLoopCtlr;
@@ -69,10 +68,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysResetOnLoopCtlr()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysResetOnLoopCtlr = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysResetOnLoopCtlr
 
 // @f4 0x142af3c20
-namespace ns_init_ISQRT_FACTOR_NiPSysResetOnLoopCtlr {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -90,4 +87,3 @@ void init_ISQRT_FACTOR_NiPSysResetOnLoopCtlr()
 
     ISQRT_FACTOR_NiPSysResetOnLoopCtlr = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysResetOnLoopCtlr

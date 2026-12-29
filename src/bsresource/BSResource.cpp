@@ -419,7 +419,6 @@ void BSResource_GetOrCreateStream(void)
 }   // namespace ns_BSResource_GetOrCreateStream
 
 // @f4 0x141b7d450
-namespace ns_BSResource_GetAsyncStream {
 struct TableOwner;
 
 void** BSResource_SDirectory2_GetReader(TableOwner** outOwner);
@@ -434,7 +433,6 @@ int BSResource_GetAsyncStream(TableOwner* owner, void* arg)
     ClearTables(table);
     return found;
 }
-}   // namespace ns_BSResource_GetAsyncStream
 
 // @f4 0x141b7d650
 namespace ns_BSResource_Exists {
@@ -1083,7 +1081,6 @@ BSResource_RegisterPrefix_Traverser_ctor_Object* BSResource_RegisterPrefix_Trave
 }   // namespace ns_BSResource_RegisterPrefix_Traverser_ctor
 
 // @f4 0x141b7df20
-namespace ns_BSResource_RegisterPrefix_Traverser_dtor {
 uint64_t BSResource_SDirectory2_HandlePolicy_ReleaseWriter(uint64_t);
 
 extern unsigned char BSResource_RegisterPrefix_Traverser_vftable[];
@@ -1097,7 +1094,6 @@ uint64_t BSResource_RegisterPrefix_Traverser_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSResource_LocationTraverser_vftable);
     return reinterpret_cast<uintptr_t>(BSResource_LocationTraverser_vftable);
 }
-}   // namespace ns_BSResource_RegisterPrefix_Traverser_dtor
 
 // @f4 0x141b7df80
 namespace ns_BSResource_RegisterPrefix_Traverser_ctor_2 {
@@ -4098,7 +4094,6 @@ uint32_t BSTEventSinkBSResource_NameFoundEventPtrArray::Add(BSTEventSinkBSResour
 }   // namespace ns_BSTArray_Add_NameFoundEvent
 
 // @f4 0x141b81460
-namespace ns_BSResource_GlobalPaths_AddPath {
 void BSFixedString_ctor(uint64_t);
 void BSResource_GlobalPaths_MakeName(uint64_t, uint64_t, uint64_t);
 uint64_t IsInSortedArray_BSFixedString_BSTArrayHeapAllocator(uint64_t, uint64_t);
@@ -4120,7 +4115,6 @@ void BSResource_GlobalPaths_AddPath(int64_t self,uint64_t apPath)
   BSFixedString_dtor((uint64_t)(auStackX_8));
   return;
 }
-}   // namespace ns_BSResource_GlobalPaths_AddPath
 
 // @f4 0x141b814c0
 namespace ns_BSTArray_AddUninitialized_NameFoundEvent {
@@ -4766,7 +4760,6 @@ void BSResource_DevNull_DoUnmount()
 }   // namespace ns_BSResource_DevNull_DoUnmount
 
 // @f4 0x141b82030
-namespace ns_BSResource_DevNull_NullStream_DoWrite {
 // A callback that has nothing to give: clears the pointer it is handed in its fourth argument and returns 0.
 // The first three arguments are not read.
 int BSResource_DevNull_NullStream_DoWrite(void* a_unused1, void* a_unused2, void* a_unused3, void** a_out)
@@ -4774,7 +4767,6 @@ int BSResource_DevNull_NullStream_DoWrite(void* a_unused1, void* a_unused2, void
 	*a_out = 0;
 	return 0;
 }
-}   // namespace ns_BSResource_DevNull_NullStream_DoWrite
 
 // @f4 0x141b82150
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource_2 {
@@ -5262,7 +5254,6 @@ void BSResource_Anonymous_namespace_EventSourcesSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSources
 
 // @f4 0x141b829c0
-namespace ns_BSTSingletonSDMBase_KillSDM_ExtensionToDB {
 extern void* BSTSingletonSDMBase_pinstanceS_ExtensionToDB;
 
 void BSTScatterTableBase_dtor_IEntryDB(void* object);
@@ -5276,7 +5267,6 @@ void BSTSingletonSDMBase_KillSDM_ExtensionToDB()
         BSTSingletonSDMBase_pinstanceS_ExtensionToDB = 0;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_ExtensionToDB
 
 // @f4 0x141b829f0
 namespace ns_BSTSingletonSDMBase_KillSDM_GlobalLocations {
@@ -5741,14 +5731,12 @@ void* BSTSingletonSDM_QInstance_GlobalPaths()
 }   // namespace ns_BSTSingletonSDM_QInstance_GlobalPaths
 
 // @f4 0x141b82fa0
-namespace ns_BSTSingletonSDMBase_QInstance_DevNull {
 extern void* BSTSingletonSDMBase_pinstanceS_DevNull;
 
 void* BSTSingletonSDMBase_QInstance_DevNull()
 {
     return BSTSingletonSDMBase_pinstanceS_DevNull;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstance_DevNull
 
 // @f4 0x141b82fb0
 namespace ns_BSTSingletonSDMBase_QInstance_EventSources {
@@ -6205,7 +6193,6 @@ void BSTScatterTableKernel_RemoveAt_IEntryDB(Arg* a, Arg* b, Arg* c, Arg* d, voi
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_IEntryDB
 
 // @f4 0x141b834a0
-namespace ns_BSTScatterTableBase_RemoveAtImpl_IEntryDB {
 uint64_t BSTScatterTableKernel_ConditionalRemoveAt_IEntryDB(uint64_t, uint64_t, uint32_t, uint64_t, uint64_t);
 
 uint64_t BSTScatterTableBase_RemoveAtImpl_IEntryDB(uint64_t self, uint64_t aKey, uint64_t aValue)
@@ -6217,7 +6204,6 @@ uint64_t BSTScatterTableBase_RemoveAtImpl_IEntryDB(uint64_t self, uint64_t aKey,
     const uint64_t callResult1 = BSTScatterTableKernel_ConditionalRemoveAt_IEntryDB(self, value3, value2, aKey, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_IEntryDB
 
 // @f4 0x141b834d0
 namespace ns_BSTArray_RemoveFast_NameFoundEvent {

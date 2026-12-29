@@ -564,7 +564,6 @@ void* NiTArray_scalar_deleting_dtor_NiPick(void** self, uint32_t flags) {
 }   // namespace ns_NiTArray_scalar_deleting_dtor_NiPick
 
 // @f4 0x141bdbe60
-namespace ns_NiTScrapArray_NiPick_Record_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -589,7 +588,6 @@ void* NiTScrapArray_NiPick_Record_scalar_deleting_dtor(void** self, uint32_t fla
     }
     return self;
 }
-}   // namespace ns_NiTScrapArray_NiPick_Record_scalar_deleting_dtor
 
 // @f4 0x141bdbed0
 namespace ns_NiPick_Record_scalar_deleting_dtor {

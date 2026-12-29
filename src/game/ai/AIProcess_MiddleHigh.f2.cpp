@@ -643,7 +643,6 @@ bool Holder::AIProcess_CheckRangeWaypointIdleTimer()
 }   // namespace ns_AIProcess_CheckRangeWaypointIdleTimer
 
 // @f4 0x140e7a670
-namespace ns_AIProcess_UpdateTimers {
 // src: PC_PDB_2019 0x140e7a670 (declaration types; members are read and written at byte offsets)
 
 void AIProcess_UpdateHitReactionTimer(uint8_t*, float);
@@ -714,7 +713,6 @@ void AIProcess_UpdateTimers(uint8_t* self, uint8_t* arActor, float afDelta)
     AIProcess_UpdateMountDismountTimer(self, arActor, afDelta);
     AIProcess_UpdateHitReactionTimer(self, afDelta);
 }
-}   // namespace ns_AIProcess_UpdateTimers
 
 // @f4 0x140e817d0
 namespace ns_AIProcess_ProcessMovementBlocked {

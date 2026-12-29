@@ -65,7 +65,6 @@ BSWin32TaskletGroupData::BSWin32TaskletGroupData() : enabled(true), semaphore(Cr
 }   // namespace ns_BSWin32TaskletGroupData_ctor
 
 // @f4 0x141b6cd20
-namespace ns_BSWin32TaskletGroupData_dtor {
 extern "C" void* BSWin32TaskletGroupData_vftable;
 extern "C" void* BSWin32TaskletGroupData_dtor_data;
 extern "C" void* imp_DeleteCriticalSection;
@@ -84,7 +83,6 @@ extern "C" void BSWin32TaskletGroupData_dtor(void* self)
     reinterpret_cast<void(*)(void*)>(imp_CloseHandle)(*reinterpret_cast<void**>(p + 0x10));
     BSTaskletGroupData_dtor(self);
 }
-}   // namespace ns_BSWin32TaskletGroupData_dtor
 
 // @f4 0x141b6cd70
 namespace ns_BSWin32TaskletGroupData_WaitForCompletion {

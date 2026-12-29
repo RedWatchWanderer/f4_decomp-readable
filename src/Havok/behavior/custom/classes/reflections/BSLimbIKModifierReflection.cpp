@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x141df1790
-namespace ns_finishLoadedObjectBSLimbIKModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSLimbIKModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +12,6 @@ void finishLoadedObjectBSLimbIKModifier(void* apThis)
 	if (apThis)
 		BSLimbIKModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSLimbIKModifier
 
 // @f4 0x141df17b0
 namespace ns_cleanupLoadedObjectBSLimbIKModifier {
@@ -52,7 +50,6 @@ void* getVtableBSLimbIKModifier()
 }   // namespace ns_getVtableBSLimbIKModifier
 
 // @f4 0x142b077f0
-namespace ns_init_BSLimbIKModifierClass {
 extern unsigned char BSLimbIKModifier_Members[];
 extern const char BSLimbIKModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -64,10 +61,8 @@ void init_BSLimbIKModifierClass()
 {
     hkClass_ctor(BSLimbIKModifierClass, "BSLimbIKModifier", hkbModifierClass, 128, 0, 0, 0, 0, BSLimbIKModifier_Members, 9, BSLimbIKModifier_Default, 0, 0, 0);
 }
-}   // namespace ns_init_BSLimbIKModifierClass
 
 // @f4 0x142b07860
-namespace ns_init_BSLimbIKModifierTypeInfo {
 extern const void* BSLimbIKModifierTypeInfo;
 extern const void* BSLimbIKModifierTypeInfo_m_scopedName;
 extern void (*BSLimbIKModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -90,4 +85,3 @@ void init_BSLimbIKModifierTypeInfo()
 	BSLimbIKModifierTypeInfo_m_vtable = pResult;
 	BSLimbIKModifierTypeInfo_m_size = 0x80;
 }
-}   // namespace ns_init_BSLimbIKModifierTypeInfo

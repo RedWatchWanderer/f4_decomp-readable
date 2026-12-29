@@ -747,7 +747,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BSScriptNativeFunction()
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptNativeFunction
 
 // @f4 0x142b47f90
-namespace ns_init_sNativeFilenameC {
 extern FixedString sNativeFilenameC;
 
 void BSFixedString_ctor_char(FixedString* string, const char* text);
@@ -760,7 +759,6 @@ void init_sNativeFilenameC()
     BSFixedString_ctor_char(&sNativeFilenameC, "<native>");
     atexit_atonexit(atexit_sNativeFilenameC);
 }
-}   // namespace ns_init_sNativeFilenameC
 
 // @f4 0x142b47fc0
 namespace ns_init_sNativeParam10NameC {
@@ -882,7 +880,6 @@ void InitializeParam5FixedString()
 }   // namespace ns_init_sNativeParam5NameC
 
 // @f4 0x142b48110
-namespace ns_init_sNativeParam6NameC {
 class BSFixedString;
 
 extern BSFixedString sNativeParam6NameC;
@@ -896,7 +893,6 @@ void InitializeParam6FixedString()
     BSFixedString_ctor_char(&sNativeParam6NameC, "param6");
     atexit_atonexit(atexit_sNativeParam6NameC);
 }
-}   // namespace ns_init_sNativeParam6NameC
 
 // @f4 0x142b48140
 namespace ns_init_sNativeParam7NameC {
@@ -1007,14 +1003,12 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptNativeFunction() { BSFix
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptNativeFunction
 
 // @f4 0x142c07620
-namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptNativeFunction {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sEmptyStateNameC_BSScriptNativeFunction;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptNativeFunction() { BSFixedString_dtor(&sEmptyStateNameC_BSScriptNativeFunction); }
-}   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptNativeFunction
 
 // @f4 0x142c07630
 namespace ns_atexit_sNativeFilenameC {
@@ -1087,14 +1081,12 @@ void atexit_sNativeParam4NameC() { BSFixedString_dtor(&sNativeParam4NameC); }
 }   // namespace ns_atexit_sNativeParam4NameC
 
 // @f4 0x142c076a0
-namespace ns_atexit_sNativeParam5NameC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sNativeParam5NameC;
 void BSFixedString_dtor(void *object);
 
 void atexit_sNativeParam5NameC() { BSFixedString_dtor(&sNativeParam5NameC); }
-}   // namespace ns_atexit_sNativeParam5NameC
 
 // @f4 0x142c076b0
 namespace ns_atexit_sNativeParam6NameC {

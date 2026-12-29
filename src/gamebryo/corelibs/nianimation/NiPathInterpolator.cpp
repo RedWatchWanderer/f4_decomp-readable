@@ -783,7 +783,6 @@ Interpolator* NiPathInterpolator_CreateObject()
 }   // namespace ns_NiPathInterpolator_CreateObject
 
 // @f4 0x141c21a00
-namespace ns_NiPathInterpolator_ctor {
 extern unsigned char NiPathInterpolator_vftable[];
 extern unsigned char NiInterpolator_INVALID_POINT3[];
 extern unsigned char NiInterpolator_INVALID_POINT3_y[];
@@ -867,7 +866,6 @@ __int64 NiPathInterpolator_ctor(__int64 self, __int64 pkPathData, __int64 pkPctD
     v1032 = (__int64)(v1006);
     return (__int64)(v1032);
 }
-}   // namespace ns_NiPathInterpolator_ctor
 
 // @f4 0x141c21b00
 namespace ns_NiPathInterpolator_dtor {
@@ -943,14 +941,12 @@ void NiPathInterpolator_Destroy(NiPathInterpolator* self)
 }   // namespace ns_NiPathInterpolator_dtor
 
 // @f4 0x141c21dd0
-namespace ns_NiPathInterpolator_IsTransformValueSupported {
 class NiPathInterpolator;
 
 bool NiPathInterpolator_IsTransformValueSupported(const NiPathInterpolator*)
 {
     return true;
 }
-}   // namespace ns_NiPathInterpolator_IsTransformValueSupported
 
 // @f4 0x141c21f70
 namespace ns_NiPathInterpolator_ReplacePctKeys {
@@ -1081,14 +1077,12 @@ float NiPathInterpolator::GetTotalPathLength() const
 }   // namespace ns_NiPathInterpolator_GetTotalPathLength
 
 // @f4 0x141c22160
-namespace ns_NiPathInterpolator_GetKeyChannelCount {
 class NiPathInterpolator;
 
 unsigned int NiPathInterpolator_GetKeyChannelCount(const NiPathInterpolator*)
 {
     return 2u;
 }
-}   // namespace ns_NiPathInterpolator_GetKeyChannelCount
 
 // @f4 0x141c22170
 namespace ns_NiPathInterpolator_GetKeyCount {
@@ -1358,14 +1352,12 @@ uint8_t NiPathInterpolator::NiPathInterpolator_GetKeyStride(uint16_t channel) co
 }   // namespace ns_NiPathInterpolator_GetKeyStride
 
 // @f4 0x141c22250
-namespace ns_NiPathInterpolator_GetChannelPosed {
 class NiPathInterpolator;
 
 bool NiPathInterpolator_GetChannelPosed(const NiPathInterpolator*)
 {
     return false;
 }
-}   // namespace ns_NiPathInterpolator_GetChannelPosed
 
 // @f4 0x141c22260
 namespace ns_NiPathInterpolator_GuaranteeTimeRange {
@@ -1603,13 +1595,10 @@ void NiPathInterpolator_SetConstantVelocityData(Self* self)
 }   // namespace ns_NiPathInterpolator_SetConstantVelocityData
 
 // @f4 0x141c23490
-namespace ns_NiPathInterpolator_GetActiveTimeRangeImpl {
 void* NiKeyBasedInterpolator_GetChannelTimeRange(void* a, uint16_t b, float* c, float* d);
 void* NiPathInterpolator_GetActiveTimeRangeImpl(void* a, float* b, float* c) { return NiKeyBasedInterpolator_GetChannelTimeRange(a, 1, b, c); }
-}   // namespace ns_NiPathInterpolator_GetActiveTimeRangeImpl
 
 // @f4 0x141c234b0
-namespace ns_CreateNS_NiPathInterpolator_Create {
 void NiPathInterpolator_CreateObject();
 
 void CreateNS_NiPathInterpolator_Create(void)
@@ -1617,7 +1606,6 @@ void CreateNS_NiPathInterpolator_Create(void)
     NiPathInterpolator_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPathInterpolator_Create
 
 // @f4 0x141c234c0
 namespace ns_NiBinaryStreamLoad_short {
@@ -2000,7 +1988,6 @@ RefCell42a* NiPointer_NiPosData_operator_assign_NiPathInterpolator(RefCell42a* s
 }   // namespace ns_NiPointer_NiPosData_operator_assign_NiPathInterpolator
 
 // @f4 0x141c23790
-namespace ns_NiPathInterpolator_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -2020,10 +2007,8 @@ void* NiPathInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiPathInterpolator_scalar_deleting_dtor
 
 // @f4 0x141c237f0
-namespace ns_NiPosData_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -2043,7 +2028,6 @@ void* NiPosData_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiPosData_scalar_deleting_dtor
 
 // @f4 0x141c23a50
 namespace ns_NiPathInterpolator_GetRTTI {
@@ -2094,13 +2078,11 @@ float NiPathInterpolator_GetSmoothing(Self* self)
 }   // namespace ns_NiPathInterpolator_GetSmoothing
 
 // @f4 0x141c23a80
-namespace ns_NiAnimationKey_GetTime {
 // Returns the float stored at the start of the given object.
 float NiAnimationKey_GetTime(const float* value)
 {
     return *value;
 }
-}   // namespace ns_NiAnimationKey_GetTime
 
 // @f4 0x141c23a90
 namespace ns_NiQuatTransform_MakeInvalid {
@@ -2211,7 +2193,6 @@ void NiPathInterpolator_SetBankDir(Object* object, uint32_t value)
 }   // namespace ns_NiPathInterpolator_SetBankDir
 
 // @f4 0x141c23b20
-namespace ns_NiTFlags_unsigned_short_NiPathInterpolator_SetBit {
 void NiTFlags_unsigned_short_NiPathInterpolator_SetBit(uint16_t* value, bool enable, uint16_t mask)
 {
     if (enable)
@@ -2219,7 +2200,6 @@ void NiTFlags_unsigned_short_NiPathInterpolator_SetBit(uint16_t* value, bool ena
     else
         *value &= ~mask;
 }
-}   // namespace ns_NiTFlags_unsigned_short_NiPathInterpolator_SetBit
 
 // @f4 0x141c23b40
 namespace ns_NiPathInterpolator_SetBit {
@@ -2293,7 +2273,6 @@ void NiPathInterpolator_SetConstVelocity(Self* self, bool bConstVelocity)
 }   // namespace ns_NiPathInterpolator_SetConstVelocity
 
 // @f4 0x141c23cb0
-namespace ns_NiPathInterpolator_Update {
 void NiInterpolator_Update();
 
 void NiPathInterpolator_Update(void)
@@ -2301,10 +2280,8 @@ void NiPathInterpolator_Update(void)
     NiInterpolator_Update();
     return;
 }
-}   // namespace ns_NiPathInterpolator_Update
 
 // @f4 0x141c23cc0
-namespace ns_NiPathInterpolator_Update_NiColorA {
 void NiInterpolator_Update_NiColorA();
 
 void NiPathInterpolator_Update_NiColorA(void)
@@ -2312,10 +2289,8 @@ void NiPathInterpolator_Update_NiColorA(void)
     NiInterpolator_Update_NiColorA();
     return;
 }
-}   // namespace ns_NiPathInterpolator_Update_NiColorA
 
 // @f4 0x141c23cd0
-namespace ns_NiPathInterpolator_Update_NiPoint3 {
 void NiInterpolator_Update_NiPoint3();
 
 void NiPathInterpolator_Update_NiPoint3(void)
@@ -2323,10 +2298,8 @@ void NiPathInterpolator_Update_NiPoint3(void)
     NiInterpolator_Update_NiPoint3();
     return;
 }
-}   // namespace ns_NiPathInterpolator_Update_NiPoint3
 
 // @f4 0x141c23ce0
-namespace ns_NiPathInterpolator_Update_NiQuaternion {
 void NiInterpolator_Update_NiQuaternion();
 
 void NiPathInterpolator_Update_NiQuaternion(void)
@@ -2334,10 +2307,8 @@ void NiPathInterpolator_Update_NiQuaternion(void)
     NiInterpolator_Update_NiQuaternion();
     return;
 }
-}   // namespace ns_NiPathInterpolator_Update_NiQuaternion
 
 // @f4 0x141c23cf0
-namespace ns_NiPathInterpolator_Update_bool {
 void NiInterpolator_Update_bool();
 
 void NiPathInterpolator_Update_bool(void)
@@ -2345,10 +2316,8 @@ void NiPathInterpolator_Update_bool(void)
     NiInterpolator_Update_bool();
     return;
 }
-}   // namespace ns_NiPathInterpolator_Update_bool
 
 // @f4 0x142af0b30
-namespace ns_init_NiPathInterpolator_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPathInterpolator_ms_RTTI;
@@ -2360,4 +2329,3 @@ void init_NiPathInterpolator_ms_RTTI()
 {
     NiRTTI_ctor(&NiPathInterpolator_ms_RTTI, "NiPathInterpolator", &NiKeyBasedInterpolator_ms_RTTI);
 }
-}   // namespace ns_init_NiPathInterpolator_ms_RTTI

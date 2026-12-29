@@ -15,14 +15,12 @@ void* hkbStateMachine_staticClass()
 }   // namespace ns_hkbStateMachine_staticClass
 
 // @f4 0x141de71b0
-namespace ns_hkbStateMachine_TimeInterval_staticClass {
 extern unsigned char hkbStateMachineTimeIntervalClass[];
 
 void* hkbStateMachine_TimeInterval_staticClass()
 {
     return hkbStateMachineTimeIntervalClass;
 }
-}   // namespace ns_hkbStateMachine_TimeInterval_staticClass
 
 // @f4 0x141de71c0
 namespace ns_hkbStateMachine_TransitionInfo_staticClass {
@@ -35,14 +33,12 @@ void* hkbStateMachine_TransitionInfo_staticClass()
 }   // namespace ns_hkbStateMachine_TransitionInfo_staticClass
 
 // @f4 0x141de71d0
-namespace ns_hkbStateMachine_TransitionInfoReference_staticClass {
 extern unsigned char hkbStateMachineTransitionInfoReferenceClass[];
 
 void* hkbStateMachine_TransitionInfoReference_staticClass()
 {
     return hkbStateMachineTransitionInfoReferenceClass;
 }
-}   // namespace ns_hkbStateMachine_TransitionInfoReference_staticClass
 
 // @f4 0x141de71e0
 namespace ns_hkbStateMachine_ActiveTransitionInfo_staticClass {
@@ -55,14 +51,12 @@ void* hkbStateMachine_ActiveTransitionInfo_staticClass()
 }   // namespace ns_hkbStateMachine_ActiveTransitionInfo_staticClass
 
 // @f4 0x141de71f0
-namespace ns_hkbStateMachine_ProspectiveTransitionInfo_staticClass {
 extern unsigned char hkbStateMachineProspectiveTransitionInfoClass[];
 
 void* hkbStateMachine_ProspectiveTransitionInfo_staticClass()
 {
     return hkbStateMachineProspectiveTransitionInfoClass;
 }
-}   // namespace ns_hkbStateMachine_ProspectiveTransitionInfo_staticClass
 
 // @f4 0x141de7200
 namespace ns_hkbStateMachine_TransitionInfoArray_staticClass {
@@ -75,14 +69,12 @@ void* hkbStateMachine_TransitionInfoArray_staticClass()
 }   // namespace ns_hkbStateMachine_TransitionInfoArray_staticClass
 
 // @f4 0x141de7210
-namespace ns_hkbStateMachine_EventPropertyArray_staticClass {
 extern unsigned char hkbStateMachineEventPropertyArrayClass[];
 
 void* hkbStateMachine_EventPropertyArray_staticClass()
 {
     return hkbStateMachineEventPropertyArrayClass;
 }
-}   // namespace ns_hkbStateMachine_EventPropertyArray_staticClass
 
 // @f4 0x141de7220
 namespace ns_hkbStateMachine_StateInfo_staticClass {
@@ -95,14 +87,12 @@ void* hkbStateMachine_StateInfo_staticClass()
 }   // namespace ns_hkbStateMachine_StateInfo_staticClass
 
 // @f4 0x141de7230
-namespace ns_hkbStateMachine_NestedStateMachineData_staticClass {
 extern unsigned char hkbStateMachineNestedStateMachineDataClass[];
 
 void* hkbStateMachine_NestedStateMachineData_staticClass()
 {
     return hkbStateMachineNestedStateMachineDataClass;
 }
-}   // namespace ns_hkbStateMachine_NestedStateMachineData_staticClass
 
 // @f4 0x141de7240
 namespace ns_hkbStateMachine_DelayedTransitionInfo_staticClass {
@@ -115,11 +105,9 @@ void* hkbStateMachine_DelayedTransitionInfo_staticClass()
 }   // namespace ns_hkbStateMachine_DelayedTransitionInfo_staticClass
 
 // @f4 0x141de7250
-namespace ns_cleanupLoadedObjecthkbStateMachineTimeInterval {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbStateMachineTimeInterval() {
 }
-}   // namespace ns_cleanupLoadedObjecthkbStateMachineTimeInterval
 
 // @f4 0x141de7260
 namespace ns_cleanupLoadedObjecthkbStateMachineTransitionInfo {
@@ -129,11 +117,9 @@ void cleanupLoadedObjecthkbStateMachineTransitionInfo() {
 }   // namespace ns_cleanupLoadedObjecthkbStateMachineTransitionInfo
 
 // @f4 0x141de7270
-namespace ns_finishLoadedObjecthkbStateMachineTransitionInfoReference {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbStateMachineTransitionInfoReference() {
 }
-}   // namespace ns_finishLoadedObjecthkbStateMachineTransitionInfoReference
 
 // @f4 0x141de7280
 namespace ns_cleanupLoadedObjecthkbStateMachineTransitionInfoReference {
@@ -143,11 +129,9 @@ void cleanupLoadedObjecthkbStateMachineTransitionInfoReference() {
 }   // namespace ns_cleanupLoadedObjecthkbStateMachineTransitionInfoReference
 
 // @f4 0x141de7290
-namespace ns_finishLoadedObjecthkbStateMachineActiveTransitionInfo {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbStateMachineActiveTransitionInfo() {
 }
-}   // namespace ns_finishLoadedObjecthkbStateMachineActiveTransitionInfo
 
 // @f4 0x141de72a0
 namespace ns_cleanupLoadedObjecthkbStateMachineActiveTransitionInfo {
@@ -161,11 +145,9 @@ void cleanupLoadedObjecthkbStateMachineActiveTransitionInfo(void)
 }   // namespace ns_cleanupLoadedObjecthkbStateMachineActiveTransitionInfo
 
 // @f4 0x141de72b0
-namespace ns_finishLoadedObjecthkbStateMachineProspectiveTransitionInfo {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbStateMachineProspectiveTransitionInfo() {
 }
-}   // namespace ns_finishLoadedObjecthkbStateMachineProspectiveTransitionInfo
 
 // @f4 0x141de72c0
 namespace ns_cleanupLoadedObjecthkbStateMachineProspectiveTransitionInfo {
@@ -215,7 +197,6 @@ void* getVtablehkbStateMachineTransitionInfoArray()
 }   // namespace ns_getVtablehkbStateMachineTransitionInfoArray
 
 // @f4 0x141de7320
-namespace ns_finishLoadedObjecthkbStateMachineEventPropertyArray {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
 extern uint8_t hkbStateMachine_EventPropertyArray_vftable;
@@ -227,7 +208,6 @@ void finishLoadedObjecthkbStateMachineEventPropertyArray(void* p)
         *(void**)p = &hkbStateMachine_EventPropertyArray_vftable;
     }
 }
-}   // namespace ns_finishLoadedObjecthkbStateMachineEventPropertyArray
 
 // @f4 0x141de7340
 namespace ns_cleanupLoadedObjecthkbStateMachineEventPropertyArray {
@@ -309,11 +289,9 @@ void* getVtablehkbStateMachineStateInfo()
 }   // namespace ns_getVtablehkbStateMachineStateInfo
 
 // @f4 0x141de7400
-namespace ns_cleanupLoadedObjecthkbStateMachineNestedStateMachineData {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbStateMachineNestedStateMachineData() {
 }
-}   // namespace ns_cleanupLoadedObjecthkbStateMachineNestedStateMachineData
 
 // @f4 0x141de7410
 namespace ns_finishLoadedObjecthkbStateMachineDelayedTransitionInfo {
@@ -323,11 +301,9 @@ void finishLoadedObjecthkbStateMachineDelayedTransitionInfo() {
 }   // namespace ns_finishLoadedObjecthkbStateMachineDelayedTransitionInfo
 
 // @f4 0x141de7420
-namespace ns_cleanupLoadedObjecthkbStateMachineDelayedTransitionInfo {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbStateMachineDelayedTransitionInfo() {
 }
-}   // namespace ns_cleanupLoadedObjecthkbStateMachineDelayedTransitionInfo
 
 // @f4 0x141de7430
 namespace ns_finishLoadedObjecthkbStateMachine {
@@ -357,7 +333,6 @@ void cleanupLoadedObjecthkbStateMachine(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbStateMachine
 
 // @f4 0x141de7460
-namespace ns_getVtablehkbStateMachine {
 void hkbStateMachine_ctor_hkFinishLoadedObjectFlag(void* pObject, int flag);
 
 void* getVtablehkbStateMachine()
@@ -366,7 +341,6 @@ void* getVtablehkbStateMachine()
     hkbStateMachine_ctor_hkFinishLoadedObjectFlag(object, 0);
     return *(void**)object;
 }
-}   // namespace ns_getVtablehkbStateMachine
 
 // @f4 0x141de7520
 namespace ns_hkbStateMachine_StateInfo_ctor_hkFinishLoadedObjectFlag {
@@ -385,7 +359,6 @@ uint64_t * hkbStateMachine_StateInfo_ctor(uint64_t *self)
 }   // namespace ns_hkbStateMachine_StateInfo_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x142aff4e0
-namespace ns_init_hkbStateMachine_Members {
 extern uint64_t hkbStateMachineStartStateModeEnum;
 extern uint64_t hkbStateMachineStateMachineSelfTransitionModeEnum;
 extern uint64_t hkbStateMachine_Members_11_m_enum;
@@ -397,7 +370,6 @@ void init_hkbStateMachine_Members()
     hkbStateMachine_Members_11_m_enum = hkbStateMachineStartStateModeEnum;
     hkbStateMachine_Members_12_m_enum = hkbStateMachineStateMachineSelfTransitionModeEnum;
 }
-}   // namespace ns_init_hkbStateMachine_Members
 
 // @f4 0x142aff500
 namespace ns_init_hkbStateMachineActiveTransitionInfoClass {
@@ -413,7 +385,6 @@ void init_hkbStateMachineActiveTransitionInfoClass()
 }   // namespace ns_init_hkbStateMachineActiveTransitionInfoClass
 
 // @f4 0x142aff570
-namespace ns_init_hkbStateMachineClass {
 extern unsigned char hkbStateMachine_Default[];
 extern unsigned char hkbStateMachineEnums[];
 extern unsigned char hkbStateMachine_Members[];
@@ -426,7 +397,6 @@ void init_hkbStateMachineClass()
 {
     hkClass_ctor(hkbStateMachineClass, "hkbStateMachine", hkbGeneratorClass, 328, 0, 0, hkbStateMachineEnums, 2, hkbStateMachine_Members, 29, hkbStateMachine_Default, 0, 0, 5);
 }
-}   // namespace ns_init_hkbStateMachineClass
 
 // @f4 0x142aff5f0
 namespace ns_init_hkbStateMachineDelayedTransitionInfoClass {
@@ -442,7 +412,6 @@ void init_hkbStateMachineDelayedTransitionInfoClass()
 }   // namespace ns_init_hkbStateMachineDelayedTransitionInfoClass
 
 // @f4 0x142aff660
-namespace ns_init_hkbStateMachineEventPropertyArrayClass {
 extern unsigned char hkbStateMachine_EventPropertyArrayClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbStateMachineEventPropertyArrayClass[];
@@ -453,7 +422,6 @@ void init_hkbStateMachineEventPropertyArrayClass()
 {
     hkClass_ctor(hkbStateMachineEventPropertyArrayClass, "hkbStateMachineEventPropertyArray", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkbStateMachine_EventPropertyArrayClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbStateMachineEventPropertyArrayClass
 
 // @f4 0x142aff6d0
 namespace ns_init_hkbStateMachineEventPropertyArrayTypeInfo {
@@ -480,7 +448,6 @@ void init_hkbStateMachineEventPropertyArrayTypeInfo()
 }   // namespace ns_init_hkbStateMachineEventPropertyArrayTypeInfo
 
 // @f4 0x142aff730
-namespace ns_init_hkbStateMachineNestedStateMachineDataClass {
 extern unsigned char hkbStateMachine_NestedStateMachineDataClass_Members[];
 extern unsigned char hkbStateMachineNestedStateMachineDataClass[];
 
@@ -490,7 +457,6 @@ void init_hkbStateMachineNestedStateMachineDataClass()
 {
     hkClass_ctor(hkbStateMachineNestedStateMachineDataClass, "hkbStateMachineNestedStateMachineData", 0, 16, 0, 0, 0, 0, hkbStateMachine_NestedStateMachineDataClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbStateMachineNestedStateMachineDataClass
 
 // @f4 0x142aff790
 namespace ns_init_hkbStateMachineProspectiveTransitionInfoClass {
@@ -517,7 +483,6 @@ void InitHkbStateMachineProspectiveTransitionInfoClass()
 }   // namespace ns_init_hkbStateMachineProspectiveTransitionInfoClass
 
 // @f4 0x142aff800
-namespace ns_init_hkbStateMachineStateInfoClass {
 extern unsigned char hkbStateMachine_StateInfo_Members[];
 extern unsigned char hkbStateMachineStateInfo_Default[];
 extern unsigned char hkbBindableClass[];
@@ -529,7 +494,6 @@ void init_hkbStateMachineStateInfoClass()
 {
     hkClass_ctor(hkbStateMachineStateInfoClass, "hkbStateMachineStateInfo", hkbBindableClass, 120, 0, 0, 0, 0, hkbStateMachine_StateInfo_Members, 10, hkbStateMachineStateInfo_Default, 0, 0, 4);
 }
-}   // namespace ns_init_hkbStateMachineStateInfoClass
 
 // @f4 0x142aff870
 namespace ns_init_hkbStateMachineStateInfoTypeInfo {
@@ -558,7 +522,6 @@ void init_hkbStateMachineStateInfoTypeInfo()
 }   // namespace ns_init_hkbStateMachineStateInfoTypeInfo
 
 // @f4 0x142aff8d0
-namespace ns_init_hkbStateMachineTimeIntervalClass {
 extern unsigned char hkbStateMachine_TimeIntervalClass_Members[];
 extern unsigned char hkbStateMachineTimeIntervalClass[];
 
@@ -568,7 +531,6 @@ void init_hkbStateMachineTimeIntervalClass()
 {
     hkClass_ctor(hkbStateMachineTimeIntervalClass, "hkbStateMachineTimeInterval", 0, 16, 0, 0, 0, 0, hkbStateMachine_TimeIntervalClass_Members, 4, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbStateMachineTimeIntervalClass
 
 // @f4 0x142aff930
 namespace ns_init_hkbStateMachineTransitionInfoArrayClass {
@@ -585,7 +547,6 @@ void init_hkbStateMachineTransitionInfoArrayClass()
 }   // namespace ns_init_hkbStateMachineTransitionInfoArrayClass
 
 // @f4 0x142aff9a0
-namespace ns_init_hkbStateMachineTransitionInfoArrayTypeInfo {
 extern uint64_t hkbStateMachineTransitionInfoArrayTypeInfo_m_size;
 extern const char* hkbStateMachineTransitionInfoArrayTypeInfo;
 extern void* hkbStateMachineTransitionInfoArrayTypeInfo_m_vtable;
@@ -608,7 +569,6 @@ void init_hkbStateMachineTransitionInfoArrayTypeInfo()
     hkbStateMachineTransitionInfoArrayTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbStateMachineTransitionInfoArray;
     hkbStateMachineTransitionInfoArrayTypeInfo_m_vtable = parent;
 }
-}   // namespace ns_init_hkbStateMachineTransitionInfoArrayTypeInfo
 
 // @f4 0x142affa00
 namespace ns_init_hkbStateMachineTransitionInfoClass {
@@ -625,7 +585,6 @@ void init_hkbStateMachineTransitionInfoClass()
 }   // namespace ns_init_hkbStateMachineTransitionInfoClass
 
 // @f4 0x142affa70
-namespace ns_init_hkbStateMachineTransitionInfoReferenceClass {
 extern const char hkbStateMachine_TransitionInfoReferenceClass_Members[];
 extern unsigned char hkbStateMachineTransitionInfoReferenceClass[];
 
@@ -635,7 +594,6 @@ void init_hkbStateMachineTransitionInfoReferenceClass()
 {
     hkClass_ctor(hkbStateMachineTransitionInfoReferenceClass, "hkbStateMachineTransitionInfoReference", 0, 6, 0, 0, 0, 0, hkbStateMachine_TransitionInfoReferenceClass_Members, 3, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkbStateMachineTransitionInfoReferenceClass
 
 // @f4 0x142affae0
 namespace ns_init_hkbStateMachineTypeInfo {
@@ -662,9 +620,7 @@ void init_hkbStateMachineTypeInfo()
 }   // namespace ns_init_hkbStateMachineTypeInfo
 
 // @f4 0x142affb40
-namespace ns_init_hkbStateMachine_TransitionInfoClass_Members {
 extern uint64_t hkbStateMachineTransitionInfoTransitionFlagsEnum;
 extern uint64_t hkbStateMachine_TransitionInfoClass_Members_9_m_enum;
 
 void init_hkbStateMachine_TransitionInfoClass_Members() { hkbStateMachine_TransitionInfoClass_Members_9_m_enum = hkbStateMachineTransitionInfoTransitionFlagsEnum; }
-}   // namespace ns_init_hkbStateMachine_TransitionInfoClass_Members

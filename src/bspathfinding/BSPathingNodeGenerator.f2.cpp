@@ -8,7 +8,6 @@
 #include "shared/FindMatchingEdgeFunctorUseHandles.h"
 
 // @f4 0x142557be0
-namespace ns_GroundPathRayValidator_ValidateCastResult {
 struct GroundPathRayValidator;
 
 extern const float real_43340000;  // the height tolerance
@@ -19,7 +18,6 @@ bool GroundPathRayValidator_ValidateCastResult(GroundPathRayValidator* object, c
 {
     return !(fabsf(*reinterpret_cast<const float*>(end + 0x20) - *reinterpret_cast<const float*>(start + 0xC)) >= real_43340000);
 }
-}   // namespace ns_GroundPathRayValidator_ValidateCastResult
 
 // @f4 0x142557f50
 namespace ns_PathSmootherAddNodeForWaterPath_operator_call {

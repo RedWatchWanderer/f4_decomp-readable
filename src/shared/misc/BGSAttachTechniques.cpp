@@ -1551,7 +1551,6 @@ int BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor(TraversalNode* node, T
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor
 
 // @f4 0x1401733a0
-namespace ns_BSVisit_TraverseScenegraphAVObjects_EmitterVisitor {
 struct TraversalVisitor;
 
 int BGSParticleArrayAttach_EmitterVisitor_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -1578,7 +1577,6 @@ int BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(TraversalNode* node, Trav
     }
     return result;
 }
-}   // namespace ns_BSVisit_TraverseScenegraphAVObjects_EmitterVisitor
 
 // @f4 0x140173470
 namespace ns_BSTArray_BSPSysArrayEmitter_BSTArrayHeapAllocator_ctor {
@@ -3129,7 +3127,6 @@ void BSTScatterTableHeapAllocator_Deallocate_NiAVObject_BSTArray(void*, void* bl
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiAVObject_BSTArray
 
 // @f4 0x140174d90
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSAttachTechniques {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3145,7 +3142,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BSAttachTechniques(void*, void* blo
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSAttachTechniques
 
 // @f4 0x140174e10
 namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_DestructItems {
@@ -4123,12 +4119,10 @@ void BGSParticleArrayAttach::CollectEmitterPolicy::Reset()
 }   // namespace ns_BGSParticleArrayAttach_CollectEmitterPolicy_Reset
 
 // @f4 0x140175e70
-namespace ns_BGSParticleArrayAttach_EmitterPolicy_Reset {
 // Does nothing (an empty override or callback).
 void BGSParticleArrayAttach_EmitterPolicy_Reset()
 {
 }
-}   // namespace ns_BGSParticleArrayAttach_EmitterPolicy_Reset
 
 // @f4 0x140175e80
 namespace ns_BSTHashMapBase_SetAt_NiPointer {
@@ -4494,7 +4488,6 @@ void init_DEG_1_BGSAttachTechniques()
 }   // namespace ns_init_DEG_1_BGSAttachTechniques
 
 // @f4 0x1429ad510
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAttachTechniques {
 extern unsigned char EmptyIdentifierSC_BGSAttachTechniques[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4502,7 +4495,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAttachTechniques()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSAttachTechniques, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAttachTechniques
 
 // @f4 0x1429ad520
 namespace ns_init_BGSAttachTechniquesUtil_attachTag {
@@ -4599,7 +4591,6 @@ void init_bhkConvert_vBS2HkScaleSC_BGSAttachTechniques()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSAttachTechniques
 
 // @f4 0x1429ad630
-namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSAttachTechniques {
 extern "C" float fHk2BSScaleSC_BGSAttachTechniques;
 extern "C" float vHk2BSScaleSC_BGSAttachTechniques;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSAttachTechniques;
@@ -4613,7 +4604,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSAttachTechniques()
     vHk2BSScaleSC_m128_f32_1_BGSAttachTechniques = v;
     vHk2BSScaleSC_m128_f32_2_BGSAttachTechniques = v;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSAttachTechniques
 
 // @f4 0x142b586e0
 namespace ns_atexit_BGSParticleArrayAttach_ExcludeListA {
@@ -4753,14 +4743,12 @@ void atexit_BGSNamedNodeAttach_Instantiate_tag() { BSFixedString_dtor(&tag_BGSAt
 }   // namespace ns_atexit_BGSNamedNodeAttach_Instantiate_tag
 
 // @f4 0x142b58820
-namespace ns_atexit_BGSParticleArrayAttach_Instantiate_tag {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char tag_BGSAttachTechniques;
 void BSFixedString_dtor(void *object);
 
 void atexit_BGSParticleArrayAttach_Instantiate_tag() { BSFixedString_dtor(&tag_BGSAttachTechniques); }
-}   // namespace ns_atexit_BGSParticleArrayAttach_Instantiate_tag
 
 // @f4 0x142b58830
 namespace ns_atexit_BGSHavokGeometryAttach_Instantiate_technique {

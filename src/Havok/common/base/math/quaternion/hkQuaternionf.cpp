@@ -193,7 +193,6 @@ __m128 hkMath_quadSin_hkQuaternionf(const __m128* input)
 }   // namespace ns_hkMath_quadSin_hkQuaternionf
 
 // @f4 0x1416998d0
-namespace ns_hkMath_quadCos_hkQuaternionf {
 extern __m128 hkMath_hkSse_signMask;
 extern __m128 hkMath_hkSse_fourOverPi;
 extern __m128 hkMath_hkSse_DP1;
@@ -250,7 +249,6 @@ __m128 hkMath_quadCos_hkQuaternionf(__m128 value)
     result = _mm_min_ps(result, hkMath_hkSse_floatOne);
     return _mm_xor_ps(result, _mm_castsi128_ps(sign));
 }
-}   // namespace ns_hkMath_quadCos_hkQuaternionf
 
 // @f4 0x141699a00
 namespace ns_hkMath_quadSinCos_hkQuaternionf {

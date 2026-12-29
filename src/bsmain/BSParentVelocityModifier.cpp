@@ -135,7 +135,6 @@ void BSParentVelocityModifier_LinkObject(void)
 }   // namespace ns_BSParentVelocityModifier_LinkObject
 
 // @f4 0x141cfbfd0
-namespace ns_BSParentVelocityModifier_RegisterStreamables {
 void NiPSysModifier_RegisterStreamables();
 
 void BSParentVelocityModifier_RegisterStreamables(void)
@@ -143,7 +142,6 @@ void BSParentVelocityModifier_RegisterStreamables(void)
     NiPSysModifier_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSParentVelocityModifier_RegisterStreamables
 
 // @f4 0x141cfbfe0
 namespace ns_BSParentVelocityModifier_SaveBinary {
@@ -417,7 +415,6 @@ void BSParentVelocityModifier::HandleReset()
 }   // namespace ns_BSParentVelocityModifier_HandleReset
 
 // @f4 0x141cfc540
-namespace ns_CreateNS_BSParentVelocityModifier_Create {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -435,7 +432,6 @@ void CreateNS_BSParentVelocityModifier_Create()
         BSParentVelocityModifier_ctor(result);
     }
 }
-}   // namespace ns_CreateNS_BSParentVelocityModifier_Create
 
 // @f4 0x141cfc5a0
 namespace ns_BSParentVelocityModifier_scalar_deleting_dtor {
@@ -478,14 +474,12 @@ const NiRTTI* BSParentVelocityModifier::GetRTTI() const
 }   // namespace ns_BSParentVelocityModifier_GetRTTI
 
 // @f4 0x141cfc610
-namespace ns_BSParentVelocityModifier_SetPercentage {
 // movss dword ptr [rcx + 0x38], xmm1. // src: reasoned name
 
 void BSParentVelocityModifier_SetPercentage(void* self, float afDamping)
 {
     ((fields::BSParentVelocityModifier *)self)->fDamping = afDamping;
 }
-}   // namespace ns_BSParentVelocityModifier_SetPercentage
 
 // @f4 0x142af58a0
 namespace ns_init_BSParentVelocityModifier_ms_RTTI {

@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142af3880
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysInitialRotAngleCtlr {
 // Reciprocal of the square root of a stored scale, cached back to a global.
 // src: reasoned name - reads two globals, stores 1/sqrt(scale) into ISQRT_ADDITIVE_CONSTANT_NiPSysInitialRotAngleCtlr.
 extern float real_3f758559;
@@ -15,10 +14,8 @@ void ComputeInverseSquareRoot()
 {
     ISQRT_ADDITIVE_CONSTANT_NiPSysInitialRotAngleCtlr = real_3f800a31 / sqrtf(real_3f758559);
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysInitialRotAngleCtlr
 
 // @f4 0x142af38a0
-namespace ns_init_ISQRT_FACTOR_NiPSysInitialRotAngleCtlr {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -36,4 +33,3 @@ void init_ISQRT_FACTOR_NiPSysInitialRotAngleCtlr()
 
     ISQRT_FACTOR_NiPSysInitialRotAngleCtlr = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysInitialRotAngleCtlr

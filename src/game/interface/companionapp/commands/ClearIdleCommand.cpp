@@ -61,7 +61,6 @@ void ClearIdleCommand_DoExecute(Object* apThis)
 }   // namespace ns_ClearIdleCommand_DoExecute
 
 // @f4 0x1409f7d60
-namespace ns_ClearIdleCommand_scalar_deleting_dtor {
 struct PipboyCommand;
 struct MemoryManager;
 
@@ -86,4 +85,3 @@ PipboyCommand* ClearIdleCommand_scalar_deleting_dtor(PipboyCommand* command, uin
         ReleaseMemory(command);
     return command;
 }
-}   // namespace ns_ClearIdleCommand_scalar_deleting_dtor

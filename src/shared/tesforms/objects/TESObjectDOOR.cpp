@@ -3090,7 +3090,6 @@ bool TESObjectDOOR_lambda_7f308c0e_operator_call(const uint32_t& key, void* cons
 }   // namespace ns_TESObjectDOOR_lambda_7f308c0e_operator_call
 
 // @f4 0x1403404d0
-namespace ns_TESObjectDOOR_lambda_aba1be4e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -3103,7 +3102,6 @@ bool TESObjectDOOR_lambda_aba1be4e_operator_call(const uint32_t& key, void* cons
     }
     return false;
 }
-}   // namespace ns_TESObjectDOOR_lambda_aba1be4e_operator_call
 
 // @f4 0x140340550
 namespace ns_TESObjectDOOR_lambda_a79332e9_operator_call {
@@ -4986,7 +4984,6 @@ void BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_dtor(RegisteredObject*
 }   // namespace ns_BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_dtor
 
 // @f4 0x1403423e0
-namespace ns_BSTGlobalEvent_EventSource_ClearQuickContainerEvent_dtor {
 void BSTEventSource_ClearQuickContainerEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent;
@@ -4997,7 +4994,6 @@ void BSTGlobalEvent_EventSource_ClearQuickContainerEvent_dtor(RegisteredObject* 
     self->dispatch = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent = nullptr;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ClearQuickContainerEvent_dtor
 
 // @f4 0x140342430
 namespace ns_AutoLoadDoorRolloverEvent_dtor {
@@ -6898,7 +6894,6 @@ void BSTEventSource_DoorLockpick_Event_UnregisterSink(ObjectLists* lists, Listed
 }   // namespace ns_BSTEventSource_DoorLockpick_Event_UnregisterSink
 
 // @f4 0x1429c5d40
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectDOOR {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectDOOR();
 int atexit_atonexit(void (*callback)());
@@ -6915,7 +6910,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectDOOR);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectDOOR
 
 // @f4 0x1429c5d70
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectDOOR {
@@ -7099,7 +7093,6 @@ void init_KeywordNoPackageLockUnlockDO_SC()
 }   // namespace ns_init_KeywordNoPackageLockUnlockDO_SC
 
 // @f4 0x1429c5f00
-namespace ns_init_TransitionCellBoundObject {
 struct Setting;
 struct Default;
 
@@ -7116,7 +7109,6 @@ void init_TransitionCellBoundObject()
     BGSDefaultObject_ctor(&TransitionCellBoundObject, "TransitionCellBoundObject_DO", 0x1B, &str_The_reference_to_this_in_a_transition_ce);
     atexit_atonexit(atexit_TransitionCellBoundObject);
 }
-}   // namespace ns_init_TransitionCellBoundObject
 
 // @f4 0x1429c5f40
 namespace ns_init_TransitionCellEnterEffect {
@@ -7344,13 +7336,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectDOOR
 
 // @f4 0x142b651f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectDOOR {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectDOOR()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectDOOR
 
 // @f4 0x142b65200
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESObjectDOOR {

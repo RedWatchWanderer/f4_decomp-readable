@@ -449,14 +449,12 @@ void StimpakEffect_Finish_Object::StimpakEffect_Finish()
 }   // namespace ns_StimpakEffect_Finish
 
 // @f4 0x140c84cd0
-namespace ns_StimpakEffect_GetAdditionalActorValue {
 extern const uint64_t* BSTSingletonImplicit_ActorValue_QInstance();
 
 // src: REASONED reads the requested slot from the shared object.
 uint64_t ReadSharedQwordSlotD8() {
     return BSTSingletonImplicit_ActorValue_QInstance()[27];
 }
-}   // namespace ns_StimpakEffect_GetAdditionalActorValue
 
 // @f4 0x140c84cf0
 namespace ns_StimpakEffect_Instantiate {
@@ -718,7 +716,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_StimpakEffect
 
 // @f4 0x142a98ae0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StimpakEffect {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StimpakEffect();
 
@@ -726,7 +723,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StimpakEffect
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StimpakEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StimpakEffect
 
 // @f4 0x142a98af0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StimpakEffect {
@@ -765,7 +761,6 @@ void init_StimpakEffect_stimpakRegistrar()
 }   // namespace ns_init_StimpakEffect_stimpakRegistrar
 
 // @f4 0x142a98b40
-namespace ns_init_DEG_15_StimpakEffect {
 extern float DEG_1_StimpakEffect;
 extern float real_41700000;
 extern float DEG_15_StimpakEffect;
@@ -774,7 +769,6 @@ void init_DEG_15_StimpakEffect()
 {
 	DEG_15_StimpakEffect = real_41700000 * DEG_1_StimpakEffect;
 }
-}   // namespace ns_init_DEG_15_StimpakEffect
 
 // @f4 0x142a98b60
 namespace ns_init_DEG_1_StimpakEffect {
@@ -811,7 +805,6 @@ float init_bhkConvert_fBS2HkScaleSC_StimpakEffect()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_StimpakEffect
 
 // @f4 0x142a98bb0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_StimpakEffect {
 extern float DEG_15_StimpakEffect;
 extern float fMaxAngleToConsiderForwardC_StimpakEffect;
 
@@ -819,7 +812,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_StimpakEffect()
 {
     fMaxAngleToConsiderForwardC_StimpakEffect = DEG_15_StimpakEffect;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_StimpakEffect
 
 // @f4 0x142a98bd0
 namespace ns_init_Movement_Constants_fSmallAngleS_StimpakEffect {
@@ -859,7 +851,6 @@ void init_bhkConvert_vBS2HkScaleSC_StimpakEffect()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_StimpakEffect
 
 // @f4 0x142a98c40
-namespace ns_init_bhkConvert_vHk2BSScaleSC_StimpakEffect {
 extern float fHk2BSScaleSC_StimpakEffect;
 extern float vHk2BSScaleSC_StimpakEffect;
 extern float vHk2BSScaleSC_m128_f32_1_StimpakEffect;
@@ -871,7 +862,6 @@ void init_bhkConvert_vHk2BSScaleSC_StimpakEffect()
 	vHk2BSScaleSC_m128_f32_1_StimpakEffect = fHk2BSScaleSC_StimpakEffect;
 	vHk2BSScaleSC_m128_f32_2_StimpakEffect = fHk2BSScaleSC_StimpakEffect;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_StimpakEffect
 
 // @f4 0x142bd61a0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StimpakEffect {
@@ -910,10 +900,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StimpakEffec
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StimpakEffect
 
 // @f4 0x142bd6220
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_StimpakEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_StimpakEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_StimpakEffect

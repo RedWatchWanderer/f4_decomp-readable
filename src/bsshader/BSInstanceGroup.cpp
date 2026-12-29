@@ -677,7 +677,6 @@ bool BSInstanceGroup_lambda_ebe87d63_operator_call(unsigned int* apValue, void**
 }   // namespace ns_BSInstanceGroup_lambda_ebe87d63_operator_call
 
 // @f4 0x1428a21d0
-namespace ns_BSInstanceGroup_lambda_acb57a91_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -687,7 +686,6 @@ bool BSInstanceGroup_lambda_acb57a91_operator_call(void*, void** handle)
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_BSInstanceGroup_lambda_acb57a91_operator_call
 
 // @f4 0x1428a21f0
 namespace ns_BSInstanceGroup_lambda_acb57a91_helper_func_cdecl {
@@ -820,7 +818,6 @@ BSInstanceGroup::~BSInstanceGroup()
 }   // namespace ns_BSInstanceGroup_dtor
 
 // @f4 0x1428a23a0
-namespace ns_BSInstanceGroup_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, unsigned char);
@@ -840,7 +837,6 @@ void* BSInstanceGroup_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSInstanceGroup_scalar_deleting_dtor
 
 // @f4 0x1428a2400
 namespace ns_BSInstanceGroup_GetRTTI {
@@ -872,7 +868,6 @@ void BSGeometryPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32
 }   // namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x1428a2440
-namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSGeometry_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -886,7 +881,6 @@ void BSTArray_BSGeometry_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x142b4f640
 namespace ns_init_BSInstanceGroup_ms_RTTI {

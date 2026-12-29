@@ -90,7 +90,6 @@ void projectPointOntoThreePlanes(
 
 // @f4 0x1418905d0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_projectPointOntoTwoPlanes {
 // src: PC_PDB_2019 0x1418905d0
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -139,11 +138,9 @@ void projectPointOntoTwoPlanes(
     lambdas._setRotatedDir(mInvT, diff);
     *intersectingPointOut = result;
 }
-}   // namespace ns_projectPointOntoTwoPlanes
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x142ae1fd0
-namespace ns_init_g_eps_addPlane {
 extern __m128 g_eps_addPlane;
 
 // Static initializer: all four lanes of the vector constant hold 0.0001f.
@@ -153,4 +150,3 @@ void init_g_eps_addPlane()
     __m128 v = _mm_load_ss(&value);
     g_eps_addPlane = _mm_shuffle_ps(v, v, 0);
 }
-}   // namespace ns_init_g_eps_addPlane

@@ -269,7 +269,6 @@ BSTArrayNiPoint2* BSTArray_NiPoint2_BSTArrayHeapAllocator_ctor_uint(BSTArrayNiPo
 }   // namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_ctor_uint
 
 // @f4 0x14288ffc0
-namespace ns_ImageSpaceEffectWaterDisplacement_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -289,7 +288,6 @@ void* ImageSpaceEffectWaterDisplacement_scalar_deleting_dtor(void* apArg1, int a
     }
     return apArg1;
 }
-}   // namespace ns_ImageSpaceEffectWaterDisplacement_scalar_deleting_dtor
 
 // @f4 0x142890030
 namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_InitialReserve {
@@ -312,14 +310,12 @@ void Array::BSTArray_NiPoint2_BSTArrayHeapAllocator_InitialReserve(uint32_t coun
 }   // namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_InitialReserve
 
 // @f4 0x142890070
-namespace ns_ImageSpaceEffectWaterDisplacement_IsActive {
 class ImageSpaceEffectWaterDisplacement;
 
 bool ImageSpaceEffectWaterDisplacement_IsActive(const ImageSpaceEffectWaterDisplacement*)
 {
     return true;
 }
-}   // namespace ns_ImageSpaceEffectWaterDisplacement_IsActive
 
 // @f4 0x142890080
 namespace ns_ImageSpaceEffectWaterDisplacement_Shutdown {
@@ -335,7 +331,6 @@ void ImageSpaceEffectWaterDisplacement::Shutdown()
 }   // namespace ns_ImageSpaceEffectWaterDisplacement_Shutdown
 
 // @f4 0x142b4e400
-namespace ns_init_ImageSpaceEffectWaterDisplacement_TransMatrixRowOne {
 extern int NiColorA_BLACK;
 extern int NiColorA_BLACK_g;
 extern int NiColorA_BLACK_b;
@@ -353,10 +348,8 @@ int init_ImageSpaceEffectWaterDisplacement_TransMatrixRowOne()
     ImageSpaceEffectWaterDisplacement_TransMatrixRowOne_a = NiColorA_BLACK_a;
     return NiColorA_BLACK_a;
 }
-}   // namespace ns_init_ImageSpaceEffectWaterDisplacement_TransMatrixRowOne
 
 // @f4 0x142b4e440
-namespace ns_init_ImageSpaceEffectWaterDisplacement_TransMatrixRowTwo {
 extern int NiColorA_BLACK;
 extern int NiColorA_BLACK_g;
 extern int NiColorA_BLACK_b;
@@ -374,7 +367,6 @@ int init_ImageSpaceEffectWaterDisplacement_TransMatrixRowTwo()
     ImageSpaceEffectWaterDisplacement_TransMatrixRowTwo_a = NiColorA_BLACK_a;
     return NiColorA_BLACK_a;
 }
-}   // namespace ns_init_ImageSpaceEffectWaterDisplacement_TransMatrixRowTwo
 
 // @f4 0x142b4e480
 namespace ns_init_ImageSpaceEffectWaterDisplacement_fDisplaceOffset {

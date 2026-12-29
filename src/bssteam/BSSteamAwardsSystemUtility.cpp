@@ -4,7 +4,6 @@
 #include "shared/ConstructedObject.h"
 
 // @f4 0x141482080
-namespace ns_BSSteamAwardsSystemUtility_ctor {
 // Base constructor of the object.
 void BSAwardsSystemUtility_ctor(ConstructedObject* object);
 
@@ -17,16 +16,13 @@ ConstructedObject* BSSteamAwardsSystemUtility_ctor(ConstructedObject* object)
     object->vtable = &BSSteamAwardsSystemUtility_vftable;
     return object;
 }
-}   // namespace ns_BSSteamAwardsSystemUtility_ctor
 
 // @f4 0x1414820b0
-namespace ns_BSSteamAwardsSystemUtility_DoInitialize {
 class BSSteamAwardsSystemUtility;
 
 void BSSteamAwardsSystemUtility_DoInitialize(BSSteamAwardsSystemUtility*)
 {
 }
-}   // namespace ns_BSSteamAwardsSystemUtility_DoInitialize
 
 // @f4 0x1414820c0
 namespace ns_BSSteamAwardsSystemUtility_DoClearAward {
@@ -70,13 +66,11 @@ void BSSteamAwardsSystemUtility::DoClearAward(uint32_t award)
 }   // namespace ns_BSSteamAwardsSystemUtility_DoClearAward
 
 // @f4 0x141482120
-namespace ns_BSSteamAwardsSystemUtility_DoDestroy {
 class BSSteamAwardsSystemUtility;
 
 void BSSteamAwardsSystemUtility_DoDestroy(BSSteamAwardsSystemUtility*)
 {
 }
-}   // namespace ns_BSSteamAwardsSystemUtility_DoDestroy
 
 // @f4 0x141482130
 namespace ns_BSSteamAwardsSystemUtility_DoUnlockAward {
@@ -117,17 +111,14 @@ void BSSteamAwardsSystemUtility_DoUnlockAward(int unused, int achievementIndex)
 }   // namespace ns_BSSteamAwardsSystemUtility_DoUnlockAward
 
 // @f4 0x141482190
-namespace ns_BSSteamAwardsSystemUtility_DoGetUltimateAwardEarned {
 class BSSteamAwardsSystemUtility;
 
 bool BSSteamAwardsSystemUtility_DoGetUltimateAwardEarned(const BSSteamAwardsSystemUtility*)
 {
     return false;
 }
-}   // namespace ns_BSSteamAwardsSystemUtility_DoGetUltimateAwardEarned
 
 // @f4 0x1414821a0
-namespace ns_BSSteamAwardsSystemUtility_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -147,4 +138,3 @@ void* BSSteamAwardsSystemUtility_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSSteamAwardsSystemUtility_scalar_deleting_dtor

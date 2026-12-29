@@ -290,8 +290,6 @@ SettingT<INISettingCollection> bPlayerUnequipAttackCondition("bPlayerUnequipAtta
 }   // namespace ns_init_bPlayerUnequipAttackCondition
 
 // @f4 0x142bde870
-namespace ns_atexit_bPlayerUnequipAttackCondition {
 // src: PC_PDB_2019 0x142aa6b00: bPlayerUnequipAttackCondition. One definition, two functions: its dynamic initializer 0x142aa6b00 and its atexit
 // destructor 0x142bde870.
 SettingT<INISettingCollection> bPlayerUnequipAttackCondition("bPlayerUnequipAttackCondition:Combat", true);
-}   // namespace ns_atexit_bPlayerUnequipAttackCondition

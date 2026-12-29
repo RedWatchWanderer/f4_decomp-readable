@@ -662,7 +662,6 @@ bool PipboyStatsMenu_lambda_86e93fdf_operator_call(void*, void** handle)
 }   // namespace ns_PipboyStatsMenu_lambda_86e93fdf_operator_call
 
 // @f4 0x140b9fc50
-namespace ns_PipboyStatsMenu_lambda_86e93fdf_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
@@ -675,7 +674,6 @@ bool PipboyStatsMenu_lambda_86e93fdf_helper_func_cdecl(EventSink* sink)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_PipboyStatsMenu_lambda_86e93fdf_helper_func_cdecl
 
 // @f4 0x140b9fca0
 namespace ns_PipboyStatsMenu_lambda_0edc3a3e_operator_call {
@@ -850,7 +848,6 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyStatsMenu
 
 // @f4 0x142a89680
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyStatsMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyStatsMenu();
 
@@ -858,7 +855,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyStatsMe
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyStatsMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyStatsMenu
 
 // @f4 0x142a89690
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyStatsMenu {
@@ -940,7 +936,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboyStatsMenu()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboyStatsMenu
 
 // @f4 0x142a89740
-namespace ns_init_Movement_Constants_fSmallAngleS_PipboyStatsMenu {
 extern float DEG_1_PipboyStatsMenu;
 extern float fSmallAngleS_PipboyStatsMenu;
 
@@ -948,7 +943,6 @@ void init_Movement_Constants_fSmallAngleS_PipboyStatsMenu()
 {
     fSmallAngleS_PipboyStatsMenu = DEG_1_PipboyStatsMenu;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_PipboyStatsMenu
 
 // @f4 0x142a89760
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PipboyStatsMenu {

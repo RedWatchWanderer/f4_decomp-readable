@@ -17,11 +17,9 @@ SettingT<INIPrefSettingCollection> bNVFlexInstanceDebris("bNVFlexInstanceDebris:
 }   // namespace ns_init_bNVFlexInstanceDebris
 
 // @f4 0x142b60d30
-namespace ns_atexit_bNVFlexDrawDebris {
 // src: PC_PDB_2019 0x1429bd620: bNVFlexDrawDebris. One definition, two functions: its dynamic initializer 0x1429bd620 and its atexit
 // destructor 0x142b60d30.
 SettingT<INIPrefSettingCollection> bNVFlexDrawDebris("bNVFlexDrawDebris:NVFlex", true);
-}   // namespace ns_atexit_bNVFlexDrawDebris
 
 // @f4 0x142b60d70
 namespace ns_atexit_bNVFlexInstanceDebris {

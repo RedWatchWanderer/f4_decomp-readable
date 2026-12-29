@@ -65,7 +65,6 @@ Holder* bnet_SDKInternalErrorCB_ctor(Holder* dst, Owner* src)
 }   // namespace ns_bnet_SDKInternalErrorCB_ctor
 
 // @f4 0x1425afc10
-namespace ns_bnet_SDKInternalErrorCB_dtor {
 void bnet_SDKInternalErrorCB_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -73,7 +72,6 @@ void bnet_SDKInternalErrorCB_dtor(CallbackSlot* slot) {
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_SDKInternalErrorCB_dtor
 
 // @f4 0x1425f3820
 namespace ns_bnet_SDKInternalErrorCB_Call {

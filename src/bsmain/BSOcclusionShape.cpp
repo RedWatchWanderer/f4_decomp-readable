@@ -8,14 +8,12 @@
 #include "MemoryManager.h"
 
 // @f4 0x141cbee40
-namespace ns_BSOcclusionShape_CreateClone {
 class BSOcclusionShape;
 
 int BSOcclusionShape_CreateClone(const BSOcclusionShape*)
 {
     return 0;
 }
-}   // namespace ns_BSOcclusionShape_CreateClone
 
 // @f4 0x141cbee50
 namespace ns_BSOcclusionShape_CopyMembers {
@@ -144,7 +142,6 @@ BSOcclusionShape::BSOcclusionShape()
 }   // namespace ns_BSOcclusionShape_ctor
 
 // @f4 0x141cbfb00
-namespace ns_BSOcclusionShape_SetAdjustedViewPlanes {
 extern unsigned char BSOcclusionShape_kAdjustedViewPlanes[];
 void NiFrustumPlanes_CopyToViewOffset(void*, void*, void*);
 
@@ -152,10 +149,8 @@ void BSOcclusionShape_SetAdjustedViewPlanes(void* apArg1, void* apArg2)
 {
     NiFrustumPlanes_CopyToViewOffset(apArg1, BSOcclusionShape_kAdjustedViewPlanes, apArg2);
 }
-}   // namespace ns_BSOcclusionShape_SetAdjustedViewPlanes
 
 // @f4 0x141cbfb10
-namespace ns_BSOcclusionShape_scalar_deleting_dtor {
 extern "C" void* NiRefObject_vftable;
 extern "C" volatile long NiRefObject_ms_uiObjects;
 extern "C" int MemoryManager_Instance_uiinitFence;
@@ -175,7 +170,6 @@ extern "C" void* BSOcclusionShape_scalar_deleting_dtor(void* self, uint8_t flags
     }
     return self;
 }
-}   // namespace ns_BSOcclusionShape_scalar_deleting_dtor
 
 // @f4 0x141cbfb70
 namespace ns_NiFrustumPlanes_CopyToViewOffset {
@@ -303,7 +297,6 @@ void init_BSOcclusionShape_kAdjustedViewPlanes()
 }   // namespace ns_init_BSOcclusionShape_kAdjustedViewPlanes
 
 // @f4 0x142af4840
-namespace ns_init_BSOcclusionShape_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSOcclusionShape_ms_RTTI;
@@ -315,4 +308,3 @@ void init_BSOcclusionShape_ms_RTTI()
 {
     NiRTTI_ctor(&BSOcclusionShape_ms_RTTI, "BSOcclusionShape", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_BSOcclusionShape_ms_RTTI

@@ -91,7 +91,6 @@ extern "C" void AITimer_LoadGame(void* self, void* arg)
 }   // namespace ns_AITimer_LoadGame
 
 // @f4 0x140e8f200
-namespace ns_AITimeStamp_LoadGame {
 struct SaveStream;
 void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* buffer, uint32_t size, uint32_t elementSize);
 extern const float real_7f7fffff;
@@ -104,4 +103,3 @@ void AITimeStamp_LoadGame(float* value, SaveStream* stream)
     if (*value < real_7f7fffff && *value > real_ff7fffff)
         *value += AITimer_fTimer;
 }
-}   // namespace ns_AITimeStamp_LoadGame

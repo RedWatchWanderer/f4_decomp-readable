@@ -2870,7 +2870,6 @@ void Scaleform_GFx_StateBagImpl_dtor(Object* apThis)
 }   // namespace ns_Scaleform_GFx_StateBagImpl_dtor
 
 // @f4 0x1420f9e80
-namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_operator_assign_TreeContainer_TreeNode {
 void Scaleform_Render_TreeNode_NodeData_operator_assign(void* apThis);
 
 void* Scaleform_Render_ContextImpl_ContextData_ImplMixin_operator_assign_TreeContainer_TreeNode(void* apThis)
@@ -2878,7 +2877,6 @@ void* Scaleform_Render_ContextImpl_ContextData_ImplMixin_operator_assign_TreeCon
 	Scaleform_Render_TreeNode_NodeData_operator_assign(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_operator_assign_TreeContainer_TreeNode
 
 // @f4 0x1420f9ea0
 namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_operator_assign_TreeRoot {
@@ -4847,14 +4845,12 @@ uint32_t Scaleform_GFx_MovieImpl_AddIntervalTimer(uint64_t self, uint64_t timer)
 }   // namespace ns_Scaleform_GFx_MovieImpl_AddIntervalTimer
 
 // @f4 0x1420fbb70
-namespace ns_Scaleform_GFx_InputEventsQueue_AddKeyDown {
 void Scaleform_GFx_InputEventsQueue_AddKeyEvent(unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned char, unsigned char, unsigned char);
 
 void Scaleform_GFx_InputEventsQueue_AddKeyDown(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned char auiArg4)
 {
 	Scaleform_GFx_InputEventsQueue_AddKeyEvent(auiArg0, auiArg1, auiArg2, 0, 1, (unsigned char)auiArg3, (unsigned char)((unsigned char)auiArg4));
 }
-}   // namespace ns_Scaleform_GFx_InputEventsQueue_AddKeyDown
 
 // @f4 0x1420fbba0
 namespace ns_Scaleform_GFx_InputEventsQueue_AddKeyUp {
@@ -7295,7 +7291,6 @@ void Scaleform_GFx_MovieImpl_ClearStickyVariables(Owner* owner)
 }   // namespace ns_Scaleform_GFx_MovieImpl_ClearStickyVariables
 
 // @f4 0x1420fec20
-namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_MovieImpl_FontDesc_Construct {
 extern "C" void Scaleform_GFx_Resource_AddRef(void* pointer);
 
 // Copies both pointers, taking a reference on each non-null source pointer.
@@ -7311,7 +7306,6 @@ void CopyPointers(TwoPointers* destination, TwoPointers* source)
         Scaleform_GFx_Resource_AddRef(source->second);
     destination->second = source->second;
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_MovieImpl_FontDesc_Construct
 
 // @f4 0x1420fecf0
 namespace ns_Scaleform_ConstructorMov_Construct_MovieImpl {
@@ -7994,7 +7988,6 @@ extern "C" void Scaleform_ConstructorMov_DestructArray_MDKillListEntry(void* bas
 }   // namespace ns_Scaleform_ConstructorMov_DestructArray_MDKillListEntry
 
 // @f4 0x1420ff700
-namespace ns_Scaleform_ConstructorMov_DestructArray_ASIntervalTimerIntf {
 void Scaleform_RefCountImpl_Release(void* p) throw();
 
 void Scaleform_ConstructorMov_DestructArray_ASIntervalTimerIntf(void** items, uint64_t count)
@@ -8009,7 +8002,6 @@ void Scaleform_ConstructorMov_DestructArray_ASIntervalTimerIntf(void** items, ui
         --i;
     }
 }
-}   // namespace ns_Scaleform_ConstructorMov_DestructArray_ASIntervalTimerIntf
 
 // @f4 0x1420ff750
 namespace ns_Scaleform_ConstructorMov_DestructArray_WeakPtr_InteractiveObject {
@@ -8693,14 +8685,12 @@ void* Scaleform_ArrayDataBase_GetCapacity_DisplayObject(void* self, void* a2)
 }   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_DisplayObject
 
 // @f4 0x142100400
-namespace ns_Scaleform_ArrayDataBase_GetCapacity_FontDesc {
 // mov rax, qword ptr [rcx + 0x10]. // src: reasoned name
 
 void* Scaleform_ArrayDataBase_GetCapacity_FontDesc(void* self, void* a2)
 {
     return *(void**)((char*)self + 0x10);
 }
-}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_FontDesc
 
 // @f4 0x142100410
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_IndirectTransPair {
@@ -9246,14 +9236,12 @@ extern "C" uint64_t Scaleform_GFx_MovieImpl_GetFocusGroup_GFx_PlayerImpl(Scalefo
 }   // namespace ns_Scaleform_GFx_MovieImpl_GetFocusGroup_GFx_PlayerImpl
 
 // @f4 0x142100790
-namespace ns_Scaleform_GFx_FontResource_GetFont {
 // mov rax, qword ptr [rcx + 0x18]. // src: reasoned name
 
 void* Scaleform_GFx_FontResource_GetFont(void* self, void* a2)
 {
     return *(void**)((char*)self + 0x18);
 }
-}   // namespace ns_Scaleform_GFx_FontResource_GetFont
 
 // @f4 0x1421007a0
 namespace ns_Scaleform_Render_Font_GetFontFlags {
@@ -10044,14 +10032,12 @@ int32_t Scaleform_GFx_MovieImpl_GetPlayState_Owner::Scaleform_GFx_MovieImpl_GetP
 }   // namespace ns_Scaleform_GFx_MovieImpl_GetPlayState
 
 // @f4 0x142101480
-namespace ns_Scaleform_GFx_InputEventsQueueEntry_MouseEntry_GetPosition {
 // src: REASONED copies the observed fields in order.
 uint32_t* CopyDword0To0And4To4(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[0];
     dest[1] = src[1];
     return dest;
 }
-}   // namespace ns_Scaleform_GFx_InputEventsQueueEntry_MouseEntry_GetPosition
 
 // @f4 0x142101490
 namespace ns_Scaleform_GFx_MovieImpl_GetProjectionMatrix3D {
@@ -10291,14 +10277,12 @@ void* Scaleform_ArrayBase_GetSize_InteractiveObject_327(void* self, void* a2)
 }   // namespace ns_Scaleform_ArrayBase_GetSize_InteractiveObject_327
 
 // @f4 0x1421016a0
-namespace ns_Scaleform_ArrayBase_GetSize_DisplayObject {
 // mov rax, qword ptr [rcx + 8]. // src: reasoned name
 
 void* Scaleform_ArrayBase_GetSize_DisplayObject(void* self, void* a2)
 {
     return *(void**)((char*)self + 8);
 }
-}   // namespace ns_Scaleform_ArrayBase_GetSize_DisplayObject
 
 // @f4 0x1421016b0
 namespace ns_Scaleform_ArrayBase_GetSize_InteractiveObject_AllocatorDH {
@@ -12524,12 +12508,10 @@ bool QwordAt0EqualsWithFFFFFFFFFFFFFFFE(const uint64_t* fields) {
 }   // namespace ns_Scaleform_HashsetCachedEntry_IsEmpty_StateBagImpl
 
 // @f4 0x1421034f0
-namespace ns_Scaleform_HashsetCachedEntry_IsEmpty_Ptr {
 bool Scaleform_HashsetCachedEntry_IsEmpty_Ptr(const uint64_t* self)
 {
     return *self == 0xfffffffffffffffeULL;
 }
-}   // namespace ns_Scaleform_HashsetCachedEntry_IsEmpty_Ptr
 
 // @f4 0x142103500
 namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_MovieImpl {
@@ -16158,7 +16140,6 @@ void PointerArray::Scaleform_ArrayBase_RemoveAt_InteractiveObject_327(uint64_t i
 }   // namespace ns_Scaleform_ArrayBase_RemoveAt_InteractiveObject_327
 
 // @f4 0x142107910
-namespace ns_Scaleform_GFx_MovieImpl_RemoveTopmostLevelCharacter {
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_InteractiveObject_327(__int64, __int64, int);
 void Scaleform_RefCountNTSImpl_Release(__int64);
 void Scaleform_Render_TreeContainer_Remove(__int64, __int64, int);
@@ -16204,7 +16185,6 @@ void Scaleform_GFx_MovieImpl_RemoveTopmostLevelCharacter(__int64 obj, __int64 va
         *(__int64*)((char*)ptr + 8) -= (__int64)1;
     }
 }
-}   // namespace ns_Scaleform_GFx_MovieImpl_RemoveTopmostLevelCharacter
 
 // @f4 0x1421079f0
 namespace ns_Scaleform_ArrayDataBase_Reserve_DisplayObject_AllocatorDH {

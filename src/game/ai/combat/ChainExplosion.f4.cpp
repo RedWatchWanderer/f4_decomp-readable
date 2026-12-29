@@ -1124,8 +1124,6 @@ SettingT<INISettingCollection> bChainExplosionDebug("bChainExplosionDebug:Combat
 }   // namespace ns_init_bChainExplosionDebug
 
 // @f4 0x142bd94a0
-namespace ns_atexit_bChainExplosionDebug {
 // src: PC_PDB_2019 0x142a9ec60: bChainExplosionDebug. One definition, two functions: its dynamic initializer 0x142a9ec60 and its atexit
 // destructor 0x142bd94a0.
 SettingT<INISettingCollection> bChainExplosionDebug("bChainExplosionDebug:Combat", false);
-}   // namespace ns_atexit_bChainExplosionDebug

@@ -60,7 +60,6 @@ NiObject* NiPSysAirFieldInheritVelocityCtlr_CreateClone(NiPSysAirFieldInheritVel
 }   // namespace ns_NiPSysAirFieldInheritVelocityCtlr_CreateClone
 
 // @f4 0x141c67f20
-namespace ns_NiPSysAirFieldInheritVelocityCtlr_LoadBinary {
 void NiPSysModifierFloatCtlr_LoadBinary();
 
 void NiPSysAirFieldInheritVelocityCtlr_LoadBinary(void)
@@ -68,10 +67,8 @@ void NiPSysAirFieldInheritVelocityCtlr_LoadBinary(void)
     NiPSysModifierFloatCtlr_LoadBinary();
     return;
 }
-}   // namespace ns_NiPSysAirFieldInheritVelocityCtlr_LoadBinary
 
 // @f4 0x141c67f30
-namespace ns_NiPSysAirFieldInheritVelocityCtlr_LinkObject {
 void NiPSysModifierFloatCtlr_LinkObject();
 
 void NiPSysAirFieldInheritVelocityCtlr_LinkObject(void)
@@ -79,10 +76,8 @@ void NiPSysAirFieldInheritVelocityCtlr_LinkObject(void)
     NiPSysModifierFloatCtlr_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysAirFieldInheritVelocityCtlr_LinkObject
 
 // @f4 0x141c67f40
-namespace ns_NiPSysAirFieldInheritVelocityCtlr_RegisterStreamables {
 void NiPSysModifierFloatCtlr_RegisterStreamables();
 
 void NiPSysAirFieldInheritVelocityCtlr_RegisterStreamables(void)
@@ -90,10 +85,8 @@ void NiPSysAirFieldInheritVelocityCtlr_RegisterStreamables(void)
     NiPSysModifierFloatCtlr_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysAirFieldInheritVelocityCtlr_RegisterStreamables
 
 // @f4 0x141c67f50
-namespace ns_NiPSysAirFieldInheritVelocityCtlr_SaveBinary {
 void NiPSysModifierFloatCtlr_SaveBinary();
 
 void NiPSysAirFieldInheritVelocityCtlr_SaveBinary(void)
@@ -101,10 +94,8 @@ void NiPSysAirFieldInheritVelocityCtlr_SaveBinary(void)
     NiPSysModifierFloatCtlr_SaveBinary();
     return;
 }
-}   // namespace ns_NiPSysAirFieldInheritVelocityCtlr_SaveBinary
 
 // @f4 0x141c67f60
-namespace ns_NiPSysAirFieldInheritVelocityCtlr_IsEqual {
 void NiPSysModifierFloatCtlr_IsEqual();
 
 void NiPSysAirFieldInheritVelocityCtlr_IsEqual(void)
@@ -112,7 +103,6 @@ void NiPSysAirFieldInheritVelocityCtlr_IsEqual(void)
     NiPSysModifierFloatCtlr_IsEqual();
     return;
 }
-}   // namespace ns_NiPSysAirFieldInheritVelocityCtlr_IsEqual
 
 // @f4 0x141c68020
 namespace ns_NiPSysAirFieldInheritVelocityCtlr_ctor_char {
@@ -393,7 +383,6 @@ void NiPSysAirFieldInheritVelocityCtlr::SetTargetFloatValue(float fValue)
 }   // namespace ns_NiPSysAirFieldInheritVelocityCtlr_SetTargetFloatValue
 
 // @f4 0x141c68160
-namespace ns_CreateNS_NiPSysAirFieldInheritVelocityCtlr_Create {
 void NiPSysAirFieldInheritVelocityCtlr_CreateObject();
 
 void CreateNS_NiPSysAirFieldInheritVelocityCtlr_Create(void)
@@ -401,10 +390,8 @@ void CreateNS_NiPSysAirFieldInheritVelocityCtlr_Create(void)
     NiPSysAirFieldInheritVelocityCtlr_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysAirFieldInheritVelocityCtlr_Create
 
 // @f4 0x141c68170
-namespace ns_NiPSysAirFieldInheritVelocityCtlr_dtor {
 void NiPSysModifierCtlr_dtor();
 
 void NiPSysAirFieldInheritVelocityCtlr_dtor(void)
@@ -412,10 +399,8 @@ void NiPSysAirFieldInheritVelocityCtlr_dtor(void)
     NiPSysModifierCtlr_dtor();
     return;
 }
-}   // namespace ns_NiPSysAirFieldInheritVelocityCtlr_dtor
 
 // @f4 0x141c68180
-namespace ns_NiPSysAirFieldInheritVelocityCtlr_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -435,7 +420,6 @@ void* NiPSysAirFieldInheritVelocityCtlr_scalar_deleting_dtor(void* apArg1, int a
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysAirFieldInheritVelocityCtlr_scalar_deleting_dtor
 
 // @f4 0x141c681f0
 namespace ns_NiPSysAirFieldInheritVelocityCtlr_GetRTTI {
@@ -488,7 +472,6 @@ void Cls::NiPSysAirFieldModifier_SetInheritVelocity(float v)
 }   // namespace ns_NiPSysAirFieldModifier_SetInheritVelocity
 
 // @f4 0x142af2dc0
-namespace ns_init_NiPSysAirFieldInheritVelocityCtlr_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysAirFieldInheritVelocityCtlr_ms_RTTI;
@@ -500,4 +483,3 @@ void init_NiPSysAirFieldInheritVelocityCtlr_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysAirFieldInheritVelocityCtlr_ms_RTTI, "NiPSysAirFieldInheritVelocityCtlr", &NiPSysModifierFloatCtlr_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysAirFieldInheritVelocityCtlr_ms_RTTI

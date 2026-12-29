@@ -249,7 +249,6 @@ template hkArrayOut<hkMemoryMeshShape::Section, hkContainerHeapAllocator>::~hkAr
 }   // namespace ns_hkArray_hkMemoryMeshShape_Section_hkContainerHeapAllocator_dtor
 
 // @f4 0x141f5c740
-namespace ns_hkMemoryMeshShape_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -263,10 +262,8 @@ void hkMemoryMeshShape_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkMemoryMeshShape_operator_delete
 
 // @f4 0x141f5c790
-namespace ns_hkMeshShape_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -280,7 +277,6 @@ void hkMeshShape_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkMeshShape_operator_delete
 
 // @f4 0x141f5c7e0
 namespace ns_hkRefPtr_hkMeshMaterial_operator_assign {
@@ -760,14 +756,12 @@ template hkArrayOut<hkMemoryMeshShape::Section, hkContainerHeapAllocator>::~hkAr
 }   // namespace ns_hkArray_clearAndDeallocate_hkMemoryMeshShape
 
 // @f4 0x141f5ccc0
-namespace ns_hkMemoryMeshShape_getClassType {
 extern unsigned char hkMemoryMeshShapeClass[];
 
 void* hkMemoryMeshShape_getClassType()
 {
     return hkMemoryMeshShapeClass;
 }
-}   // namespace ns_hkMemoryMeshShape_getClassType
 
 // @f4 0x141f5ccd0
 namespace ns_hkMemoryMeshShape_getName {
@@ -844,8 +838,6 @@ void hkMemoryMeshShape_setName(Object* apArg1)
 }   // namespace ns_hkMemoryMeshShape_setName
 
 // @f4 0x141f5cd10
-namespace ns_hkMeshShape_setName {
 // Empty stub: returns immediately without touching any state.
 void hkMeshShape_setName() {
 }
-}   // namespace ns_hkMeshShape_setName

@@ -5868,8 +5868,6 @@ SettingT<INISettingCollection> sVMTraceStatusOfQuest("sTraceStatusOfQuest:Papyru
 }   // namespace ns_init_sVMTraceStatusOfQuest
 
 // @f4 0x142bf7e80
-namespace ns_atexit_sVMTraceStatusOfQuest {
 // src: PC_PDB_2019 0x142ad5280: sVMTraceStatusOfQuest. One definition, two functions: its dynamic initializer 0x142ad5280 and its atexit
 // destructor 0x142bf7e80.
 SettingT<INISettingCollection> sVMTraceStatusOfQuest("sTraceStatusOfQuest:Papyrus", "");
-}   // namespace ns_atexit_sVMTraceStatusOfQuest

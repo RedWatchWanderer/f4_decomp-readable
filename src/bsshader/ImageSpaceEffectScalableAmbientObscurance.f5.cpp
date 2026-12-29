@@ -3,22 +3,16 @@
 #include "Setting.h"
 
 // @f4 0x142b4d4a0
-namespace ns_init_fSAOBias {
 // src: PC_PDB_2019 0x142b4d4a0: fSAOBias. One definition, two functions: its dynamic initializer 0x142b4d4a0 and its atexit
 // destructor 0x142c0a630.
 SettingT<INISettingCollection> fSAOBias("fSAOBias:Display", 0.6f);
-}   // namespace ns_init_fSAOBias
 
 // @f4 0x142b4d510
-namespace ns_init_fSAOIntensity {
 // src: PC_PDB_2019 0x142b4d510: fSAOIntensity. One definition, two functions: its dynamic initializer 0x142b4d510 and its atexit
 // destructor 0x142c0a670.
 SettingT<INISettingCollection> fSAOIntensity("fSAOIntensity:Display", 7.1f);
-}   // namespace ns_init_fSAOIntensity
 
 // @f4 0x142b4d580
-namespace ns_init_fSAORadius {
 // src: PC_PDB_2019 0x142b4d580: fSAORadius. One definition, two functions: its dynamic initializer 0x142b4d580 and its atexit
 // destructor 0x142c0a6b0.
 SettingT<INISettingCollection> fSAORadius("fSAORadius:Display", 108.2f);
-}   // namespace ns_init_fSAORadius

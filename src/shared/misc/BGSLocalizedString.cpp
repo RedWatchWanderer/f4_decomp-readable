@@ -1629,7 +1629,6 @@ RecordHead* BSTScatterTableDefaultKVStorage_unsigned_int_BSFixedStringCS_ctor(Re
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BSFixedStringCS_ctor
 
 // @f4 0x1401b55a0
-namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_PersistentStringInfo_ctor {
 void BSFixedString_ctor_2(void*, void*, void*);
 
 void* BSTScatterTableDefaultKVStorage_BSFixedString_PersistentStringInfo_ctor(void* apArg1, void* apArg2, void* apArg3)
@@ -1638,7 +1637,6 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_PersistentStringInfo_ctor(vo
     *(void**)((uint8_t*)apArg1 + 8) = *(void**)(apArg3);
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_PersistentStringInfo_ctor
 
 // @f4 0x1401b55d0
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_StringFileInfo_ctor {
@@ -2456,7 +2454,6 @@ void* BSFixedStringAnonymous_namespace_StringFileInfoEntryAllocator::BSTScatterT
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_StringFileInfo
 
 // @f4 0x1401b6b50
-namespace ns_BSTScatterTableKernel_ConstructEntry_uint_BSFixedStringCS {
 extern "C" void BSFixedStringCS_ctor_2(void* self, void* src);
 
 extern "C" void BSTScatterTableKernel_ConstructEntry_uint_BSFixedStringCS(void* self, void* apNext, uint32_t* aKey, void* aValue)
@@ -2469,7 +2466,6 @@ extern "C" void BSTScatterTableKernel_ConstructEntry_uint_BSFixedStringCS(void* 
     BSFixedStringCS_ctor_2(reinterpret_cast<uint8_t*>(self) + 8, aValue);
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10) = apNext;
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_uint_BSFixedStringCS
 
 // @f4 0x1401b6b90
 namespace ns_BSTScatterTableKernel_ConstructEntry_PersistentStringInfo {
@@ -3013,12 +3009,10 @@ void BSTScatterTableKernel_NoOpFunctor_uint_BSFixedStringCS()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BSFixedStringCS
 
 // @f4 0x1401b73f0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_PersistentStringInfo {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_PersistentStringInfo()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_PersistentStringInfo
 
 // @f4 0x1401b7400
 namespace ns_BSTScatterTableKernel_NoOpFunctor_StringFileInfo {
@@ -3503,7 +3497,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_PersistentStringInfo_BSTScatter
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_PersistentStringInfo_BSTScatterTableHeapAllocator
 
 // @f4 0x1401b86b0
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_StringFileInfo_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_StringFileInfo_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_StringFileInfo(HashMap* map);
@@ -3517,7 +3510,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_StringFileInfo_BSTScatterTableH
     while (!BSTScatterTableKernel_SetAt_BSFixedString_StringFileInfo_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_StringFileInfo(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_StringFileInfo_BSTScatterTableHeapAllocator
 
 // @f4 0x1429af2a0
 namespace ns_init_DLInfoMap {
@@ -3638,14 +3630,12 @@ void InitINISetting_bReconstructIDTags_General()
 }   // namespace ns_init_bReconstructIDTags
 
 // @f4 0x142b59830
-namespace ns_atexit_DLInfoMap {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char DLInfoMap_at_8;
 void BSTScatterTableBase_dtor_StringFileInfo(void *object);
 
 void atexit_DLInfoMap() { BSTScatterTableBase_dtor_StringFileInfo(&DLInfoMap_at_8); }
-}   // namespace ns_atexit_DLInfoMap
 
 // @f4 0x142b59840
 namespace ns_atexit_ErrorStringC {

@@ -124,7 +124,6 @@ void* UnpackScriptForm(const void* var) {
 }   // namespace ns_BSScript_TypeTraits_TESObjectMISC_ExtractFromVariable
 
 // @f4 0x1413fb2f0
-namespace ns_BSScript_TypeTraits_BGSComponent_GetFromStackFrame {
 // BSScript::Stack::GetStackFrameVariable(frame, index, pageHint): the argument's variable slot
 void* BSScript_Stack_GetStackFrameVariable(void* stack, BSScriptStackFrame* frame, uint32_t index, uint32_t pageHint);
 // unpacks one script variable into the native argument; returns the unpacked value
@@ -138,7 +137,6 @@ void* UnpackStackFrameArgument(BSScriptStackFrame* frame, uint32_t index, uint32
     }
     return nullptr;
 }
-}   // namespace ns_BSScript_TypeTraits_BGSComponent_GetFromStackFrame
 
 // @f4 0x1413fb330
 namespace ns_BSScript_NativeFunction1_TESObjectMISC_unsigned_int_BGSComponent_HasStub {
@@ -393,7 +391,6 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESObjectMISCBindings()
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESObjectMISCBindings
 
 // @f4 0x142adbb80
-namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESObjectMISCBindings {
 class BSFixedString;
 
 extern BSFixedString sStateVarNameC_BGSTESObjectMISCBindings;
@@ -406,7 +403,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESObjectMISCBindings()
     BSFixedString_ctor_char(&sStateVarNameC_BGSTESObjectMISCBindings, "::State");
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectMISCBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESObjectMISCBindings
 
 // @f4 0x142adbbb0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectMISCBindings {
@@ -444,14 +440,12 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectMISCBindings() { BSF
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectMISCBindings
 
 // @f4 0x142bfa6c0
-namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESObjectMISCBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sSelfVarNameC_BGSTESObjectMISCBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sSelfVarNameC_BGSTESObjectMISCBindings() { BSFixedString_dtor(&sSelfVarNameC_BGSTESObjectMISCBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESObjectMISCBindings
 
 // @f4 0x142bfa6d0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectMISCBindings {

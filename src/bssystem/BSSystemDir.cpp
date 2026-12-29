@@ -33,7 +33,6 @@ FileList::FileList(const char* pattern)
 }   // namespace ns_BSSystemDir_ctor
 
 // @f4 0x141b56a40
-namespace ns_BSSystemDir_dtor {
 void BSSystemDir_DoClose();
 
 void BSSystemDir_dtor(void)
@@ -41,7 +40,6 @@ void BSSystemDir_dtor(void)
     BSSystemDir_DoClose();
     return;
 }
-}   // namespace ns_BSSystemDir_dtor
 
 // @f4 0x141b56a50
 namespace ns_BSSystemDir_MakePartialDirPath {
@@ -112,11 +110,9 @@ bool BSSystemDir::MakePartialDirPath(char const* apPath, unsigned __int64 aStart
 }   // namespace ns_BSSystemDir_MakePartialDirPath
 
 // @f4 0x141b56b30
-namespace ns_BSSystemDir_MakeEntireDirPath {
 void BSSystemDir_MakePartialDirPath(void*, int);
 
 void BSSystemDir_MakeEntireDirPath(void* first)
 {
     BSSystemDir_MakePartialDirPath(first, 0);
 }
-}   // namespace ns_BSSystemDir_MakeEntireDirPath

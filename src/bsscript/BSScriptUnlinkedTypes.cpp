@@ -2123,10 +2123,8 @@ int BSScript_UnlinkedTypes_BuildInstructionOffsetMapFunctor_operator_call_Opcode
 }   // namespace ns_BSScript_UnlinkedTypes_BuildInstructionOffsetMapFunctor_operator_call_Opcode
 
 // @f4 0x14278f5e0
-namespace ns_BSScript_UnlinkedTypes_BuildInstructionOffsetMapFunctor_operator_call_Argument {
 // Returns zero.
 int BSScript_UnlinkedTypes_BuildInstructionOffsetMapFunctor_operator_call_Argument() { return 0; }
-}   // namespace ns_BSScript_UnlinkedTypes_BuildInstructionOffsetMapFunctor_operator_call_Argument
 
 // @f4 0x14278f5f0
 namespace ns_BSScript_UnlinkedTypes_UnpackInstructionsFunctor_dtor {
@@ -2581,7 +2579,6 @@ extern "C" void BSScriptUnlinkedTypes_lambda_3215cdc4_operator_call(Cls* self, v
 }   // namespace ns_BSScriptUnlinkedTypes_lambda_3215cdc4_operator_call
 
 // @f4 0x14278fe20
-namespace ns_BSScriptUnlinkedTypes_lambda_a2cee023_operator_call {
 extern uint8_t str_s_s_is_flagged_as_a_non_normal_function[];
 uint64_t BSFixedString_QString(uint64_t);
 void BSsprintf_char_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
@@ -2603,7 +2600,6 @@ void BSScriptUnlinkedTypes_lambda_a2cee023_operator_call(uint64_t *self,uint64_t
   BSFixedString_operator_shl((uint64_t)(arError),(uint64_t)(value4));
   return;
 }
-}   // namespace ns_BSScriptUnlinkedTypes_lambda_a2cee023_operator_call
 
 // @f4 0x14278fec0
 namespace ns_BSScriptUnlinkedTypes_lambda_aa2e6866_operator_call {
@@ -4283,7 +4279,6 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_2941130b_ctor(void** apTh
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2941130b_ctor
 
 // @f4 0x142791420
-namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3215cdc4_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_3215cdc4_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
 void BSFixedString_ctor(void* apMember);
@@ -4296,7 +4291,6 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_3215cdc4_ctor(void** apTh
 	BSFixedString_ctor(apThis + 2);
 	return apThis;
 }
-}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3215cdc4_ctor
 
 // @f4 0x142791460
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3e02586c_ctor {
@@ -4347,7 +4341,6 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_642ffada_ctor(void** apTh
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_642ffada_ctor
 
 // @f4 0x142791520
-namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_9fbbb53d_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_9fbbb53d_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
 void BSFixedString_ctor(void* apMember);
@@ -4360,7 +4353,6 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_9fbbb53d_ctor(void** apTh
 	BSFixedString_ctor(apThis + 2);
 	return apThis;
 }
-}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_9fbbb53d_ctor
 
 // @f4 0x142791560
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_a2cee023_ctor {
@@ -4540,7 +4532,6 @@ Object* BSScript_Internal_NativeFunctionStub_ctor(Object* apArg1, Object2* apArg
 }   // namespace ns_BSScript_Internal_NativeFunctionStub_ctor
 
 // @f4 0x1427917c0
-namespace ns_BSScript_UnlinkedTypes_UnpackInstructionsFunctor_ctor {
 extern uint8_t BSScript_UnlinkedTypes_UnpackInstructionsFunctor_vftable[];
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -4567,7 +4558,6 @@ BSScript_UnlinkedTypes_UnpackInstructionsFunctor_ctor(uint64_t *self,uint64_t ar
   self[7] = 0;
   return self;
 }
-}   // namespace ns_BSScript_UnlinkedTypes_UnpackInstructionsFunctor_ctor
 
 // @f4 0x142791860
 namespace ns_BSScrapArray_BSScript_UnlinkedTypes_FunctionDebugInfo_dtor {
@@ -6007,7 +5997,6 @@ TrackingInstructionFunctor* BSScript_UnlinkedTypes_BuildInstructionOffsetMapFunc
 }   // namespace ns_BSScript_UnlinkedTypes_BuildInstructionOffsetMapFunctor_scalar_deleting_dtor
 
 // @f4 0x142792830
-namespace ns_BSScript_UnlinkedTypes_CollectStringsFunctor_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -6030,7 +6019,6 @@ void* BSScript_UnlinkedTypes_CollectStringsFunctor_scalar_deleting_dtor(void** s
     }
     return self;
 }
-}   // namespace ns_BSScript_UnlinkedTypes_CollectStringsFunctor_scalar_deleting_dtor
 
 // @f4 0x142792880
 namespace ns_BSScript_UnlinkedTypes_CountInstructionInfo_scalar_deleting_dtor {
@@ -7047,7 +7035,6 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_uint_BSTScatterTableScrapAllocator(
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BSTScatterTableScrapAllocator
 
 // @f4 0x142793610
-namespace ns_BSTScatterTableKernel_HashToEntry_BSScriptUnlinkedTypes {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptUnlinkedTypes(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
@@ -7058,7 +7045,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptUnlinkedTypes(void
 
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSScriptUnlinkedTypes
 
 // @f4 0x142793630
 namespace ns_BSTScatterTableKernel_HashToEntry_BSScriptUnlinkedTypes_2 {
@@ -7118,12 +7104,10 @@ void BSTScatterTableKernel_NoOpFunctor_uint_BSTScatterTableScrapAllocator()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BSTScatterTableScrapAllocator
 
 // @f4 0x142793690
-namespace ns_BSTScatterTableKernel_NoOpFunctor_uchar_BSTScatterTableScrapAllocator {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_uchar_BSTScatterTableScrapAllocator()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uchar_BSTScatterTableScrapAllocator
 
 // @f4 0x1427936a0
 namespace ns_BSBitReader_Peek {
@@ -7434,7 +7418,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BSScriptUnlinkedTypes()
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptUnlinkedTypes
 
 // @f4 0x142b49250
-namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptUnlinkedTypes {
 class BSFixedString;
 
 extern BSFixedString sSelfVarNameC_BSScriptUnlinkedTypes;
@@ -7447,7 +7430,6 @@ void init_BSScript_Constants_sSelfVarNameC_BSScriptUnlinkedTypes()
     BSFixedString_ctor_char(&sSelfVarNameC_BSScriptUnlinkedTypes, "self");
     atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BSScriptUnlinkedTypes);
 }
-}   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptUnlinkedTypes
 
 // @f4 0x142b49280
 namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptUnlinkedTypes {
@@ -7491,14 +7473,12 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptUnlinkedTypes() { BSFixe
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptUnlinkedTypes
 
 // @f4 0x142c07bf0
-namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptUnlinkedTypes {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sEmptyStateNameC_BSScriptUnlinkedTypes;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptUnlinkedTypes() { BSFixedString_dtor(&sEmptyStateNameC_BSScriptUnlinkedTypes); }
-}   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptUnlinkedTypes
 
 // @f4 0x142c07c00
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptUnlinkedTypes {

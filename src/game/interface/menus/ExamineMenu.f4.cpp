@@ -15011,11 +15011,9 @@ SettingT<INISettingCollection> bShowAllModRanks("bShowAllModRanks:Interface", fa
 }   // namespace ns_init_bShowAllModRanks
 
 // @f4 0x142a83ba0
-namespace ns_init_fInspectModeThumbstickToPanSpeed {
 // src: PC_PDB_2019 0x142a83ba0: fInspectModeThumbstickToPanSpeed. One definition, two functions: its dynamic initializer 0x142a83ba0 and its atexit
 // destructor 0x142bcc280.
 SettingT<INISettingCollection> fInspectModeThumbstickToPanSpeed("fInspectModeThumbstickToPanSpeed:Interface", 0.5f);
-}   // namespace ns_init_fInspectModeThumbstickToPanSpeed
 
 // @f4 0x142bcc080
 namespace ns_atexit_bShowAllModRanks {
@@ -15025,11 +15023,9 @@ SettingT<INISettingCollection> bShowAllModRanks("bShowAllModRanks:Interface", fa
 }   // namespace ns_atexit_bShowAllModRanks
 
 // @f4 0x142bcc0c0
-namespace ns_atexit_fInspect3DScreenPositionX {
 // src: PC_PDB_2019 0x142a83890: fInspect3DScreenPositionX. One definition, two functions: its dynamic initializer 0x142a83890 and its atexit
 // destructor 0x142bcc0c0.
 SettingT<INISettingCollection> fInspect3DScreenPositionX("fInspect3DScreenPositionX:Interface", 0.5f);
-}   // namespace ns_atexit_fInspect3DScreenPositionX
 
 // @f4 0x142bcc100
 namespace ns_atexit_fInspect3DScreenPositionY {
@@ -15039,11 +15035,9 @@ SettingT<INISettingCollection> fInspect3DScreenPositionY("fInspect3DScreenPositi
 }   // namespace ns_atexit_fInspect3DScreenPositionY
 
 // @f4 0x142bcc140
-namespace ns_atexit_fInspectItemScreenScale {
 // src: PC_PDB_2019 0x142a83970: fInspectItemScreenScale. One definition, two functions: its dynamic initializer 0x142a83970 and its atexit
 // destructor 0x142bcc140.
 SettingT<INISettingCollection> fInspectItemScreenScale("fInspectItemScreenScale:Interface", 1.5f);
-}   // namespace ns_atexit_fInspectItemScreenScale
 
 // @f4 0x142bcc180
 namespace ns_atexit_fInspectModeMaxZoomDistance {
@@ -15053,11 +15047,9 @@ SettingT<INISettingCollection> fInspectModeMaxZoomDistance("fInspectModeMaxZoomD
 }   // namespace ns_atexit_fInspectModeMaxZoomDistance
 
 // @f4 0x142bcc1c0
-namespace ns_atexit_fInspectModeMinZoomDistance {
 // src: PC_PDB_2019 0x142a83a50: fInspectModeMinZoomDistance. One definition, two functions: its dynamic initializer 0x142a83a50 and its atexit
 // destructor 0x142bcc1c0.
 SettingT<INISettingCollection> fInspectModeMinZoomDistance("fInspectModeMinZoomDistance:Interface", -42.5f);
-}   // namespace ns_atexit_fInspectModeMinZoomDistance
 
 // @f4 0x142bcc200
 namespace ns_atexit_fInspectModePCControlsZoomMultiplier {
@@ -15067,11 +15059,9 @@ SettingT<INISettingCollection> fInspectModePCControlsZoomMultiplier("fInspectMod
 }   // namespace ns_atexit_fInspectModePCControlsZoomMultiplier
 
 // @f4 0x142bcc240
-namespace ns_atexit_fInspectModeThumbstickAxisMin {
 // src: PC_PDB_2019 0x142a83b30: fInspectModeThumbstickAxisMin. One definition, two functions: its dynamic initializer 0x142a83b30 and its atexit
 // destructor 0x142bcc240.
 SettingT<INISettingCollection> fInspectModeThumbstickAxisMin("fInspectModeThumbstickAxisMin:Interface", 0.35f);
-}   // namespace ns_atexit_fInspectModeThumbstickAxisMin
 
 // @f4 0x142bcc280
 namespace ns_atexit_fInspectModeThumbstickToPanSpeed {
@@ -15081,11 +15071,9 @@ SettingT<INISettingCollection> fInspectModeThumbstickToPanSpeed("fInspectModeThu
 }   // namespace ns_atexit_fInspectModeThumbstickToPanSpeed
 
 // @f4 0x142bcc2c0
-namespace ns_atexit_fInspectModeTriggerRepeatRate {
 // src: PC_PDB_2019 0x142a83c10: fInspectModeTriggerRepeatRate. One definition, two functions: its dynamic initializer 0x142a83c10 and its atexit
 // destructor 0x142bcc2c0.
 SettingT<INISettingCollection> fInspectModeTriggerRepeatRate("fInspectModeTriggerRepeatRate:Interface", 0.016666f);
-}   // namespace ns_atexit_fInspectModeTriggerRepeatRate
 
 // @f4 0x142bcc300
 namespace ns_atexit_fInspectModeZoomDelta {

@@ -735,7 +735,6 @@ void ResetMeshes(NiMeshPSysData* data)
 }   // namespace ns_NiMeshPSysData_ResolveAddedParticles
 
 // @f4 0x141c66d50
-namespace ns_NiMeshPSysData_GetPool {
 uint64_t NiMeshPSysData_GetPool(uint64_t self, uint64_t auiPool)
 {
     const uint16_t value1 = *reinterpret_cast<const uint16_t*>(self + 0xd2);
@@ -746,7 +745,6 @@ uint64_t NiMeshPSysData_GetPool(uint64_t self, uint64_t auiPool)
     }
     return static_cast<uint64_t>(0);
 }
-}   // namespace ns_NiMeshPSysData_GetPool
 
 // @f4 0x141c67000
 namespace ns_NiMeshPSysData_ProcessClone {
@@ -839,7 +837,6 @@ Object* NiMeshPSysData_ctor(Object* apThis)
 }   // namespace ns_NiMeshPSysData_ctor
 
 // @f4 0x141c670b0
-namespace ns_CreateNS_NiMeshPSysData_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiMeshPSysData_CreateObject();
 
@@ -848,7 +845,6 @@ void CreateNS_NiMeshPSysData_Create(void)
     NiMeshPSysData_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiMeshPSysData_Create
 
 // @f4 0x141c670c0
 namespace ns_NiTArray_ctor_NiTObjectArray {
@@ -998,7 +994,6 @@ void* NiTPrimitiveArray_scalar_deleting_dtor_NiTObjectArray(NiTPrimitiveArray_Ni
 }   // namespace ns_NiTPrimitiveArray_scalar_deleting_dtor_NiTObjectArray
 
 // @f4 0x141c67290
-namespace ns_NiMeshPSysData_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1018,7 +1013,6 @@ void* NiMeshPSysData_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiMeshPSysData_scalar_deleting_dtor
 
 // @f4 0x141c67380
 namespace ns_NiMeshPSysData_GetRTTI {
@@ -1168,7 +1162,6 @@ void NiTArray_SetSize_NiTObjectArray(PointerArray* array, uint16_t newSize)
 }   // namespace ns_NiTArray_SetSize_NiTObjectArray
 
 // @f4 0x142af2c70
-namespace ns_init_NiMeshPSysData_ms_RTTI {
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t NiMeshPSysData_ms_RTTI;
@@ -1180,4 +1173,3 @@ void init_NiMeshPSysData_ms_RTTI()
 {
     NiRTTI_ctor(&NiMeshPSysData_ms_RTTI, "NiMeshPSysData", &NiPSysData_ms_RTTI);
 }
-}   // namespace ns_init_NiMeshPSysData_ms_RTTI

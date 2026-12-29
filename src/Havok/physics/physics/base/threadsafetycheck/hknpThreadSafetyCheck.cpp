@@ -261,7 +261,6 @@ void hknpThreadSafetyCheck::setEnabled(bool enabled)
 }   // namespace ns_hknpThreadSafetyCheck_setEnabled
 
 // @f4 0x1414b2a20
-namespace ns_hkCriticalSection_dtor {
 extern void (*imp_DeleteCriticalSection)(void);
 
 void hkCriticalSection_dtor(void)
@@ -269,7 +268,6 @@ void hkCriticalSection_dtor(void)
     imp_DeleteCriticalSection();
     return;
 }
-}   // namespace ns_hkCriticalSection_dtor
 
 // @f4 0x1414b2a30
 namespace ns_hknpThreadSafetyCheck_State_operator_assign {
@@ -308,7 +306,6 @@ bool BSHavokErrorIsTrue()
 }   // namespace ns_BSHavokErrorStuff_BSHavokErrorIsTrue
 
 // @f4 0x1414b2a50
-namespace ns_hkCriticalSection_enter {
 extern void (*imp_EnterCriticalSection)(void);
 
 void hkCriticalSection_enter(void)
@@ -316,10 +313,8 @@ void hkCriticalSection_enter(void)
     imp_EnterCriticalSection();
     return;
 }
-}   // namespace ns_hkCriticalSection_enter
 
 // @f4 0x1414b2a60
-namespace ns_hknpThreadSafetyCheck_getThreadId {
 extern uint64_t hkThread_getMyThreadId(void);
 
 uint32_t hknpThreadSafetyCheck_getThreadId(void)
@@ -329,4 +324,3 @@ uint32_t hknpThreadSafetyCheck_getThreadId(void)
   myThreadId = (uint32_t)hkThread_getMyThreadId();
   return myThreadId & 0xffffff;
 }
-}   // namespace ns_hknpThreadSafetyCheck_getThreadId

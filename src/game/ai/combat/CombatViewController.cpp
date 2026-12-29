@@ -316,12 +316,10 @@ extern "C" void CombatViewController_LoadGame(Cls* self, void* src)
 }   // namespace ns_CombatViewController_LoadGame
 
 // @f4 0x1409bbff0
-namespace ns_CombatViewController_FinishLoadGame {
 // Does nothing (an empty override or callback).
 void CombatViewController_FinishLoadGame()
 {
 }
-}   // namespace ns_CombatViewController_FinishLoadGame
 
 // @f4 0x1409bc000
 namespace ns_CombatViewController_GetObjectType {
@@ -819,7 +817,6 @@ extern "C" void CombatViewControllerPath_FinishLoadGame(CombatViewControllerPath
 }   // namespace ns_CombatViewControllerPath_FinishLoadGame
 
 // @f4 0x1409bcc10
-namespace ns_CombatViewControllerPath_GetObjectType {
 extern uint32_t CombatViewControllerPath_GetClassType_local_static_guard;
 extern const char str_CombatViewControllerPath[];
 extern uint32_t CombatViewControllerPath_GetClassType_uiclassType;
@@ -833,7 +830,6 @@ uint32_t CombatViewControllerPath_GetObjectType()
     }
     return CombatViewControllerPath_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatViewControllerPath_GetObjectType
 
 // @f4 0x1409bcc60
 namespace ns_CombatViewController_lambda_ec5838b6_operator_call {
@@ -888,7 +884,6 @@ bool CombatViewController_lambda_a28ae833_operator_call(void*, void* entry)
 }   // namespace ns_CombatViewController_lambda_a28ae833_operator_call
 
 // @f4 0x1409bcd90
-namespace ns_CombatViewController_lambda_a28ae833_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
@@ -897,7 +892,6 @@ bool CombatViewController_lambda_a28ae833_helper_func_cdecl(void* object) {
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_CombatViewController_lambda_a28ae833_helper_func_cdecl
 
 // @f4 0x1409bcde0
 namespace ns_CombatViewController_lambda_ea34f255_operator_call {
@@ -2093,7 +2087,6 @@ void* CombatViewControllerPath::CombatViewControllerPath_scalar_deleting_dtor(ui
 }   // namespace ns_CombatViewControllerPath_scalar_deleting_dtor
 
 // @f4 0x1409bdbb0
-namespace ns_CombatViewControllerStandard_scalar_deleting_dtor {
 extern "C" void* CombatViewController_vftable;
 extern "C" void CombatController_RemoveViewController(void* self, void* obj);
 extern "C" void CombatObjectBase_dtor(void* self);
@@ -2117,7 +2110,6 @@ extern "C" CombatViewController* CombatViewControllerStandard_scalar_deleting_dt
     }
     return self;
 }
-}   // namespace ns_CombatViewControllerStandard_scalar_deleting_dtor
 
 // @f4 0x1409bdc30
 namespace ns_CombatViewController_ClearCombatController {
@@ -2461,7 +2453,6 @@ uint32_t CombatViewControllerGlance_GetClassType()
 }   // namespace ns_CombatViewControllerGlance_GetClassType
 
 // @f4 0x1409bdeb0
-namespace ns_CombatViewControllerPath_GetClassType {
 extern uint32_t CombatViewControllerPath_GetClassType_local_static_guard;
 extern const char str_CombatViewControllerPath[];
 extern uint32_t CombatViewControllerPath_GetClassType_uiclassType;
@@ -2475,7 +2466,6 @@ uint32_t CombatViewControllerPath_GetClassType()
     }
     return CombatViewControllerPath_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatViewControllerPath_GetClassType
 
 // @f4 0x1409bdef0
 namespace ns_CombatViewControllerStandard_GetClassType {
@@ -2526,7 +2516,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatViewController
 
 // @f4 0x142a737f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatViewController {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatViewController;
 
@@ -2534,7 +2523,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatViewCon
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatViewController);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatViewController
 
 // @f4 0x142a73800
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatViewController {
@@ -2572,7 +2560,6 @@ void init_CombatEventT_CombatPathStateChangeEvent_uiEventID_CombatViewController
 }   // namespace ns_init_CombatEventT_CombatPathStateChangeEvent_uiEventID_CombatViewController
 
 // @f4 0x142a73840
-namespace ns_init_DEG_15_CombatViewController {
 extern float DEG_1_CombatViewController;
 extern float real_41700000;
 extern float DEG_15_CombatViewController;
@@ -2581,7 +2568,6 @@ void init_DEG_15_CombatViewController()
 {
 	DEG_15_CombatViewController = real_41700000 * DEG_1_CombatViewController;
 }
-}   // namespace ns_init_DEG_15_CombatViewController
 
 // @f4 0x142a73860
 namespace ns_init_DEG_1_CombatViewController {
@@ -2618,7 +2604,6 @@ float init_bhkConvert_fBS2HkScaleSC_CombatViewController()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatViewController
 
 // @f4 0x142a738b0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatViewController {
 extern float DEG_15_CombatViewController;
 extern float fMaxAngleToConsiderForwardC_CombatViewController;
 
@@ -2626,7 +2611,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatViewController()
 {
     fMaxAngleToConsiderForwardC_CombatViewController = DEG_15_CombatViewController;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatViewController
 
 // @f4 0x142a738d0
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatViewController {
@@ -2665,7 +2649,6 @@ void init_registerCombatViewControllerGlance()
 }   // namespace ns_init_registerCombatViewControllerGlance
 
 // @f4 0x142a73930
-namespace ns_init_registerCombatViewControllerPath {
 extern unsigned char registerCombatViewControllerPath[];
 void AutoRegisterCombatObject_CombatViewControllerPath_ctor(void*);
 void atexit_atonexit(void (*)());
@@ -2676,7 +2659,6 @@ void init_registerCombatViewControllerPath()
     AutoRegisterCombatObject_CombatViewControllerPath_ctor(registerCombatViewControllerPath);
     atexit_atonexit(atexit_registerCombatViewControllerPath);
 }
-}   // namespace ns_init_registerCombatViewControllerPath
 
 // @f4 0x142a73950
 namespace ns_init_registerCombatViewControllerStandard {
@@ -2723,7 +2705,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatViewController()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatViewController
 
 // @f4 0x142bc5f20
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatViewController {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -2738,7 +2719,6 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatViewController
 
 // @f4 0x142bc5f80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatViewController {
@@ -2768,7 +2748,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatViewController
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatViewController
 
 // @f4 0x142bc5fb0
-namespace ns_atexit_registerCombatViewControllerGlance {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_CombatObjectBase_vftable;
@@ -2778,7 +2757,6 @@ void atexit_registerCombatViewControllerGlance()
 {
     registerCombatViewControllerGlance = &IBSTCreator_CombatObjectBase_vftable;
 }
-}   // namespace ns_atexit_registerCombatViewControllerGlance
 
 // @f4 0x142bc5fc0
 namespace ns_atexit_registerCombatViewControllerPath {

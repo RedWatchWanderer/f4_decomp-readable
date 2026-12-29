@@ -129,7 +129,6 @@ void NiSingleInterpController::NiSingleInterpController_LoadBinary(NiStream& str
 }   // namespace ns_NiSingleInterpController_LoadBinary
 
 // @f4 0x141c1f8b0
-namespace ns_NiSingleInterpController_LinkObject {
 void NiInterpController_LinkObject();
 
 void NiSingleInterpController_LinkObject(void)
@@ -137,7 +136,6 @@ void NiSingleInterpController_LinkObject(void)
     NiInterpController_LinkObject();
     return;
 }
-}   // namespace ns_NiSingleInterpController_LinkObject
 
 // @f4 0x141c1f8c0
 namespace ns_NiSingleInterpController_RegisterStreamables {
@@ -291,28 +289,22 @@ bool IsEqual(NiSingleInterpController* controller, NiSingleInterpController* oth
 }   // namespace ns_NiSingleInterpController_IsEqual
 
 // @f4 0x141c1f9c0
-namespace ns_NiSingleInterpController_GetInterpolatorCount {
 // NiSingleInterpController virtual slot 50: reports a fixed affirmative result.
 int NiSingleInterpController_GetInterpolatorCount()
 {
     return 1;
 }
-}   // namespace ns_NiSingleInterpController_GetInterpolatorCount
 
 // @f4 0x141c1f9d0
-namespace ns_NiSingleInterpController_GetInterpolatorID {
 // NiSingleInterpController virtual slot 51 (src: RTTI): default stub returning zero.
 int NiSingleInterpController_GetInterpolatorID()
 {
     return 0;
 }
-}   // namespace ns_NiSingleInterpController_GetInterpolatorID
 
 // @f4 0x141c1f9e0
-namespace ns_NiSingleInterpController_GetInterpolatorIndex {
 // src: RTTI — virtual slot 52 of NiSingleInterpController: returns 0.
 int NiSingleInterpController_GetInterpolatorIndex(void) { return 0; }
-}   // namespace ns_NiSingleInterpController_GetInterpolatorIndex
 
 // @f4 0x141c1f9f0
 namespace ns_NiSingleInterpController_GetInterpolatorIndexFx {
@@ -965,7 +957,6 @@ const NiRTTI* NiSingleInterpController::GetRTTI() const
 }   // namespace ns_NiSingleInterpController_GetRTTI
 
 // @f4 0x142af0aa0
-namespace ns_init_NiSingleInterpController_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiSingleInterpController_ms_RTTI;
@@ -977,4 +968,3 @@ void init_NiSingleInterpController_ms_RTTI()
 {
     NiRTTI_ctor(&NiSingleInterpController_ms_RTTI, "NiSingleInterpController", &NiInterpController_ms_RTTI);
 }
-}   // namespace ns_init_NiSingleInterpController_ms_RTTI

@@ -714,7 +714,6 @@ uint32_t BSTArray_BSNavmesh_BSScrapArrayAllocator_Add(ScrapArray* array, void** 
 }   // namespace ns_BSTArray_BSNavmesh_BSScrapArrayAllocator_Add
 
 // @f4 0x1424d4670
-namespace ns_BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_Add {
 class BSScrapArrayAllocator;
 uint64_t BSTArray_ConstructItems_BSPathSmootherPOVLink(uint64_t, uint32_t, uint32_t, uint64_t);
 
@@ -728,7 +727,6 @@ uint32_t BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_Add(uint64_t self,
     }
     return callResult571;
 }
-}   // namespace ns_BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_Add
 
 // @f4 0x1424d46e0
 namespace ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_Add {

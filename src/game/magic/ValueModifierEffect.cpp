@@ -1023,7 +1023,6 @@ int ValueModifierEffect_lambda_d148fe26_operator_call(Target** slot)
 }   // namespace ns_ValueModifierEffect_lambda_d148fe26_operator_call
 
 // @f4 0x140c8b860
-namespace ns_ValueModifierEffect_lambda_db67f466_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -1033,7 +1032,6 @@ bool ValueModifierEffect_lambda_db67f466_operator_call(unsigned int* apValue, vo
 		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_ValueModifierEffect_lambda_db67f466_operator_call
 
 // @f4 0x140c8b8e0
 namespace ns_ValueModifierEffect_lambda_5066df53_operator_call {
@@ -1195,7 +1193,6 @@ int ValueModifierEffect_lambda_d229ee97_operator_call(TypeMatcher* matcher, Form
 }   // namespace ns_ValueModifierEffect_lambda_d229ee97_operator_call
 
 // @f4 0x140c8bc40
-namespace ns_ValueModifierEffect_lambda_ca9c4543_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
 int ValueModifierEffect_lambda_ca9c4543_operator_call(void* apArg1)
@@ -1204,7 +1201,6 @@ int ValueModifierEffect_lambda_ca9c4543_operator_call(void* apArg1)
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_ValueModifierEffect_lambda_ca9c4543_operator_call
 
 // @f4 0x140c8bc80
 namespace ns_ValueModifierEffect_lambda_c2cbe7f1_operator_call {
@@ -1386,7 +1382,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ValueModifierEffect
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ValueModifierEffect
 
 // @f4 0x142a99470
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ValueModifierEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ValueModifierEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1395,7 +1390,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ValueModifierEffect()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ValueModifierEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ValueModifierEffect
 
 // @f4 0x142a99480
 namespace ns_init_DEG_15_ValueModifierEffect {
@@ -1477,7 +1471,6 @@ void init_Movement_Constants_fSmallAngleS_ValueModifierEffect()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_ValueModifierEffect
 
 // @f4 0x142a99550
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ValueModifierEffect {
 extern float DEG_1_ValueModifierEffect;
 extern float fSmallAngleSpeedS_ValueModifierEffect;
 
@@ -1485,7 +1478,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_ValueModifierEffect()
 {
     fSmallAngleSpeedS_ValueModifierEffect = DEG_1_ValueModifierEffect;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ValueModifierEffect
 
 // @f4 0x142a99570
 namespace ns_init_bhkConvert_vBS2HkScaleSC_ValueModifierEffect {
@@ -1580,10 +1572,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ValueModifierEffe
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ValueModifierEffect
 
 // @f4 0x142bd6510
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ValueModifierEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ValueModifierEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ValueModifierEffect

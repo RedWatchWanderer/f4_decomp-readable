@@ -12098,14 +12098,12 @@ void init_LostCollisionSetLock()
 }   // namespace ns_init_LostCollisionSetLock
 
 // @f4 0x142a64e20
-namespace ns_init_RemoveObstaclesLock {
 extern uint32_t RemoveObstaclesLock_uiLockCount;
 
 void init_RemoveObstaclesLock()
 {
     RemoveObstaclesLock_uiLockCount = 0;
 }
-}   // namespace ns_init_RemoveObstaclesLock
 
 // @f4 0x142a64e30
 namespace ns_init_UpdateLock_NavMeshObstacleManager {

@@ -1778,7 +1778,6 @@ int hkbLuaBase::hklua_hkbGetHandleEventName(hkbInternal::lua_State* L)
 }   // namespace ns_hkbLuaBase_hklua_hkbGetHandleEventName
 
 // @f4 0x1419f9940
-namespace ns_hkbLuaBase_hklua_hkbIsNodeActive {
 void* hkbInternal_luaL_checklstring(void* obj, int mode, int zero);
 void* hkbLuaBase_getOptions(void* obj);
 void* hkbLuaBase_accessContext(void* obj, void* arg);
@@ -1796,7 +1795,6 @@ int hkbLuaBase_hklua_hkbIsNodeActive(void* obj)
     hkbInternal_lua_pushboolean(obj, result);
     return 1;
 }
-}   // namespace ns_hkbLuaBase_hklua_hkbIsNodeActive
 
 // @f4 0x1419f9b50
 namespace ns_hkbLuaBase_hklua_hkbCastRay {
@@ -3427,7 +3425,6 @@ bool hkbLuaBase_hkReal_isType()
 }   // namespace ns_hkbLuaBase_hkReal_isType
 
 // @f4 0x1419fbef0
-namespace ns_hkbLuaBase_int_push {
 void hkbInternal_lua_pushinteger();
 
 void hkbLuaBase_int_push(void)
@@ -3435,7 +3432,6 @@ void hkbLuaBase_int_push(void)
     hkbInternal_lua_pushinteger();
     return;
 }
-}   // namespace ns_hkbLuaBase_int_push
 
 // @f4 0x1419fbf00
 namespace ns_hkbLuaBase_int_isType {
@@ -5332,14 +5328,12 @@ void* hkbLuaBase_hkVector4_check(void* object, uint32_t type)
 }   // namespace ns_hkbLuaBase_hkVector4_check
 
 // @f4 0x1419fe060
-namespace ns_hkbLuaBase_hkVector4_isType {
 void hkbLuaBase_isUserData(void*, void*, const char*);
 
 void hkbLuaBase_hkVector4_isType(void* apArg1, void* apArg2)
 {
     hkbLuaBase_isUserData(apArg1, apArg2, "Havok.hkVector4");
 }
-}   // namespace ns_hkbLuaBase_hkVector4_isType
 
 // @f4 0x1419fe080
 namespace ns_hkbLuaBase_hkVector4_gc {
@@ -7440,7 +7434,6 @@ int hkbLuaBase::hkQsTransform_isOk(hkbInternal::lua_State* L) {
 }   // namespace ns_hkbLuaBase_hkQsTransform_isOk
 
 // @f4 0x141a006d0
-namespace ns_hkbLuaBase_hkQsTransform_isApproximatelyEqual {
 void* hkbLuaBase_checkNumArgs(void*,uint32_t,const char*);
 float hkbLuaBase_hkReal_check(void* self, int count);
 void* hkbLuaBase_hkQsTransform_check(void*,uint32_t);
@@ -7457,7 +7450,6 @@ int hkbLuaBase_hkQsTransform_isApproximatelyEqual(void* self)
     hkbLuaBase_bool_push(self, equal);
     return 1;
 }
-}   // namespace ns_hkbLuaBase_hkQsTransform_isApproximatelyEqual
 
 // @f4 0x141a00760
 namespace ns_hkbLuaBase_hkQsTransform_setZero {

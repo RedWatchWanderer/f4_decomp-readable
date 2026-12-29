@@ -10,8 +10,6 @@ SettingT<INISettingCollection> uHUDMessageThrottleTimeMS("uHUDMessageThrottleTim
 }   // namespace ns_init_uHUDMessageThrottleTimeMS
 
 // @f4 0x142bc89b0
-namespace ns_atexit_uHUDMessageThrottleTimeMS {
 // src: PC_PDB_2019 0x142a79cc0: uHUDMessageThrottleTimeMS. One definition, two functions: its dynamic initializer 0x142a79cc0 and its atexit
 // destructor 0x142bc89b0.
 SettingT<INISettingCollection> uHUDMessageThrottleTimeMS("uHUDMessageThrottleTimeMS:Interface", 5000u);
-}   // namespace ns_atexit_uHUDMessageThrottleTimeMS

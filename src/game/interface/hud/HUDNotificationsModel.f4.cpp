@@ -3923,11 +3923,9 @@ SettingT<INISettingCollection> bCanPlayAnotherSoundIfAlreadyDisplaying("bCanPlay
 }   // namespace ns_atexit_bCanPlayAnotherSoundIfAlreadyDisplaying
 
 // @f4 0x142bca3c0
-namespace ns_atexit_fQuestFadePerSecond {
 // src: PC_PDB_2019 0x142a7fe40: fQuestFadePerSecond. One definition, two functions: its dynamic initializer 0x142a7fe40 and its atexit
 // destructor 0x142bca3c0.
 SettingT<INISettingCollection> fQuestFadePerSecond("fQuestFadePerSecond:Interface", 150.0f);
-}   // namespace ns_atexit_fQuestFadePerSecond
 
 // @f4 0x142bca400
 namespace ns_atexit_fXPAnimSpeed {

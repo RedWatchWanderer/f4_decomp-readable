@@ -501,7 +501,6 @@ ConcreteFormFactory<TESKey, 47>* ConcreteObjectFormFactory_TESKey_47_19_1_scalar
 #pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
 
 // @f4 0x14031b580
-namespace ns_TESKey_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -522,7 +521,6 @@ void* TESKey_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_TESKey_scalar_deleting_dtor
 
 // @f4 0x14031b5e0
 namespace ns_ConcreteFormFactory_TESKey_47_Create {
@@ -564,7 +562,6 @@ TESKey* ConcreteFormFactory<TESKey, static_cast<ENUM_FORM_ID>(47)>::DoCreate()
 }   // namespace ns_ConcreteFormFactory_TESKey_47_Create
 
 // @f4 0x14031b630
-namespace ns_ConcreteFormFactory_TESKey_47_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -573,7 +570,6 @@ ENUM_FORM_ID GetTESKeyFactoryFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x2f);
 }
-}   // namespace ns_ConcreteFormFactory_TESKey_47_GetFormID
 
 // @f4 0x14031b640
 namespace ns_ConcreteFormFactory_TESKey_47_GetFormName {
@@ -612,7 +608,6 @@ void* ConcreteObjectFormFactory_TESKey_47_19_1_GetObjectName(UnkObject* self) {
 }   // namespace ns_ConcreteObjectFormFactory_TESKey_47_19_1_GetObjectName
 
 // @f4 0x14031b670
-namespace ns_ConcreteObjectFormFactory_TESKey_47_19_1_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -621,7 +616,6 @@ OBJECT_TYPE GetTESKeyFactoryObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x13);
 }
-}   // namespace ns_ConcreteObjectFormFactory_TESKey_47_19_1_GetObjectType
 
 // @f4 0x14031b680
 namespace ns_TESObjectMISC_LoadImpl {
@@ -632,14 +626,12 @@ void TESObjectMISC_LoadImpl()
 }   // namespace ns_TESObjectMISC_LoadImpl
 
 // @f4 0x14031b690
-namespace ns_TESObjectMISC_SaveImpl {
 class TESObjectMISC;
 
 // src: RTTI and CommonLibF4, TESObjectMISC::SaveImpl, slot 0x67.
 extern "C" void TESObjectMISC_SaveImpl(TESObjectMISC*)
 {
 }
-}   // namespace ns_TESObjectMISC_SaveImpl
 
 // @f4 0x1429c3e00
 namespace ns_init_sKeyFactory {

@@ -1162,7 +1162,6 @@ bool HUDRadiationModel_lambda_e24a9382_operator_call(uint32_t* key, uint64_t* va
 }   // namespace ns_HUDRadiationModel_lambda_e24a9382_operator_call
 
 // @f4 0x140aab940
-namespace ns_HUDRadiationModel_lambda_ed003c11_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -1173,7 +1172,6 @@ bool HUDRadiationModel_lambda_ed003c11_operator_call(uint32_t* key, uint64_t* va
     }
     return false;
 }
-}   // namespace ns_HUDRadiationModel_lambda_ed003c11_operator_call
 
 // @f4 0x140aab9c0
 namespace ns_HUDRadiationModel_lambda_c45697cc_operator_call {
@@ -1316,7 +1314,6 @@ bool HUDRadiationModel_lambda_82d5110b_helper_func_cdecl(ManagedObject* const& o
 }   // namespace ns_HUDRadiationModel_lambda_82d5110b_helper_func_cdecl
 
 // @f4 0x140aabca0
-namespace ns_HUDRadiationModel_lambda_845e3efa_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -1326,7 +1323,6 @@ bool HUDRadiationModel_lambda_845e3efa_operator_call(void*, void** handle)
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_HUDRadiationModel_lambda_845e3efa_operator_call
 
 // @f4 0x140aabcc0
 namespace ns_HUDRadiationModel_lambda_845e3efa_helper_func_cdecl {
@@ -1863,7 +1859,6 @@ void MagicTarget_ForEachActiveEffect_lambda_5cc831d3(Source* source, Arg* arg)
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_5cc831d3
 
 // @f4 0x140aac7f0
-namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_CurrentRadiationSourceCount {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CurrentRadiationSourceCount[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount;
 void* BSTGlobalEvent_EventSource_CurrentRadiationSourceCount_ctor(void*, void*);
@@ -1875,7 +1870,6 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_CurrentRadiationSourceCount(void* ap
         BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount = BSTGlobalEvent_EventSource_CurrentRadiationSourceCount_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CurrentRadiationSourceCount, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_CurrentRadiationSourceCount
 
 // @f4 0x140aac820
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CurrentRadiationSourceCount {
@@ -3452,7 +3446,6 @@ void* BSTEventSink_scalar_deleting_dtor_CurrentRadiationSourceCount(void** self,
 }   // namespace ns_BSTEventSink_scalar_deleting_dtor_CurrentRadiationSourceCount
 
 // @f4 0x140aae280
-namespace ns_BSTEventSink_scalar_deleting_dtor_CurrentRadsDisplayMagnitude {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3475,7 +3468,6 @@ void* BSTEventSink_scalar_deleting_dtor_CurrentRadsDisplayMagnitude(void** self,
     }
     return self;
 }
-}   // namespace ns_BSTEventSink_scalar_deleting_dtor_CurrentRadsDisplayMagnitude
 
 // @f4 0x140aae2d0
 namespace ns_BSTEventSink_scalar_deleting_dtor_CurrentRadsPercentOfLethal {
@@ -3918,14 +3910,12 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_Allocate(Obj* self,
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_Allocate
 
 // @f4 0x140aae8e0
-namespace ns_BSTSmallArrayHeapAllocator_104_Allocate {
 void BSTSmallArrayHeapAllocatorCore_Allocate(void*, void*, void*, int);
 
 void BSTSmallArrayHeapAllocator_104_Allocate(void* apArg1, void* apArg2, void* apArg3)
 {
     BSTSmallArrayHeapAllocatorCore_Allocate(apArg1, apArg2, apArg3, 0x68);
 }
-}   // namespace ns_BSTSmallArrayHeapAllocator_104_Allocate
 
 // @f4 0x140aae8f0
 namespace ns_BSTSmallArrayHeapAllocator_128_Allocate {
@@ -4464,12 +4454,10 @@ void BSTArray_DestructItems_BSTEventSink_CurrentRadiationSourceCount()
 }   // namespace ns_BSTArray_DestructItems_BSTEventSink_CurrentRadiationSourceCount
 
 // @f4 0x140aaeeb0
-namespace ns_BSTArray_DestructItems_BSTValueRequestEvent_CurrentRadiationSourceCount {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSTValueRequestEvent_CurrentRadiationSourceCount()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_BSTValueRequestEvent_CurrentRadiationSourceCount
 
 // @f4 0x140aaeec0
 namespace ns_BSTArray_DestructItems_PlayerRadiationDamageData {
@@ -6572,7 +6560,6 @@ void init_DEG_1_HUDRadiationModel()
 }   // namespace ns_init_DEG_1_HUDRadiationModel
 
 // @f4 0x142a810d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDRadiationModel {
 extern unsigned char EmptyIdentifierSC_HUDRadiationModel[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6580,7 +6567,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDRadiationModel()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDRadiationModel, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDRadiationModel
 
 // @f4 0x142a81140
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDRadiationModel {

@@ -113,7 +113,6 @@ void BSPSysInheritVelocityModifier_LinkObject(Object* apThis, unsigned __int64 a
 }   // namespace ns_BSPSysInheritVelocityModifier_LinkObject
 
 // @f4 0x141c5c890
-namespace ns_BSPSysInheritVelocityModifier_RegisterStreamables {
 void NiPSysModifier_RegisterStreamables();
 
 void BSPSysInheritVelocityModifier_RegisterStreamables(void)
@@ -121,7 +120,6 @@ void BSPSysInheritVelocityModifier_RegisterStreamables(void)
     NiPSysModifier_RegisterStreamables();
     return;
 }
-}   // namespace ns_BSPSysInheritVelocityModifier_RegisterStreamables
 
 // @f4 0x141c5c8a0
 namespace ns_BSPSysInheritVelocityModifier_SaveBinary {
@@ -472,7 +470,6 @@ void BSPSysInheritVelocityModifier::ProcessClone(NiCloningProcess& arCloning)
 }   // namespace ns_BSPSysInheritVelocityModifier_ProcessClone
 
 // @f4 0x141c5ce80
-namespace ns_CreateNS_BSPSysInheritVelocityModifier_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSPSysInheritVelocityModifier_CreateObject();
 
@@ -481,7 +478,6 @@ void CreateNS_BSPSysInheritVelocityModifier_Create(void)
     BSPSysInheritVelocityModifier_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSPSysInheritVelocityModifier_Create
 
 // @f4 0x141c5ce90
 namespace ns_BSPSysInheritVelocityModifier_scalar_deleting_dtor {
@@ -547,7 +543,6 @@ void NiParticleInfo_SetVelocity(Value* destination, const Value* source)
 }   // namespace ns_NiParticleInfo_SetVelocity
 
 // @f4 0x142af2470
-namespace ns_init_BSPSysInheritVelocityModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSPSysInheritVelocityModifier_ms_RTTI;
@@ -559,4 +554,3 @@ void init_BSPSysInheritVelocityModifier_ms_RTTI()
 {
     NiRTTI_ctor(&BSPSysInheritVelocityModifier_ms_RTTI, "BSPSysInheritVelocityModifier", &NiPSysModifier_ms_RTTI);
 }
-}   // namespace ns_init_BSPSysInheritVelocityModifier_ms_RTTI

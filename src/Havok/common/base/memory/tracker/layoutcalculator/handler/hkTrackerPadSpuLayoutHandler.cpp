@@ -24,14 +24,12 @@ void hkTrackerPadSpuLayoutHandler_getReferences(void* apThis, void* apBlock, con
 }   // namespace ns_hkTrackerPadSpuLayoutHandler_getReferences
 
 // @f4 0x141ac5ed0
-namespace ns_hkTrackerPadSpuLayoutHandler_getSize {
 // Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
 // a constant accessor returning 8.
 int hkTrackerPadSpuLayoutHandler_getSize()
 {
     return 8;
 }
-}   // namespace ns_hkTrackerPadSpuLayoutHandler_getSize
 
 // @f4 0x141ac5ee0
 namespace ns_hkPadSpu_void_ref {

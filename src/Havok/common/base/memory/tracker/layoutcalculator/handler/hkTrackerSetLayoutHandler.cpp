@@ -64,10 +64,8 @@ void hkTrackerSetLayoutHandler::getReferences(hkTrackerLayoutBlock* curBlock, co
 }   // namespace ns_hkTrackerSetLayoutHandler_getReferences
 
 // @f4 0x141ac6240
-namespace ns_hkTrackerSetLayoutHandler_getSize {
 // Returns the fixed layout size reported for this handler.
 unsigned int hkTrackerSetLayoutHandler_getSize()
 {
     return 24u;
 }
-}   // namespace ns_hkTrackerSetLayoutHandler_getSize

@@ -1657,7 +1657,6 @@ uint32_t BSUntypedPointerHandle_21_5_QIndex(const uint32_t* flags)
 }   // namespace ns_BSUntypedPointerHandle_21_5_QIndex
 
 // @f4 0x14000b000
-namespace ns_BSTSingletonSDM_Pathing_BSTSingletonSDMOpStaticBuffer_QInstance {
 extern void* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 // Returns the global pointer stored at BSTSingletonSDMBase_pinstanceS_Pathing.
@@ -1665,7 +1664,6 @@ void* BSTSingletonSDM_Pathing_BSTSingletonSDMOpStaticBuffer_QInstance()
 {
     return BSTSingletonSDMBase_pinstanceS_Pathing;
 }
-}   // namespace ns_BSTSingletonSDM_Pathing_BSTSingletonSDMOpStaticBuffer_QInstance
 
 // @f4 0x14000b010
 namespace ns_BSTSingletonSDMBase_QInstance_Pathing {
@@ -1885,13 +1883,11 @@ void NiTransform_SetTranslateScale(VectorHolder* holder, const __m128* value)
 }   // namespace ns_NiTransform_SetTranslateScale
 
 // @f4 0x14000b170
-namespace ns_NiMatrix3_SetXMCol {
 // Stores the vector at index.
 void NiMatrix3_SetXMCol(__m128* vectors, uint32_t index, const __m128& value)
 {
     vectors[index] = value;
 }
-}   // namespace ns_NiMatrix3_SetXMCol
 
 // @f4 0x14000b180
 namespace ns_NiPoint4_SetXMVector {
@@ -1962,13 +1958,11 @@ __m128 DirectX_XMVectorMultiply(const __m128* left, const __m128* right)
 }   // namespace ns_DirectX_XMVectorMultiply
 
 // @f4 0x14000b1f0
-namespace ns_DirectX_XMVectorReplicate {
 // Broadcast a scalar float across all four lanes of the vector.
 __m128 DirectX_XMVectorReplicate(float f)
 {
     return _mm_set1_ps(f);
 }
-}   // namespace ns_DirectX_XMVectorReplicate
 
 // @f4 0x14000b200
 namespace ns_NiPointer_BSHandleRefObject_getPtr {
@@ -2134,13 +2128,11 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAIWorldLocationPrimitive
 
 // @f4 0x142b516e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationPrimitive {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationPrimitive()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationPrimitive
 
 // @f4 0x142b516f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIWorldLocationPrimitive {

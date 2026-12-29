@@ -989,14 +989,12 @@ void ImageSpaceEffectScalableAmbientObscuranceCS_ActivateFullResolution(ImageEff
 }   // namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_ActivateFullResolution
 
 // @f4 0x14286d8a0
-namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_Init {
 extern uint8_t ImageSpaceEffectScalableAmbientObscuranceCS_UseAsync;
 
 void ImageSpaceEffectScalableAmbientObscuranceCS_Init()
 {
     ImageSpaceEffectScalableAmbientObscuranceCS_UseAsync = 0;
 }
-}   // namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_Init
 
 // @f4 0x14286d8b0
 namespace ns_ImageSpaceEffect_EffectDesc_ctor {
@@ -1020,7 +1018,6 @@ extern "C" TargetStruct* ImageSpaceEffect_EffectDesc_ctor(TargetStruct* self)
 }   // namespace ns_ImageSpaceEffect_EffectDesc_ctor
 
 // @f4 0x14286d8d0
-namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1040,4 +1037,3 @@ void* ImageSpaceEffectScalableAmbientObscuranceCS_scalar_deleting_dtor(void* apA
     }
     return apArg1;
 }
-}   // namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_scalar_deleting_dtor

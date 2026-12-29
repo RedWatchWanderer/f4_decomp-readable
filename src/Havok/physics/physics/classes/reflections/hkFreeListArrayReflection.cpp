@@ -68,11 +68,9 @@ void cleanupLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesI
 }   // namespace ns_cleanupLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFre
 
 // @f4 0x1419948f0
-namespace ns_finishLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8 {
 void finishLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8()
 {
 }
-}   // namespace ns_finishLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8
 
 // @f4 0x141994900
 namespace ns_cleanupLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant {
@@ -139,13 +137,11 @@ void* hkFreeListArray_operator_new_hknpMaterial(unsigned __int64 size, void* p)
 }   // namespace ns_hkFreeListArray_operator_new_hknpMaterial
 
 // @f4 0x141994960
-namespace ns_hkFreeListArray_operator_new_hknpMotionProperties {
 // src: PC_PDB_2019 0x141994960  static void* hkFreeListArray<hknpMotionProperties,hknpMotionPropertiesId,8,hknpMotionProperties::FreeListArrayOperations>::operator new(unsigned __int64, void* p)
 void* hkFreeListArray_operator_new_hknpMotionProperties(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkFreeListArray_operator_new_hknpMotionProperties
 
 // @f4 0x141994970
 namespace ns_hkFreeListArray_operator_delete_hknpShapeInstance {
@@ -366,7 +362,6 @@ void* hkFreeListArray_hknpMotionProperties_hknpMotionPropertiesId_8_ScalarDeleti
 }   // namespace ns_hkFreeListArray_scalar_deleting_dtor_hknpMotionProperties
 
 // @f4 0x142ae3d00
-namespace ns_init_hkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFreeListArrayOperationsClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -384,7 +379,6 @@ void init_hkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFreeListArrayOpe
     hkClass_ctor(hkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFreeListArrayOperationsClass, str_hkFreeListArrayhknpMaterialhknpMaterialI, 0, 24,
                   0, 0, 0, 0, hkFreeListArray_Members_hknpMaterial, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFreeListArrayOperationsClass
 
 // @f4 0x142ae3d60
 namespace ns_init_hkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFreeListArrayOperationsClass {

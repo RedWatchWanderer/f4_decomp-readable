@@ -380,7 +380,6 @@ void hkNativePackfileUtils::unloadInPlace(void* buffer, int bufferSize) {
 }   // namespace ns_hkNativePackfileUtils_unloadInPlace
 
 // @f4 0x14174ad70
-namespace ns_hkNativePackfileUtils_validatePackfileHeader {
 // src: PC_PDB_2019 0x14174ad70 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t str_Pointer_is_null[];
@@ -574,7 +573,6 @@ uint8_t* hkNativePackfileUtils_validatePackfileHeader(uint8_t* a0, uint8_t* a1, 
         }
     }
 }
-}   // namespace ns_hkNativePackfileUtils_validatePackfileHeader
 
 // @f4 0x14174af40
 namespace ns_copySection {
@@ -1212,7 +1210,6 @@ void hkResource_operator_new(unsigned long long value)
 }   // namespace ns_hkResource_operator_new
 
 // @f4 0x14174bc40
-namespace ns_hkResource_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1226,7 +1223,6 @@ void hkResource_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkResource_operator_delete
 
 // @f4 0x14174bce0
 namespace ns_LOCALNAMESPACE_InplaceDataHeader_scalar_deleting_dtor {
@@ -1999,12 +1995,10 @@ int hkPackfileSectionHeader_getLocalSize(const hkPackfileSectionHeader* header)
 }   // namespace ns_hkPackfileSectionHeader_getLocalSize
 
 // @f4 0x14174c3e0
-namespace ns_LOCALNAMESPACE_hkNativeResource_getName {
 const char* LOCALNAMESPACE_hkNativeResource_getName()
 {
     return "hkNativeResource";
 }
-}   // namespace ns_LOCALNAMESPACE_hkNativeResource_getName
 
 // @f4 0x14174c3f0
 namespace ns_hkArrayBase_hkVariant_getSize {

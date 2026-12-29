@@ -3949,12 +3949,10 @@ void std_Func_impl_Do_call_lambda_a3690e09(Object* apArg1)
 }   // namespace ns_std_Func_impl_Do_call_lambda_a3690e09
 
 // @f4 0x14147f330
-namespace ns_std_Callable_base_lambda_80a2a17f_0_Get_BGSGameScriptDistanceEventHandler {
 void* std_Callable_base_lambda_80a2a17f_0_Get_BGSGameScriptDistanceEventHandler(void* value)
 {
     return value;
 }
-}   // namespace ns_std_Callable_base_lambda_80a2a17f_0_Get_BGSGameScriptDistanceEventHandler
 
 // @f4 0x14147f340
 namespace ns_std_Callable_base_lambda_80a2a17f_0_Get_BGSGameScriptDistanceEventHandler_2 {
@@ -4235,7 +4233,6 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_a3690e09(ScrapAllocator*, size_
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_a3690e09
 
 // @f4 0x14147f5f0
-namespace ns_BSTThreadScrapSTLAllocator_deallocate_DistanceEventData {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4256,7 +4253,6 @@ void BSTThreadScrapSTLAllocator_deallocate_DistanceEventData(ScrapAllocator*, vo
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     ScrapHeap_Deallocate(heap, block);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_DistanceEventData
 
 // @f4 0x14147f640
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_a3690e09 {
@@ -4367,7 +4363,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptDistanceEventHandler(
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptDistanceEventHandler
 
 // @f4 0x142adf030
-namespace ns_init_sOnDistanceGreaterThanEvent {
 class BSFixedString;
 extern BSFixedString sOnDistanceGreaterThanEvent;
 
@@ -4381,7 +4376,6 @@ void InitializeOnDistanceGreaterThanFixedString()
     BSFixedString_ctor_char(&sOnDistanceGreaterThanEvent, "OnDistanceGreaterThan");
     atexit_atonexit(atexit_sOnDistanceGreaterThanEvent);
 }
-}   // namespace ns_init_sOnDistanceGreaterThanEvent
 
 // @f4 0x142adf060
 namespace ns_init_sOnDistanceLessThanEvent {
@@ -4495,13 +4489,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScri
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptDistanceEventHandler
 
 // @f4 0x142bfbc60
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptDistanceEventHandler {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptDistanceEventHandler()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptDistanceEventHandler
 
 // @f4 0x142bfbc70
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptDistanceEventHandler {
@@ -4574,11 +4566,9 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptDistanc
 }   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptDistanceEventHandler
 
 // @f4 0x142bfbce0
-namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSGameScriptDistanceEventHandler {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sUserFlagConditional_BGSGameScriptDistanceEventHandler;
 void BSFixedString_dtor(void *object);
 
 void atexit_ScriptShared_sUserFlagConditional_BGSGameScriptDistanceEventHandler() { BSFixedString_dtor(&sUserFlagConditional_BGSGameScriptDistanceEventHandler); }
-}   // namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSGameScriptDistanceEventHandler

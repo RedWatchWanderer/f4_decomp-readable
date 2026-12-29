@@ -29,7 +29,6 @@ void bnet_Network_ThreadContainer_ThreadAllocator_dtor(Object* apArg1)
 }   // namespace ns_bnet_Network_ThreadContainer_ThreadAllocator_dtor
 
 // @f4 0x1425f3ed0
-namespace ns_bnet_Network_ThreadContainer_ThreadAllocator_DeleteArray {
 extern "C" void bnet_Thread_dtor(void* self);
 extern "C" void* bnet_impl_detail_ToValue_ctor_helper;
 
@@ -48,4 +47,3 @@ extern "C" void bnet_Network_ThreadContainer_ThreadAllocator_DeleteArray(void* a
     void (*fn)(void*) = reinterpret_cast<void (*)(void*)>(bnet_impl_detail_ToValue_ctor_helper);
     fn(b);
 }
-}   // namespace ns_bnet_Network_ThreadContainer_ThreadAllocator_DeleteArray

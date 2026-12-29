@@ -179,7 +179,6 @@ bool AnimationSpeedInformationUtils_lambda_a7136321_operator_call(void* context,
 }   // namespace ns_AnimationSpeedInformationUtils_lambda_a7136321_operator_call
 
 // @f4 0x141884190
-namespace ns_AnimationSpeedInformationUtils_lambda_a7136321_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -196,7 +195,6 @@ bool AnimationSpeedInformationUtils_lambda_a7136321_helper_func_cdecl(ManagedObj
     }
     return true;
 }
-}   // namespace ns_AnimationSpeedInformationUtils_lambda_a7136321_helper_func_cdecl
 
 // @f4 0x141884220
 namespace ns_StateMachineSpeedInformationInitializationFunctor_operator_call {
@@ -291,7 +289,6 @@ void* ScalarDeletingDestructor(StateMachineSpeedInformationInitializationFunctor
 }   // namespace ns_StateMachineSpeedInformationInitializationFunctor_scalar_deleting_dtor
 
 // @f4 0x142ae1f50
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AnimationSpeedInformationUtils {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationSpeedInformationUtils();
 void atexit_atonexit(void (*cleanup)());
 
@@ -300,7 +297,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_AnimationSpeedInformationUtils()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationSpeedInformationUtils);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AnimationSpeedInformationUtils
 
 // @f4 0x142ae1f60
 namespace ns_init_DEG_15_AnimationSpeedInformationUtils {
@@ -315,7 +311,6 @@ void init_DEG_15_AnimationSpeedInformationUtils()
 }   // namespace ns_init_DEG_15_AnimationSpeedInformationUtils
 
 // @f4 0x142ae1f80
-namespace ns_init_DEG_1_AnimationSpeedInformationUtils {
 extern float DEG_TO_RAD_AnimationSpeedInformationUtils;
 extern float DEG_1_AnimationSpeedInformationUtils;
 
@@ -323,7 +318,6 @@ void init_DEG_1_AnimationSpeedInformationUtils()
 {
     DEG_1_AnimationSpeedInformationUtils = DEG_TO_RAD_AnimationSpeedInformationUtils;
 }
-}   // namespace ns_init_DEG_1_AnimationSpeedInformationUtils
 
 // @f4 0x142ae1fa0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationSpeedInformationUtils {
@@ -337,7 +331,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AnimationSpeedInformationUtils()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationSpeedInformationUtils
 
 // @f4 0x142ae1fb0
-namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInformationUtils {
 extern float DEG_15_AnimationSpeedInformationUtils;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInformationUtils;
 
@@ -345,7 +338,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 {
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInformationUtils = DEG_15_AnimationSpeedInformationUtils;
 }
-}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInformationUtils
 
 // @f4 0x142bfcad0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationSpeedInformationUtils {

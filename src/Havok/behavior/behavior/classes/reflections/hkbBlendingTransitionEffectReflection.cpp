@@ -7,17 +7,14 @@
 #include <stdint.h>
 
 // @f4 0x141de0550
-namespace ns_hkbBlendingTransitionEffect_staticClass {
 extern unsigned char hkbBlendingTransitionEffectClass[];
 
 void* hkbBlendingTransitionEffect_staticClass()
 {
     return hkbBlendingTransitionEffectClass;
 }
-}   // namespace ns_hkbBlendingTransitionEffect_staticClass
 
 // @f4 0x141de0560
-namespace ns_finishLoadedObjecthkbBlendingTransitionEffect {
 void hkbBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbBlendingTransitionEffect(void* object)
@@ -25,7 +22,6 @@ void finishLoadedObjecthkbBlendingTransitionEffect(void* object)
     if (object != 0)
         hkbBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthkbBlendingTransitionEffect
 
 // @f4 0x141de0580
 namespace ns_cleanupLoadedObjecthkbBlendingTransitionEffect {
@@ -56,7 +52,6 @@ void* getVtablehkbBlendingTransitionEffect()
 }   // namespace ns_getVtablehkbBlendingTransitionEffect
 
 // @f4 0x142af9e60
-namespace ns_init_hkbBlendingTransitionEffect_Members {
 extern void* hkbBlendCurveUtilsBlendCurveEnum;
 extern void* hkbBlendingTransitionEffectEndModeEnum;
 extern void* hkbBlendingTransitionEffectFlagBitsEnum;
@@ -71,10 +66,8 @@ void* init_hkbBlendingTransitionEffect_Members()
     hkbBlendingTransitionEffect_Members_4_m_enum = hkbBlendCurveUtilsBlendCurveEnum;
     return hkbBlendCurveUtilsBlendCurveEnum;
 }
-}   // namespace ns_init_hkbBlendingTransitionEffect_Members
 
 // @f4 0x142af9e90
-namespace ns_init_hkbBlendingTransitionEffectClass {
 extern unsigned char hkbBlendingTransitionEffectEnums[];
 extern unsigned char hkbBlendingTransitionEffect_Default[];
 extern unsigned char hkbBlendingTransitionEffect_Members[];
@@ -87,7 +80,6 @@ void init_hkbBlendingTransitionEffectClass()
 {
     hkClass_ctor(hkbBlendingTransitionEffectClass, "hkbBlendingTransitionEffect", hkbTransitionEffectClass, 320, 0, 0, hkbBlendingTransitionEffectEnums, 2, hkbBlendingTransitionEffect_Members, 19, hkbBlendingTransitionEffect_Default, 0, 0, 2);
 }
-}   // namespace ns_init_hkbBlendingTransitionEffectClass
 
 // @f4 0x142af9f10
 namespace ns_init_hkbBlendingTransitionEffectTypeInfo {

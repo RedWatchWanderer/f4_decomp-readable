@@ -73,7 +73,6 @@ void RegisterINISetting() {
 }   // namespace ns_init_fSafeZoneXWide
 
 // @f4 0x142b15760
-namespace ns_init_fSafeZoneY {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -91,7 +90,6 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_fSafeZoneY);
 }
-}   // namespace ns_init_fSafeZoneY
 
 // @f4 0x142b157d0
 namespace ns_init_fSafeZoneYWide16x10 {

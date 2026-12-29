@@ -59,7 +59,6 @@ extern "C" int64_t Scaleform_Alg_LowerBoundSliced_GUnicodePairType_677(void* bas
 }   // namespace ns_Scaleform_Alg_LowerBoundSliced_GUnicodePairType_677
 
 // @f4 0x14210fd80
-namespace ns_Scaleform_SFstrcpy {
 void strcpy_s_2(void* object);
 
 void* Scaleform_SFstrcpy(void* object)
@@ -67,10 +66,8 @@ void* Scaleform_SFstrcpy(void* object)
     strcpy_s_2(object);
     return object;
 }
-}   // namespace ns_Scaleform_SFstrcpy
 
 // @f4 0x14210fda0
-namespace ns_Scaleform_SFstricmp {
 void stricmp();
 
 void Scaleform_SFstricmp(void)
@@ -78,7 +75,6 @@ void Scaleform_SFstricmp(void)
     stricmp();
     return;
 }
-}   // namespace ns_Scaleform_SFstricmp
 
 // @f4 0x14210fdb0
 namespace ns_Scaleform_SFstrnicmp {
@@ -217,7 +213,6 @@ int SFtowupper(wchar_t charCode)
 }   // namespace ns_Scaleform_SFtowupper
 
 // @f4 0x14210ffb0
-namespace ns_Scaleform_SFwcscat {
 void wcscat_s_2(void* object);
 
 void* Scaleform_SFwcscat(void* object)
@@ -225,7 +220,6 @@ void* Scaleform_SFwcscat(void* object)
     wcscat_s_2(object);
     return object;
 }
-}   // namespace ns_Scaleform_SFwcscat
 
 // @f4 0x14210ffd0
 namespace ns_Scaleform_SFwcscmp {
@@ -248,7 +242,6 @@ int SFwcscmp(const wchar_t* a, const wchar_t* b)
 }   // namespace ns_Scaleform_SFwcscmp
 
 // @f4 0x14210fff0
-namespace ns_Scaleform_SFwcscpy {
 void wcscpy_s_2(void* object);
 
 void* Scaleform_SFwcscpy(void* object)
@@ -256,10 +249,8 @@ void* Scaleform_SFwcscpy(void* object)
     wcscpy_s_2(object);
     return object;
 }
-}   // namespace ns_Scaleform_SFwcscpy
 
 // @f4 0x142110020
-namespace ns_Scaleform_SFwcslen {
 // Reasoned: the length of a 16-bit string.
 uint64_t Scaleform_SFwcslen(const uint16_t* text)
 {
@@ -269,10 +260,8 @@ uint64_t Scaleform_SFwcslen(const uint16_t* text)
     while (text[length] != 0);
     return length;
 }
-}   // namespace ns_Scaleform_SFwcslen
 
 // @f4 0x142110030
-namespace ns_Scaleform_SFwcsncpy {
 void wcsncpy_s_2(void* object);
 
 void* Scaleform_SFwcsncpy(void* object)
@@ -280,4 +269,3 @@ void* Scaleform_SFwcsncpy(void* object)
     wcsncpy_s_2(object);
     return object;
 }
-}   // namespace ns_Scaleform_SFwcsncpy

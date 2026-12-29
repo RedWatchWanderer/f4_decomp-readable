@@ -7,7 +7,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141f77670
-namespace ns_hkpRotationalConstraintData_setInWorldSpace {
 void hkRotationf_set(void* member, void* value);
 
 // Hands the first value to the member at +0x30 and the second to the member at +0x60 (hkRotationf_set each).
@@ -16,17 +15,14 @@ void hkpRotationalConstraintData_setInWorldSpace(char* object, void* first, void
     hkRotationf_set(object + 0x30, first);
     hkRotationf_set(object + 0x60, second);
 }
-}   // namespace ns_hkpRotationalConstraintData_setInWorldSpace
 
 // @f4 0x141f776b0
-namespace ns_hkpRotationalConstraintData_getType {
 // hkpRotationalConstraintData::getType - virtual function slot 4.
 // Returns the constraint data type identifier.
 int hkpRotationalConstraintData_getType()
 {
     return 16;
 }
-}   // namespace ns_hkpRotationalConstraintData_getType
 
 // @f4 0x141f776c0
 namespace ns_hkpRotationalConstraintData_isValid {
@@ -149,7 +145,6 @@ void* Obj::hkpRotationalConstraintData_Atoms_getAtoms()
 }   // namespace ns_hkpRotationalConstraintData_Atoms_getAtoms
 
 // @f4 0x141f777a0
-namespace ns_hkpRotationalConstraintData_Atoms_getSizeOfAllAtoms {
 // hkpRotationalConstraintData::Atoms occupies 128 bytes: a
 // hkpSetLocalRotationsConstraintAtom (112 bytes) followed by a
 // hkpAngConstraintAtom (16 bytes).  getSizeOfAllAtoms reports that total.
@@ -158,4 +153,3 @@ int hkpRotationalConstraintData_Atoms_getSizeOfAllAtoms()
 {
     return 128;
 }
-}   // namespace ns_hkpRotationalConstraintData_Atoms_getSizeOfAllAtoms

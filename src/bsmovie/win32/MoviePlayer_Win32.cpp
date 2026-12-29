@@ -392,7 +392,6 @@ bool BinkMoviePlayer::Movie_Update(bool forceContinue, bool skipClear) {
 }   // namespace ns_Movie_Update
 
 // @f4 0x1424854f0
-namespace ns_Movie_HandleDelete {
 void Close_RAD_3D_image_pow2();
 
 void Movie_HandleDelete(void)
@@ -400,10 +399,8 @@ void Movie_HandleDelete(void)
     Close_RAD_3D_image_pow2();
     return;
 }
-}   // namespace ns_Movie_HandleDelete
 
 // @f4 0x142485500
-namespace ns_MoviePlayer_Initialize {
 // src: Bink imports (declared by hand)
 extern "C" __declspec(dllimport) void* __stdcall BinkOpenDirectSound(uint64_t param);
 extern "C" __declspec(dllimport) int __stdcall BinkSetSoundSystem(void* open, uint64_t param);
@@ -414,10 +411,8 @@ void MoviePlayer_Initialize(void* unused, bool enable)
     if (enable)
         BinkSetSoundSystem(BinkOpenDirectSound, 0);
 }
-}   // namespace ns_MoviePlayer_Initialize
 
 // @f4 0x142485520
-namespace ns_MoviePlayer_Shutdown {
 extern unsigned char BSGraphics_gRenderer[];
 extern void* pVertexShader_2;
 extern void* pPixelShader;
@@ -434,7 +429,6 @@ void MoviePlayer_Shutdown()
         BSGraphics_Renderer_DestroyShader_PixelShader(BSGraphics_gRenderer, pPixelShader);
     }
 }
-}   // namespace ns_MoviePlayer_Shutdown
 
 // @f4 0x142485570
 namespace ns_MoviePlayer_GetPlayingSequence {
@@ -459,7 +453,6 @@ extern "C" bool MoviePlayer_GetPlayingSequence(MoviePlayer_GetPlayingSequence_St
 }   // namespace ns_MoviePlayer_GetPlayingSequence
 
 // @f4 0x1424855b0
-namespace ns_MoviePlayer_PlaySequenceThread {
 extern void *pMoviePlayer;
 void MoviePlayer_PlaySequence(void *manager, void *object);
 
@@ -468,7 +461,6 @@ int MoviePlayer_PlaySequenceThread(void *object)
     MoviePlayer_PlaySequence(pMoviePlayer, object);
     return 0;
 }
-}   // namespace ns_MoviePlayer_PlaySequenceThread
 
 // @f4 0x1424855d0
 namespace ns_MoviePlayer_StartSequence {
@@ -709,7 +701,6 @@ namespace
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x142485990
-namespace ns_CreateShaders {
 extern unsigned char MoviePlayer_v[];
 extern unsigned char MoviePlayer_p[];
 extern unsigned char BSGraphics_gRenderer[];
@@ -724,10 +715,8 @@ void CreateShaders()
     pVertexShader_2 = BSGraphics_Renderer_CreateVertexShaderFromBuffer(BSGraphics_gRenderer, MoviePlayer_v, 636, 0, 0xc0300000000fffull, 0, 0);
     pPixelShader = BSGraphics_Renderer_CreatePixelShaderFromBuffer(BSGraphics_gRenderer, MoviePlayer_p, 696, 0, 0, 0);
 }
-}   // namespace ns_CreateShaders
 
 // @f4 0x142485a10
-namespace ns_Round_up_to_next_2_power {
 // Rounds a size up to the next bucket: values up to 2 are kept, then 4, 8, 16, 32, 64, 128, 256, 512, and 1024
 // for anything larger.  src: reasoned name
 unsigned int RoundUpToBucketSize(unsigned int size)
@@ -749,7 +738,6 @@ unsigned int RoundUpToBucketSize(unsigned int size)
     }
     return size > 2 ? 4 : size;
 }
-}   // namespace ns_Round_up_to_next_2_power
 
 // @f4 0x1424862c0
 namespace ns_Close_RAD_3D_image_pow2 {

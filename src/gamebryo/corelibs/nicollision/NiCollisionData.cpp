@@ -104,7 +104,6 @@ void LoadBinary(NiCollisionDataView* data, CollisionStream& stream)
 }   // namespace ns_NiCollisionData_LoadBinary
 
 // @f4 0x141be00b0
-namespace ns_NiCollisionData_LinkObject {
 void NiCollisionObject_LinkObject();
 
 void NiCollisionData_LinkObject(void)
@@ -112,10 +111,8 @@ void NiCollisionData_LinkObject(void)
     NiCollisionObject_LinkObject();
     return;
 }
-}   // namespace ns_NiCollisionData_LinkObject
 
 // @f4 0x141be00c0
-namespace ns_NiCollisionData_RegisterStreamables {
 unsigned char NiCollisionObject_RegisterStreamables();
 
 bool NiCollisionData_RegisterStreamables()
@@ -123,7 +120,6 @@ bool NiCollisionData_RegisterStreamables()
     unsigned char result = NiCollisionObject_RegisterStreamables();
     return result != 0;
 }
-}   // namespace ns_NiCollisionData_RegisterStreamables
 
 // @f4 0x141be00e0
 namespace ns_NiCollisionData_SaveBinary {
@@ -347,7 +343,6 @@ void CollisionView::NiCollisionData_dtor(){void* buffer=buffer60;vptr=NiCollisio
 }   // namespace ns_NiCollisionData_dtor
 
 // @f4 0x141be04a0
-namespace ns_NiCollisionData_SetSceneGraphObject {
 void NiCollisionObject_SetSceneGraphObject();
 
 void NiCollisionData_SetSceneGraphObject(void)
@@ -355,23 +350,18 @@ void NiCollisionData_SetSceneGraphObject(void)
     NiCollisionObject_SetSceneGraphObject();
     return;
 }
-}   // namespace ns_NiCollisionData_SetSceneGraphObject
 
 // @f4 0x141be04b0
-namespace ns_NiCollisionData_CreateWorldVertices {
 // Does nothing (an empty override or callback).
 void NiCollisionData_CreateWorldVertices()
 {
 }
-}   // namespace ns_NiCollisionData_CreateWorldVertices
 
 // @f4 0x141be04c0
-namespace ns_NiCollisionData_UpdateWorldVertices {
 // Does nothing (an empty override or callback).
 void NiCollisionData_UpdateWorldVertices()
 {
 }
-}   // namespace ns_NiCollisionData_UpdateWorldVertices
 
 // @f4 0x141be04d0
 namespace ns_NiCollisionData_DestroyWorldVertices {
@@ -400,20 +390,16 @@ extern "C" void NiCollisionData_DestroyWorldVertices(Cls* self)
 }   // namespace ns_NiCollisionData_DestroyWorldVertices
 
 // @f4 0x141be0530
-namespace ns_NiCollisionData_CreateWorldNormals {
 // Does nothing (an empty override or callback).
 void NiCollisionData_CreateWorldNormals()
 {
 }
-}   // namespace ns_NiCollisionData_CreateWorldNormals
 
 // @f4 0x141be0540
-namespace ns_NiCollisionData_UpdateWorldNormals {
 // Does nothing (an empty override or callback).
 void NiCollisionData_UpdateWorldNormals()
 {
 }
-}   // namespace ns_NiCollisionData_UpdateWorldNormals
 
 // @f4 0x141be0550
 namespace ns_NiCollisionData_DestroyWorldNormals {
@@ -755,12 +741,10 @@ void Collision::NiCollisionData_UpdateWorldData(Object*){
 }   // namespace ns_NiCollisionData_UpdateWorldData
 
 // @f4 0x141be0b50
-namespace ns_NiCollisionData_CreateOBB {
 // Does nothing (an empty override or callback).
 void NiCollisionData_CreateOBB()
 {
 }
-}   // namespace ns_NiCollisionData_CreateOBB
 
 // @f4 0x141be0b60
 namespace ns_NiCollisionData_DestroyOBB {
@@ -886,13 +870,11 @@ void NiCollisionData_FindOBBCollisions(Collidable* first, float radius, Collidab
 }   // namespace ns_NiCollisionData_FindOBBCollisions
 
 // @f4 0x141be0d40
-namespace ns_NiCollisionData_GetWorldTriangle {
 // Always false (a trivial override).
 bool NiCollisionData_GetWorldTriangle()
 {
     return false;
 }
-}   // namespace ns_NiCollisionData_GetWorldTriangle
 
 // @f4 0x141be0d50
 namespace ns_NiCollisionData_GetCollisionTestType {
@@ -1061,15 +1043,12 @@ Node* NiCollisionData_FindAncestorWithCollisionData(void* context, Node* object)
 }   // namespace ns_NiCollisionData_FindAncestorWithCollisionData
 
 // @f4 0x141be0f30
-namespace ns_NiCollisionData_SetPrecacheAttributes {
 // Does nothing (an empty override or callback).
 void NiCollisionData_SetPrecacheAttributes()
 {
 }
-}   // namespace ns_NiCollisionData_SetPrecacheAttributes
 
 // @f4 0x141be0f40
-namespace ns_CreateNS_NiCollisionData_Create {
 void NiCollisionData_CreateObject();
 
 void CreateNS_NiCollisionData_Create(void)
@@ -1077,7 +1056,6 @@ void CreateNS_NiCollisionData_Create(void)
     NiCollisionData_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiCollisionData_Create
 
 // @f4 0x141be0f50
 namespace ns_NiBinaryStreamLoadEnum_NiCollisionData_CollisionMode {
@@ -1272,7 +1250,6 @@ void Reader::NiStreamSaveEnum_NiCollisionData_PropagationMode(void* buffer)
 }   // namespace ns_NiStreamSaveEnum_NiCollisionData_PropagationMode
 
 // @f4 0x141be1100
-namespace ns_NiCollisionData_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1295,7 +1272,6 @@ void* ScalarDeletingDestructor(NiCollisionData* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_NiCollisionData_scalar_deleting_dtor
 
 // @f4 0x141be1180
 namespace ns_NiCollisionData_GetRTTI {
@@ -1343,14 +1319,12 @@ Float3 Object::NiCollisionData_GetVelocity()
 }   // namespace ns_NiCollisionData_GetVelocity
 
 // @f4 0x141be11c0
-namespace ns_NiCollisionData_GetWorldVelocity {
 // lea rax, [rcx + 0x24]. // src: reasoned name
 
 void* NiCollisionData_GetWorldVelocity(void* self)
 {
     return (char*)self + 0x24;
 }
-}   // namespace ns_NiCollisionData_GetWorldVelocity
 
 // @f4 0x141be11d0
 namespace ns_NiCollisionData_MarkNormalsAsChanged {
@@ -1448,17 +1422,14 @@ void NiCollisionData_SetPropagationMode(Object* object, uint32_t value)
 }   // namespace ns_NiCollisionData_SetPropagationMode
 
 // @f4 0x141be1220
-namespace ns_NiOBBRoot_SetVelocity {
 // src: REASONED copies the observed fields in order.
 void CopyDword0To1CAnd4To20And8To24(uint32_t* dest, const uint32_t* src) {
     dest[7] = src[0];
     dest[8] = src[1];
     dest[9] = src[2];
 }
-}   // namespace ns_NiOBBRoot_SetVelocity
 
 // @f4 0x142af0720
-namespace ns_init_NiCollisionData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiCollisionData_ms_RTTI;
@@ -1470,4 +1441,3 @@ void init_NiCollisionData_ms_RTTI()
 {
     NiRTTI_ctor(&NiCollisionData_ms_RTTI, "NiCollisionData", &NiCollisionObject_ms_RTTI);
 }
-}   // namespace ns_init_NiCollisionData_ms_RTTI

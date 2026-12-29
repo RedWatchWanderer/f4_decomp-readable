@@ -20,7 +20,6 @@ void* hknpMaterialPalette_staticClass()
 }   // namespace ns_hknpMaterialPalette_staticClass
 
 // @f4 0x141e066f0
-namespace ns_finishLoadedObjecthknpMaterialPalette {
 extern uint8_t hknpMaterialPalette_vftable;
 
 void finishLoadedObjecthknpMaterialPalette(void* p)
@@ -30,7 +29,6 @@ void finishLoadedObjecthknpMaterialPalette(void* p)
         *(void**)p = &hknpMaterialPalette_vftable;
     }
 }
-}   // namespace ns_finishLoadedObjecthknpMaterialPalette
 
 // @f4 0x141e06710
 namespace ns_cleanupLoadedObjecthknpMaterialPalette {
@@ -206,7 +204,6 @@ hknpMaterialPalette::~hknpMaterialPalette() throw()
 }   // namespace ns_hknpMaterialPalette_dtor
 
 // @f4 0x141e069e0
-namespace ns_hknpMaterialPalette_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -220,7 +217,6 @@ void hknpMaterialPalette_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpMaterialPalette_operator_delete
 
 // @f4 0x141e06a30
 namespace ns_hknpMaterialPalette_scalar_deleting_dtor {
@@ -268,7 +264,6 @@ void init_hknpMaterialPaletteClass()
 }   // namespace ns_init_hknpMaterialPaletteClass
 
 // @f4 0x142b11510
-namespace ns_init_hknpMaterialPaletteTypeInfo {
 extern const char* hknpMaterialPaletteTypeInfo;
 extern const char* hknpMaterialPaletteTypeInfo_m_scopedName;
 extern void* hknpMaterialPaletteTypeInfo_m_finishLoadedObjectFunction;
@@ -289,4 +284,3 @@ void init_hknpMaterialPaletteTypeInfo()
 	hknpMaterialPaletteTypeInfo_m_vtable = pType;
 	hknpMaterialPaletteTypeInfo_m_size = 0x20;
 }
-}   // namespace ns_init_hknpMaterialPaletteTypeInfo

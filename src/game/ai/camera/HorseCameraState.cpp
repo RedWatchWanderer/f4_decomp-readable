@@ -754,13 +754,11 @@ void HorseCameraState::ProcessWeaponDrawnChange(bool abDrawn)
 }   // namespace ns_HorseCameraState_ProcessWeaponDrawnChange
 
 // @f4 0x141247b80
-namespace ns_HorseCameraState_SetMount {
 // src: reasoned - copy int from arg2 into 0x138
 void HorseCameraState_SetMount(void* self, void* other)
 {
     *(int *)&((fields::HorseCameraState *)self)->hMount_iBits = *(int*)other;
 }
-}   // namespace ns_HorseCameraState_SetMount
 
 // @f4 0x141247b90
 namespace ns_HorseCameraState_Init {
@@ -899,7 +897,6 @@ bool HorseCameraState_lambda_a1ef0ed4_operator_call(void*, void** handle)
 }   // namespace ns_HorseCameraState_lambda_a1ef0ed4_operator_call
 
 // @f4 0x1412481c0
-namespace ns_HorseCameraState_lambda_a1ef0ed4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -908,7 +905,6 @@ bool HorseCameraState_lambda_a1ef0ed4_helper_func_cdecl(void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_HorseCameraState_lambda_a1ef0ed4_helper_func_cdecl
 
 // @f4 0x141248210
 namespace ns_HorseCameraState_lambda_8e34e2b4_operator_call {
@@ -1107,7 +1103,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HorseCameraState
 
 // @f4 0x142ac3e60
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HorseCameraState {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HorseCameraState();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1116,7 +1111,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HorseCameraSt
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HorseCameraState);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HorseCameraState
 
 // @f4 0x142ac3e70
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HorseCameraState {
@@ -1155,7 +1149,6 @@ void init_DEG_15_HorseCameraState()
 }   // namespace ns_init_DEG_15_HorseCameraState
 
 // @f4 0x142ac3eb0
-namespace ns_init_DEG_1_HorseCameraState {
 extern float DEG_TO_RAD_HorseCameraState;
 extern float DEG_1_HorseCameraState;
 
@@ -1163,7 +1156,6 @@ void init_DEG_1_HorseCameraState()
 {
     DEG_1_HorseCameraState = DEG_TO_RAD_HorseCameraState;
 }
-}   // namespace ns_init_DEG_1_HorseCameraState
 
 // @f4 0x142ac3ed0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HorseCameraState {
@@ -1201,7 +1193,6 @@ void init_fHorseMaxAngleRadsC() {
 }   // namespace ns_init_fHorseMaxAngleRadsC
 
 // @f4 0x142ac4000
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HorseCameraState {
 extern float DEG_15_HorseCameraState;
 extern float fMaxAngleToConsiderForwardC_HorseCameraState;
 
@@ -1209,7 +1200,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HorseCameraState()
 {
     fMaxAngleToConsiderForwardC_HorseCameraState = DEG_15_HorseCameraState;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HorseCameraState
 
 // @f4 0x142ac42c0
 namespace ns_init_Movement_Constants_fSmallAngleS_HorseCameraState {
@@ -1250,7 +1240,6 @@ void init_bhkConvert_vBS2HkScaleSC_HorseCameraState()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HorseCameraState
 
 // @f4 0x142ac4330
-namespace ns_init_bhkConvert_vHk2BSScaleSC_HorseCameraState {
 extern float fHk2BSScaleSC_HorseCameraState;
 extern float vHk2BSScaleSC_HorseCameraState;
 extern float vHk2BSScaleSC_m128_f32_1_HorseCameraState;
@@ -1262,7 +1251,6 @@ void init_bhkConvert_vHk2BSScaleSC_HorseCameraState()
 	vHk2BSScaleSC_m128_f32_1_HorseCameraState = fHk2BSScaleSC_HorseCameraState;
 	vHk2BSScaleSC_m128_f32_2_HorseCameraState = fHk2BSScaleSC_HorseCameraState;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HorseCameraState
 
 // @f4 0x142beefb0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HorseCameraState {
@@ -1305,13 +1293,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HorseCameraS
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HorseCameraState
 
 // @f4 0x142bef030
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HorseCameraState {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HorseCameraState()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HorseCameraState
 
 // @f4 0x142bef040
 namespace ns_atexit_fHorseMaxAngleBeforeTurn_G {

@@ -267,7 +267,6 @@ void ImageSpaceEffectBokehDepthOfField_Setup(ImageEffect* effect, ImageManager* 
 }   // namespace ns_ImageSpaceEffectBokehDepthOfField_Setup
 
 // @f4 0x142875330
-namespace ns_ImageSpaceEffectBokehDepthOfField_IsActive {
 void DOFIsActive();
 
 void ImageSpaceEffectBokehDepthOfField_IsActive(void)
@@ -275,7 +274,6 @@ void ImageSpaceEffectBokehDepthOfField_IsActive(void)
     DOFIsActive();
     return;
 }
-}   // namespace ns_ImageSpaceEffectBokehDepthOfField_IsActive
 
 // @f4 0x142875c90
 namespace ns_NiTArray_bool_NiTMallocInterface_bool_ctor {
@@ -385,7 +383,6 @@ ImageSpaceEffectOption::ImageSpaceEffectOption() : options(0, 1)
 }   // namespace ns_ImageSpaceEffectOption_ctor
 
 // @f4 0x142875dd0
-namespace ns_ImageSpaceEffectOption_dtor {
 uint64_t NiFree_NiMemoryDefines(uint64_t);
 uint64_t ImageSpaceEffect_dtor(uint64_t);
 
@@ -398,7 +395,6 @@ uint64_t ImageSpaceEffectOption_dtor(uint64_t self)
     NiFree_NiMemoryDefines(value2);
     return ImageSpaceEffect_dtor(self);
 }
-}   // namespace ns_ImageSpaceEffectOption_dtor
 
 // @f4 0x142875e60
 namespace ns_NiTArray_bool_NiTMallocInterface_bool_scalar_deleting_dtor {
@@ -473,7 +469,6 @@ void* NiTPrimitiveArray_bool_scalar_deleting_dtor(ArrayObject* self, uint32_t fl
 }   // namespace ns_NiTPrimitiveArray_bool_scalar_deleting_dtor
 
 // @f4 0x142875f40
-namespace ns_ImageSpaceEffectBokehDepthOfField_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -493,7 +488,6 @@ void* ImageSpaceEffectBokehDepthOfField_scalar_deleting_dtor(void* apArg1, int a
     }
     return apArg1;
 }
-}   // namespace ns_ImageSpaceEffectBokehDepthOfField_scalar_deleting_dtor
 
 // @f4 0x142875fa0
 namespace ns_ImageSpaceEffectOption_scalar_deleting_dtor {

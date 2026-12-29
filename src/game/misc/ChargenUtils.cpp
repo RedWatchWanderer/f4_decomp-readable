@@ -6269,7 +6269,6 @@ void BGSChargenUtils::DoUpdate() {
 }   // namespace ns_BGSChargenUtils_DoUpdate
 
 // @f4 0x140cb0e20
-namespace ns_BGSChargenUtils_ForceFullUpdate {
 uint64_t Actor_Reset3D(uint64_t, uint32_t, uint32_t, uint8_t, uint32_t);
 
 uint64_t BGSChargenUtils_ForceFullUpdate(uint64_t self)
@@ -6278,7 +6277,6 @@ uint64_t BGSChargenUtils_ForceFullUpdate(uint64_t self)
     const uint64_t callResult1 = Actor_Reset3D(value1, 0, 0, 1, 0);
     return callResult1;
 }
-}   // namespace ns_BGSChargenUtils_ForceFullUpdate
 
 // @f4 0x140cb0e80
 namespace ns_BGSChargenUtils_CreateUndoPoint {
@@ -7632,7 +7630,6 @@ int ChargenUtils_lambda_c9d60f97_operator_call(TypeMatcher* matcher, Form** slot
 }   // namespace ns_ChargenUtils_lambda_c9d60f97_operator_call
 
 // @f4 0x140cb28d0
-namespace ns_ChargenUtils_lambda_2eb24667_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
 int ChargenUtils_lambda_2eb24667_operator_call(void* apArg1)
@@ -7641,7 +7638,6 @@ int ChargenUtils_lambda_2eb24667_operator_call(void* apArg1)
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_ChargenUtils_lambda_2eb24667_operator_call
 
 // @f4 0x140cb29f0
 namespace ns_ChargenUtils_lambda_00ef01ce_operator_call {
@@ -10602,7 +10598,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTArray
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTArray_BGSCharacterTint_ChargenUtils
 
 // @f4 0x140cb5c10
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_float_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_BSFixedString_float(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedString_float_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -10617,7 +10612,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_float_BSTScatterTableKernel(Sca
         BSTScatterTableBase_Rehash_BSFixedString_float(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_float_BSTScatterTableKernel
 
 // @f4 0x140cb5ca0
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSCharacterMorph_Group_BSTScatterTableKernel {
@@ -12275,7 +12269,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BSFixedString_float(ArrayAllocator*,
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedString_float
 
 // @f4 0x140cb82f0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSCharacterMorph_Group {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -12293,7 +12286,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSCharacterMorph_Group(ArrayAllocat
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSCharacterMorph_Group
 
 // @f4 0x140cb8340
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSCharacterTint_Template_Group {
@@ -13004,7 +12996,6 @@ void BSTScatterTableHeapAllocator_Deallocate_LooksMenuEvent(void*, void* block)
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_LooksMenuEvent
 
 // @f4 0x140cb8c10
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_Preset {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -13020,7 +13011,6 @@ void BSTScatterTableHeapAllocator_Deallocate_Preset(void*, void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_Preset
 
 // @f4 0x140cb8c50
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSCharacterTint_Template_Entry {
@@ -14463,12 +14453,10 @@ void *BSTScatterTableDefaultKVStorage_QKey_BGSChargenUtils(void *value)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSChargenUtils
 
 // @f4 0x140cb9f90
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_LooksMenuEvent {
 void* BSTScatterTableDefaultKVStorage_QKey_LooksMenuEvent(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_LooksMenuEvent
 
 // @f4 0x140cb9fa0
 namespace ns_BSTScatterTableDefaultKVStorage_QKey_Preset {
@@ -16302,7 +16290,6 @@ void BSTScatterTableBase_SetAtImpl_uint_BGSCharacterMorph_Group_BSTScatterTableH
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSCharacterMorph_Group_BSTScatterTableHeapAllocator
 
 // @f4 0x140cbb930
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSCharacterTint_ChargenUtils_2 {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSCharacterTint_Template_Group_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_BGSCharacterTint_Template_Group(HashMap* map);
@@ -16323,7 +16310,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSCharacterTint_C
         BSTScatterTableBase_Rehash_BGSCharacterTint_Template_Group(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSCharacterTint_ChargenUtils_2
 
 // @f4 0x140cbb9c0
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSChargenUtils_AxisRemappingData_BSTScatterTableHeapAllocator {
@@ -16573,7 +16559,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ChargenUtils()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ChargenUtils
 
 // @f4 0x142a9b1b0
-namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ChargenUtils {
 extern float DEG_15_ChargenUtils;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_ChargenUtils;
 
@@ -16581,7 +16566,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 {
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_ChargenUtils = DEG_15_ChargenUtils;
 }
-}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ChargenUtils
 
 // @f4 0x142a9b1d0
 namespace ns_init_Movement_Constants_fSmallAngleS_ChargenUtils {

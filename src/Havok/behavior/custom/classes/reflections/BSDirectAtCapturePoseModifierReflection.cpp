@@ -20,7 +20,6 @@ const void* BGSProcedureRangeExecState::BSDirectAtCapturePoseModifier_staticClas
 }   // namespace ns_BSDirectAtCapturePoseModifier_staticClass
 
 // @f4 0x141df1090
-namespace ns_finishLoadedObjectBSDirectAtCapturePoseModifier {
 void BSDirectAtCapturePoseModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
 void finishLoadedObjectBSDirectAtCapturePoseModifier(void* apThis)
@@ -28,7 +27,6 @@ void finishLoadedObjectBSDirectAtCapturePoseModifier(void* apThis)
 	if (apThis)
 		BSDirectAtCapturePoseModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSDirectAtCapturePoseModifier
 
 // @f4 0x141df10b0
 namespace ns_cleanupLoadedObjectBSDirectAtCapturePoseModifier {
@@ -66,7 +64,6 @@ void* getVtableBSDirectAtCapturePoseModifier()
 }   // namespace ns_getVtableBSDirectAtCapturePoseModifier
 
 // @f4 0x142b06bf0
-namespace ns_init_BSDirectAtCapturePoseModifierClass {
 // Registers the BSDirectAtCapturePoseModifier type with the pose-modifier registry.
 extern "C" {
 extern char BSDirectAtCapturePoseModifierClass[];
@@ -82,10 +79,8 @@ void init_BSDirectAtCapturePoseModifierClass()
     hkClass_ctor(BSDirectAtCapturePoseModifierClass, "BSDirectAtCapturePoseModifier", hkbModifierClass, 0x60,
                   nullptr, 0, nullptr, 0, BSDirectAtCapturePoseModifier_Members, 3, BSDirectAtCapturePoseModifier_Default, nullptr, 0, 0);
 }
-}   // namespace ns_init_BSDirectAtCapturePoseModifierClass
 
 // @f4 0x142b06c60
-namespace ns_init_BSDirectAtCapturePoseModifierTypeInfo {
 // init_BSDirectAtCapturePoseModifierTypeInfo: static initialiser of the BSDirectAtCapturePoseModifier type info: records the
 // type name, the scoped name, the finish/clean-up callbacks, the vtable and the object size.
 
@@ -106,4 +101,3 @@ void init_BSDirectAtCapturePoseModifierTypeInfo()
     BSDirectAtCapturePoseModifierTypeInfo.vtable = vtable;
     BSDirectAtCapturePoseModifierTypeInfo.size = 0x60;
 }
-}   // namespace ns_init_BSDirectAtCapturePoseModifierTypeInfo

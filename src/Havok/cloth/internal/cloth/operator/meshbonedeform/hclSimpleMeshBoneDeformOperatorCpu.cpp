@@ -50,14 +50,12 @@ hclSimpleMeshBoneDeformOperator::hclSimpleMeshBoneDeformOperator(int)
 }   // namespace ns_hclSimpleMeshBoneDeformOperator_ctor_hclSimpleMeshBoneDeformOperatorCpu
 
 // @f4 0x141ebc730
-namespace ns_hclSimpleMeshBoneDeformOperator_spuElfsSupported {
 class hclSimpleMeshBoneDeformOperator;
 
 unsigned int hclSimpleMeshBoneDeformOperator_spuElfsSupported(const hclSimpleMeshBoneDeformOperator*)
 {
     return 0x1u;
 }
-}   // namespace ns_hclSimpleMeshBoneDeformOperator_spuElfsSupported
 
 // @f4 0x141ebc740
 namespace ns_hclSimpleMeshBoneDeformOperator_spuSupported {

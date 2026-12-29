@@ -259,7 +259,6 @@ void BSThreadStagesManager_SetThreadStage(int auiStage)
 }   // namespace ns_BSThreadStagesManager_SetThreadStage
 
 // @f4 0x141b631c0
-namespace ns_BSThreadStagesManager_TestThreadStage {
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager;
 
 bool BSThreadStagesManager_TestThreadStage(uint64_t auiIndex, uint64_t auiStage)
@@ -275,7 +274,6 @@ bool BSThreadStagesManager_TestThreadStage(uint64_t auiIndex, uint64_t auiStage)
     }
     return static_cast<bool>(1);
 }
-}   // namespace ns_BSThreadStagesManager_TestThreadStage
 
 // @f4 0x141b63210
 namespace ns_BSThreadStagesManager_WaitOnThreadStage {
@@ -303,7 +301,6 @@ void BSThreadStagesManager_WaitOnThreadStage(unsigned int group, unsigned int in
 }   // namespace ns_BSThreadStagesManager_WaitOnThreadStage
 
 // @f4 0x141b63250
-namespace ns_BSThreadStagesManager_SetLocalStageIndex {
 extern __declspec(thread) unsigned int uiThreadStageIndex;
 
 // src: reasoned; stores the thread-local value. Name unknown.
@@ -311,10 +308,8 @@ void BSThreadStagesManager_SetLocalStageIndex(unsigned int value)
 {
     uiThreadStageIndex = value;
 }
-}   // namespace ns_BSThreadStagesManager_SetLocalStageIndex
 
 // @f4 0x141b63280
-namespace ns_BSThreadStagesManager_QLocalStageIndex {
 extern __declspec(thread) unsigned int uiThreadStageIndex;
 
 // src: reasoned; the thread-local value. Name unknown.
@@ -322,10 +317,8 @@ unsigned int BSThreadStagesManager_QLocalStageIndex()
 {
     return uiThreadStageIndex;
 }
-}   // namespace ns_BSThreadStagesManager_QLocalStageIndex
 
 // @f4 0x141b632b0
-namespace ns_BSThreadStagesManager_Kill {
 void BSThreadStagesManager_ForEach_lambda_89f1a5d9(__int64, __int64);
 
 void BSThreadStagesManager_Kill(__int64 self)
@@ -338,7 +331,6 @@ void BSThreadStagesManager_Kill(__int64 self)
     BSThreadStagesManager_ForEach_lambda_89f1a5d9((__int64)((__int64)(self)), (__int64)(v1001));
     return;
 }
-}   // namespace ns_BSThreadStagesManager_Kill
 
 // @f4 0x141b632c0
 namespace ns_BSThreadStagesManager_Signal {
@@ -362,12 +354,10 @@ int BSThreadStagesManager_Signal(const Pool* pool, unsigned int group, unsigned 
 }   // namespace ns_BSThreadStagesManager_Signal
 
 // @f4 0x141b632f0
-namespace ns_BSThreadStagesManager_TestRange {
 // Does nothing (an empty override or callback).
 void BSThreadStagesManager_TestRange()
 {
 }
-}   // namespace ns_BSThreadStagesManager_TestRange
 
 // @f4 0x141b63300
 namespace ns_CreateEventF {
@@ -707,7 +697,6 @@ extern "C" Cls* BSThreadStages_ctor(Cls* self, uint32_t count)
 }   // namespace ns_BSThreadStages_ctor
 
 // @f4 0x141b63980
-namespace ns_BSStaticArray_BSThreadStages_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -726,7 +715,6 @@ void BSStaticArray_BSThreadStages_dtor(void* apArg1)
         *(void**)apArg1 = nullptr;
     }
 }
-}   // namespace ns_BSStaticArray_BSThreadStages_dtor
 
 // @f4 0x141b639e0
 namespace ns_BSStaticArray_void_dtor {
@@ -791,7 +779,6 @@ extern "C" void BSThreadStages_dtor(Cls* self)
 }   // namespace ns_BSThreadStages_dtor
 
 // @f4 0x141b63b30
-namespace ns_BSThreadStages_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -811,7 +798,6 @@ void* BSThreadStages_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSThreadStages_scalar_deleting_dtor
 
 // @f4 0x141b63b90
 namespace ns_BSStaticArray_BSThreadStages_AllocateElements {
@@ -873,7 +859,6 @@ extern "C" void BSStaticArray_void_AllocateElements(BSStaticArray_TESFile_Alloca
 }   // namespace ns_BSStaticArray_void_AllocateElements
 
 // @f4 0x141b63c90
-namespace ns_BSStaticArray_BSThreadStages_DeallocateElements {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -892,10 +877,8 @@ void BSStaticArray_BSThreadStages_DeallocateElements(void* apArg1)
         *(void**)apArg1 = nullptr;
     }
 }
-}   // namespace ns_BSStaticArray_BSThreadStages_DeallocateElements
 
 // @f4 0x141b63cf0
-namespace ns_BSStaticArray_void_DeallocateElements {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -914,7 +897,6 @@ void BSStaticArray_void_DeallocateElements(void* apArg1)
         *(void**)apArg1 = nullptr;
     }
 }
-}   // namespace ns_BSStaticArray_void_DeallocateElements
 
 // @f4 0x141b63d90
 namespace ns_BSThreadStages_Reset {

@@ -5,12 +5,10 @@
 #include "havok_base.h"
 
 // @f4 0x141e01500
-namespace ns_cleanupLoadedObjecthclSkinOperatorBoneInfluence {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclSkinOperatorBoneInfluence()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthclSkinOperatorBoneInfluence
 
 // @f4 0x141e01550
 namespace ns_cleanupLoadedObjecthclSkinOperator {
@@ -187,7 +185,6 @@ void hkArray_clearAndDeallocate_hclSkinOperator(hkArray48* self) {
 }   // namespace ns_hkArray_clearAndDeallocate_hclSkinOperator
 
 // @f4 0x142b0e810
-namespace ns_init_hclSkinOperatorBoneInfluenceClass {
 extern unsigned char hclSkinOperator_BoneInfluenceClass_Members[];
 extern unsigned char hclSkinOperatorBoneInfluenceClass[];
 
@@ -197,10 +194,8 @@ void init_hclSkinOperatorBoneInfluenceClass()
 {
     hkClass_ctor(hclSkinOperatorBoneInfluenceClass, "hclSkinOperatorBoneInfluence", 0, 2, 0, 0, 0, 0, hclSkinOperator_BoneInfluenceClass_Members, 2, 0, 0, 0, 2);
 }
-}   // namespace ns_init_hclSkinOperatorBoneInfluenceClass
 
 // @f4 0x142b0e880
-namespace ns_init_hclSkinOperatorClass {
 extern unsigned char hclSkinOperatorEnums[];
 extern unsigned char hclSkinOperatorClass_Members[];
 extern unsigned char hclOperatorClass[];
@@ -212,10 +207,8 @@ void init_hclSkinOperatorClass()
 {
     hkClass_ctor(hclSkinOperatorClass, "hclSkinOperator", hclOperatorClass, 120, 0, 0, hclSkinOperatorEnums, 1, hclSkinOperatorClass_Members, 16, 0, 0, 0, 4);
 }
-}   // namespace ns_init_hclSkinOperatorClass
 
 // @f4 0x142b0e8f0
-namespace ns_init_hclSkinOperatorTypeInfo {
 extern const void* hclSkinOperatorTypeInfo;
 extern const void* hclSkinOperatorTypeInfo_m_scopedName;
 extern void (*hclSkinOperatorTypeInfo_m_finishLoadedObjectFunction)();
@@ -238,4 +231,3 @@ void init_hclSkinOperatorTypeInfo()
 	hclSkinOperatorTypeInfo_m_vtable = pResult;
 	hclSkinOperatorTypeInfo_m_size = 0x78;
 }
-}   // namespace ns_init_hclSkinOperatorTypeInfo

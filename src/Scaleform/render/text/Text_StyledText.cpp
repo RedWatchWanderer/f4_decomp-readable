@@ -268,7 +268,6 @@ void MsgFormat::FormatD1(const bool& v) {
 }   // namespace ns_Scaleform_MsgFormat_FormatD1_bool
 
 // @f4 0x142275b30
-namespace ns_Scaleform_Alg_LowerBound_StyledText {
 extern void Scaleform_Alg_LowerBoundSliced_StyledText(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void Scaleform_Alg_LowerBound_StyledText(int64_t arr,uint64_t val,uint64_t less)
@@ -276,7 +275,6 @@ void Scaleform_Alg_LowerBound_StyledText(int64_t arr,uint64_t val,uint64_t less)
   Scaleform_Alg_LowerBoundSliced_StyledText((uint64_t)(arr), (uint64_t)(0), (uint64_t)(*(uint64_t *)(arr + 8)), (uint64_t)(val), (uint64_t)(less));
   return;
 }
-}   // namespace ns_Scaleform_Alg_LowerBound_StyledText
 
 // @f4 0x142275b50
 namespace ns_Scaleform_Alg_LowerBoundSliced_StyledText {
@@ -1898,11 +1896,9 @@ void Scaleform_Render_Text_Paragraph_StyledTextRun_dtor(int64_t self)
 }   // namespace ns_Scaleform_Render_Text_Paragraph_StyledTextRun_dtor
 
 // @f4 0x142277090
-namespace ns_Scaleform_Render_Text_Paragraph_TextBuffer_dtor {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_Text_Paragraph_TextBuffer_dtor() {
 }
-}   // namespace ns_Scaleform_Render_Text_Paragraph_TextBuffer_dtor
 
 // @f4 0x1422770a0
 namespace ns_Scaleform_NewOverrideBase_74_operator_delete {
@@ -3474,7 +3470,6 @@ Object* Scaleform_ArrayBase_Iterator_operator_inc(Object* apArg1)
 }   // namespace ns_Scaleform_ArrayBase_Iterator_operator_inc
 
 // @f4 0x142277d40
-namespace ns_Scaleform_RangeDataArray_Iterator_operator_inc_int {
 int64_t * Scaleform_RangeDataArray_Iterator_operator_inc_int(int64_t *self,int64_t *argument2)
 {
   int64_t value1;
@@ -3489,7 +3484,6 @@ int64_t * Scaleform_RangeDataArray_Iterator_operator_inc_int(int64_t *self,int64
   }
   return argument2;
 }
-}   // namespace ns_Scaleform_RangeDataArray_Iterator_operator_inc_int
 
 // @f4 0x142277d60
 namespace ns_Scaleform_RangeDataArray_Iterator_operator_inc_Text_StyledText {
@@ -3587,14 +3581,12 @@ Result* Scaleform_RangeDataArray_ConstIterator_operator_add(Cursor* cursor, Resu
 }   // namespace ns_Scaleform_RangeDataArray_ConstIterator_operator_add
 
 // @f4 0x142277de0
-namespace ns_Scaleform_ArrayBase_Iterator_operator_add {
 uint64_t * Scaleform_ArrayBase_Iterator_operator_add(uint64_t *argument1,uint64_t *argument2,int argument3)
 {
   *argument2 = *argument1;
   argument2[1] = (int64_t)argument3 + argument1[1];
   return argument2;
 }
-}   // namespace ns_Scaleform_ArrayBase_Iterator_operator_add
 
 // @f4 0x142277e00
 namespace ns_Scaleform_RangeDataArray_Iterator_operator_add {
@@ -6277,7 +6269,6 @@ void Paragraph::TextBuffer::AppendTrailingNull(Allocator* pallocator)
 }   // namespace ns_Scaleform_Render_Text_Paragraph_TextBuffer_AppendTrailingNull
 
 // @f4 0x142279070
-namespace ns_Scaleform_Render_Text_Paragraph_Clear {
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_TextFormat(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_Render_Text_Paragraph_Clear(int64_t self)
@@ -6287,7 +6278,6 @@ void Scaleform_Render_Text_Paragraph_Clear(int64_t self)
   *(short *)(self + 0x44) = *(short *)(self + 0x44) + 1;
   return;
 }
-}   // namespace ns_Scaleform_Render_Text_Paragraph_Clear
 
 // @f4 0x1422790a0
 namespace ns_Scaleform_Render_Text_StyledText_Clear {
@@ -7269,7 +7259,6 @@ void ConstructorMov<RangeData<Ptr<Render::Text::TextFormat> >>::DestructArray(Ra
 }   // namespace ns_Scaleform_ConstructorMov_DestructArray_TextFormat
 
 // @f4 0x14227a590
-namespace ns_Scaleform_Render_Text_StyledText_EnsureTermNull {
 __int64 Scaleform_Render_Text_StyledText_AppendNewParagraph(__int64, int, __int64);
 __int64 Scaleform_Render_Text_Paragraph_AppendTermNull(__int64, __int64, __int64);
 
@@ -7318,7 +7307,6 @@ __int64 Scaleform_Render_Text_StyledText_EnsureTermNull(__int64 obj)
     done3:
     return result;
 }
-}   // namespace ns_Scaleform_Render_Text_StyledText_EnsureTermNull
 
 // @f4 0x14227a620
 namespace ns_Scaleform_RangeDataArray_ExpandRange_Ptr {
@@ -7633,7 +7621,6 @@ int Scaleform_Render_Text_Paragraph_FreeText(Object2* apArg1)
 }   // namespace ns_Scaleform_Render_Text_Paragraph_FreeText
 
 // @f4 0x14227a9b0
-namespace ns_Scaleform_Render_Text_Paragraph_GetCharactersIterator {
 void Scaleform_Render_Text_Paragraph_CharactersIterator_ctor(void*, void*);
 
 void* Scaleform_Render_Text_Paragraph_GetCharactersIterator(void* apArg1, void* apArg2)
@@ -7641,10 +7628,8 @@ void* Scaleform_Render_Text_Paragraph_GetCharactersIterator(void* apArg1, void* 
     Scaleform_Render_Text_Paragraph_CharactersIterator_ctor(apArg2, apArg1);
     return apArg2;
 }
-}   // namespace ns_Scaleform_Render_Text_Paragraph_GetCharactersIterator
 
 // @f4 0x14227aa20
-namespace ns_Scaleform_Render_Text_StyledText_GetHtml {
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_String_ctor_StringBuffer(uint64_t, uint64_t);
 extern void Scaleform_StringBuffer_ctor_SF_String_2(uint64_t, uint64_t);
@@ -7662,10 +7647,8 @@ uint64_t Scaleform_Render_Text_StyledText_GetHtml(uint64_t argument1,uint64_t ar
   Scaleform_StringBuffer_dtor((uint64_t)(buffer38));
   return argument2;
 }
-}   // namespace ns_Scaleform_Render_Text_StyledText_GetHtml
 
 // @f4 0x14227aa80
-namespace ns_Scaleform_Render_Text_StyledText_GetHtml_String {
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_StringBuffer_ctor_SF_String_2(uint64_t, uint64_t);
 extern void Scaleform_StringBuffer_dtor(uint64_t);
@@ -7683,7 +7666,6 @@ uint64_t Scaleform_Render_Text_StyledText_GetHtml_String(uint64_t self,uint64_t 
   Scaleform_StringBuffer_dtor((uint64_t)(buffer38));
   return retStr;
 }
-}   // namespace ns_Scaleform_Render_Text_StyledText_GetHtml_String
 
 // @f4 0x14227c720
 namespace ns_Scaleform_Render_Text_Paragraph_GetIterator {
@@ -7775,7 +7757,6 @@ void* Scaleform_Render_Text_Paragraph_GetIteratorAt(Object* apArg1, void* apArg2
 }   // namespace ns_Scaleform_Render_Text_Paragraph_GetIteratorAt
 
 // @f4 0x14227c780
-namespace ns_Scaleform_RangeDataArray_GetIteratorByNearestIndex_Ptr_Render_Text_Text_StyledText {
 // src: PC_PDB_2019 0x14227c780 (declaration types; members are read and written at byte offsets)
 
 uint64_t Scaleform_RangeDataArray_FindNearestRangeIndex_Ptr(uint8_t*, int64_t);
@@ -7799,10 +7780,8 @@ uint8_t* Scaleform_RangeDataArray_GetIteratorByNearestIndex_Ptr_Render_Text_Text
         return a1;
     }
 }
-}   // namespace ns_Scaleform_RangeDataArray_GetIteratorByNearestIndex_Ptr_Render_Text_Text_StyledText
 
 // @f4 0x14227c7e0
-namespace ns_Scaleform_RangeDataArray_GetIteratorByNearestIndex_Ptr_Render_Text_Text_StyledText_2 {
 // src: PC_PDB_2019 0x14227c7e0 (declaration types; members are read and written at byte offsets)
 
 uint64_t Scaleform_RangeDataArray_FindNearestRangeIndex_Ptr(uint8_t*, int64_t);
@@ -7826,7 +7805,6 @@ uint8_t* Scaleform_RangeDataArray_GetIteratorByNearestIndex_Ptr_Render_Text_Text
         return a1;
     }
 }
-}   // namespace ns_Scaleform_RangeDataArray_GetIteratorByNearestIndex_Ptr_Render_Text_Text_StyledText_2
 
 // @f4 0x14227c840
 namespace ns_Scaleform_Render_Text_StyledText_GetLastParagraph {
@@ -8381,7 +8359,6 @@ StyledText::ParagraphsIterator StyledText::GetParagraphByIndex(UPInt index, UPIn
 }   // namespace ns_Scaleform_Render_Text_StyledText_GetParagraphByIndex
 
 // @f4 0x14227cb40
-namespace ns_Scaleform_Render_Text_StyledText_GetParagraphByIndex_2 {
 void Scaleform_Render_Text_StyledText_GetParagraphByIndex(void*, void*);
 
 void* Scaleform_Render_Text_StyledText_GetParagraphByIndex_2(void* apArg1, void* apArg2)
@@ -8389,7 +8366,6 @@ void* Scaleform_Render_Text_StyledText_GetParagraphByIndex_2(void* apArg1, void*
     Scaleform_Render_Text_StyledText_GetParagraphByIndex(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_Scaleform_Render_Text_StyledText_GetParagraphByIndex_2
 
 // @f4 0x14227cbf0
 namespace ns_Scaleform_Render_Text_Paragraph_CharactersIterator_GetRemainingTextPtr {
@@ -8536,12 +8512,10 @@ unsigned __int64 Scaleform_Render_Text_Paragraph_GetStartIndex(const Record* rec
 }   // namespace ns_Scaleform_Render_Text_Paragraph_GetStartIndex
 
 // @f4 0x14227cc80
-namespace ns_Scaleform_Render_Text_Paragraph_GetText_Text_StyledText {
 __int64 Scaleform_Render_Text_Paragraph_GetText(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_Scaleform_Render_Text_Paragraph_GetText_Text_StyledText
 
 // @f4 0x14227cc90
 namespace ns_Scaleform_Render_Text_Paragraph_GetText_Text_StyledText_2 {
@@ -8574,7 +8548,6 @@ wchar_t const* Paragraph::GetText() const {
 }   // namespace ns_Scaleform_Render_Text_Paragraph_GetText_Text_StyledText_2
 
 // @f4 0x14227cca0
-namespace ns_Scaleform_Render_Text_StyledText_GetText {
 void Scaleform_String_ctor_SF_String_2(void*, void*);
 void Scaleform_Render_Text_StyledText_GetText_String(void*, void*);
 
@@ -8584,7 +8557,6 @@ void* Scaleform_Render_Text_StyledText_GetText(void* apArg1, void* apArg2)
     Scaleform_Render_Text_StyledText_GetText_String(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_Scaleform_Render_Text_StyledText_GetText
 
 // @f4 0x14227cce0
 namespace ns_Scaleform_Render_Text_StyledText_GetText_String {
@@ -10513,13 +10485,11 @@ template bool Scaleform::ConstructorMov<Scaleform::Render::Text::StyledText::Par
 }   // namespace ns_Scaleform_ConstructorMov_IsMovable_TextFormat
 
 // @f4 0x14227ecc0
-namespace ns_Scaleform_ConstructorMov_IsMovable_StyledText {
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_Text()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_StyledText
 
 // @f4 0x14227ecd0
 namespace ns_Scaleform_Render_Text_StyledText_IsNewLine0D {
@@ -10562,7 +10532,6 @@ Result Object::Scaleform_ArrayBase_Last_Text_StyledText()
 }   // namespace ns_Scaleform_ArrayBase_Last_Text_StyledText
 
 // @f4 0x14227ed00
-namespace ns_Scaleform_ArrayBase_Last_Text_StyledText_2 {
 int64_t * Scaleform_ArrayBase_Last_Text_StyledText_2(int64_t argument1,int64_t *argument2)
 {
   int64_t value1;
@@ -10572,7 +10541,6 @@ int64_t * Scaleform_ArrayBase_Last_Text_StyledText_2(int64_t argument1,int64_t *
   argument2[1] = value1 + -1;
   return argument2;
 }
-}   // namespace ns_Scaleform_ArrayBase_Last_Text_StyledText_2
 
 // @f4 0x14227ed20
 namespace ns_Scaleform_Range_LastIndex {
@@ -10632,7 +10600,6 @@ int Scaleform_Render_Text_StyledText_ParagraphComparator_Less(const Scaleform::R
 }   // namespace ns_Scaleform_Render_Text_StyledText_ParagraphComparator_Less
 
 // @f4 0x14227ed70
-namespace ns_Scaleform_Range_MoveIndex {
 // src: PC_PDB_2019 0x14227ed70
 long long Scaleform_Range_MoveIndex(void* self, long long amount) {
     long long room = *(long long*)((char*)self + 8);
@@ -10641,7 +10608,6 @@ long long Scaleform_Range_MoveIndex(void* self, long long amount) {
     *(long long*)((char*)self + 8) = room - amount;
     return *(long long*)self;
 }
-}   // namespace ns_Scaleform_Range_MoveIndex
 
 // @f4 0x14227ed90
 namespace ns_Scaleform_Range_MoveRange {
@@ -10708,49 +10674,36 @@ __int64 Range::NextIndex() const
 }   // namespace ns_Scaleform_Range_NextIndex
 
 // @f4 0x14227edd0
-namespace ns_Scaleform_Render_Text_StyledText_OnDocumentChanged {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_Text_StyledText_OnDocumentChanged() {
 }
-}   // namespace ns_Scaleform_Render_Text_StyledText_OnDocumentChanged
 
 // @f4 0x14227ede0
-namespace ns_Scaleform_Render_Text_StyledText_OnParagraphRemoving {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_Text_StyledText_OnParagraphRemoving() {
 }
-}   // namespace ns_Scaleform_Render_Text_StyledText_OnParagraphRemoving
 
 // @f4 0x14227edf0
-namespace ns_Scaleform_Render_Text_StyledText_OnTextInserted {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_Text_StyledText_OnTextInserted() {
 }
-}   // namespace ns_Scaleform_Render_Text_StyledText_OnTextInserted
 
 // @f4 0x14227ee00
-namespace ns_Scaleform_Render_Text_StyledText_OnTextInserting_char {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_Text_StyledText_OnTextInserting_char() {
 }
-}   // namespace ns_Scaleform_Render_Text_StyledText_OnTextInserting_char
 
 // @f4 0x14227ee10
-namespace ns_Scaleform_Render_Text_StyledText_OnTextInserting_wchar_t {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_Text_StyledText_OnTextInserting_wchar_t() {
 }
-}   // namespace ns_Scaleform_Render_Text_StyledText_OnTextInserting_wchar_t
 
 // @f4 0x14227ee20
-namespace ns_Scaleform_Render_Text_StyledText_OnTextRemoving {
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_Text_StyledText_OnTextRemoving() {
 }
-}   // namespace ns_Scaleform_Render_Text_StyledText_OnTextRemoving
 
 // @f4 0x14227ee30
-namespace ns_Scaleform_ArrayBase_PushBack_ParagraphPtrWrapper {
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_ParagraphPtrWrapper(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_ArrayBase_PushBack_ParagraphPtrWrapper(int64_t *self,uint64_t *val)
@@ -10765,10 +10718,8 @@ void Scaleform_ArrayBase_PushBack_ParagraphPtrWrapper(int64_t *self,uint64_t *va
   }
   return;
 }
-}   // namespace ns_Scaleform_ArrayBase_PushBack_ParagraphPtrWrapper
 
 // @f4 0x14227ee80
-namespace ns_Scaleform_ArrayData_PushBack_StyledText {
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_ParagraphPtrWrapper(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_ArrayData_PushBack_StyledText(int64_t *self,uint64_t *val)
@@ -10783,7 +10734,6 @@ void Scaleform_ArrayData_PushBack_StyledText(int64_t *self,uint64_t *val)
   }
   return;
 }
-}   // namespace ns_Scaleform_ArrayData_PushBack_StyledText
 
 // @f4 0x14227ef00
 namespace ns_Scaleform_Render_Text_ParagraphFormat_Release {
@@ -13174,7 +13124,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_Text_Paragraph_SetText
 
 // @f4 0x142280ca0
-namespace ns_Scaleform_Render_Text_StyledText_SetText_char {
 extern void Scaleform_Render_Text_StyledText_AppendString_char_NewLinePolicy_TextFormat(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void Scaleform_Render_Text_StyledText_Clear(void);
 
@@ -13184,10 +13133,8 @@ void Scaleform_Render_Text_StyledText_SetText_char(int64_t self,uint64_t putf8St
   Scaleform_Render_Text_StyledText_AppendString_char_NewLinePolicy_TextFormat((uint64_t)(self), (uint64_t)(putf8String), (uint64_t)(stringSize), (uint64_t)(1), (uint64_t)(*(uint64_t *)(self + 0x38)), (uint64_t)(*(uint64_t *)(self + 0x30)));
   return;
 }
-}   // namespace ns_Scaleform_Render_Text_StyledText_SetText_char
 
 // @f4 0x142280d00
-namespace ns_Scaleform_Render_Text_StyledText_SetText_wchar_t {
 extern void Scaleform_Render_Text_StyledText_AppendString_wchar_t_NewLinePolicy(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void Scaleform_Render_Text_StyledText_Clear(void);
 
@@ -13197,7 +13144,6 @@ void Scaleform_Render_Text_StyledText_SetText_wchar_t(int64_t self,uint64_t pstr
   Scaleform_Render_Text_StyledText_AppendString_wchar_t_NewLinePolicy((uint64_t)(self), (uint64_t)(pstr), (uint64_t)(length), (uint64_t)(1), (uint64_t)(*(uint64_t *)(self + 0x38)), (uint64_t)(*(uint64_t *)(self + 0x30)));
   return;
 }
-}   // namespace ns_Scaleform_Render_Text_StyledText_SetText_wchar_t
 
 // @f4 0x142281170
 namespace ns_Scaleform_Render_Text_StyledText_SetTextFormat {

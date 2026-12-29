@@ -195,7 +195,6 @@ bool TransformInterpolator::NiBSplineTransformInterpolator_GetChannelPosed(unsig
 }   // namespace ns_NiBSplineTransformInterpolator_GetChannelPosed
 
 // @f4 0x142af1760
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiBSplineTransformInterpolator {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiBSplineTransformInterpolator;
@@ -210,10 +209,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiBSplineTransformInterpolator()
 
     ISQRT_ADDITIVE_CONSTANT_NiBSplineTransformInterpolator = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiBSplineTransformInterpolator
 
 // @f4 0x142af1780
-namespace ns_init_ISQRT_FACTOR_NiBSplineTransformInterpolator {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -231,4 +228,3 @@ void init_ISQRT_FACTOR_NiBSplineTransformInterpolator()
 
     ISQRT_FACTOR_NiBSplineTransformInterpolator = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiBSplineTransformInterpolator

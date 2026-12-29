@@ -8,7 +8,6 @@
 #include <intrin.h>
 
 // @f4 0x142971890
-namespace ns_BSStreamParserData_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -19,4 +18,3 @@ void BSStreamParserData_dtor(void* self)
 {
     *(void**)self = BSStreamParserData_vftable;
 }
-}   // namespace ns_BSStreamParserData_dtor

@@ -4,7 +4,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141938920
-namespace ns_hkClassMemberAccessor_ctor_hkClassMember {
 void hkClassMemberAccessor_connect_hkClassMember(void*);
 
 void* hkClassMemberAccessor_ctor_hkClassMember(void* apArg1)
@@ -12,7 +11,6 @@ void* hkClassMemberAccessor_ctor_hkClassMember(void* apArg1)
     hkClassMemberAccessor_connect_hkClassMember(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkClassMemberAccessor_ctor_hkClassMember
 
 // @f4 0x141938940
 namespace ns_hkClassMemberAccessor_ctor_hkVariant {
@@ -34,7 +32,6 @@ void* hkClassMemberAccessor_ctor_hkVariant(void* apArg1, Object* apArg2, void* a
 }   // namespace ns_hkClassMemberAccessor_ctor_hkVariant
 
 // @f4 0x141938970
-namespace ns_hkClassMemberAccessor_ctor_hkClass {
 void hkClassMemberAccessor_connect_hkClass(void*);
 
 void* hkClassMemberAccessor_ctor_hkClass(void* apArg1)
@@ -42,7 +39,6 @@ void* hkClassMemberAccessor_ctor_hkClass(void* apArg1)
     hkClassMemberAccessor_connect_hkClass(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkClassMemberAccessor_ctor_hkClass
 
 // @f4 0x141938990
 namespace ns_hkClassMemberAccessor_isOk {
@@ -310,7 +306,6 @@ uint16_t* hkClassMemberAccessor_asUint16(StrView16* self, int32_t index) {
 }   // namespace ns_hkClassMemberAccessor_asUint16
 
 // @f4 0x141938b70
-namespace ns_hkClassMemberAccessor_asInt8 {
 // hkClassMemberAccessor_asInt8: hkClassMemberAccessor::asInt8(int index) const.
 // m_address holds the base of the member data; index selects a signed byte in it.
 // Returns a reference to that byte (base + index), without reading its value.
@@ -318,10 +313,8 @@ signed char& hkClassMemberAccessor_asInt8(void* self, int index)
 {
     return ((signed char*)(*(void**)self))[index];
 }
-}   // namespace ns_hkClassMemberAccessor_asInt8
 
 // @f4 0x141938b80
-namespace ns_hkClassMemberAccessor_asUint8 {
 // src: PC_PDB_2019 0x141938b80
 // The first argument points at the accessor; its first field is the base
 // address of the reflected member's storage. Index it as bytes.
@@ -329,7 +322,6 @@ unsigned char& hkClassMemberAccessor_asUint8(void* self, int index)
 {
     return (*static_cast<unsigned char**>(self))[index];
 }
-}   // namespace ns_hkClassMemberAccessor_asUint8
 
 // @f4 0x141938b90
 namespace ns_hkClassMemberAccessor_asSimpleArray {

@@ -1639,7 +1639,6 @@ void BSTSmartPointerIntrusiveRefCount_MovementMessageWarpToLocation_Release(RefC
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_MovementMessageWarpToLocation_Release
 
 // @f4 0x142b3d100
-namespace ns_init_IMovementQueryFlight_TypeString {
 class BSFixedString;
 
 extern BSFixedString IMovementQueryFlight_TypeString;
@@ -1653,7 +1652,6 @@ void InitializeIMovementQueryFlightFixedString()
     BSFixedString_ctor_char(&IMovementQueryFlight_TypeString, "IMovementQueryFlight");
     atexit_atonexit(atexit_IMovementQueryFlight_TypeString);
 }
-}   // namespace ns_init_IMovementQueryFlight_TypeString
 
 // @f4 0x142b3d130
 namespace ns_init_AtGoalAngleDeltaC {

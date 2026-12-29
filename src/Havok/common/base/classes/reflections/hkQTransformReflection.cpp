@@ -14,11 +14,9 @@ void* hkQTransform_staticClass()
 }   // namespace ns_hkQTransform_staticClass
 
 // @f4 0x141de8ba0
-namespace ns_finishLoadedObjecthkQTransform {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkQTransform() {
 }
-}   // namespace ns_finishLoadedObjecthkQTransform
 
 // @f4 0x141de8bb0
 namespace ns_cleanupLoadedObjecthkQTransform {
@@ -67,7 +65,6 @@ void * hkQTransform::operator new(unsigned __int64, void * arg1)
 }   // namespace ns_hkQTransform_operator_new
 
 // @f4 0x142b00970
-namespace ns_init_hkQTransformClass {
 void hkClass_ctor(void* record, const char* name, void* parent, uint32_t size, void* first, int firstCount, void* second, int secondCount, void* third, int thirdCount, void* fourth, void* fifth, int sixthCount, int flags);
 
 extern char hkQTransformClass;
@@ -78,4 +75,3 @@ void init_hkQTransformClass()
 {
     hkClass_ctor(&hkQTransformClass, "hkQTransform", &hkQTransformfClass, 0x20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2);
 }
-}   // namespace ns_init_hkQTransformClass

@@ -41,14 +41,12 @@ void cleanupLoadedObjecthkbManualSelectorGeneratorInternalState(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbManualSelectorGeneratorInternalState
 
 // @f4 0x141de5390
-namespace ns_getVtablehkbManualSelectorGeneratorInternalState {
 extern unsigned char hkbManualSelectorGeneratorInternalState_vftable[];
 
 void* getVtablehkbManualSelectorGeneratorInternalState()
 {
     return hkbManualSelectorGeneratorInternalState_vftable;
 }
-}   // namespace ns_getVtablehkbManualSelectorGeneratorInternalState
 
 // @f4 0x141de53a0
 namespace ns_hkArray_ctor_ActiveTransitionInfo {
@@ -197,7 +195,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbManualSelectorGeneratorInternalState_scalar_deleting_dtor
 
 // @f4 0x142afdac0
-namespace ns_init_hkbManualSelectorGeneratorInternalStateClass {
 extern unsigned char hkbManualSelectorGeneratorInternalStateClass_Members[];
 extern unsigned char hkbManualSelectorGeneratorInternalStateClass[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -208,7 +205,6 @@ void init_hkbManualSelectorGeneratorInternalStateClass()
 {
     hkClass_ctor(hkbManualSelectorGeneratorInternalStateClass, "hkbManualSelectorGeneratorInternalState", hkReferencedObjectClass_2, 40, 0, 0, 0, 0, hkbManualSelectorGeneratorInternalStateClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbManualSelectorGeneratorInternalStateClass
 
 // @f4 0x142afdb30
 namespace ns_init_hkbManualSelectorGeneratorInternalStateTypeInfo {

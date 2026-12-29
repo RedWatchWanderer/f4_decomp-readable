@@ -318,7 +318,6 @@ void hkJobQueue_addJob_hkJob(void* target, SourceData* source, uint32_t value)
 }   // namespace ns_hkJobQueue_addJob_hkJob
 
 // @f4 0x1418eff10
-namespace ns_hkJobQueue_addJob_JobQueueEntry {
 void* hkJobQueue_addJobQueueLocked(void*, void*, void*, unsigned int);
 void* hkJobQueue_lockQueue(void*, void*, int);
 void hkJobQueue_unlockQueue(void*, void*);
@@ -333,10 +332,8 @@ void hkJobQueue_addJob_JobQueueEntry(void* apArg1, void* apArg2, int apArg3)
     }
     hkJobQueue_unlockQueue(apArg1, result);
 }
-}   // namespace ns_hkJobQueue_addJob_JobQueueEntry
 
 // @f4 0x1418eff80
-namespace ns_hkJobQueue_addJobQueueLocked {
 int hkJobQueue_getQueueIndexForJob(void* self, void* key);
 void hkQueue_hkJobQueue_JobQueueEntry_enqueueInFront(void* entry, void* key);
 void hkQueue_hkJobQueue_JobQueueEntry_enqueue(void* entry, void* key);
@@ -356,4 +353,3 @@ void hkJobQueue_addJobQueueLocked(void* self, void* base, void* key, int flag)
 
     hkJobQueue_checkQueueAndReleaseOneWaitingThread(self, index, base);
 }
-}   // namespace ns_hkJobQueue_addJobQueueLocked

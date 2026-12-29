@@ -103,7 +103,6 @@ void NiBlendQuaternionInterpolator::LoadBinary(Stream* stream) throw()
 }   // namespace ns_NiBlendQuaternionInterpolator_LoadBinary
 
 // @f4 0x141c32cf0
-namespace ns_NiBlendQuaternionInterpolator_LinkObject {
 void NiBlendInterpolator_LinkObject();
 
 void NiBlendQuaternionInterpolator_LinkObject(void)
@@ -111,10 +110,8 @@ void NiBlendQuaternionInterpolator_LinkObject(void)
     NiBlendInterpolator_LinkObject();
     return;
 }
-}   // namespace ns_NiBlendQuaternionInterpolator_LinkObject
 
 // @f4 0x141c32d00
-namespace ns_NiBlendQuaternionInterpolator_RegisterStreamables {
 void NiBlendInterpolator_RegisterStreamables();
 
 void NiBlendQuaternionInterpolator_RegisterStreamables(void)
@@ -122,10 +119,8 @@ void NiBlendQuaternionInterpolator_RegisterStreamables(void)
     NiBlendInterpolator_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiBlendQuaternionInterpolator_RegisterStreamables
 
 // @f4 0x141c32d10
-namespace ns_NiBlendQuaternionInterpolator_SaveBinary {
 extern "C" {
     void NiBlendInterpolator_SaveBinary(void* param1, void* param2);
     void NiQuaternion_SaveBinary(void* param1, void* param2);
@@ -142,7 +137,6 @@ void NiBlendQuaternionInterpolator_SaveBinary(void* self, void* kStream) {
 
     NiQuaternion_SaveBinary(arg_rcx, arg_rdx);
 }
-}   // namespace ns_NiBlendQuaternionInterpolator_SaveBinary
 
 // @f4 0x141c32e90
 namespace ns_NiBlendQuaternionInterpolator_ctor_bool {
@@ -211,14 +205,12 @@ bool Update(NiBlendQuaternionInterpolatorUpdateView* interpolator, float time, N
 }   // namespace ns_NiBlendQuaternionInterpolator_Update_NiQuaternion
 
 // @f4 0x141c32f60
-namespace ns_NiBlendQuaternionInterpolator_IsQuaternionValueSupported {
 class NiBlendQuaternionInterpolator;
 
 bool NiBlendQuaternionInterpolator_IsQuaternionValueSupported(const NiBlendQuaternionInterpolator*)
 {
     return true;
 }
-}   // namespace ns_NiBlendQuaternionInterpolator_IsQuaternionValueSupported
 
 // @f4 0x141c32f70
 namespace ns_NiBlendQuaternionInterpolator_ctor {
@@ -320,7 +312,6 @@ void Object::NiBlendQuaternionInterpolator_InterpolatorIsCorrectType(Inner* a_ob
 }   // namespace ns_NiBlendQuaternionInterpolator_InterpolatorIsCorrectType
 
 // @f4 0x141c33420
-namespace ns_CreateNS_NiBlendQuaternionInterpolator_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiBlendQuaternionInterpolator_CreateObject();
 
@@ -329,10 +320,8 @@ void CreateNS_NiBlendQuaternionInterpolator_Create(void)
     NiBlendQuaternionInterpolator_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiBlendQuaternionInterpolator_Create
 
 // @f4 0x141c33440
-namespace ns_NiBlendQuaternionInterpolator_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -352,7 +341,6 @@ void* NiBlendQuaternionInterpolator_scalar_deleting_dtor(void* apArg1, int apArg
     }
     return apArg1;
 }
-}   // namespace ns_NiBlendQuaternionInterpolator_scalar_deleting_dtor
 
 // @f4 0x141c334a0
 namespace ns_NiBlendQuaternionInterpolator_GetRTTI {
@@ -372,7 +360,6 @@ const NiRTTI* NiBlendQuaternionInterpolator::GetRTTI() const
 }   // namespace ns_NiBlendQuaternionInterpolator_GetRTTI
 
 // @f4 0x141c334b0
-namespace ns_NiBlendQuaternionInterpolator_Update {
 void NiInterpolator_Update();
 
 void NiBlendQuaternionInterpolator_Update(void)
@@ -380,10 +367,8 @@ void NiBlendQuaternionInterpolator_Update(void)
     NiInterpolator_Update();
     return;
 }
-}   // namespace ns_NiBlendQuaternionInterpolator_Update
 
 // @f4 0x141c334c0
-namespace ns_NiBlendQuaternionInterpolator_Update_NiColorA {
 void NiInterpolator_Update_NiColorA();
 
 void NiBlendQuaternionInterpolator_Update_NiColorA(void)
@@ -391,10 +376,8 @@ void NiBlendQuaternionInterpolator_Update_NiColorA(void)
     NiInterpolator_Update_NiColorA();
     return;
 }
-}   // namespace ns_NiBlendQuaternionInterpolator_Update_NiColorA
 
 // @f4 0x141c334d0
-namespace ns_NiBlendQuaternionInterpolator_Update_NiPoint3 {
 void NiInterpolator_Update_NiPoint3();
 
 void NiBlendQuaternionInterpolator_Update_NiPoint3(void)
@@ -402,10 +385,8 @@ void NiBlendQuaternionInterpolator_Update_NiPoint3(void)
     NiInterpolator_Update_NiPoint3();
     return;
 }
-}   // namespace ns_NiBlendQuaternionInterpolator_Update_NiPoint3
 
 // @f4 0x141c334e0
-namespace ns_NiBlendQuaternionInterpolator_Update_NiQuatTransform {
 void NiInterpolator_Update_NiQuatTransform();
 
 void NiBlendQuaternionInterpolator_Update_NiQuatTransform(void)
@@ -413,10 +394,8 @@ void NiBlendQuaternionInterpolator_Update_NiQuatTransform(void)
     NiInterpolator_Update_NiQuatTransform();
     return;
 }
-}   // namespace ns_NiBlendQuaternionInterpolator_Update_NiQuatTransform
 
 // @f4 0x141c334f0
-namespace ns_NiBlendQuaternionInterpolator_Update_bool {
 void NiInterpolator_Update_bool();
 
 void NiBlendQuaternionInterpolator_Update_bool(void)
@@ -424,10 +403,8 @@ void NiBlendQuaternionInterpolator_Update_bool(void)
     NiInterpolator_Update_bool();
     return;
 }
-}   // namespace ns_NiBlendQuaternionInterpolator_Update_bool
 
 // @f4 0x142af1500
-namespace ns_init_NiBlendQuaternionInterpolator_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBlendQuaternionInterpolator_ms_RTTI;
@@ -439,4 +416,3 @@ void init_NiBlendQuaternionInterpolator_ms_RTTI()
 {
     NiRTTI_ctor(&NiBlendQuaternionInterpolator_ms_RTTI, "NiBlendQuaternionInterpolator", &NiBlendInterpolator_ms_RTTI);
 }
-}   // namespace ns_init_NiBlendQuaternionInterpolator_ms_RTTI

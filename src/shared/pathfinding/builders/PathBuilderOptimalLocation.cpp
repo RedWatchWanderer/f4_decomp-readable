@@ -107,7 +107,6 @@ void init_DEG_15_PathBuilderOptimalLocation()
 }   // namespace ns_init_DEG_15_PathBuilderOptimalLocation
 
 // @f4 0x142a66f10
-namespace ns_init_DEG_1_PathBuilderOptimalLocation {
 extern float DEG_TO_RAD_PathBuilderOptimalLocation;
 extern float DEG_1_PathBuilderOptimalLocation;
 
@@ -115,7 +114,6 @@ void init_DEG_1_PathBuilderOptimalLocation()
 {
     DEG_1_PathBuilderOptimalLocation = DEG_TO_RAD_PathBuilderOptimalLocation;
 }
-}   // namespace ns_init_DEG_1_PathBuilderOptimalLocation
 
 // @f4 0x142a66f30
 namespace ns_init_PathBuilderOptimalLocation_autoRegisterPathBuilderOptimalLocationPath {
@@ -133,7 +131,6 @@ void init_PathBuilderOptimalLocation_autoRegisterPathBuilderOptimalLocationPath(
 }   // namespace ns_init_PathBuilderOptimalLocation_autoRegisterPathBuilderOptimalLocationPath
 
 // @f4 0x142a66f60
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathBuilderOptimalLocation {
 extern float DEG_15_PathBuilderOptimalLocation;
 extern float fMaxAngleToConsiderForwardC_PathBuilderOptimalLocation;
 
@@ -141,7 +138,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PathBuilderOptimalLocat
 {
     fMaxAngleToConsiderForwardC_PathBuilderOptimalLocation = DEG_15_PathBuilderOptimalLocation;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathBuilderOptimalLocation
 
 // @f4 0x142a66f80
 namespace ns_init_Movement_Constants_fSmallAngleS_PathBuilderOptimalLocation {
@@ -155,7 +151,6 @@ void init_Movement_Constants_fSmallAngleS_PathBuilderOptimalLocation()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_PathBuilderOptimalLocation
 
 // @f4 0x142a66fa0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathBuilderOptimalLocation {
 extern float DEG_1_PathBuilderOptimalLocation;
 extern float fSmallAngleSpeedS_PathBuilderOptimalLocation;
 
@@ -163,7 +158,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathBuilderOptimalLocation()
 {
     fSmallAngleSpeedS_PathBuilderOptimalLocation = DEG_1_PathBuilderOptimalLocation;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathBuilderOptimalLocation
 
 // @f4 0x142bbe800
 namespace ns_atexit_PathBuilderOptimalLocation_autoRegisterPathBuilderOptimalLocationPath {

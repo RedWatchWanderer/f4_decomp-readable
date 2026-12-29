@@ -10,7 +10,6 @@
 #include <stdexcept>
 
 // @f4 0x1425f18c0
-namespace ns_bnet_Network_ThreadContainer_ThreadAllocator_ctor {
 extern "C" void bnet_Network_ThreadContainer_ThreadOptions_ctor(void* self, void* src);
 
 extern "C" void* bnet_Network_ThreadContainer_ThreadAllocator_ctor(void* self, void* src)
@@ -23,7 +22,6 @@ extern "C" void* bnet_Network_ThreadContainer_ThreadAllocator_ctor(void* self, v
     *reinterpret_cast<uint64_t*>(dst + 0x80) = *reinterpret_cast<uint64_t*>(s + 0x80);
     return self;
 }
-}   // namespace ns_bnet_Network_ThreadContainer_ThreadAllocator_ctor
 
 // @f4 0x1425f1910
 namespace ns_bnet_Network_ThreadContainer_ThreadAllocator_ctor_NetworkLoop {

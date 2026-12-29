@@ -267,7 +267,6 @@ void EntryCollection::BGSPerkRankArray_ForEachPerk(EntryVisitor& visitor)
 }   // namespace ns_BGSPerkRankArray_ForEachPerk
 
 // @f4 0x140146ae0
-namespace ns_BGSPerkRankArray_lambda_a4023ab0_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -280,7 +279,6 @@ bool BGSPerkRankArray_lambda_a4023ab0_operator_call(const uint32_t& key, void* c
     }
     return false;
 }
-}   // namespace ns_BGSPerkRankArray_lambda_a4023ab0_operator_call
 
 // @f4 0x140146b70
 namespace ns_BGSPerkRankArray_lambda_6666acb5_operator_call {
@@ -297,7 +295,6 @@ bool BGSPerkRankArray_lambda_6666acb5_operator_call(void* context, void* const& 
 }   // namespace ns_BGSPerkRankArray_lambda_6666acb5_operator_call
 
 // @f4 0x140146b90
-namespace ns_BGSPerkRankArray_lambda_6666acb5_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -308,7 +305,6 @@ bool BGSPerkRankArray_lambda_6666acb5_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_BGSPerkRankArray_lambda_6666acb5_helper_func_cdecl
 
 // @f4 0x140146bc0
 namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_Add_int {
@@ -422,14 +418,12 @@ void* BGSPerkRankArray::BGSPerkRankArray_scalar_deleting_dtor(uint32_t flags)
 }   // namespace ns_BGSPerkRankArray_scalar_deleting_dtor
 
 // @f4 0x1429ab250
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSPerkRankArray {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPerkRankArray;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BGSPerkRankArray(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPerkRankArray);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSPerkRankArray
 
 // @f4 0x142b57580
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPerkRankArray {

@@ -5,7 +5,6 @@
 #include <stdint.h>
 
 // @f4 0x141de5150
-namespace ns_finishLoadedObjecthkbLookAtModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbLookAtModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -15,7 +14,6 @@ void finishLoadedObjecthkbLookAtModifier(void* apThis)
 	if (apThis)
 		hkbLookAtModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbLookAtModifier
 
 // @f4 0x141de5170
 namespace ns_cleanupLoadedObjecthkbLookAtModifier {
@@ -47,7 +45,6 @@ void* getVtablehkbLookAtModifier()
 }   // namespace ns_getVtablehkbLookAtModifier
 
 // @f4 0x142afd850
-namespace ns_init_hkbLookAtModifierClass {
 extern unsigned char hkbLookAtModifier_Members[];
 extern const char hkbLookAtModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -59,7 +56,6 @@ void init_hkbLookAtModifierClass()
 {
     hkClass_ctor(hkbLookAtModifierClass, "hkbLookAtModifier", hkbModifierClass, 256, 0, 0, 0, 0, hkbLookAtModifier_Members, 20, hkbLookAtModifier_Default, 0, 0, 3);
 }
-}   // namespace ns_init_hkbLookAtModifierClass
 
 // @f4 0x142afd8c0
 namespace ns_init_hkbLookAtModifierTypeInfo {

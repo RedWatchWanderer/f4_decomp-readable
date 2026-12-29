@@ -610,7 +610,6 @@ void BSGeometryConstructor_AddDisk(void* ctx, float x, float y, float z, uint64_
 }   // namespace ns_BSGeometryConstructor_AddDisk_2
 
 // @f4 0x141ce31e0
-namespace ns_BSGeometryConstructor_AddTriangle {
 // src: PC_PDB_2019 0x141ce31e0
 
 
@@ -636,7 +635,6 @@ void BSGeometryConstructor_AddTriangle(void* self, NiPoint3 const* apVerts, NiCo
     BSGeometryConstructor_TransformVertices(self, triangle, 3, NiPoint3_ZERO, NiMatrix3_IDENTITY);
     BSNiTriShapeConstructor_AddTriangles(self, 3, triangle, arColor);
 }
-}   // namespace ns_BSGeometryConstructor_AddTriangle
 
 // @f4 0x141ce32a0
 namespace ns_BSGeometryConstructor_AddWireTriangle {
@@ -1224,7 +1222,6 @@ void* BSCircleConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BSCircleConstructor_scalar_deleting_dtor
 
 // @f4 0x141ce4b50
-namespace ns_BSCylinderConstructor_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1244,7 +1241,6 @@ void* BSCylinderConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSCylinderConstructor_scalar_deleting_dtor
 
 // @f4 0x141ce4bb0
 namespace ns_BSDiskConstructor_scalar_deleting_dtor {
@@ -1596,7 +1592,6 @@ void init_DEG_1_BSGeometryConstructor()
 }   // namespace ns_init_DEG_1_BSGeometryConstructor
 
 // @f4 0x142af5430
-namespace ns_init_DEG_360_BSGeometryConstructor {
 extern float DEG_360_BSGeometryConstructor;
 extern float DEG_1_BSGeometryConstructor;
 
@@ -1604,4 +1599,3 @@ void init_DEG_360_BSGeometryConstructor()
 {
     DEG_360_BSGeometryConstructor = DEG_1_BSGeometryConstructor * 3.6e+02f;
 }
-}   // namespace ns_init_DEG_360_BSGeometryConstructor

@@ -8,7 +8,6 @@
 #include <intrin.h>
 
 // @f4 0x1429717a0
-namespace ns_NiGetCurrentTimeInSec {
 extern bool bFirst;
 extern LARGE_INTEGER freq_NiSystem;
 extern LARGE_INTEGER initial;
@@ -25,10 +24,8 @@ float NiGetCurrentTimeInSec()
     QueryPerformanceCounter(&now);
     return static_cast<float>(static_cast<double>(now.QuadPart - initial.QuadPart) / static_cast<double>(freq_NiSystem.QuadPart));
 }
-}   // namespace ns_NiGetCurrentTimeInSec
 
 // @f4 0x142971810
-namespace ns_NiStandardizeFilePath {
 void NiStandardizeFilePath(char* path)
 {
     if (path)
@@ -50,4 +47,3 @@ void NiStandardizeFilePath(char* path)
         path[out] = 0;
     }
 }
-}   // namespace ns_NiStandardizeFilePath

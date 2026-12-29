@@ -872,7 +872,6 @@ void BGSAudio::UpdateSidechainCompression(float level)
 }   // namespace ns_BGSAudio_UpdateSidechainCompression
 
 // @f4 0x14082fa30
-namespace ns_BGSAudio_QDefaultCategorySnapshot {
 struct FlaggedObject;
 
 extern bool ESMDataReady;             // whether the object is available
@@ -884,7 +883,6 @@ FlaggedObject* BGSAudio_QDefaultCategorySnapshot()
 {
     return ESMDataReady ? DefaultCategorySnapshot_pForm : 0;
 }
-}   // namespace ns_BGSAudio_QDefaultCategorySnapshot
 
 // @f4 0x14082fa50
 namespace ns_BGSAudio_SetESMDataReady {
@@ -921,14 +919,12 @@ float BGSAudio_QRadioFuzzyRange()
 }   // namespace ns_BGSAudio_QRadioFuzzyRange
 
 // @f4 0x14082fa80
-namespace ns_BGSAudio_QRadioStaticAttackTimeMS {
 extern uint16_t uiRadioStaticAttackTimeMS_uValue_str;
 
 uint32_t BGSAudio_QRadioStaticAttackTimeMS()
 {
     return uiRadioStaticAttackTimeMS_uValue_str;
 }
-}   // namespace ns_BGSAudio_QRadioStaticAttackTimeMS
 
 // @f4 0x14082fa90
 namespace ns_BGSAudio_QPipboyRadioMinFrequency {
@@ -968,7 +964,6 @@ FlaggedObject* BGSAudio_QRadioStaticSound()
 }   // namespace ns_BGSAudio_QRadioStaticSound
 
 // @f4 0x14082fad0
-namespace ns_BGSAudio_QRadioOnSound {
 struct FlaggedObject;
 
 extern bool ESMDataReady;             // whether the object is available
@@ -980,7 +975,6 @@ FlaggedObject* BGSAudio_QRadioOnSound()
 {
     return ESMDataReady ? RadioOnSound_pForm : 0;
 }
-}   // namespace ns_BGSAudio_QRadioOnSound
 
 // @f4 0x14082faf0
 namespace ns_BGSAudio_QRadioOffSound {
@@ -1028,7 +1022,6 @@ FlaggedObject* BGSAudio_QPipboyRadioSoundCategory()
 }   // namespace ns_BGSAudio_QPipboyRadioSoundCategory
 
 // @f4 0x14082fb50
-namespace ns_BGSAudio_QWorldRadioSoundCategory {
 struct FlaggedObject;
 
 extern bool ESMDataReady;             // whether the object is available
@@ -1040,7 +1033,6 @@ FlaggedObject* BGSAudio_QWorldRadioSoundCategory()
 {
     return ESMDataReady ? WorldRadioSoundCategory_pForm : 0;
 }
-}   // namespace ns_BGSAudio_QWorldRadioSoundCategory
 
 // @f4 0x14082fb70
 namespace ns_BGSAudio_QPlayerVoiceSoundCategory {
@@ -1220,7 +1212,6 @@ FlaggedObject* BGSAudio_QMainMenuSoundCategory()
 }   // namespace ns_BGSAudio_QMainMenuSoundCategory
 
 // @f4 0x14082fcf0
-namespace ns_BGSAudio_QWeatherSoundCategory {
 struct FlaggedObject;
 
 extern bool ESMDataReady;             // whether the object is available
@@ -1232,7 +1223,6 @@ FlaggedObject* BGSAudio_QWeatherSoundCategory()
 {
     return ESMDataReady ? WeatherSoundCategory_pForm : 0;
 }
-}   // namespace ns_BGSAudio_QWeatherSoundCategory
 
 // @f4 0x14082fd10
 namespace ns_BGSAudio_QRadioMusicTypeOverride {
@@ -1346,7 +1336,6 @@ FlaggedObject* BGSAudio_QPowerArmorHelmetEffect()
 }   // namespace ns_BGSAudio_QPowerArmorHelmetEffect
 
 // @f4 0x14082fe00
-namespace ns_BGSAudio_QPowerArmorHelmetEffectFP {
 struct FlaggedObject;
 
 extern bool ESMDataReady;             // whether the object is available
@@ -1358,7 +1347,6 @@ FlaggedObject* BGSAudio_QPowerArmorHelmetEffectFP()
 {
     return ESMDataReady ? PowerArmorHelmetEffectFP_pForm : 0;
 }
-}   // namespace ns_BGSAudio_QPowerArmorHelmetEffectFP
 
 // @f4 0x14082fe20
 namespace ns_BGSAudio_QWorldRadioOutputModel {
@@ -1406,7 +1394,6 @@ FlaggedObject* BGSAudio_QPipboyVoiceOutputModel()
 }   // namespace ns_BGSAudio_QPipboyVoiceOutputModel
 
 // @f4 0x14082fe80
-namespace ns_BGSAudio_QPipboyHolotapeOutputModel {
 struct FlaggedObject;
 
 extern bool ESMDataReady;             // whether the object is available
@@ -1418,7 +1405,6 @@ FlaggedObject* BGSAudio_QPipboyHolotapeOutputModel()
 {
     return ESMDataReady ? PipboyHolotapeOutputModel_pForm : 0;
 }
-}   // namespace ns_BGSAudio_QPipboyHolotapeOutputModel
 
 // @f4 0x14082fea0
 namespace ns_BGSAudio_QPlayer1stVoiceOutputModel {
@@ -1466,7 +1452,6 @@ FlaggedObject* BGSAudio_QPlayer3rdVoiceOutputModel()
 }   // namespace ns_BGSAudio_QPlayer3rdVoiceOutputModel
 
 // @f4 0x14082ff00
-namespace ns_BGSAudio_QPlayer3rdOtherOutputModel {
 struct FlaggedObject;
 
 extern bool ESMDataReady;             // whether the object is available
@@ -1478,7 +1463,6 @@ FlaggedObject* BGSAudio_QPlayer3rdOtherOutputModel()
 {
     return ESMDataReady ? Player3rdOtherOutputModel_pForm : 0;
 }
-}   // namespace ns_BGSAudio_QPlayer3rdOtherOutputModel
 
 // @f4 0x14082ff20
 namespace ns_BGSAudio_QUIOutputModel {
@@ -1828,7 +1812,6 @@ void OnSidechainReleaseSecsChanged(const Setting& setting)
 }   // namespace ns_HandleSidechainReleaseChange
 
 // @f4 0x140830850
-namespace ns_BGSAudio_lambda_58e8db15_operator_call {
 uint64_t KeywordStringSearchTree_Insert(uint64_t);
 
 extern unsigned char SKMSearchTree[];
@@ -1842,7 +1825,6 @@ uint32_t BGSAudio_lambda_58e8db15_operator_call(uint64_t self, uint64_t apForm)
     KeywordStringSearchTree_Insert(reinterpret_cast<uintptr_t>(SKMSearchTree));
     return 1;
 }
-}   // namespace ns_BGSAudio_lambda_58e8db15_operator_call
 
 // @f4 0x140830880
 namespace ns_BGSAudio_lambda_58e8db15_helper_func_cdecl {
@@ -2777,7 +2759,6 @@ bool FormToSoundDescriptor_BSISoundDescriptor(FormHeader* form, FormInterface** 
 }   // namespace ns_FormToSoundDescriptor_BSISoundDescriptor
 
 // @f4 0x140831500
-namespace ns_FormToSoundDescriptor_BGSSoundDescriptorForm {
 uint64_t TESForm_InitItem();
 
 bool FormToSoundDescriptor_BGSSoundDescriptorForm(uint64_t apForm, uint64_t arpDescriptor)
@@ -2803,7 +2784,6 @@ bool FormToSoundDescriptor_BGSSoundDescriptorForm(uint64_t apForm, uint64_t arpD
     result = value701 != static_cast<uint64_t>(0);
     return result;
 }
-}   // namespace ns_FormToSoundDescriptor_BGSSoundDescriptorForm
 
 // @f4 0x140831560
 namespace ns_QuickSort_lambda_4c9e77fa {
@@ -3276,12 +3256,10 @@ uint64_t BSTSingletonSDMOpStaticBuffer_LooseAudioRegistrar_Create()
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_LooseAudioRegistrar_Create
 
 // @f4 0x140831d20
-namespace ns_BSTArray_KeywordStringSearchNode_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_KeywordStringSearchNode_BSTArrayHeapAllocator_DestructItems()
 {
 }
-}   // namespace ns_BSTArray_KeywordStringSearchNode_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140831d30
 namespace ns_KeywordStringSearchNode_FindChild {
@@ -3698,7 +3676,6 @@ void init_HolotapeSoundCategory()
 }   // namespace ns_init_HolotapeSoundCategory
 
 // @f4 0x142a6d1d0
-namespace ns_init_MainMenuSoundCategory {
 extern unsigned char MainMenuSoundCategory[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -3709,7 +3686,6 @@ void init_MainMenuSoundCategory()
     BGSDefaultObject_ctor(MainMenuSoundCategory, "MainMenuSoundCategory_DO", 0x86, "The SoundCategory to use for UI SFX in the Main Menu. (Category on the Descriptor used elsewhere.)");
     atexit_atonexit(atexit_MainMenuSoundCategory);
 }
-}   // namespace ns_init_MainMenuSoundCategory
 
 // @f4 0x142a6d210
 namespace ns_init_PipboyHolotapeOutputModel {
@@ -3754,7 +3730,6 @@ void init_PipboyRadioSoundCategory()
 }   // namespace ns_init_PipboyRadioSoundCategory
 
 // @f4 0x142a6d2d0
-namespace ns_init_PipboyVoiceOutputModel {
 extern unsigned char PipboyVoiceOutputModel[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -3765,7 +3740,6 @@ void init_PipboyVoiceOutputModel()
     BGSDefaultObject_ctor(PipboyVoiceOutputModel, "PipboyVoiceOutputModel_DO", 0x87, "The output model to apply to voices coming out of the Pipboy radio.");
     atexit_atonexit(atexit_PipboyVoiceOutputModel);
 }
-}   // namespace ns_init_PipboyVoiceOutputModel
 
 // @f4 0x142a6d310
 namespace ns_init_Player1stOtherOutputModel {
@@ -3810,7 +3784,6 @@ void init_Player3rdOtherOutputModel()
 }   // namespace ns_init_Player3rdOtherOutputModel
 
 // @f4 0x142a6d3d0
-namespace ns_init_Player3rdVoiceOutputModel {
 extern unsigned char Player3rdVoiceOutputModel[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -3821,7 +3794,6 @@ void init_Player3rdVoiceOutputModel()
     BGSDefaultObject_ctor(Player3rdVoiceOutputModel, "Player3rdVoiceOutputModel_DO", 0x87, "The output model to apply to the player's voice lines when in 3rd person.");
     atexit_atonexit(atexit_Player3rdVoiceOutputModel);
 }
-}   // namespace ns_init_Player3rdVoiceOutputModel
 
 // @f4 0x142a6d410
 namespace ns_init_PlayerSoundKeyword {
@@ -3871,7 +3843,6 @@ int init_PlayerVoiceSoundCategory()
 }   // namespace ns_init_PlayerVoiceSoundCategory
 
 // @f4 0x142a6d4d0
-namespace ns_init_PowerArmorHelmetEffect {
 extern unsigned char PowerArmorHelmetEffect[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -3882,7 +3853,6 @@ void init_PowerArmorHelmetEffect()
     BGSDefaultObject_ctor(PowerArmorHelmetEffect, "PowerArmorHelmetEffect_DO", 0x95, "The audio effect chain to apply to voices coming out of a power armor helmet.");
     atexit_atonexit(atexit_PowerArmorHelmetEffect);
 }
-}   // namespace ns_init_PowerArmorHelmetEffect
 
 // @f4 0x142a6d510
 namespace ns_init_PowerArmorHelmetEffectFP {
@@ -3927,7 +3897,6 @@ void init_RadioOffSound()
 }   // namespace ns_init_RadioOffSound
 
 // @f4 0x142a6d5d0
-namespace ns_init_RadioOnSound {
 extern unsigned char RadioOnSound[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -3938,7 +3907,6 @@ void init_RadioOnSound()
     BGSDefaultObject_ctor(RadioOnSound, "RadioOnSD_DO", 0x84, "The sound to play when turning a radio on.");
     atexit_atonexit(atexit_RadioOnSound);
 }
-}   // namespace ns_init_RadioOnSound
 
 // @f4 0x142a6d610
 namespace ns_init_RadioStaticSound {
@@ -4048,7 +4016,6 @@ void init_TerminalLoop()
 }   // namespace ns_init_TerminalLoop
 
 // @f4 0x142a6d780
-namespace ns_init_WeatherSoundCategory {
 extern unsigned char WeatherSoundCategory[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -4059,7 +4026,6 @@ void init_WeatherSoundCategory()
     BGSDefaultObject_ctor(WeatherSoundCategory, "WeatherSoundCategory_DO", 0x86, "The SoundCategory for weather sounds. Acoustic Spaces can attenuate this category if desired.");
     atexit_atonexit(atexit_WeatherSoundCategory);
 }
-}   // namespace ns_init_WeatherSoundCategory
 
 // @f4 0x142a6d7c0
 namespace ns_init_WorldRadioOutputModel {
@@ -4151,14 +4117,12 @@ void InitGameSetting_uiRadioStaticAttackTimeMS()
 }   // namespace ns_init_uiRadioStaticAttackTimeMS
 
 // @f4 0x142bc2ec0
-namespace ns_atexit_DefaultCategorySnapshot {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char DefaultCategorySnapshot;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_DefaultCategorySnapshot() { BGSDefaultObject_dtor(&DefaultCategorySnapshot); }
-}   // namespace ns_atexit_DefaultCategorySnapshot
 
 // @f4 0x142bc2ed0
 namespace ns_atexit_HolotapeSoundCategory {
@@ -4191,14 +4155,12 @@ void atexit_PipboyHolotapeOutputModel() { BGSDefaultObject_dtor(&PipboyHolotapeO
 }   // namespace ns_atexit_PipboyHolotapeOutputModel
 
 // @f4 0x142bc2f00
-namespace ns_atexit_PipboyMusicOutputModel {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PipboyMusicOutputModel;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_PipboyMusicOutputModel() { BGSDefaultObject_dtor(&PipboyMusicOutputModel); }
-}   // namespace ns_atexit_PipboyMusicOutputModel
 
 // @f4 0x142bc2f10
 namespace ns_atexit_PipboyRadioSoundCategory {
@@ -4231,14 +4193,12 @@ void atexit_Player1stOtherOutputModel() { BGSDefaultObject_dtor(&Player1stOtherO
 }   // namespace ns_atexit_Player1stOtherOutputModel
 
 // @f4 0x142bc2f40
-namespace ns_atexit_Player1stVoiceOutputModel {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char Player1stVoiceOutputModel;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_Player1stVoiceOutputModel() { BGSDefaultObject_dtor(&Player1stVoiceOutputModel); }
-}   // namespace ns_atexit_Player1stVoiceOutputModel
 
 // @f4 0x142bc2f50
 namespace ns_atexit_Player3rdOtherOutputModel {
@@ -4271,14 +4231,12 @@ void atexit_PlayerSoundKeyword() { BGSDefaultObject_dtor(&PlayerSoundKeyword); }
 }   // namespace ns_atexit_PlayerSoundKeyword
 
 // @f4 0x142bc2f80
-namespace ns_atexit_PlayerVoiceHelmetReverb {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PlayerVoiceHelmetReverb;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_PlayerVoiceHelmetReverb() { BGSDefaultObject_dtor(&PlayerVoiceHelmetReverb); }
-}   // namespace ns_atexit_PlayerVoiceHelmetReverb
 
 // @f4 0x142bc2f90
 namespace ns_atexit_PlayerVoiceSoundCategory {
@@ -4311,14 +4269,12 @@ void atexit_PowerArmorHelmetEffectFP() { BGSDefaultObject_dtor(&PowerArmorHelmet
 }   // namespace ns_atexit_PowerArmorHelmetEffectFP
 
 // @f4 0x142bc2fc0
-namespace ns_atexit_RadioMusicTypeOverride {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char RadioMusicTypeOverride;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_RadioMusicTypeOverride() { BGSDefaultObject_dtor(&RadioMusicTypeOverride); }
-}   // namespace ns_atexit_RadioMusicTypeOverride
 
 // @f4 0x142bc2fd0
 namespace ns_atexit_RadioOffSound {
@@ -4398,14 +4354,12 @@ void atexit_SKMSearchTree()
 }   // namespace ns_atexit_SKMSearchTree
 
 // @f4 0x142bc30b0
-namespace ns_atexit_SoundLookupMap {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char SoundLookupMap_at_8;
 void BSTScatterTableBase_dtor_uint_TESForm(void *object);
 
 void atexit_SoundLookupMap() { BSTScatterTableBase_dtor_uint_TESForm(&SoundLookupMap_at_8); }
-}   // namespace ns_atexit_SoundLookupMap
 
 // @f4 0x142bc30c0
 namespace ns_atexit_TerminalLoop {
@@ -4438,14 +4392,12 @@ void atexit_WorldRadioOutputModel() { BGSDefaultObject_dtor(&WorldRadioOutputMod
 }   // namespace ns_atexit_WorldRadioOutputModel
 
 // @f4 0x142bc30f0
-namespace ns_atexit_WorldRadioSoundCategory {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char WorldRadioSoundCategory;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_WorldRadioSoundCategory() { BGSDefaultObject_dtor(&WorldRadioSoundCategory); }
-}   // namespace ns_atexit_WorldRadioSoundCategory
 
 // @f4 0x142bc3100
 namespace ns_atexit_fPipboyRadioMaxFrequency {

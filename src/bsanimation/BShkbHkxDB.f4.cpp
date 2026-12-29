@@ -2416,8 +2416,6 @@ SettingT<INISettingCollection> sHkxDBNameContextPrefixS("sHkxDBNameContextPrefix
 }   // namespace ns_init_sHkxDBNameContextPrefixS
 
 // @f4 0x142bfbf70
-namespace ns_atexit_sHkxDBNameContextPrefixS {
 // src: PC_PDB_2019 0x142adfa90: sHkxDBNameContextPrefixS. One definition, two functions: its dynamic initializer 0x142adfa90 and its atexit
 // destructor 0x142bfbf70.
 SettingT<INISettingCollection> sHkxDBNameContextPrefixS("sHkxDBNameContextPrefix:Animation", "meshes\\");
-}   // namespace ns_atexit_sHkxDBNameContextPrefixS

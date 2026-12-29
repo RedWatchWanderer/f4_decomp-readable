@@ -149,7 +149,6 @@ void NiPSysSphereEmitter_ComputeVolumeInitialPositionAndVelocity(const NiPSysSph
 }   // namespace ns_NiPSysSphereEmitter_ComputeVolumeInitialPositionAndVelocity
 
 // @f4 0x142af3d50
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysSphereEmitter {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysSphereEmitter;
@@ -164,10 +163,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysSphereEmitter()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysSphereEmitter = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysSphereEmitter
 
 // @f4 0x142af3d70
-namespace ns_init_ISQRT_FACTOR_NiPSysSphereEmitter {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -185,4 +182,3 @@ void init_ISQRT_FACTOR_NiPSysSphereEmitter()
 
     ISQRT_FACTOR_NiPSysSphereEmitter = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysSphereEmitter

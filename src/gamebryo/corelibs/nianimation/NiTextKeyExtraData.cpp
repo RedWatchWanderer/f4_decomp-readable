@@ -6,7 +6,6 @@
 #include "BSFixedString.h"
 
 // @f4 0x141c46af0
-namespace ns_NiTextKeyExtraData_LinkObject {
 void NiExtraData_LinkObject();
 
 void NiTextKeyExtraData_LinkObject(void)
@@ -14,7 +13,6 @@ void NiTextKeyExtraData_LinkObject(void)
     NiExtraData_LinkObject();
     return;
 }
-}   // namespace ns_NiTextKeyExtraData_LinkObject
 
 // @f4 0x141c46b00
 namespace ns_NiTextKeyExtraData_RegisterStreamables {
@@ -120,7 +118,6 @@ void SaveBinary(TextKeyExtraDataSaveView* data, PairStream& stream)
 }   // namespace ns_NiTextKeyExtraData_SaveBinary
 
 // @f4 0x141c46d50
-namespace ns_CreateNS_NiTextKeyExtraData_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiTextKeyExtraData_CreateObject();
 
@@ -129,10 +126,8 @@ void CreateNS_NiTextKeyExtraData_Create(void)
     NiTextKeyExtraData_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiTextKeyExtraData_Create
 
 // @f4 0x141c46d60
-namespace ns_NiTextKey_ctor_NiTextKeyExtraData {
 void BSFixedString_ctor(void*);
 
 void* NiTextKey_ctor_NiTextKeyExtraData(void* apArg1)
@@ -141,7 +136,6 @@ void* NiTextKey_ctor_NiTextKeyExtraData(void* apArg1)
     BSFixedString_ctor(ptr);
     return apArg1;
 }
-}   // namespace ns_NiTextKey_ctor_NiTextKeyExtraData
 
 // @f4 0x141c46d80
 namespace ns_NiTextKeyExtraData_ctor {
@@ -281,7 +275,6 @@ void* PooledElement::NiTextKey_vector_deleting_dtor(uint32_t a_flags)
 }   // namespace ns_NiTextKey_vector_deleting_dtor
 
 // @f4 0x141c46f60
-namespace ns_NiTextKeyExtraData_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -301,7 +294,6 @@ void* NiTextKeyExtraData_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiTextKeyExtraData_scalar_deleting_dtor
 
 // @f4 0x141c46fc0
 namespace ns_NiTextKeyExtraData_GetRTTI {
@@ -321,14 +313,12 @@ const NiRTTI* NiTextKeyExtraData::GetRTTI() const
 }   // namespace ns_NiTextKeyExtraData_GetRTTI
 
 // @f4 0x141c46fd0
-namespace ns_NiTextKeyExtraData_KeepForExporterOnly {
 class NiTextKeyExtraData;
 
 bool NiTextKeyExtraData_KeepForExporterOnly(const NiTextKeyExtraData*)
 {
     return true;
 }
-}   // namespace ns_NiTextKeyExtraData_KeepForExporterOnly
 
 // @f4 0x141c46fe0
 namespace ns_NiTextKeyExtraData_SetKeys {
@@ -362,7 +352,6 @@ void NiTextKey_SetTime(Self* self, float value)
 }   // namespace ns_NiTextKey_SetTime
 
 // @f4 0x142af1d10
-namespace ns_init_NiTextKeyExtraData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiTextKeyExtraData_ms_RTTI;
@@ -374,4 +363,3 @@ void init_NiTextKeyExtraData_ms_RTTI()
 {
     NiRTTI_ctor(&NiTextKeyExtraData_ms_RTTI, "NiTextKeyExtraData", &NiExtraData_ms_RTTI);
 }
-}   // namespace ns_init_NiTextKeyExtraData_ms_RTTI

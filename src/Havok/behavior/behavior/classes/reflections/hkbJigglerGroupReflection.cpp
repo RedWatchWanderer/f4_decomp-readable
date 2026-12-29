@@ -11,14 +11,12 @@
 #include "shared/hkObj.h"
 
 // @f4 0x141de4820
-namespace ns_hkbJigglerGroup_staticClass {
 extern unsigned char hkbJigglerGroupClass[];
 
 void* hkbJigglerGroup_staticClass()
 {
     return hkbJigglerGroupClass;
 }
-}   // namespace ns_hkbJigglerGroup_staticClass
 
 // @f4 0x141de4830
 namespace ns_finishLoadedObjecthkbJigglerGroup {
@@ -139,7 +137,6 @@ hkRefPtr::~hkRefPtr() {
 }   // namespace ns_hkRefPtr_hkbBoneIndexArray_dtor
 
 // @f4 0x141de4920
-namespace ns_hkbJigglerGroup_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -153,7 +150,6 @@ void hkbJigglerGroup_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbJigglerGroup_operator_delete
 
 // @f4 0x141de4970
 namespace ns_hkbJigglerGroup_scalar_deleting_dtor {
@@ -185,7 +181,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbJigglerGroup_scalar_deleting_dtor
 
 // @f4 0x142afd170
-namespace ns_init_hkbJigglerGroupClass {
 extern unsigned char hkbJigglerGroupClass_Members[];
 extern unsigned char hkbJigglerGroup_Default[];
 extern unsigned char hkbBindableClass[];
@@ -197,7 +192,6 @@ void init_hkbJigglerGroupClass()
 {
     hkClass_ctor(hkbJigglerGroupClass, "hkbJigglerGroup", hkbBindableClass, 88, 0, 0, 0, 0, hkbJigglerGroupClass_Members, 10, hkbJigglerGroup_Default, 0, 0, 1);
 }
-}   // namespace ns_init_hkbJigglerGroupClass
 
 // @f4 0x142afd1e0
 namespace ns_init_hkbJigglerGroupTypeInfo {

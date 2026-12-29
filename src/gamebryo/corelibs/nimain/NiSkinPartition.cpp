@@ -13,7 +13,6 @@
 #include "NiPointer.h"
 
 // @f4 0x141bca800
-namespace ns_NiSkinPartition_LinkObject {
 void NiObject_LinkObject();
 
 void NiSkinPartition_LinkObject(void)
@@ -21,10 +20,8 @@ void NiSkinPartition_LinkObject(void)
     NiObject_LinkObject();
     return;
 }
-}   // namespace ns_NiSkinPartition_LinkObject
 
 // @f4 0x141bca810
-namespace ns_NiSkinPartition_RegisterStreamables {
 void NiObject_RegisterStreamables();
 
 void NiSkinPartition_RegisterStreamables(void)
@@ -32,7 +29,6 @@ void NiSkinPartition_RegisterStreamables(void)
     NiObject_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiSkinPartition_RegisterStreamables
 
 // @f4 0x141bca820
 namespace ns_NiSkinPartition_SaveBinary {
@@ -1215,7 +1211,6 @@ void* ResourceEntry::NiSkinPartition_Partition_vector_deleting_dtor(unsigned del
 }   // namespace ns_NiSkinPartition_Partition_vector_deleting_dtor
 
 // @f4 0x141bcc5b0
-namespace ns_NiSkinPartition_scalar_deleting_dtor {
 struct Object;
 struct MemoryManager;
 
@@ -1237,7 +1232,6 @@ Object* NiSkinPartition_scalar_deleting_dtor(Object* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_NiSkinPartition_scalar_deleting_dtor
 
 // @f4 0x141bcc610
 namespace ns_NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Add {
@@ -1396,7 +1390,6 @@ extern "C" void NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc(
 }   // namespace ns_NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc
 
 // @f4 0x142aefbd0
-namespace ns_init_NiSkinPartition_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiSkinPartition_ms_RTTI;
@@ -1408,4 +1401,3 @@ void init_NiSkinPartition_ms_RTTI()
 {
     NiRTTI_ctor(&NiSkinPartition_ms_RTTI, "NiSkinPartition", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_NiSkinPartition_ms_RTTI

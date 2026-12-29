@@ -53,23 +53,19 @@ LocalOp::LocalOp() : Mid(0x12) {
 }   // namespace ns_hclBoneSpaceSkinPOperator_ctor_hclBoneSpaceSkinPOperatorCpu
 
 // @f4 0x141e60190
-namespace ns_hclBoneSpaceSkinPOperator_spuElfsSupported {
 class hclBoneSpaceSkinPOperator;
 
 unsigned int hclBoneSpaceSkinPOperator_spuElfsSupported(const hclBoneSpaceSkinPOperator*)
 {
     return 0x1u;
 }
-}   // namespace ns_hclBoneSpaceSkinPOperator_spuElfsSupported
 
 // @f4 0x141e601a0
-namespace ns_hclBoneSpaceSkinPOperator_spuSupported {
 unsigned char* hclBoneSpaceSkinPOperator_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hclBoneSpaceSkinPOperator_spuSupported
 
 // @f4 0x141e601b0
 namespace ns_hclBoneSpaceSkinPOperator_getBufferUsage {

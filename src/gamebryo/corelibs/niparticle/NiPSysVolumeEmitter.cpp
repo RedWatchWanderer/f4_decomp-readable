@@ -12,7 +12,6 @@
 #include "NiAVObject.h"
 
 // @f4 0x141c7f600
-namespace ns_NiPSysVolumeEmitter_CopyMembers {
 void NiPSysEmitter_CopyMembers();
 
 void NiPSysVolumeEmitter_CopyMembers(void)
@@ -20,10 +19,8 @@ void NiPSysVolumeEmitter_CopyMembers(void)
     NiPSysEmitter_CopyMembers();
     return;
 }
-}   // namespace ns_NiPSysVolumeEmitter_CopyMembers
 
 // @f4 0x141c7f610
-namespace ns_NiPSysVolumeEmitter_LoadBinary {
 // NiPSysVolumeEmitter::LoadBinary (vtable slot 27): loads the base emitter data, then reads
 // the link id of the emitter object.
 
@@ -38,7 +35,6 @@ void NiPSysVolumeEmitter_LoadBinary(NiPSysVolumeEmitter* self, NiStream* stream)
 	NiPSysEmitter_LoadBinary(self, stream);
 	NiStream_ReadLinkID(stream);
 }
-}   // namespace ns_NiPSysVolumeEmitter_LoadBinary
 
 // @f4 0x141c7f640
 namespace ns_NiPSysVolumeEmitter_LinkObject {
@@ -64,7 +60,6 @@ void NiPSysVolumeEmitter_LinkObject(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace ns_NiPSysVolumeEmitter_LinkObject
 
 // @f4 0x141c7f680
-namespace ns_NiPSysVolumeEmitter_RegisterStreamables {
 void NiPSysEmitter_RegisterStreamables();
 
 void NiPSysVolumeEmitter_RegisterStreamables(void)
@@ -72,7 +67,6 @@ void NiPSysVolumeEmitter_RegisterStreamables(void)
     NiPSysEmitter_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysVolumeEmitter_RegisterStreamables
 
 // @f4 0x141c7f690
 namespace ns_NiPSysVolumeEmitter_SaveBinary {
@@ -516,7 +510,6 @@ const NiRTTI* NiPSysVolumeEmitter::GetRTTI() const
 }   // namespace ns_NiPSysVolumeEmitter_GetRTTI
 
 // @f4 0x142af4000
-namespace ns_init_NiPSysVolumeEmitter_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysVolumeEmitter_ms_RTTI;
@@ -528,4 +521,3 @@ void init_NiPSysVolumeEmitter_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysVolumeEmitter_ms_RTTI, "NiPSysVolumeEmitter", &NiPSysEmitter_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysVolumeEmitter_ms_RTTI

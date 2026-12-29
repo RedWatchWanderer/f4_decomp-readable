@@ -41,20 +41,16 @@ void ConstructBaseFormComponent(BaseFormComponent* object)
 }   // namespace ns_BGSCraftingUseSound_dtor
 
 // @f4 0x140049960
-namespace ns_BGSCraftingUseSound_InitializeDataComponent {
 void BGSCraftingUseSound_InitializeDataComponent(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
-}   // namespace ns_BGSCraftingUseSound_InitializeDataComponent
 
 // @f4 0x140049970
-namespace ns_BGSCraftingUseSound_ClearDataComponent {
 // Does nothing (an empty override or callback).
 void BGSCraftingUseSound_ClearDataComponent()
 {
 }
-}   // namespace ns_BGSCraftingUseSound_ClearDataComponent
 
 // @f4 0x140049980
 namespace ns_BGSCraftingUseSound_CopyComponent {
@@ -121,7 +117,6 @@ void BGSCraftingUseSound::InitComponent(TESForm* owner)
 }   // namespace ns_BGSCraftingUseSound_InitComponent
 
 // @f4 0x1400499f0
-namespace ns_BGSCraftingUseSound_GetCraftingUseSound {
 extern "C" void* TESForm_GetFormComponent_2(void* a, uint32_t tag);
 void* BGSCraftingUseSound_GetCraftingUseSound(void* a)
 {
@@ -129,7 +124,6 @@ void* BGSCraftingUseSound_GetCraftingUseSound(void* a)
     if (p) return *(void**)((char*)p + 8);
     return nullptr;
 }
-}   // namespace ns_BGSCraftingUseSound_GetCraftingUseSound
 
 // @f4 0x140049a40
 namespace ns_TESForm_InitItemTT_BGSSoundDescriptorForm_BGSAudio_SoundResolver {

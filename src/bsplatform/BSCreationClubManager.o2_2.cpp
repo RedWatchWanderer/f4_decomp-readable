@@ -181,7 +181,6 @@ uint64_t BSCreationClubManager::GetCreationAsync(const char* apId, Fn_t aCallbac
 #pragma pop_macro("_VARIADIC_MAX")
 
 // @f4 0x1425c43d0
-namespace ns_BSPlatform_BSCreationClubManager_PurchaseCreation {
 extern unsigned char std_Func_impl_vftable_lambda_a48f425a[];
 
 bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void*, bool);
@@ -230,7 +229,6 @@ int BSPlatform_BSCreationClubManager_PurchaseCreation(__int64 self, __int64 arCr
         throw;
     }
 }
-}   // namespace ns_BSPlatform_BSCreationClubManager_PurchaseCreation
 
 // @f4 0x1425c4480
 #pragma push_macro("_VARIADIC_MAX")
@@ -2383,7 +2381,6 @@ BSPlatform::BNetResult BSCreationClubManager::GetBundleChildCreations(const char
 }   // namespace ns_BSPlatform_BSCreationClubManager_GetBundleChildCreations
 
 // @f4 0x1425c7b20
-namespace ns_BSPlatform_BSCreationClubManager_UpdateCreation {
 extern unsigned char std_Func_impl_vftable_lambda_a4dff8ae[];
 
 bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void*, bool);
@@ -2432,10 +2429,8 @@ int BSPlatform_BSCreationClubManager_UpdateCreation(__int64 self, __int64 arCrea
         throw;
     }
 }
-}   // namespace ns_BSPlatform_BSCreationClubManager_UpdateCreation
 
 // @f4 0x1425c8070
-namespace ns_BSPlatform_BSCreationClubManager_DeleteCreation {
 extern unsigned char std_Func_impl_vftable_lambda_a9ebd384[];
 
 bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void*, bool);
@@ -2484,7 +2479,6 @@ int BSPlatform_BSCreationClubManager_DeleteCreation(__int64 self, __int64 apCont
         throw;
     }
 }
-}   // namespace ns_BSPlatform_BSCreationClubManager_DeleteCreation
 
 // @f4 0x1425c8120
 #pragma push_macro("_VARIADIC_MAX")

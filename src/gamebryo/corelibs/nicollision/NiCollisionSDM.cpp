@@ -7,7 +7,6 @@
 #include <stdint.h>
 
 // @f4 0x141bdfa50
-namespace ns_NiCollisionSDM_ctor {
 extern int siCounter_NiCollisionSDM;
 
 void NiCollisionSDM_Init();
@@ -22,7 +21,6 @@ void* NiCollisionSDM_ctor(void* object)
     }
     return object;
 }
-}   // namespace ns_NiCollisionSDM_ctor
 
 // @f4 0x141bdfa90
 namespace ns_NiCollisionSDM_Init {
@@ -205,7 +203,6 @@ void InitializeCollisionTypes()
 }   // namespace ns_NiCollisionSDM_Init
 
 // @f4 0x141bdfe00
-namespace ns_NiCollisionSDM_Shutdown {
 extern unsigned char NiCollisionSDM_ms_bInitialized;
 extern void* NiBoundingVolume_ms_pfnTestFuncTable;
 extern void* NiBoundingVolume_ms_pfnFindFuncTable;
@@ -248,4 +245,3 @@ void NiCollisionSDM_Shutdown()
         NiBoundingVolume_ms_pfnConvertToBoxBV = 0;
     }
 }
-}   // namespace ns_NiCollisionSDM_Shutdown

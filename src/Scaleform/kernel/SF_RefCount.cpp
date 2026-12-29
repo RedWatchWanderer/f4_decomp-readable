@@ -23,7 +23,6 @@ void Scaleform_RefCountImplCore_dtor(void* self)
 }   // namespace ns_Scaleform_RefCountImplCore_dtor
 
 // @f4 0x14210eae0
-namespace ns_Scaleform_RefCountNTSImplCore_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -34,7 +33,6 @@ void Scaleform_RefCountNTSImplCore_dtor(void* self)
 {
     *(void**)self = Scaleform_RefCountNTSImplCore_vftable;
 }
-}   // namespace ns_Scaleform_RefCountNTSImplCore_dtor
 
 // @f4 0x14210eaf0
 namespace ns_Scaleform_RefCountWeakSupportImpl_dtor {
@@ -199,13 +197,11 @@ uint32_t Scaleform_RefCountImpl_AddRef_RefCounted::Scaleform_RefCountImpl_AddRef
 }   // namespace ns_Scaleform_RefCountImpl_AddRef
 
 // @f4 0x14210ec00
-namespace ns_Scaleform_RefCountVImpl_AddRef {
 
 int Scaleform_RefCountVImpl_AddRef(RefCounted* object)
 {
     return _InterlockedIncrement(&object->refCount) - 1;
 }
-}   // namespace ns_Scaleform_RefCountVImpl_AddRef
 
 // @f4 0x14210ec10
 namespace ns_Scaleform_RefCountWeakSupportImpl_CreateWeakProxy {

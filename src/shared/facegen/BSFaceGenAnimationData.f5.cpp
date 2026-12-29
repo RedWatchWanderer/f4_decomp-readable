@@ -210,7 +210,6 @@ void RegisterGameSetting() {
 }   // namespace ns_init_fBlinkUpTime
 
 // @f4 0x142a51ff0
-namespace ns_init_fDefaultDialogueEmotionTransitionTime {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -228,7 +227,6 @@ void RegisterGameSetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_fDefaultDialogueEmotionTransitionTime);
 }
-}   // namespace ns_init_fDefaultDialogueEmotionTransitionTime
 
 // @f4 0x142a52060
 namespace ns_init_fDefaultEmotionTransitionTime {
@@ -318,11 +316,9 @@ SettingT<GameSettingCollection> fEyeDownReleaseOnExtents("fEyeDownReleaseOnExten
 }   // namespace ns_init_fEyeDownReleaseOnExtents
 
 // @f4 0x142a523e0
-namespace ns_init_fEyeForceBlinkMaxTime {
 // src: PC_PDB_2019 0x142a523e0: fEyeForceBlinkMaxTime. One definition, two functions: its dynamic initializer 0x142a523e0 and its atexit
 // destructor 0x142bb6750.
 SettingT<GameSettingCollection> fEyeForceBlinkMaxTime("fEyeForceBlinkMaxTime", 6.0f);
-}   // namespace ns_init_fEyeForceBlinkMaxTime
 
 // @f4 0x142a52450
 namespace ns_init_fEyeForceBlinkMinTexCoordOffset {
@@ -374,11 +370,9 @@ SettingT<GameSettingCollection> fEyeMinTimeOnTargetBeforeSaccade("fEyeMinTimeOnT
 }   // namespace ns_init_fEyeMinTimeOnTargetBeforeSaccade
 
 // @f4 0x142a52920
-namespace ns_init_fEyeProjectionMult {
 // src: PC_PDB_2019 0x142a52920: fEyeProjectionMult. One definition, two functions: its dynamic initializer 0x142a52920 and its atexit
 // destructor 0x142bb6a50.
 SettingT<GameSettingCollection> fEyeProjectionMult("fEyeProjectionMult", 0.25f);
-}   // namespace ns_init_fEyeProjectionMult
 
 // @f4 0x142a52990
 namespace ns_init_fEyeTrackTimeToDiscomfort {
@@ -458,11 +452,9 @@ SettingT<GameSettingCollection> fMaxEyeSaccadePerSecondTexCoords("fMaxEyeSaccade
 }   // namespace ns_init_fMaxEyeSaccadePerSecondTexCoords
 
 // @f4 0x142a52e30
-namespace ns_init_fMaxLeftRightEyeMovementPerSecondTexCoords {
 // src: PC_PDB_2019 0x142a52e30: fMaxLeftRightEyeMovementPerSecondTexCoords. One definition, two functions: its dynamic initializer 0x142a52e30 and its atexit
 // destructor 0x142bb6d10.
 SettingT<GameSettingCollection> fMaxLeftRightEyeMovementPerSecondTexCoords("fMaxLeftRightEyeMovementPerSecondTexCoords", 2.0f);
-}   // namespace ns_init_fMaxLeftRightEyeMovementPerSecondTexCoords
 
 // @f4 0x142a52ea0
 namespace ns_init_fMaxUpDownEyeMovementPerSecondTexCoords {

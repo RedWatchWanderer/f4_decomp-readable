@@ -196,7 +196,6 @@ bool Registry::BSFaceGenModelMap_Remove(const uint64_t* key)
 }   // namespace ns_BSFaceGenModelMap_Remove
 
 // @f4 0x140680ab0
-namespace ns_BSFaceGenModelMap_lambda_944c6d90_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_TRI;
 void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* queue, uint64_t value, uint32_t key);
 
@@ -207,7 +206,6 @@ bool BSFaceGenModelMap_lambda_944c6d90_operator_call(uint32_t* key, uint64_t* va
     }
     return false;
 }
-}   // namespace ns_BSFaceGenModelMap_lambda_944c6d90_operator_call
 
 // @f4 0x140680b40
 namespace ns_BSFaceGenModelMap_lambda_49cf2494_operator_call {
@@ -523,7 +521,6 @@ NamedReference* NamedReference::BSTScatterTableDefaultKVStorage_ctor_BSFaceGenMo
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSFaceGenModelMap
 
 // @f4 0x1406811e0
-namespace ns_BSTScatterTableEntry_ctor_BSFaceGenModelMap {
 void BSFixedString_ctor_2(uint64_t, uint64_t);
 
 int64_t BSTScatterTableEntry_ctor_BSFaceGenModelMap(int64_t self,uint64_t apNext,uint64_t aKey,int64_t *aValue)
@@ -541,7 +538,6 @@ int64_t BSTScatterTableEntry_ctor_BSFaceGenModelMap(int64_t self,uint64_t apNext
   *(uint64_t *)(self + 0x10) = apNext;
   return self;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_BSFaceGenModelMap
 
 // @f4 0x140681300
 namespace ns_BSTScatterTableBase_dtor_BSFaceGenModelMap {
@@ -821,7 +817,6 @@ OwnedRef** NiPointer_BSFaceGenModel_operator_assign_BSFaceGenModelMap(OwnedRef**
 }   // namespace ns_NiPointer_BSFaceGenModel_operator_assign_BSFaceGenModelMap
 
 // @f4 0x140681570
-namespace ns_NiPointer_BSFaceGenModelMap_Entry_operator_assign {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSFaceGenModelMap_Entry_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -837,7 +832,6 @@ OwnedRef** NiPointer_BSFaceGenModelMap_Entry_operator_assign(OwnedRef** destinat
     }
     return destination;
 }
-}   // namespace ns_NiPointer_BSFaceGenModelMap_Entry_operator_assign
 
 // @f4 0x140681610
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFaceGenModelMap {
@@ -997,7 +991,6 @@ void BSTScatterTableKernel_ConstructEntry_BSFaceGenModelMap(Obj* self, void* apN
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFaceGenModelMap
 
 // @f4 0x140681850
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFaceGenModelMap {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1013,7 +1006,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BSFaceGenModelMap(void*, void* bloc
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFaceGenModelMap
 
 // @f4 0x140681890
 namespace ns_BSTScatterTableKernel_DestructEntry_BSFaceGenModelMap {
@@ -1201,7 +1193,6 @@ void BSTScatterTableKernel_NoOpFunctor_BSFaceGenModelMap()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFaceGenModelMap
 
 // @f4 0x140681bb0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSFaceGenModelMap {
 extern void* BSTScatterTableKernel_deadbeef_BSFaceGenModelMap;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1437340b0.
@@ -1209,7 +1200,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_BSFaceGenModelMap()
 {
     return &BSTScatterTableKernel_deadbeef_BSFaceGenModelMap;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSFaceGenModelMap
 
 // @f4 0x140681bc0
 namespace ns_BSTScatterTableBase_Rehash_BSFaceGenModelMap {
@@ -1345,7 +1335,6 @@ uintptr_t BSTScatterTableKernel_Remove_BSFaceGenModelMap(void* self, void* a, vo
 }   // namespace ns_BSTScatterTableKernel_Remove_BSFaceGenModelMap
 
 // @f4 0x140681d60
-namespace ns_BSTHashMapBase_RemoveAt_BSFaceGenModelMap {
 void BSTScatterTableBase_RemoveAtImpl_BSFaceGenModelMap(void*, void*);
 
 void* BSTHashMapBase_RemoveAt_BSFaceGenModelMap(void* apArg1, void* apArg2)
@@ -1353,7 +1342,6 @@ void* BSTHashMapBase_RemoveAt_BSFaceGenModelMap(void* apArg1, void* apArg2)
     BSTScatterTableBase_RemoveAtImpl_BSFaceGenModelMap(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 8), apArg2);
     return apArg2;
 }
-}   // namespace ns_BSTHashMapBase_RemoveAt_BSFaceGenModelMap
 
 // @f4 0x140681d80
 namespace ns_BSTScatterTableBase_RemoveAtImpl_BSFaceGenModelMap {
@@ -1595,7 +1583,6 @@ void PointerRecord81f20::BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPoi
 }   // namespace ns_BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BSFaceGenModelMap_BSFaceGenModelMap_2
 
 // @f4 0x140681f80
-namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap_2 {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSFaceGenModelMap(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -1630,7 +1617,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiPointer_B
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap_2
 
 // @f4 0x1406820d0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap_2 {

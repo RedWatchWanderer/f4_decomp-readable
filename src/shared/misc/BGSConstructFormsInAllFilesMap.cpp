@@ -1557,7 +1557,6 @@ bool BGSConstructFormsInAllFilesMap_lambda_985cba07_helper_func_cdecl(ManagedObj
 }   // namespace ns_BGSConstructFormsInAllFilesMap_lambda_985cba07_helper_func_cdecl
 
 // @f4 0x140179c00
-namespace ns_BGSConstructFormsInAllFilesMap_lambda_1de65e9d_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -1570,7 +1569,6 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry
     }
     return 1;
 }
-}   // namespace ns_BGSConstructFormsInAllFilesMap_lambda_1de65e9d_operator_call
 
 // @f4 0x140179c40
 namespace ns_BGSConstructFormsInAllFilesMap_lambda_ae8c45bd_operator_call {
@@ -4981,7 +4979,6 @@ TESFileBGSConstructFormsInFileMapEntry* TESFileBGSConstructFormsInFileMapEntry::
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSConstructFormsInFileMap
 
 // @f4 0x14017d490
-namespace ns_AIProcess_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -5002,7 +4999,6 @@ void* AIProcess_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_AIProcess_scalar_deleting_dtor
 
 // @f4 0x14017d4f0
 namespace ns_BGSConstructCellBlocksMap_scalar_deleting_dtor {
@@ -6622,7 +6618,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSConstructFormsMap()
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSConstructFormsMap
 
 // @f4 0x14017ef30
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_ConstructFormData {
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_ConstructFormData[];
@@ -6631,7 +6626,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_ConstructFormData()
 {
     return BSTScatterTableKernel_deadbeef_ConstructFormData;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_ConstructFormData
 
 // @f4 0x14017ef40
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSConstructFormsInFileMap {
@@ -7816,7 +7810,6 @@ void init_DEG_15_BGSConstructFormsInAllFilesMap()
 }   // namespace ns_init_DEG_15_BGSConstructFormsInAllFilesMap
 
 // @f4 0x1429ad720
-namespace ns_init_DEG_1_BGSConstructFormsInAllFilesMap {
 extern float DEG_TO_RAD_BGSConstructFormsInAllFilesMap;
 extern float DEG_1_BGSConstructFormsInAllFilesMap;
 
@@ -7824,7 +7817,6 @@ void init_DEG_1_BGSConstructFormsInAllFilesMap()
 {
     DEG_1_BGSConstructFormsInAllFilesMap = DEG_TO_RAD_BGSConstructFormsInAllFilesMap;
 }
-}   // namespace ns_init_DEG_1_BGSConstructFormsInAllFilesMap
 
 // @f4 0x1429ad740
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSConstructFormsInAllFilesMap {

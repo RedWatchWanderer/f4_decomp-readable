@@ -5,21 +5,16 @@
 #include <intrin.h>
 
 // @f4 0x141dea1c0
-namespace ns_finishLoadedObjecthkcdSimdTreeNode {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkcdSimdTreeNode() {
 }
-}   // namespace ns_finishLoadedObjecthkcdSimdTreeNode
 
 // @f4 0x141dea1d0
-namespace ns_cleanupLoadedObjecthkcdSimdTreeNode {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdSimdTreeNode() {
 }
-}   // namespace ns_cleanupLoadedObjecthkcdSimdTreeNode
 
 // @f4 0x141dea1e0
-namespace ns_finishLoadedObjecthkcdSimdTree {
 void hkcdSimdTree_ctor(void* object);
 
 void finishLoadedObjecthkcdSimdTree(void* object)
@@ -27,7 +22,6 @@ void finishLoadedObjecthkcdSimdTree(void* object)
     if (object != 0)
         hkcdSimdTree_ctor(object);
 }
-}   // namespace ns_finishLoadedObjecthkcdSimdTree
 
 // @f4 0x141dea200
 namespace ns_cleanupLoadedObjecthkcdSimdTree {
@@ -72,7 +66,6 @@ void* getVtablehkcdSimdTree()
 }   // namespace ns_getVtablehkcdSimdTree
 
 // @f4 0x142b02170
-namespace ns_init_hkcdSimdTreeClass {
 extern unsigned char hkcdSimdTreeClass_Members[];
 extern unsigned char hkcdSimdTreeClass[];
 extern unsigned char hkBaseObjectClass_2[];
@@ -83,10 +76,8 @@ void init_hkcdSimdTreeClass()
 {
     hkClass_ctor(hkcdSimdTreeClass, "hkcdSimdTree", hkBaseObjectClass_2, 24, 0, 0, 0, 0, hkcdSimdTreeClass_Members, 1, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkcdSimdTreeClass
 
 // @f4 0x142b021e0
-namespace ns_init_hkcdSimdTreeNodeClass {
 extern unsigned char hkcdSimdTreeNodeEnums[];
 extern unsigned char hkcdSimdTree_NodeClass_Members[];
 extern unsigned char hkcdSimdTreeNodeClass[];
@@ -98,10 +89,8 @@ void init_hkcdSimdTreeNodeClass()
 {
     hkClass_ctor(hkcdSimdTreeNodeClass, "hkcdSimdTreeNode", hkcdFourAabbClass, 112, 0, 0, hkcdSimdTreeNodeEnums, 1, hkcdSimdTree_NodeClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkcdSimdTreeNodeClass
 
 // @f4 0x142b02250
-namespace ns_init_hkcdSimdTreeTypeInfo {
 extern const char* hkcdSimdTreeTypeInfo;
 extern const char* hkcdSimdTreeTypeInfo_m_scopedName;
 extern void* hkcdSimdTreeTypeInfo_m_finishLoadedObjectFunction;
@@ -122,4 +111,3 @@ void init_hkcdSimdTreeTypeInfo()
 	hkcdSimdTreeTypeInfo_m_vtable = pType;
 	hkcdSimdTreeTypeInfo_m_size = 0x18;
 }
-}   // namespace ns_init_hkcdSimdTreeTypeInfo

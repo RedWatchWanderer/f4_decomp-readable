@@ -33,7 +33,6 @@
 #include "shared/EffectSetting.h"
 
 // @f4 0x141053a70
-namespace ns_CombatMagicCaster_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
@@ -43,7 +42,6 @@ bool CombatMagicCaster_lambda_3917b636_operator_call(unsigned int* apValue, void
 		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_CombatMagicCaster_lambda_3917b636_operator_call
 
 // @f4 0x141053ac0
 namespace ns_CombatMagicCaster_lambda_4b841932_operator_call {
@@ -1055,7 +1053,6 @@ void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 }   // namespace ns_CombatMagicCaster_dtor
 
 // @f4 0x141054590
-namespace ns_CombatMagicCaster_CheckStartCast {
 void CombatMagicCaster_CheckCost();
 
 void CombatMagicCaster_CheckStartCast(void)
@@ -1063,20 +1060,16 @@ void CombatMagicCaster_CheckStartCast(void)
     CombatMagicCaster_CheckCost();
     return;
 }
-}   // namespace ns_CombatMagicCaster_CheckStartCast
 
 // @f4 0x1410545a0
-namespace ns_CombatMagicCaster_CheckStopCast {
 class CombatMagicCaster;
 
 bool CombatMagicCaster_CheckStopCast(const CombatMagicCaster*)
 {
     return false;
 }
-}   // namespace ns_CombatMagicCaster_CheckStopCast
 
 // @f4 0x1410545b0
-namespace ns_CombatMagicCaster_CalcCastMagicChance {
 extern "C" float real_3f800000;
 
 // src: reasoned — getter for a global float
@@ -1084,10 +1077,8 @@ float CombatMagicCaster_CalcCastMagicChance()
 {
     return real_3f800000;
 }
-}   // namespace ns_CombatMagicCaster_CalcCastMagicChance
 
 // @f4 0x1410545c0
-namespace ns_CombatMagicCaster_CalcMagicHoldTime {
 extern "C" float real_3c23d70a;
 
 // src: reasoned — getter for a global float
@@ -1095,7 +1086,6 @@ float CombatMagicCaster_CalcMagicHoldTime()
 {
     return real_3c23d70a;
 }
-}   // namespace ns_CombatMagicCaster_CalcMagicHoldTime
 
 // @f4 0x1410545d0
 namespace ns_CombatMagicCaster_GetMagicTarget {
@@ -1117,34 +1107,28 @@ unsigned __int64 CombatMagicCaster_GetMagicTarget(Object* apThis, unsigned __int
 }   // namespace ns_CombatMagicCaster_GetMagicTarget
 
 // @f4 0x141054600
-namespace ns_CombatMagicCaster_NotifyStartCast {
 class CombatMagicCaster;
 
 // src: RTTI (slot 11 of CombatMagicCaster's vtable, shared with 14 other vtables); the function's name is not known. It does nothing (an empty virtual function).
 void CombatMagicCaster_NotifyStartCast(CombatMagicCaster* object)
 {
 }
-}   // namespace ns_CombatMagicCaster_NotifyStartCast
 
 // @f4 0x141054610
-namespace ns_CombatMagicCaster_NotifyStopCast {
 class CombatMagicCaster;
 
 // src: RTTI (slot 12 of CombatMagicCaster's vtable, shared with 8 other vtables); the function's name is not known. It does nothing (an empty virtual function).
 void CombatMagicCaster_NotifyStopCast(CombatMagicCaster* object)
 {
 }
-}   // namespace ns_CombatMagicCaster_NotifyStopCast
 
 // @f4 0x141054620
-namespace ns_CombatMagicCaster_SetupAimController {
 class CombatMagicCaster;
 
 // src: RTTI (slot 13 of CombatMagicCaster's vtable, shared with 15 other vtables); the function's name is not known. It does nothing (an empty virtual function).
 void CombatMagicCaster_SetupAimController(CombatMagicCaster* object)
 {
 }
-}   // namespace ns_CombatMagicCaster_SetupAimController
 
 // @f4 0x141054630
 namespace ns_CombatMagicCaster_SaveGame {
@@ -1712,14 +1696,12 @@ bool CombatMagicCaster::CheckAlreadyCast(void* context)
 }   // namespace ns_CombatMagicCaster_CheckAlreadyCast_CombatController
 
 // @f4 0x141054f10
-namespace ns_CombatMagicCasterOffensive_GetCategory {
 class CombatMagicCasterOffensive;
 
 int CombatMagicCasterOffensive_GetCategory(const CombatMagicCasterOffensive*)
 {
     return 0;
 }
-}   // namespace ns_CombatMagicCasterOffensive_GetCategory
 
 // @f4 0x141054f20
 namespace ns_CombatMagicCasterOffensive_CheckStartCast {
@@ -2017,7 +1999,6 @@ void CombatMagicCasterOffensive::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }   // namespace ns_CombatMagicCasterOffensive_LoadGame
 
 // @f4 0x141055400
-namespace ns_CombatMagicCasterOffensive_GetObjectType {
 extern uint32_t CombatMagicCasterOffensive_GetClassType_local_static_guard, CombatMagicCasterOffensive_GetClassType_uiclassType;
 extern const char str_CombatMagicCasterOffensive[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -2030,7 +2011,6 @@ uint32_t CombatMagicCasterOffensive_GetObjectType() {
     }
     return CombatMagicCasterOffensive_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatMagicCasterOffensive_GetObjectType
 
 // @f4 0x141055460
 namespace ns_CombatMagicCasterWard_GetCategory {
@@ -2435,7 +2415,6 @@ void CombatMagicCasterWard::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }   // namespace ns_CombatMagicCasterWard_LoadGame
 
 // @f4 0x141055980
-namespace ns_CombatMagicCasterWard_GetObjectType {
 extern uint32_t CombatMagicCasterWard_GetClassType_local_static_guard, CombatMagicCasterWard_GetClassType_uiclassType;
 extern const char str_CombatMagicCasterWard[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -2448,7 +2427,6 @@ uint32_t CombatMagicCasterWard_GetObjectType() {
     }
     return CombatMagicCasterWard_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatMagicCasterWard_GetObjectType
 
 // @f4 0x141055e30
 namespace ns_CombatMagicCasterRestore_ctor {
@@ -2513,14 +2491,12 @@ CasterRestore_141055e30::CasterRestore_141055e30(MagicItem_141055e30* apMagicIte
 }   // namespace ns_CombatMagicCasterRestore_ctor
 
 // @f4 0x141055ec0
-namespace ns_CombatMagicCasterRestore_GetCategory {
 class CombatMagicCasterRestore;
 
 unsigned int CombatMagicCasterRestore_GetCategory(const CombatMagicCasterRestore*)
 {
     return 0x1u;
 }
-}   // namespace ns_CombatMagicCasterRestore_GetCategory
 
 // @f4 0x1410560a0
 namespace ns_CombatMagicCasterRestore_CheckStartCast {
@@ -3059,7 +3035,6 @@ void CombatMagicCasterRestore_LoadGame(CasterRestoreLoadView* restore, CasterRes
 }   // namespace ns_CombatMagicCasterRestore_LoadGame
 
 // @f4 0x1410566e0
-namespace ns_CombatMagicCasterRestore_GetObjectType {
 extern uint32_t CombatMagicCasterRestore_GetClassType_local_static_guard, CombatMagicCasterRestore_GetClassType_uiclassType;
 extern const char str_CombatMagicCasterRestore[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -3072,7 +3047,6 @@ uint32_t CombatMagicCasterRestore_GetObjectType() {
     }
     return CombatMagicCasterRestore_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatMagicCasterRestore_GetObjectType
 
 // @f4 0x141056940
 namespace ns_CombatMagicCasterSummon_GetCategory {
@@ -3134,7 +3108,6 @@ void CombatMagicCasterSummon_NotifyStopCast(void*, Arg1* apArg1)
 }   // namespace ns_CombatMagicCasterSummon_NotifyStopCast
 
 // @f4 0x141056c50
-namespace ns_CombatMagicCasterSummon_GetObjectType {
 extern uint32_t CombatMagicCasterSummon_GetClassType_local_static_guard, CombatMagicCasterSummon_GetClassType_uiclassType;
 extern const char str_CombatMagicCasterSummon[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -3147,7 +3120,6 @@ uint32_t CombatMagicCasterSummon_GetObjectType() {
     }
     return CombatMagicCasterSummon_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatMagicCasterSummon_GetObjectType
 
 // @f4 0x141056cb0
 namespace ns_CombatMagicCasterStagger_GetCategory {
@@ -3441,7 +3413,6 @@ void CombatMagicCasterStagger::NotifyStopCast(CombatActorState* state) {
 }   // namespace ns_CombatMagicCasterStagger_NotifyStopCast
 
 // @f4 0x141056ec0
-namespace ns_CombatMagicCasterStagger_GetObjectType {
 extern uint32_t CombatMagicCasterStagger_GetClassType_local_static_guard, CombatMagicCasterStagger_GetClassType_uiclassType;
 extern const char str_CombatMagicCasterStagger[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -3454,17 +3425,14 @@ uint32_t CombatMagicCasterStagger_GetObjectType() {
     }
     return CombatMagicCasterStagger_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatMagicCasterStagger_GetObjectType
 
 // @f4 0x141056f00
-namespace ns_CombatMagicCasterDisarm_GetCategory {
 class CombatMagicCasterDisarm;
 
 unsigned int CombatMagicCasterDisarm_GetCategory(const CombatMagicCasterDisarm*)
 {
     return 0x4u;
 }
-}   // namespace ns_CombatMagicCasterDisarm_GetCategory
 
 // @f4 0x141056f10
 namespace ns_CombatMagicCasterDisarm_CheckShouldEquip {
@@ -3688,7 +3656,6 @@ void CombatMagicCasterDisarm_NotifyStopCast(void* /*self*/, DisarmSource* source
 }   // namespace ns_CombatMagicCasterDisarm_NotifyStopCast
 
 // @f4 0x141057410
-namespace ns_CombatMagicCasterDisarm_GetObjectType {
 uint32_t CombatObjectBase_GenerateClassType(const char* name);
 
 extern uint32_t CombatMagicCasterDisarm_GetClassType_uiclassType;
@@ -3703,7 +3670,6 @@ uint32_t CombatMagicCasterDisarm_GetObjectType()
     }
     return CombatMagicCasterDisarm_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatMagicCasterDisarm_GetObjectType
 
 // @f4 0x141057470
 namespace ns_CombatMagicCasterCloak_GetCategory {
@@ -3789,7 +3755,6 @@ bool CombatMagicCasterCloak::CheckStopCast(CombatController const* apCombatContr
 }   // namespace ns_CombatMagicCasterCloak_CheckStopCast
 
 // @f4 0x141057980
-namespace ns_CombatMagicCasterCloak_GetObjectType {
 extern uint32_t CombatMagicCasterCloak_GetClassType_local_static_guard, CombatMagicCasterCloak_GetClassType_uiclassType;
 extern const char str_CombatMagicCasterCloak[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -3802,17 +3767,14 @@ uint32_t CombatMagicCasterCloak_GetObjectType() {
     }
     return CombatMagicCasterCloak_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatMagicCasterCloak_GetObjectType
 
 // @f4 0x1410579c0
-namespace ns_CombatMagicCasterLight_GetCategory {
 class CombatMagicCasterLight;
 
 unsigned int CombatMagicCasterLight_GetCategory(const CombatMagicCasterLight*)
 {
     return 0x4u;
 }
-}   // namespace ns_CombatMagicCasterLight_GetCategory
 
 // @f4 0x1410579d0
 namespace ns_CombatMagicCasterLight_CheckShouldEquip {
@@ -4056,17 +4018,14 @@ bool CheckedObject::CombatMagicCasterLight_CheckStartCast(void* a_target)
 }   // namespace ns_CombatMagicCasterLight_CheckStartCast
 
 // @f4 0x141057b60
-namespace ns_CombatMagicCasterLight_CheckStopCast {
 uint8_t CombatController_IsSearching(void*);
 
 bool CombatMagicCasterLight_CheckStopCast(void*, void* object)
 {
     return CombatController_IsSearching(object) == 0;
 }
-}   // namespace ns_CombatMagicCasterLight_CheckStopCast
 
 // @f4 0x141057b80
-namespace ns_CombatMagicCasterLight_GetObjectType {
 extern uint32_t CombatMagicCasterLight_GetClassType_local_static_guard, CombatMagicCasterLight_GetClassType_uiclassType;
 extern const char str_CombatMagicCasterLight[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -4079,7 +4038,6 @@ uint32_t CombatMagicCasterLight_GetObjectType() {
     }
     return CombatMagicCasterLight_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatMagicCasterLight_GetObjectType
 
 // @f4 0x141057be0
 namespace ns_CombatMagicCasterInvisibility_GetCategory {
@@ -4133,7 +4091,6 @@ bool CheckedObject::CombatMagicCasterInvisibility_CheckStartCast(void* a_target)
 }   // namespace ns_CombatMagicCasterInvisibility_CheckStartCast
 
 // @f4 0x141057da0
-namespace ns_CombatMagicCasterInvisibility_GetObjectType {
 extern uint32_t CombatMagicCasterInvisibility_GetClassType_local_static_guard, CombatMagicCasterInvisibility_GetClassType_uiclassType;
 extern const char str_CombatMagicCasterInvisibility[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -4146,7 +4103,6 @@ uint32_t CombatMagicCasterInvisibility_GetObjectType() {
     }
     return CombatMagicCasterInvisibility_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatMagicCasterInvisibility_GetObjectType
 
 // @f4 0x141057e00
 namespace ns_CombatMagicCasterChameleon_GetCategory {
@@ -4200,7 +4156,6 @@ bool CheckedObject::CombatMagicCasterChameleon_CheckStartCast(void* a_target)
 }   // namespace ns_CombatMagicCasterChameleon_CheckStartCast
 
 // @f4 0x141057f80
-namespace ns_CombatMagicCasterChameleon_GetObjectType {
 extern uint32_t CombatMagicCasterChameleon_GetClassType_local_static_guard, CombatMagicCasterChameleon_GetClassType_uiclassType;
 extern const char str_CombatMagicCasterChameleon[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -4213,7 +4168,6 @@ uint32_t CombatMagicCasterChameleon_GetObjectType() {
     }
     return CombatMagicCasterChameleon_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatMagicCasterChameleon_GetObjectType
 
 // @f4 0x141057fe0
 namespace ns_CombatMagicCasterBoundItem_GetCategory {
@@ -4550,7 +4504,6 @@ bool CombatMagicCasterBoundItem::CheckShouldEquip(
 }   // namespace ns_CombatMagicCasterBoundItem_CheckShouldEquip
 
 // @f4 0x141058340
-namespace ns_CombatMagicCasterBoundItem_GetObjectType {
 extern uint32_t CombatMagicCasterBoundItem_GetClassType_local_static_guard, CombatMagicCasterBoundItem_GetClassType_uiclassType;
 extern const char str_CombatMagicCasterBoundItem[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -4563,7 +4516,6 @@ uint32_t CombatMagicCasterBoundItem_GetObjectType() {
     }
     return CombatMagicCasterBoundItem_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatMagicCasterBoundItem_GetObjectType
 
 // @f4 0x1410583a0
 namespace ns_CombatMagicCasterArmor_GetCategory {
@@ -4804,7 +4756,6 @@ bool CheckedObject::CombatMagicCasterArmor_CheckStartCast(void* a_target)
 }   // namespace ns_CombatMagicCasterArmor_CheckStartCast
 
 // @f4 0x1410587d0
-namespace ns_CombatMagicCasterArmor_GetObjectType {
 extern uint32_t CombatMagicCasterArmor_GetClassType_local_static_guard, CombatMagicCasterArmor_GetClassType_uiclassType;
 extern const char str_CombatMagicCasterArmor[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -4817,7 +4768,6 @@ uint32_t CombatMagicCasterArmor_GetObjectType() {
     }
     return CombatMagicCasterArmor_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatMagicCasterArmor_GetObjectType
 
 // @f4 0x141058870
 namespace ns_CombatMagicCasterTargetEffect_CheckShouldEquip {
@@ -5066,7 +5016,6 @@ bool CombatMagicCasterTargetEffect::CheckStartCast(void* target)
 }   // namespace ns_CombatMagicCasterTargetEffect_CheckStartCast
 
 // @f4 0x141058a80
-namespace ns_CombatMagicCasterTargetEffect_GetObjectType {
 extern uint32_t CombatMagicCasterTargetEffect_GetClassType_local_static_guard, CombatMagicCasterTargetEffect_GetClassType_uiclassType;
 extern const char str_CombatMagicCasterTargetEffect[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -5079,7 +5028,6 @@ uint32_t CombatMagicCasterTargetEffect_GetObjectType() {
     }
     return CombatMagicCasterTargetEffect_GetClassType_uiclassType;
 }
-}   // namespace ns_CombatMagicCasterTargetEffect_GetObjectType
 
 // @f4 0x141058b00
 namespace ns_CombatMagicCasterReanimate_ctor {

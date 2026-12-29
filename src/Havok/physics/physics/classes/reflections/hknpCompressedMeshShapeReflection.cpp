@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141e04070
-namespace ns_finishLoadedObjecthknpCompressedMeshShape {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpCompressedMeshShape_ctor(void* apThis);
@@ -12,7 +11,6 @@ void finishLoadedObjecthknpCompressedMeshShape(void* apThis)
 	if (apThis)
 		hknpCompressedMeshShape_ctor(apThis);
 }
-}   // namespace ns_finishLoadedObjecthknpCompressedMeshShape
 
 // @f4 0x141e04090
 namespace ns_cleanupLoadedObjecthknpCompressedMeshShape {
@@ -51,7 +49,6 @@ void* getVtablehknpCompressedMeshShape()
 }   // namespace ns_getVtablehknpCompressedMeshShape
 
 // @f4 0x142b0fb10
-namespace ns_init_hknpCompressedMeshShapeClass {
 extern unsigned char hknpCompressedMeshShape_Members[];
 extern unsigned char hknpCompositeShapeClass[];
 extern unsigned char hknpCompressedMeshShapeClass[];
@@ -62,7 +59,6 @@ void init_hknpCompressedMeshShapeClass()
 {
     hkClass_ctor(hknpCompressedMeshShapeClass, "hknpCompressedMeshShape", hknpCompositeShapeClass, 160, 0, 0, 0, 0, hknpCompressedMeshShape_Members, 5, 0, 0, 0, 5);
 }
-}   // namespace ns_init_hknpCompressedMeshShapeClass
 
 // @f4 0x142b0fb80
 namespace ns_init_hknpCompressedMeshShapeTypeInfo {

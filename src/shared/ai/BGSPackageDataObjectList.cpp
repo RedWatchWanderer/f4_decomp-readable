@@ -2027,7 +2027,6 @@ uint32_t HandleArray::Find_ObjectListItem(Reference* target, uint32_t start)
 }   // namespace ns_Find_ObjectListItem
 
 // @f4 0x1406b0120
-namespace ns_FindFirstGreaterEqualSorted_ObjectListItem {
 void FindFirstGreaterEqualSorted_ObjectListItem_bool(void* apA, void* apB, void* apC, void* apOut);
 
 void FindFirstGreaterEqualSorted_ObjectListItem_ArrayQuickSortFunctor(void* apA, void* apB, void* apC)
@@ -2035,7 +2034,6 @@ void FindFirstGreaterEqualSorted_ObjectListItem_ArrayQuickSortFunctor(void* apA,
 	char acBuffer[8];
 	FindFirstGreaterEqualSorted_ObjectListItem_bool(apA, apB, apC, acBuffer);
 }
-}   // namespace ns_FindFirstGreaterEqualSorted_ObjectListItem
 
 // @f4 0x1406b0230
 namespace ns_IsInArray_ObjectListItem {
@@ -3039,7 +3037,6 @@ void init_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName_B
 }   // namespace ns_init_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName_BGSPackageDataObjectList
 
 // @f4 0x142a569f0
-namespace ns_init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSPackageDataObjectList {
 void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
 void atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSPackageDataObjectList();
@@ -3051,7 +3048,6 @@ void init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_B
     BSFixedString_ctor(&BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName);
     atexit_atonexit(atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSPackageDataObjectList);
 }
-}   // namespace ns_init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSPackageDataObjectList
 
 // @f4 0x142a56a10
 namespace ns_init_DEG_15_BGSPackageDataObjectList {

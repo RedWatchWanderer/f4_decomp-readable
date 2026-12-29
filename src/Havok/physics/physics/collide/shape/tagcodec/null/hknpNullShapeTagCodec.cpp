@@ -117,7 +117,6 @@ void* hknpShapeTagCodec_dtor(Object* apArg1)
 }   // namespace ns_hknpShapeTagCodec_dtor
 
 // @f4 0x14176a750
-namespace ns_hknpNullShapeTagCodec_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -131,10 +130,8 @@ void hknpNullShapeTagCodec_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpNullShapeTagCodec_operator_delete
 
 // @f4 0x14176a7a0
-namespace ns_hknpShapeTagCodec_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -148,7 +145,6 @@ void hknpShapeTagCodec_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpShapeTagCodec_operator_delete
 
 // @f4 0x14176a7f0
 namespace ns_hknpNullShapeTagCodec_scalar_deleting_dtor {

@@ -60,7 +60,6 @@ void* bnet_BeamUserData_MoveUsername(Object* object, void* result, void* a, void
 }   // namespace ns_bnet_BeamUserData_MoveUsername
 
 // @f4 0x1426c6120
-namespace ns_bnet_BeamUserData_dtor {
 extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper)(uint64_t);
 
 void bnet_BeamUserData_dtor(uint64_t arg1)
@@ -87,4 +86,3 @@ void bnet_BeamUserData_dtor(uint64_t arg1)
         *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
     }
 }
-}   // namespace ns_bnet_BeamUserData_dtor

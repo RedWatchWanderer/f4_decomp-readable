@@ -725,7 +725,6 @@ void hkAlgorithm_insertionSort_short(int64_t pArr,int size)
 }   // namespace ns_hkAlgorithm_insertionSort_short
 
 // @f4 0x14198a080
-namespace ns_hkAlgorithm_insertionSort_short_hkAlgorithm_less_short {
 void hkAlgorithm_insertionSort_short_hkAlgorithm_less_short(int64_t pArr,int size)
 {
   short value1;
@@ -754,7 +753,6 @@ void hkAlgorithm_insertionSort_short_hkAlgorithm_less_short(int64_t pArr,int siz
   }
   return;
 }
-}   // namespace ns_hkAlgorithm_insertionSort_short_hkAlgorithm_less_short
 
 // @f4 0x14198a350
 namespace ns_hkaSkeleton_getPartitionIndexFromName {

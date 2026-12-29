@@ -8,7 +8,6 @@
 #include "shared/CallbackSlot.h"
 
 // @f4 0x1425afc50
-namespace ns_bnet_SDKTerminatedCB_dtor {
 void bnet_SDKTerminatedCB_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -16,7 +15,6 @@ void bnet_SDKTerminatedCB_dtor(CallbackSlot* slot) {
   }
   slot->context = 0;
 }
-}   // namespace ns_bnet_SDKTerminatedCB_dtor
 
 // @f4 0x1425aff40
 namespace ns_bnet_SDKTerminatedCB_Call {

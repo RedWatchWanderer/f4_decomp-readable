@@ -10,7 +10,6 @@
 #include <stddef.h>
 
 // @f4 0x142692830
-namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_CMS_Message_5 {
 struct Arg;
 void bnet_ConversionUtil_ConvertArrayT_operator_call_CMS_Message_5_2(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
 
@@ -19,20 +18,16 @@ void bnet_ConversionUtil_ConvertArrayT_operator_call_CMS_Message_5(Arg* a, Arg* 
 {
     bnet_ConversionUtil_ConvertArrayT_operator_call_CMS_Message_5_2(a, b, c, d, false);
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_CMS_Message_5
 
 // @f4 0x1426c87c0
-namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_int_OptionalT {
 void bnet_ConversionUtil_ConvertArrayT_operator_call_int_8(void* first, void* second, void* third, void* fourth, uint8_t fifth);
 
 void bnet_ConversionUtil_ConvertArrayT_operator_call_int_OptionalT(void* first, void* second, void* third, void* fourth)
 {
     bnet_ConversionUtil_ConvertArrayT_operator_call_int_8(first, second, third, fourth, 1);
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_int_OptionalT
 
 // @f4 0x1426ce190
-namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_Entitlements {
 struct Arg;
 void bnet_ConversionUtil_ConvertArrayT_operator_call_Entitlements_Mapping_bool(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
 
@@ -41,30 +36,24 @@ void bnet_ConversionUtil_ConvertArrayT_operator_call_Entitlements(Arg* a, Arg* b
 {
     bnet_ConversionUtil_ConvertArrayT_operator_call_Entitlements_Mapping_bool(a, b, c, d, false);
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_Entitlements
 
 // @f4 0x1426d0720
-namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_AssociatedMedia_OptionalT {
 void bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_AssociatedMedia(void* first, void* second, void* third, void* fourth, uint8_t fifth);
 
 void bnet_ConversionUtil_ConvertArrayT_operator_call_AssociatedMedia_OptionalT(void* first, void* second, void* third, void* fourth)
 {
     bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_AssociatedMedia(first, second, third, fourth, 1);
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_AssociatedMedia_OptionalT
 
 // @f4 0x1426d08b0
-namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_Fulfillment_Item_OptionalT {
 void bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_Fulfillment_Item(void* first, void* second, void* third, void* fourth, uint8_t fifth);
 
 void bnet_ConversionUtil_ConvertArrayT_operator_call_Fulfillment_Item_OptionalT(void* first, void* second, void* third, void* fourth)
 {
     bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_Fulfillment_Item(first, second, third, fourth, 1);
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_Fulfillment_Item_OptionalT
 
 // @f4 0x1426d0a40
-namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS {
 struct Arg;
 void bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_Price_8_bool(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
 
@@ -73,4 +62,3 @@ void bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS(Arg* a, Arg* b, Arg* c
 {
     bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS_Price_8_bool(a, b, c, d, false);
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertArrayT_operator_call_VCCS

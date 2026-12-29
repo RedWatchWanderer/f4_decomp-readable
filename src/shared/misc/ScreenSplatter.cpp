@@ -636,7 +636,6 @@ void RegisterType_BSSplatterExtraData()
 }   // namespace ns_init_BSSplatterExtraData_ms_RTTI
 
 // @f4 0x1429b38a0
-namespace ns_init_BSSplatterExtraData_sTag {
 void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
 void atexit_BSSplatterExtraData_sTag();
@@ -648,7 +647,6 @@ void init_BSSplatterExtraData_sTag() {
     BSFixedString_ctor(&BSSplatterExtraData_sTag);
     atexit_atonexit(atexit_BSSplatterExtraData_sTag);
 }
-}   // namespace ns_init_BSSplatterExtraData_sTag
 
 // @f4 0x1429b38c0
 namespace ns_init_ScreenSplatter_spCamera {

@@ -567,7 +567,6 @@ bool BGSGameScriptInventoryObj_lambda_e1a4e420_helper_func_cdecl(void* apArg)
 }   // namespace ns_BGSGameScriptInventoryObj_lambda_e1a4e420_helper_func_cdecl
 
 // @f4 0x1412c75f0
-namespace ns_BSScript_TypeTraits_TESForm_CreateVarFromValue_BGSGameScriptInventoryObj {
 void BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryObj(void* apThis);
 
 void* BSScript_TypeTraits_TESForm_CreateVarFromValue_BGSGameScriptInventoryObj(void* apThis)
@@ -575,7 +574,6 @@ void* BSScript_TypeTraits_TESForm_CreateVarFromValue_BGSGameScriptInventoryObj(v
 	BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryObj(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScript_TypeTraits_TESForm_CreateVarFromValue_BGSGameScriptInventoryObj
 
 // @f4 0x1412c7610
 namespace ns_BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_BGSGameScriptInventoryObj {
@@ -743,7 +741,6 @@ void init_bhkConvert_fBS2HkScaleSC_BGSGameScriptInventoryObj()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSGameScriptInventoryObj
 
 // @f4 0x142ad1d30
-namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryObj {
 struct BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSGameScriptInventoryObj;
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
@@ -756,7 +753,6 @@ int init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryObj()
     BSFixedString_ctor_char(&sBaseObjectNameC_BGSGameScriptInventoryObj, "ScriptObject");
     return atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryObj);
 }
-}   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryObj
 
 // @f4 0x142ad1d60
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptInventoryObj {
@@ -861,13 +857,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScri
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptInventoryObj
 
 // @f4 0x142bf6c00
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptInventoryObj {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptInventoryObj()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptInventoryObj
 
 // @f4 0x142bf6c10
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryObj {

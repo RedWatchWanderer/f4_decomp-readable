@@ -6,13 +6,11 @@
 #include "havok_base.h"
 
 // @f4 0x141884360
-namespace ns_LoadedBehavior_ctor_BSLoadedBehavior {
 Pointer* LoadedBehavior_ctor_BSLoadedBehavior(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_LoadedBehavior_ctor_BSLoadedBehavior
 
 // @f4 0x141884380
 namespace ns_LoadedBehavior_ctor_hkbBehaviorGraph {

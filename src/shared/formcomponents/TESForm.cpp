@@ -3528,13 +3528,11 @@ bool TESForm_IsParentForm()
 }   // namespace ns_TESForm_IsParentForm
 
 // @f4 0x140154790
-namespace ns_TESForm_IsParentFormTree {
 // Always false (a trivial override).
 bool TESForm_IsParentFormTree()
 {
     return false;
 }
-}   // namespace ns_TESForm_IsParentFormTree
 
 // @f4 0x1401547a0
 namespace ns_TESForm_SetInGameFormFlags {
@@ -8336,7 +8334,6 @@ void init_bhkConvert_fBS2HkScaleSC_TESForm()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESForm
 
 // @f4 0x1429abfa0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESForm {
 extern float DEG_15_TESForm;
 extern float fMaxAngleToConsiderForwardC_TESForm;
 
@@ -8344,7 +8341,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESForm()
 {
     fMaxAngleToConsiderForwardC_TESForm = DEG_15_TESForm;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESForm
 
 // @f4 0x1429abfc0
 namespace ns_init_Movement_Constants_fSmallAngleS_TESForm {

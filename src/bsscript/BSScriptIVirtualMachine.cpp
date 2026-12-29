@@ -198,7 +198,6 @@ void BSScript_IVirtualMachine_dtor(void* self)
 }   // namespace ns_BSScript_IVirtualMachine_dtor
 
 // @f4 0x1426fd1b0
-namespace ns_BSScript_ITypeLinkedCallback_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -221,7 +220,6 @@ void* BSScript_ITypeLinkedCallback_scalar_deleting_dtor(void** self, uint32_t fl
     }
     return self;
 }
-}   // namespace ns_BSScript_ITypeLinkedCallback_scalar_deleting_dtor
 
 // @f4 0x1426fd200
 namespace ns_BSScript_IVMDebugInterface_scalar_deleting_dtor {
@@ -390,14 +388,12 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptIVirtualMachin
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptIVirtualMachine
 
 // @f4 0x142c07440
-namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptIVirtualMachine {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sBaseObjectNameC_BSScriptIVirtualMachine;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptIVirtualMachine() { BSFixedString_dtor(&sBaseObjectNameC_BSScriptIVirtualMachine); }
-}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptIVirtualMachine
 
 // @f4 0x142c07450
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptIVirtualMachine {

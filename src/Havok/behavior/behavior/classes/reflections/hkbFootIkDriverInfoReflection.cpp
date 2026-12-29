@@ -18,14 +18,12 @@ void* hkbFootIkDriverInfo_staticClass()
 }   // namespace ns_hkbFootIkDriverInfo_staticClass
 
 // @f4 0x1419b4080
-namespace ns_hkbFootIkDriverInfo_Leg_staticClass {
 extern unsigned char hkbFootIkDriverInfoLegClass[];
 
 void* hkbFootIkDriverInfo_Leg_staticClass()
 {
     return hkbFootIkDriverInfoLegClass;
 }
-}   // namespace ns_hkbFootIkDriverInfo_Leg_staticClass
 
 // @f4 0x1419b4090
 namespace ns_finishLoadedObjecthkbFootIkDriverInfoLeg {
@@ -38,14 +36,12 @@ extern "C" void finishLoadedObjecthkbFootIkDriverInfoLeg()
 }   // namespace ns_finishLoadedObjecthkbFootIkDriverInfoLeg
 
 // @f4 0x1419b40a0
-namespace ns_cleanupLoadedObjecthkbFootIkDriverInfoLeg {
 // Nothing to unload for a foot-IK driver info leg (duplicate generated name; own
 // placeholder so the two copies never collide).
 // src: PC_PDB_2019 0x1419b40a0
 extern "C" void cleanupLoadedObjecthkbFootIkDriverInfoLeg()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkbFootIkDriverInfoLeg
 
 // @f4 0x1419b40b0
 namespace ns_finishLoadedObjecthkbFootIkDriverInfo {
@@ -343,7 +339,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkbFootIkDriverInfo
 
 // @f4 0x142ae5080
-namespace ns_init_hkbFootIkDriverInfoClass {
 extern const unsigned char hkbFootIkDriverInfoClass_Members[];
 extern const unsigned char hkbFootIkDriverInfo_Default[];
 extern const char str_hkbFootIkDriverInfo[];
@@ -384,7 +379,6 @@ void init_hkbFootIkDriverInfoClass(void)
         0,
         1u);
 }
-}   // namespace ns_init_hkbFootIkDriverInfoClass
 
 // @f4 0x142ae50f0
 namespace ns_init_hkbFootIkDriverInfoLegClass {

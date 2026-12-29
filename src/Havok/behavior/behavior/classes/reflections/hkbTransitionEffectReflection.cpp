@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x142ae2f70
-namespace ns_init_hkbTransitionEffect_Members {
 extern uint64_t hkbTransitionEffectSelfTransitionModeEnum;
 extern uint64_t hkbTransitionEffect_Members_0_m_enum;
 extern uint64_t hkbTransitionEffectEventModeEnum;
@@ -14,10 +13,8 @@ void init_hkbTransitionEffect_Members() {
     hkbTransitionEffect_Members_0_m_enum = hkbTransitionEffectSelfTransitionModeEnum;
     hkbTransitionEffect_Members_1_m_enum = hkbTransitionEffectEventModeEnum;
 }
-}   // namespace ns_init_hkbTransitionEffect_Members
 
 // @f4 0x142ae2f90
-namespace ns_init_hkbTransitionEffectClass {
 extern unsigned char hkbTransitionEffectEnums[];
 extern unsigned char hkbTransitionEffect_Default[];
 extern unsigned char hkbTransitionEffect_Members[];
@@ -30,4 +27,3 @@ void init_hkbTransitionEffectClass()
 {
     hkClass_ctor(hkbTransitionEffectClass, "hkbTransitionEffect", hkbGeneratorClass, 168, 0, 0, hkbTransitionEffectEnums, 2, hkbTransitionEffect_Members, 6, hkbTransitionEffect_Default, 0, 0, 0);
 }
-}   // namespace ns_init_hkbTransitionEffectClass

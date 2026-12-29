@@ -260,7 +260,6 @@ void CommandEffect_SaveGame(CommandEffectSaveView* effect, CommandSaveBuffer* bu
 }   // namespace ns_CommandEffect_SaveGame
 
 // @f4 0x140c583a0
-namespace ns_CommandEffect_LoadGame {
 void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(void*, char*);
 void ActiveEffect_LoadGame(char*, void*);
 
@@ -270,7 +269,6 @@ void CommandEffect_LoadGame(char* self, void* apLoadGameBuffer)
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, (self + 0x98));
     ActiveEffect_LoadGame(self, apLoadGameBuffer);
 }
-}   // namespace ns_CommandEffect_LoadGame
 
 // @f4 0x140c583e0
 namespace ns_CommandEffect_FinishLoadGame {
@@ -406,7 +404,6 @@ bool CommandEffect_lambda_4ee014d3_operator_call(void*, void** handle)
 }   // namespace ns_CommandEffect_lambda_4ee014d3_operator_call
 
 // @f4 0x140c58780
-namespace ns_CommandEffect_lambda_4ee014d3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -415,7 +412,6 @@ bool CommandEffect_lambda_4ee014d3_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_CommandEffect_lambda_4ee014d3_helper_func_cdecl
 
 // @f4 0x140c587d0
 namespace ns_CommandEffect_lambda_ee3b429f_operator_call {
@@ -507,7 +503,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Comman
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CommandEffect
 
 // @f4 0x142a94b50
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CommandEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -515,7 +510,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CommandEffect
 
 // @f4 0x142a94b60
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CommandEffect {
@@ -554,7 +548,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CommandEffect()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CommandEffect
 
 // @f4 0x142a94b90
-namespace ns_init_DEG_15_CommandEffect {
 extern float DEG_1_CommandEffect;
 extern float real_41700000;
 extern float DEG_15_CommandEffect;
@@ -563,7 +556,6 @@ void init_DEG_15_CommandEffect()
 {
 	DEG_15_CommandEffect = real_41700000 * DEG_1_CommandEffect;
 }
-}   // namespace ns_init_DEG_15_CommandEffect
 
 // @f4 0x142a94bb0
 namespace ns_init_DEG_1_CommandEffect {
@@ -600,7 +592,6 @@ float init_bhkConvert_fBS2HkScaleSC_CommandEffect()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CommandEffect
 
 // @f4 0x142a94c00
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CommandEffect {
 extern float DEG_15_CommandEffect;
 extern float fMaxAngleToConsiderForwardC_CommandEffect;
 
@@ -608,7 +599,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CommandEffect()
 {
     fMaxAngleToConsiderForwardC_CommandEffect = DEG_15_CommandEffect;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CommandEffect
 
 // @f4 0x142a94c20
 namespace ns_init_Movement_Constants_fSmallAngleS_CommandEffect {
@@ -648,7 +638,6 @@ void init_bhkConvert_vBS2HkScaleSC_CommandEffect()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CommandEffect
 
 // @f4 0x142a94c90
-namespace ns_init_bhkConvert_vHk2BSScaleSC_CommandEffect {
 extern float fHk2BSScaleSC_CommandEffect;
 extern float vHk2BSScaleSC_CommandEffect;
 extern float vHk2BSScaleSC_m128_f32_1_CommandEffect;
@@ -660,7 +649,6 @@ void init_bhkConvert_vHk2BSScaleSC_CommandEffect()
 	vHk2BSScaleSC_m128_f32_1_CommandEffect = fHk2BSScaleSC_CommandEffect;
 	vHk2BSScaleSC_m128_f32_2_CommandEffect = fHk2BSScaleSC_CommandEffect;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CommandEffect
 
 // @f4 0x142bd4ae0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CommandEffect {
@@ -699,10 +687,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CommandEffec
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CommandEffect
 
 // @f4 0x142bd4b60
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CommandEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CommandEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CommandEffect

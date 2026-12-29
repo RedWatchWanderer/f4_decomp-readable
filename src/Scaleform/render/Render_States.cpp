@@ -207,14 +207,12 @@ void Scaleform_Render_OrigScale9ParentState_Interface_AddRef(uint64_t self, uint
 }   // namespace ns_Scaleform_Render_OrigScale9ParentState_Interface_AddRef
 
 // @f4 0x1423264b0
-namespace ns_Scaleform_Render_StateData_Interface_RefCountImpl_AddRef {
 extern void Scaleform_RefCountImpl_AddRef(void* value);
 
 void Scaleform_Render_StateData_Interface_RefCountImpl_AddRef(void*, void* value)
 {
     Scaleform_RefCountImpl_AddRef(value);
 }
-}   // namespace ns_Scaleform_Render_StateData_Interface_RefCountImpl_AddRef
 
 // @f4 0x1423264c0
 namespace ns_Scaleform_Render_StateData_Interface_Value_AddRef {
@@ -399,7 +397,6 @@ void init_Scaleform_Render_FilterState_InterfaceImpl()
 }   // namespace ns_init_Scaleform_Render_FilterState_InterfaceImpl
 
 // @f4 0x142b246f0
-namespace ns_init_Scaleform_Render_Internal_MaskOwnerState_InterfaceImpl {
 extern unsigned char Scaleform_Render_StateData_Interface_Value_vftable[];
 extern void* Scaleform_Render_Internal_MaskOwnerState_InterfaceImpl;
 void Scaleform_Render_StateData_Interface_ctor(void*, int);
@@ -412,7 +409,6 @@ void init_Scaleform_Render_Internal_MaskOwnerState_InterfaceImpl()
     Scaleform_Render_Internal_MaskOwnerState_InterfaceImpl = Scaleform_Render_StateData_Interface_Value_vftable;
     atexit_atonexit(atexit_Scaleform_Render_Internal_MaskOwnerState_InterfaceImpl);
 }
-}   // namespace ns_init_Scaleform_Render_Internal_MaskOwnerState_InterfaceImpl
 
 // @f4 0x142b24730
 namespace ns_init_Scaleform_Render_MaskNodeState_InterfaceImpl {
@@ -527,7 +523,6 @@ void init_Scaleform_Render_ViewMatrix3DState_InterfaceImpl()
 }   // namespace ns_init_Scaleform_Render_ViewMatrix3DState_InterfaceImpl
 
 // @f4 0x142b248f0
-namespace ns_init_Scaleform_Render_StateNone_InterfaceImpl {
 extern unsigned char Scaleform_Render_StateData_Interface_Value_vftable[];
 extern void* Scaleform_Render_StateNone_InterfaceImpl;
 void Scaleform_Render_StateData_Interface_ctor(void*, int);
@@ -540,7 +535,6 @@ void init_Scaleform_Render_StateNone_InterfaceImpl()
     Scaleform_Render_StateNone_InterfaceImpl = Scaleform_Render_StateData_Interface_Value_vftable;
     atexit_atonexit(atexit_Scaleform_Render_StateNone_InterfaceImpl);
 }
-}   // namespace ns_init_Scaleform_Render_StateNone_InterfaceImpl
 
 // @f4 0x142c01850
 namespace ns_atexit_Scaleform_Render_BlendState_InterfaceImpl {
@@ -634,7 +628,6 @@ void atexit_Scaleform_Render_ProjectionMatrix3DState_InterfaceImpl()
 }   // namespace ns_atexit_Scaleform_Render_ProjectionMatrix3DState_InterfaceImpl
 
 // @f4 0x142c018c0
-namespace ns_atexit_Scaleform_Render_Scale9State_InterfaceImpl {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char Scaleform_Render_StateData_Interface_vftable;
@@ -644,7 +637,6 @@ void atexit_Scaleform_Render_Scale9State_InterfaceImpl()
 {
     Scaleform_Render_Scale9State_InterfaceImpl = &Scaleform_Render_StateData_Interface_vftable;
 }
-}   // namespace ns_atexit_Scaleform_Render_Scale9State_InterfaceImpl
 
 // @f4 0x142c018d0
 namespace ns_atexit_Scaleform_Render_UserDataState_InterfaceImpl {

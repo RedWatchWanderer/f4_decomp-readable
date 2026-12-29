@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x142b11770
-namespace ns_init_hkpConstraintMotorClass {
 extern unsigned char hkpConstraintMotorEnums[];
 extern unsigned char hkpConstraintMotorClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -15,10 +14,8 @@ void init_hkpConstraintMotorClass()
 {
     hkClass_ctor(hkpConstraintMotorClass, "hkpConstraintMotor", hkReferencedObjectClass_2, 24, 0, 0, hkpConstraintMotorEnums, 1, hkpConstraintMotorClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkpConstraintMotorClass
 
 // @f4 0x142b117e0
-namespace ns_init_hkpConstraintMotorClass_Members {
 extern uint64_t hkpConstraintMotorMotorTypeEnum;
 extern uint64_t hkpConstraintMotorClass_Members_0_m_enum;
 
@@ -26,4 +23,3 @@ void init_hkpConstraintMotorClass_Members()
 {
     hkpConstraintMotorClass_Members_0_m_enum = hkpConstraintMotorMotorTypeEnum;
 }
-}   // namespace ns_init_hkpConstraintMotorClass_Members

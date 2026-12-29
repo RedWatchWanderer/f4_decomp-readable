@@ -892,7 +892,6 @@ bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSTArr
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSTArray_AnimationFileLookupSingleton
 
 // @f4 0x1416e9830
-namespace ns_BSTScatterTableBase_KillTable_SubgraphIdentifier_BSTArray_BSFixedString {
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -929,7 +928,6 @@ void BSTScatterTableBase_KillTable_SubgraphIdentifier_BSTArray_BSFixedString(Poo
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_SubgraphIdentifier_BSTArray_BSFixedString
 
 // @f4 0x1416e98f0
 namespace ns_BSTScatterTableBase_KillTable_BSFixedString_BSTArray {
@@ -2523,7 +2521,6 @@ void BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_BSTArray_BSFixedString_BST
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_BSTArray_BSFixedString_BSTScatterTableHeapAllocator
 
 // @f4 0x1416eb3b0
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSTArray_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_BSTArray_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSFixedString_BSTArray(HashMap* map);
@@ -2537,7 +2534,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_BSTArray_BSTScatterTableHeapAll
     while (!BSTScatterTableKernel_SetAt_BSFixedString_BSTArray_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_BSFixedString_BSTArray(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSTArray_BSTScatterTableHeapAllocator
 
 // @f4 0x142ae0c80
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AnimationFileLookupSingleton {

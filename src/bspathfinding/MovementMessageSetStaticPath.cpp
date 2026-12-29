@@ -45,7 +45,6 @@ Object* MovementMessageSetStaticPath_ctor_bool(Object* apThis, unsigned char aui
 }   // namespace ns_MovementMessageSetStaticPath_ctor_bool
 
 // @f4 0x142538540
-namespace ns_MovementMessageSetStaticPath_dtor {
 extern const char MovementMessageSetStaticPath_vftable[];
 void MovementMessage_dtor(DispatchObject* self);
 
@@ -54,7 +53,6 @@ void MovementMessageSetStaticPath_dtor(DispatchObject* self)
     self->dispatch = MovementMessageSetStaticPath_vftable;
     MovementMessage_dtor(self);
 }
-}   // namespace ns_MovementMessageSetStaticPath_dtor
 
 // @f4 0x142538560
 namespace ns_MovementMessageSetStaticPath_GetType {
@@ -72,7 +70,6 @@ int MovementMessageSetStaticPath_GetType()
 }   // namespace ns_MovementMessageSetStaticPath_GetType
 
 // @f4 0x1425385a0
-namespace ns_MovementMessageSetStaticPath_GetClassType {
 extern int icrc_MovementMessageSetStaticPath;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -84,7 +81,6 @@ int MovementMessageSetStaticPath_GetClassType()
     }
     return icrc_MovementMessageSetStaticPath;
 }
-}   // namespace ns_MovementMessageSetStaticPath_GetClassType
 
 // @f4 0x1425385e0
 namespace ns_MovementMessageSetStaticPath_Write {
@@ -531,7 +527,6 @@ void BSTDerivedCreator_MovementMessageSetStaticPath_MovementMessage_Destroy(void
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
 // @f4 0x142b3c700
-namespace ns_init_autoRegisterMovementMessageSetStaticPath {
 extern int icrc_MovementMessageSetStaticPath;
 extern unsigned char autoRegisterMovementMessageSetStaticPath[];
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -548,7 +543,6 @@ void init_autoRegisterMovementMessageSetStaticPath()
     AutoRegisterPathing_ctor_MovementMessageSetStaticPath(autoRegisterMovementMessageSetStaticPath, icrc_MovementMessageSetStaticPath);
     atexit_atonexit(atexit_autoRegisterMovementMessageSetStaticPath);
 }
-}   // namespace ns_init_autoRegisterMovementMessageSetStaticPath
 
 // @f4 0x142c031f0
 namespace ns_atexit_autoRegisterMovementMessageSetStaticPath {

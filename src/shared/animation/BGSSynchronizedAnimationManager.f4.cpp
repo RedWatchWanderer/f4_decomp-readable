@@ -5709,11 +5709,9 @@ SettingT<INISettingCollection> bDisplayMarkWarningS("bDisplayMarkWarning:Animati
 }   // namespace ns_init_bDisplayMarkWarningS
 
 // @f4 0x142bc29c0
-namespace ns_atexit_bDisplayMarkWarningS {
 // src: PC_PDB_2019 0x142a6c6c0: bDisplayMarkWarningS. One definition, two functions: its dynamic initializer 0x142a6c6c0 and its atexit
 // destructor 0x142bc29c0.
 SettingT<INISettingCollection> bDisplayMarkWarningS("bDisplayMarkWarning:Animation", false);
-}   // namespace ns_atexit_bDisplayMarkWarningS
 
 // @f4 0x142bc2a00
 namespace ns_atexit_fMaxTimeToMarkSecS {

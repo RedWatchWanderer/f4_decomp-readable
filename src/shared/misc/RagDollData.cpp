@@ -964,7 +964,6 @@ bool RagDollData_lambda_f74a081b_operator_call(void*, void* entry)
 }   // namespace ns_RagDollData_lambda_f74a081b_operator_call
 
 // @f4 0x1401e43f0
-namespace ns_RagDollData_lambda_f74a081b_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -974,7 +973,6 @@ bool RagDollData_lambda_f74a081b_helper_func_cdecl(void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_RagDollData_lambda_f74a081b_helper_func_cdecl
 
 // @f4 0x1401e4500
 namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_HasRagdollFunctor {

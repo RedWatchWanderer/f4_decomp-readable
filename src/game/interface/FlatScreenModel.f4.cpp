@@ -259,11 +259,9 @@ SettingT<INISettingCollection> sFlatModelMaterial("sFlatModelMaterial:Interface"
 }   // namespace ns_init_sFlatModelMaterial
 
 // @f4 0x142a77a50
-namespace ns_init_sFlatModelMaterial_Shadow {
 // src: PC_PDB_2019 0x142a77a50: sFlatModelMaterial_Shadow. One definition, two functions: its dynamic initializer 0x142a77a50 and its atexit
 // destructor 0x142bc7c70.
 SettingT<INISettingCollection> sFlatModelMaterial_Shadow("sFlatModelMaterial_Shadow:Interface", "Materials\\Interface\\ModMenuShadow.BGEM");
-}   // namespace ns_init_sFlatModelMaterial_Shadow
 
 // @f4 0x142a77ab0
 namespace ns_init_sFlatModelMesh {
@@ -273,11 +271,9 @@ SettingT<INISettingCollection> sFlatModelMesh("sFlatModelMesh:Interface", "HUDGl
 }   // namespace ns_init_sFlatModelMesh
 
 // @f4 0x142a77b10
-namespace ns_init_sFlatModelMesh_Shadow {
 // src: PC_PDB_2019 0x142a77b10: sFlatModelMesh_Shadow. One definition, two functions: its dynamic initializer 0x142a77b10 and its atexit
 // destructor 0x142bc7cf0.
 SettingT<INISettingCollection> sFlatModelMesh_Shadow("sFlatModelMesh_Shadow:Interface", "HUDShadowFlat");
-}   // namespace ns_init_sFlatModelMesh_Shadow
 
 // @f4 0x142a77b70
 namespace ns_init_sFlatModelNif16x10 {
@@ -287,11 +283,9 @@ SettingT<INISettingCollection> sFlatModelNif16x10("sFlatModelNif16x10:Interface"
 }   // namespace ns_init_sFlatModelNif16x10
 
 // @f4 0x142a77bd0
-namespace ns_init_sFlatModelNif {
 // src: PC_PDB_2019 0x142a77bd0: sFlatModelNif. One definition, two functions: its dynamic initializer 0x142a77bd0 and its atexit
 // destructor 0x142bc7d70.
 SettingT<INISettingCollection> sFlatModelNif("sFlatModelNif:Interface", "Interface/Objects/HUDGlassFlat.nif");
-}   // namespace ns_init_sFlatModelNif
 
 // @f4 0x142bc7b70
 namespace ns_atexit_fUIFlatModel_TranslateX {
@@ -301,11 +295,9 @@ SettingT<INISettingCollection> fUIFlatModel_TranslateX("fUIFlatModel_TranslateX:
 }   // namespace ns_atexit_fUIFlatModel_TranslateX
 
 // @f4 0x142bc7bb0
-namespace ns_atexit_fUIFlatModel_TranslateY {
 // src: PC_PDB_2019 0x142a77910: fUIFlatModel_TranslateY. One definition, two functions: its dynamic initializer 0x142a77910 and its atexit
 // destructor 0x142bc7bb0.
 SettingT<INISettingCollection> fUIFlatModel_TranslateY("fUIFlatModel_TranslateY:Interface", 350.0f);
-}   // namespace ns_atexit_fUIFlatModel_TranslateY
 
 // @f4 0x142bc7bf0
 namespace ns_atexit_fUIFlatModel_TranslateZ {
@@ -315,11 +307,9 @@ SettingT<INISettingCollection> fUIFlatModel_TranslateZ("fUIFlatModel_TranslateZ:
 }   // namespace ns_atexit_fUIFlatModel_TranslateZ
 
 // @f4 0x142bc7c30
-namespace ns_atexit_sFlatModelMaterial {
 // src: PC_PDB_2019 0x142a779f0: sFlatModelMaterial. One definition, two functions: its dynamic initializer 0x142a779f0 and its atexit
 // destructor 0x142bc7c30.
 SettingT<INISettingCollection> sFlatModelMaterial("sFlatModelMaterial:Interface", "Materials\\Interface\\HUDGlassFlat.BGEM");
-}   // namespace ns_atexit_sFlatModelMaterial
 
 // @f4 0x142bc7c70
 namespace ns_atexit_sFlatModelMaterial_Shadow {
@@ -329,11 +319,9 @@ SettingT<INISettingCollection> sFlatModelMaterial_Shadow("sFlatModelMaterial_Sha
 }   // namespace ns_atexit_sFlatModelMaterial_Shadow
 
 // @f4 0x142bc7cb0
-namespace ns_atexit_sFlatModelMesh {
 // src: PC_PDB_2019 0x142a77ab0: sFlatModelMesh. One definition, two functions: its dynamic initializer 0x142a77ab0 and its atexit
 // destructor 0x142bc7cb0.
 SettingT<INISettingCollection> sFlatModelMesh("sFlatModelMesh:Interface", "HUDGlassFlat");
-}   // namespace ns_atexit_sFlatModelMesh
 
 // @f4 0x142bc7cf0
 namespace ns_atexit_sFlatModelMesh_Shadow {
@@ -343,11 +331,9 @@ SettingT<INISettingCollection> sFlatModelMesh_Shadow("sFlatModelMesh_Shadow:Inte
 }   // namespace ns_atexit_sFlatModelMesh_Shadow
 
 // @f4 0x142bc7d30
-namespace ns_atexit_sFlatModelNif16x10 {
 // src: PC_PDB_2019 0x142a77b70: sFlatModelNif16x10. One definition, two functions: its dynamic initializer 0x142a77b70 and its atexit
 // destructor 0x142bc7d30.
 SettingT<INISettingCollection> sFlatModelNif16x10("sFlatModelNif16x10:Interface", "Interface/Objects/HUDGlassFlat16x10.nif");
-}   // namespace ns_atexit_sFlatModelNif16x10
 
 // @f4 0x142bc7d70
 namespace ns_atexit_sFlatModelNif {

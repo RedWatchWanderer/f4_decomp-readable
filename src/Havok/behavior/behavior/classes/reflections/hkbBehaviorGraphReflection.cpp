@@ -5,7 +5,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1418ba960
-namespace ns_finishLoadedObjecthkbBehaviorGraph {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbBehaviorGraph_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -15,7 +14,6 @@ void finishLoadedObjecthkbBehaviorGraph(void* apThis)
 	if (apThis)
 		hkbBehaviorGraph_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbBehaviorGraph
 
 // @f4 0x1418ba980
 namespace ns_cleanupLoadedObjecthkbBehaviorGraph {
@@ -35,7 +33,6 @@ void cleanupLoadedObjecthkbBehaviorGraph(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbBehaviorGraph
 
 // @f4 0x1418ba990
-namespace ns_getVtablehkbBehaviorGraph {
 void hkbBehaviorGraph_ctor_hkFinishLoadedObjectFlag(void* pObject, int flag);
 
 void* getVtablehkbBehaviorGraph()
@@ -44,10 +41,8 @@ void* getVtablehkbBehaviorGraph()
     hkbBehaviorGraph_ctor_hkFinishLoadedObjectFlag(object, 0);
     return *(void**)object;
 }
-}   // namespace ns_getVtablehkbBehaviorGraph
 
 // @f4 0x142ae24e0
-namespace ns_init_hkbBehaviorGraph_Members {
 extern uint64_t hkbBehaviorGraphVariableModeEnum;
 extern uint64_t hkbBehaviorGraph_Members_0_m_enum;
 
@@ -55,7 +50,6 @@ void init_hkbBehaviorGraph_Members()
 {
     hkbBehaviorGraph_Members_0_m_enum = hkbBehaviorGraphVariableModeEnum;
 }
-}   // namespace ns_init_hkbBehaviorGraph_Members
 
 // @f4 0x142ae24f0
 namespace ns_init_hkbBehaviorGraphClass {

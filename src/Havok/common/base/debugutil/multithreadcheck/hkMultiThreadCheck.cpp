@@ -593,7 +593,6 @@ CRITICAL_SECTION* hkCriticalSection_scalar_deleting_dtor(CRITICAL_SECTION* secti
 }   // namespace ns_hkCriticalSection_scalar_deleting_dtor
 
 // @f4 0x142ae1a20
-namespace ns_init_hkMultiThreadCheck_s_stackTracer {
 struct GlobalObject;
 extern GlobalObject hkMultiThreadCheck_s_stackTracer;
 void hkStackTracer_ctor(GlobalObject* object);
@@ -606,7 +605,6 @@ int init_hkMultiThreadCheck_s_stackTracer()
     hkStackTracer_ctor(&hkMultiThreadCheck_s_stackTracer);
     return atexit_atonexit(atexit_hkMultiThreadCheck_s_stackTracer);
 }
-}   // namespace ns_init_hkMultiThreadCheck_s_stackTracer
 
 // @f4 0x142bfca70
 namespace ns_atexit_hkMultiThreadCheck_s_stackTracer {

@@ -1087,7 +1087,6 @@ void BSPSysHavokUpdateModifier_CopyUpdateModifier(__int64 self, __int64 arMeshMo
 }   // namespace ns_BSPSysHavokUpdateModifier_CopyUpdateModifier
 
 // @f4 0x141c60e60
-namespace ns_CreateNS_BSPSysHavokUpdateModifier_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSPSysHavokUpdateModifier_CreateObject();
 
@@ -1096,7 +1095,6 @@ void CreateNS_BSPSysHavokUpdateModifier_Create(void)
     BSPSysHavokUpdateModifier_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_BSPSysHavokUpdateModifier_Create
 
 // @f4 0x141c60ea0
 namespace ns_NiPSysMeshUpdateModifier_dtor {
@@ -1315,12 +1313,10 @@ float NiParticleInfo_QAge(Self* self)
 }   // namespace ns_NiParticleInfo_QAge
 
 // @f4 0x141c610c0
-namespace ns_NiParticleInfo_QVelocity {
 void* NiParticleInfo_QVelocity(void* value)
 {
     return value;
 }
-}   // namespace ns_NiParticleInfo_QVelocity
 
 // @f4 0x141c610d0
 namespace ns_NiPointer_NiPSysRotationModifier_Release {
@@ -1381,7 +1377,6 @@ void InitializeBSPSysHavokUpdateModifierFixedString()
 }   // namespace ns_init_BSPSysHavokUpdateModifier_HavokUpdateModTagS
 
 // @f4 0x142af25f0
-namespace ns_init_BSPSysHavokUpdateModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSPSysHavokUpdateModifier_ms_RTTI;
@@ -1393,7 +1388,6 @@ void init_BSPSysHavokUpdateModifier_ms_RTTI()
 {
     NiRTTI_ctor(&BSPSysHavokUpdateModifier_ms_RTTI, "BSPSysHavokUpdateModifier", &NiPSysMeshUpdateModifier_ms_RTTI);
 }
-}   // namespace ns_init_BSPSysHavokUpdateModifier_ms_RTTI
 
 // @f4 0x142bfe280
 namespace ns_atexit_BSPSysHavokUpdateModifier_HavokUpdateModTagS {

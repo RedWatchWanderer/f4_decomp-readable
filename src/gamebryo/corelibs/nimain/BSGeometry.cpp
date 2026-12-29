@@ -14,7 +14,6 @@
 #include "fields/BSGeometry.h"
 
 // @f4 0x141bb0890
-namespace ns_BSGeometry_CopyMembers {
 // src: PC_PDB_2019 0x141bb0890 (declaration types; members are read and written at byte offsets)
 
 uint8_t* NiObject_CreateSharedClone(uint8_t*, uint8_t*);
@@ -65,7 +64,6 @@ void BSGeometry_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
     *(uint32_t *)&((fields::BSGeometry *)pkDest)->kModelBound_m_kCenter_z = *(uint32_t *)&((fields::BSGeometry *)self)->kModelBound_m_kCenter_z;
     ((float*)(pkDest + 0x12c))[0] = t7;
 }
-}   // namespace ns_BSGeometry_CopyMembers
 
 // @f4 0x141bb0980
 namespace ns_BSGeometry_LoadBinary {
@@ -426,14 +424,12 @@ uint64_t BSGeometry_SaveBinary(uint64_t self, uint64_t kStream)
 }   // namespace ns_BSGeometry_SaveBinary
 
 // @f4 0x141bb0bb0
-namespace ns_BSGeometry_IsEqual {
 class BSGeometry;
 
 bool BSGeometry_IsEqual(const BSGeometry*)
 {
     return false;
 }
-}   // namespace ns_BSGeometry_IsEqual
 
 // @f4 0x141bb0bc0
 namespace ns_BSGeometry_ctor {
@@ -1379,7 +1375,6 @@ void BSGeometry_UpdateTransforms(Object* apThis, Arg1* apArg1)
 }   // namespace ns_BSGeometry_UpdateTransforms
 
 // @f4 0x141bb1450
-namespace ns_BSGeometry_UpdateWorldData {
 uint64_t NiAVObject_UpdateWorldData();
 
 void BSGeometry_UpdateWorldData(uint64_t self)
@@ -1392,37 +1387,30 @@ void BSGeometry_UpdateWorldData(uint64_t self)
     *reinterpret_cast<uint64_t*>(value2 + 0x30) = (*reinterpret_cast<const uint64_t*>(value2 + 0x30) | 0x8000000000ULL);
     return;
 }
-}   // namespace ns_BSGeometry_UpdateWorldData
 
 // @f4 0x141bb1490
-namespace ns_BSGeometry_IsGeometry {
 class BSGeometry;
 
 BSGeometry* BSGeometry_IsGeometry(BSGeometry* self)
 {
     return self;
 }
-}   // namespace ns_BSGeometry_IsGeometry
 
 // @f4 0x141bb14a0
-namespace ns_BSGeometry_IsBSCombinedTriShape {
 class BSGeometry;
 
 int BSGeometry_IsBSCombinedTriShape(const BSGeometry*)
 {
     return 0;
 }
-}   // namespace ns_BSGeometry_IsBSCombinedTriShape
 
 // @f4 0x141bb14b0
-namespace ns_BSGeometry_IsBSMergeInstancedTriShape {
 class BSGeometry;
 
 int BSGeometry_IsBSMergeInstancedTriShape(const BSGeometry*)
 {
     return 0;
 }
-}   // namespace ns_BSGeometry_IsBSMergeInstancedTriShape
 
 // @f4 0x141bb14c0
 namespace ns_BSGeometry_SetSkinInstance {
@@ -1880,7 +1868,6 @@ void NiStreamSaveBinary<uint64_t>(NiStream& stream, uint64_t& value)
 }   // namespace ns_NiStreamSaveBinary_unsigned_int64
 
 // @f4 0x141bb1830
-namespace ns_BSGeometry_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, unsigned char);
@@ -1900,7 +1887,6 @@ void* BSGeometry_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSGeometry_scalar_deleting_dtor
 
 // @f4 0x141bb18a0
 namespace ns_BSGeometry_AttachProperty_NiAlphaProperty {
@@ -1933,14 +1919,12 @@ void BSGeometry_AttachProperty_NiAlphaProperty(Particles* particles, ParticleDat
 }   // namespace ns_BSGeometry_AttachProperty_NiAlphaProperty
 
 // @f4 0x141bb18e0
-namespace ns_BSGeometry_GetCustomIndexBuffer {
 class BSGeometry;
 
 int BSGeometry_GetCustomIndexBuffer(const BSGeometry*)
 {
     return 0;
 }
-}   // namespace ns_BSGeometry_GetCustomIndexBuffer
 
 // @f4 0x141bb18f0
 namespace ns_BSGeometry_GetRTTI {
@@ -1960,34 +1944,28 @@ const NiRTTI* BSGeometry::GetRTTI() const
 }   // namespace ns_BSGeometry_GetRTTI
 
 // @f4 0x141bb1900
-namespace ns_BSGeometry_GetRenderableTris {
 class BSGeometry;
 
 int BSGeometry_GetRenderableTris(const BSGeometry*)
 {
     return 0;
 }
-}   // namespace ns_BSGeometry_GetRenderableTris
 
 // @f4 0x141bb1910
-namespace ns_BSGeometry_GetSegmentData {
 class BSGeometry;
 
 int BSGeometry_GetSegmentData(const BSGeometry*)
 {
     return 0;
 }
-}   // namespace ns_BSGeometry_GetSegmentData
 
 // @f4 0x141bb1920
-namespace ns_BSGeometry_IsMultiIndexTriShape {
 class BSGeometry;
 
 int BSGeometry_IsMultiIndexTriShape(const BSGeometry*)
 {
     return 0;
 }
-}   // namespace ns_BSGeometry_IsMultiIndexTriShape
 
 // @f4 0x141bb1930
 namespace ns_NiAVObject_QHasPropController {
@@ -2005,7 +1983,6 @@ uint64_t get_packed_flag_bit46(const FlagHolder* holder)
 }   // namespace ns_NiAVObject_QHasPropController
 
 // @f4 0x141bb1940
-namespace ns_BSShaderProperty_SetFlagNoRenderPassClear {
 // name: set/clear bit at +0x30
 
 // src: reasoned name (sets or clears one bit of a 64-bit flag word at offset 0x30)
@@ -2018,10 +1995,8 @@ void SetFlagBit64(void* object, uint32_t bit, bool set)
         *(uint64_t*)((char*)object + 0x30) &= ~mask;
     }
 }
-}   // namespace ns_BSShaderProperty_SetFlagNoRenderPassClear
 
 // @f4 0x141bb1960
-namespace ns_NiAVObject_SetHasPropController {
 uint64_t NiAVObject_SetHasPropController(uint64_t self, uint64_t abCtrlr)
 {
     if (!(static_cast<uint8_t>(abCtrlr) == 0)) {
@@ -2031,16 +2006,13 @@ uint64_t NiAVObject_SetHasPropController(uint64_t self, uint64_t abCtrlr)
     *reinterpret_cast<uint64_t*>(self + 0x108) = (*reinterpret_cast<const uint64_t*>(self + 0x108) & 0xffffbfffffffffffULL);
     return 0xffffbfffffffffffULL;
 }
-}   // namespace ns_NiAVObject_SetHasPropController
 
 // @f4 0x141bb1990
-namespace ns_BSGeometry_SetSegmentData {
 class BSGeometry;
 
 void BSGeometry_SetSegmentData(BSGeometry*)
 {
 }
-}   // namespace ns_BSGeometry_SetSegmentData
 
 // @f4 0x141bb19a0
 namespace ns_NiBound_Update_BSGeometry {
@@ -2084,7 +2056,6 @@ void NiBound::Update(const NiBound& bound, const NiTransform& xform)
 }   // namespace ns_NiBound_Update_BSGeometry
 
 // @f4 0x142aef0d0
-namespace ns_init_BSGeometry_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSGeometry_ms_RTTI;
@@ -2096,4 +2067,3 @@ void init_BSGeometry_ms_RTTI()
 {
     NiRTTI_ctor(&BSGeometry_ms_RTTI, "BSGeometry", &NiAVObject_ms_RTTI);
 }
-}   // namespace ns_init_BSGeometry_ms_RTTI

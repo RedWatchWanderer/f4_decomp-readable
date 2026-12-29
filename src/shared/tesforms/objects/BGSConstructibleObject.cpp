@@ -3297,7 +3297,6 @@ void* ConcreteObjectFormFactory_BGSConstructibleObject_143_63_1_GetObjectName(Un
 }   // namespace ns_ConcreteObjectFormFactory_BGSConstructibleObject_143_63_1_GetObjectName
 
 // @f4 0x1402ea3c0
-namespace ns_ConcreteObjectFormFactory_BGSConstructibleObject_143_63_1_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -3306,7 +3305,6 @@ OBJECT_TYPE GetBGSConstructibleObjectFactoryObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x3f);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSConstructibleObject_143_63_1_GetObjectType
 
 // @f4 0x1402ea3d0
 namespace ns_BSTScatterTableDefaultHashPolicy_BGSConstructibleObject_Hash {
@@ -3744,7 +3742,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSConstructibleObject(
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSConstructibleObject
 
 // @f4 0x1429c1380
-namespace ns_init_Movement_Constants_fSmallAngleS_BGSConstructibleObject {
 extern float DEG_1_BGSConstructibleObject;
 extern float fSmallAngleS_BGSConstructibleObject;
 
@@ -3752,7 +3749,6 @@ void init_Movement_Constants_fSmallAngleS_BGSConstructibleObject()
 {
     fSmallAngleS_BGSConstructibleObject = DEG_1_BGSConstructibleObject;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSConstructibleObject
 
 // @f4 0x1429c13a0
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSConstructibleObject {

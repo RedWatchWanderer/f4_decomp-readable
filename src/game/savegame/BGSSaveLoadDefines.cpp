@@ -51,7 +51,6 @@ void LoadGameDataFromFileFunction(void)
 }   // namespace ns_LoadGameDataFromFileFunction
 
 // @f4 0x140cd9e20
-namespace ns_GetSizeTypeForSize {
 // Returns 0 when the value fits in 8 bits, 1 when it fits in 16 bits, and 2 otherwise.  src: reasoned name
 int GetUnsignedWidthClass(unsigned int value)
 {
@@ -60,7 +59,6 @@ int GetUnsignedWidthClass(unsigned int value)
     }
     return value > 0xFFFF ? 2 : 1;
 }
-}   // namespace ns_GetSizeTypeForSize
 
 // @f4 0x140cd9e40
 namespace ns_GetSizeTypeSize {
@@ -119,7 +117,6 @@ void SaveGameSizeToBuffer(void* destination, uint32_t value, int32_t sizeCode)
 }   // namespace ns_SaveGameSizeToBuffer
 
 // @f4 0x140cd9ef0
-namespace ns_LoadGameSizeFromFile {
 extern "C" void BGSSaveLoadFile_Read(void* self, void* out, uint32_t size);
 
 extern "C" uint32_t LoadGameSizeFromFile(void* self, uint32_t* out, uint32_t type)
@@ -144,7 +141,6 @@ extern "C" uint32_t LoadGameSizeFromFile(void* self, uint32_t* out, uint32_t typ
         return 0;
     }
 }
-}   // namespace ns_LoadGameSizeFromFile
 
 // @f4 0x140cd9f80
 namespace ns_LoadGameSizeFromBuffer {
@@ -215,7 +211,6 @@ void SaveVariableSizedValueToBuffer(void* out, uint32_t value)
 }   // namespace ns_SaveVariableSizedValueToBuffer
 
 // @f4 0x140cda040
-namespace ns_LoadVariableSizedValueFromBuffer {
 // src: PC_PDB_2019 0x140cda040
 unsigned int LoadVariableSizedValueFromBuffer(char* apBuffer, unsigned int& ariVariableValue)
 {
@@ -251,7 +246,6 @@ unsigned int LoadVariableSizedValueFromBuffer(char* apBuffer, unsigned int& ariV
 
     return bytesRead;
 }
-}   // namespace ns_LoadVariableSizedValueFromBuffer
 
 // @f4 0x140cda090
 namespace ns_SaveGameStringToFile {
@@ -342,7 +336,6 @@ bool BGSSaveLoadDefines_lambda_4888e1e8_operator_call(void*, void** handle)
 }   // namespace ns_BGSSaveLoadDefines_lambda_4888e1e8_operator_call
 
 // @f4 0x140cda2c0
-namespace ns_BGSSaveLoadDefines_lambda_4888e1e8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -351,7 +344,6 @@ bool BGSSaveLoadDefines_lambda_4888e1e8_helper_func_cdecl(void* apArg)
 	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_BGSSaveLoadDefines_lambda_4888e1e8_helper_func_cdecl
 
 // @f4 0x142a9c320
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadDefines {
@@ -390,13 +382,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadDefin
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadDefines
 
 // @f4 0x142bd7ed0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadDefines {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadDefines()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadDefines
 
 // @f4 0x142bd7ee0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadDefines {

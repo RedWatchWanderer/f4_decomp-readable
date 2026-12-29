@@ -59,13 +59,11 @@ Object* BGSColorForm_ctor(Object* apThis)
 }   // namespace ns_BGSColorForm_ctor
 
 // @f4 0x1404a8810
-namespace ns_BGSColorForm_InitializeData {
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFields30And40(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 48) = 0;
     *reinterpret_cast<uint32_t*>(fields + 64) = 0;
 }
-}   // namespace ns_BGSColorForm_InitializeData
 
 // @f4 0x1404a8820
 namespace ns_BGSColorForm_ClearData {
@@ -91,7 +89,6 @@ void BGSColorForm_ClearData(Object* apThis)
 }   // namespace ns_BGSColorForm_ClearData
 
 // @f4 0x1404a8840
-namespace ns_BGSColorForm_InitItemImpl {
 extern "C" void TESCondition_InitItem(void* self, void* arg);
 extern "C" void TESForm_SetInitialized(void* self, uint8_t flag);
 
@@ -106,7 +103,6 @@ extern "C" void BGSColorForm_InitItemImpl(void* self)
     TESCondition_InitItem(p + 0x38, self);
     TESForm_SetInitialized(self, 1);
 }
-}   // namespace ns_BGSColorForm_InitItemImpl
 
 // @f4 0x1404a8880
 namespace ns_BGSColorForm_Load {
@@ -635,7 +631,6 @@ TESForm* ConcreteFormFactory<BGSColorForm, 137>::Create()
 }   // namespace ns_ConcreteFormFactory_BGSColorForm_137_Create
 
 // @f4 0x1404a8dd0
-namespace ns_ConcreteFormFactory_BGSColorForm_137_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -644,7 +639,6 @@ ENUM_FORM_ID GetBGSColorFormFactoryFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x89);
 }
-}   // namespace ns_ConcreteFormFactory_BGSColorForm_137_GetFormID
 
 // @f4 0x1404a8de0
 namespace ns_ConcreteFormFactory_BGSColorForm_137_GetFormName {
@@ -659,7 +653,6 @@ void* ConcreteFormFactory_BGSColorForm_137_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_BGSColorForm_137_GetFormName
 
 // @f4 0x1404a8df0
-namespace ns_ConcreteObjectFormFactory_BGSColorForm_137_101_4_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -668,7 +661,6 @@ OBJECT_CATEGORY_TYPE GetBGSColorFormFactoryObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSColorForm_137_101_4_GetObjectCategory
 
 // @f4 0x1404a8e00
 namespace ns_ConcreteObjectFormFactory_BGSColorForm_137_101_4_GetObjectName {
@@ -696,7 +688,6 @@ int Obj::ConcreteObjectFormFactory_BGSColorForm_137_101_4_GetObjectType()
 }   // namespace ns_ConcreteObjectFormFactory_BGSColorForm_137_101_4_GetObjectType
 
 // @f4 0x1429cfc10
-namespace ns_init_sColorFormFactory {
 extern void* sColorFormFactory;
 extern void* ConcreteObjectFormFactory_BGSColorForm_137_101_4_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -709,4 +700,3 @@ void init_sColorFormFactory()
 	sColorFormFactory = ConcreteObjectFormFactory_BGSColorForm_137_101_4_vftable;
 	atexit_atonexit(atexit_sColorFormFactory);
 }
-}   // namespace ns_init_sColorFormFactory

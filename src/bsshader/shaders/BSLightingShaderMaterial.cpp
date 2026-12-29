@@ -702,7 +702,6 @@ void BSLightingShaderMaterialBase_DoReceiveValuesFromRootMaterial(BSLightingShad
 }   // namespace ns_BSLightingShaderMaterialBase_DoReceiveValuesFromRootMaterial
 
 // @f4 0x1428272d0
-namespace ns_BSLightingShaderMaterialBase_DoIsCopy {
 void BSLightingShaderMaterialBase_IsBaseCopy();
 
 void BSLightingShaderMaterialBase_DoIsCopy(void)
@@ -710,7 +709,6 @@ void BSLightingShaderMaterialBase_DoIsCopy(void)
     BSLightingShaderMaterialBase_IsBaseCopy();
     return;
 }
-}   // namespace ns_BSLightingShaderMaterialBase_DoIsCopy
 
 // @f4 0x142827390
 namespace ns_BSLightingShaderMaterial_GetFeature {
@@ -3430,9 +3428,7 @@ uint32_t GetTextures(BSLightingShaderMaterialGlowmap* material, NiSourceTexture*
 }   // namespace ns_BSLightingShaderMaterialGlowmap_GetTextures
 
 // @f4 0x1428284e0
-namespace ns_BSLightingShaderMaterialGlowmap_GetFeature {
 int BSLightingShaderMaterialGlowmap_GetFeature(void* self) { return 2; }
-}   // namespace ns_BSLightingShaderMaterialGlowmap_GetFeature
 
 // @f4 0x1428284f0
 namespace ns_BSLightingShaderMaterialGlowmap_OnLoadTextureSet {
@@ -7253,7 +7249,6 @@ int BSLightingShaderMaterialFace_GetFeature(void* self) { return 4; }
 }   // namespace ns_BSLightingShaderMaterialFace_GetFeature
 
 // @f4 0x1428295c0
-namespace ns_BSLightingShaderMaterialFace_OnPrefetchTextures {
 extern char ctextures_BSLightingShaderMaterial_6[];
 void* BSTextureSet_AttemptPrefetch(void* a, void* b, void* table, uint32_t count, uint32_t flags);
 
@@ -7262,7 +7257,6 @@ void* BSLightingShaderMaterialFace_OnPrefetchTextures(void* unused1, void* b, vo
 {
     return BSTextureSet_AttemptPrefetch(a, b, ctextures_BSLightingShaderMaterial_6, 6, 0);
 }
-}   // namespace ns_BSLightingShaderMaterialFace_OnPrefetchTextures
 
 // @f4 0x1428295f0
 namespace ns_BSLightingShaderMaterialFace_OnLoadTextureSet {
@@ -8986,9 +8980,7 @@ uint32_t BSLightingShaderMaterialSnow_ComputeCRC32(Object* object)
 }   // namespace ns_BSLightingShaderMaterialSnow_ComputeCRC32
 
 // @f4 0x14282aa90
-namespace ns_BSLightingShaderMaterialSnow_GetFeature {
 int BSLightingShaderMaterialSnow_GetFeature(void* self) { return 14; }
-}   // namespace ns_BSLightingShaderMaterialSnow_GetFeature
 
 // @f4 0x14282aaa0
 namespace ns_BSLightingShaderMaterialSnow_SaveBinary {
@@ -10048,7 +10040,6 @@ bool BSLightingShaderMaterial_lambda_fc2d4788_helper_func_cdecl(void* apArg)
 }   // namespace ns_BSLightingShaderMaterial_lambda_fc2d4788_helper_func_cdecl
 
 // @f4 0x14282b510
-namespace ns_BSLightingShaderMaterial_lambda_f5c70060_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* manager, void* const& item);
@@ -10059,7 +10050,6 @@ bool BSLightingShaderMaterial_lambda_f5c70060_operator_call(void* context, void*
     BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, item);
     return true;
 }
-}   // namespace ns_BSLightingShaderMaterial_lambda_f5c70060_operator_call
 
 // @f4 0x14282b530
 namespace ns_BSLightingShaderMaterial_lambda_f5c70060_helper_func_cdecl {
@@ -10155,7 +10145,6 @@ uint32_t BSCRC32_CRC_BSLightingShaderMaterialMultiLayerParallax_20(const void* o
 }   // namespace ns_BSCRC32_CRC_BSLightingShaderMaterialMultiLayerParallax_20
 
 // @f4 0x14282b680
-namespace ns_BSCRC32_CRC_BSLightingShaderMaterialParallaxOcc_bool {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -10167,7 +10156,6 @@ uint32_t BSCRC32_CRC_BSLightingShaderMaterialParallaxOcc_bool(uint64_t* value, u
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BSLightingShaderMaterialParallaxOcc_bool
 
 // @f4 0x14282b6a0
 namespace ns_BSCRC32_CRC_BSLightingShaderMaterialParallaxOcc_8 {
@@ -10470,7 +10458,6 @@ void* BSLightingShaderMaterialDismemberment_scalar_deleting_dtor(ShaderMaterial*
 }   // namespace ns_BSLightingShaderMaterialDismemberment_scalar_deleting_dtor
 
 // @f4 0x14282b9d0
-namespace ns_BSLightingShaderMaterialEnvmap_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -10490,7 +10477,6 @@ void* BSLightingShaderMaterialEnvmap_scalar_deleting_dtor(void* apArg1, int apAr
     }
     return apArg1;
 }
-}   // namespace ns_BSLightingShaderMaterialEnvmap_scalar_deleting_dtor
 
 // @f4 0x14282ba30
 namespace ns_BSLightingShaderMaterialEye_scalar_deleting_dtor {
@@ -11096,7 +11082,6 @@ void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(uint64_t self, uin
 }   // namespace ns_BSLightingShaderMaterialBase_LoadBaseTextures_BSResource
 
 // @f4 0x14282c1d0
-namespace ns_BSLightingShaderMaterialBase_PrefetchBaseTextures {
 extern char BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures[];
 void* BSTextureSet_AttemptPrefetch(void* a, void* b, void* table, uint32_t count, uint32_t flags);
 
@@ -11105,7 +11090,6 @@ void* BSLightingShaderMaterialBase_PrefetchBaseTextures(void* unused1, void* b, 
 {
     return BSTextureSet_AttemptPrefetch(a, b, BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures, 5, 0);
 }
-}   // namespace ns_BSLightingShaderMaterialBase_PrefetchBaseTextures
 
 // @f4 0x142b4b880
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSLightingShaderMaterial {

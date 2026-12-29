@@ -90,7 +90,6 @@ void ReverseByteOrderOf3Dwords(uint8_t* bytes) {
 }   // namespace ns_BSSystemMonitorMessageRequestScreenShot_DoEndianConvert
 
 // @f4 0x14292a3a0
-namespace ns_BSSystemMonitorMessageReplyFPS_DoEndianConvert {
 // src: REASONED reverses the byte order of each selected 32-bit word in place.
 void ReverseByteOrderOf4Dwords(uint8_t* bytes) {
     std::swap(bytes[0], bytes[3]);
@@ -102,7 +101,6 @@ void ReverseByteOrderOf4Dwords(uint8_t* bytes) {
     std::swap(bytes[12], bytes[15]);
     std::swap(bytes[13], bytes[14]);
 }
-}   // namespace ns_BSSystemMonitorMessageReplyFPS_DoEndianConvert
 
 // @f4 0x14292a430
 namespace ns_BSSystemMonitorMessageReplyMemoryStats_DoEndianConvert {
@@ -204,7 +202,6 @@ void ReverseByteOrderOf4Dwords(uint8_t* bytes) {
 }   // namespace ns_BSSystemMonitorMessageVRAMFree_DoEndianConvert
 
 // @f4 0x14292a760
-namespace ns_BSSystemMonitorMessageVRAMWrite_DoEndianConvert {
 // src: REASONED reverses the byte order of each selected 32-bit word in place.
 void ReverseByteOrderOf5Dwords(uint8_t* bytes) {
     std::swap(bytes[0], bytes[3]);
@@ -218,7 +215,6 @@ void ReverseByteOrderOf5Dwords(uint8_t* bytes) {
     std::swap(bytes[16], bytes[19]);
     std::swap(bytes[17], bytes[18]);
 }
-}   // namespace ns_BSSystemMonitorMessageVRAMWrite_DoEndianConvert
 
 // @f4 0x14292a820
 namespace ns_BSSystemMonitorMessageVRAMDefragment_DoEndianConvert {
@@ -307,7 +303,6 @@ void ReverseByteOrderOf3Dwords(uint8_t* bytes) {
 }   // namespace ns_BSSystemMonitorMessageRequestMemoryCapture_DoEndianConvert
 
 // @f4 0x14292ad00
-namespace ns_BSSystemMonitorMessageMemoryCaptureBegin_DoEndianConvert {
 static inline void SwapBytes(uint8_t* a, uint8_t* b)
 {
     uint8_t temp = *a;
@@ -330,7 +325,6 @@ void BSSystemMonitorMessageMemoryCaptureBegin_DoEndianConvert(uint8_t* data)
     SwapBytes(&data[32], &data[35]);
     SwapBytes(&data[33], &data[34]);
 }
-}   // namespace ns_BSSystemMonitorMessageMemoryCaptureBegin_DoEndianConvert
 
 // @f4 0x14292ade0
 namespace ns_BSSystemMonitorMessageMemoryCaptureContainer_DoEndianConvert {
@@ -934,7 +928,6 @@ inline void swapByte(char& a,char& b){char hi=b;char lo=a;a=hi;b=lo;} void Swap3
 }   // namespace ns_Swap32
 
 // @f4 0x14292b820
-namespace ns_Swap64 {
 // Reverses the eight bytes of the buffer in place.
 void Swap64(uint8_t* a)
 {
@@ -943,4 +936,3 @@ void Swap64(uint8_t* a)
     std::swap(a[2], a[5]);
     std::swap(a[3], a[4]);
 }
-}   // namespace ns_Swap64

@@ -4456,7 +4456,6 @@ void hknpClosestPointFuncs_compoundVsShape_bhkCharacterController(hknpCollisionQ
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_bhkCharacterController
 
 // @f4 0x141d9edc0
-namespace ns_hknpClosestPointFuncs_compoundVsCompound_bhkCharacterController {
 void hknpClosestPointFuncs_getClosestPointsFlipped_bhkCharacterController(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_bhkCharacterController(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -4467,7 +4466,6 @@ void hknpClosestPointFuncs_compoundVsCompound_bhkCharacterController(void* objec
     else
         hknpClosestPointFuncs_compoundVsShape_bhkCharacterController(object, source, count, context, value, index, flags, mode, data);
 }
-}   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_bhkCharacterController
 
 // @f4 0x141d9ee30
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -7520,7 +7518,6 @@ BSVisit::BSVisitControl FindCharacterWorldObjFunctor::operator()(bhkNPCollisionO
 }   // namespace ns_FindCharacterWorldObjFunctor_operator_call
 
 // @f4 0x141da29f0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_DamageImpactData {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -7539,7 +7536,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_DamageImpactData(OwnedObject* ob
     }
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_DamageImpactData
 
 // @f4 0x141da2a40
 namespace ns_DamageImpactData_scalar_deleting_dtor {
@@ -9620,11 +9616,9 @@ void* NiPointer_bhkNPCollisionObject_getPtr::getPtr() const
 }   // namespace ns_NiPointer_bhkNPCollisionObject_getPtr
 
 // @f4 0x141da5530
-namespace ns_hknpCharacterState_leaveState {
 // Empty stub: returns immediately without touching any state.
 void hknpCharacterState_leaveState() {
 }
-}   // namespace ns_hknpCharacterState_leaveState
 
 // @f4 0x141da5540
 namespace ns_hkArray_hknpBSMaterial_hkContainerHeapAllocator_pushBack {

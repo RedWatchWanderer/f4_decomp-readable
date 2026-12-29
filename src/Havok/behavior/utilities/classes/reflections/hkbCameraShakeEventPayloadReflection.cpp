@@ -42,14 +42,12 @@ void cleanupLoadedObjecthkbCameraShakeEventPayload(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbCameraShakeEventPayload
 
 // @f4 0x141dedce0
-namespace ns_getVtablehkbCameraShakeEventPayload {
 extern unsigned char hkbCameraShakeEventPayload_vftable[];
 
 void* getVtablehkbCameraShakeEventPayload()
 {
     return hkbCameraShakeEventPayload_vftable;
 }
-}   // namespace ns_getVtablehkbCameraShakeEventPayload
 
 // @f4 0x141dedcf0
 namespace ns_hkbCameraShakeEventPayload_ctor {
@@ -148,7 +146,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbCameraShakeEventPayload_scalar_deleting_dtor
 
 // @f4 0x142b03c70
-namespace ns_init_hkbCameraShakeEventPayloadClass {
 extern char hkbCameraShakeEventPayloadClass;
 extern char hkbEventPayloadClass;
 extern char hkbCameraShakeEventPayloadClass_Members;
@@ -165,7 +162,6 @@ void init_hkbCameraShakeEventPayloadClass()
                   &hkbCameraShakeEventPayloadClass_Members, 2,
                   &hkbCameraShakeEventPayload_Default, 0, 0, 0);
 }
-}   // namespace ns_init_hkbCameraShakeEventPayloadClass
 
 // @f4 0x142b03ce0
 namespace ns_init_hkbCameraShakeEventPayloadTypeInfo {

@@ -209,7 +209,6 @@ void* DeletehclBoneSpaceSkinPNOperator(void* object, uint32_t flags) {
 }   // namespace ns_hclBoneSpaceSkinPNOperator_scalar_deleting_dtor
 
 // @f4 0x142b0b720
-namespace ns_init_hclBoneSpaceSkinPNOperatorClass {
 extern unsigned char hclBoneSpaceSkinPNOperatorClass_Members[];
 extern unsigned char hclBoneSpaceSkinOperatorClass[];
 extern unsigned char hclBoneSpaceSkinPNOperatorClass[];
@@ -220,10 +219,8 @@ void init_hclBoneSpaceSkinPNOperatorClass()
 {
     hkClass_ctor(hclBoneSpaceSkinPNOperatorClass, "hclBoneSpaceSkinPNOperator", hclBoneSpaceSkinOperatorClass, 176, 0, 0, 0, 0, hclBoneSpaceSkinPNOperatorClass_Members, 2, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hclBoneSpaceSkinPNOperatorClass
 
 // @f4 0x142b0b790
-namespace ns_init_hclBoneSpaceSkinPNOperatorTypeInfo {
 extern const void* hclBoneSpaceSkinPNOperatorTypeInfo;
 extern const void* hclBoneSpaceSkinPNOperatorTypeInfo_m_scopedName;
 extern void (*hclBoneSpaceSkinPNOperatorTypeInfo_m_finishLoadedObjectFunction)();
@@ -246,4 +243,3 @@ void init_hclBoneSpaceSkinPNOperatorTypeInfo()
 	hclBoneSpaceSkinPNOperatorTypeInfo_m_vtable = pResult;
 	hclBoneSpaceSkinPNOperatorTypeInfo_m_size = 0xb0;
 }
-}   // namespace ns_init_hclBoneSpaceSkinPNOperatorTypeInfo

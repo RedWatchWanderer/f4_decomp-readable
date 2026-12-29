@@ -272,12 +272,10 @@ void hkaMirroredSkeleton_setPartitionPairMap(Holder* holder, int index, int coun
 }   // namespace ns_hkaMirroredSkeleton_setPartitionPairMap
 
 // @f4 0x141987640
-namespace ns_hkaMirroredSkeleton_getPartitionPair {
 // src: PC_PDB_2019 0x141987640
 unsigned int hkaMirroredSkeleton_getPartitionPair(void* self, short index) {
     if (index < 0) return 0xFFFFFFFF; unsigned short* table = *(unsigned short* *)&((fields::hkaMirroredSkeleton *)self)->m_partitionPairMap; return table[index];
 }
-}   // namespace ns_hkaMirroredSkeleton_getPartitionPair
 
 // @f4 0x141987660
 namespace ns_hkaMirroredSkeleton_setBonePair {
@@ -745,7 +743,6 @@ void* hkaAnimation_DataChunk_getPtr_hkaMirroredSkeleton::getPtr() const
 }   // namespace ns_hkaAnimation_DataChunk_getPtr_hkaMirroredSkeleton
 
 // @f4 0x1419881f0
-namespace ns_hkAlignedAllocate_short {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
 void hkMemoryRouter_alignedAlloc(void* target, int index, int value);
@@ -755,7 +752,6 @@ void hkAlignedAllocate_short(int value, int index)
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryRouter_alignedAlloc(*(void**)((char*)tls + 0x58), index * 2, value);
 }
-}   // namespace ns_hkAlignedAllocate_short
 
 // @f4 0x141988230
 namespace ns_hkAlignedAllocate_hkQuaternionf {
@@ -956,7 +952,6 @@ hkaPose::hkaPose(const hkaSkeleton* skeleton) : m_skeleton(skeleton), m_modelInS
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x1419885c0
-namespace ns_hkaMirroredSkeleton_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -970,7 +965,6 @@ void hkaMirroredSkeleton_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkaMirroredSkeleton_operator_delete
 
 // @f4 0x141988610
 namespace ns_hkaMirroredSkeleton_scalar_deleting_dtor {

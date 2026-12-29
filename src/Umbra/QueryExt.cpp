@@ -13,7 +13,6 @@
 #include "NiPoint3.h"
 
 // @f4 0x1428a8310
-namespace ns_Umbra_QueryExt_ctor_Tome {
 void Umbra_Query_ctor_Tome(void* apThis);
 
 void* Umbra_QueryExt_ctor_Tome(void* apThis)
@@ -21,10 +20,8 @@ void* Umbra_QueryExt_ctor_Tome(void* apThis)
 	Umbra_Query_ctor_Tome(apThis);
 	return apThis;
 }
-}   // namespace ns_Umbra_QueryExt_ctor_Tome
 
 // @f4 0x1428a8330
-namespace ns_Umbra_QueryExt_ctor_TomeCollection {
 void Umbra_Query_init_TomeCollection(void* apThis);
 
 void* Umbra_QueryExt_ctor_TomeCollection(void* apThis)
@@ -32,10 +29,8 @@ void* Umbra_QueryExt_ctor_TomeCollection(void* apThis)
 	Umbra_Query_init_TomeCollection(apThis);
 	return apThis;
 }
-}   // namespace ns_Umbra_QueryExt_ctor_TomeCollection
 
 // @f4 0x1428a8350
-namespace ns_Umbra_QueryExt_ctor {
 void Umbra_Query_ctor(void* apThis);
 
 void* Umbra_QueryExt_ctor(void* apThis)
@@ -43,7 +38,6 @@ void* Umbra_QueryExt_ctor(void* apThis)
 	Umbra_Query_ctor(apThis);
 	return apThis;
 }
-}   // namespace ns_Umbra_QueryExt_ctor
 
 // @f4 0x1428aa810
 namespace ns_Umbra_QueryExt_buildMaskShadowCuller {
@@ -1496,7 +1490,6 @@ S32 Umbra_QueryExt_queryShortestPath(void* ext, U32 flags, Umbra::Path* path, co
 }   // namespace ns_Umbra_QueryExt_queryShortestPath
 
 // @f4 0x1428b8a30
-namespace ns_Umbra_QueryExt_setWorkMem {
 struct Object;
 void Umbra_QueryState_setWorkMem(Object* object, char* buffer, size_t size);
 
@@ -1515,4 +1508,3 @@ int Umbra_QueryExt_setWorkMem(char* storage, char* buffer, size_t size)
     Umbra_QueryState_setWorkMem(object, buffer, size);
     return 0;
 }
-}   // namespace ns_Umbra_QueryExt_setWorkMem

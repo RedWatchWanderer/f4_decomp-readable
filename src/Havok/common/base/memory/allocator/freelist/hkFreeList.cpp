@@ -768,7 +768,6 @@ void* hkFreeList::addSpace()
 }   // namespace ns_hkFreeList_addSpace
 
 // @f4 0x1419e9630
-namespace ns_hkFreeList_calcNumFreeElements {
 int64_t hkFreeList_calcNumFreeElements(uint64_t *self)
 {
   uint64_t *value1;
@@ -786,7 +785,6 @@ int64_t hkFreeList_calcNumFreeElements(uint64_t *self)
   }
   return value2;
 }
-}   // namespace ns_hkFreeList_calcNumFreeElements
 
 // @f4 0x1419e9690
 namespace ns_hkFreeList_calcTotalNumElements {
@@ -1349,7 +1347,6 @@ void hkAlgorithm_sortList_hkFreeList_Block(void)
 }   // namespace ns_hkAlgorithm_sortList_hkFreeList_Block
 
 // @f4 0x1419ea040
-namespace ns_hkAlgorithm_sortList_hkFreeList_Element {
 void hkAlgorithm_sortList();
 
 void hkAlgorithm_sortList_hkFreeList_Element(void)
@@ -1357,7 +1354,6 @@ void hkAlgorithm_sortList_hkFreeList_Element(void)
     hkAlgorithm_sortList();
     return;
 }
-}   // namespace ns_hkAlgorithm_sortList_hkFreeList_Element
 
 // @f4 0x1419ea050
 namespace ns_hkEnum_hkMemorySnapshot_StatusBits_signed_char_ctor {

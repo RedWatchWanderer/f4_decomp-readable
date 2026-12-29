@@ -207,12 +207,10 @@ NodeVisualizer::NodeVisualizer(QueryContext* context, const Umbra::ImpTile* tile
 }   // namespace ns_CellVisualizer_ctor
 
 // @f4 0x142902bf0
-namespace ns_CellVisualizer_dtor {
 // Does nothing (an empty override or callback).
 void CellVisualizer_dtor()
 {
 }
-}   // namespace ns_CellVisualizer_dtor
 
 // @f4 0x1429035b0
 namespace ns_CellVisualizer_containsCellRecursive {
@@ -389,13 +387,11 @@ void Holder::MultiPointTraverse_initialNode(void* a_argument)
 }   // namespace ns_MultiPointTraverse_initialNode
 
 // @f4 0x142905810
-namespace ns_TestBit {
 // True when bit index is set in the bit array.
 bool TestBit(const uint32_t* bits, int32_t index)
 {
     return (bits[index >> 5] & (1 << (index & 0x1F))) != 0;
 }
-}   // namespace ns_TestBit
 
 // @f4 0x142906d60
 namespace f4m_142906d60 {
@@ -498,7 +494,6 @@ bool Umbra_QueryContext_isGateOpen_caller(void* a, IndexedTable* b, uint32_t* c,
 }   // namespace ns_Umbra_QueryContext_isGateOpen_caller
 
 // @f4 0x14290a030
-namespace ns_ReadBitsPortalRay {
 // The count bits starting at bit index of the word array (the field may span two words).
 uint32_t ReadBitsPortalRay(const uint32_t* words, int index, uint32_t count)
 {
@@ -506,7 +501,6 @@ uint32_t ReadBitsPortalRay(const uint32_t* words, int index, uint32_t count)
     uint32_t shift = index & 0x1F;
     return ((~((1 << (0x1F - shift)) - 1) & (words[word + 1] << (0x20 - shift))) | (words[word] >> shift)) & ((1 << count) - 1);
 }
-}   // namespace ns_ReadBitsPortalRay
 
 // @f4 0x14290bc10
 namespace ns_Umbra_QueryContext_getGateCost_caller {
@@ -566,13 +560,11 @@ bool Umbra_QueryContext_getGateCost_caller(State90bc10* actor, const FlagData90b
 }   // namespace ns_Umbra_QueryContext_getGateCost_caller
 
 // @f4 0x14290f550
-namespace ns_SetBit {
 // Sets bit index in the bit array.
 void SetBit(uint32_t* bits, int32_t index)
 {
     bits[index >> 5] |= 1 << (index & 0x1F);
 }
-}   // namespace ns_SetBit
 
 // @f4 0x14290f570
 namespace ns_Umbra_DepthFirstRegionFinder_execute_helper_2 {
@@ -720,7 +712,6 @@ float Umbra_DepthFirstRegionFinder_execute_helper_2(const TrianglePoint& point, 
 }   // namespace ns_Umbra_DepthFirstRegionFinder_execute_helper_2
 
 // @f4 0x14290fb80
-namespace ns_ReadBitsPathFinder {
 // The count bits starting at bit index of the word array (the field may span two words).
 uint32_t ReadBitsPathFinder(const uint32_t* words, int index, uint32_t count)
 {
@@ -728,35 +719,28 @@ uint32_t ReadBitsPathFinder(const uint32_t* words, int index, uint32_t count)
     uint32_t shift = index & 0x1F;
     return ((~((1 << (0x1F - shift)) - 1) & (words[word + 1] << (0x20 - shift))) | (words[word] >> shift)) & ((1 << count) - 1);
 }
-}   // namespace ns_ReadBitsPathFinder
 
 // @f4 0x142911ca0
-namespace ns_ClearBit {
 void ClearBit(uint32_t* bits, int index)
 {
     bits[index >> 5] &= ~(1u << (index & 31));
 }
-}   // namespace ns_ClearBit
 
 // @f4 0x142911cc0
-namespace ns_MaxLanesOfTwoDepth {
 // The maximum of the x and y components of two vectors, in the low lane.
 __m128 MaxLanesOfTwoDepth(const __m128* a, const __m128* b)
 {
     __m128 v = _mm_max_ps(_mm_unpacklo_ps(*a, *b), _mm_unpackhi_ps(*a, *b));
     return _mm_max_ps(v, _mm_movehl_ps(v, v));
 }
-}   // namespace ns_MaxLanesOfTwoDepth
 
 // @f4 0x142911d60
-namespace ns_MinLanesOfTwoDepth {
 // The minimum of the x and y components of two vectors, in the low lane.
 __m128 MinLanesOfTwoDepth(const __m128* a, const __m128* b)
 {
     __m128 v = _mm_min_ps(_mm_unpacklo_ps(*a, *b), _mm_unpackhi_ps(*a, *b));
     return _mm_min_ps(v, _mm_movehl_ps(v, v));
 }
-}   // namespace ns_MinLanesOfTwoDepth
 
 // @f4 0x142911d80
 namespace f4m_142911d80 {
@@ -780,7 +764,6 @@ __m128 CalcPairMinMax(const __m128* a, const __m128* b, const __m128* c, const _
 }   // namespace f4m_142911d80
 
 // @f4 0x1429187e0
-namespace ns_ReadBitsLittleEndian {
 // Reads count bits starting at bit position pos from a little-endian array of 32-bit words.
 uint32_t ReadBitsLittleEndian(const uint32_t* words, int pos, uint32_t count)
 {
@@ -791,10 +774,8 @@ uint32_t ReadBitsLittleEndian(const uint32_t* words, int pos, uint32_t count)
     uint32_t highMask = ~((1u << (31 - shift)) - 1);
     return ((high & highMask) | low) & ((1u << count) - 1);
 }
-}   // namespace ns_ReadBitsLittleEndian
 
 // @f4 0x14291b390
-namespace ns_BSUtilityShaderVertexConstants_GetSize {
 // Maps a small code (0 to 13) to a count: 4 for code 0, 2 for code 13, 1 for codes 2 and 5 to 9, 11 and 12, 0 for the rest.
 uint32_t BSUtilityShaderVertexConstants_GetSize(uint32_t a_code)
 {
@@ -817,10 +798,8 @@ uint32_t BSUtilityShaderVertexConstants_GetSize(uint32_t a_code)
 	}
 	return 0;
 }
-}   // namespace ns_BSUtilityShaderVertexConstants_GetSize
 
 // @f4 0x14291b400
-namespace ns_BSUtilityShaderPixelConstants_GetString {
 extern const char str_Add_your_constant_to_BSUtilityShaderPixe[];
 
 const char* BSUtilityShaderPixelConstants_GetString(uint32_t index)
@@ -839,10 +818,8 @@ const char* BSUtilityShaderPixelConstants_GetString(uint32_t index)
     }
     return str_Add_your_constant_to_BSUtilityShaderPixe;
 }
-}   // namespace ns_BSUtilityShaderPixelConstants_GetString
 
 // @f4 0x14291b4a0
-namespace ns_BSUtilityShaderPixelConstants_GetSize {
 // Maps a node kind to its code.
 // src: reasoned name
 int MapKind(unsigned int kind)
@@ -868,10 +845,8 @@ int MapKind(unsigned int kind)
         return 0;
     }
 }
-}   // namespace ns_BSUtilityShaderPixelConstants_GetSize
 
 // @f4 0x14291b500
-namespace ns_BSUtilityShaderSamplers_GetString {
 extern "C" const char str_Add_your_constant_to_BSUtilityShaderSamp[];
 
 extern "C" const char* BSUtilityShaderSamplers_GetString(uint32_t index)
@@ -891,7 +866,6 @@ extern "C" const char* BSUtilityShaderSamplers_GetString(uint32_t index)
         return str_Add_your_constant_to_BSUtilityShaderSamp;
     }
 }
-}   // namespace ns_BSUtilityShaderSamplers_GetString
 
 // @f4 0x14291b550
 namespace ns_BSUtilityShaderMacros_Get {
@@ -1077,15 +1051,12 @@ ShaderDefine* BSUtilityShaderMacros_Get(unsigned flags, ShaderDefine* defines)
 }   // namespace ns_BSUtilityShaderMacros_Get
 
 // @f4 0x14291b990
-namespace ns_BSUtilityShaderMacros_GetVertexShaderID {
 uint32_t BSUtilityShaderMacros_GetVertexShaderID(uint32_t value)
 {
     return value & 0xf7a5ffdf;
 }
-}   // namespace ns_BSUtilityShaderMacros_GetVertexShaderID
 
 // @f4 0x14291b9a0
-namespace ns_BSUtilityShaderMacros_GetPixelShaderID {
 uint32_t BSUtilityShaderMacros_GetPixelShaderID(uint32_t flags)
 {
     flags &= 0xfffffffb;
@@ -1100,19 +1071,15 @@ uint32_t BSUtilityShaderMacros_GetPixelShaderID(uint32_t flags)
     flags &= 0xff7fffff;
     return flags;
 }
-}   // namespace ns_BSUtilityShaderMacros_GetPixelShaderID
 
 // @f4 0x14291b9e0
-namespace ns_BSUtilityShaderMacros_GetShaderVersion {
 // src: reasoned - constant getter
 int BSUtilityShaderMacros_GetShaderVersion()
 {
     return 0x25;
 }
-}   // namespace ns_BSUtilityShaderMacros_GetShaderVersion
 
 // @f4 0x14291b9f0
-namespace ns_BSUtilityShaderCommon_lambda_e5e578d4_operator_call {
 extern unsigned char buffer_BSUtilityShaderCommon[];
 void snprintf_s_20(void*, int, const char*, int);
 
@@ -1121,10 +1088,8 @@ void* BSUtilityShaderCommon_lambda_e5e578d4_operator_call()
     snprintf_s_20(buffer_BSUtilityShaderCommon, 0x14, "%u", 0x1c7);
     return buffer_BSUtilityShaderCommon;
 }
-}   // namespace ns_BSUtilityShaderCommon_lambda_e5e578d4_operator_call
 
 // @f4 0x14291ba30
-namespace ns_BSUtilityShaderCommon_lambda_e5e578d4_helper_func_cdecl {
 extern unsigned char buffer_BSUtilityShaderCommon[];
 void snprintf_s_20(void*, int, const char*, int);
 
@@ -1133,4 +1098,3 @@ void* BSUtilityShaderCommon_lambda_e5e578d4_helper_func_cdecl()
     snprintf_s_20(buffer_BSUtilityShaderCommon, 0x14, "%u", 0x1c7);
     return buffer_BSUtilityShaderCommon;
 }
-}   // namespace ns_BSUtilityShaderCommon_lambda_e5e578d4_helper_func_cdecl

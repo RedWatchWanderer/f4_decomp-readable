@@ -333,7 +333,6 @@ bool Stars_lambda_20250c25_operator_call(void* unused, Record** recordSlot) {
 }   // namespace ns_Stars_lambda_20250c25_operator_call
 
 // @f4 0x140659640
-namespace ns_Stars_lambda_20250c25_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -350,7 +349,6 @@ bool Stars_lambda_20250c25_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_Stars_lambda_20250c25_helper_func_cdecl
 
 // @f4 0x1406596c0
 namespace ns_Stars_lambda_bb4f09b5_operator_call {
@@ -403,7 +401,6 @@ void* Stars_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_Stars_scalar_deleting_dtor
 
 // @f4 0x1429db8b0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Stars {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Stars();
 int atexit_atonexit(void (*callback)());
@@ -420,7 +417,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Stars(
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Stars);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Stars
 
 // @f4 0x1429db8e0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Stars {
@@ -453,7 +449,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Stars(void) {
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Stars
 
 // @f4 0x1429db910
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Stars {
 extern unsigned char EmptyIdentifierSC_Stars[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -461,7 +456,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Stars()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Stars, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Stars
 
 // @f4 0x1429dbae0
 namespace ns_init_hStars {
@@ -507,13 +501,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Stars()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Stars
 
 // @f4 0x142b715c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Stars {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Stars()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Stars
 
 // @f4 0x142b716d0
 namespace ns_atexit_hStars {

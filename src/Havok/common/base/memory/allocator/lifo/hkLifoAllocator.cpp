@@ -548,7 +548,6 @@ updateTail:
 }   // namespace ns_hkLifoAllocator_insertNonLifoFree
 
 // @f4 0x141507530
-namespace ns_hkLifoAllocator_scalar_deleting_dtor {
 void hkMemoryAllocator_dtor(void*);
 
 void* hkLifoAllocator_scalar_deleting_dtor(void* apArg1)
@@ -556,7 +555,6 @@ void* hkLifoAllocator_scalar_deleting_dtor(void* apArg1)
     hkMemoryAllocator_dtor(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkLifoAllocator_scalar_deleting_dtor
 
 // @f4 0x141507550
 namespace ns_hkArrayBase_void_clearAndDeallocate_hkLifoAllocator {
@@ -800,12 +798,10 @@ HashSlot* hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_reserve(HashTab
 }   // namespace ns_hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_reserve
 
 // @f4 0x1415077f0
-namespace ns_hkLifoAllocator_getAllocatedSize {
 int hkLifoAllocator_getAllocatedSize(__int64, __int64, int p)
 {
     return p;
 }
-}   // namespace ns_hkLifoAllocator_getAllocatedSize
 
 // @f4 0x141507800
 namespace ns_hkArrayBase_void_getCapacity {

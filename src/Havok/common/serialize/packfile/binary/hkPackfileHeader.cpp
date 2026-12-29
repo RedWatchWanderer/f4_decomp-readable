@@ -3,7 +3,6 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1417f4bf0
-namespace ns_hkPackfileHeader_getSectionHeader {
 // src: PC_PDB_2019 0x1417f4bf0 (declaration types; members are read and written at byte offsets)
 
 uint8_t* hkPackfileHeader_getSectionHeader(uint8_t* self, uint8_t* packfileData, int32_t i)
@@ -32,10 +31,8 @@ uint8_t* hkPackfileHeader_getSectionHeader(uint8_t* self, uint8_t* packfileData,
         return (uint8_t*)((((uint64_t)(int64_t)((int32_t)v2 * i) + (uint64_t)0x40) + (uint64_t)packfileData) + (uint64_t)(int64_t)(int32_t)v1);
     }
 }
-}   // namespace ns_hkPackfileHeader_getSectionHeader
 
 // @f4 0x1417f4c50
-namespace ns_hkPackfileHeader_getSectionHeader_2 {
 void hkPackfileHeader_getSectionHeader();
 
 void hkPackfileHeader_getSectionHeader_2(void)
@@ -43,7 +40,6 @@ void hkPackfileHeader_getSectionHeader_2(void)
     hkPackfileHeader_getSectionHeader();
     return;
 }
-}   // namespace ns_hkPackfileHeader_getSectionHeader_2
 
 // @f4 0x1417f4c60
 namespace ns_hkPackfileHeader_readPredicates {

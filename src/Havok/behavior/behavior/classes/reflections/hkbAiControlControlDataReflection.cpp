@@ -14,14 +14,12 @@ void* hkbAiControlControlDataBlendable_staticClass()
 }   // namespace ns_hkbAiControlControlDataBlendable_staticClass
 
 // @f4 0x141de8a70
-namespace ns_hkbAiControlControlDataNonBlendable_staticClass {
 extern unsigned char hkbAiControlControlDataNonBlendableClass[];
 
 void* hkbAiControlControlDataNonBlendable_staticClass()
 {
     return hkbAiControlControlDataNonBlendableClass;
 }
-}   // namespace ns_hkbAiControlControlDataNonBlendable_staticClass
 
 // @f4 0x141de8a80
 namespace ns_hkbAiControlControlData_staticClass {
@@ -34,11 +32,9 @@ void* hkbAiControlControlData_staticClass()
 }   // namespace ns_hkbAiControlControlData_staticClass
 
 // @f4 0x141de8a90
-namespace ns_finishLoadedObjecthkbAiControlControlData {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbAiControlControlData() {
 }
-}   // namespace ns_finishLoadedObjecthkbAiControlControlData
 
 // @f4 0x141de8aa0
 namespace ns_cleanupLoadedObjecthkbAiControlControlData {
@@ -48,11 +44,9 @@ void cleanupLoadedObjecthkbAiControlControlData() {
 }   // namespace ns_cleanupLoadedObjecthkbAiControlControlData
 
 // @f4 0x141de8ab0
-namespace ns_finishLoadedObjecthkbAiControlControlDataBlendable {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbAiControlControlDataBlendable() {
 }
-}   // namespace ns_finishLoadedObjecthkbAiControlControlDataBlendable
 
 // @f4 0x141de8ac0
 namespace ns_cleanupLoadedObjecthkbAiControlControlDataBlendable {
@@ -62,11 +56,9 @@ void cleanupLoadedObjecthkbAiControlControlDataBlendable() {
 }   // namespace ns_cleanupLoadedObjecthkbAiControlControlDataBlendable
 
 // @f4 0x141de8ad0
-namespace ns_finishLoadedObjecthkbAiControlControlDataNonBlendable {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbAiControlControlDataNonBlendable() {
 }
-}   // namespace ns_finishLoadedObjecthkbAiControlControlDataNonBlendable
 
 // @f4 0x141de8ae0
 namespace ns_cleanupLoadedObjecthkbAiControlControlDataNonBlendable {
@@ -140,12 +132,10 @@ void * hkbAiControlControlDataNonBlendable::operator new(unsigned __int64, void 
 }   // namespace ns_hkbAiControlControlDataBlendable_operator_new
 
 // @f4 0x141de8b40
-namespace ns_hkbAiControlControlDataNonBlendable_operator_new {
 void* hkbAiControlControlDataNonBlendable_operator_new(__int64, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbAiControlControlDataNonBlendable_operator_new
 
 // @f4 0x142b00770
 namespace ns_init_hkbAiControlControlDataBlendableClass {
@@ -162,7 +152,6 @@ void init_hkbAiControlControlDataBlendableClass()
 }   // namespace ns_init_hkbAiControlControlDataBlendableClass
 
 // @f4 0x142b007e0
-namespace ns_init_hkbAiControlControlDataClass {
 extern "C" char hkbAiControlControlDataClass_Members[];
 extern "C" char hkbAiControlControlDataClass[];
 
@@ -175,7 +164,6 @@ void registerHkbAiControlControlData() {
     hkClass_ctor(hkbAiControlControlDataClass, "hkbAiControlControlData", nullptr, 12,
                   0, 0, 0, 0, hkbAiControlControlDataClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbAiControlControlDataClass
 
 // @f4 0x142b00840
 namespace ns_init_hkbAiControlControlDataNonBlendableClass {

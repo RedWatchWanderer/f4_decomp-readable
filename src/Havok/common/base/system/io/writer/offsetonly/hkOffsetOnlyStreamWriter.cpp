@@ -29,13 +29,11 @@ hkOffsetOnlyStreamWriter::hkOffsetOnlyStreamWriter()
 }   // namespace ns_hkOffsetOnlyStreamWriter_ctor
 
 // @f4 0x141934800
-namespace ns_hkOffsetOnlyStreamWriter_isOk {
 unsigned char* hkOffsetOnlyStreamWriter_isOk(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hkOffsetOnlyStreamWriter_isOk
 
 // @f4 0x141934810
 namespace ns_hkOffsetOnlyStreamWriter_write {
@@ -63,13 +61,11 @@ int hkOffsetOnlyStreamWriter_write(hkOffsetOnlyStreamWriter* const object, const
 }   // namespace ns_hkOffsetOnlyStreamWriter_write
 
 // @f4 0x141934830
-namespace ns_hkOffsetOnlyStreamWriter_seekTellSupported {
 unsigned char* hkOffsetOnlyStreamWriter_seekTellSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
-}   // namespace ns_hkOffsetOnlyStreamWriter_seekTellSupported
 
 // @f4 0x141934840
 namespace ns_hkOffsetOnlyStreamWriter_seek {
@@ -121,7 +117,6 @@ int hkOffsetOnlyStreamWriter_tell::get() const
 }   // namespace ns_hkOffsetOnlyStreamWriter_tell
 
 // @f4 0x1419348a0
-namespace ns_hkOffsetOnlyStreamWriter_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -135,7 +130,6 @@ void hkOffsetOnlyStreamWriter_operator_delete(GameObject* object, uint64_t index
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkOffsetOnlyStreamWriter_operator_delete
 
 // @f4 0x1419348f0
 namespace ns_hkOffsetOnlyStreamWriter_scalar_deleting_dtor {

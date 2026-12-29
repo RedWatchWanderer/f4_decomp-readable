@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142af02a0
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSLODTriShape {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSLODTriShape;
@@ -19,10 +18,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSLODTriShape()
 
     ISQRT_ADDITIVE_CONSTANT_BSLODTriShape = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSLODTriShape
 
 // @f4 0x142af02c0
-namespace ns_init_ISQRT_FACTOR_BSLODTriShape {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -40,4 +37,3 @@ void init_ISQRT_FACTOR_BSLODTriShape()
 
     ISQRT_FACTOR_BSLODTriShape = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_BSLODTriShape

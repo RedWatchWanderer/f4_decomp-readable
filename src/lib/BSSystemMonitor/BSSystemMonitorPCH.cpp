@@ -66,7 +66,6 @@ void init_std_num_put_id_char_BSSystemMonitorPCH()
 }   // namespace ns_init_std_num_put_id_char_BSSystemMonitorPCH
 
 // @f4 0x142b50640
-namespace ns_init_DEG_10_BSSystemMonitorPCH {
 extern float DEG_1_BSSystemMonitorPCH;
 extern float real_41200000;
 extern float DEG_10_BSSystemMonitorPCH;
@@ -75,7 +74,6 @@ void init_DEG_10_BSSystemMonitorPCH()
 {
 	DEG_10_BSSystemMonitorPCH = real_41200000 * DEG_1_BSSystemMonitorPCH;
 }
-}   // namespace ns_init_DEG_10_BSSystemMonitorPCH
 
 // @f4 0x142b50660
 namespace ns_init_DEG_120_BSSystemMonitorPCH {
@@ -114,7 +112,6 @@ void init_DEG_150_BSSystemMonitorPCH()
 }   // namespace ns_init_DEG_150_BSSystemMonitorPCH
 
 // @f4 0x142b506c0
-namespace ns_init_DEG_15_BSSystemMonitorPCH {
 extern float DEG_1_BSSystemMonitorPCH;
 extern float real_41700000;
 extern float DEG_15_BSSystemMonitorPCH;
@@ -123,7 +120,6 @@ void init_DEG_15_BSSystemMonitorPCH()
 {
 	DEG_15_BSSystemMonitorPCH = real_41700000 * DEG_1_BSSystemMonitorPCH;
 }
-}   // namespace ns_init_DEG_15_BSSystemMonitorPCH
 
 // @f4 0x142b506e0
 namespace ns_init_DEG_180_BSSystemMonitorPCH {
@@ -161,7 +157,6 @@ void init_DEG_270_BSSystemMonitorPCH()
 }   // namespace ns_init_DEG_270_BSSystemMonitorPCH
 
 // @f4 0x142b50740
-namespace ns_init_DEG_30_BSSystemMonitorPCH {
 extern float DEG_1_BSSystemMonitorPCH;
 extern float real_41f00000;
 extern float DEG_30_BSSystemMonitorPCH;
@@ -170,7 +165,6 @@ void init_DEG_30_BSSystemMonitorPCH()
 {
 	DEG_30_BSSystemMonitorPCH = real_41f00000 * DEG_1_BSSystemMonitorPCH;
 }
-}   // namespace ns_init_DEG_30_BSSystemMonitorPCH
 
 // @f4 0x142b50760
 namespace ns_init_DEG_360_BSSystemMonitorPCH {
@@ -209,7 +203,6 @@ void init_DEG_5_BSSystemMonitorPCH()
 }   // namespace ns_init_DEG_5_BSSystemMonitorPCH
 
 // @f4 0x142b507c0
-namespace ns_init_DEG_60_BSSystemMonitorPCH {
 extern float DEG_1_BSSystemMonitorPCH;
 extern float real_42700000;
 extern float DEG_60_BSSystemMonitorPCH;
@@ -218,7 +211,6 @@ void init_DEG_60_BSSystemMonitorPCH()
 {
 	DEG_60_BSSystemMonitorPCH = real_42700000 * DEG_1_BSSystemMonitorPCH;
 }
-}   // namespace ns_init_DEG_60_BSSystemMonitorPCH
 
 // @f4 0x142b507e0
 namespace ns_init_DEG_75_BSSystemMonitorPCH {
@@ -258,7 +250,6 @@ void atexit_std_Error_objects_int_Generic_object_BSSystemMonitorPCH()
 }   // namespace ns_atexit_std_Error_objects_int_Generic_object_BSSystemMonitorPCH
 
 // @f4 0x142c0bcc0
-namespace ns_atexit_std_Error_objects_int_Iostream_object_BSSystemMonitorPCH {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char std_error_category_vftable;
@@ -268,7 +259,6 @@ void atexit_std_Error_objects_int_Iostream_object_BSSystemMonitorPCH()
 {
     std_Error_objects_int_Iostream_object = &std_error_category_vftable;
 }
-}   // namespace ns_atexit_std_Error_objects_int_Iostream_object_BSSystemMonitorPCH
 
 // @f4 0x142c0bcd0
 namespace ns_atexit_std_Error_objects_int_System_object_BSSystemMonitorPCH {

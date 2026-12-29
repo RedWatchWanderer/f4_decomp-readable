@@ -45,7 +45,6 @@ bool BSIRagdollContactListenerModifierSingleton_ShouldBodiesCollide(uint32_t fir
 }   // namespace ns_BSIRagdollContactListenerModifierSingleton_ShouldBodiesCollide
 
 // @f4 0x1417399a0
-namespace ns_BSIRagdollContactListenerModifierSingleton_ctor {
 extern const char BSIRagdollContactListenerModifierSingleton_vftable[];
 
 DispatchObject* BSIRagdollContactListenerModifierSingleton_ctor(DispatchObject* self)
@@ -53,7 +52,6 @@ DispatchObject* BSIRagdollContactListenerModifierSingleton_ctor(DispatchObject* 
     self->dispatch = BSIRagdollContactListenerModifierSingleton_vftable;
     return self;
 }
-}   // namespace ns_BSIRagdollContactListenerModifierSingleton_ctor
 
 // @f4 0x1417399c0
 namespace ns_BSIRagdollContactListenerModifierSingleton_dtor {
@@ -71,7 +69,6 @@ void BSIRagdollContactListenerModifierSingleton_dtor(LocalC* self)
 }   // namespace ns_BSIRagdollContactListenerModifierSingleton_dtor
 
 // @f4 0x1417399d0
-namespace ns_BSIRagdollContactListenerModifierSingleton_scalar_deleting_dtor {
 void BSIRagdollContactListenerModifierSingleton_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -84,4 +81,3 @@ void* BSIRagdollContactListenerModifierSingleton_scalar_deleting_dtor(void* apAr
     }
     return apArg1;
 }
-}   // namespace ns_BSIRagdollContactListenerModifierSingleton_scalar_deleting_dtor

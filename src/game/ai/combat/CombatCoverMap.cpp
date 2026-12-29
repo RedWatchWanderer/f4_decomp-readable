@@ -1121,7 +1121,6 @@ bool CombatCoverMap_lambda_537e6419_operator_call(unsigned int* apValue, void** 
 }   // namespace ns_CombatCoverMap_lambda_537e6419_operator_call
 
 // @f4 0x141005d30
-namespace ns_CombatCoverMap_lambda_56edf268_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -1131,7 +1130,6 @@ bool CombatCoverMap_lambda_56edf268_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_CombatCoverMap_lambda_56edf268_operator_call
 
 // @f4 0x141005d50
 namespace ns_CombatCoverMap_lambda_56edf268_helper_func_cdecl {
@@ -2517,12 +2515,10 @@ int CombatCoverLocation_QCoverKey(const UnknownRecord* record)
 }   // namespace ns_CombatCoverLocation_QCoverKey
 
 // @f4 0x1410076c0
-namespace ns_CombatCoverSegment_QCoverLocation {
 __int64 CombatCoverSegment_QCoverLocation(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_CombatCoverSegment_QCoverLocation
 
 // @f4 0x1410076d0
 namespace ns_CombatCoverLocation_QCoverOffset {
@@ -3156,7 +3152,6 @@ void BSTScatterTableBase_SetAtImpl_uint_CombatCoverReservation_BSTScatterTableHe
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_CombatCoverReservation_BSTScatterTableHeapAllocator
 
 // @f4 0x142ab7bb0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoverMap {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoverMap();
 int atexit_atonexit(void (*callback)());
@@ -3173,7 +3168,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoverMap);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoverMap
 
 // @f4 0x142ab7be0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatCoverMap {
@@ -3254,7 +3248,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatCoverMap()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatCoverMap
 
 // @f4 0x142ab7cd0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatCoverMap {
 extern float fHk2BSScaleSC_CombatCoverMap;
 extern float fBS2HkScaleSC_CombatCoverMap;
 
@@ -3263,7 +3256,6 @@ void init_bhkConvert_fBS2HkScaleSC_CombatCoverMap()
 {
     fBS2HkScaleSC_CombatCoverMap = 1.0f / fHk2BSScaleSC_CombatCoverMap;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatCoverMap
 
 // @f4 0x142ab7cf0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatCoverMap {
@@ -3360,13 +3352,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatCover
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatCoverMap
 
 // @f4 0x142be9fd0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatCoverMap {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatCoverMap()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatCoverMap
 
 // @f4 0x142be9fe0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatCoverMap {

@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142ab4da0
-namespace ns_init_fDebrisDecalTimer {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -20,7 +19,6 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_fDebrisDecalTimer);
 }
-}   // namespace ns_init_fDebrisDecalTimer
 
 // @f4 0x142ab4e50
 namespace ns_init_fMaxLinearSpeedAfterExplosion {

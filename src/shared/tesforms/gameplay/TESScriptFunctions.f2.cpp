@@ -1050,7 +1050,6 @@ bool Cmd_IsUnderWater_Execute(const SCRIPT_PARAMETER* parameters, const char* co
 }   // namespace ns_Script_IsUnderWaterFunction
 
 // @f4 0x14050f9e0
-namespace ns_Script_SinFunction {
 struct SCRIPT_PARAMETER;
 class Script;
 class ScriptLocals;
@@ -1084,10 +1083,8 @@ bool Cmd_Sin_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, 
     result = sinf(value * DEG_TO_RAD_TESScriptFunctions);
     return true;
 }
-}   // namespace ns_Script_SinFunction
 
 // @f4 0x14050fac0
-namespace ns_Script_CosFunction {
 bool Script_ParseParameters(void* a, void* b, void* h, void* c, void* d, void* e, void* f, float* value, int32_t* isAngle);
 
 extern float real_bf800000;
@@ -1115,10 +1112,8 @@ bool Script_CosFunction(void* a, void* b, void* c, void* d, void* e, void* f, fl
     }
     return true;
 }
-}   // namespace ns_Script_CosFunction
 
 // @f4 0x14050fc60
-namespace ns_Script_SqrtFunction {
 class TESObjectREFR;
 class Script;
 class ScriptLocals;
@@ -1143,10 +1138,8 @@ bool Cmd_Sqrt_Execute(const SCRIPT_PARAMETER* parameters, const char* compiledPa
     result = sqrtf(value);
     return true;
 }
-}   // namespace ns_Script_SqrtFunction
 
 // @f4 0x14050fce0
-namespace ns_Script_LogFunction {
 struct SCRIPT_PARAMETER;
 class TESObjectREFR;
 class Script;
@@ -1170,10 +1163,8 @@ bool Cmd_Log_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, 
         result = logf(value) / logf(base);
     return true;
 }
-}   // namespace ns_Script_LogFunction
 
 // @f4 0x14050fdc0
-namespace ns_Script_AbsFunction {
 struct SCRIPT_PARAMETER; // src: PDB 1.10.155
 struct TESObjectREFR; // src: PDB 1.10.155
 struct Script; // src: PDB 1.10.155
@@ -1195,7 +1186,6 @@ bool __fastcall Script_AbsFunction(const SCRIPT_PARAMETER *apParameters, const c
     *afReturnValue = (float)fabs((double)farg);
     return true;
 }
-}   // namespace ns_Script_AbsFunction
 
 // @f4 0x140514ac0
 namespace ns_BGSListForm_ForEachInList_CheckFlagFunctor {

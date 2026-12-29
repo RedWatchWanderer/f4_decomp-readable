@@ -355,7 +355,6 @@ void PhysicsArray::hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnp
 }   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedP
 
 // @f4 0x142b0b650
-namespace ns_init_hclBoneSpaceMeshMeshDeformPOperatorClass {
 extern const char hclBoneSpaceMeshMeshDeformPOperatorClass_Members[];
 extern unsigned char hclBoneSpaceMeshMeshDeformOperatorClass[];
 extern unsigned char hclBoneSpaceMeshMeshDeformPOperatorClass[];
@@ -366,10 +365,8 @@ void init_hclBoneSpaceMeshMeshDeformPOperatorClass()
 {
     hkClass_ctor(hclBoneSpaceMeshMeshDeformPOperatorClass, "hclBoneSpaceMeshMeshDeformPOperator", hclBoneSpaceMeshMeshDeformOperatorClass, 184, 0, 0, 0, 0, hclBoneSpaceMeshMeshDeformPOperatorClass_Members, 2, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hclBoneSpaceMeshMeshDeformPOperatorClass
 
 // @f4 0x142b0b6c0
-namespace ns_init_hclBoneSpaceMeshMeshDeformPOperatorTypeInfo {
 extern const void* hclBoneSpaceMeshMeshDeformPOperatorTypeInfo;
 extern const void* hclBoneSpaceMeshMeshDeformPOperatorTypeInfo_m_scopedName;
 extern void (*hclBoneSpaceMeshMeshDeformPOperatorTypeInfo_m_finishLoadedObjectFunction)();
@@ -392,4 +389,3 @@ void init_hclBoneSpaceMeshMeshDeformPOperatorTypeInfo()
 	hclBoneSpaceMeshMeshDeformPOperatorTypeInfo_m_vtable = pResult;
 	hclBoneSpaceMeshMeshDeformPOperatorTypeInfo_m_size = 0xb8;
 }
-}   // namespace ns_init_hclBoneSpaceMeshMeshDeformPOperatorTypeInfo

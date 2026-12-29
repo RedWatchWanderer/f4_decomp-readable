@@ -508,7 +508,6 @@ void* GetComponentsFLOR(Object* apArg1, int apArg2)
 }   // namespace ns_GetComponentsFLOR
 
 // @f4 0x140313af0
-namespace ns_TESFlora_lambda_7e22c62b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -521,7 +520,6 @@ bool TESFlora_lambda_7e22c62b_operator_call(const uint32_t& key, void* const& it
     }
     return false;
 }
-}   // namespace ns_TESFlora_lambda_7e22c62b_operator_call
 
 // @f4 0x140313b70
 namespace ns_TESFlora_lambda_f90c4816_operator_call {
@@ -780,7 +778,6 @@ ConcreteFormFactory<TESFlora, 41>* ConcreteObjectFormFactory_TESFlora_41_21_3_sc
 #pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
 
 // @f4 0x140314030
-namespace ns_TESFlora_scalar_deleting_dtor {
 struct MemoryManager;
 struct TESFlora;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -802,7 +799,6 @@ TESFlora* TESFlora_scalar_deleting_dtor(TESFlora* flora, uint32_t flags)
     }
     return flora;
 }
-}   // namespace ns_TESFlora_scalar_deleting_dtor
 
 // @f4 0x140314090
 namespace ns_ConcreteFormFactory_TESFlora_41_Create {
@@ -950,7 +946,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESFlora()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESFlora
 
 // @f4 0x1429c3500
-namespace ns_init_FLORregister {
 extern unsigned char FLORregister[];
 void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
 void GetComponentsFLOR();
@@ -959,7 +954,6 @@ void init_FLORregister()
 {
     RegisterComponentAccessFunction_ctor(FLORregister, 0x29, GetComponentsFLOR);
 }
-}   // namespace ns_init_FLORregister
 
 // @f4 0x1429c3520
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESFlora {
@@ -1051,7 +1045,6 @@ void init_bhkConvert_vBS2HkScaleSC_TESFlora()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESFlora
 
 // @f4 0x1429c3620
-namespace ns_init_bhkConvert_vHk2BSScaleSC_TESFlora {
 extern "C" float fHk2BSScaleSC_TESFlora;
 extern "C" float vHk2BSScaleSC_TESFlora;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESFlora;
@@ -1065,7 +1058,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESFlora()
     vHk2BSScaleSC_m128_f32_1_TESFlora = v;
     vHk2BSScaleSC_m128_f32_2_TESFlora = v;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESFlora
 
 // @f4 0x142b63d10
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESFlora {

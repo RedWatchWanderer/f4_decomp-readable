@@ -485,7 +485,6 @@ extern "C" bool BSModifyOnceModifier_isValid(BSModifyOnceModifier_isValid_Struct
 }   // namespace ns_BSModifyOnceModifier_isValid
 
 // @f4 0x141f6f810
-namespace ns_BSModifyOnceModifier_getMaxNumChildren {
 class BSModifyOnceModifier;
 
 // src: RTTI (slot 11 of BSModifyOnceModifier's vtable); the function's name is not known. Returns 2 unless the
@@ -497,7 +496,6 @@ int BSModifyOnceModifier_getMaxNumChildren(BSModifyOnceModifier* object, uint8_t
     }
     return 2;
 }
-}   // namespace ns_BSModifyOnceModifier_getMaxNumChildren
 
 // @f4 0x141f6f830
 namespace ns_BSModifyOnceModifier_getChildren {

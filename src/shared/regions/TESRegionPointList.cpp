@@ -784,7 +784,6 @@ bool TESRegionPointList_lambda_9278667e_helper_func_cdecl(void** handle)
 }   // namespace ns_TESRegionPointList_lambda_9278667e_helper_func_cdecl
 
 // @f4 0x140298c40
-namespace ns_TESRegionPointList_ScaleResult_ctor {
 void TESRegionPoint_ctor(void* apThis);
 
 void* TESRegionPointList_ScaleResult_ctor(void* apThis)
@@ -792,7 +791,6 @@ void* TESRegionPointList_ScaleResult_ctor(void* apThis)
 	TESRegionPoint_ctor(apThis);
 	return apThis;
 }
-}   // namespace ns_TESRegionPointList_ScaleResult_ctor
 
 // @f4 0x140298c60
 namespace ns_BSSimpleList_TESRegionPoint_dtor {
@@ -1066,7 +1064,6 @@ void BSSimpleList_TESRegionPoint_RemoveHead(ItemList* list, NodeCallback callbac
 }   // namespace ns_BSSimpleList_TESRegionPoint_RemoveHead
 
 // @f4 0x1429bf790
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESRegionPointList {
 extern unsigned char EmptyIdentifierSC_TESRegionPointList[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1074,4 +1071,3 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESRegionPointList()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESRegionPointList, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESRegionPointList

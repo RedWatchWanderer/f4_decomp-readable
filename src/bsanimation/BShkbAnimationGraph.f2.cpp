@@ -216,7 +216,6 @@ void BShkbAnimationGraph::UpdateImpl(const BSAnimationUpdateData &arUpdateData) 
 }   // namespace ns_BShkbAnimationGraph_UpdateImpl
 
 // @f4 0x141621b70
-namespace ns_BShkbAnimationGraph_QueryAnimationsImpl {
 extern "C" void BShkbUtils_GetActiveClips(void* self, float value);
 
 extern "C" void BShkbAnimationGraph_QueryAnimationsImpl(void* self, float value)
@@ -228,4 +227,3 @@ extern "C" void BShkbAnimationGraph_QueryAnimationsImpl(void* self, float value)
     float result = value - clamped;
     BShkbUtils_GetActiveClips(reinterpret_cast<uint8_t*>(self) + 0x1C8, result);
 }
-}   // namespace ns_BShkbAnimationGraph_QueryAnimationsImpl

@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x142b0a970
-namespace ns_init_hclShapeClass {
 extern unsigned char hclShapeClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hclShapeClass[];
@@ -13,4 +12,3 @@ void init_hclShapeClass()
 {
     hkClass_ctor(hclShapeClass, "hclShape", hkReferencedObjectClass_2, 24, 0, 0, 0, 0, hclShapeClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hclShapeClass

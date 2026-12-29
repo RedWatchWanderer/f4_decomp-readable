@@ -305,7 +305,6 @@ void BSRenderPass_operator_new()
 }   // namespace ns_BSRenderPass_operator_new
 
 // @f4 0x14287d600
-namespace ns_BSRenderPass_operator_delete {
 extern void* pRenderPassCacheAlloc;
 void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_88_BSGraphics(void*, void*);
 
@@ -313,7 +312,6 @@ void BSRenderPass_operator_delete(void* apArg1)
 {
     BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_88_BSGraphics(pRenderPassCacheAlloc, apArg1);
 }
-}   // namespace ns_BSRenderPass_operator_delete
 
 // @f4 0x14287d620
 namespace ns_BSRenderPass_InitSDM {
@@ -485,7 +483,6 @@ void DeallocateLightArray(void* object, uint32_t value)
 }   // namespace ns_DeallocateLightArray
 
 // @f4 0x142b4e1a0
-namespace ns_init_iRenderPassCacheSize {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -506,7 +503,6 @@ void InitINISetting_iRenderPassCacheSize_Display()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_iRenderPassCacheSize);
 }
-}   // namespace ns_init_iRenderPassCacheSize
 
 // @f4 0x142c0adb0
 namespace ns_atexit_iRenderPassCacheSize {

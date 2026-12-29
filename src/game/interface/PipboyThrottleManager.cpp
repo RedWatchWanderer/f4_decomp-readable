@@ -221,7 +221,6 @@ void PipboyThrottleManager::Update()  // src: PC_PDB_2019 0x140c46c30
 }   // namespace ns_PipboyThrottleManager_Update
 
 // @f4 0x140c46cc0
-namespace ns_PipboyThrottleManager_lambda_e0892cdc_operator_call {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t PipboyThrottleManager_lambda_e0892cdc_operator_call(void* self, void* parameter0, char* registeredValue)
 {
@@ -229,7 +228,6 @@ uint32_t PipboyThrottleManager_lambda_e0892cdc_operator_call(void* self, void* p
     (*reinterpret_cast<void (***)(char*)>(registeredValue))[0](registeredValue);
     return 1;
 }
-}   // namespace ns_PipboyThrottleManager_lambda_e0892cdc_operator_call
 
 // @f4 0x140c46ce0
 namespace ns_PipboyThrottleManager_lambda_e0892cdc_helper_func_cdecl {
@@ -584,7 +582,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_IPipboyThrottledValue(OwnedObjec
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_IPipboyThrottledValue
 
 // @f4 0x140c47440
-namespace ns_BSTScatterTableHeapAllocator_Allocate_IPipboyThrottledValue {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -602,7 +599,6 @@ void* BSTScatterTableHeapAllocator_Allocate_IPipboyThrottledValue(ArrayAllocator
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_IPipboyThrottledValue
 
 // @f4 0x140c474f0
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_IPipboyThrottledValue {
@@ -679,13 +675,11 @@ void *BSTScatterTableDefaultKVStorage_unsigned_int_IPipboyThrottledValue_QKey(vo
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_IPipboyThrottledValue_QKey
 
 // @f4 0x140c47660
-namespace ns_BSTScatterTableEntry_QKey_IPipboyThrottledValue {
 // Returns its argument unchanged.
 void *BSTScatterTableEntry_QKey_IPipboyThrottledValue(void *value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_IPipboyThrottledValue
 
 // @f4 0x140c47670
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_IPipboyThrottledValue {

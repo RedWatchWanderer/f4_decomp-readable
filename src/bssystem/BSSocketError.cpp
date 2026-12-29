@@ -8,7 +8,6 @@
 #include <stdlib.h>
 
 // @f4 0x141b676e0
-namespace ns_BSSocketError_FromPlatformCode {
 extern "C" __declspec(dllimport) int __stdcall WSAGetLastError();
 
 extern int BSSocketError_NONE;
@@ -41,4 +40,3 @@ int* BSSocketError_FromPlatformCode(int* result, int socketResult) {
     }
     return result;
 }
-}   // namespace ns_BSSocketError_FromPlatformCode

@@ -7,7 +7,6 @@
 #include "shared/ConstructedObject.h"
 
 // @f4 0x141b31990
-namespace ns_BSPCVirtualKeyboardDevice_ctor {
 // Base constructor of the object.
 void BSVirtualKeyboardDevice_ctor(ConstructedObject* object);
 
@@ -20,10 +19,8 @@ ConstructedObject* BSPCVirtualKeyboardDevice_ctor(ConstructedObject* object)
     object->vtable = &BSPCVirtualKeyboardDevice_vftable;
     return object;
 }
-}   // namespace ns_BSPCVirtualKeyboardDevice_ctor
 
 // @f4 0x141b319c0
-namespace ns_BSPCVirtualKeyboardDevice_dtor {
 extern void* BSInputDevice_vftable[];
 void BSInputDevice_ClearButtonMap(void* apThis);
 void BSTScatterTableBase_dtor_BSFixedStringCS_uint(void* apThis);
@@ -36,70 +33,55 @@ void BSPCVirtualKeyboardDevice_dtor(void** apThis)
 	BSTScatterTableBase_dtor_BSFixedStringCS_uint(reinterpret_cast<char*>(apThis) + 0x48);
 	BSTScatterTableBase_dtor_BSInputDevice(reinterpret_cast<char*>(apThis) + 0x18);
 }
-}   // namespace ns_BSPCVirtualKeyboardDevice_dtor
 
 // @f4 0x141b31a00
-namespace ns_BSPCVirtualKeyboardDevice_Initialize {
 class BSPCVirtualKeyboardDevice;
 
 void BSPCVirtualKeyboardDevice_Initialize(BSPCVirtualKeyboardDevice*)
 {
 }
-}   // namespace ns_BSPCVirtualKeyboardDevice_Initialize
 
 // @f4 0x141b31a10
-namespace ns_BSPCVirtualKeyboardDevice_Shutdown {
 class BSPCVirtualKeyboardDevice;
 
 void BSPCVirtualKeyboardDevice_Shutdown(BSPCVirtualKeyboardDevice*)
 {
 }
-}   // namespace ns_BSPCVirtualKeyboardDevice_Shutdown
 
 // @f4 0x141b31a20
-namespace ns_BSPCVirtualKeyboardDevice_ClearInputState {
 class BSPCVirtualKeyboardDevice;
 
 void BSPCVirtualKeyboardDevice_ClearInputState(BSPCVirtualKeyboardDevice*)
 {
 }
-}   // namespace ns_BSPCVirtualKeyboardDevice_ClearInputState
 
 // @f4 0x141b31a30
-namespace ns_BSPCVirtualKeyboardDevice_Poll {
 class BSPCVirtualKeyboardDevice;
 
 void BSPCVirtualKeyboardDevice_Poll(BSPCVirtualKeyboardDevice*)
 {
 }
-}   // namespace ns_BSPCVirtualKeyboardDevice_Poll
 
 // @f4 0x141b31a40
-namespace ns_BSPCVirtualKeyboardDevice_Start {
 class BSPCVirtualKeyboardDevice;
 
 void BSPCVirtualKeyboardDevice_Start(BSPCVirtualKeyboardDevice*)
 {
 }
-}   // namespace ns_BSPCVirtualKeyboardDevice_Start
 
 // @f4 0x141b31a50
-namespace ns_BSPCVirtualKeyboardDevice_Stop {
 class BSPCVirtualKeyboardDevice;
 
 void BSPCVirtualKeyboardDevice_Stop(BSPCVirtualKeyboardDevice*)
 {
 }
-}   // namespace ns_BSPCVirtualKeyboardDevice_Stop
 
 // @f4 0x141b31a60
-namespace ns_BSPCVirtualKeyboardDevice_UserCancelled {
 class BSPCVirtualKeyboardDevice;
 
 void BSPCVirtualKeyboardDevice_UserCancelled(BSPCVirtualKeyboardDevice*)
 {
 }
-}   // namespace ns_BSPCVirtualKeyboardDevice_UserCancelled
 
 // @f4 0x141b31a70
 namespace ns_BSVirtualKeyboardDevice_dtor {

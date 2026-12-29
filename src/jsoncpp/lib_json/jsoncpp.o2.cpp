@@ -102,7 +102,6 @@ bool std_operator_Json_Value_CZString_const_Json_Value(const Key* a, const Key* 
 }   // namespace ns_std_operator_Json_Value_CZString_const_Json_Value
 
 // @f4 0x141482a70
-namespace ns_std_operator_char_std_char_traits_char_std_allocator_char {
 int std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string(void* a, void* b);
 
 // src: reasoned; true when std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string returns a negative value (a less-than comparison). Name unknown.
@@ -110,7 +109,6 @@ bool std_operator_char_std_char_traits_char_std_allocator_char(void* a, void* b)
 {
     return std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string(a, b) < 0;
 }
-}   // namespace ns_std_operator_char_std_char_traits_char_std_allocator_char
 
 // @f4 0x141482b70
 namespace ns_std_Allocate_Json_Value_jsoncpp {
@@ -465,7 +463,6 @@ Element* std_Allocate_Json_PathArgument_jsoncpp_2(unsigned long long count)
 }   // namespace ns_std_Allocate_Json_PathArgument_jsoncpp_2
 
 // @f4 0x142adf680
-namespace ns_init_std_Error_objects_int_Generic_object_jsoncpp {
 void atexit_std_Error_objects_int_Generic_object_jsoncpp();
 int atexit_atonexit(void (*fn)());
 
@@ -475,10 +472,8 @@ int RegisterExitDestructor_std_Generic_error_category()
 {
     return atexit_atonexit(atexit_std_Error_objects_int_Generic_object_jsoncpp);
 }
-}   // namespace ns_init_std_Error_objects_int_Generic_object_jsoncpp
 
 // @f4 0x142adf690
-namespace ns_init_std_Error_objects_int_Iostream_object_jsoncpp {
 void atexit_std_Error_objects_int_Iostream_object_jsoncpp();
 int atexit_atonexit(void (*fn)());
 
@@ -488,10 +483,8 @@ int RegisterExitDestructor_std_Iostream_error_category()
 {
     return atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_jsoncpp);
 }
-}   // namespace ns_init_std_Error_objects_int_Iostream_object_jsoncpp
 
 // @f4 0x142adf6a0
-namespace ns_init_std_Error_objects_int_System_object_jsoncpp {
 void atexit_std_Error_objects_int_System_object_jsoncpp();
 int atexit_atonexit(void (*fn)());
 
@@ -501,30 +494,24 @@ int RegisterExitDestructor_std_System_error_category()
 {
     return atexit_atonexit(atexit_std_Error_objects_int_System_object_jsoncpp);
 }
-}   // namespace ns_init_std_Error_objects_int_System_object_jsoncpp
 
 // @f4 0x142adf6b0
-namespace ns_init_std_num_put_id_char_jsoncpp {
 extern void* std_num_put_id_char;
 
 void init_std_num_put_id_char_jsoncpp()
 {
     std_num_put_id_char = 0;
 }
-}   // namespace ns_init_std_num_put_id_char_jsoncpp
 
 // @f4 0x142adf6c0
-namespace ns_init_std_num_put_id_wchar_t_jsoncpp {
 extern void* std_num_put_id_wchar_t;
 
 void init_std_num_put_id_wchar_t_jsoncpp()
 {
     std_num_put_id_wchar_t = 0;
 }
-}   // namespace ns_init_std_num_put_id_wchar_t_jsoncpp
 
 // @f4 0x142adf6d0
-namespace ns_init_Json_Value_null {
 extern uint64_t Json_kNullRef;
 extern uint64_t Json_Value_null;
 
@@ -532,10 +519,8 @@ void init_Json_Value_null()
 {
     Json_Value_null = Json_kNullRef;
 }
-}   // namespace ns_init_Json_Value_null
 
 // @f4 0x142adf6e0
-namespace ns_init_Json_Value_nullRef {
 extern uint64_t Json_Value_null;
 extern uint64_t Json_Value_nullRef;
 
@@ -543,4 +528,3 @@ void init_Json_Value_nullRef()
 {
     Json_Value_nullRef = Json_Value_null;
 }
-}   // namespace ns_init_Json_Value_nullRef

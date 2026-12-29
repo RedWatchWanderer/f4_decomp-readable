@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142b51490
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSLines {
 extern float ISQRT_ADDITIVE_CONSTANT_BSLines;
 
 void init_ISQRT_ADDITIVE_CONSTANT_BSLines()
@@ -13,10 +12,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSLines()
     const float reference = 1.000311017036438f;
     ISQRT_ADDITIVE_CONSTANT_BSLines = reference / sqrtf(scaleSquared);
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSLines
 
 // @f4 0x142b514b0
-namespace ns_init_ISQRT_FACTOR_BSLines {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -34,4 +31,3 @@ void init_ISQRT_FACTOR_BSLines()
 
     ISQRT_FACTOR_BSLines = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_BSLines

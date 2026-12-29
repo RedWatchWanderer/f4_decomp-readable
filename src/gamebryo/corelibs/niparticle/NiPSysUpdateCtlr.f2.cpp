@@ -312,7 +312,6 @@ void NiPSysUpdateCtlr::Update(NiUpdateData& UpdateData)
 }   // namespace ns_NiPSysUpdateCtlr_Update
 
 // @f4 0x142af2d00
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysUpdateCtlr {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysUpdateCtlr;
@@ -327,10 +326,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysUpdateCtlr()
 
     ISQRT_ADDITIVE_CONSTANT_NiPSysUpdateCtlr = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysUpdateCtlr
 
 // @f4 0x142af2d20
-namespace ns_init_ISQRT_FACTOR_NiPSysUpdateCtlr {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -348,4 +345,3 @@ void init_ISQRT_FACTOR_NiPSysUpdateCtlr()
 
     ISQRT_FACTOR_NiPSysUpdateCtlr = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiPSysUpdateCtlr

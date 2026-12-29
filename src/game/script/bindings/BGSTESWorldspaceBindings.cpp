@@ -59,7 +59,6 @@ bool BGSTESWorldspaceBindings_lambda_3b2d56f8_operator_call(void*, void** handle
 }   // namespace ns_BGSTESWorldspaceBindings_lambda_3b2d56f8_operator_call
 
 // @f4 0x1414518c0
-namespace ns_BGSTESWorldspaceBindings_lambda_3b2d56f8_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -71,7 +70,6 @@ bool BGSTESWorldspaceBindings_lambda_3b2d56f8_helper_func_cdecl(void* item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_BGSTESWorldspaceBindings_lambda_3b2d56f8_helper_func_cdecl
 
 // @f4 0x142add570
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESWorldspaceBindings {
@@ -121,7 +119,6 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESWorldspaceBindings()
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESWorldspaceBindings
 
 // @f4 0x142add600
-namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESWorldspaceBindings {
 class BSFixedString;
 
 extern BSFixedString sStateVarNameC_BGSTESWorldspaceBindings;
@@ -134,7 +131,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESWorldspaceBindings()
     BSFixedString_ctor_char(&sStateVarNameC_BGSTESWorldspaceBindings, "::State");
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSTESWorldspaceBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESWorldspaceBindings
 
 // @f4 0x142add630
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWorldspaceBindings {
@@ -172,14 +168,12 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESWorldspaceBindings() { BSF
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESWorldspaceBindings
 
 // @f4 0x142bfb360
-namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESWorldspaceBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sSelfVarNameC_BGSTESWorldspaceBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sSelfVarNameC_BGSTESWorldspaceBindings() { BSFixedString_dtor(&sSelfVarNameC_BGSTESWorldspaceBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESWorldspaceBindings
 
 // @f4 0x142bfb370
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESWorldspaceBindings {

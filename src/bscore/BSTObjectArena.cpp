@@ -24,7 +24,6 @@ void* BSTObjectArenaHeapAlloc_Allocate(void*, uint32_t bytes)
 }   // namespace ns_BSTObjectArenaHeapAlloc_Allocate
 
 // @f4 0x141b137e0
-namespace ns_BSTObjectArenaHeapAlloc_Deallocate {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -40,7 +39,6 @@ void BSTObjectArenaHeapAlloc_Deallocate(void*, void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTObjectArenaHeapAlloc_Deallocate
 
 // @f4 0x141b13830
 namespace ns_BSTObjectArenaScrapAllocBase_ctor {
@@ -62,12 +60,10 @@ void* BSTObjectArenaScrapAllocBase_ctor(void* apArg1)
 }   // namespace ns_BSTObjectArenaScrapAllocBase_ctor
 
 // @f4 0x141b13890
-namespace ns_BSTObjectArenaScrapAllocBase_dtor {
 // Does nothing (an empty override or callback).
 void BSTObjectArenaScrapAllocBase_dtor()
 {
 }
-}   // namespace ns_BSTObjectArenaScrapAllocBase_dtor
 
 // @f4 0x141b138a0
 namespace ns_BSTObjectArenaScrapAlloc_Allocate {

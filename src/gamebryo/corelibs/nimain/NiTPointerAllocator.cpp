@@ -24,7 +24,6 @@ uint64_t BSPointerAllocator_Allocate(uint64_t self, uint64_t arg2, uint64_t arg3
 }   // namespace ns_BSPointerAllocator_Allocate
 
 // @f4 0x141bb7480
-namespace ns_BSPointerAllocator_Deallocate {
 extern void* pAlloc;
 
 void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSPointerAllocatorPageAllocator(void* arg);
@@ -33,7 +32,6 @@ void BSPointerAllocator_Deallocate()
 {
     BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSPointerAllocatorPageAllocator(pAlloc);
 }
-}   // namespace ns_BSPointerAllocator_Deallocate
 
 // @f4 0x141bb74a0
 namespace ns_BSPointerAllocator_SDMInit {
@@ -128,7 +126,6 @@ LockingUserPool_141bb7540* LockingUserPool_141bb7540::BSSmallBlockAllocatorUtil_
 }   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_BSPointerAllocatorPageAllocator
 
 // @f4 0x141bb7590
-namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_BSPointerAllocatorPageAllocator {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -148,7 +145,6 @@ void* BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_BSPointerA
     }
     return apArg1;
 }
-}   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_BSPointerAllocatorPageAllocator
 
 // @f4 0x141bb75f0
 namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSPointerAllocatorPageAllocator {

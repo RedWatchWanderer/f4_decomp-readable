@@ -1456,7 +1456,6 @@ void CombatBehaviorResetResource_Enter(uint64_t *self)
 }   // namespace ns_CombatBehaviorResetResource_Enter
 
 // @f4 0x1410c6900
-namespace ns_CombatBehaviorResetResource_Update {
 struct LoadContext;
 
 extern __declspec(thread) LoadContext* CombatBehaviorController_pCurrentThread;
@@ -1467,7 +1466,6 @@ void CombatBehaviorResetResource_Update()
 {
     CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
 }
-}   // namespace ns_CombatBehaviorResetResource_Update
 
 // @f4 0x1410c6930
 namespace ns_CombatBehaviorResetResource_Exit {
@@ -2042,7 +2040,6 @@ RecordArray* BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_ctor_CombatBeha
 }   // namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_ctor_CombatBehaviorResource
 
 // @f4 0x1410c71d0
-namespace ns_BSTArray_ctor_CombatBehaviorThread {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -2055,7 +2052,6 @@ void* BSTArray_ctor_CombatBehaviorThread(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ctor_CombatBehaviorThread
 
 // @f4 0x1410c7240
 namespace ns_BSTArray_dtor_CombatBehaviorThread {
@@ -2355,7 +2351,6 @@ void init_DEG_15_CombatBehaviorResource()
 }   // namespace ns_init_DEG_15_CombatBehaviorResource
 
 // @f4 0x142abbd80
-namespace ns_init_DEG_1_CombatBehaviorResource {
 extern float DEG_TO_RAD_CombatBehaviorResource;
 extern float DEG_1_CombatBehaviorResource;
 
@@ -2363,7 +2358,6 @@ void init_DEG_1_CombatBehaviorResource()
 {
     DEG_1_CombatBehaviorResource = DEG_TO_RAD_CombatBehaviorResource;
 }
-}   // namespace ns_init_DEG_1_CombatBehaviorResource
 
 // @f4 0x142abbda0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorResource {
@@ -2477,13 +2471,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorResource
 
 // @f4 0x142beb4e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorResource {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorResource()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorResource
 
 // @f4 0x142beb4f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorResource {

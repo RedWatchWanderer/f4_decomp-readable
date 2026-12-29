@@ -39,7 +39,6 @@ bool MovementParametersFixed_lambda_3917b636_operator_call(const RegistryKey* ke
 }   // namespace ns_MovementParametersFixed_lambda_3917b636_operator_call
 
 // @f4 0x1409c3c00
-namespace ns_MovementParametersFixed_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -56,7 +55,6 @@ bool MovementParametersFixed_lambda_4b841932_operator_call(void* context, Manage
     }
     return true;
 }
-}   // namespace ns_MovementParametersFixed_lambda_4b841932_operator_call
 
 // @f4 0x1409c3c50
 namespace ns_MovementParametersFixed_ctor {
@@ -228,7 +226,6 @@ float MovementParametersFixed_GetAcceleration()
 }   // namespace ns_MovementParametersFixed_GetAcceleration
 
 // @f4 0x1409c3dc0
-namespace ns_MovementParametersFixed_GetDeceleration {
 extern float real_40000000;  // a float setting or constant
 
 // src: reasoned name (one instance of a value getter). Returns the float.
@@ -236,7 +233,6 @@ float MovementParametersFixed_GetDeceleration()
 {
     return real_40000000;
 }
-}   // namespace ns_MovementParametersFixed_GetDeceleration
 
 // @f4 0x1409c3dd0
 namespace ns_MovementParametersFixed_GetRotationSpeedMult {
@@ -281,7 +277,6 @@ extern "C" float MovementParametersFixed_GetAngleAcceleration(Cls* self)
 }   // namespace ns_MovementParametersFixed_GetAngleAcceleration
 
 // @f4 0x1409c3e90
-namespace ns_MovementParametersFixed_GetType {
 extern int MovementParametersFixed_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -293,7 +288,6 @@ int MovementParametersFixed_GetType()
     }
     return MovementParametersFixed_GetClassType_icrc;
 }
-}   // namespace ns_MovementParametersFixed_GetType
 
 // @f4 0x1409c3ed0
 namespace ns_MovementParametersFixed_Write {
@@ -350,7 +344,6 @@ bool MovementParametersFixed_lambda_28812ad4_operator_call(const RegistryKey* ke
 }   // namespace ns_MovementParametersFixed_lambda_28812ad4_operator_call
 
 // @f4 0x1409c40f0
-namespace ns_MovementParametersFixed_lambda_ff5bd5f3_operator_call {
 class RegistryItem;
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
@@ -367,7 +360,6 @@ bool MovementParametersFixed_lambda_ff5bd5f3_operator_call(const RegistryKey* ke
     }
     return false;
 }
-}   // namespace ns_MovementParametersFixed_lambda_ff5bd5f3_operator_call
 
 // @f4 0x1409c4180
 namespace ns_MovementParametersFixed_lambda_b2c37769_operator_call {
@@ -382,7 +374,6 @@ bool MovementParametersFixed_lambda_b2c37769_operator_call(void*, void* entry)
 }   // namespace ns_MovementParametersFixed_lambda_b2c37769_operator_call
 
 // @f4 0x1409c41a0
-namespace ns_MovementParametersFixed_lambda_b2c37769_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
@@ -391,7 +382,6 @@ bool MovementParametersFixed_lambda_b2c37769_helper_func_cdecl(void* object) {
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_MovementParametersFixed_lambda_b2c37769_helper_func_cdecl
 
 // @f4 0x1409c41f0
 namespace ns_MovementParametersFixed_lambda_6ddd36ca_operator_call {
@@ -468,7 +458,6 @@ IMovementParameters* IMovementParameters::MovementParametersFixed_scalar_deletin
 }   // namespace ns_MovementParametersFixed_scalar_deleting_dtor
 
 // @f4 0x1409c42f0
-namespace ns_MovementParametersFixed_GetClassType {
 extern int MovementParametersFixed_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -480,7 +469,6 @@ int MovementParametersFixed_GetClassType()
     }
     return MovementParametersFixed_GetClassType_icrc;
 }
-}   // namespace ns_MovementParametersFixed_GetClassType
 
 // @f4 0x142a73be0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementParametersFixed {
@@ -503,7 +491,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Moveme
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementParametersFixed
 
 // @f4 0x142a73c10
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MovementParametersFixed {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -511,7 +498,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MovementParametersFixed
 
 // @f4 0x142a73c20
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementParametersFixed {
@@ -525,7 +511,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementParam
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementParametersFixed
 
 // @f4 0x142a73c30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementParametersFixed {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementParametersFixed;
 
@@ -533,7 +518,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementParame
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementParametersFixed);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementParametersFixed
 
 // @f4 0x142a73c40
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementParametersFixed {
@@ -547,7 +531,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementParametersFixe
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementParametersFixed
 
 // @f4 0x142a73c50
-namespace ns_init_DEG_15_MovementParametersFixed {
 extern float DEG_1_MovementParametersFixed;
 extern float real_41700000;
 extern float DEG_15_MovementParametersFixed;
@@ -556,7 +539,6 @@ void init_DEG_15_MovementParametersFixed()
 {
 	DEG_15_MovementParametersFixed = real_41700000 * DEG_1_MovementParametersFixed;
 }
-}   // namespace ns_init_DEG_15_MovementParametersFixed
 
 // @f4 0x142a73c70
 namespace ns_init_DEG_1_MovementParametersFixed {
@@ -570,7 +552,6 @@ void init_DEG_1_MovementParametersFixed()
 }   // namespace ns_init_DEG_1_MovementParametersFixed
 
 // @f4 0x142a73c90
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementParametersFixed {
 extern unsigned char EmptyIdentifierSC_MovementParametersFixed[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -578,7 +559,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MovementParametersFixed()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MovementParametersFixed, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementParametersFixed
 
 // @f4 0x142a73ca0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementParametersFixed {
@@ -593,7 +573,6 @@ float init_bhkConvert_fBS2HkScaleSC_MovementParametersFixed()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementParametersFixed
 
 // @f4 0x142a73cc0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementParametersFixed {
 extern float DEG_15_MovementParametersFixed;
 extern float fMaxAngleToConsiderForwardC_MovementParametersFixed;
 
@@ -601,7 +580,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementParametersFixed
 {
     fMaxAngleToConsiderForwardC_MovementParametersFixed = DEG_15_MovementParametersFixed;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementParametersFixed
 
 // @f4 0x142a73ce0
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementParametersFixed {
@@ -615,7 +593,6 @@ void init_Movement_Constants_fSmallAngleS_MovementParametersFixed()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementParametersFixed
 
 // @f4 0x142a73d00
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementParametersFixed {
 extern float DEG_1_MovementParametersFixed;
 extern float fSmallAngleSpeedS_MovementParametersFixed;
 
@@ -623,7 +600,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementParametersFixed()
 {
     fSmallAngleSpeedS_MovementParametersFixed = DEG_1_MovementParametersFixed;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementParametersFixed
 
 // @f4 0x142a73d20
 namespace ns_init_bhkConvert_vBS2HkScaleSC_MovementParametersFixed {
@@ -641,7 +617,6 @@ void init_bhkConvert_vBS2HkScaleSC_MovementParametersFixed()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_MovementParametersFixed
 
 // @f4 0x142a73d50
-namespace ns_init_bhkConvert_vHk2BSScaleSC_MovementParametersFixed {
 extern float fHk2BSScaleSC_MovementParametersFixed;
 extern float vHk2BSScaleSC_MovementParametersFixed;
 extern float vHk2BSScaleSC_m128_f32_1_MovementParametersFixed;
@@ -653,7 +628,6 @@ void init_bhkConvert_vHk2BSScaleSC_MovementParametersFixed()
 	vHk2BSScaleSC_m128_f32_1_MovementParametersFixed = fHk2BSScaleSC_MovementParametersFixed;
 	vHk2BSScaleSC_m128_f32_2_MovementParametersFixed = fHk2BSScaleSC_MovementParametersFixed;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MovementParametersFixed
 
 // @f4 0x142bc61c0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementParametersFixed {
@@ -674,13 +648,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementParametersFixed
 
 // @f4 0x142bc6220
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementParametersFixed {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementParametersFixed()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementParametersFixed
 
 // @f4 0x142bc6230
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementParametersFixed {
@@ -692,10 +664,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementPara
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementParametersFixed
 
 // @f4 0x142bc6240
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementParametersFixed {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementParametersFixed()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementParametersFixed

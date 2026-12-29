@@ -344,7 +344,6 @@ void _subdivideRecursive(hkGeometry *geometry, int triIndex, float radius,
 }   // namespace ns_subdivideRecursive
 
 // @f4 0x141928db0
-namespace ns_hkDisplaySphere_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -358,7 +357,6 @@ void hkDisplaySphere_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkDisplaySphere_operator_delete
 
 // @f4 0x141928e00
 namespace ns_hkDisplaySphere_scalar_deleting_dtor {

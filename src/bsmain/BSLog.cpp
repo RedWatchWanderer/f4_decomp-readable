@@ -27,7 +27,6 @@ void localtime_s(void)
 }   // namespace ns_localtime_s
 
 // @f4 0x141cf37e0
-namespace ns_time_BSLog {
 extern void (*imp_time64)(void);
 
 void time_BSLog(void)
@@ -35,7 +34,6 @@ void time_BSLog(void)
     imp_time64();
     return;
 }
-}   // namespace ns_time_BSLog
 
 // @f4 0x141cf38f0
 namespace ns_BSLog_dtor {
@@ -101,7 +99,6 @@ void BSLog_MakeLogPath(const char* suffix, FixedString* output)
 }   // namespace ns_BSLog_MakeLogPath
 
 // @f4 0x141cf4060
-namespace ns_BSLog_MakeLogFilename {
 int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 BSFixedString& BSFixedString_operator_shl(BSFixedString* self, const char* text);
 
@@ -130,7 +127,6 @@ void BSLog_MakeLogFilename(const char* directory, const char* name, uint32_t num
     } while (++cursor != buffer + sizeof(buffer));
     BSFixedString_operator_shl(result, buffer);
 }
-}   // namespace ns_BSLog_MakeLogFilename
 
 // @f4 0x141cf4130
 namespace ns_BSLog_WriteData {
@@ -617,7 +613,6 @@ unsigned LogWriteThread::ThreadProc() {
 }   // namespace ns_LogWriteThread_ThreadProc
 
 // @f4 0x141cf4960
-namespace ns_GenerateTimestamp {
 extern "C" __declspec(dllimport) int64_t __cdecl _time64(int64_t* destTime);
 extern "C" __declspec(dllimport) int __cdecl _localtime64_s(void* tm, const int64_t* time);
 extern "C" __declspec(dllimport) size_t __cdecl strftime(char* dest, size_t count, const char* format, const void* tm);
@@ -631,7 +626,6 @@ extern "C" size_t GenerateTimestamp(char* dest, uint32_t count)
     _localtime64_s(tm, &t);
     return strftime(dest, count, &str_m_d_Y_I_M_S_p, tm);
 }
-}   // namespace ns_GenerateTimestamp
 
 // @f4 0x141cf49c0
 namespace ns_PathConcat {
@@ -807,7 +801,6 @@ uint32_t Find(BSLogPtrArray& array, BSLog*& key)
 }   // namespace ns_Find_BSLog_BSTArrayHeapAllocator_BSLog
 
 // @f4 0x141cf4dd0
-namespace ns_BSTArray_BSLog_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -820,7 +813,6 @@ void* BSTArray_BSLog_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSLog_BSTArrayHeapAllocator_ctor
 
 // @f4 0x141cf4e00
 namespace ns_BSTArray_BSLog_BSTArrayHeapAllocator_dtor {
@@ -997,7 +989,6 @@ void* Factory::BSTSingletonImplicit_LogWriteThread_QInstance()
 }   // namespace ns_BSTSingletonImplicit_LogWriteThread_QInstance
 
 // @f4 0x141cf50a0
-namespace ns_BSTArray_BSLog_BSTArrayHeapAllocator_Remove {
 void BSTArray_BSLog_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1015,7 +1006,6 @@ void BSTArray_BSLog_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, 
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_BSLog_BSTArrayHeapAllocator_Remove
 
 // @f4 0x142bfebc0
 namespace ns_atexit_BSTSingletonImplicit_instance_LogWriteThread {

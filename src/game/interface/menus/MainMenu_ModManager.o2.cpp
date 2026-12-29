@@ -657,7 +657,6 @@ bool MainMenu_ModManager_lambda_f5fed94e_operator_call(void* context, ManagedObj
 }   // namespace ns_MainMenu_ModManager_lambda_f5fed94e_operator_call
 
 // @f4 0x140b74d00
-namespace ns_MainMenu_ModManager_lambda_f5fed94e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -674,7 +673,6 @@ bool MainMenu_ModManager_lambda_f5fed94e_helper_func_cdecl(ManagedObject* const&
     }
     return true;
 }
-}   // namespace ns_MainMenu_ModManager_lambda_f5fed94e_helper_func_cdecl
 
 // @f4 0x140b74ec0
 namespace ns_BSTArray_Add_MainMenu_ModManager {

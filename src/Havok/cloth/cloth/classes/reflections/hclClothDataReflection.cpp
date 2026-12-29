@@ -77,7 +77,6 @@ uint64_t getVtablehclClothData()
 }   // namespace ns_getVtablehclClothData
 
 // @f4 0x141df9050
-namespace ns_hclClothData_ctor_hkFinishLoadedObjectFlag {
 extern void* hclClothData_vftable[];
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -87,7 +86,6 @@ void** hclClothData_ctor(void** apThis)
 	hkStringPtr_ctor_hkFinishLoadedObjectFlag(apThis + 2);
 	return apThis;
 }
-}   // namespace ns_hclClothData_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141df9080
 namespace ns_hkArray_hclBufferDefinition_hkContainerHeapAllocator_dtor {
@@ -552,7 +550,6 @@ void init_hclClothDataClass()
 }   // namespace ns_init_hclClothDataClass
 
 // @f4 0x142b0bd50
-namespace ns_init_hclClothDataClass_Members {
 extern uint64_t hclClothDataPlatformEnum;
 extern uint64_t hclClothDataClass_Members_7_m_enum;
 
@@ -560,7 +557,6 @@ extern uint64_t hclClothDataClass_Members_7_m_enum;
 void init_hclClothDataClass_Members() {
     hclClothDataClass_Members_7_m_enum = hclClothDataPlatformEnum;
 }
-}   // namespace ns_init_hclClothDataClass_Members
 
 // @f4 0x142b0bd60
 namespace ns_init_hclClothDataTypeInfo {

@@ -1107,12 +1107,10 @@ void projectOnPlanes(Vector4List* list, const __m128* input, __m128* output)
 }   // namespace ns_projectOnPlanes
 
 // @f4 0x1419f4650
-namespace ns_hkMath_min2_int_int_hkgpCgoInternals {
 int hkMath_min2_int_int_hkgpCgoInternals(int apArg1, int apArg2)
 {
     return (apArg1 < apArg2 ? apArg1 : apArg2);
 }
-}   // namespace ns_hkMath_min2_int_int_hkgpCgoInternals
 
 // @f4 0x1419f4660
 namespace ns_computeUnionOfSortedArray_hkgpCgoInternal_HTriangle {
@@ -3888,7 +3886,6 @@ template void hkArray<hkgpCgoInternal::VertexInfo, hkContainerHeapAllocator>::se
 }   // namespace ns_hkArray_hkgpCgoInternal_VertexInfo_hkContainerHeapAllocator_setSize
 
 // @f4 0x1419f71b0
-namespace ns_hkArray_int_hkContainerHeapAllocator_swap {
 void hkArray_int_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -3905,7 +3902,6 @@ void hkArray_int_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
   *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
-}   // namespace ns_hkArray_int_hkContainerHeapAllocator_swap
 
 // @f4 0x1419f71e0
 namespace ns_hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_swap {

@@ -155,7 +155,6 @@ bool CombatInventoryResourceManager::CheckResourceUnused(CombatInventoryItem* it
 }   // namespace ns_CombatInventoryResourceManager_CheckResourceUnused
 
 // @f4 0x141046290
-namespace ns_CompareSortedItems {
 extern "C" uint32_t CompareSortedItems(float* rcx, float* rdx)
 {
     float val_rdx = *rdx;
@@ -168,7 +167,6 @@ extern "C" uint32_t CompareSortedItems(float* rcx, float* rdx)
 
     return result;
 }
-}   // namespace ns_CompareSortedItems
 
 // @f4 0x14104b040
 namespace ns_CombatInventory_CalculateOptimalRange {

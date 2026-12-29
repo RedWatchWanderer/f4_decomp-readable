@@ -1737,7 +1737,6 @@ void init_Workshop_hCurrentSettledRef()
 }   // namespace ns_init_Workshop_hCurrentSettledRef
 
 // @f4 0x1429bc380
-namespace ns_init_Workshop_hCurrentWorkshop {
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern int Workshop_hCurrentWorkshop;
 
@@ -1745,7 +1744,6 @@ void init_Workshop_hCurrentWorkshop()
 {
 	Workshop_hCurrentWorkshop = BSUntypedPointerHandle_21_5_hNull;
 }
-}   // namespace ns_init_Workshop_hCurrentWorkshop
 
 // @f4 0x1429bc390
 namespace ns_init_Workshop_hEditSplineConnection {
@@ -2764,14 +2762,12 @@ void atexit_MustSnapObject() { BGSDefaultObject_dtor(&MustSnapObject); }
 }   // namespace ns_atexit_MustSnapObject
 
 // @f4 0x142b5ec80
-namespace ns_atexit_Workshop_ObjectTypeWaterKeyword_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char Workshop_ObjectTypeWaterKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_Workshop_ObjectTypeWaterKeyword_DO() { BGSDefaultObject_dtor(&Workshop_ObjectTypeWaterKeyword_DO); }
-}   // namespace ns_atexit_Workshop_ObjectTypeWaterKeyword_DO
 
 // @f4 0x142b5ec90
 namespace ns_atexit_PowerUtils_PowerConnectionKeyword {
@@ -3024,14 +3020,12 @@ void atexit_Workshop_WorkshopContainerLinkKeyword() { BGSDefaultObject_dtor(&Wor
 }   // namespace ns_atexit_Workshop_WorkshopContainerLinkKeyword
 
 // @f4 0x142b5f010
-namespace ns_atexit_WorkshopEditorPowerGridKeywordObject {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char WorkshopEditorPowerGridKeywordObject;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_WorkshopEditorPowerGridKeywordObject() { BGSDefaultObject_dtor(&WorkshopEditorPowerGridKeywordObject); }
-}   // namespace ns_atexit_WorkshopEditorPowerGridKeywordObject
 
 // @f4 0x142b5f020
 namespace ns_atexit_Workshop_WorkshopHideHappinessBarAVObject {
@@ -3184,14 +3178,12 @@ void atexit_Workshop_WorkshopMissingWaterAVObject() { BGSDefaultObject_dtor(&Wor
 }   // namespace ns_atexit_Workshop_WorkshopMissingWaterAVObject
 
 // @f4 0x142b5f110
-namespace ns_atexit_WorkshopNewDLC05List {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char WorkshopNewDLC05List;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_WorkshopNewDLC05List() { BGSDefaultObject_dtor(&WorkshopNewDLC05List); }
-}   // namespace ns_atexit_WorkshopNewDLC05List
 
 // @f4 0x142b5f120
 namespace ns_atexit_WorkshopNoRepairKeyword_DO {
@@ -3344,14 +3336,12 @@ void atexit_Workshop_WorkshopRatingFood() { BGSDefaultObject_dtor(&Workshop_Work
 }   // namespace ns_atexit_Workshop_WorkshopRatingFood
 
 // @f4 0x142b5f210
-namespace ns_atexit_Workshop_WorkshopRatingHappiness {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char Workshop_WorkshopRatingHappiness;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_Workshop_WorkshopRatingHappiness() { BGSDefaultObject_dtor(&Workshop_WorkshopRatingHappiness); }
-}   // namespace ns_atexit_Workshop_WorkshopRatingHappiness
 
 // @f4 0x142b5f220
 namespace ns_atexit_Workshop_WorkshopRatingPopulation {
@@ -3504,14 +3494,12 @@ void atexit_Workshop_WorkshopSplineObject() { BGSDefaultObject_dtor(&Workshop_Wo
 }   // namespace ns_atexit_Workshop_WorkshopSplineObject
 
 // @f4 0x142b5f310
-namespace ns_atexit_WorkshopStackedItemParentObject {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char WorkshopStackedItemParentObject;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_WorkshopStackedItemParentObject() { BGSDefaultObject_dtor(&WorkshopStackedItemParentObject); }
-}   // namespace ns_atexit_WorkshopStackedItemParentObject
 
 // @f4 0x142b5f320
 namespace ns_atexit_WorkshopStacksWhenSnappedAV {
@@ -3952,14 +3940,12 @@ void atexit_Workshop_QSource_eventSource_PowerOffEvent() { BSTEventSource_Worksh
 }   // namespace ns_atexit_Workshop_QSource_eventSource_PowerOffEvent
 
 // @f4 0x142b5f610
-namespace ns_atexit_Workshop_QSource_eventSource_PowerOnEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char Workshop_QSource_Workshop_PowerOnEvent_eventSource;
 void BSTEventSource_Workshop_PowerOnEvent_dtor(void *object);
 
 void atexit_Workshop_QSource_eventSource_PowerOnEvent() { BSTEventSource_Workshop_PowerOnEvent_dtor(&Workshop_QSource_Workshop_PowerOnEvent_eventSource); }
-}   // namespace ns_atexit_Workshop_QSource_eventSource_PowerOnEvent
 
 // @f4 0x142b5f620
 namespace ns_atexit_Workshop_QSource_eventSource_WorkshopModeEvent {
@@ -6466,7 +6452,6 @@ void SettingDestructor_sWorkshopWire()
 }   // namespace ns_atexit_Workshop_sWorkshopWire
 
 // @f4 0x142b609c0
-namespace ns_atexit_Workshop_spInputLayer {
 struct Object;
 struct MemoryManager;
 
@@ -6489,7 +6474,6 @@ void atexit_Workshop_spInputLayer()
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
 }
-}   // namespace ns_atexit_Workshop_spInputLayer
 
 // @f4 0x142b60a20
 namespace ns_atexit_Workshop_spSharedScrappableNPSystemData {

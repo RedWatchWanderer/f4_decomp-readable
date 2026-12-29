@@ -902,71 +902,51 @@ void DoBuildGeomArray::Recurse(NiAVObject *apAVObject, unsigned aStates) {
 }   // namespace ns_DoBuildGeomArray_Recurse
 
 // @f4 0x142c08650
-namespace ns_atexit_fInteriorMeshLODLevel1FadeDefault {
 // src: PC_PDB_2019 0x142b4a680: fInteriorMeshLODLevel1FadeDefault. One definition, two functions: its dynamic initializer 0x142b4a680 and its atexit
 // destructor 0x142c08650.
 SettingT<INIPrefSettingCollection> fInteriorMeshLODLevel1FadeDefault("fInteriorMeshLODLevel1FadeDist:Display", 2600.0f);
-}   // namespace ns_atexit_fInteriorMeshLODLevel1FadeDefault
 
 // @f4 0x142c08690
-namespace ns_atexit_fInteriorMeshLODLevel2FadeDefault {
 // src: PC_PDB_2019 0x142b4a6f0: fInteriorMeshLODLevel2FadeDefault. One definition, two functions: its dynamic initializer 0x142b4a6f0 and its atexit
 // destructor 0x142c08690.
 SettingT<INIPrefSettingCollection> fInteriorMeshLODLevel2FadeDefault("fInteriorMeshLODLevel2FadeDist:Display", 1950.0f);
-}   // namespace ns_atexit_fInteriorMeshLODLevel2FadeDefault
 
 // @f4 0x142c086d0
-namespace ns_atexit_fMeshLODFadeBoundDefault {
 // src: PC_PDB_2019 0x142b4a790: fMeshLODFadeBoundDefault. One definition, two functions: its dynamic initializer 0x142b4a790 and its atexit
 // destructor 0x142c086d0.
 SettingT<INIPrefSettingCollection> fMeshLODFadeBoundDefault("fMeshLODFadeBoundDefault:Display", 256.0f);
-}   // namespace ns_atexit_fMeshLODFadeBoundDefault
 
 // @f4 0x142c08710
-namespace ns_atexit_fMeshLODFadePercentDefault {
 // src: PC_PDB_2019 0x142b4a800: fMeshLODFadePercentDefault. One definition, two functions: its dynamic initializer 0x142b4a800 and its atexit
 // destructor 0x142c08710.
 SettingT<INIPrefSettingCollection> fMeshLODFadePercentDefault("fMeshLODFadePercentDefault:Display", 1.2f);
-}   // namespace ns_atexit_fMeshLODFadePercentDefault
 
 // @f4 0x142c08750
-namespace ns_atexit_fMeshLODFadeScalar {
 // src: PC_PDB_2019 0x142b4a870: fMeshLODFadeScalar. One definition, two functions: its dynamic initializer 0x142b4a870 and its atexit
 // destructor 0x142c08750.
 SettingT<INIPrefSettingCollection> fMeshLODFadeScalar("fMeshLODFadeScalar:Display", 1.0f);
-}   // namespace ns_atexit_fMeshLODFadeScalar
 
 // @f4 0x142c087d0
-namespace ns_atexit_fMeshLODLevel1FadeDist {
 // src: PC_PDB_2019 0x142b4a950: fMeshLODLevel1FadeDist. One definition, two functions: its dynamic initializer 0x142b4a950 and its atexit
 // destructor 0x142c087d0.
 SettingT<INIPrefSettingCollection> fMeshLODLevel1FadeDist("fMeshLODLevel1FadeDist:Display", 3500.0f);
-}   // namespace ns_atexit_fMeshLODLevel1FadeDist
 
 // @f4 0x142c08810
-namespace ns_atexit_fMeshLODLevel1FadeTreeDefault {
 // src: PC_PDB_2019 0x142b4a9c0: fMeshLODLevel1FadeTreeDefault. One definition, two functions: its dynamic initializer 0x142b4a9c0 and its atexit
 // destructor 0x142c08810.
 SettingT<INIPrefSettingCollection> fMeshLODLevel1FadeTreeDefault("fMeshLODLevel1FadeTreeDistance:Display", 2844.0f);
-}   // namespace ns_atexit_fMeshLODLevel1FadeTreeDefault
 
 // @f4 0x142c08850
-namespace ns_atexit_fMeshLODLevel2FadeDist {
 // src: PC_PDB_2019 0x142b4aa30: fMeshLODLevel2FadeDist. One definition, two functions: its dynamic initializer 0x142b4aa30 and its atexit
 // destructor 0x142c08850.
 SettingT<INIPrefSettingCollection> fMeshLODLevel2FadeDist("fMeshLODLevel2FadeDist:Display", 2000.0f);
-}   // namespace ns_atexit_fMeshLODLevel2FadeDist
 
 // @f4 0x142c08890
-namespace ns_atexit_fMeshLODLevel2FadeTreeDefault {
 // src: PC_PDB_2019 0x142b4aaa0: fMeshLODLevel2FadeTreeDefault. One definition, two functions: its dynamic initializer 0x142b4aaa0 and its atexit
 // destructor 0x142c08890.
 SettingT<INIPrefSettingCollection> fMeshLODLevel2FadeTreeDefault("fMeshLODLevel2FadeTreeDistance:Display", 2048.0f);
-}   // namespace ns_atexit_fMeshLODLevel2FadeTreeDefault
 
 // @f4 0x142c088d0
-namespace ns_atexit_fSkyCellRefFadeDistance {
 // src: PC_PDB_2019 0x142b4ab10: fSkyCellRefFadeDistance. One definition, two functions: its dynamic initializer 0x142b4ab10 and its atexit
 // destructor 0x142c088d0.
 SettingT<INIPrefSettingCollection> fSkyCellRefFadeDistance("fSkyCellRefFadeDistance", 150000.0f);
-}   // namespace ns_atexit_fSkyCellRefFadeDistance

@@ -841,11 +841,9 @@ SettingT<INISettingCollection> bEndOfPathTracksTargetWhenTargetNotFollowingPathS
 }   // namespace ns_init_bEndOfPathTracksTargetWhenTargetNotFollowingPathS
 
 // @f4 0x142a5b1d0
-namespace ns_init_bUseTargetNotFollowingPathBehaviorS {
 // src: PC_PDB_2019 0x142a5b1d0: bUseTargetNotFollowingPathBehaviorS. One definition, two functions: its dynamic initializer 0x142a5b1d0 and its atexit
 // destructor 0x142bba340.
 SettingT<INISettingCollection> bUseTargetNotFollowingPathBehaviorS("bUseTargetNotFollowingPathBehavior:AI", true);
-}   // namespace ns_init_bUseTargetNotFollowingPathBehaviorS
 
 // @f4 0x142a5bb00
 namespace ns_init_uFollowingCompanionFailsBeforeWarpAttempt {
@@ -855,11 +853,9 @@ SettingT<INISettingCollection> uFollowingCompanionFailsBeforeWarpAttempt("uFollo
 }   // namespace ns_init_uFollowingCompanionFailsBeforeWarpAttempt
 
 // @f4 0x142bba300
-namespace ns_atexit_bEndOfPathTracksTargetWhenTargetNotFollowingPathS {
 // src: PC_PDB_2019 0x142a5b170: bEndOfPathTracksTargetWhenTargetNotFollowingPathS. One definition, two functions: its dynamic initializer 0x142a5b170 and its atexit
 // destructor 0x142bba300.
 SettingT<INISettingCollection> bEndOfPathTracksTargetWhenTargetNotFollowingPathS("bEndOfPathTracksTargetWhenTargetNotFollowingPath:AI", false);
-}   // namespace ns_atexit_bEndOfPathTracksTargetWhenTargetNotFollowingPathS
 
 // @f4 0x142bba340
 namespace ns_atexit_bUseTargetNotFollowingPathBehaviorS {
@@ -869,11 +865,9 @@ SettingT<INISettingCollection> bUseTargetNotFollowingPathBehaviorS("bUseTargetNo
 }   // namespace ns_atexit_bUseTargetNotFollowingPathBehaviorS
 
 // @f4 0x142bba380
-namespace ns_atexit_fDefaultTimeAheadToCalculateGoalS {
 // src: PC_PDB_2019 0x142a5b250: fDefaultTimeAheadToCalculateGoalS. One definition, two functions: its dynamic initializer 0x142a5b250 and its atexit
 // destructor 0x142bba380.
 SettingT<INISettingCollection> fDefaultTimeAheadToCalculateGoalS("fDefaultTimeAheadToCalculateGoal:Pathfinding", 2.0f);
-}   // namespace ns_atexit_fDefaultTimeAheadToCalculateGoalS
 
 // @f4 0x142bba3c0
 namespace ns_atexit_fDistanceToStopMultiplierToBuildNewPathS {
@@ -883,11 +877,9 @@ SettingT<INISettingCollection> fDistanceToStopMultiplierToBuildNewPathS("fDistan
 }   // namespace ns_atexit_fDistanceToStopMultiplierToBuildNewPathS
 
 // @f4 0x142bba400
-namespace ns_atexit_fFollowingCompanionFailsAtDistanceRatio {
 // src: PC_PDB_2019 0x142a5b330: fFollowingCompanionFailsAtDistanceRatio. One definition, two functions: its dynamic initializer 0x142a5b330 and its atexit
 // destructor 0x142bba400.
 SettingT<INISettingCollection> fFollowingCompanionFailsAtDistanceRatio("fFollowingCompanionFailsAtDistanceRatio", 2.0f);
-}   // namespace ns_atexit_fFollowingCompanionFailsAtDistanceRatio
 
 // @f4 0x142bba440
 namespace ns_atexit_fFollowingCompanionPreferredWarpDistance {
@@ -897,11 +889,9 @@ SettingT<INISettingCollection> fFollowingCompanionPreferredWarpDistance("fFollow
 }   // namespace ns_atexit_fFollowingCompanionPreferredWarpDistance
 
 // @f4 0x142bba480
-namespace ns_atexit_fMaxSpeedPercentageReachedToMakeNewPathS {
 // src: PC_PDB_2019 0x142a5b450: fMaxSpeedPercentageReachedToMakeNewPathS. One definition, two functions: its dynamic initializer 0x142a5b450 and its atexit
 // destructor 0x142bba480.
 SettingT<INISettingCollection> fMaxSpeedPercentageReachedToMakeNewPathS("fMaxSpeedPercentageReachedToMakeNewPath:Pathfinding", 0.1f);
-}   // namespace ns_atexit_fMaxSpeedPercentageReachedToMakeNewPathS
 
 // @f4 0x142bba4c0
 namespace ns_atexit_fMaxTimeToStartMovingS {
@@ -911,11 +901,9 @@ SettingT<INISettingCollection> fMaxTimeToStartMovingS("fMaxTimeToStartMoving:Pat
 }   // namespace ns_atexit_fMaxTimeToStartMovingS
 
 // @f4 0x142bba500
-namespace ns_atexit_fMinTimeToStartMovingS {
 // src: PC_PDB_2019 0x142a5b530: fMinTimeToStartMovingS. One definition, two functions: its dynamic initializer 0x142a5b530 and its atexit
 // destructor 0x142bba500.
 SettingT<INISettingCollection> fMinTimeToStartMovingS("fMinTimeToStartMoving:Pathfinding", 0.25f);
-}   // namespace ns_atexit_fMinTimeToStartMovingS
 
 // @f4 0x142bba540
 namespace ns_atexit_fPathDistanceOnNewPathToCheckSpeedS {
@@ -925,11 +913,9 @@ SettingT<INISettingCollection> fPathDistanceOnNewPathToCheckSpeedS("fDistanceToC
 }   // namespace ns_atexit_fPathDistanceOnNewPathToCheckSpeedS
 
 // @f4 0x142bba580
-namespace ns_atexit_fPercentageOfRadiusToStartPathingIntoRequestS {
 // src: PC_PDB_2019 0x142a5b610: fPercentageOfRadiusToStartPathingIntoRequestS. One definition, two functions: its dynamic initializer 0x142a5b610 and its atexit
 // destructor 0x142bba580.
 SettingT<INISettingCollection> fPercentageOfRadiusToStartPathingIntoRequestS("fPercentageOfRadiusToStartPathingIntoRequest:Pathfinding", 0.8f);
-}   // namespace ns_atexit_fPercentageOfRadiusToStartPathingIntoRequestS
 
 // @f4 0x142bba5c0
 namespace ns_atexit_fPrecentageMinRadiusToGetFollowersToS {
@@ -939,8 +925,6 @@ SettingT<INISettingCollection> fPrecentageMinRadiusToGetFollowersToS("fPrecentag
 }   // namespace ns_atexit_fPrecentageMinRadiusToGetFollowersToS
 
 // @f4 0x142bba600
-namespace ns_atexit_uFollowingCompanionFailsBeforeWarpAttempt {
 // src: PC_PDB_2019 0x142a5bb00: uFollowingCompanionFailsBeforeWarpAttempt. One definition, two functions: its dynamic initializer 0x142a5bb00 and its atexit
 // destructor 0x142bba600.
 SettingT<INISettingCollection> uFollowingCompanionFailsBeforeWarpAttempt("uFollowingCompanionFailsBeforeWarpAttempt", 20u);
-}   // namespace ns_atexit_uFollowingCompanionFailsBeforeWarpAttempt

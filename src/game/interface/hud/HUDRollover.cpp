@@ -701,7 +701,6 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDRolloverStateEvent(void* ap
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDRolloverStateEvent
 
 // @f4 0x140ab2630
-namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_MultiActivateUseRolloverEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_MultiActivateUseRolloverEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent;
 void* BSTGlobalEvent_EventSource_ctor_MultiActivateUseRolloverEvent(void*, void*);
@@ -713,7 +712,6 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_MultiActivateUseRolloverEvent(
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent = BSTGlobalEvent_EventSource_ctor_MultiActivateUseRolloverEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_MultiActivateUseRolloverEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_MultiActivateUseRolloverEvent
 
 // @f4 0x140ab2660
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDRolloverStateEvent {
@@ -1948,7 +1946,6 @@ void BSTGlobalEvent_EventSource_HUDRolloverStateEvent_dtor(RegisteredObject* sel
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDRolloverStateEvent_dtor
 
 // @f4 0x140ab3c00
-namespace ns_BSTGlobalEvent_EventSource_MultiActivateUseRolloverEvent_dtor {
 void BSTEventSource_MultiActivateUseRolloverEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent;
@@ -1959,7 +1956,6 @@ void BSTGlobalEvent_EventSource_MultiActivateUseRolloverEvent_dtor(RegisteredObj
     self->dispatch = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent = nullptr;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_MultiActivateUseRolloverEvent_dtor
 
 // @f4 0x140ab3c30
 namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDRolloverStateEvent {
@@ -3578,7 +3574,6 @@ int BSTValueEventSink_HUDRolloverStateEvent_ProcessEvent()
 }   // namespace ns_BSTValueEventSink_HUDRolloverStateEvent_ProcessEvent
 
 // @f4 0x140ab53b0
-namespace ns_BSTValueEventSink_MultiActivateUseRolloverEvent_ProcessEvent {
 // BSTValueEventSink_MultiActivateUseRolloverEvent_ProcessEvent: 16 bytes.
 // src: disasm analysis
 extern "C" void BSTValueEventSink_MultiActivateUseRolloverEvent_OnEventReceived(void);
@@ -3588,7 +3583,6 @@ int BSTValueEventSink_MultiActivateUseRolloverEvent_ProcessEvent(void)
     BSTValueEventSink_MultiActivateUseRolloverEvent_OnEventReceived();
     return 0;
 }
-}   // namespace ns_BSTValueEventSink_MultiActivateUseRolloverEvent_ProcessEvent
 
 // @f4 0x140ab53c0
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDRolloverStateEvent {
@@ -4281,7 +4275,6 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDRollover
 
 // @f4 0x142a814a0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDRollover {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDRollover;
 
@@ -4289,7 +4282,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDRollover()
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDRollover);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDRollover
 
 // @f4 0x142a814b0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDRollover {

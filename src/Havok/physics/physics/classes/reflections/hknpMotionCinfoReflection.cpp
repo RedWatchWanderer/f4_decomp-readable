@@ -6,18 +6,14 @@
 #include <stdint.h>
 
 // @f4 0x141a6a710
-namespace ns_finishLoadedObjecthknpMotionCinfo {
 void finishLoadedObjecthknpMotionCinfo()
 {
 }
-}   // namespace ns_finishLoadedObjecthknpMotionCinfo
 
 // @f4 0x141a6a720
-namespace ns_cleanupLoadedObjecthknpMotionCinfo {
 void cleanupLoadedObjecthknpMotionCinfo()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthknpMotionCinfo
 
 // @f4 0x141a6a730
 namespace ns_hknpMotionCinfo_ctor_hkFinishLoadedObjectFlag {
@@ -33,16 +29,13 @@ hknpMotionCinfo_ctor_hkFinishLoadedObjectFlag::hknpMotionCinfo_ctor_hkFinishLoad
 }   // namespace ns_hknpMotionCinfo_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141a6a740
-namespace ns_hknpMotionCinfo_operator_new {
 // src: PC_PDB_2019 0x141a6a740  static void* hknpMotionCinfo::operator new(unsigned __int64, void* p)
 void* hknpMotionCinfo_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hknpMotionCinfo_operator_new
 
 // @f4 0x142ae8500
-namespace ns_init_hknpMotionCinfoClass {
 extern unsigned char hknpMotionCinfoClass_Members[];
 extern unsigned char hknpMotionCinfo_Default[];
 extern unsigned char hknpMotionCinfoClass[];
@@ -53,4 +46,3 @@ void init_hknpMotionCinfoClass()
 {
     hkClass_ctor(hknpMotionCinfoClass, "hknpMotionCinfo", 0, 112, 0, 0, 0, 0, hknpMotionCinfoClass_Members, 11, hknpMotionCinfo_Default, 0, 0, 1);
 }
-}   // namespace ns_init_hknpMotionCinfoClass

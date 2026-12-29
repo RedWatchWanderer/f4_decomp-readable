@@ -1008,7 +1008,6 @@ bool ExamineConfirmMenu_lambda_e58296b9_operator_call(uint32_t* key, uint64_t* v
 }   // namespace ns_ExamineConfirmMenu_lambda_e58296b9_operator_call
 
 // @f4 0x140b164a0
-namespace ns_ExamineConfirmMenu_lambda_c56ecb9e_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1019,7 +1018,6 @@ bool ExamineConfirmMenu_lambda_c56ecb9e_operator_call(uint32_t* key, uint64_t* v
     }
     return false;
 }
-}   // namespace ns_ExamineConfirmMenu_lambda_c56ecb9e_operator_call
 
 // @f4 0x140b16530
 namespace ns_ExamineConfirmMenu_lambda_d9a41000_operator_call {
@@ -1712,7 +1710,6 @@ template void InstantiateVtable<ExamineConfirmMenu>();
 }   // namespace ns_ExamineConfirmMenu_vector_deleting_dtor
 
 // @f4 0x140b16f50
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ExamineConfirmMenu {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -1731,7 +1728,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ExamineConfirmMenu(OwnedObject* 
     }
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ExamineConfirmMenu
 
 // @f4 0x140b16fa0
 #pragma push_macro("LocalGameMenuBase")
@@ -2110,7 +2106,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Examin
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExamineConfirmMenu
 
 // @f4 0x142a835e0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ExamineConfirmMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2118,7 +2113,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_E
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ExamineConfirmMenu
 
 // @f4 0x142a835f0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ExamineConfirmMenu {
@@ -2220,13 +2214,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExamineConf
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExamineConfirmMenu
 
 // @f4 0x142bcbf80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExamineConfirmMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExamineConfirmMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExamineConfirmMenu
 
 // @f4 0x142bcbf90
 namespace ns_atexit_UserEvents_QAccept_AcceptStr {

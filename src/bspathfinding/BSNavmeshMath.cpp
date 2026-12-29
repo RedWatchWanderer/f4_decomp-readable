@@ -894,7 +894,6 @@ bool BSNavmeshMath_Find2DIntersection_NiPoint2(const NavPoint2& a, const NavPoin
 }   // namespace ns_BSNavmeshMath_Find2DIntersection_NiPoint2
 
 // @f4 0x1424c70c0
-namespace ns_BSNavmeshMath_LineSegment2DIntersection {
 bool BSNavmeshMath_LineSegment2DIntersection(float *aSegmentStart,float *aSegmentEnd,float *aLineStart,float *aLineEnd)
 {
   return ((*aLineStart - *aSegmentStart) * (aLineEnd[1] - aSegmentStart[1]) -
@@ -902,7 +901,6 @@ bool BSNavmeshMath_LineSegment2DIntersection(float *aSegmentStart,float *aSegmen
          ((*aLineStart - *aSegmentEnd) * (aLineEnd[1] - aSegmentEnd[1]) -
          (*aLineEnd - *aSegmentEnd) * (aLineStart[1] - aSegmentEnd[1])) <= 0.0;
 }
-}   // namespace ns_BSNavmeshMath_LineSegment2DIntersection
 
 // @f4 0x1424c7390
 namespace ns_BSNavmeshMath_LineToLineSegment2DIntersection {
@@ -1671,7 +1669,6 @@ bool BSNavmeshMath::CheckArcAgainstCircle(const Sphere& aCircle1, const AngleSin
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
 // @f4 0x1424c9160
-namespace ns_BSNavmeshMath_AngleWithinRange {
 extern "C" const float TWOPI_BSNavmeshMath;
 
 bool BSNavmeshMath_AngleWithinRange(float value, float first, float second, bool flag)
@@ -1694,7 +1691,6 @@ bool BSNavmeshMath_AngleWithinRange(float value, float first, float second, bool
         return value <= first || value >= second;
     return value >= second && value <= first;
 }
-}   // namespace ns_BSNavmeshMath_AngleWithinRange
 
 // @f4 0x1424c93a0
 namespace ns_BSNavmeshMath_RaySphereIntersection {

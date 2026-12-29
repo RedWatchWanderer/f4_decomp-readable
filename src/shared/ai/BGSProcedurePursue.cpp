@@ -1033,14 +1033,12 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedurePursueParamTypes(const void
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedurePursueParamTypes
 
 // @f4 0x1406f2f50
-namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedurePursueParamTypes {
 extern const BGSProcedureParamInfo kProcedurePursueParamTypes_2[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedurePursueParamTypes(const void*, uint32_t index)
 {
     return kProcedurePursueParamTypes_2[index].name;
 }
-}   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedurePursueParamTypes
 
 // @f4 0x1406f2f70
 namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedurePursueParamTypes {
@@ -1273,7 +1271,6 @@ void init_BGSTypedItem_TypeName_BGSProcedureFollowExecState_BGSProcedurePursue()
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureFollowExecState_BGSProcedurePursue
 
 // @f4 0x142a5e5a0
-namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedurePursue {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureTreeProcedure[];
 void BSFixedString_ctor(void* string);
 void atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedurePursue();
@@ -1284,7 +1281,6 @@ int init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedurePursue() {
     BSFixedString_ctor(BGSTypedItem_TypeName_BGSProcedureTreeProcedure);
     return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedurePursue);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedurePursue
 
 // @f4 0x142a5e5c0
 namespace ns_init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedurePursue {
@@ -1479,7 +1475,6 @@ void init_Movement_Constants_fSmallAngleS_BGSProcedurePursue()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSProcedurePursue
 
 // @f4 0x142a5e790
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSProcedurePursue {
 extern float DEG_1_BGSProcedurePursue;
 extern float fSmallAngleSpeedS_BGSProcedurePursue;
 
@@ -1487,7 +1482,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSProcedurePursue()
 {
     fSmallAngleSpeedS_BGSProcedurePursue = DEG_1_BGSProcedurePursue;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSProcedurePursue
 
 // @f4 0x142a5e7b0
 namespace ns_init_kProcedurePursueParamTypes {
@@ -1700,14 +1694,12 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedurePursueParamTypes_BGSPr
 }   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedurePursueParamTypes_BGSProcedurePursue
 
 // @f4 0x142bbb480
-namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedurePursue {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName;
 void BSFixedString_dtor(void *object);
 
 void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedurePursue() { BSFixedString_dtor(&BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName); }
-}   // namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedurePursue
 
 // @f4 0x142bbb490
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureFollowExecState_BGSProcedurePursue {

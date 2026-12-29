@@ -1013,7 +1013,6 @@ bool nsFlashCompass_FindFirstMatchAndRemove(void* owner, void* first, void* seco
 }   // namespace ns_nsFlashCompass_FindFirstMatchAndRemove
 
 // @f4 0x140a1dae0
-namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingLongSubtitleEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
@@ -1031,7 +1030,6 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingLongSubtitleEvent(LazyA
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingLongSubtitleEvent = BSTGlobalEvent_EventSource_ctor_ShowingLongSubtitleEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingLongSubtitleEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingLongSubtitleEvent
 
 // @f4 0x140a1db10
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingLongSubtitleEvent {
@@ -1973,7 +1971,6 @@ void BSTGlobalEvent_EventSource_dtor_ShowingLongSubtitleEvent(RegisteredObject* 
 }   // namespace ns_BSTGlobalEvent_EventSource_dtor_ShowingLongSubtitleEvent
 
 // @f4 0x140a1ed00
-namespace ns_BSTGlobalEvent_EventSource_ShowingLongSubtitleEvent_dtor {
 void BSTEventSource_ShowingLongSubtitleEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingLongSubtitleEvent;
@@ -1984,7 +1981,6 @@ void BSTGlobalEvent_EventSource_ShowingLongSubtitleEvent_dtor(RegisteredObject* 
     self->dispatch = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_ShowingLongSubtitleEvent = nullptr;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ShowingLongSubtitleEvent_dtor
 
 // @f4 0x140a1ed80
 namespace ns_HUDCompass_dtor {
@@ -2385,7 +2381,6 @@ void* HUDCompassBase_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_HUDCompassBase_scalar_deleting_dtor
 
 // @f4 0x140a1f4a0
-namespace ns_PowerArmorHUDCompass_scalar_deleting_dtor {
 struct Node;
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2406,7 +2401,6 @@ Node* PowerArmorHUDCompass_scalar_deleting_dtor(Node* node, uint32_t deletionFla
     }
     return node;
 }
-}   // namespace ns_PowerArmorHUDCompass_scalar_deleting_dtor
 
 // @f4 0x140a1f500
 namespace ns_BSTArray_Add_ShowingLongSubtitleEvent {
@@ -4285,7 +4279,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDCompass
 
 // @f4 0x142a78840
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDCompass {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -4298,7 +4291,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDCompass
 
 // @f4 0x142a78890
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCompass {
@@ -4334,7 +4326,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDCompass()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDCompass
 
 // @f4 0x142a788c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HUDCompass {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HUDCompass;
 
@@ -4342,7 +4333,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HUDCompass()
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HUDCompass);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HUDCompass
 
 // @f4 0x142a788d0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCompass {
@@ -4380,7 +4370,6 @@ void init_DEG_180_HUDCompass()
 }   // namespace ns_init_DEG_180_HUDCompass
 
 // @f4 0x142a78920
-namespace ns_init_DEG_1_HUDCompass {
 extern float DEG_TO_RAD_HUDCompass;
 extern float DEG_1_HUDCompass;
 
@@ -4388,7 +4377,6 @@ void init_DEG_1_HUDCompass()
 {
     DEG_1_HUDCompass = DEG_TO_RAD_HUDCompass;
 }
-}   // namespace ns_init_DEG_1_HUDCompass
 
 // @f4 0x142a78940
 namespace ns_init_DEG_270_HUDCompass {
@@ -4426,7 +4414,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDCompass()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDCompass
 
 // @f4 0x142a78990
-namespace ns_init_bCompMarkerLog {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -4447,7 +4434,6 @@ void InitINISetting_bCompMarkerLog_Interface()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_bCompMarkerLog);
 }
-}   // namespace ns_init_bCompMarkerLog
 
 // @f4 0x142a78a50
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDCompass {
@@ -4484,7 +4470,6 @@ void init_Movement_Constants_fSmallAngleS_HUDCompass()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_HUDCompass
 
 // @f4 0x142a78ab0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDCompass {
 extern float DEG_1_HUDCompass;
 extern float fSmallAngleSpeedS_HUDCompass;
 
@@ -4492,7 +4477,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_HUDCompass()
 {
     fSmallAngleSpeedS_HUDCompass = DEG_1_HUDCompass;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDCompass
 
 // @f4 0x142a78ad0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDCompass {
@@ -4543,13 +4527,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCompass
 
 // @f4 0x142bc81f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCompass {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCompass()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCompass
 
 // @f4 0x142bc8200
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HUDCompass {
@@ -4579,13 +4561,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HUDCompass()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HUDCompass
 
 // @f4 0x142bc8230
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCompass {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCompass()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCompass
 
 // @f4 0x142bc8240
 namespace ns_atexit_bCompMarkerLog {

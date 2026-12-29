@@ -744,7 +744,6 @@ void hkbSenseHandleModifier_operator_new(unsigned long long value)
 }   // namespace ns_hkbSenseHandleModifier_operator_new
 
 // @f4 0x141ef5470
-namespace ns_hkbSenseHandleModifier_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -758,7 +757,6 @@ void hkbSenseHandleModifier_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbSenseHandleModifier_operator_delete
 
 // @f4 0x141ef5610
 namespace ns_hkbSenseHandleModifier_Range_operator_assign {

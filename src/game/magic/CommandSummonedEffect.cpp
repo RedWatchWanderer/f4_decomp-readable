@@ -338,7 +338,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CommandSummonedEffect(
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CommandSummonedEffect
 
 // @f4 0x142a94d30
-namespace ns_init_DEG_15_CommandSummonedEffect {
 extern float DEG_1_CommandSummonedEffect;
 extern float real_41700000;
 extern float DEG_15_CommandSummonedEffect;
@@ -347,7 +346,6 @@ void init_DEG_15_CommandSummonedEffect()
 {
 	DEG_15_CommandSummonedEffect = real_41700000 * DEG_1_CommandSummonedEffect;
 }
-}   // namespace ns_init_DEG_15_CommandSummonedEffect
 
 // @f4 0x142a94d50
 namespace ns_init_DEG_1_CommandSummonedEffect {
@@ -431,7 +429,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_CommandSummonedEffect()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CommandSummonedEffect
 
 // @f4 0x142a94e30
-namespace ns_init_bhkConvert_vBS2HkScaleSC_CommandSummonedEffect {
 extern float fBS2HkScaleSC_CommandSummonedEffect;
 extern float vBS2HkScaleSC_CommandSummonedEffect;
 extern float vBS2HkScaleSC_m128_f32_1_CommandSummonedEffect;
@@ -443,7 +440,6 @@ void init_bhkConvert_vBS2HkScaleSC_CommandSummonedEffect()
 	vBS2HkScaleSC_m128_f32_1_CommandSummonedEffect = fBS2HkScaleSC_CommandSummonedEffect;
 	vBS2HkScaleSC_m128_f32_2_CommandSummonedEffect = fBS2HkScaleSC_CommandSummonedEffect;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CommandSummonedEffect
 
 // @f4 0x142a94e60
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CommandSummonedEffect {

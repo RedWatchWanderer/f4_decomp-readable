@@ -198,13 +198,11 @@ void NullPathBuilderTracker_dtor(void* self)
 }   // namespace ns_NullPathBuilderTracker_dtor
 
 // @f4 0x142520590
-namespace ns_NullPathBuilderTracker_TrackMessageWithPathingLocation {
 class NullPathBuilderTracker;
 
 void NullPathBuilderTracker_TrackMessageWithPathingLocation(NullPathBuilderTracker*)
 {
 }
-}   // namespace ns_NullPathBuilderTracker_TrackMessageWithPathingLocation
 
 // @f4 0x1425205a0
 namespace ns_NullPathBuilderTracker_TrackMessage {
@@ -489,7 +487,6 @@ BSPathing::UPDATE_DETAILED_PATH_RESULT BSPathBuilder::UpdateDetailedPath(unsigne
 }   // namespace ns_BSPathBuilder_UpdateDetailedPath
 
 // @f4 0x142520dd0
-namespace ns_BSPathBuilder_UpdatePathMoveToLow {
 void BSPathingSolution_ClearCurrentDetailedPath(void* target);
 
 // Calls BSPathingSolution_ClearCurrentDetailedPath on the object's pointer at offset 0x40 and returns 1.
@@ -498,7 +495,6 @@ uint32_t BSPathBuilder_UpdatePathMoveToLow(char* object)
     BSPathingSolution_ClearCurrentDetailedPath(*reinterpret_cast<void**>(object + 0x40));
     return 1;
 }
-}   // namespace ns_BSPathBuilder_UpdatePathMoveToLow
 
 // @f4 0x142520df0
 namespace ns_BSPathBuilder_UpdatePathMoveToHigh {
@@ -2115,7 +2111,6 @@ void* BSScrapArray_int_ctor_BSPathBuilder(void* apThis)
 }   // namespace ns_BSScrapArray_int_ctor_BSPathBuilder
 
 // @f4 0x1425284a0
-namespace ns_BSScrapArray_BSPathBuilder_ApplyMeanderSettings_5_NodeData_ctor {
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_BSPathBuilder_ApplyMeanderSettings_5_NodeData_ctor(InitializedOwner* self)
@@ -2126,7 +2121,6 @@ InitializedOwner* BSScrapArray_BSPathBuilder_ApplyMeanderSettings_5_NodeData_cto
     BSTArrayBase_ctor(&self->childStorage);
     return self;
 }
-}   // namespace ns_BSScrapArray_BSPathBuilder_ApplyMeanderSettings_5_NodeData_ctor
 
 // @f4 0x1425284d0
 namespace ns_BSScrapArray_BSPathBuilder_ApplyMeanderSettings_41_NodeLocationData_ctor {
@@ -2231,7 +2225,6 @@ Arr* __fastcall Arr::InitCap(uint32_t a, uint32_t b) {
 }   // namespace ns_BSTArray_int_BSScrapArrayAllocator_ctor_BSPathBuilder
 
 // @f4 0x142528600
-namespace ns_BSTArray_ctor_NodeData {
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_ctor_NodeData(InitializedOwner* self)
@@ -2242,7 +2235,6 @@ InitializedOwner* BSTArray_ctor_NodeData(InitializedOwner* self)
     BSTArrayBase_ctor(&self->childStorage);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_NodeData
 
 // @f4 0x142528630
 namespace ns_BSTArray_ctor_NodeLocationData {
@@ -2470,7 +2462,6 @@ ScrapTable::ScrapTable(uint32_t initialSize)
 }   // namespace ns_BSTScatterTableBase_ctor_BSNavmesh
 
 // @f4 0x142528930
-namespace ns_BSTScatterTableScrapAllocator_ctor_BSNavmesh {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
@@ -2486,7 +2477,6 @@ void* BSTScatterTableScrapAllocator_ctor_BSNavmesh(void* apArg1)
     *reinterpret_cast<void**>(apArg1) = result;
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableScrapAllocator_ctor_BSNavmesh
 
 // @f4 0x142528970
 namespace ns_BSTScrapHashMap_ctor_BSNavmesh {
@@ -2643,7 +2633,6 @@ void AllocatorArray::BSTArray_dtor_NodeData()
 }   // namespace ns_BSTArray_dtor_NodeData
 
 // @f4 0x142528b40
-namespace ns_BSTArray_dtor_NodeLocationData {
 extern void BSPathingLocation_dtor(void* elem);
 extern void BSScrapArrayAllocator_Deallocate(void* self);
 extern void BSTArrayBase_dtor(void* base);
@@ -2667,7 +2656,6 @@ void BSTArray_dtor_NodeLocationData(void* self)
     }
     BSTArrayBase_dtor(base + 0x18);
 }
-}   // namespace ns_BSTArray_dtor_NodeLocationData
 
 // @f4 0x142528ba0
 namespace ns_BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_dtor {
@@ -3649,14 +3637,12 @@ uint32_t MaskByteAt2BBy1(const uint8_t* fields) {
 }   // namespace ns_BSVirtualPathingNode_HasNavMesh
 
 // @f4 0x142529ad0
-namespace ns_BSNavmeshInfo_HasPrefferedConnections {
 // Answers whether the 16-bit count at offset 0x58 is below the 16-bit limit at offset 0x3A.
 bool BSNavmeshInfo_HasPrefferedConnections(const void* object)
 {
     const char* bytes = static_cast<const char*>(object);
     return *reinterpret_cast<const unsigned short*>(bytes + 0x58) < *reinterpret_cast<const unsigned short*>(bytes + 0x3A);
 }
-}   // namespace ns_BSNavmeshInfo_HasPrefferedConnections
 
 // @f4 0x142529ae0
 namespace ns_BSTScatterTableKernel_HashToEntry_BSNavmesh {
@@ -3784,7 +3770,6 @@ bool BSTArray_Insert_BSPathBuilder(ScrapArray* array, uint32_t index, const Elem
 }   // namespace ns_BSTArray_Insert_BSPathBuilder
 
 // @f4 0x142529cf0
-namespace ns_BSTArray_InsertUninitialized_BSPathBuilder {
 uint32_t BSTArrayBase_InsertUninitialized(char*, void*, char*, uint32_t, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
@@ -3803,7 +3788,6 @@ uint32_t BSTArray_InsertUninitialized_BSPathBuilder(char* self, uint32_t aiIndex
     uint32_t result3 = BSTArrayBase_InsertUninitialized((self + 0x18), &out1, value2, value1, aiIndex, 0x10);
     return result3;
 }
-}   // namespace ns_BSTArray_InsertUninitialized_BSPathBuilder
 
 // @f4 0x142529d30
 namespace ns_BSTArray_MoveItems_BSPathBuilder {
@@ -4087,7 +4071,6 @@ void init_DEG_15_BSPathBuilder()
 }   // namespace ns_init_DEG_15_BSPathBuilder
 
 // @f4 0x142b3b900
-namespace ns_init_DEG_1_BSPathBuilder {
 extern float DEG_TO_RAD_BSPathBuilder;
 extern float DEG_1_BSPathBuilder;
 
@@ -4095,7 +4078,6 @@ void init_DEG_1_BSPathBuilder()
 {
     DEG_1_BSPathBuilder = DEG_TO_RAD_BSPathBuilder;
 }
-}   // namespace ns_init_DEG_1_BSPathBuilder
 
 // @f4 0x142b3b920
 namespace ns_init_autoRegisterPathBuilderBSPathingRequest {
@@ -4161,7 +4143,6 @@ void InitINISetting_bUseRayCasts_Pathfinding()
 }   // namespace ns_init_bUseRayCasts
 
 // @f4 0x142b3ba10
-namespace ns_init_bUseStraightLineCheckFirst {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -4182,7 +4163,6 @@ void InitINISetting_bUseStraightLineCheckFirst_Pathfinding()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_bUseStraightLineCheckFirst);
 }
-}   // namespace ns_init_bUseStraightLineCheckFirst
 
 // @f4 0x142b3ba70
 namespace ns_init_bUseTangentSmoothingSC {
@@ -4231,7 +4211,6 @@ void init_Movement_Constants_fSmallAngleS_BSPathBuilder()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BSPathBuilder
 
 // @f4 0x142b3bb10
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSPathBuilder {
 extern float DEG_1_BSPathBuilder;
 extern float fSmallAngleSpeedS_BSPathBuilder;
 
@@ -4239,7 +4218,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSPathBuilder()
 {
     fSmallAngleSpeedS_BSPathBuilder = DEG_1_BSPathBuilder;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSPathBuilder
 
 // @f4 0x142b3bb30
 namespace ns_init_uSmallNavmeshInfoPathSC {
@@ -4299,7 +4277,6 @@ void DestroyINISetting_bCreateDebugInfo_Pathfinding()
 }   // namespace ns_atexit_bCreateDebugInfo
 
 // @f4 0x142c02d40
-namespace ns_atexit_bUseRayCasts {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -4316,7 +4293,6 @@ void DestroyINISetting_bUseRayCasts_Pathfinding()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bUseRayCasts));
 	Setting_dtor(&bUseRayCasts);
 }
-}   // namespace ns_atexit_bUseRayCasts
 
 // @f4 0x142c02d80
 namespace ns_atexit_bUseStraightLineCheckFirst {

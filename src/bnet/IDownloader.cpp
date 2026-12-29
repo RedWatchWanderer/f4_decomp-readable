@@ -7,7 +7,6 @@
 #include <new>
 
 // @f4 0x14261bc30
-namespace ns_bnet_IDownloader_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -18,4 +17,3 @@ void bnet_IDownloader_dtor(void* self)
 {
     *(void**)self = bnet_IDownloader_vftable;
 }
-}   // namespace ns_bnet_IDownloader_dtor

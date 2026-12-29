@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x141df2a20
-namespace ns_finishLoadedObjectBSSpeedSamplerModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSSpeedSamplerModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -12,7 +11,6 @@ void finishLoadedObjectBSSpeedSamplerModifier(void* apThis)
 	if (apThis)
 		BSSpeedSamplerModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSSpeedSamplerModifier
 
 // @f4 0x141df2a40
 namespace ns_cleanupLoadedObjectBSSpeedSamplerModifier {
@@ -63,7 +61,6 @@ void* getVtableBSSpeedSamplerModifier()
 }   // namespace ns_getVtableBSSpeedSamplerModifier
 
 // @f4 0x142b08c60
-namespace ns_init_BSSpeedSamplerModifierClass {
 extern unsigned char BSSpeedSamplerModifierClass_Members[];
 extern unsigned char BSSpeedSamplerModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -75,10 +72,8 @@ void init_BSSpeedSamplerModifierClass()
 {
     hkClass_ctor(BSSpeedSamplerModifierClass, "BSSpeedSamplerModifier", hkbModifierClass, 104, 0, 0, 0, 0, BSSpeedSamplerModifierClass_Members, 4, BSSpeedSamplerModifier_Default, 0, 0, 1);
 }
-}   // namespace ns_init_BSSpeedSamplerModifierClass
 
 // @f4 0x142b08cd0
-namespace ns_init_BSSpeedSamplerModifierTypeInfo {
 extern const void* BSSpeedSamplerModifierTypeInfo;
 extern const void* BSSpeedSamplerModifierTypeInfo_m_scopedName;
 extern void (*BSSpeedSamplerModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -101,4 +96,3 @@ void init_BSSpeedSamplerModifierTypeInfo()
 	BSSpeedSamplerModifierTypeInfo_m_vtable = pResult;
 	BSSpeedSamplerModifierTypeInfo_m_size = 0x68;
 }
-}   // namespace ns_init_BSSpeedSamplerModifierTypeInfo

@@ -23,7 +23,6 @@ bool IsRelativeFilePath(const char *path) {
 }   // namespace ns_NiPath_IsRelative
 
 // @f4 0x141b3e680
-namespace ns_NiPath_GetCurrentWorkingDirectory {
 extern "C" __declspec(dllimport) char* __cdecl _getcwd(char* buffer, int size);
 
 // src: CRT import (_getcwd); true when the working directory fits the buffer. Name unknown.
@@ -31,7 +30,6 @@ bool NiPath_GetCurrentWorkingDirectory(char* buffer, int size)
 {
     return _getcwd(buffer, size) != 0;
 }
-}   // namespace ns_NiPath_GetCurrentWorkingDirectory
 
 // @f4 0x141b3e6a0
 namespace ns_NiPath_GetExecutableDirectory {

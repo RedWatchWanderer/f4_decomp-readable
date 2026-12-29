@@ -206,7 +206,6 @@ bool HitCaster_lambda_7e9af140_operator_call(void* unused, Record** recordSlot) 
 }   // namespace ns_HitCaster_lambda_7e9af140_operator_call
 
 // @f4 0x140636350
-namespace ns_HitCaster_lambda_7e9af140_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -223,7 +222,6 @@ bool HitCaster_lambda_7e9af140_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_HitCaster_lambda_7e9af140_helper_func_cdecl
 
 // @f4 0x1406363d0
 namespace ns_HitCaster_lambda_2996617c_operator_call {
@@ -262,14 +260,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HitCaster(vo
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HitCaster
 
 // @f4 0x1429d95f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HitCaster {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HitCaster;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HitCaster(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HitCaster);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HitCaster
 
 // @f4 0x1429d9600
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HitCaster {
@@ -310,7 +306,6 @@ void init_bhkConvert_vBS2HkScaleSC_HitCaster()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HitCaster
 
 // @f4 0x1429d9740
-namespace ns_init_bhkConvert_vHk2BSScaleSC_HitCaster {
 extern float fHk2BSScaleSC_HitCaster;
 extern float vHk2BSScaleSC_HitCaster;
 extern float vHk2BSScaleSC_m128_f32_1_HitCaster;
@@ -322,7 +317,6 @@ void init_bhkConvert_vHk2BSScaleSC_HitCaster()
 	vHk2BSScaleSC_m128_f32_1_HitCaster = fHk2BSScaleSC_HitCaster;
 	vHk2BSScaleSC_m128_f32_2_HitCaster = fHk2BSScaleSC_HitCaster;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HitCaster
 
 // @f4 0x142b70350
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HitCaster {

@@ -5630,7 +5630,6 @@ ReturnToCombatAreaCreator* ReturnToCombatAreaCreator::AutoRegisterCreator_ctor_C
 }   // namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorMisc_2
 
 // @f4 0x141173190
-namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorMisc {
 // Constructor of AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatPath>,
 // CombatPathRequestGeneric<CombatPathingGoalPolicyFindValidLocation,
 // CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>>: stores the
@@ -5656,7 +5655,6 @@ void* AutoRegisterCreator_ctor_CombatPathingGoalPolicyFindValidLocation(void** s
     *self = (void*)AutoRegisterCreator_vftable_CombatPathingGoalPolicyFindValidLocation;
     return self;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorMisc
 
 // @f4 0x1411731e0
 namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorMisc_2 {
@@ -15996,7 +15994,6 @@ void* CombatPathT_BuildPath_CombatCoveredPath_CombatPathRequestGeneric_CombatPat
 }   // namespace ns_CombatPathT_BuildPath_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea
 
 // @f4 0x14117a240
-namespace ns_CombatPathT_BuildPath_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation {
 // src: reasoned name
 
 void* CombatPathRequest_Build_CombatPathingGoalPolicyFindValidLocation(void*, void*);
@@ -16005,7 +16002,6 @@ void* CombatPathT_BuildPath_CombatPath_CombatPathRequestGeneric_CombatPathingGoa
 {
     return CombatPathRequest_Build_CombatPathingGoalPolicyFindValidLocation(rcx + 64, rcx);
 }
-}   // namespace ns_CombatPathT_BuildPath_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation
 
 // @f4 0x14117a250
 namespace ns_CombatPathT_BuildPath_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea {

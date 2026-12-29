@@ -647,11 +647,9 @@ SettingT<INISettingCollection> uMaxLooksMenuFaceUpdateRate("uMaxLooksMenuFaceUpd
 }   // namespace ns_init_uMaxLooksMenuFaceUpdateRate
 
 // @f4 0x142bccb30
-namespace ns_atexit_fGamepadCursorSpeedLooksMenu_G {
 // src: PC_PDB_2019 0x142a84d80: fGamepadCursorSpeedLooksMenu_G. One definition, two functions: its dynamic initializer 0x142a84d80 and its atexit
 // destructor 0x142bccb30.
 SettingT<INISettingCollection> fGamepadCursorSpeedLooksMenu_G("fGamepadCursorSpeedLooksMenu_G:Interface", 650.0f);
-}   // namespace ns_atexit_fGamepadCursorSpeedLooksMenu_G
 
 // @f4 0x142bccb70
 namespace ns_atexit_fLooksMenuBodyMouseScale {
@@ -703,11 +701,9 @@ SettingT<INISettingCollection> fLooksMenuDirectionRepeatRateShort("fLooksMenuDir
 }   // namespace ns_atexit_fLooksMenuDirectionRepeatRateShort
 
 // @f4 0x142bccd30
-namespace ns_atexit_fLooksMenuHeadMousePitchScale {
 // src: PC_PDB_2019 0x142a85100: fLooksMenuHeadMousePitchScale. One definition, two functions: its dynamic initializer 0x142a85100 and its atexit
 // destructor 0x142bccd30.
 SettingT<INISettingCollection> fLooksMenuHeadMousePitchScale("fLooksMenuHeadMousePitchScale:Interface", 0.11f);
-}   // namespace ns_atexit_fLooksMenuHeadMousePitchScale
 
 // @f4 0x142bccd70
 namespace ns_atexit_fLooksMenuHeadMouseSculptScale {
@@ -759,11 +755,9 @@ SettingT<INISettingCollection> fLooksMenuHeadTrackYawMin("fLooksMenuHeadTrackYaw
 }   // namespace ns_atexit_fLooksMenuHeadTrackYawMin
 
 // @f4 0x142bccf30
-namespace ns_atexit_fLooksMenuHeadTrackYawScale {
 // src: PC_PDB_2019 0x142a85480: fLooksMenuHeadTrackYawScale. One definition, two functions: its dynamic initializer 0x142a85480 and its atexit
 // destructor 0x142bccf30.
 SettingT<INISettingCollection> fLooksMenuHeadTrackYawScale("fLooksMenuHeadTrackYawScale:Interface", 70.0f);
-}   // namespace ns_atexit_fLooksMenuHeadTrackYawScale
 
 // @f4 0x142bccf70
 namespace ns_atexit_fLooksMenuLookAtHeadOnGain {

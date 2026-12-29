@@ -6,7 +6,6 @@
 #include "shared/hkTypeInfo.h"
 
 // @f4 0x141de6130
-namespace ns_finishLoadedObjecthkbRigidBodyRagdollControlsModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbRigidBodyRagdollControlsModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -16,7 +15,6 @@ void finishLoadedObjecthkbRigidBodyRagdollControlsModifier(void* apThis)
 	if (apThis)
 		hkbRigidBodyRagdollControlsModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbRigidBodyRagdollControlsModifier
 
 // @f4 0x141de6150
 namespace ns_cleanupLoadedObjecthkbRigidBodyRagdollControlsModifier {
@@ -68,7 +66,6 @@ void* getVtablehkbCharacterControllerModifier()
 }   // namespace ns_getVtablehkbRigidBodyRagdollControlsModifier
 
 // @f4 0x142afea50
-namespace ns_init_hkbRigidBodyRagdollControlsModifierClass {
 extern unsigned char hkbRigidBodyRagdollControlsModifierClass_Members[];
 extern unsigned char hkbRigidBodyRagdollControlsModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -80,10 +77,8 @@ void init_hkbRigidBodyRagdollControlsModifierClass()
 {
     hkClass_ctor(hkbRigidBodyRagdollControlsModifierClass, "hkbRigidBodyRagdollControlsModifier", hkbModifierClass, 176, 0, 0, 0, 0, hkbRigidBodyRagdollControlsModifierClass_Members, 3, hkbRigidBodyRagdollControlsModifier_Default, 0, 0, 4);
 }
-}   // namespace ns_init_hkbRigidBodyRagdollControlsModifierClass
 
 // @f4 0x142afeac0
-namespace ns_init_hkbRigidBodyRagdollControlsModifierTypeInfo {
 extern hkTypeInfo hkbRigidBodyRagdollControlsModifierTypeInfo;
 const void* getVtablehkbRigidBodyRagdollControlsModifier();
 void finishLoadedObjecthkbRigidBodyRagdollControlsModifier(void* object, int finishing);
@@ -100,4 +95,3 @@ void InitTypeInfo_hkbRigidBodyRagdollControlsModifier()
     hkbRigidBodyRagdollControlsModifierTypeInfo.vtable = vtable;
     hkbRigidBodyRagdollControlsModifierTypeInfo.size = 0xb0;
 }
-}   // namespace ns_init_hkbRigidBodyRagdollControlsModifierTypeInfo

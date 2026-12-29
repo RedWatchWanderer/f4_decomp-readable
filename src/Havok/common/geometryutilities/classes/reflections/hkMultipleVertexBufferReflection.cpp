@@ -8,15 +8,12 @@
 #include "shared/HkReferencedObject.h"
 
 // @f4 0x141df0b40
-namespace ns_finishLoadedObjecthkMultipleVertexBufferVertexBufferInfo {
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkMultipleVertexBufferVertexBufferInfo()
 {
 }
-}   // namespace ns_finishLoadedObjecthkMultipleVertexBufferVertexBufferInfo
 
 // @f4 0x141df0b50
-namespace ns_cleanupLoadedObjecthkMultipleVertexBufferVertexBufferInfo {
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void cleanupLoadedObjecthkMultipleVertexBufferVertexBufferInfo(SharedObject** slot)
@@ -34,26 +31,20 @@ void cleanupLoadedObjecthkMultipleVertexBufferVertexBufferInfo(SharedObject** sl
     }
     *slot = nullptr;
 }
-}   // namespace ns_cleanupLoadedObjecthkMultipleVertexBufferVertexBufferInfo
 
 // @f4 0x141df0bc0
-namespace ns_cleanupLoadedObjecthkMultipleVertexBufferElementInfo {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkMultipleVertexBufferElementInfo()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkMultipleVertexBufferElementInfo
 
 // @f4 0x141df0bd0
-namespace ns_cleanupLoadedObjecthkMultipleVertexBufferLockedElement {
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkMultipleVertexBufferLockedElement()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkMultipleVertexBufferLockedElement
 
 // @f4 0x141df0be0
-namespace ns_finishLoadedObjecthkMultipleVertexBuffer {
 void hkMultipleVertexBuffer_ctor(void* apThis);
 
 void finishLoadedObjecthkMultipleVertexBuffer(void* apThis)
@@ -61,7 +52,6 @@ void finishLoadedObjecthkMultipleVertexBuffer(void* apThis)
 	if (apThis)
 		hkMultipleVertexBuffer_ctor(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkMultipleVertexBuffer
 
 // @f4 0x141df0c00
 namespace ns_cleanupLoadedObjecthkMultipleVertexBuffer {
@@ -99,7 +89,6 @@ void* getVtablehkMultipleVertexBuffer()
 }   // namespace ns_getVtablehkMultipleVertexBuffer
 
 // @f4 0x141df0c40
-namespace ns_hkMultipleVertexBuffer_VertexBufferInfo_dtor {
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkMultipleVertexBuffer_VertexBufferInfo_dtor(SharedObject** slot)
@@ -117,7 +106,6 @@ void hkMultipleVertexBuffer_VertexBufferInfo_dtor(SharedObject** slot)
     }
     *slot = nullptr;
 }
-}   // namespace ns_hkMultipleVertexBuffer_VertexBufferInfo_dtor
 
 // @f4 0x141df0cc0
 namespace ns_hkMultipleVertexBuffer_VertexBufferInfo_operator_delete {
@@ -209,7 +197,6 @@ VertexBufferInfo* VertexBufferInfo_ScalarDeletingDestructor(VertexBufferInfo* se
 }   // namespace ns_hkMultipleVertexBuffer_VertexBufferInfo_scalar_deleting_dtor
 
 // @f4 0x142b06490
-namespace ns_init_hkMultipleVertexBufferClass {
 extern const char hkMultipleVertexBuffer_Members[];
 extern unsigned char hkMeshVertexBufferClass[];
 extern unsigned char hkMultipleVertexBufferClass[];
@@ -220,10 +207,8 @@ void init_hkMultipleVertexBufferClass()
 {
     hkClass_ctor(hkMultipleVertexBufferClass, "hkMultipleVertexBuffer", hkMeshVertexBufferClass, 352, 0, 0, 0, 0, hkMultipleVertexBuffer_Members, 11, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkMultipleVertexBufferClass
 
 // @f4 0x142b06500
-namespace ns_init_hkMultipleVertexBufferElementInfoClass {
 extern unsigned char hkMultipleVertexBuffer_ElementInfoClass_Members[];
 extern unsigned char hkMultipleVertexBufferElementInfoClass[];
 
@@ -233,10 +218,8 @@ void init_hkMultipleVertexBufferElementInfoClass()
 {
     hkClass_ctor(hkMultipleVertexBufferElementInfoClass, "hkMultipleVertexBufferElementInfo", 0, 2, 0, 0, 0, 0, hkMultipleVertexBuffer_ElementInfoClass_Members, 2, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkMultipleVertexBufferElementInfoClass
 
 // @f4 0x142b06560
-namespace ns_init_hkMultipleVertexBufferLockedElementClass {
 extern unsigned char hkMultipleVertexBuffer_LockedElementClass_Members[];
 extern unsigned char hkMultipleVertexBufferLockedElementClass[];
 
@@ -246,10 +229,8 @@ void init_hkMultipleVertexBufferLockedElementClass()
 {
     hkClass_ctor(hkMultipleVertexBufferLockedElementClass, "hkMultipleVertexBufferLockedElement", 0, 7, 0, 0, 0, 0, hkMultipleVertexBuffer_LockedElementClass_Members, 7, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkMultipleVertexBufferLockedElementClass
 
 // @f4 0x142b065c0
-namespace ns_init_hkMultipleVertexBufferTypeInfo {
 extern const void* hkMultipleVertexBufferTypeInfo;
 extern const void* hkMultipleVertexBufferTypeInfo_m_scopedName;
 extern void (*hkMultipleVertexBufferTypeInfo_m_finishLoadedObjectFunction)();
@@ -272,10 +253,8 @@ void init_hkMultipleVertexBufferTypeInfo()
 	hkMultipleVertexBufferTypeInfo_m_vtable = pResult;
 	hkMultipleVertexBufferTypeInfo_m_size = 0x160;
 }
-}   // namespace ns_init_hkMultipleVertexBufferTypeInfo
 
 // @f4 0x142b06620
-namespace ns_init_hkMultipleVertexBufferVertexBufferInfoClass {
 extern unsigned char hkMultipleVertexBuffer_VertexBufferInfoClass_Members[];
 extern unsigned char hkMultipleVertexBufferVertexBufferInfoClass[];
 
@@ -285,4 +264,3 @@ void init_hkMultipleVertexBufferVertexBufferInfoClass()
 {
     hkClass_ctor(hkMultipleVertexBufferVertexBufferInfoClass, "hkMultipleVertexBufferVertexBufferInfo", 0, 24, 0, 0, 0, 0, hkMultipleVertexBuffer_VertexBufferInfoClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkMultipleVertexBufferVertexBufferInfoClass

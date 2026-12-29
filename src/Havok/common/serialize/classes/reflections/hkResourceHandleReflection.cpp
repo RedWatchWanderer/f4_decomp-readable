@@ -38,14 +38,12 @@ void* hkResourceContainer_staticClass()
 }   // namespace ns_hkResourceContainer_staticClass
 
 // @f4 0x141de8fd0
-namespace ns_hkMemoryResourceHandle_staticClass {
 extern unsigned char hkMemoryResourceHandleClass[];
 
 void* hkMemoryResourceHandle_staticClass()
 {
     return hkMemoryResourceHandleClass;
 }
-}   // namespace ns_hkMemoryResourceHandle_staticClass
 
 // @f4 0x141de8fe0
 namespace ns_hkMemoryResourceHandle_ExternalLink_staticClass {
@@ -365,7 +363,6 @@ void init_hkMemoryResourceContainerClass()
 }   // namespace ns_init_hkMemoryResourceContainerClass
 
 // @f4 0x142b00fa0
-namespace ns_init_hkMemoryResourceContainerTypeInfo {
 extern const char* hkMemoryResourceContainerTypeInfo;
 extern const char* hkMemoryResourceContainerTypeInfo_m_scopedName;
 extern void* hkMemoryResourceContainerTypeInfo_m_finishLoadedObjectFunction;
@@ -386,7 +383,6 @@ void init_hkMemoryResourceContainerTypeInfo()
 	hkMemoryResourceContainerTypeInfo_m_vtable = pType;
 	hkMemoryResourceContainerTypeInfo_m_size = 0x40;
 }
-}   // namespace ns_init_hkMemoryResourceContainerTypeInfo
 
 // @f4 0x142b01000
 namespace ns_init_hkMemoryResourceHandleClass {
@@ -445,7 +441,6 @@ void init_hkMemoryResourceHandleTypeInfo()
 }   // namespace ns_init_hkMemoryResourceHandleTypeInfo
 
 // @f4 0x142b01140
-namespace ns_init_hkResourceBaseClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -468,7 +463,6 @@ void hkClassInit_hkResourceBase()
 {
     hkClass_ctor(&hkResourceBaseClass, "hkResourceBase", &hkReferencedObjectClass_2, 0x10, 0, 0, hkResourceBaseEnums, 1, 0, 0, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkResourceBaseClass
 
 // @f4 0x142b011a0
 namespace ns_init_hkResourceContainerClass {

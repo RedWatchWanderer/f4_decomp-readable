@@ -72,7 +72,6 @@ bool __fastcall BSTreadTransfInterpolator_Update_NiQuatTransform(BSTreadTransfIn
 }   // namespace ns_BSTreadTransfInterpolator_Update_NiQuatTransform
 
 // @f4 0x142af1e60
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSTreadTransfInterpolator {
 extern float real_3f758559;
 extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_BSTreadTransfInterpolator;
@@ -82,10 +81,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSTreadTransfInterpolator()
 {
     ISQRT_ADDITIVE_CONSTANT_BSTreadTransfInterpolator = real_3f800a31 / sqrtf(real_3f758559);
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSTreadTransfInterpolator
 
 // @f4 0x142af1e80
-namespace ns_init_ISQRT_FACTOR_BSTreadTransfInterpolator {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -103,4 +100,3 @@ void init_ISQRT_FACTOR_BSTreadTransfInterpolator()
 
     ISQRT_FACTOR_BSTreadTransfInterpolator = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_BSTreadTransfInterpolator

@@ -991,8 +991,6 @@ SettingT<GameSettingCollection> iEnemyHealthDisplayAngle("iEnemyHealthDisplayAng
 }   // namespace ns_atexit_iEnemyHealthDisplayAngle
 
 // @f4 0x142bcb400
-namespace ns_atexit_iEnemyHealthDisplayTime {
 // src: PC_PDB_2019 0x142a81c80: iEnemyHealthDisplayTime. One definition, two functions: its dynamic initializer 0x142a81c80 and its atexit
 // destructor 0x142bcb400.
 SettingT<GameSettingCollection> iEnemyHealthDisplayTime("iEnemyHealthDisplayTime:Interface", 2000);
-}   // namespace ns_atexit_iEnemyHealthDisplayTime

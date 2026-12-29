@@ -976,13 +976,11 @@ void BSModelDB_QueuedHandles_AddRequestList(PathResolver* resolver, const PathNo
 }   // namespace ns_BSModelDB_QueuedHandles_AddRequestList
 
 // @f4 0x141c8eb20
-namespace ns_BSModelDB_QueuedHandles_OnErrorImpl {
 class QueuedActor;
 
 void BSModelDB_QueuedHandles_OnErrorImpl(QueuedActor*)
 {
 }
-}   // namespace ns_BSModelDB_QueuedHandles_OnErrorImpl
 
 // @f4 0x141c8eb30
 namespace ns_BSModelDB_QueuedHandles_TryCompleteTask {
@@ -1197,7 +1195,6 @@ bool BSModelDB_lambda_01b159ed_helper_func_cdecl(ManagedObject* const& object)
 }   // namespace ns_BSModelDB_lambda_01b159ed_helper_func_cdecl
 
 // @f4 0x141c8ee00
-namespace ns_BSModelDB_lambda_3089cd02_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
@@ -1207,7 +1204,6 @@ bool BSModelDB_lambda_3089cd02_operator_call(unsigned int* apValue, void** appOb
 		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_BSModelDB_lambda_3089cd02_operator_call
 
 // @f4 0x141c8eeb0
 namespace ns_BSModelDB_lambda_1b5e23ef_operator_call {
@@ -1249,7 +1245,6 @@ uint32_t BSModelDB_lambda_cdbd77e4_operator_call(void* self, void* aKey, void* a
 }   // namespace ns_BSModelDB_lambda_cdbd77e4_operator_call
 
 // @f4 0x141c8ef90
-namespace ns_BSModelDB_lambda_bfaa8ed0_operator_call {
 void BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(void* apA, void* apB);
 void BSModelDB_OutputModelInfoFunctor_operator_call(void* apA, void* apB, void* apC);
 
@@ -1258,7 +1253,6 @@ void BSModelDB_lambda_bfaa8ed0_operator_call(void** apThis, void* apA, void* apB
 	BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(apThis[1], apB);
 	BSModelDB_OutputModelInfoFunctor_operator_call(apThis[0], apA, apThis[1]);
 }
-}   // namespace ns_BSModelDB_lambda_bfaa8ed0_operator_call
 
 // @f4 0x141c8efd0
 namespace ns_BSResource_REntryCache_Acquire_lambda_5a6cca69 {

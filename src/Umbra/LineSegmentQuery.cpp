@@ -31,7 +31,6 @@ void* Umbra_LineSegmentQuery_operator_assign(void* destination, void* source)
 }   // namespace ns_Umbra_LineSegmentQuery_operator_assign
 
 // @f4 0x1428aed40
-namespace ns_Umbra_LineSegmentQuery_getStart {
 extern "C" uintptr_t Umbra_LineSegmentQuery_getStart(void* self)
 {
     if (self == nullptr)
@@ -44,14 +43,11 @@ extern "C" uintptr_t Umbra_LineSegmentQuery_getStart(void* self)
 
     return addr;
 }
-}   // namespace ns_Umbra_LineSegmentQuery_getStart
 
 // @f4 0x1428b86c0
-namespace ns_Umbra_LineSegmentQuery_setObjectSet {
 // Writes value at +0x20 of the pointer rounded up to 8 bytes.
 void Umbra_LineSegmentQuery_setObjectSet(char* pointer, void* value)
 {
     char* base = !pointer ? 0 : reinterpret_cast<char*>((reinterpret_cast<uintptr_t>(pointer) + 7) & ~static_cast<uintptr_t>(7));
     *reinterpret_cast<void**>(base + 0x20) = value;
 }
-}   // namespace ns_Umbra_LineSegmentQuery_setObjectSet

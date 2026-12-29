@@ -194,7 +194,6 @@ __m128 quadCos(const __m128& inX) {
 }   // namespace ns_hkMath_quadCos_hkbCompiledExpressionSet
 
 // @f4 0x141a626f0
-namespace ns_hkMath_quadAsin_hkbCompiledExpressionSet {
 // src: hkMath_quadAsin_hkbCompiledExpressionSet (248 B, weak-key family 6068755f4a10a7ec, 5 open members; members differ only in the
 // six polynomial constants, which sit in one 96-byte table per function).
 //
@@ -249,7 +248,6 @@ extern "C" __m128 hkMath_quadAsin_hkbCompiledExpressionSet(const __m128* apIn)
 
     return _mm_xor_ps(vResult, vSign);
 }
-}   // namespace ns_hkMath_quadAsin_hkbCompiledExpressionSet
 
 // @f4 0x141a627f0
 namespace ns_hkMath_quadAcos_hkbCompiledExpressionSet {
@@ -1080,7 +1078,6 @@ bool hkbCompiledExpressionSet::isOperatorLeftAssociative(Token::Operator op)
 }   // namespace ns_hkbCompiledExpressionSet_isOperatorLeftAssociative
 
 // @f4 0x141a657c0
-namespace ns_hkbCompiledExpressionSet_isTokenFunction {
 bool hkbCompiledExpressionSet_isTokenFunction(unsigned int, int formType)
 {
     if ((unsigned int)formType > 0x2b)
@@ -1090,7 +1087,6 @@ bool hkbCompiledExpressionSet_isTokenFunction(unsigned int, int formType)
         return true;
     return false;
 }
-}   // namespace ns_hkbCompiledExpressionSet_isTokenFunction
 
 // @f4 0x141a657f0
 namespace ns_hkbCompiledExpressionSet_getPrecedence {
@@ -1207,7 +1203,6 @@ int hkbCompiledExpressionSet::getPrecedence(Token::Operator op) {
 }   // namespace ns_hkbCompiledExpressionSet_getPrecedence
 
 // @f4 0x141a65890
-namespace ns_hkbCompiledExpressionSet_getFunctionArgumentCount {
 int hkbCompiledExpressionSet_getFunctionArgumentCount(uint8_t *self,int op)
 {
     switch(op) {
@@ -1247,7 +1242,6 @@ int hkbCompiledExpressionSet_getFunctionArgumentCount(uint8_t *self,int op)
         return 5;
     }
 }
-}   // namespace ns_hkbCompiledExpressionSet_getFunctionArgumentCount
 
 // @f4 0x141a65920
 namespace ns_getVariableValue {
@@ -1288,7 +1282,6 @@ float getVariableValue(Tok** variableInfos, Holder const* variableValues, int co
 }   // namespace ns_getVariableValue
 
 // @f4 0x141a659f0
-namespace ns_hkArrayUtil_construct_hkbCompiledExpressionSet_Token {
 void hkArrayUtil_construct_hkbCompiledExpressionSet_Token(uint32_t *t,int n)
 {
   int64_t value1;
@@ -1306,10 +1299,8 @@ void hkArrayUtil_construct_hkbCompiledExpressionSet_Token(uint32_t *t,int n)
   }
   return;
 }
-}   // namespace ns_hkArrayUtil_construct_hkbCompiledExpressionSet_Token
 
 // @f4 0x141a65a20
-namespace ns_hkArrayUtil_constructWithCopy_hkbCompiledExpressionSet_Token {
 void hkArrayUtil_constructWithCopy_hkbCompiledExpressionSet_Token(uint64_t *t,int n,uint64_t *tcopy)
 {
   int64_t value1;
@@ -1326,32 +1317,25 @@ void hkArrayUtil_constructWithCopy_hkbCompiledExpressionSet_Token(uint64_t *t,in
   }
   return;
 }
-}   // namespace ns_hkArrayUtil_constructWithCopy_hkbCompiledExpressionSet_Token
 
 // @f4 0x141a65a40
-namespace ns_hkArrayUtil_destruct_hkbCompiledExpressionSet_Token {
 void hkArrayUtil_destruct_hkbCompiledExpressionSet_Token()
 {
 }
-}   // namespace ns_hkArrayUtil_destruct_hkbCompiledExpressionSet_Token
 
 // @f4 0x141a65a50
-namespace ns_hkAddByteOffsetConst_hkbCompiledExpressionSet_Token {
 // hkAddByteOffsetConst_hkbCompiledExpressionSet_Token: adds a byte offset to a buffer pointer.
 char* hkAddByteOffsetConst_hkbCompiledExpressionSet_Token(char* a, size_t b) {
     return a + b;
 }
-}   // namespace ns_hkAddByteOffsetConst_hkbCompiledExpressionSet_Token
 
 // @f4 0x141a65a60
-namespace ns_hkAlgorithm_swap_float {
 void hkAlgorithm_swap_float(float* a, float* b)
 {
     float temp = *a;
     *a = *b;
     *b = temp;
 }
-}   // namespace ns_hkAlgorithm_swap_float
 
 // @f4 0x141a65a70
 namespace ns_hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_ctor {
@@ -1553,7 +1537,6 @@ void hkbCompiledExpressionSet_dtor(hkbBlenderGeneratorInternalState_x* self)
 }   // namespace ns_hkbCompiledExpressionSet_dtor
 
 // @f4 0x141a65bf0
-namespace ns_hkbCompiledExpressionSet_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1567,7 +1550,6 @@ void hkbCompiledExpressionSet_operator_delete(GameObject* object, uint64_t index
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbCompiledExpressionSet_operator_delete
 
 // @f4 0x141a65cf0
 namespace ns_hkbCompiledExpressionSet_scalar_deleting_dtor {

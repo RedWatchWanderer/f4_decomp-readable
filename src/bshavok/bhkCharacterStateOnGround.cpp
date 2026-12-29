@@ -30,14 +30,12 @@ Object* bhkCharacterStateOnGround_ctor(Object* apThis)
 }   // namespace ns_bhkCharacterStateOnGround_ctor
 
 // @f4 0x141e15880
-namespace ns_bhkCharacterStateOnGround_getType {
 class bhkCharacterStateOnGround;
 
 int bhkCharacterStateOnGround_getType(const bhkCharacterStateOnGround*)
 {
     return 0;
 }
-}   // namespace ns_bhkCharacterStateOnGround_getType
 
 // @f4 0x141e160c0
 namespace ns_bhkCharacterStateOnGround_scalar_deleting_dtor {
@@ -91,7 +89,6 @@ void RegisterStaticEntry()
 }   // namespace ns_init_bUseUnsupportedCastS
 
 // @f4 0x142b14860
-namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharacterStateOnGround {
 extern float fHk2BSScaleSC_bhkCharacterStateOnGround;
 extern float fBS2HkScaleSC_bhkCharacterStateOnGround;
 
@@ -100,10 +97,8 @@ void init_bhkConvert_fBS2HkScaleSC_bhkCharacterStateOnGround()
 {
     fBS2HkScaleSC_bhkCharacterStateOnGround = 1.0f / fHk2BSScaleSC_bhkCharacterStateOnGround;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharacterStateOnGround
 
 // @f4 0x142b14960
-namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkCharacterStateOnGround {
 extern float fBS2HkScaleSC_bhkCharacterStateOnGround;
 extern float vBS2HkScaleSC_bhkCharacterStateOnGround; // three consecutive floats (a vector)
 extern float vBS2HkScaleSC_m128_f32_1_bhkCharacterStateOnGround;
@@ -117,10 +112,8 @@ void init_bhkConvert_vBS2HkScaleSC_bhkCharacterStateOnGround()
     vBS2HkScaleSC_m128_f32_1_bhkCharacterStateOnGround = value;
     vBS2HkScaleSC_m128_f32_2_bhkCharacterStateOnGround = value;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkCharacterStateOnGround
 
 // @f4 0x142c00960
-namespace ns_atexit_bUseUnsupportedCastS {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -137,10 +130,8 @@ void DestroyINISetting_bUseUnsupportedCast_HAVOK()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bUseUnsupportedCastS));
 	Setting_dtor(&bUseUnsupportedCastS);
 }
-}   // namespace ns_atexit_bUseUnsupportedCastS
 
 // @f4 0x142c009a0
-namespace ns_atexit_fUnsupportCastLengthS {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -157,10 +148,8 @@ void DestroyINISetting_fUnsupportCastLength_HAVOK()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fUnsupportCastLengthS));
 	Setting_dtor(&fUnsupportCastLengthS);
 }
-}   // namespace ns_atexit_fUnsupportCastLengthS
 
 // @f4 0x142c009e0
-namespace ns_atexit_fUnsupportedGravMultS {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -177,4 +166,3 @@ void DestroyINISetting_fUnsupportedGravMult_HAVOK()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fUnsupportedGravMultS));
 	Setting_dtor(&fUnsupportedGravMultS);
 }
-}   // namespace ns_atexit_fUnsupportedGravMultS

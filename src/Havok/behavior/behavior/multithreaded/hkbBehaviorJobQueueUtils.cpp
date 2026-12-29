@@ -117,7 +117,5 @@ hkJobQueue::JobPopFuncResult hkbBehaviorJobQueueUtils::popBehaviorJob(hkJobQueue
 }   // namespace ns_hkbBehaviorJobQueueUtils_popBehaviorJob
 
 // @f4 0x141e1a940
-namespace ns_hkbBehaviorJobQueueUtils_finishBehaviorJob {
 // Same code as 0x142302720 (matched). Original name unknown.
 int hkbBehaviorJobQueueUtils_finishBehaviorJob(void* self) { return 1; }
-}   // namespace ns_hkbBehaviorJobQueueUtils_finishBehaviorJob

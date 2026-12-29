@@ -14,7 +14,6 @@
 #include "shared/ManagedObject.h"
 
 // @f4 0x14004ec50
-namespace ns_BGSMod_Filter_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
@@ -27,10 +26,8 @@ bool BGSMod_Filter_lambda_3917b636_operator_call(const uint32_t& key, void* cons
     }
     return false;
 }
-}   // namespace ns_BGSMod_Filter_lambda_3917b636_operator_call
 
 // @f4 0x14004eca0
-namespace ns_BGSMod_Filter_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -47,7 +44,6 @@ bool BGSMod_Filter_lambda_4b841932_operator_call(void* context, ManagedObject* c
     }
     return true;
 }
-}   // namespace ns_BGSMod_Filter_lambda_4b841932_operator_call
 
 // @f4 0x14004ecf0
 namespace ns_BGSMod_Filter_Data_CreateAndLoad {
@@ -456,7 +452,6 @@ bool BGSMod_Filter_Compiler_2048_Push_char(MessageBuffer* buffer, const char* te
 }   // namespace ns_BGSMod_Filter_Compiler_2048_Push_char
 
 // @f4 0x14004f590
-namespace ns_BGSMod_Filter_Compiler_2048_Push_OP_char {
 extern char str_d;
 extern char str_f;
 
@@ -496,7 +491,6 @@ bool BGSMod_Filter_Compiler_2048_Push_OP_char(void* target, int type, const char
     }
     return ok;
 }
-}   // namespace ns_BGSMod_Filter_Compiler_2048_Push_OP_char
 
 // @f4 0x14004fc60
 namespace ns_BGSMod_Filter_Tester_Run {
@@ -686,7 +680,6 @@ bool Tester::Run() {
 }   // namespace ns_BGSMod_Filter_Tester_Run
 
 // @f4 0x1400501b0
-namespace ns_BGSMod_Filter_Compiler_2048_ScanAndType {
 // src: PC_PDB_2019 0x1400501b0
 
 const char* __fastcall BGSMod_Filter_Compiler_ScanAndType(
@@ -775,4 +768,3 @@ const char* __fastcall BGSMod_Filter_Compiler_ScanAndType(
     } while (!done);
     return (*state == 0xFF) ? nullptr : in;
 }
-}   // namespace ns_BGSMod_Filter_Compiler_2048_ScanAndType

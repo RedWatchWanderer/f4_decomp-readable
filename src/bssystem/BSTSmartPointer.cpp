@@ -6,7 +6,6 @@
 #include <new>
 
 // @f4 0x141b45660
-namespace ns_BSTSmartPointerPrivate_IfHelperDummy {
 extern "C" __declspec(dllimport) void __stdcall DebugBreak();
 struct BSTSmartPointerPrivate_IfHelperDummy_Log;
 extern BSTSmartPointerPrivate_IfHelperDummy_Log str_Why_did_you_call_s;
@@ -18,4 +17,3 @@ void BSTSmartPointerPrivate_IfHelperDummy()
     BSprintf(&str_Why_did_you_call_s, "BSTSmartPointerPrivate::IfHelperDummy");
     DebugBreak();
 }
-}   // namespace ns_BSTSmartPointerPrivate_IfHelperDummy

@@ -1088,7 +1088,6 @@ void hkArrayBase<hkRadixSort::SortData32>::_setSize(hkMemoryAllocator& alloc, in
 
 // @f4 0x14179a9f0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hknpHybridAabbTree_allocateLeafDataIdx {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ?allocateLeafDataIdx@?$hknpHybridAabbTree@IIUhkAabb16@@@@QEAAIXZ
 // unit:   -Zi -W4 -WX -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -YuPhysics/Internal/hknpInternal.h -Gd -TP
@@ -1144,7 +1143,6 @@ unsigned int hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>::allocateLea
     leaf.m_age = 0;
     return freeIdx;
 }
-}   // namespace ns_hknpHybridAabbTree_allocateLeafDataIdx
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x14179af80

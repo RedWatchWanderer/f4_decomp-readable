@@ -2157,11 +2157,9 @@ SettingT<INISettingCollection> MaxAngleToConsiderFullInputSC("fMaxAngleToConside
 }   // namespace ns_atexit_MaxAngleToConsiderFullInputSC
 
 // @f4 0x142be5a20
-namespace ns_atexit_bForceFirstPersonLerpGraph_G {
 // src: PC_PDB_2019 0x142ab0470: bForceFirstPersonLerpGraph_G. One definition, two functions: its dynamic initializer 0x142ab0470 and its atexit
 // destructor 0x142be5a20.
 SettingT<INISettingCollection> bForceFirstPersonLerpGraph_G("bForceFirstPersonLerpGraph:Controls", false);
-}   // namespace ns_atexit_bForceFirstPersonLerpGraph_G
 
 // @f4 0x142be5a60
 namespace ns_atexit_bGamePadRumble_G {
@@ -2213,11 +2211,9 @@ SettingT<INISettingCollection> fGamepadLookAccelPitchMult("fGamepadLookAccelPitc
 }   // namespace ns_atexit_fGamepadLookAccelPitchMult
 
 // @f4 0x142be5d90
-namespace ns_atexit_fGamepadLookAccelSec {
 // src: PC_PDB_2019 0x142ab08d0: fGamepadLookAccelSec. One definition, two functions: its dynamic initializer 0x142ab08d0 and its atexit
 // destructor 0x142be5d90.
 SettingT<INISettingCollection> fGamepadLookAccelSec("fGamepadLookAccelSec:Controls", 1.1f);
-}   // namespace ns_atexit_fGamepadLookAccelSec
 
 // @f4 0x142be5dd0
 namespace ns_atexit_fGamepadLookAccelYawMult {
@@ -2269,11 +2265,9 @@ SettingT<INISettingCollection> fLookCurveSensitivityThreshold_G("fLookCurveSensi
 }   // namespace ns_atexit_fLookCurveSensitivityThreshold_G
 
 // @f4 0x142be5f90
-namespace ns_atexit_fLookGraphCoefficient1 {
 // src: PC_PDB_2019 0x142ab0c50: fLookGraphCoefficient1. One definition, two functions: its dynamic initializer 0x142ab0c50 and its atexit
 // destructor 0x142be5f90.
 SettingT<INISettingCollection> fLookGraphCoefficient1("fLookGraphCoefficient1:Controls", 0.115141f);
-}   // namespace ns_atexit_fLookGraphCoefficient1
 
 // @f4 0x142be5fd0
 namespace ns_atexit_fLookGraphCoefficient2 {
@@ -2325,11 +2319,9 @@ SettingT<INISettingCollection> fMouseHeadingXScale("fMouseHeadingXScale:Controls
 }   // namespace ns_atexit_fMouseHeadingXScale
 
 // @f4 0x142be61d0
-namespace ns_atexit_fMouseHeadingYScale {
 // src: PC_PDB_2019 0x142ab1080: fMouseHeadingYScale. One definition, two functions: its dynamic initializer 0x142ab1080 and its atexit
 // destructor 0x142be61d0.
 SettingT<INISettingCollection> fMouseHeadingYScale("fMouseHeadingYScale:Controls", 0.021f);
-}   // namespace ns_atexit_fMouseHeadingYScale
 
 // @f4 0x142be6210
 namespace ns_atexit_fMovementAxisDeadzone_G {
@@ -2381,11 +2373,9 @@ SettingT<INISettingCollection> fThrowDelay_G("fThrowDelay:Controls", 0.3f);
 }   // namespace ns_atexit_fThrowDelay_G
 
 // @f4 0x142be63d0
-namespace ns_atexit_fTogglePOVDelay {
 // src: PC_PDB_2019 0x142ab1440: fTogglePOVDelay. One definition, two functions: its dynamic initializer 0x142ab1440 and its atexit
 // destructor 0x142be63d0.
 SettingT<INISettingCollection> fTogglePOVDelay("fTogglePOVDelay:Controls", 0.0f);
-}   // namespace ns_atexit_fTogglePOVDelay
 
 // @f4 0x142be6410
 namespace ns_atexit_fTriggerLatchEngagePercent {

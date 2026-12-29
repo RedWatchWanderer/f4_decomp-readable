@@ -84,7 +84,6 @@ float CombatAIFormulas_CalcDefensiveMult(void* apActor)
 }   // namespace ns_CombatAIFormulas_CalcDefensiveMult
 
 // @f4 0x14123b730
-namespace ns_CombatAIFormulas_CalcOffensiveMultOffset {
 extern "C" void* Actor_GetCombatStyle(void* self);
 
 extern "C" float CombatAIFormulas_CalcOffensiveMultOffset(void* self)
@@ -95,7 +94,6 @@ extern "C" float CombatAIFormulas_CalcOffensiveMultOffset(void* self)
     value -= *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(b) + 0x24);
     return value;
 }
-}   // namespace ns_CombatAIFormulas_CalcOffensiveMultOffset
 
 // @f4 0x14123b770
 namespace ns_CombatAIFormulas_CalcDefensiveMultOffset {
@@ -254,13 +252,11 @@ float CombatAIFormulas::CalcGroupOffensiveMult(const Actor* apActor)
 }   // namespace ns_CombatAIFormulas_CalcGroupOffensiveMult
 
 // @f4 0x14123ba30
-namespace ns_CombatAIFormulas_Interpolate {
 // Linear interpolation from start to end by t, with t passed first.  src: reasoned name
 float LerpByFactor(float t, float start, float end)
 {
     return (end - start) * t + start;
 }
-}   // namespace ns_CombatAIFormulas_Interpolate
 
 // @f4 0x14123ba90
 namespace ns_CombatAIFormulas_Interpolate_3 {
@@ -327,9 +323,7 @@ void* CombatAIFormulas_lambda_b234320d_operator_bool_cdecl_CombatMathUtilities_G
 }   // namespace ns_CombatAIFormulas_lambda_b234320d_operator_bool_cdecl_CombatMathUtilities_GenericShape_const_ptr64_unsigned_short
 
 // @f4 0x14123bba0
-namespace ns_CombatAIFormulas_lambda_463b270b_ctor {
 void* CombatAIFormulas_lambda_463b270b_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_CombatAIFormulas_lambda_463b270b_ctor
 
 // @f4 0x14123bbb0
 namespace ns_CombatAIFormulas_lambda_463b270b_operator_call {
@@ -455,7 +449,6 @@ bool CombatAIFormulas_lambda_133d217a_operator_call(void*, void** handle)
 }   // namespace ns_CombatAIFormulas_lambda_133d217a_operator_call
 
 // @f4 0x14123be30
-namespace ns_CombatAIFormulas_lambda_133d217a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -464,7 +457,6 @@ bool CombatAIFormulas_lambda_133d217a_helper_func_cdecl(void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_CombatAIFormulas_lambda_133d217a_helper_func_cdecl
 
 // @f4 0x14123be80
 namespace ns_CombatAIFormulas_lambda_e285622f_operator_call {
@@ -527,7 +519,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas
 
 // @f4 0x142ac1770
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatAIFormulas {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -535,7 +526,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatAIFormulas
 
 // @f4 0x142ac1780
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas {
@@ -571,7 +561,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas
 
 // @f4 0x142ac17b0
-namespace ns_init_DEG_15_CombatAIFormulas {
 extern float DEG_1_CombatAIFormulas;
 extern float real_41700000;
 extern float DEG_15_CombatAIFormulas;
@@ -580,7 +569,6 @@ void init_DEG_15_CombatAIFormulas()
 {
 	DEG_15_CombatAIFormulas = real_41700000 * DEG_1_CombatAIFormulas;
 }
-}   // namespace ns_init_DEG_15_CombatAIFormulas
 
 // @f4 0x142ac17d0
 namespace ns_init_DEG_1_CombatAIFormulas {
@@ -617,7 +605,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas
 
 // @f4 0x142ac1820
-namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas {
 extern float fHk2BSScaleSC_CombatAIFormulas;
 extern float fBS2HkScaleSC_CombatAIFormulas;
 
@@ -626,7 +613,6 @@ float init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas()
     fBS2HkScaleSC_CombatAIFormulas = 1.0f / fHk2BSScaleSC_CombatAIFormulas;
     return 1.0f / fHk2BSScaleSC_CombatAIFormulas;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas
 
 // @f4 0x142ac1840
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatAIFormulas {
@@ -662,7 +648,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatAIFormulas()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatAIFormulas
 
 // @f4 0x142ac18a0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatAIFormulas {
 extern float fBS2HkScaleSC_CombatAIFormulas;
 extern float vBS2HkScaleSC_CombatAIFormulas;
 extern float vBS2HkScaleSC_m128_f32_1_CombatAIFormulas;
@@ -674,7 +659,6 @@ void init_bhkConvert_vBS2HkScaleSC_CombatAIFormulas()
 	vBS2HkScaleSC_m128_f32_1_CombatAIFormulas = fBS2HkScaleSC_CombatAIFormulas;
 	vBS2HkScaleSC_m128_f32_2_CombatAIFormulas = fBS2HkScaleSC_CombatAIFormulas;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatAIFormulas
 
 // @f4 0x142ac18d0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatAIFormulas {
@@ -723,13 +707,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFor
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas
 
 // @f4 0x142bedfa0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas
 
 // @f4 0x142bedfb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas {

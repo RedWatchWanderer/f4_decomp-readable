@@ -1133,8 +1133,6 @@ SettingT<INISettingCollection> iDefaultWaitHours("iDefaultWaitHours:Interface", 
 }   // namespace ns_init_iDefaultWaitHours
 
 // @f4 0x142bf5500
-namespace ns_atexit_iDefaultWaitHours {
 // src: PC_PDB_2019 0x142acee70: iDefaultWaitHours. One definition, two functions: its dynamic initializer 0x142acee70 and its atexit
 // destructor 0x142bf5500.
 SettingT<INISettingCollection> iDefaultWaitHours("iDefaultWaitHours:Interface", 1);
-}   // namespace ns_atexit_iDefaultWaitHours

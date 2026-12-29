@@ -597,7 +597,6 @@ RecordArray* BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_
 }   // namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1428dc7e0
-namespace ns_BSTArray_dtor_DebrisData {
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* allocator);
@@ -612,7 +611,6 @@ void BSTArray_dtor_DebrisData(void* array) {
     BSTArrayBase_dtor(bytes + 0x10);
     BSTAlignedHeapArrayAllocatorBase_dtor(array);
 }
-}   // namespace ns_BSTArray_dtor_DebrisData
 
 // @f4 0x1428dc820
 namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_dtor {
@@ -772,7 +770,6 @@ Holder* NiPointer_NVFlex_DebrisInstanceData_scalar_deleting_dtor(Holder* holder,
 }   // namespace ns_NiPointer_NVFlex_DebrisInstanceData_scalar_deleting_dtor
 
 // @f4 0x1428dc9c0
-namespace ns_NVFlex_DebrisInstanceData_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -792,7 +789,6 @@ void* NVFlex_DebrisInstanceData_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NVFlex_DebrisInstanceData_scalar_deleting_dtor
 
 // @f4 0x1428dca20
 namespace ns_NVFlex_DebrisInstanceDataOwner_scalar_deleting_dtor {
@@ -851,7 +847,6 @@ uint32_t BSTArray_AddUninitialized_NVFlex(BhkNPCollisionObjectPtrArray* array)
 }   // namespace ns_BSTArray_AddUninitialized_DebrisInstanceData
 
 // @f4 0x1428dcaf0
-namespace ns_BSTArray_Clear_DebrisData {
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
@@ -864,7 +859,6 @@ void BSTArray_Clear_DebrisData(void* array, bool releaseStorage) {
         reinterpret_cast<BSTArrayBase*>(bytes + 0x10)->size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_DebrisData
 
 // @f4 0x1428dcb20
 namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_Clear {
@@ -1007,7 +1001,6 @@ void BSTArray_RemoveLast_NVFlex(Stack* stack)
 }   // namespace ns_BSTArray_RemoveLast_NVFlex
 
 // @f4 0x142b502b0
-namespace ns_init_NVFlex_DebrisInstanceDataOwner_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NVFlex_DebrisInstanceDataOwner_ms_RTTI;
@@ -1019,4 +1012,3 @@ void init_NVFlex_DebrisInstanceDataOwner_ms_RTTI()
 {
     NiRTTI_ctor(&NVFlex_DebrisInstanceDataOwner_ms_RTTI, "DebrisInstanceDataOwner", &BSGeometry_ms_RTTI);
 }
-}   // namespace ns_init_NVFlex_DebrisInstanceDataOwner_ms_RTTI

@@ -1257,7 +1257,6 @@ void* ConcreteObjectFormFactory_BGSExplosion_90_34_6_GetObjectName(UnkObject* se
 }   // namespace ns_ConcreteObjectFormFactory_BGSExplosion_90_34_6_GetObjectName
 
 // @f4 0x1402ee350
-namespace ns_ConcreteObjectFormFactory_BGSExplosion_90_34_6_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -1266,7 +1265,6 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSExplosion_90_34_6_GetObjectT
 {
     return static_cast<OBJECT_TYPE>(34);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSExplosion_90_34_6_GetObjectType
 
 // @f4 0x1402ee360
 namespace ns_Explosion_IsFlagSet {

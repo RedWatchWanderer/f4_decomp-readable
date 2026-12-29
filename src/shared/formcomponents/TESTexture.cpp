@@ -409,7 +409,6 @@ uint64_t TESTexture_GetMessageIconName(uint64_t apObj, uint64_t apRef)
 }   // namespace ns_TESTexture_GetMessageIconName
 
 // @f4 0x140169770
-namespace ns_TESTexture_GetDefaultPath {
 class TESTexture;
 
 // src: CommonLibF4 TESTexture::GetDefaultPath and the TESTexture vtable.
@@ -417,7 +416,6 @@ const char* GetTextureDefaultPath(const TESTexture*)
 {
     return "Textures\\";
 }
-}   // namespace ns_TESTexture_GetDefaultPath
 
 // @f4 0x140169780
 namespace ns_TESTexture_lambda_291d3e6e_ctor {
@@ -527,7 +525,6 @@ bool TESTexture_lambda_13f0742c_helper_func_cdecl(void** handle)
 }   // namespace ns_TESTexture_lambda_13f0742c_helper_func_cdecl
 
 // @f4 0x1401699c0
-namespace ns_TESTexture_scalar_deleting_dtor {
 extern const void* const TESTexture_vftable[];
 void BSFixedString_dtor(void* subobject);
 extern const void* const BaseFormComponent_vftable[];
@@ -549,7 +546,6 @@ void* DeleteTESTexture(void* object, uint32_t flags) {
     }
     return object;
 }
-}   // namespace ns_TESTexture_scalar_deleting_dtor
 
 // @f4 0x1429acea0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTexture {

@@ -2621,7 +2621,6 @@ void PooledSearchTree::Clear(bool releaseCachedNodes) {
 }   // namespace ns_BSTBTreePolicy_ClearImpl_uint64_BSTScrapSet
 
 // @f4 0x1426f2890
-namespace ns_BSTBTreePolicy_DeleteNode_uint64_BSTScrapSet {
 void BSTObjectArenaScrapAlloc_Deallocate(void);
 
 void BSTBTreePolicy_DeleteNode_uint64_BSTScrapSet(void* apArg1, void* apArg2, uint8_t apArg3)
@@ -2640,7 +2639,6 @@ void BSTBTreePolicy_DeleteNode_uint64_BSTScrapSet(void* apArg1, void* apArg2, ui
         *((void**)((uintptr_t)obj + 0x18)) = apArg2;
     }
 }
-}   // namespace ns_BSTBTreePolicy_DeleteNode_uint64_BSTScrapSet
 
 // @f4 0x1426f28d0
 namespace ns_BSScript_TypeInfo_GetArrayRawType {
@@ -3338,14 +3336,12 @@ void atexit_BSScript_pInvalidStructValueC()
 }   // namespace ns_atexit_BSScript_pInvalidStructValueC
 
 // @f4 0x142c07340
-namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptVariable {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sBaseObjectNameC_BSScriptVariable;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptVariable() { BSFixedString_dtor(&sBaseObjectNameC_BSScriptVariable); }
-}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptVariable
 
 // @f4 0x142c07350
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptVariable {

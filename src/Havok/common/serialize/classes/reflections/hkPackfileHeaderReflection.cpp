@@ -9,14 +9,11 @@
 #include "BSSpinLock.h"
 
 // @f4 0x1419410d0
-namespace ns_cleanupLoadedObjecthkPackfileHeader {
 void cleanupLoadedObjecthkPackfileHeader()
 {
 }
-}   // namespace ns_cleanupLoadedObjecthkPackfileHeader
 
 // @f4 0x142ae33a0
-namespace ns_init_hkPackfileHeaderClass {
 extern unsigned char hkPackfileHeaderClass_Members[];
 extern unsigned char hkPackfileHeaderClass[];
 
@@ -26,4 +23,3 @@ void init_hkPackfileHeaderClass()
 {
     hkClass_ctor(hkPackfileHeaderClass, "hkPackfileHeader", 0, 64, 0, 0, 0, 0, hkPackfileHeaderClass_Members, 13, 0, 0, 0, 2);
 }
-}   // namespace ns_init_hkPackfileHeaderClass

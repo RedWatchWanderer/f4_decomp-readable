@@ -10,7 +10,6 @@
 #include "havok_base.h"
 
 // @f4 0x1418e2390
-namespace ns_finishLoadedObjecthkbProjectStringData {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbProjectStringData_ctor(void* apThis);
@@ -20,7 +19,6 @@ void finishLoadedObjecthkbProjectStringData(void* apThis)
 	if (apThis)
 		hkbProjectStringData_ctor(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbProjectStringData
 
 // @f4 0x1418e23b0
 namespace ns_cleanupLoadedObjecthkbProjectStringData {
@@ -110,7 +108,6 @@ hkbProjectStringData::hkbProjectStringData(hkFinishLoadedObjectFlag flag)
 }   // namespace ns_hkbProjectStringData_ctor
 
 // @f4 0x1418e2670
-namespace ns_hkbProjectStringData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -124,7 +121,6 @@ void hkbProjectStringData_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbProjectStringData_operator_delete
 
 // @f4 0x1418e26c0
 namespace ns_hkbProjectStringData_scalar_deleting_dtor {
@@ -159,7 +155,6 @@ void* hkbProjectStringData_scalar_deleting_dtor(hkbProjectStringData* self, unsi
 }   // namespace ns_hkbProjectStringData_scalar_deleting_dtor
 
 // @f4 0x142ae2ea0
-namespace ns_init_hkbProjectStringDataClass {
 extern unsigned char hkbProjectStringDataClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbProjectStringDataClass[];
@@ -170,10 +165,8 @@ void init_hkbProjectStringDataClass()
 {
     hkClass_ctor(hkbProjectStringDataClass, "hkbProjectStringData", hkReferencedObjectClass_2, 128, 0, 0, 0, 0, hkbProjectStringDataClass_Members, 10, 0, 0, 0, 2);
 }
-}   // namespace ns_init_hkbProjectStringDataClass
 
 // @f4 0x142ae2f10
-namespace ns_init_hkbProjectStringDataTypeInfo {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -198,4 +191,3 @@ void init_hkbProjectStringDataTypeInfo()
     hkbProjectStringDataTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbProjectStringData;
     hkbProjectStringDataTypeInfo_m_vtable = parent;
 }
-}   // namespace ns_init_hkbProjectStringDataTypeInfo

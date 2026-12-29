@@ -230,84 +230,68 @@ void hkOArchive_write64u(void* object, void const* value)
 }   // namespace ns_hkOArchive_write64u
 
 // @f4 0x1417c5aa0
-namespace ns_hkOArchive_writeFloat32 {
 void hkOArchive_writeArrayGeneric(void*,double*,int,int);
 
 void hkOArchive_writeFloat32(void* owner, float value)
 {
     hkOArchive_writeArrayGeneric(owner, (double*)&value, 4, 1);
 }
-}   // namespace ns_hkOArchive_writeFloat32
 
 // @f4 0x1417c5ad0
-namespace ns_hkOArchive_writeDouble64 {
 void hkOArchive_writeArrayGeneric(void* owner, double* value, int count, int flags);
 
 void hkOArchive_writeDouble64(void* owner, double value)
 {
     hkOArchive_writeArrayGeneric(owner, &value, 8, 1);
 }
-}   // namespace ns_hkOArchive_writeDouble64
 
 // @f4 0x1417c5b60
-namespace ns_hkOArchive_writeArray16u {
 void hkOArchive_writeArrayGeneric(void*, void*, int, int);
 
 void hkOArchive_writeArray16u(void* apArg1, void* apArg2, int apArg3)
 {
     hkOArchive_writeArrayGeneric(apArg1, apArg2, 2, apArg3);
 }
-}   // namespace ns_hkOArchive_writeArray16u
 
 // @f4 0x1417c5b80
-namespace ns_hkOArchive_writeArray32 {
 void hkOArchive_writeArrayGeneric(void*, void*, int, int);
 
 void hkOArchive_writeArray32(void* apArg1, void* apArg2, int apArg3)
 {
     hkOArchive_writeArrayGeneric(apArg1, apArg2, 4, apArg3);
 }
-}   // namespace ns_hkOArchive_writeArray32
 
 // @f4 0x1417c5ba0
-namespace ns_hkOArchive_writeArray32u {
 void hkOArchive_writeArrayGeneric(void*, void*, int, int);
 
 void hkOArchive_writeArray32u(void* apArg1, void* apArg2, int apArg3)
 {
     hkOArchive_writeArrayGeneric(apArg1, apArg2, 4, apArg3);
 }
-}   // namespace ns_hkOArchive_writeArray32u
 
 // @f4 0x1417c5bc0
-namespace ns_hkOArchive_writeArray64 {
 void hkOArchive_writeArrayGeneric(void*, void*, int, int);
 
 void hkOArchive_writeArray64(void* apArg1, void* apArg2, int apArg3)
 {
     hkOArchive_writeArrayGeneric(apArg1, apArg2, 8, apArg3);
 }
-}   // namespace ns_hkOArchive_writeArray64
 
 // @f4 0x1417c5be0
-namespace ns_hkOArchive_writeArray64u {
 void hkOArchive_writeArrayGeneric(void*, void*, int, int);
 
 void hkOArchive_writeArray64u(void* apArg1, void* apArg2, int apArg3)
 {
     hkOArchive_writeArrayGeneric(apArg1, apArg2, 8, apArg3);
 }
-}   // namespace ns_hkOArchive_writeArray64u
 
 // @f4 0x1417c5c00
-namespace ns_hkOArchive_writeArrayFloat32_float {
 void hkOArchive_writeArrayGeneric(void*, void*, int, int);
 
 void hkOArchive_writeArrayFloat32(void* apArg1, void* apArg2, int apArg3)
 {
     hkOArchive_writeArrayGeneric(apArg1, apArg2, 4, apArg3);
 }
-}   // namespace ns_hkOArchive_writeArrayFloat32_float
 
 // @f4 0x1417c5c20
 namespace ns_hkOArchive_writeArrayFloat32_double {
@@ -512,12 +496,10 @@ void* hkOArchive_isOk(Object* apArg1, void* apArg2)
 }   // namespace ns_hkOArchive_isOk
 
 // @f4 0x1417c5f10
-namespace ns_hkOArchive_getStreamWriter {
 uint64_t hkOArchive_getStreamWriter(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_hkOArchive_getStreamWriter
 
 // @f4 0x1417c5f20
 namespace ns_hkOArchive_setStreamWriter {
@@ -544,7 +526,6 @@ void hkOArchive::setStreamWriter(hkStreamWriter* newWriter)
 }   // namespace ns_hkOArchive_setStreamWriter
 
 // @f4 0x1417c5fc0
-namespace ns_hkOArchive_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -558,7 +539,6 @@ void hkOArchive_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkOArchive_operator_delete
 
 // @f4 0x1417c6010
 namespace ns_hkOArchive_scalar_deleting_dtor {

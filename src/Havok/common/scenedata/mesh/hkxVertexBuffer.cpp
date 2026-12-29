@@ -6,7 +6,6 @@
 #include "shared/HashSlot.h"
 
 // @f4 0x141ab4b70
-namespace ns_hkxVertexBuffer_ctor {
 extern void* hkxVertexBuffer_vftable;
 
 void hkxVertexDescription_ctor(void* self);
@@ -17,10 +16,8 @@ void* hkxVertexBuffer_ctor(void* self)
     hkxVertexDescription_ctor((char*)self + 0x78);
     return self;
 }
-}   // namespace ns_hkxVertexBuffer_ctor
 
 // @f4 0x141ab4f60
-namespace ns_hkxVertexBuffer_getVertexDataPtr {
 void hkxVertexBuffer_getVertexDataPtr_2();
 
 void hkxVertexBuffer_getVertexDataPtr(void)
@@ -28,7 +25,6 @@ void hkxVertexBuffer_getVertexDataPtr(void)
     hkxVertexBuffer_getVertexDataPtr_2();
     return;
 }
-}   // namespace ns_hkxVertexBuffer_getVertexDataPtr
 
 // @f4 0x141ab4f70
 namespace ns_hkxVertexBuffer_getVertexDataPtr_2 {
@@ -470,7 +466,6 @@ void hkxVertexBuffer_VertexData_expandBy(VertexData* self, int n)
 }   // namespace ns_hkxVertexBuffer_VertexData_expandBy
 
 // @f4 0x141ab5770
-namespace ns_hkxVertexDescription_ElementDecl_ctor_hkxVertexBuffer {
 extern uint8_t str_empty[];
 extern void hkStringPtr_ctor_char(uint64_t, uint64_t);
 
@@ -481,7 +476,6 @@ uint32_t * hkxVertexDescription_ElementDecl_ctor_hkxVertexBuffer(uint32_t *self)
   hkStringPtr_ctor_char((uint64_t)(self + 4), (uint64_t)(str_empty));
   return self;
 }
-}   // namespace ns_hkxVertexDescription_ElementDecl_ctor_hkxVertexBuffer
 
 // @f4 0x141ab57a0
 namespace ns_hkxVertexBuffer_operator_delete {

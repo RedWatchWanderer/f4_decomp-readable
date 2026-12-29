@@ -43,7 +43,6 @@ int FormatTerrainNormalMapPath(char* buf, uint32_t size, const char* name, int16
 }   // namespace ns_BGSTerrainUtils_BuildNormalTextureFileName
 
 // @f4 0x1407caba0
-namespace ns_BGSTerrainUtils_GetLandNoiseTextureFileName {
 // src: reasoned name
 
 extern unsigned char str_Textures_Terrain_Noise_dds[];
@@ -52,7 +51,6 @@ void* BGSTerrainUtils_GetLandNoiseTextureFileName()
 {
     return str_Textures_Terrain_Noise_dds;
 }
-}   // namespace ns_BGSTerrainUtils_GetLandNoiseTextureFileName
 
 // @f4 0x1407cabb0
 namespace ns_BGSTerrainUtils_GetLandDetailNormalTextureFileName {
@@ -97,14 +95,12 @@ void BGSTerrainUtils_BuildLocalTerrainMeshFileName(char* buffer, uint32_t buffer
 }   // namespace ns_BGSTerrainUtils_BuildLocalTerrainMeshFileName
 
 // @f4 0x1407cac40
-namespace ns_BGSTerrainUtils_BuildObjectMeshFileName {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 int BGSTerrainUtils_BuildObjectMeshFileName(char* buffer, uint32_t size, const char* worldName, int16_t x, int16_t y, uint32_t level)
 {
     return FormatTextBuffer(buffer, size, "Data\\Meshes\\Terrain\\%s\\Objects\\%s.%u.%i.%i.BTO", worldName, worldName, level, x, y);
 }
-}   // namespace ns_BGSTerrainUtils_BuildObjectMeshFileName
 
 // @f4 0x1407cac80
 namespace ns_BGSTerrainUtils_BuildObjectDiffuseTextureAtlasFileName {
@@ -140,10 +136,8 @@ int BGSTerrainUtils_BuildObjectSpecTextureAtlasFileName(char* buffer, unsigned i
 }   // namespace ns_BGSTerrainUtils_BuildObjectSpecTextureAtlasFileName
 
 // @f4 0x1407cad10
-namespace ns_BGSTerrainUtils_BuildTreeMeshFileName {
 int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
 int FormatTerrainTreePath(char* buf, uint32_t size, const char* name, int16_t x, int16_t y, uint32_t lod) { return FormatTextBuffer(buf, size, "Data\\Meshes\\Terrain\\%s\\Trees\\%s.%u.%i.%i.BTT", name, name, lod, x, y); }
-}   // namespace ns_BGSTerrainUtils_BuildTreeMeshFileName
 
 // @f4 0x1407cad50
 namespace ns_BGSTerrainUtils_BuildTreeTextureFileName {
@@ -174,10 +168,8 @@ int FormatTerrainSourceTexturePath(char* buf, uint32_t size, const char* name, i
 }   // namespace ns_BGSTerrainUtils_BuildDiffuseSourceTextureFileName
 
 // @f4 0x1407cadf0
-namespace ns_BGSTerrainUtils_BuildNormalSourceTextureFileName {
 int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
 int FormatTerrainSourceNormalMapPath(char* buf, uint32_t size, const char* name, int16_t x, int16_t y, uint32_t lod) { return FormatTextBuffer(buf, size, "..\\Source\\TGATextures\\Terrain\\%s\\%s.%u.%i.%i_msn.tga", name, name, lod, x, y); }
-}   // namespace ns_BGSTerrainUtils_BuildNormalSourceTextureFileName
 
 // @f4 0x1407cae30
 namespace ns_BGSTerrainUtils_BuildObjectDiffuseSourceTextureAtlasFileName {
@@ -213,7 +205,6 @@ int BGSTerrainUtils_BuildObjectSpecSourceTextureAtlasFileName(char* buffer, unsi
 }   // namespace ns_BGSTerrainUtils_BuildObjectSpecSourceTextureAtlasFileName
 
 // @f4 0x1407caec0
-namespace ns_BGSTerrainUtils_BuildVisDataFileName {
 int FormatTextBuffer(char* buffer, uint64_t bufferSize, const char* format, ...);
 
 extern const char str_Data_Vis_s_s_i_i_VIS[];
@@ -222,7 +213,6 @@ void BGSTerrainUtils_BuildVisDataFileName(char* buffer, uint32_t bufferSize, con
 {
     FormatTextBuffer(buffer, bufferSize, str_Data_Vis_s_s_i_i_VIS, name, name, first, second);
 }
-}   // namespace ns_BGSTerrainUtils_BuildVisDataFileName
 
 // @f4 0x1407cb050
 namespace ns_BGSTerrainUtils_lambda_9851a495_operator_call {
@@ -266,7 +256,6 @@ bool BGSTerrainUtils_lambda_69bb7b41_helper_func_cdecl(void* const& item)
 }   // namespace ns_BGSTerrainUtils_lambda_69bb7b41_helper_func_cdecl
 
 // @f4 0x1407cb170
-namespace ns_BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_short {
 void BSIOStreamTraits_Read(unsigned __int64, unsigned __int64, unsigned int);
 
 unsigned __int64 BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_short(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
@@ -274,7 +263,6 @@ unsigned __int64 BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_short(unsign
 	BSIOStreamTraits_Read(auiArg0 + 8, auiArg1, 2);
 	return auiArg0;
 }
-}   // namespace ns_BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_short
 
 // @f4 0x142a67d20
 namespace ns_init_BGSTerrainUtils_LandMutex {
@@ -320,11 +308,9 @@ void atexit_BGSTerrainUtils_LandMutex()
 }   // namespace ns_atexit_BGSTerrainUtils_LandMutex
 
 // @f4 0x142bbf220
-namespace ns_atexit_ToggleRefExtraName {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char ToggleRefExtraName;
 void BSFixedString_dtor(void *object);
 
 void atexit_ToggleRefExtraName() { BSFixedString_dtor(&ToggleRefExtraName); }
-}   // namespace ns_atexit_ToggleRefExtraName

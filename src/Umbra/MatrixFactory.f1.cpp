@@ -3,7 +3,6 @@
 #include <emmintrin.h>
 
 // @f4 0x1428fd4b0
-namespace ns_Umbra_MatrixFactory_subFrustum {
 void UmbraMatrix4x4SetIdentity(float* matrix);
 void Umbra_operator_mul_Matrix4x4(float* out, const float* a, const float* b);
 
@@ -17,4 +16,3 @@ float* Umbra_MatrixFactory_subFrustum(float* out, const float* inMatrix, float o
     Umbra_operator_mul_Matrix4x4(out, inMatrix, subMatrix);
     return out;
 }
-}   // namespace ns_Umbra_MatrixFactory_subFrustum

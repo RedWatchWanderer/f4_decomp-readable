@@ -796,7 +796,6 @@ bool CompareArrays_float(const FloatArray& arArray, const FloatArray& arOtherArr
 }   // namespace ns_CompareArrays_float
 
 // @f4 0x1400d8970
-namespace ns_BSWrap_float {
 // BSWrap_float: wraps *a_value into the range [a_min, a_max] using the floating-point
 // remainder of its distance from a_min. Leaves it alone when the range is inverted.
 
@@ -814,7 +813,6 @@ void BSWrap_float(float* a_value, float a_min, float a_max)
         *a_value = fmodf_2(value - a_min, a_max - a_min) + a_max;
     }
 }
-}   // namespace ns_BSWrap_float
 
 // @f4 0x1400ddc30
 namespace ns_NiPoint3_UnitCross {

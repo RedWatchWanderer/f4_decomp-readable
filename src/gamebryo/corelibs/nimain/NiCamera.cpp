@@ -1066,7 +1066,6 @@ bool NiCamera::WorldPtToScreenPt(NiPoint3 const & kPt, float & fBx, float & fBy,
 }   // namespace ns_NiCamera_WorldPtToScreenPt
 
 // @f4 0x141bad940
-namespace ns_NiCamera_WorldPtToScreenPtNoClip {
 void NiCamera_WorldPtToScreenPtNoClip(uint8_t *self,uint8_t *kPt,float *fBx,float *fBy,float fZeroTolerance)
 {
     float v1;
@@ -1085,7 +1084,6 @@ void NiCamera_WorldPtToScreenPtNoClip(uint8_t *self,uint8_t *kPt,float *fBx,floa
     }
     return;
 }
-}   // namespace ns_NiCamera_WorldPtToScreenPtNoClip
 
 // @f4 0x141badab0
 namespace ns_NiCamera_WorldPtToScreenPt3 {
@@ -1392,7 +1390,6 @@ void CreateNS_NiCamera_Create(void)
 }   // namespace ns_CreateNS_NiCamera_Create
 
 // @f4 0x141bae190
-namespace ns_NiCamera_scalar_deleting_dtor {
 extern const void* const NiCamera_vftable[];
 void NiAVObject_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1412,7 +1409,6 @@ void* DeleteNiCamera(void* object, uint32_t flags) {
     }
     return object;
 }
-}   // namespace ns_NiCamera_scalar_deleting_dtor
 
 // @f4 0x141bae1f0
 namespace ns_NiCamera_GetRTTI {

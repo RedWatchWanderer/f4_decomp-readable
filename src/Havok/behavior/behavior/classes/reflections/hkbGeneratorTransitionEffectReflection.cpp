@@ -7,7 +7,6 @@
 #include <stdint.h>
 
 // @f4 0x141de40d0
-namespace ns_finishLoadedObjecthkbGeneratorTransitionEffect {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbGeneratorTransitionEffect_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -17,7 +16,6 @@ void finishLoadedObjecthkbGeneratorTransitionEffect(void* apThis)
 	if (apThis)
 		hkbGeneratorTransitionEffect_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbGeneratorTransitionEffect
 
 // @f4 0x141de40f0
 namespace ns_cleanupLoadedObjecthkbGeneratorTransitionEffect {
@@ -65,7 +63,6 @@ void *getVtablehkbGeneratorTransitionEffect()
 }   // namespace ns_getVtablehkbGeneratorTransitionEffect
 
 // @f4 0x142afc820
-namespace ns_init_hkbGeneratorTransitionEffectClass {
 extern unsigned char hkbGeneratorTransitionEffect_Members[];
 extern unsigned char hkbGeneratorTransitionEffectEnums[];
 extern unsigned char hkbGeneratorTransitionEffect_Default[];
@@ -78,10 +75,8 @@ void init_hkbGeneratorTransitionEffectClass()
 {
     hkClass_ctor(hkbGeneratorTransitionEffectClass, "hkbGeneratorTransitionEffect", hkbTransitionEffectClass, 216, 0, 0, hkbGeneratorTransitionEffectEnums, 3, hkbGeneratorTransitionEffect_Members, 15, hkbGeneratorTransitionEffect_Default, 0, 0, 3);
 }
-}   // namespace ns_init_hkbGeneratorTransitionEffectClass
 
 // @f4 0x142afc8a0
-namespace ns_init_hkbGeneratorTransitionEffectTypeInfo {
 extern const char* hkbGeneratorTransitionEffectTypeInfo;
 extern const char* hkbGeneratorTransitionEffectTypeInfo_m_scopedName;
 extern void* hkbGeneratorTransitionEffectTypeInfo_m_finishLoadedObjectFunction;
@@ -102,4 +97,3 @@ void init_hkbGeneratorTransitionEffectTypeInfo()
 	hkbGeneratorTransitionEffectTypeInfo_m_vtable = pType;
 	hkbGeneratorTransitionEffectTypeInfo_m_size = 0xd8;
 }
-}   // namespace ns_init_hkbGeneratorTransitionEffectTypeInfo

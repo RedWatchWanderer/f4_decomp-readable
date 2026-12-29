@@ -774,14 +774,12 @@ NiOBBNode g_node;
 }   // namespace ns_NiOBBNode_scalar_deleting_dtor
 
 // @f4 0x141c053f0
-namespace ns_NiOBBNode_IsLeaf {
 class NiOBBNode;
 
 bool NiOBBNode_IsLeaf(const NiOBBNode*)
 {
     return false;
 }
-}   // namespace ns_NiOBBNode_IsLeaf
 
 // @f4 0x141c05400
 namespace ns_NiOBBNode_SetChangeStamp {
@@ -794,14 +792,12 @@ void NiOBBNode_SetChangeStamp(Obj* self, int v) { self->m_value = v; }
 }   // namespace ns_NiOBBNode_SetChangeStamp
 
 // @f4 0x141c05410
-namespace ns_NiOBBox_SetRoot {
 // mov qword ptr [rcx + 0x78], rdx. // src: reasoned name
 
 void NiOBBox_SetRoot(void* self, void* pRoot, void* a3, void* a4)
 {
     *(void* *)&((fields::NiOBBox *)self)->m_pRoot = pRoot;
 }
-}   // namespace ns_NiOBBox_SetRoot
 
 // @f4 0x141c05420
 namespace ns_NiOBBNode_TransformBox {

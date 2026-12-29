@@ -84,9 +84,7 @@ void BSDirectAtModifierInterface_TransformTargetLocationToCharacterWorldSpaceImp
 }   // namespace ns_BSDirectAtModifierInterface_TransformTargetLocationToCharacterWorldSpaceImpl
 
 // @f4 0x140f9b080
-namespace ns_BSDirectAtModifierInterface_lambda_34bd34e5_ctor {
 void* BSDirectAtModifierInterface_lambda_34bd34e5_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_BSDirectAtModifierInterface_lambda_34bd34e5_ctor
 
 // @f4 0x140f9b090
 namespace ns_BSDirectAtModifierInterface_lambda_34bd34e5_operator_call {
@@ -199,7 +197,6 @@ bool BSDirectAtModifierInterface_lambda_fd84e153_helper_func_cdecl(ManagedObject
 }   // namespace ns_BSDirectAtModifierInterface_lambda_fd84e153_helper_func_cdecl
 
 // @f4 0x140f9b2d0
-namespace ns_BSDirectAtModifierInterface_lambda_258f163d_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -209,7 +206,6 @@ bool BSDirectAtModifierInterface_lambda_258f163d_operator_call(void*, void** han
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_BSDirectAtModifierInterface_lambda_258f163d_operator_call
 
 // @f4 0x140f9b2f0
 namespace ns_BSDirectAtModifierInterface_lambda_258f163d_helper_func_cdecl {
@@ -306,7 +302,6 @@ void* DeleteBSDirectAtModifierInterface(void* object, uint32_t flags) {
 }   // namespace ns_BSDirectAtModifierInterface_scalar_deleting_dtor
 
 // @f4 0x142ab3ef0
-namespace ns_init_DEG_15_BSDirectAtModifierInterface {
 extern float DEG_1_BSDirectAtModifierInterface;
 extern float DEG_15_BSDirectAtModifierInterface;
 
@@ -315,7 +310,6 @@ void init_DEG_15_BSDirectAtModifierInterface()
 {
     DEG_15_BSDirectAtModifierInterface = DEG_1_BSDirectAtModifierInterface * 15.0f;
 }
-}   // namespace ns_init_DEG_15_BSDirectAtModifierInterface
 
 // @f4 0x142ab3f10
 namespace ns_init_DEG_1_BSDirectAtModifierInterface {
@@ -352,7 +346,6 @@ void init_bhkConvert_fBS2HkScaleSC_BSDirectAtModifierInterface()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSDirectAtModifierInterface
 
 // @f4 0x142ab3f60
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSDirectAtModifierInterface {
 extern float DEG_15_BSDirectAtModifierInterface;
 extern float fMaxAngleToConsiderForwardC_BSDirectAtModifierInterface;
 
@@ -360,7 +353,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSDirectAtModifierInter
 {
     fMaxAngleToConsiderForwardC_BSDirectAtModifierInterface = DEG_15_BSDirectAtModifierInterface;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSDirectAtModifierInterface
 
 // @f4 0x142ab3f80
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BSDirectAtModifierInterface {
@@ -396,7 +388,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSDirectAtModifierInterface()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSDirectAtModifierInterface
 
 // @f4 0x142ab3fe0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_BSDirectAtModifierInterface {
 extern float fBS2HkScaleSC_BSDirectAtModifierInterface;
 extern float vBS2HkScaleSC_BSDirectAtModifierInterface;
 extern float vBS2HkScaleSC_m128_f32_1_BSDirectAtModifierInterface;
@@ -409,7 +400,6 @@ void init_bhkConvert_vBS2HkScaleSC_BSDirectAtModifierInterface()
     vBS2HkScaleSC_m128_f32_1_BSDirectAtModifierInterface = fBS2HkScaleSC_BSDirectAtModifierInterface;
     vBS2HkScaleSC_m128_f32_2_BSDirectAtModifierInterface = fBS2HkScaleSC_BSDirectAtModifierInterface;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BSDirectAtModifierInterface
 
 // @f4 0x142ab4010
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BSDirectAtModifierInterface {

@@ -182,14 +182,12 @@ const void* BGSProcedureRangeExecState::ReferenceEffectController_GetSourcePosit
 }   // namespace ns_ReferenceEffectController_GetSourcePosition
 
 // @f4 0x140c7cfa0
-namespace ns_ReferenceEffectController_GetUseSourcePosition {
 class ReferenceEffectController;
 
 bool ReferenceEffectController_GetUseSourcePosition(const ReferenceEffectController*)
 {
     return false;
 }
-}   // namespace ns_ReferenceEffectController_GetUseSourcePosition
 
 // @f4 0x140c7cfb0
 namespace ns_ReferenceEffectController_GetNoInitialFlare {
@@ -437,14 +435,12 @@ bool ReferenceEffectController_GetDoParticles(const ReferenceEffectController*)
 }   // namespace ns_ReferenceEffectController_GetDoParticles
 
 // @f4 0x140c7d050
-namespace ns_ReferenceEffectController_GetParticlesUseLocalSpace {
 class ReferenceEffectController;
 
 bool ReferenceEffectController_GetParticlesUseLocalSpace(const ReferenceEffectController*)
 {
     return false;
 }
-}   // namespace ns_ReferenceEffectController_GetParticlesUseLocalSpace
 
 // @f4 0x140c7d060
 namespace ns_ReferenceEffectController_GetUseRootWorldRotate {
@@ -584,14 +580,12 @@ bool ReferenceEffectController_EffectRotatesWithCamera(const ReferenceEffectCont
 }   // namespace ns_ReferenceEffectController_EffectRotatesWithCamera
 
 // @f4 0x140c7d110
-namespace ns_ReferenceEffectController_GetAllowTargetRoot {
 class ReferenceEffectController;
 
 bool ReferenceEffectController_GetAllowTargetRoot(const ReferenceEffectController*)
 {
     return true;
 }
-}   // namespace ns_ReferenceEffectController_GetAllowTargetRoot
 
 // @f4 0x140c7d120
 namespace ns_ReferenceEffectController_IsReadyForAttach {
@@ -758,14 +752,12 @@ extern "C" void* OwnedController_GetFacingTarget(void* self)
 }   // namespace ns_OwnedController_GetFacingTarget
 
 // @f4 0x140c7d260
-namespace ns_OwnedController_GetManagerHandlesSaveLoad {
 class OwnedController;
 
 bool OwnedController_GetManagerHandlesSaveLoad(const OwnedController*)
 {
     return true;
 }
-}   // namespace ns_OwnedController_GetManagerHandlesSaveLoad
 
 // @f4 0x140c7d270
 namespace ns_OwnedController_GetAttachRoot {
@@ -1635,14 +1627,12 @@ TESEffectShader* ActiveEffectReferenceEffectController::GetHitEffectShader()
 }   // namespace ns_ActiveEffectReferenceEffectController_GetHitEffectShader
 
 // @f4 0x140c7dad0
-namespace ns_ActiveEffectReferenceEffectController_GetManagerHandlesSaveLoad {
 class ActiveEffectReferenceEffectController;
 
 bool ActiveEffectReferenceEffectController_GetManagerHandlesSaveLoad(const ActiveEffectReferenceEffectController*)
 {
     return false;
 }
-}   // namespace ns_ActiveEffectReferenceEffectController_GetManagerHandlesSaveLoad
 
 // @f4 0x140c7dae0
 namespace ns_ActiveEffectReferenceEffectController_EffectShouldFaceTarget {
@@ -2300,14 +2290,12 @@ bool WeaponEnchantmentController_GetShaderUseParentCell(const WeaponEnchantmentC
 }   // namespace ns_WeaponEnchantmentController_GetShaderUseParentCell
 
 // @f4 0x140c7e060
-namespace ns_WeaponEnchantmentController_GetAllowTargetRoot {
 class WeaponEnchantmentController;
 
 bool WeaponEnchantmentController_GetAllowTargetRoot(const WeaponEnchantmentController*)
 {
     return false;
 }
-}   // namespace ns_WeaponEnchantmentController_GetAllowTargetRoot
 
 // @f4 0x140c7e070
 namespace ns_WeaponEnchantmentController_IsReadyForAttach {
@@ -2531,14 +2519,12 @@ void SkyEffectController_RemoveHitEffect(void*, void* value)
 }   // namespace ns_SkyEffectController_RemoveHitEffect
 
 // @f4 0x140c7e2b0
-namespace ns_SkyEffectController_GetAttachRoot {
 extern void* Main_spWeatherRoot;
 
 void* SkyEffectController_GetAttachRoot()
 {
     return Main_spWeatherRoot;
 }
-}   // namespace ns_SkyEffectController_GetAttachRoot
 
 // @f4 0x140c7e2c0
 namespace ns_ReferenceEffectControllers_lambda_4378a6d9_ctor {
@@ -2631,7 +2617,6 @@ bool ReferenceEffectControllers_lambda_ce1d5d8c_operator_call(void* context, Man
 }   // namespace ns_ReferenceEffectControllers_lambda_ce1d5d8c_operator_call
 
 // @f4 0x140c7e590
-namespace ns_ReferenceEffectControllers_lambda_ce1d5d8c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2648,7 +2633,6 @@ bool ReferenceEffectControllers_lambda_ce1d5d8c_helper_func_cdecl(ManagedObject*
     }
     return true;
 }
-}   // namespace ns_ReferenceEffectControllers_lambda_ce1d5d8c_helper_func_cdecl
 
 // @f4 0x140c7e610
 namespace ns_ReferenceEffectControllers_lambda_8960c764_operator_call {
@@ -2966,7 +2950,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffe
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffectControllers
 
 // @f4 0x142a97f30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffectControllers {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffectControllers();
 
@@ -2974,7 +2957,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffec
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffectControllers);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffectControllers
 
 // @f4 0x142a97f40
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ReferenceEffectControllers {
@@ -3056,7 +3038,6 @@ float init_bhkConvert_fBS2HkScaleSC_ReferenceEffectControllers()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ReferenceEffectControllers
 
 // @f4 0x142a97fe0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ReferenceEffectControllers {
 extern float DEG_15_ReferenceEffectControllers;
 extern float fMaxAngleToConsiderForwardC_ReferenceEffectControllers;
 
@@ -3064,7 +3045,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ReferenceEffectControll
 {
     fMaxAngleToConsiderForwardC_ReferenceEffectControllers = DEG_15_ReferenceEffectControllers;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ReferenceEffectControllers
 
 // @f4 0x142a98000
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ReferenceEffectControllers {
@@ -3161,13 +3141,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEf
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffectControllers
 
 // @f4 0x142bd5e40
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffectControllers {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffectControllers()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffectControllers
 
 // @f4 0x142bd5e50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ReferenceEffectControllers {

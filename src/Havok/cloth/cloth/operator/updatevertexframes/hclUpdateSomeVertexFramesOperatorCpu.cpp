@@ -104,14 +104,12 @@ void* hclUpdateSomeVertexFramesOperator_ctor(Object* apArg1)
 }   // namespace ns_hclUpdateSomeVertexFramesOperator_ctor_hclUpdateSomeVertexFramesOperatorCpu
 
 // @f4 0x141e2f940
-namespace ns_hclUpdateSomeVertexFramesOperator_spuElfsSupported {
 class hclUpdateSomeVertexFramesOperator;
 
 unsigned int hclUpdateSomeVertexFramesOperator_spuElfsSupported(const hclUpdateSomeVertexFramesOperator*)
 {
     return 0x1u;
 }
-}   // namespace ns_hclUpdateSomeVertexFramesOperator_spuElfsSupported
 
 // @f4 0x141e2f950
 namespace ns_hclUpdateSomeVertexFramesOperator_spuSupported {
@@ -259,14 +257,12 @@ void hclUpdateSomeVertexFramesOperator_getBufferUsage(Object* apArg1, void* apAr
 }   // namespace ns_hclUpdateSomeVertexFramesOperator_getBufferUsage
 
 // @f4 0x141e2fbc0
-namespace ns_hclUpdateSomeVertexFramesOperator_getTransformSetUsage {
 class hclUpdateSomeVertexFramesOperator;
 
 // src: RTTI (slot 8 of hclUpdateSomeVertexFramesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void hclUpdateSomeVertexFramesOperator_getTransformSetUsage(hclUpdateSomeVertexFramesOperator* object)
 {
 }
-}   // namespace ns_hclUpdateSomeVertexFramesOperator_getTransformSetUsage
 
 // @f4 0x141e2fbd0
 namespace ns_hclUpdateSomeVertexFramesOperator_executeCpu {

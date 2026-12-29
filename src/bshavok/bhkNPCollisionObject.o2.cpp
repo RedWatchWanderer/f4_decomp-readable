@@ -13,14 +13,12 @@
 #include "shared/NiTFlags.h"
 
 // @f4 0x141d7f260
-namespace ns_bhkNPCollisionObject_IsbhkNPCollisionObject {
 class bhkNPCollisionObject;
 
 bhkNPCollisionObject* bhkNPCollisionObject_IsbhkNPCollisionObject(bhkNPCollisionObject* self)
 {
     return self;
 }
-}   // namespace ns_bhkNPCollisionObject_IsbhkNPCollisionObject
 
 // @f4 0x141d7f270
 namespace ns_bhkNPCollisionObject_Getbhk_hknpBody {
@@ -202,28 +200,22 @@ void Object::bhkNPCollisionObject_CreateInstance(void* arg)
 }   // namespace ns_bhkNPCollisionObject_CreateInstance
 
 // @f4 0x141d7f490
-namespace ns_bhkNPCollisionObject_hktoNiTransform {
 // Does nothing (an empty override or callback).
 void bhkNPCollisionObject_hktoNiTransform()
 {
 }
-}   // namespace ns_bhkNPCollisionObject_hktoNiTransform
 
 // @f4 0x141d7f4a0
-namespace ns_bhkNPCollisionObject_NitohkTransform {
 // Does nothing (an empty override or callback).
 void bhkNPCollisionObject_NitohkTransform()
 {
 }
-}   // namespace ns_bhkNPCollisionObject_NitohkTransform
 
 // @f4 0x141d7f4b0
-namespace ns_bhkNPCollisionObject_ClearVelocities {
 // Does nothing (an empty override or callback).
 void bhkNPCollisionObject_ClearVelocities()
 {
 }
-}   // namespace ns_bhkNPCollisionObject_ClearVelocities
 
 // @f4 0x141d7f4c0
 namespace ns_bhkNPCollisionObject_AddToWorld {

@@ -104,7 +104,6 @@ bool DebugText::GetDebugText(char* apBuf, float afX, float afY, int aiJustify)
 }   // namespace ns_DebugText_GetDebugText_char
 
 // @f4 0x14211b8e0
-namespace ns_DebugText_GetDebugText {
 extern unsigned char str_empty[];
 extern unsigned char pDebugTextList_0_fY[];
 extern unsigned char pDebugTextList_at_18[];
@@ -158,7 +157,6 @@ __int64 DebugText_GetDebugText(__int64 obj, float x, float afY, int value)
     value5 = *(__int64*)((char*)(__int64)pDebugTextList_at_18 + (value4 + (value4 << 3)) * 8);
     return value5 != 0 ? value5 : (__int64)str_empty;
 }
-}   // namespace ns_DebugText_GetDebugText
 
 // @f4 0x14211c190
 namespace ns_DebugText_lambda_dd3fcfe4_operator_call {
@@ -214,7 +212,6 @@ bool DebugText_lambda_dd3fcfe4_operator_call(Source* source, MatchTarget** targe
 }   // namespace ns_DebugText_lambda_dd3fcfe4_operator_call
 
 // @f4 0x142b15c10
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_DebugText {
 // Two tuning constants and the slot the derived value is written back to.
 extern float real_3f758559;
 extern float real_3f800a31;
@@ -224,10 +221,8 @@ extern float ISQRT_ADDITIVE_CONSTANT_DebugText;
 void init_ISQRT_ADDITIVE_CONSTANT_DebugText() {
     ISQRT_ADDITIVE_CONSTANT_DebugText = real_3f800a31 / sqrtf(real_3f758559);
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_DebugText
 
 // @f4 0x142b15c30
-namespace ns_init_ISQRT_FACTOR_DebugText {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -245,4 +240,3 @@ void init_ISQRT_FACTOR_DebugText()
 
     ISQRT_FACTOR_DebugText = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_DebugText

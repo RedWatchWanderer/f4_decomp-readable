@@ -5,7 +5,6 @@
 
 // @f4 0x14169f710
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_makeEigenvectors {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // src: PC_PDB_2019 0x14169f710
@@ -114,5 +113,4 @@ hkBool makeEigenvectors(hkMatrix3f& mat, int max_iters)
     }
     return true;
 }
-}   // namespace ns_makeEigenvectors
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

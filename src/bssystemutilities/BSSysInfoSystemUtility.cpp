@@ -11,7 +11,6 @@
 #include <stdlib.h>
 
 // @f4 0x14292cf70
-namespace ns_BSSysInfoSystemUtility_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -22,7 +21,6 @@ void BSSysInfoSystemUtility_dtor(void* self)
 {
     *(void**)self = BSSysInfoSystemUtility_vftable;
 }
-}   // namespace ns_BSSysInfoSystemUtility_dtor
 
 // @f4 0x14292cf90
 namespace ns_BSSysInfoSystemUtility_Initialize {
@@ -59,7 +57,6 @@ void BSSysInfoSystemUtility_Destroy(Object* object)
 }   // namespace ns_BSSysInfoSystemUtility_Destroy
 
 // @f4 0x14292cfc0
-namespace ns_BSSysInfoSystemUtility_GetLanguage {
 // Returns the index of a name in the 21-entry lookup table, or 20 when not found.
 extern const char* BSSysInfoSystemUtility_LanguageStringsA[21];
 
@@ -76,10 +73,8 @@ int BSSysInfoSystemUtility_GetLanguage(const char* name)
     }
     return index;
 }
-}   // namespace ns_BSSysInfoSystemUtility_GetLanguage
 
 // @f4 0x14292d030
-namespace ns_BSSysInfoSystemUtility_GetEFIGSLanguage {
 // Values up to 5 stay; 8 stays; everything else becomes 1.
 int32_t BSSysInfoSystemUtility_GetEFIGSLanguage(int32_t value)
 {
@@ -88,7 +83,6 @@ int32_t BSSysInfoSystemUtility_GetEFIGSLanguage(int32_t value)
     }
     return value;
 }
-}   // namespace ns_BSSysInfoSystemUtility_GetEFIGSLanguage
 
 // @f4 0x14292d050
 namespace ns_BSSysInfoSystemUtility_ctor {
@@ -138,19 +132,15 @@ void* BSSysInfoSystemUtility::BSSysInfoSystemUtility_scalar_deleting_dtor(unsign
 }   // namespace ns_BSSysInfoSystemUtility_scalar_deleting_dtor
 
 // @f4 0x14292d0c0
-namespace ns_BSSysInfoSystemUtility_DoDestroy {
 class BSSysInfoSystemUtility;
 
 void BSSysInfoSystemUtility_DoDestroy(BSSysInfoSystemUtility*)
 {
 }
-}   // namespace ns_BSSysInfoSystemUtility_DoDestroy
 
 // @f4 0x14292d0d0
-namespace ns_BSSysInfoSystemUtility_DoInitialize {
 class BSSysInfoSystemUtility;
 
 void BSSysInfoSystemUtility_DoInitialize(BSSysInfoSystemUtility*)
 {
 }
-}   // namespace ns_BSSysInfoSystemUtility_DoInitialize

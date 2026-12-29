@@ -957,7 +957,6 @@ void GameScript_BindTESQuestToScript(VirtualMachine*& machine)
 }   // namespace ns_GameScript_BindTESQuestToScript
 
 // @f4 0x14144aa70
-namespace ns_GameScript_BindTESQuestToScript_mem_Quest_CompleteAllObjectives_Quest_CompleteAllObjectives {
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void TESQuest_SetAllObjectivesComplete(void*, void*, void*);
@@ -966,7 +965,6 @@ void GameScript_BindTESQuestToScript_mem_Quest_CompleteAllObjectives_Quest_Compl
 {
     TESQuest_SetAllObjectivesComplete(apArg3, apArg2, apArg3);
 }
-}   // namespace ns_GameScript_BindTESQuestToScript_mem_Quest_CompleteAllObjectives_Quest_CompleteAllObjectives
 
 // @f4 0x14144aa80
 namespace ns_GameScript_BindTESQuestToScript_mem_Quest_FailAllObjectives_Quest_FailAllObjectives {
@@ -1196,7 +1194,6 @@ bool mem_Quest_IsStopped(BSScript::IVirtualMachine*, unsigned int, TESQuest* apQ
 }   // namespace ns_GameScript_BindTESQuestToScript_mem_Quest_IsStopped_Quest_IsStopped
 
 // @f4 0x14144abb0
-namespace ns_GameScript_BindTESQuestToScript_mem_Quest_ResetSpeechChallenges_Quest_ResetSpeechChallenges {
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void TESQuest_ResetAllSpeechChallenges(void*, void*, void*);
@@ -1205,7 +1202,6 @@ void GameScript_BindTESQuestToScript_mem_Quest_ResetSpeechChallenges_Quest_Reset
 {
     TESQuest_ResetAllSpeechChallenges(apArg3, apArg2, apArg3);
 }
-}   // namespace ns_GameScript_BindTESQuestToScript_mem_Quest_ResetSpeechChallenges_Quest_ResetSpeechChallenges
 
 // @f4 0x14144abc0
 namespace ns_GameScript_BindTESQuestToScript_mem_Quest_SetActive_Quest_SetActive {
@@ -1371,7 +1367,6 @@ bool BGSTESQuestBindings_lambda_310c7095_operator_call(void* context, Entry** it
 }   // namespace ns_BGSTESQuestBindings_lambda_310c7095_operator_call
 
 // @f4 0x14144ae40
-namespace ns_BGSTESQuestBindings_lambda_310c7095_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1388,7 +1383,6 @@ bool BGSTESQuestBindings_lambda_310c7095_helper_func_cdecl(ManagedObject* const&
     }
     return true;
 }
-}   // namespace ns_BGSTESQuestBindings_lambda_310c7095_helper_func_cdecl
 
 // @f4 0x14144aea0
 namespace ns_BSScript_Internal_CreateVarFromValue_BGSBaseAlias {
@@ -2390,7 +2384,6 @@ void* BSScript_NativeFunction0_TESQuest_bool_scalar_deleting_dtor(void* apArg1, 
 }   // namespace ns_BSScript_NativeFunction0_TESQuest_bool_scalar_deleting_dtor
 
 // @f4 0x14144bb10
-namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSBaseAlias {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -2410,7 +2403,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSBaseAlias(void* apArg1, i
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSBaseAlias
 
 // @f4 0x14144bb70
 namespace ns_BSScript_NativeFunction1_TESQuest_void_bool_scalar_deleting_dtor {
@@ -2482,7 +2474,6 @@ void* BSScript_NativeFunction1_TESQuest_bool_unsigned_int_scalar_deleting_dtor(v
 }   // namespace ns_BSScript_NativeFunction1_TESQuest_bool_unsigned_int_scalar_deleting_dtor
 
 // @f4 0x14144bc90
-namespace ns_BSScript_NativeFunction1_TESQuest_bool_TESGlobal_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -2502,7 +2493,6 @@ void* BSScript_NativeFunction1_TESQuest_bool_TESGlobal_scalar_deleting_dtor(void
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction1_TESQuest_bool_TESGlobal_scalar_deleting_dtor
 
 // @f4 0x14144bcf0
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_TESQuest {
@@ -2574,7 +2564,6 @@ void* BSScript_NativeLatentFunction0_TESQuest_bool_scalar_deleting_dtor(void* ap
 }   // namespace ns_BSScript_NativeLatentFunction0_TESQuest_bool_scalar_deleting_dtor
 
 // @f4 0x14144be10
-namespace ns_BSScript_NativeLatentFunction1_TESQuest_bool_int_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -2594,7 +2583,6 @@ void* BSScript_NativeLatentFunction1_TESQuest_bool_int_scalar_deleting_dtor(void
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeLatentFunction1_TESQuest_bool_int_scalar_deleting_dtor
 
 // @f4 0x14144bfd0
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESQuest_0_BGSTESQuestBindings_2 {
@@ -3236,7 +3224,6 @@ void BSTSingletonSDM_InitSDM_QuestCallbackMgr()
 }   // namespace ns_BSTSingletonSDM_InitSDM_QuestCallbackMgr
 
 // @f4 0x14144c820
-namespace ns_BSTSingletonSDMBase_InitSDM_QuestCallbackMgr {
 struct Singleton;
 struct SingletonSource;
 extern Singleton* BSTSingletonSDMBase_pinstanceS_QuestCallbackMgr;
@@ -3249,7 +3236,6 @@ void BSTSingletonSDMBase_InitSDM_QuestCallbackMgr()
     if (!BSTSingletonSDMBase_pinstanceS_QuestCallbackMgr)
         BSTSingletonSDMBase_pinstanceS_QuestCallbackMgr = GameScript_QuestCallbackMgr_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_QuestCallbackMgr);
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_QuestCallbackMgr
 
 // @f4 0x14144c860
 namespace ns_BSTSingletonSDM_KillSDM_QuestCallbackMgr {
@@ -4184,7 +4170,6 @@ void init_DEG_15_BGSTESQuestBindings()
 }   // namespace ns_init_DEG_15_BGSTESQuestBindings
 
 // @f4 0x142adc9c0
-namespace ns_init_DEG_1_BGSTESQuestBindings {
 extern float DEG_TO_RAD_BGSTESQuestBindings;
 extern float DEG_1_BGSTESQuestBindings;
 
@@ -4192,7 +4177,6 @@ void init_DEG_1_BGSTESQuestBindings()
 {
     DEG_1_BGSTESQuestBindings = DEG_TO_RAD_BGSTESQuestBindings;
 }
-}   // namespace ns_init_DEG_1_BGSTESQuestBindings
 
 // @f4 0x142adc9e0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESQuestBindings {
@@ -4229,7 +4213,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSTESQuestBindings()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSTESQuestBindings
 
 // @f4 0x142adca30
-namespace ns_init_Movement_Constants_fSmallAngleS_BGSTESQuestBindings {
 extern float DEG_1_BGSTESQuestBindings;
 extern float fSmallAngleS_BGSTESQuestBindings;
 
@@ -4237,7 +4220,6 @@ void init_Movement_Constants_fSmallAngleS_BGSTESQuestBindings()
 {
     fSmallAngleS_BGSTESQuestBindings = DEG_1_BGSTESQuestBindings;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSTESQuestBindings
 
 // @f4 0x142adca50
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSTESQuestBindings {
@@ -4282,7 +4264,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESQuestBindings()
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESQuestBindings
 
 // @f4 0x142adcad0
-namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESQuestBindings {
 class BSFixedString;
 
 extern BSFixedString sSelfVarNameC_BGSTESQuestBindings;
@@ -4295,7 +4276,6 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESQuestBindings()
     BSFixedString_ctor_char(&sSelfVarNameC_BGSTESQuestBindings, "self");
     atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSTESQuestBindings);
 }
-}   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESQuestBindings
 
 // @f4 0x142adcb00
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESQuestBindings {
@@ -4347,7 +4327,6 @@ void init_ScriptShared_sUserFlagConditional_BGSTESQuestBindings()
 }   // namespace ns_init_ScriptShared_sUserFlagConditional_BGSTESQuestBindings
 
 // @f4 0x142adcb90
-namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSTESQuestBindings {
 extern float fBS2HkScaleSC_BGSTESQuestBindings;
 extern float vBS2HkScaleSC_BGSTESQuestBindings;
 extern float vBS2HkScaleSC_m128_f32_1_BGSTESQuestBindings;
@@ -4359,7 +4338,6 @@ void init_bhkConvert_vBS2HkScaleSC_BGSTESQuestBindings()
 	vBS2HkScaleSC_m128_f32_1_BGSTESQuestBindings = fBS2HkScaleSC_BGSTESQuestBindings;
 	vBS2HkScaleSC_m128_f32_2_BGSTESQuestBindings = fBS2HkScaleSC_BGSTESQuestBindings;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSTESQuestBindings
 
 // @f4 0x142adcbc0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSTESQuestBindings {
@@ -4405,14 +4383,12 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESQuestBindings() { BSFixedS
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESQuestBindings
 
 // @f4 0x142bfaf40
-namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESQuestBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sEmptyStateNameC_BGSTESQuestBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESQuestBindings() { BSFixedString_dtor(&sEmptyStateNameC_BGSTESQuestBindings); }
-}   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESQuestBindings
 
 // @f4 0x142bfaf50
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESQuestBindings {
@@ -4445,11 +4421,9 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESQuestBindings(
 }   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESQuestBindings
 
 // @f4 0x142bfaf80
-namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSTESQuestBindings {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sUserFlagConditional_BGSTESQuestBindings;
 void BSFixedString_dtor(void *object);
 
 void atexit_ScriptShared_sUserFlagConditional_BGSTESQuestBindings() { BSFixedString_dtor(&sUserFlagConditional_BGSTESQuestBindings); }
-}   // namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSTESQuestBindings

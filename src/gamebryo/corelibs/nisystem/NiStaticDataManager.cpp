@@ -50,7 +50,6 @@ extern "C" void NiStaticDataManager_Shutdown()
 }   // namespace ns_NiStaticDataManager_Shutdown
 
 // @f4 0x141b3fbd0
-namespace ns_NiStaticDataManager_SetRootLibrary {
 extern void* NiStaticDataManager_ms_pfnRootInitFunction;
 extern void* NiStaticDataManager_ms_pfnRootShutdownFunction;
 
@@ -59,7 +58,6 @@ void NiStaticDataManager_SetRootLibrary(void* value, void* value2)
     NiStaticDataManager_ms_pfnRootInitFunction = value;
     NiStaticDataManager_ms_pfnRootShutdownFunction = value2;
 }
-}   // namespace ns_NiStaticDataManager_SetRootLibrary
 
 // @f4 0x141b3fbf0
 namespace ns_NiStaticDataManager_AddLibrary {

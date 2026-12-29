@@ -153,7 +153,6 @@ extern "C" void PathFollowerStatePlayIdle_dtor(PathFollowerStatePlayIdle_142567b
 }   // namespace ns_PathFollowerStatePlayIdle_dtor
 
 // @f4 0x142567bd0
-namespace ns_PathFollowerStatePlayIdle_Init {
 extern const float NiPoint3_ZERO[3];  // the zero point
 
 void PathFollowerStatePlayIdle_Init_NiPoint3(void* object, void* first, void* second, const float* offset, float radius, void* third);
@@ -163,7 +162,6 @@ void PathFollowerStatePlayIdle_Init(void* object, void* first, void* second, voi
 {
     PathFollowerStatePlayIdle_Init_NiPoint3(object, first, second, NiPoint3_ZERO, 0.0f, third);
 }
-}   // namespace ns_PathFollowerStatePlayIdle_Init
 
 // @f4 0x142567df0
 namespace ns_PathFollowerStatePlayIdle_OnPlayIdleResult {
@@ -407,7 +405,6 @@ CountedDataPtr* CountedDataPtr::BSTSmartPointer_operator_assign_PathFollowerStat
 }   // namespace ns_BSTSmartPointer_operator_assign_PathFollowerStatePlayIdle
 
 // @f4 0x142568040
-namespace ns_PathFollowerStatePlayIdle_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -427,10 +424,8 @@ void* PathFollowerStatePlayIdle_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_PathFollowerStatePlayIdle_scalar_deleting_dtor
 
 // @f4 0x142b406b0
-namespace ns_init_DEG_15_PathFollowerStatePlayIdle {
 extern float DEG_1_PathFollowerStatePlayIdle;
 extern float DEG_15_PathFollowerStatePlayIdle;
 
@@ -439,10 +434,8 @@ void init_DEG_15_PathFollowerStatePlayIdle()
 {
     DEG_15_PathFollowerStatePlayIdle = DEG_1_PathFollowerStatePlayIdle * 15.0f;
 }
-}   // namespace ns_init_DEG_15_PathFollowerStatePlayIdle
 
 // @f4 0x142b406d0
-namespace ns_init_DEG_1_PathFollowerStatePlayIdle {
 extern float DEG_TO_RAD_PathFollowerStatePlayIdle;
 extern float DEG_1_PathFollowerStatePlayIdle;
 
@@ -450,10 +443,8 @@ void init_DEG_1_PathFollowerStatePlayIdle()
 {
     DEG_1_PathFollowerStatePlayIdle = DEG_TO_RAD_PathFollowerStatePlayIdle;
 }
-}   // namespace ns_init_DEG_1_PathFollowerStatePlayIdle
 
 // @f4 0x142b406f0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathFollowerStatePlayIdle {
 extern float DEG_15_PathFollowerStatePlayIdle;
 extern float fMaxAngleToConsiderForwardC_PathFollowerStatePlayIdle;
 
@@ -461,10 +452,8 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PathFollowerStatePlayId
 {
     fMaxAngleToConsiderForwardC_PathFollowerStatePlayIdle = DEG_15_PathFollowerStatePlayIdle;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathFollowerStatePlayIdle
 
 // @f4 0x142b40710
-namespace ns_init_Movement_Constants_fSmallAngleS_PathFollowerStatePlayIdle {
 extern float DEG_1_PathFollowerStatePlayIdle;
 extern float fSmallAngleS_PathFollowerStatePlayIdle;
 
@@ -472,10 +461,8 @@ void init_Movement_Constants_fSmallAngleS_PathFollowerStatePlayIdle()
 {
     fSmallAngleS_PathFollowerStatePlayIdle = DEG_1_PathFollowerStatePlayIdle;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_PathFollowerStatePlayIdle
 
 // @f4 0x142b40730
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathFollowerStatePlayIdle {
 extern float DEG_1_PathFollowerStatePlayIdle;
 extern float fSmallAngleSpeedS_PathFollowerStatePlayIdle;
 
@@ -483,4 +470,3 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathFollowerStatePlayIdle()
 {
     fSmallAngleSpeedS_PathFollowerStatePlayIdle = DEG_1_PathFollowerStatePlayIdle;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathFollowerStatePlayIdle

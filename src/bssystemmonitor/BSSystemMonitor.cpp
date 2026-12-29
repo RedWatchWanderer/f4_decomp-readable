@@ -2692,7 +2692,6 @@ void BSTEventSource_BSSysMonFrameCaptured_UnregisterSink(EventSinkLists* source,
 }   // namespace ns_BSTEventSource_BSSysMonFrameCaptured_UnregisterSink
 
 // @f4 0x142b503b0
-namespace ns_init_Umbra_shrinkBoxMask_xy {
 extern __m128i xmm_0000000000000000ffffffffffffffff;
 extern __m128 Umbra_Transformer_frustumShrinkBox_data_5;
 
@@ -2701,7 +2700,6 @@ void init_Umbra_shrinkBoxMask_xy() {
   _mm_store_ps(reinterpret_cast<float *>(&Umbra_Transformer_frustumShrinkBox_data_5),
                _mm_castsi128_ps(value));
 }
-}   // namespace ns_init_Umbra_shrinkBoxMask_xy
 
 // @f4 0x142b503c0
 namespace ns_init_Umbra_edgeSetup_epsilon {
@@ -2783,7 +2781,6 @@ void init_Umbra_rasterize_sixteen()
 }   // namespace ns_init_Umbra_rasterize_sixteen
 
 // @f4 0x142b50430
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BSSystemMonitor {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BSSystemMonitor;
 
@@ -2791,7 +2788,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BSSystemMonitor
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BSSystemMonitor);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BSSystemMonitor
 
 // @f4 0x142b50440
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSSystemMonitor {
@@ -2939,14 +2935,12 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSSystemMo
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSSystemMonitor
 
 // @f4 0x142c0bc70
-namespace ns_atexit_DefaultVersionStringC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char DefaultVersionStringC;
 void BSFixedString_dtor(void *object);
 
 void atexit_DefaultVersionStringC() { BSFixedString_dtor(&DefaultVersionStringC); }
-}   // namespace ns_atexit_DefaultVersionStringC
 
 // @f4 0x142c0bc80
 namespace ns_atexit_FrameCapturedEventSource {

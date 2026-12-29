@@ -11,7 +11,6 @@
 #include <intrin.h>
 
 // @f4 0x1425af9e0
-namespace ns_bnet_Fingerprint_dtor {
 extern "C" void* bnet_impl_detail_ToValue_ctor_helper_address;
 extern "C" void CryptLibrary_Hasher_160_dtor(void* self);
 
@@ -27,7 +26,6 @@ extern "C" void bnet_Fingerprint_dtor(void* self)
     }
     CryptLibrary_Hasher_160_dtor(self);
 }
-}   // namespace ns_bnet_Fingerprint_dtor
 
 // @f4 0x142648220
 namespace ns_bnet_Fingerprint_ctor {

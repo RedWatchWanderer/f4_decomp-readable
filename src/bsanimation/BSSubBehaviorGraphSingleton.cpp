@@ -2108,7 +2108,6 @@ LocalCleanupQueue* LocalCleanupQueue::CleanupQueue_ctor_BSSubBehaviorGraphSingle
 }   // namespace ns_CleanupQueue_ctor_BSSubBehaviorGraphSingletonDataQueuePolicy
 
 // @f4 0x141712f40
-namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BSSubBehaviorGraphSingletonData {
 void BSTLocklessQueue_ObjQueueBase_ctor_BSSubBehaviorGraphSingletonData(void* apThis);
 
 void* BSTLocklessQueue_ObjMultiProdCons_ctor_BSSubBehaviorGraphSingletonData(void* apThis)
@@ -2116,7 +2115,6 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_BSSubBehaviorGraphSingletonData(voi
 	BSTLocklessQueue_ObjQueueBase_ctor_BSSubBehaviorGraphSingletonData(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BSSubBehaviorGraphSingletonData
 
 // @f4 0x141712f60
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSSubBehaviorGraphSingletonData {
@@ -3800,7 +3798,6 @@ void BSSubBehaviorGraphSingletonData_Cancel(const Object* object)
 }   // namespace ns_BSSubBehaviorGraphSingletonData_Cancel
 
 // @f4 0x1417153a0
-namespace ns_BSSubBehaviorGraphSingletonData_CancelSingletonDataTask {
 extern void* pIOManager_2;
 void IOManager_CancelTask(void*, void*, int);
 
@@ -3808,7 +3805,6 @@ void BSSubBehaviorGraphSingletonData_CancelSingletonDataTask(void* apArg1)
 {
     IOManager_CancelTask(pIOManager_2, apArg1, 0);
 }
-}   // namespace ns_BSSubBehaviorGraphSingletonData_CancelSingletonDataTask
 
 // @f4 0x1417153c0
 namespace ns_CleanupQueue_CleanNextItem_BSSubBehaviorGraphSingletonDataQueuePolicy {
@@ -4427,7 +4423,6 @@ void Table::BSTScatterTableBase_GetAtImpl_SubgraphHandle(void* const& a_key, voi
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_SubgraphHandle
 
 // @f4 0x141715ac0
-namespace ns_BSTScatterTableBase_GetAtImpl_BSSubBehaviorGraphSingleton {
 extern "C" void BSFixedString_operator_assign(void* self, void* ptr);
 extern "C" void BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(void* self, void* ptr);
 
@@ -4439,7 +4434,6 @@ extern "C" void BSTScatterTableBase_GetAtImpl_BSSubBehaviorGraphSingleton(void* 
         BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(r9, reinterpret_cast<uint8_t*>(*ptrPtr) + 8);
     }
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSSubBehaviorGraphSingleton
 
 // @f4 0x141715b10
 namespace ns_CleanupQueue_GetName_BSSubBehaviorGraphSingletonDataQueuePolicy {
@@ -4840,13 +4834,11 @@ void CleanupQueue_PostCleanup_BSSubBehaviorGraphSingletonDataQueuePolicy()
 }   // namespace ns_CleanupQueue_PostCleanup_BSSubBehaviorGraphSingletonDataQueuePolicy
 
 // @f4 0x1417168b0
-namespace ns_CleanupQueue_ProcessNextItem_BSSubBehaviorGraphSingletonDataQueuePolicy {
 // Always false (a trivial override).
 bool CleanupQueue_ProcessNextItem_BSSubBehaviorGraphSingletonDataQueuePolicy()
 {
     return false;
 }
-}   // namespace ns_CleanupQueue_ProcessNextItem_BSSubBehaviorGraphSingletonDataQueuePolicy
 
 // @f4 0x1417168c0
 namespace ns_DoNothingProcessPolicy_ProcessNow {
@@ -5582,7 +5574,6 @@ void init_DEG_15_BSSubBehaviorGraphSingleton()
 }   // namespace ns_init_DEG_15_BSSubBehaviorGraphSingleton
 
 // @f4 0x142ae1220
-namespace ns_init_DEG_1_BSSubBehaviorGraphSingleton {
 extern float DEG_TO_RAD_BSSubBehaviorGraphSingleton;
 extern float DEG_1_BSSubBehaviorGraphSingleton;
 
@@ -5590,7 +5581,6 @@ void init_DEG_1_BSSubBehaviorGraphSingleton()
 {
     DEG_1_BSSubBehaviorGraphSingleton = DEG_TO_RAD_BSSubBehaviorGraphSingleton;
 }
-}   // namespace ns_init_DEG_1_BSSubBehaviorGraphSingleton
 
 // @f4 0x142ae1240
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSSubBehaviorGraphSingleton {

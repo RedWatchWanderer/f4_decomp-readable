@@ -2,7 +2,6 @@
 #include "f4_common.h"
 
 // @f4 0x1422f03a0
-namespace ns_Scaleform_HeapMH_AllocBitSet2MH_ctor {
 void Scaleform_HeapMH_ListBinMH_ctor(void*);
 
 void* Scaleform_HeapMH_AllocBitSet2MH_ctor(void* apArg1)
@@ -10,7 +9,6 @@ void* Scaleform_HeapMH_AllocBitSet2MH_ctor(void* apArg1)
     Scaleform_HeapMH_ListBinMH_ctor(apArg1);
     return apArg1;
 }
-}   // namespace ns_Scaleform_HeapMH_AllocBitSet2MH_ctor
 
 // @f4 0x1422f03c0
 namespace ns_Scaleform_HeapMH_AllocBitSet2MH_Alloc {

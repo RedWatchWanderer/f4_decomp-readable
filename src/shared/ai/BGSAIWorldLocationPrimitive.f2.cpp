@@ -239,7 +239,6 @@ void BGSAIWorldLocationPrimitive::Setup() throw() {
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x14000af60
-namespace ns_NiPoint3_Length {
 float NiPoint3_Length(float* v)
 {
     float a = v[0] * v[0];
@@ -247,23 +246,18 @@ float NiPoint3_Length(float* v)
     float c = v[2] * v[2];
     return sqrtf(a + b + c);
 }
-}   // namespace ns_NiPoint3_Length
 
 // @f4 0x14000afa0
-namespace ns_NiSqrt {
 // Square root of a float.
 float NiSqrt(float value)
 {
     return sqrtf(value);
 }
-}   // namespace ns_NiSqrt
 
 // @f4 0x14000b210
-namespace ns_sqrt {
 // sqrt_float: square root of a single-precision value (src: reasoned from sqrtss in disasm).
 // Plain leaf: sqrtss xmm0, xmm0; ret.
 float sqrt_float(float value)
 {
     return sqrtf(value);
 }
-}   // namespace ns_sqrt

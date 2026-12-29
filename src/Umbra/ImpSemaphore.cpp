@@ -27,24 +27,20 @@ extern "C" void** Umbra_ImpSemaphore_ctor_String(void** out, SemaphoreName* name
 }   // namespace ns_Umbra_ImpSemaphore_ctor_String
 
 // @f4 0x14291bfc0
-namespace ns_Umbra_ImpSemaphore_ctor {
 // Creates the semaphore with the given counts.
 HANDLE* Umbra_ImpSemaphore_ctor(HANDLE* semaphore, LONG initial, LONG maximum)
 {
     *semaphore = CreateSemaphoreA(0, initial, maximum, 0);
     return semaphore;
 }
-}   // namespace ns_Umbra_ImpSemaphore_ctor
 
 // @f4 0x14291c2a0
-namespace ns_Umbra_ImpSemaphore_dtor {
 // Closes the handle and clears it.
 void Umbra_ImpSemaphore_dtor(HANDLE* handle)
 {
     CloseHandle(*handle);
     *handle = 0;
 }
-}   // namespace ns_Umbra_ImpSemaphore_dtor
 
 // @f4 0x14291c630
 namespace ns_Umbra_ImpSemaphore_checkDown {

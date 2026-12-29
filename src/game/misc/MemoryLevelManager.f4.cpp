@@ -31,11 +31,9 @@ SettingT<INISettingCollection> uiMemoryLevelIdleCritical("uiMemoryLevelIdleCriti
 }   // namespace ns_init_uiMemoryLevelIdleCritical
 
 // @f4 0x142aa35f0
-namespace ns_init_uiMemoryLevelLoading {
 // src: PC_PDB_2019 0x142aa35f0: uiMemoryLevelLoading. One definition, two functions: its dynamic initializer 0x142aa35f0 and its atexit
 // destructor 0x142bdc330.
 SettingT<INISettingCollection> uiMemoryLevelLoading("uiMemoryLevelLoading:General", 419430400u);
-}   // namespace ns_init_uiMemoryLevelLoading
 
 // @f4 0x142aa3650
 namespace ns_init_uiMemoryLevelNumPasses {
@@ -59,11 +57,9 @@ SettingT<INISettingCollection> uiMemoryLevelBufferSize("uiMemoryLevelBufferSize:
 }   // namespace ns_atexit_uiMemoryLevelBufferSize
 
 // @f4 0x142bdc2b0
-namespace ns_atexit_uiMemoryLevelIdle {
 // src: PC_PDB_2019 0x142aa3530: uiMemoryLevelIdle. One definition, two functions: its dynamic initializer 0x142aa3530 and its atexit
 // destructor 0x142bdc2b0.
 SettingT<INISettingCollection> uiMemoryLevelIdle("uiMemoryLevelIdle:General", 104857600u);
-}   // namespace ns_atexit_uiMemoryLevelIdle
 
 // @f4 0x142bdc2f0
 namespace ns_atexit_uiMemoryLevelIdleCritical {

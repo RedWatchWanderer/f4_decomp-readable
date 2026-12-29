@@ -1641,7 +1641,6 @@ Pickable<ClassTraits::fl_ui::ContextMenuClipboardItems> ClassTraits::fl_ui::Cont
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuClipboardItems_MakeClassTraits
 
 // @f4 0x142403430
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_ContextMenu {
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
 void* Scaleform_GFx_AS3_Value_operator_assign_ContextMenu(void* apThis)
@@ -1649,7 +1648,6 @@ void* Scaleform_GFx_AS3_Value_operator_assign_ContextMenu(void* apThis)
 	Scaleform_GFx_AS3_Value_Pick_Object(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_ContextMenu
 
 // @f4 0x142403450
 namespace ns_Scaleform_GFx_AS3_Value_operator_assign_ContextMenuBuiltInItems {
@@ -2700,7 +2698,6 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_ui_Mu
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_MultitouchInputMode_ctor
 
 // @f4 0x142404890
-namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_MultitouchInputMode_ctor {
 extern "C" void Scaleform_GFx_AS3_Class_ctor(void* self);
 extern "C" void* Scaleform_GFx_AS3_Classes_fl_ui_MultitouchInputMode_vftable;
 extern "C" const char str_gesture[];
@@ -2717,7 +2714,6 @@ extern "C" void* Scaleform_GFx_AS3_Classes_fl_ui_MultitouchInputMode_ctor(void* 
     *reinterpret_cast<const char**>(p + 0x60) = str_touchPoint;
     return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_MultitouchInputMode_ctor
 
 // @f4 0x142404910
 namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_fl_ui {
@@ -4192,7 +4188,6 @@ uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenuClipboardItems_MakeIn
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenuClipboardItems_MakeInstance
 
 // @f4 0x142405810
-namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenu_MakeObject {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_vftable[];
 
 CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
@@ -4213,7 +4208,6 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenu_MakeObject(void* object
     }
     return Scaleform_GFx_AS3_Value_Pick_Object(output, created);
 }
-}   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenu_MakeObject
 
 // @f4 0x142405870
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenuBuiltInItems_MakeObject {
@@ -5002,7 +4996,6 @@ void Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_maxTouchPointsGet(Node0* object,
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_maxTouchPointsGet
 
 // @f4 0x142405ef0
-namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_numLockGet {
 extern "C" void Scaleform_GFx_KeyboardState_GetKeyModifiers(void* self, void* out);
 
 extern "C" void Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_numLockGet(void* self, uint8_t* out)
@@ -5015,7 +5008,6 @@ extern "C" void Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_numLockGet(void* self, 
     Scaleform_GFx_KeyboardState_GetKeyModifiers(reinterpret_cast<uint8_t*>(s) + 0x2230, &buf);
     *out = (buf >> 4) & 1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_numLockGet
 
 // @f4 0x142405f40
 namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Mouse_show {

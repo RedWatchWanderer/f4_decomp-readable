@@ -448,7 +448,6 @@ unsigned char* Umbra::RuntimeStructBuilder::finish(Allocator* resultAllocator)
 }   // namespace ns_Umbra_RuntimeStructBuilder_finalize
 
 // @f4 0x1428ed9f0
-namespace ns_Umbra_RuntimeStructBuilder_init {
 uint64_t Umbra_getAllocator();
 void Umbra_Array_Umbra_RuntimeStructBuilder_HeapBlock_reset(uint64_t, uint64_t);
 
@@ -483,4 +482,3 @@ void Umbra_RuntimeStructBuilder_init(int64_t *argument1,int64_t argument2)
   return;
 
 }
-}   // namespace ns_Umbra_RuntimeStructBuilder_init

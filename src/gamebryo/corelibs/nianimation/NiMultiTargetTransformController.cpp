@@ -170,7 +170,6 @@ void NiMultiTargetTransformController_LinkObject(void* self)
 }   // namespace ns_NiMultiTargetTransformController_LinkObject
 
 // @f4 0x141c1c340
-namespace ns_NiMultiTargetTransformController_RegisterStreamables {
 void NiInterpController_RegisterStreamables();
 
 void NiMultiTargetTransformController_RegisterStreamables(void)
@@ -178,7 +177,6 @@ void NiMultiTargetTransformController_RegisterStreamables(void)
     NiInterpController_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiMultiTargetTransformController_RegisterStreamables
 
 // @f4 0x141c1c350
 namespace ns_NiMultiTargetTransformController_SaveBinary {
@@ -568,12 +566,10 @@ TargetEntry_141c1c8f0* NiMultiTargetTransformController_GetInterpolator(Controll
 }   // namespace ns_NiMultiTargetTransformController_GetInterpolator
 
 // @f4 0x141c1c910
-namespace ns_NiMultiTargetTransformController_SetInterpolator {
 // Does nothing (an empty override or callback).
 void NiMultiTargetTransformController_SetInterpolator()
 {
 }
-}   // namespace ns_NiMultiTargetTransformController_SetInterpolator
 
 // @f4 0x141c1cb30
 namespace ns_NiMultiTargetTransformController_CreatePoseInterpolator {
@@ -650,12 +646,10 @@ void* NiMultiTargetTransformController_CreatePoseInterpolator(NiMultiTargetTrans
 }   // namespace ns_NiMultiTargetTransformController_CreatePoseInterpolator
 
 // @f4 0x141c1cc70
-namespace ns_NiMultiTargetTransformController_SynchronizePoseInterpolator {
 // Does nothing (an empty override or callback).
 void NiMultiTargetTransformController_SynchronizePoseInterpolator()
 {
 }
-}   // namespace ns_NiMultiTargetTransformController_SynchronizePoseInterpolator
 
 // @f4 0x141c1cc80
 namespace ns_NiMultiTargetTransformController_CreateBlendInterpolator {
@@ -1135,7 +1129,6 @@ bool NiMultiTargetTransformController::NiMultiTargetTransformController_Interpol
 }   // namespace ns_NiMultiTargetTransformController_InterpolatorIsCorrectType
 
 // @f4 0x141c1d0e0
-namespace ns_CreateNS_NiMultiTargetTransformController_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiMultiTargetTransformController_CreateObject();
 
@@ -1144,7 +1137,6 @@ void CreateNS_NiMultiTargetTransformController_Create(void)
     NiMultiTargetTransformController_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiMultiTargetTransformController_Create
 
 // @f4 0x141c1d0f0
 namespace ns_NiMultiTargetTransformController_ctor {
@@ -1225,7 +1217,6 @@ void* NiBlendTransformInterpolator_vector_deleting_dtor(Element_141c1d170* eleme
 }   // namespace ns_NiBlendTransformInterpolator_vector_deleting_dtor
 
 // @f4 0x142af09b0
-namespace ns_init_NiMultiTargetTransformController_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiMultiTargetTransformController_ms_RTTI;
@@ -1237,4 +1228,3 @@ void init_NiMultiTargetTransformController_ms_RTTI()
 {
     NiRTTI_ctor(&NiMultiTargetTransformController_ms_RTTI, "NiMultiTargetTransformController", &NiInterpController_ms_RTTI);
 }
-}   // namespace ns_init_NiMultiTargetTransformController_ms_RTTI

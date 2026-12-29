@@ -144,7 +144,6 @@ void ImageSpaceModifierInstanceForm::UpdateCrossFade()
 }   // namespace ns_ImageSpaceModifierInstanceForm_UpdateCrossFade
 
 // @f4 0x140397360
-namespace ns_ImageSpaceModifierInstanceTemp_IsExpired {
 // src: RTTI for ImageSpaceModifierInstanceTemp, reasoned duration threshold
 // query.
 uint32_t HasImageSpaceDurationElapsed(const void *instance) {
@@ -156,7 +155,6 @@ uint32_t HasImageSpaceDurationElapsed(const void *instance) {
   }
   return elapsed;
 }
-}   // namespace ns_ImageSpaceModifierInstanceTemp_IsExpired
 
 // @f4 0x1403974c0
 namespace ns_ImageSpaceModifierInstanceDOF_Apply {

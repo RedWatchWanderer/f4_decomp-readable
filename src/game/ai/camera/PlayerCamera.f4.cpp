@@ -3649,11 +3649,9 @@ SettingT<INISettingCollection> fLookingSpeed_G("fLookingSpeed:Camera", 0.1f);
 }   // namespace ns_init_fLookingSpeed_G
 
 // @f4 0x142ac4ce0
-namespace ns_init_iAnimatedTransitionMillis_G {
 // src: PC_PDB_2019 0x142ac4ce0: iAnimatedTransitionMillis_G. One definition, two functions: its dynamic initializer 0x142ac4ce0 and its atexit
 // destructor 0x142bef710.
 SettingT<INISettingCollection> iAnimatedTransitionMillis_G("iAnimatedTransitionMillis:Camera", 1000);
-}   // namespace ns_init_iAnimatedTransitionMillis_G
 
 // @f4 0x142ac4d40
 namespace ns_init_iBleedoutTransitionMillis_G {
@@ -3677,11 +3675,9 @@ SettingT<INISettingCollection> iHorseTransitionMillis_G("iHorseTransitionMillis:
 }   // namespace ns_init_iHorseTransitionMillis_G
 
 // @f4 0x142bef390
-namespace ns_atexit_bDisableAutoVanityMode_G {
 // src: PC_PDB_2019 0x142ac4640: bDisableAutoVanityMode_G. One definition, two functions: its dynamic initializer 0x142ac4640 and its atexit
 // destructor 0x142bef390.
 SettingT<INISettingCollection> bDisableAutoVanityMode_G("bDisableAutoVanityMode:Camera", false);
-}   // namespace ns_atexit_bDisableAutoVanityMode_G
 
 // @f4 0x142bef3d0
 namespace ns_atexit_bForceAutoVanityMode_G {
@@ -3705,11 +3701,9 @@ SettingT<INISettingCollection> fCameraCasterDialogueSize_G("fCameraCasterDialogu
 }   // namespace ns_atexit_fCameraCasterDialogueSize_G
 
 // @f4 0x142bef490
-namespace ns_atexit_fCameraCasterSize_G {
 // src: PC_PDB_2019 0x142ac4800: fCameraCasterSize_G. One definition, two functions: its dynamic initializer 0x142ac4800 and its atexit
 // destructor 0x142bef490.
 SettingT<INISettingCollection> fCameraCasterSize_G("fCameraCasterSize:Camera", 15.0f);
-}   // namespace ns_atexit_fCameraCasterSize_G
 
 // @f4 0x142bef4d0
 namespace ns_atexit_fCameraCasterTargetFurnitureSize_G {
@@ -3733,11 +3727,9 @@ SettingT<INISettingCollection> fCameraCasterTargetSize_G("fCameraCasterTargetSiz
 }   // namespace ns_atexit_fCameraCasterTargetSize_G
 
 // @f4 0x142bef590
-namespace ns_atexit_fCharControllerCheckHeightOffset_G {
 // src: PC_PDB_2019 0x142ac49c0: fCharControllerCheckHeightOffset_G. One definition, two functions: its dynamic initializer 0x142ac49c0 and its atexit
 // destructor 0x142bef590.
 SettingT<INISettingCollection> fCharControllerCheckHeightOffset_G("fCharControllerCheckHeightOffset:Camera", 124.0f);
-}   // namespace ns_atexit_fCharControllerCheckHeightOffset_G
 
 // @f4 0x142bef5d0
 namespace ns_atexit_fDefaultEyeHeightSC {
@@ -3761,11 +3753,9 @@ SettingT<INISettingCollection> fLookingSpeed_G("fLookingSpeed:Camera", 0.1f);
 }   // namespace ns_atexit_fLookingSpeed_G
 
 // @f4 0x142bef690
-namespace ns_atexit_fMinTimeInvisible_G {
 // src: PC_PDB_2019 0x142ac4bc0: fMinTimeInvisible_G. One definition, two functions: its dynamic initializer 0x142ac4bc0 and its atexit
 // destructor 0x142bef690.
 SettingT<INISettingCollection> fMinTimeInvisible_G("fMinTimeInvisible:Camera", 0.05f);
-}   // namespace ns_atexit_fMinTimeInvisible_G
 
 // @f4 0x142bef6d0
 namespace ns_atexit_fPitchZeroBlendTime_G {
@@ -3789,11 +3779,9 @@ SettingT<INISettingCollection> iBleedoutTransitionMillis_G("iBleedoutTransitionM
 }   // namespace ns_atexit_iBleedoutTransitionMillis_G
 
 // @f4 0x142bef790
-namespace ns_atexit_iDialogueTransitionMillis_G {
 // src: PC_PDB_2019 0x142ac4da0: iDialogueTransitionMillis_G. One definition, two functions: its dynamic initializer 0x142ac4da0 and its atexit
 // destructor 0x142bef790.
 SettingT<INISettingCollection> iDialogueTransitionMillis_G("iDialogueTransitionMillis:Camera", 500);
-}   // namespace ns_atexit_iDialogueTransitionMillis_G
 
 // @f4 0x142bef7d0
 namespace ns_atexit_iHorseTransitionMillis_G {

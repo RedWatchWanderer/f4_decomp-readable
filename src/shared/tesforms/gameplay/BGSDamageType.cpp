@@ -331,7 +331,6 @@ bool BGSDamageType_lambda_99df8461_operator_call(void*, void* entry)
 }   // namespace ns_BGSDamageType_lambda_99df8461_operator_call
 
 // @f4 0x1402d1430
-namespace ns_BGSDamageType_lambda_99df8461_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -341,7 +340,6 @@ bool BGSDamageType_lambda_99df8461_helper_func_cdecl(void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_BGSDamageType_lambda_99df8461_helper_func_cdecl
 
 // @f4 0x1402d1460
 namespace ns_BGSDamageType_lambda_4c6833d9_operator_call {
@@ -742,7 +740,6 @@ void* ConcreteFormFactory_BGSDamageType_12_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_BGSDamageType_12_GetFormName
 
 // @f4 0x1402d1aa0
-namespace ns_ConcreteObjectFormFactory_BGSDamageType_12_118_4_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -751,7 +748,6 @@ OBJECT_CATEGORY_TYPE GetBGSDamageTypeFactoryObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSDamageType_12_118_4_GetObjectCategory
 
 // @f4 0x1402d1ab0
 namespace ns_ConcreteObjectFormFactory_BGSDamageType_12_118_4_GetObjectName {
@@ -855,11 +851,9 @@ void init_sDamageTypeFactory()
 }   // namespace ns_init_sDamageTypeFactory
 
 // @f4 0x142b62540
-namespace ns_atexit_DamageTypePhysical_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char DamageTypePhysical_DO;
 void BGSDefaultObject_dtor(void *object);
 
 void atexit_DamageTypePhysical_DO() { BGSDefaultObject_dtor(&DamageTypePhysical_DO); }
-}   // namespace ns_atexit_DamageTypePhysical_DO

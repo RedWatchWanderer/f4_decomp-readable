@@ -818,7 +818,6 @@ bool hkcdStaticTree::Filtering<1>::computeFilter<hkcdStaticMeshTreeBase>(const h
 }   // namespace ns_hkcdStaticTree_Filtering_1_computeFilter_hkcdStaticMeshTreeBase_Tree
 
 // @f4 0x142ae1f30
-namespace ns_init_hkcdStaticMeshTreeBase_s_zeroDistance {
 extern __m128 hkcdStaticMeshTreeBase_s_zeroDistance;
 
 // Static initializer: all four lanes of the vector constant hold 0.0001f.
@@ -828,4 +827,3 @@ void init_hkcdStaticMeshTreeBase_s_zeroDistance()
     __m128 v = _mm_load_ss(&value);
     hkcdStaticMeshTreeBase_s_zeroDistance = _mm_shuffle_ps(v, v, 0);
 }
-}   // namespace ns_init_hkcdStaticMeshTreeBase_s_zeroDistance

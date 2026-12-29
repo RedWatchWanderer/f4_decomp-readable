@@ -136,7 +136,6 @@ hkbComputeWorldFromModelModifier::hkbComputeWorldFromModelModifier(hkFinishLoade
 }   // namespace ns_hkbComputeWorldFromModelModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f49860
-namespace ns_hkbComputeWorldFromModelModifier_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -150,7 +149,6 @@ void hkbComputeWorldFromModelModifier_operator_delete(GameObject* object, uint64
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbComputeWorldFromModelModifier_operator_delete
 
 // @f4 0x141f498b0
 namespace ns_hkbComputeWorldFromModelModifier_scalar_deleting_dtor {

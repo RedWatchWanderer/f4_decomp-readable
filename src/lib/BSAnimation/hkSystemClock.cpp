@@ -4,12 +4,10 @@
 #include <intrin.h>
 
 // @f4 0x141a8d950
-namespace ns_hkSystemClock_getTickCounter {
 uint64_t hkSystemClock_getTickCounter(void)
 {
     return __rdtsc();
 }
-}   // namespace ns_hkSystemClock_getTickCounter
 
 // @f4 0x141a8d960
 namespace ns_hkSystemClock_getTicksPerSecond {

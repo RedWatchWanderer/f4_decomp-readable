@@ -241,14 +241,12 @@ void* BSCompanionDirectConnection::BSCompanionDirectConnection_scalar_deleting_d
 }   // namespace ns_BSCompanionDirectConnection_scalar_deleting_dtor
 
 // @f4 0x141b0cf50
-namespace ns_BSCompanionDirectConnection_IsConnected {
 // movzx eax, byte ptr [rcx + 0x100]. // src: reasoned name
 
 unsigned char BSCompanionDirectConnection_IsConnected(void* self, void* a2)
 {
     return *(unsigned char *)&((fields::BSCompanionDirectConnection *)self)->Socket_bisConnected;
 }
-}   // namespace ns_BSCompanionDirectConnection_IsConnected
 
 // @f4 0x141b0cf60
 namespace ns_BSCompanionSocket_QConnected {
@@ -275,11 +273,9 @@ unsigned int BSCompanionSocket_QConnected(UnkObject* self) {
 }   // namespace ns_BSCompanionSocket_QConnected
 
 // @f4 0x141b0cf70
-namespace ns_BSCompanionDirectConnection_RequiresKeepAlive {
 class BSCompanionDirectConnection;
 
 bool BSCompanionDirectConnection_RequiresKeepAlive(const BSCompanionDirectConnection*)
 {
     return true;
 }
-}   // namespace ns_BSCompanionDirectConnection_RequiresKeepAlive

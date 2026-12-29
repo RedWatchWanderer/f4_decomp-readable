@@ -1647,11 +1647,9 @@ SettingT<INISettingCollection> uModConsumptionSoundTime("uModConsumptionSoundTim
 }   // namespace ns_init_uModConsumptionSoundTime
 
 // @f4 0x142bd1c40
-namespace ns_atexit_fExamine3DScreenPositionX {
 // src: PC_PDB_2019 0x142a8d880: fExamine3DScreenPositionX. One definition, two functions: its dynamic initializer 0x142a8d880 and its atexit
 // destructor 0x142bd1c40.
 SettingT<INISettingCollection> fExamine3DScreenPositionX("fExamine3DScreenPositionX:Interface", 0.5f);
-}   // namespace ns_atexit_fExamine3DScreenPositionX
 
 // @f4 0x142bd1c80
 namespace ns_atexit_fExamine3DScreenPositionY {
@@ -1661,11 +1659,9 @@ SettingT<INISettingCollection> fExamine3DScreenPositionY("fExamine3DScreenPositi
 }   // namespace ns_atexit_fExamine3DScreenPositionY
 
 // @f4 0x142bd1cc0
-namespace ns_atexit_fExamineAnimTime {
 // src: PC_PDB_2019 0x142a8d960: fExamineAnimTime. One definition, two functions: its dynamic initializer 0x142a8d960 and its atexit
 // destructor 0x142bd1cc0.
 SettingT<INISettingCollection> fExamineAnimTime("fExamineAnimTime:Interface", 128.0f);
-}   // namespace ns_atexit_fExamineAnimTime
 
 // @f4 0x142bd1d00
 namespace ns_atexit_fWorkbenchItemScreenScale {
@@ -1675,8 +1671,6 @@ SettingT<INISettingCollection> fWorkbenchItemScreenScale("fWorkbenchItemScreenSc
 }   // namespace ns_atexit_fWorkbenchItemScreenScale
 
 // @f4 0x142bd1d50
-namespace ns_atexit_uModConsumptionSoundTime {
 // src: PC_PDB_2019 0x142a8dad0: uModConsumptionSoundTime. One definition, two functions: its dynamic initializer 0x142a8dad0 and its atexit
 // destructor 0x142bd1d50.
 SettingT<INISettingCollection> uModConsumptionSoundTime("uModConsumptionSoundTime:Interface", 250u);
-}   // namespace ns_atexit_uModConsumptionSoundTime

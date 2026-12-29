@@ -1303,7 +1303,6 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorBowA
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorBowAttack
 
 // @f4 0x141189ca0
-namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextBow {
 extern "C" void* BSTSingletonImplicit_QInstance_CombatBehaviorContextBow(void* self);
 extern "C" void CombatBehaviorContextBow_dtor(void* ptr);
 
@@ -1318,7 +1317,6 @@ extern "C" void CombatBehaviorStack_Deallocate_CombatBehaviorContextBow(void* se
     CombatBehaviorContextBow_dtor(reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(p)) + offset);
     *reinterpret_cast<uint32_t*>(p + 0xC) -= (total + 3) & 0xFFFFFFFC;
 }
-}   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextBow
 
 // @f4 0x141189d70
 namespace ns_CombatBehaviorStack_GetObjectSize_CombatBehaviorContextBow {
@@ -2778,7 +2776,6 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorBowAttack_Validate(CombatBeh
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBowAttack_Validate
 
 // @f4 0x142abee80
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedBow {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedBow();
 int atexit_atonexit(void (*callback)());
@@ -2795,7 +2792,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
     } while (--remaining >= 0);
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedBow);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedBow
 
 // @f4 0x142abeeb0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorRangedBow {
@@ -3011,13 +3007,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedBow
 
 // @f4 0x142beced0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedBow {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedBow()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedBow
 
 // @f4 0x142becee0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedBow {

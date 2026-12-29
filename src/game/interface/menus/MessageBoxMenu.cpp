@@ -791,7 +791,6 @@ bool MessageBoxMenu_lambda_5d3e0a15_helper_func_cdecl(ManagedObject* const& obje
 }   // namespace ns_MessageBoxMenu_lambda_5d3e0a15_helper_func_cdecl
 
 // @f4 0x1412aed30
-namespace ns_MessageBoxMenu_lambda_148d110e_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -801,7 +800,6 @@ bool MessageBoxMenu_lambda_148d110e_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_MessageBoxMenu_lambda_148d110e_operator_call
 
 // @f4 0x1412aed50
 namespace ns_MessageBoxMenu_lambda_148d110e_helper_func_cdecl {
@@ -1566,7 +1564,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MessageBoxMenu
 
 // @f4 0x142ace8c0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_MessageBoxMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1579,7 +1576,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_MessageBoxMenu
 
 // @f4 0x142ace910
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MessageBoxMenu {
@@ -1673,7 +1669,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MessageBoxMe
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MessageBoxMenu
 
 // @f4 0x142bf5250
-namespace ns_atexit_anonymous_namespace_GetMenuModeMenuNames_UseMenuModeIfOpenA_S {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BSTArrayBase_dtor(void* self);
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);
@@ -1699,4 +1694,3 @@ extern "C" void atexit_anonymous_namespace_GetMenuModeMenuNames_UseMenuModeIfOpe
     BSTArrayBase_dtor(&UseMenuModeIfOpenA_S_iSize);
     BSTArrayHeapAllocator_dtor(&UseMenuModeIfOpenA_S);
 }
-}   // namespace ns_atexit_anonymous_namespace_GetMenuModeMenuNames_UseMenuModeIfOpenA_S

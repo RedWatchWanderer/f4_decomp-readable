@@ -548,7 +548,6 @@ void TESClass_Revert(void)
 }   // namespace ns_TESClass_Revert
 
 // @f4 0x1405a35b0
-namespace ns_GetComponentsTESClass {
 extern "C" void* GetComponentsTESClass(void* self, uint32_t type)
 {
     if (type == 0x4E4C4643) {
@@ -571,7 +570,6 @@ extern "C" void* GetComponentsTESClass(void* self, uint32_t type)
     }
     return nullptr;
 }
-}   // namespace ns_GetComponentsTESClass
 
 // @f4 0x1405a35f0
 namespace ns_TESClass_lambda_3a4ecca3_ctor {
@@ -625,7 +623,6 @@ bool TESClass_lambda_2395e9a5_operator_call(void*, void* entry)
 }   // namespace ns_TESClass_lambda_2395e9a5_operator_call
 
 // @f4 0x1405a36f0
-namespace ns_TESClass_lambda_2395e9a5_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -636,7 +633,6 @@ bool TESClass_lambda_2395e9a5_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_TESClass_lambda_2395e9a5_helper_func_cdecl
 
 // @f4 0x1405a3740
 namespace ns_TESClass_lambda_9f8e891c_operator_call {
@@ -963,7 +959,6 @@ GameObject* TESClass_scalar_deleting_dtor(GameObject* object, uint32_t flags)
 }   // namespace ns_TESClass_scalar_deleting_dtor
 
 // @f4 0x1405a3b60
-namespace ns_ConcreteFormFactory_TESClass_13_Create {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -981,7 +976,6 @@ void ConcreteFormFactory_TESClass_13_Create()
         TESClass_ctor(result);
     }
 }
-}   // namespace ns_ConcreteFormFactory_TESClass_13_Create
 
 // @f4 0x1405a3bb0
 namespace ns_ConcreteFormFactory_TESClass_13_GetFormID {
@@ -1088,7 +1082,6 @@ void init_TESClassregister()
 }   // namespace ns_init_TESClassregister
 
 // @f4 0x1429d5960
-namespace ns_init_sClassFactory {
 extern void* sClassFactory;
 extern void* ConcreteObjectFormFactory_TESClass_13_49_5_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -1101,7 +1094,6 @@ void init_sClassFactory()
 	sClassFactory = ConcreteObjectFormFactory_TESClass_13_49_5_vftable;
 	atexit_atonexit(atexit_sClassFactory);
 }
-}   // namespace ns_init_sClassFactory
 
 // @f4 0x142b6e210
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESClass {

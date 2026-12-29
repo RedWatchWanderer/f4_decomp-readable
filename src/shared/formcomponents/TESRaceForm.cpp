@@ -28,7 +28,6 @@ bool TESRaceForm_lambda_3917b636_operator_call(const uint32_t& key, void* const&
 }   // namespace ns_TESRaceForm_lambda_3917b636_operator_call
 
 // @f4 0x140164c90
-namespace ns_TESRaceForm_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -45,7 +44,6 @@ bool TESRaceForm_lambda_4b841932_operator_call(void* context, ManagedObject* con
     }
     return true;
 }
-}   // namespace ns_TESRaceForm_lambda_4b841932_operator_call
 
 // @f4 0x140164ce0
 namespace ns_TESRaceForm_ctor {
@@ -60,12 +58,10 @@ void** TESRaceForm_ctor(void** apThis)
 }   // namespace ns_TESRaceForm_ctor
 
 // @f4 0x140164d00
-namespace ns_TESRaceForm_InitializeDataComponent {
 void TESRaceForm_InitializeDataComponent(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
-}   // namespace ns_TESRaceForm_InitializeDataComponent
 
 // @f4 0x140164d10
 namespace ns_TESRaceForm_ClearDataComponent {
@@ -116,7 +112,6 @@ void TESRaceForm_InitComponent(uint64_t self, uint64_t apOwner)
 }   // namespace ns_TESRaceForm_InitComponent
 
 // @f4 0x140164e30
-namespace ns_TESRaceForm_GetFormRace {
 extern "C" void* TESRaceForm_RTTI_Type_Descriptor;
 extern "C" void* TESForm_RTTI_Type_Descriptor;
 extern "C" void* RTDynamicCast(void* obj, void* type, void* srcType, void* dstType, int flag);
@@ -129,7 +124,6 @@ extern "C" void* TESRaceForm_GetFormRace(void* obj)
     }
     return nullptr;
 }
-}   // namespace ns_TESRaceForm_GetFormRace
 
 // @f4 0x140164e70
 namespace ns_TESRaceForm_GetFormRaceEditorID {
@@ -167,14 +161,12 @@ bool TESRaceForm_SwitchRace(Record* record, unsigned __int64 value)
 }   // namespace ns_TESRaceForm_SwitchRace
 
 // @f4 0x140164ed0
-namespace ns_TESRaceForm_lambda_5f87a540_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESRaceForm_lambda_5f87a540_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_TESRaceForm_lambda_5f87a540_ctor
 
 // @f4 0x140164ee0
 namespace ns_TESRaceForm_lambda_5f87a540_operator_call {
@@ -193,7 +185,6 @@ bool TESRaceForm_lambda_5f87a540_operator_call(const uint32_t& key, void* const&
 }   // namespace ns_TESRaceForm_lambda_5f87a540_operator_call
 
 // @f4 0x140164f60
-namespace ns_TESRaceForm_lambda_fa3fd6e2_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -206,7 +197,6 @@ bool TESRaceForm_lambda_fa3fd6e2_operator_call(const uint32_t& key, void* const&
     }
     return false;
 }
-}   // namespace ns_TESRaceForm_lambda_fa3fd6e2_operator_call
 
 // @f4 0x140164ff0
 namespace ns_TESRaceForm_lambda_c3fb9ffe_operator_call {
@@ -221,7 +211,6 @@ bool TESRaceForm_lambda_c3fb9ffe_operator_call(void*, void* entry)
 }   // namespace ns_TESRaceForm_lambda_c3fb9ffe_operator_call
 
 // @f4 0x140165010
-namespace ns_TESRaceForm_lambda_c3fb9ffe_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -231,7 +220,6 @@ bool TESRaceForm_lambda_c3fb9ffe_helper_func_cdecl(void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_TESRaceForm_lambda_c3fb9ffe_helper_func_cdecl
 
 // @f4 0x140165060
 namespace ns_TESRaceForm_lambda_e98fecad_operator_call {
@@ -254,7 +242,6 @@ bool TESRaceForm_lambda_e98fecad_operator_call(void* context, ManagedObject* con
 }   // namespace ns_TESRaceForm_lambda_e98fecad_operator_call
 
 // @f4 0x1401650b0
-namespace ns_TESRaceForm_lambda_e98fecad_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -271,7 +258,6 @@ bool TESRaceForm_lambda_e98fecad_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_TESRaceForm_lambda_e98fecad_helper_func_cdecl
 
 // @f4 0x140165120
 namespace ns_TESRaceForm_scalar_deleting_dtor {
@@ -303,14 +289,12 @@ void* TESRaceForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags
 }   // namespace ns_TESRaceForm_scalar_deleting_dtor
 
 // @f4 0x1429acc20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRaceForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRaceForm;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRaceForm(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRaceForm);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRaceForm
 
 // @f4 0x1429acc30
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRaceForm {
@@ -323,14 +307,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRaceForm(v
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRaceForm
 
 // @f4 0x1429acc40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESRaceForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESRaceForm;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESRaceForm(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESRaceForm);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESRaceForm
 
 // @f4 0x1429acc50
 namespace ns_init_DEG_15_TESRaceForm {
@@ -345,7 +327,6 @@ void init_DEG_15_TESRaceForm()
 }   // namespace ns_init_DEG_15_TESRaceForm
 
 // @f4 0x1429acc70
-namespace ns_init_DEG_1_TESRaceForm {
 extern float DEG_TO_RAD_TESRaceForm;
 extern float DEG_1_TESRaceForm;
 
@@ -353,7 +334,6 @@ void init_DEG_1_TESRaceForm()
 {
     DEG_1_TESRaceForm = DEG_TO_RAD_TESRaceForm;
 }
-}   // namespace ns_init_DEG_1_TESRaceForm
 
 // @f4 0x1429acc90
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESRaceForm {
@@ -367,7 +347,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESRaceForm()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESRaceForm
 
 // @f4 0x1429acca0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESRaceForm {
 extern float DEG_15_TESRaceForm;
 extern float fMaxAngleToConsiderForwardC_TESRaceForm;
 
@@ -375,7 +354,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESRaceForm()
 {
     fMaxAngleToConsiderForwardC_TESRaceForm = DEG_15_TESRaceForm;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESRaceForm
 
 // @f4 0x1429accc0
 namespace ns_init_Movement_Constants_fSmallAngleS_TESRaceForm {
@@ -389,7 +367,6 @@ void init_Movement_Constants_fSmallAngleS_TESRaceForm()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESRaceForm
 
 // @f4 0x1429acce0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESRaceForm {
 extern float DEG_1_TESRaceForm;
 extern float fSmallAngleSpeedS_TESRaceForm;
 
@@ -397,7 +374,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESRaceForm()
 {
     fSmallAngleSpeedS_TESRaceForm = DEG_1_TESRaceForm;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESRaceForm
 
 // @f4 0x142b583f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRaceForm {
@@ -409,13 +385,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRaceForm
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRaceForm
 
 // @f4 0x142b58400
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRaceForm {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRaceForm()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRaceForm
 
 // @f4 0x142b58410
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESRaceForm {

@@ -142,7 +142,6 @@ extern "C" void* BGSTopicSubtypeUnion_QTopicSpecific(TargetStruct* self)
 }   // namespace ns_BGSTopicSubtypeUnion_QTopicSpecific
 
 // @f4 0x1405a0f50
-namespace ns_BGSTopicSubtypeUnion_SetTopic {
 uint32_t BGSTopicSubtypeUnion_SetTopic(uint64_t self, uint64_t apTopic)
 {
     *reinterpret_cast<uint32_t*>(self) = 0;
@@ -154,7 +153,6 @@ uint32_t BGSTopicSubtypeUnion_SetTopic(uint64_t self, uint64_t apTopic)
     *reinterpret_cast<uint32_t*>(self + 0x4) = value2;
     return value2;
 }
-}   // namespace ns_BGSTopicSubtypeUnion_SetTopic
 
 // @f4 0x1405a0f70
 namespace ns_BGSTopicSubtypeUnion_SetTopicSubtype {
@@ -274,12 +272,10 @@ int Reference::BGSTopicSubtypeUnion_GetDescription(BSString* out)
 }   // namespace ns_BGSTopicSubtypeUnion_GetDescription
 
 // @f4 0x1405a1010
-namespace ns_BGSTopicSubtypeUnion_InitItem {
 // Does nothing (an empty override or callback).
 void BGSTopicSubtypeUnion_InitItem()
 {
 }
-}   // namespace ns_BGSTopicSubtypeUnion_InitItem
 
 // @f4 0x1405a1020
 namespace ns_BGSTopicSubtypeUnion_Load {
@@ -401,7 +397,6 @@ bool BGSTopicSubtypeUnion_Compare(const Handle* a, const Handle* b)
 }   // namespace ns_BGSTopicSubtypeUnion_Compare
 
 // @f4 0x1405a1170
-namespace ns_BGSTopicSubtypeUnion_SaveGame {
 uint64_t BGSSaveGameBuffer_SaveDataEndian(uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
 uint64_t BGSSaveGameBuffer_SaveFormID(uint64_t, uint32_t, uint32_t);
 
@@ -416,10 +411,8 @@ uint64_t BGSTopicSubtypeUnion_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
     const uint64_t callResult2 = BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, self + 0x4, 4, 4, 0);
     return callResult2;
 }
-}   // namespace ns_BGSTopicSubtypeUnion_SaveGame
 
 // @f4 0x1405a11f0
-namespace ns_BGSTopicSubtypeUnion_LoadGame {
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t BGSLoadGameBuffer_LoadFormID(uint64_t, uint64_t);
 
@@ -432,4 +425,3 @@ uint64_t BGSTopicSubtypeUnion_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     }
     return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x4, 4, 4);
 }
-}   // namespace ns_BGSTopicSubtypeUnion_LoadGame

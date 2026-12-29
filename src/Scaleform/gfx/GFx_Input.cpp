@@ -589,12 +589,10 @@ uint64_t* Scaleform_GFx_InputEventsQueueEntry_GetAccelerometerEntry(Object* obje
 }   // namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetAccelerometerEntry
 
 // @f4 0x14220b250
-namespace ns_Scaleform_ArrayDataBase_GetCapacity_WeakPtr {
 uint64_t Scaleform_ArrayDataBase_GetCapacity_WeakPtr(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_WeakPtr
 
 // @f4 0x14220b260
 namespace ns_Scaleform_GFx_InputEventsQueue_GetEntry {
@@ -863,7 +861,6 @@ void ArrayDataBase<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, Alloca
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_WeakPtr_InteractiveObject
 
 // @f4 0x14220b520
-namespace ns_Scaleform_GFx_MouseState_ResetState {
 void Scaleform_GFx_MouseState_ResetState(int64_t self)
 {
   *(uint8_t *)(self + 0x4c) = *(uint8_t *)(self + 0x4c) & 0xe0;
@@ -873,7 +870,6 @@ void Scaleform_GFx_MouseState_ResetState(int64_t self)
   *(uint64_t *)(self + 0x38) = 0;
   return;
 }
-}   // namespace ns_Scaleform_GFx_MouseState_ResetState
 
 // @f4 0x14220b540
 namespace ns_Scaleform_ArrayBase_Resize_WeakPtr {

@@ -652,11 +652,9 @@ SettingT<INISettingCollection> fDefaultVATSDescriptorThreshold("fDefaultVATSDesc
 }   // namespace ns_init_fDefaultVATSDescriptorThreshold
 
 // @f4 0x142b62660
-namespace ns_atexit_fDefaultVATSDescriptorThreshold {
 // src: PC_PDB_2019 0x1429c0d60: fDefaultVATSDescriptorThreshold. One definition, two functions: its dynamic initializer 0x1429c0d60 and its atexit
 // destructor 0x142b62660.
 SettingT<INISettingCollection> fDefaultVATSDescriptorThreshold("fDefaultVATSDescriptorThreshold:Audio", 0.3f);
-}   // namespace ns_atexit_fDefaultVATSDescriptorThreshold
 
 // @f4 0x142b626a0
 namespace ns_atexit_sSoundKeywordMappingFactory {

@@ -686,12 +686,10 @@ float FocalRadialGradient::Calculate(float x, float y) const
 }   // namespace ns_Scaleform_Render_FocalRadialGradient_Calculate
 
 // @f4 0x142367cf0
-namespace ns_Scaleform_Render_GradientImage_GetAsImage {
 void* Scaleform_Render_GradientImage_GetAsImage(void* value)
 {
     return value;
 }
-}   // namespace ns_Scaleform_Render_GradientImage_GetAsImage
 
 // @f4 0x142367d00
 namespace ns_Scaleform_Render_GradientData_GetFocalRatio {
@@ -704,13 +702,11 @@ float Scaleform_Render_GradientData_GetFocalRatio(Obj* self) { return self->m_va
 }   // namespace ns_Scaleform_Render_GradientData_GetFocalRatio
 
 // @f4 0x142367d10
-namespace ns_Scaleform_Render_GradientImage_GetFormat {
 // Returns the fixed value 0x1; what the value means is not known yet.
 int Scaleform_Render_GradientImage_GetFormat()
 {
     return 0x1;
 }
-}   // namespace ns_Scaleform_Render_GradientImage_GetFormat
 
 // @f4 0x142367d20
 namespace ns_Scaleform_Render_GradientData_GetGradientType {
@@ -816,30 +812,24 @@ unsigned int ByteAndValueKey::Scaleform_Render_GradientRecord_GetHashValue() con
 }   // namespace ns_Scaleform_Render_GradientRecord_GetHashValue
 
 // @f4 0x142367da0
-namespace ns_Scaleform_Render_GradientImage_GetImageType {
 // Returns the fixed value 0x3; what the value means is not known yet.
 int Scaleform_Render_GradientImage_GetImageType()
 {
     return 0x3;
 }
-}   // namespace ns_Scaleform_Render_GradientImage_GetImageType
 
 // @f4 0x142367db0
-namespace ns_Scaleform_Render_GradientImage_GetMipmapCount {
 // Returns the fixed value 0x1; what the value means is not known yet.
 int Scaleform_Render_GradientImage_GetMipmapCount()
 {
     return 0x1;
 }
-}   // namespace ns_Scaleform_Render_GradientImage_GetMipmapCount
 
 // @f4 0x142367dc0
-namespace ns_Scaleform_Render_GradientRamp_GetRampBytes {
 void* Scaleform_Render_GradientRamp_GetRampBytes(void* value)
 {
     return value;
 }
-}   // namespace ns_Scaleform_Render_GradientRamp_GetRampBytes
 
 // @f4 0x142367dd0
 namespace ns_Scaleform_Render_GradientData_GetRecords {
@@ -856,14 +846,12 @@ void* Scaleform_Render_GradientData_GetRecords(Getter* self) {
 }   // namespace ns_Scaleform_Render_GradientData_GetRecords
 
 // @f4 0x142367de0
-namespace ns_Scaleform_Render_GradientImage_GetSize {
 // src: REASONED copies the observed fields in order.
 uint32_t* CopyDword38To0And3CTo4(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[14];
     dest[1] = src[15];
     return dest;
 }
-}   // namespace ns_Scaleform_Render_GradientImage_GetSize
 
 // @f4 0x142367df0
 namespace ns_Scaleform_Render_GradientImage_GetTexture {
@@ -1269,10 +1257,8 @@ Texture* GradientImage::GetTexture(TextureManager* pmanager)
 }   // namespace ns_Scaleform_Render_GradientImage_GetTexture
 
 // @f4 0x142367eb0
-namespace ns_Scaleform_Render_GradientImage_GetUse {
 // Returns zero.
 int Scaleform_Render_GradientImage_GetUse() { return 0; }
-}   // namespace ns_Scaleform_Render_GradientImage_GetUse
 
 // @f4 0x142367ec0
 namespace ns_Scaleform_Render_FocalRadialGradient_Init {
@@ -1650,7 +1636,6 @@ void GradientData::SetLerp(const GradientData* data1, const GradientData* data2,
 }   // namespace ns_Scaleform_Render_GradientData_SetLerp
 
 // @f4 0x142368290
-namespace ns_Scaleform_Render_Matrix2x4_float_SetParlToRect {
 uint64_t Scaleform_Render_Matrix2x4_float_SetParlToParl(float, uint64_t, uint64_t);
 
 uint64_t Scaleform_Render_Matrix2x4_float_SetParlToRect(uint64_t self, uint64_t parl, float x1, float y1, float x2, float y2)
@@ -1673,7 +1658,6 @@ uint64_t Scaleform_Render_Matrix2x4_float_SetParlToRect(uint64_t self, uint64_t 
     const uint64_t callResult1 = Scaleform_Render_Matrix2x4_float_SetParlToParl(y2, parl, reinterpret_cast<uintptr_t>(&localState1));
     return callResult1;
 }
-}   // namespace ns_Scaleform_Render_Matrix2x4_float_SetParlToRect
 
 // @f4 0x1423682d0
 namespace ns_Scaleform_Render_GradientData_SetRecordCount {
@@ -1788,7 +1772,6 @@ bool GradientData::SetRecordCount(unsigned short count, bool tmpHeap)
 }   // namespace ns_Scaleform_Render_GradientData_SetRecordCount
 
 // @f4 0x1423683d0
-namespace ns_Scaleform_Render_GradientRamp_applyGammaDir_Color {
 extern "C" float powf_2(float base, float exponent);
 extern "C" float floorf_2(float value);
 
@@ -1809,10 +1792,8 @@ uint16_t* Scaleform_Render_GradientRamp_applyGammaDir_Color(uint16_t* dst, const
     dst[3] = (alpha << 8) | alpha;
     return dst;
 }
-}   // namespace ns_Scaleform_Render_GradientRamp_applyGammaDir_Color
 
 // @f4 0x1423684d0
-namespace ns_Scaleform_Render_GradientRamp_applyGammaDir_uchar {
 // The input scale.  src: reasoned name
 extern "C" float real_437f0000;
 
@@ -1836,10 +1817,8 @@ long long Scaleform_Render_GradientRamp_applyGammaDir_uchar(unsigned char a1, fl
     float p = powf(v, gamma);
     return (long long)floorf(p * real_477fff00 + real_3f000000);
 }
-}   // namespace ns_Scaleform_Render_GradientRamp_applyGammaDir_uchar
 
 // @f4 0x142368510
-namespace ns_Scaleform_Render_GradientRamp_applyGammaInv {
 // The input scale.  src: reasoned name
 extern "C" float real_437f0000;
 
@@ -1863,10 +1842,8 @@ long long Scaleform_Render_GradientRamp_applyGammaInv(unsigned short a1, float g
     float p = powf(v, gamma);
     return (long long)floorf(p * real_437f0000 + real_3f000000);
 }
-}   // namespace ns_Scaleform_Render_GradientRamp_applyGammaInv
 
 // @f4 0x142368550
-namespace ns_Scaleform_Render_GradientRamp_blendColors_Render_Gradients {
 void Scaleform_Render_GradientRamp_blendColors(char *c,uint16_t *c1,uint16_t *c2,int ratio,uint32_t maxRatio)
 
 {
@@ -1892,10 +1869,8 @@ void Scaleform_Render_GradientRamp_blendColors(char *c,uint16_t *c1,uint16_t *c2
   return;
 
 }
-}   // namespace ns_Scaleform_Render_GradientRamp_blendColors_Render_Gradients
 
 // @f4 0x142b317c0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_Gradients {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -1906,4 +1881,3 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_Gradients

@@ -6601,11 +6601,9 @@ SettingT<INISettingCollection> bBackgroundNavmeshUpdate("bBackgroundNavmeshUpdat
 }   // namespace ns_atexit_bBackgroundNavmeshUpdate
 
 // @f4 0x142bbdd70
-namespace ns_atexit_bCutDoors {
 // src: PC_PDB_2019 0x142a64ea0: bCutDoors. One definition, two functions: its dynamic initializer 0x142a64ea0 and its atexit
 // destructor 0x142bbdd70.
 SettingT<INISettingCollection> bCutDoors("bCutDoors:Pathfinding", true);
-}   // namespace ns_atexit_bCutDoors
 
 // @f4 0x142bbde30
 namespace ns_atexit_fObstacleUpdateDeltaWhenMoving {

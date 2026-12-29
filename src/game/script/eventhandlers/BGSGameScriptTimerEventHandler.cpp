@@ -2600,7 +2600,6 @@ bool BGSGameScriptTimerEventHandler_lambda_7878732c_operator_call(void*, void** 
 }   // namespace ns_BGSGameScriptTimerEventHandler_lambda_7878732c_operator_call
 
 // @f4 0x1414705b0
-namespace ns_BGSGameScriptTimerEventHandler_lambda_7878732c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -2609,7 +2608,6 @@ bool BGSGameScriptTimerEventHandler_lambda_7878732c_helper_func_cdecl(void* apAr
 	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_BGSGameScriptTimerEventHandler_lambda_7878732c_helper_func_cdecl
 
 // @f4 0x141470600
 namespace ns_BGSGameScriptTimerEventHandler_lambda_e3e7217e_operator_call {
@@ -8207,7 +8205,6 @@ void BSTArrayInternal_SwapItems_Swap_GameScript(Arg* a, Arg* b)
 }   // namespace ns_BSTArrayInternal_SwapItems_Swap_GameScript
 
 // @f4 0x142adeaf0
-namespace ns_init_DEG_15_BGSGameScriptTimerEventHandler {
 extern float DEG_1_BGSGameScriptTimerEventHandler;
 extern float DEG_15_BGSGameScriptTimerEventHandler;
 
@@ -8216,7 +8213,6 @@ void init_DEG_15_BGSGameScriptTimerEventHandler()
 {
     DEG_15_BGSGameScriptTimerEventHandler = DEG_1_BGSGameScriptTimerEventHandler * 15.0f;
 }
-}   // namespace ns_init_DEG_15_BGSGameScriptTimerEventHandler
 
 // @f4 0x142adeb10
 namespace ns_init_DEG_1_BGSGameScriptTimerEventHandler {
@@ -8302,7 +8298,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptTimerEventHandler()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptTimerEventHandler
 
 // @f4 0x142adebf0
-namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptTimerEventHandler {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptTimerEventHandler[];
 void BSFixedString_ctor_char(void*, void*);
@@ -8314,7 +8309,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptTimerEventHandler()
     BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptTimerEventHandler, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptTimerEventHandler);
 }
-}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptTimerEventHandler
 
 // @f4 0x142adec20
 namespace ns_init_sOnTimerEventC {

@@ -266,8 +266,6 @@ HUDComponentBase::HUDComponentBase(const Scaleform::GFx::Value& value, const cha
 }   // namespace ns_HUDComponentBase_ctor
 
 // @f4 0x142bc8460
-namespace ns_atexit_fDefaultFadePerSecond {
 // src: PC_PDB_2019 0x142a78f50: fDefaultFadePerSecond. One definition, two functions: its dynamic initializer 0x142a78f50 and its atexit
 // destructor 0x142bc8460.
 SettingT<INISettingCollection> fDefaultFadePerSecond("fDefaultFadePerSecond:Interface", 1000.0f);
-}   // namespace ns_atexit_fDefaultFadePerSecond

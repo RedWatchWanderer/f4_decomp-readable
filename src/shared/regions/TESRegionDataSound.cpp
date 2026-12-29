@@ -313,14 +313,12 @@ void PointerHolder_TESRegionDataSound_ClearSoundList::TESRegionDataSound_ClearSo
 }   // namespace ns_TESRegionDataSound_ClearSoundList
 
 // @f4 0x14028fb50
-namespace ns_TESRegionDataSound_GetID {
 class TESRegionDataSound;
 
 unsigned int TESRegionDataSound_GetID(const TESRegionDataSound*)
 {
     return 0x7u;
 }
-}   // namespace ns_TESRegionDataSound_GetID
 
 // @f4 0x14028fb60
 namespace ns_TESRegionDataSound_Copy {
@@ -425,14 +423,12 @@ extern "C" TESRegionDataGrass_Blend_Object* TESRegionDataSound_Blend(TESRegionDa
 }   // namespace ns_TESRegionDataSound_Blend
 
 // @f4 0x14028fdb0
-namespace ns_TESRegionDataSound_Validate {
 class TESRegionDataSound;
 
 bool TESRegionDataSound_Validate(const TESRegionDataSound*)
 {
     return true;
 }
-}   // namespace ns_TESRegionDataSound_Validate
 
 // @f4 0x14028ff40
 namespace ns_TESRegionDataSound_lambda_17495aca_operator_call {
@@ -784,7 +780,6 @@ void TESRegionSoundPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, ui
 }   // namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140290680
-namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_Remove {
 void BSTArray_TESRegionSound_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -802,7 +797,6 @@ void BSTArray_TESRegionSound_BSTArrayHeapAllocator_Remove(void* storage, uint32_
         array->elements.size -= count;
     }
 }
-}   // namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1402906e0
 namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_RemoveAt {

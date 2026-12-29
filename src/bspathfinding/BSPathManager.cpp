@@ -517,14 +517,12 @@ void BSPathManager_GetRayCastPathToNavMesh(Object* apThis, unsigned __int64 auiA
 }   // namespace ns_BSPathManager_GetRayCastPathToNavMesh
 
 // @f4 0x1424a5030
-namespace ns_BSPathManager_QueueHavokPathRequest {
 void PathManagerImpl_QueueHavokPathRequest(void*);
 
 void BSPathManager_QueueHavokPathRequest(void* apArg1)
 {
     PathManagerImpl_QueueHavokPathRequest(*(void**)apArg1);
 }
-}   // namespace ns_BSPathManager_QueueHavokPathRequest
 
 // @f4 0x1424a5040
 namespace ns_BSPathManager_Update {
@@ -630,14 +628,12 @@ void BSPathManager_SetRequestPathBuilder(void* apArg1)
 }   // namespace ns_BSPathManager_SetRequestPathBuilder
 
 // @f4 0x1424a5270
-namespace ns_BSPathManager_GetRequestPathBuilder {
 void PathManagerImpl_GetRequestPathBuilder(void*);
 
 void BSPathManager_GetRequestPathBuilder(void* apArg1)
 {
     PathManagerImpl_GetRequestPathBuilder(*(void**)apArg1);
 }
-}   // namespace ns_BSPathManager_GetRequestPathBuilder
 
 // @f4 0x1424a5280
 namespace ns_PathingTaskData_ctor_BSPathManager {
@@ -1571,7 +1567,6 @@ int BSPathManager_lambda_51e1baeb_operator_call(void*, void*, TimedOwner** owner
 }   // namespace ns_BSPathManager_lambda_51e1baeb_operator_call
 
 // @f4 0x1424a8740
-namespace ns_BSPathManager_lambda_0e022c9f_operator_call {
 uint64_t PathManagerServer_AttachTask(uint64_t, uint64_t);
 
 uint32_t BSPathManager_lambda_0e022c9f_operator_call(uint64_t self, uint64_t arg2, uint64_t aspTaskData)
@@ -1593,7 +1588,6 @@ uint32_t BSPathManager_lambda_0e022c9f_operator_call(uint64_t self, uint64_t arg
     PathManagerServer_AttachTask(value5, aspTaskData);
     return 1;
 }
-}   // namespace ns_BSPathManager_lambda_0e022c9f_operator_call
 
 // @f4 0x1424a8770
 namespace ns_BSCRC32_CRC_BSPathingRequest_BSPathManager {
@@ -1611,7 +1605,6 @@ uint32_t BSCRC32_CRC_BSPathingRequest_BSPathManager(uint64_t* value, uint32_t se
 }   // namespace ns_BSCRC32_CRC_BSPathingRequest_BSPathManager
 
 // @f4 0x1424a8790
-namespace ns_BSCRC32_CRC_BSPathingRequest_BSIntToType_BSPathManager {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
 uint32_t BSCRC32_CRC_BSPathingRequest_BSIntToType_BSPathManager(uint64_t* source, uint32_t scale, uint32_t count)
@@ -1620,7 +1613,6 @@ uint32_t BSCRC32_CRC_BSPathingRequest_BSIntToType_BSPathManager(uint64_t* source
     BSCRC32_GenerateCRC_uint64(&value, *source, scale);
     return value;
 }
-}   // namespace ns_BSCRC32_CRC_BSPathingRequest_BSIntToType_BSPathManager
 
 // @f4 0x1424a87d0
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PathingTaskData {
@@ -2711,7 +2703,6 @@ void* BSTObjectArena_ctor_PathingTaskData(void* apArg1)
 }   // namespace ns_BSTObjectArena_ctor_PathingTaskData
 
 // @f4 0x1424a9670
-namespace ns_BSTLocklessQueue_ObjMultiProdCons_NiPointer_NiAVObject_256_0_ctor {
 void BSTLocklessQueue_ObjQueueBase_ctor_NiAVObject_512(void* apThis);
 
 void* BSTLocklessQueue_ObjMultiProdCons_NiPointer_NiAVObject_256_0_ctor(void* apThis)
@@ -2719,7 +2710,6 @@ void* BSTLocklessQueue_ObjMultiProdCons_NiPointer_NiAVObject_256_0_ctor(void* ap
 	BSTLocklessQueue_ObjQueueBase_ctor_NiAVObject_512(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_NiPointer_NiAVObject_256_0_ctor
 
 // @f4 0x1424a9690
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_NiAVObject_512 {
@@ -2945,7 +2935,6 @@ void BSTArray_PathManagerMessage_BSTArrayHeapAllocator_dtor(int64_t *self)
 }   // namespace ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_dtor
 
 // @f4 0x1424a9c40
-namespace ns_BSTScatterTableBase_dtor_PathingTaskData {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void BSTScatterTableKernel_NoOpFunctor_PathingTaskData(uint64_t, uint64_t);
@@ -2986,7 +2975,6 @@ void BSTScatterTableBase_dtor_PathingTaskData(int64_t self)
   *(uint32_t *)(self + 0xc) = 0;
   return;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_PathingTaskData
 
 // @f4 0x1424a9d70
 namespace ns_BSTSmartPointer_PathingTaskData_BSTSmartPointerIntrusiveRefCount_dtor {
@@ -3120,7 +3108,6 @@ BSTSmartPointerPathingTaskData* BSTSmartPointer_operator_assign_PathingTaskData_
 }   // namespace ns_BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveRefCount_BSPathManager
 
 // @f4 0x1424a9f00
-namespace ns_BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveRefCount_BSPathManager_2 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3150,7 +3137,6 @@ void** BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveR
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveRefCount_BSPathManager_2
 
 // @f4 0x142b38d40
 namespace ns_init_DEG_15_BSPathManager {
@@ -3165,7 +3151,6 @@ void init_DEG_15_BSPathManager()
 }   // namespace ns_init_DEG_15_BSPathManager
 
 // @f4 0x142b38d60
-namespace ns_init_DEG_1_BSPathManager {
 extern float DEG_TO_RAD_BSPathManager;
 extern float DEG_1_BSPathManager;
 
@@ -3173,7 +3158,6 @@ void init_DEG_1_BSPathManager()
 {
     DEG_1_BSPathManager = DEG_TO_RAD_BSPathManager;
 }
-}   // namespace ns_init_DEG_1_BSPathManager
 
 // @f4 0x142b38e40
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathManager {
@@ -3187,7 +3171,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathManager()
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathManager
 
 // @f4 0x142b38ed0
-namespace ns_init_Movement_Constants_fSmallAngleS_BSPathManager {
 extern float DEG_1_BSPathManager;
 extern float fSmallAngleS_BSPathManager;
 
@@ -3195,7 +3178,6 @@ void init_Movement_Constants_fSmallAngleS_BSPathManager()
 {
     fSmallAngleS_BSPathManager = DEG_1_BSPathManager;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_BSPathManager
 
 // @f4 0x142b38ef0
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSPathManager {

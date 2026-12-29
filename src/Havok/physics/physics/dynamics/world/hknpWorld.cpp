@@ -72,7 +72,6 @@
 #include "fields/hknpMotion.h"
 
 // @f4 0x1414bc8c0
-namespace ns_hknpWorld_setGravity {
 extern "C" void hknpThreadSafetyCheck_acquireWriteAccess(void* self);
 extern "C" void hknpThreadSafetyCheck_releaseWriteAccess(void* self);
 
@@ -84,7 +83,6 @@ extern "C" void hknpWorld_setGravity(void* self, const void* src)
     _mm_store_ps(reinterpret_cast<float*>(p + 0x5B0), value);
     hknpThreadSafetyCheck_releaseWriteAccess(p + 0x690);
 }
-}   // namespace ns_hknpWorld_setGravity
 
 // @f4 0x1414bc910
 namespace ns_hknpWorld_setCollisionFilter {
@@ -2275,12 +2273,10 @@ void hknpWorld::rebuildDynamicBodyCollisionCachesInAabb(hkAabb const & aabb) thr
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1414c1f00
-namespace ns_hknpWorld_checkConsistency {
 // Does nothing (an empty override or callback).
 void hknpWorld_checkConsistency()
 {
 }
-}   // namespace ns_hknpWorld_checkConsistency
 
 // @f4 0x1414c2060
 namespace ns_hknpWorld_setThreadSafetyAccessChecksEnabled {
@@ -3030,7 +3026,6 @@ void World::hknpWorld_registerBodyAtActiveList(SettingId setting, BodyId id)
 }   // namespace ns_hknpWorld_registerBodyAtActiveList
 
 // @f4 0x1414c24f0
-namespace ns_hknpWorld_unregisterBodyAtActiveList {
 uint64_t hknpThreadSafetyCheck_acquireReadAccess(uint64_t);
 uint64_t hknpThreadSafetyCheck_releaseReadAccess(uint64_t);
 uint64_t hknpBodyManager_removeSingleBodyFromActiveList(uint64_t, uint32_t);
@@ -3055,123 +3050,98 @@ void hknpWorld_unregisterBodyAtActiveList(uint64_t self, uint64_t body)
     }
     return;
 }
-}   // namespace ns_hknpWorld_unregisterBodyAtActiveList
 
 // @f4 0x1414c2590
-namespace ns_notImplementedClosestPoints_hknpWorld {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void notImplementedClosestPoints_hknpWorld()
 {
 }
-}   // namespace ns_notImplementedClosestPoints_hknpWorld
 
 // @f4 0x1414c25a0
-namespace ns_nopClosestPoints_hknpWorld {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void nopClosestPoints_hknpWorld()
 {
 }
-}   // namespace ns_nopClosestPoints_hknpWorld
 
 // @f4 0x1414c25b0
-namespace ns_notImplementedShapeCast_hknpWorld {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void notImplementedShapeCast_hknpWorld()
 {
 }
-}   // namespace ns_notImplementedShapeCast_hknpWorld
 
 // @f4 0x1414c25c0
-namespace ns_nopShapeCast_hknpWorld {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void nopShapeCast_hknpWorld()
 {
 }
-}   // namespace ns_nopShapeCast_hknpWorld
 
 // @f4 0x1414c2f30
-namespace ns_hknpClosestPointFuncs_convexVsCompressedMesh_hknpWorld {
 void hknpCompressedMeshShapeUtil_getClosestPointsToConvex(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
 void hknpClosestPointFuncs_convexVsCompressedMesh_hknpWorld(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH)
 {
 	hknpCompressedMeshShapeUtil_getClosestPointsToConvex(apA, apB, apC, apD, apE, apF, apG, abH);
 }
-}   // namespace ns_hknpClosestPointFuncs_convexVsCompressedMesh_hknpWorld
 
 // @f4 0x1414c2f50
-namespace ns_hknpClosestPointFuncs_convexVsExternMesh_hknpWorld {
 void hknpExternMeshShapeUtil_getClosestPointsToConvex(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
 void hknpClosestPointFuncs_convexVsExternMesh_hknpWorld(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH)
 {
 	hknpExternMeshShapeUtil_getClosestPointsToConvex(apA, apB, apC, apD, apE, apF, apG, abH);
 }
-}   // namespace ns_hknpClosestPointFuncs_convexVsExternMesh_hknpWorld
 
 // @f4 0x1414c2f70
-namespace ns_hknpClosestPointFuncs_convexVsHeightField_hknpWorld {
 void hknpHeightFieldShape_getClosestPointsImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
 void hknpClosestPointFuncs_convexVsHeightField_hknpWorld(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH)
 {
 	hknpHeightFieldShape_getClosestPointsImpl(apA, apB, apC, apD, apE, apF, apG, abH);
 }
-}   // namespace ns_hknpClosestPointFuncs_convexVsHeightField_hknpWorld
 
 // @f4 0x1414c2f90
-namespace ns_hknpClosestPointFuncs_convexVsStaticCompound_hknpWorld {
 void hknpStaticCompoundShape_getClosestPointsImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
 void hknpClosestPointFuncs_convexVsStaticCompound_hknpWorld(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH)
 {
 	hknpStaticCompoundShape_getClosestPointsImpl(apA, apB, apC, apD, apE, apF, apG, abH);
 }
-}   // namespace ns_hknpClosestPointFuncs_convexVsStaticCompound_hknpWorld
 
 // @f4 0x1414c2fb0
-namespace ns_hknpClosestPointFuncs_convexVsDynamicCompound_hknpWorld {
 void hknpDynamicCompoundShape_getClosestPointsImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
 void hknpClosestPointFuncs_convexVsDynamicCompound_hknpWorld(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH)
 {
 	hknpDynamicCompoundShape_getClosestPointsImpl(apA, apB, apC, apD, apE, apF, apG, abH);
 }
-}   // namespace ns_hknpClosestPointFuncs_convexVsDynamicCompound_hknpWorld
 
 // @f4 0x1414c2fd0
-namespace ns_hknpClosestPointFuncs_compressedMeshVsCompressedMesh_hknpWorld {
 void hknpCompressedMeshShapeUtil_getClosestPointsToCompressedMesh(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
 void hknpClosestPointFuncs_compressedMeshVsCompressedMesh_hknpWorld(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH)
 {
 	hknpCompressedMeshShapeUtil_getClosestPointsToCompressedMesh(apA, apB, apC, apD, apE, apF, apG, abH);
 }
-}   // namespace ns_hknpClosestPointFuncs_compressedMeshVsCompressedMesh_hknpWorld
 
 // @f4 0x1414c2ff0
-namespace ns_hknpClosestPointFuncs_heightFieldVsCompressedMesh_hknpWorld {
 void hknpCompressedMeshShapeUtil_getClosestPointsToHeightfield(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
 void hknpClosestPointFuncs_heightFieldVsCompressedMesh_hknpWorld(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH)
 {
 	hknpCompressedMeshShapeUtil_getClosestPointsToHeightfield(apA, apB, apC, apD, apE, apF, apG, abH);
 }
-}   // namespace ns_hknpClosestPointFuncs_heightFieldVsCompressedMesh_hknpWorld
 
 // @f4 0x1414c3010
-namespace ns_hknpClosestPointFuncs_heightFieldVsHeightfield_hknpWorld {
 void hknpHeightFieldShape_getClosestPointsToHeightfieldImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
 void hknpClosestPointFuncs_heightFieldVsHeightfield_hknpWorld(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH)
 {
 	hknpHeightFieldShape_getClosestPointsToHeightfieldImpl(apA, apB, apC, apD, apE, apF, apG, abH);
 }
-}   // namespace ns_hknpClosestPointFuncs_heightFieldVsHeightfield_hknpWorld
 
 // @f4 0x1414c3030
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpWorld {
@@ -3474,7 +3444,6 @@ void hknpClosestPointFuncs_compoundVsShape_hknpWorld(hknpCollisionQueryContext* 
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_hknpWorld
 
 // @f4 0x1414c35b0
-namespace ns_hknpClosestPointFuncs_compoundVsCompound_hknpWorld {
 void hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_hknpWorld(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_hknpWorld(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -3485,7 +3454,6 @@ void hknpClosestPointFuncs_compoundVsCompound_hknpWorld(void* object, DispatchSo
     else
         hknpClosestPointFuncs_compoundVsShape_hknpWorld(object, source, count, context, value, index, flags, mode, data);
 }
-}   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_hknpWorld
 
 // @f4 0x1414c3620
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -5844,7 +5812,6 @@ void SetIndexedTransformAndState(void* owner, void* reserved, ElementHandle* han
 }   // namespace ns_hknpWorldEx_freezeBodiesWhichLeftTheBroadPhase
 
 // @f4 0x1414c5390
-namespace ns_hknpWorldEx_onMaterialAddedSignal {
 uint64_t hknpThreadSafetyCheck_acquireReadAccess(uint64_t);
 uint64_t hknpThreadSafetyCheck_releaseReadAccess(uint64_t);
 uint64_t hkBitFieldBase_setSizeAndFill(uint64_t, uint32_t, uint32_t, uint32_t);
@@ -5862,7 +5829,6 @@ uint64_t hknpWorldEx_onMaterialAddedSignal(uint64_t self)
     const uint64_t callResult3 = hkBitFieldBase_setSizeAndFill(self + 0x5e0, 0, value4, 0);
     return callResult3;
 }
-}   // namespace ns_hknpWorldEx_onMaterialAddedSignal
 
 // @f4 0x1414c53f0
 namespace ns_hknpWorldEx_onMaterialModifiedSignal {
@@ -6247,54 +6213,44 @@ void Grid::hknpGrid_addRange_hkBlockStreamBase(hkBlockStreamBase::Writer& writer
 }   // namespace ns_hknpGrid_addRange_hkBlockStreamBase
 
 // @f4 0x1414c5a30
-namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_hknpWorld {
 void hknpCompressedMeshShape_castShapeImpl(void* object, void* context, void* source, void* destination, uint64_t value, uint64_t count, uint8_t flag, uint64_t result, uint64_t limit);
 
 void hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_hknpWorld(void* object, void* context, void* source, void* destination, uint64_t value, uint64_t count, uint64_t reserved, uint8_t flag, uint64_t result, uint64_t limit)
 {
     hknpCompressedMeshShape_castShapeImpl(object, context, source, destination, value, count, flag, result, limit);
 }
-}   // namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_hknpWorld
 
 // @f4 0x1414c5a80
-namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpDynamicCompoundShape_hknpWorld {
 void hknpDynamicCompoundShape_castShapeImpl(void* object, void* context, void* source, void* destination, uint64_t value, uint64_t count, uint8_t flag, uint64_t result, uint64_t limit);
 
 void hknpCastShapeFuncs_castShapeFunc_hknpDynamicCompoundShape_hknpWorld(void* object, void* context, void* source, void* destination, uint64_t value, uint64_t count, uint64_t reserved, uint8_t flag, uint64_t result, uint64_t limit)
 {
     hknpDynamicCompoundShape_castShapeImpl(object, context, source, destination, value, count, flag, result, limit);
 }
-}   // namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpDynamicCompoundShape_hknpWorld
 
 // @f4 0x1414c5ad0
-namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_hknpWorld {
 void hknpExternMeshShape_castShapeImpl(void* object, void* context, void* source, void* destination, uint64_t value, uint64_t count, uint8_t flag, uint64_t result, uint64_t limit);
 
 void hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_hknpWorld(void* object, void* context, void* source, void* destination, uint64_t value, uint64_t count, uint64_t reserved, uint8_t flag, uint64_t result, uint64_t limit)
 {
     hknpExternMeshShape_castShapeImpl(object, context, source, destination, value, count, flag, result, limit);
 }
-}   // namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_hknpWorld
 
 // @f4 0x1414c5b20
-namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_hknpWorld {
 void hknpHeightFieldShape_castShapeImpl(void* object, void* context, void* source, void* destination, uint64_t value, uint64_t count, uint8_t flag, uint64_t result, uint64_t limit);
 
 void hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_hknpWorld(void* object, void* context, void* source, void* destination, uint64_t value, uint64_t count, uint64_t reserved, uint8_t flag, uint64_t result, uint64_t limit)
 {
     hknpHeightFieldShape_castShapeImpl(object, context, source, destination, value, count, flag, result, limit);
 }
-}   // namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_hknpWorld
 
 // @f4 0x1414c5b70
-namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_hknpWorld {
 void hknpStaticCompoundShape_castShapeImpl(void* object, void* context, void* source, void* destination, uint64_t value, uint64_t count, uint8_t flag, uint64_t result, uint64_t limit);
 
 void hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_hknpWorld(void* object, void* context, void* source, void* destination, uint64_t value, uint64_t count, uint64_t reserved, uint8_t flag, uint64_t result, uint64_t limit)
 {
     hknpStaticCompoundShape_castShapeImpl(object, context, source, destination, value, count, flag, result, limit);
 }
-}   // namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_hknpWorld
 
 // @f4 0x1414c5d00
 namespace ns_hkArrayUtil_destruct_hkTaskGraph_TaskInfo {
@@ -8609,7 +8565,6 @@ void* hkSignal1_subscribe_hknpMaterialId(Signal* signal, void* observer, const v
 }   // namespace ns_hkSignal1_subscribe_hknpMaterialId
 
 // @f4 0x1414c7830
-namespace ns_hkSignal2_unsubscribe_hknpWorldEx {
 void hkSignal_unsubscribeInternal(void* object, void* result, void* context, uint64_t* value, int count);
 
 void* hkSignal2_unsubscribe_hknpWorldEx(void* object, void* result, void* context, uint64_t value)
@@ -8617,7 +8572,6 @@ void* hkSignal2_unsubscribe_hknpWorldEx(void* object, void* result, void* contex
     hkSignal_unsubscribeInternal(object, result, context, &value, 8);
     return result;
 }
-}   // namespace ns_hkSignal2_unsubscribe_hknpWorldEx
 
 // @f4 0x1414c7860
 namespace ns_hkSignal1_unsubscribe_hknpBodyQualityId {
@@ -8643,7 +8597,6 @@ WriteResult ValueWriter::hkSignal1_unsubscribe_hknpBodyQualityId(void* a_key, ui
 }   // namespace ns_hkSignal1_unsubscribe_hknpBodyQualityId
 
 // @f4 0x1414c7890
-namespace ns_hkSignal1_unsubscribe_hknpMaterialId {
 void hkSignal_unsubscribeInternal(void* object, void* result, void* context, uint64_t* value, int count);
 
 void* hkSignal1_unsubscribe_hknpMaterialId(void* object, void* result, void* context, uint64_t value)
@@ -8651,7 +8604,6 @@ void* hkSignal1_unsubscribe_hknpMaterialId(void* object, void* result, void* con
     hkSignal_unsubscribeInternal(object, result, context, &value, 8);
     return result;
 }
-}   // namespace ns_hkSignal1_unsubscribe_hknpMaterialId
 
 // @f4 0x1414c78c0
 namespace ns_unwrapLodShapeClosestPointsFunc_1_hknpWorld {
@@ -15367,7 +15319,6 @@ void hknpWorld_operator_delete(void* p, hk_size_t nbytes)
 }   // namespace ns_hknpWorld_operator_delete
 
 // @f4 0x1414ce6a0
-namespace ns_hkRefPtr_hkBlockStreamAllocator_operator_assign {
 void hkRefPtr_hkBlockStreamAllocator_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -15391,10 +15342,8 @@ void hkRefPtr_hkBlockStreamAllocator_operator_assign(SharedObject** slot, Shared
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hkBlockStreamAllocator_operator_assign
 
 // @f4 0x1414ce730
-namespace ns_hkRefPtr_hkReferencedObject_operator_assign_hknpWorld {
 void hkRefPtr_hkReferencedObject_operator_assign_hknpWorld(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -15418,10 +15367,8 @@ void hkRefPtr_hkReferencedObject_operator_assign_hknpWorld(SharedObject** slot, 
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hkReferencedObject_operator_assign_hknpWorld
 
 // @f4 0x1414ce7c0
-namespace ns_hkRefPtr_hkSecondaryCommandDispatcher_operator_assign {
 void hkRefPtr_hkSecondaryCommandDispatcher_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -15445,10 +15392,8 @@ void hkRefPtr_hkSecondaryCommandDispatcher_operator_assign(SharedObject** slot, 
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hkSecondaryCommandDispatcher_operator_assign
 
 // @f4 0x1414ce850
-namespace ns_hkRefPtr_hkTask_operator_assign {
 void hkRefPtr_hkTask_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -15472,7 +15417,6 @@ void hkRefPtr_hkTask_operator_assign(SharedObject** slot, SharedObject* object)
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hkTask_operator_assign
 
 // @f4 0x1414ce8e0
 namespace ns_hkRefPtr_hknpBodyQualityLibrary_operator_assign_hknpWorld {
@@ -15510,7 +15454,6 @@ template void hkRefPtr<hkReferencedObject>::hkRefPtr_hknpBodyQualityLibrary_oper
 }   // namespace ns_hkRefPtr_hknpBodyQualityLibrary_operator_assign_hknpWorld
 
 // @f4 0x1414ce980
-namespace ns_hkRefPtr_hknpCollisionFilter_operator_assign_hknpWorld {
 void hkRefPtr_hknpCollisionFilter_operator_assign_hknpWorld(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -15534,10 +15477,8 @@ void hkRefPtr_hknpCollisionFilter_operator_assign_hknpWorld(SharedObject** slot,
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hknpCollisionFilter_operator_assign_hknpWorld
 
 // @f4 0x1414cea10
-namespace ns_hkRefPtr_hknpEventDispatcher_operator_assign {
 void hkRefPtr_hknpEventDispatcher_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -15561,10 +15502,8 @@ void hkRefPtr_hknpEventDispatcher_operator_assign(SharedObject** slot, SharedObj
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hknpEventDispatcher_operator_assign
 
 // @f4 0x1414ceaa0
-namespace ns_hkRefPtr_hknpInternalCommandProcessor_operator_assign {
 void hkRefPtr_hknpInternalCommandProcessor_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -15588,7 +15527,6 @@ void hkRefPtr_hknpInternalCommandProcessor_operator_assign(SharedObject** slot, 
     }
     *slot = object;
 }
-}   // namespace ns_hkRefPtr_hknpInternalCommandProcessor_operator_assign
 
 // @f4 0x1414ceb30
 namespace ns_hkRefPtr_hknpMaterialLibrary_operator_assign_hknpWorld {
@@ -17540,7 +17478,6 @@ Result Owner::hknpWorldEx_allocateBody() {
 }   // namespace ns_hknpWorldEx_allocateBody
 
 // @f4 0x1414d00a0
-namespace ns_hknpWorldEx_allocateConstraint {
 extern void hkSignal2_hknpWorld_hknpConstraintManager_fire_2(uint64_t, uint64_t, uint64_t);
 extern void hknpConstraintManager_allocateConstraint(uint64_t, uint64_t);
 extern uint32_t hknpConstraintManager_freeDestroyedConstraintIds(uint64_t);
@@ -17557,7 +17494,6 @@ uint64_t hknpWorldEx_allocateConstraint(int64_t argument1,uint64_t argument2)
   hknpConstraintManager_allocateConstraint((uint64_t)(argument1 + 0x120), (uint64_t)(argument2));
   return argument2;
 }
-}   // namespace ns_hknpWorldEx_allocateConstraint
 
 // @f4 0x1414d0120
 namespace ns_hknpWorldEx_allocateMotion {
@@ -18347,7 +18283,6 @@ void _dispatchClosestPointsQuery(const hknpCollisionQueryDispatcherBase::Dispatc
 }   // namespace ns_dispatchClosestPointsQuery_hknpWorld
 
 // @f4 0x1414d0920
-namespace ns_dispatchShapeCastQuery_hknpWorld {
 void dispatchShapeCastQuery_hknpWorld(int64_t a1,int64_t *a2,int64_t *a3,uint64_t *a4, int64_t *a5,uint16_t *a6,uint64_t *a7,uint64_t a8, char a9,uint64_t a10,uint64_t a11)
 {
     int v1;
@@ -18387,7 +18322,6 @@ void dispatchShapeCastQuery_hknpWorld(int64_t a1,int64_t *a2,int64_t *a3,uint64_
     (*(void (**)(int64_t *, int64_t *, uint64_t *, int64_t *, uint16_t *, uint64_t *, uint64_t, char, uint64_t, uint64_t))(a1 + ((int64_t)*(int *)(*a2 + (int64_t)v4 * 4) + (int64_t)v1 * 0xb) * 8))(a2,a3,a4,a5,a6,a7,a8,a9,a10,a11);
     return;
 }
-}   // namespace ns_dispatchShapeCastQuery_hknpWorld
 
 // @f4 0x1414d0ad0
 namespace ns_hkArrayBase_hknpBodyIdPair_expandBy {
@@ -21977,7 +21911,6 @@ void hkSignal3<hknpWorld*, hknpBodyId, hknpBodyId>::fire(hknpWorld* p0, hknpBody
 }   // namespace ns_hkSignal3_hknpWorld_hknpBodyId_hknpMotionId_fire_2
 
 // @f4 0x1414d4080
-namespace ns_hknpConstraintManager_getConstraintIterator {
 void hknpConstraintManager_Iterator_ctor(void*, void*);
 
 void* hknpConstraintManager_getConstraintIterator(void* apArg1, void* apArg2)
@@ -21985,7 +21918,6 @@ void* hknpConstraintManager_getConstraintIterator(void* apArg1, void* apArg2)
     hknpConstraintManager_Iterator_ctor(apArg2, apArg1);
     return apArg2;
 }
-}   // namespace ns_hknpConstraintManager_getConstraintIterator
 
 // @f4 0x1414d40a0
 namespace ns_hknpWorld_getConstraintIterator {
@@ -22045,13 +21977,11 @@ hknpConstraintManager::Iterator hknpWorld::getConstraintIterator() const
 }   // namespace ns_hknpWorld_getConstraintIterator
 
 // @f4 0x1414d40f0
-namespace ns_hknpMxContactSolver_getContactSolverType {
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int hknpMxContactSolver_getContactSolverType()
 {
     return 1;
 }
-}   // namespace ns_hknpMxContactSolver_getContactSolverType
 
 // @f4 0x1414d4100
 namespace ns_hknpStreamContactSolver_getContactSolverType {
@@ -22074,13 +22004,11 @@ hknpContactSolverType::Enum hknpStreamContactSolver::getContactSolverType()
 }   // namespace ns_hknpStreamContactSolver_getContactSolverType
 
 // @f4 0x1414d4110
-namespace ns_hknpConstraintForceEventCreator_getEnabledFunctions {
 // Returns the bitmask of enabled functions for the event creator.
 int hknpConstraintForceEventCreator_getEnabledFunctions()
 {
     return 0x40;
 }
-}   // namespace ns_hknpConstraintForceEventCreator_getEnabledFunctions
 
 // @f4 0x1414d4120
 namespace ns_hknpConstraintForceExceededEventCreator_getEnabledFunctions {
@@ -22098,22 +22026,18 @@ int hknpConstraintForceExceededEventCreator::getEnabledFunctions()
 }   // namespace ns_hknpConstraintForceExceededEventCreator_getEnabledFunctions
 
 // @f4 0x1414d4130
-namespace ns_hknpContactImpulseClippedEventCreator_getEnabledFunctions {
 // Returns the bitmask of enabled event functions.
 int hknpContactImpulseClippedEventCreator_getEnabledFunctions()
 {
 	return 33;
 }
-}   // namespace ns_hknpContactImpulseClippedEventCreator_getEnabledFunctions
 
 // @f4 0x1414d4140
-namespace ns_hknpContactImpulseEventCreator_getEnabledFunctions {
 // Returns the bitmask of enabled functions for this event creator.
 int hknpContactImpulseEventCreator_getEnabledFunctions()
 {
     return 0x11;
 }
-}   // namespace ns_hknpContactImpulseEventCreator_getEnabledFunctions
 
 // @f4 0x1414d4150
 namespace ns_hknpManifoldEventCreator_getEnabledFunctions {
@@ -22163,22 +22087,18 @@ int hknpTriggerModifier::getEnabledFunctions()
 }   // namespace ns_hknpRestitutionModifier_getEnabledFunctions
 
 // @f4 0x1414d4180
-namespace ns_hknpSoftContactModifier_getEnabledFunctions {
 // Returns the enabled modifier functions as a bitmask.
 int hknpSoftContactModifier_getEnabledFunctions()
 {
     return 15;
 }
-}   // namespace ns_hknpSoftContactModifier_getEnabledFunctions
 
 // @f4 0x1414d4190
-namespace ns_hknpTriggerModifier_getEnabledFunctions {
 // hknpTriggerModifier virtual slot 1: returns the enabled-function bitmask.
 int hknpTriggerModifier_getEnabledFunctions()
 {
     return 0x17;
 }
-}   // namespace ns_hknpTriggerModifier_getEnabledFunctions
 
 // @f4 0x1414d41a0
 namespace ns_hknpWorld_getEventDispatcher {
@@ -22238,24 +22158,20 @@ void hkTask::getName(hkStringBuf& nameOut, hkStringBuf* nodeAttributesOut) const
 }   // namespace ns_hkTask_getName
 
 // @f4 0x1414d42f0
-namespace ns_hknpPostCollideTask_getName {
 void hkStringBuf_operator_assign_char(void*, const char*);
 
 void hknpPostCollideTask_getName(void* apArg1, void* apArg2)
 {
     hkStringBuf_operator_assign_char(apArg2, "Post Collide");
 }
-}   // namespace ns_hknpPostCollideTask_getName
 
 // @f4 0x1414d4300
-namespace ns_hknpPostSolveTask_getName {
 void hkStringBuf_operator_assign_char(void*, const char*);
 
 void hknpPostSolveTask_getName(void* apArg1, void* apArg2)
 {
     hkStringBuf_operator_assign_char(apArg2, "Post Solve");
 }
-}   // namespace ns_hknpPostSolveTask_getName
 
 // @f4 0x1414d4310
 namespace ns_hknpSimulationContext_getNumCpuThreads {
@@ -22433,12 +22349,10 @@ void* hkTask::getSpuElf()
 }   // namespace ns_hkTask_getSpuElf
 
 // @f4 0x1414d43c0
-namespace ns_hkTaskGraph_getTasks {
 void* hkTaskGraph_getTasks(void* value)
 {
     return value;
 }
-}   // namespace ns_hkTaskGraph_getTasks
 
 // @f4 0x1414d43d0
 namespace ns_hknpSimulationContext_getThreadContext_int {
@@ -22461,28 +22375,22 @@ Entry* hknpSimulationContext_getThreadContext_int(Table* table, int i)
 }   // namespace ns_hknpSimulationContext_getThreadContext_int
 
 // @f4 0x1414d43f0
-namespace ns_hkSignal_hasSubscriptions {
 bool hkSignal_hasSubscriptions(const uint64_t* self)
 {
     return (*self & 0xfffffffffffffffcULL) != 0;
 }
-}   // namespace ns_hkSignal_hasSubscriptions
 
 // @f4 0x1414d4400
-namespace ns_hknpDeactivationManager_initDeactivationManager {
 void hknpDeactivationManager_initDeactivationManager(__int64* destination, __int64 value)
 {
     *destination = value;
 }
-}   // namespace ns_hknpDeactivationManager_initDeactivationManager
 
 // @f4 0x1414d4410
-namespace ns_hknpConstraintManager_ConstraintOps_invalidate {
 // src: REASONED sets the result to the largest signed 32-bit value.
 void SetSignedMaximum(int32_t* value) {
     *value = 2147483647;
 }
-}   // namespace ns_hknpConstraintManager_ConstraintOps_invalidate
 
 // @f4 0x1414d4420
 namespace ns_hknpShapeManager_isAnyShapeMutated {
@@ -22540,13 +22448,11 @@ bool* hkArrayBase_hkTaskGraph_TaskInfo_isEmpty(const Counted* object, bool* resu
 }   // namespace ns_hkArrayBase_hkTaskGraph_TaskInfo_isEmpty
 
 // @f4 0x1414d4450
-namespace ns_hkBlockStreamBase_Range_isEmpty {
 // src: reasoned - negated dword field test at 0xc
 bool hkBlockStreamBase_Range_isEmpty(void* self)
 {
     return !(*(int*)((char*)self + 0xc));
 }
-}   // namespace ns_hkBlockStreamBase_Range_isEmpty
 
 // @f4 0x1414d4460
 namespace ns_hknpConstraint_isEnabled {
@@ -22566,88 +22472,67 @@ bool hknpConstraint_isEnabled(const Flags* flags)
 }   // namespace ns_hknpConstraint_isEnabled
 
 // @f4 0x1414d4470
-namespace ns_hknpBodyManager_isFull {
 bool hknpBodyManager_isFull(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   return *reinterpret_cast<const uint32_t *>(bytes + 0x24) == 0x7fffffff;
 }
-}   // namespace ns_hknpBodyManager_isFull
 
 // @f4 0x1414d4480
-namespace ns_hknpConstraintManager_isFull {
 bool hknpConstraintManager_isFull(const void* self)
 {
     return *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(self) + 0x1c) == 0x7fffffffu;
 }
-}   // namespace ns_hknpConstraintManager_isFull
 
 // @f4 0x1414d4490
-namespace ns_hknpMotionManager_isFull {
 bool hknpMotionManager_isFull(const void* self)
 {
     return *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(self) + 0x1c) == 0x7fffffffu;
 }
-}   // namespace ns_hknpMotionManager_isFull
 
 // @f4 0x1414d44a0
-namespace ns_hkSimdFloat32_isNotEqual {
 // Whether the first lanes of the two vectors differ.
 int32_t hkSimdFloat32_isNotEqual(const __m128* vector, const __m128* other) {
     return _mm_ucomineq_ss(*vector, *other);
 }
-}   // namespace ns_hkSimdFloat32_isNotEqual
 
 // @f4 0x1414d44c0
-namespace ns_hknpMotion_isStatic {
 // src: reasoned - negated dword field test at 0x2c
 bool hknpMotion_isStatic(void* self)
 {
     return !(*(int *)&((fields::hknpMotion *)self)->m_solverId_m_value);
 }
-}   // namespace ns_hknpMotion_isStatic
 
 // @f4 0x1414d44d0
-namespace ns_hkHandle_unsigned_int_2147483647_hknpConstraintIdDiscriminant_isValid {
 bool hkHandle_unsigned_int_2_hknpConstraintIdDiscriminant_isValid(const uint32_t* self)
 {
     return *self != 0x7fffffffu;
 }
-}   // namespace ns_hkHandle_unsigned_int_2147483647_hknpConstraintIdDiscriminant_isValid
 
 // @f4 0x1414d44e0
-namespace ns_hkHandle_unsigned_int_2147483647_hknpMotionIdBaseDiscriminant_isValid {
 bool hkHandle_unsigned_int_2_hknpMotionIdBaseDiscriminant_isValid(const uint32_t* self)
 {
     return *self != 0x7fffffffu;
 }
-}   // namespace ns_hkHandle_unsigned_int_2147483647_hknpMotionIdBaseDiscriminant_isValid
 
 // @f4 0x1414d44f0
-namespace ns_hkHandle_unsigned_int_2147483647_hknpSolverIdDiscriminant_isValid {
 bool hkHandle_unsigned_int_2_hknpSolverIdDiscriminant_isValid(const uint32_t* self)
 {
     return *self != 0x7fffffffu;
 }
-}   // namespace ns_hkHandle_unsigned_int_2147483647_hknpSolverIdDiscriminant_isValid
 
 // @f4 0x1414d4500
-namespace ns_hknpConstraintManager_Iterator_isValid {
 bool hknpConstraintManager_Iterator_isValid(const void* self)
 {
     return *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(self) + 0xc) != 0x7fffffffu;
 }
-}   // namespace ns_hknpConstraintManager_Iterator_isValid
 
 // @f4 0x1414d4510
-namespace ns_hknpConstraint_isValid {
 bool hknpConstraint_isValid(const uint32_t* self)
 {
     return *self != 0x7fffffffu;
 }
-}   // namespace ns_hknpConstraint_isValid
 
 // @f4 0x1414d4520
-namespace ns_hkSignal2_MemberSlot_matchMethod_hknpWorldEx {
 int hkSignal2_MemberSlot_matchMethod_hknpWorldEx(void* a, void* b, int c)
 {
     if (c == 8)
@@ -22660,10 +22545,8 @@ int hkSignal2_MemberSlot_matchMethod_hknpWorldEx(void* a, void* b, int c)
     }
     return 0;
 }
-}   // namespace ns_hkSignal2_MemberSlot_matchMethod_hknpWorldEx
 
 // @f4 0x1414d4540
-namespace ns_hkSignal1_MemberSlot_matchMethod_hknpBodyQualityId {
 int hkSignal1_MemberSlot_matchMethod_hknpBodyQualityId(void* a, void* b, int c)
 {
     if (c == 8)
@@ -22676,10 +22559,8 @@ int hkSignal1_MemberSlot_matchMethod_hknpBodyQualityId(void* a, void* b, int c)
     }
     return 0;
 }
-}   // namespace ns_hkSignal1_MemberSlot_matchMethod_hknpBodyQualityId
 
 // @f4 0x1414d4560
-namespace ns_hkSignal1_MemberSlot_matchMethod_hknpMaterialId {
 int hkSignal1_MemberSlot_matchMethod_hknpMaterialId(void* a, void* b, int c)
 {
     if (c == 8)
@@ -22692,10 +22573,8 @@ int hkSignal1_MemberSlot_matchMethod_hknpMaterialId(void* a, void* b, int c)
     }
     return 0;
 }
-}   // namespace ns_hkSignal1_MemberSlot_matchMethod_hknpMaterialId
 
 // @f4 0x1414d4580
-namespace ns_hknpConstraintManager_Iterator_next {
 uint32_t hknpConstraintManager_Iterator_next(int64_t *self)
 {
   uint32_t value1;
@@ -22714,34 +22593,27 @@ uint32_t hknpConstraintManager_Iterator_next(int64_t *self)
   *(uint32_t *)((int64_t)self + 0xc) = 0x7fffffff;
   return value1;
 }
-}   // namespace ns_hknpConstraintManager_Iterator_next
 
 // @f4 0x1414d45d0
-namespace ns_hkFlags_hknpConstraint_FlagsEnum_unsigned_char_noneIsSet {
 // Whether none of the bits in a_mask are set in the flag byte, as a 32-bit 0 or 1.
 int hkFlags_hknpConstraint_FlagsEnum_unsigned_char_noneIsSet(const unsigned char* a_flags, unsigned char a_mask)
 {
 	return (*a_flags & a_mask) == 0;
 }
-}   // namespace ns_hkFlags_hknpConstraint_FlagsEnum_unsigned_char_noneIsSet
 
 // @f4 0x1414d45e0
-namespace ns_hkFlags_hknpBodyManager_ScheduledBodyFlagsEnum_unsigned_short_noneIsSet {
 // src: reasoned; 1 when none of the mask bits are set in the 16-bit value. Name unknown.
 int hkFlags_hknpBodyManager_ScheduledBodyFlagsEnum_unsigned_short_noneIsSet(const unsigned short* value, unsigned short mask)
 {
     return (*value & mask) == 0;
 }
-}   // namespace ns_hkFlags_hknpBodyManager_ScheduledBodyFlagsEnum_unsigned_short_noneIsSet
 
 // @f4 0x1414d45f0
-namespace ns_hkFlags_hknpConstraint_FlagsEnum_unsigned_char_orWith {
 // src: reasoned; adds a set of bits to a flag byte.
 void hkFlags_hknpConstraint_FlagsEnum_unsigned_char_orWith(uint8_t* flags, uint8_t bits)
 {
     *flags |= bits;
 }
-}   // namespace ns_hkFlags_hknpConstraint_FlagsEnum_unsigned_char_orWith
 
 // @f4 0x1414d4600
 namespace ns_hknpMotionManager_overrideCellIndexInternal {

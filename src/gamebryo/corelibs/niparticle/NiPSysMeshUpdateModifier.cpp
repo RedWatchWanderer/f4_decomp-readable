@@ -595,7 +595,6 @@ NiPSysMeshUpdateModifier* BuildMeshUpdateModifier(NiPSysMeshUpdateModifier* self
 }   // namespace ns_NiPSysMeshUpdateModifier_ctor
 
 // @f4 0x141c65e30
-namespace ns_CreateNS_NiPSysMeshUpdateModifier_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysMeshUpdateModifier_CreateObject();
 
@@ -604,7 +603,6 @@ void CreateNS_NiPSysMeshUpdateModifier_Create(void)
     NiPSysMeshUpdateModifier_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysMeshUpdateModifier_Create
 
 // @f4 0x141c65e40
 namespace ns_NiPSysMeshUpdateModifier_scalar_deleting_dtor {
@@ -847,7 +845,6 @@ Ptr* NiTArray_RemoveEnd_NiTNewInterface(Stack* self, Ptr* out, void* unused1, vo
 }   // namespace ns_NiTArray_RemoveEnd_NiTNewInterface
 
 // @f4 0x142af2c00
-namespace ns_init_NiPSysMeshUpdateModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysMeshUpdateModifier_ms_RTTI;
@@ -859,4 +856,3 @@ void init_NiPSysMeshUpdateModifier_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysMeshUpdateModifier_ms_RTTI, "NiPSysMeshUpdateModifier", &NiPSysModifier_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysMeshUpdateModifier_ms_RTTI

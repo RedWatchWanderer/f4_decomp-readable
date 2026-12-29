@@ -773,7 +773,6 @@ void* hkpWheelConstraintData_dtor(Object* apArg1)
 }   // namespace ns_hkpWheelConstraintData_dtor
 
 // @f4 0x14192e670
-namespace ns_hkpWheelConstraintData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -787,7 +786,6 @@ void hkpWheelConstraintData_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkpWheelConstraintData_operator_delete
 
 // @f4 0x14192e6c0
 namespace ns_hkpWheelConstraintData_scalar_deleting_dtor {

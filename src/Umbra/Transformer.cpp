@@ -73,7 +73,6 @@ UmbraTransformState* UmbraTransformState::Umbra_Transformer_ctor_ImpCameraTransf
 }   // namespace ns_Umbra_Transformer_ctor_ImpCameraTransform
 
 // @f4 0x1428a8720
-namespace ns_Umbra_Transformer_ctor {
 // src: PC_PDB_2019 0x1428a8720 (declaration types; members are read and written at byte offsets)
 
 void Umbra_Matrix4x4_ident(uint8_t*);
@@ -98,7 +97,6 @@ uint64_t Umbra_Transformer_ctor(uint64_t a0)
     *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x578) = (uint64_t)0;
     return a0;
 }
-}   // namespace ns_Umbra_Transformer_ctor
 
 // @f4 0x1428a9580
 namespace ns_Umbra_Transformer_operator_assign {
@@ -172,7 +170,6 @@ RenderStateBlock &RenderStateBlock::operator=(const RenderStateBlock &source) {
 }   // namespace ns_Umbra_Transformer_operator_assign
 
 // @f4 0x1428ac0d0
-namespace ns_Umbra_Transformer_computeActivePlaneSet {
 void Umbra_Transformer_computeActivePlaneSet_2(void* a, void* b, int mode, __m128 first, __m128 second);
 
 // Runs Umbra_Transformer_computeActivePlaneSet_2 in mode 0 with the two vectors.
@@ -180,7 +177,6 @@ void Umbra_Transformer_computeActivePlaneSet(void* a, void* b, __m128 first, __m
 {
     Umbra_Transformer_computeActivePlaneSet_2(a, b, 0, first, second);
 }
-}   // namespace ns_Umbra_Transformer_computeActivePlaneSet
 
 // @f4 0x1428ac850
 namespace ns_Umbra_Transformer_frustumTestBounds_ActivePlaneSet {
@@ -387,7 +383,6 @@ bool ImpShadowCuller::Umbra_Transformer_frustumTestBounds(__m128 lowArg, __m128 
 }   // namespace ns_Umbra_Transformer_frustumTestBounds
 
 // @f4 0x1428acef0
-namespace ns_Umbra_Transformer_frustumTestBoundsFully {
 void Umbra_Transformer_frustumTestBoundsFully_ActivePlaneSet(void* object, int index, __m128 a, __m128 b);
 
 // Forwards two vectors by value with index 0.
@@ -395,7 +390,6 @@ void Umbra_Transformer_frustumTestBoundsFully(void* object, const __m128& a, con
 {
     Umbra_Transformer_frustumTestBoundsFully_ActivePlaneSet(object, 0, a, b);
 }
-}   // namespace ns_Umbra_Transformer_frustumTestBoundsFully
 
 // @f4 0x1428aede0
 namespace ns_Umbra_Transformer_getThreadId {
@@ -408,11 +402,9 @@ int Umbra_Transformer_getThreadId(Obj* self) { return self->m_value; }
 }   // namespace ns_Umbra_Transformer_getThreadId
 
 // @f4 0x1428af050
-namespace ns_Umbra_Transformer_getWorldToClip {
 void* Umbra_Transformer_getWorldToClip(void* self) {
     return self;
 }
-}   // namespace ns_Umbra_Transformer_getWorldToClip
 
 // @f4 0x1428af070
 namespace ns_Umbra_Transformer_getXSplits {
@@ -732,7 +724,6 @@ FrustumPoint ViewFrustum::Umbra_Transformer_getFrustumCorner(int corner) const {
 }   // namespace ns_Umbra_Transformer_getFrustumCorner
 
 // @f4 0x1428fc860
-namespace ns_Umbra_Transformer_getNearPlaneQuad {
 uint64_t Umbra_Transformer_getFrustumCorner(uint64_t, uint64_t, uint64_t);
 
 uint64_t * Umbra_Transformer_getNearPlaneQuad(uint64_t argument1,uint64_t *argument2)
@@ -790,7 +781,6 @@ uint64_t * Umbra_Transformer_getNearPlaneQuad(uint64_t argument1,uint64_t *argum
   return argument2;
 
 }
-}   // namespace ns_Umbra_Transformer_getNearPlaneQuad
 
 // @f4 0x1428fc930
 namespace ns_Umbra_Transformer_init_ImpCameraTransform {
@@ -1215,14 +1205,12 @@ float Umbra_Transformer_getMinDeviceZ(const Transformer* transformer, const __m1
 }   // namespace ns_Umbra_Transformer_getMinDeviceZ
 
 // @f4 0x142914cb0
-namespace ns_Umbra_Transformer_frustumTestBoundsZeroPlane {
 // src: PC_PDB_2019 0x142914cb0 (declaration types; members are read and written at byte offsets)
 
 bool Umbra_Transformer_frustumTestBoundsZeroPlane(uint8_t* a0, uint8_t* a1, uint8_t* a2)
 {
     return ((uint32_t)_mm_movemask_ps(_mm_cmplt_ps(_mm_min_ps(_mm_min_ps(_mm_min_ps(_mm_min_ps(_mm_min_ps(_mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_shuffle_ps(_mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a2), *(__m128*)(a0 + 0x340)), _mm_andnot_ps(*(__m128*)(a0 + 0x340), *(__m128*)(a1))), *(__m128*)(a0 + 0x550)), _mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a2), *(__m128*)(a0 + 0x340)), _mm_andnot_ps(*(__m128*)(a0 + 0x340), *(__m128*)(a1))), *(__m128*)(a0 + 0x550)), 0x55), _mm_shuffle_ps(_mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a2), *(__m128*)(a0 + 0x340)), _mm_andnot_ps(*(__m128*)(a0 + 0x340), *(__m128*)(a1))), *(__m128*)(a0 + 0x550)), _mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a2), *(__m128*)(a0 + 0x340)), _mm_andnot_ps(*(__m128*)(a0 + 0x340), *(__m128*)(a1))), *(__m128*)(a0 + 0x550)), 0x0)), _mm_shuffle_ps(_mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a2), *(__m128*)(a0 + 0x340)), _mm_andnot_ps(*(__m128*)(a0 + 0x340), *(__m128*)(a1))), *(__m128*)(a0 + 0x550)), _mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a2), *(__m128*)(a0 + 0x340)), _mm_andnot_ps(*(__m128*)(a0 + 0x340), *(__m128*)(a1))), *(__m128*)(a0 + 0x550)), 0xaa)), _mm_shuffle_ps(_mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a2), *(__m128*)(a0 + 0x340)), _mm_andnot_ps(*(__m128*)(a0 + 0x340), *(__m128*)(a1))), *(__m128*)(a0 + 0x550)), _mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a2), *(__m128*)(a0 + 0x340)), _mm_andnot_ps(*(__m128*)(a0 + 0x340), *(__m128*)(a1))), *(__m128*)(a0 + 0x550)), 0xff)), _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_shuffle_ps(_mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x350), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x350), *(__m128*)(a1))), *(__m128*)(a0 + 0x1f0)), _mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x350), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x350), *(__m128*)(a1))), *(__m128*)(a0 + 0x1f0)), 0x55), _mm_shuffle_ps(_mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x350), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x350), *(__m128*)(a1))), *(__m128*)(a0 + 0x1f0)), _mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x350), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x350), *(__m128*)(a1))), *(__m128*)(a0 + 0x1f0)), 0x0)), _mm_shuffle_ps(_mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x350), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x350), *(__m128*)(a1))), *(__m128*)(a0 + 0x1f0)), _mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x350), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x350), *(__m128*)(a1))), *(__m128*)(a0 + 0x1f0)), 0xaa)), _mm_shuffle_ps(_mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x350), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x350), *(__m128*)(a1))), *(__m128*)(a0 + 0x1f0)), _mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x350), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x350), *(__m128*)(a1))), *(__m128*)(a0 + 0x1f0)), 0xff))), _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_shuffle_ps(_mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x360), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x360), *(__m128*)(a1))), *(__m128*)(a0 + 0x200)), _mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x360), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x360), *(__m128*)(a1))), *(__m128*)(a0 + 0x200)), 0x55), _mm_shuffle_ps(_mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x360), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x360), *(__m128*)(a1))), *(__m128*)(a0 + 0x200)), _mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x360), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x360), *(__m128*)(a1))), *(__m128*)(a0 + 0x200)), 0x0)), _mm_shuffle_ps(_mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x360), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x360), *(__m128*)(a1))), *(__m128*)(a0 + 0x200)), _mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x360), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x360), *(__m128*)(a1))), *(__m128*)(a0 + 0x200)), 0xaa)), _mm_shuffle_ps(_mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x360), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x360), *(__m128*)(a1))), *(__m128*)(a0 + 0x200)), _mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x360), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x360), *(__m128*)(a1))), *(__m128*)(a0 + 0x200)), 0xff))), _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_shuffle_ps(_mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x370), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x370), *(__m128*)(a1))), *(__m128*)(a0 + 0x210)), _mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x370), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x370), *(__m128*)(a1))), *(__m128*)(a0 + 0x210)), 0x55), _mm_shuffle_ps(_mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x370), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x370), *(__m128*)(a1))), *(__m128*)(a0 + 0x210)), _mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x370), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x370), *(__m128*)(a1))), *(__m128*)(a0 + 0x210)), 0x0)), _mm_shuffle_ps(_mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x370), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x370), *(__m128*)(a1))), *(__m128*)(a0 + 0x210)), _mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x370), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x370), *(__m128*)(a1))), *(__m128*)(a0 + 0x210)), 0xaa)), _mm_shuffle_ps(_mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x370), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x370), *(__m128*)(a1))), *(__m128*)(a0 + 0x210)), _mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x370), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x370), *(__m128*)(a1))), *(__m128*)(a0 + 0x210)), 0xff))), _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_shuffle_ps(_mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x380), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x380), *(__m128*)(a1))), *(__m128*)(a0 + 0x220)), _mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x380), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x380), *(__m128*)(a1))), *(__m128*)(a0 + 0x220)), 0x55), _mm_shuffle_ps(_mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x380), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x380), *(__m128*)(a1))), *(__m128*)(a0 + 0x220)), _mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x380), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x380), *(__m128*)(a1))), *(__m128*)(a0 + 0x220)), 0x0)), _mm_shuffle_ps(_mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x380), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x380), *(__m128*)(a1))), *(__m128*)(a0 + 0x220)), _mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x380), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x380), *(__m128*)(a1))), *(__m128*)(a0 + 0x220)), 0xaa)), _mm_shuffle_ps(_mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x380), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x380), *(__m128*)(a1))), *(__m128*)(a0 + 0x220)), _mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x380), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x380), *(__m128*)(a1))), *(__m128*)(a0 + 0x220)), 0xff))), _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_shuffle_ps(_mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x390), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x390), *(__m128*)(a1))), *(__m128*)(a0 + 0x230)), _mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x390), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x390), *(__m128*)(a1))), *(__m128*)(a0 + 0x230)), 0x55), _mm_shuffle_ps(_mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x390), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x390), *(__m128*)(a1))), *(__m128*)(a0 + 0x230)), _mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x390), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x390), *(__m128*)(a1))), *(__m128*)(a0 + 0x230)), 0x0)), _mm_shuffle_ps(_mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x390), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x390), *(__m128*)(a1))), *(__m128*)(a0 + 0x230)), _mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x390), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x390), *(__m128*)(a1))), *(__m128*)(a0 + 0x230)), 0xaa)), _mm_shuffle_ps(_mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x390), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x390), *(__m128*)(a1))), *(__m128*)(a0 + 0x230)), _mm_mul_ps(_mm_or_ps(_mm_and_ps(*(__m128*)(a0 + 0x390), *(__m128*)(a2)), _mm_andnot_ps(*(__m128*)(a0 + 0x390), *(__m128*)(a1))), *(__m128*)(a0 + 0x230)), 0xff))), _mm_setzero_ps())) == 0);
 }
-}   // namespace ns_Umbra_Transformer_frustumTestBoundsZeroPlane
 
 // @f4 0x142916e70
 namespace ns_Umbra_Transformer_transformPortal {

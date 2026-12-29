@@ -28,7 +28,6 @@ void hkStopwatch_getTicksPerSecond(void)
 }   // namespace ns_hkStopwatch_getTicksPerSecond
 
 // @f4 0x141a77310
-namespace ns_hkStopwatch_secondsFromTicks {
 extern void hkStopwatch_divide64(uint64_t, uint64_t);
 extern uint64_t hkSystemClock_getTicksPerSecond(void);
 
@@ -40,7 +39,6 @@ void hkStopwatch_secondsFromTicks(uint64_t ticks)
   hkStopwatch_divide64((uint64_t)(ticks), (uint64_t)(ticksPerSecond));
   return;
 }
-}   // namespace ns_hkStopwatch_secondsFromTicks
 
 // @f4 0x141a77340
 namespace ns_hkStopwatch_divide64 {

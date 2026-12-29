@@ -1164,14 +1164,12 @@ void PipboyPrimitiveThrottledValueBool::PipboyPrimitiveThrottledValue_bool_Updat
 }   // namespace ns_PipboyPrimitiveThrottledValue_bool_Update
 
 // @f4 0x140c30970
-namespace ns_std_Func_impl_Do_call_lambda_b1f3e94a {
 extern float real_40a00000;
 
 bool std_Func_impl_Do_call_lambda_b1f3e94a(void* object, const float& firstValue, const float& secondValue)
 {
     return fabsf(secondValue - firstValue) > real_40a00000;
 }
-}   // namespace ns_std_Func_impl_Do_call_lambda_b1f3e94a
 
 // @f4 0x140c30990
 namespace ns_std_Func_impl_Do_call_lambda_c0f98d04 {
@@ -1193,21 +1191,17 @@ bool ThresholdLambda::std_Func_impl_Do_call_lambda_c0f98d04(const float& a_first
 }   // namespace ns_std_Func_impl_Do_call_lambda_c0f98d04
 
 // @f4 0x140c309b0
-namespace ns_std_Func_impl_Do_call_lambda_d254e71f {
 extern float real_41700000;
 
 bool std_Func_impl_Do_call_lambda_d254e71f(void* object, const float& firstValue, const float& secondValue)
 {
     return fabsf(secondValue - firstValue) > real_41700000;
 }
-}   // namespace ns_std_Func_impl_Do_call_lambda_d254e71f
 
 // @f4 0x140c309d0
-namespace ns_std_Func_impl_Do_call_lambda_ed11d247 {
 extern float real_43160000;
 
 bool std_Func_impl_Do_call_lambda_ed11d247(void* object, const float& firstValue, const float& secondValue)
 {
     return fabsf(secondValue - firstValue) > real_43160000;
 }
-}   // namespace ns_std_Func_impl_Do_call_lambda_ed11d247

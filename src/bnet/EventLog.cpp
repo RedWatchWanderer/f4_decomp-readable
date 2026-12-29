@@ -11,7 +11,6 @@
 #include "shared/CbBase.h"
 
 // @f4 0x142607670
-namespace ns_bnet_EventLog_BnetEnvironmentEnumToString {
 // Returns the short name of a Bethesda.net environment ("dev", "test", "int", "lt", "lt2", "cert", "stg", "prod");
 // an empty string for anything else.
 
@@ -39,7 +38,6 @@ const char* bnet_EventLog_BnetEnvironmentEnumToString(uint8_t a_environment)
 	}
 	return "";
 }
-}   // namespace ns_bnet_EventLog_BnetEnvironmentEnumToString
 
 // @f4 0x142607700
 namespace ns_bnet_EventLog_DoLogEvent {
@@ -63,7 +61,6 @@ __int64 bnet_EventLog_DoLogEvent(__int64 a0, __int64 a1, __int64 a2, __int64 a3,
 }   // namespace ns_bnet_EventLog_DoLogEvent
 
 // @f4 0x142607980
-namespace ns_bnet_EventLog_EventTypeEnumToLoggingString {
 extern const char str_empty[];
 
 const char* bnet_EventLog_EventTypeEnumToLoggingString(uint64_t index)
@@ -84,7 +81,6 @@ const char* bnet_EventLog_EventTypeEnumToLoggingString(uint64_t index)
         return str_empty;
     }
 }
-}   // namespace ns_bnet_EventLog_EventTypeEnumToLoggingString
 
 // @f4 0x1426079d0
 namespace ns_bnet_EventLog_GetBILoggingPlatform {
@@ -557,7 +553,6 @@ LogEntry bnet_EventLog_LogUserEvent(void* context, bool flag, void* data)
 }   // namespace ns_bnet_EventLog_LogUserEvent
 
 // @f4 0x14260c900
-namespace ns_bnet_EventLog_CollectErrorRequest_scalar_deleting_dtor {
 void bnet_EventLog_CollectErrorRequest_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -570,10 +565,8 @@ void* bnet_EventLog_CollectErrorRequest_scalar_deleting_dtor(void* apArg1, int a
     }
     return apArg1;
 }
-}   // namespace ns_bnet_EventLog_CollectErrorRequest_scalar_deleting_dtor
 
 // @f4 0x14260c930
-namespace ns_bnet_EventLog_CollectLogBatchRequest_scalar_deleting_dtor {
 void bnet_EventLog_CollectLogRequest_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -586,10 +579,8 @@ void* bnet_EventLog_CollectLogBatchRequest_scalar_deleting_dtor(void* apArg1, in
     }
     return apArg1;
 }
-}   // namespace ns_bnet_EventLog_CollectLogBatchRequest_scalar_deleting_dtor
 
 // @f4 0x14260c960
-namespace ns_bnet_EventLog_CollectLogRequest_scalar_deleting_dtor {
 void bnet_EventLog_CollectLogRequest_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -602,7 +593,6 @@ void* bnet_EventLog_CollectLogRequest_scalar_deleting_dtor(void* apArg1, int apA
     }
     return apArg1;
 }
-}   // namespace ns_bnet_EventLog_CollectLogRequest_scalar_deleting_dtor
 
 // @f4 0x14260e330
 namespace ns_bnet_EventLog_DoCollectErrorData {
@@ -941,7 +931,6 @@ AsyncOperationProxy SubmitLogBatch(unsigned count, const BatchRange& range, void
 }   // namespace ns_bnet_EventLog_DoCollectLogDataBatch
 
 // @f4 0x142677000
-namespace ns_bnet_EventLog_LogEventRequest_scalar_deleting_dtor {
 void bnet_EventLog_LogEventRequest_dtor(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
@@ -954,7 +943,6 @@ void* bnet_EventLog_LogEventRequest_scalar_deleting_dtor(void* apArg1, int apArg
     }
     return apArg1;
 }
-}   // namespace ns_bnet_EventLog_LogEventRequest_scalar_deleting_dtor
 
 // @f4 0x142677110
 namespace ns_bnet_EventLog_BuildUrl {

@@ -638,7 +638,6 @@ long DirectX::GenerateMipMaps3D(const Image* baseImages, unsigned __int64 depth,
 #pragma pop_macro("HRESULT_FROM_WIN32_ERROR_NOT_SUPPORTED")
 
 // @f4 0x141d51ed0
-namespace ns_DirectX_CalculateMipLevels {
 bool DirectX_CalculateMipLevels(uint64_t width, uint64_t height, uint64_t* out)
 {
     uint64_t n = *out;
@@ -667,10 +666,8 @@ bool DirectX_CalculateMipLevels(uint64_t width, uint64_t height, uint64_t* out)
     }
     return true;
 }
-}   // namespace ns_DirectX_CalculateMipLevels
 
 // @f4 0x141d51f40
-namespace ns_DirectX_CountMips3D {
 // src: DirectXTex (MIT License, Microsoft Corporation), _CountMips3D in
 // DirectXTexMipmaps.cpp: number of mip levels down to 1x1x1.
 
@@ -694,7 +691,6 @@ size_t DirectX_CountMips3D(size_t width, size_t height, size_t depth)
 
     return mipLevels;
 }
-}   // namespace ns_DirectX_CountMips3D
 
 // @f4 0x141d51f80
 namespace ns_DirectX_CalculateMipLevels3D {
@@ -1982,12 +1978,10 @@ bool std_vector_DirectX_Image_std_allocator_DirectX_Image_Inside(const Range* ra
 }   // namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Inside
 
 // @f4 0x141d53ea0
-namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Orphan_range {
 // Does nothing (an empty override or callback).
 void std_vector_DirectX_Image_std_allocator_DirectX_Image_Orphan_range()
 {
 }
-}   // namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Orphan_range
 
 // @f4 0x141d53eb0
 namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Reallocate {
@@ -2131,7 +2125,6 @@ extern "C" void std_vector_DirectX_Image_std_allocator_DirectX_Image_Tidy(Contai
 }   // namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Tidy
 
 // @f4 0x141d54160
-namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Xlen {
 // std_vector_DirectX_Image_std_allocator_DirectX_Image_Xlen: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -2139,7 +2132,6 @@ void std_vector_DirectX_Image_std_allocator_DirectX_Image_Xlen()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Xlen
 
 // @f4 0x141d54180
 namespace ns_std_Wrap_alloc_std_allocator_DirectX_Image_allocate {
@@ -2232,7 +2224,6 @@ Item* Allocator::std_allocator_DirectX_Image_allocate(size_t a_count)
 }   // namespace ns_std_allocator_DirectX_Image_allocate
 
 // @f4 0x141d54290
-namespace ns_std_Wrap_alloc_std_allocator_DirectX_Image_deallocate {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2248,10 +2239,8 @@ void std_Wrap_alloc_std_allocator_DirectX_Image_deallocate(void*, void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_std_Wrap_alloc_std_allocator_DirectX_Image_deallocate
 
 // @f4 0x141d542d0
-namespace ns_std_allocator_DirectX_Image_deallocate {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2267,7 +2256,6 @@ void std_allocator_DirectX_Image_deallocate(void*, void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_std_allocator_DirectX_Image_deallocate
 
 // @f4 0x141d54350
 namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_push_back {

@@ -138,7 +138,6 @@ void InitINISetting_fMaxTimeBlockedByActors_Pathfinding()
 }   // namespace ns_init_fMaxTimeBlockedByActorsSC
 
 // @f4 0x142b3dcd0
-namespace ns_init_fMaxTimeSizeAvoidNodeSC {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -156,7 +155,6 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_fMaxTimeSizeAvoidNodeSC);
 }
-}   // namespace ns_init_fMaxTimeSizeAvoidNodeSC
 
 // @f4 0x142b3dd40
 namespace ns_init_fMinAvoidanceRadiusSC {

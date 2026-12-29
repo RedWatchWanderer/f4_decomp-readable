@@ -7,14 +7,11 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141de3dd0
-namespace ns_cleanupLoadedObjecthknpConvexPolytopeShapeFace {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthknpConvexPolytopeShapeFace() {
 }
-}   // namespace ns_cleanupLoadedObjecthknpConvexPolytopeShapeFace
 
 // @f4 0x141de3de0
-namespace ns_finishLoadedObjecthknpConvexPolytopeShape {
 void hknpConvexPolytopeShape_ctor(void* object);
 
 void finishLoadedObjecthknpConvexPolytopeShape(void* object)
@@ -22,7 +19,6 @@ void finishLoadedObjecthknpConvexPolytopeShape(void* object)
     if (object != 0)
         hknpConvexPolytopeShape_ctor(object);
 }
-}   // namespace ns_finishLoadedObjecthknpConvexPolytopeShape
 
 // @f4 0x141de3e00
 namespace ns_cleanupLoadedObjecthknpConvexPolytopeShape {
@@ -73,7 +69,6 @@ void* getVtablehknpConvexPolytopeShape()
 }   // namespace ns_getVtablehknpConvexPolytopeShape
 
 // @f4 0x142afc520
-namespace ns_init_hknpConvexPolytopeShapeClass {
 extern unsigned char hknpConvexPolytopeShape_Members[];
 extern unsigned char hknpConvexPolytopeShapeClass[];
 extern unsigned char hknpConvexShapeClass[];
@@ -84,10 +79,8 @@ void init_hknpConvexPolytopeShapeClass()
 {
     hkClass_ctor(hknpConvexPolytopeShapeClass, "hknpConvexPolytopeShape", hknpConvexShapeClass, 80, 0, 0, 0, 0, hknpConvexPolytopeShape_Members, 3, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hknpConvexPolytopeShapeClass
 
 // @f4 0x142afc590
-namespace ns_init_hknpConvexPolytopeShapeFaceClass {
 extern unsigned char hknpConvexPolytopeShape_FaceClass_Members[];
 extern unsigned char hknpConvexPolytopeShapeFaceClass[];
 
@@ -97,10 +90,8 @@ void init_hknpConvexPolytopeShapeFaceClass()
 {
     hkClass_ctor(hknpConvexPolytopeShapeFaceClass, "hknpConvexPolytopeShapeFace", 0, 4, 0, 0, 0, 0, hknpConvexPolytopeShape_FaceClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpConvexPolytopeShapeFaceClass
 
 // @f4 0x142afc5f0
-namespace ns_init_hknpConvexPolytopeShapeTypeInfo {
 extern const void* hknpConvexPolytopeShapeTypeInfo;
 extern const void* hknpConvexPolytopeShapeTypeInfo_m_scopedName;
 extern void (*hknpConvexPolytopeShapeTypeInfo_m_finishLoadedObjectFunction)();
@@ -123,4 +114,3 @@ void init_hknpConvexPolytopeShapeTypeInfo()
 	hknpConvexPolytopeShapeTypeInfo_m_vtable = pResult;
 	hknpConvexPolytopeShapeTypeInfo_m_size = 0x50;
 }
-}   // namespace ns_init_hknpConvexPolytopeShapeTypeInfo

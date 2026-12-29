@@ -45,14 +45,12 @@ void cleanupLoadedObjecthkbStateChooserWrapper(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkbStateChooserWrapper
 
 // @f4 0x141ddf8e0
-namespace ns_getVtablehkbStateChooserWrapper {
 extern unsigned char hkbStateChooserWrapper_vftable[];
 
 void* getVtablehkbStateChooserWrapper()
 {
     return hkbStateChooserWrapper_vftable;
 }
-}   // namespace ns_getVtablehkbStateChooserWrapper
 
 // @f4 0x141ddf8f0
 namespace ns_hkbCustomIdSelector_ctor {
@@ -168,7 +166,6 @@ void hkbCustomIdSelector_operator_delete(GameObject* object, uint64_t index)
 }   // namespace ns_hkbCustomIdSelector_operator_delete
 
 // @f4 0x141ddf9f0
-namespace ns_hkbStateChooserWrapper_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -182,7 +179,6 @@ void hkbStateChooserWrapper_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbStateChooserWrapper_operator_delete
 
 // @f4 0x141ddfa40
 namespace ns_hkbCustomIdSelector_scalar_deleting_dtor {
@@ -302,7 +298,6 @@ void init_hkbStateChooserClass()
 }   // namespace ns_init_hkbStateChooserClass
 
 // @f4 0x142af9820
-namespace ns_init_hkbStateChooserWrapperClass {
 extern unsigned char hkbStateChooserWrapper_Members[];
 extern unsigned char hkbCustomIdSelectorClass[];
 extern unsigned char hkbStateChooserWrapperClass[];
@@ -313,7 +308,6 @@ void init_hkbStateChooserWrapperClass()
 {
     hkClass_ctor(hkbStateChooserWrapperClass, "hkbStateChooserWrapper", hkbCustomIdSelectorClass, 24, 0, 0, 0, 0, hkbStateChooserWrapper_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbStateChooserWrapperClass
 
 // @f4 0x142af9890
 namespace ns_init_hkbStateChooserWrapperTypeInfo {

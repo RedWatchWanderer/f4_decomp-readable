@@ -7033,7 +7033,6 @@ void init_Movement_Constants_fSmallAngleS_HUDDataModel()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_HUDDataModel
 
 // @f4 0x142a7fb60
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDDataModel {
 extern float DEG_1_HUDDataModel;
 extern float fSmallAngleSpeedS_HUDDataModel;
 
@@ -7041,7 +7040,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_HUDDataModel()
 {
     fSmallAngleSpeedS_HUDDataModel = DEG_1_HUDDataModel;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDDataModel
 
 // @f4 0x142a7fc40
 namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDDataModel {

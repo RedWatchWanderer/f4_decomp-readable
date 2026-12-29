@@ -2287,14 +2287,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScenePhase
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScenePhase
 
 // @f4 0x1429d5490
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScenePhase {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScenePhase;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScenePhase(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScenePhase);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScenePhase
 
 // @f4 0x1429d54a0
 namespace ns_init_ScenePhaseResultsCallBack_sCallbackTypeC {

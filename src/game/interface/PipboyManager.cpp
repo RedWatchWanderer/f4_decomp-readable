@@ -2588,7 +2588,6 @@ void PipboyManager::EnablePipboyShader() // src: PC_PDB_2019 0x140c21240
 }   // namespace ns_PipboyManager_EnablePipboyShader
 
 // @f4 0x140c21420
-namespace ns_PipboyManager_DisablePipboyShader {
 char* InterfaceStrings_QPipboyMenu();
 char* Interface3D_Renderer_GetByName(char*);
 void Interface3D_Renderer_Disable(char*);
@@ -2625,7 +2624,6 @@ void PipboyManager_DisablePipboyShader(char* self)
         PowerArmorGeometry_HidePipboyPAGeometry(value12);
     }
 }
-}   // namespace ns_PipboyManager_DisablePipboyShader
 
 // @f4 0x140c214c0
 namespace ns_PipboyManager_ProcessLoweringReason {
@@ -3386,7 +3384,6 @@ bool PipboyManager_lambda_7749fcd0_operator_call(void* context, ManagedObject* c
 }   // namespace ns_PipboyManager_lambda_7749fcd0_operator_call
 
 // @f4 0x140c21f00
-namespace ns_PipboyManager_lambda_7749fcd0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3403,7 +3400,6 @@ bool PipboyManager_lambda_7749fcd0_helper_func_cdecl(ManagedObject* const& objec
     }
     return true;
 }
-}   // namespace ns_PipboyManager_lambda_7749fcd0_helper_func_cdecl
 
 // @f4 0x140c21f80
 namespace ns_PipboyManager_lambda_89e3078b_operator_call {
@@ -4373,7 +4369,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyManage
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyManager
 
 // @f4 0x142a8fe00
-namespace ns_init_DEG_15_PipboyManager {
 extern float DEG_1_PipboyManager;
 extern float DEG_15_PipboyManager;
 
@@ -4382,7 +4377,6 @@ void init_DEG_15_PipboyManager()
 {
     DEG_15_PipboyManager = DEG_1_PipboyManager * 15.0f;
 }
-}   // namespace ns_init_DEG_15_PipboyManager
 
 // @f4 0x142a8fe20
 namespace ns_init_DEG_1_PipboyManager {
@@ -4593,7 +4587,6 @@ void InitializeFPipboyInputXFixedString()
 }   // namespace ns_init_strPipboyInputX
 
 // @f4 0x142a91020
-namespace ns_init_strPipboyInputXScaled {
 class BSFixedString;
 
 extern BSFixedString strPipboyInputXScaled;
@@ -4607,7 +4600,6 @@ void InitializeFPipboyInputXScaledFixedString()
     BSFixedString_ctor_char(&strPipboyInputXScaled, "fPipboyInputXScaled");
     atexit_atonexit(atexit_strPipboyInputXScaled);
 }
-}   // namespace ns_init_strPipboyInputXScaled
 
 // @f4 0x142a91050
 namespace ns_init_strPipboyInputY {
@@ -4800,14 +4792,12 @@ void atexit_standardScreenGeomName() { BSFixedString_dtor(&standardScreenGeomNam
 }   // namespace ns_atexit_standardScreenGeomName
 
 // @f4 0x142bd3540
-namespace ns_atexit_stealthScreenGeomName {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char stealthScreenGeomName;
 void BSFixedString_dtor(void *object);
 
 void atexit_stealthScreenGeomName() { BSFixedString_dtor(&stealthScreenGeomName); }
-}   // namespace ns_atexit_stealthScreenGeomName
 
 // @f4 0x142bd3550
 namespace ns_atexit_strForceClose {

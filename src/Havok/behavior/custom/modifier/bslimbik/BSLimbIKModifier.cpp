@@ -60,7 +60,6 @@ __m128 hkMath_quadAsin_BSLimbIKModifier(const __m128* input) {
 }   // namespace ns_hkMath_quadAsin_BSLimbIKModifier
 
 // @f4 0x141f6a9d0
-namespace ns_hkMath_quadAcos_BSLimbIKModifier {
 extern const __m128 hkMath_hkSse_floatOne;
 extern const __m128 hkMath_hkSse_signMask;
 extern const __m128 coeff4_BSLimbIKModifier;
@@ -93,7 +92,6 @@ __m128 hkMath_quadAcos_BSLimbIKModifier(__m128 value)
     __m128 selected = _mm_or_ps(_mm_andnot_ps(isSmall, folded), _mm_and_ps(isSmall, magnitude));
     return _mm_sub_ps(hkMath_hkSse_piOver2, _mm_xor_ps(selected, sign));
 }
-}   // namespace ns_hkMath_quadAcos_BSLimbIKModifier
 
 // @f4 0x141f6aaf0
 namespace ns_hkMath_acos_BSLimbIKModifier {

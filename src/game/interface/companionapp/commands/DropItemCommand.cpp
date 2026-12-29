@@ -313,7 +313,6 @@ bool DropItemCommand_lambda_fc25a7d9_operator_call(const RegistryKey* key, Regis
 }   // namespace ns_DropItemCommand_lambda_fc25a7d9_operator_call
 
 // @f4 0x1409f82e0
-namespace ns_DropItemCommand_lambda_2a03b3ae_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -323,7 +322,6 @@ bool DropItemCommand_lambda_2a03b3ae_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_DropItemCommand_lambda_2a03b3ae_operator_call
 
 // @f4 0x1409f8300
 namespace ns_DropItemCommand_lambda_2a03b3ae_helper_func_cdecl {
@@ -489,7 +487,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DropIt
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DropItemCommand
 
 // @f4 0x142a75dc0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DropItemCommand {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -497,7 +494,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
 {
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DropItemCommand
 
 // @f4 0x142a75dd0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_DropItemCommand {
@@ -538,7 +534,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DropItemComman
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DropItemCommand
 
 // @f4 0x142a75e40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DropItemCommand {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DropItemCommand;
 
@@ -546,7 +541,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DropItemCommand()
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DropItemCommand);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DropItemCommand
 
 // @f4 0x142a75e50
 namespace ns_init_DEG_15_DropItemCommand {
@@ -583,7 +577,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DropItemCommand()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DropItemCommand
 
 // @f4 0x142a75ea0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_DropItemCommand {
 extern float fHk2BSScaleSC_DropItemCommand;
 extern float fBS2HkScaleSC_DropItemCommand;
 
@@ -592,7 +585,6 @@ float init_bhkConvert_fBS2HkScaleSC_DropItemCommand()
     fBS2HkScaleSC_DropItemCommand = 1.0f / fHk2BSScaleSC_DropItemCommand;
     return 1.0f / fHk2BSScaleSC_DropItemCommand;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DropItemCommand
 
 // @f4 0x142a75ec0
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DropItemCommand {
@@ -628,7 +620,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_DropItemCommand()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DropItemCommand
 
 // @f4 0x142a75f20
-namespace ns_init_bhkConvert_vBS2HkScaleSC_DropItemCommand {
 extern float fBS2HkScaleSC_DropItemCommand;
 extern float vBS2HkScaleSC_DropItemCommand;
 extern float vBS2HkScaleSC_m128_f32_1_DropItemCommand;
@@ -640,7 +631,6 @@ void init_bhkConvert_vBS2HkScaleSC_DropItemCommand()
 	vBS2HkScaleSC_m128_f32_1_DropItemCommand = fBS2HkScaleSC_DropItemCommand;
 	vBS2HkScaleSC_m128_f32_2_DropItemCommand = fBS2HkScaleSC_DropItemCommand;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_DropItemCommand
 
 // @f4 0x142a75f50
 namespace ns_init_bhkConvert_vHk2BSScaleSC_DropItemCommand {
@@ -685,13 +675,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DropItemCom
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DropItemCommand
 
 // @f4 0x142bc72f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DropItemCommand {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DropItemCommand()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DropItemCommand
 
 // @f4 0x142bc7300
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DropItemCommand {

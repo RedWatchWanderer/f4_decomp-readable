@@ -486,8 +486,6 @@ SettingT<INISettingCollection> bFacegenDisableMorphs("bFacegenDisableMorphs:Gene
 }   // namespace ns_init_bFacegenDisableMorphs
 
 // @f4 0x142bb7520
-namespace ns_atexit_bFacegenDisableMorphs {
 // src: PC_PDB_2019 0x142a54200: bFacegenDisableMorphs. One definition, two functions: its dynamic initializer 0x142a54200 and its atexit
 // destructor 0x142bb7520.
 SettingT<INISettingCollection> bFacegenDisableMorphs("bFacegenDisableMorphs:General", false);
-}   // namespace ns_atexit_bFacegenDisableMorphs

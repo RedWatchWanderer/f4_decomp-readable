@@ -196,10 +196,8 @@ void Object::Scaleform_DelegatedFile_BytesAvailable()
 }   // namespace ns_Scaleform_DelegatedFile_BytesAvailable
 
 // @f4 0x14235e9f0
-namespace ns_Scaleform_UnopenedFile_BytesAvailable {
 // Returns zero.
 int Scaleform_UnopenedFile_BytesAvailable() { return 0; }
-}   // namespace ns_Scaleform_UnopenedFile_BytesAvailable
 
 // @f4 0x14235ea00
 namespace ns_Scaleform_DelegatedFile_ChangeSize {
@@ -232,13 +230,11 @@ void Scaleform_DelegatedFile_ChangeSize(Obj* self) { self->m_obj->target(); }
 }   // namespace ns_Scaleform_DelegatedFile_ChangeSize
 
 // @f4 0x14235ea10
-namespace ns_Scaleform_UnopenedFile_ChangeSize {
 // Always false (a trivial override).
 bool Scaleform_UnopenedFile_ChangeSize()
 {
     return false;
 }
-}   // namespace ns_Scaleform_UnopenedFile_ChangeSize
 
 // @f4 0x14235ea20
 namespace ns_Scaleform_DelegatedFile_Close {
@@ -396,22 +392,18 @@ namespace Scaleform
 }   // namespace ns_Scaleform_SysFile_Close
 
 // @f4 0x14235eac0
-namespace ns_Scaleform_UnopenedFile_Close {
 // Always false (a trivial override).
 bool Scaleform_UnopenedFile_Close()
 {
     return false;
 }
-}   // namespace ns_Scaleform_UnopenedFile_Close
 
 // @f4 0x14235ead0
-namespace ns_Scaleform_UnopenedFile_CloseCancel {
 // Always false (a trivial override).
 bool Scaleform_UnopenedFile_CloseCancel()
 {
     return false;
 }
-}   // namespace ns_Scaleform_UnopenedFile_CloseCancel
 
 // @f4 0x14235eae0
 namespace ns_Scaleform_DelegatedFile_CopyFromStream {
@@ -445,12 +437,10 @@ void Scaleform_DelegatedFile_CopyFromStream(Obj* self) { self->m_obj->target(); 
 }   // namespace ns_Scaleform_DelegatedFile_CopyFromStream
 
 // @f4 0x14235eaf0
-namespace ns_Scaleform_UnopenedFile_CopyFromStream {
 int Scaleform_UnopenedFile_CopyFromStream()
 {
     return -1;
 }
-}   // namespace ns_Scaleform_UnopenedFile_CopyFromStream
 
 // @f4 0x14235eb00
 namespace ns_Scaleform_DelegatedFile_Flush {
@@ -489,13 +479,11 @@ void Object::Scaleform_DelegatedFile_Flush()
 }   // namespace ns_Scaleform_DelegatedFile_Flush
 
 // @f4 0x14235eb10
-namespace ns_Scaleform_UnopenedFile_Flush {
 // Always false (a trivial override).
 bool Scaleform_UnopenedFile_Flush()
 {
     return false;
 }
-}   // namespace ns_Scaleform_UnopenedFile_Flush
 
 // @f4 0x14235eb20
 namespace ns_Scaleform_DelegatedFile_GetErrorCode {
@@ -559,13 +547,11 @@ uint32_t Scaleform_SysFile_GetErrorCode(Container* container)
 }   // namespace ns_Scaleform_SysFile_GetErrorCode
 
 // @f4 0x14235eb50
-namespace ns_Scaleform_UnopenedFile_GetErrorCode {
 // Returns the fixed value 0x1001; what the value means is not known yet.
 int Scaleform_UnopenedFile_GetErrorCode()
 {
     return 0x1001;
 }
-}   // namespace ns_Scaleform_UnopenedFile_GetErrorCode
 
 // @f4 0x14235eb60
 namespace ns_Scaleform_DelegatedFile_GetFilePath {
@@ -592,16 +578,12 @@ void Object::Scaleform_DelegatedFile_GetFilePath()
 }   // namespace ns_Scaleform_DelegatedFile_GetFilePath
 
 // @f4 0x14235eb70
-namespace ns_Scaleform_UnopenedFile_GetFilePath {
 // Returns zero.
 int Scaleform_UnopenedFile_GetFilePath() { return 0; }
-}   // namespace ns_Scaleform_UnopenedFile_GetFilePath
 
 // @f4 0x14235eb80
-namespace ns_Scaleform_UnopenedFile_GetLength {
 // Returns zero.
 int Scaleform_UnopenedFile_GetLength() { return 0; }
-}   // namespace ns_Scaleform_UnopenedFile_GetLength
 
 // @f4 0x14235eb90
 namespace ns_Scaleform_DelegatedFile_IsValid {
@@ -652,13 +634,11 @@ bool Owner::Scaleform_SysFile_IsValid() const
 }   // namespace ns_Scaleform_SysFile_IsValid
 
 // @f4 0x14235ebf0
-namespace ns_Scaleform_UnopenedFile_IsValid {
 // Always false (a trivial override).
 bool Scaleform_UnopenedFile_IsValid()
 {
     return false;
 }
-}   // namespace ns_Scaleform_UnopenedFile_IsValid
 
 // @f4 0x14235ec00
 namespace ns_Scaleform_DelegatedFile_IsWritable {
@@ -687,19 +667,15 @@ void Object::Scaleform_DelegatedFile_IsWritable()
 }   // namespace ns_Scaleform_DelegatedFile_IsWritable
 
 // @f4 0x14235ec10
-namespace ns_Scaleform_UnopenedFile_IsWritable {
 // Always false (a trivial override).
 bool Scaleform_UnopenedFile_IsWritable()
 {
     return false;
 }
-}   // namespace ns_Scaleform_UnopenedFile_IsWritable
 
 // @f4 0x14235ec20
-namespace ns_Scaleform_UnopenedFile_LGetLength {
 // Returns zero.
 int Scaleform_UnopenedFile_LGetLength() { return 0; }
-}   // namespace ns_Scaleform_UnopenedFile_LGetLength
 
 // @f4 0x14235ec30
 namespace ns_Scaleform_DelegatedFile_LSeek {
@@ -740,13 +716,11 @@ void Object::Scaleform_DelegatedFile_LSeek()
 }   // namespace ns_Scaleform_DelegatedFile_LSeek
 
 // @f4 0x14235ec40
-namespace ns_Scaleform_UnopenedFile_LSeek {
 // Returns the not-found marker used by the lookups of this file.
 int64_t Scaleform_UnopenedFile_LSeek(void)
 {
     return -1;
 }
-}   // namespace ns_Scaleform_UnopenedFile_LSeek
 
 // @f4 0x14235ec50
 namespace ns_Scaleform_DelegatedFile_LTell {
@@ -777,10 +751,8 @@ void Object::Scaleform_DelegatedFile_LTell()
 }   // namespace ns_Scaleform_DelegatedFile_LTell
 
 // @f4 0x14235ec60
-namespace ns_Scaleform_UnopenedFile_LTell {
 // Returns zero.
 int Scaleform_UnopenedFile_LTell() { return 0; }
-}   // namespace ns_Scaleform_UnopenedFile_LTell
 
 // @f4 0x14235ec70
 namespace ns_Scaleform_SysFile_Open {
@@ -863,12 +835,10 @@ bool Scaleform_SysFile_Open(Loader* self, void* source, uint32_t flags, int mode
 }   // namespace ns_Scaleform_SysFile_Open
 
 // @f4 0x14235ed80
-namespace ns_Scaleform_UnopenedFile_Read {
 int Scaleform_UnopenedFile_Read()
 {
     return -1;
 }
-}   // namespace ns_Scaleform_UnopenedFile_Read
 
 // @f4 0x14235ed90
 namespace ns_Scaleform_DelegatedFile_Seek {
@@ -908,13 +878,11 @@ void Object::Scaleform_DelegatedFile_Seek()
 }   // namespace ns_Scaleform_DelegatedFile_Seek
 
 // @f4 0x14235eda0
-namespace ns_Scaleform_UnopenedFile_Seek {
 // Always returns -1.
 int32_t Scaleform_UnopenedFile_Seek()
 {
     return -1;
 }
-}   // namespace ns_Scaleform_UnopenedFile_Seek
 
 // @f4 0x14235edb0
 namespace ns_Scaleform_DelegatedFile_SkipBytes {
@@ -951,10 +919,8 @@ void Object::Scaleform_DelegatedFile_SkipBytes()
 }   // namespace ns_Scaleform_DelegatedFile_SkipBytes
 
 // @f4 0x14235edc0
-namespace ns_Scaleform_UnopenedFile_SkipBytes {
 // Returns zero.
 int Scaleform_UnopenedFile_SkipBytes() { return 0; }
-}   // namespace ns_Scaleform_UnopenedFile_SkipBytes
 
 // @f4 0x14235edd0
 namespace ns_Scaleform_DelegatedFile_Tell {
@@ -984,21 +950,16 @@ void Object::Scaleform_DelegatedFile_Tell()
 }   // namespace ns_Scaleform_DelegatedFile_Tell
 
 // @f4 0x14235ede0
-namespace ns_Scaleform_UnopenedFile_Tell {
 // Returns zero.
 int Scaleform_UnopenedFile_Tell() { return 0; }
-}   // namespace ns_Scaleform_UnopenedFile_Tell
 
 // @f4 0x14235edf0
-namespace ns_Scaleform_UnopenedFile_Write {
 int Scaleform_UnopenedFile_Write()
 {
     return -1;
 }
-}   // namespace ns_Scaleform_UnopenedFile_Write
 
 // @f4 0x14235ee00
-namespace ns_j_malloc {
 void malloc_2();
 
 void j_malloc(void)
@@ -1006,4 +967,3 @@ void j_malloc(void)
     malloc_2();
     return;
 }
-}   // namespace ns_j_malloc

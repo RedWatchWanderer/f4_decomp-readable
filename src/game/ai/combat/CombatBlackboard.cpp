@@ -1457,7 +1457,6 @@ Object *BSTScatterTableEntry_scalar_deleting_dtor_CombatBlackboardMemberBase_BST
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatBlackboardMemberBase_BSTScatterTableDefaultKVStorage
 
 // @f4 0x141002af0
-namespace ns_CombatBlackboardMemberBase_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1482,7 +1481,6 @@ void* CombatBlackboardMemberBase_scalar_deleting_dtor(void** self, uint32_t flag
     }
     return self;
 }
-}   // namespace ns_CombatBlackboardMemberBase_scalar_deleting_dtor
 
 // @f4 0x141002b60
 namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatBlackboardFlag {

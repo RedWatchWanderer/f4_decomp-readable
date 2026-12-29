@@ -5,7 +5,6 @@
 #include <string.h>
 
 // @f4 0x140603bd0
-namespace ns_TESRace_GetOnCrippleGenericDebrisScale {
 float TESRace_GetOnCrippleGenericDebrisScale(uint64_t self, uint64_t apBodyPart)
 {
     const float value1 = *reinterpret_cast<const float*>(self + 0x220);
@@ -20,10 +19,8 @@ float TESRace_GetOnCrippleGenericDebrisScale(uint64_t self, uint64_t apBodyPart)
         return value1;
     }
 }
-}   // namespace ns_TESRace_GetOnCrippleGenericDebrisScale
 
 // @f4 0x140603cf0
-namespace ns_TESRace_GetDismemberGenericDebrisScale {
 float TESRace_GetDismemberGenericDebrisScale(uint64_t self, uint64_t apBodyPart)
 {
     const float value1 = *reinterpret_cast<const float*>(self + 0x240);
@@ -38,10 +35,8 @@ float TESRace_GetDismemberGenericDebrisScale(uint64_t self, uint64_t apBodyPart)
         return value1;
     }
 }
-}   // namespace ns_TESRace_GetDismemberGenericDebrisScale
 
 // @f4 0x140603e10
-namespace ns_TESRace_GetExplosionGenericDebrisScale {
 float TESRace_GetExplosionGenericDebrisScale(uint64_t self, uint64_t apBodyPart)
 {
     const float value1 = *reinterpret_cast<const float*>(self + 0x260);
@@ -56,7 +51,6 @@ float TESRace_GetExplosionGenericDebrisScale(uint64_t self, uint64_t apBodyPart)
         return value1;
     }
 }
-}   // namespace ns_TESRace_GetExplosionGenericDebrisScale
 
 // @f4 0x1406112e0
 namespace ns_TESRace_SetChatterMaxValue {

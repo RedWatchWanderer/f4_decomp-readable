@@ -4313,7 +4313,6 @@ void GameScript_mem_Actor_StartFrenzyAttack(int iA, float fB, Owner* pOwner, flo
 }   // namespace ns_GameScript_mem_Actor_StartFrenzyAttack
 
 // @f4 0x14138bd00
-namespace ns_GameScript_mem_Actor_StopCombat {
 void ExtraDataList_RemovePlayerCrimeListExtra(char*, char*);
 void Actor_SetAngryAtPlayer(char*, uint32_t);
 extern char* TESObjectREFR_pPlayerRefr;
@@ -4335,7 +4334,6 @@ void GameScript_mem_Actor_StopCombat(char* apVM, char* auiStackID, char* apSelf)
     ExtraDataList_RemovePlayerCrimeListExtra(value7, apSelf);
     Actor_SetAngryAtPlayer(apSelf, 0);
 }
-}   // namespace ns_GameScript_mem_Actor_StopCombat
 
 // @f4 0x14138bd60
 namespace ns_GameScript_mem_Actor_StopCombatAlarm {
@@ -7829,7 +7827,6 @@ bool BGSActorBindings_lambda_d8aee1e9_operator_call(unsigned int* apValue, void*
 }   // namespace ns_BGSActorBindings_lambda_d8aee1e9_operator_call
 
 // @f4 0x141391700
-namespace ns_BGSActorBindings_lambda_678f8d7e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
@@ -7839,7 +7836,6 @@ bool BGSActorBindings_lambda_678f8d7e_operator_call(unsigned int* apValue, void*
 		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_BGSActorBindings_lambda_678f8d7e_operator_call
 
 // @f4 0x141391780
 namespace ns_BGSActorBindings_lambda_a67df666_operator_call {
@@ -17102,7 +17098,6 @@ void* BSScript_TypeTraits_TESPackage_CreateVarFromValue_BGSActorBindings(void* a
 }   // namespace ns_BSScript_TypeTraits_TESPackage_CreateVarFromValue_BGSActorBindings
 
 // @f4 0x14139f0d0
-namespace ns_BSScript_TypeTraits_TESRace_CreateVarFromValue {
 void BSScript_Internal_CreateVarFromValue_TESRace_BGSActorBindings(void* apThis);
 
 void* BSScript_TypeTraits_TESRace_CreateVarFromValue(void* apThis)
@@ -17110,7 +17105,6 @@ void* BSScript_TypeTraits_TESRace_CreateVarFromValue(void* apThis)
 	BSScript_Internal_CreateVarFromValue_TESRace_BGSActorBindings(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScript_TypeTraits_TESRace_CreateVarFromValue
 
 // @f4 0x14139f0f0
 namespace ns_BSScript_TypeTraits_BSScript_ArrayWrapper_Actor_CreateVarFromValue {

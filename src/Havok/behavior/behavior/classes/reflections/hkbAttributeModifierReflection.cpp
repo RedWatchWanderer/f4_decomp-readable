@@ -8,14 +8,11 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141ddfcf0
-namespace ns_cleanupLoadedObjecthkbAttributeModifierAssignment {
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbAttributeModifierAssignment() {
 }
-}   // namespace ns_cleanupLoadedObjecthkbAttributeModifierAssignment
 
 // @f4 0x141ddfd00
-namespace ns_finishLoadedObjecthkbAttributeModifier {
 void hkbAttributeModifier_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbAttributeModifier(void* object)
@@ -23,7 +20,6 @@ void finishLoadedObjecthkbAttributeModifier(void* object)
     if (object != 0)
         hkbAttributeModifier_ctor_hkFinishLoadedObjectFlag(object);
 }
-}   // namespace ns_finishLoadedObjecthkbAttributeModifier
 
 // @f4 0x141ddfd20
 namespace ns_cleanupLoadedObjecthkbAttributeModifier {
@@ -63,7 +59,6 @@ void* getVtablehkbAttributeModifier()
 }   // namespace ns_getVtablehkbAttributeModifier
 
 // @f4 0x142af9ab0
-namespace ns_init_hkbAttributeModifierAssignmentClass {
 extern unsigned char hkbAttributeModifierAssignment_Default[];
 extern unsigned char hkbAttributeModifier_AssignmentClass_Members[];
 extern unsigned char hkbAttributeModifierAssignmentClass[];
@@ -74,10 +69,8 @@ void init_hkbAttributeModifierAssignmentClass()
 {
     hkClass_ctor(hkbAttributeModifierAssignmentClass, "hkbAttributeModifierAssignment", 0, 8, 0, 0, 0, 0, hkbAttributeModifier_AssignmentClass_Members, 2, hkbAttributeModifierAssignment_Default, 0, 0, 0);
 }
-}   // namespace ns_init_hkbAttributeModifierAssignmentClass
 
 // @f4 0x142af9b20
-namespace ns_init_hkbAttributeModifierClass {
 extern unsigned char hkbAttributeModifierClass_Members[];
 extern unsigned char hkbModifierClass[];
 extern unsigned char hkbAttributeModifierClass[];
@@ -88,10 +81,8 @@ void init_hkbAttributeModifierClass()
 {
     hkClass_ctor(hkbAttributeModifierClass, "hkbAttributeModifier", hkbModifierClass, 104, 0, 0, 0, 0, hkbAttributeModifierClass_Members, 1, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hkbAttributeModifierClass
 
 // @f4 0x142af9b90
-namespace ns_init_hkbAttributeModifierTypeInfo {
 extern const char* hkbAttributeModifierTypeInfo;
 extern const char* hkbAttributeModifierTypeInfo_m_scopedName;
 extern void* hkbAttributeModifierTypeInfo_m_finishLoadedObjectFunction;
@@ -112,4 +103,3 @@ void init_hkbAttributeModifierTypeInfo()
 	hkbAttributeModifierTypeInfo_m_vtable = pType;
 	hkbAttributeModifierTypeInfo_m_size = 0x68;
 }
-}   // namespace ns_init_hkbAttributeModifierTypeInfo

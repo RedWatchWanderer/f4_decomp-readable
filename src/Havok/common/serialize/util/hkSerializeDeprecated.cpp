@@ -197,7 +197,6 @@ hkSerializeDeprecated* createInstance()
 }   // namespace ns_createInstance
 
 // @f4 0x1417fb040
-namespace ns_hkSerializeDeprecated_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -211,7 +210,6 @@ void hkSerializeDeprecated_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkSerializeDeprecated_operator_delete
 
 // @f4 0x1417fb090
 namespace ns_hkSerializeDeprecated_scalar_deleting_dtor {
@@ -243,7 +241,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkSerializeDeprecated_scalar_deleting_dtor
 
 // @f4 0x142ae1e80
-namespace ns_init_hkSingletonRegisterhkSerializeDeprecated {
 extern "C" {
     extern void* hkSingletonInitList_2;
     extern void* hkSingletonRegisterhkSerializeDeprecated_m_next;
@@ -255,10 +252,8 @@ void init_hkSingletonRegisterhkSerializeDeprecated() {
     hkSingletonRegisterhkSerializeDeprecated_m_next = temp;
     hkSingletonInitList_2 = (void*)&hkSingletonRegisterhkSerializeDeprecated;
 }
-}   // namespace ns_init_hkSingletonRegisterhkSerializeDeprecated
 
 // @f4 0x142bfcaa0
-namespace ns_atexit_createInstance_s_instance {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char hkBaseObject_vftable;
@@ -268,4 +263,3 @@ void atexit_createInstance_s_instance()
 {
     s_instance_hkSerializeDeprecated = &hkBaseObject_vftable;
 }
-}   // namespace ns_atexit_createInstance_s_instance

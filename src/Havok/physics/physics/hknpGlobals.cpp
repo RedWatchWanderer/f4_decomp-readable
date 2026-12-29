@@ -118,7 +118,6 @@ void hknpGlobals_operator_new(unsigned long long value)
 }   // namespace ns_hknpGlobals_operator_new
 
 // @f4 0x141802f00
-namespace ns_hknpGlobals_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -132,7 +131,6 @@ void hknpGlobals_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpGlobals_operator_delete
 
 // @f4 0x141802f50
 namespace ns_hknpGlobals_scalar_deleting_dtor {
@@ -164,7 +162,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hknpGlobals_scalar_deleting_dtor
 
 // @f4 0x142ae1f10
-namespace ns_init_hkSingletonRegisterhknpGlobals {
 extern "C" {
     extern void* hkSingletonInitList_2;
     extern void* hkSingletonRegisterhknpGlobals_m_next;
@@ -176,4 +173,3 @@ void init_hkSingletonRegisterhknpGlobals() {
     hkSingletonRegisterhknpGlobals_m_next = temp;
     hkSingletonInitList_2 = (void*)&hkSingletonRegisterhknpGlobals;
 }
-}   // namespace ns_init_hkSingletonRegisterhknpGlobals

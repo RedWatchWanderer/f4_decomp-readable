@@ -161,11 +161,9 @@ SettingT<GameSettingCollection> sMagicEffectItemCreateLock("sMagicEffectItemCrea
 }   // namespace ns_init_sMagicEffectItemCreateLock
 
 // @f4 0x1429a3b00
-namespace ns_init_sMagicEffectItemDamage {
 // src: PC_PDB_2019 0x1429a3b00: sMagicEffectItemDamage. One definition, two functions: its dynamic initializer 0x1429a3b00 and its atexit
 // destructor 0x142b52cc0.
 SettingT<GameSettingCollection> sMagicEffectItemDamage("sMagicEffectItemDamage", "Damage");
-}   // namespace ns_init_sMagicEffectItemDamage
 
 // @f4 0x1429a3b60
 namespace ns_init_sMagicEffectItemDrain {
@@ -189,11 +187,9 @@ SettingT<GameSettingCollection> sMagicEffectItemFor("sMagicEffectItemFor", "for"
 }   // namespace ns_init_sMagicEffectItemFor
 
 // @f4 0x1429a3c80
-namespace ns_init_sMagicEffectItemFortify {
 // src: PC_PDB_2019 0x1429a3c80: sMagicEffectItemFortify. One definition, two functions: its dynamic initializer 0x1429a3c80 and its atexit
 // destructor 0x142b52dc0.
 SettingT<GameSettingCollection> sMagicEffectItemFortify("sMagicEffectItemFortify", "Fortify");
-}   // namespace ns_init_sMagicEffectItemFortify
 
 // @f4 0x1429a3ce0
 namespace ns_init_sMagicEffectItemIn {
@@ -217,11 +213,9 @@ SettingT<GameSettingCollection> sMagicEffectItemOn("sMagicEffectItemOn", "on");
 }   // namespace ns_init_sMagicEffectItemOn
 
 // @f4 0x1429a3e00
-namespace ns_init_sMagicEffectItemPercent {
 // src: PC_PDB_2019 0x1429a3e00: sMagicEffectItemPercent. One definition, two functions: its dynamic initializer 0x1429a3e00 and its atexit
 // destructor 0x142b52ec0.
 SettingT<GameSettingCollection> sMagicEffectItemPercent("sMagicEffectItemPercent", "%");
-}   // namespace ns_init_sMagicEffectItemPercent
 
 // @f4 0x1429a3e60
 namespace ns_init_sMagicEffectItemPointsPlural {
@@ -245,11 +239,9 @@ SettingT<GameSettingCollection> sMagicEffectItemRestore("sMagicEffectItemRestore
 }   // namespace ns_init_sMagicEffectItemRestore
 
 // @f4 0x1429a3f80
-namespace ns_init_sMagicEffectItemSecondsPlural {
 // src: PC_PDB_2019 0x1429a3f80: sMagicEffectItemSecondsPlural. One definition, two functions: its dynamic initializer 0x1429a3f80 and its atexit
 // destructor 0x142b52fc0.
 SettingT<GameSettingCollection> sMagicEffectItemSecondsPlural("sMagicEffectItemSecondsPlural", "secs");
-}   // namespace ns_init_sMagicEffectItemSecondsPlural
 
 // @f4 0x1429a3fe0
 namespace ns_init_sMagicEffectItemSecondsSingular {
@@ -273,11 +265,9 @@ SettingT<GameSettingCollection> sMagicDeliveryStrike("sMagicDeliveryStrike", "St
 }   // namespace ns_atexit_sMagicDeliveryStrike
 
 // @f4 0x142b52c40
-namespace ns_atexit_sMagicEffectItemAbsorb {
 // src: PC_PDB_2019 0x1429a3a40: sMagicEffectItemAbsorb. One definition, two functions: its dynamic initializer 0x1429a3a40 and its atexit
 // destructor 0x142b52c40.
 SettingT<GameSettingCollection> sMagicEffectItemAbsorb("sMagicEffectItemAbsorb", "Absorb");
-}   // namespace ns_atexit_sMagicEffectItemAbsorb
 
 // @f4 0x142b52c80
 namespace ns_atexit_sMagicEffectItemCreateLock {
@@ -301,11 +291,9 @@ SettingT<GameSettingCollection> sMagicEffectItemDrain("sMagicEffectItemDrain", "
 }   // namespace ns_atexit_sMagicEffectItemDrain
 
 // @f4 0x142b52d40
-namespace ns_atexit_sMagicEffectItemFeet {
 // src: PC_PDB_2019 0x1429a3bc0: sMagicEffectItemFeet. One definition, two functions: its dynamic initializer 0x1429a3bc0 and its atexit
 // destructor 0x142b52d40.
 SettingT<GameSettingCollection> sMagicEffectItemFeet("sMagicEffectItemFeet", "ft");
-}   // namespace ns_atexit_sMagicEffectItemFeet
 
 // @f4 0x142b52d80
 namespace ns_atexit_sMagicEffectItemFor {
@@ -329,11 +317,9 @@ SettingT<GameSettingCollection> sMagicEffectItemIn("sMagicEffectItemIn", "in");
 }   // namespace ns_atexit_sMagicEffectItemIn
 
 // @f4 0x142b52e40
-namespace ns_atexit_sMagicEffectItemLock {
 // src: PC_PDB_2019 0x1429a3d40: sMagicEffectItemLock. One definition, two functions: its dynamic initializer 0x1429a3d40 and its atexit
 // destructor 0x142b52e40.
 SettingT<GameSettingCollection> sMagicEffectItemLock("sMagicEffectItemLock", "Lock");
-}   // namespace ns_atexit_sMagicEffectItemLock
 
 // @f4 0x142b52e80
 namespace ns_atexit_sMagicEffectItemOn {
@@ -357,11 +343,9 @@ SettingT<GameSettingCollection> sMagicEffectItemPointsPlural("sMagicEffectItemPo
 }   // namespace ns_atexit_sMagicEffectItemPointsPlural
 
 // @f4 0x142b52f40
-namespace ns_atexit_sMagicEffectItemPointsSingular {
 // src: PC_PDB_2019 0x1429a3ec0: sMagicEffectItemPointsSingular. One definition, two functions: its dynamic initializer 0x1429a3ec0 and its atexit
 // destructor 0x142b52f40.
 SettingT<GameSettingCollection> sMagicEffectItemPointsSingular("sMagicEffectItemPointsSingular", "pt");
-}   // namespace ns_atexit_sMagicEffectItemPointsSingular
 
 // @f4 0x142b52f80
 namespace ns_atexit_sMagicEffectItemRestore {
@@ -385,8 +369,6 @@ SettingT<GameSettingCollection> sMagicEffectItemSecondsSingular("sMagicEffectIte
 }   // namespace ns_atexit_sMagicEffectItemSecondsSingular
 
 // @f4 0x142b53040
-namespace ns_atexit_sMagicEffectItemUpToLevel {
 // src: PC_PDB_2019 0x1429a4040: sMagicEffectItemUpToLevel. One definition, two functions: its dynamic initializer 0x1429a4040 and its atexit
 // destructor 0x142b53040.
 SettingT<GameSettingCollection> sMagicEffectItemUpToLevel("sMagicEffectItemUpToLevel", "up to level");
-}   // namespace ns_atexit_sMagicEffectItemUpToLevel

@@ -7,7 +7,6 @@
 #include "shared/MemoryHeap.h"
 
 // @f4 0x142204cc0
-namespace ns_Scaleform_Alg_LowerBound_DepthToIndexContainer {
 extern void Scaleform_Alg_LowerBoundSliced_DepthToIndexContainer(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void Scaleform_Alg_LowerBound_DepthToIndexContainer(int64_t arr,uint64_t val,uint64_t less)
@@ -15,10 +14,8 @@ void Scaleform_Alg_LowerBound_DepthToIndexContainer(int64_t arr,uint64_t val,uin
   Scaleform_Alg_LowerBoundSliced_DepthToIndexContainer((uint64_t)(arr), (uint64_t)(0), (uint64_t)(*(uint64_t *)(arr + 8)), (uint64_t)(val), (uint64_t)(less));
   return;
 }
-}   // namespace ns_Scaleform_Alg_LowerBound_DepthToIndexContainer
 
 // @f4 0x142204ce0
-namespace ns_Scaleform_Alg_LowerBound_DisplayEntry {
 extern void Scaleform_Alg_LowerBoundSliced_DisplayEntry(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void Scaleform_Alg_LowerBound_DisplayEntry(int64_t arr,uint64_t val,uint64_t less)
@@ -26,7 +23,6 @@ void Scaleform_Alg_LowerBound_DisplayEntry(int64_t arr,uint64_t val,uint64_t les
   Scaleform_Alg_LowerBoundSliced_DisplayEntry((uint64_t)(arr), (uint64_t)(0), (uint64_t)(*(uint64_t *)(arr + 8)), (uint64_t)(val), (uint64_t)(less));
   return;
 }
-}   // namespace ns_Scaleform_Alg_LowerBound_DisplayEntry
 
 // @f4 0x142204d00
 namespace ns_Scaleform_Alg_LowerBoundSliced_DepthToIndexContainer {
@@ -279,7 +275,6 @@ void Scaleform_ArrayBase_dtor_DepthToIndexMapElem(Object* apArg1)
 }   // namespace ns_Scaleform_ArrayBase_dtor_DepthToIndexMapElem
 
 // @f4 0x1422050b0
-namespace ns_Scaleform_ArrayBase_dtor_DisplayEntry {
 void Scaleform_ArrayDataBase_dtor_DisplayEntry();
 
 void Scaleform_ArrayBase_dtor_DisplayEntry(void)
@@ -287,7 +282,6 @@ void Scaleform_ArrayBase_dtor_DisplayEntry(void)
     Scaleform_ArrayDataBase_dtor_DisplayEntry();
     return;
 }
-}   // namespace ns_Scaleform_ArrayBase_dtor_DisplayEntry
 
 // @f4 0x1422050c0
 namespace ns_Scaleform_ArrayData_dtor_DepthToIndexMapElem {
@@ -325,7 +319,6 @@ void Scaleform_ArrayData_dtor_DepthToIndexMapElem(Object* apArg1)
 }   // namespace ns_Scaleform_ArrayData_dtor_DepthToIndexMapElem
 
 // @f4 0x1422050e0
-namespace ns_Scaleform_ArrayData_dtor_DisplayEntry {
 void Scaleform_ArrayDataBase_dtor_DisplayEntry();
 
 void Scaleform_ArrayData_dtor_DisplayEntry(void)
@@ -333,7 +326,6 @@ void Scaleform_ArrayData_dtor_DisplayEntry(void)
     Scaleform_ArrayDataBase_dtor_DisplayEntry();
     return;
 }
-}   // namespace ns_Scaleform_ArrayData_dtor_DisplayEntry
 
 // @f4 0x1422050f0
 namespace ns_Scaleform_ArrayDataBase_dtor_DepthToIndexMapElem {
@@ -1125,7 +1117,6 @@ namespace Scaleform
 }   // namespace ns_Scaleform_ConstructorMov_DestructArray_DisplayList
 
 // @f4 0x1422057b0
-namespace ns_Scaleform_GFx_DisplayList_FindDisplayIndex_DisplayObjectBase {
 uint64_t Scaleform_GFx_DisplayList_FindDisplayIndex_DisplayObjectBase(uint64_t *self,int64_t ch)
 {
   uint64_t index;
@@ -1144,7 +1135,6 @@ uint64_t Scaleform_GFx_DisplayList_FindDisplayIndex_DisplayObjectBase(uint64_t *
   }
   return 0xffffffffffffffff;
 }
-}   // namespace ns_Scaleform_GFx_DisplayList_FindDisplayIndex_DisplayObjectBase
 
 // @f4 0x1422057e0
 namespace ns_Scaleform_GFx_DisplayList_FindDisplayIndex_int {
@@ -2800,7 +2790,6 @@ bool Scaleform_GFx_DisplayList_RemoveDisplayObject(Object* apArg1, void* apArg2,
 }   // namespace ns_Scaleform_GFx_DisplayList_RemoveDisplayObject
 
 // @f4 0x142207060
-namespace ns_Scaleform_GFx_DisplayList_RemoveEntryAtIndex {
 extern void Scaleform_ArrayBase_RemoveAt_DisplayList(uint64_t, uint64_t);
 extern void Scaleform_GFx_DisplayList_RemoveFromRenderTree(void);
 
@@ -2815,7 +2804,6 @@ void Scaleform_GFx_DisplayList_RemoveEntryAtIndex(int64_t self,uint64_t owner,ui
   }
   return;
 }
-}   // namespace ns_Scaleform_GFx_DisplayList_RemoveEntryAtIndex
 
 // @f4 0x1422070b0
 namespace ns_Scaleform_GFx_DisplayList_RemoveFromRenderTree {
@@ -4128,7 +4116,6 @@ void Scaleform_ArrayData_Resize_DisplayEntry(ArrayOwner* array, uint64_t count)
 }   // namespace ns_Scaleform_ArrayData_Resize_DisplayEntry
 
 // @f4 0x142207a20
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_DepthToIndexMapElem {
 extern "C" void Scaleform_ArrayDataBase_Reserve_DisplayList(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -4141,7 +4128,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
     }
     self->size = newSize;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_DepthToIndexMapElem
 
 // @f4 0x142207a80
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayEntry {

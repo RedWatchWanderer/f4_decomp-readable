@@ -377,7 +377,6 @@ uint64_t hclBufferUsageTracker_getClothData(const Object* object)
 }   // namespace ns_hclBufferUsageTracker_getClothData
 
 // @f4 0x141fb0870
-namespace ns_hclBufferUsageTracker_getBufferUsageResult {
 struct DisplayModeTable;
 extern "C" bool* hclBufferUsageTracker_isRead(DisplayModeTable*, bool*, int, int);
 extern "C" bool* hclBufferUsageTracker_isReadBeforeWrite(DisplayModeTable*, bool*, int, int);
@@ -405,7 +404,6 @@ void hclBufferUsageTracker_getBufferUsageResult(DisplayModeTable* table, int mod
 
     output[4] = *hclBufferUsageTracker_areTrianglesRead(table, &first, mode);
 }
-}   // namespace ns_hclBufferUsageTracker_getBufferUsageResult
 
 // @f4 0x141fb0950
 namespace ns_hclBufferUsageTracker_isRead {

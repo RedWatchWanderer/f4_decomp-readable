@@ -1869,7 +1869,6 @@ void hkInplaceArray_dtor_hkgpIndexedMeshDefinitions_Triangle_128(PointerArray* a
 }   // namespace ns_hkInplaceArray_dtor_hkgpIndexedMeshDefinitions_Triangle_128
 
 // @f4 0x14197b6b0
-namespace ns_hkPointerMap_dtor_hkgpIndexedMeshDefinitions_Vertex {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -1879,7 +1878,6 @@ void hkPointerMap_dtor_hkgpIndexedMeshDefinitions_Vertex(void* apArg1)
     hkMapBase_clearAndDeallocate_uint64(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(apArg1);
 }
-}   // namespace ns_hkPointerMap_dtor_hkgpIndexedMeshDefinitions_Vertex
 
 // @f4 0x14197b760
 namespace ns_hkgpIndexedMesh_IEdgeCollapse_operator_delete {
@@ -1936,7 +1934,6 @@ void hkgpIndexedMesh_IVertexRemoval_operator_delete(int64_t argument1)
 }   // namespace ns_hkgpIndexedMesh_IVertexRemoval_operator_delete
 
 // @f4 0x14197b820
-namespace ns_hkgpIndexedMesh_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1950,7 +1947,6 @@ void hkgpIndexedMesh_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkgpIndexedMesh_operator_delete
 
 // @f4 0x14197b960
 namespace ns_hkgpIndexedMeshInternals_RingCollector_operator_call {
@@ -2830,7 +2826,6 @@ template void hkArrayBase<hkArray<hkgpIndexedMesh::EdgeMatch, hkContainerHeapAll
 }   // namespace ns_hkArrayBase_setSize_hkgpIndexedMesh
 
 // @f4 0x14197c100
-namespace ns_hkgpAbstractMeshDefinitions_List_allocate_hkgpIndexedMeshDefinitions_Triangle_VertexBase {
 // src: PC_PDB_2019 0x14197c100 (declaration types; members are read and written at byte offsets)
 
 uint8_t* hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Triangle(uint8_t*);
@@ -2879,10 +2874,8 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpIndexedMeshDefinitions_Tr
         return 0;
     }
 }
-}   // namespace ns_hkgpAbstractMeshDefinitions_List_allocate_hkgpIndexedMeshDefinitions_Triangle_VertexBase
 
 // @f4 0x14197c180
-namespace ns_hkgpAbstractMeshDefinitions_List_allocate_hkgpIndexedMeshDefinitions {
 // src: PC_PDB_2019 0x14197c180 (declaration types; members are read and written at byte offsets)
 
 uint8_t* hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Vertex(uint8_t*);
@@ -2931,7 +2924,6 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpIndexedMeshDefinitions(ui
         return 0;
     }
 }
-}   // namespace ns_hkgpAbstractMeshDefinitions_List_allocate_hkgpIndexedMeshDefinitions
 
 // @f4 0x14197c200
 namespace ns_hkGeometryProcessing_PoolAllocator_allocate_hkgpIndexedMeshDefinitions_Triangle {

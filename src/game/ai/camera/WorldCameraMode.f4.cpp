@@ -133,11 +133,9 @@ SettingT<INISettingCollection> sMapCloudNIF("sMapCloudNIF:Camera", "Meshes\\Sky\
 }   // namespace ns_init_sMapCloudNIF
 
 // @f4 0x142a70190
-namespace ns_init_sWorldCameraOverlayNormalSnowTexture {
 // src: PC_PDB_2019 0x142a70190: sWorldCameraOverlayNormalSnowTexture. One definition, two functions: its dynamic initializer 0x142a70190 and its atexit
 // destructor 0x142bc4630.
 SettingT<INISettingCollection> sWorldCameraOverlayNormalSnowTexture("sWorldCameraOverlayNormalSnowTexture:Camera", "Data\\Textures\\Terrain\\WorldMapOverlaySnow_n.dds");
-}   // namespace ns_init_sWorldCameraOverlayNormalSnowTexture
 
 // @f4 0x142a701f0
 namespace ns_init_sWorldCameraOverlayNormalTexture {
@@ -147,11 +145,9 @@ SettingT<INISettingCollection> sWorldCameraOverlayNormalTexture("sWorldCameraOve
 }   // namespace ns_init_sWorldCameraOverlayNormalTexture
 
 // @f4 0x142a70250
-namespace ns_init_sWorldDefaultWorldSpace_G {
 // src: PC_PDB_2019 0x142a70250: sWorldDefaultWorldSpace_G. One definition, two functions: its dynamic initializer 0x142a70250 and its atexit
 // destructor 0x142bc46b0.
 SettingT<INISettingCollection> sWorldDefaultWorldSpace_G("sWorldDefaultWorldSpace:Camera", "Commonwealth");
-}   // namespace ns_init_sWorldDefaultWorldSpace_G
 
 // @f4 0x142bc43b0
 namespace ns_atexit_fOverlayNormalSnowStrength {
@@ -161,11 +157,9 @@ SettingT<INISettingCollection> fOverlayNormalSnowStrength("fOverlayNormalSnowStr
 }   // namespace ns_atexit_fOverlayNormalSnowStrength
 
 // @f4 0x142bc43f0
-namespace ns_atexit_fOverlayNormalStrength {
 // src: PC_PDB_2019 0x142a6fd70: fOverlayNormalStrength. One definition, two functions: its dynamic initializer 0x142a6fd70 and its atexit
 // destructor 0x142bc43f0.
 SettingT<INISettingCollection> fOverlayNormalStrength("fOverlayNormalStrength:Camera", 1.1f);
-}   // namespace ns_atexit_fOverlayNormalStrength
 
 // @f4 0x142bc4430
 namespace ns_atexit_fOverlayScale {
@@ -175,11 +169,9 @@ SettingT<INISettingCollection> fOverlayScale("fOverlayScale:Camera", 3.5e-05f);
 }   // namespace ns_atexit_fOverlayScale
 
 // @f4 0x142bc4470
-namespace ns_atexit_fOverlaySnowScale {
 // src: PC_PDB_2019 0x142a6fe50: fOverlaySnowScale. One definition, two functions: its dynamic initializer 0x142a6fe50 and its atexit
 // destructor 0x142bc4470.
 SettingT<INISettingCollection> fOverlaySnowScale("fOverlaySnowScale:Camera", 4.5e-05f);
-}   // namespace ns_atexit_fOverlaySnowScale
 
 // @f4 0x142bc44b0
 namespace ns_atexit_fWorldCameraDepthBlurScale {
@@ -189,11 +181,9 @@ SettingT<INISettingCollection> fWorldCameraDepthBlurScale("fWorldCameraDepthBlur
 }   // namespace ns_atexit_fWorldCameraDepthBlurScale
 
 // @f4 0x142bc44f0
-namespace ns_atexit_fWorldCameraFocalDepth {
 // src: PC_PDB_2019 0x142a6ff70: fWorldCameraFocalDepth. One definition, two functions: its dynamic initializer 0x142a6ff70 and its atexit
 // destructor 0x142bc44f0.
 SettingT<INISettingCollection> fWorldCameraFocalDepth("fWorldCameraFocalDepth:Camera", 45000.0f);
-}   // namespace ns_atexit_fWorldCameraFocalDepth
 
 // @f4 0x142bc4530
 namespace ns_atexit_fWorldCameraMaximumDepthBlur {
@@ -203,11 +193,9 @@ SettingT<INISettingCollection> fWorldCameraMaximumDepthBlur("fWorldCameraMaximum
 }   // namespace ns_atexit_fWorldCameraMaximumDepthBlur
 
 // @f4 0x142bc4570
-namespace ns_atexit_fWorldCameraNearDepthBlurScale {
 // src: PC_PDB_2019 0x142a70050: fWorldCameraNearDepthBlurScale. One definition, two functions: its dynamic initializer 0x142a70050 and its atexit
 // destructor 0x142bc4570.
 SettingT<INISettingCollection> fWorldCameraNearDepthBlurScale("fWorldCameraNearDepthBlurScale:Camera", 4.0f);
-}   // namespace ns_atexit_fWorldCameraNearDepthBlurScale
 
 // @f4 0x142bc45b0
 namespace ns_atexit_fWorldTransitionHeight {
@@ -217,11 +205,9 @@ SettingT<INISettingCollection> fWorldTransitionHeight("fWorldTransitionHeight:Ca
 }   // namespace ns_atexit_fWorldTransitionHeight
 
 // @f4 0x142bc45f0
-namespace ns_atexit_sMapCloudNIF {
 // src: PC_PDB_2019 0x142a70130: sMapCloudNIF. One definition, two functions: its dynamic initializer 0x142a70130 and its atexit
 // destructor 0x142bc45f0.
 SettingT<INISettingCollection> sMapCloudNIF("sMapCloudNIF:Camera", "Meshes\\Sky\\SkyrimWorldMapCloudBank.nif");
-}   // namespace ns_atexit_sMapCloudNIF
 
 // @f4 0x142bc4630
 namespace ns_atexit_sWorldCameraOverlayNormalSnowTexture {
@@ -231,11 +217,9 @@ SettingT<INISettingCollection> sWorldCameraOverlayNormalSnowTexture("sWorldCamer
 }   // namespace ns_atexit_sWorldCameraOverlayNormalSnowTexture
 
 // @f4 0x142bc4670
-namespace ns_atexit_sWorldCameraOverlayNormalTexture {
 // src: PC_PDB_2019 0x142a701f0: sWorldCameraOverlayNormalTexture. One definition, two functions: its dynamic initializer 0x142a701f0 and its atexit
 // destructor 0x142bc4670.
 SettingT<INISettingCollection> sWorldCameraOverlayNormalTexture("sWorldCameraOverlayNormalTexture:Camera", "Data\\Textures\\Terrain\\WorldMapOverlay_n.dds");
-}   // namespace ns_atexit_sWorldCameraOverlayNormalTexture
 
 // @f4 0x142bc46b0
 namespace ns_atexit_sWorldDefaultWorldSpace_G {

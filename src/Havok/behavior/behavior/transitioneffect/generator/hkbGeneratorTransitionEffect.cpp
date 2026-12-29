@@ -359,13 +359,11 @@ int hkbGeneratorTransitionEffect_deactivate(Object* apArg1)
 }   // namespace ns_hkbGeneratorTransitionEffect_deactivate
 
 // @f4 0x1418d3500
-namespace ns_hkbGeneratorTransitionEffect_getMaxNumChildren {
 // src: RTTI, NiColorInterpolator, virtual function slot 63.
 int hkbGeneratorTransitionEffect_getMaxNumChildren()
 {
     return 3;
 }
-}   // namespace ns_hkbGeneratorTransitionEffect_getMaxNumChildren
 
 // @f4 0x1418d3510
 namespace ns_hkbGeneratorTransitionEffect_getChildren {
@@ -458,7 +456,6 @@ void hkbGeneratorTransitionEffect::getChildren(int flags, ChildrenInfo &children
 }   // namespace ns_hkbGeneratorTransitionEffect_getChildren
 
 // @f4 0x1418d3840
-namespace ns_hkbGeneratorTransitionEffect_isValid {
 extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 
 uint8_t hkbGeneratorTransitionEffect_isValid(int64_t self,uint64_t character,uint64_t errorString)
@@ -469,7 +466,6 @@ uint8_t hkbGeneratorTransitionEffect_isValid(int64_t self,uint64_t character,uin
   }
   return 1;
 }
-}   // namespace ns_hkbGeneratorTransitionEffect_isValid
 
 // @f4 0x1418d3880
 namespace ns_hkbGeneratorTransitionEffect_cloneNode {
@@ -558,7 +554,6 @@ float hkbGeneratorTransitionEffect_getToGeneratorBlendInTime(Object* apArg1)
 }   // namespace ns_hkbGeneratorTransitionEffect_getToGeneratorBlendInTime
 
 // @f4 0x1418d3c60
-namespace ns_hkbGeneratorTransitionEffect_updateInternal {
 // src: PC_PDB_2019 0x1418d3c60 (declaration types; members are read and written at byte offsets)
 
 void hkbTransitionEffect_applySelfTransitionMode(uint8_t*, uint8_t*, uint8_t*, int32_t);
@@ -590,7 +585,6 @@ void hkbGeneratorTransitionEffect_updateInternal(uint8_t* self, uint8_t* context
         return;
     }
 }
-}   // namespace ns_hkbGeneratorTransitionEffect_updateInternal
 
 // @f4 0x1418d3cf0
 namespace ns_hkbGeneratorTransitionEffect_ctor_hkFinishLoadedObjectFlag {
@@ -765,7 +759,6 @@ void hkbGeneratorTransitionEffect_operator_new(unsigned long long value)
 }   // namespace ns_hkbGeneratorTransitionEffect_operator_new
 
 // @f4 0x1418d3ed0
-namespace ns_hkbGeneratorTransitionEffect_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -779,10 +772,8 @@ void hkbGeneratorTransitionEffect_operator_delete(GameObject* object, uint64_t i
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbGeneratorTransitionEffect_operator_delete
 
 // @f4 0x1418d3f20
-namespace ns_hkbTransitionEffect_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -796,7 +787,6 @@ void hkbTransitionEffect_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkbTransitionEffect_operator_delete
 
 // @f4 0x1418d3ff0
 namespace ns_hkbGeneratorTransitionEffect_scalar_deleting_dtor {

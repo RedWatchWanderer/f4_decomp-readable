@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x141df1720
-namespace ns_finishLoadedObjectBSLimbCycleModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSLimbCycleModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +12,6 @@ void finishLoadedObjectBSLimbCycleModifier(void* apThis)
 	if (apThis)
 		BSLimbCycleModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSLimbCycleModifier
 
 // @f4 0x141df1740
 namespace ns_cleanupLoadedObjectBSLimbCycleModifier {
@@ -52,7 +50,6 @@ void* getVtableBSLimbCycleModifier()
 }   // namespace ns_getVtableBSLimbCycleModifier
 
 // @f4 0x142b07720
-namespace ns_init_BSLimbCycleModifierClass {
 extern uint8_t BSLimbCycleModifierClass[];   // descriptor of the registered type
 extern uint8_t hkbModifierClass[];   // the type it derives from
 extern uint8_t BSLimbCycleModifierClass_Members[];   // its member layout table
@@ -67,10 +64,8 @@ void initLimbCycleModifier()
 {
     hkClass_ctor(BSLimbCycleModifierClass, "BSLimbCycleModifier", hkbModifierClass, 0xa8, 0, 0, 0, 0, BSLimbCycleModifierClass_Members, 6, 0, 0, 0, 0);
 }
-}   // namespace ns_init_BSLimbCycleModifierClass
 
 // @f4 0x142b07790
-namespace ns_init_BSLimbCycleModifierTypeInfo {
 extern const void* BSLimbCycleModifierTypeInfo;
 extern const void* BSLimbCycleModifierTypeInfo_m_scopedName;
 extern void (*BSLimbCycleModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -93,4 +88,3 @@ void init_BSLimbCycleModifierTypeInfo()
 	BSLimbCycleModifierTypeInfo_m_vtable = pResult;
 	BSLimbCycleModifierTypeInfo_m_size = 0xa8;
 }
-}   // namespace ns_init_BSLimbCycleModifierTypeInfo

@@ -468,7 +468,6 @@ bool FaderMenu_lambda_9b56ccc8_operator_call(void* context, Entry** item)
 }   // namespace ns_FaderMenu_lambda_9b56ccc8_operator_call
 
 // @f4 0x14126e010
-namespace ns_FaderMenu_lambda_9b56ccc8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -485,7 +484,6 @@ bool FaderMenu_lambda_9b56ccc8_helper_func_cdecl(ManagedObject* const& object)
     }
     return true;
 }
-}   // namespace ns_FaderMenu_lambda_9b56ccc8_helper_func_cdecl
 
 // @f4 0x14126e090
 namespace ns_FaderMenu_lambda_1f88eee2_operator_call {
@@ -761,7 +759,6 @@ template void InstantiateVtable<FaderMenu>();
 }   // namespace ns_FaderMenu_vector_deleting_dtor
 
 // @f4 0x14126e580
-namespace ns_BSTEventSink_scalar_deleting_dtor_FaderMenuDisplayState {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -793,7 +790,6 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<FaderMenuDispla
     }
     return object;
 }
-}   // namespace ns_BSTEventSink_scalar_deleting_dtor_FaderMenuDisplayState
 
 // @f4 0x14126e5d0
 namespace ns_BSTValueEventSource_FaderMenuDisplayState_scalar_deleting_dtor {
@@ -1310,7 +1306,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_F
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FaderMenu
 
 // @f4 0x142ac88a0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_FaderMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1323,7 +1318,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_FaderMenu
 
 // @f4 0x142ac88f0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FaderMenu {
@@ -1361,7 +1355,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_FaderMenu()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_FaderMenu
 
 // @f4 0x142ac8980
-namespace ns_init_g_FaderMenuFactory {
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);
@@ -1377,7 +1370,6 @@ uint64_t init_g_FaderMenuFactory()
 
     return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "FaderMenu", (void*)&TMenuFactory_FaderMenu_g_pFaderMenuNameA_CreateMenu, 0);
 }
-}   // namespace ns_init_g_FaderMenuFactory
 
 // @f4 0x142bf1790
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FaderMenu {

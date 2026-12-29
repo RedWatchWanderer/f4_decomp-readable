@@ -93,13 +93,11 @@ void BGSNavmeshableObject_GetEmbeddedNavmesh(RefCounted** target, RefCounted** s
 }   // namespace ns_BGSNavmeshableObject_GetEmbeddedNavmesh
 
 // @f4 0x1402f7930
-namespace ns_BGSNavmeshableObject_HasEmbeddedNavmesh {
 // BGSNavmeshableObject_HasEmbeddedNavmesh: null test of the first pointer in a block (src: reasoned from cmp [rcx],rax / setne al).
 bool BGSNavmeshableObject_HasEmbeddedNavmesh(void* const* block)
 {
     return block[0] != NULL;
 }
-}   // namespace ns_BGSNavmeshableObject_HasEmbeddedNavmesh
 
 // @f4 0x1402f7a90
 namespace ns_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_assign_BGSNavmeshableObject {

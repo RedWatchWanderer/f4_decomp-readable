@@ -600,8 +600,6 @@ SettingT<INISettingCollection> bDebugCombatThreats("bDebugCombatThreats:Combat",
 }   // namespace ns_init_bDebugCombatThreats
 
 // @f4 0x142beafb0
-namespace ns_atexit_bDebugCombatThreats {
 // src: PC_PDB_2019 0x142abb0e0: bDebugCombatThreats. One definition, two functions: its dynamic initializer 0x142abb0e0 and its atexit
 // destructor 0x142beafb0.
 SettingT<INISettingCollection> bDebugCombatThreats("bDebugCombatThreats:Combat", false);
-}   // namespace ns_atexit_bDebugCombatThreats

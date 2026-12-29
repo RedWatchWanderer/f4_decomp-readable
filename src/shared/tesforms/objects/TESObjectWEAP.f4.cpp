@@ -2868,11 +2868,9 @@ SettingT<GameSettingCollection> fStagger2WeapAR("fStagger2WeapAR", 15.0f);
 }   // namespace ns_init_fStagger2WeapAR
 
 // @f4 0x1429c8b30
-namespace ns_init_fStaggerBowAR {
 // src: PC_PDB_2019 0x1429c8b30: fStaggerBowAR. One definition, two functions: its dynamic initializer 0x1429c8b30 and its atexit
 // destructor 0x142b66b10.
 SettingT<GameSettingCollection> fStaggerBowAR("fStaggerBowAR", 5.0f);
-}   // namespace ns_init_fStaggerBowAR
 
 // @f4 0x142b65750
 namespace ns_atexit_bAimSights {
@@ -2980,11 +2978,9 @@ SettingT<GameSettingCollection> fCombatSneakMineMult("fCombatSneakMineMult", 2.0
 }   // namespace ns_atexit_fCombatSneakMineMult
 
 // @f4 0x142b66a90
-namespace ns_atexit_fStagger1WeapAR {
 // src: PC_PDB_2019 0x1429c8a50: fStagger1WeapAR. One definition, two functions: its dynamic initializer 0x1429c8a50 and its atexit
 // destructor 0x142b66a90.
 SettingT<GameSettingCollection> fStagger1WeapAR("fStagger1WeapAR", 10.0f);
-}   // namespace ns_atexit_fStagger1WeapAR
 
 // @f4 0x142b66ad0
 namespace ns_atexit_fStagger2WeapAR {

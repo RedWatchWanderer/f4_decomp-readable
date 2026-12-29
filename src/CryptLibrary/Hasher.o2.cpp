@@ -50,7 +50,6 @@ bool FormatDigestHex(const unsigned char* digest, char* text, size_t capacity)
 }   // namespace ns_CryptLibrary_Hasher_256_ConvertBytesToHexString
 
 // @f4 0x1425e72e0
-namespace ns_CryptLibrary_Hasher_160_ConvertBytesToHexString {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
 extern "C" const char str_Supplied_hash_string_needs_to_be_twice_a[];
@@ -95,10 +94,8 @@ bool FormatDigestHex(const unsigned char* digest, char* text, size_t capacity)
     return true;
 }
 
-}   // namespace ns_CryptLibrary_Hasher_160_ConvertBytesToHexString
 
 // @f4 0x1425e7360
-namespace ns_CryptLibrary_Hasher_224_ConvertBytesToHexString {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
 extern "C" const char str_Supplied_hash_string_needs_to_be_twice_a[];
@@ -143,4 +140,3 @@ bool CryptLibrary_Hasher_224_ConvertBytesToHexString(const unsigned char* digest
     return true;
 }
 
-}   // namespace ns_CryptLibrary_Hasher_224_ConvertBytesToHexString

@@ -452,7 +452,6 @@ void* hkMap_ctor_hkDataWorldCloner(void* apArg1)
 }   // namespace ns_hkMap_ctor_hkDataWorldCloner
 
 // @f4 0x14193e4c0
-namespace ns_hkMapBase_ctor_hkDataWorldCloner {
 void hkMapBase_init_hkDataWorldCloner(void*);
 
 void* hkMapBase_ctor_hkDataWorldCloner(void* apArg1)
@@ -460,7 +459,6 @@ void* hkMapBase_ctor_hkDataWorldCloner(void* apArg1)
     hkMapBase_init_hkDataWorldCloner(apArg1);
     return apArg1;
 }
-}   // namespace ns_hkMapBase_ctor_hkDataWorldCloner
 
 // @f4 0x14193e4e0
 namespace ns_hkArray_hkDataClass_Cinfo_hkContainerTempAllocator_dtor {

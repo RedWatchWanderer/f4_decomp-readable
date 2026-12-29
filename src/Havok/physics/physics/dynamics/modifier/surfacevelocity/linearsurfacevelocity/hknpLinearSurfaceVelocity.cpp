@@ -122,7 +122,6 @@ void hknpLinearSurfaceVelocity::calcSurfaceVelocity(hkVector4f const & positionW
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x1414b9e50
-namespace ns_hknpLinearSurfaceVelocity_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -136,10 +135,8 @@ void hknpLinearSurfaceVelocity_operator_delete(GameObject* object, uint64_t inde
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpLinearSurfaceVelocity_operator_delete
 
 // @f4 0x1414b9ea0
-namespace ns_hknpSurfaceVelocity_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -153,7 +150,6 @@ void hknpSurfaceVelocity_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpSurfaceVelocity_operator_delete
 
 // @f4 0x1414b9f20
 namespace ns_hknpLinearSurfaceVelocity_scalar_deleting_dtor {

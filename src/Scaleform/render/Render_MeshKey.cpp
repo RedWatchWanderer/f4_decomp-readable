@@ -12,24 +12,20 @@
 #include "shared/Matrix3x4.h"
 
 // @f4 0x14236d700
-namespace ns_Scaleform_SIMD_SSE_InstructionSet_Constant_2147483647 {
 extern __declspec(align(16)) __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_v_2;
 
 __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_2()
 {
 	return Scaleform_SIMD_SSE_InstructionSet_Constant_v_2;
 }
-}   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_Constant_2147483647
 
 // @f4 0x14236d710
-namespace ns_Scaleform_SIMD_SSE_InstructionSet_Constant_4294967295_0_0_0 {
 extern const __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_4294967295_0_0_0_v;
 
 // Returns the shared constant vector.
 __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_4294967295_0_0_0() {
     return Scaleform_SIMD_SSE_InstructionSet_Constant_4294967295_0_0_0_v;
 }
-}   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_Constant_4294967295_0_0_0
 
 // @f4 0x14236d720
 namespace ns_Scaleform_Construct_Scaleform_Render_MeshKey {
@@ -81,52 +77,42 @@ void Scaleform_SIMD_SSE_InstructionSet_PrefetchObj_Scaleform_Render_MeshBase(Obj
 }   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_PrefetchObj_Scaleform_Render_MeshBase
 
 // @f4 0x14236d760
-namespace ns_Scaleform_SIMD_SSE_InstructionSet_PrefetchObj_Scaleform_Render_MeshKey {
 // Prefetch the second cache line of an object, then its first, ahead of use.
 void PrefetchObject(const char* data) // src: reasoned
 {
     _mm_prefetch(data + 0x20, _MM_HINT_T1);
     _mm_prefetch(data, _MM_HINT_T1);
 }
-}   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_PrefetchObj_Scaleform_Render_MeshKey
 
 // @f4 0x14236d770
-namespace ns_Scaleform_SIMD_SSE_InstructionSet_Shuffle_1_0_2_3 {
 // Scaleform_SIMD_SSE_InstructionSet_Shuffle_1_0_2_3: 8 bytes.
 
 __m128 Scaleform_SIMD_SSE_InstructionSet_Shuffle_1_0_2_3(__m128* a, __m128* b)
 {
     return _mm_shuffle_ps(*a, *b, 0xE1);
 }
-}   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_Shuffle_1_0_2_3
 
 // @f4 0x14236d780
-namespace ns_Scaleform_SIMD_SSE_InstructionSet_Shuffle_2_2_0_0 {
 // Builds (a.z, a.z, b.x, b.x) from two aligned four-float vectors.
 __m128 Scaleform_SIMD_SSE_InstructionSet_Shuffle_2_2_0_0(const float* a, const float* b)
 {
     return _mm_shuffle_ps(_mm_load_ps(a), _mm_load_ps(b), 0x0A);
 }
-}   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_Shuffle_2_2_0_0
 
 // @f4 0x14236d790
-namespace ns_Scaleform_SIMD_SSE_InstructionSet_Shuffle_3_3_0_3 {
 // Builds (a.w, a.w, b.x, b.w) from two aligned four-float vectors.
 __m128 Scaleform_SIMD_SSE_InstructionSet_Shuffle_3_3_0_3(const float* a, const float* b)
 {
     return _mm_shuffle_ps(_mm_load_ps(a), _mm_load_ps(b), _MM_SHUFFLE(3, 0, 3, 3));
 }
-}   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_Shuffle_3_3_0_3
 
 // @f4 0x14236d7a0
-namespace ns_Scaleform_SIMD_SSE_InstructionSet_Shuffle_0_2_0_1 {
 // Builds a four-float vector from two inputs: x and z of the first,
 // x and y of the second.
 __m128 Scaleform_SIMD_SSE_InstructionSet_Shuffle_0_2_0_1(const float* a, const float* b)
 {
     return _mm_shuffle_ps(_mm_load_ps(a), _mm_load_ps(b), 0x48);
 }
-}   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_Shuffle_0_2_0_1
 
 // @f4 0x14236d7b0
 namespace ns_Scaleform_List_Scaleform_Render_MeshKey_Scaleform_Render_MeshKey_ctor {
@@ -209,7 +195,6 @@ void* Scaleform_Render_MeshKeySet_ctor(Object* apArg1, void* apArg2, void* apArg
 }   // namespace ns_Scaleform_Render_MeshKeySet_ctor
 
 // @f4 0x14236d880
-namespace ns_Scaleform_Render_MeshKeySet_dtor {
 uint64_t Scaleform_Render_MeshKeySet_DestroyAllKeys();
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
@@ -229,7 +214,6 @@ uint64_t Scaleform_Render_MeshKeySet_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_Render_MeshProvider_vftable);
     return reinterpret_cast<uintptr_t>(Scaleform_Render_MeshProvider_vftable);
 }
-}   // namespace ns_Scaleform_Render_MeshKeySet_dtor
 
 // @f4 0x14236d900
 namespace ns_Scaleform_Render_MeshKeySet_scalar_deleting_dtor {
@@ -398,7 +382,6 @@ bool MeshKey::CalcMatrixKey(const Matrix2F& m, float* key, Matrix2F* m2)
 }   // namespace ns_Scaleform_Render_MeshKey_CalcMatrixKey
 
 // @f4 0x14236dd90
-namespace ns_Scaleform_Ptr_Scaleform_Render_MeshBase_Clear {
 extern "C" {
     void Scaleform_RefCountImpl_Release(void* param);
 }
@@ -410,7 +393,6 @@ void Scaleform_Ptr_Scaleform_Render_MeshBase_Clear(void** param) {
     }
     *param = nullptr;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_MeshBase_Clear
 
 // @f4 0x14236ddc0
 namespace ns_Scaleform_Ptr_Scaleform_Render_MeshProvider_Clear {
@@ -1074,7 +1056,6 @@ Rect<float> MeshKeySet::GetCorrectBounds(const Matrix2x4<float>& m, float morphR
 }   // namespace ns_Scaleform_Render_MeshKeySet_GetCorrectBounds
 
 // @f4 0x14236e380
-namespace ns_Scaleform_Render_MeshKeySet_GetData {
 // Scaleform_Render_MeshKeySet_GetData: forward a virtual call to the held object.
 void Scaleform_Render_MeshKeySet_GetData(void* self)
 {
@@ -1082,7 +1063,6 @@ void Scaleform_Render_MeshKeySet_GetData(void* self)
     void** vt = *(void***)((char*)obj + 0x10);
     ((void(__fastcall*)(void*))vt[3])((char*)obj + 0x10);
 }
-}   // namespace ns_Scaleform_Render_MeshKeySet_GetData
 
 // @f4 0x14236e390
 namespace ns_Scaleform_Render_MeshKeySet_GetFillCount {
@@ -1284,7 +1264,6 @@ Object* Scaleform_Render_MeshKeySet_GetIdentityBounds(Object* object, Object* so
 }   // namespace ns_Scaleform_Render_MeshKeySet_GetIdentityBounds
 
 // @f4 0x14236e410
-namespace ns_Scaleform_Render_MeshKey_GetKeySize {
 uint32_t Scaleform_Render_MeshKey_GetKeySize(uint8_t flags)
 {
     uint32_t result = 3;
@@ -1292,7 +1271,6 @@ uint32_t Scaleform_Render_MeshKey_GetKeySize(uint8_t flags)
         result = 0xd;
     return result + 1;
 }
-}   // namespace ns_Scaleform_Render_MeshKey_GetKeySize
 
 // @f4 0x14236e430
 namespace ns_Scaleform_List_GetLast_MeshKeySet {
@@ -1476,7 +1454,6 @@ bool Scaleform_List_Scaleform_Render_MeshKey_Scaleform_Render_MeshKey_IsEmpty(co
 }   // namespace ns_Scaleform_List_Scaleform_Render_MeshKey_Scaleform_Render_MeshKey_IsEmpty
 
 // @f4 0x14236e470
-namespace ns_Scaleform_List_IsEmpty_MeshKeySet {
 // Checks whether the object's owner field points at its container.
 // src: reasoned name
 bool Scaleform_List_IsEmpty_MeshKeySet(void* p)
@@ -1484,15 +1461,12 @@ bool Scaleform_List_IsEmpty_MeshKeySet(void* p)
     void* expected = p != NULL ? (char*)p - 8 : NULL;
     return *(void**)((char*)p + 8) == expected;
 }
-}   // namespace ns_Scaleform_List_IsEmpty_MeshKeySet
 
 // @f4 0x14236e490
-namespace ns_Scaleform_List_Scaleform_Render_MeshKey_Scaleform_Render_MeshKey_IsNull {
 bool Scaleform_List_Scaleform_Render_MeshKey_Scaleform_Render_MeshKey_IsNull(const void* left, const void* right)
 {
     return right == left;
 }
-}   // namespace ns_Scaleform_List_Scaleform_Render_MeshKey_Scaleform_Render_MeshKey_IsNull
 
 // @f4 0x14236e4a0
 namespace ns_Scaleform_Render_MeshKeySet_IsValid {
@@ -1512,20 +1486,16 @@ bool Object::Scaleform_Render_MeshKeySet_IsValid() const
 }   // namespace ns_Scaleform_Render_MeshKeySet_IsValid
 
 // @f4 0x14236e4b0
-namespace ns_Scaleform_AtomicOps_Scaleform_Render_MeshKeyManager_Load_Acquire {
 __int64 Scaleform_AtomicOps_Scaleform_Render_MeshKeyManager_Load_Acquire(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_Scaleform_AtomicOps_Scaleform_Render_MeshKeyManager_Load_Acquire
 
 // @f4 0x14236e4c0
-namespace ns_Scaleform_AtomicValueBase_Scaleform_Render_MeshKeyManager_Load_Acquire {
 __int64 Scaleform_AtomicValueBase_Scaleform_Render_MeshKeyManager_Load_Acquire(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_Scaleform_AtomicValueBase_Scaleform_Render_MeshKeyManager_Load_Acquire
 
 // @f4 0x14236e4d0
 namespace ns_Scaleform_Render_MeshKey_Match {
@@ -2527,7 +2497,6 @@ void MeshKeyManager::providerLost(MeshKeySetHandle& handle)
 }   // namespace ns_Scaleform_Render_MeshKeyManager_providerLost
 
 // @f4 0x14236ee60
-namespace ns_Scaleform_Render_MeshKeySetHandle_releaseCache {
 void Scaleform_Render_MeshKeyManager_providerLost(void* object, void** slot);
 void Scaleform_RefCountImpl_Release(void* object);
 
@@ -2540,10 +2509,8 @@ void Scaleform_Render_MeshKeySetHandle_releaseCache(void** slot)
         Scaleform_RefCountImpl_Release(object);
     }
 }
-}   // namespace ns_Scaleform_Render_MeshKeySetHandle_releaseCache
 
 // @f4 0x14236eeb0
-namespace ns_Scaleform_Render_MeshKeySet_releaseDelegate_RenderThread {
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
 void Scaleform_Render_MeshKeySet_releaseDelegate_RenderThread(uint64_t self)
@@ -2562,10 +2529,8 @@ void Scaleform_Render_MeshKeySet_releaseDelegate_RenderThread(uint64_t self)
     *reinterpret_cast<uint64_t*>(self + 0x20) = 0;
     return;
 }
-}   // namespace ns_Scaleform_Render_MeshKeySet_releaseDelegate_RenderThread
 
 // @f4 0x142b31850
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_MeshKey {
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -2576,4 +2541,3 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_MeshKey

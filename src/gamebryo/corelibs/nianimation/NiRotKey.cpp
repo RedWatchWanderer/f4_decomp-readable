@@ -53,7 +53,6 @@ int NiRotKey_RegisterLoader()
 }   // namespace ns_NiRotKey_RegisterLoader
 
 // @f4 0x141c2dcb0
-namespace ns_NiRotKey_RegisterSupportedFunctions {
 extern void* NiAnimationKey_ms_interps[];
 extern unsigned __int64 NiAnimationKey_ms_curves[];
 extern void* NiAnimationKey_ms_equals[];
@@ -75,7 +74,6 @@ void NiRotKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int auiA
 	NiAnimationKey_ms_inserts[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
 	NiAnimationKey_ms_fillderived[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = (void*)NiRotKey_FillDerivedVals;
 }
-}   // namespace ns_NiRotKey_RegisterSupportedFunctions
 
 // @f4 0x141c2dd20
 namespace ns_NiRotKey_CreateFromStream {
@@ -106,13 +104,11 @@ void NiRotKey_LoadBinary(UpdateState* state, void* argument)
 }   // namespace ns_NiRotKey_LoadBinary
 
 // @f4 0x141c2dd70
-namespace ns_NiRotKey_SaveToStream {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiRotKey_SaveToStream()
 {
 }
-}   // namespace ns_NiRotKey_SaveToStream
 
 // @f4 0x141c2dd80
 namespace ns_NiRotKey_SaveBinary {
@@ -258,13 +254,11 @@ void* NiRotKeyautoloader_ctor(void* apArg1)
 }   // namespace ns_NiRotKeyautoloader_ctor
 
 // @f4 0x141c2e440
-namespace ns_NiRotKey_Copy {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiRotKey_Copy()
 {
 }
-}   // namespace ns_NiRotKey_Copy
 
 // @f4 0x141c2e450
 namespace ns_NiRotKey_CreateArray {
@@ -276,13 +270,11 @@ int NiRotKey_CreateArray()
 }   // namespace ns_NiRotKey_CreateArray
 
 // @f4 0x141c2e460
-namespace ns_NiRotKey_DeleteArray {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiRotKey_DeleteArray()
 {
 }
-}   // namespace ns_NiRotKey_DeleteArray
 
 // @f4 0x142af1290
 namespace ns_init_NiRotKey_ms_kDefault {
@@ -306,7 +298,6 @@ int init_NiRotKey_ms_kDefault()
 }   // namespace ns_init_NiRotKey_ms_kDefault
 
 // @f4 0x142af1320
-namespace ns_init_theNiRotKeyautoloader {
 extern uint32_t NiRotKeyautoloaderresult;
 
 uint32_t NiRotKey_RegisterLoader();
@@ -316,4 +307,3 @@ void init_theNiRotKeyautoloader()
 {
     NiRotKeyautoloaderresult = NiRotKey_RegisterLoader();
 }
-}   // namespace ns_init_theNiRotKeyautoloader

@@ -181,7 +181,6 @@ uint64_t NiFormArray_GetFormAt(Array* array, uint32_t index)
 }   // namespace ns_NiFormArray_GetFormAt
 
 // @f4 0x1401e2200
-namespace ns_NiTMallocInterface_TESForm_Allocate {
 extern void* NiMalloc_uint64(unsigned __int64 size);
 
 // src: reasoned - allocates storage for a count of eight-byte elements.
@@ -189,7 +188,6 @@ void* AllocateEightByteElements(unsigned int count)
 {
     return NiMalloc_uint64(static_cast<unsigned __int64>(count) * 8);
 }
-}   // namespace ns_NiTMallocInterface_TESForm_Allocate
 
 // @f4 0x1401e2210
 namespace ns_NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact {

@@ -257,7 +257,6 @@ bool CombatEvents_lambda_851a0a45_operator_call(void* context, ManagedObject* co
 }   // namespace ns_CombatEvents_lambda_851a0a45_operator_call
 
 // @f4 0x1408bf6c0
-namespace ns_CombatEvents_lambda_851a0a45_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -274,7 +273,6 @@ bool CombatEvents_lambda_851a0a45_helper_func_cdecl(ManagedObject* const& object
     }
     return true;
 }
-}   // namespace ns_CombatEvents_lambda_851a0a45_helper_func_cdecl
 
 // @f4 0x142a72650
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatEvents {
@@ -364,7 +362,6 @@ void init_DEG_1_CombatEvents()
 }   // namespace ns_init_DEG_1_CombatEvents
 
 // @f4 0x142a72700
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatEvents {
 extern unsigned char EmptyIdentifierSC_CombatEvents[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -372,7 +369,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatEvents()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatEvents, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatEvents
 
 // @f4 0x142a72710
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatEvents {
@@ -468,13 +464,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatEvents
 
 // @f4 0x142bc5b00
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatEvents {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatEvents()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatEvents
 
 // @f4 0x142bc5b10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatEvents {

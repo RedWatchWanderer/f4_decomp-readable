@@ -2886,14 +2886,12 @@ hkMultipleVertexBuffer::VertexBufferInfo& hkArray<hkMultipleVertexBuffer::Vertex
 }   // namespace ns_hkArray_expandOne_VertexBufferInfo
 
 // @f4 0x141f62030
-namespace ns_hkMultipleVertexBuffer_getClassType {
 extern unsigned char hkMultipleVertexBufferClass[];
 
 void* hkMultipleVertexBuffer_getClassType()
 {
     return hkMultipleVertexBufferClass;
 }
-}   // namespace ns_hkMultipleVertexBuffer_getClassType
 
 // @f4 0x141f62040
 namespace ns_hkMultipleVertexBuffer_getNumVertices {

@@ -768,7 +768,6 @@ void BSDFPrePassShader::RestoreGeometry(BSRenderPass* apCurrentPass)
 }   // namespace ns_BSDFPrePassShader_RestoreGeometry
 
 // @f4 0x142867950
-namespace ns_BSDFPrePassShader_GetTechniqueName {
 void BSDFPrePassShader_GetTechniqueName(const void* shader, unsigned int flags, char* name, unsigned int capacity)
 {
     strcpy_s(name, capacity, "PP");
@@ -837,7 +836,6 @@ void BSDFPrePassShader_GetTechniqueName(const void* shader, unsigned int flags, 
     if (flags & (1u << 31))
         strcat_s(name, capacity, "Face");
 }
-}   // namespace ns_BSDFPrePassShader_GetTechniqueName
 
 // @f4 0x142867cc0
 namespace ns_BSDFPrePassShader_SetDefaultZMode {
@@ -852,14 +850,12 @@ void BSDFPrePassShader_SetDefaultZMode(uint32_t a_value)
 }   // namespace ns_BSDFPrePassShader_SetDefaultZMode
 
 // @f4 0x142867cd0
-namespace ns_BSDFPrePassShader_GetBonesVertexConstant {
 class BSDFPrePassShader;
 
 unsigned int BSDFPrePassShader_GetBonesVertexConstant(const BSDFPrePassShader*)
 {
     return 26u;
 }
-}   // namespace ns_BSDFPrePassShader_GetBonesVertexConstant
 
 // @f4 0x142867ce0
 namespace ns_BSDFPrePassShader_lambda_b1b998a0_ctor {
@@ -897,7 +893,6 @@ bool __fastcall BSDFPrePassShader_lambda_b1b998a0_operator_call(  // src: PDB 1.
 }   // namespace ns_BSDFPrePassShader_lambda_b1b998a0_operator_call
 
 // @f4 0x142867d80
-namespace ns_BSDFPrePassShader_lambda_f86af920_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -907,7 +902,6 @@ bool BSDFPrePassShader_lambda_f86af920_operator_call(void*, void** handle)
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_BSDFPrePassShader_lambda_f86af920_operator_call
 
 // @f4 0x142867da0
 namespace ns_BSDFPrePassShader_lambda_f86af920_helper_func_cdecl {
@@ -1413,7 +1407,6 @@ void BSGraphics::Renderer::SetDSTextureMode(unsigned int auiStage, BSGraphics::T
 }   // namespace ns_BSGraphics_Renderer_SetDSTextureMode
 
 // @f4 0x142b4cf70
-namespace ns_init_spBoneTintingMaskTexture {
 // src: reasoned name (thin registration thunk: forwards the address of a
 // callback object/function to a registrar)
 void atexit_atonexit(void (*callback)());
@@ -1423,7 +1416,6 @@ void init_spBoneTintingMaskTexture()
 {
     atexit_atonexit(atexit_spBoneTintingMaskTexture);
 }
-}   // namespace ns_init_spBoneTintingMaskTexture
 
 // @f4 0x142b4cf80
 namespace ns_init_spBoneTintingScanTexture {
@@ -1473,11 +1465,9 @@ void atexit_spBoneTintingScanTexture()
 }   // namespace ns_atexit_spBoneTintingScanTexture
 
 // @f4 0x142c0a250
-namespace ns_atexit_BSDFPrePassShader_SetupGeometry_strBoneTintingED {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char strBoneTintingED_BSDFPrePassShader;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSDFPrePassShader_SetupGeometry_strBoneTintingED() { BSFixedString_dtor(&strBoneTintingED_BSDFPrePassShader); }
-}   // namespace ns_atexit_BSDFPrePassShader_SetupGeometry_strBoneTintingED

@@ -771,14 +771,12 @@ void TESSound_UnClone3D(void)
 }   // namespace ns_TESSound_UnClone3D
 
 // @f4 0x140559f90
-namespace ns_TESSound_lambda_69ec7c03_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESSound_lambda_69ec7c03_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_TESSound_lambda_69ec7c03_ctor
 
 // @f4 0x140559fa0
 namespace ns_TESSound_lambda_69ec7c03_operator_call {
@@ -859,7 +857,6 @@ bool TESSound_lambda_e8e9046b_helper_func_cdecl(ManagedObject* const& object)
 }   // namespace ns_TESSound_lambda_e8e9046b_helper_func_cdecl
 
 // @f4 0x14055a180
-namespace ns_TESSound_lambda_133e8229_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -868,7 +865,6 @@ bool TESSound_lambda_133e8229_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_TESSound_lambda_133e8229_operator_call
 
 // @f4 0x14055a1a0
 namespace ns_TESSound_lambda_133e8229_helper_func_cdecl {
@@ -1230,7 +1226,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESSound()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESSound
 
 // @f4 0x1429d2a10
-namespace ns_init_sSoundFactory {
 extern void* sSoundFactory;
 extern void* ConcreteObjectFormFactory_TESSound_18_23_8_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -1243,4 +1238,3 @@ void init_sSoundFactory()
 	sSoundFactory = ConcreteObjectFormFactory_TESSound_18_23_8_vftable;
 	atexit_atonexit(atexit_sSoundFactory);
 }
-}   // namespace ns_init_sSoundFactory

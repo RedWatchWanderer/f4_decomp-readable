@@ -165,7 +165,6 @@ bool hkbBlenderGenerator::isValid(const hkbCharacter* character, hkStringPtr& er
 }   // namespace ns_hkbBlenderGenerator_isValid
 
 // @f4 0x1418cbf40
-namespace ns_hkbBlenderGenerator_canRecycleOutput {
 uint8_t hkbBlenderGenerator_canRecycleOutput(int64_t self)
 {
   if ((((fields::hkbBlenderGenerator *)self)->m_numActiveChildren == 1) && (((fields::hkbBlenderGenerator *)self)->m_referencePoseWeightThreshold == 0.0)) {
@@ -173,7 +172,6 @@ uint8_t hkbBlenderGenerator_canRecycleOutput(int64_t self)
   }
   return 0;
 }
-}   // namespace ns_hkbBlenderGenerator_canRecycleOutput
 
 // @f4 0x1418cce60
 namespace ns_hkbBlenderGenerator_setBoneWeight {

@@ -126,12 +126,10 @@ void TESLoadScreen_dtor(Object* apThis)
 }   // namespace ns_TESLoadScreen_dtor
 
 // @f4 0x1404df870
-namespace ns_TESLoadScreen_InitializeData {
 // Does nothing (an empty override or callback).
 void TESLoadScreen_InitializeData()
 {
 }
-}   // namespace ns_TESLoadScreen_InitializeData
 
 // @f4 0x1404df880
 namespace ns_TESLoadScreen_ClearData {
@@ -573,7 +571,6 @@ bool Object::TESLoadScreen_IsDefaultLoadScreen() const
 }   // namespace ns_TESLoadScreen_IsDefaultLoadScreen
 
 // @f4 0x1404dff70
-namespace ns_TESLoadScreen_GetLoadNIF {
 // src: reasoned — locates the shared component of the two supported form types.
 void *GetSupportedNestedFormComponent(const void *object) {
   void **holder = *reinterpret_cast<void **const *>(
@@ -587,7 +584,6 @@ void *GetSupportedNestedFormComponent(const void *object) {
   }
   return 0;
 }
-}   // namespace ns_TESLoadScreen_GetLoadNIF
 
 // @f4 0x1404dffa0
 namespace ns_TESLoadScreen_GetLoadingText {
@@ -618,7 +614,6 @@ unsigned int* TESLoadScreen_lambda_1daff324_ctor(unsigned int* self, const unsig
 }   // namespace ns_TESLoadScreen_lambda_1daff324_ctor
 
 // @f4 0x1404dffc0
-namespace ns_TESLoadScreen_lambda_1daff324_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -631,7 +626,6 @@ bool TESLoadScreen_lambda_1daff324_operator_call(const uint32_t& key, void* cons
     }
     return false;
 }
-}   // namespace ns_TESLoadScreen_lambda_1daff324_operator_call
 
 // @f4 0x1404e0040
 namespace ns_TESLoadScreen_lambda_3009f38c_operator_call {
@@ -650,7 +644,6 @@ bool TESLoadScreen_lambda_3009f38c_operator_call(const uint32_t& key, void* cons
 }   // namespace ns_TESLoadScreen_lambda_3009f38c_operator_call
 
 // @f4 0x1404e00d0
-namespace ns_TESLoadScreen_lambda_f6caae38_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -659,7 +652,6 @@ bool TESLoadScreen_lambda_f6caae38_operator_call(void*, void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_TESLoadScreen_lambda_f6caae38_operator_call
 
 // @f4 0x1404e00f0
 namespace ns_TESLoadScreen_lambda_f6caae38_helper_func_cdecl {
@@ -704,7 +696,6 @@ bool TESLoadScreen_lambda_10e2142b_operator_call(void* unused, Record** recordSl
 }   // namespace ns_TESLoadScreen_lambda_10e2142b_operator_call
 
 // @f4 0x1404e0190
-namespace ns_TESLoadScreen_lambda_10e2142b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -721,7 +712,6 @@ bool TESLoadScreen_lambda_10e2142b_helper_func_cdecl(ManagedObject* const& objec
     }
     return true;
 }
-}   // namespace ns_TESLoadScreen_lambda_10e2142b_helper_func_cdecl
 
 // @f4 0x1404e0220
 namespace ns_ConcreteFormFactory_TESLoadScreen_84_ctor {
@@ -1044,7 +1034,6 @@ void* ConcreteFormFactory_TESLoadScreen_84_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_TESLoadScreen_84_GetFormName
 
 // @f4 0x1404e05b0
-namespace ns_ConcreteObjectFormFactory_TESLoadScreen_84_26_4_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -1053,7 +1042,6 @@ OBJECT_CATEGORY_TYPE GetTESLoadScreenFactoryObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
 }
-}   // namespace ns_ConcreteObjectFormFactory_TESLoadScreen_84_26_4_GetObjectCategory
 
 // @f4 0x1404e05c0
 namespace ns_ConcreteObjectFormFactory_TESLoadScreen_84_26_4_GetObjectName {
@@ -1087,7 +1075,6 @@ unsigned ConcreteObjectFormFactory<TESLoadScreen, 84, 26, 4>::GetObjectType() co
 }   // namespace ns_ConcreteObjectFormFactory_TESLoadScreen_84_26_4_GetObjectType
 
 // @f4 0x1429d1360
-namespace ns_init_DEG_15_TESLoadScreen {
 extern float DEG_1_TESLoadScreen;
 extern float real_41700000;
 extern float DEG_15_TESLoadScreen;
@@ -1096,7 +1083,6 @@ void init_DEG_15_TESLoadScreen()
 {
 	DEG_15_TESLoadScreen = real_41700000 * DEG_1_TESLoadScreen;
 }
-}   // namespace ns_init_DEG_15_TESLoadScreen
 
 // @f4 0x1429d1380
 namespace ns_init_DEG_1_TESLoadScreen {
@@ -1110,7 +1096,6 @@ void init_DEG_1_TESLoadScreen()
 }   // namespace ns_init_DEG_1_TESLoadScreen
 
 // @f4 0x1429d13a0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESLoadScreen {
 extern unsigned char EmptyIdentifierSC_TESLoadScreen[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1118,7 +1103,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESLoadScreen()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESLoadScreen, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESLoadScreen
 
 // @f4 0x1429d13b0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESLoadScreen {
@@ -1133,7 +1117,6 @@ float init_bhkConvert_fBS2HkScaleSC_TESLoadScreen()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESLoadScreen
 
 // @f4 0x1429d13d0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESLoadScreen {
 extern float DEG_15_TESLoadScreen;
 extern float fMaxAngleToConsiderForwardC_TESLoadScreen;
 
@@ -1141,7 +1124,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESLoadScreen()
 {
     fMaxAngleToConsiderForwardC_TESLoadScreen = DEG_15_TESLoadScreen;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESLoadScreen
 
 // @f4 0x1429d13f0
 namespace ns_init_Movement_Constants_fSmallAngleS_TESLoadScreen {
@@ -1155,7 +1137,6 @@ void init_Movement_Constants_fSmallAngleS_TESLoadScreen()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESLoadScreen
 
 // @f4 0x1429d1410
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESLoadScreen {
 extern float DEG_1_TESLoadScreen;
 extern float fSmallAngleSpeedS_TESLoadScreen;
 
@@ -1163,7 +1144,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESLoadScreen()
 {
     fSmallAngleSpeedS_TESLoadScreen = DEG_1_TESLoadScreen;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESLoadScreen
 
 // @f4 0x1429d1430
 namespace ns_init_sLoadScreenFactory {
@@ -1182,7 +1162,6 @@ void init_sLoadScreenFactory()
 }   // namespace ns_init_sLoadScreenFactory
 
 // @f4 0x1429d1460
-namespace ns_init_bhkConvert_vBS2HkScaleSC_TESLoadScreen {
 extern "C" float fBS2HkScaleSC_TESLoadScreen;
 extern "C" float vBS2HkScaleSC_TESLoadScreen;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESLoadScreen;
@@ -1196,7 +1175,6 @@ void init_bhkConvert_vBS2HkScaleSC_TESLoadScreen()
     vBS2HkScaleSC_m128_f32_1_TESLoadScreen = v;
     vBS2HkScaleSC_m128_f32_2_TESLoadScreen = v;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESLoadScreen
 
 // @f4 0x1429d1490
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TESLoadScreen {
@@ -1216,7 +1194,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESLoadScreen()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESLoadScreen
 
 // @f4 0x142b6c3c0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLoadScreen {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
@@ -1231,4 +1208,3 @@ void DestroyNiPtrArray() {
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLoadScreen

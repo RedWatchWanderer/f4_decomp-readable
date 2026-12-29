@@ -1877,7 +1877,6 @@ void hknpRefWorldCinfo_operator_new(unsigned long long value)
 }   // namespace ns_hknpRefWorldCinfo_operator_new
 
 // @f4 0x141f94140
-namespace ns_hknpPhysicsSceneData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1891,7 +1890,6 @@ void hknpPhysicsSceneData_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpPhysicsSceneData_operator_delete
 
 // @f4 0x141f941b0
 namespace ns_hkRefPtr_hknpPhysicsSystemData_scalar_deleting_dtor {

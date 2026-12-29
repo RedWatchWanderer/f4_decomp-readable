@@ -3,7 +3,6 @@
 #include <atomic>
 
 // @f4 0x142938060
-namespace ns_InitCriticalSection {
 extern unsigned char criticalSectionInitialized;
 extern unsigned char g_Lock;
 
@@ -17,7 +16,6 @@ void InitCriticalSection()
         criticalSectionInitialized = static_cast<unsigned char>(guard | 1);
     }
 }
-}   // namespace ns_InitCriticalSection
 
 // @f4 0x142938090
 namespace ns_DeInitCriticalSection {

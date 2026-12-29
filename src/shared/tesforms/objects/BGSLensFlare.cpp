@@ -457,7 +457,6 @@ NiRefObject** NiPointer_BSLensFlareSpriteRenderData_scalar_deleting_dtor(NiRefOb
 #pragma pop_macro("NI_REF_OBJECT_DECLARED")
 
 // @f4 0x1402f0000
-namespace ns_BGSLensFlare_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -478,7 +477,6 @@ void* BGSLensFlare_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_BGSLensFlare_scalar_deleting_dtor
 
 // @f4 0x1402f0070
 namespace ns_BSTArray_AddUninitialized_BSLensFlareSpriteRenderData {
@@ -675,7 +673,6 @@ void* ConcreteFormFactory_BGSLensFlare_155_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_BGSLensFlare_155_GetFormName
 
 // @f4 0x1402f0240
-namespace ns_ConcreteObjectFormFactory_BGSLensFlare_155_123_6_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -684,7 +681,6 @@ OBJECT_CATEGORY_TYPE GetBGSLensFlareFactoryObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x6);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSLensFlare_155_123_6_GetObjectCategory
 
 // @f4 0x1402f0250
 namespace ns_ConcreteObjectFormFactory_BGSLensFlare_155_123_6_GetObjectName {
@@ -738,7 +734,6 @@ void Object::NiPointer_BSLensFlareSpriteRenderData_Release(Inner* a_object)
 }   // namespace ns_NiPointer_BSLensFlareSpriteRenderData_Release
 
 // @f4 0x1429c17b0
-namespace ns_init_sLensFlareFactory {
 extern void* sLensFlareFactory;
 extern void* ConcreteObjectFormFactory_BGSLensFlare_155_123_6_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -751,4 +746,3 @@ void init_sLensFlareFactory()
 	sLensFlareFactory = ConcreteObjectFormFactory_BGSLensFlare_155_123_6_vftable;
 	atexit_atonexit(atexit_sLensFlareFactory);
 }
-}   // namespace ns_init_sLensFlareFactory

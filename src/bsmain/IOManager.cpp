@@ -2856,9 +2856,7 @@ IOSystemTask::~IOSystemTask()
 }   // namespace ns_IOSystemTask_dtor
 
 // @f4 0x141ca4da0
-namespace ns_IOManager_lambda_05ba3c6c_ctor {
 void* IOManager_lambda_05ba3c6c_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_IOManager_lambda_05ba3c6c_ctor
 
 // @f4 0x141ca4db0
 namespace ns_IOManager_lambda_05ba3c6c_operator_call {
@@ -3916,7 +3914,6 @@ void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
 }   // namespace ns_BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_LeftRight
 
 // @f4 0x141ca5b70
-namespace ns_BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_RightLeft {
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
 void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
     uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[2]);
@@ -3942,7 +3939,6 @@ void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
     }
     pivot[5] = (pivot[5] & 1) | oldParent;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_RightLeft
 
 // @f4 0x141ca5be0
 namespace ns_std_move_IOTask {
@@ -5472,7 +5468,6 @@ void WaitForWorkerCompletion(const void *worker) {
 }   // namespace ns_IOManagerThread_WaitExit
 
 // @f4 0x142af43e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_IOManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_IOManager();
 void atexit_atonexit(void (*cleanup)());
 
@@ -5481,7 +5476,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_IOManager()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_IOManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_IOManager
 
 // @f4 0x142bfe390
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_IOManager {

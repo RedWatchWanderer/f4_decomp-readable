@@ -1074,7 +1074,6 @@ void BSTSingletonSDMBase_InitSDM_BSInputEventQueue()
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSInputEventQueue
 
 // @f4 0x141b2cf60
-namespace ns_BSTSingletonSDM_BSInputEventQueue_BSTSingletonSDMOpStaticBuffer_KillSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 void BSInputEventQueue_dtor(void*);
 
@@ -1086,7 +1085,6 @@ void BSTSingletonSDM_BSInputEventQueue_BSTSingletonSDMOpStaticBuffer_KillSDM()
         BSTSingletonSDMBase_pinstanceS_BSInputEventQueue = 0;
     }
 }
-}   // namespace ns_BSTSingletonSDM_BSInputEventQueue_BSTSingletonSDMOpStaticBuffer_KillSDM
 
 // @f4 0x141b2cf90
 namespace ns_BSTSingletonSDMBase_KillSDM_BSInputEventQueue {

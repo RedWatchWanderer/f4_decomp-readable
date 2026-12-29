@@ -230,7 +230,6 @@ __m128 hkMath_quadAsin_hkaSignedQuaternion(const __m128* input) {
 }   // namespace ns_hkMath_quadAsin_hkaSignedQuaternion
 
 // @f4 0x141fbe920
-namespace ns_hkMath_quadAcos_hkaSignedQuaternion {
 extern const __m128 hkMath_hkSse_floatOne;
 extern const __m128 hkMath_hkSse_signMask;
 extern const __m128 coeff4_hkaSignedQuaternion;
@@ -263,7 +262,6 @@ __m128 hkMath_quadAcos_hkaSignedQuaternion(__m128 value)
     __m128 selected = _mm_or_ps(_mm_andnot_ps(isSmall, folded), _mm_and_ps(isSmall, magnitude));
     return _mm_sub_ps(hkMath_hkSse_piOver2, _mm_xor_ps(selected, sign));
 }
-}   // namespace ns_hkMath_quadAcos_hkaSignedQuaternion
 
 // @f4 0x141fbea40
 namespace ns_hkMath_acos_hkaSignedQuaternion {
@@ -450,13 +448,11 @@ void hkaSignedQuaternion::packSignedQuaternion32(const hkQuaternionf* in, unsign
 #pragma pop_macro("hkSse_signMask")
 
 // @f4 0x141fbf4d0
-namespace ns_hkaSignedQuaternion_packSignedQuaternion128 {
 // Copies a 16-byte value from an aligned source to a possibly unaligned destination.
 void hkaSignedQuaternion_packSignedQuaternion128(const float* src, float* dst)
 {
     _mm_storeu_ps(dst, _mm_load_ps(src));
 }
-}   // namespace ns_hkaSignedQuaternion_packSignedQuaternion128
 
 // @f4 0x141fbf4e0
 #pragma push_macro("hkSse_floatHalf")
@@ -517,12 +513,10 @@ void hkaSignedQuaternion_handleEndianSignedQuaternion24()
 }   // namespace ns_hkaSignedQuaternion_handleEndianSignedQuaternion24
 
 // @f4 0x141fbfdc0
-namespace ns_hkaSignedQuaternion_handleEndianSignedQuaternion16 {
 // Does nothing (an empty override or callback).
 void hkaSignedQuaternion_handleEndianSignedQuaternion16()
 {
 }
-}   // namespace ns_hkaSignedQuaternion_handleEndianSignedQuaternion16
 
 // @f4 0x141fbfdd0
 namespace ns_hkaSignedQuaternion_handleEndianSignedQuaternion32 {
@@ -530,12 +524,10 @@ inline void swapByte(char& a,char& b){char hi=b;char lo=a;a=hi;b=lo;} void hkaSi
 }   // namespace ns_hkaSignedQuaternion_handleEndianSignedQuaternion32
 
 // @f4 0x141fbfe00
-namespace ns_hkaSignedQuaternion_handleEndianSignedQuaternion40 {
 // Does nothing (an empty override or callback).
 void hkaSignedQuaternion_handleEndianSignedQuaternion40()
 {
 }
-}   // namespace ns_hkaSignedQuaternion_handleEndianSignedQuaternion40
 
 // @f4 0x141fbfe10
 namespace ns_hkaSignedQuaternion_handleEndianSignedQuaternion48 {
@@ -567,14 +559,12 @@ void ReverseByteOrderOf4Dwords(uint8_t* bytes) {
 }   // namespace ns_hkaSignedQuaternion_handleEndianSignedQuaternion128
 
 // @f4 0x141fbfee0
-namespace ns_hkaSignedQuaternion_getApproximateAccuracySignedQuaternion16 {
 extern float real_3e800000;
 
 float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion16()
 {
     return real_3e800000;
 }
-}   // namespace ns_hkaSignedQuaternion_getApproximateAccuracySignedQuaternion16
 
 // @f4 0x141fbfef0
 namespace ns_hkaSignedQuaternion_getApproximateAccuracySignedQuaternion24 {
@@ -587,14 +577,12 @@ float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion24()
 }   // namespace ns_hkaSignedQuaternion_getApproximateAccuracySignedQuaternion24
 
 // @f4 0x141fbff00
-namespace ns_hkaSignedQuaternion_getApproximateAccuracySignedQuaternion32 {
 extern float real_3c000000;
 
 float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion32()
 {
     return real_3c000000;
 }
-}   // namespace ns_hkaSignedQuaternion_getApproximateAccuracySignedQuaternion32
 
 // @f4 0x141fbff10
 namespace ns_hkaSignedQuaternion_getApproximateAccuracySignedQuaternion40 {
@@ -607,14 +595,12 @@ float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion40()
 }   // namespace ns_hkaSignedQuaternion_getApproximateAccuracySignedQuaternion40
 
 // @f4 0x141fbff20
-namespace ns_hkaSignedQuaternion_getApproximateAccuracySignedQuaternion48 {
 extern float real_39000000;
 
 float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion48()
 {
     return real_39000000;
 }
-}   // namespace ns_hkaSignedQuaternion_getApproximateAccuracySignedQuaternion48
 
 // @f4 0x141fbff30
 namespace ns_hkaSignedQuaternion_getApproximateAccuracySignedQuaternion128 {
@@ -627,13 +613,11 @@ float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion128()
 }   // namespace ns_hkaSignedQuaternion_getApproximateAccuracySignedQuaternion128
 
 // @f4 0x141fbff40
-namespace ns_hkVector4fComparison_allAreSet_3 {
 // Answers whether the sign bits of both the first and the second lane of the vector are set.
 int hkVector4fComparison_allAreSet_3(const __m128* value)
 {
     return (_mm_movemask_ps(*value) & 3) == 3;
 }
-}   // namespace ns_hkVector4fComparison_allAreSet_3
 
 // @f4 0x141fbff60
 namespace ns_hkSimdFloat32_getConstant_9 {
@@ -664,7 +648,6 @@ const void* BGSProcedureRangeExecState::hkVector4f_getConstant_9() const
 }   // namespace ns_hkVector4f_getConstant_9
 
 // @f4 0x141fbff80
-namespace ns_hkVector4f_getIndexOfMaxAbsComponent_4 {
 extern "C" uint8_t hkVector4Comparison_maskToLastIndex_2[];
 
 extern "C" uint32_t hkVector4f_getIndexOfMaxAbsComponent_4(const float* values)
@@ -681,7 +664,6 @@ extern "C" uint32_t hkVector4f_getIndexOfMaxAbsComponent_4(const float* values)
     int32_t mask = _mm_movemask_ps(cmp);
     return hkVector4Comparison_maskToLastIndex_2[static_cast<int64_t>(mask)];
 }
-}   // namespace ns_hkVector4f_getIndexOfMaxAbsComponent_4
 
 // @f4 0x141fbffc0
 namespace ns_hkVector4f_setPermutation_306 {
@@ -693,13 +675,11 @@ void hkVector4f_setPermutation_306(__m128* out, const __m128* value)
 }   // namespace ns_hkVector4f_setPermutation_306
 
 // @f4 0x141fbffd0
-namespace ns_hkVector4f_setPermutation_786 {
 // Stores the vector with its components permuted (shuffle 0x9C: x, w, y, z) into the output.
 void hkVector4f_setPermutation_786(__m128* out, const __m128* value)
 {
     *out = _mm_shuffle_ps(*value, *value, 0x9C);
 }
-}   // namespace ns_hkVector4f_setPermutation_786
 
 // @f4 0x141fc0010
 namespace ns_hkIntVector_setSelect_2 {
@@ -715,7 +695,6 @@ void hkIntVector_setSelect_2(__m128i* result, const __m128i* source1, const __m1
 }   // namespace ns_hkIntVector_setSelect_2
 
 // @f4 0x141fc0040
-namespace ns_hkIntVector_setSelect_5 {
 extern __m128i hkVector4fComparison_maskToComparison_20_hkaSignedQuaternion;
 
 void hkIntVector_setSelect_5(__m128i* result, const __m128i* source1, const __m128i* source2)
@@ -725,7 +704,6 @@ void hkIntVector_setSelect_5(__m128i* result, const __m128i* source1, const __m1
     __m128i selected = _mm_or_si128(_mm_andnot_si128(mask, _mm_load_si128(source2)), _mm_and_si128(first, hkVector4fComparison_maskToComparison_20_hkaSignedQuaternion));
     _mm_store_si128(result, selected);
 }
-}   // namespace ns_hkIntVector_setSelect_5
 
 // @f4 0x141fc0070
 namespace ns_hkIntVector_setShiftLeft32_4 {
@@ -737,7 +715,6 @@ void hkIntVector_setShiftLeft32_4(__m128i* out, const __m128i* value)
 }   // namespace ns_hkIntVector_setShiftLeft32_4
 
 // @f4 0x141fc0080
-namespace ns_hkIntVector_splatImmediate32_7 {
 extern const __m128i xmm_00000007000000070000000700000007;  // a constant integer vector
 
 // Stores the constant integer vector xmm_00000007000000070000000700000007 into the output.
@@ -745,7 +722,6 @@ void hkIntVector_splatImmediate32_7(__m128i* out)
 {
     *out = xmm_00000007000000070000000700000007;
 }
-}   // namespace ns_hkIntVector_splatImmediate32_7
 
 // @f4 0x141fc00c0
 namespace ns_hkIntVector_setPermuteU8 {

@@ -188,7 +188,6 @@ bool ReparentChildrenByName(NiAVObject* apSceneRoot, const BSFixedString& arFrom
 }   // namespace ns_ScenegraphUtils_ReparentChildrenByName
 
 // @f4 0x140d56410
-namespace ns_ScenegraphUtils_AccumulateTransformToChild {
 void NiTransform_MakeIdentity(char*);
 void ScenegraphUtils_AccumulateTransformToChildRec(char*, char*, char*);
 
@@ -202,7 +201,6 @@ void ScenegraphUtils_AccumulateTransformToChild(char* apParentObject, char* apCh
     }
     ScenegraphUtils_AccumulateTransformToChildRec(apParentObject, apChildObject, arTransf);
 }
-}   // namespace ns_ScenegraphUtils_AccumulateTransformToChild
 
 // @f4 0x140d56460
 namespace ns_FindbhkNiCollisionObject {
@@ -459,7 +457,6 @@ namespace BSVisit
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_FindCollisionObjectFunctor
 
 // @f4 0x140d566e0
-namespace ns_FindCollisionObjectFunctor_operator_call {
 char* bhkNPCollisionObject_GetbhkNPCollisionObject(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -470,4 +467,3 @@ uint32_t FindCollisionObjectFunctor_operator_call(char* arg0, char* arg1)
     bool value2 = result1 != 0;
     return value2;
 }
-}   // namespace ns_FindCollisionObjectFunctor_operator_call

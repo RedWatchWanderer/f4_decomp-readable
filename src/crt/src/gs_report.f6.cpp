@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 // @f4 0x1429373bc
-namespace ns_report_gsfailure {
 extern "C" void __crtCapturePreviousContext(void* context);
 extern "C" uint64_t __security_cookie;
 
@@ -45,4 +44,3 @@ void report_gsfailure(uint64_t stackCookie)
 
     raise_securityfailure(&GS_ExceptionPointers);
 }
-}   // namespace ns_report_gsfailure

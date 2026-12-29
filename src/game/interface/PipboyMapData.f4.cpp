@@ -4740,7 +4740,6 @@ PipboyPrimitiveValue<BSString>::PipboyPrimitiveValue(BSString aValue, PipboyValu
 }   // namespace ns_PipboyPrimitiveValue_BSStringT_char_1_DynamicMemoryManagementPol_ctor
 
 // @f4 0x140c2c3e0
-namespace ns_PipboyThrottleSettings_unsigned_char_ctor {
 template <class T>
 class PipboyThrottleSettings;
 
@@ -4760,7 +4759,6 @@ PipboyThrottleSettings<unsigned char>::PipboyThrottleSettings()
     DelayMs = -1.0f;
     Predicate = nullptr;
 }
-}   // namespace ns_PipboyThrottleSettings_unsigned_char_ctor
 
 // @f4 0x140c2c480
 namespace ns_PipboyThrottleSettings_bool_ctor {

@@ -209,7 +209,6 @@ ConcreteFormFactory<BGSOutfit, 128>* ConcreteObjectFormFactory_BGSOutfit_128_83_
 #pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
 
 // @f4 0x1402f8bc0
-namespace ns_BGSOutfit_scalar_deleting_dtor {
 // Engine globals for the heap hooks and the shared heap state.
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -230,7 +229,6 @@ void* BGSOutfit_scalar_deleting_dtor(void* object, uint32_t flags)
     }
     return object;
 }
-}   // namespace ns_BGSOutfit_scalar_deleting_dtor
 
 // @f4 0x1402f8c20
 namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_Add_BGSOutfit {
@@ -316,7 +314,6 @@ BGSOutfit* ConcreteFormFactory_BGSOutfit_128_Create()
 }   // namespace ns_ConcreteFormFactory_BGSOutfit_128_Create
 
 // @f4 0x1402f8d10
-namespace ns_ConcreteFormFactory_BGSOutfit_128_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -325,7 +322,6 @@ ENUM_FORM_ID GetBGSOutfitFactoryFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x80);
 }
-}   // namespace ns_ConcreteFormFactory_BGSOutfit_128_GetFormID
 
 // @f4 0x1402f8d20
 namespace ns_ConcreteFormFactory_BGSOutfit_128_GetFormName {
@@ -340,7 +336,6 @@ void* ConcreteFormFactory_BGSOutfit_128_GetFormName(UnkObject* self) {
 }   // namespace ns_ConcreteFormFactory_BGSOutfit_128_GetFormName
 
 // @f4 0x1402f8d30
-namespace ns_ConcreteObjectFormFactory_BGSOutfit_128_83_1_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -349,7 +344,6 @@ OBJECT_CATEGORY_TYPE GetBGSOutfitFactoryObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x1);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSOutfit_128_83_1_GetObjectCategory
 
 // @f4 0x1402f8d40
 namespace ns_ConcreteObjectFormFactory_BGSOutfit_128_83_1_GetObjectName {
@@ -364,7 +358,6 @@ void* ConcreteObjectFormFactory_BGSOutfit_128_83_1_GetObjectName(UnkObject* self
 }   // namespace ns_ConcreteObjectFormFactory_BGSOutfit_128_83_1_GetObjectName
 
 // @f4 0x1402f8d50
-namespace ns_ConcreteObjectFormFactory_BGSOutfit_128_83_1_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -373,7 +366,6 @@ OBJECT_TYPE GetBGSOutfitFactoryObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x53);
 }
-}   // namespace ns_ConcreteObjectFormFactory_BGSOutfit_128_83_1_GetObjectType
 
 // @f4 0x1402f8d60
 namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_QAllocSize {
@@ -409,7 +401,6 @@ void TESFormPtrArray::SetAllocSize(uint32_t newSize)
 }   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_SetAllocSize
 
 // @f4 0x1429c2170
-namespace ns_init_sOutfitFactory {
 extern void* sOutfitFactory;
 extern void* ConcreteObjectFormFactory_BGSOutfit_128_83_1_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -422,4 +413,3 @@ void init_sOutfitFactory()
 	sOutfitFactory = ConcreteObjectFormFactory_BGSOutfit_128_83_1_vftable;
 	atexit_atonexit(atexit_sOutfitFactory);
 }
-}   // namespace ns_init_sOutfitFactory

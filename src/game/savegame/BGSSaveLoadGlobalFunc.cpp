@@ -129,7 +129,6 @@ bool BGSSaveLoadGlobalFunc_lambda_f68f35c6_helper_func_cdecl(ManagedObject* cons
 }   // namespace ns_BGSSaveLoadGlobalFunc_lambda_f68f35c6_helper_func_cdecl
 
 // @f4 0x140ce8be0
-namespace ns_BGSSaveLoadGlobalFunc_lambda_f826b891_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -139,7 +138,6 @@ bool BGSSaveLoadGlobalFunc_lambda_f826b891_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_BGSSaveLoadGlobalFunc_lambda_f826b891_operator_call
 
 // @f4 0x140ce8c00
 namespace ns_BGSSaveLoadGlobalFunc_lambda_f826b891_helper_func_cdecl {
@@ -154,7 +152,6 @@ bool BGSSaveLoadGlobalFunc_lambda_f826b891_helper_func_cdecl(void* apArg)
 }   // namespace ns_BGSSaveLoadGlobalFunc_lambda_f826b891_helper_func_cdecl
 
 // @f4 0x142a9c9b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadGlobalFunc {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadGlobalFunc();
 void atexit_atonexit(void (*cleanup)());
 
@@ -163,7 +160,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadGl
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadGlobalFunc);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadGlobalFunc
 
 // @f4 0x142a9c9c0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadGlobalFunc {
@@ -178,7 +174,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadGlo
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadGlobalFunc
 
 // @f4 0x142a9c9d0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadGlobalFunc {
 extern unsigned char EmptyIdentifierSC_BGSSaveLoadGlobalFunc[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -186,7 +181,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadGlobalFunc()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSSaveLoadGlobalFunc, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadGlobalFunc
 
 // @f4 0x142bd81b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadGlobalFunc {
@@ -198,10 +192,8 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoad
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadGlobalFunc
 
 // @f4 0x142bd81c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadGlobalFunc {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadGlobalFunc()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadGlobalFunc

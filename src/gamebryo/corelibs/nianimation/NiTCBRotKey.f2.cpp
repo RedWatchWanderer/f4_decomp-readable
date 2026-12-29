@@ -54,7 +54,6 @@ bool NiTCBRotKey::Equal(const NiAnimationKey& key0, const NiAnimationKey& key1)
 }   // namespace ns_NiTCBRotKey_Equal
 
 // @f4 0x142af2260
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiTCBRotKey {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiTCBRotKey;
@@ -69,10 +68,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiTCBRotKey()
 
     ISQRT_ADDITIVE_CONSTANT_NiTCBRotKey = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiTCBRotKey
 
 // @f4 0x142af2280
-namespace ns_init_ISQRT_FACTOR_NiTCBRotKey {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -90,4 +87,3 @@ void init_ISQRT_FACTOR_NiTCBRotKey()
 
     ISQRT_FACTOR_NiTCBRotKey = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiTCBRotKey

@@ -88,10 +88,8 @@ void RegisterHandlerSlot(int a, int b) {
 }   // namespace ns_NiStepFloatKey_RegisterSupportedFunctions
 
 // @f4 0x141c50ec0
-namespace ns_NiStepFloatKey_SaveToStream {
 void NiFloatKey_SaveBinary(void* self, void** e);
 void ProcessElements(void* self, void** p, uint32_t count) { for (uint32_t i = 0; i < count; i++) NiFloatKey_SaveBinary(self, p + i); }
-}   // namespace ns_NiStepFloatKey_SaveToStream
 
 // @f4 0x141c50f20
 namespace ns_NiStepFloatKey_Copy {
@@ -103,7 +101,6 @@ void NiStepFloatKey_Copy(unsigned* dest, const unsigned* source)
 }   // namespace ns_NiStepFloatKey_Copy
 
 // @f4 0x141c50fe0
-namespace ns_NiStepFloatKey_DeleteArray {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -121,7 +118,6 @@ void NiStepFloatKey_DeleteArray(void* apArg1)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
     }
 }
-}   // namespace ns_NiStepFloatKey_DeleteArray
 
 // @f4 0x141c511e0
 namespace ns_NiStepFloatKey_Interpolate {
@@ -150,13 +146,11 @@ void NiStepFloatKey_Equal(void)
 }   // namespace ns_NiStepFloatKey_Equal
 
 // @f4 0x141c51210
-namespace ns_NiStepFloatKey_FillDerivedVals {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiStepFloatKey_FillDerivedVals()
 {
 }
-}   // namespace ns_NiStepFloatKey_FillDerivedVals
 
 // @f4 0x141c51230
 namespace ns_NiStepFloatKeyautoloader_ctor {
@@ -171,7 +165,6 @@ void* NiStepFloatKeyautoloader_ctor(void* apArg1)
 }   // namespace ns_NiStepFloatKeyautoloader_ctor
 
 // @f4 0x141c51260
-namespace ns_NiStepFloatKey_vector_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -201,7 +194,6 @@ void* NiStepFloatKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiStepFloatKey_vector_deleting_dtor
 
 // @f4 0x142af2170
 namespace ns_init_theNiStepFloatKeyautoloader {

@@ -168,7 +168,6 @@ void LoadBinary(NiAlphaProperty* property, AlphaStream& stream)
 }   // namespace ns_NiAlphaProperty_LoadBinary
 
 // @f4 0x141bab0f0
-namespace ns_NiAlphaProperty_LinkObject {
 void NiProperty_LinkObject();
 
 void NiAlphaProperty_LinkObject(void)
@@ -176,10 +175,8 @@ void NiAlphaProperty_LinkObject(void)
     NiProperty_LinkObject();
     return;
 }
-}   // namespace ns_NiAlphaProperty_LinkObject
 
 // @f4 0x141bab100
-namespace ns_NiAlphaProperty_RegisterStreamables {
 void NiProperty_RegisterStreamables();
 
 void NiAlphaProperty_RegisterStreamables(void)
@@ -187,7 +184,6 @@ void NiAlphaProperty_RegisterStreamables(void)
     NiProperty_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiAlphaProperty_RegisterStreamables
 
 // @f4 0x141bab110
 namespace ns_NiAlphaProperty_SaveBinary {
@@ -338,7 +334,6 @@ NiAlphaProperty* NiAlphaProperty_CreateObject()
 }   // namespace ns_NiAlphaProperty_CreateObject
 
 // @f4 0x141bab2f0
-namespace ns_NiAlphaProperty_SDMInit {
 // src: PC_PDB_2019 0x141bab2f0 (declaration types; members are read and written at byte offsets)
 
 extern uint64_t NiAlphaProperty_ms_spDefault;
@@ -396,7 +391,6 @@ void NiAlphaProperty_SDMInit()
         return;
     }
 }
-}   // namespace ns_NiAlphaProperty_SDMInit
 
 // @f4 0x141bab3a0
 namespace ns_NiAlphaProperty_SDMShutdown {
@@ -422,7 +416,6 @@ void NiAlphaProperty_SDMShutdown()
 }   // namespace ns_NiAlphaProperty_SDMShutdown
 
 // @f4 0x141bab3d0
-namespace ns_CreateNS_NiAlphaProperty_Create {
 void NiAlphaProperty_CreateObject();
 
 void CreateNS_NiAlphaProperty_Create(void)
@@ -430,7 +423,6 @@ void CreateNS_NiAlphaProperty_Create(void)
     NiAlphaProperty_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiAlphaProperty_Create
 
 // @f4 0x141bab3e0
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiProperty {
@@ -631,7 +623,6 @@ void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiProperty(void* buffer)
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiProperty
 
 // @f4 0x142aeefc0
-namespace ns_init_NiAlphaProperty_ms_RTTI {
 // Run-time type information of a Gamebryo class: its name and the information of its base class.
 struct NiRTTI;
 
@@ -646,10 +637,8 @@ void init_NiAlphaProperty_ms_RTTI()
 {
     NiRTTI_ctor(&NiAlphaProperty_ms_RTTI, "NiAlphaProperty", &NiProperty_ms_RTTI);
 }
-}   // namespace ns_init_NiAlphaProperty_ms_RTTI
 
 // @f4 0x142aeefe0
-namespace ns_init_NiAlphaProperty_ms_spDefault {
 void atexit_NiAlphaProperty_ms_spDefault();
 void atexit_atonexit(void (*cleanup)());
 
@@ -658,7 +647,6 @@ void init_NiAlphaProperty_ms_spDefault()
 {
     atexit_atonexit(atexit_NiAlphaProperty_ms_spDefault);
 }
-}   // namespace ns_init_NiAlphaProperty_ms_spDefault
 
 // @f4 0x142bfe060
 namespace ns_atexit_NiAlphaProperty_ms_spDefault {

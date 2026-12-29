@@ -626,7 +626,6 @@ void init_DEG_1_PathBuilderCommonRequests()
 }   // namespace ns_init_DEG_1_PathBuilderCommonRequests
 
 // @f4 0x142a66750
-namespace ns_init_autoRegisterPathBuilderPathingRequest {
 // Static registration of the pathing request builder factory: it asks for the
 // class id of PathingRequest, builds the registrar object, and hands the
 // registrar's teardown to the runtime's exit table.
@@ -645,7 +644,6 @@ int RegisterPathingRequestBuilderFactory()
     AutoRegisterPathBuilderFactory_ctor_PathingRequest(autoRegisterPathBuilderPathingRequest, classID);
     return atexit_atonexit(atexit_autoRegisterPathBuilderPathingRequest);
 }
-}   // namespace ns_init_autoRegisterPathBuilderPathingRequest
 
 // @f4 0x142a66780
 namespace ns_init_autoRegisterPathBuilderRotatePath {
@@ -689,7 +687,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PathBuilderCommonReques
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathBuilderCommonRequests
 
 // @f4 0x142a66800
-namespace ns_init_Movement_Constants_fSmallAngleS_PathBuilderCommonRequests {
 extern float DEG_1_PathBuilderCommonRequests;
 extern float fSmallAngleS_PathBuilderCommonRequests;
 
@@ -697,7 +694,6 @@ void init_Movement_Constants_fSmallAngleS_PathBuilderCommonRequests()
 {
     fSmallAngleS_PathBuilderCommonRequests = DEG_1_PathBuilderCommonRequests;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_PathBuilderCommonRequests
 
 // @f4 0x142a66820
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathBuilderCommonRequests {
@@ -737,7 +733,6 @@ void atexit_autoRegisterPathBuilderRotatePath()
 }   // namespace ns_atexit_autoRegisterPathBuilderRotatePath
 
 // @f4 0x142bbe620
-namespace ns_atexit_autoRegisterPathBuilderStopMovingPath {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IPathBuilderFactoryBase_vftable;
@@ -747,4 +742,3 @@ void atexit_autoRegisterPathBuilderStopMovingPath()
 {
     autoRegisterPathBuilderStopMovingPath = &IPathBuilderFactoryBase_vftable;
 }
-}   // namespace ns_atexit_autoRegisterPathBuilderStopMovingPath

@@ -71,12 +71,10 @@ void* getVtablehknpBodyReference()
 }   // namespace ns_getVtablehknpBodyReference
 
 // @f4 0x141e03a20
-namespace ns_hknpBodyId_ctor_hkFinishLoadedObjectFlag {
 void* hknpBodyId_ctor_hkFinishLoadedObjectFlag(void* value)
 {
     return value;
 }
-}   // namespace ns_hknpBodyId_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e03a30
 namespace ns_hknpBodyReference_ctor {
@@ -90,13 +88,11 @@ DispatchObject* hknpBodyReference_ctor(DispatchObject* self)
 }   // namespace ns_hknpBodyReference_ctor
 
 // @f4 0x141e03a40
-namespace ns_hknpBodyReference_dtor {
 extern char hkBaseObject_vftable;
 
 void hknpBodyReference_dtor(void *object) {
   *reinterpret_cast<char **>(object) = &hkBaseObject_vftable;
 }
-}   // namespace ns_hknpBodyReference_dtor
 
 // @f4 0x141e03a50
 namespace ns_hknpBodyReference_operator_new {
@@ -189,7 +185,6 @@ void init_hknpBodyReferenceClass()
 }   // namespace ns_init_hknpBodyReferenceClass
 
 // @f4 0x142b0f7d0
-namespace ns_init_hknpBodyReferenceTypeInfo {
 extern const char* hknpBodyReferenceTypeInfo;
 extern const char* hknpBodyReferenceTypeInfo_m_scopedName;
 extern void* hknpBodyReferenceTypeInfo_m_finishLoadedObjectFunction;
@@ -210,4 +205,3 @@ void init_hknpBodyReferenceTypeInfo()
 	hknpBodyReferenceTypeInfo_m_vtable = pType;
 	hknpBodyReferenceTypeInfo_m_size = 0x18;
 }
-}   // namespace ns_init_hknpBodyReferenceTypeInfo

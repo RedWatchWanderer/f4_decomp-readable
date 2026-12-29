@@ -817,7 +817,6 @@ int BGSSceneActionPackage_lambda_8ed7416c_helper_func_cdecl(Closable221* self)
 }   // namespace ns_BGSSceneActionPackage_lambda_8ed7416c_helper_func_cdecl
 
 // @f4 0x14059c630
-namespace ns_BGSSceneActionPackage_lambda_92f6ab0c_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -828,7 +827,6 @@ bool BGSSceneActionPackage_lambda_92f6ab0c_operator_call(uint32_t* key, uint64_t
     }
     return false;
 }
-}   // namespace ns_BGSSceneActionPackage_lambda_92f6ab0c_operator_call
 
 // @f4 0x14059c6b0
 namespace ns_BGSSceneActionPackage_lambda_40c67d7b_operator_call {
@@ -907,7 +905,6 @@ bool BGSSceneActionPackage_lambda_c19683e3_operator_call(void*, void* entry)
 }   // namespace ns_BGSSceneActionPackage_lambda_c19683e3_operator_call
 
 // @f4 0x14059c830
-namespace ns_BGSSceneActionPackage_lambda_c19683e3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -918,7 +915,6 @@ bool BGSSceneActionPackage_lambda_c19683e3_helper_func_cdecl(void* const& item)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_BGSSceneActionPackage_lambda_c19683e3_helper_func_cdecl
 
 // @f4 0x14059c8a0
 namespace ns_BGSSceneActionPackage_lambda_af92aadb_operator_call {
@@ -1117,14 +1113,12 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSce
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionPackage
 
 // @f4 0x1429d5140
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneActionPackage {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
 void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneActionPackage(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneActionPackage
 
 // @f4 0x1429d5150
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionPackage {
@@ -1157,14 +1151,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionPack
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionPackage
 
 // @f4 0x1429d5180
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionPackage {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionPackage;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionPackage(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionPackage);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionPackage
 
 // @f4 0x1429d5190
 namespace ns_init_DEG_15_BGSSceneActionPackage {
@@ -1201,7 +1193,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionPackage()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionPackage
 
 // @f4 0x1429d51e0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSceneActionPackage {
 extern float fHk2BSScaleSC_BGSSceneActionPackage;
 extern float fBS2HkScaleSC_BGSSceneActionPackage;
 
@@ -1210,7 +1201,6 @@ float init_bhkConvert_fBS2HkScaleSC_BGSSceneActionPackage()
     fBS2HkScaleSC_BGSSceneActionPackage = 1.0f / fHk2BSScaleSC_BGSSceneActionPackage;
     return 1.0f / fHk2BSScaleSC_BGSSceneActionPackage;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSceneActionPackage
 
 // @f4 0x1429d5200
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSceneActionPackage {
@@ -1246,7 +1236,6 @@ void init_Movement_Constants_fSmallAngleS_BGSSceneActionPackage()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSSceneActionPackage
 
 // @f4 0x1429d5260
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSSceneActionPackage {
 extern float DEG_1_BGSSceneActionPackage;
 extern float fSmallAngleSpeedS_BGSSceneActionPackage;
 
@@ -1254,7 +1243,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSSceneActionPackage()
 {
     fSmallAngleSpeedS_BGSSceneActionPackage = DEG_1_BGSSceneActionPackage;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSSceneActionPackage
 
 // @f4 0x1429d5280
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSSceneActionPackage {
@@ -1309,13 +1297,11 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionPackage
 
 // @f4 0x142b6df70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionPackage {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionPackage()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionPackage
 
 // @f4 0x142b6df80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionPackage {

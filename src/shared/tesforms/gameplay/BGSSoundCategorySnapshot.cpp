@@ -479,7 +479,6 @@ int Binding::BGSSoundCategorySnapshot_lambda_98ab8720_operator_call(uint64_t val
 }   // namespace ns_BGSSoundCategorySnapshot_lambda_98ab8720_operator_call
 
 // @f4 0x1402d9780
-namespace ns_BSCRC32_CRC_BGSSoundCategory_BGSSoundCategorySnapshot {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -491,7 +490,6 @@ uint32_t BSCRC32_CRC_BGSSoundCategory_BGSSoundCategorySnapshot(uint64_t* value, 
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BGSSoundCategory_BGSSoundCategorySnapshot
 
 // @f4 0x1402d97a0
 namespace ns_BSCRC32_CRC_BGSSoundCategory_BSIntToType {
@@ -859,7 +857,6 @@ bool BSTScatterTableKernel_SetAt_BGSSoundCategory_float_NoOpPreviousValueFunctor
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSSoundCategory_float_NoOpPreviousValueFunctor
 
 // @f4 0x1402d9c70
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSSoundCategory_float_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_BGSSoundCategory_float(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BGSSoundCategory_float_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -874,7 +871,6 @@ void BSTScatterTableBase_SetAtImpl_BGSSoundCategory_float_BSTScatterTableKernel(
         BSTScatterTableBase_Rehash_BGSSoundCategory_float(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSSoundCategory_float_BSTScatterTableKernel
 
 // @f4 0x1402d9d10
 namespace ns_BSTDefaultScatterTable_BGSSoundCategory_float_ctor {
@@ -888,7 +884,6 @@ void* BSTDefaultScatterTable_BGSSoundCategory_float_ctor(void* apThis)
 }   // namespace ns_BSTDefaultScatterTable_BGSSoundCategory_float_ctor
 
 // @f4 0x1402d9d50
-namespace ns_BSTHashMap_BGSSoundCategory_float_BSTDefaultScatterTable_ctor {
 void BSTScatterTableBase_ctor_BGSSoundCategory(void*);
 
 void* BSTHashMap_BGSSoundCategory_float_BSTDefaultScatterTable_ctor(void* apArg1)
@@ -897,7 +892,6 @@ void* BSTHashMap_BGSSoundCategory_float_BSTDefaultScatterTable_ctor(void* apArg1
     BSTScatterTableBase_ctor_BGSSoundCategory(ptr);
     return apArg1;
 }
-}   // namespace ns_BSTHashMap_BGSSoundCategory_float_BSTDefaultScatterTable_ctor
 
 // @f4 0x1402d9d90
 namespace ns_BSTHashMapBase_ctor_BGSSoundCategory {
@@ -912,7 +906,6 @@ void* BSTHashMapBase_ctor_BGSSoundCategory(void* apArg1)
 }   // namespace ns_BSTHashMapBase_ctor_BGSSoundCategory
 
 // @f4 0x1402d9dd0
-namespace ns_BSTScatterTable_ctor_BGSSoundCategory {
 void BSTScatterTableBase_ctor_BGSSoundCategory(void* apThis);
 
 void* BSTScatterTable_ctor_BGSSoundCategory(void* apThis)
@@ -920,7 +913,6 @@ void* BSTScatterTable_ctor_BGSSoundCategory(void* apThis)
 	BSTScatterTableBase_ctor_BGSSoundCategory(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTScatterTable_ctor_BGSSoundCategory
 
 // @f4 0x1402d9e10
 namespace ns_BSTScatterTableBase_ctor_BGSSoundCategory {
@@ -1390,7 +1382,6 @@ template TESForm* ConcreteFormFactory<BGSSoundCategorySnapshot, 152>::Create();
 }   // namespace ns_ConcreteFormFactory_BGSSoundCategorySnapshot_152_Create
 
 // @f4 0x1402da5a0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSSoundCategory_float {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1406,7 +1397,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSSoundCategory_float(void*, void*
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSSoundCategory_float
 
 // @f4 0x1402da630
 namespace ns_BSTScatterTableKernel_GetAt_BGSSoundCategory {
@@ -1519,12 +1509,10 @@ ENUM_FORM_ID GetBGSSoundCategorySnapshotFactoryFormID(const IFormFactory*)
 }   // namespace ns_ConcreteFormFactory_BGSSoundCategorySnapshot_152_GetFormID
 
 // @f4 0x1402da740
-namespace ns_ConcreteFormFactory_BGSSoundCategorySnapshot_152_GetFormName {
 void* ConcreteFormFactory_BGSSoundCategorySnapshot_152_GetFormName(void** block)
 {
     return block[1];
 }
-}   // namespace ns_ConcreteFormFactory_BGSSoundCategorySnapshot_152_GetFormName
 
 // @f4 0x1402da750
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSoundCategory_float {
@@ -1589,7 +1577,6 @@ void* ConcreteObjectFormFactory_GetObjectName_BGSSoundCategorySnapshot(UnkObject
 }   // namespace ns_ConcreteObjectFormFactory_GetObjectName_BGSSoundCategorySnapshot
 
 // @f4 0x1402da7d0
-namespace ns_ConcreteObjectFormFactory_GetObjectType_BGSSoundCategorySnapshot {
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -1598,7 +1585,6 @@ OBJECT_TYPE GetBGSSoundCategorySnapshotFactoryObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x79);
 }
-}   // namespace ns_ConcreteObjectFormFactory_GetObjectType_BGSSoundCategorySnapshot
 
 // @f4 0x1402da7e0
 namespace ns_BSTScatterTableKernel_GetOccupied_BGSSoundCategory_float {
@@ -1636,11 +1622,9 @@ uint32_t BSTScatterTableDefaultHashPolicy_BGSSoundCategory_Hash(void* unused, co
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSSoundCategory_Hash
 
 // @f4 0x1402da890
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSSoundCategory_float {
 void BSTScatterTableKernel_NoOpFunctor_BGSSoundCategory_float()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSSoundCategory_float
 
 // @f4 0x1402da8a0
 namespace ns_BGSSoundCategorySnapshot_CategoryMapTESFileHelper_QCategoryAsForm {
@@ -1651,10 +1635,8 @@ int BGSSoundCategorySnapshot_CategoryMapTESFileHelper_QCategoryAsForm(int* value
 }   // namespace ns_BGSSoundCategorySnapshot_CategoryMapTESFileHelper_QCategoryAsForm
 
 // @f4 0x1402da8b0
-namespace ns_BSTScatterTableDefaultKVStorage_BGSSoundCategory_float_QKey {
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_BGSSoundCategory_float_QKey(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BGSSoundCategory_float_QKey
 
 // @f4 0x1402da8c0
 namespace ns_BSTScatterTableEntry_QKey_BGSSoundCategory {
@@ -1663,13 +1645,11 @@ void* BSTScatterTableEntry_QKey_BGSSoundCategory(void* self) { return self; }
 }   // namespace ns_BSTScatterTableEntry_QKey_BGSSoundCategory
 
 // @f4 0x1402da8d0
-namespace ns_BSTHashMapBase_QSize_BGSSoundCategory {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTHashMapBase_QSize_BGSSoundCategory(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTHashMapBase_QSize_BGSSoundCategory
 
 // @f4 0x1402da8e0
 namespace ns_BSTScatterTableBase_QSizeImpl_BGSSoundCategory {
@@ -1782,7 +1762,6 @@ void BSTScatterTableBase_Rehash_BGSSoundCategory_float(unsigned char* table)
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
 // @f4 0x1402daa70
-namespace ns_BSTScatterTableKernel_SetAt_BGSSoundCategory_float_BSTScatterTableHeapAllocator {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSSoundCategory_float(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -1817,7 +1796,6 @@ bool BSTScatterTableKernel_SetAt_BGSSoundCategory_float_BSTScatterTableHeapAlloc
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSSoundCategory_float_BSTScatterTableHeapAllocator
 
 // @f4 0x1402dabc0
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSSoundCategory_float_BSTScatterTableHeapAllocator {
@@ -1837,7 +1815,6 @@ void BSTScatterTableBase_SetAtImpl_BGSSoundCategory_float_BSTScatterTableHeapAll
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSSoundCategory_float_BSTScatterTableHeapAllocator
 
 // @f4 0x1429c0d30
-namespace ns_init_sSoundCategorySnapshotFactory {
 extern void* sSoundCategorySnapshotFactory;
 extern void* ConcreteObjectFormFactory_BGSSoundCategorySnapshot_152_121_8_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -1850,4 +1827,3 @@ void init_sSoundCategorySnapshotFactory()
 	sSoundCategorySnapshotFactory = ConcreteObjectFormFactory_BGSSoundCategorySnapshot_152_121_8_vftable;
 	atexit_atonexit(atexit_sSoundCategorySnapshotFactory);
 }
-}   // namespace ns_init_sSoundCategorySnapshotFactory

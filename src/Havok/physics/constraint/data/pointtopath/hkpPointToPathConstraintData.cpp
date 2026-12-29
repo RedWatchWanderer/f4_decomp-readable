@@ -240,13 +240,11 @@ void hkpPointToPathConstraintData_setPath(Object* apArg1, void* apArg2)
 }   // namespace ns_hkpPointToPathConstraintData_setPath
 
 // @f4 0x1419314f0
-namespace ns_hkpPointToPathConstraintData_getType {
 // src: RTTI, NiColorInterpolator, virtual function slot 63.
 int hkpPointToPathConstraintData_getType()
 {
     return 3;
 }
-}   // namespace ns_hkpPointToPathConstraintData_getType
 
 // @f4 0x141931500
 namespace ns_hkpPointToPathConstraintData_isValid {
@@ -704,7 +702,6 @@ void hkpPointToPathConstraintData::buildJacobian(const hkpConstraintQueryIn& in,
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x141931a90
-namespace ns_hkpPointToPathConstraintData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -718,7 +715,6 @@ void hkpPointToPathConstraintData_operator_delete(GameObject* object, uint64_t i
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hkpPointToPathConstraintData_operator_delete
 
 // @f4 0x141931b30
 namespace ns_hkpPointToPathConstraintData_scalar_deleting_dtor {

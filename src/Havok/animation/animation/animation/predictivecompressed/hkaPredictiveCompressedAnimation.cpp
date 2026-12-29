@@ -88,18 +88,14 @@ hkaPredictiveCompressedAnimation::CompressionParams::CompressionParams() {
 }   // namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_ctor
 
 // @f4 0x142016990
-namespace ns_hkaPredictiveCompressedAnimation_sampleIndividualTransformTracks {
 // Empty stub: returns immediately without touching any state.
 void hkaPredictiveCompressedAnimation_sampleIndividualTransformTracks() {
 }
-}   // namespace ns_hkaPredictiveCompressedAnimation_sampleIndividualTransformTracks
 
 // @f4 0x1420169a0
-namespace ns_hkaPredictiveCompressedAnimation_sampleIndividualFloatTracks {
 // Empty stub: returns immediately without touching any state.
 void hkaPredictiveCompressedAnimation_sampleIndividualFloatTracks() {
 }
-}   // namespace ns_hkaPredictiveCompressedAnimation_sampleIndividualFloatTracks
 
 // @f4 0x1420169b0
 namespace ns_hkaPredictiveCompressedAnimation_getNumOriginalFrames {
@@ -118,13 +114,11 @@ int hkaPredictiveCompressedAnimation_getNumOriginalFrames(const hkaPredictiveCom
 }   // namespace ns_hkaPredictiveCompressedAnimation_getNumOriginalFrames
 
 // @f4 0x1420169c0
-namespace ns_hkaPredictiveCompressedAnimation_getNumDataChunks {
 // Fixed result: always reports four.
 int hkaPredictiveCompressedAnimation_getNumDataChunks()
 {
     return 4;
 }
-}   // namespace ns_hkaPredictiveCompressedAnimation_getNumDataChunks
 
 // @f4 0x1420169d0
 namespace ns_hkaPredictiveCompressedAnimation_getDataChunks {
@@ -276,13 +270,11 @@ int hkaPredictiveCompressedAnimation::getMaxDecompressionTempBytes() const
 }   // namespace ns_hkaPredictiveCompressedAnimation_getMaxDecompressionTempBytes
 
 // @f4 0x142016b10
-namespace ns_hkaPredictiveCompressedAnimation_requiresSkeleton {
 // Constant affirmative answer for the interior-cell world location query.
 bool hkaPredictiveCompressedAnimation_requiresSkeleton()
 {
     return true;
 }
-}   // namespace ns_hkaPredictiveCompressedAnimation_requiresSkeleton
 
 // @f4 0x142016b20
 namespace ns_hkaPredictiveCompressedAnimation_getSkeleton {
@@ -561,7 +553,6 @@ void hkaPredictiveCompressedAnimation::getCompressedDataOffset(unsigned int fram
 }   // namespace ns_hkaPredictiveCompressedAnimation_getCompressedDataOffset
 
 // @f4 0x142019a80
-namespace ns_applyWeights {
 // src: PC_PDB_2019 0x142019a80
 void applyWeights(uint16_t** bitmap, uint8_t* weights, int n)
 {
@@ -597,7 +588,6 @@ void applyWeights(uint16_t** bitmap, uint8_t* weights, int n)
             break;
     }
 }
-}   // namespace ns_applyWeights
 
 // @f4 0x142019bc0
 namespace ns_expandParams {

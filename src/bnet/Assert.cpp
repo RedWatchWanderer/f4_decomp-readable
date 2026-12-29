@@ -16,11 +16,9 @@
 #include <utility>
 
 // @f4 0x14259b530
-namespace ns_bnet_Assert_Initialize {
 extern void* bnet_s_assertFct;
 
 void bnet_Assert_Initialize(void* rcx)
 {
     bnet_s_assertFct = rcx;
 }
-}   // namespace ns_bnet_Assert_Initialize

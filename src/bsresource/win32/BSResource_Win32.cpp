@@ -48,13 +48,11 @@ void BSResource_GetModulePath(char* buffer, uint32_t size)
 }   // namespace ns_BSResource_GetModulePath
 
 // @f4 0x141b88090
-namespace ns_BSResource_QPathSeparator {
 // Returns the fixed value 0x5c; what the value means is not known yet.
 int BSResource_QPathSeparator()
 {
     return 0x5c;
 }
-}   // namespace ns_BSResource_QPathSeparator
 
 // @f4 0x141b880a0
 namespace ns_BSResource_GetCacheDrive {
@@ -107,7 +105,6 @@ void BSResource_Private_RegisterDefaultLocations()
 }   // namespace ns_BSResource_Private_RegisterDefaultLocations
 
 // @f4 0x141b88110
-namespace ns_BSResource_Private_UnregisterDefaultLocations {
 extern "C" void BSResource_UnregisterLocation(void* self);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_DefaultLocationData;
 
@@ -124,7 +121,6 @@ extern "C" void BSResource_Private_UnregisterDefaultLocations()
         BSTSingletonSDMBase_pinstanceS_DefaultLocationData = nullptr;
     }
 }
-}   // namespace ns_BSResource_Private_UnregisterDefaultLocations
 
 // @f4 0x141b881d0
 namespace ns_BSResource_DefaultLocationData_ctor {
@@ -331,7 +327,6 @@ DefaultLocationData* DefaultLocationData::BSResource_DefaultLocationData_scalar_
 }   // namespace ns_BSResource_DefaultLocationData_scalar_deleting_dtor
 
 // @f4 0x141b88550
-namespace ns_BSTSingletonSDM_InitSDM_DefaultLocationData {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_DefaultLocationData[];
 extern void* BSTSingletonSDMBase_pinstanceS_DefaultLocationData;
 void* BSResource_DefaultLocationData_ctor(void*);
@@ -343,10 +338,8 @@ void BSTSingletonSDM_InitSDM_DefaultLocationData()
         BSTSingletonSDMBase_pinstanceS_DefaultLocationData = BSResource_DefaultLocationData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_DefaultLocationData);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_DefaultLocationData
 
 // @f4 0x141b88580
-namespace ns_BSTSingletonSDMBase_InitSDM_DefaultLocationData {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_DefaultLocationData[];
 extern void* BSTSingletonSDMBase_pinstanceS_DefaultLocationData;
 void* BSResource_DefaultLocationData_ctor(void*);
@@ -358,7 +351,6 @@ void BSTSingletonSDMBase_InitSDM_DefaultLocationData()
         BSTSingletonSDMBase_pinstanceS_DefaultLocationData = BSResource_DefaultLocationData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_DefaultLocationData);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_DefaultLocationData
 
 // @f4 0x141b885b0
 namespace ns_BSTSingletonSDM_KillSDM_DefaultLocationData {

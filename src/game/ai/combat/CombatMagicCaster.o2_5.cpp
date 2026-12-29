@@ -496,7 +496,6 @@ void BSTScatterTableBase_Rehash_CombatMagicEffectData(ScatterTable* table)
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatMagicEffectData
 
 // @f4 0x141083880
-namespace ns_BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_BSTScatterTableHeapAllocator {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_CombatMagicEffectData(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -531,7 +530,6 @@ bool BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_BSTScatterTableHea
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_BSTScatterTableHeapAllocator
 
 // @f4 0x1410839d0
 namespace ns_BSTScatterTableBase_SetAtImpl_uint64_CombatMagicEffectData_BSTScatterTableHeapAllocator {
@@ -794,7 +792,6 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCaste
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterTargetEffect
 
 // @f4 0x141083bf0
-namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterWard {
 class CombatInventoryItemMagic;
 
 class CombatMagicCasterWard;
@@ -805,7 +802,6 @@ template <class T0, class T1> class CombatInventoryItemMagicT;
 void CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterWard(CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterWard>* object)
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterWard
 
 // @f4 0x141083c00
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterArmor {
@@ -1065,7 +1061,6 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCast
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterWard
 
 // @f4 0x141083d40
-namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterArmor {
 class CombatInventoryItemScroll;
 
 class CombatMagicCasterArmor;
@@ -1076,7 +1071,6 @@ template <class T0, class T1> class CombatInventoryItemMagicT;
 void CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterArmor(CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterArmor>* object)
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterArmor
 
 // @f4 0x141083d50
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterBoundItem {
@@ -1420,7 +1414,6 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCaste
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterLight
 
 // @f4 0x141083ef0
-namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterOffensive {
 class CombatInventoryItemStaff;
 
 class CombatMagicCasterOffensive;
@@ -1431,7 +1424,6 @@ template <class T0, class T1> class CombatInventoryItemMagicT;
 void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterOffensive(CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterOffensive>* object)
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterOffensive
 
 // @f4 0x141083f00
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterParalyze {
@@ -2021,7 +2013,6 @@ void init_DEG_90_CombatMagicCaster()
 }   // namespace ns_init_DEG_90_CombatMagicCaster
 
 // @f4 0x142ab9e00
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatMagicCaster {
 extern unsigned char EmptyIdentifierSC_CombatMagicCaster[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2029,7 +2020,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatMagicCaster()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatMagicCaster, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatMagicCaster
 
 // @f4 0x142ab9e10
 namespace ns_init_MagicDisarmRestrictionTimerKey {
@@ -2329,7 +2319,6 @@ int init_registerCombatMagicCasterChameleon()
 }   // namespace ns_init_registerCombatMagicCasterChameleon
 
 // @f4 0x142aba290
-namespace ns_init_registerCombatMagicCasterCloak {
 struct GlobalObject;
 extern GlobalObject registerCombatMagicCasterCloak;
 void AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_ctor(GlobalObject* object);
@@ -2342,7 +2331,6 @@ int init_registerCombatMagicCasterCloak()
     AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_ctor(&registerCombatMagicCasterCloak);
     return atexit_atonexit(atexit_registerCombatMagicCasterCloak);
 }
-}   // namespace ns_init_registerCombatMagicCasterCloak
 
 // @f4 0x142aba2b0
 namespace ns_init_registerCombatMagicCasterDisarm {
@@ -2606,13 +2594,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatMagic
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatMagicCaster
 
 // @f4 0x142bea740
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatMagicCaster {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatMagicCaster()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatMagicCaster
 
 // @f4 0x142bea750
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatMagicCaster {
@@ -2852,7 +2838,6 @@ void* atexit_registerCombatMagicCasterInvisibility()
 }   // namespace ns_atexit_registerCombatMagicCasterInvisibility
 
 // @f4 0x142bea910
-namespace ns_atexit_registerCombatMagicCasterLight {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
 extern unsigned char IBSTCreator_CombatObjectBase_vftable[];
@@ -2871,7 +2856,6 @@ void* atexit_registerCombatMagicCasterLight()
     registerCombatMagicCasterLight = IBSTCreator_CombatObjectBase_vftable;
     return IBSTCreator_CombatObjectBase_vftable;
 }
-}   // namespace ns_atexit_registerCombatMagicCasterLight
 
 // @f4 0x142bea940
 namespace ns_atexit_registerCombatMagicCasterOffensive {

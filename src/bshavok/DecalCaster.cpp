@@ -15,27 +15,22 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x141da5810
-namespace ns_DecalCaster_QLargeDecalWidth {
 extern float real_43800000;
 
 float DecalCaster_QLargeDecalWidth()
 {
     return real_43800000;
 }
-}   // namespace ns_DecalCaster_QLargeDecalWidth
 
 // @f4 0x141da5820
-namespace ns_DecalCaster_QSmallDecalWidth {
 extern float real_42000000;
 
 float DecalCaster_QSmallDecalWidth()
 {
     return real_42000000;
 }
-}   // namespace ns_DecalCaster_QSmallDecalWidth
 
 // @f4 0x141da5830
-namespace ns_DecalCaster_GenerateDecalLayerCollisions {
 // DecalCaster_GenerateDecalLayerCollisions: choose a bit mask for the given variant and, when requested,
 // clear the reserved bit groups from it.
 uint64_t DecalCaster_GenerateDecalLayerCollisions(int index, bool filter)
@@ -55,7 +50,6 @@ uint64_t DecalCaster_GenerateDecalLayerCollisions(int index, bool filter)
         return mask & 0xfffffffcfffffeffULL;
     return mask;
 }
-}   // namespace ns_DecalCaster_GenerateDecalLayerCollisions
 
 // @f4 0x141da5870
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
@@ -612,7 +606,6 @@ void DecalCaster::GetPenetrations(bhkWorld* apWorld, const NiPoint3A& arPos, flo
 #pragma pop_macro("HKVOLATILE_SPECIAL_MEMBERS")
 
 // @f4 0x142af7e80
-namespace ns_init_bhkConvert_fBS2HkScaleSC_DecalCaster {
 extern float fHk2BSScaleSC_DecalCaster;
 extern float fBS2HkScaleSC_DecalCaster;
 
@@ -621,10 +614,8 @@ void init_bhkConvert_fBS2HkScaleSC_DecalCaster()
 {
     fBS2HkScaleSC_DecalCaster = 1.0f / fHk2BSScaleSC_DecalCaster;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DecalCaster
 
 // @f4 0x142af7ea0
-namespace ns_init_bhkConvert_vBS2HkScaleSC_DecalCaster {
 extern float fBS2HkScaleSC_DecalCaster;
 extern float vBS2HkScaleSC_DecalCaster;
 extern float vBS2HkScaleSC_m128_f32_1_DecalCaster;
@@ -636,4 +627,3 @@ void init_bhkConvert_vBS2HkScaleSC_DecalCaster()
 	vBS2HkScaleSC_m128_f32_1_DecalCaster = fBS2HkScaleSC_DecalCaster;
 	vBS2HkScaleSC_m128_f32_2_DecalCaster = fBS2HkScaleSC_DecalCaster;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_DecalCaster

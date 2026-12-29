@@ -1687,7 +1687,6 @@ unsigned int BGSVisitProceduresInitActorLocation_QLookingForSafePos(UnkObject* s
 }   // namespace ns_BGSVisitProceduresInitActorLocation_QLookingForSafePos
 
 // @f4 0x1406da300
-namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureFlightGrabParamTypes_QType {
 class BSFixedString;
 extern BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes;
 
@@ -1708,7 +1707,6 @@ const BSFixedString& BGSProcedureTyped<BGSProcedureBase, kProcedureFlightGrabPar
 {
     return BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes;
 }
-}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureFlightGrabParamTypes_QType
 
 // @f4 0x1406da310
 namespace ns_BGSTypedItem_QType_BGSProcedureFlightGrabExecState {
@@ -1907,14 +1905,12 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureFlight
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureFlightGrab
 
 // @f4 0x142a5aae0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureFlightGrab {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureFlightGrab;
 void* atexit_atonexit(void*);
 
 void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureFlightGrab(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureFlightGrab);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureFlightGrab
 
 // @f4 0x142a5aaf0
 namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureFlightGrab {
@@ -2015,7 +2011,6 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureFlig
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureFlightGrab
 
 // @f4 0x142a5abd0
-namespace ns_init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureFlightGrab {
 extern unsigned char BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName[];
 void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
@@ -2026,7 +2021,6 @@ void init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_
     BSFixedString_ctor(BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName);
     atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureFlightGrab);
 }
-}   // namespace ns_init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureFlightGrab
 
 // @f4 0x142a5abf0
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureFlightGrab {
@@ -2122,7 +2116,6 @@ void init_DEG_1_BGSProcedureFlightGrab()
 }   // namespace ns_init_DEG_1_BGSProcedureFlightGrab
 
 // @f4 0x142a5acd0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureFlightGrab {
 extern unsigned char EmptyIdentifierSC_BGSProcedureFlightGrab[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2130,7 +2123,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureFlightGrab()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProcedureFlightGrab, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureFlightGrab
 
 // @f4 0x142a5ace0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureFlightGrab {
@@ -2266,7 +2258,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureFlightGrab()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSProcedureFlightGrab
 
 // @f4 0x142bb9fa0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureFlightGrab {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -2285,7 +2276,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureFlightGrab
 
 // @f4 0x142bba000
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureFlightGrab {
@@ -2354,14 +2344,12 @@ void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeN
 }   // namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureFlightGrab
 
 // @f4 0x142bba070
-namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureFlightGrabExecState_BGSProcedureFlightGrab {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BGSTypedItem_TypeName_BGSProcedureFlightGrabExecState;
 void BSFixedString_dtor(void *object);
 
 void atexit_BGSTypedItem_TypeName_BGSProcedureFlightGrabExecState_BGSProcedureFlightGrab() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureFlightGrabExecState); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureFlightGrabExecState_BGSProcedureFlightGrab
 
 // @f4 0x142bba080
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureFlightGrab {
@@ -2434,14 +2422,12 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProce
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureFlightGrab
 
 // @f4 0x142bba0f0
-namespace ns_atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureFlightGrab {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
 
 void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureFlightGrab() { BSFixedString_dtor(&BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName); }
-}   // namespace ns_atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureFlightGrab
 
 // @f4 0x142bba100
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureFlightGrab {

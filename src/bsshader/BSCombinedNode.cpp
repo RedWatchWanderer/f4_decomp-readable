@@ -29,7 +29,6 @@ Object* BSCombinedNode_ctor(Object* apThis)
 }   // namespace ns_BSCombinedNode_ctor
 
 // @f4 0x1428a2500
-namespace ns_BSCombinedNode_UpdateDownwardPass {
 void* BSVisit_TraverseScenegraphGeometries_lambda_92e46936(void* object, Scratch* scratch, void* argument);
 
 // Calls BSVisit_TraverseScenegraphGeometries_lambda_92e46936 with a scratch output it does not read back.
@@ -38,10 +37,8 @@ void* BSCombinedNode_UpdateDownwardPass(void* object, void* unused, void* argume
     Scratch scratch;
     return BSVisit_TraverseScenegraphGeometries_lambda_92e46936(object, &scratch, argument);
 }
-}   // namespace ns_BSCombinedNode_UpdateDownwardPass
 
 // @f4 0x1428a2520
-namespace ns_BSCombinedNode_UpdateSelectedDownwardPass {
 void* BSVisit_TraverseScenegraphGeometries_lambda_47e35658(void* object, Scratch* scratch, void* argument);
 
 // Calls BSVisit_TraverseScenegraphGeometries_lambda_47e35658 with a scratch output it does not read back.
@@ -50,10 +47,8 @@ void* BSCombinedNode_UpdateSelectedDownwardPass(void* object, void* unused, void
     Scratch scratch;
     return BSVisit_TraverseScenegraphGeometries_lambda_47e35658(object, &scratch, argument);
 }
-}   // namespace ns_BSCombinedNode_UpdateSelectedDownwardPass
 
 // @f4 0x1428a2540
-namespace ns_BSCombinedNode_UpdateRigidDownwardPass {
 void* BSVisit_TraverseScenegraphGeometries_lambda_aa06b2d0(void* object, Scratch* scratch, void* argument);
 
 // Calls BSVisit_TraverseScenegraphGeometries_lambda_aa06b2d0 with a scratch output it does not read back.
@@ -62,7 +57,6 @@ void* BSCombinedNode_UpdateRigidDownwardPass(void* object, void* unused, void* a
     Scratch scratch;
     return BSVisit_TraverseScenegraphGeometries_lambda_aa06b2d0(object, &scratch, argument);
 }
-}   // namespace ns_BSCombinedNode_UpdateRigidDownwardPass
 
 // @f4 0x1428a2560
 namespace ns_BSCombinedNode_lambda_92e46936_operator_call {
@@ -722,7 +716,6 @@ uint32_t Traverse(NiAVObject* obj, Functor& fn) {
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_aa06b2d0
 
 // @f4 0x1428a2890
-namespace ns_BSCombinedNode_scalar_deleting_dtor {
 extern const void* const BSCombinedNode_vftable[];
 void NiNode_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -742,4 +735,3 @@ void* DeleteBSCombinedNode(void* object, uint32_t flags) {
     }
     return object;
 }
-}   // namespace ns_BSCombinedNode_scalar_deleting_dtor

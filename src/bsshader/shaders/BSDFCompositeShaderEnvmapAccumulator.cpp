@@ -306,14 +306,12 @@ namespace BSDFCompositeShaderEnvmapAccumulator
 }   // namespace ns_BSDFCompositeShaderEnvmapAccumulator_CopyPendingTexturesToArray
 
 // @f4 0x14289cc80
-namespace ns_BSDFCompositeShaderEnvmapAccumulator_GetTextureArray {
 extern void* BSDFCompositeShaderEnvmapAccumulator_pTextureArray;
 
 void* BSDFCompositeShaderEnvmapAccumulator_GetTextureArray()
 {
     return BSDFCompositeShaderEnvmapAccumulator_pTextureArray;
 }
-}   // namespace ns_BSDFCompositeShaderEnvmapAccumulator_GetTextureArray
 
 // @f4 0x14289cc90
 namespace ns_BSDFCompositeShaderEnvmapAccumulator_BSCubeMapSliceInfo_ctor {
@@ -364,7 +362,6 @@ fail:
 }   // namespace ns_BSGraphics_Renderer_CheckCompatibleWithArray
 
 // @f4 0x142b4f5c0
-namespace ns_init_BSDFCompositeShaderEnvmapAccumulator_iMaxNumberOfCubemapsPerFrame {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -385,7 +382,6 @@ void InitINISetting_iMaxNumberOfCubemapsPerFrame_Display()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_BSDFCompositeShaderEnvmapAccumulator_iMaxNumberOfCubemapsPerFrame);
 }
-}   // namespace ns_init_BSDFCompositeShaderEnvmapAccumulator_iMaxNumberOfCubemapsPerFrame
 
 // @f4 0x142c0b670
 namespace ns_atexit_BSDFCompositeShaderEnvmapAccumulator_iMaxNumberOfCubemapsPerFrame {

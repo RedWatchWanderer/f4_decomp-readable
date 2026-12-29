@@ -7,7 +7,6 @@
 #include <stdint.h>
 
 // @f4 0x141de43c0
-namespace ns_finishLoadedObjecthkbGetWorldFromModelModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbGetWorldFromModelModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -17,7 +16,6 @@ void finishLoadedObjecthkbGetWorldFromModelModifier(void* apThis)
 	if (apThis)
 		hkbGetWorldFromModelModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjecthkbGetWorldFromModelModifier
 
 // @f4 0x141de43e0
 namespace ns_cleanupLoadedObjecthkbGetWorldFromModelModifier {
@@ -64,7 +62,6 @@ void* getVtablehkbGetWorldFromModelModifier()
 }   // namespace ns_getVtablehkbGetWorldFromModelModifier
 
 // @f4 0x142afcc70
-namespace ns_init_hkbGetWorldFromModelModifierClass {
 extern unsigned char hkbGetWorldFromModelModifierClass_Members[];
 extern unsigned char hkbGetWorldFromModelModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -76,10 +73,8 @@ void init_hkbGetWorldFromModelModifierClass()
 {
     hkClass_ctor(hkbGetWorldFromModelModifierClass, "hkbGetWorldFromModelModifier", hkbModifierClass, 128, 0, 0, 0, 0, hkbGetWorldFromModelModifierClass_Members, 2, hkbGetWorldFromModelModifier_Default, 0, 0, 0);
 }
-}   // namespace ns_init_hkbGetWorldFromModelModifierClass
 
 // @f4 0x142afcce0
-namespace ns_init_hkbGetWorldFromModelModifierTypeInfo {
 extern const void* hkbGetWorldFromModelModifierTypeInfo;
 extern const void* hkbGetWorldFromModelModifierTypeInfo_m_scopedName;
 extern void (*hkbGetWorldFromModelModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -102,4 +97,3 @@ void init_hkbGetWorldFromModelModifierTypeInfo()
 	hkbGetWorldFromModelModifierTypeInfo_m_vtable = pResult;
 	hkbGetWorldFromModelModifierTypeInfo_m_size = 0x80;
 }
-}   // namespace ns_init_hkbGetWorldFromModelModifierTypeInfo

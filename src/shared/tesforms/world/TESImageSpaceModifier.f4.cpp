@@ -583,11 +583,9 @@ SettingT<INISettingCollection> bShouldUseDialogueImageSpace("bShouldUseDialogueI
 }   // namespace ns_init_bShouldUseDialogueImageSpace
 
 // @f4 0x142b688f0
-namespace ns_atexit_bShouldUseDialogueImageSpace {
 // src: PC_PDB_2019 0x1429cb4a0: bShouldUseDialogueImageSpace. One definition, two functions: its dynamic initializer 0x1429cb4a0 and its atexit
 // destructor 0x142b688f0.
 SettingT<INISettingCollection> bShouldUseDialogueImageSpace("bShouldUseDialogueImageSpace:Imagespace", true);
-}   // namespace ns_atexit_bShouldUseDialogueImageSpace
 
 // @f4 0x142b68930
 namespace ns_atexit_sImageSpaceModFactory {

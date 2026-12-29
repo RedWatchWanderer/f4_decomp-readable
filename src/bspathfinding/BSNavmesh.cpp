@@ -2826,7 +2826,6 @@ uint16_t BSNavmesh_FindTriangleForLocation(void* a, void* b)
 }   // namespace ns_BSNavmesh_FindTriangleForLocation
 
 // @f4 0x1424b26e0
-namespace ns_BSNavmesh_FindTriangleForLocation_FindTriangleForLocationFilter {
 void BSNavmesh_FindTriangleForLocation_float(void* apA, void* apB, void* apC, void* apOut);
 
 void BSNavmesh_FindTriangleForLocation_FindTriangleForLocationFilter(void* apA, void* apB, void* apC)
@@ -2834,7 +2833,6 @@ void BSNavmesh_FindTriangleForLocation_FindTriangleForLocationFilter(void* apA, 
 	char acBuffer[8];
 	BSNavmesh_FindTriangleForLocation_float(apA, apB, apC, acBuffer);
 }
-}   // namespace ns_BSNavmesh_FindTriangleForLocation_FindTriangleForLocationFilter
 
 // @f4 0x1424b2890
 namespace ns_BSNavmesh_FindClosestTriangleForLocation {
@@ -2877,7 +2875,6 @@ bool BSNavmesh_IsPointInsideNavmesh_FindTriangleForLocationFilter(void* a, void*
 }   // namespace ns_BSNavmesh_IsPointInsideNavmesh_FindTriangleForLocationFilter
 
 // @f4 0x1424b3180
-namespace ns_BSNavmesh_IsPointInsideTriangle {
 extern unsigned __int64 BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 void BSNavmesh_IsPointInsideTriangle_FindTriangleForLocationFilter(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
@@ -2885,7 +2882,6 @@ void BSNavmesh_IsPointInsideTriangle(unsigned __int64 auiArg0, unsigned __int64 
 {
 	BSNavmesh_IsPointInsideTriangle_FindTriangleForLocationFilter(auiArg0, auiArg1, auiArg2, BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS + 8, auiArg3);
 }
-}   // namespace ns_BSNavmesh_IsPointInsideTriangle
 
 // @f4 0x1424b31b0
 namespace ns_BSNavmesh_IsPointInsideTriangle_FindTriangleForLocationFilter {
@@ -5693,7 +5689,6 @@ BSContainer::ForEachResult lambda_a8f557d92100d7ad574153da7e7675f9::operator()(c
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
 // @f4 0x1424b9390
-namespace ns_BSNavmesh_lambda_91034c73_operator_call {
 void BSNavmesh_UpdatePrecutState(void* object, void* context, bool flag);
 
 int BSNavmesh_lambda_91034c73_operator_call(void** object, void* context)
@@ -5701,7 +5696,6 @@ int BSNavmesh_lambda_91034c73_operator_call(void** object, void* context)
     BSNavmesh_UpdatePrecutState(*object, context, true);
     return 1;
 }
-}   // namespace ns_BSNavmesh_lambda_91034c73_operator_call
 
 // @f4 0x1424b9480
 namespace ns_IntersectionCompareFunction {
@@ -5804,7 +5798,6 @@ void BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_BSNavmeshEdgeExtraInfo(
 }   // namespace ns_BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_BSNavmeshEdgeExtraInfo
 
 // @f4 0x1424b9660
-namespace ns_BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_BSNavmeshTriangleDoorPortal {
 void BSNavmeshTriangleDoorPortal_FixupNumericID(uint64_t, uint64_t);
 
 void BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_BSNavmeshTriangleDoorPortal(uint64_t arVisitor,int64_t *arInOutArray)
@@ -5824,7 +5817,6 @@ void BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_BSNavmeshTriangleDoorPo
   }
   return;
 }
-}   // namespace ns_BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_BSNavmeshTriangleDoorPortal
 
 // @f4 0x1424b96f0
 namespace ns_BSNavmesh_lambda_7d0a68da_operator_call {
@@ -8406,7 +8398,6 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint1
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSNavmesh
 
 // @f4 0x1424bce20
-namespace ns_BSTBTreePolicy_SetAtImpl_ushort_NoOpFunctor {
 struct Arg;
 void BSTBTreePolicy_InsertEntryAtRoot_ushort_BSTScrapSet(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
 
@@ -8415,7 +8406,6 @@ void BSTBTreePolicy_SetAtImpl_ushort_NoOpFunctor(Arg* a, Arg* b, Arg* c, Arg* d)
 {
     BSTBTreePolicy_InsertEntryAtRoot_ushort_BSTScrapSet(a, b, c, d, false);
 }
-}   // namespace ns_BSTBTreePolicy_SetAtImpl_ushort_NoOpFunctor
 
 // @f4 0x1424bce40
 namespace ns_BSTScatterTableBase_SetAtImpl_ushort_BSTSetKeyValuePolicy_BSTScatterTableKernel {
@@ -8718,7 +8708,6 @@ void* BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_ctor(void* array)
 }   // namespace ns_BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1424bd200
-namespace ns_BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -8731,7 +8720,6 @@ void* BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_ctor(void* array)
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1424bd220
 namespace ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_ctor {
@@ -8861,7 +8849,6 @@ ScratchAllocator* BSTBTreePolicy_ctor_ushort_BSTScrapSet(ScratchAllocator* alloc
 }   // namespace ns_BSTBTreePolicy_ctor_ushort_BSTScrapSet
 
 // @f4 0x1424bd380
-namespace ns_BSTDefaultScrapScatterTable_unsigned_short_unsigned_int_ctor {
 void BSTScatterTableBase_ctor_ushort_uint_BSTScatterTableScrapAllocator(void* apThis);
 
 void* BSTDefaultScrapScatterTable_unsigned_short_unsigned_int_ctor(void* apThis)
@@ -8869,7 +8856,6 @@ void* BSTDefaultScrapScatterTable_unsigned_short_unsigned_int_ctor(void* apThis)
 	BSTScatterTableBase_ctor_ushort_uint_BSTScatterTableScrapAllocator(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTDefaultScrapScatterTable_unsigned_short_unsigned_int_ctor
 
 // @f4 0x1424bd420
 namespace ns_BSTHashMapBase_ctor_ushort_BSTScrapSet {
@@ -9123,7 +9109,6 @@ void* BSTScatterTableScrapAllocator_ctor_ushort_uint(void* apArg1)
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_ushort_uint
 
 // @f4 0x1424bd980
-namespace ns_BSTScrapHashMap_unsigned_short_unsigned_int_ctor {
 void BSTScatterTableBase_ctor_ushort_uint_BSTScatterTableScrapAllocator(void*);
 
 void* BSTScrapHashMap_unsigned_short_unsigned_int_ctor(void* apArg1)
@@ -9132,7 +9117,6 @@ void* BSTScrapHashMap_unsigned_short_unsigned_int_ctor(void* apArg1)
     BSTScatterTableBase_ctor_ushort_uint_BSTScatterTableScrapAllocator(ptr);
     return apArg1;
 }
-}   // namespace ns_BSTScrapHashMap_unsigned_short_unsigned_int_ctor
 
 // @f4 0x1424bd9a0
 namespace ns_BSTScrapSet_unsigned_short_ctor {
@@ -10237,7 +10221,6 @@ after:
 }   // namespace ns_OrphanVertexArray_operator_call
 
 // @f4 0x1424becc0
-namespace ns_BSTHashMap_scalar_deleting_dtor_ushort {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -10257,7 +10240,6 @@ void* BSTHashMap_scalar_deleting_dtor_ushort(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_BSTHashMap_scalar_deleting_dtor_ushort
 
 // @f4 0x1424bed20
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ushort_BSTSetKeyValuePolicy {
@@ -10363,7 +10345,6 @@ void* BSNavmesh_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BSNavmesh_scalar_deleting_dtor
 
 // @f4 0x1424bee90
-namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_ushort {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -10381,7 +10362,6 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_ushort(void* apArg1, unsigned char 
     }
     return apArg1;
 }
-}   // namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_ushort
 
 // @f4 0x1424beee0
 namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_Add_BSNavmesh {
@@ -10983,7 +10963,6 @@ bool BSTScatterTableBase_GetAtImpl_ushort_uint_BSTScatterTableScrapAllocator(Uin
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_ushort_uint_BSTScatterTableScrapAllocator
 
 // @f4 0x1424bfab0
-namespace ns_BSTScatterTableBase_GetAtImpl_ushort_BSNavmeshObstacleData {
 extern "C" void BSCRC32_GenerateCRC_2(void* self, uint32_t a, uint32_t b);
 extern "C" void BSTScatterTableKernel_GetAt_ushort_BSNavmeshObstacleData(void* self, void* a, uint32_t b, void* c, void* d);
 
@@ -10993,7 +10972,6 @@ extern "C" void BSTScatterTableBase_GetAtImpl_ushort_BSNavmeshObstacleData(void*
     BSCRC32_GenerateCRC_2(&local, *reinterpret_cast<uint16_t*>(a), 0);
     BSTScatterTableKernel_GetAt_ushort_BSNavmeshObstacleData(self, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x20), local, a, b);
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_ushort_BSNavmeshObstacleData
 
 // @f4 0x1424bfb10
 namespace ns_BSTScatterTableBase_GetAtImpl_BSTArray_ushort {
@@ -11368,7 +11346,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_ushort_BSTScatterTableHeap
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_ushort_BSTScatterTableHeapAllocator
 
 // @f4 0x1424bff30
-namespace ns_BSTScatterTableKernel_HashToEntry_ushort_BSTSetKeyValuePolicy {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_ushort_BSTSetKeyValuePolicy(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
@@ -11379,7 +11356,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_ushort_BSTSetKeyValuePolic
 
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_ushort_BSTSetKeyValuePolicy
 
 // @f4 0x1424bff50
 namespace ns_BSTScatterTableKernel_HashToEntry_BSNavmesh_2 {
@@ -11424,7 +11400,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSNavmeshObstacleData(void
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSNavmeshObstacleData
 
 // @f4 0x1424bffb0
-namespace ns_BSTScatterTableKernel_HashToEntry_BSTArray_ushort {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTArray_ushort(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -11435,7 +11410,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTArray_ushort(void* rcx,
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTArray_ushort
 
 // @f4 0x1424bffd0
 namespace ns_BSTScatterTableKernel_HashToIndex_ushort_BSTSetKeyValuePolicy {
@@ -11567,7 +11541,6 @@ void NiPointerBSNavmeshObstacleUndoDataArray::MoveItems(uint32_t destIndex, uint
 }   // namespace ns_BSTArray_MoveItems_BSNavmeshObstacleUndoData
 
 // @f4 0x1424c0100
-namespace ns_BSTBTreePolicy_MoveToNode_ushort_BSTScrapSet {
 void BSTBTreePolicy_MoveToNode_ushort_BSTScrapSet(int64_t apDestNode,uint32_t auiDestIndex,int64_t apSourceNode,uint64_t auiSourceIndex,uint32_t auiCount)
 
 {
@@ -11583,7 +11556,6 @@ void BSTBTreePolicy_MoveToNode_ushort_BSTScrapSet(int64_t apDestNode,uint32_t au
   return;
 
 }
-}   // namespace ns_BSTBTreePolicy_MoveToNode_ushort_BSTScrapSet
 
 // @f4 0x1424c0190
 namespace ns_BSTBTreePolicy_NewNode_ushort_BSTScrapSet {
@@ -11622,12 +11594,10 @@ void BSTScatterTableKernel_NoOpFunctor_ushort_uint_BSTScatterTableScrapAllocator
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ushort_uint_BSTScatterTableScrapAllocator
 
 // @f4 0x1424c0200
-namespace ns_BSTScatterTableKernel_NoOpFunctor_ushort_BSNavmeshObstacleData {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_ushort_BSNavmeshObstacleData()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ushort_BSNavmeshObstacleData
 
 // @f4 0x1424c0210
 namespace ns_BSTObjectArena_PageEnd_BSNavmeshObstacleData {
@@ -11759,7 +11729,6 @@ template bool BSTBTreePolicy<unsigned short, unsigned short, BSTScrapSet<unsigne
 }   // namespace ns_BSTBTreePolicy_QContainsKeyImpl_ushort
 
 // @f4 0x1424c0440
-namespace ns_BSPathingStream_Trait_BSNavmeshEdgeExtraInfo_Read {
 // src: reasoned name
 
 void BSNavmeshEdgeExtraInfo_Read(void*, void*);
@@ -11769,7 +11738,6 @@ bool BSPathingStream_Trait_BSNavmeshEdgeExtraInfo_Read(char* rcx, char* rdx)
     BSNavmeshEdgeExtraInfo_Read(rdx, rcx);
     return 1;
 }
-}   // namespace ns_BSPathingStream_Trait_BSNavmeshEdgeExtraInfo_Read
 
 // @f4 0x1424c0460
 namespace ns_BSPathingStream_Trait_BSNavmeshTriangle_Read {
@@ -12236,7 +12204,6 @@ bool BSPathingStream_Trait_Read_ushort(StreamRead& aStream, HashMap& aMap)
 }   // namespace ns_BSPathingStream_Trait_Read_ushort
 
 // @f4 0x1424c09a0
-namespace ns_BSPathingStream_Trait_BSNavmeshCoverEdge_Read {
 // src: reasoned name
 
 void BSNavmeshCoverEdge_Read(void*, void*);
@@ -12246,7 +12213,6 @@ bool BSPathingStream_Trait_BSNavmeshCoverEdge_Read(char* rcx, char* rdx)
     BSNavmeshCoverEdge_Read(rdx, rcx);
     return 1;
 }
-}   // namespace ns_BSPathingStream_Trait_BSNavmeshCoverEdge_Read
 
 // @f4 0x1424c09c0
 namespace ns_BSTScatterTableBase_Rehash_ushort_BSTSetKeyValuePolicy {
@@ -12647,7 +12613,6 @@ void BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_RemoveFast(ResourceA
 }   // namespace ns_BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x1424c0ea0
-namespace ns_BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -12661,7 +12626,6 @@ void BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_RemoveFast(void* storage, ui
                               moved, 12);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x1424c0f00
 namespace ns_BSTArray_RemoveFast_BSNavmeshObstacleUndoData {
@@ -13349,7 +13313,6 @@ bool BSPathingStream_Trait_BSNavmeshTriangleDoorPortal_Write(char* rcx, char* rd
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshTriangleDoorPortal_Write
 
 // @f4 0x1424c1b20
-namespace ns_BSPathingStream_Trait_BSNavmeshVertex_Write {
 // src: reasoned name
 
 void BSNavmeshVertex_Write(void*, void*);
@@ -13359,7 +13322,6 @@ bool BSPathingStream_Trait_BSNavmeshVertex_Write(char* rcx, char* rdx)
     BSNavmeshVertex_Write(rdx, rcx);
     return 1;
 }
-}   // namespace ns_BSPathingStream_Trait_BSNavmeshVertex_Write
 
 // @f4 0x1424c1b40
 namespace ns_BSPathingStream_Trait_BSNavmeshWaypoint_Write {
@@ -13865,7 +13827,6 @@ void init_bhkConvert_vBS2HkScaleSC_BSNavmesh()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BSNavmesh
 
 // @f4 0x142b38fc0
-namespace ns_init_bhkConvert_vHk2BSScaleSC_BSNavmesh {
 extern float fHk2BSScaleSC_BSNavmesh;
 extern float vHk2BSScaleSC_BSNavmesh;
 extern float vHk2BSScaleSC_m128_f32_1_BSNavmesh;
@@ -13877,4 +13838,3 @@ void init_bhkConvert_vHk2BSScaleSC_BSNavmesh()
 	vHk2BSScaleSC_m128_f32_1_BSNavmesh = fHk2BSScaleSC_BSNavmesh;
 	vHk2BSScaleSC_m128_f32_2_BSNavmesh = fHk2BSScaleSC_BSNavmesh;
 }
-}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BSNavmesh

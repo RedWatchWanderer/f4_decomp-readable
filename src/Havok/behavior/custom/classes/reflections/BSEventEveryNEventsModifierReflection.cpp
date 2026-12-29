@@ -3,7 +3,6 @@
 #include <stdint.h>
 
 // @f4 0x141df11e0
-namespace ns_finishLoadedObjectBSEventEveryNEventsModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSEventEveryNEventsModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +12,6 @@ void finishLoadedObjectBSEventEveryNEventsModifier(void* apThis)
 	if (apThis)
 		BSEventEveryNEventsModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
-}   // namespace ns_finishLoadedObjectBSEventEveryNEventsModifier
 
 // @f4 0x141df1200
 namespace ns_cleanupLoadedObjectBSEventEveryNEventsModifier {
@@ -52,7 +50,6 @@ void* getVtableBSEventEveryNEventsModifier()
 }   // namespace ns_getVtableBSEventEveryNEventsModifier
 
 // @f4 0x142b06e90
-namespace ns_init_BSEventEveryNEventsModifierClass {
 extern unsigned char BSEventEveryNEventsModifier_Members[];
 extern unsigned char BSEventEveryNEventsModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -64,10 +61,8 @@ void init_BSEventEveryNEventsModifierClass()
 {
     hkClass_ctor(BSEventEveryNEventsModifierClass, "BSEventEveryNEventsModifier", hkbModifierClass, 136, 0, 0, 0, 0, BSEventEveryNEventsModifier_Members, 7, BSEventEveryNEventsModifier_Default, 0, 0, 1);
 }
-}   // namespace ns_init_BSEventEveryNEventsModifierClass
 
 // @f4 0x142b06f00
-namespace ns_init_BSEventEveryNEventsModifierTypeInfo {
 extern const void* BSEventEveryNEventsModifierTypeInfo;
 extern const void* BSEventEveryNEventsModifierTypeInfo_m_scopedName;
 extern void (*BSEventEveryNEventsModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -90,4 +85,3 @@ void init_BSEventEveryNEventsModifierTypeInfo()
 	BSEventEveryNEventsModifierTypeInfo_m_vtable = pResult;
 	BSEventEveryNEventsModifierTypeInfo_m_size = 0x88;
 }
-}   // namespace ns_init_BSEventEveryNEventsModifierTypeInfo

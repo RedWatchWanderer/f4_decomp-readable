@@ -533,7 +533,6 @@ bool MovementTweenerArbiter::GetCCTransform(NiTransform& arRetTransform) const
 }   // namespace ns_MovementTweenerArbiter_GetCCTransform
 
 // @f4 0x1424f6a50
-namespace ns_MovementTweenerArbiter_GetSpeeds {
 class MovementTweenerArbiter;
 
 // src: RTTI (slot 3 of MovementTweenerArbiter's vtable); the function's name is not known. Copies the three values at
@@ -547,7 +546,6 @@ bool MovementTweenerArbiter_GetSpeeds(MovementTweenerArbiter* object, uint32_t* 
     *heading = fields[11];
     return true;
 }
-}   // namespace ns_MovementTweenerArbiter_GetSpeeds
 
 // @f4 0x1424f6a70
 namespace ns_MovementTweenerArbiter_GetCorrection {
@@ -2111,7 +2109,6 @@ MovementArbiter* Create(BSTDerivedCreator<MovementTweenerArbiter, MovementArbite
 
 // @f4 0x1424f7d00
 #pragma push_macro("MovementArbiter_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_MovementTweenerArbiter_MovementArbiter_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementArbiter_DESTRUCTOR_DECLARED
@@ -2122,7 +2119,6 @@ void BSTDerivedCreator_MovementTweenerArbiter_MovementArbiter_Destroy(void*, Mov
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_MovementTweenerArbiter_MovementArbiter_Destroy
 #pragma pop_macro("MovementArbiter_DESTRUCTOR_DECLARED")
 
 // @f4 0x1424f7d20
@@ -2295,7 +2291,6 @@ void init_DEG_1_MovementTweenerArbiter()
 }   // namespace ns_init_DEG_1_MovementTweenerArbiter
 
 // @f4 0x142b3a220
-namespace ns_init_bUseTweenedAnimationsSC {
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -2316,7 +2311,6 @@ void InitINISetting_bUseTweenedAnimations_Pathfinding()
     etMemContextS = uiSaved;
     atexit_atonexit(atexit_bUseTweenedAnimationsSC);
 }
-}   // namespace ns_init_bUseTweenedAnimationsSC
 
 // @f4 0x142b3a280
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementTweenerArbiter {
@@ -2405,7 +2399,6 @@ void DestroyINISetting_bUseTweenedAnimations_Pathfinding()
 }   // namespace ns_atexit_bUseTweenedAnimationsSC
 
 // @f4 0x142c02620
-namespace ns_atexit_BSTSingletonImplicit_instance_IMovementTweenerAgent {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IMovementAgentDataTracker_vftable_IMovementTweenerAgent;
@@ -2415,7 +2408,6 @@ void atexit_BSTSingletonImplicit_instance_IMovementTweenerAgent()
 {
     BSTSingletonImplicit_instance_IMovementTweenerAgent = &IMovementAgentDataTracker_vftable_IMovementTweenerAgent;
 }
-}   // namespace ns_atexit_BSTSingletonImplicit_instance_IMovementTweenerAgent
 
 // @f4 0x142c02630
 namespace ns_atexit_MovementTweenerArbiter_QClassArbiterType_typeString {

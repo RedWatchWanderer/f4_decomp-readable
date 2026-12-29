@@ -18,7 +18,6 @@ TESPatrolPackageData::TESPatrolPackageData() : m8(1), m9(0) {}
 }   // namespace ns_TESPatrolPackageData_ctor_PackageDataPatrol
 
 // @f4 0x1407238f0
-namespace ns_TESPatrolPackageData_ctor_PACK_PATROL_DATA {
 extern unsigned char TESPatrolPackageData_vftable[];
 
 uint64_t TESPatrolPackageData_ctor_PACK_PATROL_DATA(uint64_t self, uint64_t aPatrolData)
@@ -28,7 +27,6 @@ uint64_t TESPatrolPackageData_ctor_PACK_PATROL_DATA(uint64_t self, uint64_t aPat
     *reinterpret_cast<uint8_t*>(self + 0x9) = static_cast<uint8_t>((static_cast<uint16_t>(aPatrolData) >> 8));
     return self;
 }
-}   // namespace ns_TESPatrolPackageData_ctor_PACK_PATROL_DATA
 
 // @f4 0x140723910
 namespace ns_TESPatrolPackageData_dtor {
@@ -152,7 +150,6 @@ void TESPatrolPackageData_SaveGame(const BytePair* pair, ByteBuffer* buffer) {
 }   // namespace ns_TESPatrolPackageData_SaveGame
 
 // @f4 0x140723a70
-namespace ns_TESPatrolPackageData_LoadGame {
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* ptr, uint32_t size, uint32_t count);
 
 extern "C" void TESPatrolPackageData_LoadGame(void* self, void* arg)
@@ -160,7 +157,6 @@ extern "C" void TESPatrolPackageData_LoadGame(void* self, void* arg)
     BGSLoadGameBuffer_LoadDataEndian(arg, reinterpret_cast<uint8_t*>(self) + 8, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(arg, reinterpret_cast<uint8_t*>(self) + 9, 1, 1);
 }
-}   // namespace ns_TESPatrolPackageData_LoadGame
 
 // @f4 0x140723ac0
 namespace ns_PatrolRefData_ctor_PackageDataPatrol {
@@ -302,7 +298,6 @@ void PatrolRefData_GetOnPatrolTopicInfo(Object* apArg1)
 }   // namespace ns_PatrolRefData_GetOnPatrolTopicInfo
 
 // @f4 0x140723bd0
-namespace ns_TESPatrolPackageData_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -328,4 +323,3 @@ void* TESPatrolPackageData_scalar_deleting_dtor(PolymorphicObject* object, uint3
 
     return object;
 }
-}   // namespace ns_TESPatrolPackageData_scalar_deleting_dtor

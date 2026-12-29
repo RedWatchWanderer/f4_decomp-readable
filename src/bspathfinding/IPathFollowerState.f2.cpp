@@ -5,7 +5,6 @@
 #include <intrin.h>
 
 // @f4 0x142567960
-namespace ns_IPathFollowerStateUtils_GetDistanceToParameter {
 extern const float real_7f7fffff;  // the "to the end" marker
 
 float BSPathingSolution_ComputeDistanceBetweenParameters(void* path, float start, float end);
@@ -24,4 +23,3 @@ float IPathFollowerStateUtils_GetDistanceToParameter(char* object, float end)
     }
     return 0.0f;
 }
-}   // namespace ns_IPathFollowerStateUtils_GetDistanceToParameter

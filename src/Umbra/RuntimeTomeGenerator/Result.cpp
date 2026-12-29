@@ -10,14 +10,12 @@
 #include <limits.h>
 
 // @f4 0x1428a31a0
-namespace ns_Umbra_RuntimeTomeGenerator_Result_dtor {
 void Umbra_RuntimeTomeGenerator_Result_clear(void*, int);
 
 void Umbra_RuntimeTomeGenerator_Result_dtor(void* first)
 {
     Umbra_RuntimeTomeGenerator_Result_clear(first, 0);
 }
-}   // namespace ns_Umbra_RuntimeTomeGenerator_Result_dtor
 
 // @f4 0x1428e57e0
 namespace ns_Umbra_RuntimeTomeGenerator_Result_ctor {

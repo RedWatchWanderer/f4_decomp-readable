@@ -163,7 +163,6 @@ void NiBillboardNode::NiBillboardNode_LoadBinary(NiStream& stream)
 }   // namespace ns_NiBillboardNode_LoadBinary
 
 // @f4 0x141bb7a20
-namespace ns_NiBillboardNode_LinkObject {
 void NiNode_LinkObject();
 
 void NiBillboardNode_LinkObject(void)
@@ -171,10 +170,8 @@ void NiBillboardNode_LinkObject(void)
     NiNode_LinkObject();
     return;
 }
-}   // namespace ns_NiBillboardNode_LinkObject
 
 // @f4 0x141bb7a30
-namespace ns_NiBillboardNode_RegisterStreamables {
 void NiNode_RegisterStreamables();
 
 void NiBillboardNode_RegisterStreamables(void)
@@ -182,7 +179,6 @@ void NiBillboardNode_RegisterStreamables(void)
     NiNode_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiBillboardNode_RegisterStreamables
 
 // @f4 0x141bb7a40
 namespace ns_NiBillboardNode_SaveBinary {
@@ -623,7 +619,6 @@ void NiStreamSaveBinary_NiTFlags_unsigned_short_NiBillboardNode(Object* object, 
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiBillboardNode
 
 // @f4 0x142aef3b0
-namespace ns_init_NiBillboardNode_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBillboardNode_ms_RTTI;
@@ -635,4 +630,3 @@ void init_NiBillboardNode_ms_RTTI()
 {
     NiRTTI_ctor(&NiBillboardNode_ms_RTTI, "NiBillboardNode", &NiNode_ms_RTTI);
 }
-}   // namespace ns_init_NiBillboardNode_ms_RTTI

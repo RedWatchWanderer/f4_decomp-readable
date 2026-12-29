@@ -8,7 +8,6 @@
 #include <memory>
 
 // @f4 0x14264b9a0
-namespace ns_bnet_OperationIdProvider_GetUniqueId {
 extern volatile int64_t bnet_OperationIdProvider_s_nextId; // a global counter
 
 // Reasoned: the next value of the global counter (returns the previous one).
@@ -16,4 +15,3 @@ int64_t bnet_OperationIdProvider_GetUniqueId()
 {
     return _InterlockedExchangeAdd64(&bnet_OperationIdProvider_s_nextId, 1);
 }
-}   // namespace ns_bnet_OperationIdProvider_GetUniqueId

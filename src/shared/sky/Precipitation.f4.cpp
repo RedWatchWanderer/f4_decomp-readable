@@ -412,8 +412,6 @@ SettingT<GameSettingCollection> fPrecipWindMult("fPrecipWindMult", 500.0f);
 }   // namespace ns_init_fPrecipWindMult
 
 // @f4 0x142b70a80
-namespace ns_atexit_fPrecipWindMult {
 // src: PC_PDB_2019 0x1429da4a0: fPrecipWindMult. One definition, two functions: its dynamic initializer 0x1429da4a0 and its atexit
 // destructor 0x142b70a80.
 SettingT<GameSettingCollection> fPrecipWindMult("fPrecipWindMult", 500.0f);
-}   // namespace ns_atexit_fPrecipWindMult

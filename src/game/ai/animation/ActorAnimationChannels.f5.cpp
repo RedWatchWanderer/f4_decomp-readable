@@ -300,7 +300,6 @@ void RegisterINISetting() {
 }   // namespace ns_init_fPlayerFirstSpeedDeltaSmoothedMaxSpeedSC
 
 // @f4 0x142ab3170
-namespace ns_init_fRotationSpeedBlendOutTimeSC {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -318,7 +317,6 @@ void RegisterINISetting() {
     etMemContextS = prev;
     atexit_atonexit(atexit_fRotationSpeedBlendOutTimeSC);
 }
-}   // namespace ns_init_fRotationSpeedBlendOutTimeSC
 
 // @f4 0x142ab3250
 namespace ns_init_fRotationSpeedDeltaSmoothedMaxSpeedSC {

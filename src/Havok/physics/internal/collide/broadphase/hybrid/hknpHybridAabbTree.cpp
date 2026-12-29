@@ -23,12 +23,10 @@ void hkMath_prefetch128_hknpHybridAabbTree(const void* p)
 }   // namespace ns_hkMath_prefetch128_hknpHybridAabbTree
 
 // @f4 0x141915ff0
-namespace ns_hkMath_max2_unsigned_short_unsigned_int {
 int hkMath_max2_unsigned_short_unsigned_int(unsigned short apArg1, unsigned short apArg2)
 {
     return (apArg1 > apArg2 ? apArg1 : apArg2);
 }
-}   // namespace ns_hkMath_max2_unsigned_short_unsigned_int
 
 // @f4 0x141916010
 namespace ns_hkMath_min2_unsigned_short_unsigned_int {
@@ -39,12 +37,10 @@ int hkMath_min2_unsigned_short_unsigned_int(unsigned short apArg1, unsigned shor
 }   // namespace ns_hkMath_min2_unsigned_short_unsigned_int
 
 // @f4 0x141916030
-namespace ns_hkMath_max2_unsigned_short_unsigned_short {
 int hkMath_max2_unsigned_short_unsigned_short(unsigned short apArg1, unsigned short apArg2)
 {
     return (apArg1 > apArg2 ? apArg1 : apArg2);
 }
-}   // namespace ns_hkMath_max2_unsigned_short_unsigned_short
 
 // @f4 0x141916050
 namespace ns_hkMath_min2_unsigned_short_unsigned_short {
@@ -86,11 +82,9 @@ template void hknpHybridAabbTreeUtil::combine<hkAabb16>(const hkAabb16& a, const
 }   // namespace ns_hknpHybridAabbTreeUtil_combine_hkAabb16
 
 // @f4 0x1419160e0
-namespace ns_hkArrayUtil_construct_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16 {
 void hkArrayUtil_construct_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16()
 {
 }
-}   // namespace ns_hkArrayUtil_construct_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16
 
 // @f4 0x1419160f0
 namespace ns_hkArrayUtil_construct_Node {
@@ -100,11 +94,9 @@ void hkArrayUtil_construct_Node()
 }   // namespace ns_hkArrayUtil_construct_Node
 
 // @f4 0x141916100
-namespace ns_hkArrayUtil_construct_PtrPair {
 void hkArrayUtil_construct_PtrPair()
 {
 }
-}   // namespace ns_hkArrayUtil_construct_PtrPair
 
 // @f4 0x141916110
 namespace ns_hkArrayUtil_constructWithCopy_hknpHybridAabbTree {
@@ -302,11 +294,9 @@ template void hkArrayUtil::destruct<hknpHybridAabbTree<unsigned int, unsigned in
 }   // namespace ns_hkArrayUtil_destruct_Node
 
 // @f4 0x1419161a0
-namespace ns_hkArrayUtil_destruct_PtrPair {
 void hkArrayUtil_destruct_hknpHybridAabbTree()
 {
 }
-}   // namespace ns_hkArrayUtil_destruct_PtrPair
 
 // @f4 0x1419161b0
 namespace ns_hknpHybridAabbTreeUtil_distanceSquared2_hkAabb16 {
@@ -327,12 +317,10 @@ int32_t hknpHybridAabbTreeUtil_distanceSquared2_hkAabb16(const hkAabb16& aabb, c
 }   // namespace ns_hknpHybridAabbTreeUtil_distanceSquared2_hkAabb16
 
 // @f4 0x141916200
-namespace ns_hkAddByteOffsetConst_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16 {
 // hkAddByteOffsetConst_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16: adds a byte offset to a buffer pointer.
 char* hkAddByteOffsetConst_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16(char* a, size_t b) {
     return a + b;
 }
-}   // namespace ns_hkAddByteOffsetConst_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16
 
 // @f4 0x141916990
 namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_ctor {
@@ -1664,7 +1652,6 @@ hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::PtrPair& hkArray<hknpH
 
 // @f4 0x141918f10
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_fixupVolume {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ?fixupVolume@?$hknpHybridAabbTree@IIUhkAabb16@@@@QEAAHPEAUNode@1@@Z
@@ -1742,7 +1729,6 @@ inline void hknpHybridAabbTreeUtil_combine(hkAabb16 & out, hkAabb16 const & a, h
 	hknpHybridAabbTreeUtil_combine(node->m_volume, child0.m_volume, child1.m_volume);
 	return sum;
 }
-}   // namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_fixupVolume
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1419190e0

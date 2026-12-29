@@ -559,7 +559,6 @@ bool ActorKnowledge_lambda_583890d7_operator_call(void*, void** handle)
 }   // namespace ns_ActorKnowledge_lambda_583890d7_operator_call
 
 // @f4 0x140f5e2f0
-namespace ns_ActorKnowledge_lambda_583890d7_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -568,7 +567,6 @@ bool ActorKnowledge_lambda_583890d7_helper_func_cdecl(void* entry)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_ActorKnowledge_lambda_583890d7_helper_func_cdecl
 
 // @f4 0x140f5e340
 namespace ns_ActorKnowledge_lambda_0271a65b_operator_call {
@@ -1622,7 +1620,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorKnowledge
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorKnowledge
 
 // @f4 0x142ab26e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorKnowledge {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorKnowledge();
 
@@ -1630,7 +1627,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorKnowledge()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorKnowledge);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorKnowledge
 
 // @f4 0x142ab26f0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorKnowledge {
@@ -1717,7 +1713,6 @@ void init_bhkConvert_fBS2HkScaleSC_ActorKnowledge()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorKnowledge
 
 // @f4 0x142ab27b0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorKnowledge {
 extern float DEG_15_ActorKnowledge;
 extern float fMaxAngleToConsiderForwardC_ActorKnowledge;
 
@@ -1725,7 +1720,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorKnowledge()
 {
     fMaxAngleToConsiderForwardC_ActorKnowledge = DEG_15_ActorKnowledge;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorKnowledge
 
 // @f4 0x142ab27d0
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ActorKnowledge {
@@ -1824,13 +1818,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorKnowle
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorKnowledge
 
 // @f4 0x142be6c90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorKnowledge {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorKnowledge()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorKnowledge
 
 // @f4 0x142be6ca0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorKnowledge {

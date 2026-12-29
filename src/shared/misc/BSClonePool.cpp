@@ -1283,7 +1283,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool
 
 // @f4 0x1401cb2d0
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool {
 void BSTScatterTableBase_Rehash_BSClonePools(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1298,7 +1297,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_
         BSTScatterTableBase_Rehash_BSClonePools(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool
 
 // @f4 0x1401cb360
 namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_ctor_uint {
@@ -1336,7 +1334,6 @@ void* BSTDefaultScatterTable_ctor_uint64(void* apThis)
 }   // namespace ns_BSTDefaultScatterTable_ctor_uint64
 
 // @f4 0x1401cb3e0
-namespace ns_BSTHashMap_ctor_uint64 {
 void BSTScatterTableBase_ctor_BSClonePools(void*);
 
 void* BSTHashMap_ctor_uint64(void* apArg1)
@@ -1345,7 +1342,6 @@ void* BSTHashMap_ctor_uint64(void* apArg1)
     BSTScatterTableBase_ctor_BSClonePools(ptr);
     return apArg1;
 }
-}   // namespace ns_BSTHashMap_ctor_uint64
 
 // @f4 0x1401cb400
 namespace ns_BSTHashMapBase_ctor_BSClonePools {
@@ -1360,7 +1356,6 @@ void* BSTHashMapBase_ctor_BSClonePools(void* apArg1)
 }   // namespace ns_BSTHashMapBase_ctor_BSClonePools
 
 // @f4 0x1401cb420
-namespace ns_BSTScatterTable_ctor_BSClonePools {
 void BSTScatterTableBase_ctor_BSClonePools(void* apThis);
 
 void* BSTScatterTable_ctor_BSClonePools(void* apThis)
@@ -1368,7 +1363,6 @@ void* BSTScatterTable_ctor_BSClonePools(void* apThis)
 	BSTScatterTableBase_ctor_BSClonePools(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTScatterTable_ctor_BSClonePools
 
 // @f4 0x1401cb440
 namespace ns_BSTScatterTableBase_ctor_BSClonePools {
@@ -1870,7 +1864,6 @@ Unsigned___int64BSTSmartPointerBSClonePools_ClonePoolBSTSmartPointerIntrusiveRef
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSClonePools
 
 // @f4 0x1401cbe60
-namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_InitialReserve {
 extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -1879,7 +1872,6 @@ void BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_InitialReserve(void* se
     DispatchView view = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, self };
     BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, index, 8);
 }
-}   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_InitialReserve
 
 // @f4 0x1401cbec0
 namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_MoveItems {
@@ -2038,7 +2030,6 @@ void BSTHashMapBase_Remove_BSClonePools(UnkOwner* owner, uint64_t* key)
 }   // namespace ns_BSTHashMapBase_Remove_BSClonePools
 
 // @f4 0x1401cc160
-namespace ns_BSTScatterTableKernel_Remove_BSClonePools {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BSClonePools(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_BSClonePools(void* self, void* a, void* b, void* c)
@@ -2046,7 +2037,6 @@ uintptr_t BSTScatterTableKernel_Remove_BSClonePools(void* self, void* a, void* b
     uintptr_t scratch[1];
     return BSTScatterTableKernel_ConditionalRemoveAt_BSClonePools(self, a, b, c, scratch);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_BSClonePools
 
 // @f4 0x1401cc180
 namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveFast_uint {
@@ -2180,7 +2170,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BS
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool_2
 
 // @f4 0x1401cc430
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool_2 {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSClonePools(HashMap* map);
@@ -2194,4 +2183,3 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_
     while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_BSClonePools(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool_2

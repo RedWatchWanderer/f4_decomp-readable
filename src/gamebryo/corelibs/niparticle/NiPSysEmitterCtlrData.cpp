@@ -73,7 +73,6 @@ void NiPSysEmitterCtlrData::LoadBinary(NiStream& kStream)
 }   // namespace ns_NiPSysEmitterCtlrData_LoadBinary
 
 // @f4 0x141c6fc40
-namespace ns_NiPSysEmitterCtlrData_LinkObject {
 void NiObject_LinkObject();
 
 void NiPSysEmitterCtlrData_LinkObject(void)
@@ -81,10 +80,8 @@ void NiPSysEmitterCtlrData_LinkObject(void)
     NiObject_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysEmitterCtlrData_LinkObject
 
 // @f4 0x141c6fc50
-namespace ns_NiPSysEmitterCtlrData_RegisterStreamables {
 void NiObject_RegisterStreamables();
 
 void NiPSysEmitterCtlrData_RegisterStreamables(void)
@@ -92,7 +89,6 @@ void NiPSysEmitterCtlrData_RegisterStreamables(void)
     NiObject_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysEmitterCtlrData_RegisterStreamables
 
 // @f4 0x141c6fc60
 namespace ns_NiPSysEmitterCtlrData_SaveBinary {
@@ -300,7 +296,6 @@ Object* NiPSysEmitterCtlrData_ctor(Object* apThis)
 }   // namespace ns_NiPSysEmitterCtlrData_ctor
 
 // @f4 0x141c700a0
-namespace ns_CreateNS_NiPSysEmitterCtlrData_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysEmitterCtlrData_CreateObject();
 
@@ -309,7 +304,6 @@ void CreateNS_NiPSysEmitterCtlrData_Create(void)
     NiPSysEmitterCtlrData_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiPSysEmitterCtlrData_Create
 
 // @f4 0x141c700b0
 namespace ns_NiPSysEmitterCtlrData_scalar_deleting_dtor {
@@ -445,7 +439,6 @@ void NiPSysEmitterCtlrData::ReplaceEmitterActiveKeys(NiBoolKey * pkKeys, unsigne
 }   // namespace ns_NiPSysEmitterCtlrData_ReplaceEmitterActiveKeys
 
 // @f4 0x142af3290
-namespace ns_init_NiPSysEmitterCtlrData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysEmitterCtlrData_ms_RTTI;
@@ -457,4 +450,3 @@ void init_NiPSysEmitterCtlrData_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysEmitterCtlrData_ms_RTTI, "NiPSysEmitterCtlrData", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysEmitterCtlrData_ms_RTTI

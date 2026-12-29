@@ -150,7 +150,6 @@ unsigned int PlayerCharacter_lambda_81847629_operator_call(Object* apThis, Arg1*
 }   // namespace ns_PlayerCharacter_lambda_81847629_operator_call
 
 // @f4 0x140ec6260
-namespace ns_PlayerCharacter_lambda_6b9492dc_operator_call {
 void BGSSaveGameBuffer_SaveFormID_TESForm(uint64_t, uint64_t, uint64_t);
 void BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
@@ -195,7 +194,6 @@ uint64_t PlayerCharacter_lambda_6b9492dc_operator_call(uint64_t *self,uint64_t *
   *(uint32_t *)(value2 + 0x14) = value3;
   return 1;
 }
-}   // namespace ns_PlayerCharacter_lambda_6b9492dc_operator_call
 
 // @f4 0x140ec6380
 namespace ns_PlayerCharacter_lambda_b978f028_operator_call {
@@ -430,7 +428,6 @@ int PlayerCharacter_lambda_9c36b870_operator_call(Saver** self, const Entry* ent
 }   // namespace ns_PlayerCharacter_lambda_9c36b870_operator_call
 
 // @f4 0x140ec6750
-namespace ns_PlayerCharacter_lambda_f7a89a05_operator_call {
 class NegatedResultSource;
 bool BGSInstancedQuestObjective_IsValid(NegatedResultSource* source);   // the check
 
@@ -441,10 +438,8 @@ uint32_t PlayerCharacter_lambda_f7a89a05_operator_call(void* owner, NegatedResul
     *result = !BGSInstancedQuestObjective_IsValid(source);
     return 1;
 }
-}   // namespace ns_PlayerCharacter_lambda_f7a89a05_operator_call
 
 // @f4 0x140ec6780
-namespace ns_PlayerCharacter_lambda_f7a89a05_helper_func_cdecl {
 class NegatedResultSource;
 bool BGSInstancedQuestObjective_IsValid(NegatedResultSource* source, bool* result);   // the check
 
@@ -454,7 +449,6 @@ uint32_t PlayerCharacter_lambda_f7a89a05_helper_func_cdecl(NegatedResultSource* 
     *result = !BGSInstancedQuestObjective_IsValid(source, result);
     return 1;
 }
-}   // namespace ns_PlayerCharacter_lambda_f7a89a05_helper_func_cdecl
 
 // @f4 0x140ec67e0
 namespace ns_PlayerCharacter_lambda_4d534566_operator_call {
@@ -623,7 +617,6 @@ int PlayerCharacter_lambda_91616393_operator_call(__int64 obj, __int64 value, __
 }   // namespace ns_PlayerCharacter_lambda_91616393_operator_call
 
 // @f4 0x140ec69b0
-namespace ns_FireConcussionIMod {
 void ImageSpaceModifierInstanceForm_Trigger(void*, float, int);
 void* TESImageSpaceModifier_GetConcussion();
 
@@ -631,7 +624,6 @@ void FireConcussionIMod()
 {
     ImageSpaceModifierInstanceForm_Trigger(TESImageSpaceModifier_GetConcussion(), 1.5f, 0);
 }
-}   // namespace ns_FireConcussionIMod
 
 // @f4 0x140ec6b00
 namespace ns_PlayerCharacter_lambda_e76a39da_operator_call {

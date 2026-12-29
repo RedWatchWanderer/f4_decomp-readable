@@ -98,7 +98,6 @@ bool AbsorbEffect_lambda_4b841932_operator_call(void* context, ManagedObject* co
 }   // namespace ns_AbsorbEffect_lambda_4b841932_operator_call
 
 // @f4 0x140c4c890
-namespace ns_AbsorbEffect_ctor {
 // Base constructor of the object.
 void ValueModifierEffect_ctor(ConstructedObject* object);
 
@@ -111,7 +110,6 @@ ConstructedObject* AbsorbEffect_ctor(ConstructedObject* object)
     object->vtable = &AbsorbEffect_vftable;
     return object;
 }
-}   // namespace ns_AbsorbEffect_ctor
 
 // @f4 0x140c4c8c0
 namespace ns_AbsorbEffect_Instantiate {
@@ -246,7 +244,6 @@ bool AbsorbEffect_lambda_db35ed89_operator_call(unsigned int* apValue, void** ap
 }   // namespace ns_AbsorbEffect_lambda_db35ed89_operator_call
 
 // @f4 0x140c4cc40
-namespace ns_AbsorbEffect_lambda_8630411d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
@@ -256,7 +253,6 @@ bool AbsorbEffect_lambda_8630411d_operator_call(unsigned int* apValue, void** ap
 		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_AbsorbEffect_lambda_8630411d_operator_call
 
 // @f4 0x140c4ccd0
 namespace ns_AbsorbEffect_lambda_7215c7f3_operator_call {
@@ -312,7 +308,6 @@ bool AbsorbEffect_lambda_0f10c3a0_operator_call(void*, void** handle)
 }   // namespace ns_AbsorbEffect_lambda_0f10c3a0_operator_call
 
 // @f4 0x140c4cdc0
-namespace ns_AbsorbEffect_lambda_0f10c3a0_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
@@ -325,7 +320,6 @@ bool AbsorbEffect_lambda_0f10c3a0_helper_func_cdecl(EventSink* sink)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_AbsorbEffect_lambda_0f10c3a0_helper_func_cdecl
 
 // @f4 0x140c4cdf0
 namespace ns_AbsorbEffect_lambda_5bf39951_operator_call {
@@ -394,14 +388,12 @@ void* ScalarDeletingDestructor(AbsorbEffect* object, unsigned int flags)
 }   // namespace ns_AbsorbEffect_scalar_deleting_dtor
 
 // @f4 0x140c4cf60
-namespace ns_ActiveEffect_HandleEvent {
 class AbsorbEffect;
 
 // src: RTTI (slot 16 of AbsorbEffect's vtable, shared with 42 other vtables); the function's name is not known. It does nothing (an empty virtual function).
 void ActiveEffect_HandleEvent(AbsorbEffect* object)
 {
 }
-}   // namespace ns_ActiveEffect_HandleEvent
 
 // @f4 0x140c4cf70
 namespace ns_ActiveEffect_HandleQueuedStart {
@@ -463,14 +455,12 @@ void ActiveEffect_SetLocation(AbsorbEffect* object)
 }   // namespace ns_ActiveEffect_SetLocation
 
 // @f4 0x140c4cfb0
-namespace ns_ActiveEffect_SwitchAttachedRoot {
 class AbsorbEffect;
 
 // src: RTTI (slot 17 of AbsorbEffect's vtable, shared with 42 other vtables); the function's name is not known. It does nothing (an empty virtual function).
 void ActiveEffect_SwitchAttachedRoot(AbsorbEffect* object)
 {
 }
-}   // namespace ns_ActiveEffect_SwitchAttachedRoot
 
 // @f4 0x142a93f80
 namespace ns_init_DEG_15_AbsorbEffect {
@@ -533,7 +523,6 @@ void* init_absorbRegistrar()
 }   // namespace ns_init_absorbRegistrar
 
 // @f4 0x142a94000
-namespace ns_init_bhkConvert_fBS2HkScaleSC_AbsorbEffect {
 extern float fHk2BSScaleSC_AbsorbEffect;
 extern float fBS2HkScaleSC_AbsorbEffect;
 
@@ -542,7 +531,6 @@ float init_bhkConvert_fBS2HkScaleSC_AbsorbEffect()
     fBS2HkScaleSC_AbsorbEffect = 1.0f / fHk2BSScaleSC_AbsorbEffect;
     return 1.0f / fHk2BSScaleSC_AbsorbEffect;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_AbsorbEffect
 
 // @f4 0x142a94020
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_AbsorbEffect {
@@ -578,7 +566,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_AbsorbEffect()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_AbsorbEffect
 
 // @f4 0x142a94080
-namespace ns_init_bhkConvert_vBS2HkScaleSC_AbsorbEffect {
 extern float fBS2HkScaleSC_AbsorbEffect;
 extern float vBS2HkScaleSC_AbsorbEffect;
 extern float vBS2HkScaleSC_m128_f32_1_AbsorbEffect;
@@ -590,7 +577,6 @@ void init_bhkConvert_vBS2HkScaleSC_AbsorbEffect()
 	vBS2HkScaleSC_m128_f32_1_AbsorbEffect = fBS2HkScaleSC_AbsorbEffect;
 	vBS2HkScaleSC_m128_f32_2_AbsorbEffect = fBS2HkScaleSC_AbsorbEffect;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_AbsorbEffect
 
 // @f4 0x142a940b0
 namespace ns_init_bhkConvert_vHk2BSScaleSC_AbsorbEffect {

@@ -4,7 +4,6 @@
 #include <cmath>
 
 // @f4 0x142aeea30
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiNode {
 extern float real_3f758559;
 extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_NiNode;
@@ -16,10 +15,8 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiNode()
     float factor = real_3f800a31;
     ISQRT_ADDITIVE_CONSTANT_NiNode = factor / sqrtf(divisor);
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiNode
 
 // @f4 0x142aeea50
-namespace ns_init_ISQRT_FACTOR_NiNode {
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;
@@ -37,4 +34,3 @@ void init_ISQRT_FACTOR_NiNode()
 
     ISQRT_FACTOR_NiNode = result;
 }
-}   // namespace ns_init_ISQRT_FACTOR_NiNode

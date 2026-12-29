@@ -418,7 +418,6 @@ bool IsEqual(ParticleSystemView* system, ParticleSystemView* other)
 }   // namespace ns_NiParticleSystem_IsEqual
 
 // @f4 0x141c577b0
-namespace ns_NiParticleSystem_ctor_NiPSysData {
 extern uint8_t NiParticleSystem_vftable[];
 void NiParticles_ctor_NiParticlesData();
 
@@ -439,7 +438,6 @@ uint64_t * NiParticleSystem_ctor_NiPSysData(uint64_t *self,uint64_t pkData,uint8
   *(uint8_t *)&((fields::NiParticleSystem *)self)->m_bWorldSpace = bWorldSpace;
   return self;
 }
-}   // namespace ns_NiParticleSystem_ctor_NiPSysData
 
 // @f4 0x141c57840
 namespace ns_NiParticleSystem_UpdateSystem {
@@ -603,7 +601,6 @@ void NiParticleSystem_InitializeNewParticle(Owner* object, uint16_t kind, void* 
 }   // namespace ns_NiParticleSystem_InitializeNewParticle
 
 // @f4 0x141c57c30
-namespace ns_NiParticleSystem_UpdateDownwardPass {
 uint64_t NiParticleSystem_UpdateSystemTransform(uint64_t, uint64_t);
 uint64_t BSGeometry_UpdateDownwardPass(uint64_t, uint64_t, uint32_t);
 
@@ -625,7 +622,6 @@ uint64_t NiParticleSystem_UpdateDownwardPass(uint64_t self, uint64_t UpdateData,
     }
     return value661;
 }
-}   // namespace ns_NiParticleSystem_UpdateDownwardPass
 
 // @f4 0x141c57cb0
 namespace ns_NiParticleSystem_UpdateSelectedDownwardPass {
@@ -938,13 +934,11 @@ void NiParticleSystem::SetSelectiveUpdateFlags(bool& bSelectiveUpdate, bool bSel
 }   // namespace ns_NiParticleSystem_SetSelectiveUpdateFlags
 
 // @f4 0x141c57e40
-namespace ns_NiParticleSystem_UpdateWorldData {
 class NiParticleSystem;
 
 void NiParticleSystem_UpdateWorldData(NiParticleSystem*)
 {
 }
-}   // namespace ns_NiParticleSystem_UpdateWorldData
 
 // @f4 0x141c57e50
 namespace ns_NiParticleSystem_ProcessClone {
@@ -1108,7 +1102,6 @@ void NiParticleSystem::ProcessClone(NiCloningProcess& kCloning)
 }   // namespace ns_NiParticleSystem_ProcessClone
 
 // @f4 0x141c57f20
-namespace ns_NiParticleSystem_ctor {
 extern uint8_t NiParticleSystem_vftable[];
 void NiParticles_ctor();
 
@@ -1129,7 +1122,6 @@ uint64_t * NiParticleSystem_ctor(uint64_t *self)
   *(uint8_t *)&((fields::NiParticleSystem *)self)->m_bWorldSpace = 1;
   return self;
 }
-}   // namespace ns_NiParticleSystem_ctor
 
 // @f4 0x141c580a0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -1555,7 +1547,6 @@ void NiParticleSystem::UpdateSystemTransform(NiUpdateData& update)
 }   // namespace ns_NiParticleSystem_UpdateSystemTransform
 
 // @f4 0x141c582f0
-namespace ns_CreateNS_NiParticleSystem_Create {
 void NiParticleSystem_CreateObject();
 
 void CreateNS_NiParticleSystem_Create(void)
@@ -1563,7 +1554,6 @@ void CreateNS_NiParticleSystem_Create(void)
     NiParticleSystem_CreateObject();
     return;
 }
-}   // namespace ns_CreateNS_NiParticleSystem_Create
 
 // @f4 0x141c58300
 namespace ns_NiPointer_NiPSysModifier_ctor {
@@ -1655,15 +1645,12 @@ void NiPointer_NiPSysModifier_dtor(RefCounted** apObject)
 }   // namespace ns_NiPointer_NiPSysModifier_dtor
 
 // @f4 0x141c58370
-namespace ns_NiTListBase_dtor {
 // Does nothing (an empty override or callback).
 void NiTListBase_dtor()
 {
 }
-}   // namespace ns_NiTListBase_dtor
 
 // @f4 0x141c58380
-namespace ns_NiTPointerList_NiPointer_NiPSysModifier_dtor {
 void NiTPointerListBase_RemoveAll_NiPSysModifier();
 
 void NiTPointerList_NiPointer_NiPSysModifier_dtor(void)
@@ -1671,10 +1658,8 @@ void NiTPointerList_NiPointer_NiPSysModifier_dtor(void)
     NiTPointerListBase_RemoveAll_NiPSysModifier();
     return;
 }
-}   // namespace ns_NiTPointerList_NiPointer_NiPSysModifier_dtor
 
 // @f4 0x141c58390
-namespace ns_NiTPointerListBase_dtor_NiPointer {
 void NiTPointerListBase_RemoveAll_NiPSysModifier();
 
 void NiTPointerListBase_dtor_NiPointer(void)
@@ -1682,7 +1667,6 @@ void NiTPointerListBase_dtor_NiPointer(void)
     NiTPointerListBase_RemoveAll_NiPSysModifier();
     return;
 }
-}   // namespace ns_NiTPointerListBase_dtor_NiPointer
 
 // @f4 0x141c583a0
 namespace ns_NiParticleSystem_dtor {
@@ -1755,7 +1739,6 @@ void Object::NiParticleSystem_dtor()
 }   // namespace ns_NiParticleSystem_dtor
 
 // @f4 0x141c583d0
-namespace ns_NiPointer_NiPSysModifier_operator_assign_NiParticleSystem {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiPSysModifier_operator_assign_NiParticleSystem(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1771,7 +1754,6 @@ OwnedRef** NiPointer_NiPSysModifier_operator_assign_NiParticleSystem(OwnedRef** 
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiPSysModifier_operator_assign_NiParticleSystem
 
 // @f4 0x141c58410
 namespace ns_NiPointer_NiPSysModifier_operator_assign_NiParticleSystem_2 {
@@ -2143,14 +2125,12 @@ uint64_t NiTPointerListBase_InsertBefore(ObservedLayout1* typed1, uint64_t kPos,
 }   // namespace ns_NiTPointerListBase_InsertBefore
 
 // @f4 0x141c58800
-namespace ns_NiParticleSystem_IsParticleSystem {
 class NiParticleSystem;
 
 NiParticleSystem* NiParticleSystem_IsParticleSystem(NiParticleSystem* self)
 {
     return self;
 }
-}   // namespace ns_NiParticleSystem_IsParticleSystem
 
 // @f4 0x141c58810
 namespace ns_NiTPointerListBase_NewItem_NiPSysModifier {
@@ -2248,7 +2228,6 @@ void NiTPointerListBase_RemoveAll_NiPSysModifier(NiTList* list)
 }   // namespace ns_NiTPointerListBase_RemoveAll_NiPSysModifier
 
 // @f4 0x142af2390
-namespace ns_init_NiParticleSystem_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiParticleSystem_ms_RTTI;
@@ -2260,4 +2239,3 @@ void init_NiParticleSystem_ms_RTTI()
 {
     NiRTTI_ctor(&NiParticleSystem_ms_RTTI, "NiParticleSystem", &NiParticles_ms_RTTI);
 }
-}   // namespace ns_init_NiParticleSystem_ms_RTTI

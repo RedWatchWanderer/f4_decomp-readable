@@ -109,7 +109,6 @@ void NiSkinInstance::CopyMembers(NiSkinInstance* dest, NiCloningProcess& cloning
 }   // namespace ns_NiSkinInstance_CopyMembers
 
 // @f4 0x141bcdbf0
-namespace ns_NiSkinInstance_LoadBinary {
 void NiObject_LoadBinary(void*, void*);
 void NiStream_ReadLinkID(void*);
 void NiStream_ReadMultipleLinkIDs(void*);
@@ -122,7 +121,6 @@ void NiSkinInstance_LoadBinary(void* apArg1, void* apArg2)
     NiStream_ReadLinkID(apArg2);
     NiStream_ReadMultipleLinkIDs(apArg2);
 }
-}   // namespace ns_NiSkinInstance_LoadBinary
 
 // @f4 0x141bcdc30
 namespace ns_NiSkinInstance_LinkObject {
@@ -991,13 +989,11 @@ Node* NiSkinInstance_GetLowestCommonAncestor(Node* object, Node* first, Node* se
 }   // namespace ns_NiSkinInstance_GetLowestCommonAncestor
 
 // @f4 0x141bce780
-namespace ns_NiSkinInstance_PostLinkObject {
 class NiSkinInstance;
 
 void NiSkinInstance_PostLinkObject(NiSkinInstance*)
 {
 }
-}   // namespace ns_NiSkinInstance_PostLinkObject
 
 // @f4 0x141bce790
 namespace ns_NiSkinInstance_NeedClone {
@@ -1797,7 +1793,6 @@ void* NiSkinInstance_operator_new(size_t bytes)
 }   // namespace ns_NiSkinInstance_operator_new
 
 // @f4 0x141bcee30
-namespace ns_NiSkinInstance_operator_delete {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1813,7 +1808,6 @@ void NiSkinInstance_operator_delete(void* block)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
 }
-}   // namespace ns_NiSkinInstance_operator_delete
 
 // @f4 0x141bcee70
 namespace ns_NiPointer_NiSkinData_operator_assign_NiSkinInstance {
@@ -1872,7 +1866,6 @@ RefCell42a* NiPointer_NiSkinData_operator_assign_NiSkinInstance_2(RefCell42a* se
 }   // namespace ns_NiPointer_NiSkinData_operator_assign_NiSkinInstance_2
 
 // @f4 0x141bceef0
-namespace ns_NiPointer_NiSkinPartition_operator_assign_NiSkinInstance {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiSkinPartition_operator_assign_NiSkinInstance(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1888,7 +1881,6 @@ OwnedRef** NiPointer_NiSkinPartition_operator_assign_NiSkinInstance(OwnedRef** d
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiSkinPartition_operator_assign_NiSkinInstance
 
 // @f4 0x141bcef30
 namespace ns_NiPointer_NiSkinPartition_operator_assign_NiSkinInstance_2 {
@@ -2186,7 +2178,6 @@ void Bound::NiBound_Update_NiSkinInstance(const Transform& t){center=(t.rotation
 }   // namespace ns_NiBound_Update_NiSkinInstance
 
 // @f4 0x142aefcb0
-namespace ns_init_NiSkinInstance_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiSkinInstance_ms_RTTI;
@@ -2198,4 +2189,3 @@ void init_NiSkinInstance_ms_RTTI()
 {
     NiRTTI_ctor(&NiSkinInstance_ms_RTTI, "NiSkinInstance", &NiObject_ms_RTTI);
 }
-}   // namespace ns_init_NiSkinInstance_ms_RTTI

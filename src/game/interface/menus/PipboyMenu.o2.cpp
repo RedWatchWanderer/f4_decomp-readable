@@ -499,7 +499,6 @@ void* ScalarDeletingDestructor(BSTEventSink<IdleInputEvent>* object, unsigned in
 }   // namespace ns_BSTEventSink_IdleInputEvent_scalar_deleting_dtor
 
 // @f4 0x140b978d0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ushort_char {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -518,7 +517,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ushort_char(OwnedObject* object,
     }
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ushort_char
 
 // @f4 0x140b97920
 namespace ns_PipboyMenu_scalar_deleting_dtor {
@@ -850,7 +848,6 @@ bool Object::PipboyManager_QPipboyLowered()
 }   // namespace ns_PipboyManager_QPipboyLowered
 
 // @f4 0x140b97d40
-namespace ns_UserEvents_QQuickData {
 extern int UserEvents_QQuickData_local_static_guard;
 extern unsigned char UserEvents_QQuickData_QuickDataStr[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -867,7 +864,6 @@ void* UserEvents_QQuickData()
     }
     return UserEvents_QQuickData_QuickDataStr;
 }
-}   // namespace ns_UserEvents_QQuickData
 
 // @f4 0x140b97da0
 namespace ns_UserEvents_QQuickInventory {
@@ -1385,7 +1381,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyMenu
 
 // @f4 0x142a88300
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1398,7 +1393,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyMenu
 
 // @f4 0x142a88350
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyMenu {
@@ -1483,7 +1477,6 @@ void init_DEG_1_PipboyMenu()
 }   // namespace ns_init_DEG_1_PipboyMenu
 
 // @f4 0x142a883e0
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyMenu {
 extern unsigned char EmptyIdentifierSC_PipboyMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1491,7 +1484,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyMenu()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyMenu, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyMenu
 
 // @f4 0x142a883f0
 namespace ns_init_PipboyTutorialEventMap {
@@ -1582,7 +1574,6 @@ void init_spInputLayer_PipboyMenu()
 }   // namespace ns_init_spInputLayer_PipboyMenu
 
 // @f4 0x142a88740
-namespace ns_init_bhkConvert_vBS2HkScaleSC_PipboyMenu {
 extern float fBS2HkScaleSC_PipboyMenu;
 extern float vBS2HkScaleSC_PipboyMenu;
 extern float vBS2HkScaleSC_m128_f32_1_PipboyMenu;
@@ -1595,7 +1586,6 @@ void init_bhkConvert_vBS2HkScaleSC_PipboyMenu()
     vBS2HkScaleSC_m128_f32_1_PipboyMenu = fBS2HkScaleSC_PipboyMenu;
     vBS2HkScaleSC_m128_f32_2_PipboyMenu = fBS2HkScaleSC_PipboyMenu;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_PipboyMenu
 
 // @f4 0x142a88770
 namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyMenu {
@@ -1677,14 +1667,12 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyMenu
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyMenu
 
 // @f4 0x142bcf160
-namespace ns_atexit_PipboyTutorialEventMap {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PipboyTutorialEventMap_at_8;
 void BSTScatterTableBase_dtor_ushort_char(void *object);
 
 void atexit_PipboyTutorialEventMap() { BSTScatterTableBase_dtor_ushort_char(&PipboyTutorialEventMap_at_8); }
-}   // namespace ns_atexit_PipboyTutorialEventMap
 
 // @f4 0x142bcf170
 namespace ns_atexit_UserEvents_QQuickData_QuickDataStr {
@@ -1772,11 +1760,9 @@ void atexit_spInputLayer_PipboyMenu()
 }   // namespace ns_atexit_spInputLayer_PipboyMenu
 
 // @f4 0x142bcf3b0
-namespace ns_atexit_PipboyMenu_ProcessEvent_strExamineMenuDisable {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char strExamineMenuDisable;
 void BSFixedString_dtor(void *object);
 
 void atexit_PipboyMenu_ProcessEvent_strExamineMenuDisable() { BSFixedString_dtor(&strExamineMenuDisable); }
-}   // namespace ns_atexit_PipboyMenu_ProcessEvent_strExamineMenuDisable

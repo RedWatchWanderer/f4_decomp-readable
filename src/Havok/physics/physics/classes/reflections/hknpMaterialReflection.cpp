@@ -19,7 +19,6 @@ void finishLoadedObjecthknpMaterial(void* object)
 }   // namespace ns_finishLoadedObjecthknpMaterial
 
 // @f4 0x141a5e4a0
-namespace ns_cleanupLoadedObjecthknpMaterial {
 void hkStringPtr_dtor();
 
 void cleanupLoadedObjecthknpMaterial(void)
@@ -27,7 +26,6 @@ void cleanupLoadedObjecthknpMaterial(void)
     hkStringPtr_dtor();
     return;
 }
-}   // namespace ns_cleanupLoadedObjecthknpMaterial
 
 // @f4 0x141a5e4b0
 namespace ns_finishLoadedObjecthknpMaterialDescriptor {
@@ -83,7 +81,6 @@ void cleanupLoadedObjecthknpMaterialDescriptor(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthknpMaterialDescriptor
 
 // @f4 0x141a5e530
-namespace ns_finishLoadedObjecthknpRefMaterial {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpRefMaterial_ctor(void* apThis);
@@ -93,7 +90,6 @@ void finishLoadedObjecthknpRefMaterial(void* apThis)
 	if (apThis)
 		hknpRefMaterial_ctor(apThis);
 }
-}   // namespace ns_finishLoadedObjecthknpRefMaterial
 
 // @f4 0x141a5e550
 namespace ns_cleanupLoadedObjecthknpRefMaterial {
@@ -267,7 +263,6 @@ Object* hknpMaterialDescriptor_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_hknpMaterialDescriptor_scalar_deleting_dtor
 
 // @f4 0x142ae7410
-namespace ns_init_hknpMaterial_Members {
 extern void* hknpMaterialCombinePolicyEnum;
 extern void* hknpMaterialMassChangerCategoryEnum;
 extern void* hknpMaterialTriggerTypeEnum;
@@ -284,7 +279,6 @@ void* init_hknpMaterial_Members()
     hknpMaterial_Members_13_m_enum = hknpMaterialMassChangerCategoryEnum;
     return hknpMaterialMassChangerCategoryEnum;
 }
-}   // namespace ns_init_hknpMaterial_Members
 
 // @f4 0x142ae7450
 namespace ns_init_hknpMaterialClass {
@@ -301,7 +295,6 @@ void init_hknpMaterialClass()
 }   // namespace ns_init_hknpMaterialClass
 
 // @f4 0x142ae74c0
-namespace ns_init_hknpMaterialDescriptorClass {
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -323,7 +316,6 @@ void hkClassInit_hknpMaterialDescriptor()
 {
     hkClass_ctor(&hknpMaterialDescriptorClass, "hknpMaterialDescriptor", 0, 0x18, 0, 0, 0, 0, hknpMaterialDescriptorClass_Members, 3, 0, 0, 0, 0);
 }
-}   // namespace ns_init_hknpMaterialDescriptorClass
 
 // @f4 0x142ae7520
 namespace ns_init_hknpRefMaterialClass {
@@ -340,7 +332,6 @@ void init_hknpRefMaterialClass()
 }   // namespace ns_init_hknpRefMaterialClass
 
 // @f4 0x142ae7590
-namespace ns_init_hknpRefMaterialTypeInfo {
 extern const char* hknpRefMaterialTypeInfo;
 extern const char* hknpRefMaterialTypeInfo_m_scopedName;
 extern void* hknpRefMaterialTypeInfo_m_finishLoadedObjectFunction;
@@ -361,4 +352,3 @@ void init_hknpRefMaterialTypeInfo()
 	hknpRefMaterialTypeInfo_m_vtable = pType;
 	hknpRefMaterialTypeInfo_m_size = 0x60;
 }
-}   // namespace ns_init_hknpRefMaterialTypeInfo

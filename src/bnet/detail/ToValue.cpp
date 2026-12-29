@@ -417,7 +417,6 @@ void* bnet_impl_detail_ToValue_ctor_bool(Object* apArg1, bool b)
 }   // namespace ns_bnet_impl_detail_ToValue_ctor_bool
 
 // @f4 0x142675c00
-namespace ns_bnet_impl_detail_ToValue_GetJsonChar {
 // 0x142675c00
 
 extern "C" void bnet_impl_detail_ToValue_GetJsonChar(const char* ch, const char** outStr, size_t* outLen) {
@@ -450,4 +449,3 @@ extern "C" void bnet_impl_detail_ToValue_GetJsonChar(const char* ch, const char*
         break;
     }
 }
-}   // namespace ns_bnet_impl_detail_ToValue_GetJsonChar

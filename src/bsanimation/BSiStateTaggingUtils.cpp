@@ -112,7 +112,6 @@ bool BSiStateTaggingUtils_lambda_fc4d154b_operator_call(void* context, Entry** i
 }   // namespace ns_BSiStateTaggingUtils_lambda_fc4d154b_operator_call
 
 // @f4 0x1418b1150
-namespace ns_BSiStateTaggingUtils_lambda_fc4d154b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -129,7 +128,6 @@ bool BSiStateTaggingUtils_lambda_fc4d154b_helper_func_cdecl(ManagedObject* const
     }
     return true;
 }
-}   // namespace ns_BSiStateTaggingUtils_lambda_fc4d154b_helper_func_cdecl
 
 // @f4 0x1418b11d0
 namespace ns_hkRefPtr_BSiStateTaggingStateListener_dtor {
@@ -181,7 +179,6 @@ void* BSiStateTaggingStateListener_operator_new(hk_size_t nbytes)
 }   // namespace ns_BSiStateTaggingStateListener_operator_new
 
 // @f4 0x1418b1280
-namespace ns_iStateTaggingFunctor_operator_call {
 void iStateTaggingFunctor_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg3 + 0x43);
@@ -199,7 +196,6 @@ void iStateTaggingFunctor_operator_call(uint64_t arg1, uint64_t arg2, uint64_t a
     *reinterpret_cast<uint64_t*>(value2 + 0x30) = 8;
     return;
 }
-}   // namespace ns_iStateTaggingFunctor_operator_call
 
 // @f4 0x1418b12b0
 namespace ns_iStateTaggingFunctor_scalar_deleting_dtor {

@@ -4,7 +4,6 @@
 #include <math.h>
 
 // @f4 0x142aef450
-namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiStream {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiStream;
@@ -19,4 +18,3 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiStream()
 
     ISQRT_ADDITIVE_CONSTANT_NiStream = result;
 }
-}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiStream

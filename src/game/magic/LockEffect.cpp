@@ -121,7 +121,6 @@ bool LockEffect_lambda_74a8fd3a_operator_call(unsigned int* apValue, void** appO
 }   // namespace ns_LockEffect_lambda_74a8fd3a_operator_call
 
 // @f4 0x140c62a20
-namespace ns_LockEffect_lambda_b467c4de_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -131,7 +130,6 @@ bool LockEffect_lambda_b467c4de_operator_call(unsigned int* apValue, void** appO
 		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_LockEffect_lambda_b467c4de_operator_call
 
 // @f4 0x140c62ab0
 namespace ns_LockEffect_lambda_ff45460a_operator_call {
@@ -181,7 +179,6 @@ bool LockEffect_lambda_ff45460a_helper_func_cdecl(ManagedObject* const& object)
 }   // namespace ns_LockEffect_lambda_ff45460a_helper_func_cdecl
 
 // @f4 0x140c62b80
-namespace ns_LockEffect_lambda_5dabd6a3_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -191,7 +188,6 @@ bool LockEffect_lambda_5dabd6a3_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_LockEffect_lambda_5dabd6a3_operator_call
 
 // @f4 0x140c62ba0
 namespace ns_LockEffect_lambda_5dabd6a3_helper_func_cdecl {
@@ -210,7 +206,6 @@ bool LockEffect_lambda_5dabd6a3_helper_func_cdecl(EventSink* sink)
 }   // namespace ns_LockEffect_lambda_5dabd6a3_helper_func_cdecl
 
 // @f4 0x140c62c00
-namespace ns_LockEffect_scalar_deleting_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -233,7 +228,6 @@ void* ScalarDeletingDestructor(LockEffect* object, unsigned int flags)
     }
     return object;
 }
-}   // namespace ns_LockEffect_scalar_deleting_dtor
 
 // @f4 0x142a96900
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LockEffect {
@@ -256,7 +250,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LockEf
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LockEffect
 
 // @f4 0x142a96930
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_LockEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -264,7 +257,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_L
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_LockEffect
 
 // @f4 0x142a96940
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockEffect {
@@ -279,7 +271,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockEffect()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockEffect
 
 // @f4 0x142a96950
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -288,7 +279,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockEffect()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockEffect
 
 // @f4 0x142a96960
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockEffect {
@@ -303,7 +293,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockEffect()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockEffect
 
 // @f4 0x142a96970
-namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LockEffect {
 extern unsigned char EmptyIdentifierSC_LockEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -311,7 +300,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_LockEffect()
 {
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_LockEffect, 0);
 }
-}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LockEffect
 
 // @f4 0x142a96980
 namespace ns_init_lockRegistrar {
@@ -328,7 +316,6 @@ void init_lockRegistrar()
 }   // namespace ns_init_lockRegistrar
 
 // @f4 0x142bd53e0
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LockEffect {
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -347,7 +334,6 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Loc
         }
     }
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LockEffect
 
 // @f4 0x142bd5440
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockEffect {
@@ -359,13 +345,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockEffect(
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockEffect
 
 // @f4 0x142bd5450
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockEffect
 
 // @f4 0x142bd5460
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockEffect {

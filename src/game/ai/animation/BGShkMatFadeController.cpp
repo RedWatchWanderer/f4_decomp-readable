@@ -377,7 +377,6 @@ template BShkNonTransformController* BSTDerivedCreator<BGShkMatFadeController, B
 }   // namespace ns_BSTDerivedCreator_Create_BGShkMatFadeController
 
 // @f4 0x140f9a990
-namespace ns_BSTDerivedCreator_Destroy_BGShkMatFadeController {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -393,7 +392,6 @@ void Destroy(BSTDerivedCreator<BGShkMatFadeController, BShkNonTransformControlle
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BGShkMatFadeController
 
 // @f4 0x140f9a9b0
 namespace ns_BGShkMatFadeController_QAVObjectTarget {
@@ -417,7 +415,6 @@ void BGShkMatFadeController_Reset(Self* self) { self->value = 0x7f7fffee; }
 }   // namespace ns_BGShkMatFadeController_Reset
 
 // @f4 0x142be7f60
-namespace ns_atexit_registerFadeController {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_BShkNonTransformController_vftable;
@@ -427,4 +424,3 @@ void atexit_registerFadeController()
 {
     registerFadeController = &IBSTCreator_BShkNonTransformController_vftable;
 }
-}   // namespace ns_atexit_registerFadeController

@@ -324,13 +324,11 @@ void BSTaskletManager::SignalInstanceAvailable()
 }   // namespace ns_BSTaskletManager_SignalInstanceAvailable
 
 // @f4 0x141b6c950
-namespace ns_BSTaskletManager_SetTaskletThreadPriority {
 class BSTaskletManager;
 
 void BSTaskletManager_SetTaskletThreadPriority(BSTaskletManager*)
 {
 }
-}   // namespace ns_BSTaskletManager_SetTaskletThreadPriority
 
 // @f4 0x141b6c960
 namespace ns_BSTaskletManager_OnStartup {
@@ -383,13 +381,11 @@ extern "C" void BSTaskletManager_OnExit()
 }   // namespace ns_BSTaskletManager_OnExit
 
 // @f4 0x141b6ca00
-namespace ns_BSTaskletManager_InstanceAvailable {
 class BSTaskletManager;
 
 void BSTaskletManager_InstanceAvailable(BSTaskletManager*)
 {
 }
-}   // namespace ns_BSTaskletManager_InstanceAvailable
 
 // @f4 0x141b6ca10
 namespace ns_BSTaskletGroupData_dtor {
@@ -407,13 +403,11 @@ BSTaskletGroupData::~BSTaskletGroupData()
 }   // namespace ns_BSTaskletGroupData_dtor
 
 // @f4 0x141b6ca30
-namespace ns_BSTaskletGroupData_SetMaxConcurrent {
 class BSTaskletGroupData;
 
 void BSTaskletGroupData_SetMaxConcurrent(BSTaskletGroupData*)
 {
 }
-}   // namespace ns_BSTaskletGroupData_SetMaxConcurrent
 
 // @f4 0x141b6ca40
 namespace ns_BSTasklet_dtor {
@@ -454,33 +448,27 @@ void BSTaskletData::BSTaskletData_dtor()
 }   // namespace ns_BSTaskletData_dtor
 
 // @f4 0x141b6ca80
-namespace ns_BSTaskletData_OnStartup {
 class BSTaskletData;
 
 bool BSTaskletData_OnStartup(const BSTaskletData*)
 {
     return true;
 }
-}   // namespace ns_BSTaskletData_OnStartup
 
 // @f4 0x141b6ca90
-namespace ns_BSTaskletData_Process {
 class BSTaskletData;
 
 void BSTaskletData_Process(BSTaskletData*)
 {
 }
-}   // namespace ns_BSTaskletData_Process
 
 // @f4 0x141b6caa0
-namespace ns_BSTaskletData_OnComplete {
 class BSTaskletData;
 
 // src: RTTI (slot 3 of BSTaskletData's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void BSTaskletData_OnComplete(BSTaskletData* object)
 {
 }
-}   // namespace ns_BSTaskletData_OnComplete
 
 // @f4 0x141b6cab0
 namespace ns_BSTasklet_scalar_deleting_dtor {

@@ -334,7 +334,6 @@ void LocalBSTArray::BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Initi
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialSetup
 
 // @f4 0x1407a5b90
-namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_InitialSetup {
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
 
@@ -348,7 +347,6 @@ void ResetAndReserveHeapArrayFor20ByteEntries(uint8_t* fields, uint32_t minimum,
         entries->size = count;
     }
 }
-}   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_InitialSetup
 
 // @f4 0x142a66e20
 namespace ns_init_DEG_15_PathBuilderLOS {
@@ -363,7 +361,6 @@ void init_DEG_15_PathBuilderLOS()
 }   // namespace ns_init_DEG_15_PathBuilderLOS
 
 // @f4 0x142a66e40
-namespace ns_init_DEG_1_PathBuilderLOS {
 extern float DEG_TO_RAD_PathBuilderLOS;
 extern float DEG_1_PathBuilderLOS;
 
@@ -371,7 +368,6 @@ void init_DEG_1_PathBuilderLOS()
 {
     DEG_1_PathBuilderLOS = DEG_TO_RAD_PathBuilderLOS;
 }
-}   // namespace ns_init_DEG_1_PathBuilderLOS
 
 // @f4 0x142a66e60
 namespace ns_init_PathBuilderLOS_autoRegisterPathBuilderLOSPath {
@@ -389,7 +385,6 @@ void init_PathBuilderLOS_autoRegisterPathBuilderLOSPath()
 }   // namespace ns_init_PathBuilderLOS_autoRegisterPathBuilderLOSPath
 
 // @f4 0x142a66e90
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathBuilderLOS {
 extern float DEG_15_PathBuilderLOS;
 extern float fMaxAngleToConsiderForwardC_PathBuilderLOS;
 
@@ -397,7 +392,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PathBuilderLOS()
 {
     fMaxAngleToConsiderForwardC_PathBuilderLOS = DEG_15_PathBuilderLOS;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathBuilderLOS
 
 // @f4 0x142a66eb0
 namespace ns_init_Movement_Constants_fSmallAngleS_PathBuilderLOS {
@@ -411,7 +405,6 @@ void init_Movement_Constants_fSmallAngleS_PathBuilderLOS()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_PathBuilderLOS
 
 // @f4 0x142a66ed0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathBuilderLOS {
 extern float DEG_1_PathBuilderLOS;
 extern float fSmallAngleSpeedS_PathBuilderLOS;
 
@@ -419,7 +412,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathBuilderLOS()
 {
     fSmallAngleSpeedS_PathBuilderLOS = DEG_1_PathBuilderLOS;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathBuilderLOS
 
 // @f4 0x142bbe7f0
 namespace ns_atexit_PathBuilderLOS_autoRegisterPathBuilderLOSPath {

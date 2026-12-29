@@ -36,12 +36,10 @@ void BGSInstanceNamingRulesForm_InitializeDataComponent(__int64 self)
 }   // namespace ns_BGSInstanceNamingRulesForm_InitializeDataComponent
 
 // @f4 0x14004a000
-namespace ns_BGSInstanceNamingRulesForm_ClearDataComponent {
 void BGSInstanceNamingRulesForm_ClearDataComponent(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
-}   // namespace ns_BGSInstanceNamingRulesForm_ClearDataComponent
 
 // @f4 0x14004a010
 namespace ns_BGSInstanceNamingRulesForm_InitComponent {
@@ -129,11 +127,9 @@ BaseFormComponent* BGSInstanceNamingRulesForm_scalar_deleting_dtor(BaseFormCompo
 #pragma pop_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 
 // @f4 0x14004a120
-namespace ns_BGSInstanceNamingRulesForm_GetFormComponentType {
 class BGSInstanceNamingRulesForm;
 
 unsigned int BGSInstanceNamingRulesForm_GetFormComponentType(const BGSInstanceNamingRulesForm*)
 {
     return 0x524e4943u;
 }
-}   // namespace ns_BGSInstanceNamingRulesForm_GetFormComponentType

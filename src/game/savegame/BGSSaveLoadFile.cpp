@@ -147,7 +147,6 @@ bool BGSSaveLoadFile_Open(char* self)
 }   // namespace ns_BGSSaveLoadFile_Open
 
 // @f4 0x140cda4c0
-namespace ns_BGSSaveLoadFile_GetFilePosition {
 extern uint64_t pSaveLoadManager;
 
 uint64_t BGSSaveLoadFile_GetFilePosition(uint64_t self)
@@ -166,7 +165,6 @@ uint64_t BGSSaveLoadFile_GetFilePosition(uint64_t self)
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3 + 0x180);
     return value5;
 }
-}   // namespace ns_BGSSaveLoadFile_GetFilePosition
 
 // @f4 0x140cda500
 namespace ns_BGSSaveLoadFile_GetFileSize {
@@ -360,7 +358,6 @@ void BGSSaveLoadFile_SetSaveFileName(char* a_buffer, const char* a_source)
 }   // namespace ns_BGSSaveLoadFile_SetSaveFileName
 
 // @f4 0x140cda6b0
-namespace ns_BGSSaveLoadFileEntry_ctor {
 // src: PC_PDB_2019 0x140cda6b0 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -396,7 +393,6 @@ uint64_t BGSSaveLoadFileEntry_ctor(uint8_t* self, uint8_t* apFileName, uint32_t 
     strcpy_s((char*)allocate, (v0 + (uint64_t)1), (const char*)apFileName);
     return (uint64_t)self;
 }
-}   // namespace ns_BGSSaveLoadFileEntry_ctor
 
 // @f4 0x140cda780
 namespace ns_BGSSaveLoadFileEntry_dtor {
@@ -811,7 +807,6 @@ void ValuePairHolder::BGSSaveLoadFileEntry_SetSaveTime(int a_first, int a_second
 }   // namespace ns_BGSSaveLoadFileEntry_SetSaveTime
 
 // @f4 0x140cdacc0
-namespace ns_BGSSaveLoadFileEntry_GetScreenShotsSize {
 extern "C" void BGSSaveLoadFileEntry_LoadData(void* self);
 
 extern "C" uint32_t BGSSaveLoadFileEntry_GetScreenShotsSize(void* self)
@@ -822,7 +817,6 @@ extern "C" uint32_t BGSSaveLoadFileEntry_GetScreenShotsSize(void* self)
     uint32_t b = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x48);
     return (a * b) << 2;
 }
-}   // namespace ns_BGSSaveLoadFileEntry_GetScreenShotsSize
 
 // @f4 0x140cdad10
 namespace ns_BGSSaveLoadFileEntry_IsExitsave {
@@ -855,14 +849,12 @@ void BGSSaveLoadFileEntry_IsAutosave(void* apArg1)
 }   // namespace ns_BGSSaveLoadFileEntry_IsAutosave
 
 // @f4 0x140cdad40
-namespace ns_BGSSaveLoadFileEntry_IsModded {
 void BGSSaveLoadManager_IsSaveFileNameModded(void*);
 
 void BGSSaveLoadFileEntry_IsModded(void* apArg1)
 {
     BGSSaveLoadManager_IsSaveFileNameModded(*(void**)apArg1);
 }
-}   // namespace ns_BGSSaveLoadFileEntry_IsModded
 
 // @f4 0x140cdad50
 namespace ns_BGSSaveLoadFileEntry_IsCorrupt {

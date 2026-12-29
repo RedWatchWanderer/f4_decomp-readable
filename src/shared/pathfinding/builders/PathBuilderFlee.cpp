@@ -158,7 +158,6 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlee(Pol
 }   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlee
 
 // @f4 0x14079b230
-namespace ns_BSPathingSolution_AddVirtualPathingNode_NiPoint3_BSNavmeshInfo {
 extern "C" void BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(void* self, float* value);
 
 extern "C" void BSPathingSolution_AddVirtualPathingNode_NiPoint3(void* self, float* value)
@@ -169,7 +168,6 @@ extern "C" void BSPathingSolution_AddVirtualPathingNode_NiPoint3(void* self, flo
     v[2] = value[2];
     BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(reinterpret_cast<uint8_t*>(self) + 8, v);
 }
-}   // namespace ns_BSPathingSolution_AddVirtualPathingNode_NiPoint3_BSNavmeshInfo
 
 // @f4 0x14079b270
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlee {
@@ -284,7 +282,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathBui
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathBuilderFlee
 
 // @f4 0x142a66850
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathBuilderFlee {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathBuilderFlee();
 void atexit_atonexit(void (*cleanup)());
 
@@ -293,7 +290,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathBuilderFlee(
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathBuilderFlee);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathBuilderFlee
 
 // @f4 0x142a66860
 namespace ns_init_DEG_15_PathBuilderFlee {
@@ -308,7 +304,6 @@ void init_DEG_15_PathBuilderFlee()
 }   // namespace ns_init_DEG_15_PathBuilderFlee
 
 // @f4 0x142a66880
-namespace ns_init_DEG_1_PathBuilderFlee {
 extern float DEG_TO_RAD_PathBuilderFlee;
 extern float DEG_1_PathBuilderFlee;
 
@@ -316,7 +311,6 @@ void init_DEG_1_PathBuilderFlee()
 {
     DEG_1_PathBuilderFlee = DEG_TO_RAD_PathBuilderFlee;
 }
-}   // namespace ns_init_DEG_1_PathBuilderFlee
 
 // @f4 0x142a668a0
 namespace ns_init_PathBuilderFlee_autoRegisterPathBuilderFleePath {
@@ -334,7 +328,6 @@ void init_PathBuilderFlee_autoRegisterPathBuilderFleePath()
 }   // namespace ns_init_PathBuilderFlee_autoRegisterPathBuilderFleePath
 
 // @f4 0x142a668d0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathBuilderFlee {
 extern float DEG_15_PathBuilderFlee;
 extern float fMaxAngleToConsiderForwardC_PathBuilderFlee;
 
@@ -342,7 +335,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PathBuilderFlee()
 {
     fMaxAngleToConsiderForwardC_PathBuilderFlee = DEG_15_PathBuilderFlee;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathBuilderFlee
 
 // @f4 0x142a668f0
 namespace ns_init_Movement_Constants_fSmallAngleS_PathBuilderFlee {
@@ -356,7 +348,6 @@ void init_Movement_Constants_fSmallAngleS_PathBuilderFlee()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_PathBuilderFlee
 
 // @f4 0x142a66910
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathBuilderFlee {
 extern float DEG_1_PathBuilderFlee;
 extern float fSmallAngleSpeedS_PathBuilderFlee;
 
@@ -364,7 +355,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathBuilderFlee()
 {
     fSmallAngleSpeedS_PathBuilderFlee = DEG_1_PathBuilderFlee;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathBuilderFlee
 
 // @f4 0x142bbe630
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathBuilderFlee {
@@ -376,13 +366,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathB
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathBuilderFlee
 
 // @f4 0x142bbe640
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathBuilderFlee {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathBuilderFlee()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathBuilderFlee
 
 // @f4 0x142bbe650
 namespace ns_atexit_PathBuilderFlee_autoRegisterPathBuilderFleePath {

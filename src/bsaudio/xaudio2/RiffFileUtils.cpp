@@ -80,12 +80,10 @@ void RiffFile::ScanRiff(void* apRawBuffer, unsigned int auiBufferSize, unsigned 
 }   // namespace ns_RiffFile_ScanRiff
 
 // @f4 0x141b032f0
-namespace ns_RiffFile_QRiffChunkHeaderSize {
 uint32_t RiffFile_QRiffChunkHeaderSize()
 {
     return 8;
 }
-}   // namespace ns_RiffFile_QRiffChunkHeaderSize
 
 // @f4 0x141b03300
 namespace ns_RiffFile_WAVView_ctor {

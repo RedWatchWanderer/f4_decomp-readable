@@ -292,7 +292,6 @@ void BSEffectShaderMaterial_Create()
 }   // namespace ns_BSEffectShaderMaterial_Create
 
 // @f4 0x142884920
-namespace ns_BSEffectShaderMaterial_CopyMembers {
 // src: PC_PDB_2019 0x142884920 (declaration types; members are read and written at byte offsets)
 
 uint8_t* BSFixedString_operator_assign(uint8_t*, uint8_t*);
@@ -426,7 +425,6 @@ void BSEffectShaderMaterial_CopyMembers(uint8_t* self, uint8_t* apSource)
     ((fields::BSEffectShaderMaterial *)self)->ucEnvmapMinLOD = (uint8_t)*(uint8_t*)(apSource + 0xb6);
     *(uint32_t *)&((fields::BSEffectShaderMaterial *)self)->fEnvmapScale = *(uint32_t*)(apSource + 0xb0);
 }
-}   // namespace ns_BSEffectShaderMaterial_CopyMembers
 
 // @f4 0x142884b10
 namespace ns_BSEffectShaderMaterial_ComputeCRC32 {
@@ -546,14 +544,12 @@ void* BSEffectShaderMaterial_GetDefault()
 }   // namespace ns_BSEffectShaderMaterial_GetDefault
 
 // @f4 0x142884cb0
-namespace ns_BSEffectShaderMaterial_GetType {
 class BSEffectShaderMaterial;
 
 unsigned int BSEffectShaderMaterial_GetType(const BSEffectShaderMaterial*)
 {
     return 1u;
 }
-}   // namespace ns_BSEffectShaderMaterial_GetType
 
 // @f4 0x142884fd0
 namespace ns_BSEffectShaderMaterial_CreateDefault {
@@ -592,14 +588,12 @@ void BSEffectShaderMaterial_DestroyDefault()
 }   // namespace ns_BSEffectShaderMaterial_DestroyDefault
 
 // @f4 0x142885200
-namespace ns_BSEffectShaderMaterial_lambda_96a68235_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSEffectShaderMaterial_lambda_96a68235_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_BSEffectShaderMaterial_lambda_96a68235_ctor
 
 // @f4 0x142885210
 namespace ns_BSEffectShaderMaterial_lambda_96a68235_operator_call {
@@ -615,7 +609,6 @@ bool BSEffectShaderMaterial_lambda_96a68235_operator_call(unsigned int* apValue,
 }   // namespace ns_BSEffectShaderMaterial_lambda_96a68235_operator_call
 
 // @f4 0x1428852a0
-namespace ns_BSEffectShaderMaterial_lambda_d86eeb18_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -625,7 +618,6 @@ bool BSEffectShaderMaterial_lambda_d86eeb18_operator_call(void*, void** handle)
     BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_BSEffectShaderMaterial_lambda_d86eeb18_operator_call
 
 // @f4 0x1428852c0
 namespace ns_BSEffectShaderMaterial_lambda_d86eeb18_helper_func_cdecl {
@@ -659,7 +651,6 @@ uint32_t BSCRC32_CRC_BSEffectShaderMaterial_ComputeCRC32_2_Databuffer(Object* ob
 }   // namespace ns_BSCRC32_CRC_BSEffectShaderMaterial_ComputeCRC32_2_Databuffer
 
 // @f4 0x142885320
-namespace ns_BSCRC32_CRC_BSEffectShaderMaterial {
 void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
 
 // Returns the checksum of the 0x30-byte object, continuing from seed.
@@ -669,7 +660,6 @@ uint32_t BSCRC32_CRC_BSEffectShaderMaterial(const void* object, uint32_t seed, v
     BSCRC32_GenerateCRC(&result, object, 0x30, seed);
     return result;
 }
-}   // namespace ns_BSCRC32_CRC_BSEffectShaderMaterial
 
 // @f4 0x142885350
 namespace ns_BSEffectShaderMaterial_scalar_deleting_dtor {
@@ -695,7 +685,6 @@ void* BSEffectShaderMaterial_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BSEffectShaderMaterial_scalar_deleting_dtor
 
 // @f4 0x142b4e230
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSEffectShaderMaterial {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSEffectShaderMaterial();
 
@@ -703,7 +692,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSEffectShaderMaterial()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSEffectShaderMaterial);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSEffectShaderMaterial
 
 // @f4 0x142c0ae00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSEffectShaderMaterial {

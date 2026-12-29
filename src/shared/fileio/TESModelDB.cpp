@@ -750,7 +750,6 @@ extern "C" Cls* BSAutoQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB
 }   // namespace ns_BSAutoQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB
 
 // @f4 0x140137d70
-namespace ns_BSModelDB_BSModelProcessor_scalar_deleting_dtor {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
@@ -768,7 +767,6 @@ void* BSModelDB_BSModelProcessor_scalar_deleting_dtor(void* object, unsigned int
     }
     return object;
 }
-}   // namespace ns_BSModelDB_BSModelProcessor_scalar_deleting_dtor
 
 // @f4 0x140137dd0
 namespace ns_TESModelDB_TESProcessor_scalar_deleting_dtor {

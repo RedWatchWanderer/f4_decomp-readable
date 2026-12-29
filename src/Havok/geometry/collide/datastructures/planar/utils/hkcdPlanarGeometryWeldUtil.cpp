@@ -5,7 +5,6 @@
 #include <emmintrin.h>
 
 // @f4 0x141ffccc0
-namespace ns_hkInt64Vector4Impl_vec2x64_max_hkcdPlanarGeometryWeldUtil {
 // src: PC_PDB_2019 0x141ffccc0
 
 extern "C" __m128i hkInt64Vector4Impl_vec2x64_max_hkcdPlanarGeometryWeldUtil(__m128i a, __m128i b)
@@ -23,7 +22,6 @@ extern "C" __m128i hkInt64Vector4Impl_vec2x64_max_hkcdPlanarGeometryWeldUtil(__m
     __m128i r1 = _mm_or_si128(t2, t1);
     return _mm_or_si128(_mm_andnot_si128(diffsign, r0), _mm_and_si128(r1, diffsign));
 }
-}   // namespace ns_hkInt64Vector4Impl_vec2x64_max_hkcdPlanarGeometryWeldUtil
 
 // @f4 0x141ffdc60
 namespace ns_hkAlgorithm_binarySearch {

@@ -48,7 +48,6 @@ int MovementMessage_GetPathFollowerActionInterface(const MovementMessage*)
 }   // namespace ns_MovementMessage_GetPathFollowerActionInterface
 
 // @f4 0x142554100
-namespace ns_MovementMessagePathEvent_dtor {
 extern char MovementMessage_vftable[];
 extern char MovementMessagePathEvent_vftable[];
 
@@ -66,7 +65,6 @@ void MovementMessagePathEvent_dtor(char* self)
     }
     *reinterpret_cast<char**>(self) = MovementMessage_vftable;
 }
-}   // namespace ns_MovementMessagePathEvent_dtor
 
 // @f4 0x142554150
 namespace ns_MovementMessagePathEvent_Write {
@@ -577,7 +575,6 @@ MovementMessagePathCleared::~MovementMessagePathCleared() throw()
 }   // namespace ns_MovementMessagePathCleared_dtor
 
 // @f4 0x1425545f0
-namespace ns_AutoRegisterCreator_ctor_MovementMessageNewPath {
 // src: RTTI — the two vtables in this unit identify AutoRegisterFactory and
 // AutoRegisterCreator instantiated for MovementMessageNewPath.
 extern "C" {
@@ -598,7 +595,6 @@ void* AutoRegisterCreator_MovementMessageNewPath_ctor(void* self, void* key)
     *(void**)self = AutoRegisterCreator_vftable_MovementMessageNewPath;
     return self;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_MovementMessageNewPath
 
 // @f4 0x142554640
 namespace ns_AutoRegisterCreator_ctor_MovementMessagePathComplete {
@@ -1688,7 +1684,6 @@ MovementMessagePathFailed* BSTDerivedCreator_MovementMessagePathFailed_MovementM
 
 // @f4 0x1425551d0
 #pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_MovementMessageNewPath_MovementMessage_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementMessage_DESTRUCTOR_DECLARED
@@ -1699,7 +1694,6 @@ void BSTDerivedCreator_MovementMessageNewPath_MovementMessage_Destroy(void*, Mov
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_MovementMessageNewPath_MovementMessage_Destroy
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
 // @f4 0x1425551f0
@@ -1750,7 +1744,6 @@ int MovementMessagePathCleared_GetType()
 }   // namespace ns_MovementMessagePathCleared_GetType
 
 // @f4 0x142555270
-namespace ns_MovementMessagePathComplete_GetType {
 extern int MovementMessagePathComplete_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -1762,7 +1755,6 @@ int MovementMessagePathComplete_GetType()
     }
     return MovementMessagePathComplete_GetClassType_icrc;
 }
-}   // namespace ns_MovementMessagePathComplete_GetType
 
 // @f4 0x1425552b0
 namespace ns_MovementMessagePathFailed_GetType {
@@ -1803,7 +1795,6 @@ void init_DEG_1_MovementMessageNewPath()
 }   // namespace ns_init_DEG_1_MovementMessageNewPath
 
 // @f4 0x142b3faf0
-namespace ns_init_autoRegisterMovementMessageNewPath {
 extern int MovementMessageNewPath_GetClassType_icrc;
 extern unsigned char autoRegisterMovementMessageNewPath[];
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -1820,7 +1811,6 @@ void init_autoRegisterMovementMessageNewPath()
     AutoRegisterPathing_ctor_MovementMessageNewPath(autoRegisterMovementMessageNewPath, MovementMessageNewPath_GetClassType_icrc);
     atexit_atonexit(atexit_autoRegisterMovementMessageNewPath);
 }
-}   // namespace ns_init_autoRegisterMovementMessageNewPath
 
 // @f4 0x142b3fb40
 namespace ns_init_autoRegisterMovementMessagePathComplete {
@@ -1874,7 +1864,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementMessageNewPath(
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementMessageNewPath
 
 // @f4 0x142b3fc00
-namespace ns_init_Movement_Constants_fSmallAngleS_MovementMessageNewPath {
 extern float DEG_1_MovementMessageNewPath;
 extern float fSmallAngleS_MovementMessageNewPath;
 
@@ -1882,7 +1871,6 @@ void init_Movement_Constants_fSmallAngleS_MovementMessageNewPath()
 {
     fSmallAngleS_MovementMessageNewPath = DEG_1_MovementMessageNewPath;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementMessageNewPath
 
 // @f4 0x142b3fc20
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementMessageNewPath {
@@ -1922,7 +1910,6 @@ void atexit_autoRegisterMovementMessagePathComplete()
 }   // namespace ns_atexit_autoRegisterMovementMessagePathComplete
 
 // @f4 0x142c03ea0
-namespace ns_atexit_autoRegisterMovementMessagePathFailed {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_MovementMessage_vftable;
@@ -1932,4 +1919,3 @@ void atexit_autoRegisterMovementMessagePathFailed()
 {
     autoRegisterMovementMessagePathFailed = &IBSTCreator_MovementMessage_vftable;
 }
-}   // namespace ns_atexit_autoRegisterMovementMessagePathFailed

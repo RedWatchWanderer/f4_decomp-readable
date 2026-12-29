@@ -143,7 +143,6 @@ void NiPSysEmitter_LoadBinary(NiPSysEmitter* self, NiStream* stream)
 }   // namespace ns_NiPSysEmitter_LoadBinary
 
 // @f4 0x141c62e90
-namespace ns_NiPSysEmitter_LinkObject {
 void NiPSysModifier_LinkObject();
 
 void NiPSysEmitter_LinkObject(void)
@@ -151,10 +150,8 @@ void NiPSysEmitter_LinkObject(void)
     NiPSysModifier_LinkObject();
     return;
 }
-}   // namespace ns_NiPSysEmitter_LinkObject
 
 // @f4 0x141c62ea0
-namespace ns_NiPSysEmitter_RegisterStreamables {
 void NiPSysModifier_RegisterStreamables();
 
 void NiPSysEmitter_RegisterStreamables(void)
@@ -162,7 +159,6 @@ void NiPSysEmitter_RegisterStreamables(void)
     NiPSysModifier_RegisterStreamables();
     return;
 }
-}   // namespace ns_NiPSysEmitter_RegisterStreamables
 
 // @f4 0x141c62eb0
 namespace ns_NiPSysEmitter_SaveBinary {
@@ -492,7 +488,6 @@ NiPSysEmitter::NiPSysEmitter() throw() :
 }   // namespace ns_NiPSysEmitter_ctor
 
 // @f4 0x141c636c0
-namespace ns_NiPSysEmitter_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -512,7 +507,6 @@ void* NiPSysEmitter_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_NiPSysEmitter_scalar_deleting_dtor
 
 // @f4 0x141c63730
 namespace ns_NiPSysEmitter_GetRTTI {
@@ -719,12 +713,10 @@ void* NiParticles_QModelData(Obj* self) { return self->m_value; }
 }   // namespace ns_NiParticles_QModelData
 
 // @f4 0x141c637a0
-namespace ns_NiParticleInfo_QVelocityRef {
 void* NiParticleInfo_QVelocityRef(void* value)
 {
     return value;
 }
-}   // namespace ns_NiParticleInfo_QVelocityRef
 
 // @f4 0x141c637b0
 namespace ns_NiParticleInfo_SetAge {
@@ -755,7 +747,6 @@ void NiParticleInfo_SetLifeSpan(Self* self, float value)
 }   // namespace ns_NiParticleInfo_SetLifeSpan
 
 // @f4 0x142af2800
-namespace ns_init_NiPSysEmitter_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysEmitter_ms_RTTI;
@@ -767,4 +758,3 @@ void init_NiPSysEmitter_ms_RTTI()
 {
     NiRTTI_ctor(&NiPSysEmitter_ms_RTTI, "NiPSysEmitter", &NiPSysModifier_ms_RTTI);
 }
-}   // namespace ns_init_NiPSysEmitter_ms_RTTI

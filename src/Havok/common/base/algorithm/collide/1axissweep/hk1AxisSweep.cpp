@@ -7,7 +7,6 @@
 #include "havok_base.h"
 
 // @f4 0x1419842a0
-namespace ns_hk1AxisSweep_AabbInt_set {
 extern __m128i simdSignBit;
 extern __m128i simdOne;
 
@@ -37,7 +36,6 @@ void hk1AxisSweep_AabbInt_set(__m128i* out, const __m128i* in, uint32_t value)
     _mm_store_si128(out, lo);
     _mm_store_si128(out + 1, hi);
 }
-}   // namespace ns_hk1AxisSweep_AabbInt_set
 
 // @f4 0x141984300
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -297,7 +295,6 @@ void hk1AxisSweep::collide(const AabbInt* pa, int numA, const AabbInt* pb, int n
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141984bb0
-namespace ns_hk1AxisSweep_collide_hkPadSpu_2 {
 int64_t hk1AxisSweep_collide(int64_t pa,int numA,int *pairsOut,int maxNumPairs,int *numPairsSkipped)
 {
   uint32_t *value1;
@@ -390,7 +387,6 @@ int64_t hk1AxisSweep_collide(int64_t pa,int numA,int *pairsOut,int maxNumPairs,i
   }
   return ((int64_t)value8 - (int64_t)pairsOut) >> 3;
 }
-}   // namespace ns_hk1AxisSweep_collide_hkPadSpu_2
 
 // @f4 0x141984dc0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -550,7 +546,6 @@ void __cdecl hk1AxisSweep::sortAabbs(
 }   // namespace ns_hk1AxisSweep_sortAabbs_hkArrayBase
 
 // @f4 0x1419853e0
-namespace ns_hk1AxisSweep_arrayAppendPair_1 {
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
@@ -567,10 +562,8 @@ void hk1AxisSweep_arrayAppendPair_1(int64_t aabb0,int64_t aabb1,int64_t *pairsOu
   value1[1] = *(uint32_t *)(aabb0 + 0xc);
   return;
 }
-}   // namespace ns_hk1AxisSweep_arrayAppendPair_1
 
 // @f4 0x141985450
-namespace ns_hk1AxisSweep_arrayAppendPair_0 {
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
@@ -587,7 +580,6 @@ void hk1AxisSweep_arrayAppendPair_0(int64_t aabb0,int64_t aabb1,int64_t *pairsOu
   value1[1] = *(uint32_t *)(aabb1 + 0xc);
   return;
 }
-}   // namespace ns_hk1AxisSweep_arrayAppendPair_0
 
 // @f4 0x1419854c0
 namespace ns_hk1AxisSweep_arrayScanList_1 {

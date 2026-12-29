@@ -2859,7 +2859,6 @@ Handle* BSTSmartPointer_operator_assign_PackageDataCustom(Handle* handle, Handle
 }   // namespace ns_BSTSmartPointer_operator_assign_PackageDataCustom
 
 // @f4 0x1407224a0
-namespace ns_BSTSmartPointer_operator_assign_PackageDataCustom_2 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2889,7 +2888,6 @@ void** BSTSmartPointer_operator_assign_PackageDataCustom_2(void** self, long* rh
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_PackageDataCustom_2
 
 // @f4 0x140722560
 namespace ns_BGSPackageDataNameMap_scalar_deleting_dtor {
@@ -3241,7 +3239,6 @@ int init_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes_PackageD
 }   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes_PackageDataCustom
 
 // @f4 0x142a62e20
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes_PackageDataCustom {
 struct GlobalObject;
 extern GlobalObject BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes;
 void BSFixedString_ctor(GlobalObject* object);
@@ -3254,7 +3251,6 @@ int init_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes_Packag
     BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes);
     return atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes_PackageDataCustom);
 }
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes_PackageDataCustom
 
 // @f4 0x142a62e40
 namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_PackageDataCustom {
@@ -3478,7 +3474,6 @@ void init_bhkConvert_fBS2HkScaleSC_PackageDataCustom()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PackageDataCustom
 
 // @f4 0x142a63010
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PackageDataCustom {
 extern float DEG_15_PackageDataCustom;
 extern float fMaxAngleToConsiderForwardC_PackageDataCustom;
 
@@ -3486,7 +3481,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PackageDataCustom()
 {
     fMaxAngleToConsiderForwardC_PackageDataCustom = DEG_15_PackageDataCustom;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PackageDataCustom
 
 // @f4 0x142a63030
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_PackageDataCustom {
@@ -3656,14 +3650,12 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes_Pac
 }   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes_PackageDataCustom
 
 // @f4 0x142bbcc20
-namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_PackageDataCustom {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName;
 void BSFixedString_dtor(void *object);
 
 void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_PackageDataCustom() { BSFixedString_dtor(&BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName); }
-}   // namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_PackageDataCustom
 
 // @f4 0x142bbcc30
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureFollowExecState_PackageDataCustom {

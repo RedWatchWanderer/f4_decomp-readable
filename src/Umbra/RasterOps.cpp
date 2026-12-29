@@ -199,7 +199,6 @@ void Umbra_RasterOps_expandBlit(Umbra::BlockRasterBuffer& destination, const Umb
 }   // namespace ns_Umbra_RasterOps_expandBlit
 
 // @f4 0x142920970
-namespace ns_Umbra_RasterOps_fillOnes {
 // src: unnamed fill helper (Q9) — repeats a fixed 16-byte pattern across dst.
 extern "C" __m128i xmm_ffffffffffffffffffffffffffffffff;
 
@@ -215,7 +214,6 @@ extern "C" void Umbra_RasterOps_fillOnes(unsigned char* arg)
         dst += 16;
     }
 }
-}   // namespace ns_Umbra_RasterOps_fillOnes
 
 // @f4 0x142923870
 namespace ns_Umbra_RasterOps_rasterizePortal {

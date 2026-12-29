@@ -122,7 +122,6 @@ bool Value::isInt() const {
 }   // namespace ns_Json_Value_isInt
 
 // @f4 0x141498240
-namespace ns_Json_Value_isIntegral {
 bool Json_Value_isInt64(void* value);
 bool Json_Value_isUInt64(void* value);
 
@@ -131,7 +130,6 @@ bool Json_Value_isIntegral(void* value)
 {
     return Json_Value_isInt64(value) || Json_Value_isUInt64(value);
 }
-}   // namespace ns_Json_Value_isIntegral
 
 // @f4 0x141498270
 namespace ns_Json_Value_isMember_basic_string {
@@ -160,7 +158,6 @@ bool Json_Value_isMember_basic_string(const char* self, const StringObj* s)
 }   // namespace ns_Json_Value_isMember_basic_string
 
 // @f4 0x1414982b0
-namespace ns_Json_Value_isMember_jsoncpp {
 // Json_Value_isMember_jsoncpp: 20 bytes.
 // Nullary predicate: reports whether the callee returns a non-null result.
 
@@ -170,7 +167,6 @@ bool Json_Value_isMember_jsoncpp()
 {
     return Json_Value_find() != 0;
 }
-}   // namespace ns_Json_Value_isMember_jsoncpp
 
 // @f4 0x1414982d0
 namespace ns_Json_Value_isMember_jsoncpp_2 {
@@ -512,7 +508,6 @@ bool Value::isUInt() const {
 }   // namespace ns_Json_Value_isUInt
 
 // @f4 0x141498900
-namespace ns_Json_Value_isValidIndex {
 unsigned int Json_Value_size(void* object);
 
 // src: reasoned; true when the index is below Json_Value_size's count. Name unknown.
@@ -520,10 +515,8 @@ bool Json_Value_isValidIndex(void* object, unsigned int index)
 {
     return index < Json_Value_size(object);
 }
-}   // namespace ns_Json_Value_isValidIndex
 
 // @f4 0x141498a40
-namespace ns_std_Tree_lower_bound_Tmap_traits {
 void* std_Tree_Lbound_Tmap_traits(void* object, void* key);
 
 // src: reasoned; stores std_Tree_Lbound_Tmap_traits's result in *result and returns result. Name unknown.
@@ -532,10 +525,8 @@ void** std_Tree_lower_bound_Tmap_traits(void* object, void** result, void* key)
     *result = std_Tree_Lbound_Tmap_traits(object, key);
     return result;
 }
-}   // namespace ns_std_Tree_lower_bound_Tmap_traits
 
 // @f4 0x141498a60
-namespace ns_std_Tree_lower_bound_char {
 void* std_Tree_Lbound_char(void* object, void* key);
 
 // src: reasoned; stores std_Tree_Lbound_char's result in *result and returns result. Name unknown.
@@ -544,7 +535,6 @@ void** std_Tree_lower_bound_char(void* object, void** result, void* key)
     *result = std_Tree_Lbound_char(object, key);
     return result;
 }
-}   // namespace ns_std_Tree_lower_bound_char
 
 // @f4 0x141498a80
 namespace ns_Json_Path_make {

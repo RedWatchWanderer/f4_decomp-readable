@@ -2010,7 +2010,6 @@ BSContainer::ForEachResult ArmorRatingVisitorBase::operator()(const BGSInventory
 }   // namespace ns_ActorUtils_ArmorRatingVisitorBase_operator_call
 
 // @f4 0x140ca7340
-namespace ns_ActorUtils_lambda_a3416aed_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
@@ -2020,7 +2019,6 @@ int ActorUtils_lambda_a3416aed_operator_call(Target** slot)
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_ActorUtils_lambda_a3416aed_operator_call
 
 // @f4 0x140ca7370
 namespace ns_ActorUtils_lambda_fb3c1545_operator_call {
@@ -2334,7 +2332,6 @@ int ActorUtils_lambda_1d0727b0_operator_call(Source* source, Context* context)
 }   // namespace ns_ActorUtils_lambda_1d0727b0_operator_call
 
 // @f4 0x140ca7860
-namespace ns_ActorUtils_lambda_8a2e8a6b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -2344,7 +2341,6 @@ bool ActorUtils_lambda_8a2e8a6b_operator_call(unsigned int* apValue, void** appO
 		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_ActorUtils_lambda_8a2e8a6b_operator_call
 
 // @f4 0x140ca78e0
 namespace ns_ActorUtils_lambda_e7c4731d_operator_call {
@@ -2400,7 +2396,6 @@ bool ActorUtils_lambda_8e5e8c47_helper_func_cdecl(ManagedObject* const& object)
 }   // namespace ns_ActorUtils_lambda_8e5e8c47_helper_func_cdecl
 
 // @f4 0x140ca7a60
-namespace ns_ActorUtils_lambda_3790b1fb_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -2410,7 +2405,6 @@ bool ActorUtils_lambda_3790b1fb_operator_call(void*, void** handle)
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_ActorUtils_lambda_3790b1fb_operator_call
 
 // @f4 0x140ca7a80
 namespace ns_ActorUtils_lambda_3790b1fb_helper_func_cdecl {
@@ -2589,7 +2583,6 @@ extern "C" int32_t ActorUtils_lambda_acc8e3ff_operator_call(ActorUtils_lambda_a2
 }   // namespace ns_ActorUtils_lambda_acc8e3ff_operator_call
 
 // @f4 0x140ca7db0
-namespace ns_ActorUtils_lambda_ba723688_operator_call {
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
 extern "C" int ActorUtils_lambda_1d0727b0_operator_call(void*, void*);
 int ActorUtils_lambda_ba723688_operator_call(void** self, void* arItem) {
@@ -2598,7 +2591,6 @@ int ActorUtils_lambda_ba723688_operator_call(void** self, void* arItem) {
     }
     return 1;
 }
-}   // namespace ns_ActorUtils_lambda_ba723688_operator_call
 
 // @f4 0x140ca7ea0
 namespace ns_ActorUtils_lambda_cc3b6c6f_operator_call {
@@ -3558,7 +3550,6 @@ void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* visitor)
 }   // namespace ns_TESObjectREFR_ForEachEquippedItem_lambda_1d0727b0
 
 // @f4 0x140ca8c40
-namespace ns_AIProcess_ForEachEquippedWeapon_lambda_40e92ce6 {
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_ee49d3d5(void* process, uint8_t listId, const void** callbackSlot);
 
@@ -3568,7 +3559,6 @@ int AIProcess_ForEachEquippedWeapon_lambda_40e92ce6(void* process, const void* c
     const void* slot = callback;
     return AIProcess_ForEachEquippedItem_lambda_ee49d3d5(process, 0x2b, &slot);
 }
-}   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_40e92ce6
 
 // @f4 0x140ca8c60
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_3150f22a {
@@ -4111,7 +4101,6 @@ Entry* BSTScatterTableBase_ctor_BGSDamageType(Entry* entry)
 }   // namespace ns_BSTScatterTableBase_ctor_BGSDamageType
 
 // @f4 0x140ca9540
-namespace ns_BSTScatterTableScrapAllocator_ctor_BGSDamageType {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
@@ -4127,7 +4116,6 @@ void* BSTScatterTableScrapAllocator_ctor_BGSDamageType(void* apArg1)
     *reinterpret_cast<void**>(apArg1) = result;
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableScrapAllocator_ctor_BGSDamageType
 
 // @f4 0x140ca9580
 namespace ns_BSTScrapHashMap_BGSDamageType_int_ctor {
@@ -4822,7 +4810,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDama
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDamageType_int_ActorUtils_2
 
 // @f4 0x140caa200
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSDamageType {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
@@ -4852,7 +4839,6 @@ bool BSTScatterTableBase_GetAtImpl_BGSDamageType(uint8_t* self, const uint64_t* 
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSDamageType
 
 // @f4 0x140caa2a0
 namespace ns_AIProcess_GetEquippedItems_ActorUtils {
@@ -4989,12 +4975,10 @@ uint32_t BSTScatterTableDefaultHashPolicy_BGSDamageType_Hash(void* unused, const
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSDamageType_Hash
 
 // @f4 0x140caa4a0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSDamageType {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BGSDamageType()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSDamageType
 
 // @f4 0x140caa4b0
 namespace ns_BSTObjectArena_PageEnd_ActorValueInfo {
@@ -5309,7 +5293,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSDamag
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSDamageType
 
 // @f4 0x140caa910
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSDamageType {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSDamageType_int_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSDamageType(HashMap* map);
@@ -5323,7 +5306,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSDamageType(HashMap* 
     while (!BSTScatterTableKernel_SetAt_BGSDamageType_int_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_BGSDamageType(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSDamageType
 
 // @f4 0x140caa9a0
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_SetSize {
@@ -5585,7 +5567,6 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorU
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorUtils
 
 // @f4 0x142a9adc0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorUtils {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -5593,7 +5574,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 {
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorUtils
 
 // @f4 0x142a9add0
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorUtils {
@@ -5632,7 +5612,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorUtils()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorUtils
 
 // @f4 0x142a9ae00
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorUtils {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorUtils();
 void atexit_atonexit(void (*cleanup)());
 
@@ -5641,7 +5620,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorUtils()
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorUtils);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorUtils
 
 // @f4 0x142a9ae10
 namespace ns_init_DEG_15_ActorUtils {
@@ -5678,7 +5656,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActorUtils()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorUtils
 
 // @f4 0x142a9ae60
-namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorUtils {
 extern float fHk2BSScaleSC_ActorUtils;
 extern float fBS2HkScaleSC_ActorUtils;
 
@@ -5687,7 +5664,6 @@ float init_bhkConvert_fBS2HkScaleSC_ActorUtils()
     fBS2HkScaleSC_ActorUtils = 1.0f / fHk2BSScaleSC_ActorUtils;
     return 1.0f / fHk2BSScaleSC_ActorUtils;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorUtils
 
 // @f4 0x142a9ae80
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorUtils {
@@ -5723,7 +5699,6 @@ void init_Movement_Constants_fSmallAngleS_ActorUtils()
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_ActorUtils
 
 // @f4 0x142a9aee0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActorUtils {
 extern float DEG_1_ActorUtils;
 extern float fSmallAngleSpeedS_ActorUtils;
 
@@ -5731,7 +5706,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_ActorUtils()
 {
     fSmallAngleSpeedS_ActorUtils = DEG_1_ActorUtils;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActorUtils
 
 // @f4 0x142a9afe0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_ActorUtils {
@@ -5782,13 +5756,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorUtils
 
 // @f4 0x142bd7480
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorUtils {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorUtils()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorUtils
 
 // @f4 0x142bd7490
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorUtils {

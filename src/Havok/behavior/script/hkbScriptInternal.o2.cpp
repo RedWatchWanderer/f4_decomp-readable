@@ -237,7 +237,6 @@ void hkbInternal_hks_CodeGenerator_onPrefixIdent(void* apArg1, void* apArg2)
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onPrefixIdent
 
 // @f4 0x141a24090
-namespace ns_hkbInternal_hks_CodeGenerator_onFieldSeparator {
 extern uint64_t hkbInternal_hks_CodeGenerator_getExpStack(uint64_t);
 extern uint64_t hkbInternal_hks_CodeGenerator_getTopExp(void);
 extern void hkbInternal_hks_CodeGenerator_fixExpressionToAnyRegister(uint64_t, uint64_t);
@@ -253,7 +252,6 @@ void hkbInternal_hks_CodeGenerator_onFieldSeparator(uint64_t self)
   hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8((uint64_t)(value1));
   return;
 }
-}   // namespace ns_hkbInternal_hks_CodeGenerator_onFieldSeparator
 
 // @f4 0x141a240d0
 namespace ns_hkbInternal_hks_CodeGenerator_onField {
@@ -296,7 +294,6 @@ void hkbInternal::hks::CodeGenerator::onIndexStart()
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onIndexStart
 
 // @f4 0x141a24150
-namespace ns_hkbInternal_hks_CodeGenerator_onIndexEnd {
 extern uint64_t hkbInternal_hks_CodeGenerator_getTopExp(void);
 extern void hkbInternal_hks_CodeGenerator_resolveExpressionToValue(uint64_t, uint64_t);
 
@@ -308,7 +305,6 @@ void hkbInternal_hks_CodeGenerator_onIndexEnd(uint64_t self)
   hkbInternal_hks_CodeGenerator_resolveExpressionToValue((uint64_t)(self), (uint64_t)(topExp));
   return;
 }
-}   // namespace ns_hkbInternal_hks_CodeGenerator_onIndexEnd
 
 // @f4 0x141a24180
 namespace ns_hkbInternal_hks_CodeGenerator_onFunctionArgumentsStart {
@@ -359,7 +355,6 @@ void hkbInternal::hks::CodeGenerator::onFunctionArgumentsTable()
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onFunctionArgumentsTable
 
 // @f4 0x141a242f0
-namespace ns_hkbInternal_hks_CodeGenerator_onFunctionArgumentsLiteral {
 extern uint64_t hkbInternal_hks_CodeGenerator_getTopExp(void);
 extern void hkbInternal_hks_CodeGenerator_initConstantStringExpression(uint64_t, uint64_t, uint64_t);
 
@@ -371,7 +366,6 @@ void hkbInternal_hks_CodeGenerator_onFunctionArgumentsLiteral(uint64_t self,uint
   hkbInternal_hks_CodeGenerator_initConstantStringExpression((uint64_t)(self), (uint64_t)(topExp), (uint64_t)(str));
   return;
 }
-}   // namespace ns_hkbInternal_hks_CodeGenerator_onFunctionArgumentsLiteral
 
 // @f4 0x141a24330
 namespace ns_hkbInternal_hks_CodeGenerator_onFunctionArgumentsListStart {
@@ -394,7 +388,6 @@ void hkbInternal_hks_CodeGenerator_onFunctionArgumentsListStart(int64_t self)
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onFunctionArgumentsListStart
 
 // @f4 0x141a24370
-namespace ns_hkbInternal_hks_CodeGenerator_onFunctionArgumentsListEnd {
 extern uint64_t hkbInternal_hks_CodeGenerator_getTopFun(uint64_t);
 extern uint64_t hkbInternal_hks_CodeGenerator_getTopExp(void);
 extern void hkbInternal_hks_CodeGenerator_updateReturnCount(uint64_t, uint64_t, uint32_t);
@@ -414,7 +407,6 @@ void hkbInternal_hks_CodeGenerator_onFunctionArgumentsListEnd(uint64_t self)
   hkbInternal_hks_CodeGenerator_FunctionGenerationState_ExpListEntry_dtor((uint64_t)(value1));
   return;
 }
-}   // namespace ns_hkbInternal_hks_CodeGenerator_onFunctionArgumentsListEnd
 
 // @f4 0x141a243c0
 namespace ns_hkbInternal_hks_CodeGenerator_onFunctionBodystatStart {
@@ -451,7 +443,6 @@ void hkbInternal_hks_CodeGenerator_onFunctionBodystatStart(int64_t self,int need
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onFunctionBodystatStart
 
 // @f4 0x141a24630
-namespace ns_hkbInternal_hks_CodeGenerator_onFunctionCall {
 extern uint64_t hkbInternal_hks_CodeGenerator_getTopExp(void);
 extern void hkbInternal_hks_CodeGenerator_fixExpressionToNextRegister(uint64_t, uint64_t);
 
@@ -463,7 +454,6 @@ void hkbInternal_hks_CodeGenerator_onFunctionCall(uint64_t self)
   hkbInternal_hks_CodeGenerator_fixExpressionToNextRegister((uint64_t)(self), (uint64_t)(topExp));
   return;
 }
-}   // namespace ns_hkbInternal_hks_CodeGenerator_onFunctionCall
 
 // @f4 0x141a24880
 namespace ns_hkbInternal_hks_CodeGenerator_onConstructorEnd {
@@ -642,7 +632,6 @@ void hkbInternal_hks_CodeGenerator_onConstructorListFieldEnd(int64_t self)
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onConstructorListFieldEnd
 
 // @f4 0x141a24aa0
-namespace ns_hkbInternal_hks_CodeGenerator_onRecordFieldStart {
 extern uint64_t hkbInternal_hks_CodeGenerator_getExpStack(uint64_t);
 extern uint64_t hkbInternal_hks_CodeGenerator_getTopFun(void);
 extern void hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(uint64_t);
@@ -658,7 +647,6 @@ void hkbInternal_hks_CodeGenerator_onRecordFieldStart(int64_t self)
   hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8((uint64_t)(expStack));
   return;
 }
-}   // namespace ns_hkbInternal_hks_CodeGenerator_onRecordFieldStart
 
 // @f4 0x141a24ae0
 namespace ns_hkbInternal_hks_CodeGenerator_onRecordFieldEnd {
@@ -1617,7 +1605,6 @@ void hkbInternal::hks::CodeGenerator::onUnaryOperatorStart(unsigned int)
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onUnaryOperatorStart
 
 // @f4 0x141a25340
-namespace ns_hkbInternal_hks_CodeGenerator_onUnaryOperatorEnd {
 void hkbInternal_hks_CodeGenerator_emitPrefixCode();
 
 void hkbInternal_hks_CodeGenerator_onUnaryOperatorEnd(void)
@@ -1625,7 +1612,6 @@ void hkbInternal_hks_CodeGenerator_onUnaryOperatorEnd(void)
     hkbInternal_hks_CodeGenerator_emitPrefixCode();
     return;
 }
-}   // namespace ns_hkbInternal_hks_CodeGenerator_onUnaryOperatorEnd
 
 // @f4 0x141a25350
 namespace ns_hkbInternal_hks_CodeGenerator_onInfixOperatorStart {
@@ -1647,7 +1633,6 @@ void hkbInternal_hks_CodeGenerator_onInfixOperatorStart(uint64_t self,uint32_t o
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onInfixOperatorStart
 
 // @f4 0x141a253a0
-namespace ns_hkbInternal_hks_CodeGenerator_onInfixOperatorEnd {
 struct Key;
 struct Object;
 Object* hkbInternal_hks_CodeGenerator_getExpStack(void*);
@@ -1663,7 +1648,6 @@ void hkbInternal_hks_CodeGenerator_onInfixOperatorEnd(void* self, int value)
     void* arg = hkbInternal_hks_CodeGenerator_getTopExp(self);
     hkbInternal_hks_CodeGenerator_emitPostfixCode(self, value, arg, extra);
 }
-}   // namespace ns_hkbInternal_hks_CodeGenerator_onInfixOperatorEnd
 
 // @f4 0x141a25400
 namespace ns_hkbInternal_hks_CodeGenerator_onSubexpressionEnd {
@@ -2073,7 +2057,6 @@ void CodeGenerator::onAssignmentEnd(unsigned int varsSoFar)
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onAssignmentEnd
 
 // @f4 0x141a25740
-namespace ns_hkbInternal_hks_CodeGenerator_onAssignmentNextStart {
 extern uint64_t hkbInternal_hks_CodeGenerator_getExpStack(void);
 extern void hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(uint64_t);
 
@@ -2085,7 +2068,6 @@ void hkbInternal_hks_CodeGenerator_onAssignmentNextStart(void)
   hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8((uint64_t)(expStack));
   return;
 }
-}   // namespace ns_hkbInternal_hks_CodeGenerator_onAssignmentNextStart
 
 // @f4 0x141a25760
 namespace ns_hkbInternal_hks_CodeGenerator_onAssignmentNextEnd {
@@ -2503,7 +2485,6 @@ Object* hkbInternal_hks_CodeGenerator_onStatementEnd(void* apArg1)
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onStatementEnd
 
 // @f4 0x141a25a60
-namespace ns_hkbInternal_hks_CodeGenerator_onSimpleStatementStart {
 extern uint64_t hkbInternal_hks_CodeGenerator_getExpStack(void);
 extern void hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(uint64_t);
 
@@ -2515,7 +2496,6 @@ void hkbInternal_hks_CodeGenerator_onSimpleStatementStart(void)
   hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8((uint64_t)(expStack));
   return;
 }
-}   // namespace ns_hkbInternal_hks_CodeGenerator_onSimpleStatementStart
 
 // @f4 0x141a25a80
 namespace ns_hkbInternal_hks_CodeGenerator_onSimpleStatementEnd {
@@ -2562,7 +2542,6 @@ void hkbInternal_hks_CodeGenerator_onSimpleStatementFuncall(void* self)
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onSimpleStatementFuncall
 
 // @f4 0x141a25b00
-namespace ns_hkbInternal_hks_CodeGenerator_onConditionalStart {
 extern uint64_t hkbInternal_hks_CodeGenerator_getExpStack(void);
 extern void hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(uint64_t);
 
@@ -2574,7 +2553,6 @@ void hkbInternal_hks_CodeGenerator_onConditionalStart(void)
   hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8((uint64_t)(expStack));
   return;
 }
-}   // namespace ns_hkbInternal_hks_CodeGenerator_onConditionalStart
 
 // @f4 0x141a25b20
 namespace ns_hkbInternal_hks_CodeGenerator_onConditionalEnd {
@@ -2602,7 +2580,6 @@ void hkbInternal_hks_CodeGenerator_onConditionalEnd(uint64_t self)
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onConditionalEnd
 
 // @f4 0x141a25b80
-namespace ns_hkbInternal_hks_CodeGenerator_onForNumericIteratorTyped {
 extern uint64_t hkbInternal_hks_s_compilerTypeName_2[];
 extern uint8_t str_Only_number_is_allowed_as_a_type_for_num;
 
@@ -2622,7 +2599,6 @@ void hkbInternal_hks_CodeGenerator_onForNumericIteratorTyped(void* self, void* a
 
     hkbInternal_hks_CodeGenerator_createLocalVariable_InternString(self, arg, 3, idx, (void*)outValue);
 }
-}   // namespace ns_hkbInternal_hks_CodeGenerator_onForNumericIteratorTyped
 
 // @f4 0x141a25c20
 namespace ns_hkbInternal_hks_CodeGenerator_onForListIteratorTyped {
@@ -2977,7 +2953,6 @@ void CodeGenerator::onDefstructDefSlot(InternString* name, InternString* typeNam
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onDefstructDefSlot
 
 // @f4 0x141a260d0
-namespace ns_hkbInternal_hks_CodeGenerator_onDefstructEnd {
 extern uint64_t hkbInternal_hks_StructProto_isEqual(uint64_t, uint64_t);
 extern uint64_t hkbInternal_hks_StructUtil_findProto_InternString(uint64_t, uint64_t);
 extern void hkbInternal_hks_StructUtil_newStructProto(uint64_t, uint64_t);
@@ -3011,7 +2986,6 @@ void hkbInternal_hks_CodeGenerator_onDefstructEnd(int64_t self)
   }
   return;
 }
-}   // namespace ns_hkbInternal_hks_CodeGenerator_onDefstructEnd
 
 // @f4 0x141a26190
 namespace ns_hkbInternal_hks_CodeGenerator_onMkStructStart {
@@ -4344,14 +4318,12 @@ namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_CodeGenerator_appendCodeNIL
 
 // @f4 0x141a271f0
-namespace ns_hkbInternal_hks_CodeGenerator_appendReturn {
 void hkbInternal_hks_CodeGenerator_appendCodeABC(void* arg0, int arg1, int arg2, int arg3, int arg4);
 
 void hkbInternal_hks_CodeGenerator_appendReturn(void* self, int firstRegister, int numReturns)
 {
     hkbInternal_hks_CodeGenerator_appendCodeABC(self, 9, firstRegister, numReturns + 1, 0);
 }
-}   // namespace ns_hkbInternal_hks_CodeGenerator_appendReturn
 
 // @f4 0x141a27220
 namespace ns_hkbInternal_hks_CodeGenerator_appendCode {
@@ -4830,7 +4802,6 @@ CodeGenerator::StructAssignmentType CodeGenerator::checkSlotAssign(
 }   // namespace ns_hkbInternal_hks_CodeGenerator_checkSlotAssign
 
 // @f4 0x141a277d0
-namespace ns_hkbInternal_hks_CodeGenerator_checkConstructorListAssign {
 extern void hkbInternal_hks_CodeGenerator_signalError_InternString_hkbScriptInternal(uint64_t, uint64_t, uint64_t);
 
 void hkbInternal_hks_CodeGenerator_checkConstructorListAssign(int64_t self,int64_t proto)
@@ -4841,7 +4812,6 @@ void hkbInternal_hks_CodeGenerator_checkConstructorListAssign(int64_t self,int64
   hkbInternal_hks_CodeGenerator_signalError_InternString_hkbScriptInternal((uint64_t)(self), (uint64_t)("Attempt to assign to number indexes on instances of structure \'%s\' is not allowed."), (uint64_t)(*(uint64_t *)(proto + 0x18)));
   return;
 }
-}   // namespace ns_hkbInternal_hks_CodeGenerator_checkConstructorListAssign
 
 // @f4 0x141a27800
 namespace ns_hkbInternal_hks_CodeGenerator_checkStructSlotConstruct {
@@ -6171,7 +6141,6 @@ void CodeGenerator::resolveVariable(InternString *name, ExpDescription &exp) {
 }   // namespace ns_hkbInternal_hks_CodeGenerator_resolveVariable
 
 // @f4 0x141a28580
-namespace ns_hkbInternal_hks_CodeGenerator_fixExpressionToNextRegister {
 unsigned int hkbInternal_hks_CodeGenerator_growStack(void*, int);
 void hkbInternal_hks_CodeGenerator_transformToRegister_hkbScriptInternal(void*, void*);
 void hkbInternal_hks_CodeGenerator_freeExpressionTemporary(void*, void*);
@@ -6185,7 +6154,6 @@ void hkbInternal_hks_CodeGenerator_fixExpressionToNextRegister(void* apArg1, voi
     unsigned int index = result - 1;
     hkbInternal_hks_CodeGenerator_transformJumpyToRegister(apArg1, apArg2, index);
 }
-}   // namespace ns_hkbInternal_hks_CodeGenerator_fixExpressionToNextRegister
 
 // @f4 0x141a285d0
 namespace ns_hkbInternal_hks_CodeGenerator_flushList {
@@ -6425,7 +6393,6 @@ void hkbInternal_hks_CodeGenerator_initConstantString(CodeGenerator* self, ExpDe
 }   // namespace ns_hkbInternal_hks_CodeGenerator_initConstantString
 
 // @f4 0x141a28880
-namespace ns_hkbInternal_hks_CodeGenerator_resolveExpressionToValue {
 int hkbInternal_hks_CodeGenerator_hasJumps(void* self, void* arg);
 void hkbInternal_hks_CodeGenerator_fixExpressionToAnyRegister(void* self, void* arg);
 void hkbInternal_hks_CodeGenerator_transformToRegister_hkbScriptInternal(void* self, void* arg);
@@ -6439,7 +6406,6 @@ void hkbInternal_hks_CodeGenerator_resolveExpressionToValue(void* self, void* ar
     }
     hkbInternal_hks_CodeGenerator_transformToRegister_hkbScriptInternal(self, arg);
 }
-}   // namespace ns_hkbInternal_hks_CodeGenerator_resolveExpressionToValue
 
 // @f4 0x141a288d0
 namespace ns_hkbInternal_hks_CodeGenerator_transformExpressionToRK {
@@ -7608,7 +7574,6 @@ void hkbInternal_hks_CodeGenerator_transformToRegister_uint(CodeGenerator* self,
 }   // namespace ns_hkbInternal_hks_CodeGenerator_transformToRegister_uint
 
 // @f4 0x141a297a0
-namespace ns_hkbInternal_hks_CodeGenerator_transformToAnyRegister {
 extern uint64_t hkbInternal_hks_CodeGenerator_getTopFun(uint64_t);
 extern void hkbInternal_hks_CodeGenerator_growStack(uint64_t, uint64_t);
 extern void hkbInternal_hks_CodeGenerator_transformToRegister_uint(uint64_t, uint64_t, uint32_t);
@@ -7624,7 +7589,6 @@ void hkbInternal_hks_CodeGenerator_transformToAnyRegister(uint64_t self,int *exp
   }
   return;
 }
-}   // namespace ns_hkbInternal_hks_CodeGenerator_transformToAnyRegister
 
 // @f4 0x141a297f0
 namespace ns_hkbInternal_hks_CodeGenerator_freeTempRegister {
@@ -10130,7 +10094,6 @@ int CodeGenerator::patchTestsetToRegister(unsigned int node, unsigned int reg)
 }   // namespace ns_hkbInternal_hks_CodeGenerator_patchTestsetToRegister
 
 // @f4 0x141a2b6f0
-namespace ns_hkbInternal_hks_CodeGenerator_removeTestValues {
 extern uint32_t hkbInternal_hks_CodeGenerator_getJumpTarget(uint64_t, uint32_t);
 extern void hkbInternal_hks_CodeGenerator_patchTestsetToRegister(uint64_t, uint32_t, uint64_t);
 
@@ -10141,7 +10104,6 @@ void hkbInternal_hks_CodeGenerator_removeTestValues(uint64_t self,int list)
   }
   return;
 }
-}   // namespace ns_hkbInternal_hks_CodeGenerator_removeTestValues
 
 // @f4 0x141a2b750
 namespace ns_hkbInternal_hks_CodeGenerator_hasJumps {
@@ -10370,7 +10332,6 @@ void hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal(Object* apArg1)
 }   // namespace ns_hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal
 
 // @f4 0x141a2ba50
-namespace ns_hkbInternal_hks_CodeGenerator_signalError_InternString_hkbScriptInternal {
 extern void hkbInternal_hkss_stringPrint(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal(uint64_t, uint64_t);
 
@@ -10382,7 +10343,6 @@ void hkbInternal_hks_CodeGenerator_signalError_InternString_hkbScriptInternal(ui
   hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal((uint64_t)(self), (uint64_t)(buffer408));
   return;
 }
-}   // namespace ns_hkbInternal_hks_CodeGenerator_signalError_InternString_hkbScriptInternal
 
 // @f4 0x141a2ba90
 namespace ns_hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal_2 {
@@ -10400,7 +10360,6 @@ void hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal_2(uint64_t self
 }   // namespace ns_hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal_2
 
 // @f4 0x141a2bad0
-namespace ns_hkbInternal_hks_CodeGenerator_signalError_InternString_hkbScriptInternal_2 {
 extern void hkbInternal_hkss_stringPrint(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal(uint64_t, uint64_t);
 
@@ -10412,7 +10371,6 @@ void hkbInternal_hks_CodeGenerator_signalError_InternString_hkbScriptInternal_2(
   hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal((uint64_t)(self), (uint64_t)(buffer408));
   return;
 }
-}   // namespace ns_hkbInternal_hks_CodeGenerator_signalError_InternString_hkbScriptInternal_2
 
 // @f4 0x141a2bb20
 namespace ns_hkbInternal_hks_CodeGenerator_signalError_InternString_hkbScriptInternal_3 {
@@ -13128,7 +13086,6 @@ int hkbInternal::hks::compareString(InternString* o1, InternString* o2)
 }   // namespace ns_hkbInternal_hks_compareString
 
 // @f4 0x141a2daf0
-namespace ns_hkbInternal_hks_stringToNumber {
 extern double (*imp_strtod)(const char* str, char** endptr);
 extern unsigned long (*imp_strtoul)(const char* str, char** endptr, int base);
 extern int (*imp_isspace)(int ch);
@@ -13153,7 +13110,6 @@ int hkbInternal_hks_stringToNumber(const char* text, size_t length, float* out)
 
     return text + length == end;
 }
-}   // namespace ns_hkbInternal_hks_stringToNumber
 
 // @f4 0x141a2dbc0
 namespace ns_hkbInternal_hks_createHksClosure {
@@ -14331,7 +14287,6 @@ void BytecodeLoaderFuncInner(lua_State* s, BytecodeLoaderArgs* arg, int /*__form
 }   // namespace ns_hkbInternal_hks_BytecodeLoaderFuncInner
 
 // @f4 0x141a2e820
-namespace ns_hkbInternal_hks_optimize_method {
 extern void hkbInternal_hks_specialize_instruction_sequence(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hkbInternal_hks_optimize_method(uint64_t s,int64_t m)
@@ -14351,7 +14306,6 @@ void hkbInternal_hks_optimize_method(uint64_t s,int64_t m)
   }
   return;
 }
-}   // namespace ns_hkbInternal_hks_optimize_method
 
 // @f4 0x141a2e8a0
 namespace ns_hkbInternal_hks_CompilerFunc {
@@ -18226,12 +18180,10 @@ namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_specialize_getfield_for_struct
 
 // @f4 0x141a31fb0
-namespace ns_hkbInternal_hks_remarkStackCompare {
 unsigned hkbInternal_hks_remarkStackCompare(const unsigned* left, const unsigned* right)
 {
     return *left - *right;
 }
-}   // namespace ns_hkbInternal_hks_remarkStackCompare
 
 // @f4 0x141a31fc0
 namespace ns_hkbInternal_hks_swap_state_contents {
@@ -18332,7 +18284,6 @@ void hkbInternal_hks_methodAndChildrenMarker(void* owner, Node* node)
 }   // namespace ns_hkbInternal_hks_methodAndChildrenMarker
 
 // @f4 0x141a32150
-namespace ns_hkbInternal_hks_metamethodIndexError {
 extern uint64_t hkbInternal_hksi_lua_typename(void);
 extern void hkbInternal_hksi_luaL_error(uint64_t, uint64_t, uint64_t);
 
@@ -18344,7 +18295,6 @@ void hkbInternal_hks_metamethodIndexError(uint64_t s)
   hkbInternal_hksi_luaL_error((uint64_t)(s), (uint64_t)("attempt to index a %s value"), (uint64_t)(value1));
   return;
 }
-}   // namespace ns_hkbInternal_hks_metamethodIndexError
 
 // @f4 0x141a32180
 namespace ns_hkbInternal_hks_getBinaryHandler {
@@ -21609,7 +21559,6 @@ void hkbInternal_hks_Serializer_persistUpValue(Context* context, Arg* arg)
 }   // namespace ns_hkbInternal_hks_Serializer_persistUpValue
 
 // @f4 0x141a342e0
-namespace ns_hkbInternal_hks_Serializer_persistReference {
 // addr: 0x141a342e0
 // src: reasoned from disassembly
 
@@ -21621,7 +21570,6 @@ void hkbInternal_hks_Serializer_persistReference(void* self, unsigned __int64 va
     hkbInternal_hks_Serializer_write(self, &tag, 4);
     hkbInternal_hks_Serializer_write(self, &value, 8);
 }
-}   // namespace ns_hkbInternal_hks_Serializer_persistReference
 
 // @f4 0x141a343d0
 namespace ns_hkbInternal_hks_Serializer_createPersistReference {
@@ -22063,7 +22011,6 @@ namespace hks {
 }   // namespace ns_hkbInternal_hks_Visitor_reset
 
 // @f4 0x141a347f0
-namespace ns_hkbInternal_hks_Visitor_visit {
 void hkbInternal_hks_Visitor_visit_item_hkbInternal_lua_State();
 
 void hkbInternal_hks_Visitor_visit(void)
@@ -22071,7 +22018,6 @@ void hkbInternal_hks_Visitor_visit(void)
     hkbInternal_hks_Visitor_visit_item_hkbInternal_lua_State();
     return;
 }
-}   // namespace ns_hkbInternal_hks_Visitor_visit
 
 // @f4 0x141a34800
 namespace ns_hkbInternal_hks_Visitor_visit_children_lua_State {
@@ -25721,7 +25667,6 @@ void hkbInternal::hks::Visitor::visit_children(hkbInternal::hks::ProtoList& obj)
 }   // namespace ns_hkbInternal_hks_Visitor_visit_children_ProtoList
 
 // @f4 0x141a36070
-namespace ns_hkbInternal_hks_HeapVisualizer_dtor {
 extern uint8_t hkbInternal_hks_Visitor_vftable[];
 extern uint8_t hkbInternal_hks_HeapVisualizer_vftable[];
 extern void hkbInternal_hksf_fclose(uint64_t, uint8_t);
@@ -25737,7 +25682,6 @@ void hkbInternal_hks_HeapVisualizer_dtor(uint64_t *self)
   hkbInternal_hks_Visitor_reset((uint64_t)(self));
   return;
 }
-}   // namespace ns_hkbInternal_hks_HeapVisualizer_dtor
 
 // @f4 0x141a360c0
 namespace ns_hkbInternal_hks_HeapVisualizer_pre_lua_State {
@@ -25978,14 +25922,12 @@ namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_HeapVisualizer_write
 
 // @f4 0x141a36680
-namespace ns_hkbInternal_hks_HeapVisualizer_print_object_start {
 void hkbInternal_hks_HeapVisualizer_write(void*, const char*, void*, void*);
 
 void hkbInternal_hks_HeapVisualizer_print_object_start(void* apArg1, void* apArg2, void* apArg3)
 {
     hkbInternal_hks_HeapVisualizer_write(apArg1, "\011<object address=\"%p\" type=\"%s\" >\012", apArg2, apArg3);
 }
-}   // namespace ns_hkbInternal_hks_HeapVisualizer_print_object_start
 
 // @f4 0x141a366a0
 namespace ns_hkbInternal_hks_HeapVisualizer_print_field_link {
@@ -26001,14 +25943,12 @@ void hkbInternal_hks_HeapVisualizer_print_field_link(void* context, int value, v
 }   // namespace ns_hkbInternal_hks_HeapVisualizer_print_field_link
 
 // @f4 0x141a366e0
-namespace ns_hkbInternal_hks_HeapVisualizer_print_link {
 void hkbInternal_hks_HeapVisualizer_write(void*, const char*, void*, void*);
 
 void hkbInternal_hks_HeapVisualizer_print_link(void* apArg1, void* apArg2, void* apArg3)
 {
     hkbInternal_hks_HeapVisualizer_write(apArg1, "\011\011<link destination=\"%p\" label=\"%s\" />\012", apArg2, apArg3);
 }
-}   // namespace ns_hkbInternal_hks_HeapVisualizer_print_link
 
 // @f4 0x141a36700
 namespace ns_hkbInternal_hks_HeapVisualizer_print_label {
@@ -26026,7 +25966,6 @@ void hkbInternal_hks_HeapVisualizer_print_label(uint64_t self,uint64_t str)
 }   // namespace ns_hkbInternal_hks_HeapVisualizer_print_label
 
 // @f4 0x141a36740
-namespace ns_hkbInternal_hks_heavy {
 bool hkbInternal_hks_heavy(const uint32_t& value)
 {
     uint32_t masked = value & 0xf;
@@ -26034,7 +25973,6 @@ bool hkbInternal_hks_heavy(const uint32_t& value)
         return true;
     return false;
 }
-}   // namespace ns_hkbInternal_hks_heavy
 
 // @f4 0x141a368f0
 namespace ns_hkbInternal_hks_obj_rawsetslot_assignment_1 {
@@ -26179,7 +26117,6 @@ void hkbInternal_hks_obj_rawsetslot_assignment_0(uint64_t s,int64_t st,uint32_t 
 }   // namespace ns_hkbInternal_hks_obj_rawsetslot_assignment_0
 
 // @f4 0x141a36a70
-namespace ns_hkbInternal_hks_prepareLError {
 void hkbInternal_hks_hksi_prepareLError();
 
 void hkbInternal_hks_prepareLError(void)
@@ -26187,7 +26124,6 @@ void hkbInternal_hks_prepareLError(void)
     hkbInternal_hks_hksi_prepareLError();
     return;
 }
-}   // namespace ns_hkbInternal_hks_prepareLError
 
 // @f4 0x141a36a80
 namespace ns_hkbInternal_hks_hksi_prepareLError {
@@ -26314,9 +26250,7 @@ uint32_t hkbInternal_hks_log2ceil(uint32_t value)
 }   // namespace ns_hkbInternal_hks_log2ceil
 
 // @f4 0x141a36e40
-namespace ns_hkbInternal_hks_HASH_INTEGER {
 int hkbInternal_hks_HASH_INTEGER(int a, int b) { return a & b; }
-}   // namespace ns_hkbInternal_hks_HASH_INTEGER
 
 // @f4 0x141a36e50
 namespace ns_hkbInternal_hks_HASH_NUMBER {
@@ -26348,12 +26282,10 @@ uint32_t hkbInternal_hks_GENERIC_HASH(uint32_t mask, uint64_t address)
 }   // namespace ns_hkbInternal_hks_GENERIC_HASH
 
 // @f4 0x141a36e80
-namespace ns_hkbInternal_hks_STRING_HASH {
 uint64_t hkbInternal_hks_STRING_HASH(uint64_t mask, uint64_t value)
 {
     return (((value >> 3) ^ value) >> 5 ^ value) & mask;
 }
-}   // namespace ns_hkbInternal_hks_STRING_HASH
 
 // @f4 0x141a36ea0
 namespace ns_hkbInternal_hks_HASH_HKS_OBJECT {
@@ -27980,7 +27912,6 @@ uint32_t hkbInternal_hks_base_load(Parser* state)
 }   // namespace ns_hkbInternal_hks_base_load
 
 // @f4 0x141a37fa0
-namespace ns_hkbInternal_hks_base_next {
 void hkbInternal_hksL_checktable(void*, int);
 void hkbInternal_vm_intern_next(void*);
 
@@ -27989,7 +27920,6 @@ void hkbInternal_hks_base_next(void* apArg1)
     hkbInternal_hksL_checktable(apArg1, 1);
     hkbInternal_vm_intern_next(apArg1);
 }
-}   // namespace ns_hkbInternal_hks_base_next
 
 // @f4 0x141a37fd0
 namespace ns_hkbInternal_hks_base_pairs {
@@ -29403,7 +29333,6 @@ int hkbInternal_hks_debug_setfname(hkbInternal::lua_State* s)
 }   // namespace ns_hkbInternal_hks_debug_setfname
 
 // @f4 0x141a391d0
-namespace ns_hkbInternal_hks_debug_getfenv {
 extern void hkbInternal_hks_obj_getfenv(uint64_t, uint64_t, uint64_t);
 
 uint64_t hkbInternal_hks_debug_getfenv(int64_t s)
@@ -29423,7 +29352,6 @@ uint64_t hkbInternal_hks_debug_getfenv(int64_t s)
   *(uint32_t **)(s + 0x48) = value1 + 4;
   return 1;
 }
-}   // namespace ns_hkbInternal_hks_debug_getfenv
 
 // @f4 0x141a39240
 namespace ns_hkbInternal_hks_debug_getinfo {

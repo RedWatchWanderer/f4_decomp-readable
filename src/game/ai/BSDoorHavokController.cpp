@@ -511,7 +511,6 @@ bool BSDoorHavokController_lambda_92620c8a_operator_call(void* context, ManagedO
 }   // namespace ns_BSDoorHavokController_lambda_92620c8a_operator_call
 
 // @f4 0x140e910f0
-namespace ns_BSDoorHavokController_lambda_92620c8a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -528,7 +527,6 @@ bool BSDoorHavokController_lambda_92620c8a_helper_func_cdecl(ManagedObject* cons
     }
     return true;
 }
-}   // namespace ns_BSDoorHavokController_lambda_92620c8a_helper_func_cdecl
 
 // @f4 0x140e91170
 namespace ns_BSDoorHavokController_lambda_bda9dc37_operator_call {
@@ -620,7 +618,6 @@ void init_BSDoorHavokController_ListCritSection()
 }   // namespace ns_init_BSDoorHavokController_ListCritSection
 
 // @f4 0x142aa9450
-namespace ns_init_BSDoorHavokController_ms_RTTI {
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t BSDoorHavokController_ms_RTTI;
@@ -632,7 +629,6 @@ void RegisterType_BSDoorHavokController()
 {
     NiRTTI_ctor(&BSDoorHavokController_ms_RTTI, "BSDoorHavokController", &NiTimeController_ms_RTTI);
 }
-}   // namespace ns_init_BSDoorHavokController_ms_RTTI
 
 // @f4 0x142aa9470
 namespace ns_init_DoorsToReenable {
@@ -670,11 +666,9 @@ void atexit_BSDoorHavokController_ListCritSection()
 }   // namespace ns_atexit_BSDoorHavokController_ListCritSection
 
 // @f4 0x142bdffc0
-namespace ns_atexit_DoorsToReenable {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char DoorsToReenable;
 void BSSimpleList_TESObjectREFR_dtor(void *object);
 
 void atexit_DoorsToReenable() { BSSimpleList_TESObjectREFR_dtor(&DoorsToReenable); }
-}   // namespace ns_atexit_DoorsToReenable

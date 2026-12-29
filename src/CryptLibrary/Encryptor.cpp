@@ -6,7 +6,6 @@
 #include <vector>
 
 // @f4 0x142699350
-namespace ns_CryptLibrary_Encryptor_CloseDecrypt {
 void ctr_done();
 
 int CryptLibrary_Encryptor_CloseDecrypt()
@@ -14,10 +13,8 @@ int CryptLibrary_Encryptor_CloseDecrypt()
     ctr_done();
     return 0;
 }
-}   // namespace ns_CryptLibrary_Encryptor_CloseDecrypt
 
 // @f4 0x142699520
-namespace ns_CryptLibrary_Encryptor_StartDecrypt {
 extern void* aes_desc;
 extern void* str_aes;
 void register_cipher(void*);
@@ -30,14 +27,11 @@ int CryptLibrary_Encryptor_StartDecrypt(void* a, size_t b, void* c, void* d)
     int type = find_cipher(&str_aes);
     return ctr_start_2(type, c, a, b32, 0, 0x1000, d) ? 2 : 0;
 }
-}   // namespace ns_CryptLibrary_Encryptor_StartDecrypt
 
 // @f4 0x1426995a0
-namespace ns_CryptLibrary_Encryptor_UpdateDecrypt {
 int ctr_decrypt(void* a, void* b, int c, void* d);
 
 int CryptLibrary_Encryptor_UpdateDecrypt(void* a, int c, void* d)
 {
     return ctr_decrypt(a, a, c, d) != 0 ? 2 : 0;
 }
-}   // namespace ns_CryptLibrary_Encryptor_UpdateDecrypt

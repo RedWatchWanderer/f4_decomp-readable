@@ -49,7 +49,6 @@ bool BSPathingSpline::FindPointOnSpline(float afStartParameter, float afDistance
 }   // namespace ns_BSPathingSpline_FindPointOnSpline
 
 // @f4 0x142b39370
-namespace ns_init_DEG_15_BSPathingSpline {
 extern float DEG_1_BSPathingSpline;
 extern float real_41700000;
 extern float DEG_15_BSPathingSpline;
@@ -58,10 +57,8 @@ void init_DEG_15_BSPathingSpline()
 {
 	DEG_15_BSPathingSpline = real_41700000 * DEG_1_BSPathingSpline;
 }
-}   // namespace ns_init_DEG_15_BSPathingSpline
 
 // @f4 0x142b39390
-namespace ns_init_DEG_1_BSPathingSpline {
 extern float DEG_TO_RAD_BSPathingSpline;
 extern float DEG_1_BSPathingSpline;
 
@@ -69,10 +66,8 @@ void init_DEG_1_BSPathingSpline()
 {
     DEG_1_BSPathingSpline = DEG_TO_RAD_BSPathingSpline;
 }
-}   // namespace ns_init_DEG_1_BSPathingSpline
 
 // @f4 0x142b393b0
-namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathingSpline {
 extern float DEG_15_BSPathingSpline;
 extern float fMaxAngleToConsiderForwardC_BSPathingSpline;
 
@@ -80,10 +75,8 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathingSpline()
 {
     fMaxAngleToConsiderForwardC_BSPathingSpline = DEG_15_BSPathingSpline;
 }
-}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathingSpline
 
 // @f4 0x142b393d0
-namespace ns_init_Movement_Constants_fSmallAngleS_BSPathingSpline {
 extern float DEG_1_BSPathingSpline;
 extern float fSmallAngleS_BSPathingSpline;
 
@@ -91,10 +84,8 @@ void init_Movement_Constants_fSmallAngleS_BSPathingSpline()
 {
     fSmallAngleS_BSPathingSpline = DEG_1_BSPathingSpline;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_BSPathingSpline
 
 // @f4 0x142b393f0
-namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSPathingSpline {
 extern float DEG_1_BSPathingSpline;
 extern float fSmallAngleSpeedS_BSPathingSpline;
 
@@ -102,4 +93,3 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSPathingSpline()
 {
     fSmallAngleSpeedS_BSPathingSpline = DEG_1_BSPathingSpline;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSPathingSpline

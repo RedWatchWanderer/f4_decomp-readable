@@ -3,7 +3,6 @@
 #include <string.h>
 
 // @f4 0x1428bd460
-namespace ns_BSLightingShaderVertexConstants_GetString {
 extern "C" const char str_Add_your_constant_to_BSLightingShaderVer[];
 
 extern "C" const char* BSLightingShaderVertexConstants_GetString(uint32_t index)
@@ -25,10 +24,8 @@ extern "C" const char* BSLightingShaderVertexConstants_GetString(uint32_t index)
     default: return str_Add_your_constant_to_BSLightingShaderVer;
     }
 }
-}   // namespace ns_BSLightingShaderVertexConstants_GetString
 
 // @f4 0x1428bd530
-namespace ns_BSLightingShaderVertexConstants_GetPerGeometryRegisterCount {
 // Maps a kind to a value (0 -> 4; 1,9 -> 3; 3,4,6 -> 1; anything else -> 0). Real names unknown.
 
 int32_t BSLightingShaderVertexConstants_GetPerGeometryRegisterCount(uint32_t kind)
@@ -64,7 +61,6 @@ int32_t BSLightingShaderVertexConstants_GetPerGeometryRegisterCount(uint32_t kin
         return 0;
     }
 }
-}   // namespace ns_BSLightingShaderVertexConstants_GetPerGeometryRegisterCount
 
 // @f4 0x1428bd5a0
 namespace ns_BSLightingShaderPixelConstants_GetString {
@@ -355,31 +351,24 @@ ShaderMacro* BSLightingShaderMacros_Get(unsigned flags, ShaderMacro* macros)
 }   // namespace ns_BSLightingShaderMacros_Get
 
 // @f4 0x1428bda90
-namespace ns_BSLightingShaderMacros_GetVertexShaderID {
 uint32_t BSLightingShaderMacros_GetVertexShaderID(uint32_t value)
 {
     return value & 0x3f0f;
 }
-}   // namespace ns_BSLightingShaderMacros_GetVertexShaderID
 
 // @f4 0x1428bdaa0
-namespace ns_BSLightingShaderMacros_GetHullShaderID {
 uint32_t BSLightingShaderMacros_GetHullShaderID(uint32_t value)
 {
     return value;
 }
-}   // namespace ns_BSLightingShaderMacros_GetHullShaderID
 
 // @f4 0x1428bdab0
-namespace ns_BSLightingShaderMacros_GetDomainShaderID {
 int BSLightingShaderMacros_GetDomainShaderID(int value)
 {
     return value;
 }
-}   // namespace ns_BSLightingShaderMacros_GetDomainShaderID
 
 // @f4 0x1428bdac0
-namespace ns_BSLightingShaderMacros_GetPixelShaderID {
 // Reasoned: sets flag 1, and clears flag 2 unless flag 4 is set.
 uint32_t BSLightingShaderMacros_GetPixelShaderID(uint32_t flags)
 {
@@ -388,18 +377,14 @@ uint32_t BSLightingShaderMacros_GetPixelShaderID(uint32_t flags)
     flags |= 1;
     return flags;
 }
-}   // namespace ns_BSLightingShaderMacros_GetPixelShaderID
 
 // @f4 0x1428bdae0
-namespace ns_BSLightingShaderMacros_GetBaseID {
 uint32_t BSLightingShaderMacros_GetBaseID(uint32_t value)
 {
     return value;
 }
-}   // namespace ns_BSLightingShaderMacros_GetBaseID
 
 // @f4 0x1428bdaf0
-namespace ns_BSLightingShaderMacros_GetBaseIDName {
 char* BSLightingShaderMacros_GetBaseIDName(unsigned flags, char* name, unsigned capacity)
 {
     name[0] = '\0';
@@ -475,4 +460,3 @@ char* BSLightingShaderMacros_GetBaseIDName(unsigned flags, char* name, unsigned 
         strcat_s(name, capacity, "GradientRemap ");
     return name;
 }
-}   // namespace ns_BSLightingShaderMacros_GetBaseIDName

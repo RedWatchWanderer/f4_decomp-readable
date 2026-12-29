@@ -382,7 +382,6 @@ void AppResourceLoaders_Register_BGSTerrainVisibilityDataDB(void* apArg1, int aI
 }   // namespace ns_AppResourceLoaders_Register_BGSTerrainVisibilityDataDB
 
 // @f4 0x140d11b60
-namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSMaterialDB_DBTraits {
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
 
@@ -391,7 +390,6 @@ void AppResourceLoaders_Register_BSResource_EntryDB_BSMaterialDB_DBTraits(void* 
     IOManager_RegisterResourceDB(pIOManager_2, apArg1);
     *(int*)((uint8_t*)apArg1 + 0x108) = aInt;
 }
-}   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSMaterialDB_DBTraits
 
 // @f4 0x140d11b90
 namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSModelDB_DBTraits {
@@ -478,7 +476,6 @@ void AppResourceLoaders_Register_BSResource_EntryDB_LipSynchAnimDB_DBTraits(void
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_LipSynchAnimDB_DBTraits
 
 // @f4 0x140d11ce0
-namespace ns_AppResourceLoaders_Register_BGSCombinedCellGeometryDB {
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
 
@@ -487,7 +484,6 @@ void AppResourceLoaders_Register_BGSCombinedCellGeometryDB(void* apArg1, int aIn
     IOManager_RegisterResourceDB(pIOManager_2, apArg1);
     *(int*)((uint8_t*)apArg1 + 0x108) = aInt;
 }
-}   // namespace ns_AppResourceLoaders_Register_BGSCombinedCellGeometryDB
 
 // @f4 0x140d11d10
 namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits {
@@ -574,7 +570,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AppResourceLoa
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AppResourceLoaders
 
 // @f4 0x142a9e180
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_AppResourceLoaders {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_AppResourceLoaders();
 void atexit_atonexit(void (*cleanup)());
 
@@ -583,7 +578,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_A
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_AppResourceLoaders);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_AppResourceLoaders
 
 // @f4 0x142a9e190
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AppResourceLoaders {
@@ -669,7 +663,6 @@ float init_bhkConvert_fBS2HkScaleSC_AppResourceLoaders()
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_AppResourceLoaders
 
 // @f4 0x142a9e210
-namespace ns_init_bhkConvert_vBS2HkScaleSC_AppResourceLoaders {
 extern float fBS2HkScaleSC_AppResourceLoaders;
 extern float vBS2HkScaleSC_AppResourceLoaders;
 extern float vBS2HkScaleSC_m128_f32_1_AppResourceLoaders;
@@ -681,7 +674,6 @@ void init_bhkConvert_vBS2HkScaleSC_AppResourceLoaders()
 	vBS2HkScaleSC_m128_f32_1_AppResourceLoaders = fBS2HkScaleSC_AppResourceLoaders;
 	vBS2HkScaleSC_m128_f32_2_AppResourceLoaders = fBS2HkScaleSC_AppResourceLoaders;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_AppResourceLoaders
 
 // @f4 0x142a9e240
 namespace ns_init_bhkConvert_vHk2BSScaleSC_AppResourceLoaders {
@@ -753,13 +745,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AppResourceL
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AppResourceLoaders
 
 // @f4 0x142bd8cb0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_AppResourceLoaders {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_AppResourceLoaders()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_AppResourceLoaders
 
 // @f4 0x142bd8cc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AppResourceLoaders {

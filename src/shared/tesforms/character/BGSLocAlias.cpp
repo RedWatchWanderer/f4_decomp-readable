@@ -634,7 +634,6 @@ bool BGSLocAlias_lambda_4129046f_helper_func_cdecl(void* const& item)
 }   // namespace ns_BGSLocAlias_lambda_4129046f_helper_func_cdecl
 
 // @f4 0x14056b1b0
-namespace ns_BSCRC32_CRC_BGSBaseAlias_BGSLocAlias {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -646,7 +645,6 @@ uint32_t BSCRC32_CRC_BGSBaseAlias_BGSLocAlias(uint64_t* value, uint32_t seed)
     BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BGSBaseAlias_BGSLocAlias
 
 // @f4 0x14056b1d0
 namespace ns_BSCRC32_CRC_BGSBaseAlias_BSIntToType {
@@ -1128,7 +1126,6 @@ AliasEntry* BSTScatterTableEntry_scalar_deleting_dtor_BGSBaseAlias_BSTScatterTab
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSBaseAlias_BSTScatterTableDefaultKVStorage
 
 // @f4 0x14056ba40
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSBaseAlias_BSTArray {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -1147,7 +1144,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSBaseAlias_BSTArray(OwnedObjec
     }
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSBaseAlias_BSTArray
 
 // @f4 0x14056ba90
 namespace ns_BGSBaseAlias_scalar_deleting_dtor {
@@ -1534,7 +1530,6 @@ ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_uint(
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_uint
 
 // @f4 0x14056bf60
-namespace ns_BSTScatterTableDefaultHashPolicy_BGSBaseAlias_Hash {
 // Hashes one 64-bit value and stores the result through the first pointer.
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
@@ -1545,7 +1540,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_BGSBaseAlias_Hash(void* unused, const 
     BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
     return hash;
 }
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSBaseAlias_Hash
 
 // @f4 0x14056c020
 namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_MoveItems {
@@ -1597,10 +1591,8 @@ void* BSTScatterTableEntry_QKey_BGSBaseAlias_uint(void* self) { return self; }
 }   // namespace ns_BSTScatterTableEntry_QKey_BGSBaseAlias_uint
 
 // @f4 0x14056c0a0
-namespace ns_BSTScatterTableEntry_QKey_BGSBaseAlias_BSTArray {
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSBaseAlias_BSTArray(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSBaseAlias_BSTArray
 
 // @f4 0x14056c0b0
 namespace ns_BGSLocAlias_QType {
@@ -2134,7 +2126,6 @@ bool BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTScatterTableHeapAllocator(HashT
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTScatterTableHeapAllocator
 
 // @f4 0x14056c6f0
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSBaseAlias_uint_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSBaseAlias_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSBaseAlias_uint(HashMap* map);
@@ -2148,7 +2139,6 @@ void BSTScatterTableBase_SetAtImpl_BGSBaseAlias_uint_BSTScatterTableHeapAllocato
     while (!BSTScatterTableKernel_SetAt_BGSBaseAlias_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_BGSBaseAlias_uint(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSBaseAlias_uint_BSTScatterTableHeapAllocator
 
 // @f4 0x1429d3cc0
 namespace ns_init_BGSLocAlias_Type {

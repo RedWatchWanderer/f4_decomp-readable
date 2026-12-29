@@ -1370,8 +1370,6 @@ SettingT<INISettingCollection> uVaultBoyConditionDisplayTime("uVaultBoyCondition
 }   // namespace ns_init_uVaultBoyConditionDisplayTime
 
 // @f4 0x142bcc5d0
-namespace ns_atexit_uVaultBoyConditionDisplayTime {
 // src: PC_PDB_2019 0x142a84390: uVaultBoyConditionDisplayTime. One definition, two functions: its dynamic initializer 0x142a84390 and its atexit
 // destructor 0x142bcc5d0.
 SettingT<INISettingCollection> uVaultBoyConditionDisplayTime("uVaultBoyConditionDisplayTime:Interface", 5000u);
-}   // namespace ns_atexit_uVaultBoyConditionDisplayTime

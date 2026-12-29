@@ -84,13 +84,11 @@ float bhkCharRigidBodyControllerCinfo_GetKeepDistanceImpl()
 }   // namespace ns_bhkCharRigidBodyControllerCinfo_GetKeepDistanceImpl
 
 // @f4 0x141dc9990
-namespace ns_bhkCharRigidBodyControllerCinfo_GetContactAngleSensitivityImpl {
 // Always returns zero.
 float bhkCharRigidBodyControllerCinfo_GetContactAngleSensitivityImpl()
 {
     return 0.0f;
 }
-}   // namespace ns_bhkCharRigidBodyControllerCinfo_GetContactAngleSensitivityImpl
 
 // @f4 0x141dc99a0
 namespace ns_bhkCharRigidBodyControllerCinfo_SetContactAngleSensitivityImpl {
@@ -103,7 +101,6 @@ void bhkCharRigidBodyControllerCinfo_SetContactAngleSensitivityImpl(bhkCharRigid
 }   // namespace ns_bhkCharRigidBodyControllerCinfo_SetContactAngleSensitivityImpl
 
 // @f4 0x141dc99b0
-namespace ns_bhkCharRigidBodyControllerCinfo_SetPositionImpl {
 class bhkCharRigidBodyControllerCinfo;
 
 // src: RTTI (slot 1 of bhkCharRigidBodyControllerCinfo's vtable); the function's name is not known. Stores the 16-byte
@@ -112,7 +109,6 @@ void bhkCharRigidBodyControllerCinfo_SetPositionImpl(bhkCharRigidBodyControllerC
 {
     *reinterpret_cast<__m128*>(reinterpret_cast<char*>(object) + 0xD0) = *value;
 }
-}   // namespace ns_bhkCharRigidBodyControllerCinfo_SetPositionImpl
 
 // @f4 0x141dc99d0
 namespace ns_bhkCharRigidBodyControllerCinfo_SetOrientationImpl {
@@ -127,14 +123,12 @@ void bhkCharRigidBodyControllerCinfo_SetOrientationImpl(bhkCharRigidBodyControll
 }   // namespace ns_bhkCharRigidBodyControllerCinfo_SetOrientationImpl
 
 // @f4 0x141dc99f0
-namespace ns_bhkCharRigidBodyControllerCinfo_GetStepHeightMultiplier {
 extern float real_3f800000;
 
 float bhkCharRigidBodyControllerCinfo_GetStepHeightMultiplier()
 {
     return real_3f800000;
 }
-}   // namespace ns_bhkCharRigidBodyControllerCinfo_GetStepHeightMultiplier
 
 // @f4 0x141dc9a00
 namespace ns_bhkCharRigidBodyController_ctor {
@@ -1482,7 +1476,6 @@ void bhkCharRigidBodyController_SyncCharRB(Object* apThis)
 }   // namespace ns_bhkCharRigidBodyController_SyncCharRB
 
 // @f4 0x141dcadd0
-namespace ns_bhkCharRigidBodyController_GetBodyIdImpl {
 void bhkNPCollisionObject_GetBodyId(void*, void*);
 
 void* bhkCharRigidBodyController_GetBodyIdImpl(void* apArg1, void* apArg2)
@@ -1490,7 +1483,6 @@ void* bhkCharRigidBodyController_GetBodyIdImpl(void* apArg1, void* apArg2)
     bhkNPCollisionObject_GetBodyId(apArg1, apArg2);
     return apArg2;
 }
-}   // namespace ns_bhkCharRigidBodyController_GetBodyIdImpl
 
 // @f4 0x141dcadf0
 namespace ns_bhkCharRigidBodyController_GetBodyImpl {
@@ -1834,14 +1826,12 @@ uint64_t bhkCharRigidBodyController_GetWorldImpl(uint64_t self)
 }   // namespace ns_bhkCharRigidBodyController_GetWorldImpl
 
 // @f4 0x141dcafe0
-namespace ns_bhkCharRigidBodyController_GetVDBAlpha {
 extern float real_3f400000;
 
 float bhkCharRigidBodyController_GetVDBAlpha()
 {
     return real_3f400000;
 }
-}   // namespace ns_bhkCharRigidBodyController_GetVDBAlpha
 
 // @f4 0x141dcaff0
 namespace ns_bhkCharRigidBodyController_GetKeepDistanceImpl {
@@ -2996,14 +2986,12 @@ void bhkCharRigidBodyController::SendEventOnNonSupportContactsImpl(BSTEventSink<
 }   // namespace ns_bhkCharRigidBodyController_SendEventOnNonSupportContactsImpl
 
 // @f4 0x141dcbfe0
-namespace ns_bhkCharRigidBodyController_ClearPreviousStepCachedDataImpl {
 class bhkCharRigidBodyController;
 
 // src: RTTI (slot 54 of bhkCharRigidBodyController's vtable); the function's name is not known. It does nothing (an empty virtual function).
 void bhkCharRigidBodyController_ClearPreviousStepCachedDataImpl(bhkCharRigidBodyController* object)
 {
 }
-}   // namespace ns_bhkCharRigidBodyController_ClearPreviousStepCachedDataImpl
 
 // @f4 0x141dcbff0
 namespace ns_bhkCharRigidBodyController_HasPhysicsStepSubscriptionsImpl {
@@ -3116,7 +3104,6 @@ bool bhkCharRigidBodyController::AddPhysicsStepSubscriptionsImpl()
 }   // namespace ns_bhkCharRigidBodyController_AddPhysicsStepSubscriptionsImpl
 
 // @f4 0x141dcc040
-namespace ns_bhkCharRigidBodyController_RemovePhysicsStepSubscriptionsImpl {
 class bhkCharRigidBodyController;
 
 void hknpBSCharacterRigidBody_removeWorldSubscriptions(void* body);
@@ -3132,7 +3119,6 @@ bool bhkCharRigidBodyController_RemovePhysicsStepSubscriptionsImpl(bhkCharRigidB
     }
     return false;
 }
-}   // namespace ns_bhkCharRigidBodyController_RemovePhysicsStepSubscriptionsImpl
 
 // @f4 0x141dcc070
 namespace ns_bhkCharRigidBodyController_ApplyMoveImmediately {
@@ -3335,7 +3321,6 @@ void bhkCharRigidBodyController::CheckStickyCollisions()
 }   // namespace ns_bhkCharRigidBodyController_CheckStickyCollisions
 
 // @f4 0x141dccd30
-namespace ns_Find_hknpBody {
 int32_t Find_hknpBody(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -3349,7 +3334,6 @@ int32_t Find_hknpBody(const void* self, const uint64_t* val, uint32_t startIdx) 
     }
     return idx;
 }
-}   // namespace ns_Find_hknpBody
 
 // @f4 0x141dccd80
 namespace ns_Find_hknpBody_BSScrapArrayAllocator_hknpBody {
@@ -3755,7 +3739,6 @@ bhkCharacterRigidBody::bhkCharacterRigidBody() : unk10(0)
 }   // namespace ns_bhkCharacterRigidBody_ctor
 
 // @f4 0x141dcd160
-namespace ns_bhkCharacterRigidBodyCinfo_ctor {
 // Base constructor of the object.
 void hknpCharacterRigidBodyCinfo_ctor(ConstructedObject* object);
 
@@ -3768,7 +3751,6 @@ ConstructedObject* bhkCharacterRigidBodyCinfo_ctor(ConstructedObject* object)
     object->vtable = &bhkCharacterRigidBodyCinfo_vftable;
     return object;
 }
-}   // namespace ns_bhkCharacterRigidBodyCinfo_ctor
 
 // @f4 0x141dcd1c0
 namespace ns_hkLocalArray_hknpCharacterRigidBody_ContactPointInfo_dtor {
@@ -3969,7 +3951,6 @@ void* DeleteMemberSlotOfbhkCharRigidBodyController(void* object, uint32_t flags)
 }   // namespace ns_hkSignal2_MemberSlot_scalar_deleting_dtor_bhkCharRigidBodyController
 
 // @f4 0x141dcd410
-namespace ns_bhkCharRigidBodyController_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, unsigned char);
@@ -3989,7 +3970,6 @@ void* bhkCharRigidBodyController_scalar_deleting_dtor(void* apArg1, int apArg2)
     }
     return apArg1;
 }
-}   // namespace ns_bhkCharRigidBodyController_scalar_deleting_dtor
 
 // @f4 0x141dcd470
 namespace ns_bhkCharRigidBodyControllerCinfo_scalar_deleting_dtor {
@@ -4188,7 +4168,6 @@ uint32_t BSTArray_Add_bhkCharRigidBodyManager_HandleBumpedCharacterCmd(Object* a
 }   // namespace ns_BSTArray_Add_bhkCharRigidBodyManager_HandleBumpedCharacterCmd
 
 // @f4 0x141dcd690
-namespace ns_BSTArray_AddUninitialized_bhkCharRigidBodyManager_HandleBumpedCharacterCmd {
 uint32_t BSTArrayBase_AddUninitialized(char*, void*, uint32_t, uint32_t);
 extern char BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 
@@ -4206,7 +4185,6 @@ uint32_t BSTArray_AddUninitialized_bhkCharRigidBodyManager(char* self)
     uint32_t result2 = BSTArrayBase_AddUninitialized((self + 0x10), &out1, value1, 0x30);
     return result2;
 }
-}   // namespace ns_BSTArray_AddUninitialized_bhkCharRigidBodyManager_HandleBumpedCharacterCmd
 
 // @f4 0x141dcd720
 namespace ns_bhkCharacterRigidBody_GetRTTI {
@@ -4632,11 +4610,9 @@ hkBool32 LocalMemberSlot<bhkCharRigidBodyController, LocalEventMethod>::matchMet
 }   // namespace ns_hkSignal2_MemberSlot_matchMethod_bhkCharRigidBodyController
 
 // @f4 0x141dcda80
-namespace ns_hknpCharacterRigidBodyListener_onPostCollide {
 // Empty stub: returns immediately without touching any state.
 void hknpCharacterRigidBodyListener_onPostCollide() {
 }
-}   // namespace ns_hknpCharacterRigidBodyListener_onPostCollide
 
 // @f4 0x141dcda90
 namespace ns_hknpCharacterRigidBodyListener_onPostSolve {
@@ -4974,7 +4950,6 @@ Object2* hkLocalArray_hknpCharacterRigidBody_ContactPointInfo_wasReallocated(Obj
 }   // namespace ns_hkLocalArray_hknpCharacterRigidBody_ContactPointInfo_wasReallocated
 
 // @f4 0x142af8e60
-namespace ns_init_NonVertSC {
 extern __m128 xmm_00000000000000003f8000003f800000;
 extern __m128 NonVertSC;
 
@@ -4982,7 +4957,6 @@ extern __m128 NonVertSC;
 void init_NonVertSC() {
     NonVertSC = xmm_00000000000000003f8000003f800000;
 }
-}   // namespace ns_init_NonVertSC
 
 // @f4 0x142af8e70
 namespace ns_init_bUseCharRBExtrapolation {
@@ -5009,7 +4983,6 @@ void InitINISetting_bUseCharRBExtrapolation_HAVOK()
 }   // namespace ns_init_bUseCharRBExtrapolation
 
 // @f4 0x142af8ed0
-namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharRigidBodyController {
 extern float fHk2BSScaleSC_bhkCharRigidBodyController;
 extern float fBS2HkScaleSC_bhkCharRigidBodyController;
 
@@ -5018,7 +4991,6 @@ void init_bhkConvert_fBS2HkScaleSC_bhkCharRigidBodyController()
 {
     fBS2HkScaleSC_bhkCharRigidBodyController = 1.0f / fHk2BSScaleSC_bhkCharRigidBodyController;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharRigidBodyController
 
 // @f4 0x142af8ef0
 namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkCharRigidBodyController {
@@ -5036,7 +5008,6 @@ void init_bhkConvert_vBS2HkScaleSC_bhkCharRigidBodyController()
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkCharRigidBodyController
 
 // @f4 0x142c00880
-namespace ns_atexit_bUseCharRBExtrapolation {
 
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
@@ -5053,4 +5024,3 @@ void DestroyINISetting_bUseCharRBExtrapolation_HAVOK()
 	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bUseCharRBExtrapolation));
 	Setting_dtor(&bUseCharRBExtrapolation);
 }
-}   // namespace ns_atexit_bUseCharRBExtrapolation

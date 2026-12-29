@@ -3165,7 +3165,6 @@ void BGSMod::Attachment::Mod::FreeModAssociationArray() const {
 }   // namespace ns_BGSMod_Attachment_Mod_FreeModAssociationArray
 
 // @f4 0x1402f3990
-namespace ns_BGSMod_DetachParentsAddedByNode {
 uint64_t BSVisit_TraverseScenegraphAVObjects_lambda_436208c6(uint64_t, uint64_t);
 
 uint64_t BGSMod_DetachParentsAddedByNode(uint64_t arspNode, uint64_t arRoot)
@@ -3176,7 +3175,6 @@ uint64_t BGSMod_DetachParentsAddedByNode(uint64_t arspNode, uint64_t arRoot)
     const uint64_t callResult1 = BSVisit_TraverseScenegraphAVObjects_lambda_436208c6(value1, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
-}   // namespace ns_BGSMod_DetachParentsAddedByNode
 
 // @f4 0x1402f3a10
 namespace ns_BGSMod_Object_lambda_1f42233b_operator_call {
@@ -3854,7 +3852,6 @@ uint32_t BSCRC32_CRC_BGSMod_Attachment_Mod_BGSMod_Object(uint64_t* value, uint32
 }   // namespace ns_BSCRC32_CRC_BGSMod_Attachment_Mod_BGSMod_Object
 
 // @f4 0x1402f4420
-namespace ns_BSCRC32_CRC_BGSMod_Attachment_Mod_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*,const void*,uint32_t);
 
 // Scales the value the source points at and returns the result.
@@ -3864,7 +3861,6 @@ uint32_t BSCRC32_CRC_BGSMod_Attachment_Mod_BSIntToType(uint64_t* source, uint32_
     BSCRC32_GenerateCRC_uint64(&value, (const void*)(*source), scale);
     return value;
 }
-}   // namespace ns_BSCRC32_CRC_BGSMod_Attachment_Mod_BSIntToType
 
 // @f4 0x1402f4440
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSTypedKeywordValueArray {
@@ -5085,7 +5081,6 @@ BSVisit::BSVisitControl BSVisit::TraverseScenegraphNodes<lambda_81b9bb6342bd67f5
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_81b9bb63
 
 // @f4 0x1402f5840
-namespace ns_ConcreteFormFactory_BGSMod_Attachment_Mod_144_ctor {
 uint64_t IFormFactory_RegisterFormFactory(uint8_t, uint64_t);
 
 extern unsigned char ConcreteFormFactory_BGSMod_Attachment_Mod_144_vftable[];
@@ -5097,7 +5092,6 @@ uint64_t ConcreteFormFactory_BGSMod_Attachment_Mod_144_ctor(uint64_t self, uint6
     IFormFactory_RegisterFormFactory(0x90, self);
     return self;
 }
-}   // namespace ns_ConcreteFormFactory_BGSMod_Attachment_Mod_144_ctor
 
 // @f4 0x1402f5870
 namespace ns_ConcreteObjectFormFactory_BGSMod_Attachment_Mod_144_110_1_ctor {
@@ -6452,7 +6446,6 @@ void BGSTypedKeywordValue<2>::Load(BSStreamer::ScrapStreamer& arStream, TESForm*
 }   // namespace ns_BGSTypedKeywordValue_2_Load_BSStreamer
 
 // @f4 0x1402f6a70
-namespace ns_BGSTypedKeywordValue_2_Load_TESFile {
 uint64_t TESFile_GetChunkData_uint(uint64_t, uint64_t, uint32_t);
 uint64_t BGSTypedKeywordValue_2_Load_uint(uint64_t, uint32_t, uint64_t);
 
@@ -6465,7 +6458,6 @@ uint64_t BGSTypedKeywordValue_2_Load_TESFile(uint64_t self, uint64_t apFile, uin
     const uint64_t callResult2 = BGSTypedKeywordValue_2_Load_uint(self, value3, apOwner);
     return callResult2;
 }
-}   // namespace ns_BGSTypedKeywordValue_2_Load_TESFile
 
 // @f4 0x1402f6ac0
 namespace ns_BGSTypedKeywordValue_4_Load {
@@ -6697,13 +6689,11 @@ void* BSQueuedResourceCollectionBase_QParent(UnkObject* self) {
 }   // namespace ns_BSQueuedResourceCollectionBase_QParent
 
 // @f4 0x1402f6fb0
-namespace ns_BSTHashMapBase_QSize_BGSMod {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTHashMapBase_QSize_BGSMod(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTHashMapBase_QSize_BGSMod
 
 // @f4 0x1402f6fc0
 namespace ns_BSTScatterTableBase_QSizeImpl_BGSMod {
@@ -7213,14 +7203,12 @@ void* init_BGSMod_Attachment_AllLooseModMap(void) {
 }   // namespace ns_init_BGSMod_Attachment_AllLooseModMap
 
 // @f4 0x1429c18c0
-namespace ns_init_BGSMod_Attachment_AllModAssociationsMap {
 extern uint8_t atexit_BGSMod_Attachment_AllModAssociationsMap;
 void* atexit_atonexit(void*);
 
 void* init_BGSMod_Attachment_AllModAssociationsMap(void) {
     return atexit_atonexit(&atexit_BGSMod_Attachment_AllModAssociationsMap);
 }
-}   // namespace ns_init_BGSMod_Attachment_AllModAssociationsMap
 
 // @f4 0x1429c18d0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSMod_Object {
@@ -7478,7 +7466,6 @@ int init_iLootJoyStandardTiersAllowedBelow()
 }   // namespace ns_init_iLootJoyStandardTiersAllowedBelow
 
 // @f4 0x1429c1c60
-namespace ns_init_BGSMod_Attachment_sObjectModFactory {
 extern void* sObjectModFactory;
 extern void* ConcreteObjectFormFactory_BGSMod_Attachment_Mod_144_110_1_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -7491,7 +7478,6 @@ void init_BGSMod_Attachment_sObjectModFactory()
 	sObjectModFactory = ConcreteObjectFormFactory_BGSMod_Attachment_Mod_144_110_1_vftable;
 	atexit_atonexit(atexit_BGSMod_Attachment_sObjectModFactory);
 }
-}   // namespace ns_init_BGSMod_Attachment_sObjectModFactory
 
 // @f4 0x1429c1c90
 namespace ns_init_sRankSuffix00 {
@@ -8053,7 +8039,6 @@ void SettingDestructor_iLootJoyStandardTiersAllowedBelow()
 }   // namespace ns_atexit_iLootJoyStandardTiersAllowedBelow
 
 // @f4 0x142b62fb0
-namespace ns_atexit_BGSMod_Attachment_sObjectModFactory {
 extern unsigned char ConcreteFormFactory_BGSMod_Attachment_Mod_144_vftable[];
 extern void* sObjectModFactory;
 void IFormFactory_dtor(void*);
@@ -8065,7 +8050,6 @@ void atexit_BGSMod_Attachment_sObjectModFactory()
     IFormFactory_UnregisterFormFactory(0x90);
     IFormFactory_dtor(&sObjectModFactory);
 }
-}   // namespace ns_atexit_BGSMod_Attachment_sObjectModFactory
 
 // @f4 0x142b62fe0
 namespace ns_atexit_sRankSuffix00 {

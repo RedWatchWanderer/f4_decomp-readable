@@ -479,7 +479,6 @@ void hknpShapeKeyArrayCacheCdDetector::destructCollisionCache(
 }   // namespace ns_hknpShapeKeyArrayCacheCdDetector_destructCollisionCache
 
 // @f4 0x14176c010
-namespace ns_hknpCollisionCacheUtils_getLeafShapeKeys {
 void hknpCollisionCacheUtils_getLeafShapeKeys(uint32_t *cache,uint32_t *shapeKeyA,uint32_t *shapeKeyB)
 {
   if (*(char *)(cache + 2) == '\x01') {
@@ -491,7 +490,6 @@ void hknpCollisionCacheUtils_getLeafShapeKeys(uint32_t *cache,uint32_t *shapeKey
   }
   return;
 }
-}   // namespace ns_hknpCollisionCacheUtils_getLeafShapeKeys
 
 // @f4 0x14176c030
 namespace ns_hkBlockStream_Consumer_ctor {
@@ -533,14 +531,12 @@ hknpCollisionCacheConsumer_ctor::hknpCollisionCacheConsumer_ctor()
 }   // namespace ns_hknpCollisionCacheConsumer_ctor
 
 // @f4 0x14176c060
-namespace ns_hkBlockStream_Consumer_dtor {
 // src: PC_PDB_2019 0x14176c060
 // Trivial destructor of the 48-byte collision cache consumer; the class name
 // is bound to a different address, so this keeps the address name.
 void hkBlockStream_Consumer_dtor()
 {
 }
-}   // namespace ns_hkBlockStream_Consumer_dtor
 
 // @f4 0x14176c070
 namespace ns_hkBlockStreamBase_Consumer_dtor {
@@ -739,7 +735,6 @@ void const* hkBlockStreamBase_Consumer_consumeAndAccessNext(hkBlockStreamBase::C
 }   // namespace ns_hkBlockStreamBase_Consumer_consumeAndAccessNext
 
 // @f4 0x14176c150
-namespace ns_hkBlockStream_Consumer_setToRange {
 void hkBlockStreamBase_Consumer_setToRange();
 
 void hkBlockStream_Consumer_setToRange(void)
@@ -747,7 +742,6 @@ void hkBlockStream_Consumer_setToRange(void)
     hkBlockStreamBase_Consumer_setToRange();
     return;
 }
-}   // namespace ns_hkBlockStream_Consumer_setToRange
 
 // @f4 0x14176c160
 namespace ns_hkBlockStream_Writer_write16_hknpCollisionCache {

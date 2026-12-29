@@ -52,14 +52,12 @@ void* hknpCompositeShape_ctor(Object* apArg1)
 }   // namespace ns_hknpCompositeShape_ctor
 
 // @f4 0x1414e2d90
-namespace ns_hknpCompositeShape_getClassType {
 extern unsigned char hknpCompositeShapeClass[];
 
 void* hknpCompositeShape_getClassType()
 {
     return hknpCompositeShapeClass;
 }
-}   // namespace ns_hknpCompositeShape_getClassType
 
 // @f4 0x1414e3020
 namespace ns_hknpSparseCompactMap_unsigned_short_ctor {
@@ -251,7 +249,6 @@ hkStringBuf::~hkStringBuf() {
 }   // namespace ns_hkStringBuf_dtor
 
 // @f4 0x1414e3200
-namespace ns_hknpCompositeShape_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -265,7 +262,6 @@ void hknpCompositeShape_operator_delete(GameObject* object, uint64_t index)
     Handler* handler = data->handler;
     handler->unknown010(object, (unsigned int)index);
 }
-}   // namespace ns_hknpCompositeShape_operator_delete
 
 // @f4 0x1414e3270
 namespace ns_hknpCompositeShape_scalar_deleting_dtor {

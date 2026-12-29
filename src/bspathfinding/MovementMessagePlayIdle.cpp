@@ -144,7 +144,6 @@ extern "C" void MovementMessagePlayIdle_dtor(Cls_142537f00* self)
 }   // namespace ns_MovementMessagePlayIdle_dtor
 
 // @f4 0x142537f70
-namespace ns_MovementMessagePlayIdle_GetType {
 extern int icrc_MovementMessagePlayIdle;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -156,10 +155,8 @@ int MovementMessagePlayIdle_GetType()
     }
     return icrc_MovementMessagePlayIdle;
 }
-}   // namespace ns_MovementMessagePlayIdle_GetType
 
 // @f4 0x142537fb0
-namespace ns_MovementMessagePlayIdle_GetClassType {
 extern int icrc_MovementMessagePlayIdle;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -171,7 +168,6 @@ int MovementMessagePlayIdle_GetClassType()
     }
     return icrc_MovementMessagePlayIdle;
 }
-}   // namespace ns_MovementMessagePlayIdle_GetClassType
 
 // @f4 0x142538050
 namespace ns_MovementMessagePlayIdle_Read {
@@ -633,7 +629,6 @@ Result1* BSTDerivedCreator_MovementMessagePlayIdle_MovementMessage_Create()
 
 // @f4 0x1425384e0
 #pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_MovementMessagePlayIdle_MovementMessage_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementMessage_DESTRUCTOR_DECLARED
@@ -644,7 +639,6 @@ void BSTDerivedCreator_MovementMessagePlayIdle_MovementMessage_Destroy(void*, Mo
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_MovementMessagePlayIdle_MovementMessage_Destroy
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
 // @f4 0x142b3c6b0
@@ -674,7 +668,6 @@ void init_autoRegisterMovementMessagePlayIdle()
 }   // namespace ns_init_autoRegisterMovementMessagePlayIdle
 
 // @f4 0x142c031e0
-namespace ns_atexit_autoRegisterMovementMessagePlayIdle {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_MovementMessage_vftable;
@@ -684,4 +677,3 @@ void atexit_autoRegisterMovementMessagePlayIdle()
 {
     autoRegisterMovementMessagePlayIdle = &IBSTCreator_MovementMessage_vftable;
 }
-}   // namespace ns_atexit_autoRegisterMovementMessagePlayIdle

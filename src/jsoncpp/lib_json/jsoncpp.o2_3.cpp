@@ -205,7 +205,6 @@ Value Value::get(std::string const& key, Value const& defaultValue) const { retu
 }   // namespace ns_Json_Value_get_basic_string
 
 // @f4 0x141496320
-namespace ns_Json_Value_get_uint {
 struct ScaleformValue;
 
 extern const ScaleformValue* Json_Value_nullRef;
@@ -221,7 +220,6 @@ ScaleformValue* Json_Value_get_uint(const ScaleformValue* array, ScaleformValue*
     Json_Value_ctor_jsoncpp(result, value == Json_Value_nullRef ? fallback : value);
     return result;
 }
-}   // namespace ns_Json_Value_get_uint
 
 // @f4 0x141496370
 namespace ns_Json_Value_get_char_jsoncpp {
@@ -298,7 +296,6 @@ std::string Value::getComment(CommentPlacement placement) const {
 }   // namespace ns_Json_Value_getComment
 
 // @f4 0x141496480
-namespace ns_Json_Reader_getFormatedErrorMessages {
 void Json_Reader_getFormattedErrorMessages(void* a, void* result, void* c, void* d, unsigned int e);
 
 // src: reasoned; Json_Reader_getFormattedErrorMessages with a zero fifth argument, returning the result pointer it filled. Name unknown.
@@ -307,7 +304,6 @@ void* Json_Reader_getFormatedErrorMessages(void* a, void* result, void* c, void*
     Json_Reader_getFormattedErrorMessages(a, result, c, d, 0);
     return result;
 }
-}   // namespace ns_Json_Reader_getFormatedErrorMessages
 
 // @f4 0x14149f0b0
 namespace ns_Json_Path_resolve_jsoncpp_2 {

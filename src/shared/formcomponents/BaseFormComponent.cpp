@@ -11,25 +11,19 @@
 #include <stdio.h>
 
 // @f4 0x140046da0
-namespace ns_BaseFormComponent_InitComponent {
 // Does nothing (an empty override or callback).
 void BaseFormComponent_InitComponent()
 {
 }
-}   // namespace ns_BaseFormComponent_InitComponent
 
 // @f4 0x140046db0
-namespace ns_BaseFormComponent_CopyComponent {
 // Does nothing (an empty override or callback).
 void BaseFormComponent_CopyComponent()
 {
 }
-}   // namespace ns_BaseFormComponent_CopyComponent
 
 // @f4 0x140046dc0
-namespace ns_BaseFormComponent_CopyComponent_TESForm {
 // Does nothing (an empty override or callback).
 void BaseFormComponent_CopyComponent_TESForm()
 {
 }
-}   // namespace ns_BaseFormComponent_CopyComponent_TESForm

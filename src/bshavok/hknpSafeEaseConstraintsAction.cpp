@@ -494,7 +494,6 @@ template void hkSignal2<hknpWorld*, hknpConstraintId>::MemberSlot<hknpSafeEaseCo
 }   // namespace ns_hkSignal2_MemberSlot_call_hknpSafeEaseConstraintsAction
 
 // @f4 0x141dce310
-namespace ns_hkSignal2_MemberSlot_matchMethod_hknpSafeEaseConstraintsAction {
 int hkSignal2_MemberSlot_matchMethod_hknpSafeEaseConstraintsAction(void* a, void* b, int c)
 {
     if (c == 8)
@@ -507,10 +506,8 @@ int hkSignal2_MemberSlot_matchMethod_hknpSafeEaseConstraintsAction(void* a, void
     }
     return 0;
 }
-}   // namespace ns_hkSignal2_MemberSlot_matchMethod_hknpSafeEaseConstraintsAction
 
 // @f4 0x142af8f20
-namespace ns_init_bhkConvert_fBS2HkScaleSC_hknpSafeEaseConstraintsAction {
 extern float fHk2BSScaleSC_hknpSafeEaseConstraintsAction;
 extern float fBS2HkScaleSC_hknpSafeEaseConstraintsAction;
 
@@ -519,10 +516,8 @@ void init_bhkConvert_fBS2HkScaleSC_hknpSafeEaseConstraintsAction()
 {
     fBS2HkScaleSC_hknpSafeEaseConstraintsAction = 1.0f / fHk2BSScaleSC_hknpSafeEaseConstraintsAction;
 }
-}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_hknpSafeEaseConstraintsAction
 
 // @f4 0x142af8f40
-namespace ns_init_bhkConvert_vBS2HkScaleSC_hknpSafeEaseConstraintsAction {
 extern float fBS2HkScaleSC_hknpSafeEaseConstraintsAction;
 extern float vBS2HkScaleSC_hknpSafeEaseConstraintsAction;
 extern float vBS2HkScaleSC_m128_f32_1_hknpSafeEaseConstraintsAction;
@@ -534,4 +529,3 @@ void init_bhkConvert_vBS2HkScaleSC_hknpSafeEaseConstraintsAction()
 	vBS2HkScaleSC_m128_f32_1_hknpSafeEaseConstraintsAction = fBS2HkScaleSC_hknpSafeEaseConstraintsAction;
 	vBS2HkScaleSC_m128_f32_2_hknpSafeEaseConstraintsAction = fBS2HkScaleSC_hknpSafeEaseConstraintsAction;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_hknpSafeEaseConstraintsAction

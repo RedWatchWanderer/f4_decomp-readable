@@ -1485,7 +1485,6 @@ void* BSTEventSink_scalar_deleting_dtor_ShowingLongSubtitleEvent(void** self, ui
 }   // namespace ns_BSTEventSink_scalar_deleting_dtor_ShowingLongSubtitleEvent
 
 // @f4 0x140ad7470
-namespace ns_BSTEventSink_scalar_deleting_dtor_ShowingWideSubtitleEvent {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1508,7 +1507,6 @@ void* BSTEventSink_scalar_deleting_dtor_ShowingWideSubtitleEvent(void** self, ui
     }
     return self;
 }
-}   // namespace ns_BSTEventSink_scalar_deleting_dtor_ShowingWideSubtitleEvent
 
 // @f4 0x140ad74c0
 namespace ns_BSTEventSink_HUDSubtitleDisplayEvent_scalar_deleting_dtor {
@@ -3757,13 +3755,11 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDSubtitleText
 
 // @f4 0x142bcb140
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDSubtitleText {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDSubtitleText()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDSubtitleText
 
 // @f4 0x142bcb150
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDSubtitleText {

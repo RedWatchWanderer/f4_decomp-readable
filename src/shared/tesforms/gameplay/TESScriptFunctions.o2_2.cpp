@@ -2084,7 +2084,6 @@ extern "C" void RequestIdleFunctor_dtor(Obj* self)
 }   // namespace ns_RequestIdleFunctor_dtor
 
 // @f4 0x140515b40
-namespace ns_SettingT_GameSettingCollection_operator_assign_int {
 void SettingHandlerMap_SettingUpdated(void*, int);
 
 void* SettingT_GameSettingCollection_operator_assign_int(void* apArg1, int aArg2)
@@ -2093,7 +2092,6 @@ void* SettingT_GameSettingCollection_operator_assign_int(void* apArg1, int aArg2
     SettingHandlerMap_SettingUpdated(apArg1, aArg2);
     return apArg1;
 }
-}   // namespace ns_SettingT_GameSettingCollection_operator_assign_int
 
 // @f4 0x140515b60
 namespace ns_SettingT_GameSettingCollection_operator_assign_uint {
@@ -2148,7 +2146,6 @@ void* SettingT_INISettingCollection_operator_assign_uint(void* apArg1, int aArg2
 }   // namespace ns_SettingT_INISettingCollection_operator_assign_uint
 
 // @f4 0x140515be0
-namespace ns_SettingT_INISettingCollection_operator_assign_char {
 void Setting_operator_assign_char(void* apThis);
 
 void* SettingT_INISettingCollection_operator_assign_char(void* apThis)
@@ -2156,7 +2153,6 @@ void* SettingT_INISettingCollection_operator_assign_char(void* apThis)
 	Setting_operator_assign_char(apThis);
 	return apThis;
 }
-}   // namespace ns_SettingT_INISettingCollection_operator_assign_char
 
 // @f4 0x140515d80
 namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_SetAnimationGraphVarFunctor {
@@ -2799,7 +2795,6 @@ void NiPointerArray::BSTArray_DestructItems_BSPathingDoor(uint32_t start, uint32
 }   // namespace ns_BSTArray_DestructItems_BSPathingDoor
 
 // @f4 0x140516b30
-namespace ns_BSInputEnableLayer_EnableOtherEvent {
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 void BSInputEnableManager_EnableOtherEvent(uint64_t manager, uint32_t first, uint32_t second, uint8_t flag, uint32_t fourth);
@@ -2808,7 +2803,6 @@ void BSInputEnableLayer_EnableOtherEvent(const uint32_t& source, uint32_t second
 {
     BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, source, second, flag, fourth);
 }
-}   // namespace ns_BSInputEnableLayer_EnableOtherEvent
 
 // @f4 0x140516cc0
 namespace ns_TESImageSpaceModifier_GetGetHit {
@@ -3137,10 +3131,8 @@ void* std_Callable_base_lambda_fad6a62d_0_Get_TESScriptFunctions(void* self) { r
 }   // namespace ns_std_Callable_base_lambda_fad6a62d_0_Get_TESScriptFunctions
 
 // @f4 0x1405174d0
-namespace ns_std_Callable_base_lambda_fad6a62d_0_Get_TESScriptFunctions_2 {
 // Returns the object itself.
 void* std_Callable_base_lambda_fad6a62d_0_Get_TESScriptFunctions_2(void* self) { return self; }
-}   // namespace ns_std_Callable_base_lambda_fad6a62d_0_Get_TESScriptFunctions_2
 
 // @f4 0x1405174e0
 namespace ns_std_Func_impl_Get_lambda_fad6a62d {
@@ -3374,7 +3366,6 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESScriptFunctions
 
 // @f4 0x1429d19e0
-namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESScriptFunctions {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -3387,7 +3378,6 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
-}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESScriptFunctions
 
 // @f4 0x1429d1a30
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptFunctions {
@@ -3426,7 +3416,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptFunct
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptFunctions
 
 // @f4 0x1429d1a60
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESScriptFunctions {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESScriptFunctions();
 void atexit_atonexit(void (*cleanup)());
 
@@ -3435,7 +3424,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESScriptFunctions(
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESScriptFunctions);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESScriptFunctions
 
 // @f4 0x1429d1a70
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESScriptFunctions {
@@ -3474,7 +3462,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESScriptFuncti
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESScriptFunctions
 
 // @f4 0x1429d1aa0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESScriptFunctions {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESScriptFunctions();
 void atexit_atonexit(void (*cleanup)());
 
@@ -3483,7 +3470,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESScriptFun
 {
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESScriptFunctions);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESScriptFunctions
 
 // @f4 0x1429d1ab0
 namespace ns_init_BSAttachTechniques_AttachTechniqueM_TESScriptFunctions {
@@ -3522,7 +3508,6 @@ void init_DEG_180_TESScriptFunctions()
 }   // namespace ns_init_DEG_180_TESScriptFunctions
 
 // @f4 0x1429d1b00
-namespace ns_init_DEG_1_TESScriptFunctions {
 extern float DEG_TO_RAD_TESScriptFunctions;
 extern float DEG_1_TESScriptFunctions;
 
@@ -3530,7 +3515,6 @@ void init_DEG_1_TESScriptFunctions()
 {
     DEG_1_TESScriptFunctions = DEG_TO_RAD_TESScriptFunctions;
 }
-}   // namespace ns_init_DEG_1_TESScriptFunctions
 
 // @f4 0x1429d1b20
 namespace ns_init_DEG_360_TESScriptFunctions {
@@ -3568,7 +3552,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESScriptFunctions()
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESScriptFunctions
 
 // @f4 0x1429d1b70
-namespace ns_init_ScriptUtil_LastCreatedReferenceArray {
 extern unsigned char ScriptUtil_LastCreatedReferenceArray[];
 extern unsigned char ScriptUtil_LastCreatedReferenceArray_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -3582,7 +3565,6 @@ void init_ScriptUtil_LastCreatedReferenceArray()
     BSTArrayBase_ctor(ScriptUtil_LastCreatedReferenceArray_iSize);
     atexit_atonexit(atexit_ScriptUtil_LastCreatedReferenceArray);
 }
-}   // namespace ns_init_ScriptUtil_LastCreatedReferenceArray
 
 // @f4 0x1429d1ba0
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESScriptFunctions {
@@ -3618,7 +3600,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESScriptFunctions
 
 // @f4 0x1429d1c00
-namespace ns_init_Movement_Constants_fSmallAngleS_TESScriptFunctions {
 extern float DEG_1_TESScriptFunctions;
 extern float fSmallAngleS_TESScriptFunctions;
 
@@ -3626,7 +3607,6 @@ void init_Movement_Constants_fSmallAngleS_TESScriptFunctions()
 {
     fSmallAngleS_TESScriptFunctions = DEG_1_TESScriptFunctions;
 }
-}   // namespace ns_init_Movement_Constants_fSmallAngleS_TESScriptFunctions
 
 // @f4 0x1429d1c20
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESScriptFunctions {
@@ -3668,7 +3648,6 @@ void init_BSScript_Constants_sBaseObjectNameC_TESScriptFunctions()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_TESScriptFunctions
 
 // @f4 0x1429d1c80
-namespace ns_init_BSScript_Constants_sEmptyStateNameC_TESScriptFunctions {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_TESScriptFunctions[];
 void BSFixedString_ctor_char(void*, void*);
@@ -3680,7 +3659,6 @@ void init_BSScript_Constants_sEmptyStateNameC_TESScriptFunctions()
     BSFixedString_ctor_char(sEmptyStateNameC_TESScriptFunctions, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_TESScriptFunctions);
 }
-}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_TESScriptFunctions
 
 // @f4 0x1429d1cb0
 namespace ns_init_BSScript_Constants_sSelfVarNameC_TESScriptFunctions {
@@ -3730,7 +3708,6 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESScriptFunctions()
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESScriptFunctions
 
 // @f4 0x1429d1d40
-namespace ns_init_bhkConvert_vBS2HkScaleSC_TESScriptFunctions {
 extern float fBS2HkScaleSC_TESScriptFunctions;
 extern float vBS2HkScaleSC_TESScriptFunctions;
 extern float vBS2HkScaleSC_m128_f32_1_TESScriptFunctions;
@@ -3743,7 +3720,6 @@ void init_bhkConvert_vBS2HkScaleSC_TESScriptFunctions()
     vBS2HkScaleSC_m128_f32_1_TESScriptFunctions = fBS2HkScaleSC_TESScriptFunctions;
     vBS2HkScaleSC_m128_f32_2_TESScriptFunctions = fBS2HkScaleSC_TESScriptFunctions;
 }
-}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESScriptFunctions
 
 // @f4 0x1429d1d70
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TESScriptFunctions {
@@ -3796,13 +3772,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptFu
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptFunctions
 
 // @f4 0x142b6c710
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptFunctions {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptFunctions()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptFunctions
 
 // @f4 0x142b6c720
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptFunctions {
@@ -3832,13 +3806,11 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESScriptFunction
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESScriptFunctions
 
 // @f4 0x142b6c750
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptFunctions {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptFunctions()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptFunctions
 
 // @f4 0x142b6c760
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESScriptFunctions {
@@ -3896,7 +3868,6 @@ void atexit_ScriptUtil_LastCreatedReferenceArray()
 }   // namespace ns_atexit_ScriptUtil_LastCreatedReferenceArray
 
 // @f4 0x142b6c7f0
-namespace ns_atexit_ScriptUtil_pEnableLayer {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* ScriptUtil_pEnableLayer;
@@ -3917,7 +3888,6 @@ void atexit_ScriptUtil_pEnableLayer()
         }
     }
 }
-}   // namespace ns_atexit_ScriptUtil_pEnableLayer
 
 // @f4 0x142b6c850
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_TESScriptFunctions {
@@ -3950,14 +3920,12 @@ void atexit_BSScript_Constants_sSelfVarNameC_TESScriptFunctions() { BSFixedStrin
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_TESScriptFunctions
 
 // @f4 0x142b6c880
-namespace ns_atexit_BSScript_Constants_sStateVarNameC_TESScriptFunctions {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sStateVarNameC_TESScriptFunctions;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sStateVarNameC_TESScriptFunctions() { BSFixedString_dtor(&sStateVarNameC_TESScriptFunctions); }
-}   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_TESScriptFunctions
 
 // @f4 0x142b6c890
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_TESScriptFunctions {

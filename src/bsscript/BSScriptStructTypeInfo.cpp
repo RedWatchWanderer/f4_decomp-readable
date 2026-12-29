@@ -2227,7 +2227,6 @@ extern "C" void* BSScript_StructTypeInfo_StructVar_operator_assign(void* self, v
 }   // namespace ns_BSScript_StructTypeInfo_StructVar_operator_assign
 
 // @f4 0x14271b0f0
-namespace ns_BSTHashMapBase_CopyKV_operator_call_BSFixedString_BSTDefaultScrapScatterTable {
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_uint(void*);
 
 int BSTHashMapBase_CopyKV_operator_call_BSFixedString_BSTDefaultScrapScatterTable(void* apArg1)
@@ -2237,7 +2236,6 @@ int BSTHashMapBase_CopyKV_operator_call_BSFixedString_BSTDefaultScrapScatterTabl
     BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_uint(v1);
     return 1;
 }
-}   // namespace ns_BSTHashMapBase_CopyKV_operator_call_BSFixedString_BSTDefaultScrapScatterTable
 
 // @f4 0x14271b110
 namespace ns_BSScript_StructTypeInfo_scalar_deleting_dtor {
@@ -2679,7 +2677,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptStructTypeInfo()
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptStructTypeInfo
 
 // @f4 0x142b486e0
-namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptStructTypeInfo {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptStructTypeInfo[];
 void BSFixedString_ctor_char(void*, void*);
@@ -2691,7 +2688,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BSScriptStructTypeInfo()
     BSFixedString_ctor_char(sEmptyStateNameC_BSScriptStructTypeInfo, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptStructTypeInfo);
 }
-}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptStructTypeInfo
 
 // @f4 0x142b48710
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptStructTypeInfo {
@@ -2741,14 +2737,12 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptStructTypeInfo
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptStructTypeInfo
 
 // @f4 0x142c07890
-namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptStructTypeInfo {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sBaseObjectNameC_BSScriptStructTypeInfo;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptStructTypeInfo() { BSFixedString_dtor(&sBaseObjectNameC_BSScriptStructTypeInfo); }
-}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptStructTypeInfo
 
 // @f4 0x142c078a0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptStructTypeInfo {
@@ -2781,11 +2775,9 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptStructTypeInfo() { BSFixed
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptStructTypeInfo
 
 // @f4 0x142c078d0
-namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptStructTypeInfo {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char sUngroupedPropertyGroupNameC_BSScriptStructTypeInfo;
 void BSFixedString_dtor(void *object);
 
 void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptStructTypeInfo() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BSScriptStructTypeInfo); }
-}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptStructTypeInfo

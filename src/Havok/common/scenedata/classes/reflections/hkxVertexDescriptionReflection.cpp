@@ -6,27 +6,22 @@
 #include "havok_base.h"
 
 // @f4 0x141ab4a00
-namespace ns_hkxVertexDescription_staticClass {
 extern unsigned char hkxVertexDescriptionClass[];
 
 void* hkxVertexDescription_staticClass()
 {
     return hkxVertexDescriptionClass;
 }
-}   // namespace ns_hkxVertexDescription_staticClass
 
 // @f4 0x141ab4a10
-namespace ns_hkxVertexDescription_ElementDecl_staticClass {
 extern unsigned char hkxVertexDescriptionElementDeclClass[];
 
 void* hkxVertexDescription_ElementDecl_staticClass()
 {
     return hkxVertexDescriptionElementDeclClass;
 }
-}   // namespace ns_hkxVertexDescription_ElementDecl_staticClass
 
 // @f4 0x141ab4a20
-namespace ns_finishLoadedObjecthkxVertexDescriptionElementDecl {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* ptr);
 
 void finishLoadedObjecthkxVertexDescriptionElementDecl(void* object)
@@ -34,7 +29,6 @@ void finishLoadedObjecthkxVertexDescriptionElementDecl(void* object)
     if (object != 0)
         hkStringPtr_ctor_hkFinishLoadedObjectFlag((uint8_t*)object + 0x10);
 }
-}   // namespace ns_finishLoadedObjecthkxVertexDescriptionElementDecl
 
 // @f4 0x141ab4a40
 namespace ns_cleanupLoadedObjecthkxVertexDescriptionElementDecl {
@@ -55,7 +49,6 @@ void cleanupLoadedObjecthkxVertexDescriptionElementDecl(Object* apArg1)
 }   // namespace ns_cleanupLoadedObjecthkxVertexDescriptionElementDecl
 
 // @f4 0x141ab4a50
-namespace ns_finishLoadedObjecthkxVertexDescription {
 void hkxVertexDescription_ctor(void* object);
 
 void finishLoadedObjecthkxVertexDescription(void* object)
@@ -63,10 +56,8 @@ void finishLoadedObjecthkxVertexDescription(void* object)
     if (object != 0)
         hkxVertexDescription_ctor(object);
 }
-}   // namespace ns_finishLoadedObjecthkxVertexDescription
 
 // @f4 0x141ab4a70
-namespace ns_cleanupLoadedObjecthkxVertexDescription {
 void hkxVertexDescription_dtor();
 
 void cleanupLoadedObjecthkxVertexDescription(void)
@@ -74,7 +65,6 @@ void cleanupLoadedObjecthkxVertexDescription(void)
     hkxVertexDescription_dtor();
     return;
 }
-}   // namespace ns_cleanupLoadedObjecthkxVertexDescription
 
 // @f4 0x141ab4a80
 namespace ns_hkEnum_hkxVertexDescription_DataType_unsigned_short_ctor {
@@ -179,7 +169,6 @@ void* target(void* self, uint32_t flags) {
 }   // namespace ns_hkxVertexDescription_scalar_deleting_dtor
 
 // @f4 0x142aea580
-namespace ns_init_hkxVertexDescriptionClass {
 extern unsigned char hkxVertexDescriptionClass_Members[];
 extern unsigned char hkxVertexDescriptionEnums[];
 extern unsigned char hkxVertexDescriptionClass[];
@@ -190,10 +179,8 @@ void init_hkxVertexDescriptionClass()
 {
     hkClass_ctor(hkxVertexDescriptionClass, "hkxVertexDescription", 0, 16, 0, 0, hkxVertexDescriptionEnums, 2, hkxVertexDescriptionClass_Members, 1, 0, 0, 0, 1);
 }
-}   // namespace ns_init_hkxVertexDescriptionClass
 
 // @f4 0x142aea5f0
-namespace ns_init_hkxVertexDescriptionElementDeclClass {
 extern unsigned char hkxVertexDescription_ElementDeclClass_Members[];
 extern unsigned char hkxVertexDescriptionElementDeclClass[];
 
@@ -203,10 +190,8 @@ void init_hkxVertexDescriptionElementDeclClass()
 {
     hkClass_ctor(hkxVertexDescriptionElementDeclClass, "hkxVertexDescriptionElementDecl", 0, 24, 0, 0, 0, 0, hkxVertexDescription_ElementDeclClass_Members, 6, 0, 0, 0, 4);
 }
-}   // namespace ns_init_hkxVertexDescriptionElementDeclClass
 
 // @f4 0x142aea660
-namespace ns_init_hkxVertexDescription_ElementDeclClass_Members {
 extern uint64_t hkxVertexDescriptionDataTypeEnum;
 extern uint64_t hkxVertexDescription_ElementDeclClass_Members_1_m_enum;
 extern uint64_t hkxVertexDescriptionDataUsageEnum;
@@ -217,4 +202,3 @@ void init_hkxVertexDescription_ElementDeclClass_Members() {
     hkxVertexDescription_ElementDeclClass_Members_1_m_enum = hkxVertexDescriptionDataTypeEnum;
     hkxVertexDescription_ElementDeclClass_Members_2_m_enum = hkxVertexDescriptionDataUsageEnum;
 }
-}   // namespace ns_init_hkxVertexDescription_ElementDeclClass_Members

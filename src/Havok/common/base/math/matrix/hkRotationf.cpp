@@ -43,7 +43,6 @@ void hkRotationf_setAxisAngle_hkSimdFloat32(void* object)
 }   // namespace ns_hkRotationf_setAxisAngle_hkSimdFloat32
 
 // @f4 0x1416a3a50
-namespace ns_hkRotationf_isOk {
 uint8_t hkMatrix3f_isOk(void*);
 uint8_t hkRotationf_isOrthonormal(void*, float);
 
@@ -56,4 +55,3 @@ bool hkRotationf_isOk(void* object)
     }
     return false;
 }
-}   // namespace ns_hkRotationf_isOk

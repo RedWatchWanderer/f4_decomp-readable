@@ -7,7 +7,6 @@
 // @f4 0x14181bbd0
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_intersectPlanes_hkgpConvexHull {
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #define g_vectorfConstants g_vectorfConstants_2
 
@@ -50,6 +49,5 @@ void _intersectPlanes(const hkVector4f *planes, int indexA, int indexB,
     pointsOut._pushBack(hkContainerTempAllocator_s_alloc, point);
   }
 }
-}   // namespace ns_intersectPlanes_hkgpConvexHull
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")
